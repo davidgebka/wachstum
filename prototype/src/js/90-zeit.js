@@ -22,7 +22,7 @@ const updWheel = () => {
   const d = Math.floor(st.day), [dd, m] = dm(d), rel = st.year !== NOWY ? 'Jahr ' + st.year : d === TODAY ? 'heute' : d > TODAY ? 'Prognose' : 'Rückblick';
   $('#wD').textContent = dd + '. ' + MON[m]; $('#wS').textContent = rel;
   wheel.setAttribute('aria-valuenow', d); wheel.setAttribute('aria-valuetext', dd + '. ' + MONL[m]);
-  updDate(); updStrip();
+  updDate(); updStrip(); updCzTime();
 };
 let wDrag = false;
 const wheelSet = (e) => {
@@ -115,8 +115,8 @@ const makeThumbs = () => {
 };
 const mq = matchMedia('(max-width: 820px)');
 const layoutBars = () => {
-  const onStage = strip.parentElement === stageEl && st.strip;
-  strip.style.display = st.strip || mq.matches ? 'flex' : 'none';
+  const onStage = strip.parentElement === stageEl && st.strip && !isCozy();
+  strip.style.display = isCozy() ? 'none' : st.strip || mq.matches ? 'flex' : 'none';
   $('#brushBar').style.bottom = $('#sunBar').style.bottom = $('#legBar').style.bottom = (onStage ? strip.offsetHeight + 24 : mq.matches ? 30 : 24) + 'px';
   const tb = document.querySelector('.top').getBoundingClientRect(), sr = stageEl.getBoundingClientRect();
   vp.t = Math.max(0, tb.bottom - sr.top + 6); vp.b = onStage ? strip.offsetHeight + 12 : mq.matches ? 18 : 0;

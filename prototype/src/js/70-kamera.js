@@ -14,10 +14,13 @@ const applyCam = () => {
   $('#angle').textContent = Math.round(((st.az % 360) + 360) % 360) + '° · ' + Math.round(st.el) + '°';
 };
 let anim = null;
+// Zoom: im Cozy-Modus nur zwischen Garten und Beet
+const zoomClamp = (p) => (isCozy() ? Math.max(fitGarden() * 0.85, Math.min(fitBed(BEDS[st.bed]) * 1.45, p)) : Math.max(40, Math.min(2600, p)));
 const animTo = (to, dur) => { const from = { az: st.az, el: st.el, ppm: curPPM(), tx: st.tx, ty: st.ty, tz: st.tz }; anim = { from, to: Object.assign({}, from, to), t0: performance.now(), dur: matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : (dur || 420) }; };
 const near = (v, step, off) => Math.round((v - off) / step) * step + off;
 const snapNow = () => {
   scheduleThumbs();
+  if (isCozy()) { if (Math.abs(st.el - 30) > 0.5) animTo({ el: 30 }, 260); return; }
   if (!st.snap) return;
   const to = {};
   const a45 = near(st.az, 45, 0); if (Math.abs(a45 - st.az) < 9) to.az = a45;
@@ -43,6 +46,7 @@ const goGarden = () => {
   drawWheel(); updWheel(); scheduleThumbs(); refresh(true);
 };
 const focusCell = (k) => {
+  if (isCozy()) return focusBed(cells[k].b.n, k); // Cozy kennt nur Garten und Beet
   const c = cells[k], h = Math.max(0.25, heightOf(c.look)), was = st.bed;
   st.sel = k; st.bed = c.b.n; st.lvl = 'plant'; setClose(true);
   animTo({ tx: c.x, ty: c.b.h + h * 0.55, tz: c.z, ppm: Math.min(vp.h * 0.7 / (h + 0.15), 2400), el: Math.min(st.el, 22) }, 650);
@@ -79,7 +83,7 @@ const pickMovable = (x, y) => {
 canvas.addEventListener('pointerdown', (e) => {
   if (st.brush && st.lvl !== 'garden' && ptrs.size === 0) { const c = pick(e.offsetX, e.offsetY); if (c && c.b.n === st.bed) { canvas.setPointerCapture(e.pointerId); paintS = { id: e.pointerId, done: new Set() }; paintCell(c, paintS); e.preventDefault(); return; } }
   if (st.gedit && st.lvl === 'garden' && ptrs.size === 0) { const w = pickMovable(e.offsetX, e.offsetY), g = groundAt(e.offsetX, e.offsetY); if (w && g) { canvas.setPointerCapture(e.pointerId); const o = typeof w === 'string' ? GARD[w] : w.spec; drag = { id: e.pointerId, w, o, x0: o.x, z0: o.z, gx: g.x, gz: g.z }; gselect(w); return; } }
- ptrs.set(e.pointerId, { x: e.offsetX, y: e.offsetY }); moved = 0; anim = null; gest = ptrs.size === 1 ? (e.button === 2 || e.shiftKey ? 'pan' : 'rot') : 'two'; if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; gest = { d: Math.hypot(a.x - b.x, a.y - b.y), ang: Math.atan2(b.y - a.y, b.x - a.x), mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 }; } });
+ ptrs.set(e.pointerId, { x: e.offsetX, y: e.offsetY }); moved = 0; anim = null; gest = ptrs.size === 1 ? (e.button === 2 || e.shiftKey || isCozy() ? 'pan' : 'rot') : 'two'; if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; gest = { d: Math.hypot(a.x - b.x, a.y - b.y), ang: Math.atan2(b.y - a.y, b.x - a.x), mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 }; } });
 const panBy = (dx, dy) => { const p = curPPM(); const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1); const m = right.multiplyScalar(-dx / p).add(up.multiplyScalar(dy / p)); st.tx = Math.max(-5, Math.min(5, st.tx + m.x)); st.ty = Math.max(-0.6, Math.min(3, st.ty + m.y)); st.tz = Math.max(-4, Math.min(4, st.tz + m.z)); };
 canvas.addEventListener('pointermove', (e) => {
   if (paintS && e.pointerId === paintS.id) { const c = pick(e.offsetX, e.offsetY); if (c && c.b.n === st.bed) paintCell(c, paintS); return; }
@@ -87,7 +91,7 @@ canvas.addEventListener('pointermove', (e) => {
   const p = ptrs.get(e.pointerId); if (!p) return;
   const dx = e.offsetX - p.x, dy = e.offsetY - p.y; p.x = e.offsetX; p.y = e.offsetY; moved += Math.abs(dx) + Math.abs(dy);
   if (ptrs.size === 1) { if (gest === 'rot') { st.az -= dx * 0.4; st.el = Math.max(0, Math.min(90, st.el + dy * 0.35)); } else panBy(dx, dy); }
-  else if (ptrs.size === 2 && typeof gest === 'object') { const [a, b] = [...ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y), ang = Math.atan2(b.y - a.y, b.x - a.x), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2; st.ppm = Math.max(40, Math.min(2600, curPPM() * d / gest.d)); st.az -= (ang - gest.ang) * 180 / Math.PI; panBy(mx - gest.mx, my - gest.my); gest = { d, ang, mx, my }; }
+  else if (ptrs.size === 2 && typeof gest === 'object') { const [a, b] = [...ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y), ang = Math.atan2(b.y - a.y, b.x - a.x), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2; st.ppm = zoomClamp(curPPM() * d / gest.d); if (!isCozy()) st.az -= (ang - gest.ang) * 180 / Math.PI; panBy(mx - gest.mx, my - gest.my); gest = { d, ang, mx, my }; }
   applyCam();
 });
 const endPtr = (e) => {
@@ -97,9 +101,10 @@ const endPtr = (e) => {
   if (ptrs.size === 0) {
     if (moved < 6) {
       const c = pick(e.offsetX, e.offsetY), now = performance.now();
+      if (!c && isCozy()) { const g = groundAt(e.offsetX, e.offsetY); if (g) walkTo(g.x, g.z); }
       if (c) {
         if (st.lvl === 'garden' || c.b.n !== st.bed) focusBed(c.b.n, c.k);
-        else { if (now - lastTap < 350 && c.k === st.sel) focusCell(c.k); else { st.sel = c.k; refresh(); } }
+        else { if (now - lastTap < 350 && c.k === st.sel && !isCozy()) focusCell(c.k); else { st.sel = c.k; refresh(); } }
       }
       lastTap = now;
     } else { if (wasTwo) autoLevel(); snapNow(); }
@@ -107,7 +112,7 @@ const endPtr = (e) => {
 };
 canvas.addEventListener('pointerup', endPtr); canvas.addEventListener('pointercancel', endPtr);
 let wheelT = 0;
-canvas.addEventListener('wheel', (e) => { e.preventDefault(); anim = null; st.ppm = Math.max(40, Math.min(2600, curPPM() * Math.exp(-e.deltaY * 0.0015))); applyCam(); clearTimeout(wheelT); wheelT = setTimeout(autoLevel, 180); }, { passive: false });
+canvas.addEventListener('wheel', (e) => { e.preventDefault(); anim = null; st.ppm = zoomClamp(curPPM() * Math.exp(-e.deltaY * 0.0015)); applyCam(); clearTimeout(wheelT); wheelT = setTimeout(autoLevel, 180); }, { passive: false });
 // ---------- Ansichtswürfel ----------
 const cubeC = $('#cube'), CR = new THREE.WebGLRenderer({ canvas: cubeC, antialias: true, alpha: true }); CR.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 const cScene = new THREE.Scene(), cCam = new THREE.OrthographicCamera(-1.75, 1.75, 1.75, -1.75, -10, 10);

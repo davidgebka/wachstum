@@ -15,3 +15,21 @@ test('Handy-Ansicht: Tabs und Zeit-Bereich', async ({ page }) => {
   expect(box.width).toBeLessThanOrEqual(page.viewportSize().width);
   expect(errors).toEqual([]);
 });
+
+test('Handy im Cozy-Modus: Panel, Jahreszeiten, Figuren-Editor passen', async ({ page }) => {
+  const errors = await open(page);
+  await page.click('#modeSeg [data-m=cozy]');
+  await page.waitForSelector('#chrPrev');
+  const box = await page.locator('#dlg').boundingBox();
+  expect(box.width).toBeLessThanOrEqual(page.viewportSize().width);
+  await page.click('#dlg [data-x=close]');
+  await expect(page.locator('#czNav')).toBeVisible();
+  await expect(page.locator('.czCards, .czCalm').first()).toBeVisible();
+  const wide = await page.evaluate(() => document.querySelector('#secPlant').scrollWidth - document.querySelector('#secPlant').clientWidth);
+  expect(wide).toBeLessThanOrEqual(1);
+  await page.locator('#tTime').click();
+  await expect(page.locator('#czBar')).toBeVisible();
+  await page.click('.czTempo [data-cs="1"]');
+  expect(await page.evaluate(() => window.__st.speed)).toBe(1);
+  expect(errors).toEqual([]);
+});

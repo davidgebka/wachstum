@@ -9,10 +9,12 @@ const loop = (now) => {
   if (Math.floor(st.day) !== lastDay && !wDrag) { const first = lastDay < 0; lastDay = Math.floor(st.day); updWheel(); if (st.speed > 0 && !first && tourI < 0) checkDaily(lastDay); }
   refresh();
   if (now - lastSave > 5000) { lastSave = now; save(); }
-  animCritters(now); animWeather(now, dt); sndTick(now); R.setClearColor(0x000000, 0); R.render(scene, cam); renderCube(); placeOverlay();
+  animCritters(now); animWeather(now, dt); figTick(now, dt); bubbleTick(now); sndTick(now); R.setClearColor(0x000000, 0); R.render(scene, cam); renderCube(); placeOverlay();
   requestAnimationFrame(loop);
 };
+document.body.classList.toggle('cozy', isCozy()); updModeSeg();
 drawWheel(); resize(); updWheel(); refresh(true); placeStrip();
+if (isCozy()) cozyEnter();
 $('#mStrip').setAttribute('aria-pressed', st.strip);
 if (st.roots) setMode('roots', true); if (st.sun) setMode('sun', true); if (st.soil) setMode('soil', true); if (st.water) setMode('water', true); if (st.health) setMode('health', true);
 const setWheelMin = (on) => { st.wheelMin = on; const s = $('#secTime'), b = $('#wheelTog'); s.classList.toggle('min', on); b.setAttribute('aria-expanded', !on); b.setAttribute('aria-label', on ? 'Jahresrad zeigen' : 'Jahresrad einklappen'); layoutBars(); };
@@ -22,9 +24,9 @@ document.querySelectorAll('.tempo button').forEach((x) => x.setAttribute('aria-p
 requestAnimationFrame(loop);
 if (st.realCal && st.year < NOWY) setTimeout(catchUpYears, 500);
 else if (awayFrom != null) setTimeout(() => showAway(awayFrom), 400);
-if (st.tour === 0 && !HOT.st && awayFrom == null) setTimeout(tourStart, 900);
+if (st.tour === 0 && !HOT.st && awayFrom == null) setTimeout(() => tourStart(true), 900);
 const yfs = (c) => c.yf.map((v) => v.toFixed(2)).join('/');
-window.__st = st; window.__anim = (o) => animTo(o, 1);
+window.__st = st; window.__anim = (o) => animTo(o, 1); window.__fig = () => ({ x: FIG.x, z: FIG.z, n: FIG.path.length, end: FIG.path[FIG.path.length - 1], vis: chr.visible });
 window.__api = {
   addComp: (b, d) => { ACTS.push({ t: 'comp', b: BEDS[b].id, d, y: st.year }); runSim(); },
   wstat: () => { const o = []; [120, 150, 170, 190, 205, 220, 240, 260].forEach((d) => { const q = dI(d); o.push(d + ' tank ' + Math.round(SIM.tank[q]) + ' tap ' + Math.round(SIM.tap[q]) + ' from ' + Math.round(SIM.from[q]) + ' W ' + BEDS.map((b) => pct(b.cells.reduce((s2, c) => s2 + wAt(c, d), 0) / b.cells.length)).join('/')); }); let r = 0, e = 0; for (let q = NSTART; q < 300; q++) { r += WX.rain[q]; e += WX.et0[q]; } o.push('rain ' + Math.round(r) + ' et0 ' + Math.round(e)); return o.join('\n'); },

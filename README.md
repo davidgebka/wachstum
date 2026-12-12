@@ -7,8 +7,9 @@ Ein gemütliches Garten-Idle-Spiel mit wissenschaftlicher Grundlage – und zugl
 - **Theme-Architektur:** [docs/02-theme-architektur.md](docs/02-theme-architektur.md)
 - **Ansichten, 3D-Kern und Mobil:** [docs/04-ansichten-und-3d.md](docs/04-ansichten-und-3d.md)
 - **Modell und Funktionen (Licht, Wärmesumme, Frost, Krautfäule nach Hutton, Platzbedarf, Sorten, Fruchtfolge, Blattläuse, Kompost, eigener Garten, Tagebuch, Kalibrierung):** [docs/05-modell-und-funktionen.md](docs/05-modell-und-funktionen.md)
+- **Zwei Modi: Planung und Cozy, eine Simulation:** [docs/06-zwei-modi.md](docs/06-zwei-modi.md)
 - **Tests (Playwright):** [tests/](tests/)
 - **Design-Feedback:** [docs/03-design-feedback.md](docs/03-design-feedback.md)
 - **Design-Richtungen (10 Entwürfe):** Canvas „Wachstum – 10 Design-Richtungen“ in Claude: https://claude.ai/artifact/GwzcrRxVF5F8yRS7cF43S5
 
-Status: Konzeptphase, klickbarer Prototyp mit Planungsfunktionen (Runde 5).
+Status: Konzeptphase, klickbarer Prototyp mit Planungsfunktionen und Cozy-Modus (Runde 6).

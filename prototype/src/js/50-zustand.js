@@ -7,8 +7,10 @@ const CHR = {
   top: ['#d9773a', '#5a8f4e', '#3f6fa8', '#c9a227', '#b0546e', '#ece4d4'],
   pants: ['hose', 'latz'], pantsC: ['#3b4f6b', '#6b5a3b', '#4f6b3b', '#7a3b3b'],
   boots: ['#2f4a2a', '#c9a227', '#7a3b2a', '#333'],
-  hat: ['stroh', 'muetze', 'keiner']
+  hat: ['stroh', 'muetze', 'keiner', 'sonne', 'kranz', 'kappe']
 };
+// besondere Hüte: kommen mit erreichten Zielen, sonst ohne Wirkung
+const HATGOAL = { sonne: 'tomate', kranz: 'bienen', kappe: 'jahr2' };
 const CHR0 = { name: 'Gärtnerin', skin: 1, hair: 1, hairC: 2, top: 1, pants: 'latz', pantsC: 0, boots: 0, hat: 'stroh' };
 const sanChr = (o) => {
   if (!o || typeof o !== 'object') return null;
@@ -62,6 +64,7 @@ const sanData = () => {
   if (HIST && typeof HIST === 'object') Object.entries(HIST).forEach(([k, v]) => { if (okK(k) && Array.isArray(v)) H2[k] = v.filter(Array.isArray).slice(-6).map((e) => [Math.round(fin(e[0], 2000, 2200, Y0)), cleanTxt(e[1], 80)]); });
   CARRY = C2; HIST = H2;
   st.year = Math.round(fin(st.year, 2000, 2200, Y0)); st.seenY = Math.round(fin(st.seenY, 2000, 2200, st.year));
+  st.day = fin(st.day, 1, 365.99, TODAY); st.seen = Math.round(fin(st.seen, 1, 366, st.day)); st.speed = fin(st.speed, 0, 7, 1 / 60); st.hour = fin(st.hour, 5, 21.5, 17);
   st.realCal = !!st.realCal; st.wheelMin = !!st.wheelMin;
   // Ansicht, nicht Modell: Modus und Figur ändern nichts an der Simulation
   st.mode = st.mode === 'cozy' ? 'cozy' : 'plan'; st.chr = sanChr(st.chr);
@@ -83,5 +86,6 @@ const save = () => {
 window.claude?.hot?.snapshot?.(snapState);
 let cutVer = 0;
 // heute: nur im Startjahr gibt es gemessene Tage, danach ist alles Prognose
+const isCozy = () => st.mode === 'cozy'; // Ansicht: welcher Modus gerade gezeigt wird
 const tod = () => (st.year === NOWY ? TODAY : 0);
 const isFut = (d) => d > tod();

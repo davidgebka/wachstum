@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wachstum Prototyp</title>
-<meta name="claude:search" content="Klickbarer Prototyp eines gemütlichen Gartenspiels und Beetplaners in isometrischem 3D: eigener Garten mit Beeten, Standort, echtem Kalender, Wetter und 7-Tage-Wetterbericht; Tagessimulation von Stickstoff, Wasser, Licht, Wärmesumme, Frost, Krautfäule nach Hutton, Blattläusen mit Nützlingen und Schnecken; Platzbedarf, Sorten, Vorkultur auf der Fensterbank, Einkaufsliste, Fruchtfolge-Assistent und Komposthaufen; Aufgaben zum Abhaken, Gartentagebuch, Export als Druck, CSV und Kalender; Samentüten, Ziele, Bienen, Marienkäfer und Igel.">
+<meta name="claude:search" content="Klickbarer Prototyp eines gemütlichen Gartenspiels und Beetplaners in isometrischem 3D mit zwei Modi auf derselben Simulation: Planung mit allen Zahlen und Cozy mit laufender Figur, Charakter-Editor, Stimmungen, Samentüten mit Sternen und Jahreszeiten; eigener Garten mit Beeten, Standort, echtem Kalender, Wetter und 7-Tage-Wetterbericht; Tagessimulation von Stickstoff, Wasser, Licht, Wärmesumme, Frost, Krautfäule nach Hutton, Blattläusen mit Nützlingen und Schnecken; Platzbedarf, Sorten, Vorkultur auf der Fensterbank, Einkaufsliste, Fruchtfolge-Assistent und Komposthaufen; Aufgaben zum Abhaken, Gartentagebuch, Export als Druck, CSV und Kalender; Samentüten, Ziele, Bienen, Marienkäfer und Igel.">
 <!--PWA-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -90,6 +90,86 @@ aside{background:var(--panel);border-left:1px solid var(--line);display:flex;fle
 #wheelTog{position:absolute;right:12px;top:8px;width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;padding:0;z-index:1}
 #wheelTog svg{width:16px;height:16px;transition:transform .2s}#secTime.min #wheelTog svg{transform:rotate(180deg)}
 #secTime.min .wheelRow{display:none}#secTime.min{padding-top:46px}
+/* Moduswahl und Cozy-Modus */
+.asHead{padding:10px 20px 0;flex:none}
+.modeSeg{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--soft);border-radius:14px;padding:3px}
+.modeSeg button{height:36px;border:0;border-radius:11px;background:transparent;font-weight:800;font-size:14px;color:var(--mute)}
+.modeSeg button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+#czNav,#czTime{display:none}
+body.cozy #czNav{display:flex;position:absolute;right:12px;top:10px;gap:6px}
+#czNav button{width:46px;height:46px;border-radius:23px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+#czNav svg{width:20px;height:20px}
+body.cozy .chips,body.cozy #badge,body.cozy #cubeBox,body.cozy #strip,body.cozy #legBar,body.cozy #sunBar,body.cozy .crumbs,body.cozy .wheelRow,body.cozy .tempo,body.cozy #wheelTog,body.cozy .timeFoot,body.cozy .hot{display:none!important}
+body.cozy .top{right:170px}
+body.cozy #secTime{padding-top:12px}
+body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
+#czBar{width:100%;height:auto;display:block;touch-action:none;cursor:pointer;color:var(--ink)}
+.czTempo{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.czTempo button{height:42px;border-radius:21px;border:1.5px solid var(--line);background:var(--panel);font-weight:800}
+.czTempo button[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.czHead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.czDay{display:flex;align-items:center;gap:10px}.czDay b{display:block;font-size:17px}.czDay span{font-size:13px;color:var(--mute);font-weight:700}
+.czWx svg{width:38px;height:38px;display:block}
+.czLupe{width:44px;height:44px;border-radius:22px;border:1.5px solid var(--line);background:var(--panel);display:grid;place-items:center;padding:0;flex:none}
+.czLupe[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.czCards{display:flex;flex-direction:column;gap:8px}
+.czCard,.czCalm{display:flex;align-items:center;gap:10px;background:light-dark(#fbf3e4,#2f2a22);border-radius:18px;padding:10px 12px}
+.czCard p,.czCalm p{margin:0;flex:1;font-weight:700;font-size:14.5px;line-height:1.3}
+.czCard small,.czPlant small,.pk small,.czPantry small{display:block;font-weight:600;font-size:12px;color:var(--mute);margin-top:2px}
+.czIco{flex:none;display:flex}
+.czGo,.czBig{height:46px;padding:0 18px;border-radius:23px;border:0;background:var(--ok);color:#fff;font-weight:800;font-size:15px;flex:none}
+.czBeds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.czBed{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1.5px solid var(--line);border-radius:16px;background:var(--panel);padding:9px 11px}
+.czBed b{font-size:14.5px}.czBed span{font-size:12px;color:var(--mute);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.czBed i{display:flex;gap:3px;margin-top:3px;min-height:22px;align-items:center}.czBed em{font-size:12px;color:var(--mute);font-style:normal;font-weight:600}
+.mood{display:block;flex:none}
+.stars{display:inline-flex;gap:1px;vertical-align:middle}.stars svg{display:block}
+.czPantry{display:flex;flex-wrap:wrap;gap:10px}
+.czPantry>div{display:flex;flex-direction:column;align-items:center;min-width:64px;font-size:12.5px}
+.czPantry span{position:relative}.czPantry em{position:absolute;right:-12px;top:-4px;font-style:normal;font-weight:800;font-size:11.5px;background:var(--ink);color:var(--bg);border-radius:8px;padding:0 5px}
+.czQ{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.czQ li{display:flex;gap:10px;align-items:center;background:var(--soft);border-radius:14px;padding:8px 12px}
+.czQ i{width:20px;height:20px;border-radius:10px;border:2px dashed var(--mute);flex:none}
+.czQ b{display:block;font-size:13.5px}.czQ span{font-size:12.5px;color:var(--mute);font-weight:600}
+.czBack{display:flex;align-items:center;gap:10px}.czBack .btn{height:38px;padding:0 12px}.czBack b{font-size:15px}
+.czPlant{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:18px;padding:12px}
+.czPlant b{display:block;font-size:19px;line-height:1.1}.czMood{font-weight:800;font-size:14px;margin-right:8px}
+.czSt{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.czActs{display:flex;flex-wrap:wrap;gap:6px}
+.czAct{height:44px;padding:0 15px;border-radius:22px;border:2px solid var(--c);background:var(--panel);color:var(--ink);font-weight:800;font-size:14px}
+.czAct[aria-pressed=true]{background:var(--c);color:#fff}
+.czRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.czPlan{display:flex;flex-wrap:wrap;gap:6px}.czPlan span{background:var(--soft);border-radius:12px;padding:2px 4px 2px 10px;font-weight:700;font-size:13px;display:inline-flex;align-items:center}
+.czPlan button{border:0;background:none;width:30px;height:30px;font-weight:800;color:var(--mute)}
+.pks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pk{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:0;border-radius:12px 12px 16px 16px;background:light-dark(#f7efdc,#332e25);padding:0 9px 9px;overflow:hidden;min-height:92px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.pk i{display:block;height:24px;margin:0 -9px 3px;align-self:stretch;background:var(--c);border-bottom:3px dotted rgba(255,255,255,.55)}
+.pk b{font-size:13.5px;font-weight:800;line-height:1.15}
+.pkN{font-size:11.5px;color:var(--mute);font-weight:700}.pkG{font-size:11px;color:var(--ok);font-weight:800}.pkB{font-size:11px;color:var(--acc-ink);font-weight:800}
+.czGrid{display:grid;gap:4px}
+.czCell{aspect-ratio:1;border-radius:9px;border:2px solid transparent;background:color-mix(in srgb,var(--c) 22%,var(--soft));display:grid;place-items:center;padding:0}
+.czCell.on{border-color:var(--acc)}
+.czFoot{display:flex;flex-wrap:wrap;gap:8px}
+.chrEd{display:flex;gap:14px;align-items:flex-start}
+#chrPrev{width:120px;height:180px;flex:none;background:var(--soft);border-radius:16px}
+.chrSet{display:flex;flex-direction:column;gap:7px;flex:1}
+.chrRow{display:flex;flex-direction:column;gap:3px}.chrRow>span{font-size:12px;font-weight:800;color:var(--mute)}
+.chrRow input{height:38px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);padding:0 10px;font:inherit;font-weight:700}
+.chrOpts{display:flex;flex-wrap:wrap;gap:5px}
+.chrOpts .sw{width:32px;height:32px;border-radius:16px;border:3px solid var(--panel);background:var(--c);box-shadow:0 0 0 1.5px var(--line);padding:0}
+.chrOpts .sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--acc)}
+.chrOpts .opt{height:32px;padding:0 11px;border-radius:16px;border:1.5px solid var(--line);background:var(--panel);font-weight:700;font-size:13px}
+.chrOpts .opt[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media (max-width:520px){.chrEd{flex-direction:column;align-items:center}.chrSet{align-self:stretch}}
+#bubble{position:absolute;left:0;top:0;transform:translate(-50%,calc(-100% - 10px));background:var(--panel);color:var(--ink);border:1.5px solid var(--line);border-radius:16px;padding:8px 12px;max-width:230px;display:flex;align-items:center;gap:8px;box-shadow:0 4px 14px rgba(0,0,0,.12);z-index:2}
+#bubble[hidden]{display:none}
+#bubble::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-top-color:var(--panel);border-bottom:0}
+#bubble p{margin:0;font-weight:700;font-size:13.5px;line-height:1.3}
+#bubble button{height:38px;padding:0 14px;border-radius:19px;border:0;background:var(--ok);color:#fff;font-weight:800;flex:none}
+.tourPick{display:flex;flex-direction:column;gap:8px;margin:4px 0 8px}
+#tourBox .tourPick button{height:auto;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1.5px solid var(--line);border-radius:16px;background:var(--panel);padding:10px 14px}
+#tourBox .tourPick button b{font-size:16px;grid-column:auto}#tourBox .tourPick button span{font-size:13px;color:var(--mute);font-weight:600}
+#tourBox .tourPick button:first-child{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--panel))}
 @media (min-width:821px){.chip{padding:0 9px;gap:6px;font-size:13px}.chips{gap:5px}}
 .kicker{font-size:13px;font-weight:700;color:var(--acc-ink)}
 h2{margin:0;font-size:22px;line-height:1.15;font-weight:800}
@@ -225,6 +305,8 @@ table.cmp td+td,table.cmp th+th{text-align:right;font-variant-numeric:tabular-nu
  #app{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
  aside{border-left:0;border-top:1px solid var(--line);max-height:48vh;border-radius:18px 18px 0 0;margin-top:-18px;position:relative;z-index:3;box-shadow:0 -8px 24px rgba(0,0,0,.08)}
  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:10px 14px 0}
+ .asHead{padding:10px 14px 0}.pks{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.cozy .top{right:160px}
  .tabs button{height:40px;border-radius:12px;border:none;background:transparent;font-weight:800;font-size:14px;color:var(--mute)}
  .tabs button[aria-selected=true]{background:var(--soft);color:var(--ink)}
  aside[data-tab=plant] #secTime,aside[data-tab=time] #secPlant{display:none}
@@ -280,7 +362,9 @@ table.cmp td+td,table.cmp th+th{text-align:right;font-variant-numeric:tabular-nu
 </div>
 <div id="angle">45° · 30°</div>
 </div>
+<div id="czNav"><button id="czL" aria-label="Um 90 Grad nach links drehen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a8 8 0 1 1 1 7"/><path d="M4 4v5h5"/></svg></button><button id="czHome" aria-label="Ganzer Garten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M6 10v10h12V10"/></svg></button><button id="czR" aria-label="Um 90 Grad nach rechts drehen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 9a8 8 0 1 0-1 7"/><path d="M20 4v5h-5"/></svg></button></div>
 <div id="tag"></div>
+<div id="bubble" hidden aria-live="polite"></div>
 <div id="bedLbls"></div>
 <button class="hot" data-i="0" aria-label="Geiztrieb 1 ausgeizen">1</button>
 <button class="hot" data-i="1" aria-label="Geiztrieb 2 ausgeizen">2</button>
@@ -292,9 +376,11 @@ table.cmp td+td,table.cmp th+th{text-align:right;font-variant-numeric:tabular-nu
 <div id="nogl">Dieser Browser zeigt kein WebGL. Der Prototyp braucht es für die 3D-Ansicht.</div>
 </main>
 <aside data-tab="plant">
+<div class="asHead"><div id="modeSeg" class="modeSeg" role="group" aria-label="Modus"><button data-m="plan" aria-pressed="true">Planung</button><button data-m="cozy" aria-pressed="false">Cozy</button></div></div>
 <div class="tabs" role="tablist"><button role="tab" id="tPlant" aria-selected="true">Auswahl</button><button role="tab" id="tTime" aria-selected="false">Zeit</button></div>
 <section class="sec" id="secPlant" aria-live="polite"></section>
 <section class="sec" id="secTime">
+<div id="czTime"></div>
 <button id="wheelTog" aria-expanded="true" aria-controls="wheel" aria-label="Jahresrad einklappen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
 <div class="wheelRow">
 <svg id="wheel" viewBox="-120 -120 240 240" role="slider" aria-label="Jahresrad: Datum ziehen" aria-valuemin="1" aria-valuemax="365" aria-valuenow="141" tabindex="0"></svg>
@@ -307,7 +393,7 @@ table.cmp td+td,table.cmp th+th{text-align:right;font-variant-numeric:tabular-nu
 <button data-s="1" aria-label="Ein Tag pro Sekunde">Tag/Sek</button>
 <button data-s="7" aria-label="Eine Woche pro Sekunde">Woche/Sek</button>
 </div>
-<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="note" style="min-width:0">Wachstum stark vereinfacht, Werte sind Beispiele.</span><span style="display:flex;gap:6px;flex:none"><button class="btn ghost" id="doAway" style="height:38px">Rückblick</button><button class="btn ghost" id="toToday" style="height:38px">Heute</button></span></div>
+<div class="timeFoot" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="note" style="min-width:0">Wachstum stark vereinfacht, Werte sind Beispiele.</span><span style="display:flex;gap:6px;flex:none"><button class="btn ghost" id="doAway" style="height:38px">Rückblick</button><button class="btn ghost" id="toToday" style="height:38px">Heute</button></span></div>
 </section>
 </aside>
 </div>

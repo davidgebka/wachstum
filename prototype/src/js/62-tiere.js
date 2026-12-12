@@ -23,6 +23,7 @@ const updCritters = (d) => {
   if (st.lvl !== 'garden' && !st.roots) BEDS.forEach((b) => { if (!b._ld) return; const n = Math.min(10 - li, Math.round(b._ld[dd] * 12)); const hs = b.cells.filter((c) => c.show && c.look && phaseOf(c, d) && heightOf(c.look) > 0.08); for (let q = 0; q < n && hs.length; q++) { const c = hs[(q * 5 + b.n) % hs.length]; LADY[li].userData = { c, ph: q * 1.7 + b.n }; LADY[li].visible = true; li++; } });
   for (; li < LADY.length; li++) LADY[li].visible = false;
 };
+let hogOff = 0, hogLast = 0;
 const animCritters = (t) => {
   if (flowers.length) BEES.forEach((b, i) => {
     if (!b.visible) return;
@@ -34,6 +35,8 @@ const animCritters = (t) => {
   });
   LADY.forEach((s) => { if (!s.visible || !s.userData.c) return; const c = s.userData.c, ph = s.userData.ph, h = heightOf(c.look); s.position.set(c.x + Math.sin(t * 0.0004 + ph) * 0.06, c.b.h + h * (0.45 + 0.25 * Math.sin(t * 0.0003 + ph * 2)), c.z + Math.cos(t * 0.0005 + ph) * 0.06); });
   if (hog.visible) {
+    // bleibt stehen und schaut, wenn die Figur nah ist
+    const dtH = hogLast ? t - hogLast : 0; hogLast = t; if (chr.visible && Math.hypot(hog.position.x - FIG.x, hog.position.z - FIG.z) < 0.55) { hogOff += dtH; } t -= hogOff;
     // trippelt in einer Schleife zwischen Laubhaufen und Beeten, rastet zwischendurch
     const L = LAWN, cx = pile.position.x, cz = pile.position.z, per = 46000, u = (t % per) / per, a = u * Math.PI * 2, rx = Math.min(1.6, L.w * 0.22), rz = Math.min(1.0, L.d * 0.2);
     const walk = u < 0.85 ? u / 0.85 : 1, aa = walk * Math.PI * 2;
