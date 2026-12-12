@@ -49,6 +49,7 @@ const newYear = (quiet) => {
     c.plan = fixOverlap(c.plan.map((p) => (p.k === 'R' ? mkPhase('R', 1) : mkPhase(p.k, p.a, Object.assign(p.n !== CROP[p.k].n && !/nächstes/.test(p.n) ? { n: p.n } : {}, p.stop != null ? { stop: p.stop } : {}, p.v ? { v: p.v } : {})))));
   });
   if (st.rotNext) { const m = st.rotNext; st.rotNext = null; if (Object.entries(m).every(([a, b]) => BEDS.some((x) => x.id === a) && BEDS.some((x) => x.id === b))) { applyRot(m); packGarden(); } }
+  if (SIM.heap) st.heap0 = [y + 1, Math.round(SIM.heap.raw[366]), Math.round(SIM.heap.mat[366])];
   if (GARD.pile) st.hedgehog = true;
   st.year = y + 1; st.day = 1; st.seen = 1; st.seenY = st.year;
   WX = genWX(st.year, GARD.loc); planVer++; runSim(); drawWheel(); updWheel(); refresh(true); scheduleThumbs(); goal('jahr2'); save();

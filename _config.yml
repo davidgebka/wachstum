@@ -4,3 +4,5 @@ lang: de
 exclude:
   - prototype/src
   - prototype/build.py
+  - prototype/artifact.html
+  - tests

@@ -9,12 +9,14 @@ const loop = (now) => {
   if (Math.floor(st.day) !== lastDay && !wDrag) { const first = lastDay < 0; lastDay = Math.floor(st.day); updWheel(); if (st.speed > 0 && !first && tourI < 0) checkDaily(lastDay); }
   refresh();
   if (now - lastSave > 5000) { lastSave = now; save(); }
-  animCritters(now); R.setClearColor(0x000000, 0); R.render(scene, cam); renderCube(); placeOverlay();
+  animCritters(now); animWeather(now, dt); sndTick(now); R.setClearColor(0x000000, 0); R.render(scene, cam); renderCube(); placeOverlay();
   requestAnimationFrame(loop);
 };
 drawWheel(); resize(); updWheel(); refresh(true); placeStrip();
 $('#mStrip').setAttribute('aria-pressed', st.strip);
 if (st.roots) setMode('roots', true); if (st.sun) setMode('sun', true); if (st.soil) setMode('soil', true); if (st.water) setMode('water', true); if (st.health) setMode('health', true);
+const setWheelMin = (on) => { st.wheelMin = on; const s = $('#secTime'), b = $('#wheelTog'); s.classList.toggle('min', on); b.setAttribute('aria-expanded', !on); b.setAttribute('aria-label', on ? 'Jahresrad zeigen' : 'Jahresrad einklappen'); layoutBars(); };
+$('#wheelTog').onclick = () => { setWheelMin(!st.wheelMin); save(); }; if (st.wheelMin) setWheelMin(true);
 $('#brushOff').onclick = () => { st.brush = null; updBrushBar(); renderPanel(); }; updBrushBar();
 document.querySelectorAll('.tempo button').forEach((x) => x.setAttribute('aria-pressed', +x.dataset.s === st.speed));
 requestAnimationFrame(loop);
@@ -32,6 +34,10 @@ window.__api = {
   dstat: (loc, y) => { const o0 = GARD.loc, y0 = st.year; GARD.loc = loc || o0; st.year = y || y0; WX = genWX(st.year, GARD.loc); runSim(); let kp = 0, sp = 0; for (let d = 120; d < 300; d++) { if (SIM.kp[d] > 1.7) kp++; if (SIM.sp[d] > 2.4) sp++; } const bl = cells.filter((c) => c.plan.length && Math.max(...c.hs) > 0.25).map((c) => mainK(c)).join(''); const h = {}; cells.forEach((c) => c.plan.forEach((p, i) => { if (YLD[p.k]) h[p.k] = (h[p.k] || 0) + YLD[p.k] * c.yf[i]; })); const r = loc + ' ' + st.year + ' kpDays ' + kp + ' slugDays ' + sp + ' blight ' + bl + ' T ' + (h.T || 0).toFixed(1) + ' P ' + (h.P || 0).toFixed(1) + ' S ' + (h.S || 0).toFixed(1) + ' B ' + (h.B || 0).toFixed(2) + ' K ' + (h.K || 0).toFixed(2) + ' ap ' + BEDS.map((b) => Math.max(...b._ap).toFixed(2) + '/' + Math.max(...b._ld).toFixed(2)).join(' ') + ' af ' + cells.filter((c) => c.ys).flatMap((c) => c.ys.filter((y2) => y2 && y2.a < 0.99).map((y2) => y2.a)).reduce((m, v) => Math.min(m, v), 1).toFixed(2); GARD.loc = o0; st.year = y0; WX = genWX(st.year, GARD.loc); runSim(); return r; },
   pstat: (loc, y) => { const o0 = GARD.loc, y0 = st.year; GARD.loc = loc || o0; st.year = y || y0; WX = genWX(st.year, GARD.loc); runSim(); const o = []; ['T', 'P', 'Q', 'C', 'S'].forEach((k) => { const c = cells.find((x) => x.plan.some((p) => p.k === k)); if (!c) return; const p = c.plan.find((q) => q.k === k); o.push(k + ' reif ' + fmt(p.m) + ' (normal ' + fmt(p.m0) + ') Ende ' + fmt(p.e) + (p.frost ? ' Frost' : '')); }); let fr = 0; for (let d = 100; d < 160; d++) if (WX.tmin[d] < 0) fr = d; const r = loc + ' ' + st.year + ' Herbstfrost ' + fmt(autumnFrost()) + ' letzter Frühjahrsfrost ' + (fr ? fmt(fr) : '-') + ' | ' + o.join(' | '); GARD.loc = o0; st.year = y0; WX = genWX(st.year, GARD.loc); runSim(); return r; },
   showAway, focusBed, goGarden, focusCell, setMode, makeThumbs, newYear, tourStart, modal,
+  wx: (d) => ({ rain: WX.rain[d], tmax: WX.tmax[d] }),
+  setVar: (k, v) => { cells.forEach((c) => { c.plan = c.plan.map((p) => (p.k === k ? mkPhase(k, p.a, { v, stop: p.stop != null ? p.stop : undefined }) : p)); }); planVer++; runSim(); },
+  roof: (on) => { BEDS.forEach((b) => { b.roof = on; }); runSim(); },
+  yieldAt: (loc, y) => { const o0 = GARD.loc, y0 = st.year; GARD.loc = loc; st.year = y; WX = genWX(y, loc); runSim(); const o = {}; cells.forEach((c) => c.plan.forEach((p, i) => { if (YLD[p.k]) o[p.k] = (o[p.k] || 0) + YLD[p.k] * c.yf[i]; })); GARD.loc = o0; st.year = y0; WX = genWX(y0, o0); runSim(); return o; },
   rooms: () => cells.filter((c) => c.ys && c.plan.some((q) => SPC[q.k])).map((c) => c.b.id + c.i + ',' + c.j + mainK(c) + ' ' + c.ys.map((y) => (y && y.room != null ? (y.room * (SPC[mainK(c)] || 1)).toFixed(1) + '/' + y.p.toFixed(2) : '-')).join(' ')).join('; '),
   open: (k) => ACT[k] && ACT[k](), reset: () => { store && store.removeItem(SKEY); }
 };

@@ -44,6 +44,8 @@ const branches = new THREE.Group(); branches.position.y = 1.6; treeG.add(branche
 const appleM = lam(0xd8402e); const apples = new THREE.Group(); crown.add(apples);
 seed = 31; for (let q = 0; q < 14; q++) { const th = rnd() * Math.PI * 2, ph = 0.3 + rnd() * 1.6, v = new THREE.Vector3(Math.cos(th) * Math.sin(ph), Math.cos(ph) * 0.8, Math.sin(th) * Math.sin(ph)).multiplyScalar(0.9); const m = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), appleM); m.position.copy(v); apples.add(m); }
 const compM = lam(0xffffff, { map: woodT }), heap = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.65, 0.85), [compM, compM, lam(0x5a4331), compM, compM, compM]); heap.position.set(GARD.heap.x, 0.325, GARD.heap.z); propsG.add(heap);
+// Füllstand: ein Hügel über dem Kasten, frisch grünbraun, reif fast schwarz
+const heapMound = new THREE.Mesh(new THREE.SphereGeometry(0.36, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshLambertMaterial({ color: 0x6b5a34 })); heapMound.position.set(0, 0.325, 0); heap.add(heapMound);
 const SHED = { x: GARD.shed.x, z: GARD.shed.z }, BARREL = { x: GARD.shed.x + 0.82, z: GARD.shed.z + 0.1 };
 const shedG = new THREE.Group(); shedG.position.set(SHED.x, 0, SHED.z); propsG.add(shedG);
 const shedM = lam(0xffffff, { map: woodT });

@@ -1,4 +1,4 @@
-# Wachstum – Modell und Funktionen (Prototyp, Runde 4)
+# Wachstum – Modell und Funktionen (Prototyp, Runde 5)
 
 Dieses Dokument beschreibt, was im Prototyp seit Runde 3 dazugekommen ist und wie das Modell rechnet. Die Grundlagen zu Stickstoff und Wasser stehen in [04-ansichten-und-3d.md](04-ansichten-und-3d.md), Abschnitt 6.
 
@@ -41,14 +41,15 @@ Dieses Dokument beschreibt, was im Prototyp seit Runde 3 dazugekommen ist und wi
 - Der Jahresdialog listet Konflikte und bietet an, ganze Beete zu tauschen. Einzelne Felder plant man im Editor um, der auch zeigt, was dort vorher stand.
 
 ### 1.4 Krankheiten und Schädlinge aus dem Wetter
-- **Krautfäule** (Phytophthora) auf Tomate und Kartoffel:
-  - Ein „feuchter Tag“ hat mindestens 0,5 mm Regen bei 15–28 °C, gezählt ab Anfang Juni.
-  - Der Infektionsdruck klingt mit dem Faktor 0,8 pro Tag ab. Steigt er über 2,9, infiziert sich die Pflanze. Kranke Nachbarn stecken an.
-  - Feuchte Tage lassen die Befallsstärke um 9 % pro Tag wachsen, trockene kaum (0,4 %).
-  - Stehen Tomate und Kartoffel im selben Beet, steigt der Druck um 35 % (bekannte Wechselwirkung).
-  - **Regendach** über dem Beet: Druck auf Tomaten −75 %, langsamere Ausbreitung. **Kranke Blätter entfernen** halbiert die Befallsstärke.
-  - Befall senkt den Ertrag in der Erntezeit um bis zu 85 %.
-  - Ergebnis mit dem Klimamodell, 4 Standorte × 3 Jahre: Krautfäule in 8 von 12 Saisons, 15–40 % weniger Tomaten. Im trockenen Beispieljahr Ulm 2026 tritt sie nicht auf.
+- **Krautfäule** (Phytophthora) auf Tomate und Kartoffel, seit Runde 5 nach dem **Hutton-Kriterium** (britischer Warndienst seit 2017):
+  - Ein Hutton-Tag hat eine Nachttemperatur von mindestens 10 °C und mindestens 6 Stunden mit 90 % relativer Luftfeuchte oder mehr.
+  - Das Klimamodell erzeugt dafür Nachttemperatur und feuchte Stunden. Mit echtem Wetter kommen sie aus den Stundenwerten von Open-Meteo.
+  - Der Druck halbiert sich jeden Tag und steigt an jedem Hutton-Tag um 1. Über 1,7, also nach drei Hutton-Tagen in Folge, infiziert sich die Pflanze, ab Mitte Juni. Kranke Nachbarn stecken an.
+  - Nasse, warme Tage lassen die Befallsstärke um 7 % pro Tag wachsen, trockene kaum (0,4 %).
+  - Stehen Tomate und Kartoffel im selben Beet, steigt der Druck um 35 %.
+  - **Regendach:** Druck auf Tomaten −75 %, langsamere Ausbreitung. **Kranke Blätter entfernen** halbiert die Befallsstärke.
+  - Befall senkt den Ertrag in der Erntezeit um bis zu 85 % bei Tomaten. Bei Kartoffeln sind es bis zu 45 %, weil die Knollen schon angelegt sind.
+  - Ergebnis, 4 Standorte × 3 Jahre: Krautfäule an Freilandtomaten in 11 von 12 Saisons, meist 15–45 % weniger Tomaten.
 - **Schnecken:**
   - Der Druck steigt nach Regentagen mit mindestens 2 mm unter 27 °C, von April bis September.
   - Junge Pflanzen in den ersten 28 Tagen werden angefressen, je nach Anfälligkeit: Salat 1, Kohlrabi und Endivie 0,9, Tomate 0,2, Möhre 0,3.
@@ -61,7 +62,7 @@ Dieses Dokument beschreibt, was im Prototyp seit Runde 3 dazugekommen ist und wi
   - Rasengröße, Apfelbaum an oder aus.
   - Beete anlegen, löschen, Breite und Tiefe in 30-cm-Schritten, Höhe, Hochbeet oder Bodenbeet.
 - Beete, Baum, Schuppen und Kompost lassen sich in der 3D-Ansicht mit Finger oder Maus verschieben.
-- **Echtes Wetter:** Ein Knopf lädt gemessene Tageswerte (Regen, Höchsttemperatur, Verdunstung) aus dem Open-Meteo-Archiv. Gesendet werden nur die Koordinaten des gewählten Orts, nichts über die Person. Geht das nicht, etwa wegen der Sicherheitsregeln des Artefakts, bleibt das Klimamodell aktiv, und der Prototyp sagt das.
+- **Echtes Wetter:** Ein Knopf lädt gemessene Tageswerte (Regen, Höchst- und Tiefsttemperatur, Verdunstung, Stunden mit hoher Luftfeuchte) aus dem Open-Meteo-Archiv. Im laufenden Jahr kommt der 7-Tage-Wetterbericht dazu. Gesendet werden nur die Koordinaten des gewählten Orts, nichts über die Person. Geht das nicht, etwa wegen der Sicherheitsregeln des Artefakts, bleibt das Klimamodell aktiv, und der Prototyp sagt das.
 - Das Klimamodell erzeugt je Ort und Jahr ein eigenes, reproduzierbares Wetter aus Jahresniederschlag und Temperatur des Orts.
 
 ### 1.6 Gartentagebuch und Export
@@ -86,7 +87,82 @@ Dieses Dokument beschreibt, was im Prototyp seit Runde 3 dazugekommen ist und wi
 - **Laubhaufen anlegen:** Im nächsten Jahr zieht ein Igel ein, ist zu sehen und frisst Schnecken.
 - **Kurze Tour** beim ersten Besuch in 5 Schritten, jederzeit wieder aufrufbar.
 
-## 2. Kalibrierung
+## 2. Neu in Runde 5
+
+### 2.1 Fehler behoben
+- **Jahreswechsel:** Vorzeitig abgeräumte Pflanzungen bleiben abgeräumt. Vorher lief die Tomate im Folgejahr bis Oktober weiter und verdeckte den Feldsalat, dessen Ernte trotzdem gezählt wurde. Pflanzungen, die nie wachsen konnten, bringen keinen Ertrag mehr.
+- **Beete tauschen** wird nur angeboten, wenn es Konflikte wirklich verringert, mit Anzeige „vorher → nachher“. Blühpflanzen ohne Ertrag zählen nicht als Konflikt.
+- **Umbenennen** lässt sich rückgängig machen.
+- **Beete können sich nicht mehr überlappen**, auch nicht mit Baum oder Schuppen.
+- Tagebuch meldet, warum ein Eintrag nicht gespeichert wurde. Der Hinweis zur Beleglage ist klar beschriftet. Datumsangaben wie „32. Dez“ kommen nicht mehr vor.
+
+### 2.2 Echter Kalender, Wärmesumme und Frost
+- **Echter Kalender** (Garten bearbeiten): Heute ist das wirkliche Datum, die Zeit läuft in Echtzeit. Nach einer Pause holt der Garten die vergangenen Tage und Jahre nach.
+- **Entwicklung nach Wärmesumme:** Jede Kultur hat eine Basistemperatur (Tomate 8 °C, Bohne 7 °C, Salat 4 °C, Feldsalat 3 °C …). Reife und Ernte verschieben sich mit dem Wetter des Jahres, höchstens auf das 0,6- bis 1,6-Fache der Normaldauer. Freiburg ist etwa zwei Wochen früher, Hamburg später.
+- **Spätfrost:** Empfindliche Kulturen (Tomate, Basilikum, Kürbis, Bohne, Kartoffel nach dem Auflaufen) nehmen Schaden, junge Pflanzen stärker. **Vlies** hält etwa 2,5 Grad ab, fünf Nächte lang. „Diese Woche“ warnt, sobald Frost in Sicht ist.
+- **Erster Herbstfrost** beendet Tomate, Kürbis und Basilikum. Das Panel erinnert rechtzeitig ans Ernten.
+
+### 2.3 Wetterbericht
+- Im Garten-Panel steht eine 7-Tage-Leiste: Symbol, Höchst- und Tiefstwert, Regen. Frostnächte sind blau.
+- Ist echtes Wetter geladen, ist es der Wetterbericht von Open-Meteo, sonst die Aussicht des Modellwetters.
+
+### 2.4 Aufgaben abhaken
+- Jede Aufgabe in „Diese Woche“ hat ein Kästchen. Abgehakt landet sie im Tagebuch; ein zweiter Klick nimmt das zurück.
+- Pflegeaufgaben wirken gleich im Modell: Kompost geben, Gießen, Vlies, kranke Blätter entfernen, Schnecken absammeln, Blattläuse abspritzen.
+- Die Kalenderdatei (ICS) erinnert am Tag jeder Aufgabe um 8 Uhr.
+
+### 2.5 Platzbedarf und Sorten
+- **Platzbedarf:** Tomate 60 × 60 cm, Kürbis 90 × 90 cm, Kartoffel 30 × 60 cm. Eine große Pflanze bekommt ihr Feld und teilt sich die freien Nachbarfelder mit anderen großen Pflanzen. Niedrige Unterpflanzung lässt ihr 60 %, mittelhohe 30 %, der Beetrand als Überhang 50 %.
+- Zu eng gepflanzt sinkt der Ertrag je Pflanze mit (Platz/Bedarf)^0,6. Je m² steigt er dabei etwas, wie in Dichteversuchen.
+- In der Beetansicht zeigt ein Kreis den Platzbedarf, grün oder orange. Das Panel nennt „Platz 1,8 von 4 Feldern“.
+- Der Beispielgarten hat jetzt einen Kürbis mit genug Platz statt zwei zu eng gesetzter.
+- **Sorten**, freigeschaltet mit der Samentüte der Kultur:
+  - Tomate ‚Harzfeuer‘ (früh, robust, kleiner) und ‚Phantasia‘ (krautfäuletolerant).
+  - Kartoffel ‚Annabelle‘ (früh, oft vor der Krautfäule geerntet) und ‚Sarpo Mira‘ (sehr resistent, spät).
+  - Kürbis ‚Butternut‘ (braucht Wärme).
+  - Möhre ‚Rodelika‘ (späte Lagermöhre).
+- Sorten verschieben Reife und Ernte, ändern den Ertrag und die Anfälligkeit für Krautfäule. Neue Pflanzungen übernehmen die zuletzt gewählte Sorte.
+
+### 2.6 Vorkultur, Fensterbank, Einkaufsliste
+- **Vorkultur:** Lauch 10 Wochen vor dem Auspflanzen auf der Fensterbank säen, Tomate 8, Basilikum 6, Kohlrabi und Endivie 5, Salat 4, Kürbis 3½. Kartoffeln 4 Wochen vorkeimen.
+- Aufgaben dazu: säen, pikieren nach zwei Wochen, die Woche vor dem Auspflanzen abhärten.
+- Die **Fensterbank** zeigt als Bild, was gerade in Töpfen wächst, dazu eine Tabelle mit allen Terminen. Im Pflanzplan erscheint die Vorkultur als heller Balken.
+- **Einkaufsliste:** Samen, Jungpflanzen, Pflanzkartoffeln, Steckzwiebeln, Saatgut in Metern Reihe oder m², sortiert nach dem Termin. Als Tabelle speicherbar und im Druck enthalten.
+
+### 2.7 Fruchtfolge-Assistent
+- Teilt die Beete nach Nährstoffbedarf ein: Starkzehrer (Tomate, Kürbis, Kartoffel, Lauch), Mittelzehrer (Kohlrabi, Möhre, Zwiebel, Salat, Endivie, Basilikum) oder Schwachzehrer (Bohne, Feldsalat, Ringelblume).
+- Er sucht die Verteilung der Beetpläne, die Anbaupausen der Familien einhält und dem Kreis Stark → Mittel → Schwach folgt. Bis zu 7 Beete prüft er vollständig, darüber schrittweise.
+- Er zeigt vier Jahre im Voraus, wo Pausen fehlen würden. Bei anderer Beetgröße wird der Plan nach der Lage im Beet übertragen. Mehrjährige Beete bleiben stehen.
+- Im laufenden Jahr wird der Vorschlag für den Jahreswechsel vorgemerkt. Zu Jahresbeginn lässt er sich sofort übernehmen.
+
+### 2.8 Blattläuse und Nützlinge
+- Läuse vermehren sich bei 17–29 °C ohne Regen am schnellsten. Starkregen ab 8 mm spült sie ab, unter 13 °C nehmen sie ab.
+- Anfälligkeit: Buschbohne 1 (Schwarze Bohnenlaus), Kohlrabi 0,8, Salat 0,7, Endivie 0,5, Kürbis und Kartoffel 0,4, Tomate und Basilikum 0,3.
+- Marienkäfer, Schwebfliegen und Florfliegen folgen der Lausdichte mit Verzug. Blühende Ringelblume, Phacelia und Basilikum fördern sie.
+- Abspritzen mit dem Wasserstrahl wirft zwei Drittel der Läuse ab und stört die Nützlinge wenig. Verlust bis 45 % bei Dauerbefall, meist 0–12 %. In der Beetansicht krabbeln Marienkäfer.
+
+### 2.9 Sichtbares Wetter und Geräusche
+- Regen fällt als Striche, Schnee als Flocken, eine Schneedecke färbt den Rasen weiß.
+- Der Rasen ändert die Farbe mit der Jahreszeit und wird in Trockenphasen strohig.
+- **Geräusche** (aus, bis man sie einschaltet): Regenrauschen und Vogelstimmen im Frühjahr und Sommer, im Browser erzeugt.
+
+### 2.10 Kompostkreislauf
+- Auf den Haufen kommen:
+  - Erntereste: Tomate 8 l, Kürbis 10 l je Pflanze …
+  - Küchenabfälle: etwa 220 l im Jahr.
+  - Herbstlaub vom Apfelbaum.
+- Die Rotte hängt von der Temperatur ab (Q10 = 2, bei 10 °C 0,5 % am Tag). Umsetzen im Frühjahr beschleunigt sie um 30 %. Aus Frischmaterial wird Kompost mit halbem Volumen.
+- „Kompost geben“ (3 l/m²) nimmt reifen Kompost vom Haufen. Reicht er nicht, nennt das Panel die Menge, die zugekauft werden müsste.
+- Der Füllstand ist am Haufen zu sehen, der Vorrat geht ins nächste Jahr mit.
+
+### 2.11 Bedienung und Technik
+- **Desktop:** Das Panel ist breiter (bis 440 px), das Jahresrad lässt sich einklappen. Die Ansichts-Chips passen bei 1280 px in eine Zeile.
+- **App und offline:** Auf GitHub Pages lässt sich der Prototyp als App installieren (Manifest, Symbole) und läuft nach dem ersten Besuch ohne Netz (Service Worker).
+  - three.js r128 liegt dafür in `prototype/lib/` (MIT-Lizenz beigelegt).
+  - `artifact.html` ist dieselbe Seite mit three.js vom CDN für die Ansicht in Claude.
+- **Tests:** `tests/` enthält eine Playwright-Suite für Bedienung, Modellplausibilität und Handy-Ansicht (siehe `tests/README.md`).
+
+## 3. Kalibrierung
 
 | Größe | Vorher | Jetzt | Quelle |
 |---|---|---|---|
@@ -99,16 +175,16 @@ Dieses Dokument beschreibt, was im Prototyp seit Runde 3 dazugekommen ist und wi
 
 Tomate (1,15), Bohne (1,05), Kürbis (1,0), Erdbeere (0,85) und Lauch (1,0) stimmten schon mit FAO-56 überein.
 
-**Ergebnis für das Beispieljahr Ulm 2026:**
-- Tomate etwa 10 kg von 4 Pflanzen (2,5 kg je Pflanze).
-- Kartoffel 7 kg auf 1,44 m².
-- Kürbis 4,4 kg von 2 Hokkaido.
+**Ergebnis für das Beispieljahr Ulm 2026 (Runde 5, mit Krautfäule, Platzbedarf und Blattläusen):**
+- Tomate etwa 8,8 kg von 4 Pflanzen (2,2 kg je Pflanze).
+- Kartoffel 5,3 kg auf 1,44 m² (16 Pflanzen dicht gesetzt, etwa 3,7 kg/m²).
+- Kürbis 2,3 kg von einem Hokkaido.
 - Erdbeeren 3,5 kg.
 - Gießwasser rund 900 l, gut die Hälfte aus der Tonne.
 
 **Noch offen:** Der Stickstoffbedarf je Kultur (z. B. Kohlrabi 180, Kürbis 190 kg N/ha) liegt in der Größenordnung der Düngeempfehlungen. Er ist aber noch nicht Zeile für Zeile gegen die Stickstoffbedarfswerte der DüV (Anlage 4, Tabelle 4) geprüft. Die Tabellen der Landesämter waren aus der Arbeitsumgebung nicht erreichbar.
 
-## 3. Aufbau des Codes
+## 4. Aufbau des Codes
 
 Der Prototyp besteht jetzt aus Modulen unter `prototype/src/`:
 
@@ -121,16 +197,18 @@ Der Prototyp besteht jetzt aus Modulen unter `prototype/src/`:
 | `js/30-garten.js` | Gartendaten, Prüfung, Beete und Felder |
 | `js/40-simulation.js` | Wetter, Licht, Tagessimulation für Wasser, Stickstoff, Krankheiten, Schnecken und Ertrag |
 | `js/50-zustand.js` | Speichern, Laden, Migration |
-| `js/55-…` bis `js/70-…` | Pflanzenbild, 3D-Szene, Tiere, Kamera |
+| `js/55-…` bis `js/70-…` | Pflanzenbild, 3D-Szene, Tiere (Bienen, Igel, Marienkäfer), Wetter und Geräusche (`63-wetter.js`), Kamera |
 | `js/80-panel.js` | Panel |
 | `js/82-editor.js` | Pflanz-Editor, Pinsel, Rückgängig |
 | `js/84-gartenbau.js` | Garten bearbeiten |
 | `js/86-tagebuch.js` | Tagebuch, Export |
+| `js/87-vorkultur.js` | Fensterbank, Einkaufsliste |
 | `js/88-sammeln.js` | Samentüten, Ziele, Jahreswechsel |
+| `js/89-fruchtfolge.js` | Fruchtfolge-Assistent |
 | `js/90-zeit.js` | Jahresrad, Zeitstreifen, Rückblick |
 | `js/95-tour.js` | Tour |
 | `js/99-start.js` | Schleife |
 
-`python3 build.py` (in `prototype/`) fügt alles zu `index.html` zusammen; alle Module teilen sich einen Gültigkeitsbereich.
+`python3 build.py` (in `prototype/`) fügt alles zusammen; alle Module teilen sich einen Gültigkeitsbereich. Es entstehen `index.html` (Pages, App, offline), `artifact.html` (CDN) und `sw.js` mit einer Cache-Version aus dem Inhalt.
 
 Wachstum, Erträge und Prognose bleiben vereinfachte Modellwerte.

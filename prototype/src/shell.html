@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wachstum Prototyp</title>
-<meta name="claude:search" content="Klickbarer Prototyp eines gemütlichen Gartenspiels und Beetplaners in isometrischem 3D: eigener Garten mit Beeten, Standort und Wetter; Tagessimulation von Stickstoff, Wasser, Licht, Krautfäule und Schnecken; Pflanzplan je Feld mit Terminen, Folgekulturen, Pinsel und Ertragsvorschau; mehrere Jahre mit Fruchtfolge; Gartentagebuch mit Modellvergleich, Export als Druck, CSV und Kalender; Samentüten, Ziele, Bienen und Igel.">
+<meta name="claude:search" content="Klickbarer Prototyp eines gemütlichen Gartenspiels und Beetplaners in isometrischem 3D: eigener Garten mit Beeten, Standort, echtem Kalender, Wetter und 7-Tage-Wetterbericht; Tagessimulation von Stickstoff, Wasser, Licht, Wärmesumme, Frost, Krautfäule nach Hutton, Blattläusen mit Nützlingen und Schnecken; Platzbedarf, Sorten, Vorkultur auf der Fensterbank, Einkaufsliste, Fruchtfolge-Assistent und Komposthaufen; Aufgaben zum Abhaken, Gartentagebuch, Export als Druck, CSV und Kalender; Samentüten, Ziele, Bienen, Marienkäfer und Igel.">
+<!--PWA-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -15,7 +16,7 @@ html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:15px/1.45 Manrope,system-ui,sans-serif;overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-#app{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 370px}
+#app{height:100%;display:grid;grid-template-columns:minmax(0,1fr) clamp(370px,28vw,440px)}
 #stage{position:relative;overflow:hidden;background:var(--scene);touch-action:none}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 .top{position:absolute;left:16px;top:10px;right:150px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;pointer-events:none}
@@ -85,7 +86,11 @@ aside{background:var(--panel);border-left:1px solid var(--line);display:flex;fle
 .tabs{display:none}
 .sec{padding:16px 20px;display:flex;flex-direction:column;gap:12px}
 #secPlant{overflow:auto;flex:1}
-#secTime{border-top:1px solid var(--line);flex:none}
+#secTime{border-top:1px solid var(--line);flex:none;position:relative}
+#wheelTog{position:absolute;right:12px;top:8px;width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;padding:0;z-index:1}
+#wheelTog svg{width:16px;height:16px;transition:transform .2s}#secTime.min #wheelTog svg{transform:rotate(180deg)}
+#secTime.min .wheelRow{display:none}#secTime.min{padding-top:46px}
+@media (min-width:821px){.chip{padding:0 9px;gap:6px;font-size:13px}.chips{gap:5px}}
 .kicker{font-size:13px;font-weight:700;color:var(--acc-ink)}
 h2{margin:0;font-size:22px;line-height:1.15;font-weight:800}
 h3{margin:4px 0 0;font-size:14px;font-weight:800}
@@ -229,6 +234,7 @@ table.cmp td+td,table.cmp th+th{text-align:right;font-variant-numeric:tabular-nu
  .top{right:112px}.top h1{font-size:19px}.top .sub{font-size:13px}
  #cubeBox{width:100px}#cube{width:92px;height:92px}.cubeBtns{grid-template-columns:repeat(3,32px)}.cubeBtns button{height:32px}
  #wheel{width:180px;height:180px}
+ #wheelTog{display:none}#secTime.min .wheelRow{display:flex}#secTime.min{padding-top:12px}
  #mStrip{display:none}
  .seeds{grid-template-columns:repeat(2,minmax(0,1fr))}
  #brushBar{bottom:12px}
@@ -289,6 +295,7 @@ table.cmp td+td,table.cmp th+th{text-align:right;font-variant-numeric:tabular-nu
 <div class="tabs" role="tablist"><button role="tab" id="tPlant" aria-selected="true">Auswahl</button><button role="tab" id="tTime" aria-selected="false">Zeit</button></div>
 <section class="sec" id="secPlant" aria-live="polite"></section>
 <section class="sec" id="secTime">
+<button id="wheelTog" aria-expanded="true" aria-controls="wheel" aria-label="Jahresrad einklappen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
 <div class="wheelRow">
 <svg id="wheel" viewBox="-120 -120 240 240" role="slider" aria-label="Jahresrad: Datum ziehen" aria-valuemin="1" aria-valuemax="365" aria-valuenow="141" tabindex="0"></svg>
 <div class="legend" id="legend"></div>
@@ -316,5 +323,6 @@ const $ = (s) => document.querySelector(s);
 /*JS*/
 })();
 </script>
+<!--SW-->
 </body>
 </html>

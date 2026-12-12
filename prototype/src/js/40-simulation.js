@@ -129,6 +129,24 @@ const pheno = (c) => {
 const APH = { B: 1, K: 0.8, S: 0.7, E: 0.5, Q: 0.4, P: 0.4, T: 0.3, b: 0.3, F: 0.2 };
 // Blüten für Nützlinge (Schwebfliegen, Marienkäfer, Florfliegen): Ringelblume, Phacelia, blühendes Basilikum
 const insectary = (p, d) => (p.k === 'M' && d > p.a + 40) || (p.k === 'G' && d > p.m - 12) || (p.k === 'b' && d > p.m - 5);
+// ---------- Komposthaufen ----------
+// Liter Erntereste je Pflanze, Küchenabfälle (~220 l im Jahr), Herbstlaub vom Apfelbaum. Rotte je nach Temperatur (Q10 = 2),
+// bei 10 °C etwa 0,5 % am Tag: aus Frischmaterial wird nach 6–12 Monaten reifer Kompost mit halbem Volumen.
+const RES = { T: 8, Q: 10, P: 2, B: 2, K: 1.5, E: 1, S: 0.8, C: 0.5, Z: 0.3, M: 2, b: 0.5, F: 0.2, L: 0.5 };
+const heapSim = () => {
+  const h0 = st.heap0 && st.heap0[0] === st.year ? st.heap0 : [st.year, 160, 90], R = new Float32Array(368), M = new Float32Array(368), res = new Float32Array(368), use = {};
+  cells.forEach((c) => c.plan.forEach((p) => { const e = Math.min(366, Math.round(endOf(p))); if (RES[p.k] && e >= 1) res[e] += RES[p.k]; }));
+  ACTS.forEach((e) => { if (e.t === 'comp' && (e.y || Y0) === st.year) { const b = BEDS.find((x) => x.id === e.b); if (b) use[e.d] = (use[e.d] || 0) + 3 * b.w * b.d; } });
+  let raw = h0[1], mat = h0[2], buy = 0, turned = ACTS.some((e) => e.t === 'turn' && (e.y || Y0) === st.year);
+  for (let d = 1; d <= 366; d++) {
+    raw += 0.6 + res[d] + (GARD.tree.on && d >= 285 && d <= 320 ? 3 : 0);
+    const tm = (WX.tmax[d] + WX.tmin[d]) / 2, k = 0.005 * Math.pow(2, (Math.max(0, tm) - 10) / 10) * (turned ? 1.3 : 1), m = raw * k;
+    raw -= m; mat += 0.5 * m;
+    if (use[d]) { const t = Math.min(mat, use[d]); mat -= t; buy += use[d] - t; }
+    R[d] = raw; M[d] = mat;
+  }
+  return { raw: R, mat: M, buy };
+};
 const runSim = (o) => {
   o = o || {};
   (o.bed != null ? BEDS[o.bed].cells : cells).forEach(pheno);
@@ -143,7 +161,7 @@ const runSim = (o) => {
   const F = () => list.map(() => new Float32Array(368)), F1 = () => list.map(() => new Float32Array(368).fill(1));
   if (!dry) { ns = F(); nst = F1(); ws = F(); wst = F1(); ls = F1(); hs = F(); sd = F(); vig = F1(); tankA = new Float32Array(368); tapA = new Float32Array(368); fromA = new Float32Array(368); kpA = new Float32Array(368); spA = new Float32Array(368); }
   const cmp = {}, wat = {}, leaf = {}, slug = {}, flc = {}, spr = {};
-  ACTS.forEach((e) => { if ((e.y || Y0) !== y) return; const m = e.t === 'comp' ? cmp : e.t === 'water' ? wat : e.t === 'leaf' ? leaf : e.t === 'fleece' ? flc : e.t === 'spray' ? spr : slug; (m[e.d] = m[e.d] || []).push(e); });
+  ACTS.forEach((e) => { if ((e.y || Y0) !== y || e.t === 'turn') return; const m = e.t === 'comp' ? cmp : e.t === 'water' ? wat : e.t === 'leaf' ? leaf : e.t === 'fleece' ? flc : e.t === 'spray' ? spr : slug; (m[e.d] = m[e.d] || []).push(e); });
   const fleeceOn = {};
   let tank = 160, tapSum = 0, fromSum = 0, kp = 0, sp = 0;
   const give = (b, mm) => { let add = 0; b.cells.forEach((c) => { const q = idx.get(c); if (q == null) return; W[q] += mm; add += mm * CELLA; }); const ft = Math.min(tank, add); tank -= ft; fromSum += ft; tapSum += add - ft; };
@@ -238,7 +256,7 @@ const runSim = (o) => {
   });
   if (o.bed == null) {
     for (let d = 0; d < NSTART; d++) tankA[d] = 160;
-    SIM = { tank: tankA, tap: tapA, from: fromA, kp: kpA, sp: spA, nEnd: list.map((c, q) => N[q]) };
+    SIM = { tank: tankA, tap: tapA, from: fromA, kp: kpA, sp: spA, nEnd: list.map((c, q) => N[q]), heap: heapSim() };
   }
   simVer++;
   return yf;

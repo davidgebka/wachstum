@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wachstum Prototyp</title>
-<meta name="claude:search" content="Klickbarer Prototyp eines gemütlichen Gartenspiels und Beetplaners in isometrischem 3D: eigener Garten mit Beeten, Standort und Wetter; Tagessimulation von Stickstoff, Wasser, Licht, Krautfäule und Schnecken; Pflanzplan je Feld mit Terminen, Folgekulturen, Pinsel und Ertragsvorschau; mehrere Jahre mit Fruchtfolge; Gartentagebuch mit Modellvergleich, Export als Druck, CSV und Kalender; Samentüten, Ziele, Bienen und Igel.">
+<meta name="claude:search" content="Klickbarer Prototyp eines gemütlichen Gartenspiels und Beetplaners in isometrischem 3D: eigener Garten mit Beeten, Standort, echtem Kalender, Wetter und 7-Tage-Wetterbericht; Tagessimulation von Stickstoff, Wasser, Licht, Wärmesumme, Frost, Krautfäule nach Hutton, Blattläusen mit Nützlingen und Schnecken; Platzbedarf, Sorten, Vorkultur auf der Fensterbank, Einkaufsliste, Fruchtfolge-Assistent und Komposthaufen; Aufgaben zum Abhaken, Gartentagebuch, Export als Druck, CSV und Kalender; Samentüten, Ziele, Bienen, Marienkäfer und Igel.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3f8a52">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -15,7 +19,7 @@ html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:15px/1.45 Manrope,system-ui,sans-serif;overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-#app{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 370px}
+#app{height:100%;display:grid;grid-template-columns:minmax(0,1fr) clamp(370px,28vw,440px)}
 #stage{position:relative;overflow:hidden;background:var(--scene);touch-action:none}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 .top{position:absolute;left:16px;top:10px;right:150px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;pointer-events:none}
@@ -85,7 +89,11 @@ aside{background:var(--panel);border-left:1px solid var(--line);display:flex;fle
 .tabs{display:none}
 .sec{padding:16px 20px;display:flex;flex-direction:column;gap:12px}
 #secPlant{overflow:auto;flex:1}
-#secTime{border-top:1px solid var(--line);flex:none}
+#secTime{border-top:1px solid var(--line);flex:none;position:relative}
+#wheelTog{position:absolute;right:12px;top:8px;width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;padding:0;z-index:1}
+#wheelTog svg{width:16px;height:16px;transition:transform .2s}#secTime.min #wheelTog svg{transform:rotate(180deg)}
+#secTime.min .wheelRow{display:none}#secTime.min{padding-top:46px}
+@media (min-width:821px){.chip{padding:0 9px;gap:6px;font-size:13px}.chips{gap:5px}}
 .kicker{font-size:13px;font-weight:700;color:var(--acc-ink)}
 h2{margin:0;font-size:22px;line-height:1.15;font-weight:800}
 h3{margin:4px 0 0;font-size:14px;font-weight:800}
@@ -229,6 +237,7 @@ table.cmp td+td,table.cmp th+th{text-align:right;font-variant-numeric:tabular-nu
  .top{right:112px}.top h1{font-size:19px}.top .sub{font-size:13px}
  #cubeBox{width:100px}#cube{width:92px;height:92px}.cubeBtns{grid-template-columns:repeat(3,32px)}.cubeBtns button{height:32px}
  #wheel{width:180px;height:180px}
+ #wheelTog{display:none}#secTime.min .wheelRow{display:flex}#secTime.min{padding-top:12px}
  #mStrip{display:none}
  .seeds{grid-template-columns:repeat(2,minmax(0,1fr))}
  #brushBar{bottom:12px}
@@ -289,6 +298,7 @@ table.cmp td+td,table.cmp th+th{text-align:right;font-variant-numeric:tabular-nu
 <div class="tabs" role="tablist"><button role="tab" id="tPlant" aria-selected="true">Auswahl</button><button role="tab" id="tTime" aria-selected="false">Zeit</button></div>
 <section class="sec" id="secPlant" aria-live="polite"></section>
 <section class="sec" id="secTime">
+<button id="wheelTog" aria-expanded="true" aria-controls="wheel" aria-label="Jahresrad einklappen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
 <div class="wheelRow">
 <svg id="wheel" viewBox="-120 -120 240 240" role="slider" aria-label="Jahresrad: Datum ziehen" aria-valuemin="1" aria-valuemax="365" aria-valuenow="141" tabindex="0"></svg>
 <div class="legend" id="legend"></div>
@@ -309,7 +319,7 @@ table.cmp td+td,table.cmp th+th{text-align:right;font-variant-numeric:tabular-nu
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="tour" hidden role="dialog" aria-labelledby="tourT"><div id="tourHole"></div><div id="tourBox"><b id="tourT"></b><p id="tourX"></p><span id="tourN"></span><button id="tourSkip">Überspringen</button><button id="tourNext">Weiter</button></div></div>
 <div id="print"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="lib/three.min.js"></script>
 <script>
 (() => {
 const $ = (s) => document.querySelector(s);
@@ -688,7 +698,7 @@ const evOfBed = (b) => {
 let taskCache = null;
 const genTasks = () => {
   if (taskCache && taskCache.v === planVer) return taskCache.t;
-  const out = [{ a: 128, e: 135, b: -1, t: 'Eisheiligen: Vlies für die Nacht bereitlegen' }], seen = {};
+  const out = [{ a: 128, e: 135, b: -1, t: 'Eisheiligen: Vlies für die Nacht bereitlegen' }, { a: 70, e: 100, b: -1, t: 'Komposthaufen umsetzen: lockert, bringt Luft, die Rotte geht schneller', act: 'turn', heap: 1 }], seen = {};
   const add = (t) => { const id = t.b + t.t + Math.round(t.a / 5); if (seen[id]) return; seen[id] = 1; out.push(t); };
   BEDS.forEach((b) => b.cells.forEach((c) => c.plan.forEach((p, pi) => {
     const nm = nmK(p.k), anc = { a: p.a, m: p.m, null: 0 };
@@ -838,6 +848,24 @@ const pheno = (c) => {
 const APH = { B: 1, K: 0.8, S: 0.7, E: 0.5, Q: 0.4, P: 0.4, T: 0.3, b: 0.3, F: 0.2 };
 // Blüten für Nützlinge (Schwebfliegen, Marienkäfer, Florfliegen): Ringelblume, Phacelia, blühendes Basilikum
 const insectary = (p, d) => (p.k === 'M' && d > p.a + 40) || (p.k === 'G' && d > p.m - 12) || (p.k === 'b' && d > p.m - 5);
+// ---------- Komposthaufen ----------
+// Liter Erntereste je Pflanze, Küchenabfälle (~220 l im Jahr), Herbstlaub vom Apfelbaum. Rotte je nach Temperatur (Q10 = 2),
+// bei 10 °C etwa 0,5 % am Tag: aus Frischmaterial wird nach 6–12 Monaten reifer Kompost mit halbem Volumen.
+const RES = { T: 8, Q: 10, P: 2, B: 2, K: 1.5, E: 1, S: 0.8, C: 0.5, Z: 0.3, M: 2, b: 0.5, F: 0.2, L: 0.5 };
+const heapSim = () => {
+  const h0 = st.heap0 && st.heap0[0] === st.year ? st.heap0 : [st.year, 160, 90], R = new Float32Array(368), M = new Float32Array(368), res = new Float32Array(368), use = {};
+  cells.forEach((c) => c.plan.forEach((p) => { const e = Math.min(366, Math.round(endOf(p))); if (RES[p.k] && e >= 1) res[e] += RES[p.k]; }));
+  ACTS.forEach((e) => { if (e.t === 'comp' && (e.y || Y0) === st.year) { const b = BEDS.find((x) => x.id === e.b); if (b) use[e.d] = (use[e.d] || 0) + 3 * b.w * b.d; } });
+  let raw = h0[1], mat = h0[2], buy = 0, turned = ACTS.some((e) => e.t === 'turn' && (e.y || Y0) === st.year);
+  for (let d = 1; d <= 366; d++) {
+    raw += 0.6 + res[d] + (GARD.tree.on && d >= 285 && d <= 320 ? 3 : 0);
+    const tm = (WX.tmax[d] + WX.tmin[d]) / 2, k = 0.005 * Math.pow(2, (Math.max(0, tm) - 10) / 10) * (turned ? 1.3 : 1), m = raw * k;
+    raw -= m; mat += 0.5 * m;
+    if (use[d]) { const t = Math.min(mat, use[d]); mat -= t; buy += use[d] - t; }
+    R[d] = raw; M[d] = mat;
+  }
+  return { raw: R, mat: M, buy };
+};
 const runSim = (o) => {
   o = o || {};
   (o.bed != null ? BEDS[o.bed].cells : cells).forEach(pheno);
@@ -852,7 +880,7 @@ const runSim = (o) => {
   const F = () => list.map(() => new Float32Array(368)), F1 = () => list.map(() => new Float32Array(368).fill(1));
   if (!dry) { ns = F(); nst = F1(); ws = F(); wst = F1(); ls = F1(); hs = F(); sd = F(); vig = F1(); tankA = new Float32Array(368); tapA = new Float32Array(368); fromA = new Float32Array(368); kpA = new Float32Array(368); spA = new Float32Array(368); }
   const cmp = {}, wat = {}, leaf = {}, slug = {}, flc = {}, spr = {};
-  ACTS.forEach((e) => { if ((e.y || Y0) !== y) return; const m = e.t === 'comp' ? cmp : e.t === 'water' ? wat : e.t === 'leaf' ? leaf : e.t === 'fleece' ? flc : e.t === 'spray' ? spr : slug; (m[e.d] = m[e.d] || []).push(e); });
+  ACTS.forEach((e) => { if ((e.y || Y0) !== y || e.t === 'turn') return; const m = e.t === 'comp' ? cmp : e.t === 'water' ? wat : e.t === 'leaf' ? leaf : e.t === 'fleece' ? flc : e.t === 'spray' ? spr : slug; (m[e.d] = m[e.d] || []).push(e); });
   const fleeceOn = {};
   let tank = 160, tapSum = 0, fromSum = 0, kp = 0, sp = 0;
   const give = (b, mm) => { let add = 0; b.cells.forEach((c) => { const q = idx.get(c); if (q == null) return; W[q] += mm; add += mm * CELLA; }); const ft = Math.min(tank, add); tank -= ft; fromSum += ft; tapSum += add - ft; };
@@ -947,7 +975,7 @@ const runSim = (o) => {
   });
   if (o.bed == null) {
     for (let d = 0; d < NSTART; d++) tankA[d] = 160;
-    SIM = { tank: tankA, tap: tapA, from: fromA, kp: kpA, sp: spA, nEnd: list.map((c, q) => N[q]) };
+    SIM = { tank: tankA, tap: tapA, from: fromA, kp: kpA, sp: spA, nEnd: list.map((c, q) => N[q]), heap: heapSim() };
   }
   simVer++;
   return yf;
@@ -1017,7 +1045,7 @@ const loadSaved = () => {
     ACTS = (sv.compost || []).map((e) => ({ t: 'comp', b: OLDID[e.b], d: e.d, y: Y0 })).concat((sv.watering || []).map((e) => ({ t: 'water', b: OLDID[e.b], d: e.d, mm: e.mm || 10, y: Y0 })));
   } else {
     GARD = sv.gard; buildModel(); ACTS = sv.acts || []; CARRY = sv.carry || {}; HIST = sv.hist || {}; JOUR = sv.jour || [];
-    ['year', 'seenY', 'hedgehog', 'tour', 'yrs', 'goals', 'seeds', 'hour', 'realCal', 'done', 'vpick', 'rotNext'].forEach((k) => { if (sv.st && sv.st[k] != null) st[k] = sv.st[k]; });
+    ['year', 'seenY', 'hedgehog', 'tour', 'yrs', 'goals', 'seeds', 'hour', 'realCal', 'done', 'vpick', 'rotNext', 'heap0', 'wheelMin'].forEach((k) => { if (sv.st && sv.st[k] != null) st[k] = sv.st[k]; });
   }
   autoWater = sv.autoWater !== false;
   st.speed = sv.speed != null ? sv.speed : st.speed; st.seen = sv.seen || sv.day || TODAY;
@@ -1034,18 +1062,19 @@ const loadSaved = () => {
 // Eingriffe und Tagebuch prüfen (aus Speicher oder importierter Datei)
 const sanData = () => {
   const okB = (b) => typeof b === 'string' && /^[A-Za-z0-9]{1,5}$/.test(b);
-  ACTS = (Array.isArray(ACTS) ? ACTS : []).filter((e) => e && ['comp', 'water', 'leaf', 'slug', 'fleece', 'spray'].includes(e.t) && okB(e.b) && Number.isFinite(+e.d)).map((e) => ({ t: e.t, b: e.b, d: +e.d, y: Math.round(fin(e.y, 2000, 2200, Y0)), mm: e.mm != null ? fin(e.mm, 1, 60, 10) : undefined }));
+  ACTS = (Array.isArray(ACTS) ? ACTS : []).filter((e) => e && ['comp', 'water', 'leaf', 'slug', 'fleece', 'spray', 'turn'].includes(e.t) && okB(e.b) && Number.isFinite(+e.d)).map((e) => ({ t: e.t, b: e.b, d: +e.d, y: Math.round(fin(e.y, 2000, 2200, Y0)), mm: e.mm != null ? fin(e.mm, 1, 60, 10) : undefined }));
   JOUR = (Array.isArray(JOUR) ? JOUR : []).filter((j) => j && ['harvest', 'work', 'note'].includes(j.t) && Number.isFinite(+j.d)).map((j) => ({ t: j.t, d: Math.round(fin(j.d, 1, 366, 1)), y: Math.round(fin(j.y, 2000, 2200, Y0)), b: okB(j.b) ? j.b : undefined, k: CROP[j.k] ? j.k : undefined, kg: j.kg != null ? fin(j.kg, 0, 1000, 0) : undefined, txt: j.txt != null ? String(j.txt).slice(0, 300) : undefined })).filter((j) => j.t !== 'harvest' || j.k);
   const C2 = {}, H2 = {}, okK = (k) => /^[A-Za-z0-9]{1,5}:\d{1,2},\d{1,2}$/.test(k);
   if (CARRY && typeof CARRY === 'object') Object.entries(CARRY).forEach(([k, v]) => { if (okK(k) && Array.isArray(v)) C2[k] = [Math.round(fin(v[0], 2000, 2200, Y0)), fin(v[1], 0, 300, 0)]; });
   if (HIST && typeof HIST === 'object') Object.entries(HIST).forEach(([k, v]) => { if (okK(k) && Array.isArray(v)) H2[k] = v.filter(Array.isArray).slice(-6).map((e) => [Math.round(fin(e[0], 2000, 2200, Y0)), cleanTxt(e[1], 80)]); });
   CARRY = C2; HIST = H2;
   st.year = Math.round(fin(st.year, 2000, 2200, Y0)); st.seenY = Math.round(fin(st.seenY, 2000, 2200, st.year));
-  st.realCal = !!st.realCal;
+  st.realCal = !!st.realCal; st.wheelMin = !!st.wheelMin;
   Object.keys(REALWX).forEach((k) => { const o = REALWX[k], arr = (a) => (Array.isArray(a) ? a.slice(0, 366).map((v) => (v == null || !Number.isFinite(+v) ? null : Math.max(-60, Math.min(500, +v)))) : []); if (!/^[a-z]{2,12}\d{4}$/.test(k) || !o || typeof o !== 'object') { delete REALWX[k]; return; } REALWX[k] = { rain: arr(o.rain), tmax: arr(o.tmax), tmin: arr(o.tmin), et0: arr(o.et0), hum: arr(o.hum), to: Math.round(fin(o.to, 0, 366, 0)), fc: Math.round(fin(o.fc, 0, 366, 0)) }; });
   ['yrs', 'goals', 'seeds', 'done', 'vpick'].forEach((k) => { if (!st[k] || typeof st[k] !== 'object' || Array.isArray(st[k])) st[k] = {}; });
   Object.keys(st.seeds).forEach((k) => { if (!CROP[k]) delete st.seeds[k]; });
   if (st.rotNext && (typeof st.rotNext !== 'object' || Object.entries(st.rotNext).some(([a, b]) => !/^[A-Za-z0-9]{1,5}$/.test(a) || typeof b !== 'string' || !/^[A-Za-z0-9]{1,5}$/.test(b)))) st.rotNext = null;
+  st.heap0 = Array.isArray(st.heap0) && st.heap0.length === 3 ? [Math.round(fin(st.heap0[0], 2000, 2200, Y0)), fin(st.heap0[1], 0, 5000, 160), fin(st.heap0[2], 0, 5000, 90)] : null;
   Object.keys(st.vpick).forEach((k) => { if (!varOf(k, st.vpick[k])) delete st.vpick[k]; });
   Object.keys(st.done).forEach((k) => { const v = st.done[k]; if (k.length > 160 || !Number.isFinite(+v) || +k.slice(0, 4) < st.year - 1) delete st.done[k]; else st.done[k] = Math.round(fin(v, 1, 366, 1)); });
 };
@@ -1054,7 +1083,7 @@ LAT = locNow().lat * Math.PI / 180; WX = genWX(st.year, GARD.loc);
 const snapState = () => ({ st: Object.assign({}, st, { edit: false, gedit: false }), gard: packGarden(), acts: ACTS, autoWater, carry: CARRY, hist: HIST, jour: JOUR, realwx: REALWX });
 const save = () => {
   if (!store) return;
-  try { const s = snapState(); store.setItem(SKEY, JSON.stringify({ v: 2, t: Date.now(), day: st.day, speed: st.speed, seen: st.seen, autoWater, gard: s.gard, acts: ACTS, carry: CARRY, hist: HIST, jour: JOUR, st: { year: st.year, seenY: st.seenY, realCal: st.realCal, done: st.done, vpick: st.vpick, rotNext: st.rotNext, hedgehog: st.hedgehog, tour: st.tour, yrs: st.yrs, goals: st.goals, seeds: st.seeds, hour: st.hour } })); } catch (e) { /* voll oder gesperrt */ }
+  try { const s = snapState(); store.setItem(SKEY, JSON.stringify({ v: 2, t: Date.now(), day: st.day, speed: st.speed, seen: st.seen, autoWater, gard: s.gard, acts: ACTS, carry: CARRY, hist: HIST, jour: JOUR, st: { year: st.year, seenY: st.seenY, realCal: st.realCal, done: st.done, vpick: st.vpick, rotNext: st.rotNext, heap0: st.heap0, wheelMin: !!st.wheelMin, hedgehog: st.hedgehog, tour: st.tour, yrs: st.yrs, goals: st.goals, seeds: st.seeds, hour: st.hour } })); } catch (e) { /* voll oder gesperrt */ }
 };
 window.claude?.hot?.snapshot?.(snapState);
 let cutVer = 0;
@@ -1208,6 +1237,8 @@ const branches = new THREE.Group(); branches.position.y = 1.6; treeG.add(branche
 const appleM = lam(0xd8402e); const apples = new THREE.Group(); crown.add(apples);
 seed = 31; for (let q = 0; q < 14; q++) { const th = rnd() * Math.PI * 2, ph = 0.3 + rnd() * 1.6, v = new THREE.Vector3(Math.cos(th) * Math.sin(ph), Math.cos(ph) * 0.8, Math.sin(th) * Math.sin(ph)).multiplyScalar(0.9); const m = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), appleM); m.position.copy(v); apples.add(m); }
 const compM = lam(0xffffff, { map: woodT }), heap = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.65, 0.85), [compM, compM, lam(0x5a4331), compM, compM, compM]); heap.position.set(GARD.heap.x, 0.325, GARD.heap.z); propsG.add(heap);
+// Füllstand: ein Hügel über dem Kasten, frisch grünbraun, reif fast schwarz
+const heapMound = new THREE.Mesh(new THREE.SphereGeometry(0.36, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshLambertMaterial({ color: 0x6b5a34 })); heapMound.position.set(0, 0.325, 0); heap.add(heapMound);
 const SHED = { x: GARD.shed.x, z: GARD.shed.z }, BARREL = { x: GARD.shed.x + 0.82, z: GARD.shed.z + 0.1 };
 const shedG = new THREE.Group(); shedG.position.set(SHED.x, 0, SHED.z); propsG.add(shedG);
 const shedM = lam(0xffffff, { map: woodT });
@@ -1427,6 +1458,60 @@ const animCritters = (t) => {
     hog.material.rotation = 0; hog.scale.x = (Math.sin(aa) > 0 ? -1 : 1) * 0.34 * (st.lvl === 'garden' ? 1 : 0.8);
   }
 };
+// ---------- Sichtbares Wetter: Regen, Schnee, Jahreszeit und Geräusche ----------
+const NDROP = 420;
+const rainPos = new Float32Array(NDROP * 6), rainGeo = new THREE.BufferGeometry(); rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos, 3));
+const rainL = new THREE.LineSegments(rainGeo, new THREE.LineBasicMaterial({ color: 0x55799a, transparent: true, opacity: 0.7, depthWrite: false })); rainL.frustumCulled = false; rainL.visible = false; scene.add(rainL);
+const snowPos = new Float32Array(NDROP * 3), snowGeo = new THREE.BufferGeometry(); snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPos, 3));
+const snowP = new THREE.Points(snowGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 3.2, sizeAttenuation: false, transparent: true, opacity: 0.95, depthWrite: false })); snowP.frustumCulled = false; snowP.visible = false; scene.add(snowP);
+const DROPS = []; { let s = 7; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; for (let q = 0; q < NDROP; q++) DROPS.push({ u: r(), v: r(), y: r() * 3, p: r() }); }
+const wxNow = { rain: 0, snow: 0, cover: 0, n: 0 };
+// Schneedecke: Schnee fällt bei Höchstwerten unter 2 °C, taut ab 3 °C mit etwa 4 mm Wasser je Grad und Tag
+const snowCover = (d) => { let c = 0; for (let q = Math.max(1, d - 40); q <= d; q++) { const tx = WX.tmax[q]; if (tx < 2 && WX.rain[q] > 0.3) c += WX.rain[q]; else if (tx > 3) c = Math.max(0, c - 4 * (tx - 3)); } return Math.min(1, c / 12); };
+// Rasenfarbe: Frühjahr frisch, Hochsommer bei Trockenheit strohig, Herbst matt, Winter grau
+const LAWNC = { win: new THREE.Color(0xa7b597), spr: new THREE.Color(0xb3d98a), sum: new THREE.Color(0xb9d39a), dry: new THREE.Color(0xd2cc8c), aut: new THREE.Color(0xb5b886) }, SIDEC = new THREE.Color(0x8fa970), WHITE = new THREE.Color(0xf4f6f8), tmpC = new THREE.Color();
+const updWeather = (d) => {
+  const dd = dI(d), r = WX.rain[dd], tx = WX.tmax[dd];
+  wxNow.snow = tx < 2 && r > 0.3 ? Math.min(1, r / 6) : 0; wxNow.rain = !wxNow.snow && r >= 1 ? Math.min(1, r / 12) : 0; wxNow.cover = snowCover(dd);
+  let r14 = 0, e14 = 0; for (let q = Math.max(1, dd - 13); q <= dd; q++) { r14 += WX.rain[q]; e14 += WX.et0[q]; }
+  const drought = cl01((e14 - r14 - 25) / 35), u = (a, b) => SS(a, b, dd);
+  tmpC.copy(LAWNC.win).lerp(LAWNC.spr, u(60, 110)); if (dd > 150) tmpC.lerp(LAWNC.sum, u(150, 180)); if (dd > 150 && dd < 280) tmpC.lerp(LAWNC.dry, drought * 0.85); if (dd > 260) tmpC.lerp(LAWNC.aut, u(260, 300)); if (dd > 320) tmpC.lerp(LAWNC.win, u(320, 350));
+  tmpC.lerp(WHITE, wxNow.cover * 0.9); lawnMats[0].color.copy(tmpC); lawnMats[1].color.copy(SIDEC).lerp(WHITE, wxNow.cover * 0.3);
+  const solo = st.roots; rainL.visible = !!wxNow.rain && !solo; snowP.visible = !!wxNow.snow && !solo;
+  wxNow.n = Math.round(NDROP * Math.max(wxNow.rain, wxNow.snow * 0.8) + (wxNow.rain || wxNow.snow ? 60 : 0)); wxNow.n = Math.min(NDROP, wxNow.n);
+  rainGeo.setDrawRange(0, wxNow.n * 2); snowGeo.setDrawRange(0, wxNow.n);
+  sndUpd();
+  if (SIM && SIM.heap) { const r = SIM.heap.raw[dd], m = SIM.heap.mat[dd], v = r + m; heapMound.visible = v > 20; heapMound.scale.set(1, Math.max(0.05, Math.min(0.55, v / 900)), 1); heapMound.material.color.set(0x7a6a3a).lerp(tmpC.set(0x3a2a1c), cl01(m / Math.max(1, v) * 1.6)); }
+};
+const animWeather = (t, dt) => {
+  if (!rainL.visible && !snowP.visible) return;
+  const g = st.lvl === 'garden', bx = g ? LAWN.x : BEDS[st.bed].x, bz = g ? LAWN.z : BEDS[st.bed].z, w = g ? LAWN.w : 3, dp = g ? LAWN.d : 2.4, top = g ? 3.2 : 1.8;
+  const n = wxNow.n, rain = rainL.visible;
+  for (let q = 0; q < n; q++) {
+    const o = DROPS[q]; o.y -= (rain ? 5.5 + o.p * 2 : 0.45 + o.p * 0.3) * dt; if (o.y < 0) { o.y += top; o.u = (o.u + 0.618) % 1; }
+    const x = bx + (o.u - 0.5) * w + (rain ? 0 : Math.sin(t * 0.001 + o.p * 9) * 0.08), z = bz + (o.v - 0.5) * dp;
+    if (rain) { const i = q * 6; rainPos[i] = x; rainPos[i + 1] = o.y + 0.18; rainPos[i + 2] = z; rainPos[i + 3] = x + 0.015; rainPos[i + 4] = o.y; rainPos[i + 5] = z; }
+    else { const i = q * 3; snowPos[i] = x; snowPos[i + 1] = o.y; snowPos[i + 2] = z; }
+  }
+  if (rain) rainGeo.attributes.position.needsUpdate = true; else snowGeo.attributes.position.needsUpdate = true;
+};
+// Geräusche (aus, bis man sie einschaltet): Regenrauschen und Vogelstimmen, alles im Browser erzeugt
+let AC = null, rainG = null, birdT = 0;
+const sndInit = () => {
+  if (AC) return; const C = window.AudioContext || window.webkitAudioContext; if (!C) return; AC = new C();
+  const buf = AC.createBuffer(1, AC.sampleRate * 2, AC.sampleRate), ch = buf.getChannelData(0); let b0 = 0; for (let i = 0; i < ch.length; i++) { b0 = 0.97 * b0 + 0.03 * (Math.random() * 2 - 1); ch[i] = (Math.random() * 2 - 1) * 0.5 + b0 * 3; }
+  const src = AC.createBufferSource(); src.buffer = buf; src.loop = true; const f = AC.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 2400; rainG = AC.createGain(); rainG.gain.value = 0; src.connect(f); f.connect(rainG); rainG.connect(AC.destination); src.start();
+};
+const chirp = () => {
+  const t0 = AC.currentTime, n = 2 + Math.floor(Math.random() * 4), base = 2600 + Math.random() * 1800;
+  for (let q = 0; q < n; q++) { const o = AC.createOscillator(), g = AC.createGain(), t = t0 + q * (0.09 + Math.random() * 0.05); o.type = 'sine'; o.frequency.setValueAtTime(base, t); o.frequency.exponentialRampToValueAtTime(base * (1.2 + Math.random() * 0.4), t + 0.06); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.035, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0005, t + 0.08); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + 0.1); }
+};
+const sndUpd = () => { if (!AC || !rainG) return; rainG.gain.setTargetAtTime(st.sound && wxNow.rain ? 0.015 + 0.07 * wxNow.rain : 0, AC.currentTime, 0.4); };
+const sndTick = (now) => {
+  if (!st.sound || !AC || now < birdT) return; birdT = now + 1800 + Math.random() * 4200;
+  const d = Math.floor(st.day); if (d > 70 && d < 230 && !wxNow.rain && !wxNow.snow && WX.tmax[dI(d)] > 6 && !document.hidden) chirp();
+};
+const toggleSound = () => { st.sound = !st.sound; if (st.sound) { sndInit(); if (AC && AC.state === 'suspended') AC.resume(); } sndUpd(); renderPanel(); };
 // ---------- Aktualisieren ----------
 const setVis = (c) => { const elOn = st.el > 60 ? Math.min(1, (st.el - 60) / 15) : 0, fd = c.b.fade; const on = !!c.look && c.show; c.spr.material.opacity = (1 - elOn) * fd; c.topm.material.opacity = elOn * fd; if (c.stake) { c.stake.material.transparent = fd < 1; c.stake.material.opacity = fd; } c.topm.visible = elOn > 0.01 && on; c.spr.visible = elOn < 0.99 && on; c.blob.material.opacity = 1 - elOn * 0.6; };
 let lastDay = -1, lastKey = '';
@@ -1495,7 +1580,7 @@ const refresh = (force, quiet) => {
   BEDS.forEach((b) => drawSoil(b, big));
   if (solo) drawRoots(solo, d);
   BEDS.forEach((b) => { const vis = !solo || b === solo; b.box.visible = vis && !solo; b.top.visible = vis; b.rootBox.visible = b === solo; b.roofM.visible = b.roof && !solo; b.collarRing.visible = b.collar && !solo; });
-  updCritters(d);
+  updCritters(d); updWeather(d);
   groundG.visible = propsG.visible = !solo;
   const sc = cells[st.sel]; selRing.position.set(sc.x, sc.b.h + 0.006, sc.z); selRing.visible = !quiet && sc.show;
   { const p = phaseOf(sc, Math.floor(d)), pi = p ? sc.plan.indexOf(p) : -1, y = pi >= 0 && sc.ys && sc.ys[pi]; spaceRing.visible = !quiet && sc.show && st.lvl !== 'garden' && !!p && !!SPC[p.k];
@@ -1776,9 +1861,10 @@ const renderGarden = (d) => {
   if (st.water) h += '<div class="note">Hochbeete trocknen am schnellsten aus: wenig Speicher, warme Seitenwände. Mulch bremst die Verdunstung.' + ok('plausibel') + '</div>';
   if (st.soil) h += '<div class="note">Stickstoff ist knapp, wo Starkzehrer (Tomate, Kürbis, Kohl, Lauch) dicht stehen. Bohnen geben nach der Ernte Stickstoff ab, Phacelia hält ihn über den Winter im Beet.' + ok('belegt') + '</div>';
   if (st.sun) h += '<div class="note">Licht zählt für den Ertrag: Unter etwa drei Viertel der freien Sonne verlieren Tomate und Kürbis deutlich, Salat und Feldsalat kaum (Rechnung für ' + locNow().n + ', ' + locNow().lat.toFixed(1).replace('.', ',') + '° N).' + ok('plausibel') + '</div>';
+  if (SIM.heap) { const hp = SIM.heap, dd2 = dI(d); h += actRow('Komposthaufen', Math.round(hp.mat[dd2]) + ' l reifer Kompost, ' + Math.round(hp.raw[dd2]) + ' l rotten noch. Erntereste, Küchenabfälle und Herbstlaub kommen dazu; warm rottet es schneller.' + (hp.buy > 0 ? ' Für die Kompostgaben dieses Jahr fehlen ' + Math.round(hp.buy) + ' l, die zugekauft werden.' : '') + ok('plausibel'), 'turnheap', 'Umsetzen'); }
   { const sn = sillNow(d), soon = preGroups().filter((o) => o.s > d && o.s <= d + 14); if (sn.length || soon.length) h += actRow('Fensterbank', (sn.length ? sn.map((o) => o.n + ' × ' + nmK(o.k)).join(', ') + ' in Töpfen' : '') + (soon.length ? (sn.length ? '. Bald: ' : 'Bald säen: ') + soon.map((o) => nmK(o.k) + ' ab ' + fmt(o.s)).join(', ') : '') + '.', 'sill', 'Ansehen'); }
   if (d >= 290) h += actRow('Gartenjahr abschließen', 'Bilanz ziehen und das Jahr ' + (st.year + 1) + ' planen. Der Boden merkt sich Stickstoff und Fruchtfolge.', 'nextYear', 'Nächstes Jahr');
-  h += '<div class="btnrow"><button class="btn ghost" data-act="gedit">Garten bearbeiten</button><button class="btn ghost" data-act="jour">Tagebuch</button><button class="btn ghost" data-act="coll">Samentüten & Ziele</button><button class="btn ghost" data-act="rot">Fruchtfolge</button><button class="btn ghost" data-act="shop">Einkaufsliste</button><button class="btn ghost" data-act="sill">Fensterbank</button><button class="btn ghost" data-act="export">Exportieren</button><button class="btn ghost" data-act="tour">Kurze Tour</button></div>';
+  h += '<div class="btnrow"><button class="btn ghost" data-act="gedit">Garten bearbeiten</button><button class="btn ghost" data-act="jour">Tagebuch</button><button class="btn ghost" data-act="coll">Samentüten & Ziele</button><button class="btn ghost" data-act="rot">Fruchtfolge</button><button class="btn ghost" data-act="shop">Einkaufsliste</button><button class="btn ghost" data-act="sill">Fensterbank</button><button class="btn ghost" data-act="export">Exportieren</button><button class="btn ghost" data-act="sound" aria-pressed="' + !!st.sound + '">Geräusche ' + (st.sound ? 'an' : 'aus') + '</button><button class="btn ghost" data-act="tour">Kurze Tour</button></div>';
   h += '<div class="note">Ziehen dreht und kippt, Mausrad oder zwei Finger zoomen. Ein Beet antippen geht hinein.</div>';
   h += '<button class="btn ghost" data-act="reset" style="align-self:flex-start">Beispielgarten zurücksetzen</button>';
   return h;
@@ -1825,14 +1911,14 @@ const frostHorizon = (d) => (WX.real ? Math.max(0, Math.min(10, (WX.fcTo || WX.r
 const frostAhead = (b, d) => { const h = frostHorizon(d); for (let q = Math.max(1, d); q <= Math.min(365, d + h); q++) { if (WX.tmin[q] >= 0.5 || q > 190) continue; if (b.cells.some((c) => { const p = phaseOf(c, q); return p && (FROSTK[p.k] || 0) >= 0.5; })) return [q, WX.tmin[q]]; } return null; };
 const fleeceOnAt = (b, d) => actsOf('fleece', b.id, st.year).some((e) => d >= e.d && d - e.d < 5);
 const actionsBox = (b, d) => {
-  const nm = { comp: 'Kompost', water: 'Gießen', leaf: 'Blätter entfernt', slug: 'Schnecken gesammelt', fleece: 'Vlies', spray: 'Blattläuse abgespritzt' };
+  const nm = { comp: 'Kompost', water: 'Gießen', leaf: 'Blätter entfernt', slug: 'Schnecken gesammelt', fleece: 'Vlies', spray: 'Blattläuse abgespritzt', turn: 'Kompost umgesetzt' };
   const lst = ACTS.filter((e) => e.b === b.id && (e.y || Y0) === st.year).sort((x, y) => x.d - y.d);
   const when = d === tod() ? 'heute' : 'am ' + fmt(d), lit = Math.round(10 * b.w * b.d);
   const hasT = b.cells.some((c) => c.plan.some((p) => p.k === 'T')), sick = b.cells.some((c) => c.hs[dI(d)] > 0.02 && phaseOf(c, d) && phaseOf(c, d).k === 'T');
   let h = '<h3>Eingreifen ' + when + '</h3>';
   const fa = frostAhead(b, d);
   if (fa || fleeceOnAt(b, d)) h += actRow('Vlies auflegen', (fa ? 'Frost bis ' + fa[1].toFixed(0).replace('-', '−') + ' °C in der Nacht zum ' + fmt(fa[0]) + ' erwartet. ' : 'Liegt gerade. ') + 'Vlies hält etwa 2,5 Grad ab und bleibt fünf Nächte liegen.' + ok('belegt'), 'fleece', fleeceOnAt(b, d) ? 'Liegt' : 'Auflegen', '#6f8aa0');
-  h += actRow('Kompost geben', 'etwa 3 l/m², in zwei Monaten werden rund 60 kg N/ha pflanzenverfügbar.', 'comp', 'Kompost');
+  h += actRow('Kompost geben', 'etwa 3 l/m² (' + Math.round(3 * b.w * b.d) + ' l vom Haufen, dort ' + (SIM.heap ? Math.round(SIM.heap.mat[dI(d)]) : 0) + ' l reif), in zwei Monaten werden rund 60 kg N/ha pflanzenverfügbar.', 'comp', 'Kompost');
   h += actRow('Gießen', '10 l/m², für dieses Beet ' + lit + ' l. Erst aus der Regentonne, dann Leitungswasser.', 'water', 'Gießen', '#3f7fae');
   if (hasT) h += actRow('Regendach über den Tomaten', 'hält die Blätter trocken, Krautfäule bricht viel seltener aus.' + ok('belegt'), 'roof', b.roof ? 'Dach steht' : 'Aufstellen', null, b.roof);
   if (sick) h += actRow('Kranke Blätter entfernen', 'bremst die Ausbreitung der Krautfäule, heilt aber nicht.' + ok('plausibel'), 'leaf', 'Entfernen', '#8a6a3c');
@@ -1911,12 +1997,13 @@ ACT.taskDone = (el) => {
   else {
     st.done[k] = d; goal('abhaken');
     const a = el.dataset.a; // Pflegeaufgaben wirken gleich im Modell, wie im Feld-Menü
-    if (a && b && !ACTS.some((e) => e.t === a && e.b === b && e.d === d && e.y === st.year)) { ACTS.push(Object.assign({ t: a, b, d, y: st.year }, a === 'water' ? { mm: 10 } : {})); runSim(); scheduleThumbs(); }
+    const bb = b || (a === 'turn' ? 'heap' : null);
+    if (a && bb && !ACTS.some((e) => e.t === a && e.b === bb && e.d === d && e.y === st.year)) { ACTS.push(Object.assign({ t: a, b: bb, d, y: st.year }, a === 'water' ? { mm: 10 } : {})); runSim(); scheduleThumbs(); }
     JOUR.push({ t: 'work', d, y: st.year, b, txt });
   }
   refresh(true); save();
 };
-ACT.nextYear = () => newYear(); ACT.fleece = () => addAct('fleece'); ACT.comp = () => addAct('comp'); ACT.water = () => addAct('water', { mm: 10 }); ACT.leaf = () => addAct('leaf'); ACT.slug = () => addAct('slug'); ACT.spray = () => addAct('spray');
+ACT.nextYear = () => newYear(); ACT.fleece = () => addAct('fleece'); ACT.comp = () => addAct('comp'); ACT.water = () => addAct('water', { mm: 10 }); ACT.leaf = () => addAct('leaf'); ACT.slug = () => addAct('slug'); ACT.spray = () => addAct('spray'); ACT.sound = toggleSound; ACT.turnheap = () => { const d = Math.floor(st.day); if (!ACTS.some((e) => e.t === 'turn' && e.y === st.year)) { ACTS.push({ t: 'turn', b: 'heap', d, y: st.year }); } resim(); toast('Kompost umgesetzt: rottet dieses Jahr schneller'); };
 const resim = () => { runSim(); refresh(true); scheduleThumbs(); save(); };
 $('#secPlant').addEventListener('change', (e) => { const el = e.target.closest('select[data-act]'); if (el && ACT[el.dataset.act]) ACT[el.dataset.act](el); });
 $('#secPlant').addEventListener('click', (e) => { const el = e.target.closest('[data-act]'); if (!el || el.disabled || el.tagName === 'SELECT') return; const f = ACT[el.dataset.act]; if (f) f(el); });
@@ -2174,7 +2261,7 @@ const bindJForm = (el, after) => {
 ACT.jadd = () => { const c = cells[st.sel], p = phaseOf(c, st.day); modal('<h2 id="dlgT">Ernte eintragen</h2><div class="note">Was du wirklich geerntet hast. Die Erntekurve zeigt es neben der Prognose.</div>' + jForm('harvest', c.b.id, p && YLD[p.k] ? p.k : null), (el) => bindJForm(el, () => dlg.close())); };
 const jourHTML = () => {
   const y = st.year, ents = JOUR.map((j, i) => [j, i]).filter(([j]) => j.y === y).sort((a, b) => b[0].d - a[0].d);
-  const acts = ACTS.filter((e) => (e.y || Y0) === y).map((e) => ({ d: e.d, txt: { comp: 'Kompost gegeben', water: 'Gegossen 10 l/m²', leaf: 'Kranke Blätter entfernt', slug: 'Schnecken abgesammelt', fleece: 'Vlies aufgelegt', spray: 'Blattläuse abgespritzt' }[e.t] + ' · Beet ' + e.b }));
+  const acts = ACTS.filter((e) => (e.y || Y0) === y).map((e) => ({ d: e.d, txt: { comp: 'Kompost gegeben', water: 'Gegossen 10 l/m²', leaf: 'Kranke Blätter entfernt', slug: 'Schnecken abgesammelt', fleece: 'Vlies aufgelegt', spray: 'Blattläuse abgespritzt', turn: 'Komposthaufen umgesetzt' }[e.t] + (e.t === 'turn' ? '' : ' · Beet ' + e.b) }));
   const d = Math.floor(st.day), hk = harvestByK(cells, NSTART, d), jk = {}; JOUR.filter((j) => j.y === y && j.t === 'harvest').forEach((j) => { jk[j.k] = (jk[j.k] || 0) + (+j.kg || 0); });
   const ks = [...new Set(Object.keys(hk).concat(Object.keys(jk)))];
   let h = '<div class="kicker">Gartenjahr ' + y + '</div><h2 id="dlgT">Tagebuch</h2>';
@@ -2349,6 +2436,7 @@ const newYear = (quiet) => {
     c.plan = fixOverlap(c.plan.map((p) => (p.k === 'R' ? mkPhase('R', 1) : mkPhase(p.k, p.a, Object.assign(p.n !== CROP[p.k].n && !/nächstes/.test(p.n) ? { n: p.n } : {}, p.stop != null ? { stop: p.stop } : {}, p.v ? { v: p.v } : {})))));
   });
   if (st.rotNext) { const m = st.rotNext; st.rotNext = null; if (Object.entries(m).every(([a, b]) => BEDS.some((x) => x.id === a) && BEDS.some((x) => x.id === b))) { applyRot(m); packGarden(); } }
+  if (SIM.heap) st.heap0 = [y + 1, Math.round(SIM.heap.raw[366]), Math.round(SIM.heap.mat[366])];
   if (GARD.pile) st.hedgehog = true;
   st.year = y + 1; st.day = 1; st.seen = 1; st.seenY = st.year;
   WX = genWX(st.year, GARD.loc); planVer++; runSim(); drawWheel(); updWheel(); refresh(true); scheduleThumbs(); goal('jahr2'); save();
@@ -2633,12 +2721,14 @@ const loop = (now) => {
   if (Math.floor(st.day) !== lastDay && !wDrag) { const first = lastDay < 0; lastDay = Math.floor(st.day); updWheel(); if (st.speed > 0 && !first && tourI < 0) checkDaily(lastDay); }
   refresh();
   if (now - lastSave > 5000) { lastSave = now; save(); }
-  animCritters(now); R.setClearColor(0x000000, 0); R.render(scene, cam); renderCube(); placeOverlay();
+  animCritters(now); animWeather(now, dt); sndTick(now); R.setClearColor(0x000000, 0); R.render(scene, cam); renderCube(); placeOverlay();
   requestAnimationFrame(loop);
 };
 drawWheel(); resize(); updWheel(); refresh(true); placeStrip();
 $('#mStrip').setAttribute('aria-pressed', st.strip);
 if (st.roots) setMode('roots', true); if (st.sun) setMode('sun', true); if (st.soil) setMode('soil', true); if (st.water) setMode('water', true); if (st.health) setMode('health', true);
+const setWheelMin = (on) => { st.wheelMin = on; const s = $('#secTime'), b = $('#wheelTog'); s.classList.toggle('min', on); b.setAttribute('aria-expanded', !on); b.setAttribute('aria-label', on ? 'Jahresrad zeigen' : 'Jahresrad einklappen'); layoutBars(); };
+$('#wheelTog').onclick = () => { setWheelMin(!st.wheelMin); save(); }; if (st.wheelMin) setWheelMin(true);
 $('#brushOff').onclick = () => { st.brush = null; updBrushBar(); renderPanel(); }; updBrushBar();
 document.querySelectorAll('.tempo button').forEach((x) => x.setAttribute('aria-pressed', +x.dataset.s === st.speed));
 requestAnimationFrame(loop);
@@ -2656,10 +2746,15 @@ window.__api = {
   dstat: (loc, y) => { const o0 = GARD.loc, y0 = st.year; GARD.loc = loc || o0; st.year = y || y0; WX = genWX(st.year, GARD.loc); runSim(); let kp = 0, sp = 0; for (let d = 120; d < 300; d++) { if (SIM.kp[d] > 1.7) kp++; if (SIM.sp[d] > 2.4) sp++; } const bl = cells.filter((c) => c.plan.length && Math.max(...c.hs) > 0.25).map((c) => mainK(c)).join(''); const h = {}; cells.forEach((c) => c.plan.forEach((p, i) => { if (YLD[p.k]) h[p.k] = (h[p.k] || 0) + YLD[p.k] * c.yf[i]; })); const r = loc + ' ' + st.year + ' kpDays ' + kp + ' slugDays ' + sp + ' blight ' + bl + ' T ' + (h.T || 0).toFixed(1) + ' P ' + (h.P || 0).toFixed(1) + ' S ' + (h.S || 0).toFixed(1) + ' B ' + (h.B || 0).toFixed(2) + ' K ' + (h.K || 0).toFixed(2) + ' ap ' + BEDS.map((b) => Math.max(...b._ap).toFixed(2) + '/' + Math.max(...b._ld).toFixed(2)).join(' ') + ' af ' + cells.filter((c) => c.ys).flatMap((c) => c.ys.filter((y2) => y2 && y2.a < 0.99).map((y2) => y2.a)).reduce((m, v) => Math.min(m, v), 1).toFixed(2); GARD.loc = o0; st.year = y0; WX = genWX(st.year, GARD.loc); runSim(); return r; },
   pstat: (loc, y) => { const o0 = GARD.loc, y0 = st.year; GARD.loc = loc || o0; st.year = y || y0; WX = genWX(st.year, GARD.loc); runSim(); const o = []; ['T', 'P', 'Q', 'C', 'S'].forEach((k) => { const c = cells.find((x) => x.plan.some((p) => p.k === k)); if (!c) return; const p = c.plan.find((q) => q.k === k); o.push(k + ' reif ' + fmt(p.m) + ' (normal ' + fmt(p.m0) + ') Ende ' + fmt(p.e) + (p.frost ? ' Frost' : '')); }); let fr = 0; for (let d = 100; d < 160; d++) if (WX.tmin[d] < 0) fr = d; const r = loc + ' ' + st.year + ' Herbstfrost ' + fmt(autumnFrost()) + ' letzter Frühjahrsfrost ' + (fr ? fmt(fr) : '-') + ' | ' + o.join(' | '); GARD.loc = o0; st.year = y0; WX = genWX(st.year, GARD.loc); runSim(); return r; },
   showAway, focusBed, goGarden, focusCell, setMode, makeThumbs, newYear, tourStart, modal,
+  wx: (d) => ({ rain: WX.rain[d], tmax: WX.tmax[d] }),
+  setVar: (k, v) => { cells.forEach((c) => { c.plan = c.plan.map((p) => (p.k === k ? mkPhase(k, p.a, { v, stop: p.stop != null ? p.stop : undefined }) : p)); }); planVer++; runSim(); },
+  roof: (on) => { BEDS.forEach((b) => { b.roof = on; }); runSim(); },
+  yieldAt: (loc, y) => { const o0 = GARD.loc, y0 = st.year; GARD.loc = loc; st.year = y; WX = genWX(y, loc); runSim(); const o = {}; cells.forEach((c) => c.plan.forEach((p, i) => { if (YLD[p.k]) o[p.k] = (o[p.k] || 0) + YLD[p.k] * c.yf[i]; })); GARD.loc = o0; st.year = y0; WX = genWX(y0, o0); runSim(); return o; },
   rooms: () => cells.filter((c) => c.ys && c.plan.some((q) => SPC[q.k])).map((c) => c.b.id + c.i + ',' + c.j + mainK(c) + ' ' + c.ys.map((y) => (y && y.room != null ? (y.room * (SPC[mainK(c)] || 1)).toFixed(1) + '/' + y.p.toFixed(2) : '-')).join(' ')).join('; '),
   open: (k) => ACT[k] && ACT[k](), reset: () => { store && store.removeItem(SKEY); }
 };
 })();
 </script>
+<script>if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body>
 </html>

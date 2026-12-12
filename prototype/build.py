@@ -1,7 +1,18 @@
-# Baut index.html aus src/shell.html und den Modulen in src/js (alphabetisch, ein gemeinsamer Gültigkeitsbereich).
-import glob, os
+# Baut die Seite aus src/shell.html und den Modulen in src/js (alphabetisch, ein gemeinsamer Gültigkeitsbereich).
+# index.html: für GitHub Pages, mit three.js aus lib/, als App installierbar und offline nutzbar (sw.js).
+# artifact.html: dieselbe Seite mit three.js vom CDN und ohne Service Worker, für die Claude-Ansicht.
+import glob, hashlib, os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 shell = open('src/shell.html', encoding='utf-8').read()
 js = ''.join(open(f, encoding='utf-8').read() for f in sorted(glob.glob('src/js/*.js')))
-out = shell.replace('/*JS*/\n', js).replace('@@THREE@@', 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js')
-open('index.html', 'w', encoding='utf-8').write(out)
+page = shell.replace('/*JS*/\n', js)
+pwa = ('<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="#3f8a52">\n'
+       '<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">\n<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">\n')
+sw = ("<script>if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) "
+      "window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>\n")
+idx = page.replace('@@THREE@@', 'lib/three.min.js').replace('<!--PWA-->\n', pwa).replace('<!--SW-->\n', sw)
+art = page.replace('@@THREE@@', 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js').replace('<!--PWA-->\n', '').replace('<!--SW-->\n', '')
+open('index.html', 'w', encoding='utf-8').write(idx)
+open('artifact.html', 'w', encoding='utf-8').write(art)
+ver = hashlib.sha256(idx.encode('utf-8')).hexdigest()[:10]
+open('sw.js', 'w', encoding='utf-8').write(open('src/sw.js', encoding='utf-8').read().replace('@@VER@@', ver))

@@ -1,0 +1,54 @@
+// ---------- Sichtbares Wetter: Regen, Schnee, Jahreszeit und Geräusche ----------
+const NDROP = 420;
+const rainPos = new Float32Array(NDROP * 6), rainGeo = new THREE.BufferGeometry(); rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos, 3));
+const rainL = new THREE.LineSegments(rainGeo, new THREE.LineBasicMaterial({ color: 0x55799a, transparent: true, opacity: 0.7, depthWrite: false })); rainL.frustumCulled = false; rainL.visible = false; scene.add(rainL);
+const snowPos = new Float32Array(NDROP * 3), snowGeo = new THREE.BufferGeometry(); snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPos, 3));
+const snowP = new THREE.Points(snowGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 3.2, sizeAttenuation: false, transparent: true, opacity: 0.95, depthWrite: false })); snowP.frustumCulled = false; snowP.visible = false; scene.add(snowP);
+const DROPS = []; { let s = 7; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; for (let q = 0; q < NDROP; q++) DROPS.push({ u: r(), v: r(), y: r() * 3, p: r() }); }
+const wxNow = { rain: 0, snow: 0, cover: 0, n: 0 };
+// Schneedecke: Schnee fällt bei Höchstwerten unter 2 °C, taut ab 3 °C mit etwa 4 mm Wasser je Grad und Tag
+const snowCover = (d) => { let c = 0; for (let q = Math.max(1, d - 40); q <= d; q++) { const tx = WX.tmax[q]; if (tx < 2 && WX.rain[q] > 0.3) c += WX.rain[q]; else if (tx > 3) c = Math.max(0, c - 4 * (tx - 3)); } return Math.min(1, c / 12); };
+// Rasenfarbe: Frühjahr frisch, Hochsommer bei Trockenheit strohig, Herbst matt, Winter grau
+const LAWNC = { win: new THREE.Color(0xa7b597), spr: new THREE.Color(0xb3d98a), sum: new THREE.Color(0xb9d39a), dry: new THREE.Color(0xd2cc8c), aut: new THREE.Color(0xb5b886) }, SIDEC = new THREE.Color(0x8fa970), WHITE = new THREE.Color(0xf4f6f8), tmpC = new THREE.Color();
+const updWeather = (d) => {
+  const dd = dI(d), r = WX.rain[dd], tx = WX.tmax[dd];
+  wxNow.snow = tx < 2 && r > 0.3 ? Math.min(1, r / 6) : 0; wxNow.rain = !wxNow.snow && r >= 1 ? Math.min(1, r / 12) : 0; wxNow.cover = snowCover(dd);
+  let r14 = 0, e14 = 0; for (let q = Math.max(1, dd - 13); q <= dd; q++) { r14 += WX.rain[q]; e14 += WX.et0[q]; }
+  const drought = cl01((e14 - r14 - 25) / 35), u = (a, b) => SS(a, b, dd);
+  tmpC.copy(LAWNC.win).lerp(LAWNC.spr, u(60, 110)); if (dd > 150) tmpC.lerp(LAWNC.sum, u(150, 180)); if (dd > 150 && dd < 280) tmpC.lerp(LAWNC.dry, drought * 0.85); if (dd > 260) tmpC.lerp(LAWNC.aut, u(260, 300)); if (dd > 320) tmpC.lerp(LAWNC.win, u(320, 350));
+  tmpC.lerp(WHITE, wxNow.cover * 0.9); lawnMats[0].color.copy(tmpC); lawnMats[1].color.copy(SIDEC).lerp(WHITE, wxNow.cover * 0.3);
+  const solo = st.roots; rainL.visible = !!wxNow.rain && !solo; snowP.visible = !!wxNow.snow && !solo;
+  wxNow.n = Math.round(NDROP * Math.max(wxNow.rain, wxNow.snow * 0.8) + (wxNow.rain || wxNow.snow ? 60 : 0)); wxNow.n = Math.min(NDROP, wxNow.n);
+  rainGeo.setDrawRange(0, wxNow.n * 2); snowGeo.setDrawRange(0, wxNow.n);
+  sndUpd();
+  if (SIM && SIM.heap) { const r = SIM.heap.raw[dd], m = SIM.heap.mat[dd], v = r + m; heapMound.visible = v > 20; heapMound.scale.set(1, Math.max(0.05, Math.min(0.55, v / 900)), 1); heapMound.material.color.set(0x7a6a3a).lerp(tmpC.set(0x3a2a1c), cl01(m / Math.max(1, v) * 1.6)); }
+};
+const animWeather = (t, dt) => {
+  if (!rainL.visible && !snowP.visible) return;
+  const g = st.lvl === 'garden', bx = g ? LAWN.x : BEDS[st.bed].x, bz = g ? LAWN.z : BEDS[st.bed].z, w = g ? LAWN.w : 3, dp = g ? LAWN.d : 2.4, top = g ? 3.2 : 1.8;
+  const n = wxNow.n, rain = rainL.visible;
+  for (let q = 0; q < n; q++) {
+    const o = DROPS[q]; o.y -= (rain ? 5.5 + o.p * 2 : 0.45 + o.p * 0.3) * dt; if (o.y < 0) { o.y += top; o.u = (o.u + 0.618) % 1; }
+    const x = bx + (o.u - 0.5) * w + (rain ? 0 : Math.sin(t * 0.001 + o.p * 9) * 0.08), z = bz + (o.v - 0.5) * dp;
+    if (rain) { const i = q * 6; rainPos[i] = x; rainPos[i + 1] = o.y + 0.18; rainPos[i + 2] = z; rainPos[i + 3] = x + 0.015; rainPos[i + 4] = o.y; rainPos[i + 5] = z; }
+    else { const i = q * 3; snowPos[i] = x; snowPos[i + 1] = o.y; snowPos[i + 2] = z; }
+  }
+  if (rain) rainGeo.attributes.position.needsUpdate = true; else snowGeo.attributes.position.needsUpdate = true;
+};
+// Geräusche (aus, bis man sie einschaltet): Regenrauschen und Vogelstimmen, alles im Browser erzeugt
+let AC = null, rainG = null, birdT = 0;
+const sndInit = () => {
+  if (AC) return; const C = window.AudioContext || window.webkitAudioContext; if (!C) return; AC = new C();
+  const buf = AC.createBuffer(1, AC.sampleRate * 2, AC.sampleRate), ch = buf.getChannelData(0); let b0 = 0; for (let i = 0; i < ch.length; i++) { b0 = 0.97 * b0 + 0.03 * (Math.random() * 2 - 1); ch[i] = (Math.random() * 2 - 1) * 0.5 + b0 * 3; }
+  const src = AC.createBufferSource(); src.buffer = buf; src.loop = true; const f = AC.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 2400; rainG = AC.createGain(); rainG.gain.value = 0; src.connect(f); f.connect(rainG); rainG.connect(AC.destination); src.start();
+};
+const chirp = () => {
+  const t0 = AC.currentTime, n = 2 + Math.floor(Math.random() * 4), base = 2600 + Math.random() * 1800;
+  for (let q = 0; q < n; q++) { const o = AC.createOscillator(), g = AC.createGain(), t = t0 + q * (0.09 + Math.random() * 0.05); o.type = 'sine'; o.frequency.setValueAtTime(base, t); o.frequency.exponentialRampToValueAtTime(base * (1.2 + Math.random() * 0.4), t + 0.06); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.035, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0005, t + 0.08); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + 0.1); }
+};
+const sndUpd = () => { if (!AC || !rainG) return; rainG.gain.setTargetAtTime(st.sound && wxNow.rain ? 0.015 + 0.07 * wxNow.rain : 0, AC.currentTime, 0.4); };
+const sndTick = (now) => {
+  if (!st.sound || !AC || now < birdT) return; birdT = now + 1800 + Math.random() * 4200;
+  const d = Math.floor(st.day); if (d > 70 && d < 230 && !wxNow.rain && !wxNow.snow && WX.tmax[dI(d)] > 6 && !document.hidden) chirp();
+};
+const toggleSound = () => { st.sound = !st.sound; if (st.sound) { sndInit(); if (AC && AC.state === 'suspended') AC.resume(); } sndUpd(); renderPanel(); };

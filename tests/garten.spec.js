@@ -1,0 +1,114 @@
+// Bedienung im Browser: Garten, Beet, Pflanzplan, Aufgaben, Dialoge, Speichern
+const { test, expect } = require('@playwright/test');
+const { open, panelText } = require('./helpers');
+
+test('Garten lädt ohne Fehler und zeigt Aufgaben und Wetter', async ({ page }) => {
+  const errors = await open(page);
+  await expect(page.locator('h1')).toHaveText('Unser Garten');
+  await expect(page.locator('.tasks li').first()).toBeVisible();
+  await expect(page.locator('.fc > div')).toHaveCount(7);
+  expect(errors).toEqual([]);
+});
+
+test('Feld neu belegen und rückgängig machen', async ({ page }) => {
+  const errors = await open(page);
+  await page.evaluate(() => { window.__st.day = 100; window.__api.focusCell(2); });
+  await page.locator('[data-act=edit]').first().click();
+  const before = await page.locator('.prow b').first().textContent();
+  await page.locator('.cand[data-act=plant][data-ch=S]').click();
+  await expect(page.locator('.prow b').first()).toContainText('Salat');
+  await page.locator('[data-act=undo]').click();
+  await expect(page.locator('.prow b').first()).toHaveText(before);
+  expect(errors).toEqual([]);
+});
+
+test('Aufgabe abhaken schreibt ins Tagebuch und lässt sich zurücknehmen', async ({ page }) => {
+  const errors = await open(page);
+  await page.evaluate(() => { window.__st.day = 141; window.__api.goGarden(); });
+  const tick = page.locator('.tasks .tick[data-a=""]').first();
+  const txt = await tick.getAttribute('data-t');
+  await tick.click();
+  await expect(page.locator('.tasks li.done')).toHaveCount(1);
+  const jour = await page.evaluate(() => JSON.parse(localStorage.getItem('wachstum-prototyp-v1')).jour.map((j) => j.txt));
+  expect(jour).toContain('Erledigt: ' + txt);
+  await page.locator('.tasks li.done .tick').click();
+  await expect(page.locator('.tasks li.done')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test('Sorte mit Samentüte wählen, bleibt nach dem Neuladen', async ({ page }) => {
+  const errors = await open(page);
+  await page.evaluate(() => { window.__st.seeds = { T: 2026 }; window.__api.newYear(true); window.__st.day = 60; window.__api.focusCell(2); });
+  await page.locator('[data-act=edit]').first().click();
+  await page.locator('.vsel').first().selectOption('p');
+  await expect(page.locator('.prow b').first()).toHaveText('Tomate ‚Phantasia‘');
+  await page.reload(); await page.waitForFunction(() => window.__api);
+  await page.evaluate(() => { window.__api.focusCell(2); });
+  await page.locator('[data-act=edit]').first().click();
+  await expect(page.locator('.prow b').first()).toHaveText('Tomate ‚Phantasia‘');
+  expect(errors).toEqual([]);
+});
+
+test('Fensterbank, Einkaufsliste und Export als Tabelle', async ({ page }) => {
+  const errors = await open(page);
+  await page.evaluate(() => { window.__st.day = 110; window.__api.open('sill'); });
+  await expect(page.locator('#dlg .sill svg')).toBeVisible();
+  await expect(page.locator('#dlg .shop tbody tr')).not.toHaveCount(0);
+  await page.evaluate(() => { document.querySelector('#dlg').close(); window.__api.open('shop'); });
+  await expect(page.locator('#dlg .shop')).toContainText('Pflanzkartoffeln');
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('[data-x=shopcsv]').click()]);
+  expect(dl.suggestedFilename()).toMatch(/einkauf-2026\.csv$/);
+  expect(errors).toEqual([]);
+});
+
+test('Fruchtfolge vormerken: Jahreswechsel dreht die Beete', async ({ page }) => {
+  const errors = await open(page);
+  await page.evaluate(() => { window.__st.day = 250; window.__api.open('rot'); });
+  await expect(page.locator('#dlg .rot')).toBeVisible();
+  await page.locator('[data-x=rotgo]').click();
+  const map = await page.evaluate(() => window.__st.rotNext);
+  expect(Object.keys(map).length).toBeGreaterThan(0);
+  const moved = Object.entries(map).find(([a, b]) => a !== b);
+  await page.evaluate(() => { document.querySelector('#dlg').close(); window.__api.newYear(true); });
+  if (moved) {
+    const crops = await page.evaluate((id) => JSON.parse(localStorage.getItem('wachstum-prototyp-v1')).gard.beds.find((b) => b.id === id).cells.map((c) => (c[2][0] || [''])[0]).join(''), moved[0]);
+    expect(crops.length).toBeGreaterThan(0);
+  }
+  expect(await page.evaluate(() => window.__st.year)).toBe(2027);
+  expect(errors).toEqual([]);
+});
+
+test('Echtes Wetter und Wetterbericht (Open-Meteo, nachgestellt)', async ({ page }) => {
+  const mk = (from, n) => { const time = [], hrT = [], hr = []; for (let i = 0; i < n; i++) { const t = new Date(Date.UTC(2026, 0, from + i)).toISOString().slice(0, 10); time.push(t); for (let h = 0; h < 24; h++) { hrT.push(t + 'T' + String(h).padStart(2, '0') + ':00'); hr.push(h < 7 ? 95 : 70); } } return { daily: { time, precipitation_sum: time.map(() => 1), temperature_2m_max: time.map(() => 20), temperature_2m_min: time.map(() => 11), et0_fao_evapotranspiration: time.map(() => 3) }, hourly: { time: hrT, relative_humidity_2m: hr } }; };
+  const urls = [];
+  const errors = await open(page, { before: (p) => p.route(/open-meteo\.com/, (r) => { const u = r.request().url(); urls.push(u); r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(u.includes('archive') ? mk(1, 130) : mk(134, 15)) }); }) });
+  await page.evaluate(() => window.__api.open('gedit'));
+  await page.locator('[data-act=realwx]').click();
+  await expect(page.locator('#secPlant')).toContainText('Messwerte für Ulm 2026');
+  expect(urls.every((u) => !/name|email/i.test(u))).toBe(true);
+  expect(errors).toEqual([]);
+});
+
+test('Manipulierter Spielstand wird bereinigt', async ({ page }) => {
+  const bad = { v: 2, t: Date.now(), day: 150, gard: { name: '<img src=x onerror=alert(1)>', loc: 'ulm', lawn: { w: 7.8, d: 5.6 }, beds: [{ id: 'I<b>', name: '<script>alert(2)</script>', x: 0, z: 0, type: 'hoch', nx: 4, nz: 3, cells: [['T', 0, [['T', 135, null, '"><svg onload=alert(3)>']]]] }] }, acts: [{ t: 'x', b: 'I' }], st: { year: 2026, done: 'kaputt', vpick: { T: 'zz' }, rotNext: { I: '<b>' }, heap0: [2026, 'x', 5] } };
+  const errors = await open(page, { before: (p) => p.addInitScript((v) => { if (!sessionStorage.getItem('x')) { localStorage.setItem('wachstum-prototyp-v1', v); sessionStorage.setItem('x', '1'); } }, JSON.stringify(bad)) });
+  const html = await page.evaluate(() => document.body.innerHTML);
+  expect(html).not.toMatch(/<img src=x|<script>alert|onload=alert/);
+  expect(await page.evaluate(() => typeof window.__st.done)).toBe('object');
+  expect(await page.evaluate(() => window.__st.rotNext)).toBeNull();
+  expect(errors).toEqual([]);
+});
+
+test.describe('offline', () => {
+  test.use({ serviceWorkers: 'allow' });
+  test('nach dem ersten Besuch auch ohne Netz', async ({ page, context }) => {
+    await open(page);
+    await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+    await page.waitForTimeout(500);
+    await context.setOffline(true);
+    await page.reload();
+    await page.waitForFunction(() => window.__api);
+    await expect(page.locator('h1')).toHaveText('Unser Garten');
+    expect(await page.evaluate(() => typeof THREE)).toBe('object');
+  });
+});

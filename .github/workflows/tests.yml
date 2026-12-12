@@ -1,0 +1,21 @@
+name: Tests
+on:
+  push:
+  pull_request:
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Seite bauen und prüfen, dass sie aktuell ist
+        working-directory: .
+        run: python3 prototype/build.py && git diff --exit-code -- prototype/index.html prototype/artifact.html prototype/sw.js
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm test

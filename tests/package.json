@@ -1,0 +1,11 @@
+{
+  "name": "wachstum-tests",
+  "private": true,
+  "description": "Ende-zu-Ende-Tests für den Prototyp (Playwright)",
+  "scripts": {
+    "test": "playwright test --trace off"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}
