@@ -47,3 +47,20 @@ Das stimmt: In Runde 2 waren Kamera, Bildaufbau, Pflanzenzeichnung und Bedienung
 | V10 | Hosentasche | drei Handy-Bildschirme: Beet mit Bottom-Sheet, Pflanze mit Hotspots, „Während du weg warst“ | Idle-Spiel für kurze Besuche, Aufgaben statt Dauerbedienung |
 
 Die Konzepte lassen sich kombinieren, zum Beispiel V03 als Startansicht, V01 oder V02 als Ebenen-Umschalter, V04 für Eingriffe und V05 oder V09 für die Planung.
+
+## Rückmeldung zu Runde 3
+
+| # | Konzept | Rückmeldung | Folge |
+|---|---|---|---|
+| V01 | Schnittmodell | Schichtmodell gibt nichts, **Wurzeln sehen ist schön** | Wurzeln als Schnitt-Modus im Beet, kein eigenes Konzept |
+| V02 | Explosionszeichnung | gibt nichts | fällt weg |
+| V03 | Ganzer Garten | **mehr als ein Beet sehen: interessant** | Zoomstufe „Garten“ |
+| V04 | Makro Tomate | **sehr gelungen**, soll es geben | Zoomstufe „Pflanze“ |
+| V05 | Zeitstreifen | **interessant als Funktion** | Teil der Zeit-Ansicht |
+| V06 | A/B-Versuch | uninteressant | fällt weg (Varianten höchstens später im Planer) |
+| V07 | Holzspielzeug | nicht besonders | fällt weg |
+| V08 | Sonnenbahn | **gut** | Licht-Modus; Anlass für den 3D-Kern |
+| V09 | Jahresrad | **als Kreis interessant**, mit Zeitstreifen kombinieren | Zeit-Ansicht: Rad + Momentaufnahmen |
+| V10 | Hosentasche | alles soll mobil funktionieren | kein eigenes Konzept, sondern Pflicht für alle Ansichten |
+
+Grundsatzentscheidung: Die Welt ist **im Kern dreidimensional**. Gezeigt wird immer isometrisch, aber die Ansicht lässt sich drehen. Details in `04-ansichten-und-3d.md`.

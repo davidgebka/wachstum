@@ -136,6 +136,8 @@ Das Theme stylt ausschließlich über diese Anker. Werte wie `--ratio` werden al
 Komponenten lesen ihre Variante aus dem Theme-Manifest (§3), nicht aus Props im Spielcode. Der Spielcode sagt nur „hier ist ein Meter für Wärme“.
 
 ### 2.4 Szene (das Beet)
+> **Aktualisiert:** Nach Runde 3 wird die Szene ein 3D-Kern mit drehbarer isometrischer Kamera (three.js statt PixiJS). Siehe `04-ansichten-und-3d.md`. Projektionen werden dort zu Kamera-Voreinstellungen und Modi.
+
 Das Beet wird nicht im DOM gezeichnet, sondern in einer eigenen Render-Fläche (Empfehlung: **PixiJS**, WebGL mit Canvas-Fallback). Grund: Isometrie mit Tiefensortierung, Leuchten, Partikel (Glühwürmchen), Dithering und Fehlpasser lassen sich dort als Filter umsetzen, und auch 200+ animierte Pflanzen laufen flüssig.
 
 Die Szene besteht aus drei austauschbaren Teilen:

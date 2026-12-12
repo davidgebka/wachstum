@@ -7,3 +7,4 @@ Ein gemütliches Garten-Idle-Spiel mit wissenschaftlicher Grundlage – und zugl
 - **Design-Richtungen (10 Entwürfe):** Canvas „Wachstum – 10 Design-Richtungen“ in Claude: https://claude.ai/artifact/GwzcrRxVF5F8yRS7cF43S5
 
 Status: Konzeptphase.
+- [Ansichten, 3D-Kern und Mobil](docs/04-ansichten-und-3d.md)
