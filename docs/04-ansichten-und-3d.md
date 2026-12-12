@@ -73,12 +73,15 @@ Ja, alle Ansichten müssen auf dem Handy funktionieren. Es gibt keine eigene Han
 
 ## 6. Prototyp
 
-`prototype/index.html` ist ein klickbarer Prototyp für ein Beet (eine Datei, three.js r128 vom CDN). Enthalten:
-- freie Drehung mit Ansichtswürfel und Einrasten, Zoom und Verschieben, auch per Touch
-- Wurzel-Modus: Bodenblock mit Tiefenmarken; Randpflanzen kräftig, dahinterliegende durchscheinend
-- Licht-Modus: Sonnenbahn für Ulm (48,4° N) am gewählten Tag, Uhrzeit-Regler, Schatten, Sonnenstunden je Feld
-- Nahansicht der Tomate mit antippbaren Geiztrieben (wachsen nach)
-- Jahresrad als Zeitregler mit Tempo-Stufen, Prognose und Rückblick, Folgekulturen
-- Handy-Layout mit Bottom-Sheet (Tabs Pflanze und Zeit)
+`prototype/index.html` ist ein klickbarer Prototyp (eine Datei, three.js r128 vom CDN). Stand:
 
-Wachstum und Werte sind stark vereinfachte Beispiele. Die Gartenansicht mit mehreren Beeten fehlt noch.
+- **Garten → Beet → Pflanze** als Zoomstufen einer Welt: drei Beete (Hochbeet mit Tomaten-Mischkultur; Kartoffeln und Kürbis auf Strohmulch; Erdbeeren und Lauch), Apfelbaum mit Jahreszeiten (Blüte, Laub, Äpfel, kahl), Kompost, Regentonne. Brotkrumen oben links, Beet antippen geht hinein, Zoomen wechselt die Stufe von selbst. Was in Beet- und Pflanzenansicht vor dem Beet steht, wird durchsichtig.
+- **Freie Drehung** mit Ansichtswürfel und Einrasten (siehe 4.2), Zoom und Verschieben auch per Touch.
+- **Wurzeln:** Bodenblock des gewählten Beets; Randpflanzen kräftig, dahinterliegende durchscheinend; Kartoffelknollen wachsen sichtbar.
+- **Licht:** Sonnenbahn für Ulm (48,4° N), Uhrzeit-Regler, Schatten von Pflanzen und Baum, Sonnenstunden je Feld. Der Apfelbaum im Westen nimmt Beet III nachmittags Sonne.
+- **Zeit:** Jahresrad mit Marken für Momentaufnahmen (Zeiger rastet dort ein), Tempo-Stufen. **Zeitstreifen** mit gerenderten Momentaufnahmen des Beets oder Gartens; antippen springt hin. Auf dem Handy liegt er im Zeit-Tab.
+- **Erntekurve** je Beet und für den Garten: gemessen bis heute, danach Prognose mit wachsendem Unsicherheitsband; antippen setzt das Datum.
+- **Diese Woche:** Aufgaben passend zum Datum (z. B. ausgeizen, anhäufeln, Ausläufer kappen).
+- **Handy-Layout** mit Bottom-Sheet (Auswahl, Zeit); die Szene rückt unter die Bedienelemente.
+
+Wachstum, Erträge und Prognose sind stark vereinfachte Beispielwerte.
