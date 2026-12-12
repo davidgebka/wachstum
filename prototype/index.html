@@ -56,7 +56,7 @@ button:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid var
 .edit{border:1.5px dashed var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
 .water{background:var(--soft);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:13.5px}
 .tankbar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.tankbar i{display:block;height:100%;background:#4f8fb8;border-radius:5px}
-.switch{display:flex;align-items:center;justify-content:space-between;gap:10px;border:0;background:none;padding:0;min-height:40px;font-weight:700;text-align:left}
+.switch{margin:4px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;border:0;background:none;padding:0;min-height:40px;font-weight:700;text-align:left}
 .switch i{width:44px;height:26px;border-radius:13px;background:var(--line);position:relative;flex:none;transition:background .2s}
 .switch i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:10px;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .switch[aria-pressed=true] i{background:#4f8fb8}.switch[aria-pressed=true] i::after{left:21px}
@@ -111,13 +111,22 @@ h3{margin:4px 0 0;font-size:14px;font-weight:800}
 .bedRow .yl{font-size:13px;font-weight:700}
 .tasks{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
 .tasks li{display:flex;gap:8px;align-items:baseline;font-size:14px}
+.tasks li{align-items:center}.tasks li.done span{text-decoration:line-through;color:var(--mute)}
+.tick{flex:none;position:relative;width:22px;height:22px;border-radius:7px;border:2px solid var(--line);background:var(--panel);padding:0}
+.tick::before{content:"";position:absolute;inset:-11px}
+.tick[aria-pressed=true]{background:var(--ok);border-color:var(--ok)}
+.tick[aria-pressed=true]::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.fc{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:4px 0 10px}
+.fc div{background:var(--soft);border-radius:10px;padding:5px 2px;text-align:center;font-size:11.5px;line-height:1.3}
+.fc b{display:block;font-size:11px;color:var(--mute)}.fc svg{display:block;margin:2px auto}.fc .fr{color:#3a78c2;font-weight:800}
+.fc .rn{color:var(--mute)}
 .tasks li em{font-style:normal;font-size:11.5px;font-weight:800;color:var(--mute);background:var(--soft);border-radius:8px;padding:1px 7px;white-space:nowrap}
 .harv{background:var(--soft);border-radius:14px;padding:10px 12px 6px}
 .harv p{margin:0 0 4px;font-size:13.5px}
 .harv svg{width:100%;height:auto;display:block;cursor:pointer;touch-action:none}
 .wheelRow{display:flex;gap:14px;align-items:center}
 #wheel{width:220px;height:220px;flex:none;touch-action:none;cursor:grab}
-.tempo{display:grid;grid-template-columns:44px repeat(3,minmax(0,1fr));gap:4px;background:var(--soft);border-radius:16px;padding:4px}
+.tempo{display:grid;grid-template-columns:44px repeat(4,minmax(0,1fr));gap:4px;background:var(--soft);border-radius:16px;padding:4px}
 .tempo button{height:40px;border-radius:12px;border:none;background:transparent;font-size:12.5px;font-weight:700;white-space:nowrap;padding:0 4px;display:flex;align-items:center;justify-content:center}
 .tempo button[aria-pressed=true]{background:var(--panel);box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:800}
 .legend{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}
@@ -281,9 +290,10 @@ table.cmp td+td,table.cmp th+th{text-align:right;font-variant-numeric:tabular-nu
 </div>
 <div class="tempo" role="group" aria-label="Tempo">
 <button data-s="0" aria-label="Pause"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg></button>
-<button data-s="0.0166667" aria-pressed="true">1 Tag/Min</button>
-<button data-s="1">1 Tag/Sek</button>
-<button data-s="7">1 Woche/Sek</button>
+<button data-s="0.0000115741" aria-label="Echtzeit: ein Tag pro Tag">Echt</button>
+<button data-s="0.0166667" aria-pressed="true" aria-label="Ein Tag pro Minute">Tag/Min</button>
+<button data-s="1" aria-label="Ein Tag pro Sekunde">Tag/Sek</button>
+<button data-s="7" aria-label="Eine Woche pro Sekunde">Woche/Sek</button>
 </div>
 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="note" style="min-width:0">Wachstum stark vereinfacht, Werte sind Beispiele.</span><span style="display:flex;gap:6px;flex:none"><button class="btn ghost" id="doAway" style="height:38px">Rückblick</button><button class="btn ghost" id="toToday" style="height:38px">Heute</button></span></div>
 </section>
@@ -470,10 +480,14 @@ const $ = (s) => document.querySelector(s);
 let seed = 11; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
 const arcP = (cx, cy, r0, rr, a0, a1) => { const p = (r, a) => [cx + r * Math.cos(a * Math.PI / 180), cy + r * Math.sin(a * Math.PI / 180)]; const lg = (a1 - a0) > 180 ? 1 : 0; const q = (v) => P(v[0], v[1]); return 'M' + q(p(rr, a0)) + 'A' + rr + ' ' + rr + ' 0 ' + lg + ' 1 ' + q(p(rr, a1)) + 'L' + q(p(r0, a1)) + 'A' + r0 + ' ' + r0 + ' 0 ' + lg + ' 0 ' + q(p(r0, a0)) + 'Z'; };
 // ---------- Datum ----------
-const TODAY = 141;
+// "Heute": im Beispiel der 21. Mai 2026, mit echtem Kalender das heutige Datum (Tag im Jahr ohne Schalttag)
+let TODAY = 141, NOWY = 2026;
+const realNow = () => { const n = new Date(), y = n.getFullYear(), leap = y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0); let d = Math.floor((Date.UTC(y, n.getMonth(), n.getDate()) - Date.UTC(y, 0, 1)) / 864e5) + 1; if (leap && n.getMonth() > 1) d--; return [y, Math.min(365, d)]; };
+const setCalendar = (real) => { if (real) [NOWY, TODAY] = realNow(); else { NOWY = 2026; TODAY = 141; } };
+const WDN = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+const wdOf = (y, d) => WDN[new Date(y, 0, Math.floor(d)).getDay()];
 const MON = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
 const MONL = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
-const WD = ['Do', 'Fr', 'Sa', 'So', 'Mo', 'Di', 'Mi'];
 const MD = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 const dm = (doy) => { let d = Math.max(1, Math.min(365, Math.floor(doy))), m = 0; while (m < 11 && d > MD[m]) { d -= MD[m]; m++; } return [d, m]; };
 const fmt = (doy) => { const [d, m] = dm(doy); return d + '. ' + MON[m]; };
@@ -539,11 +553,17 @@ const mkPhase = (k, a, o) => {
   const t = CROP[k]; if (!t) return null;
   if (isPerennial(k)) a = t.a;
   const sh = a - t.a, cap = (v) => Math.min(366, v + sh);
-  return Object.assign({ n: t.n, k, a, m: cap(t.m), e: cap(t.e), hw: t.hw ? [cap(t.hw[0]), cap(t.hw[1])] : null, s0: t.s0, s1: t.s1, root: t.root, sh }, o || {});
+  const ph = Object.assign({ n: t.n, k, a, m: cap(t.m), e: cap(t.e), hw: t.hw ? [cap(t.hw[0]), cap(t.hw[1])] : null, s0: t.s0, s1: t.s1, root: t.root, sh }, o || {});
+  ph.m0 = ph.m; ph.e0 = ph.e; ph.hw0 = ph.hw ? ph.hw.slice() : null; // Kalenderwerte im Normaljahr, die Wärmesumme verschiebt m, e, hw
+  return ph;
 };
 const defPlan = (ch) => (PLAN[ch] || []).map((p) => mkPhase(p.k || ch, p.a, p.n !== CROP[p.k || ch].n ? { n: p.n } : null));
+// Pflanzungen eines Felds dürfen sich nicht überlappen: die frühere endet, wenn die spätere beginnt
+const fixOverlap = (pl) => { pl.sort((x, y) => x.a - y.a); for (let i = 0; i + 1 < pl.length; i++) if (endOf(pl[i]) > pl[i + 1].a) pl[i].stop = pl[i + 1].a; return pl; };
 const packPlan = (pl) => pl.map((p) => (p.stop != null ? [p.k, p.a, p.stop] : [p.k, p.a]));
-const unpackPlan = (a) => (a || []).map(([k, d, stop]) => mkPhase(k, d, stop != null ? { stop } : null)).filter(Boolean);
+const unpackPlan = (a) => fixOverlap((a || []).map(([k, d, stop]) => mkPhase(k, d, stop != null ? { stop } : null)).filter(Boolean));
+// Entwicklungstag: welcher Tag im Normaljahr dem Stand der Pflanze entspricht (für Bild und Stadium)
+const devDay = (p, d) => { const t = CROP[p.k]; if (!t || p.m0 == null || p.m === p.m0) return d - (p.sh || 0); if (d < p.m) return t.a + (d - p.a) * (t.m - t.a) / Math.max(1, p.m - p.a); return t.m + (d - p.m); };
 const endOf = (p) => (p.stop != null ? p.stop : p.e);
 const phaseOf = (c, d) => { for (const p of c.plan) if (d >= p.a && d < endOf(p)) return p; return null; };
 const phaseIdx = (c, d) => c.plan.findIndex((p) => d >= p.a && d < endOf(p));
@@ -705,8 +725,17 @@ const genWX = (year, loc) => {
     tmax[d] = 13 + 11 * s + (dry ? 6 : 0) + (c2 - 0.5) * 5 - (rain[d] > 2 ? 3 : 0) + L.t;
     et0[d] = (0.5 + 3.7 * Math.pow(Math.max(0, Math.sin(2 * Math.PI * (d - 85) / 365)), 1.3)) * (dry ? 1.3 : 1) * (rain[d] > 2 ? 0.7 : 1) * (1 + L.t * 0.04);
   }
-  if (rw) for (let d = 1; d <= 366; d++) if (rw.rain[d - 1] != null) { rain[d] = rw.rain[d - 1]; tmax[d] = rw.tmax[d - 1]; et0[d] = rw.et0[d - 1]; }
-  return { rain, et0, tmax, real: !!rw, realTo: rw ? rw.to : 0 };
+  // Nachttemperatur und feuchte Stunden (rF ≥ 90 %) aus einem eigenen Zufallsstrom, damit Regen und Tageshöchstwerte gleich bleiben
+  let s2 = (year * 13 + Object.keys(LOCS).indexOf(loc) * 17 + 5) % 2147483646 + 1; const r2 = () => { s2 = (s2 * 48271) % 2147483647; return s2 / 2147483647; };
+  const tmin = new Float32Array(368), hum = new Float32Array(368);
+  for (let d = 1; d <= 366; d++) {
+    const a = r2(), b2 = r2(), c2 = r2(), cloudy = rain[d] >= 1 || rain[d - 1] >= 2;
+    tmin[d] = tmax[d] - (cloudy ? 5 + a * 3 : 8 + a * 5) - (d > 95 && d < 145 && !cloudy && b2 < 0.07 ? 6 : 0);
+    const late = Math.max(0, Math.sin(2 * Math.PI * (d - 150) / 365)); // Spätsommer: lange, feuchte Nächte
+    hum[d] = Math.min(24, rain[d] >= 0.5 ? 3 + c2 * 9 + 3 * late : rain[d - 1] >= 2 ? 3 + c2 * 7 + 3 * late : c2 * 4 + 4 * late * b2);
+  }
+  if (rw) for (let d = 1; d <= 366; d++) { const g = (a) => (a && a[d - 1] != null ? a[d - 1] : null); if (g(rw.rain) != null) rain[d] = g(rw.rain); if (g(rw.tmax) != null) tmax[d] = g(rw.tmax); if (g(rw.et0) != null) et0[d] = g(rw.et0); if (g(rw.tmin) != null) tmin[d] = g(rw.tmin); if (g(rw.hum) != null) hum[d] = g(rw.hum); }
+  return { rain, et0, tmax, tmin, hum, real: !!rw, realTo: rw ? rw.to : 0, fcTo: rw && rw.fc ? rw.fc : 0 };
 };
 let WX = genWX(st0().year, GARD.loc);
 function st0() { return Object.assign({ year: Y0 }, HOT.st || {}); }
@@ -717,7 +746,7 @@ const actsOf = (t, bid, y) => ACTS.filter((e) => e.t === t && (bid == null || e.
 const cellKey = (c) => c.b.id + ':' + c.i + ',' + c.j;
 // Fruchtfolge: gleiche Familie auf diesem Feld in den letzten Jahren
 const rotOf = (c, k, y) => {
-  const fam = FAM[k], pz = PAUSE[fam]; if (!pz) return [1, ''];
+  const fam = FAM[k], pz = PAUSE[fam]; if (!pz || !YLD[k]) return [1, ''];
   const h = HIST[cellKey(c)] || [];
   for (let back = 1; back < pz[0]; back++) { const e = h.find((x) => x[0] === y - back); if (e && e[1].split(',').includes(fam)) return [back === 1 ? pz[1] : (1 + pz[1]) / 2, fam + ' stand hier ' + (back === 1 ? 'letztes Jahr' : 'vor ' + back + ' Jahren') + ': ' + pz[2] + ', ' + pz[0] + ' Jahre Pause']; }
   return [1, ''];
@@ -737,7 +766,7 @@ const leafSc = (d) => (d < 100 || d > 318 ? 0 : d < 112 ? 0.75 + 0.25 * SS(100, 
 const lightCache = {};
 // part: { base, near } rechnet nur die Felder in near neu (Editor-Vorschau), der Rest kommt aus base
 const bedLight = (b, part) => {
-  const sig = (part ? 'p' + [...part.near].map((c) => c.k).join('.') + '|' : '') + b.id + '|' + b.x + ',' + b.z + '|' + GARD.tree.x + ',' + GARD.tree.z + GARD.tree.on + '|' + LAT + '|' + b.cells.map((c) => c.plan.map((p) => p.k + p.a + (p.stop || '')).join(',')).join(';');
+  const sig = (part ? 'p' + [...part.near].map((c) => c.k).join('.') + '|' : '') + b.id + '|' + b.x + ',' + b.z + '|' + GARD.tree.x + ',' + GARD.tree.z + GARD.tree.on + '|' + LAT + '|' + b.cells.map((c) => c.plan.map((p) => p.k + p.a + (p.stop || '') + '/' + p.m + '/' + p.e).join(',')).join(';');
   if (lightCache[sig]) return lightCache[sig];
   const n = b.cells.length, samp = LDAYS.map((d) => {
     const sz = b.cells.map((c) => sizeAt(c, d)), sun = sunSamples(d), tsc = GARD.tree.on ? leafSc(d) * TR : 0;
@@ -757,9 +786,34 @@ const bedLight = (b, part) => {
   return (lightCache[sig] = out);
 };
 const lightStress = (k, rl) => (rl >= 0.75 ? 1 : 1 - (LD[k] || 0.6) * (0.75 - rl) / 0.75 * 0.8);
+// Entwicklung nach Wärmesumme: Basistemperatur je Kultur, Bezug ist das Normaljahr in Ulm.
+// Wärmere Orte und Jahre bringen Reife und Ernte früher, kühle später. Herbstfrost beendet frostempfindliche Kulturen.
+const BT = { T: 8, b: 9, Q: 8, B: 7, P: 6, M: 6, E: 5, K: 5, R: 5, S: 4, C: 4, Z: 4, L: 4, G: 4, F: 3 };
+const FROSTK = { T: 1, b: 1, Q: 1, B: 1, P: 0.7, M: 0.4, G: 0.3, E: 0.2 };
+const age0 = (p, d) => d - p.a;
+const EMERGE = { P: 24, B: 9, G: 10, M: 10 }; // Tage bis zum Auflaufen: vorher schützt der Boden vor Frost
+const tRef = (d) => 13 + 11 * Math.sin(2 * Math.PI * (d - 110) / 365) - 3.9;
+const autumnFrost = () => { if (WX._af == null) { WX._af = 367; for (let d = 245; d <= 366; d++) if (WX.tmin[d] <= -1) { WX._af = d; break; } } return WX._af; };
+const pheno = (c) => {
+  const af = autumnFrost();
+  c.plan.forEach((p) => {
+    if (p.m0 == null || isPerennial(p.k) || (p._wx === WX && p._a === p.a)) return;
+    const b = BT[p.k] || 5, a = p.a;
+    const reach = (x0) => { if (x0 >= 366) return 366; let need = 0; for (let d = a; d < x0; d++) need += Math.max(0, tRef(d) - b); let got = 0, d = a; while (d < 366 && got < need) { got += Math.max(0, (WX.tmax[d] + WX.tmin[d]) / 2 - b); d++; } const L = x0 - a; return Math.round(Math.max(a + 0.6 * L, Math.min(a + 1.6 * L, d, 366))); };
+    p.m = reach(p.m0); const dm2 = p.m - p.m0;
+    p.e = p.e0 >= 366 ? 366 : Math.min(366, Math.max(p.m + 3, p.e0 + dm2));
+    p.hw = p.hw0 ? [Math.min(366, p.hw0[0] + dm2), Math.min(p.e, p.hw0[1] + dm2)] : null;
+    p.frost = null;
+    if ((FROSTK[p.k] || 0) >= 0.5 && p.e > af && a < af) { p.e = Math.max(a + 1, af); p.frost = af; if (p.hw) p.hw[1] = Math.min(p.hw[1], p.e); }
+    p.eP = p.e; p.hwP = p.hw ? p.hw.slice() : null; p._wx = WX; p._a = p.a;
+  });
+  // eine Pflanzung endet spätestens, wenn die nächste beginnt (jedes Mal neu, der Plan kann sich geändert haben)
+  c.plan.forEach((p, i) => { if (p.eP == null) return; p.e = p.eP; p.hw = p.hwP ? p.hwP.slice() : null; const nx = c.plan[i + 1]; if (nx && p.e > nx.a && p.stop == null) { p.e = Math.max(p.a + 1, nx.a); if (p.hw) p.hw[1] = Math.min(p.hw[1], p.e); } });
+};
 // Hauptrechnung. o.dry: nur Ertragsfaktoren zurück; o.bed: nur dieses Beet (Beete sind bis auf die Regentonne unabhängig)
 const runSim = (o) => {
   o = o || {};
+  (o.bed != null ? BEDS[o.bed].cells : cells).forEach(pheno);
   const y = st.year, list = o.bed != null ? BEDS[o.bed].cells : cells, beds = o.bed != null ? [BEDS[o.bed]] : BEDS, dry = !!o.dry, n = list.length, idx = new Map(list.map((c, q) => [c, q]));
   const NB = list.map((c) => c.nb.map(([oc, di]) => [idx.get(oc), di]).filter((r) => r[0] != null)), NB1 = NB.map((a) => a.filter((r) => r[1] < 1.2).map((r) => r[0]));
   const N = list.map((c) => { const cv = CARRY[cellKey(c)]; return cv != null && cv[0] === y - 1 ? 0.55 * c.b.n0 + 0.45 * cv[1] : c.b.n0; });
@@ -770,19 +824,21 @@ const runSim = (o) => {
   let ns, nst, ws, wst, ls, hs, sd, vig, tankA, tapA, fromA, kpA, spA;
   const F = () => list.map(() => new Float32Array(368)), F1 = () => list.map(() => new Float32Array(368).fill(1));
   if (!dry) { ns = F(); nst = F1(); ws = F(); wst = F1(); ls = F1(); hs = F(); sd = F(); vig = F1(); tankA = new Float32Array(368); tapA = new Float32Array(368); fromA = new Float32Array(368); kpA = new Float32Array(368); spA = new Float32Array(368); }
-  const cmp = {}, wat = {}, leaf = {}, slug = {};
-  ACTS.forEach((e) => { if ((e.y || Y0) !== y) return; const m = e.t === 'comp' ? cmp : e.t === 'water' ? wat : e.t === 'leaf' ? leaf : slug; (m[e.d] = m[e.d] || []).push(e); });
+  const cmp = {}, wat = {}, leaf = {}, slug = {}, flc = {};
+  ACTS.forEach((e) => { if ((e.y || Y0) !== y) return; const m = e.t === 'comp' ? cmp : e.t === 'water' ? wat : e.t === 'leaf' ? leaf : e.t === 'fleece' ? flc : slug; (m[e.d] = m[e.d] || []).push(e); });
+  const fleeceOn = {};
   let tank = 160, tapSum = 0, fromSum = 0, kp = 0, sp = 0;
   const give = (b, mm) => { let add = 0; b.cells.forEach((c) => { const q = idx.get(c); if (q == null) return; W[q] += mm; add += mm * CELLA; }); const ft = Math.min(tank, add); tank -= ft; fromSum += ft; tapSum += add - ft; };
   const hosts = beds.map((b) => [b.cells.some((c) => c.plan.some((p) => p.k === 'T')), b.cells.some((c) => c.plan.some((p) => p.k === 'P'))]);
   const slugOff = {};
   for (let d = NSTART; d <= 366; d++) {
     const tf = Math.max(0, Math.sin(2 * Math.PI * (d - 100) / 365)), rain = WX.rain[d], et0 = WX.et0[d], tx = WX.tmax[d];
-    const wet = rain >= 0.5 && tx >= 15 && tx <= 28;
-    kp = kp * 0.8 + (wet && d >= 150 ? 1 : 0); sp = sp * 0.85 + (rain >= 2 && tx < 27 && d >= 90 && d <= 260 ? 1 : 0);
+    // Krautfäule nach Hutton: Nacht ≥ 10 °C und ≥ 6 Stunden mit rF ≥ 90 %; zwei solche Tage hintereinander = Infektionsgefahr
+    const tn = WX.tmin[d], hutton = tn >= 10 && WX.hum[d] >= 6, wet = WX.hum[d] >= 6 && tn >= 8 && tx <= 30;
+    kp = kp * 0.5 + (hutton && d >= 165 ? 1 : 0); sp = sp * 0.85 + (rain >= 2 && tx < 27 && d >= 90 && d <= 260 ? 1 : 0);
     tank = Math.min(TANK, tank + rain * ROOF * 0.9);
     (cmp[d] || []).forEach((e) => { const b = BEDS.find((x) => x.id === e.b); if (b) b.cells.forEach((c) => { const q = idx.get(c); if (q != null) pool[q] += 6; }); });
-    (slug[d] || []).forEach((e) => { slugOff[e.b] = d; });
+    (slug[d] || []).forEach((e) => { slugOff[e.b] = d; }); (flc[d] || []).forEach((e) => { fleeceOn[e.b] = d; });
     for (let q = 0; q < n; q++) { const rel = pool[q] * 0.045; pool[q] -= rel; N[q] += list[q].b.minr * tf + rel; W[q] += rain; }
     const W2 = W.slice(); for (let q = 0; q < n; q++) { const a = NB1[q], k = a.length; if (!k) continue; let s = 0; for (let t = 0; t < k; t++) s += W2[a[t]]; W[q] += 0.18 * (s / k - W2[q]); }
     (wat[d] || []).forEach((e) => { const b = BEDS.find((x) => x.id === e.b); if (b && beds.includes(b)) give(b, e.mm || 10); });
@@ -811,16 +867,18 @@ const runSim = (o) => {
       // Krautfäule
       if ((k === 'T' || k === 'P') && d >= 160) {
         const kpe = b._kp * (k === 'T' && b.roof ? 0.25 : 1);
-        if (sev[q] === 0 && (kpe > 2.9 || NB[q].some((r) => sev[r[0]] > 0.15))) sev[q] = 0.02;
-        if (sev[q] > 0) { sev[q] = Math.min(0.9, sev[q] * (1 + (wet ? (k === 'T' && b.roof ? 0.025 : 0.09) : 0.004))); if (b._lf && k === 'T') sev[q] *= 0.5; }
+        if (sev[q] === 0 && (kpe > 1.7 || NB[q].some((r) => sev[r[0]] > 0.15))) sev[q] = 0.02;
+        if (sev[q] > 0) { sev[q] = Math.min(0.9, sev[q] * (1 + (wet ? (k === 'T' && b.roof ? 0.025 : 0.07) : 0.004))); if (b._lf && k === 'T') sev[q] *= 0.5; }
       }
+      // Spätfrost: empfindliche Kulturen im Frühjahr, Vlies hält etwa 2,5 Grad ab (5 Nächte)
+      if (FROSTK[k] && d < 190 && age0(p, d) >= (EMERGE[k] || 0)) { const tn = WX.tmin[d] + (fleeceOn[b.id] != null && d - fleeceOn[b.id] < 5 ? 2.5 : 0); if (tn < 0) dmg[q] = Math.min(1, dmg[q] + FROSTK[k] * Math.min(1, -tn / 2.5) * (age0(p, d) < 45 ? 1 : 0.4)); }
       // Schnecken an Jungpflanzen
       const age = d - p.a;
       if (age >= 0 && age < 28 && SLUG[k]) { const prot = Math.max(b.collar ? 0.8 : 0, slugOff[b.id] != null && d - slugOff[b.id] < 6 ? 0.65 : 0, st.hedgehog ? 0.3 : 0); dmg[q] = Math.min(1, dmg[q] + 0.012 * sp * SLUG[k] * (1 - prot)); }
       if (!dry) { nst[q][d] = sN; wst[q][d] = sw; ls[q][d] = sL; hs[q][d] = sev[q]; sd[q][d] = dmg[q]; }
       const A = pa[q][pi];
       if (d < p.m + 10) { const w = gr + 0.002; A.w += w; A.s += w * sN * sw; A.sn += w * sN; A.sw += w * sw; A.l += w * sL; A.lw += w; vs[q] += w * sN * sw * sL; vw[q] += w; }
-      const [h0, h1] = p.hw || [p.m, p.e]; if (d >= h0 && d <= h1) { A.h += 1 - 0.85 * sev[q]; A.hw++; }
+      const [h0, h1] = p.hw || [p.m, p.e]; if (d >= h0 && d <= h1) { A.h += 1 - (k === 'P' ? 0.45 : 0.85) * sev[q]; A.hw++; }
       A.est = 1 - 0.9 * dmg[q];
       if (!dry) vig[q][d] = vw[q] > 0 ? (vs[q] / vw[q]) * (1 - 0.6 * dmg[q]) : 1;
     });
@@ -833,14 +891,14 @@ const runSim = (o) => {
     if (!dry) { for (let q = 0; q < n; q++) { ns[q][d] = N[q]; ws[q][d] = W[q]; } tankA[d] = tank; tapA[d] = tapSum; fromA[d] = fromSum; kpA[d] = kp; spA[d] = sp; }
   }
   const yf = pa.map((arr) => arr.map((A) => {
-    if (!(A.w > 0)) return 1;
-    return (0.5 + 0.5 * A.s / A.w) * (A.l / A.lw) * (A.hw ? A.h / A.hw : 1) * (A.est != null ? A.est : 1) * A.rot;
+    if (!(A.w > 0)) return 0; // nie gewachsen (z. B. von einer anderen Pflanzung verdeckt)
+    return (0.15 + 0.85 * A.s / A.w) * (A.l / A.lw) * (A.hw ? A.h / A.hw : 1) * (A.est != null ? A.est : 1) * A.rot;
   }));
   if (dry) return yf;
   list.forEach((c, q) => {
     for (let d = 0; d < NSTART; d++) { ns[q][d] = ns[q][NSTART]; ws[q][d] = ws[q][NSTART]; }
     Object.assign(c, { ns: ns[q], nst: nst[q], ws: ws[q], wst: wst[q], ls: ls[q], hs: hs[q], sd: sd[q], vig: vig[q], rl: LT.get(c), yf: yf[q] });
-    c.ys = pa[q].map((A) => (A.w > 0 ? { n: A.sn / A.w, w: A.sw / A.w, nw: 0.5 + 0.5 * A.s / A.w, l: A.l / A.lw, h: A.hw ? A.h / A.hw : 1, s: A.est != null ? A.est : 1, r: A.rot } : null));
+    c.ys = pa[q].map((A) => (A.w > 0 ? { n: A.sn / A.w, w: A.sw / A.w, nw: 0.15 + 0.85 * A.s / A.w, l: A.l / A.lw, h: A.hw ? A.h / A.hw : 1, s: A.est != null ? A.est : 1, r: A.rot } : null));
   });
   if (o.bed == null) {
     for (let d = 0; d < NSTART; d++) tankA[d] = 160;
@@ -872,8 +930,9 @@ const COMPAT = [
 ];
 const compat = (x, y) => { if (x === '.' || y === '.') return null; if (x === 'M' || y === 'M') return [1, 'plausibel', 'Ringelblume lockt Nützlinge an']; const e = COMPAT.find((q) => (q[0] === x && q[1] === y) || (q[0] === y && q[1] === x)); return e ? [e[2], e[3], e[4]] : null; };
 // ---------- Zustand ----------
-const S0 = { lvl: 'garden', bed: 0, close: false, day: TODAY, year: Y0, speed: 1 / 60, az: 45, el: 30, ppm: 0, tx: 0, ty: 0.3, tz: -0.1, sel: 2, roots: false, sun: false, soil: false, water: false, health: false, edit: false, gedit: false, seen: TODAY, seenY: Y0, hour: 17, snap: true, strip: true, hedgehog: false, tour: 0, yrs: {}, goals: {}, seeds: {}, brush: null };
+const S0 = { lvl: 'garden', bed: 0, close: false, day: TODAY, year: Y0, speed: 1 / 60, az: 45, el: 30, ppm: 0, tx: 0, ty: 0.3, tz: -0.1, sel: 2, roots: false, sun: false, soil: false, water: false, health: false, edit: false, gedit: false, seen: TODAY, seenY: Y0, hour: 17, snap: true, strip: true, hedgehog: false, realCal: false, done: {}, tour: 0, yrs: {}, goals: {}, seeds: {}, brush: null };
 const st = Object.assign({}, S0, HOT.st || {});
+setCalendar(st.realCal);
 let JOUR = (HOT.jour || []).slice();
 // Speichern zwischen Besuchen (falls der Browser es erlaubt)
 const SKEY = 'wachstum-prototyp-v1';
@@ -891,10 +950,16 @@ const loadSaved = () => {
     ACTS = (sv.compost || []).map((e) => ({ t: 'comp', b: OLDID[e.b], d: e.d, y: Y0 })).concat((sv.watering || []).map((e) => ({ t: 'water', b: OLDID[e.b], d: e.d, mm: e.mm || 10, y: Y0 })));
   } else {
     GARD = sv.gard; buildModel(); ACTS = sv.acts || []; CARRY = sv.carry || {}; HIST = sv.hist || {}; JOUR = sv.jour || [];
-    ['year', 'seenY', 'hedgehog', 'tour', 'yrs', 'goals', 'seeds', 'hour'].forEach((k) => { if (sv.st && sv.st[k] != null) st[k] = sv.st[k]; });
+    ['year', 'seenY', 'hedgehog', 'tour', 'yrs', 'goals', 'seeds', 'hour', 'realCal', 'done'].forEach((k) => { if (sv.st && sv.st[k] != null) st[k] = sv.st[k]; });
   }
   autoWater = sv.autoWater !== false;
   st.speed = sv.speed != null ? sv.speed : st.speed; st.seen = sv.seen || sv.day || TODAY;
+  setCalendar(st.realCal);
+  if (st.realCal) { // echter Kalender: es ist so viel Zeit vergangen wie wirklich
+    if (st.year === NOWY) { st.day = TODAY; if (TODAY - Math.floor(sv.day || TODAY) >= 2 && (sv.st || {}).year === NOWY) awayFrom = Math.floor(sv.day); }
+    else st.day = sv.day || 1;
+    return;
+  }
   const away = st.speed > 0 ? (Date.now() - sv.t) / 1000 * st.speed : 0;
   st.day = Math.min(365, (sv.day || TODAY) + Math.min(away, 120));
   if (Math.floor(st.day) - Math.floor(sv.day || TODAY) >= 2) awayFrom = Math.floor(sv.day || TODAY);
@@ -902,27 +967,30 @@ const loadSaved = () => {
 // Eingriffe und Tagebuch prüfen (aus Speicher oder importierter Datei)
 const sanData = () => {
   const okB = (b) => typeof b === 'string' && /^[A-Za-z0-9]{1,5}$/.test(b);
-  ACTS = (Array.isArray(ACTS) ? ACTS : []).filter((e) => e && ['comp', 'water', 'leaf', 'slug'].includes(e.t) && okB(e.b) && Number.isFinite(+e.d)).map((e) => ({ t: e.t, b: e.b, d: +e.d, y: Math.round(fin(e.y, 2000, 2200, Y0)), mm: e.mm != null ? fin(e.mm, 1, 60, 10) : undefined }));
+  ACTS = (Array.isArray(ACTS) ? ACTS : []).filter((e) => e && ['comp', 'water', 'leaf', 'slug', 'fleece', 'spray'].includes(e.t) && okB(e.b) && Number.isFinite(+e.d)).map((e) => ({ t: e.t, b: e.b, d: +e.d, y: Math.round(fin(e.y, 2000, 2200, Y0)), mm: e.mm != null ? fin(e.mm, 1, 60, 10) : undefined }));
   JOUR = (Array.isArray(JOUR) ? JOUR : []).filter((j) => j && ['harvest', 'work', 'note'].includes(j.t) && Number.isFinite(+j.d)).map((j) => ({ t: j.t, d: Math.round(fin(j.d, 1, 366, 1)), y: Math.round(fin(j.y, 2000, 2200, Y0)), b: okB(j.b) ? j.b : undefined, k: CROP[j.k] ? j.k : undefined, kg: j.kg != null ? fin(j.kg, 0, 1000, 0) : undefined, txt: j.txt != null ? String(j.txt).slice(0, 300) : undefined })).filter((j) => j.t !== 'harvest' || j.k);
   const C2 = {}, H2 = {}, okK = (k) => /^[A-Za-z0-9]{1,5}:\d{1,2},\d{1,2}$/.test(k);
   if (CARRY && typeof CARRY === 'object') Object.entries(CARRY).forEach(([k, v]) => { if (okK(k) && Array.isArray(v)) C2[k] = [Math.round(fin(v[0], 2000, 2200, Y0)), fin(v[1], 0, 300, 0)]; });
   if (HIST && typeof HIST === 'object') Object.entries(HIST).forEach(([k, v]) => { if (okK(k) && Array.isArray(v)) H2[k] = v.filter(Array.isArray).slice(-6).map((e) => [Math.round(fin(e[0], 2000, 2200, Y0)), cleanTxt(e[1], 80)]); });
   CARRY = C2; HIST = H2;
   st.year = Math.round(fin(st.year, 2000, 2200, Y0)); st.seenY = Math.round(fin(st.seenY, 2000, 2200, st.year));
-  ['yrs', 'goals', 'seeds'].forEach((k) => { if (!st[k] || typeof st[k] !== 'object' || Array.isArray(st[k])) st[k] = {}; });
+  st.realCal = !!st.realCal;
+  Object.keys(REALWX).forEach((k) => { const o = REALWX[k], arr = (a) => (Array.isArray(a) ? a.slice(0, 366).map((v) => (v == null || !Number.isFinite(+v) ? null : Math.max(-60, Math.min(500, +v)))) : []); if (!/^[a-z]{2,12}\d{4}$/.test(k) || !o || typeof o !== 'object') { delete REALWX[k]; return; } REALWX[k] = { rain: arr(o.rain), tmax: arr(o.tmax), tmin: arr(o.tmin), et0: arr(o.et0), hum: arr(o.hum), to: Math.round(fin(o.to, 0, 366, 0)), fc: Math.round(fin(o.fc, 0, 366, 0)) }; });
+  ['yrs', 'goals', 'seeds', 'done'].forEach((k) => { if (!st[k] || typeof st[k] !== 'object' || Array.isArray(st[k])) st[k] = {}; });
   Object.keys(st.seeds).forEach((k) => { if (!CROP[k]) delete st.seeds[k]; });
+  Object.keys(st.done).forEach((k) => { const v = st.done[k]; if (k.length > 160 || !Number.isFinite(+v) || +k.slice(0, 4) < st.year - 1) delete st.done[k]; else st.done[k] = Math.round(fin(v, 1, 366, 1)); });
 };
 loadSaved(); sanData();
 LAT = locNow().lat * Math.PI / 180; WX = genWX(st.year, GARD.loc);
 const snapState = () => ({ st: Object.assign({}, st, { edit: false, gedit: false }), gard: packGarden(), acts: ACTS, autoWater, carry: CARRY, hist: HIST, jour: JOUR, realwx: REALWX });
 const save = () => {
   if (!store) return;
-  try { const s = snapState(); store.setItem(SKEY, JSON.stringify({ v: 2, t: Date.now(), day: st.day, speed: st.speed, seen: st.seen, autoWater, gard: s.gard, acts: ACTS, carry: CARRY, hist: HIST, jour: JOUR, st: { year: st.year, seenY: st.seenY, hedgehog: st.hedgehog, tour: st.tour, yrs: st.yrs, goals: st.goals, seeds: st.seeds, hour: st.hour } })); } catch (e) { /* voll oder gesperrt */ }
+  try { const s = snapState(); store.setItem(SKEY, JSON.stringify({ v: 2, t: Date.now(), day: st.day, speed: st.speed, seen: st.seen, autoWater, gard: s.gard, acts: ACTS, carry: CARRY, hist: HIST, jour: JOUR, st: { year: st.year, seenY: st.seenY, realCal: st.realCal, done: st.done, hedgehog: st.hedgehog, tour: st.tour, yrs: st.yrs, goals: st.goals, seeds: st.seeds, hour: st.hour } })); } catch (e) { /* voll oder gesperrt */ }
 };
 window.claude?.hot?.snapshot?.(snapState);
 let cutVer = 0;
 // heute: nur im Startjahr gibt es gemessene Tage, danach ist alles Prognose
-const tod = () => (st.year === Y0 ? TODAY : 0);
+const tod = () => (st.year === NOWY ? TODAY : 0);
 const isFut = (d) => d > tod();
 // ---------- Pflanzenbild je Tag ----------
 const shootState = (c, d, k, sh) => { const born = 128 + (sh || 0) + k * 4, cut = c.cut[k]; const start = cut != null && d >= cut ? cut : born; const age = d - start; return age < 6 ? 0 : age < 38 ? 1 : 2; };
@@ -941,9 +1009,9 @@ const lookOf = (c, d) => {
 const lookOf0 = (c, d) => {
   const p = phaseOf(c, d); if (!p) return null;
   const k = p.k, g = SS(p.a, p.m, d), sc = p.s0 + (p.s1 - p.s0) * g;
-  d -= p.sh || 0; // Stadien relativ zur Pflanzung
+  const d0 = d; d = devDay(p, d); // Stadien nach Entwicklung (Wärmesumme), nicht nach Kalender
   if (k === 'T') {
-    const fruit = d < 165 ? 'none' : d < 206 ? 'green' : 'red', mask = [0, 1, 2].map((q) => shootState(c, d + (p.sh || 0), q, p.sh));
+    const fruit = d < 165 ? 'none' : d < 206 ? 'green' : 'red', mask = [0, 1, 2].map((q) => shootState(c, d0, q, p.sh));
     return { key: 'T' + fruit + mask.join(''), k, p, sc, wx: 1 + (sc - 1) * 0.5, o: { fruit, mask, big: false }, mask };
   }
   if (k === 'B') { const v = d < 160 ? 'B' : d < 186 ? 'B2' : 'B2p'; return { key: v, k: v, p, sc, wx: sc }; }
@@ -1253,7 +1321,7 @@ const hog = new THREE.Sprite(new THREE.SpriteMaterial({ map: hogT, transparent: 
 const pile = new THREE.Group(); propsG.add(pile);
 [[0, 0, 0.32, 0x9c6a35], [0.18, 0.05, 0.2, 0xb5793a], [-0.15, -0.08, 0.22, 0x8a5a2e], [0.05, -0.16, 0.18, 0xc4893f]].forEach(([x, z, r, col]) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 9, 6, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshPhongMaterial({ color: col, flatShading: true, shininess: 0 })); m.scale.y = 0.7; m.position.set(x, 0, z); pile.add(m); });
 let flowers = [], flowerCount = 0;
-const blooms = (c, d) => { const p = phaseOf(c, d); if (!p) return false; const x = d - (p.sh || 0); return (p.k === 'M' && d > p.a + 40) || (p.k === 'G' && d > p.m - 12) || (p.k === 'Q' && x >= 185 && x < 238) || (p.k === 'R' && x >= 115 && x < 152) || (p.k === 'b' && d > p.m - 5) || (p.k === 'T' && x > 150 && x < 245) || (p.k === 'B' && x > 165 && x < 200) || (p.k === 'P' && x >= 165 && x < 194); };
+const blooms = (c, d) => { const p = phaseOf(c, d); if (!p) return false; const x = devDay(p, d); return (p.k === 'M' && d > p.a + 40) || (p.k === 'G' && d > p.m - 12) || (p.k === 'Q' && x >= 185 && x < 238) || (p.k === 'R' && x >= 115 && x < 152) || (p.k === 'b' && d > p.m - 5) || (p.k === 'T' && x > 150 && x < 245) || (p.k === 'B' && x > 165 && x < 200) || (p.k === 'P' && x >= 165 && x < 194); };
 const updCritters = (d) => {
   pile.visible = !!GARD.pile; pile.position.set(GARD.heap.x + 0.75, 0, GARD.heap.z + 0.05);
   flowers = cells.filter((c) => c.show && c.look && blooms(c, d)); flowerCount = flowers.length;
@@ -1516,7 +1584,7 @@ $('#sunR').oninput = (e) => { st.hour = +e.target.value; const h = Math.floor(st
 let lastCrumbs = '';
 const esc = (t) => String(t).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 const pct = (v) => Math.round(v * 100) + ' %';
-const ok = (t) => ' <em style="font-style:normal;font-weight:800;color:' + EVC[t] + '">' + t + '</em>';
+const ok = (t) => ' <em style="font-style:normal;font-weight:800;white-space:nowrap;color:' + EVC[t] + '">Beleglage: ' + t + '</em>';
 const updTitle = () => {
   const b = BEDS[st.bed], c = cells[st.sel], p = phaseOf(c, st.day);
   let h = '<button data-go="garden">Garten</button>';
@@ -1527,15 +1595,13 @@ const updTitle = () => {
   updDate(); layoutBars();
 };
 $('#crumbs').addEventListener('click', (e) => { const g = e.target.closest('button'); if (!g) return; if (g.dataset.go === 'garden') goGarden(); else focusBed(st.bed); });
-const nLeap = (y) => Math.floor((y - 1) / 4) - Math.floor((Y0 - 1) / 4);
 const updDate = () => {
   const d = Math.floor(st.day), [dd, m] = dm(d), b = BEDS[st.bed];
   const size = st.lvl === 'garden' ? BEDS.length + ' Beete, ' + AREA.toFixed(1).replace('.', ',') + ' m² · ' + locNow().n : (b.w.toFixed(1) + ' × ' + b.d.toFixed(1)).replace(/\./g, ',') + ' m, ' + SOIL[b.type].lbl;
-  const r = WX.rain[dI(d)], wx = Math.round(WX.tmax[dI(d)]) + ' °C, ' + (r >= 0.5 ? 'Regen ' + r.toFixed(0) + ' mm' : 'trocken');
-  const off = d - TODAY + (st.year - Y0) * 365 + nLeap(st.year);
-  $('#dateLine').textContent = WD[((off % 7) + 7) % 7] + ' ' + dd + '. ' + MONL[m] + ' ' + st.year + ' · ' + wx + ' · ' + size;
+  const r = WX.rain[dI(d)], wx = Math.round(WX.tmax[dI(d)]) + ' °C' + (WX.tmin[dI(d)] < 0.5 ? ' / Nacht ' + Math.round(WX.tmin[dI(d)]).toString().replace('-', '−') + ' °C' : '') + ', ' + (r >= 0.5 ? 'Regen ' + r.toFixed(0) + ' mm' : 'trocken');
+  $('#dateLine').textContent = wdOf(st.year, d) + ' ' + dd + '. ' + MONL[m] + ' ' + st.year + ' · ' + wx + ' · ' + size;
   const bd = $('#badge'), t = tod(); bd.style.display = d === t ? 'none' : 'block';
-  bd.textContent = st.year > Y0 ? 'Prognose · Gartenjahr ' + (st.year - Y0 + 1) : d > t ? 'Prognose · ' + (d - t) + ' Tage voraus' : 'Rückblick · vor ' + (t - d) + ' Tagen';
+  bd.textContent = st.year > NOWY ? 'Plan · Gartenjahr ' + st.year : st.year < NOWY ? 'Rückblick · ' + st.year : d > t ? 'Prognose · ' + (d - t) + ' Tage voraus' : 'Rückblick · vor ' + (t - d) + ' Tagen';
 };
 // ---------- Ernte ----------
 const harvestOf = (list, d) => { let s = 0; list.forEach((c) => c.plan.forEach((p, pi) => { const y = YLD[p.k] || 0; if (!y) return; const [h0, h1] = p.hw || [p.m, p.e]; s += y * c.yf[pi] * cl01((Math.min(d, endOf(p)) - h0) / (h1 - h0)); })); return s; };
@@ -1547,7 +1613,7 @@ const jourCum = (list) => { const ids = new Set(list.map((c) => c.b.id)); return
 const harvestSVG = (list) => {
   const t = tod(), J = jourCum(list), jt = J.reduce((s, j) => s + (+j.kg || 0), 0);
   const W = 320, H = 96, L = 6, Rr = 6, T = 14, Bt = 18, xs = (d) => L + (d - D0) / (D1 - D0) * (W - L - Rr), end = Math.max(bandAt(list, D1)[2], jt) || 1, ys = (v) => T + (1 - v / end) * (H - T - Bt);
-  const t0 = Math.max(D0, t);
+  const t0 = Math.min(D1, Math.max(D0, t));
   let act = 'M' + xs(D0) + ' ' + ys(0), lo = [], mid = [], hi = [];
   for (let d = D0; d <= t0; d += 4) act += 'L' + r1(xs(d)) + ' ' + r1(ys(harvestOf(list, d)));
   act += 'L' + r1(xs(t0)) + ' ' + r1(ys(harvestOf(list, t0)));
@@ -1558,10 +1624,10 @@ const harvestSVG = (list) => {
   let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Kumulierte Ernte über die Saison, bis heute gemessen, danach Prognose mit Unsicherheitsband' + (J.length ? ', Punkte: eingetragene Ernte aus dem Tagebuch' : '') + '. Tippen setzt das Datum.">';
   s += '<line x1="' + L + '" x2="' + (W - Rr) + '" y1="' + ys(0) + '" y2="' + ys(0) + '" stroke="currentColor" stroke-opacity="0.25"/>';
   [91, 121, 152, 182, 213, 244, 274, 305].forEach((m, q) => { s += '<text x="' + r1(xs(m + 15)) + '" y="' + (H - 4) + '" font-size="9" font-weight="700" text-anchor="middle" fill="currentColor" opacity="0.6">' + 'AMJJASON'[q] + '</text>'; });
-  s += '<path d="' + band + '" fill="var(--harv)" opacity="0.18"/>';
-  s += '<path d="M' + mid.map((p) => r1(p[0]) + ' ' + r1(p[1])).join('L') + '" fill="none" stroke="var(--harv)" stroke-width="2" stroke-dasharray="4 3"/>';
+  if (mid.length > 1) s += '<path d="' + band + '" fill="var(--harv)" opacity="0.18"/>';
+  if (mid.length > 1) s += '<path d="M' + mid.map((p) => r1(p[0]) + ' ' + r1(p[1])).join('L') + '" fill="none" stroke="var(--harv)" stroke-width="2" stroke-dasharray="4 3"/>';
   if (t0 > D0) s += '<path d="' + area + '" fill="var(--harv)" opacity="0.28"/><path d="' + act + '" fill="none" stroke="var(--harv)" stroke-width="2"/>';
-  if (t > D0) s += '<line x1="' + r1(xs(t)) + '" x2="' + r1(xs(t)) + '" y1="' + T + '" y2="' + ys(0) + '" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="2 2"/>';
+  if (t > D0 && t <= D1) s += '<line x1="' + r1(xs(t)) + '" x2="' + r1(xs(t)) + '" y1="' + T + '" y2="' + ys(0) + '" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="2 2"/>';
   if (J.length) { let cum = 0, pth = 'M' + xs(D0) + ' ' + ys(0); J.forEach((j) => { const x = xs(Math.max(D0, Math.min(D1, j.d))); pth += 'L' + r1(x) + ' ' + r1(ys(cum)); cum += +j.kg || 0; pth += 'L' + r1(x) + ' ' + r1(ys(cum)); }); s += '<path d="' + pth + '" fill="none" stroke="var(--ink)" stroke-width="1.5"/>'; cum = 0; J.forEach((j) => { cum += +j.kg || 0; s += '<circle cx="' + r1(xs(Math.max(D0, Math.min(D1, j.d)))) + '" cy="' + r1(ys(cum)) + '" r="2.6" fill="var(--ink)"/>'; }); }
   s += '<line x1="' + r1(cx) + '" x2="' + r1(cx) + '" y1="' + (T - 4) + '" y2="' + ys(0) + '" stroke="#e0603f" stroke-width="2"/><circle cx="' + r1(cx) + '" cy="' + r1(ys(bv[1])) + '" r="4.5" fill="#e0603f" stroke="var(--soft)" stroke-width="2"/>';
   const lab = kg(bv[1]) + ' kg', tx = Math.min(W - Rr - 2, Math.max(L + 2, cx + (cx > W * 0.7 ? -6 : 6)));
@@ -1577,7 +1643,7 @@ const bindHarvest = () => { const svg = document.querySelector('.harv svg'); if 
 const stageText = (c, d) => {
   const p = phaseOf(c, d);
   if (!p) { const nx = c.plan.find((q) => q.a > d); return (c.mulch ? 'Mulch' : 'frei') + (nx ? ' · ' + nmK(nx.k) + ' ab ' + fmt(nx.a) : c.plan.length ? ' bis zum nächsten Jahr' : ' · Platz für Nachbarn'); }
-  const k = p.k, x = d - (p.sh || 0);
+  const k = p.k, x = devDay(p, d);
   if (k === 'T') return x < 165 ? 'Blüte 1. Traube · BBCH 61' : x < 206 ? 'Früchte setzen an · BBCH 71' : 'Früchte reifen · BBCH 81';
   if (k === 'P') return x < 165 ? 'Kraut wächst · BBCH 3x' : x < 194 ? 'Blüte, Knollen setzen an · BBCH 6x' : x < 198 ? 'Knollen wachsen' : 'Kraut welkt, Schale festigt sich · BBCH 9x';
   if (k === 'R') return d < 95 ? 'Winterruhe' : d < 115 ? 'treibt aus' : d < 152 ? 'Blüte · BBCH 6x' : d < 194 ? 'Erntezeit · BBCH 8x' : 'bildet Ausläufer';
@@ -1588,7 +1654,10 @@ const gdd = (a, d) => { let s = 0; for (let q = a; q < d; q++) s += Math.max(0, 
 const season = (d) => (d < 80 ? 'Winter' : d < 128 ? 'Frühling' : d <= 135 ? 'Eisheiligen' : d < 172 ? 'Spätfrühling' : d < 266 ? 'Sommer' : d < 355 ? 'Herbst' : 'Winter');
 const cropsIn = (list, d) => { const out = []; list.forEach((c) => { const p = phaseOf(c, d); if (!p) return; const n = nmK(p.k); if (!out.find((o) => o[0] === n)) out.push([n, COL[p.k] || COL[c.ch] || '#888']); }); return out; };
 const tomatoShoots = (b) => BEDS[b] && BEDS[b].cells.some((c) => c.look && c.look.mask && c.look.mask.some((x) => x > 0));
-const tasksAt = (d) => nTasks(d).concat(genTasks().filter((t) => t.a <= d + 3 && t.e >= d && (!t.shoots || tomatoShoots(t.b)))).slice(0, 7);
+// Erledigte Aufgaben: einmalige gelten für ihren Termin, länger laufende für die Woche
+const taskKey = (t, d) => st.year + '|' + (t.b >= 0 && BEDS[t.b] ? BEDS[t.b].id : '-') + '|' + t.t.slice(0, 90) + '|' + (t.a == null || t.e - t.a > 14 ? 'w' + Math.floor(d / 7) : Math.round(t.a));
+const tasksAt = (d) => nTasks(d).concat(genTasks().filter((t) => t.a <= d + 3 && t.e >= d && (!t.shoots || tomatoShoots(t.b)))).map((t) => Object.assign({}, t, { key: taskKey(t, d) })).map((t) => Object.assign(t, { done: st.done[t.key] != null })).sort((x, y) => x.done - y.done).slice(0, 8);
+const openTasks = (d) => tasksAt(d).filter((t) => !t.done);
 const bedById = (id) => BEDS.find((b) => b.id === id);
 // Ertrag erklären: welche Faktoren kosten wie viel
 const yieldWhy = (c, pi) => {
@@ -1596,11 +1665,20 @@ const yieldWhy = (c, pi) => {
   const parts = [['Stickstoff', 0.5 + 0.5 * y.n], ['Wasser', 0.5 + 0.5 * y.w], ['Licht', y.l], ['Krautfäule', y.h], ['Schnecken', y.s], ['Fruchtfolge', y.r]].filter(([, v]) => v < 0.985);
   return parts.length ? parts.map(([n, v]) => n + ' −' + Math.round((1 - v) * 100) + ' %').join(', ') : 'nichts bremst';
 };
+// Wetter der nächsten 7 Tage: Wetterbericht, wenn geladen, sonst die Witterung des Modells
+const wxIcon = (r, tx) => { const sun = '<circle cx="12" cy="11" r="4.2" fill="#e8a83a"/>', cloud = '<path d="M7 17h10a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.6 1.2A3 3 0 0 0 7 17z" fill="#9aa5ab"/>', drops = '<path d="M9 19l-1 2.5M13 19l-1 2.5M17 19l-1 2.5" stroke="#3a78c2" stroke-width="1.8" stroke-linecap="round"/>'; return '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">' + (r >= 1 ? cloud + drops : r >= 0.2 || tx < 8 ? sun + cloud : sun) + '</svg>'; };
+const fcStrip = (d) => {
+  if (st.year !== NOWY || d !== tod() || d > 358) return '';
+  const real = WX.real && WX.fcTo > d; let h = '<h3>' + (real ? 'Wetterbericht ' + locNow().n : 'Aussicht (Modellwetter)') + '</h3><div class="fc" role="list">';
+  for (let q = d + 1; q <= d + 7; q++) { const r = WX.rain[q], tx = Math.round(WX.tmax[q]), tn = Math.round(WX.tmin[q]); h += '<div role="listitem" aria-label="' + wdOf(st.year, q) + ' ' + fmt(q) + ': ' + tx + ' bis ' + tn + ' Grad, ' + r.toFixed(0) + ' mm Regen"><b>' + wdOf(st.year, q) + '</b>' + wxIcon(r, tx) + tx + '°<br><span class="' + (tn <= 0 ? 'fr' : 'rn') + '">' + tn + '°</span>' + (r >= 1 ? '<br><span class="rn">' + Math.round(r) + ' mm</span>' : '') + '</div>'; }
+  return h + '</div>' + (real ? '' : '<div class="note" style="margin-top:-4px">Echtes Wetter und Wetterbericht lädst du im Gartenbau unter „Echtes Wetter“.</div>');
+};
 const renderGarden = (d) => {
   let h = '<div class="kicker">' + season(d) + ' ' + st.year + ' · ' + BEDS.length + ' Beete · ' + AREA.toFixed(1).replace('.', ',') + ' m²</div><h2>' + esc(GARD.name || 'Unser Garten') + '</h2>';
   if (st.gedit) return h + gardenEditor();
   const tasks = tasksAt(d);
-  h += '<h3>Diese Woche</h3>' + (tasks.length ? '<ul class="tasks">' + tasks.map((t) => '<li><span style="flex:1' + (t.n ? ';color:var(--acc-ink);font-weight:700' : '') + '">' + t.t + '</span><em>' + (t.b < 0 ? 'Garten' : 'Beet ' + BEDS[t.b].id) + '</em></li>').join('') + '</ul>' : '<div class="note">Nichts Dringendes. Zeit für eine Tasse Tee im Garten.</div>');
+  h += '<h3>Diese Woche</h3>' + (tasks.length ? '<ul class="tasks">' + tasks.map((t) => '<li' + (t.done ? ' class="done"' : '') + '><button class="tick" data-act="taskDone" data-k="' + esc(t.key) + '" data-t="' + esc(t.t) + '" data-b="' + (t.b >= 0 && BEDS[t.b] ? BEDS[t.b].id : '') + '" data-a="' + (t.act || '') + '" aria-pressed="' + t.done + '" aria-label="' + (t.done ? 'Erledigt, zurücknehmen: ' : 'Als erledigt abhaken: ') + esc(t.t) + '"></button><span style="flex:1' + (t.n && !t.done ? ';color:var(--acc-ink);font-weight:700' : '') + '">' + t.t + '</span><em>' + (t.b < 0 ? 'Garten' : 'Beet ' + BEDS[t.b].id) + '</em></li>').join('') + '</ul>' : '<div class="note">Nichts Dringendes. Zeit für eine Tasse Tee im Garten.</div>');
+  h += fcStrip(d);
   h += '<div style="display:flex;flex-direction:column;gap:8px">';
   BEDS.forEach((b) => {
     const cr = cropsIn(b.cells, d), lt = b.cells.reduce((s, c) => s + c.rl[dI(d)], 0) / b.cells.length;
@@ -1617,6 +1695,7 @@ const renderGarden = (d) => {
   if (st.water) h += '<div class="note">Hochbeete trocknen am schnellsten aus: wenig Speicher, warme Seitenwände. Mulch bremst die Verdunstung.' + ok('plausibel') + '</div>';
   if (st.soil) h += '<div class="note">Stickstoff ist knapp, wo Starkzehrer (Tomate, Kürbis, Kohl, Lauch) dicht stehen. Bohnen geben nach der Ernte Stickstoff ab, Phacelia hält ihn über den Winter im Beet.' + ok('belegt') + '</div>';
   if (st.sun) h += '<div class="note">Licht zählt für den Ertrag: Unter etwa drei Viertel der freien Sonne verlieren Tomate und Kürbis deutlich, Salat und Feldsalat kaum (Rechnung für ' + locNow().n + ', ' + locNow().lat.toFixed(1).replace('.', ',') + '° N).' + ok('plausibel') + '</div>';
+  if (d >= 290) h += actRow('Gartenjahr abschließen', 'Bilanz ziehen und das Jahr ' + (st.year + 1) + ' planen. Der Boden merkt sich Stickstoff und Fruchtfolge.', 'nextYear', 'Nächstes Jahr');
   h += '<div class="btnrow"><button class="btn ghost" data-act="gedit">Garten bearbeiten</button><button class="btn ghost" data-act="jour">Tagebuch</button><button class="btn ghost" data-act="coll">Samentüten & Ziele</button><button class="btn ghost" data-act="export">Exportieren</button><button class="btn ghost" data-act="tour">Kurze Tour</button></div>';
   h += '<div class="note">Ziehen dreht und kippt, Mausrad oder zwei Finger zoomen. Ein Beet antippen geht hinein.</div>';
   h += '<button class="btn ghost" data-act="reset" style="align-self:flex-start">Beispielgarten zurücksetzen</button>';
@@ -1628,7 +1707,7 @@ const healthCard = (d) => {
   const blight = cells.filter((c) => c.hs[dd] > 0.02), slugs = cells.filter((c) => c.sd[dd] > 0.08 && phaseOf(c, d));
   if (!st.health && kp < 1.6 && sp < 1.6 && !blight.length && !slugs.length) return '';
   let h = '<div class="water health"><b>Gesundheit</b>';
-  h += '<div class="meter"><span>Krautfäule-Wetter</span><i><u style="width:' + Math.min(100, kp / 3.5 * 100) + '%;background:' + hCol(Math.min(0.9, kp / 4)) + '"></u></i><em>' + (kp > 2.6 ? 'hoch' : kp > 1.4 ? 'mittel' : 'gering') + '</em></div>';
+  h += '<div class="meter"><span>Krautfäule-Wetter</span><i><u style="width:' + Math.min(100, kp / 2 * 100) + '%;background:' + hCol(Math.min(0.9, kp / 2.2)) + '"></u></i><em>' + (kp > 1.4 ? 'Hutton-Periode' : kp > 0.9 ? 'mittel' : 'gering') + '</em></div>';
   h += '<div class="meter"><span>Schnecken</span><i><u style="width:' + Math.min(100, sp / 3.5 * 100) + '%;background:' + hCol(Math.min(0.9, sp / 4)) + '"></u></i><em>' + (sp > 2.4 ? 'viele' : sp > 1.2 ? 'einige' : 'wenige') + '</em></div>';
   if (blight.length) h += '<div class="note" style="margin:0"><strong>Krautfäule</strong> an ' + blight.length + ' Pflanzen (' + [...new Set(blight.map((c) => nmK(phaseOf(c, d) ? phaseOf(c, d).k : c.ch)))].join(', ') + '). Pilzsporen keimen bei nassen Blättern und 15–25 °C.' + ok('belegt') + '</div>';
   h += '<div class="note" style="margin:0">' + (st.hedgehog ? 'Ein Igel wohnt im Laubhaufen und frisst nachts Schnecken.' + ok('plausibel') : GARD.pile ? 'Der Laubhaufen liegt bereit. Vielleicht zieht im Frühjahr ein Igel ein.' : 'Ein Laubhaufen in einer ruhigen Ecke lädt Igel ein, die Schnecken fressen.') + '</div>';
@@ -1654,12 +1733,18 @@ const nNote = (c, d, p) => {
 };
 const treeShades = (c, d) => { const sun = sunSamples(Math.round(d / 10) * 10 || 70), tsc = leafSc(d) * TR; return tsc > 0 && sun.some(([, , sx, sy, sz]) => { const cx = GARD.tree.x - c.x, cy = TCY - c.b.h, cz = GARD.tree.z - c.z, t = cx * sx + cy * sy + cz * sz; return t > 0 && cx * cx + cy * cy + cz * cz - t * t < tsc * tsc; }); };
 const actRow = (title, txt, act, btn, col, pressed) => '<div class="act" style="background:var(--soft)"><p><strong>' + title + '</strong> · ' + txt + '</p><button class="btn' + (pressed != null ? ' tog' : '') + '" data-act="' + act + '"' + (col ? ' style="background:' + col + '"' : '') + (pressed != null ? ' aria-pressed="' + pressed + '"' : '') + '>' + btn + '</button></div>';
+// Frost in den nächsten Nächten, wenn junge empfindliche Pflanzen im Beet stehen (mit echtem Wetter nur so weit, wie der Wetterbericht reicht)
+const frostHorizon = (d) => (WX.real ? Math.max(0, Math.min(10, (WX.fcTo || WX.realTo) - d)) : 10);
+const frostAhead = (b, d) => { const h = frostHorizon(d); for (let q = Math.max(1, d); q <= Math.min(365, d + h); q++) { if (WX.tmin[q] >= 0.5 || q > 190) continue; if (b.cells.some((c) => { const p = phaseOf(c, q); return p && (FROSTK[p.k] || 0) >= 0.5; })) return [q, WX.tmin[q]]; } return null; };
+const fleeceOnAt = (b, d) => actsOf('fleece', b.id, st.year).some((e) => d >= e.d && d - e.d < 5);
 const actionsBox = (b, d) => {
-  const nm = { comp: 'Kompost', water: 'Gießen', leaf: 'Blätter entfernt', slug: 'Schnecken gesammelt' };
+  const nm = { comp: 'Kompost', water: 'Gießen', leaf: 'Blätter entfernt', slug: 'Schnecken gesammelt', fleece: 'Vlies', spray: 'Blattläuse abgespritzt' };
   const lst = ACTS.filter((e) => e.b === b.id && (e.y || Y0) === st.year).sort((x, y) => x.d - y.d);
   const when = d === tod() ? 'heute' : 'am ' + fmt(d), lit = Math.round(10 * b.w * b.d);
   const hasT = b.cells.some((c) => c.plan.some((p) => p.k === 'T')), sick = b.cells.some((c) => c.hs[dI(d)] > 0.02 && phaseOf(c, d) && phaseOf(c, d).k === 'T');
   let h = '<h3>Eingreifen ' + when + '</h3>';
+  const fa = frostAhead(b, d);
+  if (fa || fleeceOnAt(b, d)) h += actRow('Vlies auflegen', (fa ? 'Frost bis ' + fa[1].toFixed(0).replace('-', '−') + ' °C in der Nacht zum ' + fmt(fa[0]) + ' erwartet. ' : 'Liegt gerade. ') + 'Vlies hält etwa 2,5 Grad ab und bleibt fünf Nächte liegen.' + ok('belegt'), 'fleece', fleeceOnAt(b, d) ? 'Liegt' : 'Auflegen', '#6f8aa0');
   h += actRow('Kompost geben', 'etwa 3 l/m², in zwei Monaten werden rund 60 kg N/ha pflanzenverfügbar.', 'comp', 'Kompost');
   h += actRow('Gießen', '10 l/m², für dieses Beet ' + lit + ' l. Erst aus der Regentonne, dann Leitungswasser.', 'water', 'Gießen', '#3f7fae');
   if (hasT) h += actRow('Regendach über den Tomaten', 'hält die Blätter trocken, Krautfäule bricht viel seltener aus.' + ok('belegt'), 'roof', b.roof ? 'Dach steht' : 'Aufstellen', null, b.roof);
@@ -1677,17 +1762,19 @@ const nTasks = (d) => {
     if (actsOf('comp', b.id, st.year).some((e) => e.d <= d && e.d > d - 30)) return;
     let worst = null;
     b.cells.forEach((c) => { const p = phaseOf(c, d); if (!p || p.k === 'B' || !YLD[p.k]) return; const s = Math.min(stressAt(c, d + 14, 14), stressAt(c, d + 28, 14)); if (s < 0.72 && (!worst || s < worst[1])) worst = [nmK(p.k), s]; });
-    if (worst) out.push({ b: b.n, t: worst[0] + ': Stickstoff wird knapp, Kompost geben', n: true });
+    if (worst) out.push({ b: b.n, t: worst[0] + ': Stickstoff wird knapp, Kompost geben', n: true, act: 'comp' });
   });
-  if (!autoWater) BEDS.forEach((b) => { if (actsOf('water', b.id, st.year).some((e) => e.d <= d && e.d > d - 3)) return; const dryC = b.cells.find((c) => phaseOf(c, d) && Math.min(wstressAt(c, d + 3, 3), wstressAt(c, d, 2)) < 0.7); if (dryC) out.push({ b: b.n, t: 'Boden trocknet aus, gießen', n: true }); });
+  if (!autoWater) BEDS.forEach((b) => { if (actsOf('water', b.id, st.year).some((e) => e.d <= d && e.d > d - 3)) return; const dryC = b.cells.find((c) => phaseOf(c, d) && Math.min(wstressAt(c, d + 3, 3), wstressAt(c, d, 2)) < 0.7); if (dryC) out.push({ b: b.n, t: 'Boden trocknet aus, gießen', n: true, act: 'water' }); });
   if (autoWater && SIM.tank[dd] < 25 && WX.rain[dd] < 1) out.push({ b: -1, t: 'Regentonne fast leer, es wird Leitungswasser gegossen', n: false });
   BEDS.forEach((b) => {
     const tom = b.cells.filter((c) => { const p = phaseOf(c, d); return p && (p.k === 'T' || p.k === 'P'); });
     if (!tom.length) return;
-    if (tom.some((c) => c.hs[dd] > 0.08)) out.push({ b: b.n, t: 'Krautfäule: befallene Blätter entfernen' + (tom.some((c) => phaseOf(c, d).k === 'T') && !b.roof ? ', Regendach aufstellen' : ''), n: true });
-    else if (SIM.kp[dd] > 1.8 && !(b.roof && tom.every((c) => phaseOf(c, d).k === 'T'))) out.push({ b: b.n, t: 'Krautfäule-Wetter: Blätter trocken halten, nur von unten gießen', n: false });
+    if (tom.some((c) => c.hs[dd] > 0.08)) out.push({ b: b.n, act: 'leaf', t: 'Krautfäule: befallene Blätter entfernen' + (tom.some((c) => phaseOf(c, d).k === 'T') && !b.roof ? ', Regendach aufstellen' : ''), n: true });
+    else if (SIM.kp[dd] > 0.9 && !(b.roof && tom.every((c) => phaseOf(c, d).k === 'T'))) out.push({ b: b.n, t: 'Krautfäule-Wetter: Blätter trocken halten, nur von unten gießen', n: false });
   });
-  if (SIM.sp[dd] > 1.6) BEDS.forEach((b) => { if (b.collar) return; if (b.cells.some((c) => { const p = phaseOf(c, d); return p && SLUG[p.k] && d - p.a < 28; })) out.push({ b: b.n, t: 'Schnecken unterwegs: Jungpflanzen schützen', n: true }); });
+  if (SIM.sp[dd] > 1.6) BEDS.forEach((b) => { if (b.collar) return; if (b.cells.some((c) => { const p = phaseOf(c, d); return p && SLUG[p.k] && d - p.a < 28; })) out.push({ b: b.n, t: 'Schnecken unterwegs: Jungpflanzen schützen', n: true, act: 'slug' }); });
+  BEDS.forEach((b) => { const fa = frostAhead(b, d); if (fa && !fleeceOnAt(b, fa[0])) out.push({ b: b.n, t: 'Frost in der Nacht zum ' + fmt(fa[0]) + ': Vlies über die jungen Pflanzen', n: true, act: 'fleece' }); });
+  { const af = autumnFrost(); if (af - d >= 0 && af - d <= frostHorizon(d) && cells.some((c) => { const p = phaseOf(c, d); return p && p.frost === af && YLD[p.k]; })) out.push({ b: -1, t: 'Erster Frost um den ' + fmt(af) + ': Tomaten, Kürbis und Bohnen vorher ernten', n: true }); }
   if (!GARD.pile && d >= 280 && d <= 335) out.push({ b: -1, t: 'Laub nicht wegräumen: Laubhaufen für den Igel anlegen', n: false });
   return out;
 };
@@ -1729,7 +1816,18 @@ const ACT = {
   }
 };
 const addAct = (t, extra) => { const b = cells[st.sel].b.id, dd = Math.floor(st.day); if (!ACTS.some((e) => e.t === t && e.b === b && e.d === dd && (e.y || Y0) === st.year)) ACTS.push(Object.assign({ t, b, d: dd, y: st.year }, extra || {})); resim(); };
-ACT.comp = () => addAct('comp'); ACT.water = () => addAct('water', { mm: 10 }); ACT.leaf = () => addAct('leaf'); ACT.slug = () => addAct('slug');
+ACT.taskDone = (el) => {
+  const k = el.dataset.k, d = Math.floor(st.day), txt = 'Erledigt: ' + el.dataset.t, b = el.dataset.b || undefined;
+  if (st.done[k] != null) { const d0 = st.done[k]; delete st.done[k]; const i = JOUR.findIndex((j) => j.t === 'work' && j.y === st.year && j.d === d0 && j.txt === txt); if (i >= 0) JOUR.splice(i, 1); }
+  else {
+    st.done[k] = d; goal('abhaken');
+    const a = el.dataset.a; // Pflegeaufgaben wirken gleich im Modell, wie im Feld-Menü
+    if (a && b && !ACTS.some((e) => e.t === a && e.b === b && e.d === d && e.y === st.year)) { ACTS.push(Object.assign({ t: a, b, d, y: st.year }, a === 'water' ? { mm: 10 } : {})); runSim(); scheduleThumbs(); }
+    JOUR.push({ t: 'work', d, y: st.year, b, txt });
+  }
+  refresh(true); save();
+};
+ACT.nextYear = () => newYear(); ACT.fleece = () => addAct('fleece'); ACT.comp = () => addAct('comp'); ACT.water = () => addAct('water', { mm: 10 }); ACT.leaf = () => addAct('leaf'); ACT.slug = () => addAct('slug');
 const resim = () => { runSim(); refresh(true); scheduleThumbs(); save(); };
 $('#secPlant').addEventListener('click', (e) => { const el = e.target.closest('[data-act]'); if (!el || el.disabled) return; const f = ACT[el.dataset.act]; if (f) f(el); });
 const renderPanel = () => {
@@ -1803,7 +1901,7 @@ const editorBox = (c, d) => {
   h += '<div class="plist">' + (c.plan.length ? c.plan.map((p, i) => {
     const done = endOf(p) <= d, run = p.a <= d && !done, [h0, h1] = p.hw || [p.m, p.e], prev = c.plan[i - 1], next = c.plan[i + 1], w = WIN[p.k] || [p.a, p.a];
     const can = (dl) => !isPerennial(p.k) && p.a > d && p.a + dl >= w[0] && p.a + dl <= w[1] && p.a + dl > d && (!prev || endOf(prev) < p.a + dl) && (!next || Math.min(366, p.e + dl) < next.a);
-    return '<div class="prow"><i style="background:' + (COL[p.k] || '#9a8') + '"></i><div><b>' + p.n + '</b><span>' + (isPerennial(p.k) ? 'mehrjährig' : (SOWN[p.k] ? 'gesät ' : 'gesetzt ') + fmt(p.a)) + (YLD[p.k] && h0 < 366 ? ' · Ernte ' + fmt(h0) + '–' + fmt(Math.min(h1, endOf(p))) : '') + (p.stop != null ? ' · abgeräumt ' + fmt(p.stop) : '') + '</span></div>'
+    return '<div class="prow"><i style="background:' + (COL[p.k] || '#9a8') + '"></i><div><b>' + p.n + '</b><span>' + (isPerennial(p.k) ? 'mehrjährig' : (SOWN[p.k] ? 'gesät ' : 'gesetzt ') + fmt(p.a)) + (YLD[p.k] && h0 < 366 ? ' · Ernte ' + fmt(h0) + '–' + fmt(Math.min(h1, endOf(p))) : '') + (p.stop != null ? ' · abgeräumt ' + fmt(p.stop) : p.frost ? ' · Frost ' + fmt(p.frost) : '') + '</span></div>'
       + '<button class="mini" data-act="shift" data-i="' + i + '" data-dl="-7" aria-label="Eine Woche früher"' + (can(-7) ? '' : ' disabled') + '>−7</button><button class="mini" data-act="shift" data-i="' + i + '" data-dl="7" aria-label="Eine Woche später"' + (can(7) ? '' : ' disabled') + '>+7</button>'
       + '<button class="mini" data-act="unplant" data-i="' + i + '" aria-label="' + (run ? 'Jetzt abräumen' : 'Entfernen') + '"' + (done ? ' disabled' : '') + '>' + (run ? 'ab' : '×') + '</button></div>';
   }).join('') : '<div class="note">Noch nichts geplant.</div>') + '</div>';
@@ -1848,7 +1946,8 @@ const gardenEditor = () => {
   let h = '<div class="note">Beete, Baum, Schuppen und Kompost lassen sich im Bild mit dem Finger oder der Maus verschieben.</div>';
   h += '<label class="fld"><span>Name des Gartens</span><input id="gName" maxlength="40" value="' + esc(GARD.name || 'Unser Garten') + '"></label>';
   h += '<label class="fld"><span>Standort (Sonnenbahn und Klima)</span><select id="gLoc">' + Object.entries(LOCS).map(([k, l]) => '<option value="' + k + '"' + (k === GARD.loc ? ' selected' : '') + '>' + l.n + ' · ' + m1(l.lat) + '° N</option>').join('') + '</select></label>';
-  h += '<div class="act" style="background:var(--soft)"><p><strong>Echtes Wetter</strong> · ' + (WX.real ? 'Wetterdaten für ' + locNow().n + ' ' + st.year + ' bis ' + fmt(WX.realTo) + ' geladen, danach Klimamittel.' : 'lädt gemessene Tageswerte (Regen, Höchsttemperatur, Verdunstung) von Open-Meteo. Gesendet wird nur die Lage des Standorts.') + '<br><span id="wxMsg" class="jl"></span></p><button class="btn ghost" data-act="realwx">' + (WX.real ? 'Neu laden' : 'Laden') + '</button></div>';
+  h += '<div class="act" style="background:var(--soft)"><p><strong>Echtes Wetter</strong> · ' + (WX.real ? 'Messwerte für ' + locNow().n + ' ' + st.year + ' bis ' + fmt(WX.realTo) + (WX.fcTo > WX.realTo ? ', Wetterbericht bis ' + fmt(WX.fcTo) : '') + ' geladen, danach Klimamittel.' : 'lädt gemessene Tageswerte (Regen, Temperatur, Luftfeuchte, Verdunstung) und im laufenden Jahr den 7-Tage-Wetterbericht von Open-Meteo. Gesendet wird nur die Lage des Standorts.') + '<br><span id="wxMsg" class="jl"></span></p><button class="btn ghost" data-act="realwx">' + (WX.real ? 'Neu laden' : 'Laden') + '</button></div>';
+  { const [ry, rd] = realNow(); h += '<button class="switch" data-act="realCal" aria-pressed="' + st.realCal + '"><span>Echter Kalender<br><span class="note">' + (st.realCal ? 'Heute ist der ' + fmt(rd) + ' ' + ry + '. Die Zeit läuft wie in echt, beim Wiederkommen zeigt der Rückblick, was passiert ist.' : 'Aus: Beispieljahr ab 21. Mai 2026. An: Heute ist der ' + fmt(rd) + ' ' + ry + '.') + '</span></span><i></i></button>'; }
   h += '<h3>Grundstück</h3>' + stepper('Breite', 'lawn', m1(L.w), 'm', 'w') + stepper('Länge', 'lawn', m1(L.d), 'm', 'd');
   h += '<div class="stp"><span>Apfelbaum</span><button class="btn ghost tog" data-act="treeOn" aria-pressed="' + GARD.tree.on + '">' + (GARD.tree.on ? 'steht' : 'kein Baum') + '</button></div>';
   h += '<h3>Beete</h3>';
@@ -1864,7 +1963,7 @@ const gardenEditor = () => {
 const bindGardenEditor = () => {
   const n = $('#gName'); if (n) n.onchange = () => { GARD.name = n.value.trim().slice(0, 40) || 'Unser Garten'; updTitle(); save(); };
   const l = $('#gLoc'); if (l) l.onchange = () => { pushUndo(); GARD.loc = l.value; applyGarden(false); };
-  document.querySelectorAll('.bName').forEach((el) => { el.onchange = () => { const b = bedById(el.dataset.bid); b.spec.name = el.value.trim().slice(0, 30) || 'Beet'; pushUndo(); applyGarden(false); }; });
+  document.querySelectorAll('.bName').forEach((el) => { el.onchange = () => { const b = bedById(el.dataset.bid); pushUndo(); b.spec.name = el.value.trim().slice(0, 30) || 'Beet'; applyGarden(false); }; });
 };
 const specOf = (id) => GARD.beds.find((s) => s.id === id);
 const resizeBed = (id, nx, nz) => {
@@ -1878,6 +1977,14 @@ const clampPt = (o, m) => { const L = GARD.lawn; o.x = Math.max(-L.w / 2 + m, Ma
 const gchange = (f) => { pushUndo(); f(); applyGarden(false); goal('bauen'); };
 ACT.gedit = () => { st.gedit = !st.gedit; st.gsel = null; if (st.gedit) { if (st.lvl !== 'garden') goGarden(); animTo({ el: Math.max(st.el, 50) }, 500); } refresh(true); };
 ACT.lawn = (el) => gchange(() => { const k = el.dataset.id; GARD.lawn[k] = Math.max(4, Math.min(16, GARD.lawn[k] + 0.5 * +el.dataset.dl)); packGarden(); GARD.beds.forEach(clampBed); clampPt(GARD.tree, 0.6); clampPt(GARD.shed, 0.7); clampPt(GARD.heap, 0.5); LAWN.w = GARD.lawn.w; LAWN.d = GARD.lawn.d; });
+ACT.realCal = () => {
+  st.realCal = !st.realCal; setCalendar(st.realCal);
+  if (st.realCal) { catchUpYears(); if (st.year === NOWY) st.day = TODAY; st.speed = 0.0000115741; document.querySelectorAll('.tempo button').forEach((x) => x.setAttribute('aria-pressed', +x.dataset.s === st.speed)); }
+  else if (st.year === NOWY) st.day = TODAY;
+  WX = genWX(st.year, GARD.loc); runSim(); drawWheel(); updWheel(); refresh(true); scheduleThumbs(); save();
+};
+// mit echtem Kalender: verpasste Gartenjahre nachholen (Bilanz nur für das letzte zeigen)
+const catchUpYears = () => { while (st.realCal && st.year < NOWY) newYear(st.year < NOWY - 1); if (st.realCal && st.year === NOWY) st.day = TODAY; };
 ACT.treeOn = () => gchange(() => { GARD.tree.on = !GARD.tree.on; });
 ACT.bedW = (el) => gchange(() => { const s = specOf(el.dataset.id); resizeBed(el.dataset.id, (s.nx || s.rows[0].length) + +el.dataset.dl, s.nz || s.rows.length); });
 ACT.bedD = (el) => gchange(() => { const s = specOf(el.dataset.id); resizeBed(el.dataset.id, s.nx || s.rows[0].length, (s.nz || s.rows.length) + +el.dataset.dl); });
@@ -1899,25 +2006,45 @@ ACT.addBed = () => gchange(() => {
   if (best) { s.x = best[0]; s.z = best[1]; }
   GARD.beds.push(s); st.gsel = id;
 });
+// Echtes Wetter: Messwerte (Archiv) und, im laufenden Jahr, der 7-Tage-Wetterbericht. Gesendet wird nur die Lage des Standorts.
+const doyIso = (t) => { const y = +t.slice(0, 4), m = +t.slice(5, 7) - 1, d = +t.slice(8, 10); if (m === 1 && d === 29) return 0; let n = d; for (let i = 0; i < m; i++) n += MD[i]; return n; };
+const wxPut = (o, dly, hum) => dly.time.forEach((t, i) => { const d = doyIso(t); if (!d) return; const v = (a) => (a && a[i] != null ? +a[i] : null); o.rain[d - 1] = v(dly.precipitation_sum); o.tmax[d - 1] = v(dly.temperature_2m_max); o.tmin[d - 1] = v(dly.temperature_2m_min); o.et0[d - 1] = v(dly.et0_fao_evapotranspiration); if (hum[t] != null) o.hum[d - 1] = hum[t]; });
+const humHours = (hr) => { const h = {}; if (hr && hr.time) hr.time.forEach((t, i) => { const k = t.slice(0, 10), v = hr.relative_humidity_2m[i]; if (v == null) return; h[k] = (h[k] || 0) + (v >= 90 ? 1 : 0); }); return h; };
 ACT.realwx = async () => {
   const msg = $('#wxMsg'), L = locNow(), y = st.year, now = new Date(), end = new Date(Math.min(new Date(y, 11, 31).getTime(), now.getTime() - 5 * 864e5));
   if (end.getFullYear() < y) { if (msg) msg.textContent = 'Für ' + y + ' gibt es noch keine Messwerte.'; return; }
-  const iso = (t) => t.toISOString().slice(0, 10);
+  const iso = (t) => t.toISOString().slice(0, 10), q = 'latitude=' + L.lat + '&longitude=' + L.lon + '&daily=precipitation_sum,temperature_2m_max,temperature_2m_min,et0_fao_evapotranspiration&hourly=relative_humidity_2m&timezone=Europe%2FBerlin';
   if (msg) msg.textContent = 'lädt …';
   try {
-    const url = 'https://archive-api.open-meteo.com/v1/archive?latitude=' + L.lat + '&longitude=' + L.lon + '&start_date=' + y + '-01-01&end_date=' + iso(end) + '&daily=precipitation_sum,temperature_2m_max,et0_fao_evapotranspiration&timezone=Europe%2FBerlin';
-    const r = await fetch(url); if (!r.ok) throw new Error('HTTP ' + r.status);
-    const j = await r.json(), dly = j.daily;
-    REALWX[GARD.loc + y] = { rain: dly.precipitation_sum.map((v) => (v == null ? null : +v)), tmax: dly.temperature_2m_max.map((v) => (v == null ? null : +v)), et0: dly.et0_fao_evapotranspiration.map((v) => (v == null ? null : +v)), to: dly.time.length };
+    const r = await fetch('https://archive-api.open-meteo.com/v1/archive?' + q + '&start_date=' + y + '-01-01&end_date=' + iso(end)); if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json(), o = { rain: [], tmax: [], tmin: [], et0: [], hum: [], to: 0, fc: 0 };
+    wxPut(o, j.daily, humHours(j.hourly)); o.to = Math.min(365, o.rain.length);
+    if (y === now.getFullYear()) {
+      try { // Wetterbericht: die letzten Tage und die nächsten 7
+        const f = await fetch('https://api.open-meteo.com/v1/forecast?' + q + '&past_days=7&forecast_days=8'); if (!f.ok) throw new Error();
+        const fj = await f.json(); wxPut(o, fj.daily, humHours(fj.hourly)); const last = fj.daily.time.filter((t) => t.startsWith(String(y))).pop();
+        if (last) { o.fc = doyIso(last); o.to = Math.max(o.to, Math.min(o.fc, realNow()[1])); }
+      } catch (e) { /* ohne Wetterbericht weiter */ }
+    }
+    REALWX[GARD.loc + y] = o;
     WX = genWX(st.year, GARD.loc); runSim(); refresh(true); save(); goal('wetter');
   } catch (e) { if (msg) msg.textContent = 'Wetterdienst nicht erreichbar (in dieser Ansicht vermutlich gesperrt). Es bleibt beim Klimamittel.'; }
 };
 // Verschieben im Bild
 const gselect = (w) => { st.gsel = typeof w === 'string' ? w : w.id; refresh(true); };
+// Beet darf keine anderen Beete, den Stamm oder den Schuppen überdecken
+const bedBlocked = (s, self) => {
+  const w = s.nx * CELL / 2, d = s.nz * CELL / 2;
+  if (GARD.beds.some((o) => o !== self && o.id !== s.id && Math.abs(o.x - s.x) < w + (o.nx || 4) * CELL / 2 + 0.15 && Math.abs(o.z - s.z) < d + (o.nz || 3) * CELL / 2 + 0.15)) return true;
+  if (GARD.tree.on && Math.abs(GARD.tree.x - s.x) < w + 0.3 && Math.abs(GARD.tree.z - s.z) < d + 0.3) return true;
+  if (Math.abs(GARD.shed.x - s.x) < w + 0.75 && Math.abs(GARD.shed.z - s.z) < d + 0.65) return true;
+  return false;
+};
 const moveThing = (dr, x, z) => {
   x = Math.round(x * 20) / 20; z = Math.round(z * 20) / 20;
   if (typeof dr.w === 'string') { const o = GARD[dr.w]; o.x = x; o.z = z; clampPt(o, dr.w === 'shed' ? 0.7 : 0.5); placeProps(); return; }
   const b = dr.w, s = b.spec, ox = s.x, oz = s.z; s.x = x; s.z = z; s.nx = b.nx; s.nz = b.nz; clampBed(s);
+  if (bedBlocked(s, s)) { s.x = ox; s.z = oz; return; }
   const dx = s.x - ox, dz = s.z - oz; if (!dx && !dz) return;
   [b.box, b.top, b.rootBox, b.collarRing, b.roofM].forEach((o) => { o.position.x += dx; o.position.z += dz; });
   b.cells.forEach((c) => [c.spr, c.topm, c.blob, c.stake].forEach((o) => { o.position.x += dx; o.position.z += dz; }));
@@ -1926,30 +2053,33 @@ const moveThing = (dr, x, z) => {
 const moveDone = (dr) => { const o = typeof dr.w === 'string' ? GARD[dr.w] : dr.w.spec; const nx = o.x, nz = o.z; o.x = dr.x0; o.z = dr.z0; pushUndo(); o.x = nx; o.z = nz; applyGarden(false); goal('bauen'); };
 // ---------- Gartentagebuch und Export ----------
 const JT = { harvest: 'Ernte', work: 'Arbeit', note: 'Notiz' };
+const jCrops = (bid) => [...new Set(cells.filter((c) => !bid || c.b.id === bid).flatMap((c) => c.plan.filter((p) => YLD[p.k]).map((p) => p.k)))];
 const jForm = (type, bid, k) => {
-  const d = Math.floor(st.day), crops = [...new Set(cells.filter((c) => !bid || c.b.id === bid).flatMap((c) => c.plan.filter((p) => YLD[p.k]).map((p) => p.k)))];
+  const d = Math.floor(st.day), crops = jCrops(bid);
   let h = '<div class="jform" data-type="' + type + '"><div class="seg" role="group" aria-label="Art des Eintrags">' + Object.entries(JT).map(([t, n]) => '<button data-jt="' + t + '" aria-pressed="' + (t === type) + '">' + n + '</button>').join('') + '</div>';
   h += '<div class="stp"><span>Tag</span><button class="mini" data-jd="-1" aria-label="Einen Tag früher">−</button><b id="jDay" data-d="' + d + '">' + fmt(d) + ' ' + st.year + '</b><button class="mini" data-jd="1" aria-label="Einen Tag später">+</button></div>';
   h += '<label class="fld"><span>Beet</span><select id="jBed"><option value="">ganzer Garten</option>' + BEDS.map((b) => '<option value="' + b.id + '"' + (b.id === bid ? ' selected' : '') + '>' + esc(b.name) + '</option>').join('') + '</select></label>';
   h += '<div class="jh"' + (type === 'harvest' ? '' : ' hidden') + '><label class="fld"><span>Kultur</span><select id="jK">' + crops.map((x) => '<option value="' + x + '"' + (x === k ? ' selected' : '') + '>' + nmK(x) + '</option>').join('') + '</select></label><label class="fld"><span>Menge in kg</span><input id="jKg" type="number" inputmode="decimal" min="0" max="500" step="0.05" value="0.5"></label></div>';
   h += '<label class="fld"><span>Notiz (freiwillig)</span><input id="jTxt" maxlength="140" placeholder="z. B. erste reife Tomate, Hagel, gemulcht"></label>';
-  return h + '<button class="btn" data-x="jsave">Eintragen</button></div>';
+  return h + '<div class="note" data-x="jmsg" role="status"></div><button class="btn" data-x="jsave">Eintragen</button></div>';
 };
 const bindJForm = (el, after) => {
   const f = el.querySelector('.jform'); if (!f) return;
   f.querySelectorAll('[data-jt]').forEach((b) => { b.onclick = () => { f.dataset.type = b.dataset.jt; f.querySelectorAll('[data-jt]').forEach((x) => x.setAttribute('aria-pressed', x === b)); f.querySelector('.jh').hidden = b.dataset.jt !== 'harvest'; }; });
+  const jb = f.querySelector('#jBed'), jk = f.querySelector('#jK'); if (jb && jk) jb.onchange = () => { const v = jk.value; jk.innerHTML = jCrops(jb.value).map((x) => '<option value="' + x + '"' + (x === v ? ' selected' : '') + '>' + nmK(x) + '</option>').join(''); };
   f.querySelectorAll('[data-jd]').forEach((b) => { b.onclick = () => { const e = $('#jDay'), d = Math.max(1, Math.min(365, +e.dataset.d + +b.dataset.jd)); e.dataset.d = d; e.textContent = fmt(d) + ' ' + st.year; }; });
   f.querySelector('[data-x="jsave"]').onclick = () => {
     const t = f.dataset.type, e = { t, y: st.year, d: +$('#jDay').dataset.d, b: $('#jBed').value || null, txt: $('#jTxt').value.trim().slice(0, 140) };
-    if (t === 'harvest') { e.k = $('#jK') ? $('#jK').value : null; e.kg = Math.max(0, Math.min(500, parseFloat(String($('#jKg').value).replace(',', '.')) || 0)); if (!e.k || !e.kg) return; }
-    else if (!e.txt) return;
+    const say = (m) => { f.querySelector('[data-x="jmsg"]').textContent = m; };
+    if (t === 'harvest') { e.k = $('#jK') ? $('#jK').value : null; e.kg = Math.max(0, Math.min(500, parseFloat(String($('#jKg').value).replace(',', '.')) || 0)); if (!e.k) return say('In diesem Beet steht keine Kultur mit Ernte. Wähle ein anderes Beet oder „ganzer Garten“.'); if (!e.kg) return say('Bitte eine Menge über 0 kg eintragen.'); }
+    else if (!e.txt) return say('Bitte kurz beschreiben, was du gemacht oder beobachtet hast.');
     JOUR.push(e); save(); refresh(true); if (t === 'harvest') goal('tagebuch'); toast(JT[t] + ' eingetragen'); after();
   };
 };
 ACT.jadd = () => { const c = cells[st.sel], p = phaseOf(c, st.day); modal('<h2 id="dlgT">Ernte eintragen</h2><div class="note">Was du wirklich geerntet hast. Die Erntekurve zeigt es neben der Prognose.</div>' + jForm('harvest', c.b.id, p && YLD[p.k] ? p.k : null), (el) => bindJForm(el, () => dlg.close())); };
 const jourHTML = () => {
   const y = st.year, ents = JOUR.map((j, i) => [j, i]).filter(([j]) => j.y === y).sort((a, b) => b[0].d - a[0].d);
-  const acts = ACTS.filter((e) => (e.y || Y0) === y).map((e) => ({ d: e.d, txt: { comp: 'Kompost gegeben', water: 'Gegossen 10 l/m²', leaf: 'Kranke Blätter entfernt', slug: 'Schnecken abgesammelt' }[e.t] + ' · Beet ' + e.b }));
+  const acts = ACTS.filter((e) => (e.y || Y0) === y).map((e) => ({ d: e.d, txt: { comp: 'Kompost gegeben', water: 'Gegossen 10 l/m²', leaf: 'Kranke Blätter entfernt', slug: 'Schnecken abgesammelt', fleece: 'Vlies aufgelegt', spray: 'Blattläuse abgespritzt' }[e.t] + ' · Beet ' + e.b }));
   const d = Math.floor(st.day), hk = harvestByK(cells, NSTART, d), jk = {}; JOUR.filter((j) => j.y === y && j.t === 'harvest').forEach((j) => { jk[j.k] = (jk[j.k] || 0) + (+j.kg || 0); });
   const ks = [...new Set(Object.keys(hk).concat(Object.keys(jk)))];
   let h = '<div class="kicker">Gartenjahr ' + y + '</div><h2 id="dlgT">Tagebuch</h2>';
@@ -1974,7 +2104,7 @@ const planCSV = () => { const rows = [['Beet', 'Reihe', 'Platz', 'Kultur', 'Sort
 const jourCSV = () => '﻿' + [['Jahr', 'Tag', 'Art', 'Beet', 'Kultur', 'kg', 'Notiz']].concat(JOUR.map((j) => [j.y, fmt(j.d), JT[j.t], j.b || '', j.k ? nmK(j.k) : '', j.kg != null ? String(j.kg).replace('.', ',') : '', j.txt || ''])).map((r) => r.map(csvQ).join(';')).join('\r\n');
 const tasksICS = () => {
   const y = st.year, L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Wachstum//Gartenplan//DE', 'CALSCALE:GREGORIAN'];
-  genTasks().forEach((t, i) => { const a = Math.max(1, Math.round(t.a)), e = Math.max(a + 1, Math.min(366, Math.round(t.e) + 1)); L.push('BEGIN:VEVENT', 'UID:wachstum-' + y + '-' + i + '@garten', 'DTSTAMP:' + isoDay(y, 1) + 'T000000Z', 'DTSTART;VALUE=DATE:' + isoDay(y, a), 'DTEND;VALUE=DATE:' + isoDay(y, e), 'SUMMARY:' + t.t.replace(/[,;]/g, ' ') + (t.b >= 0 && BEDS[t.b] ? ' (Beet ' + BEDS[t.b].id + ')' : ''), 'END:VEVENT'); });
+  genTasks().forEach((t, i) => { const a = Math.max(1, Math.round(t.a)), e = Math.max(a + 1, Math.min(366, Math.round(t.e) + 1)); L.push('BEGIN:VEVENT', 'UID:wachstum-' + y + '-' + i + '@garten', 'DTSTAMP:' + isoDay(y, 1) + 'T000000Z', 'DTSTART;VALUE=DATE:' + isoDay(y, a), 'DTEND;VALUE=DATE:' + isoDay(y, e), 'SUMMARY:' + t.t.replace(/[,;]/g, ' ') + (t.b >= 0 && BEDS[t.b] ? ' (Beet ' + BEDS[t.b].id + ')' : ''), 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Garten: ' + t.t.replace(/[,;]/g, ' '), 'TRIGGER:PT8H', 'END:VALARM', 'END:VEVENT'); });
   return L.concat(['END:VCALENDAR']).join('\r\n');
 };
 const printPlan = () => {
@@ -2023,7 +2153,7 @@ const GOALS = [
   ['bienen', 'Bienenweide', 'Sechs Felder blühen gleichzeitig'], ['igel0', 'Laubhaufen', 'Unterschlupf für Igel angelegt'], ['igel', 'Stachliger Gast', 'Ein Igel ist eingezogen'],
   ['dach', 'Trockene Füße', 'Regendach über den Tomaten'], ['bauen', 'Gartenplaner', 'Den Garten umgebaut'], ['wetter', 'Wetterfrosch', 'Echtes Wetter geladen'],
   ['tagebuch', 'Tagebuch', 'Die erste eigene Ernte eingetragen'], ['jahr2', 'Zweites Jahr', 'Ein Gartenjahr abgeschlossen'], ['folgefrei', 'Gute Fruchtfolge', 'Ein Jahr ohne Fruchtfolge-Konflikt'],
-  ['samen', 'Samenbank', 'Acht Samentüten gesammelt']
+  ['samen', 'Samenbank', 'Acht Samentüten gesammelt'], ['abhaken', 'Erledigt', 'Eine Aufgabe abgehakt']
 ];
 const goal = (id) => { if (st.goals[id]) return; const g = GOALS.find((x) => x[0] === id); if (!g) return; st.goals[id] = [st.year, Math.floor(st.day)]; toast('Ziel erreicht: ' + g[1]); save(); };
 // Samentüten: jede Kultur, deren Ernte einmal begonnen hat
@@ -2046,7 +2176,7 @@ ACT.coll = () => {
   modal(h);
 };
 // Jahreswechsel: Bilanz, Bodenvorrat und Fruchtfolge merken, neues Wetter
-const newYear = () => {
+const newYear = (quiet) => {
   const y = st.year, hk = harvestByK(cells, 1, 366), tot = Object.values(hk).reduce((s, v) => s + v, 0);
   let rain = 0; for (let d = 1; d <= 366; d++) rain += WX.rain[d];
   st.yrs[y] = { kg: +tot.toFixed(1), by: Object.fromEntries(Object.entries(hk).map(([k, v]) => [k, +v.toFixed(1)])), tap: Math.round(SIM.tap[366]), from: Math.round(SIM.from[366]), rain: Math.round(rain), loc: GARD.loc };
@@ -2054,14 +2184,16 @@ const newYear = () => {
     const key = cellKey(c), fams = [...new Set(c.plan.map((p) => FAM[p.k]).filter(Boolean))];
     HIST[key] = (HIST[key] || []).filter((e) => e[0] > y - 5).concat([[y, fams.join(',')]]);
     CARRY[key] = [y, +c.ns[366].toFixed(2)];
-    c.plan = c.plan.map((p) => (p.k === 'R' ? mkPhase('R', 1) : mkPhase(p.k, p.a, p.n !== CROP[p.k].n && !/nächstes/.test(p.n) ? { n: p.n } : null)));
+    c.plan = fixOverlap(c.plan.map((p) => (p.k === 'R' ? mkPhase('R', 1) : mkPhase(p.k, p.a, Object.assign(p.n !== CROP[p.k].n && !/nächstes/.test(p.n) ? { n: p.n } : {}, p.stop != null ? { stop: p.stop } : {})))));
   });
   if (GARD.pile) st.hedgehog = true;
   st.year = y + 1; st.day = 1; st.seen = 1; st.seenY = st.year;
   WX = genWX(st.year, GARD.loc); planVer++; runSim(); drawWheel(); updWheel(); refresh(true); scheduleThumbs(); goal('jahr2'); save();
-  showYear(y);
+  if (!quiet) showYear(y);
 };
-const swapPairs = () => { const out = []; BEDS.forEach((a, i) => BEDS.forEach((b, j) => { if (j > i && a.nx === b.nx && a.nz === b.nz) out.push([a, b]); })); return out; };
+// Konflikte zählen: Pflanzungen, deren Familie am Zielfeld noch pausieren müsste
+const confCount = (srcCells, dstCells) => { let n = 0; srcCells.forEach((c, q) => c.plan.forEach((p) => { if (rotOf(dstCells[q], p.k, st.year)[1]) n++; })); return n; };
+const swapPairs = () => { const out = []; BEDS.forEach((a, i) => BEDS.forEach((b, j) => { if (j <= i || a.nx !== b.nx || a.nz !== b.nz) return; const now = confCount(a.cells, a.cells) + confCount(b.cells, b.cells), after = confCount(a.cells, b.cells) + confCount(b.cells, a.cells); if (after < now) out.push([a, b, now, after]); })); return out; };
 const rotConflicts = () => { const out = []; BEDS.forEach((b) => { const f = new Set(); b.cells.forEach((c) => c.plan.forEach((p) => { const r = rotOf(c, p.k, st.year); if (r[1]) f.add(nmK(p.k)); })); if (f.size) out.push([b, [...f]]); }); return out; };
 const showYear = (y) => {
   const r = st.yrs[y], best = Object.entries(r.by).sort((a, b) => b[1] - a[1]).slice(0, 3), conf = rotConflicts();
@@ -2073,7 +2205,7 @@ const showYear = (y) => {
   if (!conf.length) { h += '<div class="note">Keine Konflikte: Jede Kultur steht auf einem Feld, auf dem ihre Familie lange genug pausiert hat.</div>'; goal('folgefrei'); }
   else {
     h += '<div class="note">Der Plan wiederholt sich. Dabei steht dieselbe Familie wieder am selben Platz: ' + conf.map(([b, f]) => 'Beet ' + b.id + ' (' + f.join(', ') + ')').join('; ') + '. Das kostet Ertrag durch bodenbürtige Krankheiten.' + ok('belegt') + '</div>';
-    const sp = swapPairs(); if (sp.length) h += '<div class="btnrow">' + sp.map(([a, b]) => '<button class="btn ghost" data-swap="' + a.id + '|' + b.id + '">Beet ' + a.id + ' und ' + b.id + ' tauschen</button>').join('') + '</div>';
+    const sp = swapPairs(); if (sp.length) h += '<div class="btnrow">' + sp.map(([a, b, n0, n1]) => '<button class="btn ghost" data-swap="' + a.id + '|' + b.id + '">Beet ' + a.id + ' und ' + b.id + ' tauschen (' + n0 + ' → ' + n1 + ' Konflikte)</button>').join('') + '</div>';
     h += '<div class="note">Oder im Pflanzplan einzelne Felder neu belegen.</div>';
   }
   modal(h, (el) => el.querySelectorAll('[data-swap]').forEach((bt) => { bt.onclick = () => { const [a, b] = bt.dataset.swap.split('|'); pushUndo(); packGarden(); const A = specOf(a), B = specOf(b), t = A.cells; A.cells = B.cells; B.cells = t; applyGarden(false); dlg.close(); toast('Beet ' + a + ' und ' + b + ' getauscht'); }; }));
@@ -2099,7 +2231,7 @@ const drawWheel = () => {
 const updWheel = () => {
   const a = ang(mFrac(st.day)) * Math.PI / 180;
   const L = $('#handL'), C = $('#handC'); L.setAttribute('x1', r1(Math.cos(a) * 26)); L.setAttribute('y1', r1(Math.sin(a) * 26)); L.setAttribute('x2', r1(Math.cos(a) * 104)); L.setAttribute('y2', r1(Math.sin(a) * 104)); C.setAttribute('cx', r1(Math.cos(a) * 104)); C.setAttribute('cy', r1(Math.sin(a) * 104));
-  const d = Math.floor(st.day), [dd, m] = dm(d), rel = st.year > Y0 ? 'Jahr ' + st.year : d === TODAY ? 'heute' : d > TODAY ? 'Prognose' : 'Rückblick';
+  const d = Math.floor(st.day), [dd, m] = dm(d), rel = st.year !== NOWY ? 'Jahr ' + st.year : d === TODAY ? 'heute' : d > TODAY ? 'Prognose' : 'Rückblick';
   $('#wD').textContent = dd + '. ' + MON[m]; $('#wS').textContent = rel;
   wheel.setAttribute('aria-valuenow', d); wheel.setAttribute('aria-valuetext', dd + '. ' + MONL[m]);
   updDate(); updStrip();
@@ -2116,7 +2248,7 @@ wheel.addEventListener('pointermove', (e) => { if (wDrag) wheelSet(e); });
 wheel.addEventListener('pointerup', () => { wDrag = false; });
 wheel.addEventListener('keydown', (e) => { const k = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 7, PageDown: -7 }[e.key]; if (k) { e.preventDefault(); st.day = Math.max(1, Math.min(365, Math.floor(st.day) + k)); updWheel(); refresh(); } });
 document.querySelectorAll('.tempo button').forEach((b) => { b.onclick = () => { st.speed = +b.dataset.s; document.querySelectorAll('.tempo button').forEach((x) => x.setAttribute('aria-pressed', x === b)); }; });
-$('#toToday').onclick = () => { if (st.year !== Y0) return; st.day = TODAY; updWheel(); refresh(); };
+$('#toToday').onclick = () => { if (st.year !== NOWY) return; st.day = TODAY; updWheel(); refresh(); };
 // ---------- Während du weg warst ----------
 const harvestByK = (list, d0, d1) => { const o = {}; list.forEach((c) => c.plan.forEach((p, pi) => { const y = YLD[p.k] || 0; if (!y) return; const [h0, h1] = p.hw || [p.m, p.e], f = (d) => cl01((Math.min(d, endOf(p)) - h0) / (h1 - h0)), g = y * c.yf[pi] * (f(d1) - f(d0)); if (g > 0.005) o[p.k] = (o[p.k] || 0) + g; })); return o; };
 const awayReport = (d0, d1) => {
@@ -2137,7 +2269,7 @@ const awayReport = (d0, d1) => {
   const prob = []; BEDS.forEach((b) => b.cells.forEach((c) => { const p = phaseOf(c, d1); if (!p || !YLD[p.k]) return; let sn = 1, sw = 1; for (let q = d0 + 1; q <= d1; q++) { sn = Math.min(sn, stressAt(c, q, 1)); sw = Math.min(sw, wstressAt(c, q, 1)); } const nm = nmK(p.k); if (p.k !== 'B' && sn < 0.6) prob.push(nm + ' (' + b.name.split(' · ')[0] + '): Stickstoff knapp'); if (c.hs[d1] > 0.1) prob.push(nm + ' (' + b.name.split(' · ')[0] + '): Krautfäule'); if (c.sd[d1] > 0.3) prob.push(nm + ' (' + b.name.split(' · ')[0] + '): Schneckenfraß'); if (sw < 0.5) prob.push(nm + ' (' + b.name.split(' · ')[0] + '): zu trocken'); }));
   const probU = [...new Set(prob)].slice(0, 4);
   if (probU.length) row('!', '#b5552f', '<span class="warn">' + probU.join('<br>') + '</span>');
-  const tk = tasksAt(d1);
+  const tk = openTasks(d1);
   if (tk.length) row('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>', '#76806f', 'Jetzt zu tun: ' + tk.slice(0, 3).map((t) => t.t).join(' · '));
   return '<div class="kicker">' + fmt(d0) + ' bis ' + fmt(d1) + ' · ' + (d1 - d0) + ' Tage</div><h2 id="awayT">Während du weg warst</h2><div class="rows">' + rows.join('') + '</div><button class="btn" id="awayOk" autofocus>Weiter gärtnern</button>';
 };
@@ -2279,7 +2411,8 @@ if (st.roots) setMode('roots', true); if (st.sun) setMode('sun', true); if (st.s
 $('#brushOff').onclick = () => { st.brush = null; updBrushBar(); renderPanel(); }; updBrushBar();
 document.querySelectorAll('.tempo button').forEach((x) => x.setAttribute('aria-pressed', +x.dataset.s === st.speed));
 requestAnimationFrame(loop);
-if (awayFrom != null) setTimeout(() => showAway(awayFrom), 400);
+if (st.realCal && st.year < NOWY) setTimeout(catchUpYears, 500);
+else if (awayFrom != null) setTimeout(() => showAway(awayFrom), 400);
 if (st.tour === 0 && !HOT.st && awayFrom == null) setTimeout(tourStart, 900);
 const yfs = (c) => c.yf.map((v) => v.toFixed(2)).join('/');
 window.__st = st; window.__anim = (o) => animTo(o, 1);
@@ -2289,7 +2422,8 @@ window.__api = {
   ystat: () => BEDS.map((b) => b.name + ': ' + b.cells.filter((c) => c.plan.length).map((c) => mainK(c) + ' ' + yfs(c) + ' ' + Object.entries(c.ys[0] || {}).map(([k, v]) => k + v.toFixed(2)).join(',')).join(' | ')).join('\n'),
   harvest: () => { const o = {}; cells.forEach((c) => c.plan.forEach((p, i) => { if (YLD[p.k]) o[p.k] = (o[p.k] || 0) + YLD[p.k] * c.yf[i]; })); return o; },
   sim: () => { const t = performance.now(); runSim(); return performance.now() - t; },
-  dstat: (loc, y) => { const o0 = GARD.loc, y0 = st.year; GARD.loc = loc || o0; st.year = y || y0; WX = genWX(st.year, GARD.loc); runSim(); let kp = 0, sp = 0; for (let d = 120; d < 300; d++) { if (SIM.kp[d] > 2.6) kp++; if (SIM.sp[d] > 2.4) sp++; } const bl = cells.filter((c) => c.plan.length && Math.max(...c.hs) > 0.25).map((c) => mainK(c)).join(''); const h = {}; cells.forEach((c) => c.plan.forEach((p, i) => { if (YLD[p.k]) h[p.k] = (h[p.k] || 0) + YLD[p.k] * c.yf[i]; })); const r = loc + ' ' + st.year + ' kpDays ' + kp + ' slugDays ' + sp + ' blight ' + bl + ' T ' + (h.T || 0).toFixed(1) + ' P ' + (h.P || 0).toFixed(1) + ' S ' + (h.S || 0).toFixed(1); GARD.loc = o0; st.year = y0; WX = genWX(st.year, GARD.loc); runSim(); return r; },
+  dstat: (loc, y) => { const o0 = GARD.loc, y0 = st.year; GARD.loc = loc || o0; st.year = y || y0; WX = genWX(st.year, GARD.loc); runSim(); let kp = 0, sp = 0; for (let d = 120; d < 300; d++) { if (SIM.kp[d] > 1.7) kp++; if (SIM.sp[d] > 2.4) sp++; } const bl = cells.filter((c) => c.plan.length && Math.max(...c.hs) > 0.25).map((c) => mainK(c)).join(''); const h = {}; cells.forEach((c) => c.plan.forEach((p, i) => { if (YLD[p.k]) h[p.k] = (h[p.k] || 0) + YLD[p.k] * c.yf[i]; })); const r = loc + ' ' + st.year + ' kpDays ' + kp + ' slugDays ' + sp + ' blight ' + bl + ' T ' + (h.T || 0).toFixed(1) + ' P ' + (h.P || 0).toFixed(1) + ' S ' + (h.S || 0).toFixed(1); GARD.loc = o0; st.year = y0; WX = genWX(st.year, GARD.loc); runSim(); return r; },
+  pstat: (loc, y) => { const o0 = GARD.loc, y0 = st.year; GARD.loc = loc || o0; st.year = y || y0; WX = genWX(st.year, GARD.loc); runSim(); const o = []; ['T', 'P', 'Q', 'C', 'S'].forEach((k) => { const c = cells.find((x) => x.plan.some((p) => p.k === k)); if (!c) return; const p = c.plan.find((q) => q.k === k); o.push(k + ' reif ' + fmt(p.m) + ' (normal ' + fmt(p.m0) + ') Ende ' + fmt(p.e) + (p.frost ? ' Frost' : '')); }); let fr = 0; for (let d = 100; d < 160; d++) if (WX.tmin[d] < 0) fr = d; const r = loc + ' ' + st.year + ' Herbstfrost ' + fmt(autumnFrost()) + ' letzter Frühjahrsfrost ' + (fr ? fmt(fr) : '-') + ' | ' + o.join(' | '); GARD.loc = o0; st.year = y0; WX = genWX(st.year, GARD.loc); runSim(); return r; },
   showAway, focusBed, goGarden, focusCell, setMode, makeThumbs, newYear, tourStart, modal,
   open: (k) => ACT[k] && ACT[k](), reset: () => { store && store.removeItem(SKEY); }
 };

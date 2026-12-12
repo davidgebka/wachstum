@@ -6,7 +6,8 @@ const gardenEditor = () => {
   let h = '<div class="note">Beete, Baum, Schuppen und Kompost lassen sich im Bild mit dem Finger oder der Maus verschieben.</div>';
   h += '<label class="fld"><span>Name des Gartens</span><input id="gName" maxlength="40" value="' + esc(GARD.name || 'Unser Garten') + '"></label>';
   h += '<label class="fld"><span>Standort (Sonnenbahn und Klima)</span><select id="gLoc">' + Object.entries(LOCS).map(([k, l]) => '<option value="' + k + '"' + (k === GARD.loc ? ' selected' : '') + '>' + l.n + ' · ' + m1(l.lat) + '° N</option>').join('') + '</select></label>';
-  h += '<div class="act" style="background:var(--soft)"><p><strong>Echtes Wetter</strong> · ' + (WX.real ? 'Wetterdaten für ' + locNow().n + ' ' + st.year + ' bis ' + fmt(WX.realTo) + ' geladen, danach Klimamittel.' : 'lädt gemessene Tageswerte (Regen, Höchsttemperatur, Verdunstung) von Open-Meteo. Gesendet wird nur die Lage des Standorts.') + '<br><span id="wxMsg" class="jl"></span></p><button class="btn ghost" data-act="realwx">' + (WX.real ? 'Neu laden' : 'Laden') + '</button></div>';
+  h += '<div class="act" style="background:var(--soft)"><p><strong>Echtes Wetter</strong> · ' + (WX.real ? 'Messwerte für ' + locNow().n + ' ' + st.year + ' bis ' + fmt(WX.realTo) + (WX.fcTo > WX.realTo ? ', Wetterbericht bis ' + fmt(WX.fcTo) : '') + ' geladen, danach Klimamittel.' : 'lädt gemessene Tageswerte (Regen, Temperatur, Luftfeuchte, Verdunstung) und im laufenden Jahr den 7-Tage-Wetterbericht von Open-Meteo. Gesendet wird nur die Lage des Standorts.') + '<br><span id="wxMsg" class="jl"></span></p><button class="btn ghost" data-act="realwx">' + (WX.real ? 'Neu laden' : 'Laden') + '</button></div>';
+  { const [ry, rd] = realNow(); h += '<button class="switch" data-act="realCal" aria-pressed="' + st.realCal + '"><span>Echter Kalender<br><span class="note">' + (st.realCal ? 'Heute ist der ' + fmt(rd) + ' ' + ry + '. Die Zeit läuft wie in echt, beim Wiederkommen zeigt der Rückblick, was passiert ist.' : 'Aus: Beispieljahr ab 21. Mai 2026. An: Heute ist der ' + fmt(rd) + ' ' + ry + '.') + '</span></span><i></i></button>'; }
   h += '<h3>Grundstück</h3>' + stepper('Breite', 'lawn', m1(L.w), 'm', 'w') + stepper('Länge', 'lawn', m1(L.d), 'm', 'd');
   h += '<div class="stp"><span>Apfelbaum</span><button class="btn ghost tog" data-act="treeOn" aria-pressed="' + GARD.tree.on + '">' + (GARD.tree.on ? 'steht' : 'kein Baum') + '</button></div>';
   h += '<h3>Beete</h3>';
@@ -22,7 +23,7 @@ const gardenEditor = () => {
 const bindGardenEditor = () => {
   const n = $('#gName'); if (n) n.onchange = () => { GARD.name = n.value.trim().slice(0, 40) || 'Unser Garten'; updTitle(); save(); };
   const l = $('#gLoc'); if (l) l.onchange = () => { pushUndo(); GARD.loc = l.value; applyGarden(false); };
-  document.querySelectorAll('.bName').forEach((el) => { el.onchange = () => { const b = bedById(el.dataset.bid); b.spec.name = el.value.trim().slice(0, 30) || 'Beet'; pushUndo(); applyGarden(false); }; });
+  document.querySelectorAll('.bName').forEach((el) => { el.onchange = () => { const b = bedById(el.dataset.bid); pushUndo(); b.spec.name = el.value.trim().slice(0, 30) || 'Beet'; applyGarden(false); }; });
 };
 const specOf = (id) => GARD.beds.find((s) => s.id === id);
 const resizeBed = (id, nx, nz) => {
@@ -36,6 +37,14 @@ const clampPt = (o, m) => { const L = GARD.lawn; o.x = Math.max(-L.w / 2 + m, Ma
 const gchange = (f) => { pushUndo(); f(); applyGarden(false); goal('bauen'); };
 ACT.gedit = () => { st.gedit = !st.gedit; st.gsel = null; if (st.gedit) { if (st.lvl !== 'garden') goGarden(); animTo({ el: Math.max(st.el, 50) }, 500); } refresh(true); };
 ACT.lawn = (el) => gchange(() => { const k = el.dataset.id; GARD.lawn[k] = Math.max(4, Math.min(16, GARD.lawn[k] + 0.5 * +el.dataset.dl)); packGarden(); GARD.beds.forEach(clampBed); clampPt(GARD.tree, 0.6); clampPt(GARD.shed, 0.7); clampPt(GARD.heap, 0.5); LAWN.w = GARD.lawn.w; LAWN.d = GARD.lawn.d; });
+ACT.realCal = () => {
+  st.realCal = !st.realCal; setCalendar(st.realCal);
+  if (st.realCal) { catchUpYears(); if (st.year === NOWY) st.day = TODAY; st.speed = 0.0000115741; document.querySelectorAll('.tempo button').forEach((x) => x.setAttribute('aria-pressed', +x.dataset.s === st.speed)); }
+  else if (st.year === NOWY) st.day = TODAY;
+  WX = genWX(st.year, GARD.loc); runSim(); drawWheel(); updWheel(); refresh(true); scheduleThumbs(); save();
+};
+// mit echtem Kalender: verpasste Gartenjahre nachholen (Bilanz nur für das letzte zeigen)
+const catchUpYears = () => { while (st.realCal && st.year < NOWY) newYear(st.year < NOWY - 1); if (st.realCal && st.year === NOWY) st.day = TODAY; };
 ACT.treeOn = () => gchange(() => { GARD.tree.on = !GARD.tree.on; });
 ACT.bedW = (el) => gchange(() => { const s = specOf(el.dataset.id); resizeBed(el.dataset.id, (s.nx || s.rows[0].length) + +el.dataset.dl, s.nz || s.rows.length); });
 ACT.bedD = (el) => gchange(() => { const s = specOf(el.dataset.id); resizeBed(el.dataset.id, s.nx || s.rows[0].length, (s.nz || s.rows.length) + +el.dataset.dl); });
@@ -57,25 +66,45 @@ ACT.addBed = () => gchange(() => {
   if (best) { s.x = best[0]; s.z = best[1]; }
   GARD.beds.push(s); st.gsel = id;
 });
+// Echtes Wetter: Messwerte (Archiv) und, im laufenden Jahr, der 7-Tage-Wetterbericht. Gesendet wird nur die Lage des Standorts.
+const doyIso = (t) => { const y = +t.slice(0, 4), m = +t.slice(5, 7) - 1, d = +t.slice(8, 10); if (m === 1 && d === 29) return 0; let n = d; for (let i = 0; i < m; i++) n += MD[i]; return n; };
+const wxPut = (o, dly, hum) => dly.time.forEach((t, i) => { const d = doyIso(t); if (!d) return; const v = (a) => (a && a[i] != null ? +a[i] : null); o.rain[d - 1] = v(dly.precipitation_sum); o.tmax[d - 1] = v(dly.temperature_2m_max); o.tmin[d - 1] = v(dly.temperature_2m_min); o.et0[d - 1] = v(dly.et0_fao_evapotranspiration); if (hum[t] != null) o.hum[d - 1] = hum[t]; });
+const humHours = (hr) => { const h = {}; if (hr && hr.time) hr.time.forEach((t, i) => { const k = t.slice(0, 10), v = hr.relative_humidity_2m[i]; if (v == null) return; h[k] = (h[k] || 0) + (v >= 90 ? 1 : 0); }); return h; };
 ACT.realwx = async () => {
   const msg = $('#wxMsg'), L = locNow(), y = st.year, now = new Date(), end = new Date(Math.min(new Date(y, 11, 31).getTime(), now.getTime() - 5 * 864e5));
   if (end.getFullYear() < y) { if (msg) msg.textContent = 'Für ' + y + ' gibt es noch keine Messwerte.'; return; }
-  const iso = (t) => t.toISOString().slice(0, 10);
+  const iso = (t) => t.toISOString().slice(0, 10), q = 'latitude=' + L.lat + '&longitude=' + L.lon + '&daily=precipitation_sum,temperature_2m_max,temperature_2m_min,et0_fao_evapotranspiration&hourly=relative_humidity_2m&timezone=Europe%2FBerlin';
   if (msg) msg.textContent = 'lädt …';
   try {
-    const url = 'https://archive-api.open-meteo.com/v1/archive?latitude=' + L.lat + '&longitude=' + L.lon + '&start_date=' + y + '-01-01&end_date=' + iso(end) + '&daily=precipitation_sum,temperature_2m_max,et0_fao_evapotranspiration&timezone=Europe%2FBerlin';
-    const r = await fetch(url); if (!r.ok) throw new Error('HTTP ' + r.status);
-    const j = await r.json(), dly = j.daily;
-    REALWX[GARD.loc + y] = { rain: dly.precipitation_sum.map((v) => (v == null ? null : +v)), tmax: dly.temperature_2m_max.map((v) => (v == null ? null : +v)), et0: dly.et0_fao_evapotranspiration.map((v) => (v == null ? null : +v)), to: dly.time.length };
+    const r = await fetch('https://archive-api.open-meteo.com/v1/archive?' + q + '&start_date=' + y + '-01-01&end_date=' + iso(end)); if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json(), o = { rain: [], tmax: [], tmin: [], et0: [], hum: [], to: 0, fc: 0 };
+    wxPut(o, j.daily, humHours(j.hourly)); o.to = Math.min(365, o.rain.length);
+    if (y === now.getFullYear()) {
+      try { // Wetterbericht: die letzten Tage und die nächsten 7
+        const f = await fetch('https://api.open-meteo.com/v1/forecast?' + q + '&past_days=7&forecast_days=8'); if (!f.ok) throw new Error();
+        const fj = await f.json(); wxPut(o, fj.daily, humHours(fj.hourly)); const last = fj.daily.time.filter((t) => t.startsWith(String(y))).pop();
+        if (last) { o.fc = doyIso(last); o.to = Math.max(o.to, Math.min(o.fc, realNow()[1])); }
+      } catch (e) { /* ohne Wetterbericht weiter */ }
+    }
+    REALWX[GARD.loc + y] = o;
     WX = genWX(st.year, GARD.loc); runSim(); refresh(true); save(); goal('wetter');
   } catch (e) { if (msg) msg.textContent = 'Wetterdienst nicht erreichbar (in dieser Ansicht vermutlich gesperrt). Es bleibt beim Klimamittel.'; }
 };
 // Verschieben im Bild
 const gselect = (w) => { st.gsel = typeof w === 'string' ? w : w.id; refresh(true); };
+// Beet darf keine anderen Beete, den Stamm oder den Schuppen überdecken
+const bedBlocked = (s, self) => {
+  const w = s.nx * CELL / 2, d = s.nz * CELL / 2;
+  if (GARD.beds.some((o) => o !== self && o.id !== s.id && Math.abs(o.x - s.x) < w + (o.nx || 4) * CELL / 2 + 0.15 && Math.abs(o.z - s.z) < d + (o.nz || 3) * CELL / 2 + 0.15)) return true;
+  if (GARD.tree.on && Math.abs(GARD.tree.x - s.x) < w + 0.3 && Math.abs(GARD.tree.z - s.z) < d + 0.3) return true;
+  if (Math.abs(GARD.shed.x - s.x) < w + 0.75 && Math.abs(GARD.shed.z - s.z) < d + 0.65) return true;
+  return false;
+};
 const moveThing = (dr, x, z) => {
   x = Math.round(x * 20) / 20; z = Math.round(z * 20) / 20;
   if (typeof dr.w === 'string') { const o = GARD[dr.w]; o.x = x; o.z = z; clampPt(o, dr.w === 'shed' ? 0.7 : 0.5); placeProps(); return; }
   const b = dr.w, s = b.spec, ox = s.x, oz = s.z; s.x = x; s.z = z; s.nx = b.nx; s.nz = b.nz; clampBed(s);
+  if (bedBlocked(s, s)) { s.x = ox; s.z = oz; return; }
   const dx = s.x - ox, dz = s.z - oz; if (!dx && !dz) return;
   [b.box, b.top, b.rootBox, b.collarRing, b.roofM].forEach((o) => { o.position.x += dx; o.position.z += dz; });
   b.cells.forEach((c) => [c.spr, c.topm, c.blob, c.stake].forEach((o) => { o.position.x += dx; o.position.z += dz; }));

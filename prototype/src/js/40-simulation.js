@@ -39,8 +39,17 @@ const genWX = (year, loc) => {
     tmax[d] = 13 + 11 * s + (dry ? 6 : 0) + (c2 - 0.5) * 5 - (rain[d] > 2 ? 3 : 0) + L.t;
     et0[d] = (0.5 + 3.7 * Math.pow(Math.max(0, Math.sin(2 * Math.PI * (d - 85) / 365)), 1.3)) * (dry ? 1.3 : 1) * (rain[d] > 2 ? 0.7 : 1) * (1 + L.t * 0.04);
   }
-  if (rw) for (let d = 1; d <= 366; d++) if (rw.rain[d - 1] != null) { rain[d] = rw.rain[d - 1]; tmax[d] = rw.tmax[d - 1]; et0[d] = rw.et0[d - 1]; }
-  return { rain, et0, tmax, real: !!rw, realTo: rw ? rw.to : 0 };
+  // Nachttemperatur und feuchte Stunden (rF ≥ 90 %) aus einem eigenen Zufallsstrom, damit Regen und Tageshöchstwerte gleich bleiben
+  let s2 = (year * 13 + Object.keys(LOCS).indexOf(loc) * 17 + 5) % 2147483646 + 1; const r2 = () => { s2 = (s2 * 48271) % 2147483647; return s2 / 2147483647; };
+  const tmin = new Float32Array(368), hum = new Float32Array(368);
+  for (let d = 1; d <= 366; d++) {
+    const a = r2(), b2 = r2(), c2 = r2(), cloudy = rain[d] >= 1 || rain[d - 1] >= 2;
+    tmin[d] = tmax[d] - (cloudy ? 5 + a * 3 : 8 + a * 5) - (d > 95 && d < 145 && !cloudy && b2 < 0.07 ? 6 : 0);
+    const late = Math.max(0, Math.sin(2 * Math.PI * (d - 150) / 365)); // Spätsommer: lange, feuchte Nächte
+    hum[d] = Math.min(24, rain[d] >= 0.5 ? 3 + c2 * 9 + 3 * late : rain[d - 1] >= 2 ? 3 + c2 * 7 + 3 * late : c2 * 4 + 4 * late * b2);
+  }
+  if (rw) for (let d = 1; d <= 366; d++) { const g = (a) => (a && a[d - 1] != null ? a[d - 1] : null); if (g(rw.rain) != null) rain[d] = g(rw.rain); if (g(rw.tmax) != null) tmax[d] = g(rw.tmax); if (g(rw.et0) != null) et0[d] = g(rw.et0); if (g(rw.tmin) != null) tmin[d] = g(rw.tmin); if (g(rw.hum) != null) hum[d] = g(rw.hum); }
+  return { rain, et0, tmax, tmin, hum, real: !!rw, realTo: rw ? rw.to : 0, fcTo: rw && rw.fc ? rw.fc : 0 };
 };
 let WX = genWX(st0().year, GARD.loc);
 function st0() { return Object.assign({ year: Y0 }, HOT.st || {}); }
@@ -51,7 +60,7 @@ const actsOf = (t, bid, y) => ACTS.filter((e) => e.t === t && (bid == null || e.
 const cellKey = (c) => c.b.id + ':' + c.i + ',' + c.j;
 // Fruchtfolge: gleiche Familie auf diesem Feld in den letzten Jahren
 const rotOf = (c, k, y) => {
-  const fam = FAM[k], pz = PAUSE[fam]; if (!pz) return [1, ''];
+  const fam = FAM[k], pz = PAUSE[fam]; if (!pz || !YLD[k]) return [1, ''];
   const h = HIST[cellKey(c)] || [];
   for (let back = 1; back < pz[0]; back++) { const e = h.find((x) => x[0] === y - back); if (e && e[1].split(',').includes(fam)) return [back === 1 ? pz[1] : (1 + pz[1]) / 2, fam + ' stand hier ' + (back === 1 ? 'letztes Jahr' : 'vor ' + back + ' Jahren') + ': ' + pz[2] + ', ' + pz[0] + ' Jahre Pause']; }
   return [1, ''];
@@ -71,7 +80,7 @@ const leafSc = (d) => (d < 100 || d > 318 ? 0 : d < 112 ? 0.75 + 0.25 * SS(100, 
 const lightCache = {};
 // part: { base, near } rechnet nur die Felder in near neu (Editor-Vorschau), der Rest kommt aus base
 const bedLight = (b, part) => {
-  const sig = (part ? 'p' + [...part.near].map((c) => c.k).join('.') + '|' : '') + b.id + '|' + b.x + ',' + b.z + '|' + GARD.tree.x + ',' + GARD.tree.z + GARD.tree.on + '|' + LAT + '|' + b.cells.map((c) => c.plan.map((p) => p.k + p.a + (p.stop || '')).join(',')).join(';');
+  const sig = (part ? 'p' + [...part.near].map((c) => c.k).join('.') + '|' : '') + b.id + '|' + b.x + ',' + b.z + '|' + GARD.tree.x + ',' + GARD.tree.z + GARD.tree.on + '|' + LAT + '|' + b.cells.map((c) => c.plan.map((p) => p.k + p.a + (p.stop || '') + '/' + p.m + '/' + p.e).join(',')).join(';');
   if (lightCache[sig]) return lightCache[sig];
   const n = b.cells.length, samp = LDAYS.map((d) => {
     const sz = b.cells.map((c) => sizeAt(c, d)), sun = sunSamples(d), tsc = GARD.tree.on ? leafSc(d) * TR : 0;
@@ -91,9 +100,34 @@ const bedLight = (b, part) => {
   return (lightCache[sig] = out);
 };
 const lightStress = (k, rl) => (rl >= 0.75 ? 1 : 1 - (LD[k] || 0.6) * (0.75 - rl) / 0.75 * 0.8);
+// Entwicklung nach Wärmesumme: Basistemperatur je Kultur, Bezug ist das Normaljahr in Ulm.
+// Wärmere Orte und Jahre bringen Reife und Ernte früher, kühle später. Herbstfrost beendet frostempfindliche Kulturen.
+const BT = { T: 8, b: 9, Q: 8, B: 7, P: 6, M: 6, E: 5, K: 5, R: 5, S: 4, C: 4, Z: 4, L: 4, G: 4, F: 3 };
+const FROSTK = { T: 1, b: 1, Q: 1, B: 1, P: 0.7, M: 0.4, G: 0.3, E: 0.2 };
+const age0 = (p, d) => d - p.a;
+const EMERGE = { P: 24, B: 9, G: 10, M: 10 }; // Tage bis zum Auflaufen: vorher schützt der Boden vor Frost
+const tRef = (d) => 13 + 11 * Math.sin(2 * Math.PI * (d - 110) / 365) - 3.9;
+const autumnFrost = () => { if (WX._af == null) { WX._af = 367; for (let d = 245; d <= 366; d++) if (WX.tmin[d] <= -1) { WX._af = d; break; } } return WX._af; };
+const pheno = (c) => {
+  const af = autumnFrost();
+  c.plan.forEach((p) => {
+    if (p.m0 == null || isPerennial(p.k) || (p._wx === WX && p._a === p.a)) return;
+    const b = BT[p.k] || 5, a = p.a;
+    const reach = (x0) => { if (x0 >= 366) return 366; let need = 0; for (let d = a; d < x0; d++) need += Math.max(0, tRef(d) - b); let got = 0, d = a; while (d < 366 && got < need) { got += Math.max(0, (WX.tmax[d] + WX.tmin[d]) / 2 - b); d++; } const L = x0 - a; return Math.round(Math.max(a + 0.6 * L, Math.min(a + 1.6 * L, d, 366))); };
+    p.m = reach(p.m0); const dm2 = p.m - p.m0;
+    p.e = p.e0 >= 366 ? 366 : Math.min(366, Math.max(p.m + 3, p.e0 + dm2));
+    p.hw = p.hw0 ? [Math.min(366, p.hw0[0] + dm2), Math.min(p.e, p.hw0[1] + dm2)] : null;
+    p.frost = null;
+    if ((FROSTK[p.k] || 0) >= 0.5 && p.e > af && a < af) { p.e = Math.max(a + 1, af); p.frost = af; if (p.hw) p.hw[1] = Math.min(p.hw[1], p.e); }
+    p.eP = p.e; p.hwP = p.hw ? p.hw.slice() : null; p._wx = WX; p._a = p.a;
+  });
+  // eine Pflanzung endet spätestens, wenn die nächste beginnt (jedes Mal neu, der Plan kann sich geändert haben)
+  c.plan.forEach((p, i) => { if (p.eP == null) return; p.e = p.eP; p.hw = p.hwP ? p.hwP.slice() : null; const nx = c.plan[i + 1]; if (nx && p.e > nx.a && p.stop == null) { p.e = Math.max(p.a + 1, nx.a); if (p.hw) p.hw[1] = Math.min(p.hw[1], p.e); } });
+};
 // Hauptrechnung. o.dry: nur Ertragsfaktoren zurück; o.bed: nur dieses Beet (Beete sind bis auf die Regentonne unabhängig)
 const runSim = (o) => {
   o = o || {};
+  (o.bed != null ? BEDS[o.bed].cells : cells).forEach(pheno);
   const y = st.year, list = o.bed != null ? BEDS[o.bed].cells : cells, beds = o.bed != null ? [BEDS[o.bed]] : BEDS, dry = !!o.dry, n = list.length, idx = new Map(list.map((c, q) => [c, q]));
   const NB = list.map((c) => c.nb.map(([oc, di]) => [idx.get(oc), di]).filter((r) => r[0] != null)), NB1 = NB.map((a) => a.filter((r) => r[1] < 1.2).map((r) => r[0]));
   const N = list.map((c) => { const cv = CARRY[cellKey(c)]; return cv != null && cv[0] === y - 1 ? 0.55 * c.b.n0 + 0.45 * cv[1] : c.b.n0; });
@@ -104,19 +138,21 @@ const runSim = (o) => {
   let ns, nst, ws, wst, ls, hs, sd, vig, tankA, tapA, fromA, kpA, spA;
   const F = () => list.map(() => new Float32Array(368)), F1 = () => list.map(() => new Float32Array(368).fill(1));
   if (!dry) { ns = F(); nst = F1(); ws = F(); wst = F1(); ls = F1(); hs = F(); sd = F(); vig = F1(); tankA = new Float32Array(368); tapA = new Float32Array(368); fromA = new Float32Array(368); kpA = new Float32Array(368); spA = new Float32Array(368); }
-  const cmp = {}, wat = {}, leaf = {}, slug = {};
-  ACTS.forEach((e) => { if ((e.y || Y0) !== y) return; const m = e.t === 'comp' ? cmp : e.t === 'water' ? wat : e.t === 'leaf' ? leaf : slug; (m[e.d] = m[e.d] || []).push(e); });
+  const cmp = {}, wat = {}, leaf = {}, slug = {}, flc = {};
+  ACTS.forEach((e) => { if ((e.y || Y0) !== y) return; const m = e.t === 'comp' ? cmp : e.t === 'water' ? wat : e.t === 'leaf' ? leaf : e.t === 'fleece' ? flc : slug; (m[e.d] = m[e.d] || []).push(e); });
+  const fleeceOn = {};
   let tank = 160, tapSum = 0, fromSum = 0, kp = 0, sp = 0;
   const give = (b, mm) => { let add = 0; b.cells.forEach((c) => { const q = idx.get(c); if (q == null) return; W[q] += mm; add += mm * CELLA; }); const ft = Math.min(tank, add); tank -= ft; fromSum += ft; tapSum += add - ft; };
   const hosts = beds.map((b) => [b.cells.some((c) => c.plan.some((p) => p.k === 'T')), b.cells.some((c) => c.plan.some((p) => p.k === 'P'))]);
   const slugOff = {};
   for (let d = NSTART; d <= 366; d++) {
     const tf = Math.max(0, Math.sin(2 * Math.PI * (d - 100) / 365)), rain = WX.rain[d], et0 = WX.et0[d], tx = WX.tmax[d];
-    const wet = rain >= 0.5 && tx >= 15 && tx <= 28;
-    kp = kp * 0.8 + (wet && d >= 150 ? 1 : 0); sp = sp * 0.85 + (rain >= 2 && tx < 27 && d >= 90 && d <= 260 ? 1 : 0);
+    // Krautfäule nach Hutton: Nacht ≥ 10 °C und ≥ 6 Stunden mit rF ≥ 90 %; zwei solche Tage hintereinander = Infektionsgefahr
+    const tn = WX.tmin[d], hutton = tn >= 10 && WX.hum[d] >= 6, wet = WX.hum[d] >= 6 && tn >= 8 && tx <= 30;
+    kp = kp * 0.5 + (hutton && d >= 165 ? 1 : 0); sp = sp * 0.85 + (rain >= 2 && tx < 27 && d >= 90 && d <= 260 ? 1 : 0);
     tank = Math.min(TANK, tank + rain * ROOF * 0.9);
     (cmp[d] || []).forEach((e) => { const b = BEDS.find((x) => x.id === e.b); if (b) b.cells.forEach((c) => { const q = idx.get(c); if (q != null) pool[q] += 6; }); });
-    (slug[d] || []).forEach((e) => { slugOff[e.b] = d; });
+    (slug[d] || []).forEach((e) => { slugOff[e.b] = d; }); (flc[d] || []).forEach((e) => { fleeceOn[e.b] = d; });
     for (let q = 0; q < n; q++) { const rel = pool[q] * 0.045; pool[q] -= rel; N[q] += list[q].b.minr * tf + rel; W[q] += rain; }
     const W2 = W.slice(); for (let q = 0; q < n; q++) { const a = NB1[q], k = a.length; if (!k) continue; let s = 0; for (let t = 0; t < k; t++) s += W2[a[t]]; W[q] += 0.18 * (s / k - W2[q]); }
     (wat[d] || []).forEach((e) => { const b = BEDS.find((x) => x.id === e.b); if (b && beds.includes(b)) give(b, e.mm || 10); });
@@ -145,16 +181,18 @@ const runSim = (o) => {
       // Krautfäule
       if ((k === 'T' || k === 'P') && d >= 160) {
         const kpe = b._kp * (k === 'T' && b.roof ? 0.25 : 1);
-        if (sev[q] === 0 && (kpe > 2.9 || NB[q].some((r) => sev[r[0]] > 0.15))) sev[q] = 0.02;
-        if (sev[q] > 0) { sev[q] = Math.min(0.9, sev[q] * (1 + (wet ? (k === 'T' && b.roof ? 0.025 : 0.09) : 0.004))); if (b._lf && k === 'T') sev[q] *= 0.5; }
+        if (sev[q] === 0 && (kpe > 1.7 || NB[q].some((r) => sev[r[0]] > 0.15))) sev[q] = 0.02;
+        if (sev[q] > 0) { sev[q] = Math.min(0.9, sev[q] * (1 + (wet ? (k === 'T' && b.roof ? 0.025 : 0.07) : 0.004))); if (b._lf && k === 'T') sev[q] *= 0.5; }
       }
+      // Spätfrost: empfindliche Kulturen im Frühjahr, Vlies hält etwa 2,5 Grad ab (5 Nächte)
+      if (FROSTK[k] && d < 190 && age0(p, d) >= (EMERGE[k] || 0)) { const tn = WX.tmin[d] + (fleeceOn[b.id] != null && d - fleeceOn[b.id] < 5 ? 2.5 : 0); if (tn < 0) dmg[q] = Math.min(1, dmg[q] + FROSTK[k] * Math.min(1, -tn / 2.5) * (age0(p, d) < 45 ? 1 : 0.4)); }
       // Schnecken an Jungpflanzen
       const age = d - p.a;
       if (age >= 0 && age < 28 && SLUG[k]) { const prot = Math.max(b.collar ? 0.8 : 0, slugOff[b.id] != null && d - slugOff[b.id] < 6 ? 0.65 : 0, st.hedgehog ? 0.3 : 0); dmg[q] = Math.min(1, dmg[q] + 0.012 * sp * SLUG[k] * (1 - prot)); }
       if (!dry) { nst[q][d] = sN; wst[q][d] = sw; ls[q][d] = sL; hs[q][d] = sev[q]; sd[q][d] = dmg[q]; }
       const A = pa[q][pi];
       if (d < p.m + 10) { const w = gr + 0.002; A.w += w; A.s += w * sN * sw; A.sn += w * sN; A.sw += w * sw; A.l += w * sL; A.lw += w; vs[q] += w * sN * sw * sL; vw[q] += w; }
-      const [h0, h1] = p.hw || [p.m, p.e]; if (d >= h0 && d <= h1) { A.h += 1 - 0.85 * sev[q]; A.hw++; }
+      const [h0, h1] = p.hw || [p.m, p.e]; if (d >= h0 && d <= h1) { A.h += 1 - (k === 'P' ? 0.45 : 0.85) * sev[q]; A.hw++; }
       A.est = 1 - 0.9 * dmg[q];
       if (!dry) vig[q][d] = vw[q] > 0 ? (vs[q] / vw[q]) * (1 - 0.6 * dmg[q]) : 1;
     });
@@ -167,14 +205,14 @@ const runSim = (o) => {
     if (!dry) { for (let q = 0; q < n; q++) { ns[q][d] = N[q]; ws[q][d] = W[q]; } tankA[d] = tank; tapA[d] = tapSum; fromA[d] = fromSum; kpA[d] = kp; spA[d] = sp; }
   }
   const yf = pa.map((arr) => arr.map((A) => {
-    if (!(A.w > 0)) return 1;
-    return (0.5 + 0.5 * A.s / A.w) * (A.l / A.lw) * (A.hw ? A.h / A.hw : 1) * (A.est != null ? A.est : 1) * A.rot;
+    if (!(A.w > 0)) return 0; // nie gewachsen (z. B. von einer anderen Pflanzung verdeckt)
+    return (0.15 + 0.85 * A.s / A.w) * (A.l / A.lw) * (A.hw ? A.h / A.hw : 1) * (A.est != null ? A.est : 1) * A.rot;
   }));
   if (dry) return yf;
   list.forEach((c, q) => {
     for (let d = 0; d < NSTART; d++) { ns[q][d] = ns[q][NSTART]; ws[q][d] = ws[q][NSTART]; }
     Object.assign(c, { ns: ns[q], nst: nst[q], ws: ws[q], wst: wst[q], ls: ls[q], hs: hs[q], sd: sd[q], vig: vig[q], rl: LT.get(c), yf: yf[q] });
-    c.ys = pa[q].map((A) => (A.w > 0 ? { n: A.sn / A.w, w: A.sw / A.w, nw: 0.5 + 0.5 * A.s / A.w, l: A.l / A.lw, h: A.hw ? A.h / A.hw : 1, s: A.est != null ? A.est : 1, r: A.rot } : null));
+    c.ys = pa[q].map((A) => (A.w > 0 ? { n: A.sn / A.w, w: A.sw / A.w, nw: 0.15 + 0.85 * A.s / A.w, l: A.l / A.lw, h: A.hw ? A.h / A.hw : 1, s: A.est != null ? A.est : 1, r: A.rot } : null));
   });
   if (o.bed == null) {
     for (let d = 0; d < NSTART; d++) tankA[d] = 160;

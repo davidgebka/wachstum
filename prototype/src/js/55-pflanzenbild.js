@@ -15,9 +15,9 @@ const lookOf = (c, d) => {
 const lookOf0 = (c, d) => {
   const p = phaseOf(c, d); if (!p) return null;
   const k = p.k, g = SS(p.a, p.m, d), sc = p.s0 + (p.s1 - p.s0) * g;
-  d -= p.sh || 0; // Stadien relativ zur Pflanzung
+  const d0 = d; d = devDay(p, d); // Stadien nach Entwicklung (Wärmesumme), nicht nach Kalender
   if (k === 'T') {
-    const fruit = d < 165 ? 'none' : d < 206 ? 'green' : 'red', mask = [0, 1, 2].map((q) => shootState(c, d + (p.sh || 0), q, p.sh));
+    const fruit = d < 165 ? 'none' : d < 206 ? 'green' : 'red', mask = [0, 1, 2].map((q) => shootState(c, d0, q, p.sh));
     return { key: 'T' + fruit + mask.join(''), k, p, sc, wx: 1 + (sc - 1) * 0.5, o: { fruit, mask, big: false }, mask };
   }
   if (k === 'B') { const v = d < 160 ? 'B' : d < 186 ? 'B2' : 'B2p'; return { key: v, k: v, p, sc, wx: sc }; }

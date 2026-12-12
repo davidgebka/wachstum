@@ -55,11 +55,17 @@ const mkPhase = (k, a, o) => {
   const t = CROP[k]; if (!t) return null;
   if (isPerennial(k)) a = t.a;
   const sh = a - t.a, cap = (v) => Math.min(366, v + sh);
-  return Object.assign({ n: t.n, k, a, m: cap(t.m), e: cap(t.e), hw: t.hw ? [cap(t.hw[0]), cap(t.hw[1])] : null, s0: t.s0, s1: t.s1, root: t.root, sh }, o || {});
+  const ph = Object.assign({ n: t.n, k, a, m: cap(t.m), e: cap(t.e), hw: t.hw ? [cap(t.hw[0]), cap(t.hw[1])] : null, s0: t.s0, s1: t.s1, root: t.root, sh }, o || {});
+  ph.m0 = ph.m; ph.e0 = ph.e; ph.hw0 = ph.hw ? ph.hw.slice() : null; // Kalenderwerte im Normaljahr, die Wärmesumme verschiebt m, e, hw
+  return ph;
 };
 const defPlan = (ch) => (PLAN[ch] || []).map((p) => mkPhase(p.k || ch, p.a, p.n !== CROP[p.k || ch].n ? { n: p.n } : null));
+// Pflanzungen eines Felds dürfen sich nicht überlappen: die frühere endet, wenn die spätere beginnt
+const fixOverlap = (pl) => { pl.sort((x, y) => x.a - y.a); for (let i = 0; i + 1 < pl.length; i++) if (endOf(pl[i]) > pl[i + 1].a) pl[i].stop = pl[i + 1].a; return pl; };
 const packPlan = (pl) => pl.map((p) => (p.stop != null ? [p.k, p.a, p.stop] : [p.k, p.a]));
-const unpackPlan = (a) => (a || []).map(([k, d, stop]) => mkPhase(k, d, stop != null ? { stop } : null)).filter(Boolean);
+const unpackPlan = (a) => fixOverlap((a || []).map(([k, d, stop]) => mkPhase(k, d, stop != null ? { stop } : null)).filter(Boolean));
+// Entwicklungstag: welcher Tag im Normaljahr dem Stand der Pflanze entspricht (für Bild und Stadium)
+const devDay = (p, d) => { const t = CROP[p.k]; if (!t || p.m0 == null || p.m === p.m0) return d - (p.sh || 0); if (d < p.m) return t.a + (d - p.a) * (t.m - t.a) / Math.max(1, p.m - p.a); return t.m + (d - p.m); };
 const endOf = (p) => (p.stop != null ? p.stop : p.e);
 const phaseOf = (c, d) => { for (const p of c.plan) if (d >= p.a && d < endOf(p)) return p; return null; };
 const phaseIdx = (c, d) => c.plan.findIndex((p) => d >= p.a && d < endOf(p));

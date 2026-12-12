@@ -15,7 +15,7 @@ const GOALS = [
   ['bienen', 'Bienenweide', 'Sechs Felder blühen gleichzeitig'], ['igel0', 'Laubhaufen', 'Unterschlupf für Igel angelegt'], ['igel', 'Stachliger Gast', 'Ein Igel ist eingezogen'],
   ['dach', 'Trockene Füße', 'Regendach über den Tomaten'], ['bauen', 'Gartenplaner', 'Den Garten umgebaut'], ['wetter', 'Wetterfrosch', 'Echtes Wetter geladen'],
   ['tagebuch', 'Tagebuch', 'Die erste eigene Ernte eingetragen'], ['jahr2', 'Zweites Jahr', 'Ein Gartenjahr abgeschlossen'], ['folgefrei', 'Gute Fruchtfolge', 'Ein Jahr ohne Fruchtfolge-Konflikt'],
-  ['samen', 'Samenbank', 'Acht Samentüten gesammelt']
+  ['samen', 'Samenbank', 'Acht Samentüten gesammelt'], ['abhaken', 'Erledigt', 'Eine Aufgabe abgehakt']
 ];
 const goal = (id) => { if (st.goals[id]) return; const g = GOALS.find((x) => x[0] === id); if (!g) return; st.goals[id] = [st.year, Math.floor(st.day)]; toast('Ziel erreicht: ' + g[1]); save(); };
 // Samentüten: jede Kultur, deren Ernte einmal begonnen hat
@@ -38,7 +38,7 @@ ACT.coll = () => {
   modal(h);
 };
 // Jahreswechsel: Bilanz, Bodenvorrat und Fruchtfolge merken, neues Wetter
-const newYear = () => {
+const newYear = (quiet) => {
   const y = st.year, hk = harvestByK(cells, 1, 366), tot = Object.values(hk).reduce((s, v) => s + v, 0);
   let rain = 0; for (let d = 1; d <= 366; d++) rain += WX.rain[d];
   st.yrs[y] = { kg: +tot.toFixed(1), by: Object.fromEntries(Object.entries(hk).map(([k, v]) => [k, +v.toFixed(1)])), tap: Math.round(SIM.tap[366]), from: Math.round(SIM.from[366]), rain: Math.round(rain), loc: GARD.loc };
@@ -46,14 +46,16 @@ const newYear = () => {
     const key = cellKey(c), fams = [...new Set(c.plan.map((p) => FAM[p.k]).filter(Boolean))];
     HIST[key] = (HIST[key] || []).filter((e) => e[0] > y - 5).concat([[y, fams.join(',')]]);
     CARRY[key] = [y, +c.ns[366].toFixed(2)];
-    c.plan = c.plan.map((p) => (p.k === 'R' ? mkPhase('R', 1) : mkPhase(p.k, p.a, p.n !== CROP[p.k].n && !/nächstes/.test(p.n) ? { n: p.n } : null)));
+    c.plan = fixOverlap(c.plan.map((p) => (p.k === 'R' ? mkPhase('R', 1) : mkPhase(p.k, p.a, Object.assign(p.n !== CROP[p.k].n && !/nächstes/.test(p.n) ? { n: p.n } : {}, p.stop != null ? { stop: p.stop } : {})))));
   });
   if (GARD.pile) st.hedgehog = true;
   st.year = y + 1; st.day = 1; st.seen = 1; st.seenY = st.year;
   WX = genWX(st.year, GARD.loc); planVer++; runSim(); drawWheel(); updWheel(); refresh(true); scheduleThumbs(); goal('jahr2'); save();
-  showYear(y);
+  if (!quiet) showYear(y);
 };
-const swapPairs = () => { const out = []; BEDS.forEach((a, i) => BEDS.forEach((b, j) => { if (j > i && a.nx === b.nx && a.nz === b.nz) out.push([a, b]); })); return out; };
+// Konflikte zählen: Pflanzungen, deren Familie am Zielfeld noch pausieren müsste
+const confCount = (srcCells, dstCells) => { let n = 0; srcCells.forEach((c, q) => c.plan.forEach((p) => { if (rotOf(dstCells[q], p.k, st.year)[1]) n++; })); return n; };
+const swapPairs = () => { const out = []; BEDS.forEach((a, i) => BEDS.forEach((b, j) => { if (j <= i || a.nx !== b.nx || a.nz !== b.nz) return; const now = confCount(a.cells, a.cells) + confCount(b.cells, b.cells), after = confCount(a.cells, b.cells) + confCount(b.cells, a.cells); if (after < now) out.push([a, b, now, after]); })); return out; };
 const rotConflicts = () => { const out = []; BEDS.forEach((b) => { const f = new Set(); b.cells.forEach((c) => c.plan.forEach((p) => { const r = rotOf(c, p.k, st.year); if (r[1]) f.add(nmK(p.k)); })); if (f.size) out.push([b, [...f]]); }); return out; };
 const showYear = (y) => {
   const r = st.yrs[y], best = Object.entries(r.by).sort((a, b) => b[1] - a[1]).slice(0, 3), conf = rotConflicts();
@@ -65,7 +67,7 @@ const showYear = (y) => {
   if (!conf.length) { h += '<div class="note">Keine Konflikte: Jede Kultur steht auf einem Feld, auf dem ihre Familie lange genug pausiert hat.</div>'; goal('folgefrei'); }
   else {
     h += '<div class="note">Der Plan wiederholt sich. Dabei steht dieselbe Familie wieder am selben Platz: ' + conf.map(([b, f]) => 'Beet ' + b.id + ' (' + f.join(', ') + ')').join('; ') + '. Das kostet Ertrag durch bodenbürtige Krankheiten.' + ok('belegt') + '</div>';
-    const sp = swapPairs(); if (sp.length) h += '<div class="btnrow">' + sp.map(([a, b]) => '<button class="btn ghost" data-swap="' + a.id + '|' + b.id + '">Beet ' + a.id + ' und ' + b.id + ' tauschen</button>').join('') + '</div>';
+    const sp = swapPairs(); if (sp.length) h += '<div class="btnrow">' + sp.map(([a, b, n0, n1]) => '<button class="btn ghost" data-swap="' + a.id + '|' + b.id + '">Beet ' + a.id + ' und ' + b.id + ' tauschen (' + n0 + ' → ' + n1 + ' Konflikte)</button>').join('') + '</div>';
     h += '<div class="note">Oder im Pflanzplan einzelne Felder neu belegen.</div>';
   }
   modal(h, (el) => el.querySelectorAll('[data-swap]').forEach((bt) => { bt.onclick = () => { const [a, b] = bt.dataset.swap.split('|'); pushUndo(); packGarden(); const A = specOf(a), B = specOf(b), t = A.cells; A.cells = B.cells; B.cells = t; applyGarden(false); dlg.close(); toast('Beet ' + a + ' und ' + b + ' getauscht'); }; }));

@@ -19,7 +19,7 @@ const drawWheel = () => {
 const updWheel = () => {
   const a = ang(mFrac(st.day)) * Math.PI / 180;
   const L = $('#handL'), C = $('#handC'); L.setAttribute('x1', r1(Math.cos(a) * 26)); L.setAttribute('y1', r1(Math.sin(a) * 26)); L.setAttribute('x2', r1(Math.cos(a) * 104)); L.setAttribute('y2', r1(Math.sin(a) * 104)); C.setAttribute('cx', r1(Math.cos(a) * 104)); C.setAttribute('cy', r1(Math.sin(a) * 104));
-  const d = Math.floor(st.day), [dd, m] = dm(d), rel = st.year > Y0 ? 'Jahr ' + st.year : d === TODAY ? 'heute' : d > TODAY ? 'Prognose' : 'Rückblick';
+  const d = Math.floor(st.day), [dd, m] = dm(d), rel = st.year !== NOWY ? 'Jahr ' + st.year : d === TODAY ? 'heute' : d > TODAY ? 'Prognose' : 'Rückblick';
   $('#wD').textContent = dd + '. ' + MON[m]; $('#wS').textContent = rel;
   wheel.setAttribute('aria-valuenow', d); wheel.setAttribute('aria-valuetext', dd + '. ' + MONL[m]);
   updDate(); updStrip();
@@ -36,7 +36,7 @@ wheel.addEventListener('pointermove', (e) => { if (wDrag) wheelSet(e); });
 wheel.addEventListener('pointerup', () => { wDrag = false; });
 wheel.addEventListener('keydown', (e) => { const k = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 7, PageDown: -7 }[e.key]; if (k) { e.preventDefault(); st.day = Math.max(1, Math.min(365, Math.floor(st.day) + k)); updWheel(); refresh(); } });
 document.querySelectorAll('.tempo button').forEach((b) => { b.onclick = () => { st.speed = +b.dataset.s; document.querySelectorAll('.tempo button').forEach((x) => x.setAttribute('aria-pressed', x === b)); }; });
-$('#toToday').onclick = () => { if (st.year !== Y0) return; st.day = TODAY; updWheel(); refresh(); };
+$('#toToday').onclick = () => { if (st.year !== NOWY) return; st.day = TODAY; updWheel(); refresh(); };
 // ---------- Während du weg warst ----------
 const harvestByK = (list, d0, d1) => { const o = {}; list.forEach((c) => c.plan.forEach((p, pi) => { const y = YLD[p.k] || 0; if (!y) return; const [h0, h1] = p.hw || [p.m, p.e], f = (d) => cl01((Math.min(d, endOf(p)) - h0) / (h1 - h0)), g = y * c.yf[pi] * (f(d1) - f(d0)); if (g > 0.005) o[p.k] = (o[p.k] || 0) + g; })); return o; };
 const awayReport = (d0, d1) => {
@@ -57,7 +57,7 @@ const awayReport = (d0, d1) => {
   const prob = []; BEDS.forEach((b) => b.cells.forEach((c) => { const p = phaseOf(c, d1); if (!p || !YLD[p.k]) return; let sn = 1, sw = 1; for (let q = d0 + 1; q <= d1; q++) { sn = Math.min(sn, stressAt(c, q, 1)); sw = Math.min(sw, wstressAt(c, q, 1)); } const nm = nmK(p.k); if (p.k !== 'B' && sn < 0.6) prob.push(nm + ' (' + b.name.split(' · ')[0] + '): Stickstoff knapp'); if (c.hs[d1] > 0.1) prob.push(nm + ' (' + b.name.split(' · ')[0] + '): Krautfäule'); if (c.sd[d1] > 0.3) prob.push(nm + ' (' + b.name.split(' · ')[0] + '): Schneckenfraß'); if (sw < 0.5) prob.push(nm + ' (' + b.name.split(' · ')[0] + '): zu trocken'); }));
   const probU = [...new Set(prob)].slice(0, 4);
   if (probU.length) row('!', '#b5552f', '<span class="warn">' + probU.join('<br>') + '</span>');
-  const tk = tasksAt(d1);
+  const tk = openTasks(d1);
   if (tk.length) row('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>', '#76806f', 'Jetzt zu tun: ' + tk.slice(0, 3).map((t) => t.t).join(' · '));
   return '<div class="kicker">' + fmt(d0) + ' bis ' + fmt(d1) + ' · ' + (d1 - d0) + ' Tage</div><h2 id="awayT">Während du weg warst</h2><div class="rows">' + rows.join('') + '</div><button class="btn" id="awayOk" autofocus>Weiter gärtnern</button>';
 };

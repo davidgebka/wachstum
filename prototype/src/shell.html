@@ -56,7 +56,7 @@ button:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid var
 .edit{border:1.5px dashed var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
 .water{background:var(--soft);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:13.5px}
 .tankbar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.tankbar i{display:block;height:100%;background:#4f8fb8;border-radius:5px}
-.switch{display:flex;align-items:center;justify-content:space-between;gap:10px;border:0;background:none;padding:0;min-height:40px;font-weight:700;text-align:left}
+.switch{margin:4px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;border:0;background:none;padding:0;min-height:40px;font-weight:700;text-align:left}
 .switch i{width:44px;height:26px;border-radius:13px;background:var(--line);position:relative;flex:none;transition:background .2s}
 .switch i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:10px;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .switch[aria-pressed=true] i{background:#4f8fb8}.switch[aria-pressed=true] i::after{left:21px}
@@ -111,13 +111,22 @@ h3{margin:4px 0 0;font-size:14px;font-weight:800}
 .bedRow .yl{font-size:13px;font-weight:700}
 .tasks{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
 .tasks li{display:flex;gap:8px;align-items:baseline;font-size:14px}
+.tasks li{align-items:center}.tasks li.done span{text-decoration:line-through;color:var(--mute)}
+.tick{flex:none;position:relative;width:22px;height:22px;border-radius:7px;border:2px solid var(--line);background:var(--panel);padding:0}
+.tick::before{content:"";position:absolute;inset:-11px}
+.tick[aria-pressed=true]{background:var(--ok);border-color:var(--ok)}
+.tick[aria-pressed=true]::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.fc{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:4px 0 10px}
+.fc div{background:var(--soft);border-radius:10px;padding:5px 2px;text-align:center;font-size:11.5px;line-height:1.3}
+.fc b{display:block;font-size:11px;color:var(--mute)}.fc svg{display:block;margin:2px auto}.fc .fr{color:#3a78c2;font-weight:800}
+.fc .rn{color:var(--mute)}
 .tasks li em{font-style:normal;font-size:11.5px;font-weight:800;color:var(--mute);background:var(--soft);border-radius:8px;padding:1px 7px;white-space:nowrap}
 .harv{background:var(--soft);border-radius:14px;padding:10px 12px 6px}
 .harv p{margin:0 0 4px;font-size:13.5px}
 .harv svg{width:100%;height:auto;display:block;cursor:pointer;touch-action:none}
 .wheelRow{display:flex;gap:14px;align-items:center}
 #wheel{width:220px;height:220px;flex:none;touch-action:none;cursor:grab}
-.tempo{display:grid;grid-template-columns:44px repeat(3,minmax(0,1fr));gap:4px;background:var(--soft);border-radius:16px;padding:4px}
+.tempo{display:grid;grid-template-columns:44px repeat(4,minmax(0,1fr));gap:4px;background:var(--soft);border-radius:16px;padding:4px}
 .tempo button{height:40px;border-radius:12px;border:none;background:transparent;font-size:12.5px;font-weight:700;white-space:nowrap;padding:0 4px;display:flex;align-items:center;justify-content:center}
 .tempo button[aria-pressed=true]{background:var(--panel);box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:800}
 .legend{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}
@@ -281,9 +290,10 @@ table.cmp td+td,table.cmp th+th{text-align:right;font-variant-numeric:tabular-nu
 </div>
 <div class="tempo" role="group" aria-label="Tempo">
 <button data-s="0" aria-label="Pause"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg></button>
-<button data-s="0.0166667" aria-pressed="true">1 Tag/Min</button>
-<button data-s="1">1 Tag/Sek</button>
-<button data-s="7">1 Woche/Sek</button>
+<button data-s="0.0000115741" aria-label="Echtzeit: ein Tag pro Tag">Echt</button>
+<button data-s="0.0166667" aria-pressed="true" aria-label="Ein Tag pro Minute">Tag/Min</button>
+<button data-s="1" aria-label="Ein Tag pro Sekunde">Tag/Sek</button>
+<button data-s="7" aria-label="Eine Woche pro Sekunde">Woche/Sek</button>
 </div>
 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="note" style="min-width:0">Wachstum stark vereinfacht, Werte sind Beispiele.</span><span style="display:flex;gap:6px;flex:none"><button class="btn ghost" id="doAway" style="height:38px">Rückblick</button><button class="btn ghost" id="toToday" style="height:38px">Heute</button></span></div>
 </section>
