@@ -80,6 +80,15 @@ Ja, alle Ansichten müssen auf dem Handy funktionieren. Es gibt keine eigene Han
 - **Wurzeln:** Bodenblock des gewählten Beets; Randpflanzen kräftig, dahinterliegende durchscheinend; Kartoffelknollen wachsen sichtbar.
 - **Licht:** Sonnenbahn für Ulm (48,4° N), Uhrzeit-Regler, Schatten von Pflanzen und Baum, Sonnenstunden je Feld. Der Apfelbaum im Westen nimmt Beet III nachmittags Sonne.
 - **Zeit:** Jahresrad mit Marken für Momentaufnahmen (Zeiger rastet dort ein), Tempo-Stufen. **Zeitstreifen** mit gerenderten Momentaufnahmen des Beets oder Gartens; antippen springt hin. Auf dem Handy liegt er im Zeit-Tab.
+- **Stickstoff** (Modus „Stickstoff“): Boden-N je Feld als Farbskala (0–15 g/m² = 0–150 kg N/ha). Tagesmodell ab Mitte März:
+  - Startwert Nmin im Frühjahr je Beet (Hochbeet 120, Beet II 80, Beet III 70 kg N/ha), Mineralisierung nach Wärme (rund 60 kg N/ha und Jahr).
+  - Aufnahme folgt dem Wachstum; Gesamtbedarf je Kultur in der Größenordnung der Düngeempfehlungen (z. B. Tomate 200, Kohlrabi 180, Kürbis 190, Kartoffel 150, Salat 90 kg N/ha).
+  - **Konkurrenz:** Pflanzen ziehen auch aus Nachbarfeldern, gewichtet nach Wurzelreichweite (Kürbis und Tomate weit, Möhre kaum). Dichte Starkzehrer leeren den gemeinsamen Wurzelraum.
+  - **Kooperation:** Bohnen decken etwa zwei Drittel aus Luftstickstoff und hinterlassen nach der Ernte rund 25 kg N/ha; Phacelia nimmt Reststickstoff auf und gibt ihn später zurück.
+  - **Auswaschung** ab Oktober: auf nacktem Boden 1,5 % pro Tag, unter Bewuchs 0,4 %.
+  - **Kompost geben** je Beet und Datum (auch geplant oder rückwirkend als Was-wäre-wenn): etwa 60 kg N/ha werden über zwei Monate verfügbar.
+  - **Folgen:** Bei Mangel werden Blätter blasser, das Panel zeigt „Stickstoff gedeckt“ in Prozent, der Ertrag sinkt auf bis zu 55 %, Erntekurve und Prognose ziehen mit. „Diese Woche“ warnt zwei bis vier Wochen vorher.
+  - Ohne Kompost wird es im Beispielgarten bei den Kartoffeln ab Juni knapp, bei Kohlrabi und Endivie ab Juli; der Kürbis auf Stroh ist gut versorgt, weil er weit wurzelt.
 - **Erntekurve** je Beet und für den Garten: gemessen bis heute, danach Prognose mit wachsendem Unsicherheitsband; antippen setzt das Datum.
 - **Diese Woche:** Aufgaben passend zum Datum (z. B. ausgeizen, anhäufeln, Ausläufer kappen).
 - **Handy-Layout** mit Bottom-Sheet (Auswahl, Zeit); die Szene rückt unter die Bedienelemente.
