@@ -1,0 +1,8 @@
+# Wachstum
+
+Ein gemütliches Garten-Idle-Spiel mit wissenschaftlicher Grundlage – und zugleich ein Werkzeug, um echte Gemüsebeete zu planen.
+
+- **Recherche & Konzept:** [docs/01-recherche-und-konzept.md](docs/01-recherche-und-konzept.md)
+- **Design-Richtungen (10 Entwürfe):** Canvas „Wachstum – 10 Design-Richtungen“ in Claude: https://claude.ai/artifact/GwzcrRxVF5F8yRS7cF43S5
+
+Status: Konzeptphase.
