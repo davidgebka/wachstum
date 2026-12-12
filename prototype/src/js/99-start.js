@@ -1,0 +1,34 @@
+// ---------- Größe, Schleife ----------
+const resize = () => { const r = stageEl.getBoundingClientRect(); vp.w = Math.max(1, r.width); vp.h = Math.max(1, r.height); R.setSize(vp.w, vp.h, false); cubeSize(); layoutBars(); };
+const ro = new ResizeObserver(resize); ro.observe(stageEl);
+let last = performance.now(), lastSave = performance.now();
+const loop = (now) => {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  if (anim) { const t = Math.min(1, (now - anim.t0) / anim.dur), e = 1 - Math.pow(1 - t, 3); ['az', 'el', 'ppm', 'tx', 'ty', 'tz'].forEach((k) => { st[k] = anim.from[k] + (anim.to[k] - anim.from[k]) * e; }); if (t >= 1) anim = null; applyCam(); }
+  if (st.speed > 0 && !wDrag) { st.day += st.speed * dt; if (st.day >= 366) { st.day = 1; newYear(); } }
+  if (Math.floor(st.day) !== lastDay && !wDrag) { lastDay = Math.floor(st.day); updWheel(); if (st.speed > 0) checkDaily(lastDay); }
+  refresh();
+  if (now - lastSave > 5000) { lastSave = now; save(); }
+  animCritters(now); R.setClearColor(0x000000, 0); R.render(scene, cam); renderCube(); placeOverlay();
+  requestAnimationFrame(loop);
+};
+drawWheel(); resize(); updWheel(); refresh(true); placeStrip();
+$('#mStrip').setAttribute('aria-pressed', st.strip);
+if (st.roots) setMode('roots', true); if (st.sun) setMode('sun', true); if (st.soil) setMode('soil', true); if (st.water) setMode('water', true); if (st.health) setMode('health', true);
+$('#brushOff').onclick = () => { st.brush = null; updBrushBar(); renderPanel(); }; updBrushBar();
+document.querySelectorAll('.tempo button').forEach((x) => x.setAttribute('aria-pressed', +x.dataset.s === st.speed));
+requestAnimationFrame(loop);
+if (awayFrom != null) setTimeout(() => showAway(awayFrom), 400);
+if (st.tour === 0 && !HOT.st && awayFrom == null) setTimeout(tourStart, 900);
+const yfs = (c) => c.yf.map((v) => v.toFixed(2)).join('/');
+window.__st = st; window.__anim = (o) => animTo(o, 1);
+window.__api = {
+  addComp: (b, d) => { ACTS.push({ t: 'comp', b: BEDS[b].id, d, y: st.year }); runSim(); },
+  wstat: () => { const o = []; [120, 150, 170, 190, 205, 220, 240, 260].forEach((d) => { const q = dI(d); o.push(d + ' tank ' + Math.round(SIM.tank[q]) + ' tap ' + Math.round(SIM.tap[q]) + ' from ' + Math.round(SIM.from[q]) + ' W ' + BEDS.map((b) => pct(b.cells.reduce((s2, c) => s2 + wAt(c, d), 0) / b.cells.length)).join('/')); }); let r = 0, e = 0; for (let q = NSTART; q < 300; q++) { r += WX.rain[q]; e += WX.et0[q]; } o.push('rain ' + Math.round(r) + ' et0 ' + Math.round(e)); return o.join('\n'); },
+  ystat: () => BEDS.map((b) => b.name + ': ' + b.cells.filter((c) => c.plan.length).map((c) => mainK(c) + ' ' + yfs(c) + ' ' + Object.entries(c.ys[0] || {}).map(([k, v]) => k + v.toFixed(2)).join(',')).join(' | ')).join('\n'),
+  harvest: () => { const o = {}; cells.forEach((c) => c.plan.forEach((p, i) => { if (YLD[p.k]) o[p.k] = (o[p.k] || 0) + YLD[p.k] * c.yf[i]; })); return o; },
+  sim: () => { const t = performance.now(); runSim(); return performance.now() - t; },
+  dstat: (loc, y) => { const o0 = GARD.loc, y0 = st.year; GARD.loc = loc || o0; st.year = y || y0; WX = genWX(st.year, GARD.loc); runSim(); let kp = 0, sp = 0; for (let d = 120; d < 300; d++) { if (SIM.kp[d] > 2.6) kp++; if (SIM.sp[d] > 2.4) sp++; } const bl = cells.filter((c) => c.plan.length && Math.max(...c.hs) > 0.25).map((c) => mainK(c)).join(''); const h = {}; cells.forEach((c) => c.plan.forEach((p, i) => { if (YLD[p.k]) h[p.k] = (h[p.k] || 0) + YLD[p.k] * c.yf[i]; })); const r = loc + ' ' + st.year + ' kpDays ' + kp + ' slugDays ' + sp + ' blight ' + bl + ' T ' + (h.T || 0).toFixed(1) + ' P ' + (h.P || 0).toFixed(1) + ' S ' + (h.S || 0).toFixed(1); GARD.loc = o0; st.year = y0; WX = genWX(st.year, GARD.loc); runSim(); return r; },
+  showAway, focusBed, goGarden, focusCell, setMode, makeThumbs, newYear, tourStart, modal,
+  open: (k) => ACT[k] && ACT[k](), reset: () => { store && store.removeItem(SKEY); }
+};

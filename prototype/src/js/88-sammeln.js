@@ -1,0 +1,72 @@
+// ---------- Dialoge, Ziele, Samentüten, Jahreswechsel ----------
+const dlg = $('#dlg');
+let dlgClose = null;
+const modal = (html, bind, onClose) => { $('#dlgIn').innerHTML = html + '<button class="btn" data-x="close" style="margin-top:4px">Schließen</button>'; dlgClose = onClose || null; if (bind) bind($('#dlgIn')); if (!dlg.open) dlg.showModal(); };
+dlg.addEventListener('click', (e) => { if (e.target === dlg || (e.target.closest && e.target.closest('[data-x="close"]'))) dlg.close(); });
+dlg.addEventListener('close', () => { if (dlgClose) { const f = dlgClose; dlgClose = null; f(); } });
+// kleine Meldung unten
+let toastT = 0;
+const toast = (t) => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 3600); };
+// Ziele
+const GOALS = [
+  ['plan', 'Erste Pläne', 'Ein Feld neu belegt'], ['folge', 'Nachkultur', 'Eine Folgekultur angehängt'], ['pinsel', 'Großzügig', 'Mehrere Felder mit dem Pinsel bepflanzt'],
+  ['geiz', 'Gut gegeizt', 'Tomaten ausgegeizt'], ['ernte1', 'Erste Ernte', 'Das erste Gemüse ist reif'], ['tomate', 'Rot und reif', 'Die erste Tomate geerntet'],
+  ['kg10', 'Zehn Kilo', '10 kg in einer Saison'], ['kg40', 'Vorratskammer', '40 kg in einer Saison'], ['tonne', 'Regenwasser', 'Mehr als die Hälfte des Gießwassers aus der Tonne'],
+  ['bienen', 'Bienenweide', 'Sechs Felder blühen gleichzeitig'], ['igel0', 'Laubhaufen', 'Unterschlupf für Igel angelegt'], ['igel', 'Stachliger Gast', 'Ein Igel ist eingezogen'],
+  ['dach', 'Trockene Füße', 'Regendach über den Tomaten'], ['bauen', 'Gartenplaner', 'Den Garten umgebaut'], ['wetter', 'Wetterfrosch', 'Echtes Wetter geladen'],
+  ['tagebuch', 'Tagebuch', 'Die erste eigene Ernte eingetragen'], ['jahr2', 'Zweites Jahr', 'Ein Gartenjahr abgeschlossen'], ['folgefrei', 'Gute Fruchtfolge', 'Ein Jahr ohne Fruchtfolge-Konflikt'],
+  ['samen', 'Samenbank', 'Acht Samentüten gesammelt']
+];
+const goal = (id) => { if (st.goals[id]) return; const g = GOALS.find((x) => x[0] === id); if (!g) return; st.goals[id] = [st.year, Math.floor(st.day)]; toast('Ziel erreicht: ' + g[1]); save(); };
+// Samentüten: jede Kultur, deren Ernte einmal begonnen hat
+const SEEDNOTE = { T: 'Samen aus reifen Früchten, gären lassen, trocknen', B: 'Hülsen an der Pflanze trocknen lassen', M: 'Samen sammeln, wenn sie braun sind', G: 'Phacelia sät sich gern selbst aus', S: 'einige Pflanzen schossen lassen', b: 'Blütenstände trocknen', Q: 'Kerne waschen und trocknen', Z: 'Steckzwiebeln besser kaufen', R: 'Ausläufer bewurzeln statt Samen', L: 'Lauch blüht im zweiten Jahr', K: 'zweijährig, Samen erst im Folgejahr', C: 'zweijährig, Samen erst im Folgejahr', P: 'Pflanzkartoffeln aufheben', E: 'einige Pflanzen blühen lassen', F: 'sät sich gern selbst aus' };
+const checkDaily = (d) => {
+  if (!SIM) return;
+  const hk = harvestByK(cells, NSTART, d), tot = Object.values(hk).reduce((s, v) => s + v, 0);
+  Object.keys(hk).forEach((k) => { if (hk[k] > 0.02 && !st.seeds[k]) { st.seeds[k] = st.year; toast('Neue Samentüte: ' + nmK(k)); } });
+  cells.forEach((c) => c.plan.forEach((p) => { if (!YLD[p.k] && d >= p.m && d < endOf(p) && !st.seeds[p.k]) st.seeds[p.k] = st.year; }));
+  if (tot > 0.05) goal('ernte1'); if ((hk.T || 0) > 0.05) goal('tomate'); if (tot >= 10) goal('kg10'); if (tot >= 40) goal('kg40');
+  const dd = dI(d); if (d > 240 && SIM.from[dd] > 100 && SIM.from[dd] > SIM.tap[dd]) goal('tonne');
+  if (flowerCount >= 6) goal('bienen'); if (BEDS.some((b) => b.roof)) goal('dach'); if (st.hedgehog) goal('igel');
+  if (Object.keys(st.seeds).length >= 8) goal('samen');
+};
+ACT.coll = () => {
+  const ks = ORDALL.filter((k) => CROP[k]), got = ks.filter((k) => st.seeds[k]);
+  let h = '<div class="kicker">' + got.length + ' von ' + ks.length + ' Samentüten · ' + Object.keys(st.goals).length + ' von ' + GOALS.length + ' Zielen</div><h2 id="dlgT">Samentüten und Ziele</h2><div class="seeds">';
+  ks.forEach((k) => { const has = st.seeds[k], c = CROP[k], w = WIN[k]; h += '<div class="seed' + (has ? '' : ' no') + '" style="--c:' + (COL[k] || '#8a9a6a') + '"><b>' + (has ? c.n : '???') + '</b>' + (has ? '<span>' + FAM[k] + ' · ' + (isPerennial(k) ? 'mehrjährig' : (SOWN[k] ? 'Aussaat ' : 'Pflanzung ') + fmt(w[0]) + '–' + fmt(w[1])) + '</span><span>Licht: ' + (LD[k] >= 0.8 ? 'volle Sonne' : LD[k] >= 0.5 ? 'sonnig bis halbschattig' : 'verträgt Halbschatten') + '</span><span>' + (SEEDNOTE[k] || '') + '</span><em>seit ' + has + '</em>' : '<span>noch nicht geerntet</span>') + '</div>'; });
+  h += '</div><h3>Ziele</h3><ul class="goals">' + GOALS.map(([id, t, ds]) => '<li class="' + (st.goals[id] ? 'yes' : '') + '"><i>' + (st.goals[id] ? '✓' : '') + '</i><div><b>' + t + '</b><span>' + ds + (st.goals[id] ? ' · ' + fmt(st.goals[id][1]) + ' ' + st.goals[id][0] : '') + '</span></div></li>').join('') + '</ul>';
+  modal(h);
+};
+// Jahreswechsel: Bilanz, Bodenvorrat und Fruchtfolge merken, neues Wetter
+const newYear = () => {
+  const y = st.year, hk = harvestByK(cells, 1, 366), tot = Object.values(hk).reduce((s, v) => s + v, 0);
+  let rain = 0; for (let d = 1; d <= 366; d++) rain += WX.rain[d];
+  st.yrs[y] = { kg: +tot.toFixed(1), by: Object.fromEntries(Object.entries(hk).map(([k, v]) => [k, +v.toFixed(1)])), tap: Math.round(SIM.tap[366]), from: Math.round(SIM.from[366]), rain: Math.round(rain), loc: GARD.loc };
+  cells.forEach((c) => {
+    const key = cellKey(c), fams = [...new Set(c.plan.map((p) => FAM[p.k]).filter(Boolean))];
+    HIST[key] = (HIST[key] || []).filter((e) => e[0] > y - 5).concat([[y, fams.join(',')]]);
+    CARRY[key] = [y, +c.ns[366].toFixed(2)];
+    c.plan = c.plan.map((p) => (p.k === 'R' ? mkPhase('R', 1) : mkPhase(p.k, p.a, p.n !== CROP[p.k].n && !/nächstes/.test(p.n) ? { n: p.n } : null)));
+  });
+  if (GARD.pile) st.hedgehog = true;
+  st.year = y + 1; st.day = 1; st.seen = 1; st.seenY = st.year;
+  WX = genWX(st.year, GARD.loc); planVer++; runSim(); drawWheel(); updWheel(); refresh(true); scheduleThumbs(); goal('jahr2'); save();
+  showYear(y);
+};
+const swapPairs = () => { const out = []; BEDS.forEach((a, i) => BEDS.forEach((b, j) => { if (j > i && a.nx === b.nx && a.nz === b.nz) out.push([a, b]); })); return out; };
+const rotConflicts = () => { const out = []; BEDS.forEach((b) => { const f = new Set(); b.cells.forEach((c) => c.plan.forEach((p) => { const r = rotOf(c, p.k, st.year); if (r[1]) f.add(nmK(p.k)); })); if (f.size) out.push([b, [...f]]); }); return out; };
+const showYear = (y) => {
+  const r = st.yrs[y], best = Object.entries(r.by).sort((a, b) => b[1] - a[1]).slice(0, 3), conf = rotConflicts();
+  let h = '<div class="kicker">Gartenjahr ' + y + ' · ' + LOCS[r.loc].n + '</div><h2 id="dlgT">Das Jahr ist um</h2><div class="rows">';
+  h += '<div class="row"><i style="background:#c0503a">kg</i><div>Geerntet: <strong>' + kg(r.kg) + ' kg</strong>' + (best.length ? ', vor allem ' + best.map(([k, v]) => nmK(k) + ' ' + kg(v) + ' kg').join(', ') : '') + '.</div></div>';
+  h += '<div class="row"><i style="background:#3f7fae">l</i><div>' + r.rain + ' mm Regen. Gegossen ' + (r.tap + r.from) + ' l, davon ' + r.from + ' l aus der Regentonne.</div></div>';
+  if (st.hedgehog) h += '<div class="row"><i style="background:#8a6a4e">♥</i><div>Ein Igel hat im Laubhaufen überwintert.</div></div>';
+  h += '</div><h3>Fruchtfolge für ' + st.year + '</h3>';
+  if (!conf.length) { h += '<div class="note">Keine Konflikte: Jede Kultur steht auf einem Feld, auf dem ihre Familie lange genug pausiert hat.</div>'; goal('folgefrei'); }
+  else {
+    h += '<div class="note">Der Plan wiederholt sich. Dabei steht dieselbe Familie wieder am selben Platz: ' + conf.map(([b, f]) => 'Beet ' + b.id + ' (' + f.join(', ') + ')').join('; ') + '. Das kostet Ertrag durch bodenbürtige Krankheiten.' + ok('belegt') + '</div>';
+    const sp = swapPairs(); if (sp.length) h += '<div class="btnrow">' + sp.map(([a, b]) => '<button class="btn ghost" data-swap="' + a.id + '|' + b.id + '">Beet ' + a.id + ' und ' + b.id + ' tauschen</button>').join('') + '</div>';
+    h += '<div class="note">Oder im Pflanzplan einzelne Felder neu belegen.</div>';
+  }
+  modal(h, (el) => el.querySelectorAll('[data-swap]').forEach((bt) => { bt.onclick = () => { const [a, b] = bt.dataset.swap.split('|'); pushUndo(); packGarden(); const A = specOf(a), B = specOf(b), t = A.cells; A.cells = B.cells; B.cells = t; applyGarden(false); dlg.close(); toast('Beet ' + a + ' und ' + b + ' getauscht'); }; }));
+};

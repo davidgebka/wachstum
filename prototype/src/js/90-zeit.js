@@ -1,0 +1,154 @@
+// ---------- Jahresrad ----------
+const wheel = $('#wheel'), ORDALL = ['T', 'b', 'M', 'B', 'K', 'E', 'C', 'Z', 'S', 'F', 'P', 'Q', 'R', 'L', 'G'];
+const ang = (mf) => mf * 30 - 90;
+const evList = () => (st.lvl === 'garden' ? EVG : evOfBed(BEDS[st.bed]));
+const drawWheel = () => {
+  const list = scopeCells(), PK = {}; list.forEach((c) => c.plan.forEach((p) => { const id = p.a + '|' + endOf(p); (PK[p.k] = PK[p.k] || {})[id] = p; })); const ord = ORDALL.filter((ch) => PK[ch]), n = ord.length, rw = Math.min(8.6, 69 / n), bw = rw - 1.6;
+  let s = '';
+  [[2.66, 5.66, '#cfe3b0'], [5.66, 8.73, '#f6dc8e'], [8.73, 11.7, '#efc39a'], [11.7, 14.66, '#d7e0e8']].forEach(([a, b, col]) => { s += '<path d="' + arcP(0, 0, 104, 110, ang(a), ang(b)) + '" fill="' + col + '"/>'; });
+  ord.forEach((ch, q) => { const rr = 96 - q * rw, r0 = rr - bw; s += '<path d="' + arcP(0, 0, r0, rr, -89.5, 269.5) + '" fill="var(--soft)"/>'; Object.values(PK[ch]).forEach((p) => { const [h0, h1] = p.hw || [p.m, Math.min(p.e, endOf(p))]; s += '<path d="' + arcP(0, 0, r0 + 1.2, rr - 1.2, ang(mFrac(p.a)), ang(mFrac(Math.min(endOf(p), 365)))) + '" fill="' + COL[ch] + '" opacity="0.38"/><path d="' + arcP(0, 0, r0, rr, ang(mFrac(h0)), ang(mFrac(Math.min(h1, 365)))) + '" fill="' + COL[ch] + '"/>'; }); });
+  MON.forEach((m, q) => { const a = ang(q + 0.5) * Math.PI / 180, b = ang(q) * Math.PI / 180; s += '<text x="' + r1(Math.cos(a) * 116) + '" y="' + r1(Math.sin(a) * 116 + 3) + '" font-size="8.5" font-weight="700" text-anchor="middle" fill="currentColor">' + m.charAt(0) + '</text><line x1="' + r1(Math.cos(b) * 25) + '" y1="' + r1(Math.sin(b) * 25) + '" x2="' + r1(Math.cos(b) * 104) + '" y2="' + r1(Math.sin(b) * 104) + '" stroke="currentColor" stroke-opacity="0.12"/>'; });
+  evList().forEach(([d]) => { const a = ang(mFrac(d)) * Math.PI / 180; s += '<circle cx="' + r1(Math.cos(a) * 107) + '" cy="' + r1(Math.sin(a) * 107) + '" r="3.2" fill="var(--panel)" stroke="currentColor" stroke-width="1.4"/>'; });
+  if (tod()) { const ta = ang(mFrac(TODAY)) * Math.PI / 180; s += '<circle cx="' + r1(Math.cos(ta) * 107) + '" cy="' + r1(Math.sin(ta) * 107) + '" r="3.2" fill="currentColor"/>'; }
+  s += '<g id="hand"><line id="handL" stroke="#e0603f" stroke-width="2.5" stroke-linecap="round"/><circle id="handC" r="7" fill="#e0603f" stroke="#fff" stroke-width="2"/></g>';
+  s += '<text id="wD" y="-2" text-anchor="middle" font-size="15" font-weight="800" fill="currentColor"></text><text id="wS" y="13" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor" opacity="0.7"></text>';
+  wheel.innerHTML = s;
+  const lg = $('#legend'); lg.classList.toggle('many', n > 8);
+  lg.innerHTML = ord.map((ch) => '<span><i style="background:' + COL[ch] + '"></i>' + nmK(ch) + '</span>').join('');
+};
+const updWheel = () => {
+  const a = ang(mFrac(st.day)) * Math.PI / 180;
+  const L = $('#handL'), C = $('#handC'); L.setAttribute('x1', r1(Math.cos(a) * 26)); L.setAttribute('y1', r1(Math.sin(a) * 26)); L.setAttribute('x2', r1(Math.cos(a) * 104)); L.setAttribute('y2', r1(Math.sin(a) * 104)); C.setAttribute('cx', r1(Math.cos(a) * 104)); C.setAttribute('cy', r1(Math.sin(a) * 104));
+  const d = Math.floor(st.day), [dd, m] = dm(d), rel = st.year > Y0 ? 'Jahr ' + st.year : d === TODAY ? 'heute' : d > TODAY ? 'Prognose' : 'Rückblick';
+  $('#wD').textContent = dd + '. ' + MON[m]; $('#wS').textContent = rel;
+  wheel.setAttribute('aria-valuenow', d); wheel.setAttribute('aria-valuetext', dd + '. ' + MONL[m]);
+  updDate(); updStrip();
+};
+let wDrag = false;
+const wheelSet = (e) => {
+  const r = wheel.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2; let a = Math.atan2(y, x) * 180 / Math.PI + 90; if (a < 0) a += 360;
+  let nd = Math.max(1, Math.min(365, Math.round(fromM(a / 30))));
+  const snapE = evList().concat(tod() ? [[TODAY]] : []).find(([q]) => Math.abs(q - nd) <= 2); if (snapE) nd = snapE[0];
+  st.day = nd; updWheel(); refresh();
+};
+wheel.addEventListener('pointerdown', (e) => { wDrag = true; wheel.setPointerCapture(e.pointerId); wheelSet(e); });
+wheel.addEventListener('pointermove', (e) => { if (wDrag) wheelSet(e); });
+wheel.addEventListener('pointerup', () => { wDrag = false; });
+wheel.addEventListener('keydown', (e) => { const k = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 7, PageDown: -7 }[e.key]; if (k) { e.preventDefault(); st.day = Math.max(1, Math.min(365, Math.floor(st.day) + k)); updWheel(); refresh(); } });
+document.querySelectorAll('.tempo button').forEach((b) => { b.onclick = () => { st.speed = +b.dataset.s; document.querySelectorAll('.tempo button').forEach((x) => x.setAttribute('aria-pressed', x === b)); }; });
+$('#toToday').onclick = () => { if (st.year !== Y0) return; st.day = TODAY; updWheel(); refresh(); };
+// ---------- Während du weg warst ----------
+const harvestByK = (list, d0, d1) => { const o = {}; list.forEach((c) => c.plan.forEach((p, pi) => { const y = YLD[p.k] || 0; if (!y) return; const [h0, h1] = p.hw || [p.m, p.e], f = (d) => cl01((Math.min(d, endOf(p)) - h0) / (h1 - h0)), g = y * c.yf[pi] * (f(d1) - f(d0)); if (g > 0.005) o[p.k] = (o[p.k] || 0) + g; })); return o; };
+const awayReport = (d0, d1) => {
+  d0 = Math.max(NSTART, Math.floor(d0)); d1 = Math.floor(d1);
+  if (d1 <= d0) return '<h2 id="awayT">Winterpause</h2><div class="note">Im Winter ruht der Garten. Die Simulation beginnt Mitte März.</div><button class="btn" id="awayOk">Weiter</button>';
+  const rows = [], row = (ic, col, t) => rows.push('<div class="row"><i style="background:' + col + '">' + ic + '</i><div>' + t + '</div></div>');
+  let rain = 0, rd = 0, tmax = -99, dry = 0, run = 0;
+  for (let q = d0 + 1; q <= d1; q++) { const r = WX.rain[dI(q)]; rain += r; if (r >= 1) { rd++; run = 0; } else dry = Math.max(dry, ++run); tmax = Math.max(tmax, WX.tmax[dI(q)]); }
+  row('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a8 8 0 0 1 16 0z"/><path d="M12 14v4a2 2 0 0 1-4 0"/></svg>', '#3f7fae', 'Wetter: ' + Math.round(rain) + ' mm Regen an ' + rd + ' Tagen' + (dry >= 5 ? ', längste Trockenphase ' + dry + ' Tage' : '') + ', bis ' + Math.round(tmax) + ' °C.' + (d1 > TODAY ? ' <span class="note">(Klimamittel, keine echte Vorhersage)</span>' : ''));
+  const byCrop = harvestByK(cells, d0, d1);
+  const hv = Object.entries(byCrop).sort((a, b) => b[1] - a[1]);
+  row('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14l-2 9H7z"/><path d="M9 10l3-5 3 5"/></svg>', '#c0503a', hv.length ? 'Geerntet: ' + hv.map(([k, v]) => nmK(k) + ' ' + kg(v) + ' kg').join(', ') + '.' : 'Nichts reif geworden.');
+  const w0 = SIM.tap[dI(d0)] + SIM.from[dI(d0)], w1 = SIM.tap[dI(d1)] + SIM.from[dI(d1)], f = SIM.from[dI(d1)] - SIM.from[dI(d0)];
+  row('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4c3 4 5 7 5 10a5 5 0 0 1-10 0c0-3 2-6 5-10z"/></svg>', '#5d8fb8', (w1 - w0 > 0.5 ? (autoWater ? 'Automatisch gegossen: ' : 'Gegossen: ') + Math.round(w1 - w0) + ' l, davon ' + Math.round(f) + ' l aus der Regentonne.' : 'Nicht gegossen.') + ' Tonne jetzt ' + Math.round(SIM.tank[dI(d1)]) + ' l.');
+  const ev = []; BEDS.forEach((b) => { const seen = {}; b.cells.forEach((c) => c.plan.forEach((p) => { const nm = nmK(p.k); if (seen[nm + p.a]) return; seen[nm + p.a] = 1; if (p.a > d0 && p.a <= d1) ev.push([p.a, nm + ' gesetzt']); if (p.hw && p.hw[0] > d0 && p.hw[0] <= d1) ev.push([p.hw[0], nm + ' erntereif']); if (p.e > d0 && p.e <= d1) ev.push([p.e, nm + ' abgeräumt']); })); });
+  const evU = [...new Map(ev.sort((a, b) => a[0] - b[0]).map((e) => [e[1], e])).values()].slice(0, 5);
+  if (evU.length) row('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v-8"/><path d="M12 12c0-4 3-7 7-7 0 4-3 7-7 7z"/><path d="M12 14c0-3-2-5-6-5 0 3 2 5 6 5z"/></svg>', '#6f9a3c', evU.map(([q, t]) => fmt(q) + ': ' + t).join(' · '));
+  const prob = []; BEDS.forEach((b) => b.cells.forEach((c) => { const p = phaseOf(c, d1); if (!p || !YLD[p.k]) return; let sn = 1, sw = 1; for (let q = d0 + 1; q <= d1; q++) { sn = Math.min(sn, stressAt(c, q, 1)); sw = Math.min(sw, wstressAt(c, q, 1)); } const nm = nmK(p.k); if (p.k !== 'B' && sn < 0.6) prob.push(nm + ' (' + b.name.split(' · ')[0] + '): Stickstoff knapp'); if (c.hs[d1] > 0.1) prob.push(nm + ' (' + b.name.split(' · ')[0] + '): Krautfäule'); if (c.sd[d1] > 0.3) prob.push(nm + ' (' + b.name.split(' · ')[0] + '): Schneckenfraß'); if (sw < 0.5) prob.push(nm + ' (' + b.name.split(' · ')[0] + '): zu trocken'); }));
+  const probU = [...new Set(prob)].slice(0, 4);
+  if (probU.length) row('!', '#b5552f', '<span class="warn">' + probU.join('<br>') + '</span>');
+  const tk = tasksAt(d1);
+  if (tk.length) row('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>', '#76806f', 'Jetzt zu tun: ' + tk.slice(0, 3).map((t) => t.t).join(' · '));
+  return '<div class="kicker">' + fmt(d0) + ' bis ' + fmt(d1) + ' · ' + (d1 - d0) + ' Tage</div><h2 id="awayT">Während du weg warst</h2><div class="rows">' + rows.join('') + '</div><button class="btn" id="awayOk" autofocus>Weiter gärtnern</button>';
+};
+const awayDlg = $('#away');
+const showAway = (d0) => {
+  const d1 = Math.floor(st.day); if (d1 - Math.floor(d0) < 1 || !awayDlg.showModal) return;
+  $('#awayIn').innerHTML = awayReport(d0, d1);
+  $('#awayOk').onclick = () => awayDlg.close();
+  if (!awayDlg.open) awayDlg.showModal();
+};
+awayDlg.addEventListener('close', () => { st.seen = Math.floor(st.day); save(); });
+awayDlg.addEventListener('click', (e) => { if (e.target === awayDlg) awayDlg.close(); });
+$('#doAway').onclick = () => { if (st.seen > st.day) st.seen = Math.max(NSTART, Math.floor(st.day) - 7); showAway(Math.min(st.seen, Math.floor(st.day) - 7)); };
+let hiddenAt = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { hiddenAt = Date.now(); save(); return; }
+  if (!hiddenAt || st.speed <= 0) return;
+  const from = st.day, add = Math.min(120, (Date.now() - hiddenAt) / 1000 * st.speed); hiddenAt = 0;
+  if (add < 0.05) return;
+  st.day = Math.min(365, st.day + add); updWheel(); refresh(true);
+  if (Math.floor(st.day) - Math.floor(from) >= 2) showAway(from);
+});
+addEventListener('pagehide', save);
+// ---------- Zeitstreifen: Momentaufnahmen ----------
+const strip = $('#strip'), TW = 248, TH = 150;
+const rt = new THREE.WebGLRenderTarget(TW, TH), tcam = new THREE.OrthographicCamera(-1, 1, 1, -1, -60, 60), tbuf = new Uint8Array(TW * TH * 4);
+let snapDays = [];
+const buildStrip = () => {
+  const ev = evList(), all = ev.concat(tod() ? [[TODAY, 'heute']] : []).sort((a, b) => a[0] - b[0]);
+  snapDays = all.map((e) => e[0]);
+  strip.innerHTML = '<span class="lbl">Zeitstreifen</span>' + all.map(([d, t]) => '<button class="snapB" data-d="' + d + '"><canvas width="' + TW + '" height="' + TH + '"></canvas><b>' + fmt(d) + (d === TODAY ? ' · heute' : '') + '</b><span>' + t + '</span></button>').join('');
+  strip.querySelectorAll('.snapB').forEach((el) => { el.onclick = () => { st.day = +el.dataset.d; updWheel(); refresh(true); }; });
+};
+const updStrip = () => { let cur = -1; snapDays.forEach((d, i) => { if (d <= st.day + 0.5) cur = i; }); strip.querySelectorAll('.snapB').forEach((el, i) => el.setAttribute('aria-current', i === cur)); };
+let thumbT = 0;
+const scheduleThumbs = (ms) => { clearTimeout(thumbT); thumbT = setTimeout(makeThumbs, ms || 260); };
+const makeThumbs = () => {
+  if (!strip.isConnected || strip.offsetParent === null) return;
+  buildStrip();
+  const sv = { day: st.day, sun: st.sun, roots: st.roots, el: st.el, soil: st.soil, water: st.water, health: st.health };
+  st.sun = false; st.roots = false; st.soil = false; st.water = false; st.health = false; st.el = 30; const lv = st.lvl; st.lvl = 'garden'; updFade(); st.lvl = lv;
+  let t, p;
+  if (st.lvl === 'garden') { t = new THREE.Vector3(LAWN.x, 0.7, LAWN.z); p = Math.min(TW / (LAWN.w * 1.23), TH / (LAWN.d + 0.2)); }
+  else { const b = BEDS[st.bed], s2 = b.w + b.d; t = new THREE.Vector3(b.x, b.h + 0.45, b.z); p = Math.min(TW / (s2 * 0.74 + 0.25), TH / (s2 * 0.36 + 1.1)); }
+  setOrtho(tcam, TW, TH, p, t, near(st.az, 45, 0), 30);
+  const bg = new THREE.Color(getComputedStyle(stageEl).backgroundColor);
+  strip.querySelectorAll('.snapB').forEach((el) => {
+    st.day = +el.dataset.d; refresh(true, true); cells.forEach(setVis);
+    R.setRenderTarget(rt); R.setClearColor(bg, 1); R.clear(); R.render(scene, tcam); R.readRenderTargetPixels(rt, 0, 0, TW, TH, tbuf); R.setRenderTarget(null);
+    const g = el.querySelector('canvas').getContext('2d'), img = g.createImageData(TW, TH);
+    for (let y = 0; y < TH; y++) img.data.set(tbuf.subarray((TH - 1 - y) * TW * 4, (TH - y) * TW * 4), y * TW * 4);
+    g.putImageData(img, 0, 0);
+  });
+  Object.assign(st, sv); refresh(true); applyCam(); updStrip();
+};
+const mq = matchMedia('(max-width: 820px)');
+const layoutBars = () => {
+  const onStage = strip.parentElement === stageEl && st.strip;
+  strip.style.display = st.strip || mq.matches ? 'flex' : 'none';
+  $('#brushBar').style.bottom = $('#sunBar').style.bottom = $('#legBar').style.bottom = (onStage ? strip.offsetHeight + 24 : mq.matches ? 30 : 24) + 'px';
+  const tb = document.querySelector('.top').getBoundingClientRect(), sr = stageEl.getBoundingClientRect();
+  vp.t = Math.max(0, tb.bottom - sr.top + 6); vp.b = onStage ? strip.offsetHeight + 12 : mq.matches ? 18 : 0;
+  applyCam();
+};
+const placeStrip = () => { if (mq.matches) $('#secTime').insertBefore(strip, $('.tempo')); else stageEl.appendChild(strip); layoutBars(); scheduleThumbs(120); };
+mq.addEventListener('change', placeStrip);
+$('#mStrip').onclick = (e) => { st.strip = !st.strip; e.currentTarget.setAttribute('aria-pressed', st.strip); layoutBars(); if (st.strip) scheduleThumbs(50); };
+// Tabs (Handy)
+const aside = document.querySelector('aside');
+const tab = (t) => { aside.dataset.tab = t; $('#tPlant').setAttribute('aria-selected', t === 'plant'); $('#tTime').setAttribute('aria-selected', t === 'time'); if (t === 'time') scheduleThumbs(60); };
+$('#tPlant').onclick = () => tab('plant'); $('#tTime').onclick = () => tab('time');
+// ---------- Overlays ----------
+const hots = [...document.querySelectorAll('.hot')];
+hots.forEach((b) => { b.onclick = () => { const c = cells[st.sel]; c.cut[+b.dataset.i] = Math.floor(st.day); cutVer++; refresh(true); scheduleThumbs(); }; });
+const lblBox = $('#bedLbls');
+lblBox.innerHTML = BEDS.map((b) => '<button class="bedLbl" data-bed="' + b.n + '">Beet ' + b.id + '<small>' + b.name.split(' · ')[1] + '</small></button>').join('');
+const lbls = [...lblBox.children]; lbls.forEach((el) => { el.onclick = () => focusBed(+el.dataset.bed); });
+const NODE = [[-18, -1], [-27, 1], [-36, -1]];
+const proj = (x, y, z) => { const v = new THREE.Vector3(x, y, z).project(cam); return [(v.x + 1) / 2 * vp.w, (1 - v.y) / 2 * vp.h]; };
+const placeOverlay = () => {
+  const garden = st.lvl === 'garden' && !st.roots;
+  lbls.forEach((el, n) => { const b = BEDS[n]; if (!garden) { el.style.display = 'none'; return; } let best = null; [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([sx, sz]) => { const q = proj(b.x + sx * b.w / 2, b.h, b.z + sz * b.d / 2); if (!best || q[1] < best[1]) best = q; }); const cx = proj(b.x, b.h, b.z)[0]; el.style.display = 'block'; el.style.left = r1(cx) + 'px'; el.style.top = r1(best[1] - 8) + 'px'; });
+  const c = cells[st.sel], lk = c.look, tag = $('#tag'), p = curPPM();
+  if (garden || !lk || !c.spr.visible) { tag.style.display = 'none'; hots.forEach((b) => { b.style.display = 'none'; }); return; }
+  const [sx, sy] = proj(c.x, c.b.h, c.z), hpx = c.spr.scale.y * p;
+  const ty = sy - hpx * (lk.k === 'T' ? 76 / 88 : 0.86) - 8; tag.style.display = ty - 30 < vp.t ? 'none' : 'block'; tag.style.left = sx + 'px'; tag.style.top = ty + 'px';
+  const ph = phaseOf(c, st.day); tag.textContent = ph ? nmK(ph.k) : '';
+  const show = lk.k === 'T' && p > 480 && st.el < 60;
+  hots.forEach((b, q) => {
+    const m = lk.mask ? lk.mask[q] : 0; if (!show || !m) { b.style.display = 'none'; return; }
+    const [y, sd] = NODE[q], sa = sd > 0 ? -62 : -118, o = pol(sa, m === 2 ? 13 : 6), kx = c.spr.scale.x / (VBT[2] / 100);
+    b.style.display = 'block'; b.style.left = (sx + o[0] / 100 * kx * p) + 'px'; b.style.top = (sy + (y - 1 + o[1]) / 100 * lk.sc * p) + 'px';
+  });
+};

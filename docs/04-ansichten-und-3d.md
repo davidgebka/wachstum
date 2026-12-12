@@ -73,7 +73,7 @@ Ja, alle Ansichten müssen auf dem Handy funktionieren. Es gibt keine eigene Han
 
 ## 6. Prototyp
 
-`prototype/index.html` ist ein klickbarer Prototyp (eine Datei, three.js r128 vom CDN). Stand:
+`prototype/index.html` ist ein klickbarer Prototyp (eine Datei, gebaut aus den Modulen in `prototype/src/`, three.js r128 vom CDN). Neu in Runde 4 – Licht, Pflanztermine und Folgekulturen, mehrere Jahre mit Fruchtfolge, Krautfäule und Schnecken, eigener Garten, Tagebuch und Export, Samentüten, Ziele, Bienen und Igel – steht in [05-modell-und-funktionen.md](05-modell-und-funktionen.md). Stand:
 
 - **Garten → Beet → Pflanze** als Zoomstufen einer Welt: drei Beete (Hochbeet mit Tomaten-Mischkultur; Kartoffeln und Kürbis auf Strohmulch; Erdbeeren und Lauch), Apfelbaum mit Jahreszeiten (Blüte, Laub, Äpfel, kahl), Kompost, Geräteschuppen mit Regentonne. Brotkrumen oben links, Beet antippen geht hinein, Zoomen wechselt die Stufe von selbst. Was in Beet- und Pflanzenansicht vor dem Beet steht, wird durchsichtig.
 - **Freie Drehung** mit Ansichtswürfel und Einrasten (siehe 4.2), Zoom und Verschieben auch per Touch.
@@ -91,11 +91,11 @@ Ja, alle Ansichten müssen auf dem Handy funktionieren. Es gibt keine eigene Han
   - Ohne Kompost wird es im Beispielgarten bei den Kartoffeln ab Juni knapp, bei Kohlrabi und Endivie ab Juli; der Kürbis auf Stroh ist gut versorgt, weil er weit wurzelt.
 - **Wasser** (Modus „Wasser“): Bodenwasser je Feld als Anteil der nutzbaren Feldkapazität (Hochbeet 40 mm, Beet II 60, Beet III 55).
   - Wetter für Ulm als Beispieljahr: Regen, Verdunstung (ET0 nach FAO-56-Größenordnung), Höchsttemperatur, mit einer Trockenphase Anfang Juli. Bis heute „gemessen“, danach Klimamittel.
-  - Verbrauch = ET0 × Kulturkoeffizient, der mit dem Wachstum steigt; Stroh und freie Felder verdunsten wenig. Wasser gleicht sich seitlich etwas aus.
+  - Verbrauch = ET0 × Kulturkoeffizient (Mittelwerte nach FAO-56, Tab. 12), der mit dem Wachstum steigt; Stroh und freie Felder verdunsten wenig. Wasser gleicht sich seitlich etwas aus.
   - Unter 45 % beginnt Stress: weniger Verdunstung, weniger N-Aufnahme, Blätter graugrün und hängend, Ertrag sinkt (zusammen mit Stickstoff bis 50 %).
   - **Regentonne** 300 l am Schuppendach (9 m²). **Automatisch gießen** (abschaltbar) füllt ein Beet auf 85 %, wenn es im Mittel unter 42 % fällt oder eine Pflanze unter 30 %; erst aus der Tonne, dann Leitungswasser. Von Hand: „Gießen 10 l/m²“ je Beet und Datum.
   - Im Beispieljahr braucht der Garten rund 900 l, gut die Hälfte aus der Tonne.
-- **Umpflanzen (Pflanz-Editor):** Feld wählen, „Umpflanzen“, eine von 13 Kulturen oder Mulch wählen. Jede Wahl zeigt vorab den eigenen Saisonertrag nach Stickstoff und Wasser, die Wirkung auf die Nachbarn in Prozent und Mischkultur-Hinweise mit Beleglage (z. B. Kohl nicht neben Kohl: belegt; Tomate und Basilikum: Überlieferung). Die Bewertung rechnet die ganze Saison durch.
+- **Pflanzplan (Pflanz-Editor):** Feld wählen, „Pflanzplan“: Zeitleiste der Pflanzungen, Termine verschieben, Folgekulturen anhängen, Pinsel für mehrere Felder, Rückgängig. Jede Wahl zeigt vorab den eigenen Saisonertrag nach Stickstoff, Wasser, Licht, Gesundheit und Fruchtfolge, die Wirkung auf die Nachbarn in Prozent und Mischkultur-Hinweise mit Beleglage (z. B. Kohl nicht neben Kohl: belegt; Tomate und Basilikum: Überlieferung). Details in Dokument 05.
 - **Während du weg warst:** Beim Wiederkommen (gespeichert im Browser, Zeit läuft im gewählten Tempo weiter, höchstens 120 Tage) und über „Rückblick“: Wetter, Ernte je Kultur, Gießmenge und Tonnenstand, was gesetzt, reif oder abgeräumt wurde, Mangel an Stickstoff oder Wasser, nächste Aufgaben.
 - **Erntekurve** je Beet und für den Garten: gemessen bis heute, danach Prognose mit wachsendem Unsicherheitsband; antippen setzt das Datum.
 - **Diese Woche:** Aufgaben passend zum Datum und zu dem, was wirklich im Beet steht (z. B. ausgeizen, anhäufeln, Ausläufer kappen, gießen, wenn die Automatik aus ist).

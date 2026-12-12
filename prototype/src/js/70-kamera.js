@@ -1,0 +1,136 @@
+// ---------- Kamera ----------
+const vp = { w: 1, h: 1, t: 0, b: 0 };
+const hEff = () => Math.max(120, vp.h - 0.6 * (vp.t + vp.b));
+const fitBed = (b) => Math.min(vp.w / (b.w + 0.9), hEff() / (b.d + 1.1));
+const fitGarden = () => Math.min(vp.w / (LAWN.w + 0.8), hEff() / (LAWN.d + 0.7));
+const fitPPM = () => (st.lvl === 'garden' ? fitGarden() : fitBed(BEDS[st.bed]));
+const curPPM = () => st.ppm || fitPPM();
+const camDir = (az, el) => { const a = az * Math.PI / 180, e = Math.min(el, 89.95) * Math.PI / 180; return new THREE.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e)); };
+const setOrtho = (c, w, h, p, t, az, el, oy) => { oy = oy || 0; c.left = -w / 2 / p; c.right = w / 2 / p; c.top = (h / 2 + oy) / p; c.bottom = -(h / 2 - oy) / p; c.position.copy(t).add(camDir(az, el).multiplyScalar(25)); c.up.set(0, 1, 0); c.lookAt(t); c.updateProjectionMatrix(); };
+const applyCam = () => {
+  setOrtho(cam, vp.w, vp.h, curPPM(), new THREE.Vector3(st.tx, st.ty, st.tz), st.az, st.el, (vp.t - vp.b) / 2);
+  updFade();
+  cells.forEach(setVis);
+  $('#angle').textContent = Math.round(((st.az % 360) + 360) % 360) + '° · ' + Math.round(st.el) + '°';
+};
+let anim = null;
+const animTo = (to, dur) => { const from = { az: st.az, el: st.el, ppm: curPPM(), tx: st.tx, ty: st.ty, tz: st.tz }; anim = { from, to: Object.assign({}, from, to), t0: performance.now(), dur: matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : (dur || 420) }; };
+const near = (v, step, off) => Math.round((v - off) / step) * step + off;
+const snapNow = () => {
+  scheduleThumbs();
+  if (!st.snap) return;
+  const to = {};
+  const a45 = near(st.az, 45, 0); if (Math.abs(a45 - st.az) < 9) to.az = a45;
+  if (st.el > 80) to.el = 90; else if (Math.abs(st.el - 30) < 7) to.el = 30; else if (st.el < 6) to.el = 0;
+  if (to.el === 90 && to.az === undefined) to.az = near(st.az, 90, 0);
+  if (Object.keys(to).length) animTo(to, 260);
+};
+// Zoomstufen
+const firstPlant = (b) => (b.cells.find((c) => c.ch === 'T') || b.cells.find((c) => phaseOf(c, st.day)) || b.cells[0]).k;
+const setClose = (on) => { st.close = on; $('#mClose').setAttribute('aria-pressed', on); };
+const focusBed = (n, k) => {
+  const b = BEDS[n], changed = st.bed !== n || st.lvl === 'garden';
+  st.bed = n; st.lvl = 'bed'; setClose(false);
+  if (k != null && cells[k].b === b) st.sel = k; else if (cells[st.sel].b !== b) st.sel = firstPlant(b);
+  animTo({ tx: b.x, ty: b.h + 0.05, tz: b.z, ppm: fitBed(b), el: st.el > 75 ? st.el : Math.max(20, st.el) }, 650);
+  if (changed) { drawWheel(); updWheel(); scheduleThumbs(); }
+  refresh(true);
+};
+const goGarden = () => {
+  if (st.roots) setMode('roots', false);
+  st.lvl = 'garden'; setClose(false);
+  animTo({ tx: 0, ty: 0.3, tz: LAWN.z + 0.1, ppm: fitGarden(), el: st.el > 75 ? st.el : 30 }, 650);
+  drawWheel(); updWheel(); scheduleThumbs(); refresh(true);
+};
+const focusCell = (k) => {
+  const c = cells[k], h = Math.max(0.25, heightOf(c.look)), was = st.bed;
+  st.sel = k; st.bed = c.b.n; st.lvl = 'plant'; setClose(true);
+  animTo({ tx: c.x, ty: c.b.h + h * 0.55, tz: c.z, ppm: Math.min(vp.h * 0.7 / (h + 0.15), 2400), el: Math.min(st.el, 22) }, 650);
+  if (was !== st.bed) { drawWheel(); updWheel(); scheduleThumbs(); }
+  refresh(true);
+};
+const unfocus = () => focusBed(st.bed);
+const autoLevel = () => {
+  const p = curPPM();
+  if (st.lvl === 'plant' && p < fitBed(BEDS[st.bed]) * 1.5) { st.lvl = 'bed'; setClose(false); refresh(true); }
+  else if (st.lvl === 'bed' && p < fitBed(BEDS[st.bed]) * 0.5) { st.lvl = 'garden'; drawWheel(); updWheel(); scheduleThumbs(); refresh(true); }
+  else if (st.lvl === 'garden' && p > fitGarden() * 2.3) { let best = 0, bd = 1e9; BEDS.forEach((b, n) => { const dd = Math.hypot(b.x - st.tx, b.z - st.tz); if (dd < bd) { bd = dd; best = n; } }); st.bed = best; st.lvl = 'bed'; if (cells[st.sel].b !== BEDS[best]) st.sel = firstPlant(BEDS[best]); drawWheel(); updWheel(); scheduleThumbs(); refresh(true); }
+};
+// Eingabe
+const ptrs = new Map(); let gest = null, moved = 0, lastTap = 0;
+const pick = (x, y) => {
+  const ndc = new THREE.Vector2(x / vp.w * 2 - 1, -(y / vp.h) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cam);
+  if (st.el <= 75) { const hits = rc.intersectObjects(cells.filter((c) => c.spr.visible).map((c) => c.spr)); for (const h of hits) { const c = h.object.userData.cell, tx = texFor(c.look, false), u = h.uv; if (!u) continue; const px = Math.floor(u.x * tx.cv.width), py = Math.floor((1 - u.y) * tx.cv.height); if (tx.alpha[(py * tx.cv.width + px) * 4 + 3] > 40) return c; } }
+  const objs = []; BEDS.forEach((b) => { if (b.top.visible) objs.push(b.top); if (b.box.visible) objs.push(b.box); });
+  const hit = rc.intersectObjects(objs)[0];
+  if (hit) { const b = hit.object.userData.bed, i = Math.max(0, Math.min(b.nx - 1, Math.floor((hit.point.x - (b.x - b.w / 2)) / CELL))), j = Math.max(0, Math.min(b.nz - 1, Math.floor((b.z + b.d / 2 - hit.point.z) / CELL))); return b.cells[j * b.nx + i]; }
+  return null;
+};
+canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+// Malen (Pflanz-Editor mit gewähltem Pinsel) und Verschieben (Garten bearbeiten)
+let paintS = null, drag = null;
+const groundAt = (x, y) => { const ndc = new THREE.Vector2(x / vp.w * 2 - 1, -(y / vp.h) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cam); const t = -rc.ray.origin.y / rc.ray.direction.y; return t > 0 || rc.ray.direction.y !== 0 ? rc.ray.origin.clone().add(rc.ray.direction.clone().multiplyScalar(t)) : null; };
+const pickMovable = (x, y) => {
+  const ndc = new THREE.Vector2(x / vp.w * 2 - 1, -(y / vp.h) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cam);
+  const cand = [[treeG, 'tree'], [shedG, 'shed'], [heap, 'heap'], [barrel, 'shed']].concat(BEDS.map((b) => [b.box, b]).concat(BEDS.map((b) => [b.top, b])));
+  let best = null; cand.forEach(([o, w]) => { const h = rc.intersectObject(o, true)[0]; if (h && (!best || h.distance < best.d)) best = { d: h.distance, w }; });
+  return best ? best.w : null;
+};
+canvas.addEventListener('pointerdown', (e) => {
+  if (st.brush && st.lvl !== 'garden' && ptrs.size === 0) { const c = pick(e.offsetX, e.offsetY); if (c && c.b.n === st.bed) { canvas.setPointerCapture(e.pointerId); paintS = { id: e.pointerId, done: new Set() }; paintCell(c, paintS); e.preventDefault(); return; } }
+  if (st.gedit && st.lvl === 'garden' && ptrs.size === 0) { const w = pickMovable(e.offsetX, e.offsetY), g = groundAt(e.offsetX, e.offsetY); if (w && g) { canvas.setPointerCapture(e.pointerId); const o = typeof w === 'string' ? GARD[w] : w.spec; drag = { id: e.pointerId, w, o, x0: o.x, z0: o.z, gx: g.x, gz: g.z }; gselect(w); return; } }
+ ptrs.set(e.pointerId, { x: e.offsetX, y: e.offsetY }); moved = 0; anim = null; gest = ptrs.size === 1 ? (e.button === 2 || e.shiftKey ? 'pan' : 'rot') : 'two'; if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; gest = { d: Math.hypot(a.x - b.x, a.y - b.y), ang: Math.atan2(b.y - a.y, b.x - a.x), mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 }; } });
+const panBy = (dx, dy) => { const p = curPPM(); const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1); const m = right.multiplyScalar(-dx / p).add(up.multiplyScalar(dy / p)); st.tx = Math.max(-5, Math.min(5, st.tx + m.x)); st.ty = Math.max(-0.6, Math.min(3, st.ty + m.y)); st.tz = Math.max(-4, Math.min(4, st.tz + m.z)); };
+canvas.addEventListener('pointermove', (e) => {
+  if (paintS && e.pointerId === paintS.id) { const c = pick(e.offsetX, e.offsetY); if (c && c.b.n === st.bed) paintCell(c, paintS); return; }
+  if (drag && e.pointerId === drag.id) { const g = groundAt(e.offsetX, e.offsetY); if (g) { moveThing(drag, drag.x0 + g.x - drag.gx, drag.z0 + g.z - drag.gz); } return; }
+  const p = ptrs.get(e.pointerId); if (!p) return;
+  const dx = e.offsetX - p.x, dy = e.offsetY - p.y; p.x = e.offsetX; p.y = e.offsetY; moved += Math.abs(dx) + Math.abs(dy);
+  if (ptrs.size === 1) { if (gest === 'rot') { st.az -= dx * 0.4; st.el = Math.max(0, Math.min(90, st.el + dy * 0.35)); } else panBy(dx, dy); }
+  else if (ptrs.size === 2 && typeof gest === 'object') { const [a, b] = [...ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y), ang = Math.atan2(b.y - a.y, b.x - a.x), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2; st.ppm = Math.max(40, Math.min(2600, curPPM() * d / gest.d)); st.az -= (ang - gest.ang) * 180 / Math.PI; panBy(mx - gest.mx, my - gest.my); gest = { d, ang, mx, my }; }
+  applyCam();
+});
+const endPtr = (e) => {
+  if (paintS && e.pointerId === paintS.id) { paintS = null; paintDone(); return; }
+  if (drag && e.pointerId === drag.id) { const d = drag; drag = null; moveDone(d); return; }
+  if (!ptrs.has(e.pointerId)) return; const wasTwo = typeof gest === 'object'; ptrs.delete(e.pointerId);
+  if (ptrs.size === 0) {
+    if (moved < 6) {
+      const c = pick(e.offsetX, e.offsetY), now = performance.now();
+      if (c) {
+        if (st.lvl === 'garden' || c.b.n !== st.bed) focusBed(c.b.n, c.k);
+        else { if (now - lastTap < 350 && c.k === st.sel) focusCell(c.k); else { st.sel = c.k; refresh(); } }
+      }
+      lastTap = now;
+    } else { if (wasTwo) autoLevel(); snapNow(); }
+  }
+};
+canvas.addEventListener('pointerup', endPtr); canvas.addEventListener('pointercancel', endPtr);
+let wheelT = 0;
+canvas.addEventListener('wheel', (e) => { e.preventDefault(); anim = null; st.ppm = Math.max(40, Math.min(2600, curPPM() * Math.exp(-e.deltaY * 0.0015))); applyCam(); clearTimeout(wheelT); wheelT = setTimeout(autoLevel, 180); }, { passive: false });
+// ---------- Ansichtswürfel ----------
+const cubeC = $('#cube'), CR = new THREE.WebGLRenderer({ canvas: cubeC, antialias: true, alpha: true }); CR.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+const cScene = new THREE.Scene(), cCam = new THREE.OrthographicCamera(-1.75, 1.75, 1.75, -1.75, -10, 10);
+const faceTex = (t, bg) => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.fillStyle = bg; g.fillRect(0, 0, 128, 128); g.strokeStyle = '#8a958d'; g.lineWidth = 6; g.strokeRect(3, 3, 122, 122); g.fillStyle = '#26302a'; g.font = '800 ' + (t.length > 4 ? 32 : t.length > 2 ? 38 : 46) + 'px Manrope, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, 64, 68); return new THREE.CanvasTexture(c); };
+const cube = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2), [['O', '#f4f2ec'], ['W', '#f4f2ec'], ['Oben', '#ffffff'], ['Unten', '#e6e3db'], ['S', '#f4f2ec'], ['N', '#f4f2ec']].map(([t, b]) => new THREE.MeshBasicMaterial({ map: faceTex(t, b) })));
+cube.material[2].map.center.set(0.5, 0.5); cube.material[2].map.rotation = Math.PI; cScene.add(cube);
+const ringM = new THREE.Mesh(new THREE.RingGeometry(1.75, 1.95, 64), new THREE.MeshBasicMaterial({ color: 0x9aa59c, side: THREE.DoubleSide })); ringM.rotation.x = -Math.PI / 2; ringM.position.y = -1.05; cScene.add(ringM);
+const hl = new THREE.Mesh(new THREE.SphereGeometry(0.28, 16, 12), new THREE.MeshBasicMaterial({ color: 0xe0603f, transparent: true, opacity: 0.85, depthTest: false })); hl.visible = false; cScene.add(hl);
+const cubeSize = () => { const r = cubeC.getBoundingClientRect(); CR.setSize(r.width, r.height, false); };
+const renderCube = () => { cCam.position.copy(camDir(st.az, st.el).multiplyScalar(5)); cCam.up.set(0, 1, 0); cCam.lookAt(0, 0, 0); cCam.zoom = 0.72; cCam.updateProjectionMatrix(); CR.render(cScene, cCam); };
+const cubeHit = (e) => { const r = cubeC.getBoundingClientRect(), ndc = new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cCam); const h = rc.intersectObject(cube)[0]; if (!h) return null; const p = h.point; return [p.x, p.y, p.z].map((q) => (Math.abs(q) > 0.55 ? Math.sign(q) : 0)); };
+cubeC.addEventListener('pointermove', (e) => { const v = cubeHit(e); hl.visible = !!v; if (v) hl.position.set(v[0] * 1.02, v[1] * 1.02, v[2] * 1.02); });
+cubeC.addEventListener('pointerleave', () => { hl.visible = false; });
+cubeC.addEventListener('click', (e) => {
+  const v = cubeHit(e); if (!v) return; const [x, y, z] = v, to = {};
+  if (x || z) { let a = Math.atan2(x, -z) * 180 / Math.PI; a = st.az + ((((a - st.az) % 360) + 540) % 360 - 180); to.az = a; }
+  to.el = y > 0 ? (x || z ? 30 : 90) : 0;
+  if (to.el === 90 && to.az === undefined) to.az = near(st.az, 90, 0);
+  animTo(to); scheduleThumbs(500);
+});
+$('#rotL').onclick = () => { animTo({ az: near(st.az, 45, 0) - 90 }); scheduleThumbs(500); };
+$('#rotR').onclick = () => { animTo({ az: near(st.az, 45, 0) + 90 }); scheduleThumbs(500); };
+$('#vTop').onclick = () => animTo({ el: 90, az: near(st.az, 90, 0) });
+$('#vIso').onclick = () => { animTo({ el: 30, az: near(st.az - 45, 90, 0) + 45 }); scheduleThumbs(500); };
+$('#vFit').onclick = () => (st.lvl === 'garden' ? goGarden() : focusBed(st.bed));
+$('#snap').onclick = (e) => { st.snap = !st.snap; e.currentTarget.setAttribute('aria-pressed', st.snap); };

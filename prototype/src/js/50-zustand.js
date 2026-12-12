@@ -1,0 +1,53 @@
+// ---------- Zustand ----------
+const S0 = { lvl: 'garden', bed: 0, close: false, day: TODAY, year: Y0, speed: 1 / 60, az: 45, el: 30, ppm: 0, tx: 0, ty: 0.3, tz: -0.1, sel: 2, roots: false, sun: false, soil: false, water: false, health: false, edit: false, gedit: false, seen: TODAY, seenY: Y0, hour: 17, snap: true, strip: true, hedgehog: false, tour: 0, yrs: {}, goals: {}, seeds: {}, brush: null };
+const st = Object.assign({}, S0, HOT.st || {});
+let JOUR = (HOT.jour || []).slice();
+// Speichern zwischen Besuchen (falls der Browser es erlaubt)
+const SKEY = 'wachstum-prototyp-v1';
+const store = (() => { try { const ls = window.localStorage; ls.setItem(SKEY + '-t', '1'); ls.removeItem(SKEY + '-t'); return ls; } catch (e) { return null; } })();
+let awayFrom = null;
+const OLDID = ['I', 'II', 'III'];
+const loadSaved = () => {
+  if (!store || HOT.st) return;
+  let sv = null; try { sv = JSON.parse(store.getItem(SKEY) || 'null'); } catch (e) { sv = null; }
+  if (!sv || (sv.v !== 1 && sv.v !== 2)) return;
+  if (sv.v === 1) { // alter Stand: nur Zeichen je Feld und Eingriffe mit Beet-Nummer
+    (sv.rows || []).forEach((r, n) => { const b = GARD.beds[n]; if (b && b.rows) b.rows = b.rows.map((row, j) => r.slice(j * row.length, (j + 1) * row.length)); });
+    buildModel();
+    (sv.cuts || []).forEach((c, k) => { if (cells[k] && Array.isArray(c)) cells[k].cut = c; });
+    ACTS = (sv.compost || []).map((e) => ({ t: 'comp', b: OLDID[e.b], d: e.d, y: Y0 })).concat((sv.watering || []).map((e) => ({ t: 'water', b: OLDID[e.b], d: e.d, mm: e.mm || 10, y: Y0 })));
+  } else {
+    GARD = sv.gard; buildModel(); ACTS = sv.acts || []; CARRY = sv.carry || {}; HIST = sv.hist || {}; JOUR = sv.jour || [];
+    ['year', 'seenY', 'hedgehog', 'tour', 'yrs', 'goals', 'seeds', 'hour'].forEach((k) => { if (sv.st && sv.st[k] != null) st[k] = sv.st[k]; });
+  }
+  autoWater = sv.autoWater !== false;
+  st.speed = sv.speed != null ? sv.speed : st.speed; st.seen = sv.seen || sv.day || TODAY;
+  const away = st.speed > 0 ? (Date.now() - sv.t) / 1000 * st.speed : 0;
+  st.day = Math.min(365, (sv.day || TODAY) + Math.min(away, 120));
+  if (Math.floor(st.day) - Math.floor(sv.day || TODAY) >= 2) awayFrom = Math.floor(sv.day || TODAY);
+};
+// Eingriffe und Tagebuch prüfen (aus Speicher oder importierter Datei)
+const sanData = () => {
+  const okB = (b) => typeof b === 'string' && /^[A-Za-z0-9]{1,5}$/.test(b);
+  ACTS = (Array.isArray(ACTS) ? ACTS : []).filter((e) => e && ['comp', 'water', 'leaf', 'slug'].includes(e.t) && okB(e.b) && Number.isFinite(+e.d)).map((e) => ({ t: e.t, b: e.b, d: +e.d, y: Math.round(fin(e.y, 2000, 2200, Y0)), mm: e.mm != null ? fin(e.mm, 1, 60, 10) : undefined }));
+  JOUR = (Array.isArray(JOUR) ? JOUR : []).filter((j) => j && ['harvest', 'work', 'note'].includes(j.t) && Number.isFinite(+j.d)).map((j) => ({ t: j.t, d: Math.round(fin(j.d, 1, 366, 1)), y: Math.round(fin(j.y, 2000, 2200, Y0)), b: okB(j.b) ? j.b : undefined, k: CROP[j.k] ? j.k : undefined, kg: j.kg != null ? fin(j.kg, 0, 1000, 0) : undefined, txt: j.txt != null ? String(j.txt).slice(0, 300) : undefined })).filter((j) => j.t !== 'harvest' || j.k);
+  const C2 = {}, H2 = {}, okK = (k) => /^[A-Za-z0-9]{1,5}:\d{1,2},\d{1,2}$/.test(k);
+  if (CARRY && typeof CARRY === 'object') Object.entries(CARRY).forEach(([k, v]) => { if (okK(k) && Array.isArray(v)) C2[k] = [Math.round(fin(v[0], 2000, 2200, Y0)), fin(v[1], 0, 300, 0)]; });
+  if (HIST && typeof HIST === 'object') Object.entries(HIST).forEach(([k, v]) => { if (okK(k) && Array.isArray(v)) H2[k] = v.filter(Array.isArray).slice(-6).map((e) => [Math.round(fin(e[0], 2000, 2200, Y0)), cleanTxt(e[1], 80)]); });
+  CARRY = C2; HIST = H2;
+  st.year = Math.round(fin(st.year, 2000, 2200, Y0)); st.seenY = Math.round(fin(st.seenY, 2000, 2200, st.year));
+  ['yrs', 'goals', 'seeds'].forEach((k) => { if (!st[k] || typeof st[k] !== 'object' || Array.isArray(st[k])) st[k] = {}; });
+  Object.keys(st.seeds).forEach((k) => { if (!CROP[k]) delete st.seeds[k]; });
+};
+loadSaved(); sanData();
+LAT = locNow().lat * Math.PI / 180; WX = genWX(st.year, GARD.loc);
+const snapState = () => ({ st: Object.assign({}, st, { edit: false, gedit: false }), gard: packGarden(), acts: ACTS, autoWater, carry: CARRY, hist: HIST, jour: JOUR, realwx: REALWX });
+const save = () => {
+  if (!store) return;
+  try { const s = snapState(); store.setItem(SKEY, JSON.stringify({ v: 2, t: Date.now(), day: st.day, speed: st.speed, seen: st.seen, autoWater, gard: s.gard, acts: ACTS, carry: CARRY, hist: HIST, jour: JOUR, st: { year: st.year, seenY: st.seenY, hedgehog: st.hedgehog, tour: st.tour, yrs: st.yrs, goals: st.goals, seeds: st.seeds, hour: st.hour } })); } catch (e) { /* voll oder gesperrt */ }
+};
+window.claude?.hot?.snapshot?.(snapState);
+let cutVer = 0;
+// heute: nur im Startjahr gibt es gemessene Tage, danach ist alles Prognose
+const tod = () => (st.year === Y0 ? TODAY : 0);
+const isFut = (d) => d > tod();

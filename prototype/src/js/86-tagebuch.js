@@ -1,0 +1,82 @@
+// ---------- Gartentagebuch und Export ----------
+const JT = { harvest: 'Ernte', work: 'Arbeit', note: 'Notiz' };
+const jForm = (type, bid, k) => {
+  const d = Math.floor(st.day), crops = [...new Set(cells.filter((c) => !bid || c.b.id === bid).flatMap((c) => c.plan.filter((p) => YLD[p.k]).map((p) => p.k)))];
+  let h = '<div class="jform" data-type="' + type + '"><div class="seg" role="group" aria-label="Art des Eintrags">' + Object.entries(JT).map(([t, n]) => '<button data-jt="' + t + '" aria-pressed="' + (t === type) + '">' + n + '</button>').join('') + '</div>';
+  h += '<div class="stp"><span>Tag</span><button class="mini" data-jd="-1" aria-label="Einen Tag früher">−</button><b id="jDay" data-d="' + d + '">' + fmt(d) + ' ' + st.year + '</b><button class="mini" data-jd="1" aria-label="Einen Tag später">+</button></div>';
+  h += '<label class="fld"><span>Beet</span><select id="jBed"><option value="">ganzer Garten</option>' + BEDS.map((b) => '<option value="' + b.id + '"' + (b.id === bid ? ' selected' : '') + '>' + esc(b.name) + '</option>').join('') + '</select></label>';
+  h += '<div class="jh"' + (type === 'harvest' ? '' : ' hidden') + '><label class="fld"><span>Kultur</span><select id="jK">' + crops.map((x) => '<option value="' + x + '"' + (x === k ? ' selected' : '') + '>' + nmK(x) + '</option>').join('') + '</select></label><label class="fld"><span>Menge in kg</span><input id="jKg" type="number" inputmode="decimal" min="0" max="500" step="0.05" value="0.5"></label></div>';
+  h += '<label class="fld"><span>Notiz (freiwillig)</span><input id="jTxt" maxlength="140" placeholder="z. B. erste reife Tomate, Hagel, gemulcht"></label>';
+  return h + '<button class="btn" data-x="jsave">Eintragen</button></div>';
+};
+const bindJForm = (el, after) => {
+  const f = el.querySelector('.jform'); if (!f) return;
+  f.querySelectorAll('[data-jt]').forEach((b) => { b.onclick = () => { f.dataset.type = b.dataset.jt; f.querySelectorAll('[data-jt]').forEach((x) => x.setAttribute('aria-pressed', x === b)); f.querySelector('.jh').hidden = b.dataset.jt !== 'harvest'; }; });
+  f.querySelectorAll('[data-jd]').forEach((b) => { b.onclick = () => { const e = $('#jDay'), d = Math.max(1, Math.min(365, +e.dataset.d + +b.dataset.jd)); e.dataset.d = d; e.textContent = fmt(d) + ' ' + st.year; }; });
+  f.querySelector('[data-x="jsave"]').onclick = () => {
+    const t = f.dataset.type, e = { t, y: st.year, d: +$('#jDay').dataset.d, b: $('#jBed').value || null, txt: $('#jTxt').value.trim().slice(0, 140) };
+    if (t === 'harvest') { e.k = $('#jK') ? $('#jK').value : null; e.kg = Math.max(0, Math.min(500, parseFloat(String($('#jKg').value).replace(',', '.')) || 0)); if (!e.k || !e.kg) return; }
+    else if (!e.txt) return;
+    JOUR.push(e); save(); refresh(true); if (t === 'harvest') goal('tagebuch'); toast(JT[t] + ' eingetragen'); after();
+  };
+};
+ACT.jadd = () => { const c = cells[st.sel], p = phaseOf(c, st.day); modal('<h2 id="dlgT">Ernte eintragen</h2><div class="note">Was du wirklich geerntet hast. Die Erntekurve zeigt es neben der Prognose.</div>' + jForm('harvest', c.b.id, p && YLD[p.k] ? p.k : null), (el) => bindJForm(el, () => dlg.close())); };
+const jourHTML = () => {
+  const y = st.year, ents = JOUR.map((j, i) => [j, i]).filter(([j]) => j.y === y).sort((a, b) => b[0].d - a[0].d);
+  const acts = ACTS.filter((e) => (e.y || Y0) === y).map((e) => ({ d: e.d, txt: { comp: 'Kompost gegeben', water: 'Gegossen 10 l/m²', leaf: 'Kranke Blätter entfernt', slug: 'Schnecken abgesammelt' }[e.t] + ' · Beet ' + e.b }));
+  const d = Math.floor(st.day), hk = harvestByK(cells, NSTART, d), jk = {}; JOUR.filter((j) => j.y === y && j.t === 'harvest').forEach((j) => { jk[j.k] = (jk[j.k] || 0) + (+j.kg || 0); });
+  const ks = [...new Set(Object.keys(hk).concat(Object.keys(jk)))];
+  let h = '<div class="kicker">Gartenjahr ' + y + '</div><h2 id="dlgT">Tagebuch</h2>';
+  if (ks.length) h += '<table class="cmp"><caption>Ernte bis ' + fmt(d) + ': Modell und eingetragen</caption><thead><tr><th>Kultur</th><th>Modell</th><th>Tagebuch</th></tr></thead><tbody>' + ks.map((k) => '<tr><td>' + nmK(k) + '</td><td>' + kg(hk[k] || 0) + ' kg</td><td>' + (jk[k] ? kg(jk[k]) + ' kg' : '–') + '</td></tr>').join('') + '</tbody></table>';
+  h += jForm('harvest', null, null);
+  const all = ents.map(([j, i]) => ({ d: j.d, html: '<b>' + JT[j.t] + (j.t === 'harvest' ? ': ' + nmK(j.k) + ' ' + kg(+j.kg) + ' kg' : '') + '</b>' + (j.b ? ' · Beet ' + esc(j.b) : '') + (j.txt ? '<span>' + esc(j.txt) + '</span>' : ''), i })).concat(acts.map((a) => ({ d: a.d, html: '<b>' + a.txt + '</b><span>aus dem Spiel</span>' })));
+  all.sort((a, b) => b.d - a.d);
+  h += '<h3>Einträge</h3>' + (all.length ? '<ul class="jlist">' + all.map((e) => '<li><em>' + fmt(e.d) + '</em><div>' + e.html + '</div>' + (e.i != null ? '<button class="mini" data-jdel="' + e.i + '" aria-label="Eintrag löschen">×</button>' : '') + '</li>').join('') + '</ul>' : '<div class="note">Noch keine Einträge.</div>');
+  return h;
+};
+const openJour = () => modal(jourHTML(), (el) => { bindJForm(el, openJour); el.querySelectorAll('[data-jdel]').forEach((b) => { b.onclick = () => { JOUR.splice(+b.dataset.jdel, 1); save(); refresh(true); openJour(); }; }); });
+ACT.jour = openJour;
+// ---------- Export ----------
+let dlNS = null; (async () => { try { dlNS = window.claude && window.claude.use ? await window.claude.use('downloads') : null; } catch (e) { dlNS = null; } })();
+const download = async (filename, data, type) => {
+  if (dlNS) { try { await dlNS.save({ filename, data }); return true; } catch (e) { return false; } }
+  try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = filename; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800); return true; } catch (e) { return false; }
+};
+const isoDay = (y, d) => { const t = new Date(Date.UTC(y, 0, 1) + (d - 1) * 864e5); return t.toISOString().slice(0, 10).replace(/-/g, ''); };
+const csvQ = (v) => '"' + String(v).replace(/^([=+\-@\t\r])/, "'$1").replace(/"/g, '""') + '"';
+const planCSV = () => { const rows = [['Beet', 'Reihe', 'Platz', 'Kultur', 'Sorte', 'Gesät/gepflanzt', 'Ernte ab', 'Ende', 'Ertrag erwartet (kg)']]; cells.forEach((c) => c.plan.forEach((p, pi) => { const [h0] = p.hw || [p.m]; rows.push(['Beet ' + c.b.id, c.j + 1, c.i + 1, nmK(p.k), p.n, fmt(p.a), YLD[p.k] ? fmt(h0) : '', fmt(endOf(p)), YLD[p.k] ? (YLD[p.k] * c.yf[pi]).toFixed(2).replace('.', ',') : '']); })); return '﻿' + rows.map((r) => r.map(csvQ).join(';')).join('\r\n'); };
+const jourCSV = () => '﻿' + [['Jahr', 'Tag', 'Art', 'Beet', 'Kultur', 'kg', 'Notiz']].concat(JOUR.map((j) => [j.y, fmt(j.d), JT[j.t], j.b || '', j.k ? nmK(j.k) : '', j.kg != null ? String(j.kg).replace('.', ',') : '', j.txt || ''])).map((r) => r.map(csvQ).join(';')).join('\r\n');
+const tasksICS = () => {
+  const y = st.year, L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Wachstum//Gartenplan//DE', 'CALSCALE:GREGORIAN'];
+  genTasks().forEach((t, i) => { const a = Math.max(1, Math.round(t.a)), e = Math.max(a + 1, Math.min(366, Math.round(t.e) + 1)); L.push('BEGIN:VEVENT', 'UID:wachstum-' + y + '-' + i + '@garten', 'DTSTAMP:' + isoDay(y, 1) + 'T000000Z', 'DTSTART;VALUE=DATE:' + isoDay(y, a), 'DTEND;VALUE=DATE:' + isoDay(y, e), 'SUMMARY:' + t.t.replace(/[,;]/g, ' ') + (t.b >= 0 && BEDS[t.b] ? ' (Beet ' + BEDS[t.b].id + ')' : ''), 'END:VEVENT'); });
+  return L.concat(['END:VCALENDAR']).join('\r\n');
+};
+const printPlan = () => {
+  const y = st.year; let h = '<h1>' + esc(GARD.name || 'Unser Garten') + ' · Pflanzplan ' + y + '</h1><p>' + locNow().n + ' · ' + BEDS.length + ' Beete · ' + AREA.toFixed(1).replace('.', ',') + ' m² · Raster 30 cm</p>';
+  BEDS.forEach((b) => {
+    h += '<h2>' + esc(b.name) + ' <small>' + m1(b.w) + ' × ' + m1(b.d) + ' m, ' + SOIL[b.type].lbl + '</small></h2><table class="pg">';
+    for (let j = 0; j < b.nz; j++) { h += '<tr>'; for (let i = 0; i < b.nx; i++) { const c = b.cells[j * b.nx + i]; h += '<td style="background:' + (c.plan.length ? COL[mainK(c)] || '#ccc' : '#eee') + '">' + c.plan.map((p) => nmK(p.k).slice(0, 4)).join(' › ') + '</td>'; } h += '</tr>'; }
+    h += '</table>'; if (!b.cells.some((c) => c.plan.length)) { h += '<p>Noch nichts geplant.</p>'; return; }
+    h += '<table class="pl"><tr><th>Kultur</th><th>Felder</th><th>Säen/Pflanzen</th><th>Ernte</th><th>Erwartet</th></tr>';
+    const g = {}; b.cells.forEach((c) => c.plan.forEach((p, pi) => { const id = p.k + p.a; (g[id] = g[id] || { p, n: 0, kg: 0 }).n++; g[id].kg += (YLD[p.k] || 0) * c.yf[pi]; }));
+    Object.values(g).sort((a, b2) => a.p.a - b2.p.a).forEach(({ p, n, kg: k2 }) => { const [h0, h1] = p.hw || [p.m, p.e]; h += '<tr><td>' + p.n + '</td><td>' + n + '</td><td>' + (isPerennial(p.k) ? 'mehrjährig' : fmt(p.a)) + '</td><td>' + (YLD[p.k] ? fmt(h0) + '–' + fmt(Math.min(h1, endOf(p))) : '–') + '</td><td>' + (k2 ? kg(k2) + ' kg' : '') + '</td></tr>'; });
+    h += '</table>';
+  });
+  h += '<h2>Aufgaben nach Monat</h2>'; MONL.forEach((mn, m) => { const a = fromM(m), e = fromM(m + 1) - 1, ts = genTasks().filter((t) => t.a <= e && t.e >= a).sort((x, y) => Math.max(x.a, a) - Math.max(y.a, a)); if (ts.length) h += '<h3>' + mn + '</h3><ul>' + ts.map((t) => '<li>' + (t.a < a ? 'laufend' : fmt(Math.max(t.a, 1))) + ': ' + t.t + (t.b >= 0 && BEDS[t.b] ? ' (Beet ' + BEDS[t.b].id + ')' : '') + '</li>').join('') + '</ul>'; });
+  $('#print').innerHTML = h; document.body.classList.add('printing'); setTimeout(() => { window.print(); setTimeout(() => document.body.classList.remove('printing'), 400); }, 60);
+};
+ACT.export = () => {
+  const items = [['print', 'Pflanzplan drucken', 'Beetplan mit Kulturen, Terminen und Aufgaben nach Monat, auch als PDF speicherbar'], ['csv', 'Pflanzplan als Tabelle', 'CSV für Excel, LibreOffice oder Numbers'], ['ics', 'Aufgaben als Kalender', 'ICS-Datei mit allen Gartenaufgaben ' + st.year], ['jcsv', 'Tagebuch als Tabelle', JOUR.length + ' Einträge'], ['json', 'Spielstand sichern', 'Alles als Datei, zum Umziehen auf ein anderes Gerät']];
+  let h = '<h2 id="dlgT">Exportieren</h2><div class="exp">' + items.map(([k, t, ds]) => '<button class="act" data-exp="' + k + '"><p><strong>' + t + '</strong><br>' + ds + '</p></button>').join('') + '</div>';
+  h += '<label class="fld"><span>Spielstand laden</span><input id="loadF" type="file" accept=".json,application/json"></label><div class="note" id="expMsg"></div>';
+  modal(h, (el) => {
+    const msg = (t) => { const m = el.querySelector('#expMsg'); if (m) m.textContent = t; };
+    el.querySelectorAll('[data-exp]').forEach((b) => { b.onclick = async () => {
+      const k = b.dataset.exp, nm = (GARD.name || 'garten').toLowerCase().replace(/[^a-z0-9äöüß]+/g, '-');
+      if (k === 'print') { dlg.close(); printPlan(); return; }
+      const f = { csv: [nm + '-pflanzplan-' + st.year + '.csv', planCSV, 'text/csv'], ics: [nm + '-aufgaben-' + st.year + '.ics', tasksICS, 'text/calendar'], jcsv: [nm + '-tagebuch.csv', jourCSV, 'text/csv'], json: [nm + '-spielstand.json', () => JSON.stringify(Object.assign({ v: 2, app: 'wachstum', day: st.day }, snapState())), 'application/json'] }[k];
+      msg((await download(f[0], f[1](), f[2])) ? 'Gespeichert: ' + f[0] : 'Nicht gespeichert.');
+    }; });
+    const inp = el.querySelector('#loadF'); inp.onchange = () => { const file = inp.files[0]; if (!file) return; file.text().then((t) => { try { const o = JSON.parse(t); if (o.app !== 'wachstum' || !o.gard) throw new Error(); pushUndo(); GARD = o.gard; ACTS = o.acts || []; CARRY = o.carry || {}; HIST = o.hist || {}; JOUR = o.jour || []; autoWater = o.autoWater !== false; Object.assign(REALWX, o.realwx || {}); ['year', 'hedgehog', 'yrs', 'goals', 'seeds'].forEach((q) => { if (o.st && o.st[q] != null) st[q] = o.st[q]; }); st.day = fin(o.day, 1, 365, st.day); sanData(); applyGarden(true); dlg.close(); toast('Spielstand geladen'); } catch (e) { msg('Diese Datei ist kein Spielstand von Wachstum.'); } }); };
+  });
+};

@@ -1,0 +1,38 @@
+// ---------- Tiere: Bienen an Blüten, Igel im Laubhaufen ----------
+const critG = new THREE.Group(); scene.add(critG);
+const spriteTex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')); const t = new THREE.CanvasTexture(c); return t; };
+const beeT = spriteTex(64, 64, (g) => { g.fillStyle = 'rgba(255,255,255,0.75)'; g.beginPath(); g.ellipse(24, 20, 11, 7, -0.5, 0, 7); g.ellipse(40, 20, 11, 7, 0.5, 0, 7); g.fill(); g.fillStyle = '#f2b632'; g.beginPath(); g.ellipse(32, 36, 15, 11, 0, 0, 7); g.fill(); g.fillStyle = '#2b2620'; [26, 34].forEach((x) => g.fillRect(x, 26, 4, 20)); g.beginPath(); g.arc(47, 34, 5, 0, 7); g.fill(); });
+const hogT = spriteTex(128, 80, (g) => { g.fillStyle = '#6d5440'; g.beginPath(); g.ellipse(58, 50, 44, 26, 0, Math.PI, 0); g.lineTo(102, 56); g.lineTo(14, 56); g.fill(); g.strokeStyle = '#4b3a2c'; g.lineWidth = 3; for (let q = 0; q < 22; q++) { const a = Math.PI + q / 21 * Math.PI, x = 58 + Math.cos(a) * 40, y = 50 + Math.sin(a) * 23; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * 9, y + Math.sin(a) * 9); g.stroke(); } g.fillStyle = '#c9a77f'; g.beginPath(); g.moveTo(96, 40); g.quadraticCurveTo(122, 48, 118, 56); g.lineTo(92, 58); g.fill(); g.fillStyle = '#222'; g.beginPath(); g.arc(119, 54, 3, 0, 7); g.arc(104, 46, 2.2, 0, 7); g.fill(); g.fillStyle = '#4b3a2c'; [30, 50, 74, 90].forEach((x) => g.fillRect(x, 54, 6, 8)); });
+const BEES = []; for (let q = 0; q < 8; q++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: beeT, transparent: true, depthWrite: false })); s.scale.set(0.075, 0.075, 1); s.visible = false; critG.add(s); BEES.push(s); }
+const hog = new THREE.Sprite(new THREE.SpriteMaterial({ map: hogT, transparent: true, depthWrite: false })); hog.scale.set(0.34, 0.21, 1); hog.center.set(0.5, 0.1); hog.visible = false; critG.add(hog);
+// Laubhaufen
+const pile = new THREE.Group(); propsG.add(pile);
+[[0, 0, 0.32, 0x9c6a35], [0.18, 0.05, 0.2, 0xb5793a], [-0.15, -0.08, 0.22, 0x8a5a2e], [0.05, -0.16, 0.18, 0xc4893f]].forEach(([x, z, r, col]) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 9, 6, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshPhongMaterial({ color: col, flatShading: true, shininess: 0 })); m.scale.y = 0.7; m.position.set(x, 0, z); pile.add(m); });
+let flowers = [], flowerCount = 0;
+const blooms = (c, d) => { const p = phaseOf(c, d); if (!p) return false; const x = d - (p.sh || 0); return (p.k === 'M' && d > p.a + 40) || (p.k === 'G' && d > p.m - 12) || (p.k === 'Q' && x >= 185 && x < 238) || (p.k === 'R' && x >= 115 && x < 152) || (p.k === 'b' && d > p.m - 5) || (p.k === 'T' && x > 150 && x < 245) || (p.k === 'B' && x > 165 && x < 200) || (p.k === 'P' && x >= 165 && x < 194); };
+const updCritters = (d) => {
+  pile.visible = !!GARD.pile; pile.position.set(GARD.heap.x + 0.75, 0, GARD.heap.z + 0.05);
+  flowers = cells.filter((c) => c.show && c.look && blooms(c, d)); flowerCount = flowers.length;
+  const nb = flowers.length ? Math.min(8, 1 + Math.round(flowers.length / 4)) : 0, warm = WX.tmax[dI(d)] > 12;
+  BEES.forEach((b, i) => { b.visible = warm && i < nb && !st.roots; b.userData.f = null; });
+  hog.visible = st.hedgehog && d > 85 && d < 305 && !st.roots;
+};
+const animCritters = (t) => {
+  if (flowers.length) BEES.forEach((b, i) => {
+    if (!b.visible) return;
+    const per = 3800 + i * 370, k = Math.floor(t / per + i * 0.37), u = (t / per + i * 0.37) % 1;
+    const f0 = flowers[(k * 7 + i * 3) % flowers.length], f1 = flowers[((k + 1) * 7 + i * 3) % flowers.length];
+    const e = u < 0.7 ? 0 : SS(0.7, 1, u), y0 = f0.b.h + Math.max(0.12, heightOf(f0.look) * 0.8), y1 = f1.b.h + Math.max(0.12, heightOf(f1.look) * 0.8);
+    const wob = Math.sin(t * 0.011 + i) * 0.035, hop = Math.sin(e * Math.PI) * 0.35;
+    b.position.set(f0.x + (f1.x - f0.x) * e + wob, y0 + (y1 - y0) * e + hop + Math.sin(t * 0.017 + i * 2) * 0.02, f0.z + (f1.z - f0.z) * e + Math.cos(t * 0.013 + i) * 0.035);
+  });
+  if (hog.visible) {
+    // trippelt in einer Schleife zwischen Laubhaufen und Beeten, rastet zwischendurch
+    const L = LAWN, cx = pile.position.x, cz = pile.position.z, per = 46000, u = (t % per) / per, a = u * Math.PI * 2, rx = Math.min(1.6, L.w * 0.22), rz = Math.min(1.0, L.d * 0.2);
+    const walk = u < 0.85 ? u / 0.85 : 1, aa = walk * Math.PI * 2;
+    let x = cx - rx + Math.cos(aa) * rx, z = cz + Math.sin(aa) * rz;
+    x = Math.max(L.x - L.w / 2 + 0.25, Math.min(L.x + L.w / 2 - 0.25, x)); z = Math.max(L.z - L.d / 2 + 0.25, Math.min(L.z + L.d / 2 - 0.25, z));
+    hog.position.set(x, 0.01 + Math.abs(Math.sin(t * 0.012)) * 0.008 * (u < 0.85 ? 1 : 0), z);
+    hog.material.rotation = 0; hog.scale.x = (Math.sin(aa) > 0 ? -1 : 1) * 0.34 * (st.lvl === 'garden' ? 1 : 0.8);
+  }
+};
