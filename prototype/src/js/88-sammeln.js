@@ -33,7 +33,7 @@ const checkDaily = (d) => {
 ACT.coll = () => {
   const ks = ORDALL.filter((k) => CROP[k]), got = ks.filter((k) => st.seeds[k]);
   let h = '<div class="kicker">' + got.length + ' von ' + ks.length + ' Samentüten · ' + Object.keys(st.goals).length + ' von ' + GOALS.length + ' Zielen</div><h2 id="dlgT">Samentüten und Ziele</h2><div class="seeds">';
-  ks.forEach((k) => { const has = st.seeds[k], c = CROP[k], w = WIN[k]; h += '<div class="seed' + (has ? '' : ' no') + '" style="--c:' + (COL[k] || '#8a9a6a') + '"><b>' + (has ? c.n : '???') + '</b>' + (has ? '<span>' + FAM[k] + ' · ' + (isPerennial(k) ? 'mehrjährig' : (SOWN[k] ? 'Aussaat ' : 'Pflanzung ') + fmt(w[0]) + '–' + fmt(w[1])) + '</span><span>Licht: ' + (LD[k] >= 0.8 ? 'volle Sonne' : LD[k] >= 0.5 ? 'sonnig bis halbschattig' : 'verträgt Halbschatten') + '</span><span>' + (SEEDNOTE[k] || '') + '</span><em>seit ' + has + '</em>' : '<span>noch nicht geerntet</span>') + '</div>'; });
+  ks.forEach((k) => { const has = st.seeds[k], c = CROP[k], w = WIN[k]; h += '<div class="seed' + (has ? '' : ' no') + '" style="--c:' + (COL[k] || '#8a9a6a') + '"><b>' + (has ? c.n : '???') + '</b>' + (has ? '<span>' + FAM[k] + ' · ' + (isPerennial(k) ? 'mehrjährig' : (SOWN[k] ? 'Aussaat ' : 'Pflanzung ') + fmt(w[0]) + '–' + fmt(w[1])) + '</span><span>Licht: ' + (LD[k] >= 0.8 ? 'volle Sonne' : LD[k] >= 0.5 ? 'sonnig bis halbschattig' : 'verträgt Halbschatten') + '</span><span>' + (SEEDNOTE[k] || '') + '</span>' + (VAR[k] ? '<span class="vnote">Neue Sorten: ' + VAR[k].map((v) => v.n.replace(/^[^‚]*‚|‘$/g, '')).join(', ') + '</span>' : '') + '<em>seit ' + has + '</em>' : '<span>noch nicht geerntet</span>' + (VAR[k] ? '<span>Die Samentüte bringt ' + VAR[k].length + ' neue ' + (VAR[k].length > 1 ? 'Sorten' : 'Sorte') + '</span>' : '')) + '</div>'; });
   h += '</div><h3>Ziele</h3><ul class="goals">' + GOALS.map(([id, t, ds]) => '<li class="' + (st.goals[id] ? 'yes' : '') + '"><i>' + (st.goals[id] ? '✓' : '') + '</i><div><b>' + t + '</b><span>' + ds + (st.goals[id] ? ' · ' + fmt(st.goals[id][1]) + ' ' + st.goals[id][0] : '') + '</span></div></li>').join('') + '</ul>';
   modal(h);
 };
@@ -46,8 +46,9 @@ const newYear = (quiet) => {
     const key = cellKey(c), fams = [...new Set(c.plan.map((p) => FAM[p.k]).filter(Boolean))];
     HIST[key] = (HIST[key] || []).filter((e) => e[0] > y - 5).concat([[y, fams.join(',')]]);
     CARRY[key] = [y, +c.ns[366].toFixed(2)];
-    c.plan = fixOverlap(c.plan.map((p) => (p.k === 'R' ? mkPhase('R', 1) : mkPhase(p.k, p.a, Object.assign(p.n !== CROP[p.k].n && !/nächstes/.test(p.n) ? { n: p.n } : {}, p.stop != null ? { stop: p.stop } : {})))));
+    c.plan = fixOverlap(c.plan.map((p) => (p.k === 'R' ? mkPhase('R', 1) : mkPhase(p.k, p.a, Object.assign(p.n !== CROP[p.k].n && !/nächstes/.test(p.n) ? { n: p.n } : {}, p.stop != null ? { stop: p.stop } : {}, p.v ? { v: p.v } : {})))));
   });
+  if (st.rotNext) { const m = st.rotNext; st.rotNext = null; if (Object.entries(m).every(([a, b]) => BEDS.some((x) => x.id === a) && BEDS.some((x) => x.id === b))) { applyRot(m); packGarden(); } }
   if (GARD.pile) st.hedgehog = true;
   st.year = y + 1; st.day = 1; st.seen = 1; st.seenY = st.year;
   WX = genWX(st.year, GARD.loc); planVer++; runSim(); drawWheel(); updWheel(); refresh(true); scheduleThumbs(); goal('jahr2'); save();
@@ -68,7 +69,7 @@ const showYear = (y) => {
   else {
     h += '<div class="note">Der Plan wiederholt sich. Dabei steht dieselbe Familie wieder am selben Platz: ' + conf.map(([b, f]) => 'Beet ' + b.id + ' (' + f.join(', ') + ')').join('; ') + '. Das kostet Ertrag durch bodenbürtige Krankheiten.' + ok('belegt') + '</div>';
     const sp = swapPairs(); if (sp.length) h += '<div class="btnrow">' + sp.map(([a, b, n0, n1]) => '<button class="btn ghost" data-swap="' + a.id + '|' + b.id + '">Beet ' + a.id + ' und ' + b.id + ' tauschen (' + n0 + ' → ' + n1 + ' Konflikte)</button>').join('') + '</div>';
-    h += '<div class="note">Oder im Pflanzplan einzelne Felder neu belegen.</div>';
+    h += '<div class="btnrow"><button class="btn" data-x="rotA">Fruchtfolge-Assistent</button></div><div class="note">Oder im Pflanzplan einzelne Felder neu belegen.</div>';
   }
-  modal(h, (el) => el.querySelectorAll('[data-swap]').forEach((bt) => { bt.onclick = () => { const [a, b] = bt.dataset.swap.split('|'); pushUndo(); packGarden(); const A = specOf(a), B = specOf(b), t = A.cells; A.cells = B.cells; B.cells = t; applyGarden(false); dlg.close(); toast('Beet ' + a + ' und ' + b + ' getauscht'); }; }));
+  modal(h, (el) => { const ra = el.querySelector('[data-x=rotA]'); if (ra) ra.onclick = () => ACT.rot(); el.querySelectorAll('[data-swap]').forEach((bt) => { bt.onclick = () => { const [a, b] = bt.dataset.swap.split('|'); pushUndo(); packGarden(); const A = specOf(a), B = specOf(b), t = A.cells; A.cells = B.cells; B.cells = t; applyGarden(false); dlg.close(); toast('Beet ' + a + ' und ' + b + ' getauscht'); }; }); });
 };

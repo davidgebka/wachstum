@@ -12,7 +12,7 @@ const G0 = () => ({
   tree: { x: -3.3, z: 0.1, on: true }, shed: { x: -3.2, z: -2.45 }, heap: { x: 1.05, z: -1.3 },
   beds: [
     { id: 'I', name: 'Hochbeet Süd', x: -1.62, z: 1.0, type: 'hoch', h: 0.25, rows: ROWS },
-    { id: 'II', name: 'Kartoffeln & Kürbis', x: 1.62, z: 1.0, type: 'boden', h: 0.1, wc: 60, n0: 8, minr: 0.06, rows: ['PPPP.Q.M', 'PPPP....', 'PPPP..Q.', 'PPPPM...'] },
+    { id: 'II', name: 'Kartoffeln & Kürbis', x: 1.62, z: 1.0, type: 'boden', h: 0.1, wc: 60, n0: 8, minr: 0.06, rows: ['PPPPM...', 'PPPP..Q.', 'PPPP....', 'PPPP.M..'] },
     { id: 'III', name: 'Erdbeeren & Lauch', x: -1.92, z: -1.2, type: 'boden', h: 0.15, wc: 55, n0: 7, minr: 0.07, rows: ['RRRRRR', 'LLLLLL', 'RMRRMR'] }
   ]
 });
@@ -40,7 +40,7 @@ const sanGard = () => {
     ['wc', 'n0', 'minr'].forEach((k) => { if (b[k] != null) o[k] = fin(b[k], 0.01, 100, undefined); });
     if (b.roof) o.roof = true; if (b.collar) o.collar = true;
     if (Array.isArray(b.rows) && b.rows.every((r) => typeof r === 'string')) o.rows = b.rows;
-    if (Array.isArray(b.cells)) { o.nx = Math.round(fin(b.nx, 1, 24, 4)); o.nz = Math.round(fin(b.nz, 1, 24, 4)); o.cells = b.cells.slice(0, o.nx * o.nz).map((c) => (Array.isArray(c) ? [typeof c[0] === 'string' ? c[0].slice(0, 1) : '.', c[1] ? 1 : 0, Array.isArray(c[2]) ? c[2].filter((p) => Array.isArray(p) && CROP[p[0]] && Number.isFinite(+p[1])).map((p) => (p[2] != null && Number.isFinite(+p[2]) ? [p[0], +p[1], +p[2]] : [p[0], +p[1]])) : [], Array.isArray(c[3]) ? c[3].map((v) => (v == null ? null : fin(v, 1, 366, null))) : 0] : ['.', 0, [], 0])); }
+    if (Array.isArray(b.cells)) { o.nx = Math.round(fin(b.nx, 1, 24, 4)); o.nz = Math.round(fin(b.nz, 1, 24, 4)); o.cells = b.cells.slice(0, o.nx * o.nz).map((c) => (Array.isArray(c) ? [typeof c[0] === 'string' ? c[0].slice(0, 1) : '.', c[1] ? 1 : 0, Array.isArray(c[2]) ? c[2].filter((p) => Array.isArray(p) && CROP[p[0]] && Number.isFinite(+p[1])).map((p) => { const s2 = p[2] != null && Number.isFinite(+p[2]) ? +p[2] : null, v = varOf(p[0], p[3]) ? p[3] : null; return v ? [p[0], +p[1], s2, v] : s2 != null ? [p[0], +p[1], s2] : [p[0], +p[1]]; }) : [], Array.isArray(c[3]) ? c[3].map((v) => (v == null ? null : fin(v, 1, 366, null))) : 0] : ['.', 0, [], 0])); }
     if (!o.rows && !o.cells) { o.nx = 4; o.nz = 3; o.cells = []; }
     return o;
   });
@@ -100,6 +100,12 @@ const genTasks = () => {
     if (!isPerennial(p.k)) add({ a: p.a - 4, e: p.a + 3, b: b.n, c: p.k, t: nm + ' ' + (VERB[p.k] || (SOWN[p.k] ? 'säen' : 'pflanzen')) });
     (TT[p.k] || []).forEach(([a0, o0, a1, o1, t, x]) => add(Object.assign({ a: anc[a0] + o0, e: Math.min(endOf(p), anc[a1] + o1), b: b.n, c: p.k, t }, x || {})));
     if (!NOHARV[p.k]) { const [h0, h1] = p.hw || [p.m, p.e]; add({ a: h0, e: Math.min(h1, endOf(p)), b: b.n, c: p.k, t: HARV[p.k] || nm + ' ernten' }); }
+    if (PRE[p.k] && !isPerennial(p.k) && p.a - PRE[p.k] >= 1) { // Vorkultur im Haus
+      const s = p.a - PRE[p.k];
+      add({ a: s - 3, e: s + 3, b: -1, c: p.k, pre: 1, t: p.k === 'P' ? 'Pflanzkartoffeln hell und kühl vorkeimen' : nm + ' auf der Fensterbank säen' });
+      if (PIK[p.k]) add({ a: s + 14, e: s + 21, b: -1, c: p.k, pre: 1, t: nm + '-Sämlinge pikieren' });
+      if (HARDEN[p.k]) add({ a: p.a - 8, e: p.a - 1, b: -1, c: p.k, pre: 1, t: nm + ' abhärten: tagsüber nach draußen' });
+    }
     const nx = c.plan[pi + 1], e = endOf(p);
     if ((p.k === 'B' || p.k === 'P' || p.k === 'K' || p.k === 'Z') && e < 245 && (!nx || nx.a - e > 25)) add({ a: e - 4, e: e + 8, b: b.n, c: p.k, t: 'Nach ' + (p.k === 'B' ? 'den Buschbohnen' : p.k === 'P' ? 'den Kartoffeln' : p.k === 'Z' ? 'den Zwiebeln' : 'dem Kohlrabi') + ' ist Platz: Nachkultur oder Gründüngung säen' });
   })));

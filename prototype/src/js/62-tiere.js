@@ -4,6 +4,8 @@ const spriteTex = (w, h, draw) => { const c = document.createElement('canvas'); 
 const beeT = spriteTex(64, 64, (g) => { g.fillStyle = 'rgba(255,255,255,0.75)'; g.beginPath(); g.ellipse(24, 20, 11, 7, -0.5, 0, 7); g.ellipse(40, 20, 11, 7, 0.5, 0, 7); g.fill(); g.fillStyle = '#f2b632'; g.beginPath(); g.ellipse(32, 36, 15, 11, 0, 0, 7); g.fill(); g.fillStyle = '#2b2620'; [26, 34].forEach((x) => g.fillRect(x, 26, 4, 20)); g.beginPath(); g.arc(47, 34, 5, 0, 7); g.fill(); });
 const hogT = spriteTex(128, 80, (g) => { g.fillStyle = '#6d5440'; g.beginPath(); g.ellipse(58, 50, 44, 26, 0, Math.PI, 0); g.lineTo(102, 56); g.lineTo(14, 56); g.fill(); g.strokeStyle = '#4b3a2c'; g.lineWidth = 3; for (let q = 0; q < 22; q++) { const a = Math.PI + q / 21 * Math.PI, x = 58 + Math.cos(a) * 40, y = 50 + Math.sin(a) * 23; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * 9, y + Math.sin(a) * 9); g.stroke(); } g.fillStyle = '#c9a77f'; g.beginPath(); g.moveTo(96, 40); g.quadraticCurveTo(122, 48, 118, 56); g.lineTo(92, 58); g.fill(); g.fillStyle = '#222'; g.beginPath(); g.arc(119, 54, 3, 0, 7); g.arc(104, 46, 2.2, 0, 7); g.fill(); g.fillStyle = '#4b3a2c'; [30, 50, 74, 90].forEach((x) => g.fillRect(x, 54, 6, 8)); });
 const BEES = []; for (let q = 0; q < 8; q++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: beeT, transparent: true, depthWrite: false })); s.scale.set(0.075, 0.075, 1); s.visible = false; critG.add(s); BEES.push(s); }
+const ladyT = spriteTex(48, 48, (g) => { g.fillStyle = '#1d1a18'; g.beginPath(); g.arc(24, 12, 6, 0, 7); g.fill(); g.fillStyle = '#d8322a'; g.beginPath(); g.arc(24, 27, 14, 0, 7); g.fill(); g.strokeStyle = '#1d1a18'; g.lineWidth = 2; g.beginPath(); g.moveTo(24, 13); g.lineTo(24, 41); g.stroke(); g.fillStyle = '#1d1a18'; [[17, 22], [31, 22], [16, 33], [32, 33], [24, 18]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 3, 0, 7); g.fill(); }); });
+const LADY = []; for (let q = 0; q < 10; q++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: ladyT, transparent: true, depthWrite: false })); s.scale.set(0.06, 0.06, 1); s.visible = false; critG.add(s); LADY.push(s); }
 const hog = new THREE.Sprite(new THREE.SpriteMaterial({ map: hogT, transparent: true, depthWrite: false })); hog.scale.set(0.34, 0.21, 1); hog.center.set(0.5, 0.1); hog.visible = false; critG.add(hog);
 // Laubhaufen
 const pile = new THREE.Group(); propsG.add(pile);
@@ -16,6 +18,10 @@ const updCritters = (d) => {
   const nb = flowers.length ? Math.min(8, 1 + Math.round(flowers.length / 4)) : 0, warm = WX.tmax[dI(d)] > 12;
   BEES.forEach((b, i) => { b.visible = warm && i < nb && !st.roots; b.userData.f = null; });
   hog.visible = st.hedgehog && d > 85 && d < 305 && !st.roots;
+  // Marienkäfer auf Pflanzen in Beeten mit vielen Nützlingen (nur in der Beetansicht gut zu sehen)
+  let li = 0; const dd = dI(d);
+  if (st.lvl !== 'garden' && !st.roots) BEDS.forEach((b) => { if (!b._ld) return; const n = Math.min(10 - li, Math.round(b._ld[dd] * 12)); const hs = b.cells.filter((c) => c.show && c.look && phaseOf(c, d) && heightOf(c.look) > 0.08); for (let q = 0; q < n && hs.length; q++) { const c = hs[(q * 5 + b.n) % hs.length]; LADY[li].userData = { c, ph: q * 1.7 + b.n }; LADY[li].visible = true; li++; } });
+  for (; li < LADY.length; li++) LADY[li].visible = false;
 };
 const animCritters = (t) => {
   if (flowers.length) BEES.forEach((b, i) => {
@@ -26,6 +32,7 @@ const animCritters = (t) => {
     const wob = Math.sin(t * 0.011 + i) * 0.035, hop = Math.sin(e * Math.PI) * 0.35;
     b.position.set(f0.x + (f1.x - f0.x) * e + wob, y0 + (y1 - y0) * e + hop + Math.sin(t * 0.017 + i * 2) * 0.02, f0.z + (f1.z - f0.z) * e + Math.cos(t * 0.013 + i) * 0.035);
   });
+  LADY.forEach((s) => { if (!s.visible || !s.userData.c) return; const c = s.userData.c, ph = s.userData.ph, h = heightOf(c.look); s.position.set(c.x + Math.sin(t * 0.0004 + ph) * 0.06, c.b.h + h * (0.45 + 0.25 * Math.sin(t * 0.0003 + ph * 2)), c.z + Math.cos(t * 0.0005 + ph) * 0.06); });
   if (hog.visible) {
     // trippelt in einer Schleife zwischen Laubhaufen und Beeten, rastet zwischendurch
     const L = LAWN, cx = pile.position.x, cz = pile.position.z, per = 46000, u = (t % per) / per, a = u * Math.PI * 2, rx = Math.min(1.6, L.w * 0.22), rz = Math.min(1.0, L.d * 0.2);

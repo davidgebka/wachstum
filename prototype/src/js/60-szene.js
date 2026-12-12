@@ -173,6 +173,9 @@ const buildCellMeshes = () => {
 };
 const selRing = (() => { const o = CELL / 2 - 0.006, i = o - 0.018, sh = new THREE.Shape([new THREE.Vector2(-o, -o), new THREE.Vector2(o, -o), new THREE.Vector2(o, o), new THREE.Vector2(-o, o)]); sh.holes.push(new THREE.Path([new THREE.Vector2(-i, -i), new THREE.Vector2(-i, i), new THREE.Vector2(i, i), new THREE.Vector2(i, -i)])); const m = new THREE.Mesh(new THREE.ShapeGeometry(sh), new THREE.MeshBasicMaterial({ color: 0xf06a3f, depthWrite: false })); m.rotation.x = -Math.PI / 2; return m; })();
 scene.add(selRing);
+// Platzbedarf der gewählten Pflanze als Kreis (Fläche wie empfohlener Abstand)
+const spaceRing = new THREE.Mesh(new THREE.RingGeometry(0.94, 1, 56), new THREE.MeshBasicMaterial({ color: 0x2f7a3f, transparent: true, opacity: 0.8, depthWrite: false }));
+spaceRing.rotation.x = -Math.PI / 2; spaceRing.visible = false; scene.add(spaceRing);
 // Sonne
 const sunVec = (s) => new THREE.Vector3(Math.sin(s.az) * Math.cos(s.el), Math.sin(s.el), -Math.cos(s.az) * Math.cos(s.el));
 const sunG = new THREE.Group(); scene.add(sunG); sunG.visible = false;
