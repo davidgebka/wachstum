@@ -1021,7 +1021,26 @@ const COMPAT = [
 ];
 const compat = (x, y) => { if (x === '.' || y === '.') return null; if (x === 'M' || y === 'M') return [1, 'plausibel', 'Ringelblume lockt Nützlinge an']; const e = COMPAT.find((q) => (q[0] === x && q[1] === y) || (q[0] === y && q[1] === x)); return e ? [e[2], e[3], e[4]] : null; };
 // ---------- Zustand ----------
-const S0 = { lvl: 'garden', bed: 0, close: false, day: TODAY, year: Y0, speed: 1 / 60, az: 45, el: 30, ppm: 0, tx: 0, ty: 0.3, tz: -0.1, sel: 2, roots: false, sun: false, soil: false, water: false, health: false, edit: false, gedit: false, seen: TODAY, seenY: Y0, hour: 17, snap: true, strip: true, hedgehog: false, realCal: false, vpick: {}, done: {}, tour: 0, yrs: {}, goals: {}, seeds: {}, brush: null };
+// Figur im Cozy-Modus: nur Aussehen, kein Einfluss auf das Modell
+const CHR = {
+  skin: ['#f3d2b6', '#e2b48f', '#c98e64', '#9c6644', '#6e4630'],
+  hair: ['kurz', 'zopf', 'locken', 'glatze', 'dutt'],
+  hairC: ['#2b1d14', '#5a3a22', '#a8642e', '#d9b45a', '#9a9a9a', '#b8483a'],
+  top: ['#d9773a', '#5a8f4e', '#3f6fa8', '#c9a227', '#b0546e', '#ece4d4'],
+  pants: ['hose', 'latz'], pantsC: ['#3b4f6b', '#6b5a3b', '#4f6b3b', '#7a3b3b'],
+  boots: ['#2f4a2a', '#c9a227', '#7a3b2a', '#333'],
+  hat: ['stroh', 'muetze', 'keiner']
+};
+const CHR0 = { name: 'Gärtnerin', skin: 1, hair: 1, hairC: 2, top: 1, pants: 'latz', pantsC: 0, boots: 0, hat: 'stroh' };
+const sanChr = (o) => {
+  if (!o || typeof o !== 'object') return null;
+  const r = {}, idx = (k, v) => Math.round(fin(v, 0, CHR[k].length - 1, CHR0[k]));
+  r.name = typeof o.name === 'string' ? cleanTxt(o.name, 18).trim() || CHR0.name : CHR0.name;
+  ['skin', 'hair', 'hairC', 'top', 'pantsC', 'boots'].forEach((k) => { r[k] = idx(k, o[k]); });
+  r.pants = CHR.pants.includes(o.pants) ? o.pants : CHR0.pants; r.hat = CHR.hat.includes(o.hat) ? o.hat : CHR0.hat;
+  return r;
+};
+const S0 = { lvl: 'garden', bed: 0, close: false, day: TODAY, year: Y0, speed: 1 / 60, az: 45, el: 30, ppm: 0, tx: 0, ty: 0.3, tz: -0.1, sel: 2, roots: false, sun: false, soil: false, water: false, health: false, edit: false, gedit: false, seen: TODAY, seenY: Y0, hour: 17, snap: true, strip: true, hedgehog: false, realCal: false, vpick: {}, done: {}, tour: 0, yrs: {}, goals: {}, seeds: {}, brush: null, mode: 'plan', chr: null };
 const st = Object.assign({}, S0, HOT.st || {});
 setCalendar(st.realCal);
 let JOUR = (HOT.jour || []).slice();
@@ -1041,7 +1060,7 @@ const loadSaved = () => {
     ACTS = (sv.compost || []).map((e) => ({ t: 'comp', b: OLDID[e.b], d: e.d, y: Y0 })).concat((sv.watering || []).map((e) => ({ t: 'water', b: OLDID[e.b], d: e.d, mm: e.mm || 10, y: Y0 })));
   } else {
     GARD = sv.gard; buildModel(); ACTS = sv.acts || []; CARRY = sv.carry || {}; HIST = sv.hist || {}; JOUR = sv.jour || [];
-    ['year', 'seenY', 'hedgehog', 'tour', 'yrs', 'goals', 'seeds', 'hour', 'realCal', 'done', 'vpick', 'rotNext', 'heap0', 'wheelMin'].forEach((k) => { if (sv.st && sv.st[k] != null) st[k] = sv.st[k]; });
+    ['year', 'seenY', 'hedgehog', 'tour', 'yrs', 'goals', 'seeds', 'hour', 'realCal', 'done', 'vpick', 'rotNext', 'heap0', 'wheelMin', 'mode', 'chr'].forEach((k) => { if (sv.st && sv.st[k] != null) st[k] = sv.st[k]; });
   }
   autoWater = sv.autoWater !== false;
   st.speed = sv.speed != null ? sv.speed : st.speed; st.seen = sv.seen || sv.day || TODAY;
@@ -1066,6 +1085,8 @@ const sanData = () => {
   CARRY = C2; HIST = H2;
   st.year = Math.round(fin(st.year, 2000, 2200, Y0)); st.seenY = Math.round(fin(st.seenY, 2000, 2200, st.year));
   st.realCal = !!st.realCal; st.wheelMin = !!st.wheelMin;
+  // Ansicht, nicht Modell: Modus und Figur ändern nichts an der Simulation
+  st.mode = st.mode === 'cozy' ? 'cozy' : 'plan'; st.chr = sanChr(st.chr);
   Object.keys(REALWX).forEach((k) => { const o = REALWX[k], arr = (a) => (Array.isArray(a) ? a.slice(0, 366).map((v) => (v == null || !Number.isFinite(+v) ? null : Math.max(-60, Math.min(500, +v)))) : []); if (!/^[a-z]{2,12}\d{4}$/.test(k) || !o || typeof o !== 'object') { delete REALWX[k]; return; } REALWX[k] = { rain: arr(o.rain), tmax: arr(o.tmax), tmin: arr(o.tmin), et0: arr(o.et0), hum: arr(o.hum), to: Math.round(fin(o.to, 0, 366, 0)), fc: Math.round(fin(o.fc, 0, 366, 0)) }; });
   ['yrs', 'goals', 'seeds', 'done', 'vpick'].forEach((k) => { if (!st[k] || typeof st[k] !== 'object' || Array.isArray(st[k])) st[k] = {}; });
   Object.keys(st.seeds).forEach((k) => { if (!CROP[k]) delete st.seeds[k]; });
@@ -1079,7 +1100,7 @@ LAT = locNow().lat * Math.PI / 180; WX = genWX(st.year, GARD.loc);
 const snapState = () => ({ st: Object.assign({}, st, { edit: false, gedit: false }), gard: packGarden(), acts: ACTS, autoWater, carry: CARRY, hist: HIST, jour: JOUR, realwx: REALWX });
 const save = () => {
   if (!store) return;
-  try { const s = snapState(); store.setItem(SKEY, JSON.stringify({ v: 2, t: Date.now(), day: st.day, speed: st.speed, seen: st.seen, autoWater, gard: s.gard, acts: ACTS, carry: CARRY, hist: HIST, jour: JOUR, st: { year: st.year, seenY: st.seenY, realCal: st.realCal, done: st.done, vpick: st.vpick, rotNext: st.rotNext, heap0: st.heap0, wheelMin: !!st.wheelMin, hedgehog: st.hedgehog, tour: st.tour, yrs: st.yrs, goals: st.goals, seeds: st.seeds, hour: st.hour } })); } catch (e) { /* voll oder gesperrt */ }
+  try { const s = snapState(); store.setItem(SKEY, JSON.stringify({ v: 2, t: Date.now(), day: st.day, speed: st.speed, seen: st.seen, autoWater, gard: s.gard, acts: ACTS, carry: CARRY, hist: HIST, jour: JOUR, st: { year: st.year, seenY: st.seenY, realCal: st.realCal, done: st.done, vpick: st.vpick, rotNext: st.rotNext, heap0: st.heap0, wheelMin: !!st.wheelMin, mode: st.mode, chr: st.chr, hedgehog: st.hedgehog, tour: st.tour, yrs: st.yrs, goals: st.goals, seeds: st.seeds, hour: st.hour } })); } catch (e) { /* voll oder gesperrt */ }
 };
 window.claude?.hot?.snapshot?.(snapState);
 let cutVer = 0;
@@ -1719,6 +1740,53 @@ $('#vTop').onclick = () => animTo({ el: 90, az: near(st.az, 90, 0) });
 $('#vIso').onclick = () => { animTo({ el: 30, az: near(st.az - 45, 90, 0) + 45 }); scheduleThumbs(500); };
 $('#vFit').onclick = () => (st.lvl === 'garden' ? goGarden() : focusBed(st.bed));
 $('#snap').onclick = (e) => { st.snap = !st.snap; e.currentTarget.setAttribute('aria-pressed', st.snap); };
+// ---------- Modus: Planung oder Cozy ----------
+// Der Modus ist reine Ansicht. Er ändert nur Kamera, Panel und Figur, nie Modelldaten.
+const isCozy = () => st.mode === 'cozy';
+const setUiMode = (m) => {
+  st.mode = m === 'cozy' ? 'cozy' : 'plan';
+  document.body.classList.toggle('cozy', isCozy());
+  if (typeof cozyEnter === 'function') { if (isCozy()) cozyEnter(); else cozyLeave(); }
+  refresh(true); save();
+};
+// ---------- Befehle ----------
+// Alles, was Pflanzpläne, Eingriffe, Beete oder Aufgaben verändert, läuft über diese Befehle.
+// Planungs- und Cozy-Modus rufen dieselben Befehle mit denselben Argumenten auf:
+// so rechnet die Simulation in beiden Modi mit genau denselben Eingaben.
+const today = () => Math.floor(st.day);
+const hasAct = (t, b, d) => ACTS.some((e) => e.t === t && e.b === b && e.d === d && (e.y || Y0) === st.year);
+const CMD = {
+  // Eingriff an einem Beet: comp, water, leaf, slug, fleece, spray
+  act(t, bedId, extra) { const d = today(); if (!hasAct(t, bedId, d)) ACTS.push(Object.assign({ t, b: bedId, d, y: st.year }, t === 'water' ? { mm: 10 } : {}, extra || {})); resim(); },
+  unact(t, bedId, d) { ACTS = ACTS.filter((e) => !(e.b === bedId && e.t === t && e.d === d && (e.y || Y0) === st.year)); resim(); },
+  turnHeap() { if (!ACTS.some((e) => e.t === 'turn' && e.y === st.year)) ACTS.push({ t: 'turn', b: 'heap', d: today(), y: st.year }); resim(); },
+  roof(bedN) { const b = BEDS[bedN]; b.spec.roof = b.roof = !b.roof; resim(); },
+  collar(bedN) { const b = BEDS[bedN]; b.spec.collar = b.collar = !b.collar; resim(); },
+  pile() { GARD.pile = true; placeProps(); resim(); goal('igel0'); },
+  autoWater(on) { autoWater = on == null ? !autoWater : !!on; resim(); },
+  // Tomate ausgeizen
+  cut(k) { const c = cells[k]; [0, 1, 2].forEach((q) => { if (c.look.mask[q] > 0) c.cut[q] = today(); }); cutVer++; refresh(true); scheduleThumbs(); save(); goal('geiz'); },
+  // Feld neu belegen (ab heute oder ganze Saison)
+  plant(k, x, mode) { const c = cells[k], m = mode || edMode(), pl = c && newPlanFor(c, x, m, today()); if (!pl) return false; pushUndo(); setPlan(c, pl, x, m); afterPlan(); goal('plan'); return true; },
+  // Folgekultur anhängen
+  follow(k, x) { const c = cells[k], pl = c && followFor(c, x, today()); if (!pl) return false; pushUndo(); c.plan = pl; c.ch = mainK(c); afterPlan(); goal('folge'); return true; },
+  shift(k, i, dl) { const c = cells[k], p = c.plan[i]; if (!p) return; pushUndo(); c.plan[i] = mkPhase(p.k, p.a + dl, { n: p.n, v: p.v }); afterPlan(); },
+  // laufende Pflanzung abräumen, geplante streichen
+  unplant(k, i) { const c = cells[k], p = c.plan[i], d = today(); if (!p) return; pushUndo(); if (p.a <= d) c.plan[i] = Object.assign({}, p, { stop: d }); else c.plan.splice(i, 1); c.ch = mainK(c); afterPlan(); },
+  variety(k, i, v) { const c = cells[k], p = c.plan[i]; if (!p || (v && !st.seeds[p.k])) return; pushUndo(); c.plan[i] = mkPhase(p.k, p.a, { v, stop: p.stop != null ? p.stop : undefined }); if (v) st.vpick[p.k] = v; else delete st.vpick[p.k]; fixOverlap(c.plan); afterPlan(); },
+  // Aufgabe abhaken oder zurücknehmen; Pflegeaufgaben wirken wie der Eingriff im Feld-Menü
+  task(key, text, bedId, a) {
+    const d = today(), txt = 'Erledigt: ' + text, b = bedId || undefined;
+    if (st.done[key] != null) { const d0 = st.done[key]; delete st.done[key]; const i = JOUR.findIndex((j) => j.t === 'work' && j.y === st.year && j.d === d0 && j.txt === txt); if (i >= 0) JOUR.splice(i, 1); }
+    else {
+      st.done[key] = d; goal('abhaken');
+      const bb = b || (a === 'turn' ? 'heap' : null);
+      if (a && bb && !hasAct(a, bb, d)) { ACTS.push(Object.assign({ t: a, b: bb, d, y: st.year }, a === 'water' ? { mm: 10 } : {})); runSim(); scheduleThumbs(); }
+      JOUR.push({ t: 'work', d, y: st.year, b, txt });
+    }
+    refresh(true); save();
+  }
+};
 // ---------- Modi ----------
 const MODES = { roots: '#mRoots', sun: '#mSun', soil: '#mSoil', water: '#mWater', health: '#mHealth' };
 const setMode = (k, on) => {
@@ -1973,33 +2041,22 @@ const renderPlant = (c, d) => {
 // Klicks im Panel: data-act → Funktion
 const ACT = {
   bed: (el) => focusBed(+el.dataset.bed), close: () => (st.close ? unfocus() : focusCell(st.sel)), garden: () => goGarden(),
-  cut: () => { const c = cells[st.sel]; [0, 1, 2].forEach((q) => { if (c.look.mask[q] > 0) c.cut[q] = Math.floor(st.day); }); cutVer++; refresh(true); scheduleThumbs(); goal('geiz'); },
-  autoW: () => { autoWater = !autoWater; resim(); },
+  cut: () => CMD.cut(st.sel),
+  autoW: () => CMD.autoWater(),
   edit: () => { st.edit = !st.edit; if (!st.edit) st.brush = null; refresh(true); if (st.edit) setTimeout(() => { const e = document.querySelector('.edit'); if (e) e.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 30); },
-  unact: (el) => { const b = cells[st.sel].b.id; ACTS = ACTS.filter((e) => !(e.b === b && e.t === el.dataset.t && e.d === +el.dataset.d && (e.y || Y0) === st.year)); resim(); },
-  roof: () => { const b = cells[st.sel].b; b.spec.roof = b.roof = !b.roof; resim(); },
-  collar: () => { const b = cells[st.sel].b; b.spec.collar = b.collar = !b.collar; resim(); },
-  pile: () => { GARD.pile = true; placeProps(); resim(); goal('igel0'); },
+  unact: (el) => CMD.unact(el.dataset.t, cells[st.sel].b.id, +el.dataset.d),
+  roof: () => CMD.roof(cells[st.sel].b.n),
+  collar: () => CMD.collar(cells[st.sel].b.n),
+  pile: () => CMD.pile(),
   reset: (el) => {
     if (!el.dataset.sure) { el.dataset.sure = 1; el.textContent = 'Wirklich? Garten, Pläne, Tagebuch und Jahre gehen verloren'; return; }
     GARD = G0(); ACTS = []; CARRY = {}; HIST = {}; JOUR = []; autoWater = true; Object.assign(st, { day: TODAY, year: Y0, seen: TODAY, seenY: Y0, edit: false, gedit: false, brush: null, hedgehog: false, yrs: {}, goals: {}, seeds: {} });
     undoStack.length = 0; applyGarden(true);
   }
 };
-const addAct = (t, extra) => { const b = cells[st.sel].b.id, dd = Math.floor(st.day); if (!ACTS.some((e) => e.t === t && e.b === b && e.d === dd && (e.y || Y0) === st.year)) ACTS.push(Object.assign({ t, b, d: dd, y: st.year }, extra || {})); resim(); };
-ACT.taskDone = (el) => {
-  const k = el.dataset.k, d = Math.floor(st.day), txt = 'Erledigt: ' + el.dataset.t, b = el.dataset.b || undefined;
-  if (st.done[k] != null) { const d0 = st.done[k]; delete st.done[k]; const i = JOUR.findIndex((j) => j.t === 'work' && j.y === st.year && j.d === d0 && j.txt === txt); if (i >= 0) JOUR.splice(i, 1); }
-  else {
-    st.done[k] = d; goal('abhaken');
-    const a = el.dataset.a; // Pflegeaufgaben wirken gleich im Modell, wie im Feld-Menü
-    const bb = b || (a === 'turn' ? 'heap' : null);
-    if (a && bb && !ACTS.some((e) => e.t === a && e.b === bb && e.d === d && e.y === st.year)) { ACTS.push(Object.assign({ t: a, b: bb, d, y: st.year }, a === 'water' ? { mm: 10 } : {})); runSim(); scheduleThumbs(); }
-    JOUR.push({ t: 'work', d, y: st.year, b, txt });
-  }
-  refresh(true); save();
-};
-ACT.nextYear = () => newYear(); ACT.fleece = () => addAct('fleece'); ACT.comp = () => addAct('comp'); ACT.water = () => addAct('water', { mm: 10 }); ACT.leaf = () => addAct('leaf'); ACT.slug = () => addAct('slug'); ACT.spray = () => addAct('spray'); ACT.sound = toggleSound; ACT.turnheap = () => { const d = Math.floor(st.day); if (!ACTS.some((e) => e.t === 'turn' && e.y === st.year)) { ACTS.push({ t: 'turn', b: 'heap', d, y: st.year }); } resim(); toast('Kompost umgesetzt: rottet dieses Jahr schneller'); };
+const addAct = (t) => CMD.act(t, cells[st.sel].b.id);
+ACT.taskDone = (el) => CMD.task(el.dataset.k, el.dataset.t, el.dataset.b, el.dataset.a);
+ACT.nextYear = () => newYear(); ACT.fleece = () => addAct('fleece'); ACT.comp = () => addAct('comp'); ACT.water = () => addAct('water'); ACT.leaf = () => addAct('leaf'); ACT.slug = () => addAct('slug'); ACT.spray = () => addAct('spray'); ACT.sound = toggleSound; ACT.turnheap = () => { CMD.turnHeap(); toast('Kompost umgesetzt: rottet dieses Jahr schneller'); };
 const resim = () => { runSim(); refresh(true); scheduleThumbs(); save(); };
 $('#secPlant').addEventListener('change', (e) => { const el = e.target.closest('select[data-act]'); if (el && ACT[el.dataset.act]) ACT[el.dataset.act](el); });
 $('#secPlant').addEventListener('click', (e) => { const el = e.target.closest('[data-act]'); if (!el || el.disabled || el.tagName === 'SELECT') return; const f = ACT[el.dataset.act]; if (f) f(el); });
@@ -2092,12 +2149,12 @@ const editorBox = (c, d) => {
   return h + '</div>';
 };
 const afterPlan = (quick) => { planVer++; runSim(); drawWheel(); updWheel(); refresh(true); scheduleThumbs(); save(); };
-const setPlan = (c, plan, x) => { c.plan = plan; c.cut = [null, null, null]; if (x === '.') c.mulch = true; else if (edMode() === 'season') c.mulch = x === 'R'; c.ch = mainK(c); };
-ACT.plant = (el) => { const c = cells[st.sel], x = el.dataset.ch, pl = newPlanFor(c, x, edMode(), Math.floor(st.day)); if (!pl) return; pushUndo(); setPlan(c, pl, x); afterPlan(); goal('plan'); };
-ACT.follow = (el) => { const c = cells[st.sel], x = el.dataset.ch, pl = followFor(c, x, Math.floor(st.day)); if (!pl) return; pushUndo(); c.plan = pl; c.ch = mainK(c); afterPlan(); goal('folge'); };
-ACT.shift = (el) => { const c = cells[st.sel], i = +el.dataset.i, p = c.plan[i]; pushUndo(); c.plan[i] = mkPhase(p.k, p.a + +el.dataset.dl, { n: p.n, v: p.v }); afterPlan(); };
-ACT.unplant = (el) => { const c = cells[st.sel], i = +el.dataset.i, p = c.plan[i], d = Math.floor(st.day); pushUndo(); if (p.a <= d) c.plan[i] = Object.assign({}, p, { stop: d }); else c.plan.splice(i, 1); c.ch = mainK(c); afterPlan(); };
-ACT.variety = (el) => { const c = cells[st.sel], i = +el.dataset.i, p = c.plan[i], v = el.value || undefined; if (v && !st.seeds[p.k]) return; pushUndo(); c.plan[i] = mkPhase(p.k, p.a, { v, stop: p.stop != null ? p.stop : undefined }); if (v) st.vpick[p.k] = v; else delete st.vpick[p.k]; fixOverlap(c.plan); afterPlan(); };
+const setPlan = (c, plan, x, mode) => { c.plan = plan; c.cut = [null, null, null]; if (x === '.') c.mulch = true; else if ((mode || edMode()) === 'season') c.mulch = x === 'R'; c.ch = mainK(c); };
+ACT.plant = (el) => CMD.plant(st.sel, el.dataset.ch);
+ACT.follow = (el) => CMD.follow(st.sel, el.dataset.ch);
+ACT.shift = (el) => CMD.shift(st.sel, +el.dataset.i, +el.dataset.dl);
+ACT.unplant = (el) => CMD.unplant(st.sel, +el.dataset.i);
+ACT.variety = (el) => CMD.variety(st.sel, +el.dataset.i, el.value || undefined);
 ACT.edmode = (el) => { st.edMode = el.dataset.m; refresh(true); };
 ACT.brush = (el) => { st.brush = st.brush === el.dataset.ch ? null : el.dataset.ch; refresh(true); updBrushBar(); };
 ACT.undo = () => undo();
@@ -2747,6 +2804,11 @@ window.__api = {
   roof: (on) => { BEDS.forEach((b) => { b.roof = on; }); runSim(); },
   yieldAt: (loc, y) => { const o0 = GARD.loc, y0 = st.year; GARD.loc = loc; st.year = y; WX = genWX(y, loc); runSim(); const o = {}; cells.forEach((c) => c.plan.forEach((p, i) => { if (YLD[p.k]) o[p.k] = (o[p.k] || 0) + YLD[p.k] * c.yf[i]; })); GARD.loc = o0; st.year = y0; WX = genWX(y0, o0); runSim(); return o; },
   rooms: () => cells.filter((c) => c.ys && c.plan.some((q) => SPC[q.k])).map((c) => c.b.id + c.i + ',' + c.j + mainK(c) + ' ' + c.ys.map((y) => (y && y.room != null ? (y.room * (SPC[mainK(c)] || 1)).toFixed(1) + '/' + y.p.toFixed(2) : '-')).join(' ')).join('; '),
+  // Gleichheit der Modi: dieselben Befehle ergeben dieselben Modelldaten und dieselbe Simulation
+  cmd: (name, ...args) => CMD[name](...args),
+  uiMode: (m) => setUiMode(m),
+  modelData: () => JSON.stringify({ gard: packGarden(), acts: ACTS, autoWater, carry: CARRY, hist: HIST, jour: JOUR, year: st.year, done: st.done, vpick: st.vpick, rotNext: st.rotNext || null, heap0: st.heap0 || null, seeds: st.seeds, goals: Object.keys(st.goals).sort() }),
+  simHash: () => { let h = 2166136261; const add = (v) => { const s = Number.isFinite(v) ? v.toFixed(6) : String(v); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } }; Object.keys(SIM).sort().forEach((k) => { const a = SIM[k]; if (a && a.length && typeof a[0] === 'number') a.forEach(add); }); cells.forEach((c) => { ['yf', 'ns', 'ws', 'hs', 'vig'].forEach((k) => { const a = c[k]; if (a && a.length) Array.from(a).forEach(add); }); }); if (SIM.heap) ['mat', 'raw'].forEach((k) => SIM.heap[k].forEach(add)); return h.toString(16); },
   open: (k) => ACT[k] && ACT[k](), reset: () => { store && store.removeItem(SKEY); }
 };
 })();

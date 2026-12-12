@@ -81,12 +81,12 @@ const editorBox = (c, d) => {
   return h + '</div>';
 };
 const afterPlan = (quick) => { planVer++; runSim(); drawWheel(); updWheel(); refresh(true); scheduleThumbs(); save(); };
-const setPlan = (c, plan, x) => { c.plan = plan; c.cut = [null, null, null]; if (x === '.') c.mulch = true; else if (edMode() === 'season') c.mulch = x === 'R'; c.ch = mainK(c); };
-ACT.plant = (el) => { const c = cells[st.sel], x = el.dataset.ch, pl = newPlanFor(c, x, edMode(), Math.floor(st.day)); if (!pl) return; pushUndo(); setPlan(c, pl, x); afterPlan(); goal('plan'); };
-ACT.follow = (el) => { const c = cells[st.sel], x = el.dataset.ch, pl = followFor(c, x, Math.floor(st.day)); if (!pl) return; pushUndo(); c.plan = pl; c.ch = mainK(c); afterPlan(); goal('folge'); };
-ACT.shift = (el) => { const c = cells[st.sel], i = +el.dataset.i, p = c.plan[i]; pushUndo(); c.plan[i] = mkPhase(p.k, p.a + +el.dataset.dl, { n: p.n, v: p.v }); afterPlan(); };
-ACT.unplant = (el) => { const c = cells[st.sel], i = +el.dataset.i, p = c.plan[i], d = Math.floor(st.day); pushUndo(); if (p.a <= d) c.plan[i] = Object.assign({}, p, { stop: d }); else c.plan.splice(i, 1); c.ch = mainK(c); afterPlan(); };
-ACT.variety = (el) => { const c = cells[st.sel], i = +el.dataset.i, p = c.plan[i], v = el.value || undefined; if (v && !st.seeds[p.k]) return; pushUndo(); c.plan[i] = mkPhase(p.k, p.a, { v, stop: p.stop != null ? p.stop : undefined }); if (v) st.vpick[p.k] = v; else delete st.vpick[p.k]; fixOverlap(c.plan); afterPlan(); };
+const setPlan = (c, plan, x, mode) => { c.plan = plan; c.cut = [null, null, null]; if (x === '.') c.mulch = true; else if ((mode || edMode()) === 'season') c.mulch = x === 'R'; c.ch = mainK(c); };
+ACT.plant = (el) => CMD.plant(st.sel, el.dataset.ch);
+ACT.follow = (el) => CMD.follow(st.sel, el.dataset.ch);
+ACT.shift = (el) => CMD.shift(st.sel, +el.dataset.i, +el.dataset.dl);
+ACT.unplant = (el) => CMD.unplant(st.sel, +el.dataset.i);
+ACT.variety = (el) => CMD.variety(st.sel, +el.dataset.i, el.value || undefined);
 ACT.edmode = (el) => { st.edMode = el.dataset.m; refresh(true); };
 ACT.brush = (el) => { st.brush = st.brush === el.dataset.ch ? null : el.dataset.ch; refresh(true); updBrushBar(); };
 ACT.undo = () => undo();

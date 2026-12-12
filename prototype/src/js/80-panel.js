@@ -252,33 +252,22 @@ const renderPlant = (c, d) => {
 // Klicks im Panel: data-act → Funktion
 const ACT = {
   bed: (el) => focusBed(+el.dataset.bed), close: () => (st.close ? unfocus() : focusCell(st.sel)), garden: () => goGarden(),
-  cut: () => { const c = cells[st.sel]; [0, 1, 2].forEach((q) => { if (c.look.mask[q] > 0) c.cut[q] = Math.floor(st.day); }); cutVer++; refresh(true); scheduleThumbs(); goal('geiz'); },
-  autoW: () => { autoWater = !autoWater; resim(); },
+  cut: () => CMD.cut(st.sel),
+  autoW: () => CMD.autoWater(),
   edit: () => { st.edit = !st.edit; if (!st.edit) st.brush = null; refresh(true); if (st.edit) setTimeout(() => { const e = document.querySelector('.edit'); if (e) e.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 30); },
-  unact: (el) => { const b = cells[st.sel].b.id; ACTS = ACTS.filter((e) => !(e.b === b && e.t === el.dataset.t && e.d === +el.dataset.d && (e.y || Y0) === st.year)); resim(); },
-  roof: () => { const b = cells[st.sel].b; b.spec.roof = b.roof = !b.roof; resim(); },
-  collar: () => { const b = cells[st.sel].b; b.spec.collar = b.collar = !b.collar; resim(); },
-  pile: () => { GARD.pile = true; placeProps(); resim(); goal('igel0'); },
+  unact: (el) => CMD.unact(el.dataset.t, cells[st.sel].b.id, +el.dataset.d),
+  roof: () => CMD.roof(cells[st.sel].b.n),
+  collar: () => CMD.collar(cells[st.sel].b.n),
+  pile: () => CMD.pile(),
   reset: (el) => {
     if (!el.dataset.sure) { el.dataset.sure = 1; el.textContent = 'Wirklich? Garten, Pläne, Tagebuch und Jahre gehen verloren'; return; }
     GARD = G0(); ACTS = []; CARRY = {}; HIST = {}; JOUR = []; autoWater = true; Object.assign(st, { day: TODAY, year: Y0, seen: TODAY, seenY: Y0, edit: false, gedit: false, brush: null, hedgehog: false, yrs: {}, goals: {}, seeds: {} });
     undoStack.length = 0; applyGarden(true);
   }
 };
-const addAct = (t, extra) => { const b = cells[st.sel].b.id, dd = Math.floor(st.day); if (!ACTS.some((e) => e.t === t && e.b === b && e.d === dd && (e.y || Y0) === st.year)) ACTS.push(Object.assign({ t, b, d: dd, y: st.year }, extra || {})); resim(); };
-ACT.taskDone = (el) => {
-  const k = el.dataset.k, d = Math.floor(st.day), txt = 'Erledigt: ' + el.dataset.t, b = el.dataset.b || undefined;
-  if (st.done[k] != null) { const d0 = st.done[k]; delete st.done[k]; const i = JOUR.findIndex((j) => j.t === 'work' && j.y === st.year && j.d === d0 && j.txt === txt); if (i >= 0) JOUR.splice(i, 1); }
-  else {
-    st.done[k] = d; goal('abhaken');
-    const a = el.dataset.a; // Pflegeaufgaben wirken gleich im Modell, wie im Feld-Menü
-    const bb = b || (a === 'turn' ? 'heap' : null);
-    if (a && bb && !ACTS.some((e) => e.t === a && e.b === bb && e.d === d && e.y === st.year)) { ACTS.push(Object.assign({ t: a, b: bb, d, y: st.year }, a === 'water' ? { mm: 10 } : {})); runSim(); scheduleThumbs(); }
-    JOUR.push({ t: 'work', d, y: st.year, b, txt });
-  }
-  refresh(true); save();
-};
-ACT.nextYear = () => newYear(); ACT.fleece = () => addAct('fleece'); ACT.comp = () => addAct('comp'); ACT.water = () => addAct('water', { mm: 10 }); ACT.leaf = () => addAct('leaf'); ACT.slug = () => addAct('slug'); ACT.spray = () => addAct('spray'); ACT.sound = toggleSound; ACT.turnheap = () => { const d = Math.floor(st.day); if (!ACTS.some((e) => e.t === 'turn' && e.y === st.year)) { ACTS.push({ t: 'turn', b: 'heap', d, y: st.year }); } resim(); toast('Kompost umgesetzt: rottet dieses Jahr schneller'); };
+const addAct = (t) => CMD.act(t, cells[st.sel].b.id);
+ACT.taskDone = (el) => CMD.task(el.dataset.k, el.dataset.t, el.dataset.b, el.dataset.a);
+ACT.nextYear = () => newYear(); ACT.fleece = () => addAct('fleece'); ACT.comp = () => addAct('comp'); ACT.water = () => addAct('water'); ACT.leaf = () => addAct('leaf'); ACT.slug = () => addAct('slug'); ACT.spray = () => addAct('spray'); ACT.sound = toggleSound; ACT.turnheap = () => { CMD.turnHeap(); toast('Kompost umgesetzt: rottet dieses Jahr schneller'); };
 const resim = () => { runSim(); refresh(true); scheduleThumbs(); save(); };
 $('#secPlant').addEventListener('change', (e) => { const el = e.target.closest('select[data-act]'); if (el && ACT[el.dataset.act]) ACT[el.dataset.act](el); });
 $('#secPlant').addEventListener('click', (e) => { const el = e.target.closest('[data-act]'); if (!el || el.disabled || el.tagName === 'SELECT') return; const f = ACT[el.dataset.act]; if (f) f(el); });
