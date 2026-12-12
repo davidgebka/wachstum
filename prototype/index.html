@@ -43,9 +43,31 @@ button:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid var
 .bedLbl small{font-weight:600;color:var(--mute);margin-left:5px}
 .hot{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:17px;border:2px solid #fff;background:var(--acc);color:#fff;font-weight:800;font-size:14px;padding:0;box-shadow:0 3px 10px rgba(224,96,63,.45);display:none}
 #sunBar{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);width:min(420px,calc(100% - 32px));background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:8px 14px;display:none;align-items:center;gap:12px;z-index:2}
-#soilBar{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);width:min(420px,calc(100% - 32px));background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:8px 14px;display:none;flex-direction:column;gap:4px;z-index:2;font-size:12.5px;font-weight:700}
-#soilBar .ramp{height:10px;border-radius:5px;background:linear-gradient(90deg,#f3ead2,#8fbf8a 47%,#2f6e5e)}
-#soilBar .ticks{display:flex;justify-content:space-between;color:var(--mute);font-variant-numeric:tabular-nums}
+#legBar{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);width:min(420px,calc(100% - 32px));background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:8px 14px;display:none;flex-direction:column;gap:4px;z-index:2;font-size:12.5px;font-weight:700}
+#legBar .ramp{height:10px;border-radius:5px}
+#legBar .ticks{display:flex;justify-content:space-between;color:var(--mute);font-variant-numeric:tabular-nums}
+.cands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.cand{display:flex;flex-direction:column;gap:2px;text-align:left;border:1.5px solid var(--line);background:var(--panel);border-radius:12px;padding:7px 9px;min-height:44px}
+.cand[aria-pressed=true]{border-color:var(--acc);background:var(--soft)}
+.cand b{font-size:13.5px;font-weight:800;display:flex;align-items:center;gap:6px}
+.cand b i{width:10px;height:10px;border-radius:3px;flex:none}
+.cand span{font-size:11.5px;color:var(--mute);font-weight:600;line-height:1.3}
+.cand .good{color:var(--ok)}.cand .bad{color:var(--acc-ink)}
+.edit{border:1.5px dashed var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.water{background:var(--soft);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:13.5px}
+.tankbar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.tankbar i{display:block;height:100%;background:#4f8fb8;border-radius:5px}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:10px;border:0;background:none;padding:0;min-height:40px;font-weight:700;text-align:left}
+.switch i{width:44px;height:26px;border-radius:13px;background:var(--line);position:relative;flex:none;transition:background .2s}
+.switch i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:10px;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.switch[aria-pressed=true] i{background:#4f8fb8}.switch[aria-pressed=true] i::after{left:21px}
+dialog#away{border:0;border-radius:20px;padding:0;max-width:min(460px,calc(100vw - 24px));width:100%;background:var(--panel);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog#away::backdrop{background:rgba(20,28,22,.35)}
+#away .in{padding:20px 22px;display:flex;flex-direction:column;gap:12px;max-height:80vh;overflow:auto}
+#away h2{font-size:21px}
+#away .rows{display:flex;flex-direction:column;gap:8px}
+#away .row{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4}
+#away .row i{flex:none;width:28px;height:28px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:14px;font-weight:800;color:#fff}
+#away .warn{color:var(--acc-ink);font-weight:700}
 .plan{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
 .plan span{background:var(--soft);border-radius:10px;padding:2px 4px 2px 9px;display:inline-flex;align-items:center;gap:2px;font-weight:700}
 .plan span button{border:0;background:none;width:28px;height:28px;border-radius:8px;font-weight:800;color:var(--mute)}
@@ -137,7 +159,8 @@ h3{margin:4px 0 0;font-size:14px;font-weight:800}
 <div class="chips">
 <button class="chip" id="mRoots" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v9M12 12c-3 2-4 5-4 9M12 12c3 2 4 5 4 9M12 14v7"/></svg>Wurzeln</button>
 <button class="chip" id="mSun" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Licht</button>
-<button class="chip" id="mSoil" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 7 5 10a5 5 0 0 1-10 0c0-3 2-6 5-10z"/><path d="M10 14.5c.3 1.2 1 2 2.3 2.2"/></svg>Stickstoff</button>
+<button class="chip" id="mSoil" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 4-3 7-8 7z"/><path d="M12 15c0-3-2-6-7-6 0 3 2 6 7 6z"/></svg>Stickstoff</button>
+<button class="chip" id="mWater" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 7 5 10a5 5 0 0 1-10 0c0-3 2-6 5-10z"/></svg>Wasser</button>
 <button class="chip" id="mClose" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M11 8v6M8 11h6"/></svg>Nahansicht</button>
 <button class="chip" id="mStrip" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M9 6v12M15 6v12"/></svg>Zeitstreifen</button>
 </div>
@@ -159,7 +182,7 @@ h3{margin:4px 0 0;font-size:14px;font-weight:800}
 <button class="hot" data-i="0" aria-label="Geiztrieb 1 ausgeizen">1</button>
 <button class="hot" data-i="1" aria-label="Geiztrieb 2 ausgeizen">2</button>
 <button class="hot" data-i="2" aria-label="Geiztrieb 3 ausgeizen">3</button>
-<div id="soilBar" aria-hidden="true"><div>Mineralischer Stickstoff im Boden (Nmin)</div><div class="ramp"></div><div class="ticks"><span>0</span><span>5</span><span>10</span><span>15 g/m² = 150 kg/ha</span></div></div>
+<div id="legBar" aria-hidden="true"><div id="legT"></div><div class="ramp" id="legR"></div><div class="ticks" id="legK"></div></div>
 <div id="sunBar"><label for="sunR">Uhrzeit</label><input type="range" id="sunR" min="5" max="21.5" step="0.25" value="17"><span id="sunT">17:00</span></div>
 <div id="strip" role="group" aria-label="Zeitstreifen: Momentaufnahmen der Saison"></div>
 <div id="nogl">Dieser Browser zeigt kein WebGL. Der Prototyp braucht es für die 3D-Ansicht.</div>
@@ -178,10 +201,11 @@ h3{margin:4px 0 0;font-size:14px;font-weight:800}
 <button data-s="1">1 Tag/Sek</button>
 <button data-s="7">1 Woche/Sek</button>
 </div>
-<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="note">Wachstum stark vereinfacht, Werte sind Beispiele.</span><button class="btn ghost" id="toToday" style="height:38px">Heute</button></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="note" style="min-width:0">Wachstum stark vereinfacht, Werte sind Beispiele.</span><span style="display:flex;gap:6px;flex:none"><button class="btn ghost" id="doAway" style="height:38px">Rückblick</button><button class="btn ghost" id="toToday" style="height:38px">Heute</button></span></div>
 </section>
 </aside>
 </div>
+<dialog id="away" aria-labelledby="awayT"><div class="in" id="awayIn"></div></dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (() => {
@@ -428,79 +452,155 @@ const EV = {
   III: [[100, 'Erdbeeren treiben'], [130, 'Erdbeerblüte'], [168, 'Erdbeerernte'], [205, 'Ausläufer kappen'], [262, 'Lauch wächst'], [325, 'Lauch im Winter']]
 };
 const TASKS = [
-  { a: 118, e: 140, b: 2, t: 'Erdbeeren mit Stroh unterlegen' },
+  { a: 118, e: 140, b: 2, t: 'Erdbeeren mit Stroh unterlegen', c: 'R' },
   { a: 128, e: 135, b: -1, t: 'Eisheiligen: Vlies für die Nacht bereitlegen' },
-  { a: 133, e: 142, b: 0, t: 'Tomaten pflanzen und anbinden' },
-  { a: 140, e: 168, b: 1, t: 'Kartoffeln anhäufeln' },
-  { a: 140, e: 162, b: 0, t: 'Salat ernten' },
-  { a: 145, e: 245, b: 0, t: 'Tomaten ausgeizen', shoots: true },
-  { a: 150, e: 172, b: 0, t: 'Kohlrabi ernten, bevor er holzig wird' },
-  { a: 152, e: 192, b: 2, t: 'Erdbeeren pflücken' },
-  { a: 160, e: 250, b: -1, t: 'Morgens gießen, bei Hitze täglich' },
-  { a: 180, e: 235, b: 2, t: 'Erdbeer-Ausläufer kappen' },
-  { a: 185, e: 226, b: 0, t: 'Buschbohnen alle 2–3 Tage pflücken' },
-  { a: 198, e: 225, b: 1, t: 'Kartoffeln ernten, wenn das Kraut welkt' },
-  { a: 200, e: 275, b: 0, t: 'Tomaten ernten' },
-  { a: 226, e: 236, b: 0, t: 'Phacelia nach den Bohnen säen' },
-  { a: 226, e: 236, b: 1, t: 'Phacelia nach den Kartoffeln säen' },
-  { a: 255, e: 285, b: 1, t: 'Kürbisse ernten, wenn der Stiel verkorkt' },
-  { a: 262, e: 280, b: 0, t: 'Feldsalat säen' },
-  { a: 275, e: 366, b: 2, t: 'Lauch nach Bedarf ernten' }
+  { a: 133, e: 142, b: 0, t: 'Tomaten pflanzen und anbinden', c: 'T' },
+  { a: 140, e: 168, b: 1, t: 'Kartoffeln anhäufeln', c: 'P' },
+  { a: 140, e: 162, b: 0, t: 'Salat ernten', c: 'S' },
+  { a: 145, e: 245, b: 0, t: 'Tomaten ausgeizen', shoots: true, c: 'T' },
+  { a: 150, e: 172, b: 0, t: 'Kohlrabi ernten, bevor er holzig wird', c: 'K' },
+  { a: 152, e: 192, b: 2, t: 'Erdbeeren pflücken', c: 'R' },
+  { a: 180, e: 235, b: 2, t: 'Erdbeer-Ausläufer kappen', c: 'R' },
+  { a: 185, e: 226, b: 0, t: 'Buschbohnen alle 2–3 Tage pflücken', c: 'B' },
+  { a: 198, e: 225, b: 1, t: 'Kartoffeln ernten, wenn das Kraut welkt', c: 'P' },
+  { a: 200, e: 275, b: 0, t: 'Tomaten ernten', c: 'T' },
+  { a: 226, e: 236, b: 0, t: 'Phacelia nach den Bohnen säen', c: 'B' },
+  { a: 226, e: 236, b: 1, t: 'Phacelia nach den Kartoffeln säen', c: 'P' },
+  { a: 255, e: 285, b: 1, t: 'Kürbisse ernten, wenn der Stiel verkorkt', c: 'Q' },
+  { a: 262, e: 280, b: 0, t: 'Feldsalat säen', c: 'S' },
+  { a: 275, e: 366, b: 2, t: 'Lauch nach Bedarf ernten', c: 'L' }
 ];
-// ---------- Stickstoff ----------
-// Gesamtaufnahme je Saison in kg N/ha (Größenordnung aus Düngeempfehlungen für Gemüse), Anteil aus Luftstickstoff bei Leguminosen,
-// Wurzelreichweite in Nachbarzellen. Das Modell ist stark vereinfacht: Mineralisierung nach Wärme, Aufnahme nach Wachstum,
-// geteilter Wurzelraum, Erntereste der Bohne, Auswaschung auf nacktem Boden im Herbst.
+// ---------- Simulation: Stickstoff und Wasser ----------
+// Stark vereinfachtes Tagesmodell ab Mitte März, je Rasterzelle (0,09 m²).
+// Stickstoff: Gesamtaufnahme je Saison in kg N/ha (Größenordnung aus Düngeempfehlungen), Mineralisierung nach Wärme,
+// Aufnahme nach Wachstum aus dem eigenen und den Nachbarfeldern (Wurzelreichweite), Erntereste der Bohne,
+// Auswaschung mit dem Sickerwasser.
+// Wasser: Bodenspeicher je Feld (nutzbare Feldkapazität), Regen, Verdunstung nach ET0 mal Kc (FAO-56-Größenordnung),
+// Trockenstress unter 45 % Füllung, Gießen von Hand oder automatisch, Regentonne am Schuppendach.
 const NUP = { T: 200, b: 80, M: 60, B: 110, B2: 110, B2p: 110, K: 180, E: 120, C: 110, Z: 110, S: 90, F: 50, G: 80, P: 150, Q: 190, R: 90, L: 160 };
 const NFIX = { B: 0.65 };
 const SPREAD = { T: 0.45, Q: 0.7, P: 0.35, K: 0.2, B: 0.25, G: 0.3, E: 0.2, L: 0.15, R: 0.2, M: 0.2 };
-const N0 = [12, 8, 7], NSTART = 75;
-let compost = (window.claude?.hot?.data?.compost || []).slice(), nVer = 0;
+const KC = { T: 1.15, b: 0.9, M: 0.9, B: 1.05, K: 1.0, E: 0.95, C: 1.0, Z: 0.9, S: 0.95, F: 0.8, G: 0.9, P: 1.1, Q: 1.0, R: 0.85, L: 1.0 };
+const N0 = [12, 8, 7], WC = [40, 60, 55], NSTART = 75, CELLA = CELL * CELL, TANK = 300, ROOF = 9;
+const MINR = [0.11, 0.06, 0.07]; // g N/m² und Tag im Hochsommer: Hochbeet mit Kompostfüllung mineralisiert mehr
+const DRY = [188, 206];
+// Beispiel-Wetterjahr für Ulm: rund 800 mm Regen, Hitzewelle Anfang Juli
+const WX = (() => {
+  seed = 2026; const rain = new Float32Array(368), et0 = new Float32Array(368), tmax = new Float32Array(368);
+  for (let d = 1; d <= 366; d++) {
+    const s = Math.sin(2 * Math.PI * (d - 110) / 365), dry = d >= DRY[0] && d <= DRY[1], a = rnd(), b2 = rnd(), c2 = rnd();
+    rain[d] = !dry && a < 0.36 + 0.06 * s ? -Math.log(1 - b2 * 0.995) * (4.2 + 2.8 * Math.max(0, s)) : 0;
+    et0[d] = (0.5 + 3.7 * Math.pow(Math.max(0, Math.sin(2 * Math.PI * (d - 85) / 365)), 1.3)) * (dry ? 1.3 : 1) * (rain[d] > 2 ? 0.7 : 1);
+    tmax[d] = 13 + 11 * s + (dry ? 6 : 0) + (c2 - 0.5) * 5 - (rain[d] > 2 ? 3 : 0);
+  }
+  return { rain, et0, tmax };
+})();
+const HOT = window.claude?.hot?.data || {};
+let compost = (HOT.compost || []).slice(), watering = (HOT.watering || []).slice(), autoWater = HOT.autoWater != null ? HOT.autoWater : true, simVer = 0, SIM = null;
 cells.forEach((c) => { c.nb = []; c.b.cells.forEach((o) => { const di = Math.abs(o.i - c.i), dj = Math.abs(o.j - c.j); if (o !== c && di <= 1 && dj <= 1) c.nb.push([o, di && dj ? 1.41 : 1]); }); });
-const runN = () => {
-  const N = cells.map((c) => N0[c.b.n]), pool = cells.map(() => 0);
-  cells.forEach((c) => { c.ns = new Float32Array(367); c.nst = new Float32Array(367).fill(1); c.pa = PLAN[c.ch].map(() => ({ dem: 0, got: 0 })); });
+const runSim = (dry) => {
+  const n = cells.length, N = cells.map((c) => N0[c.b.n]), pool = new Float32Array(n), W = cells.map((c) => WC[c.b.n] * 0.8);
+  const pa = cells.map((c) => PLAN[c.ch].map(() => ({ w: 0, s: 0 })));
+  let ns, nst, ws, wst, tankA, tapA, fromA;
+  if (!dry) { ns = cells.map(() => new Float32Array(368)); nst = cells.map(() => new Float32Array(368).fill(1)); ws = cells.map(() => new Float32Array(368)); wst = cells.map(() => new Float32Array(368).fill(1)); tankA = new Float32Array(368); tapA = new Float32Array(368); fromA = new Float32Array(368); }
+  let tank = 160, tapSum = 0, fromSum = 0;
+  const give = (b, mm) => { let add = 0; b.cells.forEach((c) => { W[c.k] += mm; add += mm * CELLA; }); const ft = Math.min(tank, add); tank -= ft; fromSum += ft; tapSum += add - ft; };
   for (let d = NSTART; d <= 366; d++) {
-    const tf = Math.max(0, Math.sin(2 * Math.PI * (d - 100) / 365));
+    const tf = Math.max(0, Math.sin(2 * Math.PI * (d - 100) / 365)), rain = WX.rain[d], et0 = WX.et0[d];
+    tank = Math.min(TANK, tank + rain * ROOF * 0.9);
     compost.forEach((e) => { if (e.d === d) BEDS[e.b].cells.forEach((c) => { pool[c.k] += 6; }); });
-    cells.forEach((c) => { const rel = pool[c.k] * 0.045; pool[c.k] -= rel; N[c.k] += 0.05 * tf + rel; });
-    cells.forEach((c) => {
-      const pi = PLAN[c.ch].findIndex((p) => d >= p.a && d < p.e); if (pi < 0) return;
-      const p = PLAN[c.ch][pi], k = p.k || c.ch, tot = (NUP[k] || 80) / 10 * (1 - (NFIX[k] || 0));
-      const dd = tot * (SS(p.a, p.m, d + 1) - SS(p.a, p.m, d)) + (d >= p.m ? tot * 0.002 : 0); if (dd <= 0) return;
-      const sp = SPREAD[k] != null ? SPREAD[k] : 0.12, src = [[c, 1]].concat(c.nb.map(([o, di]) => [o, sp / di]));
-      let cap = 0; src.forEach(([o, w]) => { cap += w * N[o.k]; });
-      const take = Math.min(dd, cap * 0.06);
-      if (cap > 0) src.forEach(([o, w]) => { N[o.k] -= take * w * N[o.k] / cap; });
-      c.nst[d] = take / dd;
-      if (d < p.m + 10) { c.pa[pi].dem += dd; c.pa[pi].got += take; }
+    for (let q = 0; q < n; q++) { const rel = pool[q] * 0.045; pool[q] -= rel; N[q] += MINR[cells[q].b.n] * tf + rel; W[q] += rain; }
+    // Wasser gleicht sich seitlich etwas aus (Kapillarität, Wurzeln greifen über)
+    const W2 = W.slice(); cells.forEach((c) => { let s = 0, k = 0; c.nb.forEach(([o, di]) => { if (di < 1.2) { s += W2[o.k]; k++; } }); if (k) W[c.k] += 0.18 * (s / k - W2[c.k]); });
+    watering.forEach((e) => { if (e.d === d) give(BEDS[e.b], e.mm); });
+    if (autoWater) BEDS.forEach((b) => {
+      const cap = WC[b.n], pl = b.cells.filter((c) => phaseOf(c.ch, d)); if (!pl.length) return;
+      let m = 0, lo = 1e9; pl.forEach((c) => { m += W[c.k]; lo = Math.min(lo, W[c.k]); }); m /= pl.length;
+      if (m < 0.42 * cap || lo < 0.3 * cap) give(b, Math.max(0.1 * cap, 0.85 * cap - m));
     });
+    cells.forEach((c) => {
+      const cap = WC[c.b.n], pi = PLAN[c.ch].findIndex((p) => d >= p.a && d < p.e);
+      if (pi < 0) { const ev = et0 * (c.ch === '.' ? 0.15 : 0.35) * Math.min(1, W[c.k] / (0.5 * cap)); W[c.k] = Math.max(0, W[c.k] - ev); return; }
+      const p = PLAN[c.ch][pi], k = p.k || c.ch, kb = k === 'B2' || k === 'B2p' ? 'B' : k, g = SS(p.a, p.m, d);
+      const sw = Math.min(1, W[c.k] / (0.45 * cap)), kc = (c.ch === 'R' ? 0.2 : 0.3) + ((KC[kb] || 0.9) - 0.3) * g;
+      W[c.k] = Math.max(0, W[c.k] - et0 * kc * Math.max(0.2, sw));
+      const tot = (NUP[kb] || 80) / 10 * (1 - (NFIX[kb] || 0)), gr = SS(p.a, p.m, d + 1) - g, dd = tot * gr + (d >= p.m ? tot * 0.002 : 0);
+      let sN = 1;
+      if (dd > 0) {
+        const sp = SPREAD[kb] != null ? SPREAD[kb] : 0.12; let capN = N[c.k]; c.nb.forEach(([o, di]) => { capN += sp / di * N[o.k]; });
+        const take = Math.min(dd, capN * 0.06 * (0.5 + 0.5 * sw));
+        if (capN > 0) { N[c.k] -= take * N[c.k] / capN; c.nb.forEach(([o, di]) => { N[o.k] -= take * sp / di * N[o.k] / capN; }); }
+        sN = kb === 'B' ? 1 : take / dd;
+      }
+      if (!dry) { nst[c.k][d] = sN; wst[c.k][d] = sw; }
+      if (d < p.m + 10) { const w = gr + 0.002; pa[c.k][pi].w += w; pa[c.k][pi].s += w * sN * sw; }
+    });
+    for (let q = 0; q < n; q++) { const cap = WC[cells[q].b.n]; if (W[q] > cap) { const ex = W[q] - cap; W[q] = cap; N[q] -= N[q] * Math.min(0.6, ex * 0.01); } }
     cells.forEach((c) => PLAN[c.ch].forEach((p) => {
       const k = p.k || c.ch;
-      if (d === p.e && (k === 'B')) { N[c.k] += 2.5; c.nb.forEach(([o]) => { N[o.k] += 0.5; }); }
+      if (d === p.e && k === 'B') { N[c.k] += 2.5; c.nb.forEach(([o]) => { N[o.k] += 0.5; }); }
       if (d === p.e && k === 'G') N[c.k] += 1.5;
     }));
-    if (d >= 275) cells.forEach((c) => { N[c.k] *= phaseOf(c.ch, d) ? 0.996 : 0.985; });
-    cells.forEach((c) => { c.ns[d] = N[c.k]; });
+    if (!dry) { for (let q = 0; q < n; q++) { ns[q][d] = N[q]; ws[q][d] = W[q]; } tankA[d] = tank; tapA[d] = tapSum; fromA[d] = fromSum; }
   }
-  cells.forEach((c) => { for (let d = 0; d < NSTART; d++) c.ns[d] = c.ns[NSTART]; c.yf = c.pa.map((q) => (q.dem > 0 ? 0.55 + 0.45 * Math.min(1, q.got / q.dem) : 1)); });
-  nVer++;
+  const yf = pa.map((arr) => arr.map((q) => (q.w > 0 ? 0.5 + 0.5 * q.s / q.w : 1)));
+  if (dry) return yf;
+  cells.forEach((c, q) => { for (let d = 0; d < NSTART; d++) { ns[q][d] = ns[q][NSTART]; ws[q][d] = ws[q][NSTART]; } c.ns = ns[q]; c.nst = nst[q]; c.ws = ws[q]; c.wst = wst[q]; c.yf = yf[q]; });
+  for (let d = 0; d < NSTART; d++) { tankA[d] = 160; }
+  SIM = { tank: tankA, tap: tapA, from: fromA };
+  simVer++;
+  return yf;
 };
-const nAt = (c, d) => c.ns[Math.max(1, Math.min(366, Math.floor(d)))];
-const stressAt = (c, d, w) => { let s = 0, n = 0; for (let q = Math.floor(d) - (w || 10); q <= Math.floor(d); q++) { if (q < 1 || q > 366) continue; s += c.nst[q]; n++; } return n ? s / n : 1; };
+const dI = (d) => Math.max(1, Math.min(366, Math.floor(d)));
+const nAt = (c, d) => c.ns[dI(d)];
+const wAt = (c, d) => c.ws[dI(d)] / WC[c.b.n];
+const avgOf = (arr, d, w) => { let s = 0, k = 0; for (let q = Math.floor(d) - (w || 10); q <= Math.floor(d); q++) { if (q < 1 || q > 366) continue; s += arr[q]; k++; } return k ? s / k : 1; };
+const stressAt = (c, d, w) => avgOf(c.nst, d, w);
+const wstressAt = (c, d, w) => avgOf(c.wst, d, w);
 const nCol = (v) => (v < 7 ? lerpC('#f3ead2', '#8fbf8a', v / 7) : lerpC('#8fbf8a', '#2f6e5e', (v - 7) / 8));
+const wCol = (f) => (f < 0.5 ? lerpC('#efe1c6', '#9cc4d8', f / 0.5) : lerpC('#9cc4d8', '#2d6d9c', (f - 0.5) / 0.5));
 const NPALE = { leaf: '#a8c27c', leaf2: '#8dab66', leaf3: '#dbe6a8', leaf4: '#a9b88f' };
-runN();
+const DRYPAL = { leaf: '#93a37e', leaf2: '#7b8c68', leaf3: '#c4caa2', leaf4: '#9aa38f', stem: '#6f7c58' };
+const mainPi = (c) => Math.max(0, PLAN[c.ch].findIndex((p) => YLD[p.k || c.ch]));
+// Mischkultur: symmetrische Paare, Bewertung und Beleglage
+const COMPAT = [
+  ['T', 'P', -1, 'belegt', 'gleiche Kraut- und Braunfäule'], ['T', 'b', 1, 'Überlieferung', ''], ['T', 'C', 1, 'Überlieferung', ''], ['T', 'S', 1, 'Überlieferung', ''], ['T', 'Q', -1, 'plausibel', 'zwei Starkzehrer, Kürbis überwuchert'],
+  ['B', 'Z', -1, 'Überlieferung', ''], ['B', 'L', -1, 'Überlieferung', ''], ['B', 'K', 1, 'Überlieferung', ''], ['B', 'S', 1, 'Überlieferung', ''], ['B', 'Q', 1, 'plausibel', 'Bohne bindet N, Kürbis bedeckt den Boden'], ['B', 'P', 1, 'Überlieferung', ''],
+  ['C', 'Z', 1, 'schwach', 'Duft soll Möhren- und Zwiebelfliege verwirren'], ['C', 'L', 1, 'schwach', ''], ['K', 'S', 1, 'Überlieferung', ''], ['K', 'R', -1, 'Überlieferung', ''], ['K', 'K', -1, 'belegt', 'Kohl neben Kohl fördert Kohlhernie und Schädlinge'],
+  ['R', 'L', 1, 'Überlieferung', ''], ['R', 'Z', 1, 'Überlieferung', ''], ['P', 'Q', -1, 'Überlieferung', ''], ['S', 'Z', 1, 'Überlieferung', '']
+];
+const compat = (x, y) => { if (x === '.' || y === '.') return null; if (x === 'M' || y === 'M') return [1, 'plausibel', 'Ringelblume lockt Nützlinge an']; const e = COMPAT.find((q) => (q[0] === x && q[1] === y) || (q[0] === y && q[1] === x)); return e ? [e[2], e[3], e[4]] : null; };
 // ---------- Zustand ----------
-const S0 = { lvl: 'garden', bed: 0, close: false, day: TODAY, speed: 1 / 60, az: 45, el: 30, ppm: 0, tx: 0, ty: 0.3, tz: -0.1, sel: 2, roots: false, sun: false, soil: false, hour: 17, snap: true, strip: true };
+const S0 = { lvl: 'garden', bed: 0, close: false, day: TODAY, speed: 1 / 60, az: 45, el: 30, ppm: 0, tx: 0, ty: 0.3, tz: -0.1, sel: 2, roots: false, sun: false, soil: false, water: false, edit: false, seen: TODAY, hour: 17, snap: true, strip: true };
 const st = Object.assign({}, S0, window.claude?.hot?.data?.st || {});
 if (window.claude?.hot?.data?.cuts) window.claude.hot.data.cuts.forEach((c, k) => { if (cells[k]) cells[k].cut = c; });
-window.claude?.hot?.snapshot?.(() => ({ st, cuts: cells.map((c) => c.cut), compost }));
+if (HOT.rows) HOT.rows.forEach((r, n) => r.split('').forEach((ch, q) => { if (BEDS[n].cells[q] && PLAN[ch]) BEDS[n].cells[q].ch = ch; }));
+// Speichern zwischen Besuchen (falls der Browser es erlaubt)
+const SKEY = 'wachstum-prototyp-v1';
+const store = (() => { try { const ls = window.localStorage; ls.setItem(SKEY + '-t', '1'); ls.removeItem(SKEY + '-t'); return ls; } catch (e) { return null; } })();
+const rowsNow = () => BEDS.map((b) => b.cells.map((c) => c.ch).join(''));
+let awayFrom = null;
+const loadSaved = () => {
+  if (!store || HOT.st) return;
+  let sv = null; try { sv = JSON.parse(store.getItem(SKEY) || 'null'); } catch (e) { sv = null; }
+  if (!sv || sv.v !== 1) return;
+  (sv.rows || []).forEach((r, n) => r.split('').forEach((ch, q) => { if (BEDS[n] && BEDS[n].cells[q] && PLAN[ch]) BEDS[n].cells[q].ch = ch; }));
+  (sv.cuts || []).forEach((c, k) => { if (cells[k] && Array.isArray(c)) cells[k].cut = c; });
+  compost = sv.compost || []; watering = sv.watering || []; autoWater = sv.autoWater !== false;
+  st.speed = sv.speed != null ? sv.speed : st.speed; st.seen = sv.seen || sv.day || TODAY;
+  const away = st.speed > 0 ? (Date.now() - sv.t) / 1000 * st.speed : 0;
+  st.day = Math.min(365, (sv.day || TODAY) + Math.min(away, 120));
+  if (Math.floor(st.day) - Math.floor(sv.day || TODAY) >= 2) awayFrom = Math.floor(sv.day || TODAY);
+};
+loadSaved();
+const save = () => { if (!store) return; try { store.setItem(SKEY, JSON.stringify({ v: 1, t: Date.now(), day: st.day, speed: st.speed, seen: st.seen, rows: rowsNow(), cuts: cells.map((c) => c.cut), compost, watering, autoWater })); } catch (e) { /* voll oder gesperrt */ } };
+runSim();
+window.claude?.hot?.snapshot?.(() => ({ st, cuts: cells.map((c) => c.cut), compost, watering, autoWater, rows: rowsNow() }));
 let cutVer = 0;
 // ---------- Pflanzenbild je Tag ----------
 const shootState = (c, d, k) => { const born = 128 + k * 4, cut = c.cut[k]; const start = cut != null && d >= cut ? cut : born; const age = d - start; return age < 6 ? 0 : age < 38 ? 1 : 2; };
 const OVER = { E: { leaf: '#b5cf62', leaf2: '#93b84a', leaf3: '#e2eda0' }, F: { leaf: '#4f8a4a', leaf2: '#3b7040', leaf3: '#7fb06a' }, Py: { leaf: '#b8b25e', leaf2: '#9b984e', leaf3: '#d8d08a', stem: '#8f8a4a' } };
-const lookOf = (c, d) => { const lk = lookOf0(c, d); if (lk && !lk.ov && (lk.p.k || c.ch) !== 'B' && stressAt(c, d, 12) < 0.72) { lk.ov = NPALE; lk.key += 'n'; } return lk; };
+const lookOf = (c, d) => { const lk = lookOf0(c, d); if (!lk || lk.ov) return lk; if (wstressAt(c, d, 6) < 0.6) { lk.ov = DRYPAL; lk.key += 'w'; lk.droop = 0.9; } else if ((lk.p.k || c.ch) !== 'B' && stressAt(c, d, 12) < 0.72) { lk.ov = NPALE; lk.key += 'n'; } return lk; };
 const lookOf0 = (c, d) => {
   const p = phaseOf(c.ch, d); if (!p) return null;
   const k = p.k || c.ch, g = SS(p.a, p.m, d), sc = p.s0 + (p.s1 - p.s0) * g;
@@ -625,8 +725,17 @@ const branches = new THREE.Group(); branches.position.y = 1.6; treeG.add(branche
 const appleM = lam(0xd8402e); const apples = new THREE.Group(); crown.add(apples);
 seed = 31; for (let q = 0; q < 14; q++) { const th = rnd() * Math.PI * 2, ph = 0.3 + rnd() * 1.6, v = new THREE.Vector3(Math.cos(th) * Math.sin(ph), Math.cos(ph) * 0.8, Math.sin(th) * Math.sin(ph)).multiplyScalar(0.9); const m = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), appleM); m.position.copy(v); apples.add(m); }
 const compM = lam(0xffffff, { map: woodT }), heap = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.65, 0.85), [compM, compM, lam(0x5a4331), compM, compM, compM]); heap.position.set(1.05, 0.325, -1.3); propsG.add(heap);
-const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.24, 0.8, 20), [lam(0x5f8790), lam(0x3f5f68), lam(0x5f8790)]); barrel.position.set(2.35, 0.4, -1.05); propsG.add(barrel);
-const barrelTop = new THREE.Mesh(new THREE.CircleGeometry(0.23, 20), lam(0x3c6c8a)); barrelTop.rotation.x = -Math.PI / 2; barrelTop.position.set(2.35, 0.79, -1.05); propsG.add(barrelTop);
+const SHED = { x: -3.2, z: -2.45 }, BARREL = { x: -2.38, z: -2.35 };
+const shedG = new THREE.Group(); shedG.position.set(SHED.x, 0, SHED.z); propsG.add(shedG);
+const shedM = lam(0xffffff, { map: woodT });
+const shedBox = new THREE.Mesh(new THREE.BoxGeometry(1.0, 1.15, 0.8), shedM); shedBox.position.y = 0.575; shedG.add(shedBox);
+const roofS = new THREE.Shape([new THREE.Vector2(-0.62, 0), new THREE.Vector2(0.62, 0), new THREE.Vector2(0, 0.42)]);
+const roofGeo = new THREE.ExtrudeGeometry(roofS, { depth: 0.96, bevelEnabled: false }); roofGeo.translate(0, 1.15, -0.48);
+const roof = new THREE.Mesh(roofGeo, lam(0x9c5b45)); shedG.add(roof);
+const door = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.85, 0.02), lam(0x7d5a3c)); door.position.set(-0.18, 0.43, 0.41); shedG.add(door);
+const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.3, 8), lam(0x8a8f8c)); pipe.position.set(BARREL.x - SHED.x - 0.2, 1.0, BARREL.z - SHED.z); shedG.add(pipe);
+const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.24, 0.8, 20), [lam(0x5f8790), lam(0x3f5f68), lam(0x5f8790)]); barrel.position.set(BARREL.x, 0.4, BARREL.z); propsG.add(barrel);
+const barrelTop = new THREE.Mesh(new THREE.CircleGeometry(0.23, 20), lam(0x3c6c8a)); barrelTop.rotation.x = -Math.PI / 2; barrelTop.position.set(BARREL.x, 0.79, BARREL.z); propsG.add(barrelTop);
 const treeLook = (d) => {
   if (d < 100 || d > 318) return null;
   const C = [[100, '#c3d6a0'], [110, '#f4e3ea'], [126, '#f2e6ea'], [140, '#7aa860'], [262, '#6e9e58'], [292, '#cf9f45'], [318, '#bd7238']];
@@ -661,10 +770,12 @@ const drawSoil = (b, big) => {
     if (c.ch === '.' || c.ch === 'R') f = (c.i + c.j) % 2 ? '#c8ad74' : '#cfb47b';
     if (st.sun && sunHours) { const h = sunHours[c.k]; f = lerpC('#5b4a3e', '#e7b443', cl01((h - 6) / 8)); }
     if (st.soil) f = nCol(nAt(c, st.day));
+    if (st.water) f = wCol(wAt(c, st.day));
     g.fillStyle = f; g.fillRect(x, y, w, w);
-    if ((c.ch === '.' || c.ch === 'R') && !(st.sun && sunHours) && !st.soil) { g.strokeStyle = 'rgba(150,115,60,0.55)'; g.lineWidth = 3; seed = 3 + c.k; for (let q = 0; q < 14; q++) { const px = x + rnd() * w, py = y + rnd() * w, a = rnd() * Math.PI; g.beginPath(); g.moveTo(px, py); g.lineTo(px + Math.cos(a) * 22, py + Math.sin(a) * 22); g.stroke(); } }
+    if ((c.ch === '.' || c.ch === 'R') && !(st.sun && sunHours) && !st.soil && !st.water) { g.strokeStyle = 'rgba(150,115,60,0.55)'; g.lineWidth = 3; seed = 3 + c.k; for (let q = 0; q < 14; q++) { const px = x + rnd() * w, py = y + rnd() * w, a = rnd() * Math.PI; g.beginPath(); g.moveTo(px, py); g.lineTo(px + Math.cos(a) * 22, py + Math.sin(a) * 22); g.stroke(); } }
     if (st.sun && shadeNow && shadeNow[c.k]) { g.fillStyle = 'rgba(30,30,50,0.38)'; g.fillRect(x, y, w, w); }
     g.strokeStyle = 'rgba(255,240,220,0.16)'; g.lineWidth = 3; g.strokeRect(x + 1.5, y + 1.5, w - 3, w - 3);
+    if (st.water && big) { const v = wAt(c, st.day); g.fillStyle = v > 0.55 ? 'rgba(255,255,255,0.92)' : 'rgba(30,40,30,0.8)'; g.font = '700 26px Manrope, sans-serif'; g.textAlign = 'left'; g.fillText(Math.round(v * 100) + ' %', x + 10, y + w - 12); }
     if (st.soil && big) { const v = nAt(c, st.day); g.fillStyle = v > 9 ? 'rgba(255,255,255,0.92)' : 'rgba(30,40,30,0.8)'; g.font = '700 26px Manrope, sans-serif'; g.textAlign = 'left'; g.fillText(v.toFixed(1).replace('.', ','), x + 10, y + w - 12); }
     if (st.sun && sunHours && big) { g.fillStyle = 'rgba(255,255,255,0.92)'; g.font = '700 26px Manrope, sans-serif'; g.textAlign = 'left'; g.fillText(sunHours[c.k].toFixed(1).replace('.', ',') + ' h', x + 10, y + w - 12); }
   });
@@ -750,7 +861,8 @@ const fadeMats = (obj) => { const out = []; obj.traverse((o) => { if (o.material
 const FADERS = [
   { c: new THREE.Vector3(TREE.x, 1.5, TREE.z), r: 1.25, mats: fadeMats(treeG), f: 1 },
   { c: heap.position, r: 0.6, mats: fadeMats(heap), f: 1 },
-  { c: new THREE.Vector3(2.35, 0.4, -1.05), r: 0.45, mats: fadeMats(barrel).concat(fadeMats(barrelTop)), f: 1 }
+  { c: new THREE.Vector3(BARREL.x, 0.4, BARREL.z), r: 0.45, mats: fadeMats(barrel).concat(fadeMats(barrelTop)), f: 1 },
+  { c: new THREE.Vector3(SHED.x, 1.0, SHED.z), r: 1.0, mats: fadeMats(shedG), f: 1 }
 ];
 BEDS.forEach((b) => { b.fade = 1; b.fadeMats = [lam(0xffffff, { map: woodT }), lam(0xd9b88a)]; b.box.material = [0, 0, 1, 0, 0, 0].map((q) => b.fadeMats[q]); b.fadeMats.push(b.top.material); });
 const updFade = () => {
@@ -766,7 +878,7 @@ let lastDay = -1, lastKey = '';
 const domeOf = () => (st.lvl === 'garden' ? { c: new THREE.Vector3(0, 0, -0.2), r: 4.3, s: 0.62 } : { c: new THREE.Vector3(BEDS[st.bed].x, BEDS[st.bed].h, BEDS[st.bed].z), r: 2.4, s: 0.34 });
 const refresh = (force, quiet) => {
   const d = st.day, big = st.lvl !== 'garden' && curPPM() > 280;
-  const key = Math.floor(d) + '|' + cutVer + '|' + st.sun + '|' + st.soil + '|' + nVer + '|' + st.hour + '|' + st.roots + '|' + st.sel + '|' + st.bed + '|' + st.lvl + '|' + big;
+  const key = Math.floor(d) + '|' + cutVer + '|' + st.sun + '|' + st.soil + '|' + st.water + '|' + simVer + '|' + st.hour + '|' + st.roots + '|' + st.sel + '|' + st.bed + '|' + st.lvl + '|' + big;
   if (!force && key === lastKey) return; lastKey = key;
   const solo = st.roots ? BEDS[st.bed] : null;
   cells.forEach((c) => {
@@ -775,12 +887,12 @@ const refresh = (force, quiet) => {
     const tx = texFor(lk, false), tt = texFor(lk, true);
     if (c.spr.material.map !== tx.t) { c.spr.material.map = tx.t; c.spr.material.needsUpdate = true; }
     if (c.topm.material.map !== tt.t) { c.topm.material.map = tt.t; c.topm.material.needsUpdate = true; }
-    c.spr.scale.set(tx.vb[2] / 100 * lk.wx, tx.vb[3] / 100 * lk.sc, 1);
+    c.spr.scale.set(tx.vb[2] / 100 * lk.wx, tx.vb[3] / 100 * lk.sc * (lk.droop || 1), 1);
     c.spr.center.set(0.5, (tx.vb[1] + tx.vb[3]) / tx.vb[3]);
     const tw = (lk.k === 'T' ? 0.56 * lk.wx : 0.56 * lk.sc) * 0.9 * (lk.k === 'Q' ? 68 / 56 : 1);
     c.topm.scale.set(tw, tw, 1);
     c.blob.scale.set(tw * 0.8, tw * 0.8, 1);
-    if (c.stake) c.stake.visible = true;
+    if (c.stake) c.stake.visible = lk.k === 'T';
     c.blob.visible = true; setVis(c);
   });
   // Baum je Jahreszeit
@@ -954,8 +1066,8 @@ $('#vFit').onclick = () => (st.lvl === 'garden' ? goGarden() : focusBed(st.bed))
 $('#snap').onclick = (e) => { st.snap = !st.snap; e.currentTarget.setAttribute('aria-pressed', st.snap); };
 // ---------- Modi ----------
 const setMode = (k, on) => {
-  if (on && k === 'soil' && st.sun) setMode('sun', false); if (on && k === 'sun' && st.soil) setMode('soil', false);
-  st[k] = on; $({ roots: '#mRoots', sun: '#mSun', soil: '#mSoil' }[k]).setAttribute('aria-pressed', on); $('#soilBar').style.display = st.soil ? 'flex' : 'none';
+  if (on && k !== 'roots') ['sun', 'soil', 'water'].forEach((q) => { if (q !== k && st[q]) setMode(q, false); });
+  st[k] = on; $({ roots: '#mRoots', sun: '#mSun', soil: '#mSoil', water: '#mWater' }[k]).setAttribute('aria-pressed', on); setLegend();
   if (k === 'sun') { $('#sunR').value = st.hour; const hh = Math.floor(st.hour), mm = Math.round((st.hour - hh) * 60); $('#sunT').textContent = hh + ':' + String(mm).padStart(2, '0'); } $('#sunBar').style.display = st.sun ? 'flex' : 'none'; layoutBars();
   if (k === 'roots' && on) { if (st.lvl === 'garden') { st.bed = cells[st.sel].b.n; st.lvl = 'bed'; drawWheel(); updWheel(); scheduleThumbs(); } const b = BEDS[st.bed]; animTo(st.close ? { el: Math.min(st.el, 22) } : { tx: b.x, ty: b.h - 0.25, tz: b.z, ppm: fitBed(b) * 0.85, el: st.el > 40 ? 22 : st.el }, 600); }
   if (k === 'roots' && !on && st.lvl !== 'plant') { const b = BEDS[st.bed]; animTo({ ty: b.h + 0.05 }); }
@@ -965,6 +1077,12 @@ const setMode = (k, on) => {
 $('#mRoots').onclick = () => setMode('roots', !st.roots);
 $('#mSun').onclick = () => setMode('sun', !st.sun);
 $('#mSoil').onclick = () => setMode('soil', !st.soil);
+$('#mWater').onclick = () => setMode('water', !st.water);
+const setLegend = () => {
+  const lb = $('#legBar'); lb.style.display = st.soil || st.water ? 'flex' : 'none';
+  if (st.soil) { $('#legT').textContent = 'Mineralischer Stickstoff im Boden (Nmin)'; $('#legR').style.background = 'linear-gradient(90deg,#f3ead2,#8fbf8a 47%,#2f6e5e)'; $('#legK').innerHTML = '<span>0</span><span>5</span><span>10</span><span>15 g/m² = 150 kg/ha</span>'; }
+  if (st.water) { $('#legT').textContent = 'Bodenwasser, Anteil der nutzbaren Feldkapazität'; $('#legR').style.background = 'linear-gradient(90deg,#efe1c6,#9cc4d8 50%,#2d6d9c)'; $('#legK').innerHTML = '<span>trocken</span><span>45 %: Stress beginnt</span><span>voll</span>'; }
+};
 $('#mClose').onclick = () => (st.close ? unfocus() : focusCell(st.sel));
 $('#sunR').oninput = (e) => { st.hour = +e.target.value; const h = Math.floor(st.hour), m = Math.round((st.hour - h) * 60); $('#sunT').textContent = h + ':' + String(m).padStart(2, '0'); refresh(); };
 // ---------- Titel ----------
@@ -982,7 +1100,8 @@ $('#crumbs').addEventListener('click', (e) => { const g = e.target.closest('butt
 const updDate = () => {
   const d = Math.floor(st.day), [dd, m] = dm(d), b = BEDS[st.bed];
   const size = st.lvl === 'garden' ? BEDS.length + ' Beete, ' + AREA.toFixed(1).replace('.', ',') + ' m²' : (b.w.toFixed(1) + ' × ' + b.d.toFixed(1)).replace(/\./g, ',') + ' m, Raster 30 cm';
-  $('#dateLine').textContent = WD[((d - TODAY) % 7 + 7) % 7] + ' ' + dd + '. ' + MONL[m] + ' 2026 · ' + size;
+  const r = WX.rain[dI(d)], wx = Math.round(WX.tmax[dI(d)]) + ' °C, ' + (r >= 0.5 ? 'Regen ' + r.toFixed(0) + ' mm' : 'trocken');
+  $('#dateLine').textContent = WD[((d - TODAY) % 7 + 7) % 7] + ' ' + dd + '. ' + MONL[m] + ' 2026 · ' + wx + ' · ' + size;
   const bd = $('#badge'); bd.style.display = d === TODAY ? 'none' : 'block'; bd.textContent = d > TODAY ? 'Prognose · ' + (d - TODAY) + ' Tage voraus' : 'Rückblick · vor ' + (TODAY - d) + ' Tagen';
 };
 // ---------- Ernte ----------
@@ -1031,39 +1150,53 @@ const stageText = (c, d) => {
 const gdd = (a, d) => { let s = 0; for (let q = a; q < d; q++) s += Math.max(0, 9 + 10 * Math.sin(2 * Math.PI * (q - 110) / 365) - 10 + 3); return Math.round(s); };
 const season = (d) => (d < 80 ? 'Winter' : d < 128 ? 'Frühling' : d <= 135 ? 'Eisheiligen' : d < 172 ? 'Spätfrühling' : d < 266 ? 'Sommer' : d < 355 ? 'Herbst' : 'Winter');
 const cropsIn = (list, d) => { const out = []; list.forEach((c) => { const p = phaseOf(c.ch, d); if (!p) return; const n = p.n.split(' ‚')[0].split(',')[0]; if (!out.find((o) => o[0] === n)) out.push([n, COL[c.ch] || '#888']); }); return out; };
-const tomatoShoots = (d) => BEDS[0].cells.some((c) => c.look && c.look.mask && c.look.mask.some((x) => x > 0));
+const tomatoShoots = (b) => BEDS[b].cells.some((c) => c.look && c.look.mask && c.look.mask.some((x) => x > 0));
+const tasksAt = (d) => nTasks(d).concat(TASKS.filter((t) => t.a <= d + 3 && t.e >= d && (t.b < 0 || !t.c || BEDS[t.b].cells.some((x) => x.ch === t.c)) && (!t.shoots || tomatoShoots(t.b)))).slice(0, 6);
 const renderGarden = (d) => {
   let h = '<div class="kicker">' + season(d) + ' · ' + BEDS.length + ' Beete · ' + AREA.toFixed(1).replace('.', ',') + ' m²</div><h2>Unser Garten</h2>';
-  const tasks = nTasks(d).concat(TASKS.filter((t) => t.a <= d + 3 && t.e >= d && (!t.shoots || tomatoShoots(d)))).slice(0, 6);
+  const tasks = tasksAt(d);
   h += '<h3>Diese Woche</h3>' + (tasks.length ? '<ul class="tasks">' + tasks.map((t) => '<li><span style="flex:1' + (t.n ? ';color:var(--acc-ink);font-weight:700' : '') + '">' + t.t + '</span><em>' + (t.b < 0 ? 'Garten' : 'Beet ' + BEDS[t.b].id) + '</em></li>').join('') + '</ul>' : '<div class="note">Nichts Dringendes. Zeit für eine Tasse Tee im Garten.</div>');
   h += '<div style="display:flex;flex-direction:column;gap:8px">';
   BEDS.forEach((b) => {
     const cr = cropsIn(b.cells, d), sh = sunHours ? b.cells.reduce((s, c) => s + sunHours[c.k], 0) / b.cells.length : null;
-    h += '<button class="bedRow" data-bed="' + b.n + '"><b>' + b.name + '</b><span class="crops">' + (cr.length ? cr.map(([n, col]) => '<span><i style="background:' + col + '"></i>' + n + '</span>').join('') : 'gerade leer') + '</span><span class="yl">' + (d === TODAY ? 'Ernte bis heute ' : 'Ernte bis ' + fmt(d) + (d > TODAY ? ' (Prognose) ' : ' ')) + kg(bandAt(b.cells, d)[1]) + ' kg' + (sh != null ? ' · Ø ' + sh.toFixed(1).replace('.', ',') + ' h Sonne' : '') + (st.soil ? ' · Boden Ø ' + (b.cells.reduce((s2, c) => s2 + nAt(c, d), 0) / b.cells.length).toFixed(1).replace('.', ',') + ' g N/m²' : '') + '</span></button>';
+    h += '<button class="bedRow" data-bed="' + b.n + '"><b>' + b.name + '</b><span class="crops">' + (cr.length ? cr.map(([n, col]) => '<span><i style="background:' + col + '"></i>' + n + '</span>').join('') : 'gerade leer') + '</span><span class="yl">' + (d === TODAY ? 'Ernte bis heute ' : 'Ernte bis ' + fmt(d) + (d > TODAY ? ' (Prognose) ' : ' ')) + kg(bandAt(b.cells, d)[1]) + ' kg' + (sh != null ? ' · Ø ' + sh.toFixed(1).replace('.', ',') + ' h Sonne' : '') + (st.soil ? ' · Boden Ø ' + (b.cells.reduce((s2, c) => s2 + nAt(c, d), 0) / b.cells.length).toFixed(1).replace('.', ',') + ' g N/m²' : '') + (st.water ? ' · Feuchte Ø ' + pct(b.cells.reduce((s2, c) => s2 + wAt(c, d), 0) / b.cells.length) : '') + '</span></button>';
   });
   h += '</div>';
+  { const dd = dI(d), tank = SIM.tank[dd], used = SIM.tap[dd] + SIM.from[dd], from = SIM.from[dd]; let rs = 0; for (let q = NSTART; q <= dd; q++) rs += WX.rain[q];
+    h += '<div class="water"><b>Wasser</b><div>Regentonne ' + Math.round(tank) + ' von ' + TANK + ' l</div><div class="tankbar"><i style="width:' + Math.round(tank / TANK * 100) + '%"></i></div>'
+      + '<div class="note" style="margin:0">Seit März ' + Math.round(rs) + ' mm Regen. Gegossen ' + Math.round(used) + ' l, davon ' + Math.round(from) + ' l aus der Tonne.' + (dd > TODAY ? ' (Prognose mit Klimamittel)' : '') + '</div>'
+      + '<button class="switch" id="autoW" aria-pressed="' + autoWater + '"><span>Automatisch gießen, wenn ein Beet unter 40 % fällt</span><i></i></button></div>'; }
   h += harvestCard(cells, 'Garten');
+  if (st.water) h += '<div class="note">Das Hochbeet trocknet am schnellsten aus: wenig Speicher, warme Seitenwände. Stroh auf Beet II und III bremst die Verdunstung. <em style="font-style:normal;font-weight:800;color:var(--warn)">plausibel</em></div>';
   if (st.soil) h += '<div class="note">Stickstoff ist knapp, wo Starkzehrer (Tomate, Kürbis, Kohl, Lauch) dicht stehen. Bohnen geben nach der Ernte Stickstoff ab, Phacelia hält ihn über den Winter im Beet. <em style="font-style:normal;font-weight:800;color:var(--ok)">belegt</em></div>';
   if (st.sun) h += '<div class="note">Der Apfelbaum im Westen nimmt Beet III an Sommerabenden die Sonne (Rechnung für Ulm, 48,4° N).</div>';
   h += '<div class="note">Ziehen dreht und kippt, Mausrad oder zwei Finger zoomen. Ein Beet antippen geht hinein.</div>';
+  h += '<button class="btn ghost" id="doReset" style="align-self:flex-start">Beispielgarten zurücksetzen</button>';
   return h;
 };
 const pct = (v) => Math.round(v * 100) + ' %';
-const nTiles = (c, d, p) => { const k = p.k || c.ch, s = stressAt(c, d, 7), v = nAt(c, d), pi = PLAN[c.ch].indexOf(p); return '<div class="m"><span>Stickstoff gedeckt</span><b style="color:' + (k === 'B' ? 'inherit' : s < 0.72 ? 'var(--acc-ink)' : 'inherit') + '">' + (k === 'B' ? 'bindet selbst' : pct(s)) + '</b></div><div class="m"><span>Boden-N hier</span><b>' + v.toFixed(1).replace('.', ',') + ' g/m²</b></div>'; };
+const nTiles = (c, d, p) => {
+  const k = p.k || c.ch, s = stressAt(c, d, 7), v = nAt(c, d), sw = wstressAt(c, d, 3), wf = wAt(c, d), warn = (x) => (x ? ' style="color:var(--acc-ink)"' : '');
+  return '<div class="m"><span>Stickstoff gedeckt</span><b' + warn(k !== 'B' && s < 0.72) + '>' + (k === 'B' ? 'bindet selbst' : pct(s)) + '</b></div><div class="m"><span>Boden-N hier</span><b>' + v.toFixed(1).replace('.', ',') + ' g/m²</b></div>'
+    + '<div class="m"><span>Wasser gedeckt</span><b' + warn(sw < 0.6) + '>' + pct(sw) + '</b></div><div class="m"><span>Bodenfeuchte</span><b>' + pct(wf) + '</b></div>';
+};
 const nNote = (c, d, p) => {
   const k = p.k || c.ch, pi = PLAN[c.ch].indexOf(p), yf = c.yf[pi], sp = SPREAD[k] != null ? SPREAD[k] : 0.12;
   const share = [...new Set(c.nb.filter(([o]) => phaseOf(o.ch, d)).map(([o]) => phaseOf(o.ch, d).n.split(' ‚')[0].split(',')[0]))];
   let t = '';
   if (k === 'B') t = 'Knöllchenbakterien binden Luftstickstoff. Nach der Ernte bleiben Wurzeln und Blätter mit etwa 25 kg N/ha im Beet. <em style="font-style:normal;font-weight:800;color:var(--ok)">belegt</em>';
-  else if (share.length) t = 'Teilt Wurzelraum mit ' + share.join(', ') + (sp >= 0.3 ? '. Reicht weit in die Nachbarfelder.' : '.') + (YLD[k] ? ' Ertrag durch Stickstoff: ' + pct(yf) + ' vom möglichen.' : '') + ' <em style="font-style:normal;font-weight:800;color:var(--ok)">Modell</em>';
+  else if (share.length) t = 'Teilt Wurzelraum mit ' + share.join(', ') + (sp >= 0.3 ? '. Reicht weit in die Nachbarfelder.' : '.') + (YLD[k] ? ' Ertrag nach Stickstoff und Wasser: ' + pct(yf) + ' vom möglichen.' : '') + ' <em style="font-style:normal;font-weight:800;color:var(--ok)">Modell</em>';
   return t ? '<div class="note">' + t + '</div>' : '';
 };
-const compostBox = (b, d) => {
-  const list = compost.filter((e) => e.b === b.n).sort((x, y) => x.d - y.d);
-  let h = '<div class="act" style="background:var(--soft)"><p><strong>Kompost geben</strong> · etwa 3 l/m², davon werden in zwei Monaten rund 60 kg N/ha pflanzenverfügbar.</p><button class="btn" id="doComp">' + (d === TODAY ? 'Heute' : 'Am ' + fmt(d)) + '</button></div>';
+const actionsBox = (b, d) => {
+  const lst = compost.filter((e) => e.b === b.n).map((e) => ({ t: 'Kompost', d: e.d, kind: 'c' })).concat(watering.filter((e) => e.b === b.n).map((e) => ({ t: 'Gießen', d: e.d, kind: 'w' }))).sort((x, y) => x.d - y.d);
+  const when = d === TODAY ? 'heute' : 'am ' + fmt(d), lit = Math.round(10 * b.w * b.d);
+  let h = '<h3>Eingreifen ' + when + '</h3>';
+  h += '<div class="act" style="background:var(--soft)"><p><strong>Kompost geben</strong> · etwa 3 l/m², in zwei Monaten werden rund 60 kg N/ha pflanzenverfügbar.</p><button class="btn" id="doComp">Kompost</button></div>';
+  h += '<div class="act" style="background:var(--soft)"><p><strong>Gießen</strong> · 10 l/m², für dieses Beet ' + lit + ' l. Erst aus der Regentonne, dann Leitungswasser.</p><button class="btn" id="doWater" style="background:#3f7fae">Gießen</button></div>';
   const mean = b.cells.reduce((s2, c) => s2 + nAt(c, d), 0) / b.cells.length;
   if (d >= 245 && mean > 6) h += '<div class="note">Im Beet stecken noch ' + Math.round(mean * 10) + ' kg N/ha. Über den Winter wäscht Regen auf nacktem Boden einen großen Teil aus. Gründüngung oder Wintergemüse hält ihn fest. <em style="font-style:normal;font-weight:800;color:var(--ok)">belegt</em></div>';
-  if (list.length) h += '<div class="plan">Geplant: ' + list.map((e) => '<span>' + fmt(e.d) + '<button data-cd="' + e.d + '" aria-label="Kompostgabe am ' + fmt(e.d) + ' entfernen">×</button></span>').join('') + '</div>';
+  if (lst.length) h += '<div class="plan">Geplant: ' + lst.map((e) => '<span>' + e.t + ' ' + fmt(e.d) + '<button data-ev="' + e.kind + e.d + '" aria-label="' + e.t + ' am ' + fmt(e.d) + ' entfernen">×</button></span>').join('') + '</div>';
   return h;
 };
 const nTasks = (d) => {
@@ -1074,12 +1207,50 @@ const nTasks = (d) => {
     b.cells.forEach((c) => { const p = phaseOf(c.ch, d); if (!p || (p.k || c.ch) === 'B') return; const s = Math.min(stressAt(c, d + 14, 14), stressAt(c, d + 28, 14)); if (s < 0.72 && (!worst || s < worst[1])) worst = [p.n.split(' ‚')[0], s]; });
     if (worst) out.push({ b: b.n, t: worst[0] + ': Stickstoff wird knapp, Kompost geben', n: true });
   });
+  if (!autoWater) BEDS.forEach((b) => { if (watering.some((e) => e.b === b.n && e.d <= d && e.d > d - 3)) return; const dryC = b.cells.find((c) => phaseOf(c.ch, d) && Math.min(wstressAt(c, d + 3, 3), wstressAt(c, d, 2)) < 0.7); if (dryC) out.push({ b: b.n, t: 'Boden trocknet aus, gießen', n: true }); });
+  if (autoWater && SIM.tank[dI(d)] < 25 && WX.rain[dI(d)] < 1) out.push({ b: -1, t: 'Regentonne fast leer, es wird Leitungswasser gegossen', n: false });
   return out;
+};
+// ---------- Pflanz-Editor ----------
+const CANDS = ['T', 'b', 'M', 'B', 'K', 'C', 'Z', 'S', 'P', 'Q', 'R', 'L', '.'];
+let rowsVer = 0; const evalCache = {};
+const evalCands = (c) => {
+  const key = c.k + '|' + simVer + '|' + rowsVer;
+  if (evalCache[key]) return evalCache[key];
+  const orig = c.ch, base = cells.map((o) => o.yf[mainPi(o)]), out = {};
+  CANDS.forEach((x) => {
+    c.ch = x; const yf = runSim(true);
+    let dn = 0, nn = 0; c.nb.forEach(([o]) => { if (!YLD[PLAN[o.ch][mainPi(o)] ? (PLAN[o.ch][mainPi(o)].k || o.ch) : '']) return; dn += yf[o.k][mainPi(o)] - base[o.k]; nn++; });
+    const nbs = [...new Set(c.nb.map(([o]) => o.ch))], good = [], bad = [];
+    nbs.forEach((y) => { const r = compat(x, y); if (!r) return; (r[0] > 0 ? good : bad).push([NM2[y], r[1], r[2]]); });
+    out[x] = { own: YLD[x] ? yf[c.k][mainPi(c)] : null, nb: nn ? dn / nn : 0, good, bad };
+  });
+  c.ch = orig;
+  return (evalCache[key] = out);
+};
+const editorBox = (c) => {
+  const ev = evalCands(c);
+  let h = '<div class="edit"><h3>Feld neu belegen</h3><div class="note">Bewertung für die ganze Saison: eigener Ertrag nach Stickstoff und Wasser, Wirkung auf die Nachbarn und Mischkultur-Regeln.</div><div class="cands">';
+  CANDS.forEach((x) => {
+    const e = ev[x], nm = x === '.' ? 'Frei lassen (Mulch)' : NM2[x];
+    let line = e.own != null ? 'Ertrag ' + pct(e.own) : (x === '.' ? 'Platz für Nachbarn' : 'Blühpflanze');
+    if (Math.abs(e.nb) >= 0.01) line += ' · Nachbarn ' + (e.nb > 0 ? '+' : '−') + Math.round(Math.abs(e.nb) * 100) + ' %';
+    const gb = e.good.map((g) => '<span class="good">gut neben ' + g[0] + '</span>').concat(e.bad.map((g) => '<span class="bad">nicht neben ' + g[0] + (g[2] ? ': ' + g[2] : '') + '</span>')).slice(0, 2).join('');
+    h += '<button class="cand" data-ch="' + x + '" aria-pressed="' + (c.ch === x) + '"><b><i style="background:' + (COL[x] || '#c8ad74') + '"></i>' + nm + '</b><span>' + line + '</span>' + gb + '</button>';
+  });
+  return h + '</div></div>';
+};
+const plantAt = (c, x) => {
+  if (c.ch === x) return;
+  c.ch = x; c.cut = [null, null, null]; rowsVer++;
+  if (x === 'T' && !c.stake) { c.stake = new THREE.Mesh(new THREE.BoxGeometry(0.022, 1.5, 0.022), lam(0xd3ab7c)); c.stake.position.set(c.x - 0.06, c.b.h + 0.75, c.z + 0.04); plantG.add(c.stake); }
+  runSim(); drawWheel(); updWheel(); refresh(true); scheduleThumbs(); save();
 };
 const renderPlant = (c, d) => {
   const p = phaseOf(c.ch, d), lk = c.look, b = c.b;
   const name = p ? p.n : (c.ch === '.' ? 'Strohmulch' : NM2[c.ch] + '-Platz'), where = 'Beet ' + b.id + ' · Reihe ' + (c.j + 1) + ' · Platz ' + (c.i + 1);
   let h = '<div class="kicker">' + where + '</div><h2>' + name + '</h2><div class="stage">' + stageText(c, d) + '</div>';
+  if (st.edit) h += editorBox(c);
   if (p) {
     const root = Math.round(p.root[0] + (p.root[1] - p.root[0]) * SS(p.a, p.m + 25, d));
     const sun = sunHours ? sunHours[c.k].toFixed(1).replace('.', ',') + ' h' : 'Licht an';
@@ -1091,8 +1262,8 @@ const renderPlant = (c, d) => {
     }
   }
   h += '<div class="rel">' + (REL[c.ch] || []).map(([t, e]) => '<div><span>' + t + '</span><em style="color:' + EVC[e] + '">' + e + '</em></div>').join('') + '</div>';
-  h += '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="doClose">' + (st.close ? 'Zurück zum Beet' : 'Nah ran') + '</button><button class="btn ghost" id="doGarden">Ganzer Garten</button></div>';
-  h += compostBox(b, d);
+  h += '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="doClose">' + (st.close ? 'Zurück zum Beet' : 'Nah ran') + '</button><button class="btn ghost" id="doEdit" aria-pressed="' + st.edit + '">' + (st.edit ? 'Fertig' : 'Umpflanzen') + '</button><button class="btn ghost" id="doGarden">Garten</button></div>';
+  h += actionsBox(b, d);
   h += harvestCard(b.cells, 'Beet ' + b.id);
   return h;
 };
@@ -1104,8 +1275,18 @@ const renderPanel = () => {
   const c = cells[st.sel], cut = $('#doCut'); if (cut) cut.onclick = () => { [0, 1, 2].forEach((q) => { if (c.look.mask[q] > 0) c.cut[q] = Math.floor(st.day); }); cutVer++; refresh(true); scheduleThumbs(); };
   const dc = $('#doClose'); if (dc) dc.onclick = () => (st.close ? unfocus() : focusCell(st.sel));
   const dg = $('#doGarden'); if (dg) dg.onclick = goGarden;
-  const dco = $('#doComp'); if (dco) dco.onclick = () => { const b = cells[st.sel].b.n, dd = Math.floor(st.day); if (!compost.some((e) => e.b === b && e.d === dd)) compost.push({ b, d: dd }); runN(); refresh(true); scheduleThumbs(); };
-  sec.querySelectorAll('[data-cd]').forEach((el) => { el.onclick = () => { const b = cells[st.sel].b.n, dd = +el.dataset.cd; compost = compost.filter((e) => !(e.b === b && e.d === dd)); runN(); refresh(true); scheduleThumbs(); }; });
+  const resim = () => { runSim(); refresh(true); scheduleThumbs(); save(); };
+  const dco = $('#doComp'); if (dco) dco.onclick = () => { const b = cells[st.sel].b.n, dd = Math.floor(st.day); if (!compost.some((e) => e.b === b && e.d === dd)) compost.push({ b, d: dd }); resim(); };
+  const dwa = $('#doWater'); if (dwa) dwa.onclick = () => { const b = cells[st.sel].b.n, dd = Math.floor(st.day); if (!watering.some((e) => e.b === b && e.d === dd)) watering.push({ b, d: dd, mm: 10 }); resim(); };
+  sec.querySelectorAll('[data-ev]').forEach((el) => { el.onclick = () => { const b = cells[st.sel].b.n, kind = el.dataset.ev[0], dd = +el.dataset.ev.slice(1); if (kind === 'c') compost = compost.filter((e) => !(e.b === b && e.d === dd)); else watering = watering.filter((e) => !(e.b === b && e.d === dd)); resim(); }; });
+  const drs = $('#doReset'); if (drs) drs.onclick = () => {
+    if (!drs.dataset.sure) { drs.dataset.sure = 1; drs.textContent = 'Wirklich? Pflanzungen, Kompost und Gießen gehen verloren'; return; }
+    cells.forEach((c) => { c.ch = c.b.rows[c.j][c.i]; c.cut = [null, null, null]; }); compost = []; watering = []; autoWater = true; rowsVer++; st.day = TODAY; st.seen = TODAY; st.edit = false;
+    runSim(); drawWheel(); updWheel(); refresh(true); scheduleThumbs(); save();
+  };
+  const aw = $('#autoW'); if (aw) aw.onclick = () => { autoWater = !autoWater; resim(); };
+  const ded = $('#doEdit'); if (ded) ded.onclick = () => { st.edit = !st.edit; refresh(true); if (st.edit) setTimeout(() => { const e = document.querySelector('.edit'); if (e) e.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 30); };
+  sec.querySelectorAll('.cand').forEach((el) => { el.onclick = () => plantAt(cells[st.sel], el.dataset.ch); });
   bindHarvest();
 };
 // ---------- Jahresrad ----------
@@ -1147,6 +1328,49 @@ wheel.addEventListener('pointerup', () => { wDrag = false; });
 wheel.addEventListener('keydown', (e) => { const k = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 7, PageDown: -7 }[e.key]; if (k) { e.preventDefault(); st.day = Math.max(1, Math.min(365, Math.floor(st.day) + k)); updWheel(); refresh(); } });
 document.querySelectorAll('.tempo button').forEach((b) => { b.onclick = () => { st.speed = +b.dataset.s; document.querySelectorAll('.tempo button').forEach((x) => x.setAttribute('aria-pressed', x === b)); }; });
 $('#toToday').onclick = () => { st.day = TODAY; updWheel(); refresh(); };
+// ---------- Während du weg warst ----------
+const awayReport = (d0, d1) => {
+  d0 = Math.max(NSTART, Math.floor(d0)); d1 = Math.floor(d1);
+  if (d1 <= d0) return '<h2 id="awayT">Winterpause</h2><div class="note">Im Winter ruht der Garten. Die Simulation beginnt Mitte März.</div><button class="btn" id="awayOk">Weiter</button>';
+  const rows = [], row = (ic, col, t) => rows.push('<div class="row"><i style="background:' + col + '">' + ic + '</i><div>' + t + '</div></div>');
+  let rain = 0, rd = 0, tmax = -99, dry = 0, run = 0;
+  for (let q = d0 + 1; q <= d1; q++) { const r = WX.rain[dI(q)]; rain += r; if (r >= 1) { rd++; run = 0; } else dry = Math.max(dry, ++run); tmax = Math.max(tmax, WX.tmax[dI(q)]); }
+  row('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a8 8 0 0 1 16 0z"/><path d="M12 14v4a2 2 0 0 1-4 0"/></svg>', '#3f7fae', 'Wetter: ' + Math.round(rain) + ' mm Regen an ' + rd + ' Tagen' + (dry >= 5 ? ', längste Trockenphase ' + dry + ' Tage' : '') + ', bis ' + Math.round(tmax) + ' °C.' + (d1 > TODAY ? ' <span class="note">(Klimamittel, keine echte Vorhersage)</span>' : ''));
+  const byCrop = {}; cells.forEach((c) => { const k = c.ch; const g = harvestOf([c], d1) - harvestOf([c], d0); if (g > 0.005) byCrop[k] = (byCrop[k] || 0) + g; });
+  const hv = Object.entries(byCrop).sort((a, b) => b[1] - a[1]);
+  row('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14l-2 9H7z"/><path d="M9 10l3-5 3 5"/></svg>', '#c0503a', hv.length ? 'Geerntet: ' + hv.map(([k, v]) => NM2[k] + ' ' + kg(v) + ' kg').join(', ') + '.' : 'Nichts reif geworden.');
+  const w0 = SIM.tap[dI(d0)] + SIM.from[dI(d0)], w1 = SIM.tap[dI(d1)] + SIM.from[dI(d1)], f = SIM.from[dI(d1)] - SIM.from[dI(d0)];
+  row('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4c3 4 5 7 5 10a5 5 0 0 1-10 0c0-3 2-6 5-10z"/></svg>', '#5d8fb8', (w1 - w0 > 0.5 ? (autoWater ? 'Automatisch gegossen: ' : 'Gegossen: ') + Math.round(w1 - w0) + ' l, davon ' + Math.round(f) + ' l aus der Regentonne.' : 'Nicht gegossen.') + ' Tonne jetzt ' + Math.round(SIM.tank[dI(d1)]) + ' l.');
+  const ev = []; BEDS.forEach((b) => { const seen = {}; b.cells.forEach((c) => PLAN[c.ch].forEach((p) => { const nm = NM2[p.k || c.ch]; if (seen[nm + p.a]) return; seen[nm + p.a] = 1; if (p.a > d0 && p.a <= d1) ev.push([p.a, nm + ' gesetzt']); if (p.hw && p.hw[0] > d0 && p.hw[0] <= d1) ev.push([p.hw[0], nm + ' erntereif']); if (p.e > d0 && p.e <= d1) ev.push([p.e, nm + ' abgeräumt']); })); });
+  const evU = [...new Map(ev.sort((a, b) => a[0] - b[0]).map((e) => [e[1], e])).values()].slice(0, 5);
+  if (evU.length) row('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v-8"/><path d="M12 12c0-4 3-7 7-7 0 4-3 7-7 7z"/><path d="M12 14c0-3-2-5-6-5 0 3 2 5 6 5z"/></svg>', '#6f9a3c', evU.map(([q, t]) => fmt(q) + ': ' + t).join(' · '));
+  const prob = []; BEDS.forEach((b) => b.cells.forEach((c) => { const p = phaseOf(c.ch, d1); if (!p || !YLD[p.k || c.ch]) return; let sn = 1, sw = 1; for (let q = d0 + 1; q <= d1; q++) { sn = Math.min(sn, stressAt(c, q, 1)); sw = Math.min(sw, wstressAt(c, q, 1)); } const nm = NM2[p.k || c.ch]; if ((p.k || c.ch) !== 'B' && sn < 0.6) prob.push(nm + ' (' + b.name.split(' · ')[0] + '): Stickstoff knapp'); if (sw < 0.5) prob.push(nm + ' (' + b.name.split(' · ')[0] + '): zu trocken'); }));
+  const probU = [...new Set(prob)].slice(0, 4);
+  if (probU.length) row('!', '#b5552f', '<span class="warn">' + probU.join('<br>') + '</span>');
+  const tk = tasksAt(d1);
+  if (tk.length) row('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>', '#76806f', 'Jetzt zu tun: ' + tk.slice(0, 3).map((t) => t.t).join(' · '));
+  return '<div class="kicker">' + fmt(d0) + ' bis ' + fmt(d1) + ' · ' + (d1 - d0) + ' Tage</div><h2 id="awayT">Während du weg warst</h2><div class="rows">' + rows.join('') + '</div><button class="btn" id="awayOk" autofocus>Weiter gärtnern</button>';
+};
+const awayDlg = $('#away');
+const showAway = (d0) => {
+  const d1 = Math.floor(st.day); if (d1 - Math.floor(d0) < 1 || !awayDlg.showModal) return;
+  $('#awayIn').innerHTML = awayReport(d0, d1);
+  $('#awayOk').onclick = () => awayDlg.close();
+  if (!awayDlg.open) awayDlg.showModal();
+};
+awayDlg.addEventListener('close', () => { st.seen = Math.floor(st.day); save(); });
+awayDlg.addEventListener('click', (e) => { if (e.target === awayDlg) awayDlg.close(); });
+$('#doAway').onclick = () => { if (st.seen > st.day) st.seen = Math.max(NSTART, Math.floor(st.day) - 7); showAway(Math.min(st.seen, Math.floor(st.day) - 7)); };
+let hiddenAt = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { hiddenAt = Date.now(); save(); return; }
+  if (!hiddenAt || st.speed <= 0) return;
+  const from = st.day, add = Math.min(120, (Date.now() - hiddenAt) / 1000 * st.speed); hiddenAt = 0;
+  if (add < 0.05) return;
+  st.day = Math.min(365, st.day + add); updWheel(); refresh(true);
+  if (Math.floor(st.day) - Math.floor(from) >= 2) showAway(from);
+});
+addEventListener('pagehide', save);
 // ---------- Zeitstreifen: Momentaufnahmen ----------
 const strip = $('#strip'), TW = 248, TH = 150;
 const rt = new THREE.WebGLRenderTarget(TW, TH), tcam = new THREE.OrthographicCamera(-1, 1, 1, -1, -60, 60), tbuf = new Uint8Array(TW * TH * 4);
@@ -1163,8 +1387,8 @@ const scheduleThumbs = (ms) => { clearTimeout(thumbT); thumbT = setTimeout(makeT
 const makeThumbs = () => {
   if (!strip.isConnected || strip.offsetParent === null) return;
   buildStrip();
-  const sv = { day: st.day, sun: st.sun, roots: st.roots, el: st.el, soil: st.soil };
-  st.sun = false; st.roots = false; st.soil = false; st.el = 30; const lv = st.lvl; st.lvl = 'garden'; updFade(); st.lvl = lv;
+  const sv = { day: st.day, sun: st.sun, roots: st.roots, el: st.el, soil: st.soil, water: st.water };
+  st.sun = false; st.roots = false; st.soil = false; st.water = false; st.el = 30; const lv = st.lvl; st.lvl = 'garden'; updFade(); st.lvl = lv;
   let t, p;
   if (st.lvl === 'garden') { t = new THREE.Vector3(0, 0.7, -0.2); p = Math.min(TW / 9.6, TH / 5.6); }
   else { const b = BEDS[st.bed], s2 = b.w + b.d; t = new THREE.Vector3(b.x, b.h + 0.45, b.z); p = Math.min(TW / (s2 * 0.74 + 0.25), TH / (s2 * 0.36 + 1.1)); }
@@ -1183,7 +1407,7 @@ const mq = matchMedia('(max-width: 820px)');
 const layoutBars = () => {
   const onStage = strip.parentElement === stageEl && st.strip;
   strip.style.display = st.strip || mq.matches ? 'flex' : 'none';
-  $('#sunBar').style.bottom = $('#soilBar').style.bottom = (onStage ? strip.offsetHeight + 24 : mq.matches ? 30 : 24) + 'px';
+  $('#sunBar').style.bottom = $('#legBar').style.bottom = (onStage ? strip.offsetHeight + 24 : mq.matches ? 30 : 24) + 'px';
   const tb = document.querySelector('.top').getBoundingClientRect(), sr = stageEl.getBoundingClientRect();
   vp.t = Math.max(0, tb.bottom - sr.top + 6); vp.b = onStage ? strip.offsetHeight + 12 : mq.matches ? 18 : 0;
   applyCam();
@@ -1221,20 +1445,23 @@ const placeOverlay = () => {
 // ---------- Größe, Schleife ----------
 const resize = () => { const r = stageEl.getBoundingClientRect(); vp.w = Math.max(1, r.width); vp.h = Math.max(1, r.height); R.setSize(vp.w, vp.h, false); cubeSize(); layoutBars(); };
 const ro = new ResizeObserver(resize); ro.observe(stageEl);
-let last = performance.now();
+let last = performance.now(), lastSave = performance.now();
 const loop = (now) => {
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
   if (anim) { const t = Math.min(1, (now - anim.t0) / anim.dur), e = 1 - Math.pow(1 - t, 3); ['az', 'el', 'ppm', 'tx', 'ty', 'tz'].forEach((k) => { st[k] = anim.from[k] + (anim.to[k] - anim.from[k]) * e; }); if (t >= 1) anim = null; applyCam(); }
   if (st.speed > 0 && !wDrag) { st.day += st.speed * dt; if (st.day >= 366) st.day = 1; if (Math.floor(st.day) !== lastDay) { lastDay = Math.floor(st.day); updWheel(); } }
   refresh();
+  if (now - lastSave > 5000) { lastSave = now; save(); }
   R.setClearColor(0x000000, 0); R.render(scene, cam); renderCube(); placeOverlay();
   requestAnimationFrame(loop);
 };
 drawWheel(); resize(); updWheel(); refresh(true); placeStrip();
 $('#mStrip').setAttribute('aria-pressed', st.strip);
-if (st.roots) setMode('roots', true); if (st.sun) setMode('sun', true); if (st.soil) setMode('soil', true);
+if (st.roots) setMode('roots', true); if (st.sun) setMode('sun', true); if (st.soil) setMode('soil', true); if (st.water) setMode('water', true);
+document.querySelectorAll('.tempo button').forEach((x) => x.setAttribute('aria-pressed', +x.dataset.s === st.speed));
 requestAnimationFrame(loop);
-window.__st = st; window.__anim = (o) => animTo(o, 1); window.__api = { addComp: (b, d) => { compost.push({ b, d }); runN(); }, focusBed, goGarden, focusCell, setMode, makeThumbs, nline: () => [[0, 2], [0, 12], [0, 17], [1, 5], [1, 0], [2, 7], [2, 0]].map(([b, i]) => { const c = BEDS[b].cells[i]; return c.ch + ' ' + [120, 150, 170, 190, 205, 220, 240, 260, 280].map((d) => d + ':' + stressAt(c, d, 5).toFixed(2) + '/' + c.ns[d].toFixed(1)).join(' ') + ' yf ' + c.yf.map((v) => v.toFixed(2)).join('/'); }), nstat: () => BEDS.map((b) => b.cells.filter((c) => phaseOf(c.ch, 200)).map((c) => c.ch + ':' + c.yf.map((v) => v.toFixed(2)).join('/') + ':' + c.ns[200].toFixed(1)).join(' ')) };
+if (awayFrom != null) setTimeout(() => showAway(awayFrom), 400);
+window.__st = st; window.__anim = (o) => animTo(o, 1); window.__api = { addComp: (b, d) => { compost.push({ b, d }); runSim(); }, wstat: () => { const o = []; [120, 150, 170, 190, 205, 220, 240, 260].forEach((d) => { const q = dI(d); o.push(d + ' tank ' + Math.round(SIM.tank[q]) + ' tap ' + Math.round(SIM.tap[q]) + ' from ' + Math.round(SIM.from[q]) + ' W ' + BEDS.map((b) => pct(b.cells.reduce((s2, c) => s2 + wAt(c, d), 0) / b.cells.length)).join('/') + ' ws ' + BEDS.map((b) => Math.min(...b.cells.filter((c) => phaseOf(c.ch, d)).map((c) => wstressAt(c, d, 3))).toFixed(2)).join('/')); }); let r = 0, e = 0; for (let q = NSTART; q < 300; q++) { r += WX.rain[q]; e += WX.et0[q]; } o.push('rain ' + Math.round(r) + ' et0 ' + Math.round(e)); return o.join('\n'); }, showAway, plantAt: (k, x) => plantAt(cells[k], x), reset: () => { store && store.removeItem(SKEY); }, focusBed, goGarden, focusCell, setMode, makeThumbs, nline: () => [[0, 2], [0, 12], [0, 17], [1, 5], [1, 0], [2, 7], [2, 0]].map(([b, i]) => { const c = BEDS[b].cells[i]; return c.ch + ' ' + [120, 150, 170, 190, 205, 220, 240, 260, 280].map((d) => d + ':' + stressAt(c, d, 5).toFixed(2) + '/' + c.ns[d].toFixed(1)).join(' ') + ' yf ' + c.yf.map((v) => v.toFixed(2)).join('/'); }), nstat: () => BEDS.map((b) => b.cells.filter((c) => phaseOf(c.ch, 200)).map((c) => c.ch + ':' + c.yf.map((v) => v.toFixed(2)).join('/') + ':' + c.ns[200].toFixed(1)).join(' ')) };
 })();
 </script>
 </body>

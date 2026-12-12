@@ -75,22 +75,30 @@ Ja, alle Ansichten müssen auf dem Handy funktionieren. Es gibt keine eigene Han
 
 `prototype/index.html` ist ein klickbarer Prototyp (eine Datei, three.js r128 vom CDN). Stand:
 
-- **Garten → Beet → Pflanze** als Zoomstufen einer Welt: drei Beete (Hochbeet mit Tomaten-Mischkultur; Kartoffeln und Kürbis auf Strohmulch; Erdbeeren und Lauch), Apfelbaum mit Jahreszeiten (Blüte, Laub, Äpfel, kahl), Kompost, Regentonne. Brotkrumen oben links, Beet antippen geht hinein, Zoomen wechselt die Stufe von selbst. Was in Beet- und Pflanzenansicht vor dem Beet steht, wird durchsichtig.
+- **Garten → Beet → Pflanze** als Zoomstufen einer Welt: drei Beete (Hochbeet mit Tomaten-Mischkultur; Kartoffeln und Kürbis auf Strohmulch; Erdbeeren und Lauch), Apfelbaum mit Jahreszeiten (Blüte, Laub, Äpfel, kahl), Kompost, Geräteschuppen mit Regentonne. Brotkrumen oben links, Beet antippen geht hinein, Zoomen wechselt die Stufe von selbst. Was in Beet- und Pflanzenansicht vor dem Beet steht, wird durchsichtig.
 - **Freie Drehung** mit Ansichtswürfel und Einrasten (siehe 4.2), Zoom und Verschieben auch per Touch.
 - **Wurzeln:** Bodenblock des gewählten Beets; Randpflanzen kräftig, dahinterliegende durchscheinend; Kartoffelknollen wachsen sichtbar.
 - **Licht:** Sonnenbahn für Ulm (48,4° N), Uhrzeit-Regler, Schatten von Pflanzen und Baum, Sonnenstunden je Feld. Der Apfelbaum im Westen nimmt Beet III nachmittags Sonne.
 - **Zeit:** Jahresrad mit Marken für Momentaufnahmen (Zeiger rastet dort ein), Tempo-Stufen. **Zeitstreifen** mit gerenderten Momentaufnahmen des Beets oder Gartens; antippen springt hin. Auf dem Handy liegt er im Zeit-Tab.
 - **Stickstoff** (Modus „Stickstoff“): Boden-N je Feld als Farbskala (0–15 g/m² = 0–150 kg N/ha). Tagesmodell ab Mitte März:
-  - Startwert Nmin im Frühjahr je Beet (Hochbeet 120, Beet II 80, Beet III 70 kg N/ha), Mineralisierung nach Wärme (rund 60 kg N/ha und Jahr).
+  - Startwert Nmin im Frühjahr je Beet (Hochbeet 120, Beet II 80, Beet III 70 kg N/ha), Mineralisierung nach Wärme (Hochbeet mit Kompostfüllung rund 110, sonst 60–70 kg N/ha und Jahr).
   - Aufnahme folgt dem Wachstum; Gesamtbedarf je Kultur in der Größenordnung der Düngeempfehlungen (z. B. Tomate 200, Kohlrabi 180, Kürbis 190, Kartoffel 150, Salat 90 kg N/ha).
   - **Konkurrenz:** Pflanzen ziehen auch aus Nachbarfeldern, gewichtet nach Wurzelreichweite (Kürbis und Tomate weit, Möhre kaum). Dichte Starkzehrer leeren den gemeinsamen Wurzelraum.
   - **Kooperation:** Bohnen decken etwa zwei Drittel aus Luftstickstoff und hinterlassen nach der Ernte rund 25 kg N/ha; Phacelia nimmt Reststickstoff auf und gibt ihn später zurück.
-  - **Auswaschung** ab Oktober: auf nacktem Boden 1,5 % pro Tag, unter Bewuchs 0,4 %.
+  - **Auswaschung** mit dem Sickerwasser: Was über die Feldkapazität hinaus regnet oder gegossen wird, nimmt 1 % des Boden-N je mm mit.
   - **Kompost geben** je Beet und Datum (auch geplant oder rückwirkend als Was-wäre-wenn): etwa 60 kg N/ha werden über zwei Monate verfügbar.
   - **Folgen:** Bei Mangel werden Blätter blasser, das Panel zeigt „Stickstoff gedeckt“ in Prozent, der Ertrag sinkt auf bis zu 55 %, Erntekurve und Prognose ziehen mit. „Diese Woche“ warnt zwei bis vier Wochen vorher.
   - Ohne Kompost wird es im Beispielgarten bei den Kartoffeln ab Juni knapp, bei Kohlrabi und Endivie ab Juli; der Kürbis auf Stroh ist gut versorgt, weil er weit wurzelt.
+- **Wasser** (Modus „Wasser“): Bodenwasser je Feld als Anteil der nutzbaren Feldkapazität (Hochbeet 40 mm, Beet II 60, Beet III 55).
+  - Wetter für Ulm als Beispieljahr: Regen, Verdunstung (ET0 nach FAO-56-Größenordnung), Höchsttemperatur, mit einer Trockenphase Anfang Juli. Bis heute „gemessen“, danach Klimamittel.
+  - Verbrauch = ET0 × Kulturkoeffizient, der mit dem Wachstum steigt; Stroh und freie Felder verdunsten wenig. Wasser gleicht sich seitlich etwas aus.
+  - Unter 45 % beginnt Stress: weniger Verdunstung, weniger N-Aufnahme, Blätter graugrün und hängend, Ertrag sinkt (zusammen mit Stickstoff bis 50 %).
+  - **Regentonne** 300 l am Schuppendach (9 m²). **Automatisch gießen** (abschaltbar) füllt ein Beet auf 85 %, wenn es im Mittel unter 42 % fällt oder eine Pflanze unter 30 %; erst aus der Tonne, dann Leitungswasser. Von Hand: „Gießen 10 l/m²“ je Beet und Datum.
+  - Im Beispieljahr braucht der Garten rund 900 l, gut die Hälfte aus der Tonne.
+- **Umpflanzen (Pflanz-Editor):** Feld wählen, „Umpflanzen“, eine von 13 Kulturen oder Mulch wählen. Jede Wahl zeigt vorab den eigenen Saisonertrag nach Stickstoff und Wasser, die Wirkung auf die Nachbarn in Prozent und Mischkultur-Hinweise mit Beleglage (z. B. Kohl nicht neben Kohl: belegt; Tomate und Basilikum: Überlieferung). Die Bewertung rechnet die ganze Saison durch.
+- **Während du weg warst:** Beim Wiederkommen (gespeichert im Browser, Zeit läuft im gewählten Tempo weiter, höchstens 120 Tage) und über „Rückblick“: Wetter, Ernte je Kultur, Gießmenge und Tonnenstand, was gesetzt, reif oder abgeräumt wurde, Mangel an Stickstoff oder Wasser, nächste Aufgaben.
 - **Erntekurve** je Beet und für den Garten: gemessen bis heute, danach Prognose mit wachsendem Unsicherheitsband; antippen setzt das Datum.
-- **Diese Woche:** Aufgaben passend zum Datum (z. B. ausgeizen, anhäufeln, Ausläufer kappen).
+- **Diese Woche:** Aufgaben passend zum Datum und zu dem, was wirklich im Beet steht (z. B. ausgeizen, anhäufeln, Ausläufer kappen, gießen, wenn die Automatik aus ist).
 - **Handy-Layout** mit Bottom-Sheet (Auswahl, Zeit); die Szene rückt unter die Bedienelemente.
 
 Wachstum, Erträge und Prognose sind stark vereinfachte Beispielwerte.
