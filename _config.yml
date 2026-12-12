@@ -1,3 +1,6 @@
 title: Wachstum
 description: Gemütliches Garten-Idle-Spiel mit wissenschaftlicher Grundlage und Beetplaner
 lang: de
+exclude:
+  - prototype/src
+  - prototype/build.py

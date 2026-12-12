@@ -2,7 +2,7 @@
 
 Ein gemütliches Garten-Idle-Spiel mit wissenschaftlicher Grundlage – und zugleich ein Werkzeug, um echte Gemüsebeete zu planen.
 
-- **Klickbarer Prototyp (3D-Garten):** [prototype/](prototype/)
+- **Klickbarer Prototyp (3D-Garten):** [prototype/](prototype/) – online unter https://davidgebka.github.io/wachstum/prototype/
 - **Recherche & Konzept:** [docs/01-recherche-und-konzept.md](docs/01-recherche-und-konzept.md)
 - **Theme-Architektur:** [docs/02-theme-architektur.md](docs/02-theme-architektur.md)
 - **Ansichten, 3D-Kern und Mobil:** [docs/04-ansichten-und-3d.md](docs/04-ansichten-und-3d.md)
