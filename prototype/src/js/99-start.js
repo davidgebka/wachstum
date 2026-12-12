@@ -6,7 +6,7 @@ const loop = (now) => {
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
   if (anim) { const t = Math.min(1, (now - anim.t0) / anim.dur), e = 1 - Math.pow(1 - t, 3); ['az', 'el', 'ppm', 'tx', 'ty', 'tz'].forEach((k) => { st[k] = anim.from[k] + (anim.to[k] - anim.from[k]) * e; }); if (t >= 1) anim = null; applyCam(); }
   if (st.speed > 0 && !wDrag) { st.day += st.speed * dt; if (st.day >= 366) { st.day = 1; newYear(); } }
-  if (Math.floor(st.day) !== lastDay && !wDrag) { lastDay = Math.floor(st.day); updWheel(); if (st.speed > 0) checkDaily(lastDay); }
+  if (Math.floor(st.day) !== lastDay && !wDrag) { const first = lastDay < 0; lastDay = Math.floor(st.day); updWheel(); if (st.speed > 0 && !first && tourI < 0) checkDaily(lastDay); }
   refresh();
   if (now - lastSave > 5000) { lastSave = now; save(); }
   animCritters(now); R.setClearColor(0x000000, 0); R.render(scene, cam); renderCube(); placeOverlay();
