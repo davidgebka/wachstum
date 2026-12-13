@@ -1,0 +1,127 @@
+// ---------- Klang: ruhige Hintergrundmusik, Tierstimmen und Arbeitsgeräusche, alles im Browser erzeugt ----------
+// Musik und Geräusche lassen sich getrennt schalten und regeln. Im Hintergrund-Tab ist alles still,
+// beim schnellen Vorspulen schweigen die Arbeitsgeräusche.
+const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
+let MUSB = null, MUSF = null, MUSIN = null; // Musik: Eingang → (trocken + Hall) → Filter → Lautstärke
+const impulse = (sec) => { const n = Math.floor(AC.sampleRate * sec), b = AC.createBuffer(2, n, AC.sampleRate); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2.6); } return b; };
+const klInit = () => {
+  sndInit(); if (!AC || MUSB) return;
+  const comp = AC.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3; comp.connect(AC.destination);
+  MUSB = AC.createGain(); MUSB.gain.value = 0; MUSB.connect(comp);
+  MUSF = AC.createBiquadFilter(); MUSF.type = 'lowpass'; MUSF.frequency.value = 2600; MUSF.connect(MUSB);
+  MUSIN = AC.createGain(); MUSIN.connect(MUSF); const rv = AC.createConvolver(); rv.buffer = impulse(3.2); const rg = AC.createGain(); rg.gain.value = 0.42; MUSIN.connect(rv); rv.connect(rg); rg.connect(MUSF);
+  NOISE = AC.createBuffer(1, AC.sampleRate, AC.sampleRate); const nd = NOISE.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+  klLoops();
+};
+const klResume = () => { if (AC && AC.state === 'suspended' && !document.hidden) AC.resume(); };
+const klVol = () => { if (!AC) return; const now = AC.currentTime; if (MUSB) MUSB.gain.setTargetAtTime(st.music && !document.hidden ? 1.4 * st.vol.m : 0, now, 0.8); if (AMB) AMB.gain.setTargetAtTime(1.6 * st.vol.s, now, 0.2); };
+const setMusic = (on) => { st.music = on; if (on) { klInit(); klResume(); MUS.next = 0; } klVol(); save(); };
+const setAmb = (on) => { st.sound = on; if (on) { klInit(); klResume(); } sndUpd(); klVol(); save(); };
+// Browser erlauben Klang erst nach einer Berührung: gespeicherte Einstellung dann einschalten
+addEventListener('pointerdown', () => { if (st.sound || st.music) { klInit(); klResume(); klVol(); sndUpd(); } }, { capture: true });
+document.addEventListener('visibilitychange', () => { if (!AC) return; if (document.hidden) AC.suspend(); else if (st.sound || st.music) { AC.resume(); MUS.next = 0; } });
+
+// ---- Musik: Akkordfolge mit weichen Flächen, gezupfte Pentatonik-Melodie, ab und zu ein Glöckchen ----
+const MUS = { next: 0, step: 0, ci: 0, prog: 0, mel: 7, bar: 0 };
+const MAJ = [0, 2, 4, 5, 7, 9, 11], PENTA = [0, 2, 4, 7, 9];
+const PROGS = [[0, 4, 5, 3], [0, 5, 3, 4], [5, 3, 0, 4], [0, 3, 0, 4], [3, 0, 4, 5]];
+// Stimmung nach Jahreszeit: Grundton, Tempo, Dichte
+const musMood = () => { const d = Math.floor(st.day); if (d < 80 || d > 340) return { root: 53, bpm: 58, p: 0.16 }; if (d < 172) return { root: 62, bpm: 74, p: 0.3 }; if (d < 266) return { root: 55, bpm: 70, p: 0.32 }; return { root: 57, bpm: 64, p: 0.22 }; };
+const env = (g, t, a, peak, dec) => { g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + dec); };
+const pad = (m, t, dur, v) => { // weiche Fläche: zwei leicht verstimmte Dreiecke
+  [-5, 5].forEach((cents) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'triangle'; o.frequency.value = mtof(m); o.detune.value = cents;
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + 2.2); g.gain.setValueAtTime(v, t + Math.max(2.3, dur - 1)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 2.5);
+    o.connect(g); g.connect(MUSIN); o.start(t); o.stop(t + dur + 2.6); });
+};
+const pluck = (m, t, v, dec) => { // gezupft: Grundton und Oktave, schnell abklingend, Filter schließt sich
+  const o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain(), f = AC.createBiquadFilter(); o.type = 'triangle'; o2.type = 'sine'; o.frequency.value = mtof(m); o2.frequency.value = mtof(m + 12);
+  f.type = 'lowpass'; f.frequency.setValueAtTime(3800, t); f.frequency.exponentialRampToValueAtTime(700, t + 0.6); const g2 = AC.createGain(); g2.gain.value = 0.25;
+  env(g, t, 0.006, v, dec || 1.7); o.connect(f); o2.connect(g2); g2.connect(f); f.connect(g); g.connect(MUSIN); o.start(t); o2.start(t); o.stop(t + (dec || 1.7) + 0.1); o2.stop(t + (dec || 1.7) + 0.1);
+};
+const bell = (m, t, v) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.value = mtof(m); env(g, t, 0.01, v, 2.8); o.connect(g); g.connect(MUSIN); o.start(t); o.stop(t + 3); };
+const musStep = (t) => {
+  const M = musMood(), s = MUS.step, rain = !!wxNow.rain, beat = 60 / M.bpm;
+  if (s % 16 === 0) { // neuer Akkord alle zwei Takte
+    if (s % 64 === 0) MUS.prog = Math.floor(Math.random() * PROGS.length);
+    MUS.ci = PROGS[MUS.prog][(s / 16) % 4]; MUS.bar = s / 16;
+    const deg = MUS.ci, tri = [0, 2, 4].map((k) => M.root - 12 + MAJ[(deg + k) % 7] + 12 * Math.floor((deg + k) / 7));
+    tri.forEach((m) => pad(m, t, beat * 8, 0.022)); if (Math.random() < 0.5) pad(tri[0] + 14, t + beat * 2, beat * 6, 0.01);
+    pluck(tri[0] - 12, t, 0.09, 2.6);
+  } else if (s % 16 === 8 && Math.random() < 0.6) pluck(M.root - 24 + MAJ[MUS.ci], t, 0.06, 2.2);
+  // Melodie: Zufallsweg über die Pentatonik, auf schweren Zählzeiten lieber Akkordtöne, jede vierte Phrase fast still
+  const quiet = MUS.bar % 8 === 7, p = (quiet ? 0.05 : M.p) * (rain ? 0.6 : 1) * (s % 2 ? 0.7 : 1.2);
+  if (Math.random() < p) {
+    MUS.mel = Math.max(0, Math.min(11, MUS.mel + [-2, -1, -1, 1, 1, 2, 0][Math.floor(Math.random() * 7)]));
+    let m = M.root + PENTA[MUS.mel % 5] + 12 * Math.floor(MUS.mel / 5);
+    if (s % 4 === 0) { const ch = [0, 2, 4].map((k) => MAJ[(MUS.ci + k) % 7]); const pc = ((m - M.root) % 12 + 12) % 12; if (!ch.includes(pc)) m += 2 * (Math.random() < 0.5 ? 1 : -1); }
+    pluck(m, t + (Math.random() - 0.5) * 0.02, 0.05 + Math.random() * 0.035);
+  }
+  if (Math.random() < 0.025 && !rain) bell(M.root + 24 + PENTA[Math.floor(Math.random() * 5)], t, 0.025);
+  MUS.step++;
+  return beat / 2;
+};
+const musTick = () => {
+  if (!st.music || !MUSB || document.hidden || AC.state !== 'running') return;
+  const now = AC.currentTime; if (MUS.next < now - 0.2) MUS.next = now + 0.1;
+  MUSF.frequency.setTargetAtTime(wxNow.rain ? 1400 : 2600, now, 2);
+  while (MUS.next < now + 0.3) MUS.next += musStep(MUS.next);
+};
+
+// ---- Tierstimmen ----
+let NOISE = null;
+const noise = (t, dur, type, freq, q, v, a, out) => { // gefiltertes Rauschen mit Hüllkurve
+  const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain(); s.buffer = NOISE; s.loop = true; f.type = type; f.frequency.value = freq; f.Q.value = q || 1;
+  env(g, t, a || 0.005, v, dur); s.connect(f); f.connect(g); g.connect(out || AMB); s.start(t, Math.random() * 0.5); s.stop(t + dur + (a || 0.005) + 0.05); return f;
+};
+const tone = (t, f0, f1, dur, v, type, a) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f0, t); if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + dur * 0.8); env(g, t, a || 0.01, v, dur); o.connect(g); g.connect(AMB); o.start(t); o.stop(t + dur + 0.05); };
+const BIRDK = ['chirp', 'chirp', 'trill', 'amsel', 'meise', 'meise', 'rotk'];
+const birdCall = (d) => {
+  if (!AC || !NOISE) { if (AC) chirp(); return; }
+  const t = AC.currentTime + 0.02, k = d > 100 && d < 170 && Math.random() < 0.08 ? 'kuckuck' : BIRDK[Math.floor(Math.random() * BIRDK.length)], r = Math.random;
+  if (k === 'chirp') chirp();
+  else if (k === 'trill') { const f = 3600 + r() * 1200, n = 6 + Math.floor(r() * 8); for (let q = 0; q < n; q++) tone(t + q * 0.055, f, f * 1.08, 0.045, 0.02); }
+  else if (k === 'amsel') { let f = 1500 + r() * 500; for (let q = 0; q < 5 + Math.floor(r() * 4); q++) { const f2 = f * (0.85 + r() * 0.35); tone(t + q * 0.16, f, f2, 0.14, 0.025); f = Math.max(1200, Math.min(2800, f2 * (0.9 + r() * 0.25))); } }
+  else if (k === 'meise') { const f = 5200 + r() * 600; [0, 0.2].forEach((o) => tone(t + o, f, f * 0.96, 0.09, 0.018)); tone(t + 0.42, f * 0.62, f * 0.58, 0.16, 0.02); }
+  else if (k === 'rotk') { for (let q = 0; q < 6; q++) tone(t + q * 0.11 + r() * 0.03, 3000 + r() * 3500, 2500 + r() * 4000, 0.09, 0.016); }
+  else if (k === 'kuckuck') { [0, 0.48].forEach((o, i) => tone(t + o, i ? 560 : 680, i ? 540 : 660, 0.32, 0.03, 'sine', 0.03)); }
+};
+const meow = () => { // Miau: Sägezahn durch zwei Formantfilter, die sich von „i“ nach „au“ bewegen
+  const t = AC.currentTime + 0.02, dur = 0.55 + Math.random() * 0.35, f0 = 520 + Math.random() * 160, o = AC.createOscillator(), g = AC.createGain(), a = AC.createBiquadFilter(), b = AC.createBiquadFilter(), mix = AC.createGain();
+  o.type = 'sawtooth'; o.frequency.setValueAtTime(f0 * 0.85, t); o.frequency.linearRampToValueAtTime(f0 * 1.25, t + dur * 0.35); o.frequency.linearRampToValueAtTime(f0 * 0.8, t + dur);
+  a.type = b.type = 'bandpass'; a.Q.value = 6; b.Q.value = 8; a.frequency.setValueAtTime(400, t); a.frequency.linearRampToValueAtTime(900, t + dur * 0.4); a.frequency.linearRampToValueAtTime(650, t + dur);
+  b.frequency.setValueAtTime(2600, t); b.frequency.linearRampToValueAtTime(1300, t + dur * 0.5); b.frequency.linearRampToValueAtTime(900, t + dur);
+  g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.09, t + 0.06); g.gain.setValueAtTime(0.09, t + dur * 0.6); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(a); o.connect(b); a.connect(mix); b.connect(mix); mix.connect(g); g.connect(AMB); o.start(t); o.stop(t + dur + 0.05);
+};
+// Dauergeräusche: Hummelsummen (je nach Zahl sichtbarer Hummeln) und das Schnurren des Spindelmähers
+let BUZZ = null, MOW = null;
+const klLoops = () => {
+  const mk = (type, f, mod, depth) => { const g = AC.createGain(); g.gain.value = 0; g.connect(AMB); const lfo = AC.createOscillator(), lg = AC.createGain(); lfo.frequency.value = mod; lg.gain.value = depth; lfo.connect(lg); const v = AC.createGain(); v.gain.value = 1 - depth; lg.connect(v.gain); v.connect(g); lfo.start(); return { g, v }; };
+  BUZZ = mk('saw', 0, 5.5, 0.4); [182, 193].forEach((f) => { const o = AC.createOscillator(), bp = AC.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.value = f; bp.type = 'bandpass'; bp.frequency.value = 420; bp.Q.value = 1.6; o.connect(bp); bp.connect(BUZZ.v); o.start(); });
+  MOW = mk('n', 0, 17, 0.6); const s = AC.createBufferSource(), bp = AC.createBiquadFilter(); s.buffer = NOISE; s.loop = true; bp.type = 'bandpass'; bp.frequency.value = 2300; bp.Q.value = 2; s.connect(bp); bp.connect(MOW.v); s.start();
+};
+// ---- Arbeitsgeräusche ----
+const SFXK = { cut: 'snip', leaf: 'snip', Tcut: 'snip', Tthin: 'snip', Tmonilia: 'snip', Treiser: 'snip', Tgraft: 'snip', comp: 'dig', turn: 'dig', clear: 'dig', plant: 'dig', pile: 'rustle', water: 'water', spray: 'water', TwaterT: 'water', fleece: 'rustle', roof: 'rustle', slug: 'rustle', poop: 'rustle', twigs: 'rustle', Trake: 'rustle', Tfall: 'rustle', Tmumien: 'snip', TfleeceT: 'rustle', Tband: 'rustle', nest: 'knock', Tnest: 'knock', Thotel: 'knock', Tpick: 'pick' };
+const sfx = (what, pose) => {
+  if (!st.sound || !AC || !NOISE || st.speed >= 1 || document.hidden || AC.state !== 'running') return;
+  const k = what === 'clank' ? 'clank' : SFXK[what] || (pose === 'water' ? 'water' : pose === 'basket' ? 'pick' : '');
+  const t = AC.currentTime + 0.05, r = Math.random;
+  if (k === 'snip') for (let q = 0; q < 3; q++) { const u = t + q * 0.28 + r() * 0.04; noise(u, 0.03, 'highpass', 5000, 0.7, 0.09); tone(u, 3300, 2800, 0.05, 0.02, 'square'); }
+  else if (k === 'dig') for (let q = 0; q < 3; q++) { const u = t + q * 0.5 + r() * 0.08; noise(u, 0.22, 'lowpass', 900, 0.8, 0.12, 0.01); tone(u, 110, 70, 0.12, 0.08); noise(u + 0.12, 0.25, 'bandpass', 2200, 0.9, 0.03, 0.05); }
+  else if (k === 'water') { const f = noise(t, 1.7, 'bandpass', 1600, 0.7, 0.07, 0.15); f.frequency.linearRampToValueAtTime(1100, t + 1.8); }
+  else if (k === 'rustle') for (let q = 0; q < 5; q++) noise(t + q * 0.17 + r() * 0.06, 0.12 + r() * 0.1, 'bandpass', 2800 + r() * 2000, 1.2, 0.045, 0.02);
+  else if (k === 'knock') for (let q = 0; q < 3; q++) { tone(t + q * 0.22, 420, 380, 0.08, 0.12, 'triangle', 0.002); noise(t + q * 0.22, 0.04, 'bandpass', 1500, 2, 0.05); }
+  else if (k === 'pick') { noise(t, 0.15, 'lowpass', 600, 0.8, 0.08); tone(t, 150, 90, 0.12, 0.06); }
+  else if (k === 'clank') [523, 1361, 2207, 3011].forEach((f, i) => tone(t + (i % 2) * 0.01, f, f * 0.99, 0.5 - i * 0.08, 0.025, 'sine', 0.002));
+};
+// in jedem Bild: Musik planen, Katze, Hummeln, Mäher
+let catT = 0, catVis = false;
+const klangTick = (t) => {
+  if (!AC) return; musTick();
+  if (!NOISE || AC.state !== 'running') return;
+  const on = st.sound && !document.hidden && isCozy(), now = AC.currentTime;
+  const cv = CAT.m.visible; if (cv && !catVis) catT = t + 2500 + Math.random() * 4000; catVis = cv;
+  if (on && cv && t > catT && st.speed < 1) { catT = t + 20000 + Math.random() * 30000; meow(); }
+  const nh = HUM.filter((m) => m.visible).length; BUZZ.g.gain.setTargetAtTime(on && st.speed < 1 ? Math.min(3, nh) * 0.03 : 0, now, 0.5);
+  MOW.g.gain.setTargetAtTime(on && FIG.carry === 'maeher' && FIG.mow && FIG.path.length ? 0.05 : 0, now, 0.15);
+};

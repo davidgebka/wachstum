@@ -1,0 +1,118 @@
+// ---------- Wiese: Gras wächst über die Saison, die Figur mäht und tritt Trampelpfade ----------
+// Reine Darstellung im Cozy-Modus: die Simulation der Beete kennt die Wiese nicht.
+// Raster 0,2 m. Je Zelle: Tag des letzten Mähens (fortlaufend über die Jahre) und Abnutzung 0..1.
+const MEAD = { s: 0.2, nx: 0, nz: 0, x0: 0, z0: 0, ok: null, cut: null, wear: null, key: '', n: 0, mesh: null, fl: null, ov: null, ovC: null, ovT: null, dirty: true, ovDirty: true, lastD: -1, chk: 0, jit: null };
+// Wachstum je Tag: im Winter nichts, im Mai und Juni am meisten
+const GROW = (() => { const c = new Float32Array(368); for (let d = 1; d <= 367; d++) { const u = (d - 75) / 235, r = u > 0 && u < 1 ? Math.pow(Math.sin(Math.PI * u), 1.2) * (d < 180 ? 1.15 : 0.9) : 0; c[d] = c[d - 1] + r; } return c; })();
+const growSince = (a, b) => { // Wachstum zwischen zwei fortlaufenden Tagen
+  if (b <= a) return 0; const ya = Math.floor(a / 366), yb = Math.floor(b / 366), da = Math.min(366, a - ya * 366), db = Math.min(366, b - yb * 366);
+  const at = (d) => { const i = Math.floor(d); return GROW[i] + (GROW[i + 1] - GROW[i]) * (d - i); };
+  return ya === yb ? at(db) - at(da) : GROW[366] - at(da) + (yb - ya - 1) * GROW[366] + at(db);
+};
+const grassH = (i, now) => 1 - Math.exp(-growSince(MEAD.cut[i], now) / 22); // 0 frisch gemäht, gegen 1 hohe Wiese
+const inLawn = (x, z, m) => { const hw = LAWN.w / 2 - m, hd = LAWN.d / 2 - m, r = Math.max(0, LAWN.r - m), dx = Math.abs(x - LAWN.x), dz = Math.abs(z - LAWN.z); if (dx > hw || dz > hd) return false; if (dx > hw - r && dz > hd - r) return Math.hypot(dx - (hw - r), dz - (hd - r)) <= r; return true; };
+const onPath = (x, z) => PATHR.some((p) => { const a = -p.a * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), dx = x - p.x, dz = z - p.z, u = dx * c + dz * s, v = -dx * s + dz * c; return Math.abs(u) < p.w / 2 + 0.05 && Math.abs(v) < p.d / 2 + 0.05; });
+// Grashalm-Büschel: drei schmale Halme über Kreuz
+const tuftGeo = (() => { // fünf schmale Halme, nach außen geneigt; Normalen nach oben, damit sie wie der Rasen beleuchtet werden; Spitzen heller
+  const pos = [], col = [], nrm = []; for (let q = 0; q < 5; q++) { const a = q * 2.4, c = Math.cos(a), s = Math.sin(a), ox = 0.22 * c, oz = 0.22 * s, w = 0.09, lx = 0.35 * c + 0.1, lz = 0.35 * s;
+    const A = [ox - w * s, 0, oz + w * c], B = [ox + w * s, 0, oz - w * c], T = [ox + lx, 0.75 + 0.25 * (q % 2), oz + lz]; pos.push(...A, ...B, ...T, ...B, ...A, ...T); col.push(0.78, 0.78, 0.78, 0.78, 0.78, 0.78, 1, 1, 1, 0.78, 0.78, 0.78, 0.78, 0.78, 0.78, 1, 1, 1); for (let k = 0; k < 6; k++) nrm.push(0, 1, 0); } // beide Seiten mit Normale nach oben
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nrm, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); return g; })();
+const tuftMat = new THREE.MeshLambertMaterial({ vertexColors: true });
+const flowGeo = new THREE.OctahedronGeometry(0.018, 0), flowMat = new THREE.MeshLambertMaterial({});
+const FLC = [0xffffff, 0xf6e27a, 0xb9a3e3, 0xf2a7c3, 0xffffff];
+const meadowBuild = () => {
+  buildGrid(); const bl = blockers(), key = JSON.stringify([LAWN.w, LAWN.d, LAWN.z, bl, PATHR]); if (key === MEAD.key && MEAD.mesh) return; MEAD.key = key;
+  const s = MEAD.s; MEAD.x0 = LAWN.x - LAWN.w / 2 + s / 2; MEAD.z0 = LAWN.z - LAWN.d / 2 + s / 2; MEAD.nx = Math.max(1, Math.floor(LAWN.w / s)); MEAD.nz = Math.max(1, Math.floor(LAWN.d / s));
+  const N = MEAD.nx * MEAD.nz; MEAD.ok = new Uint8Array(N); MEAD.cut = new Float64Array(N); MEAD.wear = new Float32Array(N); MEAD.jit = new Float32Array(N * 4);
+  let r = 11; const rnd = () => { r = (r * 16807) % 2147483647; return r / 2147483647; };
+  for (let j = 0; j < MEAD.nz; j++) for (let i = 0; i < MEAD.nx; i++) {
+    const q = j * MEAD.nx + i, x = MEAD.x0 + i * s, z = MEAD.z0 + j * s; for (let k = 0; k < 4; k++) MEAD.jit[q * 4 + k] = rnd();
+    MEAD.ok[q] = inLawn(x, z, 0.08) && !onPath(x, z) && !bl.some(([t, bx, bz, a, b]) => (t === 'r' ? Math.abs(x - bx) < a - 0.06 && Math.abs(z - bz) < b - 0.06 : Math.hypot(x - bx, z - bz) < a)) ? 1 : 0;
+  }
+  // gespeicherten Stand übernehmen, sonst: vor gut einer Woche zuletzt gemäht, mit etwas Streuung
+  const now = absDay(), sv = st.meadow; let got = false;
+  if (sv && sv.n === N) { const c = sv.c.split('.'), w = sv.w; if (c.length === N && w.length === N) { for (let q = 0; q < N; q++) { const v = parseInt(c[q], 36), u = parseInt(w[q], 36); MEAD.cut[q] = Number.isFinite(v) ? Math.min(now, sv.a + v / 10) : now - 9; MEAD.wear[q] = Number.isFinite(u) ? Math.min(1, u / 35) : 0; } got = true; } }
+  if (!got) for (let q = 0; q < N; q++) MEAD.cut[q] = now - 6 - MEAD.jit[q * 4] * 6;
+  MEAD.n = 0; for (let q = 0; q < N; q++) MEAD.n += MEAD.ok[q];
+  if (MEAD.mesh) { scene.remove(MEAD.mesh); MEAD.mesh.dispose(); } if (MEAD.fl) { scene.remove(MEAD.fl); MEAD.fl.dispose(); }
+  MEAD.mesh = new THREE.InstancedMesh(tuftGeo, tuftMat, MEAD.n * 2); MEAD.mesh.frustumCulled = false; scene.add(MEAD.mesh);
+  MEAD.fl = new THREE.InstancedMesh(flowGeo, flowMat, MEAD.n); MEAD.fl.frustumCulled = false; scene.add(MEAD.fl);
+  for (let q = 0, k = 0; q < N; q++) if (MEAD.ok[q]) { MEAD.fl.setColorAt(k, new THREE.Color(FLC[Math.floor(MEAD.jit[q * 4 + 3] * FLC.length)])); k++; }
+  // Trampelpfade: weiche, erdige Flecken unter dem Gras
+  if (!MEAD.ovC) { MEAD.ovC = document.createElement('canvas'); MEAD.ovT = new THREE.CanvasTexture(MEAD.ovC); MEAD.ovT.magFilter = THREE.LinearFilter; MEAD.ovT.minFilter = THREE.LinearFilter; }
+  MEAD.ovC.width = MEAD.nx; MEAD.ovC.height = MEAD.nz; MEAD.ovT.needsUpdate = true;
+  if (MEAD.ov) { scene.remove(MEAD.ov); MEAD.ov.geometry.dispose(); }
+  MEAD.ov = new THREE.Mesh(new THREE.PlaneGeometry(MEAD.nx * s, MEAD.nz * s), new THREE.MeshLambertMaterial({ map: MEAD.ovT, transparent: true, depthWrite: false }));
+  MEAD.ov.rotation.x = -Math.PI / 2; MEAD.ov.position.set(MEAD.x0 - s / 2 + MEAD.nx * s / 2, 0.0015, MEAD.z0 - s / 2 + MEAD.nz * s / 2); scene.add(MEAD.ov);
+  MEAD.dirty = true; MEAD.ovDirty = true;
+};
+const mObj = new THREE.Object3D(), mCol = new THREE.Color(), mGreen = new THREE.Color(0x6f9e4c), mTall = new THREE.Color(0xcfc27c), mDry = new THREE.Color(0x9a8a5a);
+// Größe, Neigung und Farbe aller Büschel neu setzen (nur wenn sich etwas geändert hat)
+const meadowDraw = () => {
+  const now = absDay(), dd = Math.floor(st.day), s = MEAD.s, base = lawnMats[0].color, bloom = dd > 115 && dd < 265, snow = wxNow.cover > 0.3;
+  let k = 0, f = 0;
+  for (let q = 0; q < MEAD.ok.length; q++) {
+    if (!MEAD.ok[q]) continue;
+    const i = q % MEAD.nx, j = (q - i) / MEAD.nx, x = MEAD.x0 + i * s, z = MEAD.z0 + j * s, J = MEAD.jit, w = MEAD.wear[q], H = grassH(q, now), h = (0.014 + 0.12 * H) * (1 - 0.8 * w) * (snow ? 0.4 : 1);
+    for (let t = 0; t < 2; t++) {
+      const jx = (J[q * 4 + t] - 0.5) * s * 0.9, jz = (J[q * 4 + 1 + t] - 0.5) * s * 0.9;
+      mObj.position.set(x + jx, 0, z + jz); mObj.rotation.set(w * 0.9 * (J[q * 4 + 2] - 0.5), J[q * 4 + 2] * 6.28 + t, w * 0.9 * (J[q * 4 + 3] - 0.5)); mObj.scale.set(0.1 + 0.04 * H, h * (0.8 + 0.4 * J[q * 4 + t]), 0.1 + 0.04 * H); mObj.updateMatrix(); MEAD.mesh.setMatrixAt(k, mObj.matrix);
+      mCol.copy(base).lerp(mGreen, 0.3 + 0.15 * H).multiplyScalar(0.98 + 0.12 * J[q * 4 + 3 - t]); if (H > 0.55) mCol.lerp(mTall, (H - 0.55) * 0.9); if (w > 0.3) mCol.lerp(mDry, (w - 0.3) * 0.5); MEAD.mesh.setColorAt(k, mCol); k++;
+    }
+    const on = bloom && H > 0.5 && w < 0.3 && J[q * 4 + 2] < 0.2 + (H - 0.5) * 0.5;
+    mObj.position.set(x + (J[q * 4] - 0.5) * s * 0.9, h * 0.95, z + (J[q * 4 + 1] - 0.5) * s * 0.9); mObj.rotation.set(0, 0, 0); mObj.scale.setScalar(on ? 0.8 + 0.5 * J[q * 4 + 1] : 0.0001); mObj.updateMatrix(); MEAD.fl.setMatrixAt(f++, mObj.matrix);
+  }
+  MEAD.mesh.instanceMatrix.needsUpdate = true; if (MEAD.mesh.instanceColor) MEAD.mesh.instanceColor.needsUpdate = true; MEAD.fl.instanceMatrix.needsUpdate = true; if (MEAD.fl.instanceColor) MEAD.fl.instanceColor.needsUpdate = true;
+  MEAD.dirty = false;
+};
+const meadowOverlay = () => {
+  const g = MEAD.ovC.getContext('2d'), img = g.createImageData(MEAD.nx, MEAD.nz), D = img.data;
+  for (let q = 0; q < MEAD.wear.length; q++) { const w = MEAD.wear[q]; D[q * 4] = 150; D[q * 4 + 1] = 126; D[q * 4 + 2] = 84; D[q * 4 + 3] = Math.round(255 * Math.min(0.6, Math.max(0, w - 0.08) * 0.9)); }
+  g.putImageData(img, 0, 0); MEAD.ovT.needsUpdate = true; MEAD.ovDirty = false;
+};
+const mIdx = (x, z) => { const i = Math.round((x - MEAD.x0) / MEAD.s), j = Math.round((z - MEAD.z0) / MEAD.s); return i < 0 || j < 0 || i >= MEAD.nx || j >= MEAD.nz ? -1 : j * MEAD.nx + i; };
+const mAround = (x, z, r, fn) => { const n = Math.ceil(r / MEAD.s); const i0 = Math.round((x - MEAD.x0) / MEAD.s), j0 = Math.round((z - MEAD.z0) / MEAD.s); for (let j = j0 - n; j <= j0 + n; j++) for (let i = i0 - n; i <= i0 + n; i++) { if (i < 0 || j < 0 || i >= MEAD.nx || j >= MEAD.nz) continue; const d = Math.hypot(MEAD.x0 + i * MEAD.s - x, MEAD.z0 + j * MEAD.s - z); if (d <= r) fn(j * MEAD.nx + i, d); } };
+// Figur läuft: Gras unter den Füßen wird platt; mit dem Mäher wird gemäht
+let mPrev = null, mSave = 0, mDrawT = 0;
+const meadowStep = (t) => {
+  if (!MEAD.mesh) return; const x = FIG.x, z = FIG.z;
+  if (mPrev && st.speed < 1) { const d = Math.hypot(x - mPrev[0], z - mPrev[1]); if (d > 0.002 && d < 0.5) {
+    mAround(x, z, 0.13, (q, r) => { MEAD.wear[q] = Math.min(1, MEAD.wear[q] + d * (r < 0.08 ? 1.2 : 0.6)); }); MEAD.ovDirty = true; MEAD.dirty = true;
+    if (FIG.carry === 'maeher' && FIG.mow) { const now = absDay(); mAround(x, z, 0.34, (q) => { MEAD.cut[q] = now; }); } } }
+  mPrev = [x, z];
+};
+// neuer Tag: platt getretenes Gras richtet sich langsam wieder auf (im Winter kaum)
+const meadowDay = (n) => { const dd = Math.floor(st.day), k = Math.pow(dd > 80 && dd < 300 ? 0.93 : 0.985, Math.min(60, n)); for (let q = 0; q < MEAD.wear.length; q++) MEAD.wear[q] *= k; MEAD.dirty = true; MEAD.ovDirty = true; };
+const meadowAvg = () => { if (!MEAD.mesh || !MEAD.n) return 0; const now = absDay(); let s = 0; for (let q = 0; q < MEAD.ok.length; q++) if (MEAD.ok[q]) s += grassH(q, now); return s / MEAD.n; };
+const meadowWear = () => { if (!MEAD.mesh) return 0; let n = 0; for (let q = 0; q < MEAD.wear.length; q++) if (MEAD.ok[q] && MEAD.wear[q] > 0.3) n++; return n; };
+const meadowPack = () => { const N = MEAD.cut.length; let a = Infinity; for (let q = 0; q < N; q++) a = Math.min(a, MEAD.cut[q]); a = Math.floor(a); const c = new Array(N), w = new Array(N); for (let q = 0; q < N; q++) { c[q] = Math.max(0, Math.round((MEAD.cut[q] - a) * 10)).toString(36); w[q] = Math.round(MEAD.wear[q] * 35).toString(36); } st.meadow = { n: N, a, c: c.join('.'), w: w.join('') }; };
+const meadowTick = (t) => {
+  const on = isCozy(); if (!on) { if (MEAD.mesh) { MEAD.mesh.visible = MEAD.fl.visible = MEAD.ov.visible = false; } return; }
+  if (t > MEAD.chk) { MEAD.chk = t + 1500; meadowBuild(); }
+  MEAD.mesh.visible = MEAD.fl.visible = MEAD.ov.visible = !st.roots;
+  const d = Math.floor(absDay()); if (MEAD.lastD < 0) MEAD.lastD = d; else if (d !== MEAD.lastD) { if (d > MEAD.lastD) meadowDay(d - MEAD.lastD); else for (let q = 0; q < MEAD.cut.length; q++) MEAD.cut[q] += d - MEAD.lastD; MEAD.lastD = d; MEAD.dirty = true; } // zurückgedreht: Wiese bleibt, wie sie war
+  meadowStep(t);
+  if (MEAD.dirty && t > mDrawT) { mDrawT = t + 120; meadowDraw(); }
+  if (MEAD.ovDirty) meadowOverlay();
+  if (t > mSave) { mSave = t + 4000; meadowPack(); }
+};
+// Mähen: Bahnen quer über die Wiese, abwechselnd hin und zurück
+const mowLanes = () => {
+  const out = [], s = MEAD.s, step = 0.6; let dir = 1;
+  for (let z = MEAD.z0 + 0.25; z < MEAD.z0 + MEAD.nz * s - 0.2; z += step) {
+    let a = null, b = null; for (let i = 0; i < MEAD.nx; i++) { const q = mIdx(MEAD.x0 + i * s, z); if (q >= 0 && MEAD.ok[q]) { if (a == null) a = i; b = i; } }
+    if (a == null) continue; const xa = MEAD.x0 + a * s, xb = MEAD.x0 + b * s; out.push(dir > 0 ? [xa, z] : [xb, z], dir > 0 ? [xb, z] : [xa, z]); dir = -dir;
+  }
+  return out;
+};
+const mowAll = () => { const now = absDay(); for (let q = 0; q < MEAD.cut.length; q++) MEAD.cut[q] = now; MEAD.dirty = true; };
+const startMow = () => {
+  if (!isCozy() || !MEAD.mesh) return false;
+  if (st.speed >= 1) { mowAll(); renderPanel(); return true; }
+  FIG.ia = null; FIG.mow = mowLanes(); if (st.lvl !== 'garden') goGarden();
+  return true;
+};
+const MOWH = 0.55; // ab dieser mittleren Höhe schlägt die Figur das Mähen vor
+const mowCard = () => (isCozy() && MEAD.mesh && !FIG.mow && st.guide == null && meadowAvg() > MOWH ? '<div class="czCard mow"><span class="czIco">' + mowIco + '</span><p>Die Wiese ist hoch.<small>Mähen oder als Blumenwiese stehen lassen</small></p><button class="czGo" data-act="czMow">Mähen</button></div>' : '');
+const mowIco = '<svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path d="M4 26c2-6 3-12 3-16M9 26c1-5 3-9 6-12M14 26c0-4 1-8 1-13M19 26c1-5 3-8 6-10M24 26c0-3 1-6 3-8" stroke="#6f9a4e" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="15" cy="12" r="2.4" fill="#f2c14e"/><circle cx="25" cy="15" r="2" fill="#fff"/></svg>';
+ACT.czMow = () => { if (startMow()) renderPanel(); };

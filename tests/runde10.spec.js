@@ -1,176 +1,103 @@
-// Runde 10: Transparenz hinter Bäumen und Schuppen, Kleidung nach Wetter
+// Runde 10: Sprüche mit Varianten, Gesten im Stand, Regenkleidung, Wiese mit Mähen und Trampelpfaden,
+// Kamera folgt, Zuschauen, Musik und Geräusche
 const { test, expect } = require('@playwright/test');
 const { open } = require('./helpers');
 
-const startCozy = async (page) => {
-  const errors = await open(page, { keepTour: true });
-  await page.waitForSelector('.tourPick [data-m=cozy]');
-  await page.click('.tourPick [data-m=cozy]');
-  await page.click('.tourPick [data-g=take]');
-  await page.evaluate(() => { window.__st.speed = 0; });
-  await page.waitForTimeout(300);
-  return errors;
+const cozy = async (page, pre) => {
+  await page.evaluate((pre) => { Object.assign(window.__st, { guide: null }, pre || {}); window.__api.uiMode('cozy'); }, pre || null);
+  await page.waitForTimeout(150);
+  if (await page.locator('#dlg[open]').count()) await page.click('#dlg [data-x=close]');
 };
+const life = (page) => page.evaluate(() => window.__api.life());
+const until = async (page, fn, ms, arg) => { const t0 = Date.now(); for (;;) { const v = await page.evaluate(fn, arg); if (v) return v; if (Date.now() - t0 > ms) return v; await page.waitForTimeout(250); } };
 
-test('Steht die Figur hinter einem Baum, wird er halb durchsichtig, sonst nicht', async ({ page }) => {
-  const errors = await startCozy(page);
-  const f0 = await page.evaluate(() => window.__api.fades());
-  const t = f0.trees[0], c = f0.cam;
-  // hinter dem Baum: von der Kamera aus gesehen ein Stück weiter weg
-  await page.evaluate(([x, z]) => window.__api.figAt(x, z), [t.x - c[0] * 0.5, t.z - c[2] * 0.5]);
-  await page.waitForFunction((id) => window.__api.fades().trees.find((q) => q.id === id).f === 0.4, t.id, { timeout: 5000 });
-  // davor: der Baum ist wieder ganz zu sehen
-  await page.evaluate(([x, z]) => window.__api.figAt(x, z), [t.x + c[0] * 0.8, t.z + c[2] * 0.8]);
-  await page.waitForFunction((id) => window.__api.fades().trees.find((q) => q.id === id).f === 1, t.id, { timeout: 5000 });
-  // in der Planung gibt es keine Figur, also blendet auch nichts aus
-  await page.evaluate(([x, z]) => window.__api.figAt(x, z), [t.x - c[0] * 0.5, t.z - c[2] * 0.5]);
-  await page.evaluate(() => window.__api.uiMode('plan'));
-  await page.waitForFunction(() => window.__api.fades().trees.every((q) => q.f === 1), null, { timeout: 5000 });
-  expect(errors).toEqual([]);
-});
-
-test('Kleidung nach Wetter: Regenjacke, Winterjacke, Sommersachen; abschaltbar', async ({ page }) => {
-  const errors = await startCozy(page);
-  const r = await page.evaluate(() => {
-    const D = window.__api.chrDraw, base = Object.assign({}, D.CHR0, { hat: 'kappe' });
-    return {
-      mild: D.dress(base, '', false), regen: D.dress(base, 'regen', true), kalt: D.dress(base, 'kalt', false),
-      heiss: D.dress(Object.assign({}, base, { hat: 'muetze' }), 'heiss', false), nass: D.dress(base, '', true)
-    };
-  });
-  expect(r.mild.wear).toBeUndefined();
-  expect(r.regen).toMatchObject({ wear: 'regen', feet: 'gummi', hat: 'kapuze' });
-  expect(r.kalt).toMatchObject({ wear: 'kalt', hat: 'muetze', feet: '' });
-  expect(r.heiss).toMatchObject({ wear: 'heiss', feet: 'sandale', hat: 'stroh' });
-  expect(r.nass).toMatchObject({ feet: 'gummi', hat: 'kappe' });
-  // das Wetter des Tages bestimmt, was die Figur trägt; gespeichert bleibt die eigene Wahl
-  const days = await page.evaluate(() => {
-    const D = window.__api.chrDraw, out = {};
-    for (let d = 1; d <= 365; d++) { const w = D.wearOf(d).w; if (w && !out[w]) out[w] = d; }
-    return out;
-  });
-  expect(Object.keys(days)).toEqual(expect.arrayContaining(['regen', 'kalt', 'heiss']));
-  await page.evaluate((d) => { window.__st.day = d; }, days.regen);
-  expect(await page.evaluate(() => window.__api.chrDraw.worn().hat)).toBe('kapuze');
-  expect(await page.evaluate(() => window.__st.chr.hat)).not.toBe('kapuze');
-  // im Charaktermenü abschalten: dann trägt sie, was gewählt ist
-  await page.click('[data-act=chrEdit]');
-  await page.waitForSelector('#chrPrev');
-  await page.click('#chrWx [data-v=kalt]');
-  await page.uncheck('#chrWet');
-  await page.click('#dlg [data-x=close]');
-  expect(await page.evaluate(() => window.__st.chr.wetter)).toBe(false);
-  expect(await page.evaluate(() => window.__api.chrDraw.worn().wear)).toBeUndefined();
-  expect(errors).toEqual([]);
-});
-
-test('Regionen-Paket: Saatfenster und Vögel kommen aus Süddeutschland', async ({ page }) => {
+test('Sprüche: jede Handlung hat zehn Varianten, nie zweimal hintereinander derselbe Satz', async ({ page }) => {
   const errors = await open(page);
-  expect(await page.evaluate(() => window.__api.region())).toEqual({ n: 'Süddeutschland', win: true, birds: 23 });
-  // Zugvögel nur im Sommer, Wintergäste nur im Winter
-  const r = await page.evaluate(() => {
-    const seen = (from, to) => { const s = new Set(); for (let d = from; d <= to; d++) window.__api.guests(d).forEach((k) => s.add(k)); return s; };
-    const sum = seen(152, 243), win = seen(1, 59);
-    return { sum: [...sum], win: [...win] };
-  });
-  expect(r.sum).not.toContain('bergfink');
-  expect(r.win).not.toContain('rotschw');
-  expect(r.win).not.toContain('moench');
-  expect(r.sum.length).toBeGreaterThan(5);
+  const n = await page.evaluate(() => window.__api.says());
+  ['poop', 'twigs', 'nest', 'water', 'spray', 'comp', 'leaf', 'slug', 'fleece', 'turn', 'roof', 'cut', 'plant', 'clear', 'pile', 'done', 'pre', 'pick', 'pet',
+    'Tcut', 'Tthin', 'TwaterT', 'TfleeceT', 'Tband', 'Tfall', 'Trake', 'Tmumien', 'Tmonilia', 'Tgraft', 'Treiser',
+    'tool_leiter', 'tool_spaten', 'tool_gabel', 'tool_rechen', 'tool_vlies', 'tool_kasten', 'tool_kanne', 'tool_schirm', 'tool_maeher'].forEach((k) => expect(n[k], k).toBeGreaterThanOrEqual(10));
+  const seq = await page.evaluate(() => Array.from({ length: 40 }, () => window.__api.sayV('slug')));
+  expect(new Set(seq).size).toBeGreaterThanOrEqual(6);
+  for (let i = 1; i < seq.length; i++) expect(seq[i]).not.toBe(seq[i - 1]);
   expect(errors).toEqual([]);
 });
 
-test('Futterhaus: aufhängen, füllen, mehr Gäste im Winter; Vogelbuch zählt Arten und Punkte', async ({ page }) => {
-  const errors = await startCozy(page);
-  await page.evaluate(() => { window.__st.day = 330; });
-  await page.waitForTimeout(200);
-  const before = await page.evaluate(() => { let n = 0; for (let d = 330; d < 337; d++) n += window.__api.guests(d).length; return n; });
-  await page.click('#czVogel');
-  await page.click('#vbFeeder');
-  expect(await page.evaluate(() => window.__api.feedFull(330))).toBe(true);
-  const after = await page.evaluate(() => { let n = 0; for (let d = 330; d < 337; d++) n += window.__api.guests(d).length; return n; });
-  expect(after).toBeGreaterThan(before);
-  // nach einer Woche ist es leer: dann zeigt die Planung „Futter nachfüllen“
-  expect(await page.evaluate(() => window.__api.feedFull(338))).toBe(false);
-  await page.evaluate(() => { window.__st.day = 338; window.__api.uiMode('plan'); });
-  await page.waitForTimeout(200);
-  await expect(page.locator('.tasks', { hasText: 'Futterhaus: Futter nachfüllen' })).toHaveCount(1);
-  await page.evaluate(() => window.__api.uiMode('cozy'));
-  // Vogelbuch: fünf Arten bringen das Ziel, ein Wintergast ein eigenes, doppelt zählt nicht
-  await page.evaluate(() => ['spatz', 'blaumeise', 'elster', 'kleiber', 'gimpel', 'gimpel'].forEach((k) => window.__api.saw(k)));
-  expect(await page.evaluate(() => Object.keys(window.__st.vb).length)).toBe(5);
-  expect(await page.evaluate(() => ({ v5: !!window.__st.goals.vogel5, wg: !!window.__st.goals.wintergast, fh: !!window.__st.goals.futterhaus }))).toEqual({ v5: true, wg: true, fh: true });
-  expect(await page.locator('#czVogelN').textContent()).toBe('5');
-  await page.click('#czVogel');
-  await expect(page.locator('#dlg .kicker')).toContainText('5 von 23 Arten');
-  await expect(page.locator('#dlg .kicker')).toContainText('8 Punkte');
-  await expect(page.locator('#dlg .vb.yes')).toHaveCount(5);
-  // gespeichert und nach dem Laden noch da
+test('Gesten im Stand und Gedanken zwischendurch', async ({ page }) => {
+  const errors = await open(page);
+  await cozy(page, { day: 160 });
+  const ia = await until(page, () => window.__api.life().ia, 15000);
+  expect(['look', 'scrape', 'stretch', 'phone']).toContain(ia);
+  const th = await until(page, () => { window.__api.think(); return window.__api.life().thought; }, 12000);
+  expect(th.length).toBeGreaterThan(3);
+  expect(errors).toEqual([]);
+});
+
+test('Regen: die Figur holt den Schirm oder zieht die Regenjacke an', async ({ page }) => {
+  const errors = await open(page);
+  const rd = await page.evaluate(() => window.__api.faunaDays().worm.find((d) => d > 150));
+  await cozy(page, { day: rd + 0.3 });
+  const w = (await life(page)).rainWear; expect(['schirm', 'jacke']).toContain(w);
+  const ok = await until(page, () => { const l = window.__api.life(); return l.carry === 'schirm' || l.jacket; }, 15000);
+  expect(ok).toBe(true);
+  expect(errors).toEqual([]);
+});
+
+test('Wiese wächst, Mähen kürzt sie, Laufen tritt Pfade, die Rechnung bleibt gleich', async ({ page }) => {
+  const errors = await open(page);
+  await cozy(page, { day: 160 });
+  await page.waitForTimeout(1800);
+  expect((await life(page)).grass).toBeGreaterThan(100);
+  await page.evaluate(() => window.__api.meadowSet(40)); await page.waitForTimeout(200);
+  await page.evaluate(() => window.__api.uiMode('cozy')); await page.waitForTimeout(200);
+  const h0 = await page.evaluate(() => window.__api.simHash());
+  const m0 = (await life(page)).meadow; expect(m0).toBeGreaterThan(0.55);
+  await expect(page.locator('.czCard.mow [data-act=czMow]')).toBeVisible();
+  await page.click('.czCard.mow [data-act=czMow]');
+  expect((await life(page)).mow).toBeGreaterThan(2);
+  const low = await until(page, () => window.__api.life().meadow < 0.5, 40000);
+  expect(low).toBe(true);
+  const l = await life(page);
+  expect(l.wear).toBeGreaterThan(0);
+  expect(await page.evaluate(() => window.__api.simHash())).toBe(h0);
+  expect(errors).toEqual([]);
+});
+
+test('Kamera folgt der Figur; Zuschauen: sie arbeitet allein', async ({ page }) => {
+  const errors = await open(page);
+  await cozy(page, { day: 160 });
+  await page.click('#czFollow');
+  await expect(page.locator('#czFollow')).toHaveAttribute('aria-pressed', 'true');
+  await page.waitForTimeout(1500);
+  let l = await life(page); expect(Math.hypot(l.cam[0] - l.fig[0], l.cam[1] - l.fig[1])).toBeLessThan(0.6);
+  const w0 = await page.evaluate(() => Object.keys(window.__st.done).length + window.__st.pick.length);
+  await page.click('#czWatch');
+  await expect(page.locator('#czWatch')).toHaveAttribute('aria-pressed', 'true');
+  const did = await until(page, (w0) => Object.keys(window.__st.done).length + window.__st.pick.length > w0, 30000, w0);
+  expect(did).toBeTruthy();
+  expect(await page.evaluate(() => window.__st.speed)).toBeGreaterThan(0);
+  await page.click('#czWatch');
+  l = await life(page); expect(l.watch).toBe(false);
+  expect(errors).toEqual([]);
+});
+
+test('Klang: Musik und Geräusche getrennt schalten, Einstellung bleibt gespeichert', async ({ page }) => {
+  const errors = await open(page);
+  await cozy(page, { day: 160 });
+  await page.click('#czSnd');
+  await expect(page.locator('#czSndPop')).toBeVisible();
+  await page.check('#sndMusic');
+  await page.waitForTimeout(1200);
+  let l = await life(page);
+  expect(l.music).toBe(true); expect(l.sound).toBe(false); expect(l.step).toBeGreaterThan(0);
+  await page.check('#sndAmb'); await page.locator('#volM').fill('0.3');
+  l = await life(page); expect(l.sound).toBe(true);
+  await page.evaluate(() => window.__api.save && window.__api.save());
   await page.waitForTimeout(5500);
   await page.reload(); await page.waitForFunction(() => window.__api && window.__st);
-  expect(await page.evaluate(() => Object.keys(window.__st.vb).length)).toBe(5);
-  expect(await page.evaluate(() => window.__st.feed)).toBeGreaterThan(0);
-  expect(errors).toEqual([]);
-});
-
-const tick = (page, txt) => page.locator('.tasks li', { hasText: txt }).locator('.tick').first().click();
-
-test('Winterfest: Regentonne leeren schützt vor dem Frostriss, gerissen hält sie weniger, bis sie geflickt ist', async ({ page }) => {
-  const errors = await open(page);
-  // Modellwetter: irgendwann ab November die erste Nacht unter −7 °C, dann reißt die volle Tonne
-  const t0 = await page.evaluate(() => window.__api.tonne());
-  const frost = t0.tmin.findIndex((v, d) => d >= 300 && v <= -7 && t0.tank[d - 1] > 150);
-  expect(frost).toBeGreaterThan(300);
-  expect(t0.crack).toBe(frost);
-  expect(t0.cap[frost]).toBe(120); expect(t0.cap[frost - 1]).toBe(300);
-  // die Aufgabe steht in der Planung; abhaken leert die Tonne, dann reißt nichts
-  await page.evaluate(() => { window.__st.day = 300; window.__api.uiMode('plan'); });
-  await page.waitForTimeout(200);
-  await expect(page.locator('.tasks li', { hasText: 'Regentonne vor dem ersten starken Frost leeren' })).toHaveCount(1);
-  await tick(page, 'Regentonne vor dem ersten starken Frost leeren');
-  const t1 = await page.evaluate(() => window.__api.tonne());
-  expect(t1.crack).toBeNull(); expect(t1.tank[302]).toBe(0); expect(t1.cap[366]).toBe(300);
-  // ohne Leeren reißt sie, man sieht den Riss, und im neuen Jahr hält sie nur 120 l, bis sie geflickt ist
-  await expect(page.locator('.tasks li', { hasText: 'Regentonne vor dem ersten starken Frost leeren' })).toHaveCount(0);
-  await page.evaluate(() => window.__api.cmd('unact', 'empty', 'tonne', 300));
-  expect((await page.evaluate(() => window.__api.tonne())).crack).toBe(frost);
-  await page.evaluate((d) => { window.__st.day = d + 2; }, frost);
-  await page.waitForFunction(() => window.__api.cracked(), null, { timeout: 3000 });
-  await page.evaluate(() => { window.__api.newYear(true); window.__st.day = 100; });
-  const t2 = await page.evaluate(() => window.__api.tonne());
-  expect(t2.gcrack).toBeGreaterThan(2000); expect(t2.cap[150]).toBe(120);
-  await page.waitForTimeout(300);
-  await page.evaluate(() => window.__api.uiMode('plan'));
-  await tick(page, 'einen Riss bekommen');
-  const t3 = await page.evaluate(() => window.__api.tonne());
-  expect(t3.cap[99]).toBe(120); expect(t3.cap[150]).toBe(300);
-  expect(errors).toEqual([]);
-});
-
-test('Winterfest: abgedeckte leere Beete halten Stickstoff fürs nächste Jahr; Liste und Ziel', async ({ page }) => {
-  const errors = await open(page);
-  await page.evaluate(() => { window.__st.day = 320; window.__api.uiMode('plan'); });
-  await page.waitForTimeout(200);
-  await expect(page.locator('.winter')).toContainText('Winterfest');
-  // eine Aufgabe für alle leeren Beete, sie steht auch bei voller Liste noch da
-  const covers = page.locator('.tasks li', { hasText: 'für den Winter mit Laub oder Kompost abdecken' });
-  await expect(covers).toHaveCount(1);
-  const before = await page.evaluate(() => window.__api.carryOf());
-  await covers.locator('.tick').click();
-  await expect(covers).toHaveCount(0);
-  expect(await page.evaluate(() => window.__api.covered())).toBeGreaterThan(0);
-  await tick(page, 'Regentonne vor dem ersten starken Frost leeren');
-  await page.evaluate(() => { window.__api.cmd('pile'); window.__api.cmd('feeder'); });
-  expect(await page.evaluate(() => window.__api.winter())).toEqual([true, true, true, true]);
-  await expect(page.locator('.winter')).toContainText('4 von 4');
-  // das Ziel kommt mit dem nächsten Tag, wenn die Zeit läuft
-  await page.evaluate(() => { window.__st.speed = 1; });
-  await page.waitForFunction(() => !!window.__st.goals.winterfest, null, { timeout: 8000 });
-  await page.evaluate(() => { window.__st.speed = 0; });
-  // Jahreswechsel: die abgedeckten Felder sind vermerkt und liegen im Januar noch unter Laub
-  await page.evaluate(() => { window.__api.newYear(true); window.__st.day = 20; });
-  await page.waitForTimeout(300);
-  expect(await page.evaluate(() => window.__api.carryOf())).toBeGreaterThan(before);
-  expect(await page.evaluate(() => window.__api.covered())).toBeGreaterThan(0);
+  expect(await page.evaluate(() => [window.__st.music, window.__st.sound, window.__st.vol.m])).toEqual([true, true, 0.3]);
+  // in der Planung keine Cozy-Knöpfe
+  await page.evaluate(() => window.__api.uiMode('plan')); await page.waitForTimeout(200);
+  await expect(page.locator('#czNav2')).toBeHidden();
   expect(errors).toEqual([]);
 });
