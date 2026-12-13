@@ -67,7 +67,7 @@ const meadowDraw = () => {
 };
 const meadowOverlay = () => {
   const g = MEAD.ovC.getContext('2d'), img = g.createImageData(MEAD.nx, MEAD.nz), D = img.data;
-  for (let q = 0; q < MEAD.wear.length; q++) { const w = MEAD.wear[q]; D[q * 4] = 150; D[q * 4 + 1] = 126; D[q * 4 + 2] = 84; D[q * 4 + 3] = Math.round(255 * Math.min(0.6, Math.max(0, w - 0.08) * 0.9)); }
+  const cl = grassClip(); for (let q = 0; q < MEAD.wear.length; q++) { const w = MEAD.wear[q], a = Math.min(0.6, Math.max(0, w - 0.08) * 0.9), hay = cl > 0 && MEAD.ok[q] ? cl * (0.25 + 0.45 * MEAD.jit[q * 4 + 1]) : 0; if (hay > a) { D[q * 4] = 186; D[q * 4 + 1] = 178; D[q * 4 + 2] = 96; D[q * 4 + 3] = Math.round(255 * hay); } else { D[q * 4] = 150; D[q * 4 + 1] = 126; D[q * 4 + 2] = 84; D[q * 4 + 3] = Math.round(255 * a); } }
   g.putImageData(img, 0, 0); MEAD.ovT.needsUpdate = true; MEAD.ovDirty = false;
 };
 const mIdx = (x, z) => { const i = Math.round((x - MEAD.x0) / MEAD.s), j = Math.round((z - MEAD.z0) / MEAD.s); return i < 0 || j < 0 || i >= MEAD.nx || j >= MEAD.nz ? -1 : j * MEAD.nx + i; };
@@ -131,8 +131,9 @@ const mowEdges = () => { const now = absDay(); for (let q = 0; q < MEAD.ok.lengt
 const mowAll = () => { const now = absDay(); for (let q = 0; q < MEAD.cut.length; q++) MEAD.cut[q] = now; MEAD.dirty = true; };
 const startMow = () => {
   if (!isCozy() || !MEAD.mesh) return false;
-  if (st.speed >= 1) { mowAll(); renderPanel(); return true; }
-  FIG.ia = null; FIG.mow = mowLanes(); FIG.mowFix = 0; FIG.mowSkip = new Set(); if (MEAD.reach) MEAD.reach.fill(-2); if (st.lvl !== 'garden') goGarden();
+  const h0 = meadowAvg();
+  if (st.speed >= 1) { mowAll(); renderPanel(); grassDone(h0); return true; }
+  FIG.ia = null; FIG.mow = mowLanes(); FIG.mowH0 = h0; FIG.mowFix = 0; FIG.mowSkip = new Set(); if (MEAD.reach) MEAD.reach.fill(-2); if (st.lvl !== 'garden') goGarden();
   return true;
 };
 const MOWH = 0.55; // ab dieser mittleren Höhe schlägt die Figur das Mähen vor

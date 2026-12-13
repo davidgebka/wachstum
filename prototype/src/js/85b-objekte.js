@@ -3,6 +3,7 @@
 // damit beide Modi gleich rechnen. Weitere Objekte (Vogelscheuche …) hängen sich über OBJX an.
 const objEl = $('#objMenu');
 let objAt = null; // { k, o: Object3D, y }
+const OBJRUN = {}; // weitere Knöpfe in den festen Menüs: Aktion → Funktion(k)
 const OBJX = []; // weitere antippbare Objekte: { k, mesh: () => Object3D|null, title, info, acts }
 const objCands = () => [[heap, 'heap'], [barrel, 'tonne'], [barrelTop, 'tonne'], [shedG, 'shed']]
   .concat(GARD.heap2 ? [[heap2, 'heap2']] : []).concat(GARD.tank2 ? [[barrel2, 'tonne'], [barrelTop2, 'tonne']] : [])
@@ -61,5 +62,6 @@ objEl.addEventListener('click', (e) => {
   if (a === 'tank2') { objClose(); CMD.tank2(); toast(GARD.tank2 ? 'Die zweite Tonne steht. Sie fängt doppelt so viel Regen auf.' : 'Die zweite Tonne ist abgebaut.'); renderPanel(); return; }
   if (a === 'mow') { objClose(); if (startMow()) renderPanel(); return; }
   if (a === 'tree') { objClose(); if (isCozy()) czTreeShop(); else treePlaceStart(pArt, pV, pUl); return; }
+  if (OBJRUN[a]) { objClose(); OBJRUN[a](k); renderPanel(); return; }
   const x = OBJX.find((o) => o.k === k); if (x && x.run) { x.run(a); objRender(); }
 });

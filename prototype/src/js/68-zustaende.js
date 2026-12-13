@@ -12,13 +12,19 @@ const discSoilM = new THREE.MeshLambertMaterial({ color: 0x7a5b42 });
 const discMulchM = new THREE.MeshLambertMaterial({ map: (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.fillStyle = '#a89050'; g.fillRect(0, 0, 128, 128); let r = 5; const rn = () => { r = (r * 16807) % 2147483647; return r / 2147483647; }; for (let i = 0; i < 160; i++) { g.strokeStyle = ['#c8b06a', '#8f7a3c', '#d6c27c', '#7f8a44'][i % 4]; g.lineWidth = 1.5; const x = rn() * 128, y = rn() * 128, a = rn() * 6.3; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * 12, y + Math.sin(a) * 12); g.stroke(); } const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; })() });
 const treeFleeceOn = (t, d) => TACTS.some((e) => e.t === 'fleeceT' && e.tr === t.id && e.y === st.year && d >= e.d && d - e.d < 5);
 const treeBandOn = (t, d) => TACTS.some((e) => e.t === 'band' && e.tr === t.id && e.y === st.year && d >= e.d);
+// Grasschnitt als Mulch auf einem Beet: vier Wochen sichtbar (dieselbe Dauer rechnet die Simulation)
+const grassMulchOn = (b, d) => ACTS.some((e) => e.t === 'gmulch' && e.b === b.id && (e.y || Y0) === st.year && d >= e.d && d - e.d < 28);
+const gmMat = {};
+const gmMatFor = (b) => { const k = b.id + ':' + b.w + 'x' + b.d; if (gmMat[k]) return gmMat[k]; const t = discMulchM.map.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(b.w / 0.8, b.d / 0.8); t.needsUpdate = true; return (gmMat[k] = new THREE.MeshLambertMaterial({ map: t, transparent: true, opacity: 0.8, depthWrite: false })); };
 const updStates = (d, solo) => {
   const q = Math.floor(d);
+  const gm = BEDS.map((b) => !solo && grassMulchOn(b, q));
   const dc = GARD.trees.map((t) => discOf(t, q)), bf = BEDS.map((b) => !solo && fleeceOnAt(b, q)), tf = GARD.trees.map((t) => treeFleeceOn(t, q)), tb = GARD.trees.map((t) => treeBandOn(t, q));
-  const key = q + '|' + planVer + '|' + simVer + '|' + !!solo + '|' + bf.join('') + tf.join('') + tb.join('') + dc.join(',') + GARD.trees.map((t) => t.id + t.x + t.z).join();
+  const key = q + '|' + planVer + '|' + simVer + '|' + !!solo + '|' + bf.join('') + gm.join('') + tf.join('') + tb.join('') + dc.join(',') + GARD.trees.map((t) => t.id + t.x + t.z).join();
   if (key === stKey) return; stKey = key;
   stG.children.slice().forEach((m) => stG.remove(m));
   BEDS.forEach((b, n) => {
+    if (gm[n]) { const m = new THREE.Mesh(unitPlane, gmMatFor(b)); m.scale.set(b.w - 0.04, b.d - 0.04, 1); m.rotation.x = -Math.PI / 2; m.position.set(b.x, b.h + 0.006, b.z); m.userData.gmulch = b.id; stG.add(m); }
     if (!bf[n]) return;
     // Tunnel aus Vlies entlang der langen Seite
     const long = b.w >= b.d, len = long ? b.w : b.d, wid = long ? b.d : b.w;

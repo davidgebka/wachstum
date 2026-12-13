@@ -94,6 +94,9 @@ const stageText = (c, d) => {
   if (k === 'T') return x < 165 ? 'Blüte 1. Traube · BBCH 61' : x < 206 ? 'Früchte setzen an · BBCH 71' : 'Früchte reifen · BBCH 81';
   if (k === 'P') return x < 165 ? 'Kraut wächst · BBCH 3x' : x < 194 ? 'Blüte, Knollen setzen an · BBCH 6x' : x < 198 ? 'Knollen wachsen' : 'Kraut welkt, Schale festigt sich · BBCH 9x';
   if (k === 'R') return d < 95 ? 'Winterruhe' : d < 115 ? 'treibt aus' : d < 152 ? 'Blüte · BBCH 6x' : d < 194 ? 'Erntezeit · BBCH 8x' : 'bildet Ausläufer';
+  if (k === 'U') return x < 172 ? 'Ranken klettern am Gitter' : x < 192 ? 'Blüte, erste Früchte' : 'Erntezeit: jung pflücken, dann kommen neue';
+  if (k === 'Y') return x < 168 ? 'Blätter wachsen' : x < 183 ? 'Blüte, erste Früchte' : 'Erntezeit: mit 20 cm pflücken';
+  if (k === 'X') return x < 185 ? 'Laub wächst · Spitzen ernten' : x < 225 ? 'Dolden blühen, Schwebfliegen kommen' : 'Samen reifen';
   if (k === 'Q') return x < 185 ? 'Ranken wachsen' : x < 238 ? 'Blüte, Früchte setzen an' : x < 255 ? 'Früchte färben sich' : 'erntereif, wenn der Stiel verkorkt';
   return d < p.m - 8 ? 'wächst · ' + Math.round(SS(p.a, p.m, d) * 100) + ' %' : d < p.m ? 'fast erntereif' : 'erntereif bis ' + fmt(endOf(p));
 };
@@ -216,7 +219,7 @@ const nNote = (c, d, p) => {
   let t = '';
   if (YLD[k]) t += '<strong>Ertrag ' + pct(yf) + ' vom möglichen:</strong> ' + yieldWhy(c, pi) + '.' + ok('Modell') + ' ';
   { const y = c.ys && c.ys[pi]; if (SPC[k] && y && y.room != null) t += '<strong>Platz:</strong> ' + (y.room * SPC[k]).toFixed(1).replace('.', ',') + ' von ' + SPC[k] + ' Feldern, ' + nmK(k) + ' braucht ' + SPCT[k] + (y.room < 0.85 ? '. Freie oder niedrig bepflanzte Nachbarfelder geben ihr Raum' : '') + '.' + ok('plausibel') + ' '; }
-  if (POLL[k]) t += (k === 'Q' ? 'Kürbisblüten sind nur einen Vormittag offen und brauchen Hummeln oder Bienen.' : 'Gut bestäubte Erdbeeren werden größer und gleichmäßiger.') + ' Bestäuber fliegen bei Wärme und ohne Regen; Ringelblume, Phacelia und Basilikum locken mehr davon an.' + ok('belegt') + ' ';
+  if (POLL[k]) t += (k === 'Q' || k === 'U' || k === 'Y' ? (k === 'Q' ? 'Kürbis' : k === 'U' ? 'Gurken' : 'Zucchini') + 'blüten sind nur einen Vormittag offen und brauchen Hummeln oder Bienen.' : 'Gut bestäubte Erdbeeren werden größer und gleichmäßiger.') + ' Bestäuber fliegen bei Wärme und ohne Regen; Ringelblume, Phacelia und Basilikum locken mehr davon an.' + ok('belegt') + ' ';
   if (k === 'B') t += 'Knöllchenbakterien binden Luftstickstoff. Nach der Ernte bleiben Wurzeln und Blätter mit etwa 25 kg N/ha im Beet.' + ok('belegt');
   else if (share.length) t += 'Teilt Wurzelraum mit ' + share.join(', ') + (sp >= 0.3 ? '; reicht weit in die Nachbarfelder.' : '.');
   const rl = c.rl[dI(d)]; if (rl < 0.7) t += ' Bekommt heute ' + pct(rl) + ' der freien Sonne' + (treeShades(c, d) ? ', der Baum beschattet.' : ', Nachbarpflanzen beschatten.');

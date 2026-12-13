@@ -13,12 +13,20 @@ const PLAN = {
   Q: [{ n: 'Kürbis ‚Hokkaido‘', a: 142, m: 250, e: 285, hw: [255, 285], s0: 0.45, s1: 1.6, root: [20, 80] }],
   R: [{ n: 'Erdbeere ‚Mieze Schindler‘', a: 1, m: 150, e: 366, hw: [152, 192], s0: 0.75, s1: 1.15, root: [15, 30] }],
   L: [{ n: 'Lauch ‚Blaugrüner Winter‘', a: 150, m: 262, e: 366, hw: [275, 366], s0: 0.35, s1: 1.3, root: [10, 40] }],
+  // neu (Runde 12): Gurke und Zucchini als Jungpflanzen nach den Eisheiligen, Radieschen, Spinat, Petersilie und Dill gesät.
+  // Termine nach Aussaatkalendern (Mittelwerte), Ertrag je Feld bzw. Pflanze als Größenordnung für Hausgärten.
+  U: [{ n: 'Gurke ‚Einlegegurke‘', a: 140, m: 195, e: 258, hw: [192, 258], s0: 0.4, s1: 1.7, root: [12, 50] }],
+  Y: [{ n: 'Zucchini', a: 138, m: 185, e: 275, hw: [183, 275], s0: 0.45, s1: 1.5, root: [20, 70] }],
+  D: [{ n: 'Radieschen', a: 85, m: 117, e: 130, s0: 0.3, s1: 1.0, root: [4, 15] }],
+  N: [{ n: 'Spinat', a: 80, m: 130, e: 150, s0: 0.35, s1: 1.1, root: [6, 30] }],
+  J: [{ n: 'Petersilie', a: 100, m: 175, e: 320, s0: 0.3, s1: 1.1, root: [8, 40] }],
+  X: [{ n: 'Dill', a: 110, m: 160, e: 230, s0: 0.3, s1: 1.4, root: [6, 40] }],
   '.': []
 };
-const NM2 = Object.assign({}, NM, { P: 'Kartoffel', Q: 'Kürbis', R: 'Erdbeere', L: 'Lauch', '.': 'Strohmulch' });
-const COL = { T: '#e0603f', b: '#2f7d57', M: '#e8902c', B: '#4f9a6a', K: '#8b74c1', C: '#ec7f2f', Z: '#d4a23e', S: '#86b84e', P: '#a8875a', Q: '#d9761f', R: '#d8434f', L: '#4f9c8e' };
+const NM2 = Object.assign({}, NM, { P: 'Kartoffel', Q: 'Kürbis', R: 'Erdbeere', L: 'Lauch', U: 'Gurke', Y: 'Zucchini', D: 'Radieschen', N: 'Spinat', J: 'Petersilie', X: 'Dill', '.': 'Strohmulch' });
+const COL = { T: '#e0603f', b: '#2f7d57', M: '#e8902c', B: '#4f9a6a', K: '#8b74c1', C: '#ec7f2f', Z: '#d4a23e', S: '#86b84e', P: '#a8875a', Q: '#d9761f', R: '#d8434f', L: '#4f9c8e', U: '#6fa83a', Y: '#3f8a4a', D: '#d8456a', N: '#2f6b3a', J: '#4f9a3e', X: '#b8c43a' };
 // Ernte in kg je Pflanze und Saison (Beispielwerte für Hausgärten)
-const YLD = { T: 4, b: 0.15, B: 0.25, K: 0.35, E: 0.4, C: 0.12, Z: 0.1, S: 0.35, F: 0.06, P: 0.65, Q: 3.5, R: 0.35, L: 0.3 };
+const YLD = { T: 4, b: 0.15, B: 0.25, K: 0.35, E: 0.4, C: 0.12, Z: 0.1, S: 0.35, F: 0.06, P: 0.65, Q: 3.5, R: 0.35, L: 0.3, U: 2.5, Y: 4, D: 0.12, N: 0.25, J: 0.15, X: 0.08 };
 const REL = {
   T: [['Kohlrabi dahinter im Schatten, ab Juli −12 %', 'belegt'], ['Basilikum gegen Weiße Fliege', 'Überlieferung'], ['nicht neben Kartoffeln: gleiche Kraut- und Braunfäule', 'belegt']],
   b: [['Basilikum gegen Weiße Fliege an Tomaten', 'Überlieferung'], ['steht im Halbschatten der Tomaten', 'Modell']],
@@ -32,6 +40,12 @@ const REL = {
   Q: [['Starkzehrer: braucht reifen Kompost', 'belegt'], ['große Blätter unterdrücken Beikraut', 'plausibel']],
   R: [['Stroh hält Früchte sauber und trocken', 'belegt'], ['Lauch daneben gegen Grauschimmel', 'Überlieferung'], ['abends Schatten vom Apfelbaum', 'Modell']],
   L: [['Lauch und Erdbeere: klassische Mischkultur', 'Überlieferung'], ['frosthart bis etwa −15 °C', 'belegt']],
+  U: [['am Rankgitter: Früchte bleiben sauber, Laub trocknet schneller', 'plausibel'], ['Dill daneben: alte Gärtnerregel', 'Überlieferung'], ['braucht gleichmäßig feuchten Boden, sonst bitter', 'belegt']],
+  Y: [['sehr ertragreich: zwei Pflanzen reichen für eine Familie', 'plausibel'], ['Echter Mehltau im Spätsommer', 'belegt'], ['Früchte mit 20 cm ernten, dann kommen neue', 'belegt']],
+  D: [['nach vier bis sechs Wochen erntereif: guter Lückenfüller', 'belegt'], ['Kreuzblütler: zählt in der Fruchtfolge zum Kohl', 'belegt'], ['Markiersaat zwischen langsam keimenden Möhren', 'plausibel']],
+  N: [['verträgt Halbschatten, schießt bei langen Tagen', 'belegt'], ['lagert bei wenig Licht mehr Nitrat ein', 'belegt']],
+  J: [['keimt langsam: drei bis vier Wochen', 'belegt'], ['nicht nach anderen Doldenblütlern säen', 'belegt']],
+  X: [['Dolden locken Schwebfliegen und Florfliegen an', 'plausibel'], ['Dill zu Gurken: alte Gärtnerregel', 'Überlieferung']],
   '.': [['Stroh hält Feuchte, Kürbis rankt hinein', 'plausibel']]
 };
 const EVC = { belegt: 'var(--ok)', plausibel: 'var(--warn)', Modell: 'var(--ok)', schwach: 'var(--warn)', Überlieferung: 'var(--mute)' };
@@ -42,17 +56,17 @@ const CROP = {};
 Object.entries(PLAN).forEach(([ch, ps]) => ps.forEach((p) => { const k = p.k || ch; if (!CROP[k]) CROP[k] = Object.assign({}, p, { k, n: p.n.split(',')[0] }); }));
 // Pflanz- bzw. Saatfenster (Tag im Jahr): aus dem Regionen-Paket (15-region.js)
 const WIN = REG.win;
-const SOWN = { B: 1, C: 1, F: 1, G: 1, M: 1 };
+const SOWN = { B: 1, C: 1, F: 1, G: 1, M: 1, D: 1, N: 1, J: 1, X: 1 };
 const VERB = { P: 'legen', Z: 'stecken' };
 // Lichtbedarf: 1 = volle Sonne nötig, 0,3 = verträgt Halbschatten
-const LD = { T: 1, Q: 0.9, b: 0.9, P: 0.8, B: 0.8, C: 0.7, Z: 0.7, R: 0.7, M: 0.6, K: 0.5, L: 0.5, E: 0.4, G: 0.4, S: 0.3, F: 0.3 };
+const LD = { T: 1, Q: 0.9, b: 0.9, P: 0.8, B: 0.8, C: 0.7, Z: 0.7, R: 0.7, M: 0.6, K: 0.5, L: 0.5, E: 0.4, G: 0.4, S: 0.3, F: 0.3, U: 0.9, Y: 0.9, D: 0.6, N: 0.4, J: 0.5, X: 0.7 };
 // Pflanzenfamilien und Anbaupause in Jahren (Fruchtfolge)
-const FAM = { T: 'Nachtschatten', P: 'Nachtschatten', K: 'Kohl', B: 'Hülsenfrüchte', Q: 'Kürbis', C: 'Doldenblütler', Z: 'Lauch', L: 'Lauch', S: 'Korbblütler', E: 'Korbblütler', M: 'Korbblütler', F: 'Baldrian', b: 'Lippenblütler', G: 'Phacelia', R: 'Rosen' };
-const PAUSE = { Nachtschatten: [3, 0.8, 'Krautfäule und Nematoden'], Kohl: [4, 0.6, 'Kohlhernie'], 'Hülsenfrüchte': [3, 0.85, 'Bodenmüdigkeit'], Lauch: [3, 0.85, 'Lauchmotte und Fäulen'], Doldenblütler: [3, 0.85, 'Möhrenfliege'], Kürbis: [2, 0.9, 'Mehltau im Boden'], Korbblütler: [2, 0.93, 'Fäulen'] };
+const FAM = { T: 'Nachtschatten', P: 'Nachtschatten', K: 'Kohl', B: 'Hülsenfrüchte', Q: 'Kürbis', C: 'Doldenblütler', Z: 'Lauch', L: 'Lauch', S: 'Korbblütler', E: 'Korbblütler', M: 'Korbblütler', F: 'Baldrian', b: 'Lippenblütler', G: 'Phacelia', R: 'Rosen', U: 'Kürbis', Y: 'Kürbis', D: 'Kohl', N: 'Fuchsschwanz', J: 'Doldenblütler', X: 'Doldenblütler' };
+const PAUSE = { Nachtschatten: [3, 0.8, 'Krautfäule und Nematoden'], Kohl: [4, 0.6, 'Kohlhernie'], 'Hülsenfrüchte': [3, 0.85, 'Bodenmüdigkeit'], Lauch: [3, 0.85, 'Lauchmotte und Fäulen'], Doldenblütler: [3, 0.85, 'Möhrenfliege'], Kürbis: [2, 0.9, 'Mehltau im Boden'], Korbblütler: [2, 0.93, 'Fäulen'], Fuchsschwanz: [3, 0.9, 'Fußkrankheiten'] };
 const isPerennial = (k) => k === 'R';
 // Vorkultur: so viele Tage vor dem Auspflanzen wird auf der Fensterbank gesät (Mittelwerte aus Aussaatkalendern); Kartoffeln werden vorgekeimt
-const PRE = { L: 70, T: 56, b: 42, K: 35, E: 35, S: 28, P: 28, Q: 25 };
-const PIK = { T: 1, b: 1, K: 1, E: 1, L: 1, S: 1 }, HARDEN = { T: 1, b: 1, Q: 1 };
+const PRE = { L: 70, T: 56, b: 42, K: 35, E: 35, S: 28, P: 28, Q: 25, U: 25, Y: 25 };
+const PIK = { T: 1, b: 1, K: 1, E: 1, L: 1, S: 1 }, HARDEN = { T: 1, b: 1, Q: 1, U: 1, Y: 1 };
 // Sorten: d = Tage früher/später reif, y = Ertrag, bl = Anfälligkeit für Krautfäule (1 = wie Standardsorte). Freigeschaltet mit der Samentüte der Kultur.
 const VAR = {
   T: [{ id: 'h', n: 'Tomate ‚Harzfeuer‘', d: -12, y: 0.75, bl: 1, note: 'früh, robust im Freiland, kleinere Früchte' }, { id: 'p', n: 'Tomate ‚Phantasia‘', d: -4, y: 0.9, bl: 0.35, note: 'krautfäuletolerant (F1)' }],
@@ -92,7 +106,8 @@ const mainK = (c) => { let best = null, bv = -1; c.plan.forEach((p) => { const v
 // Aufgaben aus den Pflanzungen
 const TT = {
   T: [['a', 10, 'm', 30, 'Tomaten ausgeizen', { shoots: true }]], P: [['a', 30, 'a', 62, 'Kartoffeln anhäufeln']],
-  R: [[null, 110, null, 140, 'Erdbeeren mit Stroh unterlegen'], [null, 180, null, 235, 'Erdbeer-Ausläufer kappen']], Q: [['m', -40, 'm', -10, 'Kürbis: Früchte auf ein Brett legen']]
+  R: [[null, 110, null, 140, 'Erdbeeren mit Stroh unterlegen'], [null, 180, null, 235, 'Erdbeer-Ausläufer kappen']], Q: [['m', -40, 'm', -10, 'Kürbis: Früchte auf ein Brett legen']],
+  U: [['a', 14, 'a', 45, 'Gurken an der Rankhilfe hochleiten']]
 };
-const HARV = { B: 'Buschbohnen alle 2–3 Tage pflücken', R: 'Erdbeeren pflücken', K: 'Kohlrabi ernten, bevor er holzig wird', P: 'Kartoffeln ernten, wenn das Kraut welkt', Q: 'Kürbisse ernten, wenn der Stiel verkorkt', L: 'Lauch nach Bedarf ernten', b: 'Basilikum laufend entspitzen und ernten', C: 'Möhren nach Bedarf ziehen' };
+const HARV = { U: 'Gurken jung ernten, alle 2–3 Tage', Y: 'Zucchini mit etwa 20 cm ernten', D: 'Radieschen ernten, bevor sie pelzig werden', N: 'Spinat vor dem Schossen ernten', J: 'Petersilie außen abschneiden', X: 'Dillspitzen laufend ernten', B: 'Buschbohnen alle 2–3 Tage pflücken', R: 'Erdbeeren pflücken', K: 'Kohlrabi ernten, bevor er holzig wird', P: 'Kartoffeln ernten, wenn das Kraut welkt', Q: 'Kürbisse ernten, wenn der Stiel verkorkt', L: 'Lauch nach Bedarf ernten', b: 'Basilikum laufend entspitzen und ernten', C: 'Möhren nach Bedarf ziehen' };
 const NOHARV = { M: 1, G: 1 };

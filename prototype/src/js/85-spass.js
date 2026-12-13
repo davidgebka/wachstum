@@ -95,7 +95,7 @@ ACT.guide = () => { st.guide = 0; gBase = null; if (st.lvl !== 'garden') goGarde
 // ---------- Gießen fragen, wenn es zum ersten Mal trocken ist ----------
 const czNewDay = (d) => { czMoments(d); czWishDay(d); czWaterNew(d); };
 // ---------- Schöne Momente: gute Nachrichten aus dem Modell; Vorspulen hält dafür nicht an, sondern erzählt sie danach ----------
-const MOMBLOOM = { T: 'Die Tomaten blühen.', R: 'Die Erdbeeren blühen.', Q: 'Der Kürbis blüht.', P: 'Die Kartoffeln blühen.' };
+const MOMBLOOM = { T: 'Die Tomaten blühen.', R: 'Die Erdbeeren blühen.', Q: 'Der Kürbis blüht.', U: 'Die Gurken blühen.', Y: 'Die Zucchini blühen.', X: 'Der Dill blüht gelb.', P: 'Die Kartoffeln blühen.' };
 let momD = -1;
 const momentsOf = (d) => {
   const out = [], seen = new Set();
@@ -229,6 +229,10 @@ const RCP = [
   ['kuerbis', 'Kürbissuppe', { Q: 1, Z: 0.05 }],
   ['ofen', 'Ofengemüse', { P: 0.5, C: 0.2, Q: 0.5 }],
   ['lauch', 'Lauchkuchen', { L: 0.4, Z: 0.1 }],
+  ['gurke', 'Gurkensalat mit Dill', { U: 1, X: 0.03 }],
+  ['zucchini', 'Zucchinipfanne', { Y: 1.5, Z: 0.1 }],
+  ['radies', 'Radieschenbrot', { D: 0.2 }],
+  ['spinat', 'Spinat mit Kartoffeln', { N: 0.4, P: 0.5 }],
   ['endiv', 'Endiviensalat', { E: 0.3 }],
   ['feld', 'Feldsalat mit Kartoffeldressing', { F: 0.1, P: 0.2 }],
   ['apfelmus', 'Apfelmus', { Ap: 1 }],
@@ -304,7 +308,7 @@ ACT.czRund = () => {
 };
 const rgTick = () => { if (rgQ.length && !FIG.path.length && !FIG.act && !FIG.queue && isCozy()) figDo(...rgQ.shift()); };
 // ---------- Wunschgemüse: drei Wünsche fürs Jahr, Erinnerung zur Säzeit, Feier bei der ersten Ernte ----------
-const WISHK = ['T', 'S', 'C', 'K', 'B', 'P', 'Q', 'Z', 'L', 'E', 'F', 'b'];
+const WISHK = ['T', 'S', 'C', 'K', 'B', 'P', 'Q', 'Z', 'L', 'E', 'F', 'b', 'U', 'Y', 'D', 'N'];
 const wishOn = () => st.wish && st.wish.y === st.year ? st.wish : null;
 const wPlanned = (k) => cells.some((c) => c.plan.some((p) => p.k === k));
 // noch zu säen: gewünscht, nicht im Plan und die Säzeit läuft

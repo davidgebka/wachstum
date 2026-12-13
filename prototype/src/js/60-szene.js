@@ -212,7 +212,7 @@ const drawRoot = (g, k, p, d, x0, cw, pxm, col, a, sel) => {
     g.globalAlpha = 1; return;
   }
   if (k === 'Z' || k === 'G' || k === 'S' || k === 'F' || k === 'b' || k === 'R' || k === 'L') { const n = k === 'Z' || k === 'L' ? 13 : 10; g.lineWidth = w(k === 'Z' || k === 'L' ? 2.2 : 2); for (let s = 0; s < n; s++) { const t = s / (n - 1) - 0.5, ex = x0 + t * cw * (k === 'Z' || k === 'L' ? 0.5 : 0.85), ey = dep * (0.7 + 0.3 * Math.cos(t * 2.6)); g.beginPath(); g.moveTo(x0 + t * 6, 0); g.bezierCurveTo(x0 + t * cw * 0.15, ey * 0.35, ex - t * 8, ey * 0.7, ex, ey); g.stroke(); } g.globalAlpha = 1; return; }
-  const wide = k === 'T' ? 0.42 : k === 'Q' ? 0.5 : k === 'B' || k === 'B2' || k === 'B2p' ? 0.2 : 0.16, spr = wide * pxm * (0.45 + 0.55 * gr);
+  const wide = k === 'T' ? 0.42 : k === 'Q' || k === 'Y' ? 0.5 : k === 'B' || k === 'B2' || k === 'B2p' ? 0.2 : 0.16, spr = wide * pxm * (0.45 + 0.55 * gr);
   g.lineWidth = w(k === 'T' || k === 'Q' ? 5 : 3.6); g.beginPath(); g.moveTo(x0, 0); g.bezierCurveTo(x0 + 7, dep * 0.3, x0 - 6, dep * 0.65, x0 + 2, dep); g.stroke();
   const n2 = k === 'T' || k === 'Q' ? 9 : 6;
   for (let s = 0; s < n2; s++) {

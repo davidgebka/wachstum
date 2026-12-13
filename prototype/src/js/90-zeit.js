@@ -1,5 +1,5 @@
 // ---------- Jahresrad ----------
-const wheel = $('#wheel'), ORDALL = ['T', 'b', 'M', 'B', 'K', 'E', 'C', 'Z', 'S', 'F', 'P', 'Q', 'R', 'L', 'G'];
+const wheel = $('#wheel'), ORDALL = ['T', 'U', 'b', 'J', 'X', 'M', 'B', 'K', 'D', 'E', 'C', 'Z', 'S', 'N', 'F', 'P', 'Q', 'Y', 'R', 'L', 'G'];
 const ang = (mf) => mf * 30 - 90;
 const evList = () => (st.lvl === 'garden' ? EVG : evOfBed(BEDS[st.bed]));
 const drawWheel = () => {

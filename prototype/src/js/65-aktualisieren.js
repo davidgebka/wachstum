@@ -16,7 +16,7 @@ const refresh = (force, quiet, keepPanel) => {
     if (c.topm.material.map !== tt.t) { c.topm.material.map = tt.t; c.topm.material.needsUpdate = true; }
     c.spr.scale.set(tx.vb[2] / 100 * lk.wx, tx.vb[3] / 100 * lk.sc * (lk.droop || 1), 1);
     c.spr.center.set(0.5, (tx.vb[1] + tx.vb[3]) / tx.vb[3]);
-    const tw = (lk.k === 'T' ? 0.56 * lk.wx : 0.56 * lk.sc) * 0.9 * (lk.k === 'Q' ? 68 / 56 : 1);
+    const tw = (lk.k === 'T' || lk.k === 'U' ? 0.56 * lk.wx : 0.56 * lk.sc) * 0.9 * (lk.k === 'Q' ? 68 / 56 : lk.k === 'Y' ? 64 / 56 : 1);
     c.topm.scale.set(tw, tw, 1);
     c.blob.scale.set(tw * 0.8, tw * 0.8, 1);
     if (c.stake) c.stake.visible = lk.k === 'T' && c.show;

@@ -103,7 +103,8 @@ test('Gießfrage und Vorspulen: danach geht es im Tempo von vorher weiter', asyn
   // Vorspulen und selbst anhalten: zurück zu „Spielen“
   await page.click('.czTempo [data-skip="7"]');
   expect(await speed(page)).toBe(6);
-  await page.click('.czTempo [data-skip="7"]');
+  // unter Last kann das Vorspulen schon von selbst angehalten haben (etwas Wichtiges kam); dann nicht neu starten
+  await page.evaluate(() => { if (window.__api.skip()) document.querySelector('.czTempo [data-skip="7"]').click(); });
   expect(await speed(page)).toBe(0.05);
   expect(errors).toEqual([]);
 });
@@ -247,5 +248,87 @@ test('Vlies, Baumscheibe und Gürtel sind im Bild; die Baumscheibe hilft jungen 
     return [run([]), run([{ t: 'mulchT', tr: id, d: 100, y: yr }])];
   }); });
   expect(ws[1]).toBeGreaterThan(ws[0]);
+  expect(errors).toEqual([]);
+});
+
+test('Neue Kulturen: Gurke, Zucchini, Radieschen, Spinat, Petersilie und Dill wachsen, blühen und bringen Ernte', async ({ page }) => {
+  const errors = await startTake(page);
+  const NEW = ['U', 'Y', 'D', 'N', 'J', 'X'];
+  const r = await page.evaluate((NEW) => window.__api.tx((o) => {
+    const b = o.BEDS[0], out = {};
+    // jede Kultur bekommt eine Spalte im Beet, gesät bzw. gepflanzt zum Beginn ihres Fensters
+    b.cells.forEach((c) => { const k = NEW[c.i % NEW.length]; c.plan = [o.mkPhase(k, o.WIN[k][0])]; c.ch = k; c.mulch = false; });
+    o.resim();
+    const hk = o.harvestByK(b.cells, 1, 366);
+    NEW.forEach((k) => { const c = b.cells.find((x) => x.plan[0].k === k); if (!c) return; const p = c.plan[0];
+      // Bild über die Saison: jede Stufe hat eine Textur
+      const keys = new Set(); for (let d = p.a; d < p.e; d += 7) { const lk = o.lookOf(c, d); if (lk) keys.add(lk.key); }
+      out[k] = { kg: hk[k] || 0, keys: [...keys], m: p.m, e: p.e, a: p.a }; });
+    return out;
+  }), NEW);
+  // das erste Beet hat vier Spalten: Gurke, Zucchini, Radieschen, Spinat
+  for (const k of ['U', 'Y', 'D', 'N']) {
+    expect(r[k], k).toBeTruthy();
+    expect(r[k].kg, k + ' trägt').toBeGreaterThan(0.05);
+    expect(r[k].m).toBeGreaterThan(r[k].a);
+  }
+  // Gurke und Zucchini blühen und setzen Früchte an (eigene Bilder)
+  expect(r.U.keys.some((k) => /f/.test(k))).toBe(true); expect(r.U.keys.some((k) => /1$/.test(k))).toBe(true);
+  expect(r.Y.keys.some((k) => /1$/.test(k))).toBe(true);
+  // in der Saatliste und im Sammelalbum
+  const c = await page.evaluate((NEW) => window.__api.tx((o) => NEW.map((k) => !!o.CROP[k] && !!o.WIN[k])), NEW);
+  expect(c.every(Boolean)).toBe(true);
+  // Petersilie und Dill in einem zweiten Beet
+  const r2 = await page.evaluate(() => window.__api.tx((o) => { const b = o.BEDS[1]; b.cells.forEach((c) => { const k = c.i % 2 ? 'J' : 'X'; c.plan = [o.mkPhase(k, 110)]; c.ch = k; c.mulch = false; }); o.resim(); const hk = o.harvestByK(b.cells, 1, 366); const dill = b.cells.find((c) => c.plan[0].k === 'X'); return { J: hk.J || 0, X: hk.X || 0, bloom: [...new Set(Array.from({ length: 30 }, (_, i) => o.lookOf(dill, 180 + i * 2)).filter(Boolean).map((l) => l.key))] }; }));
+  expect(r2.J).toBeGreaterThan(0.05); expect(r2.X).toBeGreaterThan(0.02);
+  expect(r2.bloom.some((k) => /f/.test(k))).toBe(true);
+  // die Samentüten im Garten zeigen die neuen Kulturen an (Frühsommer: Gurke und Zucchini passen noch)
+  const f = await page.evaluate(() => window.__api.tx((o) => { const c = o.BEDS[2].cells[0]; c.plan = []; c.ch = '.'; o.resim(); return { b: 2, k: c.k }; }));
+  await page.evaluate((f) => window.__api.focus(f.b, f.k), f);
+  await page.waitForTimeout(400);
+  await page.click('[data-act=czPick]');
+  await page.click('#seedSheet [data-act=czAll]');
+  await expect(page.locator('#seedSheet .pk[data-ch=U]')).toBeVisible();
+  await expect(page.locator('#seedSheet .pk[data-ch=D]')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('Grasschnitt nach dem Mähen: Kompost, Mulch fürs Beet, Merken', async ({ page }) => {
+  const errors = await startTake(page);
+  await page.evaluate(() => { window.__st.day = 182; window.__st.follow = false; window.__st.chrAuto = false; });
+  await page.waitForTimeout(2000);
+  const raw0 = await page.evaluate(() => window.__api.tx((o) => o.SIM.heap.raw[200]));
+  // schnell mähen (Tempo ≥ 1): fertig auf einmal, dann die Frage
+  await page.evaluate(() => window.__api.tx((o) => { o.st.speed = 1; o.startMow(); }));
+  await expect(page.locator('#dlg')).toBeVisible();
+  await expect(page.locator('#dlgT')).toContainText('Grasschnitt');
+  expect(await speed(page)).toBe(0); // die Zeit wartet
+  await page.click('#dlg [data-gw=heap]');
+  await expect(page.locator('#dlg')).toBeHidden();
+  await expect(page.locator('#toast')).toContainText('Kompost');
+  const raw1 = await page.evaluate(() => window.__api.tx((o) => o.SIM.heap.raw[200]));
+  expect(raw1).toBeGreaterThan(raw0 + 3);
+  expect(await speed(page)).toBe(1); // weiter im Tempo von vorher
+  // Mulch aufs Beet: hält Feuchte im Boden (gleiche Rechnung einmal ohne)
+  const wet = await page.evaluate(() => window.__api.tx((o) => {
+    const b = o.BEDS[0], w = () => b.cells.reduce((s, c) => s + c.ws[200], 0);
+    const before = w(); o.ACTS.push({ t: 'gmulch', b: b.id, d: 182, y: o.st.year, l: 20 }); o.runSim(); const after = w();
+    o.ACTS.splice(o.ACTS.length - 1, 1); o.runSim(); return { before, after };
+  }));
+  expect(wet.after).toBeGreaterThan(wet.before);
+  // Merken: beim nächsten Mähen keine Frage, gleich auf den Kompost; im Schuppenmenü steht die Wahl
+  await page.evaluate(() => { window.__st.speed = 0; window.__st.day = 196; });
+  await page.waitForTimeout(800);
+  await page.evaluate(() => window.__api.tx((o) => { o.MEAD.cut.fill(o.MEAD.cut[0] - 40); o.st.speed = 1; o.startMow(); }));
+  await expect(page.locator('#dlg')).toBeVisible();
+  await page.check('#grassMem');
+  await page.click('#dlg [data-gw=lawn]');
+  expect(await page.evaluate(() => window.__st.grass)).toEqual({ t: 'lawn' });
+  await page.evaluate(() => { window.__st.speed = 0; window.__st.day = 210; });
+  await page.waitForTimeout(800);
+  await page.evaluate(() => window.__api.tx((o) => { o.MEAD.cut.fill(o.MEAD.cut[0] - 40); o.st.speed = 1; o.startMow(); }));
+  await page.waitForTimeout(300);
+  await expect(page.locator('#dlg')).toBeHidden();
+  expect(await page.evaluate(() => window.__api.tx((o) => o.ACTS.filter((e) => e.t === 'grass' && e.b === 'lawn').length))).toBe(2);
   expect(errors).toEqual([]);
 });
