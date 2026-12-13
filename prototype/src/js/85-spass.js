@@ -59,7 +59,7 @@ let gBase = null, gTxt = '';
 const GUIDE = [
   ['Tippe auf ein Beet', () => 'Die Gesichter zeigen, wie es den Pflanzen geht. Tippe auf ein Beet, hier in der Liste oder direkt im Garten.', () => st.lvl === 'bed'],
   ['Hilf deinen Pflanzen', () => (guideSow() ? 'Hier wächst noch nichts. Wähle unten ein freies Feld, tippe auf „Säen und pflanzen“ und dann auf eine Samentüte. Die Sterne zeigen, wie gut sie hier gedeiht.' : 'Leuchtende Knöpfe zeigen, was gerade hilft. Tippe auf einen: Deine Figur geht hin und macht die Arbeit.'),
-    () => workCount() > gBase.w || planVer !== gBase.pv || st.pick.length > gBase.pk],
+    () => workCount() > gBase.w || planVer !== gBase.pv || ownPicks().length > gBase.pk],
   ['Zurück in den Garten', () => '„‹ Garten“ oder das Haus oben rechts zeigen wieder den ganzen Garten.', () => st.lvl === 'garden'],
   ['Lass die Zeit laufen', () => '„Vorspulen“ lässt die Tage vergehen und hält an, sobald im Garten etwas Wichtiges ansteht.', () => Math.floor(st.day) > gBase.d && !czSkip]
 ];
@@ -184,7 +184,7 @@ const czFrame = () => {
   if (!cz) return;
   updKorb();
   if (st.guide == null) return;
-  if (!gBase || gBase.g !== st.guide) gBase = { g: st.guide, w: workCount(), pv: planVer, pk: st.pick.length, d: Math.floor(st.day) };
+  if (!gBase || gBase.g !== st.guide) gBase = { g: st.guide, w: workCount(), pv: planVer, pk: ownPicks().length, d: Math.floor(st.day) };
   guideShow();
   if (!dlg.open && GUIDE[st.guide][2]()) guideNext();
 };
@@ -205,15 +205,15 @@ const RCP = [
   ['endiv', 'Endiviensalat', { E: 0.3 }],
   ['feld', 'Feldsalat mit Kartoffeldressing', { F: 0.1, P: 0.2 }]
 ];
-const yearPick = () => { const o = {}; st.pick.forEach((p) => { if (p.y === st.year) o[p.k] = (o[p.k] || 0) + p.kg; }); return o; };
+const yearPick = (own) => { const o = {}; (own ? ownPicks() : st.pick).forEach((p) => { if (p.y === st.year) o[p.k] = (o[p.k] || 0) + p.kg; }); return o; };
 const rcpCheck = () => {
-  const hk = yearPick(); let n = 0;
+  const hk = yearPick(true); let n = 0;
   RCP.forEach(([id, nm, z]) => { if (st.rcp[id]) return; if (Object.entries(z).every(([k, q]) => (hk[k] || 0) >= q)) { st.rcp[id] = st.year; n++; toast('Neues Rezept: ' + nm); } });
   if (n) { goal('rezept1'); if (Object.keys(st.rcp).length >= 5) goal('rezepte'); }
 };
 // Hinweis an der Samentüte: diese Kultur fehlt noch für ein Rezept, für das schon etwas im Korb liegt oder wächst
 const rcpHint = (x) => {
-  const hk = yearPick(), grow = new Set(); cells.forEach((c) => c.plan.forEach((p) => grow.add(p.k)));
+  const hk = yearPick(true), grow = new Set(); cells.forEach((c) => c.plan.forEach((p) => grow.add(p.k)));
   const r = RCP.find(([id, , z]) => !st.rcp[id] && z[x] != null && (hk[x] || 0) < z[x] && !grow.has(x) && Object.keys(z).some((k) => k !== x && ((hk[k] || 0) > 0 || grow.has(k))));
   return r ? 'für ' + r[1] : '';
 };

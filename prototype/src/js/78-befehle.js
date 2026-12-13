@@ -67,7 +67,9 @@ const CMD = {
 // Die Ernte rechnet das Modell wie immer. Einsammeln merkt sich nur, was davon schon im Korb ist:
 // Es ändert keine Eingabe der Simulation, zählt aber für Vorratskorb und Ziele.
 const pickedOf = (bid, k, y) => st.pick.reduce((s, p) => s + (p.y === (y || st.year) && p.b === bid && p.k === k ? p.kg : 0), 0);
-const pickedKg = (y) => st.pick.reduce((s, p) => s + (p.y === (y || st.year) ? p.kg : 0), 0);
+const pickedKg = (y, own) => st.pick.reduce((s, p) => s + (p.y === (y || st.year) && !(own && p.nb) ? p.kg : 0), 0);
+// Selbst geerntet: ohne das, was der Nachbar während der Abwesenheit eingesammelt hat
+const ownPicks = () => st.pick.filter((p) => !p.nb);
 let ripeCache = {};
 // reif und noch nicht eingesammelt: Kulturen, die noch stehen oder vor höchstens fünf Tagen abgeerntet wurden
 const ripeIn = (b, d) => {
@@ -83,7 +85,7 @@ const ripeIn = (b, d) => {
   return (ripeCache[key] = out.sort((x, y) => y[1] - x[1]));
 };
 // Arbeiten zählen: Eingriffe, Ernten und abgehakte Aufgaben dieses Jahres
-const workCount = () => ACTS.filter((e) => (e.y || Y0) === st.year).length + new Set(st.pick.filter((p) => p.y === st.year).map((p) => p.d + p.b)).size + Object.keys(st.done).filter((k) => k.slice(0, 5) === st.year + '|').length;
+const workCount = () => ACTS.filter((e) => (e.y || Y0) === st.year).length + new Set(ownPicks().filter((p) => p.y === st.year).map((p) => p.d + p.b)).size + Object.keys(st.done).filter((k) => k.slice(0, 5) === st.year + '|').length;
 const workGoal = () => { if (workCount() >= 40) goal('fleiss'); };
 // day und nb: Ernte der Nachbarin an einem vergangenen Tag, während niemand da war
 CMD.harvest = (bedId, k, day, nb) => {
@@ -91,11 +93,11 @@ CMD.harvest = (bedId, k, day, nb) => {
   let tot = 0;
   ripeIn(b, d).forEach(([x, kg]) => { if (k && x !== k) return; st.pick.push(Object.assign({ y: st.year, d, b: bedId, k: x, kg: +kg.toFixed(3) }, nb ? { nb: 1 } : {})); tot += kg; });
   if (!tot) return 0;
-  goal('korb'); if (st.pick.some((p) => p.y === st.year && p.k === 'T')) goal('korbT'); if (pickedKg() >= 10) goal('vorrat'); if (!nb) workGoal(); rcpCheck();
+  if (!nb) { goal('korb'); if (ownPicks().some((p) => p.y === st.year && p.k === 'T')) goal('korbT'); if (pickedKg(0, true) >= 10) goal('vorrat'); workGoal(); rcpCheck(); }
   if (!day) { refresh(true); save(); } return tot;
 };
 // Eigener Garten von vorn: alle einjährigen Pflanzungen streichen, mehrjährige bleiben (Erdbeeren)
 CMD.fresh = () => {
-  pushUndo(); cells.forEach((c) => { c.plan = c.plan.filter((p) => isPerennial(p.k)); c.cut = [null, null, null]; c.mulch = false; c.ch = mainK(c); });
+  pushUndo(); cells.forEach((c) => { c.plan = c.plan.filter((p) => isPerennial(p.k)); c.cut = [null, null, null]; if (!c.plan.length) c.mulch = false; c.ch = mainK(c); });
   packGarden(); GARD.beds.forEach((s) => { s.name = 'Eigenes Beet'; s.roof = false; s.twigs = false; }); applyGarden(false);
 };

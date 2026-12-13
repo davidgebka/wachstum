@@ -1811,7 +1811,7 @@ const sanData = () => {
   // selbst Geerntetes im Cozy-Modus: nur Darstellung und Ziele, keine Wirkung auf die Rechnung
   st.pick = (Array.isArray(st.pick) ? st.pick : []).filter((p) => p && CROP[p.k] && typeof p.b === 'string' && /^[A-Za-z0-9]{1,5}$/.test(p.b)).slice(-600).map((p) => ({ y: Math.round(fin(p.y, 2000, 2200, Y0)), d: Math.round(fin(p.d, 1, 366, 1)), b: p.b, k: p.k, kg: fin(p.kg, 0, 200, 0), nb: p.nb ? 1 : undefined }));
   // Einstieg und Sammeln im Cozy-Modus: nur Darstellung
-  st.guide = Number.isInteger(st.guide) && st.guide >= 0 && st.guide < 9 ? st.guide : null;
+  st.guide = Number.isInteger(st.guide) && st.guide >= 0 && st.guide < 4 ? st.guide : null;
   st.wAsk = st.wAsk == null ? (st.chr ? 1 : 0) : st.wAsk ? 1 : 0; st.chrAuto = st.chrAuto ? 1 : 0;
   st.t0 = Array.isArray(st.t0) && st.t0.length === 2 ? [Math.round(fin(st.t0[0], 2000, 2200, Y0)), Math.round(fin(st.t0[1], 1, 366, TODAY))] : null;
   ['gloss', 'rcp', 'rec'].forEach((k) => { const o = st[k]; st[k] = {}; if (o && typeof o === 'object' && !Array.isArray(o)) Object.keys(o).slice(0, 80).forEach((q) => { if (/^[A-Za-z0-9_]{1,24}$/.test(q) && (Number.isFinite(+o[q]) || Array.isArray(o[q]))) st[k][q] = Array.isArray(o[q]) ? o[q].slice(0, 2).map((v) => fin(v, 0, 3000, 0)) : fin(o[q], 0, 3000, 0); }); });
@@ -3484,7 +3484,9 @@ const CMD = {
 // Die Ernte rechnet das Modell wie immer. Einsammeln merkt sich nur, was davon schon im Korb ist:
 // Es ändert keine Eingabe der Simulation, zählt aber für Vorratskorb und Ziele.
 const pickedOf = (bid, k, y) => st.pick.reduce((s, p) => s + (p.y === (y || st.year) && p.b === bid && p.k === k ? p.kg : 0), 0);
-const pickedKg = (y) => st.pick.reduce((s, p) => s + (p.y === (y || st.year) ? p.kg : 0), 0);
+const pickedKg = (y, own) => st.pick.reduce((s, p) => s + (p.y === (y || st.year) && !(own && p.nb) ? p.kg : 0), 0);
+// Selbst geerntet: ohne das, was der Nachbar während der Abwesenheit eingesammelt hat
+const ownPicks = () => st.pick.filter((p) => !p.nb);
 let ripeCache = {};
 // reif und noch nicht eingesammelt: Kulturen, die noch stehen oder vor höchstens fünf Tagen abgeerntet wurden
 const ripeIn = (b, d) => {
@@ -3500,7 +3502,7 @@ const ripeIn = (b, d) => {
   return (ripeCache[key] = out.sort((x, y) => y[1] - x[1]));
 };
 // Arbeiten zählen: Eingriffe, Ernten und abgehakte Aufgaben dieses Jahres
-const workCount = () => ACTS.filter((e) => (e.y || Y0) === st.year).length + new Set(st.pick.filter((p) => p.y === st.year).map((p) => p.d + p.b)).size + Object.keys(st.done).filter((k) => k.slice(0, 5) === st.year + '|').length;
+const workCount = () => ACTS.filter((e) => (e.y || Y0) === st.year).length + new Set(ownPicks().filter((p) => p.y === st.year).map((p) => p.d + p.b)).size + Object.keys(st.done).filter((k) => k.slice(0, 5) === st.year + '|').length;
 const workGoal = () => { if (workCount() >= 40) goal('fleiss'); };
 // day und nb: Ernte der Nachbarin an einem vergangenen Tag, während niemand da war
 CMD.harvest = (bedId, k, day, nb) => {
@@ -3508,12 +3510,12 @@ CMD.harvest = (bedId, k, day, nb) => {
   let tot = 0;
   ripeIn(b, d).forEach(([x, kg]) => { if (k && x !== k) return; st.pick.push(Object.assign({ y: st.year, d, b: bedId, k: x, kg: +kg.toFixed(3) }, nb ? { nb: 1 } : {})); tot += kg; });
   if (!tot) return 0;
-  goal('korb'); if (st.pick.some((p) => p.y === st.year && p.k === 'T')) goal('korbT'); if (pickedKg() >= 10) goal('vorrat'); if (!nb) workGoal(); rcpCheck();
+  if (!nb) { goal('korb'); if (ownPicks().some((p) => p.y === st.year && p.k === 'T')) goal('korbT'); if (pickedKg(0, true) >= 10) goal('vorrat'); workGoal(); rcpCheck(); }
   if (!day) { refresh(true); save(); } return tot;
 };
 // Eigener Garten von vorn: alle einjährigen Pflanzungen streichen, mehrjährige bleiben (Erdbeeren)
 CMD.fresh = () => {
-  pushUndo(); cells.forEach((c) => { c.plan = c.plan.filter((p) => isPerennial(p.k)); c.cut = [null, null, null]; c.mulch = false; c.ch = mainK(c); });
+  pushUndo(); cells.forEach((c) => { c.plan = c.plan.filter((p) => isPerennial(p.k)); c.cut = [null, null, null]; if (!c.plan.length) c.mulch = false; c.ch = mainK(c); });
   packGarden(); GARD.beds.forEach((s) => { s.name = 'Eigenes Beet'; s.roof = false; s.twigs = false; }); applyGarden(false);
 };
 // ---------- Modi ----------
@@ -3805,7 +3807,7 @@ const ACT = {
   twigs: () => CMD.twigs(cells[st.sel].b.n),
   reset: (el) => {
     if (!el.dataset.sure) { el.dataset.sure = 1; el.textContent = 'Wirklich? Garten, Pläne, Tagebuch und Jahre gehen verloren'; return; }
-    GARD = G0(); ACTS = []; TACTS = []; st.tsel = null; CARRY = {}; HIST = {}; JOUR = []; autoWater = true; Object.assign(st, { day: TODAY, year: Y0, seen: TODAY, seenY: Y0, edit: false, gedit: false, brush: null, hedgehog: false, yrs: {}, goals: {}, seeds: {}, reiser: {}, pick: [], done: {}, vpick: {}, rotNext: null, heap0: null });
+    GARD = G0(); ACTS = []; TACTS = []; st.tsel = null; CARRY = {}; HIST = {}; JOUR = []; autoWater = true; Object.assign(st, { day: TODAY, year: Y0, seen: TODAY, seenY: Y0, edit: false, gedit: false, brush: null, hedgehog: false, yrs: {}, goals: {}, seeds: {}, reiser: {}, pick: [], done: {}, vpick: {}, rotNext: null, heap0: null, rcp: {}, rec: {}, gloss: {}, guide: null, t0: null });
     undoStack.length = 0; applyGarden(true);
   }
 };
@@ -4644,7 +4646,7 @@ const syncCal = (jump) => {
   const [y, d] = realNow(), from = st.day; if (y === NOWY && d === TODAY && !jump) return false;
   setCalendar(true);
   if (st.year < NOWY) { catchUpYears(); return true; }
-  if (jump && st.year === NOWY && TODAY > Math.floor(st.day)) { st.day = TODAY; if (TODAY - Math.floor(from) >= 2) setTimeout(() => showAway(from), 50); }
+  if (jump && st.year === NOWY && TODAY > Math.floor(st.day)) { st.day = TODAY; if (TODAY - Math.floor(from) >= 2) setTimeout(() => showAway(from, true), 50); }
   drawWheel(); updWheel(); refresh(true); scheduleThumbs(); return true;
 };
 ACT.bedW = (el) => gchange(() => { const s = specOf(el.dataset.id); resizeBed(el.dataset.id, (s.nx || s.rows[0].length) + +el.dataset.dl, s.nz || s.rows.length); });
@@ -4775,7 +4777,7 @@ let gBase = null, gTxt = '';
 const GUIDE = [
   ['Tippe auf ein Beet', () => 'Die Gesichter zeigen, wie es den Pflanzen geht. Tippe auf ein Beet, hier in der Liste oder direkt im Garten.', () => st.lvl === 'bed'],
   ['Hilf deinen Pflanzen', () => (guideSow() ? 'Hier wächst noch nichts. Wähle unten ein freies Feld, tippe auf „Säen und pflanzen“ und dann auf eine Samentüte. Die Sterne zeigen, wie gut sie hier gedeiht.' : 'Leuchtende Knöpfe zeigen, was gerade hilft. Tippe auf einen: Deine Figur geht hin und macht die Arbeit.'),
-    () => workCount() > gBase.w || planVer !== gBase.pv || st.pick.length > gBase.pk],
+    () => workCount() > gBase.w || planVer !== gBase.pv || ownPicks().length > gBase.pk],
   ['Zurück in den Garten', () => '„‹ Garten“ oder das Haus oben rechts zeigen wieder den ganzen Garten.', () => st.lvl === 'garden'],
   ['Lass die Zeit laufen', () => '„Vorspulen“ lässt die Tage vergehen und hält an, sobald im Garten etwas Wichtiges ansteht.', () => Math.floor(st.day) > gBase.d && !czSkip]
 ];
@@ -4900,7 +4902,7 @@ const czFrame = () => {
   if (!cz) return;
   updKorb();
   if (st.guide == null) return;
-  if (!gBase || gBase.g !== st.guide) gBase = { g: st.guide, w: workCount(), pv: planVer, pk: st.pick.length, d: Math.floor(st.day) };
+  if (!gBase || gBase.g !== st.guide) gBase = { g: st.guide, w: workCount(), pv: planVer, pk: ownPicks().length, d: Math.floor(st.day) };
   guideShow();
   if (!dlg.open && GUIDE[st.guide][2]()) guideNext();
 };
@@ -4921,15 +4923,15 @@ const RCP = [
   ['endiv', 'Endiviensalat', { E: 0.3 }],
   ['feld', 'Feldsalat mit Kartoffeldressing', { F: 0.1, P: 0.2 }]
 ];
-const yearPick = () => { const o = {}; st.pick.forEach((p) => { if (p.y === st.year) o[p.k] = (o[p.k] || 0) + p.kg; }); return o; };
+const yearPick = (own) => { const o = {}; (own ? ownPicks() : st.pick).forEach((p) => { if (p.y === st.year) o[p.k] = (o[p.k] || 0) + p.kg; }); return o; };
 const rcpCheck = () => {
-  const hk = yearPick(); let n = 0;
+  const hk = yearPick(true); let n = 0;
   RCP.forEach(([id, nm, z]) => { if (st.rcp[id]) return; if (Object.entries(z).every(([k, q]) => (hk[k] || 0) >= q)) { st.rcp[id] = st.year; n++; toast('Neues Rezept: ' + nm); } });
   if (n) { goal('rezept1'); if (Object.keys(st.rcp).length >= 5) goal('rezepte'); }
 };
 // Hinweis an der Samentüte: diese Kultur fehlt noch für ein Rezept, für das schon etwas im Korb liegt oder wächst
 const rcpHint = (x) => {
-  const hk = yearPick(), grow = new Set(); cells.forEach((c) => c.plan.forEach((p) => grow.add(p.k)));
+  const hk = yearPick(true), grow = new Set(); cells.forEach((c) => c.plan.forEach((p) => grow.add(p.k)));
   const r = RCP.find(([id, , z]) => !st.rcp[id] && z[x] != null && (hk[x] || 0) < z[x] && !grow.has(x) && Object.keys(z).some((k) => k !== x && ((hk[k] || 0) > 0 || grow.has(k))));
   return r ? 'für ' + r[1] : '';
 };
@@ -5041,7 +5043,7 @@ const printPlan = () => {
   $('#print').innerHTML = h; document.body.classList.add('printing'); setTimeout(() => { window.print(); setTimeout(() => document.body.classList.remove('printing'), 400); }, 60);
 };
 // Spielstand aus Datei (oder Zustand vor dem Import) vollständig übernehmen
-const STKEYS = ['year', 'seenY', 'hedgehog', 'tour', 'yrs', 'goals', 'seeds', 'hour', 'realCal', 'done', 'vpick', 'rotNext', 'heap0', 'wheelMin', 'mode', 'chr', 'reiser', 'pick'];
+const STKEYS = ['year', 'seenY', 'hedgehog', 'tour', 'yrs', 'goals', 'seeds', 'hour', 'realCal', 'done', 'vpick', 'rotNext', 'heap0', 'wheelMin', 'mode', 'chr', 'reiser', 'pick', 'guide', 'wAsk', 'chrAuto', 'gloss', 'rcp', 'rec', 't0'];
 const loadState = (o) => {
   const mode0 = st.mode, s = o.st || {};
   GARD = o.gard; ACTS = o.acts || []; TACTS = o.tacts || []; CARRY = o.carry || {}; HIST = o.hist || {}; JOUR = o.jour || []; autoWater = o.autoWater !== false;
@@ -5547,7 +5549,8 @@ const tourStart = (ask) => {
 };
 const tourEnd = () => {
   const asked = tourAsk; tourI = -1; tourAsk = false; $('#tourNext').hidden = false; tourShow(); st.tour = 1;
-  if (asked && tourPrev && tourPrev.m !== st.mode) { setUiMode(tourPrev.m); anim = null; Object.assign(st, tourPrev.cam); applyCam(); }
+  // „Gemütlich“ ist schon gewählt, wenn erst die zweite Frage übersprungen wird: dann bleibt es dabei
+  if (asked === true && tourPrev && tourPrev.m !== st.mode) { setUiMode(tourPrev.m); anim = null; Object.assign(st, tourPrev.cam); applyCam(); }
   tourPrev = null; save(); if (mq.matches) tab('plant');
 };
 $('#tourNext').onclick = () => { tourI++; if (tourI >= tourList().length) tourEnd(); else tourShow(); };

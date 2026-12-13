@@ -54,7 +54,7 @@ const syncCal = (jump) => {
   const [y, d] = realNow(), from = st.day; if (y === NOWY && d === TODAY && !jump) return false;
   setCalendar(true);
   if (st.year < NOWY) { catchUpYears(); return true; }
-  if (jump && st.year === NOWY && TODAY > Math.floor(st.day)) { st.day = TODAY; if (TODAY - Math.floor(from) >= 2) setTimeout(() => showAway(from), 50); }
+  if (jump && st.year === NOWY && TODAY > Math.floor(st.day)) { st.day = TODAY; if (TODAY - Math.floor(from) >= 2) setTimeout(() => showAway(from, true), 50); }
   drawWheel(); updWheel(); refresh(true); scheduleThumbs(); return true;
 };
 ACT.bedW = (el) => gchange(() => { const s = specOf(el.dataset.id); resizeBed(el.dataset.id, (s.nx || s.rows[0].length) + +el.dataset.dl, s.nz || s.rows.length); });
