@@ -1,0 +1,102 @@
+// ---------- Leben im Garten: Gesten im Stand, Regenkleidung, Gedanken, Kamera folgt, Zuschauen ----------
+// Alles reine Darstellung; nur im Zuschau-Modus erledigt die Figur Aufgaben, und zwar über dieselben Wege (czRun → CMD) wie ein Knopfdruck.
+// Regen: an manchen Tagen holt die Figur den Schirm, an anderen zieht sie die Regenjacke an; bei Kälte trägt sie die Jacke ohnehin
+const rainWear = () => { if (!isCozy()) return ''; const d = Math.floor(st.day); if (wxNow.rain) return (d * 7919) % 5 < 3 ? 'schirm' : 'jacke'; return wxNow.snow || WX.tmax[dI(d)] < 4 ? 'jacke' : ''; };
+SAYS.jacke_an = ['Ich zieh mir die Regenjacke an.', 'Kapuze auf, los geht es.', 'Regenjacke, wo bist du?', 'Mit Jacke ist Regen gar nicht schlimm.', 'Schnell die Jacke holen.', 'Gegen Regen hilft nur die gelbe Jacke.'];
+SAYS.jacke_kalt = ['Brr, ich hol mir die Jacke.', 'Ohne Jacke ist es zu frisch.', 'Jacke an, dann geht es.', 'Kalte Finger, warme Jacke.', 'Erst mal was Warmes anziehen.', 'Heute bleibt die Jacke an.'];
+SAYS.jacke_aus = ['Die Jacke kann wieder in den Schuppen.', 'Ah, es ist wieder angenehm.', 'Jacke aus, Ärmel hoch.', 'So, das war genug Regen.', 'Wieder trocken, schön.', 'Die Sonne kommt raus.'];
+const wpick = (c) => { const sum = c.reduce((s, x) => s + x[1], 0); let r = Math.random() * sum; for (const x of c) { r -= x[1]; if (r <= 0) return x[0]; } return c[0][0]; };
+// Gesten im Stand: umschauen, mit dem Fuß scharren, strecken und gähnen, kurz aufs Handy schauen
+const IA = { look: 2600, scrape: 1500, stretch: 2000, phone: 3600 };
+const idleFrame = (t) => {
+  const a = FIG.ia, el = t - a.t0; if (el > IA[a.k]) { FIG.ia = null; return null; }
+  if (a.k === 'look') return ['look', el < 800 ? 0 : el < 1500 ? 2 : el < 2300 ? 1 : 3];
+  if (a.k === 'scrape') return ['scrape', Math.floor(el / 125) % 4];
+  if (a.k === 'stretch') return ['stretch', el < 1100 ? 0 : 1];
+  return ['phone', Math.floor(el / 700) % 2];
+};
+const toShed = (t, q, line) => { if (st.lvl !== 'garden') return false; // in der Beet-Ansicht nicht aus dem Bild laufen: gleich umziehen
+  const at = toolSpot('x'); FIG.ia = null; if (walkTo(at.x, at.z)) { FIG.queue = q; if (line) say(line, 2600); return true; } return false; };
+// wird aus figTick gerufen, wenn die Figur steht und nichts zu tun hat
+const lifeFig = (t) => {
+  if (!isCozy() || tourI >= 0) return;
+  const w = rainWear();
+  if (st.speed >= 1) { FIG.mow = null; FIG.ia = null; FIG.jacket = w !== ''; if (FIG.carry === 'schirm' || FIG.carry === 'maeher') FIG.carry = null; return; }
+  // Mähen: erst den Mäher holen, dann Bahn für Bahn
+  if (FIG.mow) {
+    if (FIG.carry !== 'maeher') { if (!toShed(t, { fetch: 'maeher' }, sayV('tool_maeher'))) FIG.carry = 'maeher'; return; }
+    if (FIG.mow.length) { const [x, z] = FIG.mow.shift(); walkTo(x, z); return; }
+    FIG.mow = null; FIG.idle = t; say(sayV('th_mowed'), 3000); renderPanel(); return;
+  }
+  // Regenkleidung (nicht öfter als alle paar Sekunden neu entscheiden)
+  if (t > (FIG.rainT || 0)) {
+    FIG.rainT = t + 6000;
+    if (w === 'schirm' && !FIG.carry) { if (!toShed(t, { fetch: 'schirm' }, sayV('tool_schirm'))) FIG.carry = 'schirm'; return; }
+    if (w === 'jacke' && !FIG.jacket) { if (!toShed(t, { dress: true }, sayV(wxNow.rain || wxNow.snow ? 'jacke_an' : 'jacke_kalt'))) FIG.jacket = true; return; }
+    if (!w && FIG.jacket && t - FIG.idle > 3000) { if (!toShed(t, { dress: false }, sayV('jacke_aus'))) FIG.jacket = false; return; }
+  }
+  // kleine Gesten
+  if (!FIG.iaT) FIG.iaT = t + 3500;
+  if (!FIG.ia && !REDUCE && t > FIG.iaT && t - FIG.idle > 2500) {
+    FIG.iaT = t + 6000 + Math.random() * 8000;
+    const c = [['look', 3], ['scrape', 2]]; if (!FIG.carry) c.push(['stretch', 1.2], ['phone', 1]);
+    const k = wpick(c); FIG.ia = { k, t0: t };
+    if (k === 'phone' && t > sayUntil && st.guide == null && !dlg.open) say(sayV('th_phone'), 3200);
+  }
+};
+// Gedanken zwischendurch: passend zu Wetter, Jahreszeit, Tageszeit und den Tieren, die gerade da sind
+let thinkT = 0, lastThought = '';
+const thinkTick = (t) => {
+  if (!isCozy() || !chr.visible || tourI >= 0 || dlg.open || st.guide != null || st.speed >= 1 || document.hidden || czSkip) return;
+  if (!thinkT) { thinkT = t + 14000; return; }
+  if (t < thinkT || t < sayUntil + 3000 || FIG.act || FIG.queue) return;
+  thinkT = t + 24000 + Math.random() * 24000;
+  const d = Math.floor(st.day), tx = WX.tmax[dI(d)], hr = new Date().getHours(), c = [['gen', 2]];
+  if (wxNow.rain) c.push(['rain', 3]); if (wxNow.rain && (FIG.jacket || FIG.carry === 'schirm')) c.push(['wet', 2]);
+  if (tx > 26) c.push(['hot', 3]); if (tx < 5) c.push(['cold', 3]);
+  c.push([d < 80 || d > 340 ? 'win' : d < 172 ? 'spr' : d < 266 ? 'sum' : 'aut', 2.5]);
+  if (CAT.m.visible) c.push(['cat', 3]); if (HUM.some((m) => m.visible)) c.push(['bee', 2]); if (BIRDS.some((B) => B.m.visible)) c.push(['bird', 1.5]);
+  if (hr >= 5 && hr < 10) c.push(['mor', 1.2]); if (hr >= 19) c.push(['eve', 1.2]);
+  if (meadowAvg() > MOWH) c.push(['tall', 2.5]);
+  lastThought = sayV('th_' + wpick(c)); say(lastThought, 4200);
+};
+// Kamera folgt der Figur (Knopf oben rechts; im Zuschau-Modus immer)
+const following = () => isCozy() && (st.follow || st.watch);
+const followTick = (t, dt) => {
+  if (!following() || st.lvl !== 'garden' || anim || ptrs.size || drag || paintS || tourI >= 0) return;
+  const k = Math.min(1, dt * 2.2), dx = FIG.x - st.tx, dz = FIG.z - st.tz; if (Math.abs(dx) + Math.abs(dz) < 0.004) return;
+  st.tx += dx * k; st.tz += dz * k; applyCam();
+};
+const followZoom = () => { if (st.lvl === 'garden') animTo({ tx: FIG.x, ty: 0.15, tz: FIG.z, ppm: Math.max(curPPM(), fitGarden() * 1.6) }, 700); };
+// Zuschauen: die Figur erledigt, was ansteht, mäht die Wiese, wenn sie hoch ist, und die Zeit läuft weiter
+let watchT = 0, watchD = -1; const wTried = new Set();
+const watchTick = (t) => {
+  if (!isCozy() || !st.watch || dlg.open || tourI >= 0 || st.guide != null || czSkip) return;
+  if (FIG.path.length || FIG.act || FIG.queue || FIG.mow || t < watchT) return;
+  watchT = t + 3200 + Math.random() * 2400;
+  const d = today(); if (d !== watchD) { watchD = d; wTried.clear(); }
+  const tk = czTasksAll(d).find((x) => x.act !== 'follow' && !wTried.has(x.key));
+  if (tk) { wTried.add(tk.key); if (st.lvl !== 'garden') goGarden(); czRun(tk); renderPanel(); return; }
+  if (meadowAvg() > MOWH + 0.08 && !wTried.has('mow')) { wTried.add('mow'); startMow(); renderPanel(); return; }
+  if (st.speed === 0) setSpeed(0.05);
+};
+const navBtns = () => {
+  const f = $('#czFollow'), w = $('#czWatch'), s = $('#czSnd'); if (!f) return;
+  f.setAttribute('aria-pressed', !!st.follow || !!st.watch); w.setAttribute('aria-pressed', !!st.watch); s.setAttribute('aria-pressed', !!(st.music || st.sound));
+  $('#sndMusic').checked = !!st.music; $('#sndAmb').checked = !!st.sound; $('#volM').value = st.vol.m; $('#volS').value = st.vol.s;
+};
+$('#czFollow').onclick = () => { if (st.watch) st.watch = st.follow = false; else { st.follow = !st.follow; if (st.follow) followZoom(); } navBtns(); save(); };
+$('#czWatch').onclick = () => {
+  st.watch = !st.watch; navBtns(); save();
+  if (st.watch) { if (st.lvl !== 'garden') goGarden(); followZoom(); if (st.speed === 0) setSpeed(0.05); say(sayV('th_watch'), 2600); watchT = performance.now() + 2600; toast('Zuschauen: ' + chrNow().name + ' kümmert sich allein um den Garten. Tipp nochmal auf den Knopf, um selbst weiterzumachen.'); }
+};
+$('#czSnd').onclick = (e) => { e.stopPropagation(); const p = $('#czSndPop'), open = p.hidden; p.hidden = !open; $('#czSnd').setAttribute('aria-expanded', open); navBtns(); };
+$('#sndMusic').onchange = (e) => { setMusic(e.target.checked); navBtns(); };
+$('#sndAmb').onchange = (e) => { setAmb(e.target.checked); navBtns(); };
+$('#volM').oninput = (e) => { st.vol.m = +e.target.value; if (!st.music && st.vol.m > 0) setMusic(true); klVol(); navBtns(); };
+$('#volS').oninput = (e) => { st.vol.s = +e.target.value; if (!st.sound && st.vol.s > 0) setAmb(true); klVol(); navBtns(); };
+$('#volM').onchange = $('#volS').onchange = () => save();
+document.addEventListener('pointerdown', (e) => { const p = $('#czSndPop'); if (!p.hidden && !e.target.closest('#czSndPop,#czSnd')) { p.hidden = true; $('#czSnd').setAttribute('aria-expanded', 'false'); } });
+navBtns();
+// in jedem Bild (aus der Hauptschleife)
+const lifeTick = (t, dt) => { meadowTick(t); thinkTick(t); followTick(t, dt); watchTick(t); klangTick(t); };

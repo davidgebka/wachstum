@@ -1,7 +1,7 @@
 // ---------- Größe, Schleife ----------
 const resize = () => { const r = stageEl.getBoundingClientRect(); vp.w = Math.max(1, r.width); vp.h = Math.max(1, r.height); R.setSize(vp.w, vp.h, false); cubeSize(); layoutBars(); };
 const ro = new ResizeObserver(resize); ro.observe(stageEl);
-let last = performance.now(), lastSave = performance.now(), lastCal = performance.now();
+let lifeErr = 0, last = performance.now(), lastSave = performance.now(), lastCal = performance.now();
 const loop = (now) => {
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
   if (anim) { const t = Math.min(1, (now - anim.t0) / anim.dur), e = 1 - Math.pow(1 - t, 3); ['az', 'el', 'ppm', 'tx', 'ty', 'tz'].forEach((k) => { st[k] = anim.from[k] + (anim.to[k] - anim.from[k]) * e; }); if (t >= 1) anim = null; applyCam(); }
@@ -12,6 +12,7 @@ const loop = (now) => {
   if (st.realCal && now - lastCal > 30000) { lastCal = now; syncCal(false); }
   // Figur und Sprechblase sind reine Darstellung: ein Fehler dort darf die Zeit nie anhalten
   animCritters(now); animWeather(now, dt); try { figTick(now, dt); bubbleTick(now); } catch { chr.visible = false; chrTool.visible = false; bubble.hidden = true; }
+  try { lifeTick(now, dt); } catch (e) { if (!lifeErr++) console.error(e); }
   try { animFauna(now, dt); } catch (e) { if (!faunaErr++) console.error(e); faunaG.visible = false; } sndTick(now); R.setClearColor(0x000000, 0); R.render(scene, cam); renderCube(); placeOverlay();
   requestAnimationFrame(loop);
 };
@@ -32,6 +33,9 @@ if (st.tour === 0 && !HOT.st && awayFrom == null) setTimeout(() => tourStart(tru
 const yfs = (c) => c.yf.map((v) => v.toFixed(2)).join('/');
 window.__st = st; window.__anim = (o) => animTo(o, 1); window.__fig = () => ({ x: FIG.x, z: FIG.z, n: FIG.path.length, end: FIG.path[FIG.path.length - 1], vis: chr.visible });
 window.__api = {
+  life: () => ({ ia: FIG.ia && FIG.ia.k, carry: FIG.carry, jacket: FIG.jacket, mow: FIG.mow ? FIG.mow.length : null, thought: lastThought, say: sayTxt, meadow: meadowAvg(), wear: meadowWear(), grass: MEAD.n, follow: !!st.follow, watch: !!st.watch, fig: [FIG.x, FIG.z], cam: [st.tx, st.tz], rainWear: rainWear(), music: !!st.music, sound: !!st.sound, ac: AC ? AC.state : null, step: MUS.step }),
+  chrImg: (pose, f, ex, tool, m) => { const c = document.createElement('canvas'); c.width = CW; c.height = CH; const g = c.getContext('2d'); g.drawImage(texChr(pose, f, false, false, ex).image, 0, 0); if (tool) g.drawImage(texTool(tool, m || 'carry').image, 0, 0); return c.toDataURL(); },
+  figSet: (o) => { Object.assign(FIG, o); if (o.ia) FIG.ia.t0 = performance.now(); }, mow: () => startMow(), think: () => { thinkT = 1; sayUntil = 0; }, sayV: (k) => sayV(k), says: () => Object.fromEntries(Object.entries(SAYS).map(([k, v]) => [k, v.length])), meadowDbg: () => { const now = absDay(); let i = MEAD.ok.indexOf(1); return [now, MEAD.cut[i], MEAD.lastD, st.day, st.year]; }, meadowSet: (h) => { const now = absDay(); for (let q = 0; q < MEAD.cut.length; q++) MEAD.cut[q] = now - h; MEAD.dirty = true; },
   chrDraw: { CW, CH, CHR, CHR0, draw: drawChr, tool: drawTool, BIGT }, // für Tests der Figur und ihrer Werkzeuge
   carry: () => FIG.carry,
   // Tiere: alle Bilder, Zustand der Katze und was gerade zu sehen ist (für Tests)

@@ -171,7 +171,7 @@ const flyFruit = (x, y, z, cols, n) => {
 // kleines Glockenspiel, nur mit eingeschalteten Geräuschen
 const pling = () => {
   if (!st.sound || !AC) return; const t0 = AC.currentTime;
-  [784, 1047, 1319].forEach((f, i) => { const o = AC.createOscillator(), g = AC.createGain(), t = t0 + i * 0.08; o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.05, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0005, t + 0.35); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + 0.4); });
+  [784, 1047, 1319].forEach((f, i) => { const o = AC.createOscillator(), g = AC.createGain(), t = t0 + i * 0.08; o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.05, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0005, t + 0.35); o.connect(g); g.connect(AMB); o.start(t); o.stop(t + 0.4); });
 };
 // Ernte einsammeln und zeigen: aus dem Beet oder von einer angetippten Pflanze
 const czPickShow = (b, k, from) => {

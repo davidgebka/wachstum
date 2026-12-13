@@ -268,7 +268,7 @@ const petCat = () => {
   CAT.path = []; goal('katze');
   if (isCozy() && chr.visible) {
     const dx = FIG.x - CAT.x, dz = FIG.z - CAT.z, L = Math.hypot(dx, dz) || 1;
-    walkTo(CAT.x + dx / L * 0.36, CAT.z + dz / L * 0.36); FIG.look = { x: CAT.x, z: CAT.z }; FIG.slow = false; FIG.queue = { pose: 'kneel', line: 'Na du? Wer ist hier so flauschig?', fx: heartSm };
+    walkTo(CAT.x + dx / L * 0.36, CAT.z + dz / L * 0.36); FIG.look = { x: CAT.x, z: CAT.z }; FIG.slow = false; FIG.queue = { pose: 'kneel', line: sayV('pet'), fx: heartSm };
     CAT.st = 'wait'; CAT.t0 = performance.now(); return '';
   }
   CAT.st = 'pet'; CAT.t0 = performance.now(); purr(3); return 'Prrr. Die Nachbarskatze lässt sich gern kraulen.';
@@ -277,7 +277,7 @@ const petCat = () => {
 const purr = (sec) => {
   if (!st.sound || !AC) return; const n = Math.floor(AC.sampleRate * sec), buf = AC.createBuffer(1, n, AC.sampleRate), ch = buf.getChannelData(0);
   for (let i = 0; i < n; i++) { const t = i / AC.sampleRate, env = Math.min(1, t * 3, (sec - t) * 3), br = 0.55 + 0.45 * Math.sin(2 * Math.PI * t / 1.4); ch[i] = (Math.random() * 2 - 1) * Math.pow(0.5 + 0.5 * Math.sin(2 * Math.PI * 26 * t), 3) * env * br; }
-  const src = AC.createBufferSource(), f = AC.createBiquadFilter(), gn = AC.createGain(); src.buffer = buf; f.type = 'lowpass'; f.frequency.value = 380; gn.gain.value = 0.5; src.connect(f); f.connect(gn); gn.connect(AC.destination); src.start();
+  const src = AC.createBufferSource(), f = AC.createBiquadFilter(), gn = AC.createGain(); src.buffer = buf; f.type = 'lowpass'; f.frequency.value = 380; gn.gain.value = 0.5; src.connect(f); f.connect(gn); gn.connect(AMB); src.start();
 };
 const heartSm = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 21l-8.2-8a5 5 0 0 1 8.2-6 5 5 0 0 1 8.2 6z" fill="#e0603f"/></svg>';
 const popAt = (x, y, z, html) => { const [sx, sy] = proj(x, y, z); if (sx < 0 || sx > vp.w || sy < 0 || sy > vp.h) return; const el = document.createElement('div'); el.className = 'fx'; el.innerHTML = html; el.style.left = sx + 'px'; el.style.top = sy + 'px'; $('#stage').appendChild(el); setTimeout(() => el.remove(), 1500); };

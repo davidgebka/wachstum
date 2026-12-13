@@ -131,6 +131,19 @@ body.cozy #czKorb{display:flex;align-items:center;gap:6px;position:absolute;righ
 .rcp em.ok{color:var(--ink)}.rcp em.ok::before{opacity:1}
 .czEff{margin-top:6px}
 #czNav,#czTime{display:none}
+#czNav2,#czSndPop{display:none}
+body.cozy #czNav2{display:flex;flex-direction:column;position:absolute;right:12px;top:64px;gap:6px;align-items:flex-end}
+#czNav2 button{height:38px;border-radius:19px;border:1px solid var(--line);background:var(--panel);display:flex;align-items:center;gap:6px;padding:0 12px 0 10px;font:inherit;font-size:13px;font-weight:700;color:inherit;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+#czNav2 svg{width:18px;height:18px;flex:none}
+#czNav2 button[aria-pressed="true"]{background:#2f5d46;color:#fff;border-color:#2f5d46}
+body.cozy #czSndPop:not([hidden]){display:grid;position:absolute;right:12px;top:200px;width:220px;gap:8px;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.14);z-index:7}
+#czSndPop .sndRow{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:8px}
+#czSndPop .sndRow small{grid-column:2;font-size:11px;opacity:.65}
+#czSndPop input[type=range]{width:100%}
+body.guiding #czWatch{display:none}
+@media (max-width:700px){#czNav2 span{display:none}#czNav2 button{width:38px;padding:0;justify-content:center}body.cozy #czNav2{top:62px}body.cozy #czSndPop:not([hidden]){top:62px;right:58px}}
+.czCard.mow{background:#f2f6e8}
+
 body.cozy #czNav{display:flex;position:absolute;right:12px;top:10px;gap:6px}
 #czNav button{width:46px;height:46px;border-radius:23px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 #czNav svg{width:20px;height:20px}
@@ -450,6 +463,8 @@ body.cozy #brushBar{bottom:92px}
 <div id="angle">45° · 30°</div>
 </div>
 <div id="czNav"><button id="czL" aria-label="Um 90 Grad nach links drehen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a8 8 0 1 1 1 7"/><path d="M4 4v5h5"/></svg></button><button id="czHome" aria-label="Ganzer Garten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M6 10v10h12V10"/></svg></button><button id="czR" aria-label="Um 90 Grad nach rechts drehen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 9a8 8 0 1 0-1 7"/><path d="M20 4v5h-5"/></svg></button></div>
+<div id="czNav2"><button id="czFollow" aria-pressed="false" aria-label="Kamera folgt der Figur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Folgen</span></button><button id="czWatch" aria-pressed="false" aria-label="Zuschauen: die Figur arbeitet allein"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Zuschauen</span></button><button id="czSnd" aria-pressed="false" aria-expanded="false" aria-label="Musik und Geräusche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Klang</span></button></div>
+<div id="czSndPop" hidden><label class="sndRow"><input type="checkbox" id="sndMusic"><b>Musik</b></label><input type="range" id="volM" min="0" max="1" step="0.05" aria-label="Lautstärke Musik"><label class="sndRow"><input type="checkbox" id="sndAmb"><b>Geräusche</b><small>Vögel, Katze, Hummeln, Arbeit</small></label><input type="range" id="volS" min="0" max="1" step="0.05" aria-label="Lautstärke Geräusche"></div>
 <div id="tag"></div>
 <div id="bubble" hidden aria-live="polite"></div>
 <div id="czTools" role="group" aria-label="Werkzeuge: auf ein Beet ziehen oder antippen und dann ein Beet wählen"><button data-tool="water" aria-pressed="false" aria-label="Gießkanne"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 13h14v11a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" fill="#5f8790"/><path d="M19.5 16.5l7.5-6.5 1.6 1.6-7.4 8.4z" fill="#4f7780"/><path d="M9 13a4 4 0 0 1 8 0" stroke="#3f5f68" stroke-width="2" fill="none"/><path d="M28.5 8.5l2.2-1.2M29 11.4l2.4.4M27 6.6l1-2.2" stroke="#3f7fae" stroke-width="1.6" stroke-linecap="round"/></svg></button><button data-tool="comp" aria-pressed="false" aria-label="Kompost"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 14h22l-2.4 13H7.4z" fill="#a5763a"/><path d="M5 14c2.2-3.2 5.6-4.4 11-4.4s8.8 1.2 11 4.4z" fill="#5a4026"/><path d="M8 19h16M8.6 23h14.8" stroke="#8a5f2c" stroke-width="1.3"/><path d="M16 10V5.5" stroke="#4f8a3e" stroke-width="2" stroke-linecap="round"/><path d="M16 7.5c-3 0-4.6-1.6-4.6-4.2 3 0 4.6 1.6 4.6 4.2zM16 7c0-2.6 1.6-4.2 4.6-4.2 0 2.6-1.6 4.2-4.6 4.2z" fill="#7fae6a"/></svg></button></div>
@@ -1751,7 +1766,7 @@ const sanChr = (o) => {
   ['pants', 'hat', 'pattern', 'extra'].forEach((k) => { r[k] = CHR[k].includes(o[k]) ? o[k] : CHR0[k]; });
   return r;
 };
-const S0 = { lvl: 'garden', bed: 0, close: false, day: TODAY, year: Y0, speed: 1 / 60, az: 45, el: 30, ppm: 0, tx: 0, ty: 0.3, tz: -0.1, sel: 2, roots: false, sun: false, soil: false, water: false, health: false, edit: false, gedit: false, seen: TODAY, seenY: Y0, hour: 17, snap: true, strip: true, hedgehog: false, realCal: false, vpick: {}, done: {}, reiser: {}, tour: 0, yrs: {}, goals: {}, seeds: {}, brush: null, mode: 'plan', chr: null, pick: [], guide: null, wish: null, wAsk: null, chrAuto: 0, gloss: {}, rcp: {}, rec: {}, t0: null };
+const S0 = { lvl: 'garden', bed: 0, close: false, day: TODAY, year: Y0, speed: 1 / 60, az: 45, el: 30, ppm: 0, tx: 0, ty: 0.3, tz: -0.1, sel: 2, roots: false, sun: false, soil: false, water: false, health: false, edit: false, gedit: false, seen: TODAY, seenY: Y0, hour: 17, snap: true, strip: true, hedgehog: false, realCal: false, vpick: {}, done: {}, reiser: {}, tour: 0, yrs: {}, goals: {}, seeds: {}, brush: null, mode: 'plan', chr: null, pick: [], guide: null, wish: null, wAsk: null, chrAuto: 0, gloss: {}, rcp: {}, rec: {}, t0: null, sound: false, music: false, vol: null, follow: false, watch: false, meadow: null };
 // Cozy: so viele Tage läuft die Zeit höchstens weiter, während niemand zuschaut (Planung: 120)
 const AWAYCZ = 7;
 const st = Object.assign({}, S0, HOT.st || {});
@@ -1774,7 +1789,7 @@ const loadSaved = () => {
   gardReset = (sv.gv || 1) < GV;
   if (gardReset) { // alter Grundriss: neuen Standardgarten nehmen (GARD ist hier schon G0)
     buildModel(); JOUR = sv.v === 2 ? sv.jour || [] : []; if (sv.v === 2 && sv.realwx) Object.assign(REALWX, sv.realwx);
-    if (sv.v === 2) ['year', 'seenY', 'hedgehog', 'tour', 'yrs', 'goals', 'seeds', 'hour', 'realCal', 'vpick', 'wheelMin', 'mode', 'chr', 'reiser', 'pick', 'guide', 'wAsk', 'chrAuto', 'gloss', 'rcp', 'rec', 't0', 'wish'].forEach((k) => { if (sv.st && sv.st[k] != null) st[k] = sv.st[k]; });
+    if (sv.v === 2) ['year', 'seenY', 'hedgehog', 'tour', 'yrs', 'goals', 'seeds', 'hour', 'realCal', 'vpick', 'wheelMin', 'mode', 'chr', 'reiser', 'pick', 'guide', 'wAsk', 'chrAuto', 'gloss', 'rcp', 'rec', 't0', 'wish', 'sound', 'music', 'vol', 'follow', 'watch', 'meadow'].forEach((k) => { if (sv.st && sv.st[k] != null) st[k] = sv.st[k]; });
   } else if (sv.v === 1) { // alter Stand: nur Zeichen je Feld und Eingriffe mit Beet-Nummer
     (sv.rows || []).forEach((r, n) => { const b = GARD.beds[n]; if (b && b.rows) b.rows = b.rows.map((row, j) => r.slice(j * row.length, (j + 1) * row.length)); });
     buildModel();
@@ -1782,7 +1797,7 @@ const loadSaved = () => {
     ACTS = (sv.compost || []).map((e) => ({ t: 'comp', b: OLDID[e.b], d: e.d, y: Y0 })).concat((sv.watering || []).map((e) => ({ t: 'water', b: OLDID[e.b], d: e.d, mm: e.mm || 10, y: Y0 })));
   } else {
     GARD = sv.gard; buildModel(); ACTS = sv.acts || []; TACTS = sv.tacts || []; CARRY = sv.carry || {}; HIST = sv.hist || {}; JOUR = sv.jour || []; if (sv.realwx) Object.assign(REALWX, sv.realwx); // gemessenes Wetter bleibt geladen
-    ['year', 'seenY', 'hedgehog', 'tour', 'yrs', 'goals', 'seeds', 'hour', 'realCal', 'done', 'vpick', 'rotNext', 'heap0', 'wheelMin', 'mode', 'chr', 'reiser', 'pick', 'guide', 'wAsk', 'chrAuto', 'gloss', 'rcp', 'rec', 't0', 'wish'].forEach((k) => { if (sv.st && sv.st[k] != null) st[k] = sv.st[k]; });
+    ['year', 'seenY', 'hedgehog', 'tour', 'yrs', 'goals', 'seeds', 'hour', 'realCal', 'done', 'vpick', 'rotNext', 'heap0', 'wheelMin', 'mode', 'chr', 'reiser', 'pick', 'guide', 'wAsk', 'chrAuto', 'gloss', 'rcp', 'rec', 't0', 'wish', 'sound', 'music', 'vol', 'follow', 'watch', 'meadow'].forEach((k) => { if (sv.st && sv.st[k] != null) st[k] = sv.st[k]; });
   }
   autoWater = sv.autoWater !== false;
   st.speed = sv.speed != null ? sv.speed : st.speed; st.seen = sv.seen || sv.day || TODAY;
@@ -1820,6 +1835,9 @@ const sanData = () => {
   st.wAsk = st.wAsk == null ? (st.chr ? 1 : 0) : st.wAsk ? 1 : 0; st.chrAuto = st.chrAuto ? 1 : 0;
   st.t0 = Array.isArray(st.t0) && st.t0.length === 2 ? [Math.round(fin(st.t0[0], 2000, 2200, Y0)), Math.round(fin(st.t0[1], 1, 366, TODAY))] : null;
   // Wunschgemüse: Jahr, bis zu drei bekannte Kulturen, davon geerntet
+  ['sound', 'music', 'follow', 'watch'].forEach((k) => { st[k] = st[k] === true; });
+  { const v = st.vol; const g = (k, d) => fin(v && v[k] != null ? v[k] : NaN, 0, 1, d); st.vol = { m: g('m', 0.6), s: g('s', 0.7) }; }
+  { const m = st.meadow; st.meadow = m && typeof m === 'object' && typeof m.c === 'string' && typeof m.w === 'string' && m.c.length < 400000 && m.w.length < 200000 ? { n: Math.round(fin(m.n, 0, 100000, 0)), a: fin(m.a, 0, 1e7, 0), c: m.c, w: m.w } : null; }
   { const w = st.wish, okK = (k) => typeof k === 'string' && !!CROP[k]; st.wish = w && typeof w === 'object' && Array.isArray(w.k) ? { y: Math.round(fin(w.y, 2000, 2200, st.year)), k: [...new Set(w.k.filter(okK))].slice(0, 3), got: [] } : null; if (st.wish) st.wish.got = (Array.isArray(w.got) ? w.got : []).filter((k) => st.wish.k.includes(k)); }
   ['gloss', 'rcp', 'rec'].forEach((k) => { const o = st[k]; st[k] = {}; if (o && typeof o === 'object' && !Array.isArray(o)) Object.keys(o).slice(0, 80).forEach((q) => { if (/^[A-Za-z0-9_]{1,24}$/.test(q) && (Number.isFinite(+o[q]) || Array.isArray(o[q]))) st[k][q] = Array.isArray(o[q]) ? o[q].slice(0, 2).map((v) => fin(v, 0, 3000, 0)) : fin(o[q], 0, 3000, 0); }); });
   Object.keys(REALWX).forEach((k) => { const o = REALWX[k], arr = (a) => (Array.isArray(a) ? a.slice(0, 366).map((v) => (v == null || !Number.isFinite(+v) ? null : Math.max(-60, Math.min(500, +v)))) : []); if (!/^[a-z]{2,12}\d{4}$/.test(k) || !o || typeof o !== 'object') { delete REALWX[k]; return; } REALWX[k] = { rain: arr(o.rain), tmax: arr(o.tmax), tmin: arr(o.tmin), et0: arr(o.et0), hum: arr(o.hum), to: Math.round(fin(o.to, 0, 366, 0)), fc: Math.round(fin(o.fc, 0, 366, 0)) }; });
@@ -1836,7 +1854,7 @@ LAT = locNow().lat * Math.PI / 180; WX = genWX(st.year, GARD.loc);
 const snapState = () => ({ st: Object.assign({}, st, { edit: false, gedit: false }), gard: packGarden(), acts: ACTS, tacts: TACTS, autoWater, carry: CARRY, hist: HIST, jour: JOUR, realwx: REALWX });
 const save = () => {
   if (!store) return;
-  try { const s = snapState(); store.setItem(SKEY, JSON.stringify({ v: 2, gv: GV, t: Date.now(), day: st.day, speed: st.speed, seen: st.seen, autoWater, gard: s.gard, acts: ACTS, tacts: TACTS, carry: CARRY, hist: HIST, jour: JOUR, realwx: REALWX, st: { year: st.year, seenY: st.seenY, realCal: st.realCal, done: st.done, vpick: st.vpick, rotNext: st.rotNext, heap0: st.heap0, wheelMin: !!st.wheelMin, mode: st.mode, chr: st.chr, pick: st.pick, hedgehog: st.hedgehog, tour: st.tour, yrs: st.yrs, goals: st.goals, seeds: st.seeds, reiser: st.reiser, hour: st.hour, guide: st.guide, wAsk: st.wAsk, chrAuto: st.chrAuto, gloss: st.gloss, rcp: st.rcp, rec: st.rec, t0: st.t0, wish: st.wish } })); } catch (e) { /* voll oder gesperrt */ }
+  try { const s = snapState(); store.setItem(SKEY, JSON.stringify({ v: 2, gv: GV, t: Date.now(), day: st.day, speed: st.speed, seen: st.seen, autoWater, gard: s.gard, acts: ACTS, tacts: TACTS, carry: CARRY, hist: HIST, jour: JOUR, realwx: REALWX, st: { year: st.year, seenY: st.seenY, realCal: st.realCal, done: st.done, vpick: st.vpick, rotNext: st.rotNext, heap0: st.heap0, wheelMin: !!st.wheelMin, mode: st.mode, chr: st.chr, pick: st.pick, hedgehog: st.hedgehog, tour: st.tour, yrs: st.yrs, goals: st.goals, seeds: st.seeds, reiser: st.reiser, hour: st.hour, guide: st.guide, wAsk: st.wAsk, chrAuto: st.chrAuto, gloss: st.gloss, rcp: st.rcp, rec: st.rec, t0: st.t0, wish: st.wish, sound: !!st.sound, music: !!st.music, vol: st.vol, follow: !!st.follow, watch: !!st.watch, meadow: st.meadow } })); } catch (e) { /* voll oder gesperrt */ }
 };
 window.claude?.hot?.snapshot?.(snapState);
 let cutVer = 0;
@@ -1964,13 +1982,15 @@ const pathMat = lam(0xe8dcc3), lawnMats = [lam(0xb9d39a), lam(0x8fa970)];
 const letter = (txt) => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.fillStyle = 'rgba(255,255,255,0.88)'; g.beginPath(); g.arc(64, 64, 52, 0, 7); g.fill(); g.fillStyle = '#2b3a30'; g.font = '800 68px Manrope, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 64, 68); return new THREE.CanvasTexture(c); };
 const letterT = {}; ['N', 'O', 'S', 'W'].forEach((t) => { letterT[t] = new THREE.MeshBasicMaterial({ map: letter(t), transparent: true }); });
 const clearG = (g) => { while (g.children.length) { const o = g.children.pop(); o.traverse((q) => { if (q.geometry) q.geometry.dispose(); }); } };
+const PATHR = []; // Wege in Weltkoordinaten (für die Wiese)
 const buildGround = () => {
   clearG(groundG); LAWN.w = GARD.lawn.w; LAWN.d = GARD.lawn.d; LAWN.z = -0.2;
   const lawn = new THREE.Mesh(new THREE.ExtrudeGeometry(rrect(LAWN.w, LAWN.d, LAWN.r), { depth: 0.14, bevelEnabled: false, curveSegments: 10 }), lawnMats);
   lawn.rotation.x = -Math.PI / 2; lawn.position.set(LAWN.x, -0.14, LAWN.z); groundG.add(lawn);
   // eigene Wege stehen in Metern im Datensatz; die alten Standardwege wachsen mit dem Rasen mit
   const own = !!GARD.paths, fx = own ? 1 : LAWN.w / 7.8, fz = own ? 1 : LAWN.d / 5.6;
-  (GARD.paths || [[0.4, -0.13, 6.4, 0.55], [0, 1.15, 0.55, 2.55]]).forEach(([x, z, w, d, a]) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w * (w > d ? fx : 1), d * (d > w ? fz : 1)), pathMat); m.rotation.x = -Math.PI / 2; if (a) m.rotation.z = -a * Math.PI / 180; m.position.set(x * fx, 0.003, LAWN.z + (z - LAWN.z) * fz); groundG.add(m); });
+  PATHR.length = 0;
+  (GARD.paths || [[0.4, -0.13, 6.4, 0.55], [0, 1.15, 0.55, 2.55]]).forEach(([x, z, w, d, a]) => { PATHR.push({ x: x * fx, z: LAWN.z + (z - LAWN.z) * fz, w: w * (w > d ? fx : 1), d: d * (d > w ? fz : 1), a: a || 0 }); const m = new THREE.Mesh(new THREE.PlaneGeometry(w * (w > d ? fx : 1), d * (d > w ? fz : 1)), pathMat); m.rotation.x = -Math.PI / 2; if (a) m.rotation.z = -a * Math.PI / 180; m.position.set(x * fx, 0.003, LAWN.z + (z - LAWN.z) * fz); groundG.add(m); });
   const x0 = LAWN.x - LAWN.w / 2, x1 = LAWN.x + LAWN.w / 2, z0 = LAWN.z - LAWN.d / 2, z1 = LAWN.z + LAWN.d / 2;
   // Himmelsrichtungen am Rand, aber nicht unter Beeten, Kompost oder Schuppen: sonst die nächste freie Stelle
   const hid = (x, z) => BEDS.some((b) => Math.abs(x - b.x) < b.w / 2 + 0.2 && Math.abs(z - b.z) < b.d / 2 + 0.2) || [GARD.heap, GARD.heap2].some((h) => h && Math.abs(x - h.x) < 0.6 && Math.abs(z - h.z) < 0.6) || (Math.abs(x - GARD.shed.x) < 1.5 && Math.abs(z - GARD.shed.z) < 0.7);
@@ -2297,20 +2317,20 @@ const animWeather = (t, dt) => {
   if (rain) rainGeo.attributes.position.needsUpdate = true; else snowGeo.attributes.position.needsUpdate = true;
 };
 // Geräusche (aus, bis man sie einschaltet): Regenrauschen und Vogelstimmen, alles im Browser erzeugt
-let AC = null, rainG = null, birdT = 0;
+let AC = null, rainG = null, birdT = 0, AMB = null; // AMB: Sammelschiene aller Geräusche (Lautstärke)
 const sndInit = () => {
-  if (AC) return; const C = window.AudioContext || window.webkitAudioContext; if (!C) return; AC = new C();
+  if (AC) return; const C = window.AudioContext || window.webkitAudioContext; if (!C) return; AC = new C(); AMB = AC.createGain(); AMB.gain.value = 1.6 * (st.vol ? st.vol.s : 0.7); AMB.connect(AC.destination);
   const buf = AC.createBuffer(1, AC.sampleRate * 2, AC.sampleRate), ch = buf.getChannelData(0); let b0 = 0; for (let i = 0; i < ch.length; i++) { b0 = 0.97 * b0 + 0.03 * (Math.random() * 2 - 1); ch[i] = (Math.random() * 2 - 1) * 0.5 + b0 * 3; }
-  const src = AC.createBufferSource(); src.buffer = buf; src.loop = true; const f = AC.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 2400; rainG = AC.createGain(); rainG.gain.value = 0; src.connect(f); f.connect(rainG); rainG.connect(AC.destination); src.start();
+  const src = AC.createBufferSource(); src.buffer = buf; src.loop = true; const f = AC.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 2400; rainG = AC.createGain(); rainG.gain.value = 0; src.connect(f); f.connect(rainG); rainG.connect(AMB); src.start();
 };
 const chirp = () => {
   const t0 = AC.currentTime, n = 2 + Math.floor(Math.random() * 4), base = 2600 + Math.random() * 1800;
-  for (let q = 0; q < n; q++) { const o = AC.createOscillator(), g = AC.createGain(), t = t0 + q * (0.09 + Math.random() * 0.05); o.type = 'sine'; o.frequency.setValueAtTime(base, t); o.frequency.exponentialRampToValueAtTime(base * (1.2 + Math.random() * 0.4), t + 0.06); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.035, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0005, t + 0.08); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + 0.1); }
+  for (let q = 0; q < n; q++) { const o = AC.createOscillator(), g = AC.createGain(), t = t0 + q * (0.09 + Math.random() * 0.05); o.type = 'sine'; o.frequency.setValueAtTime(base, t); o.frequency.exponentialRampToValueAtTime(base * (1.2 + Math.random() * 0.4), t + 0.06); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.035, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0005, t + 0.08); o.connect(g); g.connect(AMB); o.start(t); o.stop(t + 0.1); }
 };
 const sndUpd = () => { if (!AC || !rainG) return; rainG.gain.setTargetAtTime(st.sound && wxNow.rain ? 0.015 + 0.07 * wxNow.rain : 0, AC.currentTime, 0.4); };
 const sndTick = (now) => {
   if (!st.sound || !AC || now < birdT) return; birdT = now + 1800 + Math.random() * 4200;
-  const d = Math.floor(st.day); if (d > 70 && d < 230 && !wxNow.rain && !wxNow.snow && WX.tmax[dI(d)] > 6 && !document.hidden) chirp();
+  const d = Math.floor(st.day); if (d > 70 && d < 250 && !wxNow.rain && !wxNow.snow && WX.tmax[dI(d)] > 6 && !document.hidden && st.speed < 1) birdCall(d);
 };
 const toggleSound = () => { st.sound = !st.sound; if (st.sound) { sndInit(); if (AC && AC.state === 'suspended') AC.resume(); } sndUpd(); renderPanel(); };
 // ---------- Figur im Cozy-Modus ----------
@@ -2323,13 +2343,15 @@ const HATFIT = { kurz: 1, bob: 1.04, lang: 1.03, zopf: 1, locken: 1.12, dutt: 1,
 // Ebenen: Haar hinten → Körper → Kopf → Pony → Hut. Jeder Hut schneidet das Haar oberhalb seiner Kante ab,
 // damit nichts durch ihn hindurchragt; die Hutgröße folgt dem Haarvolumen.
 // pose: idle | walk | kneel | water | basket; f: Bild 0–3 (im Stand: Atmen); back: von hinten; blink: Augen zu
-const drawChr = (g, ch, pose, f, back, blink) => {
+const drawChr = (g, ch, pose, f, back, blink, ex) => {
+  ex = ex || {}; // ex.jacket: Regenjacke; ex.hold: 'schirm' (Arm hält den Schirm) oder 'push' (Mäher schieben)
   g.save(); g.translate((CW - 160) / 2, 0); // gezeichnet wird auf 160 px Breite, mittig
-  const skin = CHR.skin[ch.skin], hairC = CHR.hairC[ch.hairC], top = CHR.top[ch.top], pants = CHR.pantsC[ch.pantsC], boots = CHR.boots[ch.boots];
+  const skin = CHR.skin[ch.skin], hairC = CHR.hairC[ch.hairC], top = ex.jacket ? '#e2b13c' : CHR.top[ch.top], pants = CHR.pantsC[ch.pantsC], boots = CHR.boots[ch.boots];
   const hs = CHR.hair[ch.hair], hat = ch.hat, fit = HATFIT[hs];
   const ph = f / 4 * Math.PI * 2, walk = pose === 'walk', sw = walk ? Math.sin(ph) : 0, bob = walk ? -Math.abs(Math.cos(ph)) * 4 : pose === 'idle' ? (f % 2) * 1.2 : 0;
   const kneel = pose === 'kneel', low = kneel ? 42 : 0, cx = 80, by = bob + low;
-  const tn = back ? -3 : 4; // leichte Dreivierteldrehung in Blickrichtung
+  // leichte Dreivierteldrehung in Blickrichtung; beim Umschauen dreht sich der Kopf weiter oder schaut nach oben
+  const look = pose === 'look', tn = back ? -3 : look ? [11, -7, 4, 4][f] : pose === 'phone' ? 2 : 4, eyeUp = look && f === 2 ? -3 : pose === 'phone' || pose === 'scrape' ? 3 : 0;
   const rr = (x, y, w, h, r, col) => { g.fillStyle = col; g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.fill(); };
   const circ = (x, y, r, col) => { g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
   const ell = (x, y, a, b, col, a0, a1) => { g.fillStyle = col; g.beginPath(); g.ellipse(x, y, a, b, 0, a0 || 0, a1 == null ? 7 : a1); g.fill(); };
@@ -2448,10 +2470,11 @@ const drawChr = (g, ch, pose, f, back, blink) => {
   if (!back) clipHair(hairBehind);
   // Beine und Stiefel (Spitze zeigt in Blickrichtung)
   const boot = (x, y, col) => { rr(x, y, 24, 22, 9, col); rr(x + (back ? -2 : 6), y + 10, 24, 12, 6, col); g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(x + 2, y + 18, 26, 4); };
+  const scr = pose === 'scrape' ? [0, 9, 15, 7][f] : 0; // mit dem Fuß scharren
   if (kneel) {
     rr(cx - 26, 188, 52, 22, 10, pants); boot(cx - 32, 206, boots); boot(cx + 4, 208, shade(boots, 0.85));
   } else {
-    [-1, 1].forEach((s) => { const o = s * sw * 9, lift = walk && s * sw > 0.3 ? -5 : 0, x = cx + s * 12 - 10 + o, far = s < 0;
+    [-1, 1].forEach((s) => { const o = s * sw * 9 + (s > 0 ? scr : 0), lift = walk && s * sw > 0.3 ? -5 : s > 0 && scr > 8 ? -4 : 0, x = cx + s * 12 - 10 + o, far = s < 0;
       rr(x, 150 + by, 20, 58 + lift, 8, far ? shade(pants, 0.88) : pants); boot(x - 3, 206 + by + lift, far ? shade(boots, 0.85) : boots); });
   }
   if (back) clipHair(hairBehind);
@@ -2465,15 +2488,21 @@ const drawChr = (g, ch, pose, f, back, blink) => {
   if (pose === 'water') angs = [[0.15, 44], [1.25, 40]];
   else if (pose === 'basket') angs = [[0.55, 40], [0.55, 40]];
   else if (kneel) angs = [[0.6, 46], [0.5, 48]];
+  else if (pose === 'stretch') angs = f ? [[2.55, 46], [2.55, 46]] : [[2.8, 46], [2.8, 46]];
+  else if (pose === 'phone') angs = [[0.2, 46], [-1.15, 27]];
+  else if (ex.hold === 'push') angs = [[-0.95, 44], [0.95, 44]];
   else angs = [[0.16 - sw * 0.45, 46], [0.16 + sw * 0.45, 46]];
+  if (ex.hold === 'schirm' && !kneel && pose !== 'water' && pose !== 'basket') angs[1] = [2.55, 40];
   arm(-1, angs[0][0], angs[0][1]);
   // Rumpf mit Muster und Schattenseite
   g.save(); g.beginPath(); g.moveTo(cx - 29 + 20, ty); g.arcTo(cx + 29, ty, cx + 29, ty + 64, 20); g.arcTo(cx + 29, ty + 64, cx - 29, ty + 64, 10); g.arcTo(cx - 29, ty + 64, cx - 29, ty, 10); g.arcTo(cx - 29, ty, cx + 29, ty, 20); g.closePath();
   g.fillStyle = top; g.fill(); g.clip();
-  if (ch.pattern === 'streifen') { g.fillStyle = shade(top, 1.25); for (let y = ty + 6; y < ty + 64; y += 12) g.fillRect(cx - 30, y, 60, 5); }
-  if (ch.pattern === 'karo') { g.fillStyle = 'rgba(0,0,0,0.13)'; for (let y = ty + 4; y < ty + 64; y += 14) g.fillRect(cx - 30, y, 60, 6); for (let x = cx - 26; x < cx + 30; x += 14) g.fillRect(x, ty, 6, 64); }
+  if (ex.jacket) { g.fillStyle = 'rgba(0,0,0,0.08)'; g.fillRect(cx - 30, ty + 30, 60, 3); }
+  else if (ch.pattern === 'streifen') { g.fillStyle = shade(top, 1.25); for (let y = ty + 6; y < ty + 64; y += 12) g.fillRect(cx - 30, y, 60, 5); }
+  if (ch.pattern === 'karo' && !ex.jacket) { g.fillStyle = 'rgba(0,0,0,0.13)'; for (let y = ty + 4; y < ty + 64; y += 14) g.fillRect(cx - 30, y, 60, 6); for (let x = cx - 26; x < cx + 30; x += 14) g.fillRect(x, ty, 6, 64); }
   g.fillStyle = 'rgba(0,0,0,0.10)'; g.fillRect(cx + 15, ty, 20, 64);
   g.restore();
+  if (!back && ex.jacket) { g.strokeStyle = shade(top, 0.75); g.lineWidth = 2; g.beginPath(); g.moveTo(cx + 2, ty + 4); g.lineTo(cx + 2, ty + 62); g.stroke(); [16, 32].forEach((y) => circ(cx + 8, ty + y, 2.4, shade(top, 0.7))); }
   if (!back) { g.fillStyle = shade(top, 1.12); g.beginPath(); g.moveTo(cx - 12, ty + 1); g.lineTo(cx, ty + 12); g.lineTo(cx + 12, ty + 1); g.closePath(); g.fill(); }
   // Hose / Latz
   if (ch.pants === 'latz') {
@@ -2504,14 +2533,15 @@ const drawChr = (g, ch, pose, f, back, blink) => {
   circ(cx, hy, hr, skin);
   if (!back) {
     // Gesicht
-    const ex = cx + tn, ey = hy + 7;
-    if (blink) { g.strokeStyle = '#2b2320'; g.lineWidth = 2.6; g.lineCap = 'round'; [-12, 12].forEach((d) => { g.beginPath(); g.arc(ex + d, ey - 1, 4, 0.2, Math.PI - 0.2); g.stroke(); }); }
+    const ex = cx + tn, ey = hy + 7 + eyeUp, sleepy = pose === 'stretch';
+    if (blink || sleepy) { g.strokeStyle = '#2b2320'; g.lineWidth = 2.6; g.lineCap = 'round'; [-12, 12].forEach((d) => { g.beginPath(); g.arc(ex + d, ey - 1, 4, 0.2, Math.PI - 0.2); g.stroke(); }); }
     else [-12, 12].forEach((d) => { circ(ex + d, ey, 4.2, '#2b2320'); circ(ex + d + 1.3, ey - 1.6, 1.4, '#ffffff'); });
     g.strokeStyle = hs === 'glatze' ? shade(skin, 0.7) : hairD; g.lineWidth = 2.4; g.lineCap = 'round';
     [-12, 12].forEach((d) => { g.beginPath(); g.moveTo(ex + d - 5, ey - 9 + (d < 0 ? 0.5 : 0)); g.quadraticCurveTo(ex + d, ey - 12, ex + d + 5, ey - 9); g.stroke(); });
     g.fillStyle = 'rgba(230,110,100,0.32)'; g.beginPath(); g.ellipse(ex - 21, hy + 17, 6.5, 4.5, 0, 0, 7); g.ellipse(ex + 21, hy + 17, 6.5, 4.5, 0, 0, 7); g.fill();
     ell(ex + 2, hy + 13, 3.2, 2.4, shade(skin, 0.86));
-    g.strokeStyle = '#7a3b2a'; g.lineWidth = 2.6; g.beginPath(); g.arc(ex, hy + 16, 5.5, 0.3, Math.PI - 0.3); g.stroke();
+    if (sleepy) ell(ex, hy + 19, 5, f ? 6.5 : 4, '#7a3b2a'); // Gähnen
+    else { g.strokeStyle = '#7a3b2a'; g.lineWidth = 2.6; g.beginPath(); g.arc(ex, hy + 16, 5.5, 0.3, Math.PI - 0.3); g.stroke(); }
     if (ch.extra === 'sommersprossen') { g.fillStyle = shade(skin, 0.72); [[-24, 12], [-20, 15], [-17, 11], [17, 11], [20, 15], [24, 12]].forEach(([dx, dy]) => { g.beginPath(); g.arc(ex + dx, hy + dy, 1.3, 0, 7); g.fill(); }); }
     if (ch.extra === 'brille') { g.strokeStyle = '#3a2a22'; g.lineWidth = 2.2; [-12, 12].forEach((d) => { g.beginPath(); g.arc(ex + d, ey, 8, 0, 7); g.stroke(); }); g.beginPath(); g.moveTo(ex - 4, ey - 1); g.lineTo(ex + 4, ey - 1); g.stroke(); }
   }
@@ -2519,15 +2549,19 @@ const drawChr = (g, ch, pose, f, back, blink) => {
   clipHair(hairCap);
   clipHair(hairOver);
   hatFront();
+  // Handy vor der Brust (nach dem Kopf gezeichnet, damit das Kinn es nicht verdeckt)
+  if (pose === 'phone' && !back) { const [hx, hy2] = hand; rr(hx - 8, hy2 - 22, 15, 24, 3, '#2f3a40'); rr(hx - 6, hy2 - 20, 11, 18, 2, f ? '#bfe3f0' : '#8fc4d8'); circ(hx - 1, hy2 + 1, 7, skin); }
+  // Kapuze der Regenjacke (nur ohne festen Hut)
+  if (ex.jacket && (hat === 'keiner' || hat === 'kranz')) { g.strokeStyle = shade(top, 0.92); g.lineWidth = 11; g.lineCap = 'round'; g.beginPath(); g.arc(cx, hy + 2, hr + 4, Math.PI * 0.82, Math.PI * 2.18); g.stroke(); g.strokeStyle = shade(top, 0.78); g.lineWidth = 2; g.beginPath(); g.arc(cx, hy + 2, hr - 1, Math.PI * 0.9, Math.PI * 2.1); g.stroke(); }
   g.restore();
 };
 // Texturen je Pose und Bild, neu bei geändertem Aussehen
 let chrTex = {}, chrKey = '';
 const chrNow = () => (st.chr ? Object.assign({}, CHR0, st.chr) : CHR0);
-const texChr = (pose, f, back, blink) => {
+const texChr = (pose, f, back, blink, ex) => {
   const key = JSON.stringify(chrNow()); if (key !== chrKey) { Object.values(chrTex).forEach((t) => t.dispose()); chrTex = {}; chrKey = key; }
-  const k = pose + f + (back ? 'b' : 'f') + (blink ? 'z' : ''); if (chrTex[k]) return chrTex[k];
-  return (chrTex[k] = spriteTex(CW, CH, (g) => drawChr(g, chrNow(), pose, f, back, blink)));
+  const k = pose + f + (back ? 'b' : 'f') + (blink ? 'z' : '') + (ex && ex.jacket ? 'j' : '') + (ex && ex.hold || ''); if (chrTex[k]) return chrTex[k];
+  return (chrTex[k] = spriteTex(CW, CH, (g) => drawChr(g, chrNow(), pose, f, back, blink, ex)));
 };
 // senkrechte Fläche, die sich nur um die Hochachse zur Kamera dreht: so verdecken Beete die Figur richtig
 const chrGeo = new THREE.PlaneGeometry(1, 1); chrGeo.translate(0, 0.5, 0);
@@ -2536,7 +2570,6 @@ const chr = new THREE.Mesh(chrGeo, chrM); chr.visible = false; scene.add(chr);
 // ---------- Große Werkzeuge: holt die Figur aus dem Schuppen (die Gießkanne an der Regentonne) ----------
 // Reine Darstellung: die Arbeit ist über CMD schon erledigt, der Gang zum Schuppen ändert nichts an der Rechnung.
 const BIGT = { comp: 'spaten', turn: 'gabel', clear: 'gabel', pile: 'rechen', fleece: 'vlies', roof: 'vlies', nest: 'kasten', water: 'kanne', Tcut: 'leiter', Tpick: 'leiter', Tthin: 'leiter', Tmumien: 'leiter', Tmonilia: 'leiter', Trake: 'rechen', TfleeceT: 'vlies', TwaterT: 'kanne', Thotel: 'kasten', Tnest: 'kasten' };
-const TOOLN = { leiter: 'Erst die Leiter aus dem Schuppen.', spaten: 'Den Spaten holen.', gabel: 'Die Grabgabel holen.', rechen: 'Den Rechen holen.', vlies: 'Das Vlies liegt im Schuppen.', kasten: 'Den Kasten aus dem Schuppen holen.', kanne: 'Erst die Kanne an der Tonne füllen.' };
 const toolSpot = (k) => (k === 'kanne' ? { x: BARREL.x - 0.05, z: BARREL.z + 0.5 } : { x: SHED.x - 0.18, z: SHED.z + 0.9 });
 const drawTool = (g, k, m) => {
   g.save(); g.translate((CW - 160) / 2, 0); const cx = 80, lean = m === 'lean';
@@ -2560,6 +2593,21 @@ const drawTool = (g, k, m) => {
   } else if (k === 'kasten') {
     const x = lean ? cx + 40 : cx - 16, y = lean ? 198 : 126;
     rr(x, y, 32, 32, 4, '#a8794a'); g.fillStyle = '#8a5f36'; g.beginPath(); g.moveTo(x - 4, y + 2); g.lineTo(x + 16, y - 12); g.lineTo(x + 36, y + 2); g.closePath(); g.fill(); g.fillStyle = '#3e2e20'; g.beginPath(); g.arc(x + 16, y + 14, 5, 0, 7); g.fill();
+  } else if (k === 'schirm') { // offen über dem Kopf, beim Arbeiten zugeklappt angelehnt
+    const red = '#d4573f', redL = '#ea7a5e', cream = '#f6efe2';
+    if (lean) { line(cx + 62, 108, cx + 58, 228, 3, '#6b4a2e'); g.fillStyle = red; g.beginPath(); g.moveTo(cx + 61, 116); g.quadraticCurveTo(cx + 72, 160, cx + 60, 206); g.quadraticCurveTo(cx + 52, 160, cx + 61, 116); g.fill(); g.strokeStyle = '#6b4a2e'; g.lineWidth = 3; g.beginPath(); g.arc(cx + 66, 108, 5, Math.PI, Math.PI * 2.1); g.stroke(); }
+    else {
+      line(cx + 47, 86, cx + 38, 16, 3, '#6b4a2e');
+      const ox = cx + 36, oy = 34, rx = 64, ry = 28; g.fillStyle = red; g.beginPath(); g.moveTo(ox - rx, oy);
+      g.ellipse(ox, oy, rx, ry, 0, Math.PI, Math.PI * 2); for (let q = 4; q >= 0; q--) { const x0 = ox - rx + q * rx * 2 / 5; g.quadraticCurveTo(x0 + rx / 5, oy - 9, x0, oy); } g.fill();
+      g.fillStyle = redL; g.beginPath(); g.moveTo(ox, oy - ry); g.quadraticCurveTo(ox - 18, oy - 10, ox - rx * 0.4, oy - 3); g.quadraticCurveTo(ox - rx * 0.2, oy - 8, ox, oy - 5); g.quadraticCurveTo(ox + rx * 0.2, oy - 8, ox + rx * 0.4, oy - 3); g.quadraticCurveTo(ox + 18, oy - 10, ox, oy - ry); g.fill();
+      g.fillStyle = cream; g.beginPath(); g.arc(ox, oy - ry - 2, 4, 0, 7); g.fill();
+    }
+  } else if (k === 'maeher') { // Spindelmäher: vor der Figur geschoben oder abgestellt
+    const x = lean ? cx + 70 : cx + 96, y = 214;
+    line(lean ? cx + 56 : cx + 62, lean ? 128 : 136, x, y, 4.5, '#6f7a76'); line(lean ? cx + 50 : cx + 56, lean ? 130 : 138, lean ? cx + 62 : cx + 68, lean ? 126 : 134, 6, '#3f4a46');
+    rr(x - 22, y - 6, 44, 14, 6, '#5e8a6e'); for (let o = -16; o <= 16; o += 8) line(x + o, y - 4, x + o + 4, y + 6, 1.6, '#c9d6cf');
+    g.fillStyle = '#3c3a36'; g.beginPath(); g.arc(x - 18, y + 8, 10, 0, 7); g.fill(); g.fillStyle = '#c8c2b0'; g.beginPath(); g.arc(x - 18, y + 8, 3.5, 0, 7); g.fill();
   } else if (k === 'kanne') {
     const x = lean ? cx + 40 : cx + 22, y = lean ? 206 : 150;
     rr(x, y, 30, 24, 6, '#5f9a8a'); rr(x, y, 30, 6, 3, '#78b2a2'); line(x + 26, y + 12, x + 42, y - 2, 5, '#5f9a8a'); g.strokeStyle = '#4c8072'; g.lineWidth = 3.5; g.beginPath(); g.arc(x + 15, y + 2, 10, Math.PI, 0); g.stroke();
@@ -2572,21 +2620,22 @@ const toolTx = {};
 const texTool = (k, m) => toolTx[k + m] || (toolTx[k + m] = spriteTex(CW, CH, (g) => drawTool(g, k, m)));
 const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CHRH = 0.7; // Höhe in Metern: klein und rund, passend zu den Beeten
-const FIG = { x: 0, z: 0, path: [], face: 1, back: false, pose: 'idle', t: 0, goal: '', look: null, act: null, queue: null, ripeT: 0, idle: 0, slow: false, blink: 0, carry: null };
+const FIG = { x: 0, z: 0, path: [], face: 1, back: false, pose: 'idle', t: 0, goal: '', look: null, act: null, queue: null, ripeT: 0, idle: 0, slow: false, blink: 0, carry: null, jacket: false, ia: null, mow: null, iaT: 0, walked: 0 };
 // Arbeit zeigen: hinlaufen, dann die passende Haltung. Die Wirkung kam vorher schon über CMD.
 // what: Art der Arbeit (für große Werkzeuge: erst zum Schuppen, beim schnellen Vorspulen nicht)
 let figRec = null; // Rundgang: Arbeiten erst sammeln, dann nacheinander zeigen
 const figDo = (target, pose, line, fx, what) => {
   if (!isCozy()) return; if (figRec) { figRec.push([target, pose, line, fx, what]); return; } FIG.slow = false;
   const tool = BIGT[what] || null;
-  if (tool && FIG.carry !== tool && target && st.speed < 1) { const at = toolSpot(tool); walkTo(at.x, at.z); FIG.queue = { fetch: tool, target, pose, line, fx }; say(TOOLN[tool], 2400); }
-  else { if (tool) FIG.carry = tool; if (target) walkTo(target.x, target.z, target); FIG.queue = { pose, line, fx }; }
+  if (tool && FIG.carry !== tool && target && st.speed < 1) { const at = toolSpot(tool); walkTo(at.x, at.z); FIG.queue = { fetch: tool, target, pose, line, fx, what }; say(sayV('tool_' + tool), 2400); }
+  else { if (tool) FIG.carry = tool; if (target) walkTo(target.x, target.z, target); FIG.queue = { pose, line, fx, what }; }
+  FIG.ia = null; FIG.mow = null;
   if (target) camFollow(); if (st.chrAuto) setTimeout(chrOffer, 2600);
 };
 // Kamera zeigt die Arbeit: im ganzen Garten sanft zur Figur zoomen, danach wieder zurück (nicht beim Vorspulen, nicht während man selbst die Kamera bewegt)
 let camBack = null, camBackT = 0;
 const camFollow = () => {
-  if (REDUCE || st.lvl !== 'garden' || st.speed >= 1 || ptrs.size || paintS || drag) return;
+  if (REDUCE || st.lvl !== 'garden' || st.speed >= 1 || ptrs.size || paintS || drag || following()) return;
   const z = fitGarden() * 1.8; if (curPPM() >= z * 0.95) return;
   if (!camBack) camBack = { ppm: curPPM(), tx: st.tx, ty: st.ty, tz: st.tz };
   animTo({ tx: FIG.x, ty: 0.15, tz: FIG.z, ppm: z }, 650); camBackT = 0;
@@ -2670,21 +2719,25 @@ const figTick = (t, dt) => {
   }
   if (!moving && FIG.queue) { const q = FIG.queue; FIG.queue = null;
     if (q.stow) FIG.carry = null; // Werkzeug zurück an seinen Platz
-    else if (q.fetch) { FIG.carry = q.fetch; walkTo(q.target.x, q.target.z, q.target); FIG.queue = { pose: q.pose, line: q.line, fx: q.fx }; }
-    else { FIG.act = { pose: q.pose, until: t + 2200 }; if (q.line) say(q.line); if (q.fx) popFx(FIG.x, FIG.z, q.fx); } }
+    else if (q.dress != null) { FIG.jacket = q.dress; FIG.act = { pose: 'kneel', until: t + 700 }; }
+    else if (q.fetch) { FIG.carry = q.fetch; sfx('clank'); if (q.target) { walkTo(q.target.x, q.target.z, q.target); FIG.queue = { pose: q.pose, line: q.line, fx: q.fx, what: q.what }; } }
+    else { FIG.act = { pose: q.pose, until: t + 2200 }; if (q.line) say(q.line); if (q.fx) popFx(FIG.x, FIG.z, q.fx); sfx(q.what, q.pose); } }
   // fertig: das große Werkzeug nach ein paar Sekunden wieder wegbringen
-  if (FIG.carry && !moving && !FIG.act && !FIG.queue && FIG.idle && t - FIG.idle > 5000 && st.speed < 1 && tourI < 0) { const at = toolSpot(FIG.carry); if (walkTo(at.x, at.z)) FIG.queue = { stow: true }; else FIG.carry = null; }
+  if (FIG.carry && !moving && !FIG.act && !FIG.queue && !FIG.mow && FIG.idle && t - FIG.idle > 5000 && st.speed < 1 && tourI < 0 && !(FIG.carry === 'schirm' && rainWear() === 'schirm')) { const at = toolSpot(FIG.carry); if (walkTo(at.x, at.z)) FIG.queue = { stow: true }; else FIG.carry = null; }
   else if (FIG.carry && st.speed >= 1 && !FIG.queue && !FIG.act) FIG.carry = null;
   // nichts zu tun: ab und zu durch den Garten schlendern und bei einer Pflanze stehen bleiben
   if (moving || FIG.act || FIG.queue) FIG.idle = t; else if (!FIG.idle) FIG.idle = t;
-  if (st.lvl === 'garden' && !moving && !FIG.act && t - FIG.idle > 9000 + (FIG.x * 997 % 1) * 6000 && tourI < 0 && !dlg.open) { FIG.idle = t; const grow = cells.filter((c) => phaseOf(c, st.day)), c = grow.length ? grow[Math.floor(Math.random() * grow.length)] : null; if (c && figToCell(c)) FIG.slow = true; }
+  if (!moving && !FIG.act && !FIG.queue) lifeFig(t); // Regen, Mähen, kleine Gesten im Stand (91-leben.js)
+  if (st.lvl === 'garden' && !moving && !FIG.act && !FIG.queue && !FIG.ia && !FIG.mow && t - FIG.idle > 9000 + (FIG.x * 997 % 1) * 6000 && tourI < 0 && !dlg.open) { FIG.idle = t; const grow = cells.filter((c) => phaseOf(c, st.day)), c = grow.length ? grow[Math.floor(Math.random() * grow.length)] : null; if (c && figToCell(c)) FIG.slow = true; }
   // reife Pflanze vor sich: ab und zu etwas in den Korb
   if (!moving && !FIG.act && FIG.look && FIG.look.plan && t > FIG.ripeT) { FIG.ripeT = t + 6500; if (moodOf(FIG.look, st.day).k === 'ripe') { FIG.act = { pose: 'basket', until: t + 1700 }; } }
   const act = FIG.act && t < FIG.act.until ? FIG.act.pose : null; if (FIG.act && !act) FIG.act = null;
+  const ia = !moving && !act && FIG.ia ? idleFrame(t) : null; if (moving || act) FIG.ia = null;
   // im Stand: alle paar Sekunden Zwinkern; Atmen über die Höhe weiter unten
-  const pose = moving ? 'walk' : act || 'idle', f = moving ? Math.floor((t / (FIG.slow ? 190 : 130))) % 4 : 0;
+  const pose = moving ? 'walk' : act || (ia ? ia[0] : 'idle'), f = moving ? Math.floor((t / (FIG.slow ? 190 : 130))) % 4 : ia ? ia[1] : 0;
   const blink = pose === 'idle' && !FIG.back && !REDUCE && t % 3900 < 140;
-  const tx = texChr(pose, f, FIG.back, blink); if (chrM.map !== tx) { chrM.map = tx; chrM.needsUpdate = true; }
+  const hold = FIG.carry === 'schirm' ? 'schirm' : FIG.carry === 'maeher' && (moving || FIG.mow) ? 'push' : '';
+  const tx = texChr(pose, f, FIG.back, blink, { jacket: FIG.jacket, hold }); if (chrM.map !== tx) { chrM.map = tx; chrM.needsUpdate = true; }
   const sc = CHRH * (st.lvl === 'garden' ? 1 : 1);
   const breathe = pose === 'idle' && !REDUCE ? 1 + 0.012 * Math.sin(t / 650) : 1;
   chr.scale.set(FIG.face * sc * CW / CH, breathe * sc / Math.max(0.5, Math.cos(st.el * Math.PI / 180)), 1);
@@ -2692,12 +2745,87 @@ const figTick = (t, dt) => {
   const cd = camDir(st.az, st.el); chr.rotation.set(0, Math.atan2(cd.x, cd.z), 0);
   // getragenes oder abgestelltes Werkzeug: dieselbe Fläche wie die Figur, ein Hauch näher zur Kamera
   const tk = FIG.carry && !(act === 'water' && FIG.carry === 'kanne') ? FIG.carry : null; chrTool.visible = !!tk;
-  if (tk) { const tt = texTool(tk, moving || !act ? 'carry' : 'lean'); if (toolM.map !== tt) { toolM.map = tt; toolM.needsUpdate = true; } chrTool.scale.copy(chr.scale); chrTool.position.set(FIG.x + cd.x * 0.03, 0.004, FIG.z + cd.z * 0.03); chrTool.rotation.copy(chr.rotation); }
+  if (tk) { const tt = texTool(tk, moving || !act && (tk !== 'maeher' || FIG.mow) ? 'carry' : 'lean'); if (toolM.map !== tt) { toolM.map = tt; toolM.needsUpdate = true; } chrTool.scale.copy(chr.scale); chrTool.position.set(FIG.x + cd.x * 0.03, 0.004, FIG.z + cd.z * 0.03); chrTool.rotation.copy(chr.rotation); }
   // nach der gezeigten Arbeit zurück zur vorigen Ansicht
   if (camBack) { if (st.lvl !== 'garden') camBack = null; else if (!moving && !FIG.queue && !FIG.act && !anim) { if (!camBackT) camBackT = t + 900; else if (t > camBackT) { animTo(camBack, 700); camBack = null; camBackT = 0; } } else camBackT = 0; }
   // Kamera folgt sanft, wenn im Garten nah herangezoomt
   if (moving && st.lvl === 'garden' && !anim && curPPM() > fitGarden() * 1.25) { const k = Math.min(1, dt * 1.8); st.tx += (FIG.x - st.tx) * k; st.tz += (FIG.z - st.tz) * k; applyCam(); }
 };
+// ---------- Sprüche der Figur: zu jeder Handlung zehn Varianten, dazu Gedanken nach Wetter, Jahreszeit und Tieren ----------
+// Reine Darstellung. sayV wählt zufällig und nie zweimal hintereinander denselben Satz.
+const SAYS = {
+  // Arbeit im Beet
+  poop: ['Igitt. Weg damit, aber nicht auf den Kompost.', 'Bäh, Mieze! Das gehört nicht ins Beet.', 'Handschuhe an und weg damit.', 'Katzenklo ist woanders, meine Liebe.', 'Das kommt in den Müll, nicht auf den Kompost.', 'Na toll. Wer war das wohl?', 'Schnell weg, bevor es jemand riecht.', 'Igitt, igitt. Aber muss ja.', 'So, sauber. Und jetzt gründlich Hände waschen.', 'Gemüsebeet, kein Katzenklo!'],
+  twigs: ['Hier wird nicht mehr gescharrt, Mieze.', 'Ein paar Zweige, und das Beet ist katzensicher.', 'Pieks, pieks. Hier buddelt keiner mehr.', 'So, Mieze. Such dir ein anderes Plätzchen.', 'Zweige drauf, Ruhe drin.', 'Das mag keine Katzenpfote.', 'Hier dürfen nur die Samen schlafen.', 'Reisig gegen Scharrpfoten.', 'Jetzt bleiben die Saatreihen schön ordentlich.', 'Mieze wird schauen.'],
+  nest: ['Ein Zuhause für Meisen.', 'Hier dürfen bald Küken piepsen.', 'Ein Kasten für die Raupenjäger.', 'Willkommen, liebe Meisen!', 'Schön hoch, da kommt keine Katze hin.', 'Mit Blick auf den Garten, versteht sich.', 'Meisen fressen so viele Raupen, die sind Gold wert.', 'So, das Einflugloch zeigt nach Osten.', 'Mal sehen, wer zuerst einzieht.', 'Ein kleines Vogelhaus für große Helfer.'],
+  water: ['Schön feucht!', 'Ein großer Schluck für alle.', 'Langsam gießen, damit es tief einsickert.', 'Ah, das tut gut, oder?', 'Lieber selten und kräftig als oft und wenig.', 'Für die Wurzeln, nicht für die Blätter.', 'Hört ihr das? Die Erde trinkt.', 'Regenwasser aus der Tonne, das mögt ihr am liebsten.', 'So, jetzt hält es ein paar Tage.', 'Gießen ist wie Meditation.'],
+  spray: ['Tschüss, Läuse!', 'Ein kräftiger Wasserstrahl, und weg seid ihr.', 'Abgeduscht, ihr Sauger.', 'Ohne Gift, nur mit Wasser.', 'Die Marienkäfer erledigen den Rest.', 'Husch, husch, Blattläuse!', 'Schön von unten an die Blätter.', 'Wer saugt, muss gehen.', 'Läuse runter, Pflanze atmet auf.', 'Morgen schau ich nochmal nach.'],
+  comp: ['Frischer Kompost.', 'Schwarzes Gold fürs Beet.', 'Futter für die Regenwürmer.', 'Eine Schaufel voll Kraft.', 'Das riecht nach Waldboden.', 'Kompost macht satt und locker.', 'Letztes Jahr Küchenabfall, heute Dünger.', 'Schön dünn verteilen, nicht zu viel.', 'Jetzt habt ihr was zu futtern.', 'Der Boden lebt, und wie!'],
+  leaf: ['Weg mit den kranken Blättern.', 'Die fleckigen kommen ab.', 'Nicht auf den Kompost, die kranken Blätter.', 'So kann sich nichts ausbreiten.', 'Schnipp, die unteren Blätter auch.', 'Luft an die Pflanze, dann trocknet sie schneller.', 'Ihr wart krank, ihr dürft gehen.', 'Vorsichtig, nur die gelben.', 'Das hilft mehr als jedes Mittel.', 'So, jetzt sieht es wieder gesund aus.'],
+  slug: ['Ab mit euch, Schnecken.', 'Hab ich euch erwischt!', 'Ihr kommt auf die Wiese hinterm Zaun.', 'Der Igel hätte euch gefressen.', 'Nicht mein Salat, liebe Schnecken.', 'Eine, zwei, drei ... oh, noch eine.', 'Am Abend sind die meisten unterwegs.', 'Ab in den Eimer und weit weg.', 'Schleimig, aber erledigt.', 'Heute Nacht habt ihr hier nichts zu suchen.'],
+  fleece: ['So friert niemand.', 'Eine warme Decke für die Nacht.', 'Unter dem Vlies ist es ein paar Grad wärmer.', 'Schön einpacken, es soll frostig werden.', 'Gut festmachen, damit es nicht wegweht.', 'Kuschelig, oder?', 'Frost, du kommst hier nicht rein.', 'Licht kommt durch, Kälte nicht.', 'Morgen früh schauen wir, ob alle munter sind.', 'Wie ein kleines Federbett.'],
+  turn: ['Einmal umsetzen, bitte.', 'Unten nach oben, oben nach unten.', 'Luft in den Haufen, dann wird er warm.', 'Uff, das ist Arbeit.', 'Da dampft es ja richtig.', 'So arbeitet der Kompost schneller.', 'Lauter Würmer! Das ist gut.', 'Noch ein paar Gabeln, dann ist es geschafft.', 'Gut gemischt ist halb verrottet.', 'Rücken gerade, Knie beugen.'],
+  roof: ['Trockene Blätter, gesunde Tomaten.', 'Ein Dach gegen die Krautfäule.', 'Regen von oben mögen Tomaten gar nicht.', 'So bleiben die Blätter trocken.', 'Ein kleines Tomatenhaus.', 'Jetzt kann es regnen, wie es will.', 'Gut festbinden, der Wind ist frech.', 'Hier drunter bleibt es schön trocken.', 'Tomaten sind wie Katzen: nass wollen sie nicht werden.', 'Fertig ist das Regendach.'],
+  cut: ['Geiztriebe ab.', 'Die kleinen Triebe in den Achseln kommen weg.', 'Ein Haupttrieb reicht, dann werden die Früchte größer.', 'Knips, knips.', 'Das riecht so herrlich nach Tomate.', 'Ausgeizen, damit die Kraft in die Früchte geht.', 'Lieber klein abknipsen als groß abschneiden.', 'Nur den Haupttrieb behalten.', 'So bekommt jede Tomate genug Sonne.', 'Schön übersichtlich jetzt.'],
+  plant: ['Hinein mit dir!', 'Wachs schön, Kleines.', 'Ab in die Erde.', 'Schön andrücken, damit die Wurzeln Halt haben.', 'Willkommen im Beet!', 'Ich bin gespannt, was aus dir wird.', 'Nicht zu tief, nicht zu flach.', 'Ein kleiner Schluck zum Anwachsen.', 'Hier hast du viel Platz.', 'Wachsen, blühen, schmecken. So ist der Plan.'],
+  clear: ['Platz für Neues.', 'Danke für alles, ihr wart toll.', 'Abgeräumt und bereit.', 'Die Reste kommen auf den Kompost.', 'Ein leeres Beet ist ein Versprechen.', 'So, Tabula rasa.', 'Was kommt wohl als Nächstes hier hin?', 'Wurzeln raus, Boden lockern.', 'Das Beet darf kurz durchatmen.', 'Aufgeräumt sieht es gleich größer aus.'],
+  pile: ['Ein Zuhause für den Igel.', 'Laub und Zweige, mehr braucht ein Igel nicht.', 'Hier darf es ruhig unordentlich sein.', 'Ein Winterquartier für Stachelfreunde.', 'Der Igel frisst die Schnecken, ich bau ihm ein Haus.', 'Schön locker aufschichten.', 'Hier wohnen bald Käfer, Kröten und ein Igel.', 'Unordnung mit Absicht.', 'Ein Haufen voller Leben.', 'Gute Nacht, kleiner Igel, wenn du einziehst.'],
+  done: ['Erledigt.', 'Geschafft.', 'So, das wäre das.', 'Fertig!', 'Gut gemacht, oder?', 'Das hätten wir.', 'Abgehakt.', 'Ein Handgriff weniger.', 'Schon passiert.', 'Prima, weiter geht es.'],
+  pre: ['Auf der Fensterbank ist alles bereit.', 'Die Töpfchen stehen am Fenster.', 'Drinnen im Warmen keimt es schneller.', 'Anzuchterde, Samen, ein Sprühstoß Wasser.', 'Fensterbank-Gärtnern, mein Lieblingswinter.', 'Bald schauen die ersten Spitzen raus.', 'Schön hell und warm, so mögen sie es.', 'Kleine Töpfe, große Pläne.', 'Im Mai dürfen sie dann raus.', 'Etiketten nicht vergessen!'],
+  // Arbeit am Obstbaum
+  Tcut: ['Schnipp, mehr Licht für die Krone.', 'Was nach innen wächst, kommt weg.', 'Luftig soll die Krone sein.', 'Ein Hut, durch den man einen Hut werfen kann.', 'Sauber am Astring schneiden.', 'Lieber ein großer Schnitt als viele kleine.', 'Die Wasserschosse müssen weg.', 'So kommt Sonne an die Früchte.', 'Schere, Säge, Geduld.', 'Von oben sieht man das Gerüst viel besser.'],
+  Tthin: ['Eine Frucht je Büschel reicht.', 'Weniger Früchte, dafür größere.', 'Schweren Herzens, aber es muss sein.', 'Die kleinen kommen ab.', 'So bricht kein Ast unter der Last.', 'Lieber zwanzig gute als fünfzig kleine.', 'Der Baum dankt es nächstes Jahr.', 'Ausdünnen ist Liebe.', 'Die schiefen und die fleckigen zuerst.', 'Jetzt kann jede Frucht in Ruhe reifen.'],
+  TwaterT: ['Ein großer Schluck für die Wurzeln.', 'Ein Baum trinkt viel, wenn es trocken ist.', 'Langsam, damit nichts wegläuft.', 'Schön rund um den Stamm.', 'Bis tief in den Boden.', 'Die Früchte brauchen jetzt Wasser.', 'Eine ganze Kanne, und noch eine.', 'Trink, mein Großer.', 'Damit die Früchte nicht abfallen.', 'Durst ist schlecht für Äpfel.'],
+  TfleeceT: ['Warm eingepackt, liebe Blüten.', 'Spätfrost, ihr kriegt mich nicht.', 'Eine Decke über die Blüten.', 'Ohne Blüten keine Früchte, also schön zudecken.', 'Kalte Nacht angesagt, alles einpacken.', 'Vorsichtig, nichts abbrechen.', 'Wie ein Brautschleier.', 'Hoffentlich reicht es.', 'Morgen früh nehme ich es wieder ab.', 'So überstehen die Blüten die Nacht.'],
+  Tband: ['Ein Gürtel gegen die Wickler.', 'Leimring dran, jetzt kommt keiner mehr hoch.', 'Die Raupen bleiben unten.', 'Schön fest um den Stamm.', 'Kein Gift, nur ein Klebegürtel.', 'Die Frostspanner-Weibchen krabbeln hoch, aber nicht mehr lange.', 'So bleiben die Äpfel madenfrei.', 'Ein Pappgürtel als Falle.', 'Ich schau später, wer drin hängt.', 'Fertig, der Baum hat einen Gürtel.'],
+  Tfall: ['Fallobst in den Eimer.', 'Die angebissenen zuerst.', 'Da sind die Maden drin, die müssen weg.', 'Aufsammeln, bevor die Wespen kommen.', 'Ein paar gute sind noch dabei, für Apfelmus.', 'Bücken, aufheben, bücken, aufheben.', 'Die Igel freuen sich über ein paar.', 'Wurmig, aber für den Kompost gut.', 'Sauber unter dem Baum.', 'So brütet nichts im Boden.'],
+  Trake: ['Das schorfige Laub kommt weg.', 'Laub zusammenrechen, dann überwintert kein Schorf.', 'Raschel, raschel.', 'Herbstlaub unterm Apfelbaum, schön ist das.', 'Der Schorf überwintert im Laub. Nicht bei mir!', 'Rechen, Haufen, Kompost.', 'Ein Haufen für den Igel bleibt liegen.', 'Das riecht nach Herbst.', 'Sauber unterm Baum für den Frühling.', 'Fast fertig, nur noch die Ecke.'],
+  Tmumien: ['Weg mit den Mumien.', 'Die verschrumpelten Früchte stecken voller Pilz.', 'Nicht hängen lassen, sonst steckt es den Baum an.', 'Alle runter, auch die ganz oben.', 'Monilia mag ich gar nicht.', 'Ab in den Müll, nicht auf den Kompost.', 'Gruselig, diese Mumien.', 'So startet der Baum gesund ins Jahr.', 'Ich glaube, das war die letzte.', 'Leiter halten, nicht wackeln.'],
+  Tmonilia: ['Bis ins gesunde Holz zurück.', 'Die welken Triebspitzen kommen ab.', 'Lieber eine Handbreit mehr.', 'Schere danach gut abwischen.', 'Monilia, raus aus meinem Baum.', 'Das Kranke in den Müll.', 'So breitet es sich nicht aus.', 'Tut mir leid, Baum, das muss sein.', 'Schön sauber geschnitten.', 'Jetzt kann er wieder gesund austreiben.'],
+  Tgraft: ['Gut verbunden, jetzt heißt es warten.', 'Rinde auf, Reis hinein, fest verbinden.', 'Hoffentlich wächst es an.', 'Ein neuer Ast mit neuer Sorte.', 'Baumwachs drauf, fertig.', 'Veredeln ist wie Zaubern.', 'Ganz ruhige Hände jetzt.', 'In ein paar Wochen sieht man, ob es geklappt hat.', 'Zwei Sorten auf einem Baum, toll, oder?', 'Mit Bast und Geduld.'],
+  Treiser: ['Reiser für den Frühling.', 'Einjährige Triebe, bleistiftdick.', 'Die kommen kühl in den Keller.', 'Im Frühling werden sie veredelt.', 'Schön beschriften, sonst weiß ich nicht mehr, was was ist.', 'In feuchten Sand gelegt halten sie bis April.', 'Gute Sorte, die will ich vermehren.', 'Ein paar Ersatzreiser schaden nie.', 'Jetzt im Winter, wenn der Baum schläft.', 'Das wird mal ein neuer Baum.'],
+  // Werkzeug holen
+  tool_leiter: ['Erst die Leiter aus dem Schuppen.', 'Ohne Leiter komm ich da nicht hoch.', 'Die Leiter holen, Moment.', 'Wo hab ich die Leiter hingestellt?', 'Für die Krone brauch ich die Leiter.', 'Leiter holen, Schritt für Schritt.', 'Kurz in den Schuppen, die Leiter.', 'Ich hol die Leiter, bin gleich da.', 'Schwindelfrei bin ich ja.', 'Dafür muss die Leiter her.'],
+  tool_spaten: ['Den Spaten holen.', 'Dafür brauch ich den Spaten.', 'Kurz in den Schuppen.', 'Spaten, wo bist du?', 'Mit der Hand wird das nichts, Spaten her.', 'Erst mal den Spaten holen.', 'Ich hol schnell den Spaten.', 'Der Spaten steht hinten links.', 'Moment, Werkzeug holen.', 'Ohne Spaten geht es nicht.'],
+  tool_gabel: ['Die Grabgabel holen.', 'Dafür nehm ich die Gabel.', 'Grabgabel, mein Lieblingswerkzeug.', 'Kurz zum Schuppen, die Gabel.', 'Mit der Gabel geht das leichter.', 'Gabel holen, dann los.', 'Die Gabel schont die Regenwürmer.', 'Moment, die Grabgabel.', 'Wo ist die Gabel? Ah, im Schuppen.', 'Ich hol die Gabel.'],
+  tool_rechen: ['Den Rechen holen.', 'Dafür brauch ich den Rechen.', 'Kurz in den Schuppen, Rechen holen.', 'Rechen, wo bist du?', 'Erst mal den Rechen.', 'Ohne Rechen wird das mühsam.', 'Ich hol schnell den Rechen.', 'Der Rechen hängt an der Wand.', 'Moment, Werkzeug holen.', 'Rechen her, dann geht es los.'],
+  tool_vlies: ['Das Vlies liegt im Schuppen.', 'Ich hol das Vlies.', 'Kurz das Vlies holen.', 'Wo war das Vlies? Im Regal.', 'Vlies und Steine zum Beschweren.', 'Erst mal das Vlies.', 'Moment, das Vlies.', 'Ich hol die warme Decke.', 'Gleich wird eingepackt.', 'Das Vlies brauch ich jetzt.'],
+  tool_kasten: ['Den Kasten aus dem Schuppen holen.', 'Ich hol den Kasten.', 'Der Kasten wartet schon im Schuppen.', 'Kurz in den Schuppen.', 'Hammer und Kasten, los geht es.', 'Moment, ich hol ihn.', 'Selbst gebaut, der Kasten.', 'Erst mal den Kasten holen.', 'Den hab ich im Winter gezimmert.', 'Gleich häng ich ihn auf.'],
+  tool_kanne: ['Erst die Kanne an der Tonne füllen.', 'Kanne füllen, Moment.', 'Regenwasser ist das beste.', 'Kurz zur Regentonne.', 'Die Kanne ist leer, erst mal auffüllen.', 'Gluck, gluck, gluck.', 'Ich hol Wasser.', 'Zur Tonne und zurück.', 'Moment, Wasser holen.', 'Eine volle Kanne, bitte.'],
+  tool_schirm: ['Ich hol mir lieber den Schirm.', 'Es tröpfelt. Wo ist mein Schirm?', 'Regen! Schirm holen.', 'Nass werden muss ich ja nicht.', 'Kurz in den Schuppen, Schirm holen.', 'Der Garten freut sich, ich hol den Schirm.', 'Regenwetter, Schirmwetter.', 'Oh, es regnet. Schirm!', 'Wo hab ich den Schirm gelassen?', 'Unterm Schirm ist es gemütlich.'],
+  tool_maeher: ['Ich hol den Mäher.', 'Die Wiese ist ganz schön hoch, Mäher her.', 'Kurz in den Schuppen, den Mäher.', 'Zeit zum Mähen.', 'Der Spindelmäher, schön leise.', 'Mähen, dann riecht es nach Sommer.', 'Mäher holen, Moment.', 'Die Gänseblümchen lass ich stehen.', 'Bahn für Bahn, gleich geht es los.', 'Frisch gemähtes Gras, mein Lieblingsduft.'],
+  // Ernten: {x} wird durch das Geerntete ersetzt
+  pick: ['Ein voller Korb: {x}!', '{x} für die Küche!', 'Schau mal: {x}!', 'Frisch geerntet: {x}.', 'Mmh, {x}. Das duftet!', 'Ab in den Korb: {x}.', 'Heute gibt es {x}.', 'Das hat sich gelohnt: {x}.', 'Selbst gezogen: {x}.', 'So schön reif: {x}.'],
+  // Katze streicheln
+  pet: ['Na du? Wer ist hier so flauschig?', 'Hallo Mieze, komm her.', 'Na, du Schmusetiger?', 'Wer ist denn so weich?', 'Hast du heute schon gebuddelt?', 'Komm, ein bisschen kraulen.', 'Na, Besuch von nebenan?', 'Du bist mir eine.', 'Schön, dass du da bist.', 'Nicht ins Beet, versprochen?'],
+  // Gedanken zwischendurch
+  th_gen: ['Was für ein schöner Garten.', 'Ich könnte hier den ganzen Tag sein.', 'Mal sehen, was heute wächst.', 'Gärtnern macht glücklich.', 'Erde unter den Fingernägeln, das gehört dazu.', 'Hmm, wo hab ich die Schere hingelegt?', 'Ein Garten ist nie fertig. Zum Glück.', 'Nächstes Jahr probier ich was Neues.', 'Hier riecht es nach Erde und Kräutern.', 'Ich sollte mal wieder Tee kochen.', 'Wie still es ist.', 'Langsam ist auch eine Geschwindigkeit.'],
+  th_rain: ['Endlich Regen, das spart Gießen.', 'Hörst du, wie es auf das Schuppendach trommelt?', 'Regen ist der beste Gärtner.', 'Die Regentonne wird voll.', 'Heute kommen die Schnecken raus, wetten?', 'Ein Tag für Tee und Gartenbücher.', 'Die Erde riecht so gut bei Regen.', 'Gut, dass ich das Vlies nicht brauche.', 'Pfützen! Wie früher.', 'Regenwürmer überall.'],
+  th_hot: ['Puh, ist das heiß.', 'Ein Sonnenhut wäre jetzt gut.', 'Heute Abend muss ich gießen.', 'Die Tomaten lieben das.', 'Ein Glas Holundersaft, das wär was.', 'Mittags lieber in den Schatten.', 'Mulch hält die Feuchtigkeit im Boden.', 'Die Bienen sind heute fleißig.', 'Der Salat schießt bei der Hitze.', 'Sommer, wie er im Buche steht.'],
+  th_cold: ['Brr, kalte Finger.', 'Heute Nacht wird es frostig.', 'Ein warmer Tee wäre jetzt schön.', 'Der Boden schläft noch.', 'Mütze auf, Gartenjacke zu.', 'Kälte macht den Grünkohl süß.', 'Im Schuppen ist es auch nicht wärmer.', 'Atemwölkchen!', 'Bald ist wieder Frühling.', 'Der Feldsalat hält das aus.'],
+  th_spr: ['Alles wird grün!', 'Die ersten Hummeln sind da.', 'Frühling, endlich.', 'Bloß nicht zu früh aussäen.', 'Nach den Eisheiligen dürfen die Tomaten raus.', 'Riechst du das? Frühling.', 'Überall Knospen.', 'Die Vögel sind so laut am Morgen.', 'Jetzt geht es richtig los.', 'Ich hab so viele Samentüten.'],
+  th_sum: ['Der Garten ist voll wie nie.', 'So viel zu ernten!', 'Abends ist es am schönsten.', 'Zucchini, schon wieder Zucchini.', 'Die Wiese summt.', 'Sommerabende im Garten, herrlich.', 'Jetzt merkt man, wofür man im Frühling geschuftet hat.', 'Barfuß im Gras.', 'Die Sonnenblumen sind größer als ich.', 'Wer soll das alles essen?'],
+  th_aut: ['Das Laub färbt sich.', 'Zeit, Vorräte anzulegen.', 'Kürbiszeit!', 'Der Garten wird langsam müde.', 'Nebel am Morgen, schön.', 'Ein Apfel direkt vom Baum.', 'Jetzt noch Knoblauch stecken.', 'Ernte einfahren, Beete vorbereiten.', 'Die Spinnen weben überall.', 'Herbst riecht nach Erde und Äpfeln.'],
+  th_win: ['Der Garten schläft.', 'Zeit, Pläne zu schmieden.', 'Im Winter sieht man die Form des Gartens.', 'Raureif auf den Gräsern, wie Zucker.', 'Saatgutkataloge lesen, mein Winterhobby.', 'Die Meisen brauchen Futter.', 'Bald schneide ich die Bäume.', 'Kahle Äste, aber so schöne Linien.', 'Was säe ich nächstes Jahr zuerst?', 'Ruhe tut dem Boden gut.'],
+  th_cat: ['Da ist ja die Mieze.', 'Wehe, du buddelst in meinen Beeten.', 'Die Katze von nebenan ist wieder da.', 'Mieze, Mieze!', 'Sie tut so, als würde ihr der Garten gehören.', 'Die Vögel passen gut auf, wenn die Katze da ist.', 'Hoffentlich jagt sie keine Meisen.', 'Was für ein Sonnenplätzchen sie sich ausgesucht hat.'],
+  th_bee: ['Hört ihr das Summen?', 'Die Hummeln sind schon unterwegs.', 'Fleißig, fleißig.', 'Ohne Bienen keine Äpfel.', 'Mehr Blumen für die Hummeln!', 'Eine Hummel im Kürbis, wie süß.'],
+  th_bird: ['Hör mal, die Amsel.', 'Das Rotkehlchen ist so neugierig.', 'Die Meisen haben viel zu tun.', 'Vogelkonzert, gratis.', 'Wer singt da so schön?', 'Das Rotkehlchen wartet auf Regenwürmer.'],
+  th_mor: ['Guten Morgen, Garten!', 'Morgentau an den Schuhen.', 'Früh am Morgen ist es am schönsten.', 'Erst mal Kaffee.', 'Die Schnecken haben die Nacht genutzt, hm.', 'Alles noch ganz frisch.'],
+  th_eve: ['Abendlicht im Garten.', 'Feierabend bald.', 'Jetzt wird es kühler.', 'Noch eine Runde durch die Beete.', 'Die Fledermäuse kommen gleich.', 'Was für ein schöner Tag.'],
+  th_tall: ['Die Wiese wird ganz schön hoch.', 'Bald muss ich mähen.', 'Im hohen Gras verstecken sich die Grillen.', 'Ein bisschen Wildwiese ist auch schön.', 'Hier könnte man Heu machen.', 'Die Gänseblümchen blühen schon.'],
+  th_wet: ['Gut, dass ich die Regenjacke habe.', 'Unterm Schirm ist es trocken.', 'Ein Gärtner ist nicht aus Zucker.', 'Tropf, tropf.', 'So ein Wetter mögen nur Schnecken und ich.', 'Gummistiefelwetter!'],
+  th_phone: ['Nur kurz das Wetter checken.', 'Hm, was sagt der Wetterbericht?', 'Ein Foto von den Tomaten.', 'Was war das nochmal für ein Käfer?', 'Mama fragt, ob ich Zucchini übrig habe.', 'Noch kein Regen in Sicht.', 'Schnell ein Foto für das Tagebuch.', 'Wann war nochmal Vollmond?', 'Die Nachbarin hat Kürbisse, so groß!', 'So, und weg damit. Garten ist wichtiger.'],
+  th_mowed: ['Frisch gemäht riecht es am besten.', 'So, wieder ordentlich.', 'Die Gänseblümchen hab ich stehen lassen.', 'Gras auf den Schuhen, Sommer im Herzen.', 'Fertig gemäht!', 'Sieht aus wie ein Teppich.'],
+  th_watch: ['Gut, dann mach ich mal.', 'Ich kümmere mich um alles.', 'Schau ruhig zu.', 'Heute hab ich im Garten das Sagen.', 'Na dann, ans Werk!'],
+};
+const sayLast = {};
+const sayV = (k, x) => {
+  const a = SAYS[k]; if (!a) return ''; let i = Math.floor(Math.random() * a.length);
+  if (a.length > 1 && i === sayLast[k]) i = (i + 1 + Math.floor(Math.random() * (a.length - 1))) % a.length;
+  sayLast[k] = i; return x == null ? a[i] : a[i].replace('{x}', x);
+};
+// Tabelle, deren Einträge bei jedem Lesen eine neue Variante liefern: LINE.slug, TLINE.cut usw.
+const lineSet = (pre, keys) => { const o = {}; keys.forEach((k) => Object.defineProperty(o, k, { enumerable: true, get: () => sayV(pre + k) })); return o; };
 // ---------- Aktualisieren ----------
 const setVis = (c) => { const elOn = st.el > 60 ? Math.min(1, (st.el - 60) / 15) : 0, fd = c.b.fade; const on = !!c.look && c.show; c.spr.material.opacity = (1 - elOn) * fd; c.topm.material.opacity = elOn * fd; if (c.stake) { c.stake.material.transparent = fd < 1; c.stake.material.opacity = fd; } c.topm.visible = elOn > 0.01 && on; c.spr.visible = elOn < 0.99 && on; c.blob.material.opacity = 1 - elOn * 0.6; };
 let lastDay = -1, lastKey = '';
@@ -3043,7 +3171,7 @@ const petCat = () => {
   CAT.path = []; goal('katze');
   if (isCozy() && chr.visible) {
     const dx = FIG.x - CAT.x, dz = FIG.z - CAT.z, L = Math.hypot(dx, dz) || 1;
-    walkTo(CAT.x + dx / L * 0.36, CAT.z + dz / L * 0.36); FIG.look = { x: CAT.x, z: CAT.z }; FIG.slow = false; FIG.queue = { pose: 'kneel', line: 'Na du? Wer ist hier so flauschig?', fx: heartSm };
+    walkTo(CAT.x + dx / L * 0.36, CAT.z + dz / L * 0.36); FIG.look = { x: CAT.x, z: CAT.z }; FIG.slow = false; FIG.queue = { pose: 'kneel', line: sayV('pet'), fx: heartSm };
     CAT.st = 'wait'; CAT.t0 = performance.now(); return '';
   }
   CAT.st = 'pet'; CAT.t0 = performance.now(); purr(3); return 'Prrr. Die Nachbarskatze lässt sich gern kraulen.';
@@ -3052,7 +3180,7 @@ const petCat = () => {
 const purr = (sec) => {
   if (!st.sound || !AC) return; const n = Math.floor(AC.sampleRate * sec), buf = AC.createBuffer(1, n, AC.sampleRate), ch = buf.getChannelData(0);
   for (let i = 0; i < n; i++) { const t = i / AC.sampleRate, env = Math.min(1, t * 3, (sec - t) * 3), br = 0.55 + 0.45 * Math.sin(2 * Math.PI * t / 1.4); ch[i] = (Math.random() * 2 - 1) * Math.pow(0.5 + 0.5 * Math.sin(2 * Math.PI * 26 * t), 3) * env * br; }
-  const src = AC.createBufferSource(), f = AC.createBiquadFilter(), gn = AC.createGain(); src.buffer = buf; f.type = 'lowpass'; f.frequency.value = 380; gn.gain.value = 0.5; src.connect(f); f.connect(gn); gn.connect(AC.destination); src.start();
+  const src = AC.createBufferSource(), f = AC.createBiquadFilter(), gn = AC.createGain(); src.buffer = buf; f.type = 'lowpass'; f.frequency.value = 380; gn.gain.value = 0.5; src.connect(f); f.connect(gn); gn.connect(AMB); src.start();
 };
 const heartSm = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 21l-8.2-8a5 5 0 0 1 8.2-6 5 5 0 0 1 8.2 6z" fill="#e0603f"/></svg>';
 const popAt = (x, y, z, html) => { const [sx, sy] = proj(x, y, z); if (sx < 0 || sx > vp.w || sy < 0 || sy > vp.h) return; const el = document.createElement('div'); el.className = 'fx'; el.innerHTML = html; el.style.left = sx + 'px'; el.style.top = sy + 'px'; $('#stage').appendChild(el); setTimeout(() => el.remove(), 1500); };
@@ -4075,7 +4203,7 @@ ACT.pUl = (el) => { pUl = el.value; renderPanel(); };
 ACT.addTree = () => { const s = freeTreeSpot(); if (!s) return; const id = CMD.plantTree(pArt, pV, pUl, s.x, s.z); if (id) toast('Gepflanzt: ' + treeName(treeById(id))); };
 ACT.delTree = (el) => CMD.removeTree(el.dataset.id);
 // ---------- Cozy-Modus ----------
-const TLINE = { cut: 'Schnipp, mehr Licht für die Krone.', thin: 'Eine Frucht je Büschel reicht.', waterT: 'Ein großer Schluck für die Wurzeln.', fleeceT: 'Warm eingepackt, liebe Blüten.', band: 'Ein Gürtel gegen die Wickler.', fall: 'Fallobst in den Eimer.', rake: 'Das schorfige Laub kommt weg.', mumien: 'Weg mit den Mumien.', monilia: 'Bis ins gesunde Holz zurück.', graft: 'Gut verbunden, jetzt heißt es warten.', reiser: 'Reiser für den Frühling.' };
+const TLINE = lineSet('T', ['cut', 'thin', 'waterT', 'fleeceT', 'band', 'fall', 'rake', 'mumien', 'monilia', 'graft', 'reiser']);
 const treeMood = (t, d) => {
   const r = TSIM[t.id]; if (!r) return { k: 'rest', why: '' };
   const q = Math.floor(d), dd = dI(q), lf = r.leaf[q];
@@ -4340,7 +4468,7 @@ const czGarden = (d) => {
     return '<div class="czCard"><span class="czIco">' + moodSVG(t.icon, 34) + '</span><p>' + esc(t.line) + (st.lupe && t.t ? '<small>' + esc(t.t) + '</small>' : '') + (open ? '<small>' + why + '</small>' : gn) + '</p>'
       + (why ? '<button class="czWhy" data-act="czWhy" data-k="' + esc(t.key) + '" aria-expanded="' + !!open + '" aria-label="Warum?">?</button>' : '') + '<button class="czGo' + (/^harvest/.test(t.act) ? ' pickb' : '') + '" data-act="czDo" data-k="' + esc(t.key) + '">' + t.btn + '</button></div>'; }).join('') + '</div>'
     : '<div class="czCalm">' + moodSVG('ok', 34) + '<p>Alles in Ordnung. Genieß den Tag im Garten.</p></div>';
-  h += wishCard(d) + wishLine();
+  h += wishCard(d) + mowCard() + wishLine();
   if (d >= 320) h += '<div class="czCard year"><span class="czIco">' + basketSVG('#e0603f') + '</span><p>Das Gartenjahr geht zu Ende.<small>Bilanz ziehen und ins neue Jahr starten</small></p><button class="czGo" data-act="czYear">Jahr abschließen</button></div>';
   h += '<h3>Beete</h3><div class="czBeds">' + BEDS.map((b) => {
     const cnt = {}; b.cells.forEach((c) => { const k = moodOf(c, d).k; if (k !== 'free') cnt[k] = (cnt[k] || 0) + 1; });
@@ -4431,7 +4559,7 @@ const czPanel = (d) => (st.lvl === 'garden' ? czGarden(d) : czBed(cells[st.sel],
 // ---------- Handlungen: erst die Wirkung über CMD (wie im Planungsmodus), dann zeigt die Figur die Arbeit ----------
 ACT.czLupe = () => { st.lupe = !st.lupe; renderPanel(); };
 const POSE = { poop: 'kneel', twigs: 'kneel', nest: 'kneel', water: 'water', spray: 'water', comp: 'kneel', leaf: 'kneel', slug: 'kneel', fleece: 'kneel', turn: 'kneel', roof: 'kneel', cut: 'kneel', plant: 'kneel', clear: 'kneel', harvest: 'basket', pile: 'kneel' };
-const LINE = { poop: 'Igitt. Weg damit, aber nicht auf den Kompost.', twigs: 'Hier wird nicht mehr gescharrt, Mieze.', nest: 'Ein Zuhause für Meisen.', water: 'Schön feucht!', spray: 'Tschüss, Läuse!', comp: 'Frischer Kompost.', leaf: 'Weg mit den kranken Blättern.', slug: 'Ab mit euch, Schnecken.', fleece: 'So friert niemand.', turn: 'Einmal umsetzen, bitte.', roof: 'Trockene Blätter, gesunde Tomaten.', cut: 'Geiztriebe ab.', plant: 'Hinein mit dir!', clear: 'Platz für Neues.', pile: 'Ein Zuhause für den Igel.' };
+const LINE = lineSet('', ['poop', 'twigs', 'nest', 'water', 'spray', 'comp', 'leaf', 'slug', 'fleece', 'turn', 'roof', 'cut', 'plant', 'clear', 'pile']);
 const heart = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 21l-8.2-8a5 5 0 0 1 8.2-6 5 5 0 0 1 8.2 6z" fill="#e0603f"/></svg>', drop = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 2.5c3.6 5 6 8.2 6 11.5a6 6 0 0 1-12 0c0-3.3 2.4-6.5 6-11.5z" fill="#3f7fae"/></svg>', sprout = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 22v-9" stroke="#4f8a3e" stroke-width="2.4" stroke-linecap="round"/><path d="M12 14c-5 0-7.5-2.6-7.5-7 4.8 0 7.5 2.6 7.5 7zM12 12c0-4.2 2.4-6.6 7-6.6 0 4.2-2.4 6.6-7 6.6z" fill="#7fae6a"/></svg>';
 const FX = { poop: heart, twigs: heart, nest: heart, water: drop, spray: drop, comp: heart, leaf: heart, slug: heart, fleece: heart, cut: heart, plant: sprout, pile: heart, turn: heart };
 const bedSpot = (b) => ({ x: b.x, z: b.z });
@@ -4439,21 +4567,21 @@ const heapSpot = () => ({ x: GARD.heap.x, z: GARD.heap.z });
 const shedSpot = () => ({ x: SHED.x - 0.18, z: SHED.z + 0.9 });
 const pileSpot = () => ({ x: GARD.heap.x + 0.75, z: GARD.heap.z + 0.05 });
 const nestSpot = () => { const t = nestTree(); return t ? { x: t.x + 0.3, z: t.z + 0.3 } : shedSpot(); };
-const pickSay = (kg0, ks) => (st.lupe ? kg(kg0) + ' kg ' : 'Ein Korb ') + listK(ks.map(nmK)) + '!';
+const pickSay = (kg0, ks) => sayV('pick', (st.lupe ? kg(kg0) + ' kg ' : '') + listK(ks.map(nmK)));
 // ernten: was reif ist, kommt in den Korb
 const czHarvestBed = (b) => czPickShow(b);
 const czRun = (t) => {
   const b = t.b >= 0 ? BEDS[t.b] : null, bid = b ? b.id : '', spot = b ? bedSpot(b) : t.act === 'turn' ? heapSpot() : t.act === 'pile' ? pileSpot() : t.act === 'nest' ? nestSpot() : t.pre ? shedSpot() : null;
   if (t.act === 'harvest') { czHarvestBed(b); return; }
   if (t.act === 'harvestT') { const tt = treeById(t.tr); if (tt) czPickShow(tt); return; }
-  if (treeTask(t)) { const was = st.done[t.key] != null, tt = treeById(t.tr), ta = t.act.split(':')[1]; CMD.task(t.key, t.t, '', t.act, t.tr); if (!was) figDo(tt ? treeSpot(tt) : null, ta === 'waterT' ? 'water' : 'kneel', TLINE[ta] || 'Erledigt.', heart, 'T' + ta); return; }
+  if (treeTask(t)) { const was = st.done[t.key] != null, tt = treeById(t.tr), ta = t.act.split(':')[1]; CMD.task(t.key, t.t, '', t.act, t.tr); if (!was) figDo(tt ? treeSpot(tt) : null, ta === 'waterT' ? 'water' : 'kneel', TLINE[ta] || sayV('done'), heart, 'T' + ta); return; }
   if (t.act === 'follow') { const c = b.cells.find((q) => q.plan.some((p) => p.k === t.c)) || b.cells[0]; czPick = true; czAll = false; focusBed(b.n, c.k); return; }
   if (t.act === 'cut') b.cells.forEach((c) => { const p = phaseOf(c, st.day); if (p && p.k === 'T' && c.look && c.look.mask && c.look.mask.some((x) => x > 0)) CMD.cut(c.k); });
   if (t.act === 'pile') CMD.pile();
   if (t.act === 'nest') CMD.nest();
   const was = st.done[t.key] != null;
   CMD.task(t.key, t.t, bid, MODEL_ACTS.includes(t.act) ? t.act : undefined);
-  if (!was) figDo(spot, POSE[t.act] || 'kneel', LINE[t.act] || (t.pre ? 'Auf der Fensterbank ist alles bereit.' : /säen|pflanzen|legen|stecken/.test(t.t) ? 'Hinein mit dir!' : 'Erledigt.'), FX[t.act] || heart, t.act);
+  if (!was) figDo(spot, POSE[t.act] || 'kneel', LINE[t.act] || (t.pre ? sayV('pre') : /säen|pflanzen|legen|stecken/.test(t.t) ? sayV('plant') : sayV('done')), FX[t.act] || heart, t.act || (/säen|pflanzen|legen|stecken/.test(t.t || '') ? 'plant' : undefined));
 };
 ACT.czDo = (el) => { const t = czTasks(Math.floor(st.day)).find((x) => x.key === el.dataset.k); if (t) czRun(t); };
 const czCare = (t) => { const c = cells[st.sel], on = hasAct(t, c.b.id, Math.floor(st.day)); if (t === 'harvest') { czHarvestBed(c.b); return; } if (t === 'roof') CMD.roof(c.b.n); else if (t === 'twigs') CMD.twigs(c.b.n); else if (t === 'cut') CMD.cut(c.k); else if (!on) CMD.act(t, c.b.id); else return; if ((t !== 'roof' || c.b.roof) && (t !== 'twigs' || c.b.twigs)) figDo(c, POSE[t], LINE[t], FX[t], t); };
@@ -4463,7 +4591,7 @@ ACT.czSel = (el) => { st.sel = +el.dataset.k; czPick = false; refresh(true); };
 ACT.czPick = () => { czPick = !czPick; czAll = false; if (czPick) setSpeed(0); renderPanel(); };
 ACT.czAll = () => { czAll = !czAll; renderPanel(); };
 // nach dem ersten Feld bleibt die Samentüte in der Hand: weitere Felder wischen oder die ganze Reihe
-ACT.czPlant = (el) => { if (CMD.plant(st.sel, el.dataset.ch, 'now')) { czPick = false; czWant = null; st.brush = el.dataset.ch; updBrushBar(); figDo(cells[st.sel], 'kneel', LINE.plant, FX.plant); renderPanel(); } };
+ACT.czPlant = (el) => { if (CMD.plant(st.sel, el.dataset.ch, 'now')) { czPick = false; czWant = null; st.brush = el.dataset.ch; updBrushBar(); figDo(cells[st.sel], 'kneel', LINE.plant, FX.plant, 'plant'); renderPanel(); } };
 ACT.czFollow = (el) => { if (CMD.follow(st.sel, el.dataset.ch)) { czPick = false; say('Danach kommt ' + nmK(el.dataset.ch) + '.'); renderPanel(); } };
 // Streichen und Abräumen lassen sich zurücknehmen
 const undoToast = (t) => toast(t, () => { undo(); renderPanel(); });
@@ -4947,7 +5075,7 @@ const flyFruit = (x, y, z, cols, n) => {
 // kleines Glockenspiel, nur mit eingeschalteten Geräuschen
 const pling = () => {
   if (!st.sound || !AC) return; const t0 = AC.currentTime;
-  [784, 1047, 1319].forEach((f, i) => { const o = AC.createOscillator(), g = AC.createGain(), t = t0 + i * 0.08; o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.05, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0005, t + 0.35); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + 0.4); });
+  [784, 1047, 1319].forEach((f, i) => { const o = AC.createOscillator(), g = AC.createGain(), t = t0 + i * 0.08; o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.05, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0005, t + 0.35); o.connect(g); g.connect(AMB); o.start(t); o.stop(t + 0.4); });
 };
 // Ernte einsammeln und zeigen: aus dem Beet oder von einer angetippten Pflanze
 const czPickShow = (b, k, from) => {
@@ -5668,6 +5796,354 @@ const placeOverlay = () => {
     b.style.display = 'block'; b.style.left = (sx + o[0] / 100 * kx * p) + 'px'; b.style.top = (sy + (y - 1 + o[1]) / 100 * lk.sc * p) + 'px';
   });
 };
+// ---------- Leben im Garten: Gesten im Stand, Regenkleidung, Gedanken, Kamera folgt, Zuschauen ----------
+// Alles reine Darstellung; nur im Zuschau-Modus erledigt die Figur Aufgaben, und zwar über dieselben Wege (czRun → CMD) wie ein Knopfdruck.
+// Regen: an manchen Tagen holt die Figur den Schirm, an anderen zieht sie die Regenjacke an; bei Kälte trägt sie die Jacke ohnehin
+const rainWear = () => { if (!isCozy()) return ''; const d = Math.floor(st.day); if (wxNow.rain) return (d * 7919) % 5 < 3 ? 'schirm' : 'jacke'; return wxNow.snow || WX.tmax[dI(d)] < 4 ? 'jacke' : ''; };
+SAYS.jacke_an = ['Ich zieh mir die Regenjacke an.', 'Kapuze auf, los geht es.', 'Regenjacke, wo bist du?', 'Mit Jacke ist Regen gar nicht schlimm.', 'Schnell die Jacke holen.', 'Gegen Regen hilft nur die gelbe Jacke.'];
+SAYS.jacke_kalt = ['Brr, ich hol mir die Jacke.', 'Ohne Jacke ist es zu frisch.', 'Jacke an, dann geht es.', 'Kalte Finger, warme Jacke.', 'Erst mal was Warmes anziehen.', 'Heute bleibt die Jacke an.'];
+SAYS.jacke_aus = ['Die Jacke kann wieder in den Schuppen.', 'Ah, es ist wieder angenehm.', 'Jacke aus, Ärmel hoch.', 'So, das war genug Regen.', 'Wieder trocken, schön.', 'Die Sonne kommt raus.'];
+const wpick = (c) => { const sum = c.reduce((s, x) => s + x[1], 0); let r = Math.random() * sum; for (const x of c) { r -= x[1]; if (r <= 0) return x[0]; } return c[0][0]; };
+// Gesten im Stand: umschauen, mit dem Fuß scharren, strecken und gähnen, kurz aufs Handy schauen
+const IA = { look: 2600, scrape: 1500, stretch: 2000, phone: 3600 };
+const idleFrame = (t) => {
+  const a = FIG.ia, el = t - a.t0; if (el > IA[a.k]) { FIG.ia = null; return null; }
+  if (a.k === 'look') return ['look', el < 800 ? 0 : el < 1500 ? 2 : el < 2300 ? 1 : 3];
+  if (a.k === 'scrape') return ['scrape', Math.floor(el / 125) % 4];
+  if (a.k === 'stretch') return ['stretch', el < 1100 ? 0 : 1];
+  return ['phone', Math.floor(el / 700) % 2];
+};
+const toShed = (t, q, line) => { if (st.lvl !== 'garden') return false; // in der Beet-Ansicht nicht aus dem Bild laufen: gleich umziehen
+  const at = toolSpot('x'); FIG.ia = null; if (walkTo(at.x, at.z)) { FIG.queue = q; if (line) say(line, 2600); return true; } return false; };
+// wird aus figTick gerufen, wenn die Figur steht und nichts zu tun hat
+const lifeFig = (t) => {
+  if (!isCozy() || tourI >= 0) return;
+  const w = rainWear();
+  if (st.speed >= 1) { FIG.mow = null; FIG.ia = null; FIG.jacket = w !== ''; if (FIG.carry === 'schirm' || FIG.carry === 'maeher') FIG.carry = null; return; }
+  // Mähen: erst den Mäher holen, dann Bahn für Bahn
+  if (FIG.mow) {
+    if (FIG.carry !== 'maeher') { if (!toShed(t, { fetch: 'maeher' }, sayV('tool_maeher'))) FIG.carry = 'maeher'; return; }
+    if (FIG.mow.length) { const [x, z] = FIG.mow.shift(); walkTo(x, z); return; }
+    FIG.mow = null; FIG.idle = t; say(sayV('th_mowed'), 3000); renderPanel(); return;
+  }
+  // Regenkleidung (nicht öfter als alle paar Sekunden neu entscheiden)
+  if (t > (FIG.rainT || 0)) {
+    FIG.rainT = t + 6000;
+    if (w === 'schirm' && !FIG.carry) { if (!toShed(t, { fetch: 'schirm' }, sayV('tool_schirm'))) FIG.carry = 'schirm'; return; }
+    if (w === 'jacke' && !FIG.jacket) { if (!toShed(t, { dress: true }, sayV(wxNow.rain || wxNow.snow ? 'jacke_an' : 'jacke_kalt'))) FIG.jacket = true; return; }
+    if (!w && FIG.jacket && t - FIG.idle > 3000) { if (!toShed(t, { dress: false }, sayV('jacke_aus'))) FIG.jacket = false; return; }
+  }
+  // kleine Gesten
+  if (!FIG.iaT) FIG.iaT = t + 3500;
+  if (!FIG.ia && !REDUCE && t > FIG.iaT && t - FIG.idle > 2500) {
+    FIG.iaT = t + 6000 + Math.random() * 8000;
+    const c = [['look', 3], ['scrape', 2]]; if (!FIG.carry) c.push(['stretch', 1.2], ['phone', 1]);
+    const k = wpick(c); FIG.ia = { k, t0: t };
+    if (k === 'phone' && t > sayUntil && st.guide == null && !dlg.open) say(sayV('th_phone'), 3200);
+  }
+};
+// Gedanken zwischendurch: passend zu Wetter, Jahreszeit, Tageszeit und den Tieren, die gerade da sind
+let thinkT = 0, lastThought = '';
+const thinkTick = (t) => {
+  if (!isCozy() || !chr.visible || tourI >= 0 || dlg.open || st.guide != null || st.speed >= 1 || document.hidden || czSkip) return;
+  if (!thinkT) { thinkT = t + 14000; return; }
+  if (t < thinkT || t < sayUntil + 3000 || FIG.act || FIG.queue) return;
+  thinkT = t + 24000 + Math.random() * 24000;
+  const d = Math.floor(st.day), tx = WX.tmax[dI(d)], hr = new Date().getHours(), c = [['gen', 2]];
+  if (wxNow.rain) c.push(['rain', 3]); if (wxNow.rain && (FIG.jacket || FIG.carry === 'schirm')) c.push(['wet', 2]);
+  if (tx > 26) c.push(['hot', 3]); if (tx < 5) c.push(['cold', 3]);
+  c.push([d < 80 || d > 340 ? 'win' : d < 172 ? 'spr' : d < 266 ? 'sum' : 'aut', 2.5]);
+  if (CAT.m.visible) c.push(['cat', 3]); if (HUM.some((m) => m.visible)) c.push(['bee', 2]); if (BIRDS.some((B) => B.m.visible)) c.push(['bird', 1.5]);
+  if (hr >= 5 && hr < 10) c.push(['mor', 1.2]); if (hr >= 19) c.push(['eve', 1.2]);
+  if (meadowAvg() > MOWH) c.push(['tall', 2.5]);
+  lastThought = sayV('th_' + wpick(c)); say(lastThought, 4200);
+};
+// Kamera folgt der Figur (Knopf oben rechts; im Zuschau-Modus immer)
+const following = () => isCozy() && (st.follow || st.watch);
+const followTick = (t, dt) => {
+  if (!following() || st.lvl !== 'garden' || anim || ptrs.size || drag || paintS || tourI >= 0) return;
+  const k = Math.min(1, dt * 2.2), dx = FIG.x - st.tx, dz = FIG.z - st.tz; if (Math.abs(dx) + Math.abs(dz) < 0.004) return;
+  st.tx += dx * k; st.tz += dz * k; applyCam();
+};
+const followZoom = () => { if (st.lvl === 'garden') animTo({ tx: FIG.x, ty: 0.15, tz: FIG.z, ppm: Math.max(curPPM(), fitGarden() * 1.6) }, 700); };
+// Zuschauen: die Figur erledigt, was ansteht, mäht die Wiese, wenn sie hoch ist, und die Zeit läuft weiter
+let watchT = 0, watchD = -1; const wTried = new Set();
+const watchTick = (t) => {
+  if (!isCozy() || !st.watch || dlg.open || tourI >= 0 || st.guide != null || czSkip) return;
+  if (FIG.path.length || FIG.act || FIG.queue || FIG.mow || t < watchT) return;
+  watchT = t + 3200 + Math.random() * 2400;
+  const d = today(); if (d !== watchD) { watchD = d; wTried.clear(); }
+  const tk = czTasksAll(d).find((x) => x.act !== 'follow' && !wTried.has(x.key));
+  if (tk) { wTried.add(tk.key); if (st.lvl !== 'garden') goGarden(); czRun(tk); renderPanel(); return; }
+  if (meadowAvg() > MOWH + 0.08 && !wTried.has('mow')) { wTried.add('mow'); startMow(); renderPanel(); return; }
+  if (st.speed === 0) setSpeed(0.05);
+};
+const navBtns = () => {
+  const f = $('#czFollow'), w = $('#czWatch'), s = $('#czSnd'); if (!f) return;
+  f.setAttribute('aria-pressed', !!st.follow || !!st.watch); w.setAttribute('aria-pressed', !!st.watch); s.setAttribute('aria-pressed', !!(st.music || st.sound));
+  $('#sndMusic').checked = !!st.music; $('#sndAmb').checked = !!st.sound; $('#volM').value = st.vol.m; $('#volS').value = st.vol.s;
+};
+$('#czFollow').onclick = () => { if (st.watch) st.watch = st.follow = false; else { st.follow = !st.follow; if (st.follow) followZoom(); } navBtns(); save(); };
+$('#czWatch').onclick = () => {
+  st.watch = !st.watch; navBtns(); save();
+  if (st.watch) { if (st.lvl !== 'garden') goGarden(); followZoom(); if (st.speed === 0) setSpeed(0.05); say(sayV('th_watch'), 2600); watchT = performance.now() + 2600; toast('Zuschauen: ' + chrNow().name + ' kümmert sich allein um den Garten. Tipp nochmal auf den Knopf, um selbst weiterzumachen.'); }
+};
+$('#czSnd').onclick = (e) => { e.stopPropagation(); const p = $('#czSndPop'), open = p.hidden; p.hidden = !open; $('#czSnd').setAttribute('aria-expanded', open); navBtns(); };
+$('#sndMusic').onchange = (e) => { setMusic(e.target.checked); navBtns(); };
+$('#sndAmb').onchange = (e) => { setAmb(e.target.checked); navBtns(); };
+$('#volM').oninput = (e) => { st.vol.m = +e.target.value; if (!st.music && st.vol.m > 0) setMusic(true); klVol(); navBtns(); };
+$('#volS').oninput = (e) => { st.vol.s = +e.target.value; if (!st.sound && st.vol.s > 0) setAmb(true); klVol(); navBtns(); };
+$('#volM').onchange = $('#volS').onchange = () => save();
+document.addEventListener('pointerdown', (e) => { const p = $('#czSndPop'); if (!p.hidden && !e.target.closest('#czSndPop,#czSnd')) { p.hidden = true; $('#czSnd').setAttribute('aria-expanded', 'false'); } });
+navBtns();
+// in jedem Bild (aus der Hauptschleife)
+const lifeTick = (t, dt) => { meadowTick(t); thinkTick(t); followTick(t, dt); watchTick(t); klangTick(t); };
+// ---------- Klang: ruhige Hintergrundmusik, Tierstimmen und Arbeitsgeräusche, alles im Browser erzeugt ----------
+// Musik und Geräusche lassen sich getrennt schalten und regeln. Im Hintergrund-Tab ist alles still,
+// beim schnellen Vorspulen schweigen die Arbeitsgeräusche.
+const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
+let MUSB = null, MUSF = null, MUSIN = null; // Musik: Eingang → (trocken + Hall) → Filter → Lautstärke
+const impulse = (sec) => { const n = Math.floor(AC.sampleRate * sec), b = AC.createBuffer(2, n, AC.sampleRate); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2.6); } return b; };
+const klInit = () => {
+  sndInit(); if (!AC || MUSB) return;
+  const comp = AC.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3; comp.connect(AC.destination);
+  MUSB = AC.createGain(); MUSB.gain.value = 0; MUSB.connect(comp);
+  MUSF = AC.createBiquadFilter(); MUSF.type = 'lowpass'; MUSF.frequency.value = 2600; MUSF.connect(MUSB);
+  MUSIN = AC.createGain(); MUSIN.connect(MUSF); const rv = AC.createConvolver(); rv.buffer = impulse(3.2); const rg = AC.createGain(); rg.gain.value = 0.42; MUSIN.connect(rv); rv.connect(rg); rg.connect(MUSF);
+  NOISE = AC.createBuffer(1, AC.sampleRate, AC.sampleRate); const nd = NOISE.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+  klLoops();
+};
+const klResume = () => { if (AC && AC.state === 'suspended' && !document.hidden) AC.resume(); };
+const klVol = () => { if (!AC) return; const now = AC.currentTime; if (MUSB) MUSB.gain.setTargetAtTime(st.music && !document.hidden ? 1.4 * st.vol.m : 0, now, 0.8); if (AMB) AMB.gain.setTargetAtTime(1.6 * st.vol.s, now, 0.2); };
+const setMusic = (on) => { st.music = on; if (on) { klInit(); klResume(); MUS.next = 0; } klVol(); save(); };
+const setAmb = (on) => { st.sound = on; if (on) { klInit(); klResume(); } sndUpd(); klVol(); save(); };
+// Browser erlauben Klang erst nach einer Berührung: gespeicherte Einstellung dann einschalten
+addEventListener('pointerdown', () => { if (st.sound || st.music) { klInit(); klResume(); klVol(); sndUpd(); } }, { capture: true });
+document.addEventListener('visibilitychange', () => { if (!AC) return; if (document.hidden) AC.suspend(); else if (st.sound || st.music) { AC.resume(); MUS.next = 0; } });
+
+// ---- Musik: Akkordfolge mit weichen Flächen, gezupfte Pentatonik-Melodie, ab und zu ein Glöckchen ----
+const MUS = { next: 0, step: 0, ci: 0, prog: 0, mel: 7, bar: 0 };
+const MAJ = [0, 2, 4, 5, 7, 9, 11], PENTA = [0, 2, 4, 7, 9];
+const PROGS = [[0, 4, 5, 3], [0, 5, 3, 4], [5, 3, 0, 4], [0, 3, 0, 4], [3, 0, 4, 5]];
+// Stimmung nach Jahreszeit: Grundton, Tempo, Dichte
+const musMood = () => { const d = Math.floor(st.day); if (d < 80 || d > 340) return { root: 53, bpm: 58, p: 0.16 }; if (d < 172) return { root: 62, bpm: 74, p: 0.3 }; if (d < 266) return { root: 55, bpm: 70, p: 0.32 }; return { root: 57, bpm: 64, p: 0.22 }; };
+const env = (g, t, a, peak, dec) => { g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + dec); };
+const pad = (m, t, dur, v) => { // weiche Fläche: zwei leicht verstimmte Dreiecke
+  [-5, 5].forEach((cents) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'triangle'; o.frequency.value = mtof(m); o.detune.value = cents;
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + 2.2); g.gain.setValueAtTime(v, t + Math.max(2.3, dur - 1)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 2.5);
+    o.connect(g); g.connect(MUSIN); o.start(t); o.stop(t + dur + 2.6); });
+};
+const pluck = (m, t, v, dec) => { // gezupft: Grundton und Oktave, schnell abklingend, Filter schließt sich
+  const o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain(), f = AC.createBiquadFilter(); o.type = 'triangle'; o2.type = 'sine'; o.frequency.value = mtof(m); o2.frequency.value = mtof(m + 12);
+  f.type = 'lowpass'; f.frequency.setValueAtTime(3800, t); f.frequency.exponentialRampToValueAtTime(700, t + 0.6); const g2 = AC.createGain(); g2.gain.value = 0.25;
+  env(g, t, 0.006, v, dec || 1.7); o.connect(f); o2.connect(g2); g2.connect(f); f.connect(g); g.connect(MUSIN); o.start(t); o2.start(t); o.stop(t + (dec || 1.7) + 0.1); o2.stop(t + (dec || 1.7) + 0.1);
+};
+const bell = (m, t, v) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.value = mtof(m); env(g, t, 0.01, v, 2.8); o.connect(g); g.connect(MUSIN); o.start(t); o.stop(t + 3); };
+const musStep = (t) => {
+  const M = musMood(), s = MUS.step, rain = !!wxNow.rain, beat = 60 / M.bpm;
+  if (s % 16 === 0) { // neuer Akkord alle zwei Takte
+    if (s % 64 === 0) MUS.prog = Math.floor(Math.random() * PROGS.length);
+    MUS.ci = PROGS[MUS.prog][(s / 16) % 4]; MUS.bar = s / 16;
+    const deg = MUS.ci, tri = [0, 2, 4].map((k) => M.root - 12 + MAJ[(deg + k) % 7] + 12 * Math.floor((deg + k) / 7));
+    tri.forEach((m) => pad(m, t, beat * 8, 0.022)); if (Math.random() < 0.5) pad(tri[0] + 14, t + beat * 2, beat * 6, 0.01);
+    pluck(tri[0] - 12, t, 0.09, 2.6);
+  } else if (s % 16 === 8 && Math.random() < 0.6) pluck(M.root - 24 + MAJ[MUS.ci], t, 0.06, 2.2);
+  // Melodie: Zufallsweg über die Pentatonik, auf schweren Zählzeiten lieber Akkordtöne, jede vierte Phrase fast still
+  const quiet = MUS.bar % 8 === 7, p = (quiet ? 0.05 : M.p) * (rain ? 0.6 : 1) * (s % 2 ? 0.7 : 1.2);
+  if (Math.random() < p) {
+    MUS.mel = Math.max(0, Math.min(11, MUS.mel + [-2, -1, -1, 1, 1, 2, 0][Math.floor(Math.random() * 7)]));
+    let m = M.root + PENTA[MUS.mel % 5] + 12 * Math.floor(MUS.mel / 5);
+    if (s % 4 === 0) { const ch = [0, 2, 4].map((k) => MAJ[(MUS.ci + k) % 7]); const pc = ((m - M.root) % 12 + 12) % 12; if (!ch.includes(pc)) m += 2 * (Math.random() < 0.5 ? 1 : -1); }
+    pluck(m, t + (Math.random() - 0.5) * 0.02, 0.05 + Math.random() * 0.035);
+  }
+  if (Math.random() < 0.025 && !rain) bell(M.root + 24 + PENTA[Math.floor(Math.random() * 5)], t, 0.025);
+  MUS.step++;
+  return beat / 2;
+};
+const musTick = () => {
+  if (!st.music || !MUSB || document.hidden || AC.state !== 'running') return;
+  const now = AC.currentTime; if (MUS.next < now - 0.2) MUS.next = now + 0.1;
+  MUSF.frequency.setTargetAtTime(wxNow.rain ? 1400 : 2600, now, 2);
+  while (MUS.next < now + 0.3) MUS.next += musStep(MUS.next);
+};
+
+// ---- Tierstimmen ----
+let NOISE = null;
+const noise = (t, dur, type, freq, q, v, a, out) => { // gefiltertes Rauschen mit Hüllkurve
+  const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain(); s.buffer = NOISE; s.loop = true; f.type = type; f.frequency.value = freq; f.Q.value = q || 1;
+  env(g, t, a || 0.005, v, dur); s.connect(f); f.connect(g); g.connect(out || AMB); s.start(t, Math.random() * 0.5); s.stop(t + dur + (a || 0.005) + 0.05); return f;
+};
+const tone = (t, f0, f1, dur, v, type, a) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f0, t); if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + dur * 0.8); env(g, t, a || 0.01, v, dur); o.connect(g); g.connect(AMB); o.start(t); o.stop(t + dur + 0.05); };
+const BIRDK = ['chirp', 'chirp', 'trill', 'amsel', 'meise', 'meise', 'rotk'];
+const birdCall = (d) => {
+  if (!AC || !NOISE) { if (AC) chirp(); return; }
+  const t = AC.currentTime + 0.02, k = d > 100 && d < 170 && Math.random() < 0.08 ? 'kuckuck' : BIRDK[Math.floor(Math.random() * BIRDK.length)], r = Math.random;
+  if (k === 'chirp') chirp();
+  else if (k === 'trill') { const f = 3600 + r() * 1200, n = 6 + Math.floor(r() * 8); for (let q = 0; q < n; q++) tone(t + q * 0.055, f, f * 1.08, 0.045, 0.02); }
+  else if (k === 'amsel') { let f = 1500 + r() * 500; for (let q = 0; q < 5 + Math.floor(r() * 4); q++) { const f2 = f * (0.85 + r() * 0.35); tone(t + q * 0.16, f, f2, 0.14, 0.025); f = Math.max(1200, Math.min(2800, f2 * (0.9 + r() * 0.25))); } }
+  else if (k === 'meise') { const f = 5200 + r() * 600; [0, 0.2].forEach((o) => tone(t + o, f, f * 0.96, 0.09, 0.018)); tone(t + 0.42, f * 0.62, f * 0.58, 0.16, 0.02); }
+  else if (k === 'rotk') { for (let q = 0; q < 6; q++) tone(t + q * 0.11 + r() * 0.03, 3000 + r() * 3500, 2500 + r() * 4000, 0.09, 0.016); }
+  else if (k === 'kuckuck') { [0, 0.48].forEach((o, i) => tone(t + o, i ? 560 : 680, i ? 540 : 660, 0.32, 0.03, 'sine', 0.03)); }
+};
+const meow = () => { // Miau: Sägezahn durch zwei Formantfilter, die sich von „i“ nach „au“ bewegen
+  const t = AC.currentTime + 0.02, dur = 0.55 + Math.random() * 0.35, f0 = 520 + Math.random() * 160, o = AC.createOscillator(), g = AC.createGain(), a = AC.createBiquadFilter(), b = AC.createBiquadFilter(), mix = AC.createGain();
+  o.type = 'sawtooth'; o.frequency.setValueAtTime(f0 * 0.85, t); o.frequency.linearRampToValueAtTime(f0 * 1.25, t + dur * 0.35); o.frequency.linearRampToValueAtTime(f0 * 0.8, t + dur);
+  a.type = b.type = 'bandpass'; a.Q.value = 6; b.Q.value = 8; a.frequency.setValueAtTime(400, t); a.frequency.linearRampToValueAtTime(900, t + dur * 0.4); a.frequency.linearRampToValueAtTime(650, t + dur);
+  b.frequency.setValueAtTime(2600, t); b.frequency.linearRampToValueAtTime(1300, t + dur * 0.5); b.frequency.linearRampToValueAtTime(900, t + dur);
+  g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.09, t + 0.06); g.gain.setValueAtTime(0.09, t + dur * 0.6); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(a); o.connect(b); a.connect(mix); b.connect(mix); mix.connect(g); g.connect(AMB); o.start(t); o.stop(t + dur + 0.05);
+};
+// Dauergeräusche: Hummelsummen (je nach Zahl sichtbarer Hummeln) und das Schnurren des Spindelmähers
+let BUZZ = null, MOW = null;
+const klLoops = () => {
+  const mk = (type, f, mod, depth) => { const g = AC.createGain(); g.gain.value = 0; g.connect(AMB); const lfo = AC.createOscillator(), lg = AC.createGain(); lfo.frequency.value = mod; lg.gain.value = depth; lfo.connect(lg); const v = AC.createGain(); v.gain.value = 1 - depth; lg.connect(v.gain); v.connect(g); lfo.start(); return { g, v }; };
+  BUZZ = mk('saw', 0, 5.5, 0.4); [182, 193].forEach((f) => { const o = AC.createOscillator(), bp = AC.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.value = f; bp.type = 'bandpass'; bp.frequency.value = 420; bp.Q.value = 1.6; o.connect(bp); bp.connect(BUZZ.v); o.start(); });
+  MOW = mk('n', 0, 17, 0.6); const s = AC.createBufferSource(), bp = AC.createBiquadFilter(); s.buffer = NOISE; s.loop = true; bp.type = 'bandpass'; bp.frequency.value = 2300; bp.Q.value = 2; s.connect(bp); bp.connect(MOW.v); s.start();
+};
+// ---- Arbeitsgeräusche ----
+const SFXK = { cut: 'snip', leaf: 'snip', Tcut: 'snip', Tthin: 'snip', Tmonilia: 'snip', Treiser: 'snip', Tgraft: 'snip', comp: 'dig', turn: 'dig', clear: 'dig', plant: 'dig', pile: 'rustle', water: 'water', spray: 'water', TwaterT: 'water', fleece: 'rustle', roof: 'rustle', slug: 'rustle', poop: 'rustle', twigs: 'rustle', Trake: 'rustle', Tfall: 'rustle', Tmumien: 'snip', TfleeceT: 'rustle', Tband: 'rustle', nest: 'knock', Tnest: 'knock', Thotel: 'knock', Tpick: 'pick' };
+const sfx = (what, pose) => {
+  if (!st.sound || !AC || !NOISE || st.speed >= 1 || document.hidden || AC.state !== 'running') return;
+  const k = what === 'clank' ? 'clank' : SFXK[what] || (pose === 'water' ? 'water' : pose === 'basket' ? 'pick' : '');
+  const t = AC.currentTime + 0.05, r = Math.random;
+  if (k === 'snip') for (let q = 0; q < 3; q++) { const u = t + q * 0.28 + r() * 0.04; noise(u, 0.03, 'highpass', 5000, 0.7, 0.09); tone(u, 3300, 2800, 0.05, 0.02, 'square'); }
+  else if (k === 'dig') for (let q = 0; q < 3; q++) { const u = t + q * 0.5 + r() * 0.08; noise(u, 0.22, 'lowpass', 900, 0.8, 0.12, 0.01); tone(u, 110, 70, 0.12, 0.08); noise(u + 0.12, 0.25, 'bandpass', 2200, 0.9, 0.03, 0.05); }
+  else if (k === 'water') { const f = noise(t, 1.7, 'bandpass', 1600, 0.7, 0.07, 0.15); f.frequency.linearRampToValueAtTime(1100, t + 1.8); }
+  else if (k === 'rustle') for (let q = 0; q < 5; q++) noise(t + q * 0.17 + r() * 0.06, 0.12 + r() * 0.1, 'bandpass', 2800 + r() * 2000, 1.2, 0.045, 0.02);
+  else if (k === 'knock') for (let q = 0; q < 3; q++) { tone(t + q * 0.22, 420, 380, 0.08, 0.12, 'triangle', 0.002); noise(t + q * 0.22, 0.04, 'bandpass', 1500, 2, 0.05); }
+  else if (k === 'pick') { noise(t, 0.15, 'lowpass', 600, 0.8, 0.08); tone(t, 150, 90, 0.12, 0.06); }
+  else if (k === 'clank') [523, 1361, 2207, 3011].forEach((f, i) => tone(t + (i % 2) * 0.01, f, f * 0.99, 0.5 - i * 0.08, 0.025, 'sine', 0.002));
+};
+// in jedem Bild: Musik planen, Katze, Hummeln, Mäher
+let catT = 0, catVis = false;
+const klangTick = (t) => {
+  if (!AC) return; musTick();
+  if (!NOISE || AC.state !== 'running') return;
+  const on = st.sound && !document.hidden && isCozy(), now = AC.currentTime;
+  const cv = CAT.m.visible; if (cv && !catVis) catT = t + 2500 + Math.random() * 4000; catVis = cv;
+  if (on && cv && t > catT && st.speed < 1) { catT = t + 20000 + Math.random() * 30000; meow(); }
+  const nh = HUM.filter((m) => m.visible).length; BUZZ.g.gain.setTargetAtTime(on && st.speed < 1 ? Math.min(3, nh) * 0.03 : 0, now, 0.5);
+  MOW.g.gain.setTargetAtTime(on && FIG.carry === 'maeher' && FIG.mow && FIG.path.length ? 0.05 : 0, now, 0.15);
+};
+// ---------- Wiese: Gras wächst über die Saison, die Figur mäht und tritt Trampelpfade ----------
+// Reine Darstellung im Cozy-Modus: die Simulation der Beete kennt die Wiese nicht.
+// Raster 0,2 m. Je Zelle: Tag des letzten Mähens (fortlaufend über die Jahre) und Abnutzung 0..1.
+const MEAD = { s: 0.2, nx: 0, nz: 0, x0: 0, z0: 0, ok: null, cut: null, wear: null, key: '', n: 0, mesh: null, fl: null, ov: null, ovC: null, ovT: null, dirty: true, ovDirty: true, lastD: -1, chk: 0, jit: null };
+// Wachstum je Tag: im Winter nichts, im Mai und Juni am meisten
+const GROW = (() => { const c = new Float32Array(368); for (let d = 1; d <= 367; d++) { const u = (d - 75) / 235, r = u > 0 && u < 1 ? Math.pow(Math.sin(Math.PI * u), 1.2) * (d < 180 ? 1.15 : 0.9) : 0; c[d] = c[d - 1] + r; } return c; })();
+const absDay = () => st.year * 366 + st.day;
+const growSince = (a, b) => { // Wachstum zwischen zwei fortlaufenden Tagen
+  if (b <= a) return 0; const ya = Math.floor(a / 366), yb = Math.floor(b / 366), da = Math.min(366, a - ya * 366), db = Math.min(366, b - yb * 366);
+  const at = (d) => { const i = Math.floor(d); return GROW[i] + (GROW[i + 1] - GROW[i]) * (d - i); };
+  return ya === yb ? at(db) - at(da) : GROW[366] - at(da) + (yb - ya - 1) * GROW[366] + at(db);
+};
+const grassH = (i, now) => 1 - Math.exp(-growSince(MEAD.cut[i], now) / 22); // 0 frisch gemäht, gegen 1 hohe Wiese
+const inLawn = (x, z, m) => { const hw = LAWN.w / 2 - m, hd = LAWN.d / 2 - m, r = Math.max(0, LAWN.r - m), dx = Math.abs(x - LAWN.x), dz = Math.abs(z - LAWN.z); if (dx > hw || dz > hd) return false; if (dx > hw - r && dz > hd - r) return Math.hypot(dx - (hw - r), dz - (hd - r)) <= r; return true; };
+const onPath = (x, z) => PATHR.some((p) => { const a = -p.a * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), dx = x - p.x, dz = z - p.z, u = dx * c + dz * s, v = -dx * s + dz * c; return Math.abs(u) < p.w / 2 + 0.05 && Math.abs(v) < p.d / 2 + 0.05; });
+// Grashalm-Büschel: drei schmale Halme über Kreuz
+const tuftGeo = (() => { // fünf schmale Halme, nach außen geneigt; Normalen nach oben, damit sie wie der Rasen beleuchtet werden; Spitzen heller
+  const pos = [], col = [], nrm = []; for (let q = 0; q < 5; q++) { const a = q * 2.4, c = Math.cos(a), s = Math.sin(a), ox = 0.22 * c, oz = 0.22 * s, w = 0.09, lx = 0.35 * c + 0.1, lz = 0.35 * s;
+    const A = [ox - w * s, 0, oz + w * c], B = [ox + w * s, 0, oz - w * c], T = [ox + lx, 0.75 + 0.25 * (q % 2), oz + lz]; pos.push(...A, ...B, ...T, ...B, ...A, ...T); col.push(0.78, 0.78, 0.78, 0.78, 0.78, 0.78, 1, 1, 1, 0.78, 0.78, 0.78, 0.78, 0.78, 0.78, 1, 1, 1); for (let k = 0; k < 6; k++) nrm.push(0, 1, 0); } // beide Seiten mit Normale nach oben
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nrm, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); return g; })();
+const tuftMat = new THREE.MeshLambertMaterial({ vertexColors: true });
+const flowGeo = new THREE.OctahedronGeometry(0.018, 0), flowMat = new THREE.MeshLambertMaterial({});
+const FLC = [0xffffff, 0xf6e27a, 0xb9a3e3, 0xf2a7c3, 0xffffff];
+const meadowBuild = () => {
+  buildGrid(); const bl = blockers(), key = JSON.stringify([LAWN.w, LAWN.d, LAWN.z, bl, PATHR]); if (key === MEAD.key && MEAD.mesh) return; MEAD.key = key;
+  const s = MEAD.s; MEAD.x0 = LAWN.x - LAWN.w / 2 + s / 2; MEAD.z0 = LAWN.z - LAWN.d / 2 + s / 2; MEAD.nx = Math.max(1, Math.floor(LAWN.w / s)); MEAD.nz = Math.max(1, Math.floor(LAWN.d / s));
+  const N = MEAD.nx * MEAD.nz; MEAD.ok = new Uint8Array(N); MEAD.cut = new Float64Array(N); MEAD.wear = new Float32Array(N); MEAD.jit = new Float32Array(N * 4);
+  let r = 11; const rnd = () => { r = (r * 16807) % 2147483647; return r / 2147483647; };
+  for (let j = 0; j < MEAD.nz; j++) for (let i = 0; i < MEAD.nx; i++) {
+    const q = j * MEAD.nx + i, x = MEAD.x0 + i * s, z = MEAD.z0 + j * s; for (let k = 0; k < 4; k++) MEAD.jit[q * 4 + k] = rnd();
+    MEAD.ok[q] = inLawn(x, z, 0.08) && !onPath(x, z) && !bl.some(([t, bx, bz, a, b]) => (t === 'r' ? Math.abs(x - bx) < a - 0.06 && Math.abs(z - bz) < b - 0.06 : Math.hypot(x - bx, z - bz) < a)) ? 1 : 0;
+  }
+  // gespeicherten Stand übernehmen, sonst: vor gut einer Woche zuletzt gemäht, mit etwas Streuung
+  const now = absDay(), sv = st.meadow; let got = false;
+  if (sv && sv.n === N) { const c = sv.c.split('.'), w = sv.w; if (c.length === N && w.length === N) { for (let q = 0; q < N; q++) { const v = parseInt(c[q], 36), u = parseInt(w[q], 36); MEAD.cut[q] = Number.isFinite(v) ? Math.min(now, sv.a + v / 10) : now - 9; MEAD.wear[q] = Number.isFinite(u) ? Math.min(1, u / 35) : 0; } got = true; } }
+  if (!got) for (let q = 0; q < N; q++) MEAD.cut[q] = now - 6 - MEAD.jit[q * 4] * 6;
+  MEAD.n = 0; for (let q = 0; q < N; q++) MEAD.n += MEAD.ok[q];
+  if (MEAD.mesh) { scene.remove(MEAD.mesh); MEAD.mesh.dispose(); } if (MEAD.fl) { scene.remove(MEAD.fl); MEAD.fl.dispose(); }
+  MEAD.mesh = new THREE.InstancedMesh(tuftGeo, tuftMat, MEAD.n * 2); MEAD.mesh.frustumCulled = false; scene.add(MEAD.mesh);
+  MEAD.fl = new THREE.InstancedMesh(flowGeo, flowMat, MEAD.n); MEAD.fl.frustumCulled = false; scene.add(MEAD.fl);
+  for (let q = 0, k = 0; q < N; q++) if (MEAD.ok[q]) { MEAD.fl.setColorAt(k, new THREE.Color(FLC[Math.floor(MEAD.jit[q * 4 + 3] * FLC.length)])); k++; }
+  // Trampelpfade: weiche, erdige Flecken unter dem Gras
+  if (!MEAD.ovC) { MEAD.ovC = document.createElement('canvas'); MEAD.ovT = new THREE.CanvasTexture(MEAD.ovC); MEAD.ovT.magFilter = THREE.LinearFilter; MEAD.ovT.minFilter = THREE.LinearFilter; }
+  MEAD.ovC.width = MEAD.nx; MEAD.ovC.height = MEAD.nz; MEAD.ovT.needsUpdate = true;
+  if (MEAD.ov) { scene.remove(MEAD.ov); MEAD.ov.geometry.dispose(); }
+  MEAD.ov = new THREE.Mesh(new THREE.PlaneGeometry(MEAD.nx * s, MEAD.nz * s), new THREE.MeshLambertMaterial({ map: MEAD.ovT, transparent: true, depthWrite: false }));
+  MEAD.ov.rotation.x = -Math.PI / 2; MEAD.ov.position.set(MEAD.x0 - s / 2 + MEAD.nx * s / 2, 0.0015, MEAD.z0 - s / 2 + MEAD.nz * s / 2); scene.add(MEAD.ov);
+  MEAD.dirty = true; MEAD.ovDirty = true;
+};
+const mObj = new THREE.Object3D(), mCol = new THREE.Color(), mGreen = new THREE.Color(0x6f9e4c), mTall = new THREE.Color(0xcfc27c), mDry = new THREE.Color(0x9a8a5a);
+// Größe, Neigung und Farbe aller Büschel neu setzen (nur wenn sich etwas geändert hat)
+const meadowDraw = () => {
+  const now = absDay(), dd = Math.floor(st.day), s = MEAD.s, base = lawnMats[0].color, bloom = dd > 115 && dd < 265, snow = wxNow.cover > 0.3;
+  let k = 0, f = 0;
+  for (let q = 0; q < MEAD.ok.length; q++) {
+    if (!MEAD.ok[q]) continue;
+    const i = q % MEAD.nx, j = (q - i) / MEAD.nx, x = MEAD.x0 + i * s, z = MEAD.z0 + j * s, J = MEAD.jit, w = MEAD.wear[q], H = grassH(q, now), h = (0.014 + 0.12 * H) * (1 - 0.8 * w) * (snow ? 0.4 : 1);
+    for (let t = 0; t < 2; t++) {
+      const jx = (J[q * 4 + t] - 0.5) * s * 0.9, jz = (J[q * 4 + 1 + t] - 0.5) * s * 0.9;
+      mObj.position.set(x + jx, 0, z + jz); mObj.rotation.set(w * 0.9 * (J[q * 4 + 2] - 0.5), J[q * 4 + 2] * 6.28 + t, w * 0.9 * (J[q * 4 + 3] - 0.5)); mObj.scale.set(0.1 + 0.04 * H, h * (0.8 + 0.4 * J[q * 4 + t]), 0.1 + 0.04 * H); mObj.updateMatrix(); MEAD.mesh.setMatrixAt(k, mObj.matrix);
+      mCol.copy(base).lerp(mGreen, 0.3 + 0.15 * H).multiplyScalar(0.98 + 0.12 * J[q * 4 + 3 - t]); if (H > 0.55) mCol.lerp(mTall, (H - 0.55) * 0.9); if (w > 0.3) mCol.lerp(mDry, (w - 0.3) * 0.5); MEAD.mesh.setColorAt(k, mCol); k++;
+    }
+    const on = bloom && H > 0.5 && w < 0.3 && J[q * 4 + 2] < 0.2 + (H - 0.5) * 0.5;
+    mObj.position.set(x + (J[q * 4] - 0.5) * s * 0.9, h * 0.95, z + (J[q * 4 + 1] - 0.5) * s * 0.9); mObj.rotation.set(0, 0, 0); mObj.scale.setScalar(on ? 0.8 + 0.5 * J[q * 4 + 1] : 0.0001); mObj.updateMatrix(); MEAD.fl.setMatrixAt(f++, mObj.matrix);
+  }
+  MEAD.mesh.instanceMatrix.needsUpdate = true; if (MEAD.mesh.instanceColor) MEAD.mesh.instanceColor.needsUpdate = true; MEAD.fl.instanceMatrix.needsUpdate = true; if (MEAD.fl.instanceColor) MEAD.fl.instanceColor.needsUpdate = true;
+  MEAD.dirty = false;
+};
+const meadowOverlay = () => {
+  const g = MEAD.ovC.getContext('2d'), img = g.createImageData(MEAD.nx, MEAD.nz), D = img.data;
+  for (let q = 0; q < MEAD.wear.length; q++) { const w = MEAD.wear[q]; D[q * 4] = 150; D[q * 4 + 1] = 126; D[q * 4 + 2] = 84; D[q * 4 + 3] = Math.round(255 * Math.min(0.6, Math.max(0, w - 0.08) * 0.9)); }
+  g.putImageData(img, 0, 0); MEAD.ovT.needsUpdate = true; MEAD.ovDirty = false;
+};
+const mIdx = (x, z) => { const i = Math.round((x - MEAD.x0) / MEAD.s), j = Math.round((z - MEAD.z0) / MEAD.s); return i < 0 || j < 0 || i >= MEAD.nx || j >= MEAD.nz ? -1 : j * MEAD.nx + i; };
+const mAround = (x, z, r, fn) => { const n = Math.ceil(r / MEAD.s); const i0 = Math.round((x - MEAD.x0) / MEAD.s), j0 = Math.round((z - MEAD.z0) / MEAD.s); for (let j = j0 - n; j <= j0 + n; j++) for (let i = i0 - n; i <= i0 + n; i++) { if (i < 0 || j < 0 || i >= MEAD.nx || j >= MEAD.nz) continue; const d = Math.hypot(MEAD.x0 + i * MEAD.s - x, MEAD.z0 + j * MEAD.s - z); if (d <= r) fn(j * MEAD.nx + i, d); } };
+// Figur läuft: Gras unter den Füßen wird platt; mit dem Mäher wird gemäht
+let mPrev = null, mSave = 0, mDrawT = 0;
+const meadowStep = (t) => {
+  if (!MEAD.mesh) return; const x = FIG.x, z = FIG.z;
+  if (mPrev && st.speed < 1) { const d = Math.hypot(x - mPrev[0], z - mPrev[1]); if (d > 0.002 && d < 0.5) {
+    mAround(x, z, 0.13, (q, r) => { MEAD.wear[q] = Math.min(1, MEAD.wear[q] + d * (r < 0.08 ? 1.2 : 0.6)); }); MEAD.ovDirty = true; MEAD.dirty = true;
+    if (FIG.carry === 'maeher' && FIG.mow) { const now = absDay(); mAround(x, z, 0.34, (q) => { MEAD.cut[q] = now; }); } } }
+  mPrev = [x, z];
+};
+// neuer Tag: platt getretenes Gras richtet sich langsam wieder auf (im Winter kaum)
+const meadowDay = (n) => { const dd = Math.floor(st.day), k = Math.pow(dd > 80 && dd < 300 ? 0.93 : 0.985, Math.min(60, n)); for (let q = 0; q < MEAD.wear.length; q++) MEAD.wear[q] *= k; MEAD.dirty = true; MEAD.ovDirty = true; };
+const meadowAvg = () => { if (!MEAD.mesh || !MEAD.n) return 0; const now = absDay(); let s = 0; for (let q = 0; q < MEAD.ok.length; q++) if (MEAD.ok[q]) s += grassH(q, now); return s / MEAD.n; };
+const meadowWear = () => { if (!MEAD.mesh) return 0; let n = 0; for (let q = 0; q < MEAD.wear.length; q++) if (MEAD.ok[q] && MEAD.wear[q] > 0.3) n++; return n; };
+const meadowPack = () => { const N = MEAD.cut.length; let a = Infinity; for (let q = 0; q < N; q++) a = Math.min(a, MEAD.cut[q]); a = Math.floor(a); const c = new Array(N), w = new Array(N); for (let q = 0; q < N; q++) { c[q] = Math.max(0, Math.round((MEAD.cut[q] - a) * 10)).toString(36); w[q] = Math.round(MEAD.wear[q] * 35).toString(36); } st.meadow = { n: N, a, c: c.join('.'), w: w.join('') }; };
+const meadowTick = (t) => {
+  const on = isCozy(); if (!on) { if (MEAD.mesh) { MEAD.mesh.visible = MEAD.fl.visible = MEAD.ov.visible = false; } return; }
+  if (t > MEAD.chk) { MEAD.chk = t + 1500; meadowBuild(); }
+  MEAD.mesh.visible = MEAD.fl.visible = MEAD.ov.visible = !st.roots;
+  const d = Math.floor(absDay()); if (MEAD.lastD < 0) MEAD.lastD = d; else if (d !== MEAD.lastD) { if (d > MEAD.lastD) meadowDay(d - MEAD.lastD); else for (let q = 0; q < MEAD.cut.length; q++) MEAD.cut[q] += d - MEAD.lastD; MEAD.lastD = d; MEAD.dirty = true; } // zurückgedreht: Wiese bleibt, wie sie war
+  meadowStep(t);
+  if (MEAD.dirty && t > mDrawT) { mDrawT = t + 120; meadowDraw(); }
+  if (MEAD.ovDirty) meadowOverlay();
+  if (t > mSave) { mSave = t + 4000; meadowPack(); }
+};
+// Mähen: Bahnen quer über die Wiese, abwechselnd hin und zurück
+const mowLanes = () => {
+  const out = [], s = MEAD.s, step = 0.6; let dir = 1;
+  for (let z = MEAD.z0 + 0.25; z < MEAD.z0 + MEAD.nz * s - 0.2; z += step) {
+    let a = null, b = null; for (let i = 0; i < MEAD.nx; i++) { const q = mIdx(MEAD.x0 + i * s, z); if (q >= 0 && MEAD.ok[q]) { if (a == null) a = i; b = i; } }
+    if (a == null) continue; const xa = MEAD.x0 + a * s, xb = MEAD.x0 + b * s; out.push(dir > 0 ? [xa, z] : [xb, z], dir > 0 ? [xb, z] : [xa, z]); dir = -dir;
+  }
+  return out;
+};
+const mowAll = () => { const now = absDay(); for (let q = 0; q < MEAD.cut.length; q++) MEAD.cut[q] = now; MEAD.dirty = true; };
+const startMow = () => {
+  if (!isCozy() || !MEAD.mesh) return false;
+  if (st.speed >= 1) { mowAll(); renderPanel(); return true; }
+  FIG.ia = null; FIG.mow = mowLanes(); if (st.lvl !== 'garden') goGarden();
+  return true;
+};
+const MOWH = 0.55; // ab dieser mittleren Höhe schlägt die Figur das Mähen vor
+const mowCard = () => (isCozy() && MEAD.mesh && !FIG.mow && st.guide == null && meadowAvg() > MOWH ? '<div class="czCard mow"><span class="czIco">' + mowIco + '</span><p>Die Wiese ist hoch.<small>Mähen oder als Blumenwiese stehen lassen</small></p><button class="czGo" data-act="czMow">Mähen</button></div>' : '');
+const mowIco = '<svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path d="M4 26c2-6 3-12 3-16M9 26c1-5 3-9 6-12M14 26c0-4 1-8 1-13M19 26c1-5 3-8 6-10M24 26c0-3 1-6 3-8" stroke="#6f9a4e" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="15" cy="12" r="2.4" fill="#f2c14e"/><circle cx="25" cy="15" r="2" fill="#fff"/></svg>';
+ACT.czMow = () => { if (startMow()) renderPanel(); };
 // ---------- Erste Schritte: kurze Tour ----------
 const TOUR = [
   ['#stage', 'Das ist dein Garten', 'Ziehen dreht und kippt die Ansicht, Mausrad oder zwei Finger zoomen. Ein Beet antippen geht hinein, doppelt tippen geht ganz nah an eine Pflanze.'],
@@ -5728,7 +6204,7 @@ ACT.tour = () => (isCozy() ? ACT.guide() : tourStart(false));
 // ---------- Größe, Schleife ----------
 const resize = () => { const r = stageEl.getBoundingClientRect(); vp.w = Math.max(1, r.width); vp.h = Math.max(1, r.height); R.setSize(vp.w, vp.h, false); cubeSize(); layoutBars(); };
 const ro = new ResizeObserver(resize); ro.observe(stageEl);
-let last = performance.now(), lastSave = performance.now(), lastCal = performance.now();
+let lifeErr = 0, last = performance.now(), lastSave = performance.now(), lastCal = performance.now();
 const loop = (now) => {
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
   if (anim) { const t = Math.min(1, (now - anim.t0) / anim.dur), e = 1 - Math.pow(1 - t, 3); ['az', 'el', 'ppm', 'tx', 'ty', 'tz'].forEach((k) => { st[k] = anim.from[k] + (anim.to[k] - anim.from[k]) * e; }); if (t >= 1) anim = null; applyCam(); }
@@ -5739,6 +6215,7 @@ const loop = (now) => {
   if (st.realCal && now - lastCal > 30000) { lastCal = now; syncCal(false); }
   // Figur und Sprechblase sind reine Darstellung: ein Fehler dort darf die Zeit nie anhalten
   animCritters(now); animWeather(now, dt); try { figTick(now, dt); bubbleTick(now); } catch { chr.visible = false; chrTool.visible = false; bubble.hidden = true; }
+  try { lifeTick(now, dt); } catch (e) { if (!lifeErr++) console.error(e); }
   try { animFauna(now, dt); } catch (e) { if (!faunaErr++) console.error(e); faunaG.visible = false; } sndTick(now); R.setClearColor(0x000000, 0); R.render(scene, cam); renderCube(); placeOverlay();
   requestAnimationFrame(loop);
 };
@@ -5759,6 +6236,9 @@ if (st.tour === 0 && !HOT.st && awayFrom == null) setTimeout(() => tourStart(tru
 const yfs = (c) => c.yf.map((v) => v.toFixed(2)).join('/');
 window.__st = st; window.__anim = (o) => animTo(o, 1); window.__fig = () => ({ x: FIG.x, z: FIG.z, n: FIG.path.length, end: FIG.path[FIG.path.length - 1], vis: chr.visible });
 window.__api = {
+  life: () => ({ ia: FIG.ia && FIG.ia.k, carry: FIG.carry, jacket: FIG.jacket, mow: FIG.mow ? FIG.mow.length : null, thought: lastThought, say: sayTxt, meadow: meadowAvg(), wear: meadowWear(), grass: MEAD.n, follow: !!st.follow, watch: !!st.watch, fig: [FIG.x, FIG.z], cam: [st.tx, st.tz], rainWear: rainWear(), music: !!st.music, sound: !!st.sound, ac: AC ? AC.state : null, step: MUS.step }),
+  chrImg: (pose, f, ex, tool, m) => { const c = document.createElement('canvas'); c.width = CW; c.height = CH; const g = c.getContext('2d'); g.drawImage(texChr(pose, f, false, false, ex).image, 0, 0); if (tool) g.drawImage(texTool(tool, m || 'carry').image, 0, 0); return c.toDataURL(); },
+  figSet: (o) => { Object.assign(FIG, o); if (o.ia) FIG.ia.t0 = performance.now(); }, mow: () => startMow(), think: () => { thinkT = 1; sayUntil = 0; }, sayV: (k) => sayV(k), says: () => Object.fromEntries(Object.entries(SAYS).map(([k, v]) => [k, v.length])), meadowDbg: () => { const now = absDay(); let i = MEAD.ok.indexOf(1); return [now, MEAD.cut[i], MEAD.lastD, st.day, st.year]; }, meadowSet: (h) => { const now = absDay(); for (let q = 0; q < MEAD.cut.length; q++) MEAD.cut[q] = now - h; MEAD.dirty = true; },
   chrDraw: { CW, CH, CHR, CHR0, draw: drawChr, tool: drawTool, BIGT }, // für Tests der Figur und ihrer Werkzeuge
   carry: () => FIG.carry,
   // Tiere: alle Bilder, Zustand der Katze und was gerade zu sehen ist (für Tests)

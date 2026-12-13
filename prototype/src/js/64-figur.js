@@ -8,13 +8,15 @@ const HATFIT = { kurz: 1, bob: 1.04, lang: 1.03, zopf: 1, locken: 1.12, dutt: 1,
 // Ebenen: Haar hinten → Körper → Kopf → Pony → Hut. Jeder Hut schneidet das Haar oberhalb seiner Kante ab,
 // damit nichts durch ihn hindurchragt; die Hutgröße folgt dem Haarvolumen.
 // pose: idle | walk | kneel | water | basket; f: Bild 0–3 (im Stand: Atmen); back: von hinten; blink: Augen zu
-const drawChr = (g, ch, pose, f, back, blink) => {
+const drawChr = (g, ch, pose, f, back, blink, ex) => {
+  ex = ex || {}; // ex.jacket: Regenjacke; ex.hold: 'schirm' (Arm hält den Schirm) oder 'push' (Mäher schieben)
   g.save(); g.translate((CW - 160) / 2, 0); // gezeichnet wird auf 160 px Breite, mittig
-  const skin = CHR.skin[ch.skin], hairC = CHR.hairC[ch.hairC], top = CHR.top[ch.top], pants = CHR.pantsC[ch.pantsC], boots = CHR.boots[ch.boots];
+  const skin = CHR.skin[ch.skin], hairC = CHR.hairC[ch.hairC], top = ex.jacket ? '#e2b13c' : CHR.top[ch.top], pants = CHR.pantsC[ch.pantsC], boots = CHR.boots[ch.boots];
   const hs = CHR.hair[ch.hair], hat = ch.hat, fit = HATFIT[hs];
   const ph = f / 4 * Math.PI * 2, walk = pose === 'walk', sw = walk ? Math.sin(ph) : 0, bob = walk ? -Math.abs(Math.cos(ph)) * 4 : pose === 'idle' ? (f % 2) * 1.2 : 0;
   const kneel = pose === 'kneel', low = kneel ? 42 : 0, cx = 80, by = bob + low;
-  const tn = back ? -3 : 4; // leichte Dreivierteldrehung in Blickrichtung
+  // leichte Dreivierteldrehung in Blickrichtung; beim Umschauen dreht sich der Kopf weiter oder schaut nach oben
+  const look = pose === 'look', tn = back ? -3 : look ? [11, -7, 4, 4][f] : pose === 'phone' ? 2 : 4, eyeUp = look && f === 2 ? -3 : pose === 'phone' || pose === 'scrape' ? 3 : 0;
   const rr = (x, y, w, h, r, col) => { g.fillStyle = col; g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.fill(); };
   const circ = (x, y, r, col) => { g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
   const ell = (x, y, a, b, col, a0, a1) => { g.fillStyle = col; g.beginPath(); g.ellipse(x, y, a, b, 0, a0 || 0, a1 == null ? 7 : a1); g.fill(); };
@@ -133,10 +135,11 @@ const drawChr = (g, ch, pose, f, back, blink) => {
   if (!back) clipHair(hairBehind);
   // Beine und Stiefel (Spitze zeigt in Blickrichtung)
   const boot = (x, y, col) => { rr(x, y, 24, 22, 9, col); rr(x + (back ? -2 : 6), y + 10, 24, 12, 6, col); g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(x + 2, y + 18, 26, 4); };
+  const scr = pose === 'scrape' ? [0, 9, 15, 7][f] : 0; // mit dem Fuß scharren
   if (kneel) {
     rr(cx - 26, 188, 52, 22, 10, pants); boot(cx - 32, 206, boots); boot(cx + 4, 208, shade(boots, 0.85));
   } else {
-    [-1, 1].forEach((s) => { const o = s * sw * 9, lift = walk && s * sw > 0.3 ? -5 : 0, x = cx + s * 12 - 10 + o, far = s < 0;
+    [-1, 1].forEach((s) => { const o = s * sw * 9 + (s > 0 ? scr : 0), lift = walk && s * sw > 0.3 ? -5 : s > 0 && scr > 8 ? -4 : 0, x = cx + s * 12 - 10 + o, far = s < 0;
       rr(x, 150 + by, 20, 58 + lift, 8, far ? shade(pants, 0.88) : pants); boot(x - 3, 206 + by + lift, far ? shade(boots, 0.85) : boots); });
   }
   if (back) clipHair(hairBehind);
@@ -150,15 +153,21 @@ const drawChr = (g, ch, pose, f, back, blink) => {
   if (pose === 'water') angs = [[0.15, 44], [1.25, 40]];
   else if (pose === 'basket') angs = [[0.55, 40], [0.55, 40]];
   else if (kneel) angs = [[0.6, 46], [0.5, 48]];
+  else if (pose === 'stretch') angs = f ? [[2.55, 46], [2.55, 46]] : [[2.8, 46], [2.8, 46]];
+  else if (pose === 'phone') angs = [[0.2, 46], [-1.15, 27]];
+  else if (ex.hold === 'push') angs = [[-0.95, 44], [0.95, 44]];
   else angs = [[0.16 - sw * 0.45, 46], [0.16 + sw * 0.45, 46]];
+  if (ex.hold === 'schirm' && !kneel && pose !== 'water' && pose !== 'basket') angs[1] = [2.55, 40];
   arm(-1, angs[0][0], angs[0][1]);
   // Rumpf mit Muster und Schattenseite
   g.save(); g.beginPath(); g.moveTo(cx - 29 + 20, ty); g.arcTo(cx + 29, ty, cx + 29, ty + 64, 20); g.arcTo(cx + 29, ty + 64, cx - 29, ty + 64, 10); g.arcTo(cx - 29, ty + 64, cx - 29, ty, 10); g.arcTo(cx - 29, ty, cx + 29, ty, 20); g.closePath();
   g.fillStyle = top; g.fill(); g.clip();
-  if (ch.pattern === 'streifen') { g.fillStyle = shade(top, 1.25); for (let y = ty + 6; y < ty + 64; y += 12) g.fillRect(cx - 30, y, 60, 5); }
-  if (ch.pattern === 'karo') { g.fillStyle = 'rgba(0,0,0,0.13)'; for (let y = ty + 4; y < ty + 64; y += 14) g.fillRect(cx - 30, y, 60, 6); for (let x = cx - 26; x < cx + 30; x += 14) g.fillRect(x, ty, 6, 64); }
+  if (ex.jacket) { g.fillStyle = 'rgba(0,0,0,0.08)'; g.fillRect(cx - 30, ty + 30, 60, 3); }
+  else if (ch.pattern === 'streifen') { g.fillStyle = shade(top, 1.25); for (let y = ty + 6; y < ty + 64; y += 12) g.fillRect(cx - 30, y, 60, 5); }
+  if (ch.pattern === 'karo' && !ex.jacket) { g.fillStyle = 'rgba(0,0,0,0.13)'; for (let y = ty + 4; y < ty + 64; y += 14) g.fillRect(cx - 30, y, 60, 6); for (let x = cx - 26; x < cx + 30; x += 14) g.fillRect(x, ty, 6, 64); }
   g.fillStyle = 'rgba(0,0,0,0.10)'; g.fillRect(cx + 15, ty, 20, 64);
   g.restore();
+  if (!back && ex.jacket) { g.strokeStyle = shade(top, 0.75); g.lineWidth = 2; g.beginPath(); g.moveTo(cx + 2, ty + 4); g.lineTo(cx + 2, ty + 62); g.stroke(); [16, 32].forEach((y) => circ(cx + 8, ty + y, 2.4, shade(top, 0.7))); }
   if (!back) { g.fillStyle = shade(top, 1.12); g.beginPath(); g.moveTo(cx - 12, ty + 1); g.lineTo(cx, ty + 12); g.lineTo(cx + 12, ty + 1); g.closePath(); g.fill(); }
   // Hose / Latz
   if (ch.pants === 'latz') {
@@ -189,14 +198,15 @@ const drawChr = (g, ch, pose, f, back, blink) => {
   circ(cx, hy, hr, skin);
   if (!back) {
     // Gesicht
-    const ex = cx + tn, ey = hy + 7;
-    if (blink) { g.strokeStyle = '#2b2320'; g.lineWidth = 2.6; g.lineCap = 'round'; [-12, 12].forEach((d) => { g.beginPath(); g.arc(ex + d, ey - 1, 4, 0.2, Math.PI - 0.2); g.stroke(); }); }
+    const ex = cx + tn, ey = hy + 7 + eyeUp, sleepy = pose === 'stretch';
+    if (blink || sleepy) { g.strokeStyle = '#2b2320'; g.lineWidth = 2.6; g.lineCap = 'round'; [-12, 12].forEach((d) => { g.beginPath(); g.arc(ex + d, ey - 1, 4, 0.2, Math.PI - 0.2); g.stroke(); }); }
     else [-12, 12].forEach((d) => { circ(ex + d, ey, 4.2, '#2b2320'); circ(ex + d + 1.3, ey - 1.6, 1.4, '#ffffff'); });
     g.strokeStyle = hs === 'glatze' ? shade(skin, 0.7) : hairD; g.lineWidth = 2.4; g.lineCap = 'round';
     [-12, 12].forEach((d) => { g.beginPath(); g.moveTo(ex + d - 5, ey - 9 + (d < 0 ? 0.5 : 0)); g.quadraticCurveTo(ex + d, ey - 12, ex + d + 5, ey - 9); g.stroke(); });
     g.fillStyle = 'rgba(230,110,100,0.32)'; g.beginPath(); g.ellipse(ex - 21, hy + 17, 6.5, 4.5, 0, 0, 7); g.ellipse(ex + 21, hy + 17, 6.5, 4.5, 0, 0, 7); g.fill();
     ell(ex + 2, hy + 13, 3.2, 2.4, shade(skin, 0.86));
-    g.strokeStyle = '#7a3b2a'; g.lineWidth = 2.6; g.beginPath(); g.arc(ex, hy + 16, 5.5, 0.3, Math.PI - 0.3); g.stroke();
+    if (sleepy) ell(ex, hy + 19, 5, f ? 6.5 : 4, '#7a3b2a'); // Gähnen
+    else { g.strokeStyle = '#7a3b2a'; g.lineWidth = 2.6; g.beginPath(); g.arc(ex, hy + 16, 5.5, 0.3, Math.PI - 0.3); g.stroke(); }
     if (ch.extra === 'sommersprossen') { g.fillStyle = shade(skin, 0.72); [[-24, 12], [-20, 15], [-17, 11], [17, 11], [20, 15], [24, 12]].forEach(([dx, dy]) => { g.beginPath(); g.arc(ex + dx, hy + dy, 1.3, 0, 7); g.fill(); }); }
     if (ch.extra === 'brille') { g.strokeStyle = '#3a2a22'; g.lineWidth = 2.2; [-12, 12].forEach((d) => { g.beginPath(); g.arc(ex + d, ey, 8, 0, 7); g.stroke(); }); g.beginPath(); g.moveTo(ex - 4, ey - 1); g.lineTo(ex + 4, ey - 1); g.stroke(); }
   }
@@ -204,15 +214,19 @@ const drawChr = (g, ch, pose, f, back, blink) => {
   clipHair(hairCap);
   clipHair(hairOver);
   hatFront();
+  // Handy vor der Brust (nach dem Kopf gezeichnet, damit das Kinn es nicht verdeckt)
+  if (pose === 'phone' && !back) { const [hx, hy2] = hand; rr(hx - 8, hy2 - 22, 15, 24, 3, '#2f3a40'); rr(hx - 6, hy2 - 20, 11, 18, 2, f ? '#bfe3f0' : '#8fc4d8'); circ(hx - 1, hy2 + 1, 7, skin); }
+  // Kapuze der Regenjacke (nur ohne festen Hut)
+  if (ex.jacket && (hat === 'keiner' || hat === 'kranz')) { g.strokeStyle = shade(top, 0.92); g.lineWidth = 11; g.lineCap = 'round'; g.beginPath(); g.arc(cx, hy + 2, hr + 4, Math.PI * 0.82, Math.PI * 2.18); g.stroke(); g.strokeStyle = shade(top, 0.78); g.lineWidth = 2; g.beginPath(); g.arc(cx, hy + 2, hr - 1, Math.PI * 0.9, Math.PI * 2.1); g.stroke(); }
   g.restore();
 };
 // Texturen je Pose und Bild, neu bei geändertem Aussehen
 let chrTex = {}, chrKey = '';
 const chrNow = () => (st.chr ? Object.assign({}, CHR0, st.chr) : CHR0);
-const texChr = (pose, f, back, blink) => {
+const texChr = (pose, f, back, blink, ex) => {
   const key = JSON.stringify(chrNow()); if (key !== chrKey) { Object.values(chrTex).forEach((t) => t.dispose()); chrTex = {}; chrKey = key; }
-  const k = pose + f + (back ? 'b' : 'f') + (blink ? 'z' : ''); if (chrTex[k]) return chrTex[k];
-  return (chrTex[k] = spriteTex(CW, CH, (g) => drawChr(g, chrNow(), pose, f, back, blink)));
+  const k = pose + f + (back ? 'b' : 'f') + (blink ? 'z' : '') + (ex && ex.jacket ? 'j' : '') + (ex && ex.hold || ''); if (chrTex[k]) return chrTex[k];
+  return (chrTex[k] = spriteTex(CW, CH, (g) => drawChr(g, chrNow(), pose, f, back, blink, ex)));
 };
 // senkrechte Fläche, die sich nur um die Hochachse zur Kamera dreht: so verdecken Beete die Figur richtig
 const chrGeo = new THREE.PlaneGeometry(1, 1); chrGeo.translate(0, 0.5, 0);
@@ -221,7 +235,6 @@ const chr = new THREE.Mesh(chrGeo, chrM); chr.visible = false; scene.add(chr);
 // ---------- Große Werkzeuge: holt die Figur aus dem Schuppen (die Gießkanne an der Regentonne) ----------
 // Reine Darstellung: die Arbeit ist über CMD schon erledigt, der Gang zum Schuppen ändert nichts an der Rechnung.
 const BIGT = { comp: 'spaten', turn: 'gabel', clear: 'gabel', pile: 'rechen', fleece: 'vlies', roof: 'vlies', nest: 'kasten', water: 'kanne', Tcut: 'leiter', Tpick: 'leiter', Tthin: 'leiter', Tmumien: 'leiter', Tmonilia: 'leiter', Trake: 'rechen', TfleeceT: 'vlies', TwaterT: 'kanne', Thotel: 'kasten', Tnest: 'kasten' };
-const TOOLN = { leiter: 'Erst die Leiter aus dem Schuppen.', spaten: 'Den Spaten holen.', gabel: 'Die Grabgabel holen.', rechen: 'Den Rechen holen.', vlies: 'Das Vlies liegt im Schuppen.', kasten: 'Den Kasten aus dem Schuppen holen.', kanne: 'Erst die Kanne an der Tonne füllen.' };
 const toolSpot = (k) => (k === 'kanne' ? { x: BARREL.x - 0.05, z: BARREL.z + 0.5 } : { x: SHED.x - 0.18, z: SHED.z + 0.9 });
 const drawTool = (g, k, m) => {
   g.save(); g.translate((CW - 160) / 2, 0); const cx = 80, lean = m === 'lean';
@@ -245,6 +258,21 @@ const drawTool = (g, k, m) => {
   } else if (k === 'kasten') {
     const x = lean ? cx + 40 : cx - 16, y = lean ? 198 : 126;
     rr(x, y, 32, 32, 4, '#a8794a'); g.fillStyle = '#8a5f36'; g.beginPath(); g.moveTo(x - 4, y + 2); g.lineTo(x + 16, y - 12); g.lineTo(x + 36, y + 2); g.closePath(); g.fill(); g.fillStyle = '#3e2e20'; g.beginPath(); g.arc(x + 16, y + 14, 5, 0, 7); g.fill();
+  } else if (k === 'schirm') { // offen über dem Kopf, beim Arbeiten zugeklappt angelehnt
+    const red = '#d4573f', redL = '#ea7a5e', cream = '#f6efe2';
+    if (lean) { line(cx + 62, 108, cx + 58, 228, 3, '#6b4a2e'); g.fillStyle = red; g.beginPath(); g.moveTo(cx + 61, 116); g.quadraticCurveTo(cx + 72, 160, cx + 60, 206); g.quadraticCurveTo(cx + 52, 160, cx + 61, 116); g.fill(); g.strokeStyle = '#6b4a2e'; g.lineWidth = 3; g.beginPath(); g.arc(cx + 66, 108, 5, Math.PI, Math.PI * 2.1); g.stroke(); }
+    else {
+      line(cx + 47, 86, cx + 38, 16, 3, '#6b4a2e');
+      const ox = cx + 36, oy = 34, rx = 64, ry = 28; g.fillStyle = red; g.beginPath(); g.moveTo(ox - rx, oy);
+      g.ellipse(ox, oy, rx, ry, 0, Math.PI, Math.PI * 2); for (let q = 4; q >= 0; q--) { const x0 = ox - rx + q * rx * 2 / 5; g.quadraticCurveTo(x0 + rx / 5, oy - 9, x0, oy); } g.fill();
+      g.fillStyle = redL; g.beginPath(); g.moveTo(ox, oy - ry); g.quadraticCurveTo(ox - 18, oy - 10, ox - rx * 0.4, oy - 3); g.quadraticCurveTo(ox - rx * 0.2, oy - 8, ox, oy - 5); g.quadraticCurveTo(ox + rx * 0.2, oy - 8, ox + rx * 0.4, oy - 3); g.quadraticCurveTo(ox + 18, oy - 10, ox, oy - ry); g.fill();
+      g.fillStyle = cream; g.beginPath(); g.arc(ox, oy - ry - 2, 4, 0, 7); g.fill();
+    }
+  } else if (k === 'maeher') { // Spindelmäher: vor der Figur geschoben oder abgestellt
+    const x = lean ? cx + 70 : cx + 96, y = 214;
+    line(lean ? cx + 56 : cx + 62, lean ? 128 : 136, x, y, 4.5, '#6f7a76'); line(lean ? cx + 50 : cx + 56, lean ? 130 : 138, lean ? cx + 62 : cx + 68, lean ? 126 : 134, 6, '#3f4a46');
+    rr(x - 22, y - 6, 44, 14, 6, '#5e8a6e'); for (let o = -16; o <= 16; o += 8) line(x + o, y - 4, x + o + 4, y + 6, 1.6, '#c9d6cf');
+    g.fillStyle = '#3c3a36'; g.beginPath(); g.arc(x - 18, y + 8, 10, 0, 7); g.fill(); g.fillStyle = '#c8c2b0'; g.beginPath(); g.arc(x - 18, y + 8, 3.5, 0, 7); g.fill();
   } else if (k === 'kanne') {
     const x = lean ? cx + 40 : cx + 22, y = lean ? 206 : 150;
     rr(x, y, 30, 24, 6, '#5f9a8a'); rr(x, y, 30, 6, 3, '#78b2a2'); line(x + 26, y + 12, x + 42, y - 2, 5, '#5f9a8a'); g.strokeStyle = '#4c8072'; g.lineWidth = 3.5; g.beginPath(); g.arc(x + 15, y + 2, 10, Math.PI, 0); g.stroke();
@@ -257,21 +285,22 @@ const toolTx = {};
 const texTool = (k, m) => toolTx[k + m] || (toolTx[k + m] = spriteTex(CW, CH, (g) => drawTool(g, k, m)));
 const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CHRH = 0.7; // Höhe in Metern: klein und rund, passend zu den Beeten
-const FIG = { x: 0, z: 0, path: [], face: 1, back: false, pose: 'idle', t: 0, goal: '', look: null, act: null, queue: null, ripeT: 0, idle: 0, slow: false, blink: 0, carry: null };
+const FIG = { x: 0, z: 0, path: [], face: 1, back: false, pose: 'idle', t: 0, goal: '', look: null, act: null, queue: null, ripeT: 0, idle: 0, slow: false, blink: 0, carry: null, jacket: false, ia: null, mow: null, iaT: 0, walked: 0 };
 // Arbeit zeigen: hinlaufen, dann die passende Haltung. Die Wirkung kam vorher schon über CMD.
 // what: Art der Arbeit (für große Werkzeuge: erst zum Schuppen, beim schnellen Vorspulen nicht)
 let figRec = null; // Rundgang: Arbeiten erst sammeln, dann nacheinander zeigen
 const figDo = (target, pose, line, fx, what) => {
   if (!isCozy()) return; if (figRec) { figRec.push([target, pose, line, fx, what]); return; } FIG.slow = false;
   const tool = BIGT[what] || null;
-  if (tool && FIG.carry !== tool && target && st.speed < 1) { const at = toolSpot(tool); walkTo(at.x, at.z); FIG.queue = { fetch: tool, target, pose, line, fx }; say(TOOLN[tool], 2400); }
-  else { if (tool) FIG.carry = tool; if (target) walkTo(target.x, target.z, target); FIG.queue = { pose, line, fx }; }
+  if (tool && FIG.carry !== tool && target && st.speed < 1) { const at = toolSpot(tool); walkTo(at.x, at.z); FIG.queue = { fetch: tool, target, pose, line, fx, what }; say(sayV('tool_' + tool), 2400); }
+  else { if (tool) FIG.carry = tool; if (target) walkTo(target.x, target.z, target); FIG.queue = { pose, line, fx, what }; }
+  FIG.ia = null; FIG.mow = null;
   if (target) camFollow(); if (st.chrAuto) setTimeout(chrOffer, 2600);
 };
 // Kamera zeigt die Arbeit: im ganzen Garten sanft zur Figur zoomen, danach wieder zurück (nicht beim Vorspulen, nicht während man selbst die Kamera bewegt)
 let camBack = null, camBackT = 0;
 const camFollow = () => {
-  if (REDUCE || st.lvl !== 'garden' || st.speed >= 1 || ptrs.size || paintS || drag) return;
+  if (REDUCE || st.lvl !== 'garden' || st.speed >= 1 || ptrs.size || paintS || drag || following()) return;
   const z = fitGarden() * 1.8; if (curPPM() >= z * 0.95) return;
   if (!camBack) camBack = { ppm: curPPM(), tx: st.tx, ty: st.ty, tz: st.tz };
   animTo({ tx: FIG.x, ty: 0.15, tz: FIG.z, ppm: z }, 650); camBackT = 0;
@@ -355,21 +384,25 @@ const figTick = (t, dt) => {
   }
   if (!moving && FIG.queue) { const q = FIG.queue; FIG.queue = null;
     if (q.stow) FIG.carry = null; // Werkzeug zurück an seinen Platz
-    else if (q.fetch) { FIG.carry = q.fetch; walkTo(q.target.x, q.target.z, q.target); FIG.queue = { pose: q.pose, line: q.line, fx: q.fx }; }
-    else { FIG.act = { pose: q.pose, until: t + 2200 }; if (q.line) say(q.line); if (q.fx) popFx(FIG.x, FIG.z, q.fx); } }
+    else if (q.dress != null) { FIG.jacket = q.dress; FIG.act = { pose: 'kneel', until: t + 700 }; }
+    else if (q.fetch) { FIG.carry = q.fetch; sfx('clank'); if (q.target) { walkTo(q.target.x, q.target.z, q.target); FIG.queue = { pose: q.pose, line: q.line, fx: q.fx, what: q.what }; } }
+    else { FIG.act = { pose: q.pose, until: t + 2200 }; if (q.line) say(q.line); if (q.fx) popFx(FIG.x, FIG.z, q.fx); sfx(q.what, q.pose); } }
   // fertig: das große Werkzeug nach ein paar Sekunden wieder wegbringen
-  if (FIG.carry && !moving && !FIG.act && !FIG.queue && FIG.idle && t - FIG.idle > 5000 && st.speed < 1 && tourI < 0) { const at = toolSpot(FIG.carry); if (walkTo(at.x, at.z)) FIG.queue = { stow: true }; else FIG.carry = null; }
+  if (FIG.carry && !moving && !FIG.act && !FIG.queue && !FIG.mow && FIG.idle && t - FIG.idle > 5000 && st.speed < 1 && tourI < 0 && !(FIG.carry === 'schirm' && rainWear() === 'schirm')) { const at = toolSpot(FIG.carry); if (walkTo(at.x, at.z)) FIG.queue = { stow: true }; else FIG.carry = null; }
   else if (FIG.carry && st.speed >= 1 && !FIG.queue && !FIG.act) FIG.carry = null;
   // nichts zu tun: ab und zu durch den Garten schlendern und bei einer Pflanze stehen bleiben
   if (moving || FIG.act || FIG.queue) FIG.idle = t; else if (!FIG.idle) FIG.idle = t;
-  if (st.lvl === 'garden' && !moving && !FIG.act && t - FIG.idle > 9000 + (FIG.x * 997 % 1) * 6000 && tourI < 0 && !dlg.open) { FIG.idle = t; const grow = cells.filter((c) => phaseOf(c, st.day)), c = grow.length ? grow[Math.floor(Math.random() * grow.length)] : null; if (c && figToCell(c)) FIG.slow = true; }
+  if (!moving && !FIG.act && !FIG.queue) lifeFig(t); // Regen, Mähen, kleine Gesten im Stand (91-leben.js)
+  if (st.lvl === 'garden' && !moving && !FIG.act && !FIG.queue && !FIG.ia && !FIG.mow && t - FIG.idle > 9000 + (FIG.x * 997 % 1) * 6000 && tourI < 0 && !dlg.open) { FIG.idle = t; const grow = cells.filter((c) => phaseOf(c, st.day)), c = grow.length ? grow[Math.floor(Math.random() * grow.length)] : null; if (c && figToCell(c)) FIG.slow = true; }
   // reife Pflanze vor sich: ab und zu etwas in den Korb
   if (!moving && !FIG.act && FIG.look && FIG.look.plan && t > FIG.ripeT) { FIG.ripeT = t + 6500; if (moodOf(FIG.look, st.day).k === 'ripe') { FIG.act = { pose: 'basket', until: t + 1700 }; } }
   const act = FIG.act && t < FIG.act.until ? FIG.act.pose : null; if (FIG.act && !act) FIG.act = null;
+  const ia = !moving && !act && FIG.ia ? idleFrame(t) : null; if (moving || act) FIG.ia = null;
   // im Stand: alle paar Sekunden Zwinkern; Atmen über die Höhe weiter unten
-  const pose = moving ? 'walk' : act || 'idle', f = moving ? Math.floor((t / (FIG.slow ? 190 : 130))) % 4 : 0;
+  const pose = moving ? 'walk' : act || (ia ? ia[0] : 'idle'), f = moving ? Math.floor((t / (FIG.slow ? 190 : 130))) % 4 : ia ? ia[1] : 0;
   const blink = pose === 'idle' && !FIG.back && !REDUCE && t % 3900 < 140;
-  const tx = texChr(pose, f, FIG.back, blink); if (chrM.map !== tx) { chrM.map = tx; chrM.needsUpdate = true; }
+  const hold = FIG.carry === 'schirm' ? 'schirm' : FIG.carry === 'maeher' && (moving || FIG.mow) ? 'push' : '';
+  const tx = texChr(pose, f, FIG.back, blink, { jacket: FIG.jacket, hold }); if (chrM.map !== tx) { chrM.map = tx; chrM.needsUpdate = true; }
   const sc = CHRH * (st.lvl === 'garden' ? 1 : 1);
   const breathe = pose === 'idle' && !REDUCE ? 1 + 0.012 * Math.sin(t / 650) : 1;
   chr.scale.set(FIG.face * sc * CW / CH, breathe * sc / Math.max(0.5, Math.cos(st.el * Math.PI / 180)), 1);
@@ -377,7 +410,7 @@ const figTick = (t, dt) => {
   const cd = camDir(st.az, st.el); chr.rotation.set(0, Math.atan2(cd.x, cd.z), 0);
   // getragenes oder abgestelltes Werkzeug: dieselbe Fläche wie die Figur, ein Hauch näher zur Kamera
   const tk = FIG.carry && !(act === 'water' && FIG.carry === 'kanne') ? FIG.carry : null; chrTool.visible = !!tk;
-  if (tk) { const tt = texTool(tk, moving || !act ? 'carry' : 'lean'); if (toolM.map !== tt) { toolM.map = tt; toolM.needsUpdate = true; } chrTool.scale.copy(chr.scale); chrTool.position.set(FIG.x + cd.x * 0.03, 0.004, FIG.z + cd.z * 0.03); chrTool.rotation.copy(chr.rotation); }
+  if (tk) { const tt = texTool(tk, moving || !act && (tk !== 'maeher' || FIG.mow) ? 'carry' : 'lean'); if (toolM.map !== tt) { toolM.map = tt; toolM.needsUpdate = true; } chrTool.scale.copy(chr.scale); chrTool.position.set(FIG.x + cd.x * 0.03, 0.004, FIG.z + cd.z * 0.03); chrTool.rotation.copy(chr.rotation); }
   // nach der gezeigten Arbeit zurück zur vorigen Ansicht
   if (camBack) { if (st.lvl !== 'garden') camBack = null; else if (!moving && !FIG.queue && !FIG.act && !anim) { if (!camBackT) camBackT = t + 900; else if (t > camBackT) { animTo(camBack, 700); camBack = null; camBackT = 0; } } else camBackT = 0; }
   // Kamera folgt sanft, wenn im Garten nah herangezoomt

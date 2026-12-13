@@ -132,6 +132,19 @@ body.cozy #czKorb{display:flex;align-items:center;gap:6px;position:absolute;righ
 .rcp em.ok{color:var(--ink)}.rcp em.ok::before{opacity:1}
 .czEff{margin-top:6px}
 #czNav,#czTime{display:none}
+#czNav2,#czSndPop{display:none}
+body.cozy #czNav2{display:flex;flex-direction:column;position:absolute;right:12px;top:64px;gap:6px;align-items:flex-end}
+#czNav2 button{height:38px;border-radius:19px;border:1px solid var(--line);background:var(--panel);display:flex;align-items:center;gap:6px;padding:0 12px 0 10px;font:inherit;font-size:13px;font-weight:700;color:inherit;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+#czNav2 svg{width:18px;height:18px;flex:none}
+#czNav2 button[aria-pressed="true"]{background:#2f5d46;color:#fff;border-color:#2f5d46}
+body.cozy #czSndPop:not([hidden]){display:grid;position:absolute;right:12px;top:200px;width:220px;gap:8px;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.14);z-index:7}
+#czSndPop .sndRow{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:8px}
+#czSndPop .sndRow small{grid-column:2;font-size:11px;opacity:.65}
+#czSndPop input[type=range]{width:100%}
+body.guiding #czWatch{display:none}
+@media (max-width:700px){#czNav2 span{display:none}#czNav2 button{width:38px;padding:0;justify-content:center}body.cozy #czNav2{top:62px}body.cozy #czSndPop:not([hidden]){top:62px;right:58px}}
+.czCard.mow{background:#f2f6e8}
+
 body.cozy #czNav{display:flex;position:absolute;right:12px;top:10px;gap:6px}
 #czNav button{width:46px;height:46px;border-radius:23px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 #czNav svg{width:20px;height:20px}
@@ -451,6 +464,8 @@ body.cozy #brushBar{bottom:92px}
 <div id="angle">45° · 30°</div>
 </div>
 <div id="czNav"><button id="czL" aria-label="Um 90 Grad nach links drehen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a8 8 0 1 1 1 7"/><path d="M4 4v5h5"/></svg></button><button id="czHome" aria-label="Ganzer Garten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M6 10v10h12V10"/></svg></button><button id="czR" aria-label="Um 90 Grad nach rechts drehen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 9a8 8 0 1 0-1 7"/><path d="M20 4v5h-5"/></svg></button></div>
+<div id="czNav2"><button id="czFollow" aria-pressed="false" aria-label="Kamera folgt der Figur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Folgen</span></button><button id="czWatch" aria-pressed="false" aria-label="Zuschauen: die Figur arbeitet allein"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Zuschauen</span></button><button id="czSnd" aria-pressed="false" aria-expanded="false" aria-label="Musik und Geräusche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Klang</span></button></div>
+<div id="czSndPop" hidden><label class="sndRow"><input type="checkbox" id="sndMusic"><b>Musik</b></label><input type="range" id="volM" min="0" max="1" step="0.05" aria-label="Lautstärke Musik"><label class="sndRow"><input type="checkbox" id="sndAmb"><b>Geräusche</b><small>Vögel, Katze, Hummeln, Arbeit</small></label><input type="range" id="volS" min="0" max="1" step="0.05" aria-label="Lautstärke Geräusche"></div>
 <div id="tag"></div>
 <div id="bubble" hidden aria-live="polite"></div>
 <div id="czTools" role="group" aria-label="Werkzeuge: auf ein Beet ziehen oder antippen und dann ein Beet wählen"><button data-tool="water" aria-pressed="false" aria-label="Gießkanne"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 13h14v11a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" fill="#5f8790"/><path d="M19.5 16.5l7.5-6.5 1.6 1.6-7.4 8.4z" fill="#4f7780"/><path d="M9 13a4 4 0 0 1 8 0" stroke="#3f5f68" stroke-width="2" fill="none"/><path d="M28.5 8.5l2.2-1.2M29 11.4l2.4.4M27 6.6l1-2.2" stroke="#3f7fae" stroke-width="1.6" stroke-linecap="round"/></svg></button><button data-tool="comp" aria-pressed="false" aria-label="Kompost"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 14h22l-2.4 13H7.4z" fill="#a5763a"/><path d="M5 14c2.2-3.2 5.6-4.4 11-4.4s8.8 1.2 11 4.4z" fill="#5a4026"/><path d="M8 19h16M8.6 23h14.8" stroke="#8a5f2c" stroke-width="1.3"/><path d="M16 10V5.5" stroke="#4f8a3e" stroke-width="2" stroke-linecap="round"/><path d="M16 7.5c-3 0-4.6-1.6-4.6-4.2 3 0 4.6 1.6 4.6 4.2zM16 7c0-2.6 1.6-4.2 4.6-4.2 0 2.6-1.6 4.2-4.6 4.2z" fill="#7fae6a"/></svg></button></div>

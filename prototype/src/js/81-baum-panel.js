@@ -230,7 +230,7 @@ ACT.pUl = (el) => { pUl = el.value; renderPanel(); };
 ACT.addTree = () => { const s = freeTreeSpot(); if (!s) return; const id = CMD.plantTree(pArt, pV, pUl, s.x, s.z); if (id) toast('Gepflanzt: ' + treeName(treeById(id))); };
 ACT.delTree = (el) => CMD.removeTree(el.dataset.id);
 // ---------- Cozy-Modus ----------
-const TLINE = { cut: 'Schnipp, mehr Licht für die Krone.', thin: 'Eine Frucht je Büschel reicht.', waterT: 'Ein großer Schluck für die Wurzeln.', fleeceT: 'Warm eingepackt, liebe Blüten.', band: 'Ein Gürtel gegen die Wickler.', fall: 'Fallobst in den Eimer.', rake: 'Das schorfige Laub kommt weg.', mumien: 'Weg mit den Mumien.', monilia: 'Bis ins gesunde Holz zurück.', graft: 'Gut verbunden, jetzt heißt es warten.', reiser: 'Reiser für den Frühling.' };
+const TLINE = lineSet('T', ['cut', 'thin', 'waterT', 'fleeceT', 'band', 'fall', 'rake', 'mumien', 'monilia', 'graft', 'reiser']);
 const treeMood = (t, d) => {
   const r = TSIM[t.id]; if (!r) return { k: 'rest', why: '' };
   const q = Math.floor(d), dd = dI(q), lf = r.leaf[q];

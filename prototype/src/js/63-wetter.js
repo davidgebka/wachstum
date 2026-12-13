@@ -37,19 +37,19 @@ const animWeather = (t, dt) => {
   if (rain) rainGeo.attributes.position.needsUpdate = true; else snowGeo.attributes.position.needsUpdate = true;
 };
 // Geräusche (aus, bis man sie einschaltet): Regenrauschen und Vogelstimmen, alles im Browser erzeugt
-let AC = null, rainG = null, birdT = 0;
+let AC = null, rainG = null, birdT = 0, AMB = null; // AMB: Sammelschiene aller Geräusche (Lautstärke)
 const sndInit = () => {
-  if (AC) return; const C = window.AudioContext || window.webkitAudioContext; if (!C) return; AC = new C();
+  if (AC) return; const C = window.AudioContext || window.webkitAudioContext; if (!C) return; AC = new C(); AMB = AC.createGain(); AMB.gain.value = 1.6 * (st.vol ? st.vol.s : 0.7); AMB.connect(AC.destination);
   const buf = AC.createBuffer(1, AC.sampleRate * 2, AC.sampleRate), ch = buf.getChannelData(0); let b0 = 0; for (let i = 0; i < ch.length; i++) { b0 = 0.97 * b0 + 0.03 * (Math.random() * 2 - 1); ch[i] = (Math.random() * 2 - 1) * 0.5 + b0 * 3; }
-  const src = AC.createBufferSource(); src.buffer = buf; src.loop = true; const f = AC.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 2400; rainG = AC.createGain(); rainG.gain.value = 0; src.connect(f); f.connect(rainG); rainG.connect(AC.destination); src.start();
+  const src = AC.createBufferSource(); src.buffer = buf; src.loop = true; const f = AC.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 2400; rainG = AC.createGain(); rainG.gain.value = 0; src.connect(f); f.connect(rainG); rainG.connect(AMB); src.start();
 };
 const chirp = () => {
   const t0 = AC.currentTime, n = 2 + Math.floor(Math.random() * 4), base = 2600 + Math.random() * 1800;
-  for (let q = 0; q < n; q++) { const o = AC.createOscillator(), g = AC.createGain(), t = t0 + q * (0.09 + Math.random() * 0.05); o.type = 'sine'; o.frequency.setValueAtTime(base, t); o.frequency.exponentialRampToValueAtTime(base * (1.2 + Math.random() * 0.4), t + 0.06); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.035, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0005, t + 0.08); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + 0.1); }
+  for (let q = 0; q < n; q++) { const o = AC.createOscillator(), g = AC.createGain(), t = t0 + q * (0.09 + Math.random() * 0.05); o.type = 'sine'; o.frequency.setValueAtTime(base, t); o.frequency.exponentialRampToValueAtTime(base * (1.2 + Math.random() * 0.4), t + 0.06); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.035, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0005, t + 0.08); o.connect(g); g.connect(AMB); o.start(t); o.stop(t + 0.1); }
 };
 const sndUpd = () => { if (!AC || !rainG) return; rainG.gain.setTargetAtTime(st.sound && wxNow.rain ? 0.015 + 0.07 * wxNow.rain : 0, AC.currentTime, 0.4); };
 const sndTick = (now) => {
   if (!st.sound || !AC || now < birdT) return; birdT = now + 1800 + Math.random() * 4200;
-  const d = Math.floor(st.day); if (d > 70 && d < 230 && !wxNow.rain && !wxNow.snow && WX.tmax[dI(d)] > 6 && !document.hidden) chirp();
+  const d = Math.floor(st.day); if (d > 70 && d < 250 && !wxNow.rain && !wxNow.snow && WX.tmax[dI(d)] > 6 && !document.hidden && st.speed < 1) birdCall(d);
 };
 const toggleSound = () => { st.sound = !st.sound; if (st.sound) { sndInit(); if (AC && AC.state === 'suspended') AC.resume(); } sndUpd(); renderPanel(); };

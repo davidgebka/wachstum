@@ -61,7 +61,7 @@ test('Aufgabe im Cozy-Modus wirkt wie das Abhaken in der Planung', async ({ brow
     if (mode === 'cozy') await cozy(page, { day: 180 }); else await page.evaluate(() => { window.__st.day = 180; window.__api.uiMode('plan'); });
     await page.waitForTimeout(300);
     // dieselbe Pflegeaufgabe in beiden Modi erledigen
-    if (mode === 'cozy') { const b = page.locator('.czCard .czGo:not(.pickb)').first(); key = await b.getAttribute('data-k'); await b.click(); }
+    if (mode === 'cozy') { const b = page.locator('.czCards .czCard .czGo:not(.pickb)').first(); key = await b.getAttribute('data-k'); await b.click(); }
     else { await page.click('.tasks .tick[data-k="' + key + '"]'); }
     await page.waitForTimeout(200);
     res.push(await page.evaluate(() => ({ data: window.__api.modelData(), hash: window.__api.simHash(), path: window.__fig().n })));
