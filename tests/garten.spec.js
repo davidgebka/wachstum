@@ -25,7 +25,7 @@ test('Feld neu belegen und rückgängig machen', async ({ page }) => {
 test('Aufgabe abhaken schreibt ins Tagebuch und lässt sich zurücknehmen', async ({ page }) => {
   const errors = await open(page);
   await page.evaluate(() => { window.__st.day = 141; window.__api.goGarden(); });
-  const tick = page.locator('.tasks .tick[data-a=""]').first();
+  const tick = page.locator('.tasks .tick[data-a=""]:not([data-b=""])').first();
   const txt = await tick.getAttribute('data-t');
   await tick.click();
   await expect(page.locator('.tasks li.done')).toHaveCount(1);
@@ -38,12 +38,12 @@ test('Aufgabe abhaken schreibt ins Tagebuch und lässt sich zurücknehmen', asyn
 
 test('Sorte mit Samentüte wählen, bleibt nach dem Neuladen', async ({ page }) => {
   const errors = await open(page);
-  await page.evaluate(() => { window.__st.seeds = { T: 2026 }; window.__api.newYear(true); window.__st.day = 60; window.__api.focusCell(2); });
+  await page.evaluate(() => { window.__st.seeds = { T: 2026 }; window.__api.newYear(true); window.__st.day = 60; window.__api.focusCell(window.__api.tx((o) => o.cells.findIndex((c) => c.ch === 'T'))); });
   await page.locator('[data-act=edit]').first().click();
   await page.locator('.vsel').first().selectOption('p');
   await expect(page.locator('.prow b').first()).toHaveText('Tomate ‚Phantasia‘');
   await page.reload(); await page.waitForFunction(() => window.__api);
-  await page.evaluate(() => { window.__api.focusCell(2); });
+  await page.evaluate(() => { window.__api.focusCell(window.__api.tx((o) => o.cells.findIndex((c) => c.ch === 'T'))); });
   await page.locator('[data-act=edit]').first().click();
   await expect(page.locator('.prow b').first()).toHaveText('Tomate ‚Phantasia‘');
   expect(errors).toEqual([]);

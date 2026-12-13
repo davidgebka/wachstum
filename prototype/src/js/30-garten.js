@@ -7,13 +7,17 @@ const SOIL = {
   boden: { lbl: 'Bodenbeet', wc: 58, n0: 8, minr: 0.065, h: 0.1, note: 'Gartenboden: speichert mehr Wasser' }
 };
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+// Standardgarten nach der Skizze: Norden ist −z, Osten +x. Langes Beet am Westrand, zwei Beete im Norden,
+// ein Weg als Schleife um die Zwetschge mit einem langen Stiel nach Osten, Apfel im Nordosten, zwei Kompostkisten im Südwesten.
+// Wege: [x, z, Länge in x, Länge in z, Drehung in Grad von +x nach +z]
 const G0 = () => ({
-  lawn: { w: 7.8, d: 5.6 }, loc: 'ulm',
-  trees: [tree0()], shed: { x: -3.2, z: -2.45 }, heap: { x: 1.05, z: -1.3 },
+  lawn: { w: 9.6, d: 6 }, loc: 'ulm',
+  trees: [Object.assign(tree0(), { x: 3, z: -1.7 }), plum0()], shed: { x: 2.1, z: 0.35 }, heap: { x: -4.05, z: 2.05 }, heap2: { x: -2.4, z: 2.05 },
+  paths: [[-3.1, -0.225, 0.5, 3.15], [-1.725, -1.55, 3.25, 0.5], [0.725, 1.1, 8.15, 0.5], [0.7, -0.225, 3.4, 0.5, 58.9]],
   beds: [
-    { id: 'I', name: 'Hochbeet Süd', x: -1.62, z: 1.0, type: 'hoch', h: 0.25, rows: ROWS },
-    { id: 'II', name: 'Kartoffeln & Kürbis', x: 1.62, z: 1.0, type: 'boden', h: 0.1, wc: 60, n0: 8, minr: 0.06, rows: ['PPPPM...', 'PPPP..Q.', 'PPPP....', 'PPPP.M..'] },
-    { id: 'III', name: 'Erdbeeren & Lauch', x: -1.92, z: -1.2, type: 'boden', h: 0.15, wc: 55, n0: 7, minr: 0.07, rows: ['RRRRRR', 'LLLLLL', 'RMRRMR'] }
+    { id: 'I', name: 'Gemüsebeet West', x: -4.05, z: -0.8, type: 'boden', h: 0.15, rows: ['SSMS', 'SMSS', 'ZCZC', 'CZCZ', 'BBBB', 'BBBB', 'KKKK'].concat(ROWS[0].split('').map((_, i) => ROWS.map((r) => r[i]).join(''))) },
+    { id: 'II', name: 'Erdbeeren & Lauch', x: -2.35, z: -2.45, type: 'boden', h: 0.15, wc: 55, n0: 7, minr: 0.07, rows: ['RRRRRR', 'LLLLLL', 'RMRRMR', 'RRRRRR'] },
+    { id: 'III', name: 'Kartoffeln & Kürbis', x: -0.05, z: -2.45, type: 'boden', h: 0.1, wc: 60, n0: 8, minr: 0.06, rows: ['...MPPPP', '.Q..PPPP', '....PPPP', '..M.PPPP'] }
   ]
 });
 const HOT = window.claude?.hot?.data || {};
@@ -30,9 +34,10 @@ const sanGard = () => {
   g.loc = typeof g.loc === 'string' && /^[a-z]{2,12}$/.test(g.loc) ? g.loc : 'ulm';
   g.lawn = { w: fin(g.lawn && g.lawn.w, 3, 20, d.lawn.w), d: fin(g.lawn && g.lawn.d, 3, 20, d.lawn.d) };
   ['shed', 'heap'].forEach((k) => { const o = g[k] || d[k]; g[k] = { x: fin(o.x, -10, 10, d[k].x), z: fin(o.z, -10, 10, d[k].z) }; });
+  if (g.heap2 && typeof g.heap2 === 'object') g.heap2 = { x: fin(g.heap2.x, -10, 10, d.heap2.x), z: fin(g.heap2.z, -10, 10, d.heap2.z) }; else delete g.heap2; // zweite Kompostkiste
   sanTrees(g);
   g.pile = !!g.pile;
-  if (g.paths) g.paths = Array.isArray(g.paths) ? g.paths.slice(0, 8).filter((q) => Array.isArray(q) && q.length === 4).map((q) => q.map((v) => fin(v, -20, 20, 0))) : undefined;
+  if (g.paths) g.paths = Array.isArray(g.paths) ? g.paths.slice(0, 8).filter((q) => Array.isArray(q) && (q.length === 4 || q.length === 5)).map((q) => q.map((v, i) => fin(v, i === 4 ? -180 : -20, i === 4 ? 180 : 20, 0))) : undefined;
   const seen = {};
   g.beds = (Array.isArray(g.beds) ? g.beds : d.beds).slice(0, 12).filter((b) => b && typeof b === 'object').map((b, n) => {
     let id = typeof b.id === 'string' && /^[A-Za-z0-9]{1,5}$/.test(b.id) ? b.id : ROMAN[n];

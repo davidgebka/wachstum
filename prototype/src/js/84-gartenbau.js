@@ -36,7 +36,7 @@ const clampBed = (s) => { const w = s.nx * CELL, d = s.nz * CELL, L = GARD.lawn;
 const clampPt = (o, m) => { const L = GARD.lawn; o.x = Math.max(-L.w / 2 + m, Math.min(L.w / 2 - m, o.x)); o.z = Math.max(-0.2 - L.d / 2 + m, Math.min(-0.2 + L.d / 2 - m, o.z)); };
 const gchange = (f) => { pushUndo(); f(); applyGarden(false); goal('bauen'); };
 ACT.gedit = () => { st.gedit = !st.gedit; st.gsel = null; st.tsel = null; if (st.gedit) { if (st.lvl !== 'garden') goGarden(); animTo({ el: Math.max(st.el, 50) }, 500); } refresh(true); };
-ACT.lawn = (el) => gchange(() => { const k = el.dataset.id; GARD.lawn[k] = Math.max(4, Math.min(16, GARD.lawn[k] + 0.5 * +el.dataset.dl)); packGarden(); GARD.beds.forEach(clampBed); GARD.trees.forEach((t) => clampPt(t, 0.6)); clampPt(GARD.shed, 0.7); clampPt(GARD.heap, 0.5); LAWN.w = GARD.lawn.w; LAWN.d = GARD.lawn.d; });
+ACT.lawn = (el) => gchange(() => { const k = el.dataset.id; GARD.lawn[k] = Math.max(4, Math.min(16, GARD.lawn[k] + 0.5 * +el.dataset.dl)); packGarden(); GARD.beds.forEach(clampBed); GARD.trees.forEach((t) => clampPt(t, 0.6)); clampPt(GARD.shed, 0.7); clampPt(GARD.heap, 0.5); if (GARD.heap2) clampPt(GARD.heap2, 0.5); LAWN.w = GARD.lawn.w; LAWN.d = GARD.lawn.d; });
 ACT.realCal = () => {
   st.realCal = !st.realCal; setCalendar(st.realCal);
   if (st.realCal) { catchUpYears(); if (st.year === NOWY) st.day = TODAY; st.speed = 0.0000115741; document.querySelectorAll('.tempo button').forEach((x) => x.setAttribute('aria-pressed', +x.dataset.s === st.speed)); }
@@ -59,7 +59,7 @@ ACT.addBed = () => gchange(() => {
   const s = { id, name: 'Neues Beet', x: 0, z: -0.2, type: 'boden', h: 0.1, nx: 4, nz: 2, cells: Array.from({ length: 8 }, () => ['.', 0, []]) };
   // freien Platz suchen
   let best = null; for (let z = -0.2 - L.d / 2 + 0.6; z <= -0.2 + L.d / 2 - 0.6; z += 0.3) for (let x = -L.w / 2 + 0.9; x <= L.w / 2 - 0.9; x += 0.3) {
-    const free = !BEDS.some((b) => Math.abs(b.x - x) < b.w / 2 + 0.75 && Math.abs(b.z - z) < b.d / 2 + 0.45) && GARD.trees.every((t) => Math.hypot(x - t.x, z - t.z) > 0.8) && Math.hypot(x - GARD.shed.x, z - GARD.shed.z) > 1.1 && Math.hypot(x - GARD.heap.x, z - GARD.heap.z) > 0.9;
+    const free = !BEDS.some((b) => Math.abs(b.x - x) < b.w / 2 + 0.75 && Math.abs(b.z - z) < b.d / 2 + 0.45) && GARD.trees.every((t) => Math.hypot(x - t.x, z - t.z) > 0.8) && Math.hypot(x - GARD.shed.x, z - GARD.shed.z) > 1.1 && [GARD.heap, GARD.heap2].every((h) => !h || Math.hypot(x - h.x, z - h.z) > 0.9);
     if (free && (!best || Math.abs(x) + Math.abs(z) < Math.abs(best[0]) + Math.abs(best[1]))) best = [x, z];
   }
   if (best) { s.x = best[0]; s.z = best[1]; }

@@ -84,6 +84,17 @@ const tree0 = () => ({
     { az: 200, a: 14, L: 1.5, d: 0.7, ws: 0, fw: 3, v: 'boskoop', bud: 0.6 }
   ] }
 });
+// Standardgarten: eine siebenjährige Hauszwetschge auf Wavit, gut erzogen (selbstfruchtbar, braucht keinen Pollenspender)
+const plum0 = () => ({
+  id: 'O2', art: 'zwetschge', v: 'hauszwetschge', ul: 'wavit', x: -1.4, z: -0.35, py: 2019,
+  s: { age: 7, stim: 0, inoc: 0.6, pop: 0.6, mon: 0.5, G: [
+    { az: 0, a: 6, L: 1.5, d: 0.7, ws: 0, fw: 3, v: 'hauszwetschge', bud: 1.0 },
+    { az: 60, a: 42, L: 1.0, d: 0.7, ws: 0, fw: 3, v: 'hauszwetschge', bud: 1.0 },
+    { az: 180, a: 45, L: 1.0, d: 0.65, ws: 1, fw: 3, v: 'hauszwetschge', bud: 1.0 },
+    { az: 300, a: 40, L: 0.95, d: 0.7, ws: 0, fw: 3, v: 'hauszwetschge', bud: 1.0 },
+    { az: 200, a: 14, L: 0, d: 0, ws: 0, fw: 0, v: 'hauszwetschge', bud: 0 }
+  ] }
+});
 // geladene Bäume prüfen: bekannte Art, Sorte und Unterlage, Zahlen begrenzt, höchstens 6 Bäume
 const sanTrees = (g) => {
   if (!Array.isArray(g.trees)) g.trees = g.tree ? (g.tree.on === false ? [] : [Object.assign(tree0(), { x: g.tree.x, z: g.tree.z })]) : [tree0()];

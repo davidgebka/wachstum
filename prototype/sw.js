@@ -1,6 +1,6 @@
 // Offline: die App selbst kommt aus dem Cache und wird im Hintergrund aktualisiert.
 // Wetterdaten (Open-Meteo) gehen immer direkt ans Netz und werden nicht gespeichert.
-const CACHE = 'wachstum-f632f8ab82';
+const CACHE = 'wachstum-617609bd58';
 const SHELL = ['./', 'index.html', 'lib/three.min.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('wachstum-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });

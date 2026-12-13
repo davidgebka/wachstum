@@ -2,7 +2,7 @@
 
 Runde 7 macht aus dem Apfelbaum am Rand ein eigenes Thema. Ein Baum lebt über viele Jahre: Was du im Winter schneidest, zeigt sich im Sommer und im nächsten Jahr. Was du veredelst, trägt erst in zwei oder drei Jahren. Er beschattet die Beete, nimmt ihnen Wasser und Stickstoff und wirft im Herbst Laub auf den Kompost.
 
-Im Garten können bis zu sechs Bäume stehen: Apfel, Birne, Sauerkirsche und Zwetschge, je mit Sorte und Unterlage. Der Beispielgarten hat einen zwölfjährigen Boskoop auf MM106. Beerensträucher gehören noch nicht dazu: Sie werden anders geschnitten und stehen im Beet, nicht auf dem Rasen.
+Im Garten können bis zu sechs Bäume stehen: Apfel, Birne, Sauerkirsche und Zwetschge, je mit Sorte und Unterlage. Der Beispielgarten hat einen zwölfjährigen Boskoop auf MM106 im Nordosten und eine siebenjährige Hauszwetschge auf Wavit in der Wegschleife. Die Zwetschge ist selbstfruchtbar und als Steinobst kein Pollenspender für den Apfel. Beerensträucher gehören noch nicht dazu: Sie werden anders geschnitten und stehen im Beet, nicht auf dem Rasen.
 
 ## 1. Was man sieht und tut
 
