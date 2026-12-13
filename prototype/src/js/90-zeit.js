@@ -38,14 +38,14 @@ wheel.addEventListener('keydown', (e) => { const k = { ArrowRight: 1, ArrowUp: 1
 document.querySelectorAll('.tempo button').forEach((b) => { b.onclick = () => { st.speed = +b.dataset.s; document.querySelectorAll('.tempo button').forEach((x) => x.setAttribute('aria-pressed', x === b)); }; });
 $('#toToday').onclick = () => { if (st.year !== NOWY) return; st.day = TODAY; updWheel(); refresh(); };
 // ---------- Während du weg warst ----------
-const harvestByK = (list, d0, d1) => { const o = {}; list.forEach((c) => c.plan.forEach((p, pi) => { const y = YLD[p.k] || 0; if (!y) return; const [h0, h1] = p.hw || [p.m, p.e], f = (d) => cl01((Math.min(d, endOf(p)) - h0) / (h1 - h0)), g = y * c.yf[pi] * (f(d1) - f(d0)); if (g > 0.005) o[p.k] = (o[p.k] || 0) + g; })); if (list === cells) Object.entries(fruitByK(d0, d1)).forEach(([k, v]) => { o[k] = (o[k] || 0) + v; }); return o; };
+const harvestByK = (list, d0, d1) => { const o = {}; list.forEach((c) => c.plan.forEach((p, pi) => { const y = YLD[p.k] || 0; if (!y) return; const g = y * c.yf[pi] * (harvFrac(p, d1) - harvFrac(p, d0)); if (g > 0.005) o[p.k] = (o[p.k] || 0) + g; })); if (list === cells) Object.entries(fruitByK(d0, d1)).forEach(([k, v]) => { o[k] = (o[k] || 0) + v; }); return o; };
 const awayReport = (d0, d1) => {
   d0 = Math.max(NSTART, Math.floor(d0)); d1 = Math.floor(d1);
   if (d1 <= d0) return '<h2 id="awayT">Winterpause</h2><div class="note">Im Winter ruht der Garten. Die Simulation beginnt Mitte März.</div><button class="btn" id="awayOk">Weiter</button>';
   const rows = [], row = (ic, col, t) => rows.push('<div class="row"><i style="background:' + col + '">' + ic + '</i><div>' + t + '</div></div>');
   let rain = 0, rd = 0, tmax = -99, dry = 0, run = 0;
   for (let q = d0 + 1; q <= d1; q++) { const r = WX.rain[dI(q)]; rain += r; if (r >= 1) { rd++; run = 0; } else dry = Math.max(dry, ++run); tmax = Math.max(tmax, WX.tmax[dI(q)]); }
-  row('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a8 8 0 0 1 16 0z"/><path d="M12 14v4a2 2 0 0 1-4 0"/></svg>', '#3f7fae', 'Wetter: ' + Math.round(rain) + ' mm Regen an ' + rd + ' Tagen' + (dry >= 5 ? ', längste Trockenphase ' + dry + ' Tage' : '') + ', bis ' + Math.round(tmax) + ' °C.' + (d1 > TODAY ? ' <span class="note">(Klimamittel, keine echte Vorhersage)</span>' : ''));
+  row('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a8 8 0 0 1 16 0z"/><path d="M12 14v4a2 2 0 0 1-4 0"/></svg>', '#3f7fae', 'Wetter: ' + Math.round(rain) + ' mm Regen an ' + rd + ' Tagen' + (dry >= 5 ? ', längste Trockenphase ' + dry + ' Tage' : '') + ', bis ' + Math.round(tmax) + ' °C.' + (isFut(d1) && !(WX.real && d1 <= WX.fcTo) ? ' <span class="note">(Klimamittel, keine echte Vorhersage)</span>' : ''));
   const byCrop = harvestByK(cells, d0, d1);
   const hv = Object.entries(byCrop).sort((a, b) => b[1] - a[1]);
   row('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14l-2 9H7z"/><path d="M9 10l3-5 3 5"/></svg>', '#c0503a', hv.length ? 'Geerntet: ' + hv.map(([k, v]) => nmK(k) + ' ' + kg(v) + ' kg').join(', ') + '.' : 'Nichts reif geworden.');
@@ -88,7 +88,7 @@ let snapDays = [];
 const buildStrip = () => {
   const ev = evList(), all = ev.concat(tod() ? [[TODAY, 'heute']] : []).sort((a, b) => a[0] - b[0]);
   snapDays = all.map((e) => e[0]);
-  strip.innerHTML = '<span class="lbl">Zeitstreifen</span>' + all.map(([d, t]) => '<button class="snapB" data-d="' + d + '"><canvas width="' + TW + '" height="' + TH + '"></canvas><b>' + fmt(d) + (d === TODAY ? ' · heute' : '') + '</b><span>' + t + '</span></button>').join('');
+  strip.innerHTML = '<span class="lbl">Zeitstreifen</span>' + all.map(([d, t]) => '<button class="snapB" data-d="' + d + '"><canvas width="' + TW + '" height="' + TH + '"></canvas><b>' + fmt(d) + (d === tod() ? ' · heute' : '') + '</b><span>' + t + '</span></button>').join('');
   strip.querySelectorAll('.snapB').forEach((el) => { el.onclick = () => { st.day = +el.dataset.d; updWheel(); refresh(true); }; });
 };
 const updStrip = () => { let cur = -1; snapDays.forEach((d, i) => { if (d <= st.day + 0.5) cur = i; }); strip.querySelectorAll('.snapB').forEach((el, i) => el.setAttribute('aria-current', i === cur)); };
@@ -132,15 +132,20 @@ const tab = (t) => { aside.dataset.tab = t; $('#tPlant').setAttribute('aria-sele
 $('#tPlant').onclick = () => tab('plant'); $('#tTime').onclick = () => tab('time');
 // ---------- Overlays ----------
 const hots = [...document.querySelectorAll('.hot')];
-hots.forEach((b) => { b.onclick = () => { const c = cells[st.sel]; c.cut[+b.dataset.i] = Math.floor(st.day); cutVer++; refresh(true); scheduleThumbs(); }; });
+hots.forEach((b) => { b.onclick = () => { const c = cells[st.sel]; c.cut[+b.dataset.i] = Math.floor(st.day); cutVer++; refresh(true); scheduleThumbs(); save(); goal('geiz'); }; });
 const lblBox = $('#bedLbls');
-lblBox.innerHTML = BEDS.map((b) => '<button class="bedLbl" data-bed="' + b.n + '">Beet ' + b.id + '<small>' + b.name.split(' · ')[1] + '</small></button>').join('');
-const lbls = [...lblBox.children]; lbls.forEach((el) => { el.onclick = () => focusBed(+el.dataset.bed); });
+// Beschriftungen neu, sobald sich die Beete ändern (Löschen, Hinzufügen, Umbenennen)
+let lbls = [];
+const buildLbls = () => {
+  lblBox.innerHTML = BEDS.map((b) => '<button class="bedLbl" data-bed="' + b.n + '">Beet ' + esc(b.id) + '<small>' + esc(b.title) + '</small></button>').join('');
+  lbls = [...lblBox.children]; lbls.forEach((el) => { el.onclick = () => focusBed(+el.dataset.bed); });
+};
+buildLbls();
 const NODE = [[-18, -1], [-27, 1], [-36, -1]];
 const proj = (x, y, z) => { const v = new THREE.Vector3(x, y, z).project(cam); return [(v.x + 1) / 2 * vp.w, (1 - v.y) / 2 * vp.h]; };
 const placeOverlay = () => {
   const garden = st.lvl === 'garden' && !st.roots;
-  lbls.forEach((el, n) => { const b = BEDS[n]; if (!garden) { el.style.display = 'none'; return; } let best = null; [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([sx, sz]) => { const q = proj(b.x + sx * b.w / 2, b.h, b.z + sz * b.d / 2); if (!best || q[1] < best[1]) best = q; }); const cx = proj(b.x, b.h, b.z)[0]; el.style.display = 'block'; el.style.left = r1(cx) + 'px'; el.style.top = r1(best[1] - 8) + 'px'; });
+  lbls.forEach((el, n) => { const b = BEDS[n]; if (!garden || !b) { el.style.display = 'none'; return; } let best = null; [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([sx, sz]) => { const q = proj(b.x + sx * b.w / 2, b.h, b.z + sz * b.d / 2); if (!best || q[1] < best[1]) best = q; }); const cx = proj(b.x, b.h, b.z)[0]; el.style.display = 'block'; el.style.left = r1(cx) + 'px'; el.style.top = r1(best[1] - 8) + 'px'; });
   const c = cells[st.sel], lk = c.look, tag = $('#tag'), p = curPPM();
   if (garden || !lk || !c.spr.visible) { tag.style.display = 'none'; hots.forEach((b) => { b.style.display = 'none'; }); return; }
   const [sx, sy] = proj(c.x, c.b.h, c.z), hpx = c.spr.scale.y * p;

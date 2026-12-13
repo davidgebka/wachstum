@@ -46,7 +46,7 @@ const updDate = () => {
   bd.textContent = st.year > NOWY ? 'Plan · Gartenjahr ' + st.year : st.year < NOWY ? 'Rückblick · ' + st.year : d > t ? 'Prognose · ' + (d - t) + ' Tage voraus' : 'Rückblick · vor ' + (t - d) + ' Tagen';
 };
 // ---------- Ernte ----------
-const harvestOf = (list, d) => { let s = 0; list.forEach((c) => c.plan.forEach((p, pi) => { const y = YLD[p.k] || 0; if (!y) return; const [h0, h1] = p.hw || [p.m, p.e]; s += y * c.yf[pi] * cl01((Math.min(d, endOf(p)) - h0) / (h1 - h0)); })); if (list === cells) s += fruitTo(d); return s; };
+const harvestOf = (list, d) => { let s = 0; list.forEach((c) => c.plan.forEach((p, pi) => { const y = YLD[p.k] || 0; if (!y) return; s += y * c.yf[pi] * harvFrac(p, d); })); if (list === cells) s += fruitTo(d); return s; };
 const bandAt = (list, d) => { const t = tod(), base = harvestOf(list, Math.min(d, t)); if (d <= t) return [base, base, base]; const f = harvestOf(list, d) - harvestOf(list, t), k = Math.min(1, (d - t) / 120); return [base + f * (1 - 0.32 * k), base + f, base + f * (1 + 0.22 * k)]; };
 const scopeCells = () => (st.lvl === 'garden' ? cells : BEDS[st.bed].cells);
 const D0 = 60, D1 = 340;
@@ -287,7 +287,7 @@ const ACT = {
   twigs: () => CMD.twigs(cells[st.sel].b.n),
   reset: (el) => {
     if (!el.dataset.sure) { el.dataset.sure = 1; el.textContent = 'Wirklich? Garten, Pläne, Tagebuch und Jahre gehen verloren'; return; }
-    GARD = G0(); ACTS = []; TACTS = []; st.tsel = null; CARRY = {}; HIST = {}; JOUR = []; autoWater = true; Object.assign(st, { day: TODAY, year: Y0, seen: TODAY, seenY: Y0, edit: false, gedit: false, brush: null, hedgehog: false, yrs: {}, goals: {}, seeds: {}, reiser: {}, pick: [] });
+    GARD = G0(); ACTS = []; TACTS = []; st.tsel = null; CARRY = {}; HIST = {}; JOUR = []; autoWater = true; Object.assign(st, { day: TODAY, year: Y0, seen: TODAY, seenY: Y0, edit: false, gedit: false, brush: null, hedgehog: false, yrs: {}, goals: {}, seeds: {}, reiser: {}, pick: [], done: {}, vpick: {}, rotNext: null, heap0: null });
     undoStack.length = 0; applyGarden(true);
   }
 };

@@ -79,6 +79,9 @@ const unpackPlan = (a) => fixOverlap((a || []).map(([k, d, stop, v]) => mkPhase(
 // Entwicklungstag: welcher Tag im Normaljahr dem Stand der Pflanze entspricht (für Bild und Stadium)
 const devDay = (p, d) => { const t = CROP[p.k]; if (!t || p.m0 == null || p.m === Math.min(366, t.m + (p.sh || 0))) return d - (p.sh || 0); if (d < p.m) return t.a + (d - p.a) * (t.m - t.a) / Math.max(1, p.m - p.a); return t.m + (d - p.m); };
 const endOf = (p) => (p.stop != null ? p.stop : p.e);
+// Anteil der Saisonernte bis Tag d: linear über das Erntefenster, endet mit der Pflanzung.
+// Endet das Fenster vor seinem Beginn (Frost vor der Reife), wird am Frosttag alles auf einmal geerntet.
+const harvFrac = (p, d) => { const [h0, h1] = p.hw || [p.m, p.e]; if (h1 <= h0) return d >= h1 && endOf(p) >= h1 ? 1 : 0; return cl01((Math.min(d, endOf(p)) - h0) / (h1 - h0)); };
 const phaseOf = (c, d) => { for (const p of c.plan) if (d >= p.a && d < endOf(p)) return p; return null; };
 const phaseIdx = (c, d) => c.plan.findIndex((p) => d >= p.a && d < endOf(p));
 // Hauptkultur eines Felds: die mit dem größten Ertrag, sonst die erste

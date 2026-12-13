@@ -26,7 +26,7 @@ const bindJForm = (el, after) => {
 ACT.jadd = () => { const c = cells[st.sel], p = phaseOf(c, st.day); modal('<h2 id="dlgT">Ernte eintragen</h2><div class="note">Was du wirklich geerntet hast. Die Erntekurve zeigt es neben der Prognose.</div>' + jForm('harvest', c.b.id, p && YLD[p.k] ? p.k : null), (el) => bindJForm(el, () => dlg.close())); };
 const jourHTML = () => {
   const y = st.year, ents = JOUR.map((j, i) => [j, i]).filter(([j]) => j.y === y).sort((a, b) => b[0].d - a[0].d);
-  const acts = ACTS.filter((e) => (e.y || Y0) === y).map((e) => ({ d: e.d, txt: { comp: 'Kompost gegeben', water: 'Gegossen 10 l/m²', leaf: 'Kranke Blätter entfernt', slug: 'Schnecken abgesammelt', fleece: 'Vlies aufgelegt', spray: 'Blattläuse abgespritzt', turn: 'Komposthaufen umgesetzt' }[e.t] + (e.t === 'turn' ? '' : ' · Beet ' + e.b) }));
+  const acts = ACTS.filter((e) => (e.y || Y0) === y).map((e) => ({ d: e.d, txt: { comp: 'Kompost gegeben', water: 'Gegossen 10 l/m²', leaf: 'Kranke Blätter entfernt', slug: 'Schnecken abgesammelt', fleece: 'Vlies aufgelegt', spray: 'Blattläuse abgespritzt', turn: 'Komposthaufen umgesetzt', poop: 'Katzenhaufen weggeräumt' }[e.t] + (e.t === 'turn' ? '' : ' · Beet ' + e.b) }));
   const d = Math.floor(st.day), hk = harvestByK(cells, NSTART, d), jk = {}; JOUR.filter((j) => j.y === y && j.t === 'harvest').forEach((j) => { jk[j.k] = (jk[j.k] || 0) + (+j.kg || 0); });
   const ks = [...new Set(Object.keys(hk).concat(Object.keys(jk)))];
   let h = '<div class="kicker">Gartenjahr ' + y + '</div><h2 id="dlgT">Tagebuch</h2>';
@@ -45,7 +45,7 @@ const download = async (filename, data, type) => {
   if (dlNS) { try { await dlNS.save({ filename, data }); return true; } catch (e) { return false; } }
   try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = filename; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800); return true; } catch (e) { return false; }
 };
-const isoDay = (y, d) => { const t = new Date(Date.UTC(y, 0, 1) + (d - 1) * 864e5); return t.toISOString().slice(0, 10).replace(/-/g, ''); };
+const isoDay = (y, d) => { const [dd, m] = dm(Math.min(365, d)), t = new Date(Date.UTC(y, m, dd + Math.max(0, Math.floor(d) - 365))); return t.toISOString().slice(0, 10).replace(/-/g, ''); };
 const csvQ = (v) => '"' + String(v).replace(/^([=+\-@\t\r])/, "'$1").replace(/"/g, '""') + '"';
 const planCSV = () => { const rows = [['Beet', 'Reihe', 'Platz', 'Kultur', 'Sorte', 'Gesät/gepflanzt', 'Ernte ab', 'Ende', 'Ertrag erwartet (kg)']]; cells.forEach((c) => c.plan.forEach((p, pi) => { const [h0] = p.hw || [p.m]; rows.push(['Beet ' + c.b.id, c.j + 1, c.i + 1, nmK(p.k), p.n, fmt(p.a), YLD[p.k] ? fmt(h0) : '', fmt(endOf(p)), YLD[p.k] ? (YLD[p.k] * c.yf[pi]).toFixed(2).replace('.', ',') : '']); })); return '﻿' + rows.map((r) => r.map(csvQ).join(';')).join('\r\n'); };
 const jourCSV = () => '﻿' + [['Jahr', 'Tag', 'Art', 'Beet', 'Kultur', 'kg', 'Notiz']].concat(JOUR.map((j) => [j.y, fmt(j.d), JT[j.t], j.b || '', j.k ? nmK(j.k) : '', j.kg != null ? String(j.kg).replace('.', ',') : '', j.txt || ''])).map((r) => r.map(csvQ).join(';')).join('\r\n');
@@ -62,12 +62,24 @@ const printPlan = () => {
     h += '</table>'; if (!b.cells.some((c) => c.plan.length)) { h += '<p>Noch nichts geplant.</p>'; return; }
     h += '<table class="pl"><tr><th>Kultur</th><th>Felder</th><th>Säen/Pflanzen</th><th>Ernte</th><th>Erwartet</th></tr>';
     const g = {}; b.cells.forEach((c) => c.plan.forEach((p, pi) => { const id = p.k + p.a; (g[id] = g[id] || { p, n: 0, kg: 0 }).n++; g[id].kg += (YLD[p.k] || 0) * c.yf[pi]; }));
-    Object.values(g).sort((a, b2) => a.p.a - b2.p.a).forEach(({ p, n, kg: k2 }) => { const [h0, h1] = p.hw || [p.m, p.e]; h += '<tr><td>' + p.n + '</td><td>' + n + '</td><td>' + (isPerennial(p.k) ? 'mehrjährig' : fmt(p.a)) + '</td><td>' + (YLD[p.k] ? fmt(h0) + '–' + fmt(Math.min(h1, endOf(p))) : '–') + '</td><td>' + (k2 ? kg(k2) + ' kg' : '') + '</td></tr>'; });
+    Object.values(g).sort((a, b2) => a.p.a - b2.p.a).forEach(({ p, n, kg: k2 }) => { const [h0, h1] = p.hw || [p.m, p.e]; h += '<tr><td>' + p.n + '</td><td>' + n + '</td><td>' + (isPerennial(p.k) ? 'mehrjährig' : fmt(p.a)) + '</td><td>' + (YLD[p.k] ? (h1 <= h0 ? (endOf(p) >= h1 ? 'vor Frost ' + fmt(h1) : 'keine') : Math.min(h1, endOf(p)) > h0 ? fmt(h0) + '–' + fmt(Math.min(h1, endOf(p))) : 'keine') : '–') + '</td><td>' + (k2 ? kg(k2) + ' kg' : '') + '</td></tr>'; });
     h += '</table>';
   });
   { const L = shopList(); if (L.length) h += '<h2>Einkaufsliste</h2><table class="pl"><tr><th>Kultur</th><th>Was</th><th>Menge</th><th>ab</th></tr>' + L.map((r) => '<tr><td>' + esc(r.nm) + '</td><td>' + r.what + '</td><td>' + r.qty + '</td><td>' + fmt(r.by) + '</td></tr>').join('') + '</table>'; }
-  h += '<h2>Aufgaben nach Monat</h2>'; MONL.forEach((mn, m) => { const a = fromM(m), e = fromM(m + 1) - 1, ts = genTasks().filter((t) => t.a <= e && t.e >= a).sort((x, y) => Math.max(x.a, a) - Math.max(y.a, a)); if (ts.length) h += '<h3>' + mn + '</h3><ul>' + ts.map((t) => '<li>' + (t.a < a ? 'laufend' : fmt(Math.max(t.a, 1))) + ': ' + t.t + (t.b >= 0 && BEDS[t.b] ? ' (Beet ' + BEDS[t.b].id + ')' : '') + '</li>').join('') + '</ul>'; });
+  h += '<h2>Aufgaben nach Monat</h2>'; MONL.forEach((mn, m) => { const a = fromM(m), e = m === 11 ? 365 : fromM(m + 1) - 1, ts = genTasks().filter((t) => t.a <= e && t.e >= a).sort((x, y) => Math.max(x.a, a) - Math.max(y.a, a)); if (ts.length) h += '<h3>' + mn + '</h3><ul>' + ts.map((t) => '<li>' + (t.a < a ? 'laufend' : fmt(Math.max(t.a, 1))) + ': ' + t.t + (t.b >= 0 && BEDS[t.b] ? ' (Beet ' + BEDS[t.b].id + ')' : '') + '</li>').join('') + '</ul>'; });
   $('#print').innerHTML = h; document.body.classList.add('printing'); setTimeout(() => { window.print(); setTimeout(() => document.body.classList.remove('printing'), 400); }, 60);
+};
+// Spielstand aus Datei (oder Zustand vor dem Import) vollständig übernehmen
+const STKEYS = ['year', 'seenY', 'hedgehog', 'tour', 'yrs', 'goals', 'seeds', 'hour', 'realCal', 'done', 'vpick', 'rotNext', 'heap0', 'wheelMin', 'mode', 'chr', 'reiser', 'pick'];
+const loadState = (o) => {
+  const mode0 = st.mode, s = o.st || {};
+  GARD = o.gard; ACTS = o.acts || []; TACTS = o.tacts || []; CARRY = o.carry || {}; HIST = o.hist || {}; JOUR = o.jour || []; autoWater = o.autoWater !== false;
+  Object.keys(REALWX).forEach((k) => delete REALWX[k]); Object.assign(REALWX, o.realwx || {});
+  STKEYS.forEach((q) => { const v = s[q] != null ? s[q] : S0[q]; st[q] = v && typeof v === 'object' ? JSON.parse(JSON.stringify(v)) : v != null ? v : null; });
+  st.tsel = null; st.edit = false; st.gedit = false;
+  setCalendar(!!st.realCal); st.day = fin(o.day, 1, 365, st.day); sanData();
+  undoStack.length = 0; applyGarden(true);
+  if (st.mode !== mode0) { const m = st.mode; st.mode = mode0; setUiMode(m); }
 };
 ACT.export = () => {
   const items = [['shop', 'Einkaufsliste', 'Samen, Jungpflanzen und Pflanzgut nach Plan und Pflanzabstand'], ['print', 'Pflanzplan drucken', 'Beetplan mit Kulturen, Terminen und Aufgaben nach Monat, auch als PDF speicherbar'], ['csv', 'Pflanzplan als Tabelle', 'CSV für Excel, LibreOffice oder Numbers'], ['ics', 'Aufgaben als Kalender', 'ICS-Datei mit allen Gartenaufgaben ' + st.year], ['jcsv', 'Tagebuch als Tabelle', JOUR.length + ' Einträge'], ['json', 'Spielstand sichern', 'Alles als Datei, zum Umziehen auf ein anderes Gerät']];
@@ -82,6 +94,6 @@ ACT.export = () => {
       const f = { csv: [nm + '-pflanzplan-' + st.year + '.csv', planCSV, 'text/csv'], ics: [nm + '-aufgaben-' + st.year + '.ics', tasksICS, 'text/calendar'], jcsv: [nm + '-tagebuch.csv', jourCSV, 'text/csv'], json: [nm + '-spielstand.json', () => JSON.stringify(Object.assign({ v: 2, app: 'wachstum', day: st.day }, snapState())), 'application/json'] }[k];
       msg((await download(f[0], f[1](), f[2])) ? 'Gespeichert: ' + f[0] : 'Nicht gespeichert.');
     }; });
-    const inp = el.querySelector('#loadF'); inp.onchange = () => { const file = inp.files[0]; if (!file) return; file.text().then((t) => { try { const o = JSON.parse(t); if (o.app !== 'wachstum' || !o.gard) throw new Error(); pushUndo(); GARD = o.gard; ACTS = o.acts || []; TACTS = o.tacts || []; CARRY = o.carry || {}; HIST = o.hist || {}; JOUR = o.jour || []; autoWater = o.autoWater !== false; Object.assign(REALWX, o.realwx || {}); ['year', 'hedgehog', 'yrs', 'goals', 'seeds', 'vpick', 'done', 'reiser'].forEach((q) => { if (o.st && o.st[q] != null) st[q] = o.st[q]; }); st.day = fin(o.day, 1, 365, st.day); sanData(); applyGarden(true); dlg.close(); toast('Spielstand geladen'); } catch (e) { msg('Diese Datei ist kein Spielstand von Wachstum.'); } }); };
+    const inp = el.querySelector('#loadF'); inp.onchange = () => { const file = inp.files[0]; if (!file) return; file.text().then((t) => { let o; try { o = JSON.parse(t); } catch (e) { o = null; } if (!o || o.app !== 'wachstum' || !o.gard || typeof o.gard !== 'object') { msg('Diese Datei ist kein Spielstand von Wachstum.'); return; } const before = JSON.parse(JSON.stringify(Object.assign({ day: st.day }, snapState()))); dlg.close(); loadState(o); toast('Spielstand geladen', () => loadState(before)); }); };
   });
 };
