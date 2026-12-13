@@ -64,11 +64,14 @@ const varOf = (k, v) => (v && VAR[k] ? VAR[k].find((x) => x.id === v) : null);
 // Pflanzung: absolute Termine aus Vorlage und Datum; stop = vorzeitig abgeräumt
 const mkPhase = (k, a, o) => {
   const t = CROP[k]; if (!t) return null;
+  // mehrjährig: steht das ganze Jahr. Nach dem Jahresbeginn gepflanzt, trägt sie erst im nächsten Jahr
+  const young = isPerennial(k) && a > t.a, a0 = a;
   if (isPerennial(k)) a = t.a;
   const vr = varOf(k, o && o.v), vd = vr ? vr.d : 0, sh = a - t.a, capv = (v) => Math.min(366, v + sh + vd);
   const ph = Object.assign({ n: t.n, k, a, m: capv(t.m), e: capv(t.e), hw: t.hw ? [capv(t.hw[0]), capv(t.hw[1])] : null, s0: t.s0, s1: t.s1, root: t.root, sh }, o || {});
   if (vr) { ph.v = vr.id; ph.n = vr.n; ph.vy = vr.y; ph.vb = vr.bl; } else delete ph.v;
   ph.m0 = ph.m; ph.e0 = ph.e; ph.hw0 = ph.hw ? ph.hw.slice() : null; // Kalenderwerte im Normaljahr, die Wärmesumme verschiebt m, e, hw
+  if (young) Object.assign(ph, { a: a0, hw: [400, 401], n: t.n.split(' ‚')[0] + ' (trägt nächstes Jahr)' });
   return ph;
 };
 const defPlan = (ch) => (PLAN[ch] || []).map((p) => mkPhase(p.k || ch, p.a, p.n !== CROP[p.k || ch].n ? { n: p.n } : null));

@@ -11,7 +11,7 @@ const newPlanFor = (c, x, mode, d) => {
   const keep = [];
   c.plan.forEach((p) => { if (endOf(p) <= d) keep.push(p); else if (p.a < d) keep.push(Object.assign({}, p, { stop: d })); });
   if (x === '.') return keep;
-  if (x === 'R') return keep.concat([Object.assign(mkPhase('R', 1), { a: d, hw: [400, 401], n: 'Erdbeere (trägt nächstes Jahr)' })]);
+  if (x === 'R') return keep.concat([mkPhase('R', d)]);
   const w = WIN[x], a = Math.max(d, w[0]); if (a > w[1]) return null;
   const main = mkPhase(x, a, st.vpick[x] ? { v: st.vpick[x] } : null), out = keep.concat([main]), dl = a - CROP[x].a;
   (PLAN[x] || []).slice(1).forEach((p) => { const k = p.k || x, na = p.a + dl, wk = WIN[k]; if (na <= wk[1] && na >= wk[0]) out.push(mkPhase(k, na)); });

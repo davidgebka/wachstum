@@ -68,6 +68,7 @@ const loadSaved = () => {
 };
 // Eingriffe und Tagebuch prüfen (aus Speicher oder importierter Datei)
 const sanData = () => {
+  if (GARD && typeof GARD === 'object' && !LOCS[GARD.loc]) GARD.loc = 'ulm'; // unbekannter Standort (Import, alter Stand)
   const okB = (b) => typeof b === 'string' && /^[A-Za-z0-9]{1,5}$/.test(b);
   ACTS = (Array.isArray(ACTS) ? ACTS : []).filter((e) => e && ['comp', 'water', 'leaf', 'slug', 'fleece', 'spray', 'turn', 'poop'].includes(e.t) && okB(e.b) && Number.isFinite(+e.d)).map((e) => ({ t: e.t, b: e.b, d: +e.d, y: Math.round(fin(e.y, 2000, 2200, Y0)), mm: e.mm != null ? fin(e.mm, 1, 60, 10) : undefined }));
   // Eingriffe an Obstbäumen: bekannte Art, Baum, Tag, Astgruppe, Schnitt- oder Veredlungsart, Sorte

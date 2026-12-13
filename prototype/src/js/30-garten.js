@@ -86,7 +86,7 @@ const evOfBed = (b) => {
   const seen = {}, out = [];
   b.cells.forEach((c) => c.plan.forEach((p) => {
     const id = p.k + p.a; if (seen[id]) return; seen[id] = 1; const nm = nmK(p.k);
-    if (isPerennial(p.k)) { out.push([118, nm + 'blüte']); out.push([(p.hw || [p.m])[0] + 8, nm + 'ernte']); return; }
+    if (isPerennial(p.k)) { if (p.a <= 1) { out.push([118, nm + 'blüte']); out.push([(p.hw || [p.m])[0] + 8, nm + 'ernte']); } return; } // junge Pflanzen tragen erst nächstes Jahr
     out.push([p.a, nm + (SOWN[p.k] ? ' gesät' : VERB[p.k] ? ' gelegt' : ' gepflanzt')]);
     if (!NOHARV[p.k]) out.push([Math.min(endOf(p) - 2, (p.hw || [p.m])[0] + 6), nm + ' reif']);
     else out.push([Math.min(endOf(p) - 2, p.m), nm + ' blüht']);

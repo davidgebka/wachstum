@@ -704,11 +704,14 @@ const varOf = (k, v) => (v && VAR[k] ? VAR[k].find((x) => x.id === v) : null);
 // Pflanzung: absolute Termine aus Vorlage und Datum; stop = vorzeitig abgeräumt
 const mkPhase = (k, a, o) => {
   const t = CROP[k]; if (!t) return null;
+  // mehrjährig: steht das ganze Jahr. Nach dem Jahresbeginn gepflanzt, trägt sie erst im nächsten Jahr
+  const young = isPerennial(k) && a > t.a, a0 = a;
   if (isPerennial(k)) a = t.a;
   const vr = varOf(k, o && o.v), vd = vr ? vr.d : 0, sh = a - t.a, capv = (v) => Math.min(366, v + sh + vd);
   const ph = Object.assign({ n: t.n, k, a, m: capv(t.m), e: capv(t.e), hw: t.hw ? [capv(t.hw[0]), capv(t.hw[1])] : null, s0: t.s0, s1: t.s1, root: t.root, sh }, o || {});
   if (vr) { ph.v = vr.id; ph.n = vr.n; ph.vy = vr.y; ph.vb = vr.bl; } else delete ph.v;
   ph.m0 = ph.m; ph.e0 = ph.e; ph.hw0 = ph.hw ? ph.hw.slice() : null; // Kalenderwerte im Normaljahr, die Wärmesumme verschiebt m, e, hw
+  if (young) Object.assign(ph, { a: a0, hw: [400, 401], n: t.n.split(' ‚')[0] + ' (trägt nächstes Jahr)' });
   return ph;
 };
 const defPlan = (ch) => (PLAN[ch] || []).map((p) => mkPhase(p.k || ch, p.a, p.n !== CROP[p.k || ch].n ? { n: p.n } : null));
@@ -936,7 +939,7 @@ const evOfBed = (b) => {
   const seen = {}, out = [];
   b.cells.forEach((c) => c.plan.forEach((p) => {
     const id = p.k + p.a; if (seen[id]) return; seen[id] = 1; const nm = nmK(p.k);
-    if (isPerennial(p.k)) { out.push([118, nm + 'blüte']); out.push([(p.hw || [p.m])[0] + 8, nm + 'ernte']); return; }
+    if (isPerennial(p.k)) { if (p.a <= 1) { out.push([118, nm + 'blüte']); out.push([(p.hw || [p.m])[0] + 8, nm + 'ernte']); } return; } // junge Pflanzen tragen erst nächstes Jahr
     out.push([p.a, nm + (SOWN[p.k] ? ' gesät' : VERB[p.k] ? ' gelegt' : ' gepflanzt')]);
     if (!NOHARV[p.k]) out.push([Math.min(endOf(p) - 2, (p.hw || [p.m])[0] + 6), nm + ' reif']);
     else out.push([Math.min(endOf(p) - 2, p.m), nm + ' blüht']);
@@ -1079,7 +1082,18 @@ const BT = { T: 8, b: 9, Q: 8, B: 7, P: 6, M: 6, E: 5, K: 5, R: 5, S: 4, C: 4, Z
 const FROSTK = { T: 1, b: 1, Q: 1, B: 1, P: 0.7, M: 0.4, G: 0.3, E: 0.2 };
 const age0 = (p, d) => d - p.a;
 const EMERGE = { P: 24, B: 9, G: 10, M: 10 }; // Tage bis zum Auflaufen: vorher schützt der Boden vor Frost
-const tRef = (d) => 13 + 11 * Math.sin(2 * Math.PI * (d - 110) / 365) - 3.9;
+// Bezug: Tagesmittel im Normaljahr des Modellwetters in Ulm (zwölf Jahre, über drei Wochen geglättet), wie bei den Obstbäumen.
+// So reift in Ulm im Mittel alles zum Kalendertermin; andere Orte und Jahre weichen nur um ihren echten Unterschied ab.
+let TREF = null;
+const tRef = (d) => {
+  if (!TREF) {
+    const sd = seed, raw = new Float32Array(368); TREF = new Float32Array(368);
+    for (let y = 2001; y <= 2012; y++) { const w = genWX(y, 'ulm'); for (let q = 1; q <= 366; q++) raw[q] += (w.tmax[q] + w.tmin[q]) / 24; }
+    seed = sd;
+    for (let q = 1; q <= 366; q++) { let s = 0, n = 0; for (let r = q - 10; r <= q + 10; r++) if (r >= 1 && r <= 366) { s += raw[r]; n++; } TREF[q] = s / n; }
+  }
+  return TREF[Math.max(1, Math.min(366, Math.round(d)))];
+};
 const autumnFrost = () => { if (WX._af == null) { WX._af = 367; for (let d = 245; d <= 366; d++) if (WX.tmin[d] <= -1) { WX._af = d; break; } } return WX._af; };
 const pheno = (c) => {
   const af = autumnFrost();
@@ -1146,10 +1160,10 @@ const heapSim = () => {
   GARD.trees.forEach((t) => { const r = TSIM[t.id]; if (!r) return; const k = 110 * Math.pow(r.geo.R[250] / 1.1, 2); for (let d = 251; d <= 366; d++) res[d] += k * Math.max(0, r.leaf[d - 1] - r.leaf[d]); }); // Herbstlaub
   cells.forEach((c) => c.plan.forEach((p) => { const e = Math.min(366, Math.round(endOf(p))); if (RES[p.k] && e >= 1) res[e] += RES[p.k]; }));
   ACTS.forEach((e) => { if (e.t === 'comp' && (e.y || Y0) === st.year) { const b = BEDS.find((x) => x.id === e.b); if (b) use[e.d] = (use[e.d] || 0) + 3 * b.w * b.d; } });
-  let raw = h0[1], mat = h0[2], buy = 0, turned = ACTS.some((e) => e.t === 'turn' && (e.y || Y0) === st.year);
+  let raw = h0[1], mat = h0[2], buy = 0; const turnD = Math.min(367, ...ACTS.filter((e) => e.t === 'turn' && (e.y || Y0) === st.year).map((e) => e.d)); // ab dem Umsetzen schneller
   for (let d = 1; d <= 366; d++) {
     raw += 0.6 + res[d];
-    const tm = (WX.tmax[d] + WX.tmin[d]) / 2, k = 0.005 * Math.pow(2, (Math.max(0, tm) - 10) / 10) * (turned ? 1.3 : 1), m = raw * k;
+    const tm = (WX.tmax[d] + WX.tmin[d]) / 2, k = 0.005 * Math.pow(2, (Math.max(0, tm) - 10) / 10) * (d >= turnD ? 1.3 : 1), m = raw * k;
     raw -= m; mat += 0.5 * m;
     if (use[d]) { const t = Math.min(mat, use[d]); mat -= t; buy += use[d] - t; }
     R[d] = raw; M[d] = mat;
@@ -1735,6 +1749,7 @@ const loadSaved = () => {
 };
 // Eingriffe und Tagebuch prüfen (aus Speicher oder importierter Datei)
 const sanData = () => {
+  if (GARD && typeof GARD === 'object' && !LOCS[GARD.loc]) GARD.loc = 'ulm'; // unbekannter Standort (Import, alter Stand)
   const okB = (b) => typeof b === 'string' && /^[A-Za-z0-9]{1,5}$/.test(b);
   ACTS = (Array.isArray(ACTS) ? ACTS : []).filter((e) => e && ['comp', 'water', 'leaf', 'slug', 'fleece', 'spray', 'turn', 'poop'].includes(e.t) && okB(e.b) && Number.isFinite(+e.d)).map((e) => ({ t: e.t, b: e.b, d: +e.d, y: Math.round(fin(e.y, 2000, 2200, Y0)), mm: e.mm != null ? fin(e.mm, 1, 60, 10) : undefined }));
   // Eingriffe an Obstbäumen: bekannte Art, Baum, Tag, Astgruppe, Schnitt- oder Veredlungsart, Sorte
@@ -3360,7 +3375,7 @@ const ripeIn = (b, d) => {
   return (ripeCache[key] = out.sort((x, y) => y[1] - x[1]));
 };
 // Arbeiten zählen: Eingriffe, Ernten und abgehakte Aufgaben dieses Jahres
-const workCount = () => ACTS.filter((e) => (e.y || Y0) === st.year).length + new Set(st.pick.filter((p) => p.y === st.year).map((p) => p.d + p.b)).size + Object.keys(st.done).length;
+const workCount = () => ACTS.filter((e) => (e.y || Y0) === st.year).length + new Set(st.pick.filter((p) => p.y === st.year).map((p) => p.d + p.b)).size + Object.keys(st.done).filter((k) => k.slice(0, 5) === st.year + '|').length;
 const workGoal = () => { if (workCount() >= 10) goal('fleiss'); };
 CMD.harvest = (bedId, k) => {
   const b = BEDS.find((x) => x.id === bedId), d = today(); if (!b) return 0;
@@ -3487,7 +3502,7 @@ const yieldWhy = (c, pi) => {
 const wxIcon = (r, tx) => { const sun = '<circle cx="12" cy="11" r="4.2" fill="#e8a83a"/>', cloud = '<path d="M7 17h10a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.6 1.2A3 3 0 0 0 7 17z" fill="#9aa5ab"/>', drops = '<path d="M9 19l-1 2.5M13 19l-1 2.5M17 19l-1 2.5" stroke="#3a78c2" stroke-width="1.8" stroke-linecap="round"/>'; return '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">' + (r >= 1 ? cloud + drops : r >= 0.2 || tx < 8 ? sun + cloud : sun) + '</svg>'; };
 const fcStrip = (d) => {
   if (st.year !== NOWY || d !== tod() || d > 358) return '';
-  const real = WX.real && WX.fcTo > d; let h = '<h3>' + (real ? 'Wetterbericht ' + locNow().n : 'Aussicht (Modellwetter)') + '</h3><div class="fc" role="list">';
+  const real = WX.real && WX.fcTo > d, part = real && WX.fcTo < d + 7; let h = '<h3>' + (real ? 'Wetterbericht ' + locNow().n + (part ? ' bis ' + fmt(WX.fcTo) + ', danach Modellwetter' : '') : 'Aussicht (Modellwetter)') + '</h3><div class="fc" role="list">';
   for (let q = d + 1; q <= d + 7; q++) { const r = WX.rain[q], tx = Math.round(WX.tmax[q]), tn = Math.round(WX.tmin[q]); h += '<div role="listitem" aria-label="' + wdOf(st.year, q) + ' ' + fmt(q) + ': ' + tx + ' bis ' + tn + ' Grad, ' + r.toFixed(0) + ' mm Regen"><b>' + wdOf(st.year, q) + '</b>' + wxIcon(r, tx) + tx + '°<br><span class="' + (tn <= 0 ? 'fr' : 'rn') + '">' + tn + '°</span>' + (r >= 1 ? '<br><span class="rn">' + Math.round(r) + ' mm</span>' : '') + '</div>'; }
   return h + '</div>' + (real ? '' : '<div class="note" style="margin-top:-4px">Echtes Wetter und Wetterbericht lädst du im Gartenbau unter „Echtes Wetter“.</div>');
 };
@@ -3965,7 +3980,7 @@ const newPlanFor = (c, x, mode, d) => {
   const keep = [];
   c.plan.forEach((p) => { if (endOf(p) <= d) keep.push(p); else if (p.a < d) keep.push(Object.assign({}, p, { stop: d })); });
   if (x === '.') return keep;
-  if (x === 'R') return keep.concat([Object.assign(mkPhase('R', 1), { a: d, hw: [400, 401], n: 'Erdbeere (trägt nächstes Jahr)' })]);
+  if (x === 'R') return keep.concat([mkPhase('R', d)]);
   const w = WIN[x], a = Math.max(d, w[0]); if (a > w[1]) return null;
   const main = mkPhase(x, a, st.vpick[x] ? { v: st.vpick[x] } : null), out = keep.concat([main]), dl = a - CROP[x].a;
   (PLAN[x] || []).slice(1).forEach((p) => { const k = p.k || x, na = p.a + dl, wk = WIN[k]; if (na <= wk[1] && na >= wk[0]) out.push(mkPhase(k, na)); });
@@ -4481,10 +4496,20 @@ ACT.realCal = () => {
   st.realCal = !st.realCal; setCalendar(st.realCal);
   if (st.realCal) { catchUpYears(); if (st.year === NOWY) st.day = TODAY; setSpeed(REALSPEED); }
   else { if (st.year === NOWY) st.day = TODAY; if (st.speed === REALSPEED) setSpeed(0.0166667); } // ohne echten Kalender wieder das übliche Tempo
-  WX = genWX(st.year, GARD.loc); runSim(); drawWheel(); updWheel(); refresh(true); scheduleThumbs(); save();
+  WX = genWX(st.year, GARD.loc); planVer++; runSim(); drawWheel(); updWheel(); refresh(true); scheduleThumbs(); save();
 };
 // mit echtem Kalender: verpasste Gartenjahre nachholen (Bilanz nur für das letzte zeigen)
 const catchUpYears = () => { while (st.realCal && st.year < NOWY) newYear(st.year < NOWY - 1); if (st.realCal && st.year === NOWY) st.day = TODAY; };
+// echter Kalender bei offener Seite: über Mitternacht und Silvester das Datum nachführen.
+// jump: Spieltag auf heute setzen (nach einer Pause im Hintergrund), sonst nur „heute“ verschieben
+const syncCal = (jump) => {
+  if (!st.realCal) return false;
+  const [y, d] = realNow(), from = st.day; if (y === NOWY && d === TODAY && !jump) return false;
+  setCalendar(true);
+  if (st.year < NOWY) { catchUpYears(); return true; }
+  if (jump && st.year === NOWY && TODAY > Math.floor(st.day)) { st.day = TODAY; if (TODAY - Math.floor(from) >= 2) setTimeout(() => showAway(from), 50); }
+  drawWheel(); updWheel(); refresh(true); scheduleThumbs(); return true;
+};
 ACT.bedW = (el) => gchange(() => { const s = specOf(el.dataset.id); resizeBed(el.dataset.id, (s.nx || s.rows[0].length) + +el.dataset.dl, s.nz || s.rows.length); });
 ACT.bedD = (el) => gchange(() => { const s = specOf(el.dataset.id); resizeBed(el.dataset.id, s.nx || s.rows[0].length, (s.nz || s.rows.length) + +el.dataset.dl); });
 ACT.bedH = (el) => gchange(() => { const s = specOf(el.dataset.id); s.h = Math.max(0.2, Math.min(0.9, (s.h || 0.4) + 0.05 * +el.dataset.dl)); });
@@ -4510,8 +4535,8 @@ const doyIso = (t) => { const m = +t.slice(5, 7) - 1, d = +t.slice(8, 10); if (m
 const wxPut = (o, dly, hum) => dly.time.forEach((t, i) => { const d = doyIso(t); if (!d) return; const v = (a) => (a && a[i] != null ? +a[i] : null); o.rain[d - 1] = v(dly.precipitation_sum); o.tmax[d - 1] = v(dly.temperature_2m_max); o.tmin[d - 1] = v(dly.temperature_2m_min); o.et0[d - 1] = v(dly.et0_fao_evapotranspiration); if (hum[t] != null) o.hum[d - 1] = hum[t]; });
 const humHours = (hr) => { const h = {}; if (hr && hr.time) hr.time.forEach((t, i) => { const k = t.slice(0, 10), v = hr.relative_humidity_2m[i]; if (v == null) return; h[k] = (h[k] || 0) + (v >= 90 ? 1 : 0); }); return h; };
 ACT.realwx = async () => {
-  const msg = $('#wxMsg'), L = locNow(), y = st.year, now = new Date(), end = new Date(Math.min(new Date(y, 11, 31).getTime(), now.getTime() - 5 * 864e5));
-  if (end.getFullYear() < y) { if (msg) msg.textContent = 'Für ' + y + ' gibt es noch keine Messwerte.'; return; }
+  const msg = $('#wxMsg'), L = locNow(), loc = GARD.loc, y = st.year, now = new Date(), end = new Date(Math.min(Date.UTC(y, 11, 31), Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - 5 * 864e5));
+  if (end.getUTCFullYear() < y) { if (msg) msg.textContent = 'Für ' + y + ' gibt es noch keine Messwerte.'; return; }
   const iso = (t) => t.toISOString().slice(0, 10), q = 'latitude=' + L.lat + '&longitude=' + L.lon + '&daily=precipitation_sum,temperature_2m_max,temperature_2m_min,et0_fao_evapotranspiration&hourly=relative_humidity_2m&timezone=Europe%2FBerlin';
   if (msg) msg.textContent = 'lädt …';
   try {
@@ -4525,8 +4550,9 @@ ACT.realwx = async () => {
         if (last) { o.fc = doyIso(last); o.to = Math.max(o.to, Math.min(o.fc, realNow()[1])); }
       } catch (e) { /* ohne Wetterbericht weiter */ }
     }
-    REALWX[GARD.loc + y] = o;
-    WX = genWX(st.year, GARD.loc); runSim(); refresh(true); save(); goal('wetter');
+    REALWX[loc + y] = o; // unter dem Ort und Jahr, für die geladen wurde, auch wenn inzwischen gewechselt
+    if (GARD.loc === loc && st.year === y) { WX = genWX(st.year, GARD.loc); planVer++; runSim(); drawWheel(); updWheel(); refresh(true); scheduleThumbs(); }
+    save(); goal('wetter'); if (msg) msg.textContent = '';
   } catch (e) { if (msg) msg.textContent = 'Wetterdienst nicht erreichbar (in dieser Ansicht vermutlich gesperrt). Es bleibt beim Klimamittel.'; }
 };
 // Verschieben im Bild
@@ -4550,7 +4576,7 @@ const moveThing = (dr, x, z) => {
   b.cells.forEach((c) => [c.spr, c.topm, c.blob, c.stake].forEach((o) => { o.position.x += dx; o.position.z += dz; }));
   b.x = s.x; b.z = s.z;
 };
-const moveDone = (dr) => { const o = typeof dr.w === 'string' ? GARD[dr.w] : dr.w.spec; const nx = o.x, nz = o.z; o.x = dr.x0; o.z = dr.z0; pushUndo(); o.x = nx; o.z = nz; applyGarden(false); goal('bauen'); };
+const moveDone = (dr) => { const o = typeof dr.w === 'string' ? GARD[dr.w] : dr.w.spec; const nx = o.x, nz = o.z; if (nx === dr.x0 && nz === dr.z0) return; /* nur angetippt */ o.x = dr.x0; o.z = dr.z0; pushUndo(); o.x = nx; o.z = nz; applyGarden(false); goal('bauen'); };
 // ---------- Gartentagebuch und Export ----------
 const JT = { harvest: 'Ernte', work: 'Arbeit', note: 'Notiz' };
 const jCrops = (bid) => [...new Set(cells.filter((c) => !bid || c.b.id === bid).flatMap((c) => c.plan.filter((p) => YLD[p.k]).map((p) => p.k)))];
@@ -4722,11 +4748,14 @@ const modal = (html, bind, onClose) => { dlg.classList.remove('wide'); $('#dlgIn
 dlg.addEventListener('click', (e) => { if (e.target === dlg || (e.target.closest && e.target.closest('[data-x="close"]'))) dlg.close(); });
 dlg.addEventListener('close', () => { if (dlgClose) { const f = dlgClose; dlgClose = null; f(); } });
 // kleine Meldung unten
-let toastT = 0;
+// Eine Meldung mit „Rückgängig“ wird nicht überschrieben: was währenddessen kommt, wartet dahinter
+let toastT = 0, toastUndo = false; const toastQ = [];
+const toastEnd = () => { clearTimeout(toastT); $('#toast').classList.remove('on'); toastUndo = false; const n = toastQ.shift(); if (n) toastT = setTimeout(() => toast(n), 250); };
 const toast = (t, undoFn) => {
-  const el = $('#toast'); el.textContent = t; el.classList.toggle('act', !!undoFn);
-  if (undoFn) { const b = document.createElement('button'); b.textContent = 'Rückgängig'; b.onclick = () => { el.classList.remove('on'); undoFn(); }; el.appendChild(b); }
-  el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), undoFn ? 6000 : 3600);
+  if (!undoFn && toastUndo) { if (toastQ.length < 4) toastQ.push(t); return; }
+  const el = $('#toast'); el.textContent = t; el.classList.toggle('act', !!undoFn); toastUndo = !!undoFn;
+  if (undoFn) { const b = document.createElement('button'); b.textContent = 'Rückgängig'; b.onclick = () => { toastEnd(); undoFn(); }; el.appendChild(b); }
+  el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(toastEnd, undoFn ? 6000 : 3600);
 };
 // Ziele
 const GOALS = [
@@ -4777,7 +4806,9 @@ const newYear = (quiet) => {
     HIST[key] = (HIST[key] || []).filter((e) => e[0] > y - 5).concat([[y, fams.join(',')]]);
     CARRY[key] = [y, +c.ns[366].toFixed(2)];
     c.cut = [null, null, null]; // Geiztriebe wachsen im neuen Jahr neu
-    c.plan = fixOverlap(c.plan.map((p) => (p.k === 'R' ? mkPhase('R', 1) : mkPhase(p.k, p.a, Object.assign(p.n !== CROP[p.k].n && !/nächstes/.test(p.n) ? { n: p.n } : {}, p.stop != null ? { stop: p.stop } : {}, p.v ? { v: p.v } : {})))));
+    // junge Erdbeeren stehen ab jetzt das ganze Jahr: was vor ihnen im Feld stand, fällt weg
+    const yR = c.plan.find((p) => p.k === 'R' && p.a > 1 && p.stop == null);
+    c.plan = yR ? [mkPhase('R', 1)] : fixOverlap(c.plan.map((p) => (p.k === 'R' ? mkPhase('R', 1) : mkPhase(p.k, p.a, Object.assign(p.n !== CROP[p.k].n && !/nächstes/.test(p.n) ? { n: p.n } : {}, p.stop != null ? { stop: p.stop } : {}, p.v ? { v: p.v } : {})))));
   });
   if (st.rotNext) { const m = st.rotNext; st.rotNext = null; if (Object.entries(m).every(([a, b]) => BEDS.some((x) => x.id === a) && BEDS.some((x) => x.id === b))) { applyRot(m); packGarden(); } }
   treesNewYear();
@@ -4785,6 +4816,7 @@ const newYear = (quiet) => {
   if (GARD.pile) st.hedgehog = true;
   st.pick = st.pick.filter((p) => p.y >= y - 1);
   st.year = y + 1; st.day = 1; st.seen = 1; st.seenY = st.year;
+  undoStack.length = 0; // Rückgängig über den Jahreswechsel würde Bäume und Boden ins alte Jahr zurücksetzen
   WX = genWX(st.year, GARD.loc); planVer++; runSim(); drawWheel(); updWheel(); refresh(true); scheduleThumbs(); goal('jahr2'); save();
   if (!quiet) showYear(y);
 };
@@ -4811,7 +4843,7 @@ const czYearDlg = (y) => {
 const showYear = (y) => {
   if (isCozy()) { czYearDlg(y); return; }
   const r = st.yrs[y], best = Object.entries(r.by).sort((a, b) => b[1] - a[1]).slice(0, 3), conf = rotConflicts();
-  let h = '<div class="kicker">Gartenjahr ' + y + ' · ' + LOCS[r.loc].n + '</div><h2 id="dlgT">Das Jahr ist um</h2><div class="rows">';
+  let h = '<div class="kicker">Gartenjahr ' + y + ' · ' + (LOCS[r.loc] || locNow()).n + '</div><h2 id="dlgT">Das Jahr ist um</h2><div class="rows">';
   h += '<div class="row"><i style="background:#c0503a">kg</i><div>Geerntet: <strong>' + kg(r.kg) + ' kg</strong>' + (best.length ? ', vor allem ' + best.map(([k, v]) => nmK(k) + ' ' + kg(v) + ' kg').join(', ') : '') + '.</div></div>';
   h += '<div class="row"><i style="background:#3f7fae">l</i><div>' + r.rain + ' mm Regen. Gegossen ' + (r.tap + r.from) + ' l, davon ' + r.from + ' l aus der Regentonne.</div></div>';
   if (st.hedgehog) h += '<div class="row"><i style="background:#8a6a4e">♥</i><div>Ein Igel hat im Laubhaufen überwintert.</div></div>';
@@ -4968,6 +5000,7 @@ $('#doAway').onclick = () => { if (st.seen > st.day) st.seen = Math.max(NSTART, 
 let hiddenAt = 0;
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { hiddenAt = Date.now(); save(); return; }
+  if (st.realCal && hiddenAt) { hiddenAt = 0; syncCal(true); return; } // echter Kalender: es ist so viel Zeit vergangen wie wirklich
   if (!hiddenAt || st.speed <= 0) return;
   const from = st.day, add = Math.min(120, (Date.now() - hiddenAt) / 1000 * st.speed); hiddenAt = 0;
   if (add < 0.05) return;
@@ -5099,7 +5132,7 @@ ACT.tour = () => tourStart(false);
 // ---------- Größe, Schleife ----------
 const resize = () => { const r = stageEl.getBoundingClientRect(); vp.w = Math.max(1, r.width); vp.h = Math.max(1, r.height); R.setSize(vp.w, vp.h, false); cubeSize(); layoutBars(); };
 const ro = new ResizeObserver(resize); ro.observe(stageEl);
-let last = performance.now(), lastSave = performance.now();
+let last = performance.now(), lastSave = performance.now(), lastCal = performance.now();
 const loop = (now) => {
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
   if (anim) { const t = Math.min(1, (now - anim.t0) / anim.dur), e = 1 - Math.pow(1 - t, 3); ['az', 'el', 'ppm', 'tx', 'ty', 'tz'].forEach((k) => { st[k] = anim.from[k] + (anim.to[k] - anim.from[k]) * e; }); if (t >= 1) anim = null; applyCam(); }
@@ -5107,6 +5140,7 @@ const loop = (now) => {
   if (Math.floor(st.day) !== lastDay && !wDrag) { const first = lastDay < 0; lastDay = Math.floor(st.day); updWheel(); if (st.speed > 0 && !first && tourI < 0) { checkDaily(lastDay); if (isCozy()) czDay(lastDay); } }
   refresh();
   if (now - lastSave > 5000) { lastSave = now; save(); }
+  if (st.realCal && now - lastCal > 30000) { lastCal = now; syncCal(false); }
   // Figur und Sprechblase sind reine Darstellung: ein Fehler dort darf die Zeit nie anhalten
   animCritters(now); animWeather(now, dt); try { figTick(now, dt); bubbleTick(now); } catch { chr.visible = false; bubble.hidden = true; }
   try { animFauna(now, dt); } catch (e) { if (!faunaErr++) console.error(e); faunaG.visible = false; } sndTick(now); R.setClearColor(0x000000, 0); R.render(scene, cam); renderCube(); placeOverlay();

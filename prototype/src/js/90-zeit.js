@@ -74,6 +74,7 @@ $('#doAway').onclick = () => { if (st.seen > st.day) st.seen = Math.max(NSTART, 
 let hiddenAt = 0;
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { hiddenAt = Date.now(); save(); return; }
+  if (st.realCal && hiddenAt) { hiddenAt = 0; syncCal(true); return; } // echter Kalender: es ist so viel Zeit vergangen wie wirklich
   if (!hiddenAt || st.speed <= 0) return;
   const from = st.day, add = Math.min(120, (Date.now() - hiddenAt) / 1000 * st.speed); hiddenAt = 0;
   if (add < 0.05) return;

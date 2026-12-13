@@ -43,10 +43,20 @@ ACT.realCal = () => {
   st.realCal = !st.realCal; setCalendar(st.realCal);
   if (st.realCal) { catchUpYears(); if (st.year === NOWY) st.day = TODAY; setSpeed(REALSPEED); }
   else { if (st.year === NOWY) st.day = TODAY; if (st.speed === REALSPEED) setSpeed(0.0166667); } // ohne echten Kalender wieder das übliche Tempo
-  WX = genWX(st.year, GARD.loc); runSim(); drawWheel(); updWheel(); refresh(true); scheduleThumbs(); save();
+  WX = genWX(st.year, GARD.loc); planVer++; runSim(); drawWheel(); updWheel(); refresh(true); scheduleThumbs(); save();
 };
 // mit echtem Kalender: verpasste Gartenjahre nachholen (Bilanz nur für das letzte zeigen)
 const catchUpYears = () => { while (st.realCal && st.year < NOWY) newYear(st.year < NOWY - 1); if (st.realCal && st.year === NOWY) st.day = TODAY; };
+// echter Kalender bei offener Seite: über Mitternacht und Silvester das Datum nachführen.
+// jump: Spieltag auf heute setzen (nach einer Pause im Hintergrund), sonst nur „heute“ verschieben
+const syncCal = (jump) => {
+  if (!st.realCal) return false;
+  const [y, d] = realNow(), from = st.day; if (y === NOWY && d === TODAY && !jump) return false;
+  setCalendar(true);
+  if (st.year < NOWY) { catchUpYears(); return true; }
+  if (jump && st.year === NOWY && TODAY > Math.floor(st.day)) { st.day = TODAY; if (TODAY - Math.floor(from) >= 2) setTimeout(() => showAway(from), 50); }
+  drawWheel(); updWheel(); refresh(true); scheduleThumbs(); return true;
+};
 ACT.bedW = (el) => gchange(() => { const s = specOf(el.dataset.id); resizeBed(el.dataset.id, (s.nx || s.rows[0].length) + +el.dataset.dl, s.nz || s.rows.length); });
 ACT.bedD = (el) => gchange(() => { const s = specOf(el.dataset.id); resizeBed(el.dataset.id, s.nx || s.rows[0].length, (s.nz || s.rows.length) + +el.dataset.dl); });
 ACT.bedH = (el) => gchange(() => { const s = specOf(el.dataset.id); s.h = Math.max(0.2, Math.min(0.9, (s.h || 0.4) + 0.05 * +el.dataset.dl)); });
@@ -72,8 +82,8 @@ const doyIso = (t) => { const m = +t.slice(5, 7) - 1, d = +t.slice(8, 10); if (m
 const wxPut = (o, dly, hum) => dly.time.forEach((t, i) => { const d = doyIso(t); if (!d) return; const v = (a) => (a && a[i] != null ? +a[i] : null); o.rain[d - 1] = v(dly.precipitation_sum); o.tmax[d - 1] = v(dly.temperature_2m_max); o.tmin[d - 1] = v(dly.temperature_2m_min); o.et0[d - 1] = v(dly.et0_fao_evapotranspiration); if (hum[t] != null) o.hum[d - 1] = hum[t]; });
 const humHours = (hr) => { const h = {}; if (hr && hr.time) hr.time.forEach((t, i) => { const k = t.slice(0, 10), v = hr.relative_humidity_2m[i]; if (v == null) return; h[k] = (h[k] || 0) + (v >= 90 ? 1 : 0); }); return h; };
 ACT.realwx = async () => {
-  const msg = $('#wxMsg'), L = locNow(), y = st.year, now = new Date(), end = new Date(Math.min(new Date(y, 11, 31).getTime(), now.getTime() - 5 * 864e5));
-  if (end.getFullYear() < y) { if (msg) msg.textContent = 'Für ' + y + ' gibt es noch keine Messwerte.'; return; }
+  const msg = $('#wxMsg'), L = locNow(), loc = GARD.loc, y = st.year, now = new Date(), end = new Date(Math.min(Date.UTC(y, 11, 31), Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - 5 * 864e5));
+  if (end.getUTCFullYear() < y) { if (msg) msg.textContent = 'Für ' + y + ' gibt es noch keine Messwerte.'; return; }
   const iso = (t) => t.toISOString().slice(0, 10), q = 'latitude=' + L.lat + '&longitude=' + L.lon + '&daily=precipitation_sum,temperature_2m_max,temperature_2m_min,et0_fao_evapotranspiration&hourly=relative_humidity_2m&timezone=Europe%2FBerlin';
   if (msg) msg.textContent = 'lädt …';
   try {
@@ -87,8 +97,9 @@ ACT.realwx = async () => {
         if (last) { o.fc = doyIso(last); o.to = Math.max(o.to, Math.min(o.fc, realNow()[1])); }
       } catch (e) { /* ohne Wetterbericht weiter */ }
     }
-    REALWX[GARD.loc + y] = o;
-    WX = genWX(st.year, GARD.loc); runSim(); refresh(true); save(); goal('wetter');
+    REALWX[loc + y] = o; // unter dem Ort und Jahr, für die geladen wurde, auch wenn inzwischen gewechselt
+    if (GARD.loc === loc && st.year === y) { WX = genWX(st.year, GARD.loc); planVer++; runSim(); drawWheel(); updWheel(); refresh(true); scheduleThumbs(); }
+    save(); goal('wetter'); if (msg) msg.textContent = '';
   } catch (e) { if (msg) msg.textContent = 'Wetterdienst nicht erreichbar (in dieser Ansicht vermutlich gesperrt). Es bleibt beim Klimamittel.'; }
 };
 // Verschieben im Bild
@@ -112,4 +123,4 @@ const moveThing = (dr, x, z) => {
   b.cells.forEach((c) => [c.spr, c.topm, c.blob, c.stake].forEach((o) => { o.position.x += dx; o.position.z += dz; }));
   b.x = s.x; b.z = s.z;
 };
-const moveDone = (dr) => { const o = typeof dr.w === 'string' ? GARD[dr.w] : dr.w.spec; const nx = o.x, nz = o.z; o.x = dr.x0; o.z = dr.z0; pushUndo(); o.x = nx; o.z = nz; applyGarden(false); goal('bauen'); };
+const moveDone = (dr) => { const o = typeof dr.w === 'string' ? GARD[dr.w] : dr.w.spec; const nx = o.x, nz = o.z; if (nx === dr.x0 && nz === dr.z0) return; /* nur angetippt */ o.x = dr.x0; o.z = dr.z0; pushUndo(); o.x = nx; o.z = nz; applyGarden(false); goal('bauen'); };
