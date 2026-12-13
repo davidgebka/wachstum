@@ -23,6 +23,10 @@ test('Handy im Cozy-Modus: Panel, Jahreszeiten, Figuren-Editor passen', async ({
   const box = await page.locator('#dlg').boundingBox();
   expect(box.width).toBeLessThanOrEqual(page.viewportSize().width);
   await page.click('#dlg [data-x=close]');
+  // Frage nach dem Gießen passt ebenfalls aufs Handy
+  await page.waitForSelector('#dlg [data-w=self]');
+  expect((await page.locator('#dlg').boundingBox()).width).toBeLessThanOrEqual(page.viewportSize().width);
+  await page.click('#dlg [data-w=self]');
   await expect(page.locator('#czNav')).toBeVisible();
   await expect(page.locator('.czCards, .czCalm').first()).toBeVisible();
   const wide = await page.evaluate(() => document.querySelector('#secPlant').scrollWidth - document.querySelector('#secPlant').clientWidth);

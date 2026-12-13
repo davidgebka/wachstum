@@ -6,7 +6,11 @@ dlg.addEventListener('click', (e) => { if (e.target === dlg || (e.target.closest
 dlg.addEventListener('close', () => { if (dlgClose) { const f = dlgClose; dlgClose = null; f(); } });
 // kleine Meldung unten
 let toastT = 0;
-const toast = (t) => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 3600); };
+const toast = (t, undoFn) => {
+  const el = $('#toast'); el.textContent = t; el.classList.toggle('act', !!undoFn);
+  if (undoFn) { const b = document.createElement('button'); b.textContent = 'Rückgängig'; b.onclick = () => { el.classList.remove('on'); undoFn(); }; el.appendChild(b); }
+  el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), undoFn ? 6000 : 3600);
+};
 // Ziele
 const GOALS = [
   ['plan', 'Erste Pläne', 'Ein Feld neu belegt'], ['folge', 'Nachkultur', 'Eine Folgekultur angehängt'], ['pinsel', 'Großzügig', 'Mehrere Felder mit dem Pinsel bepflanzt'],
@@ -15,7 +19,8 @@ const GOALS = [
   ['bienen', 'Bienenweide', 'Sechs Felder blühen gleichzeitig'], ['igel0', 'Laubhaufen', 'Unterschlupf für Igel angelegt'], ['igel', 'Stachliger Gast', 'Ein Igel ist eingezogen'],
   ['dach', 'Trockene Füße', 'Regendach über den Tomaten'], ['bauen', 'Gartenplaner', 'Den Garten umgebaut'], ['wetter', 'Wetterfrosch', 'Echtes Wetter geladen'],
   ['tagebuch', 'Tagebuch', 'Die erste eigene Ernte eingetragen'], ['jahr2', 'Zweites Jahr', 'Ein Gartenjahr abgeschlossen'], ['folgefrei', 'Gute Fruchtfolge', 'Ein Jahr ohne Fruchtfolge-Konflikt'],
-  ['samen', 'Samenbank', 'Acht Samentüten gesammelt'], ['abhaken', 'Erledigt', 'Eine Aufgabe abgehakt']
+  ['samen', 'Samenbank', 'Acht Samentüten gesammelt'], ['abhaken', 'Erledigt', 'Eine Aufgabe abgehakt'],
+  ['korb', 'Erster Korb', 'Selbst etwas geerntet'], ['korbT', 'Tomatenkorb', 'Tomaten selbst geerntet'], ['vorrat', 'Volle Speisekammer', '10 kg selbst geerntet'], ['fleiss', 'Fleißig', 'Zehn Arbeiten im Garten erledigt']
 ];
 const goal = (id) => { if (st.goals[id]) return; const g = GOALS.find((x) => x[0] === id); if (!g) return; st.goals[id] = [st.year, Math.floor(st.day)]; toast('Ziel erreicht: ' + g[1] + (Object.keys(HATGOAL).some((h) => HATGOAL[h] === id) ? ' · neuer Hut für die Figur' : '')); save(); };
 // Samentüten: jede Kultur, deren Ernte einmal begonnen hat
@@ -51,6 +56,7 @@ const newYear = (quiet) => {
   if (st.rotNext) { const m = st.rotNext; st.rotNext = null; if (Object.entries(m).every(([a, b]) => BEDS.some((x) => x.id === a) && BEDS.some((x) => x.id === b))) { applyRot(m); packGarden(); } }
   if (SIM.heap) st.heap0 = [y + 1, Math.round(SIM.heap.raw[366]), Math.round(SIM.heap.mat[366])];
   if (GARD.pile) st.hedgehog = true;
+  st.pick = st.pick.filter((p) => p.y >= y - 1);
   st.year = y + 1; st.day = 1; st.seen = 1; st.seenY = st.year;
   WX = genWX(st.year, GARD.loc); planVer++; runSim(); drawWheel(); updWheel(); refresh(true); scheduleThumbs(); goal('jahr2'); save();
   if (!quiet) showYear(y);
@@ -59,7 +65,24 @@ const newYear = (quiet) => {
 const confCount = (srcCells, dstCells) => { let n = 0; srcCells.forEach((c, q) => c.plan.forEach((p) => { if (rotOf(dstCells[q], p.k, st.year)[1]) n++; })); return n; };
 const swapPairs = () => { const out = []; BEDS.forEach((a, i) => BEDS.forEach((b, j) => { if (j <= i || a.nx !== b.nx || a.nz !== b.nz) return; const now = confCount(a.cells, a.cells) + confCount(b.cells, b.cells), after = confCount(a.cells, b.cells) + confCount(b.cells, a.cells); if (after < now) out.push([a, b, now, after]); })); return out; };
 const rotConflicts = () => { const out = []; BEDS.forEach((b) => { const f = new Set(); b.cells.forEach((c) => c.plan.forEach((p) => { const r = rotOf(c, p.k, st.year); if (r[1]) f.add(nmK(p.k)); })); if (f.size) out.push([b, [...f]]); }); return out; };
+// zwei Beete tauschen (aus dem Jahresrückblick)
+const swapBeds = (a, b) => { pushUndo(); packGarden(); const A = specOf(a), B = specOf(b), t = A.cells; A.cells = B.cells; B.cells = t; applyGarden(false); dlg.close(); toast('Beet ' + a + ' und ' + b + ' getauscht'); };
+// Cozy: derselbe Jahreswechsel, erzählt als Rückblick mit Korb, Zielen und einem Vorschlag für die Fruchtfolge
+const czYearDlg = (y) => {
+  const r = st.yrs[y], hk = {}; st.pick.forEach((p) => { if (p.y === y) hk[p.k] = (hk[p.k] || 0) + p.kg; });
+  const ks = Object.keys(hk).filter((k) => hk[k] > 0.01).sort((a, b) => hk[b] - hk[a]), mine = ks.reduce((s, k) => s + hk[k], 0);
+  const gs = GOALS.filter(([id]) => st.goals[id] && st.goals[id][0] === y), conf = rotConflicts(), sp = swapPairs().sort((a, b) => a[3] - b[3])[0];
+  let h = '<div class="kicker">Gartenjahr ' + y + '</div><h2 id="dlgT">Das Jahr ist um</h2>';
+  h += ks.length ? '<div class="czPantry big">' + ks.map((k) => '<div><span>' + basketSVG(COL[k] || '#8a9a6a') + '</span><b>' + nmK(k) + '</b><small>' + kg(hk[k]) + ' kg</small></div>').join('') + '</div><div class="note">Selbst geerntet: <b>' + kg(mine) + ' kg</b>. Der Garten hat ' + kg(r.kg) + ' kg getragen.</div>'
+    : '<div class="note">Diesmal ist nichts im Korb gelandet. Der Garten hat ' + kg(r.kg) + ' kg getragen. Nächstes Jahr: reife Beete mit „Ernten“ einsammeln.</div>';
+  if (gs.length) h += '<h3>Erreicht</h3><ul class="czQ done">' + gs.map(([id, t, ds]) => '<li><i></i><div><b>' + t + '</b><span>' + ds + (Object.values(HATGOAL).includes(id) ? ' · neuer Hut' : '') + '</span></div></li>').join('') + '</ul>';
+  h += '<h3>Fürs neue Jahr</h3>';
+  if (!conf.length) { h += '<div class="note">Alle Pflanzen stehen gut: Jede kommt auf einen Platz, an dem ihre Familie lange genug Pause hatte.</div>'; goal('folgefrei'); }
+  else h += '<div class="note">Ein paar Pflanzen möchten umziehen, weil ihre Familie letztes Jahr schon dort stand: ' + conf.map(([b, f]) => 'Beet ' + b.id + ' (' + f.join(', ') + ')').join('; ') + '.</div>' + (sp ? '<div class="btnrow"><button class="btn" data-swap="' + sp[0].id + '|' + sp[1].id + '">Beet ' + sp[0].id + ' und ' + sp[1].id + ' tauschen</button></div>' : '<div class="note">Im Beet über „Säen und pflanzen“ kannst du einzelne Felder neu belegen.</div>');
+  modal(h, (el) => { el.querySelectorAll('[data-swap]').forEach((bt) => { bt.onclick = () => { const [a, b] = bt.dataset.swap.split('|'); swapBeds(a, b); }; }); });
+};
 const showYear = (y) => {
+  if (isCozy()) { czYearDlg(y); return; }
   const r = st.yrs[y], best = Object.entries(r.by).sort((a, b) => b[1] - a[1]).slice(0, 3), conf = rotConflicts();
   let h = '<div class="kicker">Gartenjahr ' + y + ' · ' + LOCS[r.loc].n + '</div><h2 id="dlgT">Das Jahr ist um</h2><div class="rows">';
   h += '<div class="row"><i style="background:#c0503a">kg</i><div>Geerntet: <strong>' + kg(r.kg) + ' kg</strong>' + (best.length ? ', vor allem ' + best.map(([k, v]) => nmK(k) + ' ' + kg(v) + ' kg').join(', ') : '') + '.</div></div>';
@@ -72,5 +95,5 @@ const showYear = (y) => {
     const sp = swapPairs(); if (sp.length) h += '<div class="btnrow">' + sp.map(([a, b, n0, n1]) => '<button class="btn ghost" data-swap="' + a.id + '|' + b.id + '">Beet ' + a.id + ' und ' + b.id + ' tauschen (' + n0 + ' → ' + n1 + ' Konflikte)</button>').join('') + '</div>';
     h += '<div class="btnrow"><button class="btn" data-x="rotA">Fruchtfolge-Assistent</button></div><div class="note">Oder im Pflanzplan einzelne Felder neu belegen.</div>';
   }
-  modal(h, (el) => { const ra = el.querySelector('[data-x=rotA]'); if (ra) ra.onclick = () => ACT.rot(); el.querySelectorAll('[data-swap]').forEach((bt) => { bt.onclick = () => { const [a, b] = bt.dataset.swap.split('|'); pushUndo(); packGarden(); const A = specOf(a), B = specOf(b), t = A.cells; A.cells = B.cells; B.cells = t; applyGarden(false); dlg.close(); toast('Beet ' + a + ' und ' + b + ' getauscht'); }; }); });
+  modal(h, (el) => { const ra = el.querySelector('[data-x=rotA]'); if (ra) ra.onclick = () => ACT.rot(); el.querySelectorAll('[data-swap]').forEach((bt) => { bt.onclick = () => { const [a, b] = bt.dataset.swap.split('|'); swapBeds(a, b); }; }); });
 };

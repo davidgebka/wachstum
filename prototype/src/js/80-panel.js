@@ -205,12 +205,14 @@ const actionsBox = (b, d) => {
   if (lst.length) h += '<div class="plan">Eingetragen: ' + lst.map((e) => '<span>' + nm[e.t] + ' ' + fmt(e.d) + '<button data-act="unact" data-t="' + e.t + '" data-d="' + e.d + '" aria-label="' + nm[e.t] + ' am ' + fmt(e.d) + ' entfernen">×</button></span>').join('') + '</div>';
   return h;
 };
+// Stickstoff jetzt und in den nächsten vier Wochen: dieselbe Regel für die Aufgabe und das Gesicht im Cozy-Modus
+const nNeed = (c, d) => Math.min(stressAt(c, d, 7), stressAt(c, d + 14, 14), stressAt(c, d + 28, 14));
 const nTasks = (d) => {
   const out = [], dd = dI(d);
   BEDS.forEach((b) => {
     if (actsOf('comp', b.id, st.year).some((e) => e.d <= d && e.d > d - 30)) return;
     let worst = null;
-    b.cells.forEach((c) => { const p = phaseOf(c, d); if (!p || p.k === 'B' || !YLD[p.k]) return; const s = Math.min(stressAt(c, d + 14, 14), stressAt(c, d + 28, 14)); if (s < 0.72 && (!worst || s < worst[1])) worst = [nmK(p.k), s]; });
+    b.cells.forEach((c) => { const p = phaseOf(c, d); if (!p || p.k === 'B' || !YLD[p.k]) return; const s = nNeed(c, d); if (s < 0.72 && (!worst || s < worst[1])) worst = [nmK(p.k), s]; });
     if (worst) out.push({ b: b.n, t: worst[0] + ': Stickstoff wird knapp, Kompost geben', n: true, act: 'comp' });
   });
   if (!autoWater) BEDS.forEach((b) => { if (actsOf('water', b.id, st.year).some((e) => e.d <= d && e.d > d - 3)) return; const dryC = b.cells.find((c) => phaseOf(c, d) && Math.min(wstressAt(c, d + 3, 3), wstressAt(c, d, 2)) < 0.7); if (dryC) out.push({ b: b.n, t: 'Boden trocknet aus, gießen', n: true, act: 'water' }); });
@@ -261,7 +263,7 @@ const ACT = {
   pile: () => CMD.pile(),
   reset: (el) => {
     if (!el.dataset.sure) { el.dataset.sure = 1; el.textContent = 'Wirklich? Garten, Pläne, Tagebuch und Jahre gehen verloren'; return; }
-    GARD = G0(); ACTS = []; CARRY = {}; HIST = {}; JOUR = []; autoWater = true; Object.assign(st, { day: TODAY, year: Y0, seen: TODAY, seenY: Y0, edit: false, gedit: false, brush: null, hedgehog: false, yrs: {}, goals: {}, seeds: {} });
+    GARD = G0(); ACTS = []; CARRY = {}; HIST = {}; JOUR = []; autoWater = true; Object.assign(st, { day: TODAY, year: Y0, seen: TODAY, seenY: Y0, edit: false, gedit: false, brush: null, hedgehog: false, yrs: {}, goals: {}, seeds: {}, pick: [] });
     undoStack.length = 0; applyGarden(true);
   }
 };

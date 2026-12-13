@@ -101,7 +101,7 @@ const endPtr = (e) => {
   if (ptrs.size === 0) {
     if (moved < 6) {
       const c = pick(e.offsetX, e.offsetY), now = performance.now();
-      if (!c && isCozy()) { const g = groundAt(e.offsetX, e.offsetY); if (g) walkTo(g.x, g.z); }
+      if (!c && isCozy()) { const g = groundAt(e.offsetX, e.offsetY); if (g) { FIG.queue = null; walkTo(g.x, g.z); } }
       if (c) {
         if (st.lvl === 'garden' || c.b.n !== st.bed) focusBed(c.b.n, c.k);
         else { if (now - lastTap < 350 && c.k === st.sel && !isCozy()) focusCell(c.k); else { st.sel = c.k; refresh(); } }
