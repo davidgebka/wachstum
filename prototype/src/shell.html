@@ -192,6 +192,9 @@ dialog#dlg.wide{max-width:min(720px,calc(100vw - 24px))}
 @media (max-width:600px){.chrEd{grid-template-columns:minmax(0,1fr)}#chrPrev{width:160px;height:192px}}
 #bubble{position:absolute;left:0;top:0;transform:translate(-50%,calc(-100% - 10px));background:var(--panel);color:var(--ink);border:1.5px solid var(--line);border-radius:16px;padding:8px 12px;max-width:230px;display:flex;align-items:center;gap:8px;box-shadow:0 4px 14px rgba(0,0,0,.12);z-index:2}
 #bubble[hidden]{display:none}
+.critTip{position:absolute;left:0;top:0;transform:translate(-50%,calc(-100% - 8px));background:var(--panel);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:6px 10px;max-width:220px;font-weight:700;font-size:12.5px;line-height:1.35;box-shadow:0 4px 14px rgba(0,0,0,.12);z-index:2;pointer-events:none}
+.critTip[hidden]{display:none}
+.critTip::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-top-color:var(--panel);border-bottom:0}
 #bubble::after{content:"";position:absolute;left:calc(50% + var(--ax,0px));bottom:-8px;margin-left:-8px;border:8px solid transparent;border-top-color:var(--panel);border-bottom:0}
 #bubble.below{transform:translate(-50%,10px)}#bubble.below::after{bottom:auto;top:-8px;border:8px solid transparent;border-bottom-color:var(--panel);border-top:0}
 .fx{position:absolute;pointer-events:none;transform:translate(-50%,-100%);animation:fxUp 1.4s ease-out forwards;z-index:2;display:flex}
@@ -402,6 +405,7 @@ table.cmp td+td,table.cmp th+th{text-align:right;font-variant-numeric:tabular-nu
 <div id="czNav"><button id="czL" aria-label="Um 90 Grad nach links drehen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a8 8 0 1 1 1 7"/><path d="M4 4v5h5"/></svg></button><button id="czHome" aria-label="Ganzer Garten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M6 10v10h12V10"/></svg></button><button id="czR" aria-label="Um 90 Grad nach rechts drehen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 9a8 8 0 1 0-1 7"/><path d="M20 4v5h-5"/></svg></button></div>
 <div id="tag"></div>
 <div id="bubble" hidden aria-live="polite"></div>
+<div id="critTip" class="critTip" hidden aria-live="polite"></div>
 <div id="bedLbls"></div>
 <button class="hot" data-i="0" aria-label="Geiztrieb 1 ausgeizen">1</button>
 <button class="hot" data-i="1" aria-label="Geiztrieb 2 ausgeizen">2</button>

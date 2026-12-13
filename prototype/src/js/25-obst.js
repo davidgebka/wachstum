@@ -110,6 +110,6 @@ const sanTrees = (g) => {
       G: G.map((q, i) => ({ az: fin(q && q.az, -360, 720, [0, 60, 180, 300, 200][i]), a: fin(q && q.a, 0, 95, 30), L: fin(q && q.L, 0, 6, 0), d: fin(q && q.d, 0, 2.5, 0), ws: Math.round(10 * fin(q && q.ws, 0, 15, 0)) / 10, fw: fin(q && q.fw, 0, 30, 0), v: q && sortOf(art, q.v).id === q.v ? q.v : v, bud: fin(q && q.bud, 0, 2, 0) })) };
     return { id, art, v, ul, x: fin(t.x, -10, 10, -3), z: fin(t.z, -10, 10, 0), py: Math.round(fin(t.py, 1950, 2200, Y0BASE)), s: S };
   });
-  g.hotel = !!g.hotel; g.nest = !!g.nest;
+  g.hotel = !!g.hotel; // g.nest (Nistkasten, Einzugsjahr) prüft sanGard
 };
 const Y0BASE = 2026;

@@ -20,10 +20,11 @@ const GOALS = [
   ['dach', 'Trockene Füße', 'Regendach über den Tomaten'], ['bauen', 'Gartenplaner', 'Den Garten umgebaut'], ['wetter', 'Wetterfrosch', 'Echtes Wetter geladen'],
   ['tagebuch', 'Tagebuch', 'Die erste eigene Ernte eingetragen'], ['jahr2', 'Zweites Jahr', 'Ein Gartenjahr abgeschlossen'], ['folgefrei', 'Gute Fruchtfolge', 'Ein Jahr ohne Fruchtfolge-Konflikt'],
   ['samen', 'Samenbank', 'Acht Samentüten gesammelt'], ['abhaken', 'Erledigt', 'Eine Aufgabe abgehakt'],
+  ['katze', 'Schmusekatze', 'Die Nachbarskatze gestreichelt'], ['nest', 'Nistkasten', 'Einen Nistkasten für Meisen aufgehängt'], ['meisen', 'Meisenfamilie', 'Meisen brüten im Nistkasten'],
   ['korb', 'Erster Korb', 'Selbst etwas geerntet'], ['korbT', 'Tomatenkorb', 'Tomaten selbst geerntet'], ['vorrat', 'Volle Speisekammer', '10 kg selbst geerntet'], ['fleiss', 'Fleißig', 'Zehn Arbeiten im Garten erledigt'],
   ['baum', 'Baumpflanzer', 'Einen Obstbaum gepflanzt'], ['schnitt', 'Mit der Schere', 'Einen Obstbaum geschnitten'], ['duenn', 'Weniger ist mehr', 'Früchte ausgedünnt'],
   ['obst1', 'Eigenes Obst', 'Die erste Obsternte'], ['veredelt', 'Angewachsen', 'Eine Veredlung ist angewachsen'], ['familie', 'Familienbaum', 'Drei Sorten auf einem Baum'],
-  ['mauerbiene', 'Mauerbienen', 'Nisthilfe für Mauerbienen aufgehängt'], ['meise', 'Meisenkasten', 'Ein Meisenkasten hängt am Baum']
+  ['mauerbiene', 'Mauerbienen', 'Nisthilfe für Mauerbienen aufgehängt']
 ];
 const goal = (id) => { if (st.goals[id]) return; const g = GOALS.find((x) => x[0] === id); if (!g) return; st.goals[id] = [st.year, Math.floor(st.day)]; toast('Ziel erreicht: ' + g[1] + (Object.keys(HATGOAL).some((h) => HATGOAL[h] === id) ? ' · neuer Hut für die Figur' : '')); save(); };
 // Samentüten: jede Kultur, deren Ernte einmal begonnen hat
@@ -36,7 +37,7 @@ const checkDaily = (d) => {
   if (tot > 0.05) goal('ernte1'); if ((hk.T || 0) > 0.05) goal('tomate'); if (tot >= 10) goal('kg10'); if (tot >= 40) goal('kg40');
   const dd = dI(d); if (d > 240 && SIM.from[dd] > 100 && SIM.from[dd] > SIM.tap[dd]) goal('tonne');
   // aus dem Modell zählen, nicht aus dem Bild: das hängt an Ansicht und Zeitpunkt
-  if (cells.filter((c) => blooms(c, d)).length >= 6) goal('bienen'); if (BEDS.some((b) => b.roof)) goal('dach'); if (st.hedgehog) goal('igel');
+  if (cells.filter((c) => blooms(c, d)).length >= 6) goal('bienen'); if (BEDS.some((b) => b.roof)) goal('dach'); if (st.hedgehog) goal('igel'); if (titsOn() && d >= 105 && d <= 185) goal('meisen');
   if (Object.keys(st.seeds).length >= 8) goal('samen');
   // Obstbäume: erste Ernte, angewachsene Veredlung, Familienbaum, Reiserbank
   if (fruitTo(d) > 0.2) goal('obst1');

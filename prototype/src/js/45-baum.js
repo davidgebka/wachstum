@@ -158,7 +158,7 @@ const treeYear = (t, o) => {
     }
     // Wickler: Eiablage und Larven nach Wärmesumme (Basis 10 °C), zweite Generation nur in warmen Jahren
     gdd10 += Math.max(0, tm - 10);
-    if (sp.wick) { const P = s0.pop * sp.wf * (GARD.nest ? 0.8 : 1); if (gdd10 >= 230 && gdd10 <= 520) wdmg += P * 0.12 / 290 * Math.max(0, tm - 10); if (d <= 245 && gdd10 >= 850 && gdd10 <= 1100) wdmg += P * 0.10 / 250 * Math.max(0, tm - 10) * (band ? 0.7 : 1); }
+    if (sp.wick) { const P = s0.pop * sp.wf * (titsOn() ? 0.8 : 1); if (gdd10 >= 230 && gdd10 <= 520) wdmg += P * 0.12 / 290 * Math.max(0, tm - 10); if (d <= 245 && gdd10 >= 850 && gdd10 <= 1100) wdmg += P * 0.10 / 250 * Math.max(0, tm - 10) * (band ? 0.7 : 1); }
     // Triebwachstum vom Austrieb bis Ende Juli
     if (d > bb && d <= 210) {
       const dg = SS(bb, 210, d) - SS(bb, 210, d - 1), Lr = F.reduce((a, v, i) => a + v * grpW(G[i], i), 0) / Math.max(0.01, G.reduce((a, g, i) => a + grpW(g, i), 0));
@@ -278,7 +278,6 @@ const cutOk = (t, k, d) => {
 const treeTasks = (d) => {
   const out = [], y = st.year;
   if (!GARD.hotel && d >= 40 && d <= 95 && GARD.trees.some((t) => OBST[t.art].neigh < 1)) out.push({ a: 40, e: 95, b: -1, tr: GARD.trees[0].id, act: 'T:hotel', t: 'Nisthilfe für Mauerbienen aufhängen: sie bestäuben Obstblüten schon ab etwa 10 °C' });
-  if (!GARD.nest && GARD.trees.some((t) => OBST[t.art].wick) && ((d >= 280 && d <= 340) || (d >= 30 && d <= 75))) out.push({ a: d, e: d, b: -1, tr: GARD.trees.find((t) => OBST[t.art].wick).id, act: 'T:nest', t: 'Meisenkasten aufhängen: Meisen fressen viele Wicklerraupen' });
   GARD.trees.forEach((t) => {
     const r = TSIM[t.id]; if (!r) return; const sp = OBST[t.art], nm = treeShort(t), ev = tactsOf(t.id, y), has = (k, a0, a1) => ev.some((e) => e.t === k && e.d >= a0 && e.d <= a1), G = groupsAt(t, d), ul = ulOf(t.art, t.ul);
     // Schnitt

@@ -10,7 +10,8 @@ const loop = (now) => {
   refresh();
   if (now - lastSave > 5000) { lastSave = now; save(); }
   // Figur und Sprechblase sind reine Darstellung: ein Fehler dort darf die Zeit nie anhalten
-  animCritters(now); animWeather(now, dt); try { figTick(now, dt); bubbleTick(now); } catch { chr.visible = false; bubble.hidden = true; } sndTick(now); R.setClearColor(0x000000, 0); R.render(scene, cam); renderCube(); placeOverlay();
+  animCritters(now); animWeather(now, dt); try { figTick(now, dt); bubbleTick(now); } catch { chr.visible = false; bubble.hidden = true; }
+  try { animFauna(now, dt); } catch (e) { if (!faunaErr++) console.error(e); faunaG.visible = false; } sndTick(now); R.setClearColor(0x000000, 0); R.render(scene, cam); renderCube(); placeOverlay();
   requestAnimationFrame(loop);
 };
 document.body.classList.toggle('cozy', isCozy()); updModeSeg();
@@ -30,6 +31,12 @@ const yfs = (c) => c.yf.map((v) => v.toFixed(2)).join('/');
 window.__st = st; window.__anim = (o) => animTo(o, 1); window.__fig = () => ({ x: FIG.x, z: FIG.z, n: FIG.path.length, end: FIG.path[FIG.path.length - 1], vis: chr.visible });
 window.__api = {
   chrDraw: { CW, CH, CHR, CHR0, draw: drawChr }, // für Tests der Figur
+  // Tiere: alle Bilder, Zustand der Katze und was gerade zu sehen ist (für Tests)
+  faunaTex: () => Object.entries(Object.assign({ ball: ballT, poop: poopT }, CATT, BIRDT, { swal0: swalT[0], swal1: swalT[1], hum0: humT[0], hum1: humT[1], slug0: slugT[0], slug1: slugT[1], worm0: wormT[0], worm1: wormT[1] }, bflyT)).map(([k, t]) => [k, t.image]),
+  fauna: () => ({ cat: { st: CAT.st, vis: CAT.m.visible, x: CAT.x, z: CAT.z, dug: CAT.dug }, birds: BIRDS.map((B) => B.k + ':' + B.st + (B.m.visible ? '' : '-')), swal: SWAL.filter((S) => S.m.visible).length, hum: HUM.filter((m) => m.visible).length, bfly: BFL.filter((m) => m.visible).length, slugs: SLUGM.filter((m) => m.visible).length, worms: WORMM.filter((m) => m.visible).length, poop: poopM.filter((m) => m.visible).length, nest: nestBox.visible, twigs: twigG.children.length, digs: (SIM.cat || []).map((e) => e.d + e.b) }),
+  faunaAt: (kind, i) => { const m = kind === 'cat' ? CAT.m : kind === 'hog' ? hog : kind === 'slug' ? SLUGM[i || 0] : kind === 'poop' ? poopM[i || 0] : BIRDS[i || 0].m; const [x, y] = proj(m.position.x, m.position.y + m.userData.h * 0.35 + (kind === 'cat' ? 0.2 : 0.03), m.position.z); return { x, y, vis: m.visible }; },
+  faunaDays: () => ({ cat: Array.from(catDays().v).map((v, d) => (v ? d : 0)).filter(Boolean), slug: Array.from(SIM.sp).map((v, d) => (v > 1.6 && d >= 100 && d <= 280 ? d : 0)).filter(Boolean), worm: Array.from(WX.rain).map((v, d) => (v >= 6 && d >= 100 && d <= 280 && WX.tmax[d] > 5 ? d : 0)).filter(Boolean) }),
+  aphidMax: (bed) => Math.max(...BEDS[bed]._ap),
   addComp: (b, d) => { ACTS.push({ t: 'comp', b: BEDS[b].id, d, y: st.year }); runSim(); },
   wstat: () => { const o = []; [120, 150, 170, 190, 205, 220, 240, 260].forEach((d) => { const q = dI(d); o.push(d + ' tank ' + Math.round(SIM.tank[q]) + ' tap ' + Math.round(SIM.tap[q]) + ' from ' + Math.round(SIM.from[q]) + ' W ' + BEDS.map((b) => pct(b.cells.reduce((s2, c) => s2 + wAt(c, d), 0) / b.cells.length)).join('/')); }); let r = 0, e = 0; for (let q = NSTART; q < 300; q++) { r += WX.rain[q]; e += WX.et0[q]; } o.push('rain ' + Math.round(r) + ' et0 ' + Math.round(e)); return o.join('\n'); },
   ystat: () => BEDS.map((b) => b.name + ': ' + b.cells.filter((c) => c.plan.length).map((c) => mainK(c) + ' ' + yfs(c) + ' ' + Object.entries(c.ys[0] || {}).map(([k, v]) => k + v.toFixed(2)).join(',')).join(' | ')).join('\n'),

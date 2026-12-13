@@ -82,7 +82,7 @@ Dieses Dokument beschreibt, was im Prototyp seit Runde 3 dazugekommen ist und wi
 
 ### 1.7 Gemütliche Ebene
 - **Samentüten:** Jede Kultur, die einmal geerntet wurde oder geblüht hat, gibt eine Tüte (15 insgesamt). Darauf stehen Familie, Pflanzfenster, Lichtbedarf und ein Tipp zur Samengewinnung.
-- **19 Ziele**, darunter: erste Tomate, 10 kg und 40 kg in einer Saison, mehr als die Hälfte des Gießwassers aus der Tonne, sechs Felder blühen gleichzeitig, Igel eingezogen, Jahr ohne Fruchtfolge-Konflikt, Wetterfrosch und Tagebuch. Ziele zählen nur, während die Zeit läuft, nicht beim Vorspulen mit dem Jahresrad.
+- **26 Ziele**, darunter: erste Tomate, 10 kg und 40 kg in einer Saison, mehr als die Hälfte des Gießwassers aus der Tonne, sechs Felder blühen gleichzeitig, Igel eingezogen, Katze gestreichelt, Meisen im Nistkasten, Jahr ohne Fruchtfolge-Konflikt, Wetterfrosch und Tagebuch. Ziele zählen nur, während die Zeit läuft, nicht beim Vorspulen mit dem Jahresrad.
 - **Bienen** fliegen über blühende Felder (Ringelblume, Phacelia, Erdbeere, Basilikum, Kürbis, Tomate, Bohne).
 - **Laubhaufen anlegen:** Im nächsten Jahr zieht ein Igel ein, ist zu sehen und frisst Schnecken.
 - **Kurze Tour** beim ersten Besuch in 5 Schritten, jederzeit wieder aufrufbar.
@@ -140,6 +140,12 @@ Dieses Dokument beschreibt, was im Prototyp seit Runde 3 dazugekommen ist und wi
 - Anfälligkeit: Buschbohne 1 (Schwarze Bohnenlaus), Kohlrabi 0,8, Salat 0,7, Endivie 0,5, Kürbis und Kartoffel 0,4, Tomate und Basilikum 0,3.
 - Marienkäfer, Schwebfliegen und Florfliegen folgen der Lausdichte mit Verzug. Blühende Ringelblume, Phacelia und Basilikum fördern sie.
 - Abspritzen mit dem Wasserstrahl wirft zwei Drittel der Läuse ab und stört die Nützlinge wenig. Verlust bis 45 % bei Dauerbefall, meist 0–12 %. In der Beetansicht krabbeln Marienkäfer.
+
+### 2.8a Tiere im Garten
+- **Nachbarskatze:** kommt an trockenen Tagen vorbei (Frühjahr bis Herbst öfter). Freie, unbemulchte Felder und frisch gesäte Reihen (jünger als 18 Tage) reizen sie zum Scharren: Die Saat nimmt dann 30 % Schaden, und ein Haufen bleibt liegen, bis man ihn wegräumt (Aufgabe). Gesteckte Zweige halten sie vom Beet fern. Besuche sind je Jahr und Standort fest ausgewürfelt, damit beide Modi gleich rechnen. Im Gartenbild kann man sie antippen und streicheln.
+- **Meisen:** Mit einem Nistkasten (bis Mitte April aufgehängt, sonst ab nächstem Jahr) brüten Meisen und fressen von Mitte April bis Anfang Juli zusätzlich etwa 7 % der Blattläuse am Tag. Buschbohnen tragen dadurch spürbar mehr.
+- **Bestäubung:** Kürbis und Erdbeere brauchen Hummeln und Bienen. Sie fliegen erst ab etwa 8 °C, voll ab 16 °C, und kaum bei Regen. Blühende Nachbarn (Ringelblume, Phacelia) locken mehr an. Schlechtes Flugwetter in der Blüte kostet bis zu 40 % (Kürbis) bzw. 20 % (Erdbeere) Ertrag.
+- **Nur Stimmung, mit Hinweisen beim Antippen:** Amseln, Rotkehlchen (kommt näher, wenn die Figur gräbt), Schwalben (fliegen tief, wenn es morgen regnet), Hummeln, Schmetterlinge je Jahreszeit, Regenwürmer nach Regen, Igel (rollt sich beim Antippen ein). Sichtbare Schnecken folgen dem Schneckendruck; antippen sammelt sie ab.
 
 ### 2.9 Sichtbares Wetter und Geräusche
 - Regen fällt als Striche, Schnee als Flocken, eine Schneedecke färbt den Rasen weiß.
@@ -199,7 +205,7 @@ Der Prototyp besteht jetzt aus Modulen unter `prototype/src/`:
 | `js/40-simulation.js` | Wetter, Licht, Tagessimulation für Wasser, Stickstoff, Krankheiten, Schnecken und Ertrag |
 | `js/45-baum.js` | Obstbaum-Jahr: Blüte, Frost, Bestäubung, Behang, Schorf, Wickler, Schnitt, Veredeln, Vorschau (siehe [07-obstbaeume.md](07-obstbaeume.md)) |
 | `js/50-zustand.js` | Speichern, Laden, Migration |
-| `js/55-…` bis `js/70-…` | Pflanzenbild, 3D-Szene, Tiere (Bienen, Igel, Marienkäfer), Wetter und Geräusche (`63-wetter.js`), Figur und Wegsuche (`64-figur.js`), Kamera |
+| `js/55-…` bis `js/70-…` | Pflanzenbild, 3D-Szene, Tiere (Bienen, Igel, Marienkäfer), Getier mit Katze, Vögeln, Insekten und Nistkasten (`66-getier.js`), Wetter und Geräusche (`63-wetter.js`), Figur und Wegsuche (`64-figur.js`), Kamera |
 | `js/76-modus.js` | Umschalten zwischen Planung und Cozy |
 | `js/78-befehle.js` | Befehlsschicht `CMD`: jede Änderung an Plänen, Eingriffen, Beeten und Aufgaben; Einsammeln der Ernte (`CMD.harvest`, `ripeIn`) |
 | `js/80-panel.js` | Panel (Planung) |

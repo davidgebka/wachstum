@@ -5,13 +5,17 @@
 const today = () => Math.floor(st.day);
 const hasAct = (t, b, d) => ACTS.some((e) => e.t === t && e.b === b && e.d === d && (e.y || Y0) === st.year);
 const CMD = {
-  // Eingriff an einem Beet: comp, water, leaf, slug, fleece, spray
+  // Eingriff an einem Beet: comp, water, leaf, slug, fleece, spray, poop (Katzenhaufen wegräumen)
   act(t, bedId, extra) { const d = today(); if (!hasAct(t, bedId, d)) ACTS.push(Object.assign({ t, b: bedId, d, y: st.year }, t === 'water' ? { mm: 10 } : {}, extra || {})); resim(); workGoal(); },
   unact(t, bedId, d) { ACTS = ACTS.filter((e) => !(e.b === bedId && e.t === t && e.d === d && (e.y || Y0) === st.year)); resim(); },
   turnHeap() { if (!ACTS.some((e) => e.t === 'turn' && e.y === st.year)) ACTS.push({ t: 'turn', b: 'heap', d: today(), y: st.year }); resim(); },
   roof(bedN) { const b = BEDS[bedN]; b.spec.roof = b.roof = !b.roof; resim(); },
   collar(bedN) { const b = BEDS[bedN]; b.spec.collar = b.collar = !b.collar; resim(); },
   pile() { GARD.pile = true; placeProps(); resim(); goal('igel0'); },
+  // Zweige zwischen die Reihen stecken: die Katze scharrt hier nicht mehr
+  twigs(bedN) { const b = BEDS[bedN]; b.spec.twigs = b.twigs = !b.twigs; resim(); },
+  // Nistkasten: bis Mitte April aufgehängt, ziehen Meisen noch dieses Jahr ein, sonst im nächsten
+  nest() { if (!GARD.nest) GARD.nest = today() <= 105 ? st.year : st.year + 1; resim(); goal('nest'); },
   autoWater(on) { autoWater = on == null ? !autoWater : !!on; resim(); },
   // Tomate ausgeizen
   cut(k) { const c = cells[k]; [0, 1, 2].forEach((q) => { if (c.look.mask[q] > 0) c.cut[q] = today(); }); cutVer++; refresh(true); scheduleThumbs(); save(); goal('geiz'); },
@@ -32,7 +36,7 @@ const CMD = {
   },
   untact(t, tr, d, g, k, v) { const n = TACTS.length; TACTS = TACTS.filter((e) => !(e.t === t && e.tr === tr && e.d === d && e.y === st.year && (g == null || e.g === g) && (k == null || e.k === k) && (v == null || e.v === v))); if (TACTS.length !== n) resim(); },
   // Nisthilfe für Mauerbienen, Meisenkasten
-  structure(k) { if (k !== 'hotel' && k !== 'nest' || GARD[k]) return; GARD[k] = true; placeProps(); resim(); goal(k === 'hotel' ? 'mauerbiene' : 'meise'); },
+  structure(k) { if (k === 'nest') return this.nest(); if (k !== 'hotel' || GARD[k]) return; GARD[k] = true; placeProps(); resim(); goal('mauerbiene'); },
   // Obstbaum pflanzen (Art, Sorte, Unterlage, Platz) und entfernen
   plantTree(art, v, ul, x, z) {
     if (!OBST[art] || GARD.trees.length >= 6) return null; pushUndo();
@@ -48,7 +52,7 @@ const CMD = {
     else {
       st.done[key] = d; goal('abhaken');
       const bb = b || (a === 'turn' ? 'heap' : null);
-      if (a && a.slice(0, 2) === 'T:') { const [, t, g, x, k] = a.split(':'); if (t === 'hotel' || t === 'nest') { GARD[t] = true; placeProps(); goal(t === 'hotel' ? 'mauerbiene' : 'meise'); } else { const o = t === 'cut' ? { g: +g, k: x } : t === 'graft' ? { g: +g, v: x, k } : t === 'reiser' ? { v: x } : {}, trR = t === 'reiser' ? (GARD.trees.some((q) => q.id === tr && q.s.G.some((gg) => gg.v === x && gg.L > 0.2)) ? tr : 'boerse') : tr; if (!treeCan(t, trR, o, d) && !hasTact(t, trR, d, o.g, o.k, o.v)) { TACTS.push(Object.assign({ t, tr: trR, d, y: st.year }, o)); if (t === 'reiser') st.reiser[x] = st.reiser[x] || st.year; if (t === 'cut') goal('schnitt'); if (t === 'thin') goal('duenn'); } } runSim(); scheduleThumbs(); }
+      if (a && a.slice(0, 2) === 'T:') { const [, t, g, x, k] = a.split(':'); if (t === 'nest') { if (!GARD.nest) GARD.nest = d <= 105 ? st.year : st.year + 1; goal('nest'); } else if (t === 'hotel') { GARD[t] = true; placeProps(); goal('mauerbiene'); } else { const o = t === 'cut' ? { g: +g, k: x } : t === 'graft' ? { g: +g, v: x, k } : t === 'reiser' ? { v: x } : {}, trR = t === 'reiser' ? (GARD.trees.some((q) => q.id === tr && q.s.G.some((gg) => gg.v === x && gg.L > 0.2)) ? tr : 'boerse') : tr; if (!treeCan(t, trR, o, d) && !hasTact(t, trR, d, o.g, o.k, o.v)) { TACTS.push(Object.assign({ t, tr: trR, d, y: st.year }, o)); if (t === 'reiser') st.reiser[x] = st.reiser[x] || st.year; if (t === 'cut') goal('schnitt'); if (t === 'thin') goal('duenn'); } } runSim(); scheduleThumbs(); }
       else if (a && bb && !hasAct(a, bb, d)) { ACTS.push(Object.assign({ t: a, b: bb, d, y: st.year }, a === 'water' ? { mm: 10 } : {})); runSim(); scheduleThumbs(); }
       JOUR.push({ t: 'work', d, y: st.year, b, txt });
     }

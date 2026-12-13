@@ -28,7 +28,7 @@ Im Garten können bis zu sechs Bäume stehen: Apfel, Birne, Sauerkirsche und Zwe
 
   Danach wird geschnitten. Die Vorschau rechnet dasselbe Jahr mit demselben Wetter noch einmal, mit dem zusätzlichen Eingriff.
 - **Pflege**: Ausdünnen, Gießen (100 l), Vlies in der Blüte, Wellpappgürtel, Fallobst, Laub rechen, Fruchtmumien, Monilia-Triebe. Es erscheint nur, was gerade passt.
-- **Bestäubung**: ob die Sorte selbstfruchtbar ist, welche Pollenspender im Garten zur selben Zeit blühen, wie viele Blütentage Bienenwetter hatten. Nisthilfe für Mauerbienen und Meisenkasten.
+- **Bestäubung**: ob die Sorte selbstfruchtbar ist, welche Pollenspender im Garten zur selben Zeit blühen, wie viele Blütentage Bienenwetter hatten. Nisthilfe für Mauerbienen und Nistkasten für Meisen (derselbe wie im Getier-Teil: Meisen ziehen ein und dämpfen dann die Wickler).
 - **Veredeln**: Sorte und Methode wählen, auf die gewählte Astgruppe veredeln. Edelreiser vom eigenen Baum schneiden oder von der Reiserbörse holen.
 - **Die nächsten zehn Jahre**: Ertrag und Höhe ohne Schnitt gegen Erhaltungsschnitt mit Ausdünnen, mit Wetter aus dem Klimamodell.
 - **Eingriffe des Jahres**, jeder einzeln zurücknehmbar.
