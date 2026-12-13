@@ -88,7 +88,7 @@ const guideDone = () => {
   if (was != null && was >= GUIDE.length - 1) toast('Geschafft! Die Lupe oben im Panel erklärt jederzeit, warum.');
   if (st.chrAuto) setTimeout(chrOffer, 3800);
 };
-ACT.guide = () => { st.guide = 0; gBase = null; guideCls(); guideShow(); renderPanel(); save(); };
+ACT.guide = () => { st.guide = 0; gBase = null; if (st.lvl !== 'garden') goGarden(); guideCls(); guideShow(); renderPanel(); save(); };
 
 // ---------- Gießen fragen, wenn es zum ersten Mal trocken ist ----------
 const czNewDay = (d) => {
@@ -233,10 +233,10 @@ const czQuests = () => {
 };
 // Sammlung im Cozy-Modus: Vorratskorb, Rezepte, Kapitel; Samentüten wie in der Planung dahinter
 const czColl = () => {
-  const hk = yearPick(), ks = Object.keys(hk).filter((k) => hk[k] > 0.01).sort((a, b) => hk[b] - hk[a]), nr = Object.keys(st.rcp).length;
+  const hk = yearPick(), own = yearPick(true), ks = Object.keys(hk).filter((k) => hk[k] > 0.01).sort((a, b) => hk[b] - hk[a]), nr = Object.keys(st.rcp).length;
   let h = '<div class="kicker">' + kg(pickedKg()) + ' kg im Korb · ' + nr + ' von ' + RCP.length + ' Rezepten</div><h2 id="dlgT">Vorratskorb und Rezepte</h2>';
   h += ks.length ? '<div class="czPantry big">' + ks.map((k) => '<div><span>' + basketSVG(COL[k] || '#8a9a6a') + '</span><b>' + nmK(k) + '</b><small>' + kg(hk[k]) + ' kg' + (st.rec[k] ? ' · Rekord ' + kg(st.rec[k]) + ' kg' : '') + '</small></div>').join('') + '</div>' : '<div class="note">Noch leer. Tippe im Garten auf eine reife Pflanze oder nimm „Ernten“.</div>';
-  h += '<h3>Rezepte</h3><div class="rcps">' + RCP.map(([id, nm, z]) => { const ok = !!st.rcp[id]; return '<div class="rcp' + (ok ? ' yes' : '') + '"><b>' + (ok ? nm : '???') + '</b><span>' + Object.entries(z).map(([k, q]) => '<em class="' + ((hk[k] || 0) >= q || ok ? 'ok' : '') + '" style="--c:' + (COL[k] || '#8a9a6a') + '">' + nmK(k) + '</em>').join('') + '</span></div>'; }).join('') + '</div>';
+  h += '<h3>Rezepte</h3><div class="rcps">' + RCP.map(([id, nm, z]) => { const ok = !!st.rcp[id]; return '<div class="rcp' + (ok ? ' yes' : '') + '"><b>' + (ok ? nm : '???') + '</b><span>' + Object.entries(z).map(([k, q]) => '<em class="' + ((own[k] || 0) >= q || ok ? 'ok' : '') + '" style="--c:' + (COL[k] || '#8a9a6a') + '">' + nmK(k) + '</em>').join('') + '</span></div>'; }).join('') + '</div>';
   h += '<div class="note">Rezepte kommen mit der eigenen Ernte eines Jahres. Fehlt eine Zutat, steht das an der Samentüte.</div>';
   CZCH.forEach(([nm, ids]) => { h += '<h3>' + nm + '</h3><ul class="czQ ch">' + ids.map(czGoalLi).join('') + '</ul>'; });
   h += '<div class="btnrow"><button class="btn ghost" id="collAll">Samentüten und alle Ziele</button></div>';

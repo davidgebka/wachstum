@@ -65,7 +65,7 @@ const czTaskOf = (t) => {
   return o;
 };
 const czTasks = (d) => {
-  const out = openTasks(d).filter((t) => !t.h).map(czTaskOf);
+  const out = openTasks(d).filter((t) => !t.h && !(t.act === 'comp' && BEDS[t.b] && heapLeft(d) < compNeed(BEDS[t.b]))).map(czTaskOf);
   BEDS.forEach((b) => { const r = ripeIn(b, d); if (r.length) out.push({ key: 'pick|' + b.id + '|' + r.map(([k]) => k).join(''), b: b.n, act: 'harvest', icon: 'ripe', btn: 'Ernten', w: 8, sig: b.n + '|harvest|' + r.map(([k]) => k).join(''), line: 'Beet ' + b.id + ': ' + (r.length > 2 ? nmK(r[0][0]) + ', ' + nmK(r[1][0]) + ' und mehr' : listK(r.map(([k]) => nmK(k)))) + (r.length > 1 ? ' sind' : ' ist') + ' reif' }); });
   return out.sort((a, b) => b.w - a.w).slice(0, czLimit());
 };
