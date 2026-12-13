@@ -1,7 +1,7 @@
 // ---------- Dialoge, Ziele, Samentüten, Jahreswechsel ----------
 const dlg = $('#dlg');
 let dlgClose = null;
-const modal = (html, bind, onClose) => { $('#dlgIn').innerHTML = html + '<button class="btn" data-x="close" style="margin-top:4px">Schließen</button>'; dlgClose = onClose || null; if (bind) bind($('#dlgIn')); if (!dlg.open) dlg.showModal(); };
+const modal = (html, bind, onClose) => { dlg.classList.remove('wide'); $('#dlgIn').innerHTML = html + '<button class="btn" data-x="close" style="margin-top:4px">Schließen</button>'; dlgClose = onClose || null; if (bind) bind($('#dlgIn')); if (!dlg.open) dlg.showModal(); };
 dlg.addEventListener('click', (e) => { if (e.target === dlg || (e.target.closest && e.target.closest('[data-x="close"]'))) dlg.close(); });
 dlg.addEventListener('close', () => { if (dlgClose) { const f = dlgClose; dlgClose = null; f(); } });
 // kleine Meldung unten
