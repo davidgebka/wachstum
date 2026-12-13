@@ -39,34 +39,49 @@ Eine einzige Funktion `moodOf(Feld, Tag)` übersetzt Modellwerte mit festen Schw
 
 | Stimmung | Bedingung |
 |---|---|
-| krank | Krautfäule an mehr als 2 % der Blätter |
-| angeschlagen | Schnecken- oder Frostschaden über 20 % in den ersten fünf Wochen |
+| krank | Krautfäule an mehr als 2 % der Blätter (nach „Blätter abzupfen“ fünf Tage „gut versorgt“) |
+| Schnecken | Fraß über 20 % in den ersten fünf Wochen, und Schnecken sind gerade unterwegs |
+| erholt sich | derselbe Schaden, aber nichts mehr zu tun (neutrales Gesicht) |
 | friert | Nachtfrost, junge Pflanze ohne Vlies |
-| Läuse | Blattläuse im Beet über 0,3 und anfällige Kultur |
-| durstig | Wasserbedarf der letzten 3 Tage zu weniger als 60 % gedeckt |
-| hungrig | Stickstoff der letzten 7 Tage zu weniger als 72 % gedeckt |
-| zu eng | weniger als 85 % des Platzbedarfs |
-| erntereif | im Erntefenster |
-| keimt | in den ersten zwei Wochen |
+| Läuse | Blattläuse im Beet über 0,3 und anfällige Kultur, nicht in den letzten 4 Tagen abgespritzt |
+| durstig | Wasserbedarf der letzten 3 Tage zu weniger als 60 % gedeckt, nicht in den letzten 2 Tagen gegossen |
+| hungrig | Stickstoff jetzt oder in den nächsten vier Wochen zu weniger als 72 % gedeckt, kein Kompost seit 30 Tagen: genau die Regel der Aufgabe „Kompost geben“ (`nNeed`) |
+| erntereif | reif und noch nicht eingesammelt |
+| zu eng | weniger als 85 % des Platzbedarfs (neutrales Gesicht mit Hinweis für das nächste Mal) |
+| gut versorgt | in den letzten 3 Tagen gegossen, gedüngt oder gepflegt |
+| wächst an | in den ersten zwei Wochen |
 | zufrieden | sonst |
 
-Die Lupe (oben rechts im Panel) zeigt zu jeder Stimmung den Grund in Zahlen, zu Aufgaben den genauen Text und im Vorratskorb die Kilos.
+Traurig schaut eine Pflanze nur, wenn man ihr gerade helfen kann; zu jeder Stimmung steht ein kurzer Hinweis, was hilft. Nach einer Arbeit wechselt das Gesicht sofort auf „gut versorgt“. Die Lupe (oben rechts im Panel) zeigt zu jeder Stimmung den Grund in Zahlen, zu Aufgaben den genauen Text und im Vorratskorb die Kilos.
 
 ### 2.3 Was der Garten heute braucht
-Höchstens drei Aufgaben aus derselben Liste wie in der Planung, zuerst die, die direkt im Modell wirken. „Machen“ führt den Befehl aus, dann läuft die Figur hin und zeigt die Arbeit. Die wichtigste Aufgabe steht zusätzlich in der Sprechblase über der Figur.
+Alle Aufgaben aus derselben Liste wie in der Planung (Pflege, Säen und Pflanzen, Fensterbank, Ausgeizen, Anhäufeln, Laubhaufen, Nachkultur), dazu „reif zum Einsammeln“. Es stehen höchstens fünf da: Ernten zuerst, dann was direkt im Modell wirkt. „Machen“ führt den Befehl aus, dann läuft die Figur hin und zeigt die Arbeit mit einem kleinen Herz, Tropfen oder Korb. „Säen“ bei einer Nachkultur öffnet gleich die Samentüten im richtigen Feld.
+
+Die wichtigste Aufgabe steht zusätzlich in der Sprechblase über der Figur. Im Beet sagt die Sprechblase, wie es der gewählten Pflanze geht, und hat den passenden Knopf direkt dabei („Gießen“, „Kompost“, „Ernten“, „Säen“ …). Im Beet sind die Pflegeknöpfe hervorgehoben, die gerade gebraucht werden.
+
+### 2.3a Ernten
+Die Ernte rechnet das Modell wie immer. „Ernten“ sammelt ein, was davon bis heute reif und noch nicht im Korb ist (`CMD.harvest`, gespeichert in `st.pick`). Das ändert keine Eingabe der Simulation; ein Test prüft, dass der Simulations-Fingerabdruck gleich bleibt. Gezählt wird nur, was noch steht oder höchstens fünf Tage abgeerntet ist. Der Vorratskorb zeigt nur Selbstgeerntetes.
+
+### 2.3b Gießen und Vorräte
+Beim ersten Start im Cozy-Modus (nach der Figur) fragt das Spiel: „Ich gieße selbst“ oder „Ein Regner“. Das ist derselbe Schalter wie „Automatisch gießen“ in der Planung (`CMD.autoWater`) und steht auch unten im Garten-Panel. Wer selbst gießt, bekommt durstige Beete als Aufgabe; das Wasser kommt zuerst aus der Regentonne.
+
+Unter den Beeten stehen Regentonne (voll, halb voll, fast leer, leer) und Kompost aus dem Haufen (reichlich, reicht für n Beete, aufgebraucht). Eine Kompostgabe braucht 3 l je m² aus dem Haufenmodell; ist der Haufen leer, ist der Knopf im Cozy-Modus gesperrt (die Planung kauft dann rechnerisch zu).
+
+### 2.3c Vorspulen
+„Vorspulen“ lässt die Zeit mit sechs Tagen pro Sekunde laufen und hält an, sobald eine neue Aufgabe oder neue Ernte ansteht; die Figur sagt, was los ist. Nach 75 ruhigen Tagen hält es ebenfalls. Ab November erscheint „Jahr abschließen“: Dann kommt der Jahresrückblick mit Korb, erreichten Zielen und, falls nötig, einem Vorschlag zum Tauschen von Beeten für die Fruchtfolge.
 
 ### 2.4 Pflanzen mit Samentüten
-Ein freies Feld wählen, „Säen und pflanzen“: Jede Kultur erscheint als Samentüte mit 0 bis 3 Sternen. Die Sterne kommen aus derselben Ertragsvorschau (`evalPlan`), die die Planung in Prozent zeigt (3 Sterne ab 75 %, 2 ab 50 %, 1 über 15 %). Hinweise „mag die Nachbarn“ und „stand hier zuletzt“ kommen aus Mischkultur und Fruchtfolge. Steht schon etwas im Feld, heißt der Knopf „Was danach?“ und bietet Folgekulturen an. Gepflanzt wird immer „ab heute“, wie in der Planung mit dieser Einstellung. Beim Öffnen der Samentüten hält die Zeit an.
+Ein freies Feld wählen, „Säen und pflanzen“: Jede Kultur erscheint als Samentüte mit 0 bis 3 Sternen. Die Sterne kommen aus derselben Ertragsvorschau (`evalPlan`), die die Planung in Prozent zeigt (3 Sterne ab 75 %, 2 ab 50 %, 1 über 15 %). Hinweise „mag die Nachbarn“ und „stand hier zuletzt“ kommen aus Mischkultur und Fruchtfolge. Steht schon etwas im Feld, heißt der Knopf „Was danach?“ und bietet Folgekulturen an. Gepflanzt wird immer „ab heute“ (oder ab Beginn des Saatfensters, dann steht „ab …“ auf der Tüte), wie in der Planung mit dieser Einstellung. Die Tüten sind sortiert: was gut passt und viel trägt, zuerst; sechs stehen da, die übrigen hinter „Alle … Tüten“. Kulturen mit großem Platzbedarf sagen, wie viele Felder sie brauchen. Beim Öffnen der Samentüten hält die Zeit an. Streichen und Abräumen lassen sich über „Rückgängig“ in der Meldung zurücknehmen.
 
 ### 2.5 Figur und Charakter-Editor
 Flach gezeichnet wie die Pflanzen, als senkrechte Fläche, die sich nur um die Hochachse zur Kamera dreht. So verdecken Beete und Baum sie richtig. Laufzyklus mit vier Bildern, Ansicht von vorn und hinten, Haltungen für Gießen, Knien und Korb.
 
-Laufen: ein Raster mit 10 cm Weite über den Rasen. Beete, Baumstamm, Schuppen, Tonne, Komposthaufen und Laubhaufen sind Hindernisse. Den Weg findet A* mit acht Richtungen, danach wird er geglättet. Ziel ist der freie Platz am Beetrand, der dem Feld am nächsten liegt; die Seite zur Kamera wird bevorzugt. Ein Tipp auf den Rasen schickt die Figur dorthin.
+Laufen: ein Raster mit 10 cm Weite über den Rasen. Beete, Baumstamm, Schuppen, Tonne, Komposthaufen und Laubhaufen sind Hindernisse. Den Weg findet A* mit acht Richtungen, danach wird er geglättet. Ziel ist der freie Platz am Beetrand, der dem Feld am nächsten liegt; die Seite zur Kamera wird bevorzugt (begrenzt, damit sie nicht ans andere Ende des Gartens läuft). Ein Tipp auf den Rasen schickt die Figur dorthin und bricht eine angefangene Arbeit ab. Ist nichts zu tun, schlendert sie ab und zu langsam zu einer Pflanze; im Stehen atmet und blinzelt sie.
 
-Editor: Name, Haut, Frisur (kurz, Zopf, Locken, ohne, Dutt), Haarfarbe, Oberteil, Hose oder Latzhose mit Farbe, Stiefel, Hut. Strohhut, Mütze und ohne gibt es von Anfang an. Sonnenhut (Ziel „Rot und reif“), Blumenkranz (Ziel „Bienenweide“) und Kappe (Ziel „Zweites Jahr“) kommen mit Zielen.
+Editor: Name, Haut, Frisur (kurz, Zopf, Locken, ohne, Dutt), Haarfarbe, Oberteil, Hose oder Latzhose mit Farbe, Stiefel, Hut. Strohhut, Mütze und ohne gibt es von Anfang an. Sonnenhut (Ziel „Tomatenkorb“: Tomaten selbst geerntet), Blumenkranz (Ziel „Nachkultur“) und Kappe (Ziel „Fleißig“: zehn Arbeiten im Jahr) kommen mit Zielen, die man selbst erspielt.
 
 ### 2.6 Jahreszeiten, Vorratskorb, kleine Ziele
-Statt des Jahresrads ein Streifen mit den vier Jahreszeiten: ziehen wählt den Tag, „Pause“, „Spielen“ (ein Tag pro Minute) und „Schnell“ (ein Tag pro Sekunde). Der Vorratskorb zeigt die bisherige Ernte als Körbe (ein Korb etwa 2 kg). Die nächsten zwei offenen Ziele stehen als kleine Aufgaben im Panel.
+Statt des Jahresrads ein Streifen mit den vier Jahreszeiten: ziehen wählt den Tag, „Pause“, „Spielen“ (ein Tag in 20 Sekunden), „Schnell“ (ein Tag pro Sekunde) und „Vorspulen“. Der Vorratskorb zeigt die selbst geerntete Ernte als Körbe (ein Korb etwa 2 kg). Die nächsten drei offenen Ziele stehen als kleine Aufgaben im Panel, zuerst die mit neuem Hut. Neue Ziele: „Erster Korb“, „Tomatenkorb“, „Volle Speisekammer“ (10 kg selbst geerntet), „Fleißig“.
 
 ### 2.7 Was Cozy weglässt
 Datenansichten, Zeitstreifen, Ansichtswürfel, Beleglage, Export, Tagebuch, Gartenbau, Pinsel, Fruchtfolge-Tabelle und Sortenwahl. Die Sorte, die zuletzt in der Planung gewählt wurde, gilt auch beim Pflanzen im Cozy-Modus. Wer etwas davon braucht, schaltet kurz in die Planung; der Garten bleibt derselbe.

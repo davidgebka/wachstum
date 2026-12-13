@@ -11,7 +11,7 @@ const TOURC = [
   ['#stage', 'Das ist dein Garten', 'Ein Beet antippen: Deine Figur läuft hin und schaut nach den Pflanzen. Auf den Rasen tippen schickt sie spazieren. Ziehen verschiebt, zwei Finger oder Mausrad zoomen.'],
   ['#czNav', 'Rundherum schauen', 'Die Pfeile drehen den Garten in Vierteln, das Haus zeigt wieder alles.'],
   ['#secPlant', 'Was der Garten braucht', 'Gesichter zeigen, wie es den Pflanzen geht. „Machen“ erledigt eine Arbeit, die Figur zeigt sie dir. Die Lupe erklärt, warum.', 'plant'],
-  ['#czTime', 'Jahreszeiten', 'Ziehen wählt den Tag, „Spielen“ lässt die Zeit gemütlich laufen, „Schnell“ einen Tag pro Sekunde.', 'time'],
+  ['#czTime', 'Jahreszeiten', 'Ziehen wählt den Tag. „Spielen“ lässt die Zeit gemütlich laufen, „Schnell“ einen Tag pro Sekunde. „Vorspulen“ hält an, sobald im Garten etwas zu tun ist.', 'time'],
   ['#modeSeg', 'Planung', 'Die Planung zeigt alle Zahlen, Ansichten und Werkzeuge. Du kannst jederzeit wechseln; der Garten bleibt derselbe.', 'plant']
 ];
 const tourList = () => (isCozy() ? TOURC : TOUR);

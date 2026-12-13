@@ -12,4 +12,4 @@ Ein gemütliches Garten-Idle-Spiel mit wissenschaftlicher Grundlage – und zugl
 - **Design-Feedback:** [docs/03-design-feedback.md](docs/03-design-feedback.md)
 - **Design-Richtungen (10 Entwürfe):** Canvas „Wachstum – 10 Design-Richtungen“ in Claude: https://claude.ai/artifact/GwzcrRxVF5F8yRS7cF43S5
 
-Status: Konzeptphase, klickbarer Prototyp mit Planungsfunktionen und Cozy-Modus (Runde 6).
+Status: Konzeptphase, klickbarer Prototyp mit Planungsfunktionen und Cozy-Modus mit Ernten, Vorspulen und eigenem Gießen (Runde 7).

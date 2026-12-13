@@ -6,7 +6,7 @@ const today = () => Math.floor(st.day);
 const hasAct = (t, b, d) => ACTS.some((e) => e.t === t && e.b === b && e.d === d && (e.y || Y0) === st.year);
 const CMD = {
   // Eingriff an einem Beet: comp, water, leaf, slug, fleece, spray
-  act(t, bedId, extra) { const d = today(); if (!hasAct(t, bedId, d)) ACTS.push(Object.assign({ t, b: bedId, d, y: st.year }, t === 'water' ? { mm: 10 } : {}, extra || {})); resim(); },
+  act(t, bedId, extra) { const d = today(); if (!hasAct(t, bedId, d)) ACTS.push(Object.assign({ t, b: bedId, d, y: st.year }, t === 'water' ? { mm: 10 } : {}, extra || {})); resim(); workGoal(); },
   unact(t, bedId, d) { ACTS = ACTS.filter((e) => !(e.b === bedId && e.t === t && e.d === d && (e.y || Y0) === st.year)); resim(); },
   turnHeap() { if (!ACTS.some((e) => e.t === 'turn' && e.y === st.year)) ACTS.push({ t: 'turn', b: 'heap', d: today(), y: st.year }); resim(); },
   roof(bedN) { const b = BEDS[bedN]; b.spec.roof = b.roof = !b.roof; resim(); },
@@ -33,6 +33,36 @@ const CMD = {
       if (a && bb && !hasAct(a, bb, d)) { ACTS.push(Object.assign({ t: a, b: bb, d, y: st.year }, a === 'water' ? { mm: 10 } : {})); runSim(); scheduleThumbs(); }
       JOUR.push({ t: 'work', d, y: st.year, b, txt });
     }
-    refresh(true); save();
+    refresh(true); save(); workGoal();
   }
+};
+// ---------- Selbst ernten (Cozy) ----------
+// Die Ernte rechnet das Modell wie immer. Einsammeln merkt sich nur, was davon schon im Korb ist:
+// Es ändert keine Eingabe der Simulation, zählt aber für Vorratskorb und Ziele.
+const pickedOf = (bid, k, y) => st.pick.reduce((s, p) => s + (p.y === (y || st.year) && p.b === bid && p.k === k ? p.kg : 0), 0);
+const pickedKg = (y) => st.pick.reduce((s, p) => s + (p.y === (y || st.year) ? p.kg : 0), 0);
+let ripeCache = {};
+// reif und noch nicht eingesammelt: Kulturen, die noch stehen oder vor höchstens fünf Tagen abgeerntet wurden
+const ripeIn = (b, d) => {
+  const key = b.n + '|' + d + '|' + simVer + '|' + planVer + '|' + st.pick.length + '|' + st.year;
+  if (ripeCache[key]) return ripeCache[key];
+  const hk = harvestByK(b.cells, NSTART, d), all = harvestByK(b.cells, 1, 366), out = [];
+  Object.keys(hk).forEach((k) => {
+    if (!b.cells.some((c) => c.plan.some((p) => p.k === k && d >= p.a && d <= endOf(p) + 5))) return;
+    const left = hk[k] - pickedOf(b.id, k), tot = all[k] || hk[k];
+    if (left >= Math.max(0.04, Math.min(0.3, tot * 0.2))) out.push([k, left]);
+  });
+  if (Object.keys(ripeCache).length > 60) ripeCache = {};
+  return (ripeCache[key] = out.sort((x, y) => y[1] - x[1]));
+};
+// Arbeiten zählen: Eingriffe, Ernten und abgehakte Aufgaben dieses Jahres
+const workCount = () => ACTS.filter((e) => (e.y || Y0) === st.year).length + new Set(st.pick.filter((p) => p.y === st.year).map((p) => p.d + p.b)).size + Object.keys(st.done).length;
+const workGoal = () => { if (workCount() >= 10) goal('fleiss'); };
+CMD.harvest = (bedId, k) => {
+  const b = BEDS.find((x) => x.id === bedId), d = today(); if (!b) return 0;
+  let tot = 0;
+  ripeIn(b, d).forEach(([x, kg]) => { if (k && x !== k) return; st.pick.push({ y: st.year, d, b: bedId, k: x, kg: +kg.toFixed(3) }); tot += kg; });
+  if (!tot) return 0;
+  goal('korb'); if (st.pick.some((p) => p.y === st.year && p.k === 'T')) goal('korbT'); if (pickedKg() >= 10) goal('vorrat'); workGoal();
+  refresh(true); save(); return tot;
 };

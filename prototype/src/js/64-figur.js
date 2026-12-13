@@ -44,7 +44,7 @@ const drawChr = (g, ch, pose, f, back) => {
     if (hs === 'kurz' || hs === 'zopf' || hs === 'dutt') { g.fillStyle = hairC; g.beginPath(); g.arc(cx, hy, hr + 1.5, Math.PI * 1.03, Math.PI * 1.97); g.quadraticCurveTo(cx + 14, hy - 16, cx - 4, hy - 20); g.quadraticCurveTo(cx - 20, hy - 10, cx - hr - 1, hy - 1); g.fill(); }
     if (hs === 'locken') for (let q = 0; q < 9; q++) circ(cx + Math.cos(Math.PI + q / 8 * Math.PI) * (hr - 2), hy - 4 + Math.sin(Math.PI + q / 8 * Math.PI) * (hr - 4), 10, hairC);
     // Gesicht
-    circ(cx - 12, hy + 4, 3.6, '#2b2320'); circ(cx + 12, hy + 4, 3.6, '#2b2320');
+    if (pose === 'idle' && f === 1) { g.strokeStyle = '#2b2320'; g.lineWidth = 2.6; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx - 16, hy + 5); g.lineTo(cx - 8, hy + 5); g.moveTo(cx + 8, hy + 5); g.lineTo(cx + 16, hy + 5); g.stroke(); } else { circ(cx - 12, hy + 4, 3.6, '#2b2320'); circ(cx + 12, hy + 4, 3.6, '#2b2320'); }
     g.fillStyle = 'rgba(230,110,100,0.35)'; g.beginPath(); g.arc(cx - 20, hy + 13, 5.5, 0, 7); g.arc(cx + 20, hy + 13, 5.5, 0, 7); g.fill();
     g.strokeStyle = '#7a3b2a'; g.lineWidth = 2.6; g.lineCap = 'round'; g.beginPath(); g.arc(cx, hy + 11, 6, 0.25, Math.PI - 0.25); g.stroke();
   }
@@ -59,7 +59,7 @@ const drawChr = (g, ch, pose, f, back) => {
 };
 // Texturen je Pose und Bild, neu bei geändertem Aussehen
 let chrTex = {}, chrKey = '';
-const chrNow = () => st.chr || CHR0;
+const chrNow = () => (st.chr ? Object.assign({}, CHR0, st.chr) : CHR0);
 const texChr = (pose, f, back) => {
   const key = JSON.stringify(chrNow()); if (key !== chrKey) { Object.values(chrTex).forEach((t) => t.dispose()); chrTex = {}; chrKey = key; }
   const k = pose + f + (back ? 'b' : 'f'); if (chrTex[k]) return chrTex[k];
@@ -70,9 +70,9 @@ const chrGeo = new THREE.PlaneGeometry(1, 1); chrGeo.translate(0, 0.5, 0);
 const chrM = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.35, side: THREE.DoubleSide });
 const chr = new THREE.Mesh(chrGeo, chrM); chr.visible = false; scene.add(chr);
 const CHRH = 0.7; // Höhe in Metern: klein und rund, passend zu den Beeten
-const FIG = { x: 0, z: 0, path: [], face: 1, back: false, pose: 'idle', t: 0, goal: '', look: null, act: null, queue: null, ripeT: 0 };
+const FIG = { x: 0, z: 0, path: [], face: 1, back: false, pose: 'idle', t: 0, goal: '', look: null, act: null, queue: null, ripeT: 0, idle: 0, slow: false, blink: 0 };
 // Arbeit zeigen: hinlaufen, dann die passende Haltung. Die Wirkung kam vorher schon über CMD.
-const figDo = (target, pose, line) => { if (!isCozy()) return; if (target) walkTo(target.x, target.z, target); FIG.queue = { pose, line }; };
+const figDo = (target, pose, line, fx) => { if (!isCozy()) return; if (target) walkTo(target.x, target.z, target); FIG.slow = false; FIG.queue = { pose, line, fx }; };
 // ---------- Laufraster und Wegsuche (A*) ----------
 const GRID = { s: 0.1, nx: 0, nz: 0, x0: 0, z0: 0, free: null, key: '' };
 const blockers = () => {
@@ -121,11 +121,11 @@ const astar = (a, b) => {
 };
 // Ziel: der freie Platz am Beetrand, der dem Feld am nächsten liegt
 const walkTo = (x, z, look) => {
-  buildGrid();
+  buildGrid(); FIG.slow = false;
   let a = gIdx(FIG.x, FIG.z); if (a < 0 || !GRID.free[a]) { a = nearestFree(FIG.x, FIG.z); if (a >= 0) [FIG.x, FIG.z] = gPos(a); }
   // an Beeten lieber auf der Seite zur Kamera stehen, damit die Figur nicht hinter den Pflanzen verschwindet
   const cd = camDir(st.az, st.el), front = look ? 1.6 : 0;
-  const b = nearestFree(x, z, (px, pz) => 0.12 * Math.hypot(px - FIG.x, pz - FIG.z) - front * ((px - x) * cd.x + (pz - z) * cd.z));
+  const b = nearestFree(x, z, (px, pz) => 0.12 * Math.hypot(px - FIG.x, pz - FIG.z) - front * Math.max(-0.9, Math.min(0.9, (px - x) * cd.x + (pz - z) * cd.z)));
   const p = astar(a, b); FIG.path = p ? p.slice(1) : []; FIG.look = look || null;
   return !!p;
 };
@@ -141,7 +141,7 @@ const figTick = (t, dt) => {
   const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), fwd = new THREE.Vector3(-camDir(st.az, st.el).x, 0, -camDir(st.az, st.el).z).normalize();
   let moving = false;
   if (FIG.path.length) {
-    const [tx, tz] = FIG.path[0], dx = tx - FIG.x, dz = tz - FIG.z, dist = Math.hypot(dx, dz), step = 1.15 * dt;
+    const [tx, tz] = FIG.path[0], dx = tx - FIG.x, dz = tz - FIG.z, dist = Math.hypot(dx, dz), step = (FIG.slow ? 0.55 : 1.15) * dt;
     if (dist <= step) { FIG.x = tx; FIG.z = tz; FIG.path.shift(); } else { FIG.x += dx / dist * step; FIG.z += dz / dist * step; }
     const sx = dx * right.x + dz * right.z, sz = dx * fwd.x + dz * fwd.z;
     if (Math.abs(sx) > 0.02) FIG.face = sx > 0 ? 1 : -1; FIG.back = sz > Math.abs(sx) * 0.6; moving = true;
@@ -149,14 +149,18 @@ const figTick = (t, dt) => {
     const dx = FIG.look.x - FIG.x, dz = FIG.look.z - FIG.z, sx = dx * right.x + dz * right.z, sz = dx * fwd.x + dz * fwd.z;
     if (Math.abs(sx) > 0.05) FIG.face = sx > 0 ? 1 : -1; FIG.back = sz > Math.abs(sx) * 1.2;
   }
-  if (!moving && FIG.queue) { FIG.act = { pose: FIG.queue.pose, until: t + 2200 }; if (FIG.queue.line) say(FIG.queue.line); FIG.queue = null; }
+  if (!moving && FIG.queue) { FIG.act = { pose: FIG.queue.pose, until: t + 2200 }; if (FIG.queue.line) say(FIG.queue.line); if (FIG.queue.fx) popFx(FIG.x, FIG.z, FIG.queue.fx); FIG.queue = null; }
+  // nichts zu tun: ab und zu durch den Garten schlendern und bei einer Pflanze stehen bleiben
+  if (moving || FIG.act || FIG.queue) FIG.idle = t; else if (!FIG.idle) FIG.idle = t;
+  if (st.lvl === 'garden' && !moving && !FIG.act && t - FIG.idle > 9000 + (FIG.x * 997 % 1) * 6000 && tourI < 0 && !dlg.open) { FIG.idle = t; const grow = cells.filter((c) => phaseOf(c, st.day)), c = grow.length ? grow[Math.floor(Math.random() * grow.length)] : null; if (c && figToCell(c)) FIG.slow = true; }
   // reife Pflanze vor sich: ab und zu etwas in den Korb
   if (!moving && !FIG.act && FIG.look && FIG.look.plan && t > FIG.ripeT) { FIG.ripeT = t + 6500; if (moodOf(FIG.look, st.day).k === 'ripe') { FIG.act = { pose: 'basket', until: t + 1700 }; } }
   const act = FIG.act && t < FIG.act.until ? FIG.act.pose : null; if (FIG.act && !act) FIG.act = null;
-  const pose = moving ? 'walk' : act || 'idle', f = moving ? Math.floor(t / 130) % 4 : 0;
+  const pose = moving ? 'walk' : act || 'idle', f = moving ? Math.floor((t / (FIG.slow ? 190 : 130))) % 4 : pose === 'idle' && t % 3900 < 140 ? 1 : 0;
   const tx = texChr(pose, f, FIG.back); if (chrM.map !== tx) { chrM.map = tx; chrM.needsUpdate = true; }
   const sc = CHRH * (st.lvl === 'garden' ? 1 : 1);
-  chr.scale.set(FIG.face * sc * CW / CH, sc / Math.max(0.5, Math.cos(st.el * Math.PI / 180)), 1);
+  const breathe = pose === 'idle' ? 1 + 0.012 * Math.sin(t / 650) : 1;
+  chr.scale.set(FIG.face * sc * CW / CH, breathe * sc / Math.max(0.5, Math.cos(st.el * Math.PI / 180)), 1);
   chr.position.set(FIG.x, 0.004, FIG.z);
   const cd = camDir(st.az, st.el); chr.rotation.set(0, Math.atan2(cd.x, cd.z), 0);
   // Kamera folgt sanft, wenn im Garten nah herangezoomt

@@ -199,10 +199,10 @@ Der Prototyp besteht jetzt aus Modulen unter `prototype/src/`:
 | `js/50-zustand.js` | Speichern, Laden, Migration |
 | `js/55-…` bis `js/70-…` | Pflanzenbild, 3D-Szene, Tiere (Bienen, Igel, Marienkäfer), Wetter und Geräusche (`63-wetter.js`), Figur und Wegsuche (`64-figur.js`), Kamera |
 | `js/76-modus.js` | Umschalten zwischen Planung und Cozy |
-| `js/78-befehle.js` | Befehlsschicht `CMD`: jede Änderung an Plänen, Eingriffen, Beeten und Aufgaben |
+| `js/78-befehle.js` | Befehlsschicht `CMD`: jede Änderung an Plänen, Eingriffen, Beeten und Aufgaben; Einsammeln der Ernte (`CMD.harvest`, `ripeIn`) |
 | `js/80-panel.js` | Panel (Planung) |
 | `js/82-editor.js` | Pflanz-Editor, Pinsel, Rückgängig |
-| `js/83-cozy.js` | Cozy-Panel, Stimmungen, Samentüten, Jahreszeiten-Streifen, Charakter-Editor, Sprechblase |
+| `js/83-cozy.js` | Cozy-Panel, Stimmungen, Aufgaben mit Handlungen der Figur, Ernten, Samentüten, Vorspulen, Gießen-Frage, Jahreszeiten-Streifen, Charakter-Editor, Sprechblase mit Knöpfen |
 | `js/84-gartenbau.js` | Garten bearbeiten |
 | `js/86-tagebuch.js` | Tagebuch, Export |
 | `js/87-vorkultur.js` | Fensterbank, Einkaufsliste |
