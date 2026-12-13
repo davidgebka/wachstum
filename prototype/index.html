@@ -2713,7 +2713,7 @@ const figTick = (t, dt) => {
   const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), fwd = new THREE.Vector3(-camDir(st.az, st.el).x, 0, -camDir(st.az, st.el).z).normalize();
   let moving = false;
   if (FIG.path.length) {
-    const [tx, tz] = FIG.path[0], dx = tx - FIG.x, dz = tz - FIG.z, dist = Math.hypot(dx, dz), step = (FIG.slow ? 0.55 : 1.15) * dt;
+    const [tx, tz] = FIG.path[0], dx = tx - FIG.x, dz = tz - FIG.z, dist = Math.hypot(dx, dz), step = (FIG.slow ? 0.55 : FIG.mow && FIG.carry === 'maeher' ? 1.6 : 1.15) * dt;
     if (dist <= step) { FIG.x = tx; FIG.z = tz; FIG.path.shift(); } else { FIG.x += dx / dist * step; FIG.z += dz / dist * step; }
     const sx = dx * right.x + dz * right.z, sz = dx * fwd.x + dz * fwd.z;
     if (Math.abs(sx) > 0.02) FIG.face = sx > 0 ? 1 : -1; FIG.back = sz > Math.abs(sx) * 0.6; moving = true;
@@ -5827,8 +5827,11 @@ const lifeFig = (t) => {
   // Mähen: erst den Mäher holen, dann Bahn für Bahn
   if (FIG.mow) {
     if (FIG.carry !== 'maeher') { if (!toShed(t, { fetch: 'maeher' }, sayV('tool_maeher'))) FIG.carry = 'maeher'; return; }
+    if (st.lvl !== 'garden') return; // im Beet: Pause, im Garten geht es weiter
     if (FIG.mow.length) { const [x, z] = FIG.mow.shift(); walkTo(x, z); return; }
-    FIG.mow = null; FIG.idle = t; say(sayV('th_mowed'), 3000); renderPanel(); return;
+    const g = FIG.mowFix < 40 ? mowNext() : null; // Reste nachmähen
+    if (g != null) { FIG.mowFix++; const [x, z] = gPos(g); if (!walkTo(x, z) || Math.hypot(x - FIG.x, z - FIG.z) < 0.02) { FIG.mowSkip.add(g); mAround(x, z, MOWR, (q) => { MEAD.cut[q] = absDay(); }); MEAD.dirty = true; } return; }
+    mowEdges(); FIG.mow = null; FIG.idle = t; say(sayV('th_mowed'), 3000); renderPanel(); return;
   }
   // Regenkleidung (nicht öfter als alle paar Sekunden neu entscheiden)
   if (t > (FIG.rainT || 0)) {
@@ -5938,7 +5941,7 @@ const pad = (m, t, dur, v) => { // weiche Fläche: zwei leicht verstimmte Dreiec
     o.connect(g); g.connect(MUSIN); o.start(t); o.stop(t + dur + 2.6); });
 };
 const pluck = (m, t, v, dec) => { // gezupft: Grundton und Oktave, schnell abklingend, Filter schließt sich
-  const o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain(), f = AC.createBiquadFilter(); o.type = 'triangle'; o2.type = 'sine'; o.frequency.value = mtof(m); o2.frequency.value = mtof(m + 12);
+  t = Math.max(t, AC.currentTime); const o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain(), f = AC.createBiquadFilter(); o.type = 'triangle'; o2.type = 'sine'; o.frequency.value = mtof(m); o2.frequency.value = mtof(m + 12);
   f.type = 'lowpass'; f.frequency.setValueAtTime(3800, t); f.frequency.exponentialRampToValueAtTime(700, t + 0.6); const g2 = AC.createGain(); g2.gain.value = 0.25;
   env(g, t, 0.006, v, dec || 1.7); o.connect(f); o2.connect(g2); g2.connect(f); f.connect(g); g.connect(MUSIN); o.start(t); o2.start(t); o.stop(t + (dec || 1.7) + 0.1); o2.stop(t + (dec || 1.7) + 0.1);
 };
@@ -5977,7 +5980,7 @@ const noise = (t, dur, type, freq, q, v, a, out) => { // gefiltertes Rauschen mi
   const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain(); s.buffer = NOISE; s.loop = true; f.type = type; f.frequency.value = freq; f.Q.value = q || 1;
   env(g, t, a || 0.005, v, dur); s.connect(f); f.connect(g); g.connect(out || AMB); s.start(t, Math.random() * 0.5); s.stop(t + dur + (a || 0.005) + 0.05); return f;
 };
-const tone = (t, f0, f1, dur, v, type, a) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f0, t); if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + dur * 0.8); env(g, t, a || 0.01, v, dur); o.connect(g); g.connect(AMB); o.start(t); o.stop(t + dur + 0.05); };
+const tone = (t, f0, f1, dur, v, type, a) => { t = Math.max(t, AC.currentTime); const o = AC.createOscillator(), g = AC.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f0, t); if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + dur * 0.8); env(g, t, a || 0.01, v, dur); o.connect(g); g.connect(AMB); o.start(t); o.stop(t + dur + 0.05); };
 const BIRDK = ['chirp', 'chirp', 'trill', 'amsel', 'meise', 'meise', 'rotk'];
 const birdCall = (d) => {
   if (!AC || !NOISE) { if (AC) chirp(); return; }
@@ -6065,7 +6068,7 @@ const meadowBuild = () => {
   const now = absDay(), sv = st.meadow; let got = false;
   if (sv && sv.n === N) { const c = sv.c.split('.'), w = sv.w; if (c.length === N && w.length === N) { for (let q = 0; q < N; q++) { const v = parseInt(c[q], 36), u = parseInt(w[q], 36); MEAD.cut[q] = Number.isFinite(v) ? Math.min(now, sv.a + v / 10) : now - 9; MEAD.wear[q] = Number.isFinite(u) ? Math.min(1, u / 35) : 0; } got = true; } }
   if (!got) for (let q = 0; q < N; q++) MEAD.cut[q] = now - 6 - MEAD.jit[q * 4] * 6;
-  MEAD.n = 0; for (let q = 0; q < N; q++) MEAD.n += MEAD.ok[q];
+  MEAD.n = 0; for (let q = 0; q < N; q++) MEAD.n += MEAD.ok[q]; MEAD.reach = null;
   if (MEAD.mesh) { scene.remove(MEAD.mesh); MEAD.mesh.dispose(); } if (MEAD.fl) { scene.remove(MEAD.fl); MEAD.fl.dispose(); }
   MEAD.mesh = new THREE.InstancedMesh(tuftGeo, tuftMat, MEAD.n * 2); MEAD.mesh.frustumCulled = false; scene.add(MEAD.mesh);
   MEAD.fl = new THREE.InstancedMesh(flowGeo, flowMat, MEAD.n); MEAD.fl.frustumCulled = false; scene.add(MEAD.fl);
@@ -6110,7 +6113,7 @@ const meadowStep = (t) => {
   if (!MEAD.mesh) return; const x = FIG.x, z = FIG.z;
   if (mPrev && st.speed < 1) { const d = Math.hypot(x - mPrev[0], z - mPrev[1]); if (d > 0.002 && d < 0.5) {
     mAround(x, z, 0.13, (q, r) => { MEAD.wear[q] = Math.min(1, MEAD.wear[q] + d * (r < 0.08 ? 1.2 : 0.6)); }); MEAD.ovDirty = true; MEAD.dirty = true;
-    if (FIG.carry === 'maeher' && FIG.mow) { const now = absDay(); mAround(x, z, 0.34, (q) => { MEAD.cut[q] = now; }); } } }
+    if (FIG.carry === 'maeher' && FIG.mow) { const now = absDay(); mAround(x, z, MOWR, (q) => { MEAD.cut[q] = now; }); } } }
   mPrev = [x, z];
 };
 // neuer Tag: platt getretenes Gras richtet sich langsam wieder auf (im Winter kaum)
@@ -6128,20 +6131,43 @@ const meadowTick = (t) => {
   if (MEAD.ovDirty) meadowOverlay();
   if (t > mSave) { mSave = t + 4000; meadowPack(); }
 };
-// Mähen: Bahnen quer über die Wiese, abwechselnd hin und zurück
+// Mähen: gerade Bahnen über die begehbaren Stellen (Laufraster), abwechselnd hin und zurück, 0,5 m Abstand.
+// Der Mäher schneidet 0,34 m um die Figur, die Bahnen überlappen also.
+const MOWR = 0.34;
 const mowLanes = () => {
-  const out = [], s = MEAD.s, step = 0.6; let dir = 1;
-  for (let z = MEAD.z0 + 0.25; z < MEAD.z0 + MEAD.nz * s - 0.2; z += step) {
-    let a = null, b = null; for (let i = 0; i < MEAD.nx; i++) { const q = mIdx(MEAD.x0 + i * s, z); if (q >= 0 && MEAD.ok[q]) { if (a == null) a = i; b = i; } }
-    if (a == null) continue; const xa = MEAD.x0 + a * s, xb = MEAD.x0 + b * s; out.push(dir > 0 ? [xa, z] : [xb, z], dir > 0 ? [xb, z] : [xa, z]); dir = -dir;
-  }
+  buildGrid(); const out = [], nx = GRID.nx, nz = GRID.nz, step = Math.max(1, Math.round(0.5 / GRID.s)), rows = [];
+  for (let j = 0; j < nz; j += step) rows.push(j); if (rows[rows.length - 1] !== nz - 1) rows.push(nz - 1);
+  let dir = 1;
+  rows.forEach((j) => {
+    const runs = []; let a = -1;
+    for (let i = 0; i <= nx; i++) { const f = i < nx && GRID.free[j * nx + i]; if (f && a < 0) a = i; if (!f && a >= 0) { if (i - a >= 2) runs.push([a, i - 1]); a = -1; } }
+    if (!runs.length) return;
+    (dir > 0 ? runs : runs.slice().reverse()).forEach(([u, v]) => { const p = gPos(j * nx + (dir > 0 ? u : v)), q = gPos(j * nx + (dir > 0 ? v : u)); out.push(p, q); });
+    dir = -dir;
+  });
   return out;
 };
+// zweiter Durchgang: was noch hoch steht und erreichbar ist, der Reihe nach nachmähen (nächstgelegene Stelle zuerst)
+const mowReach = (q) => { // nächster begehbarer Punkt, von dem aus der Mäher die Zelle erreicht
+  if (MEAD.reach && MEAD.reach[q] !== -2) return MEAD.reach[q];
+  if (!MEAD.reach || MEAD.reach.length !== MEAD.ok.length) MEAD.reach = new Int32Array(MEAD.ok.length).fill(-2);
+  const i = q % MEAD.nx, j = (q - i) / MEAD.nx, x = MEAD.x0 + i * MEAD.s, z = MEAD.z0 + j * MEAD.s, n = Math.ceil(MOWR / GRID.s); let best = -1, bd = 1e9;
+  const gi = Math.round((x - GRID.x0) / GRID.s), gj = Math.round((z - GRID.z0) / GRID.s);
+  for (let b = gj - n; b <= gj + n; b++) for (let a = gi - n; a <= gi + n; a++) { if (a < 0 || b < 0 || a >= GRID.nx || b >= GRID.nz) continue; const g = b * GRID.nx + a; if (!GRID.free[g]) continue; const [px, pz] = gPos(g), d = Math.hypot(px - x, pz - z); if (d < MOWR - 0.03 && d < bd) { bd = d; best = g; } }
+  return (MEAD.reach[q] = best);
+};
+const mowNext = () => {
+  buildGrid(); const now = absDay(); let best = null, bd = 1e9;
+  for (let q = 0; q < MEAD.ok.length; q++) { if (!MEAD.ok[q] || grassH(q, now) < 0.25) continue; const g = mowReach(q); if (g < 0 || (FIG.mowSkip && FIG.mowSkip.has(g))) continue; const [px, pz] = gPos(g), d = Math.hypot(px - FIG.x, pz - FIG.z); if (d < bd) { bd = d; best = g; } }
+  return best;
+};
+// Ecken, an die die Figur nicht herankommt (hinter Schuppen und Tonne), schneidet sie zum Schluss mit der Schere
+const mowEdges = () => { const now = absDay(); for (let q = 0; q < MEAD.ok.length; q++) if (MEAD.ok[q] && mowReach(q) < 0) MEAD.cut[q] = now; MEAD.dirty = true; };
 const mowAll = () => { const now = absDay(); for (let q = 0; q < MEAD.cut.length; q++) MEAD.cut[q] = now; MEAD.dirty = true; };
 const startMow = () => {
   if (!isCozy() || !MEAD.mesh) return false;
   if (st.speed >= 1) { mowAll(); renderPanel(); return true; }
-  FIG.ia = null; FIG.mow = mowLanes(); if (st.lvl !== 'garden') goGarden();
+  FIG.ia = null; FIG.mow = mowLanes(); FIG.mowFix = 0; FIG.mowSkip = new Set(); if (MEAD.reach) MEAD.reach.fill(-2); if (st.lvl !== 'garden') goGarden();
   return true;
 };
 const MOWH = 0.55; // ab dieser mittleren Höhe schlägt die Figur das Mähen vor
@@ -6242,7 +6268,7 @@ window.__st = st; window.__anim = (o) => animTo(o, 1); window.__fig = () => ({ x
 window.__api = {
   life: () => ({ ia: FIG.ia && FIG.ia.k, carry: FIG.carry, jacket: FIG.jacket, mow: FIG.mow ? FIG.mow.length : null, thought: lastThought, say: sayTxt, meadow: meadowAvg(), wear: meadowWear(), grass: MEAD.n, follow: !!st.follow, watch: !!st.watch, fig: [FIG.x, FIG.z], cam: [st.tx, st.tz], rainWear: rainWear(), music: !!st.music, sound: !!st.sound, ac: AC ? AC.state : null, step: MUS.step }),
   chrImg: (pose, f, ex, tool, m) => { const c = document.createElement('canvas'); c.width = CW; c.height = CH; const g = c.getContext('2d'); g.drawImage(texChr(pose, f, false, false, ex).image, 0, 0); if (tool) g.drawImage(texTool(tool, m || 'carry').image, 0, 0); return c.toDataURL(); },
-  figSet: (o) => { Object.assign(FIG, o); if (o.ia) FIG.ia.t0 = performance.now(); }, mow: () => startMow(), think: () => { thinkT = 1; sayUntil = 0; }, sayV: (k) => sayV(k), says: () => Object.fromEntries(Object.entries(SAYS).map(([k, v]) => [k, v.length])), meadowDbg: () => { const now = absDay(); let i = MEAD.ok.indexOf(1); return [now, MEAD.cut[i], MEAD.lastD, st.day, st.year]; }, meadowSet: (h) => { const now = absDay(); for (let q = 0; q < MEAD.cut.length; q++) MEAD.cut[q] = now - h; MEAD.dirty = true; },
+  figSet: (o) => { Object.assign(FIG, o); if (o.ia) FIG.ia.t0 = performance.now(); }, mow: () => startMow(), think: () => { thinkT = 1; sayUntil = 0; }, sayV: (k) => sayV(k), says: () => Object.fromEntries(Object.entries(SAYS).map(([k, v]) => [k, v.length])), meadowTall: (lim) => { const now = absDay(), out = []; for (let q = 0; q < MEAD.ok.length; q++) if (MEAD.ok[q] && grassH(q, now) > (lim || 0.4)) { const i = q % MEAD.nx, j = (q - i) / MEAD.nx; out.push([+(MEAD.x0 + i * MEAD.s).toFixed(2), +(MEAD.z0 + j * MEAD.s).toFixed(2)]); } return out; }, meadowDbg: () => { const now = absDay(); let i = MEAD.ok.indexOf(1); return [now, MEAD.cut[i], MEAD.lastD, st.day, st.year]; }, meadowSet: (h) => { const now = absDay(); for (let q = 0; q < MEAD.cut.length; q++) MEAD.cut[q] = now - h; MEAD.dirty = true; },
   chrDraw: { CW, CH, CHR, CHR0, draw: drawChr, tool: drawTool, BIGT }, // für Tests der Figur und ihrer Werkzeuge
   carry: () => FIG.carry,
   // Tiere: alle Bilder, Zustand der Katze und was gerade zu sehen ist (für Tests)
