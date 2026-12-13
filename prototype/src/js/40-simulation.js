@@ -161,13 +161,14 @@ const CATSEED = 18; // so lange ist eine Saat lockere Erde
 const catSpot = (c, d) => { if (c.b.twigs) return 0; const p = phaseOf(c, d); if (!p) return c.mulch || c.plan.some((q) => q.a > d && q.a <= d + 2) ? 0 : 1; return SOWN[p.k] && d - p.a < CATSEED ? 3 : 0; };
 // Liste der Stellen, an denen die Katze gescharrt hat: { d, k (Feld), b (Beet-Kennung) }
 const catDigs = () => {
-  const cd = catDays(), out = [];
+  const cd = catDays(), out = [], shoo = new Set(actsOf('shoo', 'cat', st.year).map((e) => e.d));
   for (let d = 85; d <= 300; d++) {
-    if (!cd.v[d] || cd.dig[d] > 0.25 || WX.tmax[d] < 6) continue;
+    // wer kommt, wie gern sie scharrt; mit Hund im Garten seltener; verscheucht (Eingriff „shoo“) an diesem Tag gar nicht
+    if (!cd.v[d] || cd.dig[d] > 0.25 * catWho(d).dig * (dogOn() ? DOGCAT : 1) || WX.tmax[d] < 6 || shoo.has(d)) continue;
     let sum = 0; const cand = []; cells.forEach((c) => { const w = catSpot(c, d); if (w) { cand.push([c, w]); sum += w; } });
     if (!sum) continue;
     let x = cd.pick[d] * sum; const hit = cand.find(([, w]) => (x -= w) < 0) || cand[cand.length - 1];
-    out.push({ d, k: hit[0].k, b: hit[0].b.id });
+    out.push({ d, k: hit[0].k, b: hit[0].b.id, who: catWho(d).id });
   }
   return out;
 };
@@ -225,7 +226,7 @@ const runSim = (o) => {
   const F = () => list.map(() => new Float32Array(368)), F1 = () => list.map(() => new Float32Array(368).fill(1));
   if (!dry) { ns = F(); nst = F1(); ws = F(); wst = F1(); ls = F1(); hs = F(); sd = F(); vig = F1(); tankA = new Float32Array(368); capA = new Float32Array(368); tapA = new Float32Array(368); fromA = new Float32Array(368); kpA = new Float32Array(368); spA = new Float32Array(368); }
   const cmp = {}, gml = {}, gmUntil = {}, wat = {}, leaf = {}, slug = {}, flc = {}, spr = {};
-  ACTS.forEach((e) => { if ((e.y || Y0) !== y || e.t === 'turn' || e.t === 'poop' || e.t === 'grass' || WINTER_ACTS.includes(e.t)) return; const m = e.t === 'gmulch' ? gml : e.t === 'comp' ? cmp : e.t === 'water' ? wat : e.t === 'leaf' ? leaf : e.t === 'fleece' ? flc : e.t === 'spray' ? spr : slug; (m[e.d] = m[e.d] || []).push(e); });
+  ACTS.forEach((e) => { if ((e.y || Y0) !== y || e.t === 'turn' || e.t === 'poop' || e.t === 'grass' || e.t === 'shoo' || e.t === 'rinse' || WINTER_ACTS.includes(e.t)) return; const m = e.t === 'gmulch' ? gml : e.t === 'comp' ? cmp : e.t === 'water' ? wat : e.t === 'leaf' ? leaf : e.t === 'fleece' ? flc : e.t === 'spray' ? spr : slug; (m[e.d] = m[e.d] || []).push(e); });
   const fleeceOn = {};
   // Regentonne im Winter: geleert (Fallrohr umgelegt) bleibt sie bis Jahresende leer. Steht sie in einer strengen Frostnacht
   // (unter −7 °C) noch mehr als halb voll, friert sie auf und reißt; gerissen hält sie nur noch 40 %, bis sie geflickt ist.
@@ -236,7 +237,7 @@ const runSim = (o) => {
   let tank = Math.min(160, capAt(NSTART)), tapSum = 0, fromSum = 0, kp = 0, sp = 0;
   const give = (b, mm) => { let add = 0; b.cells.forEach((c) => { const q = idx.get(c); if (q == null) return; W[q] += mm; add += mm * CELLA; }); const ft = Math.min(tank, add); tank -= ft; fromSum += ft; tapSum += add - ft; };
   const hosts = beds.map((b) => [b.cells.some((c) => c.plan.some((p) => p.k === 'T')), b.cells.some((c) => c.plan.some((p) => p.k === 'P'))]);
-  const slugOff = {}, digs = catDigs(), dug = new Set(digs.map((e) => e.k + '|' + e.d)), tits = titsOn();
+  const slugOff = {}, digs = catDigs(), dug = new Set(digs.map((e) => e.k + '|' + e.d)), ddigs = dogDigs(), ddug = new Set(ddigs.map((e) => e.k + '|' + e.d)), tits = titsOn();
   const bix = new Map(beds.map((b, i) => [b, i])), apN = beds.map(() => 0), ldN = beds.map(() => 0.02), apS = beds.map(() => new Float32Array(368)), ldS = beds.map(() => new Float32Array(368));
   let polA = 0;
   for (let d = NSTART; d <= 366; d++) {
@@ -309,6 +310,7 @@ const runSim = (o) => {
       if (age >= 0 && age < 28 && SLUG[k]) { const prot = Math.max(b.collar ? 0.8 : 0, slugOff[b.id] != null && d - slugOff[b.id] < 6 ? 0.65 : 0, st.hedgehog ? 0.3 : 0); dmg[q] = Math.min(1, dmg[q] + 0.012 * sp * SLUG[k] * (1 - prot) * (gmUntil[b.id] >= d ? 1.3 : 1)); } // unter Grasmulch verstecken sich Schnecken
       // die Katze hat die frische Saat aufgescharrt
       if (SOWN[k] && age < CATSEED && dug.has(c.k + '|' + d)) dmg[q] = Math.min(1, dmg[q] + 0.3);
+      if (ddug.has(c.k + '|' + d)) dmg[q] = Math.min(1, dmg[q] + 0.4); // der Hund gräbt die Pflanze halb aus
       if (!dry) { nst[q][d] = sN; wst[q][d] = sw; ls[q][d] = sL; hs[q][d] = sev[q]; sd[q][d] = dmg[q]; }
       const A = pa[q][pi];
       if (d < p.m + 10) { const w = gr + 0.002; if (APH[k]) A.ap = (A.ap || 0) + w * APH[k] * apN[bix.get(b)]; A.w += w; A.s += w * sN * sw; A.sn += w * sN; A.sw += w * sw; A.l += w * sL; A.lw += w; vs[q] += w * sN * sw * sL; vw[q] += w; }
@@ -328,19 +330,19 @@ const runSim = (o) => {
   const yf = pa.map((arr, q) => arr.map((A, i) => {
     if (!(A.w > 0)) return 0; // nie gewachsen (z. B. von einer anderen Pflanzung verdeckt)
     A.room = roomOf(list[q], list[q].plan[i]); A.sp = Math.pow(Math.min(1, A.room), 0.6); // enger gepflanzt: weniger je Pflanze, etwas mehr je m²
-    return (0.15 + 0.85 * A.s / A.w) * (A.l / A.lw) * (A.hw ? A.h / A.hw : 1) * (A.est != null ? A.est : 1) * A.rot * A.sp * (list[q].plan[i].vy || 1) * (A.af = 1 - 0.45 * Math.min(1, (A.ap || 0) / A.w)) * (A.pf = POLL[list[q].plan[i].k] && A.pw ? 1 - POLL[list[q].plan[i].k] * (1 - A.po / A.pw) : 1);
+    return (0.15 + 0.85 * A.s / A.w) * (A.l / A.lw) * (A.hw ? A.h / A.hw : 1) * (A.est != null ? A.est : 1) * A.rot * A.sp * (list[q].plan[i].vy || 1) * (A.af = 1 - 0.45 * Math.min(1, (A.ap || 0) / A.w)) * (A.pf = POLL[list[q].plan[i].k] && A.pw ? 1 - POLL[list[q].plan[i].k] * (1 - A.po / A.pw) : 1) * (A.bf = 1 - birdBed(list[q], list[q].plan[i]));
   }));
   if (dry) return yf;
   list.forEach((c, q) => {
     for (let d = 0; d < NSTART; d++) { ns[q][d] = ns[q][NSTART]; ws[q][d] = ws[q][NSTART]; }
     Object.assign(c, { ns: ns[q], nst: nst[q], ws: ws[q], wst: wst[q], ls: ls[q], hs: hs[q], sd: sd[q], vig: vig[q], rl: LT.get(c), yf: yf[q] });
-    c.ys = pa[q].map((A) => (A.w > 0 ? { n: A.sn / A.w, w: A.sw / A.w, nw: 0.15 + 0.85 * A.s / A.w, l: A.l / A.lw, h: A.hw ? A.h / A.hw : 1, s: A.est != null ? A.est : 1, r: A.rot, p: A.sp, room: A.room, a: A.af, po: A.pf } : null));
+    c.ys = pa[q].map((A) => (A.w > 0 ? { n: A.sn / A.w, w: A.sw / A.w, nw: 0.15 + 0.85 * A.s / A.w, l: A.l / A.lw, h: A.hw ? A.h / A.hw : 1, s: A.est != null ? A.est : 1, r: A.rot, p: A.sp, room: A.room, a: A.af, po: A.pf, bi: A.bf } : null));
   });
   if (!dry) beds.forEach((b, bi) => { b._ap = apS[bi]; b._ld = ldS[bi];
   });
   if (o.bed == null) {
     for (let d = 0; d < NSTART; d++) { tankA[d] = Math.min(160, capAt(NSTART)); capA[d] = capAt(NSTART); }
-    SIM = { tank: tankA, cap: capA, crack: crackNew, tap: tapA, from: fromA, kp: kpA, sp: spA, nEnd: list.map((c, q) => N[q]), heap: heapSim(), cat: digs };
+    SIM = { tank: tankA, cap: capA, crack: crackNew, tap: tapA, from: fromA, kp: kpA, sp: spA, nEnd: list.map((c, q) => N[q]), heap: heapSim(), cat: digs, dog: ddigs };
   }
   simVer++;
   return yf;

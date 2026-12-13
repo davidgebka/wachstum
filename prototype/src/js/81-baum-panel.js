@@ -96,8 +96,8 @@ const cutPreview = (t, k, g, d) => {
   h += '<div class="btnrow"><button class="btn ghost" data-act="tCutX">Abbrechen</button><button class="btn" data-act="tCutDo"' + (why ? ' disabled' : '') + '>Jetzt schneiden</button></div>';
   return h + '<div class="note">Vorschau mit demselben Modell und Wetter wie die Ernteprognose.' + ok('Modell') + '</div>';
 };
-const TACTN = { cut: 'Schnitt', thin: 'Ausgedünnt', waterT: 'Gegossen (100 l)', fleeceT: 'Vlies über der Blüte', band: 'Wellpappgürtel angelegt', fall: 'Fallobst gesammelt', rake: 'Laub gerecht', mumien: 'Fruchtmumien entfernt', graft: 'Veredelt', reiser: 'Edelreiser geschnitten', monilia: 'Monilia-Triebe geschnitten', disc: 'Baumscheibe freigehalten', mulchT: 'Baumscheibe gemulcht' };
-const TCARE = [['thin', 'Ausdünnen', '#c0603a'], ['waterT', 'Gießen, 100 l', '#3f7fae'], ['fleeceT', 'Vlies über die Blüte', '#6f8aa0'], ['band', 'Wellpappgürtel', '#a5763a'], ['fall', 'Fallobst sammeln', '#8a6a3c'], ['rake', 'Laub rechen', '#8a7a3c'], ['mumien', 'Fruchtmumien holen', '#6b4a2a'], ['monilia', 'Monilia-Triebe schneiden', '#8a6a3c'], ['disc', 'Baumscheibe freihalten', '#7a6a3c'], ['mulchT', 'Baumscheibe mulchen', '#9a7a3c']];
+const TACTN = { cut: 'Schnitt', thin: 'Ausgedünnt', waterT: 'Gegossen (100 l)', fleeceT: 'Vlies über der Blüte', band: 'Wellpappgürtel angelegt', fall: 'Fallobst gesammelt', rake: 'Laub gerecht', mumien: 'Fruchtmumien entfernt', graft: 'Veredelt', reiser: 'Edelreiser geschnitten', monilia: 'Monilia-Triebe geschnitten', disc: 'Baumscheibe freigehalten', mulchT: 'Baumscheibe gemulcht', netT: 'Vogelnetz über die Krone' };
+const TCARE = [['thin', 'Ausdünnen', '#c0603a'], ['waterT', 'Gießen, 100 l', '#3f7fae'], ['fleeceT', 'Vlies über die Blüte', '#6f8aa0'], ['band', 'Wellpappgürtel', '#a5763a'], ['fall', 'Fallobst sammeln', '#8a6a3c'], ['rake', 'Laub rechen', '#8a7a3c'], ['mumien', 'Fruchtmumien holen', '#6b4a2a'], ['monilia', 'Monilia-Triebe schneiden', '#8a6a3c'], ['disc', 'Baumscheibe freihalten', '#7a6a3c'], ['mulchT', 'Baumscheibe mulchen', '#9a7a3c'], ['netT', 'Netz gegen Stare', '#4f6a5a']];
 const tactLine = (e, t) => TACTN[e.t] + (e.t === 'cut' ? ': ' + CUTK[e.k][0] + (e.g >= 0 && t ? ' (' + grpName(t.s.G[e.g] || {}, e.g) + ')' : '') : e.t === 'graft' ? ': ' + GRAFTM[e.k][0] + ' mit ‚' + sortOf(sortArt(e.v), e.v).n + '‘' + (t ? ' auf ' + grpName(t.s.G[e.g] || {}, e.g) : '') : e.t === 'reiser' ? ': ‚' + sortOf(sortArt(e.v), e.v).n + '‘' + (e.tr === 'boerse' ? ' von der Reiserbörse' : '') : '');
 // ---------- Planungsmodus ----------
 const renderTree = (t, d) => {
@@ -230,7 +230,7 @@ ACT.pUl = (el) => { pUl = el.value; renderPanel(); };
 ACT.addTree = () => treePlaceStart(pArt, pV, pUl); // Platz im Garten wählen (84b-baumplatz.js)
 ACT.delTree = (el) => CMD.removeTree(el.dataset.id);
 // ---------- Cozy-Modus ----------
-const TLINE = lineSet('T', ['cut', 'thin', 'waterT', 'fleeceT', 'band', 'fall', 'rake', 'mumien', 'monilia', 'graft', 'reiser', 'disc', 'mulchT']);
+const TLINE = lineSet('T', ['cut', 'thin', 'waterT', 'fleeceT', 'band', 'fall', 'rake', 'mumien', 'monilia', 'graft', 'reiser', 'disc', 'mulchT', 'netT']);
 const treeMood = (t, d) => {
   const r = TSIM[t.id]; if (!r) return { k: 'rest', why: '' };
   const q = Math.floor(d), dd = dI(q), lf = r.leaf[q];

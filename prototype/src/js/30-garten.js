@@ -40,6 +40,10 @@ const sanGard = () => {
   if (g.feeder) g.feeder = true; else delete g.feeder;
   if (g.tank2) g.tank2 = true; else delete g.tank2; // Futterhaus
   if (g.crack) g.crack = Math.round(fin(g.crack, 2000, 2200, 0)) || undefined; else delete g.crack; // Regentonne im Frost gerissen (Jahr)
+  // Hund (67-hund.js), Buddelecke, Vogelscheuche (85c-vogelscheuche.js): Ort, Jahr und Tag des Aufstellens oder Umsetzens, Kleidung
+  g.dog = g.dog && typeof g.dog === 'object' ? { n: cleanTxt(g.dog.n, 18) || 'Fiete', fur: ['braun', 'schwarz', 'hell', 'gefleckt'].includes(g.dog.fur) ? g.dog.fur : 'braun', size: ['klein', 'mittel', 'gross'].includes(g.dog.size) ? g.dog.size : 'mittel', ears: g.dog.ears === 'steh' ? 'steh' : 'schlapp' } : null;
+  g.dogCorner = g.dog && g.dogCorner && typeof g.dogCorner === 'object' ? { x: fin(g.dogCorner.x, -10, 10, 0), z: fin(g.dogCorner.z, -10, 10, 0) } : null;
+  g.scare = g.scare && typeof g.scare === 'object' ? { x: fin(g.scare.x, -10, 10, 0), z: fin(g.scare.z, -10, 10, 0), y: Math.round(fin(g.scare.y, 2000, 2200, 2026)), d: Math.round(fin(g.scare.d, 1, 366, 100)), hat: Math.round(fin(g.scare.hat, 0, 3, 0)), coat: Math.round(fin(g.scare.coat, 0, 3, 0)) } : null;
   if (g.nest) g.nest = Math.round(fin(g.nest, 2000, 2200, 0)) || undefined; else delete g.nest; // Nistkasten: ab diesem Jahr wohnen Meisen darin
   if (g.paths) g.paths = Array.isArray(g.paths) ? g.paths.slice(0, 8).filter((q) => Array.isArray(q) && (q.length === 4 || q.length === 5)).map((q) => q.map((v, i) => fin(v, i === 4 ? -180 : -20, i === 4 ? 180 : 20, 0))) : undefined;
   const seen = {};
@@ -48,7 +52,7 @@ const sanGard = () => {
     if (seen[id]) id = ROMAN.find((r) => !seen[r]); seen[id] = 1;
     const o = { id, name: cleanTxt(b.name, 30) || 'Beet', x: fin(b.x, -10, 10, 0), z: fin(b.z, -10, 10, 0), type: SOIL[b.type] ? b.type : 'boden', h: fin(b.h, 0.05, 0.9, 0.15) };
     ['wc', 'n0', 'minr'].forEach((k) => { if (b[k] != null) o[k] = fin(b[k], 0.01, 100, undefined); });
-    if (b.roof) o.roof = true; if (b.collar) o.collar = true; if (b.twigs) o.twigs = true;
+    if (b.roof) o.roof = true; if (b.collar) o.collar = true; if (b.twigs) o.twigs = true; if (b.net) o.net = true;
     if (Array.isArray(b.rows) && b.rows.length && b.rows.every((r) => typeof r === 'string' && r.length)) o.rows = b.rows.slice(0, 24).map((r) => r.slice(0, 24));
     if (Array.isArray(b.cells)) { o.nx = Math.round(fin(b.nx, 1, 24, 4)); o.nz = Math.round(fin(b.nz, 1, 24, 4)); o.cells = b.cells.slice(0, o.nx * o.nz).map((c) => (Array.isArray(c) ? [typeof c[0] === 'string' ? c[0].slice(0, 1) : '.', c[1] ? 1 : 0, Array.isArray(c[2]) ? c[2].filter((p) => Array.isArray(p) && CROP[p[0]] && Number.isFinite(+p[1])).map((p) => { const s2 = p[2] != null && Number.isFinite(+p[2]) ? +p[2] : null, v = varOf(p[0], p[3]) ? p[3] : null; return v ? [p[0], +p[1], s2, v] : s2 != null ? [p[0], +p[1], s2] : [p[0], +p[1]]; }) : [], Array.isArray(c[3]) ? c[3].map((v) => (v == null ? null : fin(v, 1, 366, null))) : 0] : ['.', 0, [], 0])); }
     if (!o.rows && !o.cells) { o.nx = 4; o.nz = 3; o.cells = []; }
@@ -63,7 +67,7 @@ const buildModel = () => {
   GARD.beds.forEach((s, n) => {
     const sp = SOIL[s.type] || SOIL.boden;
     const nx = s.nx || s.rows[0].length, nz = s.nz || s.rows.length;
-    const b = { id: s.id, title: s.name, name: 'Beet ' + s.id + ' · ' + s.name, x: s.x, z: s.z, h: s.h != null ? s.h : sp.h, type: s.type, wc: s.wc || sp.wc, n0: s.n0 || sp.n0, minr: s.minr || sp.minr, roof: !!s.roof, collar: !!s.collar, twigs: !!s.twigs, n, nx, nz, w: nx * CELL, d: nz * CELL, cells: [], spec: s };
+    const b = { id: s.id, title: s.name, name: 'Beet ' + s.id + ' · ' + s.name, x: s.x, z: s.z, h: s.h != null ? s.h : sp.h, type: s.type, wc: s.wc || sp.wc, n0: s.n0 || sp.n0, minr: s.minr || sp.minr, roof: !!s.roof, collar: !!s.collar, twigs: !!s.twigs, net: !!s.net, n, nx, nz, w: nx * CELL, d: nz * CELL, cells: [], spec: s };
     for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
       const q = j * nx + i, sv = s.cells && s.cells[q];
       const ch = sv ? sv[0] : (s.rows && s.rows[j] && s.rows[j][i]) || '.';

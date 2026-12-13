@@ -12,17 +12,17 @@ Die Reihenfolge folgt einer Regel: Zuerst wird repariert, was das Spielen stört
 
 ## Überblick
 
-| Phase | Thema | Umfang |
-|---|---|---|
-| 0 | Fehler, die das Spielen stören | klein |
-| 1 | Säen und Navigation ohne Scrollen | mittel |
-| 2 | Alles antippbar, jeder Zustand sichtbar | mittel bis groß |
-| 3 | Mehr Kulturen und der Grasschnitt-Kreislauf | mittel |
-| 4 | Katzen, Hund, Schäden, Vogelscheuche (`08`, Punkt 5) | groß |
-| 5 | Arbeit sichtbar machen und Baumkronen neu (`08`, Punkt 6) | mittel |
-| 6 | Planungsrunde Gartenelemente: Teich, Schuppen-Baukasten, Ausbaustufen | groß |
-| 7 | Weitere Regionen | groß |
-| laufend | Daten prüfen (NABU, DüV) | klein |
+| Phase | Thema | Umfang | Stand |
+|---|---|---|---|
+| 0 | Fehler, die das Spielen stören | klein | umgesetzt |
+| 1 | Säen und Navigation ohne Scrollen | mittel | umgesetzt |
+| 2 | Alles antippbar, jeder Zustand sichtbar | mittel bis groß | umgesetzt |
+| 3 | Mehr Kulturen und der Grasschnitt-Kreislauf | mittel | umgesetzt, weitere Kulturen offen |
+| 4 | Katzen, Hund, Schäden, Vogelscheuche (`08`, Punkt 5) | groß | umgesetzt, Ameisen offen |
+| 5 | Arbeit sichtbar machen und Baumkronen neu (`08`, Punkt 6) | mittel | offen |
+| 6 | Planungsrunde Gartenelemente: Teich, Schuppen-Baukasten, Ausbaustufen | groß | offen |
+| 7 | Weitere Regionen | groß | offen |
+| laufend | Daten prüfen (NABU, DüV) | klein | offen |
 
 ---
 
@@ -136,6 +136,8 @@ Nach dem Mähen fragt eine kleine Auswahl, mit „Merken“ für die nächsten M
 
 Heute verschwindet der Schnitt ohne Wirkung. Die Werte kommen aus Quellen zu Grasschnitt als Mulch und Kompostmaterial.
 
+**Stand (umgesetzt):** Neu sind Gurke (am Rankgitter), Zucchini, Radieschen, Spinat, Petersilie und Dill, jeweils mit Saatfenster, Wärmesumme, Platz, Familie, Stickstoff, Wasserbedarf (FAO-56), Blühfenster für die Bestäubung, Pflanzenbild, Samentüte und Rezept. Offen sind Mangold, Erbse, Rote Bete, Paprika sowie Schnittlauch, Thymian, Salbei und Pfefferminze. Der Grasschnitt-Dialog kommt nach jedem Mähen (`93b-grasschnitt.js`). Auf den Kompost geht höchstens ein Viertel des Haufens, mindestens 15 l. Mulch auf dem Beet hält Feuchte und bringt Stickstoff, lockt aber Schnecken (×1,3). Liegen lassen zeigt Heu auf dem Rasen. „Merken“ lässt sich im Schuppenmenü zurücksetzen.
+
 ---
 
 ## Phase 4 – Katzen, Hund, Schäden, Vogelscheuche
@@ -147,6 +149,13 @@ Das ist Punkt 5 aus `08-oekosystem-und-regionen.md`. Die Entscheidungen von dort
 - **Hund**: Reiter „Hund“ im Charaktermenü, streicheln, rufen. Er verjagt Katzen, gräbt und hinterlässt gelbe Flecken.
 - **Schäden mit Gegenmaßnahme**: wie in der Tabelle in `08`.
 - **Vogelscheuche** (neu) als Gegenmaßnahme zu Amseln und Staren an Beeren und Kirschen, neben dem Netz. Beim Aufstellen ist der Schutzkreis zu sehen. Damit das Modell ehrlich bleibt: Vögel gewöhnen sich nach einigen Wochen daran, und die Wirkung sinkt. Umsetzen frischt sie auf. Das ist belegt und gibt einen schönen Handgriff. Antippen bietet umsetzen und anziehen (Hut, Jacke) an.
+
+**Stand (umgesetzt):**
+- **Katzen** (`41-schaeden.js`, `66-getier.js`, `85d-tiermenue.js`): Mimi (getigert, verschmust), Luna (grau, Jägerin), Karlo (schwarz, scheu) und Paula (dreifarbig, neugierig). Wer an einem Besuchstag kommt, hängt an Tag und Jahr. Die Neugierige scharrt öfter, der Scheue seltener. Antippen öffnet ein Menü mit Streicheln, Rufen und Verscheuchen, die Katze antwortet nach ihrem Charakter. Verscheuchen ist ein Eingriff im Modell: An dem Tag scharrt sie nicht mehr.
+- **Hund** (`67-hund.js`): Reiter „Hund“ im Charaktermenü mit Name, Fell (braun, schwarz, hell, gefleckt), Größe, Ohren und „Kein Hund“. Er läuft mit, jagt eine sichtbare Katze weg („Wuff!“) und legt sich bei schnellem Tempo hin. Mit Hund bleiben nur 40 % der Katzen-Scharrtage. Etwa alle drei Wochen gräbt er ein Loch ins Beet (Schaden an der Pflanze). Mit einer Buddelecke im Rasen gräbt er dort. Gelbe Flecken bleiben drei Wochen, außer man gießt am selben oder nächsten Tag nach. Sein Menü bietet Streicheln, Rufen, „Fleck nachgießen“ und „Buddelecke anlegen“. Der Hund ist zunächst aus und wird im Charaktermenü eingeschaltet.
+- **Vögel an Erdbeeren und Kirschen**: Amseln holen ohne Schutz etwa ein Viertel der Erdbeeren, Stare etwa ein Drittel der Kirschen. Das steht in der Ertragserklärung unter „Vögel“. Angepickte Beeren sind im Pflanzenbild zu sehen. Das Netz übers Beet (Cozy-Knopf und Planung) und das Netz über die Kirschkrone (Baumpflege, mit Aufgabe zur Reife) halten 90 % ab und sind im Garten zu sehen.
+- **Vogelscheuche** (`85c-vogelscheuche.js`): Sie wird im Schuppenmenü aufgestellt, mit Platzwahl wie beim Baum. Ihr Schutzkreis hat 3 m Radius und ist beim Antippen zu sehen. Sie wirkt anfangs zu 60 %, die Wirkung halbiert sich alle zwei Wochen (Gewöhnung). Umsetzen frischt sie auf. Anziehen wechselt Hut und Jacke.
+- **Offen**: Ameisen und Läuse mit Leimring (Tabelle in `08`), braune Spitzen an Pflanzen durch den Hund, Schwanzform des Hundes. Offen ist auch, ob der Hund in neuen Gärten von Anfang an da sein soll.
 
 ---
 

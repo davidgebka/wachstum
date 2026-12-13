@@ -1,0 +1,44 @@
+// ---------- Katzen und Hund antippen: kleines Menü am Tier (wie Kompost und Tonne, 85b-objekte.js) ----------
+// Die Katzen reagieren nach ihrem Charakter (41-schaeden.js). Verscheuchen ist ein Eingriff im Modell: an diesem Tag
+// scharrt sie nicht mehr in der Saat (wenn sie es nicht schon getan hat). Auf Dauer helfen Zweige oder der Hund.
+const catNow = () => catWho(Math.floor(st.day));
+OBJX.push({
+  k: 'cat', mesh: () => CAT.m,
+  def: () => {
+    const c = catNow(), d = today(), dug = SIM && SIM.cat ? SIM.cat.find((e) => e.d === d) : null;
+    return { t: c.n + ' · ' + c.fell + ', ' + c.ch, i: c.t + (dug && CAT.dug === d ? ' Heute hat sie in Beet ' + dug.b + ' gescharrt.' : dug ? ' Sie hat ein Auge auf die frische Saat in Beet ' + dug.b + ' geworfen.' : ''),
+      a: [['cpet', 'Streicheln', true], ['ccall', 'Rufen', true], ['cshoo', 'Verscheuchen', true]] };
+  },
+  run: (a) => {
+    const c = catNow(), d = today(); objClose();
+    if (a === 'cpet') {
+      if (c.ch === 'scheu') { catAway(true); toast(c.n + ' ist scheu und huscht unter die Hecke.'); return; }
+      const m = petCat(); if (c.ch === 'Jägerin') toast(c.n + ' lässt sich kurz kraulen, dann lauert sie wieder den Amseln auf.'); else if (m) toast(m);
+      return;
+    }
+    if (a === 'ccall') {
+      if (c.ch === 'scheu') { toast(c.n + ' bleibt lieber auf Abstand.'); return; }
+      if (c.ch === 'Jägerin') { toast(c.n + ' tut, als hätte sie nichts gehört. Sie beobachtet gerade einen Vogel.'); return; }
+      catCome(); toast(c.n + ' kommt angelaufen.'); return;
+    }
+    if (a === 'cshoo') {
+      if (CAT.dug !== d) CMD.act('shoo', 'cat');
+      catAway(true); toast('Weg ist ' + (c.ch === 'scheu' || c.id === 'karlo' ? 'er' : 'sie') + '. Heute scharrt hier keine Katze mehr; auf Dauer helfen Zweige zwischen den Reihen' + (dogOn() ? '.' : ' oder ein Hund.'));
+    }
+  }
+});
+OBJX.push({
+  k: 'dog', mesh: () => DOG.m,
+  def: () => {
+    const o = GARD.dog, d = today(), hole = SIM && SIM.dog ? SIM.dog.find((e) => e.d <= d && d - e.d < 10) : null, fresh = dogFresh(d);
+    return { t: o.n, i: (hole ? 'Hat in Beet ' + hole.b + ' ein Loch gebuddelt. ' : '') + (fresh ? 'Im Rasen ist ein frischer Fleck: gleich nachgießen, dann wird er nicht gelb. ' : '') + (GARD.dogCorner ? 'Gräbt in seiner Buddelecke.' : 'Ohne Buddelecke gräbt er ab und zu im Beet.'),
+      a: [['dpet', 'Streicheln', true], ['dcall', 'Rufen', true], fresh ? ['drinse', 'Fleck nachgießen', true] : null, !GARD.dogCorner ? ['dcorner', 'Buddelecke anlegen', true] : null].filter(Boolean) };
+  },
+  run: (a) => {
+    objClose();
+    if (a === 'dpet') petDog();
+    if (a === 'dcall') callDog();
+    if (a === 'drinse') { CMD.act('rinse', 'lawn'); MEAD.ovDirty = true; toast('Nachgegossen: Verdünnt verbrennt der Urin das Gras nicht.'); if (isCozy()) figDo(null, 'water', 'Schnell Wasser drauf.', drop, 'water'); }
+    if (a === 'dcorner') { CMD.dogCorner(); toast('Die Buddelecke ist angelegt: Sand in der Rasenecke. Dort darf ' + GARD.dog.n + ' graben, die Beete bleiben heil.'); if (isCozy()) figDo({ x: GARD.dogCorner.x, z: GARD.dogCorner.z + 0.3 }, 'kneel', 'Hier darfst du buddeln.', heart, 'clear'); }
+  }
+});

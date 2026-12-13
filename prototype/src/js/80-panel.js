@@ -116,7 +116,7 @@ const bedById = (id) => BEDS.find((b) => b.id === id);
 // Ertrag erklären: welche Faktoren kosten wie viel
 const yieldWhy = (c, pi) => {
   const y = c.ys && c.ys[pi]; if (!y) return '';
-  const parts = [['Stickstoff', 0.5 + 0.5 * y.n], ['Wasser', 0.5 + 0.5 * y.w], ['Licht', y.l], ['Krautfäule', y.h], ['Schnecken', y.s], ['Fruchtfolge', y.r], ['Platz', y.p == null ? 1 : y.p], ['Blattläuse', y.a == null ? 1 : y.a], ['Bestäubung', y.po == null ? 1 : y.po]].filter(([, v]) => v < 0.985);
+  const parts = [['Stickstoff', 0.5 + 0.5 * y.n], ['Wasser', 0.5 + 0.5 * y.w], ['Licht', y.l], ['Krautfäule', y.h], ['Schnecken', y.s], ['Fruchtfolge', y.r], ['Platz', y.p == null ? 1 : y.p], ['Blattläuse', y.a == null ? 1 : y.a], ['Bestäubung', y.po == null ? 1 : y.po], ['Vögel', y.bi == null ? 1 : y.bi]].filter(([, v]) => v < 0.985);
   return parts.length ? parts.map(([n, v]) => n + ' −' + Math.round((1 - v) * 100) + ' %').join(', ') : 'nichts bremst';
 };
 // Wetter der nächsten 7 Tage: Wetterbericht, wenn geladen, sonst die Witterung des Modells
@@ -219,6 +219,7 @@ const nNote = (c, d, p) => {
   let t = '';
   if (YLD[k]) t += '<strong>Ertrag ' + pct(yf) + ' vom möglichen:</strong> ' + yieldWhy(c, pi) + '.' + ok('Modell') + ' ';
   { const y = c.ys && c.ys[pi]; if (SPC[k] && y && y.room != null) t += '<strong>Platz:</strong> ' + (y.room * SPC[k]).toFixed(1).replace('.', ',') + ' von ' + SPC[k] + ' Feldern, ' + nmK(k) + ' braucht ' + SPCT[k] + (y.room < 0.85 ? '. Freie oder niedrig bepflanzte Nachbarfelder geben ihr Raum' : '') + '.' + ok('plausibel') + ' '; }
+  if (BIRDL[k]) { const y = c.ys && c.ys[pi], lo = y && y.bi != null ? 1 - y.bi : 0; t += '<strong>Amseln:</strong> holen ohne Schutz etwa ein Viertel der reifen Erdbeeren' + (c.b.net ? '; das Netz hält sie ab' : GARD.scare && scareEff(c.x, c.z, Math.floor(d)) > 0.05 ? '; die Vogelscheuche schreckt sie noch ab' : '') + '. Hier: ' + pct(lo) + ' Verlust.' + ok('plausibel') + ' '; }
   if (POLL[k]) t += (k === 'Q' || k === 'U' || k === 'Y' ? (k === 'Q' ? 'Kürbis' : k === 'U' ? 'Gurken' : 'Zucchini') + 'blüten sind nur einen Vormittag offen und brauchen Hummeln oder Bienen.' : 'Gut bestäubte Erdbeeren werden größer und gleichmäßiger.') + ' Bestäuber fliegen bei Wärme und ohne Regen; Ringelblume, Phacelia und Basilikum locken mehr davon an.' + ok('belegt') + ' ';
   if (k === 'B') t += 'Knöllchenbakterien binden Luftstickstoff. Nach der Ernte bleiben Wurzeln und Blätter mit etwa 25 kg N/ha im Beet.' + ok('belegt');
   else if (share.length) t += 'Teilt Wurzelraum mit ' + share.join(', ') + (sp >= 0.3 ? '; reicht weit in die Nachbarfelder.' : '.');
@@ -248,6 +249,7 @@ const actionsBox = (b, d) => {
   if (b._ap && b._ap[dI(d)] > 0.2) h += actRow('Blattläuse abspritzen', 'mit scharfem Wasserstrahl, wirft rund zwei Drittel ab. Marienkäfer ' + (b._ld[dI(d)] > 0.2 ? 'sind schon da und fressen mit.' : 'kommen erst, wenn genug Läuse da sind.') + ok('plausibel'), 'spray', 'Abspritzen', '#3f7fae');
   { const poo = catPoops(d).filter((e) => e.b === b.id); if (poo.length) h += actRow('Katzenhaufen entfernen', 'Die Nachbarskatze hat am ' + fmt(poo[0].d) + ' hier gescharrt. Mit der Schaufel weg, nicht auf den Kompost.' + ok('plausibel'), 'poop', 'Wegräumen', '#8a6a3c'); }
   if (b.twigs || (SIM.cat && SIM.cat.some((e) => e.b === b.id && e.d <= d)) || b.cells.some((c) => { const p = phaseOf(c, d); return p && SOWN[p.k] && d - p.a < CATSEED; })) h += actRow('Zweige stecken', 'Zweige oder Stöckchen zwischen den Reihen: Katzen scharren nicht gern zwischen ihnen.' + ok('plausibel'), 'twigs', b.twigs ? 'Stecken drin' : 'Stecken', null, b.twigs);
+  if (b.net || b.cells.some((c) => c.plan.some((p) => BIRDL[p.k]))) h += actRow('Vogelnetz', 'Ein Netz über den Erdbeeren hält Amseln ab; sonst holen sie etwa ein Viertel der reifen Früchte.' + ok('plausibel'), 'net', b.net ? 'Liegt' : 'Auflegen', null, b.net);
   if (SIM.sp[dI(d)] > 1.2) h += actRow('Schnecken absammeln', 'abends nach Regen, wirkt ein paar Tage.', 'slug', 'Sammeln', '#76806f');
   const mean = b.cells.reduce((s2, c) => s2 + nAt(c, d), 0) / b.cells.length;
   if (d >= 245 && mean > 6) h += '<div class="note">Im Beet stecken noch ' + Math.round(mean * 10) + ' kg N/ha. Über den Winter wäscht Regen auf nacktem Boden einen großen Teil aus. Gründüngung oder Wintergemüse hält ihn fest.' + ok('belegt') + '</div>';
@@ -322,6 +324,7 @@ const ACT = {
   pile: () => CMD.pile(),
   nest: () => CMD.nest(),
   twigs: () => CMD.twigs(cells[st.sel].b.n),
+  net: () => CMD.net(cells[st.sel].b.n),
   reset: (el) => {
     if (!el.dataset.sure) { el.dataset.sure = 1; el.textContent = 'Wirklich? Garten, Pläne, Tagebuch und Jahre gehen verloren'; return; }
     GARD = G0(); ACTS = []; TACTS = []; st.tsel = null; CARRY = {}; HIST = {}; JOUR = []; autoWater = true; Object.assign(st, { day: TODAY, year: Y0, seen: TODAY, seenY: Y0, edit: false, gedit: false, brush: null, hedgehog: false, yrs: {}, goals: {}, seeds: {}, reiser: {}, pick: [], done: {}, vpick: {}, rotNext: null, heap0: null, rcp: {}, rec: {}, gloss: {}, guide: null, t0: null });

@@ -52,7 +52,7 @@ Aufgaben im Herbst, die auf das bestehende Laubhaufen- und Igelsystem aufbauen. 
 
 Weggelassen: Stauden stehen lassen und Kübel mit Vlies schützen. Das Modell hat weder Stauden noch Kübelpflanzen, die Aufgabe hätte also nichts bewirkt. Vlies gegen Frost gibt es schon für die Beete.
 
-### 5. Katzen, Hund und Schäden
+### 5. Katzen, Hund und Schäden (umgesetzt bis auf Ameisen, siehe `09-roadmap.md`, Phase 4)
 - **Mehrere Nachbarskatzen** mit verschiedenen Fellmustern (getigert, schwarz, grau, dreifarbig), jede mit eigenem Charakter (scheu, verschmust, Jägerin).
 - **Hund** (eigener Haushalt, siehe oben): läuft wie die Figur durch den Garten, bellt, verjagt Katzen und hält sie so von den Beeten fern. Er gräbt manchmal und pinkelt gelbe Flecken in den Rasen.
 - **Nahrungskette, gemütlich erzählt**: Katzen lauern auf Vögel, die Vögel fliegen auf (es stirbt niemand). Vögel fressen Würmer, Raupen und Läuse. Ameisen „melken“ Läuse und schützen sie vor Meisen und Marienkäfern.

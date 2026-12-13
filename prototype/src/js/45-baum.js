@@ -5,7 +5,10 @@
 // Triebwachstum nach Unterlage, Alter, Schnitt und Wasser; Schorf nach Blattnässe (Mills); Wickler nach Wärmesumme;
 // Monilia; Veredlungen. Am Jahresende wird der Endzustand zum neuen Startzustand.
 let TACTS = (HOT.tacts || []).slice();
-const TACT_T = ['cut', 'thin', 'waterT', 'fleeceT', 'band', 'fall', 'rake', 'mumien', 'graft', 'reiser', 'monilia', 'disc', 'mulchT'];
+const TACT_T = ['cut', 'thin', 'waterT', 'fleeceT', 'band', 'fall', 'rake', 'mumien', 'graft', 'reiser', 'monilia', 'disc', 'mulchT', 'netT'];
+// Vogelfraß an Kirschen (41-schaeden.js): Netz über die Krone ab dem Färben der Früchte, Vogelscheuche in der Nähe
+const netTOn = (ev, d) => ev.some((e) => e.t === 'netT' && e.d <= d);
+const birdTree = (t, ev, h0, h1) => { const k = BIRDTREE[t.art]; if (!k) return 0; let s = 0, n = 0; for (let d = Math.floor(h0); d <= h1; d += 2) { s += birdLoss(k, t.x, t.z, netTOn(ev, d), d); n++; } return n ? s / n : 0; };
 const CUTK = {
   ws: ['Wasserschosse entfernen', 'senkrechte Triebe aus dem Holz; im Winter geschnitten treiben sie neu, im Sommer ausgerissen kaum'],
   comp: ['Konkurrenztrieb entfernen', 'steiler Trieb neben der Mitte: macht die Krone dicht und hoch'],
@@ -185,8 +188,9 @@ const treeYear = (t, o) => {
   R.grp = G.map((g, i) => {
     const v = sorts[i], sh = grpW(s0.G[i], i) / Math.max(0.01, s0.G.reduce((a, q, j) => a + grpW(q, j), 0)), Lr = F[i];
     const mf = Math.max(0.6, Math.min(1.25, 1 / (1 + sp.sizeK * (Lr - 0.8)))) * (0.7 + 0.3 * wf) * (0.88 + 0.12 * li), Sf = Math.min(0.9, 1.1 * S[i]);
-    const usable = (1 - 0.45 * Sf) * (1 - 0.8 * W2) * (1 - monF), kgv = capB * sh * Lr * mf * usable, h0 = Math.min(345, B[i] + v.h), h1 = Math.min(360, h0 + v.hl);
-    return { v: v.id, sh, fp: fp[i], F: Lr, Leff: Leff[i], mf, Sf, surv: surv[i], pol: R.pol ? R.pol[i] : 0, mon: monD[i], kg: kgv, n: Math.round(capB * sh * Lr / v.m), hw: [h0, h1], usable };
+    const h0 = Math.min(345, B[i] + v.h), h1 = Math.min(360, h0 + v.hl), bird = birdTree(t, ev, h0, h1);
+    const usable = (1 - 0.45 * Sf) * (1 - 0.8 * W2) * (1 - monF) * (1 - bird), kgv = capB * sh * Lr * mf * usable;
+    return { v: v.id, sh, fp: fp[i], F: Lr, Leff: Leff[i], mf, Sf, surv: surv[i], pol: R.pol ? R.pol[i] : 0, mon: monD[i], kg: kgv, n: Math.round(capB * sh * Lr / v.m), hw: [h0, h1], usable, bird };
   });
   R.kg = R.grp.reduce((a, q) => a + q.kg, 0); R.wick = W2; R.monF = monF; R.lightIn = li; R.wf = wf; R.thinned = thinned; R.band = band;
   R.Sleaf = S.reduce((a, v, i) => a + v * grpW(G[i], i), 0) / wsum;
@@ -301,6 +305,8 @@ const treeTasks = (d) => {
     // Ausdünnen nach dem Junifruchtfall
     const over = r.grp.some((q) => q.fp - 0.35 * Math.max(0, q.fp - 1) - 0.08 * q.fp > 0.95);
     if (over && r.thinned == null && d >= r.bloom + 38 && d <= r.bloom + 62) out.push({ a: r.bloom + 38, e: r.bloom + 62, b: -1, tr: t.id, act: 'T:thin', n: true, t: nm + ' trägt zu viel: auf eine Frucht je Büschel ausdünnen, eine Handbreit Abstand. Größere Früchte, und nächstes Jahr blüht er wieder' });
+    // Stare an Kirschen: Netz, sobald die Früchte sich färben
+    if (BIRDTREE[t.art] && r.kg > 0.3 && !ev.some((e) => e.t === 'netT') && d >= r.bloom + 30 && d <= r.bloom + 70) out.push({ a: r.bloom + 30, e: r.bloom + 70, b: -1, tr: t.id, act: 'T:netT', t: nm + ': Netz über die Krone, bevor die Stare die Kirschen holen' });
     // Wickler
     if (sp.wick && !r.band && d >= 160 && d <= 190) out.push({ a: 160, e: 190, b: -1, tr: t.id, act: 'T:band', t: nm + ': Wellpappgürtel um den Stamm, darin verpuppen sich die Raupen des ' + sp.wick + 's' });
     if (sp.wick && r.wick > 0.05 && d >= 185 && d <= 245) out.push({ a: 185, e: 245, b: -1, tr: t.id, act: 'T:fall', t: nm + ': Fallobst aufsammeln, darin stecken Wicklerraupen' });
@@ -333,6 +339,7 @@ const treeCan = (t, tr, o, d) => {
   if (t === 'monilia') return sp.mon === 'bluete' && d > bl && d <= bl + 60 ? '' : 'nur nach der Blüte, bei Monilia';
   if (t === 'waterT') return d >= 80 && d <= 300 ? '' : 'im Winter braucht der Baum kein Wasser';
   if (t === 'disc') return d >= 75 && d <= 280 ? (discAt(TACTS.filter((e) => e.tr === tr && e.y === st.year), d) ? 'die Baumscheibe ist schon frei' : '') : 'Gras und Kräuter wachsen jetzt nicht';
+  if (t === 'netT') return !BIRDTREE[tree.art] ? 'nur Kirschen werden so stark von Staren geplündert' : d >= bl + 20 && d <= bl + 95 ? (TACTS.some((e) => e.t === 'netT' && e.tr === tr && e.y === st.year) ? 'das Netz liegt schon' : '') : 'das Netz kommt drauf, wenn die Kirschen sich färben (Juni)';
   if (t === 'mulchT') return d >= 90 && d <= 260 ? (discAt(TACTS.filter((e) => e.tr === tr && e.y === st.year), d) === 'mulchT' ? 'die Baumscheibe ist schon gemulcht' : '') : 'Mulch bringt man von April bis September aus';
   if (t === 'graft') {
     const m = GRAFTM[o.k], g = tree.s.G[o.g], v = sortOf(tree.art, o.v); if (!m || !g || o.g < 0 || !v || v.id !== o.v) return 'unvollständig'; if (sortArt(o.v) !== tree.art) return 'nur dieselbe Obstart lässt sich aufveredeln';

@@ -31,7 +31,7 @@ const catHead = (g, x, y, mood) => {
 };
 const catTail = (g, x0, y0, cx, cy, x1, y1) => { fQ(g, CATC.fur, 7.5, x0, y0, cx, cy, x1, y1); const t = 0.8, px = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * cx + t * t * x1, py = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * cy + t * t * y1; fQ(g, CATC.dark, 7.5, px, py, (px + x1) / 2, (py + y1) / 2, x1, y1); };
 const catLeg = (g, x, y0, dx, col) => { fL(g, col, 7.5, [[x, y0], [x + dx * 0.5, y0 + 12], [x + dx, 89]]); fE(g, x + dx + 2, 90.5, 5.2, 3, CATC.light); };
-const catStripes = (g, xs, y, len, tilt) => xs.forEach((x) => fQ(g, CATC.dark, 3, x, y, x + 2 + (tilt || 0), y + len * 0.5, x - 1, y + len));
+const catStripes = (g, xs, y, len, tilt) => xs.forEach((x, i) => (CATC.patch ? fE(g, x + 1, y + len * 0.55, 6.5, len * 0.55 + 2, CATC.patch[i % 2], (tilt || 0) * 0.08) : CATC.stripe === false ? null : fQ(g, CATC.dark, 3, x, y, x + 2 + (tilt || 0), y + len * 0.5, x - 1, y + len)));
 const drawCat = (g, pose, f) => {
   const C = CATC;
   if (pose === 'walk') {
@@ -69,7 +69,19 @@ const drawCat = (g, pose, f) => {
     fL(g, C.fur, 7, [[80, 80], [88, 73], [93, 76]]); fE(g, 94, 76.5, 4.6, 3.6, C.light);
   }
 };
-const CATT = {}; [['walk', 4], ['sit', 1], ['blink', 1], ['sleep', 2], ['dig', 2], ['belly', 2]].forEach(([p, n]) => { for (let f = 0; f < n; f++) CATT[p + f] = hiTex(128, 96, (g) => drawCat(g, p, f)); });
+const CATPOSES = [['walk', 4], ['sit', 1], ['blink', 1], ['sleep', 2], ['dig', 2], ['belly', 2]];
+const CATT = {}; CATPOSES.forEach(([p, n]) => { for (let f = 0; f < n; f++) CATT[p + f] = hiTex(128, 96, (g) => drawCat(g, p, f)); });
+// die anderen Nachbarskatzen (41-schaeden.js): gleiche Zeichnung, eigenes Fell; erst gezeichnet, wenn sie kommen
+const CATPAL = {
+  luna: { fur: '#9a9fa6', dark: '#72777e', light: '#e2e4e6', pink: '#e0a2a0', eye: '#7aa04a', ink: '#3a3e44' },
+  karlo: { fur: '#3b3735', dark: '#2a2624', light: '#56504c', pink: '#9c6e6a', eye: '#d8bd3a', ink: '#111111', stripe: false },
+  paula: { fur: '#f5f0e7', dark: '#d8d0c2', light: '#ffffff', pink: '#ec9a92', eye: '#6b8a3a', ink: '#5a3418', patch: ['#e3913f', '#3b3735'] }
+};
+const CATTS = { mimi: CATT };
+const catTex = (who, pose) => {
+  if (!CATTS[who]) { const keep = Object.assign({}, CATC), pal = CATPAL[who]; const T = {}; if (pal) { Object.assign(CATC, pal); CATPOSES.forEach(([p, n]) => { for (let f = 0; f < n; f++) T[p + f] = hiTex(128, 96, (g) => drawCat(g, p, f)); }); Object.keys(CATC).forEach((k) => delete CATC[k]); Object.assign(CATC, keep); } CATTS[who] = pal ? T : CATT; }
+  return CATTS[who][pose];
+};
 // eingerollter Igel: Stachelkugel, nur die Nasenspitze schaut heraus
 const ballT = hiTex(80, 60, (g) => {
   fE(g, 40, 56, 22, 3.5, 'rgba(60,45,30,.35)');
@@ -282,9 +294,9 @@ const seenFromCam = (x, z) => { sightRay.set(new THREE.Vector3(x, 0.15, z), camD
 const catEntry = () => { buildGrid(); const q = nearestFree(LAWN.x - LAWN.w / 2 + 0.1, LAWN.z - LAWN.d / 2 + 0.3 + frnd() * LAWN.d * 0.5); return q >= 0 ? gPos(q) : [LAWN.x - LAWN.w / 2 + 0.3, LAWN.z]; };
 const catGo = (x, z) => { buildGrid(); let a = gIdx(CAT.x, CAT.z); if (a < 0 || !GRID.free[a]) a = nearestFree(CAT.x, CAT.z); const b = nearestFree(x, z), p = astar(a, b); CAT.path = p ? p.slice(1) : []; return !!p; };
 const catToday = (d) => SIM && SIM.cat ? SIM.cat.find((e) => e.d === d) : null;
-const catHere = (d) => !!SIM && !st.roots && catDays().v[dI(d)] && !inSnow();
+const catHere = (d) => !!SIM && !st.roots && catDays().v[dI(d)] && !inSnow() && CAT.away !== st.year * 400 + Math.floor(d); // verscheucht: für heute weg
 const catPlanDay = (d, t, fast) => {
-  CAT.day = d; const dig = catToday(d), c = dig && cells[dig.k];
+  CAT.day = d; CAT.who = catWho(d).id; const dig = catToday(d), c = dig && cells[dig.k];
   CAT.dig = c && CAT.dug !== d ? c : null;
   // Ruheplatz in der Sonne, den man von der Kamera aus sieht (nicht hinter Schuppen, Kompost oder Beet)
   buildGrid(); const pk = catDays().pick[dI(d)], cand = [];
@@ -304,18 +316,20 @@ const animCat = (t, dt) => {
   if (!catHere(d)) {
     if (CAT.st === 'off') { CAT.m.visible = false; return; }
     if (fast || CAT.st === 'gone') { CAT.st = 'off'; CAT.m.visible = false; return; }
-    if (CAT.st !== 'out') { CAT.hop = null; CAT.y = 0; const [ex, ez] = catEntry(); catGo(ex, ez); CAT.st = 'out'; }
+    if (CAT.st !== 'out') { CAT.flee = false; CAT.hop = null; CAT.y = 0; const [ex, ez] = catEntry(); catGo(ex, ez); CAT.st = 'out'; }
   } else if (CAT.st === 'off' || CAT.st === 'out' || CAT.day !== d) {
     if (CAT.st === 'off') { [CAT.x, CAT.z] = catEntry(); CAT.y = 0; }
     catPlanDay(d, t, fast && CAT.st === 'off');
   }
+  // der scheue Kater geht, wenn die Figur näher als gut einen Meter kommt
+  if (CAT.who === 'karlo' && chr.visible && ['sit', 'sleep', 'toRest'].includes(CAT.st) && Math.hypot(FIG.x - CAT.x, FIG.z - CAT.z) < 1.2) catAway(true);
   let pose = 'sit0', moving = false;
   if (CAT.hop) { // auf das Beet springen oder herunter
     const u = Math.min(1, (t - CAT.hop.t0) / 450); CAT.x = CAT.hop.x0 + (CAT.hop.x1 - CAT.hop.x0) * u; CAT.z = CAT.hop.z0 + (CAT.hop.z1 - CAT.hop.z0) * u; CAT.y = CAT.hop.y0 + (CAT.hop.y1 - CAT.hop.y0) * u + Math.sin(u * Math.PI) * 0.18;
     faceTo(CAT.m, CAT.hop.x1 - CAT.hop.x0, CAT.hop.z1 - CAT.hop.z0); pose = 'walk1';
     if (u >= 1) { const nx = CAT.hop.next; CAT.hop = null; nx(); }
   } else if (CAT.st === 'toDig' || CAT.st === 'toRest' || CAT.st === 'out') {
-    moving = catStep(dt, 0.42); pose = 'walk' + (Math.floor(CAT.walk / 0.06) % 4);
+    moving = catStep(dt, CAT.st === 'out' && CAT.flee ? 1.1 : 0.42); pose = 'walk' + (Math.floor(CAT.walk / 0.06) % 4);
     if (!moving) {
       if (CAT.st === 'out') { CAT.st = 'gone'; CAT.m.visible = false; return; }
       if (CAT.st === 'toDig' && CAT.dig) { const c = CAT.dig, b = c.b; CAT.hop = { t0: t, x0: CAT.x, z0: CAT.z, y0: 0, x1: c.x, z1: c.z, y1: b.h, next: () => { CAT.st = 'dig'; CAT.t0 = t; } }; }
@@ -335,8 +349,12 @@ const animCat = (t, dt) => {
   } else if (CAT.st === 'sit') { pose = (t % 4200) < 160 ? 'blink0' : 'sit0'; if (t - CAT.t0 > 7000) { CAT.st = 'sleep'; CAT.t0 = t; } }
   else if (CAT.st === 'sleep') pose = 'sleep' + (REDUCE ? 0 : Math.floor(t / 1300) % 2);
   if (!CAT.hop && CAT.st !== 'dig') CAT.y = 0;
-  showFlat(CAT.m, CAT.x, CAT.y + 0.004, CAT.z, CATT[pose]);
+  showFlat(CAT.m, CAT.x, CAT.y + 0.004, CAT.z, catTex(CAT.who || 'mimi', pose));
 };
+// für heute weg: läuft (schnell, wenn verscheucht) zum Gartenrand
+const catAway = (flee) => { CAT.away = st.year * 400 + Math.floor(st.day); CAT.flee = !!flee; if (CAT.hop || CAT.st === 'off' || CAT.st === 'gone') return; CAT.dig = null; const [ex, ez] = catEntry(); catGo(ex, ez); CAT.st = 'out'; };
+// rufen: kommt zur Figur und setzt sich daneben
+const catCome = () => { const tx = FIG.x + 0.35, tz = FIG.z + 0.1; CAT.rest = [tx, tz]; CAT.dig = null; if (catGo(tx, tz)) CAT.st = 'toRest'; };
 // streicheln: in Cozy läuft die Figur hin und kniet sich dazu
 const petCat = () => {
   if (CAT.st === 'dig' || CAT.hop) return 'Die Katze ist gerade beschäftigt. Gleich!';
@@ -540,7 +558,7 @@ const updFauna = (d) => {
   crackM.visible = SIM.cap[dI(d)] < TANK; barrelTop.material.color.setHex(SIM.tank[dI(d)] < 8 ? 0x2b383c : 0x3c6c8a); // Tonne: gerissen, leer
   const ps = st.roots ? [] : catPoops(d);
   poopM.forEach((m, i) => { const e = ps[i]; if (!e) { m.visible = false; m.userData.e = null; return; } const c = cells[e.k]; m.userData.e = e; m.userData.cell = c; m.userData.face = e.d % 2 ? 1 : -1; m.userData.x = c.x + ((e.d * 7) % 5 - 2) * 0.025; m.userData.z = c.z + ((e.d * 3) % 5 - 2) * 0.02; });
-  twigG.visible = !st.roots;
+  twigG.visible = !st.roots; updDog(d);
 };
 let faunaErr = 0;
 const animFauna = (t, dt) => {
@@ -549,7 +567,7 @@ const animFauna = (t, dt) => {
   faunaG.visible = !st.roots;
   const d = Math.floor(st.day), dd = dI(d);
   if (isCozy() && FIG.act && FIG.act.pose === 'kneel') robinT = t + 7000; // das Rotkehlchen kommt, wenn jemand in der Erde arbeitet
-  animCat(t, dt);
+  animCat(t, dt); animDog(t, dt);
   BIRDS.forEach((B) => animBird(B, t, dt, d, dd));
   animSwal(t, d, dd); animInsects(t, d, dd); animGround(t);
   // Katzenhaufen: der von heute erst, wenn die Katze fertig gescharrt hat
@@ -574,7 +592,8 @@ const birdLine = (B) => (!REGULAR.includes(B.k) ? (birdOf(B.k) || {}).t || '' : 
   : titsOn() && st.day >= 105 && st.day <= 185 ? 'Eine Kohlmeise füttert ihre Jungen im Nistkasten, viele hundert Mal am Tag, auch mit Blattläusen und Raupen.' : 'Eine Kohlmeise. Mit einem Nistkasten bleibt sie zum Brüten.');
 const tapList = () => {
   const o = [], d = Math.floor(st.day), dd = dI(d);
-  if (CAT.m.visible) o.push([CAT.m, 0.2, 0.28, () => { const msg = petCat(); return msg; }]);
+  if (CAT.m.visible) o.push([CAT.m, 0.2, 0.28, () => { objOpen('cat', CAT.m); return ''; }]);
+  if (DOG.m.visible) o.push([DOG.m, 0.18, 0.32, () => { objOpen('dog', DOG.m); return ''; }]);
   if (hog.visible) o.push([hog, 0.08, 0.22, () => { hogBall = performance.now() + 3500; return 'Der Igel rollt sich ein. Nachts frisst er Schnecken; im Laubhaufen überwintert er.'; }]);
   BIRDS.forEach((B) => { if (B.m.visible) o.push([B.m, 0.06, Math.max(0.12, BIRD[B.k].w * 0.6), () => sawBird(B.k, birdLine(B))]); });
   SWAL.forEach((S) => { if (S.m.visible) o.push([S.m, 0.05, 0.14, () => sawBird(S.k, S.k !== 'rauchschw' ? birdOf(S.k).t : swalLow(dd) ? 'Schwalben fliegen tief: Morgen regnet es. Die Insekten, die sie jagen, fliegen vor Regen niedrig.' : 'Schwalben jagen hoch oben Mücken. Das Wetter bleibt schön.')]); });

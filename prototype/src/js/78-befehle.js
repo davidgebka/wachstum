@@ -16,6 +16,14 @@ const CMD = {
   pile() { GARD.pile = true; placeProps(); resim(); goal('igel0'); },
   // Zweige zwischen die Reihen stecken: die Katze scharrt hier nicht mehr
   twigs(bedN) { const b = BEDS[bedN]; b.spec.twigs = b.twigs = !b.twigs; resim(); },
+  // Hund: Aussehen und Name (null = kein Hund), Buddelecke in der Rasenecke
+  dog(o) { GARD.dog = sanDog(o); if (!GARD.dog) GARD.dogCorner = null; resim(); },
+  dogCorner() { const [x, z] = dogCornerSpot(); GARD.dogCorner = { x: +x.toFixed(2), z: +z.toFixed(2) }; resim(); },
+  // Vogelscheuche aufstellen oder umsetzen (frischt die Wirkung auf), null = abbauen; Kleidung nur zum Ansehen
+  scare(x, z) { if (x == null) GARD.scare = null; else GARD.scare = { x, z, y: st.year, d: today(), hat: GARD.scare ? GARD.scare.hat : 0, coat: GARD.scare ? GARD.scare.coat : 0 }; resim(); },
+  scareDress(coat, hat) { if (!GARD.scare) return; GARD.scare.coat = coat; GARD.scare.hat = hat; save(); },
+  // Vogelnetz über das Beet (Erdbeeren): hält Amseln ab
+  net(bedN) { const b = BEDS[bedN]; b.spec.net = b.net = !b.net; resim(); },
   // Nistkasten: bis Mitte April aufgehängt, ziehen Meisen noch dieses Jahr ein, sonst im nächsten
   nest() { if (!GARD.nest) GARD.nest = today() <= 105 ? st.year : st.year + 1; resim(); goal('nest'); },
   // Futterhaus aufhängen und im Winter füllen: nur Darstellung (lockt Vögel an), keine Wirkung auf die Rechnung

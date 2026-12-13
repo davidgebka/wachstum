@@ -37,6 +37,8 @@ const meadowBuild = () => {
   if (MEAD.mesh) { scene.remove(MEAD.mesh); MEAD.mesh.dispose(); } if (MEAD.fl) { scene.remove(MEAD.fl); MEAD.fl.dispose(); }
   MEAD.mesh = new THREE.InstancedMesh(tuftGeo, tuftMat, MEAD.n * 2); MEAD.mesh.frustumCulled = false; scene.add(MEAD.mesh);
   MEAD.fl = new THREE.InstancedMesh(flowGeo, flowMat, MEAD.n); MEAD.fl.frustumCulled = false; scene.add(MEAD.fl);
+  // Farbpuffer gleich anlegen: Das Material wurde mit Instanzfarben übersetzt, ohne Puffer bricht der erste Frame nach dem Neubau ab
+  { const c = new Float32Array(Math.max(1, MEAD.n * 2) * 3); for (let i = 0; i < c.length; i += 3) { c[i] = 0.5; c[i + 1] = 0.66; c[i + 2] = 0.38; } MEAD.mesh.instanceColor = new THREE.InstancedBufferAttribute(c, 3); MEAD.fl.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(Math.max(1, MEAD.n) * 3).fill(1), 3); }
   for (let q = 0, k = 0; q < N; q++) if (MEAD.ok[q]) { MEAD.fl.setColorAt(k, new THREE.Color(FLC[Math.floor(MEAD.jit[q * 4 + 3] * FLC.length)])); k++; }
   // Trampelpfade: weiche, erdige Flecken unter dem Gras
   if (!MEAD.ovC) { MEAD.ovC = document.createElement('canvas'); MEAD.ovT = new THREE.CanvasTexture(MEAD.ovC); MEAD.ovT.magFilter = THREE.LinearFilter; MEAD.ovT.minFilter = THREE.LinearFilter; }
@@ -67,7 +69,9 @@ const meadowDraw = () => {
 };
 const meadowOverlay = () => {
   const g = MEAD.ovC.getContext('2d'), img = g.createImageData(MEAD.nx, MEAD.nz), D = img.data;
-  const cl = grassClip(); for (let q = 0; q < MEAD.wear.length; q++) { const w = MEAD.wear[q], a = Math.min(0.6, Math.max(0, w - 0.08) * 0.9), hay = cl > 0 && MEAD.ok[q] ? cl * (0.25 + 0.45 * MEAD.jit[q * 4 + 1]) : 0; if (hay > a) { D[q * 4] = 186; D[q * 4 + 1] = 178; D[q * 4 + 2] = 96; D[q * 4 + 3] = Math.round(255 * hay); } else { D[q * 4] = 150; D[q * 4 + 1] = 126; D[q * 4 + 2] = 84; D[q * 4 + 3] = Math.round(255 * a); } }
+  const cl = grassClip(), ds = dogSpots(Math.floor(st.day)); for (let q = 0; q < MEAD.wear.length; q++) { const w = MEAD.wear[q], a = Math.min(0.6, Math.max(0, w - 0.08) * 0.9), hay = cl > 0 && MEAD.ok[q] ? cl * (0.25 + 0.45 * MEAD.jit[q * 4 + 1]) : 0;
+    if (ds.length) { const i = q % MEAD.nx, j = (q - i) / MEAD.nx, x = MEAD.x0 + i * MEAD.s, z = MEAD.z0 + j * MEAD.s, sp = ds.find(([sx, sz, r]) => Math.hypot(x - sx, z - sz) < r + 0.06); if (sp) { D[q * 4] = 212; D[q * 4 + 1] = 190; D[q * 4 + 2] = 86; D[q * 4 + 3] = Math.round(255 * 0.75 * sp[3]); continue; } }
+    if (hay > a) { D[q * 4] = 186; D[q * 4 + 1] = 178; D[q * 4 + 2] = 96; D[q * 4 + 3] = Math.round(255 * hay); } else { D[q * 4] = 150; D[q * 4 + 1] = 126; D[q * 4 + 2] = 84; D[q * 4 + 3] = Math.round(255 * a); } }
   g.putImageData(img, 0, 0); MEAD.ovT.needsUpdate = true; MEAD.ovDirty = false;
 };
 const mIdx = (x, z) => { const i = Math.round((x - MEAD.x0) / MEAD.s), j = Math.round((z - MEAD.z0) / MEAD.s); return i < 0 || j < 0 || i >= MEAD.nx || j >= MEAD.nz ? -1 : j * MEAD.nx + i; };

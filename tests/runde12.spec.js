@@ -332,3 +332,89 @@ test('Grasschnitt nach dem Mähen: Kompost, Mulch fürs Beet, Merken', async ({ 
   expect(await page.evaluate(() => window.__api.tx((o) => o.ACTS.filter((e) => e.t === 'grass' && e.b === 'lawn').length))).toBe(2);
   expect(errors).toEqual([]);
 });
+
+// ---------- Phase 4: Katzen mit Charakter, Hund, Schäden mit Gegenmaßnahme, Vogelscheuche ----------
+test('Katzen haben Charakter, Verscheuchen verhindert das Scharren an diesem Tag, der Hund hält sie fern', async ({ page }) => {
+  const errors = await open(page);
+  const r = await page.evaluate(() => {
+    const A = window.__api, who = new Set(), cats = A.tx((o) => o.CATS.map((c) => c.ch));
+    for (let d = 100; d < 300; d++) who.add(A.tx((o) => o.catWho(d).id));
+    const digs = A.fauna().digs, d0 = parseInt(digs[0], 10);
+    window.__st.day = d0; A.cmd('act', 'shoo', 'cat');
+    const after = A.fauna().digs;
+    A.cmd('unact', 'shoo', 'cat', d0);
+    A.cmd('dog', { n: 'Fiete', fur: 'braun', size: 'mittel', ears: 'schlapp' });
+    const withDog = A.fauna().digs;
+    return { cats, who: who.size, digs, d0, after, withDog };
+  });
+  expect(new Set(r.cats).size).toBe(4);
+  expect(r.who).toBe(4);
+  expect(r.after.some((x) => parseInt(x, 10) === r.d0)).toBeFalsy();
+  expect(r.after.length).toBe(r.digs.length - 1);
+  expect(r.withDog.length).toBeLessThan(r.digs.length);
+  expect(errors).toEqual([]);
+});
+
+test('Hund: gräbt im Beet, mit Buddelecke nicht mehr; nachgießen verhindert den gelben Fleck; Hund-Reiter im Charaktermenü', async ({ page }) => {
+  const errors = await startTake(page);
+  const r = await page.evaluate(() => {
+    const A = window.__api; A.cmd('dog', { n: 'Bello', fur: 'hell', size: 'gross', ears: 'steh' });
+    const holes = A.tx((o) => o.SIM.dog.length), dmg = A.tx((o) => o.SIM.dog.map((e) => e.b));
+    A.cmd('dogCorner'); const holes2 = A.tx((o) => o.SIM.dog.length);
+    const pee = A.tx((o) => o.dogDays().pee[3].d);
+    window.__st.day = pee + 2; const spots = A.tx((o) => o.dogSpots(pee + 2).length);
+    window.__st.day = pee; const fresh = A.tx((o) => o.dogFresh(pee)); A.cmd('act', 'rinse', 'lawn');
+    window.__st.day = pee + 2; const spots2 = A.tx((o) => o.dogSpots(pee + 2).length), fresh2 = A.tx((o) => o.dogFresh(pee));
+    return { holes, dmg, holes2, spots, spots2, fresh, fresh2 };
+  });
+  expect(r.holes).toBeGreaterThan(0);
+  expect(r.holes2).toBe(0);
+  expect(r.fresh).toBeTruthy();
+  expect(r.fresh2).toBeFalsy();
+  expect(r.spots2).toBe(r.spots - 1);
+  // Charaktermenü: Reiter „Hund“, „Kein Hund“ schaltet ihn ab
+  await page.evaluate(() => document.querySelector('[data-act=chrEdit]').click());
+  await page.click('#chrTabs [data-v=hund]');
+  await expect(page.locator('#dogName')).toHaveValue('Bello');
+  await page.click('[data-dk=on][data-dv="0"]');
+  expect(await page.evaluate(() => window.__api.tx((o) => o.GARD.dog))).toBeNull();
+  await expect(page.locator('#dogName')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test('Vögel an Erdbeeren: Netz und Vogelscheuche helfen, die Scheuche wirkt nach Wochen weniger, Umsetzen frischt sie auf', async ({ page }) => {
+  const errors = await startTake(page);
+  const r = await page.evaluate(() => {
+    const A = window.__api, bed = () => A.tx((o) => { const b = o.BEDS[1], c = b.cells.find((c) => c.ys && c.ys[0] && c.ys[0].bi != null); return c ? c.ys[0].bi : null; });
+    const b0 = bed(); A.cmd('net', 1); const bNet = bed(); A.cmd('net', 1);
+    const B = A.tx((o) => ({ x: o.BEDS[1].x, z: o.BEDS[1].z }));
+    window.__st.day = 120; A.cmd('scare', B.x, B.z); const bSc = bed();
+    const e0 = A.tx((o) => o.scareEff(B.x, B.z, 121)), e6 = A.tx((o) => o.scareEff(B.x, B.z, 162)), far = A.tx((o) => o.scareEff(B.x + 6, B.z, 121));
+    window.__st.day = 162; A.cmd('scare', B.x + 0.2, B.z); const eMove = A.tx((o) => o.scareEff(B.x, B.z, 163));
+    return { b0, bNet, bSc, e0, e6, far, eMove };
+  });
+  expect(r.b0).toBeLessThan(0.95);
+  expect(r.bNet).toBeGreaterThan(r.b0);
+  expect(r.bSc).toBeGreaterThan(r.b0);
+  expect(r.e6).toBeLessThan(r.e0 / 3);
+  expect(r.far).toBe(0);
+  expect(r.eMove).toBeGreaterThan(r.e6 * 3);
+  expect(errors).toEqual([]);
+});
+
+test('Kirschbaum: Stare holen einen Teil, das Netz über der Krone rettet ihn', async ({ page }) => {
+  const errors = await open(page);
+  const r = await page.evaluate(() => {
+    const A = window.__api, id = A.cmd('plantTree', 'kirsche', null, null, 3, 3);
+    const g = () => A.tx((o) => o.TSIM[id].grp.map((x) => x.bird));
+    const b0 = g(), bloom = A.tx((o) => o.TSIM[id].bloom);
+    const why = A.tx((o) => o.treeCan('netT', id, {}, bloom - 10));
+    window.__st.day = bloom + 35; A.cmd('tact', 'netT', id, {});
+    return { b0, b1: g(), why, n: A.tx((o) => o.TACTS.filter((e) => e.t === 'netT').length) };
+  });
+  expect(r.why).toContain('Juni');
+  expect(r.n).toBe(1);
+  expect(Math.max(...r.b0)).toBeGreaterThan(0.1);
+  expect(Math.max(...r.b1)).toBeLessThan(Math.max(...r.b0) / 3);
+  expect(errors).toEqual([]);
+});

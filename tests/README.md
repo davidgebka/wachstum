@@ -11,8 +11,9 @@ npm test
 
 - `garten.spec.js`: Bedienung (Feld belegen, Rückgängig, Aufgaben abhaken, Sorten, Fensterbank, Einkaufsliste, Fruchtfolge, Wetterbericht mit nachgestellter Open-Meteo-Antwort, bereinigter Spielstand, offline nach dem ersten Besuch)
 - `modell.spec.js`: Plausibilität der Simulation (Erträge je Kultur an vier Standorten, Rechenzeit)
-- `tiere.spec.js`: Katze (Scharren, Zweige, Haufen wegräumen, gleich in beiden Modi, streicheln), Meisen und Nistkasten, Bestäubung, Schnecke antippen
+- `tiere.spec.js`: Katze (Scharren, Zweige, Haufen wegräumen, gleich in beiden Modi, Streicheln über das Katzenmenü), Meisen und Nistkasten, Bestäubung, Schnecke antippen
 - `runde10.spec.js`: Sprüche mit Varianten, Gesten, Regenkleidung aus dem Schuppen, Wiese mit Mähen, Kamera folgt, Zuschauen, Klang
 - `runde10b.spec.js`: Bäume und Schuppen werden halb durchsichtig, wenn die Figur dahinter steht; Kleidung nach Wetter (Regen, Winter, Sommer, abschaltbar), Regionen-Paket, Zug- und Wintervögel, Futterhaus, Vogelbuch mit Punkten und Zielen; Winterfest: Regentonne leeren oder Frostriss bis zum Flicken, Beete abdecken behält Stickstoff, Ziel „Winterfest“
 - `runde11.spec.js`: Aufgabe in der Liste hebt ihr Ziel hervor (Rest blasser), gewähltes Beet ebenso; zweite Regentonne verdoppelt den Platz, bleibt gespeichert, lässt sich abbauen
+- `runde12.spec.js` (Roadmap Phase 0–4): ganze Reihe säen, Zeit läuft nach Dialogen weiter, Samentüten unten, Baumplatz wählen, Objektmenüs, sichtbare Zustände, neue Kulturen, Grasschnitt-Dialog; Katzen mit Charakter und Verscheuchen, Hund (Löcher, Buddelecke, nachgießen, Reiter im Charaktermenü), Vögel an Erdbeeren mit Netz und Vogelscheuche (Gewöhnung, Umsetzen), Netz über der Kirsche
 - `mobil.spec.js`: Handy-Ansicht (Pixel 7)
