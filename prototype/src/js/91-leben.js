@@ -25,8 +25,11 @@ const lifeFig = (t) => {
   // Mähen: erst den Mäher holen, dann Bahn für Bahn
   if (FIG.mow) {
     if (FIG.carry !== 'maeher') { if (!toShed(t, { fetch: 'maeher' }, sayV('tool_maeher'))) FIG.carry = 'maeher'; return; }
+    if (st.lvl !== 'garden') return; // im Beet: Pause, im Garten geht es weiter
     if (FIG.mow.length) { const [x, z] = FIG.mow.shift(); walkTo(x, z); return; }
-    FIG.mow = null; FIG.idle = t; say(sayV('th_mowed'), 3000); renderPanel(); return;
+    const g = FIG.mowFix < 40 ? mowNext() : null; // Reste nachmähen
+    if (g != null) { FIG.mowFix++; const [x, z] = gPos(g); if (!walkTo(x, z) || Math.hypot(x - FIG.x, z - FIG.z) < 0.02) { FIG.mowSkip.add(g); mAround(x, z, MOWR, (q) => { MEAD.cut[q] = absDay(); }); MEAD.dirty = true; } return; }
+    mowEdges(); FIG.mow = null; FIG.idle = t; say(sayV('th_mowed'), 3000); renderPanel(); return;
   }
   // Regenkleidung (nicht öfter als alle paar Sekunden neu entscheiden)
   if (t > (FIG.rainT || 0)) {

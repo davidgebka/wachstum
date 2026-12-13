@@ -33,7 +33,7 @@ const meadowBuild = () => {
   const now = absDay(), sv = st.meadow; let got = false;
   if (sv && sv.n === N) { const c = sv.c.split('.'), w = sv.w; if (c.length === N && w.length === N) { for (let q = 0; q < N; q++) { const v = parseInt(c[q], 36), u = parseInt(w[q], 36); MEAD.cut[q] = Number.isFinite(v) ? Math.min(now, sv.a + v / 10) : now - 9; MEAD.wear[q] = Number.isFinite(u) ? Math.min(1, u / 35) : 0; } got = true; } }
   if (!got) for (let q = 0; q < N; q++) MEAD.cut[q] = now - 6 - MEAD.jit[q * 4] * 6;
-  MEAD.n = 0; for (let q = 0; q < N; q++) MEAD.n += MEAD.ok[q];
+  MEAD.n = 0; for (let q = 0; q < N; q++) MEAD.n += MEAD.ok[q]; MEAD.reach = null;
   if (MEAD.mesh) { scene.remove(MEAD.mesh); MEAD.mesh.dispose(); } if (MEAD.fl) { scene.remove(MEAD.fl); MEAD.fl.dispose(); }
   MEAD.mesh = new THREE.InstancedMesh(tuftGeo, tuftMat, MEAD.n * 2); MEAD.mesh.frustumCulled = false; scene.add(MEAD.mesh);
   MEAD.fl = new THREE.InstancedMesh(flowGeo, flowMat, MEAD.n); MEAD.fl.frustumCulled = false; scene.add(MEAD.fl);
@@ -78,7 +78,7 @@ const meadowStep = (t) => {
   if (!MEAD.mesh) return; const x = FIG.x, z = FIG.z;
   if (mPrev && st.speed < 1) { const d = Math.hypot(x - mPrev[0], z - mPrev[1]); if (d > 0.002 && d < 0.5) {
     mAround(x, z, 0.13, (q, r) => { MEAD.wear[q] = Math.min(1, MEAD.wear[q] + d * (r < 0.08 ? 1.2 : 0.6)); }); MEAD.ovDirty = true; MEAD.dirty = true;
-    if (FIG.carry === 'maeher' && FIG.mow) { const now = absDay(); mAround(x, z, 0.34, (q) => { MEAD.cut[q] = now; }); } } }
+    if (FIG.carry === 'maeher' && FIG.mow) { const now = absDay(); mAround(x, z, MOWR, (q) => { MEAD.cut[q] = now; }); } } }
   mPrev = [x, z];
 };
 // neuer Tag: platt getretenes Gras richtet sich langsam wieder auf (im Winter kaum)
@@ -96,20 +96,43 @@ const meadowTick = (t) => {
   if (MEAD.ovDirty) meadowOverlay();
   if (t > mSave) { mSave = t + 4000; meadowPack(); }
 };
-// Mähen: Bahnen quer über die Wiese, abwechselnd hin und zurück
+// Mähen: gerade Bahnen über die begehbaren Stellen (Laufraster), abwechselnd hin und zurück, 0,5 m Abstand.
+// Der Mäher schneidet 0,34 m um die Figur, die Bahnen überlappen also.
+const MOWR = 0.34;
 const mowLanes = () => {
-  const out = [], s = MEAD.s, step = 0.6; let dir = 1;
-  for (let z = MEAD.z0 + 0.25; z < MEAD.z0 + MEAD.nz * s - 0.2; z += step) {
-    let a = null, b = null; for (let i = 0; i < MEAD.nx; i++) { const q = mIdx(MEAD.x0 + i * s, z); if (q >= 0 && MEAD.ok[q]) { if (a == null) a = i; b = i; } }
-    if (a == null) continue; const xa = MEAD.x0 + a * s, xb = MEAD.x0 + b * s; out.push(dir > 0 ? [xa, z] : [xb, z], dir > 0 ? [xb, z] : [xa, z]); dir = -dir;
-  }
+  buildGrid(); const out = [], nx = GRID.nx, nz = GRID.nz, step = Math.max(1, Math.round(0.5 / GRID.s)), rows = [];
+  for (let j = 0; j < nz; j += step) rows.push(j); if (rows[rows.length - 1] !== nz - 1) rows.push(nz - 1);
+  let dir = 1;
+  rows.forEach((j) => {
+    const runs = []; let a = -1;
+    for (let i = 0; i <= nx; i++) { const f = i < nx && GRID.free[j * nx + i]; if (f && a < 0) a = i; if (!f && a >= 0) { if (i - a >= 2) runs.push([a, i - 1]); a = -1; } }
+    if (!runs.length) return;
+    (dir > 0 ? runs : runs.slice().reverse()).forEach(([u, v]) => { const p = gPos(j * nx + (dir > 0 ? u : v)), q = gPos(j * nx + (dir > 0 ? v : u)); out.push(p, q); });
+    dir = -dir;
+  });
   return out;
 };
+// zweiter Durchgang: was noch hoch steht und erreichbar ist, der Reihe nach nachmähen (nächstgelegene Stelle zuerst)
+const mowReach = (q) => { // nächster begehbarer Punkt, von dem aus der Mäher die Zelle erreicht
+  if (MEAD.reach && MEAD.reach[q] !== -2) return MEAD.reach[q];
+  if (!MEAD.reach || MEAD.reach.length !== MEAD.ok.length) MEAD.reach = new Int32Array(MEAD.ok.length).fill(-2);
+  const i = q % MEAD.nx, j = (q - i) / MEAD.nx, x = MEAD.x0 + i * MEAD.s, z = MEAD.z0 + j * MEAD.s, n = Math.ceil(MOWR / GRID.s); let best = -1, bd = 1e9;
+  const gi = Math.round((x - GRID.x0) / GRID.s), gj = Math.round((z - GRID.z0) / GRID.s);
+  for (let b = gj - n; b <= gj + n; b++) for (let a = gi - n; a <= gi + n; a++) { if (a < 0 || b < 0 || a >= GRID.nx || b >= GRID.nz) continue; const g = b * GRID.nx + a; if (!GRID.free[g]) continue; const [px, pz] = gPos(g), d = Math.hypot(px - x, pz - z); if (d < MOWR - 0.03 && d < bd) { bd = d; best = g; } }
+  return (MEAD.reach[q] = best);
+};
+const mowNext = () => {
+  buildGrid(); const now = absDay(); let best = null, bd = 1e9;
+  for (let q = 0; q < MEAD.ok.length; q++) { if (!MEAD.ok[q] || grassH(q, now) < 0.25) continue; const g = mowReach(q); if (g < 0 || (FIG.mowSkip && FIG.mowSkip.has(g))) continue; const [px, pz] = gPos(g), d = Math.hypot(px - FIG.x, pz - FIG.z); if (d < bd) { bd = d; best = g; } }
+  return best;
+};
+// Ecken, an die die Figur nicht herankommt (hinter Schuppen und Tonne), schneidet sie zum Schluss mit der Schere
+const mowEdges = () => { const now = absDay(); for (let q = 0; q < MEAD.ok.length; q++) if (MEAD.ok[q] && mowReach(q) < 0) MEAD.cut[q] = now; MEAD.dirty = true; };
 const mowAll = () => { const now = absDay(); for (let q = 0; q < MEAD.cut.length; q++) MEAD.cut[q] = now; MEAD.dirty = true; };
 const startMow = () => {
   if (!isCozy() || !MEAD.mesh) return false;
   if (st.speed >= 1) { mowAll(); renderPanel(); return true; }
-  FIG.ia = null; FIG.mow = mowLanes(); if (st.lvl !== 'garden') goGarden();
+  FIG.ia = null; FIG.mow = mowLanes(); FIG.mowFix = 0; FIG.mowSkip = new Set(); if (MEAD.reach) MEAD.reach.fill(-2); if (st.lvl !== 'garden') goGarden();
   return true;
 };
 const MOWH = 0.55; // ab dieser mittleren Höhe schlägt die Figur das Mähen vor

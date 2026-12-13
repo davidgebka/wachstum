@@ -44,6 +44,7 @@ test('Regen: die Figur holt den Schirm oder zieht die Regenjacke an', async ({ p
 });
 
 test('Wiese wächst, Mähen kürzt sie, Laufen tritt Pfade, die Rechnung bleibt gleich', async ({ page }) => {
+  test.setTimeout(180000);
   const errors = await open(page);
   await cozy(page, { day: 160 });
   await page.waitForTimeout(1800);
@@ -57,6 +58,10 @@ test('Wiese wächst, Mähen kürzt sie, Laufen tritt Pfade, die Rechnung bleibt 
   expect((await life(page)).mow).toBeGreaterThan(2);
   const low = await until(page, () => window.__api.life().meadow < 0.5, 40000);
   expect(low).toBe(true);
+  // bis zum Ende: gerade Bahnen, Reste nachgemäht, Ecken geschnitten, nichts bleibt hoch stehen
+  const done = await until(page, () => window.__api.life().mow === null, 110000);
+  expect(done).toBe(true);
+  expect(await page.evaluate(() => window.__api.meadowTall(0.4).length)).toBe(0);
   const l = await life(page);
   expect(l.wear).toBeGreaterThan(0);
   expect(await page.evaluate(() => window.__api.simHash())).toBe(h0);
