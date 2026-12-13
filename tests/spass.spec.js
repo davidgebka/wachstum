@@ -1,0 +1,201 @@
+// Cozy: leichter Einstieg und mehr Spielspaß, ohne die Rechnung zu ändern
+const { test, expect } = require('@playwright/test');
+const { open } = require('./helpers');
+
+const cozy = async (page, pre) => {
+  await page.evaluate((pre) => { if (pre) Object.assign(window.__st, pre); window.__api.uiMode('cozy'); }, pre || null);
+  await page.waitForTimeout(150);
+  if (await page.locator('#dlg[open]').count()) await page.click('#dlg [data-x=close]');
+};
+const startCozy = async (page, how) => {
+  const errors = await open(page, { keepTour: true });
+  await page.waitForSelector('.tourPick [data-m=cozy]');
+  await page.click('.tourPick [data-m=cozy]');
+  await page.click('.tourPick [data-g=' + how + ']');
+  await page.waitForTimeout(300);
+  return errors;
+};
+
+test('Erste Schritte: mitmachen statt lesen, am Anfang höchstens zwei Aufgaben', async ({ page }) => {
+  const errors = await startCozy(page, 'take');
+  expect(await page.locator('.czCard .czGo').count()).toBeLessThanOrEqual(2);
+  expect(await page.evaluate(() => document.body.classList.contains('g0'))).toBeTruthy();
+  // 1: Beet antippen
+  await page.locator('.czBed.sad').first().click();
+  await expect(page.locator('#coach')).toContainText('Hilf deinen Pflanzen');
+  // 2: ein hervorgehobener Knopf
+  await page.locator('.czAct.need').first().click();
+  await expect(page.locator('#coach')).toContainText('Zurück in den Garten');
+  // 3: zurück in den Garten
+  await page.click('.czBack .btn');
+  await expect(page.locator('#coach')).toContainText('Lass die Zeit laufen');
+  // 4: vorspulen
+  await page.click('.czTempo [data-skip="1"]');
+  await page.waitForFunction(() => window.__st.guide === null, null, { timeout: 40000 });
+  await expect(page.locator('#coach')).toBeHidden();
+  expect(await page.evaluate(() => [...document.body.classList].filter((c) => /^g\d$/.test(c)))).toEqual([]);
+  // in den ersten zwei Wochen drei Aufgaben, danach wieder fünf
+  expect(await page.locator('.czCard .czGo').count()).toBeLessThanOrEqual(3);
+  expect(errors).toEqual([]);
+});
+
+test('Selbst anlegen: leere Beete Ende März, Säen bringt die Anleitung weiter', async ({ page }) => {
+  const errors = await startCozy(page, 'fresh');
+  const s = await page.evaluate(() => ({ day: Math.floor(window.__st.day), plans: JSON.parse(window.__api.modelData()).gard.beds.flatMap((b) => b.cells.flatMap((c) => c[2] || [])) }));
+  expect(s.day).toBe(80);
+  // nur mehrjährige Erdbeeren bleiben stehen
+  expect(s.plans.every((p) => p[0] === 'R')).toBeTruthy();
+  await page.locator('.czBed').first().click();
+  await expect(page.locator('#coach')).toContainText('Hier wächst noch nichts');
+  await page.locator('.czCell[aria-label^="frei"]').first().click();
+  await page.click('[data-act=czPick]');
+  await page.locator('.pk').first().click();
+  await expect(page.locator('#coach')).toContainText('Zurück in den Garten');
+  expect(await page.evaluate(() => Object.keys(window.__st.goals))).toContain('plan');
+  expect(errors).toEqual([]);
+});
+
+test('Kurze Aufgaben mit „Warum?“, neue Begriffe einmal erklärt', async ({ page }) => {
+  const errors = await open(page);
+  await cozy(page);
+  const why = page.locator('.czCard .czWhy').first();
+  await expect(why).toBeVisible();
+  await why.click();
+  await expect(page.locator('.czCard small').first()).toBeVisible();
+  // höchstens eine „Neu:“-Erklärung auf einmal
+  expect(await page.locator('.czNew').count()).toBeLessThanOrEqual(1);
+  // Baumaufgaben sind kurz
+  await page.evaluate(() => { window.__st.day = 160; });
+  await page.waitForTimeout(200);
+  const lines = await page.evaluate(() => [...document.querySelectorAll('.czCard p')].map((p) => p.firstChild.textContent));
+  lines.forEach((l) => expect(l.length).toBeLessThan(60));
+  expect(errors).toEqual([]);
+});
+
+test('Gießkanne auf ein Beet ziehen wirkt wie Gießen in der Planung', async ({ browser }) => {
+  const res = [];
+  for (const mode of ['cozy', 'plan']) {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } }); const page = await ctx.newPage();
+    const errors = await open(page);
+    if (mode === 'cozy') {
+      await cozy(page, { day: 180 });
+      await page.evaluate(() => window.__api.goGarden()); await page.waitForTimeout(700);
+      const can = await page.locator('#czTools [data-tool=water]').boundingBox(), to = await page.evaluate(() => window.__api.bedXY(0));
+      await page.mouse.move(can.x + can.width / 2, can.y + can.height / 2); await page.mouse.down();
+      await page.mouse.move(to.x, to.y, { steps: 12 }); await page.mouse.up();
+      await page.waitForTimeout(200);
+    } else await page.evaluate(() => { window.__st.day = 180; window.__api.cmd('act', 'water', 'I'); });
+    res.push(await page.evaluate(() => ({ data: window.__api.modelData(), hash: window.__api.simHash() })));
+    expect(errors).toEqual([]);
+    await ctx.close();
+  }
+  expect(JSON.parse(res[0].data).acts.some((a) => a.t === 'water' && a.b === 'I' && a.d === 180)).toBeTruthy();
+  expect(res[0].data).toBe(res[1].data);
+  expect(res[0].hash).toBe(res[1].hash);
+});
+
+test('Werkzeug antippen, dann Beet antippen: Kompost', async ({ page }) => {
+  const errors = await open(page);
+  await cozy(page, { day: 150 });
+  await page.evaluate(() => window.__api.goGarden()); await page.waitForTimeout(700);
+  await page.click('#czTools [data-tool=comp]');
+  await expect(page.locator('#czTools [data-tool=comp]')).toHaveAttribute('aria-pressed', 'true');
+  const to = await page.evaluate(() => window.__api.bedXY(2));
+  await page.mouse.click(to.x, to.y);
+  await page.waitForTimeout(200);
+  expect(JSON.parse(await page.evaluate(() => window.__api.modelData())).acts.some((a) => a.t === 'comp' && a.b === 'III')).toBeTruthy();
+  await expect(page.locator('#czTools [data-tool=comp]')).toHaveAttribute('aria-pressed', 'false');
+  expect(errors).toEqual([]);
+});
+
+test('Reife Pflanze antippen: Früchte fliegen in den Korb, die Rechnung bleibt gleich', async ({ page }) => {
+  const errors = await open(page);
+  await cozy(page, { day: 200 });
+  await page.evaluate(() => window.__api.focusBed(0)); await page.waitForTimeout(800);
+  const k = await page.evaluate(() => { const c = window.__st.bed; for (let k = 0; k < 400; k++) { try { if (window.__api.mood(k) === 'ripe') return k; } catch (e) { return -1; } } return -1; });
+  expect(k).toBeGreaterThanOrEqual(0);
+  const before = await page.evaluate(() => ({ hash: window.__api.simHash(), n: window.__st.pick.length }));
+  await page.evaluate((k) => window.__api.focusBed(window.__api.tx((o) => o.cells[k].b.n), k), k); await page.waitForTimeout(800);
+  const xy = await page.evaluate((k) => window.__api.cellXY(k), k);
+  await page.mouse.click(xy.x, xy.y);
+  await page.waitForTimeout(150);
+  expect(await page.locator('.fly').count()).toBeGreaterThan(0);
+  const after = await page.evaluate(() => ({ hash: window.__api.simHash(), n: window.__st.pick.length, kg: document.querySelector('#czKorbN').textContent }));
+  expect(after.n).toBeGreaterThan(before.n);
+  expect(after.hash).toBe(before.hash);
+  expect(after.kg).not.toBe('0,0 kg');
+  expect(errors).toEqual([]);
+});
+
+test('Vorspulen: „1 Woche“ hält spätestens nach sieben Tagen', async ({ page }) => {
+  const errors = await open(page);
+  await cozy(page, { day: 230 });
+  const d0 = await page.evaluate(() => Math.floor(window.__st.day));
+  await page.click('.czTempo [data-skip="7"]');
+  await expect(page.locator('.czTempo [data-skip="7"]')).toHaveAttribute('aria-pressed', 'true');
+  await page.waitForFunction(() => window.__st.speed === 0, null, { timeout: 20000 });
+  const d1 = await page.evaluate(() => Math.floor(window.__st.day));
+  expect(d1).toBeGreaterThan(d0); expect(d1).toBeLessThanOrEqual(d0 + 8);
+  expect(errors).toEqual([]);
+});
+
+test('Jahresrückblick zeigt, was die eigenen Handgriffe gebracht haben', async ({ page }) => {
+  const errors = await open(page);
+  await cozy(page, { day: 140 });
+  // ein paar Eingriffe in diesem Jahr
+  await page.evaluate(() => { ['I', 'II', 'III'].forEach((b) => window.__api.cmd('act', 'comp', b)); window.__st.day = 160; ['I', 'III'].forEach((b) => window.__api.cmd('act', 'water', b)); });
+  const y = await page.evaluate(() => window.__st.year);
+  const h0 = await page.evaluate(() => window.__api.simHash());
+  await page.evaluate(() => window.__api.newYear());
+  await page.waitForSelector('#dlg[open]');
+  const r = await page.evaluate((y) => window.__st.yrs[y], y);
+  expect(r.kg0).toBeGreaterThan(0); expect(r.n).toBe(5);
+  await expect(page.locator('#dlg .czEff')).toBeVisible();
+  // die Rechnung danach ist dieselbe wie ohne den Vergleich
+  const h1 = await page.evaluate(() => { const a = window.__api.simHash(); window.__api.sim(); return [a, window.__api.simHash()]; });
+  expect(h1[0]).toBe(h1[1]);
+  expect(h0).toBeTruthy();
+  expect(errors).toEqual([]);
+});
+
+test('Rezepte: genug geerntet schaltet eine Karte frei', async ({ page }) => {
+  const errors = await open(page);
+  await cozy(page, { day: 200 });
+  await page.evaluate(() => { window.__st.pick.push({ y: window.__st.year, d: 160, b: 'II', k: 'R', kg: 0.5 }); });
+  const bed = await page.evaluate(() => ['I', 'II', 'III'].find((b) => window.__api.cmd('harvest', b) > 0));
+  expect(bed).toBeTruthy();
+  expect(await page.evaluate(() => window.__api.rcp())).toContain('erdbeer');
+  expect(await page.evaluate(() => Object.keys(window.__st.goals))).toContain('rezept1');
+  await page.click('#czKorb');
+  await expect(page.locator('#dlg .rcp.yes').first()).toContainText('Erdbeeren');
+  expect(errors).toEqual([]);
+});
+
+test('Ziele im Cozy-Modus: ein Kapitel je Jahreszeit, Fleißig erst ab 40 Arbeiten', async ({ page }) => {
+  const errors = await open(page);
+  await cozy(page, { day: 200 });
+  await expect(page.locator('#secPlant h3', { hasText: 'Sommer im Garten' })).toBeVisible();
+  await page.evaluate(() => { for (let d = 150; d < 162; d++) { window.__st.day = d; window.__api.cmd('act', 'water', 'I'); } });
+  expect(await page.evaluate(() => Object.keys(window.__st.goals))).not.toContain('fleiss');
+  expect(errors).toEqual([]);
+});
+
+test('Während du weg warst: Zeit läuft im Cozy-Modus höchstens eine Woche, die Nachbarin erntet', async ({ page }) => {
+  const errors = await open(page);
+  await cozy(page, { day: 170 });
+  await page.evaluate(() => { window.__st.speed = 1; });
+  await page.waitForTimeout(5200); // gespeichert wird alle fünf Sekunden
+  const d0 = await page.evaluate(() => { window.__st.speed = 1; return Math.floor(window.__st.day); });
+  // als wäre man drei Stunden weg gewesen
+  await page.evaluate(() => { const k = 'wachstum-prototyp-v1', sv = JSON.parse(localStorage.getItem(k)); sv.speed = 1; sv.t -= 3 * 3600 * 1000; localStorage.setItem(k, JSON.stringify(sv)); window.__api.reset = () => {}; });
+  await page.evaluate(() => { window.onbeforeunload = null; });
+  await page.reload({ waitUntil: 'load' }); await page.waitForFunction(() => window.__api && window.__st);
+  await page.evaluate(() => { window.__st.speed = 0; });
+  const d1 = await page.evaluate(() => Math.floor(window.__st.day));
+  expect(d1 - d0).toBeLessThanOrEqual(8);
+  // die Nachbarin erntet, was sonst verdorben wäre; die Rechnung bleibt
+  const r = await page.evaluate(() => { const h = window.__api.simHash(), n = window.__st.pick.length; const got = window.__api.nbPick(150, 230); return { h, h2: window.__api.simHash(), got, nb: window.__st.pick.slice(n).every((p) => p.nb === 1) }; });
+  expect(Object.keys(r.got).length).toBeGreaterThan(0);
+  expect(r.nb).toBeTruthy(); expect(r.h2).toBe(r.h);
+  expect(errors).toEqual([]);
+});

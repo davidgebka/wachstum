@@ -213,7 +213,15 @@ const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CHRH = 0.7; // Höhe in Metern: klein und rund, passend zu den Beeten
 const FIG = { x: 0, z: 0, path: [], face: 1, back: false, pose: 'idle', t: 0, goal: '', look: null, act: null, queue: null, ripeT: 0, idle: 0, slow: false, blink: 0 };
 // Arbeit zeigen: hinlaufen, dann die passende Haltung. Die Wirkung kam vorher schon über CMD.
-const figDo = (target, pose, line, fx) => { if (!isCozy()) return; if (target) walkTo(target.x, target.z, target); FIG.slow = false; FIG.queue = { pose, line, fx }; };
+const figDo = (target, pose, line, fx) => { if (!isCozy()) return; if (target) { walkTo(target.x, target.z, target); camFollow(); } FIG.slow = false; FIG.queue = { pose, line, fx }; if (st.chrAuto) setTimeout(chrOffer, 2600); };
+// Kamera zeigt die Arbeit: im ganzen Garten sanft zur Figur zoomen, danach wieder zurück (nicht beim Vorspulen, nicht während man selbst die Kamera bewegt)
+let camBack = null, camBackT = 0;
+const camFollow = () => {
+  if (REDUCE || st.lvl !== 'garden' || st.speed >= 1 || ptrs.size || paintS || drag) return;
+  const z = fitGarden() * 1.8; if (curPPM() >= z * 0.95) return;
+  if (!camBack) camBack = { ppm: curPPM(), tx: st.tx, ty: st.ty, tz: st.tz };
+  animTo({ tx: FIG.x, ty: 0.15, tz: FIG.z, ppm: z }, 650); camBackT = 0;
+};
 // ---------- Laufraster und Wegsuche (A*) ----------
 const GRID = { s: 0.1, nx: 0, nz: 0, x0: 0, z0: 0, free: null, key: '' };
 const blockers = () => {
@@ -307,6 +315,8 @@ const figTick = (t, dt) => {
   chr.scale.set(FIG.face * sc * CW / CH, breathe * sc / Math.max(0.5, Math.cos(st.el * Math.PI / 180)), 1);
   chr.position.set(FIG.x, 0.004, FIG.z);
   const cd = camDir(st.az, st.el); chr.rotation.set(0, Math.atan2(cd.x, cd.z), 0);
+  // nach der gezeigten Arbeit zurück zur vorigen Ansicht
+  if (camBack) { if (st.lvl !== 'garden') camBack = null; else if (!moving && !FIG.queue && !FIG.act && !anim) { if (!camBackT) camBackT = t + 900; else if (t > camBackT) { animTo(camBack, 700); camBack = null; camBackT = 0; } } else camBackT = 0; }
   // Kamera folgt sanft, wenn im Garten nah herangezoomt
   if (moving && st.lvl === 'garden' && !anim && curPPM() > fitGarden() * 1.25) { const k = Math.min(1, dt * 1.8); st.tx += (FIG.x - st.tx) * k; st.tz += (FIG.z - st.tz) * k; applyCam(); }
 };

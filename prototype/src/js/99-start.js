@@ -7,7 +7,7 @@ const loop = (now) => {
   if (anim) { const t = Math.min(1, (now - anim.t0) / anim.dur), e = 1 - Math.pow(1 - t, 3); ['az', 'el', 'ppm', 'tx', 'ty', 'tz'].forEach((k) => { st[k] = anim.from[k] + (anim.to[k] - anim.from[k]) * e; }); if (t >= 1) anim = null; applyCam(); }
   if (st.speed > 0 && !wDrag) { st.day += st.speed * dt; if (st.day >= 366) { st.day = 1; newYear(); } }
   if (Math.floor(st.day) !== lastDay && !wDrag) { const first = lastDay < 0; lastDay = Math.floor(st.day); updWheel(); if (st.speed > 0 && !first && tourI < 0) { checkDaily(lastDay); if (isCozy()) czDay(lastDay); } }
-  refresh();
+  refresh(); try { czFrame(); } catch (e) { if (!czErr++) console.error(e); }
   if (now - lastSave > 5000) { lastSave = now; save(); }
   // Figur und Sprechblase sind reine Darstellung: ein Fehler dort darf die Zeit nie anhalten
   animCritters(now); animWeather(now, dt); try { figTick(now, dt); bubbleTick(now); } catch { chr.visible = false; bubble.hidden = true; }
@@ -26,7 +26,7 @@ document.querySelectorAll('.tempo button').forEach((x) => x.setAttribute('aria-p
 requestAnimationFrame(loop);
 if (gardReset) { save(); setTimeout(() => toast('Neuer Standardgarten: dein Garten wurde einmalig auf die neue Vorlage gesetzt. Tagebuch, Ziele und Figur bleiben.'), 600); }
 if (st.realCal && st.year < NOWY) setTimeout(catchUpYears, 500);
-else if (awayFrom != null) setTimeout(() => showAway(awayFrom), 400);
+else if (awayFrom != null) setTimeout(() => showAway(awayFrom, true), 400);
 if (st.tour === 0 && !HOT.st && awayFrom == null) setTimeout(() => tourStart(true), 900);
 const yfs = (c) => c.yf.map((v) => v.toFixed(2)).join('/');
 window.__st = st; window.__anim = (o) => animTo(o, 1); window.__fig = () => ({ x: FIG.x, z: FIG.z, n: FIG.path.length, end: FIG.path[FIG.path.length - 1], vis: chr.visible });
@@ -58,5 +58,9 @@ window.__api = {
   simHash: () => { let h = 2166136261; const add = (v) => { const s = Number.isFinite(v) ? v.toFixed(6) : String(v); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } }; Object.keys(SIM).sort().forEach((k) => { const a = SIM[k]; if (a && a.length && typeof a[0] === 'number') a.forEach(add); }); cells.forEach((c) => { ['yf', 'ns', 'ws', 'hs', 'vig'].forEach((k) => { const a = c[k]; if (a && a.length) Array.from(a).forEach(add); }); }); if (SIM.heap) ['mat', 'raw'].forEach((k) => SIM.heap[k].forEach(add)); Object.keys(TSIM).sort().forEach((k) => { const r = TSIM[k]; add(r.kg); add(JSON.stringify(r.end)); Array.from(r.leaf).forEach(add); Array.from(r.ws).forEach(add); r.grp.forEach((q) => { add(q.kg); add(q.F); }); }); return h.toString(16); },
   // Obstbäume: Zugriff für Tests (Modell und Befehle, keine Modusschalter)
   tx: (f) => f({ get TSIM() { return TSIM; }, get GARD() { return GARD; }, get TACTS() { return TACTS; }, get WX() { return WX; }, set WX(w) { WX = w; }, st, treeYear, treesRun, treePreview, treeProject, pruneSuggest, treeTasks, treeCan, wxYear, genWX, runSim, sortOf, ulOf, OBST, OSORT, OUL, selectTree, renderPanel, bedLight, BEDS, cells, get SIM() { return SIM; }, fruitTo, treeStage, treeMood }),
+  // Cozy-Einstieg und Spielspaß: Bildschirmpunkte von Beeten und Feldern, Stimmung, neuer Tag (für Tests)
+  bedXY: (n) => { const b = BEDS[n], [x, y] = proj(b.x, b.h, b.z), r = stageEl.getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; },
+  cellXY: (k) => { const c = cells[k], [x, y] = proj(c.x, c.b.h + 0.08, c.z), r = stageEl.getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; },
+  mood: (k) => moodOf(cells[k], st.day).k, czNewDay: (d) => czNewDay(d), nbPick: (a, b) => nbPick(a, b), rcp: () => Object.keys(st.rcp),
   open: (k) => ACT[k] && ACT[k](), reset: () => { store && store.removeItem(SKEY); }
 };

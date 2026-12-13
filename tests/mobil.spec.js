@@ -19,14 +19,18 @@ test('Handy-Ansicht: Tabs und Zeit-Bereich', async ({ page }) => {
 test('Handy im Cozy-Modus: Panel, Jahreszeiten, Figuren-Editor passen', async ({ page }) => {
   const errors = await open(page);
   await page.click('#modeSeg [data-m=cozy]');
+  await page.click('[data-act=chrEdit]');
   await page.waitForSelector('#chrPrev');
   const box = await page.locator('#dlg').boundingBox();
   expect(box.width).toBeLessThanOrEqual(page.viewportSize().width);
   await page.click('#dlg [data-x=close]');
   // Frage nach dem Gießen passt ebenfalls aufs Handy
+  await page.evaluate(() => { window.__st.wAsk = 0; for (let d = 120; d < 300; d++) { window.__api.czNewDay(d); if (window.__st.wAsk) break; } });
   await page.waitForSelector('#dlg [data-w=self]');
   expect((await page.locator('#dlg').boundingBox()).width).toBeLessThanOrEqual(page.viewportSize().width);
   await page.click('#dlg [data-w=self]');
+  // Werkzeuge, Korb und Anleitung passen neben die Bühne
+  for (const s of ['#czTools', '#czKorb']) { const b = await page.locator(s).boundingBox(); expect(b.x + b.width).toBeLessThanOrEqual(page.viewportSize().width); }
   await expect(page.locator('#czNav')).toBeVisible();
   await expect(page.locator('.czCards, .czCalm').first()).toBeVisible();
   const wide = await page.evaluate(() => document.querySelector('#secPlant').scrollWidth - document.querySelector('#secPlant').clientWidth);

@@ -9,7 +9,8 @@ const open = async (page, opt = {}) => {
   await page.waitForFunction(() => window.__api && window.__st);
   if (!opt.keepTour) await page.waitForTimeout(1100);
   if (!opt.keepTour) await page.evaluate(() => { const s = document.querySelector('#tourSkip'); if (s && !document.querySelector('#tour').hidden) s.click(); });
-  await page.evaluate(() => { window.__st.speed = 0; });
+  // die Gießfrage kommt im Spiel beim ersten trockenen Tag; in den Tests nur, wo sie geprüft wird
+  await page.evaluate(() => { window.__st.speed = 0; window.__st.wAsk = 1; });
   return errors;
 };
 const panelText = (page) => page.evaluate(() => document.querySelector('#secPlant').innerText);

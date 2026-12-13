@@ -39,7 +39,7 @@ document.querySelectorAll('.tempo button').forEach((b) => { b.onclick = () => { 
 $('#toToday').onclick = () => { if (st.year !== NOWY) return; st.day = TODAY; updWheel(); refresh(); };
 // ---------- Während du weg warst ----------
 const harvestByK = (list, d0, d1) => { const o = {}; list.forEach((c) => c.plan.forEach((p, pi) => { const y = YLD[p.k] || 0; if (!y) return; const [h0, h1] = p.hw || [p.m, p.e], f = (d) => cl01((Math.min(d, endOf(p)) - h0) / (h1 - h0)), g = y * c.yf[pi] * (f(d1) - f(d0)); if (g > 0.005) o[p.k] = (o[p.k] || 0) + g; })); if (list === cells) Object.entries(fruitByK(d0, d1)).forEach(([k, v]) => { o[k] = (o[k] || 0) + v; }); return o; };
-const awayReport = (d0, d1) => {
+const awayReport = (d0, d1, got) => {
   d0 = Math.max(NSTART, Math.floor(d0)); d1 = Math.floor(d1);
   if (d1 <= d0) return '<h2 id="awayT">Winterpause</h2><div class="note">Im Winter ruht der Garten. Die Simulation beginnt Mitte März.</div><button class="btn" id="awayOk">Weiter</button>';
   const rows = [], row = (ic, col, t) => rows.push('<div class="row"><i style="background:' + col + '">' + ic + '</i><div>' + t + '</div></div>');
@@ -49,6 +49,7 @@ const awayReport = (d0, d1) => {
   const byCrop = harvestByK(cells, d0, d1);
   const hv = Object.entries(byCrop).sort((a, b) => b[1] - a[1]);
   row('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14l-2 9H7z"/><path d="M9 10l3-5 3 5"/></svg>', '#c0503a', hv.length ? 'Geerntet: ' + hv.map(([k, v]) => nmK(k) + ' ' + kg(v) + ' kg').join(', ') + '.' : 'Nichts reif geworden.');
+  if (got && Object.keys(got).length) row(basketSVG('#fff').replace('width="30" height="26"', 'width="18" height="16"'), '#d9773a', 'Deine Nachbarin hat für dich geerntet, was sonst verdorben wäre: ' + Object.entries(got).map(([k, v]) => nmK(k) + ' ' + kg(v) + ' kg').join(', ') + '. Es liegt im Vorratskorb.');
   const w0 = SIM.tap[dI(d0)] + SIM.from[dI(d0)], w1 = SIM.tap[dI(d1)] + SIM.from[dI(d1)], f = SIM.from[dI(d1)] - SIM.from[dI(d0)];
   row('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4c3 4 5 7 5 10a5 5 0 0 1-10 0c0-3 2-6 5-10z"/></svg>', '#5d8fb8', (w1 - w0 > 0.5 ? (autoWater ? 'Automatisch gegossen: ' : 'Gegossen: ') + Math.round(w1 - w0) + ' l, davon ' + Math.round(f) + ' l aus der Regentonne.' : 'Nicht gegossen.') + ' Tonne jetzt ' + Math.round(SIM.tank[dI(d1)]) + ' l.');
   const ev = []; BEDS.forEach((b) => { const seen = {}; b.cells.forEach((c) => c.plan.forEach((p) => { const nm = nmK(p.k); if (seen[nm + p.a]) return; seen[nm + p.a] = 1; if (p.a > d0 && p.a <= d1) ev.push([p.a, nm + ' gesetzt']); if (p.hw && p.hw[0] > d0 && p.hw[0] <= d1) ev.push([p.hw[0], nm + ' erntereif']); if (p.e > d0 && p.e <= d1) ev.push([p.e, nm + ' abgeräumt']); })); });
@@ -62,9 +63,11 @@ const awayReport = (d0, d1) => {
   return '<div class="kicker">' + fmt(d0) + ' bis ' + fmt(d1) + ' · ' + (d1 - d0) + ' Tage</div><h2 id="awayT">Während du weg warst</h2><div class="rows">' + rows.join('') + '</div><button class="btn" id="awayOk" autofocus>Weiter gärtnern</button>';
 };
 const awayDlg = $('#away');
-const showAway = (d0) => {
+// nb: echte Abwesenheit. Im Cozy-Modus erntet dann die Nachbarin, was sonst verdorben wäre (nur Vorratskorb, keine Rechnung)
+const showAway = (d0, nb) => {
   const d1 = Math.floor(st.day); if (d1 - Math.floor(d0) < 1 || !awayDlg.showModal) return;
-  $('#awayIn').innerHTML = awayReport(d0, d1);
+  const got = nb && isCozy() ? nbPick(Math.floor(d0), d1) : null;
+  $('#awayIn').innerHTML = awayReport(d0, d1, got);
   $('#awayOk').onclick = () => awayDlg.close();
   if (!awayDlg.open) awayDlg.showModal();
 };
@@ -75,10 +78,10 @@ let hiddenAt = 0;
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { hiddenAt = Date.now(); save(); return; }
   if (!hiddenAt || st.speed <= 0) return;
-  const from = st.day, add = Math.min(120, (Date.now() - hiddenAt) / 1000 * st.speed); hiddenAt = 0;
+  const from = st.day, add = Math.min(isCozy() ? AWAYCZ : 120, (Date.now() - hiddenAt) / 1000 * st.speed); hiddenAt = 0;
   if (add < 0.05) return;
   st.day = Math.min(365, st.day + add); updWheel(); refresh(true);
-  if (Math.floor(st.day) - Math.floor(from) >= 2) showAway(from);
+  if (Math.floor(st.day) - Math.floor(from) >= 2) showAway(from, true);
 });
 addEventListener('pagehide', save);
 // ---------- Zeitstreifen: Momentaufnahmen ----------

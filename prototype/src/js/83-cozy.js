@@ -8,6 +8,7 @@ const MOODS = {
 };
 // was hilft: kurze Hinweise; traurig schaut nur, wem man gerade helfen kann
 const TIP = { dry: 'Gießen hilft.', hungry: 'Kompost hilft.', sick: 'Kranke Blätter abzupfen.', aphid: 'Läuse abspritzen.', cold: 'Vlies auflegen.', hurt: 'Schnecken absammeln.', ripe: 'Ernten!', tight: 'Nächstes Mal mit mehr Abstand pflanzen.', heal: 'Erholt sich von allein.', young: 'Wächst gerade an.', cared: 'Das tut gut.' };
+const SADM = ['dry', 'hungry', 'sick', 'cold', 'aphid', 'hurt', 'ripe'];
 const MOODACT = { dry: 'water', hungry: 'comp', sick: 'leaf', aphid: 'spray', cold: 'fleece', hurt: 'slug', ripe: 'harvest' };
 const recent = (t, b, d, n) => actsOf(t, b.id, st.year).some((e) => e.d <= d && e.d > d - n);
 // Eine einzige Stelle bewertet die Pflanze, mit festen Schwellen aus denselben Modellwerten wie im Planungsmodus
@@ -54,7 +55,7 @@ const treeTask = (t) => t.act && t.act.slice(0, 2) === 'T:';
 const MODEL_ACTS = ['comp', 'water', 'leaf', 'slug', 'fleece', 'spray', 'turn', 'poop'];
 const czTaskOf = (t) => {
   const o = Object.assign({}, t), bn = t.b >= 0 && BEDS[t.b] ? 'Beet ' + BEDS[t.b].id : '';
-  if (treeTask(t)) return Object.assign(o, { line: /^T:(hotel|nest)/.test(t.act) ? t.t.replace(/: .*$/, '') : t.t.split('. ')[0], icon: TMOODK[t.act.split(':')[1]] || 'ok', btn: 'Machen', sig: 'T|' + t.tr + '|' + t.act, w: 3 });
+  if (treeTask(t)) return Object.assign(o, { line: czTreeLine(t), icon: TMOODK[t.act.split(':')[1]] || 'ok', btn: 'Machen', sig: 'T|' + t.tr + '|' + t.act, w: 3 });
   if (t.shoots) o.act = 'cut'; else if (/^Nach (den|dem) .*Platz/.test(t.t)) o.act = 'follow'; else if (/^Laub nicht wegräumen/.test(t.t)) o.act = 'pile'; else if (/^Nistkasten/.test(t.t)) o.act = 'nest';
   o.line = o.act === 'turn' ? 'Komposthaufen umsetzen' : CZT[o.act] ? bn + ' ' + CZT[o.act] : o.act === 'follow' ? bn + ': Platz frei, etwas Neues säen' : o.act === 'pile' ? 'Laubhaufen für den Igel anlegen' : o.act === 'nest' ? 'Nistkasten für Meisen aufhängen' : (bn ? bn + ': ' : t.pre ? 'Fensterbank: ' : '') + t.t.replace(/: .*$/, '');
   o.icon = { comp: 'hungry', water: 'dry', leaf: 'sick', slug: 'hurt', fleece: 'cold', spray: 'aphid', poop: 'heal' }[o.act] || (o.act === 'follow' || t.pre || /säen|pflanzen|legen|stecken/.test(t.t) ? 'young' : 'ok');
@@ -66,8 +67,10 @@ const czTaskOf = (t) => {
 const czTasks = (d) => {
   const out = openTasks(d).filter((t) => !t.h).map(czTaskOf);
   BEDS.forEach((b) => { const r = ripeIn(b, d); if (r.length) out.push({ key: 'pick|' + b.id + '|' + r.map(([k]) => k).join(''), b: b.n, act: 'harvest', icon: 'ripe', btn: 'Ernten', w: 8, sig: b.n + '|harvest|' + r.map(([k]) => k).join(''), line: 'Beet ' + b.id + ': ' + (r.length > 2 ? nmK(r[0][0]) + ', ' + nmK(r[1][0]) + ' und mehr' : listK(r.map(([k]) => nmK(k)))) + (r.length > 1 ? ' sind' : ' ist') + ' reif' }); });
-  return out.sort((a, b) => b.w - a.w).slice(0, 5);
+  return out.sort((a, b) => b.w - a.w).slice(0, czLimit());
 };
+// am Anfang weniger auf einmal: während der Anleitung zwei, in den ersten zwei Wochen drei Aufgaben
+const czLimit = () => (st.guide != null ? 2 : st.t0 && st.t0[0] === st.year && st.day - st.t0[1] < 14 && st.day >= st.t0[1] ? 3 : 5);
 const czHead = (d) => {
   const dd = dI(d), [dn, m] = dm(d), r = WX.rain[dd];
   return '<div class="czHead"><div class="czDay"><span class="czWx">' + wxIcon(r, WX.tmax[dd]) + '</span><div><b>' + wdOf(st.year, d) + ', ' + dn + '. ' + MONL[m] + '</b><span>' + season(d) + ' · ' + Math.round(WX.tmax[dd]) + ' °C' + (r >= 0.5 ? ', Regen' : '') + '</span></div></div>'
@@ -83,13 +86,16 @@ const czGarden = (d) => {
   let h = czHead(d);
   const ts = czTasks(d);
   h += '<h3>Was der Garten heute braucht</h3>';
-  h += ts.length ? '<div class="czCards">' + ts.map((t) => '<div class="czCard"><span class="czIco">' + moodSVG(t.icon, 34) + '</span><p>' + esc(t.line) + (st.lupe && t.t ? '<small>' + esc(t.t) + '</small>' : '') + '</p><button class="czGo' + (t.act === 'harvest' ? ' pickb' : '') + '" data-act="czDo" data-k="' + esc(t.key) + '">' + t.btn + '</button></div>').join('') + '</div>'
+  let gl = st.lupe; // höchstens eine neue Erklärung auf einmal
+  h += ts.length ? '<div class="czCards">' + ts.map((t) => { const why = st.lupe ? '' : czWhy(t), open = why && czWhyK === t.key, gn = open || gl ? '' : glossNew(t.line + ' ' + (t.t || '')); if (gn) gl = true;
+    return '<div class="czCard"><span class="czIco">' + moodSVG(t.icon, 34) + '</span><p>' + esc(t.line) + (st.lupe && t.t ? '<small>' + esc(t.t) + '</small>' : '') + (open ? '<small>' + why + '</small>' : gn) + '</p>'
+      + (why ? '<button class="czWhy" data-act="czWhy" data-k="' + esc(t.key) + '" aria-expanded="' + !!open + '" aria-label="Warum?">?</button>' : '') + '<button class="czGo' + (t.act === 'harvest' ? ' pickb' : '') + '" data-act="czDo" data-k="' + esc(t.key) + '">' + t.btn + '</button></div>'; }).join('') + '</div>'
     : '<div class="czCalm">' + moodSVG('ok', 34) + '<p>Alles in Ordnung. Genieß den Tag im Garten.</p></div>';
   if (d >= 320) h += '<div class="czCard year"><span class="czIco">' + basketSVG('#e0603f') + '</span><p>Das Gartenjahr geht zu Ende.<small>Bilanz ziehen und ins neue Jahr starten</small></p><button class="czGo" data-act="czYear">Jahr abschließen</button></div>';
   h += '<h3>Beete</h3><div class="czBeds">' + BEDS.map((b) => {
     const cnt = {}; b.cells.forEach((c) => { const k = moodOf(c, d).k; if (k !== 'free') cnt[k] = (cnt[k] || 0) + 1; });
     const ks = Object.keys(cnt).sort((x, y) => (x === 'ok') - (y === 'ok') || cnt[y] - cnt[x]).slice(0, 4);
-    return '<button class="czBed" data-act="bed" data-bed="' + b.n + '"><b>Beet ' + b.id + '</b><span>' + esc(b.title || '') + '</span><i>' + (ks.length ? ks.map((k) => moodSVG(k, 22)).join('') : '<em>noch leer</em>') + '</i></button>';
+    return '<button class="czBed' + (ks.some((k) => SADM.includes(k)) ? ' sad' : '') + '" data-act="bed" data-bed="' + b.n + '"><b>Beet ' + b.id + '</b><span>' + esc(b.title || '') + '</span><i>' + (ks.length ? ks.map((k) => moodSVG(k, 22)).join('') : '<em>noch leer</em>') + '</i></button>';
   }).join('') + '</div>';
   h += czStores(d);
   h += czTreeCards(d);
@@ -107,13 +113,6 @@ const czPantry = (d) => {
   if (!ks.length) return h + '<div class="note">Noch leer. Reifes Gemüse sammelst du mit „Ernten“ ein.</div>';
   return h + '<div class="czPantry">' + ks.map((k) => { const n = Math.max(1, Math.round(hk[k] / 2)); return '<div><span>' + basketSVG(COL[k] || '#8a9a6a') + (n > 1 ? '<em>×' + n + '</em>' : '') + '</span><b>' + nmK(k) + '</b>' + (st.lupe ? '<small>' + kg(hk[k]) + ' kg</small>' : '') + '</div>'; }).join('') + '</div>'
     + (st.lupe ? '<div class="note">Selbst geerntet: ' + kg(pickedKg()) + ' kg. Der Garten hat bis heute ' + kg(Object.values(harvestByK(cells, NSTART, d)).reduce((s, v) => s + v, 0)) + ' kg getragen.</div>' : '');
-};
-// kleine Ziele: zuerst die, für die es einen Hut gibt, dann alles, was man selbst tun kann
-const czQuests = () => {
-  const hat = Object.values(HATGOAL), skip = ['bauen', 'wetter', 'tagebuch', 'pinsel', 'igel', 'tonne', 'kg40'];
-  const open = GOALS.filter(([id]) => !st.goals[id] && !skip.includes(id)).sort((a, b) => hat.includes(b[0]) - hat.includes(a[0])).slice(0, 3);
-  if (!open.length) return '';
-  return '<h3>Kleine Ziele</h3><ul class="czQ">' + open.map(([id, t, ds]) => '<li><i></i><div><b>' + t + '</b><span>' + ds + (hat.includes(id) ? ' · bringt einen neuen Hut' : '') + '</span></div></li>').join('') + '</ul>';
 };
 const czBed = (c, d) => {
   const b = c.b, m = moodOf(c, d), p = phaseOf(c, d), dd = dI(d), fd = Math.floor(d);
@@ -152,7 +151,7 @@ const czBed = (c, d) => {
 const czPacket = (x, e, act, extra) => {
   if (!e || e.late) return '';
   const ok = e.good.length && !e.bad.length && !e.rot, warn = e.bad.length || e.rot;
-  return '<button class="pk" data-act="' + act + '" data-ch="' + x + '" style="--c:' + (COL[x] || '#8a9a6a') + '"><i></i><b>' + nmK(x) + '</b>' + (YLD[x] ? starSVG(starsN(e.own)) : '<span class="pkN">' + (x === 'G' ? 'Gründüngung' : x === 'M' ? 'Blüten' : 'Beere') + '</span>') + (extra ? '<span class="pkN">' + extra + '</span>' : '') + (warn ? '<span class="pkB">' + (e.rot ? 'stand hier zuletzt' : 'mag ' + e.bad[0][0] + ' nicht') + '</span>' : ok ? '<span class="pkG">mag die Nachbarn</span>' : '') + (SPC[x] ? '<span class="pkN">braucht ' + SPC[x] + ' Felder</span>' : '') + (st.lupe && e.own != null ? '<small>' + pct(e.own) + ' vom möglichen Ertrag</small>' : '') + '</button>';
+  return '<button class="pk" data-act="' + act + '" data-ch="' + x + '" style="--c:' + (COL[x] || '#8a9a6a') + '"><i></i><b>' + nmK(x) + '</b>' + (YLD[x] ? starSVG(starsN(e.own)) : '<span class="pkN">' + (x === 'G' ? 'Gründüngung' : x === 'M' ? 'Blüten' : 'Beere') + '</span>') + (extra ? '<span class="pkN">' + extra + '</span>' : '') + (warn ? '<span class="pkB">' + (e.rot ? 'stand hier zuletzt' : 'mag ' + e.bad[0][0] + ' nicht') + '</span>' : ok ? '<span class="pkG">mag die Nachbarn</span>' : '') + (SPC[x] ? '<span class="pkN">braucht ' + SPC[x] + ' Felder</span>' : '') + (rcpHint(x) ? '<span class="pkR">' + rcpHint(x) + '</span>' : '') + (st.lupe && e.own != null ? '<small>' + pct(e.own) + ' vom möglichen Ertrag</small>' : '') + '</button>';
 };
 // Reihenfolge der Tüten: erst was gut passt und viel trägt, Warnungen zuletzt
 const pkScore = (x, e) => (e.bad.length || e.rot ? -2 : 0) + (e.own != null ? e.own * 3 : 1.2) + (e.good.length ? 0.4 : 0) - (SPC[x] ? 0.6 : 0);
@@ -182,7 +181,7 @@ const pileSpot = () => ({ x: GARD.heap.x + 0.75, z: GARD.heap.z + 0.05 });
 const nestSpot = () => { const t = nestTree(); return t ? { x: t.x + 0.3, z: t.z + 0.3 } : shedSpot(); };
 const pickSay = (kg0, ks) => (st.lupe ? kg(kg0) + ' kg ' : 'Ein Korb ') + listK(ks.map(nmK)) + '!';
 // ernten: was reif ist, kommt in den Korb
-const czHarvestBed = (b) => { const r = ripeIn(b, Math.floor(st.day)).map(([k]) => k), kg0 = CMD.harvest(b.id); if (kg0) figDo(bedSpot(b), 'basket', pickSay(kg0, r), '<span class="fxB">' + basketSVG(COL[r[0]] || '#e0603f') + '</span>'); return kg0; };
+const czHarvestBed = (b) => czPickShow(b);
 const czRun = (t) => {
   const b = t.b >= 0 ? BEDS[t.b] : null, bid = b ? b.id : '', spot = b ? bedSpot(b) : t.act === 'turn' ? heapSpot() : t.act === 'pile' ? pileSpot() : t.act === 'nest' ? nestSpot() : t.pre ? shedSpot() : null;
   if (t.act === 'harvest') { czHarvestBed(b); return; }
@@ -208,10 +207,10 @@ ACT.czFollow = (el) => { if (CMD.follow(st.sel, el.dataset.ch)) { czPick = false
 const undoToast = (t) => toast(t, () => { undo(); renderPanel(); });
 ACT.czUn = (el) => { const c = cells[st.sel], p = c.plan[+el.dataset.i]; if (!p) return; CMD.unplant(st.sel, +el.dataset.i); undoToast(nmK(p.k) + ' gestrichen'); };
 ACT.czClear = () => { const c = cells[st.sel], p = phaseOf(c, st.day); if (p) { CMD.unplant(st.sel, c.plan.indexOf(p)); figDo(c, 'kneel', LINE.clear); undoToast(nmK(p.k) + ' abgeräumt'); } };
-ACT.czWaterMode = () => { CMD.autoWater(!autoWater); toast(autoWater ? 'Der Regner gießt, wenn es zu trocken wird' : 'Du gießt selbst: durstige Beete melden sich'); };
+ACT.czWaterMode = () => { st.wAsk = 1; CMD.autoWater(!autoWater); toast(autoWater ? 'Der Regner gießt, wenn es zu trocken wird' : 'Du gießt selbst: durstige Beete melden sich'); };
 ACT.czYear = () => { setSpeed(0); newYear(); };
-// Gießen: beim ersten Mal fragen; derselbe Schalter wie „Automatisch gießen“ in der Planung
-const czWaterAsk = () => modal('<div class="kicker">Noch eine Frage</div><h2 id="dlgT">Wer gießt?</h2><div class="tourPick"><button data-w="self"><b>Ich gieße selbst</b><span>Durstige Beete melden sich. Regenwasser aus der Tonne geht zuerst.</span></button><button data-w="auto"><b>Ein Regner</b><span>Gießt von allein, wenn ein Beet zu trocken wird.</span></button></div><div class="note">Das lässt sich jederzeit unten im Garten umstellen.</div>', (el) => { el.querySelectorAll('[data-w]').forEach((b) => { b.onclick = () => { CMD.autoWater(b.dataset.w === 'auto'); dlg.close(); }; }); });
+// Gießen: gefragt wird, wenn der Regner zum ersten Mal gießen musste; derselbe Schalter wie „Automatisch gießen“ in der Planung
+const czWaterAsk = (dry) => modal('<div class="kicker">' + (dry ? 'Es ist trocken' : 'Gießen') + '</div><h2 id="dlgT">' + (dry ? 'Der Regner hat gerade die Beete gegossen' : 'Wer gießt?') + '</h2>' + (dry ? '<div class="note">Möchtest du lieber selbst gießen? Dann melden sich durstige Beete bei dir, und du ziehst die Gießkanne auf sie.</div>' : '') + '<div class="tourPick"><button data-w="self"><b>Ich gieße selbst</b><span>Durstige Beete melden sich. Regenwasser aus der Tonne geht zuerst.</span></button><button data-w="auto"><b>' + (dry ? 'Der Regner macht das' : 'Ein Regner') + '</b><span>Gießt von allein, wenn ein Beet zu trocken wird.</span></button></div><div class="note">Das lässt sich jederzeit unten im Garten umstellen.</div>', (el) => { el.querySelectorAll('[data-w]').forEach((b) => { b.onclick = () => { st.wAsk = 1; CMD.autoWater(b.dataset.w === 'auto'); dlg.close(); }; }); });
 // kleine Rückmeldung über der Figur: Herz, Tropfen, Korb
 const popFx = (x, z, html) => {
   const [sx, sy] = proj(x, CHRH * 1.05 / Math.max(0.5, Math.cos(st.el * Math.PI / 180)), z); if (sx < 0 || sx > vp.w || sy < 0) return;
@@ -220,15 +219,22 @@ const popFx = (x, z, html) => {
 // ---------- Vorspulen, bis etwas zu tun ist ----------
 let czSkip = null;
 const czSigs = (d) => new Set(czTasks(d).map((t) => t.sig));
-const czSkipStart = () => { czSkip = { seen: czSigs(Math.floor(st.day)), from: Math.floor(st.day), y: st.year }; setSpeed(6); };
+// dringend: was ohne Hilfe in den nächsten Tagen Schaden nimmt oder verdirbt; alles andere wird gesammelt
+const URGENT = ['harvest', 'water', 'fleece', 'leaf', 'slug', 'spray'];
+const czUrgent = (t) => URGENT.includes(t.act) || (treeTask(t) && /^T:(fleeceT|waterT)/.test(t.act));
+const czSkipStart = (week) => { const d = Math.floor(st.day); czSkip = { seen: czSigs(d), from: d, y: st.year, pend: null, until: week ? d + 7 : 0 }; setSpeed(6); };
 const czSkipStop = (t) => { czSkip = null; setSpeed(0); if (t) say(t, 4200); };
-// jeden neuen Tag: beim Vorspulen anhalten, sobald etwas Neues ansteht
+// jeden neuen Tag: beim Vorspulen anhalten, wenn etwas Dringendes ansteht; Kleinigkeiten höchstens einmal pro Woche
 const czDay = (d) => {
+  czNewDay(d);
   if (!czSkip) return;
   if (dlg.open) { czSkipStop(); return; }
-  const fresh = czTasks(d).find((t) => !czSkip.seen.has(t.sig));
-  if (fresh) { czSkipStop(fresh.line); return; }
-  czSigs(d).forEach((s) => czSkip.seen.add(s));
+  const ts = czTasks(d), fresh = ts.filter((t) => !czSkip.seen.has(t.sig)), urg = fresh.find(czUrgent);
+  if (urg) { czSkipStop(urg.line); return; }
+  ts.forEach((t) => czSkip.seen.add(t.sig));
+  if (fresh.length && czSkip.pend == null) czSkip.pend = d;
+  if (czSkip.until && d >= czSkip.until) { czSkipStop(ts.length ? 'Eine Woche ist um. ' + ts[0].line : 'Eine Woche ist um. Im Garten ist alles ruhig.'); return; }
+  if (czSkip.pend != null && d - czSkip.pend >= 7) { const open = ts.filter((t) => !czUrgent(t)); if (open.length) { czSkipStop((open.length > 1 ? 'Ein paar Kleinigkeiten: ' : '') + open[0].line); return; } czSkip.pend = null; }
   if (d - czSkip.from > 75 && st.year === czSkip.y) czSkipStop('Lange war nichts zu tun. Zeit für einen Blick in die Beete.');
 };
 // ---------- Jahreszeiten-Streifen ----------
@@ -239,8 +245,8 @@ czTimeEl.innerHTML = '<svg id="czBar" viewBox="0 0 300 54" role="slider" aria-la
   + SEAS.slice(0, 4).map(([a, b, , t]) => '<text x="' + czX((a + b) / 2).toFixed(1) + '" y="16" text-anchor="middle" font-size="10" font-weight="800" fill="currentColor" opacity=".6">' + t + '</text>').join('')
   + MON.map((t, i) => '<text x="' + czX(fromM(i + 0.5)).toFixed(1) + '" y="49" text-anchor="middle" font-size="8" font-weight="700" fill="currentColor" opacity=".45">' + t[0] + '</text>').join('')
   + '<rect x="6" y="22" width="288" height="14" rx="7" fill="none" stroke="currentColor" stroke-opacity=".15"/><g id="czMark"><circle r="10" cy="29" fill="#fff" stroke="#e0603f" stroke-width="3"/><circle r="3.5" cy="29" fill="#e0603f"/></g></svg>'
-  + '<div class="czTempo" role="group" aria-label="Tempo"><button data-cs="0">Pause</button><button data-cs="0.05">Spielen</button><button data-cs="1">Schnell</button><button data-skip="1" aria-label="Vorspulen, bis etwas zu tun ist">Vorspulen</button></div>';
-const czTempoMark = () => document.querySelectorAll('.czTempo button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.skip ? !!czSkip : !czSkip && +x.dataset.cs === st.speed));
+  + '<div class="czTempo" role="group" aria-label="Tempo"><button data-cs="0">Pause</button><button data-cs="0.05">Spielen</button><button data-cs="1">Schnell</button><button data-skip="1" aria-label="Vorspulen, bis etwas Wichtiges zu tun ist">Vorspulen</button><button data-skip="7" aria-label="Eine Woche vorspulen">1 Woche</button></div>';
+const czTempoMark = () => document.querySelectorAll('.czTempo button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.skip ? !!czSkip && !!czSkip.until === (x.dataset.skip === '7') : !czSkip && +x.dataset.cs === st.speed));
 const setSpeed = (s) => { st.speed = s; document.querySelectorAll('.tempo button').forEach((x) => x.setAttribute('aria-pressed', +x.dataset.s === s)); czTempoMark(); };
 const updCzTime = () => { const d = st.day; $('#czMark').setAttribute('transform', 'translate(' + czX(d).toFixed(1) + ',0)'); $('#czBar').setAttribute('aria-valuenow', Math.floor(d)); $('#czBar').setAttribute('aria-valuetext', fmt(d)); czTempoMark(); };
 const czSet = (e) => { const r = $('#czBar').getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 300; st.day = Math.max(1, Math.min(365, Math.round((x - 6) / 288 * 365 + 1))); updWheel(); refresh(); };
@@ -249,7 +255,7 @@ $('#czBar').addEventListener('pointerdown', (e) => { czDrag = wDrag = true; $('#
 $('#czBar').addEventListener('pointermove', (e) => { if (czDrag) czSet(e); });
 $('#czBar').addEventListener('pointerup', () => { czDrag = wDrag = false; });
 $('#czBar').addEventListener('keydown', (e) => { const k = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 7, PageDown: -7 }[e.key]; if (k) { e.preventDefault(); st.day = Math.max(1, Math.min(365, Math.floor(st.day) + k)); updWheel(); refresh(); } });
-document.querySelectorAll('.czTempo button').forEach((b) => { b.onclick = () => { if (b.dataset.skip) { if (czSkip) czSkipStop(); else czSkipStart(); return; } czSkip = null; setSpeed(+b.dataset.cs); }; });
+document.querySelectorAll('.czTempo button').forEach((b) => { b.onclick = () => { if (b.dataset.skip) { const wk = b.dataset.skip === '7'; if (czSkip && !!czSkip.until === wk) czSkipStop(); else czSkipStart(wk); return; } czSkip = null; setSpeed(+b.dataset.cs); }; });
 // ---------- Kamera und Umschalten ----------
 const isoAz = (a) => near(a - 45, 90, 0) + 45;
 const cozyRot = (dir) => { animTo({ az: isoAz(st.az) + 90 * dir, el: 30 }, 520); scheduleThumbs(600); };
@@ -261,7 +267,8 @@ const cozyEnter = () => {
   if (st.lvl === 'bed') { const b = BEDS[st.bed]; Object.assign(to, { tx: b.x, ty: b.h + 0.05, tz: b.z, ppm: fitBed(b) }); } else Object.assign(to, { ppm: Math.min(curPPM(), fitGarden() * 1.1) });
   animTo(to, 600); layoutBars(); updCzTime();
   figPlace(cells[st.sel]); FIG.goal = st.lvl === 'garden' ? '' : 'c' + st.sel;
-  if (!st.chr && tourI < 0) setTimeout(() => chrEdit(true), 700);
+  // neue Spielende bekommen eine zufällige Figur; anpassen kommt nach der ersten Arbeit
+  if (!st.chr) { st.chr = sanChr(chrRandom()); st.chrAuto = 1; save(); }
 };
 const cozyLeave = () => { layoutBars(); };
 $('#czL').onclick = () => cozyRot(-1); $('#czR').onclick = () => cozyRot(1);
@@ -327,18 +334,17 @@ const chrEdit = (first) => {
     g.restore(); raf = requestAnimationFrame(loop);
   };
   const segBind = (id, fn) => document.querySelectorAll('#' + id + ' button').forEach((b) => { b.onclick = () => { document.querySelectorAll('#' + id + ' button').forEach((x) => x.setAttribute('aria-pressed', x === b)); fn(b.dataset.v); }; });
-  const pick = (a) => a[Math.floor(Math.random() * a.length)], rnd = (k) => Math.floor(Math.random() * CHR[k].length);
   modal(h, () => {
     dlg.classList.add('wide');
     segBind('chrView', (v) => { view = v; });
     segBind('chrTabs', (v) => { tab = v; opts(); });
     $('#chrName').oninput = (e) => { ch.name = e.target.value; keep(); };
     $('#chrDice').onclick = () => { hist.push(Object.assign({}, ch));
-      ch = { name: ch.name, skin: rnd('skin'), hair: rnd('hair'), hairC: rnd('hairC'), top: rnd('top'), pattern: pick(['uni', 'uni', 'streifen', 'karo']), pants: pick(CHR.pants), pantsC: rnd('pantsC'), boots: rnd('boots'), hat: pick(CHR.hat.filter((x) => !hatLocked(x))), extra: pick(['keins', 'keins', 'sommersprossen', 'brille', 'halstuch']) };
+      ch = chrRandom(ch.name);
       keep(); opts(); };
     $('#chrUndo').onclick = () => { if (hist.length) { ch = hist.pop(); $('#chrName').value = ch.name; keep(); opts(); } };
     opts(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
-  }, () => { cancelAnimationFrame(raf); dlg.classList.remove('wide'); keep(); if (isCozy()) renderPanel(); if (first) setTimeout(czWaterAsk, 250); });
+  }, () => { cancelAnimationFrame(raf); dlg.classList.remove('wide'); keep(); st.chrAuto = 0; if (isCozy()) renderPanel(); });
 };
 ACT.chrEdit = () => chrEdit(false);
 // ---------- Sprechblase über der Figur ----------

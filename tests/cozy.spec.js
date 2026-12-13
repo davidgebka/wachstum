@@ -1,31 +1,40 @@
 // Cozy-Modus: eigene Bedienung, aber dieselben Befehle und dieselbe Simulation wie die Planung
 const { test, expect } = require('@playwright/test');
 const { open } = require('./helpers');
-// in den Cozy-Modus; der Figuren-Editor beim ersten Mal wird geschlossen
+// in den Cozy-Modus; die Figur kommt zufällig, ein offener Dialog wird geschlossen
 const cozy = async (page, pre) => {
   await page.evaluate((pre) => { if (pre) Object.assign(window.__st, pre); window.__api.uiMode('cozy'); }, pre || null);
-  await page.waitForSelector('#chrPrev', { timeout: 3000 }).catch(() => {});
+  await page.waitForTimeout(150);
   if (await page.locator('#dlg[open]').count()) await page.click('#dlg [data-x=close]');
-  // danach die Frage nach dem Gießen: Regner wie bisher
-  await page.waitForSelector('#dlg [data-w=auto]', { timeout: 2000 }).then(() => page.click('#dlg [data-w=auto]')).catch(() => {});
 };
 
-test('Start fragt nach dem Modus, Cozy-Tour und Figur', async ({ page }) => {
+test('Start fragt über dem Cozy-Garten nach dem Modus, dann wie es losgeht', async ({ page }) => {
   const errors = await open(page, { keepTour: true });
   await page.waitForSelector('.tourPick [data-m=cozy]');
-  await page.click('.tourPick [data-m=cozy]');
-  await expect(page.locator('#czNav')).toBeVisible();
+  // hinter der Frage steht schon der ruhige Cozy-Garten, nicht die Planung
+  expect(await page.evaluate(() => document.body.classList.contains('cozy'))).toBeTruthy();
   await expect(page.locator('#cubeBox')).toBeHidden();
-  await expect(page.locator('#tourT')).toHaveText('Das ist dein Garten');
-  for (let i = 0; i < 5; i++) await page.click('#tourNext');
-  // nach der Tour: Figur gestalten
-  await page.waitForSelector('#chrPrev');
-  await page.click('.chrOpts [data-k=hat][data-v=muetze]');
-  await page.fill('#chrName', 'Mila');
-  await page.click('#dlg [data-x=close]');
+  await page.click('.tourPick [data-m=cozy]');
+  await page.click('.tourPick [data-g=take]');
+  await expect(page.locator('#tour')).toBeHidden();
+  await expect(page.locator('#coach')).toContainText('Tippe auf ein Beet');
+  // kein Editor und keine Gießfrage vorab: die Figur ist zufällig, Anpassen kommt später
+  expect(await page.locator('#dlg[open]').count()).toBe(0);
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('wachstum-prototyp-v1')).st);
-  expect(saved.mode).toBe('cozy'); expect(saved.chr.hat).toBe('muetze'); expect(saved.chr.name).toBe('Mila');
+  expect(saved.mode).toBe('cozy'); expect(saved.chr).toBeTruthy(); expect(saved.chrAuto).toBe(1); expect(saved.guide).toBe(0);
   expect(await page.evaluate(() => window.__fig().vis)).toBeTruthy();
+  expect(errors).toEqual([]);
+});
+
+test('Überspringen bei der ersten Frage lässt die Planung, wie sie war', async ({ page }) => {
+  const errors = await open(page, { keepTour: true });
+  await page.waitForSelector('.tourPick [data-m=cozy]');
+  const cam0 = await page.evaluate(() => window.__st.az);
+  await page.click('#tourSkip');
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => [window.__st.mode, window.__st.tour, window.__st.guide])).toEqual(['plan', 1, null]);
+  await expect(page.locator('#cubeBox')).toBeVisible();
+  expect(await page.evaluate(() => window.__st.az)).toBe(cam0);
   expect(errors).toEqual([]);
 });
 
@@ -184,7 +193,7 @@ test('Vorspulen hält an, sobald etwas Neues zu tun ist', async ({ page }) => {
   const errors = await open(page);
   await cozy(page, { day: 160 });
   const d0 = await page.evaluate(() => window.__st.day);
-  await page.click('.czTempo [data-skip]');
+  await page.click('.czTempo [data-skip="1"]');
   await page.waitForFunction(() => window.__st.speed === 0, null, { timeout: 40000 });
   const r = await page.evaluate(() => ({ day: window.__st.day, bubble: document.querySelector('#bubble').innerText }));
   expect(r.day).toBeGreaterThan(d0 + 0.5);
@@ -192,14 +201,21 @@ test('Vorspulen hält an, sobald etwas Neues zu tun ist', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test('Selbst gießen: Frage beim ersten Mal, durstige Beete melden sich', async ({ page }) => {
+test('Selbst gießen: gefragt wird, wenn der Regner zum ersten Mal gießen muss', async ({ page }) => {
   const errors = await open(page);
-  await page.evaluate(() => { window.__st.day = 200; window.__api.uiMode('cozy'); });
-  await page.waitForSelector('#chrPrev'); await page.click('#dlg [data-x=close]');
+  await cozy(page, { day: 200, wAsk: 0 });
+  expect(await page.locator('#dlg[open]').count()).toBe(0);
+  // der erste Tag, an dem der Regner gießt
+  await page.evaluate(() => { for (let d = 120; d < 300; d++) { window.__api.czNewDay(d); if (window.__st.wAsk) break; } });
+  await page.waitForSelector('#dlg [data-w=self]');
+  await expect(page.locator('#dlgT')).toContainText('Regner');
   await page.click('#dlg [data-w=self]');
   expect(JSON.parse(await page.evaluate(() => window.__api.modelData())).autoWater).toBe(false);
   await expect(page.locator('.czCard', { hasText: 'durstig' }).first()).toBeVisible();
   await expect(page.locator('[data-act=czWaterMode]')).toHaveAttribute('aria-pressed', 'true');
+  // nur einmal
+  await page.evaluate(() => { window.__api.cmd('autoWater', true); for (let d = 120; d < 300; d++) window.__api.czNewDay(d); });
+  expect(await page.locator('#dlg[open]').count()).toBe(0);
   expect(errors).toEqual([]);
 });
 

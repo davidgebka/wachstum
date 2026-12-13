@@ -80,12 +80,18 @@ const ripeIn = (b, d) => {
 };
 // Arbeiten zählen: Eingriffe, Ernten und abgehakte Aufgaben dieses Jahres
 const workCount = () => ACTS.filter((e) => (e.y || Y0) === st.year).length + new Set(st.pick.filter((p) => p.y === st.year).map((p) => p.d + p.b)).size + Object.keys(st.done).length;
-const workGoal = () => { if (workCount() >= 10) goal('fleiss'); };
-CMD.harvest = (bedId, k) => {
-  const b = BEDS.find((x) => x.id === bedId), d = today(); if (!b) return 0;
+const workGoal = () => { if (workCount() >= 40) goal('fleiss'); };
+// day und nb: Ernte der Nachbarin an einem vergangenen Tag, während niemand da war
+CMD.harvest = (bedId, k, day, nb) => {
+  const b = BEDS.find((x) => x.id === bedId), d = day || today(); if (!b) return 0;
   let tot = 0;
-  ripeIn(b, d).forEach(([x, kg]) => { if (k && x !== k) return; st.pick.push({ y: st.year, d, b: bedId, k: x, kg: +kg.toFixed(3) }); tot += kg; });
+  ripeIn(b, d).forEach(([x, kg]) => { if (k && x !== k) return; st.pick.push(Object.assign({ y: st.year, d, b: bedId, k: x, kg: +kg.toFixed(3) }, nb ? { nb: 1 } : {})); tot += kg; });
   if (!tot) return 0;
-  goal('korb'); if (st.pick.some((p) => p.y === st.year && p.k === 'T')) goal('korbT'); if (pickedKg() >= 10) goal('vorrat'); workGoal();
-  refresh(true); save(); return tot;
+  goal('korb'); if (st.pick.some((p) => p.y === st.year && p.k === 'T')) goal('korbT'); if (pickedKg() >= 10) goal('vorrat'); if (!nb) workGoal(); rcpCheck();
+  if (!day) { refresh(true); save(); } return tot;
+};
+// Eigener Garten von vorn: alle einjährigen Pflanzungen streichen, mehrjährige bleiben (Erdbeeren)
+CMD.fresh = () => {
+  pushUndo(); cells.forEach((c) => { c.plan = c.plan.filter((p) => isPerennial(p.k)); c.cut = [null, null, null]; c.mulch = false; c.ch = mainK(c); });
+  packGarden(); GARD.beds.forEach((s) => { s.name = 'Eigenes Beet'; s.roof = false; s.twigs = false; }); applyGarden(false);
 };
