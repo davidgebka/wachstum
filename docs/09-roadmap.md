@@ -41,7 +41,7 @@ Mehrere Stellen setzen die Zeit stumm auf null (`setSpeed(0)`):
 - Das Ende des Vorspulens (`czSkipStop`) und der Jahreswechsel (`ACT.czYear`).
 - Das Ende des Rundgangs (`85-spass.js`).
 
-Anforderung: Wer die Zeit für einen Dialog angehalten hat, setzt sie beim Schließen auf das alte Tempo zurück. Hält das Spiel aus einem anderen Grund an, steht sichtbar „Pausiert“ mit einem Knopf „Weiter“ im Bild. Ein Test prüft jeden der genannten Wege.
+Anforderung (entschieden): Die Zeit darf für einen Dialog anhalten, läuft aber im alten Tempo weiter, sobald man fertig ist (gesät, zugeklappt, Frage beantwortet). Wer die Zeit vorher selbst auf „Pause“ gestellt hatte, behält die Pause. Hält das Spiel aus einem anderen Grund an, steht sichtbar „Pausiert“ mit einem Knopf „Weiter“ im Bild. Ein Test prüft jeden der genannten Wege.
 
 ### 0.3 Hummelsummen zu laut und zu schrill
 Das Summen ist ein Dauerton aus zwei Sägezahn-Oszillatoren mit 182 und 193 Hz (`BUZZ` in `92-klang.js`). Es wird mit der Zahl sichtbarer Hummeln lauter, bis zum Dreifachen.
@@ -55,8 +55,8 @@ Das Summen ist ein Dauerton aus zwei Sägezahn-Oszillatoren mit 182 und 193 Hz (
 
 ### 1.1 Säen ohne Scrollen
 Nach dem Tipp auf ein Feld liegen die Samentüten oben im Panel, und man muss hochscrollen.
-- Die Samentüten öffnen sich in einer festen Leiste am unteren Bildrand, so wie die Leiste der Samentüte. Auf dem Handy wird das ein Blatt, das man hochzieht.
-- Alternativ springt das Panel beim Öffnen zu den Tüten. Das ist die kleinere Lösung und gut für den Anfang.
+- Entschieden: Die Samentüten öffnen sich in einer festen Leiste am unteren Bildrand. Auf dem Handy ist das ein Blatt, das man höher ziehen kann; am Rechner eine Leiste über dem Garten. Das Feld bleibt dabei im Bild.
+- Die Leiste zeigt die sechs besten Tüten in einer Reihe, „Alle Tüten“ klappt sie auf. Nach der Wahl wird sie zur Leiste der Samentüte mit den Pflanzarten aus 1.2. Es gibt also einen Ort für den ganzen Ablauf.
 
 ### 1.2 Pflanzmodi klar anbieten
 In der Leiste der Samentüte stehen vier benannte Knöpfe nebeneinander:
@@ -171,8 +171,8 @@ Futterhaus, Netz, Hecke, Wasserschale, Buddelecke (aus `08`) sowie Vogelscheuche
 ### 6.2 Gartenteich
 - Anlegen im Gartenbau: Form und Größe wählen, flache Uferzone.
 - Leben: Frösche und Molche wandern ein und fressen Schnecken (der gleiche Weg wie beim Igel). Libellen kommen dazu, Vögel trinken und baden.
-- **Fische und Füttern**: sichtbar schwimmende Fische, Füttern über das Menü. *Zur Entscheidung:* Fische fressen Laich und Kaulquappen, sodass Frösche und Molche dann ausbleiben. Das ist belegt und wäre eine echte Wahl im Spiel: Fischteich oder Naturteich.
-- **Springbrunnen** als Ausbau: Wasserbewegung im Bild, leises Plätschern, nur wenn Strom da ist (siehe 6.3).
+- **Fische und Füttern**: sichtbar schwimmende Fische, Füttern über das Menü. Entschieden: eine **Wahl beim Anlegen**, später umstellbar. Ein **Fischteich** hat Fische, die man sieht und füttern kann; Fische fressen aber Laich und Kaulquappen, Frösche und Molche bleiben aus. Ein **Naturteich** hat keine Fische, dafür Frösche, Molche und mehr Libellen, und die Schnecken werden weniger. Beides ist belegt. Zu viel Futter trübt das Wasser und lässt Algen wachsen.
+- **Springbrunnen** als Ausbau: Wasserbewegung im Bild, leises Plätschern. Er läuft mit Solarstrom (6.5).
 
 ### 6.3 Schuppen-Baukasten
 Antippen des Schuppens öffnet einen Baukasten mit Vorschau, aufgebaut wie das Charaktermenü:
@@ -181,14 +181,44 @@ Antippen des Schuppens öffnet einen Baukasten mit Vorschau, aufgebaut wie das C
 - Dacheindeckung: Wellblech, Trapezblech, Holz, Bitumen, Faserzementplatten.
 - Türen (einfache Tür, Doppeltür) und Fenster in mehreren Größen.
 - Farben für Wand, Dach, Tür und Fensterrahmen.
-- Solarmodule: sichtbar. Optional versorgen sie Springbrunnen oder Pumpe.
+- Solarmodule auf dem Dach, sichtbar und mit Wirkung (6.5).
 - Gespeichert in `GARD` und sofort im Garten zu sehen. Die Dachfläche für die Regentonne richtet sich nach Form und Größe.
 
 ### 6.4 Ausbaustufen für Schuppen und Regentonne
 - Schuppen: mehr Werkzeug, eine Werkbank (Vogelscheuche und Nistkasten bauen), ein Regal für Saatgut und Reiser.
 - Regentonne: größere Tonne, zweite Tonne (gibt es schon), Pumpe mit Schlauch (Gießen ohne Laufen, braucht Strom aus 6.3).
 
-*Zur Entscheidung:* Wie schaltet man Ausbaustufen frei? Über Ziele und Kapitel (passt zum bisherigen Spiel ohne Währung) oder über eine Währung aus der Ernte?
+Entschieden: **keine Währung, keine Ziele zum Freischalten.** Alles ist von Anfang an wählbar. Die Grenzen kommen aus dem Garten selbst, so wie beim Säen:
+- **Bauen braucht Zeit und Wetter.** Die Figur baut sichtbar über einige Tage. Mauern und Fundamente gehen nicht bei Frost; Dach und Module nicht bei Regen.
+- **Alles braucht Platz und wirft Schatten.** Ein größerer Schuppen oder eine Hecke nimmt den Beeten Licht, das zeigt die Vorschau mit dem bestehenden Lichtmodell.
+- **Alles hat eine Folge im Modell**: eine größere Tonne fängt nur so viel, wie das Dach hergibt, eine Pumpe braucht Strom, ein Fischteich verdrängt Frösche.
+- Rückbau geht jederzeit.
+
+### 6.5 Strom vom Schuppendach
+Solarmodule auf dem Schuppen liefern Strom für Dinge, die das Gärtnern leichter oder den Abend schöner machen. Damit es kein Selbstzweck ist, rechnet es das bestehende Modell:
+
+- **Ertrag** aus Modulfläche und den Sonnenstunden am Dach. Die gibt es schon im Lichtmodell (`sunHours`), samt Schatten vom Baum. Ein Apfelbaum neben dem Schuppen kostet also Strom. Grob: zwei Module bringen im Juni etwa 4–5 kWh am Tag, im Dezember weniger als 0,5 kWh. Die genauen Werte kommen aus dem PVGIS-Rechner der EU für den Standort.
+- **Ein kleiner Akku** im Schuppen speichert den Überschuss für den Abend.
+- **Eine Stromkarte** zeigt: heute erzeugt, Akku, wer was bekommen hat. Reicht es nicht, wählt man die Reihenfolge der Verbraucher. Im Winter wird es knapp, im Sommer bleibt viel übrig.
+
+Verbraucher, jeder mit einer echten Wirkung:
+
+| Verbraucher | Wozu | im Modell |
+|---|---|---|
+| **Pumpe an der Regentonne** mit Schlauch | Gießen, ohne mit der Kanne zu laufen; die Figur steht mit dem Schlauch am Beet | gleiche Wassermenge aus der Tonne, nur bequemer und schneller |
+| **Tropfschlauch** in Beeten | gießt durstige Beete von selbst aus der Tonne, solange Wasser und Strom da sind | weniger Verdunstung als von oben gegossen; Wert aus Quelle |
+| **Springbrunnen** im Teich | Wasserbewegung und Plätschern | mehr Sauerstoff an heißen Tagen (Fische leiden weniger), Mücken legen kaum Eier in bewegtes Wasser |
+| **Heizmatte und Pflanzenlampe** für die Vorkultur (`87-vorkultur.js`) | Tomaten, Paprika und Kürbis keimen schneller und vergeilen nicht | Keimtemperatur und Licht der Jungpflanzen; im Februar und März ist der Strom knapp, da muss man abwägen |
+| **Lichterkette** | ein gemütlicher Abend im Garten: am Schuppen, im Baum oder am Zaun aufhängen, warmweiß oder bunt | siehe unten |
+| **Lampe im Schuppen** | abends an der Werkbank bauen (Vogelscheuche, Nistkasten) | Bauen geht auch nach Sonnenuntergang |
+
+**Lichterkette**, damit sie nicht nur süß ist:
+- Sie geht in der Dämmerung an und leuchtet weich auf Rasen und Beeten. Ort und Farbe wählt man beim Aufhängen; man kann sie umhängen.
+- Licht lockt Nachtfalter an, und Fledermäuse jagen dann am Licht. Das sieht man. Warmweißes Licht lockt deutlich weniger Insekten an als kaltweißes oder buntes; das ist belegt.
+- Eine **Zeitschaltuhr** (zum Beispiel aus um 22 Uhr) ist die freundliche Einstellung. Ohne sie leuchtet die Kette bis der Akku leer ist, und der Garten hat weniger Nachtfalter, die nachts Blüten bestäuben.
+- Vorher prüfen: Wie dunkel wird der Garten abends heute? Gibt es keine richtige Dämmerung im Bild, braucht die Lichterkette zuerst einen Abend (Himmel, Licht, Schatten).
+
+Was bewusst fehlt: Ein Mähroboter. Das Mähen von Hand ist ein eigener schöner Handgriff im Spiel.
 
 ---
 
@@ -206,10 +236,10 @@ Aus `08`, „Für später“: Norddeutschland, Alpenraum und mediterran als Date
 
 ---
 
-## Offene Entscheidungen
+## Entscheidungen (13. Dezember)
 
-1. **Pausen** (0.2): Soll die Zeit beim Öffnen der Samentüten überhaupt anhalten, oder nur langsamer laufen?
-2. **Säen** (1.1): Leiste am unteren Rand (größerer Umbau) oder Sprung im Panel (klein, schnell)?
-3. **Teich** (6.2): Fische ja oder nein, oder als Wahl zwischen Fischteich und Naturteich?
-4. **Ausbaustufen** (6.4): über Ziele freischalten oder über eine Währung?
-5. **Solarstrom** (6.3): nur Deko oder mit Wirkung (Springbrunnen, Pumpe)?
+1. **Pausen** (0.2): Die Zeit darf für Dialoge anhalten, läuft danach aber von selbst weiter.
+2. **Säen** (1.1): feste Leiste am unteren Rand, auf dem Handy ein Blatt.
+3. **Teich** (6.2): Wahl zwischen Fischteich und Naturteich.
+4. **Ausbaustufen** (6.4): keine Währung, keine Ziele. Alles ist wählbar; Zeit, Wetter, Platz, Schatten und Folgen im Modell setzen die Grenzen.
+5. **Solarstrom** (6.3, 6.5): mit Wirkung. Pumpe, Tropfschlauch, Springbrunnen, Vorkultur, Lichterkette und Schuppenlampe.
