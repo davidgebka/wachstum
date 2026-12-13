@@ -28,6 +28,7 @@ if (st.tour === 0 && !HOT.st && awayFrom == null) setTimeout(() => tourStart(tru
 const yfs = (c) => c.yf.map((v) => v.toFixed(2)).join('/');
 window.__st = st; window.__anim = (o) => animTo(o, 1); window.__fig = () => ({ x: FIG.x, z: FIG.z, n: FIG.path.length, end: FIG.path[FIG.path.length - 1], vis: chr.visible });
 window.__api = {
+  chrDraw: { CW, CH, CHR, CHR0, draw: drawChr }, // für Tests der Figur
   addComp: (b, d) => { ACTS.push({ t: 'comp', b: BEDS[b].id, d, y: st.year }); runSim(); },
   wstat: () => { const o = []; [120, 150, 170, 190, 205, 220, 240, 260].forEach((d) => { const q = dI(d); o.push(d + ' tank ' + Math.round(SIM.tank[q]) + ' tap ' + Math.round(SIM.tap[q]) + ' from ' + Math.round(SIM.from[q]) + ' W ' + BEDS.map((b) => pct(b.cells.reduce((s2, c) => s2 + wAt(c, d), 0) / b.cells.length)).join('/')); }); let r = 0, e = 0; for (let q = NSTART; q < 300; q++) { r += WX.rain[q]; e += WX.et0[q]; } o.push('rain ' + Math.round(r) + ' et0 ' + Math.round(e)); return o.join('\n'); },
   ystat: () => BEDS.map((b) => b.name + ': ' + b.cells.filter((c) => c.plan.length).map((c) => mainK(c) + ' ' + yfs(c) + ' ' + Object.entries(c.ys[0] || {}).map(([k, v]) => k + v.toFixed(2)).join(',')).join(' | ')).join('\n'),

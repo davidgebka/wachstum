@@ -93,3 +93,46 @@ test('Figur läuft zum gewählten Beet', async ({ page }) => {
   expect(Math.hypot(p1.x - p0.x, p1.z - p0.z)).toBeGreaterThan(0.5);
   expect(errors).toEqual([]);
 });
+
+test('Hüte schneiden das Haar ab: nichts ragt über die Hutkante', async ({ page }) => {
+  const errors = await open(page);
+  // reine rote Haarfarbe zählen, oberhalb der Kante, bis zu der jeder Hut reicht (Kopfmitte y = 70 im Stand)
+  const out = await page.evaluate(() => {
+    const { CW, CH, CHR, CHR0, draw } = window.__api.chrDraw, cut = { stroh: 56, sonne: 53, muetze: 69, kappe: 63 }, res = [];
+    const c = document.createElement('canvas'); c.width = CW; c.height = CH; const g = c.getContext('2d');
+    CHR.hair.forEach((hs, i) => Object.keys(cut).forEach((hat) => [false, true].forEach((back) => {
+      g.clearRect(0, 0, CW, CH); draw(g, Object.assign({}, CHR0, { hair: i, hairC: 5, hat }), 'idle', 0, back);
+      const d = g.getImageData(0, 0, CW, cut[hat]).data; let n = 0;
+      for (let q = 0; q < d.length; q += 4) if (d[q] === 184 && d[q + 1] === 72 && d[q + 2] === 58 && d[q + 3] === 255) n++;
+      if (n) res.push(hs + '/' + hat + (back ? '/hinten' : '') + ': ' + n);
+    })));
+    return res;
+  });
+  expect(out).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
+test('Editor: Reiter, gesperrte Hüte nur anprobieren, alter Spielstand bleibt gültig', async ({ page }) => {
+  const errors = await open(page);
+  // Spielstand von vorher: ohne Muster und Extra (wird vor dem Laden einmal untergeschoben)
+  await page.addInitScript(() => { if (sessionStorage.getItem('alt')) return; sessionStorage.setItem('alt', '1'); const sv = JSON.parse(localStorage.getItem('wachstum-prototyp-v1')); sv.st.chr = { name: 'Alt', skin: 4, hair: 4, hairC: 1, top: 2, pants: 'hose', pantsC: 1, boots: 2, hat: 'muetze' }; localStorage.setItem('wachstum-prototyp-v1', JSON.stringify(sv)); });
+  await page.reload(); await page.waitForFunction(() => window.__api && window.__st); await page.waitForTimeout(1100);
+  await page.evaluate(() => { window.__st.speed = 0; window.__api.uiMode('cozy'); });
+  expect(await page.evaluate(() => window.__st.chr)).toMatchObject({ name: 'Alt', hair: 4, pattern: 'uni', extra: 'keins' });
+  await page.click('[data-act=chrEdit]');
+  await page.waitForSelector('#chrPrev');
+  // Sonnenhut ist noch gesperrt: anprobieren geht, gespeichert bleibt die Mütze
+  await page.click('.chrOpts [data-k=hat][data-v=sonne]');
+  await expect(page.locator('#chrHint')).toContainText('Rot und reif');
+  await page.click('.chrOpts [data-k=hair][data-v="6"]');
+  await page.click('#chrTabs [data-v=kleid]');
+  await page.click('.chrOpts [data-k=pattern][data-v=karo]');
+  await page.click('#chrTabs [data-v=extra]');
+  await page.click('.chrOpts [data-k=extra][data-v=brille]');
+  await page.click('#chrView [data-v=walk]');
+  await page.click('#chrUndo');
+  await page.click('#dlg [data-x=close]');
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('wachstum-prototyp-v1')).st.chr);
+  expect(saved).toMatchObject({ name: 'Alt', skin: 4, hair: 6, hat: 'muetze', pattern: 'karo', extra: 'keins' });
+  expect(errors).toEqual([]);
+});

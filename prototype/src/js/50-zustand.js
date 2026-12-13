@@ -1,23 +1,26 @@
 // ---------- Zustand ----------
 // Figur im Cozy-Modus: nur Aussehen, kein Einfluss auf das Modell
 const CHR = {
-  skin: ['#f3d2b6', '#e2b48f', '#c98e64', '#9c6644', '#6e4630'],
-  hair: ['kurz', 'zopf', 'locken', 'glatze', 'dutt'],
+  // neue Einträge nur hinten anhängen: gespeichert wird die Stelle in der Liste
+  skin: ['#f3d2b6', '#e2b48f', '#c98e64', '#9c6644', '#6e4630', '#4e3122'],
+  hair: ['kurz', 'zopf', 'locken', 'glatze', 'dutt', 'bob', 'lang'],
   hairC: ['#2b1d14', '#5a3a22', '#a8642e', '#d9b45a', '#9a9a9a', '#b8483a'],
   top: ['#d9773a', '#5a8f4e', '#3f6fa8', '#c9a227', '#b0546e', '#ece4d4'],
+  pattern: ['uni', 'streifen', 'karo'],
   pants: ['hose', 'latz'], pantsC: ['#3b4f6b', '#6b5a3b', '#4f6b3b', '#7a3b3b'],
   boots: ['#2f4a2a', '#c9a227', '#7a3b2a', '#333'],
-  hat: ['stroh', 'muetze', 'keiner', 'sonne', 'kranz', 'kappe']
+  hat: ['stroh', 'muetze', 'keiner', 'sonne', 'kranz', 'kappe'],
+  extra: ['keins', 'sommersprossen', 'brille', 'halstuch']
 };
 // besondere Hüte: kommen mit erreichten Zielen, sonst ohne Wirkung
 const HATGOAL = { sonne: 'tomate', kranz: 'bienen', kappe: 'jahr2' };
-const CHR0 = { name: 'Gärtnerin', skin: 1, hair: 1, hairC: 2, top: 1, pants: 'latz', pantsC: 0, boots: 0, hat: 'stroh' };
+const CHR0 = { name: 'Gärtnerin', skin: 1, hair: 1, hairC: 2, top: 1, pattern: 'uni', pants: 'latz', pantsC: 0, boots: 0, hat: 'stroh', extra: 'keins' };
 const sanChr = (o) => {
   if (!o || typeof o !== 'object') return null;
   const r = {}, idx = (k, v) => Math.round(fin(v, 0, CHR[k].length - 1, CHR0[k]));
   r.name = typeof o.name === 'string' ? cleanTxt(o.name, 18).trim() || CHR0.name : CHR0.name;
   ['skin', 'hair', 'hairC', 'top', 'pantsC', 'boots'].forEach((k) => { r[k] = idx(k, o[k]); });
-  r.pants = CHR.pants.includes(o.pants) ? o.pants : CHR0.pants; r.hat = CHR.hat.includes(o.hat) ? o.hat : CHR0.hat;
+  ['pants', 'hat', 'pattern', 'extra'].forEach((k) => { r[k] = CHR[k].includes(o[k]) ? o[k] : CHR0[k]; });
   return r;
 };
 const S0 = { lvl: 'garden', bed: 0, close: false, day: TODAY, year: Y0, speed: 1 / 60, az: 45, el: 30, ppm: 0, tx: 0, ty: 0.3, tz: -0.1, sel: 2, roots: false, sun: false, soil: false, water: false, health: false, edit: false, gedit: false, seen: TODAY, seenY: Y0, hour: 17, snap: true, strip: true, hedgehog: false, realCal: false, vpick: {}, done: {}, tour: 0, yrs: {}, goals: {}, seeds: {}, brush: null, mode: 'plan', chr: null };

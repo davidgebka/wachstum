@@ -1,74 +1,215 @@
 // ---------- Figur im Cozy-Modus ----------
 // Flach gezeichnet wie die Pflanzen. Reine Darstellung: die Figur ändert nie Modelldaten.
-const CW = 160, CH = 240;
+const CW = 200, CH = 240; // etwas breiter als die Figur, damit Krempe und Gießkanne Platz haben
 const shade = (hex, k) => { const n = parseInt(hex.slice(1), 16), f = (v) => Math.max(0, Math.min(255, Math.round(v * k))); return 'rgb(' + f(n >> 16) + ',' + f((n >> 8) & 255) + ',' + f(n & 255) + ')'; };
-// pose: idle | walk | kneel | water | basket; f: Bild im Laufzyklus 0–3; back: von hinten
-const drawChr = (g, ch, pose, f, back) => {
+// wie stark das Haar den Hut weitet
+const HATFIT = { kurz: 1, bob: 1.04, lang: 1.03, zopf: 1, locken: 1.12, dutt: 1, glatze: 0.96 };
+
+// Ebenen: Haar hinten → Körper → Kopf → Pony → Hut. Jeder Hut schneidet das Haar oberhalb seiner Kante ab,
+// damit nichts durch ihn hindurchragt; die Hutgröße folgt dem Haarvolumen.
+// pose: idle | walk | kneel | water | basket; f: Bild 0–3 (im Stand: Atmen); back: von hinten; blink: Augen zu
+const drawChr = (g, ch, pose, f, back, blink) => {
+  g.save(); g.translate((CW - 160) / 2, 0); // gezeichnet wird auf 160 px Breite, mittig
   const skin = CHR.skin[ch.skin], hairC = CHR.hairC[ch.hairC], top = CHR.top[ch.top], pants = CHR.pantsC[ch.pantsC], boots = CHR.boots[ch.boots];
-  const ph = f / 4 * Math.PI * 2, walk = pose === 'walk', sw = walk ? Math.sin(ph) : 0, bob = walk ? -Math.abs(Math.cos(ph)) * 4 : 0;
-  const kneel = pose === 'kneel', low = kneel ? 46 : 0, cx = 80, by = bob + low;
+  const hs = CHR.hair[ch.hair], hat = ch.hat, fit = HATFIT[hs];
+  const ph = f / 4 * Math.PI * 2, walk = pose === 'walk', sw = walk ? Math.sin(ph) : 0, bob = walk ? -Math.abs(Math.cos(ph)) * 4 : pose === 'idle' ? (f % 2) * 1.2 : 0;
+  const kneel = pose === 'kneel', low = kneel ? 42 : 0, cx = 80, by = bob + low;
+  const tn = back ? -3 : 4; // leichte Dreivierteldrehung in Blickrichtung
   const rr = (x, y, w, h, r, col) => { g.fillStyle = col; g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.fill(); };
   const circ = (x, y, r, col) => { g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
-  // Schatten am Boden
-  g.fillStyle = 'rgba(40,30,20,0.18)'; g.beginPath(); g.ellipse(cx, 234, 34, 6, 0, 0, 7); g.fill();
-  // Beine und Stiefel
+  const ell = (x, y, a, b, col, a0, a1) => { g.fillStyle = col; g.beginPath(); g.ellipse(x, y, a, b, 0, a0 || 0, a1 == null ? 7 : a1); g.fill(); };
+  const hy = 70 + by, hr = 36, ty = 100 + by;
+  const hairD = shade(hairC, 0.82), hairL = shade(hairC, 1.18);
+
+  // ---- Hut: wo er sitzt und was er vom Haar übrig lässt ----
+  // cut: Haar ist nur unterhalb dieser Linie sichtbar (der Hut deckt alles darüber)
+  const H = {
+    stroh: { cut: hy - 14 }, sonne: { cut: hy - 17 }, muetze: { cut: hy - 1 }, kappe: { cut: hy - 7 }, kranz: { cut: -1e3 }, keiner: { cut: -1e3 }
+  }[hat];
+  // Dutt unter Hüten: Kappe → Pferdeschwanz durch die Lasche, Mütze/Hüte → verschwindet darunter
+  const bun = hs === 'dutt' && (hat === 'keiner' || hat === 'kranz') ? 'bun' : hs === 'dutt' && hat === 'kappe' ? 'tail' : '';
+  const clipHair = (fn) => { g.save(); g.beginPath(); g.rect(-20, H.cut, 200, 3000); g.clip(); fn(); g.restore(); };
+
+  // ---- Haarteile ----
+  const lockRing = (rad, r, a0, a1, n, col) => { for (let q = 0; q <= n; q++) { const a = a0 + (a1 - a0) * q / n; circ(cx + Math.cos(a) * rad, hy + Math.sin(a) * rad * 0.95, r, col); } };
+  const hairBehind = () => { // hinter Kopf und Körper
+    if (hs === 'lang' && !back) { rr(cx - hr - 5, hy - 12, 2 * hr + 10, 84, 22, hairD); }
+    if (hs === 'bob') { rr(cx - hr - 6, hy - 18, 2 * hr + 12, 50, 20, hairC); if (!back) { g.fillStyle = hairD; g.fillRect(cx - hr + 4, hy + 18, 2 * hr - 8, 14); }; }
+    if (hs === 'locken') { lockRing(hr + 3, 12, Math.PI * 0.82, Math.PI * 2.18, 13, hairD); lockRing(hr - 2, 12, Math.PI * 0.9, Math.PI * 2.1, 11, hairC); }
+    if (bun === 'bun') { circ(cx - tn * 0.5, hy - hr - 4, 15, hairC); circ(cx - tn * 0.5 + 4, hy - hr - 8, 5, hairL); }
+    if (bun === 'tail' && !back) { g.fillStyle = hairD; g.beginPath(); g.moveTo(cx - hr + 10, hy - 10); g.quadraticCurveTo(cx - hr - 12, hy + 4, cx - hr - 4, hy + 42); g.quadraticCurveTo(cx - hr + 6, hy + 20, cx - hr + 18, hy - 2); g.fill(); }
+  };
+  const hairCap = () => { // Haarkappe auf dem Kopf (vorn mit Pony)
+    if (hs === 'glatze') return;
+    g.fillStyle = hairC; g.beginPath();
+    if (back) { // von hinten deckt das Haar den ganzen Hinterkopf
+      g.arc(cx, hy, hr + 1.5, Math.PI * 0.94, Math.PI * 2.06);
+      const nape = hs === 'kurz' || hs === 'dutt' || hs === 'zopf' ? 14 : 24;
+      g.lineTo(cx + hr * 0.92, hy + nape); g.quadraticCurveTo(cx, hy + nape + 12, cx - hr * 0.92, hy + nape); g.fill();
+      return;
+    }
+    const L = cx - hr - 1.5, R = cx + hr + 1.5;
+    g.arc(cx, hy, hr + 1.5, Math.PI * 1.0, Math.PI * 2.0);
+    if (hs === 'dutt') { // nach hinten gekämmt, Scheitel ohne Pony
+      g.lineTo(R, hy + 4); g.quadraticCurveTo(cx + 20, hy - 24, cx + tn, hy - 22); g.quadraticCurveTo(cx - 22, hy - 24, L, hy + 4);
+    } else if (hs === 'bob' || hs === 'lang') { // Seitenscheitel, Pony schräg
+      g.lineTo(R, hy + 16); g.lineTo(R - 7, hy + 16); g.quadraticCurveTo(cx + 22, hy - 16, cx + 2 + tn, hy - 18);
+      g.quadraticCurveTo(cx - 18, hy - 6, cx - 28, hy + 6); g.lineTo(L, hy + 16);
+    } else if (hs === 'locken') {
+      g.lineTo(R, hy - 6); g.lineTo(L, hy - 6);
+    } else { // kurz, zopf: Schwung zur Blickrichtung
+      g.lineTo(R, hy + 6); g.quadraticCurveTo(R - 4, hy - 8, cx + 16 + tn, hy - 14);
+      g.quadraticCurveTo(cx + 2, hy - 4, cx - 12 + tn, hy - 14); g.quadraticCurveTo(cx - 22, hy - 8, L, hy + 6);
+    }
+    g.closePath(); g.fill();
+    if (hs === 'locken') lockRing(hr - 8, 9.5, Math.PI * 1.12, Math.PI * 1.88, 6, hairC);
+    // Glanzlicht
+    g.strokeStyle = hairL; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.arc(cx - 6, hy - 4, hr - 6, Math.PI * 1.22, Math.PI * 1.38); g.stroke();
+  };
+  const hairOver = () => { // über dem Körper: Zopf, lange Haare von hinten, Locken an den Seiten
+    if (hs === 'zopf') {
+      const x0 = back ? cx + 4 : cx - hr + 4, y0 = hy + 10;
+      for (let q = 0; q < 5; q++) { const r = 8.5 - q * 0.7; circ(x0 + (back ? 0 : -q * 1.2), y0 + q * 10, r, q % 2 ? hairD : hairC); }
+      circ(x0 + (back ? 0 : -6), y0 + 50, 4, '#e0603f');
+    }
+    if (hs === 'lang' && back) { g.fillStyle = hairC; g.beginPath(); g.moveTo(cx - hr - 1, hy); g.lineTo(cx - hr + 2, hy + 66); g.quadraticCurveTo(cx - 18, hy + 80, cx, hy + 72); g.quadraticCurveTo(cx + 18, hy + 80, cx + hr - 2, hy + 66); g.lineTo(cx + hr + 1, hy); g.closePath(); g.fill(); g.strokeStyle = hairD; g.lineWidth = 2; g.beginPath(); g.moveTo(cx - 10, hy + 20); g.lineTo(cx - 8, hy + 66); g.moveTo(cx + 12, hy + 24); g.lineTo(cx + 10, hy + 64); g.stroke(); }
+    if (hs === 'lang' && !back) { [-1, 1].forEach((s) => rr(cx + s * (hr - 2) - 8, hy + 4, 16, 52, 8, s * tn > 0 ? hairC : hairD)); }
+    if (hs === 'locken' && !back) { [-1, 1].forEach((s) => { circ(cx + s * (hr + 2), hy + 10, 10, hairC); circ(cx + s * (hr - 1), hy + 24, 9, hairD); }); }
+    if (bun === 'bun' && back) circ(cx, hy - hr + 2, 15, hairC);
+    if (bun === 'tail' && back) { g.fillStyle = hairC; g.beginPath(); g.moveTo(cx - 9, hy - 10); g.quadraticCurveTo(cx - 16, hy + 26, cx, hy + 44); g.quadraticCurveTo(cx + 16, hy + 26, cx + 9, hy - 10); g.fill(); }
+  };
+
+  // ---- Hut: hinterer Teil (vor dem Kopf gezeichnet) und vorderer Teil ----
+  const hatBack = () => {
+    if (hat === 'kranz') { g.strokeStyle = '#4f7f45'; g.lineWidth = 4; g.beginPath(); g.ellipse(cx, hy - 14, (hr + 2) * fit, 12, 0, Math.PI, Math.PI * 2); g.stroke(); }
+  };
+  const hatFront = () => {
+    const k = fit;
+    if (hat === 'stroh') {
+      const yb = hy - 14, straw = '#e9c873', strawD = '#d4ad55';
+      ell(cx, yb + 2, 57 * k, 14, strawD); ell(cx, yb, 56 * k, 13, straw);
+      g.strokeStyle = 'rgba(160,120,50,0.35)'; g.lineWidth = 1.5; g.beginPath(); g.ellipse(cx, yb, 44 * k, 9.5, 0, 0, 7); g.stroke();
+      g.save(); g.beginPath(); g.moveTo(cx - 27 * k, yb + 1); g.lineTo(cx - 26 * k, yb - 18); g.bezierCurveTo(cx - 25 * k, yb - 34, cx + 25 * k, yb - 34, cx + 26 * k, yb - 18); g.lineTo(cx + 27 * k, yb + 1); g.closePath();
+      g.fillStyle = '#efd384'; g.fill(); g.clip(); g.fillStyle = 'rgba(160,120,50,0.16)'; g.fillRect(cx + 11 * k, yb - 40, 20 * k, 44); g.restore(); // Schattenseite
+      g.fillStyle = '#c9553a'; g.fillRect(cx - 27 * k, yb - 10, 54 * k, 8);
+    } else if (hat === 'sonne') {
+      const yb = hy - 17; g.fillStyle = '#e4d0a8'; g.beginPath();
+      for (let q = 0; q <= 48; q++) { const a = q / 48 * Math.PI * 2, w = 1 + 0.04 * Math.sin(a * 6); g.lineTo(cx + Math.cos(a) * 65 * k * w, yb + 3 + Math.sin(a) * 15 * w); } g.fill();
+      ell(cx, yb, 63 * k, 13, '#f4e6c8');
+      ell(cx, yb - 4, 30 * k, 24, '#f4e6c8', Math.PI, Math.PI * 2);
+      g.fillStyle = '#7fb0c9'; g.fillRect(cx - 30 * k, yb - 12, 60 * k, 8);
+      circ(cx + 22 * k, yb - 10, 6.5, '#e0603f'); circ(cx + 22 * k, yb - 10, 2.4, '#f2c14e'); circ(cx + 14 * k, yb - 7, 4.5, '#f6f1e6');
+    } else if (hat === 'muetze') {
+      const mc = CHR.top[(ch.top + 2) % CHR.top.length], y0 = hy - 6;
+      g.fillStyle = mc; g.beginPath(); g.moveTo(cx - (hr + 3) * k, y0); g.bezierCurveTo(cx - (hr + 3) * k, y0 - 52, cx + (hr + 3) * k, y0 - 52, cx + (hr + 3) * k, y0); g.fill();
+      g.fillStyle = shade(mc, 0.88); g.beginPath(); g.moveTo(cx + 8, y0 - 36); g.bezierCurveTo(cx + 26 * k, y0 - 32, cx + (hr + 3) * k, y0 - 16, cx + (hr + 3) * k, y0); g.lineTo(cx + 16, y0); g.fill();
+      rr(cx - (hr + 5) * k, y0 - 8, 2 * (hr + 5) * k, 15, 7, shade(mc, 0.8));
+      g.strokeStyle = shade(mc, 0.68); g.lineWidth = 2; g.beginPath(); for (let x = -hr; x <= hr; x += 7) { g.moveTo(cx + x * k, y0 - 5); g.lineTo(cx + x * k, y0 + 4); } g.stroke();
+      circ(cx, y0 - 44, 10, '#f4efe4'); circ(cx + 3, y0 - 42, 6, '#e6dfd0'); circ(cx - 3, y0 - 47, 3, '#ffffff');
+    } else if (hat === 'kappe') {
+      const kc = CHR.pantsC[(ch.pantsC + 1) % CHR.pantsC.length], y0 = hy - 7;
+      g.fillStyle = kc; g.beginPath(); g.arc(cx, y0, (hr + 2) * k, Math.PI, 0); g.fill();
+      g.fillStyle = shade(kc, 0.86); g.beginPath(); g.arc(cx, y0, (hr + 2) * k, Math.PI * 1.65, 0); g.lineTo(cx, y0); g.fill();
+      g.strokeStyle = shade(kc, 0.7); g.lineWidth = 1.5; g.beginPath(); g.moveTo(cx + tn * 2, y0 - (hr + 2) * k); g.quadraticCurveTo(cx + tn * 3, y0 - 14, cx + tn * 3, y0); g.stroke();
+      circ(cx + tn * 2, y0 - (hr + 2) * k, 3.5, shade(kc, 0.75));
+      if (!back) { ell(cx + 16 + tn, y0 + 1, 32, 6.5, shade(kc, 0.68)); ell(cx + 16 + tn, y0 - 0.5, 31, 5.5, shade(kc, 0.84)); }
+      else { ell(cx, y0 - 4, 9, 6, shade(kc, 0.55)); }
+    } else if (hat === 'kranz') {
+      const cols = ['#e0603f', '#f2c14e', '#f6f1e6', '#b0546e', '#f2c14e', '#e8902c', '#f6f1e6'];
+      g.strokeStyle = '#5a8f4e'; g.lineWidth = 4; g.beginPath(); g.ellipse(cx, hy - 14, (hr + 2) * fit, 12, 0, 0, Math.PI); g.stroke();
+      cols.forEach((col, q) => { const a = Math.PI * (0.06 + q * 0.148), x = cx + Math.cos(a) * (hr + 2) * fit, y = hy - 14 + Math.sin(a) * 12;
+        ell(x - 6, y + 3, 5, 2.5, '#5a8f4e'); circ(x, y, 7, col); circ(x, y, 2.6, '#c98a1f'); });
+    }
+  };
+  // Schatten der Krempe auf Stirn und Haar
+  const hatShadow = () => {
+    if (hat === 'keiner' || hat === 'kranz' || back) return;
+    const y = hat === 'stroh' ? hy - 6 : hat === 'sonne' ? hy - 2 : hy + 4;
+    g.save(); g.beginPath(); g.arc(cx, hy, hr, 0, 7); g.clip(); ell(cx + 4, y - 4, hr + 6, 10, 'rgba(90,50,30,0.13)'); g.restore();
+  };
+
+  // ======== Zeichnen ========
+  ell(cx, 233, 36, 6.5, 'rgba(40,30,20,0.18)');
+  if (!back) clipHair(hairBehind);
+  // Beine und Stiefel (Spitze zeigt in Blickrichtung)
+  const boot = (x, y, col) => { rr(x, y, 24, 22, 9, col); rr(x + (back ? -2 : 6), y + 10, 24, 12, 6, col); g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(x + 2, y + 18, 26, 4); };
   if (kneel) {
-    rr(cx - 26, 196, 52, 22, 10, pants); rr(cx - 30, 212, 26, 20, 7, boots); rr(cx + 6, 214, 28, 18, 7, shade(boots, 0.85));
+    rr(cx - 26, 188, 52, 22, 10, pants); boot(cx - 32, 206, boots); boot(cx + 4, 208, shade(boots, 0.85));
   } else {
-    [-1, 1].forEach((s) => { const o = s * sw * 9, lift = walk && s * sw > 0.3 ? -5 : 0, x = cx + s * 13 - 10 + o; rr(x, 158 + by, 20, 62 + lift, 8, s < 0 ? pants : shade(pants, 0.9)); rr(x - 2, 210 + by + lift, 24, 22, 8, s < 0 ? boots : shade(boots, 0.88)); });
+    [-1, 1].forEach((s) => { const o = s * sw * 9, lift = walk && s * sw > 0.3 ? -5 : 0, x = cx + s * 12 - 10 + o, far = s < 0;
+      rr(x, 150 + by, 20, 58 + lift, 8, far ? shade(pants, 0.88) : pants); boot(x - 3, 206 + by + lift, far ? shade(boots, 0.85) : boots); });
   }
-  // Rumpf
-  const ty = 96 + by;
-  rr(cx - 30, ty, 60, 70, 22, top);
-  if (ch.pants === 'latz') { rr(cx - 22, ty + 26, 44, 46, 10, pants); if (!back) { rr(cx - 10, ty + 34, 20, 14, 4, shade(pants, 0.85)); circ(cx - 17, ty + 30, 3.2, '#e8d48a'); circ(cx + 17, ty + 30, 3.2, '#e8d48a'); } g.strokeStyle = pants; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx - 17, ty + 30); g.lineTo(cx - 20, ty + 4); g.moveTo(cx + 17, ty + 30); g.lineTo(cx + 20, ty + 4); g.stroke(); }
-  else rr(cx - 30, ty + 52, 60, 18, 8, pants);
-  // Arme: schwingen beim Gehen gegen die Beine
-  const arm = (s, ang, len) => { const x0 = cx + s * 27, y0 = ty + 14, x1 = x0 + Math.sin(ang) * len * s, y1 = y0 + Math.cos(ang) * len; g.strokeStyle = s < 0 ? top : shade(top, 0.9); g.lineWidth = 15; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); circ(x1, y1 + 3, 7.5, skin); return [x1, y1 + 3]; };
-  let hand = null;
-  if (pose === 'water') { arm(-1, 0.15, 44); hand = arm(1, 1.25, 40); }
-  else if (pose === 'basket') { arm(-1, 0.55, 40); hand = arm(1, 0.55, 40); }
-  else if (kneel) { arm(-1, 0.6, 46); hand = arm(1, 0.5, 48); }
-  else { arm(-1, 0.18 - sw * 0.45, 46); arm(1, 0.18 + sw * 0.45, 46); }
-  // Gießkanne oder Korb in der Hand
-  if (pose === 'water' && hand) { const [hx, hy] = hand; rr(hx - 4, hy - 6, 30, 24, 6, '#5f9a8a'); g.strokeStyle = '#5f9a8a'; g.lineWidth = 5; g.beginPath(); g.moveTo(hx + 24, hy); g.lineTo(hx + 40, hy - 12); g.stroke(); g.fillStyle = 'rgba(120,180,220,0.75)'; [0, 1, 2].forEach((q) => { g.beginPath(); g.arc(hx + 42 + q * 3, hy - 4 + q * 9, 2.2, 0, 7); g.fill(); }); }
-  if (pose === 'basket') { const yb = ty + 54; g.strokeStyle = '#a5763a'; g.lineWidth = 4; g.beginPath(); g.arc(cx, yb, 20, Math.PI, 0); g.stroke(); rr(cx - 26, yb, 52, 26, 8, '#c8964f'); circ(cx - 10, yb - 2, 7, '#e0603f'); circ(cx + 6, yb - 4, 7, '#7aa84e'); }
+  if (back) clipHair(hairBehind);
+  // Arm hinten (hinter dem Rumpf)
+  const arm = (s, ang, len) => { const x0 = cx + s * 25, y0 = ty + 12, mx = x0 + Math.sin(ang) * len * 0.55 * s, my = y0 + Math.cos(ang) * len * 0.55, x1 = x0 + Math.sin(ang) * len * s, y1 = y0 + Math.cos(ang) * len;
+    const far = s < 0; g.lineCap = 'round';
+    g.strokeStyle = far ? shade(skin, 0.9) : skin; g.lineWidth = 11; g.beginPath(); g.moveTo(mx, my); g.lineTo(x1, y1); g.stroke();
+    g.strokeStyle = far ? shade(top, 0.86) : top; g.lineWidth = 16; g.beginPath(); g.moveTo(x0, y0); g.lineTo(mx, my); g.stroke();
+    circ(x1, y1 + 2, 7.5, far ? shade(skin, 0.9) : skin); return [x1, y1 + 2]; };
+  let angs;
+  if (pose === 'water') angs = [[0.15, 44], [1.25, 40]];
+  else if (pose === 'basket') angs = [[0.55, 40], [0.55, 40]];
+  else if (kneel) angs = [[0.6, 46], [0.5, 48]];
+  else angs = [[0.16 - sw * 0.45, 46], [0.16 + sw * 0.45, 46]];
+  arm(-1, angs[0][0], angs[0][1]);
+  // Rumpf mit Muster und Schattenseite
+  g.save(); g.beginPath(); g.moveTo(cx - 29 + 20, ty); g.arcTo(cx + 29, ty, cx + 29, ty + 64, 20); g.arcTo(cx + 29, ty + 64, cx - 29, ty + 64, 10); g.arcTo(cx - 29, ty + 64, cx - 29, ty, 10); g.arcTo(cx - 29, ty, cx + 29, ty, 20); g.closePath();
+  g.fillStyle = top; g.fill(); g.clip();
+  if (ch.pattern === 'streifen') { g.fillStyle = shade(top, 1.25); for (let y = ty + 6; y < ty + 64; y += 12) g.fillRect(cx - 30, y, 60, 5); }
+  if (ch.pattern === 'karo') { g.fillStyle = 'rgba(0,0,0,0.13)'; for (let y = ty + 4; y < ty + 64; y += 14) g.fillRect(cx - 30, y, 60, 6); for (let x = cx - 26; x < cx + 30; x += 14) g.fillRect(x, ty, 6, 64); }
+  g.fillStyle = 'rgba(0,0,0,0.10)'; g.fillRect(cx + 15, ty, 20, 64);
+  g.restore();
+  if (!back) { g.fillStyle = shade(top, 1.12); g.beginPath(); g.moveTo(cx - 12, ty + 1); g.lineTo(cx, ty + 12); g.lineTo(cx + 12, ty + 1); g.closePath(); g.fill(); }
+  // Hose / Latz
+  if (ch.pants === 'latz') {
+    rr(cx - 22, ty + 26, 44, 40, 10, pants); rr(cx - 29, ty + 50, 58, 16, 8, pants);
+    if (!back) { rr(cx - 10, ty + 33, 20, 13, 4, shade(pants, 0.84)); circ(cx - 17, ty + 30, 3.2, '#e8d48a'); circ(cx + 17, ty + 30, 3.2, '#e8d48a'); }
+    g.strokeStyle = pants; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx - 17, ty + 30); g.lineTo(cx - 20, ty + 4); g.moveTo(cx + 17, ty + 30); g.lineTo(cx + 20, ty + 4); g.stroke();
+  } else { rr(cx - 29, ty + 48, 58, 18, 8, pants); g.fillStyle = shade(pants, 0.8); g.fillRect(cx - 29, ty + 48, 58, 4); }
+  // Hals
+  rr(cx - 8, hy + 26, 16, 12, 5, shade(skin, 0.86));
+  if (ch.extra === 'halstuch') { g.fillStyle = '#c9553a'; g.beginPath(); g.moveTo(cx - 17, ty - 2); g.lineTo(cx + 17, ty - 2); g.lineTo(cx + 4, ty + 16); g.closePath(); g.fill(); circ(cx + 2, ty + 1, 2, '#f6f1e6'); circ(cx - 8, ty + 2, 2, '#f6f1e6'); }
+  // Arm vorn, Werkzeug
+  const hand = arm(1, angs[1][0], angs[1][1]);
+  if (pose === 'water') { const [hx, hy2] = hand; rr(hx - 4, hy2 - 6, 30, 24, 6, '#5f9a8a'); rr(hx - 4, hy2 - 6, 30, 6, 3, '#78b2a2'); g.strokeStyle = '#5f9a8a'; g.lineWidth = 5; g.beginPath(); g.moveTo(hx + 24, hy2); g.lineTo(hx + 40, hy2 - 12); g.stroke(); g.fillStyle = 'rgba(120,180,220,0.8)'; [0, 1, 2].forEach((q) => { g.beginPath(); g.arc(hx + 42 + q * 3, hy2 - 4 + q * 9, 2.2, 0, 7); g.fill(); }); }
+  if (pose === 'basket') { const yb = ty + 52; g.strokeStyle = '#a5763a'; g.lineWidth = 4; g.beginPath(); g.arc(cx, yb, 20, Math.PI, 0); g.stroke(); circ(cx - 10, yb - 2, 7, '#e0603f'); circ(cx + 6, yb - 4, 7, '#7aa84e'); rr(cx - 26, yb, 52, 26, 8, '#c8964f'); g.fillStyle = '#b07f3e'; g.fillRect(cx - 26, yb + 9, 52, 3); g.fillRect(cx - 26, yb + 17, 52, 3); }
   // Kopf
-  const hy = 62 + by, hr = 32;
-  rr(cx - 8, hy + 24, 16, 14, 5, shade(skin, 0.9));
+  hatBack();
+  const earsVisible = !back && hs !== 'lang' && hs !== 'bob' && hs !== 'locken' && hat !== 'muetze';
+  if (earsVisible) [-1, 1].forEach((s) => { circ(cx + s * (hr - 1), hy + 6, 7.5, shade(skin, 0.92)); circ(cx + s * (hr - 1), hy + 6, 3.5, shade(skin, 0.8)); });
   circ(cx, hy, hr, skin);
-  const hs = CHR.hair[ch.hair];
-  if (back) {
-    if (hs !== 'glatze') { g.fillStyle = hairC; g.beginPath(); g.arc(cx, hy, hr + 1.5, Math.PI * 0.92, Math.PI * 2.08); g.lineTo(cx + hr * 0.9, hy + 16); g.quadraticCurveTo(cx, hy + 30, cx - hr * 0.9, hy + 16); g.fill(); }
-    if (hs === 'locken') for (let q = 0; q < 9; q++) circ(cx + Math.cos(Math.PI + q / 8 * Math.PI) * hr, hy - 2 + Math.sin(Math.PI + q / 8 * Math.PI) * hr * 0.9, 9, hairC);
-  } else {
-    if (hs === 'kurz' || hs === 'zopf' || hs === 'dutt') { g.fillStyle = hairC; g.beginPath(); g.arc(cx, hy, hr + 1.5, Math.PI * 1.03, Math.PI * 1.97); g.quadraticCurveTo(cx + 14, hy - 16, cx - 4, hy - 20); g.quadraticCurveTo(cx - 20, hy - 10, cx - hr - 1, hy - 1); g.fill(); }
-    if (hs === 'locken') for (let q = 0; q < 9; q++) circ(cx + Math.cos(Math.PI + q / 8 * Math.PI) * (hr - 2), hy - 4 + Math.sin(Math.PI + q / 8 * Math.PI) * (hr - 4), 10, hairC);
+  if (!back) {
     // Gesicht
-    circ(cx - 12, hy + 4, 3.6, '#2b2320'); circ(cx + 12, hy + 4, 3.6, '#2b2320');
-    g.fillStyle = 'rgba(230,110,100,0.35)'; g.beginPath(); g.arc(cx - 20, hy + 13, 5.5, 0, 7); g.arc(cx + 20, hy + 13, 5.5, 0, 7); g.fill();
-    g.strokeStyle = '#7a3b2a'; g.lineWidth = 2.6; g.lineCap = 'round'; g.beginPath(); g.arc(cx, hy + 11, 6, 0.25, Math.PI - 0.25); g.stroke();
+    const ex = cx + tn, ey = hy + 7;
+    if (blink) { g.strokeStyle = '#2b2320'; g.lineWidth = 2.6; g.lineCap = 'round'; [-12, 12].forEach((d) => { g.beginPath(); g.arc(ex + d, ey - 1, 4, 0.2, Math.PI - 0.2); g.stroke(); }); }
+    else [-12, 12].forEach((d) => { circ(ex + d, ey, 4.2, '#2b2320'); circ(ex + d + 1.3, ey - 1.6, 1.4, '#ffffff'); });
+    g.strokeStyle = hs === 'glatze' ? shade(skin, 0.7) : hairD; g.lineWidth = 2.4; g.lineCap = 'round';
+    [-12, 12].forEach((d) => { g.beginPath(); g.moveTo(ex + d - 5, ey - 9 + (d < 0 ? 0.5 : 0)); g.quadraticCurveTo(ex + d, ey - 12, ex + d + 5, ey - 9); g.stroke(); });
+    g.fillStyle = 'rgba(230,110,100,0.32)'; g.beginPath(); g.ellipse(ex - 21, hy + 17, 6.5, 4.5, 0, 0, 7); g.ellipse(ex + 21, hy + 17, 6.5, 4.5, 0, 0, 7); g.fill();
+    ell(ex + 2, hy + 13, 3.2, 2.4, shade(skin, 0.86));
+    g.strokeStyle = '#7a3b2a'; g.lineWidth = 2.6; g.beginPath(); g.arc(ex, hy + 16, 5.5, 0.3, Math.PI - 0.3); g.stroke();
+    if (ch.extra === 'sommersprossen') { g.fillStyle = shade(skin, 0.72); [[-24, 12], [-20, 15], [-17, 11], [17, 11], [20, 15], [24, 12]].forEach(([dx, dy]) => { g.beginPath(); g.arc(ex + dx, hy + dy, 1.3, 0, 7); g.fill(); }); }
+    if (ch.extra === 'brille') { g.strokeStyle = '#3a2a22'; g.lineWidth = 2.2; [-12, 12].forEach((d) => { g.beginPath(); g.arc(ex + d, ey, 8, 0, 7); g.stroke(); }); g.beginPath(); g.moveTo(ex - 4, ey - 1); g.lineTo(ex + 4, ey - 1); g.stroke(); }
   }
-  if (hs === 'zopf') { for (let q = 0; q < 4; q++) circ(cx + (back ? -1 : 1) * (hr - 2) + q * 1.5, hy + 12 + q * 11, 8 - q * 0.8, shade(hairC, q % 2 ? 0.88 : 1)); }
-  if (hs === 'dutt') circ(cx, hy - hr - 6, 13, hairC);
-  // Hut
-  if (ch.hat === 'stroh') { g.fillStyle = '#e6c46e'; g.beginPath(); g.ellipse(cx, hy - 18, 54, 12, 0, 0, 7); g.fill(); rr(cx - 26, hy - 44, 52, 28, 12, '#ebcd7c'); g.fillStyle = '#c9553a'; g.fillRect(cx - 26, hy - 24, 52, 7); }
-  else if (ch.hat === 'sonne') { g.fillStyle = '#f2e2c0'; g.beginPath(); g.ellipse(cx, hy - 16, 62, 15, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(cx, hy - 26, 30, 22, 0, Math.PI, 0); g.fill(); g.fillStyle = '#7fb0c9'; g.fillRect(cx - 30, hy - 26, 60, 7); circ(cx + 26, hy - 22, 6, '#e0603f'); }
-  else if (ch.hat === 'kranz') { ['#e0603f', '#f2c14e', '#ffffff', '#b0546e', '#f2c14e', '#e8902c', '#ffffff'].forEach((col, q) => { const a = Math.PI * (1.08 + q * 0.14), x = cx + Math.cos(a) * (hr + 1), y = hy - 6 + Math.sin(a) * (hr * 0.72); circ(x, y, 7, col); circ(x, y, 2.6, '#c98a1f'); }); g.strokeStyle = '#5a8f4e'; g.lineWidth = 3; g.beginPath(); g.ellipse(cx, hy - 6, hr + 1, hr * 0.72, 0, Math.PI * 1.05, Math.PI * 1.95); g.stroke(); }
-  else if (ch.hat === 'kappe') { const kc = CHR.pantsC[(ch.pantsC + 1) % CHR.pantsC.length]; g.fillStyle = kc; g.beginPath(); g.arc(cx, hy - 4, hr + 2, Math.PI, 0); g.fill(); if (!back) { g.fillStyle = shade(kc, 0.8); g.beginPath(); g.ellipse(cx + 22, hy - 6, 26, 7, 0.08, 0, 7); g.fill(); } circ(cx, hy - hr - 2, 4, shade(kc, 0.8)); }
-  else if (ch.hat === 'muetze') { const mc = CHR.top[(ch.top + 2) % CHR.top.length]; g.fillStyle = mc; g.beginPath(); g.arc(cx, hy - 6, hr + 2, Math.PI, 0); g.fill(); rr(cx - hr - 3, hy - 12, 2 * hr + 6, 13, 6, shade(mc, 0.85)); circ(cx, hy - hr - 10, 9, '#f4efe4'); }
+  hatShadow();
+  clipHair(hairCap);
+  clipHair(hairOver);
+  hatFront();
+  g.restore();
 };
 // Texturen je Pose und Bild, neu bei geändertem Aussehen
 let chrTex = {}, chrKey = '';
 const chrNow = () => st.chr || CHR0;
-const texChr = (pose, f, back) => {
+const texChr = (pose, f, back, blink) => {
   const key = JSON.stringify(chrNow()); if (key !== chrKey) { Object.values(chrTex).forEach((t) => t.dispose()); chrTex = {}; chrKey = key; }
-  const k = pose + f + (back ? 'b' : 'f'); if (chrTex[k]) return chrTex[k];
-  return (chrTex[k] = spriteTex(CW, CH, (g) => drawChr(g, chrNow(), pose, f, back)));
+  const k = pose + f + (back ? 'b' : 'f') + (blink ? 'z' : ''); if (chrTex[k]) return chrTex[k];
+  return (chrTex[k] = spriteTex(CW, CH, (g) => drawChr(g, chrNow(), pose, f, back, blink)));
 };
 // senkrechte Fläche, die sich nur um die Hochachse zur Kamera dreht: so verdecken Beete die Figur richtig
 const chrGeo = new THREE.PlaneGeometry(1, 1); chrGeo.translate(0, 0.5, 0);
 const chrM = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.35, side: THREE.DoubleSide });
 const chr = new THREE.Mesh(chrGeo, chrM); chr.visible = false; scene.add(chr);
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CHRH = 0.7; // Höhe in Metern: klein und rund, passend zu den Beeten
 const FIG = { x: 0, z: 0, path: [], face: 1, back: false, pose: 'idle', t: 0, goal: '', look: null, act: null, queue: null, ripeT: 0 };
 // Arbeit zeigen: hinlaufen, dann die passende Haltung. Die Wirkung kam vorher schon über CMD.
@@ -153,8 +294,10 @@ const figTick = (t, dt) => {
   // reife Pflanze vor sich: ab und zu etwas in den Korb
   if (!moving && !FIG.act && FIG.look && FIG.look.plan && t > FIG.ripeT) { FIG.ripeT = t + 6500; if (moodOf(FIG.look, st.day).k === 'ripe') { FIG.act = { pose: 'basket', until: t + 1700 }; } }
   const act = FIG.act && t < FIG.act.until ? FIG.act.pose : null; if (FIG.act && !act) FIG.act = null;
-  const pose = moving ? 'walk' : act || 'idle', f = moving ? Math.floor(t / 130) % 4 : 0;
-  const tx = texChr(pose, f, FIG.back); if (chrM.map !== tx) { chrM.map = tx; chrM.needsUpdate = true; }
+  // im Stand: leichtes Atmen und alle paar Sekunden Zwinkern
+  const pose = moving ? 'walk' : act || 'idle', f = moving ? Math.floor(t / 130) % 4 : pose === 'idle' && !REDUCE ? Math.floor(t / 800) % 2 : 0;
+  const blink = !moving && !FIG.back && !REDUCE && t % 3400 < 150;
+  const tx = texChr(pose, f, FIG.back, blink); if (chrM.map !== tx) { chrM.map = tx; chrM.needsUpdate = true; }
   const sc = CHRH * (st.lvl === 'garden' ? 1 : 1);
   chr.scale.set(FIG.face * sc * CW / CH, sc / Math.max(0.5, Math.cos(st.el * Math.PI / 180)), 1);
   chr.position.set(FIG.x, 0.004, FIG.z);
