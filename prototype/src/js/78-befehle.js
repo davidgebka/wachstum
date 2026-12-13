@@ -23,9 +23,9 @@ const CMD = {
   plant(k, x, mode) { const c = cells[k], m = mode || edMode(), pl = c && newPlanFor(c, x, m, today()); if (!pl) return false; pushUndo(); setPlan(c, pl, x, m); afterPlan(); goal('plan'); return true; },
   // Folgekultur anhängen
   follow(k, x) { const c = cells[k], pl = c && followFor(c, x, today()); if (!pl) return false; pushUndo(); c.plan = pl; c.ch = mainK(c); afterPlan(); goal('folge'); return true; },
-  shift(k, i, dl) { const c = cells[k], p = c.plan[i]; if (!p) return; pushUndo(); c.plan[i] = mkPhase(p.k, p.a + dl, { n: p.n, v: p.v }); afterPlan(); },
+  shift(k, i, dl) { const c = cells[k], p = c.plan[i]; if (!p || isPerennial(p.k)) return; pushUndo(); c.plan[i] = mkPhase(p.k, p.a + dl, { n: p.n, v: p.v, stop: p.stop != null ? p.stop + dl : undefined }); fixOverlap(c.plan); afterPlan(); },
   // laufende Pflanzung abräumen, geplante streichen
-  unplant(k, i) { const c = cells[k], p = c.plan[i], d = today(); if (!p) return; pushUndo(); if (p.a <= d) c.plan[i] = Object.assign({}, p, { stop: d }); else c.plan.splice(i, 1); c.ch = mainK(c); afterPlan(); },
+  unplant(k, i) { const c = cells[k], p = c.plan[i], d = today(); if (!p || endOf(p) <= d) return; pushUndo(); if (p.a <= d) c.plan[i] = Object.assign({}, p, { stop: d }); else c.plan.splice(i, 1); c.ch = mainK(c); afterPlan(); },
   variety(k, i, v) { const c = cells[k], p = c.plan[i]; if (!p || (v && !st.seeds[p.k])) return; pushUndo(); c.plan[i] = mkPhase(p.k, p.a, { v, stop: p.stop != null ? p.stop : undefined }); if (v) st.vpick[p.k] = v; else delete st.vpick[p.k]; fixOverlap(c.plan); afterPlan(); },
   // Obstbäume: Schnitt, Ausdünnen, Gießen, Vlies, Wellpappe, Fallobst, Laub, Mumien, Monilia, Reiser, Veredeln (o: g Astgruppe, k Art, v Sorte)
   tact(t, tr, o) {
@@ -45,14 +45,18 @@ const CMD = {
     GARD.trees.push(t); if (st.reiser) st.reiser[t.v] = st.reiser[t.v] || st.year; applyGarden(false); goal('baum'); return t.id;
   },
   removeTree(id) { if (!treeById(id)) return; pushUndo(); GARD.trees = GARD.trees.filter((t) => t.id !== id); TACTS = TACTS.filter((e) => e.tr !== id); if (st.tsel === id) st.tsel = null; applyGarden(false); },
-  // Aufgabe abhaken oder zurücknehmen; Pflegeaufgaben wirken wie der Eingriff im Feld-Menü
+  // Aufgabe abhaken oder zurücknehmen; Pflegeaufgaben wirken wie der Eingriff im Feld-Menü,
+  // Zurücknehmen nimmt den Eingriff dieses Tages wieder heraus (Nistkasten und Nisthilfe bleiben hängen)
   task(key, text, bedId, a, tr) {
-    const d = today(), txt = 'Erledigt: ' + text, b = bedId || undefined;
-    if (st.done[key] != null) { const d0 = st.done[key]; delete st.done[key]; const i = JOUR.findIndex((j) => j.t === 'work' && j.y === st.year && j.d === d0 && j.txt === txt); if (i >= 0) JOUR.splice(i, 1); }
-    else {
+    const d = today(), txt = 'Erledigt: ' + text, b = bedId || undefined, bb = b || (a === 'turn' ? 'heap' : null);
+    const tp = a && a.slice(0, 2) === 'T:' ? (() => { const [, t, g, x, k] = a.split(':'); return { t, x, o: t === 'cut' ? { g: +g, k: x } : t === 'graft' ? { g: +g, v: x, k } : t === 'reiser' ? { v: x } : {} }; })() : null;
+    if (st.done[key] != null) {
+      const d0 = st.done[key]; delete st.done[key]; const i = JOUR.findIndex((j) => j.t === 'work' && j.y === st.year && j.d === d0 && j.txt === txt); if (i >= 0) JOUR.splice(i, 1);
+      if (tp && tp.t !== 'nest' && tp.t !== 'hotel') { const o = tp.o, n = TACTS.length; TACTS = TACTS.filter((e) => !(e.t === tp.t && (e.tr === tr || (tp.t === 'reiser' && e.tr === 'boerse')) && e.d === d0 && e.y === st.year && (o.g == null || e.g === o.g) && (o.k == null || e.k === o.k) && (o.v == null || e.v === o.v))); if (TACTS.length !== n) { runSim(); scheduleThumbs(); } }
+      else if (!tp && a && bb && hasAct(a, bb, d0)) CMD.unact(a, bb, d0);
+    } else {
       st.done[key] = d; goal('abhaken');
-      const bb = b || (a === 'turn' ? 'heap' : null);
-      if (a && a.slice(0, 2) === 'T:') { const [, t, g, x, k] = a.split(':'); if (t === 'nest') { if (!GARD.nest) GARD.nest = d <= 105 ? st.year : st.year + 1; goal('nest'); } else if (t === 'hotel') { GARD[t] = true; placeProps(); goal('mauerbiene'); } else { const o = t === 'cut' ? { g: +g, k: x } : t === 'graft' ? { g: +g, v: x, k } : t === 'reiser' ? { v: x } : {}, trR = t === 'reiser' ? (GARD.trees.some((q) => q.id === tr && q.s.G.some((gg) => gg.v === x && gg.L > 0.2)) ? tr : 'boerse') : tr; if (!treeCan(t, trR, o, d) && !hasTact(t, trR, d, o.g, o.k, o.v)) { TACTS.push(Object.assign({ t, tr: trR, d, y: st.year }, o)); if (t === 'reiser') st.reiser[x] = st.reiser[x] || st.year; if (t === 'cut') goal('schnitt'); if (t === 'thin') goal('duenn'); } } runSim(); scheduleThumbs(); }
+      if (tp) { const { t, x, o } = tp; if (t === 'nest') { if (!GARD.nest) GARD.nest = d <= 105 ? st.year : st.year + 1; goal('nest'); } else if (t === 'hotel') { GARD[t] = true; placeProps(); goal('mauerbiene'); } else { const trR = t === 'reiser' ? (GARD.trees.some((q) => q.id === tr && q.s.G.some((gg) => gg.v === x && gg.L > 0.2)) ? tr : 'boerse') : tr; if (!treeCan(t, trR, o, d) && !hasTact(t, trR, d, o.g, o.k, o.v)) { TACTS.push(Object.assign({ t, tr: trR, d, y: st.year }, o)); if (t === 'reiser') st.reiser[x] = st.reiser[x] || st.year; if (t === 'cut') goal('schnitt'); if (t === 'thin') goal('duenn'); } } runSim(); scheduleThumbs(); }
       else if (a && bb && !hasAct(a, bb, d)) { ACTS.push(Object.assign({ t: a, b: bb, d, y: st.year }, a === 'water' ? { mm: 10 } : {})); runSim(); scheduleThumbs(); }
       JOUR.push({ t: 'work', d, y: st.year, b, txt });
     }
@@ -79,7 +83,7 @@ const ripeIn = (b, d) => {
   return (ripeCache[key] = out.sort((x, y) => y[1] - x[1]));
 };
 // Arbeiten zählen: Eingriffe, Ernten und abgehakte Aufgaben dieses Jahres
-const workCount = () => ACTS.filter((e) => (e.y || Y0) === st.year).length + new Set(st.pick.filter((p) => p.y === st.year).map((p) => p.d + p.b)).size + Object.keys(st.done).length;
+const workCount = () => ACTS.filter((e) => (e.y || Y0) === st.year).length + new Set(st.pick.filter((p) => p.y === st.year).map((p) => p.d + p.b)).size + Object.keys(st.done).filter((k) => k.slice(0, 5) === st.year + '|').length;
 const workGoal = () => { if (workCount() >= 40) goal('fleiss'); };
 // day und nb: Ernte der Nachbarin an einem vergangenen Tag, während niemand da war
 CMD.harvest = (bedId, k, day, nb) => {

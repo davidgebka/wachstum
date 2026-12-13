@@ -46,7 +46,7 @@ const updDate = () => {
   bd.textContent = st.year > NOWY ? 'Plan · Gartenjahr ' + st.year : st.year < NOWY ? 'Rückblick · ' + st.year : d > t ? 'Prognose · ' + (d - t) + ' Tage voraus' : 'Rückblick · vor ' + (t - d) + ' Tagen';
 };
 // ---------- Ernte ----------
-const harvestOf = (list, d) => { let s = 0; list.forEach((c) => c.plan.forEach((p, pi) => { const y = YLD[p.k] || 0; if (!y) return; const [h0, h1] = p.hw || [p.m, p.e]; s += y * c.yf[pi] * cl01((Math.min(d, endOf(p)) - h0) / (h1 - h0)); })); if (list === cells) s += fruitTo(d); return s; };
+const harvestOf = (list, d) => { let s = 0; list.forEach((c) => c.plan.forEach((p, pi) => { const y = YLD[p.k] || 0; if (!y) return; s += y * c.yf[pi] * harvFrac(p, d); })); if (list === cells) s += fruitTo(d); return s; };
 const bandAt = (list, d) => { const t = tod(), base = harvestOf(list, Math.min(d, t)); if (d <= t) return [base, base, base]; const f = harvestOf(list, d) - harvestOf(list, t), k = Math.min(1, (d - t) / 120); return [base + f * (1 - 0.32 * k), base + f, base + f * (1 + 0.22 * k)]; };
 const scopeCells = () => (st.lvl === 'garden' ? cells : BEDS[st.bed].cells);
 const D0 = 60, D1 = 340;
@@ -115,7 +115,7 @@ const yieldWhy = (c, pi) => {
 const wxIcon = (r, tx) => { const sun = '<circle cx="12" cy="11" r="4.2" fill="#e8a83a"/>', cloud = '<path d="M7 17h10a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.6 1.2A3 3 0 0 0 7 17z" fill="#9aa5ab"/>', drops = '<path d="M9 19l-1 2.5M13 19l-1 2.5M17 19l-1 2.5" stroke="#3a78c2" stroke-width="1.8" stroke-linecap="round"/>'; return '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">' + (r >= 1 ? cloud + drops : r >= 0.2 || tx < 8 ? sun + cloud : sun) + '</svg>'; };
 const fcStrip = (d) => {
   if (st.year !== NOWY || d !== tod() || d > 358) return '';
-  const real = WX.real && WX.fcTo > d; let h = '<h3>' + (real ? 'Wetterbericht ' + locNow().n : 'Aussicht (Modellwetter)') + '</h3><div class="fc" role="list">';
+  const real = WX.real && WX.fcTo > d, part = real && WX.fcTo < d + 7; let h = '<h3>' + (real ? 'Wetterbericht ' + locNow().n + (part ? ' bis ' + fmt(WX.fcTo) + ', danach Modellwetter' : '') : 'Aussicht (Modellwetter)') + '</h3><div class="fc" role="list">';
   for (let q = d + 1; q <= d + 7; q++) { const r = WX.rain[q], tx = Math.round(WX.tmax[q]), tn = Math.round(WX.tmin[q]); h += '<div role="listitem" aria-label="' + wdOf(st.year, q) + ' ' + fmt(q) + ': ' + tx + ' bis ' + tn + ' Grad, ' + r.toFixed(0) + ' mm Regen"><b>' + wdOf(st.year, q) + '</b>' + wxIcon(r, tx) + tx + '°<br><span class="' + (tn <= 0 ? 'fr' : 'rn') + '">' + tn + '°</span>' + (r >= 1 ? '<br><span class="rn">' + Math.round(r) + ' mm</span>' : '') + '</div>'; }
   return h + '</div>' + (real ? '' : '<div class="note" style="margin-top:-4px">Echtes Wetter und Wetterbericht lädst du im Gartenbau unter „Echtes Wetter“.</div>');
 };
@@ -287,7 +287,7 @@ const ACT = {
   twigs: () => CMD.twigs(cells[st.sel].b.n),
   reset: (el) => {
     if (!el.dataset.sure) { el.dataset.sure = 1; el.textContent = 'Wirklich? Garten, Pläne, Tagebuch und Jahre gehen verloren'; return; }
-    GARD = G0(); ACTS = []; TACTS = []; st.tsel = null; CARRY = {}; HIST = {}; JOUR = []; autoWater = true; Object.assign(st, { day: TODAY, year: Y0, seen: TODAY, seenY: Y0, edit: false, gedit: false, brush: null, hedgehog: false, yrs: {}, goals: {}, seeds: {}, reiser: {}, pick: [] });
+    GARD = G0(); ACTS = []; TACTS = []; st.tsel = null; CARRY = {}; HIST = {}; JOUR = []; autoWater = true; Object.assign(st, { day: TODAY, year: Y0, seen: TODAY, seenY: Y0, edit: false, gedit: false, brush: null, hedgehog: false, yrs: {}, goals: {}, seeds: {}, reiser: {}, pick: [], done: {}, vpick: {}, rotNext: null, heap0: null });
     undoStack.length = 0; applyGarden(true);
   }
 };

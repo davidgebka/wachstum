@@ -108,7 +108,18 @@ const BT = { T: 8, b: 9, Q: 8, B: 7, P: 6, M: 6, E: 5, K: 5, R: 5, S: 4, C: 4, Z
 const FROSTK = { T: 1, b: 1, Q: 1, B: 1, P: 0.7, M: 0.4, G: 0.3, E: 0.2 };
 const age0 = (p, d) => d - p.a;
 const EMERGE = { P: 24, B: 9, G: 10, M: 10 }; // Tage bis zum Auflaufen: vorher schützt der Boden vor Frost
-const tRef = (d) => 13 + 11 * Math.sin(2 * Math.PI * (d - 110) / 365) - 3.9;
+// Bezug: Tagesmittel im Normaljahr des Modellwetters in Ulm (zwölf Jahre, über drei Wochen geglättet), wie bei den Obstbäumen.
+// So reift in Ulm im Mittel alles zum Kalendertermin; andere Orte und Jahre weichen nur um ihren echten Unterschied ab.
+let TREF = null;
+const tRef = (d) => {
+  if (!TREF) {
+    const sd = seed, raw = new Float32Array(368); TREF = new Float32Array(368);
+    for (let y = 2001; y <= 2012; y++) { const w = genWX(y, 'ulm'); for (let q = 1; q <= 366; q++) raw[q] += (w.tmax[q] + w.tmin[q]) / 24; }
+    seed = sd;
+    for (let q = 1; q <= 366; q++) { let s = 0, n = 0; for (let r = q - 10; r <= q + 10; r++) if (r >= 1 && r <= 366) { s += raw[r]; n++; } TREF[q] = s / n; }
+  }
+  return TREF[Math.max(1, Math.min(366, Math.round(d)))];
+};
 const autumnFrost = () => { if (WX._af == null) { WX._af = 367; for (let d = 245; d <= 366; d++) if (WX.tmin[d] <= -1) { WX._af = d; break; } } return WX._af; };
 const pheno = (c) => {
   const af = autumnFrost();
@@ -175,10 +186,10 @@ const heapSim = () => {
   GARD.trees.forEach((t) => { const r = TSIM[t.id]; if (!r) return; const k = 110 * Math.pow(r.geo.R[250] / 1.1, 2); for (let d = 251; d <= 366; d++) res[d] += k * Math.max(0, r.leaf[d - 1] - r.leaf[d]); }); // Herbstlaub
   cells.forEach((c) => c.plan.forEach((p) => { const e = Math.min(366, Math.round(endOf(p))); if (RES[p.k] && e >= 1) res[e] += RES[p.k]; }));
   ACTS.forEach((e) => { if (e.t === 'comp' && (e.y || Y0) === st.year) { const b = BEDS.find((x) => x.id === e.b); if (b) use[e.d] = (use[e.d] || 0) + 3 * b.w * b.d; } });
-  let raw = h0[1], mat = h0[2], buy = 0, turned = ACTS.some((e) => e.t === 'turn' && (e.y || Y0) === st.year);
+  let raw = h0[1], mat = h0[2], buy = 0; const turnD = Math.min(367, ...ACTS.filter((e) => e.t === 'turn' && (e.y || Y0) === st.year).map((e) => e.d)); // ab dem Umsetzen schneller
   for (let d = 1; d <= 366; d++) {
     raw += 0.6 + res[d];
-    const tm = (WX.tmax[d] + WX.tmin[d]) / 2, k = 0.005 * Math.pow(2, (Math.max(0, tm) - 10) / 10) * (turned ? 1.3 : 1), m = raw * k;
+    const tm = (WX.tmax[d] + WX.tmin[d]) / 2, k = 0.005 * Math.pow(2, (Math.max(0, tm) - 10) / 10) * (d >= turnD ? 1.3 : 1), m = raw * k;
     raw -= m; mat += 0.5 * m;
     if (use[d]) { const t = Math.min(mat, use[d]); mat -= t; buy += use[d] - t; }
     R[d] = raw; M[d] = mat;

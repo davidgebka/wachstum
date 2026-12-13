@@ -109,11 +109,12 @@ const endPtr = (e) => {
   if (ptrs.size === 0) {
     if (moved < 6) {
       const now = performance.now();
+      // Cozy: ein gewähltes Werkzeug geht vor, sonst fängt ein vorbeifliegendes Tier den Tipp ab
+      if (isCozy() && toolTap(pick(e.offsetX, e.offsetY))) { lastTap = now; return; }
       // Tiere zuerst: Katze streicheln, Schnecken sammeln, sonst ein kurzer Text am Tier
       if (faunaTap(e.offsetX, e.offsetY)) { lastTap = now; return; }
       const c = pick(e.offsetX, e.offsetY), tp = !st.brush && (st.lvl === 'garden' || !c) ? pickTree(e.offsetX, e.offsetY) : null;
-      // Cozy: gewähltes Werkzeug auf ein Beet, reife Pflanze antippen erntet
-      if (isCozy() && toolTap(c)) { lastTap = now; return; }
+      // Cozy: reife Pflanze antippen erntet
       if (isCozy() && c && czTapRipe(c)) { lastTap = now; return; }
       if (tp) { selectTree(tp.id); lastTap = now; return; }
       if (!c && isCozy()) { const g = groundAt(e.offsetX, e.offsetY); if (g) { FIG.queue = null; walkTo(g.x, g.z); } }

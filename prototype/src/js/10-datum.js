@@ -4,7 +4,7 @@ let TODAY = 141, NOWY = 2026;
 const realNow = () => { const n = new Date(), y = n.getFullYear(), leap = y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0); let d = Math.floor((Date.UTC(y, n.getMonth(), n.getDate()) - Date.UTC(y, 0, 1)) / 864e5) + 1; if (leap && n.getMonth() > 1) d--; return [y, Math.min(365, d)]; };
 const setCalendar = (real) => { if (real) [NOWY, TODAY] = realNow(); else { NOWY = 2026; TODAY = 141; } };
 const WDN = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
-const wdOf = (y, d) => WDN[new Date(y, 0, Math.floor(d)).getDay()];
+const wdOf = (y, d) => { const [dd, m] = dm(d); return WDN[new Date(y, m, dd).getDay()]; }; // Tag im Jahr ohne Schalttag
 const MON = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
 const MONL = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
 const MD = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];

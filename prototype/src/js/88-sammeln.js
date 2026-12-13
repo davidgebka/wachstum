@@ -5,15 +5,16 @@ const modal = (html, bind, onClose) => { dlg.classList.remove('wide'); $('#dlgIn
 dlg.addEventListener('click', (e) => { if (e.target === dlg || (e.target.closest && e.target.closest('[data-x="close"]'))) dlg.close(); });
 dlg.addEventListener('close', () => { if (dlgClose) { const f = dlgClose; dlgClose = null; f(); } });
 // kleine Meldung unten
-let toastT = 0;
-// Meldungen ohne Knopf warten kurz, wenn gerade eine andere zu lesen ist; mit Knopf kommen sie sofort
-let toastQ = [], toastAt = 0, toastQT = 0;
+// Meldungen ohne Knopf warten kurz, wenn gerade eine andere zu lesen ist.
+// Eine Meldung mit Knopf („Rückgängig“ …) wird nicht überschrieben: was währenddessen kommt, wartet dahinter
+let toastT = 0, toastUndo = false, toastAt = 0, toastQT = 0; const toastQ = [];
+const toastEnd = () => { clearTimeout(toastT); $('#toast').classList.remove('on'); toastUndo = false; if (toastQ.length) { clearTimeout(toastQT); toastQT = setTimeout(toastNext, 250); } };
 const toast = (t, fn, label, ms) => {
   const el = $('#toast'), now = performance.now();
-  if (!fn && el.classList.contains('on') && now - toastAt < 1600 && toastQ.length < 4) { toastQ.push(t); clearTimeout(toastQT); toastQT = setTimeout(toastNext, 1700 - (now - toastAt)); return; }
-  el.textContent = t; el.classList.toggle('act', !!fn); toastAt = now;
-  if (fn) { const b = document.createElement('button'); b.textContent = label || 'Rückgängig'; b.onclick = () => { el.classList.remove('on'); fn(); }; el.appendChild(b); }
-  el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => { el.classList.remove('on'); toastNext(); }, ms || (fn ? 6000 : 3600));
+  if (!fn && (toastUndo || (el.classList.contains('on') && now - toastAt < 1600))) { if (toastQ.length < 4) toastQ.push(t); if (!toastUndo) { clearTimeout(toastQT); toastQT = setTimeout(toastNext, 1700 - (now - toastAt)); } return; }
+  el.textContent = t; el.classList.toggle('act', !!fn); toastAt = now; toastUndo = !!fn;
+  if (fn) { const b = document.createElement('button'); b.textContent = label || 'Rückgängig'; b.onclick = () => { toastEnd(); fn(); }; el.appendChild(b); }
+  el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(toastEnd, ms || (fn ? 6000 : 3600));
 };
 const toastNext = () => { const t = toastQ.shift(); if (t) toast(t); };
 // Ziele
@@ -69,7 +70,10 @@ const newYear = (quiet) => {
     const key = cellKey(c), fams = [...new Set(c.plan.map((p) => FAM[p.k]).filter(Boolean))];
     HIST[key] = (HIST[key] || []).filter((e) => e[0] > y - 5).concat([[y, fams.join(',')]]);
     CARRY[key] = [y, +c.ns[366].toFixed(2)];
-    c.plan = fixOverlap(c.plan.map((p) => (p.k === 'R' ? mkPhase('R', 1) : mkPhase(p.k, p.a, Object.assign(p.n !== CROP[p.k].n && !/nächstes/.test(p.n) ? { n: p.n } : {}, p.stop != null ? { stop: p.stop } : {}, p.v ? { v: p.v } : {})))));
+    c.cut = [null, null, null]; // Geiztriebe wachsen im neuen Jahr neu
+    // junge Erdbeeren stehen ab jetzt das ganze Jahr: was vor ihnen im Feld stand, fällt weg
+    const yR = c.plan.find((p) => p.k === 'R' && p.a > 1 && p.stop == null);
+    c.plan = yR ? [mkPhase('R', 1)] : fixOverlap(c.plan.map((p) => (p.k === 'R' ? mkPhase('R', 1) : mkPhase(p.k, p.a, Object.assign(p.n !== CROP[p.k].n && !/nächstes/.test(p.n) ? { n: p.n } : {}, p.stop != null ? { stop: p.stop } : {}, p.v ? { v: p.v } : {})))));
   });
   if (st.rotNext) { const m = st.rotNext; st.rotNext = null; if (Object.entries(m).every(([a, b]) => BEDS.some((x) => x.id === a) && BEDS.some((x) => x.id === b))) { applyRot(m); packGarden(); } }
   treesNewYear();
@@ -77,6 +81,7 @@ const newYear = (quiet) => {
   if (GARD.pile) st.hedgehog = true;
   st.pick = st.pick.filter((p) => p.y >= y - 1);
   st.year = y + 1; st.day = 1; st.seen = 1; st.seenY = st.year;
+  undoStack.length = 0; // Rückgängig über den Jahreswechsel würde Bäume und Boden ins alte Jahr zurücksetzen
   WX = genWX(st.year, GARD.loc); planVer++; runSim(); drawWheel(); updWheel(); refresh(true); scheduleThumbs(); goal('jahr2'); save();
   if (!quiet) showYear(y);
 };
@@ -113,7 +118,7 @@ const czYearDlg = (y) => {
 const showYear = (y) => {
   if (isCozy()) { czYearDlg(y); return; }
   const r = st.yrs[y], best = Object.entries(r.by).sort((a, b) => b[1] - a[1]).slice(0, 3), conf = rotConflicts();
-  let h = '<div class="kicker">Gartenjahr ' + y + ' · ' + LOCS[r.loc].n + '</div><h2 id="dlgT">Das Jahr ist um</h2><div class="rows">';
+  let h = '<div class="kicker">Gartenjahr ' + y + ' · ' + (LOCS[r.loc] || locNow()).n + '</div><h2 id="dlgT">Das Jahr ist um</h2><div class="rows">';
   h += '<div class="row"><i style="background:#c0503a">kg</i><div>Geerntet: <strong>' + kg(r.kg) + ' kg</strong>' + (best.length ? ', vor allem ' + best.map(([k, v]) => nmK(k) + ' ' + kg(v) + ' kg').join(', ') : '') + '.</div></div>';
   h += '<div class="row"><i style="background:#3f7fae">l</i><div>' + r.rain + ' mm Regen. Gegossen ' + (r.tap + r.from) + ' l, davon ' + r.from + ' l aus der Regentonne.</div></div>';
   if (r.kg0 != null) h += '<div class="row"><i style="background:#2f7d57">♥</i><div>' + effLine(r, true) + '</div></div>';
