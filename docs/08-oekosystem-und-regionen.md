@@ -42,8 +42,15 @@ Ursprüngliche Planung:
 - **Vogelbuch**: Jede neue Art wird beim Antippen eingetragen, mit Datum. Es gibt eine Jahresliste und eine Gesamtliste sowie Ziele („10 Arten“, „ein Wintergast“).
 - Die Zeichnung ist parametrisch (`BIRD` in `66-getier.js`). Spechte, Elstern, Tauben und Krähen brauchen eigene Körperformen.
 
-### 4. Garten winterfest machen
-Aufgaben im Herbst, die auf das bestehende Laubhaufen- und Igelsystem aufbauen: Regentonne vor dem ersten Frost leeren, Beete mulchen, Stauden für Insekten stehen lassen, Kübel und empfindliche Pflanzen mit Vlies schützen, Futterhaus aufstellen.
+### 4. Garten winterfest machen (umgesetzt)
+Aufgaben im Herbst, die auf das bestehende Laubhaufen- und Igelsystem aufbauen. Alles läuft über `CMD.task` und die Handgriffe im Modell, beide Modi rechnen also gleich.
+
+- **Regentonne leeren** (ab Ende Oktober, dringend, wenn in den nächsten 7 Tagen eine Nacht unter −5 °C kommt): Ist sie ab November in einer Nacht unter −7 °C noch mehr als halb voll, reißt sie. Gerissen hält sie nur noch 40 % (120 l), auch im nächsten Jahr, bis man die Aufgabe „Riss flicken“ erledigt. Den Riss sieht man als helle Zickzacklinien an der Tonne; die Wasserkarte nennt die kleinere Menge.
+- **Leere Beete abdecken** (Ende Oktober bis Mitte Dezember, für alle Beete, in denen mindestens die Hälfte der Felder leer ist, in einer Zeile): Auf den leeren Feldern liegt dann sichtbar Laub, bis in den März des nächsten Jahres. Abgedeckte Felder behalten über den Winter mehr Stickstoff: 60 % statt 45 % des Rests aus dem Vorjahr.
+- **Futterhaus** und **Laubhaufen für den Igel** gab es schon; sie zählen mit.
+- **Karte „Winterfest · x von 4“** ab Anfang Oktober in Planung und Cozy, mit den vier Punkten. Sind alle erledigt, gibt es das Ziel „Winterfest“; das Cozy-Kapitel „Winter“ sammelt es mit den Vogelzielen.
+
+Weggelassen: Stauden stehen lassen und Kübel mit Vlies schützen. Das Modell hat weder Stauden noch Kübelpflanzen, die Aufgabe hätte also nichts bewirkt. Vlies gegen Frost gibt es schon für die Beete.
 
 ### 5. Katzen, Hund und Schäden
 - **Mehrere Nachbarskatzen** mit verschiedenen Fellmustern (getigert, schwarz, grau, dreifarbig), jede mit eigenem Charakter (scheu, verschmust, Jägerin).
@@ -61,6 +68,13 @@ Aufgaben im Herbst, die auf das bestehende Laubhaufen- und Igelsystem aufbauen: 
 ### 6. Arbeit sichtbar machen
 - **Leiter**: anlehnen, hochsteigen, in der Krone schneiden oder pflücken (Obst fliegt in den Korb), wieder herunter.
 - Danach die übrigen Werkzeuge: Spaten (Fuß drückt), Rechen (hin und her), Gießkanne (Wasserstrahl).
+
+### Zwischendurch (Wunsch aus der Runde): Auswahl, Schuppen, Regenrinne, Regentonne (umgesetzt)
+- **Auswahl hervorheben**: Zeigt man in der Aufgabenliste der Planung auf eine Aufgabe (Maus, Tastatur, auf dem Handy antippen), bleibt ihr Ziel kräftig und der Rest des Gartens wird blasser: Beete samt Pflanzen und Schildern, Bäume, Komposthaufen, Tonne, Schuppen. Ziele sind Beet, mehrere Beete, Baum, Regentonne oder Komposthaufen; Aufgaben ohne Ort (Laubhaufen) blenden nichts aus. Dasselbe gilt in der Planung, solange ein Beet oder ein Baum gewählt ist. Die Vorschaubilder im Zeitstreifen bleiben unberührt.
+- **Schuppen**: Steinsockel, helle Eckbretter, Tür mit Rahmen, Querriegeln, Z-Strebe und Griff, Sprossenfenster über der Tonne, Windbretter an den Giebeln, First und Ziegelreihen, ein Topf mit Pflanze neben der Tür.
+- **Regenrinne**: an beiden Traufen, Fallrohr mit Knie in die Tonne, auf der anderen Seite ein Fallrohr zum Boden. Nur Bild; das Modell rechnet wie bisher mit 9 m² Dachfläche.
+- **Zweite Regentonne** (`GARD.tank2`, `CMD.tank2`): in der Wasserkarte der Planung an- und abzubauen, im Cozy-Modus schlägt eine Karte sie vor, wenn die Tonne in diesem Jahr mindestens 10 Tage leer war. Sie steht hinter der ersten an der Schuppenwand, unten mit einem Schlauch verbunden. Fassungsvermögen 600 statt 300 l; reißt eine im Frost, gehen 180 l verloren. Ziel „Zweite Tonne“.
+- Die Aufgabe „Leere Beete abdecken“ eilt nicht und bekommt einen eigenen Platz hinter den höchstens 8 übrigen Aufgaben, damit sie nicht von der Liste fällt.
 
 ## Für später
 - Weitere Regionen (Norddeutschland, Alpenraum, mediterran) als Datenpakete und eine Auswahl im Spiel.

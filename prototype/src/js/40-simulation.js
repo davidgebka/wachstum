@@ -13,7 +13,11 @@ const NFIX = { B: 0.65 };
 const SPREAD = { T: 0.45, Q: 0.7, P: 0.35, K: 0.2, B: 0.25, G: 0.3, E: 0.2, L: 0.15, R: 0.2, M: 0.2 };
 const KC = { T: 1.15, b: 0.9, M: 0.9, B: 1.05, K: 1.05, E: 1.0, C: 1.05, Z: 1.05, S: 1.0, F: 0.8, G: 0.9, P: 1.15, Q: 1.0, R: 0.85, L: 1.0 }; // FAO-56 Tab. 12, Kc mitte
 const SLUG = { S: 1, K: 0.9, E: 0.9, b: 0.8, B: 0.7, Q: 0.7, F: 0.6, C: 0.3, T: 0.2, M: 0.3 };
-const NSTART = 75, CELLA = CELL * CELL, TANK = 300, ROOF = 9, Y0 = 2026;
+// Arbeiten für den Winter, die nur Regentonne und Übergang ins nächste Jahr betreffen (siehe unten)
+const WINTER_ACTS = ['cover', 'empty', 'mend'];
+const NSTART = 75, CELLA = CELL * CELL, TANK1 = 300, ROOF = 9, Y0 = 2026;
+// Fassungsvermögen: eine Tonne, mit dem Ausbau zwei verbundene (GARD.tank2); wird bei jeder Rechnung neu gesetzt
+let TANK = TANK1;
 // Standorte: Breite, Länge, Regen- und Temperaturfaktor gegenüber Ulm (Klimamittel 1991–2020, gerundet)
 const LOCS = {
   ulm: { n: 'Ulm', lat: 48.4, lon: 9.99, r: 1, t: 0 }, hamburg: { n: 'Hamburg', lat: 53.55, lon: 10.0, r: 0.98, t: -0.8 },
@@ -198,24 +202,33 @@ const heapSim = () => {
 };
 const runSim = (o) => {
   o = o || {};
+  TANK = TANK1 * (GARD.tank2 ? 2 : 1);
   treesRun();
   (o.bed != null ? BEDS[o.bed].cells : cells).forEach(pheno);
   const y = st.year, list = o.bed != null ? BEDS[o.bed].cells : cells, beds = o.bed != null ? [BEDS[o.bed]] : BEDS, dry = !!o.dry, n = list.length, idx = new Map(list.map((c, q) => [c, q]));
   const NB = list.map((c) => c.nb.map(([oc, di]) => [idx.get(oc), di]).filter((r) => r[0] != null)), NB1 = NB.map((a) => a.filter((r) => r[1] < 1.2).map((r) => r[0]));
-  const N = list.map((c) => { const cv = CARRY[cellKey(c)]; return cv != null && cv[0] === y - 1 ? 0.55 * c.b.n0 + 0.45 * cv[1] : c.b.n0; });
+  // Reststickstoff aus dem Vorjahr: ein Teil geht über den Winter mit dem Sickerwasser verloren. Mit Laub oder Kompost
+  // abgedeckte leere Felder halten etwa ein Drittel mehr davon (weniger Auswaschung, Bodenleben bleibt aktiv; Größenordnung).
+  const N = list.map((c) => { const cv = CARRY[cellKey(c)]; return cv != null && cv[0] === y - 1 ? 0.55 * c.b.n0 + (cv[2] ? 0.6 : 0.45) * cv[1] : c.b.n0; });
   const pool = new Float32Array(n), W = list.map((c) => c.b.wc * 0.8), sev = new Float32Array(n), dmg = new Float32Array(n);
   const TRT = list.map((c) => treeRootsOf(c)), twat = {}; // Baumwurzeln je Feld; Gießen der Bäume aus Tonne und Leitung
   TACTS.forEach((e) => { if (e.t === 'waterT' && e.y === y) twat[e.d] = (twat[e.d] || 0) + 100; });
   const LT = new Map(); beds.forEach((b) => bedLight(b, o.lightPart && o.lightPart.b === b ? o.lightPart : null).forEach((a, q) => LT.set(b.cells[q], a)));
   const pa = list.map((c) => c.plan.map((p) => ({ w: 0, s: 0, sn: 0, sw: 0, l: 0, lw: 0, h: 0, hw: 0, rot: rotOf(c, p.k, y)[0] })));
   const vs = new Float32Array(n), vw = new Float32Array(n);
-  let ns, nst, ws, wst, ls, hs, sd, vig, tankA, tapA, fromA, kpA, spA;
+  let ns, nst, ws, wst, ls, hs, sd, vig, tankA, capA, tapA, fromA, kpA, spA;
   const F = () => list.map(() => new Float32Array(368)), F1 = () => list.map(() => new Float32Array(368).fill(1));
-  if (!dry) { ns = F(); nst = F1(); ws = F(); wst = F1(); ls = F1(); hs = F(); sd = F(); vig = F1(); tankA = new Float32Array(368); tapA = new Float32Array(368); fromA = new Float32Array(368); kpA = new Float32Array(368); spA = new Float32Array(368); }
+  if (!dry) { ns = F(); nst = F1(); ws = F(); wst = F1(); ls = F1(); hs = F(); sd = F(); vig = F1(); tankA = new Float32Array(368); capA = new Float32Array(368); tapA = new Float32Array(368); fromA = new Float32Array(368); kpA = new Float32Array(368); spA = new Float32Array(368); }
   const cmp = {}, wat = {}, leaf = {}, slug = {}, flc = {}, spr = {};
-  ACTS.forEach((e) => { if ((e.y || Y0) !== y || e.t === 'turn' || e.t === 'poop') return; const m = e.t === 'comp' ? cmp : e.t === 'water' ? wat : e.t === 'leaf' ? leaf : e.t === 'fleece' ? flc : e.t === 'spray' ? spr : slug; (m[e.d] = m[e.d] || []).push(e); });
+  ACTS.forEach((e) => { if ((e.y || Y0) !== y || e.t === 'turn' || e.t === 'poop' || WINTER_ACTS.includes(e.t)) return; const m = e.t === 'comp' ? cmp : e.t === 'water' ? wat : e.t === 'leaf' ? leaf : e.t === 'fleece' ? flc : e.t === 'spray' ? spr : slug; (m[e.d] = m[e.d] || []).push(e); });
   const fleeceOn = {};
-  let tank = 160, tapSum = 0, fromSum = 0, kp = 0, sp = 0;
+  // Regentonne im Winter: geleert (Fallrohr umgelegt) bleibt sie bis Jahresende leer. Steht sie in einer strengen Frostnacht
+  // (unter −7 °C) noch mehr als halb voll, friert sie auf und reißt; gerissen hält sie nur noch 40 %, bis sie geflickt ist.
+  // Ein Riss aus dem Vorjahr (GARD.crack) gilt ab Jahresbeginn.
+  const tEmpty = Math.min(999, ...actsOf('empty', 'tonne', y).map((e) => e.d)), mends = actsOf('mend', 'tonne', y).map((e) => e.d);
+  let crackD = GARD.crack != null && GARD.crack < y ? 0 : 999, crackNew = null;
+  const capAt = (d) => (crackD <= d && !mends.some((m) => m >= crackD && m <= d) ? TANK - 0.6 * TANK1 : TANK); // gerissen hält eine Tonne nur noch 40 %
+  let tank = Math.min(160, capAt(NSTART)), tapSum = 0, fromSum = 0, kp = 0, sp = 0;
   const give = (b, mm) => { let add = 0; b.cells.forEach((c) => { const q = idx.get(c); if (q == null) return; W[q] += mm; add += mm * CELLA; }); const ft = Math.min(tank, add); tank -= ft; fromSum += ft; tapSum += add - ft; };
   const hosts = beds.map((b) => [b.cells.some((c) => c.plan.some((p) => p.k === 'T')), b.cells.some((c) => c.plan.some((p) => p.k === 'P'))]);
   const slugOff = {}, digs = catDigs(), dug = new Set(digs.map((e) => e.k + '|' + e.d)), tits = titsOn();
@@ -227,7 +240,8 @@ const runSim = (o) => {
     // Krautfäule nach Hutton: Nacht ≥ 10 °C und ≥ 6 Stunden mit rF ≥ 90 %; zwei solche Tage hintereinander = Infektionsgefahr
     const tn = WX.tmin[d], hutton = tn >= 10 && WX.hum[d] >= 6, wet = WX.hum[d] >= 6 && tn >= 8 && tx <= 30;
     kp = kp * 0.5 + (hutton && d >= 165 ? 1 : 0); sp = sp * 0.85 + (rain >= 2 && tx < 27 && d >= 90 && d <= 260 ? 1 : 0);
-    tank = Math.min(TANK, tank + rain * ROOF * 0.9);
+    if (d >= tEmpty) tank = 0; else tank = Math.min(capAt(d), tank + rain * ROOF * 0.9);
+    if (crackD === 999 && d >= 300 && d < tEmpty && tn <= -7 && tank > 0.5 * TANK) { crackD = crackNew = d; tank = Math.min(tank, capAt(d)); }
     (cmp[d] || []).forEach((e) => { const b = BEDS.find((x) => x.id === e.b); if (b) b.cells.forEach((c) => { const q = idx.get(c); if (q != null) pool[q] += 6; }); });
     (slug[d] || []).forEach((e) => { slugOff[e.b] = d; }); (flc[d] || []).forEach((e) => { fleeceOn[e.b] = d; });
     for (let q = 0; q < n; q++) { const rel = pool[q] * 0.045; pool[q] -= rel; N[q] += list[q].b.minr * tf + rel; W[q] += rain; }
@@ -300,7 +314,7 @@ const runSim = (o) => {
       if (p.k === 'B') { N[q] += 2.5; NB[q].forEach((r) => { N[r[0]] += 0.5; }); }
       if (p.k === 'G') N[q] += 1.5;
     }));
-    if (!dry) { for (let q = 0; q < n; q++) { ns[q][d] = N[q]; ws[q][d] = W[q]; } tankA[d] = tank; tapA[d] = tapSum; fromA[d] = fromSum; kpA[d] = kp; spA[d] = sp; }
+    if (!dry) { for (let q = 0; q < n; q++) { ns[q][d] = N[q]; ws[q][d] = W[q]; } tankA[d] = tank; capA[d] = capAt(d); tapA[d] = tapSum; fromA[d] = fromSum; kpA[d] = kp; spA[d] = sp; }
   }
   const yf = pa.map((arr, q) => arr.map((A, i) => {
     if (!(A.w > 0)) return 0; // nie gewachsen (z. B. von einer anderen Pflanzung verdeckt)
@@ -316,8 +330,8 @@ const runSim = (o) => {
   if (!dry) beds.forEach((b, bi) => { b._ap = apS[bi]; b._ld = ldS[bi];
   });
   if (o.bed == null) {
-    for (let d = 0; d < NSTART; d++) tankA[d] = 160;
-    SIM = { tank: tankA, tap: tapA, from: fromA, kp: kpA, sp: spA, nEnd: list.map((c, q) => N[q]), heap: heapSim(), cat: digs };
+    for (let d = 0; d < NSTART; d++) { tankA[d] = Math.min(160, capAt(NSTART)); capA[d] = capAt(NSTART); }
+    SIM = { tank: tankA, cap: capA, crack: crackNew, tap: tapA, from: fromA, kp: kpA, sp: spA, nEnd: list.map((c, q) => N[q]), heap: heapSim(), cat: digs };
   }
   simVer++;
   return yf;

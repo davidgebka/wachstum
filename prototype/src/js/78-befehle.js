@@ -11,6 +11,8 @@ const CMD = {
   turnHeap() { if (!ACTS.some((e) => e.t === 'turn' && e.y === st.year)) ACTS.push({ t: 'turn', b: 'heap', d: today(), y: st.year }); resim(); },
   roof(bedN) { const b = BEDS[bedN]; b.spec.roof = b.roof = !b.roof; resim(); },
   collar(bedN) { const b = BEDS[bedN]; b.spec.collar = b.collar = !b.collar; resim(); },
+  // zweite Regentonne anschließen oder wieder abbauen: doppelt so viel Regenwasser für trockene Wochen
+  tank2() { pushUndo(); if (GARD.tank2) delete GARD.tank2; else { GARD.tank2 = true; goal('tonne2'); } placeProps(); buildGrid(); resim(); },
   pile() { GARD.pile = true; placeProps(); resim(); goal('igel0'); },
   // Zweige zwischen die Reihen stecken: die Katze scharrt hier nicht mehr
   twigs(bedN) { const b = BEDS[bedN]; b.spec.twigs = b.twigs = !b.twigs; resim(); },
@@ -51,16 +53,20 @@ const CMD = {
   // Aufgabe abhaken oder zurücknehmen; Pflegeaufgaben wirken wie der Eingriff im Feld-Menü,
   // Zurücknehmen nimmt den Eingriff dieses Tages wieder heraus (Nistkasten und Nisthilfe bleiben hängen)
   task(key, text, bedId, a, tr) {
-    const d = today(), txt = 'Erledigt: ' + text, b = bedId || undefined, bb = b || (a === 'turn' ? 'heap' : null);
+    // Beete abdecken kann mehrere Beete auf einmal betreffen: bedId ist dann eine Liste wie 'I,III'
+    const ids = a === 'cover' && bedId && bedId.includes(',') ? bedId.split(',') : null;
+    const d = today(), txt = 'Erledigt: ' + text, b = ids ? undefined : bedId || undefined, bb = b || (a === 'turn' ? 'heap' : a === 'empty' || a === 'mend' ? 'tonne' : null);
     const tp = a && a.slice(0, 2) === 'T:' ? (() => { const [, t, g, x, k] = a.split(':'); return { t, x, o: t === 'cut' ? { g: +g, k: x } : t === 'graft' ? { g: +g, v: x, k } : t === 'reiser' ? { v: x } : {} }; })() : null;
     if (st.done[key] != null) {
       const d0 = st.done[key]; delete st.done[key]; const i = JOUR.findIndex((j) => j.t === 'work' && j.y === st.year && j.d === d0 && j.txt === txt); if (i >= 0) JOUR.splice(i, 1);
       if (tp && tp.t !== 'nest' && tp.t !== 'hotel') { const o = tp.o, n = TACTS.length; TACTS = TACTS.filter((e) => !(e.t === tp.t && (e.tr === tr || (tp.t === 'reiser' && e.tr === 'boerse')) && e.d === d0 && e.y === st.year && (o.g == null || e.g === o.g) && (o.k == null || e.k === o.k) && (o.v == null || e.v === o.v))); if (TACTS.length !== n) { runSim(); scheduleThumbs(); } }
+      else if (ids) ids.forEach((id) => { if (hasAct(a, id, d0)) CMD.unact(a, id, d0); });
       else if (!tp && a && bb && hasAct(a, bb, d0)) CMD.unact(a, bb, d0);
     } else {
       st.done[key] = d; goal('abhaken');
       if (a === 'feed') CMD.feed(); else if (a === 'feeder') CMD.feeder();
       if (tp) { const { t, x, o } = tp; if (t === 'nest') { if (!GARD.nest) GARD.nest = d <= 105 ? st.year : st.year + 1; goal('nest'); } else if (t === 'hotel') { GARD[t] = true; placeProps(); goal('mauerbiene'); } else { const trR = t === 'reiser' ? (GARD.trees.some((q) => q.id === tr && q.s.G.some((gg) => gg.v === x && gg.L > 0.2)) ? tr : 'boerse') : tr; if (!treeCan(t, trR, o, d) && !hasTact(t, trR, d, o.g, o.k, o.v)) { TACTS.push(Object.assign({ t, tr: trR, d, y: st.year }, o)); if (t === 'reiser') st.reiser[x] = st.reiser[x] || st.year; if (t === 'cut') goal('schnitt'); if (t === 'thin') goal('duenn'); } } runSim(); scheduleThumbs(); }
+      else if (ids) { ids.forEach((id) => { if (!hasAct(a, id, d)) ACTS.push({ t: a, b: id, d, y: st.year }); }); runSim(); scheduleThumbs(); }
       else if (a && bb && !hasAct(a, bb, d)) { ACTS.push(Object.assign({ t: a, b: bb, d, y: st.year }, a === 'water' ? { mm: 10 } : {})); runSim(); scheduleThumbs(); }
       JOUR.push({ t: 'work', d, y: st.year, b, txt });
     }

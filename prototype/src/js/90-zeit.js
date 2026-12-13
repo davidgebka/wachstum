@@ -102,7 +102,7 @@ const makeThumbs = () => {
   if (!strip.isConnected || strip.offsetParent === null) return;
   buildStrip();
   const sv = { day: st.day, sun: st.sun, roots: st.roots, el: st.el, soil: st.soil, water: st.water, health: st.health };
-  st.sun = false; st.roots = false; st.soil = false; st.water = false; st.health = false; st.el = 30; const lv = st.lvl; st.lvl = 'garden'; updFade(); st.lvl = lv;
+  st.sun = false; st.roots = false; st.soil = false; st.water = false; st.health = false; st.el = 30; const lv = st.lvl; st.lvl = 'garden'; selOff = true; updFade(); st.lvl = lv;
   let t, p;
   if (st.lvl === 'garden') { t = new THREE.Vector3(LAWN.x, 0.7, LAWN.z); p = Math.min(TW / (LAWN.w * 1.23), TH / (LAWN.d + 0.2)); }
   else { const b = BEDS[st.bed], s2 = b.w + b.d; t = new THREE.Vector3(b.x, b.h + 0.45, b.z); p = Math.min(TW / (s2 * 0.74 + 0.25), TH / (s2 * 0.36 + 1.1)); }
@@ -116,7 +116,7 @@ const makeThumbs = () => {
     g.putImageData(img, 0, 0);
   });
   // Panel nicht neu aufbauen: der Stand ist derselbe wie vorher, und ein Tipp genau jetzt ginge sonst ins Leere
-  Object.assign(st, sv); refresh(true, false, true); applyCam(); updStrip();
+  selOff = false; Object.assign(st, sv); refresh(true, false, true); applyCam(); updStrip();
 };
 const mq = matchMedia('(max-width: 820px)');
 const layoutBars = () => {
@@ -148,6 +148,7 @@ buildLbls();
 const NODE = [[-18, -1], [-27, 1], [-36, -1]];
 const proj = (x, y, z) => { const v = new THREE.Vector3(x, y, z).project(cam); return [(v.x + 1) / 2 * vp.w, (1 - v.y) / 2 * vp.h]; };
 const placeOverlay = () => {
+  lbls.forEach((el) => { const b = BEDS[+el.dataset.bed]; el.classList.toggle('dim', !!(b && b.sdim)); });
   const garden = st.lvl === 'garden' && !st.roots;
   lbls.forEach((el, n) => { const b = BEDS[n]; if (!garden || !b) { el.style.display = 'none'; return; } let best = null; [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([sx, sz]) => { const q = proj(b.x + sx * b.w / 2, b.h, b.z + sz * b.d / 2); if (!best || q[1] < best[1]) best = q; }); const cx = proj(b.x, b.h, b.z)[0]; el.style.display = 'block'; el.style.left = r1(cx) + 'px'; el.style.top = r1(best[1] - 8) + 'px'; });
   const c = cells[st.sel], lk = c.look, tag = $('#tag'), p = curPPM();

@@ -100,11 +100,47 @@ const roofS = new THREE.Shape([new THREE.Vector2(-0.62, 0), new THREE.Vector2(0.
 const roofGeo = new THREE.ExtrudeGeometry(roofS, { depth: 0.96, bevelEnabled: false }); roofGeo.translate(0, 1.15, -0.48);
 const roof = new THREE.Mesh(roofGeo, lam(0x9c5b45)); shedG.add(roof);
 const door = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.85, 0.02), lam(0x7d5a3c)); door.position.set(-0.18, 0.43, 0.41); shedG.add(door);
-const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.3, 8), lam(0x8a8f8c)); pipe.position.set(0.62, 1.0, 0.1); shedG.add(pipe);
+// Schuppen: Rahmen, Sockel, Tür mit Z-Strebe und Griff, Fenster, Dachkanten, Regenrinne mit Fallrohr zur Tonne
+{ const add = (geo, m, x, y, z, ry) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); if (ry) o.rotation.y = ry; shedG.add(o); return o; };
+  const trimM = lam(0xd8c4a0), darkM = lam(0x5e4430), stoneM = lam(0x9a968c), zincM = lam(0x9aa3a3), glassM = lam(0x9cc4cf), frameM = lam(0xf1ead8);
+  add(new THREE.BoxGeometry(1.06, 0.07, 0.86), stoneM, 0, 0.035, 0); // Sockel
+  [[-0.5, -0.4], [0.5, -0.4], [-0.5, 0.4], [0.5, 0.4]].forEach(([x, z]) => add(new THREE.BoxGeometry(0.06, 1.12, 0.06), trimM, x, 0.6, z)); // Eckbretter
+  // Tür: Rahmen, zwei Querriegel, Strebe, Griff
+  add(new THREE.BoxGeometry(0.48, 0.05, 0.03), trimM, -0.18, 0.875, 0.41); add(new THREE.BoxGeometry(0.04, 0.85, 0.03), trimM, -0.4, 0.43, 0.41); add(new THREE.BoxGeometry(0.04, 0.85, 0.03), trimM, 0.04, 0.43, 0.41);
+  [0.2, 0.68].forEach((y) => add(new THREE.BoxGeometry(0.36, 0.06, 0.015), darkM, -0.18, y, 0.425));
+  const br = add(new THREE.BoxGeometry(0.05, 0.56, 0.015), darkM, -0.18, 0.44, 0.425); br.rotation.z = -0.62;
+  add(new THREE.SphereGeometry(0.022, 8, 6), lam(0x2f2f2f), -0.03, 0.45, 0.44);
+  // Fenster an der Tonnenseite, oberhalb der Tonne
+  add(new THREE.BoxGeometry(0.02, 0.24, 0.32), frameM, 0.505, 0.95, -0.2); add(new THREE.BoxGeometry(0.02, 0.19, 0.27), glassM, 0.512, 0.95, -0.2);
+  add(new THREE.BoxGeometry(0.015, 0.19, 0.02), frameM, 0.52, 0.95, -0.2); add(new THREE.BoxGeometry(0.015, 0.02, 0.27), frameM, 0.52, 0.95, -0.2);
+  add(new THREE.BoxGeometry(0.06, 0.03, 0.36), trimM, 0.52, 0.825, -0.2);
+  // Dach: Windbretter an den Giebeln, First, Ziegelreihen
+  const sl = Math.hypot(0.62, 0.42), ang = Math.atan2(0.42, 0.62);
+  [-1, 1].forEach((sx) => { [-0.49, 0.49].forEach((z) => { const o = add(new THREE.BoxGeometry(sl + 0.04, 0.05, 0.025), trimM, sx * 0.31, 1.15 + 0.21 + 0.015, z); o.rotation.z = -sx * ang; });
+    for (let r = 1; r <= 3; r++) { const t = r / 4, o = add(new THREE.BoxGeometry(0.012, 0.012, 0.97), lam(0x7e4636), sx * 0.62 * (1 - t), 1.15 + 0.42 * t + 0.008, 0); o.rotation.z = -sx * ang; } });
+  add(new THREE.BoxGeometry(0.06, 0.04, 1.0), lam(0x6e3a2c), 0, 1.575, 0);
+  // Regenrinne an beiden Traufen, Fallrohr auf der Tonnenseite
+  const gut = new THREE.CylinderGeometry(0.035, 0.035, 1.0, 10, 1, true, 0, Math.PI);
+  [-1, 1].forEach((sx) => { const g = add(gut, new THREE.MeshLambertMaterial({ color: 0x9aa3a3, side: THREE.DoubleSide }), sx * 0.655, 1.14, 0); g.rotation.x = Math.PI / 2; g.rotation.y = sx > 0 ? 0 : Math.PI; });
+  add(new THREE.CylinderGeometry(0.022, 0.022, 0.32, 8), zincM, 0.66, 0.99, 0.1);
+  const elb = add(new THREE.CylinderGeometry(0.022, 0.022, 0.12, 8), zincM, 0.7, 0.81, 0.1); elb.rotation.z = 0.6;
+  add(new THREE.CylinderGeometry(0.022, 0.022, 1.0, 8), zincM, -0.66, 0.6, -0.3); // Fallrohr hinten auf der anderen Seite
+}
+// Topf mit Pflanze neben der Tür
+const potG = new THREE.Group(); { const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.055, 0.12, 12), lam(0xb8643c)); pot.position.y = 0.06; potG.add(pot); const bush = new THREE.Mesh(new THREE.IcosahedronGeometry(0.1, 0), new THREE.MeshPhongMaterial({ color: 0x5f8f4e, flatShading: true, shininess: 0 })); bush.position.y = 0.19; potG.add(bush); potG.position.set(-0.48, 0, 0.5); shedG.add(potG); }
 // Nisthilfe für Mauerbienen am Schuppen: Kasten mit hohlen Stängeln
 const hotelM = new THREE.Group(); { const bx = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.2, 0.08), lam(0xa8794a)); hotelM.add(bx); const tube = lam(0xd9c08a); for (let q = 0; q < 9; q++) { const c = new THREE.Mesh(new THREE.CircleGeometry(0.022, 10), tube); c.position.set(-0.08 + (q % 3) * 0.08, -0.06 + Math.floor(q / 3) * 0.06, 0.041); hotelM.add(c); } } hotelM.visible = false; propsG.add(hotelM);
 const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.24, 0.8, 20), [lam(0x5f8790), lam(0x3f5f68), lam(0x5f8790)]); barrel.position.set(BARREL.x, 0.4, BARREL.z); propsG.add(barrel);
-const barrelTop = new THREE.Mesh(new THREE.CircleGeometry(0.23, 20), lam(0x3c6c8a)); barrelTop.rotation.x = -Math.PI / 2; barrelTop.position.set(BARREL.x, 0.79, BARREL.z); propsG.add(barrelTop);
+const barrelTop = new THREE.Mesh(new THREE.CircleGeometry(0.23, 20), lam(0x3c6c8a));
+// Riss in der Tonne (zwei Seiten, damit man ihn aus jeder Richtung sieht)
+const crackM = new THREE.Group(); { const m = new THREE.LineBasicMaterial({ color: 0xc9d8d6 }); [0, Math.PI / 2, Math.PI, -Math.PI / 2].forEach((a) => { const pts = [[0, 0.32], [0.03, 0.22], [-0.01, 0.12], [0.025, 0.02], [-0.005, -0.08]].map(([u, v]) => new THREE.Vector3(Math.sin(a) * 0.268 + Math.cos(a) * u, v, Math.cos(a) * 0.268 - Math.sin(a) * u)); crackM.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), m)); }); }
+crackM.visible = false; barrel.add(crackM);
+barrelTop.rotation.x = -Math.PI / 2; barrelTop.position.set(BARREL.x, 0.79, BARREL.z); propsG.add(barrelTop);
+// zweite Regentonne (Ausbau): steht hinter der ersten an der Schuppenwand, unten mit einem Schlauch verbunden
+const barrel2 = new THREE.Mesh(barrel.geometry, barrel.material), barrelTop2 = new THREE.Mesh(barrelTop.geometry, barrelTop.material);
+barrelTop2.rotation.x = -Math.PI / 2; propsG.add(barrel2); propsG.add(barrelTop2);
+const hose2 = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.3, 8), lam(0x3f6a4a)); hose2.rotation.x = Math.PI / 2; propsG.add(hose2);
+const BARREL2 = { x: 0, z: 0 };
 // ---------- Beete ----------
 const faceColsOf = (b) => {
   const at = (i, j) => b.cells[j * b.nx + i], I = [...Array(b.nx).keys()], J = [...Array(b.nz).keys()], Ir = [...I].reverse(), Jr = [...J].reverse();
@@ -137,6 +173,8 @@ const buildBedMeshes = () => {
   });
 };
 let sunHours = null, shadeNow = null;
+// Laubdecke: ab dem Abdecken bis Jahresende, und im neuen Jahr bis Anfang April, solange das Feld noch leer ist
+const winterCover = (c, d) => !phaseOf(c, d) && (actsOf('cover', c.b.id, st.year).some((e) => e.d <= d) || (d < 95 && !!(CARRY[cellKey(c)] || [])[2] && CARRY[cellKey(c)][0] === st.year - 1));
 const drawSoil = (b, big) => {
   const g = b.soilCv.getContext('2d'), w = 128;
   b.cells.forEach((c) => {
@@ -148,6 +186,7 @@ const drawSoil = (b, big) => {
     if (st.water) f = wCol(wAt(c, st.day));
     if (st.health) f = hCol(Math.max(c.hs[dI(st.day)], c.sd[dI(st.day)] * 0.9));
     g.fillStyle = f; g.fillRect(x, y, w, w);
+    if (winterCover(c, st.day) && !(st.sun && sunHours) && !st.soil && !st.water && !st.health) { seed = 7 + c.k; for (let q = 0; q < 26; q++) { const px = x + rnd() * w, py = y + rnd() * w; g.fillStyle = ['#b5652e', '#c98a3a', '#8f5a2e', '#d3a04a'][q % 4]; g.beginPath(); g.ellipse(px, py, 11, 6, rnd() * Math.PI, 0, 7); g.fill(); } }
     if (c.mulch && !(st.sun && sunHours) && !st.soil && !st.water && !st.health) { g.strokeStyle = 'rgba(150,115,60,0.55)'; g.lineWidth = 3; seed = 3 + c.k; for (let q = 0; q < 14; q++) { const px = x + rnd() * w, py = y + rnd() * w, a = rnd() * Math.PI; g.beginPath(); g.moveTo(px, py); g.lineTo(px + Math.cos(a) * 22, py + Math.sin(a) * 22); g.stroke(); } }
     if (st.sun && shadeNow && shadeNow[c.k]) { g.fillStyle = 'rgba(30,30,50,0.38)'; g.fillRect(x, y, w, w); }
     g.strokeStyle = 'rgba(255,240,220,0.16)'; g.lineWidth = 3; g.strokeRect(x + 1.5, y + 1.5, w - 3, w - 3);
@@ -239,10 +278,10 @@ const treeBlocks = (px, py, pz, ex, ey, ez) => treeNow.some((tr) => { if (tr.r <
 // Ausblenden, was in Beet- und Pflanzenansicht vor dem Beet steht
 const fadeMats = (obj) => { const out = []; obj.traverse((o) => { if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => { if (!out.includes(m)) out.push(m); }); }); return out; };
 const FADERS = [
-  { c: heap.position, r: 0.6, mats: fadeMats(heap), fade: 1 },
-  { c: heap2.position, r: 0.6, mats: fadeMats(heap2), fade: 1 },
-  { c: new THREE.Vector3(), r: 0.45, mats: fadeMats(barrel).concat(fadeMats(barrelTop)), fade: 1 },
-  { c: new THREE.Vector3(), r: 1.0, mats: fadeMats(shedG), fade: 1 }
+  { k: 'heap', c: heap.position, r: 0.6, mats: fadeMats(heap), fade: 1 },
+  { k: 'heap2', c: heap2.position, r: 0.6, mats: fadeMats(heap2), fade: 1 },
+  { k: 'tonne', c: new THREE.Vector3(), r: 0.45, mats: fadeMats(barrel).concat(fadeMats(barrelTop), fadeMats(hose2)), fade: 1 },
+  { k: 'shed', c: new THREE.Vector3(), r: 1.0, mats: fadeMats(shedG), fade: 1 }
 ];
 const placeProps = () => {
   dropTrees3(); GARD.trees.forEach((t) => buildTree3(t, groupsAt(t, st.day)));
@@ -250,6 +289,8 @@ const placeProps = () => {
   heap2.visible = !!GARD.heap2; if (GARD.heap2) heap2.position.set(GARD.heap2.x, 0.325, GARD.heap2.z);
   SHED.x = GARD.shed.x; SHED.z = GARD.shed.z; BARREL.x = SHED.x + 0.82; BARREL.z = SHED.z + 0.1;
   shedG.position.set(SHED.x, 0, SHED.z); barrel.position.set(BARREL.x, 0.4, BARREL.z); barrelTop.position.set(BARREL.x, 0.79, BARREL.z);
+  BARREL2.x = BARREL.x; BARREL2.z = SHED.z - 0.46; [barrel2, barrelTop2, hose2].forEach((o) => { o.visible = !!GARD.tank2; });
+  barrel2.position.set(BARREL2.x, 0.4, BARREL2.z); barrelTop2.position.set(BARREL2.x, 0.79, BARREL2.z); hose2.position.set(BARREL.x + 0.2, 0.12, (BARREL.z + BARREL2.z) / 2);
   FADERS[2].c.set(BARREL.x, 0.4, BARREL.z); FADERS[3].c.set(SHED.x, 1.0, SHED.z); hotelM.visible = !!GARD.hotel; hotelM.position.set(SHED.x - 0.3, 0.95, SHED.z + 0.42);
 };
 // Garten neu aufbauen (nach Bearbeiten, Laden, Zurücksetzen)
@@ -260,13 +301,19 @@ rebuildScene();
 const FADEW = 0.4;
 const treeMats = (T) => [T.barkM, T.wsM, T.crownM, T.fruitM];
 const showFade = (o, mats) => { const f = Math.min(o.fade, o.fw == null ? 1 : o.fw); if (f === o.shown) return; o.shown = f; const tr = f < 1; mats.forEach((m) => { m.opacity = f; m.depthWrite = f > 0.5; if (m.transparent !== tr) { m.transparent = tr; m.needsUpdate = true; } }); };
+// Auswahl hervorheben: ist ein Beet, ein Baum oder ein Ding im Garten gewählt (oder zeigt man in der Aufgabenliste darauf),
+// wird alles andere etwas blasser. Ziel: { b: Beet-ID } | { bs: [Beet-IDs] } | { tr: Baum-ID } | { x: 'tonne' | 'heap' | 'heap2' | 'shed' }
+const SELDIM = 0.55;
+let hoverT = null, selOff = false; // selOff: Vorschaubilder im Zeitstreifen ohne Hervorhebung
+const selTarget = () => selOff ? null : hoverT || (isCozy() ? null : st.tsel ? { tr: st.tsel } : st.lvl !== 'garden' && BEDS[st.bed] ? { b: BEDS[st.bed].id } : null);
+const setHover = (t) => { if (JSON.stringify(t) === JSON.stringify(hoverT)) return; hoverT = t; applyCam(); };
 const updFade = () => {
-  const dir = camDir(st.az, st.el), on = st.lvl !== 'garden';
+  const dir = camDir(st.az, st.el), on = st.lvl !== 'garden', sel = selTarget(), dim = (hit) => (sel && !hit ? SELDIM : 1);
   const occ = (c, r, f) => { if (!on) return 1; const b = f, d = c.clone().sub(new THREE.Vector3(b.x, b.h + 0.3, b.z)), t = d.dot(dir); if (t <= 0) return 1; const perp = d.sub(dir.clone().multiplyScalar(t)).length(); return perp < r + Math.hypot(b.w, b.d) * 0.42 + 0.1 ? 0.16 : 1; };
   const fb = BEDS[st.bed];
-  Object.values(TREES3).forEach((T) => { const g = treeGeoAt(T.t, st.day); T.fade = occ(new THREE.Vector3(T.t.x, g.cy, T.t.z), g.r * 1.1, fb); showFade(T, treeMats(T)); });
-  FADERS.forEach((F) => { F.fade = occ(F.c, F.r, fb); showFade(F, F.mats); });
-  BEDS.forEach((b) => { const f = b === fb ? 1 : occ(new THREE.Vector3(b.x, b.h + 0.2, b.z), Math.hypot(b.w, b.d) * 0.42, fb); if (f !== b.fade) { b.fade = f; b.fadeMats.forEach((m) => { m.opacity = f; m.transparent = f < 1; m.depthWrite = f > 0.5; m.needsUpdate = true; }); } });
+  Object.values(TREES3).forEach((T) => { const g = treeGeoAt(T.t, st.day); T.fade = Math.min(occ(new THREE.Vector3(T.t.x, g.cy, T.t.z), g.r * 1.1, fb), dim(sel && sel.tr === T.t.id)); showFade(T, treeMats(T)); });
+  FADERS.forEach((F) => { F.fade = Math.min(occ(F.c, F.r, fb), dim(sel && sel.x === F.k)); showFade(F, F.mats); });
+  BEDS.forEach((b) => { const sd = dim(sel && (sel.b === b.id || (sel.bs && sel.bs.includes(b.id)))), f = Math.min(b === fb ? 1 : occ(new THREE.Vector3(b.x, b.h + 0.2, b.z), Math.hypot(b.w, b.d) * 0.42, fb), sd); b.sdim = sd < 1; if (f !== b.fade) { b.fade = f; b.fadeMats.forEach((m) => { m.opacity = f; m.transparent = f < 1; m.depthWrite = f > 0.5; m.needsUpdate = true; }); } });
 };
 // verdeckt die Kugel (Mitte c, Radius r) den Punkt p von der Kamera aus? m: halbe Breite dessen, was dahinter steht
 const hides = (c, r, p, dir, m) => { const d = c.clone().sub(p), t = d.dot(dir); return t > 0 && d.sub(dir.clone().multiplyScalar(t)).length() < r + m; };

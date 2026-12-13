@@ -21,7 +21,7 @@ const toastNext = () => { const t = toastQ.shift(); if (t) toast(t); };
 const GOALS = [
   ['plan', 'Erste Pläne', 'Ein Feld neu belegt'], ['folge', 'Nachkultur', 'Eine Folgekultur angehängt'], ['pinsel', 'Großzügig', 'Mehrere Felder mit dem Pinsel bepflanzt'],
   ['geiz', 'Gut gegeizt', 'Tomaten ausgegeizt'], ['ernte1', 'Erste Ernte', 'Das erste Gemüse ist reif'], ['tomate', 'Rot und reif', 'Die erste Tomate geerntet'],
-  ['kg10', 'Zehn Kilo', '10 kg in einer Saison'], ['kg40', 'Vorratskammer', '40 kg in einer Saison'], ['tonne', 'Regenwasser', 'Mehr als die Hälfte des Gießwassers aus der Tonne'],
+  ['kg10', 'Zehn Kilo', '10 kg in einer Saison'], ['kg40', 'Vorratskammer', '40 kg in einer Saison'], ['tonne', 'Regenwasser', 'Mehr als die Hälfte des Gießwassers aus der Tonne'], ['tonne2', 'Zweite Tonne', 'Eine zweite Regentonne angeschlossen'],
   ['bienen', 'Bienenweide', 'Sechs Felder blühen gleichzeitig'], ['igel0', 'Laubhaufen', 'Unterschlupf für Igel angelegt'], ['igel', 'Stachliger Gast', 'Ein Igel ist eingezogen'],
   ['dach', 'Trockene Füße', 'Regendach über den Tomaten'], ['bauen', 'Gartenplaner', 'Den Garten umgebaut'], ['wetter', 'Wetterfrosch', 'Echtes Wetter geladen'],
   ['tagebuch', 'Tagebuch', 'Die erste eigene Ernte eingetragen'], ['jahr2', 'Zweites Jahr', 'Ein Gartenjahr abgeschlossen'], ['folgefrei', 'Gute Fruchtfolge', 'Ein Jahr ohne Fruchtfolge-Konflikt'],
@@ -32,7 +32,7 @@ const GOALS = [
   ['baum', 'Baumpflanzer', 'Einen Obstbaum gepflanzt'], ['schnitt', 'Mit der Schere', 'Einen Obstbaum geschnitten'], ['duenn', 'Weniger ist mehr', 'Früchte ausgedünnt'],
   ['obst1', 'Eigenes Obst', 'Die erste Obsternte'], ['veredelt', 'Angewachsen', 'Eine Veredlung ist angewachsen'], ['familie', 'Familienbaum', 'Drei Sorten auf einem Baum'],
   ['mauerbiene', 'Mauerbienen', 'Nisthilfe für Mauerbienen aufgehängt'],
-  ['futterhaus', 'Futterhaus', 'Ein Futterhaus für den Winter aufgehängt'], ['vogel5', 'Fernglas', 'Fünf Vogelarten in einem Jahr gesehen'], ['vogel12', 'Vogelkunde', 'Zwölf Vogelarten in einem Jahr gesehen'],
+  ['futterhaus', 'Futterhaus', 'Ein Futterhaus für den Winter aufgehängt'], ['winterfest', 'Winterfest', 'Laubhaufen, Futterhaus, leere Regentonne und abgedeckte Beete'], ['vogel5', 'Fernglas', 'Fünf Vogelarten in einem Jahr gesehen'], ['vogel12', 'Vogelkunde', 'Zwölf Vogelarten in einem Jahr gesehen'],
   ['wintergast', 'Wintergast', 'Einen Wintergast im Garten entdeckt'], ['vogel25', 'Vogeljahr', '25 Punkte im Vogelbuch in einem Jahr']
 ];
 const goal = (id) => { if (st.goals[id]) return; const g = GOALS.find((x) => x[0] === id); if (!g) return; st.goals[id] = [st.year, Math.floor(st.day)]; toast('Ziel erreicht: ' + g[1] + (Object.keys(HATGOAL).some((h) => HATGOAL[h] === id) ? ' · neuer Hut für die Figur' : '')); save(); };
@@ -48,6 +48,7 @@ const checkDaily = (d) => {
   // aus dem Modell zählen, nicht aus dem Bild: das hängt an Ansicht und Zeitpunkt
   if (cells.filter((c) => blooms(c, d)).length >= 6) goal('bienen'); if (BEDS.some((b) => b.roof)) goal('dach'); if (st.hedgehog) goal('igel'); if (titsOn() && d >= 105 && d <= 185) goal('meisen');
   if (Object.keys(st.seeds).length >= 8) goal('samen');
+  if (d >= 280 && winterList(d).every((x) => x[1])) goal('winterfest');
   // Obstbäume: erste Ernte, angewachsene Veredlung, Familienbaum, Reiserbank
   if (fruitTo(d) > 0.2) goal('obst1');
   GARD.trees.forEach((t) => { const r = TSIM[t.id]; if (!r) return; const okG = r.graft.filter((q) => q.ok && q.show <= d); if (okG.length) goal('veredelt'); const vs = new Set(t.s.G.filter((g) => g.L > 0.2).map((g) => g.v)); okG.forEach((q) => vs.add(q.v)); if (vs.size >= 3) goal('familie'); vs.forEach((v) => { if (!st.reiser[v]) st.reiser[v] = st.year; }); });
@@ -85,7 +86,7 @@ const newYear = (quiet) => {
   cells.forEach((c) => {
     const key = cellKey(c), fams = [...new Set(c.plan.map((p) => FAM[p.k]).filter(Boolean))];
     HIST[key] = (HIST[key] || []).filter((e) => e[0] > y - 5).concat([[y, fams.join(',')]]);
-    CARRY[key] = [y, +c.ns[366].toFixed(2)];
+    CARRY[key] = [y, +c.ns[366].toFixed(2)].concat(actsOf('cover', c.b.id, y).length && !phaseOf(c, 366) ? [1] : []); // abgedeckt über den Winter
     c.cut = [null, null, null]; // Geiztriebe wachsen im neuen Jahr neu
     // junge Erdbeeren stehen ab jetzt das ganze Jahr: was vor ihnen im Feld stand, fällt weg
     const yR = c.plan.find((p) => p.k === 'R' && p.a > 1 && p.stop == null);
@@ -93,6 +94,7 @@ const newYear = (quiet) => {
   });
   if (st.rotNext) { const m = st.rotNext; st.rotNext = null; if (Object.entries(m).every(([a, b]) => BEDS.some((x) => x.id === a) && BEDS.some((x) => x.id === b))) { applyRot(m); packGarden(); } }
   treesNewYear();
+  if (SIM.cap[366] < TANK) GARD.crack = GARD.crack || y; else delete GARD.crack; // gerissene Tonne bleibt gerissen, bis sie geflickt ist
   if (SIM.heap) st.heap0 = [y + 1, Math.round(SIM.heap.raw[366]), Math.round(SIM.heap.mat[366])];
   if (GARD.pile) st.hedgehog = true;
   st.pick = st.pick.filter((p) => p.y >= y - 1);

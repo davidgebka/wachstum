@@ -112,3 +112,65 @@ test('Futterhaus: aufhängen, füllen, mehr Gäste im Winter; Vogelbuch zählt A
   expect(await page.evaluate(() => window.__st.feed)).toBeGreaterThan(0);
   expect(errors).toEqual([]);
 });
+
+const tick = (page, txt) => page.locator('.tasks li', { hasText: txt }).locator('.tick').first().click();
+
+test('Winterfest: Regentonne leeren schützt vor dem Frostriss, gerissen hält sie weniger, bis sie geflickt ist', async ({ page }) => {
+  const errors = await open(page);
+  // Modellwetter: irgendwann ab November die erste Nacht unter −7 °C, dann reißt die volle Tonne
+  const t0 = await page.evaluate(() => window.__api.tonne());
+  const frost = t0.tmin.findIndex((v, d) => d >= 300 && v <= -7 && t0.tank[d - 1] > 150);
+  expect(frost).toBeGreaterThan(300);
+  expect(t0.crack).toBe(frost);
+  expect(t0.cap[frost]).toBe(120); expect(t0.cap[frost - 1]).toBe(300);
+  // die Aufgabe steht in der Planung; abhaken leert die Tonne, dann reißt nichts
+  await page.evaluate(() => { window.__st.day = 300; window.__api.uiMode('plan'); });
+  await page.waitForTimeout(200);
+  await expect(page.locator('.tasks li', { hasText: 'Regentonne vor dem ersten starken Frost leeren' })).toHaveCount(1);
+  await tick(page, 'Regentonne vor dem ersten starken Frost leeren');
+  const t1 = await page.evaluate(() => window.__api.tonne());
+  expect(t1.crack).toBeNull(); expect(t1.tank[302]).toBe(0); expect(t1.cap[366]).toBe(300);
+  // ohne Leeren reißt sie, man sieht den Riss, und im neuen Jahr hält sie nur 120 l, bis sie geflickt ist
+  await expect(page.locator('.tasks li', { hasText: 'Regentonne vor dem ersten starken Frost leeren' })).toHaveCount(0);
+  await page.evaluate(() => window.__api.cmd('unact', 'empty', 'tonne', 300));
+  expect((await page.evaluate(() => window.__api.tonne())).crack).toBe(frost);
+  await page.evaluate((d) => { window.__st.day = d + 2; }, frost);
+  await page.waitForFunction(() => window.__api.cracked(), null, { timeout: 3000 });
+  await page.evaluate(() => { window.__api.newYear(true); window.__st.day = 100; });
+  const t2 = await page.evaluate(() => window.__api.tonne());
+  expect(t2.gcrack).toBeGreaterThan(2000); expect(t2.cap[150]).toBe(120);
+  await page.waitForTimeout(300);
+  await page.evaluate(() => window.__api.uiMode('plan'));
+  await tick(page, 'einen Riss bekommen');
+  const t3 = await page.evaluate(() => window.__api.tonne());
+  expect(t3.cap[99]).toBe(120); expect(t3.cap[150]).toBe(300);
+  expect(errors).toEqual([]);
+});
+
+test('Winterfest: abgedeckte leere Beete halten Stickstoff fürs nächste Jahr; Liste und Ziel', async ({ page }) => {
+  const errors = await open(page);
+  await page.evaluate(() => { window.__st.day = 320; window.__api.uiMode('plan'); });
+  await page.waitForTimeout(200);
+  await expect(page.locator('.winter')).toContainText('Winterfest');
+  // eine Aufgabe für alle leeren Beete, sie steht auch bei voller Liste noch da
+  const covers = page.locator('.tasks li', { hasText: 'für den Winter mit Laub oder Kompost abdecken' });
+  await expect(covers).toHaveCount(1);
+  const before = await page.evaluate(() => window.__api.carryOf());
+  await covers.locator('.tick').click();
+  await expect(covers).toHaveCount(0);
+  expect(await page.evaluate(() => window.__api.covered())).toBeGreaterThan(0);
+  await tick(page, 'Regentonne vor dem ersten starken Frost leeren');
+  await page.evaluate(() => { window.__api.cmd('pile'); window.__api.cmd('feeder'); });
+  expect(await page.evaluate(() => window.__api.winter())).toEqual([true, true, true, true]);
+  await expect(page.locator('.winter')).toContainText('4 von 4');
+  // das Ziel kommt mit dem nächsten Tag, wenn die Zeit läuft
+  await page.evaluate(() => { window.__st.speed = 1; });
+  await page.waitForFunction(() => !!window.__st.goals.winterfest, null, { timeout: 8000 });
+  await page.evaluate(() => { window.__st.speed = 0; });
+  // Jahreswechsel: die abgedeckten Felder sind vermerkt und liegen im Januar noch unter Laub
+  await page.evaluate(() => { window.__api.newYear(true); window.__st.day = 20; });
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => window.__api.carryOf())).toBeGreaterThan(before);
+  expect(await page.evaluate(() => window.__api.covered())).toBeGreaterThan(0);
+  expect(errors).toEqual([]);
+});

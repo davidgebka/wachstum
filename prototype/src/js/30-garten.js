@@ -37,7 +37,9 @@ const sanGard = () => {
   if (g.heap2 && typeof g.heap2 === 'object') g.heap2 = { x: fin(g.heap2.x, -10, 10, d.heap2.x), z: fin(g.heap2.z, -10, 10, d.heap2.z) }; else delete g.heap2; // zweite Kompostkiste
   sanTrees(g);
   g.pile = !!g.pile;
-  if (g.feeder) g.feeder = true; else delete g.feeder; // Futterhaus
+  if (g.feeder) g.feeder = true; else delete g.feeder;
+  if (g.tank2) g.tank2 = true; else delete g.tank2; // Futterhaus
+  if (g.crack) g.crack = Math.round(fin(g.crack, 2000, 2200, 0)) || undefined; else delete g.crack; // Regentonne im Frost gerissen (Jahr)
   if (g.nest) g.nest = Math.round(fin(g.nest, 2000, 2200, 0)) || undefined; else delete g.nest; // Nistkasten: ab diesem Jahr wohnen Meisen darin
   if (g.paths) g.paths = Array.isArray(g.paths) ? g.paths.slice(0, 8).filter((q) => Array.isArray(q) && (q.length === 4 || q.length === 5)).map((q) => q.map((v, i) => fin(v, i === 4 ? -180 : -20, i === 4 ? 180 : 20, 0))) : undefined;
   const seen = {};

@@ -280,7 +280,9 @@ h3{margin:4px 0 0;font-size:14px;font-weight:800}
 .bedRow .yl{font-size:13px;font-weight:700}
 .tasks{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
 .tasks li{display:flex;gap:8px;align-items:baseline;font-size:14px}
-.tasks li{align-items:center}.tasks li.done span{text-decoration:line-through;color:var(--mute)}
+.tasks li{align-items:center}.tasks li.hl{background:var(--soft);border-radius:8px;box-shadow:0 0 0 4px var(--soft)}
+.bedLbl{transition:opacity .2s}.bedLbl.dim{opacity:.45}
+.tasks li.done span{text-decoration:line-through;color:var(--mute)}
 .tick{flex:none;position:relative;width:22px;height:22px;border-radius:7px;border:2px solid var(--line);background:var(--panel);padding:0}
 .tick::before{content:"";position:absolute;inset:-11px}
 .tick[aria-pressed=true]{background:var(--ok);border-color:var(--ok)}

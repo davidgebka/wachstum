@@ -536,6 +536,7 @@ const hogTex = hog.material.map;
 const updFauna = (d) => {
   d = Math.floor(d);
   placeNest(); placeFeeder(d); placeTwigs(); updGround(d);
+  crackM.visible = SIM.cap[dI(d)] < TANK; barrelTop.material.color.setHex(SIM.tank[dI(d)] < 8 ? 0x2b383c : 0x3c6c8a); // Tonne: gerissen, leer
   const ps = st.roots ? [] : catPoops(d);
   poopM.forEach((m, i) => { const e = ps[i]; if (!e) { m.visible = false; m.userData.e = null; return; } const c = cells[e.k]; m.userData.e = e; m.userData.cell = c; m.userData.face = e.d % 2 ? 1 : -1; m.userData.x = c.x + ((e.d * 7) % 5 - 2) * 0.025; m.userData.z = c.z + ((e.d * 3) % 5 - 2) * 0.02; });
   twigG.visible = !st.roots;

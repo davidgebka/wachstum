@@ -279,7 +279,9 @@ h3{margin:4px 0 0;font-size:14px;font-weight:800}
 .bedRow .yl{font-size:13px;font-weight:700}
 .tasks{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
 .tasks li{display:flex;gap:8px;align-items:baseline;font-size:14px}
-.tasks li{align-items:center}.tasks li.done span{text-decoration:line-through;color:var(--mute)}
+.tasks li{align-items:center}.tasks li.hl{background:var(--soft);border-radius:8px;box-shadow:0 0 0 4px var(--soft)}
+.bedLbl{transition:opacity .2s}.bedLbl.dim{opacity:.45}
+.tasks li.done span{text-decoration:line-through;color:var(--mute)}
 .tick{flex:none;position:relative;width:22px;height:22px;border-radius:7px;border:2px solid var(--line);background:var(--panel);padding:0}
 .tick::before{content:"";position:absolute;inset:-11px}
 .tick[aria-pressed=true]{background:var(--ok);border-color:var(--ok)}
@@ -991,7 +993,9 @@ const sanGard = () => {
   if (g.heap2 && typeof g.heap2 === 'object') g.heap2 = { x: fin(g.heap2.x, -10, 10, d.heap2.x), z: fin(g.heap2.z, -10, 10, d.heap2.z) }; else delete g.heap2; // zweite Kompostkiste
   sanTrees(g);
   g.pile = !!g.pile;
-  if (g.feeder) g.feeder = true; else delete g.feeder; // Futterhaus
+  if (g.feeder) g.feeder = true; else delete g.feeder;
+  if (g.tank2) g.tank2 = true; else delete g.tank2; // Futterhaus
+  if (g.crack) g.crack = Math.round(fin(g.crack, 2000, 2200, 0)) || undefined; else delete g.crack; // Regentonne im Frost gerissen (Jahr)
   if (g.nest) g.nest = Math.round(fin(g.nest, 2000, 2200, 0)) || undefined; else delete g.nest; // Nistkasten: ab diesem Jahr wohnen Meisen darin
   if (g.paths) g.paths = Array.isArray(g.paths) ? g.paths.slice(0, 8).filter((q) => Array.isArray(q) && (q.length === 4 || q.length === 5)).map((q) => q.map((v, i) => fin(v, i === 4 ? -180 : -20, i === 4 ? 180 : 20, 0))) : undefined;
   const seen = {};
@@ -1089,7 +1093,11 @@ const NFIX = { B: 0.65 };
 const SPREAD = { T: 0.45, Q: 0.7, P: 0.35, K: 0.2, B: 0.25, G: 0.3, E: 0.2, L: 0.15, R: 0.2, M: 0.2 };
 const KC = { T: 1.15, b: 0.9, M: 0.9, B: 1.05, K: 1.05, E: 1.0, C: 1.05, Z: 1.05, S: 1.0, F: 0.8, G: 0.9, P: 1.15, Q: 1.0, R: 0.85, L: 1.0 }; // FAO-56 Tab. 12, Kc mitte
 const SLUG = { S: 1, K: 0.9, E: 0.9, b: 0.8, B: 0.7, Q: 0.7, F: 0.6, C: 0.3, T: 0.2, M: 0.3 };
-const NSTART = 75, CELLA = CELL * CELL, TANK = 300, ROOF = 9, Y0 = 2026;
+// Arbeiten für den Winter, die nur Regentonne und Übergang ins nächste Jahr betreffen (siehe unten)
+const WINTER_ACTS = ['cover', 'empty', 'mend'];
+const NSTART = 75, CELLA = CELL * CELL, TANK1 = 300, ROOF = 9, Y0 = 2026;
+// Fassungsvermögen: eine Tonne, mit dem Ausbau zwei verbundene (GARD.tank2); wird bei jeder Rechnung neu gesetzt
+let TANK = TANK1;
 // Standorte: Breite, Länge, Regen- und Temperaturfaktor gegenüber Ulm (Klimamittel 1991–2020, gerundet)
 const LOCS = {
   ulm: { n: 'Ulm', lat: 48.4, lon: 9.99, r: 1, t: 0 }, hamburg: { n: 'Hamburg', lat: 53.55, lon: 10.0, r: 0.98, t: -0.8 },
@@ -1274,24 +1282,33 @@ const heapSim = () => {
 };
 const runSim = (o) => {
   o = o || {};
+  TANK = TANK1 * (GARD.tank2 ? 2 : 1);
   treesRun();
   (o.bed != null ? BEDS[o.bed].cells : cells).forEach(pheno);
   const y = st.year, list = o.bed != null ? BEDS[o.bed].cells : cells, beds = o.bed != null ? [BEDS[o.bed]] : BEDS, dry = !!o.dry, n = list.length, idx = new Map(list.map((c, q) => [c, q]));
   const NB = list.map((c) => c.nb.map(([oc, di]) => [idx.get(oc), di]).filter((r) => r[0] != null)), NB1 = NB.map((a) => a.filter((r) => r[1] < 1.2).map((r) => r[0]));
-  const N = list.map((c) => { const cv = CARRY[cellKey(c)]; return cv != null && cv[0] === y - 1 ? 0.55 * c.b.n0 + 0.45 * cv[1] : c.b.n0; });
+  // Reststickstoff aus dem Vorjahr: ein Teil geht über den Winter mit dem Sickerwasser verloren. Mit Laub oder Kompost
+  // abgedeckte leere Felder halten etwa ein Drittel mehr davon (weniger Auswaschung, Bodenleben bleibt aktiv; Größenordnung).
+  const N = list.map((c) => { const cv = CARRY[cellKey(c)]; return cv != null && cv[0] === y - 1 ? 0.55 * c.b.n0 + (cv[2] ? 0.6 : 0.45) * cv[1] : c.b.n0; });
   const pool = new Float32Array(n), W = list.map((c) => c.b.wc * 0.8), sev = new Float32Array(n), dmg = new Float32Array(n);
   const TRT = list.map((c) => treeRootsOf(c)), twat = {}; // Baumwurzeln je Feld; Gießen der Bäume aus Tonne und Leitung
   TACTS.forEach((e) => { if (e.t === 'waterT' && e.y === y) twat[e.d] = (twat[e.d] || 0) + 100; });
   const LT = new Map(); beds.forEach((b) => bedLight(b, o.lightPart && o.lightPart.b === b ? o.lightPart : null).forEach((a, q) => LT.set(b.cells[q], a)));
   const pa = list.map((c) => c.plan.map((p) => ({ w: 0, s: 0, sn: 0, sw: 0, l: 0, lw: 0, h: 0, hw: 0, rot: rotOf(c, p.k, y)[0] })));
   const vs = new Float32Array(n), vw = new Float32Array(n);
-  let ns, nst, ws, wst, ls, hs, sd, vig, tankA, tapA, fromA, kpA, spA;
+  let ns, nst, ws, wst, ls, hs, sd, vig, tankA, capA, tapA, fromA, kpA, spA;
   const F = () => list.map(() => new Float32Array(368)), F1 = () => list.map(() => new Float32Array(368).fill(1));
-  if (!dry) { ns = F(); nst = F1(); ws = F(); wst = F1(); ls = F1(); hs = F(); sd = F(); vig = F1(); tankA = new Float32Array(368); tapA = new Float32Array(368); fromA = new Float32Array(368); kpA = new Float32Array(368); spA = new Float32Array(368); }
+  if (!dry) { ns = F(); nst = F1(); ws = F(); wst = F1(); ls = F1(); hs = F(); sd = F(); vig = F1(); tankA = new Float32Array(368); capA = new Float32Array(368); tapA = new Float32Array(368); fromA = new Float32Array(368); kpA = new Float32Array(368); spA = new Float32Array(368); }
   const cmp = {}, wat = {}, leaf = {}, slug = {}, flc = {}, spr = {};
-  ACTS.forEach((e) => { if ((e.y || Y0) !== y || e.t === 'turn' || e.t === 'poop') return; const m = e.t === 'comp' ? cmp : e.t === 'water' ? wat : e.t === 'leaf' ? leaf : e.t === 'fleece' ? flc : e.t === 'spray' ? spr : slug; (m[e.d] = m[e.d] || []).push(e); });
+  ACTS.forEach((e) => { if ((e.y || Y0) !== y || e.t === 'turn' || e.t === 'poop' || WINTER_ACTS.includes(e.t)) return; const m = e.t === 'comp' ? cmp : e.t === 'water' ? wat : e.t === 'leaf' ? leaf : e.t === 'fleece' ? flc : e.t === 'spray' ? spr : slug; (m[e.d] = m[e.d] || []).push(e); });
   const fleeceOn = {};
-  let tank = 160, tapSum = 0, fromSum = 0, kp = 0, sp = 0;
+  // Regentonne im Winter: geleert (Fallrohr umgelegt) bleibt sie bis Jahresende leer. Steht sie in einer strengen Frostnacht
+  // (unter −7 °C) noch mehr als halb voll, friert sie auf und reißt; gerissen hält sie nur noch 40 %, bis sie geflickt ist.
+  // Ein Riss aus dem Vorjahr (GARD.crack) gilt ab Jahresbeginn.
+  const tEmpty = Math.min(999, ...actsOf('empty', 'tonne', y).map((e) => e.d)), mends = actsOf('mend', 'tonne', y).map((e) => e.d);
+  let crackD = GARD.crack != null && GARD.crack < y ? 0 : 999, crackNew = null;
+  const capAt = (d) => (crackD <= d && !mends.some((m) => m >= crackD && m <= d) ? TANK - 0.6 * TANK1 : TANK); // gerissen hält eine Tonne nur noch 40 %
+  let tank = Math.min(160, capAt(NSTART)), tapSum = 0, fromSum = 0, kp = 0, sp = 0;
   const give = (b, mm) => { let add = 0; b.cells.forEach((c) => { const q = idx.get(c); if (q == null) return; W[q] += mm; add += mm * CELLA; }); const ft = Math.min(tank, add); tank -= ft; fromSum += ft; tapSum += add - ft; };
   const hosts = beds.map((b) => [b.cells.some((c) => c.plan.some((p) => p.k === 'T')), b.cells.some((c) => c.plan.some((p) => p.k === 'P'))]);
   const slugOff = {}, digs = catDigs(), dug = new Set(digs.map((e) => e.k + '|' + e.d)), tits = titsOn();
@@ -1303,7 +1320,8 @@ const runSim = (o) => {
     // Krautfäule nach Hutton: Nacht ≥ 10 °C und ≥ 6 Stunden mit rF ≥ 90 %; zwei solche Tage hintereinander = Infektionsgefahr
     const tn = WX.tmin[d], hutton = tn >= 10 && WX.hum[d] >= 6, wet = WX.hum[d] >= 6 && tn >= 8 && tx <= 30;
     kp = kp * 0.5 + (hutton && d >= 165 ? 1 : 0); sp = sp * 0.85 + (rain >= 2 && tx < 27 && d >= 90 && d <= 260 ? 1 : 0);
-    tank = Math.min(TANK, tank + rain * ROOF * 0.9);
+    if (d >= tEmpty) tank = 0; else tank = Math.min(capAt(d), tank + rain * ROOF * 0.9);
+    if (crackD === 999 && d >= 300 && d < tEmpty && tn <= -7 && tank > 0.5 * TANK) { crackD = crackNew = d; tank = Math.min(tank, capAt(d)); }
     (cmp[d] || []).forEach((e) => { const b = BEDS.find((x) => x.id === e.b); if (b) b.cells.forEach((c) => { const q = idx.get(c); if (q != null) pool[q] += 6; }); });
     (slug[d] || []).forEach((e) => { slugOff[e.b] = d; }); (flc[d] || []).forEach((e) => { fleeceOn[e.b] = d; });
     for (let q = 0; q < n; q++) { const rel = pool[q] * 0.045; pool[q] -= rel; N[q] += list[q].b.minr * tf + rel; W[q] += rain; }
@@ -1376,7 +1394,7 @@ const runSim = (o) => {
       if (p.k === 'B') { N[q] += 2.5; NB[q].forEach((r) => { N[r[0]] += 0.5; }); }
       if (p.k === 'G') N[q] += 1.5;
     }));
-    if (!dry) { for (let q = 0; q < n; q++) { ns[q][d] = N[q]; ws[q][d] = W[q]; } tankA[d] = tank; tapA[d] = tapSum; fromA[d] = fromSum; kpA[d] = kp; spA[d] = sp; }
+    if (!dry) { for (let q = 0; q < n; q++) { ns[q][d] = N[q]; ws[q][d] = W[q]; } tankA[d] = tank; capA[d] = capAt(d); tapA[d] = tapSum; fromA[d] = fromSum; kpA[d] = kp; spA[d] = sp; }
   }
   const yf = pa.map((arr, q) => arr.map((A, i) => {
     if (!(A.w > 0)) return 0; // nie gewachsen (z. B. von einer anderen Pflanzung verdeckt)
@@ -1392,8 +1410,8 @@ const runSim = (o) => {
   if (!dry) beds.forEach((b, bi) => { b._ap = apS[bi]; b._ld = ldS[bi];
   });
   if (o.bed == null) {
-    for (let d = 0; d < NSTART; d++) tankA[d] = 160;
-    SIM = { tank: tankA, tap: tapA, from: fromA, kp: kpA, sp: spA, nEnd: list.map((c, q) => N[q]), heap: heapSim(), cat: digs };
+    for (let d = 0; d < NSTART; d++) { tankA[d] = Math.min(160, capAt(NSTART)); capA[d] = capAt(NSTART); }
+    SIM = { tank: tankA, cap: capA, crack: crackNew, tap: tapA, from: fromA, kp: kpA, sp: spA, nEnd: list.map((c, q) => N[q]), heap: heapSim(), cat: digs };
   }
   simVer++;
   return yf;
@@ -1856,12 +1874,12 @@ const loadSaved = () => {
 const sanData = () => {
   if (GARD && typeof GARD === 'object' && !LOCS[GARD.loc]) GARD.loc = 'ulm'; // unbekannter Standort (Import, alter Stand)
   const okB = (b) => typeof b === 'string' && /^[A-Za-z0-9]{1,5}$/.test(b);
-  ACTS = (Array.isArray(ACTS) ? ACTS : []).filter((e) => e && ['comp', 'water', 'leaf', 'slug', 'fleece', 'spray', 'turn', 'poop'].includes(e.t) && okB(e.b) && Number.isFinite(+e.d)).map((e) => ({ t: e.t, b: e.b, d: +e.d, y: Math.round(fin(e.y, 2000, 2200, Y0)), mm: e.mm != null ? fin(e.mm, 1, 60, 10) : undefined }));
+  ACTS = (Array.isArray(ACTS) ? ACTS : []).filter((e) => e && ['comp', 'water', 'leaf', 'slug', 'fleece', 'spray', 'turn', 'poop', 'cover', 'empty', 'mend'].includes(e.t) && okB(e.b) && Number.isFinite(+e.d)).map((e) => ({ t: e.t, b: e.b, d: +e.d, y: Math.round(fin(e.y, 2000, 2200, Y0)), mm: e.mm != null ? fin(e.mm, 1, 60, 10) : undefined }));
   // Eingriffe an Obstbäumen: bekannte Art, Baum, Tag, Astgruppe, Schnitt- oder Veredlungsart, Sorte
   TACTS = (Array.isArray(TACTS) ? TACTS : []).filter((e) => e && TACT_T.includes(e.t) && typeof e.tr === 'string' && /^(O[0-9]{1,3}|boerse)$/.test(e.tr) && Number.isFinite(+e.d)).map((e) => { const o = { t: e.t, tr: e.tr, d: Math.round(fin(e.d, 1, 366, 1)), y: Math.round(fin(e.y, 2000, 2200, Y0)) }; if (e.g != null) o.g = Math.round(fin(e.g, -1, 4, -1)); if (typeof e.k === 'string' && (CUTK[e.k] || GRAFTM[e.k])) o.k = e.k; if (typeof e.v === 'string' && sortArt(e.v)) o.v = e.v; return o; }).filter((e) => (e.t !== 'cut' || e.k) && (e.t !== 'graft' || (e.k && e.v && e.g >= 0)) && (e.t !== 'reiser' || e.v)).slice(-600);
   JOUR = (Array.isArray(JOUR) ? JOUR : []).filter((j) => j && ['harvest', 'work', 'note'].includes(j.t) && Number.isFinite(+j.d)).map((j) => ({ t: j.t, d: Math.round(fin(j.d, 1, 366, 1)), y: Math.round(fin(j.y, 2000, 2200, Y0)), b: okB(j.b) ? j.b : undefined, k: CROP[j.k] ? j.k : undefined, kg: j.kg != null ? fin(j.kg, 0, 1000, 0) : undefined, txt: j.txt != null ? String(j.txt).slice(0, 300) : undefined })).filter((j) => j.t !== 'harvest' || j.k);
   const C2 = {}, H2 = {}, okK = (k) => /^[A-Za-z0-9]{1,5}:\d{1,2},\d{1,2}$/.test(k);
-  if (CARRY && typeof CARRY === 'object') Object.entries(CARRY).forEach(([k, v]) => { if (okK(k) && Array.isArray(v)) C2[k] = [Math.round(fin(v[0], 2000, 2200, Y0)), fin(v[1], 0, 300, 0)]; });
+  if (CARRY && typeof CARRY === 'object') Object.entries(CARRY).forEach(([k, v]) => { if (okK(k) && Array.isArray(v)) C2[k] = [Math.round(fin(v[0], 2000, 2200, Y0)), fin(v[1], 0, 300, 0)].concat(v[2] ? [1] : []); });
   if (HIST && typeof HIST === 'object') Object.entries(HIST).forEach(([k, v]) => { if (okK(k) && Array.isArray(v)) H2[k] = v.filter(Array.isArray).slice(-6).map((e) => [Math.round(fin(e[0], 2000, 2200, Y0)), cleanTxt(e[1], 80)]); });
   CARRY = C2; HIST = H2;
   st.year = Math.round(fin(st.year, 2000, 2200, Y0)); st.seenY = Math.round(fin(st.seenY, 2000, 2200, st.year));
@@ -2106,11 +2124,47 @@ const roofS = new THREE.Shape([new THREE.Vector2(-0.62, 0), new THREE.Vector2(0.
 const roofGeo = new THREE.ExtrudeGeometry(roofS, { depth: 0.96, bevelEnabled: false }); roofGeo.translate(0, 1.15, -0.48);
 const roof = new THREE.Mesh(roofGeo, lam(0x9c5b45)); shedG.add(roof);
 const door = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.85, 0.02), lam(0x7d5a3c)); door.position.set(-0.18, 0.43, 0.41); shedG.add(door);
-const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.3, 8), lam(0x8a8f8c)); pipe.position.set(0.62, 1.0, 0.1); shedG.add(pipe);
+// Schuppen: Rahmen, Sockel, Tür mit Z-Strebe und Griff, Fenster, Dachkanten, Regenrinne mit Fallrohr zur Tonne
+{ const add = (geo, m, x, y, z, ry) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); if (ry) o.rotation.y = ry; shedG.add(o); return o; };
+  const trimM = lam(0xd8c4a0), darkM = lam(0x5e4430), stoneM = lam(0x9a968c), zincM = lam(0x9aa3a3), glassM = lam(0x9cc4cf), frameM = lam(0xf1ead8);
+  add(new THREE.BoxGeometry(1.06, 0.07, 0.86), stoneM, 0, 0.035, 0); // Sockel
+  [[-0.5, -0.4], [0.5, -0.4], [-0.5, 0.4], [0.5, 0.4]].forEach(([x, z]) => add(new THREE.BoxGeometry(0.06, 1.12, 0.06), trimM, x, 0.6, z)); // Eckbretter
+  // Tür: Rahmen, zwei Querriegel, Strebe, Griff
+  add(new THREE.BoxGeometry(0.48, 0.05, 0.03), trimM, -0.18, 0.875, 0.41); add(new THREE.BoxGeometry(0.04, 0.85, 0.03), trimM, -0.4, 0.43, 0.41); add(new THREE.BoxGeometry(0.04, 0.85, 0.03), trimM, 0.04, 0.43, 0.41);
+  [0.2, 0.68].forEach((y) => add(new THREE.BoxGeometry(0.36, 0.06, 0.015), darkM, -0.18, y, 0.425));
+  const br = add(new THREE.BoxGeometry(0.05, 0.56, 0.015), darkM, -0.18, 0.44, 0.425); br.rotation.z = -0.62;
+  add(new THREE.SphereGeometry(0.022, 8, 6), lam(0x2f2f2f), -0.03, 0.45, 0.44);
+  // Fenster an der Tonnenseite, oberhalb der Tonne
+  add(new THREE.BoxGeometry(0.02, 0.24, 0.32), frameM, 0.505, 0.95, -0.2); add(new THREE.BoxGeometry(0.02, 0.19, 0.27), glassM, 0.512, 0.95, -0.2);
+  add(new THREE.BoxGeometry(0.015, 0.19, 0.02), frameM, 0.52, 0.95, -0.2); add(new THREE.BoxGeometry(0.015, 0.02, 0.27), frameM, 0.52, 0.95, -0.2);
+  add(new THREE.BoxGeometry(0.06, 0.03, 0.36), trimM, 0.52, 0.825, -0.2);
+  // Dach: Windbretter an den Giebeln, First, Ziegelreihen
+  const sl = Math.hypot(0.62, 0.42), ang = Math.atan2(0.42, 0.62);
+  [-1, 1].forEach((sx) => { [-0.49, 0.49].forEach((z) => { const o = add(new THREE.BoxGeometry(sl + 0.04, 0.05, 0.025), trimM, sx * 0.31, 1.15 + 0.21 + 0.015, z); o.rotation.z = -sx * ang; });
+    for (let r = 1; r <= 3; r++) { const t = r / 4, o = add(new THREE.BoxGeometry(0.012, 0.012, 0.97), lam(0x7e4636), sx * 0.62 * (1 - t), 1.15 + 0.42 * t + 0.008, 0); o.rotation.z = -sx * ang; } });
+  add(new THREE.BoxGeometry(0.06, 0.04, 1.0), lam(0x6e3a2c), 0, 1.575, 0);
+  // Regenrinne an beiden Traufen, Fallrohr auf der Tonnenseite
+  const gut = new THREE.CylinderGeometry(0.035, 0.035, 1.0, 10, 1, true, 0, Math.PI);
+  [-1, 1].forEach((sx) => { const g = add(gut, new THREE.MeshLambertMaterial({ color: 0x9aa3a3, side: THREE.DoubleSide }), sx * 0.655, 1.14, 0); g.rotation.x = Math.PI / 2; g.rotation.y = sx > 0 ? 0 : Math.PI; });
+  add(new THREE.CylinderGeometry(0.022, 0.022, 0.32, 8), zincM, 0.66, 0.99, 0.1);
+  const elb = add(new THREE.CylinderGeometry(0.022, 0.022, 0.12, 8), zincM, 0.7, 0.81, 0.1); elb.rotation.z = 0.6;
+  add(new THREE.CylinderGeometry(0.022, 0.022, 1.0, 8), zincM, -0.66, 0.6, -0.3); // Fallrohr hinten auf der anderen Seite
+}
+// Topf mit Pflanze neben der Tür
+const potG = new THREE.Group(); { const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.055, 0.12, 12), lam(0xb8643c)); pot.position.y = 0.06; potG.add(pot); const bush = new THREE.Mesh(new THREE.IcosahedronGeometry(0.1, 0), new THREE.MeshPhongMaterial({ color: 0x5f8f4e, flatShading: true, shininess: 0 })); bush.position.y = 0.19; potG.add(bush); potG.position.set(-0.48, 0, 0.5); shedG.add(potG); }
 // Nisthilfe für Mauerbienen am Schuppen: Kasten mit hohlen Stängeln
 const hotelM = new THREE.Group(); { const bx = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.2, 0.08), lam(0xa8794a)); hotelM.add(bx); const tube = lam(0xd9c08a); for (let q = 0; q < 9; q++) { const c = new THREE.Mesh(new THREE.CircleGeometry(0.022, 10), tube); c.position.set(-0.08 + (q % 3) * 0.08, -0.06 + Math.floor(q / 3) * 0.06, 0.041); hotelM.add(c); } } hotelM.visible = false; propsG.add(hotelM);
 const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.24, 0.8, 20), [lam(0x5f8790), lam(0x3f5f68), lam(0x5f8790)]); barrel.position.set(BARREL.x, 0.4, BARREL.z); propsG.add(barrel);
-const barrelTop = new THREE.Mesh(new THREE.CircleGeometry(0.23, 20), lam(0x3c6c8a)); barrelTop.rotation.x = -Math.PI / 2; barrelTop.position.set(BARREL.x, 0.79, BARREL.z); propsG.add(barrelTop);
+const barrelTop = new THREE.Mesh(new THREE.CircleGeometry(0.23, 20), lam(0x3c6c8a));
+// Riss in der Tonne (zwei Seiten, damit man ihn aus jeder Richtung sieht)
+const crackM = new THREE.Group(); { const m = new THREE.LineBasicMaterial({ color: 0xc9d8d6 }); [0, Math.PI / 2, Math.PI, -Math.PI / 2].forEach((a) => { const pts = [[0, 0.32], [0.03, 0.22], [-0.01, 0.12], [0.025, 0.02], [-0.005, -0.08]].map(([u, v]) => new THREE.Vector3(Math.sin(a) * 0.268 + Math.cos(a) * u, v, Math.cos(a) * 0.268 - Math.sin(a) * u)); crackM.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), m)); }); }
+crackM.visible = false; barrel.add(crackM);
+barrelTop.rotation.x = -Math.PI / 2; barrelTop.position.set(BARREL.x, 0.79, BARREL.z); propsG.add(barrelTop);
+// zweite Regentonne (Ausbau): steht hinter der ersten an der Schuppenwand, unten mit einem Schlauch verbunden
+const barrel2 = new THREE.Mesh(barrel.geometry, barrel.material), barrelTop2 = new THREE.Mesh(barrelTop.geometry, barrelTop.material);
+barrelTop2.rotation.x = -Math.PI / 2; propsG.add(barrel2); propsG.add(barrelTop2);
+const hose2 = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.3, 8), lam(0x3f6a4a)); hose2.rotation.x = Math.PI / 2; propsG.add(hose2);
+const BARREL2 = { x: 0, z: 0 };
 // ---------- Beete ----------
 const faceColsOf = (b) => {
   const at = (i, j) => b.cells[j * b.nx + i], I = [...Array(b.nx).keys()], J = [...Array(b.nz).keys()], Ir = [...I].reverse(), Jr = [...J].reverse();
@@ -2143,6 +2197,8 @@ const buildBedMeshes = () => {
   });
 };
 let sunHours = null, shadeNow = null;
+// Laubdecke: ab dem Abdecken bis Jahresende, und im neuen Jahr bis Anfang April, solange das Feld noch leer ist
+const winterCover = (c, d) => !phaseOf(c, d) && (actsOf('cover', c.b.id, st.year).some((e) => e.d <= d) || (d < 95 && !!(CARRY[cellKey(c)] || [])[2] && CARRY[cellKey(c)][0] === st.year - 1));
 const drawSoil = (b, big) => {
   const g = b.soilCv.getContext('2d'), w = 128;
   b.cells.forEach((c) => {
@@ -2154,6 +2210,7 @@ const drawSoil = (b, big) => {
     if (st.water) f = wCol(wAt(c, st.day));
     if (st.health) f = hCol(Math.max(c.hs[dI(st.day)], c.sd[dI(st.day)] * 0.9));
     g.fillStyle = f; g.fillRect(x, y, w, w);
+    if (winterCover(c, st.day) && !(st.sun && sunHours) && !st.soil && !st.water && !st.health) { seed = 7 + c.k; for (let q = 0; q < 26; q++) { const px = x + rnd() * w, py = y + rnd() * w; g.fillStyle = ['#b5652e', '#c98a3a', '#8f5a2e', '#d3a04a'][q % 4]; g.beginPath(); g.ellipse(px, py, 11, 6, rnd() * Math.PI, 0, 7); g.fill(); } }
     if (c.mulch && !(st.sun && sunHours) && !st.soil && !st.water && !st.health) { g.strokeStyle = 'rgba(150,115,60,0.55)'; g.lineWidth = 3; seed = 3 + c.k; for (let q = 0; q < 14; q++) { const px = x + rnd() * w, py = y + rnd() * w, a = rnd() * Math.PI; g.beginPath(); g.moveTo(px, py); g.lineTo(px + Math.cos(a) * 22, py + Math.sin(a) * 22); g.stroke(); } }
     if (st.sun && shadeNow && shadeNow[c.k]) { g.fillStyle = 'rgba(30,30,50,0.38)'; g.fillRect(x, y, w, w); }
     g.strokeStyle = 'rgba(255,240,220,0.16)'; g.lineWidth = 3; g.strokeRect(x + 1.5, y + 1.5, w - 3, w - 3);
@@ -2245,10 +2302,10 @@ const treeBlocks = (px, py, pz, ex, ey, ez) => treeNow.some((tr) => { if (tr.r <
 // Ausblenden, was in Beet- und Pflanzenansicht vor dem Beet steht
 const fadeMats = (obj) => { const out = []; obj.traverse((o) => { if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => { if (!out.includes(m)) out.push(m); }); }); return out; };
 const FADERS = [
-  { c: heap.position, r: 0.6, mats: fadeMats(heap), fade: 1 },
-  { c: heap2.position, r: 0.6, mats: fadeMats(heap2), fade: 1 },
-  { c: new THREE.Vector3(), r: 0.45, mats: fadeMats(barrel).concat(fadeMats(barrelTop)), fade: 1 },
-  { c: new THREE.Vector3(), r: 1.0, mats: fadeMats(shedG), fade: 1 }
+  { k: 'heap', c: heap.position, r: 0.6, mats: fadeMats(heap), fade: 1 },
+  { k: 'heap2', c: heap2.position, r: 0.6, mats: fadeMats(heap2), fade: 1 },
+  { k: 'tonne', c: new THREE.Vector3(), r: 0.45, mats: fadeMats(barrel).concat(fadeMats(barrelTop), fadeMats(hose2)), fade: 1 },
+  { k: 'shed', c: new THREE.Vector3(), r: 1.0, mats: fadeMats(shedG), fade: 1 }
 ];
 const placeProps = () => {
   dropTrees3(); GARD.trees.forEach((t) => buildTree3(t, groupsAt(t, st.day)));
@@ -2256,6 +2313,8 @@ const placeProps = () => {
   heap2.visible = !!GARD.heap2; if (GARD.heap2) heap2.position.set(GARD.heap2.x, 0.325, GARD.heap2.z);
   SHED.x = GARD.shed.x; SHED.z = GARD.shed.z; BARREL.x = SHED.x + 0.82; BARREL.z = SHED.z + 0.1;
   shedG.position.set(SHED.x, 0, SHED.z); barrel.position.set(BARREL.x, 0.4, BARREL.z); barrelTop.position.set(BARREL.x, 0.79, BARREL.z);
+  BARREL2.x = BARREL.x; BARREL2.z = SHED.z - 0.46; [barrel2, barrelTop2, hose2].forEach((o) => { o.visible = !!GARD.tank2; });
+  barrel2.position.set(BARREL2.x, 0.4, BARREL2.z); barrelTop2.position.set(BARREL2.x, 0.79, BARREL2.z); hose2.position.set(BARREL.x + 0.2, 0.12, (BARREL.z + BARREL2.z) / 2);
   FADERS[2].c.set(BARREL.x, 0.4, BARREL.z); FADERS[3].c.set(SHED.x, 1.0, SHED.z); hotelM.visible = !!GARD.hotel; hotelM.position.set(SHED.x - 0.3, 0.95, SHED.z + 0.42);
 };
 // Garten neu aufbauen (nach Bearbeiten, Laden, Zurücksetzen)
@@ -2266,13 +2325,19 @@ rebuildScene();
 const FADEW = 0.4;
 const treeMats = (T) => [T.barkM, T.wsM, T.crownM, T.fruitM];
 const showFade = (o, mats) => { const f = Math.min(o.fade, o.fw == null ? 1 : o.fw); if (f === o.shown) return; o.shown = f; const tr = f < 1; mats.forEach((m) => { m.opacity = f; m.depthWrite = f > 0.5; if (m.transparent !== tr) { m.transparent = tr; m.needsUpdate = true; } }); };
+// Auswahl hervorheben: ist ein Beet, ein Baum oder ein Ding im Garten gewählt (oder zeigt man in der Aufgabenliste darauf),
+// wird alles andere etwas blasser. Ziel: { b: Beet-ID } | { bs: [Beet-IDs] } | { tr: Baum-ID } | { x: 'tonne' | 'heap' | 'heap2' | 'shed' }
+const SELDIM = 0.55;
+let hoverT = null, selOff = false; // selOff: Vorschaubilder im Zeitstreifen ohne Hervorhebung
+const selTarget = () => selOff ? null : hoverT || (isCozy() ? null : st.tsel ? { tr: st.tsel } : st.lvl !== 'garden' && BEDS[st.bed] ? { b: BEDS[st.bed].id } : null);
+const setHover = (t) => { if (JSON.stringify(t) === JSON.stringify(hoverT)) return; hoverT = t; applyCam(); };
 const updFade = () => {
-  const dir = camDir(st.az, st.el), on = st.lvl !== 'garden';
+  const dir = camDir(st.az, st.el), on = st.lvl !== 'garden', sel = selTarget(), dim = (hit) => (sel && !hit ? SELDIM : 1);
   const occ = (c, r, f) => { if (!on) return 1; const b = f, d = c.clone().sub(new THREE.Vector3(b.x, b.h + 0.3, b.z)), t = d.dot(dir); if (t <= 0) return 1; const perp = d.sub(dir.clone().multiplyScalar(t)).length(); return perp < r + Math.hypot(b.w, b.d) * 0.42 + 0.1 ? 0.16 : 1; };
   const fb = BEDS[st.bed];
-  Object.values(TREES3).forEach((T) => { const g = treeGeoAt(T.t, st.day); T.fade = occ(new THREE.Vector3(T.t.x, g.cy, T.t.z), g.r * 1.1, fb); showFade(T, treeMats(T)); });
-  FADERS.forEach((F) => { F.fade = occ(F.c, F.r, fb); showFade(F, F.mats); });
-  BEDS.forEach((b) => { const f = b === fb ? 1 : occ(new THREE.Vector3(b.x, b.h + 0.2, b.z), Math.hypot(b.w, b.d) * 0.42, fb); if (f !== b.fade) { b.fade = f; b.fadeMats.forEach((m) => { m.opacity = f; m.transparent = f < 1; m.depthWrite = f > 0.5; m.needsUpdate = true; }); } });
+  Object.values(TREES3).forEach((T) => { const g = treeGeoAt(T.t, st.day); T.fade = Math.min(occ(new THREE.Vector3(T.t.x, g.cy, T.t.z), g.r * 1.1, fb), dim(sel && sel.tr === T.t.id)); showFade(T, treeMats(T)); });
+  FADERS.forEach((F) => { F.fade = Math.min(occ(F.c, F.r, fb), dim(sel && sel.x === F.k)); showFade(F, F.mats); });
+  BEDS.forEach((b) => { const sd = dim(sel && (sel.b === b.id || (sel.bs && sel.bs.includes(b.id)))), f = Math.min(b === fb ? 1 : occ(new THREE.Vector3(b.x, b.h + 0.2, b.z), Math.hypot(b.w, b.d) * 0.42, fb), sd); b.sdim = sd < 1; if (f !== b.fade) { b.fade = f; b.fadeMats.forEach((m) => { m.opacity = f; m.transparent = f < 1; m.depthWrite = f > 0.5; m.needsUpdate = true; }); } });
 };
 // verdeckt die Kugel (Mitte c, Radius r) den Punkt p von der Kamera aus? m: halbe Breite dessen, was dahinter steht
 const hides = (c, r, p, dir, m) => { const d = c.clone().sub(p), t = d.dot(dir); return t > 0 && d.sub(dir.clone().multiplyScalar(t)).length() < r + m; };
@@ -2657,7 +2722,7 @@ const chrM = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.35, s
 const chr = new THREE.Mesh(chrGeo, chrM); chr.visible = false; scene.add(chr);
 // ---------- Große Werkzeuge: holt die Figur aus dem Schuppen (die Gießkanne an der Regentonne) ----------
 // Reine Darstellung: die Arbeit ist über CMD schon erledigt, der Gang zum Schuppen ändert nichts an der Rechnung.
-const BIGT = { comp: 'spaten', turn: 'gabel', clear: 'gabel', pile: 'rechen', fleece: 'vlies', roof: 'vlies', nest: 'kasten', water: 'kanne', Tcut: 'leiter', Tpick: 'leiter', Tthin: 'leiter', Tmumien: 'leiter', Tmonilia: 'leiter', Trake: 'rechen', TfleeceT: 'vlies', TwaterT: 'kanne', Thotel: 'kasten', Tnest: 'kasten' };
+const BIGT = { cover: 'rechen', comp: 'spaten', turn: 'gabel', clear: 'gabel', pile: 'rechen', fleece: 'vlies', roof: 'vlies', nest: 'kasten', water: 'kanne', Tcut: 'leiter', Tpick: 'leiter', Tthin: 'leiter', Tmumien: 'leiter', Tmonilia: 'leiter', Trake: 'rechen', TfleeceT: 'vlies', TwaterT: 'kanne', Thotel: 'kasten', Tnest: 'kasten' };
 const TOOLN = { leiter: 'Erst die Leiter aus dem Schuppen.', spaten: 'Den Spaten holen.', gabel: 'Die Grabgabel holen.', rechen: 'Den Rechen holen.', vlies: 'Das Vlies liegt im Schuppen.', kasten: 'Den Kasten aus dem Schuppen holen.', kanne: 'Erst die Kanne an der Tonne füllen.' };
 const toolSpot = (k) => (k === 'kanne' ? { x: BARREL.x - 0.05, z: BARREL.z + 0.5 } : { x: SHED.x - 0.18, z: SHED.z + 0.9 });
 const drawTool = (g, k, m) => {
@@ -2719,7 +2784,7 @@ const blockers = () => {
   const out = [];
   BEDS.forEach((b) => out.push(['r', b.x, b.z, b.w / 2 + 0.12, b.d / 2 + 0.12]));
   GARD.trees.forEach((t) => out.push(['c', t.x, t.z, 0.24])); // Stämme
-  out.push(['r', SHED.x, SHED.z, 0.6, 0.5], ['c', BARREL.x, BARREL.z, 0.36], ['r', GARD.heap.x, GARD.heap.z, 0.52, 0.52]);
+  out.push(['r', SHED.x, SHED.z, 0.6, 0.5], ['c', BARREL.x, BARREL.z, 0.36], ...(GARD.tank2 ? [['c', BARREL2.x, BARREL2.z, 0.36]] : []), ['r', GARD.heap.x, GARD.heap.z, 0.52, 0.52]);
   if (GARD.heap2) out.push(['r', GARD.heap2.x, GARD.heap2.z, 0.52, 0.52]);
   if (GARD.pile) out.push(['c', GARD.heap.x + 0.75, GARD.heap.z + 0.05, 0.34]);
   return out;
@@ -3433,6 +3498,7 @@ const hogTex = hog.material.map;
 const updFauna = (d) => {
   d = Math.floor(d);
   placeNest(); placeFeeder(d); placeTwigs(); updGround(d);
+  crackM.visible = SIM.cap[dI(d)] < TANK; barrelTop.material.color.setHex(SIM.tank[dI(d)] < 8 ? 0x2b383c : 0x3c6c8a); // Tonne: gerissen, leer
   const ps = st.roots ? [] : catPoops(d);
   poopM.forEach((m, i) => { const e = ps[i]; if (!e) { m.visible = false; m.userData.e = null; return; } const c = cells[e.k]; m.userData.e = e; m.userData.cell = c; m.userData.face = e.d % 2 ? 1 : -1; m.userData.x = c.x + ((e.d * 7) % 5 - 2) * 0.025; m.userData.z = c.z + ((e.d * 3) % 5 - 2) * 0.02; });
   twigG.visible = !st.roots;
@@ -3672,6 +3738,8 @@ const CMD = {
   turnHeap() { if (!ACTS.some((e) => e.t === 'turn' && e.y === st.year)) ACTS.push({ t: 'turn', b: 'heap', d: today(), y: st.year }); resim(); },
   roof(bedN) { const b = BEDS[bedN]; b.spec.roof = b.roof = !b.roof; resim(); },
   collar(bedN) { const b = BEDS[bedN]; b.spec.collar = b.collar = !b.collar; resim(); },
+  // zweite Regentonne anschließen oder wieder abbauen: doppelt so viel Regenwasser für trockene Wochen
+  tank2() { pushUndo(); if (GARD.tank2) delete GARD.tank2; else { GARD.tank2 = true; goal('tonne2'); } placeProps(); buildGrid(); resim(); },
   pile() { GARD.pile = true; placeProps(); resim(); goal('igel0'); },
   // Zweige zwischen die Reihen stecken: die Katze scharrt hier nicht mehr
   twigs(bedN) { const b = BEDS[bedN]; b.spec.twigs = b.twigs = !b.twigs; resim(); },
@@ -3712,16 +3780,20 @@ const CMD = {
   // Aufgabe abhaken oder zurücknehmen; Pflegeaufgaben wirken wie der Eingriff im Feld-Menü,
   // Zurücknehmen nimmt den Eingriff dieses Tages wieder heraus (Nistkasten und Nisthilfe bleiben hängen)
   task(key, text, bedId, a, tr) {
-    const d = today(), txt = 'Erledigt: ' + text, b = bedId || undefined, bb = b || (a === 'turn' ? 'heap' : null);
+    // Beete abdecken kann mehrere Beete auf einmal betreffen: bedId ist dann eine Liste wie 'I,III'
+    const ids = a === 'cover' && bedId && bedId.includes(',') ? bedId.split(',') : null;
+    const d = today(), txt = 'Erledigt: ' + text, b = ids ? undefined : bedId || undefined, bb = b || (a === 'turn' ? 'heap' : a === 'empty' || a === 'mend' ? 'tonne' : null);
     const tp = a && a.slice(0, 2) === 'T:' ? (() => { const [, t, g, x, k] = a.split(':'); return { t, x, o: t === 'cut' ? { g: +g, k: x } : t === 'graft' ? { g: +g, v: x, k } : t === 'reiser' ? { v: x } : {} }; })() : null;
     if (st.done[key] != null) {
       const d0 = st.done[key]; delete st.done[key]; const i = JOUR.findIndex((j) => j.t === 'work' && j.y === st.year && j.d === d0 && j.txt === txt); if (i >= 0) JOUR.splice(i, 1);
       if (tp && tp.t !== 'nest' && tp.t !== 'hotel') { const o = tp.o, n = TACTS.length; TACTS = TACTS.filter((e) => !(e.t === tp.t && (e.tr === tr || (tp.t === 'reiser' && e.tr === 'boerse')) && e.d === d0 && e.y === st.year && (o.g == null || e.g === o.g) && (o.k == null || e.k === o.k) && (o.v == null || e.v === o.v))); if (TACTS.length !== n) { runSim(); scheduleThumbs(); } }
+      else if (ids) ids.forEach((id) => { if (hasAct(a, id, d0)) CMD.unact(a, id, d0); });
       else if (!tp && a && bb && hasAct(a, bb, d0)) CMD.unact(a, bb, d0);
     } else {
       st.done[key] = d; goal('abhaken');
       if (a === 'feed') CMD.feed(); else if (a === 'feeder') CMD.feeder();
       if (tp) { const { t, x, o } = tp; if (t === 'nest') { if (!GARD.nest) GARD.nest = d <= 105 ? st.year : st.year + 1; goal('nest'); } else if (t === 'hotel') { GARD[t] = true; placeProps(); goal('mauerbiene'); } else { const trR = t === 'reiser' ? (GARD.trees.some((q) => q.id === tr && q.s.G.some((gg) => gg.v === x && gg.L > 0.2)) ? tr : 'boerse') : tr; if (!treeCan(t, trR, o, d) && !hasTact(t, trR, d, o.g, o.k, o.v)) { TACTS.push(Object.assign({ t, tr: trR, d, y: st.year }, o)); if (t === 'reiser') st.reiser[x] = st.reiser[x] || st.year; if (t === 'cut') goal('schnitt'); if (t === 'thin') goal('duenn'); } } runSim(); scheduleThumbs(); }
+      else if (ids) { ids.forEach((id) => { if (!hasAct(a, id, d)) ACTS.push({ t: a, b: id, d, y: st.year }); }); runSim(); scheduleThumbs(); }
       else if (a && bb && !hasAct(a, bb, d)) { ACTS.push(Object.assign({ t: a, b: bb, d, y: st.year }, a === 'water' ? { mm: 10 } : {})); runSim(); scheduleThumbs(); }
       JOUR.push({ t: 'work', d, y: st.year, b, txt });
     }
@@ -3877,8 +3949,8 @@ const tomatoShoots = (b) => BEDS[b] && BEDS[b].cells.some((c) => c.look && c.loo
 const taskKey = (t, d) => st.year + '|' + (t.b >= 0 && BEDS[t.b] ? BEDS[t.b].id : '-') + '|' + t.t.slice(0, 90) + '|' + (t.a == null || t.e - t.a > 14 ? 'w' + Math.floor(d / 7) : Math.round(t.a));
 const tasksAt = (d) => {
   const all = nTasks(d).concat(genTasks().filter((t) => t.a <= d + 3 && t.e >= d && (!t.shoots || tomatoShoots(t.b))), treeTasks(d).filter((t) => t.a == null || (t.a <= d + 3 && t.e >= d))).map((t) => Object.assign({}, t, { key: taskKey(t, d) })).map((t) => Object.assign(t, { done: st.done[t.key] != null }));
-  // höchstens 8 offene; abgehakte bleiben dahinter sichtbar, damit man sie zurücknehmen kann
-  return all.filter((t) => !t.done).slice(0, 8).concat(all.filter((t) => t.done).slice(0, 4));
+  // höchstens 8 offene, dazu eine, die nicht eilt (soft: Beete abdecken), damit sie nicht von der Liste fällt; abgehakte bleiben dahinter sichtbar, damit man sie zurücknehmen kann
+  return all.filter((t) => !t.done && !t.soft).slice(0, 8).concat(all.filter((t) => !t.done && t.soft).slice(0, 1)).concat(all.filter((t) => t.done).slice(0, 4));
 };
 const openTasks = (d) => tasksAt(d).filter((t) => !t.done);
 const bedById = (id) => BEDS.find((b) => b.id === id);
@@ -3900,7 +3972,7 @@ const renderGarden = (d) => {
   let h = '<div class="kicker">' + season(d) + ' ' + st.year + ' · ' + BEDS.length + ' Beete · ' + AREA.toFixed(1).replace('.', ',') + ' m²</div><h2>' + esc(GARD.name || 'Unser Garten') + '</h2>';
   if (st.gedit) return h + gardenEditor();
   const tasks = tasksAt(d);
-  h += '<h3>Diese Woche</h3>' + (tasks.length ? '<ul class="tasks">' + tasks.map((t) => '<li' + (t.done ? ' class="done"' : '') + '><button class="tick" data-act="taskDone" data-k="' + esc(t.key) + '" data-t="' + esc(t.t) + '" data-b="' + (t.b >= 0 && BEDS[t.b] ? BEDS[t.b].id : '') + '" data-a="' + (t.act || '') + '" data-tr="' + (t.tr || '') + '" aria-pressed="' + t.done + '" aria-label="' + (t.done ? 'Erledigt, zurücknehmen: ' : 'Als erledigt abhaken: ') + esc(t.t) + '"></button><span style="flex:1' + (t.n && !t.done ? ';color:var(--acc-ink);font-weight:700' : '') + '">' + t.t + '</span><em>' + (t.pre ? 'Fensterbank' : t.tr && treeById(t.tr) ? treeShort(treeById(t.tr)) : t.b < 0 ? 'Garten' : 'Beet ' + BEDS[t.b].id) + '</em></li>').join('') + '</ul>' : '<div class="note">Nichts Dringendes. Zeit für eine Tasse Tee im Garten.</div>');
+  h += '<h3>Diese Woche</h3>' + (tasks.length ? '<ul class="tasks">' + tasks.map((t) => '<li' + (t.done ? ' class="done"' : '') + '><button class="tick" data-act="taskDone" data-k="' + esc(t.key) + '" data-t="' + esc(t.t) + '" data-b="' + (t.bs ? t.bs.join(',') : t.b >= 0 && BEDS[t.b] ? BEDS[t.b].id : '') + '" data-a="' + (t.act || '') + '" data-tr="' + (t.tr || '') + '" aria-pressed="' + t.done + '" aria-label="' + (t.done ? 'Erledigt, zurücknehmen: ' : 'Als erledigt abhaken: ') + esc(t.t) + '"></button><span style="flex:1' + (t.n && !t.done ? ';color:var(--acc-ink);font-weight:700' : '') + '">' + t.t + '</span><em>' + (t.pre ? 'Fensterbank' : t.tr && treeById(t.tr) ? treeShort(treeById(t.tr)) : t.bs && t.bs.length > 1 ? 'Beet ' + t.bs.join(', ') : t.b < 0 ? 'Garten' : 'Beet ' + BEDS[t.b].id) + '</em></li>').join('') + '</ul>' : '<div class="note">Nichts Dringendes. Zeit für eine Tasse Tee im Garten.</div>');
   h += fcStrip(d);
   h += '<div style="display:flex;flex-direction:column;gap:8px">';
   h += treeRows(d);
@@ -3911,11 +3983,14 @@ const renderGarden = (d) => {
   });
   h += '</div>';
   { const dd = dI(d), tank = SIM.tank[dd], used = SIM.tap[dd] + SIM.from[dd], from = SIM.from[dd]; let rs = 0; for (let q = NSTART; q <= dd; q++) rs += WX.rain[q];
-    h += '<div class="water"><b>Wasser</b><div>Regentonne ' + Math.round(tank) + ' von ' + TANK + ' l</div><div class="tankbar"><i style="width:' + Math.round(tank / TANK * 100) + '%"></i></div>'
+    h += '<div class="water"><b>Wasser</b><div>Regentonne ' + Math.round(tank) + ' von ' + TANK + ' l' + (SIM.cap[dd] < TANK ? ', gerissen: hält nur ' + Math.round(SIM.cap[dd]) + ' l' : '') + '</div><div class="tankbar"><i style="width:' + Math.round(tank / TANK * 100) + '%"></i></div>'
       + '<div class="note" style="margin:0">Seit März ' + Math.round(rs) + ' mm Regen. Gegossen ' + Math.round(used) + ' l, davon ' + Math.round(from) + ' l aus der Tonne.' + (isFut(dd) ? (WX.real && dd <= WX.realTo ? ' (Wetterdaten)' : ' (Klimamittel)') : '') + '</div>'
-      + '<button class="switch" data-act="autoW" aria-pressed="' + autoWater + '"><span>Automatisch gießen, wenn ein Beet unter 40 % fällt</span><i></i></button></div>'; }
+      + (dryDays(dd) && !GARD.tank2 ? '<div class="note" style="margin:0">Die Tonne war dieses Jahr an ' + dryDays(dd) + ' Tagen leer.</div>' : '')
+      + '<button class="switch" data-act="autoW" aria-pressed="' + autoWater + '"><span>Automatisch gießen, wenn ein Beet unter 40 % fällt</span><i></i></button>'
+      + '<button class="btn ghost" data-act="tank2">' + (GARD.tank2 ? 'Zweite Tonne wieder abbauen' : 'Zweite Regentonne anschließen (+' + TANK1 + ' l)') + '</button></div>'; }
   h += healthCard(d);
   h += faunaCard(d);
+  h += winterCard(d);
   h += harvestCard(cells, 'Garten');
   if (st.water) h += '<div class="note">Hochbeete trocknen am schnellsten aus: wenig Speicher, warme Seitenwände. Mulch bremst die Verdunstung.' + ok('plausibel') + '</div>';
   if (st.soil) h += '<div class="note">Stickstoff ist knapp, wo Starkzehrer (Tomate, Kürbis, Kohl, Lauch) dicht stehen. Bohnen geben nach der Ernte Stickstoff ab, Phacelia hält ihn über den Winter im Beet.' + ok('belegt') + '</div>';
@@ -3945,6 +4020,19 @@ const healthCard = (d) => {
   if (!GARD.pile) h += '<button class="btn ghost" data-act="pile">Laubhaufen anlegen</button>';
   return h + '</div>';
 };
+// Winterfest: was im Herbst für den Winter zu tun ist, abgehakt aus Garten und Eingriffen
+const winterList = (d) => {
+  const need = BEDS.filter((b) => actsOf('cover', b.id, st.year).length || b.cells.filter((c) => !phaseOf(c, d) && !c.mulch).length >= b.cells.length / 2), cov = need.filter((b) => actsOf('cover', b.id, st.year).length).length;
+  return [['Laubhaufen für den Igel', !!GARD.pile, 'Igel überwintern darin und fressen im Frühjahr Schnecken'], ['Futterhaus aufgehängt', !!GARD.feeder, 'von November bis März füllen'],
+    ['Regentonne geleert', actsOf('empty', 'tonne', st.year).length > 0, 'voll reißt sie bei strengem Frost'], ['Leere Beete abgedeckt', !need.length || cov === need.length, cov + ' von ' + need.length + ' Beeten, das hält Stickstoff im Boden']];
+};
+const winterCard = (d) => {
+  if (d < 280) return '';
+  const l = winterList(d), ok = l.filter((x) => x[1]).length;
+  return '<div class="water winter"><b>Winterfest · ' + ok + ' von ' + l.length + '</b><ul class="czQ ch">' + l.map(([t, y, s]) => '<li class="' + (y ? 'yes' : '') + '"><i></i><div><b>' + t + '</b><span>' + s + '</span></div></li>').join('') + '</ul></div>';
+};
+// an wie vielen Tagen seit März die Tonne leer war (dann kam das Gießwasser aus der Leitung)
+const dryDays = (dd) => { let n = 0; for (let q = NSTART; q <= dd; q++) if (SIM.tank[q] < 8 && q < 300) n++; return n; };
 // Tiere im Garten: was sie tun und was man für sie tun kann
 const faunaCard = (d) => {
   const dd = dI(d), cv = catDays().v[dd], digs = SIM.cat ? SIM.cat.filter((e) => e.d <= d) : [], poo = catPoops(d);
@@ -4029,6 +4117,12 @@ const nTasks = (d) => {
   BEDS.forEach((b) => { const fa = frostAhead(b, d); if (fa && !fleeceOnAt(b, fa[0])) out.push({ b: b.n, t: 'Frost in der Nacht zum ' + fmt(fa[0]) + ': Vlies über die jungen Pflanzen', n: true, act: 'fleece' }); });
   { const af = autumnFrost(); if (af - d >= 0 && af - d <= frostHorizon(d) && cells.some((c) => { const p = phaseOf(c, d); return p && p.frost === af && YLD[p.k]; })) out.push({ b: -1, t: 'Erster Frost um den ' + fmt(af) + ': Tomaten, Kürbis und Bohnen vorher ernten', n: true }); }
   if (!GARD.pile && d >= 280 && d <= 335) out.push({ b: -1, t: 'Laub nicht wegräumen: Laubhaufen für den Igel anlegen', n: false });
+  // Winterfest: Regentonne vor dem Frost leeren, gerissene flicken, leere Beete abdecken
+  { const frost = [0, 1, 2, 3, 4, 5, 6, 7].some((q) => d + q <= 366 && WX.tmin[d + q] <= -5);
+    if (d >= 295 && !actsOf('empty', 'tonne', st.year).length && SIM.cap[dd] >= TANK && SIM.tank[dd] > 0.3 * TANK) out.push({ b: -1, t: 'Regentonne vor dem ersten starken Frost leeren: voll friert sie auf und reißt', n: frost, act: 'empty' });
+    if (SIM.cap[dd] < TANK) out.push({ b: -1, t: 'Die Regentonne hat im Frost einen Riss bekommen: flicken', n: true, act: 'mend' });
+    if (d >= 285 && d <= 350) { const bs = BEDS.filter((b) => !actsOf('cover', b.id, st.year).length && b.cells.filter((c) => !phaseOf(c, d) && !c.mulch).length >= b.cells.length / 2);
+      if (bs.length) out.push({ b: bs.length === 1 ? bs[0].n : -1, bs: bs.map((b) => b.id), t: 'Leere Felder ' + (bs.length > 1 ? 'in Beet ' + bs.map((b) => b.id).join(', ') + ' ' : '') + 'für den Winter mit Laub oder Kompost abdecken: das hält Stickstoff im Boden', n: false, act: 'cover', soft: true }); } }
   if (GARD.feeder && feedSeason(d) && !feedFull(d)) out.push({ b: -1, t: 'Futterhaus: Futter nachfüllen, es reicht etwa eine Woche', n: false, act: 'feed' });
   else if (!GARD.feeder && d >= 300 && d <= 340) out.push({ b: -1, t: 'Futterhaus aufhängen: im Winter kommen dann mehr Vögel in den Garten', n: false, act: 'feeder' });
   if (!GARD.nest && d >= 30 && d <= 100) out.push({ b: -1, t: 'Nistkasten für Meisen aufhängen: sie suchen jetzt nach Höhlen', n: false });
@@ -4075,11 +4169,26 @@ const ACT = {
   }
 };
 const addAct = (t) => CMD.act(t, cells[st.sel].b.id);
+ACT.tank2 = () => CMD.tank2();
 ACT.taskDone = (el) => CMD.task(el.dataset.k, el.dataset.t, el.dataset.b, el.dataset.a, el.dataset.tr || undefined);
 ACT.nextYear = () => newYear(); ACT.fleece = () => addAct('fleece'); ACT.comp = () => addAct('comp'); ACT.water = () => addAct('water'); ACT.leaf = () => addAct('leaf'); ACT.slug = () => addAct('slug'); ACT.spray = () => addAct('spray'); ACT.poop = () => addAct('poop'); ACT.sound = toggleSound; ACT.turnheap = () => { CMD.turnHeap(); toast('Kompost umgesetzt: rottet dieses Jahr schneller'); };
 const resim = () => { runSim(); refresh(true); scheduleThumbs(); save(); };
 $('#secPlant').addEventListener('change', (e) => { const el = e.target.closest('select[data-act]'); if (el && ACT[el.dataset.act]) ACT[el.dataset.act](el); });
 $('#secPlant').addEventListener('click', (e) => { const el = e.target.closest('[data-act]'); if (!el || el.disabled || el.tagName === 'SELECT') return; const f = ACT[el.dataset.act]; if (f) f(el); });
+// In der Aufgabenliste auf eine Aufgabe zeigen (Maus, Tastatur) oder sie antippen: ihr Beet, Baum oder die Tonne bleibt kräftig, der Rest wird blasser
+const taskTarget = (li) => {
+  const t = li && li.querySelector('.tick'); if (!t) return null; const { b, tr, a } = t.dataset;
+  if (tr && treeById(tr)) return { tr }; if (b && b.includes(',')) return { bs: b.split(',') }; if (b && BEDS.some((q) => q.id === b)) return { b };
+  if (a === 'empty' || a === 'mend') return { x: 'tonne' }; if (a === 'turn') return { x: 'heap' };
+  if ((a === 'feed' || a === 'feeder') && GARD.trees.length) { const f = feedTree(); return f ? { tr: f.id } : null; }
+  return null;
+};
+const taskHover = (e) => {
+  const li = e.target.closest ? e.target.closest('.tasks li') : null, t = li && !li.classList.contains('done') ? taskTarget(li) : null;
+  document.querySelectorAll('.tasks li.hl').forEach((x) => { if (x !== li || !t) x.classList.remove('hl'); }); if (t) li.classList.add('hl');
+  setHover(t);
+};
+document.addEventListener('pointerover', taskHover); document.addEventListener('focusin', taskHover);
 const renderPanel = () => {
   const d = Math.floor(st.day), sec = $('#secPlant'), top = sec.scrollTop;
   const tr = st.lvl === 'garden' && !st.gedit ? treeSel() : null;
@@ -4535,18 +4644,20 @@ const czStage = (c, d) => { const p = phaseOf(c, d), nx = c.plan.find((q) => q.a
 const listK = (ks) => (ks.length < 2 ? ks.join('') : ks.slice(0, -1).join(', ') + ' und ' + ks[ks.length - 1]);
 // ---------- Aufgaben ----------
 // Alle Aufgaben des Modells (dieselben wie in der Planung) plus „reif zum Einsammeln“; jede bekommt eine Handlung der Figur
-const CZT = { comp: 'hat Hunger: Kompost geben', water: 'ist durstig: gießen', leaf: 'kranke Blätter abzupfen', slug: 'Schnecken absammeln', fleece: 'Frost droht: Vlies auflegen', spray: 'Blattläuse abspritzen', poop: 'hatte Besuch: Katzenhaufen wegräumen' };
+const CZT = { comp: 'hat Hunger: Kompost geben', water: 'ist durstig: gießen', leaf: 'kranke Blätter abzupfen', slug: 'Schnecken absammeln', fleece: 'Frost droht: Vlies auflegen', spray: 'Blattläuse abspritzen', poop: 'hatte Besuch: Katzenhaufen wegräumen', cover: 'für den Winter mit Laub abdecken' };
 // Baumaufgaben: act 'T:Art:…', tr: Baum
 const TMOODK = { cut: 'dense', thin: 'heavy', waterT: 'dry', fleeceT: 'cold', rake: 'sick', monilia: 'sick', hotel: 'bloom' };
 const treeTask = (t) => t.act && t.act.slice(0, 2) === 'T:';
-const MODEL_ACTS = ['comp', 'water', 'leaf', 'slug', 'fleece', 'spray', 'turn', 'poop'];
+const MODEL_ACTS = ['comp', 'water', 'leaf', 'slug', 'fleece', 'spray', 'turn', 'poop', 'cover', 'empty', 'mend'];
 const czTaskOf = (t) => {
   const o = Object.assign({}, t), bn = t.b >= 0 && BEDS[t.b] ? 'Beet ' + BEDS[t.b].id : '';
   if (treeTask(t)) return Object.assign(o, { line: czTreeLine(t), icon: TMOODK[t.act.split(':')[1]] || 'ok', btn: 'Machen', sig: 'T|' + t.tr + '|' + t.act, w: 3 });
   if (t.shoots) o.act = 'cut'; else if (/^Nach (den|dem) .*Platz/.test(t.t)) o.act = 'follow'; else if (/^Laub nicht wegräumen/.test(t.t)) o.act = 'pile'; else if (/^Nistkasten/.test(t.t)) o.act = 'nest';
   if (o.act === 'feed' || o.act === 'feeder') o.line = o.act === 'feed' ? 'Futterhaus nachfüllen' : 'Futterhaus für den Winter aufhängen';
+  if (o.act === 'cover' && t.bs && t.bs.length > 1) o.line = 'Beet ' + t.bs.join(', ') + ' für den Winter mit Laub abdecken';
+  if (o.act === 'empty') o.line = 'Regentonne vor dem Frost leeren'; if (o.act === 'mend') o.line = 'Regentonne hat einen Riss: flicken';
   if (!o.line) o.line = o.act === 'turn' ? 'Komposthaufen umsetzen' : CZT[o.act] ? bn + ' ' + CZT[o.act] : o.act === 'follow' ? bn + ': Platz frei, etwas Neues säen' : o.act === 'pile' ? 'Laubhaufen für den Igel anlegen' : o.act === 'nest' ? 'Nistkasten für Meisen aufhängen' : (bn ? bn + ': ' : t.pre ? 'Fensterbank: ' : '') + t.t.replace(/: .*$/, '');
-  o.icon = { comp: 'hungry', water: 'dry', leaf: 'sick', slug: 'hurt', fleece: 'cold', spray: 'aphid', poop: 'heal' }[o.act] || (o.act === 'follow' || t.pre || /säen|pflanzen|legen|stecken/.test(t.t) ? 'young' : 'ok');
+  o.icon = { comp: 'hungry', water: 'dry', leaf: 'sick', slug: 'hurt', fleece: 'cold', spray: 'aphid', poop: 'heal', cover: 'cold', empty: 'cold', mend: 'heal' }[o.act] || (o.act === 'follow' || t.pre || /säen|pflanzen|legen|stecken/.test(t.t) ? 'young' : 'ok');
   o.btn = o.act === 'follow' ? 'Säen' : o.act || !t.n ? 'Machen' : 'Gut';
   o.sig = (t.b >= 0 ? t.b : '-') + '|' + (o.act || t.t.slice(0, 40));
   o.w = (t.act && t.n ? 4 : 0) + (t.n ? 2 : 0) + (o.act ? 1 : 0);
@@ -4586,6 +4697,7 @@ const czGarden = (d) => {
     return '<div class="czCard"><span class="czIco">' + moodSVG(t.icon, 34) + '</span><p>' + esc(t.line) + (st.lupe && t.t ? '<small>' + esc(t.t) + '</small>' : '') + (open ? '<small>' + why + '</small>' : gn) + '</p>'
       + (why ? '<button class="czWhy" data-act="czWhy" data-k="' + esc(t.key) + '" aria-expanded="' + !!open + '" aria-label="Warum?">?</button>' : '') + '<button class="czGo' + (/^harvest/.test(t.act) ? ' pickb' : '') + '" data-act="czDo" data-k="' + esc(t.key) + '">' + t.btn + '</button></div>'; }).join('') + '</div>'
     : '<div class="czCalm">' + moodSVG('ok', 34) + '<p>Alles in Ordnung. Genieß den Tag im Garten.</p></div>';
+  h += winterCard(d);
   h += wishCard(d) + wishLine();
   if (d >= 320) h += '<div class="czCard year"><span class="czIco">' + basketSVG('#e0603f') + '</span><p>Das Gartenjahr geht zu Ende.<small>Bilanz ziehen und ins neue Jahr starten</small></p><button class="czGo" data-act="czYear">Jahr abschließen</button></div>';
   h += '<h3>Beete</h3><div class="czBeds">' + BEDS.map((b) => {
@@ -4594,6 +4706,7 @@ const czGarden = (d) => {
     return '<button class="czBed' + (ks.some((k) => SADM.includes(k)) ? ' sad' : '') + '" data-act="bed" data-bed="' + b.n + '"><b>Beet ' + b.id + '</b><span>' + esc(b.title || '') + '</span><i>' + (ks.length ? ks.map((k) => moodSVG(k, 22)).join('') : '<em>noch leer</em>') + '</i></button>';
   }).join('') + '</div>';
   h += czStores(d);
+  if (!GARD.tank2 && dryDays(dI(d)) >= 10) h += '<div class="czCard"><span class="czIco"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><rect x="6" y="5" width="12" height="16" rx="3" fill="#3f6f7a"/><ellipse cx="12" cy="5.6" rx="6" ry="1.8" fill="#6f97a0"/><path d="M6 10.5h12M6 16h12" stroke="#2c5058" stroke-width="1.2"/></svg></span><p>Die Regentonne war ' + dryDays(dI(d)) + ' Tage leer.<small>Eine zweite Tonne daneben fängt doppelt so viel Regen auf</small></p><button class="czGo" data-act="tank2">Aufstellen</button></div>';
   h += czTreeCards(d);
   h += czPantry(d);
   h += czQuests();
@@ -4676,10 +4789,10 @@ const czSeeds = (c, d) => {
 const czPanel = (d) => (st.lvl === 'garden' ? czGarden(d) : czBed(cells[st.sel], d));
 // ---------- Handlungen: erst die Wirkung über CMD (wie im Planungsmodus), dann zeigt die Figur die Arbeit ----------
 ACT.czLupe = () => { st.lupe = !st.lupe; renderPanel(); };
-const POSE = { poop: 'kneel', twigs: 'kneel', nest: 'kneel', water: 'water', spray: 'water', comp: 'kneel', leaf: 'kneel', slug: 'kneel', fleece: 'kneel', turn: 'kneel', roof: 'kneel', cut: 'kneel', plant: 'kneel', clear: 'kneel', harvest: 'basket', pile: 'kneel' };
-const LINE = { poop: 'Igitt. Weg damit, aber nicht auf den Kompost.', twigs: 'Hier wird nicht mehr gescharrt, Mieze.', nest: 'Ein Zuhause für Meisen.', water: 'Schön feucht!', spray: 'Tschüss, Läuse!', comp: 'Frischer Kompost.', leaf: 'Weg mit den kranken Blättern.', slug: 'Ab mit euch, Schnecken.', fleece: 'So friert niemand.', turn: 'Einmal umsetzen, bitte.', roof: 'Trockene Blätter, gesunde Tomaten.', cut: 'Geiztriebe ab.', plant: 'Hinein mit dir!', clear: 'Platz für Neues.', pile: 'Ein Zuhause für den Igel.' };
+const POSE = { cover: 'kneel', empty: 'kneel', mend: 'kneel', poop: 'kneel', twigs: 'kneel', nest: 'kneel', water: 'water', spray: 'water', comp: 'kneel', leaf: 'kneel', slug: 'kneel', fleece: 'kneel', turn: 'kneel', roof: 'kneel', cut: 'kneel', plant: 'kneel', clear: 'kneel', harvest: 'basket', pile: 'kneel' };
+const LINE = { cover: 'Eine warme Decke aus Laub für den Winter.', empty: 'Raus mit dem Wasser, bevor es friert.', mend: 'Riss geflickt, die Tonne hält wieder.', poop: 'Igitt. Weg damit, aber nicht auf den Kompost.', twigs: 'Hier wird nicht mehr gescharrt, Mieze.', nest: 'Ein Zuhause für Meisen.', water: 'Schön feucht!', spray: 'Tschüss, Läuse!', comp: 'Frischer Kompost.', leaf: 'Weg mit den kranken Blättern.', slug: 'Ab mit euch, Schnecken.', fleece: 'So friert niemand.', turn: 'Einmal umsetzen, bitte.', roof: 'Trockene Blätter, gesunde Tomaten.', cut: 'Geiztriebe ab.', plant: 'Hinein mit dir!', clear: 'Platz für Neues.', pile: 'Ein Zuhause für den Igel.' };
 const heart = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 21l-8.2-8a5 5 0 0 1 8.2-6 5 5 0 0 1 8.2 6z" fill="#e0603f"/></svg>', drop = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 2.5c3.6 5 6 8.2 6 11.5a6 6 0 0 1-12 0c0-3.3 2.4-6.5 6-11.5z" fill="#3f7fae"/></svg>', sprout = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 22v-9" stroke="#4f8a3e" stroke-width="2.4" stroke-linecap="round"/><path d="M12 14c-5 0-7.5-2.6-7.5-7 4.8 0 7.5 2.6 7.5 7zM12 12c0-4.2 2.4-6.6 7-6.6 0 4.2-2.4 6.6-7 6.6z" fill="#7fae6a"/></svg>';
-const FX = { poop: heart, twigs: heart, nest: heart, water: drop, spray: drop, comp: heart, leaf: heart, slug: heart, fleece: heart, cut: heart, plant: sprout, pile: heart, turn: heart };
+const FX = { cover: heart, empty: heart, mend: heart, poop: heart, twigs: heart, nest: heart, water: drop, spray: drop, comp: heart, leaf: heart, slug: heart, fleece: heart, cut: heart, plant: sprout, pile: heart, turn: heart };
 const bedSpot = (b) => ({ x: b.x, z: b.z });
 const heapSpot = () => ({ x: GARD.heap.x, z: GARD.heap.z });
 const shedSpot = () => ({ x: SHED.x - 0.18, z: SHED.z + 0.9 });
@@ -4689,7 +4802,7 @@ const pickSay = (kg0, ks) => (st.lupe ? kg(kg0) + ' kg ' : 'Ein Korb ') + listK(
 // ernten: was reif ist, kommt in den Korb
 const czHarvestBed = (b) => czPickShow(b);
 const czRun = (t) => {
-  const b = t.b >= 0 ? BEDS[t.b] : null, bid = b ? b.id : '', spot = b ? bedSpot(b) : t.act === 'turn' ? heapSpot() : t.act === 'pile' ? pileSpot() : t.act === 'nest' ? nestSpot() : t.pre ? shedSpot() : null;
+  const b = t.b >= 0 ? BEDS[t.b] : t.bs ? bedById(t.bs[0]) : null, bid = t.bs ? t.bs.join(',') : b ? b.id : '', spot = b ? bedSpot(b) : t.act === 'empty' || t.act === 'mend' ? { x: BARREL.x - 0.3, z: BARREL.z + 0.5 } : t.act === 'turn' ? heapSpot() : t.act === 'pile' ? pileSpot() : t.act === 'nest' ? nestSpot() : t.pre ? shedSpot() : null;
   if (t.act === 'harvest') { czHarvestBed(b); return; }
   if (t.act === 'harvestT') { const tt = treeById(t.tr); if (tt) czPickShow(tt); return; }
   if (treeTask(t)) { const was = st.done[t.key] != null, tt = treeById(t.tr), ta = t.act.split(':')[1]; CMD.task(t.key, t.t, '', t.act, t.tr); if (!was) figDo(tt ? treeSpot(tt) : null, ta === 'waterT' ? 'water' : 'kneel', TLINE[ta] || 'Erledigt.', heart, 'T' + ta); return; }
@@ -5278,7 +5391,7 @@ const rcpHint = (x) => {
 };
 
 // ---------- Ziele im Cozy-Modus: eine kleine Geschichte durchs Jahr ----------
-const CZCH = [['Frühling', ['plan', 'korb', 'nest', 'katze', 'geiz']], ['Sommer', ['korbT', 'folge', 'rezept1', 'bienen', 'fleiss']], ['Herbst', ['vorrat', 'igel0', 'rezepte', 'folgefrei', 'jahr2']], ['Winter', ['futterhaus', 'vogel5', 'wintergast', 'vogel12', 'vogel25']]];
+const CZCH = [['Frühling', ['plan', 'korb', 'nest', 'katze', 'geiz']], ['Sommer', ['korbT', 'folge', 'rezept1', 'bienen', 'fleiss']], ['Herbst', ['vorrat', 'igel0', 'rezepte', 'folgefrei', 'jahr2']], ['Winter', ['futterhaus', 'winterfest', 'vogel5', 'wintergast', 'vogel12']]];
 const CZNAME = { plan: ['Erste eigene Aussaat', 'Selbst etwas gesät oder gepflanzt'] };
 const czGoal = (id) => { const g = GOALS.find((x) => x[0] === id); return CZNAME[id] ? [id, ...CZNAME[id]] : g; };
 const czChapter = (d) => (d < 80 || d >= 335 ? 3 : d < 172 ? 0 : d < 266 ? 1 : 2);
@@ -5557,7 +5670,7 @@ const toastNext = () => { const t = toastQ.shift(); if (t) toast(t); };
 const GOALS = [
   ['plan', 'Erste Pläne', 'Ein Feld neu belegt'], ['folge', 'Nachkultur', 'Eine Folgekultur angehängt'], ['pinsel', 'Großzügig', 'Mehrere Felder mit dem Pinsel bepflanzt'],
   ['geiz', 'Gut gegeizt', 'Tomaten ausgegeizt'], ['ernte1', 'Erste Ernte', 'Das erste Gemüse ist reif'], ['tomate', 'Rot und reif', 'Die erste Tomate geerntet'],
-  ['kg10', 'Zehn Kilo', '10 kg in einer Saison'], ['kg40', 'Vorratskammer', '40 kg in einer Saison'], ['tonne', 'Regenwasser', 'Mehr als die Hälfte des Gießwassers aus der Tonne'],
+  ['kg10', 'Zehn Kilo', '10 kg in einer Saison'], ['kg40', 'Vorratskammer', '40 kg in einer Saison'], ['tonne', 'Regenwasser', 'Mehr als die Hälfte des Gießwassers aus der Tonne'], ['tonne2', 'Zweite Tonne', 'Eine zweite Regentonne angeschlossen'],
   ['bienen', 'Bienenweide', 'Sechs Felder blühen gleichzeitig'], ['igel0', 'Laubhaufen', 'Unterschlupf für Igel angelegt'], ['igel', 'Stachliger Gast', 'Ein Igel ist eingezogen'],
   ['dach', 'Trockene Füße', 'Regendach über den Tomaten'], ['bauen', 'Gartenplaner', 'Den Garten umgebaut'], ['wetter', 'Wetterfrosch', 'Echtes Wetter geladen'],
   ['tagebuch', 'Tagebuch', 'Die erste eigene Ernte eingetragen'], ['jahr2', 'Zweites Jahr', 'Ein Gartenjahr abgeschlossen'], ['folgefrei', 'Gute Fruchtfolge', 'Ein Jahr ohne Fruchtfolge-Konflikt'],
@@ -5568,7 +5681,7 @@ const GOALS = [
   ['baum', 'Baumpflanzer', 'Einen Obstbaum gepflanzt'], ['schnitt', 'Mit der Schere', 'Einen Obstbaum geschnitten'], ['duenn', 'Weniger ist mehr', 'Früchte ausgedünnt'],
   ['obst1', 'Eigenes Obst', 'Die erste Obsternte'], ['veredelt', 'Angewachsen', 'Eine Veredlung ist angewachsen'], ['familie', 'Familienbaum', 'Drei Sorten auf einem Baum'],
   ['mauerbiene', 'Mauerbienen', 'Nisthilfe für Mauerbienen aufgehängt'],
-  ['futterhaus', 'Futterhaus', 'Ein Futterhaus für den Winter aufgehängt'], ['vogel5', 'Fernglas', 'Fünf Vogelarten in einem Jahr gesehen'], ['vogel12', 'Vogelkunde', 'Zwölf Vogelarten in einem Jahr gesehen'],
+  ['futterhaus', 'Futterhaus', 'Ein Futterhaus für den Winter aufgehängt'], ['winterfest', 'Winterfest', 'Laubhaufen, Futterhaus, leere Regentonne und abgedeckte Beete'], ['vogel5', 'Fernglas', 'Fünf Vogelarten in einem Jahr gesehen'], ['vogel12', 'Vogelkunde', 'Zwölf Vogelarten in einem Jahr gesehen'],
   ['wintergast', 'Wintergast', 'Einen Wintergast im Garten entdeckt'], ['vogel25', 'Vogeljahr', '25 Punkte im Vogelbuch in einem Jahr']
 ];
 const goal = (id) => { if (st.goals[id]) return; const g = GOALS.find((x) => x[0] === id); if (!g) return; st.goals[id] = [st.year, Math.floor(st.day)]; toast('Ziel erreicht: ' + g[1] + (Object.keys(HATGOAL).some((h) => HATGOAL[h] === id) ? ' · neuer Hut für die Figur' : '')); save(); };
@@ -5584,6 +5697,7 @@ const checkDaily = (d) => {
   // aus dem Modell zählen, nicht aus dem Bild: das hängt an Ansicht und Zeitpunkt
   if (cells.filter((c) => blooms(c, d)).length >= 6) goal('bienen'); if (BEDS.some((b) => b.roof)) goal('dach'); if (st.hedgehog) goal('igel'); if (titsOn() && d >= 105 && d <= 185) goal('meisen');
   if (Object.keys(st.seeds).length >= 8) goal('samen');
+  if (d >= 280 && winterList(d).every((x) => x[1])) goal('winterfest');
   // Obstbäume: erste Ernte, angewachsene Veredlung, Familienbaum, Reiserbank
   if (fruitTo(d) > 0.2) goal('obst1');
   GARD.trees.forEach((t) => { const r = TSIM[t.id]; if (!r) return; const okG = r.graft.filter((q) => q.ok && q.show <= d); if (okG.length) goal('veredelt'); const vs = new Set(t.s.G.filter((g) => g.L > 0.2).map((g) => g.v)); okG.forEach((q) => vs.add(q.v)); if (vs.size >= 3) goal('familie'); vs.forEach((v) => { if (!st.reiser[v]) st.reiser[v] = st.year; }); });
@@ -5621,7 +5735,7 @@ const newYear = (quiet) => {
   cells.forEach((c) => {
     const key = cellKey(c), fams = [...new Set(c.plan.map((p) => FAM[p.k]).filter(Boolean))];
     HIST[key] = (HIST[key] || []).filter((e) => e[0] > y - 5).concat([[y, fams.join(',')]]);
-    CARRY[key] = [y, +c.ns[366].toFixed(2)];
+    CARRY[key] = [y, +c.ns[366].toFixed(2)].concat(actsOf('cover', c.b.id, y).length && !phaseOf(c, 366) ? [1] : []); // abgedeckt über den Winter
     c.cut = [null, null, null]; // Geiztriebe wachsen im neuen Jahr neu
     // junge Erdbeeren stehen ab jetzt das ganze Jahr: was vor ihnen im Feld stand, fällt weg
     const yR = c.plan.find((p) => p.k === 'R' && p.a > 1 && p.stop == null);
@@ -5629,6 +5743,7 @@ const newYear = (quiet) => {
   });
   if (st.rotNext) { const m = st.rotNext; st.rotNext = null; if (Object.entries(m).every(([a, b]) => BEDS.some((x) => x.id === a) && BEDS.some((x) => x.id === b))) { applyRot(m); packGarden(); } }
   treesNewYear();
+  if (SIM.cap[366] < TANK) GARD.crack = GARD.crack || y; else delete GARD.crack; // gerissene Tonne bleibt gerissen, bis sie geflickt ist
   if (SIM.heap) st.heap0 = [y + 1, Math.round(SIM.heap.raw[366]), Math.round(SIM.heap.mat[366])];
   if (GARD.pile) st.hedgehog = true;
   st.pick = st.pick.filter((p) => p.y >= y - 1);
@@ -5923,7 +6038,7 @@ const makeThumbs = () => {
   if (!strip.isConnected || strip.offsetParent === null) return;
   buildStrip();
   const sv = { day: st.day, sun: st.sun, roots: st.roots, el: st.el, soil: st.soil, water: st.water, health: st.health };
-  st.sun = false; st.roots = false; st.soil = false; st.water = false; st.health = false; st.el = 30; const lv = st.lvl; st.lvl = 'garden'; updFade(); st.lvl = lv;
+  st.sun = false; st.roots = false; st.soil = false; st.water = false; st.health = false; st.el = 30; const lv = st.lvl; st.lvl = 'garden'; selOff = true; updFade(); st.lvl = lv;
   let t, p;
   if (st.lvl === 'garden') { t = new THREE.Vector3(LAWN.x, 0.7, LAWN.z); p = Math.min(TW / (LAWN.w * 1.23), TH / (LAWN.d + 0.2)); }
   else { const b = BEDS[st.bed], s2 = b.w + b.d; t = new THREE.Vector3(b.x, b.h + 0.45, b.z); p = Math.min(TW / (s2 * 0.74 + 0.25), TH / (s2 * 0.36 + 1.1)); }
@@ -5937,7 +6052,7 @@ const makeThumbs = () => {
     g.putImageData(img, 0, 0);
   });
   // Panel nicht neu aufbauen: der Stand ist derselbe wie vorher, und ein Tipp genau jetzt ginge sonst ins Leere
-  Object.assign(st, sv); refresh(true, false, true); applyCam(); updStrip();
+  selOff = false; Object.assign(st, sv); refresh(true, false, true); applyCam(); updStrip();
 };
 const mq = matchMedia('(max-width: 820px)');
 const layoutBars = () => {
@@ -5969,6 +6084,7 @@ buildLbls();
 const NODE = [[-18, -1], [-27, 1], [-36, -1]];
 const proj = (x, y, z) => { const v = new THREE.Vector3(x, y, z).project(cam); return [(v.x + 1) / 2 * vp.w, (1 - v.y) / 2 * vp.h]; };
 const placeOverlay = () => {
+  lbls.forEach((el) => { const b = BEDS[+el.dataset.bed]; el.classList.toggle('dim', !!(b && b.sdim)); });
   const garden = st.lvl === 'garden' && !st.roots;
   lbls.forEach((el, n) => { const b = BEDS[n]; if (!garden || !b) { el.style.display = 'none'; return; } let best = null; [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([sx, sz]) => { const q = proj(b.x + sx * b.w / 2, b.h, b.z + sz * b.d / 2); if (!best || q[1] < best[1]) best = q; }); const cx = proj(b.x, b.h, b.z)[0]; el.style.display = 'block'; el.style.left = r1(cx) + 'px'; el.style.top = r1(best[1] - 8) + 'px'; });
   const c = cells[st.sel], lk = c.look, tag = $('#tag'), p = curPPM();
@@ -6078,6 +6194,9 @@ window.__st = st; window.__anim = (o) => animTo(o, 1); window.__fig = () => ({ x
 window.__api = {
   chrDraw: { CW, CH, CHR, CHR0, draw: drawChr, tool: drawTool, BIGT, dress: dressFor, wearOf, worn: chrWorn }, // für Tests der Figur und ihrer Werkzeuge
   carry: () => FIG.carry,
+  // Winterfest: Tonne (Inhalt, Fassungsvermögen, Tag des Risses), Frostnächte, Laubdecke (für Tests)
+  tonne: () => ({ tank: Array.from(SIM.tank), cap: Array.from(SIM.cap), tap: Array.from(SIM.tap), crack: SIM.crack, gcrack: GARD.crack || null, tmin: Array.from(WX.tmin) }), carryOf: () => Object.values(CARRY).filter((v) => v[2]).length, covered: (b) => (b == null ? BEDS : [BEDS[b]]).reduce((n, q) => n + q.cells.filter((c) => winterCover(c, st.day)).length, 0), winter: () => winterList(Math.floor(st.day)).map((x) => x[1]), cracked: () => crackM.visible, tank2Visible: () => barrel2.visible,
+  dims: () => ({ beds: BEDS.map((b) => ({ id: b.id, dim: !!b.sdim })), trees: Object.values(TREES3).map((T) => ({ id: T.t.id, f: T.fade, apple: OBST[T.t.art].baum === 'Apfelbaum' })), tonne: FADERS[2].fade }),
   // Vögel: Gäste eines Tages, Futterhaus voll, eine Art ins Vogelbuch eintragen (für Tests)
   guests: (d) => guestsOf(d).slice(), feedFull: (d) => feedFull(d), saw: (k) => sawBird(k, ''), region: () => ({ n: REG.n, win: WIN === REG.win, birds: REG.birds.length }),
   // Figur an eine Stelle setzen; wie stark Bäume und Schuppen gerade ausgeblendet sind (für Tests der Transparenz)
