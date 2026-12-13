@@ -59,9 +59,9 @@ Dieses Dokument beschreibt, was im Prototyp seit Runde 3 dazugekommen ist und wi
 ### 1.5 Eigener Garten
 - **Garten bearbeiten:**
   - Name; Standort (9 Orte: Ulm, Hamburg, Berlin, Köln, Freiburg, München, Leipzig, Wien, Zürich) mit eigener Sonnenbahn und eigenem Klima.
-  - Rasengröße, Apfelbaum an oder aus.
+  - Rasengröße; Obstbäume pflanzen und roden (Art, Sorte, Unterlage, siehe [07-obstbaeume.md](07-obstbaeume.md)).
   - Beete anlegen, löschen, Breite und Tiefe in 30-cm-Schritten, Höhe, Hochbeet oder Bodenbeet.
-- Beete, Baum, Schuppen und Kompost lassen sich in der 3D-Ansicht mit Finger oder Maus verschieben.
+- Beete, Bäume, Schuppen und Kompost lassen sich in der 3D-Ansicht mit Finger oder Maus verschieben.
 - **Echtes Wetter:** Ein Knopf lädt gemessene Tageswerte (Regen, Höchst- und Tiefsttemperatur, Verdunstung, Stunden mit hoher Luftfeuchte) aus dem Open-Meteo-Archiv. Im laufenden Jahr kommt der 7-Tage-Wetterbericht dazu. Gesendet werden nur die Koordinaten des gewählten Orts, nichts über die Person. Geht das nicht, etwa wegen der Sicherheitsregeln des Artefakts, bleibt das Klimamodell aktiv, und der Prototyp sagt das.
 - Das Klimamodell erzeugt je Ort und Jahr ein eigenes, reproduzierbares Wetter aus Jahresniederschlag und Temperatur des Orts.
 
@@ -150,7 +150,7 @@ Dieses Dokument beschreibt, was im Prototyp seit Runde 3 dazugekommen ist und wi
 - Auf den Haufen kommen:
   - Erntereste: Tomate 8 l, Kürbis 10 l je Pflanze …
   - Küchenabfälle: etwa 220 l im Jahr.
-  - Herbstlaub vom Apfelbaum.
+  - Herbstlaub von den Obstbäumen.
 - Die Rotte hängt von der Temperatur ab (Q10 = 2, bei 10 °C 0,5 % am Tag). Umsetzen im Frühjahr beschleunigt sie um 30 %. Aus Frischmaterial wird Kompost mit halbem Volumen.
 - „Kompost geben“ (3 l/m²) nimmt reifen Kompost vom Haufen. Reicht er nicht, nennt das Panel die Menge, die zugekauft werden müsste.
 - Der Füllstand ist am Haufen zu sehen, der Vorrat geht ins nächste Jahr mit.
@@ -194,13 +194,16 @@ Der Prototyp besteht jetzt aus Modulen unter `prototype/src/`:
 | `js/01-formen.js` | Pflanzenformen (Path2D) |
 | `js/10-datum.js` | Datum |
 | `js/20-kulturen.js` | Kulturen, Pflanzfenster, Familien, Anbaupausen, Pflanzplan je Feld |
+| `js/25-obst.js` | Obstarten, Sorten, Unterlagen, Beispielbaum |
 | `js/30-garten.js` | Gartendaten, Prüfung, Beete und Felder |
 | `js/40-simulation.js` | Wetter, Licht, Tagessimulation für Wasser, Stickstoff, Krankheiten, Schnecken und Ertrag |
+| `js/45-baum.js` | Obstbaum-Jahr: Blüte, Frost, Bestäubung, Behang, Schorf, Wickler, Schnitt, Veredeln, Vorschau (siehe [07-obstbaeume.md](07-obstbaeume.md)) |
 | `js/50-zustand.js` | Speichern, Laden, Migration |
 | `js/55-…` bis `js/70-…` | Pflanzenbild, 3D-Szene, Tiere (Bienen, Igel, Marienkäfer), Wetter und Geräusche (`63-wetter.js`), Figur und Wegsuche (`64-figur.js`), Kamera |
 | `js/76-modus.js` | Umschalten zwischen Planung und Cozy |
 | `js/78-befehle.js` | Befehlsschicht `CMD`: jede Änderung an Plänen, Eingriffen, Beeten und Aufgaben; Einsammeln der Ernte (`CMD.harvest`, `ripeIn`) |
 | `js/80-panel.js` | Panel (Planung) |
+| `js/81-baum-panel.js` | Obstbaum-Panel (Planung und Cozy), Bäume im Gartenbau, Reiserbank |
 | `js/82-editor.js` | Pflanz-Editor, Pinsel, Rückgängig |
 | `js/83-cozy.js` | Cozy-Panel, Stimmungen, Aufgaben mit Handlungen der Figur, Ernten, Samentüten, Vorspulen, Gießen-Frage, Jahreszeiten-Streifen, Charakter-Editor, Sprechblase mit Knöpfen |
 | `js/84-gartenbau.js` | Garten bearbeiten |

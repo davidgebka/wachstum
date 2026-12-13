@@ -13,7 +13,7 @@ Drei Schichten, mit klaren Grenzen:
 
 | Schicht | Dateien | Kennt den Modus? |
 |---|---|---|
-| Modell | `20-kulturen`, `30-garten`, `40-simulation` | nein |
+| Modell | `20-kulturen`, `25-obst`, `30-garten`, `40-simulation`, `45-baum` | nein |
 | Befehle | `78-befehle.js` (`CMD`) | nein |
 | Darstellung | Szene, Kamera, Panel (`80-panel`), Cozy-Panel (`83-cozy`), Figur (`64-figur`) | ja |
 

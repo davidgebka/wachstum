@@ -38,7 +38,7 @@ wheel.addEventListener('keydown', (e) => { const k = { ArrowRight: 1, ArrowUp: 1
 document.querySelectorAll('.tempo button').forEach((b) => { b.onclick = () => { st.speed = +b.dataset.s; document.querySelectorAll('.tempo button').forEach((x) => x.setAttribute('aria-pressed', x === b)); }; });
 $('#toToday').onclick = () => { if (st.year !== NOWY) return; st.day = TODAY; updWheel(); refresh(); };
 // ---------- Während du weg warst ----------
-const harvestByK = (list, d0, d1) => { const o = {}; list.forEach((c) => c.plan.forEach((p, pi) => { const y = YLD[p.k] || 0; if (!y) return; const [h0, h1] = p.hw || [p.m, p.e], f = (d) => cl01((Math.min(d, endOf(p)) - h0) / (h1 - h0)), g = y * c.yf[pi] * (f(d1) - f(d0)); if (g > 0.005) o[p.k] = (o[p.k] || 0) + g; })); return o; };
+const harvestByK = (list, d0, d1) => { const o = {}; list.forEach((c) => c.plan.forEach((p, pi) => { const y = YLD[p.k] || 0; if (!y) return; const [h0, h1] = p.hw || [p.m, p.e], f = (d) => cl01((Math.min(d, endOf(p)) - h0) / (h1 - h0)), g = y * c.yf[pi] * (f(d1) - f(d0)); if (g > 0.005) o[p.k] = (o[p.k] || 0) + g; })); if (list === cells) Object.entries(fruitByK(d0, d1)).forEach(([k, v]) => { o[k] = (o[k] || 0) + v; }); return o; };
 const awayReport = (d0, d1) => {
   d0 = Math.max(NSTART, Math.floor(d0)); d1 = Math.floor(d1);
   if (d1 <= d0) return '<h2 id="awayT">Winterpause</h2><div class="note">Im Winter ruht der Garten. Die Simulation beginnt Mitte März.</div><button class="btn" id="awayOk">Weiter</button>';

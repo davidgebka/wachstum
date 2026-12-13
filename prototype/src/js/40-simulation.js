@@ -75,20 +75,22 @@ const sunSamples = (d) => {
 };
 const HF0 = { T: 0.68, P: 0.3, Q: 0.16, L: 0.3, G: 0.24, M: 0.22, R: 0.1 };
 const sizeAt = (c, d) => { const p = phaseOf(c, d); if (!p) return [0, 0]; const g = SS(p.a, p.m, d), sc = p.s0 + (p.s1 - p.s0) * g; return [(HF0[p.k] || 0.18) * sc, p.k === 'T' ? 1 + (sc - 1) * 0.5 : sc]; };
-const TCY = 2.3, TR = 1.02;
-const leafSc = (d) => (d < 100 || d > 318 ? 0 : d < 112 ? 0.75 + 0.25 * SS(100, 112, d) : d > 300 ? 1 - 0.3 * SS(300, 318, d) : 1);
+// Baumkronen als Kugeln je Lichttag: Mitte, Radius mit Laub (kahl wirft der Baum im Modell keinen Schatten)
+let tlC = [-1, null];
+const treeLights = () => { if (tlC[0] === treeVer && tlC[1]) return tlC[1]; const by = {}, sig = []; LDAYS.forEach((d) => { by[d] = GARD.trees.map((t) => { const g = treeGeoAt(t, d), r = g.leaf > 0.02 ? g.r * (0.75 + 0.25 * g.leaf) : 0; return [t.x, t.z, g.cy, r]; }); sig.push(by[d].map((q) => q.map((v) => v.toFixed(2)).join(',')).join(';')); }); tlC = [treeVer, { by, sig: sig.join('|') }]; return tlC[1]; };
+const treeAt = (d) => GARD.trees.map((t) => { const g = treeGeoAt(t, d); return [t.x, t.z, g.cy, g.leaf > 0.02 ? g.r * (0.75 + 0.25 * g.leaf) : 0]; });
 const lightCache = {};
 // part: { base, near } rechnet nur die Felder in near neu (Editor-Vorschau), der Rest kommt aus base
 const bedLight = (b, part) => {
-  const sig = (part ? 'p' + [...part.near].map((c) => c.k).join('.') + '|' : '') + b.id + '|' + b.x + ',' + b.z + '|' + GARD.tree.x + ',' + GARD.tree.z + GARD.tree.on + '|' + LAT + '|' + b.cells.map((c) => c.plan.map((p) => p.k + p.a + (p.stop || '') + '/' + p.m + '/' + p.e).join(',')).join(';');
+  const TLs = treeLights(), sig = (part ? 'p' + [...part.near].map((c) => c.k).join('.') + '|' : '') + b.id + '|' + b.x + ',' + b.z + '|' + TLs.sig + '|' + LAT + '|' + b.cells.map((c) => c.plan.map((p) => p.k + p.a + (p.stop || '') + '/' + p.m + '/' + p.e).join(',')).join(';');
   if (lightCache[sig]) return lightCache[sig];
   const n = b.cells.length, samp = LDAYS.map((d) => {
-    const sz = b.cells.map((c) => sizeAt(c, d)), sun = sunSamples(d), tsc = GARD.tree.on ? leafSc(d) * TR : 0;
+    const sz = b.cells.map((c) => sizeAt(c, d)), sun = sunSamples(d), TL = TLs.by[d];
     return b.cells.map((c, q) => {
       if (part && !part.near.has(c)) return null;
       if (!sun.length) return 1; let lit = 0;
       sun.forEach(([ex, ez, sx, sy, sz2, tn]) => {
-        if (tsc > 0) { const cx = GARD.tree.x - c.x, cy = TCY - b.h, cz = GARD.tree.z - c.z, t = cx * sx + cy * sy + cz * sz2; if (t > 0 && cx * cx + cy * cy + cz * cz - t * t < tsc * tsc) return; }
+        for (let u = 0; u < TL.length; u++) { const tr = TL[u], rr = tr[3]; if (rr <= 0) continue; const cx = tr[0] - c.x, cy = tr[2] - b.h, cz = tr[1] - c.z, t = cx * sx + cy * sy + cz * sz2; if (t > 0 && cx * cx + cy * cy + cz * cz - t * t < rr * rr) return; }
         for (let o = 0; o < n; o++) { if (o === q) continue; const hh = sz[o][0]; if (hh < 0.2) continue; const oc = b.cells[o], vx = c.x - oc.x, vz = c.z - oc.z, al = vx * ex + vz * ez; if (al <= 0 || al > hh / tn + 0.05) continue; if (Math.abs(vx * ez - vz * ex) < 0.06 + 0.06 * sz[o][1]) return; }
         lit++;
       });
@@ -135,11 +137,12 @@ const insectary = (p, d) => (p.k === 'M' && d > p.a + 40) || (p.k === 'G' && d >
 const RES = { T: 8, Q: 10, P: 2, B: 2, K: 1.5, E: 1, S: 0.8, C: 0.5, Z: 0.3, M: 2, b: 0.5, F: 0.2, L: 0.5 };
 const heapSim = () => {
   const h0 = st.heap0 && st.heap0[0] === st.year ? st.heap0 : [st.year, 160, 90], R = new Float32Array(368), M = new Float32Array(368), res = new Float32Array(368), use = {};
+  GARD.trees.forEach((t) => { const r = TSIM[t.id]; if (!r) return; const k = 110 * Math.pow(r.geo.R[250] / 1.1, 2); for (let d = 251; d <= 366; d++) res[d] += k * Math.max(0, r.leaf[d - 1] - r.leaf[d]); }); // Herbstlaub
   cells.forEach((c) => c.plan.forEach((p) => { const e = Math.min(366, Math.round(endOf(p))); if (RES[p.k] && e >= 1) res[e] += RES[p.k]; }));
   ACTS.forEach((e) => { if (e.t === 'comp' && (e.y || Y0) === st.year) { const b = BEDS.find((x) => x.id === e.b); if (b) use[e.d] = (use[e.d] || 0) + 3 * b.w * b.d; } });
   let raw = h0[1], mat = h0[2], buy = 0, turned = ACTS.some((e) => e.t === 'turn' && (e.y || Y0) === st.year);
   for (let d = 1; d <= 366; d++) {
-    raw += 0.6 + res[d] + (GARD.tree.on && d >= 285 && d <= 320 ? 3 : 0);
+    raw += 0.6 + res[d];
     const tm = (WX.tmax[d] + WX.tmin[d]) / 2, k = 0.005 * Math.pow(2, (Math.max(0, tm) - 10) / 10) * (turned ? 1.3 : 1), m = raw * k;
     raw -= m; mat += 0.5 * m;
     if (use[d]) { const t = Math.min(mat, use[d]); mat -= t; buy += use[d] - t; }
@@ -149,11 +152,14 @@ const heapSim = () => {
 };
 const runSim = (o) => {
   o = o || {};
+  treesRun();
   (o.bed != null ? BEDS[o.bed].cells : cells).forEach(pheno);
   const y = st.year, list = o.bed != null ? BEDS[o.bed].cells : cells, beds = o.bed != null ? [BEDS[o.bed]] : BEDS, dry = !!o.dry, n = list.length, idx = new Map(list.map((c, q) => [c, q]));
   const NB = list.map((c) => c.nb.map(([oc, di]) => [idx.get(oc), di]).filter((r) => r[0] != null)), NB1 = NB.map((a) => a.filter((r) => r[1] < 1.2).map((r) => r[0]));
   const N = list.map((c) => { const cv = CARRY[cellKey(c)]; return cv != null && cv[0] === y - 1 ? 0.55 * c.b.n0 + 0.45 * cv[1] : c.b.n0; });
   const pool = new Float32Array(n), W = list.map((c) => c.b.wc * 0.8), sev = new Float32Array(n), dmg = new Float32Array(n);
+  const TRT = list.map((c) => treeRootsOf(c)), twat = {}; // Baumwurzeln je Feld; Gießen der Bäume aus Tonne und Leitung
+  TACTS.forEach((e) => { if (e.t === 'waterT' && e.y === y) twat[e.d] = (twat[e.d] || 0) + 100; });
   const LT = new Map(); beds.forEach((b) => bedLight(b, o.lightPart && o.lightPart.b === b ? o.lightPart : null).forEach((a, q) => LT.set(b.cells[q], a)));
   const pa = list.map((c) => c.plan.map((p) => ({ w: 0, s: 0, sn: 0, sw: 0, l: 0, lw: 0, h: 0, hw: 0, rot: rotOf(c, p.k, y)[0] })));
   const vs = new Float32Array(n), vw = new Float32Array(n);
@@ -179,6 +185,9 @@ const runSim = (o) => {
     for (let q = 0; q < n; q++) { const rel = pool[q] * 0.045; pool[q] -= rel; N[q] += list[q].b.minr * tf + rel; W[q] += rain; }
     const W2 = W.slice(); for (let q = 0; q < n; q++) { const a = NB1[q], k = a.length; if (!k) continue; let s = 0; for (let t = 0; t < k; t++) s += W2[a[t]]; W[q] += 0.18 * (s / k - W2[q]); }
     (wat[d] || []).forEach((e) => { const b = BEDS.find((x) => x.id === e.b); if (b && beds.includes(b)) give(b, e.mm || 10); });
+    if (twat[d]) { const ft = Math.min(tank, twat[d]); tank -= ft; fromSum += ft; tapSum += twat[d] - ft; }
+    // Baumwurzeln ziehen Wasser und etwas Stickstoff aus Feldern in ihrer Reichweite
+    for (let q = 0; q < n; q++) { const tr = TRT[q]; for (let u = 0; u < tr.length; u++) { const lf = tr[u][1][d]; if (lf <= 0) continue; W[q] = Math.max(0, W[q] - et0 * 0.3 * tr[u][0] * lf); if (d >= 100 && d <= 250) N[q] = Math.max(0, N[q] - 0.012 * tr[u][0] * lf); } }
     if (autoWater) beds.forEach((b) => {
       const pl = b.cells.filter((c) => phaseOf(c, d)); if (!pl.length) return;
       let m = 0, lo = 1e9; pl.forEach((c) => { const v = W[idx.get(c)]; m += v; lo = Math.min(lo, v); }); m /= pl.length;

@@ -30,19 +30,59 @@ const buildGround = () => {
 const woodCv = (() => { const c = document.createElement('canvas'); c.width = 512; c.height = 128; const g = c.getContext('2d'); ['#c99f72', '#bf9468', '#c6996c'].forEach((col, q) => { g.fillStyle = col; g.fillRect(0, q * 43, 512, 43); g.fillStyle = 'rgba(80,50,25,0.35)'; g.fillRect(0, q * 43 + 41, 512, 2); }); g.strokeStyle = 'rgba(120,80,40,0.18)'; for (let q = 0; q < 14; q++) { g.beginPath(); const y = 6 + q * 9; g.moveTo(0, y); g.bezierCurveTo(140, y + 4, 300, y - 4, 512, y + 2); g.stroke(); } return c; })();
 const woodT = new THREE.CanvasTexture(woodCv); woodT.wrapS = THREE.RepeatWrapping;
 const wallM = lam(0xffffff, { map: woodT }), wallTopM = lam(0xd9b88a);
-// Requisiten: Apfelbaum, Kompost, Regentonne
+// Requisiten: Obstbäume, Kompost, Regentonne
 const propsG = new THREE.Group(); scene.add(propsG);
-const TREE = { x: GARD.tree.x, z: GARD.tree.z, cy: TCY, r: TR };
-const treeG = new THREE.Group(); treeG.position.set(TREE.x, 0, TREE.z); propsG.add(treeG);
-const barkM = lam(0x8a6a4e);
-const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.14, 1.65, 10), barkM); trunk.position.y = 0.82; treeG.add(trunk);
-const crownM = new THREE.MeshPhongMaterial({ color: 0x6e9e58, flatShading: true, shininess: 0, specular: 0x000000 });
-const crown = new THREE.Group(); crown.position.y = TREE.cy; treeG.add(crown);
-[[0, 0, 0, 0.84], [0.5, -0.16, 0.3, 0.62], [-0.48, -0.1, -0.26, 0.64], [0.1, 0.38, -0.1, 0.6], [-0.18, -0.22, 0.46, 0.55]].forEach(([x, y, z, r]) => { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 1), crownM); m.position.set(x, y, z); crown.add(m); });
-const branches = new THREE.Group(); branches.position.y = 1.6; treeG.add(branches);
-[[0.5, 0.2, 0.9], [-0.55, -0.3, 0.85], [0.1, 0.6, 1.0], [-0.2, -0.7, 0.8], [0.0, 0.0, 1.1]].forEach(([ax, az, l]) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.05, l, 6), barkM); m.position.set(ax * l * 0.45, l * 0.42, az * l * 0.45); m.rotation.set(az * 0.9, 0, -ax * 0.9); branches.add(m); });
-const appleM = lam(0xd8402e); const apples = new THREE.Group(); crown.add(apples);
-seed = 31; for (let q = 0; q < 14; q++) { const th = rnd() * Math.PI * 2, ph = 0.3 + rnd() * 1.6, v = new THREE.Vector3(Math.cos(th) * Math.sin(ph), Math.cos(ph) * 0.8, Math.sin(th) * Math.sin(ph)).multiplyScalar(0.9); const m = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), appleM); m.position.copy(v); apples.add(m); }
+// Obstbäume: je Baum Stamm, Äste, Laubballen, Wasserschosse und Früchte, gebaut aus den Astgruppen des Modells
+const unitCyl = new THREE.CylinderGeometry(0.55, 1, 1, 7); unitCyl.translate(0, 0.5, 0);
+const unitBall = new THREE.IcosahedronGeometry(1, 1), unitFruit = new THREE.SphereGeometry(1, 8, 6);
+const treesG = new THREE.Group(); propsG.add(treesG);
+const TREES3 = {};
+const UP = new THREE.Vector3(0, 1, 0);
+const stick = (m, from, dir, len, r) => { const o = new THREE.Mesh(unitCyl, m); o.position.copy(from); o.scale.set(r, len, r); o.quaternion.setFromUnitVectors(UP, dir.clone().normalize()); return o; };
+const gDir = (g) => { const a = g.a * Math.PI / 180, az = g.az * Math.PI / 180; return new THREE.Vector3(Math.sin(a) * Math.sin(az), Math.cos(a), -Math.sin(a) * Math.cos(az)); };
+const buildTree3 = (t, G) => {
+  let T = TREES3[t.id];
+  if (!T) { T = TREES3[t.id] = { g: new THREE.Group(), barkM: lam(0x8a6a4e), wsM: lam(0x9c9a52), crownM: new THREE.MeshPhongMaterial({ color: 0x6e9e58, flatShading: true, shininess: 0, specular: 0x000000 }), fruitM: lam(0xd8402e), shadow: new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: 0x2a2620, transparent: true, opacity: 0.22, depthWrite: false })), key: '' }; T.shadow.rotation.x = -Math.PI / 2; T.shadow.position.y = 0.005; T.shadow.visible = false; scene.add(T.shadow); T.g.userData.tree = t.id; treesG.add(T.g); T.fade = 1; }
+  const ul = ulOf(t.art, t.ul), stem = ul.stem, key = JSON.stringify([G.map((g) => [Math.round(g.L * 20), Math.round(g.a / 3), Math.round(g.d * 10), Math.round(g.ws), g.az]), stem, t.s.age, ul.pfahl, GARD.nest && GARD.trees.find((q) => OBST[q.art].wick) === t]);
+  T.g.position.set(t.x, 0, t.z); T.t = t;
+  if (key === T.key) return T; T.key = key;
+  while (T.g.children.length) T.g.remove(T.g.children[0]);
+  const age = t.s.age, rT = Math.min(0.16, 0.035 + 0.009 * age), base = new THREE.Vector3(0, stem, 0);
+  T.g.add(stick(T.barkM, new THREE.Vector3(0, 0, 0), UP, stem + 0.12, rT));
+  T.balls = []; T.fruits = []; T.ws = [];
+  seed = 97 + (+t.id.slice(1)) * 13;
+  G.forEach((g, i) => {
+    if (g.L <= 0.03) return; const dir = gDir(g), r = Math.max(0.012, rT * (i === 0 ? 0.7 : i === 4 ? 0.45 : 0.55) * Math.min(1, 0.4 + g.L));
+    T.g.add(stick(T.barkM, base, dir, g.L, r));
+    const sz = (0.16 + 0.2 * Math.min(1.6, g.d)) * Math.min(1, 0.45 + g.L / 1.4);
+    [0.55, 0.98].forEach((f, q) => { const m = new THREE.Mesh(unitBall, T.crownM), p = base.clone().add(dir.clone().multiplyScalar(g.L * f)); m.position.copy(p); m.scale.setScalar(sz * (q ? 1 : 1.12) * (i === 0 ? 0.9 : 1)); m.userData.s = m.scale.x; T.g.add(m); T.balls.push(m); });
+    for (let k = 0; k < Math.min(Math.round(g.ws), 4); k++) { const p = base.clone().add(dir.clone().multiplyScalar(g.L * (0.35 + 0.15 * k))); const w = stick(T.wsM, p, new THREE.Vector3((rnd() - 0.5) * 0.15, 1, (rnd() - 0.5) * 0.15), 0.32 + 0.1 * (k % 2) + 0.04 * g.ws, 0.012); T.g.add(w); T.ws.push(w); }
+  });
+  if (age < 3 || ul.pfahl) { const p = stick(lam(0xb08a5c), new THREE.Vector3(0.09, 0, 0.04), UP, stem + 0.45, 0.018); T.g.add(p); }
+  if (GARD.nest && GARD.trees.find((q) => OBST[q.art].wick) === t) { const nb = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.2, 0.12), lam(0x9c6a3a)); nb.position.set(0, stem * 0.8, -rT - 0.06); T.g.add(nb); }
+  // Früchte auf der Unterseite der Laubballen
+  const sp = OBST[t.art], fr = t.art === 'kirsche' ? 0.026 : t.art === 'zwetschge' ? 0.036 : 0.052;
+  for (let q = 0; q < 36 && T.balls.length; q++) { const b = T.balls[(q * 7) % T.balls.length], th = rnd() * Math.PI * 2, ph = 1.2 + rnd() * 1.4, v = new THREE.Vector3(Math.cos(th) * Math.sin(ph), Math.cos(ph), Math.sin(th) * Math.sin(ph)).multiplyScalar(b.userData.s * 0.95); const m = new THREE.Mesh(unitFruit, T.fruitM); m.position.copy(b.position).add(v); m.scale.set(fr, fr * (t.art === 'birne' ? 1.3 : 1), fr); m.userData.s = fr; T.g.add(m); T.fruits.push(m); }
+  T.sp = sp;
+  return T;
+};
+const dropTrees3 = () => { Object.keys(TREES3).forEach((id) => { if (!GARD.trees.some((t) => t.id === id)) { treesG.remove(TREES3[id].g); scene.remove(TREES3[id].shadow); delete TREES3[id]; } }); };
+// Aussehen am Tag: kahl, Austrieb, Blüte, Laub, Schorf, Herbstfarben, Früchte vom Ansatz bis zur Ernte
+const treeLook3 = (t, d) => {
+  const T = TREES3[t.id], r = TSIM[t.id]; if (!T || !r) return null;
+  const q = Math.max(1, Math.min(366, Math.floor(d))), lf = r.leaf[q], sp = OBST[t.art];
+  let col = '#6e9e58', sc = 0;
+  if (q >= r.bloom - 3 && q <= r.bloom + 7 && r.grp.some((g) => g.surv > 0.05)) { col = lerpC('#9cbf6a', sp.blos, SS(r.bloom - 6, r.bloom - 1, q) * (1 - SS(r.bloom + 4, r.bloom + 8, q))); sc = Math.max(0.7, lf); }
+  else if (lf > 0.01) { col = q < 200 ? lerpC('#a9cf7a', '#6e9e58', SS(r.bloom, r.bloom + 30, q)) : q > 280 ? lerpC('#cf9f45', '#bd7238', 1 - lf) : '#6e9e58'; if (r.scab[q] > 0.12 && q > 160) col = lerpC(col, '#7f7a3c', Math.min(0.6, r.scab[q])); sc = 0.55 + 0.45 * lf; }
+  T.crownM.color.set(col); T.balls.forEach((b) => { b.visible = sc > 0.01; b.scale.setScalar(b.userData.s * sc); });
+  // Früchte
+  let n = 0, ripe = 0; r.grp.forEach((g) => { if (q < r.bloom + 25 || q > g.hw[1]) return; const left = 1 - cl01((q - g.hw[0]) / Math.max(1, g.hw[1] - g.hw[0])); n += g.n * left; ripe = Math.max(ripe, SS(g.hw[0] - 30, g.hw[0], q)); });
+  const show = n > 0 ? Math.min(36, Math.max(1, Math.round(n > 36 ? 12 + Math.sqrt(n) : n))) : 0, grow = SS(r.bloom + 25, r.bloom + 25 + 0.7 * (r.grp[0].hw[0] - r.bloom - 25), q);
+  T.fruitM.color.set(lerpC(sp.unripe, sp.col, ripe));
+  T.fruits.forEach((m, i) => { m.visible = i < show; const s2 = m.userData.s * (0.35 + 0.65 * grow); m.scale.set(s2, s2 * (t.art === 'birne' ? 1.3 : 1), s2); });
+  T.ws.forEach((w) => { w.visible = true; });
+  const g = treeGeoAt(t, q); return { x: t.x, z: t.z, cy: g.cy, r: g.r * (lf > 0.02 ? 0.75 + 0.25 * lf : 0), H: g.H, T };
+};
 const compM = lam(0xffffff, { map: woodT }), heap = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.65, 0.85), [compM, compM, lam(0x5a4331), compM, compM, compM]); heap.position.set(GARD.heap.x, 0.325, GARD.heap.z); propsG.add(heap);
 // Füllstand: ein Hügel über dem Kasten, frisch grünbraun, reif fast schwarz
 const heapMound = new THREE.Mesh(new THREE.SphereGeometry(0.36, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshLambertMaterial({ color: 0x6b5a34 })); heapMound.position.set(0, 0.325, 0); heap.add(heapMound);
@@ -55,14 +95,10 @@ const roofGeo = new THREE.ExtrudeGeometry(roofS, { depth: 0.96, bevelEnabled: fa
 const roof = new THREE.Mesh(roofGeo, lam(0x9c5b45)); shedG.add(roof);
 const door = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.85, 0.02), lam(0x7d5a3c)); door.position.set(-0.18, 0.43, 0.41); shedG.add(door);
 const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.3, 8), lam(0x8a8f8c)); pipe.position.set(0.62, 1.0, 0.1); shedG.add(pipe);
+// Nisthilfe für Mauerbienen am Schuppen: Kasten mit hohlen Stängeln
+const hotelM = new THREE.Group(); { const bx = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.2, 0.08), lam(0xa8794a)); hotelM.add(bx); const tube = lam(0xd9c08a); for (let q = 0; q < 9; q++) { const c = new THREE.Mesh(new THREE.CircleGeometry(0.022, 10), tube); c.position.set(-0.08 + (q % 3) * 0.08, -0.06 + Math.floor(q / 3) * 0.06, 0.041); hotelM.add(c); } } hotelM.visible = false; propsG.add(hotelM);
 const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.24, 0.8, 20), [lam(0x5f8790), lam(0x3f5f68), lam(0x5f8790)]); barrel.position.set(BARREL.x, 0.4, BARREL.z); propsG.add(barrel);
 const barrelTop = new THREE.Mesh(new THREE.CircleGeometry(0.23, 20), lam(0x3c6c8a)); barrelTop.rotation.x = -Math.PI / 2; barrelTop.position.set(BARREL.x, 0.79, BARREL.z); propsG.add(barrelTop);
-const treeLook = (d) => {
-  if (d < 100 || d > 318) return null;
-  const C = [[100, '#c3d6a0'], [110, '#f4e3ea'], [126, '#f2e6ea'], [140, '#7aa860'], [262, '#6e9e58'], [292, '#cf9f45'], [318, '#bd7238']];
-  let i = 0; while (i < C.length - 2 && d > C[i + 1][0]) i++;
-  return { col: lerpC(C[i][1], C[i + 1][1], (d - C[i][0]) / (C[i + 1][0] - C[i][0])), sc: d < 112 ? 0.75 + 0.25 * SS(100, 112, d) : d > 300 ? 1 - 0.3 * SS(300, 318, d) : 1, apples: d > 200 && d < 285 };
-};
 // ---------- Beete ----------
 const faceColsOf = (b) => {
   const at = (i, j) => b.cells[j * b.nx + i], I = [...Array(b.nx).keys()], J = [...Array(b.nz).keys()], Ir = [...I].reverse(), Jr = [...J].reverse();
@@ -184,8 +220,7 @@ const sunG = new THREE.Group(); scene.add(sunG); sunG.visible = false;
 const arcLine = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0xe9a91c })); sunG.add(arcLine);
 const sunDisc = new THREE.Sprite(new THREE.SpriteMaterial({ map: (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.strokeStyle = '#f2b632'; g.lineWidth = 7; for (let q = 0; q < 12; q++) { const a = q * Math.PI / 6; g.beginPath(); g.moveTo(64 + Math.cos(a) * 40, 64 + Math.sin(a) * 40); g.lineTo(64 + Math.cos(a) * 58, 64 + Math.sin(a) * 58); g.stroke(); } g.fillStyle = '#f6c13d'; g.beginPath(); g.arc(64, 64, 30, 0, 7); g.fill(); return new THREE.CanvasTexture(c); })(), depthTest: false }));
 sunG.add(sunDisc);
-const treeShadow = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: 0x2a2620, transparent: true, opacity: 0.22, depthWrite: false })); treeShadow.rotation.x = -Math.PI / 2; treeShadow.position.y = 0.005; treeShadow.visible = false; scene.add(treeShadow);
-let treeNow = null;
+let treeNow = []; // Kronen heute: Mitte, Radius mit Laub
 // Polygon auf das Rasenrechteck zuschneiden (Sutherland-Hodgman), Punkte als (x, -z)
 const clipLawn = (pts) => {
   const x0 = LAWN.x - LAWN.w / 2 + 0.05, x1 = LAWN.x + LAWN.w / 2 - 0.05, y0 = -(LAWN.z + LAWN.d / 2 - 0.05), y1 = -(LAWN.z - LAWN.d / 2 + 0.05);
@@ -194,21 +229,20 @@ const clipLawn = (pts) => {
   edges.forEach(([inside, cut]) => { const inp = out; out = []; inp.forEach((cur, i) => { const prev = inp[(i + inp.length - 1) % inp.length]; if (inside(cur)) { if (!inside(prev)) out.push(cut(prev, cur)); out.push(cur); } else if (inside(prev)) out.push(cut(prev, cur)); }); });
   return out;
 };
-const treeBlocks = (px, py, pz, ex, ey, ez) => { if (!treeNow) return false; const cx = TREE.x - px, cy = TREE.cy - py, cz = TREE.z - pz, t = cx * ex + cy * ey + cz * ez; if (t <= 0) return false; const r = TREE.r * treeNow.sc; return cx * cx + cy * cy + cz * cz - t * t < r * r; };
+const treeBlocks = (px, py, pz, ex, ey, ez) => treeNow.some((tr) => { if (tr.r <= 0) return false; const cx = tr.x - px, cy = tr.cy - py, cz = tr.z - pz, t = cx * ex + cy * ey + cz * ez; return t > 0 && cx * cx + cy * cy + cz * cz - t * t < tr.r * tr.r; });
 // Ausblenden, was in Beet- und Pflanzenansicht vor dem Beet steht
 const fadeMats = (obj) => { const out = []; obj.traverse((o) => { if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => { if (!out.includes(m)) out.push(m); }); }); return out; };
 const FADERS = [
-  { c: new THREE.Vector3(), r: 1.25, mats: fadeMats(treeG), f: 1 },
   { c: heap.position, r: 0.6, mats: fadeMats(heap), f: 1 },
   { c: new THREE.Vector3(), r: 0.45, mats: fadeMats(barrel).concat(fadeMats(barrelTop)), f: 1 },
   { c: new THREE.Vector3(), r: 1.0, mats: fadeMats(shedG), f: 1 }
 ];
 const placeProps = () => {
-  TREE.x = GARD.tree.x; TREE.z = GARD.tree.z; treeG.position.set(TREE.x, 0, TREE.z); treeG.visible = GARD.tree.on;
+  dropTrees3(); GARD.trees.forEach((t) => buildTree3(t, groupsAt(t, st.day)));
   heap.position.set(GARD.heap.x, 0.325, GARD.heap.z);
   SHED.x = GARD.shed.x; SHED.z = GARD.shed.z; BARREL.x = SHED.x + 0.82; BARREL.z = SHED.z + 0.1;
   shedG.position.set(SHED.x, 0, SHED.z); barrel.position.set(BARREL.x, 0.4, BARREL.z); barrelTop.position.set(BARREL.x, 0.79, BARREL.z);
-  FADERS[0].c.set(TREE.x, 1.5, TREE.z); FADERS[2].c.set(BARREL.x, 0.4, BARREL.z); FADERS[3].c.set(SHED.x, 1.0, SHED.z);
+  FADERS[1].c.set(BARREL.x, 0.4, BARREL.z); FADERS[2].c.set(SHED.x, 1.0, SHED.z); hotelM.visible = !!GARD.hotel; hotelM.position.set(SHED.x - 0.3, 0.95, SHED.z + 0.42);
 };
 // Garten neu aufbauen (nach Bearbeiten, Laden, Zurücksetzen)
 const rebuildScene = () => { buildGround(); placeProps(); buildBedMeshes(); buildCellMeshes(); };
@@ -217,6 +251,7 @@ const updFade = () => {
   const dir = camDir(st.az, st.el), on = st.lvl !== 'garden';
   const occ = (c, r, f) => { if (!on) return 1; const b = f, d = c.clone().sub(new THREE.Vector3(b.x, b.h + 0.3, b.z)), t = d.dot(dir); if (t <= 0) return 1; const perp = d.sub(dir.clone().multiplyScalar(t)).length(); return perp < r + Math.hypot(b.w, b.d) * 0.42 + 0.1 ? 0.16 : 1; };
   const fb = BEDS[st.bed];
+  Object.values(TREES3).forEach((T) => { const g = treeGeoAt(T.t, st.day), f = occ(new THREE.Vector3(T.t.x, g.cy, T.t.z), g.r * 1.1, fb); if (f !== T.fade) { T.fade = f; [T.barkM, T.wsM, T.crownM, T.fruitM].forEach((m) => { m.opacity = f; m.transparent = f < 1; m.depthWrite = f > 0.5; m.needsUpdate = true; }); } });
   FADERS.forEach((F) => { const f = occ(F.c, F.r, fb); if (f !== F.f) { F.f = f; F.mats.forEach((m) => { m.opacity = f; m.transparent = f < 1; m.depthWrite = f > 0.5; m.needsUpdate = true; }); } });
   BEDS.forEach((b) => { const f = b === fb ? 1 : occ(new THREE.Vector3(b.x, b.h + 0.2, b.z), Math.hypot(b.w, b.d) * 0.42, fb); if (f !== b.fade) { b.fade = f; b.fadeMats.forEach((m) => { m.opacity = f; m.transparent = f < 1; m.depthWrite = f > 0.5; m.needsUpdate = true; }); } });
 };
