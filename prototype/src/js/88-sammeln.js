@@ -20,6 +20,7 @@ const GOALS = [
   ['dach', 'Trockene Füße', 'Regendach über den Tomaten'], ['bauen', 'Gartenplaner', 'Den Garten umgebaut'], ['wetter', 'Wetterfrosch', 'Echtes Wetter geladen'],
   ['tagebuch', 'Tagebuch', 'Die erste eigene Ernte eingetragen'], ['jahr2', 'Zweites Jahr', 'Ein Gartenjahr abgeschlossen'], ['folgefrei', 'Gute Fruchtfolge', 'Ein Jahr ohne Fruchtfolge-Konflikt'],
   ['samen', 'Samenbank', 'Acht Samentüten gesammelt'], ['abhaken', 'Erledigt', 'Eine Aufgabe abgehakt'],
+  ['katze', 'Schmusekatze', 'Die Nachbarskatze gestreichelt'], ['nest', 'Nistkasten', 'Einen Nistkasten für Meisen aufgehängt'], ['meisen', 'Meisenfamilie', 'Meisen brüten im Nistkasten'],
   ['korb', 'Erster Korb', 'Selbst etwas geerntet'], ['korbT', 'Tomatenkorb', 'Tomaten selbst geerntet'], ['vorrat', 'Volle Speisekammer', '10 kg selbst geerntet'], ['fleiss', 'Fleißig', 'Zehn Arbeiten im Garten erledigt']
 ];
 const goal = (id) => { if (st.goals[id]) return; const g = GOALS.find((x) => x[0] === id); if (!g) return; st.goals[id] = [st.year, Math.floor(st.day)]; toast('Ziel erreicht: ' + g[1] + (Object.keys(HATGOAL).some((h) => HATGOAL[h] === id) ? ' · neuer Hut für die Figur' : '')); save(); };
@@ -32,7 +33,7 @@ const checkDaily = (d) => {
   cells.forEach((c) => c.plan.forEach((p) => { if (!YLD[p.k] && d >= p.m && d < endOf(p) && !st.seeds[p.k]) st.seeds[p.k] = st.year; }));
   if (tot > 0.05) goal('ernte1'); if ((hk.T || 0) > 0.05) goal('tomate'); if (tot >= 10) goal('kg10'); if (tot >= 40) goal('kg40');
   const dd = dI(d); if (d > 240 && SIM.from[dd] > 100 && SIM.from[dd] > SIM.tap[dd]) goal('tonne');
-  if (flowerCount >= 6) goal('bienen'); if (BEDS.some((b) => b.roof)) goal('dach'); if (st.hedgehog) goal('igel');
+  if (flowerCount >= 6) goal('bienen'); if (BEDS.some((b) => b.roof)) goal('dach'); if (st.hedgehog) goal('igel'); if (titsOn() && d >= 105 && d <= 185) goal('meisen');
   if (Object.keys(st.seeds).length >= 8) goal('samen');
 };
 ACT.coll = () => {

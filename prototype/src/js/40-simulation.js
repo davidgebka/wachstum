@@ -129,6 +129,41 @@ const pheno = (c) => {
 const APH = { B: 1, K: 0.8, S: 0.7, E: 0.5, Q: 0.4, P: 0.4, T: 0.3, b: 0.3, F: 0.2 };
 // Blüten für Nützlinge (Schwebfliegen, Marienkäfer, Florfliegen): Ringelblume, Phacelia, blühendes Basilikum
 const insectary = (p, d) => (p.k === 'M' && d > p.a + 40) || (p.k === 'G' && d > p.m - 12) || (p.k === 'b' && d > p.m - 5);
+// ---------- Tiere mit Wirkung ----------
+// Nachbarskatze: Besuche aus einem eigenen Zufallsstrom je Jahr und Ort (wie das Wetter, unabhängig von Spiel und Ansicht),
+// an trockenen Tagen, im Sommerhalbjahr öfter. Offene, lockere Erde lädt zum Scharren ein: frisch gesäte Felder
+// und abgeerntete Felder ohne Mulch. Zweige zwischen den Reihen halten sie fern. Wo sie scharrt, bleibt ein Haufen liegen.
+const catDays = () => {
+  if (WX._cat) return WX._cat;
+  let s = (st.year * 31 + Object.keys(LOCS).indexOf(GARD.loc) * 7 + 3) % 2147483646 + 1; const r = () => { s = (s * 48271) % 2147483647; return s / 2147483647; };
+  const v = new Uint8Array(368), dig = new Float32Array(368), pick = new Float32Array(368);
+  for (let d = 1; d <= 366; d++) { const a = r(), b = r(), c = r(); v[d] = WX.rain[d] < 1 && a < (d > 90 && d < 300 ? 0.3 : 0.12) ? 1 : 0; dig[d] = b; pick[d] = c; }
+  return (WX._cat = { v, dig, pick });
+};
+const CATSEED = 18; // so lange ist eine Saat lockere Erde
+const catSpot = (c, d) => { if (c.b.twigs) return 0; const p = phaseOf(c, d); if (!p) return c.mulch || c.plan.some((q) => q.a > d && q.a <= d + 2) ? 0 : 1; return SOWN[p.k] && d - p.a < CATSEED ? 3 : 0; };
+// Liste der Stellen, an denen die Katze gescharrt hat: { d, k (Feld), b (Beet-Kennung) }
+const catDigs = () => {
+  const cd = catDays(), out = [];
+  for (let d = 85; d <= 300; d++) {
+    if (!cd.v[d] || cd.dig[d] > 0.25 || WX.tmax[d] < 6) continue;
+    let sum = 0; const cand = []; cells.forEach((c) => { const w = catSpot(c, d); if (w) { cand.push([c, w]); sum += w; } });
+    if (!sum) continue;
+    let x = cd.pick[d] * sum; const hit = cand.find(([, w]) => (x -= w) < 0) || cand[cand.length - 1];
+    out.push({ d, k: hit[0].k, b: hit[0].b.id });
+  }
+  return out;
+};
+// Haufen liegen, bis man sie wegräumt (Eingriff „poop“ am Beet), höchstens zwei Wochen
+const catPoops = (d) => (SIM && SIM.cat ? SIM.cat.filter((e) => e.d <= d && d - e.d < 14 && !actsOf('poop', e.b, st.year).some((a) => a.d >= e.d && a.d <= d)) : []);
+// Meisen im Nistkasten: ab dem Jahr, in dem sie einziehen (aufgehängt bis Mitte April: dieses Jahr), füttern sie
+// von April bis Anfang Juli ihre Jungen, unter anderem mit Blattläusen und Raupen.
+const titsOn = () => !!GARD.nest && st.year >= GARD.nest;
+// Bestäubung: Kürbis und Erdbeere brauchen Insekten. Hummeln fliegen ab etwa 8 °C, Honigbienen ab gut 12 °C,
+// bei Regen kaum. Blühpflanzen im Garten (Ringelblume, Phacelia, Basilikum) locken mehr Bestäuber an.
+const POLL = { Q: 0.4, R: 0.2 }; // Anteil des Ertrags, der an der Bestäubung hängt
+const pollWin = (p, d) => (p.k === 'Q' ? (() => { const x = devDay(p, d); return x >= 185 && x < 238; })() : p.k === 'R' ? d >= 115 && d < 152 : false);
+const flyDay = (d) => (WX.rain[d] >= 4 ? 0.15 : cl01((WX.tmax[d] - 8) / 8));
 // ---------- Komposthaufen ----------
 // Liter Erntereste je Pflanze, Küchenabfälle (~220 l im Jahr), Herbstlaub vom Apfelbaum. Rotte je nach Temperatur (Q10 = 2),
 // bei 10 °C etwa 0,5 % am Tag: aus Frischmaterial wird nach 6–12 Monaten reifer Kompost mit halbem Volumen.
@@ -161,14 +196,16 @@ const runSim = (o) => {
   const F = () => list.map(() => new Float32Array(368)), F1 = () => list.map(() => new Float32Array(368).fill(1));
   if (!dry) { ns = F(); nst = F1(); ws = F(); wst = F1(); ls = F1(); hs = F(); sd = F(); vig = F1(); tankA = new Float32Array(368); tapA = new Float32Array(368); fromA = new Float32Array(368); kpA = new Float32Array(368); spA = new Float32Array(368); }
   const cmp = {}, wat = {}, leaf = {}, slug = {}, flc = {}, spr = {};
-  ACTS.forEach((e) => { if ((e.y || Y0) !== y || e.t === 'turn') return; const m = e.t === 'comp' ? cmp : e.t === 'water' ? wat : e.t === 'leaf' ? leaf : e.t === 'fleece' ? flc : e.t === 'spray' ? spr : slug; (m[e.d] = m[e.d] || []).push(e); });
+  ACTS.forEach((e) => { if ((e.y || Y0) !== y || e.t === 'turn' || e.t === 'poop') return; const m = e.t === 'comp' ? cmp : e.t === 'water' ? wat : e.t === 'leaf' ? leaf : e.t === 'fleece' ? flc : e.t === 'spray' ? spr : slug; (m[e.d] = m[e.d] || []).push(e); });
   const fleeceOn = {};
   let tank = 160, tapSum = 0, fromSum = 0, kp = 0, sp = 0;
   const give = (b, mm) => { let add = 0; b.cells.forEach((c) => { const q = idx.get(c); if (q == null) return; W[q] += mm; add += mm * CELLA; }); const ft = Math.min(tank, add); tank -= ft; fromSum += ft; tapSum += add - ft; };
   const hosts = beds.map((b) => [b.cells.some((c) => c.plan.some((p) => p.k === 'T')), b.cells.some((c) => c.plan.some((p) => p.k === 'P'))]);
-  const slugOff = {};
+  const slugOff = {}, digs = catDigs(), dug = new Set(digs.map((e) => e.k + '|' + e.d)), tits = titsOn();
   const bix = new Map(beds.map((b, i) => [b, i])), apN = beds.map(() => 0), ldN = beds.map(() => 0.02), apS = beds.map(() => new Float32Array(368)), ldS = beds.map(() => new Float32Array(368));
+  let polA = 0;
   for (let d = NSTART; d <= 366; d++) {
+    if (d < 90 || d > 300) polA = 0.6 * flyDay(d);
     const tf = Math.max(0, Math.sin(2 * Math.PI * (d - 100) / 365)), rain = WX.rain[d], et0 = WX.et0[d], tx = WX.tmax[d];
     // Krautfäule nach Hutton: Nacht ≥ 10 °C und ≥ 6 Stunden mit rF ≥ 90 %; zwei solche Tage hintereinander = Infektionsgefahr
     const tn = WX.tmin[d], hutton = tn >= 10 && WX.hum[d] >= 6, wet = WX.hum[d] >= 6 && tn >= 8 && tx <= 30;
@@ -186,13 +223,14 @@ const runSim = (o) => {
     });
     // Blattläuse und Nützlinge je Beet: warm und trocken vermehren sich die Läuse, Starkregen spült sie ab; Nützlinge folgen mit Verzug und brauchen Blüten
     if (d >= 90 && d <= 300) {
-      let fl = 0; cells.forEach((c) => { const p = phaseOf(c, d); if (p && insectary(p, d)) fl++; }); fl = Math.min(1, fl / 6);
+      let fl = 0; cells.forEach((c) => { const p = phaseOf(c, d); if (p && insectary(p, d)) fl++; }); polA = (0.6 + 0.4 * Math.min(1, fl / 3)) * flyDay(d); fl = Math.min(1, fl / 6);
+      const tit = tits && d >= 105 && d <= 185 ? 0.07 : 0;
       const rAp = d < 110 || d > 270 ? -0.06 : rain >= 8 ? -0.3 : tx >= 17 && tx <= 29 && rain < 2 ? 0.17 : tx < 13 ? -0.05 : 0.05;
       beds.forEach((b, bi) => {
         let host = 0; b.cells.forEach((c) => { const p = phaseOf(c, d); if (p) host += APH[p.k] || 0; }); host /= b.cells.length;
         let A = apN[bi], L = ldN[bi];
         if (host <= 0) { A *= 0.8; L *= 0.97; }
-        else { A += rAp * A * (1 - A) + (d >= 115 && d <= 230 ? 0.004 * host : 0); const eat = Math.min(A, 0.4 * L * A); A -= eat; L += 0.05 * A * (0.3 + fl) - 0.035 * L + 0.0015 * fl; }
+        else { A += rAp * A * (1 - A) + (d >= 115 && d <= 230 ? 0.004 * host : 0); const eat = Math.min(A, 0.4 * L * A); A -= eat + tit * (A - eat); L += 0.05 * A * (0.3 + fl) - 0.035 * L + 0.0015 * fl; }
         if (spr[d] && spr[d].some((e) => e.b === b.id)) { A *= 0.35; L *= 0.85; }
         apN[bi] = Math.max(0, Math.min(1, A)); ldN[bi] = Math.max(0.005, Math.min(1, L)); apS[bi][d] = apN[bi]; ldS[bi][d] = ldN[bi];
       });
@@ -226,9 +264,12 @@ const runSim = (o) => {
       // Schnecken an Jungpflanzen
       const age = d - p.a;
       if (age >= 0 && age < 28 && SLUG[k]) { const prot = Math.max(b.collar ? 0.8 : 0, slugOff[b.id] != null && d - slugOff[b.id] < 6 ? 0.65 : 0, st.hedgehog ? 0.3 : 0); dmg[q] = Math.min(1, dmg[q] + 0.012 * sp * SLUG[k] * (1 - prot)); }
+      // die Katze hat die frische Saat aufgescharrt
+      if (SOWN[k] && age < CATSEED && dug.has(c.k + '|' + d)) dmg[q] = Math.min(1, dmg[q] + 0.3);
       if (!dry) { nst[q][d] = sN; wst[q][d] = sw; ls[q][d] = sL; hs[q][d] = sev[q]; sd[q][d] = dmg[q]; }
       const A = pa[q][pi];
       if (d < p.m + 10) { const w = gr + 0.002; if (APH[k]) A.ap = (A.ap || 0) + w * APH[k] * apN[bix.get(b)]; A.w += w; A.s += w * sN * sw; A.sn += w * sN; A.sw += w * sw; A.l += w * sL; A.lw += w; vs[q] += w * sN * sw * sL; vw[q] += w; }
+      if (POLL[k] && pollWin(p, d)) { A.pw = (A.pw || 0) + 1; A.po = (A.po || 0) + 1 - Math.exp(-3 * polA); }
       const [h0, h1] = p.hw || [p.m, p.e]; if (d >= h0 && d <= h1) { A.h += 1 - (k === 'P' ? 0.45 : 0.85) * sev[q]; A.hw++; }
       A.est = 1 - 0.9 * dmg[q];
       if (!dry) vig[q][d] = vw[q] > 0 ? (vs[q] / vw[q]) * (1 - 0.6 * dmg[q]) : 1;
@@ -244,19 +285,19 @@ const runSim = (o) => {
   const yf = pa.map((arr, q) => arr.map((A, i) => {
     if (!(A.w > 0)) return 0; // nie gewachsen (z. B. von einer anderen Pflanzung verdeckt)
     A.room = roomOf(list[q], list[q].plan[i]); A.sp = Math.pow(Math.min(1, A.room), 0.6); // enger gepflanzt: weniger je Pflanze, etwas mehr je m²
-    return (0.15 + 0.85 * A.s / A.w) * (A.l / A.lw) * (A.hw ? A.h / A.hw : 1) * (A.est != null ? A.est : 1) * A.rot * A.sp * (list[q].plan[i].vy || 1) * (A.af = 1 - 0.45 * Math.min(1, (A.ap || 0) / A.w));
+    return (0.15 + 0.85 * A.s / A.w) * (A.l / A.lw) * (A.hw ? A.h / A.hw : 1) * (A.est != null ? A.est : 1) * A.rot * A.sp * (list[q].plan[i].vy || 1) * (A.af = 1 - 0.45 * Math.min(1, (A.ap || 0) / A.w)) * (A.pf = POLL[list[q].plan[i].k] && A.pw ? 1 - POLL[list[q].plan[i].k] * (1 - A.po / A.pw) : 1);
   }));
   if (dry) return yf;
   list.forEach((c, q) => {
     for (let d = 0; d < NSTART; d++) { ns[q][d] = ns[q][NSTART]; ws[q][d] = ws[q][NSTART]; }
     Object.assign(c, { ns: ns[q], nst: nst[q], ws: ws[q], wst: wst[q], ls: ls[q], hs: hs[q], sd: sd[q], vig: vig[q], rl: LT.get(c), yf: yf[q] });
-    c.ys = pa[q].map((A) => (A.w > 0 ? { n: A.sn / A.w, w: A.sw / A.w, nw: 0.15 + 0.85 * A.s / A.w, l: A.l / A.lw, h: A.hw ? A.h / A.hw : 1, s: A.est != null ? A.est : 1, r: A.rot, p: A.sp, room: A.room, a: A.af } : null));
+    c.ys = pa[q].map((A) => (A.w > 0 ? { n: A.sn / A.w, w: A.sw / A.w, nw: 0.15 + 0.85 * A.s / A.w, l: A.l / A.lw, h: A.hw ? A.h / A.hw : 1, s: A.est != null ? A.est : 1, r: A.rot, p: A.sp, room: A.room, a: A.af, po: A.pf } : null));
   });
   if (!dry) beds.forEach((b, bi) => { b._ap = apS[bi]; b._ld = ldS[bi];
   });
   if (o.bed == null) {
     for (let d = 0; d < NSTART; d++) tankA[d] = 160;
-    SIM = { tank: tankA, tap: tapA, from: fromA, kp: kpA, sp: spA, nEnd: list.map((c, q) => N[q]), heap: heapSim() };
+    SIM = { tank: tankA, tap: tapA, from: fromA, kp: kpA, sp: spA, nEnd: list.map((c, q) => N[q]), heap: heapSim(), cat: digs };
   }
   simVer++;
   return yf;

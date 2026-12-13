@@ -17,7 +17,7 @@ Drei Schichten, mit klaren Grenzen:
 | Befehle | `78-befehle.js` (`CMD`) | nein |
 | Darstellung | Szene, Kamera, Panel (`80-panel`), Cozy-Panel (`83-cozy`), Figur (`64-figur`) | ja |
 
-- **Jede Änderung läuft über `CMD`**: Eingriffe (gießen, Kompost, Vlies, Blätter, Schnecken, Läuse), Regendach, Schneckenkragen, Laubhaufen, Gießautomatik, Ausgeizen, Pflanzen, Folgekultur, Verschieben, Abräumen, Sorte, Aufgabe abhaken, Kompost umsetzen. Die Knöpfe im Planungs-Panel und im Cozy-Panel lesen nur aus, was angeklickt wurde, und rufen denselben Befehl mit denselben Argumenten auf.
+- **Jede Änderung läuft über `CMD`**: Eingriffe (gießen, Kompost, Vlies, Blätter, Schnecken, Läuse), Regendach, Schneckenkragen, Laubhaufen, Gießautomatik, Ausgeizen, Pflanzen, Folgekultur, Verschieben, Abräumen, Sorte, Aufgabe abhaken, Kompost umsetzen, Zweige gegen die Katze stecken (`CMD.twigs`), Nistkasten (`CMD.nest`), Katzenhaufen wegräumen (`CMD.act('poop')`), Schnecke antippen (`CMD.act('slug')`). Die Knöpfe im Planungs-Panel und im Cozy-Panel lesen nur aus, was angeklickt wurde, und rufen denselben Befehl mit denselben Argumenten auf.
 - **Der Modus ist reine Ansicht**: `st.mode` (`plan` oder `cozy`) und das Aussehen der Figur (`st.chr`) werden gespeichert, gehen aber nirgends in die Rechnung ein.
 - **Die Figur hat keine Wirkung**: Sie zeigt eine Arbeit erst, nachdem der Befehl schon ausgeführt ist. Ob sie noch läuft, ändert nichts.
 - **Belohnungen sind nur kosmetisch**: Besondere Hüte kommen mit erreichten Zielen. Alles, was im Modell wirkt, gibt es in beiden Modi.
@@ -90,7 +90,14 @@ Frisuren, Hüte, Muster, Hosen und Extras erscheinen als kleine Bilder mit der a
 Gespeichert wird je Eigenschaft die Stelle in der Liste. Neue Frisuren und der sechste Hautton stehen deshalb hinten in den Listen, und Spielstände ohne Muster oder Extra bekommen „uni“ und „keins“. Alte Figuren sehen also aus wie vorher, nur neu gezeichnet.
 
 ### 2.6 Jahreszeiten, Vorratskorb, kleine Ziele
-Statt des Jahresrads ein Streifen mit den vier Jahreszeiten: ziehen wählt den Tag, „Pause“, „Spielen“ (ein Tag in 20 Sekunden), „Schnell“ (ein Tag pro Sekunde) und „Vorspulen“. Der Vorratskorb zeigt die selbst geerntete Ernte als Körbe (ein Korb etwa 2 kg). Die nächsten drei offenen Ziele stehen als kleine Aufgaben im Panel, zuerst die mit neuem Hut. Neue Ziele: „Erster Korb“, „Tomatenkorb“, „Volle Speisekammer“ (10 kg selbst geerntet), „Fleißig“.
+Statt des Jahresrads ein Streifen mit den vier Jahreszeiten: ziehen wählt den Tag, „Pause“, „Spielen“ (ein Tag in 20 Sekunden), „Schnell“ (ein Tag pro Sekunde) und „Vorspulen“. Der Vorratskorb zeigt die selbst geerntete Ernte als Körbe (ein Korb etwa 2 kg). Die nächsten drei offenen Ziele stehen als kleine Aufgaben im Panel, zuerst die mit neuem Hut. Neue Ziele: „Erster Korb“, „Tomatenkorb“, „Volle Speisekammer“ (10 kg selbst geerntet), „Fleißig“, „Schmusekatze“, „Nistkasten“, „Meisenfamilie“.
+
+### 2.6a Tiere
+Im Garten laufen und fliegen Tiere herum (`66-getier.js`). Was sie im Modell bewirken, rechnet `40-simulation.js` ohne Bezug auf den Modus (siehe `05-modell-und-funktionen.md`, 2.8a); das Bild zeigt es nur.
+- Die **Nachbarskatze** kommt an den Tagen, die das Modell auswürfelt, scharrt im Beet und legt sich danach an eine sichtbare Stelle in die Sonne. Antippen: Im Cozy-Modus geht die Figur hin, kniet sich hin, und die Katze dreht sich zum Bauchkraulen auf den Rücken und schnurrt (Ziel „Schmusekatze“). Den Haufen räumt man über die Aufgabe, den Knopf am Beet oder durch Antippen weg.
+- **Vögel**: Amseln picken im Rasen, das Rotkehlchen kommt zur knienden Figur, Meisen fliegen in der Brutzeit zwischen Nistkasten und Beeten hin und her. Alle fliehen vor Figur und Katze. Schwalben fliegen tief, wenn es am nächsten Tag regnet.
+- **Insekten und Kleintiere**: Bienen, Hummeln und Schmetterlinge je nach Wetter und Jahreszeit, Schnecken an jungen Pflanzen bei hohem Schneckendruck, Regenwürmer nach Regen, der Igel.
+- Antippen zeigt einen kurzen Hinweis, was das Tier im Garten tut. Beim schnellen Vorspulen springen die Tiere, statt zu laufen.
 
 ### 2.7 Was Cozy weglässt
 Datenansichten, Zeitstreifen, Ansichtswürfel, Beleglage, Export, Tagebuch, Gartenbau, Pinsel, Fruchtfolge-Tabelle und Sortenwahl. Die Sorte, die zuletzt in der Planung gewählt wurde, gilt auch beim Pflanzen im Cozy-Modus. Wer etwas davon braucht, schaltet kurz in die Planung; der Garten bleibt derselbe.

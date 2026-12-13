@@ -100,7 +100,10 @@ const endPtr = (e) => {
   if (!ptrs.has(e.pointerId)) return; const wasTwo = typeof gest === 'object'; ptrs.delete(e.pointerId);
   if (ptrs.size === 0) {
     if (moved < 6) {
-      const c = pick(e.offsetX, e.offsetY), now = performance.now();
+      const now = performance.now();
+      // Tiere zuerst: Katze streicheln, Schnecken sammeln, sonst ein kurzer Text am Tier
+      if (faunaTap(e.offsetX, e.offsetY)) { lastTap = now; return; }
+      const c = pick(e.offsetX, e.offsetY);
       if (!c && isCozy()) { const g = groundAt(e.offsetX, e.offsetY); if (g) { FIG.queue = null; walkTo(g.x, g.z); } }
       if (c) {
         if (st.lvl === 'garden' || c.b.n !== st.bed) focusBed(c.b.n, c.k);
