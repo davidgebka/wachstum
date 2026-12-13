@@ -22,7 +22,8 @@ button:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid var
 .top h1,.top .sub,.crumbs{text-shadow:0 0 4px var(--bg),0 0 10px var(--bg),0 0 16px var(--bg)}
 .crumbs{display:flex;align-items:center;gap:2px;font-size:13px;font-weight:700;color:var(--mute);pointer-events:auto;flex-wrap:wrap;margin:0 0 -4px -6px}
 .crumbs button{border:0;background:none;padding:0 6px;min-height:32px;font-weight:800;color:var(--acc-ink);border-radius:8px}
-.crumbs i{font-style:normal;opacity:.6}.crumbs span{padding:0 6px}
+.crumbs i{font-style:normal;opacity:.6}
+#backG{pointer-events:auto;height:38px;border-radius:19px;border:0;background:var(--ink);color:var(--bg);font-weight:800;font-size:14px;padding:0 16px;box-shadow:0 3px 10px rgba(0,0,0,.18);margin-bottom:2px}#backG[hidden]{display:none}body.guiding #backG{display:none}.crumbs span{padding:0 6px}
 .top h1{margin:0;font-size:24px;line-height:1.05;font-weight:800;letter-spacing:-.3px}
 .top .sub{font-size:14px;color:var(--mute);font-weight:600}
 #badge{background:#f6c64a;color:#3b2b05;font-size:12.5px;font-weight:800;padding:3px 10px;border-radius:12px;display:none;text-shadow:none}
@@ -387,9 +388,13 @@ table.cmp td+td,table.cmp th+th{text-align:right;font-variant-numeric:tabular-nu
 #tourBox button{height:44px;border-radius:22px;padding:0 14px;font-weight:800;border:1.5px solid var(--line);background:transparent}
 #tourNext{background:var(--acc)!important;color:#fff;border-color:var(--acc)!important}
 #brushBar{position:absolute;left:50%;top:auto;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:22px;padding:4px 4px 4px 16px;display:none;align-items:center;gap:10px;font-weight:800;font-size:13.5px;z-index:4;white-space:nowrap;max-width:calc(100% - 24px)}
-#brushBar span{overflow:hidden;text-overflow:ellipsis}
+#brushBar span,#placeBar span{overflow:hidden;text-overflow:ellipsis}
+#placeBar{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:22px;padding:4px 4px 4px 16px;display:none;align-items:center;gap:10px;font-weight:800;font-size:13.5px;z-index:5;white-space:nowrap;max-width:calc(100% - 24px)}#placeBar button{height:38px;border-radius:19px;border:0;background:var(--bg);color:var(--ink);font-weight:800;padding:0 14px;flex:none}#placeBar #placeGo{background:#3f9a6a;color:#fff}#placeBar button[hidden]{display:none}body.cozy #placeBar{bottom:92px}.czTreeAdd{margin-top:8px;width:100%}
 #brushBar button{height:38px;border-radius:19px;border:0;background:var(--bg);color:var(--ink);font-weight:800;padding:0 14px;flex:none}
 body.cozy #brushBar{bottom:92px}
+#seedSheet{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:min(660px,calc(100% - 24px));max-height:min(56%,430px);overflow:auto;z-index:6;background:var(--panel);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.22);padding:4px 14px 14px;overscroll-behavior:contain}#seedSheet[hidden]{display:none}#seedSheet .pks{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.ssHead{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;background:var(--panel);z-index:1;padding-top:8px}.ssHead h3{margin:4px 0 8px}.ssHead h3 small{display:block;font-size:12px;font-weight:600;color:var(--mute);text-transform:none;letter-spacing:0}.ssX{width:36px;height:36px;border-radius:18px;border:1.5px solid var(--line);background:var(--panel);font-size:20px;font-weight:700;flex:none}body.sheetOn #czTools,body.sheetOn #czKorb,body.sheetOn #czVogel{visibility:hidden}
+#objMenu{position:absolute;left:0;top:0;z-index:6;width:250px;background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:8px 10px 10px;box-shadow:0 8px 22px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:6px}#objMenu[hidden]{display:none}#objMenu p{margin:0;font-size:12.5px;font-weight:600;color:var(--mute);line-height:1.35}.omHead{display:flex;align-items:center;justify-content:space-between}.omHead b{font-size:15px}.omX{width:30px;height:30px;border-radius:15px;border:1.5px solid var(--line);background:var(--panel);font-size:17px;font-weight:700}.omB{min-height:38px;border-radius:19px;border:1.5px solid var(--line);background:var(--panel);font-weight:800;font-size:13px;text-align:left;padding:4px 14px}.omB.need{background:var(--ok);border-color:var(--ok);color:#fff}.omB[disabled]{opacity:.45}
+#pausePill{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);z-index:4;height:36px;border-radius:18px;border:0;background:var(--ink);color:var(--bg);font-weight:800;font-size:13.5px;padding:0 6px 0 14px;display:flex;align-items:center;gap:8px;box-shadow:0 4px 14px rgba(0,0,0,.18)}#pausePill[hidden]{display:none}#pausePill b{background:var(--bg);color:var(--ink);border-radius:14px;height:28px;display:flex;align-items:center;padding:0 10px}
 #print{display:none}
 @media print{
  body.printing{overflow:visible;height:auto;background:#fff;color:#000}
@@ -425,6 +430,7 @@ body.cozy #brushBar{bottom:92px}
  #mStrip{display:none}
  .seeds{grid-template-columns:repeat(2,minmax(0,1fr))}
  #brushBar{bottom:12px}
+ #seedSheet{position:fixed;left:0;right:0;bottom:0;transform:none;width:auto;max-height:62vh;border-radius:18px 18px 0 0;padding:2px 12px calc(12px + env(safe-area-inset-bottom))}#seedSheet .pks{grid-template-columns:repeat(2,minmax(0,1fr))}
  #strip{position:static;padding:0;background:none;border:0;border-radius:0}
  #strip .lbl{display:none}
  .snapB{flex:0 0 112px}
@@ -441,6 +447,7 @@ body.cozy #brushBar{bottom:92px}
 <main id="stage">
 <canvas id="gl" aria-label="Frei drehbare isometrische 3D-Ansicht des Gartens. Ziehen dreht, Mausrad zoomt, Beet antippen geht hinein, Doppelklick geht nah an eine Pflanze."></canvas>
 <div class="top">
+<button id="backG" hidden>← Zurück zum Garten</button>
 <nav class="crumbs" id="crumbs" aria-label="Zoomstufe"></nav>
 <h1 id="title">Unser Garten</h1>
 <div class="sub" id="dateLine"></div>
@@ -484,7 +491,11 @@ body.cozy #brushBar{bottom:92px}
 <div id="legBar" aria-hidden="true"><div id="legT"></div><div class="ramp" id="legR"></div><div class="ticks" id="legK"></div></div>
 <div id="sunBar"><label for="sunR">Uhrzeit</label><input type="range" id="sunR" min="5" max="21.5" step="0.25" value="17"><span id="sunT">17:00</span></div>
 <div id="strip" role="group" aria-label="Zeitstreifen: Momentaufnahmen der Saison"></div>
-<div id="brushBar"><span id="brushT"></span><button id="brushRow">Ganze Reihe</button><button id="brushOff">Fertig</button></div>
+<div id="objMenu" hidden role="dialog" aria-label="Was tun?"></div>
+<div id="seedSheet" hidden role="dialog" aria-label="Samentüten"></div>
+<button id="pausePill" hidden aria-label="Die Zeit steht. Weiter spielen">Pausiert <b>Weiter ▶</b></button>
+<div id="placeBar" class="bar2"><span id="placeT"></span><button id="placeGo" hidden>Hier pflanzen</button><button id="placeOff">Abbrechen</button></div>
+<div id="brushBar"><span id="brushT"></span><button id="brushRow">Ganze Reihe</button><button id="brushAll">Alle freien</button><button id="brushOff">Fertig</button></div>
 <div id="nogl">Dieser Browser zeigt kein WebGL. Der Prototyp braucht es für die 3D-Ansicht.</div>
 </main>
 <aside data-tab="plant">
@@ -1482,7 +1493,7 @@ const compat = (x, y) => { if (x === '.' || y === '.') return null; if (x === 'M
 // Triebwachstum nach Unterlage, Alter, Schnitt und Wasser; Schorf nach Blattnässe (Mills); Wickler nach Wärmesumme;
 // Monilia; Veredlungen. Am Jahresende wird der Endzustand zum neuen Startzustand.
 let TACTS = (HOT.tacts || []).slice();
-const TACT_T = ['cut', 'thin', 'waterT', 'fleeceT', 'band', 'fall', 'rake', 'mumien', 'graft', 'reiser', 'monilia'];
+const TACT_T = ['cut', 'thin', 'waterT', 'fleeceT', 'band', 'fall', 'rake', 'mumien', 'graft', 'reiser', 'monilia', 'disc', 'mulchT'];
 const CUTK = {
   ws: ['Wasserschosse entfernen', 'senkrechte Triebe aus dem Holz; im Winter geschnitten treiben sie neu, im Sommer ausgerissen kaum'],
   comp: ['Konkurrenztrieb entfernen', 'steiler Trieb neben der Mitte: macht die Krone dicht und hoch'],
@@ -1611,7 +1622,10 @@ const treeYear = (t, o) => {
     // Bienenflug in der Blüte, Monilia-Blütenwetter
     if (d >= bMain - 3 && d <= bMain + 7) { bloomDays++; if (tx >= thr && rain < 2) flyDays++; if (sp.mon === 'bluete' && rain >= 1 && tm >= 8 && tm <= 22) mDays++; }
     // Wasser im Wurzelraum
-    if (age >= 0) { W += rain; const et = wx.et0[d] * sp.kc * leaf * 0.7; W = Math.max(0, W - et * Math.min(1, W / (0.5 * cap))); W = Math.min(W, cap); }
+    // Baumscheibe: Gras unter dem Baum nimmt ihm Wasser. Freigehalten (gejätet, wirkt etwa 8 Wochen) oder gemulcht (die Saison)
+    // verliert der Wurzelraum weniger; bei jungen Bäumen viel, bei alten wenig (Größenordnung aus Versuchen zur Baumstreifenpflege).
+    const disc = discAt(ev, d), dk = disc ? (disc === 'mulchT' ? 0.25 : 0.15) * (0.3 + 0.7 * cl01(1 - (age - 1) / 6)) : 0;
+    if (age >= 0) { W += rain; const et = wx.et0[d] * sp.kc * leaf * 0.7 * (1 - dk); W = Math.max(0, W - et * Math.min(1, W / (0.5 * cap))); W = Math.min(W, cap); }
     const wsd = Math.min(1, W / (0.35 * cap)); R.ws[d] = wsd;
     if (d >= bMain && d <= bMain + 120) { wsF += wsd; wsFn++; }
     // Fruchtansatz nach der Blüte, Junifruchtfall, Ausdünnen
@@ -1792,6 +1806,8 @@ const treeTasks = (d) => {
   return out;
 };
 // Ist ein Eingriff heute möglich? '' = ja, sonst der Grund (gilt für beide Modi, geprüft im Befehl)
+// Zustand der Baumscheibe an Tag d: 'mulchT' (Mulch bis Ende der Saison), 'disc' (frei, etwa 8 Wochen) oder ''
+const discAt = (ev, d) => { let k = ''; ev.forEach((e) => { if (e.t === 'mulchT' && d >= e.d && d <= 300) k = 'mulchT'; else if (e.t === 'disc' && d >= e.d && d - e.d < 56 && k !== 'mulchT') k = 'disc'; }); return k; };
 const treeCan = (t, tr, o, d) => {
   if (t === 'reiser') { if (!sortArt(o.v)) return 'unbekannte Sorte'; if (!((d >= 330) || d <= 80)) return 'Edelreiser schneidet man im Winter, wenn sie ruhen (Dezember bis März)'; if (tr === 'boerse') return d >= 15 && d <= 80 ? '' : 'Reiserbörsen gibt es von Mitte Januar bis März'; const tt = treeById(tr); return tt && tt.s.G.some((g) => g.v === o.v && g.L > 0.2) ? '' : 'Dieser Baum trägt die Sorte nicht'; }
   const tree = treeById(tr); if (!tree) return 'kein Baum'; const r = TSIM[tr], bb = r ? r.bb : 90, bl = r ? r.bloom : 120, sp = OBST[tree.art];
@@ -1804,6 +1820,8 @@ const treeCan = (t, tr, o, d) => {
   if (t === 'mumien') return sp.mon === 'frucht' && (d >= 300 || d <= 90) ? '' : 'Fruchtmumien holt man im Winter heraus';
   if (t === 'monilia') return sp.mon === 'bluete' && d > bl && d <= bl + 60 ? '' : 'nur nach der Blüte, bei Monilia';
   if (t === 'waterT') return d >= 80 && d <= 300 ? '' : 'im Winter braucht der Baum kein Wasser';
+  if (t === 'disc') return d >= 75 && d <= 280 ? (discAt(TACTS.filter((e) => e.tr === tr && e.y === st.year), d) ? 'die Baumscheibe ist schon frei' : '') : 'Gras und Kräuter wachsen jetzt nicht';
+  if (t === 'mulchT') return d >= 90 && d <= 260 ? (discAt(TACTS.filter((e) => e.tr === tr && e.y === st.year), d) === 'mulchT' ? 'die Baumscheibe ist schon gemulcht' : '') : 'Mulch bringt man von April bis September aus';
   if (t === 'graft') {
     const m = GRAFTM[o.k], g = tree.s.G[o.g], v = sortOf(tree.art, o.v); if (!m || !g || o.g < 0 || !v || v.id !== o.v) return 'unvollständig'; if (sortArt(o.v) !== tree.art) return 'nur dieselbe Obstart lässt sich aufveredeln';
     const w = graftWin(o.k, bb); if (d < w[0] || d > w[1]) return m[0] + ': ' + m[2];
@@ -2231,6 +2249,8 @@ const drawSoil = (b, big) => {
     if (st.health) f = hCol(Math.max(c.hs[dI(st.day)], c.sd[dI(st.day)] * 0.9));
     g.fillStyle = f; g.fillRect(x, y, w, w);
     if (winterCover(c, st.day) && !(st.sun && sunHours) && !st.soil && !st.water && !st.health) { seed = 7 + c.k; for (let q = 0; q < 26; q++) { const px = x + rnd() * w, py = y + rnd() * w; g.fillStyle = ['#b5652e', '#c98a3a', '#8f5a2e', '#d3a04a'][q % 4]; g.beginPath(); g.ellipse(px, py, 11, 6, rnd() * Math.PI, 0, 7); g.fill(); } }
+    // nasser Boden dunkler, trockener heller und rissig, frischer Kompost als dunkle Krümel (nur in der normalen Ansicht)
+    if (!c.mulch && !(st.sun && sunHours) && !st.soil && !st.water && !st.health && cells.length && c.ws) { const sm = soilMood(c, st.day); if (sm.wet) { g.fillStyle = 'rgba(45,28,15,' + (0.28 * sm.wet).toFixed(2) + ')'; g.fillRect(x, y, w, w); } if (sm.dry) { g.fillStyle = 'rgba(214,190,150,' + (0.3 * sm.dry).toFixed(2) + ')'; g.fillRect(x, y, w, w); if (sm.dry > 0.5) { g.strokeStyle = 'rgba(90,62,40,0.5)'; g.lineWidth = 2; seed = 11 + c.k; for (let q = 0; q < 4; q++) { let px = x + rnd() * w, py = y + rnd() * w; g.beginPath(); g.moveTo(px, py); for (let s2 = 0; s2 < 3; s2++) { px += (rnd() - 0.5) * 40; py += (rnd() - 0.5) * 40; g.lineTo(px, py); } g.stroke(); } } } if (sm.comp) { seed = 19 + c.k; g.fillStyle = 'rgba(40,26,16,0.75)'; for (let q = 0; q < 30; q++) { g.beginPath(); g.arc(x + rnd() * w, y + rnd() * w, 2 + rnd() * 3, 0, 6.3); g.fill(); } } }
     if (c.mulch && !(st.sun && sunHours) && !st.soil && !st.water && !st.health) { g.strokeStyle = 'rgba(150,115,60,0.55)'; g.lineWidth = 3; seed = 3 + c.k; for (let q = 0; q < 14; q++) { const px = x + rnd() * w, py = y + rnd() * w, a = rnd() * Math.PI; g.beginPath(); g.moveTo(px, py); g.lineTo(px + Math.cos(a) * 22, py + Math.sin(a) * 22); g.stroke(); } }
     if (st.sun && shadeNow && shadeNow[c.k]) { g.fillStyle = 'rgba(30,30,50,0.38)'; g.fillRect(x, y, w, w); }
     g.strokeStyle = 'rgba(255,240,220,0.16)'; g.lineWidth = 3; g.strokeRect(x + 1.5, y + 1.5, w - 3, w - 3);
@@ -2968,6 +2988,8 @@ const SAYS = {
   Tcut: ['Schnipp, mehr Licht für die Krone.', 'Was nach innen wächst, kommt weg.', 'Luftig soll die Krone sein.', 'Ein Hut, durch den man einen Hut werfen kann.', 'Sauber am Astring schneiden.', 'Lieber ein großer Schnitt als viele kleine.', 'Die Wasserschosse müssen weg.', 'So kommt Sonne an die Früchte.', 'Schere, Säge, Geduld.', 'Von oben sieht man das Gerüst viel besser.'],
   Tthin: ['Eine Frucht je Büschel reicht.', 'Weniger Früchte, dafür größere.', 'Schweren Herzens, aber es muss sein.', 'Die kleinen kommen ab.', 'So bricht kein Ast unter der Last.', 'Lieber zwanzig gute als fünfzig kleine.', 'Der Baum dankt es nächstes Jahr.', 'Ausdünnen ist Liebe.', 'Die schiefen und die fleckigen zuerst.', 'Jetzt kann jede Frucht in Ruhe reifen.'],
   TwaterT: ['Ein großer Schluck für die Wurzeln.', 'Ein Baum trinkt viel, wenn es trocken ist.', 'Langsam, damit nichts wegläuft.', 'Schön rund um den Stamm.', 'Bis tief in den Boden.', 'Die Früchte brauchen jetzt Wasser.', 'Eine ganze Kanne, und noch eine.', 'Trink, mein Großer.', 'Damit die Früchte nicht abfallen.', 'Durst ist schlecht für Äpfel.'],
+  Tdisc: ['So, jetzt bekommt der Baum das Wasser allein.', 'Gras weg, Platz für die Wurzeln.', 'Eine ordentliche Baumscheibe.', 'Das Gras hier trinkt dem Baum sonst alles weg.'],
+  TmulchT: ['Eine warme Decke für die Wurzeln.', 'Mulch hält den Boden feucht.', 'Nicht zu dick, sonst kommen die Mäuse.', 'Bis an den Stamm? Nein, eine Handbreit Abstand.'],
   TfleeceT: ['Warm eingepackt, liebe Blüten.', 'Spätfrost, ihr kriegt mich nicht.', 'Eine Decke über die Blüten.', 'Ohne Blüten keine Früchte, also schön zudecken.', 'Kalte Nacht angesagt, alles einpacken.', 'Vorsichtig, nichts abbrechen.', 'Wie ein Brautschleier.', 'Hoffentlich reicht es.', 'Morgen früh nehme ich es wieder ab.', 'So überstehen die Blüten die Nacht.'],
   Tband: ['Ein Gürtel gegen die Wickler.', 'Leimring dran, jetzt kommt keiner mehr hoch.', 'Die Raupen bleiben unten.', 'Schön fest um den Stamm.', 'Kein Gift, nur ein Klebegürtel.', 'Die Frostspanner-Weibchen krabbeln hoch, aber nicht mehr lange.', 'So bleiben die Äpfel madenfrei.', 'Ein Pappgürtel als Falle.', 'Ich schau später, wer drin hängt.', 'Fertig, der Baum hat einen Gürtel.'],
   Tfall: ['Fallobst in den Eimer.', 'Die angebissenen zuerst.', 'Da sind die Maden drin, die müssen weg.', 'Aufsammeln, bevor die Wespen kommen.', 'Ein paar gute sind noch dabei, für Apfelmus.', 'Bücken, aufheben, bücken, aufheben.', 'Die Igel freuen sich über ein paar.', 'Wurmig, aber für den Kompost gut.', 'Sauber unter dem Baum.', 'So brütet nichts im Boden.'],
@@ -3086,7 +3108,7 @@ const refresh = (force, quiet, keepPanel) => {
   BEDS.forEach((b) => drawSoil(b, big));
   if (solo) drawRoots(solo, d);
   BEDS.forEach((b) => { const vis = !solo || b === solo; b.box.visible = vis && !solo; b.top.visible = vis; b.rootBox.visible = b === solo; b.roofM.visible = b.roof && !solo; b.collarRing.visible = b.collar && !solo; });
-  updCritters(d); updFauna(d); updWeather(d);
+  updCritters(d); updFauna(d); updWeather(d); updStates(d, solo);
   groundG.visible = propsG.visible = !solo;
   const sc = cells[st.sel]; selRing.position.set(sc.x, sc.b.h + 0.006, sc.z); selRing.visible = !quiet && sc.show;
   { const p = phaseOf(sc, Math.floor(d)), pi = p ? sc.plan.indexOf(p) : -1, y = pi >= 0 && sc.ys && sc.ys[pi]; spaceRing.visible = !quiet && sc.show && st.lvl !== 'garden' && !!p && !!SPC[p.k];
@@ -3693,6 +3715,45 @@ const faunaTap = (sx, sy) => {
   const txt = best[1](); if (txt) showTip(best[0], txt);
   return true;
 };
+// ---------- Zustände sichtbar machen: was das Modell rechnet, soll man auch im Bild sehen ----------
+// Vlies über Beeten (5 Tage ab dem Auflegen), Vlies über der Baumkrone in der Blüte, Raupen- und Leimring am Stamm,
+// frischer Kompost auf dem Beet. Nasser und trockener Boden färbt drawSoil (60-szene.js) über soilMood.
+const stG = new THREE.Group(); scene.add(stG);
+const fleeceM = new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: 0x9a9a96, transparent: true, opacity: 0.5, side: THREE.DoubleSide, depthWrite: false });
+const bandM = new THREE.MeshLambertMaterial({ color: 0xe8d9a0 });
+let stKey = '';
+// feste Formen, nur skaliert (nie freigeben): Halbtunnel entlang z, Kugel, Rohr, Scheibe
+const STG = { tun: new THREE.CylinderGeometry(1, 1, 1, 18, 1, true, Math.PI / 2, Math.PI).rotateX(Math.PI / 2), ball: new THREE.SphereGeometry(1, 20, 14), tube: new THREE.CylinderGeometry(1, 1, 0.07, 16, 1, true), disc: new THREE.CircleGeometry(1, 32) };
+// Baumscheibe: offene Erde oder Mulch aus Grasschnitt (Textur mit Halmen)
+const discSoilM = new THREE.MeshLambertMaterial({ color: 0x7a5b42 });
+const discMulchM = new THREE.MeshLambertMaterial({ map: (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.fillStyle = '#a89050'; g.fillRect(0, 0, 128, 128); let r = 5; const rn = () => { r = (r * 16807) % 2147483647; return r / 2147483647; }; for (let i = 0; i < 160; i++) { g.strokeStyle = ['#c8b06a', '#8f7a3c', '#d6c27c', '#7f8a44'][i % 4]; g.lineWidth = 1.5; const x = rn() * 128, y = rn() * 128, a = rn() * 6.3; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * 12, y + Math.sin(a) * 12); g.stroke(); } const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; })() });
+const treeFleeceOn = (t, d) => TACTS.some((e) => e.t === 'fleeceT' && e.tr === t.id && e.y === st.year && d >= e.d && d - e.d < 5);
+const treeBandOn = (t, d) => TACTS.some((e) => e.t === 'band' && e.tr === t.id && e.y === st.year && d >= e.d);
+const updStates = (d, solo) => {
+  const q = Math.floor(d);
+  const dc = GARD.trees.map((t) => discOf(t, q)), bf = BEDS.map((b) => !solo && fleeceOnAt(b, q)), tf = GARD.trees.map((t) => treeFleeceOn(t, q)), tb = GARD.trees.map((t) => treeBandOn(t, q));
+  const key = q + '|' + planVer + '|' + simVer + '|' + !!solo + '|' + bf.join('') + tf.join('') + tb.join('') + dc.join(',') + GARD.trees.map((t) => t.id + t.x + t.z).join();
+  if (key === stKey) return; stKey = key;
+  stG.children.slice().forEach((m) => stG.remove(m));
+  BEDS.forEach((b, n) => {
+    if (!bf[n]) return;
+    // Tunnel aus Vlies entlang der langen Seite
+    const long = b.w >= b.d, len = long ? b.w : b.d, wid = long ? b.d : b.w;
+    const tun = new THREE.Mesh(STG.tun, fleeceM); tun.scale.set(wid / 2 + 0.02, 0.32, len + 0.04); if (long) tun.rotation.y = Math.PI / 2; tun.position.set(b.x, b.h, b.z); tun.renderOrder = 2; tun.userData.fleece = b.id; stG.add(tun);
+  });
+  GARD.trees.forEach((t, n) => {
+    if (dc[n]) { const m = new THREE.Mesh(STG.disc, dc[n] === 'mulchT' ? discMulchM : discSoilM); m.scale.set(DISCR, DISCR, 1); m.rotation.x = -Math.PI / 2; m.position.set(t.x, 0.012, t.z); m.userData.disc = t.id + ':' + dc[n]; stG.add(m); }
+    if (!tf[n] && !tb[n]) return; const g = treeGeoAt(t, q);
+    if (tf[n]) { const m = new THREE.Mesh(STG.ball, fleeceM); m.scale.set(g.R * 1.08, Math.max(0.4, (g.H - g.cy) * 1.1), g.R * 1.08); m.position.set(t.x, g.cy, t.z); m.renderOrder = 2; m.userData.fleeceT = t.id; stG.add(m); }
+    if (tb[n]) { const m = new THREE.Mesh(STG.tube, bandM); const rr = Math.max(0.035, (g.r || 0.06) * 1.15); m.scale.set(rr, 1, rr); m.position.set(t.x, 0.55, t.z); m.userData.band = t.id; stG.add(m); }
+  });
+};
+// Baumscheiben ohne Gras: [x, z, Radius] (die Wiese lässt sie aus, 93-wiese.js)
+const DISCR = 0.55;
+const discOf = (t, d) => discAt(TACTS.filter((e) => e.tr === t.id && e.y === st.year), d);
+const bareDiscs = (d) => GARD.trees.filter((t) => discOf(t, d)).map((t) => [t.x, t.z, DISCR]);
+// Bodenfarbe nach Wasser und frischem Kompost (nur in der normalen Ansicht)
+const soilMood = (c, d) => { const w = wAt(c, d), comp = ACTS.some((e) => e.t === 'comp' && e.b === c.b.id && (e.y || Y0) === st.year && d >= e.d && d - e.d < 14); return { wet: w > 0.75 ? Math.min(1, (w - 0.75) / 0.25) : 0, dry: w < 0.3 ? Math.min(1, (0.3 - w) / 0.3) : 0, comp }; };
 // ---------- Kamera ----------
 const vp = { w: 1, h: 1, t: 0, b: 0 };
 const hEff = () => Math.max(120, vp.h - 0.6 * (vp.t + vp.b));
@@ -3804,6 +3865,8 @@ const endPtr = (e) => {
   if (ptrs.size === 0) {
     if (moved < 6) {
       const now = performance.now();
+      // Baum pflanzen: der Tipp wählt den Platz
+      if (tpTap(e.offsetX, e.offsetY)) { lastTap = now; return; }
       // Cozy: ein gewähltes Werkzeug geht vor, sonst fängt ein vorbeifliegendes Tier den Tipp ab
       if (isCozy() && toolTap(pick(e.offsetX, e.offsetY))) { lastTap = now; return; }
       // Tiere zuerst: Katze streicheln, Schnecken sammeln, sonst ein kurzer Text am Tier
@@ -3812,7 +3875,9 @@ const endPtr = (e) => {
       // Cozy: reife Pflanze antippen erntet
       if (isCozy() && c && czTapRipe(c)) { lastTap = now; return; }
       if (tp && isCozy() && ripeTree(treeById(tp.id) || {}, today()).length) { czPickShow(treeById(tp.id)); lastTap = now; return; }
-      if (tp) { selectTree(tp.id); lastTap = now; return; }
+      if (tp) { objClose(); selectTree(tp.id); lastTap = now; return; }
+      // Kompost, Tonne, Schuppen: kleines Menü am Objekt
+      if (!c && objTap(e.offsetX, e.offsetY)) { lastTap = now; return; }
       if (!c && isCozy()) { const g = groundAt(e.offsetX, e.offsetY); if (g) { FIG.queue = null; walkTo(g.x, g.z); } }
       if (c) {
         if (st.lvl === 'garden' || c.b.n !== st.bed) focusBed(c.b.n, c.k);
@@ -3854,6 +3919,7 @@ $('#snap').onclick = (e) => { st.snap = !st.snap; e.currentTarget.setAttribute('
 // ---------- Modus: Planung oder Cozy ----------
 // Der Modus ist reine Ansicht. Er ändert nur Kamera, Panel und Figur, nie Modelldaten.
 const setUiMode = (m) => {
+  if (treePlace) treePlaceEnd();
   st.mode = m === 'cozy' ? 'cozy' : 'plan';
   document.body.classList.toggle('cozy', isCozy());
   updModeSeg(); if (isCozy()) cozyEnter(); else cozyLeave();
@@ -4016,9 +4082,14 @@ const updTitle = () => {
   if (st.lvl === 'plant') h += '<i>›</i><span>' + (p ? nmK(p.k) : c.mulch ? 'Mulch' : 'frei') + '</span>';
   const tr = st.lvl === 'garden' ? treeSel() : null; if (tr) h += '<i>›</i><span>' + esc(treeShort(tr)) + '</span>';
   if (h !== lastCrumbs) { $('#crumbs').innerHTML = h; lastCrumbs = h; }
+  // deutlicher Weg zurück: in jeder herangezoomten Ansicht und bei einem gewählten Baum
+  $('#backG').hidden = st.lvl === 'garden' && !tr;
   $('#title').textContent = tr ? treeName(tr) : st.lvl === 'garden' ? (GARD.name || 'Unser Garten') : b.name;
   updDate(); layoutBars();
 };
+$('#backG').onclick = () => goGarden();
+// Esc: erst Samentüten oder Samentüte weglegen, dann zurück zum Garten
+addEventListener('keydown', (e) => { if (e.key !== 'Escape' || dlg.open || tourI >= 0 || /INPUT|SELECT|TEXTAREA/.test((document.activeElement || {}).tagName)) return; if (treePlace) treePlaceEnd(); else if (czPick) { czPick = false; renderPanel(); } else if (st.brush) { st.brush = null; updBrushBar(); renderPanel(); } else if (st.lvl !== 'garden' || treeSel()) goGarden(); });
 $('#crumbs').addEventListener('click', (e) => { const g = e.target.closest('button'); if (!g) return; if (g.dataset.go === 'garden') goGarden(); else focusBed(st.bed); });
 const updDate = () => {
   const d = Math.floor(st.day), [dd, m] = dm(d), b = BEDS[st.bed];
@@ -4110,6 +4181,7 @@ const renderGarden = (d) => {
   h += fcStrip(d);
   h += '<div style="display:flex;flex-direction:column;gap:8px">';
   h += treeRows(d);
+  if (GARD.trees.length < 6) h += '<button class="btn ghost" data-act="addTree">+ Obstbaum pflanzen' + (treePlantTime(d) ? ' (jetzt ist Pflanzzeit)' : '') + '</button>';
   BEDS.forEach((b) => {
     const cr = cropsIn(b.cells, d), lt = b.cells.reduce((s, c) => s + c.rl[dI(d)], 0) / b.cells.length;
     h += '<button class="bedRow" data-act="bed" data-bed="' + b.n + '"><b>' + esc(b.name) + '</b><span class="crops">' + (cr.length ? cr.map(([n, col]) => '<span><i style="background:' + col + '"></i>' + n + '</span>').join('') : 'gerade leer') + '</span><span class="yl">' + (d === tod() ? 'Ernte bis heute ' : 'Ernte bis ' + fmt(d) + (isFut(d) ? ' (Prognose) ' : ' ')) + kg(bandAt(b.cells, d)[1]) + ' kg'
@@ -4308,6 +4380,7 @@ ACT.taskDone = (el) => CMD.task(el.dataset.k, el.dataset.t, el.dataset.b, el.dat
 ACT.nextYear = () => newYear(); ACT.fleece = () => addAct('fleece'); ACT.comp = () => addAct('comp'); ACT.water = () => addAct('water'); ACT.leaf = () => addAct('leaf'); ACT.slug = () => addAct('slug'); ACT.spray = () => addAct('spray'); ACT.poop = () => addAct('poop'); ACT.sound = toggleSound; ACT.turnheap = () => { CMD.turnHeap(); toast('Kompost umgesetzt: rottet dieses Jahr schneller'); };
 const resim = () => { runSim(); refresh(true); scheduleThumbs(); save(); };
 $('#secPlant').addEventListener('change', (e) => { const el = e.target.closest('select[data-act]'); if (el && ACT[el.dataset.act]) ACT[el.dataset.act](el); });
+$('#seedSheet').addEventListener('click', (e) => { const el = e.target.closest('[data-act]'); if (!el || el.disabled) return; const f = ACT[el.dataset.act]; if (f) f(el); });
 $('#secPlant').addEventListener('click', (e) => { const el = e.target.closest('[data-act]'); if (!el || el.disabled || el.tagName === 'SELECT') return; const f = ACT[el.dataset.act]; if (f) f(el); });
 // In der Aufgabenliste auf eine Aufgabe zeigen (Maus, Tastatur) oder sie antippen: ihr Beet, Baum oder die Tonne bleibt kräftig, der Rest wird blasser
 const taskTarget = (li) => {
@@ -4327,7 +4400,7 @@ const renderPanel = () => {
   const d = Math.floor(st.day), sec = $('#secPlant'), top = sec.scrollTop;
   const tr = st.lvl === 'garden' && !st.gedit ? treeSel() : null;
   sec.innerHTML = tr ? (isCozy() ? czTree(tr, d) : renderTree(tr, d)) : isCozy() ? czPanel(d) : st.lvl === 'garden' ? renderGarden(d) : renderPlant(cells[st.sel], d);
-  sec.scrollTop = top;
+  sec.scrollTop = top; seedSheet();
   if (isCozy() || tr) return;
   bindHarvest(); if (st.gedit) bindGardenEditor();
 };
@@ -4429,8 +4502,8 @@ const cutPreview = (t, k, g, d) => {
   h += '<div class="btnrow"><button class="btn ghost" data-act="tCutX">Abbrechen</button><button class="btn" data-act="tCutDo"' + (why ? ' disabled' : '') + '>Jetzt schneiden</button></div>';
   return h + '<div class="note">Vorschau mit demselben Modell und Wetter wie die Ernteprognose.' + ok('Modell') + '</div>';
 };
-const TACTN = { cut: 'Schnitt', thin: 'Ausgedünnt', waterT: 'Gegossen (100 l)', fleeceT: 'Vlies über der Blüte', band: 'Wellpappgürtel angelegt', fall: 'Fallobst gesammelt', rake: 'Laub gerecht', mumien: 'Fruchtmumien entfernt', graft: 'Veredelt', reiser: 'Edelreiser geschnitten', monilia: 'Monilia-Triebe geschnitten' };
-const TCARE = [['thin', 'Ausdünnen', '#c0603a'], ['waterT', 'Gießen, 100 l', '#3f7fae'], ['fleeceT', 'Vlies über die Blüte', '#6f8aa0'], ['band', 'Wellpappgürtel', '#a5763a'], ['fall', 'Fallobst sammeln', '#8a6a3c'], ['rake', 'Laub rechen', '#8a7a3c'], ['mumien', 'Fruchtmumien holen', '#6b4a2a'], ['monilia', 'Monilia-Triebe schneiden', '#8a6a3c']];
+const TACTN = { cut: 'Schnitt', thin: 'Ausgedünnt', waterT: 'Gegossen (100 l)', fleeceT: 'Vlies über der Blüte', band: 'Wellpappgürtel angelegt', fall: 'Fallobst gesammelt', rake: 'Laub gerecht', mumien: 'Fruchtmumien entfernt', graft: 'Veredelt', reiser: 'Edelreiser geschnitten', monilia: 'Monilia-Triebe geschnitten', disc: 'Baumscheibe freigehalten', mulchT: 'Baumscheibe gemulcht' };
+const TCARE = [['thin', 'Ausdünnen', '#c0603a'], ['waterT', 'Gießen, 100 l', '#3f7fae'], ['fleeceT', 'Vlies über die Blüte', '#6f8aa0'], ['band', 'Wellpappgürtel', '#a5763a'], ['fall', 'Fallobst sammeln', '#8a6a3c'], ['rake', 'Laub rechen', '#8a7a3c'], ['mumien', 'Fruchtmumien holen', '#6b4a2a'], ['monilia', 'Monilia-Triebe schneiden', '#8a6a3c'], ['disc', 'Baumscheibe freihalten', '#7a6a3c'], ['mulchT', 'Baumscheibe mulchen', '#9a7a3c']];
 const tactLine = (e, t) => TACTN[e.t] + (e.t === 'cut' ? ': ' + CUTK[e.k][0] + (e.g >= 0 && t ? ' (' + grpName(t.s.G[e.g] || {}, e.g) + ')' : '') : e.t === 'graft' ? ': ' + GRAFTM[e.k][0] + ' mit ‚' + sortOf(sortArt(e.v), e.v).n + '‘' + (t ? ' auf ' + grpName(t.s.G[e.g] || {}, e.g) : '') : e.t === 'reiser' ? ': ‚' + sortOf(sortArt(e.v), e.v).n + '‘' + (e.tr === 'boerse' ? ' von der Reiserbörse' : '') : '');
 // ---------- Planungsmodus ----------
 const renderTree = (t, d) => {
@@ -4560,10 +4633,10 @@ const treeEditor = () => {
 ACT.pArt = (el) => { pArt = el.value; pV = ''; pUl = ''; renderPanel(); };
 ACT.pV = (el) => { pV = el.value; renderPanel(); };
 ACT.pUl = (el) => { pUl = el.value; renderPanel(); };
-ACT.addTree = () => { const s = freeTreeSpot(); if (!s) return; const id = CMD.plantTree(pArt, pV, pUl, s.x, s.z); if (id) toast('Gepflanzt: ' + treeName(treeById(id))); };
+ACT.addTree = () => treePlaceStart(pArt, pV, pUl); // Platz im Garten wählen (84b-baumplatz.js)
 ACT.delTree = (el) => CMD.removeTree(el.dataset.id);
 // ---------- Cozy-Modus ----------
-const TLINE = lineSet('T', ['cut', 'thin', 'waterT', 'fleeceT', 'band', 'fall', 'rake', 'mumien', 'monilia', 'graft', 'reiser']);
+const TLINE = lineSet('T', ['cut', 'thin', 'waterT', 'fleeceT', 'band', 'fall', 'rake', 'mumien', 'monilia', 'graft', 'reiser', 'disc', 'mulchT']);
 const treeMood = (t, d) => {
   const r = TSIM[t.id]; if (!r) return { k: 'rest', why: '' };
   const q = Math.floor(d), dd = dI(q), lf = r.leaf[q];
@@ -4698,27 +4771,36 @@ ACT.variety = (el) => CMD.variety(st.sel, +el.dataset.i, el.value || undefined);
 ACT.edmode = (el) => { st.edMode = el.dataset.m; refresh(true); };
 ACT.brush = (el) => { st.brush = st.brush === el.dataset.ch ? null : el.dataset.ch; refresh(true); updBrushBar(); };
 ACT.undo = () => undo();
-const czFree = (c, d) => !phaseOf(c, d) && !c.plan.some((q) => q.a > d);
+// frei ist, was im Bild leer aussieht: nichts wächst gerade. Eine nur geplante spätere Pflanzung wird ersetzt, wie beim Säen über das Panel.
+const czFree = (c, d) => !phaseOf(c, d);
 const paintCell = (c, pt) => {
-  if (pt.done.has(c)) return; const d = Math.floor(st.day), cz = isCozy();
+  if (pt.done.has(c)) return 'done'; const d = Math.floor(st.day), cz = isCozy();
   // Cozy: die Samentüte sät nur in freie Felder und ab heute, wie „Säen und pflanzen“
-  if (cz && !czFree(c, d)) return;
-  const m = cz ? 'now' : edMode(), pl = newPlanFor(c, st.brush, m, d); if (!pl) return;
+  if (cz && !czFree(c, d)) return 'busy';
+  const m = cz ? 'now' : edMode(), pl = newPlanFor(c, st.brush, m, d); if (!pl) return 'late';
   if (!pt.done.size) pushUndo();
-  pt.done.add(c); setPlan(c, pl, st.brush, m); st.sel = c.k; runSim({ bed: c.b.n }); refresh(true, true);
+  pt.done.add(c); setPlan(c, pl, st.brush, m); if (!pt.many) { st.sel = c.k; runSim({ bed: c.b.n }); refresh(true, true); }
+  return 'ok';
 };
 const paintDone = (pt) => { afterPlan(); goal('pinsel'); if (isCozy()) { goal('plan'); if (pt && pt.done.size) { const c = [...pt.done].pop(); figDo(c, 'kneel', LINE.plant, FX.plant, 'plant'); } } };
 const updBrushBar = () => {
-  const bb = $('#brushBar'); if (!bb) return; bb.style.display = st.brush && st.lvl !== 'garden' ? 'flex' : 'none'; $('#brushRow').hidden = !isCozy();
-  if (st.brush) $('#brushT').textContent = isCozy() ? 'Samentüte ' + nmK(st.brush) + ': über freie Felder ziehen' : 'Pinsel: ' + (st.brush === '.' ? 'Mulch' : nmK(st.brush)) + ' · über Felder ziehen';
+  const bb = $('#brushBar'); if (!bb) return; bb.style.display = st.brush && st.lvl !== 'garden' ? 'flex' : 'none'; $('#brushRow').hidden = $('#brushAll').hidden = !isCozy();
+  if (st.brush) $('#brushT').textContent = isCozy() ? 'Samentüte ' + nmK(st.brush) + ': über freie Felder wischen' : 'Pinsel: ' + (st.brush === '.' ? 'Mulch' : nmK(st.brush)) + ' · über Felder ziehen';
 };
 // Cozy: die ganze Reihe entlang der langen Seite des Beets, nur freie Felder
-const czRow = () => {
-  const c0 = cells[st.sel]; if (!c0 || !st.brush) return 0; const b = c0.b, long = b.nx >= b.nz, pt = { done: new Set() };
-  b.cells.filter((c) => (long ? c.j === c0.j : c.i === c0.i)).forEach((c) => paintCell(c, pt));
-  if (pt.done.size) paintDone(pt); else say('In dieser Reihe ist kein Feld mehr frei.');
-  return pt.done.size;
+// Mehrere Felder auf einmal (Reihe, alle freien Felder): einmal rechnen, dann eine Meldung mit Rückgängig.
+// Passiert nichts, sagt die Meldung warum.
+const czFill = (list, where) => {
+  const x = st.brush; if (!x || !list.length) return 0; const pt = { done: new Set(), many: true }, why = { busy: 0, late: 0 };
+  const d = Math.floor(st.day); list.forEach((c) => { const ph = phaseOf(c, d); if (ph && ph.k === x) return; const r = paintCell(c, pt); if (why[r] != null) why[r]++; });
+  const n = pt.done.size, nm = nmK(x);
+  if (n) { const c = [...pt.done].pop(); st.sel = c.k; runSim({ bed: c.b.n }); refresh(true, true); paintDone(pt); undoToast(nm + ': ' + n + (n === 1 ? ' Feld ' : ' Felder ') + where + (why.busy ? ' (' + why.busy + ' belegt)' : '')); }
+  else if (why.late) toast(nm + ' passt dieses Jahr nicht mehr: ' + (SOWN[x] ? 'Aussaat' : 'Pflanzung') + ' bis ' + fmt(WIN[x][1]) + '.');
+  else toast(where === 'in der Reihe' ? 'In dieser Reihe ist kein Feld mehr frei.' : 'In diesem Beet ist kein Feld mehr frei.');
+  return n;
 };
+const czRow = () => { const c0 = cells[st.sel]; if (!c0) return 0; const b = c0.b, long = b.nx >= b.nz; return czFill(b.cells.filter((c) => (long ? c.j === c0.j : c.i === c0.i)), 'in der Reihe'); };
+const czBedAll = () => { const c0 = cells[st.sel]; if (!c0) return 0; return czFill(c0.b.cells.slice(), 'im Beet'); };
 // ganzen Garten neu anwenden (Laden, Rückgängig, Bearbeiten)
 const applyGarden = (cam) => {
   buildModel(); LAT = locNow().lat * Math.PI / 180; WX = genWX(st.year, GARD.loc);
@@ -4841,7 +4923,7 @@ const czGarden = (d) => {
   }).join('') + '</div>';
   h += czStores(d);
   if (!GARD.tank2 && dryDays(dI(d)) >= 10) h += '<div class="czCard"><span class="czIco"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><rect x="6" y="5" width="12" height="16" rx="3" fill="#3f6f7a"/><ellipse cx="12" cy="5.6" rx="6" ry="1.8" fill="#6f97a0"/><path d="M6 10.5h12M6 16h12" stroke="#2c5058" stroke-width="1.2"/></svg></span><p>Die Regentonne war ' + dryDays(dI(d)) + ' Tage leer.<small>Eine zweite Tonne daneben fängt doppelt so viel Regen auf</small></p><button class="czGo" data-act="tank2">Aufstellen</button></div>';
-  h += czTreeCards(d);
+  h += czTreeCards(d) + czTreePlantCard(d);
   h += czPantry(d);
   h += czQuests();
   h += '<div class="czFoot"><button class="switch" data-act="czWaterMode" aria-pressed="' + !autoWater + '"><span>Ich gieße selbst<small>' + (autoWater ? 'Jetzt gießt ein Regner, wenn es zu trocken wird' : 'Durstige Beete melden sich bei dir') + '</small></span><i></i></button>'
@@ -4910,15 +4992,28 @@ const czSeeds = (c, d) => {
   let h = '';
   if (fut.length) h += '<div class="czPlan">' + fut.map((q) => '<span>' + nmK(q.k) + ' ab ' + fmt(q.a) + '<button data-act="czUn" data-i="' + c.plan.indexOf(q) + '" aria-label="' + nmK(q.k) + ' streichen">×</button></span>').join('') + '</div>';
   if (!czPick) return h + '<div class="czRow"><button class="czBig" data-act="czPick">' + (p ? 'Was danach?' : 'Säen und pflanzen') + '</button>' + (p && !isPerennial(p.k) ? '<button class="btn ghost" data-act="czClear">Abräumen</button>' : '') + '</div>';
+  // die Tüten liegen unten im Garten (seedSheet), das Feld bleibt dabei im Bild
+  return h + '<div class="note czSeedHint">Die Samentüten liegen unten im Garten.</div>';
+};
+// Leiste mit den Samentüten unten im Garten: auf dem Handy ein Blatt, am Rechner über dem Garten
+const czSeedList = (c, d) => {
+  const p = phaseOf(c, d), fd = Math.floor(d);
+  let h = '';
   const ev = evalCands(c, fd, 'now');
   let list = p ? Object.keys(ev.fol).map((x) => [x, ev.fol[x], 'czFollow', 'ab ' + fmt(ev.fol[x].a)]) : CANDS.filter((x) => x !== '.' && ev.out[x] && !ev.out[x].late).map((x) => { const a = Math.max(fd, WIN[x][0]); return [x, ev.out[x], 'czPlant', a > fd + 2 ? 'ab ' + fmt(a) : '']; });
   list = list.sort((u, v) => pkScore(v[0], v[1]) + (v[0] === czWant ? 9 : 0) - pkScore(u[0], u[1]) - (u[0] === czWant ? 9 : 0));
   const n = list.length, shown = czAll ? list : list.slice(0, 6), pk = shown.map(([x, e, a, ex]) => czPacket(x, e, a, ex)).join('');
-  h += '<h3>' + (p ? 'Danach säen oder pflanzen' : 'Samentüten') + '</h3>' + (pk ? '<div class="pks">' + pk + '</div>' + (n > 6 ? '<button class="btn ghost czMore" data-act="czAll">' + (czAll ? 'Weniger Tüten' : 'Alle ' + n + ' Tüten') + '</button>' : '') : '<div class="note">Für dieses Jahr passt hier nichts mehr. Im Frühjahr geht es weiter.</div>');
+  h += '<div class="ssHead"><h3>' + (p ? 'Danach säen oder pflanzen' : 'Samentüten') + '<small>Beet ' + c.b.id + (p ? ' · nach ' + esc(nmK(p.k)) : ' · freies Feld') + '</small></h3><button class="ssX" data-act="czPick" aria-label="Samentüten zuklappen">×</button></div>' + (pk ? '<div class="pks">' + pk + '</div>' + (n > 6 ? '<button class="btn ghost czMore" data-act="czAll">' + (czAll ? 'Weniger Tüten' : 'Alle ' + n + ' Tüten') + '</button>' : '') : '<div class="note">Für dieses Jahr passt hier nichts mehr. Im Frühjahr geht es weiter.</div>');
   // Fruchtfolge: für die erste Tüte, die hier zuletzt stand, ein freies Feld in einem anderen Beet vorschlagen
   const rt = !p && shown.find(([x, e]) => e.rot), alt = rt && rotFree(rt[0], fd, c.b);
   if (alt) h += '<button class="btn ghost czAlt" data-act="czGoAlt" data-ch="' + rt[0] + '" data-b="' + alt.b.n + '" data-k="' + alt.k + '">' + nmK(rt[0]) + ' lieber in Beet ' + alt.b.id + ' säen: dort stand die Familie zuletzt nicht</button>';
-  return h + '<div class="czRow"><button class="btn ghost" data-act="czPick">Zuklappen</button></div>';
+  return h;
+};
+const seedSheet = () => {
+  const el = $('#seedSheet'), on = isCozy() && czPick && st.lvl !== 'garden' && cells[st.sel];
+  el.hidden = !on; document.body.classList.toggle('sheetOn', !!on);
+  if (!on) { if (el.innerHTML) el.innerHTML = ''; return; }
+  const top = el.scrollTop; el.innerHTML = czSeedList(cells[st.sel], st.day); el.scrollTop = top;
 };
 const czPanel = (d) => (st.lvl === 'garden' ? czGarden(d) : czBed(cells[st.sel], d));
 // ---------- Handlungen: erst die Wirkung über CMD (wie im Planungsmodus), dann zeigt die Figur die Arbeit ----------
@@ -4954,7 +5049,7 @@ const czCare = (t) => { const c = cells[st.sel], on = hasAct(t, c.b.id, Math.flo
 ACT.czAct = (el) => czCare(el.dataset.t);
 ACT.czHarvest = () => czHarvestBed(cells[st.sel].b);
 ACT.czSel = (el) => { st.sel = +el.dataset.k; czPick = false; refresh(true); };
-ACT.czPick = () => { czPick = !czPick; czAll = false; if (czPick) setSpeed(0); renderPanel(); };
+ACT.czPick = () => { czPick = !czPick; czAll = false; if (czPick) holdTime(); renderPanel(); };
 ACT.czAll = () => { czAll = !czAll; renderPanel(); };
 // nach dem ersten Feld bleibt die Samentüte in der Hand: weitere Felder wischen oder die ganze Reihe
 ACT.czPlant = (el) => { if (CMD.plant(st.sel, el.dataset.ch, 'now')) { czPick = false; czWant = null; st.brush = el.dataset.ch; updBrushBar(); figDo(cells[st.sel], 'kneel', LINE.plant, FX.plant, 'plant'); renderPanel(); } };
@@ -4964,7 +5059,7 @@ const undoToast = (t) => toast(t, () => { undo(); renderPanel(); });
 ACT.czUn = (el) => { const c = cells[st.sel], p = c.plan[+el.dataset.i]; if (!p) return; CMD.unplant(st.sel, +el.dataset.i); undoToast(nmK(p.k) + ' gestrichen'); };
 ACT.czClear = () => { const c = cells[st.sel], p = phaseOf(c, st.day); if (p) { CMD.unplant(st.sel, c.plan.indexOf(p)); figDo(c, 'kneel', LINE.clear, null, 'clear'); undoToast(nmK(p.k) + ' abgeräumt'); } };
 ACT.czWaterMode = () => { st.wAsk = 1; CMD.autoWater(!autoWater); toast(autoWater ? 'Der Regner gießt, wenn es zu trocken wird' : 'Du gießt selbst: durstige Beete melden sich'); };
-ACT.czYear = () => { setSpeed(0); newYear(); };
+ACT.czYear = () => { holdTime(); newYear(); };
 // Gießen: gefragt wird, wenn der Regner zum ersten Mal gießen musste; derselbe Schalter wie „Automatisch gießen“ in der Planung
 const czWaterAsk = (dry) => modal('<div class="kicker">' + (dry ? 'Es ist trocken' : 'Gießen') + '</div><h2 id="dlgT">' + (dry ? 'Der Regner hat gerade die Beete gegossen' : 'Wer gießt?') + '</h2>' + (dry ? '<div class="note">Möchtest du lieber selbst gießen? Dann melden sich durstige Beete bei dir, und du ziehst die Gießkanne auf sie.</div>' : '') + '<div class="tourPick"><button data-w="self"><b>Ich gieße selbst</b><span>Durstige Beete melden sich. Regenwasser aus der Tonne geht zuerst.</span></button><button data-w="auto"><b>' + (dry ? 'Der Regner macht das' : 'Ein Regner') + '</b><span>Gießt von allein, wenn ein Beet zu trocken wird.</span></button></div><div class="note">Das lässt sich jederzeit unten im Garten umstellen.</div>', (el) => { el.querySelectorAll('[data-w]').forEach((b) => { b.onclick = () => { st.wAsk = 1; CMD.autoWater(b.dataset.w === 'auto'); dlg.close(); }; }); });
 // kleine Rückmeldung über der Figur: Herz, Tropfen, Korb
@@ -4983,8 +5078,9 @@ const harvLast = (t, d) => { if (t.tr) { const r = TSIM[t.tr]; return !r || !r.g
 // Schnecken, kranke Blätter, Läuse: dringend beim ersten Mal; kommt dieselbe Plage im selben Beet binnen zwei Wochen wieder, wartet sie auf die Kleinigkeiten-Runde
 const czRepeat = (t) => { const b = BEDS[t.b], d = Math.floor(st.day); return !!b && ['slug', 'leaf', 'spray'].includes(t.act) && ACTS.some((e) => e.t === t.act && e.b === b.id && (e.y || Y0) === st.year && d - e.d > 0 && d - e.d <= 14); };
 const czUrgent = (t) => (t.act === 'harvest' || t.act === 'harvestT' ? harvFirst(t) || harvLast(t, Math.floor(st.day)) : (URGENT.includes(t.act) && !czRepeat(t)) || (treeTask(t) && /^T:(fleeceT|waterT)/.test(t.act)));
-const czSkipStart = (week) => { const d = Math.floor(st.day); czSkip = { seen: czSigs(d), from: d, y: st.year, pend: null, until: week ? d + 7 : 0 }; setSpeed(6); };
-const czSkipStop = (t) => { const m = czSkip && czSkip.mom; czSkip = null; setSpeed(0); if (t) say(t, 4200); momTell(m); };
+const czSkipStart = (week) => { const d = Math.floor(st.day); czSkip = { seen: czSigs(d), from: d, y: st.year, pend: null, until: week ? d + 7 : 0, sp0: czSkip ? czSkip.sp0 : st.speed }; setSpeed(6); };
+// nach dem Vorspulen weiter im Tempo von vorher (war es Pause, bleibt es Pause)
+const czSkipStop = (t) => { const m = czSkip && czSkip.mom, s0 = czSkip ? czSkip.sp0 : 0; czSkip = null; setSpeed(s0 > 0 && s0 < 6 ? s0 : 0); if (t) say(t, 4200); momTell(m); };
 // jeden neuen Tag: beim Vorspulen anhalten, wenn etwas Dringendes ansteht; Kleinigkeiten höchstens einmal pro Woche
 const czDay = (d) => {
   czNewDay(d);
@@ -5008,7 +5104,16 @@ czTimeEl.innerHTML = '<svg id="czBar" viewBox="0 0 300 54" role="slider" aria-la
   + '<rect x="6" y="22" width="288" height="14" rx="7" fill="none" stroke="currentColor" stroke-opacity=".15"/><g id="czMark"><circle r="10" cy="29" fill="#fff" stroke="#e0603f" stroke-width="3"/><circle r="3.5" cy="29" fill="#e0603f"/></g></svg>'
   + '<div class="czTempo" role="group" aria-label="Tempo"><button data-cs="0">Pause</button><button data-cs="0.05">Spielen</button><button data-cs="1">Schnell</button><button data-skip="1" aria-label="Vorspulen, bis etwas Wichtiges zu tun ist">Vorspulen</button><button data-skip="7" aria-label="Eine Woche vorspulen">1 Woche</button></div>';
 const czTempoMark = () => document.querySelectorAll('.czTempo button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.skip ? !!czSkip && !!czSkip.until === (x.dataset.skip === '7') : !czSkip && +x.dataset.cs === st.speed));
-const setSpeed = (s) => { st.speed = s; document.querySelectorAll('.tempo button').forEach((x) => x.setAttribute('aria-pressed', +x.dataset.s === s)); czTempoMark(); };
+// Zeit für einen Dialog anhalten (Samentüten, Gießfrage, Jahresbilanz): Ist man fertig, läuft sie im Tempo von vorher weiter.
+// Wer selbst ein Tempo wählt, hebt das Anhalten auf.
+let holdSp = null;
+const holdTime = () => { if (holdSp == null) holdSp = czSkip ? czSkip.sp0 || 0 : st.speed; czSkip = null; setSpeed(0); holdSp = holdSp || 0; };
+const holdBusy = () => czPick || treePlace || (st.brush && isCozy() && st.lvl !== 'garden') || dlg.open || tourI >= 0;
+const holdCheck = () => { if (holdSp == null || holdBusy()) return; const s = holdSp; holdSp = null; if (st.speed === 0 && s > 0) setSpeed(s); };
+// sichtbarer Hinweis, wenn die Zeit steht und kein Dialog der Grund ist
+let pauseOn = null;
+const pauseTick = () => { const on = isCozy() && st.speed === 0 && holdSp == null && !czSkip && !dlg.open && st.guide == null && tourI < 0 && !st.watch; if (on === pauseOn) return; pauseOn = on; $('#pausePill').hidden = !on; };
+const setSpeed = (s) => { if (s > 0) holdSp = null; st.speed = s; document.querySelectorAll('.tempo button').forEach((x) => x.setAttribute('aria-pressed', +x.dataset.s === s)); czTempoMark(); };
 const updCzTime = () => { const d = st.day; $('#czMark').setAttribute('transform', 'translate(' + czX(d).toFixed(1) + ',0)'); $('#czBar').setAttribute('aria-valuenow', Math.floor(d)); $('#czBar').setAttribute('aria-valuetext', fmt(d)); czTempoMark(); };
 const czSet = (e) => { const r = $('#czBar').getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 300; st.day = Math.max(1, Math.min(365, Math.round((x - 6) / 288 * 365 + 1))); updWheel(); refresh(); };
 let czDrag = false;
@@ -5016,7 +5121,7 @@ $('#czBar').addEventListener('pointerdown', (e) => { czDrag = wDrag = true; $('#
 $('#czBar').addEventListener('pointermove', (e) => { if (czDrag) czSet(e); });
 $('#czBar').addEventListener('pointerup', () => { czDrag = wDrag = false; });
 $('#czBar').addEventListener('keydown', (e) => { const k = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 7, PageDown: -7 }[e.key]; if (k) { e.preventDefault(); st.day = Math.max(1, Math.min(365, Math.floor(st.day) + k)); updWheel(); refresh(); } });
-document.querySelectorAll('.czTempo button').forEach((b) => { b.onclick = () => { if (b.dataset.skip) { const wk = b.dataset.skip === '7'; if (czSkip && !!czSkip.until === wk) czSkipStop(); else czSkipStart(wk); return; } czSkip = null; setSpeed(+b.dataset.cs); }; });
+document.querySelectorAll('.czTempo button').forEach((b) => { b.onclick = () => { if (b.dataset.skip) { const wk = b.dataset.skip === '7'; if (czSkip && !!czSkip.until === wk) czSkipStop(); else czSkipStart(wk); return; } czSkip = null; holdSp = null; setSpeed(+b.dataset.cs); }; });
 // ---------- Kamera und Umschalten ----------
 const isoAz = (a) => near(a - 45, 90, 0) + 45;
 const cozyRot = (dir) => { animTo({ az: isoAz(st.az) + 90 * dir, el: 30 }, 520); scheduleThumbs(600); };
@@ -5273,6 +5378,88 @@ const moveThing = (dr, x, z) => {
   b.x = s.x; b.z = s.z;
 };
 const moveDone = (dr) => { const o = typeof dr.w === 'string' ? GARD[dr.w] : dr.w.spec; const nx = o.x, nz = o.z; if (nx === dr.x0 && nz === dr.z0) return; /* nur angetippt */ o.x = dr.x0; o.z = dr.z0; pushUndo(); o.x = nx; o.z = nz; applyGarden(false); goal('bauen'); };
+// ---------- Baum pflanzen: freie Plätze im Garten zeigen, den Platz selbst wählen ----------
+// Grün: wirft keinen Schatten auf Beete. Gelb: beschattet grob ein Beet (der Schatten fällt nach Norden, also zu −z).
+// Erst antippen zeigt Kronengröße und Schatten, „Hier pflanzen“ setzt den Baum. Beide Modi gehen über CMD.plantTree.
+let treePlace = null; // { art, v, ul, pick: {x, z, shade} }
+// weitere Dinge im Garten, die Platz brauchen (Vogelscheuche …): Liste von { x, z, r }
+const gardenThings = () => (GARD.scare ? [{ x: GARD.scare.x, z: GARD.scare.z, r: 0.3 }] : []);
+const extraBlocked = (x, z, r) => gardenThings().some((o) => Math.hypot(x - o.x, z - o.z) < r + o.r);
+const tpG = new THREE.Group(); tpG.visible = false; scene.add(tpG);
+const tpOkM = new THREE.MeshBasicMaterial({ color: 0x2f8a5a, depthTest: false });
+const tpShM = new THREE.MeshBasicMaterial({ color: 0xc8662f, depthTest: false });
+const tpEdgeM = new THREE.MeshBasicMaterial({ color: 0xffffff, depthTest: false });
+// feste Formen, nur skaliert: nie freigeben, solange sie noch gezeichnet werden könnten
+const TPG = { dot: new THREE.CircleGeometry(0.1, 20), edge: new THREE.CircleGeometry(0.14, 20), circ: new THREE.CircleGeometry(1, 40), ring: new THREE.RingGeometry(0.96, 1, 48), plane: new THREE.PlaneGeometry(1, 1) };
+const tpRingM = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9, depthWrite: false, side: THREE.DoubleSide });
+const tpCrownM = new THREE.MeshBasicMaterial({ color: 0x3f9a6a, transparent: true, opacity: 0.22, depthWrite: false });
+const tpShadeM = new THREE.MeshBasicMaterial({ color: 0x26302a, transparent: true, opacity: 0.16, depthWrite: false });
+const treeSpotAt = (x, z, art, ul) => {
+  const L = GARD.lawn;
+  if (Math.abs(x) > L.w / 2 - 0.8 || Math.abs(z + 0.2) > L.d / 2 - 0.8) return null;
+  if (GARD.beds.some((b) => { const nx = b.nx || b.rows[0].length, nz = b.nz || b.rows.length; return Math.abs(b.x - x) < nx * CELL / 2 + 0.5 && Math.abs(b.z - z) < nz * CELL / 2 + 0.5; })) return null;
+  if (Math.hypot(x - GARD.shed.x, z - GARD.shed.z) < 1.4 || [GARD.heap, GARD.heap2].some((h) => h && Math.hypot(x - h.x, z - h.z) < 1)) return null;
+  // Pflanzabstand: die ausgewachsenen Kronen dürfen sich nur wenig überlappen
+  const u = ulOf(art, ul);
+  if (GARD.trees.some((t) => Math.hypot(x - t.x, z - t.z) < Math.max(1.2, 0.8 * (ulOf(t.art, t.ul).R + u.R)))) return null;
+  if (extraBlocked(x, z, 0.9)) return null;
+  // Schatten grob: Mittagssonne April bis August (Sonnenhöhe 50–64°) wirft ihn 0,5–0,85 × Höhe nach Norden (−z), dazu die Krone
+  const reach = 0.7 * u.H + 0.3 * u.R;
+  const shade = BEDS.filter((b) => { const zs = b.z + b.d / 2; return zs < z + 0.3 && z - zs < reach && Math.abs(b.x - x) < b.w / 2 + 0.7 * u.R; }).map((b) => b.id);
+  return { x: Math.round(x * 20) / 20, z: Math.round(z * 20) / 20, shade, R: u.R, H: u.H };
+};
+const treeSpots = (art, ul) => { const L = GARD.lawn, o = []; for (let x = -L.w / 2 + 0.8; x <= L.w / 2 - 0.8 + 1e-6; x += 0.5) for (let z = -0.2 - L.d / 2 + 0.8; z <= -0.2 + L.d / 2 - 0.8 + 1e-6; z += 0.5) { const s = treeSpotAt(x, z, art, ul); if (s) o.push(s); } return o; };
+const tpBuild = () => {
+  tpG.children.slice().forEach((m) => tpG.remove(m));
+  if (!treePlace) { tpG.visible = false; return; }
+  const dot = TPG.dot, edge = TPG.edge;
+  treeSpots(treePlace.art, treePlace.ul).forEach((s) => { [[edge, tpEdgeM, 0.02, 3], [dot, s.shade.length ? tpShM : tpOkM, 0.021, 4]].forEach(([g, mt, y, o]) => { const m = new THREE.Mesh(g, mt); m.rotation.x = -Math.PI / 2; m.position.set(s.x, y, s.z); m.renderOrder = o; tpG.add(m); }); });
+  const p = treePlace.pick;
+  if (p) {
+    const cr = new THREE.Mesh(TPG.circ, tpCrownM); cr.scale.set(p.R, p.R, 1); cr.rotation.x = -Math.PI / 2; cr.position.set(p.x, 0.025, p.z); tpG.add(cr);
+    const rg = new THREE.Mesh(TPG.ring, tpRingM); rg.scale.set(p.R, p.R, 1); rg.rotation.x = -Math.PI / 2; rg.position.set(p.x, 0.03, p.z); tpG.add(rg);
+    const len = 0.7 * p.H, sh = new THREE.Mesh(TPG.plane, tpShadeM); sh.scale.set(2 * p.R, len, 1); sh.rotation.x = -Math.PI / 2; sh.position.set(p.x, 0.022, p.z - len / 2); tpG.add(sh);
+  }
+  tpG.visible = true;
+};
+const tpBar = () => {
+  const el = $('#placeBar'); el.style.display = treePlace ? 'flex' : 'none'; if (!treePlace) return;
+  const p = treePlace.pick, nm = OBST[treePlace.art].baum;
+  $('#placeT').textContent = p ? (p.shade.length ? 'Schatten auf Beet ' + p.shade.join(', ') : 'Kein Schatten auf Beete') : nm + ': Platz antippen';
+  $('#placeGo').hidden = !p;
+};
+const treePlaceStart = (art, v, ul) => {
+  if (GARD.trees.length >= 6) { toast('Mehr als sechs Bäume passen nicht in den Garten.'); return; }
+  treePlace = { art, v, ul: ul || ulOf(art).id, pick: null };
+  if (!treeSpots(art, treePlace.ul).length) { treePlace = null; toast('Für diesen Baum ist kein Platz mehr frei.'); return; }
+  if (st.lvl !== 'garden' || treeSel()) goGarden();
+  holdTime(); tpBuild(); tpBar();
+};
+const treePlaceEnd = () => { treePlace = null; tpBuild(); tpBar(); };
+// Tipp in den Garten: nächsten freien Platz wählen (höchstens 0,45 m daneben)
+const tpTap = (x, y) => {
+  if (!treePlace) return false; const g = groundAt(x, y); if (!g) return true;
+  let s = treeSpotAt(g.x, g.z, treePlace.art, treePlace.ul);
+  if (!s) { let best = null; treeSpots(treePlace.art, treePlace.ul).forEach((q) => { const dd = Math.hypot(q.x - g.x, q.z - g.z); if (dd < 0.45 && (!best || dd < best.d)) best = { d: dd, q }; }); s = best && best.q; }
+  if (!s) { toast('Dort ist kein Platz: Abstand zu Beeten, Bäumen und Schuppen fehlt.'); return true; }
+  treePlace.pick = s; tpBuild(); tpBar(); return true;
+};
+const treePlaceGo = () => {
+  const tp = treePlace; if (!tp || !tp.pick) return; treePlaceEnd();
+  const id = CMD.plantTree(tp.art, tp.v, tp.ul, tp.pick.x, tp.pick.z);
+  if (id) { const t = treeById(id); toast('Gepflanzt: ' + treeName(t)); if (isCozy()) figDo(treeSpot(t), 'kneel', null, null, 'plant'); }
+};
+// Cozy: Obstart wählen (erste Sorte, gartentaugliche Unterlage: die schwächste ab 3 m Höhe), dann den Platz
+const czUl = (k) => OUL[k].slice().sort((a, b) => a.H - b.H).find((u) => u.H >= 3) || OUL[k][0];
+const czTreeShop = () => modal('<div class="kicker">Obstbaum pflanzen</div><h2 id="dlgT">Welcher Baum soll es sein?</h2><div class="note">' + (treePlantTime(today()) ? 'Jetzt ist Pflanzzeit.' : 'Am besten pflanzt man im Herbst (Oktober, November) oder im zeitigen Frühjahr, solange der Baum noch ruht.') + ' Danach wählst du den Platz im Garten.</div><div class="tourPick">'
+  + Object.keys(OBST).map((k) => { const v = OSORT[k][0], u = czUl(k); return '<button data-art="' + k + '"><b>' + esc(OBST[k].baum) + '</b><span>' + esc(v.n) + ' · wird etwa ' + m1t(u.H) + ' m hoch</span></button>'; }).join('') + '</div>',
+(el) => el.querySelectorAll('[data-art]').forEach((b) => { b.onclick = () => { const k = b.dataset.art; dlgClose = null; dlg.close(); treePlaceStart(k, OSORT[k][0].id, czUl(k).id); }; }));
+// Pflanzzeit für wurzelnackte Obstbäume: Mitte Oktober bis Anfang Dezember und März bis Mitte April
+const treePlantTime = (d) => (d >= 285 && d <= 340) || (d >= 60 && d <= 105);
+ACT.czTreeShop = () => czTreeShop();
+const czTreePlantCard = (d) => (GARD.trees.length >= 6 ? '' : treePlantTime(d)
+  ? '<div class="czCard"><span class="czIco"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><rect x="11" y="12" width="2.4" height="9" rx="1" fill="#8a6a4e"/><circle cx="12" cy="9" r="6.5" fill="#6e9e58"/><circle cx="9.5" cy="8" r="1.2" fill="#c8452f"/><circle cx="14.5" cy="10.5" r="1.2" fill="#c8452f"/></svg></span><p>Pflanzzeit für Obstbäume<small>Einen Baum aussuchen und den Platz im Garten wählen</small></p><button class="czGo" data-act="czTreeShop">Baum pflanzen</button></div>'
+  : '<button class="btn ghost czTreeAdd" data-act="czTreeShop">Obstbaum pflanzen</button>');
 // ---------- Cozy: Einstieg, Werkzeuge im Garten, Ernte, Rezepte, Kapitel-Ziele ----------
 // Alles hier ist Darstellung. Was im Modell wirkt, läuft über CMD, genau wie in der Planung.
 
@@ -5394,7 +5581,7 @@ const momTell = (m) => { if (m && m.length) setTimeout(() => toast('Inzwischen: 
 const czWaterNew = (d) => {
   if (st.wAsk || !autoWater || st.guide != null || dlg.open || d <= NSTART + 1 || !SIM) return;
   const a = dI(d), b = dI(d - 1);
-  if (SIM.tap[a] + SIM.from[a] - SIM.tap[b] - SIM.from[b] > 0.5) { st.wAsk = 1; save(); czSkip = null; setSpeed(0); czWaterAsk(true); }
+  if (SIM.tap[a] + SIM.from[a] - SIM.tap[b] - SIM.from[b] > 0.5) { st.wAsk = 1; save(); holdTime(); czWaterAsk(true); }
 };
 
 // ---------- Werkzeuge im Garten: Gießkanne und Kompost auf ein Beet ziehen oder antippen ----------
@@ -5617,6 +5804,71 @@ const wishHarvest = (got) => {
   const w = wishOn(); if (!w) return;
   Object.keys(got).forEach((k) => { if (w.k.includes(k) && !w.got.includes(k)) { w.got.push(k); goal('wunsch'); setTimeout(() => toast('Wunsch erfüllt: ' + nmK(k) + ' aus dem eigenen Garten!'), 900); } });
 };
+// ---------- Antippen im Garten: Komposthaufen, Regentonne und Schuppen öffnen ein kleines Menü am Objekt ----------
+// Was das Modell schon kann, läuft über dieselben Wege wie die Aufgaben (czRun in Cozy, CMD.task in der Planung),
+// damit beide Modi gleich rechnen. Weitere Objekte (Vogelscheuche …) hängen sich über OBJX an.
+const objEl = $('#objMenu');
+let objAt = null; // { k, o: Object3D, y }
+const OBJX = []; // weitere antippbare Objekte: { k, mesh: () => Object3D|null, title, info, acts }
+const objCands = () => [[heap, 'heap'], [barrel, 'tonne'], [barrelTop, 'tonne'], [shedG, 'shed']]
+  .concat(GARD.heap2 ? [[heap2, 'heap2']] : []).concat(GARD.tank2 ? [[barrel2, 'tonne'], [barrelTop2, 'tonne']] : [])
+  .concat(OBJX.map((x) => [x.mesh(), x.k]).filter((r) => r[0] && r[0].visible));
+const objPick = (sx, sy) => {
+  const ndc = new THREE.Vector2(sx / vp.w * 2 - 1, -(sy / vp.h) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cam);
+  let best = null; objCands().forEach(([o, k]) => { const h = rc.intersectObject(o, true)[0]; if (h && (!best || h.distance < best.d)) best = { d: h.distance, k, o }; });
+  return best;
+};
+// Aufgaben, die gerade zu diesem Objekt gehören (Umsetzen, Tonne leeren, Riss flicken)
+const OBJTASK = { heap: ['turn'], heap2: ['turn'], tonne: ['empty', 'mend'] };
+const objTasks = (k, d) => (OBJTASK[k] ? czTasksAll(d).filter((t) => OBJTASK[k].includes(t.act)) : []);
+const objDef = (k) => {
+  const d = Math.floor(st.day), q = dI(d), cz = isCozy(), turned = ACTS.some((e) => e.t === 'turn' && (e.y || Y0) === st.year);
+  if (k === 'heap' || k === 'heap2') {
+    const raw = SIM.heap ? Math.round(SIM.heap.raw[q]) : 0, mat = Math.round(heapLeft(d));
+    return { t: 'Komposthaufen', i: 'Reifer Kompost: ' + heapWord(d) + ' (' + mat + ' l). Noch in der Rotte: ' + raw + ' l.' + (turned ? ' In diesem Jahr schon umgesetzt.' : ''),
+      a: [cz ? ['comp', 'Kompost auf ein Beet', mat > 0] : null, !turned ? ['turn', 'Umsetzen (die Rotte geht schneller)', true] : null].concat(typeof grassActs === 'function' ? grassActs(k) : []).filter(Boolean) };
+  }
+  if (k === 'tonne') {
+    const v = Math.round(SIM.tank[q]), cap = Math.round(SIM.cap ? SIM.cap[q] : TANK);
+    return { t: GARD.tank2 ? 'Regentonnen' : 'Regentonne', i: tankWord(d)[0].toUpperCase() + tankWord(d).slice(1) + ': ' + v + ' von ' + cap + ' l.' + (GARD.crack ? ' Die Tonne hat einen Frostriss.' : ''),
+      a: [cz ? ['water', 'Gießkanne füllen', v > 5] : null, ['tank2', GARD.tank2 ? 'Zweite Tonne abbauen' : 'Zweite Tonne aufstellen', true]].filter(Boolean) };
+  }
+  if (k === 'shed') {
+    return { t: 'Schuppen', i: 'Hier liegen Gießkanne, Kompostgabel, Mäher, Leiter und Saatgut.',
+      a: [cz && MEAD.mesh && !FIG.mow ? ['mow', 'Rasen mähen', true] : null, GARD.trees.length < 6 ? ['tree', 'Obstbaum pflanzen', true] : null].concat(typeof shedActs === 'function' ? shedActs() : []).filter(Boolean) };
+  }
+  const x = OBJX.find((o) => o.k === k); return x ? x.def() : null;
+};
+const objRender = () => {
+  if (!objAt) { objEl.hidden = true; return; }
+  const df = objDef(objAt.k); if (!df) { objClose(); return; }
+  const d = Math.floor(st.day), ts = objTasks(objAt.k, d);
+  objEl.innerHTML = '<div class="omHead"><b>' + esc(df.t) + '</b><button class="omX" data-o="x" aria-label="Schließen">×</button></div><p>' + esc(df.i) + '</p>'
+    + ts.map((t) => '<button class="omB need" data-o="task" data-k="' + esc(t.key) + '">' + esc(t.line) + '</button>').join('')
+    + df.a.map(([a, txt, on]) => '<button class="omB" data-o="' + a + '"' + (on ? '' : ' disabled') + '>' + esc(txt) + '</button>').join('');
+  objEl.hidden = false; objPlace();
+};
+const objPlace = () => {
+  if (!objAt) return; const p = new THREE.Vector3(); new THREE.Box3().setFromObject(objAt.o).getCenter(p);
+  const top = new THREE.Box3().setFromObject(objAt.o).max.y, [sx, sy] = proj(p.x, top + 0.05, p.z);
+  const w = objEl.offsetWidth || 240, h = objEl.offsetHeight || 120;
+  objEl.style.left = Math.max(8, Math.min(vp.w - w - 8, sx - w / 2)) + 'px'; objEl.style.top = Math.max(8, Math.min(vp.h - h - 8, sy - h - 12)) + 'px';
+};
+const objOpen = (k, o) => { objAt = { k, o }; objRender(); };
+const objClose = () => { objAt = null; objEl.hidden = true; };
+// Tipp in den Garten: ein Objekt getroffen?
+const objTap = (sx, sy) => { if (st.lvl !== 'garden' || st.brush || st.gedit) return false; const hit = objPick(sx, sy); if (!hit) { if (objAt) { objClose(); return true; } return false; } objOpen(hit.k, hit.k === 'tonne' ? barrel : hit.o === heap2 ? heap2 : hit.o); return true; };
+objEl.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-o]'); if (!b || b.disabled || !objAt) return; const a = b.dataset.o, k = objAt.k, d = Math.floor(st.day);
+  if (a === 'x') { objClose(); return; }
+  if (a === 'task') { const t = czTasksAll(d).find((x) => x.key === b.dataset.k); objClose(); if (!t) return; if (isCozy()) czRun(t); else CMD.task(t.key, t.t || t.line, t.b >= 0 ? BEDS[t.b].id : '', t.act); renderPanel(); return; }
+  if (a === 'turn') { objClose(); CMD.turnHeap(); if (isCozy()) figDo(heapSpot(), 'kneel', LINE.turn || sayV('done'), heart, 'turn'); toast('Umgesetzt: Der Haufen bekommt Luft, die Rotte geht schneller.'); renderPanel(); return; }
+  if (a === 'comp' || a === 'water') { objClose(); toolArm = a; toolMark(); say(a === 'water' ? 'Welches Beet soll Wasser bekommen? Tippe darauf.' : 'Welches Beet bekommt Kompost? Tippe darauf.'); return; }
+  if (a === 'tank2') { objClose(); CMD.tank2(); toast(GARD.tank2 ? 'Die zweite Tonne steht. Sie fängt doppelt so viel Regen auf.' : 'Die zweite Tonne ist abgebaut.'); renderPanel(); return; }
+  if (a === 'mow') { objClose(); if (startMow()) renderPanel(); return; }
+  if (a === 'tree') { objClose(); if (isCozy()) czTreeShop(); else treePlaceStart(pArt, pV, pUl); return; }
+  const x = OBJX.find((o) => o.k === k); if (x && x.run) { x.run(a); objRender(); }
+});
 // ---------- Gartentagebuch und Export ----------
 const JT = { harvest: 'Ernte', work: 'Arbeit', note: 'Notiz' };
 const jCrops = (bid) => [...new Set(cells.filter((c) => !bid || c.b.id === bid).flatMap((c) => c.plan.filter((p) => YLD[p.k]).map((p) => p.k)))];
@@ -6433,11 +6685,11 @@ const meow = () => { // Miau: Sägezahn durch zwei Formantfilter, die sich von �
   g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.09, t + 0.06); g.gain.setValueAtTime(0.09, t + dur * 0.6); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   o.connect(a); o.connect(b); a.connect(mix); b.connect(mix); mix.connect(g); g.connect(AMB); o.start(t); o.stop(t + dur + 0.05);
 };
-// Dauergeräusche: Hummelsummen (je nach Zahl sichtbarer Hummeln) und das Schnurren des Spindelmähers
-let BUZZ = null, MOW = null;
+// Dauergeräusche: das Schnurren des Spindelmähers. Hummeln summen nur kurz, wenn eine vorbeifliegt (leise, weich, mit Pausen).
+let BUZZ = null, MOW = null, buzzT = 0, BUZO = [];
 const klLoops = () => {
   const mk = (type, f, mod, depth) => { const g = AC.createGain(); g.gain.value = 0; g.connect(AMB); const lfo = AC.createOscillator(), lg = AC.createGain(); lfo.frequency.value = mod; lg.gain.value = depth; lfo.connect(lg); const v = AC.createGain(); v.gain.value = 1 - depth; lg.connect(v.gain); v.connect(g); lfo.start(); return { g, v }; };
-  BUZZ = mk('saw', 0, 5.5, 0.4); [182, 193].forEach((f) => { const o = AC.createOscillator(), bp = AC.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.value = f; bp.type = 'bandpass'; bp.frequency.value = 420; bp.Q.value = 1.6; o.connect(bp); bp.connect(BUZZ.v); o.start(); });
+  BUZZ = mk('tri', 0, 3.2, 0.35); BUZO = [148, 153].map((f) => { const o = AC.createOscillator(), lp = AC.createBiquadFilter(); o.type = 'triangle'; o.frequency.value = f; lp.type = 'lowpass'; lp.frequency.value = 520; lp.Q.value = 0.5; o.connect(lp); lp.connect(BUZZ.v); o.start(); return o; });
   MOW = mk('n', 0, 17, 0.6); const s = AC.createBufferSource(), bp = AC.createBiquadFilter(); s.buffer = NOISE; s.loop = true; bp.type = 'bandpass'; bp.frequency.value = 2300; bp.Q.value = 2; s.connect(bp); bp.connect(MOW.v); s.start();
 };
 // ---- Arbeitsgeräusche ----
@@ -6462,7 +6714,14 @@ const klangTick = (t) => {
   const on = st.sound && !document.hidden && isCozy(), now = AC.currentTime;
   const cv = CAT.m.visible; if (cv && !catVis) catT = t + 2500 + Math.random() * 4000; catVis = cv;
   if (on && cv && t > catT && st.speed < 1) { catT = t + 20000 + Math.random() * 30000; meow(); }
-  const nh = HUM.filter((m) => m.visible).length; BUZZ.g.gain.setTargetAtTime(on && st.speed < 1 ? Math.min(3, nh) * 0.03 : 0, now, 0.5);
+  // Hummel fliegt vorbei: an- und abschwellen, etwas tiefer werdend, dann 10–25 s Ruhe
+  const nh = HUM.filter((m) => m.visible).length;
+  if (!(on && st.speed < 1 && nh)) { BUZZ.g.gain.setTargetAtTime(0, now, 0.3); buzzT = Math.max(buzzT, t + 4000); }
+  else if (t > buzzT) {
+    buzzT = t + 10000 + Math.random() * 15000; const g = BUZZ.g.gain, pk = 0.009 * (st.lvl === 'garden' ? 0.6 : 1);
+    g.cancelScheduledValues(now); g.setValueAtTime(g.value, now); g.linearRampToValueAtTime(pk, now + 0.9); g.setValueAtTime(pk, now + 1.9); g.linearRampToValueAtTime(0, now + 3.2);
+    BUZO.forEach((o, i) => { o.frequency.cancelScheduledValues(now); o.frequency.setValueAtTime(152 + i * 5, now); o.frequency.linearRampToValueAtTime(140 + i * 5, now + 3.2); });
+  }
   MOW.g.gain.setTargetAtTime(on && FIG.carry === 'maeher' && FIG.mow && FIG.path.length ? 0.05 : 0, now, 0.15);
 };
 // ---------- Wiese: Gras wächst über die Saison, die Figur mäht und tritt Trampelpfade ----------
@@ -6488,13 +6747,13 @@ const tuftMat = new THREE.MeshLambertMaterial({ vertexColors: true });
 const flowGeo = new THREE.OctahedronGeometry(0.018, 0), flowMat = new THREE.MeshLambertMaterial({});
 const FLC = [0xffffff, 0xf6e27a, 0xb9a3e3, 0xf2a7c3, 0xffffff];
 const meadowBuild = () => {
-  buildGrid(); const bl = blockers(), key = JSON.stringify([LAWN.w, LAWN.d, LAWN.z, bl, PATHR]); if (key === MEAD.key && MEAD.mesh) return; MEAD.key = key;
+  buildGrid(); const bl = blockers(), bd = bareDiscs(Math.floor(st.day)), key = JSON.stringify([LAWN.w, LAWN.d, LAWN.z, bl, PATHR, bd]); if (key === MEAD.key && MEAD.mesh) return; MEAD.key = key;
   const s = MEAD.s; MEAD.x0 = LAWN.x - LAWN.w / 2 + s / 2; MEAD.z0 = LAWN.z - LAWN.d / 2 + s / 2; MEAD.nx = Math.max(1, Math.floor(LAWN.w / s)); MEAD.nz = Math.max(1, Math.floor(LAWN.d / s));
   const N = MEAD.nx * MEAD.nz; MEAD.ok = new Uint8Array(N); MEAD.cut = new Float64Array(N); MEAD.wear = new Float32Array(N); MEAD.jit = new Float32Array(N * 4);
   let r = 11; const rnd = () => { r = (r * 16807) % 2147483647; return r / 2147483647; };
   for (let j = 0; j < MEAD.nz; j++) for (let i = 0; i < MEAD.nx; i++) {
     const q = j * MEAD.nx + i, x = MEAD.x0 + i * s, z = MEAD.z0 + j * s; for (let k = 0; k < 4; k++) MEAD.jit[q * 4 + k] = rnd();
-    MEAD.ok[q] = inLawn(x, z, 0.08) && !onPath(x, z) && !bl.some(([t, bx, bz, a, b]) => (t === 'r' ? Math.abs(x - bx) < a - 0.06 && Math.abs(z - bz) < b - 0.06 : Math.hypot(x - bx, z - bz) < a)) ? 1 : 0;
+    MEAD.ok[q] = inLawn(x, z, 0.08) && !onPath(x, z) && !bl.some(([t, bx, bz, a, b]) => (t === 'r' ? Math.abs(x - bx) < a - 0.06 && Math.abs(z - bz) < b - 0.06 : Math.hypot(x - bx, z - bz) < a)) && !bd.some(([bx, bz, r]) => Math.hypot(x - bx, z - bz) < r) ? 1 : 0;
   }
   // gespeicherten Stand übernehmen, sonst: vor gut einer Woche zuletzt gemäht, mit etwas Streuung
   const now = absDay(), sv = st.meadow; let got = false;
@@ -6670,8 +6929,9 @@ let lifeErr = 0, last = performance.now(), lastSave = performance.now(), lastCal
 const loop = (now) => {
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
   if (anim) { const t = Math.min(1, (now - anim.t0) / anim.dur), e = 1 - Math.pow(1 - t, 3); ['az', 'el', 'ppm', 'tx', 'ty', 'tz'].forEach((k) => { st[k] = anim.from[k] + (anim.to[k] - anim.from[k]) * e; }); if (t >= 1) anim = null; applyCam(); }
-  if (st.speed > 0 && !wDrag) { st.day += st.speed * dt; if (st.day >= 366) { st.day = 1; newYear(); } }
+  if (st.speed > 0 && !wDrag) { st.day += st.speed * dt; if (st.day >= 366) { st.day = 1; holdTime(); newYear(); } }
   if (Math.floor(st.day) !== lastDay && !wDrag) { const first = lastDay < 0; lastDay = Math.floor(st.day); updWheel(); if (st.speed > 0 && !first && tourI < 0) { checkDaily(lastDay); if (isCozy()) czDay(lastDay); } }
+  if (holdSp != null) holdCheck(); pauseTick(); if (objAt) { if (st.lvl !== 'garden' || st.gedit) objClose(); else objPlace(); }
   refresh(); try { czFrame(); } catch (e) { if (!czErr++) console.error(e); }
   if (now - lastSave > 5000) { lastSave = now; save(); }
   if (st.realCal && now - lastCal > 30000) { lastCal = now; syncCal(false); }
@@ -6690,7 +6950,7 @@ $('#mStrip').setAttribute('aria-pressed', st.strip);
 if (st.roots) setMode('roots', true); if (st.sun) setMode('sun', true); if (st.soil) setMode('soil', true); if (st.water) setMode('water', true); if (st.health) setMode('health', true);
 const setWheelMin = (on) => { st.wheelMin = on; const s = $('#secTime'), b = $('#wheelTog'); s.classList.toggle('min', on); b.setAttribute('aria-expanded', !on); b.setAttribute('aria-label', on ? 'Jahresrad zeigen' : 'Jahresrad einklappen'); layoutBars(); };
 $('#wheelTog').onclick = () => { setWheelMin(!st.wheelMin); save(); }; if (st.wheelMin) setWheelMin(true);
-$('#brushOff').onclick = () => { st.brush = null; updBrushBar(); renderPanel(); }; $('#brushRow').onclick = () => czRow(); updBrushBar();
+$('#brushOff').onclick = () => { st.brush = null; updBrushBar(); renderPanel(); }; $('#placeGo').onclick = () => treePlaceGo(); $('#placeOff').onclick = () => treePlaceEnd(); $('#brushRow').onclick = () => czRow(); $('#brushAll').onclick = () => czBedAll(); $('#pausePill').onclick = () => setSpeed(st.realCal ? REALSPEED : 0.05); updBrushBar();
 document.querySelectorAll('.tempo button').forEach((x) => x.setAttribute('aria-pressed', +x.dataset.s === st.speed));
 requestAnimationFrame(loop);
 if (gardReset) { save(); setTimeout(() => toast('Neuer Standardgarten: dein Garten wurde einmalig auf die neue Vorlage gesetzt. Tagebuch, Ziele und Figur bleiben.'), 600); }
@@ -6738,10 +6998,15 @@ window.__api = {
   modelData: () => JSON.stringify({ gard: packGarden(), acts: ACTS, tacts: TACTS, autoWater, carry: CARRY, hist: HIST, jour: JOUR, year: st.year, done: st.done, vpick: st.vpick, rotNext: st.rotNext || null, heap0: st.heap0 || null, seeds: st.seeds, reiser: st.reiser, goals: Object.keys(st.goals).sort() }),
   simHash: () => { let h = 2166136261; const add = (v) => { const s = Number.isFinite(v) ? v.toFixed(6) : String(v); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } }; Object.keys(SIM).sort().forEach((k) => { const a = SIM[k]; if (a && a.length && typeof a[0] === 'number') a.forEach(add); }); cells.forEach((c) => { ['yf', 'ns', 'ws', 'hs', 'vig'].forEach((k) => { const a = c[k]; if (a && a.length) Array.from(a).forEach(add); }); }); if (SIM.heap) ['mat', 'raw'].forEach((k) => SIM.heap[k].forEach(add)); Object.keys(TSIM).sort().forEach((k) => { const r = TSIM[k]; add(r.kg); add(JSON.stringify(r.end)); Array.from(r.leaf).forEach(add); Array.from(r.ws).forEach(add); r.grp.forEach((q) => { add(q.kg); add(q.F); }); }); return h.toString(16); },
   // Obstbäume: Zugriff für Tests (Modell und Befehle, keine Modusschalter)
-  tx: (f) => f({ get TSIM() { return TSIM; }, get GARD() { return GARD; }, get TACTS() { return TACTS; }, get WX() { return WX; }, set WX(w) { WX = w; }, st, treeYear, treesRun, treePreview, treeProject, pruneSuggest, treeTasks, treeCan, wxYear, genWX, runSim, sortOf, ulOf, OBST, OSORT, OUL, selectTree, renderPanel, bedLight, BEDS, cells, get SIM() { return SIM; }, fruitTo, treeStage, treeMood }),
+  tx: (f) => f({ get TSIM() { return TSIM; }, get ACTS() { return ACTS; }, get GARD() { return GARD; }, get TACTS() { return TACTS; }, get WX() { return WX; }, set WX(w) { WX = w; }, st, treeYear, treesRun, treePreview, treeProject, pruneSuggest, treeTasks, treeCan, wxYear, genWX, runSim, sortOf, ulOf, OBST, OSORT, OUL, selectTree, renderPanel, bedLight, BEDS, cells, get SIM() { return SIM; }, fruitTo, treeStage, treeMood, phaseOf }),
   // Cozy-Einstieg und Spielspaß: Bildschirmpunkte von Beeten und Feldern, Stimmung, neuer Tag (für Tests)
   bedXY: (n) => { const b = BEDS[n], [x, y] = proj(b.x, b.h, b.z), r = stageEl.getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; },
   cellXY: (k) => { const c = cells[k], [x, y] = proj(c.x, c.b.h + 0.08, c.z), r = stageEl.getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; },
+  // was gerade als Zustand gezeichnet ist (Vlies, Baumscheibe, Gürtel; für Tests)
+  states: () => stG.children.map((m) => m.userData),
+  objAt: (sx, sy) => { const r = stageEl.getBoundingClientRect(), h = objPick(sx - r.left, sy - r.top); return { hit: h && h.k, lvl: st.lvl, gedit: !!st.gedit, brush: st.brush, open: !!objAt, fauna: faunaTap.length }; },
+  // Baum pflanzen: freie Plätze, Bildschirmpunkt zu einem Gartenpunkt (für Tests)
+  treeSpots: () => (treePlace ? treeSpots(treePlace.art, treePlace.ul) : []), xyOf: (x, z, y) => { const [sx, sy] = proj(x, y || 0, z), r = stageEl.getBoundingClientRect(); return { x: sx + r.left, y: sy + r.top }; },
   focus: (n, k) => focusBed(n, k), urgent: () => czTasks(Math.floor(st.day)).filter(czUrgent).map((t) => t.line),
   mood: (k) => moodOf(cells[k], st.day).k, rg: () => rgList(Math.floor(st.day)), moments: (d) => momentsOf(d), rotFree: (x, b) => { const c = rotFree(x, Math.floor(st.day), b == null ? undefined : BEDS[b]); return c ? c.k : null; }, rot: (k, x) => rotOf(cells[k], x, st.year)[1], czNewDay: (d) => czNewDay(d), nbPick: (a, b) => nbPick(a, b), rcp: () => Object.keys(st.rcp),
   open: (k) => ACT[k] && ACT[k](), reset: () => { store && store.removeItem(SKEY); }

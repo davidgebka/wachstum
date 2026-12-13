@@ -1,0 +1,65 @@
+// ---------- Antippen im Garten: Komposthaufen, Regentonne und Schuppen öffnen ein kleines Menü am Objekt ----------
+// Was das Modell schon kann, läuft über dieselben Wege wie die Aufgaben (czRun in Cozy, CMD.task in der Planung),
+// damit beide Modi gleich rechnen. Weitere Objekte (Vogelscheuche …) hängen sich über OBJX an.
+const objEl = $('#objMenu');
+let objAt = null; // { k, o: Object3D, y }
+const OBJX = []; // weitere antippbare Objekte: { k, mesh: () => Object3D|null, title, info, acts }
+const objCands = () => [[heap, 'heap'], [barrel, 'tonne'], [barrelTop, 'tonne'], [shedG, 'shed']]
+  .concat(GARD.heap2 ? [[heap2, 'heap2']] : []).concat(GARD.tank2 ? [[barrel2, 'tonne'], [barrelTop2, 'tonne']] : [])
+  .concat(OBJX.map((x) => [x.mesh(), x.k]).filter((r) => r[0] && r[0].visible));
+const objPick = (sx, sy) => {
+  const ndc = new THREE.Vector2(sx / vp.w * 2 - 1, -(sy / vp.h) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cam);
+  let best = null; objCands().forEach(([o, k]) => { const h = rc.intersectObject(o, true)[0]; if (h && (!best || h.distance < best.d)) best = { d: h.distance, k, o }; });
+  return best;
+};
+// Aufgaben, die gerade zu diesem Objekt gehören (Umsetzen, Tonne leeren, Riss flicken)
+const OBJTASK = { heap: ['turn'], heap2: ['turn'], tonne: ['empty', 'mend'] };
+const objTasks = (k, d) => (OBJTASK[k] ? czTasksAll(d).filter((t) => OBJTASK[k].includes(t.act)) : []);
+const objDef = (k) => {
+  const d = Math.floor(st.day), q = dI(d), cz = isCozy(), turned = ACTS.some((e) => e.t === 'turn' && (e.y || Y0) === st.year);
+  if (k === 'heap' || k === 'heap2') {
+    const raw = SIM.heap ? Math.round(SIM.heap.raw[q]) : 0, mat = Math.round(heapLeft(d));
+    return { t: 'Komposthaufen', i: 'Reifer Kompost: ' + heapWord(d) + ' (' + mat + ' l). Noch in der Rotte: ' + raw + ' l.' + (turned ? ' In diesem Jahr schon umgesetzt.' : ''),
+      a: [cz ? ['comp', 'Kompost auf ein Beet', mat > 0] : null, !turned ? ['turn', 'Umsetzen (die Rotte geht schneller)', true] : null].concat(typeof grassActs === 'function' ? grassActs(k) : []).filter(Boolean) };
+  }
+  if (k === 'tonne') {
+    const v = Math.round(SIM.tank[q]), cap = Math.round(SIM.cap ? SIM.cap[q] : TANK);
+    return { t: GARD.tank2 ? 'Regentonnen' : 'Regentonne', i: tankWord(d)[0].toUpperCase() + tankWord(d).slice(1) + ': ' + v + ' von ' + cap + ' l.' + (GARD.crack ? ' Die Tonne hat einen Frostriss.' : ''),
+      a: [cz ? ['water', 'Gießkanne füllen', v > 5] : null, ['tank2', GARD.tank2 ? 'Zweite Tonne abbauen' : 'Zweite Tonne aufstellen', true]].filter(Boolean) };
+  }
+  if (k === 'shed') {
+    return { t: 'Schuppen', i: 'Hier liegen Gießkanne, Kompostgabel, Mäher, Leiter und Saatgut.',
+      a: [cz && MEAD.mesh && !FIG.mow ? ['mow', 'Rasen mähen', true] : null, GARD.trees.length < 6 ? ['tree', 'Obstbaum pflanzen', true] : null].concat(typeof shedActs === 'function' ? shedActs() : []).filter(Boolean) };
+  }
+  const x = OBJX.find((o) => o.k === k); return x ? x.def() : null;
+};
+const objRender = () => {
+  if (!objAt) { objEl.hidden = true; return; }
+  const df = objDef(objAt.k); if (!df) { objClose(); return; }
+  const d = Math.floor(st.day), ts = objTasks(objAt.k, d);
+  objEl.innerHTML = '<div class="omHead"><b>' + esc(df.t) + '</b><button class="omX" data-o="x" aria-label="Schließen">×</button></div><p>' + esc(df.i) + '</p>'
+    + ts.map((t) => '<button class="omB need" data-o="task" data-k="' + esc(t.key) + '">' + esc(t.line) + '</button>').join('')
+    + df.a.map(([a, txt, on]) => '<button class="omB" data-o="' + a + '"' + (on ? '' : ' disabled') + '>' + esc(txt) + '</button>').join('');
+  objEl.hidden = false; objPlace();
+};
+const objPlace = () => {
+  if (!objAt) return; const p = new THREE.Vector3(); new THREE.Box3().setFromObject(objAt.o).getCenter(p);
+  const top = new THREE.Box3().setFromObject(objAt.o).max.y, [sx, sy] = proj(p.x, top + 0.05, p.z);
+  const w = objEl.offsetWidth || 240, h = objEl.offsetHeight || 120;
+  objEl.style.left = Math.max(8, Math.min(vp.w - w - 8, sx - w / 2)) + 'px'; objEl.style.top = Math.max(8, Math.min(vp.h - h - 8, sy - h - 12)) + 'px';
+};
+const objOpen = (k, o) => { objAt = { k, o }; objRender(); };
+const objClose = () => { objAt = null; objEl.hidden = true; };
+// Tipp in den Garten: ein Objekt getroffen?
+const objTap = (sx, sy) => { if (st.lvl !== 'garden' || st.brush || st.gedit) return false; const hit = objPick(sx, sy); if (!hit) { if (objAt) { objClose(); return true; } return false; } objOpen(hit.k, hit.k === 'tonne' ? barrel : hit.o === heap2 ? heap2 : hit.o); return true; };
+objEl.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-o]'); if (!b || b.disabled || !objAt) return; const a = b.dataset.o, k = objAt.k, d = Math.floor(st.day);
+  if (a === 'x') { objClose(); return; }
+  if (a === 'task') { const t = czTasksAll(d).find((x) => x.key === b.dataset.k); objClose(); if (!t) return; if (isCozy()) czRun(t); else CMD.task(t.key, t.t || t.line, t.b >= 0 ? BEDS[t.b].id : '', t.act); renderPanel(); return; }
+  if (a === 'turn') { objClose(); CMD.turnHeap(); if (isCozy()) figDo(heapSpot(), 'kneel', LINE.turn || sayV('done'), heart, 'turn'); toast('Umgesetzt: Der Haufen bekommt Luft, die Rotte geht schneller.'); renderPanel(); return; }
+  if (a === 'comp' || a === 'water') { objClose(); toolArm = a; toolMark(); say(a === 'water' ? 'Welches Beet soll Wasser bekommen? Tippe darauf.' : 'Welches Beet bekommt Kompost? Tippe darauf.'); return; }
+  if (a === 'tank2') { objClose(); CMD.tank2(); toast(GARD.tank2 ? 'Die zweite Tonne steht. Sie fängt doppelt so viel Regen auf.' : 'Die zweite Tonne ist abgebaut.'); renderPanel(); return; }
+  if (a === 'mow') { objClose(); if (startMow()) renderPanel(); return; }
+  if (a === 'tree') { objClose(); if (isCozy()) czTreeShop(); else treePlaceStart(pArt, pV, pUl); return; }
+  const x = OBJX.find((o) => o.k === k); if (x && x.run) { x.run(a); objRender(); }
+});

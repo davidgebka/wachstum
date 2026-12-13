@@ -33,9 +33,14 @@ const updTitle = () => {
   if (st.lvl === 'plant') h += '<i>›</i><span>' + (p ? nmK(p.k) : c.mulch ? 'Mulch' : 'frei') + '</span>';
   const tr = st.lvl === 'garden' ? treeSel() : null; if (tr) h += '<i>›</i><span>' + esc(treeShort(tr)) + '</span>';
   if (h !== lastCrumbs) { $('#crumbs').innerHTML = h; lastCrumbs = h; }
+  // deutlicher Weg zurück: in jeder herangezoomten Ansicht und bei einem gewählten Baum
+  $('#backG').hidden = st.lvl === 'garden' && !tr;
   $('#title').textContent = tr ? treeName(tr) : st.lvl === 'garden' ? (GARD.name || 'Unser Garten') : b.name;
   updDate(); layoutBars();
 };
+$('#backG').onclick = () => goGarden();
+// Esc: erst Samentüten oder Samentüte weglegen, dann zurück zum Garten
+addEventListener('keydown', (e) => { if (e.key !== 'Escape' || dlg.open || tourI >= 0 || /INPUT|SELECT|TEXTAREA/.test((document.activeElement || {}).tagName)) return; if (treePlace) treePlaceEnd(); else if (czPick) { czPick = false; renderPanel(); } else if (st.brush) { st.brush = null; updBrushBar(); renderPanel(); } else if (st.lvl !== 'garden' || treeSel()) goGarden(); });
 $('#crumbs').addEventListener('click', (e) => { const g = e.target.closest('button'); if (!g) return; if (g.dataset.go === 'garden') goGarden(); else focusBed(st.bed); });
 const updDate = () => {
   const d = Math.floor(st.day), [dd, m] = dm(d), b = BEDS[st.bed];
@@ -127,6 +132,7 @@ const renderGarden = (d) => {
   h += fcStrip(d);
   h += '<div style="display:flex;flex-direction:column;gap:8px">';
   h += treeRows(d);
+  if (GARD.trees.length < 6) h += '<button class="btn ghost" data-act="addTree">+ Obstbaum pflanzen' + (treePlantTime(d) ? ' (jetzt ist Pflanzzeit)' : '') + '</button>';
   BEDS.forEach((b) => {
     const cr = cropsIn(b.cells, d), lt = b.cells.reduce((s, c) => s + c.rl[dI(d)], 0) / b.cells.length;
     h += '<button class="bedRow" data-act="bed" data-bed="' + b.n + '"><b>' + esc(b.name) + '</b><span class="crops">' + (cr.length ? cr.map(([n, col]) => '<span><i style="background:' + col + '"></i>' + n + '</span>').join('') : 'gerade leer') + '</span><span class="yl">' + (d === tod() ? 'Ernte bis heute ' : 'Ernte bis ' + fmt(d) + (isFut(d) ? ' (Prognose) ' : ' ')) + kg(bandAt(b.cells, d)[1]) + ' kg'
@@ -325,6 +331,7 @@ ACT.taskDone = (el) => CMD.task(el.dataset.k, el.dataset.t, el.dataset.b, el.dat
 ACT.nextYear = () => newYear(); ACT.fleece = () => addAct('fleece'); ACT.comp = () => addAct('comp'); ACT.water = () => addAct('water'); ACT.leaf = () => addAct('leaf'); ACT.slug = () => addAct('slug'); ACT.spray = () => addAct('spray'); ACT.poop = () => addAct('poop'); ACT.sound = toggleSound; ACT.turnheap = () => { CMD.turnHeap(); toast('Kompost umgesetzt: rottet dieses Jahr schneller'); };
 const resim = () => { runSim(); refresh(true); scheduleThumbs(); save(); };
 $('#secPlant').addEventListener('change', (e) => { const el = e.target.closest('select[data-act]'); if (el && ACT[el.dataset.act]) ACT[el.dataset.act](el); });
+$('#seedSheet').addEventListener('click', (e) => { const el = e.target.closest('[data-act]'); if (!el || el.disabled) return; const f = ACT[el.dataset.act]; if (f) f(el); });
 $('#secPlant').addEventListener('click', (e) => { const el = e.target.closest('[data-act]'); if (!el || el.disabled || el.tagName === 'SELECT') return; const f = ACT[el.dataset.act]; if (f) f(el); });
 // In der Aufgabenliste auf eine Aufgabe zeigen (Maus, Tastatur) oder sie antippen: ihr Beet, Baum oder die Tonne bleibt kräftig, der Rest wird blasser
 const taskTarget = (li) => {
@@ -344,7 +351,7 @@ const renderPanel = () => {
   const d = Math.floor(st.day), sec = $('#secPlant'), top = sec.scrollTop;
   const tr = st.lvl === 'garden' && !st.gedit ? treeSel() : null;
   sec.innerHTML = tr ? (isCozy() ? czTree(tr, d) : renderTree(tr, d)) : isCozy() ? czPanel(d) : st.lvl === 'garden' ? renderGarden(d) : renderPlant(cells[st.sel], d);
-  sec.scrollTop = top;
+  sec.scrollTop = top; seedSheet();
   if (isCozy() || tr) return;
   bindHarvest(); if (st.gedit) bindGardenEditor();
 };

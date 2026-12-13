@@ -41,3 +41,24 @@ test('Handy im Cozy-Modus: Panel, Jahreszeiten, Figuren-Editor passen', async ({
   expect(await page.evaluate(() => window.__st.speed)).toBe(1);
   expect(errors).toEqual([]);
 });
+
+test('Handy: Säen ohne Scrollen, Samentüten und Leiste im Bild', async ({ page }) => {
+  const errors = await open(page, { keepTour: true });
+  await page.click('.tourPick [data-m=cozy]');
+  await page.click('.tourPick [data-g=take]');
+  await page.waitForTimeout(300);
+  await page.evaluate(() => { window.__st.wAsk = 1; const x = document.querySelector('#coachX'); if (x) x.click(); });
+  const f = await page.evaluate(() => window.__api.tx((o) => { const d = Math.floor(window.__st.day); const c = o.cells.find((c) => !o.phaseOf(c, d)); return { k: c.k, b: c.b.n }; }));
+  await page.evaluate((f) => window.__api.focus(f.b, f.k), f);
+  await page.waitForTimeout(500);
+  await page.locator('[data-act=czPick]').scrollIntoViewIfNeeded();
+  await page.click('[data-act=czPick]');
+  const vp = page.viewportSize();
+  const inView = async (sel) => { const b = await page.locator(sel).first().boundingBox(); return b && b.y >= 0 && b.y + b.height <= vp.height && b.x >= 0 && b.x + b.width <= vp.width + 1; };
+  expect(await inView('#seedSheet .pk')).toBe(true);
+  expect(await inView('#seedSheet .ssX')).toBe(true);
+  await page.locator('#seedSheet .pk').first().click();
+  for (const s of ['#brushRow', '#brushAll', '#brushOff']) expect(await inView(s)).toBe(true);
+  expect(await inView('#backG')).toBe(true);
+  expect(errors).toEqual([]);
+});

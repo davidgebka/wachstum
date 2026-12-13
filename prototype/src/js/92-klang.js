@@ -93,11 +93,11 @@ const meow = () => { // Miau: Sägezahn durch zwei Formantfilter, die sich von �
   g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.09, t + 0.06); g.gain.setValueAtTime(0.09, t + dur * 0.6); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   o.connect(a); o.connect(b); a.connect(mix); b.connect(mix); mix.connect(g); g.connect(AMB); o.start(t); o.stop(t + dur + 0.05);
 };
-// Dauergeräusche: Hummelsummen (je nach Zahl sichtbarer Hummeln) und das Schnurren des Spindelmähers
-let BUZZ = null, MOW = null;
+// Dauergeräusche: das Schnurren des Spindelmähers. Hummeln summen nur kurz, wenn eine vorbeifliegt (leise, weich, mit Pausen).
+let BUZZ = null, MOW = null, buzzT = 0, BUZO = [];
 const klLoops = () => {
   const mk = (type, f, mod, depth) => { const g = AC.createGain(); g.gain.value = 0; g.connect(AMB); const lfo = AC.createOscillator(), lg = AC.createGain(); lfo.frequency.value = mod; lg.gain.value = depth; lfo.connect(lg); const v = AC.createGain(); v.gain.value = 1 - depth; lg.connect(v.gain); v.connect(g); lfo.start(); return { g, v }; };
-  BUZZ = mk('saw', 0, 5.5, 0.4); [182, 193].forEach((f) => { const o = AC.createOscillator(), bp = AC.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.value = f; bp.type = 'bandpass'; bp.frequency.value = 420; bp.Q.value = 1.6; o.connect(bp); bp.connect(BUZZ.v); o.start(); });
+  BUZZ = mk('tri', 0, 3.2, 0.35); BUZO = [148, 153].map((f) => { const o = AC.createOscillator(), lp = AC.createBiquadFilter(); o.type = 'triangle'; o.frequency.value = f; lp.type = 'lowpass'; lp.frequency.value = 520; lp.Q.value = 0.5; o.connect(lp); lp.connect(BUZZ.v); o.start(); return o; });
   MOW = mk('n', 0, 17, 0.6); const s = AC.createBufferSource(), bp = AC.createBiquadFilter(); s.buffer = NOISE; s.loop = true; bp.type = 'bandpass'; bp.frequency.value = 2300; bp.Q.value = 2; s.connect(bp); bp.connect(MOW.v); s.start();
 };
 // ---- Arbeitsgeräusche ----
@@ -122,6 +122,13 @@ const klangTick = (t) => {
   const on = st.sound && !document.hidden && isCozy(), now = AC.currentTime;
   const cv = CAT.m.visible; if (cv && !catVis) catT = t + 2500 + Math.random() * 4000; catVis = cv;
   if (on && cv && t > catT && st.speed < 1) { catT = t + 20000 + Math.random() * 30000; meow(); }
-  const nh = HUM.filter((m) => m.visible).length; BUZZ.g.gain.setTargetAtTime(on && st.speed < 1 ? Math.min(3, nh) * 0.03 : 0, now, 0.5);
+  // Hummel fliegt vorbei: an- und abschwellen, etwas tiefer werdend, dann 10–25 s Ruhe
+  const nh = HUM.filter((m) => m.visible).length;
+  if (!(on && st.speed < 1 && nh)) { BUZZ.g.gain.setTargetAtTime(0, now, 0.3); buzzT = Math.max(buzzT, t + 4000); }
+  else if (t > buzzT) {
+    buzzT = t + 10000 + Math.random() * 15000; const g = BUZZ.g.gain, pk = 0.009 * (st.lvl === 'garden' ? 0.6 : 1);
+    g.cancelScheduledValues(now); g.setValueAtTime(g.value, now); g.linearRampToValueAtTime(pk, now + 0.9); g.setValueAtTime(pk, now + 1.9); g.linearRampToValueAtTime(0, now + 3.2);
+    BUZO.forEach((o, i) => { o.frequency.cancelScheduledValues(now); o.frequency.setValueAtTime(152 + i * 5, now); o.frequency.linearRampToValueAtTime(140 + i * 5, now + 3.2); });
+  }
   MOW.g.gain.setTargetAtTime(on && FIG.carry === 'maeher' && FIG.mow && FIG.path.length ? 0.05 : 0, now, 0.15);
 };

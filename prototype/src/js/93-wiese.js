@@ -21,13 +21,13 @@ const tuftMat = new THREE.MeshLambertMaterial({ vertexColors: true });
 const flowGeo = new THREE.OctahedronGeometry(0.018, 0), flowMat = new THREE.MeshLambertMaterial({});
 const FLC = [0xffffff, 0xf6e27a, 0xb9a3e3, 0xf2a7c3, 0xffffff];
 const meadowBuild = () => {
-  buildGrid(); const bl = blockers(), key = JSON.stringify([LAWN.w, LAWN.d, LAWN.z, bl, PATHR]); if (key === MEAD.key && MEAD.mesh) return; MEAD.key = key;
+  buildGrid(); const bl = blockers(), bd = bareDiscs(Math.floor(st.day)), key = JSON.stringify([LAWN.w, LAWN.d, LAWN.z, bl, PATHR, bd]); if (key === MEAD.key && MEAD.mesh) return; MEAD.key = key;
   const s = MEAD.s; MEAD.x0 = LAWN.x - LAWN.w / 2 + s / 2; MEAD.z0 = LAWN.z - LAWN.d / 2 + s / 2; MEAD.nx = Math.max(1, Math.floor(LAWN.w / s)); MEAD.nz = Math.max(1, Math.floor(LAWN.d / s));
   const N = MEAD.nx * MEAD.nz; MEAD.ok = new Uint8Array(N); MEAD.cut = new Float64Array(N); MEAD.wear = new Float32Array(N); MEAD.jit = new Float32Array(N * 4);
   let r = 11; const rnd = () => { r = (r * 16807) % 2147483647; return r / 2147483647; };
   for (let j = 0; j < MEAD.nz; j++) for (let i = 0; i < MEAD.nx; i++) {
     const q = j * MEAD.nx + i, x = MEAD.x0 + i * s, z = MEAD.z0 + j * s; for (let k = 0; k < 4; k++) MEAD.jit[q * 4 + k] = rnd();
-    MEAD.ok[q] = inLawn(x, z, 0.08) && !onPath(x, z) && !bl.some(([t, bx, bz, a, b]) => (t === 'r' ? Math.abs(x - bx) < a - 0.06 && Math.abs(z - bz) < b - 0.06 : Math.hypot(x - bx, z - bz) < a)) ? 1 : 0;
+    MEAD.ok[q] = inLawn(x, z, 0.08) && !onPath(x, z) && !bl.some(([t, bx, bz, a, b]) => (t === 'r' ? Math.abs(x - bx) < a - 0.06 && Math.abs(z - bz) < b - 0.06 : Math.hypot(x - bx, z - bz) < a)) && !bd.some(([bx, bz, r]) => Math.hypot(x - bx, z - bz) < r) ? 1 : 0;
   }
   // gespeicherten Stand übernehmen, sonst: vor gut einer Woche zuletzt gemäht, mit etwas Streuung
   const now = absDay(), sv = st.meadow; let got = false;

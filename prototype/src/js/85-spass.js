@@ -119,7 +119,7 @@ const momTell = (m) => { if (m && m.length) setTimeout(() => toast('Inzwischen: 
 const czWaterNew = (d) => {
   if (st.wAsk || !autoWater || st.guide != null || dlg.open || d <= NSTART + 1 || !SIM) return;
   const a = dI(d), b = dI(d - 1);
-  if (SIM.tap[a] + SIM.from[a] - SIM.tap[b] - SIM.from[b] > 0.5) { st.wAsk = 1; save(); czSkip = null; setSpeed(0); czWaterAsk(true); }
+  if (SIM.tap[a] + SIM.from[a] - SIM.tap[b] - SIM.from[b] > 0.5) { st.wAsk = 1; save(); holdTime(); czWaterAsk(true); }
 };
 
 // ---------- Werkzeuge im Garten: Gießkanne und Kompost auf ein Beet ziehen oder antippen ----------

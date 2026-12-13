@@ -90,27 +90,36 @@ ACT.variety = (el) => CMD.variety(st.sel, +el.dataset.i, el.value || undefined);
 ACT.edmode = (el) => { st.edMode = el.dataset.m; refresh(true); };
 ACT.brush = (el) => { st.brush = st.brush === el.dataset.ch ? null : el.dataset.ch; refresh(true); updBrushBar(); };
 ACT.undo = () => undo();
-const czFree = (c, d) => !phaseOf(c, d) && !c.plan.some((q) => q.a > d);
+// frei ist, was im Bild leer aussieht: nichts wächst gerade. Eine nur geplante spätere Pflanzung wird ersetzt, wie beim Säen über das Panel.
+const czFree = (c, d) => !phaseOf(c, d);
 const paintCell = (c, pt) => {
-  if (pt.done.has(c)) return; const d = Math.floor(st.day), cz = isCozy();
+  if (pt.done.has(c)) return 'done'; const d = Math.floor(st.day), cz = isCozy();
   // Cozy: die Samentüte sät nur in freie Felder und ab heute, wie „Säen und pflanzen“
-  if (cz && !czFree(c, d)) return;
-  const m = cz ? 'now' : edMode(), pl = newPlanFor(c, st.brush, m, d); if (!pl) return;
+  if (cz && !czFree(c, d)) return 'busy';
+  const m = cz ? 'now' : edMode(), pl = newPlanFor(c, st.brush, m, d); if (!pl) return 'late';
   if (!pt.done.size) pushUndo();
-  pt.done.add(c); setPlan(c, pl, st.brush, m); st.sel = c.k; runSim({ bed: c.b.n }); refresh(true, true);
+  pt.done.add(c); setPlan(c, pl, st.brush, m); if (!pt.many) { st.sel = c.k; runSim({ bed: c.b.n }); refresh(true, true); }
+  return 'ok';
 };
 const paintDone = (pt) => { afterPlan(); goal('pinsel'); if (isCozy()) { goal('plan'); if (pt && pt.done.size) { const c = [...pt.done].pop(); figDo(c, 'kneel', LINE.plant, FX.plant, 'plant'); } } };
 const updBrushBar = () => {
-  const bb = $('#brushBar'); if (!bb) return; bb.style.display = st.brush && st.lvl !== 'garden' ? 'flex' : 'none'; $('#brushRow').hidden = !isCozy();
-  if (st.brush) $('#brushT').textContent = isCozy() ? 'Samentüte ' + nmK(st.brush) + ': über freie Felder ziehen' : 'Pinsel: ' + (st.brush === '.' ? 'Mulch' : nmK(st.brush)) + ' · über Felder ziehen';
+  const bb = $('#brushBar'); if (!bb) return; bb.style.display = st.brush && st.lvl !== 'garden' ? 'flex' : 'none'; $('#brushRow').hidden = $('#brushAll').hidden = !isCozy();
+  if (st.brush) $('#brushT').textContent = isCozy() ? 'Samentüte ' + nmK(st.brush) + ': über freie Felder wischen' : 'Pinsel: ' + (st.brush === '.' ? 'Mulch' : nmK(st.brush)) + ' · über Felder ziehen';
 };
 // Cozy: die ganze Reihe entlang der langen Seite des Beets, nur freie Felder
-const czRow = () => {
-  const c0 = cells[st.sel]; if (!c0 || !st.brush) return 0; const b = c0.b, long = b.nx >= b.nz, pt = { done: new Set() };
-  b.cells.filter((c) => (long ? c.j === c0.j : c.i === c0.i)).forEach((c) => paintCell(c, pt));
-  if (pt.done.size) paintDone(pt); else say('In dieser Reihe ist kein Feld mehr frei.');
-  return pt.done.size;
+// Mehrere Felder auf einmal (Reihe, alle freien Felder): einmal rechnen, dann eine Meldung mit Rückgängig.
+// Passiert nichts, sagt die Meldung warum.
+const czFill = (list, where) => {
+  const x = st.brush; if (!x || !list.length) return 0; const pt = { done: new Set(), many: true }, why = { busy: 0, late: 0 };
+  const d = Math.floor(st.day); list.forEach((c) => { const ph = phaseOf(c, d); if (ph && ph.k === x) return; const r = paintCell(c, pt); if (why[r] != null) why[r]++; });
+  const n = pt.done.size, nm = nmK(x);
+  if (n) { const c = [...pt.done].pop(); st.sel = c.k; runSim({ bed: c.b.n }); refresh(true, true); paintDone(pt); undoToast(nm + ': ' + n + (n === 1 ? ' Feld ' : ' Felder ') + where + (why.busy ? ' (' + why.busy + ' belegt)' : '')); }
+  else if (why.late) toast(nm + ' passt dieses Jahr nicht mehr: ' + (SOWN[x] ? 'Aussaat' : 'Pflanzung') + ' bis ' + fmt(WIN[x][1]) + '.');
+  else toast(where === 'in der Reihe' ? 'In dieser Reihe ist kein Feld mehr frei.' : 'In diesem Beet ist kein Feld mehr frei.');
+  return n;
 };
+const czRow = () => { const c0 = cells[st.sel]; if (!c0) return 0; const b = c0.b, long = b.nx >= b.nz; return czFill(b.cells.filter((c) => (long ? c.j === c0.j : c.i === c0.i)), 'in der Reihe'); };
+const czBedAll = () => { const c0 = cells[st.sel]; if (!c0) return 0; return czFill(c0.b.cells.slice(), 'im Beet'); };
 // ganzen Garten neu anwenden (Laden, Rückgängig, Bearbeiten)
 const applyGarden = (cam) => {
   buildModel(); LAT = locNow().lat * Math.PI / 180; WX = genWX(st.year, GARD.loc);

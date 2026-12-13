@@ -5,7 +5,7 @@
 // Triebwachstum nach Unterlage, Alter, Schnitt und Wasser; Schorf nach Blattnässe (Mills); Wickler nach Wärmesumme;
 // Monilia; Veredlungen. Am Jahresende wird der Endzustand zum neuen Startzustand.
 let TACTS = (HOT.tacts || []).slice();
-const TACT_T = ['cut', 'thin', 'waterT', 'fleeceT', 'band', 'fall', 'rake', 'mumien', 'graft', 'reiser', 'monilia'];
+const TACT_T = ['cut', 'thin', 'waterT', 'fleeceT', 'band', 'fall', 'rake', 'mumien', 'graft', 'reiser', 'monilia', 'disc', 'mulchT'];
 const CUTK = {
   ws: ['Wasserschosse entfernen', 'senkrechte Triebe aus dem Holz; im Winter geschnitten treiben sie neu, im Sommer ausgerissen kaum'],
   comp: ['Konkurrenztrieb entfernen', 'steiler Trieb neben der Mitte: macht die Krone dicht und hoch'],
@@ -134,7 +134,10 @@ const treeYear = (t, o) => {
     // Bienenflug in der Blüte, Monilia-Blütenwetter
     if (d >= bMain - 3 && d <= bMain + 7) { bloomDays++; if (tx >= thr && rain < 2) flyDays++; if (sp.mon === 'bluete' && rain >= 1 && tm >= 8 && tm <= 22) mDays++; }
     // Wasser im Wurzelraum
-    if (age >= 0) { W += rain; const et = wx.et0[d] * sp.kc * leaf * 0.7; W = Math.max(0, W - et * Math.min(1, W / (0.5 * cap))); W = Math.min(W, cap); }
+    // Baumscheibe: Gras unter dem Baum nimmt ihm Wasser. Freigehalten (gejätet, wirkt etwa 8 Wochen) oder gemulcht (die Saison)
+    // verliert der Wurzelraum weniger; bei jungen Bäumen viel, bei alten wenig (Größenordnung aus Versuchen zur Baumstreifenpflege).
+    const disc = discAt(ev, d), dk = disc ? (disc === 'mulchT' ? 0.25 : 0.15) * (0.3 + 0.7 * cl01(1 - (age - 1) / 6)) : 0;
+    if (age >= 0) { W += rain; const et = wx.et0[d] * sp.kc * leaf * 0.7 * (1 - dk); W = Math.max(0, W - et * Math.min(1, W / (0.5 * cap))); W = Math.min(W, cap); }
     const wsd = Math.min(1, W / (0.35 * cap)); R.ws[d] = wsd;
     if (d >= bMain && d <= bMain + 120) { wsF += wsd; wsFn++; }
     // Fruchtansatz nach der Blüte, Junifruchtfall, Ausdünnen
@@ -315,6 +318,8 @@ const treeTasks = (d) => {
   return out;
 };
 // Ist ein Eingriff heute möglich? '' = ja, sonst der Grund (gilt für beide Modi, geprüft im Befehl)
+// Zustand der Baumscheibe an Tag d: 'mulchT' (Mulch bis Ende der Saison), 'disc' (frei, etwa 8 Wochen) oder ''
+const discAt = (ev, d) => { let k = ''; ev.forEach((e) => { if (e.t === 'mulchT' && d >= e.d && d <= 300) k = 'mulchT'; else if (e.t === 'disc' && d >= e.d && d - e.d < 56 && k !== 'mulchT') k = 'disc'; }); return k; };
 const treeCan = (t, tr, o, d) => {
   if (t === 'reiser') { if (!sortArt(o.v)) return 'unbekannte Sorte'; if (!((d >= 330) || d <= 80)) return 'Edelreiser schneidet man im Winter, wenn sie ruhen (Dezember bis März)'; if (tr === 'boerse') return d >= 15 && d <= 80 ? '' : 'Reiserbörsen gibt es von Mitte Januar bis März'; const tt = treeById(tr); return tt && tt.s.G.some((g) => g.v === o.v && g.L > 0.2) ? '' : 'Dieser Baum trägt die Sorte nicht'; }
   const tree = treeById(tr); if (!tree) return 'kein Baum'; const r = TSIM[tr], bb = r ? r.bb : 90, bl = r ? r.bloom : 120, sp = OBST[tree.art];
@@ -327,6 +332,8 @@ const treeCan = (t, tr, o, d) => {
   if (t === 'mumien') return sp.mon === 'frucht' && (d >= 300 || d <= 90) ? '' : 'Fruchtmumien holt man im Winter heraus';
   if (t === 'monilia') return sp.mon === 'bluete' && d > bl && d <= bl + 60 ? '' : 'nur nach der Blüte, bei Monilia';
   if (t === 'waterT') return d >= 80 && d <= 300 ? '' : 'im Winter braucht der Baum kein Wasser';
+  if (t === 'disc') return d >= 75 && d <= 280 ? (discAt(TACTS.filter((e) => e.tr === tr && e.y === st.year), d) ? 'die Baumscheibe ist schon frei' : '') : 'Gras und Kräuter wachsen jetzt nicht';
+  if (t === 'mulchT') return d >= 90 && d <= 260 ? (discAt(TACTS.filter((e) => e.tr === tr && e.y === st.year), d) === 'mulchT' ? 'die Baumscheibe ist schon gemulcht' : '') : 'Mulch bringt man von April bis September aus';
   if (t === 'graft') {
     const m = GRAFTM[o.k], g = tree.s.G[o.g], v = sortOf(tree.art, o.v); if (!m || !g || o.g < 0 || !v || v.id !== o.v) return 'unvollständig'; if (sortArt(o.v) !== tree.art) return 'nur dieselbe Obstart lässt sich aufveredeln';
     const w = graftWin(o.k, bb); if (d < w[0] || d > w[1]) return m[0] + ': ' + m[2];

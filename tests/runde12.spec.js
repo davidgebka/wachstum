@@ -1,0 +1,251 @@
+// Runde 12 (Roadmap Phase 0–4): Reihe säen, Zeit läuft nach Dialogen weiter, leiseres Summen, …
+const { test, expect } = require('@playwright/test');
+const { open } = require('./helpers');
+
+// Cozy mit dem übernommenen Garten (Mitte Mai, Beete bepflanzt, einiges erst geplant)
+const startTake = async (page) => {
+  const errors = await open(page, { keepTour: true });
+  await page.waitForSelector('.tourPick [data-m=cozy]');
+  await page.click('.tourPick [data-m=cozy]');
+  await page.click('.tourPick [data-g=take]');
+  await page.waitForTimeout(300);
+  await page.evaluate(() => { window.__st.wAsk = 1; if (document.querySelector('#coachX')) document.querySelector('#coachX').click(); });
+  return errors;
+};
+const play = (page) => page.click('.czTempo [data-cs="0.05"]');
+const speed = (page) => page.evaluate(() => window.__st.speed);
+// ein Feld wählen, auf dem nichts wächst, aber später etwas geplant ist
+const plannedFree = (page) => page.evaluate(() => window.__api.tx((o) => { const d = Math.floor(window.__st.day); const c = o.cells.find((c) => !o.phaseOf(c, d) && c.plan.some((p) => p.a > d)); return c ? { k: c.k, b: c.b.n } : null; }));
+
+test('Ganze Reihe sät auch dort, wo nur etwas geplant war, und meldet, was passiert ist', async ({ page }) => {
+  const errors = await startTake(page);
+  const f = await plannedFree(page);
+  expect(f).toBeTruthy();
+  await page.evaluate((f) => window.__api.focus(f.b, f.k), f);
+  await page.waitForTimeout(500);
+  await page.click('[data-act=czPick]');
+  const ch = await page.locator('.pk[data-ch]').first().getAttribute('data-ch');
+  await page.locator('.pk[data-ch]').first().click();
+  await expect(page.locator('#brushBar')).toBeVisible();
+  await page.click('#brushRow');
+  const row = await page.evaluate((ch) => window.__api.tx((o) => { const d = Math.floor(window.__st.day), c0 = o.cells[window.__st.sel], b = c0.b, long = b.nx >= b.nz; return b.cells.filter((c) => (long ? c.j === c0.j : c.i === c0.i)).map((c) => { const p = o.phaseOf(c, d); return p ? p.k : '-'; }); }), ch);
+  expect(row.includes('-')).toBe(false);
+  // alle Felder der Reihe, die frei aussahen, tragen jetzt die gewählte Kultur
+  expect(row.filter((k) => k === ch).length).toBeGreaterThan(2);
+  await expect(page.locator('#toast')).toContainText('in der Reihe');
+  await expect(page.locator('#toast')).toContainText('Rückgängig');
+  // noch einmal: nichts mehr frei, und das wird gesagt
+  await page.click('#toast button');
+  await page.waitForTimeout(300);
+  await page.click('#brushRow'); await page.waitForTimeout(100); await page.click('#brushRow');
+  await expect(page.locator('#toast')).toContainText('kein Feld mehr frei');
+  expect(errors).toEqual([]);
+});
+
+test('Alle freien Felder im Beet auf einmal', async ({ page }) => {
+  const errors = await startTake(page);
+  const f = await plannedFree(page);
+  await page.evaluate((f) => window.__api.focus(f.b, f.k), f);
+  await page.waitForTimeout(500);
+  await page.click('[data-act=czPick]');
+  await page.locator('.pk[data-ch]').first().click();
+  await page.click('#brushAll');
+  const free = await page.evaluate((b) => window.__api.tx((o) => { const d = Math.floor(window.__st.day); return o.BEDS[b].cells.filter((c) => !o.phaseOf(c, d)).length; }), f.b);
+  expect(free).toBe(0);
+  await expect(page.locator('#toast')).toContainText('im Beet');
+  expect(errors).toEqual([]);
+});
+
+test('Nach den Samentüten läuft die Zeit weiter; eine eigene Pause bleibt', async ({ page }) => {
+  const errors = await startTake(page);
+  const f = await plannedFree(page);
+  await page.evaluate((f) => window.__api.focus(f.b, f.k), f);
+  await page.waitForTimeout(500);
+  await play(page);
+  expect(await speed(page)).toBe(0.05);
+  // Tüten öffnen hält an, Zuklappen lässt weiterlaufen
+  await page.click('[data-act=czPick]');
+  expect(await speed(page)).toBe(0);
+  await expect(page.locator('#pausePill')).toBeHidden();
+  await page.click('[data-act=czPick]');
+  await page.waitForTimeout(100);
+  expect(await speed(page)).toBe(0.05);
+  // säen: solange die Samentüte in der Hand ist, steht die Zeit; „Fertig“ lässt sie weiterlaufen
+  await page.click('[data-act=czPick]');
+  await page.locator('.pk[data-ch]').first().click();
+  await page.waitForTimeout(100);
+  expect(await speed(page)).toBe(0);
+  await page.click('#brushOff');
+  await page.waitForTimeout(100);
+  expect(await speed(page)).toBe(0.05);
+  // selbst auf Pause gestellt: bleibt Pause, und das ist zu sehen
+  await page.click('.czTempo [data-cs="0"]');
+  await page.click('[data-act=czPick]');
+  await page.click('[data-act=czPick]');
+  await page.waitForTimeout(100);
+  expect(await speed(page)).toBe(0);
+  await expect(page.locator('#pausePill')).toBeVisible();
+  await page.click('#pausePill');
+  expect(await speed(page)).toBe(0.05);
+  await expect(page.locator('#pausePill')).toBeHidden();
+  expect(errors).toEqual([]);
+});
+
+test('Gießfrage und Vorspulen: danach geht es im Tempo von vorher weiter', async ({ page }) => {
+  const errors = await startTake(page);
+  await play(page);
+  await page.evaluate(() => { window.__st.wAsk = 0; for (let d = 140; d < 300; d++) { window.__api.czNewDay(d); if (window.__st.wAsk) break; } });
+  await page.waitForSelector('#dlg [data-w=self]');
+  expect(await speed(page)).toBe(0);
+  await page.click('#dlg [data-w=auto]');
+  await page.waitForTimeout(100);
+  expect(await speed(page)).toBe(0.05);
+  // Vorspulen und selbst anhalten: zurück zu „Spielen“
+  await page.click('.czTempo [data-skip="7"]');
+  expect(await speed(page)).toBe(6);
+  await page.click('.czTempo [data-skip="7"]');
+  expect(await speed(page)).toBe(0.05);
+  expect(errors).toEqual([]);
+});
+
+test('Samentüten unten im Garten, Pflanzarten in der Leiste, deutlicher Weg zurück', async ({ page }) => {
+  const errors = await startTake(page);
+  const f = await plannedFree(page);
+  await page.evaluate((f) => window.__api.focus(f.b, f.k), f);
+  await page.waitForTimeout(500);
+  await expect(page.locator('#backG')).toBeVisible();
+  await page.click('[data-act=czPick]');
+  // die Tüten liegen in der Leiste über dem Garten, nicht im Panel
+  await expect(page.locator('#seedSheet')).toBeVisible();
+  expect(await page.locator('#seedSheet .pk').count()).toBeGreaterThan(2);
+  expect(await page.locator('#secPlant .pk').count()).toBe(0);
+  const sb = await page.locator('#seedSheet').boundingBox(), vp = page.viewportSize();
+  expect(sb.y + sb.height).toBeLessThanOrEqual(vp.height);
+  // Esc klappt die Tüten zu
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#seedSheet')).toBeHidden();
+  await page.click('[data-act=czPick]');
+  await page.locator('#seedSheet .pk').first().click();
+  await expect(page.locator('#seedSheet')).toBeHidden();
+  for (const s of ['#brushRow', '#brushAll', '#brushOff']) await expect(page.locator(s)).toBeVisible();
+  // Esc legt die Samentüte weg, noch einmal Esc führt zurück zum Garten
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#brushBar')).toBeHidden();
+  await page.keyboard.press('Escape');
+  expect(await page.evaluate(() => window.__st.lvl)).toBe('garden');
+  await expect(page.locator('#backG')).toBeHidden();
+  // der Knopf im Bild führt ebenso zurück
+  await page.evaluate((f) => window.__api.focus(f.b, f.k), f);
+  await page.waitForTimeout(300);
+  await page.click('#backG');
+  expect(await page.evaluate(() => window.__st.lvl)).toBe('garden');
+  expect(errors).toEqual([]);
+});
+
+test('Baum pflanzen: Obstart wählen, freie Plätze sehen, Platz antippen, Schatten prüfen, pflanzen', async ({ page }) => {
+  const errors = await startTake(page);
+  await page.evaluate(() => { window.__st.day = 300; });
+  await page.waitForTimeout(300);
+  const n0 = await page.evaluate(() => window.__api.tx((o) => o.GARD.trees.length));
+  await page.click('[data-act=czTreeShop]');
+  await page.click('#dlg [data-art=kirsche]');
+  await expect(page.locator('#placeBar')).toBeVisible();
+  await expect(page.locator('#placeGo')).toBeHidden();
+  const spots = await page.evaluate(() => window.__api.treeSpots());
+  expect(spots.length).toBeGreaterThan(3);
+  // die Zeit steht, solange man den Platz sucht
+  expect(await page.evaluate(() => window.__st.speed)).toBe(0);
+  // einen Platz ohne Schatten auf Beete wählen, wenn es einen gibt
+  const s = spots.find((q) => !q.shade.length) || spots[0];
+  const xy = await page.evaluate((s) => window.__api.xyOf(s.x, s.z), s);
+  await page.mouse.click(xy.x, xy.y);
+  await expect(page.locator('#placeGo')).toBeVisible();
+  await expect(page.locator('#placeT')).toContainText(s.shade.length ? 'Schatten auf Beet' : 'Kein Schatten');
+  await page.click('#placeGo');
+  await expect(page.locator('#placeBar')).toBeHidden();
+  const t = await page.evaluate(() => window.__api.tx((o) => o.GARD.trees.slice(-1)[0]));
+  expect(await page.evaluate(() => window.__api.tx((o) => o.GARD.trees.length))).toBe(n0 + 1);
+  expect(t.art).toBe('kirsche');
+  expect(Math.hypot(t.x - s.x, t.z - s.z)).toBeLessThan(0.3);
+  // neben dem neuen Baum ist kein Platz mehr frei
+  await page.click('[data-act=czTreeShop]');
+  await page.click('#dlg [data-art=apfel]');
+  const sp2 = await page.evaluate(() => window.__api.treeSpots());
+  expect(sp2.every((q) => Math.hypot(q.x - t.x, q.z - t.z) >= 1.2)).toBe(true);
+  await page.click('#placeOff');
+  await expect(page.locator('#placeBar')).toBeHidden();
+  expect(errors).toEqual([]);
+});
+
+test('Planung: Baum pflanzen ist im Garten sichtbar und führt zur Platzwahl', async ({ page }) => {
+  const errors = await open(page);
+  await expect(page.locator('#secPlant [data-act=addTree]')).toBeVisible();
+  await page.click('#secPlant [data-act=addTree]');
+  await expect(page.locator('#placeBar')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#placeBar')).toBeHidden();
+  expect(errors).toEqual([]);
+});
+
+// Phase 2: Gartenobjekte antippen, Zustände sichtbar, Baumscheibe
+// die Figur kann gerade vor dem Objekt stehen: bis zu dreimal antippen, bis das Menü den Text zeigt
+const tapFor = async (page, x, z, y, txt) => { for (let i = 0; i < 3; i++) { await tapAt(page, x + i * 0.12, z - i * 0.1, y); await page.waitForTimeout(150); const t = await page.locator('#objMenu').innerText().catch(() => ''); if (await page.locator('#objMenu').isVisible() && t.includes(txt)) return; await page.waitForTimeout(500); } };
+const tapAt = async (page, x, z, y) => { const xy = await page.evaluate(([x, z, y]) => window.__api.xyOf(x, z, y), [x, z, y]); await page.mouse.click(xy.x, xy.y); };
+test('Komposthaufen, Regentonne und Schuppen öffnen ein Menü mit Handgriffen', async ({ page }) => {
+  const errors = await startTake(page);
+  // die Kamera bleibt stehen (sonst folgt sie der Figur zur Arbeit)
+  await page.evaluate(() => { window.__st.day = 110; window.__st.follow = false; });
+  await page.waitForTimeout(300);
+  const g = await page.evaluate(() => window.__api.tx((o) => ({ heap: o.GARD.heap, shed: o.GARD.shed })));
+  await tapFor(page, g.heap.x, g.heap.z, 0.5, 'Komposthaufen');
+  await expect(page.locator('#objMenu')).toContainText('Komposthaufen');
+  await expect(page.locator('#objMenu')).toContainText('Reifer Kompost');
+  // umsetzen wirkt wie die Aufgabe: ein Handgriff „turn“ im Modell
+  await page.click('#objMenu [data-o=turn]');
+  expect(await page.evaluate(() => window.__api.tx((o) => o.ACTS.some((e) => e.t === 'turn' && e.y === window.__st.year)))).toBe(true);
+  await expect(page.locator('#objMenu')).toBeHidden();
+  // Regentonne: Füllstand und zweite Tonne
+  await tapFor(page, g.shed.x + 0.82, g.shed.z + 0.1, 0.6, 'Regentonne');
+  await expect(page.locator('#objMenu')).toContainText(/Regentonne/);
+  await expect(page.locator('#objMenu')).toContainText(/von \d+ l/);
+  await page.click('#objMenu [data-o=tank2]');
+  expect(await page.evaluate(() => window.__api.tx((o) => !!o.GARD.tank2))).toBe(true);
+  // Schuppen: Baum pflanzen führt zur Platzwahl
+  await tapFor(page, g.shed.x, g.shed.z, 1.5, 'Schuppen');
+  await expect(page.locator('#objMenu')).toContainText('Schuppen');
+  await page.click('#objMenu [data-o=tree]');
+  await expect(page.locator('#dlg')).toContainText('Welcher Baum');
+  await page.click('#dlg [data-x=close]');
+  await page.waitForTimeout(400);
+  // nach dem Umsetzen steht die Figur am Haufen: am Rand antippen
+  await tapFor(page, g.heap.x + 0.3, g.heap.z - 0.3, 0.6, 'Komposthaufen');
+  await expect(page.locator('#objMenu')).toBeVisible();
+  await page.locator('#objMenu .omX').click();
+  await expect(page.locator('#objMenu')).toBeHidden();
+  expect(errors).toEqual([]);
+});
+
+test('Vlies, Baumscheibe und Gürtel sind im Bild; die Baumscheibe hilft jungen Bäumen bei Trockenheit', async ({ page }) => {
+  const errors = await open(page);
+  const r = await page.evaluate(() => { const A = window.__api; return A.tx((o) => { const t = o.GARD.trees[0], bl = o.TSIM[t.id].bloom; window.__st.day = bl - 2; return { id: t.id, bl }; }); });
+  await page.waitForTimeout(200);
+  await page.evaluate((r) => { const A = window.__api; A.cmd('tact', 'fleeceT', r.id, {}); A.cmd('tact', 'mulchT', r.id, {}); A.cmd('task', 'v|I', 'Vlies', 'I', 'fleece'); }, r);
+  await page.waitForTimeout(400);
+  const ud = await page.evaluate(() => window.__api.states());
+  expect(ud.some((u) => u.fleeceT)).toBe(true);
+  expect(ud.some((u) => u.fleece === 'I')).toBe(true);
+  expect(ud.some((u) => u.disc && /mulchT/.test(u.disc))).toBe(true);
+  // nach fünf Tagen ist das Vlies wieder ab
+  await page.evaluate(() => { window.__st.day += 6; });
+  await page.waitForTimeout(400);
+  const ud2 = await page.evaluate(() => window.__api.states());
+  expect(ud2.some((u) => u.fleeceT || u.fleece)).toBe(false);
+  // Wirkung im Modell: ein junger Baum mit Mulch hat im Sommer mehr Wasser im Wurzelraum
+  const ws = await page.evaluate(() => { const A = window.__api; return A.tx((o) => {
+    const id = A.cmd('plantTree', 'apfel', 'topaz', 'm9', 2.6, -2.4); const t = o.GARD.trees.find((x) => x.id === id); const yr = window.__st.year;
+    const run = (ev) => { const r = o.treeYear(t, { y: yr, wx: o.WX, wxp: o.wxYear(yr - 1, o.GARD.loc), ev, donors: [] }); let s = 0; for (let d = 150; d < 240; d++) s += r.ws[d]; return s / 90; };
+    return [run([]), run([{ t: 'mulchT', tr: id, d: 100, y: yr }])];
+  }); });
+  expect(ws[1]).toBeGreaterThan(ws[0]);
+  expect(errors).toEqual([]);
+});

@@ -109,6 +109,8 @@ const endPtr = (e) => {
   if (ptrs.size === 0) {
     if (moved < 6) {
       const now = performance.now();
+      // Baum pflanzen: der Tipp wählt den Platz
+      if (tpTap(e.offsetX, e.offsetY)) { lastTap = now; return; }
       // Cozy: ein gewähltes Werkzeug geht vor, sonst fängt ein vorbeifliegendes Tier den Tipp ab
       if (isCozy() && toolTap(pick(e.offsetX, e.offsetY))) { lastTap = now; return; }
       // Tiere zuerst: Katze streicheln, Schnecken sammeln, sonst ein kurzer Text am Tier
@@ -117,7 +119,9 @@ const endPtr = (e) => {
       // Cozy: reife Pflanze antippen erntet
       if (isCozy() && c && czTapRipe(c)) { lastTap = now; return; }
       if (tp && isCozy() && ripeTree(treeById(tp.id) || {}, today()).length) { czPickShow(treeById(tp.id)); lastTap = now; return; }
-      if (tp) { selectTree(tp.id); lastTap = now; return; }
+      if (tp) { objClose(); selectTree(tp.id); lastTap = now; return; }
+      // Kompost, Tonne, Schuppen: kleines Menü am Objekt
+      if (!c && objTap(e.offsetX, e.offsetY)) { lastTap = now; return; }
       if (!c && isCozy()) { const g = groundAt(e.offsetX, e.offsetY); if (g) { FIG.queue = null; walkTo(g.x, g.z); } }
       if (c) {
         if (st.lvl === 'garden' || c.b.n !== st.bed) focusBed(c.b.n, c.k);
