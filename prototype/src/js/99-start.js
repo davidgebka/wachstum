@@ -22,7 +22,7 @@ $('#mStrip').setAttribute('aria-pressed', st.strip);
 if (st.roots) setMode('roots', true); if (st.sun) setMode('sun', true); if (st.soil) setMode('soil', true); if (st.water) setMode('water', true); if (st.health) setMode('health', true);
 const setWheelMin = (on) => { st.wheelMin = on; const s = $('#secTime'), b = $('#wheelTog'); s.classList.toggle('min', on); b.setAttribute('aria-expanded', !on); b.setAttribute('aria-label', on ? 'Jahresrad zeigen' : 'Jahresrad einklappen'); layoutBars(); };
 $('#wheelTog').onclick = () => { setWheelMin(!st.wheelMin); save(); }; if (st.wheelMin) setWheelMin(true);
-$('#brushOff').onclick = () => { st.brush = null; updBrushBar(); renderPanel(); }; updBrushBar();
+$('#brushOff').onclick = () => { st.brush = null; updBrushBar(); renderPanel(); }; $('#brushRow').onclick = () => czRow(); updBrushBar();
 document.querySelectorAll('.tempo button').forEach((x) => x.setAttribute('aria-pressed', +x.dataset.s === st.speed));
 requestAnimationFrame(loop);
 if (gardReset) { save(); setTimeout(() => toast('Neuer Standardgarten: dein Garten wurde einmalig auf die neue Vorlage gesetzt. Tagebuch, Ziele und Figur bleiben.'), 600); }
@@ -63,6 +63,7 @@ window.__api = {
   // Cozy-Einstieg und Spielspaß: Bildschirmpunkte von Beeten und Feldern, Stimmung, neuer Tag (für Tests)
   bedXY: (n) => { const b = BEDS[n], [x, y] = proj(b.x, b.h, b.z), r = stageEl.getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; },
   cellXY: (k) => { const c = cells[k], [x, y] = proj(c.x, c.b.h + 0.08, c.z), r = stageEl.getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; },
-  mood: (k) => moodOf(cells[k], st.day).k, czNewDay: (d) => czNewDay(d), nbPick: (a, b) => nbPick(a, b), rcp: () => Object.keys(st.rcp),
+  focus: (n, k) => focusBed(n, k), urgent: () => czTasks(Math.floor(st.day)).filter(czUrgent).map((t) => t.line),
+  mood: (k) => moodOf(cells[k], st.day).k, rg: () => rgList(Math.floor(st.day)), moments: (d) => momentsOf(d), rotFree: (x, b) => { const c = rotFree(x, Math.floor(st.day), b == null ? undefined : BEDS[b]); return c ? c.k : null; }, rot: (k, x) => rotOf(cells[k], x, st.year)[1], czNewDay: (d) => czNewDay(d), nbPick: (a, b) => nbPick(a, b), rcp: () => Object.keys(st.rcp),
   open: (k) => ACT[k] && ACT[k](), reset: () => { store && store.removeItem(SKEY); }
 };

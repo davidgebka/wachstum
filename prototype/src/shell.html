@@ -150,6 +150,13 @@ body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
 .czLupe[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .czCards{display:flex;flex-direction:column;gap:8px}
 .czCard,.czCalm{display:flex;align-items:center;gap:10px;background:light-dark(#fbf3e4,#2f2a22);border-radius:18px;padding:10px 12px}
+.czRund{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 8px;padding:8px 12px;border-radius:16px;border:1.5px dashed #2f7d57;background:light-dark(#eef6ee,#22302a);color:var(--ink);font-weight:800;font-size:14.5px;text-align:left;cursor:pointer}.czRund small{display:block;font-size:12px;font-weight:700;color:var(--mute)}.czRund:hover{background:light-dark(#e2f0e2,#29392f)}
+.czCard.wish{background:light-dark(#eef6e4,#26301f)}.czWishL{margin-top:8px}.czAlt{margin-top:8px;white-space:normal;height:auto;min-height:38px;padding:6px 14px;text-align:left;line-height:1.3}
+.wishes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 12px}
+.wishB{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 10px 9px;border-radius:14px;border:2px solid var(--line);background:light-dark(#fbf3e4,#2f2a22);color:var(--ink);text-align:left;cursor:pointer;overflow:hidden}
+.wishB i{position:absolute;left:0;right:0;top:0;height:6px;background:var(--c)}.wishB b{font-size:14px}.wishB small{font-size:11.5px;color:var(--mute);font-weight:700}
+.wishB[aria-pressed=true]{border-color:#2f7d57;box-shadow:0 0 0 2px #2f7d57 inset}.wishB[aria-pressed=true] b::after{content:" ✓";color:#2f7d57}
+@media (max-width:600px){.wishes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .czCard p,.czCalm p{margin:0;flex:1;font-weight:700;font-size:14.5px;line-height:1.3}
 .czCard small,.czPlant small,.pk small,.czPantry small{display:block;font-weight:600;font-size:12px;color:var(--mute);margin-top:2px}
 .czIco{flex:none;display:flex}
@@ -364,6 +371,7 @@ table.cmp td+td,table.cmp th+th{text-align:right;font-variant-numeric:tabular-nu
 #brushBar{position:absolute;left:50%;top:auto;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:22px;padding:4px 4px 4px 16px;display:none;align-items:center;gap:10px;font-weight:800;font-size:13.5px;z-index:4;white-space:nowrap;max-width:calc(100% - 24px)}
 #brushBar span{overflow:hidden;text-overflow:ellipsis}
 #brushBar button{height:38px;border-radius:19px;border:0;background:var(--bg);color:var(--ink);font-weight:800;padding:0 14px;flex:none}
+body.cozy #brushBar{bottom:92px}
 #print{display:none}
 @media print{
  body.printing{overflow:visible;height:auto;background:#fff;color:#000}
@@ -384,7 +392,8 @@ table.cmp td+td,table.cmp th+th{text-align:right;font-variant-numeric:tabular-nu
  #bubble{max-width:190px;padding:6px 8px 6px 10px;border-radius:14px}#bubble p{font-size:12.5px}#bubble button{height:34px;padding:0 11px;font-size:13px}
  body.cozy .top{right:160px}
  body.cozy #czTools,body.cozy #czKorb{bottom:30px}#czTools button{width:48px;height:48px}#czTools button svg{width:30px;height:30px}body.cozy #czKorb{height:46px}
- #coach{max-width:min(300px,calc(100vw - 40px))}#coach p{font-size:12.5px}
+ #coach{max-width:none;width:calc(100vw - 32px);display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:center;padding:7px 10px;border-radius:14px}#coach span{grid-column:1;font-size:10px}#coach b{grid-column:1;font-size:14px;margin:0}#coach p{grid-column:1/3;font-size:12px;margin:3px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}#coach button{grid-column:2;grid-row:1/3;height:30px;padding:0 10px;font-size:12px}
+ body.guiding .top{right:16px;top:64px;z-index:6}body.guiding #dateLine,body.guiding #crumbs,body.guiding #title{display:none}
  .tabs button{height:40px;border-radius:12px;border:none;background:transparent;font-weight:800;font-size:14px;color:var(--mute)}
  .tabs button[aria-selected=true]{background:var(--soft);color:var(--ink)}
  aside[data-tab=plant] #secTime,aside[data-tab=time] #secPlant{display:none}
@@ -454,7 +463,7 @@ table.cmp td+td,table.cmp th+th{text-align:right;font-variant-numeric:tabular-nu
 <div id="legBar" aria-hidden="true"><div id="legT"></div><div class="ramp" id="legR"></div><div class="ticks" id="legK"></div></div>
 <div id="sunBar"><label for="sunR">Uhrzeit</label><input type="range" id="sunR" min="5" max="21.5" step="0.25" value="17"><span id="sunT">17:00</span></div>
 <div id="strip" role="group" aria-label="Zeitstreifen: Momentaufnahmen der Saison"></div>
-<div id="brushBar"><span id="brushT"></span><button id="brushOff">Fertig</button></div>
+<div id="brushBar"><span id="brushT"></span><button id="brushRow">Ganze Reihe</button><button id="brushOff">Fertig</button></div>
 <div id="nogl">Dieser Browser zeigt kein WebGL. Der Prototyp braucht es für die 3D-Ansicht.</div>
 </main>
 <aside data-tab="plant">

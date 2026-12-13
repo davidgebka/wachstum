@@ -11,10 +11,10 @@ let toastT = 0, toastUndo = false, toastAt = 0, toastQT = 0; const toastQ = [];
 const toastEnd = () => { clearTimeout(toastT); $('#toast').classList.remove('on'); toastUndo = false; if (toastQ.length) { clearTimeout(toastQT); toastQT = setTimeout(toastNext, 250); } };
 const toast = (t, fn, label, ms) => {
   const el = $('#toast'), now = performance.now();
-  if (!fn && (toastUndo || (el.classList.contains('on') && now - toastAt < 1600))) { if (toastQ.length < 4) toastQ.push(t); if (!toastUndo) { clearTimeout(toastQT); toastQT = setTimeout(toastNext, 1700 - (now - toastAt)); } return; }
+  if (!fn && (toastUndo || (el.classList.contains('on') && now - toastAt < 1600))) { if (toastQ.length < 8) toastQ.push(t); if (!toastUndo) { clearTimeout(toastQT); toastQT = setTimeout(toastNext, 1700 - (now - toastAt)); } return; }
   el.textContent = t; el.classList.toggle('act', !!fn); toastAt = now; toastUndo = !!fn;
   if (fn) { const b = document.createElement('button'); b.textContent = label || 'Rückgängig'; b.onclick = () => { toastEnd(); fn(); }; el.appendChild(b); }
-  el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(toastEnd, ms || (fn ? 6000 : 3600));
+  el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(toastEnd, ms || (fn ? 6000 : toastQ.length ? 2200 : 3600)); // wartet mehr, geht es schneller
 };
 const toastNext = () => { const t = toastQ.shift(); if (t) toast(t); };
 // Ziele
@@ -27,7 +27,7 @@ const GOALS = [
   ['tagebuch', 'Tagebuch', 'Die erste eigene Ernte eingetragen'], ['jahr2', 'Zweites Jahr', 'Ein Gartenjahr abgeschlossen'], ['folgefrei', 'Gute Fruchtfolge', 'Ein Jahr ohne Fruchtfolge-Konflikt'],
   ['samen', 'Samenbank', 'Acht Samentüten gesammelt'], ['abhaken', 'Erledigt', 'Eine Aufgabe abgehakt'],
   ['katze', 'Schmusekatze', 'Die Nachbarskatze gestreichelt'], ['nest', 'Nistkasten', 'Einen Nistkasten für Meisen aufgehängt'], ['meisen', 'Meisenfamilie', 'Meisen brüten im Nistkasten'],
-  ['korb', 'Erster Korb', 'Selbst etwas geerntet'], ['korbT', 'Tomatenkorb', 'Tomaten selbst geerntet'], ['vorrat', 'Volle Speisekammer', '10 kg selbst geerntet'], ['fleiss', 'Fleißig', 'Vierzig Arbeiten im Garten erledigt'],
+  ['korb', 'Erster Korb', 'Selbst etwas geerntet'], ['korbT', 'Tomatenkorb', 'Tomaten selbst geerntet'], ['vorrat', 'Volle Speisekammer', '10 kg selbst geerntet'], ['fleiss', 'Fleißig', 'Vierzig Arbeiten im Garten erledigt'], ['wunsch', 'Wunsch erfüllt', 'Ein Wunschgemüse selbst geerntet'],
   ['rezept1', 'Erstes Rezept', 'Genug für ein Rezept geerntet'], ['rezepte', 'Kochbuch', 'Fünf Rezepte freigeschaltet'],
   ['baum', 'Baumpflanzer', 'Einen Obstbaum gepflanzt'], ['schnitt', 'Mit der Schere', 'Einen Obstbaum geschnitten'], ['duenn', 'Weniger ist mehr', 'Früchte ausgedünnt'],
   ['obst1', 'Eigenes Obst', 'Die erste Obsternte'], ['veredelt', 'Angewachsen', 'Eine Veredlung ist angewachsen'], ['familie', 'Familienbaum', 'Drei Sorten auf einem Baum'],
@@ -64,8 +64,22 @@ const newYear = (quiet) => {
   let rain = 0; for (let d = 1; d <= 366; d++) rain += WX.rain[d];
   st.yrs[y] = { kg: +tot.toFixed(1), by: Object.fromEntries(Object.entries(hk).map(([k, v]) => [k, +v.toFixed(1)])), tap: Math.round(SIM.tap[366]), from: Math.round(SIM.from[366]), rain: Math.round(rain), loc: GARD.loc };
   // Was die eigenen Handgriffe gebracht haben: dieselbe Rechnung einmal ohne die Eingriffe dieses Jahres (nur lesen, danach wieder wie vorher)
-  const mine = ACTS.filter((e) => (e.y || Y0) === y);
-  if (mine.length) { const keep = ACTS; ACTS = ACTS.filter((e) => (e.y || Y0) !== y); try { runSim(); st.yrs[y].kg0 = +Object.values(harvestByK(cells, 1, 366)).reduce((s2, v) => s2 + v, 0).toFixed(1); } finally { ACTS = keep; runSim(); } st.yrs[y].n = mine.length; }
+  // Je Art des Handgriffs noch einmal ohne genau diese, damit der Rückblick sagt, was am meisten gebracht hat
+  const mine = ACTS.filter((e) => (e.y || Y0) === y), mineT = TACTS.filter((e) => e.y === y && e.t !== 'reiser');
+  if (mine.length || mineT.length) {
+    const keepA = ACTS, keepT = TACTS, sum = (o) => Object.values(o).reduce((s2, v) => s2 + v, 0), eff = {};
+    const without = (fa, ft) => { ACTS = keepA.filter(fa); TACTS = keepT.filter(ft); runSim(); return harvestByK(cells, 1, 366); };
+    try {
+      st.yrs[y].kg0 = +sum(without((e) => (e.y || Y0) !== y, (e) => e.y !== y || e.t === 'reiser')).toFixed(1);
+      const types = [...new Set(mine.map((e) => e.t))].filter((t) => EFFN[t]).concat(mineT.length ? ['T'] : []);
+      types.forEach((t) => {
+        const h = t === 'T' ? without(() => true, (e) => e.y !== y || e.t === 'reiser') : without((e) => !((e.y || Y0) === y && e.t === t), () => true);
+        let bk = null, bd = 0; Object.keys(hk).forEach((k) => { const dd = hk[k] - (h[k] || 0); if (dd > bd) { bd = dd; bk = k; } });
+        eff[t] = [+(tot - sum(h)).toFixed(2), bk, +bd.toFixed(2)];
+      });
+    } finally { ACTS = keepA; TACTS = keepT; runSim(); }
+    st.yrs[y].eff = eff; st.yrs[y].n = mine.length + mineT.length;
+  }
   cells.forEach((c) => {
     const key = cellKey(c), fams = [...new Set(c.plan.map((p) => FAM[p.k]).filter(Boolean))];
     HIST[key] = (HIST[key] || []).filter((e) => e[0] > y - 5).concat([[y, fams.join(',')]]);
@@ -91,11 +105,15 @@ const swapPairs = () => { const out = []; BEDS.forEach((a, i) => BEDS.forEach((b
 const rotConflicts = () => { const out = []; BEDS.forEach((b) => { const f = new Set(); b.cells.forEach((c) => c.plan.forEach((p) => { const r = rotOf(c, p.k, st.year); if (r[1]) f.add(nmK(p.k)); })); if (f.size) out.push([b, [...f]]); }); return out; };
 // zwei Beete tauschen (aus dem Jahresrückblick)
 const swapBeds = (a, b) => { pushUndo(); packGarden(); const A = specOf(a), B = specOf(b), t = A.cells; A.cells = B.cells; B.cells = t; applyGarden(false); dlg.close(); toast('Beet ' + a + ' und ' + b + ' getauscht'); };
+const EFFN = { water: 'das Gießen', comp: 'der Kompost', slug: 'das Schneckensammeln', leaf: 'das Blätterabzupfen', spray: 'das Läuseabspritzen', fleece: 'das Vlies', turn: 'das Kompostumsetzen', T: 'die Baumpflege' };
 // Wirkung der eigenen Arbeit: Vergleich mit derselben Rechnung ohne die Eingriffe des Jahres
 const effLine = (r, plain) => {
   if (!r || r.kg0 == null) return '';
-  const dk = r.kg - r.kg0, n = r.n || 0, hand = n === 1 ? 'Dein Handgriff hat' : 'Deine ' + n + ' Handgriffe haben';
-  const t = dk >= 0.1 ? '<b>' + hand + ' etwa ' + kg(dk) + ' kg mehr gebracht.</b> Ohne Gießen, Kompost und Pflege hätte der Garten ' + kg(r.kg0) + ' kg getragen.'
+  const dk = r.kg - r.kg0, n = r.n || 0, hand = n === 1 ? 'Dein Handgriff hat' : 'Deine ' + n + ' Handgriffe haben', pc = r.kg0 > 0 ? Math.round(dk / r.kg0 * 100) : 0;
+  // was am meisten gebracht hat (nur bekannte Arten und Kulturen, die Werte kommen aus dem Spielstand)
+  const best = Object.entries(r.eff && typeof r.eff === 'object' ? r.eff : {}).filter(([t, v]) => EFFN[t] && Array.isArray(v) && +v[0] >= 0.1).sort((a, b) => b[1][0] - a[1][0])[0];
+  const bl = best ? ' Am meisten geholfen hat ' + EFFN[best[0]] + (best[1][1] && NM2[best[1][1]] && +best[1][2] >= 0.1 ? ' (' + nmK(best[1][1]) + ' +' + kg(+best[1][2]) + ' kg)' : '') + '.' : '';
+  const t = dk >= 0.1 ? '<b>' + hand + ' etwa ' + kg(dk) + ' kg mehr gebracht' + (pc >= 3 ? ', ' + pc + ' % mehr als ohne Hilfe' : '') + '.</b>' + bl
     : dk <= -0.1 ? 'Ohne deine Eingriffe hätte der Garten etwas mehr getragen (' + kg(r.kg0) + ' kg). Manchmal ist weniger mehr.'
     : 'Diesmal hätte der Garten auch ohne deine Handgriffe ähnlich viel getragen. Das Wetter hat es dir leicht gemacht.';
   return plain ? t : '<div class="note czEff">' + t + '</div>';
@@ -106,6 +124,8 @@ const czYearDlg = (y) => {
   const ks = Object.keys(hk).filter((k) => hk[k] > 0.01).sort((a, b) => hk[b] - hk[a]), mine = ks.reduce((s, k) => s + hk[k], 0);
   const gs = GOALS.filter(([id]) => st.goals[id] && st.goals[id][0] === y), conf = rotConflicts(), sp = swapPairs().sort((a, b) => a[3] - b[3])[0];
   let h = '<div class="kicker">Gartenjahr ' + y + '</div><h2 id="dlgT">Das Jahr ist um</h2>';
+  const w = st.wish && st.wish.y === y ? st.wish : null;
+  if (w && w.k.length) h += '<div class="note">Deine Wünsche: ' + w.got.length + ' von ' + w.k.length + ' erfüllt' + (w.got.length ? ' (' + w.got.map(nmK).join(', ') + ')' : '') + '.</div>';
   h += ks.length ? '<div class="czPantry big">' + ks.map((k) => '<div><span>' + basketSVG(COL[k] || '#8a9a6a') + '</span><b>' + nmK(k) + '</b><small>' + kg(hk[k]) + ' kg</small></div>').join('') + '</div><div class="note">Selbst geerntet: <b>' + kg(mine) + ' kg</b>. Der Garten hat ' + kg(r.kg) + ' kg getragen.</div>'
     : '<div class="note">Diesmal ist nichts im Korb gelandet. Der Garten hat ' + kg(r.kg) + ' kg getragen. Nächstes Jahr: reife Beete mit „Ernten“ einsammeln.</div>';
   h += effLine(r);

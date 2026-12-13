@@ -82,14 +82,23 @@ const ripeIn = (b, d) => {
   if (Object.keys(ripeCache).length > 60) ripeCache = {};
   return (ripeCache[key] = out.sort((x, y) => y[1] - x[1]));
 };
+// Obst: was der Baum bis Tag d getragen hat (dieselbe Rechnung wie fruitByK), abzüglich des schon Gepflückten
+const fruitOfTree = (t, d) => { const r = TSIM[t.id]; if (!r) return 0; let s = 0; r.grp.forEach((q) => { s += q.kg * cl01((d - q.hw[0]) / Math.max(1, q.hw[1] - q.hw[0])); }); return s; };
+const ripeTree = (t, d) => {
+  const r = TSIM[t.id]; if (!r || !r.grp.length) return [];
+  const h1 = Math.max(...r.grp.map((q) => q.hw[1])), k = OBST[t.art].k; if (d > h1 + 5) return [];
+  const left = fruitOfTree(t, d) - pickedOf(t.id, k), tot = fruitOfTree(t, 366);
+  return left >= Math.max(0.1, Math.min(0.5, tot * 0.15)) ? [[k, left]] : [];
+};
+const ripeOf = (x, d) => (x.cells ? ripeIn(x, d) : ripeTree(x, d));
 // Arbeiten zählen: Eingriffe, Ernten und abgehakte Aufgaben dieses Jahres
 const workCount = () => ACTS.filter((e) => (e.y || Y0) === st.year).length + new Set(st.pick.filter((p) => p.y === st.year).map((p) => p.d + p.b)).size + Object.keys(st.done).filter((k) => k.slice(0, 5) === st.year + '|').length;
 const workGoal = () => { if (workCount() >= 40) goal('fleiss'); };
 // day und nb: Ernte der Nachbarin an einem vergangenen Tag, während niemand da war
 CMD.harvest = (bedId, k, day, nb) => {
-  const b = BEDS.find((x) => x.id === bedId), d = day || today(); if (!b) return 0;
+  const b = BEDS.find((x) => x.id === bedId) || treeById(bedId), d = day || today(); if (!b) return 0;
   let tot = 0;
-  ripeIn(b, d).forEach(([x, kg]) => { if (k && x !== k) return; st.pick.push(Object.assign({ y: st.year, d, b: bedId, k: x, kg: +kg.toFixed(3) }, nb ? { nb: 1 } : {})); tot += kg; });
+  ripeOf(b, d).forEach(([x, kg]) => { if (k && x !== k) return; st.pick.push(Object.assign({ y: st.year, d, b: bedId, k: x, kg: +kg.toFixed(3) }, nb ? { nb: 1 } : {})); tot += kg; });
   if (!tot) return 0;
   goal('korb'); if (st.pick.some((p) => p.y === st.year && p.k === 'T')) goal('korbT'); if (pickedKg() >= 10) goal('vorrat'); if (!nb) workGoal(); rcpCheck();
   if (!day) { refresh(true); save(); } return tot;

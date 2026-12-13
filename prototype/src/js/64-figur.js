@@ -220,7 +220,7 @@ const chrM = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.35, s
 const chr = new THREE.Mesh(chrGeo, chrM); chr.visible = false; scene.add(chr);
 // ---------- Große Werkzeuge: holt die Figur aus dem Schuppen (die Gießkanne an der Regentonne) ----------
 // Reine Darstellung: die Arbeit ist über CMD schon erledigt, der Gang zum Schuppen ändert nichts an der Rechnung.
-const BIGT = { comp: 'spaten', turn: 'gabel', clear: 'gabel', pile: 'rechen', fleece: 'vlies', roof: 'vlies', nest: 'kasten', water: 'kanne', Tcut: 'leiter', Tthin: 'leiter', Tmumien: 'leiter', Tmonilia: 'leiter', Trake: 'rechen', TfleeceT: 'vlies', TwaterT: 'kanne', Thotel: 'kasten', Tnest: 'kasten' };
+const BIGT = { comp: 'spaten', turn: 'gabel', clear: 'gabel', pile: 'rechen', fleece: 'vlies', roof: 'vlies', nest: 'kasten', water: 'kanne', Tcut: 'leiter', Tpick: 'leiter', Tthin: 'leiter', Tmumien: 'leiter', Tmonilia: 'leiter', Trake: 'rechen', TfleeceT: 'vlies', TwaterT: 'kanne', Thotel: 'kasten', Tnest: 'kasten' };
 const TOOLN = { leiter: 'Erst die Leiter aus dem Schuppen.', spaten: 'Den Spaten holen.', gabel: 'Die Grabgabel holen.', rechen: 'Den Rechen holen.', vlies: 'Das Vlies liegt im Schuppen.', kasten: 'Den Kasten aus dem Schuppen holen.', kanne: 'Erst die Kanne an der Tonne füllen.' };
 const toolSpot = (k) => (k === 'kanne' ? { x: BARREL.x - 0.05, z: BARREL.z + 0.5 } : { x: SHED.x - 0.18, z: SHED.z + 0.9 });
 const drawTool = (g, k, m) => {
@@ -260,8 +260,9 @@ const CHRH = 0.7; // Höhe in Metern: klein und rund, passend zu den Beeten
 const FIG = { x: 0, z: 0, path: [], face: 1, back: false, pose: 'idle', t: 0, goal: '', look: null, act: null, queue: null, ripeT: 0, idle: 0, slow: false, blink: 0, carry: null };
 // Arbeit zeigen: hinlaufen, dann die passende Haltung. Die Wirkung kam vorher schon über CMD.
 // what: Art der Arbeit (für große Werkzeuge: erst zum Schuppen, beim schnellen Vorspulen nicht)
+let figRec = null; // Rundgang: Arbeiten erst sammeln, dann nacheinander zeigen
 const figDo = (target, pose, line, fx, what) => {
-  if (!isCozy()) return; FIG.slow = false;
+  if (!isCozy()) return; if (figRec) { figRec.push([target, pose, line, fx, what]); return; } FIG.slow = false;
   const tool = BIGT[what] || null;
   if (tool && FIG.carry !== tool && target && st.speed < 1) { const at = toolSpot(tool); walkTo(at.x, at.z); FIG.queue = { fetch: tool, target, pose, line, fx }; say(TOOLN[tool], 2400); }
   else { if (tool) FIG.carry = tool; if (target) walkTo(target.x, target.z, target); FIG.queue = { pose, line, fx }; }

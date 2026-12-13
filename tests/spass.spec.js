@@ -35,7 +35,7 @@ test('Erste Schritte: mitmachen statt lesen, am Anfang höchstens zwei Aufgaben'
   await expect(page.locator('#coach')).toBeHidden();
   expect(await page.evaluate(() => [...document.body.classList].filter((c) => /^g\d$/.test(c)))).toEqual([]);
   // in den ersten zwei Wochen drei Aufgaben, danach wieder fünf
-  expect(await page.locator('.czCard .czGo').count()).toBeLessThanOrEqual(3);
+  expect(await page.locator('.czCard:not(.wish):not(.year) .czGo').count()).toBeLessThanOrEqual(3);
   expect(errors).toEqual([]);
 });
 
