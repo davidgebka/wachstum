@@ -89,6 +89,16 @@ test('Echtes Wetter und Wetterbericht (Open-Meteo, nachgestellt)', async ({ page
   expect(errors).toEqual([]);
 });
 
+test('Planung: Ziehen nach rechts dreht den Garten mit', async ({ page }) => {
+  const errors = await open(page);
+  await page.evaluate(() => window.__api.goGarden()); await page.waitForTimeout(500);
+  const az0 = await page.evaluate(() => window.__st.az);
+  const box = await page.locator('#gl').boundingBox();
+  await page.mouse.move(box.x + 300, box.y + 400); await page.mouse.down(); await page.mouse.move(box.x + 400, box.y + 400, { steps: 5 }); await page.mouse.up();
+  expect(await page.evaluate(() => window.__st.az) - az0).toBeGreaterThan(30); // vorher drehte es in die andere Richtung
+  expect(errors).toEqual([]);
+});
+
 test('Manipulierter Spielstand wird bereinigt', async ({ page }) => {
   const bad = { v: 2, gv: 2, t: Date.now(), day: 150, gard: { name: '<img src=x onerror=alert(1)>', loc: 'ulm', lawn: { w: 7.8, d: 5.6 }, beds: [{ id: 'I<b>', name: '<script>alert(2)</script>', x: 0, z: 0, type: 'hoch', nx: 4, nz: 3, cells: [['T', 0, [['T', 135, null, '"><svg onload=alert(3)>']]]] }] }, acts: [{ t: 'x', b: 'I' }], st: { year: 2026, done: 'kaputt', vpick: { T: 'zz' }, rotNext: { I: '<b>' }, heap0: [2026, 'x', 5] } };
   const errors = await open(page, { before: (p) => p.addInitScript((v) => { if (!sessionStorage.getItem('x')) { localStorage.setItem('wachstum-prototyp-v1', v); sessionStorage.setItem('x', '1'); } }, JSON.stringify(bad)) });

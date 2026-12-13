@@ -97,7 +97,8 @@ canvas.addEventListener('pointermove', (e) => {
   if (drag && e.pointerId === drag.id) { const g = groundAt(e.offsetX, e.offsetY); if (g) { moveThing(drag, drag.x0 + g.x - drag.gx, drag.z0 + g.z - drag.gz); } return; }
   const p = ptrs.get(e.pointerId); if (!p) return;
   const dx = e.offsetX - p.x, dy = e.offsetY - p.y; p.x = e.offsetX; p.y = e.offsetY; moved += Math.abs(dx) + Math.abs(dy);
-  if (ptrs.size === 1) { if (gest === 'rot') { st.az -= dx * 0.4; st.el = Math.max(0, Math.min(90, st.el + dy * 0.35)); } else panBy(dx, dy); }
+  // Planung: Ziehen nach rechts dreht den Garten mit nach rechts
+  if (ptrs.size === 1) { if (gest === 'rot') { st.az += dx * 0.4; st.el = Math.max(0, Math.min(90, st.el + dy * 0.35)); } else panBy(dx, dy); }
   else if (ptrs.size === 2 && typeof gest === 'object') { const [a, b] = [...ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y), ang = Math.atan2(b.y - a.y, b.x - a.x), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2; st.ppm = zoomClamp(curPPM() * d / gest.d); if (!isCozy()) st.az -= (ang - gest.ang) * 180 / Math.PI; panBy(mx - gest.mx, my - gest.my); gest = { d, ang, mx, my }; }
   applyCam();
 });
