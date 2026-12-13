@@ -143,7 +143,7 @@ test('Cozy: Baumkarte, Stimmung und Pflege über dieselben Befehle', async ({ pa
 });
 
 test('Manipulierte Baumdaten werden bereinigt', async ({ page }) => {
-  const bad = { v: 2, t: Date.now(), day: 150, gard: { name: 'G', loc: 'ulm', lawn: { w: 7.8, d: 5.6 }, beds: [], trees: [{ id: '<img src=x onerror=alert(1)>', art: 'mango', v: 'x', ul: '<b>', x: 1e9, z: 'a', s: { age: -5, G: [{ az: 'x', L: 99, ws: 1e6, v: '<i>' }] } }, { id: 'O2', art: 'apfel', v: 'topaz', ul: 'm9', x: 1, z: 1, s: { age: 3 } }] },
+  const bad = { v: 2, gv: 2, t: Date.now(), day: 150, gard: { name: 'G', loc: 'ulm', lawn: { w: 7.8, d: 5.6 }, beds: [], trees: [{ id: '<img src=x onerror=alert(1)>', art: 'mango', v: 'x', ul: '<b>', x: 1e9, z: 'a', s: { age: -5, G: [{ az: 'x', L: 99, ws: 1e6, v: '<i>' }] } }, { id: 'O2', art: 'apfel', v: 'topaz', ul: 'm9', x: 1, z: 1, s: { age: 3 } }] },
     tacts: [{ t: 'cut', tr: 'O2', d: 50, y: 2026, g: 1, k: '<svg onload=alert(2)>' }, { t: 'eval', tr: 'O2', d: 3, y: 2026 }, { t: 'graft', tr: 'O2', d: 120, y: 2026, g: 1, v: 'topaz', k: 'rind' }], st: { year: 2026, reiser: { '<b>': 2026, topaz: 'x', rewena: 2025 } } };
   const errors = await open(page, { before: (p) => p.addInitScript((v) => { if (!sessionStorage.getItem('x')) { localStorage.setItem('wachstum-prototyp-v1', v); sessionStorage.setItem('x', '1'); } }, JSON.stringify(bad)) });
   const r = await page.evaluate(() => window.__api.tx((o) => ({ trees: o.GARD.trees.map((t) => [t.id, t.art, t.ul, t.s.G.length, Math.max(...t.s.G.map((g) => g.L)), Math.max(...t.s.G.map((g) => g.ws))]), tacts: o.TACTS.map((e) => e.t + ':' + (e.k || '')), reiser: o.st.reiser })));

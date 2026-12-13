@@ -1691,11 +1691,20 @@ const SKEY = 'wachstum-prototyp-v1';
 const store = (() => { try { const ls = window.localStorage; ls.setItem(SKEY + '-t', '1'); ls.removeItem(SKEY + '-t'); return ls; } catch (e) { return null; } })();
 let awayFrom = null;
 const OLDID = ['I', 'II', 'III'];
+// Version des Standardgartens. Ältere Spielstände bekommen einmalig den neuen Garten (gv im Speicher).
+// Was am alten Grundriss hängt (Eingriffe, Baumeingriffe, Vorfrucht, abgehakte Aufgaben) fällt mit weg;
+// Tagebuch, Jahr, Ziele, Figur, Modus und Einstellungen bleiben.
+const GV = 2;
+let gardReset = false;
 const loadSaved = () => {
   if (!store || HOT.st) return;
   let sv = null; try { sv = JSON.parse(store.getItem(SKEY) || 'null'); } catch (e) { sv = null; }
   if (!sv || (sv.v !== 1 && sv.v !== 2)) return;
-  if (sv.v === 1) { // alter Stand: nur Zeichen je Feld und Eingriffe mit Beet-Nummer
+  gardReset = (sv.gv || 1) < GV;
+  if (gardReset) { // alter Grundriss: neuen Standardgarten nehmen (GARD ist hier schon G0)
+    buildModel(); JOUR = sv.v === 2 ? sv.jour || [] : [];
+    if (sv.v === 2) ['year', 'seenY', 'hedgehog', 'tour', 'yrs', 'goals', 'seeds', 'hour', 'realCal', 'vpick', 'wheelMin', 'mode', 'chr', 'reiser', 'pick'].forEach((k) => { if (sv.st && sv.st[k] != null) st[k] = sv.st[k]; });
+  } else if (sv.v === 1) { // alter Stand: nur Zeichen je Feld und Eingriffe mit Beet-Nummer
     (sv.rows || []).forEach((r, n) => { const b = GARD.beds[n]; if (b && b.rows) b.rows = b.rows.map((row, j) => r.slice(j * row.length, (j + 1) * row.length)); });
     buildModel();
     (sv.cuts || []).forEach((c, k) => { if (cells[k] && Array.isArray(c)) cells[k].cut = c; });
@@ -1748,7 +1757,7 @@ LAT = locNow().lat * Math.PI / 180; WX = genWX(st.year, GARD.loc);
 const snapState = () => ({ st: Object.assign({}, st, { edit: false, gedit: false }), gard: packGarden(), acts: ACTS, tacts: TACTS, autoWater, carry: CARRY, hist: HIST, jour: JOUR, realwx: REALWX });
 const save = () => {
   if (!store) return;
-  try { const s = snapState(); store.setItem(SKEY, JSON.stringify({ v: 2, t: Date.now(), day: st.day, speed: st.speed, seen: st.seen, autoWater, gard: s.gard, acts: ACTS, tacts: TACTS, carry: CARRY, hist: HIST, jour: JOUR, st: { year: st.year, seenY: st.seenY, realCal: st.realCal, done: st.done, vpick: st.vpick, rotNext: st.rotNext, heap0: st.heap0, wheelMin: !!st.wheelMin, mode: st.mode, chr: st.chr, pick: st.pick, hedgehog: st.hedgehog, tour: st.tour, yrs: st.yrs, goals: st.goals, seeds: st.seeds, reiser: st.reiser, hour: st.hour } })); } catch (e) { /* voll oder gesperrt */ }
+  try { const s = snapState(); store.setItem(SKEY, JSON.stringify({ v: 2, gv: GV, t: Date.now(), day: st.day, speed: st.speed, seen: st.seen, autoWater, gard: s.gard, acts: ACTS, tacts: TACTS, carry: CARRY, hist: HIST, jour: JOUR, st: { year: st.year, seenY: st.seenY, realCal: st.realCal, done: st.done, vpick: st.vpick, rotNext: st.rotNext, heap0: st.heap0, wheelMin: !!st.wheelMin, mode: st.mode, chr: st.chr, pick: st.pick, hedgehog: st.hedgehog, tour: st.tour, yrs: st.yrs, goals: st.goals, seeds: st.seeds, reiser: st.reiser, hour: st.hour } })); } catch (e) { /* voll oder gesperrt */ }
 };
 window.claude?.hot?.snapshot?.(snapState);
 let cutVer = 0;
@@ -5080,6 +5089,7 @@ $('#wheelTog').onclick = () => { setWheelMin(!st.wheelMin); save(); }; if (st.wh
 $('#brushOff').onclick = () => { st.brush = null; updBrushBar(); renderPanel(); }; updBrushBar();
 document.querySelectorAll('.tempo button').forEach((x) => x.setAttribute('aria-pressed', +x.dataset.s === st.speed));
 requestAnimationFrame(loop);
+if (gardReset) { save(); setTimeout(() => toast('Neuer Standardgarten: dein Garten wurde einmalig auf die neue Vorlage gesetzt. Tagebuch, Ziele und Figur bleiben.'), 600); }
 if (st.realCal && st.year < NOWY) setTimeout(catchUpYears, 500);
 else if (awayFrom != null) setTimeout(() => showAway(awayFrom), 400);
 if (st.tour === 0 && !HOT.st && awayFrom == null) setTimeout(() => tourStart(true), 900);

@@ -74,6 +74,7 @@ Dieses Dokument beschreibt, was im Prototyp seit Runde 3 dazugekommen ist und wi
   - Aufgaben als Kalenderdatei (ICS).
   - Tagebuch als CSV.
   - Spielstand als JSON, zum Umziehen auf ein anderes Gerät. Der Spielstand lässt sich dort auch wieder laden.
+  - Neuer Standardgarten: Spielstände ohne `gv` (Gartenversion) bekommen beim Laden einmalig den neuen Standardgarten. Was am alten Grundriss hängt (Eingriffe, Baumeingriffe, Vorfrucht, abgehakte Aufgaben), fällt weg; Tagebuch, Jahr, Ziele, Figur, Modus und Einstellungen bleiben. Ein Hinweis erscheint einmal.
 - Geladene Spielstände werden geprüft:
   - Beet-IDs nur aus Buchstaben und Ziffern.
   - Namen ohne spitze Klammern und Anführungszeichen.

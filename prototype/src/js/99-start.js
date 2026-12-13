@@ -24,6 +24,7 @@ $('#wheelTog').onclick = () => { setWheelMin(!st.wheelMin); save(); }; if (st.wh
 $('#brushOff').onclick = () => { st.brush = null; updBrushBar(); renderPanel(); }; updBrushBar();
 document.querySelectorAll('.tempo button').forEach((x) => x.setAttribute('aria-pressed', +x.dataset.s === st.speed));
 requestAnimationFrame(loop);
+if (gardReset) { save(); setTimeout(() => toast('Neuer Standardgarten: dein Garten wurde einmalig auf die neue Vorlage gesetzt. Tagebuch, Ziele und Figur bleiben.'), 600); }
 if (st.realCal && st.year < NOWY) setTimeout(catchUpYears, 500);
 else if (awayFrom != null) setTimeout(() => showAway(awayFrom), 400);
 if (st.tour === 0 && !HOT.st && awayFrom == null) setTimeout(() => tourStart(true), 900);

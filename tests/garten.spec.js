@@ -90,12 +90,32 @@ test('Echtes Wetter und Wetterbericht (Open-Meteo, nachgestellt)', async ({ page
 });
 
 test('Manipulierter Spielstand wird bereinigt', async ({ page }) => {
-  const bad = { v: 2, t: Date.now(), day: 150, gard: { name: '<img src=x onerror=alert(1)>', loc: 'ulm', lawn: { w: 7.8, d: 5.6 }, beds: [{ id: 'I<b>', name: '<script>alert(2)</script>', x: 0, z: 0, type: 'hoch', nx: 4, nz: 3, cells: [['T', 0, [['T', 135, null, '"><svg onload=alert(3)>']]]] }] }, acts: [{ t: 'x', b: 'I' }], st: { year: 2026, done: 'kaputt', vpick: { T: 'zz' }, rotNext: { I: '<b>' }, heap0: [2026, 'x', 5] } };
+  const bad = { v: 2, gv: 2, t: Date.now(), day: 150, gard: { name: '<img src=x onerror=alert(1)>', loc: 'ulm', lawn: { w: 7.8, d: 5.6 }, beds: [{ id: 'I<b>', name: '<script>alert(2)</script>', x: 0, z: 0, type: 'hoch', nx: 4, nz: 3, cells: [['T', 0, [['T', 135, null, '"><svg onload=alert(3)>']]]] }] }, acts: [{ t: 'x', b: 'I' }], st: { year: 2026, done: 'kaputt', vpick: { T: 'zz' }, rotNext: { I: '<b>' }, heap0: [2026, 'x', 5] } };
   const errors = await open(page, { before: (p) => p.addInitScript((v) => { if (!sessionStorage.getItem('x')) { localStorage.setItem('wachstum-prototyp-v1', v); sessionStorage.setItem('x', '1'); } }, JSON.stringify(bad)) });
   const html = await page.evaluate(() => document.body.innerHTML);
   expect(html).not.toMatch(/<img src=x|<script>alert|onload=alert/);
   expect(await page.evaluate(() => typeof window.__st.done)).toBe('object');
   expect(await page.evaluate(() => window.__st.rotNext)).toBeNull();
+  expect(errors).toEqual([]);
+});
+
+test('Alter Spielstand bekommt einmalig den neuen Standardgarten', async ({ page }) => {
+  // Stand von vor der Umstellung: alter Grundriss, ohne gv
+  const old = { v: 2, t: Date.now(), day: 150, gard: { name: 'Alt', loc: 'ulm', lawn: { w: 7.8, d: 5.6 }, beds: [{ id: 'I', name: 'Altes Beet', x: 0, z: 0, type: 'hoch', rows: ['TTTT', 'TTTT'] }] },
+    acts: [{ t: 'comp', b: 'I', d: 120, y: 2026 }], jour: [{ t: 'note', d: 100, y: 2026, txt: 'bleibt' }], st: { year: 2026, goals: { korb: 1 }, mode: 'cozy' } };
+  const errors = await open(page, { before: (p) => p.addInitScript((v) => { if (!sessionStorage.getItem('x')) { localStorage.setItem('wachstum-prototyp-v1', v); sessionStorage.setItem('x', '1'); } }, JSON.stringify(old)) });
+  const r = await page.evaluate(() => window.__api.tx((o) => ({ lawn: o.GARD.lawn, beds: o.GARD.beds.map((b) => b.name), heap2: !!o.GARD.heap2, trees: o.GARD.trees.length })));
+  expect(r.lawn).toEqual({ w: 9.6, d: 6 });
+  expect(r.beds).toContain('Gemüsebeet West');
+  expect(r.heap2).toBe(true); expect(r.trees).toBe(2);
+  await expect(page.locator('#toast')).toContainText('Neuer Standardgarten');
+  const sv = await page.evaluate(() => JSON.parse(localStorage.getItem('wachstum-prototyp-v1')));
+  expect(sv.gv).toBe(2); expect(sv.acts).toEqual([]);
+  expect(sv.jour.map((j) => j.txt)).toContain('bleibt'); expect(sv.st.goals.korb).toBeTruthy(); expect(sv.st.mode).toBe('cozy');
+  // nur einmal: ein danach geänderter Garten bleibt beim nächsten Laden
+  await page.evaluate(() => { window.__api.tx((o) => { o.GARD.name = 'Meiner'; }); const s = JSON.parse(localStorage.getItem('wachstum-prototyp-v1')); s.gard.name = 'Meiner'; localStorage.setItem('wachstum-prototyp-v1', JSON.stringify(s)); });
+  await page.reload(); await page.waitForFunction(() => window.__api);
+  expect(await page.evaluate(() => window.__api.tx((o) => o.GARD.name))).toBe('Meiner');
   expect(errors).toEqual([]);
 });
 
