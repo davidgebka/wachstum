@@ -106,7 +106,7 @@ const toolUse = (t, b) => {
   if (!b) { say(t === 'water' ? 'Zieh die Gießkanne auf ein Beet.' : 'Zieh den Kompost auf ein Beet.'); return false; }
   if (hasAct(t, b.id, d)) { say(t === 'water' ? 'Beet ' + b.id + ' ist heute schon gegossen.' : 'In Beet ' + b.id + ' liegt schon frischer Kompost.'); return false; }
   if (t === 'comp' && heapLeft(d) < compNeed(b)) { say('Der Komposthaufen ist leer. Im Herbst gibt es neuen.'); return false; }
-  CMD.act(t, b.id); figDo(bedSpot(b), POSE[t], LINE[t], FX[t]); return true;
+  CMD.act(t, b.id); figDo(bedSpot(b), POSE[t], LINE[t], FX[t], t); return true;
 };
 const toolBedAt = (cx, cy) => { const r = stageEl.getBoundingClientRect(), c = pick(cx - r.left, cy - r.top); return c ? c.b : null; };
 const toolHL = (b) => lbls.forEach((el, n) => el.classList.toggle('drop', !!b && b.n === n));

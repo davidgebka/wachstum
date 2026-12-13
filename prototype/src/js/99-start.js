@@ -10,7 +10,7 @@ const loop = (now) => {
   refresh(); try { czFrame(); } catch (e) { if (!czErr++) console.error(e); }
   if (now - lastSave > 5000) { lastSave = now; save(); }
   // Figur und Sprechblase sind reine Darstellung: ein Fehler dort darf die Zeit nie anhalten
-  animCritters(now); animWeather(now, dt); try { figTick(now, dt); bubbleTick(now); } catch { chr.visible = false; bubble.hidden = true; }
+  animCritters(now); animWeather(now, dt); try { figTick(now, dt); bubbleTick(now); } catch { chr.visible = false; chrTool.visible = false; bubble.hidden = true; }
   try { animFauna(now, dt); } catch (e) { if (!faunaErr++) console.error(e); faunaG.visible = false; } sndTick(now); R.setClearColor(0x000000, 0); R.render(scene, cam); renderCube(); placeOverlay();
   requestAnimationFrame(loop);
 };
@@ -31,7 +31,8 @@ if (st.tour === 0 && !HOT.st && awayFrom == null) setTimeout(() => tourStart(tru
 const yfs = (c) => c.yf.map((v) => v.toFixed(2)).join('/');
 window.__st = st; window.__anim = (o) => animTo(o, 1); window.__fig = () => ({ x: FIG.x, z: FIG.z, n: FIG.path.length, end: FIG.path[FIG.path.length - 1], vis: chr.visible });
 window.__api = {
-  chrDraw: { CW, CH, CHR, CHR0, draw: drawChr }, // für Tests der Figur
+  chrDraw: { CW, CH, CHR, CHR0, draw: drawChr, tool: drawTool, BIGT }, // für Tests der Figur und ihrer Werkzeuge
+  carry: () => FIG.carry,
   // Tiere: alle Bilder, Zustand der Katze und was gerade zu sehen ist (für Tests)
   faunaTex: () => Object.entries(Object.assign({ ball: ballT, poop: poopT }, CATT, BIRDT, { swal0: swalT[0], swal1: swalT[1], hum0: humT[0], hum1: humT[1], slug0: slugT[0], slug1: slugT[1], worm0: wormT[0], worm1: wormT[1] }, bflyT)).map(([k, t]) => [k, t.image]),
   fauna: () => ({ cat: { st: CAT.st, vis: CAT.m.visible, x: CAT.x, z: CAT.z, dug: CAT.dug }, birds: BIRDS.map((B) => B.k + ':' + B.st + (B.m.visible ? '' : '-')), swal: SWAL.filter((S) => S.m.visible).length, hum: HUM.filter((m) => m.visible).length, bfly: BFL.filter((m) => m.visible).length, slugs: SLUGM.filter((m) => m.visible).length, worms: WORMM.filter((m) => m.visible).length, poop: poopM.filter((m) => m.visible).length, nest: nestBox.visible, twigs: twigG.children.length, digs: (SIM.cat || []).map((e) => e.d + e.b) }),

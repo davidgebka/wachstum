@@ -199,3 +199,28 @@ test('Während du weg warst: Zeit läuft im Cozy-Modus höchstens eine Woche, di
   expect(r.nb).toBeTruthy(); expect(r.h2).toBe(r.h);
   expect(errors).toEqual([]);
 });
+
+test('Große Werkzeuge holt die Figur aus dem Schuppen, Kleinzeug trägt sie am Gürtel', async ({ page }) => {
+  const errors = await open(page);
+  await cozy(page, { day: 150 });
+  await page.evaluate(() => window.__api.goGarden()); await page.waitForTimeout(700);
+  const h0 = await page.evaluate(() => window.__api.simHash());
+  // Kompost braucht den Spaten: erst zum Schuppen
+  await page.evaluate(() => window.__api.cmd('act', 'comp', 'III'));
+  await page.click('#czTools [data-tool=comp]');
+  const to = await page.evaluate(() => window.__api.bedXY(0)); await page.mouse.click(to.x, to.y);
+  const shed = await page.evaluate(() => window.__api.tx((o) => ({ x: o.GARD.shed.x - 0.18, z: o.GARD.shed.z + 0.9 })));
+  const end = await page.evaluate(() => window.__fig().end);
+  expect(Math.hypot(end[0] - shed.x, end[1] - shed.z)).toBeLessThan(0.4);
+  expect(await page.evaluate(() => window.__api.carry())).toBeNull();
+  await page.waitForFunction(() => window.__api.carry() === 'spaten', null, { timeout: 20000 });
+  // die Rechnung kennt den Gang nicht: Wirkung kam vorher über denselben Befehl
+  const data = JSON.parse(await page.evaluate(() => window.__api.modelData()));
+  expect(data.acts.filter((a) => a.t === 'comp').map((a) => a.b).sort()).toEqual(['I', 'III']);
+  expect(await page.evaluate(() => window.__api.simHash())).not.toBe(h0);
+  // nach der Arbeit kommt der Spaten zurück in den Schuppen
+  await page.waitForFunction(() => window.__api.carry() === null, null, { timeout: 30000 });
+  // Schere und Korb brauchen keinen Gang: Ausgeizen geht direkt ans Beet
+  expect(await page.evaluate(() => window.__api.chrDraw.BIGT.cut)).toBeUndefined();
+  expect(errors).toEqual([]);
+});

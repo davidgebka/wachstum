@@ -2451,6 +2451,15 @@ const drawChr = (g, ch, pose, f, back, blink) => {
     if (!back) { rr(cx - 10, ty + 33, 20, 13, 4, shade(pants, 0.84)); circ(cx - 17, ty + 30, 3.2, '#e8d48a'); circ(cx + 17, ty + 30, 3.2, '#e8d48a'); }
     g.strokeStyle = pants; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx - 17, ty + 30); g.lineTo(cx - 20, ty + 4); g.moveTo(cx + 17, ty + 30); g.lineTo(cx + 20, ty + 4); g.stroke();
   } else { rr(cx - 29, ty + 48, 58, 18, 8, pants); g.fillStyle = shade(pants, 0.8); g.fillRect(cx - 29, ty + 48, 58, 4); }
+  // Gürtel mit Kleinzeug: Handschaufel, Schere und Bindfaden sind immer dabei; Großes holt die Figur aus dem Schuppen
+  if (pose !== 'basket') {
+    rr(cx - 29, ty + 44, 58, 6, 3, '#5a3e26');
+    if (!back) {
+      rr(cx + 10, ty + 46, 14, 15, 4, '#8a6a44'); rr(cx + 15, ty + 35, 4, 13, 2, '#b07f3e'); rr(cx + 13, ty + 31, 8, 7, 2, '#9aa4a0');
+      g.strokeStyle = '#c9553a'; g.lineWidth = 2.4; [cx - 21, cx - 14].forEach((x) => { g.beginPath(); g.arc(x, ty + 53, 3, 0, 7); g.stroke(); }); g.strokeStyle = '#8f9a96'; g.beginPath(); g.moveTo(cx - 19, ty + 56); g.lineTo(cx - 15, ty + 64); g.moveTo(cx - 16, ty + 56); g.lineTo(cx - 20, ty + 64); g.stroke();
+      circ(cx - 3, ty + 55, 4, '#d8c690'); g.strokeStyle = '#b8a670'; g.lineWidth = 1.2; g.beginPath(); g.arc(cx - 3, ty + 55, 2, 0, 7); g.stroke();
+    }
+  }
   // Hals
   rr(cx - 8, hy + 26, 16, 12, 5, shade(skin, 0.86));
   if (ch.extra === 'halstuch') { g.fillStyle = '#c9553a'; g.beginPath(); g.moveTo(cx - 17, ty - 2); g.lineTo(cx + 17, ty - 2); g.lineTo(cx + 4, ty + 16); g.closePath(); g.fill(); circ(cx + 2, ty + 1, 2, '#f6f1e6'); circ(cx - 8, ty + 2, 2, '#f6f1e6'); }
@@ -2494,11 +2503,55 @@ const texChr = (pose, f, back, blink) => {
 const chrGeo = new THREE.PlaneGeometry(1, 1); chrGeo.translate(0, 0.5, 0);
 const chrM = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.35, side: THREE.DoubleSide });
 const chr = new THREE.Mesh(chrGeo, chrM); chr.visible = false; scene.add(chr);
+// ---------- Große Werkzeuge: holt die Figur aus dem Schuppen (die Gießkanne an der Regentonne) ----------
+// Reine Darstellung: die Arbeit ist über CMD schon erledigt, der Gang zum Schuppen ändert nichts an der Rechnung.
+const BIGT = { comp: 'spaten', turn: 'gabel', clear: 'gabel', pile: 'rechen', fleece: 'vlies', roof: 'vlies', nest: 'kasten', water: 'kanne', Tcut: 'leiter', Tthin: 'leiter', Tmumien: 'leiter', Tmonilia: 'leiter', Trake: 'rechen', TfleeceT: 'vlies', TwaterT: 'kanne', Thotel: 'kasten', Tnest: 'kasten' };
+const TOOLN = { leiter: 'Erst die Leiter aus dem Schuppen.', spaten: 'Den Spaten holen.', gabel: 'Die Grabgabel holen.', rechen: 'Den Rechen holen.', vlies: 'Das Vlies liegt im Schuppen.', kasten: 'Den Kasten aus dem Schuppen holen.', kanne: 'Erst die Kanne an der Tonne füllen.' };
+const toolSpot = (k) => (k === 'kanne' ? { x: BARREL.x - 0.05, z: BARREL.z + 0.5 } : { x: SHED.x - 0.18, z: SHED.z + 0.9 });
+const drawTool = (g, k, m) => {
+  g.save(); g.translate((CW - 160) / 2, 0); const cx = 80, lean = m === 'lean';
+  const line = (x0, y0, x1, y1, w, col) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); };
+  const rr = (x, y, w, h, r, col) => { g.fillStyle = col; g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.fill(); };
+  const wood = '#b88a52', woodD = '#8a6638', steel = '#9aa4a0';
+  if (k === 'leiter') {
+    const [a, b] = lean ? [[cx + 50, 40], [cx + 54, 230]] : [[cx - 64, 62], [cx + 60, 150]], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy), nx = -dy / L * 14, ny = dx / L * 14;
+    for (let q = 14; q < L - 6; q += 20) { const x = a[0] + dx * q / L, y = a[1] + dy * q / L; line(x, y, x + nx, y + ny, 4, woodD); }
+    line(a[0], a[1], b[0], b[1], 5, wood); line(a[0] + nx, a[1] + ny, b[0] + nx, b[1] + ny, 5, wood);
+  } else if (k === 'spaten' || k === 'gabel') {
+    const x = lean ? cx + 58 : cx + 36, y0 = lean ? 96 : 62;
+    line(x, y0 + 8, x, y0 + 128, 5, wood); line(x - 7, y0, x + 7, y0, 4, woodD); line(x - 7, y0, x - 5, y0 + 9, 3, woodD); line(x + 7, y0, x + 5, y0 + 9, 3, woodD);
+    if (k === 'spaten') rr(x - 9, y0 + 124, 18, 30, 4, steel); else { rr(x - 10, y0 + 124, 20, 6, 2, steel); [-8, -3, 3, 8].forEach((o) => line(x + o, y0 + 128, x + o, y0 + 152, 2.6, steel)); }
+  } else if (k === 'rechen') {
+    const [a, b] = lean ? [[cx + 60, 70], [cx + 60, 216]] : [[cx + 14, 60], [cx + 48, 214]];
+    line(a[0], a[1], b[0], b[1], 4.5, wood); line(b[0] - 17, b[1], b[0] + 17, b[1], 5, steel); for (let o = -15; o <= 15; o += 6) line(b[0] + o, b[1], b[0] + o, b[1] + 10, 2.2, steel);
+  } else if (k === 'vlies') {
+    if (lean) { rr(cx + 22, 212, 56, 17, 8, '#f2f2ea'); g.fillStyle = '#dcdcd0'; g.beginPath(); g.ellipse(cx + 30, 220, 5, 8, 0, 0, 7); g.fill(); }
+    else { rr(cx - 38, 126, 76, 18, 9, '#f4f4ee'); g.fillStyle = '#dcdcd0'; g.beginPath(); g.ellipse(cx - 30, 135, 5, 9, 0, 0, 7); g.fill(); line(cx - 20, 128, cx - 20, 142, 1.5, '#e0dfd2'); line(cx + 10, 128, cx + 10, 142, 1.5, '#e0dfd2'); }
+  } else if (k === 'kasten') {
+    const x = lean ? cx + 40 : cx - 16, y = lean ? 198 : 126;
+    rr(x, y, 32, 32, 4, '#a8794a'); g.fillStyle = '#8a5f36'; g.beginPath(); g.moveTo(x - 4, y + 2); g.lineTo(x + 16, y - 12); g.lineTo(x + 36, y + 2); g.closePath(); g.fill(); g.fillStyle = '#3e2e20'; g.beginPath(); g.arc(x + 16, y + 14, 5, 0, 7); g.fill();
+  } else if (k === 'kanne') {
+    const x = lean ? cx + 40 : cx + 22, y = lean ? 206 : 150;
+    rr(x, y, 30, 24, 6, '#5f9a8a'); rr(x, y, 30, 6, 3, '#78b2a2'); line(x + 26, y + 12, x + 42, y - 2, 5, '#5f9a8a'); g.strokeStyle = '#4c8072'; g.lineWidth = 3.5; g.beginPath(); g.arc(x + 15, y + 2, 10, Math.PI, 0); g.stroke();
+  }
+  g.restore();
+};
+const toolM = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.35, side: THREE.DoubleSide });
+const chrTool = new THREE.Mesh(chrGeo, toolM); chrTool.visible = false; scene.add(chrTool);
+const toolTx = {};
+const texTool = (k, m) => toolTx[k + m] || (toolTx[k + m] = spriteTex(CW, CH, (g) => drawTool(g, k, m)));
 const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CHRH = 0.7; // Höhe in Metern: klein und rund, passend zu den Beeten
-const FIG = { x: 0, z: 0, path: [], face: 1, back: false, pose: 'idle', t: 0, goal: '', look: null, act: null, queue: null, ripeT: 0, idle: 0, slow: false, blink: 0 };
+const FIG = { x: 0, z: 0, path: [], face: 1, back: false, pose: 'idle', t: 0, goal: '', look: null, act: null, queue: null, ripeT: 0, idle: 0, slow: false, blink: 0, carry: null };
 // Arbeit zeigen: hinlaufen, dann die passende Haltung. Die Wirkung kam vorher schon über CMD.
-const figDo = (target, pose, line, fx) => { if (!isCozy()) return; if (target) { walkTo(target.x, target.z, target); camFollow(); } FIG.slow = false; FIG.queue = { pose, line, fx }; if (st.chrAuto) setTimeout(chrOffer, 2600); };
+// what: Art der Arbeit (für große Werkzeuge: erst zum Schuppen, beim schnellen Vorspulen nicht)
+const figDo = (target, pose, line, fx, what) => {
+  if (!isCozy()) return; FIG.slow = false;
+  const tool = BIGT[what] || null;
+  if (tool && FIG.carry !== tool && target && st.speed < 1) { const at = toolSpot(tool); walkTo(at.x, at.z); FIG.queue = { fetch: tool, target, pose, line, fx }; say(TOOLN[tool], 2400); }
+  else { if (tool) FIG.carry = tool; if (target) walkTo(target.x, target.z, target); FIG.queue = { pose, line, fx }; }
+  if (target) camFollow(); if (st.chrAuto) setTimeout(chrOffer, 2600);
+};
 // Kamera zeigt die Arbeit: im ganzen Garten sanft zur Figur zoomen, danach wieder zurück (nicht beim Vorspulen, nicht während man selbst die Kamera bewegt)
 let camBack = null, camBackT = 0;
 const camFollow = () => {
@@ -2568,7 +2621,7 @@ const figToCell = (c) => walkTo(c.x, c.z, c);
 const figPlace = (c) => { buildGrid(); const q = nearestFree(c ? c.x : SHED.x - 0.18, c ? c.z : SHED.z + 0.9); if (q >= 0) [FIG.x, FIG.z] = gPos(q); FIG.path = []; FIG.look = c || null; };
 // in jedem Bild: laufen, zur Pflanze drehen, Bild wählen
 const figTick = (t, dt) => {
-  if (!isCozy()) { chr.visible = false; return; }
+  if (!isCozy()) { chr.visible = false; chrTool.visible = false; return; }
   chr.visible = true;
   const goal = st.lvl === 'garden' ? '' : 'c' + st.sel;
   if (goal && goal !== FIG.goal) figToCell(cells[st.sel]);
@@ -2584,7 +2637,13 @@ const figTick = (t, dt) => {
     const dx = FIG.look.x - FIG.x, dz = FIG.look.z - FIG.z, sx = dx * right.x + dz * right.z, sz = dx * fwd.x + dz * fwd.z;
     if (Math.abs(sx) > 0.05) FIG.face = sx > 0 ? 1 : -1; FIG.back = sz > Math.abs(sx) * 1.2;
   }
-  if (!moving && FIG.queue) { FIG.act = { pose: FIG.queue.pose, until: t + 2200 }; if (FIG.queue.line) say(FIG.queue.line); if (FIG.queue.fx) popFx(FIG.x, FIG.z, FIG.queue.fx); FIG.queue = null; }
+  if (!moving && FIG.queue) { const q = FIG.queue; FIG.queue = null;
+    if (q.stow) FIG.carry = null; // Werkzeug zurück an seinen Platz
+    else if (q.fetch) { FIG.carry = q.fetch; walkTo(q.target.x, q.target.z, q.target); FIG.queue = { pose: q.pose, line: q.line, fx: q.fx }; }
+    else { FIG.act = { pose: q.pose, until: t + 2200 }; if (q.line) say(q.line); if (q.fx) popFx(FIG.x, FIG.z, q.fx); } }
+  // fertig: das große Werkzeug nach ein paar Sekunden wieder wegbringen
+  if (FIG.carry && !moving && !FIG.act && !FIG.queue && FIG.idle && t - FIG.idle > 5000 && st.speed < 1 && tourI < 0) { const at = toolSpot(FIG.carry); if (walkTo(at.x, at.z)) FIG.queue = { stow: true }; else FIG.carry = null; }
+  else if (FIG.carry && st.speed >= 1 && !FIG.queue && !FIG.act) FIG.carry = null;
   // nichts zu tun: ab und zu durch den Garten schlendern und bei einer Pflanze stehen bleiben
   if (moving || FIG.act || FIG.queue) FIG.idle = t; else if (!FIG.idle) FIG.idle = t;
   if (st.lvl === 'garden' && !moving && !FIG.act && t - FIG.idle > 9000 + (FIG.x * 997 % 1) * 6000 && tourI < 0 && !dlg.open) { FIG.idle = t; const grow = cells.filter((c) => phaseOf(c, st.day)), c = grow.length ? grow[Math.floor(Math.random() * grow.length)] : null; if (c && figToCell(c)) FIG.slow = true; }
@@ -2600,6 +2659,9 @@ const figTick = (t, dt) => {
   chr.scale.set(FIG.face * sc * CW / CH, breathe * sc / Math.max(0.5, Math.cos(st.el * Math.PI / 180)), 1);
   chr.position.set(FIG.x, 0.004, FIG.z);
   const cd = camDir(st.az, st.el); chr.rotation.set(0, Math.atan2(cd.x, cd.z), 0);
+  // getragenes oder abgestelltes Werkzeug: dieselbe Fläche wie die Figur, ein Hauch näher zur Kamera
+  const tk = FIG.carry && !(act === 'water' && FIG.carry === 'kanne') ? FIG.carry : null; chrTool.visible = !!tk;
+  if (tk) { const tt = texTool(tk, moving || !act ? 'carry' : 'lean'); if (toolM.map !== tt) { toolM.map = tt; toolM.needsUpdate = true; } chrTool.scale.copy(chr.scale); chrTool.position.set(FIG.x + cd.x * 0.03, 0.004, FIG.z + cd.z * 0.03); chrTool.rotation.copy(chr.rotation); }
   // nach der gezeigten Arbeit zurück zur vorigen Ansicht
   if (camBack) { if (st.lvl !== 'garden') camBack = null; else if (!moving && !FIG.queue && !FIG.act && !anim) { if (!camBackT) camBackT = t + 900; else if (t > camBackT) { animTo(camBack, 700); camBack = null; camBackT = 0; } } else camBackT = 0; }
   // Kamera folgt sanft, wenn im Garten nah herangezoomt
@@ -3921,8 +3983,8 @@ const projBox = (t) => {
 ACT.tGrp = (el) => { tGrp = +el.dataset.g; if (tCut && tCut.k !== 'ws' && tCut.k !== 'comp') tCut.g = tGrp; renderPanel(); };
 ACT.tCut = (el) => { tCut = { k: el.dataset.k, g: +el.dataset.g }; if (tCut.g >= 0) tGrp = tCut.g; renderPanel(); };
 ACT.tCutX = () => { tCut = null; renderPanel(); };
-ACT.tCutDo = () => { const t = treeSel(); if (!t || !tCut) return; const c = tCut; if (CMD.tact('cut', t.id, { g: c.g, k: c.k })) { tCut = null; figDo(treeSpot(t), 'kneel', TLINE.cut); toast(CUTK[c.k][0] + ': erledigt'); } };
-ACT.tAct = (el) => { const t = treeSel(), k = el.dataset.t; if (!t || el.getAttribute('aria-pressed') === 'true') return; if (CMD.tact(k, t.id, {})) figDo(treeSpot(t), POSE[k === 'waterT' ? 'water' : 'kneel'], TLINE[k]); };
+ACT.tCutDo = () => { const t = treeSel(); if (!t || !tCut) return; const c = tCut; if (CMD.tact('cut', t.id, { g: c.g, k: c.k })) { tCut = null; figDo(treeSpot(t), 'kneel', TLINE.cut, null, 'Tcut'); toast(CUTK[c.k][0] + ': erledigt'); } };
+ACT.tAct = (el) => { const t = treeSel(), k = el.dataset.t; if (!t || el.getAttribute('aria-pressed') === 'true') return; if (CMD.tact(k, t.id, {})) figDo(treeSpot(t), POSE[k === 'waterT' ? 'water' : 'kneel'], TLINE[k], null, 'T' + k); };
 ACT.tUn = (el) => CMD.untact(el.dataset.t, el.dataset.tr, +el.dataset.d, el.dataset.g === '' ? null : +el.dataset.g, el.dataset.k || null, el.dataset.v || null);
 ACT.tStruct = (el) => CMD.structure(el.dataset.k);
 ACT.tGv = (el) => { tGv = el.value; renderPanel(); };
@@ -3999,7 +4061,7 @@ const czTree = (t, d) => {
   if (st.lupe && r) { const loss = treeLoss(t); if (loss.length) h += '<div class="note">Was den Ertrag bremst: ' + loss.slice(0, 3).map(([n, x]) => n + ' −' + Math.round(x * 100) + ' %').join(', ') + '</div>'; }
   return h;
 };
-ACT.czTCut = (el) => { const t = treeSel(), k = el.dataset.k; if (t && CMD.tact('cut', t.id, { g: +el.dataset.g, k })) figDo(treeSpot(t), 'kneel', TLINE.cut); };
+ACT.czTCut = (el) => { const t = treeSel(), k = el.dataset.k; if (t && CMD.tact('cut', t.id, { g: +el.dataset.g, k })) figDo(treeSpot(t), 'kneel', TLINE.cut, null, 'Tcut'); };
 ACT.czTGraft = (el) => { const t = treeSel(); if (t && CMD.tact('graft', t.id, { g: +el.dataset.g, v: el.dataset.v, k: 'rind' })) figDo(treeSpot(t), 'kneel', TLINE.graft); };
 // Reiserbank im Dialog der Samentüten
 const reiserBank = () => {
@@ -4302,17 +4364,17 @@ const czHarvestBed = (b) => czPickShow(b);
 const czRun = (t) => {
   const b = t.b >= 0 ? BEDS[t.b] : null, bid = b ? b.id : '', spot = b ? bedSpot(b) : t.act === 'turn' ? heapSpot() : t.act === 'pile' ? pileSpot() : t.act === 'nest' ? nestSpot() : t.pre ? shedSpot() : null;
   if (t.act === 'harvest') { czHarvestBed(b); return; }
-  if (treeTask(t)) { const was = st.done[t.key] != null, tt = treeById(t.tr), ta = t.act.split(':')[1]; CMD.task(t.key, t.t, '', t.act, t.tr); if (!was) figDo(tt ? treeSpot(tt) : null, ta === 'waterT' ? 'water' : 'kneel', TLINE[ta] || 'Erledigt.', heart); return; }
+  if (treeTask(t)) { const was = st.done[t.key] != null, tt = treeById(t.tr), ta = t.act.split(':')[1]; CMD.task(t.key, t.t, '', t.act, t.tr); if (!was) figDo(tt ? treeSpot(tt) : null, ta === 'waterT' ? 'water' : 'kneel', TLINE[ta] || 'Erledigt.', heart, 'T' + ta); return; }
   if (t.act === 'follow') { const c = b.cells.find((q) => q.plan.some((p) => p.k === t.c)) || b.cells[0]; czPick = true; czAll = false; focusBed(b.n, c.k); return; }
   if (t.act === 'cut') b.cells.forEach((c) => { const p = phaseOf(c, st.day); if (p && p.k === 'T' && c.look && c.look.mask && c.look.mask.some((x) => x > 0)) CMD.cut(c.k); });
   if (t.act === 'pile') CMD.pile();
   if (t.act === 'nest') CMD.nest();
   const was = st.done[t.key] != null;
   CMD.task(t.key, t.t, bid, MODEL_ACTS.includes(t.act) ? t.act : undefined);
-  if (!was) figDo(spot, POSE[t.act] || 'kneel', LINE[t.act] || (t.pre ? 'Auf der Fensterbank ist alles bereit.' : /säen|pflanzen|legen|stecken/.test(t.t) ? 'Hinein mit dir!' : 'Erledigt.'), FX[t.act] || heart);
+  if (!was) figDo(spot, POSE[t.act] || 'kneel', LINE[t.act] || (t.pre ? 'Auf der Fensterbank ist alles bereit.' : /säen|pflanzen|legen|stecken/.test(t.t) ? 'Hinein mit dir!' : 'Erledigt.'), FX[t.act] || heart, t.act);
 };
 ACT.czDo = (el) => { const t = czTasks(Math.floor(st.day)).find((x) => x.key === el.dataset.k); if (t) czRun(t); };
-const czCare = (t) => { const c = cells[st.sel], on = hasAct(t, c.b.id, Math.floor(st.day)); if (t === 'harvest') { czHarvestBed(c.b); return; } if (t === 'roof') CMD.roof(c.b.n); else if (t === 'twigs') CMD.twigs(c.b.n); else if (t === 'cut') CMD.cut(c.k); else if (!on) CMD.act(t, c.b.id); else return; if ((t !== 'roof' || c.b.roof) && (t !== 'twigs' || c.b.twigs)) figDo(c, POSE[t], LINE[t], FX[t]); };
+const czCare = (t) => { const c = cells[st.sel], on = hasAct(t, c.b.id, Math.floor(st.day)); if (t === 'harvest') { czHarvestBed(c.b); return; } if (t === 'roof') CMD.roof(c.b.n); else if (t === 'twigs') CMD.twigs(c.b.n); else if (t === 'cut') CMD.cut(c.k); else if (!on) CMD.act(t, c.b.id); else return; if ((t !== 'roof' || c.b.roof) && (t !== 'twigs' || c.b.twigs)) figDo(c, POSE[t], LINE[t], FX[t], t); };
 ACT.czAct = (el) => czCare(el.dataset.t);
 ACT.czHarvest = () => czHarvestBed(cells[st.sel].b);
 ACT.czSel = (el) => { st.sel = +el.dataset.k; czPick = false; refresh(true); };
@@ -4323,7 +4385,7 @@ ACT.czFollow = (el) => { if (CMD.follow(st.sel, el.dataset.ch)) { czPick = false
 // Streichen und Abräumen lassen sich zurücknehmen
 const undoToast = (t) => toast(t, () => { undo(); renderPanel(); });
 ACT.czUn = (el) => { const c = cells[st.sel], p = c.plan[+el.dataset.i]; if (!p) return; CMD.unplant(st.sel, +el.dataset.i); undoToast(nmK(p.k) + ' gestrichen'); };
-ACT.czClear = () => { const c = cells[st.sel], p = phaseOf(c, st.day); if (p) { CMD.unplant(st.sel, c.plan.indexOf(p)); figDo(c, 'kneel', LINE.clear); undoToast(nmK(p.k) + ' abgeräumt'); } };
+ACT.czClear = () => { const c = cells[st.sel], p = phaseOf(c, st.day); if (p) { CMD.unplant(st.sel, c.plan.indexOf(p)); figDo(c, 'kneel', LINE.clear, null, 'clear'); undoToast(nmK(p.k) + ' abgeräumt'); } };
 ACT.czWaterMode = () => { st.wAsk = 1; CMD.autoWater(!autoWater); toast(autoWater ? 'Der Regner gießt, wenn es zu trocken wird' : 'Du gießt selbst: durstige Beete melden sich'); };
 ACT.czYear = () => { setSpeed(0); newYear(); };
 // Gießen: gefragt wird, wenn der Regner zum ersten Mal gießen musste; derselbe Schalter wie „Automatisch gießen“ in der Planung
@@ -4719,7 +4781,7 @@ const toolUse = (t, b) => {
   if (!b) { say(t === 'water' ? 'Zieh die Gießkanne auf ein Beet.' : 'Zieh den Kompost auf ein Beet.'); return false; }
   if (hasAct(t, b.id, d)) { say(t === 'water' ? 'Beet ' + b.id + ' ist heute schon gegossen.' : 'In Beet ' + b.id + ' liegt schon frischer Kompost.'); return false; }
   if (t === 'comp' && heapLeft(d) < compNeed(b)) { say('Der Komposthaufen ist leer. Im Herbst gibt es neuen.'); return false; }
-  CMD.act(t, b.id); figDo(bedSpot(b), POSE[t], LINE[t], FX[t]); return true;
+  CMD.act(t, b.id); figDo(bedSpot(b), POSE[t], LINE[t], FX[t], t); return true;
 };
 const toolBedAt = (cx, cy) => { const r = stageEl.getBoundingClientRect(), c = pick(cx - r.left, cy - r.top); return c ? c.b : null; };
 const toolHL = (b) => lbls.forEach((el, n) => el.classList.toggle('drop', !!b && b.n === n));
@@ -5441,7 +5503,7 @@ const loop = (now) => {
   refresh(); try { czFrame(); } catch (e) { if (!czErr++) console.error(e); }
   if (now - lastSave > 5000) { lastSave = now; save(); }
   // Figur und Sprechblase sind reine Darstellung: ein Fehler dort darf die Zeit nie anhalten
-  animCritters(now); animWeather(now, dt); try { figTick(now, dt); bubbleTick(now); } catch { chr.visible = false; bubble.hidden = true; }
+  animCritters(now); animWeather(now, dt); try { figTick(now, dt); bubbleTick(now); } catch { chr.visible = false; chrTool.visible = false; bubble.hidden = true; }
   try { animFauna(now, dt); } catch (e) { if (!faunaErr++) console.error(e); faunaG.visible = false; } sndTick(now); R.setClearColor(0x000000, 0); R.render(scene, cam); renderCube(); placeOverlay();
   requestAnimationFrame(loop);
 };
@@ -5462,7 +5524,8 @@ if (st.tour === 0 && !HOT.st && awayFrom == null) setTimeout(() => tourStart(tru
 const yfs = (c) => c.yf.map((v) => v.toFixed(2)).join('/');
 window.__st = st; window.__anim = (o) => animTo(o, 1); window.__fig = () => ({ x: FIG.x, z: FIG.z, n: FIG.path.length, end: FIG.path[FIG.path.length - 1], vis: chr.visible });
 window.__api = {
-  chrDraw: { CW, CH, CHR, CHR0, draw: drawChr }, // für Tests der Figur
+  chrDraw: { CW, CH, CHR, CHR0, draw: drawChr, tool: drawTool, BIGT }, // für Tests der Figur und ihrer Werkzeuge
+  carry: () => FIG.carry,
   // Tiere: alle Bilder, Zustand der Katze und was gerade zu sehen ist (für Tests)
   faunaTex: () => Object.entries(Object.assign({ ball: ballT, poop: poopT }, CATT, BIRDT, { swal0: swalT[0], swal1: swalT[1], hum0: humT[0], hum1: humT[1], slug0: slugT[0], slug1: slugT[1], worm0: wormT[0], worm1: wormT[1] }, bflyT)).map(([k, t]) => [k, t.image]),
   fauna: () => ({ cat: { st: CAT.st, vis: CAT.m.visible, x: CAT.x, z: CAT.z, dug: CAT.dug }, birds: BIRDS.map((B) => B.k + ':' + B.st + (B.m.visible ? '' : '-')), swal: SWAL.filter((S) => S.m.visible).length, hum: HUM.filter((m) => m.visible).length, bfly: BFL.filter((m) => m.visible).length, slugs: SLUGM.filter((m) => m.visible).length, worms: WORMM.filter((m) => m.visible).length, poop: poopM.filter((m) => m.visible).length, nest: nestBox.visible, twigs: twigG.children.length, digs: (SIM.cat || []).map((e) => e.d + e.b) }),

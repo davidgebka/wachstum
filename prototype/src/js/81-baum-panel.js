@@ -186,8 +186,8 @@ const projBox = (t) => {
 ACT.tGrp = (el) => { tGrp = +el.dataset.g; if (tCut && tCut.k !== 'ws' && tCut.k !== 'comp') tCut.g = tGrp; renderPanel(); };
 ACT.tCut = (el) => { tCut = { k: el.dataset.k, g: +el.dataset.g }; if (tCut.g >= 0) tGrp = tCut.g; renderPanel(); };
 ACT.tCutX = () => { tCut = null; renderPanel(); };
-ACT.tCutDo = () => { const t = treeSel(); if (!t || !tCut) return; const c = tCut; if (CMD.tact('cut', t.id, { g: c.g, k: c.k })) { tCut = null; figDo(treeSpot(t), 'kneel', TLINE.cut); toast(CUTK[c.k][0] + ': erledigt'); } };
-ACT.tAct = (el) => { const t = treeSel(), k = el.dataset.t; if (!t || el.getAttribute('aria-pressed') === 'true') return; if (CMD.tact(k, t.id, {})) figDo(treeSpot(t), POSE[k === 'waterT' ? 'water' : 'kneel'], TLINE[k]); };
+ACT.tCutDo = () => { const t = treeSel(); if (!t || !tCut) return; const c = tCut; if (CMD.tact('cut', t.id, { g: c.g, k: c.k })) { tCut = null; figDo(treeSpot(t), 'kneel', TLINE.cut, null, 'Tcut'); toast(CUTK[c.k][0] + ': erledigt'); } };
+ACT.tAct = (el) => { const t = treeSel(), k = el.dataset.t; if (!t || el.getAttribute('aria-pressed') === 'true') return; if (CMD.tact(k, t.id, {})) figDo(treeSpot(t), POSE[k === 'waterT' ? 'water' : 'kneel'], TLINE[k], null, 'T' + k); };
 ACT.tUn = (el) => CMD.untact(el.dataset.t, el.dataset.tr, +el.dataset.d, el.dataset.g === '' ? null : +el.dataset.g, el.dataset.k || null, el.dataset.v || null);
 ACT.tStruct = (el) => CMD.structure(el.dataset.k);
 ACT.tGv = (el) => { tGv = el.value; renderPanel(); };
@@ -264,7 +264,7 @@ const czTree = (t, d) => {
   if (st.lupe && r) { const loss = treeLoss(t); if (loss.length) h += '<div class="note">Was den Ertrag bremst: ' + loss.slice(0, 3).map(([n, x]) => n + ' −' + Math.round(x * 100) + ' %').join(', ') + '</div>'; }
   return h;
 };
-ACT.czTCut = (el) => { const t = treeSel(), k = el.dataset.k; if (t && CMD.tact('cut', t.id, { g: +el.dataset.g, k })) figDo(treeSpot(t), 'kneel', TLINE.cut); };
+ACT.czTCut = (el) => { const t = treeSel(), k = el.dataset.k; if (t && CMD.tact('cut', t.id, { g: +el.dataset.g, k })) figDo(treeSpot(t), 'kneel', TLINE.cut, null, 'Tcut'); };
 ACT.czTGraft = (el) => { const t = treeSel(); if (t && CMD.tact('graft', t.id, { g: +el.dataset.g, v: el.dataset.v, k: 'rind' })) figDo(treeSpot(t), 'kneel', TLINE.graft); };
 // Reiserbank im Dialog der Samentüten
 const reiserBank = () => {
