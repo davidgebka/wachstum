@@ -5,11 +5,14 @@ const modal = (html, bind, onClose) => { dlg.classList.remove('wide'); $('#dlgIn
 dlg.addEventListener('click', (e) => { if (e.target === dlg || (e.target.closest && e.target.closest('[data-x="close"]'))) dlg.close(); });
 dlg.addEventListener('close', () => { if (dlgClose) { const f = dlgClose; dlgClose = null; f(); } });
 // kleine Meldung unten
-let toastT = 0;
+// Eine Meldung mit „Rückgängig“ wird nicht überschrieben: was währenddessen kommt, wartet dahinter
+let toastT = 0, toastUndo = false; const toastQ = [];
+const toastEnd = () => { clearTimeout(toastT); $('#toast').classList.remove('on'); toastUndo = false; const n = toastQ.shift(); if (n) toastT = setTimeout(() => toast(n), 250); };
 const toast = (t, undoFn) => {
-  const el = $('#toast'); el.textContent = t; el.classList.toggle('act', !!undoFn);
-  if (undoFn) { const b = document.createElement('button'); b.textContent = 'Rückgängig'; b.onclick = () => { el.classList.remove('on'); undoFn(); }; el.appendChild(b); }
-  el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), undoFn ? 6000 : 3600);
+  if (!undoFn && toastUndo) { if (toastQ.length < 4) toastQ.push(t); return; }
+  const el = $('#toast'); el.textContent = t; el.classList.toggle('act', !!undoFn); toastUndo = !!undoFn;
+  if (undoFn) { const b = document.createElement('button'); b.textContent = 'Rückgängig'; b.onclick = () => { toastEnd(); undoFn(); }; el.appendChild(b); }
+  el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(toastEnd, undoFn ? 6000 : 3600);
 };
 // Ziele
 const GOALS = [
@@ -59,7 +62,10 @@ const newYear = (quiet) => {
     const key = cellKey(c), fams = [...new Set(c.plan.map((p) => FAM[p.k]).filter(Boolean))];
     HIST[key] = (HIST[key] || []).filter((e) => e[0] > y - 5).concat([[y, fams.join(',')]]);
     CARRY[key] = [y, +c.ns[366].toFixed(2)];
-    c.plan = fixOverlap(c.plan.map((p) => (p.k === 'R' ? mkPhase('R', 1) : mkPhase(p.k, p.a, Object.assign(p.n !== CROP[p.k].n && !/nächstes/.test(p.n) ? { n: p.n } : {}, p.stop != null ? { stop: p.stop } : {}, p.v ? { v: p.v } : {})))));
+    c.cut = [null, null, null]; // Geiztriebe wachsen im neuen Jahr neu
+    // junge Erdbeeren stehen ab jetzt das ganze Jahr: was vor ihnen im Feld stand, fällt weg
+    const yR = c.plan.find((p) => p.k === 'R' && p.a > 1 && p.stop == null);
+    c.plan = yR ? [mkPhase('R', 1)] : fixOverlap(c.plan.map((p) => (p.k === 'R' ? mkPhase('R', 1) : mkPhase(p.k, p.a, Object.assign(p.n !== CROP[p.k].n && !/nächstes/.test(p.n) ? { n: p.n } : {}, p.stop != null ? { stop: p.stop } : {}, p.v ? { v: p.v } : {})))));
   });
   if (st.rotNext) { const m = st.rotNext; st.rotNext = null; if (Object.entries(m).every(([a, b]) => BEDS.some((x) => x.id === a) && BEDS.some((x) => x.id === b))) { applyRot(m); packGarden(); } }
   treesNewYear();
@@ -67,6 +73,7 @@ const newYear = (quiet) => {
   if (GARD.pile) st.hedgehog = true;
   st.pick = st.pick.filter((p) => p.y >= y - 1);
   st.year = y + 1; st.day = 1; st.seen = 1; st.seenY = st.year;
+  undoStack.length = 0; // Rückgängig über den Jahreswechsel würde Bäume und Boden ins alte Jahr zurücksetzen
   WX = genWX(st.year, GARD.loc); planVer++; runSim(); drawWheel(); updWheel(); refresh(true); scheduleThumbs(); goal('jahr2'); save();
   if (!quiet) showYear(y);
 };
@@ -93,7 +100,7 @@ const czYearDlg = (y) => {
 const showYear = (y) => {
   if (isCozy()) { czYearDlg(y); return; }
   const r = st.yrs[y], best = Object.entries(r.by).sort((a, b) => b[1] - a[1]).slice(0, 3), conf = rotConflicts();
-  let h = '<div class="kicker">Gartenjahr ' + y + ' · ' + LOCS[r.loc].n + '</div><h2 id="dlgT">Das Jahr ist um</h2><div class="rows">';
+  let h = '<div class="kicker">Gartenjahr ' + y + ' · ' + (LOCS[r.loc] || locNow()).n + '</div><h2 id="dlgT">Das Jahr ist um</h2><div class="rows">';
   h += '<div class="row"><i style="background:#c0503a">kg</i><div>Geerntet: <strong>' + kg(r.kg) + ' kg</strong>' + (best.length ? ', vor allem ' + best.map(([k, v]) => nmK(k) + ' ' + kg(v) + ' kg').join(', ') : '') + '.</div></div>';
   h += '<div class="row"><i style="background:#3f7fae">l</i><div>' + r.rain + ' mm Regen. Gegossen ' + (r.tap + r.from) + ' l, davon ' + r.from + ' l aus der Regentonne.</div></div>';
   if (st.hedgehog) h += '<div class="row"><i style="background:#8a6a4e">♥</i><div>Ein Igel hat im Laubhaufen überwintert.</div></div>';

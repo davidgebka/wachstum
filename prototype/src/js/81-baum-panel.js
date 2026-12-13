@@ -256,7 +256,7 @@ const czTree = (t, d) => {
   pruneSuggest(t, q).filter(([k, g]) => !treeCan('cut', t.id, { k, g }, q)).filter(([k], i, a) => a.findIndex((x) => x[0] === k) === i).slice(0, 3).forEach(([k, g]) => { acts += btn('czTCut', CUTK[k][0], '#2f7d57', false, ' data-k="' + k + '" data-g="' + g + '"'); });
   TCARE.forEach(([k, n, col]) => { const on = hasTact(k, t.id, q); if (on || !treeCan(k, t.id, {}, q)) acts += btn('tAct', on ? '✓ ' + n : n, col, on, ' data-t="' + k + '"'); });
   const sc = scionsFor(st.year, q), sv = Object.keys(sc).find((v) => sc[v] === 'winter' && sortArt(v) === t.art && !t.s.G.some((g) => g.v === v));
-  if (sv) { const gi = [1, 2, 3].sort((a, b) => groupsAt(t, q)[b].fw - groupsAt(t, q)[a].fw)[0]; if (!treeCan('graft', t.id, { g: gi, v: sv, k: 'rind' }, q)) acts += btn('czTGraft', '‚' + sortOf(t.art, sv).n + '‘ aufpfropfen', '#7a5b40', false, ' data-g="' + gi + '" data-v="' + sv + '"'); }
+  if (sv) { const G3 = groupsAt(t, q), gi = [1, 2, 3].filter((i) => G3[i].L >= 0.2).sort((a, b) => G3[b].fw - G3[a].fw)[0]; if (gi != null && !treeCan('graft', t.id, { g: gi, v: sv, k: 'rind' }, q)) acts += btn('czTGraft', '‚' + sortOf(t.art, sv).n + '‘ aufpfropfen', '#7a5b40', false, ' data-g="' + gi + '" data-v="' + sv + '"'); }
   if (!GARD.hotel && sp.neigh < 1) acts += btn('tStruct', 'Bienenhotel aufhängen', '#c99a27', false, ' data-k="hotel"');
   h += acts ? '<div class="czActs">' + acts + '</div>' : '<div class="czCalm">' + moodSVG('ok', 34) + '<p>Der Baum braucht gerade nichts.</p></div>';
   h += treeSVG(t, d, -1);
