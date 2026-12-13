@@ -317,7 +317,7 @@ const chrIdx = (k) => ['skin', 'hair', 'hairC', 'top', 'pantsC', 'boots'].includ
 const hatLocked = (v) => !!(HATGOAL[v] && !st.goals[HATGOAL[v]]);
 const chrCrop = (cv, fn, sx, sy, sw, sh) => { const g = cv.getContext('2d'), s = Math.min(cv.width / sw, cv.height / sh); g.clearRect(0, 0, cv.width, cv.height); g.save(); g.translate((cv.width - sw * s) / 2 - sx * s, (cv.height - sh * s) / 2 - sy * s); g.scale(s, s); g.beginPath(); g.rect(sx, sy, sw, sh); g.clip(); fn(g); g.restore(); };
 const chrEdit = (first) => {
-  let ch = Object.assign({}, chrNow()), tab = 'kopf', view = 'front', raf = 0;
+  let ch = Object.assign({}, chrNow()), tab = 'kopf', view = 'front', wx = '', raf = 0;
   const hist = [];
   // gesperrte Hüte lassen sich anprobieren; gespeichert bleibt der letzte freie Hut
   let keepHat = hatLocked(ch.hat) ? CHR0.hat : ch.hat;
@@ -326,9 +326,11 @@ const chrEdit = (first) => {
   const h = '<div class="kicker">' + (first ? 'Willkommen im Garten' : 'Deine Figur') + '</div><h2 id="dlgT">' + (first ? 'Wer gärtnert hier?' : 'Figur anpassen') + '</h2>'
     + '<div class="chrEd"><div class="chrStage"><canvas id="chrPrev" width="' + CW * 2 + '" height="' + CH * 2 + '" aria-label="Vorschau der Figur"></canvas>'
     + seg('chrView', [['front', 'Vorn'], ['back', 'Hinten'], ['walk', 'Laufen'], ['water', 'Gießen']], view, 'Ansicht')
+    + seg('chrWx', [['', 'Mild'], ['regen', 'Regen'], ['kalt', 'Winter'], ['heiss', 'Sommer']], wx, 'Wetter zum Anprobieren')
     + '<div class="chrBtns"><button class="btn ghost" id="chrDice">Würfeln</button><button class="btn ghost" id="chrUndo" disabled>Zurück</button></div></div>'
     + '<div class="chrSet"><label class="chrRow"><span>Name</span><input id="chrName" maxlength="18" value="' + esc(ch.name) + '"></label>'
-    + seg('chrTabs', CHRTAB.map(([v, t]) => [v, t]), tab, 'Bereiche') + '<div id="chrOptsBox"></div><div class="chrHint" id="chrHint" aria-live="polite"></div></div></div>'
+    + seg('chrTabs', CHRTAB.map(([v, t]) => [v, t]), tab, 'Bereiche') + '<div id="chrOptsBox"></div>'
+    + '<label class="chrRow chrWet"><input type="checkbox" id="chrWet"' + (ch.wetter !== false ? ' checked' : '') + '><span>Kleidung nach Wetter: Gummistiefel bei Regen, Mütze und Jacke im Winter, Sandalen im Sommer</span></label><div class="chrHint" id="chrHint" aria-live="polite"></div></div></div>'
     + '<div class="note">Die Figur ist nur zum Ansehen. Sie läuft dorthin, wo du hinschaust, und hilft bei der Arbeit; die Rechnung des Gartens bleibt dieselbe.</div>';
   const opts = () => {
     const box = $('#chrOptsBox'); if (!box) return;
@@ -351,12 +353,13 @@ const chrEdit = (first) => {
   // Vorschau: Zwinkern, Atmen, Laufzyklus; endet, sobald der Dialog zu ist
   const loop = (t) => {
     const cv = $('#chrPrev'); if (!cv || !dlg.open) return;
+    const cw = dressFor(ch, wx, wx === 'regen'); // Wetter zum Anprobieren
     const g = cv.getContext('2d'); g.clearRect(0, 0, cv.width, cv.height); g.save(); g.scale(2, 2);
     g.fillStyle = '#b9d69c'; g.beginPath(); g.ellipse(CW / 2, 231, 70, 11, 0, 0, 7); g.fill();
     const blink = !REDUCE && t % 3400 < 150, br = REDUCE ? 0 : Math.floor(t / 800) % 2;
-    if (view === 'walk') drawChr(g, ch, 'walk', REDUCE ? 1 : Math.floor(t / 130) % 4, false);
-    else if (view === 'water') drawChr(g, ch, 'water', 0, false, blink);
-    else drawChr(g, ch, 'idle', br, view === 'back', blink);
+    if (view === 'walk') drawChr(g, cw, 'walk', REDUCE ? 1 : Math.floor(t / 130) % 4, false);
+    else if (view === 'water') drawChr(g, cw, 'water', 0, false, blink);
+    else drawChr(g, cw, 'idle', br, view === 'back', blink);
     g.restore(); raf = requestAnimationFrame(loop);
   };
   const segBind = (id, fn) => document.querySelectorAll('#' + id + ' button').forEach((b) => { b.onclick = () => { document.querySelectorAll('#' + id + ' button').forEach((x) => x.setAttribute('aria-pressed', x === b)); fn(b.dataset.v); }; });
@@ -364,9 +367,11 @@ const chrEdit = (first) => {
     dlg.classList.add('wide');
     segBind('chrView', (v) => { view = v; });
     segBind('chrTabs', (v) => { tab = v; opts(); });
+    segBind('chrWx', (v) => { wx = v; });
+    $('#chrWet').onchange = (e) => { ch.wetter = e.target.checked; keep(); };
     $('#chrName').oninput = (e) => { ch.name = e.target.value; keep(); };
     $('#chrDice').onclick = () => { hist.push(Object.assign({}, ch));
-      ch = chrRandom(ch.name);
+      ch = Object.assign(chrRandom(ch.name), { wetter: ch.wetter });
       keep(); opts(); };
     $('#chrUndo').onclick = () => { if (hist.length) { ch = hist.pop(); $('#chrName').value = ch.name; keep(); opts(); } };
     opts(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);

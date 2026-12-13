@@ -2,6 +2,8 @@
 // Flach gezeichnet wie die Pflanzen. Reine Darstellung: die Figur ändert nie Modelldaten.
 const CW = 200, CH = 240; // etwas breiter als die Figur, damit Krempe und Gießkanne Platz haben
 const shade = (hex, k) => { const n = parseInt(hex.slice(1), 16), f = (v) => Math.max(0, Math.min(255, Math.round(v * k))); return 'rgb(' + f(n >> 16) + ',' + f((n >> 8) & 255) + ',' + f(n & 255) + ')'; };
+// Farben der Wetterkleidung
+const COATC = { regen: '#e9c53c', kalt: '#6f5a46' }, GLOVEC = '#b8483a', SCARFC = ['#3f6fa8', '#c9553a', '#c9553a', '#b0546e', '#3f6fa8', '#5a8f4e'];
 // wie stark das Haar den Hut weitet
 const HATFIT = { kurz: 1, bob: 1.04, lang: 1.03, zopf: 1, locken: 1.12, dutt: 1, glatze: 0.96 };
 
@@ -12,6 +14,9 @@ const drawChr = (g, ch, pose, f, back, blink) => {
   g.save(); g.translate((CW - 160) / 2, 0); // gezeichnet wird auf 160 px Breite, mittig
   const skin = CHR.skin[ch.skin], hairC = CHR.hairC[ch.hairC], top = CHR.top[ch.top], pants = CHR.pantsC[ch.pantsC], boots = CHR.boots[ch.boots];
   const hs = CHR.hair[ch.hair], hat = ch.hat, fit = HATFIT[hs];
+  // Kleidung nach Wetter (siehe dressFor): Regenjacke oder Jacke über allem, kurze Sachen bei Hitze, Gummistiefel oder Sandalen
+  const wear = ch.wear || '', feet = ch.feet || '', hot = wear === 'heiss', cold = wear === 'kalt' || wear === 'schnee';
+  const coat = wear === 'regen' ? COATC.regen : cold ? COATC.kalt : null, gloves = wear === 'schnee';
   const ph = f / 4 * Math.PI * 2, walk = pose === 'walk', sw = walk ? Math.sin(ph) : 0, bob = walk ? -Math.abs(Math.cos(ph)) * 4 : pose === 'idle' ? (f % 2) * 1.2 : 0;
   const kneel = pose === 'kneel', low = kneel ? 42 : 0, cx = 80, by = bob + low;
   const tn = back ? -3 : 4; // leichte Dreivierteldrehung in Blickrichtung
@@ -24,7 +29,7 @@ const drawChr = (g, ch, pose, f, back, blink) => {
   // ---- Hut: wo er sitzt und was er vom Haar übrig lässt ----
   // cut: Haar ist nur unterhalb dieser Linie sichtbar (der Hut deckt alles darüber)
   const H = {
-    stroh: { cut: hy - 14 }, sonne: { cut: hy - 17 }, muetze: { cut: hy - 1 }, kappe: { cut: hy - 7 }, kranz: { cut: -1e3 }, keiner: { cut: -1e3 }
+    stroh: { cut: hy - 14 }, sonne: { cut: hy - 17 }, muetze: { cut: hy - 1 }, kappe: { cut: hy - 7 }, kranz: { cut: -1e3 }, keiner: { cut: -1e3 }, kapuze: { cut: -1e3 }
   }[hat];
   // Dutt unter Hüten: Kappe → Pferdeschwanz durch die Lasche, Mütze/Hüte → verschwindet darunter
   const bun = hs === 'dutt' && (hat === 'keiner' || hat === 'kranz') ? 'bun' : hs === 'dutt' && hat === 'kappe' ? 'tail' : '';
@@ -114,6 +119,12 @@ const drawChr = (g, ch, pose, f, back, blink) => {
       circ(cx + tn * 2, y0 - (hr + 2) * k, 3.5, shade(kc, 0.75));
       if (!back) { ell(cx + 16 + tn, y0 + 1, 32, 6.5, shade(kc, 0.68)); ell(cx + 16 + tn, y0 - 0.5, 31, 5.5, shade(kc, 0.84)); }
       else { ell(cx, y0 - 4, 9, 6, shade(kc, 0.55)); }
+    } else if (hat === 'kapuze') { // Kapuze der Regenjacke: rundum, vorn bleibt das Gesicht frei
+      const R = (hr + 6) * k; g.fillStyle = COATC.regen; g.beginPath(); g.arc(cx, hy + 1, R, 0, 7);
+      if (!back) { g.moveTo(cx + tn + hr - 6, hy + 9); g.ellipse(cx + tn, hy + 9, hr - 6, hr - 5, 0, 0, 7); }
+      g.fill('evenodd');
+      if (!back) { g.strokeStyle = shade(COATC.regen, 0.8); g.lineWidth = 3; g.beginPath(); g.ellipse(cx + tn, hy + 9, hr - 5, hr - 4, 0, Math.PI * 0.9, Math.PI * 2.1); g.stroke(); }
+      else { g.strokeStyle = shade(COATC.regen, 0.85); g.lineWidth = 2; g.beginPath(); g.moveTo(cx, hy + 1 - R + 4); g.lineTo(cx, hy + R - 8); g.stroke(); }
     } else if (hat === 'kranz') {
       const cols = ['#e0603f', '#f2c14e', '#f6f1e6', '#b0546e', '#f2c14e', '#e8902c', '#f6f1e6'];
       g.strokeStyle = '#5a8f4e'; g.lineWidth = 4; g.beginPath(); g.ellipse(cx, hy - 14, (hr + 2) * fit, 12, 0, 0, Math.PI); g.stroke();
@@ -123,7 +134,7 @@ const drawChr = (g, ch, pose, f, back, blink) => {
   };
   // Schatten der Krempe auf Stirn und Haar
   const hatShadow = () => {
-    if (hat === 'keiner' || hat === 'kranz' || back) return;
+    if (hat === 'keiner' || hat === 'kranz' || hat === 'kapuze' || back) return;
     const y = hat === 'stroh' ? hy - 6 : hat === 'sonne' ? hy - 2 : hy + 4;
     g.save(); g.beginPath(); g.arc(cx, hy, hr, 0, 7); g.clip(); ell(cx + 4, y - 4, hr + 6, 10, 'rgba(90,50,30,0.13)'); g.restore();
   };
@@ -132,20 +143,27 @@ const drawChr = (g, ch, pose, f, back, blink) => {
   ell(cx, 233, 36, 6.5, 'rgba(40,30,20,0.18)');
   if (!back) clipHair(hairBehind);
   // Beine und Stiefel (Spitze zeigt in Blickrichtung)
-  const boot = (x, y, col) => { rr(x, y, 24, 22, 9, col); rr(x + (back ? -2 : 6), y + 10, 24, 12, 6, col); g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(x + 2, y + 18, 26, 4); };
+  const boot = (x, y, col, stand) => {
+    if (feet === 'sandale') { const sk = shade(skin, 0.96); rr(x + 2, y + 8, 20, 13, 6, sk); rr(x + (back ? -2 : 6), y + 12, 22, 9, 4.5, sk);
+      rr(x - 1 + (back ? -2 : 4), y + 19, 28, 4, 2, '#8a6438'); g.fillStyle = col; g.fillRect(x + (back ? 0 : 8), y + 13, 18, 3.5); g.fillRect(x + 3, y + 9, 18, 3); return; }
+    if (feet === 'gummi' && stand) { rr(x + 1, y - 22, 22, 32, 5, col); rr(x - 1, y - 24, 26, 6, 3, shade(col, 0.78)); g.fillStyle = 'rgba(255,255,255,0.22)'; g.fillRect(x + 5, y - 17, 3.5, 30); }
+    rr(x, y, 24, 22, 9, col); rr(x + (back ? -2 : 6), y + 10, 24, 12, 6, col); g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(x + 2, y + 18, 26, 4); };
   if (kneel) {
     rr(cx - 26, 188, 52, 22, 10, pants); boot(cx - 32, 206, boots); boot(cx + 4, 208, shade(boots, 0.85));
   } else {
     [-1, 1].forEach((s) => { const o = s * sw * 9, lift = walk && s * sw > 0.3 ? -5 : 0, x = cx + s * 12 - 10 + o, far = s < 0;
-      rr(x, 150 + by, 20, 58 + lift, 8, far ? shade(pants, 0.88) : pants); boot(x - 3, 206 + by + lift, far ? shade(boots, 0.85) : boots); });
+      if (hot) { rr(x + 2, 150 + by, 16, 58 + lift, 7, far ? shade(skin, 0.9) : skin); rr(x, 150 + by, 20, 26, 8, far ? shade(pants, 0.88) : pants); } // kurze Hose
+      else rr(x, 150 + by, 20, 58 + lift, 8, far ? shade(pants, 0.88) : pants);
+      boot(x - 3, 206 + by + lift, far ? shade(boots, 0.85) : boots, true); });
   }
   if (back) clipHair(hairBehind);
   // Arm hinten (hinter dem Rumpf)
   const arm = (s, ang, len) => { const x0 = cx + s * 25, y0 = ty + 12, mx = x0 + Math.sin(ang) * len * 0.55 * s, my = y0 + Math.cos(ang) * len * 0.55, x1 = x0 + Math.sin(ang) * len * s, y1 = y0 + Math.cos(ang) * len;
     const far = s < 0; g.lineCap = 'round';
+    const sl = hot ? 0.3 : coat ? 0.9 : 0.55, sx = x0 + (x1 - x0) * sl, sy = y0 + (y1 - y0) * sl, slC = coat || top, hc = gloves ? GLOVEC : skin;
     g.strokeStyle = far ? shade(skin, 0.9) : skin; g.lineWidth = 11; g.beginPath(); g.moveTo(mx, my); g.lineTo(x1, y1); g.stroke();
-    g.strokeStyle = far ? shade(top, 0.86) : top; g.lineWidth = 16; g.beginPath(); g.moveTo(x0, y0); g.lineTo(mx, my); g.stroke();
-    circ(x1, y1 + 2, 7.5, far ? shade(skin, 0.9) : skin); return [x1, y1 + 2]; };
+    g.strokeStyle = far ? shade(slC, 0.86) : slC; g.lineWidth = coat ? 17 : 16; g.beginPath(); g.moveTo(x0, y0); g.lineTo(sx, sy); g.stroke();
+    circ(x1, y1 + 2, gloves ? 8.5 : 7.5, far ? shade(hc, 0.9) : hc); return [x1, y1 + 2]; };
   let angs;
   if (pose === 'water') angs = [[0.15, 44], [1.25, 40]];
   else if (pose === 'basket') angs = [[0.55, 40], [0.55, 40]];
@@ -175,16 +193,26 @@ const drawChr = (g, ch, pose, f, back, blink) => {
       circ(cx - 3, ty + 55, 4, '#d8c690'); g.strokeStyle = '#b8a670'; g.lineWidth = 1.2; g.beginPath(); g.arc(cx - 3, ty + 55, 2, 0, 7); g.stroke();
     }
   }
+  if (coat) { // Regenjacke (lang, mit Kapuze) oder warme Jacke mit Kragen
+    const long = wear === 'regen', jh = long ? 76 : 62;
+    rr(cx - 31, ty - 2, 62, jh, 14, coat); g.fillStyle = 'rgba(0,0,0,0.10)'; g.fillRect(cx + 16, ty + 6, 14, jh - 14);
+    if (!back) {
+      g.strokeStyle = shade(coat, 0.72); g.lineWidth = 2; g.beginPath(); g.moveTo(cx + tn * 0.5, ty + 6); g.lineTo(cx + tn * 0.5, ty + jh - 3); g.stroke();
+      [-1, 1].forEach((s) => rr(cx + s * 19 - 7, ty + 38, 14, 12, 3, shade(coat, 0.86)));
+      if (!long) { g.fillStyle = shade(coat, 1.15); g.beginPath(); g.moveTo(cx - 20, ty - 1); g.lineTo(cx - 3, ty + 14); g.lineTo(cx - 6, ty - 1); g.moveTo(cx + 20, ty - 1); g.lineTo(cx + 3, ty + 14); g.lineTo(cx + 6, ty - 1); g.fill(); }
+    }
+  }
   // Hals
   rr(cx - 8, hy + 26, 16, 12, 5, shade(skin, 0.86));
-  if (ch.extra === 'halstuch') { g.fillStyle = '#c9553a'; g.beginPath(); g.moveTo(cx - 17, ty - 2); g.lineTo(cx + 17, ty - 2); g.lineTo(cx + 4, ty + 16); g.closePath(); g.fill(); circ(cx + 2, ty + 1, 2, '#f6f1e6'); circ(cx - 8, ty + 2, 2, '#f6f1e6'); }
+  if (cold) { const sc = SCARFC[ch.top % SCARFC.length]; rr(cx - 23, ty - 9, 46, 14, 7, sc); if (!back) { rr(cx + 5, ty - 1, 11, 30, 4, shade(sc, 0.9)); g.fillStyle = shade(sc, 1.2); g.fillRect(cx + 5, ty + 18, 11, 3); g.fillRect(cx + 5, ty + 23, 11, 3); } }
+  else if (ch.extra === 'halstuch') { g.fillStyle = '#c9553a'; g.beginPath(); g.moveTo(cx - 17, ty - 2); g.lineTo(cx + 17, ty - 2); g.lineTo(cx + 4, ty + 16); g.closePath(); g.fill(); circ(cx + 2, ty + 1, 2, '#f6f1e6'); circ(cx - 8, ty + 2, 2, '#f6f1e6'); }
   // Arm vorn, Werkzeug
   const hand = arm(1, angs[1][0], angs[1][1]);
   if (pose === 'water') { const [hx, hy2] = hand; rr(hx - 4, hy2 - 6, 30, 24, 6, '#5f9a8a'); rr(hx - 4, hy2 - 6, 30, 6, 3, '#78b2a2'); g.strokeStyle = '#5f9a8a'; g.lineWidth = 5; g.beginPath(); g.moveTo(hx + 24, hy2); g.lineTo(hx + 40, hy2 - 12); g.stroke(); g.fillStyle = 'rgba(120,180,220,0.8)'; [0, 1, 2].forEach((q) => { g.beginPath(); g.arc(hx + 42 + q * 3, hy2 - 4 + q * 9, 2.2, 0, 7); g.fill(); }); }
   if (pose === 'basket') { const yb = ty + 52; g.strokeStyle = '#a5763a'; g.lineWidth = 4; g.beginPath(); g.arc(cx, yb, 20, Math.PI, 0); g.stroke(); circ(cx - 10, yb - 2, 7, '#e0603f'); circ(cx + 6, yb - 4, 7, '#7aa84e'); rr(cx - 26, yb, 52, 26, 8, '#c8964f'); g.fillStyle = '#b07f3e'; g.fillRect(cx - 26, yb + 9, 52, 3); g.fillRect(cx - 26, yb + 17, 52, 3); }
   // Kopf
   hatBack();
-  const earsVisible = !back && hs !== 'lang' && hs !== 'bob' && hs !== 'locken' && hat !== 'muetze';
+  const earsVisible = !back && hs !== 'lang' && hs !== 'bob' && hs !== 'locken' && hat !== 'muetze' && hat !== 'kapuze';
   if (earsVisible) [-1, 1].forEach((s) => { circ(cx + s * (hr - 1), hy + 6, 7.5, shade(skin, 0.92)); circ(cx + s * (hr - 1), hy + 6, 3.5, shade(skin, 0.8)); });
   circ(cx, hy, hr, skin);
   if (!back) {
@@ -209,10 +237,23 @@ const drawChr = (g, ch, pose, f, back, blink) => {
 // Texturen je Pose und Bild, neu bei geändertem Aussehen
 let chrTex = {}, chrKey = '';
 const chrNow = () => (st.chr ? Object.assign({}, CHR0, st.chr) : CHR0);
+// ---------- Kleidung nach Wetter ----------
+// Das Wetter des Tages zieht der gewählten Figur etwas über; gespeichert bleibt ihre Wahl. Abschaltbar im Charaktermenü.
+// Schnee bei Höchstwerten unter 2 °C, Regen ab 1 mm, kalt unter 6 °C, heiß ab 25 °C; Gummistiefel auch auf nassem Boden.
+const wearOf = (d) => { const dd = dI(d), tx = WX.tmax[dd], r = WX.rain[dd];
+  const w = tx < 2 && r > 0.3 ? 'schnee' : r >= 1 ? 'regen' : tx < 6 ? 'kalt' : tx >= 25 ? 'heiss' : '';
+  return { w, wet: w === 'regen' || WX.rain[dI(d - 1)] >= 3 || snowCover(dd) > 0.2 }; };
+const dressFor = (ch, w, wet) => {
+  if (!w && !wet) return ch;
+  const o = Object.assign({}, ch, { wear: w, feet: wet ? 'gummi' : w === 'heiss' ? 'sandale' : '' });
+  if (w === 'regen') o.hat = 'kapuze'; else if (w === 'kalt' || w === 'schnee') o.hat = 'muetze'; else if (w === 'heiss' && o.hat === 'muetze') o.hat = 'stroh';
+  return o;
+};
+const chrWorn = () => { const ch = chrNow(); if (ch.wetter === false) return ch; const x = wearOf(st.day); return dressFor(ch, x.w, x.wet); };
 const texChr = (pose, f, back, blink) => {
-  const key = JSON.stringify(chrNow()); if (key !== chrKey) { Object.values(chrTex).forEach((t) => t.dispose()); chrTex = {}; chrKey = key; }
+  const key = JSON.stringify(chrWorn()); if (key !== chrKey) { Object.values(chrTex).forEach((t) => t.dispose()); chrTex = {}; chrKey = key; }
   const k = pose + f + (back ? 'b' : 'f') + (blink ? 'z' : ''); if (chrTex[k]) return chrTex[k];
-  return (chrTex[k] = spriteTex(CW, CH, (g) => drawChr(g, chrNow(), pose, f, back, blink)));
+  const ch = chrWorn(); return (chrTex[k] = spriteTex(CW, CH, (g) => drawChr(g, ch, pose, f, back, blink)));
 };
 // senkrechte Fläche, die sich nur um die Hochachse zur Kamera dreht: so verdecken Beete die Figur richtig
 const chrGeo = new THREE.PlaneGeometry(1, 1); chrGeo.translate(0, 0.5, 0);

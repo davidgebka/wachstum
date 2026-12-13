@@ -239,10 +239,10 @@ const treeBlocks = (px, py, pz, ex, ey, ez) => treeNow.some((tr) => { if (tr.r <
 // Ausblenden, was in Beet- und Pflanzenansicht vor dem Beet steht
 const fadeMats = (obj) => { const out = []; obj.traverse((o) => { if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => { if (!out.includes(m)) out.push(m); }); }); return out; };
 const FADERS = [
-  { c: heap.position, r: 0.6, mats: fadeMats(heap), f: 1 },
-  { c: heap2.position, r: 0.6, mats: fadeMats(heap2), f: 1 },
-  { c: new THREE.Vector3(), r: 0.45, mats: fadeMats(barrel).concat(fadeMats(barrelTop)), f: 1 },
-  { c: new THREE.Vector3(), r: 1.0, mats: fadeMats(shedG), f: 1 }
+  { c: heap.position, r: 0.6, mats: fadeMats(heap), fade: 1 },
+  { c: heap2.position, r: 0.6, mats: fadeMats(heap2), fade: 1 },
+  { c: new THREE.Vector3(), r: 0.45, mats: fadeMats(barrel).concat(fadeMats(barrelTop)), fade: 1 },
+  { c: new THREE.Vector3(), r: 1.0, mats: fadeMats(shedG), fade: 1 }
 ];
 const placeProps = () => {
   dropTrees3(); GARD.trees.forEach((t) => buildTree3(t, groupsAt(t, st.day)));
@@ -255,11 +255,33 @@ const placeProps = () => {
 // Garten neu aufbauen (nach Bearbeiten, Laden, Zurücksetzen)
 const rebuildScene = () => { buildGround(); placeProps(); buildBedMeshes(); buildCellMeshes(); };
 rebuildScene();
+// Ausblenden, zwei Gründe: fade = steht vor dem gewählten Beet (Beet- und Pflanzenansicht, sofort, fast ganz);
+// fw = verdeckt im Cozy-Modus Figur oder Katze (gleitet weich, nur halb: der Umriss bleibt zu sehen). Gezeigt wird das Kleinere.
+const FADEW = 0.4;
+const treeMats = (T) => [T.barkM, T.wsM, T.crownM, T.fruitM];
+const showFade = (o, mats) => { const f = Math.min(o.fade, o.fw == null ? 1 : o.fw); if (f === o.shown) return; o.shown = f; const tr = f < 1; mats.forEach((m) => { m.opacity = f; m.depthWrite = f > 0.5; if (m.transparent !== tr) { m.transparent = tr; m.needsUpdate = true; } }); };
 const updFade = () => {
   const dir = camDir(st.az, st.el), on = st.lvl !== 'garden';
   const occ = (c, r, f) => { if (!on) return 1; const b = f, d = c.clone().sub(new THREE.Vector3(b.x, b.h + 0.3, b.z)), t = d.dot(dir); if (t <= 0) return 1; const perp = d.sub(dir.clone().multiplyScalar(t)).length(); return perp < r + Math.hypot(b.w, b.d) * 0.42 + 0.1 ? 0.16 : 1; };
   const fb = BEDS[st.bed];
-  Object.values(TREES3).forEach((T) => { const g = treeGeoAt(T.t, st.day), f = occ(new THREE.Vector3(T.t.x, g.cy, T.t.z), g.r * 1.1, fb); if (f !== T.fade) { T.fade = f; [T.barkM, T.wsM, T.crownM, T.fruitM].forEach((m) => { m.opacity = f; m.transparent = f < 1; m.depthWrite = f > 0.5; m.needsUpdate = true; }); } });
-  FADERS.forEach((F) => { const f = occ(F.c, F.r, fb); if (f !== F.f) { F.f = f; F.mats.forEach((m) => { m.opacity = f; m.transparent = f < 1; m.depthWrite = f > 0.5; m.needsUpdate = true; }); } });
+  Object.values(TREES3).forEach((T) => { const g = treeGeoAt(T.t, st.day); T.fade = occ(new THREE.Vector3(T.t.x, g.cy, T.t.z), g.r * 1.1, fb); showFade(T, treeMats(T)); });
+  FADERS.forEach((F) => { F.fade = occ(F.c, F.r, fb); showFade(F, F.mats); });
   BEDS.forEach((b) => { const f = b === fb ? 1 : occ(new THREE.Vector3(b.x, b.h + 0.2, b.z), Math.hypot(b.w, b.d) * 0.42, fb); if (f !== b.fade) { b.fade = f; b.fadeMats.forEach((m) => { m.opacity = f; m.transparent = f < 1; m.depthWrite = f > 0.5; m.needsUpdate = true; }); } });
+};
+// verdeckt die Kugel (Mitte c, Radius r) den Punkt p von der Kamera aus? m: halbe Breite dessen, was dahinter steht
+const hides = (c, r, p, dir, m) => { const d = c.clone().sub(p), t = d.dot(dir); return t > 0 && d.sub(dir.clone().multiplyScalar(t)).length() < r + m; };
+let fwT = 0, fadeErr = 0;
+const fadeTick = (t, dt) => {
+  if (t > fwT) {
+    fwT = t + 120;
+    const dir = camDir(st.az, st.el), ps = (isCozy() ? threats() : []).map(([x, z, k]) => (k === 'fig' ? [new THREE.Vector3(x, CHRH * 0.55, z), 0.16] : [new THREE.Vector3(x, 0.12, z), 0.12]));
+    const want = (c, r) => (ps.some(([p, m]) => hides(c, r, p, dir, m)) ? FADEW : 1);
+    Object.values(TREES3).forEach((T) => { const g = treeGeoAt(T.t, st.day), stem = Math.max(0.25, (g.cy - g.r) / 2);
+      T.fwT = Math.min(want(new THREE.Vector3(T.t.x, g.cy, T.t.z), g.r), want(new THREE.Vector3(T.t.x, stem, T.t.z), 0.1)); });
+    FADERS.forEach((F) => { F.fwT = want(F.c, F.r); });
+  }
+  const k = REDUCE ? 1 : Math.min(1, dt * 5);
+  const glide = (o) => { const to = o.fwT == null ? 1 : o.fwT, cur = o.fw == null ? 1 : o.fw; if (cur === to) return; const n = cur + (to - cur) * k; o.fw = Math.abs(n - to) < 0.02 ? to : n; };
+  Object.values(TREES3).forEach((T) => { glide(T); showFade(T, treeMats(T)); });
+  FADERS.forEach((F) => { glide(F); showFade(F, F.mats); });
 };
