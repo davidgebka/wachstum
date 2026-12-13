@@ -26,11 +26,17 @@ Ergebnis einer Brainstorming-Runde mit Beta-Testerinnen und Beta-Testern (Dezemb
   - Heiß (ab 25 °C): kurze Ärmel und kurze Hose, Sandalen, ein Sonnenhut statt der Mütze.
   - Im Charaktermenü abschaltbar („Kleidung nach Wetter“).
 
-### 2. Regionen-Datenpaket
+### 2. Regionen-Datenpaket (umgesetzt)
 Ein Modul `15-region.js` mit einem Paket je Region. Inhalt: Klima (Bezugsort), Saatfenster, Tierarten mit monatlicher Häufigkeit (0–1) und Schädlinge mit Saison. Süddeutschland wird das erste und vorerst einzige Paket. `20-kulturen.js` und `66-getier.js` lesen künftig aus diesem Paket statt aus festen Tabellen.
 Quellen für Süddeutschland: NABU „Stunde der Gartenvögel“ (Mai) und „Stunde der Wintervögel“ (Januar), jeweils die Ergebnisse für Bayern und Baden-Württemberg, Klima vom DWD. Für spätere Regionen: Sichtungshäufigkeit je Monat aus eBird oder GBIF. Diese Daten werden einmal aufbereitet und mitgeliefert, nicht live abgerufen.
 
-### 3. Vogelbeobachtung
+### 3. Vogelbeobachtung (umgesetzt)
+**Stand:** `15-region.js` enthält das Paket „Süddeutschland“ mit den Saatfenstern (`WIN` liest von dort) und 23 Vogelarten: Häufigkeit je Monat, Ort (Boden, Zweig, Stamm, Luft), Futterhaus-Gast, Punkte (1–3), Wintergast, Steckbrief. Die Häufigkeiten sind aus dem Gedächtnis nach den NABU-Zählungen geschätzt. Sie müssen noch mit den veröffentlichten Ergebnissen für Bayern und Baden-Württemberg abgeglichen werden (nabu.de war aus der Entwicklungsumgebung nicht erreichbar).
+- Neben Amseln, Rotkehlchen und Meisen kommen täglich bis zu drei Gäste, mit vollem Futterhaus bis zu fünf. Welche es sind, hängt von Monat und festem Zufall je Tag ab. Rauchschwalbe, Mehlschwalbe und Mauersegler fliegen im Sommer.
+- Das Futterhaus hängt am Baum (ohne Baum auf einem Pfahl am Schuppen). Es wird von November bis März gefüllt, eine Füllung reicht 7 Tage. Dazu gibt es die Aufgaben „Futterhaus aufhängen“ und „Futter nachfüllen“. Wer das Futterhaus antippt, füllt es nach.
+- Vogelbuch: Wer einen Vogel antippt, trägt ihn ein. Jede Art zählt einmal im Jahr. Erreichbar ist es über den Vogelknopf über dem Korb oder in der Planung über die Karte „Tiere im Garten“. Neues Kapitel „Winter“ mit den Zielen Futterhaus, Fernglas (5 Arten), Wintergast, Vogelkunde (12 Arten) und Vogeljahr (25 Punkte).
+
+Ursprüngliche Planung:
 - Die 20 häufigsten Gartenvögel Süddeutschlands, mit Zug- und Wintergästen nach Monat (Mauersegler und Schwalben nur im Sommer, Bergfink und Erlenzeisig im Winter).
 - **Futterhaus** (vor allem im Winter), **Nistkästen** (Frühjahr), **Beerensträucher und Wasserschale** (Sommer und Herbst) locken unterschiedliche Arten an.
 - **Vogelbuch**: Jede neue Art wird beim Antippen eingetragen, mit Datum. Es gibt eine Jahresliste und eine Gesamtliste sowie Ziele („10 Arten“, „ein Wintergast“).

@@ -96,6 +96,7 @@ Statt des Jahresrads ein Streifen mit den vier Jahreszeiten: ziehen wählt den T
 Im Garten laufen und fliegen Tiere herum (`66-getier.js`). Was sie im Modell bewirken, rechnet `40-simulation.js` ohne Bezug auf den Modus (siehe `05-modell-und-funktionen.md`, 2.8a); das Bild zeigt es nur.
 - Die **Nachbarskatze** kommt an den Tagen, die das Modell auswürfelt, scharrt im Beet und legt sich danach an eine sichtbare Stelle in die Sonne. Antippen: Im Cozy-Modus geht die Figur hin, kniet sich hin, und die Katze dreht sich zum Bauchkraulen auf den Rücken und schnurrt (Ziel „Schmusekatze“). Den Haufen räumt man über die Aufgabe, den Knopf am Beet oder durch Antippen weg.
 - **Vögel**: Amseln picken im Rasen, das Rotkehlchen kommt zur knienden Figur, Meisen fliegen in der Brutzeit zwischen Nistkasten und Beeten hin und her. Alle fliehen vor Figur und Katze. Schwalben fliegen tief, wenn es am nächsten Tag regnet.
+- **Gastvögel, Futterhaus und Vogelbuch**: siehe `08-oekosystem-und-regionen.md`, Abschnitt 3. Arten und ihre Häufigkeit je Monat stehen im Regionen-Paket (`15-region.js`). Das Futterhaus und das Vogelbuch sind reine Darstellung.
 - **Insekten und Kleintiere**: Bienen, Hummeln und Schmetterlinge je nach Wetter und Jahreszeit, Schnecken an jungen Pflanzen bei hohem Schneckendruck, Regenwürmer nach Regen, der Igel.
 - Antippen zeigt einen kurzen Hinweis, was das Tier im Garten tut. Beim schnellen Vorspulen springen die Tiere, statt zu laufen.
 

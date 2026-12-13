@@ -24,7 +24,7 @@ const sanChr = (o) => {
   r.wetter = o.wetter !== false; // Kleidung nach Wetter
   return r;
 };
-const S0 = { lvl: 'garden', bed: 0, close: false, day: TODAY, year: Y0, speed: 1 / 60, az: 45, el: 30, ppm: 0, tx: 0, ty: 0.3, tz: -0.1, sel: 2, roots: false, sun: false, soil: false, water: false, health: false, edit: false, gedit: false, seen: TODAY, seenY: Y0, hour: 17, snap: true, strip: true, hedgehog: false, realCal: false, vpick: {}, done: {}, reiser: {}, tour: 0, yrs: {}, goals: {}, seeds: {}, brush: null, mode: 'plan', chr: null, pick: [], guide: null, wish: null, wAsk: null, chrAuto: 0, gloss: {}, rcp: {}, rec: {}, t0: null };
+const S0 = { lvl: 'garden', bed: 0, close: false, day: TODAY, year: Y0, speed: 1 / 60, az: 45, el: 30, ppm: 0, tx: 0, ty: 0.3, tz: -0.1, sel: 2, roots: false, sun: false, soil: false, water: false, health: false, edit: false, gedit: false, seen: TODAY, seenY: Y0, hour: 17, snap: true, strip: true, hedgehog: false, vb: {}, feed: null, realCal: false, vpick: {}, done: {}, reiser: {}, tour: 0, yrs: {}, goals: {}, seeds: {}, brush: null, mode: 'plan', chr: null, pick: [], guide: null, wish: null, wAsk: null, chrAuto: 0, gloss: {}, rcp: {}, rec: {}, t0: null };
 // Cozy: so viele Tage läuft die Zeit höchstens weiter, während niemand zuschaut (Planung: 120)
 const AWAYCZ = 7;
 const st = Object.assign({}, S0, HOT.st || {});
@@ -47,7 +47,7 @@ const loadSaved = () => {
   gardReset = (sv.gv || 1) < GV;
   if (gardReset) { // alter Grundriss: neuen Standardgarten nehmen (GARD ist hier schon G0)
     buildModel(); JOUR = sv.v === 2 ? sv.jour || [] : []; if (sv.v === 2 && sv.realwx) Object.assign(REALWX, sv.realwx);
-    if (sv.v === 2) ['year', 'seenY', 'hedgehog', 'tour', 'yrs', 'goals', 'seeds', 'hour', 'realCal', 'vpick', 'wheelMin', 'mode', 'chr', 'reiser', 'pick', 'guide', 'wAsk', 'chrAuto', 'gloss', 'rcp', 'rec', 't0', 'wish'].forEach((k) => { if (sv.st && sv.st[k] != null) st[k] = sv.st[k]; });
+    if (sv.v === 2) ['year', 'seenY', 'hedgehog', 'tour', 'yrs', 'goals', 'seeds', 'hour', 'realCal', 'vpick', 'wheelMin', 'mode', 'chr', 'reiser', 'pick', 'guide', 'wAsk', 'chrAuto', 'gloss', 'rcp', 'rec', 't0', 'wish', 'vb'].forEach((k) => { if (sv.st && sv.st[k] != null) st[k] = sv.st[k]; });
   } else if (sv.v === 1) { // alter Stand: nur Zeichen je Feld und Eingriffe mit Beet-Nummer
     (sv.rows || []).forEach((r, n) => { const b = GARD.beds[n]; if (b && b.rows) b.rows = b.rows.map((row, j) => r.slice(j * row.length, (j + 1) * row.length)); });
     buildModel();
@@ -55,7 +55,7 @@ const loadSaved = () => {
     ACTS = (sv.compost || []).map((e) => ({ t: 'comp', b: OLDID[e.b], d: e.d, y: Y0 })).concat((sv.watering || []).map((e) => ({ t: 'water', b: OLDID[e.b], d: e.d, mm: e.mm || 10, y: Y0 })));
   } else {
     GARD = sv.gard; buildModel(); ACTS = sv.acts || []; TACTS = sv.tacts || []; CARRY = sv.carry || {}; HIST = sv.hist || {}; JOUR = sv.jour || []; if (sv.realwx) Object.assign(REALWX, sv.realwx); // gemessenes Wetter bleibt geladen
-    ['year', 'seenY', 'hedgehog', 'tour', 'yrs', 'goals', 'seeds', 'hour', 'realCal', 'done', 'vpick', 'rotNext', 'heap0', 'wheelMin', 'mode', 'chr', 'reiser', 'pick', 'guide', 'wAsk', 'chrAuto', 'gloss', 'rcp', 'rec', 't0', 'wish'].forEach((k) => { if (sv.st && sv.st[k] != null) st[k] = sv.st[k]; });
+    ['year', 'seenY', 'hedgehog', 'tour', 'yrs', 'goals', 'seeds', 'hour', 'realCal', 'done', 'vpick', 'rotNext', 'heap0', 'wheelMin', 'mode', 'chr', 'reiser', 'pick', 'guide', 'wAsk', 'chrAuto', 'gloss', 'rcp', 'rec', 't0', 'wish', 'vb', 'feed'].forEach((k) => { if (sv.st && sv.st[k] != null) st[k] = sv.st[k]; });
   }
   autoWater = sv.autoWater !== false;
   st.speed = sv.speed != null ? sv.speed : st.speed; st.seen = sv.seen || sv.day || TODAY;
@@ -97,6 +97,9 @@ const sanData = () => {
   ['gloss', 'rcp', 'rec'].forEach((k) => { const o = st[k]; st[k] = {}; if (o && typeof o === 'object' && !Array.isArray(o)) Object.keys(o).slice(0, 80).forEach((q) => { if (/^[A-Za-z0-9_]{1,24}$/.test(q) && (Number.isFinite(+o[q]) || Array.isArray(o[q]))) st[k][q] = Array.isArray(o[q]) ? o[q].slice(0, 2).map((v) => fin(v, 0, 3000, 0)) : fin(o[q], 0, 3000, 0); }); });
   Object.keys(REALWX).forEach((k) => { const o = REALWX[k], arr = (a) => (Array.isArray(a) ? a.slice(0, 366).map((v) => (v == null || !Number.isFinite(+v) ? null : Math.max(-60, Math.min(500, +v)))) : []); if (!/^[a-z]{2,12}\d{4}$/.test(k) || !o || typeof o !== 'object') { delete REALWX[k]; return; } REALWX[k] = { rain: arr(o.rain), tmax: arr(o.tmax), tmin: arr(o.tmin), et0: arr(o.et0), hum: arr(o.hum), to: Math.round(fin(o.to, 0, 366, 0)), fc: Math.round(fin(o.fc, 0, 366, 0)) }; });
   if (st.reiser && typeof st.reiser === 'object') Object.keys(st.reiser).forEach((k) => { if (!sortArt(k)) delete st.reiser[k]; else st.reiser[k] = Math.round(fin(st.reiser[k], 2000, 2200, Y0)); });
+  // Vogelbuch (Art → [Jahr, Tag] je Jahr) und Futterhaus (Tag der letzten Füllung): nur Darstellung
+  { const o = st.vb, n = {}; if (o && typeof o === 'object' && !Array.isArray(o)) Object.keys(o).forEach((k) => { if (birdOf(k) && Array.isArray(o[k])) n[k] = o[k].filter(Array.isArray).slice(-30).map((e) => [Math.round(fin(e[0], 2000, 2200, Y0)), Math.round(fin(e[1], 1, 366, 1))]); }); st.vb = n; }
+  st.feed = st.feed == null ? null : Math.round(fin(st.feed, 2000 * 366, 2201 * 366, 0)) || null;
   ['yrs', 'goals', 'seeds', 'done', 'vpick', 'reiser'].forEach((k) => { if (!st[k] || typeof st[k] !== 'object' || Array.isArray(st[k])) st[k] = {}; });
   Object.keys(st.seeds).forEach((k) => { if (!CROP[k]) delete st.seeds[k]; });
   if (st.rotNext && (typeof st.rotNext !== 'object' || Object.entries(st.rotNext).some(([a, b]) => !/^[A-Za-z0-9]{1,5}$/.test(a) || typeof b !== 'string' || !/^[A-Za-z0-9]{1,5}$/.test(b)))) st.rotNext = null;
@@ -109,7 +112,7 @@ LAT = locNow().lat * Math.PI / 180; WX = genWX(st.year, GARD.loc);
 const snapState = () => ({ st: Object.assign({}, st, { edit: false, gedit: false }), gard: packGarden(), acts: ACTS, tacts: TACTS, autoWater, carry: CARRY, hist: HIST, jour: JOUR, realwx: REALWX });
 const save = () => {
   if (!store) return;
-  try { const s = snapState(); store.setItem(SKEY, JSON.stringify({ v: 2, gv: GV, t: Date.now(), day: st.day, speed: st.speed, seen: st.seen, autoWater, gard: s.gard, acts: ACTS, tacts: TACTS, carry: CARRY, hist: HIST, jour: JOUR, realwx: REALWX, st: { year: st.year, seenY: st.seenY, realCal: st.realCal, done: st.done, vpick: st.vpick, rotNext: st.rotNext, heap0: st.heap0, wheelMin: !!st.wheelMin, mode: st.mode, chr: st.chr, pick: st.pick, hedgehog: st.hedgehog, tour: st.tour, yrs: st.yrs, goals: st.goals, seeds: st.seeds, reiser: st.reiser, hour: st.hour, guide: st.guide, wAsk: st.wAsk, chrAuto: st.chrAuto, gloss: st.gloss, rcp: st.rcp, rec: st.rec, t0: st.t0, wish: st.wish } })); } catch (e) { /* voll oder gesperrt */ }
+  try { const s = snapState(); store.setItem(SKEY, JSON.stringify({ v: 2, gv: GV, t: Date.now(), day: st.day, speed: st.speed, seen: st.seen, autoWater, gard: s.gard, acts: ACTS, tacts: TACTS, carry: CARRY, hist: HIST, jour: JOUR, realwx: REALWX, st: { year: st.year, seenY: st.seenY, realCal: st.realCal, done: st.done, vpick: st.vpick, rotNext: st.rotNext, heap0: st.heap0, wheelMin: !!st.wheelMin, mode: st.mode, chr: st.chr, pick: st.pick, hedgehog: st.hedgehog, tour: st.tour, yrs: st.yrs, goals: st.goals, vb: st.vb, feed: st.feed, seeds: st.seeds, reiser: st.reiser, hour: st.hour, guide: st.guide, wAsk: st.wAsk, chrAuto: st.chrAuto, gloss: st.gloss, rcp: st.rcp, rec: st.rec, t0: st.t0, wish: st.wish } })); } catch (e) { /* voll oder gesperrt */ }
 };
 window.claude?.hot?.snapshot?.(snapState);
 let cutVer = 0;

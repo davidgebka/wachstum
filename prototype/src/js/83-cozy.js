@@ -58,7 +58,8 @@ const czTaskOf = (t) => {
   const o = Object.assign({}, t), bn = t.b >= 0 && BEDS[t.b] ? 'Beet ' + BEDS[t.b].id : '';
   if (treeTask(t)) return Object.assign(o, { line: czTreeLine(t), icon: TMOODK[t.act.split(':')[1]] || 'ok', btn: 'Machen', sig: 'T|' + t.tr + '|' + t.act, w: 3 });
   if (t.shoots) o.act = 'cut'; else if (/^Nach (den|dem) .*Platz/.test(t.t)) o.act = 'follow'; else if (/^Laub nicht wegräumen/.test(t.t)) o.act = 'pile'; else if (/^Nistkasten/.test(t.t)) o.act = 'nest';
-  o.line = o.act === 'turn' ? 'Komposthaufen umsetzen' : CZT[o.act] ? bn + ' ' + CZT[o.act] : o.act === 'follow' ? bn + ': Platz frei, etwas Neues säen' : o.act === 'pile' ? 'Laubhaufen für den Igel anlegen' : o.act === 'nest' ? 'Nistkasten für Meisen aufhängen' : (bn ? bn + ': ' : t.pre ? 'Fensterbank: ' : '') + t.t.replace(/: .*$/, '');
+  if (o.act === 'feed' || o.act === 'feeder') o.line = o.act === 'feed' ? 'Futterhaus nachfüllen' : 'Futterhaus für den Winter aufhängen';
+  if (!o.line) o.line = o.act === 'turn' ? 'Komposthaufen umsetzen' : CZT[o.act] ? bn + ' ' + CZT[o.act] : o.act === 'follow' ? bn + ': Platz frei, etwas Neues säen' : o.act === 'pile' ? 'Laubhaufen für den Igel anlegen' : o.act === 'nest' ? 'Nistkasten für Meisen aufhängen' : (bn ? bn + ': ' : t.pre ? 'Fensterbank: ' : '') + t.t.replace(/: .*$/, '');
   o.icon = { comp: 'hungry', water: 'dry', leaf: 'sick', slug: 'hurt', fleece: 'cold', spray: 'aphid', poop: 'heal' }[o.act] || (o.act === 'follow' || t.pre || /säen|pflanzen|legen|stecken/.test(t.t) ? 'young' : 'ok');
   o.btn = o.act === 'follow' ? 'Säen' : o.act || !t.n ? 'Machen' : 'Gut';
   o.sig = (t.b >= 0 ? t.b : '-') + '|' + (o.act || t.t.slice(0, 40));
@@ -210,6 +211,7 @@ const czRun = (t) => {
   if (t.act === 'cut') b.cells.forEach((c) => { const p = phaseOf(c, st.day); if (p && p.k === 'T' && c.look && c.look.mask && c.look.mask.some((x) => x > 0)) CMD.cut(c.k); });
   if (t.act === 'pile') CMD.pile();
   if (t.act === 'nest') CMD.nest();
+  if (t.act === 'feed' || t.act === 'feeder') { const was = st.done[t.key] != null; CMD.task(t.key, t.t, '', t.act); if (!was) figDo({ x: FEED.x + 0.3, z: FEED.z + 0.3 }, 'basket', t.act === 'feed' ? 'Frisches Futter für die Vögel.' : 'Hier gibt es im Winter Futter.', heart); return; }
   const was = st.done[t.key] != null;
   CMD.task(t.key, t.t, bid, MODEL_ACTS.includes(t.act) ? t.act : undefined);
   if (!was) figDo(spot, POSE[t.act] || 'kneel', LINE[t.act] || (t.pre ? 'Auf der Fensterbank ist alles bereit.' : /säen|pflanzen|legen|stecken/.test(t.t) ? 'Hinein mit dir!' : 'Erledigt.'), FX[t.act] || heart, t.act);

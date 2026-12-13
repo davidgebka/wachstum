@@ -250,15 +250,15 @@ const rcpHint = (x) => {
 };
 
 // ---------- Ziele im Cozy-Modus: eine kleine Geschichte durchs Jahr ----------
-const CZCH = [['Frühling', ['plan', 'korb', 'nest', 'katze', 'geiz']], ['Sommer', ['korbT', 'folge', 'rezept1', 'bienen', 'fleiss']], ['Herbst', ['vorrat', 'igel0', 'rezepte', 'folgefrei', 'jahr2']]];
+const CZCH = [['Frühling', ['plan', 'korb', 'nest', 'katze', 'geiz']], ['Sommer', ['korbT', 'folge', 'rezept1', 'bienen', 'fleiss']], ['Herbst', ['vorrat', 'igel0', 'rezepte', 'folgefrei', 'jahr2']], ['Winter', ['futterhaus', 'vogel5', 'wintergast', 'vogel12', 'vogel25']]];
 const CZNAME = { plan: ['Erste eigene Aussaat', 'Selbst etwas gesät oder gepflanzt'] };
 const czGoal = (id) => { const g = GOALS.find((x) => x[0] === id); return CZNAME[id] ? [id, ...CZNAME[id]] : g; };
-const czChapter = (d) => (d < 172 ? 0 : d < 266 ? 1 : 2);
+const czChapter = (d) => (d < 80 || d >= 335 ? 3 : d < 172 ? 0 : d < 266 ? 1 : 2);
 const czGoalLi = (id) => { const [, t, ds] = czGoal(id), hat = Object.values(HATGOAL).includes(id), ok = !!st.goals[id]; return '<li class="' + (ok ? 'yes' : '') + '"><i></i><div><b>' + t + '</b><span>' + ds + (hat ? (ok ? ' · neuer Hut' : ' · bringt einen neuen Hut') : '') + '</span></div></li>'; };
 const czQuests = () => {
   const c = czChapter(st.day), [nm, ids] = CZCH[c], done = ids.filter((id) => st.goals[id]).length;
   let h = '<h3>' + nm + ' im Garten · ' + done + ' von ' + ids.length + '</h3>';
-  if (done === ids.length) { const [n2, i2] = CZCH[(c + 1) % 3]; return h + '<div class="note">Alles geschafft! Weiter geht es im ' + n2 + '.</div><ul class="czQ">' + i2.filter((id) => !st.goals[id]).slice(0, 2).map(czGoalLi).join('') + '</ul>'; }
+  if (done === ids.length) { const [n2, i2] = CZCH[(c + 1) % CZCH.length]; return h + '<div class="note">Alles geschafft! Weiter geht es im ' + n2 + '.</div><ul class="czQ">' + i2.filter((id) => !st.goals[id]).slice(0, 2).map(czGoalLi).join('') + '</ul>'; }
   // offene zuerst, erledigte abgehakt darunter
   return h + '<ul class="czQ ch">' + ids.filter((id) => !st.goals[id]).concat(ids.filter((id) => st.goals[id])).map(czGoalLi).join('') + '</ul>';
 };

@@ -40,8 +40,8 @@ const EVC = { belegt: 'var(--ok)', plausibel: 'var(--warn)', Modell: 'var(--ok)'
 // jede mit eigenem Datum; Entwicklungsstadien und Erntefenster verschieben sich mit.
 const CROP = {};
 Object.entries(PLAN).forEach(([ch, ps]) => ps.forEach((p) => { const k = p.k || ch; if (!CROP[k]) CROP[k] = Object.assign({}, p, { k, n: p.n.split(',')[0] }); }));
-// Pflanz- bzw. Saatfenster (Tag im Jahr) für Süddeutschland, Mittelwerte aus Aussaatkalendern
-const WIN = { T: [130, 165], b: [135, 175], M: [90, 165], B: [125, 190], G: [90, 250], K: [85, 210], E: [160, 205], C: [80, 165], Z: [70, 110], S: [75, 235], F: [215, 270], P: [95, 135], Q: [130, 160], R: [1, 1], L: [110, 170] };
+// Pflanz- bzw. Saatfenster (Tag im Jahr): aus dem Regionen-Paket (15-region.js)
+const WIN = REG.win;
 const SOWN = { B: 1, C: 1, F: 1, G: 1, M: 1 };
 const VERB = { P: 'legen', Z: 'stecken' };
 // Lichtbedarf: 1 = volle Sonne nötig, 0,3 = verträgt Halbschatten

@@ -12,5 +12,5 @@ npm test
 - `garten.spec.js`: Bedienung (Feld belegen, Rückgängig, Aufgaben abhaken, Sorten, Fensterbank, Einkaufsliste, Fruchtfolge, Wetterbericht mit nachgestellter Open-Meteo-Antwort, bereinigter Spielstand, offline nach dem ersten Besuch)
 - `modell.spec.js`: Plausibilität der Simulation (Erträge je Kultur an vier Standorten, Rechenzeit)
 - `tiere.spec.js`: Katze (Scharren, Zweige, Haufen wegräumen, gleich in beiden Modi, streicheln), Meisen und Nistkasten, Bestäubung, Schnecke antippen
-- `runde10.spec.js`: Bäume und Schuppen werden halb durchsichtig, wenn die Figur dahinter steht; Kleidung nach Wetter (Regen, Winter, Sommer, abschaltbar)
+- `runde10.spec.js`: Bäume und Schuppen werden halb durchsichtig, wenn die Figur dahinter steht; Kleidung nach Wetter (Regen, Winter, Sommer, abschaltbar), Regionen-Paket, Zug- und Wintervögel, Futterhaus, Vogelbuch mit Punkten und Zielen
 - `mobil.spec.js`: Handy-Ansicht (Pixel 7)

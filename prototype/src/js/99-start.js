@@ -36,11 +36,13 @@ window.__st = st; window.__anim = (o) => animTo(o, 1); window.__fig = () => ({ x
 window.__api = {
   chrDraw: { CW, CH, CHR, CHR0, draw: drawChr, tool: drawTool, BIGT, dress: dressFor, wearOf, worn: chrWorn }, // für Tests der Figur und ihrer Werkzeuge
   carry: () => FIG.carry,
+  // Vögel: Gäste eines Tages, Futterhaus voll, eine Art ins Vogelbuch eintragen (für Tests)
+  guests: (d) => guestsOf(d).slice(), feedFull: (d) => feedFull(d), saw: (k) => sawBird(k, ''), region: () => ({ n: REG.n, win: WIN === REG.win, birds: REG.birds.length }),
   // Figur an eine Stelle setzen; wie stark Bäume und Schuppen gerade ausgeblendet sind (für Tests der Transparenz)
   figAt: (x, z) => { FIG.x = x; FIG.z = z; FIG.path = []; FIG.queue = null; FIG.idle = performance.now() + 6e4; },
   fades: () => ({ trees: Object.values(TREES3).map((T) => ({ id: T.t.id, x: T.t.x, z: T.t.z, f: T.shown })), shed: FADERS[3].shown, cam: camDir(st.az, st.el).toArray() }),
   // Tiere: alle Bilder, Zustand der Katze und was gerade zu sehen ist (für Tests)
-  faunaTex: () => Object.entries(Object.assign({ ball: ballT, poop: poopT }, CATT, BIRDT, { swal0: swalT[0], swal1: swalT[1], hum0: humT[0], hum1: humT[1], slug0: slugT[0], slug1: slugT[1], worm0: wormT[0], worm1: wormT[1] }, bflyT)).map(([k, t]) => [k, t.image]),
+  faunaTex: () => Object.entries(Object.assign({ ball: ballT, poop: poopT }, CATT, BIRDT, airT, { hum0: humT[0], hum1: humT[1], slug0: slugT[0], slug1: slugT[1], worm0: wormT[0], worm1: wormT[1] }, bflyT)).map(([k, t]) => [k, t.image]),
   fauna: () => ({ cat: { st: CAT.st, vis: CAT.m.visible, x: CAT.x, z: CAT.z, dug: CAT.dug }, birds: BIRDS.map((B) => B.k + ':' + B.st + (B.m.visible ? '' : '-')), swal: SWAL.filter((S) => S.m.visible).length, hum: HUM.filter((m) => m.visible).length, bfly: BFL.filter((m) => m.visible).length, slugs: SLUGM.filter((m) => m.visible).length, worms: WORMM.filter((m) => m.visible).length, poop: poopM.filter((m) => m.visible).length, nest: nestBox.visible, twigs: twigG.children.length, digs: (SIM.cat || []).map((e) => e.d + e.b) }),
   faunaAt: (kind, i) => { const m = kind === 'cat' ? CAT.m : kind === 'hog' ? hog : kind === 'slug' ? SLUGM[i || 0] : kind === 'poop' ? poopM[i || 0] : BIRDS[i || 0].m; const [x, y] = proj(m.position.x, m.position.y + m.userData.h * 0.35 + (kind === 'cat' ? 0.2 : 0.03), m.position.z); return { x, y, vis: m.visible }; },
   faunaDays: () => ({ cat: Array.from(catDays().v).map((v, d) => (v ? d : 0)).filter(Boolean), slug: Array.from(SIM.sp).map((v, d) => (v > 1.6 && d >= 100 && d <= 280 ? d : 0)).filter(Boolean), worm: Array.from(WX.rain).map((v, d) => (v >= 6 && d >= 100 && d <= 280 && WX.tmax[d] > 5 ? d : 0)).filter(Boolean) }),
