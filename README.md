@@ -9,6 +9,8 @@ Ein gemütliches Garten-Idle-Spiel mit wissenschaftlicher Grundlage – und zugl
 - **Modell und Funktionen (Licht, Wärmesumme, Frost, Krautfäule nach Hutton, Platzbedarf, Sorten, Fruchtfolge, Blattläuse, Kompost, eigener Garten, Tagebuch, Kalibrierung):** [docs/05-modell-und-funktionen.md](docs/05-modell-und-funktionen.md)
 - **Zwei Modi: Planung und Cozy, eine Simulation:** [docs/06-zwei-modi.md](docs/06-zwei-modi.md)
 - **Obstbäume: Schnitt, Veredeln, Bestäubung, Schorf, Alternanz:** [docs/07-obstbaeume.md](docs/07-obstbaeume.md)
+- **Tiere, Ökosystem und Regionen:** [docs/08-oekosystem-und-regionen.md](docs/08-oekosystem-und-regionen.md)
+- **Roadmap (was als Nächstes kommt):** [docs/09-roadmap.md](docs/09-roadmap.md)
 - **Tests (Playwright):** [tests/](tests/)
 - **Design-Feedback:** [docs/03-design-feedback.md](docs/03-design-feedback.md)
 - **Design-Richtungen (10 Entwürfe):** Canvas „Wachstum – 10 Design-Richtungen“ in Claude: https://claude.ai/artifact/GwzcrRxVF5F8yRS7cF43S5
