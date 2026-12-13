@@ -111,7 +111,8 @@ const makeThumbs = () => {
     for (let y = 0; y < TH; y++) img.data.set(tbuf.subarray((TH - 1 - y) * TW * 4, (TH - y) * TW * 4), y * TW * 4);
     g.putImageData(img, 0, 0);
   });
-  Object.assign(st, sv); refresh(true); applyCam(); updStrip();
+  // Panel nicht neu aufbauen: der Stand ist derselbe wie vorher, und ein Tipp genau jetzt ginge sonst ins Leere
+  Object.assign(st, sv); refresh(true, false, true); applyCam(); updStrip();
 };
 const mq = matchMedia('(max-width: 820px)');
 const layoutBars = () => {
