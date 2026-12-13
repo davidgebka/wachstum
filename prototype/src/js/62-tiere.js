@@ -10,11 +10,11 @@ const hog = new THREE.Sprite(new THREE.SpriteMaterial({ map: hogT, transparent: 
 // Laubhaufen
 const pile = new THREE.Group(); propsG.add(pile);
 [[0, 0, 0.32, 0x9c6a35], [0.18, 0.05, 0.2, 0xb5793a], [-0.15, -0.08, 0.22, 0x8a5a2e], [0.05, -0.16, 0.18, 0xc4893f]].forEach(([x, z, r, col]) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 9, 6, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshPhongMaterial({ color: col, flatShading: true, shininess: 0 })); m.scale.y = 0.7; m.position.set(x, 0, z); pile.add(m); });
-let flowers = [], flowerCount = 0;
+let flowers = [];
 const blooms = (c, d) => { const p = phaseOf(c, d); if (!p) return false; const x = devDay(p, d); return (p.k === 'M' && d > p.a + 40) || (p.k === 'G' && d > p.m - 12) || (p.k === 'Q' && x >= 185 && x < 238) || (p.k === 'R' && x >= 115 && x < 152) || (p.k === 'b' && d > p.m - 5) || (p.k === 'T' && x > 150 && x < 245) || (p.k === 'B' && x > 165 && x < 200) || (p.k === 'P' && x >= 165 && x < 194); };
 const updCritters = (d) => {
   pile.visible = !!GARD.pile; pile.position.set(GARD.heap.x + 0.75, 0, GARD.heap.z + 0.05);
-  flowers = cells.filter((c) => c.show && c.look && blooms(c, d)); flowerCount = flowers.length;
+  flowers = cells.filter((c) => c.show && c.look && blooms(c, d));
   const nb = flowers.length ? Math.min(8, 1 + Math.round(flowers.length / 4)) : 0, warm = WX.tmax[dI(d)] > 12;
   BEES.forEach((b, i) => { b.visible = warm && i < nb && !st.roots; b.userData.f = null; });
   hog.visible = st.hedgehog && d > 85 && d < 305 && !st.roots;
