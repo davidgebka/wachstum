@@ -23,14 +23,33 @@ const CMD = {
   // laufende Pflanzung abräumen, geplante streichen
   unplant(k, i) { const c = cells[k], p = c.plan[i], d = today(); if (!p) return; pushUndo(); if (p.a <= d) c.plan[i] = Object.assign({}, p, { stop: d }); else c.plan.splice(i, 1); c.ch = mainK(c); afterPlan(); },
   variety(k, i, v) { const c = cells[k], p = c.plan[i]; if (!p || (v && !st.seeds[p.k])) return; pushUndo(); c.plan[i] = mkPhase(p.k, p.a, { v, stop: p.stop != null ? p.stop : undefined }); if (v) st.vpick[p.k] = v; else delete st.vpick[p.k]; fixOverlap(c.plan); afterPlan(); },
+  // Obstbäume: Schnitt, Ausdünnen, Gießen, Vlies, Wellpappe, Fallobst, Laub, Mumien, Monilia, Reiser, Veredeln (o: g Astgruppe, k Art, v Sorte)
+  tact(t, tr, o) {
+    const d = today(); o = Object.assign({}, o || {}); ['g', 'k', 'v'].forEach((q) => { if (o[q] == null || o[q] === '') delete o[q]; }); if (o.g != null) o.g = +o.g;
+    if (!TACT_T.includes(t) || treeCan(t, tr, o, d) || hasTact(t, tr, d, o.g, o.k, o.v)) return false;
+    TACTS.push(Object.assign({ t, tr, d, y: st.year }, o)); if (t === 'reiser') st.reiser[o.v] = st.reiser[o.v] || st.year;
+    resim(); if (t === 'cut') goal('schnitt'); if (t === 'thin') goal('duenn'); return true;
+  },
+  untact(t, tr, d, g, k, v) { const n = TACTS.length; TACTS = TACTS.filter((e) => !(e.t === t && e.tr === tr && e.d === d && e.y === st.year && (g == null || e.g === g) && (k == null || e.k === k) && (v == null || e.v === v))); if (TACTS.length !== n) resim(); },
+  // Nisthilfe für Mauerbienen, Meisenkasten
+  structure(k) { if (k !== 'hotel' && k !== 'nest' || GARD[k]) return; GARD[k] = true; placeProps(); resim(); goal(k === 'hotel' ? 'mauerbiene' : 'meise'); },
+  // Obstbaum pflanzen (Art, Sorte, Unterlage, Platz) und entfernen
+  plantTree(art, v, ul, x, z) {
+    if (!OBST[art] || GARD.trees.length >= 6) return null; pushUndo();
+    let n = 1; while (GARD.trees.some((t) => t.id === 'O' + n)) n++;
+    const t = { id: 'O' + n, art, v: sortOf(art, v).id, ul: ulOf(art, ul).id, x, z, py: st.year, s: newTreeState(sortOf(art, v).id) };
+    GARD.trees.push(t); if (st.reiser) st.reiser[t.v] = st.reiser[t.v] || st.year; applyGarden(false); goal('baum'); return t.id;
+  },
+  removeTree(id) { if (!treeById(id)) return; pushUndo(); GARD.trees = GARD.trees.filter((t) => t.id !== id); TACTS = TACTS.filter((e) => e.tr !== id); if (st.tsel === id) st.tsel = null; applyGarden(false); },
   // Aufgabe abhaken oder zurücknehmen; Pflegeaufgaben wirken wie der Eingriff im Feld-Menü
-  task(key, text, bedId, a) {
+  task(key, text, bedId, a, tr) {
     const d = today(), txt = 'Erledigt: ' + text, b = bedId || undefined;
     if (st.done[key] != null) { const d0 = st.done[key]; delete st.done[key]; const i = JOUR.findIndex((j) => j.t === 'work' && j.y === st.year && j.d === d0 && j.txt === txt); if (i >= 0) JOUR.splice(i, 1); }
     else {
       st.done[key] = d; goal('abhaken');
       const bb = b || (a === 'turn' ? 'heap' : null);
-      if (a && bb && !hasAct(a, bb, d)) { ACTS.push(Object.assign({ t: a, b: bb, d, y: st.year }, a === 'water' ? { mm: 10 } : {})); runSim(); scheduleThumbs(); }
+      if (a && a.slice(0, 2) === 'T:') { const [, t, g, x, k] = a.split(':'); if (t === 'hotel' || t === 'nest') { GARD[t] = true; placeProps(); goal(t === 'hotel' ? 'mauerbiene' : 'meise'); } else { const o = t === 'cut' ? { g: +g, k: x } : t === 'graft' ? { g: +g, v: x, k } : t === 'reiser' ? { v: x } : {}, trR = t === 'reiser' ? (GARD.trees.some((q) => q.id === tr && q.s.G.some((gg) => gg.v === x && gg.L > 0.2)) ? tr : 'boerse') : tr; if (!treeCan(t, trR, o, d) && !hasTact(t, trR, d, o.g, o.k, o.v)) { TACTS.push(Object.assign({ t, tr: trR, d, y: st.year }, o)); if (t === 'reiser') st.reiser[x] = st.reiser[x] || st.year; if (t === 'cut') goal('schnitt'); if (t === 'thin') goal('duenn'); } } runSim(); scheduleThumbs(); }
+      else if (a && bb && !hasAct(a, bb, d)) { ACTS.push(Object.assign({ t: a, b: bb, d, y: st.year }, a === 'water' ? { mm: 10 } : {})); runSim(); scheduleThumbs(); }
       JOUR.push({ t: 'work', d, y: st.year, b, txt });
     }
     refresh(true); save();

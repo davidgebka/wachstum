@@ -31,8 +31,9 @@ const updTitle = () => {
   let h = '<button data-go="garden">Garten</button>';
   if (st.lvl !== 'garden') h += '<i>›</i><button data-go="bed">Beet ' + b.id + '</button>';
   if (st.lvl === 'plant') h += '<i>›</i><span>' + (p ? nmK(p.k) : c.mulch ? 'Mulch' : 'frei') + '</span>';
+  const tr = st.lvl === 'garden' ? treeSel() : null; if (tr) h += '<i>›</i><span>' + esc(treeShort(tr)) + '</span>';
   if (h !== lastCrumbs) { $('#crumbs').innerHTML = h; lastCrumbs = h; }
-  $('#title').textContent = st.lvl === 'garden' ? (GARD.name || 'Unser Garten') : b.name;
+  $('#title').textContent = tr ? treeName(tr) : st.lvl === 'garden' ? (GARD.name || 'Unser Garten') : b.name;
   updDate(); layoutBars();
 };
 $('#crumbs').addEventListener('click', (e) => { const g = e.target.closest('button'); if (!g) return; if (g.dataset.go === 'garden') goGarden(); else focusBed(st.bed); });
@@ -45,7 +46,7 @@ const updDate = () => {
   bd.textContent = st.year > NOWY ? 'Plan · Gartenjahr ' + st.year : st.year < NOWY ? 'Rückblick · ' + st.year : d > t ? 'Prognose · ' + (d - t) + ' Tage voraus' : 'Rückblick · vor ' + (t - d) + ' Tagen';
 };
 // ---------- Ernte ----------
-const harvestOf = (list, d) => { let s = 0; list.forEach((c) => c.plan.forEach((p, pi) => { const y = YLD[p.k] || 0; if (!y) return; const [h0, h1] = p.hw || [p.m, p.e]; s += y * c.yf[pi] * cl01((Math.min(d, endOf(p)) - h0) / (h1 - h0)); })); return s; };
+const harvestOf = (list, d) => { let s = 0; list.forEach((c) => c.plan.forEach((p, pi) => { const y = YLD[p.k] || 0; if (!y) return; const [h0, h1] = p.hw || [p.m, p.e]; s += y * c.yf[pi] * cl01((Math.min(d, endOf(p)) - h0) / (h1 - h0)); })); if (list === cells) s += fruitTo(d); return s; };
 const bandAt = (list, d) => { const t = tod(), base = harvestOf(list, Math.min(d, t)); if (d <= t) return [base, base, base]; const f = harvestOf(list, d) - harvestOf(list, t), k = Math.min(1, (d - t) / 120); return [base + f * (1 - 0.32 * k), base + f, base + f * (1 + 0.22 * k)]; };
 const scopeCells = () => (st.lvl === 'garden' ? cells : BEDS[st.bed].cells);
 const D0 = 60, D1 = 340;
@@ -97,7 +98,7 @@ const cropsIn = (list, d) => { const out = []; list.forEach((c) => { const p = p
 const tomatoShoots = (b) => BEDS[b] && BEDS[b].cells.some((c) => c.look && c.look.mask && c.look.mask.some((x) => x > 0));
 // Erledigte Aufgaben: einmalige gelten für ihren Termin, länger laufende für die Woche
 const taskKey = (t, d) => st.year + '|' + (t.b >= 0 && BEDS[t.b] ? BEDS[t.b].id : '-') + '|' + t.t.slice(0, 90) + '|' + (t.a == null || t.e - t.a > 14 ? 'w' + Math.floor(d / 7) : Math.round(t.a));
-const tasksAt = (d) => nTasks(d).concat(genTasks().filter((t) => t.a <= d + 3 && t.e >= d && (!t.shoots || tomatoShoots(t.b)))).map((t) => Object.assign({}, t, { key: taskKey(t, d) })).map((t) => Object.assign(t, { done: st.done[t.key] != null })).sort((x, y) => x.done - y.done).slice(0, 8);
+const tasksAt = (d) => nTasks(d).concat(genTasks().filter((t) => t.a <= d + 3 && t.e >= d && (!t.shoots || tomatoShoots(t.b))), treeTasks(d).filter((t) => t.a == null || (t.a <= d + 3 && t.e >= d))).map((t) => Object.assign({}, t, { key: taskKey(t, d) })).map((t) => Object.assign(t, { done: st.done[t.key] != null })).sort((x, y) => x.done - y.done).slice(0, 8);
 const openTasks = (d) => tasksAt(d).filter((t) => !t.done);
 const bedById = (id) => BEDS.find((b) => b.id === id);
 // Ertrag erklären: welche Faktoren kosten wie viel
@@ -118,9 +119,10 @@ const renderGarden = (d) => {
   let h = '<div class="kicker">' + season(d) + ' ' + st.year + ' · ' + BEDS.length + ' Beete · ' + AREA.toFixed(1).replace('.', ',') + ' m²</div><h2>' + esc(GARD.name || 'Unser Garten') + '</h2>';
   if (st.gedit) return h + gardenEditor();
   const tasks = tasksAt(d);
-  h += '<h3>Diese Woche</h3>' + (tasks.length ? '<ul class="tasks">' + tasks.map((t) => '<li' + (t.done ? ' class="done"' : '') + '><button class="tick" data-act="taskDone" data-k="' + esc(t.key) + '" data-t="' + esc(t.t) + '" data-b="' + (t.b >= 0 && BEDS[t.b] ? BEDS[t.b].id : '') + '" data-a="' + (t.act || '') + '" aria-pressed="' + t.done + '" aria-label="' + (t.done ? 'Erledigt, zurücknehmen: ' : 'Als erledigt abhaken: ') + esc(t.t) + '"></button><span style="flex:1' + (t.n && !t.done ? ';color:var(--acc-ink);font-weight:700' : '') + '">' + t.t + '</span><em>' + (t.pre ? 'Fensterbank' : t.b < 0 ? 'Garten' : 'Beet ' + BEDS[t.b].id) + '</em></li>').join('') + '</ul>' : '<div class="note">Nichts Dringendes. Zeit für eine Tasse Tee im Garten.</div>');
+  h += '<h3>Diese Woche</h3>' + (tasks.length ? '<ul class="tasks">' + tasks.map((t) => '<li' + (t.done ? ' class="done"' : '') + '><button class="tick" data-act="taskDone" data-k="' + esc(t.key) + '" data-t="' + esc(t.t) + '" data-b="' + (t.b >= 0 && BEDS[t.b] ? BEDS[t.b].id : '') + '" data-a="' + (t.act || '') + '" data-tr="' + (t.tr || '') + '" aria-pressed="' + t.done + '" aria-label="' + (t.done ? 'Erledigt, zurücknehmen: ' : 'Als erledigt abhaken: ') + esc(t.t) + '"></button><span style="flex:1' + (t.n && !t.done ? ';color:var(--acc-ink);font-weight:700' : '') + '">' + t.t + '</span><em>' + (t.pre ? 'Fensterbank' : t.tr && treeById(t.tr) ? treeShort(treeById(t.tr)) : t.b < 0 ? 'Garten' : 'Beet ' + BEDS[t.b].id) + '</em></li>').join('') + '</ul>' : '<div class="note">Nichts Dringendes. Zeit für eine Tasse Tee im Garten.</div>');
   h += fcStrip(d);
   h += '<div style="display:flex;flex-direction:column;gap:8px">';
+  h += treeRows(d);
   BEDS.forEach((b) => {
     const cr = cropsIn(b.cells, d), lt = b.cells.reduce((s, c) => s + c.rl[dI(d)], 0) / b.cells.length;
     h += '<button class="bedRow" data-act="bed" data-bed="' + b.n + '"><b>' + esc(b.name) + '</b><span class="crops">' + (cr.length ? cr.map(([n, col]) => '<span><i style="background:' + col + '"></i>' + n + '</span>').join('') : 'gerade leer') + '</span><span class="yl">' + (d === tod() ? 'Ernte bis heute ' : 'Ernte bis ' + fmt(d) + (isFut(d) ? ' (Prognose) ' : ' ')) + kg(bandAt(b.cells, d)[1]) + ' kg'
@@ -175,11 +177,11 @@ const nNote = (c, d, p) => {
   { const y = c.ys && c.ys[pi]; if (SPC[k] && y && y.room != null) t += '<strong>Platz:</strong> ' + (y.room * SPC[k]).toFixed(1).replace('.', ',') + ' von ' + SPC[k] + ' Feldern, ' + nmK(k) + ' braucht ' + SPCT[k] + (y.room < 0.85 ? '. Freie oder niedrig bepflanzte Nachbarfelder geben ihr Raum' : '') + '.' + ok('plausibel') + ' '; }
   if (k === 'B') t += 'Knöllchenbakterien binden Luftstickstoff. Nach der Ernte bleiben Wurzeln und Blätter mit etwa 25 kg N/ha im Beet.' + ok('belegt');
   else if (share.length) t += 'Teilt Wurzelraum mit ' + share.join(', ') + (sp >= 0.3 ? '; reicht weit in die Nachbarfelder.' : '.');
-  const rl = c.rl[dI(d)]; if (rl < 0.7) t += ' Bekommt heute ' + pct(rl) + ' der freien Sonne' + (GARD.tree.on && treeShades(c, d) ? ', der Baum beschattet.' : ', Nachbarpflanzen beschatten.');
+  const rl = c.rl[dI(d)]; if (rl < 0.7) t += ' Bekommt heute ' + pct(rl) + ' der freien Sonne' + (treeShades(c, d) ? ', der Baum beschattet.' : ', Nachbarpflanzen beschatten.');
   const rt = rotOf(c, k, st.year); if (rt[1]) t += ' <span style="color:var(--acc-ink)">' + rt[1] + '.</span>';
   return t ? '<div class="note">' + t + '</div>' : '';
 };
-const treeShades = (c, d) => { const sun = sunSamples(Math.round(d / 10) * 10 || 70), tsc = leafSc(d) * TR; return tsc > 0 && sun.some(([, , sx, sy, sz]) => { const cx = GARD.tree.x - c.x, cy = TCY - c.b.h, cz = GARD.tree.z - c.z, t = cx * sx + cy * sy + cz * sz; return t > 0 && cx * cx + cy * cy + cz * cz - t * t < tsc * tsc; }); };
+const treeShades = (c, d) => { const sun = sunSamples(Math.round(d / 10) * 10 || 70); return treeAt(d).some(([x, z, cyT, r]) => r > 0 && sun.some(([, , sx, sy, sz]) => { const cx = x - c.x, cy = cyT - c.b.h, cz = z - c.z, t = cx * sx + cy * sy + cz * sz; return t > 0 && cx * cx + cy * cy + cz * cz - t * t < r * r; })); };
 const actRow = (title, txt, act, btn, col, pressed) => '<div class="act" style="background:var(--soft)"><p><strong>' + title + '</strong> · ' + txt + '</p><button class="btn' + (pressed != null ? ' tog' : '') + '" data-act="' + act + '"' + (col ? ' style="background:' + col + '"' : '') + (pressed != null ? ' aria-pressed="' + pressed + '"' : '') + '>' + btn + '</button></div>';
 // Frost in den nächsten Nächten, wenn junge empfindliche Pflanzen im Beet stehen (mit echtem Wetter nur so weit, wie der Wetterbericht reicht)
 const frostHorizon = (d) => (WX.real ? Math.max(0, Math.min(10, (WX.fcTo || WX.realTo) - d)) : 10);
@@ -261,20 +263,21 @@ const ACT = {
   pile: () => CMD.pile(),
   reset: (el) => {
     if (!el.dataset.sure) { el.dataset.sure = 1; el.textContent = 'Wirklich? Garten, Pläne, Tagebuch und Jahre gehen verloren'; return; }
-    GARD = G0(); ACTS = []; CARRY = {}; HIST = {}; JOUR = []; autoWater = true; Object.assign(st, { day: TODAY, year: Y0, seen: TODAY, seenY: Y0, edit: false, gedit: false, brush: null, hedgehog: false, yrs: {}, goals: {}, seeds: {} });
+    GARD = G0(); ACTS = []; TACTS = []; st.tsel = null; CARRY = {}; HIST = {}; JOUR = []; autoWater = true; Object.assign(st, { day: TODAY, year: Y0, seen: TODAY, seenY: Y0, edit: false, gedit: false, brush: null, hedgehog: false, yrs: {}, goals: {}, seeds: {}, reiser: {} });
     undoStack.length = 0; applyGarden(true);
   }
 };
 const addAct = (t) => CMD.act(t, cells[st.sel].b.id);
-ACT.taskDone = (el) => CMD.task(el.dataset.k, el.dataset.t, el.dataset.b, el.dataset.a);
+ACT.taskDone = (el) => CMD.task(el.dataset.k, el.dataset.t, el.dataset.b, el.dataset.a, el.dataset.tr || undefined);
 ACT.nextYear = () => newYear(); ACT.fleece = () => addAct('fleece'); ACT.comp = () => addAct('comp'); ACT.water = () => addAct('water'); ACT.leaf = () => addAct('leaf'); ACT.slug = () => addAct('slug'); ACT.spray = () => addAct('spray'); ACT.sound = toggleSound; ACT.turnheap = () => { CMD.turnHeap(); toast('Kompost umgesetzt: rottet dieses Jahr schneller'); };
 const resim = () => { runSim(); refresh(true); scheduleThumbs(); save(); };
 $('#secPlant').addEventListener('change', (e) => { const el = e.target.closest('select[data-act]'); if (el && ACT[el.dataset.act]) ACT[el.dataset.act](el); });
 $('#secPlant').addEventListener('click', (e) => { const el = e.target.closest('[data-act]'); if (!el || el.disabled || el.tagName === 'SELECT') return; const f = ACT[el.dataset.act]; if (f) f(el); });
 const renderPanel = () => {
   const d = Math.floor(st.day), sec = $('#secPlant'), top = sec.scrollTop;
-  sec.innerHTML = isCozy() ? czPanel(d) : st.lvl === 'garden' ? renderGarden(d) : renderPlant(cells[st.sel], d);
+  const tr = st.lvl === 'garden' && !st.gedit ? treeSel() : null;
+  sec.innerHTML = tr ? (isCozy() ? czTree(tr, d) : renderTree(tr, d)) : isCozy() ? czPanel(d) : st.lvl === 'garden' ? renderGarden(d) : renderPlant(cells[st.sel], d);
   sec.scrollTop = top;
-  if (isCozy()) return;
+  if (isCozy() || tr) return;
   bindHarvest(); if (st.gedit) bindGardenEditor();
 };

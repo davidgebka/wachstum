@@ -1,0 +1,104 @@
+// ---------- Obstbäume: Arten, Sorten, Unterlagen ----------
+// Kenngrößen sind gerundete Werte aus Baumschul- und Sortenbeschreibungen, Phänologie des DWD und Obstbau-Lehrbüchern.
+// bloom: Vollblüte im Normaljahr in Ulm (Tag im Jahr), chill: Kältebedarf in Stunden zwischen 0 und 7,2 °C,
+// ykg: Ertrag in kg je m² Kronenfläche bei gutem Behang, sizeK: wie stark die Fruchtgröße auf den Behang reagiert,
+// neigh: Pollen aus der Nachbarschaft (Bäume in Nachbargärten), cut: Hauptschnittzeit.
+const OBST = {
+  apfel: { n: 'Apfel', baum: 'Apfelbaum', pl: 'Äpfel', k: 'Ap', col: '#c8452f', unripe: '#9cbc4a', blos: '#f7dfe8', bloom: 120, chill: 1000, ykg: 4, sizeK: 0.35, scab: 'Apfelschorf', mon: 'frucht', wick: 'Apfelwickler', wf: 1, neigh: 0.5, cut: 'winter', kc: 0.95 },
+  birne: { n: 'Birne', baum: 'Birnbaum', pl: 'Birnen', k: 'Bi', col: '#c9b84a', unripe: '#a8c25a', blos: '#ffffff', bloom: 112, chill: 900, ykg: 3.5, sizeK: 0.3, scab: 'Birnenschorf', mon: 'frucht', wick: 'Apfelwickler', wf: 0.5, neigh: 0.35, cut: 'winter', kc: 0.95 },
+  kirsche: { n: 'Sauerkirsche', baum: 'Sauerkirsche', pl: 'Sauerkirschen', k: 'Ki', col: '#9e1f2c', unripe: '#b8c46a', blos: '#ffffff', bloom: 114, chill: 900, ykg: 2.2, sizeK: 0.12, scab: null, mon: 'bluete', wick: null, wf: 0, neigh: 0.5, cut: 'ernte', kc: 0.9 },
+  zwetschge: { n: 'Zwetschge', baum: 'Zwetschgenbaum', pl: 'Zwetschgen', k: 'Zw', col: '#4f3a78', unripe: '#9ab25a', blos: '#ffffff', bloom: 108, chill: 850, ykg: 3, sizeK: 0.22, scab: null, mon: 'frucht', wick: 'Pflaumenwickler', wf: 0.8, neigh: 0.4, cut: 'winter', kc: 0.9 }
+};
+// Sorten: bl Blüte in Tagen gegenüber der Art, pl Chromosomensatz (triploide Sorten geben keinen brauchbaren Pollen),
+// sf Selbstfruchtbarkeit, sc Anfälligkeit (Schorf bei Kernobst, Monilia bei Steinobst), alt Neigung zur Alternanz,
+// m Fruchtgewicht in kg, h Tage von der Vollblüte bis zur Pflückreife, hl Länge der Ernte, q verträgt Quitte als Unterlage
+const OSORT = {
+  apfel: [
+    { id: 'boskoop', n: 'Boskoop', bl: -2, pl: 3, sf: 0, sc: 0.55, alt: 1.35, m: 0.21, h: 150, hl: 14, lager: 'bis März', note: 'säuerlich, der Backapfel. Triploid: braucht zwei Befruchter und gibt selbst keinen Pollen ab' },
+    { id: 'topaz', n: 'Topaz', bl: 0, pl: 2, sf: 0, sc: 0.12, alt: 1.0, m: 0.17, h: 162, hl: 12, lager: 'bis März', note: 'schorfresistent (Vf), süß-säuerlich, guter Pollenspender' },
+    { id: 'goldparmaene', n: 'Goldparmäne', bl: -1, pl: 2, sf: 0, sc: 0.6, alt: 1.15, m: 0.12, h: 138, hl: 14, lager: 'bis Dezember', note: 'alte Sorte, nussiges Aroma, mag es warm' },
+    { id: 'gravensteiner', n: 'Gravensteiner', bl: -4, pl: 3, sf: 0, sc: 0.55, alt: 1.3, m: 0.16, h: 118, hl: 12, lager: 'bis Oktober', note: 'früh, sehr aromatisch, blüht früh, triploid' },
+    { id: 'rewena', n: 'Rewena', bl: 1, pl: 2, sf: 0, sc: 0.08, alt: 0.9, m: 0.17, h: 152, hl: 14, lager: 'bis Februar', note: 'Re-Sorte aus Dresden-Pillnitz: widerstandsfähig gegen Schorf, Mehltau und Feuerbrand' },
+    { id: 'elstar', n: 'Elstar', bl: 0, pl: 2, sf: 0, sc: 0.85, alt: 1.3, m: 0.15, h: 138, hl: 12, lager: 'bis Januar', note: 'beliebt, aber schorfanfällig und alternierend' },
+    { id: 'santana', n: 'Santana', bl: 1, pl: 2, sf: 0, sc: 0.15, alt: 1.0, m: 0.16, h: 140, hl: 12, lager: 'bis Dezember', note: 'schorfresistent, für viele Apfelallergiker verträglich' }
+  ],
+  birne: [
+    { id: 'williams', n: 'Williams Christ', bl: 0, pl: 2, sf: 0, sc: 0.5, alt: 1.0, m: 0.19, h: 118, hl: 10, lager: 'kaum lagerfähig', q: false, note: 'saftig und würzig. Auf Quitte nur mit Zwischenveredlung' },
+    { id: 'conference', n: 'Conference', bl: 1, pl: 2, sf: 0.5, sc: 0.35, alt: 0.9, m: 0.18, h: 150, hl: 12, lager: 'bis Dezember', q: true, note: 'setzt auch ohne Befruchtung Früchte an (Jungfernfrüchte)' },
+    { id: 'guteluise', n: 'Gute Luise', bl: 0, pl: 2, sf: 0, sc: 0.85, alt: 1.0, m: 0.16, h: 132, hl: 12, lager: 'bis Oktober', q: true, note: 'feines Aroma, aber schorfanfällig' }
+  ],
+  kirsche: [
+    { id: 'morellenfeuer', n: 'Morellenfeuer', bl: 0, pl: 2, sf: 1, sc: 0.45, alt: 0.6, m: 0.006, h: 80, hl: 12, lager: 'frisch oder eingekocht', note: 'selbstfruchtbar, weniger anfällig für Monilia als die Schattenmorelle' },
+    { id: 'schattenmorelle', n: 'Schattenmorelle', bl: 2, pl: 2, sf: 1, sc: 1.0, alt: 0.6, m: 0.005, h: 86, hl: 14, lager: 'frisch oder eingekocht', note: 'selbstfruchtbar, sehr anfällig für Monilia-Spitzendürre' }
+  ],
+  zwetschge: [
+    { id: 'hauszwetschge', n: 'Hauszwetschge', bl: 0, pl: 2, sf: 1, sc: 0.6, alt: 1.1, m: 0.03, h: 148, hl: 18, lager: 'zum Backen und Trocknen', note: 'selbstfruchtbar, die klassische Kuchenzwetschge' },
+    { id: 'ortenauer', n: 'Ortenauer', bl: -1, pl: 2, sf: 1, sc: 0.4, alt: 1.0, m: 0.035, h: 138, hl: 14, lager: 'zum Backen', note: 'selbstfruchtbar, robust, steinlösend' }
+  ]
+};
+// Unterlagen: H Endhöhe, R Kronenradius ausgewachsen (m), vig Wuchskraft, cap Wasserspeicher im Wurzelraum (mm),
+// ff Standjahre bis zur ersten nennenswerten Ernte, stem Stammhöhe, root Wurzelreichweite und -kraft, pfahl braucht dauerhaft einen Pfahl
+const OUL = {
+  apfel: [
+    { id: 'm9', n: 'M9', w: 'schwach', H: 2.5, R: 0.95, vig: 0.55, cap: 65, ff: 2, stem: 0.55, root: 0.55, pfahl: true, form: 'Spindel', note: 'trägt ab dem 2. Jahr, flache Wurzeln: braucht Pfahl und bei Trockenheit Wasser' },
+    { id: 'm26', n: 'M26', w: 'mittelschwach', H: 3.2, R: 1.25, vig: 0.72, cap: 90, ff: 3, stem: 0.6, root: 0.75, pfahl: true, form: 'Buschbaum', note: 'für kleine Gärten, trägt früh' },
+    { id: 'mm106', n: 'MM106', w: 'mittelstark', H: 4.2, R: 1.7, vig: 0.95, cap: 120, ff: 4, stem: 1.1, root: 1.0, form: 'Halbstamm', note: 'robust, trägt ab dem 4. Jahr' },
+    { id: 'saem', n: 'Sämling (Bittenfelder)', w: 'stark', H: 7, R: 3.2, vig: 1.4, cap: 170, ff: 7, stem: 1.8, root: 1.35, form: 'Hochstamm', note: 'für die Streuobstwiese, sehr langlebig, trägt spät' }
+  ],
+  birne: [
+    { id: 'quitte', n: 'Quitte A', w: 'mittelschwach', H: 3.5, R: 1.3, vig: 0.75, cap: 80, ff: 3, stem: 0.6, root: 0.7, form: 'Buschbaum', note: 'nicht jede Birnensorte verträgt Quitte' },
+    { id: 'saem', n: 'Sämling (Kirchensaller)', w: 'stark', H: 8, R: 3, vig: 1.4, cap: 170, ff: 7, stem: 1.8, root: 1.35, form: 'Hochstamm', note: 'sehr groß und langlebig' }
+  ],
+  kirsche: [
+    { id: 'gisela', n: 'GiSelA 5', w: 'schwach', H: 3, R: 1.3, vig: 0.7, cap: 90, ff: 2, stem: 0.6, root: 0.7, form: 'Buschbaum', note: 'trägt früh, bleibt klein' },
+    { id: 'mahaleb', n: 'Steinweichsel (Mahaleb)', w: 'mittelstark', H: 5, R: 2.2, vig: 1.1, cap: 150, ff: 4, stem: 1.1, root: 1.1, form: 'Halbstamm', note: 'verträgt Trockenheit und Kalk' }
+  ],
+  zwetschge: [
+    { id: 'wavit', n: 'Wavit', w: 'schwach', H: 3, R: 1.2, vig: 0.65, cap: 90, ff: 3, stem: 0.6, root: 0.7, form: 'Buschbaum', note: 'bleibt klein, wenig Wurzelausläufer' },
+    { id: 'julien', n: 'St. Julien A', w: 'mittelstark', H: 4.5, R: 1.8, vig: 0.95, cap: 130, ff: 4, stem: 1.1, root: 1.0, form: 'Halbstamm', note: 'bewährt, verträgt schwere Böden' }
+  ]
+};
+const sortOf = (art, v) => (OSORT[art] || []).find((x) => x.id === v) || (OSORT[art] || [])[0];
+const ulOf = (art, u) => (OUL[art] || []).find((x) => x.id === u) || (OUL[art] || [])[0];
+const sortArt = (v) => Object.keys(OSORT).find((a) => OSORT[a].some((x) => x.id === v));
+// Erntenamen und Farben für Vorratskorb, Bilanz und Erntekurve
+Object.values(OBST).forEach((o) => { NM2[o.k] = o.pl; COL[o.k] = o.col; });
+const FRUITK = Object.fromEntries(Object.values(OBST).map((o) => [o.k, 1]));
+// Astgruppen: 0 Mitte, 1–3 Leitäste, 4 Konkurrenztrieb (L = 0: nicht vorhanden).
+// az Himmelsrichtung (0 = Nord, im Uhrzeigersinn), a Winkel zur Senkrechten, L Länge (m), d Dichte des Seitenholzes (gut ≈ 0,7),
+// ws Wasserschosse, fw Alter des Fruchtholzes (Jahre), v Sorte, bud Blütenknospen für dieses Jahr (1 = voller Blütenansatz)
+const COMPASS = ['Nord', 'Nordost', 'Ost', 'Südost', 'Süd', 'Südwest', 'West', 'Nordwest'];
+const grpName = (g, i) => (i === 0 ? 'Mitte' : i === 4 ? 'Konkurrenztrieb' : 'Leitast ' + COMPASS[Math.round(((g.az % 360) + 360) % 360 / 45) % 8]);
+const newTreeState = (v) => ({
+  age: 0, stim: 0, inoc: 0.6, pop: 0.6, mon: 0.5,
+  G: [{ az: 0, a: 6, L: 0.55, d: 0.3, ws: 0, fw: 0, v, bud: 0 }, { az: 60, a: 36, L: 0.4, d: 0.3, ws: 0, fw: 0, v, bud: 0 }, { az: 180, a: 38, L: 0.4, d: 0.3, ws: 0, fw: 0, v, bud: 0 }, { az: 300, a: 35, L: 0.4, d: 0.3, ws: 0, fw: 0, v, bud: 0 }, { az: 200, a: 14, L: 0, d: 0, ws: 0, fw: 0, v, bud: 0 }]
+});
+// Beispielgarten: ein zwölfjähriger Boskoop auf MM106, lange nicht geschnitten (dicht, Wasserschosse, Konkurrenztrieb, altes Fruchtholz)
+const tree0 = () => ({
+  id: 'O1', art: 'apfel', v: 'boskoop', ul: 'mm106', x: -3.3, z: 0.1, py: 2014,
+  s: { age: 12, stim: 0, inoc: 1, pop: 0.8, mon: 0.5, G: [
+    { az: 0, a: 8, L: 2.2, d: 0.9, ws: 1, fw: 5, v: 'boskoop', bud: 1.05 },
+    { az: 60, a: 44, L: 1.3, d: 1.25, ws: 2, fw: 7, v: 'boskoop', bud: 1.05 },
+    { az: 180, a: 50, L: 1.35, d: 1.1, ws: 1, fw: 6, v: 'boskoop', bud: 1.0 },
+    { az: 300, a: 38, L: 1.25, d: 1.3, ws: 2, fw: 7, v: 'boskoop', bud: 1.05 },
+    { az: 200, a: 14, L: 1.5, d: 0.7, ws: 0, fw: 3, v: 'boskoop', bud: 0.6 }
+  ] }
+});
+// geladene Bäume prüfen: bekannte Art, Sorte und Unterlage, Zahlen begrenzt, höchstens 6 Bäume
+const sanTrees = (g) => {
+  if (!Array.isArray(g.trees)) g.trees = g.tree ? (g.tree.on === false ? [] : [Object.assign(tree0(), { x: g.tree.x, z: g.tree.z })]) : [tree0()];
+  delete g.tree;
+  const seen = {};
+  g.trees = g.trees.slice(0, 6).filter((t) => t && typeof t === 'object' && OBST[t.art]).map((t, n) => {
+    let id = typeof t.id === 'string' && /^O[0-9]{1,3}$/.test(t.id) ? t.id : 'O' + (n + 1);
+    while (seen[id]) id = 'O' + (+id.slice(1) + 1); seen[id] = 1;
+    const art = t.art, v = sortOf(art, t.v).id, ul = ulOf(art, t.ul).id, s = t.s && typeof t.s === 'object' ? t.s : newTreeState(v);
+    const G = (Array.isArray(s.G) ? s.G : []).slice(0, 5);
+    while (G.length < 5) G.push({ az: [0, 60, 180, 300, 200][G.length], a: 30, L: 0, d: 0, ws: 0, fw: 0, v, bud: 0 });
+    const S = { age: Math.round(fin(s.age, 0, 80, 0)), stim: fin(s.stim, 0, 1, 0), inoc: fin(s.inoc, 0.1, 2, 0.6), pop: fin(s.pop, 0.1, 2, 0.6), mon: fin(s.mon, 0.1, 2, 0.5),
+      G: G.map((q, i) => ({ az: fin(q && q.az, -360, 720, [0, 60, 180, 300, 200][i]), a: fin(q && q.a, 0, 95, 30), L: fin(q && q.L, 0, 6, 0), d: fin(q && q.d, 0, 2.5, 0), ws: Math.round(10 * fin(q && q.ws, 0, 15, 0)) / 10, fw: fin(q && q.fw, 0, 30, 0), v: q && sortOf(art, q.v).id === q.v ? q.v : v, bud: fin(q && q.bud, 0, 2, 0) })) };
+    return { id, art, v, ul, x: fin(t.x, -10, 10, -3), z: fin(t.z, -10, 10, 0), py: Math.round(fin(t.py, 1950, 2200, Y0BASE)), s: S };
+  });
+  g.hotel = !!g.hotel; g.nest = !!g.nest;
+};
+const Y0BASE = 2026;

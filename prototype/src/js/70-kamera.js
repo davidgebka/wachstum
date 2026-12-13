@@ -33,13 +33,14 @@ const firstPlant = (b) => (b.cells.find((c) => c.ch === 'T') || b.cells.find((c)
 const setClose = (on) => { st.close = on; $('#mClose').setAttribute('aria-pressed', on); };
 const focusBed = (n, k) => {
   const b = BEDS[n], changed = st.bed !== n || st.lvl === 'garden';
-  st.bed = n; st.lvl = 'bed'; setClose(false);
+  st.bed = n; st.lvl = 'bed'; setClose(false); st.tsel = null;
   if (k != null && cells[k].b === b) st.sel = k; else if (cells[st.sel].b !== b) st.sel = firstPlant(b);
   animTo({ tx: b.x, ty: b.h + 0.05, tz: b.z, ppm: fitBed(b), el: st.el > 75 ? st.el : Math.max(20, st.el) }, 650);
   if (changed) { drawWheel(); updWheel(); scheduleThumbs(); }
   refresh(true);
 };
 const goGarden = () => {
+  st.tsel = null;
   if (st.roots) setMode('roots', false);
   st.lvl = 'garden'; setClose(false);
   animTo({ tx: 0, ty: 0.3, tz: LAWN.z + 0.1, ppm: fitGarden(), el: st.el > 75 ? st.el : 30 }, 650);
@@ -58,7 +59,7 @@ const autoLevel = () => {
   const p = curPPM();
   if (st.lvl === 'plant' && p < fitBed(BEDS[st.bed]) * 1.5) { st.lvl = 'bed'; setClose(false); refresh(true); }
   else if (st.lvl === 'bed' && p < fitBed(BEDS[st.bed]) * 0.5) { st.lvl = 'garden'; drawWheel(); updWheel(); scheduleThumbs(); refresh(true); }
-  else if (st.lvl === 'garden' && p > fitGarden() * 2.3) { let best = 0, bd = 1e9; BEDS.forEach((b, n) => { const dd = Math.hypot(b.x - st.tx, b.z - st.tz); if (dd < bd) { bd = dd; best = n; } }); st.bed = best; st.lvl = 'bed'; if (cells[st.sel].b !== BEDS[best]) st.sel = firstPlant(BEDS[best]); drawWheel(); updWheel(); scheduleThumbs(); refresh(true); }
+  else if (st.lvl === 'garden' && !st.tsel && p > fitGarden() * 2.3) { let best = 0, bd = 1e9; BEDS.forEach((b, n) => { const dd = Math.hypot(b.x - st.tx, b.z - st.tz); if (dd < bd) { bd = dd; best = n; } }); st.bed = best; st.lvl = 'bed'; if (cells[st.sel].b !== BEDS[best]) st.sel = firstPlant(BEDS[best]); drawWheel(); updWheel(); scheduleThumbs(); refresh(true); }
 };
 // Eingabe
 const ptrs = new Map(); let gest = null, moved = 0, lastTap = 0;
@@ -70,13 +71,19 @@ const pick = (x, y) => {
   if (hit) { const b = hit.object.userData.bed, i = Math.max(0, Math.min(b.nx - 1, Math.floor((hit.point.x - (b.x - b.w / 2)) / CELL))), j = Math.max(0, Math.min(b.nz - 1, Math.floor((b.z + b.d / 2 - hit.point.z) / CELL))); return b.cells[j * b.nx + i]; }
   return null;
 };
+// Obstbaum antippen: Stamm, Äste oder Krone
+const pickTree = (x, y) => {
+  const ndc = new THREE.Vector2(x / vp.w * 2 - 1, -(y / vp.h) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cam);
+  const h = rc.intersectObjects(Object.values(TREES3).filter((T) => T.fade > 0.5).map((T) => T.g), true).find((q) => q.object.visible); if (!h) return null;
+  let o = h.object; while (o && !o.userData.tree) o = o.parent; return o ? { id: o.userData.tree, d: h.distance } : null;
+};
 canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 // Malen (Pflanz-Editor mit gewähltem Pinsel) und Verschieben (Garten bearbeiten)
 let paintS = null, drag = null;
 const groundAt = (x, y) => { const ndc = new THREE.Vector2(x / vp.w * 2 - 1, -(y / vp.h) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cam); const t = -rc.ray.origin.y / rc.ray.direction.y; return t > 0 || rc.ray.direction.y !== 0 ? rc.ray.origin.clone().add(rc.ray.direction.clone().multiplyScalar(t)) : null; };
 const pickMovable = (x, y) => {
   const ndc = new THREE.Vector2(x / vp.w * 2 - 1, -(y / vp.h) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cam);
-  const cand = [[treeG, 'tree'], [shedG, 'shed'], [heap, 'heap'], [barrel, 'shed']].concat(BEDS.map((b) => [b.box, b]).concat(BEDS.map((b) => [b.top, b])));
+  const cand = Object.values(TREES3).map((T) => [T.g, { tree: T.t, spec: T.t, id: T.t.id }]).concat([[shedG, 'shed'], [heap, 'heap'], [barrel, 'shed']].concat(BEDS.map((b) => [b.box, b]).concat(BEDS.map((b) => [b.top, b]))));
   let best = null; cand.forEach(([o, w]) => { const h = rc.intersectObject(o, true)[0]; if (h && (!best || h.distance < best.d)) best = { d: h.distance, w }; });
   return best ? best.w : null;
 };
@@ -100,7 +107,8 @@ const endPtr = (e) => {
   if (!ptrs.has(e.pointerId)) return; const wasTwo = typeof gest === 'object'; ptrs.delete(e.pointerId);
   if (ptrs.size === 0) {
     if (moved < 6) {
-      const c = pick(e.offsetX, e.offsetY), now = performance.now();
+      const c = pick(e.offsetX, e.offsetY), now = performance.now(), tp = !st.brush && (st.lvl === 'garden' || !c) ? pickTree(e.offsetX, e.offsetY) : null;
+      if (tp) { selectTree(tp.id); lastTap = now; return; }
       if (!c && isCozy()) { const g = groundAt(e.offsetX, e.offsetY); if (g) walkTo(g.x, g.z); }
       if (c) {
         if (st.lvl === 'garden' || c.b.n !== st.bed) focusBed(c.b.n, c.k);

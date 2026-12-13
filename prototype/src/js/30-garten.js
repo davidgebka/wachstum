@@ -1,5 +1,5 @@
 // ---------- Garten und Beete ----------
-// Der Garten ist ein Datensatz (GARD): Rasenfläche, Standort, Baum, Schuppen, Kompost und Beete mit ihren Feldern.
+// Der Garten ist ein Datensatz (GARD): Rasenfläche, Standort, Obstbäume, Schuppen, Kompost und Beete mit ihren Feldern.
 // Daraus entstehen BEDS und cells; Bearbeiten ändert GARD und baut neu.
 const CELL = 0.3, RD = 1.15;
 const SOIL = {
@@ -9,7 +9,7 @@ const SOIL = {
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
 const G0 = () => ({
   lawn: { w: 7.8, d: 5.6 }, loc: 'ulm',
-  tree: { x: -3.3, z: 0.1, on: true }, shed: { x: -3.2, z: -2.45 }, heap: { x: 1.05, z: -1.3 },
+  trees: [tree0()], shed: { x: -3.2, z: -2.45 }, heap: { x: 1.05, z: -1.3 },
   beds: [
     { id: 'I', name: 'Hochbeet Süd', x: -1.62, z: 1.0, type: 'hoch', h: 0.25, rows: ROWS },
     { id: 'II', name: 'Kartoffeln & Kürbis', x: 1.62, z: 1.0, type: 'boden', h: 0.1, wc: 60, n0: 8, minr: 0.06, rows: ['PPPPM...', 'PPPP..Q.', 'PPPP....', 'PPPP.M..'] },
@@ -29,7 +29,8 @@ const sanGard = () => {
   g.name = g.name != null ? cleanTxt(g.name, 40) : undefined;
   g.loc = typeof g.loc === 'string' && /^[a-z]{2,12}$/.test(g.loc) ? g.loc : 'ulm';
   g.lawn = { w: fin(g.lawn && g.lawn.w, 3, 20, d.lawn.w), d: fin(g.lawn && g.lawn.d, 3, 20, d.lawn.d) };
-  ['tree', 'shed', 'heap'].forEach((k) => { const o = g[k] || d[k]; g[k] = { x: fin(o.x, -10, 10, d[k].x), z: fin(o.z, -10, 10, d[k].z) }; if (k === 'tree') g[k].on = o.on !== false; });
+  ['shed', 'heap'].forEach((k) => { const o = g[k] || d[k]; g[k] = { x: fin(o.x, -10, 10, d[k].x), z: fin(o.z, -10, 10, d[k].z) }; });
+  sanTrees(g);
   g.pile = !!g.pile;
   if (g.paths) g.paths = Array.isArray(g.paths) ? g.paths.slice(0, 8).filter((q) => Array.isArray(q) && q.length === 4).map((q) => q.map((v) => fin(v, -20, 20, 0))) : undefined;
   const seen = {};

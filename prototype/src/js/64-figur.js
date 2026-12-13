@@ -78,7 +78,7 @@ const GRID = { s: 0.1, nx: 0, nz: 0, x0: 0, z0: 0, free: null, key: '' };
 const blockers = () => {
   const out = [];
   BEDS.forEach((b) => out.push(['r', b.x, b.z, b.w / 2 + 0.12, b.d / 2 + 0.12]));
-  if (GARD.tree.on) out.push(['c', TREE.x, TREE.z, 0.24]);
+  GARD.trees.forEach((t) => out.push(['c', t.x, t.z, 0.24])); // Stämme
   out.push(['r', SHED.x, SHED.z, 0.6, 0.5], ['c', BARREL.x, BARREL.z, 0.36], ['r', GARD.heap.x, GARD.heap.z, 0.52, 0.52]);
   if (GARD.pile) out.push(['c', GARD.heap.x + 0.75, GARD.heap.z + 0.05, 0.34]);
   return out;
@@ -125,7 +125,7 @@ const walkTo = (x, z, look) => {
   let a = gIdx(FIG.x, FIG.z); if (a < 0 || !GRID.free[a]) { a = nearestFree(FIG.x, FIG.z); if (a >= 0) [FIG.x, FIG.z] = gPos(a); }
   // an Beeten lieber auf der Seite zur Kamera stehen, damit die Figur nicht hinter den Pflanzen verschwindet
   const cd = camDir(st.az, st.el), front = look ? 1.6 : 0;
-  const b = nearestFree(x, z, (px, pz) => 0.12 * Math.hypot(px - FIG.x, pz - FIG.z) - front * ((px - x) * cd.x + (pz - z) * cd.z));
+  const b = nearestFree(x, z, (px, pz) => 0.12 * Math.hypot(px - FIG.x, pz - FIG.z) - front * Math.max(-0.6, Math.min(0.6, (px - x) * cd.x + (pz - z) * cd.z)));
   const p = astar(a, b); FIG.path = p ? p.slice(1) : []; FIG.look = look || null;
   return !!p;
 };

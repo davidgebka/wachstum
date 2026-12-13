@@ -2,7 +2,8 @@
 // Alles hier ist Darstellung. Wirkungen auf das Modell laufen über CMD, genau wie im Planungsmodus.
 const MOODS = {
   ok: ['zufrieden', '#5a9a4e'], dry: ['durstig', '#3f7fae'], hungry: ['hungrig', '#c99a27'], sick: ['krank', '#8a6a3c'],
-  tight: ['zu eng', '#b0546e'], aphid: ['Läuse', '#6f8a2e'], ripe: ['erntereif', '#d9773a'], young: ['keimt', '#7fae6a'], hurt: ['angeschlagen', '#9a7a5a'], free: ['frei', '#a89a7a'], cold: ['friert', '#6f8aa0']
+  tight: ['zu eng', '#b0546e'], aphid: ['Läuse', '#6f8a2e'], ripe: ['erntereif', '#d9773a'], young: ['keimt', '#7fae6a'], hurt: ['angeschlagen', '#9a7a5a'], free: ['frei', '#a89a7a'], cold: ['friert', '#6f8aa0'],
+  bloom: ['blüht', '#d77f9f'], heavy: ['trägt schwer', '#c0603a'], dense: ['zu dicht', '#6d7f3c'], rest: ['ruht', '#8f9aa6']
 };
 // Eine einzige Stelle bewertet die Pflanze, mit festen Schwellen aus denselben Modellwerten wie im Planungsmodus
 const moodOf = (c, d) => {
@@ -21,7 +22,7 @@ const moodOf = (c, d) => {
 };
 // flaches Gesicht mit kleinem Zeichen, passend zu den Pflanzenbildern
 const moodSVG = (k, s) => {
-  const [t, col] = MOODS[k] || MOODS.ok, sad = ['dry', 'hungry', 'sick', 'cold', 'aphid', 'hurt'].includes(k), flat = ['tight', 'free'].includes(k);
+  const [t, col] = MOODS[k] || MOODS.ok, sad = ['dry', 'hungry', 'sick', 'cold', 'aphid', 'hurt'].includes(k), flat = ['tight', 'free', 'heavy', 'dense', 'rest'].includes(k);
   const mouth = sad ? '<path d="M8.5 16.2q3.5-2.6 7 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>' : flat ? '<path d="M8.8 15.4h6.4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>' : '<path d="M8.3 14.2q3.7 3.4 7.4 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
   const glyph = { dry: '<path d="M20 1.5c1.6 2.2 2.6 3.6 2.6 5a2.6 2.6 0 0 1-5.2 0c0-1.4 1-2.8 2.6-5z" fill="#3f7fae" stroke="#fff" stroke-width="1"/>', hungry: '<path d="M17.5 7.5c0-3.5 2.4-5.6 5.5-5.6 0 3.2-2.3 5.6-5.5 5.6z" fill="#d9b23a" stroke="#fff" stroke-width="1"/>', sick: '<circle cx="20" cy="4.5" r="3.2" fill="#6b4a2a" stroke="#fff" stroke-width="1"/>', aphid: '<ellipse cx="20" cy="4.6" rx="3.3" ry="2.6" fill="#8fbf3a" stroke="#fff" stroke-width="1"/>', tight: '<path d="M16.5 4.5h7M16.5 4.5l2-2M16.5 4.5l2 2M23.5 4.5l-2-2M23.5 4.5l-2 2" stroke="#b0546e" stroke-width="1.6" stroke-linecap="round"/>', hurt: '<path d="M17 2.5a3.6 3.6 0 1 0 6 3.8 2.2 2.2 0 1 1-2.6-3.2" fill="#c8ad74" stroke="#fff" stroke-width="1"/>', ripe: '<circle cx="20" cy="4.5" r="3.4" fill="#e0603f" stroke="#fff" stroke-width="1"/>', cold: '<path d="M20 1v7M17 2.8l6 3.4M23 2.8l-6 3.4" stroke="#6f8aa0" stroke-width="1.5" stroke-linecap="round"/>', young: '<path d="M20 8V4.5M20 5.5c-1.8 0-2.8-1-2.8-2.6 1.8 0 2.8 1 2.8 2.6zM20 4.8c1.6 0 2.6-.9 2.6-2.4-1.6 0-2.6.9-2.6 2.4z" stroke="#5a9a4e" stroke-width="1.2" fill="#7fae6a"/>' }[k] || '';
   return '<svg class="mood" width="' + s + '" height="' + s + '" viewBox="0 0 24 24" role="img" aria-label="' + t + '"><circle cx="12" cy="13" r="9.5" fill="' + col + '"/><circle cx="9" cy="11.3" r="1.25" fill="#fff"/><circle cx="15" cy="11.3" r="1.25" fill="#fff"/>' + mouth + glyph + '</svg>';
@@ -35,6 +36,7 @@ const czStage = (c, d) => { const p = phaseOf(c, d), nx = c.plan.find((q) => q.a
 // kurze Sätze für die Aufgabenkarten
 const CZT = { comp: 'hat Hunger: Kompost geben', water: 'ist durstig: gießen', leaf: 'kranke Blätter abzupfen', slug: 'Schnecken absammeln', fleece: 'Frost droht: Vlies auflegen', spray: 'Blattläuse abspritzen', turn: 'Komposthaufen umsetzen' };
 const czTasks = (d) => openTasks(d).filter((t) => t.act || t.n).sort((a, b) => (b.act ? 2 : 0) + (b.n ? 1 : 0) - (a.act ? 2 : 0) - (a.n ? 1 : 0)).slice(0, 3);
+const TMOODK = { cut: 'dense', thin: 'heavy', waterT: 'dry', fleeceT: 'cold', rake: 'sick', monilia: 'sick', hotel: 'bloom' };
 const czTaskLine = (t) => { const bn = t.b >= 0 && BEDS[t.b] ? 'Beet ' + BEDS[t.b].id : t.act === 'turn' ? 'Der Komposthaufen' : 'Der Garten'; return t.act && CZT[t.act] ? (t.act === 'turn' ? 'Komposthaufen umsetzen' : bn + ' ' + CZT[t.act]) : t.t; };
 const czHead = (d) => {
   const dd = dI(d), [dn, m] = dm(d), r = WX.rain[dd];
@@ -45,13 +47,14 @@ const czGarden = (d) => {
   let h = czHead(d);
   const ts = czTasks(d);
   h += '<h3>Was der Garten heute braucht</h3>';
-  h += ts.length ? '<div class="czCards">' + ts.map((t) => '<div class="czCard"><span class="czIco">' + moodSVG({ comp: 'hungry', water: 'dry', leaf: 'sick', slug: 'hurt', fleece: 'cold', spray: 'aphid' }[t.act] || 'ok', 34) + '</span><p>' + esc(czTaskLine(t)) + (st.lupe && t.act ? '<small>' + esc(t.t) + '</small>' : '') + '</p><button class="czGo" data-act="czDo" data-k="' + esc(t.key) + '" data-t="' + esc(t.t) + '" data-b="' + (t.b >= 0 && BEDS[t.b] ? BEDS[t.b].id : '') + '" data-a="' + (t.act || '') + '" data-bn="' + t.b + '">' + (t.act ? 'Machen' : 'Erledigt') + '</button></div>').join('') + '</div>'
+  h += ts.length ? '<div class="czCards">' + ts.map((t) => '<div class="czCard"><span class="czIco">' + moodSVG({ comp: 'hungry', water: 'dry', leaf: 'sick', slug: 'hurt', fleece: 'cold', spray: 'aphid' }[t.act] || (t.act && t.act.slice(0, 2) === 'T:' ? TMOODK[t.act.split(':')[1]] : '') || 'ok', 34) + '</span><p>' + esc(czTaskLine(t)) + (st.lupe && t.act ? '<small>' + esc(t.t) + '</small>' : '') + '</p><button class="czGo" data-act="czDo" data-k="' + esc(t.key) + '" data-t="' + esc(t.t) + '" data-b="' + (t.b >= 0 && BEDS[t.b] ? BEDS[t.b].id : '') + '" data-a="' + (t.act || '') + '" data-bn="' + t.b + '" data-tr="' + (t.tr || '') + '">' + (t.act ? 'Machen' : 'Erledigt') + '</button></div>').join('') + '</div>'
     : '<div class="czCalm">' + moodSVG('ok', 34) + '<p>Alles in Ordnung. Genieß den Tag im Garten.</p></div>';
   h += '<h3>Beete</h3><div class="czBeds">' + BEDS.map((b) => {
     const cnt = {}; b.cells.forEach((c) => { const k = moodOf(c, d).k; if (k !== 'free') cnt[k] = (cnt[k] || 0) + 1; });
     const ks = Object.keys(cnt).sort((x, y) => (x === 'ok') - (y === 'ok') || cnt[y] - cnt[x]).slice(0, 4);
     return '<button class="czBed" data-act="bed" data-bed="' + b.n + '"><b>Beet ' + b.id + '</b><span>' + esc(b.title || '') + '</span><i>' + (ks.length ? ks.map((k) => moodSVG(k, 22)).join('') : '<em>noch leer</em>') + '</i></button>';
   }).join('') + '</div>';
+  h += czTreeCards(d);
   h += czPantry(d);
   h += czQuests();
   h += '<div class="czFoot"><button class="btn ghost" data-act="coll">Samentüten und Ziele</button><button class="btn ghost" data-act="chrEdit">' + esc(chrNow().name) + ' anpassen</button></div>';
@@ -120,8 +123,8 @@ const LINE = { water: 'Schön feucht!', spray: 'Tschüss, Läuse!', comp: 'Frisc
 const bedSpot = (b) => ({ x: b.x, z: b.z });
 const heapSpot = () => ({ x: GARD.heap.x, z: GARD.heap.z });
 // Aufgabe: erst die Wirkung über CMD (wie im Planungsmodus), dann zeigt die Figur die Arbeit
-const czRunTask = (key, text, bedId, a, bn) => { const was = st.done[key] != null; CMD.task(key, text, bedId, a || undefined); if (was || !a) return; figDo(a === 'turn' ? heapSpot() : BEDS[bn] ? bedSpot(BEDS[bn]) : null, POSE[a] || 'kneel', LINE[a]); };
-ACT.czDo = (el) => czRunTask(el.dataset.k, el.dataset.t, el.dataset.b, el.dataset.a, +el.dataset.bn);
+const czRunTask = (key, text, bedId, a, bn, tr) => { const was = st.done[key] != null; CMD.task(key, text, bedId, a || undefined, tr || undefined); if (was || !a) return; const tt = tr && treeById(tr), ta = a.slice(0, 2) === 'T:' ? a.split(':')[1] : ''; figDo(tt ? treeSpot(tt) : a === 'turn' ? heapSpot() : BEDS[bn] ? bedSpot(BEDS[bn]) : null, ta ? (ta === 'waterT' ? 'water' : 'kneel') : POSE[a] || 'kneel', ta ? TLINE[ta] : LINE[a]); };
+ACT.czDo = (el) => czRunTask(el.dataset.k, el.dataset.t, el.dataset.b, el.dataset.a, +el.dataset.bn, el.dataset.tr);
 ACT.czAct = (el) => { const t = el.dataset.t, c = cells[st.sel], on = el.getAttribute('aria-pressed') === 'true'; if (t === 'roof') CMD.roof(c.b.n); else if (t === 'cut') CMD.cut(c.k); else if (!on) CMD.act(t, c.b.id); else return; if (t !== 'roof' || !on) figDo(c, POSE[t], LINE[t]); };
 ACT.czSel = (el) => { st.sel = +el.dataset.k; czPick = false; refresh(true); };
 ACT.czPick = () => { czPick = !czPick; if (czPick) setSpeed(0); renderPanel(); };
@@ -186,14 +189,16 @@ ACT.chrEdit = () => chrEdit(false);
 // ---------- Sprechblase über der Figur ----------
 const bubble = $('#bubble'); let sayTxt = '', sayUntil = 0, bubKey = '', bubTask = null, bubTxt = '';
 const say = (t, ms) => { sayTxt = t; sayUntil = performance.now() + (ms || 2800); };
+const TMOODLINE = { dry: 'hat Durst.', cold: 'friert in der Blüte.', bloom: 'blüht!', heavy: 'trägt schwer.', sick: 'hat Schorf.', ripe: 'hängt voller reifer Früchte!', dense: 'ist ganz schön dicht.' };
 const MOODLINE = { dry: 'hat Durst.', hungry: 'hat Hunger.', sick: 'sieht krank aus.', aphid: 'hat Läuse.', cold: 'friert.', hurt: 'ist angeknabbert.', tight: 'hat zu wenig Platz.', ripe: 'ist reif!' };
 const bubbleTick = (t) => {
   if (!isCozy() || tourI >= 0 || dlg.open || !chr.visible) { bubble.hidden = true; return; }
   const d = Math.floor(st.day);
   // Inhalt nur neu, wenn sich etwas geändert hat; Aufgaben kommen aus derselben Liste wie im Panel
-  const key = d + '|' + simVer + '|' + planVer + '|' + st.lvl + '|' + st.sel + '|' + Object.keys(st.done).length;
+  const key = d + '|' + simVer + '|' + planVer + '|' + st.lvl + '|' + st.sel + '|' + st.tsel + '|' + Object.keys(st.done).length, trS = st.lvl === 'garden' ? treeSel() : null;
   if (key !== bubKey) { bubKey = key; bubTask = null; bubTxt = '';
-    if (st.lvl === 'garden') { bubTask = czTasks(d)[0] || null; if (bubTask) bubTxt = czTaskLine(bubTask); }
+    if (trS) { const m = treeMood(trS, d); if (TMOODLINE[m.k]) bubTxt = treeShort(trS) + ' ' + TMOODLINE[m.k]; }
+    else if (st.lvl === 'garden') { bubTask = czTasks(d)[0] || null; if (bubTask) bubTxt = czTaskLine(bubTask); }
     else { const c = cells[st.sel], p = phaseOf(c, d), m = moodOf(c, d); if (p && MOODLINE[m.k]) bubTxt = nmK(p.k) + ' ' + MOODLINE[m.k]; } }
   const talk = t < sayUntil, txt = talk ? sayTxt : FIG.path.length || FIG.act ? '' : bubTxt;
   if (!txt) { bubble.hidden = true; return; }
@@ -203,4 +208,4 @@ const bubbleTick = (t) => {
   const [sx, sy] = proj(FIG.x, CHRH * 1.18 / Math.max(0.5, Math.cos(st.el * Math.PI / 180)), FIG.z);
   bubble.hidden = sy < vp.t + 30 || sx < 0 || sx > vp.w; bubble.style.left = sx + 'px'; bubble.style.top = sy + 'px';
 };
-bubble.addEventListener('click', (e) => { if (!e.target.closest('button') || !bubTask) return; const tk = bubTask; czRunTask(tk.key, tk.t, tk.b >= 0 && BEDS[tk.b] ? BEDS[tk.b].id : '', tk.act, tk.b); bubKey = ''; });
+bubble.addEventListener('click', (e) => { if (!e.target.closest('button') || !bubTask) return; const tk = bubTask; czRunTask(tk.key, tk.t, tk.b >= 0 && BEDS[tk.b] ? BEDS[tk.b].id : '', tk.act, tk.b, tk.tr); bubKey = ''; });

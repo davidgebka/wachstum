@@ -21,10 +21,8 @@ const refresh = (force, quiet) => {
     if (c.stake) c.stake.visible = lk.k === 'T' && c.show;
     c.blob.visible = true; setVis(c);
   });
-  // Baum je Jahreszeit
-  treeNow = GARD.tree.on ? treeLook(d) : null;
-  crown.visible = !!treeNow; branches.visible = !treeNow;
-  if (treeNow) { crownM.color.set(treeNow.col); crown.scale.setScalar(treeNow.sc); apples.visible = treeNow.apples; }
+  // Obstbäume je Tag: Form aus den Astgruppen, Laub, Blüte, Früchte
+  treeNow = GARD.trees.map((t) => { buildTree3(t, groupsAt(t, d)); return treeLook3(t, d); }).filter(Boolean);
   // Sonne und Schatten
   const s = sunAt(d, st.sun ? st.hour : 15), v = sunVec(s);
   sunL.position.copy(v.clone().multiplyScalar(8)); sunL.intensity = s.el > 0 ? 0.5 : 0.1;
@@ -43,13 +41,14 @@ const refresh = (force, quiet) => {
       c.shadow.geometry.dispose(); c.shadow.geometry = new THREE.ShapeGeometry(new THREE.Shape([q(0, r0), q(L, r1), q(L + r1 * 0.8, 0), q(L, -r1), q(0, -r0), q(-r0 * 0.7, 0)])); c.shadow.rotation.x = -Math.PI / 2; c.shadow.position.y = c.b.h + 0.003; c.shadow.visible = true;
     });
     // Baumschatten auf dem Rasen
-    if (treeNow && s.el > 0.1 && !solo) {
-      const r = TREE.r * treeNow.sc, gx = TREE.x + dx * TREE.cy / Math.tan(s.el), gz = TREE.z + dz * TREE.cy / Math.tan(s.el), along = r / Math.sin(s.el), px = -dz, pz = dx, pts2 = [];
+    treeNow.forEach((tr) => {
+      const sh = tr.T.shadow; if (tr.r <= 0 || s.el <= 0.1 || solo) { sh.visible = false; return; }
+      const r = tr.r, gx = tr.x + dx * tr.cy / Math.tan(s.el), gz = tr.z + dz * tr.cy / Math.tan(s.el), along = r / Math.sin(s.el), px = -dz, pz = dx, pts2 = [];
       for (let q = 0; q < 28; q++) { const a = q / 28 * Math.PI * 2; pts2.push(new THREE.Vector2(gx + dx * Math.cos(a) * along + px * Math.sin(a) * r, -(gz + dz * Math.cos(a) * along + pz * Math.sin(a) * r))); }
-      const tl = 1.6 / Math.tan(s.el), tq = (a, b) => new THREE.Vector2(TREE.x + dx * a + px * b, -(TREE.z + dz * a + pz * b));
-      const shp = [clipLawn(pts2), clipLawn([tq(0, 0.1), tq(tl, 0.07), tq(tl, -0.07), tq(0, -0.1)])].filter((q) => q.length > 2).map((q) => new THREE.Shape(q)); treeShadow.geometry.dispose(); treeShadow.geometry = new THREE.ShapeGeometry(shp); treeShadow.visible = shp.length > 0;
-    } else treeShadow.visible = false;
-    // Sonnenstunden je Feld: Nachbarpflanzen im selben Beet und der Apfelbaum
+      const tl = (tr.cy - r * 0.6) / Math.tan(s.el), tq = (a, b) => new THREE.Vector2(tr.x + dx * a + px * b, -(tr.z + dz * a + pz * b));
+      const shp = [clipLawn(pts2), clipLawn([tq(0, 0.1), tq(tl, 0.07), tq(tl, -0.07), tq(0, -0.1)])].filter((q) => q.length > 2).map((q) => new THREE.Shape(q)); sh.geometry.dispose(); sh.geometry = new THREE.ShapeGeometry(shp); sh.visible = shp.length > 0;
+    });
+    // Sonnenstunden je Feld: Nachbarpflanzen im selben Beet und die Obstbäume
     sunHours = cells.map((c) => {
       let n = 0;
       for (let h = 4.5; h <= 21.75; h += 0.25) {
@@ -62,7 +61,7 @@ const refresh = (force, quiet) => {
       return n;
     });
     shadeNow = cells.map((c) => s.el > 0.02 && treeBlocks(c.x, c.b.h, c.z, v.x, v.y, v.z));
-  } else { cells.forEach((c) => { c.shadow.visible = false; }); treeShadow.visible = false; sunHours = null; shadeNow = null; }
+  } else { cells.forEach((c) => { c.shadow.visible = false; }); Object.values(TREES3).forEach((T) => { T.shadow.visible = false; }); sunHours = null; shadeNow = null; }
   BEDS.forEach((b) => drawSoil(b, big));
   if (solo) drawRoots(solo, d);
   BEDS.forEach((b) => { const vis = !solo || b === solo; b.box.visible = vis && !solo; b.top.visible = vis; b.rootBox.visible = b === solo; b.roofM.visible = b.roof && !solo; b.collarRing.visible = b.collar && !solo; });

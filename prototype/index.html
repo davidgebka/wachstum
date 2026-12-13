@@ -139,6 +139,9 @@ body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
 .czPlant b{display:block;font-size:19px;line-height:1.1}.czMood{font-weight:800;font-size:14px;margin-right:8px}
 .czSt{display:block;font-size:13px;color:var(--mute);font-weight:600}
 .czActs{display:flex;flex-wrap:wrap;gap:6px}
+.treeSvg{width:100%;height:auto;display:block;background:var(--soft);border-radius:14px;color:var(--ink)}.treeSvg .tg{cursor:pointer;outline:none}
+.tstage{margin:-4px 0 4px;font-weight:700;color:var(--mute);font-size:14px}.tcuts{display:flex;flex-wrap:wrap;gap:6px}.tcuts .mini,.tsug .mini{height:auto;min-height:36px;padding:4px 10px;white-space:normal;text-align:left}
+.tgf{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}.tgf .fld{flex:1 1 120px}.tgf .btn{flex:none}
 .czAct{height:44px;padding:0 15px;border-radius:22px;border:2px solid var(--c);background:var(--panel);color:var(--ink);font-weight:800;font-size:14px}
 .czAct[aria-pressed=true]{background:var(--c);color:#fff}
 .czRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -689,8 +692,112 @@ const TT = {
 };
 const HARV = { B: 'Buschbohnen alle 2–3 Tage pflücken', R: 'Erdbeeren pflücken', K: 'Kohlrabi ernten, bevor er holzig wird', P: 'Kartoffeln ernten, wenn das Kraut welkt', Q: 'Kürbisse ernten, wenn der Stiel verkorkt', L: 'Lauch nach Bedarf ernten', b: 'Basilikum laufend entspitzen und ernten', C: 'Möhren nach Bedarf ziehen' };
 const NOHARV = { M: 1, G: 1 };
+// ---------- Obstbäume: Arten, Sorten, Unterlagen ----------
+// Kenngrößen sind gerundete Werte aus Baumschul- und Sortenbeschreibungen, Phänologie des DWD und Obstbau-Lehrbüchern.
+// bloom: Vollblüte im Normaljahr in Ulm (Tag im Jahr), chill: Kältebedarf in Stunden zwischen 0 und 7,2 °C,
+// ykg: Ertrag in kg je m² Kronenfläche bei gutem Behang, sizeK: wie stark die Fruchtgröße auf den Behang reagiert,
+// neigh: Pollen aus der Nachbarschaft (Bäume in Nachbargärten), cut: Hauptschnittzeit.
+const OBST = {
+  apfel: { n: 'Apfel', baum: 'Apfelbaum', pl: 'Äpfel', k: 'Ap', col: '#c8452f', unripe: '#9cbc4a', blos: '#f7dfe8', bloom: 120, chill: 1000, ykg: 4, sizeK: 0.35, scab: 'Apfelschorf', mon: 'frucht', wick: 'Apfelwickler', wf: 1, neigh: 0.5, cut: 'winter', kc: 0.95 },
+  birne: { n: 'Birne', baum: 'Birnbaum', pl: 'Birnen', k: 'Bi', col: '#c9b84a', unripe: '#a8c25a', blos: '#ffffff', bloom: 112, chill: 900, ykg: 3.5, sizeK: 0.3, scab: 'Birnenschorf', mon: 'frucht', wick: 'Apfelwickler', wf: 0.5, neigh: 0.35, cut: 'winter', kc: 0.95 },
+  kirsche: { n: 'Sauerkirsche', baum: 'Sauerkirsche', pl: 'Sauerkirschen', k: 'Ki', col: '#9e1f2c', unripe: '#b8c46a', blos: '#ffffff', bloom: 114, chill: 900, ykg: 2.2, sizeK: 0.12, scab: null, mon: 'bluete', wick: null, wf: 0, neigh: 0.5, cut: 'ernte', kc: 0.9 },
+  zwetschge: { n: 'Zwetschge', baum: 'Zwetschgenbaum', pl: 'Zwetschgen', k: 'Zw', col: '#4f3a78', unripe: '#9ab25a', blos: '#ffffff', bloom: 108, chill: 850, ykg: 3, sizeK: 0.22, scab: null, mon: 'frucht', wick: 'Pflaumenwickler', wf: 0.8, neigh: 0.4, cut: 'winter', kc: 0.9 }
+};
+// Sorten: bl Blüte in Tagen gegenüber der Art, pl Chromosomensatz (triploide Sorten geben keinen brauchbaren Pollen),
+// sf Selbstfruchtbarkeit, sc Anfälligkeit (Schorf bei Kernobst, Monilia bei Steinobst), alt Neigung zur Alternanz,
+// m Fruchtgewicht in kg, h Tage von der Vollblüte bis zur Pflückreife, hl Länge der Ernte, q verträgt Quitte als Unterlage
+const OSORT = {
+  apfel: [
+    { id: 'boskoop', n: 'Boskoop', bl: -2, pl: 3, sf: 0, sc: 0.55, alt: 1.35, m: 0.21, h: 150, hl: 14, lager: 'bis März', note: 'säuerlich, der Backapfel. Triploid: braucht zwei Befruchter und gibt selbst keinen Pollen ab' },
+    { id: 'topaz', n: 'Topaz', bl: 0, pl: 2, sf: 0, sc: 0.12, alt: 1.0, m: 0.17, h: 162, hl: 12, lager: 'bis März', note: 'schorfresistent (Vf), süß-säuerlich, guter Pollenspender' },
+    { id: 'goldparmaene', n: 'Goldparmäne', bl: -1, pl: 2, sf: 0, sc: 0.6, alt: 1.15, m: 0.12, h: 138, hl: 14, lager: 'bis Dezember', note: 'alte Sorte, nussiges Aroma, mag es warm' },
+    { id: 'gravensteiner', n: 'Gravensteiner', bl: -4, pl: 3, sf: 0, sc: 0.55, alt: 1.3, m: 0.16, h: 118, hl: 12, lager: 'bis Oktober', note: 'früh, sehr aromatisch, blüht früh, triploid' },
+    { id: 'rewena', n: 'Rewena', bl: 1, pl: 2, sf: 0, sc: 0.08, alt: 0.9, m: 0.17, h: 152, hl: 14, lager: 'bis Februar', note: 'Re-Sorte aus Dresden-Pillnitz: widerstandsfähig gegen Schorf, Mehltau und Feuerbrand' },
+    { id: 'elstar', n: 'Elstar', bl: 0, pl: 2, sf: 0, sc: 0.85, alt: 1.3, m: 0.15, h: 138, hl: 12, lager: 'bis Januar', note: 'beliebt, aber schorfanfällig und alternierend' },
+    { id: 'santana', n: 'Santana', bl: 1, pl: 2, sf: 0, sc: 0.15, alt: 1.0, m: 0.16, h: 140, hl: 12, lager: 'bis Dezember', note: 'schorfresistent, für viele Apfelallergiker verträglich' }
+  ],
+  birne: [
+    { id: 'williams', n: 'Williams Christ', bl: 0, pl: 2, sf: 0, sc: 0.5, alt: 1.0, m: 0.19, h: 118, hl: 10, lager: 'kaum lagerfähig', q: false, note: 'saftig und würzig. Auf Quitte nur mit Zwischenveredlung' },
+    { id: 'conference', n: 'Conference', bl: 1, pl: 2, sf: 0.5, sc: 0.35, alt: 0.9, m: 0.18, h: 150, hl: 12, lager: 'bis Dezember', q: true, note: 'setzt auch ohne Befruchtung Früchte an (Jungfernfrüchte)' },
+    { id: 'guteluise', n: 'Gute Luise', bl: 0, pl: 2, sf: 0, sc: 0.85, alt: 1.0, m: 0.16, h: 132, hl: 12, lager: 'bis Oktober', q: true, note: 'feines Aroma, aber schorfanfällig' }
+  ],
+  kirsche: [
+    { id: 'morellenfeuer', n: 'Morellenfeuer', bl: 0, pl: 2, sf: 1, sc: 0.45, alt: 0.6, m: 0.006, h: 80, hl: 12, lager: 'frisch oder eingekocht', note: 'selbstfruchtbar, weniger anfällig für Monilia als die Schattenmorelle' },
+    { id: 'schattenmorelle', n: 'Schattenmorelle', bl: 2, pl: 2, sf: 1, sc: 1.0, alt: 0.6, m: 0.005, h: 86, hl: 14, lager: 'frisch oder eingekocht', note: 'selbstfruchtbar, sehr anfällig für Monilia-Spitzendürre' }
+  ],
+  zwetschge: [
+    { id: 'hauszwetschge', n: 'Hauszwetschge', bl: 0, pl: 2, sf: 1, sc: 0.6, alt: 1.1, m: 0.03, h: 148, hl: 18, lager: 'zum Backen und Trocknen', note: 'selbstfruchtbar, die klassische Kuchenzwetschge' },
+    { id: 'ortenauer', n: 'Ortenauer', bl: -1, pl: 2, sf: 1, sc: 0.4, alt: 1.0, m: 0.035, h: 138, hl: 14, lager: 'zum Backen', note: 'selbstfruchtbar, robust, steinlösend' }
+  ]
+};
+// Unterlagen: H Endhöhe, R Kronenradius ausgewachsen (m), vig Wuchskraft, cap Wasserspeicher im Wurzelraum (mm),
+// ff Standjahre bis zur ersten nennenswerten Ernte, stem Stammhöhe, root Wurzelreichweite und -kraft, pfahl braucht dauerhaft einen Pfahl
+const OUL = {
+  apfel: [
+    { id: 'm9', n: 'M9', w: 'schwach', H: 2.5, R: 0.95, vig: 0.55, cap: 65, ff: 2, stem: 0.55, root: 0.55, pfahl: true, form: 'Spindel', note: 'trägt ab dem 2. Jahr, flache Wurzeln: braucht Pfahl und bei Trockenheit Wasser' },
+    { id: 'm26', n: 'M26', w: 'mittelschwach', H: 3.2, R: 1.25, vig: 0.72, cap: 90, ff: 3, stem: 0.6, root: 0.75, pfahl: true, form: 'Buschbaum', note: 'für kleine Gärten, trägt früh' },
+    { id: 'mm106', n: 'MM106', w: 'mittelstark', H: 4.2, R: 1.7, vig: 0.95, cap: 120, ff: 4, stem: 1.1, root: 1.0, form: 'Halbstamm', note: 'robust, trägt ab dem 4. Jahr' },
+    { id: 'saem', n: 'Sämling (Bittenfelder)', w: 'stark', H: 7, R: 3.2, vig: 1.4, cap: 170, ff: 7, stem: 1.8, root: 1.35, form: 'Hochstamm', note: 'für die Streuobstwiese, sehr langlebig, trägt spät' }
+  ],
+  birne: [
+    { id: 'quitte', n: 'Quitte A', w: 'mittelschwach', H: 3.5, R: 1.3, vig: 0.75, cap: 80, ff: 3, stem: 0.6, root: 0.7, form: 'Buschbaum', note: 'nicht jede Birnensorte verträgt Quitte' },
+    { id: 'saem', n: 'Sämling (Kirchensaller)', w: 'stark', H: 8, R: 3, vig: 1.4, cap: 170, ff: 7, stem: 1.8, root: 1.35, form: 'Hochstamm', note: 'sehr groß und langlebig' }
+  ],
+  kirsche: [
+    { id: 'gisela', n: 'GiSelA 5', w: 'schwach', H: 3, R: 1.3, vig: 0.7, cap: 90, ff: 2, stem: 0.6, root: 0.7, form: 'Buschbaum', note: 'trägt früh, bleibt klein' },
+    { id: 'mahaleb', n: 'Steinweichsel (Mahaleb)', w: 'mittelstark', H: 5, R: 2.2, vig: 1.1, cap: 150, ff: 4, stem: 1.1, root: 1.1, form: 'Halbstamm', note: 'verträgt Trockenheit und Kalk' }
+  ],
+  zwetschge: [
+    { id: 'wavit', n: 'Wavit', w: 'schwach', H: 3, R: 1.2, vig: 0.65, cap: 90, ff: 3, stem: 0.6, root: 0.7, form: 'Buschbaum', note: 'bleibt klein, wenig Wurzelausläufer' },
+    { id: 'julien', n: 'St. Julien A', w: 'mittelstark', H: 4.5, R: 1.8, vig: 0.95, cap: 130, ff: 4, stem: 1.1, root: 1.0, form: 'Halbstamm', note: 'bewährt, verträgt schwere Böden' }
+  ]
+};
+const sortOf = (art, v) => (OSORT[art] || []).find((x) => x.id === v) || (OSORT[art] || [])[0];
+const ulOf = (art, u) => (OUL[art] || []).find((x) => x.id === u) || (OUL[art] || [])[0];
+const sortArt = (v) => Object.keys(OSORT).find((a) => OSORT[a].some((x) => x.id === v));
+// Erntenamen und Farben für Vorratskorb, Bilanz und Erntekurve
+Object.values(OBST).forEach((o) => { NM2[o.k] = o.pl; COL[o.k] = o.col; });
+const FRUITK = Object.fromEntries(Object.values(OBST).map((o) => [o.k, 1]));
+// Astgruppen: 0 Mitte, 1–3 Leitäste, 4 Konkurrenztrieb (L = 0: nicht vorhanden).
+// az Himmelsrichtung (0 = Nord, im Uhrzeigersinn), a Winkel zur Senkrechten, L Länge (m), d Dichte des Seitenholzes (gut ≈ 0,7),
+// ws Wasserschosse, fw Alter des Fruchtholzes (Jahre), v Sorte, bud Blütenknospen für dieses Jahr (1 = voller Blütenansatz)
+const COMPASS = ['Nord', 'Nordost', 'Ost', 'Südost', 'Süd', 'Südwest', 'West', 'Nordwest'];
+const grpName = (g, i) => (i === 0 ? 'Mitte' : i === 4 ? 'Konkurrenztrieb' : 'Leitast ' + COMPASS[Math.round(((g.az % 360) + 360) % 360 / 45) % 8]);
+const newTreeState = (v) => ({
+  age: 0, stim: 0, inoc: 0.6, pop: 0.6, mon: 0.5,
+  G: [{ az: 0, a: 6, L: 0.55, d: 0.3, ws: 0, fw: 0, v, bud: 0 }, { az: 60, a: 36, L: 0.4, d: 0.3, ws: 0, fw: 0, v, bud: 0 }, { az: 180, a: 38, L: 0.4, d: 0.3, ws: 0, fw: 0, v, bud: 0 }, { az: 300, a: 35, L: 0.4, d: 0.3, ws: 0, fw: 0, v, bud: 0 }, { az: 200, a: 14, L: 0, d: 0, ws: 0, fw: 0, v, bud: 0 }]
+});
+// Beispielgarten: ein zwölfjähriger Boskoop auf MM106, lange nicht geschnitten (dicht, Wasserschosse, Konkurrenztrieb, altes Fruchtholz)
+const tree0 = () => ({
+  id: 'O1', art: 'apfel', v: 'boskoop', ul: 'mm106', x: -3.3, z: 0.1, py: 2014,
+  s: { age: 12, stim: 0, inoc: 1, pop: 0.8, mon: 0.5, G: [
+    { az: 0, a: 8, L: 2.2, d: 0.9, ws: 1, fw: 5, v: 'boskoop', bud: 1.05 },
+    { az: 60, a: 44, L: 1.3, d: 1.25, ws: 2, fw: 7, v: 'boskoop', bud: 1.05 },
+    { az: 180, a: 50, L: 1.35, d: 1.1, ws: 1, fw: 6, v: 'boskoop', bud: 1.0 },
+    { az: 300, a: 38, L: 1.25, d: 1.3, ws: 2, fw: 7, v: 'boskoop', bud: 1.05 },
+    { az: 200, a: 14, L: 1.5, d: 0.7, ws: 0, fw: 3, v: 'boskoop', bud: 0.6 }
+  ] }
+});
+// geladene Bäume prüfen: bekannte Art, Sorte und Unterlage, Zahlen begrenzt, höchstens 6 Bäume
+const sanTrees = (g) => {
+  if (!Array.isArray(g.trees)) g.trees = g.tree ? (g.tree.on === false ? [] : [Object.assign(tree0(), { x: g.tree.x, z: g.tree.z })]) : [tree0()];
+  delete g.tree;
+  const seen = {};
+  g.trees = g.trees.slice(0, 6).filter((t) => t && typeof t === 'object' && OBST[t.art]).map((t, n) => {
+    let id = typeof t.id === 'string' && /^O[0-9]{1,3}$/.test(t.id) ? t.id : 'O' + (n + 1);
+    while (seen[id]) id = 'O' + (+id.slice(1) + 1); seen[id] = 1;
+    const art = t.art, v = sortOf(art, t.v).id, ul = ulOf(art, t.ul).id, s = t.s && typeof t.s === 'object' ? t.s : newTreeState(v);
+    const G = (Array.isArray(s.G) ? s.G : []).slice(0, 5);
+    while (G.length < 5) G.push({ az: [0, 60, 180, 300, 200][G.length], a: 30, L: 0, d: 0, ws: 0, fw: 0, v, bud: 0 });
+    const S = { age: Math.round(fin(s.age, 0, 80, 0)), stim: fin(s.stim, 0, 1, 0), inoc: fin(s.inoc, 0.1, 2, 0.6), pop: fin(s.pop, 0.1, 2, 0.6), mon: fin(s.mon, 0.1, 2, 0.5),
+      G: G.map((q, i) => ({ az: fin(q && q.az, -360, 720, [0, 60, 180, 300, 200][i]), a: fin(q && q.a, 0, 95, 30), L: fin(q && q.L, 0, 6, 0), d: fin(q && q.d, 0, 2.5, 0), ws: Math.round(10 * fin(q && q.ws, 0, 15, 0)) / 10, fw: fin(q && q.fw, 0, 30, 0), v: q && sortOf(art, q.v).id === q.v ? q.v : v, bud: fin(q && q.bud, 0, 2, 0) })) };
+    return { id, art, v, ul, x: fin(t.x, -10, 10, -3), z: fin(t.z, -10, 10, 0), py: Math.round(fin(t.py, 1950, 2200, Y0BASE)), s: S };
+  });
+  g.hotel = !!g.hotel; g.nest = !!g.nest;
+};
+const Y0BASE = 2026;
 // ---------- Garten und Beete ----------
-// Der Garten ist ein Datensatz (GARD): Rasenfläche, Standort, Baum, Schuppen, Kompost und Beete mit ihren Feldern.
+// Der Garten ist ein Datensatz (GARD): Rasenfläche, Standort, Obstbäume, Schuppen, Kompost und Beete mit ihren Feldern.
 // Daraus entstehen BEDS und cells; Bearbeiten ändert GARD und baut neu.
 const CELL = 0.3, RD = 1.15;
 const SOIL = {
@@ -700,7 +807,7 @@ const SOIL = {
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
 const G0 = () => ({
   lawn: { w: 7.8, d: 5.6 }, loc: 'ulm',
-  tree: { x: -3.3, z: 0.1, on: true }, shed: { x: -3.2, z: -2.45 }, heap: { x: 1.05, z: -1.3 },
+  trees: [tree0()], shed: { x: -3.2, z: -2.45 }, heap: { x: 1.05, z: -1.3 },
   beds: [
     { id: 'I', name: 'Hochbeet Süd', x: -1.62, z: 1.0, type: 'hoch', h: 0.25, rows: ROWS },
     { id: 'II', name: 'Kartoffeln & Kürbis', x: 1.62, z: 1.0, type: 'boden', h: 0.1, wc: 60, n0: 8, minr: 0.06, rows: ['PPPPM...', 'PPPP..Q.', 'PPPP....', 'PPPP.M..'] },
@@ -720,7 +827,8 @@ const sanGard = () => {
   g.name = g.name != null ? cleanTxt(g.name, 40) : undefined;
   g.loc = typeof g.loc === 'string' && /^[a-z]{2,12}$/.test(g.loc) ? g.loc : 'ulm';
   g.lawn = { w: fin(g.lawn && g.lawn.w, 3, 20, d.lawn.w), d: fin(g.lawn && g.lawn.d, 3, 20, d.lawn.d) };
-  ['tree', 'shed', 'heap'].forEach((k) => { const o = g[k] || d[k]; g[k] = { x: fin(o.x, -10, 10, d[k].x), z: fin(o.z, -10, 10, d[k].z) }; if (k === 'tree') g[k].on = o.on !== false; });
+  ['shed', 'heap'].forEach((k) => { const o = g[k] || d[k]; g[k] = { x: fin(o.x, -10, 10, d[k].x), z: fin(o.z, -10, 10, d[k].z) }; });
+  sanTrees(g);
   g.pile = !!g.pile;
   if (g.paths) g.paths = Array.isArray(g.paths) ? g.paths.slice(0, 8).filter((q) => Array.isArray(q) && q.length === 4).map((q) => q.map((v) => fin(v, -20, 20, 0))) : undefined;
   const seen = {};
@@ -880,20 +988,22 @@ const sunSamples = (d) => {
 };
 const HF0 = { T: 0.68, P: 0.3, Q: 0.16, L: 0.3, G: 0.24, M: 0.22, R: 0.1 };
 const sizeAt = (c, d) => { const p = phaseOf(c, d); if (!p) return [0, 0]; const g = SS(p.a, p.m, d), sc = p.s0 + (p.s1 - p.s0) * g; return [(HF0[p.k] || 0.18) * sc, p.k === 'T' ? 1 + (sc - 1) * 0.5 : sc]; };
-const TCY = 2.3, TR = 1.02;
-const leafSc = (d) => (d < 100 || d > 318 ? 0 : d < 112 ? 0.75 + 0.25 * SS(100, 112, d) : d > 300 ? 1 - 0.3 * SS(300, 318, d) : 1);
+// Baumkronen als Kugeln je Lichttag: Mitte, Radius mit Laub (kahl wirft der Baum im Modell keinen Schatten)
+let tlC = [-1, null];
+const treeLights = () => { if (tlC[0] === treeVer && tlC[1]) return tlC[1]; const by = {}, sig = []; LDAYS.forEach((d) => { by[d] = GARD.trees.map((t) => { const g = treeGeoAt(t, d), r = g.leaf > 0.02 ? g.r * (0.75 + 0.25 * g.leaf) : 0; return [t.x, t.z, g.cy, r]; }); sig.push(by[d].map((q) => q.map((v) => v.toFixed(2)).join(',')).join(';')); }); tlC = [treeVer, { by, sig: sig.join('|') }]; return tlC[1]; };
+const treeAt = (d) => GARD.trees.map((t) => { const g = treeGeoAt(t, d); return [t.x, t.z, g.cy, g.leaf > 0.02 ? g.r * (0.75 + 0.25 * g.leaf) : 0]; });
 const lightCache = {};
 // part: { base, near } rechnet nur die Felder in near neu (Editor-Vorschau), der Rest kommt aus base
 const bedLight = (b, part) => {
-  const sig = (part ? 'p' + [...part.near].map((c) => c.k).join('.') + '|' : '') + b.id + '|' + b.x + ',' + b.z + '|' + GARD.tree.x + ',' + GARD.tree.z + GARD.tree.on + '|' + LAT + '|' + b.cells.map((c) => c.plan.map((p) => p.k + p.a + (p.stop || '') + '/' + p.m + '/' + p.e).join(',')).join(';');
+  const TLs = treeLights(), sig = (part ? 'p' + [...part.near].map((c) => c.k).join('.') + '|' : '') + b.id + '|' + b.x + ',' + b.z + '|' + TLs.sig + '|' + LAT + '|' + b.cells.map((c) => c.plan.map((p) => p.k + p.a + (p.stop || '') + '/' + p.m + '/' + p.e).join(',')).join(';');
   if (lightCache[sig]) return lightCache[sig];
   const n = b.cells.length, samp = LDAYS.map((d) => {
-    const sz = b.cells.map((c) => sizeAt(c, d)), sun = sunSamples(d), tsc = GARD.tree.on ? leafSc(d) * TR : 0;
+    const sz = b.cells.map((c) => sizeAt(c, d)), sun = sunSamples(d), TL = TLs.by[d];
     return b.cells.map((c, q) => {
       if (part && !part.near.has(c)) return null;
       if (!sun.length) return 1; let lit = 0;
       sun.forEach(([ex, ez, sx, sy, sz2, tn]) => {
-        if (tsc > 0) { const cx = GARD.tree.x - c.x, cy = TCY - b.h, cz = GARD.tree.z - c.z, t = cx * sx + cy * sy + cz * sz2; if (t > 0 && cx * cx + cy * cy + cz * cz - t * t < tsc * tsc) return; }
+        for (let u = 0; u < TL.length; u++) { const tr = TL[u], rr = tr[3]; if (rr <= 0) continue; const cx = tr[0] - c.x, cy = tr[2] - b.h, cz = tr[1] - c.z, t = cx * sx + cy * sy + cz * sz2; if (t > 0 && cx * cx + cy * cy + cz * cz - t * t < rr * rr) return; }
         for (let o = 0; o < n; o++) { if (o === q) continue; const hh = sz[o][0]; if (hh < 0.2) continue; const oc = b.cells[o], vx = c.x - oc.x, vz = c.z - oc.z, al = vx * ex + vz * ez; if (al <= 0 || al > hh / tn + 0.05) continue; if (Math.abs(vx * ez - vz * ex) < 0.06 + 0.06 * sz[o][1]) return; }
         lit++;
       });
@@ -940,11 +1050,12 @@ const insectary = (p, d) => (p.k === 'M' && d > p.a + 40) || (p.k === 'G' && d >
 const RES = { T: 8, Q: 10, P: 2, B: 2, K: 1.5, E: 1, S: 0.8, C: 0.5, Z: 0.3, M: 2, b: 0.5, F: 0.2, L: 0.5 };
 const heapSim = () => {
   const h0 = st.heap0 && st.heap0[0] === st.year ? st.heap0 : [st.year, 160, 90], R = new Float32Array(368), M = new Float32Array(368), res = new Float32Array(368), use = {};
+  GARD.trees.forEach((t) => { const r = TSIM[t.id]; if (!r) return; const k = 110 * Math.pow(r.geo.R[250] / 1.1, 2); for (let d = 251; d <= 366; d++) res[d] += k * Math.max(0, r.leaf[d - 1] - r.leaf[d]); }); // Herbstlaub
   cells.forEach((c) => c.plan.forEach((p) => { const e = Math.min(366, Math.round(endOf(p))); if (RES[p.k] && e >= 1) res[e] += RES[p.k]; }));
   ACTS.forEach((e) => { if (e.t === 'comp' && (e.y || Y0) === st.year) { const b = BEDS.find((x) => x.id === e.b); if (b) use[e.d] = (use[e.d] || 0) + 3 * b.w * b.d; } });
   let raw = h0[1], mat = h0[2], buy = 0, turned = ACTS.some((e) => e.t === 'turn' && (e.y || Y0) === st.year);
   for (let d = 1; d <= 366; d++) {
-    raw += 0.6 + res[d] + (GARD.tree.on && d >= 285 && d <= 320 ? 3 : 0);
+    raw += 0.6 + res[d];
     const tm = (WX.tmax[d] + WX.tmin[d]) / 2, k = 0.005 * Math.pow(2, (Math.max(0, tm) - 10) / 10) * (turned ? 1.3 : 1), m = raw * k;
     raw -= m; mat += 0.5 * m;
     if (use[d]) { const t = Math.min(mat, use[d]); mat -= t; buy += use[d] - t; }
@@ -954,11 +1065,14 @@ const heapSim = () => {
 };
 const runSim = (o) => {
   o = o || {};
+  treesRun();
   (o.bed != null ? BEDS[o.bed].cells : cells).forEach(pheno);
   const y = st.year, list = o.bed != null ? BEDS[o.bed].cells : cells, beds = o.bed != null ? [BEDS[o.bed]] : BEDS, dry = !!o.dry, n = list.length, idx = new Map(list.map((c, q) => [c, q]));
   const NB = list.map((c) => c.nb.map(([oc, di]) => [idx.get(oc), di]).filter((r) => r[0] != null)), NB1 = NB.map((a) => a.filter((r) => r[1] < 1.2).map((r) => r[0]));
   const N = list.map((c) => { const cv = CARRY[cellKey(c)]; return cv != null && cv[0] === y - 1 ? 0.55 * c.b.n0 + 0.45 * cv[1] : c.b.n0; });
   const pool = new Float32Array(n), W = list.map((c) => c.b.wc * 0.8), sev = new Float32Array(n), dmg = new Float32Array(n);
+  const TRT = list.map((c) => treeRootsOf(c)), twat = {}; // Baumwurzeln je Feld; Gießen der Bäume aus Tonne und Leitung
+  TACTS.forEach((e) => { if (e.t === 'waterT' && e.y === y) twat[e.d] = (twat[e.d] || 0) + 100; });
   const LT = new Map(); beds.forEach((b) => bedLight(b, o.lightPart && o.lightPart.b === b ? o.lightPart : null).forEach((a, q) => LT.set(b.cells[q], a)));
   const pa = list.map((c) => c.plan.map((p) => ({ w: 0, s: 0, sn: 0, sw: 0, l: 0, lw: 0, h: 0, hw: 0, rot: rotOf(c, p.k, y)[0] })));
   const vs = new Float32Array(n), vw = new Float32Array(n);
@@ -984,6 +1098,9 @@ const runSim = (o) => {
     for (let q = 0; q < n; q++) { const rel = pool[q] * 0.045; pool[q] -= rel; N[q] += list[q].b.minr * tf + rel; W[q] += rain; }
     const W2 = W.slice(); for (let q = 0; q < n; q++) { const a = NB1[q], k = a.length; if (!k) continue; let s = 0; for (let t = 0; t < k; t++) s += W2[a[t]]; W[q] += 0.18 * (s / k - W2[q]); }
     (wat[d] || []).forEach((e) => { const b = BEDS.find((x) => x.id === e.b); if (b && beds.includes(b)) give(b, e.mm || 10); });
+    if (twat[d]) { const ft = Math.min(tank, twat[d]); tank -= ft; fromSum += ft; tapSum += twat[d] - ft; }
+    // Baumwurzeln ziehen Wasser und etwas Stickstoff aus Feldern in ihrer Reichweite
+    for (let q = 0; q < n; q++) { const tr = TRT[q]; for (let u = 0; u < tr.length; u++) { const lf = tr[u][1][d]; if (lf <= 0) continue; W[q] = Math.max(0, W[q] - et0 * 0.3 * tr[u][0] * lf); if (d >= 100 && d <= 250) N[q] = Math.max(0, N[q] - 0.012 * tr[u][0] * lf); } }
     if (autoWater) beds.forEach((b) => {
       const pl = b.cells.filter((c) => phaseOf(c, d)); if (!pl.length) return;
       let m = 0, lo = 1e9; pl.forEach((c) => { const v = W[idx.get(c)]; m += v; lo = Math.min(lo, v); }); m /= pl.length;
@@ -1110,6 +1227,345 @@ const COMPAT = [
   ['R', 'L', 1, 'Überlieferung', ''], ['R', 'Z', 1, 'Überlieferung', ''], ['P', 'Q', -1, 'Überlieferung', ''], ['S', 'Z', 1, 'Überlieferung', '']
 ];
 const compat = (x, y) => { if (x === '.' || y === '.') return null; if (x === 'M' || y === 'M') return [1, 'plausibel', 'Ringelblume lockt Nützlinge an']; const e = COMPAT.find((q) => (q[0] === x && q[1] === y) || (q[0] === y && q[1] === x)); return e ? [e[2], e[3], e[4]] : null; };
+// ---------- Obstbäume: Jahresmodell ----------
+// Jeder Baum hat einen Zustand zu Jahresbeginn (Astgruppen, Blütenknospen, Infektionsdruck). Ein Jahr wird Tag für Tag gerechnet:
+// Kältesumme und Wärmesumme → Austrieb und Blüte; Frost je Knospenstadium; Bestäubung (Sorten, Bienenflug);
+// Fruchtansatz, Junifruchtfall, Ausdünnen; Fruchtgröße nach Behang; Blütenknospen fürs nächste Jahr (Alternanz);
+// Triebwachstum nach Unterlage, Alter, Schnitt und Wasser; Schorf nach Blattnässe (Mills); Wickler nach Wärmesumme;
+// Monilia; Veredlungen. Am Jahresende wird der Endzustand zum neuen Startzustand.
+let TACTS = (HOT.tacts || []).slice();
+const TACT_T = ['cut', 'thin', 'waterT', 'fleeceT', 'band', 'fall', 'rake', 'mumien', 'graft', 'reiser', 'monilia'];
+const CUTK = {
+  ws: ['Wasserschosse entfernen', 'senkrechte Triebe aus dem Holz; im Winter geschnitten treiben sie neu, im Sommer ausgerissen kaum'],
+  comp: ['Konkurrenztrieb entfernen', 'steiler Trieb neben der Mitte: macht die Krone dicht und hoch'],
+  inw: ['Auslichten', 'nach innen wachsende, sich kreuzende und zu dichte Triebe heraus: mehr Licht in der Krone'],
+  ableit: ['Auf Seitenast ableiten', 'den Ast über einem flacheren, nach außen zeigenden Seitenast kürzen: Krone kleiner, Ast bleibt ruhig'],
+  verj: ['Fruchtholz verjüngen', 'altes, hängendes Fruchtholz auf junge Triebe zurücknehmen: größere Früchte in den nächsten Jahren'],
+  kopf: ['Stark einkürzen', 'Äste auf halbe Länge kappen: der Baum antwortet mit vielen Wasserschossen'],
+  bind: ['Flach binden', 'steilen jungen Ast auf etwa 60° herunterbinden: wächst ruhiger und setzt Blütenknospen an']
+};
+const tactsOf = (tr, y, t) => TACTS.filter((e) => e.tr === tr && e.y === y && (!t || e.t === t));
+const hasTact = (t, tr, d, g, k, v) => TACTS.some((e) => e.t === t && e.tr === tr && e.d === d && e.y === st.year && (g == null || e.g === g) && (k == null || e.k === k) && (v == null || e.v === v));
+const treeById = (id) => GARD.trees.find((t) => t.id === id);
+const treeName = (t) => { const o = OBST[t.art], same = GARD.trees.filter((x) => x.art === t.art).length > 1; return o.baum + ' ‚' + sortOf(t.art, t.v).n + '‘' + (same ? ' (' + t.id + ')' : ''); };
+const treeShort = (t) => OBST[t.art].baum + (GARD.trees.filter((x) => x.art === t.art).length > 1 ? ' ' + t.id : '');
+// gleichverteilte Zahl aus einem Text: Ausgang einer Veredlung ist reproduzierbar und in beiden Modi gleich
+const hashU = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return (h % 100000) / 100000; };
+// Wetter des Vorjahrs (Kältesumme ab November); der gemeinsame Zufallsstrom bleibt unberührt
+const wxCache = {};
+const wxYear = (y, loc) => { const k = loc + y + (REALWX[loc + y] ? 'r' + REALWX[loc + y].to : ''); if (wxCache[k]) return wxCache[k]; const sd = seed; const w = genWX(y, loc); seed = sd; const ks = Object.keys(wxCache); if (ks.length > 12) delete wxCache[ks[0]]; return (wxCache[k] = w); };
+// Bezug für die Blüte: mittlere Wärmesumme (Basis 4,5 °C) des Modellwetters in Ulm über zwölf Jahre
+let GREF = null;
+const gref = () => { if (GREF) return GREF; GREF = new Float32Array(368); for (let y = 2001; y <= 2012; y++) { const w = wxYear(y, 'ulm'); let s = 0; for (let d = 1; d <= 366; d++) { GREF[d] += s / 12; s += Math.max(0, (w.tmax[d] + w.tmin[d]) / 2 - 4.5); } } return GREF; };
+const chillH = (tn, tx) => { if (tx <= tn + 0.1) return tn >= 0 && tn <= 7.2 ? 24 : 0; const lo = Math.max(0, tn), hi = Math.min(7.2, tx); return hi > lo ? 24 * (hi - lo) / (tx - tn) : 0; };
+// Mills-Tabelle (überarbeitet nach MacHardy & Gadoury 1989): Stunden Blattnässe für eine Schorfinfektion je Temperatur
+const MILLS = [[2, 40], [4, 28], [6, 19], [8, 14], [10, 11], [12, 9], [14, 8], [16, 7], [18, 6], [24, 6], [26, 8], [30, 14]];
+const millsNeed = (t) => { if (t <= MILLS[0][0]) return 99; for (let i = 1; i < MILLS.length; i++) if (t <= MILLS[i][0]) { const [a, ha] = MILLS[i - 1], [b, hb] = MILLS[i]; return ha + (hb - ha) * (t - a) / (b - a); } return 99; };
+// kritische Temperaturen je Knospenstadium (10 % und 90 % erfrorene Blüten), nach Tabellen der Washington State University
+const frostK = (s) => (s < 0.5 ? [-8, -14] : s < 0.75 ? [-5, -10] : s < 0.92 ? [-2.8, -6] : [-2.2, -4]);
+const killAt = (t, s) => { const [k10, k90] = frostK(s); return t > k10 ? 0 : Math.min(0.92, 0.1 + 0.8 * (k10 - t) / (k10 - k90)); };
+const STAGEN = [[0.35, 'Knospenschwellen'], [0.55, 'Austrieb (Mausohr)'], [0.75, 'Knospen geschlossen'], [0.92, 'Ballonstadium'], [1.0, 'Blühbeginn']];
+// Kronenform aus den Astgruppen: Radius, Höhe, Mitte und Radius der Kugel für den Schatten
+const crownOf = (G, stem) => {
+  let R = 0.15, top = 0.3;
+  G.forEach((g, i) => { if (g.L <= 0.02) return; const a = g.a * Math.PI / 180, hx = g.L * Math.sin(a), vy = g.L * Math.cos(a); if (i) R = Math.max(R, hx + 0.12 + 0.12 * g.d); top = Math.max(top, vy + (i ? 0.25 : 0.15)); });
+  const H = stem + top, half = top / 2;
+  return { R, H, cy: stem + half, r: Math.max(0.2, 0.85 * (R + half) / 2) };
+};
+const grpW = (g, i) => (g.L <= 0.05 ? 0 : i === 0 ? 0.25 * g.L : g.L * (0.3 + Math.sin(g.a * Math.PI / 180)));
+const lightInOf = (G) => { let dw = 0, w = 0, ws = 0; G.forEach((g, i) => { ws += g.ws; if (i === 4) return; const q = grpW(g, i); dw += q * g.d; w += q; }); const dm = w ? dw / w : 0.5, c = G[4] && G[4].L > 0.3 ? 0.08 * Math.min(2, G[4].L) : 0; return Math.max(0.3, Math.min(1, 1.34 - 0.42 * dm - 0.035 * ws - c)); };
+const woodQ = (fw) => (fw < 1 ? 0.25 : fw < 2 ? 0.65 : fw <= 5 ? 1 : Math.max(0.45, 1 - 0.07 * (fw - 5)));
+const season3 = (d, bb) => (d < bb || d >= 300 ? 'winter' : d >= bb + 30 && d <= 235 ? 'sommer' : 'frueh');
+// verfügbare Edelreiser: im Winter geschnitten (Dezember bis März), dazu Sorten aus dem eigenen Garten für die Okulation im Sommer
+const scionsFor = (y, d) => { const o = {}; TACTS.forEach((e) => { if (e.t !== 'reiser') return; if ((e.y === y && e.d <= 80) || (e.y === y - 1 && e.d >= 330)) o[e.v] = 'winter'; if (e.y === y && e.d >= 150 && d >= e.d) o[e.v] = 'sommer'; }); return o; };
+const gardenSorts = () => { const o = {}; GARD.trees.forEach((t) => t.s.G.forEach((g) => { if (g.L > 0.2) o[g.v] = t.art; })); return o; };
+const GRAFTM = { kop: ['Kopulation', 0.72, 'Reis und junger Trieb gleich dick, mit langem Schrägschnitt aufeinander, verbinden. März bis April, vor dem Austrieb'], rind: ['Rindenpfropfen', 0.85, 'Ast einkürzen, Reis hinter die gelöste Rinde schieben. Ab Mitte April, wenn sich die Rinde löst'], oku: ['Okulation', 0.78, 'ein Auge mit Rindenschild in einen T-Schnitt einsetzen. Juli bis August, das Auge treibt im nächsten Frühjahr'] };
+const graftWin = (k, bb) => (k === 'kop' ? [60, Math.max(70, bb + 8)] : k === 'rind' ? [Math.max(95, bb + 4), 150] : [195, 243]);
+// ein Baumjahr. o: { y, wx, wxp, ev, donors, s }
+const treeYear = (t, o) => {
+  const sp = OBST[t.art], ul = ulOf(t.art, t.ul), y = o.y, wx = o.wx, wxp = o.wxp, ev = o.ev || [], s0 = o.s || t.s, G = s0.G.map((g) => Object.assign({}, g)), age = s0.age;
+  const comp = t.art === 'birne' && ul.id === 'quitte' && G.some((g) => sortOf(t.art, g.v).q === false) ? 0.7 : 1; // unverträglich ohne Zwischenveredlung
+  const R = { id: t.id, y, leaf: new Float32Array(368), geo: { R: new Float32Array(368), H: new Float32Array(368), cy: new Float32Array(368), r: new Float32Array(368) }, ws: new Float32Array(368), scab: new Float32Array(368), snaps: [], notes: [], graft: [], infect: [], frost: [] };
+  // Kältesumme ab 1. November des Vorjahrs, danach Wärmesumme (Basis 4,5 °C)
+  let ch = 0; for (let d = 305; d <= 365; d++) ch += chillH(wxp.tmin[d], wxp.tmax[d]);
+  let chillDay = 0; const gc = new Float32Array(368); let gs = 0;
+  for (let d = 1; d <= 366; d++) { if (!chillDay) { ch += chillH(wx.tmin[d], wx.tmax[d]); if (ch >= sp.chill) chillDay = d; } gc[d] = gs; if (chillDay) gs += Math.max(0, (wx.tmax[d] + wx.tmin[d]) / 2 - 4.5); }
+  if (!chillDay) chillDay = 90;
+  R.chill = Math.round(ch); R.chillDay = chillDay;
+  const GR = gref(), stageOf = (d, bd) => gc[d] / Math.max(1, GR[bd]), bloomOf = (bd) => { for (let d = 1; d <= 220; d++) if (gc[d] >= GR[bd]) return d; return 220; };
+  const sorts = G.map((g) => sortOf(t.art, g.v));
+  const B = sorts.map((v) => bloomOf(sp.bloom + v.bl)), bMain = bloomOf(sp.bloom + sortOf(t.art, t.v).bl);
+  let bb = 1; while (bb < 200 && stageOf(bb, sp.bloom + sortOf(t.art, t.v).bl) < 0.35) bb++;
+  R.bb = bb; R.bloom = bMain; R.B = B;
+  const chillPen = 1 - 0.3 * cl01((chillDay - 45) / 40); // nach milden Wintern treiben Knospen unregelmäßig aus
+  const stem = ul.stem, evOn = (d) => ev.filter((e) => e.d === d);
+  // Startwerte
+  const geo0 = crownOf(G, stem), capKg = sp.ykg * Math.PI * Math.pow(geo0.R, 2) * comp;
+  R.capKg = capKg;
+  const surv = G.map(() => 1), monD = G.map(() => 0), S = G.map(() => 0);
+  let W = ul.cap * (age < 3 ? 0.4 + 0.2 * age : 1) * 0.9; const cap = ul.cap * (age < 3 ? 0.4 + 0.2 * age : 1);
+  let stim = s0.stim, stimCarry = 0, stimYear = s0.stim, inoc = s0.inoc, gdd10 = 0, wdmg = 0;
+  const raked0 = ev.some((e) => e.t === 'rake' && e.d < bb); if (raked0) inoc *= 0.6;
+  const band = ev.some((e) => e.t === 'band' && e.d < 215), fallN = Math.min(2, ev.filter((e) => e.t === 'fall' && e.d >= 160 && e.d <= 250).length);
+  const mum = ev.some((e) => e.t === 'mumien' && e.d < 200) || (o.prevEv || []).some((e) => e.t === 'mumien' && e.d >= 300);
+  let flyDays = 0, bloomDays = 0, mDays = 0, monCut = false, thinned = null;
+  const fp = G.map(() => 0), F = G.map(() => 0), Leff = G.map(() => 0), gStim = G.map(() => 0);
+  let wsF = 0, wsFn = 0, wsG = 0, wsGn = 0, lightJJ = 0, lightJJn = 0, gAcc = 0, gAccN = 0;
+  const pol = G.map((g, i) => { const v = sorts[i]; if (v.sf >= 1) return 1; const donor = (o.donors || []).some((q) => q.art === t.art && q.v !== v.id && q.pl === 2 && Math.abs(q.b - B[i]) <= 6 && q.alive); return v.sf + (1 - v.sf) * (donor ? 1 : sp.neigh); });
+  R.donor = G.map((g, i) => (o.donors || []).filter((q) => q.art === t.art && q.v !== sorts[i].id && q.pl === 2 && Math.abs(q.b - B[i]) <= 6 && q.alive).map((q) => q.v));
+  const thr = GARD.hotel ? 11 : 13;
+  for (let d = 1; d <= 366; d++) {
+    const tn = wx.tmin[d], tx = wx.tmax[d], tm = (tn + tx) / 2, rain = wx.rain[d], sm = season3(d, bb);
+    // Eingriffe dieses Tages
+    evOn(d).forEach((e) => {
+      const gi = e.g, tgt = gi == null || gi < 0 ? G.map((_, i) => i) : [gi];
+      if (e.t === 'cut') {
+        const k = e.k, win = sm === 'winter';
+        tgt.forEach((i) => {
+          const g = G[i]; if (!g || (g.L <= 0.02 && k !== 'ws')) return;
+          if (k === 'ws') { const n = g.ws; g.ws = 0; const dl = win ? 0.025 * n : sm === 'sommer' ? -0.02 * n : 0.01 * n; if (d >= 300) stimCarry += dl; else { stim += dl; stimYear += dl; } }
+          else if (k === 'comp' && i === 4) { g.L = 0; g.d = 0; g.ws = 0; g.bud = 0; const dl = win ? 0.08 : 0.03; if (d >= 300) stimCarry += dl; else { stim += dl; stimYear += dl; } }
+          else if (k === 'inw') { g.d = Math.max(0.3, g.d - 0.35); if (win && d < bb) g.bud *= 0.88; const dl = win ? 0.06 : sm === 'sommer' ? -0.04 : 0.02; if (d >= 300) stimCarry += dl; else { stim += dl; stimYear += dl; } }
+          else if (k === 'ableit') { g.L *= 0.78; g.a = Math.min(80, g.a + 8); if (d < bb) g.bud *= 0.9; const dl = win ? 0.05 : 0.01; if (d >= 300) stimCarry += dl; else { stim += dl; stimYear += dl; } }
+          else if (k === 'verj') { g.fw = Math.max(1, g.fw * 0.35); g.d = Math.max(0.3, g.d - 0.1); if (d < bb + 20) g.bud *= 0.75; const dl = win ? 0.07 : 0.02; if (d >= 300) stimCarry += dl; else { stim += dl; stimYear += dl; } }
+          else if (k === 'kopf') { g.L *= 0.5; if (d < bb + 20) g.bud *= 0.5; gStim[i] += 0.5; const dl = 0.3; if (d >= 300) stimCarry += dl; else { stim += dl; stimYear += dl; } }
+          else if (k === 'bind' && i > 0) g.aT = Math.max(g.a, 62);
+        });
+        stim = Math.max(-0.4, Math.min(0.8, stim));
+      }
+      if (e.t === 'thin' && thinned == null && d >= B[0] + 20 && d <= B[0] + 85) thinned = d;
+      if (e.t === 'monilia' && d > bMain) monCut = true;
+      if (e.t === 'waterT') W = Math.min(cap * 1.2, W + 100 / (Math.PI * Math.pow(geo0.R + 0.5, 2)));
+      if (e.t === 'graft') {
+        const i = e.g, g = G[i], v = sortOf(t.art, e.v), win = graftWin(e.k, bb); if (!g || !v || v.id !== e.v || sortArt(e.v) !== t.art) return;
+        if (d < win[0] || d > win[1]) return;
+        let tsum = 0; for (let q = d; q < d + 14; q++) tsum += (wx.tmax[Math.min(366, q)] + wx.tmin[Math.min(366, q)]) / 2;
+        const tf = Math.max(0.5, Math.min(1, 0.6 + 0.4 * (tsum / 14 - 6) / 8));
+        const timing = e.k === 'rind' ? (d >= bb + 4 ? 1 : 0.35) : e.k === 'kop' ? (d <= bb + 8 ? 1 : 0.6) : 1;
+        const compat = t.art === 'birne' && ul.id === 'quitte' && v.q === false ? 0.3 : 1;
+        const p = GRAFTM[e.k][1] * tf * timing * compat, ok = hashU(t.id + '|' + i + '|' + y + '|' + d + '|' + e.v + '|' + e.k) < p;
+        R.graft.push({ g: i, v: e.v, k: e.k, d, p, ok, show: d + (e.k === 'oku' ? 21 : 25) });
+        if (e.k === 'rind') { g.L = Math.min(g.L, 0.35); g.fw = 0; g.bud = 0; g.d = 0.2; g.ws = 0; gStim[i] += 0.6; }
+      }
+    });
+    // Binden wirkt über einige Wochen
+    G.forEach((g) => { if (g.aT && g.a < g.aT) g.a = Math.min(g.aT, g.a + 1); });
+    const s = stageOf(d, sp.bloom + sortOf(t.art, t.v).bl);
+    // Laub
+    const S0 = S.reduce((a, v, i) => a + v * grpW(G[i], i), 0) / Math.max(0.01, G.reduce((a, g, i) => a + grpW(g, i), 0));
+    const lf0 = 292 - Math.round(40 * cl01((S0 - 0.25) / 0.4)), leaf = d < bb ? 0 : d < 260 ? SS(bb, bMain + 18, d) : 1 - SS(lf0, 322, d);
+    R.leaf[d] = leaf; R.scab[d] = S0;
+    // Frost in Knospe und Blüte, je Sorte nach ihrem Stadium
+    if (s >= 0.3 && d <= bMain + 20) {
+      const fl = ev.some((e) => e.t === 'fleeceT' && d >= e.d && d - e.d < 5), H = crownOf(G, stem).H, tEff = tn + (fl ? (H <= 2.8 ? 2.5 : 0.6) : 0);
+      G.forEach((g, i) => { const si = stageOf(d, sp.bloom + sorts[i].bl); if (si < 0.3 || d > B[i] + 14) return; const k = killAt(tEff, Math.min(1.1, si)); if (k > 0) { surv[i] *= 1 - k; if (i === 0 || !R.frost.some((f) => f[0] === d)) R.frost.push([d, tn, k]); } });
+    }
+    // Bienenflug in der Blüte, Monilia-Blütenwetter
+    if (d >= bMain - 3 && d <= bMain + 7) { bloomDays++; if (tx >= thr && rain < 2) flyDays++; if (sp.mon === 'bluete' && rain >= 1 && tm >= 8 && tm <= 22) mDays++; }
+    // Wasser im Wurzelraum
+    if (age >= 0) { W += rain; const et = wx.et0[d] * sp.kc * leaf * 0.7; W = Math.max(0, W - et * Math.min(1, W / (0.5 * cap))); W = Math.min(W, cap); }
+    const wsd = Math.min(1, W / (0.35 * cap)); R.ws[d] = wsd;
+    if (d >= bMain && d <= bMain + 120) { wsF += wsd; wsFn++; }
+    // Fruchtansatz nach der Blüte, Junifruchtfall, Ausdünnen
+    if (d === bMain + 8) {
+      const fly = Math.min(1, (flyDays / Math.max(1, bloomDays)) * 1.6), pw = Math.min(1, 0.3 + 0.7 * fly + (GARD.hotel ? 0.08 : 0));
+      R.fly = flyDays; R.bloomDays = bloomDays; R.pw = pw;
+      G.forEach((g, i) => { monD[i] = sp.mon === 'bluete' ? Math.min(0.7, mDays * 0.06 * sorts[i].sc * s0.mon) : 0; fp[i] = g.bud * surv[i] * 1.5 * pol[i] * pw * chillPen * (1 - monD[i]); F[i] = fp[i]; });
+      R.pol = pol.map((p) => p * pw);
+    }
+    if (d === bMain + 40) G.forEach((g, i) => { F[i] = F[i] - 0.35 * Math.max(0, F[i] - 1) - 0.08 * F[i]; });
+    if (thinned === d) G.forEach((g, i) => { F[i] = Math.min(F[i], 0.8); });
+    if (d === bMain + 50) G.forEach((g, i) => { Leff[i] = thinned != null && thinned <= bMain + 50 ? F[i] : 0.5 * fp[i] + 0.5 * F[i]; });
+    // Schorf: Infektionen nach Blattnässe und Temperatur (Primärinfektionen bis Ende Juni, danach Konidien von vorhandenen Flecken)
+    if (sp.scab && d >= bb && d <= 250) {
+      const li = lightInOf(G), wet = wx.hum[d] * (1 + 0.25 * (1 - li));
+      if (wet >= millsNeed(tm)) {
+        let any = false;
+        G.forEach((g, i) => { const sc = sorts[i].sc; if (d <= 178 && rain >= 0.5) { const dl = 0.03 * inoc * sc * (1 - S[i]); S[i] += dl; any = any || dl > 0.002; } if (d >= 150 && S[i] > 0.01) S[i] += 0.035 * S[i] * sc * (1 - S[i]); });
+        if (any && d <= 178) R.infect.push(d);
+      }
+    }
+    // Wickler: Eiablage und Larven nach Wärmesumme (Basis 10 °C), zweite Generation nur in warmen Jahren
+    gdd10 += Math.max(0, tm - 10);
+    if (sp.wick) { const P = s0.pop * sp.wf * (GARD.nest ? 0.8 : 1); if (gdd10 >= 230 && gdd10 <= 520) wdmg += P * 0.12 / 290 * Math.max(0, tm - 10); if (d <= 245 && gdd10 >= 850 && gdd10 <= 1100) wdmg += P * 0.10 / 250 * Math.max(0, tm - 10) * (band ? 0.7 : 1); }
+    // Triebwachstum vom Austrieb bis Ende Juli
+    if (d > bb && d <= 210) {
+      const dg = SS(bb, 210, d) - SS(bb, 210, d - 1), Lr = F.reduce((a, v, i) => a + v * grpW(G[i], i), 0) / Math.max(0.01, G.reduce((a, g, i) => a + grpW(g, i), 0));
+      const ageF = age < 4 ? 1.25 : Math.max(0.55, 1.25 - 0.035 * (age - 4)), vig = ul.vig * ageF * comp * (1 + 0.9 * Math.max(-0.4, stim)) * (0.4 + 0.6 * wsd) * (1 - 0.3 * Math.min(1.5, Lr));
+      const cg = crownOf(G, stem);
+      G.forEach((g, i) => {
+        if (g.L <= 0.02) return; const a = g.a * Math.PI / 180, space = i === 0 ? 1 - Math.min(0.95, cg.H / ul.H) : 1 - Math.min(0.95, g.L * Math.sin(a) / ul.R);
+        const v2 = vig * (1 + gStim[i]), dL = 0.42 * v2 * (0.5 + 0.9 * Math.cos(a)) * space * dg;
+        g.L += dL; g.d += 0.1 * v2 * dg * (i === 0 ? 0.6 : 1);
+      });
+      gAcc += vig * dg; gAccN += dg;
+    }
+    if (d >= 160 && d <= 215) { lightJJ += lightInOf(G); lightJJn++; }
+    if (d % 10 === 0 || evOn(d).length) R.snaps.push([d, G.map((g) => Object.assign({}, g))]);
+    const cg = crownOf(G, stem); R.geo.R[d] = cg.R; R.geo.H[d] = cg.H; R.geo.cy[d] = cg.cy; R.geo.r[d] = cg.r;
+  }
+  // Ernte je Astgruppe
+  const wf = wsFn ? wsF / wsFn : 1, li = lightJJn ? lightJJ / lightJJn : lightInOf(G), W2 = Math.min(0.6, wdmg);
+  const wsum = G.reduce((a, g, i) => a + grpW(g, i), 0) || 1, geoB = { R: R.geo.R[bMain] || geo0.R }, capB = sp.ykg * Math.PI * Math.pow(Math.max(geo0.R, Math.min(geoB.R, geo0.R + 0.15)), 2) * comp;
+  const monF = sp.mon === 'frucht' ? Math.min(0.5, (0.03 + 0.5 * W2) * (t.art === 'zwetschge' ? 1 : 0.5) * (mum ? 0.6 : 1)) : 0;
+  R.grp = G.map((g, i) => {
+    const v = sorts[i], sh = grpW(s0.G[i], i) / Math.max(0.01, s0.G.reduce((a, q, j) => a + grpW(q, j), 0)), Lr = F[i];
+    const mf = Math.max(0.6, Math.min(1.25, 1 / (1 + sp.sizeK * (Lr - 0.8)))) * (0.7 + 0.3 * wf) * (0.88 + 0.12 * li), Sf = Math.min(0.9, 1.1 * S[i]);
+    const usable = (1 - 0.45 * Sf) * (1 - 0.8 * W2) * (1 - monF), kgv = capB * sh * Lr * mf * usable, h0 = Math.min(345, B[i] + v.h), h1 = Math.min(360, h0 + v.hl);
+    return { v: v.id, sh, fp: fp[i], F: Lr, Leff: Leff[i], mf, Sf, surv: surv[i], pol: R.pol ? R.pol[i] : 0, mon: monD[i], kg: kgv, n: Math.round(capB * sh * Lr / v.m), hw: [h0, h1], usable };
+  });
+  R.kg = R.grp.reduce((a, q) => a + q.kg, 0); R.wick = W2; R.monF = monF; R.lightIn = li; R.wf = wf; R.thinned = thinned; R.band = band;
+  R.Sleaf = S.reduce((a, v, i) => a + v * grpW(G[i], i), 0) / wsum;
+  // Zustand am Jahresende: Wachstum, Wasserschosse, Fruchtholz, Blütenknospen fürs nächste Jahr
+  const gEff = gAccN ? gAcc / gAccN : 0.5, vp = 1 - 0.45 * cl01(gEff - 0.6), ff = ul.ff, jv = SS(ff - 1.5, ff + 1.5, age + 1);
+  const raked = ev.some((e) => e.t === 'rake' && e.d >= 280), ageE = age < 4 ? 1.25 : Math.max(0.55, 1.25 - 0.035 * (age - 4)), wsNew = 8 * Math.max(0, stimYear) + (ul.vig * ageE > 0.9 ? 1.2 : 0.5);
+  const E = { age: age + 1, stim: Math.max(0, Math.min(0.8, stimCarry)), inoc: Math.max(0.15, Math.min(1.8, (0.25 + 1.3 * R.Sleaf) * (raked ? 0.4 : 1))), pop: Math.max(0.15, Math.min(1.6, s0.pop * (0.7 + 2.2 * W2) * (band ? 0.6 : 1) * Math.pow(0.85, fallN))), mon: sp.mon === 'bluete' ? (monCut ? 0.3 + 0.5 * monD[0] : 0.4 + 1.5 * Math.max(...monD)) : s0.mon };
+  E.G = G.map((g, i) => {
+    const n = Object.assign({}, g); delete n.aT;
+    if (sp.mon === 'bluete' && !monCut) n.L *= 1 - 0.15 * monD[i];
+    const newWs = g.L > 0.2 ? wsNew * (i === 0 ? 0.16 : i === 4 ? 0.08 : 0.28) + 2 * gStim[i] + (i > 0 && i < 4 && g.a < 25 ? 0.5 : 0) : 0;
+    n.d = Math.min(2.2, n.d + 0.07 * g.ws); n.ws = Math.min(12, Math.round((g.ws + newWs) * 10) / 10); n.fw = g.L > 0.05 ? g.fw + 1 : 0;
+    const gr = R.graft.filter((q) => q.g === i && q.ok).pop(); if (gr) { n.v = gr.v; if (gr.k === 'kop') n.fw = 1; if (gr.k === 'oku') n.fw = Math.min(n.fw, 1.5); }
+    const inh = Math.max(0.08, Math.min(1.25, 1.3 - 0.8 * sortOf(t.art, n.v).alt * Leff[i])), af = 0.55 + 0.6 * Math.sin(n.a * Math.PI / 180);
+    n.bud = n.L < 0.15 ? 0 : Math.max(0, Math.min(1.6, 1.3 * jv * woodQ(n.fw) * af * (0.4 + 0.6 * li) * vp * inh * (1 - 0.5 * S[i]) * (0.8 + 0.2 * wf) * (gr && gr.k === 'oku' ? 0.3 : 1)));
+    return n;
+  });
+  R.end = E; R.stimYear = stimYear; R.gEff = gEff;
+  return R;
+};
+// alle Bäume für das laufende Jahr; erst die Blüte aller Sorten (Pollenspender), dann die Rechnung je Baum
+let TSIM = {}, tKey = '', treeVer = 0;
+const donorsOf = (y, wx, wxp) => {
+  const out = [];
+  GARD.trees.forEach((t) => { const sp = OBST[t.art], ul = ulOf(t.art, t.ul); if (t.s.age + 1 < ul.ff - 0.5) return; const r = treeYear(t, { y, wx, wxp, ev: [], donors: [] });
+    t.s.G.forEach((g, i) => { if (g.L <= 0.3 || g.bud <= 0.05) return; const v = sortOf(t.art, g.v); out.push({ art: t.art, v: v.id, pl: v.pl, b: r.B[i], alive: r.grp[i].surv > 0.15, tr: t.id }); }); });
+  return out;
+};
+const treesRun = (force) => {
+  const y = st.year, key = JSON.stringify([GARD.trees, TACTS.filter((e) => e.y >= y - 1), y, GARD.loc, GARD.hotel, GARD.nest, WX.real, WX.realTo, WX.fcTo]);
+  if (!force && key === tKey) return TSIM; tKey = key;
+  const wxp = wxYear(y - 1, GARD.loc), donors = donorsOf(y, WX, wxp);
+  TSIM = {}; GARD.trees.forEach((t) => { TSIM[t.id] = treeYear(t, { y, wx: WX, wxp, ev: tactsOf(t.id, y), prevEv: tactsOf(t.id, y - 1), donors }); });
+  treeVer++; return TSIM;
+};
+// Krone an einem Tag: für Licht, Schatten und Bild
+const treeGeoAt = (t, d) => { const r = TSIM[t.id]; const q = Math.max(1, Math.min(366, Math.round(d))); if (!r) { const c = crownOf(t.s.G, ulOf(t.art, t.ul).stem); return Object.assign(c, { leaf: 0 }); } return { R: r.geo.R[q], H: r.geo.H[q], cy: r.geo.cy[q], r: r.geo.r[q], leaf: r.leaf[q] }; };
+const groupsAt = (t, d) => { const r = TSIM[t.id]; if (!r || !r.snaps.length) return t.s.G; let best = r.snaps[0]; r.snaps.forEach((sn) => { if (sn[0] <= d) best = sn; }); return best[0] <= d ? best[1] : t.s.G; };
+// Ernte: je Obstart, linear über das Erntefenster jeder Sorte
+const fruitByK = (d0, d1) => { const o = {}; GARD.trees.forEach((t) => { const r = TSIM[t.id]; if (!r) return; const k = OBST[t.art].k; r.grp.forEach((q) => { const f = (d) => cl01((d - q.hw[0]) / Math.max(1, q.hw[1] - q.hw[0])), g = q.kg * (f(d1) - f(d0)); if (g > 0.005) o[k] = (o[k] || 0) + g; }); }); return o; };
+const fruitTo = (d) => Object.values(fruitByK(0, d)).reduce((a, v) => a + v, 0);
+// Wurzeln der Bäume im Beet: Anteil je Feld (0–1), nach Abstand, Kronengröße, Unterlage und Alter
+const treeRootsOf = (c) => { const out = []; GARD.trees.forEach((t) => { const ul = ulOf(t.art, t.ul), g = TSIM[t.id] ? TSIM[t.id].geo.R[200] : crownOf(t.s.G, ul.stem).R, Rr = 1.25 * g + 0.5, dist = Math.hypot(c.x - t.x, c.z - t.z), ov = cl01(1 - dist / Rr) * ul.root * Math.min(1, (t.s.age + 1) / 6); if (ov > 0.01 && TSIM[t.id]) out.push([ov, TSIM[t.id].leaf]); }); return out; };
+// Vorschau: dasselbe Jahr mit einem zusätzlichen Eingriff; Wirkung auf diese Ernte und die Blütenknospen im nächsten Jahr
+const treePreview = (t, e) => {
+  const y = st.year, wxp = wxYear(y - 1, GARD.loc), donors = donorsOf(y, WX, wxp), ev = tactsOf(t.id, y).concat([Object.assign({ y, tr: t.id }, e)]);
+  const a = TSIM[t.id] || treeYear(t, { y, wx: WX, wxp, ev: tactsOf(t.id, y), donors }), b = treeYear(t, { y, wx: WX, wxp, ev, prevEv: tactsOf(t.id, y - 1), donors });
+  const bud = (r) => { const w = r.end.G.reduce((s, g, i) => s + grpW(g, i), 0) || 1; return r.end.G.reduce((s, g, i) => s + g.bud * grpW(g, i), 0) / w; };
+  const ws = (r) => r.end.G.reduce((s, g) => s + g.ws, 0);
+  return { kg: [a.kg, b.kg], bud: [bud(a), bud(b)], R: [a.end ? crownOf(a.end.G, ulOf(t.art, t.ul).stem).R : 0, crownOf(b.end.G, ulOf(t.art, t.ul).stem).R], ws: [ws(a), ws(b)], li: [lightInOf(a.end.G), lightInOf(b.end.G)], mf: [a.grp[0].mf, b.grp[0].mf], r: b };
+};
+// in die Zukunft: Größe und Ertrag ohne Schnitt oder mit jährlichem Erhaltungsschnitt, Wetter aus dem Klimamodell
+const treeProject = (t, years, care) => {
+  let s = t.s, prev = []; const out = [];
+  for (let k = 0; k < years; k++) {
+    const y = st.year + k, tt = Object.assign({}, t, { s }), ev = [];
+    if (care) { const G = s.G; if (G[4].L > 0.3) ev.push({ t: 'cut', k: 'comp', g: 4, d: 50 }); ev.push({ t: 'cut', k: 'ws', g: -1, d: 50 }); G.forEach((g, i) => { if (g.d > 1 && i < 4) ev.push({ t: 'cut', k: 'inw', g: i, d: 52 }); if (g.fw > 6 && i > 0 && i < 4) ev.push({ t: 'cut', k: 'verj', g: i, d: 53 }); if (i > 0 && i < 4 && g.L * Math.sin(g.a * Math.PI / 180) > ulOf(t.art, t.ul).R * 0.85) ev.push({ t: 'cut', k: 'ableit', g: i, d: 54 }); if (s.age < 6 && i > 0 && i < 4 && g.a < 50) ev.push({ t: 'cut', k: 'bind', g: i, d: 140 }); }); ev.push({ t: 'cut', k: 'ws', g: -1, d: 185 }); ev.push({ t: 'thin', d: 0 }); }
+    const r0 = treeYear(tt, { y, wx: wxYear(y, GARD.loc), wxp: wxYear(y - 1, GARD.loc), ev: [], donors: [] });
+    if (care) { const th = ev.find((e) => e.t === 'thin'); th.d = r0.bloom + 45; }
+    const r = care ? treeYear(tt, { y, wx: wxYear(y, GARD.loc), wxp: wxYear(y - 1, GARD.loc), ev, prevEv: prev, donors: [] }) : r0;
+    const c = crownOf(r.end.G, ulOf(t.art, t.ul).stem); out.push({ y, H: c.H, R: c.R, kg: r.kg, r: c.r, cy: c.cy }); s = r.end; prev = ev;
+  }
+  return out;
+};
+// Jahreswechsel: Endzustand wird Startzustand
+const treesNewYear = () => { treesRun(true); GARD.trees.forEach((t) => { const r = TSIM[t.id]; if (r) t.s = JSON.parse(JSON.stringify(r.end)); }); tKey = ''; };
+// Vorschläge für den Schnitt, nach Dringlichkeit; jede Zeile: [Art, Gruppe, Grund]
+const pruneSuggest = (t, d) => {
+  const G = groupsAt(t, d), ul = ulOf(t.art, t.ul), out = [], wsT = Math.round(G.reduce((a, g) => a + g.ws, 0));
+  if (G[4] && G[4].L > 0.3) out.push(['comp', 4, 'Ein steiler Trieb macht der Mitte Konkurrenz: die Krone wird dicht und hoch']);
+  if (wsT >= 1) out.push(['ws', -1, wsT + ' Wasserschoss' + (wsT > 1 ? 'e' : '') + ' im Baum']);
+  G.forEach((g, i) => { if (i < 4 && g.L > 0.2 && g.d > 1.05) out.push(['inw', i, grpName(g, i) + ' ist zu dicht']); });
+  G.forEach((g, i) => { if (i > 0 && i < 4 && g.L > 0.2 && g.fw > 6.5) out.push(['verj', i, grpName(g, i) + ': Fruchtholz ' + Math.round(g.fw) + ' Jahre alt, die Früchte werden klein']); });
+  G.forEach((g, i) => {
+    if (!(i > 0 && i < 4 && g.L > 0.3)) return; const a = g.a * Math.PI / 180, az = g.az * Math.PI / 180, hx = g.L * Math.sin(a), tx = t.x + Math.sin(az) * hx, tz = t.z - Math.cos(az) * hx;
+    const over = BEDS.find((b) => Math.abs(tx - b.x) < b.w / 2 + 0.1 && Math.abs(tz - b.z) < b.d / 2 + 0.1);
+    if (over) out.push(['ableit', i, grpName(g, i) + ' ragt über Beet ' + over.id + ' und nimmt ihm Licht']);
+    else if (hx > ul.R * 0.9) out.push(['ableit', i, grpName(g, i) + ' wird für die Unterlage zu lang']);
+  });
+  G.forEach((g, i) => { if (i > 0 && i < 4 && g.L > 0.2 && g.a < 45 && t.s.age < 8) out.push(['bind', i, grpName(g, i) + ' steht steil (' + Math.round(g.a) + '°): wächst stark und blüht wenig']); });
+  return out;
+};
+// Schnittzeit je Art und Jahreszeit
+const cutOk = (t, k, d) => {
+  const r = TSIM[t.id], bb = r ? r.bb : 90, sp = OBST[t.art], hEnd = r ? Math.max(...r.grp.map((q) => q.hw[1])) : 210;
+  if (k === 'bind') return d >= 100 && d <= 235 ? '' : 'Binden geht von April bis August, wenn die Äste biegsam sind';
+  if (sp.cut === 'ernte') return d >= hEnd - 5 && d <= hEnd + 45 ? '' : (k === 'ws' && d >= 150 && d <= 235 ? '' : 'Sauerkirschen schneidet man direkt nach der Ernte: dann heilen die Wunden schnell, Monilia und Bleiglanz haben es schwer');
+  if (k === 'ws' || k === 'inw' || k === 'ableit') return (d < bb + 5 || d >= 300 || (d >= 160 && d <= 235)) ? '' : 'Schnittzeit: Winter (November bis März) oder Sommer (Mitte Juni bis August)';
+  return d < bb + 5 || d >= 300 ? '' : 'Diesen Schnitt macht man im Winter, wenn der Baum ohne Laub ist';
+};
+// Aufgaben für die Bäume; act: 'T:Art:Gruppe:Sorte/Schnitt', tr: Baum
+const treeTasks = (d) => {
+  const out = [], y = st.year;
+  if (!GARD.hotel && d >= 40 && d <= 95 && GARD.trees.some((t) => OBST[t.art].neigh < 1)) out.push({ a: 40, e: 95, b: -1, tr: GARD.trees[0].id, act: 'T:hotel', t: 'Nisthilfe für Mauerbienen aufhängen: sie bestäuben Obstblüten schon ab etwa 10 °C' });
+  if (!GARD.nest && GARD.trees.some((t) => OBST[t.art].wick) && ((d >= 280 && d <= 340) || (d >= 30 && d <= 75))) out.push({ a: d, e: d, b: -1, tr: GARD.trees.find((t) => OBST[t.art].wick).id, act: 'T:nest', t: 'Meisenkasten aufhängen: Meisen fressen viele Wicklerraupen' });
+  GARD.trees.forEach((t) => {
+    const r = TSIM[t.id]; if (!r) return; const sp = OBST[t.art], nm = treeShort(t), ev = tactsOf(t.id, y), has = (k, a0, a1) => ev.some((e) => e.t === k && e.d >= a0 && e.d <= a1), G = groupsAt(t, d), ul = ulOf(t.art, t.ul);
+    // Schnitt
+    const sug = pruneSuggest(t, d).filter(([k]) => !cutOk(t, k, d));
+    const winterCut = sp.cut === 'winter' && (d <= Math.min(80, r.bb) || d >= 315), afterHarvest = sp.cut === 'ernte' && !cutOk(t, 'verj', d);
+    if (winterCut || afterHarvest) sug.filter(([k]) => k !== 'bind').slice(0, 2).forEach(([k, g, why]) => out.push({ a: d, e: d, b: -1, tr: t.id, act: 'T:cut:' + g + ':' + k, t: nm + ': ' + CUTK[k][0] + (g >= 0 ? ' (' + grpName(G[g], g) + ')' : '') + '. ' + why }));
+    if (d >= 165 && d <= 215 && sp.cut === 'winter') { const ws = G.reduce((a, g) => a + g.ws, 0); if (ws >= 2) out.push({ a: 165, e: 215, b: -1, tr: t.id, act: 'T:cut:-1:ws', t: nm + ': Wasserschosse ausreißen (Junischnitt), dann treiben sie kaum nach' }); }
+    if (d >= 120 && d <= 200 && t.s.age < 8) { const st2 = sug.find(([k]) => k === 'bind'); if (st2) out.push({ a: 120, e: 200, b: -1, tr: t.id, act: 'T:cut:' + st2[1] + ':bind', t: nm + ': ' + grpName(G[st2[1]], st2[1]) + ' flacher binden, dann trägt er früher' }); }
+    // Reiser und Veredeln
+    const sc = scionsFor(y, d), gsorts = gardenSorts(), missing = (OSORT[t.art] || []).find((v) => v.pl === 2 && !gsorts[v.id] && v.sc < 0.3 && Math.abs(v.bl - sortOf(t.art, t.v).bl) <= 4);
+    const needPol = sortOf(t.art, t.v).sf < 1 && !(r.donor[0] || []).length;
+    if (needPol && missing && d >= 20 && d <= 70 && !sc[missing.id]) out.push({ a: 20, e: 70, b: -1, tr: t.id, act: 'T:reiser:-1:' + missing.id, t: 'Reiserbörse: Edelreiser von ‚' + missing.n + '‘ holen. Guter Pollenspender für ' + nm + (sortOf(t.art, t.v).pl === 3 ? ', der als triploide Sorte selbst keinen Pollen gibt' : '') });
+    const sv = Object.keys(sc).find((v) => sc[v] === 'winter' && sortArt(v) === t.art && !t.s.G.some((g) => g.v === v) && !ev.some((e) => e.t === 'graft' && e.v === v));
+    if (sv && d >= Math.max(95, r.bb + 4) && d <= 145) { const gi = [1, 2, 3].sort((a, b) => G[b].fw - G[a].fw)[0]; out.push({ a: Math.max(95, r.bb + 4), e: 145, b: -1, tr: t.id, act: 'T:graft:' + gi + ':' + sv + ':rind', t: nm + ': ' + grpName(G[gi], gi) + ' mit ‚' + sortOf(t.art, sv).n + '‘ umveredeln (Rindenpfropfen, die Rinde löst sich jetzt)' }); }
+    // Frost in der Blüte
+    if (d >= r.bb && d <= r.bloom + 10) { const h = frostHorizon(d); for (let q = d; q <= Math.min(r.bloom + 10, d + h); q++) { if (WX.tmin[q] >= -1.5) continue; const small = r.geo.H[q] <= 2.8; if (!ev.some((e) => e.t === 'fleeceT' && q >= e.d && q - e.d < 5)) out.push(small ? { b: -1, tr: t.id, act: 'T:fleeceT', n: true, t: nm + ': Frost bis ' + Math.round(WX.tmin[q]).toString().replace('-', '−') + ' °C in der Nacht zum ' + fmt(q) + ', mitten in der Blüte. Vlies über den kleinen Baum' } : { b: -1, tr: t.id, t: nm + ': Frost in der Nacht zum ' + fmt(q) + ' trifft die Blüte. Ein großer Baum lässt sich kaum schützen', n: true }); break; } }
+    // Ausdünnen nach dem Junifruchtfall
+    const over = r.grp.some((q) => q.fp - 0.35 * Math.max(0, q.fp - 1) - 0.08 * q.fp > 0.95);
+    if (over && r.thinned == null && d >= r.bloom + 38 && d <= r.bloom + 62) out.push({ a: r.bloom + 38, e: r.bloom + 62, b: -1, tr: t.id, act: 'T:thin', n: true, t: nm + ' trägt zu viel: auf eine Frucht je Büschel ausdünnen, eine Handbreit Abstand. Größere Früchte, und nächstes Jahr blüht er wieder' });
+    // Wickler
+    if (sp.wick && !r.band && d >= 160 && d <= 190) out.push({ a: 160, e: 190, b: -1, tr: t.id, act: 'T:band', t: nm + ': Wellpappgürtel um den Stamm, darin verpuppen sich die Raupen des ' + sp.wick + 's' });
+    if (sp.wick && r.wick > 0.05 && d >= 185 && d <= 245) out.push({ a: 185, e: 245, b: -1, tr: t.id, act: 'T:fall', t: nm + ': Fallobst aufsammeln, darin stecken Wicklerraupen' });
+    // Wasser
+    if (d >= 110 && d <= 270 && r.ws[d] < 0.5 && !ev.some((e) => e.t === 'waterT' && e.d <= d && e.d > d - 6)) out.push({ b: -1, tr: t.id, act: 'T:waterT', n: true, t: nm + ' hat Durst' + (t.s.age < 3 ? ' (frisch gepflanzt, Wurzeln noch klein)' : ul.id === 'm9' ? ' (M9 wurzelt flach)' : '') + ': 100 l auf die Baumscheibe' });
+    // Monilia an Kirschen
+    if (sp.mon === 'bluete' && r.grp.some((q) => q.mon > 0.03) && !has('monilia', r.bloom, 366) && d >= r.bloom + 10 && d <= r.bloom + 45) out.push({ a: r.bloom + 10, e: r.bloom + 45, b: -1, tr: t.id, act: 'T:monilia', n: true, t: nm + ': Monilia-Spitzendürre. Welke Triebspitzen bis ins gesunde Holz zurückschneiden' });
+    // Ernte
+    const byV = {}; r.grp.forEach((q) => { const o = byV[q.v] || (byV[q.v] = { v: q.v, kg: 0, hw: [q.hw[0], q.hw[1]] }); o.kg += q.kg; o.hw = [Math.min(o.hw[0], q.hw[0]), Math.max(o.hw[1], q.hw[1])]; });
+    Object.values(byV).forEach((q) => { if (q.kg > 0.2) { const v = sortOf(t.art, q.v); out.push({ a: q.hw[0], e: q.hw[1], b: -1, tr: t.id, t: OBST[t.art].pl + ' ‚' + v.n + '‘ pflücken' + (t.art === 'apfel' || t.art === 'birne' ? ': reif, wenn sich der Stiel mit einer Drehung löst' : '') + (v.lager ? ' · Lager: ' + v.lager : '') }); } });
+    // Laub und Fruchtmumien
+    if (sp.scab && r.Sleaf > 0.03 && d >= 300 && d <= 350 && !has('rake', 280, 366)) out.push({ a: 300, e: 350, b: -1, tr: t.id, act: 'T:rake', t: nm + ': schorfiges Laub zusammenrechen und abdecken. Darin reifen im Frühjahr die Sporen' });
+    if (sp.mon === 'frucht' && r.monF > 0.03 && (d >= 330 || d <= 60) && !has('mumien', 1, 366)) out.push({ a: d, e: d, b: -1, tr: t.id, act: 'T:mumien', t: nm + ': Fruchtmumien aus dem Baum holen, sie tragen Monilia ins nächste Jahr' });
+  });
+  return out;
+};
+// Ist ein Eingriff heute möglich? '' = ja, sonst der Grund (gilt für beide Modi, geprüft im Befehl)
+const treeCan = (t, tr, o, d) => {
+  if (t === 'reiser') { if (!sortArt(o.v)) return 'unbekannte Sorte'; if (!((d >= 330) || d <= 80)) return 'Edelreiser schneidet man im Winter, wenn sie ruhen (Dezember bis März)'; if (tr === 'boerse') return d >= 15 && d <= 80 ? '' : 'Reiserbörsen gibt es von Mitte Januar bis März'; const tt = treeById(tr); return tt && tt.s.G.some((g) => g.v === o.v && g.L > 0.2) ? '' : 'Dieser Baum trägt die Sorte nicht'; }
+  const tree = treeById(tr); if (!tree) return 'kein Baum'; const r = TSIM[tr], bb = r ? r.bb : 90, bl = r ? r.bloom : 120, sp = OBST[tree.art];
+  if (t === 'cut') { if (!CUTK[o.k]) return 'unbekannter Schnitt'; const G = groupsAt(tree, d); if (o.k === 'comp' && !(G[4] && G[4].L > 0.3)) return 'kein Konkurrenztrieb'; if (o.k === 'ws' && !G.some((g, i) => (o.g == null || o.g < 0 || o.g === i) && g.ws >= 0.5)) return 'keine Wasserschosse'; if (o.k !== 'ws' && o.k !== 'comp' && !(G[o.g] && G[o.g].L > 0.2)) return 'Ast fehlt'; if (o.k === 'bind' && !(o.g > 0 && o.g < 4)) return 'nur Leitäste'; return cutOk(tree, o.k, d); }
+  if (t === 'thin') return d >= bl + 20 && d <= bl + 85 ? (r && r.thinned != null ? 'schon ausgedünnt' : '') : 'Ausdünnen geht von etwa drei bis zwölf Wochen nach der Blüte';
+  if (t === 'fleeceT') return d >= bb - 5 && d <= bl + 10 ? '' : 'Vlies hilft nur in der Blüte';
+  if (t === 'band') return sp.wick ? (d >= 140 && d <= 215 ? '' : 'Wellpappgürtel legt man im Juni an') : 'kein Wickler an dieser Art';
+  if (t === 'fall') return sp.wick && d >= 160 && d <= 260 ? '' : 'jetzt liegt kein Fallobst';
+  if (t === 'rake') return sp.scab ? (d >= 280 || d < bb ? '' : 'Laub harkt man im Herbst und Winter') : 'kein Schorf an dieser Art';
+  if (t === 'mumien') return sp.mon === 'frucht' && (d >= 300 || d <= 90) ? '' : 'Fruchtmumien holt man im Winter heraus';
+  if (t === 'monilia') return sp.mon === 'bluete' && d > bl && d <= bl + 60 ? '' : 'nur nach der Blüte, bei Monilia';
+  if (t === 'waterT') return d >= 80 && d <= 300 ? '' : 'im Winter braucht der Baum kein Wasser';
+  if (t === 'graft') {
+    const m = GRAFTM[o.k], g = tree.s.G[o.g], v = sortOf(tree.art, o.v); if (!m || !g || o.g < 0 || !v || v.id !== o.v) return 'unvollständig'; if (sortArt(o.v) !== tree.art) return 'nur dieselbe Obstart lässt sich aufveredeln';
+    const w = graftWin(o.k, bb); if (d < w[0] || d > w[1]) return m[0] + ': ' + m[2];
+    const G = groupsAt(tree, d); if (G[o.g].L < 0.2) return 'Ast fehlt'; if (G[o.g].v === o.v) return 'Der Ast trägt die Sorte schon';
+    if (o.k === 'kop' && !(G[o.g].ws >= 0.5 || tree.s.age <= 4)) return 'Kopulation braucht einen jungen, bleistiftdicken Trieb. An diesem Ast gibt es keinen; Rindenpfropfen geht auch an dicken Ästen';
+    const sc = scionsFor(st.year, d); if (o.k === 'oku') return gardenSorts()[o.v] || sc[o.v] ? '' : 'Für die Okulation braucht es frische Triebe der Sorte, aus dem eigenen Garten oder vom Nachbarn';
+    return sc[o.v] === 'winter' ? '' : 'Erst im Winter Edelreiser von ‚' + v.n + '‘ schneiden und kühl lagern';
+  }
+  return '';
+};
 // ---------- Zustand ----------
 // Figur im Cozy-Modus: nur Aussehen, kein Einfluss auf das Modell
 const CHR = {
@@ -1132,7 +1588,7 @@ const sanChr = (o) => {
   r.pants = CHR.pants.includes(o.pants) ? o.pants : CHR0.pants; r.hat = CHR.hat.includes(o.hat) ? o.hat : CHR0.hat;
   return r;
 };
-const S0 = { lvl: 'garden', bed: 0, close: false, day: TODAY, year: Y0, speed: 1 / 60, az: 45, el: 30, ppm: 0, tx: 0, ty: 0.3, tz: -0.1, sel: 2, roots: false, sun: false, soil: false, water: false, health: false, edit: false, gedit: false, seen: TODAY, seenY: Y0, hour: 17, snap: true, strip: true, hedgehog: false, realCal: false, vpick: {}, done: {}, tour: 0, yrs: {}, goals: {}, seeds: {}, brush: null, mode: 'plan', chr: null };
+const S0 = { lvl: 'garden', bed: 0, close: false, day: TODAY, year: Y0, speed: 1 / 60, az: 45, el: 30, ppm: 0, tx: 0, ty: 0.3, tz: -0.1, sel: 2, roots: false, sun: false, soil: false, water: false, health: false, edit: false, gedit: false, seen: TODAY, seenY: Y0, hour: 17, snap: true, strip: true, hedgehog: false, realCal: false, vpick: {}, done: {}, reiser: {}, tour: 0, yrs: {}, goals: {}, seeds: {}, brush: null, mode: 'plan', chr: null };
 const st = Object.assign({}, S0, HOT.st || {});
 setCalendar(st.realCal);
 let JOUR = (HOT.jour || []).slice();
@@ -1151,8 +1607,8 @@ const loadSaved = () => {
     (sv.cuts || []).forEach((c, k) => { if (cells[k] && Array.isArray(c)) cells[k].cut = c; });
     ACTS = (sv.compost || []).map((e) => ({ t: 'comp', b: OLDID[e.b], d: e.d, y: Y0 })).concat((sv.watering || []).map((e) => ({ t: 'water', b: OLDID[e.b], d: e.d, mm: e.mm || 10, y: Y0 })));
   } else {
-    GARD = sv.gard; buildModel(); ACTS = sv.acts || []; CARRY = sv.carry || {}; HIST = sv.hist || {}; JOUR = sv.jour || [];
-    ['year', 'seenY', 'hedgehog', 'tour', 'yrs', 'goals', 'seeds', 'hour', 'realCal', 'done', 'vpick', 'rotNext', 'heap0', 'wheelMin', 'mode', 'chr'].forEach((k) => { if (sv.st && sv.st[k] != null) st[k] = sv.st[k]; });
+    GARD = sv.gard; buildModel(); ACTS = sv.acts || []; TACTS = sv.tacts || []; CARRY = sv.carry || {}; HIST = sv.hist || {}; JOUR = sv.jour || [];
+    ['year', 'seenY', 'hedgehog', 'tour', 'yrs', 'goals', 'seeds', 'hour', 'realCal', 'done', 'vpick', 'rotNext', 'heap0', 'wheelMin', 'mode', 'chr', 'reiser'].forEach((k) => { if (sv.st && sv.st[k] != null) st[k] = sv.st[k]; });
   }
   autoWater = sv.autoWater !== false;
   st.speed = sv.speed != null ? sv.speed : st.speed; st.seen = sv.seen || sv.day || TODAY;
@@ -1170,6 +1626,8 @@ const loadSaved = () => {
 const sanData = () => {
   const okB = (b) => typeof b === 'string' && /^[A-Za-z0-9]{1,5}$/.test(b);
   ACTS = (Array.isArray(ACTS) ? ACTS : []).filter((e) => e && ['comp', 'water', 'leaf', 'slug', 'fleece', 'spray', 'turn'].includes(e.t) && okB(e.b) && Number.isFinite(+e.d)).map((e) => ({ t: e.t, b: e.b, d: +e.d, y: Math.round(fin(e.y, 2000, 2200, Y0)), mm: e.mm != null ? fin(e.mm, 1, 60, 10) : undefined }));
+  // Eingriffe an Obstbäumen: bekannte Art, Baum, Tag, Astgruppe, Schnitt- oder Veredlungsart, Sorte
+  TACTS = (Array.isArray(TACTS) ? TACTS : []).filter((e) => e && TACT_T.includes(e.t) && typeof e.tr === 'string' && /^(O[0-9]{1,3}|boerse)$/.test(e.tr) && Number.isFinite(+e.d)).map((e) => { const o = { t: e.t, tr: e.tr, d: Math.round(fin(e.d, 1, 366, 1)), y: Math.round(fin(e.y, 2000, 2200, Y0)) }; if (e.g != null) o.g = Math.round(fin(e.g, -1, 4, -1)); if (typeof e.k === 'string' && (CUTK[e.k] || GRAFTM[e.k])) o.k = e.k; if (typeof e.v === 'string' && sortArt(e.v)) o.v = e.v; return o; }).filter((e) => (e.t !== 'cut' || e.k) && (e.t !== 'graft' || (e.k && e.v && e.g >= 0)) && (e.t !== 'reiser' || e.v)).slice(-600);
   JOUR = (Array.isArray(JOUR) ? JOUR : []).filter((j) => j && ['harvest', 'work', 'note'].includes(j.t) && Number.isFinite(+j.d)).map((j) => ({ t: j.t, d: Math.round(fin(j.d, 1, 366, 1)), y: Math.round(fin(j.y, 2000, 2200, Y0)), b: okB(j.b) ? j.b : undefined, k: CROP[j.k] ? j.k : undefined, kg: j.kg != null ? fin(j.kg, 0, 1000, 0) : undefined, txt: j.txt != null ? String(j.txt).slice(0, 300) : undefined })).filter((j) => j.t !== 'harvest' || j.k);
   const C2 = {}, H2 = {}, okK = (k) => /^[A-Za-z0-9]{1,5}:\d{1,2},\d{1,2}$/.test(k);
   if (CARRY && typeof CARRY === 'object') Object.entries(CARRY).forEach(([k, v]) => { if (okK(k) && Array.isArray(v)) C2[k] = [Math.round(fin(v[0], 2000, 2200, Y0)), fin(v[1], 0, 300, 0)]; });
@@ -1181,7 +1639,8 @@ const sanData = () => {
   // Ansicht, nicht Modell: Modus und Figur ändern nichts an der Simulation
   st.mode = st.mode === 'cozy' ? 'cozy' : 'plan'; st.chr = sanChr(st.chr);
   Object.keys(REALWX).forEach((k) => { const o = REALWX[k], arr = (a) => (Array.isArray(a) ? a.slice(0, 366).map((v) => (v == null || !Number.isFinite(+v) ? null : Math.max(-60, Math.min(500, +v)))) : []); if (!/^[a-z]{2,12}\d{4}$/.test(k) || !o || typeof o !== 'object') { delete REALWX[k]; return; } REALWX[k] = { rain: arr(o.rain), tmax: arr(o.tmax), tmin: arr(o.tmin), et0: arr(o.et0), hum: arr(o.hum), to: Math.round(fin(o.to, 0, 366, 0)), fc: Math.round(fin(o.fc, 0, 366, 0)) }; });
-  ['yrs', 'goals', 'seeds', 'done', 'vpick'].forEach((k) => { if (!st[k] || typeof st[k] !== 'object' || Array.isArray(st[k])) st[k] = {}; });
+  if (st.reiser && typeof st.reiser === 'object') Object.keys(st.reiser).forEach((k) => { if (!sortArt(k)) delete st.reiser[k]; else st.reiser[k] = Math.round(fin(st.reiser[k], 2000, 2200, Y0)); });
+  ['yrs', 'goals', 'seeds', 'done', 'vpick', 'reiser'].forEach((k) => { if (!st[k] || typeof st[k] !== 'object' || Array.isArray(st[k])) st[k] = {}; });
   Object.keys(st.seeds).forEach((k) => { if (!CROP[k]) delete st.seeds[k]; });
   if (st.rotNext && (typeof st.rotNext !== 'object' || Object.entries(st.rotNext).some(([a, b]) => !/^[A-Za-z0-9]{1,5}$/.test(a) || typeof b !== 'string' || !/^[A-Za-z0-9]{1,5}$/.test(b)))) st.rotNext = null;
   st.heap0 = Array.isArray(st.heap0) && st.heap0.length === 3 ? [Math.round(fin(st.heap0[0], 2000, 2200, Y0)), fin(st.heap0[1], 0, 5000, 160), fin(st.heap0[2], 0, 5000, 90)] : null;
@@ -1190,10 +1649,10 @@ const sanData = () => {
 };
 loadSaved(); sanData();
 LAT = locNow().lat * Math.PI / 180; WX = genWX(st.year, GARD.loc);
-const snapState = () => ({ st: Object.assign({}, st, { edit: false, gedit: false }), gard: packGarden(), acts: ACTS, autoWater, carry: CARRY, hist: HIST, jour: JOUR, realwx: REALWX });
+const snapState = () => ({ st: Object.assign({}, st, { edit: false, gedit: false }), gard: packGarden(), acts: ACTS, tacts: TACTS, autoWater, carry: CARRY, hist: HIST, jour: JOUR, realwx: REALWX });
 const save = () => {
   if (!store) return;
-  try { const s = snapState(); store.setItem(SKEY, JSON.stringify({ v: 2, t: Date.now(), day: st.day, speed: st.speed, seen: st.seen, autoWater, gard: s.gard, acts: ACTS, carry: CARRY, hist: HIST, jour: JOUR, st: { year: st.year, seenY: st.seenY, realCal: st.realCal, done: st.done, vpick: st.vpick, rotNext: st.rotNext, heap0: st.heap0, wheelMin: !!st.wheelMin, mode: st.mode, chr: st.chr, hedgehog: st.hedgehog, tour: st.tour, yrs: st.yrs, goals: st.goals, seeds: st.seeds, hour: st.hour } })); } catch (e) { /* voll oder gesperrt */ }
+  try { const s = snapState(); store.setItem(SKEY, JSON.stringify({ v: 2, t: Date.now(), day: st.day, speed: st.speed, seen: st.seen, autoWater, gard: s.gard, acts: ACTS, tacts: TACTS, carry: CARRY, hist: HIST, jour: JOUR, st: { year: st.year, seenY: st.seenY, realCal: st.realCal, done: st.done, vpick: st.vpick, rotNext: st.rotNext, heap0: st.heap0, wheelMin: !!st.wheelMin, mode: st.mode, chr: st.chr, hedgehog: st.hedgehog, tour: st.tour, yrs: st.yrs, goals: st.goals, seeds: st.seeds, reiser: st.reiser, hour: st.hour } })); } catch (e) { /* voll oder gesperrt */ }
 };
 window.claude?.hot?.snapshot?.(snapState);
 let cutVer = 0;
@@ -1334,19 +1793,59 @@ const buildGround = () => {
 const woodCv = (() => { const c = document.createElement('canvas'); c.width = 512; c.height = 128; const g = c.getContext('2d'); ['#c99f72', '#bf9468', '#c6996c'].forEach((col, q) => { g.fillStyle = col; g.fillRect(0, q * 43, 512, 43); g.fillStyle = 'rgba(80,50,25,0.35)'; g.fillRect(0, q * 43 + 41, 512, 2); }); g.strokeStyle = 'rgba(120,80,40,0.18)'; for (let q = 0; q < 14; q++) { g.beginPath(); const y = 6 + q * 9; g.moveTo(0, y); g.bezierCurveTo(140, y + 4, 300, y - 4, 512, y + 2); g.stroke(); } return c; })();
 const woodT = new THREE.CanvasTexture(woodCv); woodT.wrapS = THREE.RepeatWrapping;
 const wallM = lam(0xffffff, { map: woodT }), wallTopM = lam(0xd9b88a);
-// Requisiten: Apfelbaum, Kompost, Regentonne
+// Requisiten: Obstbäume, Kompost, Regentonne
 const propsG = new THREE.Group(); scene.add(propsG);
-const TREE = { x: GARD.tree.x, z: GARD.tree.z, cy: TCY, r: TR };
-const treeG = new THREE.Group(); treeG.position.set(TREE.x, 0, TREE.z); propsG.add(treeG);
-const barkM = lam(0x8a6a4e);
-const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.14, 1.65, 10), barkM); trunk.position.y = 0.82; treeG.add(trunk);
-const crownM = new THREE.MeshPhongMaterial({ color: 0x6e9e58, flatShading: true, shininess: 0, specular: 0x000000 });
-const crown = new THREE.Group(); crown.position.y = TREE.cy; treeG.add(crown);
-[[0, 0, 0, 0.84], [0.5, -0.16, 0.3, 0.62], [-0.48, -0.1, -0.26, 0.64], [0.1, 0.38, -0.1, 0.6], [-0.18, -0.22, 0.46, 0.55]].forEach(([x, y, z, r]) => { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 1), crownM); m.position.set(x, y, z); crown.add(m); });
-const branches = new THREE.Group(); branches.position.y = 1.6; treeG.add(branches);
-[[0.5, 0.2, 0.9], [-0.55, -0.3, 0.85], [0.1, 0.6, 1.0], [-0.2, -0.7, 0.8], [0.0, 0.0, 1.1]].forEach(([ax, az, l]) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.05, l, 6), barkM); m.position.set(ax * l * 0.45, l * 0.42, az * l * 0.45); m.rotation.set(az * 0.9, 0, -ax * 0.9); branches.add(m); });
-const appleM = lam(0xd8402e); const apples = new THREE.Group(); crown.add(apples);
-seed = 31; for (let q = 0; q < 14; q++) { const th = rnd() * Math.PI * 2, ph = 0.3 + rnd() * 1.6, v = new THREE.Vector3(Math.cos(th) * Math.sin(ph), Math.cos(ph) * 0.8, Math.sin(th) * Math.sin(ph)).multiplyScalar(0.9); const m = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), appleM); m.position.copy(v); apples.add(m); }
+// Obstbäume: je Baum Stamm, Äste, Laubballen, Wasserschosse und Früchte, gebaut aus den Astgruppen des Modells
+const unitCyl = new THREE.CylinderGeometry(0.55, 1, 1, 7); unitCyl.translate(0, 0.5, 0);
+const unitBall = new THREE.IcosahedronGeometry(1, 1), unitFruit = new THREE.SphereGeometry(1, 8, 6);
+const treesG = new THREE.Group(); propsG.add(treesG);
+const TREES3 = {};
+const UP = new THREE.Vector3(0, 1, 0);
+const stick = (m, from, dir, len, r) => { const o = new THREE.Mesh(unitCyl, m); o.position.copy(from); o.scale.set(r, len, r); o.quaternion.setFromUnitVectors(UP, dir.clone().normalize()); return o; };
+const gDir = (g) => { const a = g.a * Math.PI / 180, az = g.az * Math.PI / 180; return new THREE.Vector3(Math.sin(a) * Math.sin(az), Math.cos(a), -Math.sin(a) * Math.cos(az)); };
+const buildTree3 = (t, G) => {
+  let T = TREES3[t.id];
+  if (!T) { T = TREES3[t.id] = { g: new THREE.Group(), barkM: lam(0x8a6a4e), wsM: lam(0x9c9a52), crownM: new THREE.MeshPhongMaterial({ color: 0x6e9e58, flatShading: true, shininess: 0, specular: 0x000000 }), fruitM: lam(0xd8402e), shadow: new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: 0x2a2620, transparent: true, opacity: 0.22, depthWrite: false })), key: '' }; T.shadow.rotation.x = -Math.PI / 2; T.shadow.position.y = 0.005; T.shadow.visible = false; scene.add(T.shadow); T.g.userData.tree = t.id; treesG.add(T.g); T.fade = 1; }
+  const ul = ulOf(t.art, t.ul), stem = ul.stem, key = JSON.stringify([G.map((g) => [Math.round(g.L * 20), Math.round(g.a / 3), Math.round(g.d * 10), Math.round(g.ws), g.az]), stem, t.s.age, ul.pfahl, GARD.nest && GARD.trees.find((q) => OBST[q.art].wick) === t]);
+  T.g.position.set(t.x, 0, t.z); T.t = t;
+  if (key === T.key) return T; T.key = key;
+  while (T.g.children.length) T.g.remove(T.g.children[0]);
+  const age = t.s.age, rT = Math.min(0.16, 0.035 + 0.009 * age), base = new THREE.Vector3(0, stem, 0);
+  T.g.add(stick(T.barkM, new THREE.Vector3(0, 0, 0), UP, stem + 0.12, rT));
+  T.balls = []; T.fruits = []; T.ws = [];
+  seed = 97 + (+t.id.slice(1)) * 13;
+  G.forEach((g, i) => {
+    if (g.L <= 0.03) return; const dir = gDir(g), r = Math.max(0.012, rT * (i === 0 ? 0.7 : i === 4 ? 0.45 : 0.55) * Math.min(1, 0.4 + g.L));
+    T.g.add(stick(T.barkM, base, dir, g.L, r));
+    const sz = (0.16 + 0.2 * Math.min(1.6, g.d)) * Math.min(1, 0.45 + g.L / 1.4);
+    [0.55, 0.98].forEach((f, q) => { const m = new THREE.Mesh(unitBall, T.crownM), p = base.clone().add(dir.clone().multiplyScalar(g.L * f)); m.position.copy(p); m.scale.setScalar(sz * (q ? 1 : 1.12) * (i === 0 ? 0.9 : 1)); m.userData.s = m.scale.x; T.g.add(m); T.balls.push(m); });
+    for (let k = 0; k < Math.min(Math.round(g.ws), 4); k++) { const p = base.clone().add(dir.clone().multiplyScalar(g.L * (0.35 + 0.15 * k))); const w = stick(T.wsM, p, new THREE.Vector3((rnd() - 0.5) * 0.15, 1, (rnd() - 0.5) * 0.15), 0.32 + 0.1 * (k % 2) + 0.04 * g.ws, 0.012); T.g.add(w); T.ws.push(w); }
+  });
+  if (age < 3 || ul.pfahl) { const p = stick(lam(0xb08a5c), new THREE.Vector3(0.09, 0, 0.04), UP, stem + 0.45, 0.018); T.g.add(p); }
+  if (GARD.nest && GARD.trees.find((q) => OBST[q.art].wick) === t) { const nb = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.2, 0.12), lam(0x9c6a3a)); nb.position.set(0, stem * 0.8, -rT - 0.06); T.g.add(nb); }
+  // Früchte auf der Unterseite der Laubballen
+  const sp = OBST[t.art], fr = t.art === 'kirsche' ? 0.026 : t.art === 'zwetschge' ? 0.036 : 0.052;
+  for (let q = 0; q < 36 && T.balls.length; q++) { const b = T.balls[(q * 7) % T.balls.length], th = rnd() * Math.PI * 2, ph = 1.2 + rnd() * 1.4, v = new THREE.Vector3(Math.cos(th) * Math.sin(ph), Math.cos(ph), Math.sin(th) * Math.sin(ph)).multiplyScalar(b.userData.s * 0.95); const m = new THREE.Mesh(unitFruit, T.fruitM); m.position.copy(b.position).add(v); m.scale.set(fr, fr * (t.art === 'birne' ? 1.3 : 1), fr); m.userData.s = fr; T.g.add(m); T.fruits.push(m); }
+  T.sp = sp;
+  return T;
+};
+const dropTrees3 = () => { Object.keys(TREES3).forEach((id) => { if (!GARD.trees.some((t) => t.id === id)) { treesG.remove(TREES3[id].g); scene.remove(TREES3[id].shadow); delete TREES3[id]; } }); };
+// Aussehen am Tag: kahl, Austrieb, Blüte, Laub, Schorf, Herbstfarben, Früchte vom Ansatz bis zur Ernte
+const treeLook3 = (t, d) => {
+  const T = TREES3[t.id], r = TSIM[t.id]; if (!T || !r) return null;
+  const q = Math.max(1, Math.min(366, Math.floor(d))), lf = r.leaf[q], sp = OBST[t.art];
+  let col = '#6e9e58', sc = 0;
+  if (q >= r.bloom - 3 && q <= r.bloom + 7 && r.grp.some((g) => g.surv > 0.05)) { col = lerpC('#9cbf6a', sp.blos, SS(r.bloom - 6, r.bloom - 1, q) * (1 - SS(r.bloom + 4, r.bloom + 8, q))); sc = Math.max(0.7, lf); }
+  else if (lf > 0.01) { col = q < 200 ? lerpC('#a9cf7a', '#6e9e58', SS(r.bloom, r.bloom + 30, q)) : q > 280 ? lerpC('#cf9f45', '#bd7238', 1 - lf) : '#6e9e58'; if (r.scab[q] > 0.12 && q > 160) col = lerpC(col, '#7f7a3c', Math.min(0.6, r.scab[q])); sc = 0.55 + 0.45 * lf; }
+  T.crownM.color.set(col); T.balls.forEach((b) => { b.visible = sc > 0.01; b.scale.setScalar(b.userData.s * sc); });
+  // Früchte
+  let n = 0, ripe = 0; r.grp.forEach((g) => { if (q < r.bloom + 25 || q > g.hw[1]) return; const left = 1 - cl01((q - g.hw[0]) / Math.max(1, g.hw[1] - g.hw[0])); n += g.n * left; ripe = Math.max(ripe, SS(g.hw[0] - 30, g.hw[0], q)); });
+  const show = n > 0 ? Math.min(36, Math.max(1, Math.round(n > 36 ? 12 + Math.sqrt(n) : n))) : 0, grow = SS(r.bloom + 25, r.bloom + 25 + 0.7 * (r.grp[0].hw[0] - r.bloom - 25), q);
+  T.fruitM.color.set(lerpC(sp.unripe, sp.col, ripe));
+  T.fruits.forEach((m, i) => { m.visible = i < show; const s2 = m.userData.s * (0.35 + 0.65 * grow); m.scale.set(s2, s2 * (t.art === 'birne' ? 1.3 : 1), s2); });
+  T.ws.forEach((w) => { w.visible = true; });
+  const g = treeGeoAt(t, q); return { x: t.x, z: t.z, cy: g.cy, r: g.r * (lf > 0.02 ? 0.75 + 0.25 * lf : 0), H: g.H, T };
+};
 const compM = lam(0xffffff, { map: woodT }), heap = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.65, 0.85), [compM, compM, lam(0x5a4331), compM, compM, compM]); heap.position.set(GARD.heap.x, 0.325, GARD.heap.z); propsG.add(heap);
 // Füllstand: ein Hügel über dem Kasten, frisch grünbraun, reif fast schwarz
 const heapMound = new THREE.Mesh(new THREE.SphereGeometry(0.36, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshLambertMaterial({ color: 0x6b5a34 })); heapMound.position.set(0, 0.325, 0); heap.add(heapMound);
@@ -1359,14 +1858,10 @@ const roofGeo = new THREE.ExtrudeGeometry(roofS, { depth: 0.96, bevelEnabled: fa
 const roof = new THREE.Mesh(roofGeo, lam(0x9c5b45)); shedG.add(roof);
 const door = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.85, 0.02), lam(0x7d5a3c)); door.position.set(-0.18, 0.43, 0.41); shedG.add(door);
 const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.3, 8), lam(0x8a8f8c)); pipe.position.set(0.62, 1.0, 0.1); shedG.add(pipe);
+// Nisthilfe für Mauerbienen am Schuppen: Kasten mit hohlen Stängeln
+const hotelM = new THREE.Group(); { const bx = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.2, 0.08), lam(0xa8794a)); hotelM.add(bx); const tube = lam(0xd9c08a); for (let q = 0; q < 9; q++) { const c = new THREE.Mesh(new THREE.CircleGeometry(0.022, 10), tube); c.position.set(-0.08 + (q % 3) * 0.08, -0.06 + Math.floor(q / 3) * 0.06, 0.041); hotelM.add(c); } } hotelM.visible = false; propsG.add(hotelM);
 const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.24, 0.8, 20), [lam(0x5f8790), lam(0x3f5f68), lam(0x5f8790)]); barrel.position.set(BARREL.x, 0.4, BARREL.z); propsG.add(barrel);
 const barrelTop = new THREE.Mesh(new THREE.CircleGeometry(0.23, 20), lam(0x3c6c8a)); barrelTop.rotation.x = -Math.PI / 2; barrelTop.position.set(BARREL.x, 0.79, BARREL.z); propsG.add(barrelTop);
-const treeLook = (d) => {
-  if (d < 100 || d > 318) return null;
-  const C = [[100, '#c3d6a0'], [110, '#f4e3ea'], [126, '#f2e6ea'], [140, '#7aa860'], [262, '#6e9e58'], [292, '#cf9f45'], [318, '#bd7238']];
-  let i = 0; while (i < C.length - 2 && d > C[i + 1][0]) i++;
-  return { col: lerpC(C[i][1], C[i + 1][1], (d - C[i][0]) / (C[i + 1][0] - C[i][0])), sc: d < 112 ? 0.75 + 0.25 * SS(100, 112, d) : d > 300 ? 1 - 0.3 * SS(300, 318, d) : 1, apples: d > 200 && d < 285 };
-};
 // ---------- Beete ----------
 const faceColsOf = (b) => {
   const at = (i, j) => b.cells[j * b.nx + i], I = [...Array(b.nx).keys()], J = [...Array(b.nz).keys()], Ir = [...I].reverse(), Jr = [...J].reverse();
@@ -1488,8 +1983,7 @@ const sunG = new THREE.Group(); scene.add(sunG); sunG.visible = false;
 const arcLine = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0xe9a91c })); sunG.add(arcLine);
 const sunDisc = new THREE.Sprite(new THREE.SpriteMaterial({ map: (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.strokeStyle = '#f2b632'; g.lineWidth = 7; for (let q = 0; q < 12; q++) { const a = q * Math.PI / 6; g.beginPath(); g.moveTo(64 + Math.cos(a) * 40, 64 + Math.sin(a) * 40); g.lineTo(64 + Math.cos(a) * 58, 64 + Math.sin(a) * 58); g.stroke(); } g.fillStyle = '#f6c13d'; g.beginPath(); g.arc(64, 64, 30, 0, 7); g.fill(); return new THREE.CanvasTexture(c); })(), depthTest: false }));
 sunG.add(sunDisc);
-const treeShadow = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: 0x2a2620, transparent: true, opacity: 0.22, depthWrite: false })); treeShadow.rotation.x = -Math.PI / 2; treeShadow.position.y = 0.005; treeShadow.visible = false; scene.add(treeShadow);
-let treeNow = null;
+let treeNow = []; // Kronen heute: Mitte, Radius mit Laub
 // Polygon auf das Rasenrechteck zuschneiden (Sutherland-Hodgman), Punkte als (x, -z)
 const clipLawn = (pts) => {
   const x0 = LAWN.x - LAWN.w / 2 + 0.05, x1 = LAWN.x + LAWN.w / 2 - 0.05, y0 = -(LAWN.z + LAWN.d / 2 - 0.05), y1 = -(LAWN.z - LAWN.d / 2 + 0.05);
@@ -1498,21 +1992,20 @@ const clipLawn = (pts) => {
   edges.forEach(([inside, cut]) => { const inp = out; out = []; inp.forEach((cur, i) => { const prev = inp[(i + inp.length - 1) % inp.length]; if (inside(cur)) { if (!inside(prev)) out.push(cut(prev, cur)); out.push(cur); } else if (inside(prev)) out.push(cut(prev, cur)); }); });
   return out;
 };
-const treeBlocks = (px, py, pz, ex, ey, ez) => { if (!treeNow) return false; const cx = TREE.x - px, cy = TREE.cy - py, cz = TREE.z - pz, t = cx * ex + cy * ey + cz * ez; if (t <= 0) return false; const r = TREE.r * treeNow.sc; return cx * cx + cy * cy + cz * cz - t * t < r * r; };
+const treeBlocks = (px, py, pz, ex, ey, ez) => treeNow.some((tr) => { if (tr.r <= 0) return false; const cx = tr.x - px, cy = tr.cy - py, cz = tr.z - pz, t = cx * ex + cy * ey + cz * ez; return t > 0 && cx * cx + cy * cy + cz * cz - t * t < tr.r * tr.r; });
 // Ausblenden, was in Beet- und Pflanzenansicht vor dem Beet steht
 const fadeMats = (obj) => { const out = []; obj.traverse((o) => { if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => { if (!out.includes(m)) out.push(m); }); }); return out; };
 const FADERS = [
-  { c: new THREE.Vector3(), r: 1.25, mats: fadeMats(treeG), f: 1 },
   { c: heap.position, r: 0.6, mats: fadeMats(heap), f: 1 },
   { c: new THREE.Vector3(), r: 0.45, mats: fadeMats(barrel).concat(fadeMats(barrelTop)), f: 1 },
   { c: new THREE.Vector3(), r: 1.0, mats: fadeMats(shedG), f: 1 }
 ];
 const placeProps = () => {
-  TREE.x = GARD.tree.x; TREE.z = GARD.tree.z; treeG.position.set(TREE.x, 0, TREE.z); treeG.visible = GARD.tree.on;
+  dropTrees3(); GARD.trees.forEach((t) => buildTree3(t, groupsAt(t, st.day)));
   heap.position.set(GARD.heap.x, 0.325, GARD.heap.z);
   SHED.x = GARD.shed.x; SHED.z = GARD.shed.z; BARREL.x = SHED.x + 0.82; BARREL.z = SHED.z + 0.1;
   shedG.position.set(SHED.x, 0, SHED.z); barrel.position.set(BARREL.x, 0.4, BARREL.z); barrelTop.position.set(BARREL.x, 0.79, BARREL.z);
-  FADERS[0].c.set(TREE.x, 1.5, TREE.z); FADERS[2].c.set(BARREL.x, 0.4, BARREL.z); FADERS[3].c.set(SHED.x, 1.0, SHED.z);
+  FADERS[1].c.set(BARREL.x, 0.4, BARREL.z); FADERS[2].c.set(SHED.x, 1.0, SHED.z); hotelM.visible = !!GARD.hotel; hotelM.position.set(SHED.x - 0.3, 0.95, SHED.z + 0.42);
 };
 // Garten neu aufbauen (nach Bearbeiten, Laden, Zurücksetzen)
 const rebuildScene = () => { buildGround(); placeProps(); buildBedMeshes(); buildCellMeshes(); };
@@ -1521,6 +2014,7 @@ const updFade = () => {
   const dir = camDir(st.az, st.el), on = st.lvl !== 'garden';
   const occ = (c, r, f) => { if (!on) return 1; const b = f, d = c.clone().sub(new THREE.Vector3(b.x, b.h + 0.3, b.z)), t = d.dot(dir); if (t <= 0) return 1; const perp = d.sub(dir.clone().multiplyScalar(t)).length(); return perp < r + Math.hypot(b.w, b.d) * 0.42 + 0.1 ? 0.16 : 1; };
   const fb = BEDS[st.bed];
+  Object.values(TREES3).forEach((T) => { const g = treeGeoAt(T.t, st.day), f = occ(new THREE.Vector3(T.t.x, g.cy, T.t.z), g.r * 1.1, fb); if (f !== T.fade) { T.fade = f; [T.barkM, T.wsM, T.crownM, T.fruitM].forEach((m) => { m.opacity = f; m.transparent = f < 1; m.depthWrite = f > 0.5; m.needsUpdate = true; }); } });
   FADERS.forEach((F) => { const f = occ(F.c, F.r, fb); if (f !== F.f) { F.f = f; F.mats.forEach((m) => { m.opacity = f; m.transparent = f < 1; m.depthWrite = f > 0.5; m.needsUpdate = true; }); } });
   BEDS.forEach((b) => { const f = b === fb ? 1 : occ(new THREE.Vector3(b.x, b.h + 0.2, b.z), Math.hypot(b.w, b.d) * 0.42, fb); if (f !== b.fade) { b.fade = f; b.fadeMats.forEach((m) => { m.opacity = f; m.transparent = f < 1; m.depthWrite = f > 0.5; m.needsUpdate = true; }); } });
 };
@@ -1706,7 +2200,7 @@ const GRID = { s: 0.1, nx: 0, nz: 0, x0: 0, z0: 0, free: null, key: '' };
 const blockers = () => {
   const out = [];
   BEDS.forEach((b) => out.push(['r', b.x, b.z, b.w / 2 + 0.12, b.d / 2 + 0.12]));
-  if (GARD.tree.on) out.push(['c', TREE.x, TREE.z, 0.24]);
+  GARD.trees.forEach((t) => out.push(['c', t.x, t.z, 0.24])); // Stämme
   out.push(['r', SHED.x, SHED.z, 0.6, 0.5], ['c', BARREL.x, BARREL.z, 0.36], ['r', GARD.heap.x, GARD.heap.z, 0.52, 0.52]);
   if (GARD.pile) out.push(['c', GARD.heap.x + 0.75, GARD.heap.z + 0.05, 0.34]);
   return out;
@@ -1753,7 +2247,7 @@ const walkTo = (x, z, look) => {
   let a = gIdx(FIG.x, FIG.z); if (a < 0 || !GRID.free[a]) { a = nearestFree(FIG.x, FIG.z); if (a >= 0) [FIG.x, FIG.z] = gPos(a); }
   // an Beeten lieber auf der Seite zur Kamera stehen, damit die Figur nicht hinter den Pflanzen verschwindet
   const cd = camDir(st.az, st.el), front = look ? 1.6 : 0;
-  const b = nearestFree(x, z, (px, pz) => 0.12 * Math.hypot(px - FIG.x, pz - FIG.z) - front * ((px - x) * cd.x + (pz - z) * cd.z));
+  const b = nearestFree(x, z, (px, pz) => 0.12 * Math.hypot(px - FIG.x, pz - FIG.z) - front * Math.max(-0.6, Math.min(0.6, (px - x) * cd.x + (pz - z) * cd.z)));
   const p = astar(a, b); FIG.path = p ? p.slice(1) : []; FIG.look = look || null;
   return !!p;
 };
@@ -1813,10 +2307,8 @@ const refresh = (force, quiet) => {
     if (c.stake) c.stake.visible = lk.k === 'T' && c.show;
     c.blob.visible = true; setVis(c);
   });
-  // Baum je Jahreszeit
-  treeNow = GARD.tree.on ? treeLook(d) : null;
-  crown.visible = !!treeNow; branches.visible = !treeNow;
-  if (treeNow) { crownM.color.set(treeNow.col); crown.scale.setScalar(treeNow.sc); apples.visible = treeNow.apples; }
+  // Obstbäume je Tag: Form aus den Astgruppen, Laub, Blüte, Früchte
+  treeNow = GARD.trees.map((t) => { buildTree3(t, groupsAt(t, d)); return treeLook3(t, d); }).filter(Boolean);
   // Sonne und Schatten
   const s = sunAt(d, st.sun ? st.hour : 15), v = sunVec(s);
   sunL.position.copy(v.clone().multiplyScalar(8)); sunL.intensity = s.el > 0 ? 0.5 : 0.1;
@@ -1835,13 +2327,14 @@ const refresh = (force, quiet) => {
       c.shadow.geometry.dispose(); c.shadow.geometry = new THREE.ShapeGeometry(new THREE.Shape([q(0, r0), q(L, r1), q(L + r1 * 0.8, 0), q(L, -r1), q(0, -r0), q(-r0 * 0.7, 0)])); c.shadow.rotation.x = -Math.PI / 2; c.shadow.position.y = c.b.h + 0.003; c.shadow.visible = true;
     });
     // Baumschatten auf dem Rasen
-    if (treeNow && s.el > 0.1 && !solo) {
-      const r = TREE.r * treeNow.sc, gx = TREE.x + dx * TREE.cy / Math.tan(s.el), gz = TREE.z + dz * TREE.cy / Math.tan(s.el), along = r / Math.sin(s.el), px = -dz, pz = dx, pts2 = [];
+    treeNow.forEach((tr) => {
+      const sh = tr.T.shadow; if (tr.r <= 0 || s.el <= 0.1 || solo) { sh.visible = false; return; }
+      const r = tr.r, gx = tr.x + dx * tr.cy / Math.tan(s.el), gz = tr.z + dz * tr.cy / Math.tan(s.el), along = r / Math.sin(s.el), px = -dz, pz = dx, pts2 = [];
       for (let q = 0; q < 28; q++) { const a = q / 28 * Math.PI * 2; pts2.push(new THREE.Vector2(gx + dx * Math.cos(a) * along + px * Math.sin(a) * r, -(gz + dz * Math.cos(a) * along + pz * Math.sin(a) * r))); }
-      const tl = 1.6 / Math.tan(s.el), tq = (a, b) => new THREE.Vector2(TREE.x + dx * a + px * b, -(TREE.z + dz * a + pz * b));
-      const shp = [clipLawn(pts2), clipLawn([tq(0, 0.1), tq(tl, 0.07), tq(tl, -0.07), tq(0, -0.1)])].filter((q) => q.length > 2).map((q) => new THREE.Shape(q)); treeShadow.geometry.dispose(); treeShadow.geometry = new THREE.ShapeGeometry(shp); treeShadow.visible = shp.length > 0;
-    } else treeShadow.visible = false;
-    // Sonnenstunden je Feld: Nachbarpflanzen im selben Beet und der Apfelbaum
+      const tl = (tr.cy - r * 0.6) / Math.tan(s.el), tq = (a, b) => new THREE.Vector2(tr.x + dx * a + px * b, -(tr.z + dz * a + pz * b));
+      const shp = [clipLawn(pts2), clipLawn([tq(0, 0.1), tq(tl, 0.07), tq(tl, -0.07), tq(0, -0.1)])].filter((q) => q.length > 2).map((q) => new THREE.Shape(q)); sh.geometry.dispose(); sh.geometry = new THREE.ShapeGeometry(shp); sh.visible = shp.length > 0;
+    });
+    // Sonnenstunden je Feld: Nachbarpflanzen im selben Beet und die Obstbäume
     sunHours = cells.map((c) => {
       let n = 0;
       for (let h = 4.5; h <= 21.75; h += 0.25) {
@@ -1854,7 +2347,7 @@ const refresh = (force, quiet) => {
       return n;
     });
     shadeNow = cells.map((c) => s.el > 0.02 && treeBlocks(c.x, c.b.h, c.z, v.x, v.y, v.z));
-  } else { cells.forEach((c) => { c.shadow.visible = false; }); treeShadow.visible = false; sunHours = null; shadeNow = null; }
+  } else { cells.forEach((c) => { c.shadow.visible = false; }); Object.values(TREES3).forEach((T) => { T.shadow.visible = false; }); sunHours = null; shadeNow = null; }
   BEDS.forEach((b) => drawSoil(b, big));
   if (solo) drawRoots(solo, d);
   BEDS.forEach((b) => { const vis = !solo || b === solo; b.box.visible = vis && !solo; b.top.visible = vis; b.rootBox.visible = b === solo; b.roofM.visible = b.roof && !solo; b.collarRing.visible = b.collar && !solo; });
@@ -1900,13 +2393,14 @@ const firstPlant = (b) => (b.cells.find((c) => c.ch === 'T') || b.cells.find((c)
 const setClose = (on) => { st.close = on; $('#mClose').setAttribute('aria-pressed', on); };
 const focusBed = (n, k) => {
   const b = BEDS[n], changed = st.bed !== n || st.lvl === 'garden';
-  st.bed = n; st.lvl = 'bed'; setClose(false);
+  st.bed = n; st.lvl = 'bed'; setClose(false); st.tsel = null;
   if (k != null && cells[k].b === b) st.sel = k; else if (cells[st.sel].b !== b) st.sel = firstPlant(b);
   animTo({ tx: b.x, ty: b.h + 0.05, tz: b.z, ppm: fitBed(b), el: st.el > 75 ? st.el : Math.max(20, st.el) }, 650);
   if (changed) { drawWheel(); updWheel(); scheduleThumbs(); }
   refresh(true);
 };
 const goGarden = () => {
+  st.tsel = null;
   if (st.roots) setMode('roots', false);
   st.lvl = 'garden'; setClose(false);
   animTo({ tx: 0, ty: 0.3, tz: LAWN.z + 0.1, ppm: fitGarden(), el: st.el > 75 ? st.el : 30 }, 650);
@@ -1925,7 +2419,7 @@ const autoLevel = () => {
   const p = curPPM();
   if (st.lvl === 'plant' && p < fitBed(BEDS[st.bed]) * 1.5) { st.lvl = 'bed'; setClose(false); refresh(true); }
   else if (st.lvl === 'bed' && p < fitBed(BEDS[st.bed]) * 0.5) { st.lvl = 'garden'; drawWheel(); updWheel(); scheduleThumbs(); refresh(true); }
-  else if (st.lvl === 'garden' && p > fitGarden() * 2.3) { let best = 0, bd = 1e9; BEDS.forEach((b, n) => { const dd = Math.hypot(b.x - st.tx, b.z - st.tz); if (dd < bd) { bd = dd; best = n; } }); st.bed = best; st.lvl = 'bed'; if (cells[st.sel].b !== BEDS[best]) st.sel = firstPlant(BEDS[best]); drawWheel(); updWheel(); scheduleThumbs(); refresh(true); }
+  else if (st.lvl === 'garden' && !st.tsel && p > fitGarden() * 2.3) { let best = 0, bd = 1e9; BEDS.forEach((b, n) => { const dd = Math.hypot(b.x - st.tx, b.z - st.tz); if (dd < bd) { bd = dd; best = n; } }); st.bed = best; st.lvl = 'bed'; if (cells[st.sel].b !== BEDS[best]) st.sel = firstPlant(BEDS[best]); drawWheel(); updWheel(); scheduleThumbs(); refresh(true); }
 };
 // Eingabe
 const ptrs = new Map(); let gest = null, moved = 0, lastTap = 0;
@@ -1937,13 +2431,19 @@ const pick = (x, y) => {
   if (hit) { const b = hit.object.userData.bed, i = Math.max(0, Math.min(b.nx - 1, Math.floor((hit.point.x - (b.x - b.w / 2)) / CELL))), j = Math.max(0, Math.min(b.nz - 1, Math.floor((b.z + b.d / 2 - hit.point.z) / CELL))); return b.cells[j * b.nx + i]; }
   return null;
 };
+// Obstbaum antippen: Stamm, Äste oder Krone
+const pickTree = (x, y) => {
+  const ndc = new THREE.Vector2(x / vp.w * 2 - 1, -(y / vp.h) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cam);
+  const h = rc.intersectObjects(Object.values(TREES3).filter((T) => T.fade > 0.5).map((T) => T.g), true).find((q) => q.object.visible); if (!h) return null;
+  let o = h.object; while (o && !o.userData.tree) o = o.parent; return o ? { id: o.userData.tree, d: h.distance } : null;
+};
 canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 // Malen (Pflanz-Editor mit gewähltem Pinsel) und Verschieben (Garten bearbeiten)
 let paintS = null, drag = null;
 const groundAt = (x, y) => { const ndc = new THREE.Vector2(x / vp.w * 2 - 1, -(y / vp.h) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cam); const t = -rc.ray.origin.y / rc.ray.direction.y; return t > 0 || rc.ray.direction.y !== 0 ? rc.ray.origin.clone().add(rc.ray.direction.clone().multiplyScalar(t)) : null; };
 const pickMovable = (x, y) => {
   const ndc = new THREE.Vector2(x / vp.w * 2 - 1, -(y / vp.h) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cam);
-  const cand = [[treeG, 'tree'], [shedG, 'shed'], [heap, 'heap'], [barrel, 'shed']].concat(BEDS.map((b) => [b.box, b]).concat(BEDS.map((b) => [b.top, b])));
+  const cand = Object.values(TREES3).map((T) => [T.g, { tree: T.t, spec: T.t, id: T.t.id }]).concat([[shedG, 'shed'], [heap, 'heap'], [barrel, 'shed']].concat(BEDS.map((b) => [b.box, b]).concat(BEDS.map((b) => [b.top, b]))));
   let best = null; cand.forEach(([o, w]) => { const h = rc.intersectObject(o, true)[0]; if (h && (!best || h.distance < best.d)) best = { d: h.distance, w }; });
   return best ? best.w : null;
 };
@@ -1967,7 +2467,8 @@ const endPtr = (e) => {
   if (!ptrs.has(e.pointerId)) return; const wasTwo = typeof gest === 'object'; ptrs.delete(e.pointerId);
   if (ptrs.size === 0) {
     if (moved < 6) {
-      const c = pick(e.offsetX, e.offsetY), now = performance.now();
+      const c = pick(e.offsetX, e.offsetY), now = performance.now(), tp = !st.brush && (st.lvl === 'garden' || !c) ? pickTree(e.offsetX, e.offsetY) : null;
+      if (tp) { selectTree(tp.id); lastTap = now; return; }
       if (!c && isCozy()) { const g = groundAt(e.offsetX, e.offsetY); if (g) walkTo(g.x, g.z); }
       if (c) {
         if (st.lvl === 'garden' || c.b.n !== st.bed) focusBed(c.b.n, c.k);
@@ -2039,14 +2540,33 @@ const CMD = {
   // laufende Pflanzung abräumen, geplante streichen
   unplant(k, i) { const c = cells[k], p = c.plan[i], d = today(); if (!p) return; pushUndo(); if (p.a <= d) c.plan[i] = Object.assign({}, p, { stop: d }); else c.plan.splice(i, 1); c.ch = mainK(c); afterPlan(); },
   variety(k, i, v) { const c = cells[k], p = c.plan[i]; if (!p || (v && !st.seeds[p.k])) return; pushUndo(); c.plan[i] = mkPhase(p.k, p.a, { v, stop: p.stop != null ? p.stop : undefined }); if (v) st.vpick[p.k] = v; else delete st.vpick[p.k]; fixOverlap(c.plan); afterPlan(); },
+  // Obstbäume: Schnitt, Ausdünnen, Gießen, Vlies, Wellpappe, Fallobst, Laub, Mumien, Monilia, Reiser, Veredeln (o: g Astgruppe, k Art, v Sorte)
+  tact(t, tr, o) {
+    const d = today(); o = Object.assign({}, o || {}); ['g', 'k', 'v'].forEach((q) => { if (o[q] == null || o[q] === '') delete o[q]; }); if (o.g != null) o.g = +o.g;
+    if (!TACT_T.includes(t) || treeCan(t, tr, o, d) || hasTact(t, tr, d, o.g, o.k, o.v)) return false;
+    TACTS.push(Object.assign({ t, tr, d, y: st.year }, o)); if (t === 'reiser') st.reiser[o.v] = st.reiser[o.v] || st.year;
+    resim(); if (t === 'cut') goal('schnitt'); if (t === 'thin') goal('duenn'); return true;
+  },
+  untact(t, tr, d, g, k, v) { const n = TACTS.length; TACTS = TACTS.filter((e) => !(e.t === t && e.tr === tr && e.d === d && e.y === st.year && (g == null || e.g === g) && (k == null || e.k === k) && (v == null || e.v === v))); if (TACTS.length !== n) resim(); },
+  // Nisthilfe für Mauerbienen, Meisenkasten
+  structure(k) { if (k !== 'hotel' && k !== 'nest' || GARD[k]) return; GARD[k] = true; placeProps(); resim(); goal(k === 'hotel' ? 'mauerbiene' : 'meise'); },
+  // Obstbaum pflanzen (Art, Sorte, Unterlage, Platz) und entfernen
+  plantTree(art, v, ul, x, z) {
+    if (!OBST[art] || GARD.trees.length >= 6) return null; pushUndo();
+    let n = 1; while (GARD.trees.some((t) => t.id === 'O' + n)) n++;
+    const t = { id: 'O' + n, art, v: sortOf(art, v).id, ul: ulOf(art, ul).id, x, z, py: st.year, s: newTreeState(sortOf(art, v).id) };
+    GARD.trees.push(t); if (st.reiser) st.reiser[t.v] = st.reiser[t.v] || st.year; applyGarden(false); goal('baum'); return t.id;
+  },
+  removeTree(id) { if (!treeById(id)) return; pushUndo(); GARD.trees = GARD.trees.filter((t) => t.id !== id); TACTS = TACTS.filter((e) => e.tr !== id); if (st.tsel === id) st.tsel = null; applyGarden(false); },
   // Aufgabe abhaken oder zurücknehmen; Pflegeaufgaben wirken wie der Eingriff im Feld-Menü
-  task(key, text, bedId, a) {
+  task(key, text, bedId, a, tr) {
     const d = today(), txt = 'Erledigt: ' + text, b = bedId || undefined;
     if (st.done[key] != null) { const d0 = st.done[key]; delete st.done[key]; const i = JOUR.findIndex((j) => j.t === 'work' && j.y === st.year && j.d === d0 && j.txt === txt); if (i >= 0) JOUR.splice(i, 1); }
     else {
       st.done[key] = d; goal('abhaken');
       const bb = b || (a === 'turn' ? 'heap' : null);
-      if (a && bb && !hasAct(a, bb, d)) { ACTS.push(Object.assign({ t: a, b: bb, d, y: st.year }, a === 'water' ? { mm: 10 } : {})); runSim(); scheduleThumbs(); }
+      if (a && a.slice(0, 2) === 'T:') { const [, t, g, x, k] = a.split(':'); if (t === 'hotel' || t === 'nest') { GARD[t] = true; placeProps(); goal(t === 'hotel' ? 'mauerbiene' : 'meise'); } else { const o = t === 'cut' ? { g: +g, k: x } : t === 'graft' ? { g: +g, v: x, k } : t === 'reiser' ? { v: x } : {}, trR = t === 'reiser' ? (GARD.trees.some((q) => q.id === tr && q.s.G.some((gg) => gg.v === x && gg.L > 0.2)) ? tr : 'boerse') : tr; if (!treeCan(t, trR, o, d) && !hasTact(t, trR, d, o.g, o.k, o.v)) { TACTS.push(Object.assign({ t, tr: trR, d, y: st.year }, o)); if (t === 'reiser') st.reiser[x] = st.reiser[x] || st.year; if (t === 'cut') goal('schnitt'); if (t === 'thin') goal('duenn'); } } runSim(); scheduleThumbs(); }
+      else if (a && bb && !hasAct(a, bb, d)) { ACTS.push(Object.assign({ t: a, b: bb, d, y: st.year }, a === 'water' ? { mm: 10 } : {})); runSim(); scheduleThumbs(); }
       JOUR.push({ t: 'work', d, y: st.year, b, txt });
     }
     refresh(true); save();
@@ -2085,8 +2605,9 @@ const updTitle = () => {
   let h = '<button data-go="garden">Garten</button>';
   if (st.lvl !== 'garden') h += '<i>›</i><button data-go="bed">Beet ' + b.id + '</button>';
   if (st.lvl === 'plant') h += '<i>›</i><span>' + (p ? nmK(p.k) : c.mulch ? 'Mulch' : 'frei') + '</span>';
+  const tr = st.lvl === 'garden' ? treeSel() : null; if (tr) h += '<i>›</i><span>' + esc(treeShort(tr)) + '</span>';
   if (h !== lastCrumbs) { $('#crumbs').innerHTML = h; lastCrumbs = h; }
-  $('#title').textContent = st.lvl === 'garden' ? (GARD.name || 'Unser Garten') : b.name;
+  $('#title').textContent = tr ? treeName(tr) : st.lvl === 'garden' ? (GARD.name || 'Unser Garten') : b.name;
   updDate(); layoutBars();
 };
 $('#crumbs').addEventListener('click', (e) => { const g = e.target.closest('button'); if (!g) return; if (g.dataset.go === 'garden') goGarden(); else focusBed(st.bed); });
@@ -2099,7 +2620,7 @@ const updDate = () => {
   bd.textContent = st.year > NOWY ? 'Plan · Gartenjahr ' + st.year : st.year < NOWY ? 'Rückblick · ' + st.year : d > t ? 'Prognose · ' + (d - t) + ' Tage voraus' : 'Rückblick · vor ' + (t - d) + ' Tagen';
 };
 // ---------- Ernte ----------
-const harvestOf = (list, d) => { let s = 0; list.forEach((c) => c.plan.forEach((p, pi) => { const y = YLD[p.k] || 0; if (!y) return; const [h0, h1] = p.hw || [p.m, p.e]; s += y * c.yf[pi] * cl01((Math.min(d, endOf(p)) - h0) / (h1 - h0)); })); return s; };
+const harvestOf = (list, d) => { let s = 0; list.forEach((c) => c.plan.forEach((p, pi) => { const y = YLD[p.k] || 0; if (!y) return; const [h0, h1] = p.hw || [p.m, p.e]; s += y * c.yf[pi] * cl01((Math.min(d, endOf(p)) - h0) / (h1 - h0)); })); if (list === cells) s += fruitTo(d); return s; };
 const bandAt = (list, d) => { const t = tod(), base = harvestOf(list, Math.min(d, t)); if (d <= t) return [base, base, base]; const f = harvestOf(list, d) - harvestOf(list, t), k = Math.min(1, (d - t) / 120); return [base + f * (1 - 0.32 * k), base + f, base + f * (1 + 0.22 * k)]; };
 const scopeCells = () => (st.lvl === 'garden' ? cells : BEDS[st.bed].cells);
 const D0 = 60, D1 = 340;
@@ -2151,7 +2672,7 @@ const cropsIn = (list, d) => { const out = []; list.forEach((c) => { const p = p
 const tomatoShoots = (b) => BEDS[b] && BEDS[b].cells.some((c) => c.look && c.look.mask && c.look.mask.some((x) => x > 0));
 // Erledigte Aufgaben: einmalige gelten für ihren Termin, länger laufende für die Woche
 const taskKey = (t, d) => st.year + '|' + (t.b >= 0 && BEDS[t.b] ? BEDS[t.b].id : '-') + '|' + t.t.slice(0, 90) + '|' + (t.a == null || t.e - t.a > 14 ? 'w' + Math.floor(d / 7) : Math.round(t.a));
-const tasksAt = (d) => nTasks(d).concat(genTasks().filter((t) => t.a <= d + 3 && t.e >= d && (!t.shoots || tomatoShoots(t.b)))).map((t) => Object.assign({}, t, { key: taskKey(t, d) })).map((t) => Object.assign(t, { done: st.done[t.key] != null })).sort((x, y) => x.done - y.done).slice(0, 8);
+const tasksAt = (d) => nTasks(d).concat(genTasks().filter((t) => t.a <= d + 3 && t.e >= d && (!t.shoots || tomatoShoots(t.b))), treeTasks(d).filter((t) => t.a == null || (t.a <= d + 3 && t.e >= d))).map((t) => Object.assign({}, t, { key: taskKey(t, d) })).map((t) => Object.assign(t, { done: st.done[t.key] != null })).sort((x, y) => x.done - y.done).slice(0, 8);
 const openTasks = (d) => tasksAt(d).filter((t) => !t.done);
 const bedById = (id) => BEDS.find((b) => b.id === id);
 // Ertrag erklären: welche Faktoren kosten wie viel
@@ -2172,9 +2693,10 @@ const renderGarden = (d) => {
   let h = '<div class="kicker">' + season(d) + ' ' + st.year + ' · ' + BEDS.length + ' Beete · ' + AREA.toFixed(1).replace('.', ',') + ' m²</div><h2>' + esc(GARD.name || 'Unser Garten') + '</h2>';
   if (st.gedit) return h + gardenEditor();
   const tasks = tasksAt(d);
-  h += '<h3>Diese Woche</h3>' + (tasks.length ? '<ul class="tasks">' + tasks.map((t) => '<li' + (t.done ? ' class="done"' : '') + '><button class="tick" data-act="taskDone" data-k="' + esc(t.key) + '" data-t="' + esc(t.t) + '" data-b="' + (t.b >= 0 && BEDS[t.b] ? BEDS[t.b].id : '') + '" data-a="' + (t.act || '') + '" aria-pressed="' + t.done + '" aria-label="' + (t.done ? 'Erledigt, zurücknehmen: ' : 'Als erledigt abhaken: ') + esc(t.t) + '"></button><span style="flex:1' + (t.n && !t.done ? ';color:var(--acc-ink);font-weight:700' : '') + '">' + t.t + '</span><em>' + (t.pre ? 'Fensterbank' : t.b < 0 ? 'Garten' : 'Beet ' + BEDS[t.b].id) + '</em></li>').join('') + '</ul>' : '<div class="note">Nichts Dringendes. Zeit für eine Tasse Tee im Garten.</div>');
+  h += '<h3>Diese Woche</h3>' + (tasks.length ? '<ul class="tasks">' + tasks.map((t) => '<li' + (t.done ? ' class="done"' : '') + '><button class="tick" data-act="taskDone" data-k="' + esc(t.key) + '" data-t="' + esc(t.t) + '" data-b="' + (t.b >= 0 && BEDS[t.b] ? BEDS[t.b].id : '') + '" data-a="' + (t.act || '') + '" data-tr="' + (t.tr || '') + '" aria-pressed="' + t.done + '" aria-label="' + (t.done ? 'Erledigt, zurücknehmen: ' : 'Als erledigt abhaken: ') + esc(t.t) + '"></button><span style="flex:1' + (t.n && !t.done ? ';color:var(--acc-ink);font-weight:700' : '') + '">' + t.t + '</span><em>' + (t.pre ? 'Fensterbank' : t.tr && treeById(t.tr) ? treeShort(treeById(t.tr)) : t.b < 0 ? 'Garten' : 'Beet ' + BEDS[t.b].id) + '</em></li>').join('') + '</ul>' : '<div class="note">Nichts Dringendes. Zeit für eine Tasse Tee im Garten.</div>');
   h += fcStrip(d);
   h += '<div style="display:flex;flex-direction:column;gap:8px">';
+  h += treeRows(d);
   BEDS.forEach((b) => {
     const cr = cropsIn(b.cells, d), lt = b.cells.reduce((s, c) => s + c.rl[dI(d)], 0) / b.cells.length;
     h += '<button class="bedRow" data-act="bed" data-bed="' + b.n + '"><b>' + esc(b.name) + '</b><span class="crops">' + (cr.length ? cr.map(([n, col]) => '<span><i style="background:' + col + '"></i>' + n + '</span>').join('') : 'gerade leer') + '</span><span class="yl">' + (d === tod() ? 'Ernte bis heute ' : 'Ernte bis ' + fmt(d) + (isFut(d) ? ' (Prognose) ' : ' ')) + kg(bandAt(b.cells, d)[1]) + ' kg'
@@ -2229,11 +2751,11 @@ const nNote = (c, d, p) => {
   { const y = c.ys && c.ys[pi]; if (SPC[k] && y && y.room != null) t += '<strong>Platz:</strong> ' + (y.room * SPC[k]).toFixed(1).replace('.', ',') + ' von ' + SPC[k] + ' Feldern, ' + nmK(k) + ' braucht ' + SPCT[k] + (y.room < 0.85 ? '. Freie oder niedrig bepflanzte Nachbarfelder geben ihr Raum' : '') + '.' + ok('plausibel') + ' '; }
   if (k === 'B') t += 'Knöllchenbakterien binden Luftstickstoff. Nach der Ernte bleiben Wurzeln und Blätter mit etwa 25 kg N/ha im Beet.' + ok('belegt');
   else if (share.length) t += 'Teilt Wurzelraum mit ' + share.join(', ') + (sp >= 0.3 ? '; reicht weit in die Nachbarfelder.' : '.');
-  const rl = c.rl[dI(d)]; if (rl < 0.7) t += ' Bekommt heute ' + pct(rl) + ' der freien Sonne' + (GARD.tree.on && treeShades(c, d) ? ', der Baum beschattet.' : ', Nachbarpflanzen beschatten.');
+  const rl = c.rl[dI(d)]; if (rl < 0.7) t += ' Bekommt heute ' + pct(rl) + ' der freien Sonne' + (treeShades(c, d) ? ', der Baum beschattet.' : ', Nachbarpflanzen beschatten.');
   const rt = rotOf(c, k, st.year); if (rt[1]) t += ' <span style="color:var(--acc-ink)">' + rt[1] + '.</span>';
   return t ? '<div class="note">' + t + '</div>' : '';
 };
-const treeShades = (c, d) => { const sun = sunSamples(Math.round(d / 10) * 10 || 70), tsc = leafSc(d) * TR; return tsc > 0 && sun.some(([, , sx, sy, sz]) => { const cx = GARD.tree.x - c.x, cy = TCY - c.b.h, cz = GARD.tree.z - c.z, t = cx * sx + cy * sy + cz * sz; return t > 0 && cx * cx + cy * cy + cz * cz - t * t < tsc * tsc; }); };
+const treeShades = (c, d) => { const sun = sunSamples(Math.round(d / 10) * 10 || 70); return treeAt(d).some(([x, z, cyT, r]) => r > 0 && sun.some(([, , sx, sy, sz]) => { const cx = x - c.x, cy = cyT - c.b.h, cz = z - c.z, t = cx * sx + cy * sy + cz * sz; return t > 0 && cx * cx + cy * cy + cz * cz - t * t < r * r; })); };
 const actRow = (title, txt, act, btn, col, pressed) => '<div class="act" style="background:var(--soft)"><p><strong>' + title + '</strong> · ' + txt + '</p><button class="btn' + (pressed != null ? ' tog' : '') + '" data-act="' + act + '"' + (col ? ' style="background:' + col + '"' : '') + (pressed != null ? ' aria-pressed="' + pressed + '"' : '') + '>' + btn + '</button></div>';
 // Frost in den nächsten Nächten, wenn junge empfindliche Pflanzen im Beet stehen (mit echtem Wetter nur so weit, wie der Wetterbericht reicht)
 const frostHorizon = (d) => (WX.real ? Math.max(0, Math.min(10, (WX.fcTo || WX.realTo) - d)) : 10);
@@ -2315,29 +2837,305 @@ const ACT = {
   pile: () => CMD.pile(),
   reset: (el) => {
     if (!el.dataset.sure) { el.dataset.sure = 1; el.textContent = 'Wirklich? Garten, Pläne, Tagebuch und Jahre gehen verloren'; return; }
-    GARD = G0(); ACTS = []; CARRY = {}; HIST = {}; JOUR = []; autoWater = true; Object.assign(st, { day: TODAY, year: Y0, seen: TODAY, seenY: Y0, edit: false, gedit: false, brush: null, hedgehog: false, yrs: {}, goals: {}, seeds: {} });
+    GARD = G0(); ACTS = []; TACTS = []; st.tsel = null; CARRY = {}; HIST = {}; JOUR = []; autoWater = true; Object.assign(st, { day: TODAY, year: Y0, seen: TODAY, seenY: Y0, edit: false, gedit: false, brush: null, hedgehog: false, yrs: {}, goals: {}, seeds: {}, reiser: {} });
     undoStack.length = 0; applyGarden(true);
   }
 };
 const addAct = (t) => CMD.act(t, cells[st.sel].b.id);
-ACT.taskDone = (el) => CMD.task(el.dataset.k, el.dataset.t, el.dataset.b, el.dataset.a);
+ACT.taskDone = (el) => CMD.task(el.dataset.k, el.dataset.t, el.dataset.b, el.dataset.a, el.dataset.tr || undefined);
 ACT.nextYear = () => newYear(); ACT.fleece = () => addAct('fleece'); ACT.comp = () => addAct('comp'); ACT.water = () => addAct('water'); ACT.leaf = () => addAct('leaf'); ACT.slug = () => addAct('slug'); ACT.spray = () => addAct('spray'); ACT.sound = toggleSound; ACT.turnheap = () => { CMD.turnHeap(); toast('Kompost umgesetzt: rottet dieses Jahr schneller'); };
 const resim = () => { runSim(); refresh(true); scheduleThumbs(); save(); };
 $('#secPlant').addEventListener('change', (e) => { const el = e.target.closest('select[data-act]'); if (el && ACT[el.dataset.act]) ACT[el.dataset.act](el); });
 $('#secPlant').addEventListener('click', (e) => { const el = e.target.closest('[data-act]'); if (!el || el.disabled || el.tagName === 'SELECT') return; const f = ACT[el.dataset.act]; if (f) f(el); });
 const renderPanel = () => {
   const d = Math.floor(st.day), sec = $('#secPlant'), top = sec.scrollTop;
-  sec.innerHTML = isCozy() ? czPanel(d) : st.lvl === 'garden' ? renderGarden(d) : renderPlant(cells[st.sel], d);
+  const tr = st.lvl === 'garden' && !st.gedit ? treeSel() : null;
+  sec.innerHTML = tr ? (isCozy() ? czTree(tr, d) : renderTree(tr, d)) : isCozy() ? czPanel(d) : st.lvl === 'garden' ? renderGarden(d) : renderPlant(cells[st.sel], d);
   sec.scrollTop = top;
-  if (isCozy()) return;
+  if (isCozy() || tr) return;
   bindHarvest(); if (st.gedit) bindGardenEditor();
+};
+// ---------- Obstbaum: Ansicht im Planungs- und im Cozy-Modus ----------
+// Nur Darstellung und Knöpfe. Jede Wirkung läuft über CMD.tact, CMD.task und CMD.plantTree, wie bei den Beeten.
+let tGrp = 1, tCut = null, tDel = false, tProjK = '', tProj = null, tShowProj = false, tGv = '', tGk = 'rind', tBv = '';
+const treeSel = () => (st.tsel ? treeById(st.tsel) : null);
+const treeSpot = (t) => { const g = treeGeoAt(t, st.day); return { x: t.x, z: t.z + Math.max(0.6, g.R * 0.8) }; };
+const selectTree = (id) => {
+  const t = treeById(id); if (!t) return;
+  if (st.tsel !== id) { tGrp = 1; tCut = null; tDel = false; tShowProj = false; }
+  st.tsel = id; if (st.roots) setMode('roots', false); st.lvl = 'garden'; setClose(false);
+  const g = treeGeoAt(t, st.day);
+  animTo({ tx: t.x, ty: Math.max(0.6, g.H * 0.5), tz: t.z, ppm: Math.min(vp.h * 0.5 / (g.H + 0.8), fitGarden() * 2.1), el: Math.max(14, Math.min(st.el, 38)) }, 650);
+  if (isCozy()) walkTo(treeSpot(t).x, treeSpot(t).z, { x: t.x, z: t.z });
+  drawWheel(); updWheel(); refresh(true);
+};
+ACT.tree = (el) => selectTree(el.dataset.tr);
+// Entwicklungsstand am Tag, aus derselben Rechnung wie Ertrag und Bild
+const treeStage = (t, d) => {
+  const r = TSIM[t.id]; if (!r) return '';
+  const q = Math.floor(d), hw = r.grp.filter((g) => g.kg > 0.05), h0 = hw.length ? Math.min(...hw.map((g) => g.hw[0])) : 999, h1 = hw.length ? Math.max(...hw.map((g) => g.hw[1])) : 0;
+  if (q < r.bb) return q < r.chillDay ? 'Winterruhe: die Knospen sammeln Kälte, genug ab etwa ' + fmt(r.chillDay) : 'Winterruhe: genug Kälte gesammelt, die Knospen warten auf Wärme';
+  if (q < r.bloom - 2) { const s = 0.35 + 0.65 * (q - r.bb) / Math.max(1, r.bloom - r.bb); return (STAGEN.find(([v]) => s <= v) || STAGEN[4])[1]; }
+  if (q <= r.bloom + 8) return 'Blüte' + (r.frost.some((f) => f[0] <= q && f[2] > 0.15) ? ', Frost hat Blüten getroffen' : '');
+  if (q < r.bloom + 38) return 'Fruchtansatz: die jungen Früchte wachsen';
+  if (q < r.bloom + 52) return 'Junifruchtfall: der Baum wirft ab, was er nicht ernähren kann';
+  if (q < h0) return hw.length ? 'Früchte wachsen, Ernte ab ' + fmt(h0) : 'Triebe wachsen, dieses Jahr ohne Früchte';
+  if (q <= h1) return 'Erntezeit bis ' + fmt(h1);
+  if (r.leaf[q] > 0.9) return 'nach der Ernte: das Holz reift aus, die Knospen fürs nächste Jahr sind angelegt';
+  if (r.leaf[q] > 0.02) return 'Herbstfärbung und Laubfall';
+  return 'Winterruhe, das Laub ist gefallen';
+};
+// was den Ertrag bremst, als Anteile
+const treeLoss = (t) => {
+  const r = TSIM[t.id]; if (!r) return [];
+  const w = (f) => r.grp.reduce((a, q) => a + q.sh * f(q), 0), out = [];
+  const add = (n, v, ev) => { if (v > 0.02) out.push([n, v, ev]); };
+  add('Blütenfrost', 1 - w((q) => q.surv), 'belegt');
+  add('fehlender Pollenspender', 1 - w((q) => Math.min(1, q.pol / Math.max(0.01, r.pw || 1))), 'belegt');
+  add('Bienenwetter in der Blüte', 1 - (r.pw || 1), 'plausibel');
+  add('Schorf', w((q) => 0.45 * q.Sf), 'belegt');
+  add(OBST[t.art].wick || 'Wickler', 0.8 * r.wick, 'plausibel');
+  add('Monilia', r.monF + w((q) => q.mon), 'plausibel');
+  add('Trockenheit', 0.3 * (1 - r.wf), 'Modell');
+  add('Schatten in der Krone', 0.12 * (1 - r.lightIn), 'Modell');
+  return out.sort((a, b) => b[1] - a[1]);
+};
+const budAvg = (G) => { const w = G.reduce((s, g, i) => s + grpW(g, i), 0) || 1; return G.reduce((s, g, i) => s + g.bud * grpW(g, i), 0) / w; };
+const budWord = (b) => (b >= 0.9 ? 'viele' : b >= 0.55 ? 'mittel' : b >= 0.25 ? 'wenige' : 'kaum');
+// Seitenansicht von Süden: Stamm, Astgruppen, Laub, Früchte, Wasserschosse; Astgruppen lassen sich antippen
+const treeSVG = (t, d, sel) => {
+  const r = TSIM[t.id], G = groupsAt(t, d), ul = ulOf(t.art, t.ul), sp = OBST[t.art], q = Math.max(1, Math.min(366, Math.floor(d)));
+  const lf = r ? r.leaf[q] : 0, H = Math.max(ul.H, crownOf(G, ul.stem).H) + 0.4, W = 300, Hp = 190, s = Math.min((Hp - 24) / H, (W - 40) / (2 * ul.R + 0.4), 70), X = (x) => W / 2 + x * s, Y = (y) => Hp - 10 - y * s;
+  const bloom = r && q >= r.bloom - 3 && q <= r.bloom + 7, crownC = bloom ? sp.blos : q > 280 ? '#c98a3e' : '#6e9e58';
+  let h = '<svg class="treeSvg" viewBox="0 0 ' + W + ' ' + Hp + '" role="group" aria-label="Seitenansicht von Süden">';
+  h += '<rect x="0" y="' + (Hp - 10) + '" width="' + W + '" height="10" fill="#b9cf8e"/>';
+  // Platz der Unterlage: so breit und hoch wird der Baum, wenn man ihn lässt
+  h += '<rect x="' + X(-ul.R).toFixed(1) + '" y="' + Y(ul.H).toFixed(1) + '" width="' + (2 * ul.R * s).toFixed(1) + '" height="' + ((ul.H - ul.stem * 0.6) * s).toFixed(1) + '" rx="' + (ul.R * s * 0.6).toFixed(1) + '" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-dasharray="4 4"/>';
+  const rT = Math.min(0.16, 0.035 + 0.009 * t.s.age);
+  h += '<rect x="' + X(-rT).toFixed(1) + '" y="' + Y(ul.stem).toFixed(1) + '" width="' + Math.max(3, 2 * rT * s).toFixed(1) + '" height="' + (ul.stem * s).toFixed(1) + '" fill="#8a6a4e"/>';
+  const order = G.map((g, i) => i).sort((a, b) => -Math.cos(G[a].az * Math.PI / 180) * Math.sin(G[a].a * Math.PI / 180) * G[a].L - -Math.cos(G[b].az * Math.PI / 180) * Math.sin(G[b].a * Math.PI / 180) * G[b].L);
+  let fr = 0; const nF = r ? Math.min(40, r.grp.reduce((a, g) => a + (q >= r.bloom + 25 && q <= g.hw[1] ? g.n : 0), 0)) : 0;
+  order.forEach((i) => {
+    const g = G[i]; if (g.L <= 0.03) return;
+    const a = g.a * Math.PI / 180, az = g.az * Math.PI / 180, hx = Math.sin(a) * Math.sin(az), x1 = X(g.L * hx), y1 = Y(ul.stem + g.L * Math.cos(a)), x0 = X(0), y0 = Y(ul.stem), on = i === sel;
+    const v = sortOf(t.art, g.v), other = g.v !== t.v;
+    h += '<g class="tg' + (on ? ' on' : '') + '" data-act="tGrp" data-g="' + i + '" role="button" tabindex="0" aria-label="' + grpName(g, i) + (other ? ', Sorte ' + v.n : '') + '">';
+    h += '<line x1="' + x0.toFixed(1) + '" y1="' + y0.toFixed(1) + '" x2="' + x1.toFixed(1) + '" y2="' + y1.toFixed(1) + '" stroke="transparent" stroke-width="22" stroke-linecap="round"/>';
+    if (lf > 0.02 || bloom) [0.55, 0.98].forEach((f) => { const rr = (0.16 + 0.2 * Math.min(1.6, g.d)) * Math.min(1, 0.45 + g.L / 1.4) * s * (bloom ? 1 : 0.55 + 0.45 * lf); h += '<circle cx="' + (x0 + (x1 - x0) * f).toFixed(1) + '" cy="' + (y0 + (y1 - y0) * f).toFixed(1) + '" r="' + rr.toFixed(1) + '" fill="' + crownC + '" fill-opacity="' + (on ? 0.85 : 0.6) + '"/>'; });
+    h += '<line x1="' + x0.toFixed(1) + '" y1="' + y0.toFixed(1) + '" x2="' + x1.toFixed(1) + '" y2="' + y1.toFixed(1) + '" stroke="' + (on ? 'var(--acc,#e0603f)' : '#7a5b40') + '" stroke-width="' + (on ? 5 : i === 0 ? 4.5 : i === 4 ? 2.5 : 3.5) + '" stroke-linecap="round"/>';
+    for (let k = 0; k < Math.min(Math.round(g.ws), 5); k++) { const f = 0.3 + 0.13 * k, wx = x0 + (x1 - x0) * f, wy = y0 + (y1 - y0) * f; h += '<line x1="' + wx.toFixed(1) + '" y1="' + wy.toFixed(1) + '" x2="' + (wx + (k % 2 ? 2 : -2)).toFixed(1) + '" y2="' + (wy - 0.35 * s).toFixed(1) + '" stroke="#9c9a52" stroke-width="1.6"/>'; }
+    const share = r ? Math.round(nF * r.grp[i].sh) : 0;
+    for (let k = 0; k < share && fr < nF; k++, fr++) { const f = 0.45 + 0.5 * ((k * 37) % 11) / 11, off = ((k * 53) % 9 - 4) * 1.6; h += '<circle cx="' + (x0 + (x1 - x0) * f + off).toFixed(1) + '" cy="' + (y0 + (y1 - y0) * f + 5 + (k % 3) * 2).toFixed(1) + '" r="' + (t.art === 'kirsche' ? 1.8 : 2.6) + '" fill="' + sp.col + '"/>'; }
+    if (other) h += '<text x="' + x1.toFixed(1) + '" y="' + (y1 - 6).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="800" fill="currentColor">' + esc(v.n) + '</text>';
+    h += '</g>';
+  });
+  h += '<text x="6" y="14" font-size="10" font-weight="700" fill="currentColor" opacity=".55">von Süden · gestrichelt: Platz der Unterlage ' + esc(ul.n) + '</text></svg>';
+  return h;
+};
+const pctD = (a, b) => { const x = Math.round((b - a) * 100); return (x > 0 ? '+' : x < 0 ? '−' : '±') + Math.abs(x); };
+const m1t = (v) => v.toFixed(1).replace('.', ',');
+const cutNote = (t, d) => {
+  const w = !cutOk(t, 'verj', d), sm = !cutOk(t, 'inw', d);
+  if (OBST[t.art].cut === 'ernte') return w ? 'Jetzt ist Schnittzeit, direkt nach der Ernte.' : cutOk(t, 'verj', d) + '.';
+  return w ? 'Jetzt ist Winterschnitt: alle Schnitte gehen.' : sm ? 'Jetzt ist Sommerschnitt: Wasserschosse, Auslichten und Ableiten gehen, Verjüngen und starkes Einkürzen erst im Winter.' : cutOk(t, 'verj', d) + '.';
+};
+// Vorschau eines Schnitts: dieselbe Jahresrechnung mit dem zusätzlichen Eingriff
+const cutPreview = (t, k, g, d) => {
+  const p = treePreview(t, { t: 'cut', k, g, d }), why = treeCan('cut', t.id, { k, g }, d);
+  let h = '<div class="act tprev"><p><b>' + CUTK[k][0] + (g >= 0 ? ' · ' + grpName(groupsAt(t, d)[g], g) : '') + '</b><br>' + CUTK[k][1] + '.</p></div><div class="grid4">';
+  h += '<div class="m"><span>Ernte dieses Jahr</span><b>' + kg(p.kg[0]) + ' → ' + kg(p.kg[1]) + ' kg</b></div>';
+  h += '<div class="m"><span>Blütenknospen nächstes Jahr</span><b>' + budWord(p.bud[0]) + ' → ' + budWord(p.bud[1]) + '</b></div>';
+  h += '<div class="m"><span>Wasserschosse im Herbst</span><b>' + Math.round(p.ws[0]) + ' → ' + Math.round(p.ws[1]) + '</b></div>';
+  h += '<div class="m"><span>Licht in der Krone</span><b>' + pct(p.li[0]) + ' → ' + pct(p.li[1]) + '</b></div>';
+  h += '<div class="m"><span>Kronenradius im Herbst</span><b>' + m1t(p.R[0]) + ' → ' + m1t(p.R[1]) + ' m</b></div>';
+  h += '<div class="m"><span>Fruchtgröße</span><b>' + pctD(p.mf[0], p.mf[1]) + ' %</b></div></div>';
+  h += why ? '<div class="note">' + esc(why) + '.</div>' : '';
+  h += '<div class="btnrow"><button class="btn ghost" data-act="tCutX">Abbrechen</button><button class="btn" data-act="tCutDo"' + (why ? ' disabled' : '') + '>Jetzt schneiden</button></div>';
+  return h + '<div class="note">Vorschau mit demselben Modell und Wetter wie die Ernteprognose.' + ok('Modell') + '</div>';
+};
+const TACTN = { cut: 'Schnitt', thin: 'Ausgedünnt', waterT: 'Gegossen (100 l)', fleeceT: 'Vlies über der Blüte', band: 'Wellpappgürtel angelegt', fall: 'Fallobst gesammelt', rake: 'Laub gerecht', mumien: 'Fruchtmumien entfernt', graft: 'Veredelt', reiser: 'Edelreiser geschnitten', monilia: 'Monilia-Triebe geschnitten' };
+const TCARE = [['thin', 'Ausdünnen', '#c0603a'], ['waterT', 'Gießen, 100 l', '#3f7fae'], ['fleeceT', 'Vlies über die Blüte', '#6f8aa0'], ['band', 'Wellpappgürtel', '#a5763a'], ['fall', 'Fallobst sammeln', '#8a6a3c'], ['rake', 'Laub rechen', '#8a7a3c'], ['mumien', 'Fruchtmumien holen', '#6b4a2a'], ['monilia', 'Monilia-Triebe schneiden', '#8a6a3c']];
+const tactLine = (e, t) => TACTN[e.t] + (e.t === 'cut' ? ': ' + CUTK[e.k][0] + (e.g >= 0 && t ? ' (' + grpName(t.s.G[e.g] || {}, e.g) + ')' : '') : e.t === 'graft' ? ': ' + GRAFTM[e.k][0] + ' mit ‚' + sortOf(sortArt(e.v), e.v).n + '‘' + (t ? ' auf ' + grpName(t.s.G[e.g] || {}, e.g) : '') : e.t === 'reiser' ? ': ‚' + sortOf(sortArt(e.v), e.v).n + '‘' + (e.tr === 'boerse' ? ' von der Reiserbörse' : '') : '');
+// ---------- Planungsmodus ----------
+const renderTree = (t, d) => {
+  const r = TSIM[t.id], sp = OBST[t.art], v = sortOf(t.art, t.v), ul = ulOf(t.art, t.ul), G = groupsAt(t, d), geo = treeGeoAt(t, d);
+  if (tGrp >= G.length || G[tGrp].L <= 0.03) tGrp = G.findIndex((g) => g.L > 0.03);
+  let h = '<div class="kicker">' + sp.baum + ' · ' + t.s.age + ' Jahre · Unterlage ' + esc(ul.n) + '</div><h2>' + esc(treeName(t)) + '</h2>';
+  h += '<p class="tstage">' + esc(treeStage(t, d)) + '</p>';
+  if (!r) return h;
+  const hk = r.grp.reduce((a, q) => a + q.kg * cl01((d - q.hw[0]) / Math.max(1, q.hw[1] - q.hw[0])), 0);
+  h += '<div class="grid4"><div class="m"><span>Ernte ' + st.year + (isFut(d) || d < Math.max(...r.grp.map((q) => q.hw[1])) ? ' (Prognose)' : '') + '</span><b>' + kg(r.kg) + ' kg</b></div>'
+    + '<div class="m"><span>davon bis ' + fmt(d) + '</span><b>' + kg(hk || 0) + ' kg</b></div>'
+    + '<div class="m"><span>Höhe · Krone</span><b>' + m1t(geo.H) + ' · ' + m1t(2 * geo.R) + ' m</b></div>'
+    + '<div class="m"><span>Licht in der Krone</span><b>' + pct(r.lightIn) + '</b></div>'
+    + '<div class="m"><span>Blütenknospen fürs nächste Jahr</span><b>' + budWord(budAvg(r.end.G)) + '</b></div>'
+    + '<div class="m"><span>Wasser im Wurzelraum</span><b>' + (r.leaf[Math.floor(d)] > 0.02 ? pct(r.ws[Math.floor(d)]) : 'Winterruhe') + '</b></div></div>';
+  const loss = treeLoss(t);
+  h += '<div class="note">Blüte am ' + fmt(r.bloom) + (r.bloom - sp.bloom >= 4 ? ', später als im Mittel' : r.bloom - sp.bloom <= -4 ? ', früher als im Mittel' : '') + '. ' + (loss.length ? 'Was den Ertrag bremst: ' + loss.slice(0, 4).map(([n, x, e]) => n + ' −' + Math.round(x * 100) + ' %').join(', ') + '.' : 'Nichts bremst den Ertrag nennenswert.') + ok('plausibel') + '</div>';
+  // Seitenansicht und Astgruppe
+  h += '<h3>Krone</h3>' + treeSVG(t, d, tGrp);
+  const g = G[tGrp];
+  if (g) h += '<div class="note"><b>' + grpName(g, tGrp) + '</b>: ' + m1t(g.L) + ' m lang, ' + Math.round(g.a) + '° aus der Senkrechten, Fruchtholz ' + Math.round(g.fw) + ' Jahre, ' + (g.d > 1.05 ? 'dicht' : g.d > 0.7 ? 'locker' : 'licht') + (Math.round(g.ws) ? ', ' + Math.round(g.ws) + ' Wasserschoss' + (Math.round(g.ws) > 1 ? 'e' : '') : '') + ', Sorte ‚' + esc(sortOf(t.art, g.v).n) + '‘. Blütenknospen: ' + budWord(g.bud) + '.</div>';
+  // Schnitt
+  const sug = pruneSuggest(t, d);
+  h += '<h3>Schnitt</h3>';
+  if (sug.length) h += '<ul class="tasks tsug">' + sug.slice(0, 5).map(([k, gi, why]) => '<li><span style="flex:1">' + esc(why) + '</span><button class="mini" data-act="tCut" data-k="' + k + '" data-g="' + gi + '">' + CUTK[k][0] + '</button></li>').join('') + '</ul>';
+  else h += '<div class="note">Der Baum braucht gerade keinen Schnitt.</div>';
+  if (tCut) h += cutPreview(t, tCut.k, tCut.g, d);
+  else h += '<div class="tcuts">' + Object.keys(CUTK).map((k) => { const gi = k === 'ws' ? -1 : k === 'comp' ? 4 : tGrp; return '<button class="mini" data-act="tCut" data-k="' + k + '" data-g="' + gi + '" title="' + esc(CUTK[k][1]) + '">' + CUTK[k][0] + '</button>'; }).join('') + '</div><div class="note">' + esc(cutNote(t, d)) + ' Einen Schnitt antippen zeigt erst die Wirkung, dann schneidest du.</div>';
+  // Pflege
+  const care = TCARE.filter(([k]) => !treeCan(k, t.id, {}, Math.floor(d)) || hasTact(k, t.id, Math.floor(d)));
+  h += '<h3>Pflege</h3>' + (care.length ? '<div class="czActs">' + care.map(([k, n, col]) => { const on = hasTact(k, t.id, Math.floor(d)); return '<button class="czAct" data-act="tAct" data-t="' + k + '"' + (on ? ' aria-pressed="true"' : '') + ' style="--c:' + col + '">' + (on ? '✓ ' : '') + n + '</button>'; }).join('') + '</div>' : '<div class="note">Gerade gibt es am Baum nichts zu tun außer Schauen.</div>');
+  // Bestäubung
+  h += '<h3>Bestäubung</h3>' + pollBox(t, r);
+  // Veredeln und Reiser
+  h += '<h3>Veredeln</h3>' + graftBox(t, d, G);
+  // Zukunft
+  h += '<h3>Die nächsten zehn Jahre</h3>' + (tShowProj ? projBox(t) : '<div class="btnrow"><button class="btn ghost" data-act="tProj">Wachstum und Ertrag vorausrechnen</button></div>');
+  // Eingriffe dieses Jahr
+  const ev = TACTS.filter((e) => e.y === st.year && (e.tr === t.id || (e.tr === 'boerse' && sortArt(e.v) === t.art))).sort((a, b) => a.d - b.d);
+  if (ev.length) h += '<h3>Eingriffe ' + st.year + '</h3><ul class="tasks">' + ev.map((e) => '<li><span style="flex:1">' + fmt(e.d) + ': ' + esc(tactLine(e, t)) + '</span><button class="mini" data-act="tUn" data-t="' + e.t + '" data-tr="' + e.tr + '" data-d="' + e.d + '" data-g="' + (e.g == null ? '' : e.g) + '" data-k="' + (e.k || '') + '" data-v="' + (e.v || '') + '" aria-label="Zurücknehmen">×</button></li>').join('') + '</ul>';
+  h += '<h3>Sorte und Unterlage</h3><div class="note"><b>' + esc(v.n) + '</b>: ' + esc(v.note) + (v.lager ? ' Lager: ' + esc(v.lager) + '.' : '') + '<br><b>' + esc(ul.n) + '</b>: ' + esc(ul.note) + ' Erste Früchte nach etwa ' + ul.ff + ' Jahren.' + ok('Überlieferung') + '</div>';
+  h += '<div class="btnrow"><button class="btn ghost" data-act="garden">‹ Garten</button><button class="btn ghost" data-act="tDel">' + (tDel ? 'Wirklich roden?' : 'Baum roden') + '</button></div>';
+  return h;
+};
+const pollBox = (t, r) => {
+  const sp = OBST[t.art], v = sortOf(t.art, t.v), dn = [...new Set([].concat(...r.donor))].map((x) => sortOf(t.art, x).n);
+  let h = '<div class="note">‚' + esc(v.n) + '‘ ist ' + (v.sf >= 1 ? 'selbstfruchtbar' : v.sf >= 0.4 ? 'teilweise selbstfruchtbar' : 'selbstunfruchtbar') + (v.pl === 3 ? ' und triploid: ihr Pollen taugt nicht, sie braucht zwei andere Sorten in der Nähe' : '') + '. ';
+  if (v.sf < 1) h += dn.length ? 'Pollenspender im Garten: ' + dn.map(esc).join(', ') + '. ' : 'Im Garten blüht keine passende Sorte zur selben Zeit; die Bienen bringen Pollen aus Nachbargärten mit, etwa ' + pct(sp.neigh) + ' Ansatz. ';
+  h += 'In der Blüte waren ' + (r.fly || 0) + ' von ' + (r.bloomDays || 0) + ' Tagen gutes Flugwetter für Bienen (ab ' + (GARD.hotel ? '11 °C mit Mauerbienen' : '13 °C') + ').' + ok('belegt') + '</div>';
+  if (!GARD.hotel) h += '<div class="btnrow"><button class="btn ghost" data-act="tStruct" data-k="hotel">Nisthilfe für Mauerbienen aufhängen</button></div>';
+  if (!GARD.nest && sp.wick) h += '<div class="btnrow"><button class="btn ghost" data-act="tStruct" data-k="nest">Meisenkasten aufhängen</button></div>';
+  return h;
+};
+const graftBox = (t, d, G) => {
+  const q = Math.floor(d), sorts = OSORT[t.art], sc = scionsFor(st.year, q), r = TSIM[t.id], gs = G[tGrp];
+  if (!tGv || !sorts.some((x) => x.id === tGv)) tGv = (sorts.find((x) => !t.s.G.some((g) => g.v === x.id)) || sorts[0]).id;
+  let h = '';
+  (r.graft || []).forEach((x) => { h += '<div class="note">' + fmt(x.d) + ': ' + GRAFTM[x.k][0] + ' mit ‚' + esc(sortOf(t.art, x.v).n) + '‘ auf ' + grpName(t.s.G[x.g], x.g) + ' · ' + (q < x.show ? 'ob es anwächst, zeigt sich ab ' + fmt(x.show) : x.ok ? 'angewachsen' + (x.k === 'oku' ? ', das Auge treibt im Frühjahr' : '') : 'nicht angewachsen. Nächstes Jahr wieder versuchen') + '</div>'; });
+  h += '<div class="tgf"><label class="fld"><span>Sorte</span><select data-act="tGv">' + sorts.map((x) => '<option value="' + x.id + '"' + (x.id === tGv ? ' selected' : '') + '>' + esc(x.n) + (sc[x.id] === 'winter' ? ' · Reiser liegen bereit' : gardenSorts()[x.id] ? ' · im Garten' : '') + '</option>').join('') + '</select></label>';
+  h += '<label class="fld"><span>Methode</span><select data-act="tGk">' + Object.keys(GRAFTM).map((k) => '<option value="' + k + '"' + (k === tGk ? ' selected' : '') + '>' + GRAFTM[k][0] + '</option>').join('') + '</select></label></div>';
+  let why = treeCan('graft', t.id, { g: tGrp, v: tGv, k: tGk }, q); const gw = graftWin(tGk, r.bb); if (why === GRAFTM[tGk][0] + ': ' + GRAFTM[tGk][2]) why = 'Jetzt nicht: ' + GRAFTM[tGk][0] + ' geht dieses Jahr vom ' + fmt(gw[0]) + ' bis ' + fmt(gw[1]);
+  h += '<div class="note">Auf ' + (gs ? grpName(gs, tGrp) : 'den gewählten Ast') + ' (im Bild antippen). ' + esc(GRAFTM[tGk][2]) + '. Wächst in etwa ' + Math.round(GRAFTM[tGk][1] * 100) + ' % der Fälle an.' + ok('belegt') + (why ? '<br><b>' + esc(why) + '.</b>' : '') + '</div>';
+  h += '<div class="btnrow"><button class="btn" data-act="tGraft"' + (why ? ' disabled' : '') + '>Veredeln</button></div>';
+  // Edelreiser: vom eigenen Baum oder von der Reiserbörse
+  const own = [...new Set(t.s.G.filter((g) => g.L > 0.2).map((g) => g.v))];
+  if (!tBv || !sorts.some((x) => x.id === tBv)) tBv = (sorts.find((x) => !own.includes(x.id)) || sorts[0]).id;
+  const wOwn = treeCan('reiser', t.id, { v: own[0] }, q), wB = treeCan('reiser', 'boerse', { v: tBv }, q);
+  h += '<div class="note">Edelreiser schneidet man im Winter von einjährigen Trieben und lagert sie kühl und feucht bis zum Veredeln. Okulieren geht im Sommer mit frischen Trieben aus dem Garten.</div>';
+  h += '<div class="btnrow">' + own.map((x) => '<button class="btn ghost" data-act="tReiser" data-v="' + x + '"' + (wOwn || sc[x] ? ' disabled' : '') + '>Reiser von ‚' + esc(sortOf(t.art, x).n) + '‘ schneiden</button>').join('') + '</div>';
+  h += '<div class="tgf"><label class="fld"><span>Reiserbörse</span><select data-act="tBv">' + sorts.map((x) => '<option value="' + x.id + '"' + (x.id === tBv ? ' selected' : '') + '>' + esc(x.n) + (x.pl === 3 ? ' (triploid)' : '') + '</option>').join('') + '</select></label><button class="btn ghost" data-act="tBoerse"' + (wB || sc[tBv] ? ' disabled' : '') + '>Reiser holen</button></div>';
+  if (wB && wOwn) h += '<div class="note">' + esc(wB) + '.</div>';
+  return h;
+};
+const projBox = (t) => {
+  const key = JSON.stringify([t.id, t.s, t.art, t.v, t.ul, st.year, GARD.loc]);
+  if (key !== tProjK) { tProjK = key; tProj = [treeProject(t, 10, false), treeProject(t, 10, true)]; }
+  const [a, b] = tProj, W = 300, H = 120, mk = Math.max(1, ...a.map((x) => x.kg), ...b.map((x) => x.kg)), X = (i) => 26 + i * (W - 36) / 9, Y = (v) => 12 + (1 - v / mk) * (H - 34);
+  const line = (p, col, dash) => '<polyline fill="none" stroke="' + col + '" stroke-width="2.4"' + (dash ? ' stroke-dasharray="5 4"' : '') + ' points="' + p.map((x, i) => X(i).toFixed(1) + ',' + Y(x.kg).toFixed(1)).join(' ') + '"/>';
+  let h = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="treeSvg" role="img" aria-label="Ertrag der nächsten zehn Jahre">' + line(a, '#b0546e', true) + line(b, '#2f7d57');
+  a.forEach((x, i) => { if (i % 3 === 0) h += '<text x="' + X(i).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="9" fill="currentColor" opacity=".6">' + x.y + '</text>'; });
+  h += '<text x="4" y="' + (Y(mk) + 4).toFixed(1) + '" font-size="9" fill="currentColor" opacity=".6">' + kg(mk) + ' kg</text></svg>';
+  const sum = (p) => p.reduce((s, x) => s + x.kg, 0);
+  h += '<div class="note"><b style="color:#2f7d57">Mit Erhaltungsschnitt und Ausdünnen</b>: ' + kg(sum(b)) + ' kg in zehn Jahren, nach zehn Jahren ' + m1t(b[9].H) + ' m hoch. <b style="color:#b0546e">Ohne Schnitt</b>: ' + kg(sum(a)) + ' kg, ' + m1t(a[9].H) + ' m hoch, die Krone verdichtet und trägt im Wechsel. Wetter aus dem Klimamodell.' + ok('Modell') + '</div>';
+  return h;
+};
+ACT.tGrp = (el) => { tGrp = +el.dataset.g; if (tCut && tCut.k !== 'ws' && tCut.k !== 'comp') tCut.g = tGrp; renderPanel(); };
+ACT.tCut = (el) => { tCut = { k: el.dataset.k, g: +el.dataset.g }; if (tCut.g >= 0) tGrp = tCut.g; renderPanel(); };
+ACT.tCutX = () => { tCut = null; renderPanel(); };
+ACT.tCutDo = () => { const t = treeSel(); if (!t || !tCut) return; const c = tCut; if (CMD.tact('cut', t.id, { g: c.g, k: c.k })) { tCut = null; figDo(treeSpot(t), 'kneel', TLINE.cut); toast(CUTK[c.k][0] + ': erledigt'); } };
+ACT.tAct = (el) => { const t = treeSel(), k = el.dataset.t; if (!t || el.getAttribute('aria-pressed') === 'true') return; if (CMD.tact(k, t.id, {})) figDo(treeSpot(t), POSE[k === 'waterT' ? 'water' : 'kneel'], TLINE[k]); };
+ACT.tUn = (el) => CMD.untact(el.dataset.t, el.dataset.tr, +el.dataset.d, el.dataset.g === '' ? null : +el.dataset.g, el.dataset.k || null, el.dataset.v || null);
+ACT.tStruct = (el) => CMD.structure(el.dataset.k);
+ACT.tGv = (el) => { tGv = el.value; renderPanel(); };
+ACT.tGk = (el) => { tGk = el.value; renderPanel(); };
+ACT.tBv = (el) => { tBv = el.value; renderPanel(); };
+ACT.tGraft = () => { const t = treeSel(); if (t && CMD.tact('graft', t.id, { g: tGrp, v: tGv, k: tGk })) { figDo(treeSpot(t), 'kneel', TLINE.graft); toast('Veredelt: ' + sortOf(t.art, tGv).n); } };
+ACT.tReiser = (el) => { const t = treeSel(); if (t && CMD.tact('reiser', t.id, { v: el.dataset.v })) toast('Edelreiser liegen kühl im Keller'); };
+ACT.tBoerse = () => { const t = treeSel(); if (t && CMD.tact('reiser', 'boerse', { v: tBv })) toast('Reiser von der Börse: ' + sortOf(t.art, tBv).n); };
+ACT.tProj = () => { tShowProj = true; renderPanel(); };
+ACT.tDel = () => { const t = treeSel(); if (!t) return; if (!tDel) { tDel = true; renderPanel(); return; } tDel = false; CMD.removeTree(t.id); goGarden(); };
+// Zeilen im Gartenpanel
+const treeRows = (d) => GARD.trees.map((t) => { const r = TSIM[t.id]; return '<button class="bedRow" data-act="tree" data-tr="' + t.id + '"><b>' + esc(treeName(t)) + '</b><span class="crops"><span><i style="background:' + OBST[t.art].col + '"></i>' + esc(treeStage(t, d)) + '</span></span><span class="yl">' + (r ? 'Ernte ' + st.year + ' ' + kg(r.kg) + ' kg' + (r.kg > 0.1 ? ', ab ' + fmt(Math.min(...r.grp.map((q) => q.hw[0]))) : '') : '') + '</span></button>'; }).join('');
+// ---------- Garten bearbeiten: Bäume pflanzen und roden ----------
+let pArt = 'apfel', pV = '', pUl = '';
+const freeTreeSpot = () => {
+  const L = GARD.lawn; let best = null, bs = -1;
+  for (let x = -L.w / 2 + 0.8; x <= L.w / 2 - 0.8; x += 0.25) for (let z = -0.2 - L.d / 2 + 0.8; z <= -0.2 + L.d / 2 - 0.8; z += 0.25) {
+    if (GARD.beds.some((b) => Math.abs(b.x - x) < b.nx * CELL / 2 + 0.5 && Math.abs(b.z - z) < b.nz * CELL / 2 + 0.5)) continue;
+    if (Math.hypot(x - GARD.shed.x, z - GARD.shed.z) < 1.4 || Math.hypot(x - GARD.heap.x, z - GARD.heap.z) < 1) continue;
+    const dt = Math.min(4, ...GARD.trees.map((t) => Math.hypot(x - t.x, z - t.z))), sc = dt - 0.15 * Math.abs(z + L.d / 2); // lieber im Norden, dann beschattet er weniger
+    if (dt >= 1.2 && sc > bs) { bs = sc; best = { x: Math.round(x * 20) / 20, z: Math.round(z * 20) / 20 }; }
+  }
+  return best;
+};
+const treeEditor = () => {
+  const vs = OSORT[pArt], us = OUL[pArt]; if (!vs.some((x) => x.id === pV)) pV = vs[0].id; if (!us.some((x) => x.id === pUl)) pUl = us[Math.min(1, us.length - 1)].id;
+  let h = '<h3>Obstbäume</h3>';
+  h += GARD.trees.length ? GARD.trees.map((t) => '<div class="stp"><span>' + esc(treeName(t)) + ' · ' + esc(ulOf(t.art, t.ul).n) + '</span><button class="mini" data-act="delTree" data-id="' + t.id + '" aria-label="' + esc(treeName(t)) + ' roden">×</button></div>').join('') : '<div class="note">Noch kein Obstbaum.</div>';
+  h += '<div class="tgf"><label class="fld"><span>Obstart</span><select data-act="pArt">' + Object.keys(OBST).map((k) => '<option value="' + k + '"' + (k === pArt ? ' selected' : '') + '>' + OBST[k].baum + '</option>').join('') + '</select></label>'
+    + '<label class="fld"><span>Sorte</span><select data-act="pV">' + vs.map((x) => '<option value="' + x.id + '"' + (x.id === pV ? ' selected' : '') + '>' + esc(x.n) + '</option>').join('') + '</select></label>'
+    + '<label class="fld"><span>Unterlage</span><select data-act="pUl">' + us.map((x) => '<option value="' + x.id + '"' + (x.id === pUl ? ' selected' : '') + '>' + esc(x.n) + '</option>').join('') + '</select></label></div>';
+  const u = ulOf(pArt, pUl), spot = freeTreeSpot();
+  h += '<div class="note">' + esc(sortOf(pArt, pV).note) + ' ' + esc(u.note) + ' Wird etwa ' + m1t(u.H) + ' m hoch und ' + m1t(2 * u.R) + ' m breit.' + ok('Überlieferung') + '</div>';
+  h += '<div class="btnrow"><button class="btn ghost" data-act="addTree"' + (GARD.trees.length >= 6 || !spot ? ' disabled' : '') + '>' + (spot ? 'Baum pflanzen' : 'Kein Platz mehr frei') + '</button></div>';
+  return h;
+};
+ACT.pArt = (el) => { pArt = el.value; pV = ''; pUl = ''; renderPanel(); };
+ACT.pV = (el) => { pV = el.value; renderPanel(); };
+ACT.pUl = (el) => { pUl = el.value; renderPanel(); };
+ACT.addTree = () => { const s = freeTreeSpot(); if (!s) return; const id = CMD.plantTree(pArt, pV, pUl, s.x, s.z); if (id) toast('Gepflanzt: ' + treeName(treeById(id))); };
+ACT.delTree = (el) => CMD.removeTree(el.dataset.id);
+// ---------- Cozy-Modus ----------
+const TLINE = { cut: 'Schnipp, mehr Licht für die Krone.', thin: 'Eine Frucht je Büschel reicht.', waterT: 'Ein großer Schluck für die Wurzeln.', fleeceT: 'Warm eingepackt, liebe Blüten.', band: 'Ein Gürtel gegen die Wickler.', fall: 'Fallobst in den Eimer.', rake: 'Das schorfige Laub kommt weg.', mumien: 'Weg mit den Mumien.', monilia: 'Bis ins gesunde Holz zurück.', graft: 'Gut verbunden, jetzt heißt es warten.', reiser: 'Reiser für den Frühling.' };
+const treeMood = (t, d) => {
+  const r = TSIM[t.id]; if (!r) return { k: 'rest', why: '' };
+  const q = Math.floor(d), dd = dI(q), lf = r.leaf[q];
+  if (q < r.bb || (q > 280 && lf < 0.3)) return { k: 'rest', why: treeStage(t, d) };
+  if (q <= r.bloom + 10 && WX.tmin[dd] < -1.5) return { k: 'cold', why: 'Nachtfrost ' + Math.round(WX.tmin[dd]).toString().replace('-', '−') + ' °C in der Blüte' };
+  if (q >= r.bloom - 3 && q <= r.bloom + 7) return { k: 'bloom', why: 'blüht' + (r.fly != null ? '' : ', die Bienen fliegen bei Sonne') };
+  if (r.ws[q] < 0.5 && lf > 0.3) return { k: 'dry', why: 'der Wurzelraum ist zu ' + pct(1 - r.ws[q]) + ' ausgetrocknet' };
+  if (r.thinned == null && q >= r.bloom + 38 && q <= r.bloom + 62 && r.grp.some((g) => g.F > 0.95)) return { k: 'heavy', why: 'hängt voller Früchte; ausdünnen macht sie größer' };
+  if (r.scab[q] > 0.15 && OBST[t.art].scab) return { k: 'sick', why: OBST[t.art].scab + ' auf ' + pct(r.scab[q]) + ' der Blätter' };
+  if (r.grp.some((g) => g.kg > 0.2 && q >= g.hw[0] && q <= g.hw[1])) return { k: 'ripe', why: 'Früchte sind reif' };
+  if (r.lightIn < 0.55 || pruneSuggest(t, d).some(([k]) => k === 'comp' || k === 'inw')) return { k: 'dense', why: 'die Krone ist dicht, nur ' + pct(r.lightIn) + ' Licht innen' };
+  return { k: 'ok', why: treeStage(t, d) };
+};
+const czTreeCards = (d) => (GARD.trees.length ? '<h3>Obstbäume</h3><div class="czBeds">' + GARD.trees.map((t) => { const m = treeMood(t, d); return '<button class="czBed" data-act="tree" data-tr="' + t.id + '"><b>' + esc(treeShort(t)) + '</b><span>' + esc(sortOf(t.art, t.v).n) + '</span><i>' + moodSVG(m.k, 22) + '<em>' + MOODS[m.k][0] + '</em></i></button>'; }).join('') + '</div>' : '');
+const czTree = (t, d) => {
+  const r = TSIM[t.id], m = treeMood(t, d), q = Math.floor(d), sp = OBST[t.art];
+  let h = czHead(d) + '<div class="czBack"><button class="btn ghost" data-act="garden">‹ Garten</button><b>' + esc(treeName(t)) + '</b></div>';
+  const stars = r ? starsN(r.capKg > 0 ? Math.min(1, r.kg / (0.7 * r.capKg)) : 0) : -1;
+  h += '<div class="czPlant">' + moodSVG(m.k, 54) + '<div><b>' + esc(treeShort(t)) + '</b><span class="czMood" style="color:' + MOODS[m.k][1] + '">' + MOODS[m.k][0] + '</span>' + (t.s.age + 1 >= ulOf(t.art, t.ul).ff ? starSVG(stars) : '') + '<span class="czSt">' + esc(treeStage(t, d)) + '</span>' + (st.lupe ? '<small>' + esc(m.why) + (r ? ' · Ernte ' + kg(r.kg) + ' kg' : '') + '</small>' : '') + '</div></div>';
+  // Pflege: dieselben Prüfungen wie im Planungsmodus, nur was heute geht
+  const btn = (act, txt, col, on, data) => '<button class="czAct" data-act="' + act + '"' + (data || '') + (on ? ' aria-pressed="true"' : '') + ' style="--c:' + col + '">' + txt + '</button>';
+  let acts = '';
+  pruneSuggest(t, q).filter(([k, g]) => !treeCan('cut', t.id, { k, g }, q)).filter(([k], i, a) => a.findIndex((x) => x[0] === k) === i).slice(0, 3).forEach(([k, g]) => { acts += btn('czTCut', CUTK[k][0], '#2f7d57', false, ' data-k="' + k + '" data-g="' + g + '"'); });
+  TCARE.forEach(([k, n, col]) => { const on = hasTact(k, t.id, q); if (on || !treeCan(k, t.id, {}, q)) acts += btn('tAct', on ? '✓ ' + n : n, col, on, ' data-t="' + k + '"'); });
+  const sc = scionsFor(st.year, q), sv = Object.keys(sc).find((v) => sc[v] === 'winter' && sortArt(v) === t.art && !t.s.G.some((g) => g.v === v));
+  if (sv) { const gi = [1, 2, 3].sort((a, b) => groupsAt(t, q)[b].fw - groupsAt(t, q)[a].fw)[0]; if (!treeCan('graft', t.id, { g: gi, v: sv, k: 'rind' }, q)) acts += btn('czTGraft', '‚' + sortOf(t.art, sv).n + '‘ aufpfropfen', '#7a5b40', false, ' data-g="' + gi + '" data-v="' + sv + '"'); }
+  if (!GARD.hotel && sp.neigh < 1) acts += btn('tStruct', 'Bienenhotel aufhängen', '#c99a27', false, ' data-k="hotel"');
+  h += acts ? '<div class="czActs">' + acts + '</div>' : '<div class="czCalm">' + moodSVG('ok', 34) + '<p>Der Baum braucht gerade nichts.</p></div>';
+  h += treeSVG(t, d, -1);
+  if (r && r.graft.length) h += r.graft.map((x) => '<div class="note">' + esc(sortOf(t.art, x.v).n) + ': ' + (q < x.show ? 'wartet, ob das Reis anwächst' : x.ok ? 'angewachsen!' : 'leider nicht angewachsen') + '</div>').join('');
+  if (st.lupe && r) { const loss = treeLoss(t); if (loss.length) h += '<div class="note">Was den Ertrag bremst: ' + loss.slice(0, 3).map(([n, x]) => n + ' −' + Math.round(x * 100) + ' %').join(', ') + '</div>'; }
+  return h;
+};
+ACT.czTCut = (el) => { const t = treeSel(), k = el.dataset.k; if (t && CMD.tact('cut', t.id, { g: +el.dataset.g, k })) figDo(treeSpot(t), 'kneel', TLINE.cut); };
+ACT.czTGraft = (el) => { const t = treeSel(); if (t && CMD.tact('graft', t.id, { g: +el.dataset.g, v: el.dataset.v, k: 'rind' })) figDo(treeSpot(t), 'kneel', TLINE.graft); };
+// Reiserbank im Dialog der Samentüten
+const reiserBank = () => {
+  const ks = Object.keys(st.reiser || {}).filter((v) => sortArt(v));
+  let h = '<h3>Reiserbank</h3>';
+  if (!ks.length) return h + '<div class="note">Noch leer. Jede Sorte, die im Garten wächst oder deren Reiser du holst, kommt hierher.</div>';
+  return h + '<div class="seeds">' + ks.map((v) => { const a = sortArt(v), s = sortOf(a, v); return '<div class="seed" style="--c:' + OBST[a].col + '"><b>' + esc(s.n) + '</b><span>' + OBST[a].baum + ' · seit ' + st.reiser[v] + '</span><span>Blüte ' + (s.bl < 0 ? 'früh' : s.bl > 2 ? 'spät' : 'mittel') + (s.pl === 3 ? ', triploid' : '') + (OBST[a].scab ? ', ' + OBST[a].scab + ' ' + (s.sc < 0.3 ? 'kaum' : s.sc < 0.7 ? 'mittel' : 'anfällig') : '') + '</span></div>'; }).join('') + '</div>';
 };
 // ---------- Pflanzplan-Editor ----------
 // Ein Feld trägt mehrere Pflanzungen nacheinander. "Ab heute" lässt Vergangenes stehen, "ganze Saison" plant neu.
 const CANDS = ['T', 'b', 'M', 'B', 'K', 'C', 'Z', 'S', 'P', 'Q', 'R', 'L', 'E', 'F', 'G', '.'];
 const undoStack = [];
-const pushUndo = () => { undoStack.push(JSON.stringify({ g: packGarden(), a: ACTS })); if (undoStack.length > 30) undoStack.shift(); };
-const undo = () => { const s = undoStack.pop(); if (!s) return; const o = JSON.parse(s); GARD = o.g; ACTS = o.a; applyGarden(false); };
+const pushUndo = () => { undoStack.push(JSON.stringify({ g: packGarden(), a: ACTS, ta: TACTS })); if (undoStack.length > 30) undoStack.shift(); };
+const undo = () => { const s = undoStack.pop(); if (!s) return; const o = JSON.parse(s); GARD = o.g; ACTS = o.a; if (o.ta) TACTS = o.ta; st.tsel = st.tsel && GARD.trees.some((t) => t.id === st.tsel) ? st.tsel : null; applyGarden(false); };
 const edMode = () => st.edMode || (st.day < 100 ? 'season' : 'now');
 // neuer Plan für ein Feld; null, wenn die Kultur nicht mehr in dieses Jahr passt
 const newPlanFor = (c, x, mode, d) => {
@@ -2443,7 +3241,8 @@ const applyGarden = (cam) => {
 // Alles hier ist Darstellung. Wirkungen auf das Modell laufen über CMD, genau wie im Planungsmodus.
 const MOODS = {
   ok: ['zufrieden', '#5a9a4e'], dry: ['durstig', '#3f7fae'], hungry: ['hungrig', '#c99a27'], sick: ['krank', '#8a6a3c'],
-  tight: ['zu eng', '#b0546e'], aphid: ['Läuse', '#6f8a2e'], ripe: ['erntereif', '#d9773a'], young: ['keimt', '#7fae6a'], hurt: ['angeschlagen', '#9a7a5a'], free: ['frei', '#a89a7a'], cold: ['friert', '#6f8aa0']
+  tight: ['zu eng', '#b0546e'], aphid: ['Läuse', '#6f8a2e'], ripe: ['erntereif', '#d9773a'], young: ['keimt', '#7fae6a'], hurt: ['angeschlagen', '#9a7a5a'], free: ['frei', '#a89a7a'], cold: ['friert', '#6f8aa0'],
+  bloom: ['blüht', '#d77f9f'], heavy: ['trägt schwer', '#c0603a'], dense: ['zu dicht', '#6d7f3c'], rest: ['ruht', '#8f9aa6']
 };
 // Eine einzige Stelle bewertet die Pflanze, mit festen Schwellen aus denselben Modellwerten wie im Planungsmodus
 const moodOf = (c, d) => {
@@ -2462,7 +3261,7 @@ const moodOf = (c, d) => {
 };
 // flaches Gesicht mit kleinem Zeichen, passend zu den Pflanzenbildern
 const moodSVG = (k, s) => {
-  const [t, col] = MOODS[k] || MOODS.ok, sad = ['dry', 'hungry', 'sick', 'cold', 'aphid', 'hurt'].includes(k), flat = ['tight', 'free'].includes(k);
+  const [t, col] = MOODS[k] || MOODS.ok, sad = ['dry', 'hungry', 'sick', 'cold', 'aphid', 'hurt'].includes(k), flat = ['tight', 'free', 'heavy', 'dense', 'rest'].includes(k);
   const mouth = sad ? '<path d="M8.5 16.2q3.5-2.6 7 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>' : flat ? '<path d="M8.8 15.4h6.4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>' : '<path d="M8.3 14.2q3.7 3.4 7.4 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
   const glyph = { dry: '<path d="M20 1.5c1.6 2.2 2.6 3.6 2.6 5a2.6 2.6 0 0 1-5.2 0c0-1.4 1-2.8 2.6-5z" fill="#3f7fae" stroke="#fff" stroke-width="1"/>', hungry: '<path d="M17.5 7.5c0-3.5 2.4-5.6 5.5-5.6 0 3.2-2.3 5.6-5.5 5.6z" fill="#d9b23a" stroke="#fff" stroke-width="1"/>', sick: '<circle cx="20" cy="4.5" r="3.2" fill="#6b4a2a" stroke="#fff" stroke-width="1"/>', aphid: '<ellipse cx="20" cy="4.6" rx="3.3" ry="2.6" fill="#8fbf3a" stroke="#fff" stroke-width="1"/>', tight: '<path d="M16.5 4.5h7M16.5 4.5l2-2M16.5 4.5l2 2M23.5 4.5l-2-2M23.5 4.5l-2 2" stroke="#b0546e" stroke-width="1.6" stroke-linecap="round"/>', hurt: '<path d="M17 2.5a3.6 3.6 0 1 0 6 3.8 2.2 2.2 0 1 1-2.6-3.2" fill="#c8ad74" stroke="#fff" stroke-width="1"/>', ripe: '<circle cx="20" cy="4.5" r="3.4" fill="#e0603f" stroke="#fff" stroke-width="1"/>', cold: '<path d="M20 1v7M17 2.8l6 3.4M23 2.8l-6 3.4" stroke="#6f8aa0" stroke-width="1.5" stroke-linecap="round"/>', young: '<path d="M20 8V4.5M20 5.5c-1.8 0-2.8-1-2.8-2.6 1.8 0 2.8 1 2.8 2.6zM20 4.8c1.6 0 2.6-.9 2.6-2.4-1.6 0-2.6.9-2.6 2.4z" stroke="#5a9a4e" stroke-width="1.2" fill="#7fae6a"/>' }[k] || '';
   return '<svg class="mood" width="' + s + '" height="' + s + '" viewBox="0 0 24 24" role="img" aria-label="' + t + '"><circle cx="12" cy="13" r="9.5" fill="' + col + '"/><circle cx="9" cy="11.3" r="1.25" fill="#fff"/><circle cx="15" cy="11.3" r="1.25" fill="#fff"/>' + mouth + glyph + '</svg>';
@@ -2476,6 +3275,7 @@ const czStage = (c, d) => { const p = phaseOf(c, d), nx = c.plan.find((q) => q.a
 // kurze Sätze für die Aufgabenkarten
 const CZT = { comp: 'hat Hunger: Kompost geben', water: 'ist durstig: gießen', leaf: 'kranke Blätter abzupfen', slug: 'Schnecken absammeln', fleece: 'Frost droht: Vlies auflegen', spray: 'Blattläuse abspritzen', turn: 'Komposthaufen umsetzen' };
 const czTasks = (d) => openTasks(d).filter((t) => t.act || t.n).sort((a, b) => (b.act ? 2 : 0) + (b.n ? 1 : 0) - (a.act ? 2 : 0) - (a.n ? 1 : 0)).slice(0, 3);
+const TMOODK = { cut: 'dense', thin: 'heavy', waterT: 'dry', fleeceT: 'cold', rake: 'sick', monilia: 'sick', hotel: 'bloom' };
 const czTaskLine = (t) => { const bn = t.b >= 0 && BEDS[t.b] ? 'Beet ' + BEDS[t.b].id : t.act === 'turn' ? 'Der Komposthaufen' : 'Der Garten'; return t.act && CZT[t.act] ? (t.act === 'turn' ? 'Komposthaufen umsetzen' : bn + ' ' + CZT[t.act]) : t.t; };
 const czHead = (d) => {
   const dd = dI(d), [dn, m] = dm(d), r = WX.rain[dd];
@@ -2486,13 +3286,14 @@ const czGarden = (d) => {
   let h = czHead(d);
   const ts = czTasks(d);
   h += '<h3>Was der Garten heute braucht</h3>';
-  h += ts.length ? '<div class="czCards">' + ts.map((t) => '<div class="czCard"><span class="czIco">' + moodSVG({ comp: 'hungry', water: 'dry', leaf: 'sick', slug: 'hurt', fleece: 'cold', spray: 'aphid' }[t.act] || 'ok', 34) + '</span><p>' + esc(czTaskLine(t)) + (st.lupe && t.act ? '<small>' + esc(t.t) + '</small>' : '') + '</p><button class="czGo" data-act="czDo" data-k="' + esc(t.key) + '" data-t="' + esc(t.t) + '" data-b="' + (t.b >= 0 && BEDS[t.b] ? BEDS[t.b].id : '') + '" data-a="' + (t.act || '') + '" data-bn="' + t.b + '">' + (t.act ? 'Machen' : 'Erledigt') + '</button></div>').join('') + '</div>'
+  h += ts.length ? '<div class="czCards">' + ts.map((t) => '<div class="czCard"><span class="czIco">' + moodSVG({ comp: 'hungry', water: 'dry', leaf: 'sick', slug: 'hurt', fleece: 'cold', spray: 'aphid' }[t.act] || (t.act && t.act.slice(0, 2) === 'T:' ? TMOODK[t.act.split(':')[1]] : '') || 'ok', 34) + '</span><p>' + esc(czTaskLine(t)) + (st.lupe && t.act ? '<small>' + esc(t.t) + '</small>' : '') + '</p><button class="czGo" data-act="czDo" data-k="' + esc(t.key) + '" data-t="' + esc(t.t) + '" data-b="' + (t.b >= 0 && BEDS[t.b] ? BEDS[t.b].id : '') + '" data-a="' + (t.act || '') + '" data-bn="' + t.b + '" data-tr="' + (t.tr || '') + '">' + (t.act ? 'Machen' : 'Erledigt') + '</button></div>').join('') + '</div>'
     : '<div class="czCalm">' + moodSVG('ok', 34) + '<p>Alles in Ordnung. Genieß den Tag im Garten.</p></div>';
   h += '<h3>Beete</h3><div class="czBeds">' + BEDS.map((b) => {
     const cnt = {}; b.cells.forEach((c) => { const k = moodOf(c, d).k; if (k !== 'free') cnt[k] = (cnt[k] || 0) + 1; });
     const ks = Object.keys(cnt).sort((x, y) => (x === 'ok') - (y === 'ok') || cnt[y] - cnt[x]).slice(0, 4);
     return '<button class="czBed" data-act="bed" data-bed="' + b.n + '"><b>Beet ' + b.id + '</b><span>' + esc(b.title || '') + '</span><i>' + (ks.length ? ks.map((k) => moodSVG(k, 22)).join('') : '<em>noch leer</em>') + '</i></button>';
   }).join('') + '</div>';
+  h += czTreeCards(d);
   h += czPantry(d);
   h += czQuests();
   h += '<div class="czFoot"><button class="btn ghost" data-act="coll">Samentüten und Ziele</button><button class="btn ghost" data-act="chrEdit">' + esc(chrNow().name) + ' anpassen</button></div>';
@@ -2561,8 +3362,8 @@ const LINE = { water: 'Schön feucht!', spray: 'Tschüss, Läuse!', comp: 'Frisc
 const bedSpot = (b) => ({ x: b.x, z: b.z });
 const heapSpot = () => ({ x: GARD.heap.x, z: GARD.heap.z });
 // Aufgabe: erst die Wirkung über CMD (wie im Planungsmodus), dann zeigt die Figur die Arbeit
-const czRunTask = (key, text, bedId, a, bn) => { const was = st.done[key] != null; CMD.task(key, text, bedId, a || undefined); if (was || !a) return; figDo(a === 'turn' ? heapSpot() : BEDS[bn] ? bedSpot(BEDS[bn]) : null, POSE[a] || 'kneel', LINE[a]); };
-ACT.czDo = (el) => czRunTask(el.dataset.k, el.dataset.t, el.dataset.b, el.dataset.a, +el.dataset.bn);
+const czRunTask = (key, text, bedId, a, bn, tr) => { const was = st.done[key] != null; CMD.task(key, text, bedId, a || undefined, tr || undefined); if (was || !a) return; const tt = tr && treeById(tr), ta = a.slice(0, 2) === 'T:' ? a.split(':')[1] : ''; figDo(tt ? treeSpot(tt) : a === 'turn' ? heapSpot() : BEDS[bn] ? bedSpot(BEDS[bn]) : null, ta ? (ta === 'waterT' ? 'water' : 'kneel') : POSE[a] || 'kneel', ta ? TLINE[ta] : LINE[a]); };
+ACT.czDo = (el) => czRunTask(el.dataset.k, el.dataset.t, el.dataset.b, el.dataset.a, +el.dataset.bn, el.dataset.tr);
 ACT.czAct = (el) => { const t = el.dataset.t, c = cells[st.sel], on = el.getAttribute('aria-pressed') === 'true'; if (t === 'roof') CMD.roof(c.b.n); else if (t === 'cut') CMD.cut(c.k); else if (!on) CMD.act(t, c.b.id); else return; if (t !== 'roof' || !on) figDo(c, POSE[t], LINE[t]); };
 ACT.czSel = (el) => { st.sel = +el.dataset.k; czPick = false; refresh(true); };
 ACT.czPick = () => { czPick = !czPick; if (czPick) setSpeed(0); renderPanel(); };
@@ -2627,14 +3428,16 @@ ACT.chrEdit = () => chrEdit(false);
 // ---------- Sprechblase über der Figur ----------
 const bubble = $('#bubble'); let sayTxt = '', sayUntil = 0, bubKey = '', bubTask = null, bubTxt = '';
 const say = (t, ms) => { sayTxt = t; sayUntil = performance.now() + (ms || 2800); };
+const TMOODLINE = { dry: 'hat Durst.', cold: 'friert in der Blüte.', bloom: 'blüht!', heavy: 'trägt schwer.', sick: 'hat Schorf.', ripe: 'hängt voller reifer Früchte!', dense: 'ist ganz schön dicht.' };
 const MOODLINE = { dry: 'hat Durst.', hungry: 'hat Hunger.', sick: 'sieht krank aus.', aphid: 'hat Läuse.', cold: 'friert.', hurt: 'ist angeknabbert.', tight: 'hat zu wenig Platz.', ripe: 'ist reif!' };
 const bubbleTick = (t) => {
   if (!isCozy() || tourI >= 0 || dlg.open || !chr.visible) { bubble.hidden = true; return; }
   const d = Math.floor(st.day);
   // Inhalt nur neu, wenn sich etwas geändert hat; Aufgaben kommen aus derselben Liste wie im Panel
-  const key = d + '|' + simVer + '|' + planVer + '|' + st.lvl + '|' + st.sel + '|' + Object.keys(st.done).length;
+  const key = d + '|' + simVer + '|' + planVer + '|' + st.lvl + '|' + st.sel + '|' + st.tsel + '|' + Object.keys(st.done).length, trS = st.lvl === 'garden' ? treeSel() : null;
   if (key !== bubKey) { bubKey = key; bubTask = null; bubTxt = '';
-    if (st.lvl === 'garden') { bubTask = czTasks(d)[0] || null; if (bubTask) bubTxt = czTaskLine(bubTask); }
+    if (trS) { const m = treeMood(trS, d); if (TMOODLINE[m.k]) bubTxt = treeShort(trS) + ' ' + TMOODLINE[m.k]; }
+    else if (st.lvl === 'garden') { bubTask = czTasks(d)[0] || null; if (bubTask) bubTxt = czTaskLine(bubTask); }
     else { const c = cells[st.sel], p = phaseOf(c, d), m = moodOf(c, d); if (p && MOODLINE[m.k]) bubTxt = nmK(p.k) + ' ' + MOODLINE[m.k]; } }
   const talk = t < sayUntil, txt = talk ? sayTxt : FIG.path.length || FIG.act ? '' : bubTxt;
   if (!txt) { bubble.hidden = true; return; }
@@ -2644,7 +3447,7 @@ const bubbleTick = (t) => {
   const [sx, sy] = proj(FIG.x, CHRH * 1.18 / Math.max(0.5, Math.cos(st.el * Math.PI / 180)), FIG.z);
   bubble.hidden = sy < vp.t + 30 || sx < 0 || sx > vp.w; bubble.style.left = sx + 'px'; bubble.style.top = sy + 'px';
 };
-bubble.addEventListener('click', (e) => { if (!e.target.closest('button') || !bubTask) return; const tk = bubTask; czRunTask(tk.key, tk.t, tk.b >= 0 && BEDS[tk.b] ? BEDS[tk.b].id : '', tk.act, tk.b); bubKey = ''; });
+bubble.addEventListener('click', (e) => { if (!e.target.closest('button') || !bubTask) return; const tk = bubTask; czRunTask(tk.key, tk.t, tk.b >= 0 && BEDS[tk.b] ? BEDS[tk.b].id : '', tk.act, tk.b, tk.tr); bubKey = ''; });
 // ---------- Garten bearbeiten: Grundstück, Standort, Beete, Baum, Schuppen ----------
 const m1 = (v) => v.toFixed(1).replace('.', ',');
 const stepper = (lbl, act, val, unit, id) => '<div class="stp"><span>' + lbl + '</span><button class="mini" data-act="' + act + '" data-id="' + id + '" data-dl="-1" aria-label="' + lbl + ' kleiner">−</button><b>' + val + (unit ? ' ' + unit : '') + '</b><button class="mini" data-act="' + act + '" data-id="' + id + '" data-dl="1" aria-label="' + lbl + ' größer">+</button></div>';
@@ -2656,7 +3459,7 @@ const gardenEditor = () => {
   h += '<div class="act" style="background:var(--soft)"><p><strong>Echtes Wetter</strong> · ' + (WX.real ? 'Messwerte für ' + locNow().n + ' ' + st.year + ' bis ' + fmt(WX.realTo) + (WX.fcTo > WX.realTo ? ', Wetterbericht bis ' + fmt(WX.fcTo) : '') + ' geladen, danach Klimamittel.' : 'lädt gemessene Tageswerte (Regen, Temperatur, Luftfeuchte, Verdunstung) und im laufenden Jahr den 7-Tage-Wetterbericht von Open-Meteo. Gesendet wird nur die Lage des Standorts.') + '<br><span id="wxMsg" class="jl"></span></p><button class="btn ghost" data-act="realwx">' + (WX.real ? 'Neu laden' : 'Laden') + '</button></div>';
   { const [ry, rd] = realNow(); h += '<button class="switch" data-act="realCal" aria-pressed="' + st.realCal + '"><span>Echter Kalender<br><span class="note">' + (st.realCal ? 'Heute ist der ' + fmt(rd) + ' ' + ry + '. Die Zeit läuft wie in echt, beim Wiederkommen zeigt der Rückblick, was passiert ist.' : 'Aus: Beispieljahr ab 21. Mai 2026. An: Heute ist der ' + fmt(rd) + ' ' + ry + '.') + '</span></span><i></i></button>'; }
   h += '<h3>Grundstück</h3>' + stepper('Breite', 'lawn', m1(L.w), 'm', 'w') + stepper('Länge', 'lawn', m1(L.d), 'm', 'd');
-  h += '<div class="stp"><span>Apfelbaum</span><button class="btn ghost tog" data-act="treeOn" aria-pressed="' + GARD.tree.on + '">' + (GARD.tree.on ? 'steht' : 'kein Baum') + '</button></div>';
+  h += treeEditor();
   h += '<h3>Beete</h3>';
   BEDS.forEach((b) => {
     h += '<div class="bedEd' + (gs === b.id ? ' sel' : '') + '"><div class="bh"><b>Beet ' + b.id + '</b><input data-bid="' + b.id + '" class="bName" maxlength="30" value="' + esc(b.title) + '" aria-label="Name von Beet ' + b.id + '"><button class="mini" data-act="delBed" data-id="' + b.id + '" aria-label="Beet ' + b.id + ' entfernen">×</button></div>';
@@ -2682,8 +3485,8 @@ const resizeBed = (id, nx, nz) => {
 const clampBed = (s) => { const w = s.nx * CELL, d = s.nz * CELL, L = GARD.lawn; s.x = Math.max(-L.w / 2 + w / 2 + 0.12, Math.min(L.w / 2 - w / 2 - 0.12, s.x)); s.z = Math.max(-0.2 - L.d / 2 + d / 2 + 0.12, Math.min(-0.2 + L.d / 2 - d / 2 - 0.12, s.z)); };
 const clampPt = (o, m) => { const L = GARD.lawn; o.x = Math.max(-L.w / 2 + m, Math.min(L.w / 2 - m, o.x)); o.z = Math.max(-0.2 - L.d / 2 + m, Math.min(-0.2 + L.d / 2 - m, o.z)); };
 const gchange = (f) => { pushUndo(); f(); applyGarden(false); goal('bauen'); };
-ACT.gedit = () => { st.gedit = !st.gedit; st.gsel = null; if (st.gedit) { if (st.lvl !== 'garden') goGarden(); animTo({ el: Math.max(st.el, 50) }, 500); } refresh(true); };
-ACT.lawn = (el) => gchange(() => { const k = el.dataset.id; GARD.lawn[k] = Math.max(4, Math.min(16, GARD.lawn[k] + 0.5 * +el.dataset.dl)); packGarden(); GARD.beds.forEach(clampBed); clampPt(GARD.tree, 0.6); clampPt(GARD.shed, 0.7); clampPt(GARD.heap, 0.5); LAWN.w = GARD.lawn.w; LAWN.d = GARD.lawn.d; });
+ACT.gedit = () => { st.gedit = !st.gedit; st.gsel = null; st.tsel = null; if (st.gedit) { if (st.lvl !== 'garden') goGarden(); animTo({ el: Math.max(st.el, 50) }, 500); } refresh(true); };
+ACT.lawn = (el) => gchange(() => { const k = el.dataset.id; GARD.lawn[k] = Math.max(4, Math.min(16, GARD.lawn[k] + 0.5 * +el.dataset.dl)); packGarden(); GARD.beds.forEach(clampBed); GARD.trees.forEach((t) => clampPt(t, 0.6)); clampPt(GARD.shed, 0.7); clampPt(GARD.heap, 0.5); LAWN.w = GARD.lawn.w; LAWN.d = GARD.lawn.d; });
 ACT.realCal = () => {
   st.realCal = !st.realCal; setCalendar(st.realCal);
   if (st.realCal) { catchUpYears(); if (st.year === NOWY) st.day = TODAY; st.speed = 0.0000115741; document.querySelectorAll('.tempo button').forEach((x) => x.setAttribute('aria-pressed', +x.dataset.s === st.speed)); }
@@ -2692,7 +3495,6 @@ ACT.realCal = () => {
 };
 // mit echtem Kalender: verpasste Gartenjahre nachholen (Bilanz nur für das letzte zeigen)
 const catchUpYears = () => { while (st.realCal && st.year < NOWY) newYear(st.year < NOWY - 1); if (st.realCal && st.year === NOWY) st.day = TODAY; };
-ACT.treeOn = () => gchange(() => { GARD.tree.on = !GARD.tree.on; });
 ACT.bedW = (el) => gchange(() => { const s = specOf(el.dataset.id); resizeBed(el.dataset.id, (s.nx || s.rows[0].length) + +el.dataset.dl, s.nz || s.rows.length); });
 ACT.bedD = (el) => gchange(() => { const s = specOf(el.dataset.id); resizeBed(el.dataset.id, s.nx || s.rows[0].length, (s.nz || s.rows.length) + +el.dataset.dl); });
 ACT.bedH = (el) => gchange(() => { const s = specOf(el.dataset.id); s.h = Math.max(0.2, Math.min(0.9, (s.h || 0.4) + 0.05 * +el.dataset.dl)); });
@@ -2707,7 +3509,7 @@ ACT.addBed = () => gchange(() => {
   const s = { id, name: 'Neues Beet', x: 0, z: -0.2, type: 'boden', h: 0.1, nx: 4, nz: 2, cells: Array.from({ length: 8 }, () => ['.', 0, []]) };
   // freien Platz suchen
   let best = null; for (let z = -0.2 - L.d / 2 + 0.6; z <= -0.2 + L.d / 2 - 0.6; z += 0.3) for (let x = -L.w / 2 + 0.9; x <= L.w / 2 - 0.9; x += 0.3) {
-    const free = !BEDS.some((b) => Math.abs(b.x - x) < b.w / 2 + 0.75 && Math.abs(b.z - z) < b.d / 2 + 0.45) && Math.hypot(x - GARD.tree.x, z - GARD.tree.z) > 0.8 && Math.hypot(x - GARD.shed.x, z - GARD.shed.z) > 1.1 && Math.hypot(x - GARD.heap.x, z - GARD.heap.z) > 0.9;
+    const free = !BEDS.some((b) => Math.abs(b.x - x) < b.w / 2 + 0.75 && Math.abs(b.z - z) < b.d / 2 + 0.45) && GARD.trees.every((t) => Math.hypot(x - t.x, z - t.z) > 0.8) && Math.hypot(x - GARD.shed.x, z - GARD.shed.z) > 1.1 && Math.hypot(x - GARD.heap.x, z - GARD.heap.z) > 0.9;
     if (free && (!best || Math.abs(x) + Math.abs(z) < Math.abs(best[0]) + Math.abs(best[1]))) best = [x, z];
   }
   if (best) { s.x = best[0]; s.z = best[1]; }
@@ -2743,12 +3545,13 @@ const gselect = (w) => { st.gsel = typeof w === 'string' ? w : w.id; refresh(tru
 const bedBlocked = (s, self) => {
   const w = s.nx * CELL / 2, d = s.nz * CELL / 2;
   if (GARD.beds.some((o) => o !== self && o.id !== s.id && Math.abs(o.x - s.x) < w + (o.nx || 4) * CELL / 2 + 0.15 && Math.abs(o.z - s.z) < d + (o.nz || 3) * CELL / 2 + 0.15)) return true;
-  if (GARD.tree.on && Math.abs(GARD.tree.x - s.x) < w + 0.3 && Math.abs(GARD.tree.z - s.z) < d + 0.3) return true;
+  if (GARD.trees.some((t) => Math.abs(t.x - s.x) < w + 0.3 && Math.abs(t.z - s.z) < d + 0.3)) return true;
   if (Math.abs(GARD.shed.x - s.x) < w + 0.75 && Math.abs(GARD.shed.z - s.z) < d + 0.65) return true;
   return false;
 };
 const moveThing = (dr, x, z) => {
   x = Math.round(x * 20) / 20; z = Math.round(z * 20) / 20;
+  if (dr.w.tree) { const t = dr.w.tree, ox = t.x, oz = t.z; t.x = x; t.z = z; clampPt(t, 0.5); if (GARD.beds.some((b) => Math.abs(b.x - t.x) < (b.nx || 4) * CELL / 2 + 0.3 && Math.abs(b.z - t.z) < (b.nz || 3) * CELL / 2 + 0.3) || GARD.trees.some((o) => o !== t && Math.hypot(o.x - t.x, o.z - t.z) < 0.7)) { t.x = ox; t.z = oz; } if (TREES3[t.id]) TREES3[t.id].g.position.set(t.x, 0, t.z); return; }
   if (typeof dr.w === 'string') { const o = GARD[dr.w]; o.x = x; o.z = z; clampPt(o, dr.w === 'shed' ? 0.7 : 0.5); placeProps(); return; }
   const b = dr.w, s = b.spec, ox = s.x, oz = s.z; s.x = x; s.z = z; s.nx = b.nx; s.nz = b.nz; clampBed(s);
   if (bedBlocked(s, s)) { s.x = ox; s.z = oz; return; }
@@ -2842,7 +3645,7 @@ ACT.export = () => {
       const f = { csv: [nm + '-pflanzplan-' + st.year + '.csv', planCSV, 'text/csv'], ics: [nm + '-aufgaben-' + st.year + '.ics', tasksICS, 'text/calendar'], jcsv: [nm + '-tagebuch.csv', jourCSV, 'text/csv'], json: [nm + '-spielstand.json', () => JSON.stringify(Object.assign({ v: 2, app: 'wachstum', day: st.day }, snapState())), 'application/json'] }[k];
       msg((await download(f[0], f[1](), f[2])) ? 'Gespeichert: ' + f[0] : 'Nicht gespeichert.');
     }; });
-    const inp = el.querySelector('#loadF'); inp.onchange = () => { const file = inp.files[0]; if (!file) return; file.text().then((t) => { try { const o = JSON.parse(t); if (o.app !== 'wachstum' || !o.gard) throw new Error(); pushUndo(); GARD = o.gard; ACTS = o.acts || []; CARRY = o.carry || {}; HIST = o.hist || {}; JOUR = o.jour || []; autoWater = o.autoWater !== false; Object.assign(REALWX, o.realwx || {}); ['year', 'hedgehog', 'yrs', 'goals', 'seeds', 'vpick', 'done'].forEach((q) => { if (o.st && o.st[q] != null) st[q] = o.st[q]; }); st.day = fin(o.day, 1, 365, st.day); sanData(); applyGarden(true); dlg.close(); toast('Spielstand geladen'); } catch (e) { msg('Diese Datei ist kein Spielstand von Wachstum.'); } }); };
+    const inp = el.querySelector('#loadF'); inp.onchange = () => { const file = inp.files[0]; if (!file) return; file.text().then((t) => { try { const o = JSON.parse(t); if (o.app !== 'wachstum' || !o.gard) throw new Error(); pushUndo(); GARD = o.gard; ACTS = o.acts || []; TACTS = o.tacts || []; CARRY = o.carry || {}; HIST = o.hist || {}; JOUR = o.jour || []; autoWater = o.autoWater !== false; Object.assign(REALWX, o.realwx || {}); ['year', 'hedgehog', 'yrs', 'goals', 'seeds', 'vpick', 'done', 'reiser'].forEach((q) => { if (o.st && o.st[q] != null) st[q] = o.st[q]; }); st.day = fin(o.day, 1, 365, st.day); sanData(); applyGarden(true); dlg.close(); toast('Spielstand geladen'); } catch (e) { msg('Diese Datei ist kein Spielstand von Wachstum.'); } }); };
   });
 };
 // ---------- Fensterbank und Einkaufsliste ----------
@@ -2927,7 +3730,10 @@ const GOALS = [
   ['bienen', 'Bienenweide', 'Sechs Felder blühen gleichzeitig'], ['igel0', 'Laubhaufen', 'Unterschlupf für Igel angelegt'], ['igel', 'Stachliger Gast', 'Ein Igel ist eingezogen'],
   ['dach', 'Trockene Füße', 'Regendach über den Tomaten'], ['bauen', 'Gartenplaner', 'Den Garten umgebaut'], ['wetter', 'Wetterfrosch', 'Echtes Wetter geladen'],
   ['tagebuch', 'Tagebuch', 'Die erste eigene Ernte eingetragen'], ['jahr2', 'Zweites Jahr', 'Ein Gartenjahr abgeschlossen'], ['folgefrei', 'Gute Fruchtfolge', 'Ein Jahr ohne Fruchtfolge-Konflikt'],
-  ['samen', 'Samenbank', 'Acht Samentüten gesammelt'], ['abhaken', 'Erledigt', 'Eine Aufgabe abgehakt']
+  ['samen', 'Samenbank', 'Acht Samentüten gesammelt'], ['abhaken', 'Erledigt', 'Eine Aufgabe abgehakt'],
+  ['baum', 'Baumpflanzer', 'Einen Obstbaum gepflanzt'], ['schnitt', 'Mit der Schere', 'Einen Obstbaum geschnitten'], ['duenn', 'Weniger ist mehr', 'Früchte ausgedünnt'],
+  ['obst1', 'Eigenes Obst', 'Die erste Obsternte'], ['veredelt', 'Angewachsen', 'Eine Veredlung ist angewachsen'], ['familie', 'Familienbaum', 'Drei Sorten auf einem Baum'],
+  ['mauerbiene', 'Mauerbienen', 'Nisthilfe für Mauerbienen aufgehängt'], ['meise', 'Meisenkasten', 'Ein Meisenkasten hängt am Baum']
 ];
 const goal = (id) => { if (st.goals[id]) return; const g = GOALS.find((x) => x[0] === id); if (!g) return; st.goals[id] = [st.year, Math.floor(st.day)]; toast('Ziel erreicht: ' + g[1] + (Object.keys(HATGOAL).some((h) => HATGOAL[h] === id) ? ' · neuer Hut für die Figur' : '')); save(); };
 // Samentüten: jede Kultur, deren Ernte einmal begonnen hat
@@ -2935,18 +3741,21 @@ const SEEDNOTE = { T: 'Samen aus reifen Früchten, gären lassen, trocknen', B: 
 const checkDaily = (d) => {
   if (!SIM) return;
   const hk = harvestByK(cells, NSTART, d), tot = Object.values(hk).reduce((s, v) => s + v, 0);
-  Object.keys(hk).forEach((k) => { if (hk[k] > 0.02 && !st.seeds[k]) { st.seeds[k] = st.year; toast('Neue Samentüte: ' + nmK(k)); } });
+  Object.keys(hk).forEach((k) => { if (CROP[k] && hk[k] > 0.02 && !st.seeds[k]) { st.seeds[k] = st.year; toast('Neue Samentüte: ' + nmK(k)); } });
   cells.forEach((c) => c.plan.forEach((p) => { if (!YLD[p.k] && d >= p.m && d < endOf(p) && !st.seeds[p.k]) st.seeds[p.k] = st.year; }));
   if (tot > 0.05) goal('ernte1'); if ((hk.T || 0) > 0.05) goal('tomate'); if (tot >= 10) goal('kg10'); if (tot >= 40) goal('kg40');
   const dd = dI(d); if (d > 240 && SIM.from[dd] > 100 && SIM.from[dd] > SIM.tap[dd]) goal('tonne');
   if (flowerCount >= 6) goal('bienen'); if (BEDS.some((b) => b.roof)) goal('dach'); if (st.hedgehog) goal('igel');
   if (Object.keys(st.seeds).length >= 8) goal('samen');
+  // Obstbäume: erste Ernte, angewachsene Veredlung, Familienbaum, Reiserbank
+  if (fruitTo(d) > 0.2) goal('obst1');
+  GARD.trees.forEach((t) => { const r = TSIM[t.id]; if (!r) return; const okG = r.graft.filter((q) => q.ok && q.show <= d); if (okG.length) goal('veredelt'); const vs = new Set(t.s.G.filter((g) => g.L > 0.2).map((g) => g.v)); okG.forEach((q) => vs.add(q.v)); if (vs.size >= 3) goal('familie'); vs.forEach((v) => { if (!st.reiser[v]) st.reiser[v] = st.year; }); });
 };
 ACT.coll = () => {
   const ks = ORDALL.filter((k) => CROP[k]), got = ks.filter((k) => st.seeds[k]);
   let h = '<div class="kicker">' + got.length + ' von ' + ks.length + ' Samentüten · ' + Object.keys(st.goals).length + ' von ' + GOALS.length + ' Zielen</div><h2 id="dlgT">Samentüten und Ziele</h2><div class="seeds">';
   ks.forEach((k) => { const has = st.seeds[k], c = CROP[k], w = WIN[k]; h += '<div class="seed' + (has ? '' : ' no') + '" style="--c:' + (COL[k] || '#8a9a6a') + '"><b>' + (has ? c.n : '???') + '</b>' + (has ? '<span>' + FAM[k] + ' · ' + (isPerennial(k) ? 'mehrjährig' : (SOWN[k] ? 'Aussaat ' : 'Pflanzung ') + fmt(w[0]) + '–' + fmt(w[1])) + '</span><span>Licht: ' + (LD[k] >= 0.8 ? 'volle Sonne' : LD[k] >= 0.5 ? 'sonnig bis halbschattig' : 'verträgt Halbschatten') + '</span><span>' + (SEEDNOTE[k] || '') + '</span>' + (VAR[k] ? '<span class="vnote">Neue Sorten: ' + VAR[k].map((v) => v.n.replace(/^[^‚]*‚|‘$/g, '')).join(', ') + '</span>' : '') + '<em>seit ' + has + '</em>' : '<span>noch nicht geerntet</span>' + (VAR[k] ? '<span>Die Samentüte bringt ' + VAR[k].length + ' neue ' + (VAR[k].length > 1 ? 'Sorten' : 'Sorte') + '</span>' : '')) + '</div>'; });
-  h += '</div><h3>Ziele</h3><ul class="goals">' + GOALS.map(([id, t, ds]) => '<li class="' + (st.goals[id] ? 'yes' : '') + '"><i>' + (st.goals[id] ? '✓' : '') + '</i><div><b>' + t + '</b><span>' + ds + (st.goals[id] ? ' · ' + fmt(st.goals[id][1]) + ' ' + st.goals[id][0] : '') + '</span></div></li>').join('') + '</ul>';
+  h += '</div>' + reiserBank() + '<h3>Ziele</h3><ul class="goals">' + GOALS.map(([id, t, ds]) => '<li class="' + (st.goals[id] ? 'yes' : '') + '"><i>' + (st.goals[id] ? '✓' : '') + '</i><div><b>' + t + '</b><span>' + ds + (st.goals[id] ? ' · ' + fmt(st.goals[id][1]) + ' ' + st.goals[id][0] : '') + '</span></div></li>').join('') + '</ul>';
   modal(h);
 };
 // Jahreswechsel: Bilanz, Bodenvorrat und Fruchtfolge merken, neues Wetter
@@ -2961,6 +3770,7 @@ const newYear = (quiet) => {
     c.plan = fixOverlap(c.plan.map((p) => (p.k === 'R' ? mkPhase('R', 1) : mkPhase(p.k, p.a, Object.assign(p.n !== CROP[p.k].n && !/nächstes/.test(p.n) ? { n: p.n } : {}, p.stop != null ? { stop: p.stop } : {}, p.v ? { v: p.v } : {})))));
   });
   if (st.rotNext) { const m = st.rotNext; st.rotNext = null; if (Object.entries(m).every(([a, b]) => BEDS.some((x) => x.id === a) && BEDS.some((x) => x.id === b))) { applyRot(m); packGarden(); } }
+  treesNewYear();
   if (SIM.heap) st.heap0 = [y + 1, Math.round(SIM.heap.raw[366]), Math.round(SIM.heap.mat[366])];
   if (GARD.pile) st.hedgehog = true;
   st.year = y + 1; st.day = 1; st.seen = 1; st.seenY = st.year;
@@ -3094,7 +3904,7 @@ wheel.addEventListener('keydown', (e) => { const k = { ArrowRight: 1, ArrowUp: 1
 document.querySelectorAll('.tempo button').forEach((b) => { b.onclick = () => { st.speed = +b.dataset.s; document.querySelectorAll('.tempo button').forEach((x) => x.setAttribute('aria-pressed', x === b)); }; });
 $('#toToday').onclick = () => { if (st.year !== NOWY) return; st.day = TODAY; updWheel(); refresh(); };
 // ---------- Während du weg warst ----------
-const harvestByK = (list, d0, d1) => { const o = {}; list.forEach((c) => c.plan.forEach((p, pi) => { const y = YLD[p.k] || 0; if (!y) return; const [h0, h1] = p.hw || [p.m, p.e], f = (d) => cl01((Math.min(d, endOf(p)) - h0) / (h1 - h0)), g = y * c.yf[pi] * (f(d1) - f(d0)); if (g > 0.005) o[p.k] = (o[p.k] || 0) + g; })); return o; };
+const harvestByK = (list, d0, d1) => { const o = {}; list.forEach((c) => c.plan.forEach((p, pi) => { const y = YLD[p.k] || 0; if (!y) return; const [h0, h1] = p.hw || [p.m, p.e], f = (d) => cl01((Math.min(d, endOf(p)) - h0) / (h1 - h0)), g = y * c.yf[pi] * (f(d1) - f(d0)); if (g > 0.005) o[p.k] = (o[p.k] || 0) + g; })); if (list === cells) Object.entries(fruitByK(d0, d1)).forEach(([k, v]) => { o[k] = (o[k] || 0) + v; }); return o; };
 const awayReport = (d0, d1) => {
   d0 = Math.max(NSTART, Math.floor(d0)); d1 = Math.floor(d1);
   if (d1 <= d0) return '<h2 id="awayT">Winterpause</h2><div class="note">Im Winter ruht der Garten. Die Simulation beginnt Mitte März.</div><button class="btn" id="awayOk">Weiter</button>';
@@ -3298,8 +4108,10 @@ window.__api = {
   // Gleichheit der Modi: dieselben Befehle ergeben dieselben Modelldaten und dieselbe Simulation
   cmd: (name, ...args) => CMD[name](...args),
   uiMode: (m) => setUiMode(m),
-  modelData: () => JSON.stringify({ gard: packGarden(), acts: ACTS, autoWater, carry: CARRY, hist: HIST, jour: JOUR, year: st.year, done: st.done, vpick: st.vpick, rotNext: st.rotNext || null, heap0: st.heap0 || null, seeds: st.seeds, goals: Object.keys(st.goals).sort() }),
-  simHash: () => { let h = 2166136261; const add = (v) => { const s = Number.isFinite(v) ? v.toFixed(6) : String(v); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } }; Object.keys(SIM).sort().forEach((k) => { const a = SIM[k]; if (a && a.length && typeof a[0] === 'number') a.forEach(add); }); cells.forEach((c) => { ['yf', 'ns', 'ws', 'hs', 'vig'].forEach((k) => { const a = c[k]; if (a && a.length) Array.from(a).forEach(add); }); }); if (SIM.heap) ['mat', 'raw'].forEach((k) => SIM.heap[k].forEach(add)); return h.toString(16); },
+  modelData: () => JSON.stringify({ gard: packGarden(), acts: ACTS, tacts: TACTS, autoWater, carry: CARRY, hist: HIST, jour: JOUR, year: st.year, done: st.done, vpick: st.vpick, rotNext: st.rotNext || null, heap0: st.heap0 || null, seeds: st.seeds, reiser: st.reiser, goals: Object.keys(st.goals).sort() }),
+  simHash: () => { let h = 2166136261; const add = (v) => { const s = Number.isFinite(v) ? v.toFixed(6) : String(v); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } }; Object.keys(SIM).sort().forEach((k) => { const a = SIM[k]; if (a && a.length && typeof a[0] === 'number') a.forEach(add); }); cells.forEach((c) => { ['yf', 'ns', 'ws', 'hs', 'vig'].forEach((k) => { const a = c[k]; if (a && a.length) Array.from(a).forEach(add); }); }); if (SIM.heap) ['mat', 'raw'].forEach((k) => SIM.heap[k].forEach(add)); Object.keys(TSIM).sort().forEach((k) => { const r = TSIM[k]; add(r.kg); add(JSON.stringify(r.end)); Array.from(r.leaf).forEach(add); Array.from(r.ws).forEach(add); r.grp.forEach((q) => { add(q.kg); add(q.F); }); }); return h.toString(16); },
+  // Obstbäume: Zugriff für Tests (Modell und Befehle, keine Modusschalter)
+  tx: (f) => f({ get TSIM() { return TSIM; }, get GARD() { return GARD; }, get TACTS() { return TACTS; }, get WX() { return WX; }, set WX(w) { WX = w; }, st, treeYear, treesRun, treePreview, treeProject, pruneSuggest, treeTasks, treeCan, wxYear, genWX, runSim, sortOf, ulOf, OBST, OSORT, OUL, selectTree, renderPanel, bedLight, BEDS, cells, get SIM() { return SIM; }, fruitTo, treeStage, treeMood }),
   open: (k) => ACT[k] && ACT[k](), reset: () => { store && store.removeItem(SKEY); }
 };
 })();
