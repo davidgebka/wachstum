@@ -46,7 +46,8 @@ const tourStart = (ask) => {
 };
 const tourEnd = () => {
   const asked = tourAsk; tourI = -1; tourAsk = false; $('#tourNext').hidden = false; tourShow(); st.tour = 1;
-  if (asked && tourPrev && tourPrev.m !== st.mode) { setUiMode(tourPrev.m); anim = null; Object.assign(st, tourPrev.cam); applyCam(); }
+  // „Gemütlich“ ist schon gewählt, wenn erst die zweite Frage übersprungen wird: dann bleibt es dabei
+  if (asked === true && tourPrev && tourPrev.m !== st.mode) { setUiMode(tourPrev.m); anim = null; Object.assign(st, tourPrev.cam); applyCam(); }
   tourPrev = null; save(); if (mq.matches) tab('plant');
 };
 $('#tourNext').onclick = () => { tourI++; if (tourI >= tourList().length) tourEnd(); else tourShow(); };

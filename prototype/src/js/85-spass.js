@@ -61,7 +61,7 @@ let gBase = null, gTxt = '';
 const GUIDE = [
   ['Tippe auf ein Beet', () => 'Die Gesichter zeigen, wie es den Pflanzen geht. Tippe auf ein Beet, hier in der Liste oder direkt im Garten.', () => st.lvl === 'bed'],
   ['Hilf deinen Pflanzen', () => (guideSow() ? 'Hier wächst noch nichts. Wähle unten ein freies Feld, tippe auf „Säen und pflanzen“ und dann auf eine Samentüte. Die Sterne zeigen, wie gut sie hier gedeiht.' : 'Leuchtende Knöpfe zeigen, was gerade hilft. Tippe auf einen: Deine Figur geht hin und macht die Arbeit.'),
-    () => workCount() > gBase.w || planVer !== gBase.pv || st.pick.length > gBase.pk],
+    () => workCount() > gBase.w || planVer !== gBase.pv || ownPicks().length > gBase.pk],
   ['Zurück in den Garten', () => '„‹ Garten“ oder das Haus oben rechts zeigen wieder den ganzen Garten.', () => st.lvl === 'garden'],
   ['Lass die Zeit laufen', () => '„Vorspulen“ lässt die Tage vergehen und hält an, sobald im Garten etwas Wichtiges ansteht.', () => Math.floor(st.day) > gBase.d && !czSkip]
 ];
@@ -90,7 +90,7 @@ const guideDone = () => {
   if (was != null && was >= GUIDE.length - 1) toast('Geschafft! Die Lupe oben im Panel erklärt jederzeit, warum.');
   if (st.chrAuto) setTimeout(chrOffer, 3800);
 };
-ACT.guide = () => { st.guide = 0; gBase = null; guideCls(); guideShow(); renderPanel(); save(); };
+ACT.guide = () => { st.guide = 0; gBase = null; if (st.lvl !== 'garden') goGarden(); guideCls(); guideShow(); renderPanel(); save(); };
 
 // ---------- Gießen fragen, wenn es zum ersten Mal trocken ist ----------
 const czNewDay = (d) => { czMoments(d); czWishDay(d); czWaterNew(d); };
@@ -211,7 +211,7 @@ const czFrame = () => {
   if (!cz) return;
   updKorb(); rgTick();
   if (st.guide == null) return;
-  if (!gBase || gBase.g !== st.guide) gBase = { g: st.guide, w: workCount(), pv: planVer, pk: st.pick.length, d: Math.floor(st.day) };
+  if (!gBase || gBase.g !== st.guide) gBase = { g: st.guide, w: workCount(), pv: planVer, pk: ownPicks().length, d: Math.floor(st.day) };
   guideShow();
   if (!dlg.open && GUIDE[st.guide][2]()) guideNext();
 };
@@ -236,15 +236,15 @@ const RCP = [
   ['kirsch', 'Kirschkuchen', { Ki: 0.5 }],
   ['birne', 'Birnenkompott', { Bi: 0.8 }]
 ];
-const yearPick = () => { const o = {}; st.pick.forEach((p) => { if (p.y === st.year) o[p.k] = (o[p.k] || 0) + p.kg; }); return o; };
+const yearPick = (own) => { const o = {}; (own ? ownPicks() : st.pick).forEach((p) => { if (p.y === st.year) o[p.k] = (o[p.k] || 0) + p.kg; }); return o; };
 const rcpCheck = () => {
-  const hk = yearPick(); let n = 0;
+  const hk = yearPick(true); let n = 0;
   RCP.forEach(([id, nm, z]) => { if (st.rcp[id]) return; if (Object.entries(z).every(([k, q]) => (hk[k] || 0) >= q)) { st.rcp[id] = st.year; n++; toast('Neues Rezept: ' + nm); } });
   if (n) { goal('rezept1'); if (Object.keys(st.rcp).length >= 5) goal('rezepte'); }
 };
 // Hinweis an der Samentüte: diese Kultur fehlt noch für ein Rezept, für das schon etwas im Korb liegt oder wächst
 const rcpHint = (x) => {
-  const hk = yearPick(), grow = new Set(); cells.forEach((c) => c.plan.forEach((p) => grow.add(p.k)));
+  const hk = yearPick(true), grow = new Set(); cells.forEach((c) => c.plan.forEach((p) => grow.add(p.k)));
   const r = RCP.find(([id, , z]) => !st.rcp[id] && z[x] != null && (hk[x] || 0) < z[x] && !grow.has(x) && Object.keys(z).some((k) => k !== x && ((hk[k] || 0) > 0 || grow.has(k))));
   return r ? 'für ' + r[1] : '';
 };
@@ -264,10 +264,10 @@ const czQuests = () => {
 };
 // Sammlung im Cozy-Modus: Vorratskorb, Rezepte, Kapitel; Samentüten wie in der Planung dahinter
 const czColl = () => {
-  const hk = yearPick(), ks = Object.keys(hk).filter((k) => hk[k] > 0.01).sort((a, b) => hk[b] - hk[a]), nr = Object.keys(st.rcp).length;
+  const hk = yearPick(), own = yearPick(true), ks = Object.keys(hk).filter((k) => hk[k] > 0.01).sort((a, b) => hk[b] - hk[a]), nr = Object.keys(st.rcp).length;
   let h = '<div class="kicker">' + kg(pickedKg()) + ' kg im Korb · ' + nr + ' von ' + RCP.length + ' Rezepten</div><h2 id="dlgT">Vorratskorb und Rezepte</h2>';
   h += ks.length ? '<div class="czPantry big">' + ks.map((k) => '<div><span>' + basketSVG(COL[k] || '#8a9a6a') + '</span><b>' + nmK(k) + '</b><small>' + kg(hk[k]) + ' kg' + (st.rec[k] ? ' · Rekord ' + kg(st.rec[k]) + ' kg' : '') + '</small></div>').join('') + '</div>' : '<div class="note">Noch leer. Tippe im Garten auf eine reife Pflanze oder nimm „Ernten“.</div>';
-  h += '<h3>Rezepte</h3><div class="rcps">' + RCP.map(([id, nm, z]) => { const ok = !!st.rcp[id]; return '<div class="rcp' + (ok ? ' yes' : '') + '"><b>' + (ok ? nm : '???') + '</b><span>' + Object.entries(z).map(([k, q]) => '<em class="' + ((hk[k] || 0) >= q || ok ? 'ok' : '') + '" style="--c:' + (COL[k] || '#8a9a6a') + '">' + nmK(k) + '</em>').join('') + '</span></div>'; }).join('') + '</div>';
+  h += '<h3>Rezepte</h3><div class="rcps">' + RCP.map(([id, nm, z]) => { const ok = !!st.rcp[id]; return '<div class="rcp' + (ok ? ' yes' : '') + '"><b>' + (ok ? nm : '???') + '</b><span>' + Object.entries(z).map(([k, q]) => '<em class="' + ((own[k] || 0) >= q || ok ? 'ok' : '') + '" style="--c:' + (COL[k] || '#8a9a6a') + '">' + nmK(k) + '</em>').join('') + '</span></div>'; }).join('') + '</div>';
   h += '<div class="note">Rezepte kommen mit der eigenen Ernte eines Jahres. Fehlt eine Zutat, steht das an der Samentüte.</div>';
   CZCH.forEach(([nm, ids]) => { h += '<h3>' + nm + '</h3><ul class="czQ ch">' + ids.map(czGoalLi).join('') + '</ul>'; });
   h += '<div class="btnrow"><button class="btn ghost" id="collAll">Samentüten und alle Ziele</button></div>';
