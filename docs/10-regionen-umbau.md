@@ -7,6 +7,10 @@ Stand: 14. Dezember 2026. Dieser Plan beschreibt, wie die App umgebaut wird, dam
 - **Startauswahl**: Süddeutschland (gibt es), **Ligurien** und **Japan**. Norddeutschland wird intern als erste Probe für den Ablauf gebaut und später nachgeliefert. Brasilien, Kenia und Kanada kommen in eine zweite Erweiterung, zusammen mit dem Umbau für Südhalbkugel und Regenzeiten.
 - **Ligurien ist flach**, mit einer Trockenmauer am Rand. Keine Terrassen, kein Hang.
 - **Kleidung** wird je Region freigeschaltet und kann danach in jeder Region getragen werden.
+- **Haustiere gehören zum Garten.** Jeder Garten hat seine eigenen, und es müssen nicht Hunde sein (siehe R6b).
+- **Alle drei Regionen sind von Anfang an wählbar.** Es gibt nichts freizuschalten.
+- **Jeder Garten hat seine eigene Zeit** (Jahr, Tag, Tempo). Mit dem echten Kalender ist ohnehin überall heute.
+- **Ziele**: Je nach Ziel gelten sie für alle Gärten oder nur für einen (siehe R8).
 
 ## Grundsatz
 
@@ -64,8 +68,8 @@ Jede Region bekommt ihren **eigenen Garten**. Was zur Person gehört, liegt im *
 |---|---|
 | Figur, freigeschaltete Kleidung, Name | `GARD`, Eingriffe, Baumeingriffe, Vorfrucht, Verlauf |
 | Einstellungen (Ton, Musik, Lautstärke, Folgen, Kleidung nach Wetter) | Jahr, Tag, Tempo, Tagebuch, gemessenes Wetter |
-| Tour, gesehene Version, aktive Region | Samentüten, Ziele, Vogelbuch, Rezepte |
-| Freigeschaltete Regionen (falls es das gibt) | Hund oder anderes Haustier (siehe offene Fragen) |
+| Tour, gesehene Version, aktive Region | Samentüten, Gartenziele, Vogelbuch, Rezepte |
+| Ziele für Können (siehe R8) | Haustiere (`GARD.pets`, siehe R6b) |
 
 - Speicher: `wachstum-profil` und `wachstum-garten-<region>`.
 - **Übernahme**: Ein alter Spielstand wird einmalig in das Profil und den Garten `sued` aufgeteilt. Dafür gibt es einen Test mit einem alten Spielstand.
@@ -114,7 +118,24 @@ Vorgehen: Datei für Datei, nach der Liste aus R0. Für Süddeutschland liefert 
 - **Wildtiere**: Rollen `schnecke` (Igel in Süddeutschland und Ligurien, Kröte in Japan), `bestaeuber`, `nachtlicht` (Glühwürmchen in Japan im Juni), `mauer` (Mauereidechse und Gecko an der ligurischen Trockenmauer), `laut` (Zikaden).
 - **Schädlinge und Schäden** (`41-schaeden.js`): Liste je Region mit Saison und Stärke, gleiche Darstellung wie heute (Schaden sichtbar, Gegenmaßnahme dabei). Neu zum Beispiel: Wildschwein in Ligurien (Gegenmaßnahme Zaun), Krähen und Kohlweißlinge in Japan.
 - **Katzen**: Fellmuster und Charaktere je Region (Japan: dreifarbige Mike-Katze und Stummelschwanz, Ligurien: Straßenkatzen aus der Nachbarschaft).
-- **Haustier**: Der Hund bekommt Rassen-Vorlagen über Größe, Fell, Ohren und Schwanz (neu: Ringelschwanz). Jede Region bringt ihre Vorlagen mit, zum Beispiel Shiba in Japan und Volpino oder Lagotto in Ligurien.
+- **Haustiere** haben einen eigenen Schritt, R6b.
+
+### R6b – Haustiere je Garten (mittel)
+Heute gibt es genau einen Hund (`GARD.dog`, `67-hund.js`). Der Hund liegt schon im Garten und nicht bei der Figur, das passt zur Entscheidung. Er wird zu einem **Rahmen für Haustiere**:
+- `GARD.pets` ist eine Liste, zum Beispiel mit höchstens drei Tieren. Ein alter Spielstand bringt seinen Hund als erstes Tier mit, „kein Hund“ wird zur leeren Liste.
+- **Eine Tierart** bringt mit: Zeichnung und Posen, wie sie sich bewegt (läuft frei, bleibt im Gehege, sitzt im Terrarium oder im Teich), Aussehen zum Einstellen, Pflege-Aufgaben und ihre **Wirkung im Modell**, mit Quelle wie bei den Wildtieren. Der Hund behält seine heutigen Wirkungen: verjagt Katzen, gräbt, gelbe Flecken.
+- Das **Paket** sagt, welche Tierarten und Rassen es in der Region gibt und welches Tier im Standardgarten lebt.
+- Der Reiter „Hund“ im Charaktermenü wird zu „Haustiere“, mit Hinzufügen, Abgeben und Aussehen je Tier.
+
+Vorschläge für den Start (Haustiere, die man in der Region wirklich hält):
+
+| | Süddeutschland | Ligurien | Japan |
+|---|---|---|---|
+| Hund | wie heute | Volpino, Lagotto | Shiba |
+| Katze (eigene) | ja: jagt Mäuse, scharrt selbst | ja | ja, auch Mike-Katze |
+| Weiteres | Kaninchen im Gehege (frisst Grasschnitt und Möhrenkraut, Mist für den Kompost), Landschildkröte | Landschildkröte (frisst Salat und Löwenzahn, überwintert eingegraben) | Nashornkäfer im Terrarium (in Japan ein beliebtes Sommertier der Kinder), Goldfische im Teich |
+
+**Affen**: Als Haustier ist ein Affe heikel. In Italien, Japan und Brasilien ist das verboten oder streng geregelt, und Tierschutzverbände raten dringend ab. Ein gemütliches Spiel würde damit etwas Falsches zeigen. Vorschlag: Affen kommen als **wilde Gäste**, wie Katzen und Vögel. In Japan holen sich Japanmakaken auf dem Land Obst und Gemüse aus den Gärten (sichtbarer Schaden, Gegenmaßnahme Netz oder Zaun). In Brasilien kommen später Weißbüschelaffen an den Obstbaum. Das ist noch zu entscheiden.
 
 ### R7 – Bild und Klang je Region (mittel bis groß)
 - **Hütte**: Der Schuppen-Baukasten bekommt **Stile je Region**. Das Paket legt fest, welche Wände, Dächer, Türen, Fenster und Farben es gibt und welcher Schuppen zu Beginn steht:
@@ -130,9 +151,13 @@ Vorgehen: Datei für Datei, nach der Liste aus R0. Für Süddeutschland liefert 
 - **Sprüche** (`64-sprueche.js`): Das Paket kann einzelne Sprüche ersetzen oder ergänzen (keine Eisheiligen in Japan, dafür der Pflaumenregen). Die Sprache selbst bleibt die Frage aus 9.2.
 
 ### R8 – Gärten, Freischalten und Kleidung (mittel)
-- **Gärten-Auswahl**: eine neue Karte oder ein Menü „Meine Gärten“ mit einem Bild je Region, dem Jahr und dem Stand. Wer eine Region zum ersten Mal öffnet, bekommt ihren Standardgarten.
+- **Gärten-Auswahl**: eine neue Karte oder ein Menü „Meine Gärten“ mit einem Bild je Region, dem Jahr und dem Stand. Alle drei Regionen sind von Anfang an da. Wer eine Region zum ersten Mal öffnet, bekommt ihren Standardgarten mit Haustier.
 - **Kleidung**: Die festen Listen in `CHR` werden ein Katalog mit Herkunft (Region) und Bedingung (Ziel). Freigeschaltetes steht im Profil und ist in jeder Region wählbar. `HATGOAL` geht darin auf. Die Wetterkleidung (`dressFor`) bekommt je Region Vorschläge, etwa ein Handtuch um den Hals bei Schwüle in Japan.
-- **Ziele und Kapitel** (`88-sammeln.js`): Gemeinsame Ziele bleiben. Jede Region bringt dazu ein eigenes Kapitel mit, dessen Belohnungen (Kleidung, Deko) ins Profil gehen.
+- **Ziele** (`88-sammeln.js`): Jedes Ziel bekommt eine Art. Die Belohnungen (Kleidung, Deko) gehen immer ins Profil, egal wo das Ziel erreicht wurde.
+  - **Können** (einmal erreicht, gilt für alle Gärten, liegt im Profil): Erste Pläne, Nachkultur, Großzügig, Gut gegeizt, Gartenplaner, Wetterfrosch, Erledigt, Fleißig, Tagebuch, Mit der Schere, Weniger ist mehr, Angewachsen.
+  - **Garten** (gibt es in jeder Region, wird in jedem Garten neu erreicht): Erste Ernte, Rot und reif, Zehn Kilo, Vorratskammer, Regenwasser, Zweite Tonne, Bienenweide, Trockene Füße, Zweites Jahr, Gute Fruchtfolge, Samenbank, Erster Korb, Tomatenkorb, Volle Speisekammer, Wunsch erfüllt, Erstes Rezept, Kochbuch, Baumpflanzer, Eigenes Obst, Familienbaum, Schmusekatze, Fernglas, Vogelkunde, Vogeljahr.
+  - **Region** (nur in Regionen, deren Paket es mitbringt; Name und Text aus dem Paket, die Logik fragt nach der Rolle aus R6): Laubhaufen und Stachliger Gast (Rolle `schnecke`: Igel, in Japan die Kröte), Nistkasten und Meisenfamilie (Rolle `laus`), Mauerbienen, Futterhaus, Winterfest, Wintergast. Dazu kommen neue Ziele je Region, zum Beispiel „Glühwürmchen-Abend“ in Japan oder „Trockenmauer bewohnt“ (Eidechse) in Ligurien.
+  - In der Übersicht steht bei jedem Ziel, wo es zählt. Die Kapitel im Cozy-Modus bekommen je Region ein eigenes.
 - **Naturbuch**: Das Vogelbuch wird zum Naturbuch, mit einem Teil je Region. Es zählt je Garten, die Gesamtzahl steht im Profil.
 - **Rezepte**: je Region aus der eigenen Ernte (Pesto, Minestrone; Umeboshi, Tsukemono).
 
@@ -159,7 +184,7 @@ Wenn R0 bis R9 stehen, sind die neuen Regionen reine Datenarbeit, mit Recherche 
 | Wildtiere | Igel, Mauereidechse, Gecko, Zikaden, Wildschwein | Kröte, Glühwürmchen, Zikaden, Nashornkäfer |
 | Hütte | Stein, Ocker, Mönch- und Nonnenziegel | dunkles Holz, Kawara, Schiebetür |
 | Einfassung | Trockenmauer | Bambuszaun |
-| Haustier | Volpino, Lagotto | Shiba |
+| Haustiere | Volpino, Lagotto, Katze, Landschildkröte | Shiba, Katze, Nashornkäfer, Goldfische |
 | Kleidung (frei) | Leinenhemd, Strohhut mit breiter Krempe | Arbeitsjacke (Noragi), Stiefel mit Zehe (Jika-tabi), Strohhut (Sugegasa) |
 
 ---
@@ -175,6 +200,7 @@ Wenn R0 bis R9 stehen, sind die neuen Regionen reine Datenarbeit, mit Recherche 
 | R4 | Wärmesumme, Hitze, Pflanzungen über den Jahreswechsel, immergrüne Bäume | groß | R3 |
 | R5 | Jahreszeiten-Kalender statt fester Tage | groß (gleichförmig) | R3, R0-Inventur |
 | R6 | Rollen statt Arten, Tiere und Schäden je Region | mittel | R2 |
+| R6b | Haustiere je Garten: Rahmen, Tierarten, Reiter „Haustiere“ | mittel | R1, R2 |
 | R7 | Hütte, Einfassung, Boden, Hintergrund, Strom, Klang, Sprüche | mittel bis groß | R2 |
 | R8 | Gärten-Auswahl, Kleidung und Ziele im Profil | mittel | R1, R2 |
 | R9 | Tests für mehrere Regionen | klein bis mittel | laufend |
@@ -185,8 +211,8 @@ R3 bis R5 betreffen fast nur das Modell, R6 bis R8 fast nur Bild und Bedienung. 
 
 ## Offene Fragen
 
-1. **Haustier**: Reist der eigene Hund in jede Region mit (Profil), oder hat jeder Garten sein eigenes Tier, mit der Rasse der Region?
-2. **Regionen freischalten**: Sind alle drei Regionen von Anfang an wählbar, oder schaltet man Ligurien und Japan frei, zum Beispiel nach dem ersten Gartenjahr?
-3. **Zeit**: Hat jeder Garten seine eigene Zeit (Jahr, Tag, Tempo), oder laufen alle Gärten gemeinsam weiter? Vorschlag: eigene Zeit je Garten. Beim echten Kalender ist ohnehin für alle Heute.
-4. **Ziele**: Welche Ziele sind gemeinsam, welche gehören zu einer Region?
-5. **Ein-Zeichen-Schlüssel der Kulturen**: Für den Start reichen die rund 30 freien Buchstaben. Bei rund 100 Pflanzen je Region (9.1) nicht mehr. Dann werden die Beetreihen von Zeichenketten auf Listen umgestellt. Das kann bis nach dem Start warten.
+Entschieden am 14.12.: Haustiere je Garten, alle Regionen von Anfang an wählbar, eigene Zeit je Garten, Ziele je nach Art (siehe oben). Offen sind noch:
+
+1. **Affen**: als wilde Gäste statt als Haustier? (Vorschlag in R6b)
+2. **Wie viele Haustiere** höchstens je Garten? Vorschlag: drei.
+3. **Ein-Zeichen-Schlüssel der Kulturen**: Für den Start reichen die rund 30 freien Buchstaben. Bei rund 100 Pflanzen je Region (9.1) nicht mehr. Dann werden die Beetreihen von Zeichenketten auf Listen umgestellt. Das kann bis nach dem Start warten.
