@@ -95,7 +95,13 @@ aside{background:var(--panel);border-left:1px solid var(--line);display:flex;fle
 #wheelTog svg{width:16px;height:16px;transition:transform .2s}#secTime.min #wheelTog svg{transform:rotate(180deg)}
 #secTime.min .wheelRow{display:none}#secTime.min{padding-top:46px}
 /* Moduswahl und Cozy-Modus */
-.asHead{padding:10px 20px 0;flex:none}
+.asHead{padding:10px 20px 0;flex:none;display:flex;gap:8px;align-items:center}.asHead .modeSeg{flex:1}
+/* Info-Knopf (Punkt: neue Version noch nicht angesehen) und Griff der Handy-Leiste */
+#infoBtn{flex:none;width:42px;height:42px;border-radius:13px;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center;padding:0;position:relative}
+#infoBtn svg{width:21px;height:21px}#infoBtn.neu::after{content:"";position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 2px var(--panel)}
+#dlg .infoList{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.4}
+#dlg .infoOld summary{cursor:pointer;font-weight:800;font-size:14px}#dlg .infoOld h4{margin:12px 0 6px;font-size:13.5px;color:var(--mute)}
+#sheetTog{display:none}
 .modeSeg{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--soft);border-radius:14px;padding:3px}
 .modeSeg button{height:36px;border:0;border-radius:11px;background:transparent;font-weight:800;font-size:14px;color:var(--mute)}
 .modeSeg button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
@@ -435,7 +441,12 @@ body.cozy #brushBar{bottom:92px}
  #app{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
  aside{border-left:0;border-top:1px solid var(--line);max-height:48vh;border-radius:18px 18px 0 0;margin-top:-18px;position:relative;z-index:3;box-shadow:0 -8px 24px rgba(0,0,0,.08)}
  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:10px 14px 0}
- .asHead{padding:10px 14px 0}.pks{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .asHead{padding:2px 14px 0}.pks{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #sheetTog{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:24px;padding:0;border:0;background:transparent;flex:none;touch-action:none;color:var(--mute);font-weight:800;font-size:13.5px}
+ #sheetTog .grip{width:46px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--mute) 45%,transparent)}
+ #sheetTog .sheetLbl{display:none;align-items:center;gap:6px}#sheetTog .sheetLbl svg{width:16px;height:16px}
+ body.sheetMin aside>:not(#sheetTog){display:none!important}
+ body.sheetMin #sheetTog{height:46px;flex-direction:column;gap:4px;padding-bottom:env(safe-area-inset-bottom)}body.sheetMin #sheetTog .sheetLbl{display:flex}
  #bubble{max-width:190px;padding:6px 8px 6px 10px;border-radius:14px}#bubble p{font-size:12.5px}#bubble button{height:34px;padding:0 11px;font-size:13px}
  body.cozy .top{right:160px}
  body.cozy #czTools,body.cozy #czKorb{bottom:30px}body.cozy #czVogel{bottom:84px}#czTools button{width:48px;height:48px}#czTools button svg{width:30px;height:30px}body.cozy #czKorb{height:46px}
@@ -523,7 +534,8 @@ body.cozy #brushBar{bottom:92px}
 <div id="nogl">Dieser Browser zeigt kein WebGL. Der Prototyp braucht es für die 3D-Ansicht.</div>
 </main>
 <aside data-tab="plant">
-<div class="asHead"><div id="modeSeg" class="modeSeg" role="group" aria-label="Modus"><button data-m="plan" aria-pressed="true">Planung</button><button data-m="cozy" aria-pressed="false">Cozy</button></div></div>
+<button id="sheetTog" aria-expanded="true" aria-label="Leiste einklappen"><span class="grip" aria-hidden="true"></span><span class="sheetLbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>Leiste zeigen</span></button>
+<div class="asHead"><div id="modeSeg" class="modeSeg" role="group" aria-label="Modus"><button data-m="plan" aria-pressed="true">Planung</button><button data-m="cozy" aria-pressed="false">Cozy</button></div><button id="infoBtn" aria-label="Info: Version, Neuerungen und Pläne"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></button></div>
 <div class="tabs" role="tablist"><button role="tab" id="tPlant" aria-selected="true">Auswahl</button><button role="tab" id="tTime" aria-selected="false">Zeit</button></div>
 <section class="sec" id="secPlant" aria-live="polite"></section>
 <section class="sec" id="secTime">
@@ -554,6 +566,7 @@ body.cozy #brushBar{bottom:92px}
 <script>
 (() => {
 const $ = (s) => document.querySelector(s);
+const INFO = {"version": "0.16", "datum": "2026-12-14", "neu": ["Neue Kulturen: Mangold, Erbse, Rote Bete, Paprika und Kräuter. Die Minze wuchert, die Erbse bringt Stickstoff in den Boden.", "Blattläuse am Obstbaum, von Ameisen gehütet. Ein Leimring am Stamm hält die Ameisen unten, dann räumen Meisen und Marienkäfer auf.", "Der Hund markiert Pflanzen am Beetrand. Ohne Regen oder Abspülen bekommen sie braune Spitzen. Seine Schwanzform ist wählbar.", "Hecke und Schuppen werfen Schatten, in der Sonnenansicht als Fläche auf dem Rasen. Der Schuppen lässt sich umsetzen.", "An der Werkbank entstehen Vogelscheuche und Nistkasten. Die Pumpe mit Schlauch ist ein eigener Ausbau, die Figur gießt dann mit dem Schlauch.", "Licht am Abend lockt Nachtfalter an, die dann beim Bestäuben fehlen. Warmweiß mit Zeitschaltuhr schont sie.", "Der Igel überwintert auch unter einer gewachsenen Wildhecke.", "Strom vom Schuppendach rechnet jetzt für jeden Standort mit den PVGIS-Werten, so geneigt wie das Pultdach."], "frueher": [{"version": "0.15", "datum": "2026-12-14", "neu": ["Dieser Info-Knopf: Version, Neuerungen und was als Nächstes kommt.", "Auf dem Handy lässt sich die untere Leiste wegklappen. Dann sieht man nur den Garten und kann zuschauen.", "Strom vom Schuppendach rechnet mit den Werten des EU-Rechners PVGIS für Ulm: im Sommer etwas weniger, im Winter etwas mehr.", "Elstern, Grünfinken, Blaumeisen und Buntspechte kommen öfter in den Garten, Spatzen und Schwalben etwas seltener, so wie bei der Stunde der Gartenvögel.", "Der Kürbis braucht weniger Stickstoff, passend zur Düngeverordnung."]}, {"version": "0.14", "datum": "2026-12-14", "neu": ["Gartenteich als Natur- oder Fischteich, mit Fröschen, Molchen und Libellen.", "Hecke und Wasserschale für die Vögel.", "Den Schuppen selbst gestalten und mit Zeit und Wetter bauen, dazu Werkbank, Werkzeugwand und große Regentonne.", "Strom vom Schuppendach mit Akku, Tropfschlauch, Springbrunnen, Lichterkette und einem Abend im Garten."]}, {"version": "0.13", "datum": "2026-12-14", "neu": ["Die Figur arbeitet sichtbar mit Spaten, Rechen, Gießkanne und Leiter.", "Neue Baumkronen, im Frühling mit Blüten."]}, {"version": "0.12", "datum": "2026-12-13", "neu": ["Ganze Reihe säen, Samentüten unten im Bild, Bäume mit Platzwahl pflanzen.", "Kompost, Regentonne und Schuppen lassen sich antippen.", "Gurke, Zucchini, Radieschen, Spinat, Petersilie und Dill.", "Vier Nachbarskatzen mit Charakter, Hund Fiete, Vogelscheuche und Netze gegen Amseln und Stare."]}], "geplant": ["Die Bedienung aufräumen: ein großer Rundgang durch alle Knöpfe, Menüs und Karten.", "Weitere Regionen: Norddeutschland, Alpenraum und Mittelmeer, jeweils mit den beliebtesten Pflanzen der Gegend.", "Später: Hühner, Laufenten und vielleicht Ziege oder Schaf; Frühbeet und Gewächshaus; Samen, Jungpflanzen oder veredelte Pflanzen kaufen."]};
 // ---------- Formen der Pflanzen (Pfade) ----------
     const r1 = (n) => Math.round(n * 10) / 10;
     const P = (x, y) => r1(x) + ' ' + r1(y);
@@ -747,11 +760,12 @@ const kg = (v) => (v < 10 ? v.toFixed(1) : Math.round(v).toString()).replace('.'
 // je Monat. Kulturen und Tiere lesen nur von hier. Heute gibt es ein Paket (Süddeutschland); alle Standorte nutzen es,
 // bis es eigene Pakete gibt (Norddeutschland, Alpenraum, Mittelmeer …). Das Klima kommt weiter aus dem Standort (LOCS).
 //
-// Vögel: p = Anteil der Gärten, in denen die Art in diesem Monat zu sehen ist (Jan … Dez). Geprüft (Dezember 2026) gegen
-// die NABU-Zählungen: Mai nach dem „Anteil der Gärten“ der Stunde der Gartenvögel (bundesweit 2016, Top 20), Winter nach
-// den Vögeln je Garten der Stunde der Wintervögel (bundesweit 2025), dazu die Trends der Pressemeldung vom 26.5.2026
-// (Haussperling −9 %, Mauersegler −25 %, Mehlschwalbe −12 %). Werte für Bayern und Baden-Württemberg allein liefert der NABU
-// nur in seiner interaktiven Karte; sie sind nicht maschinenlesbar zu bekommen. Dazwischen nach Zugzeiten.
+// Vögel: p = Anteil der Gärten, in denen die Art in diesem Monat zu sehen ist (Jan … Dez), grob nach den NABU-Zählungen
+// „Stunde der Gartenvögel“ (Mai) und „Stunde der Wintervögel“ (Januar), dazwischen nach Zugzeiten. Die Sommerwerte sind
+// gegen die bundesweite Tabelle der Stunde der Gartenvögel 2016 geprüft (Anteil der Gärten mit der Art in einer Stunde,
+// NABU, zitiert in der deutschen Wikipedia). Ein Monat im Garten sieht mehr als eine Stunde: Der Monatswert liegt
+// deshalb nicht unter dem Zählwert und bei Arten, die nur überfliegen, etwas darüber. Werte je Bundesland bietet der
+// neue Auftritt von nabu.de nicht mehr.
 // wo: boden (hüpft und pickt im Rasen), sitz (Zweige, Zaun, Futterhaus), stamm (klettert am Baum), luft (jagt im Flug)
 // fh: kommt ans Futterhaus; pt: Punkte im Vogelbuch (1 häufig, 2 mittel, 3 selten); wg: Wintergast
 const regMon = (on, v, off) => Array.from({ length: 12 }, (_, m) => (on.includes(m + 1) ? v : off || 0));
@@ -762,26 +776,26 @@ const REGIONS = {
     // Pflanz- bzw. Saatfenster (Tag im Jahr), Mittelwerte aus Aussaatkalendern
     win: { T: [130, 165], b: [135, 175], M: [90, 165], B: [125, 190], G: [90, 250], K: [85, 210], E: [160, 205], C: [80, 165], Z: [70, 110], S: [75, 235], F: [215, 270], P: [95, 135], Q: [130, 160], R: [1, 1], L: [110, 170], U: [135, 165], Y: [130, 165], D: [70, 245], N: [70, 110], J: [80, 190], X: [95, 200] , A: [100, 175], H: [75, 130], V: [110, 170], I: [140, 165], c: [90, 260], t: [100, 250], s: [100, 250], m: [90, 260] },
     birds: [
-      { k: 'spatz', n: 'Haussperling', p: regYr(0.62, 0.75), wo: 'boden', fh: 1, pt: 1, t: 'Der Haussperling lebt gesellig in Gruppen und nistet unter Dachziegeln. Er badet gern im Staub.' },
+      { k: 'spatz', n: 'Haussperling', p: regYr(0.7, 0.8), wo: 'boden', fh: 1, pt: 1, t: 'Der Haussperling lebt gesellig in Gruppen und nistet unter Dachziegeln. Er badet gern im Staub.' },
       { k: 'amsel', n: 'Amsel', p: regYr(0.95, 0.9), wo: 'boden', pt: 1, t: 'Die Amsel sucht im Rasen nach Würmern und Larven. Nach Regen kommen die Regenwürmer hoch, da lohnt sich das Suchen.' },
       { k: 'meise', n: 'Kohlmeise', p: regYr(0.85, 0.95), wo: 'sitz', fh: 1, pt: 1, t: 'Die Kohlmeise frisst Raupen und Blattläuse. Mit einem Nistkasten bleibt sie zum Brüten und füttert ihre Jungen viele hundert Mal am Tag.' },
-      { k: 'star', n: 'Star', p: regMon([3, 4, 5, 6, 7, 8, 9, 10], 0.53, 0.12), wo: 'boden', pt: 1, t: 'Der Star glänzt grün und violett und ahmt andere Vögel nach, sogar Handyklingeln. Im Spätsommer mag er Kirschen und Trauben.' },
-      { k: 'blaumeise', n: 'Blaumeise', p: regYr(0.77, 0.85), wo: 'sitz', fh: 1, pt: 1, t: 'Die Blaumeise ist kleiner als die Kohlmeise und turnt kopfüber an dünnen Zweigen nach Läusen.' },
-      { k: 'feldsp', n: 'Feldsperling', p: regYr(0.38, 0.45), wo: 'boden', fh: 1, pt: 1, t: 'Der Feldsperling hat eine braune Kappe und einen schwarzen Fleck auf der Wange. Er brütet gern in Nistkästen.' },
-      { k: 'elster', n: 'Elster', p: regYr(0.7, 0.65), wo: 'boden', pt: 1, t: 'Die Elster baut hoch im Baum ein überdachtes Nest aus Zweigen. Sie ist schlau und neugierig.' },
-      { k: 'segler', n: 'Mauersegler', p: regMon([5, 6, 7], 0.28, 0).map((v, m) => (m === 4 ? 0.18 : m === 7 ? 0.12 : v)), wo: 'luft', pt: 1, t: 'Der Mauersegler verbringt fast sein ganzes Leben in der Luft, er frisst und schläft sogar im Flug. Er ist nur von Mai bis Anfang August hier.' },
-      { k: 'taube', n: 'Ringeltaube', p: regYr(0.5, 0.35), wo: 'boden', pt: 1, t: 'Die Ringeltaube ist die größte Taube bei uns, mit weißem Fleck am Hals. Junge Kohlblätter frisst sie besonders gern.' },
-      { k: 'kraehe', n: 'Rabenkrähe', p: regYr(0.3, 0.35), wo: 'boden', pt: 2, t: 'Die Rabenkrähe ist ganz schwarz und sehr klug. Sie sucht im Rasen nach Larven und Würmern.' },
-      { k: 'buchfink', n: 'Buchfink', p: regYr(0.49, 0.4), wo: 'boden', fh: 1, pt: 1, t: 'Der Buchfink hat zwei weiße Flügelbinden, das Männchen eine rötliche Brust. Sein Lied endet mit einem Schnörkel.' },
-      { k: 'gruenfink', n: 'Grünfink', p: regYr(0.33, 0.35), wo: 'sitz', fh: 1, pt: 2, t: 'Der Grünfink knackt mit seinem kräftigen Schnabel gern Sonnenblumenkerne am Futterhaus.' },
-      { k: 'rotschw', n: 'Hausrotschwanz', p: regMon([4, 5, 6, 7, 8, 9], 0.25, 0).map((v, m) => (m === 2 || m === 9 ? 0.1 : v)), wo: 'sitz', pt: 2, t: 'Der Hausrotschwanz zittert mit dem roten Schwanz und singt schon in der Morgendämmerung. Im Winter zieht er in den Süden.' },
-      { k: 'mehlschw', n: 'Mehlschwalbe', p: regMon([5, 6, 7, 8], 0.18, 0).map((v, m) => (m === 8 ? 0.12 : v)), wo: 'luft', pt: 2, t: 'Die Mehlschwalbe hat einen weißen Bürzel und klebt ihr Nest aus Lehm außen unter den Dachvorsprung.' },
+      { k: 'star', n: 'Star', p: regMon([3, 4, 5, 6, 7, 8, 9, 10], 0.6, 0.12), wo: 'boden', pt: 1, t: 'Der Star glänzt grün und violett und ahmt andere Vögel nach, sogar Handyklingeln. Im Spätsommer mag er Kirschen und Trauben.' },
+      { k: 'blaumeise', n: 'Blaumeise', p: regYr(0.8, 0.85), wo: 'sitz', fh: 1, pt: 1, t: 'Die Blaumeise ist kleiner als die Kohlmeise und turnt kopfüber an dünnen Zweigen nach Läusen.' },
+      { k: 'feldsp', n: 'Feldsperling', p: regYr(0.45, 0.45), wo: 'boden', fh: 1, pt: 1, t: 'Der Feldsperling hat eine braune Kappe und einen schwarzen Fleck auf der Wange. Er brütet gern in Nistkästen.' },
+      { k: 'elster', n: 'Elster', p: regYr(0.72, 0.72), wo: 'boden', pt: 1, t: 'Die Elster baut hoch im Baum ein überdachtes Nest aus Zweigen. Sie ist schlau und neugierig.' },
+      { k: 'segler', n: 'Mauersegler', p: regMon([5, 6, 7], 0.35, 0).map((v, m) => (m === 7 ? 0.15 : v)), wo: 'luft', pt: 1, t: 'Der Mauersegler verbringt fast sein ganzes Leben in der Luft, er frisst und schläft sogar im Flug. Er ist nur von Mai bis Anfang August hier.' },
+      { k: 'taube', n: 'Ringeltaube', p: regYr(0.55, 0.35), wo: 'boden', pt: 1, t: 'Die Ringeltaube ist die größte Taube bei uns, mit weißem Fleck am Hals. Junge Kohlblätter frisst sie besonders gern.' },
+      { k: 'kraehe', n: 'Rabenkrähe', p: regYr(0.4, 0.4), wo: 'boden', pt: 2, t: 'Die Rabenkrähe ist ganz schwarz und sehr klug. Sie sucht im Rasen nach Larven und Würmern.' },
+      { k: 'buchfink', n: 'Buchfink', p: regYr(0.5, 0.35), wo: 'boden', fh: 1, pt: 1, t: 'Der Buchfink hat zwei weiße Flügelbinden, das Männchen eine rötliche Brust. Sein Lied endet mit einem Schnörkel.' },
+      { k: 'gruenfink', n: 'Grünfink', p: regYr(0.45, 0.45), wo: 'sitz', fh: 1, pt: 2, t: 'Der Grünfink knackt mit seinem kräftigen Schnabel gern Sonnenblumenkerne am Futterhaus.' },
+      { k: 'rotschw', n: 'Hausrotschwanz', p: regMon([4, 5, 6, 7, 8, 9], 0.3, 0).map((v, m) => (m === 2 || m === 9 ? 0.12 : v)), wo: 'sitz', pt: 2, t: 'Der Hausrotschwanz zittert mit dem roten Schwanz und singt schon in der Morgendämmerung. Im Winter zieht er in den Süden.' },
+      { k: 'mehlschw', n: 'Mehlschwalbe', p: regMon([5, 6, 7, 8], 0.25, 0).map((v, m) => (m === 8 ? 0.15 : v)), wo: 'luft', pt: 2, t: 'Die Mehlschwalbe hat einen weißen Bürzel und klebt ihr Nest aus Lehm außen unter den Dachvorsprung.' },
       { k: 'rotk', n: 'Rotkehlchen', p: regYr(0.56, 0.6), wo: 'boden', fh: 1, pt: 1, t: 'Das Rotkehlchen kommt gern, wenn jemand gräbt: Dann springen Würmer und Käfer heraus.' },
-      { k: 'rauchschw', n: 'Rauchschwalbe', p: regMon([5, 6, 7, 8], 0.12, 0).map((v, m) => (m === 3 || m === 8 ? 0.11 : v)), wo: 'luft', pt: 2, t: 'Die Rauchschwalbe hat eine rote Kehle und lange Schwanzspieße. Vor Regen jagt sie tief, weil die Insekten dann niedrig fliegen.' },
+      { k: 'rauchschw', n: 'Rauchschwalbe', p: regMon([5, 6, 7, 8], 0.15, 0).map((v, m) => (m === 3 || m === 8 ? 0.12 : v)), wo: 'luft', pt: 2, t: 'Die Rauchschwalbe hat eine rote Kehle und lange Schwanzspieße. Vor Regen jagt sie tief, weil die Insekten dann niedrig fliegen.' },
       { k: 'stieglitz', n: 'Stieglitz', p: regYr(0.3, 0.25), wo: 'sitz', fh: 1, pt: 2, t: 'Der Stieglitz oder Distelfink hat ein rotes Gesicht und gelbe Flügelbinden. Er pickt Samen aus Disteln und verblühten Sonnenblumen.' },
       { k: 'moench', n: 'Mönchsgrasmücke', p: regMon([4, 5, 6, 7, 8, 9], 0.3, 0).map((v, m) => (m === 9 ? 0.1 : v)), wo: 'sitz', pt: 2, t: 'Die Mönchsgrasmücke trägt eine Kappe, schwarz beim Männchen, braun beim Weibchen. Im Spätsommer frisst sie Holunder und andere Beeren.' },
       { k: 'kleiber', n: 'Kleiber', p: regYr(0.25, 0.4), wo: 'stamm', fh: 1, pt: 2, t: 'Der Kleiber klettert als einziger Vogel bei uns auch kopfüber den Stamm hinunter.' },
-      { k: 'specht', n: 'Buntspecht', p: regYr(0.29, 0.35), wo: 'stamm', fh: 1, pt: 2, t: 'Der Buntspecht trommelt im Frühjahr auf Äste, um sein Revier zu zeigen. Am Futterhaus mag er Meisenknödel und Nüsse.' },
+      { k: 'specht', n: 'Buntspecht', p: regYr(0.3, 0.35), wo: 'stamm', fh: 1, pt: 2, t: 'Der Buntspecht trommelt im Frühjahr auf Äste, um sein Revier zu zeigen. Am Futterhaus mag er Meisenknödel und Nüsse.' },
       { k: 'gimpel', n: 'Gimpel', p: regYr(0.05, 0.2), wo: 'sitz', fh: 1, pt: 3, wg: 1, t: 'Der Gimpel oder Dompfaff ist rund, mit schwarzer Kappe und rosaroter Brust. Im Winter kommt er öfter in die Gärten.' },
       { k: 'bergfink', n: 'Bergfink', p: regMon([1, 2, 3, 11, 12], 0.12, 0), wo: 'boden', fh: 1, pt: 3, wg: 1, t: 'Der Bergfink brütet in Skandinavien und kommt nur im Winter zu uns, manchmal in großen Schwärmen.' },
       { k: 'zeisig', n: 'Erlenzeisig', p: regMon([1, 2, 3, 10, 11, 12], 0.12, 0.02), wo: 'sitz', fh: 1, pt: 3, wg: 1, t: 'Der Erlenzeisig ist ein kleiner gelbgrüner Fink. Im Winter turnt er an Erlen und Birken nach Samen.' }
@@ -1321,7 +1335,11 @@ const genTasks = () => {
 // Licht: Sonnenstunden je Feld (Sonnenbahn, Nachbarpflanzen, Baumkrone) gegen den Lichtbedarf der Kultur.
 // Gesundheit: Krautfäule nach feucht-warmen Tagen (Tomate, Kartoffel), Schnecken nach Regen an Jungpflanzen,
 // Fruchtfolge (gleiche Familie zu früh auf demselben Feld).
-const NUP = { T: 200, b: 80, M: 60, B: 110, B2: 110, B2p: 110, K: 180, E: 120, C: 110, Z: 110, S: 90, F: 50, G: 80, P: 150, Q: 190, R: 90, L: 160, U: 140, Y: 170, D: 60, N: 120, J: 110, X: 70, A: 150, H: 50, V: 160, I: 170, c: 80, t: 40, s: 60, m: 100 };
+// Gesamtaufnahme in kg N/ha. Geprüft gegen die Stickstoffbedarfswerte der DüV (Anlage 4, Tabelle 4; Kartoffel Tabelle 2).
+// Die Bedarfswerte für Gemüse schließen einen Vorrat im Boden zur Ernte ein, die Aufnahme liegt darunter. Kürbis lag
+// mit 190 über dem Bedarfswert (140 bei 400 dt/ha) und ist auf 130 gesenkt. Tomate, Basilikum, Ringelblume und Phacelia
+// stehen nicht in der Tabelle. Vergleich je Kultur in docs/09-roadmap.md („Daten prüfen“).
+const NUP = { T: 200, b: 80, M: 60, B: 110, B2: 110, B2p: 110, K: 180, E: 120, C: 110, Z: 110, S: 90, F: 50, G: 80, P: 150, Q: 130, R: 90, L: 160, U: 140, Y: 170, D: 60, N: 120, J: 110, X: 70, A: 150, H: 50, V: 160, I: 170, c: 80, t: 40, s: 60, m: 100 };
 const NFIX = { B: 0.65 };
 const SPREAD = { T: 0.45, Q: 0.7, P: 0.35, K: 0.2, B: 0.25, G: 0.3, E: 0.2, L: 0.15, R: 0.2, M: 0.2, U: 0.3, Y: 0.6 };
 const KC = { T: 1.15, b: 0.9, M: 0.9, B: 1.05, K: 1.05, E: 1.0, C: 1.05, Z: 1.05, S: 1.0, F: 0.8, G: 0.9, P: 1.15, Q: 1.0, R: 0.85, L: 1.0, U: 1.0, Y: 0.95, D: 0.9, N: 1.0, J: 0.9, X: 0.9, A: 1.0, H: 1.15, V: 1.05, I: 1.05, c: 0.9, t: 0.7, s: 0.7, m: 0.95 }; // FAO-56 Tab. 12, Kc mitte (Kräuter: Schätzung)
@@ -2416,7 +2434,7 @@ const loadSaved = () => {
   gardReset = (sv.gv || 1) < GV;
   if (gardReset) { // alter Grundriss: neuen Standardgarten nehmen (GARD ist hier schon G0)
     buildModel(); JOUR = sv.v === 2 ? sv.jour || [] : []; if (sv.v === 2 && sv.realwx) Object.assign(REALWX, sv.realwx);
-    if (sv.v === 2) ['year', 'seenY', 'hedgehog', 'tour', 'yrs', 'goals', 'seeds', 'hour', 'realCal', 'vpick', 'wheelMin', 'mode', 'chr', 'reiser', 'pick', 'guide', 'wAsk', 'chrAuto', 'gloss', 'rcp', 'rec', 't0', 'wish', 'sound', 'music', 'vol', 'follow', 'watch', 'meadow', 'vb'].forEach((k) => { if (sv.st && sv.st[k] != null) st[k] = sv.st[k]; });
+    if (sv.v === 2) ['year', 'seenY', 'hedgehog', 'tour', 'yrs', 'goals', 'seeds', 'hour', 'realCal', 'vpick', 'wheelMin', 'mode', 'chr', 'reiser', 'pick', 'guide', 'wAsk', 'chrAuto', 'gloss', 'rcp', 'rec', 't0', 'wish', 'sound', 'music', 'vol', 'follow', 'watch', 'meadow', 'vb', 'sheetMin', 'infoSeen'].forEach((k) => { if (sv.st && sv.st[k] != null) st[k] = sv.st[k]; });
   } else if (sv.v === 1) { // alter Stand: nur Zeichen je Feld und Eingriffe mit Beet-Nummer
     (sv.rows || []).forEach((r, n) => { const b = GARD.beds[n]; if (b && b.rows) b.rows = b.rows.map((row, j) => r.slice(j * row.length, (j + 1) * row.length)); });
     buildModel();
@@ -2424,7 +2442,7 @@ const loadSaved = () => {
     ACTS = (sv.compost || []).map((e) => ({ t: 'comp', b: OLDID[e.b], d: e.d, y: Y0 })).concat((sv.watering || []).map((e) => ({ t: 'water', b: OLDID[e.b], d: e.d, mm: e.mm || 10, y: Y0 })));
   } else {
     GARD = sv.gard; buildModel(); ACTS = sv.acts || []; TACTS = sv.tacts || []; CARRY = sv.carry || {}; HIST = sv.hist || {}; JOUR = sv.jour || []; if (sv.realwx) Object.assign(REALWX, sv.realwx); // gemessenes Wetter bleibt geladen
-    ['year', 'seenY', 'hedgehog', 'tour', 'yrs', 'goals', 'seeds', 'hour', 'realCal', 'done', 'vpick', 'rotNext', 'heap0', 'wheelMin', 'mode', 'chr', 'reiser', 'pick', 'guide', 'wAsk', 'chrAuto', 'gloss', 'rcp', 'rec', 't0', 'wish', 'sound', 'music', 'vol', 'follow', 'watch', 'meadow', 'vb', 'feed'].forEach((k) => { if (sv.st && sv.st[k] != null) st[k] = sv.st[k]; });
+    ['year', 'seenY', 'hedgehog', 'tour', 'yrs', 'goals', 'seeds', 'hour', 'realCal', 'done', 'vpick', 'rotNext', 'heap0', 'wheelMin', 'mode', 'chr', 'reiser', 'pick', 'guide', 'wAsk', 'chrAuto', 'gloss', 'rcp', 'rec', 't0', 'wish', 'sound', 'music', 'vol', 'follow', 'watch', 'meadow', 'vb', 'feed', 'sheetMin', 'infoSeen'].forEach((k) => { if (sv.st && sv.st[k] != null) st[k] = sv.st[k]; });
   }
   autoWater = sv.autoWater !== false;
   st.speed = sv.speed != null ? sv.speed : st.speed; st.seen = sv.seen || sv.day || TODAY;
@@ -2452,7 +2470,7 @@ const sanData = () => {
   CARRY = C2; HIST = H2;
   st.year = Math.round(fin(st.year, 2000, 2200, Y0)); st.seenY = Math.round(fin(st.seenY, 2000, 2200, st.year));
   st.day = fin(st.day, 1, 365.99, TODAY); st.seen = Math.round(fin(st.seen, 1, 366, st.day)); st.speed = fin(st.speed, 0, 7, 1 / 60); st.hour = fin(st.hour, 5, 21.5, 17);
-  st.realCal = !!st.realCal; st.wheelMin = !!st.wheelMin;
+  st.realCal = !!st.realCal; st.wheelMin = !!st.wheelMin; st.sheetMin = !!st.sheetMin; st.infoSeen = typeof st.infoSeen === 'string' ? st.infoSeen.slice(0, 12) : '';
   // Ansicht, nicht Modell: Modus und Figur ändern nichts an der Simulation
   st.mode = st.mode === 'cozy' ? 'cozy' : 'plan'; st.chr = sanChr(st.chr);
   // selbst Geerntetes im Cozy-Modus: nur Darstellung und Ziele, keine Wirkung auf die Rechnung
@@ -2485,7 +2503,7 @@ LAT = locNow().lat * Math.PI / 180; WX = genWX(st.year, GARD.loc);
 const snapState = () => ({ st: Object.assign({}, st, { edit: false, gedit: false }), gard: packGarden(), acts: ACTS, tacts: TACTS, autoWater, carry: CARRY, hist: HIST, jour: JOUR, realwx: REALWX });
 const save = () => {
   if (!store) return;
-  try { const s = snapState(); store.setItem(SKEY, JSON.stringify({ v: 2, gv: GV, t: Date.now(), day: st.day, speed: st.speed, seen: st.seen, autoWater, gard: s.gard, acts: ACTS, tacts: TACTS, carry: CARRY, hist: HIST, jour: JOUR, realwx: REALWX, st: { year: st.year, seenY: st.seenY, realCal: st.realCal, done: st.done, vpick: st.vpick, rotNext: st.rotNext, heap0: st.heap0, wheelMin: !!st.wheelMin, mode: st.mode, chr: st.chr, pick: st.pick, hedgehog: st.hedgehog, tour: st.tour, yrs: st.yrs, goals: st.goals, seeds: st.seeds, reiser: st.reiser, hour: st.hour, guide: st.guide, wAsk: st.wAsk, chrAuto: st.chrAuto, gloss: st.gloss, rcp: st.rcp, rec: st.rec, t0: st.t0, wish: st.wish, grass: st.grass, sound: !!st.sound, music: !!st.music, vol: st.vol, follow: !!st.follow, watch: !!st.watch, meadow: st.meadow, vb: st.vb, feed: st.feed } })); } catch (e) { /* voll oder gesperrt */ }
+  try { const s = snapState(); store.setItem(SKEY, JSON.stringify({ v: 2, gv: GV, t: Date.now(), day: st.day, speed: st.speed, seen: st.seen, autoWater, gard: s.gard, acts: ACTS, tacts: TACTS, carry: CARRY, hist: HIST, jour: JOUR, realwx: REALWX, st: { year: st.year, seenY: st.seenY, realCal: st.realCal, done: st.done, vpick: st.vpick, rotNext: st.rotNext, heap0: st.heap0, wheelMin: !!st.wheelMin, mode: st.mode, chr: st.chr, pick: st.pick, hedgehog: st.hedgehog, tour: st.tour, yrs: st.yrs, goals: st.goals, seeds: st.seeds, reiser: st.reiser, hour: st.hour, guide: st.guide, wAsk: st.wAsk, chrAuto: st.chrAuto, gloss: st.gloss, rcp: st.rcp, rec: st.rec, t0: st.t0, wish: st.wish, grass: st.grass, sound: !!st.sound, music: !!st.music, vol: st.vol, follow: !!st.follow, watch: !!st.watch, meadow: st.meadow, vb: st.vb, feed: st.feed, sheetMin: !!st.sheetMin, infoSeen: st.infoSeen } })); } catch (e) { /* voll oder gesperrt */ }
 };
 window.claude?.hot?.snapshot?.(snapState);
 let cutVer = 0;
@@ -4764,6 +4782,48 @@ const discOf = (t, d) => discAt(TACTS.filter((e) => e.tr === t.id && e.y === st.
 const bareDiscs = (d) => GARD.trees.filter((t) => discOf(t, d)).map((t) => [t.x, t.z, DISCR]);
 // Bodenfarbe nach Wasser und frischem Kompost (nur in der normalen Ansicht)
 const soilMood = (c, d) => { const w = wAt(c, d), comp = ACTS.some((e) => e.t === 'comp' && e.b === c.b.id && (e.y || Y0) === st.year && d >= e.d && d - e.d < 14); return { wet: w > 0.75 ? Math.min(1, (w - 0.75) / 0.25) : 0, dry: w < 0.3 ? Math.min(1, (0.3 - w) / 0.3) : 0, comp }; };
+// ---------- Untere Leiste einklappen (Handy) und Info-Knopf (Roadmap Phase 7) ----------
+// Auf schmalen Bildschirmen liegt das Panel als Leiste unter dem Garten. Der Griff oben klappt sie auf einen schmalen
+// Streifen zusammen, zum Zuschauen; Antippen oder Hochwischen holt sie zurück. Die Zeit läuft dabei weiter.
+// Wer ein Beet oder einen Baum antippt, will etwas tun: Dann geht die Leiste von selbst wieder auf (focusBed, selectTree).
+// Auf dem Desktop ist der Griff ausgeblendet und die Einstellung ohne Wirkung (nur CSS in der Handy-Ansicht).
+const sheetBtn = $('#sheetTog');
+const setSheetMin = (on, keep) => {
+  st.sheetMin = !!on; document.body.classList.toggle('sheetMin', st.sheetMin);
+  sheetBtn.setAttribute('aria-expanded', String(!st.sheetMin));
+  sheetBtn.setAttribute('aria-label', st.sheetMin ? 'Leiste ausklappen' : 'Leiste einklappen');
+  if (!keep) save();
+};
+const sheetOpen = () => { if (st.sheetMin) setSheetMin(false); };
+{
+  // Antippen schaltet um; Wischen nach unten klappt ein, nach oben aus (der Klick danach zählt dann nicht)
+  let y0 = null, swiped = false;
+  sheetBtn.addEventListener('pointerdown', (e) => { y0 = e.clientY; swiped = false; try { sheetBtn.setPointerCapture(e.pointerId); } catch (err) { /* ohne Capture */ } });
+  sheetBtn.addEventListener('pointerup', (e) => { if (y0 == null) return; const dy = e.clientY - y0; y0 = null; if (Math.abs(dy) > 24) { swiped = true; setSheetMin(dy > 0); } });
+  sheetBtn.addEventListener('click', () => { if (swiped) { swiped = false; return; } setSheetMin(!st.sheetMin); });
+}
+setSheetMin(st.sheetMin, true);
+
+// Info-Knopf: Version, was neu ist, was geplant ist (Inhalt aus src/info.json, beim Bauen als INFO eingesetzt).
+// Ein Punkt am Knopf zeigt eine Version, die man noch nicht angesehen hat; beim allerersten Besuch gibt es keinen Punkt.
+const infoBtn = $('#infoBtn');
+const infoDate = (s) => { const d = new Date(s + 'T12:00:00'); return isNaN(d) ? s : d.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }); };
+const infoList = (a) => '<ul class="infoList">' + a.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul>';
+const infoDot = () => { infoBtn.classList.toggle('neu', !!st.infoSeen && st.infoSeen !== INFO.version); };
+const infoOpen = () => {
+  const old = (INFO.frueher || []).map((v) => '<h4>Version ' + esc(v.version) + ' · ' + esc(infoDate(v.datum)) + '</h4>' + infoList(v.neu)).join('');
+  modal('<h2 id="dlgT">Wachstum ' + esc(INFO.version) + '</h2><div class="note">Version ' + esc(INFO.version) + ' vom ' + esc(infoDate(INFO.datum)) + '</div>'
+    + '<h3>Neu in dieser Version</h3>' + infoList(INFO.neu)
+    + (old ? '<details class="infoOld"><summary>Frühere Versionen</summary>' + old + '</details>' : '')
+    + '<h3>Geplant</h3>' + infoList(INFO.geplant)
+    + '<div class="note">Ein Prototyp: Wachstum ist stark vereinfacht, die Werte sind Beispiele mit Quellen.</div>');
+  if (st.infoSeen !== INFO.version) { st.infoSeen = INFO.version; save(); } infoDot();
+};
+infoBtn.onclick = () => infoOpen();
+// Erster Besuch: Die aktuelle Version gilt als gesehen, sonst leuchtet der Punkt schon beim Kennenlernen.
+// Wer schon einen Garten gespeichert hat, aber noch keine Version kennt, hat die vorige gesehen und bekommt den Punkt.
+if (!st.infoSeen) st.infoSeen = store && store.getItem(SKEY) ? ((INFO.frueher || [])[0] || {}).version || INFO.version : INFO.version;
+infoDot();
 // ---------- Kamera ----------
 const vp = { w: 1, h: 1, t: 0, b: 0 };
 const hEff = () => Math.max(120, vp.h - 0.6 * (vp.t + vp.b));
@@ -4799,7 +4859,7 @@ const firstPlant = (b) => (b.cells.find((c) => c.ch === 'T') || b.cells.find((c)
 const setClose = (on) => { st.close = on; $('#mClose').setAttribute('aria-pressed', on); };
 const focusBed = (n, k) => {
   const b = BEDS[n], changed = st.bed !== n || st.lvl === 'garden';
-  st.bed = n; st.lvl = 'bed'; setClose(false); st.tsel = null;
+  st.bed = n; st.lvl = 'bed'; setClose(false); st.tsel = null; sheetOpen();
   if (k != null && cells[k].b === b) st.sel = k; else if (cells[st.sel].b !== b) st.sel = firstPlant(b);
   animTo({ tx: b.x, ty: b.h + 0.05, tz: b.z, ppm: fitBed(b), el: st.el > 75 ? st.el : Math.max(20, st.el) }, 650);
   if (changed) { drawWheel(); updWheel(); scheduleThumbs(); }
@@ -5446,6 +5506,7 @@ const treeSel = () => (st.tsel ? treeById(st.tsel) : null);
 const treeSpot = (t) => { const g = treeGeoAt(t, st.day); return { x: t.x, z: t.z + Math.max(0.6, g.R * 0.8) }; };
 const selectTree = (id) => {
   const t = treeById(id); if (!t) return;
+  sheetOpen();
   if (st.tsel !== id) { tGrp = 1; tCut = null; tDel = false; tShowProj = false; }
   st.tsel = id; if (st.roots) setMode('roots', false); st.lvl = 'garden'; setClose(false);
   const g = treeGeoAt(t, st.day);
@@ -8746,7 +8807,7 @@ const tourShow = () => {
 // Beim ersten Start steht hinter der Frage schon der ruhige Cozy-Garten; „Überspringen“ lässt alles wie vorher
 let tourPrev = null;
 const tourStart = (ask) => {
-  tourAsk = ask === true; tourI = 0;
+  tourAsk = ask === true; tourI = 0; sheetOpen();
   if (tourAsk) { tourPrev = { m: st.mode, cam: { az: st.az, el: st.el, ppm: st.ppm, tx: st.tx, ty: st.ty, tz: st.tz } }; if (!isCozy()) setUiMode('cozy'); }
   tourShow();
 };
@@ -8842,7 +8903,7 @@ window.__api = {
   modelData: () => JSON.stringify({ gard: packGarden(), acts: ACTS, tacts: TACTS, autoWater, carry: CARRY, hist: HIST, jour: JOUR, year: st.year, done: st.done, vpick: st.vpick, rotNext: st.rotNext || null, heap0: st.heap0 || null, seeds: st.seeds, reiser: st.reiser, goals: Object.keys(st.goals).sort() }),
   simHash: () => { let h = 2166136261; const add = (v) => { const s = Number.isFinite(v) ? v.toFixed(6) : String(v); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } }; Object.keys(SIM).sort().forEach((k) => { const a = SIM[k]; if (a && a.length && typeof a[0] === 'number') a.forEach(add); }); cells.forEach((c) => { ['yf', 'ns', 'ws', 'hs', 'vig'].forEach((k) => { const a = c[k]; if (a && a.length) Array.from(a).forEach(add); }); }); if (SIM.heap) ['mat', 'raw'].forEach((k) => SIM.heap[k].forEach(add)); Object.keys(TSIM).sort().forEach((k) => { const r = TSIM[k]; add(r.kg); add(JSON.stringify(r.end)); Array.from(r.leaf).forEach(add); Array.from(r.ws).forEach(add); r.grp.forEach((q) => { add(q.kg); add(q.F); }); }); return h.toString(16); },
   // Obstbäume: Zugriff für Tests (Modell und Befehle, keine Modusschalter)
-  tx: (f) => f({ get TSIM() { return TSIM; }, get ACTS() { return ACTS; }, get GARD() { return GARD; }, get TACTS() { return TACTS; }, get WX() { return WX; }, set WX(w) { WX = w; }, st, treeYear, treesRun, treePreview, treeProject, pruneSuggest, treeTasks, treeCan, wxYear, genWX, runSim, sortOf, ulOf, OBST, OSORT, OUL, selectTree, renderPanel, bedLight, BEDS, cells, get SIM() { return SIM; }, fruitTo, treeStage, treeMood, phaseOf, mkPhase, resim, harvestByK, WIN, CROP, lookOf, grassDone, grassApply, grassLitres, get MEAD() { return MEAD; }, startMow, heapSim, scene, drawChr, chrWorn, figDo, treeSpot, bedSpot, FIG, TREES3, pondAmph, pondSpotAt, pondPlaceStart, POND3, gridFree: (x, z) => { buildGrid(); const q = gIdx(x, z); return q >= 0 && !!GRID.free[q]; }, chrY: () => chr.position.y, DOG, CAT, catWho, dogDays, birdLoss, scareEff, CATS, dogSpots, dogFresh, birdBed, treeYear, get POWER() { return POWER; }, powOk, powerDialog, eveSet, shedKitDialog, get eveK() { return eveK; }, fountainOn, vorkOk, kitOf, yieldWhy, mintSpread, LEGUM, PEREN, shedSpotAt, shedShadeEst, shedWalls, shadeAt, shedPlaceStart, CRAFT, pumpOn, mothLoss, pvm, PVLOC, hogHome, stG, wallShadow, moodOf, get JOUR() { return JOUR; }, drawDog, dogMarks, LAUSK, sanDog, buildAt, buildNow, buildEta, kitSteps, UPS, get TANK() { return TANK; }, shedKitDialog, roofShade, hedgeH, hedgeAt, hedgeShadeEst, HEDGE3, bathFull, bathSpotAt, guestsOf, perches, hedgeDialog }),
+  tx: (f) => f({ INFO, infoDot, get TSIM() { return TSIM; }, get ACTS() { return ACTS; }, get GARD() { return GARD; }, get TACTS() { return TACTS; }, get WX() { return WX; }, set WX(w) { WX = w; }, st, treeYear, treesRun, treePreview, treeProject, pruneSuggest, treeTasks, treeCan, wxYear, genWX, runSim, sortOf, ulOf, OBST, OSORT, OUL, selectTree, renderPanel, bedLight, BEDS, cells, get SIM() { return SIM; }, fruitTo, treeStage, treeMood, phaseOf, mkPhase, resim, harvestByK, WIN, CROP, lookOf, grassDone, grassApply, grassLitres, get MEAD() { return MEAD; }, startMow, heapSim, scene, drawChr, chrWorn, figDo, treeSpot, bedSpot, FIG, TREES3, pondAmph, pondSpotAt, pondPlaceStart, POND3, gridFree: (x, z) => { buildGrid(); const q = gIdx(x, z); return q >= 0 && !!GRID.free[q]; }, chrY: () => chr.position.y, DOG, CAT, catWho, dogDays, birdLoss, scareEff, CATS, dogSpots, dogFresh, birdBed, treeYear, get POWER() { return POWER; }, powOk, powerDialog, eveSet, shedKitDialog, get eveK() { return eveK; }, fountainOn, vorkOk, kitOf, yieldWhy, mintSpread, LEGUM, PEREN, shedSpotAt, shedShadeEst, shedWalls, shadeAt, shedPlaceStart, CRAFT, pumpOn, mothLoss, pvm, PVLOC, hogHome, stG, wallShadow, moodOf, get JOUR() { return JOUR; }, drawDog, dogMarks, LAUSK, sanDog, buildAt, buildNow, buildEta, kitSteps, UPS, get TANK() { return TANK; }, shedKitDialog, roofShade, hedgeH, hedgeAt, hedgeShadeEst, HEDGE3, bathFull, bathSpotAt, guestsOf, perches, hedgeDialog }),
   // Cozy-Einstieg und Spielspaß: Bildschirmpunkte von Beeten und Feldern, Stimmung, neuer Tag (für Tests)
   bedXY: (n) => { const b = BEDS[n], [x, y] = proj(b.x, b.h, b.z), r = stageEl.getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; },
   cellXY: (k) => { const c = cells[k], [x, y] = proj(c.x, c.b.h + 0.08, c.z), r = stageEl.getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; },
