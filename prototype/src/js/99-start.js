@@ -42,6 +42,16 @@ const yfs = (c) => c.yf.map((v) => v.toFixed(2)).join('/');
 window.__st = st; window.__anim = (o) => animTo(o, 1); window.__fig = () => ({ x: FIG.x, z: FIG.z, n: FIG.path.length, end: FIG.path[FIG.path.length - 1], vis: chr.visible });
 window.__api = {
   // Vergleichsstand für den Regionen-Umbau (tests/regionen.spec.js): Wetter je Monat, Reife, Erträge, Wasser, Obst, Vogelgäste
+  // Klima eines Standorts im Mittel über n Jahre (R3); mon: Ulm testweise aus Monatswerten statt aus der Kurve
+  klima: (loc, n, mon) => {
+    const L = LOCS[loc], c0 = L.clim, o = Array.from({ length: 12 }, () => ({ pr: 0, rd: 0, tx: 0, tn: 0, et: 0, hum: 0, n: 0 })); let storms = 0;
+    tRef(1); if (mon) L.clim = KLIMA[loc];
+    for (let y = 2001; y < 2001 + n; y++) { const w = genWX(y, loc); for (let d = 1; d <= 365; d++) { const a = o[monthOf(d)]; a.pr += w.rain[d] / n; a.rd += (w.rain[d] >= 1) / n; a.tx += w.tmax[d]; a.tn += w.tmin[d]; a.et += w.et0[d]; a.hum += w.hum[d]; a.n++; if (w.storm && w.storm[d] && !w.storm[d - 1]) storms++; } }
+    L.clim = c0; WX = genWX(st.year, GARD.loc);
+    const r1 = (v) => Math.round(v * 10) / 10;
+    return { mon: o.map((a) => ({ pr: Math.round(a.pr), rd: r1(a.rd), tx: r1(a.tx / a.n), tn: r1(a.tn / a.n), et: r1(a.et / a.n), hum: r1(a.hum / a.n) })), storms: storms / n };
+  },
+  ulmMonat: (on) => { tRef(1); LOCS.ulm.clim = on ? KLIMA.ulm : undefined; WX = genWX(st.year, GARD.loc); runSim(); },
   vergleich: () => {
     const r2 = (v) => Math.round(v * 100) / 100, o0 = GARD.loc, y0 = st.year, out = {};
     for (const loc of ['ulm', 'hamburg', 'freiburg', 'wien']) for (const y of [2026, 2027, 2028]) {

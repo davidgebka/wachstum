@@ -89,7 +89,14 @@ Jede Region bekommt ihren **eigenen Garten**. Was zur Person gehört, liegt im *
 - Die Standortauswahl im Gartenbau (`84-gartenbau.js`) zeigt nur die Standorte der aktiven Region. Die Region selbst wählt man an einer neuen Stelle („Gärten“, siehe R8).
 - Hamburg, Berlin, Köln und Leipzig bleiben bei Süddeutschland, bis Norddeutschland kommt. Dann ziehen sie um.
 
-### R3 – Klima aus Monatswerten (groß)
+### R3 – Klima aus Monatswerten (groß) · Generator und Daten umgesetzt
+**Stand 14.12.:** `39-klima.js` erzeugt das Beispielwetter aus zwölf Monatswerten (`tx`, `tn`, `pr`, `rd`, `et`, `rh`, dazu `storm` für Taifune). Die Stützwerte werden so angepasst, dass jedes Monatsmittel genau herauskommt. Die Temperatur hat Wetterlagen, die ein paar Tage anhalten. Ein Standort mit `clim` nutzt den neuen Generator, gemessenes Wetter von Open-Meteo legt sich wie bisher darüber.
+- **Abweichung vom Plan**: Die bisherigen Standorte rechnen weiter mit der Kurve, damit der Vergleichsstand aus R0 genau gleich bleibt. Ein Test zeigt, dass Ulm mit Monatswerten Erträge in denselben Spannen bringt (`__api.ulmMonat`). Süddeutschland kann also später umziehen, mit neu geschriebenem Vergleichsstand.
+- **Neue Standorte** (Region schon eingetragen, wählbar erst mit den Paketen): Genua, Sanremo, La Spezia (`lig`), Tokio, Kyōto, Kanazawa (`jp`).
+- **Daten**: Open-Meteo-Archiv (ERA5, 2011–2020). ERA5 überschätzt den Sommerregen in Genua (58 statt 27 mm im Juli) und unterschätzt die Stadtnächte in Tokio (um 3 °C). Für diese beiden gelten deshalb die Klimamittel der Wetterdienste (aus den Klimatabellen der deutschen Wikipedia: JMA 1981–2010 für Tokio, Hong Kong Observatory für Genua); ET0 und Feuchte bleiben ERA5.
+- **Noch zu prüfen**: Sanremo und Kyōto sind ungeprüft. In Kyōto liegen die Sommerhöchstwerte wohl um 2 °C zu niedrig (JMA nennt um 33 °C im August). Die Taifun-Wahrscheinlichkeiten sind grob geschätzt.
+- **Noch offen**: Taifune bringen bisher nur Regen (`WX.storm` markiert die Tage). Ihre Wirkung im Modell (Stangen brechen, Obst fällt, Gegenmaßnahme anbinden) kommt mit den Schäden in R6. Tramontana und Wind fehlen noch.
+
 Das Wetter wird nicht mehr aus einer Kurve gebaut, sondern aus **zwölf Monatswerten je Standort**:
 - Höchst- und Tiefstwert, Regenmenge, Regentage, ET0, feuchte Stunden, Streuung der Temperatur.
 - Der Generator glättet die Monatswerte zu Tageswerten. Regentage werden mit der Wahrscheinlichkeit aus den Regentagen gezogen, die Menge so, dass die Monatssumme stimmt.

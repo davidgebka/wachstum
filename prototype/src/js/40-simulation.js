@@ -28,7 +28,12 @@ const LOCS = {
   berlin: { n: 'Berlin', lat: 52.52, lon: 13.4, r: 0.75, t: 0.6 }, koeln: { n: 'Köln', lat: 50.94, lon: 6.96, r: 1.05, t: 1.2 },
   freiburg: { n: 'Freiburg', lat: 47.99, lon: 7.85, r: 1.15, t: 1.6 }, muenchen: { n: 'München', lat: 48.14, lon: 11.58, r: 1.2, t: 0.3 },
   leipzig: { n: 'Leipzig', lat: 51.34, lon: 12.37, r: 0.72, t: 0.5 }, wien: { n: 'Wien', lat: 48.21, lon: 16.37, r: 0.8, t: 1.8 },
-  zuerich: { n: 'Zürich', lat: 47.37, lon: 8.54, r: 1.35, t: 0.2 }
+  zuerich: { n: 'Zürich', lat: 47.37, lon: 8.54, r: 1.35, t: 0.2 },
+  // ab hier mit Monatswerten (39-klima.js, R3); neue Standorte nur hinten anhängen, die Stelle bestimmt den Zufall
+  genua: { n: 'Genua', lat: 44.41, lon: 8.93, reg: 'lig', clim: KLIMA.genua }, sanremo: { n: 'Sanremo', lat: 43.82, lon: 7.78, reg: 'lig', clim: KLIMA.sanremo },
+  laspezia: { n: 'La Spezia', lat: 44.1, lon: 9.82, reg: 'lig', clim: KLIMA.laspezia },
+  tokio: { n: 'Tokio', lat: 35.68, lon: 139.69, reg: 'jp', clim: KLIMA.tokio }, kyoto: { n: 'Kyōto', lat: 35.01, lon: 135.77, reg: 'jp', clim: KLIMA.kyoto },
+  kanazawa: { n: 'Kanazawa', lat: 36.56, lon: 136.65, reg: 'jp', clim: KLIMA.kanazawa }
 };
 // Jeder Standort gehört zu einer Region (R2). Hamburg, Berlin, Köln und Leipzig ziehen um, sobald es Norddeutschland gibt.
 Object.values(LOCS).forEach((l) => { l.reg = l.reg || 'sued'; });
@@ -44,6 +49,7 @@ const genWX = (year, loc) => {
   const rain = new Float32Array(368), et0 = new Float32Array(368), tmax = new Float32Array(368);
   const dry0 = year === Y0 && loc === 'ulm' ? 188 : 160 + Math.floor(rnd() * 70), dryL = year === Y0 && loc === 'ulm' ? 18 : 8 + Math.floor(rnd() * 14);
   if (year === Y0 && loc === 'ulm') seed = 2026;
+  if (L.clim) { const w = wxMonths(L.clim, rnd); return realOver(w, rw); } // Standort mit Monatswerten (39-klima.js)
   for (let d = 1; d <= 366; d++) {
     const s = Math.sin(2 * Math.PI * (d - 110) / 365), dry = d >= dry0 && d <= dry0 + dryL, a = rnd(), b2 = rnd(), c2 = rnd();
     rain[d] = !dry && a < 0.36 + 0.06 * s ? -Math.log(1 - b2 * 0.995) * (4.2 + 2.8 * Math.max(0, s)) * L.r : 0;
@@ -59,8 +65,13 @@ const genWX = (year, loc) => {
     const late = Math.max(0, Math.sin(2 * Math.PI * (d - 150) / 365)); // Spätsommer: lange, feuchte Nächte
     hum[d] = Math.min(24, rain[d] >= 0.5 ? 3 + c2 * 9 + 3 * late : rain[d - 1] >= 2 ? 3 + c2 * 7 + 3 * late : c2 * 4 + 4 * late * b2);
   }
+  return realOver({ rain, et0, tmax, tmin, hum }, rw);
+};
+// Gemessenes Wetter (Open-Meteo) über das Beispielwetter legen, soweit es reicht
+const realOver = (w, rw) => {
+  const { rain, et0, tmax, tmin, hum } = w;
   if (rw) for (let d = 1; d <= 366; d++) { const g = (a) => (a && a[d - 1] != null ? a[d - 1] : null); if (g(rw.rain) != null) rain[d] = g(rw.rain); if (g(rw.tmax) != null) tmax[d] = g(rw.tmax); if (g(rw.et0) != null) et0[d] = g(rw.et0); if (g(rw.tmin) != null) tmin[d] = g(rw.tmin); if (g(rw.hum) != null) hum[d] = g(rw.hum); }
-  return { rain, et0, tmax, tmin, hum, real: !!rw, realTo: rw ? rw.to : 0, fcTo: rw && rw.fc ? rw.fc : 0 };
+  return Object.assign(w, { real: !!rw, realTo: rw ? rw.to : 0, fcTo: rw && rw.fc ? rw.fc : 0 });
 };
 let WX = genWX(st0().year, GARD.loc);
 function st0() { return Object.assign({ year: Y0 }, HOT.st || {}); }

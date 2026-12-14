@@ -1302,6 +1302,72 @@ const genTasks = () => {
   taskCache = { v: planVer, t: out };
   return out;
 };
+// ---------- Klima aus Monatswerten (docs/10-regionen-umbau.md, R3) ----------
+// Ein Standort mit clim bekommt sein Beispielwetter aus zwölf Monatswerten statt aus der Mitteleuropa-Kurve in genWX.
+// Die Kurve bleibt für die bisherigen Standorte, damit Süddeutschland genau gleich rechnet (Vergleichsstand, R0).
+// Monatswerte je Standort (Januar … Dezember):
+//   tx, tn: mittlere Tageshöchst- und Tiefstwerte (°C); pr: Niederschlag (mm im Monat); rd: Tage mit mindestens 1 mm;
+//   et: ET0 nach FAO (mm am Tag); rh: mittlere relative Feuchte (%); storm: Wahrscheinlichkeit eines Sturms mit
+//   Starkregen in diesem Monat (Taifun, Herbststurm), sein Regen ist aus pr herausgerechnet.
+// Quelle: Open-Meteo-Archiv (ERA5 und ERA5-Land, Tageswerte 2011–2020), Mittel je Monat, gerundet. Wo die Klimamittel eines
+// Wetterdienstes vorliegen, ersetzen sie tx, tn, pr und rd (ERA5 überschätzt Sommerregen in Genua und unterschätzt Stadtnächte
+// in Tokio). Die Quelle steht je Standort. Sturmwahrscheinlichkeit: grobe Schätzung nach den Taifun-Häufigkeiten der JMA.
+const KLIMA = {
+  // ERA5, nur zum Abgleich der Kurve (R3-Test)
+  ulm: { tx: [3.7, 4.9, 9.9, 14.6, 17.6, 21.5, 23.7, 23.8, 19.3, 14.1, 8.2, 5.1], tn: [-2.2, -3.1, 0.2, 4.0, 7.9, 12.1, 13.9, 14.0, 10.1, 6.2, 1.8, -0.7], pr: [74, 49, 46, 53, 87, 92, 86, 85, 65, 65, 56, 63], rd: [14.1, 9.4, 9.6, 9.9, 14.6, 14.7, 13.2, 12.8, 11.6, 11.4, 10.2, 13.2], et: [0.55, 0.93, 1.72, 2.72, 3.22, 3.77, 4.04, 3.49, 2.35, 1.3, 0.66, 0.51], rh: [84, 79, 74, 70, 72, 73, 69, 72, 77, 83, 87, 86] },
+  // Wetterdienst (Hong Kong Observatory nach italienischen Messungen, über de.wikipedia „Genua“); ET0 und Feuchte ERA5
+  genua: { tx: [10.9, 11.8, 14.2, 16.8, 20.5, 23.9, 27.2, 27.2, 24.3, 20.3, 15.1, 12.0], tn: [5.0, 5.7, 7.9, 10.6, 14.1, 17.5, 20.6, 20.5, 17.7, 14.0, 9.3, 6.1], pr: [106, 95, 106, 85, 76, 53, 27, 81, 99, 153, 110, 81], rd: [7.3, 6.9, 8.1, 7.5, 7.0, 4.9, 2.8, 5.6, 5.9, 7.6, 8.0, 6.1], et: [1.04, 1.35, 2.18, 2.98, 3.53, 4.23, 4.59, 4.26, 3.08, 1.86, 1.14, 0.92], rh: [77, 76, 74, 74, 76, 78, 75, 72, 75, 79, 81, 79] },
+  // ERA5, ungeprüft
+  sanremo: { tx: [11.4, 11.4, 14.0, 16.8, 19.5, 23.7, 26.3, 26.9, 23.8, 19.7, 15.5, 12.7], tn: [5.8, 5.3, 7.6, 10.7, 13.7, 17.8, 20.7, 21.0, 18.0, 14.3, 10.3, 7.1], pr: [68, 72, 88, 60, 58, 37, 23, 16, 42, 111, 164, 78], rd: [6.8, 8.3, 7.8, 8.5, 9.8, 7.0, 6.3, 4.5, 6.5, 8.6, 10.5, 6.2], et: [1.28, 1.62, 2.39, 3.11, 3.72, 4.39, 4.7, 4.35, 3.31, 2.21, 1.53, 1.13], rh: [72, 72, 72, 74, 77, 79, 78, 76, 75, 76, 75, 74] },
+  // ERA5; Jahresregen passt zu ENEA (1343 mm)
+  laspezia: { tx: [10.8, 10.8, 13.5, 16.8, 19.5, 23.6, 26.3, 27.0, 23.6, 19.3, 15.1, 12.1], tn: [4.9, 4.9, 7.0, 10.1, 13.2, 17.2, 19.9, 20.3, 17.3, 13.5, 9.8, 6.4], pr: [123, 134, 118, 93, 108, 72, 48, 52, 113, 185, 192, 119], rd: [11.1, 12.2, 11.8, 11.3, 12.1, 10.7, 6.0, 7.1, 9.5, 12.7, 13.4, 11.9], et: [1.0, 1.35, 2.08, 2.91, 3.56, 4.27, 4.62, 4.22, 3.04, 1.86, 1.17, 0.89], rh: [76, 76, 76, 77, 78, 80, 77, 75, 77, 79, 79, 78] },
+  // JMA 1981–2010 (über de.wikipedia „Tokio“); ET0 und Feuchte ERA5
+  tokio: { tx: [9.9, 10.4, 13.3, 18.8, 22.8, 25.5, 29.4, 31.1, 27.2, 21.8, 16.9, 12.4], tn: [2.5, 2.9, 5.6, 10.7, 15.4, 19.1, 23.0, 24.5, 21.1, 15.4, 9.9, 5.1], pr: [52, 56, 118, 124, 138, 168, 154, 168, 210, 198, 92, 51], rd: [4.5, 5.5, 9.9, 9.9, 10.3, 11.4, 10.3, 7.7, 11.0, 9.8, 6.8, 4.2], et: [1.57, 1.82, 2.43, 3.2, 3.97, 3.55, 3.81, 4.15, 3.05, 2.3, 1.74, 1.44], rh: [67, 68, 70, 72, 74, 80, 83, 80, 81, 79, 76, 71], storm: [0, 0, 0, 0, 0, 0.03, 0.1, 0.25, 0.35, 0.25, 0.03, 0] },
+  // ERA5, ungeprüft: Sommerhöchstwerte vermutlich zu niedrig (JMA nennt um 33 °C im August)
+  kyoto: { tx: [7.5, 8.6, 12.9, 18.0, 23.4, 26.4, 29.7, 31.5, 26.9, 21.4, 15.7, 9.8], tn: [-0.6, -0.1, 2.7, 7.2, 12.9, 17.6, 22.3, 23.4, 19.3, 13.1, 7.1, 1.5], pr: [59, 71, 118, 146, 143, 216, 266, 168, 245, 202, 84, 76], rd: [7.0, 8.5, 12.2, 12.0, 10.6, 13.9, 18.6, 12.4, 13.6, 10.5, 7.5, 7.7], et: [1.14, 1.47, 2.2, 3.0, 3.83, 3.68, 3.77, 4.19, 3.04, 2.3, 1.54, 1.12], rh: [76, 74, 73, 73, 73, 78, 83, 79, 81, 79, 79, 78], storm: [0, 0, 0, 0, 0, 0.02, 0.08, 0.15, 0.25, 0.15, 0, 0] },
+  // ERA5; Jahresregen nahe JMA (rund 2 400 mm)
+  kanazawa: { tx: [5.2, 6.2, 10.8, 16.0, 21.7, 25.1, 28.7, 30.1, 25.9, 20.3, 14.7, 8.5], tn: [-1.7, -1.6, 1.6, 6.2, 12.0, 16.8, 21.8, 22.9, 18.4, 12.4, 6.8, 1.4], pr: [188, 141, 161, 149, 119, 147, 244, 222, 272, 185, 167, 227], rd: [24.6, 18.6, 17.8, 14.8, 12.5, 15.3, 17.9, 18.2, 16.7, 14.3, 17.3, 24.1], et: [1.0, 1.36, 2.17, 3.0, 3.93, 3.87, 3.95, 4.07, 3.0, 2.25, 1.51, 1.03], rh: [79, 76, 73, 72, 72, 78, 82, 79, 82, 78, 78, 80], storm: [0, 0, 0, 0, 0, 0, 0.05, 0.1, 0.2, 0.1, 0, 0] }
+};
+// Tageswert aus Monatswerten: linear zwischen den Monatsmitten, über den Jahreswechsel geschlossen
+const monVal = (a, d) => { const x = (d - 15.2) / 30.44, m = Math.floor(x), f = x - m, i = ((m % 12) + 12) % 12; return a[i] * (1 - f) + a[(i + 1) % 12] * f; };
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+// Stützwerte so verschieben, dass das Mittel jedes Monats genau den Monatswert trifft (die Linie flacht sonst Spitzen ab)
+const monFit = (a, lo) => {
+  let v = a.slice();
+  for (let it = 0; it < 6; it++) {
+    const m = Array(12).fill(0), n = Array(12).fill(0);
+    for (let d = 1; d <= 365; d++) { const i = Math.min(11, Math.floor((d - 1) / 30.42)); m[i] += monVal(v, d); n[i]++; }
+    v = v.map((x, i) => Math.max(lo == null ? -99 : lo, x + a[i] - m[i] / n[i]));
+  }
+  return v;
+};
+const climFit = (C) => C._fit || (C._fit = { tx: monFit(C.tx), tn: monFit(C.tn), pr: monFit(C.pr, 0), rd: monFit(C.rd, 0.3), et: monFit(C.et, 0.05), rh: monFit(C.rh, 0) });
+// Beispielwetter eines Jahres aus Monatswerten; r ist der Zufallsstrom von genWX
+const wxMonths = (C0, r) => {
+  const C = Object.assign({}, C0, climFit(C0));
+  const rain = new Float32Array(368), et0 = new Float32Array(368), tmax = new Float32Array(368), tmin = new Float32Array(368), hum = new Float32Array(368), storm = new Uint8Array(368);
+  // Stürme: je Monat höchstens einer, zwei Tage mit zusammen 60 bis 180 mm
+  const stormRain = 120, sDays = {};
+  if (C.storm) C.storm.forEach((p, m) => { if (r() < p) { const d = Math.min(365, Math.floor(m * 30.44 + 2 + r() * 26)), mm = 60 + r() * 120; sDays[d] = mm * 0.65; sDays[d + 1] = mm * 0.35; storm[d] = storm[d + 1] = 1; } });
+  let an = 0; // Temperaturabweichung, die ein paar Tage anhält (Wetterlagen)
+  for (let d = 1; d <= 366; d++) {
+    const m = Math.min(11, Math.floor((d - 1) / 30.5)), rd = Math.max(0.3, monVal(C.rd, d)), sp = C.storm ? C.storm[m] * stormRain : 0;
+    const pr = Math.max(0, monVal(C.pr, d) - sp), pWet = Math.min(0.95, rd / 30.44), mean = pr / rd;
+    const a = r(), b = r(), c = r(), e = r();
+    rain[d] = a < pWet ? -Math.log(1 - b * 0.995) * mean : 0;
+    if (sDays[d]) rain[d] += sDays[d];
+    an = 0.75 * an + (c - 0.5) * 3.2;
+    const wet = rain[d] > 2, pW2 = pWet * 0.7; // Anteil der Tage über 2 mm, grob
+    tmax[d] = monVal(C.tx, d) + an + (e - 0.5) * 2 - (wet ? 3 : 0) + 3 * pW2;
+    const cloudy = rain[d] >= 1 || rain[d - 1] >= 2;
+    tmin[d] = Math.min(tmax[d] - 1, monVal(C.tn, d) + an * 0.6 + (cloudy ? 1.5 : -1.5 * (1 - pWet)) + (r() - 0.5) * 2);
+    const ew = 0.7, edry = (1 - ew * pW2) / Math.max(0.05, 1 - pW2); // feuchte Tage verdunsten weniger, im Mittel bleibt es gleich
+    et0[d] = monVal(C.et, d) * (wet ? ew : edry);
+    const k = clamp01((monVal(C.rh, d) - 65) / 20), h1 = r(), h2 = r();
+    hum[d] = Math.min(24, rain[d] >= 0.5 ? 3 + h1 * 9 + 3 * k : rain[d - 1] >= 2 ? 3 + h1 * 7 + 3 * k : h1 * 4 + 4 * k * h2);
+  }
+  return { rain, et0, tmax, tmin, hum, storm };
+};
 // ---------- Simulation: Stickstoff, Wasser, Licht, Gesundheit ----------
 // Stark vereinfachtes Tagesmodell ab Mitte März, je Rasterzelle (0,09 m²).
 // Stickstoff: Gesamtaufnahme je Saison in kg N/ha (Größenordnung aus Düngeempfehlungen), Mineralisierung nach Wärme,
@@ -1332,7 +1398,12 @@ const LOCS = {
   berlin: { n: 'Berlin', lat: 52.52, lon: 13.4, r: 0.75, t: 0.6 }, koeln: { n: 'Köln', lat: 50.94, lon: 6.96, r: 1.05, t: 1.2 },
   freiburg: { n: 'Freiburg', lat: 47.99, lon: 7.85, r: 1.15, t: 1.6 }, muenchen: { n: 'München', lat: 48.14, lon: 11.58, r: 1.2, t: 0.3 },
   leipzig: { n: 'Leipzig', lat: 51.34, lon: 12.37, r: 0.72, t: 0.5 }, wien: { n: 'Wien', lat: 48.21, lon: 16.37, r: 0.8, t: 1.8 },
-  zuerich: { n: 'Zürich', lat: 47.37, lon: 8.54, r: 1.35, t: 0.2 }
+  zuerich: { n: 'Zürich', lat: 47.37, lon: 8.54, r: 1.35, t: 0.2 },
+  // ab hier mit Monatswerten (39-klima.js, R3); neue Standorte nur hinten anhängen, die Stelle bestimmt den Zufall
+  genua: { n: 'Genua', lat: 44.41, lon: 8.93, reg: 'lig', clim: KLIMA.genua }, sanremo: { n: 'Sanremo', lat: 43.82, lon: 7.78, reg: 'lig', clim: KLIMA.sanremo },
+  laspezia: { n: 'La Spezia', lat: 44.1, lon: 9.82, reg: 'lig', clim: KLIMA.laspezia },
+  tokio: { n: 'Tokio', lat: 35.68, lon: 139.69, reg: 'jp', clim: KLIMA.tokio }, kyoto: { n: 'Kyōto', lat: 35.01, lon: 135.77, reg: 'jp', clim: KLIMA.kyoto },
+  kanazawa: { n: 'Kanazawa', lat: 36.56, lon: 136.65, reg: 'jp', clim: KLIMA.kanazawa }
 };
 // Jeder Standort gehört zu einer Region (R2). Hamburg, Berlin, Köln und Leipzig ziehen um, sobald es Norddeutschland gibt.
 Object.values(LOCS).forEach((l) => { l.reg = l.reg || 'sued'; });
@@ -1348,6 +1419,7 @@ const genWX = (year, loc) => {
   const rain = new Float32Array(368), et0 = new Float32Array(368), tmax = new Float32Array(368);
   const dry0 = year === Y0 && loc === 'ulm' ? 188 : 160 + Math.floor(rnd() * 70), dryL = year === Y0 && loc === 'ulm' ? 18 : 8 + Math.floor(rnd() * 14);
   if (year === Y0 && loc === 'ulm') seed = 2026;
+  if (L.clim) { const w = wxMonths(L.clim, rnd); return realOver(w, rw); } // Standort mit Monatswerten (39-klima.js)
   for (let d = 1; d <= 366; d++) {
     const s = Math.sin(2 * Math.PI * (d - 110) / 365), dry = d >= dry0 && d <= dry0 + dryL, a = rnd(), b2 = rnd(), c2 = rnd();
     rain[d] = !dry && a < 0.36 + 0.06 * s ? -Math.log(1 - b2 * 0.995) * (4.2 + 2.8 * Math.max(0, s)) * L.r : 0;
@@ -1363,8 +1435,13 @@ const genWX = (year, loc) => {
     const late = Math.max(0, Math.sin(2 * Math.PI * (d - 150) / 365)); // Spätsommer: lange, feuchte Nächte
     hum[d] = Math.min(24, rain[d] >= 0.5 ? 3 + c2 * 9 + 3 * late : rain[d - 1] >= 2 ? 3 + c2 * 7 + 3 * late : c2 * 4 + 4 * late * b2);
   }
+  return realOver({ rain, et0, tmax, tmin, hum }, rw);
+};
+// Gemessenes Wetter (Open-Meteo) über das Beispielwetter legen, soweit es reicht
+const realOver = (w, rw) => {
+  const { rain, et0, tmax, tmin, hum } = w;
   if (rw) for (let d = 1; d <= 366; d++) { const g = (a) => (a && a[d - 1] != null ? a[d - 1] : null); if (g(rw.rain) != null) rain[d] = g(rw.rain); if (g(rw.tmax) != null) tmax[d] = g(rw.tmax); if (g(rw.et0) != null) et0[d] = g(rw.et0); if (g(rw.tmin) != null) tmin[d] = g(rw.tmin); if (g(rw.hum) != null) hum[d] = g(rw.hum); }
-  return { rain, et0, tmax, tmin, hum, real: !!rw, realTo: rw ? rw.to : 0, fcTo: rw && rw.fc ? rw.fc : 0 };
+  return Object.assign(w, { real: !!rw, realTo: rw ? rw.to : 0, fcTo: rw && rw.fc ? rw.fc : 0 });
 };
 let WX = genWX(st0().year, GARD.loc);
 function st0() { return Object.assign({ year: Y0 }, HOT.st || {}); }
@@ -8638,6 +8715,16 @@ const yfs = (c) => c.yf.map((v) => v.toFixed(2)).join('/');
 window.__st = st; window.__anim = (o) => animTo(o, 1); window.__fig = () => ({ x: FIG.x, z: FIG.z, n: FIG.path.length, end: FIG.path[FIG.path.length - 1], vis: chr.visible });
 window.__api = {
   // Vergleichsstand für den Regionen-Umbau (tests/regionen.spec.js): Wetter je Monat, Reife, Erträge, Wasser, Obst, Vogelgäste
+  // Klima eines Standorts im Mittel über n Jahre (R3); mon: Ulm testweise aus Monatswerten statt aus der Kurve
+  klima: (loc, n, mon) => {
+    const L = LOCS[loc], c0 = L.clim, o = Array.from({ length: 12 }, () => ({ pr: 0, rd: 0, tx: 0, tn: 0, et: 0, hum: 0, n: 0 })); let storms = 0;
+    tRef(1); if (mon) L.clim = KLIMA[loc];
+    for (let y = 2001; y < 2001 + n; y++) { const w = genWX(y, loc); for (let d = 1; d <= 365; d++) { const a = o[monthOf(d)]; a.pr += w.rain[d] / n; a.rd += (w.rain[d] >= 1) / n; a.tx += w.tmax[d]; a.tn += w.tmin[d]; a.et += w.et0[d]; a.hum += w.hum[d]; a.n++; if (w.storm && w.storm[d] && !w.storm[d - 1]) storms++; } }
+    L.clim = c0; WX = genWX(st.year, GARD.loc);
+    const r1 = (v) => Math.round(v * 10) / 10;
+    return { mon: o.map((a) => ({ pr: Math.round(a.pr), rd: r1(a.rd), tx: r1(a.tx / a.n), tn: r1(a.tn / a.n), et: r1(a.et / a.n), hum: r1(a.hum / a.n) })), storms: storms / n };
+  },
+  ulmMonat: (on) => { tRef(1); LOCS.ulm.clim = on ? KLIMA.ulm : undefined; WX = genWX(st.year, GARD.loc); runSim(); },
   vergleich: () => {
     const r2 = (v) => Math.round(v * 100) / 100, o0 = GARD.loc, y0 = st.year, out = {};
     for (const loc of ['ulm', 'hamburg', 'freiburg', 'wien']) for (const y of [2026, 2027, 2028]) {

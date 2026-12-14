@@ -68,3 +68,51 @@ test('Region: aktiv aus dem Profil, unbekannte Region fällt auf Süddeutschland
   expect(await page.evaluate(() => !!localStorage.getItem('wachstum-prototyp-v1'))).toBe(true);
   expect(errors).toEqual([]);
 });
+
+// R3: Klima aus Monatswerten
+const KL = JSON.parse(fs.readFileSync(path.join(__dirname, 'klima-mittel.json'), 'utf8'));
+test('Klima: Monatswerte kommen im Beispielwetter wieder heraus', async ({ page }) => {
+  const errors = await open(page);
+  for (const loc of ['ulm', 'genua', 'tokio', 'kanazawa']) {
+    const r = await page.evaluate(([l]) => window.__api.klima(l, 20, l === 'ulm'), [loc]), C = KL[loc];
+    const sum = (a) => a.reduce((s, v) => s + v, 0);
+    const prY = sum(r.mon.map((m) => m.pr)), prC = sum(C.pr);
+    expect(prY, loc + ' Jahresregen').toBeGreaterThan(prC * 0.85); expect(prY).toBeLessThan(prC * 1.15);
+    r.mon.forEach((m, i) => {
+      expect(Math.abs(m.tx - C.tx[i]), loc + ' Höchstwert Monat ' + (i + 1)).toBeLessThan(1.3);
+      expect(Math.abs(m.tn - C.tn[i]), loc + ' Tiefstwert Monat ' + (i + 1)).toBeLessThan(1.6);
+      expect(Math.abs(m.et - C.et[i]), loc + ' ET0 Monat ' + (i + 1)).toBeLessThan(0.35);
+    });
+  }
+  expect(errors).toEqual([]);
+});
+
+test('Klima: Ligurien hat trockene Sommer, Japan Pflaumenregen und Taifune', async ({ page }) => {
+  const errors = await open(page);
+  const g = await page.evaluate(() => window.__api.klima('genua', 20)), t = await page.evaluate(() => window.__api.klima('tokio', 20));
+  expect(g.mon[6].pr).toBeLessThan(g.mon[9].pr / 3); // Juli viel trockener als Oktober
+  expect(g.mon[0].tn).toBeGreaterThan(2); // milder Winter
+  expect(t.mon[5].pr).toBeGreaterThan(t.mon[4].pr); // Juni nasser als Mai
+  expect(t.mon[7].tx).toBeGreaterThan(29); // heißer Sommer
+  expect(t.storms).toBeGreaterThan(0.4); expect(t.storms).toBeLessThan(3);
+  expect(g.storms).toBe(0);
+  expect(errors).toEqual([]);
+});
+
+test('Klima: Ulm aus Monatswerten bringt Erträge in denselben Spannen wie die Kurve', async ({ page }) => {
+  const errors = await open(page);
+  const r = await page.evaluate(() => { window.__api.ulmMonat(true); const o = [2026, 2027, 2028].map((y) => window.__api.yieldAt('ulm', y)); window.__api.ulmMonat(false); return o; });
+  for (const h of r) {
+    expect(h.T, 'Tomate').toBeGreaterThan(3); expect(h.T).toBeLessThan(13);
+    expect(h.P, 'Kartoffel').toBeGreaterThan(3); expect(h.P).toBeLessThan(9);
+    expect(h.Q, 'Kürbis').toBeGreaterThan(0.8); expect(h.Q).toBeLessThan(4);
+  }
+  // Kürbis im Mittel der drei Jahre wie in modell.spec.js; einzeln etwas Luft, weil ERA5 in Ulm im Sommer
+  // rund 1 °C kühler ist als die DWD-Station (2027 kommt mit Monatswerten auf 1,0 kg, mit der Kurve auf 2,0 kg)
+  const q = r.reduce((s, h) => s + h.Q, 0) / r.length;
+  expect(q, 'Kürbis im Mittel').toBeGreaterThan(1); expect(q).toBeLessThan(4);
+  // Genua und Tokio rechnen ohne Fehler und ohne leere Werte
+  const n = await page.evaluate(() => ['genua', 'tokio'].map((l) => window.__api.yieldAt(l, 2026)));
+  n.forEach((h) => Object.values(h).forEach((v) => expect(Number.isFinite(v)).toBe(true)));
+  expect(errors).toEqual([]);
+});
