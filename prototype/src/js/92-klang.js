@@ -100,6 +100,23 @@ const klLoops = () => {
   BUZZ = mk('tri', 0, 3.2, 0.35); BUZO = [148, 153].map((f) => { const o = AC.createOscillator(), lp = AC.createBiquadFilter(); o.type = 'triangle'; o.frequency.value = f; lp.type = 'lowpass'; lp.frequency.value = 520; lp.Q.value = 0.5; o.connect(lp); lp.connect(BUZZ.v); o.start(); return o; });
   MOW = mk('n', 0, 17, 0.6); const s = AC.createBufferSource(), bp = AC.createBiquadFilter(); s.buffer = NOISE; s.loop = true; bp.type = 'bandpass'; bp.frequency.value = 2300; bp.Q.value = 2; s.connect(bp); bp.connect(MOW.v); s.start();
 };
+// ---- Umgebungsgeräusche der Region (REG.amb, R7): ab und zu ein Klang aus der Umgebung, alles aus Schwingung und Rauschen ----
+// Einträge im Paket: { k, von, bis (Tag im Jahr), p (Gewicht) }. Süddeutschland hat keine; dann bleibt alles wie vorher (auch der Zufall).
+const AMBK = {
+  glocke: () => { const t = AC.currentTime + 0.05, f = 392 * (Math.random() < 0.5 ? 1 : 0.8), n = 3 + Math.floor(Math.random() * 3); for (let q = 0; q < n; q++) { tone(t + q * 1.6, f, f, 2.4, 0.026, 'sine', 0.01); tone(t + q * 1.6, f * 2.4, f * 2.4, 1.2, 0.01, 'sine', 0.01); } },
+  moewe: () => { const t = AC.currentTime + 0.05, r = Math.random; [0, 0.55, 1.0].slice(0, 2 + Math.floor(r() * 2)).forEach((o, i) => tone(t + o, 1900 - i * 150, 1000 - i * 80, 0.42, 0.02, 'triangle', 0.04)); },
+  zikade: () => { const t = AC.currentTime + 0.05, f = 4700 + Math.random() * 600; for (let q = 0; q < 26; q++) noise(t + q * 0.09, 0.07, 'bandpass', f, 7, 0.016 * Math.min(1, q / 4, (26 - q) / 4), 0.01); },
+  frosch: () => { const t = AC.currentTime + 0.05, n = 3 + Math.floor(Math.random() * 3); for (let q = 0; q < n; q++) tone(t + q * 0.16, 240, 190, 0.1, 0.035, 'square', 0.005); },
+  windspiel: () => { const t = AC.currentTime + 0.05, n = 2 + Math.floor(Math.random() * 3); for (let q = 0; q < n; q++) { const f = mtof(84 + PENTA[Math.floor(Math.random() * 5)]), u = t + q * (0.3 + Math.random() * 0.5); tone(u, f, f, 2.2, 0.012, 'sine', 0.004); tone(u, f * 2.76, f * 2.76, 0.8, 0.004, 'sine', 0.004); } }
+};
+let ambT = 0;
+const ambTick = (t, on) => {
+  const A = REG.amb; if (!A || !A.length || !on || st.speed >= 1 || t < ambT) return; ambT = t + 7000 + Math.random() * 9000;
+  if (wxNow.rain || wxNow.snow) return;
+  const d = Math.floor(st.day), act = A.filter((e) => d >= e.von && d <= e.bis && AMBK[e.k]); if (!act.length) return;
+  let x = Math.random() * act.reduce((s, e) => s + (e.p || 1), 0), e = act[0]; for (const q of act) { x -= q.p || 1; if (x <= 0) { e = q; break; } }
+  AMBK[e.k]();
+};
 // ---- Arbeitsgeräusche ----
 const SFXK = { cut: 'snip', leaf: 'snip', Tcut: 'snip', Tthin: 'snip', Tmonilia: 'snip', Treiser: 'snip', Tgraft: 'snip', comp: 'dig', turn: 'dig', clear: 'dig', plant: 'dig', pile: 'rustle', water: 'water', spray: 'water', TwaterT: 'water', fleece: 'rustle', tie: 'rustle', roof: 'rustle', slug: 'rustle', poop: 'rustle', twigs: 'rustle', Trake: 'rustle', Tfall: 'rustle', Tmumien: 'snip', TfleeceT: 'rustle', Tband: 'rustle', nest: 'knock', Tnest: 'knock', Thotel: 'knock', Tpick: 'pick' };
 const sfx = (what, pose) => {
@@ -130,5 +147,6 @@ const klangTick = (t) => {
     g.cancelScheduledValues(now); g.setValueAtTime(g.value, now); g.linearRampToValueAtTime(pk, now + 0.9); g.setValueAtTime(pk, now + 1.9); g.linearRampToValueAtTime(0, now + 3.2);
     BUZO.forEach((o, i) => { o.frequency.cancelScheduledValues(now); o.frequency.setValueAtTime(152 + i * 5, now); o.frequency.linearRampToValueAtTime(140 + i * 5, now + 3.2); });
   }
+  ambTick(t, on);
   MOW.g.gain.setTargetAtTime(on && FIG.carry === 'maeher' && FIG.mow && FIG.path.length ? 0.05 : 0, now, 0.15);
 };

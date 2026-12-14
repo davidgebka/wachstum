@@ -9,7 +9,7 @@ const wxNow = { rain: 0, snow: 0, cover: 0, n: 0 };
 // Schneedecke: Schnee fällt bei Höchstwerten unter 2 °C, taut ab 3 °C mit etwa 4 mm Wasser je Grad und Tag
 const snowCover = (d) => { let c = 0; for (let q = Math.max(1, d - 40); q <= d; q++) { const tx = WX.tmax[q]; if (tx < 2 && WX.rain[q] > 0.3) c += WX.rain[q]; else if (tx > 3) c = Math.max(0, c - 4 * (tx - 3)); } return Math.min(1, c / 12); };
 // Rasenfarbe: Frühjahr frisch, Hochsommer bei Trockenheit strohig, Herbst matt, Winter grau
-const LAWNC = { win: new THREE.Color(0xa7b597), spr: new THREE.Color(0xb3d98a), sum: new THREE.Color(0xb9d39a), dry: new THREE.Color(0xd2cc8c), aut: new THREE.Color(0xb5b886) }, SIDEC = new THREE.Color(0x8fa970), WHITE = new THREE.Color(0xf4f6f8), tmpC = new THREE.Color();
+const LAWNC = { win: new THREE.Color(GRD.lawn.win), spr: new THREE.Color(GRD.lawn.spr), sum: new THREE.Color(GRD.lawn.sum), dry: new THREE.Color(GRD.lawn.dry), aut: new THREE.Color(GRD.lawn.aut) }, SIDEC = new THREE.Color(GRD.lawn.side), WHITE = new THREE.Color(0xf4f6f8), tmpC = new THREE.Color();
 const updWeather = (d) => {
   const dd = dI(d), r = WX.rain[dd], tx = WX.tmax[dd];
   wxNow.snow = tx < 2 && r > 0.3 ? Math.min(1, r / 6) : 0; wxNow.rain = !wxNow.snow && r >= 1 ? Math.min(1, r / 12) : 0; wxNow.cover = snowCover(dd);

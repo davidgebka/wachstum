@@ -38,7 +38,7 @@ const powerDialog = () => {
     box.querySelector('#pwrTimer').onchange = (e) => set((o) => { o.lights.timer = e.target.checked; });
     box.querySelector('[data-pw=eve]').onclick = () => { dlgClose = null; dlg.close(); setTimeout(() => eveSet(true), 60); };
   };
-  modal('<div class="kicker">Strom vom Schuppendach</div><h2 id="dlgT">Stromkarte</h2><div id="pwrBox"></div><div class="note">Ertrag nach Monatswerten in der Größenordnung des PVGIS-Rechners der EU für Süddeutschland, dazu Wetter, Ausrichtung und Schatten.</div>', (el) => draw(el));
+  modal('<div class="kicker">Strom vom Schuppendach</div><h2 id="dlgT">Stromkarte</h2><div id="pwrBox"></div><div class="note">Ertrag nach Monatswerten in der Größenordnung des PVGIS-Rechners der EU für ' + esc(REG.n) + ', dazu Wetter, Ausrichtung und Schatten.</div>', (el) => draw(el));
 };
 ACT.power = () => powerDialog();
 OBJRUN.power = () => powerDialog();

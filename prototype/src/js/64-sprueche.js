@@ -74,8 +74,14 @@ const SAYS = {
   th_watch: ['Gut, dann mach ich mal.', 'Ich kümmere mich um alles.', 'Schau ruhig zu.', 'Heute hab ich im Garten das Sagen.', 'Na dann, ans Werk!'],
 };
 const sayLast = {};
+// Das Paket der Region (REG.say, R7) kann Sprüche ersetzen (Liste), entfernen (null) oder ergänzen und streichen ({ add, del })
+const sayList = (k) => {
+  const o = REG.say && REG.say[k], a = SAYS[k]; if (o === undefined) return a; if (o === null) return null;
+  if (Array.isArray(o)) return o;
+  return (a || []).filter((t) => !(o.del || []).includes(t)).concat(o.add || []);
+};
 const sayV = (k, x) => {
-  const a = SAYS[k]; if (!a) return ''; let i = Math.floor(Math.random() * a.length);
+  const a = sayList(k); if (!a || !a.length) return ''; let i = Math.floor(Math.random() * a.length);
   if (a.length > 1 && i === sayLast[k]) i = (i + 1 + Math.floor(Math.random() * (a.length - 1))) % a.length;
   sayLast[k] = i; return x == null ? a[i] : a[i].replace('{x}', x);
 };

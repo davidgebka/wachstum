@@ -285,3 +285,89 @@ test('Haustiere: Reiter „Haustiere“ fügt eine Katze hinzu, das bleibt nach 
   expect(await page.evaluate(() => window.__api.tx((o) => o.GARD.pets.map((p) => p.sp + ':' + p.n + ':' + (p.fur))))).toEqual(['hund:Fiete:braun', 'katze:Mohrle:grau']);
   expect(errors).toEqual([]);
 });
+
+// R7: Bild und Klang je Region. Süddeutschland bleibt gleich (der Vergleich oben), Ligurien und Japan sind Gerüste (wip)
+const inRegion = (page, k) => page.addInitScript((r) => { if (!localStorage.getItem('wachstum-profil')) localStorage.setItem('wachstum-profil', JSON.stringify({ v: 1, reg: r, st: {} })); }, k);
+
+test('R7: das Paket Süddeutschland hat die Bildfelder mit den Werten von vorher, ohne Einfassung', async ({ page }) => {
+  const errors = await open(page);
+  const p = await page.evaluate(() => window.__api.pkg());
+  expect(p.k).toBe('sued'); expect(p.wip).toBe(false);
+  expect(p.shed).toEqual(expect.arrayContaining(['wall', 'roof', 'cover', 'door', 'win', 'col']));
+  expect(p.edge).toBe('keine');
+  expect(p.ground).toEqual(['soil', 'path', 'lawn']);
+  expect(p.scene).toEqual(expect.arrayContaining(['sky', 'hemi', 'sun']));
+  expect(p.amb).toEqual([]); expect(p.say).toEqual([]);
+  expect(p.kit).toMatchObject({ wall: 'holz', roof: 'sattel', cover: 'bitumen', door: 'einfach', win: 'klein' });
+  expect(p.sum).toBe('#b9d39a'); expect(p.soil).toEqual(['#7a5b42', '#83634a']); expect(p.path).toBe('e8dcc3'); expect(p.bg).toBe('light-dark(#e6ede0, #26302b)');
+  const e = await page.evaluate(() => window.__api.edge());
+  expect(e.meshes).toBe(0);
+  // der Baukasten bietet alles an
+  await page.evaluate(() => window.__api.open('shedKit'));
+  const txt = await page.evaluate(() => document.querySelector('#kitOpts').innerText);
+  expect(txt).toContain('Mauerwerk'); expect(txt).toContain('Flachdach');
+  expect(errors).toEqual([]);
+});
+
+test('R7: in Ligurien steht eine Trockenmauer, der Baukasten zeigt nur erlaubte Teile, ein anderer Schuppen fällt auf den Standard zurück', async ({ page }) => {
+  await inRegion(page, 'lig');
+  const errors = await open(page);
+  const p = await page.evaluate(() => window.__api.pkg());
+  expect(p.k).toBe('lig'); expect(p.wip).toBe(true);
+  expect(p.kit).toMatchObject({ wall: 'stein', cover: 'ziegel', win: 'gross' });
+  expect(p.sum).not.toBe('#b9d39a'); expect(p.path).toBe('dccaa6');
+  await page.waitForTimeout(600);
+  const e = await page.evaluate(() => window.__api.edge());
+  expect(e.k).toBe('trockenmauer'); expect(e.sides.sort()).toEqual(['N', 'O', 'S', 'W']); expect(e.meshes).toBeGreaterThan(8); expect(e.vis).toBe(true);
+  // Baukasten: nur Mauerwerk, keine Wellblech- und Holzwand
+  await page.evaluate(() => window.__api.open('shedKit'));
+  const txt = await page.evaluate(() => document.querySelector('#kitOpts').innerText);
+  expect(txt).toContain('Mauerwerk'); expect(txt).not.toContain('Blech'); expect(txt).not.toContain('Flachdach');
+  // gespeicherter Schuppen mit nicht erlaubten Teilen: zurück auf den Paket-Standard, Erlaubtes bleibt
+  const k = await page.evaluate(() => { window.__api.cmd('shedKit', { wall: 'blech', roof: 'pult', cover: 'well', door: 'doppel', win: 'kein', col: { wall: '#7a9a6a', door: '#3f6b52' } }); return window.__api.pkg().kit; });
+  expect(k).toMatchObject({ wall: 'stein', roof: 'pult', cover: 'ziegel', door: 'doppel', win: 'gross' });
+  expect(k.col.wall).toBeNull(); // Farbe nicht erlaubt: Standardfarbe des Teils
+  expect(k.col.door).toBe('#3f6b52');
+  // einige Jahre laufen ohne Fehler
+  for (let y = 0; y < 3; y++) { await page.evaluate(() => window.__api.newYear()); await page.waitForTimeout(200); }
+  expect(errors).toEqual([]);
+});
+
+test('R7: in Japan steht ein Bambuszaun, Hecken ersetzen die Einfassung auf ihrer Seite', async ({ page }) => {
+  await inRegion(page, 'jp');
+  const errors = await open(page);
+  expect((await page.evaluate(() => window.__api.pkg())).kit).toMatchObject({ wall: 'holz', cover: 'kawara' });
+  await page.waitForTimeout(600);
+  const e = await page.evaluate(() => window.__api.edge());
+  expect(e.k).toBe('bambus'); expect(e.sides.length).toBe(4); expect(e.meshes).toBeGreaterThan(8); expect(e.vis).toBe(true);
+  await page.evaluate(() => window.__api.cmd('hedge', 'N', 'wild')); await page.waitForTimeout(600);
+  expect((await page.evaluate(() => window.__api.edge())).sides.sort()).toEqual(['O', 'S', 'W']);
+  for (let y = 0; y < 3; y++) { await page.evaluate(() => window.__api.newYear()); await page.waitForTimeout(200); }
+  expect(errors).toEqual([]);
+});
+
+test('R7: Strom je Standort, zwölf Monatswerte über null, Ulm wie bisher', async ({ page }) => {
+  const errors = await open(page);
+  const v = await page.evaluate(() => window.__api.locsPvm());
+  for (const k of ['ulm', 'genua', 'sanremo', 'laspezia', 'tokio', 'kyoto', 'kanazawa']) { expect(v[k], k).toHaveLength(12); v[k].forEach((x) => expect(x).toBeGreaterThan(0)); }
+  expect(v.ulm).toEqual([1.32, 2.25, 3.31, 4.11, 4.08, 4.43, 4.34, 4.03, 3.61, 2.45, 1.47, 1.21]);
+  expect(v.hamburg).toBeNull(); // ohne eigene Werte gelten die von Ulm
+  expect(errors).toEqual([]);
+});
+
+test('R7: Spruch aus dem Paket: Süddeutschland behält die Eisheiligen', async ({ page }) => {
+  const errors = await open(page);
+  expect(await page.evaluate(() => window.__api.sayList('th_spr'))).toContain('Nach den Eisheiligen dürfen die Tomaten raus.');
+  expect(await page.evaluate(() => window.__api.sayV('th_spr'))).not.toBe('');
+  expect(errors).toEqual([]);
+});
+
+test('R7: Japan streicht die Eisheiligen und ergänzt den Pflaumenregen, Umgebungsgeräusche lassen sich spielen', async ({ page }) => {
+  await inRegion(page, 'jp');
+  const errors = await open(page);
+  const l = await page.evaluate(() => window.__api.sayList('th_spr'));
+  expect(l).not.toContain('Nach den Eisheiligen dürfen die Tomaten raus.'); expect(l).toContain('Bald kommt der Pflaumenregen.'); expect(l).toContain('Alles wird grün!');
+  expect((await page.evaluate(() => window.__api.pkg())).amb).toEqual(['zikade', 'frosch', 'windspiel']);
+  for (const k of ['glocke', 'moewe', 'zikade', 'frosch', 'windspiel']) expect(await page.evaluate((x) => window.__api.ambPlay(x), k), k).toBe(true);
+  expect(errors).toEqual([]);
+});

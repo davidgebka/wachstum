@@ -20,6 +20,7 @@ const loop = (now) => {
   try { animPond(now, dt); } catch (e) { if (!pondErr++) console.error(e); }
   try { if (eveOn && st.speed > 0) eveSet(false); eveTick(now, dt); } catch (e) { if (!pondErr++) console.error(e); }
   try { shedTick(); visTick(); buildTick(); } catch (e) { if (!pondErr++) console.error(e); }
+  try { edgeTick(); } catch (e) { if (!pondErr++) console.error(e); }
   try { animHedgeBath(now); } catch (e) { if (!pondErr++) console.error(e); }
   sndTick(now); R.setClearColor(0x000000, 0); R.render(scene, cam); renderCube(); placeOverlay();
   requestAnimationFrame(loop);
@@ -128,5 +129,5 @@ window.__api = {
   treeSpots: () => (treePlace ? treeSpots(treePlace.art, treePlace.ul) : []), xyOf: (x, z, y) => { const [sx, sy] = proj(x, y || 0, z), r = stageEl.getBoundingClientRect(); return { x: sx + r.left, y: sy + r.top }; },
   focus: (n, k) => focusBed(n, k), urgent: () => czTasks(Math.floor(st.day)).filter(czUrgent).map((t) => t.line),
   skip: () => (czSkip ? { until: czSkip.until, sp0: czSkip.sp0 } : null), hold: () => holdSp, mood: (k) => moodOf(cells[k], st.day).k, rg: () => rgList(Math.floor(st.day)), moments: (d) => momentsOf(d), rotFree: (x, b) => { const c = rotFree(x, Math.floor(st.day), b == null ? undefined : BEDS[b]); return c ? c.k : null; }, rot: (k, x) => rotOf(cells[k], x, st.year)[1], czNewDay: (d) => czNewDay(d), nbPick: (a, b) => nbPick(a, b), rcp: () => Object.keys(st.rcp),
-  open: (k) => ACT[k] && ACT[k](), save: () => save(), switchRegion: (k) => switchRegion(k), reset: () => { if (store) { store.removeItem(SKEY); store.removeItem(PKEY); } }
+  open: (k) => ACT[k] && ACT[k](), save: () => save(), switchRegion: (k) => switchRegion(k), sayList: (k) => sayList(k), locsPvm: () => Object.fromEntries(Object.entries(LOCS).map(([k, l]) => [k, l.pvm || null])), pkg: () => ({ k: REGK, wip: !!REG.wip, shed: Object.keys(REG.shed || {}), edge: REG.edge, ground: Object.keys(REG.ground || {}), scene: Object.keys(REG.scene || {}), amb: (REG.amb || []).map((e) => e.k), say: Object.keys(REG.say || {}), kit: kitOf(), lawn: lawnMats[0].color.getHexString(), sum: REG.ground.lawn.sum, soil: REG.ground.soil, path: pathMat.color.getHexString(), bg: stageEl.style.getPropertyValue('--scene') }), edge: () => ({ k: REG.edge, sides: Object.keys(EDGE3).filter((s) => EDGE3[s]), meshes: Object.values(EDGE3).reduce((n, G) => n + (G ? G.children.length : 0), 0), tris: Object.values(EDGE3).reduce((n, G) => n + (G ? G.children.reduce((m, o) => m + o.geometry.attributes.position.count / 3, 0) : 0), 0), vis: Object.values(EDGE3).some((G) => G && G.visible) }), ambPlay: (k) => { klInit(); if (!AC || !NOISE) return false; AMBK[k](); return true; }, reset: () => { if (store) { store.removeItem(SKEY); store.removeItem(PKEY); } }
 };

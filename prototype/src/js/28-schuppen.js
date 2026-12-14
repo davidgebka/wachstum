@@ -16,21 +16,22 @@ const SHEDCOVER = {
   trapez: { n: 'Trapezblech', c: '#3d4245', run: 0.95 },
   holz: { n: 'Holzschindeln', c: '#8a6a4a', run: 0.8 },
   bitumen: { n: 'Bitumenschindeln', c: '#9c5b45', run: 0.9 },
-  faser: { n: 'Faserzementplatten', c: '#8c8f8c', run: 0.9 }
+  faser: { n: 'Faserzementplatten', c: '#8c8f8c', run: 0.9 },
+  ziegel: { n: 'Mönch- und Nonnenziegel', c: '#b4623c', run: 0.9 },
+  kawara: { n: 'Kawara-Ziegel', c: '#4a4d52', run: 0.9 }
 };
-const SHEDCOL = {
-  wall: [null, '#7a9a6a', '#5d7f9a', '#a8423a', '#e9e1cf', '#4a4a48'],
-  roof: [null, '#9c5b45', '#4c5a48', '#3d3f42', '#8c8f8c', '#7a5a3e'],
-  door: ['#7d5a3c', '#3f6b52', '#2f4f6f', '#a8423a', '#e9e1cf', '#3d3f42'],
-  frame: ['#f1ead8', '#3d3f42', '#7d5a3c', '#3f6b52']
-};
-const KIT0 = () => ({ size: 'mittel', wall: 'holz', roof: 'sattel', cover: 'bitumen', door: 'einfach', win: 'klein', col: { wall: null, roof: null, door: '#7d5a3c', frame: '#f1ead8' }, solar: 0 });
+// Erlaubte Teile und Farben stehen im Paket der Region (REG.shed, R7); die Kataloge oben kennen alle Teile
+const SHEDCOL = { get wall() { return regF('shed').col.wall; }, get roof() { return regF('shed').col.roof; }, get door() { return regF('shed').col.door; }, get frame() { return regF('shed').col.frame; } };
+const shedOk = (k) => regF('shed')[k];
+const KIT0 = () => Object.assign({ size: 'mittel', wall: 'holz', roof: 'sattel', cover: 'bitumen', door: 'einfach', win: 'klein', col: { wall: null, roof: null, door: '#7d5a3c', frame: '#f1ead8' }, solar: 0 }, JSON.parse(JSON.stringify(regF('shed').kit || {})));
 const okCol = (v, list) => (list.includes(v) ? v : null);
 const sanKit = (k) => {
   const d = KIT0(); if (!k || typeof k !== 'object') return d;
   const c = k.col && typeof k.col === 'object' ? k.col : {};
-  return { size: SHEDSIZE[k.size] ? k.size : d.size, wall: SHEDWALL[k.wall] ? k.wall : d.wall, roof: SHEDROOF[k.roof] ? k.roof : d.roof, cover: SHEDCOVER[k.cover] ? k.cover : d.cover,
-    door: k.door === 'doppel' ? 'doppel' : 'einfach', win: ['kein', 'klein', 'gross'].includes(k.win) ? k.win : d.win,
+  // Teile, die das Paket der Region nicht erlaubt, fallen auf den Startschuppen des Pakets zurück
+  const ok = (key, cat, v) => (cat[v] && shedOk(key).includes(v) ? v : d[key]);
+  return { size: SHEDSIZE[k.size] ? k.size : d.size, wall: ok('wall', SHEDWALL, k.wall), roof: ok('roof', SHEDROOF, k.roof), cover: ok('cover', SHEDCOVER, k.cover),
+    door: shedOk('door').includes(k.door) ? k.door : d.door, win: shedOk('win').includes(k.win) ? k.win : d.win,
     col: { wall: okCol(c.wall, SHEDCOL.wall), roof: okCol(c.roof, SHEDCOL.roof), door: okCol(c.door, SHEDCOL.door) || d.col.door, frame: okCol(c.frame, SHEDCOL.frame) || d.col.frame },
     solar: Math.round(Math.max(0, Math.min(solarMax(k), +k.solar || 0))) };
 };

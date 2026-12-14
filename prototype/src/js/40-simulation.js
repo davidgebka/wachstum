@@ -23,17 +23,20 @@ const NSTART = 75, CELLA = CELL * CELL, TANK1 = 300, ROOF = 9, Y0 = 2026;
 // Fassungsvermögen: eine Tonne, mit dem Ausbau zwei verbundene (GARD.tank2); wird bei jeder Rechnung neu gesetzt
 let TANK = TANK1;
 // Standorte: Breite, Länge, Regen- und Temperaturfaktor gegenüber Ulm (Klimamittel 1991–2020, gerundet)
+// pvm: Ertrag einer 1-kWp-Anlage, 35° nach Süden, 14 % Verluste, in kWh je Tag, Januar bis Dezember (46-strom.js). Quelle: PVGIS 5.3 der EU
+// (re.jrc.ec.europa.eu, PVcalc, abgerufen am 14.12.2026): Ulm, Genua, Sanremo und La Spezia mit der Strahlung SARAH3, Tokio, Kyōto und Kanazawa
+// mit PVGIS-ERA5 (für Japan gibt es kein SARAH3; ERA5 ist eine Reanalyse und deshalb gröber). Ohne eigene Werte gelten die von Ulm.
 const LOCS = {
-  ulm: { n: 'Ulm', lat: 48.4, lon: 9.99, r: 1, t: 0 }, hamburg: { n: 'Hamburg', lat: 53.55, lon: 10.0, r: 0.98, t: -0.8 },
+  ulm: { n: 'Ulm', lat: 48.4, lon: 9.99, r: 1, t: 0, pvm: [1.32, 2.25, 3.31, 4.11, 4.08, 4.43, 4.34, 4.03, 3.61, 2.45, 1.47, 1.21] }, hamburg: { n: 'Hamburg', lat: 53.55, lon: 10.0, r: 0.98, t: -0.8 },
   berlin: { n: 'Berlin', lat: 52.52, lon: 13.4, r: 0.75, t: 0.6 }, koeln: { n: 'Köln', lat: 50.94, lon: 6.96, r: 1.05, t: 1.2 },
   freiburg: { n: 'Freiburg', lat: 47.99, lon: 7.85, r: 1.15, t: 1.6 }, muenchen: { n: 'München', lat: 48.14, lon: 11.58, r: 1.2, t: 0.3 },
   leipzig: { n: 'Leipzig', lat: 51.34, lon: 12.37, r: 0.72, t: 0.5 }, wien: { n: 'Wien', lat: 48.21, lon: 16.37, r: 0.8, t: 1.8 },
   zuerich: { n: 'Zürich', lat: 47.37, lon: 8.54, r: 1.35, t: 0.2 },
   // ab hier mit Monatswerten (39-klima.js, R3); neue Standorte nur hinten anhängen, die Stelle bestimmt den Zufall
-  genua: { n: 'Genua', lat: 44.41, lon: 8.93, reg: 'lig', clim: KLIMA.genua }, sanremo: { n: 'Sanremo', lat: 43.82, lon: 7.78, reg: 'lig', clim: KLIMA.sanremo },
-  laspezia: { n: 'La Spezia', lat: 44.1, lon: 9.82, reg: 'lig', clim: KLIMA.laspezia },
-  tokio: { n: 'Tokio', lat: 35.68, lon: 139.69, reg: 'jp', clim: KLIMA.tokio }, kyoto: { n: 'Kyōto', lat: 35.01, lon: 135.77, reg: 'jp', clim: KLIMA.kyoto },
-  kanazawa: { n: 'Kanazawa', lat: 36.56, lon: 136.65, reg: 'jp', clim: KLIMA.kanazawa }
+  genua: { n: 'Genua', lat: 44.41, lon: 8.93, reg: 'lig', clim: KLIMA.genua, pvm: [2.42, 3.05, 3.85, 4.35, 4.58, 4.92, 5.21, 4.9, 4.29, 3.2, 2.41, 2.14] }, sanremo: { n: 'Sanremo', lat: 43.82, lon: 7.78, reg: 'lig', clim: KLIMA.sanremo, pvm: [2.76, 3.44, 4.18, 4.63, 4.89, 5.13, 5.33, 5.15, 4.5, 3.64, 2.84, 2.58] },
+  laspezia: { n: 'La Spezia', lat: 44.1, lon: 9.82, reg: 'lig', clim: KLIMA.laspezia, pvm: [2.19, 2.91, 3.78, 4.45, 4.69, 5.0, 5.26, 4.95, 4.31, 3.16, 2.23, 2.01] },
+  tokio: { n: 'Tokio', lat: 35.68, lon: 139.69, reg: 'jp', clim: KLIMA.tokio, pvm: [3.79, 3.87, 3.94, 3.99, 3.83, 3.18, 3.28, 3.71, 3.22, 2.97, 3.06, 3.36] }, kyoto: { n: 'Kyōto', lat: 35.01, lon: 135.77, reg: 'jp', clim: KLIMA.kyoto, pvm: [3.17, 3.63, 4.06, 4.14, 3.96, 3.45, 3.29, 3.8, 3.48, 3.48, 3.25, 3.04] },
+  kanazawa: { n: 'Kanazawa', lat: 36.56, lon: 136.65, reg: 'jp', clim: KLIMA.kanazawa, pvm: [3.13, 3.79, 4.31, 4.39, 4.25, 3.82, 3.44, 3.75, 3.53, 3.52, 3.03, 2.65] }
 };
 // Jeder Standort gehört zu einer Region (R2). Hamburg, Berlin, Köln und Leipzig ziehen um, sobald es Norddeutschland gibt.
 Object.values(LOCS).forEach((l) => { l.reg = l.reg || 'sued'; });

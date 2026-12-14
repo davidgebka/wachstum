@@ -1,12 +1,13 @@
 // ---------- Strom vom Schuppendach (Roadmap Phase 6.5): Modell ----------
 // Ertrag je Tag = Modulleistung × Monatsertrag je kWp × Wetter × Ausrichtung × Schatten.
 // Monatsertrag: PVGIS 5.3 der EU (re.jrc.ec.europa.eu, Strahlung SARAH3 2005–2023) für Ulm (48,40° N, 9,99° O),
-// Module 35° nach Süden (nahe am Optimum), 14 % Systemverluste: 1 115 kWh je kWp und Jahr. Die Faktoren für die
+// Module 35° nach Süden (nahe am Optimum), 14 % Systemverluste: 1 115 kWh je kWp und Jahr. Die Werte je Standort stehen
+// in LOCS[k].pvm (40-simulation.js, dort mit Quelle); ein Standort ohne eigene Werte nimmt die von Ulm. Die Faktoren für die
 // Ausrichtung passen zu PVGIS: Ost-West mit 25° Neigung 0,83, flach aufgeständert mit 10–15° 0,92–0,95.
 // Ein Modul hat 400 Wp. Zwei Module bringen im Juni gut 3,5 kWh am Tag, im Dezember knapp 1 kWh.
 // Akku 1 kWh (Lade- und Entladeverluste zusammen 10 %). Tagsüber versorgt das Dach die Tagverbraucher in der
 // gewählten Reihenfolge, der Überschuss lädt den Akku, der Rest verfällt. Abends kommt alles aus dem Akku.
-const PVM = [1.32, 2.25, 3.31, 4.11, 4.08, 4.43, 4.34, 4.03, 3.61, 2.45, 1.47, 1.21]; // kWh je kWp und Tag, Januar bis Dezember
+const pvmOf = () => (LOCS[GARD.loc] && LOCS[GARD.loc].pvm) || LOCS.ulm.pvm; // kWh je kWp und Tag, Januar bis Dezember
 const PVKWP = 0.4, BATT = 1.0;
 const PVDIR = { pult: [1.0, 'nach Süden geneigt'], flach: [0.95, 'flach aufgeständert'], sattel: [0.82, 'nach Osten und Westen'] };
 const pwrOf = () => GARD.power || PWR0();
@@ -52,7 +53,7 @@ const powerSim = () => {
   if (!N) { keys.forEach((k) => out.got[k].fill(0)); return out; }
   SILL = sillDays();
   const wat = {}; ACTS.forEach((e) => { if (e.t === 'water' && (e.y || Y0) === y) wat[e.d] = (wat[e.d] || 0) + 1; });
-  const w = pvWeather(), dir = (PVDIR[kitOf().roof] || PVDIR.sattel)[0], kwp = N * PVKWP;
+  const PVM = pvmOf(), w = pvWeather(), dir = (PVDIR[kitOf().roof] || PVDIR.sattel)[0], kwp = N * PVKWP;
   const shL = {}; LDAYS.forEach((d) => { shL[d] = roofShade(d); });
   const shAt = (d) => { const f = (d - LDAYS[0]) / 10, i = Math.max(0, Math.min(LDAYS.length - 2, Math.floor(f))), t = Math.max(0, Math.min(1, f - i)); return shL[LDAYS[i]] * (1 - t) + shL[LDAYS[i + 1]] * t; };
   let soc = BATT * 0.5;

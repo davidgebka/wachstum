@@ -9,7 +9,14 @@
 // Hund wie vor R6b. Ein Garten mit eigener Liste (GARD.pets, höchstens drei Tiere) behält sie.
 // Vorgesehen, noch von keinem Paket genutzt: guests (wilde Gäste mit Schaden und Gegenmaßnahme, z. B. Japanmakak: holt Obst und
 // Gemüse, Gegenmaßnahme Netz oder Zaun; wie die Katzen kein Haustier) und pests (Schädlinge mit Saison, heute fest in 40-simulation.js).
-
+// Bild und Klang (R7): shed (erlaubte Wände, Dächer, Eindeckungen, Türen, Fenster und Farben des Schuppen-Baukastens, dazu kit = Startschuppen;
+// ohne kit gilt der Standardschuppen), edge (Einfassung am Gartenrand: 'keine' | 'holzzaun' | 'trockenmauer' | 'bambus'; den Holzzaun gibt es noch
+// nicht als Bild), ground (soil: zwei Erdtöne der Beete, path: Wegbelag, lawn: Rasenfarben je Jahreszeit und Rand), scene (sky: Himmel hell/dunkel,
+// hemi: Himmels- und Bodenlicht, sun: Sonnenlicht, hill: Hügel am Horizont hell/dunkel, haze: Dunst), g0 (Standardgarten als Funktion; ohne Eintrag
+// der Standardgarten aus 30-garten.js), amb (Umgebungsgeräusche: { k: 'glocke' | 'moewe' | 'zikade' | 'frosch' | 'windspiel', von, bis (Tag im Jahr),
+// p (Gewicht) }), say (Sprüche nach Schlüssel: Liste ersetzt, null entfernt, { add: [...], del: [...] } ergänzt oder streicht einzelne Sätze).
+// Pakete mit wip: true sind in keinem Menü wählbar (nur über __api.switchRegion). Ein Paket, das auf Süddeutschland aufbaut, steht in REGDEF
+// als Funktion (S) => Paket; 15-region.js legt sie an, sobald alle Dateien geladen sind (die Dateien liegen alphabetisch vor Süddeutschland).
 const regMon = (on, v, off) => Array.from({ length: 12 }, (_, m) => (on.includes(m + 1) ? v : off || 0));
 const regYr = (s, w) => regMon([1, 2, 3, 11, 12], w, s); // Sommerwert s, Winterwert w (November bis März)
-const REGIONS = {};
+const REGIONS = {}, REGDEF = {};

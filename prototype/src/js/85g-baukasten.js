@@ -15,7 +15,7 @@ const shedKitDialog = () => {
   const B0 = GARD.build; let kit = JSON.parse(JSON.stringify(B0 && B0.k === 'kit' ? B0.kit : kitOf())), tab = 'form', R2 = null, raf = 0;
   const G = new THREE.Group(), sc = new THREE.Scene(), cam2 = new THREE.PerspectiveCamera(30, 250 / 220, 0.1, 30);
   sc.add(new THREE.HemisphereLight(0xffffff, 0xa89878, 0.62)); const dl = new THREE.DirectionalLight(0xfff3dc, 0.5); dl.position.set(2, 4, 3); sc.add(dl); sc.add(G);
-  const ground = new THREE.Mesh(new THREE.CircleGeometry(1.6, 32), lam(0xb9d39a)); ground.rotation.x = -Math.PI / 2; sc.add(ground);
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(1.6, 32), lam(GRD.lawn.sum)); ground.rotation.x = -Math.PI / 2; sc.add(ground);
   const tank = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.24, 0.8, 20), lam(0x3f5f68)); sc.add(tank);
   const redraw = () => { const r = shedBuild(G, kit); tank.position.set(r.W / 2 + 0.32, 0.4, 0.1); };
   const seg = (id, items, cur) => '<div class="cseg" id="' + id + '" role="group">' + items.map(([v, t]) => '<button data-v="' + v + '" aria-pressed="' + (v === cur) + '">' + t + '</button>').join('') + '</div>';
@@ -26,9 +26,9 @@ const shedKitDialog = () => {
       + (kit.solar ? ' ' + kit.solar + (kit.solar === 1 ? ' Solarmodul' : ' Solarmodule') + (kit.roof === 'sattel' ? ' nach Osten und Westen.' : kit.roof === 'pult' ? ' nach Süden geneigt.' : ' aufgeständert nach Süden.') : ''); };
   const opts = (el) => {
     const box = el.querySelector('#kitOpts'); let h = '';
-    if (tab === 'form') h = row('Größe', 'size', Object.entries(SHEDSIZE).map(([k, S]) => [k, S.n + ' · ' + S.real, !shedFits(k) && k !== kit.size ? 'Dafür ist neben dem Schuppen kein Platz' : ''])) + row('Wand', 'wall', Object.entries(SHEDWALL)) + row('Dachform', 'roof', Object.entries(SHEDROOF));
-    if (tab === 'dach') h = row('Eindeckung', 'cover', Object.entries(SHEDCOVER).map(([k, C]) => [k, C.n])) + row('Solarmodule', 'solar', Array.from({ length: solarMax(kit) + 1 }, (_, i) => [i, i ? String(i) : 'keine']));
-    if (tab === 'tuer') h = row('Tür', 'door', [['einfach', 'Einfache Tür'], ['doppel', 'Doppeltür']]) + row('Fenster', 'win', [['kein', 'Kein Fenster'], ['klein', 'Klein'], ['gross', 'Groß']]);
+    if (tab === 'form') h = row('Größe', 'size', Object.entries(SHEDSIZE).map(([k, S]) => [k, S.n + ' · ' + S.real, !shedFits(k) && k !== kit.size ? 'Dafür ist neben dem Schuppen kein Platz' : ''])) + row('Wand', 'wall', Object.entries(SHEDWALL).filter(([k]) => shedOk('wall').includes(k))) + row('Dachform', 'roof', Object.entries(SHEDROOF).filter(([k]) => shedOk('roof').includes(k)));
+    if (tab === 'dach') h = row('Eindeckung', 'cover', Object.entries(SHEDCOVER).filter(([k]) => shedOk('cover').includes(k)).map(([k, C]) => [k, C.n])) + row('Solarmodule', 'solar', Array.from({ length: solarMax(kit) + 1 }, (_, i) => [i, i ? String(i) : 'keine']));
+    if (tab === 'tuer') h = row('Tür', 'door', [['einfach', 'Einfache Tür'], ['doppel', 'Doppeltür']].filter(([k]) => shedOk('door').includes(k))) + row('Fenster', 'win', [['kein', 'Kein Fenster'], ['klein', 'Klein'], ['gross', 'Groß']].filter(([k]) => shedOk('win').includes(k)));
     if (tab === 'farbe') h = cols('Wand', 'wall') + cols('Dach', 'roof') + cols('Tür', 'door') + cols('Fensterrahmen', 'frame');
     if (tab === 'ausbau') h = upsHtml();
     box.innerHTML = h; el.querySelector('#kitInfo').textContent = info(); plan(el);

@@ -774,10 +774,69 @@ const gardKey = (r) => (r === 'sued' ? 'wachstum-prototyp-v1' : 'wachstum-garten
 // Hund wie vor R6b. Ein Garten mit eigener Liste (GARD.pets, höchstens drei Tiere) behält sie.
 // Vorgesehen, noch von keinem Paket genutzt: guests (wilde Gäste mit Schaden und Gegenmaßnahme, z. B. Japanmakak: holt Obst und
 // Gemüse, Gegenmaßnahme Netz oder Zaun; wie die Katzen kein Haustier) und pests (Schädlinge mit Saison, heute fest in 40-simulation.js).
-
+// Bild und Klang (R7): shed (erlaubte Wände, Dächer, Eindeckungen, Türen, Fenster und Farben des Schuppen-Baukastens, dazu kit = Startschuppen;
+// ohne kit gilt der Standardschuppen), edge (Einfassung am Gartenrand: 'keine' | 'holzzaun' | 'trockenmauer' | 'bambus'; den Holzzaun gibt es noch
+// nicht als Bild), ground (soil: zwei Erdtöne der Beete, path: Wegbelag, lawn: Rasenfarben je Jahreszeit und Rand), scene (sky: Himmel hell/dunkel,
+// hemi: Himmels- und Bodenlicht, sun: Sonnenlicht, hill: Hügel am Horizont hell/dunkel, haze: Dunst), g0 (Standardgarten als Funktion; ohne Eintrag
+// der Standardgarten aus 30-garten.js), amb (Umgebungsgeräusche: { k: 'glocke' | 'moewe' | 'zikade' | 'frosch' | 'windspiel', von, bis (Tag im Jahr),
+// p (Gewicht) }), say (Sprüche nach Schlüssel: Liste ersetzt, null entfernt, { add: [...], del: [...] } ergänzt oder streicht einzelne Sätze).
+// Pakete mit wip: true sind in keinem Menü wählbar (nur über __api.switchRegion). Ein Paket, das auf Süddeutschland aufbaut, steht in REGDEF
+// als Funktion (S) => Paket; 15-region.js legt sie an, sobald alle Dateien geladen sind (die Dateien liegen alphabetisch vor Süddeutschland).
 const regMon = (on, v, off) => Array.from({ length: 12 }, (_, m) => (on.includes(m + 1) ? v : off || 0));
 const regYr = (s, w) => regMon([1, 2, 3, 11, 12], w, s); // Sommerwert s, Winterwert w (November bis März)
-const REGIONS = {};
+const REGIONS = {}, REGDEF = {};
+// ---------- Regionen-Paket Japan (Gerüst, R7) ----------
+// Nur Bild und Klang von R7 sind Japan; alles andere (Saatfenster, Vögel, Katzen, Haustiere, Wildtiere) kommt vorläufig von
+// Süddeutschland. wip: in keinem Menü wählbar, nur über __api.switchRegion('jp'). Das Paket entsteht in REGDEF (siehe 14-regionen.js).
+REGDEF.jp = (S) => ({
+  ...S, wip: true, n: 'Japan', loc0: 'tokio',
+  // Hütte: dunkles Holz, Ziegel mit glatten Kanten (Kawara); Schiebetür und Veranda gibt es im Baukasten noch nicht
+  shed: {
+    wall: ['holz'], roof: ['sattel', 'pult'], cover: ['kawara', 'holz'], door: ['einfach'], win: ['kein', 'klein'],
+    col: {
+      wall: ['#4a3a2e', '#5a4636', '#3b2f27', null],
+      roof: [null, '#3d3f42', '#5a5f66'],
+      door: ['#3b2f27', '#5a4636', '#e9e1cf'],
+      frame: ['#e9e1cf', '#3b2f27']
+    },
+    kit: { wall: 'holz', roof: 'sattel', cover: 'kawara', door: 'einfach', win: 'klein', col: { wall: '#4a3a2e', roof: null, door: '#3b2f27', frame: '#e9e1cf' } }
+  },
+  edge: 'bambus',
+  // dunkle Erde, grauer Kies, Rasen eher Moos und Bodendecker
+  ground: { soil: ['#5e4636', '#664d3b'], path: '#c9c6bb', lawn: { win: '#9aab84', spr: '#8fc27a', sum: '#7fb06a', dry: '#b6bd84', aut: '#9fae78', side: '#5f8a4e' } },
+  // Hintergrund: bewaldete Hügel mit Bambus, feuchtwarmer Dunst
+  scene: { sky: ['#e5ece8', '#25302d'], hemi: ['#f6fbff', '#9aa088'], sun: '#fff6e6', hill: ['#7c9a74', '#2f4332'], haze: '#e8eee9' },
+  // Zikaden und Frösche im Sommer, ein Windspiel
+  amb: [{ k: 'zikade', von: 180, bis: 250, p: 2 }, { k: 'frosch', von: 130, bis: 230, p: 1 }, { k: 'windspiel', von: 160, bis: 260, p: 1 }],
+  // kein Spätfrost-Spruch mit Eisheiligen, dafür der Pflaumenregen
+  say: { th_spr: { del: ['Nach den Eisheiligen dürfen die Tomaten raus.'], add: ['Bald kommt der Pflaumenregen.', 'Nach dem Pflaumenregen geht es erst richtig los.'] } }
+});
+// ---------- Regionen-Paket Ligurien (Gerüst, R7) ----------
+// Nur Bild und Klang von R7 sind Ligurien; alles andere (Saatfenster, Vögel, Katzen, Haustiere, Wildtiere) kommt vorläufig von
+// Süddeutschland. wip: in keinem Menü wählbar, nur über __api.switchRegion('lig'). Das Paket entsteht in REGDEF, weil diese Datei
+// alphabetisch vor 15-region-sued.js geladen wird (siehe 14-regionen.js). Ligurien ist flach, mit einer Trockenmauer am Rand.
+REGDEF.lig = (S) => ({
+  ...S, wip: true, n: 'Ligurien', loc0: 'genua',
+  // Hütte: Bruchstein in Ocker und Rosa, Dach aus Mönch- und Nonnenziegeln, grüne Fensterläden (hier als grüner Fensterrahmen)
+  shed: {
+    wall: ['stein'], roof: ['sattel', 'pult'], cover: ['ziegel'], door: ['einfach', 'doppel'], win: ['klein', 'gross'],
+    col: {
+      wall: ['#d9a35c', '#d8a08a', '#e3c48a', null],
+      roof: [null, '#a85a3a', '#c27a50'],
+      door: ['#3f6b52', '#7d5a3c', '#5b4636', '#2f4f6f'],
+      frame: ['#3f6b52', '#f1ead8', '#7d5a3c']
+    },
+    kit: { wall: 'stein', roof: 'sattel', cover: 'ziegel', door: 'einfach', win: 'gross', col: { wall: '#d9a35c', roof: null, door: '#3f6b52', frame: '#3f6b52' } }
+  },
+  edge: 'trockenmauer',
+  // rotbraune Erde, heller Kies auf den Wegen, trockenerer Rasen
+  ground: { soil: ['#8a4f33', '#935838'], path: '#dccaa6', lawn: { win: '#aeb28d', spr: '#b3d08a', sum: '#b9c98f', dry: '#d6c98a', aut: '#b9b585', side: '#8fa56e' } },
+  // Hintergrund: Olivenhänge über dem Meer, warmes Licht, leichter Dunst
+  scene: { sky: ['#e3ece9', '#25302f'], hemi: ['#fff6e6', '#b09878'], sun: '#ffe9c4', hill: ['#a6b48e', '#3a4636'], haze: '#eef0e0' },
+  // Möwen vom Meer, im Sommer Zikaden
+  amb: [{ k: 'moewe', von: 1, bis: 366, p: 1 }, { k: 'zikade', von: 150, bis: 260, p: 2 }, { k: 'glocke', von: 1, bis: 366, p: 0.3 }],
+  say: {}
+});
 // ---------- Regionen-Paket Süddeutschland ----------
 // Saatfenster und Vögel. Das Klima kommt weiter aus dem Standort (LOCS), bis R3 Monatswerte ins Paket bringt.
 //
@@ -813,6 +872,27 @@ REGIONS.sued = {
   fauna: {
     schnecke: { k: 'igel', n: 'Igel', pl: 'Igel', a: 'Ein', d: 'Der', t: 'Der Igel rollt sich ein. Nachts frisst er Schnecken; im Laubhaufen überwintert er.' }
   },
+  // ---- Bild und Klang (R7): die Werte von vor R7, nur hierher gezogen ----
+  // Schuppen-Baukasten: was das Paket erlaubt (Teile und Farben; null = Standardfarbe des Teils). Süddeutschland hat alles und den Standardschuppen.
+  shed: {
+    wall: ['holz', 'blech', 'stein'], roof: ['flach', 'pult', 'sattel'], cover: ['well', 'trapez', 'holz', 'bitumen', 'faser'], door: ['einfach', 'doppel'], win: ['kein', 'klein', 'gross'],
+    col: {
+      wall: [null, '#7a9a6a', '#5d7f9a', '#a8423a', '#e9e1cf', '#4a4a48'],
+      roof: [null, '#9c5b45', '#4c5a48', '#3d3f42', '#8c8f8c', '#7a5a3e'],
+      door: ['#7d5a3c', '#3f6b52', '#2f4f6f', '#a8423a', '#e9e1cf', '#3d3f42'],
+      frame: ['#f1ead8', '#3d3f42', '#7d5a3c', '#3f6b52']
+    }
+  },
+  // Einfassung am Gartenrand: in Süddeutschland steht heute keine (die Hecken pflanzt man selbst)
+  edge: 'keine',
+  // Boden, Wege, Rasen: Erde der Beete (zwei Töne im Wechsel), Wegbelag, Rasen je Jahreszeit (win, spr, sum, dry, aut) und seitlicher Rand
+  ground: { soil: ['#7a5b42', '#83634a'], path: '#e8dcc3', lawn: { win: '#a7b597', spr: '#b3d98a', sum: '#b9d39a', dry: '#d2cc8c', aut: '#b5b886', side: '#8fa970' } },
+  // Hintergrund und Licht: Himmel (hell, dunkel), Himmels- und Bodenlicht, Sonne; ohne hill und haze bleibt der Hintergrund einfarbig
+  scene: { sky: ['#e6ede0', '#26302b'], hemi: ['#ffffff', '#a89878'], sun: '#fff3dc', hill: null, haze: null },
+  // Umgebungsgeräusche (92-klang.js): heute klingen nur Vögel, Regen und Arbeit; die Kirchenglocken kommen später
+  amb: [],
+  // Sprüche nach Schlüssel (64-sprueche.js): keine Änderungen
+  say: {},
   birds: [
     { k: 'spatz', n: 'Haussperling', p: regYr(0.7, 0.8), wo: 'boden', fh: 1, pt: 1, t: 'Der Haussperling lebt gesellig in Gruppen und nistet unter Dachziegeln. Er badet gern im Staub.' },
     { k: 'amsel', n: 'Amsel', ro: ['wurm', 'beere'], pl: 'Amseln', p: regYr(0.95, 0.9), wo: 'boden', pt: 1, t: 'Die Amsel sucht im Rasen nach Würmern und Larven. Nach Regen kommen die Regenwürmer hoch, da lohnt sich das Suchen.' },
@@ -840,8 +920,12 @@ REGIONS.sued = {
   ]
 };
 // ---------- Aktive Region ----------
+// Pakete, die auf Süddeutschland aufbauen (REGDEF), jetzt anlegen.
+Object.keys(REGDEF).forEach((k) => { REGIONS[k] = REGDEF[k](REGIONS.sued); });
 // Aus dem Profil; eine unbekannte Region (älterer oder fremder Stand) fällt auf Süddeutschland zurück.
 const REGK = REGIONS[PROFILE.reg] ? PROFILE.reg : 'sued', REG = REGIONS[REGK];
+// R7: fehlt ein Feld im Paket, gilt das von Süddeutschland
+const regF = (k) => (REG[k] != null ? REG[k] : REGIONS.sued[k]);
 const birdOf = (k) => REG.birds.find((b) => b.k === k);
 // Monat (0–11) zu einem Tag im Jahr
 const monthOf = (d) => Math.min(11, Math.floor((Math.max(1, d) - 1) / 30.5));
@@ -1158,21 +1242,22 @@ const SHEDCOVER = {
   trapez: { n: 'Trapezblech', c: '#3d4245', run: 0.95 },
   holz: { n: 'Holzschindeln', c: '#8a6a4a', run: 0.8 },
   bitumen: { n: 'Bitumenschindeln', c: '#9c5b45', run: 0.9 },
-  faser: { n: 'Faserzementplatten', c: '#8c8f8c', run: 0.9 }
+  faser: { n: 'Faserzementplatten', c: '#8c8f8c', run: 0.9 },
+  ziegel: { n: 'Mönch- und Nonnenziegel', c: '#b4623c', run: 0.9 },
+  kawara: { n: 'Kawara-Ziegel', c: '#4a4d52', run: 0.9 }
 };
-const SHEDCOL = {
-  wall: [null, '#7a9a6a', '#5d7f9a', '#a8423a', '#e9e1cf', '#4a4a48'],
-  roof: [null, '#9c5b45', '#4c5a48', '#3d3f42', '#8c8f8c', '#7a5a3e'],
-  door: ['#7d5a3c', '#3f6b52', '#2f4f6f', '#a8423a', '#e9e1cf', '#3d3f42'],
-  frame: ['#f1ead8', '#3d3f42', '#7d5a3c', '#3f6b52']
-};
-const KIT0 = () => ({ size: 'mittel', wall: 'holz', roof: 'sattel', cover: 'bitumen', door: 'einfach', win: 'klein', col: { wall: null, roof: null, door: '#7d5a3c', frame: '#f1ead8' }, solar: 0 });
+// Erlaubte Teile und Farben stehen im Paket der Region (REG.shed, R7); die Kataloge oben kennen alle Teile
+const SHEDCOL = { get wall() { return regF('shed').col.wall; }, get roof() { return regF('shed').col.roof; }, get door() { return regF('shed').col.door; }, get frame() { return regF('shed').col.frame; } };
+const shedOk = (k) => regF('shed')[k];
+const KIT0 = () => Object.assign({ size: 'mittel', wall: 'holz', roof: 'sattel', cover: 'bitumen', door: 'einfach', win: 'klein', col: { wall: null, roof: null, door: '#7d5a3c', frame: '#f1ead8' }, solar: 0 }, JSON.parse(JSON.stringify(regF('shed').kit || {})));
 const okCol = (v, list) => (list.includes(v) ? v : null);
 const sanKit = (k) => {
   const d = KIT0(); if (!k || typeof k !== 'object') return d;
   const c = k.col && typeof k.col === 'object' ? k.col : {};
-  return { size: SHEDSIZE[k.size] ? k.size : d.size, wall: SHEDWALL[k.wall] ? k.wall : d.wall, roof: SHEDROOF[k.roof] ? k.roof : d.roof, cover: SHEDCOVER[k.cover] ? k.cover : d.cover,
-    door: k.door === 'doppel' ? 'doppel' : 'einfach', win: ['kein', 'klein', 'gross'].includes(k.win) ? k.win : d.win,
+  // Teile, die das Paket der Region nicht erlaubt, fallen auf den Startschuppen des Pakets zurück
+  const ok = (key, cat, v) => (cat[v] && shedOk(key).includes(v) ? v : d[key]);
+  return { size: SHEDSIZE[k.size] ? k.size : d.size, wall: ok('wall', SHEDWALL, k.wall), roof: ok('roof', SHEDROOF, k.roof), cover: ok('cover', SHEDCOVER, k.cover),
+    door: shedOk('door').includes(k.door) ? k.door : d.door, win: shedOk('win').includes(k.win) ? k.win : d.win,
     col: { wall: okCol(c.wall, SHEDCOL.wall), roof: okCol(c.roof, SHEDCOL.roof), door: okCol(c.door, SHEDCOL.door) || d.col.door, frame: okCol(c.frame, SHEDCOL.frame) || d.col.frame },
     solar: Math.round(Math.max(0, Math.min(solarMax(k), +k.solar || 0))) };
 };
@@ -1270,7 +1355,8 @@ const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'
 // Standardgarten nach der Skizze: Norden ist −z, Osten +x. Langes Beet am Westrand, zwei Beete im Norden,
 // ein Weg als Schleife um die Zwetschge mit einem langen Stiel nach Osten, Apfel im Nordosten, zwei Kompostkisten im Südwesten.
 // Wege: [x, z, Länge in x, Länge in z, Drehung in Grad von +x nach +z]
-const G0 = () => ({
+// Der Standardgarten kommt aus dem Paket der Region (REG.g0); fehlt es, gilt dieser hier.
+const G00 = () => ({
   lawn: { w: 9.6, d: 6 }, loc: REG.loc0,
   trees: [Object.assign(tree0(), { x: 3, z: -1.7 }), plum0()], shed: { x: 2.1, z: 0.35 }, heap: { x: -4.05, z: 2.05 }, heap2: { x: -2.4, z: 2.05 },
   paths: [[-3.1, -0.225, 0.5, 3.15], [-1.725, -1.55, 3.25, 0.5], [0.725, 1.1, 8.15, 0.5], [0.7, -0.225, 3.4, 0.5, 58.9]],
@@ -1280,6 +1366,7 @@ const G0 = () => ({
     { id: 'III', name: 'Kartoffeln & Kürbis', x: -0.05, z: -2.45, type: 'boden', h: 0.1, wc: 60, n0: 8, minr: 0.06, rows: ['...MPPPP', '.Q..PPPP', '....PPPP', '..M.PPPP'] }
   ]
 });
+const G0 = () => (REG.g0 ? REG.g0(G00) : G00());
 const HOT = window.claude?.hot?.data || {};
 let GARD = HOT.gard ? JSON.parse(JSON.stringify(HOT.gard)) : G0();
 const BEDS = [], cells = [];
@@ -1486,17 +1573,20 @@ const NSTART = 75, CELLA = CELL * CELL, TANK1 = 300, ROOF = 9, Y0 = 2026;
 // Fassungsvermögen: eine Tonne, mit dem Ausbau zwei verbundene (GARD.tank2); wird bei jeder Rechnung neu gesetzt
 let TANK = TANK1;
 // Standorte: Breite, Länge, Regen- und Temperaturfaktor gegenüber Ulm (Klimamittel 1991–2020, gerundet)
+// pvm: Ertrag einer 1-kWp-Anlage, 35° nach Süden, 14 % Verluste, in kWh je Tag, Januar bis Dezember (46-strom.js). Quelle: PVGIS 5.3 der EU
+// (re.jrc.ec.europa.eu, PVcalc, abgerufen am 14.12.2026): Ulm, Genua, Sanremo und La Spezia mit der Strahlung SARAH3, Tokio, Kyōto und Kanazawa
+// mit PVGIS-ERA5 (für Japan gibt es kein SARAH3; ERA5 ist eine Reanalyse und deshalb gröber). Ohne eigene Werte gelten die von Ulm.
 const LOCS = {
-  ulm: { n: 'Ulm', lat: 48.4, lon: 9.99, r: 1, t: 0 }, hamburg: { n: 'Hamburg', lat: 53.55, lon: 10.0, r: 0.98, t: -0.8 },
+  ulm: { n: 'Ulm', lat: 48.4, lon: 9.99, r: 1, t: 0, pvm: [1.32, 2.25, 3.31, 4.11, 4.08, 4.43, 4.34, 4.03, 3.61, 2.45, 1.47, 1.21] }, hamburg: { n: 'Hamburg', lat: 53.55, lon: 10.0, r: 0.98, t: -0.8 },
   berlin: { n: 'Berlin', lat: 52.52, lon: 13.4, r: 0.75, t: 0.6 }, koeln: { n: 'Köln', lat: 50.94, lon: 6.96, r: 1.05, t: 1.2 },
   freiburg: { n: 'Freiburg', lat: 47.99, lon: 7.85, r: 1.15, t: 1.6 }, muenchen: { n: 'München', lat: 48.14, lon: 11.58, r: 1.2, t: 0.3 },
   leipzig: { n: 'Leipzig', lat: 51.34, lon: 12.37, r: 0.72, t: 0.5 }, wien: { n: 'Wien', lat: 48.21, lon: 16.37, r: 0.8, t: 1.8 },
   zuerich: { n: 'Zürich', lat: 47.37, lon: 8.54, r: 1.35, t: 0.2 },
   // ab hier mit Monatswerten (39-klima.js, R3); neue Standorte nur hinten anhängen, die Stelle bestimmt den Zufall
-  genua: { n: 'Genua', lat: 44.41, lon: 8.93, reg: 'lig', clim: KLIMA.genua }, sanremo: { n: 'Sanremo', lat: 43.82, lon: 7.78, reg: 'lig', clim: KLIMA.sanremo },
-  laspezia: { n: 'La Spezia', lat: 44.1, lon: 9.82, reg: 'lig', clim: KLIMA.laspezia },
-  tokio: { n: 'Tokio', lat: 35.68, lon: 139.69, reg: 'jp', clim: KLIMA.tokio }, kyoto: { n: 'Kyōto', lat: 35.01, lon: 135.77, reg: 'jp', clim: KLIMA.kyoto },
-  kanazawa: { n: 'Kanazawa', lat: 36.56, lon: 136.65, reg: 'jp', clim: KLIMA.kanazawa }
+  genua: { n: 'Genua', lat: 44.41, lon: 8.93, reg: 'lig', clim: KLIMA.genua, pvm: [2.42, 3.05, 3.85, 4.35, 4.58, 4.92, 5.21, 4.9, 4.29, 3.2, 2.41, 2.14] }, sanremo: { n: 'Sanremo', lat: 43.82, lon: 7.78, reg: 'lig', clim: KLIMA.sanremo, pvm: [2.76, 3.44, 4.18, 4.63, 4.89, 5.13, 5.33, 5.15, 4.5, 3.64, 2.84, 2.58] },
+  laspezia: { n: 'La Spezia', lat: 44.1, lon: 9.82, reg: 'lig', clim: KLIMA.laspezia, pvm: [2.19, 2.91, 3.78, 4.45, 4.69, 5.0, 5.26, 4.95, 4.31, 3.16, 2.23, 2.01] },
+  tokio: { n: 'Tokio', lat: 35.68, lon: 139.69, reg: 'jp', clim: KLIMA.tokio, pvm: [3.79, 3.87, 3.94, 3.99, 3.83, 3.18, 3.28, 3.71, 3.22, 2.97, 3.06, 3.36] }, kyoto: { n: 'Kyōto', lat: 35.01, lon: 135.77, reg: 'jp', clim: KLIMA.kyoto, pvm: [3.17, 3.63, 4.06, 4.14, 3.96, 3.45, 3.29, 3.8, 3.48, 3.48, 3.25, 3.04] },
+  kanazawa: { n: 'Kanazawa', lat: 36.56, lon: 136.65, reg: 'jp', clim: KLIMA.kanazawa, pvm: [3.13, 3.79, 4.31, 4.39, 4.25, 3.82, 3.44, 3.75, 3.53, 3.52, 3.03, 2.65] }
 };
 // Jeder Standort gehört zu einer Region (R2). Hamburg, Berlin, Köln und Leipzig ziehen um, sobald es Norddeutschland gibt.
 Object.values(LOCS).forEach((l) => { l.reg = l.reg || 'sued'; });
@@ -2428,12 +2518,13 @@ const treeCan = (t, tr, o, d) => {
 // ---------- Strom vom Schuppendach (Roadmap Phase 6.5): Modell ----------
 // Ertrag je Tag = Modulleistung × Monatsertrag je kWp × Wetter × Ausrichtung × Schatten.
 // Monatsertrag: PVGIS 5.3 der EU (re.jrc.ec.europa.eu, Strahlung SARAH3 2005–2023) für Ulm (48,40° N, 9,99° O),
-// Module 35° nach Süden (nahe am Optimum), 14 % Systemverluste: 1 115 kWh je kWp und Jahr. Die Faktoren für die
+// Module 35° nach Süden (nahe am Optimum), 14 % Systemverluste: 1 115 kWh je kWp und Jahr. Die Werte je Standort stehen
+// in LOCS[k].pvm (40-simulation.js, dort mit Quelle); ein Standort ohne eigene Werte nimmt die von Ulm. Die Faktoren für die
 // Ausrichtung passen zu PVGIS: Ost-West mit 25° Neigung 0,83, flach aufgeständert mit 10–15° 0,92–0,95.
 // Ein Modul hat 400 Wp. Zwei Module bringen im Juni gut 3,5 kWh am Tag, im Dezember knapp 1 kWh.
 // Akku 1 kWh (Lade- und Entladeverluste zusammen 10 %). Tagsüber versorgt das Dach die Tagverbraucher in der
 // gewählten Reihenfolge, der Überschuss lädt den Akku, der Rest verfällt. Abends kommt alles aus dem Akku.
-const PVM = [1.32, 2.25, 3.31, 4.11, 4.08, 4.43, 4.34, 4.03, 3.61, 2.45, 1.47, 1.21]; // kWh je kWp und Tag, Januar bis Dezember
+const pvmOf = () => (LOCS[GARD.loc] && LOCS[GARD.loc].pvm) || LOCS.ulm.pvm; // kWh je kWp und Tag, Januar bis Dezember
 const PVKWP = 0.4, BATT = 1.0;
 const PVDIR = { pult: [1.0, 'nach Süden geneigt'], flach: [0.95, 'flach aufgeständert'], sattel: [0.82, 'nach Osten und Westen'] };
 const pwrOf = () => GARD.power || PWR0();
@@ -2479,7 +2570,7 @@ const powerSim = () => {
   if (!N) { keys.forEach((k) => out.got[k].fill(0)); return out; }
   SILL = sillDays();
   const wat = {}; ACTS.forEach((e) => { if (e.t === 'water' && (e.y || Y0) === y) wat[e.d] = (wat[e.d] || 0) + 1; });
-  const w = pvWeather(), dir = (PVDIR[kitOf().roof] || PVDIR.sattel)[0], kwp = N * PVKWP;
+  const PVM = pvmOf(), w = pvWeather(), dir = (PVDIR[kitOf().roof] || PVDIR.sattel)[0], kwp = N * PVKWP;
   const shL = {}; LDAYS.forEach((d) => { shL[d] = roofShade(d); });
   const shAt = (d) => { const f = (d - LDAYS[0]) / 10, i = Math.max(0, Math.min(LDAYS.length - 2, Math.floor(f))), t = Math.max(0, Math.min(1, f - i)); return shL[LDAYS[i]] * (1 - t) + shL[LDAYS[i + 1]] * t; };
   let soc = BATT * 0.5;
@@ -2855,15 +2946,19 @@ if (!R) { $('#nogl').style.display = 'flex'; return; }
 R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 const scene = new THREE.Scene();
 const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, -60, 60);
-const hemi = new THREE.HemisphereLight(0xffffff, 0xa89878, 0.62); scene.add(hemi);
-const sunL = new THREE.DirectionalLight(0xfff3dc, 0.5); scene.add(sunL); scene.add(sunL.target);
+const SCN = regF('scene'), GRD = regF('ground');
+// Himmel und Horizont aus dem Paket: der Himmel ist die Fläche hinter dem Garten; mit Hügeln und Dunst läuft ein Verlauf vom Horizont oben nach unten
+stageEl.style.setProperty('--scene', 'light-dark(' + SCN.sky[0] + ', ' + SCN.sky[1] + ')');
+if (SCN.hill) stageEl.style.backgroundImage = 'linear-gradient(to bottom, light-dark(' + SCN.hill[0] + ', ' + SCN.hill[1] + ') 0%, ' + (SCN.haze || 'var(--scene)') + ' 14%, var(--scene) 40%)';
+const hemi = new THREE.HemisphereLight(SCN.hemi[0], SCN.hemi[1], 0.62); scene.add(hemi);
+const sunL = new THREE.DirectionalLight(SCN.sun, 0.5); scene.add(sunL); scene.add(sunL.target);
 let eveK = 0; // Abendstimmung 0–1 (85h-strom.js)
 const lam = (c, o) => new THREE.MeshLambertMaterial(Object.assign({ color: c }, o || {}));
 // Rasen, Wege, Kompass
 const groundG = new THREE.Group(); scene.add(groundG);
 const LAWN = { x: 0, z: -0.2, w: GARD.lawn.w, d: GARD.lawn.d, r: 0.7 };
 const rrect = (w, d, r) => { const s = new THREE.Shape(), x = -w / 2, y = -d / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + d - r); s.quadraticCurveTo(x + w, y + d, x + w - r, y + d); s.lineTo(x + r, y + d); s.quadraticCurveTo(x, y + d, x, y + d - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; };
-const pathMat = lam(0xe8dcc3), lawnMats = [lam(0xb9d39a), lam(0x8fa970)];
+const pathMat = lam(GRD.path), lawnMats = [lam(GRD.lawn.sum), lam(GRD.lawn.side)];
 const letter = (txt) => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.fillStyle = 'rgba(255,255,255,0.88)'; g.beginPath(); g.arc(64, 64, 52, 0, 7); g.fill(); g.fillStyle = '#2b3a30'; g.font = '800 68px Manrope, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 64, 68); return new THREE.CanvasTexture(c); };
 const letterT = {}; ['N', 'O', 'S', 'W'].forEach((t) => { letterT[t] = new THREE.MeshBasicMaterial({ map: letter(t), transparent: true }); });
 const clearG = (g) => { while (g.children.length) { const o = g.children.pop(); o.traverse((q) => { if (q.geometry) q.geometry.dispose(); }); } };
@@ -3022,7 +3117,7 @@ const drawSoil = (b, big) => {
   const g = b.soilCv.getContext('2d'), w = 128;
   b.cells.forEach((c) => {
     const x = c.i * w, y = (b.nz - 1 - c.j) * w;
-    let f = (c.i + c.j) % 2 ? '#7a5b42' : '#83634a';
+    let f = (c.i + c.j) % 2 ? GRD.soil[0] : GRD.soil[1];
     if (c.mulch) f = (c.i + c.j) % 2 ? '#c8ad74' : '#cfb47b';
     if (st.sun && sunHours) { const h = sunHours[c.k]; f = lerpC('#5b4a3e', '#e7b443', cl01((h - 6) / 8)); }
     if (st.soil) f = nCol(nAt(c, st.day));
@@ -3193,6 +3288,8 @@ const SHEDTEX = {
   holz: shedCv(128, 128, (g, w, h) => { g.fillStyle = '#e8e0d6'; g.fillRect(0, 0, w, h); for (let r = 0; r < 8; r++) { g.fillStyle = 'rgba(70,45,25,0.45)'; g.fillRect(0, r * 16 + 14, w, 2); for (let x = (r % 2) * 10; x < w; x += 20) g.fillRect(x, r * 16, 1.5, 16); } }),
   bitumen: shedCv(128, 128, (g, w, h) => { g.fillStyle = '#efe9e6'; g.fillRect(0, 0, w, h); for (let r = 0; r < 6; r++) { g.fillStyle = 'rgba(60,30,20,0.4)'; g.fillRect(0, r * 21 + 19, w, 2); for (let x = (r % 2) * 16; x < w; x += 32) { g.beginPath(); g.moveTo(x, r * 21 + 21); g.lineTo(x + 3, r * 21 + 12); g.lineTo(x + 6, r * 21 + 21); g.fill(); } } }),
   faser: shedCv(128, 128, (g, w, h) => { g.fillStyle = '#f0f0ee'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(70,70,70,0.35)'; for (let r = 0; r < 4; r++) g.fillRect(0, r * 32 + 30, w, 2); for (let x = 0; x < w; x += 64) g.fillRect(x, 0, 2, h); }),
+  ziegel: shedCv(128, 128, (g, w, h) => { g.fillStyle = '#efe9e6'; g.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 16) { g.fillStyle = 'rgba(60,30,20,0.42)'; g.fillRect(x, 0, 2, h); g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(x + 8, 0, 6, h); } for (let r = 1; r < 6; r++) { g.fillStyle = 'rgba(60,30,20,0.25)'; g.fillRect(0, r * 21, w, 1.5); } }),
+  kawara: shedCv(128, 128, (g, w, h) => { g.fillStyle = '#f0f0f0'; g.fillRect(0, 0, w, h); for (let r = 0; r < 8; r++) { g.fillStyle = 'rgba(30,30,35,0.4)'; g.fillRect(0, r * 16 + 14, w, 2); for (let x = (r % 2) * 8; x < w; x += 16) g.fillRect(x, r * 16, 1.5, 16); } }),
   solar: shedCv(96, 64, (g, w, h) => { g.fillStyle = '#1f3552'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(170,200,230,0.55)'; g.lineWidth = 1.2; for (let x = 0; x <= w; x += 16) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); } for (let y = 0; y <= h; y += 16) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); } })
 };
 // Gruppe leeren: Geometrien, Materialien und kopierte Texturen freigeben (die Vorlagen in SHEDTEX und woodT bleiben)
@@ -3273,6 +3370,88 @@ const shedApply = () => {
 let shedKey = '';
 const shedTick = () => { const key = JSON.stringify(kitOf()); if (key === shedKey) return; shedKey = key; shedApply(); if (typeof placeProps === 'function') placeProps(); };
 shedTick();
+// ---------- Einfassung des Gartens (R7): Trockenmauer und Bambuszaun ----------
+// Das Paket der Region nennt in REG.edge, was am Gartenrand steht ('keine', 'holzzaun', 'trockenmauer', 'bambus'; den Holzzaun gibt es
+// noch nicht als Bild). Die Einfassung läuft außen um den Rasen auf einem Erdstreifen, wie die Hecken (43-hecke.js). Auf einer Seite mit
+// Hecke fehlt sie, dort ist die Hecke die Einfassung. Alles ist niedrig genug, um keine Beete, Wege oder den Blick zu verdecken; Seiten
+// zur Kamera hin werden wie bei den Hecken durchscheinend. Eigener Zufall, damit das übrige Bild gleich bleibt.
+const EDGEOFF = 0.28, EDGEW = 0.4; // Mitte der Einfassung 0,28 m außerhalb des Rasens, 0,4 m dick
+const EDGE3 = { N: null, W: null, O: null, S: null }, EDGESOIL = new THREE.Group(); scene.add(EDGESOIL);
+const edgeSeg = (s) => { // Strecke in der Mitte der Einfassung; N und S laufen über die Ecken, W und O stoßen innen an
+  const w = GARD.lawn.w, dd = GARD.lawn.d, z0 = -0.2 - dd / 2, z1 = -0.2 + dd / 2, x0 = -w / 2, x1 = w / 2, o = EDGEOFF, e = o + EDGEW / 2;
+  if (s === 'N') return { ax: x0 - e, az: z0 - o, bx: x1 + e, bz: z0 - o, dir: 'x' };
+  if (s === 'S') return { ax: x0 - e, az: z1 + o, bx: x1 + e, bz: z1 + o, dir: 'x' };
+  if (s === 'W') return { ax: x0 - o, az: z0 - o + EDGEW / 2, bx: x0 - o, bz: z1 + o - EDGEW / 2, dir: 'z' };
+  return { ax: x1 + o, az: z0 - o + EDGEW / 2, bx: x1 + o, bz: z1 + o - EDGEW / 2, dir: 'z' };
+};
+// Teile eines Bauwerks nach Farbe zu je einem Mesh zusammenfassen: items = [Geometrie, Matrix4, Farbe]
+const edgeMesh = (items, mats) => {
+  const by = {};
+  items.forEach(([geo, M, c]) => { const g = geo.index ? geo.toNonIndexed() : geo.clone(); g.applyMatrix4(M); const o = by[c] || (by[c] = { pos: [], nor: [] }); o.pos.push(...g.attributes.position.array); o.nor.push(...g.attributes.normal.array); g.dispose(); });
+  return Object.keys(by).map((c) => { const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(by[c].pos, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(by[c].nor, 3)); const m = new THREE.Mesh(geo, mats[c]); return m; });
+};
+const EDGESTONE = ['#9a968c', '#b3aa97', '#8c8a84', '#c2b8a0', '#a39d90', '#aaa293'], EDGEBAMBOO = ['#b8b46a', '#a3ac58', '#c9c47e'];
+const edgeBox = new THREE.BoxGeometry(1, 1, 1), edgeCyl = new THREE.CylinderGeometry(1, 1, 1, 6);
+const edgeSide = (kind, s, soilCol) => {
+  const g = edgeSeg(s), L = Math.hypot(g.bx - g.ax, g.bz - g.az), ux = (g.bx - g.ax) / L, uz = (g.bz - g.az) / L, nx = uz, nz = -ux, ang = Math.atan2(-uz, ux);
+  let q = 311 + s.charCodeAt(0) * 17; const r = () => { q = (q * 16807) % 2147483647; return q / 2147483647; };
+  const items = [], M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), P = new THREE.Vector3(), S = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0);
+  // Stück setzen: u entlang der Strecke, v quer dazu (nach außen), Mitte in der Höhe y, Maße l (längs), h (hoch), t (quer), Drehung um die Hochachse
+  const put = (geo, c, u, v, y, l, h, t, rot, tilt) => { P.set(g.ax + ux * u + nx * v, y, g.az + uz * u + nz * v); Q.setFromEuler(E.set(tilt || 0, ang + (rot || 0), 0, 'YXZ')); S.set(l, h, t); items.push([geo, M.clone().compose(P, Q, S), c]); };
+  let mats;
+  if (kind === 'trockenmauer') {
+    // flache Bruchsteinmauer: drei Lagen unregelmäßiger Steine, nach oben etwas schmaler, darauf flache Deckplatten; zusammen etwa 0,7 m
+    mats = EDGESTONE.map((c) => lam(c));
+    let y0 = 0;
+    for (let c = 0; c < 3; c++) {
+      const hc = 0.2 + 0.015 * (c === 1 ? 1 : 0), dep = EDGEW - 0.04 * c;
+      for (let u = c % 2 ? -0.12 : 0; u < L;) {
+        const l0 = 0.24 + 0.26 * r(), l = Math.min(l0, L - Math.max(0, u)), u0 = Math.max(0, u), h = hc * (0.85 + 0.3 * r());
+        if (l > 0.06) put(edgeBox, Math.floor(r() * mats.length), u0 + l / 2, (r() - 0.5) * 0.04, y0 + h / 2, l - 0.012, h, dep * (0.9 + 0.12 * r()), (r() - 0.5) * 0.12);
+        u += l0;
+      }
+      y0 += hc;
+    }
+    for (let u = 0; u < L;) { const l0 = 0.3 + 0.25 * r(), l = Math.min(l0, L - u), h = 0.06 + 0.04 * r(); if (l > 0.06) put(edgeBox, Math.floor(r() * mats.length), u + l / 2, (r() - 0.5) * 0.03, y0 + h / 2 - 0.005, l - 0.01, h, EDGEW * (1 + 0.08 * r()), (r() - 0.5) * 0.1); u += l0; }
+  } else {
+    // Bambuszaun: dicht gestellte Stangen verschiedener Länge, außen und innen zwei Querstangen mit dunklen Bindungen
+    mats = EDGEBAMBOO.map((c) => lam(c)); mats.push(lam('#4a3a2a'), lam('#8f9a4c'));
+    const sp = 0.085, n = Math.floor(L / sp);
+    for (let i = 0; i <= n; i++) { const u = i * sp + (L - n * sp) / 2, h = 0.92 + 0.14 * r(), rad = 0.019 + 0.006 * r(); put(edgeCyl, Math.floor(r() * 3), u, (r() - 0.5) * 0.02, h / 2, rad, h, rad, 0, 0); }
+    [0.26, 0.7].forEach((y) => [-1, 1].forEach((f) => {
+      const v = f * 0.045;
+      P.set(g.ax + ux * L / 2 + nx * v, y, g.az + uz * L / 2 + nz * v); Q.setFromEuler(E.set(0, ang, Math.PI / 2, 'YXZ')); S.set(0.026, L, 0.026); items.push([edgeCyl, M.clone().compose(P, Q, S), 4]);
+      for (let i = 1; i < n; i += 3) put(edgeBox, 3, i * sp + (L - n * sp) / 2, v + f * 0.012, y, 0.04, 0.045, 0.03, 0, 0);
+    }));
+  }
+  const G = new THREE.Group(); G.userData.mats = mats;
+  edgeMesh(items, mats).forEach((m) => G.add(m));
+  return G;
+};
+let edgeK = '';
+const edgeTick = () => {
+  const kind = REG.edge, hs = (GARD.hedges || []).map((H) => H.s).join(''), key = [kind, GARD.lawn.w, GARD.lawn.d, hs, st.roots].join('|');
+  if (key !== edgeK) {
+    edgeK = key;
+    Object.keys(EDGE3).forEach((s) => { const G = EDGE3[s]; if (!G) return; scene.remove(G); G.traverse((o) => { if (o.geometry) o.geometry.dispose(); }); (G.userData.mats || []).forEach((m) => m.dispose()); EDGE3[s] = null; });
+    while (EDGESOIL.children.length) { const o = EDGESOIL.children.pop(); o.geometry.dispose(); o.material.dispose(); }
+    if (st.roots || (kind !== 'trockenmauer' && kind !== 'bambus')) return;
+    const sides = ['N', 'W', 'O', 'S'].filter((s) => !hs.includes(s)), soilM = lam(GRD.soil[0]);
+    sides.forEach((s) => {
+      const G = edgeSide(kind, s); scene.add(G); EDGE3[s] = G;
+      // Erdstreifen unter der Einfassung (knapp unter dem Rasen), damit sie nicht in der Luft steht
+      const g = edgeSeg(s), w = g.dir === 'x' ? Math.abs(g.bx - g.ax) : EDGEW + 0.3, d = g.dir === 'x' ? EDGEW + 0.3 : Math.abs(g.bz - g.az);
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.14, d), soilM); m.position.set((g.ax + g.bx) / 2, -0.09, (g.az + g.bz) / 2); EDGESOIL.add(m);
+    });
+    // die Ecken des Rasens sind rund: Erde dahinter füllen
+    const e = GARD.lawn, cx = e.w / 2, cz = e.d / 2;
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.14, 0.8), soilM); m.position.set(sx * (cx - 0.3), -0.09, -0.2 + sz * (cz - 0.3)); EDGESOIL.add(m); });
+  }
+  // Seiten zwischen Kamera und Garten werden durchscheinend
+  const cd = camDir(st.az, st.el), L = Math.hypot(cd.x, cd.z) || 1;
+  Object.keys(EDGE3).forEach((s) => { const G = EDGE3[s]; if (!G) return; const f = (HNORM[s][0] * cd.x + HNORM[s][1] * cd.z) / L, op = f > 0.3 && st.el < 70 ? 0.3 : 1;
+    if (G.userData.op === op) return; G.userData.op = op; G.userData.mats.forEach((m) => { m.transparent = op < 1; m.opacity = op; m.depthWrite = op >= 1; m.needsUpdate = true; }); });
+};
 // ---------- Tiere: Bienen an Blüten, Igel im Laubhaufen (weitere Tiere in 66-getier.js) ----------
 const critG = new THREE.Group(); scene.add(critG);
 const spriteTex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')); const t = new THREE.CanvasTexture(c); return t; };
@@ -3332,7 +3511,7 @@ const wxNow = { rain: 0, snow: 0, cover: 0, n: 0 };
 // Schneedecke: Schnee fällt bei Höchstwerten unter 2 °C, taut ab 3 °C mit etwa 4 mm Wasser je Grad und Tag
 const snowCover = (d) => { let c = 0; for (let q = Math.max(1, d - 40); q <= d; q++) { const tx = WX.tmax[q]; if (tx < 2 && WX.rain[q] > 0.3) c += WX.rain[q]; else if (tx > 3) c = Math.max(0, c - 4 * (tx - 3)); } return Math.min(1, c / 12); };
 // Rasenfarbe: Frühjahr frisch, Hochsommer bei Trockenheit strohig, Herbst matt, Winter grau
-const LAWNC = { win: new THREE.Color(0xa7b597), spr: new THREE.Color(0xb3d98a), sum: new THREE.Color(0xb9d39a), dry: new THREE.Color(0xd2cc8c), aut: new THREE.Color(0xb5b886) }, SIDEC = new THREE.Color(0x8fa970), WHITE = new THREE.Color(0xf4f6f8), tmpC = new THREE.Color();
+const LAWNC = { win: new THREE.Color(GRD.lawn.win), spr: new THREE.Color(GRD.lawn.spr), sum: new THREE.Color(GRD.lawn.sum), dry: new THREE.Color(GRD.lawn.dry), aut: new THREE.Color(GRD.lawn.aut) }, SIDEC = new THREE.Color(GRD.lawn.side), WHITE = new THREE.Color(0xf4f6f8), tmpC = new THREE.Color();
 const updWeather = (d) => {
   const dd = dI(d), r = WX.rain[dd], tx = WX.tmax[dd];
   wxNow.snow = tx < 2 && r > 0.3 ? Math.min(1, r / 6) : 0; wxNow.rain = !wxNow.snow && r >= 1 ? Math.min(1, r / 12) : 0; wxNow.cover = snowCover(dd);
@@ -3998,8 +4177,14 @@ const SAYS = {
   th_watch: ['Gut, dann mach ich mal.', 'Ich kümmere mich um alles.', 'Schau ruhig zu.', 'Heute hab ich im Garten das Sagen.', 'Na dann, ans Werk!'],
 };
 const sayLast = {};
+// Das Paket der Region (REG.say, R7) kann Sprüche ersetzen (Liste), entfernen (null) oder ergänzen und streichen ({ add, del })
+const sayList = (k) => {
+  const o = REG.say && REG.say[k], a = SAYS[k]; if (o === undefined) return a; if (o === null) return null;
+  if (Array.isArray(o)) return o;
+  return (a || []).filter((t) => !(o.del || []).includes(t)).concat(o.add || []);
+};
 const sayV = (k, x) => {
-  const a = SAYS[k]; if (!a) return ''; let i = Math.floor(Math.random() * a.length);
+  const a = sayList(k); if (!a || !a.length) return ''; let i = Math.floor(Math.random() * a.length);
   if (a.length > 1 && i === sayLast[k]) i = (i + 1 + Math.floor(Math.random() * (a.length - 1))) % a.length;
   sayLast[k] = i; return x == null ? a[i] : a[i].replace('{x}', x);
 };
@@ -4954,7 +5139,7 @@ let stKey = '';
 // feste Formen, nur skaliert (nie freigeben): Halbtunnel entlang z, Kugel, Rohr, Scheibe
 const STG = { tun: new THREE.CylinderGeometry(1, 1, 1, 18, 1, true, Math.PI / 2, Math.PI).rotateX(Math.PI / 2), ball: new THREE.SphereGeometry(1, 20, 14), tube: new THREE.CylinderGeometry(1, 1, 0.07, 16, 1, true), disc: new THREE.CircleGeometry(1, 32) };
 // Baumscheibe: offene Erde oder Mulch aus Grasschnitt (Textur mit Halmen)
-const discSoilM = new THREE.MeshLambertMaterial({ color: 0x7a5b42 });
+const discSoilM = new THREE.MeshLambertMaterial({ color: GRD.soil[0] });
 const discMulchM = new THREE.MeshLambertMaterial({ map: (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.fillStyle = '#a89050'; g.fillRect(0, 0, 128, 128); let r = 5; const rn = () => { r = (r * 16807) % 2147483647; return r / 2147483647; }; for (let i = 0; i < 160; i++) { g.strokeStyle = ['#c8b06a', '#8f7a3c', '#d6c27c', '#7f8a44'][i % 4]; g.lineWidth = 1.5; const x = rn() * 128, y = rn() * 128, a = rn() * 6.3; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * 12, y + Math.sin(a) * 12); g.stroke(); } const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; })() });
 const treeFleeceOn = (t, d) => TACTS.some((e) => e.t === 'fleeceT' && e.tr === t.id && e.y === st.year && d >= e.d && d - e.d < 5);
 const treeBandOn = (t, d) => TACTS.some((e) => e.t === 'band' && e.tr === t.id && e.y === st.year && d >= e.d);
@@ -7642,7 +7827,7 @@ const shedKitDialog = () => {
   const B0 = GARD.build; let kit = JSON.parse(JSON.stringify(B0 && B0.k === 'kit' ? B0.kit : kitOf())), tab = 'form', R2 = null, raf = 0;
   const G = new THREE.Group(), sc = new THREE.Scene(), cam2 = new THREE.PerspectiveCamera(30, 250 / 220, 0.1, 30);
   sc.add(new THREE.HemisphereLight(0xffffff, 0xa89878, 0.62)); const dl = new THREE.DirectionalLight(0xfff3dc, 0.5); dl.position.set(2, 4, 3); sc.add(dl); sc.add(G);
-  const ground = new THREE.Mesh(new THREE.CircleGeometry(1.6, 32), lam(0xb9d39a)); ground.rotation.x = -Math.PI / 2; sc.add(ground);
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(1.6, 32), lam(GRD.lawn.sum)); ground.rotation.x = -Math.PI / 2; sc.add(ground);
   const tank = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.24, 0.8, 20), lam(0x3f5f68)); sc.add(tank);
   const redraw = () => { const r = shedBuild(G, kit); tank.position.set(r.W / 2 + 0.32, 0.4, 0.1); };
   const seg = (id, items, cur) => '<div class="cseg" id="' + id + '" role="group">' + items.map(([v, t]) => '<button data-v="' + v + '" aria-pressed="' + (v === cur) + '">' + t + '</button>').join('') + '</div>';
@@ -7653,9 +7838,9 @@ const shedKitDialog = () => {
       + (kit.solar ? ' ' + kit.solar + (kit.solar === 1 ? ' Solarmodul' : ' Solarmodule') + (kit.roof === 'sattel' ? ' nach Osten und Westen.' : kit.roof === 'pult' ? ' nach Süden geneigt.' : ' aufgeständert nach Süden.') : ''); };
   const opts = (el) => {
     const box = el.querySelector('#kitOpts'); let h = '';
-    if (tab === 'form') h = row('Größe', 'size', Object.entries(SHEDSIZE).map(([k, S]) => [k, S.n + ' · ' + S.real, !shedFits(k) && k !== kit.size ? 'Dafür ist neben dem Schuppen kein Platz' : ''])) + row('Wand', 'wall', Object.entries(SHEDWALL)) + row('Dachform', 'roof', Object.entries(SHEDROOF));
-    if (tab === 'dach') h = row('Eindeckung', 'cover', Object.entries(SHEDCOVER).map(([k, C]) => [k, C.n])) + row('Solarmodule', 'solar', Array.from({ length: solarMax(kit) + 1 }, (_, i) => [i, i ? String(i) : 'keine']));
-    if (tab === 'tuer') h = row('Tür', 'door', [['einfach', 'Einfache Tür'], ['doppel', 'Doppeltür']]) + row('Fenster', 'win', [['kein', 'Kein Fenster'], ['klein', 'Klein'], ['gross', 'Groß']]);
+    if (tab === 'form') h = row('Größe', 'size', Object.entries(SHEDSIZE).map(([k, S]) => [k, S.n + ' · ' + S.real, !shedFits(k) && k !== kit.size ? 'Dafür ist neben dem Schuppen kein Platz' : ''])) + row('Wand', 'wall', Object.entries(SHEDWALL).filter(([k]) => shedOk('wall').includes(k))) + row('Dachform', 'roof', Object.entries(SHEDROOF).filter(([k]) => shedOk('roof').includes(k)));
+    if (tab === 'dach') h = row('Eindeckung', 'cover', Object.entries(SHEDCOVER).filter(([k]) => shedOk('cover').includes(k)).map(([k, C]) => [k, C.n])) + row('Solarmodule', 'solar', Array.from({ length: solarMax(kit) + 1 }, (_, i) => [i, i ? String(i) : 'keine']));
+    if (tab === 'tuer') h = row('Tür', 'door', [['einfach', 'Einfache Tür'], ['doppel', 'Doppeltür']].filter(([k]) => shedOk('door').includes(k))) + row('Fenster', 'win', [['kein', 'Kein Fenster'], ['klein', 'Klein'], ['gross', 'Groß']].filter(([k]) => shedOk('win').includes(k)));
     if (tab === 'farbe') h = cols('Wand', 'wall') + cols('Dach', 'roof') + cols('Tür', 'door') + cols('Fensterrahmen', 'frame');
     if (tab === 'ausbau') h = upsHtml();
     box.innerHTML = h; el.querySelector('#kitInfo').textContent = info(); plan(el);
@@ -7738,7 +7923,7 @@ const powerDialog = () => {
     box.querySelector('#pwrTimer').onchange = (e) => set((o) => { o.lights.timer = e.target.checked; });
     box.querySelector('[data-pw=eve]').onclick = () => { dlgClose = null; dlg.close(); setTimeout(() => eveSet(true), 60); };
   };
-  modal('<div class="kicker">Strom vom Schuppendach</div><h2 id="dlgT">Stromkarte</h2><div id="pwrBox"></div><div class="note">Ertrag nach Monatswerten in der Größenordnung des PVGIS-Rechners der EU für Süddeutschland, dazu Wetter, Ausrichtung und Schatten.</div>', (el) => draw(el));
+  modal('<div class="kicker">Strom vom Schuppendach</div><h2 id="dlgT">Stromkarte</h2><div id="pwrBox"></div><div class="note">Ertrag nach Monatswerten in der Größenordnung des PVGIS-Rechners der EU für ' + esc(REG.n) + ', dazu Wetter, Ausrichtung und Schatten.</div>', (el) => draw(el));
 };
 ACT.power = () => powerDialog();
 OBJRUN.power = () => powerDialog();
@@ -8704,6 +8889,23 @@ const klLoops = () => {
   BUZZ = mk('tri', 0, 3.2, 0.35); BUZO = [148, 153].map((f) => { const o = AC.createOscillator(), lp = AC.createBiquadFilter(); o.type = 'triangle'; o.frequency.value = f; lp.type = 'lowpass'; lp.frequency.value = 520; lp.Q.value = 0.5; o.connect(lp); lp.connect(BUZZ.v); o.start(); return o; });
   MOW = mk('n', 0, 17, 0.6); const s = AC.createBufferSource(), bp = AC.createBiquadFilter(); s.buffer = NOISE; s.loop = true; bp.type = 'bandpass'; bp.frequency.value = 2300; bp.Q.value = 2; s.connect(bp); bp.connect(MOW.v); s.start();
 };
+// ---- Umgebungsgeräusche der Region (REG.amb, R7): ab und zu ein Klang aus der Umgebung, alles aus Schwingung und Rauschen ----
+// Einträge im Paket: { k, von, bis (Tag im Jahr), p (Gewicht) }. Süddeutschland hat keine; dann bleibt alles wie vorher (auch der Zufall).
+const AMBK = {
+  glocke: () => { const t = AC.currentTime + 0.05, f = 392 * (Math.random() < 0.5 ? 1 : 0.8), n = 3 + Math.floor(Math.random() * 3); for (let q = 0; q < n; q++) { tone(t + q * 1.6, f, f, 2.4, 0.026, 'sine', 0.01); tone(t + q * 1.6, f * 2.4, f * 2.4, 1.2, 0.01, 'sine', 0.01); } },
+  moewe: () => { const t = AC.currentTime + 0.05, r = Math.random; [0, 0.55, 1.0].slice(0, 2 + Math.floor(r() * 2)).forEach((o, i) => tone(t + o, 1900 - i * 150, 1000 - i * 80, 0.42, 0.02, 'triangle', 0.04)); },
+  zikade: () => { const t = AC.currentTime + 0.05, f = 4700 + Math.random() * 600; for (let q = 0; q < 26; q++) noise(t + q * 0.09, 0.07, 'bandpass', f, 7, 0.016 * Math.min(1, q / 4, (26 - q) / 4), 0.01); },
+  frosch: () => { const t = AC.currentTime + 0.05, n = 3 + Math.floor(Math.random() * 3); for (let q = 0; q < n; q++) tone(t + q * 0.16, 240, 190, 0.1, 0.035, 'square', 0.005); },
+  windspiel: () => { const t = AC.currentTime + 0.05, n = 2 + Math.floor(Math.random() * 3); for (let q = 0; q < n; q++) { const f = mtof(84 + PENTA[Math.floor(Math.random() * 5)]), u = t + q * (0.3 + Math.random() * 0.5); tone(u, f, f, 2.2, 0.012, 'sine', 0.004); tone(u, f * 2.76, f * 2.76, 0.8, 0.004, 'sine', 0.004); } }
+};
+let ambT = 0;
+const ambTick = (t, on) => {
+  const A = REG.amb; if (!A || !A.length || !on || st.speed >= 1 || t < ambT) return; ambT = t + 7000 + Math.random() * 9000;
+  if (wxNow.rain || wxNow.snow) return;
+  const d = Math.floor(st.day), act = A.filter((e) => d >= e.von && d <= e.bis && AMBK[e.k]); if (!act.length) return;
+  let x = Math.random() * act.reduce((s, e) => s + (e.p || 1), 0), e = act[0]; for (const q of act) { x -= q.p || 1; if (x <= 0) { e = q; break; } }
+  AMBK[e.k]();
+};
 // ---- Arbeitsgeräusche ----
 const SFXK = { cut: 'snip', leaf: 'snip', Tcut: 'snip', Tthin: 'snip', Tmonilia: 'snip', Treiser: 'snip', Tgraft: 'snip', comp: 'dig', turn: 'dig', clear: 'dig', plant: 'dig', pile: 'rustle', water: 'water', spray: 'water', TwaterT: 'water', fleece: 'rustle', tie: 'rustle', roof: 'rustle', slug: 'rustle', poop: 'rustle', twigs: 'rustle', Trake: 'rustle', Tfall: 'rustle', Tmumien: 'snip', TfleeceT: 'rustle', Tband: 'rustle', nest: 'knock', Tnest: 'knock', Thotel: 'knock', Tpick: 'pick' };
 const sfx = (what, pose) => {
@@ -8734,6 +8936,7 @@ const klangTick = (t) => {
     g.cancelScheduledValues(now); g.setValueAtTime(g.value, now); g.linearRampToValueAtTime(pk, now + 0.9); g.setValueAtTime(pk, now + 1.9); g.linearRampToValueAtTime(0, now + 3.2);
     BUZO.forEach((o, i) => { o.frequency.cancelScheduledValues(now); o.frequency.setValueAtTime(152 + i * 5, now); o.frequency.linearRampToValueAtTime(140 + i * 5, now + 3.2); });
   }
+  ambTick(t, on);
   MOW.g.gain.setTargetAtTime(on && FIG.carry === 'maeher' && FIG.mow && FIG.path.length ? 0.05 : 0, now, 0.15);
 };
 // ---------- Wiese: Gras wächst über die Saison, die Figur mäht und tritt Trampelpfade ----------
@@ -9014,6 +9217,7 @@ const loop = (now) => {
   try { animPond(now, dt); } catch (e) { if (!pondErr++) console.error(e); }
   try { if (eveOn && st.speed > 0) eveSet(false); eveTick(now, dt); } catch (e) { if (!pondErr++) console.error(e); }
   try { shedTick(); visTick(); buildTick(); } catch (e) { if (!pondErr++) console.error(e); }
+  try { edgeTick(); } catch (e) { if (!pondErr++) console.error(e); }
   try { animHedgeBath(now); } catch (e) { if (!pondErr++) console.error(e); }
   sndTick(now); R.setClearColor(0x000000, 0); R.render(scene, cam); renderCube(); placeOverlay();
   requestAnimationFrame(loop);
@@ -9122,7 +9326,7 @@ window.__api = {
   treeSpots: () => (treePlace ? treeSpots(treePlace.art, treePlace.ul) : []), xyOf: (x, z, y) => { const [sx, sy] = proj(x, y || 0, z), r = stageEl.getBoundingClientRect(); return { x: sx + r.left, y: sy + r.top }; },
   focus: (n, k) => focusBed(n, k), urgent: () => czTasks(Math.floor(st.day)).filter(czUrgent).map((t) => t.line),
   skip: () => (czSkip ? { until: czSkip.until, sp0: czSkip.sp0 } : null), hold: () => holdSp, mood: (k) => moodOf(cells[k], st.day).k, rg: () => rgList(Math.floor(st.day)), moments: (d) => momentsOf(d), rotFree: (x, b) => { const c = rotFree(x, Math.floor(st.day), b == null ? undefined : BEDS[b]); return c ? c.k : null; }, rot: (k, x) => rotOf(cells[k], x, st.year)[1], czNewDay: (d) => czNewDay(d), nbPick: (a, b) => nbPick(a, b), rcp: () => Object.keys(st.rcp),
-  open: (k) => ACT[k] && ACT[k](), save: () => save(), switchRegion: (k) => switchRegion(k), reset: () => { if (store) { store.removeItem(SKEY); store.removeItem(PKEY); } }
+  open: (k) => ACT[k] && ACT[k](), save: () => save(), switchRegion: (k) => switchRegion(k), sayList: (k) => sayList(k), locsPvm: () => Object.fromEntries(Object.entries(LOCS).map(([k, l]) => [k, l.pvm || null])), pkg: () => ({ k: REGK, wip: !!REG.wip, shed: Object.keys(REG.shed || {}), edge: REG.edge, ground: Object.keys(REG.ground || {}), scene: Object.keys(REG.scene || {}), amb: (REG.amb || []).map((e) => e.k), say: Object.keys(REG.say || {}), kit: kitOf(), lawn: lawnMats[0].color.getHexString(), sum: REG.ground.lawn.sum, soil: REG.ground.soil, path: pathMat.color.getHexString(), bg: stageEl.style.getPropertyValue('--scene') }), edge: () => ({ k: REG.edge, sides: Object.keys(EDGE3).filter((s) => EDGE3[s]), meshes: Object.values(EDGE3).reduce((n, G) => n + (G ? G.children.length : 0), 0), tris: Object.values(EDGE3).reduce((n, G) => n + (G ? G.children.reduce((m, o) => m + o.geometry.attributes.position.count / 3, 0) : 0), 0), vis: Object.values(EDGE3).some((G) => G && G.visible) }), ambPlay: (k) => { klInit(); if (!AC || !NOISE) return false; AMBK[k](); return true; }, reset: () => { if (store) { store.removeItem(SKEY); store.removeItem(PKEY); } }
 };
 })();
 </script>

@@ -6,15 +6,19 @@ if (!R) { $('#nogl').style.display = 'flex'; return; }
 R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 const scene = new THREE.Scene();
 const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, -60, 60);
-const hemi = new THREE.HemisphereLight(0xffffff, 0xa89878, 0.62); scene.add(hemi);
-const sunL = new THREE.DirectionalLight(0xfff3dc, 0.5); scene.add(sunL); scene.add(sunL.target);
+const SCN = regF('scene'), GRD = regF('ground');
+// Himmel und Horizont aus dem Paket: der Himmel ist die Fläche hinter dem Garten; mit Hügeln und Dunst läuft ein Verlauf vom Horizont oben nach unten
+stageEl.style.setProperty('--scene', 'light-dark(' + SCN.sky[0] + ', ' + SCN.sky[1] + ')');
+if (SCN.hill) stageEl.style.backgroundImage = 'linear-gradient(to bottom, light-dark(' + SCN.hill[0] + ', ' + SCN.hill[1] + ') 0%, ' + (SCN.haze || 'var(--scene)') + ' 14%, var(--scene) 40%)';
+const hemi = new THREE.HemisphereLight(SCN.hemi[0], SCN.hemi[1], 0.62); scene.add(hemi);
+const sunL = new THREE.DirectionalLight(SCN.sun, 0.5); scene.add(sunL); scene.add(sunL.target);
 let eveK = 0; // Abendstimmung 0–1 (85h-strom.js)
 const lam = (c, o) => new THREE.MeshLambertMaterial(Object.assign({ color: c }, o || {}));
 // Rasen, Wege, Kompass
 const groundG = new THREE.Group(); scene.add(groundG);
 const LAWN = { x: 0, z: -0.2, w: GARD.lawn.w, d: GARD.lawn.d, r: 0.7 };
 const rrect = (w, d, r) => { const s = new THREE.Shape(), x = -w / 2, y = -d / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + d - r); s.quadraticCurveTo(x + w, y + d, x + w - r, y + d); s.lineTo(x + r, y + d); s.quadraticCurveTo(x, y + d, x, y + d - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; };
-const pathMat = lam(0xe8dcc3), lawnMats = [lam(0xb9d39a), lam(0x8fa970)];
+const pathMat = lam(GRD.path), lawnMats = [lam(GRD.lawn.sum), lam(GRD.lawn.side)];
 const letter = (txt) => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.fillStyle = 'rgba(255,255,255,0.88)'; g.beginPath(); g.arc(64, 64, 52, 0, 7); g.fill(); g.fillStyle = '#2b3a30'; g.font = '800 68px Manrope, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 64, 68); return new THREE.CanvasTexture(c); };
 const letterT = {}; ['N', 'O', 'S', 'W'].forEach((t) => { letterT[t] = new THREE.MeshBasicMaterial({ map: letter(t), transparent: true }); });
 const clearG = (g) => { while (g.children.length) { const o = g.children.pop(); o.traverse((q) => { if (q.geometry) q.geometry.dispose(); }); } };
@@ -173,7 +177,7 @@ const drawSoil = (b, big) => {
   const g = b.soilCv.getContext('2d'), w = 128;
   b.cells.forEach((c) => {
     const x = c.i * w, y = (b.nz - 1 - c.j) * w;
-    let f = (c.i + c.j) % 2 ? '#7a5b42' : '#83634a';
+    let f = (c.i + c.j) % 2 ? GRD.soil[0] : GRD.soil[1];
     if (c.mulch) f = (c.i + c.j) % 2 ? '#c8ad74' : '#cfb47b';
     if (st.sun && sunHours) { const h = sunHours[c.k]; f = lerpC('#5b4a3e', '#e7b443', cl01((h - 6) / 8)); }
     if (st.soil) f = nCol(nAt(c, st.day));

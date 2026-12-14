@@ -173,6 +173,26 @@ Vorschläge für den Start (Haustiere, die man in der Region wirklich hält):
 **Affen** (entschieden am 14.12.): kein Haustier, sondern **wilde Gäste wie die Katzen**. In Japan holen sich Japanmakaken auf dem Land Obst und Gemüse aus den Gärten (sichtbarer Schaden, Gegenmaßnahme Netz oder Zaun). In Brasilien kommen später Weißbüschelaffen an den Obstbaum. Gehören zu R6 (Wildtiere und Schäden je Region).
 
 ### R7 – Bild und Klang je Region (mittel bis groß)
+**Stand 14.12.:** Rahmen und erste Bauteile stehen; Süddeutschland ist im Bild, im Klang und in der Simulation unverändert (Vergleichsstand grün). Alles liest aus dem Paket (`REG`, Felder siehe `14-regionen.js`), fehlt ein Feld, gilt das von Süddeutschland (`regF`).
+- **Hütte** (`shed`, `28-schuppen.js`, `85g-baukasten.js`): erlaubte Wände, Dächer, Eindeckungen, Türen, Fenster und Farben, dazu `kit` als Startschuppen. Der Baukasten zeigt nur Erlaubtes; ein gespeicherter Schuppen mit nicht erlaubtem Teil fällt in `sanKit` (also auch in `sanGard`) auf den Paket-Standard zurück. Neu im Katalog: die Eindeckungen `ziegel` (Mönch- und Nonnenziegel) und `kawara`.
+- **Einfassung** (`edge`, neues Modul `60c-einfassung.js`): Süddeutschland `'keine'` (heute steht dort nichts). `trockenmauer` (drei Lagen Bruchstein und Deckplatten, etwa 0,7 m) und `bambus` (Stangen mit Querstangen und Bindungen, etwa 1 m) laufen auf einem Erdstreifen 0,28 m außerhalb des Rasens, auf Seiten mit Hecke fehlen sie, Seiten zur Kamera werden durchscheinend. `holzzaun` hat noch kein Bild.
+- **Boden, Wege, Rasen** (`ground`): Erdtöne der Beete, Wegbelag, Rasenfarben je Jahreszeit; die Werte von Süddeutschland sind nur umgezogen.
+- **Hintergrund und Licht** (`scene`): Himmel (hell und dunkel), Himmels-, Boden- und Sonnenlicht. Hügel und Dunst (`hill`, `haze`) sind ein Farbverlauf hinter dem Garten, in Süddeutschland aus. Keine gezeichneten Hügel, Meer oder Bambushang.
+- **Standardgarten**: `G0` kommt aus `REG.g0` (Funktion), sonst gilt der Standardgarten aus `30-garten.js`. Ligurien und Japan haben noch keinen eigenen; nur der Startschuppen kommt aus dem Paket.
+- **Strom** (`46-strom.js`): `LOCS[k].pvm` je Standort, fehlt es, gilt Ulm. PVGIS 5.3, 1 kWp, 35° nach Süden, 14 % Verluste, kWh je Tag, Januar bis Dezember, abgerufen am 14.12.2026:
+  - Ulm (SARAH3): 1,32 · 2,25 · 3,31 · 4,11 · 4,08 · 4,43 · 4,34 · 4,03 · 3,61 · 2,45 · 1,47 · 1,21 (1 115 kWh im Jahr, wie bisher)
+  - Genua (SARAH3): 2,42 · 3,05 · 3,85 · 4,35 · 4,58 · 4,92 · 5,21 · 4,90 · 4,29 · 3,20 · 2,41 · 2,14 (1 380)
+  - Sanremo (SARAH3): 2,76 · 3,44 · 4,18 · 4,63 · 4,89 · 5,13 · 5,33 · 5,15 · 4,50 · 3,64 · 2,84 · 2,58 (1 494)
+  - La Spezia (SARAH3): 2,19 · 2,91 · 3,78 · 4,45 · 4,69 · 5,00 · 5,26 · 4,95 · 4,31 · 3,16 · 2,23 · 2,01 (1 368)
+  - Tokio (PVGIS-ERA5): 3,79 · 3,87 · 3,94 · 3,99 · 3,83 · 3,18 · 3,28 · 3,71 · 3,22 · 2,97 · 3,06 · 3,36 (1 284)
+  - Kyōto (PVGIS-ERA5): 3,17 · 3,63 · 4,06 · 4,14 · 3,96 · 3,45 · 3,29 · 3,80 · 3,48 · 3,48 · 3,25 · 3,04 (1 300)
+  - Kanazawa (PVGIS-ERA5): 3,13 · 3,79 · 4,31 · 4,39 · 4,25 · 3,82 · 3,44 · 3,75 · 3,53 · 3,52 · 3,03 · 2,65 (1 326)
+  - Für Japan gibt es kein SARAH3; ERA5 ist eine Reanalyse und gröber. Ob sie genau genug ist, ist nicht geprüft (Vergleich mit dem Open-Meteo-Archiv steht aus). Die übrigen Standorte in Süddeutschland nehmen die Werte von Ulm.
+- **Klang** (`amb`, `92-klang.js`): Einträge `{ k, von, bis, p }`, gespielt im Cozy-Modus bei eingeschalteten Geräuschen, nicht bei Regen und Schnee, alle 7 bis 16 s. Aus der vorhandenen Synthese gebaut: `glocke`, `moewe`, `zikade`, `frosch`, `windspiel`. Süddeutschland hat keine (heute klingen dort nur Vögel, Regen und Arbeit; Kirchenglocken sind noch nicht eingetragen).
+- **Sprüche** (`say`, `64-sprueche.js`): je Schlüssel eine Liste (ersetzt), `null` (entfernt) oder `{ add, del }`. Japan streicht den Eisheiligen-Spruch und ergänzt den Pflaumenregen.
+- **Pakete `lig` und `jp`** (`15-region-lig.js`, `15-region-jp.js`, `wip: true`): nur die R7-Felder; alles andere von Süddeutschland (`{ ...S, … }`). Weil die Dateien alphabetisch vor `15-region-sued.js` laden, stehen sie in `REGDEF` und werden in `15-region.js` angelegt. Erreichbar nur über `__api.switchRegion('lig' | 'jp')`.
+- **Offen**: eigener Standardgarten (`g0`) für Ligurien und Japan; Holzzaun als Bild; gezeichneter Hintergrund (Hügel, Meer, Bambus); Schiebetür, Veranda und Fensterläden als Baukasten-Teile; Hütte in Ligurien mit Putz statt Mauerwerk; Wegbelag nur als Farbe (keine Trittsteine); Moos als Rasenart (nur Farben); Kirchenglocken für Süddeutschland; Vogelrufe je Paket (`birdCall` ist noch fest); die Texte der Sprüche für Ligurien.
+
 - **Hütte**: Der Schuppen-Baukasten bekommt **Stile je Region**. Das Paket legt fest, welche Wände, Dächer, Türen, Fenster und Farben es gibt und welcher Schuppen zu Beginn steht:
   - Süddeutschland: wie heute.
   - Ligurien: Bruchstein oder Putz in Ocker und Rosa, Dach aus Mönch- und Nonnenziegeln, grüne Fensterläden.
