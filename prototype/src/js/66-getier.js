@@ -225,7 +225,7 @@ const placeNest = () => {
   nestBox.visible = !!GARD.nest;
   const t = nestTree();
   if (t) { const a = Math.atan2(1, -1), r = Math.min(0.16, 0.035 + 0.009 * t.s.age) + 0.05, y = Math.max(0.6, ulOf(t.art, t.ul).stem * 0.8); nestBox.position.set(t.x + Math.sin(a) * r, y, t.z + Math.cos(a) * r); nestBox.rotation.set(0, a, 0); }
-  else { nestBox.position.set(SHED.x + 0.26, 0.72, SHED.z + 0.47); nestBox.rotation.set(0, 0, 0); }
+  else { nestBox.position.set(SHED.x + 0.26 * SHED.w, 0.72, SHED.z + SHED.d / 2 + 0.07); nestBox.rotation.set(0, 0, 0); }
   const r = nestBox.rotation.y; NEST.nx = Math.sin(r); NEST.nz = Math.cos(r); NEST.x = nestBox.position.x + NEST.nx * 0.09; NEST.y = nestBox.position.y + 0.12; NEST.z = nestBox.position.z + NEST.nz * 0.09;
 };
 // ---------- Futterhaus ----------
@@ -251,7 +251,7 @@ const placeFeeder = (d) => {
   feeder.visible = !!GARD.feeder; feedSeed.visible = feedFull(d);
   const t = feedTree();
   if (t) { const a = t === nestTree() ? Math.atan2(-1, 1) : Math.atan2(1, 1), y = Math.max(1.0, ulOf(t.art, t.ul).stem * 0.95); feeder.position.set(t.x + Math.sin(a) * 0.42, y, t.z + Math.cos(a) * 0.42); feedPole.visible = false; feedRope.visible = true; }
-  else { feeder.position.set(SHED.x - 0.6, 1.1, SHED.z + 0.75); feedPole.visible = true; feedRope.visible = false; }
+  else { feeder.position.set(SHED.x - SHED.w / 2 - 0.1, 1.1, SHED.z + SHED.d / 2 + 0.35); feedPole.visible = true; feedRope.visible = false; }
   FEED.x = feeder.position.x; FEED.y = feeder.position.y + 0.035; FEED.z = feeder.position.z;
 };
 const twigG = new THREE.Group(); propsG.add(twigG); let twigKey = '';
@@ -404,7 +404,7 @@ const perchFor = (B) => {
 };
 const perchGo = (B, t, wait) => { const q = perchFor(B); flyTo(B, t, q[0], q[1], q[2], (tt) => { B.st = 'perch'; B.at = q[3]; B.next = tt + wait(); }); };
 const perches = () => {
-  const o = [[BARREL.x + 0.12, 0.8, BARREL.z], [SHED.x, 1.57, SHED.z + 0.15], [GARD.heap.x - 0.3, 0.655, GARD.heap.z + 0.41], [GARD.heap.x + 0.3, 0.655, GARD.heap.z + 0.41]];
+  const o = [[BARREL.x + 0.12, 0.8, BARREL.z], [SHED.x, SHED.top, SHED.z + 0.15], [GARD.heap.x - 0.3, 0.655, GARD.heap.z + 0.41], [GARD.heap.x + 0.3, 0.655, GARD.heap.z + 0.41]];
   BEDS.forEach((b) => o.push([b.x + b.w * 0.3, b.h + 0.02, b.z + b.d / 2 + 0.035], [b.x - b.w * 0.35, b.h + 0.02, b.z - b.d / 2 - 0.035]));
   if (GARD.nest) o.push([nestBox.position.x, nestBox.position.y + 0.25, nestBox.position.z]);
   if (GARD.bath) { const d = Math.floor(st.day); if (bathFull(d)) o.push([GARD.bath.x + 0.17, 0.47, GARD.bath.z, 'bath'], [GARD.bath.x - 0.12, 0.47, GARD.bath.z + 0.12, 'bath']); }
@@ -414,7 +414,7 @@ const perches = () => {
 const flyTo = (B, t, x, y, z, then) => { const dist = Math.hypot(x - B.x, y - B.y, z - B.z); B.fl = { t0: t, dur: Math.max(500, dist / 1.9 * 1000), x0: B.x, y0: B.y, z0: B.z, x1: x, y1: y, z1: z, then }; B.st = 'fly'; };
 const landSpot = (B, near) => { const s = freeSpot(threats().map(([x, z]) => [x, z]), B.k === 'rotk' ? 0.3 : 1.1, near); return s; };
 const birdActive = (B, d, dd) => {
-  if (st.roots) return false;
+  if (st.roots || eveOn) return false; // abends schlafen die Vögel
   if (B.guest != null) {
     const k = guestsOf(d)[B.guest]; if (!k) return false;
     if (k !== B.k) { B.k = k; B.m.userData.w = BIRD[k].w; B.m.userData.h = BIRD[k].w * 40 / 48; B.st = 'off'; B.fl = null; B.hop = null; }

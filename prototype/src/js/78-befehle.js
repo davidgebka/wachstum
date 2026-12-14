@@ -23,6 +23,8 @@ const CMD = {
   // Teich anlegen, umsetzen (x, z), Art wechseln oder zuschütten (null)
   pond(o) { if (!o) GARD.pond = null; else { const p = GARD.pond, d = today(); GARD.pond = { x: o.x, z: o.z, size: o.size || (p && p.size) || 'mittel', kind: o.kind || (p && p.kind) || 'natur', y: p ? p.y : st.year, d: p ? p.d : d, ky: p && (!o.kind || o.kind === p.kind) ? p.ky : st.year, kd: p && (!o.kind || o.kind === p.kind) ? p.kd : d, fountain: !!(p && p.fountain) }; } applyGarden(false); },
   hedge(side, kind) { const o = (GARD.hedges || []).filter((H) => H.s !== side); if (kind) o.push({ s: side, k: kind, y: st.year, d: today() }); GARD.hedges = o.length ? o : undefined; if (!kind) ACTS = ACTS.filter((e) => !(e.t === 'hedgecut' && e.b === 'h' + side)); applyGarden(false); },
+  power(o) { GARD.power = sanPower(o); resim(); },
+  shedKit(k) { if (k) GARD.shed.kit = sanKit(k); else delete GARD.shed.kit; shedTick(); resim(); },
   bath(o) { GARD.bath = o ? { x: o.x, z: o.z } : null; applyGarden(false); },
   pondKind(kind) { const p = GARD.pond; if (!p || p.kind === kind) return; p.kind = kind; p.ky = st.year; p.kd = today(); resim(); },
   scare(x, z) { if (x == null) GARD.scare = null; else GARD.scare = { x, z, y: st.year, d: today(), hat: GARD.scare ? GARD.scare.hat : 0, coat: GARD.scare ? GARD.scare.coat : 0 }; resim(); },

@@ -214,7 +214,7 @@ const heart = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true
 const FX = { net: heart, cover: heart, empty: heart, mend: heart, poop: heart, twigs: heart, nest: heart, water: drop, spray: drop, comp: heart, leaf: heart, slug: heart, fleece: heart, cut: heart, plant: sprout, pile: heart, turn: heart };
 const bedSpot = (b) => ({ x: b.x, z: b.z });
 const heapSpot = () => ({ x: GARD.heap.x, z: GARD.heap.z });
-const shedSpot = () => ({ x: SHED.x - 0.18, z: SHED.z + 0.9 });
+const shedSpot = () => ({ x: SHED.x - 0.18 * SHED.w, z: SHED.z + SHED.d / 2 + 0.5 });
 const pileSpot = () => ({ x: GARD.heap.x + 0.75, z: GARD.heap.z + 0.05 });
 const nestSpot = () => { const t = nestTree(); return t ? { x: t.x + 0.3, z: t.z + 0.3 } : shedSpot(); };
 const pickSay = (kg0, ks) => sayV('pick', (st.lupe ? kg(kg0) + ' kg ' : '') + listK(ks.map(nmK)));

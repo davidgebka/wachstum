@@ -26,7 +26,7 @@ const refresh = (force, quiet, keepPanel) => {
   treeNow = GARD.trees.map((t) => { buildTree3(t, groupsAt(t, d)); return treeLook3(t, d); }).filter(Boolean);
   // Sonne und Schatten
   const s = sunAt(d, st.sun ? st.hour : 15), v = sunVec(s);
-  sunL.position.copy(v.clone().multiplyScalar(8)); sunL.intensity = s.el > 0 ? 0.5 : 0.1;
+  sunL.position.copy(v.clone().multiplyScalar(8)); sunL.userData.base = s.el > 0 ? 0.5 : 0.1; sunL.intensity = sunL.userData.base * (1 - 0.75 * eveK);
   sunG.visible = st.sun && !quiet;
   if (st.sun) {
     const dm0 = domeOf(), pts = [];

@@ -8,6 +8,7 @@ const scene = new THREE.Scene();
 const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, -60, 60);
 const hemi = new THREE.HemisphereLight(0xffffff, 0xa89878, 0.62); scene.add(hemi);
 const sunL = new THREE.DirectionalLight(0xfff3dc, 0.5); scene.add(sunL); scene.add(sunL.target);
+let eveK = 0; // Abendstimmung 0–1 (85h-strom.js)
 const lam = (c, o) => new THREE.MeshLambertMaterial(Object.assign({ color: c }, o || {}));
 // Rasen, Wege, Kompass
 const groundG = new THREE.Group(); scene.add(groundG);
@@ -116,40 +117,9 @@ const heapMound = new THREE.Mesh(new THREE.SphereGeometry(0.36, 14, 8, 0, Math.P
 // zweite Kiste (falls angelegt): links rottet es, rechts liegt der reife Kompost
 const heap2 = new THREE.Mesh(heap.geometry, heap.material.map((m) => m.clone())); propsG.add(heap2);
 const heapMound2 = new THREE.Mesh(heapMound.geometry, new THREE.MeshLambertMaterial({ color: 0x3a2a1c })); heapMound2.position.set(0, 0.325, 0); heap2.add(heapMound2);
-const SHED = { x: GARD.shed.x, z: GARD.shed.z }, BARREL = { x: GARD.shed.x + 0.82, z: GARD.shed.z + 0.1 };
+const SHED = { x: GARD.shed.x, z: GARD.shed.z, w: 1, d: 0.8, h: 1.15, top: 1.6 }, BARREL = { x: GARD.shed.x + 0.82, z: GARD.shed.z + 0.1 };
 const shedG = new THREE.Group(); shedG.position.set(SHED.x, 0, SHED.z); propsG.add(shedG);
-const shedM = lam(0xffffff, { map: woodT });
-const shedBox = new THREE.Mesh(new THREE.BoxGeometry(1.0, 1.15, 0.8), shedM); shedBox.position.y = 0.575; shedG.add(shedBox);
-const roofS = new THREE.Shape([new THREE.Vector2(-0.62, 0), new THREE.Vector2(0.62, 0), new THREE.Vector2(0, 0.42)]);
-const roofGeo = new THREE.ExtrudeGeometry(roofS, { depth: 0.96, bevelEnabled: false }); roofGeo.translate(0, 1.15, -0.48);
-const roof = new THREE.Mesh(roofGeo, lam(0x9c5b45)); shedG.add(roof);
-const door = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.85, 0.02), lam(0x7d5a3c)); door.position.set(-0.18, 0.43, 0.41); shedG.add(door);
-// Schuppen: Rahmen, Sockel, Tür mit Z-Strebe und Griff, Fenster, Dachkanten, Regenrinne mit Fallrohr zur Tonne
-{ const add = (geo, m, x, y, z, ry) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); if (ry) o.rotation.y = ry; shedG.add(o); return o; };
-  const trimM = lam(0xd8c4a0), darkM = lam(0x5e4430), stoneM = lam(0x9a968c), zincM = lam(0x9aa3a3), glassM = lam(0x9cc4cf), frameM = lam(0xf1ead8);
-  add(new THREE.BoxGeometry(1.06, 0.07, 0.86), stoneM, 0, 0.035, 0); // Sockel
-  [[-0.5, -0.4], [0.5, -0.4], [-0.5, 0.4], [0.5, 0.4]].forEach(([x, z]) => add(new THREE.BoxGeometry(0.06, 1.12, 0.06), trimM, x, 0.6, z)); // Eckbretter
-  // Tür: Rahmen, zwei Querriegel, Strebe, Griff
-  add(new THREE.BoxGeometry(0.48, 0.05, 0.03), trimM, -0.18, 0.875, 0.41); add(new THREE.BoxGeometry(0.04, 0.85, 0.03), trimM, -0.4, 0.43, 0.41); add(new THREE.BoxGeometry(0.04, 0.85, 0.03), trimM, 0.04, 0.43, 0.41);
-  [0.2, 0.68].forEach((y) => add(new THREE.BoxGeometry(0.36, 0.06, 0.015), darkM, -0.18, y, 0.425));
-  const br = add(new THREE.BoxGeometry(0.05, 0.56, 0.015), darkM, -0.18, 0.44, 0.425); br.rotation.z = -0.62;
-  add(new THREE.SphereGeometry(0.022, 8, 6), lam(0x2f2f2f), -0.03, 0.45, 0.44);
-  // Fenster an der Tonnenseite, oberhalb der Tonne
-  add(new THREE.BoxGeometry(0.02, 0.24, 0.32), frameM, 0.505, 0.95, -0.2); add(new THREE.BoxGeometry(0.02, 0.19, 0.27), glassM, 0.512, 0.95, -0.2);
-  add(new THREE.BoxGeometry(0.015, 0.19, 0.02), frameM, 0.52, 0.95, -0.2); add(new THREE.BoxGeometry(0.015, 0.02, 0.27), frameM, 0.52, 0.95, -0.2);
-  add(new THREE.BoxGeometry(0.06, 0.03, 0.36), trimM, 0.52, 0.825, -0.2);
-  // Dach: Windbretter an den Giebeln, First, Ziegelreihen
-  const sl = Math.hypot(0.62, 0.42), ang = Math.atan2(0.42, 0.62);
-  [-1, 1].forEach((sx) => { [-0.49, 0.49].forEach((z) => { const o = add(new THREE.BoxGeometry(sl + 0.04, 0.05, 0.025), trimM, sx * 0.31, 1.15 + 0.21 + 0.015, z); o.rotation.z = -sx * ang; });
-    for (let r = 1; r <= 3; r++) { const t = r / 4, o = add(new THREE.BoxGeometry(0.012, 0.012, 0.97), lam(0x7e4636), sx * 0.62 * (1 - t), 1.15 + 0.42 * t + 0.008, 0); o.rotation.z = -sx * ang; } });
-  add(new THREE.BoxGeometry(0.06, 0.04, 1.0), lam(0x6e3a2c), 0, 1.575, 0);
-  // Regenrinne an beiden Traufen, Fallrohr auf der Tonnenseite
-  const gut = new THREE.CylinderGeometry(0.035, 0.035, 1.0, 10, 1, true, 0, Math.PI);
-  [-1, 1].forEach((sx) => { const g = add(gut, new THREE.MeshLambertMaterial({ color: 0x9aa3a3, side: THREE.DoubleSide }), sx * 0.655, 1.14, 0); g.rotation.x = Math.PI / 2; g.rotation.y = sx > 0 ? 0 : Math.PI; });
-  add(new THREE.CylinderGeometry(0.022, 0.022, 0.32, 8), zincM, 0.66, 0.99, 0.1);
-  const elb = add(new THREE.CylinderGeometry(0.022, 0.022, 0.12, 8), zincM, 0.7, 0.81, 0.1); elb.rotation.z = 0.6;
-  add(new THREE.CylinderGeometry(0.022, 0.022, 1.0, 8), zincM, -0.66, 0.6, -0.3); // Fallrohr hinten auf der anderen Seite
-}
+// Der Schuppen selbst entsteht in 60b-schuppen.js aus dem Baukasten (GARD.shed.kit)
 // Topf mit Pflanze neben der Tür
 const potG = new THREE.Group(); { const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.055, 0.12, 12), lam(0xb8643c)); pot.position.y = 0.06; potG.add(pot); const bush = new THREE.Mesh(new THREE.IcosahedronGeometry(0.1, 0), new THREE.MeshPhongMaterial({ color: 0x5f8f4e, flatShading: true, shininess: 0 })); bush.position.y = 0.19; potG.add(bush); potG.position.set(-0.48, 0, 0.5); shedG.add(potG); }
 // Nisthilfe für Mauerbienen am Schuppen: Kasten mit hohlen Stängeln
@@ -313,11 +283,11 @@ const placeProps = () => {
   dropTrees3(); GARD.trees.forEach((t) => buildTree3(t, groupsAt(t, st.day)));
   heap.position.set(GARD.heap.x, 0.325, GARD.heap.z);
   heap2.visible = !!GARD.heap2; if (GARD.heap2) heap2.position.set(GARD.heap2.x, 0.325, GARD.heap2.z);
-  SHED.x = GARD.shed.x; SHED.z = GARD.shed.z; BARREL.x = SHED.x + 0.82; BARREL.z = SHED.z + 0.1;
+  SHED.x = GARD.shed.x; SHED.z = GARD.shed.z; BARREL.x = SHED.x + SHED.w / 2 + 0.32; BARREL.z = SHED.z + 0.1;
   shedG.position.set(SHED.x, 0, SHED.z); barrel.position.set(BARREL.x, 0.4, BARREL.z); barrelTop.position.set(BARREL.x, 0.79, BARREL.z);
   BARREL2.x = BARREL.x; BARREL2.z = SHED.z - 0.46; [barrel2, barrelTop2, hose2].forEach((o) => { o.visible = !!GARD.tank2; });
   barrel2.position.set(BARREL2.x, 0.4, BARREL2.z); barrelTop2.position.set(BARREL2.x, 0.79, BARREL2.z); hose2.position.set(BARREL.x + 0.2, 0.12, (BARREL.z + BARREL2.z) / 2);
-  FADERS[2].c.set(BARREL.x, 0.4, BARREL.z); FADERS[3].c.set(SHED.x, 1.0, SHED.z); hotelM.visible = !!GARD.hotel; hotelM.position.set(SHED.x - 0.3, 0.95, SHED.z + 0.42);
+  FADERS[2].c.set(BARREL.x, 0.4, BARREL.z); FADERS[3].c.set(SHED.x, 1.0, SHED.z); hotelM.visible = !!GARD.hotel; hotelM.position.set(SHED.x - 0.3 * SHED.w, SHED.h - 0.2, SHED.z + SHED.d / 2 + 0.02);
 };
 // Garten neu aufbauen (nach Bearbeiten, Laden, Zurücksetzen)
 const rebuildScene = () => { buildGround(); placeProps(); buildBedMeshes(); buildCellMeshes(); };

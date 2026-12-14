@@ -33,7 +33,9 @@ const sanGard = () => {
   g.name = g.name != null ? cleanTxt(g.name, 40) : undefined;
   g.loc = typeof g.loc === 'string' && /^[a-z]{2,12}$/.test(g.loc) ? g.loc : 'ulm';
   g.lawn = { w: fin(g.lawn && g.lawn.w, 3, 20, d.lawn.w), d: fin(g.lawn && g.lawn.d, 3, 20, d.lawn.d) };
+  const kit0 = g.shed && g.shed.kit;
   ['shed', 'heap'].forEach((k) => { const o = g[k] || d[k]; g[k] = { x: fin(o.x, -10, 10, d[k].x), z: fin(o.z, -10, 10, d[k].z) }; });
+  if (kit0) g.shed.kit = sanKit(kit0);
   if (g.heap2 && typeof g.heap2 === 'object') g.heap2 = { x: fin(g.heap2.x, -10, 10, d.heap2.x), z: fin(g.heap2.z, -10, 10, d.heap2.z) }; else delete g.heap2; // zweite Kompostkiste
   sanTrees(g);
   g.pile = !!g.pile;
@@ -47,6 +49,7 @@ const sanGard = () => {
   // Teich (42-teich.js): Lage, Größe, Art und seit wann
   { const p = g.pond; g.pond = p && typeof p === 'object' ? { x: fin(p.x, -10, 10, 0), z: fin(p.z, -10, 10, 0), size: ['klein', 'mittel', 'gross'].includes(p.size) ? p.size : 'mittel', kind: p.kind === 'fisch' ? 'fisch' : 'natur', y: Math.round(fin(p.y, 2000, 2200, 2026)), d: Math.round(fin(p.d, 1, 366, 1)), ky: Math.round(fin(p.ky, 2000, 2200, fin(p.y, 2000, 2200, 2026))), kd: Math.round(fin(p.kd, 1, 366, fin(p.d, 1, 366, 1))), fountain: !!p.fountain } : null; }
   { const seen = {}; g.hedges = (Array.isArray(g.hedges) ? g.hedges : []).filter((H) => H && ['N', 'W', 'O', 'S'].includes(H.s) && !seen[H.s] && (seen[H.s] = 1)).map((H) => ({ s: H.s, k: ['wild', 'hainbuche', 'liguster'].includes(H.k) ? H.k : 'wild', y: Math.round(fin(H.y, 2000, 2200, 2026)), d: Math.round(fin(H.d, 1, 366, 1)) })); if (!g.hedges.length) delete g.hedges; }
+  if (g.power) g.power = sanPower(g.power);
   g.bath = g.bath && typeof g.bath === 'object' ? { x: fin(g.bath.x, -10, 10, 0), z: fin(g.bath.z, -10, 10, 0) } : null;
   g.dogCorner = g.dog && g.dogCorner && typeof g.dogCorner === 'object' ? { x: fin(g.dogCorner.x, -10, 10, 0), z: fin(g.dogCorner.z, -10, 10, 0) } : null;
   g.scare = g.scare && typeof g.scare === 'object' ? { x: fin(g.scare.x, -10, 10, 0), z: fin(g.scare.z, -10, 10, 0), y: Math.round(fin(g.scare.y, 2000, 2200, 2026)), d: Math.round(fin(g.scare.d, 1, 366, 100)), hat: Math.round(fin(g.scare.hat, 0, 3, 0)), coat: Math.round(fin(g.scare.coat, 0, 3, 0)) } : null;

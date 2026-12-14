@@ -20,7 +20,7 @@ Die Reihenfolge folgt einer Regel: Zuerst wird repariert, was das Spielen stört
 | 3 | Mehr Kulturen und der Grasschnitt-Kreislauf | mittel | umgesetzt, weitere Kulturen offen |
 | 4 | Katzen, Hund, Schäden, Vogelscheuche (`08`, Punkt 5) | groß | umgesetzt, Ameisen offen |
 | 5 | Arbeit sichtbar machen und Baumkronen neu (`08`, Punkt 6) | mittel | umgesetzt |
-| 6 | Planungsrunde Gartenelemente: Teich, Schuppen-Baukasten, Ausbaustufen | groß | Teich, Hecke, Wasserschale umgesetzt; Schuppen-Baukasten, Ausbau, Strom offen |
+| 6 | Planungsrunde Gartenelemente: Teich, Schuppen-Baukasten, Ausbaustufen | groß | Teich, Hecke, Wasserschale, Schuppen-Baukasten, Strom umgesetzt; Ausbaustufen (6.4) offen |
 | 7 | Weitere Regionen | groß | offen |
 | laufend | Daten prüfen (NABU, DüV) | klein | offen |
 
@@ -212,6 +212,14 @@ Antippen des Schuppens öffnet einen Baukasten mit Vorschau, aufgebaut wie das C
 - Solarmodule auf dem Dach, sichtbar und mit Wirkung (6.5).
 - Gespeichert in `GARD` und sofort im Garten zu sehen. Die Dachfläche für die Regentonne richtet sich nach Form und Größe.
 
+**Stand (umgesetzt):** „Schuppen gestalten“ im Schuppenmenü und im Gartenbau öffnet den Baukasten (`28-schuppen.js` Modell, `60b-schuppen.js` Bild, `85g-baukasten.js` Dialog). Links dreht sich eine 3D-Vorschau mit Tonne, rechts gibt es die Bereiche Form, Dach, Tür und Fenster sowie Farben. Jede Wahl gilt sofort und wird gespeichert.
+- Größen: klein (2,4 × 1,9 m), mittel (3 × 2,4 m, wie bisher) und groß (3,9 × 3 m). Der Schuppen ist im Bild etwa auf ein Drittel verkleinert. Eine Größe ist gesperrt, wenn neben dem Schuppen samt Tonne kein Platz ist.
+- Wände: Holz, Blech oder Mauerwerk. Dächer: Flach-, Pult- (nach Süden geneigt) oder Satteldach (Flächen nach Osten und Westen). Eindeckung: Wellblech, Trapezblech, Holzschindeln, Bitumenschindeln oder Faserzementplatten. Dazu einfache oder Doppeltür, Fenster kein, klein oder groß, und Farben für Wand, Dach, Tür und Rahmen.
+- Regenrinne und Fallrohr folgen der Dachform: beim Pultdach vorn, sonst an der Tonnenseite.
+- **Folge im Modell**: Für die Tonne zählt die Grundfläche des Daches mit Überstand (klein 6, mittel 9, groß 14 m²), nicht die Neigung. Der Abflussbeiwert hängt an der Eindeckung: Blech 0,95, Bitumen und Faserzement 0,9, Holzschindeln 0,8. Der Standardschuppen rechnet wie vorher mit 9 m² × 0,9.
+- Solarmodule: zwei bis vier Plätze je nach Größe, sichtbar auf dem Dach. Ihren Ertrag rechnet 6.5.
+- Offen: Schatten des Schuppens im Lichtmodell, Schuppen versetzen.
+
 ### 6.4 Ausbaustufen für Schuppen und Regentonne
 - Schuppen: mehr Werkzeug, eine Werkbank (Vogelscheuche und Nistkasten bauen), ein Regal für Saatgut und Reiser.
 - Regentonne: größere Tonne, zweite Tonne (gibt es schon), Pumpe mit Schlauch (Gießen ohne Laufen, braucht Strom aus 6.3).
@@ -247,6 +255,19 @@ Verbraucher, jeder mit einer echten Wirkung:
 - Vorher prüfen: Wie dunkel wird der Garten abends heute? Gibt es keine richtige Dämmerung im Bild, braucht die Lichterkette zuerst einen Abend (Himmel, Licht, Schatten).
 
 Was bewusst fehlt: Ein Mähroboter. Das Mähen von Hand ist ein eigener schöner Handgriff im Spiel.
+
+**Stand (umgesetzt):** Modell in `46-strom.js`, Verbraucher in `28-schuppen.js`, Stromkarte, Abend, Lichterkette und Springbrunnen in `85h-strom.js`. Die Stromkarte ist über das Schuppenmenü („Strom und Akku“) und den Gartenbau erreichbar. Ohne Module verweist sie auf den Baukasten.
+- **Ertrag**: Jedes Modul hat 400 Wp. Die Monatswerte je kWp liegen in der Größenordnung von PVGIS für Süddeutschland, rund 1 150 kWh je kWp im Jahr. Die Wetterfolge kommt aus dem Modellwetter: Regentage sind trüb, der Monatsmittelwert bleibt gleich. Die Ausrichtung zählt (Pultdach nach Süden 1,0, Flachdach aufgeständert 0,95, Satteldach Ost-West 0,82). Schatten von Bäumen und Hecken auf dem Dach wird nach Sonnenhöhe gewichtet. Zwei Module auf dem Pultdach liefern im Juni etwa 4,2 kWh am Tag, im Dezember 0,7 kWh, im Jahr rund 950 kWh. **Offen:** PVGIS war aus der Entwicklungsumgebung nicht erreichbar; die Monatswerte müssen noch abgeglichen werden.
+- **Akku** 1 kWh mit 10 % Verlust. Tagsüber versorgt das Dach die Tagverbraucher in der gewählten Reihenfolge, der Überschuss lädt den Akku, der Rest verfällt. Abends kommt alles aus dem Akku. Die Karte zeigt den Tag (erzeugt, Akku am Abend, verfallen), Monatsbalken für erzeugt und gebraucht und je Verbraucher, ob er heute versorgt ist. Die Reihenfolge stellt man mit ▲▼ um, jeder Verbraucher lässt sich ein- und ausschalten.
+- **Verbraucher mit Wirkung im Modell:**
+  - Tropfschlauch (April bis Anfang Oktober): gießt durstige Beete aus der Tonne mit etwa einem Fünftel weniger Wasser. Fehlt Wasser, springt der Regner aus der Leitung ein.
+  - Springbrunnen: läuft, wenn er Strom hat, und bremst dann die Algen. Im Teich steigt ein kleiner Strahl.
+  - Heizmatte und Pflanzenlampe: an Fensterbanktagen 0,7 kWh. Bekommen die Jungpflanzen an mindestens 80 % ihrer Tage Strom, leiden sie nach dem Auspflanzen 30 % weniger unter Schnecken (kräftig statt vergeilt).
+  - Pumpe: 0,06 kWh je Gießgang.
+  - Lampe im Schuppen: für 6.4.
+- **Abend im Garten**: Ein Knopf in der Stromkarte hält die Zeit an. Himmel und Licht wechseln zur Dämmerung, die Kamera schwenkt zur Lichterkette, die Vögel schlafen. „Zurück zum Tag“ beendet den Abend, ebenso das Weiterlaufen der Zeit.
+- **Lichterkette** am Schuppen oder vom Schuppen zum nächsten Baum, in warmweiß, kaltweiß oder bunt. Sie leuchtet nur, wenn der Akku sie trägt. Nachtfalter flattern am Licht (warmweiß 2, kaltweiß 6, bunt 5, nur bei warmen Nächten), ab zwei Faltern jagt eine Fledermaus. Mit Zeitschaltuhr brennt sie bis 22 Uhr, sonst bis zum Morgen.
+- Offen: die Wirkung der Nachtfalter auf die Bestäubung im Modell, der Schlauch im Bild der Figur.
 
 ---
 

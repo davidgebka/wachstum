@@ -233,6 +233,15 @@ body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
 .chrEd{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:16px;align-items:start}
 .chrStage{background:var(--soft);border-radius:18px;padding:8px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:8px}
 #chrPrev{width:200px;height:240px}
+#shedPrev{width:250px;height:220px;max-width:100%}
+#eveSky{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(#232c4a 0%,#4a4f78 45%,#c98a6a 100%)}
+#stage.eve #title,#stage.eve #dateLine,#stage.eve .crumbs{color:#f4efe6;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+#eveBtn{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:5}
+.pwrTop{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 8px}.pwrTop div{background:var(--soft);border-radius:14px;padding:8px 10px;display:flex;flex-direction:column}.pwrTop b{font-size:18px}.pwrTop span{font-size:12px;color:var(--mute)}
+.pwrChart{width:100%;max-width:360px;display:block;margin:6px 0 0}.pwrLeg{font-size:12px;color:var(--mute);display:flex;gap:6px;align-items:center;margin-bottom:6px}.pwrLeg i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.pwrList{display:flex;flex-direction:column;gap:6px}.pwrRow{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;background:var(--soft);border-radius:14px;padding:6px 8px}.pwrRow.short{box-shadow:inset 0 0 0 2px #d98a3a}
+.pwrOrd{display:flex;flex-direction:column;gap:2px}.pwrOrd button{border:0;background:var(--panel);border-radius:8px;width:30px;height:24px;font-size:11px;color:var(--ink)}.pwrOrd button:disabled{opacity:.35}
+.pwrTx{display:flex;flex-direction:column;gap:1px;min-width:0}.pwrTx small{font-weight:700;color:var(--mute)}.pwrTx span{font-size:12.5px;color:var(--mute)}
 .chrBtns{display:flex;gap:6px}.chrBtns .btn{height:40px}
 .cseg{display:inline-flex;flex-wrap:wrap;gap:2px;background:var(--soft);border-radius:20px;padding:3px;align-self:flex-start}
 .cseg button{border:0;background:none;height:36px;padding:0 12px;border-radius:18px;font:inherit;font-size:13.5px;font-weight:800;color:var(--mute)}
@@ -1006,6 +1015,67 @@ const sanTrees = (g) => {
   g.hotel = !!g.hotel; // g.nest (Nistkasten, Einzugsjahr) prüft sanGard
 };
 const Y0BASE = 2026;
+// ---------- Schuppen-Baukasten (Roadmap Phase 6.3): Modell ----------
+// GARD.shed = { x, z, kit: { size, wall, roof, cover, door, win, col: { wall, roof, door, frame }, solar } }
+// Der Schuppen ist im Bild etwa auf ein Drittel verkleinert. „mittel“ steht für ein Gartenhaus von 3 × 2,4 m,
+// mit Dachüberstand fängt sein Dach 9 m² Regen auf, wie das Modell schon immer rechnete.
+// Für die Regentonne zählt die Grundfläche des Daches; die Dachform ändert sie nicht, nur wohin das Wasser läuft.
+// Der Abflussbeiwert hängt von der Eindeckung ab: Blech lässt fast alles ablaufen, Holzschindeln saugen etwas auf.
+const SHEDSIZE = {
+  klein: { n: 'klein', w: 0.8, d: 0.65, h: 1.0, real: '2,4 × 1,9 m', area: 6 },
+  mittel: { n: 'mittel', w: 1.0, d: 0.8, h: 1.15, real: '3 × 2,4 m', area: 9 },
+  gross: { n: 'groß', w: 1.3, d: 1.0, h: 1.25, real: '3,9 × 3 m', area: 14 }
+};
+const SHEDWALL = { holz: 'Holz', blech: 'Blech', stein: 'Mauerwerk' };
+const SHEDROOF = { flach: 'Flachdach', pult: 'Pultdach', sattel: 'Satteldach' };
+const SHEDCOVER = {
+  well: { n: 'Wellblech', c: '#9aa3a3', run: 0.95 },
+  trapez: { n: 'Trapezblech', c: '#3d4245', run: 0.95 },
+  holz: { n: 'Holzschindeln', c: '#8a6a4a', run: 0.8 },
+  bitumen: { n: 'Bitumenschindeln', c: '#9c5b45', run: 0.9 },
+  faser: { n: 'Faserzementplatten', c: '#8c8f8c', run: 0.9 }
+};
+const SHEDCOL = {
+  wall: [null, '#7a9a6a', '#5d7f9a', '#a8423a', '#e9e1cf', '#4a4a48'],
+  roof: [null, '#9c5b45', '#4c5a48', '#3d3f42', '#8c8f8c', '#7a5a3e'],
+  door: ['#7d5a3c', '#3f6b52', '#2f4f6f', '#a8423a', '#e9e1cf', '#3d3f42'],
+  frame: ['#f1ead8', '#3d3f42', '#7d5a3c', '#3f6b52']
+};
+const KIT0 = () => ({ size: 'mittel', wall: 'holz', roof: 'sattel', cover: 'bitumen', door: 'einfach', win: 'klein', col: { wall: null, roof: null, door: '#7d5a3c', frame: '#f1ead8' }, solar: 0 });
+const okCol = (v, list) => (list.includes(v) ? v : null);
+const sanKit = (k) => {
+  const d = KIT0(); if (!k || typeof k !== 'object') return d;
+  const c = k.col && typeof k.col === 'object' ? k.col : {};
+  return { size: SHEDSIZE[k.size] ? k.size : d.size, wall: SHEDWALL[k.wall] ? k.wall : d.wall, roof: SHEDROOF[k.roof] ? k.roof : d.roof, cover: SHEDCOVER[k.cover] ? k.cover : d.cover,
+    door: k.door === 'doppel' ? 'doppel' : 'einfach', win: ['kein', 'klein', 'gross'].includes(k.win) ? k.win : d.win,
+    col: { wall: okCol(c.wall, SHEDCOL.wall), roof: okCol(c.roof, SHEDCOL.roof), door: okCol(c.door, SHEDCOL.door) || d.col.door, frame: okCol(c.frame, SHEDCOL.frame) || d.col.frame },
+    solar: Math.round(Math.max(0, Math.min(solarMax(k), +k.solar || 0))) };
+};
+const kitOf = () => (GARD.shed && GARD.shed.kit) || KIT0();
+const shedDim = (k) => SHEDSIZE[(k || kitOf()).size] || SHEDSIZE.mittel;
+// Auffangfläche × Abflussbeiwert in m²: so viele Liter je Millimeter Regen laufen in die Tonne
+const roofCatch = (k) => { k = k || kitOf(); return shedDim(k).area * SHEDCOVER[k.cover].run; };
+// Solarmodule: je nach Dachgröße 2 bis 4 Plätze; beim Satteldach nach Osten und Westen
+const solarMax = (k) => (({ klein: 2, mittel: 3, gross: 4 })[(k && k.size) || 'mittel'] || 3);
+
+// ---------- Strom (Roadmap Phase 6.5): Verbraucher und Einstellungen, das Modell steht in 46-strom.js ----------
+// Verbraucher: Bedarf in kWh am Tag, aufgeteilt in Tag und Abend
+const CONS = {
+  vork: { n: 'Heizmatte und Pflanzenlampe', t: 'Für die Vorkultur auf der Fensterbank: 20 W Heizmatte mit Thermostat und 30 W Pflanzenlampe, 14 Stunden am Tag, zusammen etwa 0,7 kWh. Die Jungpflanzen wachsen kräftig und gedrungen statt lang und blass; kräftige Jungpflanzen überstehen Schneckenfraß nach dem Auspflanzen besser.' },
+  pump: { n: 'Pumpe an der Regentonne', t: 'Gießen mit dem Schlauch statt mit der Kanne. Gleiche Wassermenge aus der Tonne, nur bequemer.' },
+  drip: { n: 'Tropfschlauch', t: 'Gießt durstige Beete von selbst aus der Tonne, solange Wasser und Strom da sind. Weil weniger verdunstet, reicht etwa ein Fünftel weniger Wasser als von oben gegossen.' },
+  fountain: { n: 'Springbrunnen im Teich', t: 'Bewegtes Wasser nimmt mehr Sauerstoff auf: weniger Algen an heißen Tagen, und Mücken legen kaum Eier hinein.' },
+  lights: { n: 'Lichterkette', t: 'Leuchtet in der Dämmerung. Licht lockt Nachtfalter an, Fledermäuse jagen dann am Licht. Warmweiß lockt deutlich weniger Insekten an als kaltweiß oder bunt; eine Zeitschaltuhr schont die Nachtfalter.' },
+  lamp: { n: 'Lampe im Schuppen', t: 'Abends an der Werkbank arbeiten.' }
+};
+const PWR0 = () => ({ order: ['vork', 'drip', 'pump', 'fountain', 'lights', 'lamp'], on: { vork: true, drip: false, pump: true, fountain: true, lights: true, lamp: false }, lights: { where: 'schuppen', col: 'warm', timer: true } });
+const sanPower = (o) => {
+  const d = PWR0(); if (!o || typeof o !== 'object') return d;
+  const ord = Array.isArray(o.order) ? o.order.filter((k, i, a) => CONS[k] && a.indexOf(k) === i) : []; Object.keys(CONS).forEach((k) => { if (!ord.includes(k)) ord.push(k); });
+  const on = {}; Object.keys(CONS).forEach((k) => { on[k] = o.on && o.on[k] != null ? !!o.on[k] : d.on[k]; });
+  const L = o.lights || {};
+  return { order: ord, on, lights: { where: ['schuppen', 'baum'].includes(L.where) ? L.where : 'schuppen', col: ['warm', 'kalt', 'bunt'].includes(L.col) ? L.col : 'warm', timer: L.timer !== false } };
+};
 // ---------- Garten und Beete ----------
 // Der Garten ist ein Datensatz (GARD): Rasenfläche, Standort, Obstbäume, Schuppen, Kompost und Beete mit ihren Feldern.
 // Daraus entstehen BEDS und cells; Bearbeiten ändert GARD und baut neu.
@@ -1041,7 +1111,9 @@ const sanGard = () => {
   g.name = g.name != null ? cleanTxt(g.name, 40) : undefined;
   g.loc = typeof g.loc === 'string' && /^[a-z]{2,12}$/.test(g.loc) ? g.loc : 'ulm';
   g.lawn = { w: fin(g.lawn && g.lawn.w, 3, 20, d.lawn.w), d: fin(g.lawn && g.lawn.d, 3, 20, d.lawn.d) };
+  const kit0 = g.shed && g.shed.kit;
   ['shed', 'heap'].forEach((k) => { const o = g[k] || d[k]; g[k] = { x: fin(o.x, -10, 10, d[k].x), z: fin(o.z, -10, 10, d[k].z) }; });
+  if (kit0) g.shed.kit = sanKit(kit0);
   if (g.heap2 && typeof g.heap2 === 'object') g.heap2 = { x: fin(g.heap2.x, -10, 10, d.heap2.x), z: fin(g.heap2.z, -10, 10, d.heap2.z) }; else delete g.heap2; // zweite Kompostkiste
   sanTrees(g);
   g.pile = !!g.pile;
@@ -1055,6 +1127,7 @@ const sanGard = () => {
   // Teich (42-teich.js): Lage, Größe, Art und seit wann
   { const p = g.pond; g.pond = p && typeof p === 'object' ? { x: fin(p.x, -10, 10, 0), z: fin(p.z, -10, 10, 0), size: ['klein', 'mittel', 'gross'].includes(p.size) ? p.size : 'mittel', kind: p.kind === 'fisch' ? 'fisch' : 'natur', y: Math.round(fin(p.y, 2000, 2200, 2026)), d: Math.round(fin(p.d, 1, 366, 1)), ky: Math.round(fin(p.ky, 2000, 2200, fin(p.y, 2000, 2200, 2026))), kd: Math.round(fin(p.kd, 1, 366, fin(p.d, 1, 366, 1))), fountain: !!p.fountain } : null; }
   { const seen = {}; g.hedges = (Array.isArray(g.hedges) ? g.hedges : []).filter((H) => H && ['N', 'W', 'O', 'S'].includes(H.s) && !seen[H.s] && (seen[H.s] = 1)).map((H) => ({ s: H.s, k: ['wild', 'hainbuche', 'liguster'].includes(H.k) ? H.k : 'wild', y: Math.round(fin(H.y, 2000, 2200, 2026)), d: Math.round(fin(H.d, 1, 366, 1)) })); if (!g.hedges.length) delete g.hedges; }
+  if (g.power) g.power = sanPower(g.power);
   g.bath = g.bath && typeof g.bath === 'object' ? { x: fin(g.bath.x, -10, 10, 0), z: fin(g.bath.z, -10, 10, 0) } : null;
   g.dogCorner = g.dog && g.dogCorner && typeof g.dogCorner === 'object' ? { x: fin(g.dogCorner.x, -10, 10, 0), z: fin(g.dogCorner.z, -10, 10, 0) } : null;
   g.scare = g.scare && typeof g.scare === 'object' ? { x: fin(g.scare.x, -10, 10, 0), z: fin(g.scare.z, -10, 10, 0), y: Math.round(fin(g.scare.y, 2000, 2200, 2026)), d: Math.round(fin(g.scare.d, 1, 366, 100)), hat: Math.round(fin(g.scare.hat, 0, 3, 0)), coat: Math.round(fin(g.scare.coat, 0, 3, 0)) } : null;
@@ -1353,8 +1426,10 @@ const runSim = (o) => {
   o = o || {};
   TANK = TANK1 * (GARD.tank2 ? 2 : 1);
   treesRun();
+  POWER = powerSim();
   (o.bed != null ? BEDS[o.bed].cells : cells).forEach(pheno);
   const y = st.year, list = o.bed != null ? BEDS[o.bed].cells : cells, beds = o.bed != null ? [BEDS[o.bed]] : BEDS, dry = !!o.dry, n = list.length, idx = new Map(list.map((c, q) => [c, q]));
+  const VK = new Set(); list.forEach((c) => c.plan.forEach((p) => { if (vorkOk(p)) VK.add(p); })); // Jungpflanzen unter der Lampe gezogen
   const NB = list.map((c) => c.nb.map(([oc, di]) => [idx.get(oc), di]).filter((r) => r[0] != null)), NB1 = NB.map((a) => a.filter((r) => r[1] < 1.2).map((r) => r[0]));
   // Reststickstoff aus dem Vorjahr: ein Teil geht über den Winter mit dem Sickerwasser verloren. Mit Laub oder Kompost
   // abgedeckte leere Felder halten etwa ein Drittel mehr davon (weniger Auswaschung, Bodenleben bleibt aktiv; Größenordnung).
@@ -1389,7 +1464,7 @@ const runSim = (o) => {
     // Krautfäule nach Hutton: Nacht ≥ 10 °C und ≥ 6 Stunden mit rF ≥ 90 %; zwei solche Tage hintereinander = Infektionsgefahr
     const tn = WX.tmin[d], hutton = tn >= 10 && WX.hum[d] >= 6, wet = WX.hum[d] >= 6 && tn >= 8 && tx <= 30;
     kp = kp * 0.5 + (hutton && d >= 165 ? 1 : 0); sp = sp * 0.85 + (rain >= 2 && tx < 27 && d >= 90 && d <= 260 ? 1 : 0);
-    if (d >= tEmpty) tank = 0; else tank = Math.min(capAt(d), tank + rain * ROOF * 0.9);
+    if (d >= tEmpty) tank = 0; else tank = Math.min(capAt(d), tank + rain * roofCatch());
     if (crackD === 999 && d >= 300 && d < tEmpty && tn <= -7 && tank > 0.5 * TANK) { crackD = crackNew = d; tank = Math.min(tank, capAt(d)); }
     (cmp[d] || []).forEach((e) => { const b = BEDS.find((x) => x.id === e.b); if (b) b.cells.forEach((c) => { const q = idx.get(c); if (q != null) pool[q] += 6; }); });
     // Grasschnitt als Mulch: frisch etwa 0,5 % N; eine dünne Schicht (2–3 cm) hält etwa vier Wochen, bremst die Verdunstung wie Stroh
@@ -1402,10 +1477,16 @@ const runSim = (o) => {
     if (twat[d]) { const ft = Math.min(tank, twat[d]); tank -= ft; fromSum += ft; tapSum += twat[d] - ft; }
     // Baumwurzeln ziehen Wasser und etwas Stickstoff aus Feldern in ihrer Reichweite
     for (let q = 0; q < n; q++) { const tr = TRT[q]; for (let u = 0; u < tr.length; u++) { const lf = tr[u][1][d]; if (lf <= 0) continue; W[q] = Math.max(0, W[q] - et0 * 0.3 * tr[u][0] * lf); if (d >= 100 && d <= 250) N[q] = Math.max(0, N[q] - 0.012 * tr[u][0] * lf); } }
-    if (autoWater) beds.forEach((b) => {
+    // Gießautomatik: der Tropfschlauch (mit Strom) nimmt Wasser nur aus der Tonne und braucht etwa ein Fünftel weniger,
+    // weil kaum etwas verdunstet; was die Tonne nicht hergibt, gießt der Regner aus der Leitung (wenn eingeschaltet)
+    const drip = dripOn(d);
+    if (autoWater || drip) beds.forEach((b) => {
       const pl = b.cells.filter((c) => phaseOf(c, d)); if (!pl.length) return;
       let m = 0, lo = 1e9; pl.forEach((c) => { const v = W[idx.get(c)]; m += v; lo = Math.min(lo, v); }); m /= pl.length;
-      if (m < 0.42 * b.wc || lo < 0.3 * b.wc) give(b, Math.max(0.1 * b.wc, 0.85 * b.wc - m));
+      if (!(m < 0.42 * b.wc || lo < 0.3 * b.wc)) return;
+      let mm = Math.max(0.1 * b.wc, 0.85 * b.wc - m);
+      if (drip && tank > 0) { const L = mm * b.cells.length * CELLA * 0.78, ft = Math.min(tank, L), f = ft / L; tank -= ft; fromSum += ft; b.cells.forEach((c) => { const q = idx.get(c); if (q != null) W[q] += mm * f; }); mm *= 1 - f; }
+      if (autoWater && mm > 0.01) give(b, mm);
     });
     // Blattläuse und Nützlinge je Beet: warm und trocken vermehren sich die Läuse, Starkregen spült sie ab; Nützlinge folgen mit Verzug und brauchen Blüten
     if (d >= 90 && d <= 300) {
@@ -1450,7 +1531,7 @@ const runSim = (o) => {
       if (FROSTK[k] && d < 190 && age0(p, d) >= (EMERGE[k] || 0)) { const tn = WX.tmin[d] + (fleeceOn[b.id] != null && d - fleeceOn[b.id] < 5 ? 2.5 : 0); if (tn < 0) dmg[q] = Math.min(1, dmg[q] + FROSTK[k] * Math.min(1, -tn / 2.5) * (age0(p, d) < 45 ? 1 : 0.4)); }
       // Schnecken an Jungpflanzen
       const age = d - p.a;
-      if (age >= 0 && age < 28 && SLUG[k]) { const prot = Math.max(b.collar ? 0.8 : 0, slugOff[b.id] != null && d - slugOff[b.id] < 6 ? 0.65 : 0, st.hedgehog ? 0.3 : 0); dmg[q] = Math.min(1, dmg[q] + 0.012 * sp * SLUG[k] * (1 - prot) * (1 - pondSlug(d)) * (gmUntil[b.id] >= d ? 1.3 : 1)); } // unter Grasmulch verstecken sich Schnecken
+      if (age >= 0 && age < 28 && SLUG[k]) { const prot = Math.max(b.collar ? 0.8 : 0, slugOff[b.id] != null && d - slugOff[b.id] < 6 ? 0.65 : 0, st.hedgehog ? 0.3 : 0); dmg[q] = Math.min(1, dmg[q] + 0.012 * sp * SLUG[k] * (1 - prot) * (1 - pondSlug(d)) * (VK.has(p) ? 0.7 : 1) * (gmUntil[b.id] >= d ? 1.3 : 1)); } // unter Grasmulch verstecken sich Schnecken
       // die Katze hat die frische Saat aufgescharrt
       if (SOWN[k] && age < CATSEED && dug.has(c.k + '|' + d)) dmg[q] = Math.min(1, dmg[q] + 0.3);
       if (ddug.has(c.k + '|' + d)) dmg[q] = Math.min(1, dmg[q] + 0.4); // der Hund gräbt die Pflanze halb aus
@@ -1610,7 +1691,7 @@ const pondSim = () => {
   const feeds = actsOf('fishfeed', 'pond', st.year).map((e) => e.d); let v = 0;
   for (let d = 1; d <= 366; d++) {
     const live = st.year > p.y || d >= p.d, f7 = feeds.filter((x) => x <= d && d - x < 7).length, hot = WX.tmax[d] > 25 ? 1 : WX.tmax[d] > 20 ? 0.4 : 0;
-    v = !live ? 0 : Math.max(0, Math.min(1, v * 0.93 + 0.03 * Math.max(0, f7 - 3) + 0.012 * hot * (p.kind === 'fisch' ? 1 : 0.4) * (f7 > 3 || p.kind === 'fisch' ? 1 : 0.3) - (p.fountain ? 0.015 : 0)));
+    v = !live ? 0 : Math.max(0, Math.min(1, v * 0.93 + 0.03 * Math.max(0, f7 - 3) + 0.012 * hot * (p.kind === 'fisch' ? 1 : 0.4) * (f7 > 3 || p.kind === 'fisch' ? 1 : 0.3) - (fountainOn(d) ? 0.015 : 0)));
     a[d] = v;
   }
   return a;
@@ -2047,6 +2128,84 @@ const treeCan = (t, tr, o, d) => {
   }
   return '';
 };
+// ---------- Strom vom Schuppendach (Roadmap Phase 6.5): Modell ----------
+// Ertrag je Tag = Modulleistung × Monatsertrag je kWp × Wetter × Ausrichtung × Schatten.
+// Monatsertrag: Größenordnung für Süddeutschland nach dem PVGIS-Rechner der EU (Module optimal geneigt, mit
+// Verlusten; rund 1 150 kWh je kWp und Jahr). PVGIS war aus der Entwicklungsumgebung nicht erreichbar, die Werte
+// sind gerundete Erfahrungswerte und gehören noch mit PVGIS für den Standort abgeglichen.
+// Ein Modul hat 400 Wp. Zwei Module bringen im Juni gut 4 kWh am Tag, im Dezember etwa 0,7 kWh.
+// Akku 1 kWh (Lade- und Entladeverluste zusammen 10 %). Tagsüber versorgt das Dach die Tagverbraucher in der
+// gewählten Reihenfolge, der Überschuss lädt den Akku, der Rest verfällt. Abends kommt alles aus dem Akku.
+const PVM = [1.3, 2.2, 3.2, 4.4, 4.9, 5.2, 5.3, 4.7, 3.6, 2.3, 1.3, 0.9]; // kWh je kWp und Tag, Januar bis Dezember
+const PVKWP = 0.4, BATT = 1.0;
+const PVDIR = { pult: [1.0, 'nach Süden geneigt'], flach: [0.95, 'flach aufgeständert'], sattel: [0.82, 'nach Osten und Westen'] };
+const pwrOf = () => GARD.power || PWR0();
+const solarN = () => ((GARD.shed && GARD.shed.kit) ? GARD.shed.kit.solar || 0 : 0);
+// Sonnenuntergang (Stunde, Ortszeit) am Tag d
+const sunsetH = (d) => { for (let h = 23; h > 12; h -= 0.25) if (sunAt(d, h).el > 0) return h; return 16; };
+const sunriseH = (d) => { for (let h = 2; h < 12; h += 0.25) if (sunAt(d, h).el > 0) return h; return 8; };
+// Bedarf eines Verbrauchers am Tag d: [Tag, Abend] in kWh
+const lightHours = (d) => { const L = pwrOf().lights, ss = sunsetH(d) + 0.5; return L.timer ? Math.max(1, 22 - ss) : 24 - ss + sunriseH(d) - 0.5; };
+// Tage mit Vorkultur auf der Fensterbank (wie sillNow in 87-vorkultur.js, das beim ersten Rechnen noch nicht geladen ist)
+let SILL = new Uint8Array(367);
+const sillDays = () => { const a = new Uint8Array(367); cells.forEach((c) => c.plan.forEach((p) => { if (!PRE[p.k] || isPerennial(p.k)) return; const s = p.a - PRE[p.k]; if (s < 1) return; for (let d = s; d < p.a && d <= 366; d++) a[d] = 1; })); return a; };
+const consNeed = (k, d, wat) => {
+  const P = pwrOf(); if (!P.on[k]) return [0, 0];
+  if (k === 'vork') return SILL[d] ? [0.45, 0.25] : [0, 0];
+  if (k === 'pump') return [0.06 * (wat[d] || 0), 0];
+  if (k === 'drip') return d >= 100 && d <= 280 ? [0.05, 0] : [0, 0];
+  if (k === 'fountain') return GARD.pond && d >= 100 && d <= 290 ? [0.3, 0] : [0, 0];
+  if (k === 'lights') return [0, (P.lights.col === 'bunt' ? 0.006 : 0.004) * lightHours(d)];
+  if (k === 'lamp') return [0, 0.02];
+  return [0, 0];
+};
+// Anteil der Sonne, der das Dach erreicht (Bäume und Hecken werfen Schatten), je Lichttag gewichtet nach Sonnenhöhe
+const roofShade = (d) => {
+  const k = kitOf(), S = shedDim(k), px = GARD.shed.x, pz = GARD.shed.z, py = S.h + 0.25, sun = sunSamples(d), TL = treeAt(d), HS = hedgeAt(st.year, d);
+  let all = 0, lit = 0;
+  sun.forEach(([, , sx, sy, sz]) => { all += sy; for (let u = 0; u < TL.length; u++) { const tr = TL[u], rr = tr[3]; if (rr <= 0) continue; const cx = tr[0] - px, cy = tr[2] - py, cz = tr[1] - pz, t = cx * sx + cy * sy + cz * sz; if (t > 0 && cx * cx + cy * cy + cz * cz - t * t < rr * rr) return; } if (HS.length && hedgeHit(HS, px, py, pz, sx, sy, sz)) return; lit += sy; });
+  return all ? lit / all : 1;
+};
+// Wetterfaktor je Tag (Regen = trüb), je Monat auf den Mittelwert 1 gebracht
+const pvWeather = () => {
+  const w = new Float32Array(367), mo = monthOf;
+  for (let d = 1; d <= 366; d++) { const r = WX.rain[d], r0 = WX.rain[d - 1] || 0; w[d] = r >= 5 ? 0.3 : r >= 1 ? 0.55 : r0 >= 2 ? 0.8 : 1.15; }
+  const sum = new Float32Array(12), n = new Float32Array(12); for (let d = 1; d <= 366; d++) { sum[mo(d)] += w[d]; n[mo(d)]++; }
+  for (let d = 1; d <= 366; d++) w[d] /= sum[mo(d)] / n[mo(d)] || 1;
+  return w;
+};
+let POWER = null;
+const powerSim = () => {
+  const N = solarN(), y = st.year, P = pwrOf(), keys = P.order;
+  const out = { n: N, gen: new Float32Array(367), soc: new Float32Array(367), spill: new Float32Array(367), shade: new Float32Array(367), need: {}, got: {} };
+  keys.forEach((k) => { out.need[k] = new Float32Array(367); out.got[k] = new Float32Array(367).fill(1); });
+  if (!N) { keys.forEach((k) => out.got[k].fill(0)); return out; }
+  SILL = sillDays();
+  const wat = {}; ACTS.forEach((e) => { if (e.t === 'water' && (e.y || Y0) === y) wat[e.d] = (wat[e.d] || 0) + 1; });
+  const w = pvWeather(), dir = (PVDIR[kitOf().roof] || PVDIR.sattel)[0], kwp = N * PVKWP;
+  const shL = {}; LDAYS.forEach((d) => { shL[d] = roofShade(d); });
+  const shAt = (d) => { const f = (d - LDAYS[0]) / 10, i = Math.max(0, Math.min(LDAYS.length - 2, Math.floor(f))), t = Math.max(0, Math.min(1, f - i)); return shL[LDAYS[i]] * (1 - t) + shL[LDAYS[i + 1]] * t; };
+  let soc = BATT * 0.5;
+  for (let d = 1; d <= 366; d++) {
+    const sh = shAt(d), g = kwp * PVM[monthOf(d)] * w[d] * dir * sh; out.gen[d] = g; out.shade[d] = sh;
+    let pool = g; const need = {}; keys.forEach((k) => { need[k] = consNeed(k, d, wat); out.need[k][d] = need[k][0] + need[k][1]; });
+    const take = (k, amt, fromPool) => { if (amt <= 0) return 1; let a = amt; if (fromPool) { const u = Math.min(pool, a); pool -= u; a -= u; } const b = Math.min(soc, a); soc -= b; a -= b; return 1 - a / amt; };
+    const gotD = {}; keys.forEach((k) => { gotD[k] = take(k, need[k][0], true); });
+    const room = BATT - soc, ch = Math.min(room, pool * 0.9); soc += ch; out.spill[d] = Math.max(0, pool - ch / 0.9);
+    keys.forEach((k) => { const e = take(k, need[k][1], false), tot = need[k][0] + need[k][1]; out.got[k][d] = tot > 0 ? (need[k][0] * gotD[k] + need[k][1] * e) / tot : 1; });
+    out.soc[d] = soc;
+  }
+  return out;
+};
+// Läuft der Verbraucher heute (eingeschaltet, Module da, Bedarf gedeckt)?
+const powOk = (k, d) => !!(POWER && POWER.n && pwrOf().on[k] && POWER.got[k] && POWER.got[k][Math.max(1, Math.min(366, d))] >= 0.95);
+const fountainOn = (d) => !!GARD.pond && d >= 100 && d <= 290 && powOk('fountain', d);
+const dripOn = (d) => d >= 100 && d <= 280 && powOk('drip', d);
+// Jungpflanzen mit Lampe gezogen: mindestens 80 % der Fensterbanktage mit Strom
+const vorkOk = (p) => {
+  if (!PRE[p.k] || !POWER || !POWER.n || !pwrOf().on.vork) return false; const s = p.a - PRE[p.k]; if (s < 1) return false;
+  let ok = 0, n = 0; for (let d = s; d < p.a; d++) { n++; if (POWER.got.vork[d] >= 0.95) ok++; } return n > 0 && ok / n >= 0.8;
+};
 // ---------- Zustand ----------
 // Figur im Cozy-Modus: nur Aussehen, kein Einfluss auf das Modell
 const CHR = {
@@ -2327,6 +2486,7 @@ const scene = new THREE.Scene();
 const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, -60, 60);
 const hemi = new THREE.HemisphereLight(0xffffff, 0xa89878, 0.62); scene.add(hemi);
 const sunL = new THREE.DirectionalLight(0xfff3dc, 0.5); scene.add(sunL); scene.add(sunL.target);
+let eveK = 0; // Abendstimmung 0–1 (85h-strom.js)
 const lam = (c, o) => new THREE.MeshLambertMaterial(Object.assign({ color: c }, o || {}));
 // Rasen, Wege, Kompass
 const groundG = new THREE.Group(); scene.add(groundG);
@@ -2435,40 +2595,9 @@ const heapMound = new THREE.Mesh(new THREE.SphereGeometry(0.36, 14, 8, 0, Math.P
 // zweite Kiste (falls angelegt): links rottet es, rechts liegt der reife Kompost
 const heap2 = new THREE.Mesh(heap.geometry, heap.material.map((m) => m.clone())); propsG.add(heap2);
 const heapMound2 = new THREE.Mesh(heapMound.geometry, new THREE.MeshLambertMaterial({ color: 0x3a2a1c })); heapMound2.position.set(0, 0.325, 0); heap2.add(heapMound2);
-const SHED = { x: GARD.shed.x, z: GARD.shed.z }, BARREL = { x: GARD.shed.x + 0.82, z: GARD.shed.z + 0.1 };
+const SHED = { x: GARD.shed.x, z: GARD.shed.z, w: 1, d: 0.8, h: 1.15, top: 1.6 }, BARREL = { x: GARD.shed.x + 0.82, z: GARD.shed.z + 0.1 };
 const shedG = new THREE.Group(); shedG.position.set(SHED.x, 0, SHED.z); propsG.add(shedG);
-const shedM = lam(0xffffff, { map: woodT });
-const shedBox = new THREE.Mesh(new THREE.BoxGeometry(1.0, 1.15, 0.8), shedM); shedBox.position.y = 0.575; shedG.add(shedBox);
-const roofS = new THREE.Shape([new THREE.Vector2(-0.62, 0), new THREE.Vector2(0.62, 0), new THREE.Vector2(0, 0.42)]);
-const roofGeo = new THREE.ExtrudeGeometry(roofS, { depth: 0.96, bevelEnabled: false }); roofGeo.translate(0, 1.15, -0.48);
-const roof = new THREE.Mesh(roofGeo, lam(0x9c5b45)); shedG.add(roof);
-const door = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.85, 0.02), lam(0x7d5a3c)); door.position.set(-0.18, 0.43, 0.41); shedG.add(door);
-// Schuppen: Rahmen, Sockel, Tür mit Z-Strebe und Griff, Fenster, Dachkanten, Regenrinne mit Fallrohr zur Tonne
-{ const add = (geo, m, x, y, z, ry) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); if (ry) o.rotation.y = ry; shedG.add(o); return o; };
-  const trimM = lam(0xd8c4a0), darkM = lam(0x5e4430), stoneM = lam(0x9a968c), zincM = lam(0x9aa3a3), glassM = lam(0x9cc4cf), frameM = lam(0xf1ead8);
-  add(new THREE.BoxGeometry(1.06, 0.07, 0.86), stoneM, 0, 0.035, 0); // Sockel
-  [[-0.5, -0.4], [0.5, -0.4], [-0.5, 0.4], [0.5, 0.4]].forEach(([x, z]) => add(new THREE.BoxGeometry(0.06, 1.12, 0.06), trimM, x, 0.6, z)); // Eckbretter
-  // Tür: Rahmen, zwei Querriegel, Strebe, Griff
-  add(new THREE.BoxGeometry(0.48, 0.05, 0.03), trimM, -0.18, 0.875, 0.41); add(new THREE.BoxGeometry(0.04, 0.85, 0.03), trimM, -0.4, 0.43, 0.41); add(new THREE.BoxGeometry(0.04, 0.85, 0.03), trimM, 0.04, 0.43, 0.41);
-  [0.2, 0.68].forEach((y) => add(new THREE.BoxGeometry(0.36, 0.06, 0.015), darkM, -0.18, y, 0.425));
-  const br = add(new THREE.BoxGeometry(0.05, 0.56, 0.015), darkM, -0.18, 0.44, 0.425); br.rotation.z = -0.62;
-  add(new THREE.SphereGeometry(0.022, 8, 6), lam(0x2f2f2f), -0.03, 0.45, 0.44);
-  // Fenster an der Tonnenseite, oberhalb der Tonne
-  add(new THREE.BoxGeometry(0.02, 0.24, 0.32), frameM, 0.505, 0.95, -0.2); add(new THREE.BoxGeometry(0.02, 0.19, 0.27), glassM, 0.512, 0.95, -0.2);
-  add(new THREE.BoxGeometry(0.015, 0.19, 0.02), frameM, 0.52, 0.95, -0.2); add(new THREE.BoxGeometry(0.015, 0.02, 0.27), frameM, 0.52, 0.95, -0.2);
-  add(new THREE.BoxGeometry(0.06, 0.03, 0.36), trimM, 0.52, 0.825, -0.2);
-  // Dach: Windbretter an den Giebeln, First, Ziegelreihen
-  const sl = Math.hypot(0.62, 0.42), ang = Math.atan2(0.42, 0.62);
-  [-1, 1].forEach((sx) => { [-0.49, 0.49].forEach((z) => { const o = add(new THREE.BoxGeometry(sl + 0.04, 0.05, 0.025), trimM, sx * 0.31, 1.15 + 0.21 + 0.015, z); o.rotation.z = -sx * ang; });
-    for (let r = 1; r <= 3; r++) { const t = r / 4, o = add(new THREE.BoxGeometry(0.012, 0.012, 0.97), lam(0x7e4636), sx * 0.62 * (1 - t), 1.15 + 0.42 * t + 0.008, 0); o.rotation.z = -sx * ang; } });
-  add(new THREE.BoxGeometry(0.06, 0.04, 1.0), lam(0x6e3a2c), 0, 1.575, 0);
-  // Regenrinne an beiden Traufen, Fallrohr auf der Tonnenseite
-  const gut = new THREE.CylinderGeometry(0.035, 0.035, 1.0, 10, 1, true, 0, Math.PI);
-  [-1, 1].forEach((sx) => { const g = add(gut, new THREE.MeshLambertMaterial({ color: 0x9aa3a3, side: THREE.DoubleSide }), sx * 0.655, 1.14, 0); g.rotation.x = Math.PI / 2; g.rotation.y = sx > 0 ? 0 : Math.PI; });
-  add(new THREE.CylinderGeometry(0.022, 0.022, 0.32, 8), zincM, 0.66, 0.99, 0.1);
-  const elb = add(new THREE.CylinderGeometry(0.022, 0.022, 0.12, 8), zincM, 0.7, 0.81, 0.1); elb.rotation.z = 0.6;
-  add(new THREE.CylinderGeometry(0.022, 0.022, 1.0, 8), zincM, -0.66, 0.6, -0.3); // Fallrohr hinten auf der anderen Seite
-}
+// Der Schuppen selbst entsteht in 60b-schuppen.js aus dem Baukasten (GARD.shed.kit)
 // Topf mit Pflanze neben der Tür
 const potG = new THREE.Group(); { const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.055, 0.12, 12), lam(0xb8643c)); pot.position.y = 0.06; potG.add(pot); const bush = new THREE.Mesh(new THREE.IcosahedronGeometry(0.1, 0), new THREE.MeshPhongMaterial({ color: 0x5f8f4e, flatShading: true, shininess: 0 })); bush.position.y = 0.19; potG.add(bush); potG.position.set(-0.48, 0, 0.5); shedG.add(potG); }
 // Nisthilfe für Mauerbienen am Schuppen: Kasten mit hohlen Stängeln
@@ -2632,11 +2761,11 @@ const placeProps = () => {
   dropTrees3(); GARD.trees.forEach((t) => buildTree3(t, groupsAt(t, st.day)));
   heap.position.set(GARD.heap.x, 0.325, GARD.heap.z);
   heap2.visible = !!GARD.heap2; if (GARD.heap2) heap2.position.set(GARD.heap2.x, 0.325, GARD.heap2.z);
-  SHED.x = GARD.shed.x; SHED.z = GARD.shed.z; BARREL.x = SHED.x + 0.82; BARREL.z = SHED.z + 0.1;
+  SHED.x = GARD.shed.x; SHED.z = GARD.shed.z; BARREL.x = SHED.x + SHED.w / 2 + 0.32; BARREL.z = SHED.z + 0.1;
   shedG.position.set(SHED.x, 0, SHED.z); barrel.position.set(BARREL.x, 0.4, BARREL.z); barrelTop.position.set(BARREL.x, 0.79, BARREL.z);
   BARREL2.x = BARREL.x; BARREL2.z = SHED.z - 0.46; [barrel2, barrelTop2, hose2].forEach((o) => { o.visible = !!GARD.tank2; });
   barrel2.position.set(BARREL2.x, 0.4, BARREL2.z); barrelTop2.position.set(BARREL2.x, 0.79, BARREL2.z); hose2.position.set(BARREL.x + 0.2, 0.12, (BARREL.z + BARREL2.z) / 2);
-  FADERS[2].c.set(BARREL.x, 0.4, BARREL.z); FADERS[3].c.set(SHED.x, 1.0, SHED.z); hotelM.visible = !!GARD.hotel; hotelM.position.set(SHED.x - 0.3, 0.95, SHED.z + 0.42);
+  FADERS[2].c.set(BARREL.x, 0.4, BARREL.z); FADERS[3].c.set(SHED.x, 1.0, SHED.z); hotelM.visible = !!GARD.hotel; hotelM.position.set(SHED.x - 0.3 * SHED.w, SHED.h - 0.2, SHED.z + SHED.d / 2 + 0.02);
 };
 // Garten neu aufbauen (nach Bearbeiten, Laden, Zurücksetzen)
 const rebuildScene = () => { buildGround(); placeProps(); buildBedMeshes(); buildCellMeshes(); };
@@ -2678,6 +2807,99 @@ const fadeTick = (t, dt) => {
   Object.values(TREES3).forEach((T) => { glide(T); showFade(T, treeMats(T)); });
   FADERS.forEach((F) => { glide(F); showFade(F, F.mats); });
 };
+// ---------- Schuppen aus dem Baukasten (Roadmap Phase 6.3): Bild ----------
+// Baut den Schuppen aus GARD.shed.kit in eine Gruppe: Sockel, Wände (Holz, Blech, Mauerwerk), Tür, Fenster,
+// Dach (Flach-, Pult-, Satteldach) mit Eindeckung, Regenrinne mit Fallrohr zur Tonne und Solarmodule.
+// Dieselbe Funktion baut die Vorschau im Baukasten. Die Tür zeigt nach +z (Süden), die Tonne steht im Osten (+x).
+const shedCv = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
+const SHEDTEX = {
+  blech: shedCv(256, 64, (g, w, h) => { for (let x = 0; x < w; x++) { const v = 200 + 45 * Math.sin(x / w * Math.PI * 2 * 12); g.fillStyle = 'rgb(' + v + ',' + v + ',' + v + ')'; g.fillRect(x, 0, 1, h); } }),
+  stein: shedCv(256, 128, (g, w, h) => { g.fillStyle = '#f2f0ec'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(90,80,70,0.35)'; for (let r = 0; r < 8; r++) { g.fillRect(0, r * 16, w, 2); for (let x = (r % 2) * 16; x < w; x += 32) g.fillRect(x, r * 16, 2, 16); } }),
+  well: shedCv(64, 256, (g, w, h) => { for (let x = 0; x < w; x++) { const v = 190 + 60 * Math.sin(x / w * Math.PI * 2 * 4); g.fillStyle = 'rgb(' + v + ',' + v + ',' + v + ')'; g.fillRect(x, 0, 1, h); } }),
+  trapez: shedCv(64, 256, (g, w, h) => { g.fillStyle = '#e6e6e6'; g.fillRect(0, 0, w, h); g.fillStyle = '#ffffff'; for (let x = 0; x < w; x += 16) g.fillRect(x, 0, 5, h); g.fillStyle = '#b8b8b8'; for (let x = 5; x < w; x += 16) g.fillRect(x, 0, 2, h); }),
+  holz: shedCv(128, 128, (g, w, h) => { g.fillStyle = '#e8e0d6'; g.fillRect(0, 0, w, h); for (let r = 0; r < 8; r++) { g.fillStyle = 'rgba(70,45,25,0.45)'; g.fillRect(0, r * 16 + 14, w, 2); for (let x = (r % 2) * 10; x < w; x += 20) g.fillRect(x, r * 16, 1.5, 16); } }),
+  bitumen: shedCv(128, 128, (g, w, h) => { g.fillStyle = '#efe9e6'; g.fillRect(0, 0, w, h); for (let r = 0; r < 6; r++) { g.fillStyle = 'rgba(60,30,20,0.4)'; g.fillRect(0, r * 21 + 19, w, 2); for (let x = (r % 2) * 16; x < w; x += 32) { g.beginPath(); g.moveTo(x, r * 21 + 21); g.lineTo(x + 3, r * 21 + 12); g.lineTo(x + 6, r * 21 + 21); g.fill(); } } }),
+  faser: shedCv(128, 128, (g, w, h) => { g.fillStyle = '#f0f0ee'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(70,70,70,0.35)'; for (let r = 0; r < 4; r++) g.fillRect(0, r * 32 + 30, w, 2); for (let x = 0; x < w; x += 64) g.fillRect(x, 0, 2, h); }),
+  solar: shedCv(96, 64, (g, w, h) => { g.fillStyle = '#1f3552'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(170,200,230,0.55)'; g.lineWidth = 1.2; for (let x = 0; x <= w; x += 16) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); } for (let y = 0; y <= h; y += 16) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); } })
+};
+// Gruppe leeren: Geometrien, Materialien und kopierte Texturen freigeben (die Vorlagen in SHEDTEX und woodT bleiben)
+const shedFree = (G) => {
+  const keep = Object.values(SHEDTEX).concat([woodT]);
+  G.traverse((o) => { if (!o.userData.own) return; if (o.geometry) o.geometry.dispose(); (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => { if (!m) return; if (m.map && !keep.includes(m.map)) m.map.dispose(); m.dispose(); }); });
+  while (G.children.length) G.remove(G.children[0]);
+};
+// Gruppe neu befüllen; gibt Maße und die Plätze der Solarmodule zurück
+const shedBuild = (G, kit) => {
+  shedFree(G);
+  const S = shedDim(kit), W = S.w, D = S.d, H = S.h, C = SHEDCOVER[kit.cover];
+  const add = (geo, m, x, y, z) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.userData.own = 1; G.add(o); return o; };
+  const box = (w, h, d, m, x, y, z) => add(new THREE.BoxGeometry(w, h, d), m, x, y, z);
+  const trimM = lam(kit.wall === 'blech' ? 0x8a9496 : 0xd8c4a0), darkM = lam(0x5e4430), stoneM = lam(0x9a968c), zincM = lam(0x9aa3a3), glassM = lam(0x9cc4cf), frameM = lam(kit.col.frame), doorM = lam(kit.col.door);
+  // Wände
+  let wallM;
+  if (kit.wall === 'holz') { const t = woodT.clone(); t.needsUpdate = true; t.repeat.set(W, H / 1.15); wallM = lam(kit.col.wall || 0xffffff, { map: t }); }
+  else if (kit.wall === 'blech') { const t = SHEDTEX.blech.clone(); t.needsUpdate = true; t.repeat.set(W * 1.5, 1); wallM = lam(kit.col.wall || 0x8f9aa0, { map: t }); }
+  else { const t = SHEDTEX.stein.clone(); t.needsUpdate = true; t.repeat.set(W * 1.5, H * 1.3); wallM = lam(kit.col.wall || 0xd8cfc0, { map: t }); }
+  box(W + 0.06, 0.07, D + 0.06, stoneM, 0, 0.035, 0);
+  box(W, H, D, wallM, 0, H / 2, 0);
+  if (kit.wall !== 'stein') [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => box(0.06, H - 0.03, 0.06, trimM, sx * W / 2, H / 2 + 0.03, sz * D / 2));
+  // Tür: einfach links, doppelt mittig; Rahmen in Fensterrahmenfarbe
+  const dw = kit.door === 'doppel' ? Math.min(0.62, W - 0.2) : 0.4, dx = kit.door === 'doppel' ? -W * 0.06 : -W * 0.18, dh = Math.min(0.85, H - 0.25), fz = D / 2 + 0.01;
+  box(dw, dh, 0.02, doorM, dx, dh / 2 + 0.01, fz);
+  box(dw + 0.08, 0.05, 0.03, frameM, dx, dh + 0.035, fz); box(0.04, dh, 0.03, frameM, dx - dw / 2 - 0.02, dh / 2 + 0.01, fz); box(0.04, dh, 0.03, frameM, dx + dw / 2 + 0.02, dh / 2 + 0.01, fz);
+  if (kit.door === 'doppel') { box(0.015, dh - 0.02, 0.025, darkM, dx, dh / 2 + 0.01, fz + 0.01); [-1, 1].forEach((s) => add(new THREE.SphereGeometry(0.02, 8, 6), lam(0x2f2f2f), dx + s * 0.05, dh * 0.53, fz + 0.03)); }
+  else { [0.2, 0.68].forEach((y) => box(dw - 0.04, 0.06, 0.015, darkM, dx, y * dh / 0.85, fz + 0.015)); const br = box(0.05, dh * 0.66, 0.015, darkM, dx, dh * 0.52, fz + 0.015); br.rotation.z = -0.62; add(new THREE.SphereGeometry(0.022, 8, 6), lam(0x2f2f2f), dx + dw * 0.37, dh * 0.53, fz + 0.03); }
+  // Fenster an der Tonnenseite (Osten)
+  if (kit.win !== 'kein') { const big = kit.win === 'gross', fh = big ? 0.3 : 0.19, fw = big ? Math.min(0.44, D - 0.2) : 0.27, wy = H - 0.1 - fh / 2, wz = -D * 0.25, ex = W / 2;
+    box(0.02, fh + 0.05, fw + 0.05, frameM, ex + 0.005, wy, wz); box(0.02, fh, fw, glassM, ex + 0.012, wy, wz);
+    box(0.015, fh, 0.02, frameM, ex + 0.02, wy, wz); box(0.015, 0.02, fw, frameM, ex + 0.02, wy, wz); box(0.06, 0.03, fw + 0.09, frameM, ex + 0.02, wy - fh / 2 - 0.03, wz); }
+  // Dach
+  const t = SHEDTEX[kit.cover].clone(); t.needsUpdate = true; const roofM = lam(kit.col.roof || C.c, { map: t }); const solarM = lam(0xffffff, { map: SHEDTEX.solar }), alM = lam(0xc9ced2);
+  const gutM = new THREE.MeshLambertMaterial({ color: 0x9aa3a3, side: THREE.DoubleSide }); gutM.userData = {}; const gut = (len) => new THREE.CylinderGeometry(0.035, 0.035, len, 10, 1, true, 0, Math.PI);
+  const solar = [], gx = W / 2 + 0.155; let top = H + 0.4;
+  const pipe = (x1, y1, z1, x2, y2, z2) => { const v = new THREE.Vector3(x2 - x1, y2 - y1, z2 - z1), L = v.length(); const o = add(new THREE.CylinderGeometry(0.022, 0.022, L + 0.02, 8), zincM, (x1 + x2) / 2, (y1 + y2) / 2, (z1 + z2) / 2); o.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), v.normalize()); return o; };
+  const panel = (x, y, z, rx, rz, ry) => { const p = box(0.26, 0.022, 0.2, [alM, alM, solarM, alM, alM, alM], x, y, z); p.rotation.set(rx || 0, ry || 0, rz || 0); solar.push(p); };
+  if (kit.roof === 'sattel') {
+    const a = W / 2 + 0.12, r = 0.42 * W, sl = Math.hypot(a, r), ang = Math.atan2(r, a);
+    const gs = new THREE.Shape([new THREE.Vector2(-a, 0), new THREE.Vector2(a, 0), new THREE.Vector2(0, r)]); const gg = new THREE.ExtrudeGeometry(gs, { depth: D, bevelEnabled: false }); gg.translate(0, H, -D / 2); add(gg, kit.wall === 'holz' ? lam(kit.col.wall || 0xd9b88a) : wallM, 0, 0, 0);
+    t.repeat.set(1, 1);
+    [-1, 1].forEach((sx) => { const p = box(sl + 0.04, 0.03, D + 0.16, roofM, sx * a / 2, H + r / 2 + 0.015, 0); p.rotation.z = -sx * ang;
+      [-1, 1].forEach((sz) => { const o = box(sl + 0.04, 0.05, 0.025, trimM, sx * a / 2, H + r / 2 + 0.03, sz * (D / 2 + 0.085)); o.rotation.z = -sx * ang; });
+      const g = add(gut(D + 0.2), gutM, sx * (a + 0.035), H - 0.01, 0); g.rotation.x = Math.PI / 2; g.rotation.y = sx > 0 ? 0 : Math.PI; });
+    box(0.06, 0.04, D + 0.2, lam(0x6e3a2c), 0, H + r + 0.025, 0); top = H + r + 0.04;
+    for (let q = 0; q < kit.solar; q++) { const sx = q % 2 ? -1 : 1, k = Math.floor(q / 2), ns = sx > 0 ? Math.ceil(kit.solar / 2) : Math.floor(kit.solar / 2), z = (k - (ns - 1) / 2) * 0.24, u = 0.5; panel(sx * a * (1 - u), H + r * u + 0.04, z, 0, -sx * ang); }
+    add(new THREE.CylinderGeometry(0.022, 0.022, 1.0 * H / 1.15, 8), zincM, -(a + 0.04), H * 0.52, -D * 0.38);
+  } else if (kit.roof === 'pult') {
+    const rp = 0.3 * D + 0.1, lo = 0.04, len = Math.hypot(D + 0.16, rp - lo), ang = Math.atan2(rp - lo, D + 0.16);
+    const ws = new THREE.Shape([new THREE.Vector2(-D / 2, 0), new THREE.Vector2(D / 2, 0), new THREE.Vector2(D / 2, rp), new THREE.Vector2(-D / 2, lo)]); const wg = new THREE.ExtrudeGeometry(ws, { depth: W, bevelEnabled: false }); wg.rotateY(Math.PI / 2); wg.translate(-W / 2, H, 0);
+    // rotateY: Die Form liegt danach in der z-y-Ebene, ihr +x zeigt nach −z (hinten hoch, vorn niedrig)
+    add(wg, kit.wall === 'holz' ? lam(kit.col.wall || 0xd9b88a) : wallM, 0, 0, 0);
+    const p = box(W + 0.16, 0.03, len, roofM, 0, H + (rp + lo) / 2 + 0.02, 0); p.rotation.x = ang;
+    const g = add(gut(W + 0.2), gutM, 0, H + lo - 0.03, D / 2 + 0.11); g.rotation.z = -Math.PI / 2;
+    top = H + rp + 0.03;
+    for (let q = 0; q < kit.solar; q++) { const x = (q - (kit.solar - 1) / 2) * 0.28, u = 0.45; panel(Math.max(-W / 2 + 0.1, Math.min(W / 2 - 0.1, x)), H + lo + (rp - lo) * u + 0.045, D / 2 + 0.08 - (D + 0.16) * u, ang); }
+    pipe(W / 2 + 0.08, H + lo - 0.03, D / 2 + 0.11, W / 2 + 0.08, 0.98, D / 2 + 0.11); pipe(W / 2 + 0.08, 0.98, D / 2 + 0.11, W / 2 + 0.3, 0.84, 0.12);
+  } else {
+    const p = box(W + 0.16, 0.05, D + 0.16, roofM, 0, H + 0.05, 0); p.rotation.z = -0.03; t.repeat.set(1, 1);
+    box(W + 0.18, 0.06, 0.03, trimM, 0, H + 0.07, D / 2 + 0.09); box(W + 0.18, 0.06, 0.03, trimM, 0, H + 0.07, -D / 2 - 0.09);
+    const g = add(gut(D + 0.2), gutM, W / 2 + 0.115, H + 0.01, 0); g.rotation.x = Math.PI / 2;
+    top = H + 0.1;
+    for (let q = 0; q < kit.solar; q++) { const x = (q - (kit.solar - 1) / 2) * 0.27; panel(Math.max(-W / 2 + 0.12, Math.min(W / 2 - 0.12, x)), H + 0.13, 0, 0.45); }
+  }
+  if (kit.roof !== 'pult') { pipe(gx - 0.035, H - 0.02, 0.1, gx - 0.035, 0.86, 0.1); pipe(gx - 0.035, 0.86, 0.1, gx + 0.06, 0.78, 0.1); }
+  G.userData.top = top; G.userData.solar = solar;
+  return { W, D, H, top };
+};
+const shedBody = new THREE.Group(); shedG.add(shedBody);
+const shedApply = () => {
+  const k = kitOf(), r = shedBuild(shedBody, k); Object.assign(SHED, { w: r.W, d: r.D, h: r.H, top: r.top });
+  potG.position.set(-r.W / 2 + 0.02, 0, r.D / 2 + 0.1);
+  FADERS[3].mats = fadeMats(shedG); FADERS[3].fade = 1;
+  return r;
+};
+let shedKey = '';
+const shedTick = () => { const key = JSON.stringify(kitOf()); if (key === shedKey) return; shedKey = key; shedApply(); if (typeof placeProps === 'function') placeProps(); };
+shedTick();
 // ---------- Tiere: Bienen an Blüten, Igel im Laubhaufen (weitere Tiere in 66-getier.js) ----------
 const critG = new THREE.Group(); scene.add(critG);
 const spriteTex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')); const t = new THREE.CanvasTexture(c); return t; };
@@ -3099,7 +3321,7 @@ const chr = new THREE.Mesh(chrGeo, chrM); chr.visible = false; scene.add(chr);
 // ---------- Große Werkzeuge: holt die Figur aus dem Schuppen (die Gießkanne an der Regentonne) ----------
 // Reine Darstellung: die Arbeit ist über CMD schon erledigt, der Gang zum Schuppen ändert nichts an der Rechnung.
 const BIGT = { pond: 'spaten', cover: 'rechen', comp: 'spaten', turn: 'gabel', clear: 'gabel', pile: 'rechen', fleece: 'vlies', roof: 'vlies', nest: 'kasten', water: 'kanne', Tcut: 'leiter', Tpick: 'leiter', Tthin: 'leiter', Tmumien: 'leiter', Tmonilia: 'leiter', Trake: 'rechen', TfleeceT: 'vlies', TwaterT: 'kanne', Thotel: 'kasten', Tnest: 'kasten' };
-const toolSpot = (k) => (k === 'kanne' ? { x: BARREL.x - 0.05, z: BARREL.z + 0.5 } : { x: SHED.x - 0.18, z: SHED.z + 0.9 });
+const toolSpot = (k) => (k === 'kanne' ? { x: BARREL.x - 0.05, z: BARREL.z + 0.5 } : { x: SHED.x - 0.18 * SHED.w, z: SHED.z + SHED.d / 2 + 0.5 });
 const drawTool = (g, k, m) => {
   g.save(); g.translate((CW - 160) / 2, 0); const cx = 80, lean = m === 'lean';
   const line = (x0, y0, x1, y1, w, col) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); };
@@ -3175,7 +3397,7 @@ const blockers = () => {
   const out = [];
   BEDS.forEach((b) => out.push(['r', b.x, b.z, b.w / 2 + 0.12, b.d / 2 + 0.12]));
   GARD.trees.forEach((t) => out.push(['c', t.x, t.z, 0.24])); // Stämme
-  out.push(['r', SHED.x, SHED.z, 0.6, 0.5], ['c', BARREL.x, BARREL.z, 0.36], ...(GARD.tank2 ? [['c', BARREL2.x, BARREL2.z, 0.36]] : []), ['r', GARD.heap.x, GARD.heap.z, 0.52, 0.52]);
+  out.push(['r', SHED.x, SHED.z, SHED.w / 2 + 0.1, SHED.d / 2 + 0.1], ['c', BARREL.x, BARREL.z, 0.36], ...(GARD.tank2 ? [['c', BARREL2.x, BARREL2.z, 0.36]] : []), ['r', GARD.heap.x, GARD.heap.z, 0.52, 0.52]);
   if (GARD.heap2) out.push(['r', GARD.heap2.x, GARD.heap2.z, 0.52, 0.52]);
   if (GARD.pile) out.push(['c', GARD.heap.x + 0.75, GARD.heap.z + 0.05, 0.34]);
   if (GARD.pond) { const [w, d] = pondWD(); out.push(['r', GARD.pond.x, GARD.pond.z, w / 2 + 0.08, d / 2 + 0.08]); }
@@ -3230,7 +3452,7 @@ const walkTo = (x, z, look) => {
   return !!p;
 };
 const figToCell = (c) => walkTo(c.x, c.z, c);
-const figPlace = (c) => { buildGrid(); const q = nearestFree(c ? c.x : SHED.x - 0.18, c ? c.z : SHED.z + 0.9); if (q >= 0) [FIG.x, FIG.z] = gPos(q); FIG.path = []; FIG.look = c || null; };
+const figPlace = (c) => { buildGrid(); const q = nearestFree(c ? c.x : SHED.x - 0.18 * SHED.w, c ? c.z : SHED.z + SHED.d / 2 + 0.5); if (q >= 0) [FIG.x, FIG.z] = gPos(q); FIG.path = []; FIG.look = c || null; };
 // ---------- Arbeit sichtbar: Spaten, Rechen, Gießkanne, Leiter (Roadmap Phase 5.1) ----------
 // Mit großem Werkzeug in der Hand wird aus der allgemeinen Haltung die passende Bewegung; die Rechnung lief vorher über CMD.
 const WORKF = { dig: 260, rake: 200, water: 170 }; // ms je Bild
@@ -3325,7 +3547,7 @@ const figTick = (t, dt) => {
   // nach der gezeigten Arbeit zurück zur vorigen Ansicht
   if (camBack) { if (st.lvl !== 'garden') camBack = null; else if (!moving && !FIG.queue && !FIG.act && !anim) { if (!camBackT) camBackT = t + 900; else if (t > camBackT) { animTo(camBack, 700); camBack = null; camBackT = 0; } } else camBackT = 0; }
   // Kamera folgt sanft, wenn im Garten nah herangezoomt
-  if (moving && st.lvl === 'garden' && !anim && curPPM() > fitGarden() * 1.25) { const k = Math.min(1, dt * 1.8); st.tx += (FIG.x - st.tx) * k; st.tz += (FIG.z - st.tz) * k; applyCam(); }
+  if (moving && !eveOn && st.lvl === 'garden' && !anim && curPPM() > fitGarden() * 1.25) { const k = Math.min(1, dt * 1.8); st.tx += (FIG.x - st.tx) * k; st.tz += (FIG.z - st.tz) * k; applyCam(); }
 };
 // ---------- Sprüche der Figur: zu jeder Handlung zehn Varianten, dazu Gedanken nach Wetter, Jahreszeit und Tieren ----------
 // Reine Darstellung. sayV wählt zufällig und nie zweimal hintereinander denselben Satz.
@@ -3437,7 +3659,7 @@ const refresh = (force, quiet, keepPanel) => {
   treeNow = GARD.trees.map((t) => { buildTree3(t, groupsAt(t, d)); return treeLook3(t, d); }).filter(Boolean);
   // Sonne und Schatten
   const s = sunAt(d, st.sun ? st.hour : 15), v = sunVec(s);
-  sunL.position.copy(v.clone().multiplyScalar(8)); sunL.intensity = s.el > 0 ? 0.5 : 0.1;
+  sunL.position.copy(v.clone().multiplyScalar(8)); sunL.userData.base = s.el > 0 ? 0.5 : 0.1; sunL.intensity = sunL.userData.base * (1 - 0.75 * eveK);
   sunG.visible = st.sun && !quiet;
   if (st.sun) {
     const dm0 = domeOf(), pts = [];
@@ -3712,7 +3934,7 @@ const placeNest = () => {
   nestBox.visible = !!GARD.nest;
   const t = nestTree();
   if (t) { const a = Math.atan2(1, -1), r = Math.min(0.16, 0.035 + 0.009 * t.s.age) + 0.05, y = Math.max(0.6, ulOf(t.art, t.ul).stem * 0.8); nestBox.position.set(t.x + Math.sin(a) * r, y, t.z + Math.cos(a) * r); nestBox.rotation.set(0, a, 0); }
-  else { nestBox.position.set(SHED.x + 0.26, 0.72, SHED.z + 0.47); nestBox.rotation.set(0, 0, 0); }
+  else { nestBox.position.set(SHED.x + 0.26 * SHED.w, 0.72, SHED.z + SHED.d / 2 + 0.07); nestBox.rotation.set(0, 0, 0); }
   const r = nestBox.rotation.y; NEST.nx = Math.sin(r); NEST.nz = Math.cos(r); NEST.x = nestBox.position.x + NEST.nx * 0.09; NEST.y = nestBox.position.y + 0.12; NEST.z = nestBox.position.z + NEST.nz * 0.09;
 };
 // ---------- Futterhaus ----------
@@ -3738,7 +3960,7 @@ const placeFeeder = (d) => {
   feeder.visible = !!GARD.feeder; feedSeed.visible = feedFull(d);
   const t = feedTree();
   if (t) { const a = t === nestTree() ? Math.atan2(-1, 1) : Math.atan2(1, 1), y = Math.max(1.0, ulOf(t.art, t.ul).stem * 0.95); feeder.position.set(t.x + Math.sin(a) * 0.42, y, t.z + Math.cos(a) * 0.42); feedPole.visible = false; feedRope.visible = true; }
-  else { feeder.position.set(SHED.x - 0.6, 1.1, SHED.z + 0.75); feedPole.visible = true; feedRope.visible = false; }
+  else { feeder.position.set(SHED.x - SHED.w / 2 - 0.1, 1.1, SHED.z + SHED.d / 2 + 0.35); feedPole.visible = true; feedRope.visible = false; }
   FEED.x = feeder.position.x; FEED.y = feeder.position.y + 0.035; FEED.z = feeder.position.z;
 };
 const twigG = new THREE.Group(); propsG.add(twigG); let twigKey = '';
@@ -3891,7 +4113,7 @@ const perchFor = (B) => {
 };
 const perchGo = (B, t, wait) => { const q = perchFor(B); flyTo(B, t, q[0], q[1], q[2], (tt) => { B.st = 'perch'; B.at = q[3]; B.next = tt + wait(); }); };
 const perches = () => {
-  const o = [[BARREL.x + 0.12, 0.8, BARREL.z], [SHED.x, 1.57, SHED.z + 0.15], [GARD.heap.x - 0.3, 0.655, GARD.heap.z + 0.41], [GARD.heap.x + 0.3, 0.655, GARD.heap.z + 0.41]];
+  const o = [[BARREL.x + 0.12, 0.8, BARREL.z], [SHED.x, SHED.top, SHED.z + 0.15], [GARD.heap.x - 0.3, 0.655, GARD.heap.z + 0.41], [GARD.heap.x + 0.3, 0.655, GARD.heap.z + 0.41]];
   BEDS.forEach((b) => o.push([b.x + b.w * 0.3, b.h + 0.02, b.z + b.d / 2 + 0.035], [b.x - b.w * 0.35, b.h + 0.02, b.z - b.d / 2 - 0.035]));
   if (GARD.nest) o.push([nestBox.position.x, nestBox.position.y + 0.25, nestBox.position.z]);
   if (GARD.bath) { const d = Math.floor(st.day); if (bathFull(d)) o.push([GARD.bath.x + 0.17, 0.47, GARD.bath.z, 'bath'], [GARD.bath.x - 0.12, 0.47, GARD.bath.z + 0.12, 'bath']); }
@@ -3901,7 +4123,7 @@ const perches = () => {
 const flyTo = (B, t, x, y, z, then) => { const dist = Math.hypot(x - B.x, y - B.y, z - B.z); B.fl = { t0: t, dur: Math.max(500, dist / 1.9 * 1000), x0: B.x, y0: B.y, z0: B.z, x1: x, y1: y, z1: z, then }; B.st = 'fly'; };
 const landSpot = (B, near) => { const s = freeSpot(threats().map(([x, z]) => [x, z]), B.k === 'rotk' ? 0.3 : 1.1, near); return s; };
 const birdActive = (B, d, dd) => {
-  if (st.roots) return false;
+  if (st.roots || eveOn) return false; // abends schlafen die Vögel
   if (B.guest != null) {
     const k = guestsOf(d)[B.guest]; if (!k) return false;
     if (k !== B.k) { B.k = k; B.m.userData.w = BIRD[k].w; B.m.userData.h = BIRD[k].w * 40 / 48; B.st = 'off'; B.fl = null; B.hop = null; }
@@ -4496,6 +4718,8 @@ const CMD = {
   // Teich anlegen, umsetzen (x, z), Art wechseln oder zuschütten (null)
   pond(o) { if (!o) GARD.pond = null; else { const p = GARD.pond, d = today(); GARD.pond = { x: o.x, z: o.z, size: o.size || (p && p.size) || 'mittel', kind: o.kind || (p && p.kind) || 'natur', y: p ? p.y : st.year, d: p ? p.d : d, ky: p && (!o.kind || o.kind === p.kind) ? p.ky : st.year, kd: p && (!o.kind || o.kind === p.kind) ? p.kd : d, fountain: !!(p && p.fountain) }; } applyGarden(false); },
   hedge(side, kind) { const o = (GARD.hedges || []).filter((H) => H.s !== side); if (kind) o.push({ s: side, k: kind, y: st.year, d: today() }); GARD.hedges = o.length ? o : undefined; if (!kind) ACTS = ACTS.filter((e) => !(e.t === 'hedgecut' && e.b === 'h' + side)); applyGarden(false); },
+  power(o) { GARD.power = sanPower(o); resim(); },
+  shedKit(k) { if (k) GARD.shed.kit = sanKit(k); else delete GARD.shed.kit; shedTick(); resim(); },
   bath(o) { GARD.bath = o ? { x: o.x, z: o.z } : null; applyGarden(false); },
   pondKind(kind) { const p = GARD.pond; if (!p || p.kind === kind) return; p.kind = kind; p.ky = st.year; p.kd = today(); resim(); },
   scare(x, z) { if (x == null) GARD.scare = null; else GARD.scare = { x, z, y: st.year, d: today(), hat: GARD.scare ? GARD.scare.hat : 0, coat: GARD.scare ? GARD.scare.coat : 0 }; resim(); },
@@ -5590,7 +5814,7 @@ const heart = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true
 const FX = { net: heart, cover: heart, empty: heart, mend: heart, poop: heart, twigs: heart, nest: heart, water: drop, spray: drop, comp: heart, leaf: heart, slug: heart, fleece: heart, cut: heart, plant: sprout, pile: heart, turn: heart };
 const bedSpot = (b) => ({ x: b.x, z: b.z });
 const heapSpot = () => ({ x: GARD.heap.x, z: GARD.heap.z });
-const shedSpot = () => ({ x: SHED.x - 0.18, z: SHED.z + 0.9 });
+const shedSpot = () => ({ x: SHED.x - 0.18 * SHED.w, z: SHED.z + SHED.d / 2 + 0.5 });
 const pileSpot = () => ({ x: GARD.heap.x + 0.75, z: GARD.heap.z + 0.05 });
 const nestSpot = () => { const t = nestTree(); return t ? { x: t.x + 0.3, z: t.z + 0.3 } : shedSpot(); };
 const pickSay = (kg0, ks) => sayV('pick', (st.lupe ? kg(kg0) + ' kg ' : '') + listK(ks.map(nmK)));
@@ -5833,6 +6057,7 @@ const gardenEditor = () => {
   { const [ry, rd] = realNow(); h += '<button class="switch" data-act="realCal" aria-pressed="' + st.realCal + '"><span>Echter Kalender<br><span class="note">' + (st.realCal ? 'Heute ist der ' + fmt(rd) + ' ' + ry + '. Die Zeit läuft wie in echt, beim Wiederkommen zeigt der Rückblick, was passiert ist.' : 'Aus: Beispieljahr ab 21. Mai 2026. An: Heute ist der ' + fmt(rd) + ' ' + ry + '.') + '</span></span><i></i></button>'; }
   h += '<h3>Grundstück</h3>' + stepper('Breite', 'lawn', m1(L.w), 'm', 'w') + stepper('Länge', 'lawn', m1(L.d), 'm', 'd');
   h += treeEditor();
+  { const k = kitOf(), S = shedDim(k); h += '<h3>Schuppen</h3><div class="note">' + SHEDROOF[k.roof] + ' mit ' + SHEDCOVER[k.cover].n + ', Wand aus ' + SHEDWALL[k.wall] + ', ' + S.real + '. Das Dach füllt die Tonne mit ' + roofCatch(k).toFixed(1).replace('.', ',') + ' l je mm Regen' + (k.solar ? '; ' + k.solar + ' Solarmodule' : '') + '.</div><div class="btnrow"><button class="btn ghost" data-act="shedKit">Schuppen gestalten</button><button class="btn ghost" data-act="power">Stromkarte</button></div>'; }
   h += '<h3>Teich</h3><div class="note">' + (GARD.pond ? (GARD.pond.kind === 'fisch' ? 'Fischteich' : 'Naturteich') + ', ' + GARD.pond.size + '. Antippen im Garten zeigt, wer darin lebt.' : 'Ein Naturteich holt Frösche und Molche in den Garten, die Schnecken fressen. Ein Fischteich hat Goldfische zum Füttern.') + '</div><div class="btnrow"><button class="btn ghost" data-act="pondNew">' + (GARD.pond ? 'Teich ändern oder umsetzen' : 'Teich anlegen') + '</button>' + (GARD.pond ? '<button class="btn ghost" data-act="pondDel">Zuschütten</button>' : '') + '</div>';
   { const hs = GARD.hedges || []; h += '<h3>Hecke und Wasserschale</h3><div class="note">' + (hs.length ? hs.map((H) => HEDGE[H.k].n + ' im ' + HSIDE[H.s] + ', ' + m1(hedgeH(H, st.year, Math.floor(st.day))) + ' m').join('; ') + '. ' : 'Eine Hecke am Rand gibt Vögeln Nistplätze und Beeren. Im Westen oder Osten nimmt sie den Beeten etwas Sonne. ') + (GARD.bath ? 'Die Wasserschale steht.' : 'Eine Wasserschale lockt im Sommer badende Vögel an.') + '</div><div class="btnrow">' + (hs.length < 4 ? '<button class="btn ghost" data-act="hedgeNew">Hecke pflanzen</button>' : '') + '<button class="btn ghost" data-act="bathNew">' + (GARD.bath ? 'Wasserschale umsetzen' : 'Wasserschale aufstellen') + '</button></div>'; }
   h += '<h3>Beete</h3>';
@@ -6243,7 +6468,7 @@ const crateFruit = []; { const g = new THREE.SphereGeometry(0.055, 10, 8); for (
 const updCrate = () => {
   const hk = {}; st.pick.forEach((p) => { if (p.y === st.year) hk[p.k] = (hk[p.k] || 0) + p.kg; });
   const tot = Object.values(hk).reduce((s, v) => s + v, 0), n = tot > 0.01 ? Math.min(12, Math.max(1, Math.round(tot * 1.2))) : 0, ks = Object.keys(hk).sort((a, b) => hk[b] - hk[a]);
-  crate.position.set(SHED.x + 0.32, 0, SHED.z + 0.66);
+  crate.position.set(SHED.x + 0.32 * SHED.w, 0, SHED.z + SHED.d / 2 + 0.26);
   crateFruit.forEach((m, i) => { m.visible = i < n; if (i < n) m.material.color.set(COL[ks[i % ks.length]] || '#e0603f'); });
 };
 let crateCoz = null, czErr = 0;
@@ -6420,7 +6645,7 @@ const objDef = (k) => {
   }
   if (k === 'shed') {
     return { t: 'Schuppen', i: 'Hier liegen Gießkanne, Kompostgabel, Mäher, Leiter und Saatgut.',
-      a: [cz && MEAD.mesh && !FIG.mow ? ['mow', 'Rasen mähen', true] : null, GARD.trees.length < 6 ? ['tree', 'Obstbaum pflanzen', true] : null, !GARD.scare ? ['scareNew', 'Vogelscheuche aufstellen', true] : null, !GARD.pond ? ['pondNew', 'Teich anlegen', true] : null, (GARD.hedges || []).length < 4 ? ['hedgeNew', 'Hecke pflanzen', true] : null, !GARD.bath ? ['bathNew', 'Wasserschale aufstellen', true] : null].concat(typeof shedActs === 'function' ? shedActs() : []).filter(Boolean) };
+      a: [['shedKit', 'Schuppen gestalten', true], ['power', solarN() ? 'Strom und Akku' : 'Strom vom Dach', true], cz && MEAD.mesh && !FIG.mow ? ['mow', 'Rasen mähen', true] : null, GARD.trees.length < 6 ? ['tree', 'Obstbaum pflanzen', true] : null, !GARD.scare ? ['scareNew', 'Vogelscheuche aufstellen', true] : null, !GARD.pond ? ['pondNew', 'Teich anlegen', true] : null, (GARD.hedges || []).length < 4 ? ['hedgeNew', 'Hecke pflanzen', true] : null, !GARD.bath ? ['bathNew', 'Wasserschale aufstellen', true] : null].concat(typeof shedActs === 'function' ? shedActs() : []).filter(Boolean) };
   }
   const x = OBJX.find((o) => o.k === k); return x ? x.def() : null;
 };
@@ -6858,6 +7083,158 @@ OBJX.push({
     if (a === 'bdel') { objClose(); CMD.bath(null); toast('Die Wasserschale ist weggeräumt.'); }
   }
 });
+// ---------- Schuppen-Baukasten (Roadmap Phase 6.3): Dialog mit Vorschau ----------
+// Aufgebaut wie das Charaktermenü: links eine drehende 3D-Vorschau, rechts Bereiche mit Wahlknöpfen.
+// Jede Wahl gilt sofort, auch im Garten. Die Größe muss zum Platz passen (Beete, Bäume, Teich, Weg daneben).
+const shedFits = (size) => {
+  const S = SHEDSIZE[size], x0 = GARD.shed.x - S.w / 2 - 0.05, x1 = GARD.shed.x + S.w / 2 + 0.62, z0 = GARD.shed.z - S.d / 2 - 0.05, z1 = GARD.shed.z + S.d / 2 + 0.05;
+  const hit = (cx, cz, hw, hd) => cx + hw > x0 && cx - hw < x1 && cz + hd > z0 && cz - hd < z1;
+  if (BEDS.some((b) => hit(b.x, b.z, b.w / 2 + 0.04, b.d / 2 + 0.04))) return false;
+  if (GARD.trees.some((t) => hit(t.x, t.z, 0.15, 0.15))) return false;
+  if (GARD.pond) { const [w, d] = pondWD(); if (hit(GARD.pond.x, GARD.pond.z, w / 2 + 0.1, d / 2 + 0.1)) return false; }
+  return [GARD.heap, GARD.heap2].every((h) => !h || !hit(h.x, h.z, 0.45, 0.45));
+};
+const KITTAB = [['form', 'Form'], ['dach', 'Dach'], ['tuer', 'Tür und Fenster'], ['farbe', 'Farben']];
+const shedKitDialog = () => {
+  let kit = JSON.parse(JSON.stringify(kitOf())), tab = 'form', R2 = null, raf = 0;
+  const G = new THREE.Group(), sc = new THREE.Scene(), cam2 = new THREE.PerspectiveCamera(30, 250 / 220, 0.1, 30);
+  sc.add(new THREE.HemisphereLight(0xffffff, 0xa89878, 0.62)); const dl = new THREE.DirectionalLight(0xfff3dc, 0.5); dl.position.set(2, 4, 3); sc.add(dl); sc.add(G);
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(1.6, 32), lam(0xb9d39a)); ground.rotation.x = -Math.PI / 2; sc.add(ground);
+  const tank = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.24, 0.8, 20), lam(0x3f5f68)); sc.add(tank);
+  const redraw = () => { const r = shedBuild(G, kit); tank.position.set(r.W / 2 + 0.32, 0.4, 0.1); };
+  const seg = (id, items, cur) => '<div class="cseg" id="' + id + '" role="group">' + items.map(([v, t]) => '<button data-v="' + v + '" aria-pressed="' + (v === cur) + '">' + t + '</button>').join('') + '</div>';
+  const row = (lab, k, items) => '<div class="chrRow"><span>' + lab + '</span><div class="chrOpts">' + items.map(([v, t, off]) => '<button class="chipb" data-k="' + k + '" data-v="' + v + '" aria-pressed="' + (kit[k] === v) + '"' + (off ? ' disabled title="' + esc(off) + '"' : '') + '>' + t + '</button>').join('') + '</div></div>';
+  const cols = (lab, k) => '<div class="chrRow"><span>' + lab + '</span><div class="chrOpts">' + SHEDCOL[k].map((c, i) => { const v = c || ''; const show = c || (k === 'wall' ? (kit.wall === 'holz' ? '#c99f72' : kit.wall === 'blech' ? '#8f9aa0' : '#d8cfc0') : SHEDCOVER[kit.cover].c); return '<button class="sw" data-c="' + k + '" data-v="' + v + '" aria-pressed="' + ((kit.col[k] || '') === v) + '" aria-label="' + lab + ' ' + (c ? i : 'natur') + '" style="--c:' + show + '"></button>'; }).join('') + '</div></div>';
+  const info = () => { const S = shedDim(kit), C = SHEDCOVER[kit.cover];
+    return 'Gartenhaus ' + S.real + '. Das Dach fängt ' + S.area + ' m² Regen auf, bei ' + C.n + ' laufen ' + Math.round(C.run * 100) + ' % davon ab: ' + (S.area * C.run).toFixed(1).replace('.', ',') + ' Liter je Millimeter Regen für die Tonne.'
+      + (kit.solar ? ' ' + kit.solar + (kit.solar === 1 ? ' Solarmodul' : ' Solarmodule') + (kit.roof === 'sattel' ? ' nach Osten und Westen.' : kit.roof === 'pult' ? ' nach Süden geneigt.' : ' aufgeständert nach Süden.') : ''); };
+  const opts = (el) => {
+    const box = el.querySelector('#kitOpts'); let h = '';
+    if (tab === 'form') h = row('Größe', 'size', Object.entries(SHEDSIZE).map(([k, S]) => [k, S.n + ' · ' + S.real, !shedFits(k) && k !== kit.size ? 'Dafür ist neben dem Schuppen kein Platz' : ''])) + row('Wand', 'wall', Object.entries(SHEDWALL)) + row('Dachform', 'roof', Object.entries(SHEDROOF));
+    if (tab === 'dach') h = row('Eindeckung', 'cover', Object.entries(SHEDCOVER).map(([k, C]) => [k, C.n])) + row('Solarmodule', 'solar', Array.from({ length: solarMax(kit) + 1 }, (_, i) => [i, i ? String(i) : 'keine']));
+    if (tab === 'tuer') h = row('Tür', 'door', [['einfach', 'Einfache Tür'], ['doppel', 'Doppeltür']]) + row('Fenster', 'win', [['kein', 'Kein Fenster'], ['klein', 'Klein'], ['gross', 'Groß']]);
+    if (tab === 'farbe') h = cols('Wand', 'wall') + cols('Dach', 'roof') + cols('Tür', 'door') + cols('Fensterrahmen', 'frame');
+    box.innerHTML = h; el.querySelector('#kitInfo').textContent = info();
+    box.querySelectorAll('[data-k]').forEach((b) => { b.onclick = () => { const k = b.dataset.k; kit[k] = k === 'solar' ? +b.dataset.v : b.dataset.v; kit = sanKit(kit); apply(el); }; });
+    box.querySelectorAll('[data-c]').forEach((b) => { b.onclick = () => { kit.col[b.dataset.c] = b.dataset.v || null; kit = sanKit(kit); apply(el); }; });
+  };
+  const apply = (el) => { CMD.shedKit(kit); redraw(); opts(el); };
+  const loop = (t) => { if (!R2) return; const a = t / 6000; cam2.position.set(0.2 + Math.sin(a + 0.6) * 4.8, 2.4, Math.cos(a + 0.6) * 4.8); cam2.lookAt(0.2, 0.7, 0); R2.render(sc, cam2); raf = requestAnimationFrame(loop); };
+  modal('<div class="kicker">Schuppen-Baukasten</div><h2 id="dlgT">Schuppen gestalten</h2>'
+    + '<div class="chrEd"><div class="chrStage"><canvas id="shedPrev" width="500" height="440" aria-label="Vorschau des Schuppens"></canvas></div>'
+    + '<div class="chrSet">' + seg('kitTabs', KITTAB, tab) + '<div id="kitOpts"></div></div></div>'
+    + '<div class="note" id="kitInfo"></div><div class="note">Für die Tonne zählt die Grundfläche des Daches, nicht seine Neigung. Blech lässt fast alles ablaufen, Holzschindeln saugen etwas auf.</div>',
+    (el) => {
+      try { R2 = new THREE.WebGLRenderer({ canvas: el.querySelector('#shedPrev'), antialias: true, alpha: true }); R2.setPixelRatio(1); R2.setSize(250, 220, false); } catch (e) { R2 = null; }
+      redraw(); opts(el); raf = requestAnimationFrame(loop);
+      el.querySelectorAll('#kitTabs [data-v]').forEach((b) => { b.onclick = () => { tab = b.dataset.v; el.querySelectorAll('#kitTabs [data-v]').forEach((q) => q.setAttribute('aria-pressed', q === b)); opts(el); }; });
+    },
+    () => { cancelAnimationFrame(raf); shedFree(G); ground.geometry.dispose(); tank.geometry.dispose(); if (R2) { R2.dispose(); R2.forceContextLoss(); } R2 = null; });
+  dlg.classList.add('wide');
+};
+ACT.shedKit = () => shedKitDialog();
+OBJRUN.shedKit = () => shedKitDialog();
+// ---------- Strom vom Schuppendach (Roadmap Phase 6.5): Stromkarte, Abend, Lichterkette, Springbrunnen ----------
+const kwh = (v) => (v < 0.1 ? Math.round(v * 1000) + ' Wh' : v.toFixed(1).replace('.', ',') + ' kWh');
+const pwrMonths = () => {
+  const P = POWER, gen = new Array(12).fill(0), need = new Array(12).fill(0); if (!P) return { gen, need };
+  for (let d = 1; d <= 365; d++) { const m = monthOf(d); gen[m] += P.gen[d]; Object.keys(P.need).forEach((k) => { need[m] += P.need[k][d]; }); }
+  return { gen, need };
+};
+const pwrChart = () => {
+  const { gen, need } = pwrMonths(), mx = Math.max(1, ...gen, ...need), W = 300, H = 92, bw = W / 12;
+  let s = '<svg viewBox="0 0 ' + W + ' ' + (H + 16) + '" class="pwrChart" role="img" aria-label="Strom je Monat: erzeugt und gebraucht">';
+  gen.forEach((g, i) => { const h = g / mx * H, h2 = need[i] / mx * H; s += '<rect x="' + (i * bw + 3) + '" y="' + (H - h) + '" width="' + (bw * 0.5 - 2) + '" height="' + h + '" rx="2" fill="#e0a83a"/><rect x="' + (i * bw + bw * 0.5 + 1) + '" y="' + (H - h2) + '" width="' + (bw * 0.5 - 4) + '" height="' + h2 + '" rx="2" fill="#5d7f9a"/><text x="' + (i * bw + bw / 2) + '" y="' + (H + 13) + '" text-anchor="middle" font-size="10" fill="currentColor">' + 'JFMAMJJASOND'[i] + '</text>'; });
+  return s + '</svg><div class="pwrLeg"><i style="background:#e0a83a"></i>erzeugt <i style="background:#5d7f9a"></i>gebraucht</div>';
+};
+const powerDialog = () => {
+  const draw = (el) => {
+    const P = POWER, d = today(), q = dI(d), pw = pwrOf(), n = solarN(), box = el.querySelector('#pwrBox');
+    if (!n) { box.innerHTML = '<div class="note">Ohne Solarmodule gibt es keinen Strom. Module kommen im Schuppen-Baukasten aufs Dach (Bereich Dach).</div><div class="btnrow"><button class="btn" data-pw="kit">Schuppen gestalten</button></div>'; box.querySelector('[data-pw=kit]').onclick = () => { dlgClose = null; shedKitDialog(); }; return; }
+    const dir = PVDIR[kitOf().roof] || PVDIR.sattel, sh = P.shade[q];
+    let h = '<div class="pwrTop"><div><b>' + kwh(P.gen[q]) + '</b><span>heute erzeugt</span></div><div><b>' + Math.round(P.soc[q] / BATT * 100) + ' %</b><span>Akku am Abend</span></div><div><b>' + kwh(P.spill[q]) + '</b><span>übrig, verfällt</span></div></div>'
+      + '<div class="note">' + n + (n === 1 ? ' Modul' : ' Module') + ' mit je 400 W, ' + dir[1] + (sh < 0.97 ? '. Bäume oder die Hecke beschatten das Dach: ' + Math.round((1 - sh) * 100) + ' % weniger Sonne' : '') + '. Akku 1 kWh.</div>' + pwrChart()
+      + '<h3>Verbraucher, in dieser Reihenfolge versorgt</h3><div class="pwrList">';
+    pw.order.forEach((k, i) => {
+      const C = CONS[k], on = pw.on[k], need = P.need[k][q], got = P.got[k][q], st2 = !on ? 'aus' : need <= 0 ? 'heute nicht gebraucht' : got >= 0.95 ? kwh(need) + ', versorgt' : got > 0.05 ? kwh(need) + ', nur ' + Math.round(got * 100) + ' %' : kwh(need) + ', kein Strom';
+      h += '<div class="pwrRow' + (on && need > 0 && got < 0.95 ? ' short' : '') + '"><div class="pwrOrd"><button data-up="' + k + '" aria-label="' + C.n + ' nach oben"' + (i ? '' : ' disabled') + '>▲</button><button data-dn="' + k + '" aria-label="' + C.n + ' nach unten"' + (i < pw.order.length - 1 ? '' : ' disabled') + '>▼</button></div>'
+        + '<div class="pwrTx"><b>' + C.n + '</b><small>' + esc(st2) + '</small><span>' + C.t + '</span></div><button class="switch" data-on="' + k + '" aria-pressed="' + on + '" aria-label="' + C.n + ' an oder aus"><i></i></button></div>';
+    });
+    h += '</div><h3>Lichterkette</h3><div class="chrRow"><span>Ort</span><div class="chrOpts">' + [['schuppen', 'am Schuppen'], ['baum', 'im Baum']].map(([v, t]) => '<button class="chipb" data-lw="' + v + '" aria-pressed="' + (pw.lights.where === v) + '"' + (v === 'baum' && !GARD.trees.length ? ' disabled' : '') + '>' + t + '</button>').join('') + '</div></div>'
+      + '<div class="chrRow"><span>Licht</span><div class="chrOpts">' + [['warm', 'warmweiß'], ['kalt', 'kaltweiß'], ['bunt', 'bunt']].map(([v, t]) => '<button class="chipb" data-lc="' + v + '" aria-pressed="' + (pw.lights.col === v) + '">' + t + '</button>').join('') + '</div></div>'
+      + '<label class="chrRow chrWet"><input type="checkbox" id="pwrTimer"' + (pw.lights.timer ? ' checked' : '') + '><span>Zeitschaltuhr: aus um 22 Uhr. Ohne sie leuchtet die Kette, bis der Akku leer ist, und lockt die ganze Nacht Nachtfalter weg von den Blüten.</span></label>'
+      + '<div class="btnrow"><button class="btn" data-pw="eve">Abend im Garten ansehen</button></div>';
+    box.innerHTML = h;
+    const set = (f) => { const o = JSON.parse(JSON.stringify(pwrOf())); f(o); CMD.power(o); draw(el); };
+    box.querySelectorAll('[data-up]').forEach((b) => { b.onclick = () => set((o) => { const i = o.order.indexOf(b.dataset.up); [o.order[i - 1], o.order[i]] = [o.order[i], o.order[i - 1]]; }); });
+    box.querySelectorAll('[data-dn]').forEach((b) => { b.onclick = () => set((o) => { const i = o.order.indexOf(b.dataset.dn); [o.order[i + 1], o.order[i]] = [o.order[i], o.order[i + 1]]; }); });
+    box.querySelectorAll('[data-on]').forEach((b) => { b.onclick = () => set((o) => { o.on[b.dataset.on] = !o.on[b.dataset.on]; }); });
+    box.querySelectorAll('[data-lw]').forEach((b) => { b.onclick = () => set((o) => { o.lights.where = b.dataset.lw; }); });
+    box.querySelectorAll('[data-lc]').forEach((b) => { b.onclick = () => set((o) => { o.lights.col = b.dataset.lc; }); });
+    box.querySelector('#pwrTimer').onchange = (e) => set((o) => { o.lights.timer = e.target.checked; });
+    box.querySelector('[data-pw=eve]').onclick = () => { dlgClose = null; dlg.close(); setTimeout(() => eveSet(true), 60); };
+  };
+  modal('<div class="kicker">Strom vom Schuppendach</div><h2 id="dlgT">Stromkarte</h2><div id="pwrBox"></div><div class="note">Ertrag nach Monatswerten in der Größenordnung des PVGIS-Rechners der EU für Süddeutschland, dazu Wetter, Ausrichtung und Schatten.</div>', (el) => draw(el));
+};
+ACT.power = () => powerDialog();
+OBJRUN.power = () => powerDialog();
+// ---------- Abendstimmung ----------
+const eveSky = document.createElement('div'); eveSky.id = 'eveSky'; stageEl.insertBefore(eveSky, stageEl.firstChild);
+const eveBtn = document.createElement('button'); eveBtn.id = 'eveBtn'; eveBtn.className = 'btn'; eveBtn.textContent = 'Zurück zum Tag'; eveBtn.hidden = true; stageEl.appendChild(eveBtn);
+eveBtn.onclick = () => eveSet(false);
+let eveOn = false;
+const eveSet = (on) => {
+  eveOn = on; eveBtn.hidden = !on; stageEl.classList.toggle('eve', on);
+  if (on) { holdTime(); st.follow = false; const [a, b] = lightsPath(pwrOf().lights.where); animTo({ tx: (a.x + b.x) / 2, tz: (a.z + b.z) / 2 + 0.3, ty: 0.7, ppm: Math.max(st.ppm, 110), az: 150, el: 22 }, 1); }
+  refresh(true);
+};
+const hemi0 = hemi.color.clone(), hemiEve = new THREE.Color(0x7f8fc4), sunEve = new THREE.Color(0xff9a5a), sun0 = sunL.color.clone();
+// ---------- Lichterkette ----------
+const glowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.25, 'rgba(255,255,255,0.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+const lightsG = new THREE.Group(); scene.add(lightsG);
+const LCOL = { warm: [0xffc874], kalt: [0xe6f0ff], bunt: [0xff6b6b, 0xffd24a, 0x6bd16b, 0x6bb8ff, 0xd88bff] };
+let lightsKey = '';
+const lightsPath = (where) => {
+  const W = SHED.w, H = SHED.h, D = SHED.d, x = SHED.x, z = SHED.z + D / 2 + 0.13;
+  if (where === 'baum' && GARD.trees.length) { const t = GARD.trees.slice().sort((a, b) => Math.hypot(a.x - x, a.z - z) - Math.hypot(b.x - x, b.z - z))[0], a = new THREE.Vector3(x - W / 2, H, z), b = new THREE.Vector3(t.x, Math.max(1.2, ulOf(t.art, t.ul).stem + 0.2), t.z); return [a, b, 0.35]; }
+  return [new THREE.Vector3(x - W / 2 - 0.04, H - 0.02, z), new THREE.Vector3(x + W / 2 + 0.04, H - 0.02, z), 0.12];
+};
+const buildLights = () => {
+  lightsG.children.slice().forEach((o) => { lightsG.remove(o); if (o.geometry && o.geometry !== blosGeo) o.geometry.dispose(); if (o.material) o.material.dispose(); });
+  if (!solarN() || !pwrOf().on.lights) return;
+  const L = pwrOf().lights, [a, b, sag] = lightsPath(L.where), n = Math.max(8, Math.round(a.distanceTo(b) / 0.09)), pts = [];
+  for (let i = 0; i <= n; i++) { const u = i / n, p = a.clone().lerp(b, u); p.y -= sag * 4 * u * (1 - u); pts.push(p); }
+  lightsG.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0x3a3a34 })));
+  const cols = LCOL[L.col];
+  pts.forEach((p, i) => { if (i % 2) return; const col = cols[(i / 2) % cols.length];
+    const bulb = new THREE.Mesh(blosGeo, new THREE.MeshBasicMaterial({ color: 0x9a978c })); bulb.scale.setScalar(0.016); bulb.position.copy(p).add(new THREE.Vector3(0, -0.02, 0)); bulb.userData.col = col; lightsG.add(bulb);
+    const gl = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: col, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0 })); gl.scale.setScalar(0.22); gl.position.copy(bulb.position); gl.userData.glow = 1; lightsG.add(gl); });
+};
+const mothTex = (f) => hiTex(32, 24, (g) => { g.fillStyle = 'rgba(214,200,170,0.95)'; const wy = f ? 8 : 12; g.beginPath(); g.ellipse(10, wy, 8, 5, -0.4, 0, 7); g.fill(); g.beginPath(); g.ellipse(22, wy, 8, 5, 0.4, 0, 7); g.fill(); fE(g, 16, 13, 2.5, 6, '#7a6a52'); });
+const batTex = (f) => hiTex(64, 32, (g) => { g.fillStyle = '#2b2530'; g.beginPath(); g.moveTo(32, 14); if (f) { g.quadraticCurveTo(18, 2, 2, 8); g.quadraticCurveTo(14, 14, 32, 20); g.quadraticCurveTo(50, 14, 62, 8); g.quadraticCurveTo(46, 2, 32, 14); } else { g.quadraticCurveTo(16, 18, 4, 26); g.quadraticCurveTo(16, 20, 32, 20); g.quadraticCurveTo(48, 20, 60, 26); g.quadraticCurveTo(48, 18, 32, 14); } g.fill(); fE(g, 32, 16, 4, 5, '#2b2530'); });
+const moths = [0, 1, 2, 3, 4, 5].map(() => mkFlat(0.06, 0.045)), bat = mkFlat(0.22, 0.11);
+const LTEX = {}; const ltex = (k, mk) => LTEX[k] || (LTEX[k] = mk());
+// Nachtfalter am Licht: warmweiß wenige, kaltweiß und bunt viele (mehr Blau- und UV-Anteil)
+const mothsAt = (d) => { if (d < 90 || d > 290 || WX.tmin[d] < 5) return 0; return ({ warm: 2, kalt: 6, bunt: 5 })[pwrOf().lights.col] || 2; };
+// ---------- Springbrunnen ----------
+const jet = [0, 1, 2, 3, 4, 5, 6, 7].map(() => { const m = new THREE.Mesh(blosGeo, new THREE.MeshBasicMaterial({ color: 0xdff2f8, transparent: true, opacity: 0.85 })); m.scale.setScalar(0.014); m.visible = false; scene.add(m); return m; });
+const eveTick = (t, dt) => {
+  eveK += ((eveOn ? 1 : 0) - eveK) * Math.min(1, dt * 2.5);
+  hemi.intensity = 0.62 - 0.4 * eveK; hemi.color.copy(hemi0).lerp(hemiEve, eveK); sunL.color.copy(sun0).lerp(sunEve, eveK); sunL.intensity = (sunL.userData.base != null ? sunL.userData.base : 0.5) * (1 - 0.75 * eveK);
+  eveSky.style.opacity = eveK.toFixed(3);
+  const d = Math.floor(st.day), q = dI(d), key = JSON.stringify([pwrOf(), solarN(), SHED.w, SHED.h, GARD.trees.map((x) => [x.x, x.z])]);
+  if (key !== lightsKey) { lightsKey = key; buildLights(); }
+  const lit = eveK > 0.05 && powOk('lights', q), gk = lit ? eveK : 0;
+  lightsG.children.forEach((o) => { if (o.userData.glow) o.material.opacity = 0.9 * gk * (0.85 + 0.15 * Math.sin(t / 300 + o.position.x * 9)); else if (o.userData.col != null) o.material.color.set(gk > 0.1 ? o.userData.col : 0x9a978c); });
+  const nm = lit && !REDUCE ? mothsAt(q) : 0, bulbs = lightsG.children.filter((o) => o.userData.glow);
+  moths.forEach((m, i) => { if (i >= nm || !bulbs.length) { m.visible = false; return; } const c = bulbs[(i * 3) % bulbs.length].position, u = t / 1000 * (2.2 + i * 0.3) + i;
+    showFlat(m, c.x + Math.cos(u) * 0.12, c.y + Math.sin(u * 1.7) * 0.07, c.z + Math.sin(u) * 0.1, ltex('moth' + (Math.floor(t / 70 + i) % 2), () => mothTex(Math.floor(t / 70 + i) % 2))); });
+  if (nm >= 2 && d >= 100 && d <= 280 && bulbs.length) { const c = bulbs[Math.floor(bulbs.length / 2)].position, u = t / 1000 * 0.9; bat.userData.face = Math.cos(u) > 0 ? 1 : -1; showFlat(bat, c.x + Math.sin(u) * 0.9, c.y + 0.5 + Math.sin(u * 2.3) * 0.15, c.z + Math.cos(u) * 0.6, ltex('bat' + (Math.floor(t / 110) % 2), () => batTex(Math.floor(t / 110) % 2))); } else bat.visible = false;
+  // Springbrunnen: ein kleiner Strahl in der Teichmitte
+  const p = GARD.pond, fon = p && !st.roots && fountainOn(q) && WX.tmax[q] > 0 && !REDUCE;
+  jet.forEach((m, i) => { if (!fon) { m.visible = false; return; } const k = ((t / 900 + i / jet.length) % 1), a = i * 2.4; m.visible = true; m.position.set(p.x + Math.cos(a) * 0.12 * k, 0.02 + 0.32 * 4 * k * (1 - k), p.z + Math.sin(a) * 0.12 * k); });
+  if (fon && Math.random() < dt * 3 && typeof pondRipple === 'function') pondRipple(p.x + (Math.random() - 0.5) * 0.25, p.z + (Math.random() - 0.5) * 0.2);
+};
 // ---------- Gartentagebuch und Export ----------
 const JT = { harvest: 'Ernte', work: 'Arbeit', note: 'Notiz' };
 const jCrops = (bid) => [...new Set(cells.filter((c) => !bid || c.b.id === bid).flatMap((c) => c.plan.filter((p) => YLD[p.k]).map((p) => p.k)))];
@@ -7540,7 +7917,7 @@ const thinkTick = (t) => {
   lastThought = sayV('th_' + wpick(c)); say(lastThought, 4200);
 };
 // Kamera folgt der Figur (Knopf oben rechts; im Zuschau-Modus immer)
-const following = () => isCozy() && (st.follow || st.watch);
+const following = () => isCozy() && !eveOn && (st.follow || st.watch);
 const followTick = (t, dt) => {
   if (!following() || st.lvl !== 'garden' || anim || ptrs.size || drag || paintS || tourI >= 0) return;
   const k = Math.min(1, dt * 2.2), dx = FIG.x - st.tx, dz = FIG.z - st.tz; if (Math.abs(dx) + Math.abs(dz) < 0.004) return;
@@ -7988,6 +8365,8 @@ const loop = (now) => {
   try { animFauna(now, dt); } catch (e) { if (!faunaErr++) console.error(e); faunaG.visible = false; }
   try { fadeTick(now, dt); } catch (e) { if (!fadeErr++) console.error(e); }
   try { animPond(now, dt); } catch (e) { if (!pondErr++) console.error(e); }
+  try { if (eveOn && st.speed > 0) eveSet(false); eveTick(now, dt); } catch (e) { if (!pondErr++) console.error(e); }
+  try { shedTick(); } catch (e) { if (!pondErr++) console.error(e); }
   try { animHedgeBath(now); } catch (e) { if (!pondErr++) console.error(e); }
   sndTick(now); R.setClearColor(0x000000, 0); R.render(scene, cam); renderCube(); placeOverlay();
   requestAnimationFrame(loop);
@@ -8047,7 +8426,7 @@ window.__api = {
   modelData: () => JSON.stringify({ gard: packGarden(), acts: ACTS, tacts: TACTS, autoWater, carry: CARRY, hist: HIST, jour: JOUR, year: st.year, done: st.done, vpick: st.vpick, rotNext: st.rotNext || null, heap0: st.heap0 || null, seeds: st.seeds, reiser: st.reiser, goals: Object.keys(st.goals).sort() }),
   simHash: () => { let h = 2166136261; const add = (v) => { const s = Number.isFinite(v) ? v.toFixed(6) : String(v); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } }; Object.keys(SIM).sort().forEach((k) => { const a = SIM[k]; if (a && a.length && typeof a[0] === 'number') a.forEach(add); }); cells.forEach((c) => { ['yf', 'ns', 'ws', 'hs', 'vig'].forEach((k) => { const a = c[k]; if (a && a.length) Array.from(a).forEach(add); }); }); if (SIM.heap) ['mat', 'raw'].forEach((k) => SIM.heap[k].forEach(add)); Object.keys(TSIM).sort().forEach((k) => { const r = TSIM[k]; add(r.kg); add(JSON.stringify(r.end)); Array.from(r.leaf).forEach(add); Array.from(r.ws).forEach(add); r.grp.forEach((q) => { add(q.kg); add(q.F); }); }); return h.toString(16); },
   // Obstbäume: Zugriff für Tests (Modell und Befehle, keine Modusschalter)
-  tx: (f) => f({ get TSIM() { return TSIM; }, get ACTS() { return ACTS; }, get GARD() { return GARD; }, get TACTS() { return TACTS; }, get WX() { return WX; }, set WX(w) { WX = w; }, st, treeYear, treesRun, treePreview, treeProject, pruneSuggest, treeTasks, treeCan, wxYear, genWX, runSim, sortOf, ulOf, OBST, OSORT, OUL, selectTree, renderPanel, bedLight, BEDS, cells, get SIM() { return SIM; }, fruitTo, treeStage, treeMood, phaseOf, mkPhase, resim, harvestByK, WIN, CROP, lookOf, grassDone, grassApply, grassLitres, get MEAD() { return MEAD; }, startMow, heapSim, scene, drawChr, chrWorn, figDo, treeSpot, bedSpot, FIG, TREES3, pondAmph, pondSpotAt, pondPlaceStart, POND3, gridFree: (x, z) => { buildGrid(); const q = gIdx(x, z); return q >= 0 && !!GRID.free[q]; }, chrY: () => chr.position.y, DOG, CAT, catWho, dogDays, birdLoss, scareEff, CATS, dogSpots, dogFresh, birdBed, treeYear, hedgeH, hedgeAt, hedgeShadeEst, HEDGE3, bathFull, bathSpotAt, guestsOf, perches, hedgeDialog }),
+  tx: (f) => f({ get TSIM() { return TSIM; }, get ACTS() { return ACTS; }, get GARD() { return GARD; }, get TACTS() { return TACTS; }, get WX() { return WX; }, set WX(w) { WX = w; }, st, treeYear, treesRun, treePreview, treeProject, pruneSuggest, treeTasks, treeCan, wxYear, genWX, runSim, sortOf, ulOf, OBST, OSORT, OUL, selectTree, renderPanel, bedLight, BEDS, cells, get SIM() { return SIM; }, fruitTo, treeStage, treeMood, phaseOf, mkPhase, resim, harvestByK, WIN, CROP, lookOf, grassDone, grassApply, grassLitres, get MEAD() { return MEAD; }, startMow, heapSim, scene, drawChr, chrWorn, figDo, treeSpot, bedSpot, FIG, TREES3, pondAmph, pondSpotAt, pondPlaceStart, POND3, gridFree: (x, z) => { buildGrid(); const q = gIdx(x, z); return q >= 0 && !!GRID.free[q]; }, chrY: () => chr.position.y, DOG, CAT, catWho, dogDays, birdLoss, scareEff, CATS, dogSpots, dogFresh, birdBed, treeYear, get POWER() { return POWER; }, powOk, powerDialog, eveSet, shedKitDialog, get eveK() { return eveK; }, fountainOn, vorkOk, roofShade, hedgeH, hedgeAt, hedgeShadeEst, HEDGE3, bathFull, bathSpotAt, guestsOf, perches, hedgeDialog }),
   // Cozy-Einstieg und Spielspaß: Bildschirmpunkte von Beeten und Feldern, Stimmung, neuer Tag (für Tests)
   bedXY: (n) => { const b = BEDS[n], [x, y] = proj(b.x, b.h, b.z), r = stageEl.getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; },
   cellXY: (k) => { const c = cells[k], [x, y] = proj(c.x, c.b.h + 0.08, c.z), r = stageEl.getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; },

@@ -23,7 +23,7 @@ const pondSim = () => {
   const feeds = actsOf('fishfeed', 'pond', st.year).map((e) => e.d); let v = 0;
   for (let d = 1; d <= 366; d++) {
     const live = st.year > p.y || d >= p.d, f7 = feeds.filter((x) => x <= d && d - x < 7).length, hot = WX.tmax[d] > 25 ? 1 : WX.tmax[d] > 20 ? 0.4 : 0;
-    v = !live ? 0 : Math.max(0, Math.min(1, v * 0.93 + 0.03 * Math.max(0, f7 - 3) + 0.012 * hot * (p.kind === 'fisch' ? 1 : 0.4) * (f7 > 3 || p.kind === 'fisch' ? 1 : 0.3) - (p.fountain ? 0.015 : 0)));
+    v = !live ? 0 : Math.max(0, Math.min(1, v * 0.93 + 0.03 * Math.max(0, f7 - 3) + 0.012 * hot * (p.kind === 'fisch' ? 1 : 0.4) * (f7 > 3 || p.kind === 'fisch' ? 1 : 0.3) - (fountainOn(d) ? 0.015 : 0)));
     a[d] = v;
   }
   return a;

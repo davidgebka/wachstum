@@ -64,7 +64,7 @@ const thinkTick = (t) => {
   lastThought = sayV('th_' + wpick(c)); say(lastThought, 4200);
 };
 // Kamera folgt der Figur (Knopf oben rechts; im Zuschau-Modus immer)
-const following = () => isCozy() && (st.follow || st.watch);
+const following = () => isCozy() && !eveOn && (st.follow || st.watch);
 const followTick = (t, dt) => {
   if (!following() || st.lvl !== 'garden' || anim || ptrs.size || drag || paintS || tourI >= 0) return;
   const k = Math.min(1, dt * 2.2), dx = FIG.x - st.tx, dz = FIG.z - st.tz; if (Math.abs(dx) + Math.abs(dz) < 0.004) return;

@@ -141,3 +141,85 @@ test('Wasserschale: aufstellen, frisches Wasser hält im Sommer nur kurz, Vögel
   expect(r.withB).toBeGreaterThan(r.without);
   expect(errors).toEqual([]);
 });
+
+test('Schuppen-Baukasten: Wahl gilt sofort, Dachgröße und Eindeckung füllen die Tonne, bleibt nach dem Neuladen', async ({ page }) => {
+  const errors = await startTake(page);
+  await page.evaluate(() => { window.__st.day = 150; window.__st.follow = false; window.__api.uiMode('plan'); });
+  const sh = await page.evaluate(() => window.__api.tx((o) => o.GARD.shed));
+  await page.evaluate((s) => window.__anim({ tx: s.x, tz: s.z, ty: 0, el: 80 }), sh);
+  await page.waitForTimeout(1200);
+  await tapFor(page, sh.x, sh.z, 1.5, 'Schuppen');
+  await page.click('#objMenu [data-o=shedKit]');
+  await expect(page.locator('#shedPrev')).toBeVisible();
+  const tank0 = await page.evaluate(() => window.__api.tx((o) => [o.SIM.tank.reduce((a, b) => a + b, 0), o.SHED ? 0 : 0]));
+  await page.click('#kitOpts [data-k=roof][data-v=pult]');
+  await page.click('#kitTabs [data-v=dach]');
+  await page.click('#kitOpts [data-k=cover][data-v=holz]');
+  await page.click('#kitOpts [data-k=solar][data-v="2"]');
+  await expect(page.locator('#kitInfo')).toContainText('80 %');
+  await page.click('#kitTabs [data-v=farbe]');
+  await page.click('#kitOpts [data-c=wall][data-v="#a8423a"]');
+  const r = await page.evaluate(() => window.__api.tx((o) => ({ kit: o.GARD.shed.kit, tank: o.SIM.tank.reduce((a, b) => a + b, 0) })));
+  expect(r.kit.roof).toBe('pult'); expect(r.kit.cover).toBe('holz'); expect(r.kit.solar).toBe(2); expect(r.kit.col.wall).toBe('#a8423a');
+  expect(r.tank).toBeLessThan(tank0[0]); // Holzschindeln saugen etwas auf
+  await page.click('#dlg [data-x=close]');
+  // nach dem Neuladen ist der Schuppen noch derselbe
+  await page.evaluate(() => window.__api.save && window.__api.save());
+  await page.reload(); await page.waitForFunction(() => window.__api && window.__st);
+  const k2 = await page.evaluate(() => window.__api.tx((o) => o.GARD.shed.kit));
+  expect(k2 && k2.roof).toBe('pult');
+  expect(errors).toEqual([]);
+});
+
+test('Strom vom Schuppendach: Ertrag nach Monat und Ausrichtung, Baumschatten, Tropfschlauch spart Leitungswasser, Reihenfolge', async ({ page }) => {
+  const errors = await open(page);
+  const r = await page.evaluate(() => window.__api.tx((o) => {
+    const A = window.__api, mean = (a, d0, d1) => { let s = 0; for (let d = d0; d <= d1; d++) s += a[d]; return s / (d1 - d0 + 1); };
+    A.cmd('shedKit', { roof: 'pult', solar: 2 });
+    const jun = mean(o.POWER.gen, 152, 181), dec = mean(o.POWER.gen, 335, 365);
+    A.cmd('shedKit', { roof: 'sattel', solar: 2 }); const junS = mean(o.POWER.gen, 152, 181);
+    A.cmd('shedKit', { roof: 'pult', solar: 2 });
+    // ein Baum direkt südlich vor dem Schuppen beschattet das Dach
+    const sh = o.GARD.shed; o.GARD.trees.push(Object.assign(JSON.parse(JSON.stringify(o.GARD.trees[0])), { id: 'tz', x: sh.x, z: sh.z + 1.6 })); o.resim();
+    const shade = o.roofShade(250), junT = mean(o.POWER.gen, 152, 181); o.GARD.trees.pop(); o.resim();
+    // Tropfschlauch: weniger Leitungswasser
+    const tap = () => o.SIM.tap.reduce((a, b) => a + b, 0) || Math.max(...o.SIM.tap);
+    const p0 = JSON.parse(JSON.stringify(o.GARD.power || {})); const off = tap();
+    A.cmd('power', Object.assign({}, p0, { on: Object.assign({}, (o.GARD.power || {}).on, { drip: true }) })); const on = tap(), dripDay = o.powOk('drip', 200);
+    // ohne Module läuft nichts
+    A.cmd('shedKit', { roof: 'pult', solar: 0 }); const none = o.powOk('drip', 200);
+    return { jun, dec, junS, shade, junT, off, on, dripDay, none };
+  }));
+  expect(r.jun).toBeGreaterThan(3.5); expect(r.jun).toBeLessThan(5.5);
+  expect(r.dec).toBeLessThan(1);
+  expect(r.junS).toBeLessThan(r.jun * 0.9); // Ost-West bringt weniger
+  expect(r.shade).toBeLessThan(0.95); expect(r.junT).toBeLessThan(r.jun);
+  expect(r.dripDay).toBe(true); expect(r.on).toBeLessThan(r.off);
+  expect(r.none).toBe(false);
+  expect(errors).toEqual([]);
+});
+
+test('Stromkarte: Verbraucher umstellen, Lichterkette und Abend im Garten', async ({ page }) => {
+  const errors = await startTake(page);
+  await page.evaluate(() => { window.__api.cmd('shedKit', { roof: 'pult', solar: 2 }); window.__st.day = 200; window.__st.follow = false; window.__api.uiMode('plan'); });
+  const sh = await page.evaluate(() => window.__api.tx((o) => o.GARD.shed));
+  await page.evaluate((s) => window.__anim({ tx: s.x, tz: s.z, ty: 0, el: 80 }), sh);
+  await page.waitForTimeout(1200);
+  await tapFor(page, sh.x, sh.z, 1.5, 'Schuppen');
+  await page.click('#objMenu [data-o=power]');
+  await expect(page.locator('#pwrBox')).toContainText('heute erzeugt');
+  await page.click('#pwrBox [data-on=drip]');
+  await page.click('#pwrBox [data-up=lights]');
+  await page.click('#pwrBox [data-lc=bunt]');
+  const pw = await page.evaluate(() => window.__api.tx((o) => o.GARD.power));
+  expect(pw.on.drip).toBe(true); expect(pw.lights.col).toBe('bunt');
+  expect(pw.order.indexOf('lights')).toBeLessThan(4);
+  await page.click('#pwrBox [data-pw=eve]');
+  await expect(page.locator('#eveBtn')).toBeVisible();
+  await page.waitForTimeout(1500);
+  expect(await page.evaluate(() => window.__api.tx((o) => o.eveK))).toBeGreaterThan(0.8);
+  await page.click('#eveBtn');
+  await page.waitForTimeout(1500);
+  expect(await page.evaluate(() => window.__api.tx((o) => o.eveK))).toBeLessThan(0.2);
+  expect(errors).toEqual([]);
+});

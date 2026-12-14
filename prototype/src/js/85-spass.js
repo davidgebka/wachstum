@@ -201,7 +201,7 @@ const crateFruit = []; { const g = new THREE.SphereGeometry(0.055, 10, 8); for (
 const updCrate = () => {
   const hk = {}; st.pick.forEach((p) => { if (p.y === st.year) hk[p.k] = (hk[p.k] || 0) + p.kg; });
   const tot = Object.values(hk).reduce((s, v) => s + v, 0), n = tot > 0.01 ? Math.min(12, Math.max(1, Math.round(tot * 1.2))) : 0, ks = Object.keys(hk).sort((a, b) => hk[b] - hk[a]);
-  crate.position.set(SHED.x + 0.32, 0, SHED.z + 0.66);
+  crate.position.set(SHED.x + 0.32 * SHED.w, 0, SHED.z + SHED.d / 2 + 0.26);
   crateFruit.forEach((m, i) => { m.visible = i < n; if (i < n) m.material.color.set(COL[ks[i % ks.length]] || '#e0603f'); });
 };
 let crateCoz = null, czErr = 0;
