@@ -27,7 +27,7 @@ Am 14. Dezember kamen neue Wünsche dazu: ein Info-Knopf mit Version und Neuerun
 | 8 | Großes Interface-Review | groß | offen |
 | 9 | Weitere Regionen, mit den beliebtesten Pflanzen je Region; Sprache passend zur Region (?) | groß | offen |
 | 10 | Nutztiere: Hühner, Laufenten, Ziege, Schaf | groß | offen, nach den Regionen |
-| später | Frühbeet und Gewächshaus; Samen, Jungpflanzen oder veredelte Pflanzen | groß | Idee, noch ohne Phase |
+| später | Frühbeet und Gewächshaus; Samen, Jungpflanzen oder veredelte Pflanzen; Permakultur und Hügelbeete; Bäume, die kein Obst tragen | groß | Idee, noch ohne Phase |
 | laufend | Daten prüfen (NABU, DüV, PVGIS) | klein | am 14.12. geprüft, Rest siehe unten |
 
 ---
@@ -380,6 +380,26 @@ Beim Besorgen wählt man, **in welcher Form** eine Kultur in den Garten kommt:
 - **Veredelte Pflanzen**: zum Beispiel Tomate, Gurke oder Aubergine auf einer kräftigen Unterlage. Sie sind robuster gegen Bodenkrankheiten und Kälte und tragen mehr. Bei Obstbäumen gibt es die Unterlage schon (`07-obstbaeume.md`).
 
 Im Modell ändert die Wahl den Start (Pflanzdatum, Größe), das Risiko (Keimung, Schnecken an Keimlingen) und die Robustheit. Die Wirkung kommt wie immer aus Quellen.
+
+### Permakultur und Hügelbeete
+Ein eigenes Themenfeld: Den Garten als Kreislauf anlegen, der sich zum großen Teil selbst trägt. Mögliche Bausteine:
+- **Hügelbeet**: Kern aus Ästen und Grasschnitt, darüber Laub, Kompost und Erde. In den ersten Jahren gibt die Rotte Wärme und Stickstoff ab, das Beet sackt jedes Jahr etwas zusammen, die große Oberfläche trocknet schneller. Im Modell: mehr Stickstoff und Wärme am Anfang, mehr Gießbedarf, nach einigen Jahren ein normales Beet.
+- **Weitere Beetformen**: Hochbeet, Kräuterspirale, Keyhole-Beet.
+- **Mischkultur und Pflanzgilden** über die bestehende Nachbarschaftstabelle hinaus, zum Beispiel die „drei Schwestern“ Mais, Bohne und Kürbis.
+- **Dauerkulturen**: Rhabarber, Topinambur, mehrjährige Kräuter, Beerensträucher.
+- **Kreisläufe**: Mulchen statt Umgraben, Gründüngung, Wurmkiste, Jauchen aus Brennnessel und Beinwell, Totholz und Benjeshecke als Lebensraum.
+- **Zonen**: Was oft gebraucht wird, liegt nah am Haus, Wildes weiter weg.
+
+Vieles davon hat im Modell schon einen Ansatz (Kompost, Mulch, Phacelia, Nachbarschaft, Hecke, Laubhaufen). Die Wirkungen müssen belegt sein; wo es nur Erfahrungswissen gibt, steht das dabei wie heute bei der Mischkultur („Überlieferung“).
+
+### Bäume, die kein Obst tragen
+Neben den Obstbäumen auch Bäume, die einfach zum Garten oder zur Gegend gehören. Für Süddeutschland zum Beispiel Fichte, Tanne, Kiefer, Eiche, Buche, Linde, Ahorn, Birke, Rosskastanie, Esskastanie und Walnuss. In anderen Regionen andere: am Mittelmeer Olive, Pinie, Zypresse und Feige, in trockenen Gegenden wie Mexiko Kakteen und Agaven. Welche Bäume angeboten werden, hängt vom Regionen-Paket ab (Phase 9).
+
+Jeder Baum wirkt im Modell, nicht nur im Bild:
+- **Schatten und Konkurrenz** um Wasser und Licht, wie bei den Obstbäumen; Nadelbäume werfen das ganze Jahr Schatten.
+- **Laub und Nadeln**: Eichen- und Nadelstreu verrottet langsam und säuert, Laub von Linde und Ahorn ist guter Kompost. Walnuss hemmt manche Pflanzen in ihrer Nähe.
+- **Tiere**: Eichelhäher und Eichhörnchen an Eiche und Hasel, Meisen und Spechte, Insekten an Linde und Weide.
+- **Größe und Zeit**: Ein Baum wächst über Jahrzehnte. Was man pflanzt, sieht man erst nach Jahren groß, und ein großer Baum lässt sich nicht einfach versetzen.
 
 ---
 
