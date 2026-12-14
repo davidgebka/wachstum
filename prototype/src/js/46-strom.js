@@ -1,12 +1,12 @@
 // ---------- Strom vom Schuppendach (Roadmap Phase 6.5): Modell ----------
 // Ertrag je Tag = Modulleistung × Monatsertrag je kWp × Wetter × Ausrichtung × Schatten.
-// Monatsertrag: Größenordnung für Süddeutschland nach dem PVGIS-Rechner der EU (Module optimal geneigt, mit
-// Verlusten; rund 1 150 kWh je kWp und Jahr). PVGIS war aus der Entwicklungsumgebung nicht erreichbar, die Werte
-// sind gerundete Erfahrungswerte und gehören noch mit PVGIS für den Standort abgeglichen.
-// Ein Modul hat 400 Wp. Zwei Module bringen im Juni gut 4 kWh am Tag, im Dezember etwa 0,7 kWh.
+// Monatsertrag: PVGIS 5.3 der EU (re.jrc.ec.europa.eu, Strahlung SARAH3 2005–2023) für Ulm (48,40° N, 9,99° O),
+// Module 35° nach Süden (nahe am Optimum), 14 % Systemverluste: 1 115 kWh je kWp und Jahr. Die Faktoren für die
+// Ausrichtung passen zu PVGIS: Ost-West mit 25° Neigung 0,83, flach aufgeständert mit 10–15° 0,92–0,95.
+// Ein Modul hat 400 Wp. Zwei Module bringen im Juni gut 3,5 kWh am Tag, im Dezember knapp 1 kWh.
 // Akku 1 kWh (Lade- und Entladeverluste zusammen 10 %). Tagsüber versorgt das Dach die Tagverbraucher in der
 // gewählten Reihenfolge, der Überschuss lädt den Akku, der Rest verfällt. Abends kommt alles aus dem Akku.
-const PVM = [1.3, 2.2, 3.2, 4.4, 4.9, 5.2, 5.3, 4.7, 3.6, 2.3, 1.3, 0.9]; // kWh je kWp und Tag, Januar bis Dezember
+const PVM = [1.32, 2.25, 3.31, 4.11, 4.08, 4.43, 4.34, 4.03, 3.61, 2.45, 1.47, 1.21]; // kWh je kWp und Tag, Januar bis Dezember
 const PVKWP = 0.4, BATT = 1.0;
 const PVDIR = { pult: [1.0, 'nach Süden geneigt'], flach: [0.95, 'flach aufgeständert'], sattel: [0.82, 'nach Osten und Westen'] };
 const pwrOf = () => GARD.power || PWR0();

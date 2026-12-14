@@ -248,8 +248,9 @@ test('Strom vom Schuppendach: Ertrag nach Monat und Ausrichtung, Baumschatten, T
     A.cmd('shedKit', { roof: 'pult', solar: 0 }); const none = o.powOk('drip', 200);
     return { jun, dec, junS, shade, junT, off, on, dripDay, none };
   }));
-  expect(r.jun).toBeGreaterThan(3.5); expect(r.jun).toBeLessThan(5.5);
-  expect(r.dec).toBeLessThan(1);
+  // PVGIS für Ulm, zwei Module: Juni gut 3,5 kWh am Tag, Dezember knapp 1 kWh (gut ein Viertel vom Juni)
+  expect(r.jun).toBeGreaterThan(3); expect(r.jun).toBeLessThan(4.5);
+  expect(r.dec).toBeLessThan(r.jun * 0.4);
   expect(r.junS).toBeLessThan(r.jun * 0.9); // Ost-West bringt weniger
   expect(r.shade).toBeLessThan(0.95); expect(r.junT).toBeLessThan(r.jun);
   expect(r.dripDay).toBe(true); expect(r.on).toBeLessThan(r.off);

@@ -1,6 +1,6 @@
 # 09 – Roadmap
 
-Stand: 13. Dezember 2026. Diese Roadmap fasst drei Quellen zusammen:
+Stand: 14. Dezember 2026. Diese Roadmap fasst drei Quellen zusammen:
 
 - die offenen Vorhaben aus `08-oekosystem-und-regionen.md` (Punkte 5, 6 und „Für später“),
 - die Beobachtungen aus dem Test vom 12. Dezember (Bugs, Bedienung, Inhalte, Bild, Klang),
@@ -9,6 +9,8 @@ Stand: 13. Dezember 2026. Diese Roadmap fasst drei Quellen zusammen:
 Doppelte Wünsche sind zusammengelegt: Die „Katzen mit mehr Abwechslung“ aus dem Test sind Teil von Punkt 5 aus `08`. Das „einheitliche Antippen“ enthält Kompost, Tonne und Schuppen. Die Ausbaustufen von Schuppen und Tonne gehören zur Planungsrunde für Gartenelemente.
 
 Die Reihenfolge folgt einer Regel: Zuerst wird repariert, was das Spielen stört. Danach kommt, was die Bedienung leichter macht, und erst dann kommen neue Inhalte.
+
+Am 14. Dezember kamen neue Wünsche dazu: ein Info-Knopf mit Version und Neuerungen, eine einklappbare Leiste auf dem Handy, ein großes Interface-Review vor den Regionen, die beliebtesten Pflanzen je Region, später Nutztiere sowie Frühbeet, Gewächshaus und die Wahl zwischen Samen, Jungpflanzen und veredelten Pflanzen.
 
 ## Überblick
 
@@ -21,8 +23,12 @@ Die Reihenfolge folgt einer Regel: Zuerst wird repariert, was das Spielen stört
 | 4 | Katzen, Hund, Schäden, Vogelscheuche (`08`, Punkt 5) | groß | umgesetzt, Ameisen offen |
 | 5 | Arbeit sichtbar machen und Baumkronen neu (`08`, Punkt 6) | mittel | umgesetzt |
 | 6 | Planungsrunde Gartenelemente: Teich, Schuppen-Baukasten, Ausbaustufen | groß | umgesetzt: Teich, Hecke, Wasserschale, Schuppen-Baukasten, Bauen mit Zeit und Wetter samt Ausbau, Strom |
-| 7 | Weitere Regionen | groß | offen |
-| laufend | Daten prüfen (NABU, DüV) | klein | offen |
+| 7 | Nächste Veröffentlichung: Info-Knopf, Leiste einklappen | klein | offen |
+| 8 | Großes Interface-Review | groß | offen |
+| 9 | Weitere Regionen, mit den beliebtesten Pflanzen je Region | groß | offen |
+| 10 | Nutztiere: Hühner, Laufenten, Ziege, Schaf | groß | offen, nach den Regionen |
+| später | Frühbeet und Gewächshaus; Samen, Jungpflanzen oder veredelte Pflanzen | groß | Idee, noch ohne Phase |
+| laufend | Daten prüfen (NABU, DüV, PVGIS) | klein | am 14.12. geprüft, Rest siehe unten |
 
 ---
 
@@ -84,33 +90,46 @@ Für jede Aktion in beiden Modi prüfen: Bleibt das, was man als Nächstes brauc
 ### 2.1 Ein Prinzip für alle Gartenobjekte
 Antippen öffnet überall ein kleines Menü am Objekt mit den Handgriffen, die gerade gehen. Die Handgriffe laufen über `CMD`, wie heute bei Beeten und Bäumen, damit beide Modi gleich rechnen.
 
-| Objekt | Handgriffe | Stand |
+| Objekt | Handgriffe | Stand (geprüft am 14.12.) |
 |---|---|---|
-| Beet | Feld wählen, säen, ernten, gießen, mulchen | antippbar, aber nicht überall gleich gut treffbar: prüfen |
+| Beet | Feld wählen, säen, ernten, gießen, mulchen | antippbar, trifft aber nicht immer (siehe unten) |
 | Baum | schneiden, ernten, Baumscheibe pflegen (2.3) | antippbar |
-| Komposthaufen | Füllstand ansehen, Grüngut einbringen (3.2), umsetzen, reifen Kompost entnehmen | „Umsetzen“ gibt es als Aufgabe; Antippen bewirkt nichts |
-| Regentonne | Füllstand, leeren, flicken, zweite Tonne | Handgriffe nur über Karten und Aufgaben |
-| Schuppen | Werkzeuge, später Baukasten und Ausbau (Phase 6) | nur verschiebbar |
-| Futterhaus, Nistkasten, Laubhaufen | nachfüllen, ansehen | teils antippbar |
+| Komposthaufen | Füllstand ansehen, Grüngut einbringen (3.2), umsetzen, reifen Kompost entnehmen | umgesetzt: Menü mit Füllstand, Kompost auf ein Beet (Cozy), Umsetzen, Grasschnitt |
+| Regentonne | Füllstand, leeren, flicken, zweite Tonne | umgesetzt: Menü mit Füllstand, Gießkanne füllen (Cozy), zweite Tonne; Leeren und Flicken stehen im Menü, sobald sie als Aufgabe anstehen |
+| Schuppen | Werkzeuge, Baukasten und Ausbau (Phase 6) | umgesetzt: Baukasten oder Baustelle, Strom, Mähen, Baum, Vogelscheuche, Teich, Hecke, Wasserschale |
+| Vogelscheuche, Teich, Hecke, Wasserschale, Katze, Hund | je eigene Handgriffe | umgesetzt (Phase 4 und 6) |
+| Futterhaus | nachfüllen, ansehen | teils: Antippen zeigt einen Text und zählt fürs Vogelbuch, Nachfüllen nur über Aufgaben |
+| Nistkasten, Laubhaufen | ansehen | offen: nicht antippbar (der Igel davor schon) |
+
+**Trefferprobe Beete (14.12.):** Ein Playwright-Lauf hat in der Gartenansicht jedes Feld der drei Beete einmal angetippt. In der Planung öffnete in 78 von 116 Fällen das richtige Beet (67 %), in Cozy in 91 von 116 (78 %). Die Fehltreffer haben drei Ursachen:
+- **Tiere fangen den Tipp ab.** Schnecken, Vögel und Insekten werden vor den Beeten geprüft und haben großzügige Trefferflächen. Ein Tipp auf ein Feld sammelt dann Schnecken ab oder zeigt einen Vogeltext.
+- **Bäume gehen vor.** In der Gartenansicht wird eine Krone vor dem Beet gewählt, auch wenn man durch ihren Rand aufs Beet zielt.
+- **Ein vorderes Beet verdeckt das hintere.** Das ist richtig so, denn man trifft, was man sieht.
+
+Die ersten beiden gehören ins Interface-Review (Phase 8): Tiere nur bei einem genauen Treffer vorziehen, Kronenränder durchlässig machen.
 
 Erst kommen die Handgriffe, die es im Modell schon gibt. Neue Mechaniken folgen in Phase 3 und 6.
 
 ### 2.2 Jeder Zustand ist im Bild zu sehen
-Systematisch prüfen: Welche Zustände rechnet das Modell, und welche davon sieht man? Vorläufige Liste:
+Welche Zustände rechnet das Modell, und welche davon sieht man? Am 14.12. gegen den Code geprüft (`68-zustaende.js`, `55-pflanzenbild.js`, `60-szene.js`, `66-getier.js`):
 
 | Zustand | im Bild? |
 |---|---|
-| Vlies über Blüten am Baum („Blüten vor Frost schützen“) | nein: das war die beobachtete „Tüte über der Blüte“ |
-| Vlies über Beeten | vermutlich nein: im Szenencode gibt es keine Stelle, die es zeichnet |
-| gegossen, nasser Boden | prüfen |
-| gedüngt, Kompost gegeben | prüfen |
-| gemulcht | ja (Mulch im Editor) |
+| Vlies über Blüten am Baum („Blüten vor Frost schützen“) | ja: weiße, halb durchsichtige Haube über der Krone, fünf Tage |
+| Vlies über Beeten | ja: Vliestunnel über dem Beet, fünf Tage |
+| gegossen, nasser oder trockener Boden | ja: Bodenfarbe (nur in der normalen Ansicht und ohne Mulch) |
+| gedüngt, Kompost gegeben | ja: frischer Kompost färbt die Erde zwei Wochen lang |
+| gemulcht | ja: Mulch im Editor, Grasschnitt-Mulch vier Wochen |
 | abgedeckt im Winter | ja |
-| Leimring und Raupengürtel am Baum | prüfen |
-| Läuse, Schnecken, Krautfäule, Schorf | teils |
+| Leimring und Raupengürtel am Baum | ja: heller Gürtel am Stamm |
+| Netz über Beet oder Krone | ja |
+| Baumscheibe frei oder gemulcht | ja |
+| Schnecken | ja: Schnecken am Boden, antippbar |
+| Krautfäule | ja: braune, hängende Blätter |
+| Schorf | ja: olivbraune Krone ab dem Sommer |
+| Trockenstress, Stickstoffmangel | ja: blasse oder hängende Pflanzen |
+| Blattläuse | **nein**: nur als Text im Panel und als Aufgabe. Marienkäfer erscheinen erst in der Beetansicht. Gehört zum offenen Punkt „Ameisen und Läuse mit Leimring“ aus Phase 4 |
 | erntereif | ja (Gesicht, Obst) |
-
-Für alles mit „nein“ entsteht ein eigenes Bild. Der erste Fall ist eine weiße, leicht durchscheinende Haube über der Krone oder den Blütenbüscheln.
 
 ### 2.3 Baumscheibe pflegen
 Antippen des Baums bietet „Baumscheibe freihalten“ (jäten) und „Baumscheibe mulchen“ (mit Grasschnitt oder Kompost) an. Beides ist sichtbar: offene Erde oder Mulchkreis statt Rasen bis zum Stamm. Im Modell gibt es weniger Konkurrenz um Wasser und Stickstoff zwischen Rasen und Baum. Bei Jungbäumen ist der Effekt deutlich, bei alten gering. Die Stärke wird aus der Literatur zu Baumscheiben im Obstbau abgeleitet.
@@ -269,7 +288,7 @@ Verbraucher, jeder mit einer echten Wirkung:
 Was bewusst fehlt: Ein Mähroboter. Das Mähen von Hand ist ein eigener schöner Handgriff im Spiel.
 
 **Stand (umgesetzt):** Modell in `46-strom.js`, Verbraucher in `28-schuppen.js`, Stromkarte, Abend, Lichterkette und Springbrunnen in `85h-strom.js`. Die Stromkarte ist über das Schuppenmenü („Strom und Akku“) und den Gartenbau erreichbar. Ohne Module verweist sie auf den Baukasten.
-- **Ertrag**: Jedes Modul hat 400 Wp. Die Monatswerte je kWp liegen in der Größenordnung von PVGIS für Süddeutschland, rund 1 150 kWh je kWp im Jahr. Die Wetterfolge kommt aus dem Modellwetter: Regentage sind trüb, der Monatsmittelwert bleibt gleich. Die Ausrichtung zählt (Pultdach nach Süden 1,0, Flachdach aufgeständert 0,95, Satteldach Ost-West 0,82). Schatten von Bäumen und Hecken auf dem Dach wird nach Sonnenhöhe gewichtet. Zwei Module auf dem Pultdach liefern im Juni etwa 4,2 kWh am Tag, im Dezember 0,7 kWh, im Jahr rund 950 kWh. **Offen:** PVGIS war aus der Entwicklungsumgebung nicht erreichbar; die Monatswerte müssen noch abgeglichen werden.
+- **Ertrag**: Jedes Modul hat 400 Wp. Die Monatswerte je kWp liegen in der Größenordnung von PVGIS für Süddeutschland, rund 1 150 kWh je kWp im Jahr. Die Wetterfolge kommt aus dem Modellwetter: Regentage sind trüb, der Monatsmittelwert bleibt gleich. Die Ausrichtung zählt (Pultdach nach Süden 1,0, Flachdach aufgeständert 0,95, Satteldach Ost-West 0,82). Schatten von Bäumen und Hecken auf dem Dach wird nach Sonnenhöhe gewichtet. Zwei Module auf dem Pultdach lieferten im Juni etwa 4,2 kWh am Tag, im Dezember 0,7 kWh, im Jahr rund 950 kWh. Am 14.12. mit PVGIS abgeglichen, siehe „Daten prüfen“: Seitdem liefern zwei Module im Juni gut 3,5 kWh am Tag, im Dezember knapp 1 kWh, im Jahr rund 890 kWh.
 - **Akku** 1 kWh mit 10 % Verlust. Tagsüber versorgt das Dach die Tagverbraucher in der gewählten Reihenfolge, der Überschuss lädt den Akku, der Rest verfällt. Abends kommt alles aus dem Akku. Die Karte zeigt den Tag (erzeugt, Akku am Abend, verfallen), Monatsbalken für erzeugt und gebraucht und je Verbraucher, ob er heute versorgt ist. Die Reihenfolge stellt man mit ▲▼ um, jeder Verbraucher lässt sich ein- und ausschalten.
 - **Verbraucher mit Wirkung im Modell:**
   - Tropfschlauch (April bis Anfang Oktober): gießt durstige Beete aus der Tonne mit etwa einem Fünftel weniger Wasser. Fehlt Wasser, springt der Regner aus der Leitung ein.
@@ -283,17 +302,133 @@ Was bewusst fehlt: Ein Mähroboter. Das Mähen von Hand ist ein eigener schöner
 
 ---
 
-## Phase 7 – Weitere Regionen
+## Phase 7 – Nächste Veröffentlichung
+
+Zwei kleine Dinge, die in die nächste Veröffentlichung sollen.
+
+### 7.1 Info-Knopf
+Ein kleiner Knopf (ⓘ) öffnet eine Karte mit drei Teilen:
+- **Version**: Versionsnummer und Datum der Veröffentlichung.
+- **Neu seit der letzten Version**: eine kurze Liste in Spielsprache, nicht in Entwicklersprache.
+- **Geplant**: die nächsten Schritte aus dieser Roadmap in wenigen Zeilen.
+
+Damit die Karte nicht veraltet, kommen Version, Neuerungen und Plan aus einer Datei, die beim Bauen (`build.py`) eingelesen wird. Mit der Versionsnummer lässt sich auch der Service Worker (`sw.js`) versionieren.
+
+### 7.2 Untere Leiste einklappen (Handy)
+Auf dem Handy kann man die untere Leiste mit allen Knöpfen nach unten wegklappen, in Cozy und in der Planung. Dann sieht man nur den Garten und kann zuschauen. Ein schmaler Griff oder Pfeil holt die Leiste zurück. Der Zustand bleibt gespeichert. Die Zeit läuft dabei weiter.
+
+---
+
+## Phase 8 – Großes Interface-Review
+
+Die Bedienung ist über viele Runden gewachsen. Dabei haben sich Doppelungen, Sonderwege und Logiken eingeschlichen, die man erst sieht, wenn man alles nebeneinanderlegt. Dieses Review kommt **vor den Regionen**, weil die Regionen neue Auswahl, Texte und Karten bringen und auf einer aufgeräumten Bedienung aufbauen sollen.
+
+Vorgehen:
+1. **Bestandsaufnahme**: Alle Wege zu einem Handgriff aufschreiben (Panel, Cozy-Leiste, Objektmenü, Aufgaben, Schuppenmenü, Gartenbau), dazu jeden Dialog und jede Karte, getrennt nach Planung und Cozy, Desktop und Handy.
+2. **Doppelungen und Sonderwege** finden: Was geht auf zwei Wegen unterschiedlich? Wo führt ein Knopf woandershin als ein gleichnamiger? Was ist nur in einem Modus erreichbar, ohne dass es einen Grund gibt?
+3. **Antippen und Vorrang** klären: Tiere, Bäume, Objekte und Beete greifen in fester Reihenfolge (siehe Trefferprobe in 2.1). Eine Regel für alle: Was man sieht und genau trifft, gewinnt.
+4. **Neu denken**: eine einheitliche Struktur für Menüs, Karten und Leisten. Eine Stelle pro Handgriff, gleiche Wörter für gleiche Dinge.
+5. **Tests** für die neue Struktur, dann umbauen, in kleinen Schritten.
+
+---
+
+## Phase 9 – Weitere Regionen
 
 Aus `08`, „Für später“: Norddeutschland, Alpenraum und mediterran als Datenpakete in `15-region.js`, dazu eine Auswahl im Spiel. Die Sichtungsdaten kommen aus GBIF, Klimadaten vom DWD und von Open-Meteo.
+
+### 9.1 Die beliebtesten Pflanzen je Region (Recherche)
+Für jede Region, auch die mediterrane, werden die **rund 100 beliebtesten Pflanzen im Hausgarten** recherchiert: Gemüse, Kräuter, Obst, Beeren und Blumen. Je Pflanze: Saat- oder Pflanzfenster, Platz, Familie, Stickstoff (DüV, wo vorhanden), Wasserbedarf (FAO-56), Blüte und eine Quelle. Daraus ergibt sich, welche Kulturen das Spiel als Nächstes braucht. Die offenen Kulturen aus Phase 3 (Mangold, Erbse, Rote Bete, Paprika, Schnittlauch, Thymian, Salbei, Pfefferminze) gehen in diese Liste ein.
+
+Mögliche Quellen: Aussaatkalender und Sortenlisten der Landesanstalten, Verkaufszahlen von Saatgut und Jungpflanzen, Gartenumfragen; für den Mittelmeerraum die Anbaukalender aus Italien, Spanien und Südfrankreich.
+
+---
+
+## Phase 10 – Nutztiere (nach den Regionen)
+
+Ein Erweiterungspaket für später: Tiere, die man selbst hält.
+- **Hühner** zuerst: Stall und Auslauf, Futter, Eier, Mist für den Kompost. Hühner scharren und fressen Schnecken, aber auch Jungpflanzen.
+- **Enten und Laufenten**: Laufenten sind bekannt als Schneckenjäger, brauchen aber Wasser (Teich aus 6.2).
+- **Ziege oder Schaf**: Wiese statt Mähen, braucht Platz und einen Unterstand.
+
+Wie bei den Wildtieren hat jedes Tier eine Wirkung im Modell, mit Quelle. Welche Tiere und Rassen angeboten werden, hängt von der Region ab (Phase 9).
+
+---
+
+## Für später (noch ohne Phase)
+
+Ideen, die gut ins Spiel passen, aber noch keinen Platz in der Reihenfolge haben.
+
+### Frühbeet und Gewächshaus
+Ein **Frühbeet** (Kasten mit Glas- oder Folienklappe) und ein **Gewächshaus** oder Folientunnel verlängern die Saison: früher säen, später ernten, wärmeliebende Kulturen wie Tomate, Paprika und Gurke sicherer. Im Modell wirken sie auf Temperatur, Frost, Regen und Krautfäule: Unter Dach bleiben die Blätter trocken, dafür muss man gießen und lüften, sonst wird es zu heiß. Sie brauchen Platz, werfen Schatten und werden wie der Schuppen gebaut (6.4). Die Vorkultur auf der Fensterbank (`87-vorkultur.js`) und die Heizmatte (6.5) sind die Vorstufe.
+
+### Samen, Jungpflanzen, veredelte Pflanzen
+Beim Besorgen wählt man, **in welcher Form** eine Kultur in den Garten kommt:
+- **Samen**: günstig, große Sortenwahl, aber selbst vorziehen oder direkt säen, mit Ausfällen.
+- **Jungpflanzen oder Setzlinge** aus der Gärtnerei: später kaufen, sofort pflanzen, weniger Risiko, weniger Sorten.
+- **Veredelte Pflanzen**: zum Beispiel Tomate, Gurke oder Aubergine auf einer kräftigen Unterlage. Sie sind robuster gegen Bodenkrankheiten und Kälte und tragen mehr. Bei Obstbäumen gibt es die Unterlage schon (`07-obstbaeume.md`).
+
+Im Modell ändert die Wahl den Start (Pflanzdatum, Größe), das Risiko (Keimung, Schnecken an Keimlingen) und die Robustheit. Die Wirkung kommt wie immer aus Quellen.
 
 ---
 
 ## Laufend – Daten prüfen
 
-- **Vogelhäufigkeiten** in `15-region.js` mit den NABU-Ergebnissen der „Stunde der Gartenvögel“ und der „Stunde der Wintervögel“ für Bayern und Baden-Württemberg abgleichen. nabu.de ist inzwischen erreichbar.
-- **Stickstoffbedarf** je Kultur gegen die DüV, Anlage 4, Tabelle 4, prüfen (`05-modell-und-funktionen.md`).
-- Neue Kulturen und Mechaniken (Phase 3 und 6) gleich mit Quellen anlegen.
+### Ergebnis vom 14. Dezember
+
+**Solarstrom (PVGIS):** PVGIS 5.3 ist erreichbar. Für Ulm (Module 35° nach Süden, 14 % Verluste, Strahlung SARAH3 2005–2023) liefert es 1 115 kWh je kWp im Jahr. Das Modell hatte rund 1 200 kWh mit zu viel Sommer (Juni 5,2 statt 4,4 kWh je kWp und Tag) und zu wenig Dezember (0,9 statt 1,2). Die Monatswerte in `46-strom.js` sind jetzt die von PVGIS. Die Faktoren für die Ausrichtung passen: Ost-West mit 25° Neigung bringt bei PVGIS das 0,83-fache (Modell 0,82), flach aufgeständert mit 10–15° das 0,92- bis 0,95-fache (Modell 0,95).
+
+**Gartenvögel (NABU):** Die Ergebnisse je Bundesland sind über nabu.de nicht mehr zu bekommen. Die alten Ergebnisseiten sind nach dem Umbau der Seite verschwunden. Geprüft wurde deshalb gegen die bundesweite Tabelle der Stunde der Gartenvögel 2016, die die deutsche Wikipedia mit Quelle NABU zitiert (Anteil der Gärten mit der Art in einer Zählstunde im Mai). Ein Monat im Garten sieht mehr als eine Stunde, deshalb darf das Modell nicht darunter liegen und bei Arten, die nur überfliegen, etwas darüber.
+
+| Art | NABU 2016 | Modell vorher (Mai) | Modell jetzt |
+|---|---|---|---|
+| Amsel | 97 % | 95 % | 95 % |
+| Kohlmeise | 86 % | 85 % | 85 % |
+| Blaumeise | 77 % | 70 % | 80 % |
+| Elster | 71 % | 50 % | 72 % |
+| Haussperling | 64 % | 85 % | 70 % |
+| Rotkehlchen | 56 % | 50 % | 56 % |
+| Star | 53 % | 60 % | 60 % |
+| Buchfink | 49 % | 45 % | 50 % |
+| Grünfink | 44 % | 35 % | 45 % |
+| Ringeltaube | 44 % | 55 % | 55 % |
+| Feldsperling | 39 % | 45 % | 45 % |
+| Rabenkrähe | 29 % | 40 % | 40 % |
+| Buntspecht | 29 % | 20 % | 30 % |
+| Hausrotschwanz | 23 % | 40 % | 30 % |
+| Mauersegler | 20 % | 60 % | 35 % |
+| Mehlschwalbe | 18 % | 35 % | 25 % |
+| Rauchschwalbe | 9 % | 30 % | 15 % |
+
+Offen: **Eichelhäher** (25 %) und **Türkentaube** (19 %) gehören zu den 20 häufigsten Arten, fehlen aber im Spiel. Sie brauchen ein eigenes Vogelbild. Die Winterwerte (Stunde der Wintervögel) sind bei Wikipedia nur als Vögel je Garten angegeben, nicht als Anteil der Gärten. Sie bleiben ungeprüft, bis die NABU-Auswertung wieder erreichbar ist.
+
+**Stickstoff (DüV):** Geprüft gegen die Düngeverordnung, Anlage 4, Tabelle 4 (Gemüse und Erdbeeren) und Tabelle 2 (Kartoffel), von gesetze-im-internet.de. Das Modell rechnet die **Aufnahme** der Pflanze (`NUP` in `40-simulation.js`). Die Bedarfswerte der DüV für Gemüse schließen einen Vorrat im Boden zur Ernte ein, die Aufnahme liegt deshalb meist 30 bis 60 kg N/ha darunter. Sie darf nicht darüber liegen.
+
+| Kultur | DüV-Bedarfswert (Ertrag) | Modell (Aufnahme) | Bewertung |
+|---|---|---|---|
+| Buschbohne | 110 (120 dt/ha) | 110, davon 65 % selbst gebunden | passt |
+| Kohlrabi | 230 (450 dt/ha) | 180 | passt |
+| Endivie | 150–190 | 120 | passt |
+| Möhre | 115–125 (Bund-, Waschmöhre) | 110 | passt |
+| Zwiebel | 155 (Trockenzwiebel) | 110 | passt |
+| Kopfsalat | 150 (500 dt/ha) | 90 | eher niedrig |
+| Feldsalat | 85 | 50 | passt |
+| Kartoffel | 180 (Tabelle 2, 450 dt/ha) | 150 | passt |
+| **Kürbis** | **140 (400 dt/ha)** | **190 → 130** | lag über dem Bedarfswert, gesenkt |
+| Erdbeere | 60 je Abschnitt (Frühjahr, nach der Ernte) | 90 im Jahr | passt |
+| Porree (Lauch) | 250 (600 dt/ha) | 160 | eher niedrig; Hausgarten erntet weniger als 600 dt/ha |
+| Gurke (Einleger) | 210 (800 dt/ha) | 140 | passt bei Hausgarten-Ertrag |
+| Zucchini | 250 (650 dt/ha) | 170 | passt bei Hausgarten-Ertrag |
+| Radieschen | 110 | 60 | passt |
+| Spinat | 100 (Baby) bis 190 (Standard) | 120 | passt |
+| Petersilie | 160 bis zum 1. Schnitt | 110 | passt |
+| Dill | 85 (Frischmarkt) | 70 | passt |
+| Tomate, Basilikum, Ringelblume, Phacelia | nicht in der Tabelle | 200, 80, 60, 80 | Quelle fehlt noch |
+
+### Weiter offen
+- **Vogelhäufigkeiten je Bundesland und im Winter**: sobald NABU die Auswertung wieder anbietet, sonst über die LBV-Ergebnisse für Bayern.
+- **Eichelhäher und Türkentaube** ins Spiel aufnehmen.
+- **Stickstoff** für Tomate, Basilikum, Ringelblume und Phacelia aus einer anderen Quelle belegen (zum Beispiel Düngeempfehlungen der Landesanstalten).
+- Neue Kulturen und Mechaniken gleich mit Quellen anlegen.
 
 ---
 
