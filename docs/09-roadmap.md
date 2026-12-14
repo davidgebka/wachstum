@@ -25,7 +25,7 @@ Am 14. Dezember kamen neue Wünsche dazu: ein Info-Knopf mit Version und Neuerun
 | 6 | Planungsrunde Gartenelemente: Teich, Schuppen-Baukasten, Ausbaustufen | groß | umgesetzt: Teich, Hecke, Wasserschale, Schuppen-Baukasten, Bauen mit Zeit und Wetter samt Ausbau, Strom |
 | 7 | Nächste Veröffentlichung: Info-Knopf, Leiste einklappen | klein | umgesetzt (Version 0.15) |
 | 8 | Großes Interface-Review | groß | offen |
-| 9 | Weitere Regionen, mit den beliebtesten Pflanzen je Region; Sprache passend zur Region (?) | groß | offen |
+| 9 | Weitere Regionen: Umbau (`10-regionen-umbau.md`), dann Ligurien und Japan, mit den beliebtesten Pflanzen je Region; Sprache passend zur Region (?) | groß | Umbau geplant |
 | 10 | Nutztiere: Hühner, Laufenten, Ziege, Schaf | groß | offen, nach den Regionen |
 | später | Frühbeet und Gewächshaus; Samen, Jungpflanzen oder veredelte Pflanzen | groß | Idee, noch ohne Phase |
 | laufend | Daten prüfen (NABU, DüV, PVGIS) | klein | am 14.12. geprüft, Rest siehe unten |
@@ -338,7 +338,9 @@ Vorgehen:
 
 ## Phase 9 – Weitere Regionen
 
-Aus `08`, „Für später“: Norddeutschland, Alpenraum und mediterran als Datenpakete in `15-region.js`, dazu eine Auswahl im Spiel. Die Sichtungsdaten kommen aus GBIF, Klimadaten vom DWD und von Open-Meteo.
+Entschieden am 14.12.: Die Erweiterung startet mit **Süddeutschland, Ligurien (flach, Trockenmauer am Rand) und Japan**. Norddeutschland dient intern als erste Probe und kommt danach. Brasilien, Kenia und Kanada folgen in einer zweiten Erweiterung mit Südhalbkugel und Regenzeiten.
+
+Vor den Inhalten wird die App umgebaut, damit Regionen reine Datenpakete werden: Profil und Gärten getrennt, Klima aus Monatswerten, Wachstum über Wärmesumme und über den Jahreswechsel, Jahreszeiten statt fester Tage, Rollen statt Arten, Hütte und Umgebung je Region. Der Plan mit den Schritten R0 bis R9 steht in `10-regionen-umbau.md`. Die Sichtungsdaten kommen aus GBIF, Klimadaten vom DWD und von Open-Meteo.
 
 ### 9.1 Die beliebtesten Pflanzen je Region (Recherche)
 Für jede Region, auch die mediterrane, werden die **rund 100 beliebtesten Pflanzen im Hausgarten** recherchiert: Gemüse, Kräuter, Obst, Beeren und Blumen. Je Pflanze: Saat- oder Pflanzfenster, Platz, Familie, Stickstoff (DüV, wo vorhanden), Wasserbedarf (FAO-56), Blüte und eine Quelle. Daraus ergibt sich, welche Kulturen das Spiel als Nächstes braucht. Die offenen Kulturen aus Phase 3 (Mangold, Erbse, Rote Bete, Paprika, Schnittlauch, Thymian, Salbei, Pfefferminze) gehen in diese Liste ein.

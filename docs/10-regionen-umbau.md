@@ -1,0 +1,192 @@
+# 10 – Umbau für Regionen
+
+Stand: 14. Dezember 2026. Dieser Plan beschreibt, wie die App umgebaut wird, damit Regionen als Datenpakete dazukommen können, ohne dass der Code für jede Region Sonderwege braucht. Er gehört zu Phase 9 der Roadmap (`09-roadmap.md`).
+
+## Entscheidungen
+
+- **Startauswahl**: Süddeutschland (gibt es), **Ligurien** und **Japan**. Norddeutschland wird intern als erste Probe für den Ablauf gebaut und später nachgeliefert. Brasilien, Kenia und Kanada kommen in eine zweite Erweiterung, zusammen mit dem Umbau für Südhalbkugel und Regenzeiten.
+- **Ligurien ist flach**, mit einer Trockenmauer am Rand. Keine Terrassen, kein Hang.
+- **Kleidung** wird je Region freigeschaltet und kann danach in jeder Region getragen werden.
+
+## Grundsatz
+
+Eine Region ist ein **Datenpaket**. Der Code fragt nur noch das Paket (`REG`) und nennt keine Art, keinen Monat und kein Bauteil mehr beim Namen. Drei Regeln:
+
+1. **Biologie ist global, Auswahl ist regional.** Kulturen, Obstbäume, Vögel und Tiere stehen je einmal in einem Katalog, mit ihren Kennwerten. Das Paket sagt, welche davon in der Region vorkommen, wie häufig, mit welchem Namen und welchen Terminen.
+2. **Jahreszeiten kommen aus dem Klima, nicht aus dem Kalender.** Wann der Rasen wächst, die Igel schlafen oder das Futterhaus hängt, wird aus Temperatur und Regen der Region berechnet oder steht im Paket. Es gibt keine festen Tageszahlen mehr im Code.
+3. **Der Code kennt Rollen, nicht Arten.** Die Logik fragt nach „dem Vogel, der Läuse frisst“ oder „dem Tier, das Schnecken frisst“. Das Paket sagt, wer das ist: Kohlmeise und Igel in Süddeutschland, Japanmeise und Kröte in Japan.
+
+**Süddeutschland bleibt gleich.** Jeder Umbauschritt wird an einem festen Vergleichsstand geprüft (siehe R0). Was sich dabei ändert, muss begründet sein und im Test stehen.
+
+---
+
+## Was heute fest eingebaut ist
+
+Ergebnis der Durchsicht des Codes am 14.12.:
+
+| Bereich | Wo | Was fest ist |
+|---|---|---|
+| Region | `15-region.js:49` | `REG = REGIONS.sued` für alle Standorte. Kein Standort gehört zu einer Region, es gibt keine Auswahl. |
+| Spielstand | `50-zustand.js` | Ein einziger Speicherplatz (`wachstum-prototyp-v1`). Garten, Figur, Ziele und Einstellungen liegen gemischt darin. |
+| Wetter | `40-simulation.js:38–60` | Eine Sinuskurve für Mitteleuropa, je Standort nur verschoben (`t`) und gestreckt (`r`). Keine Sommertrockenheit, keine Regenzeit, kein Taifun, keine Südhalbkugel. |
+| Wachstum | `40-simulation.js:122–145` | Reife relativ zum Normaljahr in Ulm, begrenzt auf 0,6- bis 1,6-fache Dauer. Herbstfrost wird erst ab Tag 245 gesucht, Spätfrost nur vor Tag 190. |
+| Jahresgrenze | `20-kulturen.js`, `40-simulation.js` | Jede Pflanzung liegt in einem Gartenjahr (Tag 1–366). Was im Herbst gesät und im Frühjahr geerntet wird, geht nicht. In Ligurien ist das aber die Hauptsaison. |
+| Kulturen | `20-kulturen.js` | `PLAN` mit festen Tagen für Ulm. Kulturen haben Ein-Zeichen-Schlüssel (21 Buchstaben belegt). |
+| Obst | `25-obst.js` | Blüte und Kältebedarf relativ zu Ulm (gut). Alle Arten werfen im Herbst Laub; immergrüne Bäume (Zitrone, Olive) gibt es nicht. |
+| Feste Tage | 29 Dateien | Rund 330 feste Tageszahlen: Futterhaus (Tag 305–90), Mähsaison, Brutzeit, Schmetterlinge, Rasenfarbe, Musikstimmung, Winterfest und mehr. Am meisten in `45-baum.js` (78), `40-simulation.js` (38), `80-panel.js` (25) und `66-getier.js` (24). |
+| Tiere | `41-schaeden.js`, `62-tiere.js`, `66-getier.js`, `67-hund.js` | Katzen, Igel, Schnecken und Schmetterlinge fest. Logik hängt an Vogelschlüsseln (`'amsel'`, `'meise'`). |
+| Strom | `46-strom.js:9` | Monatsertrag (PVGIS) nur für Ulm. |
+| Hütte | `28-schuppen.js`, `60b-schuppen.js` | Baukasten mit Holz, Blech, Mauerwerk; ohne regionale Stile und Vorgaben. |
+| Garten | `30-garten.js:13` | Ein Standardgarten (`G0`) mit Apfel, Zwetschge und süddeutschen Beeten. |
+| Figur | `50-zustand.js:3–16`, `64-figur.js:294ff` | Kleidung als feste Listen. Hüte kommen schon mit Zielen (`HATGOAL`); darauf lässt sich aufbauen. |
+| Texte, Klang | `64-sprueche.js`, `92-klang.js`, 19 Dateien | Eisheilige, Amsel, Igel, Kuckuck, Kirchenjahr in Texten und Klängen. |
+| Regeln | `43-hecke.js`, `20-kulturen.js` | Heckenschnitt nach dem Bundesnaturschutzgesetz, Stickstoff nach der Düngeverordnung (DüV). Beides gilt nur in Deutschland. |
+
+---
+
+## Umbauschritte
+
+Die Schritte bauen aufeinander auf. Nach jedem Schritt läuft das Spiel wie vorher, mit Süddeutschland als einziger Region. Erst ab R9 kommen neue Inhalte.
+
+### R0 – Vergleichsstand und Inventur (klein)
+- **Vergleichsstand**: Für vier Standorte und drei Jahre werden Wetter (Summen je Monat), Reifetermine, Erträge, Stickstoff, Tiergäste je Tag und die Aufgabenliste als Datei gespeichert. Ein neuer Test vergleicht nach jedem Schritt dagegen.
+- **Inventur der festen Tage**: Jede der rund 330 Stellen kommt in eine Liste und wird einer Art zugeordnet:
+  - **Biologie**: hängt am Klima (Rasenwachstum, Laubfall, Brutzeit, Schneckenzeit).
+  - **Brauch oder Regel**: hängt an Menschen (Futterhaus ab November, Heckenschnitt nach Gesetz, Winterfest im Oktober).
+  - **Bild und Klang**: Rasenfarbe, Musikstimmung, Vogelrufe.
+
+  Die Liste wird die Arbeitsliste für R5.
+
+### R1 – Spielstand teilen: Profil und Gärten (mittel)
+Jede Region bekommt ihren **eigenen Garten**. Was zur Person gehört, liegt im **Profil**.
+
+| Profil (für alle Regionen) | Garten (je Region) |
+|---|---|
+| Figur, freigeschaltete Kleidung, Name | `GARD`, Eingriffe, Baumeingriffe, Vorfrucht, Verlauf |
+| Einstellungen (Ton, Musik, Lautstärke, Folgen, Kleidung nach Wetter) | Jahr, Tag, Tempo, Tagebuch, gemessenes Wetter |
+| Tour, gesehene Version, aktive Region | Samentüten, Ziele, Vogelbuch, Rezepte |
+| Freigeschaltete Regionen (falls es das gibt) | Hund oder anderes Haustier (siehe offene Fragen) |
+
+- Speicher: `wachstum-profil` und `wachstum-garten-<region>`.
+- **Übernahme**: Ein alter Spielstand wird einmalig in das Profil und den Garten `sued` aufgeteilt. Dafür gibt es einen Test mit einem alten Spielstand.
+- Export und Import (`86-tagebuch.js`) speichern einen Garten oder alle Gärten samt Profil.
+- `sanData` prüft Garten und Profil getrennt.
+
+### R2 – Region aktiv machen (klein bis mittel)
+- Die Pakete kommen in eigene Dateien: `14-regionen.js` (Rahmen, Hilfen, `REGIONS = {}`), `15-region-sued.js`, später `15-region-lig.js` und `15-region-jp.js`. Die Reihenfolge stimmt, weil der Bau die Dateien alphabetisch zusammensetzt.
+- Jeder Standort in `LOCS` bekommt `reg`. `REG` ergibt sich aus dem Standort des aktiven Gartens.
+- **Region wechseln heißt Seite neu laden.** Die aktive Region wird im Profil gespeichert, dann lädt die Seite neu, mit einem kurzen Übergangsbild. Das erspart es, alle Bilder, Tiere und Bauteile im laufenden Betrieb umzubauen. Ein Wechsel ohne Neuladen kann später kommen.
+- Die Standortauswahl im Gartenbau (`84-gartenbau.js`) zeigt nur die Standorte der aktiven Region. Die Region selbst wählt man an einer neuen Stelle („Gärten“, siehe R8).
+- Hamburg, Berlin, Köln und Leipzig bleiben bei Süddeutschland, bis Norddeutschland kommt. Dann ziehen sie um.
+
+### R3 – Klima aus Monatswerten (groß)
+Das Wetter wird nicht mehr aus einer Kurve gebaut, sondern aus **zwölf Monatswerten je Standort**:
+- Höchst- und Tiefstwert, Regenmenge, Regentage, ET0, feuchte Stunden, Streuung der Temperatur.
+- Der Generator glättet die Monatswerte zu Tageswerten. Regentage werden mit der Wahrscheinlichkeit aus den Regentagen gezogen, die Menge so, dass die Monatssumme stimmt.
+- **Trockenphasen und Ereignisse** stehen im Paket statt fest im Code:
+  - Süddeutschland: Sommertrockenheit, Spätfrost um die Eisheiligen.
+  - Ligurien: trockener Sommer, Starkregen im Oktober und November, Tramontana.
+  - Japan: Pflaumenregen (Tsuyu, Juni bis Mitte Juli), Taifun (August bis Oktober, Wahrscheinlichkeit je Monat), schwüle Nächte.
+- **Ereignisse wirken im Modell**: Starkregen schwemmt Stickstoff aus und verschlämmt Saat. Ein Taifun bricht Stangen und Pflanzen (es gibt eine Gegenmaßnahme: anbinden, abdecken) und lässt Obst fallen. Wind trocknet aus.
+- **Kalibrieren**: Für Ulm werden die Monatswerte so gewählt, dass der neue Generator dieselben Mittel und Streuungen liefert wie der alte. Der Vergleich aus R0 zeigt das.
+- **Quellen**: DWD-Klimamittel 1991–2020 für Deutschland. Für Genua, Sanremo, La Spezia, Tokio, Kyōto und weitere Orte rechnen wir die Monatswerte einmal selbst aus dem Open-Meteo-Archiv (ERA5, 1991–2020) und vergleichen sie mit den Klimamitteln der Wetterdienste (Aeronautica Militare, JMA). Die Werte werden mitgeliefert, nicht live geladen.
+- Der Rest bleibt: Sonnenstand aus der Breite, Schnee aus Temperatur und Regen, echtes Wetter von Open-Meteo.
+- Die Südhalbkugel ist erst in der zweiten Erweiterung dran. Monatswerte können sie aber schon jetzt abbilden, nur der Kalender (R5) braucht dann noch Arbeit.
+
+### R4 – Wachstum über Wärmesumme und über den Jahreswechsel (groß)
+- **Wärmesumme statt Ulmer Termin**: Für jede Kultur wird einmal aus dem heutigen Ulmer Normaljahr ausgerechnet, wie viel Wärme sie bis zur Reife und bis zum Ende braucht (`gdd`). Dann reift sie überall nach ihrer Wärme. In Ulm ändert sich dadurch nichts. Die Grenze 0,6 bis 1,6 fällt weg oder wird weiter.
+- **Hitze**: Ab einer Höchsttemperatur je Kultur gibt es Hitzestress, etwa bei Tomaten (Blüten fallen ab über rund 32 °C), Salat (schießt) und Spinat. In Ligurien und Japan ist das wichtig, heute spielt es kaum eine Rolle.
+- **Über den Jahreswechsel**: Eine Pflanzung kann im einen Jahr beginnen und im nächsten enden. Das betrifft Knoblauch, Saubohnen, Winterzwiebeln, Wintersalat, Feldsalat und Erdbeeren in Süddeutschland, und in Ligurien und Japan fast den ganzen Winteranbau. Umsetzung: Termine bekommen einen Jahresversatz, und die Übergabe ins neue Jahr (`CARRY`) nimmt laufende Pflanzungen mit, nicht nur den Stickstoff.
+- Frost: Spät- und Frühfrost werden aus dem Wetter gesucht, ohne die festen Grenzen bei Tag 190 und 245.
+- Obstbäume: Blüte und Kältebedarf funktionieren schon so. Dazu kommen **immergrüne Bäume** (kein Laubfall, frostempfindlich) für Zitrone und Olive.
+
+### R5 – Jahreszeiten-Kalender statt fester Tage (groß, aber gleichförmig)
+Ein Objekt `SEAS` wird je Garten und Jahr berechnet und ersetzt die festen Tageszahlen aus der Inventur (R0):
+- **Aus dem Klima**: Beginn und Ende der Vegetation (Tagesmittel dauerhaft über 5 °C), letzter und erster Frost, Laubfärbung und Laubfall, Rasenwachstum, Brutzeit, Zeit der Schnecken, Schmetterlinge und Bienen, Igelschlaf.
+- **Aus dem Paket (Brauch und Regel)**: Futterhaus, Winterfest, Schnittregeln (in Deutschland Heckenschnitt nach § 39 BNatSchG, in Ligurien und Japan andere oder keine), Feste.
+- **Bild und Klang**: Rasenfarbe, Laubfarben, Musikstimmung und Vogelrufe lesen eine Jahreszeit aus `SEAS` (`win`, `spr`, `sum`, `aut`), zum Beispiel über `seasonAt(d)` statt `d < 80 || d > 340`.
+
+Vorgehen: Datei für Datei, nach der Liste aus R0. Für Süddeutschland liefert `SEAS` genau die heutigen Zahlen, der Vergleich aus R0 bleibt also gleich. Das ist viel Arbeit, aber gleichförmig, und lässt sich gut in kleine Stücke teilen.
+
+### R6 – Rollen statt Arten (mittel)
+- **Vögel**: Jede Art im Paket bekommt Rollen: `laus` (frisst Läuse, nimmt den Nistkasten), `wurm` (sucht im Rasen), `beere` (pickt Beeren und Kirschen), `kohl` (frisst Kohlblätter, wie die Braunohrbülbül in Japan), `nektar`. Die Logik in `66-getier.js` (heute `'amsel'` und `'meise'`) fragt nach Rollen.
+- **Vogelbilder**: Der Bauplan `BIRD` braucht neue Körperformen, die mehrere Regionen nutzen: Möwe (Ligurien), Krähe (Japan, Ligurien), Taube (alle), Bülbül (Japan).
+- **Wildtiere**: Rollen `schnecke` (Igel in Süddeutschland und Ligurien, Kröte in Japan), `bestaeuber`, `nachtlicht` (Glühwürmchen in Japan im Juni), `mauer` (Mauereidechse und Gecko an der ligurischen Trockenmauer), `laut` (Zikaden).
+- **Schädlinge und Schäden** (`41-schaeden.js`): Liste je Region mit Saison und Stärke, gleiche Darstellung wie heute (Schaden sichtbar, Gegenmaßnahme dabei). Neu zum Beispiel: Wildschwein in Ligurien (Gegenmaßnahme Zaun), Krähen und Kohlweißlinge in Japan.
+- **Katzen**: Fellmuster und Charaktere je Region (Japan: dreifarbige Mike-Katze und Stummelschwanz, Ligurien: Straßenkatzen aus der Nachbarschaft).
+- **Haustier**: Der Hund bekommt Rassen-Vorlagen über Größe, Fell, Ohren und Schwanz (neu: Ringelschwanz). Jede Region bringt ihre Vorlagen mit, zum Beispiel Shiba in Japan und Volpino oder Lagotto in Ligurien.
+
+### R7 – Bild und Klang je Region (mittel bis groß)
+- **Hütte**: Der Schuppen-Baukasten bekommt **Stile je Region**. Das Paket legt fest, welche Wände, Dächer, Türen, Fenster und Farben es gibt und welcher Schuppen zu Beginn steht:
+  - Süddeutschland: wie heute.
+  - Ligurien: Bruchstein oder Putz in Ocker und Rosa, Dach aus Mönch- und Nonnenziegeln, grüne Fensterläden.
+  - Japan: dunkles Holz, Ziegel mit glatten Kanten (Kawara), Schiebetür, schmale Holzveranda.
+- **Einfassung des Gartens**: Zaun, Hecke oder Mauer als Bauteil je Region: Holzzaun in Süddeutschland, **Trockenmauer** in Ligurien, Bambuszaun in Japan.
+- **Boden, Wege, Rasen**: Farbe der Erde (Ligurien rotbraun), Wegbelag (Kies, Trittsteine), Rasenart (Japan eher Moos und Bodendecker).
+- **Hintergrund**: Was hinter dem Garten zu sehen ist: Hügel mit Obstwiesen, das Meer mit Olivenhängen, bewaldete Hügel mit Bambus. Dazu Lichtfarbe und Dunst.
+- **Standardgarten**: `G0` kommt aus dem Paket, mit regionalen Beeten, Bäumen und Hütte.
+- **Strom**: PVGIS-Monatswerte je Standort statt nur für Ulm. Für Europa mit der Strahlung SARAH3 wie bisher. Für Japan bietet PVGIS die weltweite Reihe ERA5; zu prüfen ist, ob sie genau genug ist, sonst schätzen wir aus der Strahlung im Open-Meteo-Archiv.
+- **Klang**: Vogelrufe je Paket, dazu Umgebungsgeräusche: Kirchenglocken in Süddeutschland, Möwen und Zikaden in Ligurien, Zikaden, Frösche und ein Windspiel im Sommer in Japan.
+- **Sprüche** (`64-sprueche.js`): Das Paket kann einzelne Sprüche ersetzen oder ergänzen (keine Eisheiligen in Japan, dafür der Pflaumenregen). Die Sprache selbst bleibt die Frage aus 9.2.
+
+### R8 – Gärten, Freischalten und Kleidung (mittel)
+- **Gärten-Auswahl**: eine neue Karte oder ein Menü „Meine Gärten“ mit einem Bild je Region, dem Jahr und dem Stand. Wer eine Region zum ersten Mal öffnet, bekommt ihren Standardgarten.
+- **Kleidung**: Die festen Listen in `CHR` werden ein Katalog mit Herkunft (Region) und Bedingung (Ziel). Freigeschaltetes steht im Profil und ist in jeder Region wählbar. `HATGOAL` geht darin auf. Die Wetterkleidung (`dressFor`) bekommt je Region Vorschläge, etwa ein Handtuch um den Hals bei Schwüle in Japan.
+- **Ziele und Kapitel** (`88-sammeln.js`): Gemeinsame Ziele bleiben. Jede Region bringt dazu ein eigenes Kapitel mit, dessen Belohnungen (Kleidung, Deko) ins Profil gehen.
+- **Naturbuch**: Das Vogelbuch wird zum Naturbuch, mit einem Teil je Region. Es zählt je Garten, die Gesamtzahl steht im Profil.
+- **Rezepte**: je Region aus der eigenen Ernte (Pesto, Minestrone; Umeboshi, Tsukemono).
+
+### R9 – Tests für mehrere Regionen (klein bis mittel)
+- Der Vergleich aus R0 für Süddeutschland läuft weiter.
+- Für jede Region ein Rauchtest: Seite lädt ohne Fehler, ein Jahr läuft durch, im Standardgarten wird jede Kultur geerntet, jeder Vogel des Pakets erscheint mindestens einmal im Jahr, die Hütte und die Einfassung werden gebaut.
+- **Paketprüfung**: Ein Test prüft jedes Paket auf Vollständigkeit. Jede Kultur im Paket steht im Katalog, jede Rolle ist besetzt, jeder Monatswert ist da, jede Quelle ist genannt.
+- Spielstand: Ein alter Stand wird richtig aufgeteilt (R1). Der Wechsel der Region behält beide Gärten. Kleidung bleibt nach dem Wechsel freigeschaltet.
+
+---
+
+## Danach: Inhalte für Ligurien und Japan
+
+Wenn R0 bis R9 stehen, sind die neuen Regionen reine Datenarbeit, mit Recherche nach 9.1:
+
+| | Ligurien | Japan |
+|---|---|---|
+| Standorte | Genua, Sanremo, La Spezia | Tokio, Kyōto, Kanazawa (Schnee an der Japanischen See) |
+| Klima | mild, trockener Sommer, Starkregen im Herbst | heiß und schwül, Pflaumenregen, Taifun, trockener sonniger Winter |
+| Gärtnern | Winter ist Hauptsaison, im Sommer gießen | zwei Saisons, Regen in der Mitte |
+| Kulturen (Auswahl) | Basilikum, Tomate, Zucchini mit Blüte, Saubohne, Artischocke, Mangold, Knoblauch, Rucola, Fenchel | Daikon, Komatsuna, Mizuna, Shiso, Edamame, Aubergine, Japanische Gurke, Frühlingszwiebel, Satoimo |
+| Obst | Zitrone, Olive, Feige, Kaki | Kaki, Ume, Yuzu, Japanische Birne |
+| Vögel | Amsel, Rotkehlchen, Mönchsgrasmücke, Samtkopfgrasmücke, Girlitz, Italiensperling, Mittelmeermöwe, Mauersegler | Mejiro, Braunohrbülbül, Feldsperling, Japanmeise, Orientturteltaube, Krähe, Rauchschwalbe, Japanbuschsänger (Ruf) |
+| Wildtiere | Igel, Mauereidechse, Gecko, Zikaden, Wildschwein | Kröte, Glühwürmchen, Zikaden, Nashornkäfer |
+| Hütte | Stein, Ocker, Mönch- und Nonnenziegel | dunkles Holz, Kawara, Schiebetür |
+| Einfassung | Trockenmauer | Bambuszaun |
+| Haustier | Volpino, Lagotto | Shiba |
+| Kleidung (frei) | Leinenhemd, Strohhut mit breiter Krempe | Arbeitsjacke (Noragi), Stiefel mit Zehe (Jika-tabi), Strohhut (Sugegasa) |
+
+---
+
+## Reihenfolge und Umfang
+
+| Schritt | Inhalt | Umfang | hängt ab von |
+|---|---|---|---|
+| R0 | Vergleichsstand, Inventur der festen Tage | klein | – |
+| R1 | Profil und Gärten trennen | mittel | R0 |
+| R2 | Region aktiv, Pakete in Dateien, Wechsel mit Neuladen | klein bis mittel | R1 |
+| R3 | Klima aus Monatswerten, Ereignisse | groß | R0 |
+| R4 | Wärmesumme, Hitze, Pflanzungen über den Jahreswechsel, immergrüne Bäume | groß | R3 |
+| R5 | Jahreszeiten-Kalender statt fester Tage | groß (gleichförmig) | R3, R0-Inventur |
+| R6 | Rollen statt Arten, Tiere und Schäden je Region | mittel | R2 |
+| R7 | Hütte, Einfassung, Boden, Hintergrund, Strom, Klang, Sprüche | mittel bis groß | R2 |
+| R8 | Gärten-Auswahl, Kleidung und Ziele im Profil | mittel | R1, R2 |
+| R9 | Tests für mehrere Regionen | klein bis mittel | laufend |
+
+R3 bis R5 betreffen fast nur das Modell, R6 bis R8 fast nur Bild und Bedienung. Die beiden Stränge können nebeneinander laufen. R8 berührt die Bedienung und sollte nach dem Interface-Review (Phase 8) kommen. R0 bis R5 können schon vorher beginnen.
+
+**Probe mit Norddeutschland**: Sobald R2 und R3 stehen, wird Norddeutschland als kleines Paket gebaut (gleiche Arten, andere Monatswerte, Backsteinhütte). Daran zeigt sich, ob der Weg vom Paket zum Spiel trägt, bevor die großen Pakete kommen.
+
+## Offene Fragen
+
+1. **Haustier**: Reist der eigene Hund in jede Region mit (Profil), oder hat jeder Garten sein eigenes Tier, mit der Rasse der Region?
+2. **Regionen freischalten**: Sind alle drei Regionen von Anfang an wählbar, oder schaltet man Ligurien und Japan frei, zum Beispiel nach dem ersten Gartenjahr?
+3. **Zeit**: Hat jeder Garten seine eigene Zeit (Jahr, Tag, Tempo), oder laufen alle Gärten gemeinsam weiter? Vorschlag: eigene Zeit je Garten. Beim echten Kalender ist ohnehin für alle Heute.
+4. **Ziele**: Welche Ziele sind gemeinsam, welche gehören zu einer Region?
+5. **Ein-Zeichen-Schlüssel der Kulturen**: Für den Start reichen die rund 30 freien Buchstaben. Bei rund 100 Pflanzen je Region (9.1) nicht mehr. Dann werden die Beetreihen von Zeichenketten auf Listen umgestellt. Das kann bis nach dem Start warten.
