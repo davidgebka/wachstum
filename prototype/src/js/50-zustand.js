@@ -31,7 +31,7 @@ const st = Object.assign({}, S0, HOT.st || {});
 setCalendar(st.realCal);
 let JOUR = (HOT.jour || []).slice();
 // Speichern zwischen Besuchen (falls der Browser es erlaubt)
-const SKEY = 'wachstum-prototyp-v1';
+const SKEY = gardKey(REGK); // Garten der aktiven Region (12-profil.js)
 const store = (() => { try { const ls = window.localStorage; ls.setItem(SKEY + '-t', '1'); ls.removeItem(SKEY + '-t'); return ls; } catch (e) { return null; } })();
 let awayFrom = null;
 const OLDID = ['I', 'II', 'III'];
@@ -71,7 +71,7 @@ const loadSaved = () => {
 };
 // Eingriffe und Tagebuch prüfen (aus Speicher oder importierter Datei)
 const sanData = () => {
-  if (GARD && typeof GARD === 'object' && !LOCS[GARD.loc]) GARD.loc = 'ulm'; // unbekannter Standort (Import, alter Stand)
+  if (GARD && typeof GARD === 'object' && (!LOCS[GARD.loc] || LOCS[GARD.loc].reg !== REGK)) GARD.loc = REG.loc0; // unbekannter Standort oder aus einer anderen Region (Import, alter Stand)
   const okB = (b) => typeof b === 'string' && /^[A-Za-z0-9]{1,5}$/.test(b);
   ACTS = (Array.isArray(ACTS) ? ACTS : []).filter((e) => e && ['comp', 'water', 'leaf', 'slug', 'fleece', 'spray', 'turn', 'poop', 'cover', 'empty', 'mend', 'grass', 'gmulch', 'shoo', 'rinse', 'fishfeed', 'hedgecut', 'bathfill'].includes(e.t) && okB(e.b) && Number.isFinite(+e.d)).map((e) => ({ t: e.t, b: e.b, d: +e.d, y: Math.round(fin(e.y, 2000, 2200, Y0)), mm: e.mm != null ? fin(e.mm, 1, 60, 10) : undefined, l: e.l != null ? Math.round(fin(e.l, 0, 999, 0)) : undefined }));
   // Eingriffe an Obstbäumen: bekannte Art, Baum, Tag, Astgruppe, Schnitt- oder Veredlungsart, Sorte
@@ -111,12 +111,16 @@ const sanData = () => {
   Object.keys(st.vpick).forEach((k) => { if (!varOf(k, st.vpick[k])) delete st.vpick[k]; });
   Object.keys(st.done).forEach((k) => { const v = st.done[k]; if (k.length > 160 || !Number.isFinite(+v) || +k.slice(0, 4) < st.year - 1) delete st.done[k]; else st.done[k] = Math.round(fin(v, 1, 366, 1)); });
 };
-loadSaved(); sanData();
+// Profil über den Garten legen: Figur und Einstellungen gelten in jedem Garten (nicht beim Neuladen im Editor)
+const applyProfile = () => { if (!store || HOT.st || !PROFILE.st) return; PROF.forEach((k) => { if (k in PROFILE.st) st[k] = PROFILE.st[k]; }); };
+loadSaved(); applyProfile(); sanData();
+// Region wechseln (R2): Garten und Profil speichern, neue Region ins Profil, Seite neu laden. Jeder Garten behält seinen Stand.
+const switchRegion = (k) => { if (!REGIONS[k] || k === REGK || !store) return false; save(); const p = JSON.parse(store.getItem(PKEY) || '{}'); p.v = 1; p.reg = k; store.setItem(PKEY, JSON.stringify(p)); location.reload(); return true; };
 LAT = locNow().lat * Math.PI / 180; WX = genWX(st.year, GARD.loc);
 const snapState = () => ({ st: Object.assign({}, st, { edit: false, gedit: false }), gard: packGarden(), acts: ACTS, tacts: TACTS, autoWater, carry: CARRY, hist: HIST, jour: JOUR, realwx: REALWX });
 const save = () => {
   if (!store) return;
-  try { const s = snapState(); store.setItem(SKEY, JSON.stringify({ v: 2, gv: GV, t: Date.now(), day: st.day, speed: st.speed, seen: st.seen, autoWater, gard: s.gard, acts: ACTS, tacts: TACTS, carry: CARRY, hist: HIST, jour: JOUR, realwx: REALWX, st: { year: st.year, seenY: st.seenY, realCal: st.realCal, done: st.done, vpick: st.vpick, rotNext: st.rotNext, heap0: st.heap0, wheelMin: !!st.wheelMin, mode: st.mode, chr: st.chr, pick: st.pick, hedgehog: st.hedgehog, tour: st.tour, yrs: st.yrs, goals: st.goals, seeds: st.seeds, reiser: st.reiser, hour: st.hour, guide: st.guide, wAsk: st.wAsk, chrAuto: st.chrAuto, gloss: st.gloss, rcp: st.rcp, rec: st.rec, t0: st.t0, wish: st.wish, grass: st.grass, sound: !!st.sound, music: !!st.music, vol: st.vol, follow: !!st.follow, watch: !!st.watch, meadow: st.meadow, vb: st.vb, feed: st.feed, sheetMin: !!st.sheetMin, infoSeen: st.infoSeen } })); } catch (e) { /* voll oder gesperrt */ }
+  try { const s = snapState(); store.setItem(SKEY, JSON.stringify({ v: 2, gv: GV, t: Date.now(), day: st.day, speed: st.speed, seen: st.seen, autoWater, gard: s.gard, acts: ACTS, tacts: TACTS, carry: CARRY, hist: HIST, jour: JOUR, realwx: REALWX, st: { year: st.year, seenY: st.seenY, realCal: st.realCal, done: st.done, vpick: st.vpick, rotNext: st.rotNext, heap0: st.heap0, wheelMin: !!st.wheelMin, mode: st.mode, chr: st.chr, pick: st.pick, hedgehog: st.hedgehog, tour: st.tour, yrs: st.yrs, goals: st.goals, seeds: st.seeds, reiser: st.reiser, hour: st.hour, guide: st.guide, wAsk: st.wAsk, chrAuto: st.chrAuto, gloss: st.gloss, rcp: st.rcp, rec: st.rec, t0: st.t0, wish: st.wish, grass: st.grass, sound: !!st.sound, music: !!st.music, vol: st.vol, follow: !!st.follow, watch: !!st.watch, meadow: st.meadow, vb: st.vb, feed: st.feed, sheetMin: !!st.sheetMin, infoSeen: st.infoSeen } })); store.setItem(PKEY, JSON.stringify({ v: 1, reg: REGK, st: Object.fromEntries(PROF.map((k) => [k, st[k]])) })); } catch (e) { /* voll oder gesperrt */ }
 };
 window.claude?.hot?.snapshot?.(snapState);
 let cutVer = 0;

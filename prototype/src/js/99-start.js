@@ -41,6 +41,21 @@ if (st.tour === 0 && !HOT.st && awayFrom == null) setTimeout(() => tourStart(tru
 const yfs = (c) => c.yf.map((v) => v.toFixed(2)).join('/');
 window.__st = st; window.__anim = (o) => animTo(o, 1); window.__fig = () => ({ x: FIG.x, z: FIG.z, n: FIG.path.length, end: FIG.path[FIG.path.length - 1], vis: chr.visible });
 window.__api = {
+  // Vergleichsstand für den Regionen-Umbau (tests/regionen.spec.js): Wetter je Monat, Reife, Erträge, Wasser, Obst, Vogelgäste
+  vergleich: () => {
+    const r2 = (v) => Math.round(v * 100) / 100, o0 = GARD.loc, y0 = st.year, out = {};
+    for (const loc of ['ulm', 'hamburg', 'freiburg', 'wien']) for (const y of [2026, 2027, 2028]) {
+      GARD.loc = loc; st.year = y; WX = genWX(y, loc); runSim();
+      const mon = Array.from({ length: 12 }, () => [0, 0, 0, 0, 0]);
+      for (let d = 1; d <= 365; d++) { const a = mon[monthOf(d)]; a[0] += WX.rain[d]; a[1] += WX.tmax[d]; a[2] += WX.tmin[d]; a[3] += WX.et0[d]; a[4]++; }
+      const ertrag = {}, reife = {};
+      cells.forEach((c) => c.plan.forEach((p, i) => { if (YLD[p.k]) ertrag[p.k] = r2((ertrag[p.k] || 0) + YLD[p.k] * c.yf[i]); reife[p.k] = (reife[p.k] || 0) + (p.m || 0) + (p.e || 0); }));
+      const gaeste = []; for (let d = 1; d <= 365; d += 4) gaeste.push(guestsOf(d).map((b) => b.k).join(','));
+      out[loc + y] = { wx: mon.map(([r, tx, tn, e, n]) => [r2(r), r2(tx / n), r2(tn / n), r2(e)]), ertrag, reife, tap: Math.round(SIM.tap[366]), tonne: Math.round(SIM.from[366]), obst: r2(fruitTo(366)), gaeste: gaeste.join('|') };
+    }
+    GARD.loc = o0; st.year = y0; WX = genWX(y0, o0); runSim();
+    return out;
+  },
   life: () => ({ ia: FIG.ia && FIG.ia.k, carry: FIG.carry, jacket: FIG.jacket, mow: FIG.mow ? FIG.mow.length : null, thought: lastThought, say: sayTxt, meadow: meadowAvg(), wear: meadowWear(), grass: MEAD.n, follow: !!st.follow, watch: !!st.watch, fig: [FIG.x, FIG.z], cam: [st.tx, st.tz], rainWear: rainWear(), music: !!st.music, sound: !!st.sound, ac: AC ? AC.state : null, step: MUS.step }),
   chrImg: (pose, f, ex, tool, m) => { const c = document.createElement('canvas'); c.width = CW; c.height = CH; const g = c.getContext('2d'); g.drawImage(texChr(pose, f, false, false, ex).image, 0, 0); if (tool) g.drawImage(texTool(tool, m || 'carry').image, 0, 0); return c.toDataURL(); },
   figSet: (o) => { Object.assign(FIG, o); if (o.ia) FIG.ia.t0 = performance.now(); }, mow: () => startMow(), think: () => { thinkT = 1; sayUntil = 0; }, sayV: (k) => sayV(k), says: () => Object.fromEntries(Object.entries(SAYS).map(([k, v]) => [k, v.length])), meadowTall: (lim) => { const now = absDay(), out = []; for (let q = 0; q < MEAD.ok.length; q++) if (MEAD.ok[q] && grassH(q, now) > (lim || 0.4)) { const i = q % MEAD.nx, j = (q - i) / MEAD.nx; out.push([+(MEAD.x0 + i * MEAD.s).toFixed(2), +(MEAD.z0 + j * MEAD.s).toFixed(2)]); } return out; }, meadowDbg: () => { const now = absDay(); let i = MEAD.ok.indexOf(1); return [now, MEAD.cut[i], MEAD.lastD, st.day, st.year]; }, meadowSet: (h) => { const now = absDay(); for (let q = 0; q < MEAD.cut.length; q++) MEAD.cut[q] = now - h; MEAD.dirty = true; },
@@ -50,7 +65,7 @@ window.__api = {
   tonne: () => ({ tank: Array.from(SIM.tank), cap: Array.from(SIM.cap), tap: Array.from(SIM.tap), crack: SIM.crack, gcrack: GARD.crack || null, tmin: Array.from(WX.tmin) }), carryOf: () => Object.values(CARRY).filter((v) => v[2]).length, covered: (b) => (b == null ? BEDS : [BEDS[b]]).reduce((n, q) => n + q.cells.filter((c) => winterCover(c, st.day)).length, 0), winter: () => winterList(Math.floor(st.day)).map((x) => x[1]), cracked: () => crackM.visible, tank2Visible: () => barrel2.visible,
   dims: () => ({ beds: BEDS.map((b) => ({ id: b.id, dim: !!b.sdim })), trees: Object.values(TREES3).map((T) => ({ id: T.t.id, f: T.fade, apple: OBST[T.t.art].baum === 'Apfelbaum' })), tonne: FADERS[2].fade }),
   // Vögel: Gäste eines Tages, Futterhaus voll, eine Art ins Vogelbuch eintragen (für Tests)
-  guests: (d) => guestsOf(d).slice(), feedFull: (d) => feedFull(d), saw: (k) => sawBird(k, ''), region: () => ({ n: REG.n, win: WIN === REG.win, birds: REG.birds.length }),
+  guests: (d) => guestsOf(d).slice(), feedFull: (d) => feedFull(d), saw: (k) => sawBird(k, ''), region: () => ({ k: REGK, locs: regLocs(), n: REG.n, win: WIN === REG.win, birds: REG.birds.length }),
   // Figur an eine Stelle setzen; wie stark Bäume und Schuppen gerade ausgeblendet sind (für Tests der Transparenz)
   figAt: (x, z) => { FIG.x = x; FIG.z = z; FIG.path = []; FIG.queue = null; FIG.idle = performance.now() + 6e4; },
   fades: () => ({ trees: Object.values(TREES3).map((T) => ({ id: T.t.id, x: T.t.x, z: T.t.z, f: T.shown })), shed: FADERS[3].shown, cam: camDir(st.az, st.el).toArray() }),
@@ -90,5 +105,5 @@ window.__api = {
   treeSpots: () => (treePlace ? treeSpots(treePlace.art, treePlace.ul) : []), xyOf: (x, z, y) => { const [sx, sy] = proj(x, y || 0, z), r = stageEl.getBoundingClientRect(); return { x: sx + r.left, y: sy + r.top }; },
   focus: (n, k) => focusBed(n, k), urgent: () => czTasks(Math.floor(st.day)).filter(czUrgent).map((t) => t.line),
   skip: () => (czSkip ? { until: czSkip.until, sp0: czSkip.sp0 } : null), hold: () => holdSp, mood: (k) => moodOf(cells[k], st.day).k, rg: () => rgList(Math.floor(st.day)), moments: (d) => momentsOf(d), rotFree: (x, b) => { const c = rotFree(x, Math.floor(st.day), b == null ? undefined : BEDS[b]); return c ? c.k : null; }, rot: (k, x) => rotOf(cells[k], x, st.year)[1], czNewDay: (d) => czNewDay(d), nbPick: (a, b) => nbPick(a, b), rcp: () => Object.keys(st.rcp),
-  open: (k) => ACT[k] && ACT[k](), reset: () => { store && store.removeItem(SKEY); }
+  open: (k) => ACT[k] && ACT[k](), save: () => save(), switchRegion: (k) => switchRegion(k), reset: () => { if (store) { store.removeItem(SKEY); store.removeItem(PKEY); } }
 };

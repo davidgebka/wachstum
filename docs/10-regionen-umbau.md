@@ -52,7 +52,9 @@ Ergebnis der Durchsicht des Codes am 14.12.:
 
 Die Schritte bauen aufeinander auf. Nach jedem Schritt läuft das Spiel wie vorher, mit Süddeutschland als einziger Region. Erst ab R9 kommen neue Inhalte.
 
-### R0 – Vergleichsstand und Inventur (klein)
+### R0 – Vergleichsstand und Inventur (klein) · umgesetzt
+**Stand 14.12.:** `tests/regionen.spec.js` vergleicht Wetter je Monat, Reife, Erträge, Wasser, Obst und Vogelgäste für Ulm, Hamburg, Freiburg und Wien in den Jahren 2026 bis 2028 mit `tests/vergleich-sued.json` (über `__api.vergleich`). Neu schreiben nur mit Begründung: `VERGLEICH_NEU=1 npx playwright test regionen.spec.js`. Die Inventur steht in `10b-feste-tage.md` (305 Stellen, Spalte „Art“ wird in R5 ausgefüllt).
+
 - **Vergleichsstand**: Für vier Standorte und drei Jahre werden Wetter (Summen je Monat), Reifetermine, Erträge, Stickstoff, Tiergäste je Tag und die Aufgabenliste als Datei gespeichert. Ein neuer Test vergleicht nach jedem Schritt dagegen.
 - **Inventur der festen Tage**: Jede der rund 330 Stellen kommt in eine Liste und wird einer Art zugeordnet:
   - **Biologie**: hängt am Klima (Rasenwachstum, Laubfall, Brutzeit, Schneckenzeit).
@@ -61,7 +63,9 @@ Die Schritte bauen aufeinander auf. Nach jedem Schritt läuft das Spiel wie vorh
 
   Die Liste wird die Arbeitsliste für R5.
 
-### R1 – Spielstand teilen: Profil und Gärten (mittel)
+### R1 – Spielstand teilen: Profil und Gärten (mittel) · umgesetzt
+**Stand 14.12.:** `12-profil.js`. Das Profil (`wachstum-profil`) hält Figur, Einstellungen, Tour, Modus und die aktive Region und gilt vor dem Garten. Der Garten von Süddeutschland bleibt unter dem alten Schlüssel `wachstum-prototyp-v1`, andere Regionen speichern unter `wachstum-garten-<region>`. Profilfelder stehen weiter auch im Garten, damit ältere Versionen den Stand lesen können. Ziele und Haustiere ziehen erst mit R8 und R6b um.
+
 Jede Region bekommt ihren **eigenen Garten**. Was zur Person gehört, liegt im **Profil**.
 
 | Profil (für alle Regionen) | Garten (je Region) |
@@ -76,7 +80,9 @@ Jede Region bekommt ihren **eigenen Garten**. Was zur Person gehört, liegt im *
 - Export und Import (`86-tagebuch.js`) speichern einen Garten oder alle Gärten samt Profil.
 - `sanData` prüft Garten und Profil getrennt.
 
-### R2 – Region aktiv machen (klein bis mittel)
+### R2 – Region aktiv machen (klein bis mittel) · umgesetzt
+**Stand 14.12.:** `14-regionen.js` (Rahmen), `15-region-sued.js` (Paket mit `loc0`), `15-region.js` (aktive Region `REGK`/`REG` aus dem Profil, unbekannte fällt auf Süddeutschland zurück). Jeder Standort hat `reg`, die Standortauswahl zeigt nur die Standorte der aktiven Region (`regLocs`), ein Garten mit fremdem Standort bekommt `loc0`. `switchRegion(k)` speichert, schreibt die Region ins Profil und lädt neu. Eine Auswahl in der Oberfläche kommt mit R8.
+
 - Die Pakete kommen in eigene Dateien: `14-regionen.js` (Rahmen, Hilfen, `REGIONS = {}`), `15-region-sued.js`, später `15-region-lig.js` und `15-region-jp.js`. Die Reihenfolge stimmt, weil der Bau die Dateien alphabetisch zusammensetzt.
 - Jeder Standort in `LOCS` bekommt `reg`. `REG` ergibt sich aus dem Standort des aktiven Gartens.
 - **Region wechseln heißt Seite neu laden.** Die aktive Region wird im Profil gespeichert, dann lädt die Seite neu, mit einem kurzen Übergangsbild. Das erspart es, alle Bilder, Tiere und Bauteile im laufenden Betrieb umzubauen. Ein Wechsel ohne Neuladen kann später kommen.
@@ -122,7 +128,7 @@ Vorgehen: Datei für Datei, nach der Liste aus R0. Für Süddeutschland liefert 
 
 ### R6b – Haustiere je Garten (mittel)
 Heute gibt es genau einen Hund (`GARD.dog`, `67-hund.js`). Der Hund liegt schon im Garten und nicht bei der Figur, das passt zur Entscheidung. Er wird zu einem **Rahmen für Haustiere**:
-- `GARD.pets` ist eine Liste, zum Beispiel mit höchstens drei Tieren. Ein alter Spielstand bringt seinen Hund als erstes Tier mit, „kein Hund“ wird zur leeren Liste.
+- `GARD.pets` ist eine Liste mit **höchstens drei Tieren** (entschieden; kann später erweitert werden). Ein alter Spielstand bringt seinen Hund als erstes Tier mit, „kein Hund“ wird zur leeren Liste.
 - **Eine Tierart** bringt mit: Zeichnung und Posen, wie sie sich bewegt (läuft frei, bleibt im Gehege, sitzt im Terrarium oder im Teich), Aussehen zum Einstellen, Pflege-Aufgaben und ihre **Wirkung im Modell**, mit Quelle wie bei den Wildtieren. Der Hund behält seine heutigen Wirkungen: verjagt Katzen, gräbt, gelbe Flecken.
 - Das **Paket** sagt, welche Tierarten und Rassen es in der Region gibt und welches Tier im Standardgarten lebt.
 - Der Reiter „Hund“ im Charaktermenü wird zu „Haustiere“, mit Hinzufügen, Abgeben und Aussehen je Tier.
@@ -135,7 +141,7 @@ Vorschläge für den Start (Haustiere, die man in der Region wirklich hält):
 | Katze (eigene) | ja: jagt Mäuse, scharrt selbst | ja | ja, auch Mike-Katze |
 | Weiteres | Kaninchen im Gehege (frisst Grasschnitt und Möhrenkraut, Mist für den Kompost), Landschildkröte | Landschildkröte (frisst Salat und Löwenzahn, überwintert eingegraben) | Nashornkäfer im Terrarium (in Japan ein beliebtes Sommertier der Kinder), Goldfische im Teich |
 
-**Affen**: Als Haustier ist ein Affe heikel. In Italien, Japan und Brasilien ist das verboten oder streng geregelt, und Tierschutzverbände raten dringend ab. Ein gemütliches Spiel würde damit etwas Falsches zeigen. Vorschlag: Affen kommen als **wilde Gäste**, wie Katzen und Vögel. In Japan holen sich Japanmakaken auf dem Land Obst und Gemüse aus den Gärten (sichtbarer Schaden, Gegenmaßnahme Netz oder Zaun). In Brasilien kommen später Weißbüschelaffen an den Obstbaum. Das ist noch zu entscheiden.
+**Affen** (entschieden am 14.12.): kein Haustier, sondern **wilde Gäste wie die Katzen**. In Japan holen sich Japanmakaken auf dem Land Obst und Gemüse aus den Gärten (sichtbarer Schaden, Gegenmaßnahme Netz oder Zaun). In Brasilien kommen später Weißbüschelaffen an den Obstbaum. Gehören zu R6 (Wildtiere und Schäden je Region).
 
 ### R7 – Bild und Klang je Region (mittel bis groß)
 - **Hütte**: Der Schuppen-Baukasten bekommt **Stile je Region**. Das Paket legt fest, welche Wände, Dächer, Türen, Fenster und Farben es gibt und welcher Schuppen zu Beginn steht:
@@ -213,6 +219,6 @@ R3 bis R5 betreffen fast nur das Modell, R6 bis R8 fast nur Bild und Bedienung. 
 
 Entschieden am 14.12.: Haustiere je Garten, alle Regionen von Anfang an wählbar, eigene Zeit je Garten, Ziele je nach Art (siehe oben). Offen sind noch:
 
-1. **Affen**: als wilde Gäste statt als Haustier? (Vorschlag in R6b)
-2. **Wie viele Haustiere** höchstens je Garten? Vorschlag: drei.
-3. **Ein-Zeichen-Schlüssel der Kulturen**: Für den Start reichen die rund 30 freien Buchstaben. Bei rund 100 Pflanzen je Region (9.1) nicht mehr. Dann werden die Beetreihen von Zeichenketten auf Listen umgestellt. Das kann bis nach dem Start warten.
+Ebenfalls entschieden: Affen sind wilde Gäste wie die Katzen, höchstens drei Haustiere je Garten. Offen ist noch:
+
+1. **Ein-Zeichen-Schlüssel der Kulturen**: Für den Start reichen die rund 30 freien Buchstaben. Bei rund 100 Pflanzen je Region (9.1) nicht mehr. Dann werden die Beetreihen von Zeichenketten auf Listen umgestellt. Das kann bis nach dem Start warten.

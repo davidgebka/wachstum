@@ -30,7 +30,10 @@ const LOCS = {
   leipzig: { n: 'Leipzig', lat: 51.34, lon: 12.37, r: 0.72, t: 0.5 }, wien: { n: 'Wien', lat: 48.21, lon: 16.37, r: 0.8, t: 1.8 },
   zuerich: { n: 'Zürich', lat: 47.37, lon: 8.54, r: 1.35, t: 0.2 }
 };
-const locNow = () => LOCS[GARD.loc] || LOCS.ulm;
+// Jeder Standort gehört zu einer Region (R2). Hamburg, Berlin, Köln und Leipzig ziehen um, sobald es Norddeutschland gibt.
+Object.values(LOCS).forEach((l) => { l.reg = l.reg || 'sued'; });
+const regLocs = () => Object.keys(LOCS).filter((k) => LOCS[k].reg === REGK);
+const locNow = () => LOCS[GARD.loc] || LOCS[REG.loc0];
 let LAT = locNow().lat * Math.PI / 180;
 const sunAt = (doy, h) => { const dec = 23.44 * Math.PI / 180 * Math.sin(2 * Math.PI * (284 + doy) / 365); const Hr = ((h - 1 - 20 / 60) - 12) * 15 * Math.PI / 180; const el = Math.asin(Math.sin(LAT) * Math.sin(dec) + Math.cos(LAT) * Math.cos(dec) * Math.cos(Hr)); const az = Math.atan2(Math.sin(Hr), Math.cos(Hr) * Math.sin(LAT) - Math.tan(dec) * Math.cos(LAT)) + Math.PI; return { el, az }; };
 // Wetterjahr: Beispielwetter aus Klimamittel und Zufall je Jahr und Ort; echte Daten, wenn geladen

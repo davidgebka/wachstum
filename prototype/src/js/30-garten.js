@@ -11,7 +11,7 @@ const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'
 // ein Weg als Schleife um die Zwetschge mit einem langen Stiel nach Osten, Apfel im Nordosten, zwei Kompostkisten im Südwesten.
 // Wege: [x, z, Länge in x, Länge in z, Drehung in Grad von +x nach +z]
 const G0 = () => ({
-  lawn: { w: 9.6, d: 6 }, loc: 'ulm',
+  lawn: { w: 9.6, d: 6 }, loc: REG.loc0,
   trees: [Object.assign(tree0(), { x: 3, z: -1.7 }), plum0()], shed: { x: 2.1, z: 0.35 }, heap: { x: -4.05, z: 2.05 }, heap2: { x: -2.4, z: 2.05 },
   paths: [[-3.1, -0.225, 0.5, 3.15], [-1.725, -1.55, 3.25, 0.5], [0.725, 1.1, 8.15, 0.5], [0.7, -0.225, 3.4, 0.5, 58.9]],
   beds: [

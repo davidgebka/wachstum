@@ -128,8 +128,8 @@ test('Hüte schneiden das Haar ab: nichts ragt über die Hutkante', async ({ pag
 
 test('Editor: Reiter, gesperrte Hüte nur anprobieren, alter Spielstand bleibt gültig', async ({ page }) => {
   const errors = await open(page);
-  // Spielstand von vorher: ohne Muster und Extra (wird vor dem Laden einmal untergeschoben)
-  await page.addInitScript(() => { if (sessionStorage.getItem('alt')) return; sessionStorage.setItem('alt', '1'); const sv = JSON.parse(localStorage.getItem('wachstum-prototyp-v1')); sv.st.chr = { name: 'Alt', skin: 4, hair: 4, hairC: 1, top: 2, pants: 'hose', pantsC: 1, boots: 2, hat: 'muetze' }; localStorage.setItem('wachstum-prototyp-v1', JSON.stringify(sv)); });
+  // Spielstand von vorher: ohne Muster und Extra und noch ohne Profil (wird vor dem Laden einmal untergeschoben)
+  await page.addInitScript(() => { if (sessionStorage.getItem('alt')) return; sessionStorage.setItem('alt', '1'); localStorage.removeItem('wachstum-profil'); const sv = JSON.parse(localStorage.getItem('wachstum-prototyp-v1')); sv.st.chr = { name: 'Alt', skin: 4, hair: 4, hairC: 1, top: 2, pants: 'hose', pantsC: 1, boots: 2, hat: 'muetze' }; localStorage.setItem('wachstum-prototyp-v1', JSON.stringify(sv)); });
   await page.reload(); await page.waitForFunction(() => window.__api && window.__st); await page.waitForTimeout(1100);
   await page.evaluate(() => { window.__st.speed = 0; window.__api.uiMode('cozy'); });
   expect(await page.evaluate(() => window.__st.chr)).toMatchObject({ name: 'Alt', hair: 4, pattern: 'uni', extra: 'keins' });

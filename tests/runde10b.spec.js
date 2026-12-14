@@ -66,7 +66,7 @@ test('Kleidung nach Wetter: Regenjacke, Winterjacke, Sommersachen; abschaltbar',
 
 test('Regionen-Paket: Saatfenster und Vögel kommen aus Süddeutschland', async ({ page }) => {
   const errors = await open(page);
-  expect(await page.evaluate(() => window.__api.region())).toEqual({ n: 'Süddeutschland', win: true, birds: 23 });
+  expect(await page.evaluate(() => window.__api.region())).toMatchObject({ k: 'sued', n: 'Süddeutschland', win: true, birds: 23 });
   // Zugvögel nur im Sommer, Wintergäste nur im Winter
   const r = await page.evaluate(() => {
     const seen = (from, to) => { const s = new Set(); for (let d = from; d <= to; d++) window.__api.guests(d).forEach((k) => s.add(k)); return s; };
