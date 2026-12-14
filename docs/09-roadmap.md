@@ -25,7 +25,7 @@ Am 14. Dezember kamen neue Wünsche dazu: ein Info-Knopf mit Version und Neuerun
 | 6 | Planungsrunde Gartenelemente: Teich, Schuppen-Baukasten, Ausbaustufen | groß | umgesetzt: Teich, Hecke, Wasserschale, Schuppen-Baukasten, Bauen mit Zeit und Wetter samt Ausbau, Strom |
 | 7 | Nächste Veröffentlichung: Info-Knopf, Leiste einklappen | klein | offen |
 | 8 | Großes Interface-Review | groß | offen |
-| 9 | Weitere Regionen, mit den beliebtesten Pflanzen je Region | groß | offen |
+| 9 | Weitere Regionen, mit den beliebtesten Pflanzen je Region; Sprache passend zur Region (?) | groß | offen |
 | 10 | Nutztiere: Hühner, Laufenten, Ziege, Schaf | groß | offen, nach den Regionen |
 | später | Frühbeet und Gewächshaus; Samen, Jungpflanzen oder veredelte Pflanzen | groß | Idee, noch ohne Phase |
 | laufend | Daten prüfen (NABU, DüV, PVGIS) | klein | am 14.12. geprüft, Rest siehe unten |
@@ -340,6 +340,14 @@ Aus `08`, „Für später“: Norddeutschland, Alpenraum und mediterran als Date
 Für jede Region, auch die mediterrane, werden die **rund 100 beliebtesten Pflanzen im Hausgarten** recherchiert: Gemüse, Kräuter, Obst, Beeren und Blumen. Je Pflanze: Saat- oder Pflanzfenster, Platz, Familie, Stickstoff (DüV, wo vorhanden), Wasserbedarf (FAO-56), Blüte und eine Quelle. Daraus ergibt sich, welche Kulturen das Spiel als Nächstes braucht. Die offenen Kulturen aus Phase 3 (Mangold, Erbse, Rote Bete, Paprika, Schnittlauch, Thymian, Salbei, Pfefferminze) gehen in diese Liste ein.
 
 Mögliche Quellen: Aussaatkalender und Sortenlisten der Landesanstalten, Verkaufszahlen von Saatgut und Jungpflanzen, Gartenumfragen; für den Mittelmeerraum die Anbaukalender aus Italien, Spanien und Südfrankreich.
+
+### 9.2 Sprache passend zur Region (Fragezeichen)
+Noch offen, ob und wie weit. Die Idee: Der Garten klingt nach seiner Gegend. In Süddeutschland schwäbelt die Figur ein bisschen, in Ligurien spricht sie Italienisch, in der Bretagne Französisch. Denkbar in Stufen, wählbar in den Einstellungen:
+1. **Aus**: Alles bleibt Deutsch.
+2. **Nur die Sprechblasen**: Was die Figur in Cozy sagt (`64-sprueche.js`), kommt im Dialekt oder in der Landessprache. Menüs, Karten und Erklärungen bleiben Deutsch.
+3. **Mehr Lokalkolorit**: dazu regionale Namen für Pflanzen und Gerichte in den Rezepten, eventuell später die ganze Oberfläche.
+
+Zu klären: Wer schreibt und prüft die Texte (Dialekt soll liebevoll klingen, nicht als Witz)? Versteht man die Sprechblasen noch, wenn man die Sprache nicht kann? Vielleicht mit der deutschen Übersetzung beim Antippen. Stufe 2 wäre der kleinste Schritt, weil die Sprüche schon an einer Stelle gesammelt sind.
 
 ---
 
