@@ -346,7 +346,7 @@ const CHRTAB = [
   ['kopf', 'Kopf', [['skin', 'sw'], ['hair', 'th', CHR_HEAD, [0, 5, 6, 1, 2, 4, 3]], ['hairC', 'sw'], ['hat', 'th', CHR_HEAD]]],
   ['kleid', 'Kleidung', [['top', 'sw'], ['pattern', 'th', CHR_BODY], ['pants', 'th', CHR_BODY], ['pantsC', 'sw'], ['boots', 'sw']]],
   ['extra', 'Extras', [['extra', 'th', CHR_HEAD]]],
-  ['hund', 'Hund', []]
+  ['hund', 'Haustiere', []] // Schlüssel bleibt hund; Inhalt aus 67-haustiere.js
 ];
 const chrIdx = (k) => ['skin', 'hair', 'hairC', 'top', 'pantsC', 'boots'].includes(k);
 const hatLocked = (v) => !!(HATGOAL[v] && !st.goals[HATGOAL[v]]);
@@ -369,7 +369,7 @@ const chrEdit = (first) => {
     + '<div class="note">Die Figur ist nur zum Ansehen. Sie läuft dorthin, wo du hinschaust, und hilft bei der Arbeit; die Rechnung des Gartens bleibt dieselbe.</div>';
   const opts = () => {
     const box = $('#chrOptsBox'); if (!box) return;
-    if (tab === 'hund') { box.innerHTML = dogOpts(); dogBind(box, opts); $('#chrHint').textContent = ''; return; }
+    if (tab === 'hund') { box.innerHTML = petOpts(); petBind(box, opts); $('#chrHint').textContent = ''; return; }
     const rows = CHRTAB.find((x) => x[0] === tab)[2];
     box.innerHTML = rows.map(([k, kind, crop, ord]) => '<div class="chrRow"><span>' + CHRL[k] + '</span><div class="chrOpts">' + (ord || CHR[k].map((v, i) => i)).map((i) => {
       const v = CHR[k][i], val = chrIdx(k) ? i : v, on = ch[k] === val;

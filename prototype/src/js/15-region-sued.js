@@ -24,6 +24,9 @@ REGIONS.sued = {
     { id: 'karlo', n: 'Karlo', fell: 'schwarz', ch: 'scheu', dig: 0.6, p: 20, t: 'Karlo ist scheu. Kommt die Figur zu nah, verschwindet er unter der Hecke.' },
     { id: 'paula', n: 'Paula', fell: 'dreifarbig', ch: 'neugierig', dig: 1.3, p: 15, t: 'Paula ist neugierig und verspielt. Frisch gesäte Erde findet sie besonders spannend.' }
   ],
+  // Haustiere (R6b, 16-haustiere.js): arten = was man in dieser Region aufnehmen kann, start = wer im Standardgarten lebt
+  // (heutiger Standardhund). Ein Garten mit eigener Liste (GARD.pets) behält sie.
+  pets: { arten: ['hund', 'katze'], start: [{ sp: 'hund', n: 'Fiete', fur: 'braun', size: 'mittel', ears: 'schlapp' }] },
   // Wildtiere nach Rolle (R6). schnecke: frisst nachts Schnecken, überwintert im Laubhaufen (−30 % Schneckenschaden). k = Zeichnung
   // (der Igel; eine Kröte zeichnet später das Japan-Paket), a/d = Artikel, n/pl = Name. Weitere Rollen kommen mit den Paketen:
   // bestaeuber, nachtlicht (Glühwürmchen), mauer (Eidechse, Gecko), laut (Zikaden).

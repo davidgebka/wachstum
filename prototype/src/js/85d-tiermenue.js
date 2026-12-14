@@ -42,3 +42,12 @@ OBJX.push({
     if (a === 'dcorner') { CMD.dogCorner(); toast('Die Buddelecke ist angelegt: Sand in der Rasenecke. Dort darf ' + GARD.dog.n + ' graben, die Beete bleiben heil.'); if (isCozy()) figDo({ x: GARD.dogCorner.x, z: GARD.dogCorner.z + 0.3 }, 'kneel', 'Hier darfst du buddeln.', heart, 'clear'); }
   }
 });
+// eigene Katzen (67-haustiere.js): je Katze ein Eintrag pcat0, pcat1
+[0, 1].forEach((i) => OBJX.push({
+  k: 'pcat' + i, mesh: () => (PCAT[i] ? PCAT[i].m : null),
+  def: () => {
+    const p = ownCats()[i], d = today(), dug = SIM && SIM.cat ? SIM.cat.find((e) => e.own === i + 1 && e.d === d) : null; if (!p) return null;
+    return { t: p.n + ' · eigene Katze', i: p.n + ' wohnt hier, streift herum und sonnt sich. Nachbarskatzen kommen dadurch etwas seltener.' + (dug ? ' Heute hat sie in Beet ' + dug.b + ' gescharrt.' : ''), a: [['ppet', 'Streicheln', true], ['pcall', 'Rufen', true]] };
+  },
+  run: (a) => { objClose(); if (a === 'ppet') { petOwnCat(i); toast('Prrr.'); } if (a === 'pcall') { callOwnCat(i); toast(ownCats()[i].n + ' kommt angelaufen.'); } }
+}));

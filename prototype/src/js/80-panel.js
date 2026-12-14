@@ -195,7 +195,7 @@ const winterCard = (d) => {
 const dryDays = (dd) => { let n = 0; for (let q = NSTART; q <= dd; q++) if (SIM.tank[q] < 8 && q < seas('giessBis')) n++; return n; };
 // Tiere im Garten: was sie tun und was man für sie tun kann
 const faunaCard = (d) => {
-  const dd = dI(d), cv = catDays().v[dd], digs = SIM.cat ? SIM.cat.filter((e) => e.d <= d) : [], poo = catPoops(d);
+  const dd = dI(d), cv = catDays().v[dd], digs = SIM.cat ? SIM.cat.filter((e) => !e.own && e.d <= d) : [], poo = catPoops(d);
   let h = '<div class="water"><b>Tiere im Garten</b>';
   h += '<div class="note" style="margin:0"><strong>Nachbarskatze</strong> · ' + (cv ? 'ist heute zu Besuch. ' : '') + (digs.length ? 'Hat dieses Jahr ' + digs.length + '-mal in offener Erde gescharrt' + (poo.length ? (poo.length > 1 ? ', ' + poo.length + ' Haufen liegen noch' : ', ein Haufen liegt noch') : '') + '. ' : '') + 'Frische Saat und abgeerntete Felder ohne Mulch sind ihr Katzenklo; Zweige zwischen den Reihen halten sie fern. Katzenkot gehört nicht ans Gemüse (Toxoplasmose).' + ok('plausibel') + '</div>';
   h += '<div class="note" style="margin:0"><strong>' + rolePl('laus') + '</strong> · ' + (titsOn() ? (d >= seas('brutVon') && d <= seas('brutBis') ? 'Ein Paar füttert gerade Junge im Nistkasten, auch mit Blattläusen und Raupen.' : 'Wohnen im Nistkasten, im Frühjahr brüten sie.') : GARD.nest ? 'Der Nistkasten hängt. ' + rolePl('laus') + ' suchen im März und April nach Höhlen, im nächsten Frühjahr ziehen sie ein.' : 'Ein Nistkasten am Baum lädt ' + rolePl('laus') + ' ein. Ihre Jungen fressen viele Raupen und Blattläuse.') + ok('plausibel') + '</div>';

@@ -17,7 +17,19 @@ const CMD = {
   // Zweige zwischen die Reihen stecken: die Katze scharrt hier nicht mehr
   twigs(bedN) { const b = BEDS[bedN]; b.spec.twigs = b.twigs = !b.twigs; resim(); },
   // Hund: Aussehen und Name (null = kein Hund), Buddelecke in der Rasenecke
-  dog(o) { GARD.dog = o ? sanDog(o) : false; if (!GARD.dog) GARD.dogCorner = null; resim(); },
+  // Haustiere (16-haustiere.js): GARD.pets setzen, prüfen, GARD.dog nachführen. dog ist der Weg für den Hund wie vor R6b.
+  pets(list) { GARD.pets = sanPets(list); petsMirror(GARD); resim(); },
+  petAdd(sp) {
+    const S = PETSP[sp], n = GARD.pets.filter((p) => p.sp === sp);
+    if (!S || !petArten().includes(sp) || GARD.pets.length >= PETMAX || n.length >= S.max) return false;
+    CMD.pets(GARD.pets.concat([Object.assign({ sp }, S.def, { n: S.names.find((x) => !n.some((p) => p.n === x)) || S.def.n })])); return true;
+  },
+  petDrop(sp, j) { let c = -1; CMD.pets(GARD.pets.filter((p) => p.sp !== sp || ++c !== j)); },
+  petSet(sp, j, patch) { let c = -1; CMD.pets(GARD.pets.map((p) => (p.sp === sp && ++c === j ? Object.assign({}, p, patch) : p))); },
+  dog(o) {
+    const d = o ? Object.assign({ sp: 'hund' }, sanDog(o)) : null, has = GARD.pets.some((p) => p.sp === 'hund');
+    CMD.pets(!d ? GARD.pets.filter((p) => p.sp !== 'hund') : has ? GARD.pets.map((p) => (p.sp === 'hund' ? d : p)) : GARD.pets.concat([d]));
+  },
   dogCorner() { const [x, z] = dogCornerSpot(); GARD.dogCorner = { x: +x.toFixed(2), z: +z.toFixed(2) }; resim(); },
   // Vogelscheuche aufstellen oder umsetzen (frischt die Wirkung auf), null = abbauen; Kleidung nur zum Ansehen
   // Teich anlegen, umsetzen (x, z), Art wechseln oder zuschütten (null)

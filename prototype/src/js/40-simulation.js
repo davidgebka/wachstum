@@ -180,11 +180,12 @@ const insectary = (p, d) => (p.k === 'X' && bloomX(p, d)) || (p.k === 'M' && d >
 // an trockenen Tagen, im Sommerhalbjahr öfter. Offene, lockere Erde lädt zum Scharren ein: frisch gesäte Felder
 // und abgeerntete Felder ohne Mulch. Zweige zwischen den Reihen halten sie fern. Wo sie scharrt, bleibt ein Haufen liegen.
 const catDays = () => {
-  if (WX._cat) return WX._cat;
+  const rev = ownCats().length ? PETCATREV : 1; // eigene Katze: Revier (41-schaeden.js)
+  if (WX._cat && WX._cat.rev === rev) return WX._cat;
   let s = (st.year * 31 + Object.keys(LOCS).indexOf(GARD.loc) * 7 + 3) % 2147483646 + 1; const r = () => { s = (s * 48271) % 2147483647; return s / 2147483647; };
   const v = new Uint8Array(368), dig = new Float32Array(368), pick = new Float32Array(368), S = SEAS();
-  for (let d = 1; d <= 366; d++) { const a = r(), b = r(), c = r(); v[d] = WX.rain[d] < 1 && a < (d > S.katzeVon && d < S.katzeBis ? 0.3 : 0.12) ? 1 : 0; dig[d] = b; pick[d] = c; }
-  return (WX._cat = { v, dig, pick });
+  for (let d = 1; d <= 366; d++) { const a = r(), b = r(), c = r(); v[d] = WX.rain[d] < 1 && a < (d > S.katzeVon && d < S.katzeBis ? 0.3 : 0.12) * rev ? 1 : 0; dig[d] = b; pick[d] = c; }
+  return (WX._cat = { v, dig, pick, rev });
 };
 const CATSEED = 18; // so lange ist eine Saat lockere Erde
 const catSpot = (c, d) => { if (c.b.twigs) return 0; const p = phaseOf(c, d); if (!p) return c.mulch || c.plan.some((q) => q.a > d && q.a <= d + 2) ? 0 : 1; return SOWN[p.k] && d - p.a < CATSEED ? 3 : 0; };
@@ -199,10 +200,10 @@ const catDigs = () => {
     let x = cd.pick[d] * sum; const hit = cand.find(([, w]) => (x -= w) < 0) || cand[cand.length - 1];
     out.push({ d, k: hit[0].k, b: hit[0].b.id, who: catWho(d).id });
   }
-  return out;
+  return out.concat(ownCatDigs());
 };
 // Haufen liegen, bis man sie wegräumt (Eingriff „poop“ am Beet), höchstens zwei Wochen
-const catPoops = (d) => (SIM && SIM.cat ? SIM.cat.filter((e) => e.d <= d && d - e.d < 14 && !actsOf('poop', e.b, st.year).some((a) => a.d >= e.d && a.d <= d)) : []);
+const catPoops = (d) => (SIM && SIM.cat ? SIM.cat.filter((e) => !e.own && e.d <= d && d - e.d < 14 && !actsOf('poop', e.b, st.year).some((a) => a.d >= e.d && a.d <= d)) : []);
 // Meisen im Nistkasten: ab dem Jahr, in dem sie einziehen (aufgehängt bis Mitte April: dieses Jahr), füttern sie
 // von April bis Anfang Juli ihre Jungen, unter anderem mit Blattläusen und Raupen.
 const titsOn = () => !!GARD.nest && st.year >= GARD.nest;

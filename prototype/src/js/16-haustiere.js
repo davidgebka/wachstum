@@ -1,0 +1,55 @@
+// ---------- Haustiere: Rahmen und Tierarten als Daten (docs/10-regionen-umbau.md, R6b) ----------
+// Haustiere gehören zum Garten: GARD.pets ist eine Liste mit höchstens PETMAX Tieren, jedes { sp: Art, n: Name, … Aussehen }.
+// Welche Arten es in einer Region gibt und wer im Standardgarten lebt, sagt das Paket (REG.pets, siehe 14-regionen.js).
+// Eine Art steht in PETSP: Name, wie viele je Garten, Voreinstellung, Aussehen zum Einstellen (opts, für das Charaktermenü
+// in 67-haustiere.js) und die Prüfung beim Laden (san). Zeichnung und Bewegung stehen in 67-hund.js (Hund) und
+// 67-haustiere.js (Katze), die Wirkung im Modell in 41-schaeden.js, jeweils mit Begründung.
+// GARD.dog bleibt als Spiegel des ersten Hundes (oder false), damit ältere Stände und Versionen ihn weiter lesen.
+//
+// Vorgesehene weitere Arten (noch nicht gezeichnet, kommen mit den Paketen):
+//  - kaninchen: lebt im Gehege, frisst Grasschnitt und Möhrenkraut, sein Mist geht in den Kompost (Wirkung: Grasschnitt weg, Dünger)
+//  - schildkroete: Landschildkröte, frisst Salat und Löwenzahn, überwintert eingegraben (Ligurien)
+//  - kaefer: Nashornkäfer im Terrarium, ein Sommertier der Kinder in Japan (keine Wirkung im Beet)
+//  - goldfisch: Goldfische im Teich (Wirkung auf Mücken und Algen, braucht den Teich aus 42-teich.js)
+//  - rassen: Volpino und Lagotto (Ligurien), Shiba (Japan) als Voreinstellungen der Art hund
+const PETMAX = 3;
+const DOGFUR = { braun: ['#a8733f', '#7f5429', '#e9cfa6'], schwarz: ['#35302d', '#221e1c', '#8a7f78'], hell: ['#e8c993', '#c9a46a', '#f8ecd4'], gefleckt: ['#f3eee5', '#d6cdbf', '#ffffff'] };
+const DOGSZ = { klein: 0.72, mittel: 1, gross: 1.3 };
+const DOG0 = { n: 'Fiete', fur: 'braun', size: 'mittel', ears: 'schlapp' };
+const sanDog = (o) => (o && typeof o === 'object' ? { n: cleanTxt(o.n, 18) || DOG0.n, fur: DOGFUR[o.fur] ? o.fur : DOG0.fur, size: DOGSZ[o.size] ? o.size : DOG0.size, ears: o.ears === 'steh' ? 'steh' : 'schlapp' } : null);
+// Farbmuster der eigenen Katze (Farbe für den Auswahlknopf); die Zeichnung steht in 67-haustiere.js
+const CATFUR = { weiss: '#f2eee6', getigert: '#e3913f', grau: '#9a9fa6', schwarz: '#3b3735', dreifarbig: '#e9a85a' };
+const CAT0 = { n: 'Minka', fur: 'weiss' };
+const sanCat = (o) => (o && typeof o === 'object' ? { n: cleanTxt(o.n, 18) || CAT0.n, fur: CATFUR[o.fur] ? o.fur : CAT0.fur } : null);
+// id: Namensteil für Bedienelemente (dogName, catName …), pre: Buchstabe der data-Attribute im Charaktermenü (data-dk, data-ck)
+// opts: [Schlüssel, Beschriftung, 'sw' (Farbknopf) oder 'chip' (Textknopf), Auswahl]
+// Hund: nur einer je Garten, denn seine Wirkung (Katzen, Löcher, Flecken) ist je Garten einmal gerechnet. Katze: bis zu zwei.
+const PETSP = {
+  hund: {
+    n: 'Hund', max: 1, id: 'dog', pre: 'd', def: DOG0, san: sanDog, names: ['Fiete', 'Bello'],
+    opts: [['fur', 'Fell', 'sw', Object.keys(DOGFUR).map((k) => [k, k, DOGFUR[k][0]])], ['size', 'Größe', 'chip', [['klein', 'klein'], ['mittel', 'mittel'], ['gross', 'groß']]], ['ears', 'Ohren', 'chip', [['schlapp', 'Schlappohren'], ['steh', 'Stehohren']]]],
+    note: 'Der Hund verjagt Katzen, dann scharren sie seltener in der Saat. Er gräbt aber auch mal ein Loch ins Beet (eine Buddelecke hilft), und gelbe Flecken im Rasen verschwinden, wenn man gleich nachgießt.'
+  },
+  katze: {
+    n: 'Katze', max: 2, id: 'cat', pre: 'c', def: CAT0, san: sanCat, names: ['Minka', 'Findus', 'Mohrle'],
+    opts: [['fur', 'Fell', 'sw', Object.keys(CATFUR).map((k) => [k, k, CATFUR[k]])]],
+    note: 'Die eigene Katze hält ihr Revier: Nachbarskatzen kommen etwas seltener. Sie streift herum, sonnt sich und lässt sich streicheln; in frischer Saat scharrt sie nur selten. Minuspunkte gibt es keine.'
+  }
+};
+// ein Tier prüfen: bekannte Art, Name und Aussehen der Art; sonst null
+const sanPet = (o) => { const sp = o && typeof o === 'object' && PETSP[o.sp] ? o.sp : null; return sp ? Object.assign({ sp }, PETSP[sp].san(o)) : null; };
+// Liste prüfen: höchstens PETMAX Tiere, je Art höchstens max. Hier zählt nur der Katalog; was ein Paket anbietet, gilt nur beim Hinzufügen.
+const sanPets = (list) => { const n = {}; return (Array.isArray(list) ? list : []).map(sanPet).filter((p) => p && (n[p.sp] = (n[p.sp] || 0) + 1) <= PETSP[p.sp].max).slice(0, PETMAX); };
+// Arten, die das Paket anbietet (ohne Angabe nur der Hund, wie vor R6b)
+const petArten = () => ((REG.pets && REG.pets.arten) || ['hund']).filter((k) => PETSP[k]);
+const petStart = () => (REG.pets && Array.isArray(REG.pets.start) ? REG.pets.start : [Object.assign({ sp: 'hund' }, DOG0)]);
+// GARD.dog als Spiegel des ersten Hundes (ohne sp, wie früher) oder false; ohne Hund keine Buddelecke
+const petsMirror = (g) => { const h = g.pets.find((p) => p.sp === 'hund'); g.dog = h ? sanDog(h) : false; if (!h) g.dogCorner = null; };
+// Garten laden: GARD.pets, sonst der alte Stand (GARD.dog: Objekt = ein Hund, false = keiner, fehlt = Standardtier aus dem Paket)
+const sanPetsGard = (g) => {
+  if (Array.isArray(g.pets)) g.pets = sanPets(g.pets);
+  else if (g.dog === false) g.pets = [];
+  else if (g.dog && typeof g.dog === 'object') g.pets = sanPets([Object.assign({ sp: 'hund' }, g.dog)]);
+  else g.pets = sanPets(petStart());
+  petsMirror(g);
+};

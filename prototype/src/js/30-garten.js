@@ -43,10 +43,9 @@ const sanGard = () => {
   if (g.feeder) g.feeder = true; else delete g.feeder;
   if (g.tank2) g.tank2 = true; else delete g.tank2; // Futterhaus
   if (g.crack) g.crack = Math.round(fin(g.crack, 2000, 2200, 0)) || undefined; else delete g.crack; // Regentonne im Frost gerissen (Jahr)
-  // Hund (67-hund.js), Buddelecke, Vogelscheuche (85c-vogelscheuche.js): Ort, Jahr und Tag des Aufstellens oder Umsetzens, Kleidung
-  // Hund: gehört von Anfang an zum Haushalt; nur ein bewusstes „Kein Hund“ (false) bleibt ohne
-  { const o = g.dog === false ? false : g.dog && typeof g.dog === 'object' ? g.dog : {};
-    g.dog = o === false ? false : { n: cleanTxt(o.n, 18) || 'Fiete', fur: ['braun', 'schwarz', 'hell', 'gefleckt'].includes(o.fur) ? o.fur : 'braun', size: ['klein', 'mittel', 'gross'].includes(o.size) ? o.size : 'mittel', ears: o.ears === 'steh' ? 'steh' : 'schlapp' }; }
+  // Haustiere (16-haustiere.js, 67-hund.js, 67-haustiere.js), Buddelecke, Vogelscheuche (85c-vogelscheuche.js): Ort, Jahr und Tag des Aufstellens oder Umsetzens, Kleidung
+  // Haustiere: GARD.pets; ein alter Stand mit GARD.dog bringt seinen Hund als erstes Tier mit, „kein Hund“ (false) wird zur leeren Liste
+  sanPetsGard(g);
   // Teich (42-teich.js): Lage, Größe, Art und seit wann
   { const p = g.pond; g.pond = p && typeof p === 'object' ? { x: fin(p.x, -10, 10, 0), z: fin(p.z, -10, 10, 0), size: ['klein', 'mittel', 'gross'].includes(p.size) ? p.size : 'mittel', kind: p.kind === 'fisch' ? 'fisch' : 'natur', y: Math.round(fin(p.y, 2000, 2200, 2026)), d: Math.round(fin(p.d, 1, 366, 1)), ky: Math.round(fin(p.ky, 2000, 2200, fin(p.y, 2000, 2200, 2026))), kd: Math.round(fin(p.kd, 1, 366, fin(p.d, 1, 366, 1))), fountain: !!p.fountain } : null; }
   { const seen = {}; g.hedges = (Array.isArray(g.hedges) ? g.hedges : []).filter((H) => H && ['N', 'W', 'O', 'S'].includes(H.s) && !seen[H.s] && (seen[H.s] = 1)).map((H) => ({ s: H.s, k: ['wild', 'hainbuche', 'liguster'].includes(H.k) ? H.k : 'wild', y: Math.round(fin(H.y, 2000, 2200, 2026)), d: Math.round(fin(H.d, 1, 366, 1)) })); if (!g.hedges.length) delete g.hedges; }

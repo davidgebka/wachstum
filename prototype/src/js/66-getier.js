@@ -293,7 +293,7 @@ const sightRay = new THREE.Raycaster();
 const seenFromCam = (x, z) => { sightRay.set(new THREE.Vector3(x, 0.15, z), camDir(st.az, st.el)); return !sightRay.intersectObjects([heap, shedG, barrel].concat(Object.values(TREES3).map((T) => T.g.children[0]).filter(Boolean), BEDS.map((b) => b.box)), true).length; };
 const catEntry = () => { buildGrid(); const q = nearestFree(LAWN.x - LAWN.w / 2 + 0.1, LAWN.z - LAWN.d / 2 + 0.3 + frnd() * LAWN.d * 0.5); return q >= 0 ? gPos(q) : [LAWN.x - LAWN.w / 2 + 0.3, LAWN.z]; };
 const catGo = (x, z) => { buildGrid(); let a = gIdx(CAT.x, CAT.z); if (a < 0 || !GRID.free[a]) a = nearestFree(CAT.x, CAT.z); const b = nearestFree(x, z), p = astar(a, b); CAT.path = p ? p.slice(1) : []; return !!p; };
-const catToday = (d) => SIM && SIM.cat ? SIM.cat.find((e) => e.d === d) : null;
+const catToday = (d) => SIM && SIM.cat ? SIM.cat.find((e) => e.d === d && !e.own) : null;
 const catHere = (d) => !!SIM && !st.roots && catDays().v[dI(d)] && !inSnow() && CAT.away !== st.year * 400 + Math.floor(d); // verscheucht: für heute weg
 const catPlanDay = (d, t, fast) => {
   CAT.day = d; CAT.who = catWho(d).id; const dig = catToday(d), c = dig && cells[dig.k];
@@ -570,7 +570,7 @@ const animFauna = (t, dt) => {
   faunaG.visible = !st.roots;
   const d = Math.floor(st.day), dd = dI(d);
   if (isCozy() && FIG.act && FIG.act.pose === 'kneel') robinT = t + 7000; // das Rotkehlchen kommt, wenn jemand in der Erde arbeitet
-  animCat(t, dt); animDog(t, dt);
+  animCat(t, dt); animDog(t, dt); animPetCats(t, dt);
   BIRDS.forEach((B) => animBird(B, t, dt, d, dd));
   animSwal(t, d, dd); animInsects(t, d, dd); animGround(t);
   // Katzenhaufen: der von heute erst, wenn die Katze fertig gescharrt hat
@@ -597,6 +597,7 @@ const tapList = () => {
   const o = [], d = Math.floor(st.day), dd = dI(d);
   if (CAT.m.visible) o.push([CAT.m, 0.2, 0.28, () => { objOpen('cat', CAT.m); return ''; }]);
   if (DOG.m.visible) o.push([DOG.m, 0.18, 0.32, () => { objOpen('dog', DOG.m); return ''; }]);
+  PCAT.forEach((P, i) => { if (P.m.visible) o.push([P.m, 0.18, 0.28, () => { objOpen('pcat' + i, P.m); return ''; }]); });
   if (hog.visible) o.push([hog, 0.08, 0.22, () => { hogBall = performance.now() + 3500; return fauna('schnecke').t; }]);
   BIRDS.forEach((B) => { if (B.m.visible) o.push([B.m, 0.06, Math.max(0.12, BIRD[B.k].w * 0.6), () => sawBird(B.k, birdLine(B))]); });
   SWAL.forEach((S) => { if (S.m.visible) o.push([S.m, 0.05, 0.14, () => sawBird(S.k, S.k !== 'rauchschw' ? birdOf(S.k).t : swalLow(dd) ? 'Schwalben fliegen tief: Morgen regnet es. Die Insekten, die sie jagen, fliegen vor Regen niedrig.' : 'Schwalben jagen hoch oben Mücken. Das Wetter bleibt schön.')]); });

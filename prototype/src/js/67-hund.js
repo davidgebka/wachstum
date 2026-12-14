@@ -1,12 +1,9 @@
 // ---------- Hund (eigener Haushalt, Roadmap Phase 4) ----------
-// Aussehen und Name im Charaktermenü (Reiter „Hund“), gespeichert in GARD.dog; „kein Hund“ ist GARD.dog = false (ohne Angabe ist er da).
+// Aussehen und Name im Charaktermenü (Reiter „Haustiere“), gespeichert als Tier der Art hund in GARD.pets (16-haustiere.js);
+// GARD.dog spiegelt diesen Hund (false = kein Hund); mehr als einen Hund gibt es je Garten nicht.
 // Was er im Modell bewirkt, steht in 41-schaeden.js: Katzen kommen seltener ins Beet, er gräbt ab und zu ein Loch
 // (mit Buddelecke dort statt im Beet), gelbe Flecken im Rasen verschwinden, wenn man gleich nachgießt.
 // Hier: Zeichnung, Laufen, Katzen verjagen, Graben, Flecken, Buddelecke.
-const DOGFUR = { braun: ['#a8733f', '#7f5429', '#e9cfa6'], schwarz: ['#35302d', '#221e1c', '#8a7f78'], hell: ['#e8c993', '#c9a46a', '#f8ecd4'], gefleckt: ['#f3eee5', '#d6cdbf', '#ffffff'] };
-const DOGSZ = { klein: 0.72, mittel: 1, gross: 1.3 };
-const DOG0 = { n: 'Fiete', fur: 'braun', size: 'mittel', ears: 'schlapp' };
-const sanDog = (o) => (o && typeof o === 'object' ? { n: cleanTxt(o.n, 18) || DOG0.n, fur: DOGFUR[o.fur] ? o.fur : DOG0.fur, size: DOGSZ[o.size] ? o.size : DOG0.size, ears: o.ears === 'steh' ? 'steh' : 'schlapp' } : null);
 // 128 × 96, Boden unten, Blick nach rechts
 const drawDog = (g, o, pose, f) => {
   const [fur, dark, light] = DOGFUR[o.fur] || DOGFUR.braun, ink = '#2a211c', spots = o.fur === 'gefleckt';
@@ -125,20 +122,4 @@ const petDog = () => {
   DOG.path = []; DOG.st = 'pet'; DOG.t0 = performance.now(); DOG.heartT = 0;
 };
 const callDog = () => { dogGo(FIG.x + 0.4, FIG.z + 0.2); DOG.st = 'go'; DOG.act = 'sit'; popAt(DOG.x, 0.4, DOG.z, '<b class="wuff">Wuff!</b>'); };
-
-// ---------- Reiter „Hund“ im Charaktermenü ----------
-const dogOpts = () => {
-  const o = GARD.dog || DOG0, sw = (k, v, lab, on, style) => '<button class="' + (style ? 'sw' : 'chipb') + '" data-dk="' + k + '" data-dv="' + v + '" aria-pressed="' + on + '"' + (style ? ' aria-label="' + lab + '" style="--c:' + style + '"' : '') + '>' + (style ? '' : lab) + '</button>';
-  return '<div class="chrRow"><span>Hund</span><div class="chrOpts">' + sw('on', '1', 'Ein Hund lebt hier', !!GARD.dog) + sw('on', '0', 'Kein Hund', !GARD.dog) + '</div></div>'
-    + (GARD.dog ? '<div class="dogEd"><canvas id="dogPrev" width="256" height="192" aria-label="Vorschau des Hundes"></canvas><div>'
-      + '<label class="chrRow"><span>Name</span><input id="dogName" maxlength="18" value="' + esc(o.n) + '"></label>'
-      + '<div class="chrRow"><span>Fell</span><div class="chrOpts">' + Object.keys(DOGFUR).map((k) => sw('fur', k, k, o.fur === k, DOGFUR[k][0])).join('') + '</div></div>'
-      + '<div class="chrRow"><span>Größe</span><div class="chrOpts">' + [['klein', 'klein'], ['mittel', 'mittel'], ['gross', 'groß']].map(([k, l]) => sw('size', k, l, o.size === k)).join('') + '</div></div>'
-      + '<div class="chrRow"><span>Ohren</span><div class="chrOpts">' + [['schlapp', 'Schlappohren'], ['steh', 'Stehohren']].map(([k, l]) => sw('ears', k, l, o.ears === k)).join('') + '</div></div></div></div>'
-      + '<div class="note">Der Hund verjagt Katzen, dann scharren sie seltener in der Saat. Er gräbt aber auch mal ein Loch ins Beet (eine Buddelecke hilft), und gelbe Flecken im Rasen verschwinden, wenn man gleich nachgießt.</div>' : '');
-};
-const dogBind = (box, again) => {
-  const cv = box.querySelector('#dogPrev'); if (cv && GARD.dog) { const g = cv.getContext('2d'); g.clearRect(0, 0, 256, 192); g.save(); g.scale(2, 2); g.fillStyle = '#b9d69c'; g.beginPath(); g.ellipse(64, 90, 46, 6, 0, 0, 7); g.fill(); drawDog(g, GARD.dog, 'sit', 0); g.restore(); }
-  box.querySelectorAll('[data-dk]').forEach((b) => { b.onclick = () => { const k = b.dataset.dk, v = b.dataset.dv; if (k === 'on') CMD.dog(v === '1' ? Object.assign({}, DOG0, GARD.dog || {}) : null); else CMD.dog(Object.assign({}, GARD.dog, { [k]: v })); again(); }; });
-  const nm = box.querySelector('#dogName'); if (nm) nm.onchange = () => CMD.dog(Object.assign({}, GARD.dog, { n: nm.value }));
-};
+PETSP.hund.draw = (g, p) => drawDog(g, p, 'sit', 0);

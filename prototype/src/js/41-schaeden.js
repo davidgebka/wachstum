@@ -28,6 +28,25 @@ const dogDigs = () => {
   return dogDays().dig.map((e) => { const cand = cells.filter((c) => phaseOf(c, e.d) && !c.b.twigs); if (!cand.length) return null; const c = cand[Math.floor(e.pick * cand.length)]; return { d: e.d, k: c.k, b: c.b.id }; }).filter(Boolean);
 };
 
+// Eigene Katze (GARD.pets, Art katze, 16-haustiere.js): Sie hält ihr Revier. Mit eigener Katze kommen die Nachbarskatzen an etwa
+// einem Fünftel weniger Tagen (Freigänger meiden besetzte Reviere, Kämpfe sind selten; Größenordnung, plausibel). Zwei eigene
+// Katzen zählen wie eine: das Revier ist belegt oder nicht. Selbst scharrt sie selten in frischer Saat: an etwa einem von 80 Tagen
+// der Scharrzeit, also ein- bis zweimal im Jahr (die Nachbarskatzen zusammen etwa zehnmal; Größenordnung, plausibel). Frische Saat wie
+// bei den Nachbarskatzen (catSpot = 3), Zweige schützen. Sie hat ihr Katzenklo und macht nicht ins Beet: kein Haufen.
+// Minuspunkte gibt es keine. Ohne eigene Katze bleibt alles wie vorher.
+const PETCATREV = 0.8, PETCATDIG = 0.0125;
+const ownCats = () => (GARD.pets || []).filter((p) => p.sp === 'katze');
+const ownCatDigs = () => {
+  const n = ownCats().length, out = []; if (!n) return out;
+  let s = (st.year * 67 + 11) % 2147483646 + 1; const r = () => { s = (s * 48271) % 2147483647; return s / 2147483647; };
+  for (let i = 0; i < n; i++) for (let d = seas('katzeGrabVon'); d <= seas('katzeBis'); d++) {
+    const a = r(), b = r(); if (a >= PETCATDIG || WX.tmax[d] < 6) continue;
+    const cand = cells.filter((c) => catSpot(c, d) === 3); if (!cand.length) continue;
+    const c = cand[Math.floor(b * cand.length)]; out.push({ d, k: c.k, b: c.b.id, who: 'eigene', own: i + 1 });
+  }
+  return out;
+};
+
 // Vogelfraß (Rolle beere): Amseln an reifen Erdbeeren, Stare an Kirschen. Ohne Schutz holen sie im Hausgarten grob ein Viertel
 // der Erdbeeren und ein Drittel der Kirschen (Größenordnung aus Gartenratgebern, noch zu prüfen).
 // Ein Netz hält bis auf wenige Prozent ab. Eine Vogelscheuche wirkt anfangs deutlich, aber Vögel gewöhnen sich:

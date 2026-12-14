@@ -183,3 +183,105 @@ test('Sturm: in Tokio kostet ein Sturm Tomaten, Anbinden schützt, in Ulm gibt e
   expect(um[0]).toBe(um[1]);
   expect(errors).toEqual([]);
 });
+
+// R6b: Haustiere je Garten (GARD.pets), Tierarten als Daten
+// Beim Neuladen speichert die Seite zuerst (pagehide). Den alten Stand legt deshalb ein Init-Skript vor dem Start der neuen Seite ab.
+const altStand = (page, dog) => page.evaluate((dog) => sessionStorage.setItem('altDog', JSON.stringify(dog === undefined ? '__fehlt' : dog)), dog);
+const altInit = (page) => page.addInitScript(() => {
+  const a = sessionStorage.getItem('altDog'); if (a == null) return; sessionStorage.removeItem('altDog');
+  const dog = JSON.parse(a), g = JSON.parse(localStorage.getItem('wachstum-prototyp-v1')); delete g.gard.pets; if (dog === '__fehlt') delete g.gard.dog; else g.gard.dog = dog;
+  localStorage.setItem('wachstum-prototyp-v1', JSON.stringify(g));
+});
+const neuLaden = async (page) => { await page.reload(); await page.waitForFunction(() => window.__api && window.__st); };
+
+test('Haustiere: alter Spielstand mit GARD.dog bringt seinen Hund mit, dog=false wird zur leeren Liste, ohne Angabe lebt der Standardhund da', async ({ page }) => {
+  await altInit(page);
+  const errors = await open(page);
+  await page.evaluate(() => window.__api.save());
+  await altStand(page, { n: 'Bello', fur: 'schwarz', size: 'gross', ears: 'steh' }); await neuLaden(page);
+  let g = await page.evaluate(() => { const G = window.__api.tx((o) => o.GARD); return { pets: G.pets, dog: G.dog }; });
+  expect(g.pets).toEqual([{ sp: 'hund', n: 'Bello', fur: 'schwarz', size: 'gross', ears: 'steh' }]);
+  expect(g.dog).toEqual({ n: 'Bello', fur: 'schwarz', size: 'gross', ears: 'steh' });
+  await altStand(page, false); await neuLaden(page);
+  g = await page.evaluate(() => { const G = window.__api.tx((o) => o.GARD); return { pets: G.pets, dog: G.dog, corner: G.dogCorner }; });
+  expect(g.pets).toEqual([]); expect(g.dog).toBe(false); expect(g.corner).toBeNull();
+  await altStand(page, undefined); await neuLaden(page);
+  expect(await page.evaluate(() => window.__api.tx((o) => o.GARD.pets))).toEqual([{ sp: 'hund', n: 'Fiete', fur: 'braun', size: 'mittel', ears: 'schlapp' }]);
+  // gespeichert wird die Liste und weiter der Spiegel GARD.dog für ältere Versionen
+  await page.evaluate(() => window.__api.save());
+  const s = await page.evaluate(() => JSON.parse(localStorage.getItem('wachstum-prototyp-v1')).gard);
+  expect(s.pets.length).toBe(1); expect(s.dog.n).toBe('Fiete');
+  expect(errors).toEqual([]);
+});
+
+test('Haustiere: höchstens drei Tiere, je Art begrenzt (Hund einmal, Katze zweimal), unbekannte Arten fallen weg', async ({ page }) => {
+  const errors = await open(page);
+  const r = await page.evaluate(() => {
+    const A = window.__api, G = () => A.tx((o) => o.GARD.pets.map((p) => p.sp));
+    A.cmd('pets', [{ sp: 'hund', n: 'A' }, { sp: 'hund', n: 'B' }, { sp: 'katze', n: 'C' }, { sp: 'katze', n: 'D' }, { sp: 'katze', n: 'E' }, { sp: 'kuh', n: 'F' }]);
+    const roh = G();
+    A.cmd('pets', []);
+    const neu = [A.cmd('petAdd', 'hund'), A.cmd('petAdd', 'hund'), A.cmd('petAdd', 'katze'), A.cmd('petAdd', 'katze'), A.cmd('petAdd', 'katze'), A.cmd('petAdd', 'kuh')];
+    return { roh, neu, nun: G(), namen: A.tx((o) => o.GARD.pets.map((p) => p.n)) };
+  });
+  expect(r.roh).toEqual(['hund', 'katze', 'katze']);
+  expect(r.neu).toEqual([true, false, true, true, false, false]);
+  expect(r.nun).toEqual(['hund', 'katze', 'katze']);
+  expect(new Set(r.namen).size).toBe(3);
+  expect(errors).toEqual([]);
+});
+
+test('Haustiere: die eigene Katze senkt die Besuche der Nachbarskatzen, ohne Katze rechnet alles wie vorher', async ({ page }) => {
+  const errors = await open(page);
+  const r = await page.evaluate(() => {
+    const A = window.__api, tage = () => A.faunaDays().cat, hash = () => A.simHash();
+    const ohne = tage(), h0 = hash(); A.cmd('petAdd', 'katze'); const mit = tage(), hMit = hash(); A.cmd('petDrop', 'katze', 0); const wieder = tage(), h1 = hash();
+    A.cmd('petAdd', 'katze'); A.cmd('petAdd', 'katze'); const zwei = tage().length;
+    return { ohne, mit, wieder, h0, h1, hMit, zwei };
+  });
+  expect(r.mit.length).toBeLessThan(r.ohne.length);
+  expect(r.mit.length).toBeGreaterThan(r.ohne.length * 0.6); // etwa ein Fünftel weniger, nicht alle
+  r.mit.forEach((d) => expect(r.ohne).toContain(d));
+  expect(r.wieder).toEqual(r.ohne);
+  expect(r.h1).toBe(r.h0);
+  expect(r.zwei).toBe(r.mit.length); // zwei Katzen zählen wie eine
+  expect(errors).toEqual([]);
+});
+
+test('Haustiere: der Hund verjagt die Nachbarskatze, nicht die eigene', async ({ page }) => {
+  const errors = await open(page, { keepTour: true });
+  await page.waitForSelector('.tourPick [data-m=cozy]');
+  await page.click('.tourPick [data-m=cozy]'); await page.click('.tourPick [data-g=take]'); await page.waitForTimeout(300);
+  await page.evaluate(() => { window.__st.wAsk = 1; if (document.querySelector('#coachX')) document.querySelector('#coachX').click(); });
+  const tag = await page.evaluate(() => {
+    const A = window.__api; A.cmd('pets', [{ sp: 'hund', n: 'Fiete' }, { sp: 'katze', n: 'Minka' }]);
+    const d = A.faunaDays().cat.find((x) => x > 160 && x < 240 && A.wx(x).tmax > 14); window.__st.day = d + 0.4; window.__st.speed = 0.05; return d;
+  });
+  expect(tag).toBeGreaterThan(160);
+  // der Hund jagt die Nachbarskatze (sie ist für heute weg), die eigene Katze bleibt im Garten
+  await page.waitForFunction(() => window.__api.tx((o) => o.CAT.away > 0 && o.DOG.st !== 'idle' && o.DOG.chaseT > 0), null, { timeout: 40000 });
+  const e = await page.evaluate(() => window.__api.tx((o) => ({ vis: o.PCAT[0].m.visible, st: o.PCAT[0].st, n: o.PCAT.length })));
+  expect(e.n).toBe(1); expect(e.vis).toBe(true); expect(e.st).not.toBe('out');
+  expect(errors).toEqual([]);
+});
+
+test('Haustiere: Reiter „Haustiere“ fügt eine Katze hinzu, das bleibt nach dem Neuladen; der erste Hund behält seine Bedienelemente', async ({ page }) => {
+  const errors = await open(page, { keepTour: true });
+  await page.waitForSelector('.tourPick [data-m=cozy]');
+  await page.click('.tourPick [data-m=cozy]'); await page.click('.tourPick [data-g=take]'); await page.waitForTimeout(300);
+  await page.evaluate(() => { window.__st.wAsk = 1; if (document.querySelector('#coachX')) document.querySelector('#coachX').click(); });
+  await page.evaluate(() => document.querySelector('[data-act=chrEdit]').click());
+  await expect(page.locator('#chrTabs [data-v=hund]')).toHaveText('Haustiere');
+  await page.click('#chrTabs [data-v=hund]');
+  await expect(page.locator('#dogName')).toHaveValue('Fiete');
+  await expect(page.locator('#catName')).toHaveCount(0);
+  await page.click('[data-ck=on][data-cv="1"]');
+  await expect(page.locator('#catName')).toHaveValue('Minka');
+  await expect(page.locator('[data-ck=on][data-cv="1"]')).toBeVisible(); // eine zweite Katze ist erlaubt (Hund + 2 Katzen = 3)
+  await page.fill('#catName', 'Mohrle'); await page.locator('#catName').blur();
+  await page.click('[data-ck=fur][data-cv=grau]');
+  expect(await page.evaluate(() => window.__api.tx((o) => o.GARD.pets.map((p) => p.sp + ':' + p.n + ':' + (p.fur))))).toEqual(['hund:Fiete:braun', 'katze:Mohrle:grau']);
+  await neuLaden(page);
+  expect(await page.evaluate(() => window.__api.tx((o) => o.GARD.pets.map((p) => p.sp + ':' + p.n + ':' + (p.fur))))).toEqual(['hund:Fiete:braun', 'katze:Mohrle:grau']);
+  expect(errors).toEqual([]);
+});
