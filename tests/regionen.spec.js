@@ -371,3 +371,21 @@ test('R7: Japan streicht die Eisheiligen und ergänzt den Pflaumenregen, Umgebun
   for (const k of ['glocke', 'moewe', 'zikade', 'frosch', 'windspiel']) expect(await page.evaluate((x) => window.__api.ambPlay(x), k), k).toBe(true);
   expect(errors).toEqual([]);
 });
+
+test('Regionswechsel: das Speichern beim Neuladen setzt die neue Region nicht zurück', async ({ page }) => {
+  const errors = await open(page);
+  await Promise.all([page.waitForEvent('load'), page.evaluate(() => window.__api.switchRegion('lig'))]);
+  await page.waitForFunction(() => window.__api && window.__api.pkg);
+  expect((await page.evaluate(() => window.__api.pkg())).k).toBe('lig');
+  expect(await page.evaluate(() => window.__api.profilReg())).toBe('lig');
+  expect(errors).toEqual([]);
+});
+
+test('Milder Winter in Genua: Obstbäume treiben trotz zu wenig Kälte im Frühjahr aus', async ({ page }) => {
+  await inRegion(page, 'lig');
+  const errors = await open(page);
+  const b = await page.evaluate(() => window.__api.baumBluete());
+  expect(b.length).toBeGreaterThan(0);
+  for (const [art, d] of b) { expect(d, art).toBeGreaterThan(60); expect(d, art).toBeLessThan(130); }
+  expect(errors).toEqual([]);
+});

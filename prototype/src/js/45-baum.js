@@ -63,8 +63,8 @@ const treeYear = (t, o) => {
   // Kältesumme ab 1. November des Vorjahrs, danach Wärmesumme (Basis 4,5 °C)
   let ch = 0; for (let d = 305; d <= 365; d++) ch += chillH(wxp.tmin[d], wxp.tmax[d]);
   let chillDay = 0; const gc = new Float32Array(368); let gs = 0;
-  for (let d = 1; d <= 366; d++) { if (!chillDay) { ch += chillH(wx.tmin[d], wx.tmax[d]); if (ch >= sp.chill) chillDay = d; } gc[d] = gs; if (chillDay) gs += Math.max(0, (wx.tmax[d] + wx.tmin[d]) / 2 - 4.5); }
-  if (!chillDay) chillDay = 90;
+  for (let d = 1; d <= 366; d++) { if (!chillDay) { ch += chillH(wx.tmin[d], wx.tmax[d]); if (ch >= sp.chill || d >= 90) chillDay = d; } gc[d] = gs; if (chillDay) gs += Math.max(0, (wx.tmax[d] + wx.tmin[d]) / 2 - 4.5); }
+  // Milde Winter (Ligurien): Kältebedarf nicht erreicht, der Austrieb beginnt trotzdem ab Tag 90 (vorher wirkte der Ersatzwert erst nach der Schleife, die Bäume blieben bis Juli kahl)
   R.chill = Math.round(ch); R.chillDay = chillDay;
   const GR = gref(), stageOf = (d, bd) => gc[d] / Math.max(1, GR[bd]), bloomOf = (bd) => { for (let d = 1; d <= 220; d++) if (gc[d] >= GR[bd]) return d; return 220; };
   const sorts = G.map((g) => sortOf(t.art, g.v));
