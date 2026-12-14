@@ -338,6 +338,7 @@ test('Katzen haben Charakter, Verscheuchen verhindert das Scharren an diesem Tag
   const errors = await open(page);
   const r = await page.evaluate(() => {
     const A = window.__api, who = new Set(), cats = A.tx((o) => o.CATS.map((c) => c.ch));
+    const dog0 = A.tx((o) => o.GARD.dog && o.GARD.dog.n); A.cmd('dog', null); // der Hund ist von Anfang an da; zum Vergleich erst ohne
     for (let d = 100; d < 300; d++) who.add(A.tx((o) => o.catWho(d).id));
     const digs = A.fauna().digs, d0 = parseInt(digs[0], 10);
     window.__st.day = d0; A.cmd('act', 'shoo', 'cat');
@@ -345,8 +346,9 @@ test('Katzen haben Charakter, Verscheuchen verhindert das Scharren an diesem Tag
     A.cmd('unact', 'shoo', 'cat', d0);
     A.cmd('dog', { n: 'Fiete', fur: 'braun', size: 'mittel', ears: 'schlapp' });
     const withDog = A.fauna().digs;
-    return { cats, who: who.size, digs, d0, after, withDog };
+    return { dog0, cats, who: who.size, digs, d0, after, withDog };
   });
+  expect(r.dog0).toBe('Fiete');
   expect(new Set(r.cats).size).toBe(4);
   expect(r.who).toBe(4);
   expect(r.after.some((x) => parseInt(x, 10) === r.d0)).toBeFalsy();
@@ -377,7 +379,7 @@ test('Hund: gräbt im Beet, mit Buddelecke nicht mehr; nachgießen verhindert de
   await page.click('#chrTabs [data-v=hund]');
   await expect(page.locator('#dogName')).toHaveValue('Bello');
   await page.click('[data-dk=on][data-dv="0"]');
-  expect(await page.evaluate(() => window.__api.tx((o) => o.GARD.dog))).toBeNull();
+  expect(await page.evaluate(() => window.__api.tx((o) => o.GARD.dog))).toBe(false);
   await expect(page.locator('#dogName')).toHaveCount(0);
   expect(errors).toEqual([]);
 });

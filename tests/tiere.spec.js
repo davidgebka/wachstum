@@ -8,7 +8,8 @@ const split = (s) => { const m = s.match(/^(\d+)(.+)$/); return [+m[1], m[2]]; }
 test('Katze: feste Besuchstage, Zweige halten sie fern, der Haufen wird zur Aufgabe', async ({ page }) => {
   const errors = await open(page);
   const r = await page.evaluate(() => {
-    const A = window.__api, digs = A.fauna().digs;
+    const A = window.__api; A.cmd('dog', null); // ohne Hund: er hält die Katze sonst fern
+    const digs = A.fauna().digs;
     A.sim(); const again = A.fauna().digs.join();
     return { digs, again, visits: A.faunaDays().cat.length };
   });
@@ -66,7 +67,7 @@ test('Tiere sind gezeichnet und zu sehen, die Katze lässt sich über ihr Menü 
   const empty = await page.evaluate(() => window.__api.faunaTex().filter(([, c]) => { const a = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; for (let i = 3; i < a.length; i += 4) if (a[i] > 40) return false; return true; }).map(([k]) => k));
   expect(empty).toEqual([]);
   // an einem Besuchstag im Sommer kommt die Katze in den Garten
-  const day = await page.evaluate(() => { const A = window.__api; return A.faunaDays().cat.find((d) => d > 160 && d < 240 && A.wx(d).tmax > 14 && A.tx((o) => o.catWho(d).id) === 'mimi'); });
+  const day = await page.evaluate(() => { const A = window.__api; A.cmd('dog', null); return A.faunaDays().cat.find((d) => d > 160 && d < 240 && A.wx(d).tmax > 14 && A.tx((o) => o.catWho(d).id) === 'mimi'); });
   expect(day).toBeTruthy();
   await page.evaluate((d) => { window.__st.day = d; window.__api.uiMode('cozy'); }, day);
   await page.waitForSelector('#dlg[open]', { timeout: 3000 }).then(() => page.click('#dlg [data-x=close]')).catch(() => {});

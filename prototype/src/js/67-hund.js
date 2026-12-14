@@ -1,5 +1,5 @@
 // ---------- Hund (eigener Haushalt, Roadmap Phase 4) ----------
-// Aussehen und Name im Charaktermenü (Reiter „Hund“), gespeichert in GARD.dog; „kein Hund“ ist GARD.dog = null.
+// Aussehen und Name im Charaktermenü (Reiter „Hund“), gespeichert in GARD.dog; „kein Hund“ ist GARD.dog = false (ohne Angabe ist er da).
 // Was er im Modell bewirkt, steht in 41-schaeden.js: Katzen kommen seltener ins Beet, er gräbt ab und zu ein Loch
 // (mit Buddelecke dort statt im Beet), gelbe Flecken im Rasen verschwinden, wenn man gleich nachgießt.
 // Hier: Zeichnung, Laufen, Katzen verjagen, Graben, Flecken, Buddelecke.

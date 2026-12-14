@@ -17,7 +17,7 @@ const CMD = {
   // Zweige zwischen die Reihen stecken: die Katze scharrt hier nicht mehr
   twigs(bedN) { const b = BEDS[bedN]; b.spec.twigs = b.twigs = !b.twigs; resim(); },
   // Hund: Aussehen und Name (null = kein Hund), Buddelecke in der Rasenecke
-  dog(o) { GARD.dog = sanDog(o); if (!GARD.dog) GARD.dogCorner = null; resim(); },
+  dog(o) { GARD.dog = o ? sanDog(o) : false; if (!GARD.dog) GARD.dogCorner = null; resim(); },
   dogCorner() { const [x, z] = dogCornerSpot(); GARD.dogCorner = { x: +x.toFixed(2), z: +z.toFixed(2) }; resim(); },
   // Vogelscheuche aufstellen oder umsetzen (frischt die Wirkung auf), null = abbauen; Kleidung nur zum Ansehen
   scare(x, z) { if (x == null) GARD.scare = null; else GARD.scare = { x, z, y: st.year, d: today(), hat: GARD.scare ? GARD.scare.hat : 0, coat: GARD.scare ? GARD.scare.coat : 0 }; resim(); },
