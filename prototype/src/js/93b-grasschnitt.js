@@ -8,7 +8,7 @@ const GRASSW = { heap: 'auf den Kompost', bed: 'als Mulch aufs Beet', tree: 'auf
 const grassLitres = (h0) => (MEAD.n ? Math.round(MEAD.n * MEAD.s * MEAD.s * Math.max(0, h0) * 0.8) : 0);
 // Beet, das Mulch am meisten braucht: bepflanzt, ohne Mulch, am trockensten
 const grassBed = (d) => {
-  if (d < 100 || d > 260) return null; let best = null, bw = 9;
+  if (d < seas('maehVon') || d > seas('maehBis')) return null; let best = null, bw = 9;
   BEDS.forEach((b) => { const pl = b.cells.filter((c) => phaseOf(c, d) && !c.mulch); if (pl.length < b.cells.length / 3 || grassMulchOn(b, d)) return; const w = pl.reduce((s, c) => s + wAt(c, d), 0) / pl.length; if (w < bw) { bw = w; best = b; } });
   return best;
 };

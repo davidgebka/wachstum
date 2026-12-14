@@ -26,7 +26,7 @@ const MUS = { next: 0, step: 0, ci: 0, prog: 0, mel: 7, bar: 0 };
 const MAJ = [0, 2, 4, 5, 7, 9, 11], PENTA = [0, 2, 4, 7, 9];
 const PROGS = [[0, 4, 5, 3], [0, 5, 3, 4], [5, 3, 0, 4], [0, 3, 0, 4], [3, 0, 4, 5]];
 // Stimmung nach Jahreszeit: Grundton, Tempo, Dichte
-const musMood = () => { const d = Math.floor(st.day); if (d < 80 || d > 340) return { root: 53, bpm: 58, p: 0.16 }; if (d < 172) return { root: 62, bpm: 74, p: 0.3 }; if (d < 266) return { root: 55, bpm: 70, p: 0.32 }; return { root: 57, bpm: 64, p: 0.22 }; };
+const musMood = () => { const z = seasonAt(Math.floor(st.day)); if (z === 'win') return { root: 53, bpm: 58, p: 0.16 }; if (z === 'spr') return { root: 62, bpm: 74, p: 0.3 }; if (z === 'sum') return { root: 55, bpm: 70, p: 0.32 }; return { root: 57, bpm: 64, p: 0.22 }; };
 const env = (g, t, a, peak, dec) => { g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + dec); };
 const pad = (m, t, dur, v) => { // weiche Fläche: zwei leicht verstimmte Dreiecke
   [-5, 5].forEach((cents) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'triangle'; o.frequency.value = mtof(m); o.detune.value = cents;
@@ -77,7 +77,7 @@ const tone = (t, f0, f1, dur, v, type, a) => { t = Math.max(t, AC.currentTime); 
 const BIRDK = ['chirp', 'chirp', 'trill', 'amsel', 'meise', 'meise', 'rotk'];
 const birdCall = (d) => {
   if (!AC || !NOISE) { if (AC) chirp(); return; }
-  const t = AC.currentTime + 0.02, k = d > 100 && d < 170 && Math.random() < 0.08 ? 'kuckuck' : BIRDK[Math.floor(Math.random() * BIRDK.length)], r = Math.random;
+  const t = AC.currentTime + 0.02, k = d > seas('kuckuckVon') && d < seas('kuckuckBis') && Math.random() < 0.08 ? 'kuckuck' : BIRDK[Math.floor(Math.random() * BIRDK.length)], r = Math.random;
   if (k === 'chirp') chirp();
   else if (k === 'trill') { const f = 3600 + r() * 1200, n = 6 + Math.floor(r() * 8); for (let q = 0; q < n; q++) tone(t + q * 0.055, f, f * 1.08, 0.045, 0.02); }
   else if (k === 'amsel') { let f = 1500 + r() * 500; for (let q = 0; q < 5 + Math.floor(r() * 4); q++) { const f2 = f * (0.85 + r() * 0.35); tone(t + q * 0.16, f, f2, 0.14, 0.025); f = Math.max(1200, Math.min(2800, f2 * (0.9 + r() * 0.25))); } }

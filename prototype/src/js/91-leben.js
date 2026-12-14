@@ -57,7 +57,7 @@ const thinkTick = (t) => {
   const d = Math.floor(st.day), tx = WX.tmax[dI(d)], hr = new Date().getHours(), c = [['gen', 2]];
   if (wxNow.rain) c.push(['rain', 3]); if (wxNow.rain && (FIG.jacket || FIG.carry === 'schirm')) c.push(['wet', 2]);
   if (tx > 26) c.push(['hot', 3]); if (tx < 5) c.push(['cold', 3]);
-  c.push([d < 80 || d > 340 ? 'win' : d < 172 ? 'spr' : d < 266 ? 'sum' : 'aut', 2.5]);
+  c.push([seasonAt(d), 2.5]);
   if (CAT.m.visible) c.push(['cat', 3]); if (HUM.some((m) => m.visible)) c.push(['bee', 2]); if (BIRDS.some((B) => B.m.visible)) c.push(['bird', 1.5]);
   if (hr >= 5 && hr < 10) c.push(['mor', 1.2]); if (hr >= 19) c.push(['eve', 1.2]);
   if (meadowAvg() > MOWH) c.push(['tall', 2.5]);

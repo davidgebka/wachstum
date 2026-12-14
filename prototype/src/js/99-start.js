@@ -76,6 +76,8 @@ window.__api = {
   // Winterfest: Tonne (Inhalt, Fassungsvermögen, Tag des Risses), Frostnächte, Laubdecke (für Tests)
   tonne: () => ({ tank: Array.from(SIM.tank), cap: Array.from(SIM.cap), tap: Array.from(SIM.tap), crack: SIM.crack, gcrack: GARD.crack || null, tmin: Array.from(WX.tmin) }), carryOf: () => Object.values(CARRY).filter((v) => v[2]).length, covered: (b) => (b == null ? BEDS : [BEDS[b]]).reduce((n, q) => n + q.cells.filter((c) => winterCover(c, st.day)).length, 0), winter: () => winterList(Math.floor(st.day)).map((x) => x[1]), cracked: () => crackM.visible, tank2Visible: () => barrel2.visible,
   dims: () => ({ beds: BEDS.map((b) => ({ id: b.id, dim: !!b.sdim })), trees: Object.values(TREES3).map((T) => ({ id: T.t.id, f: T.fade, apple: OBST[T.t.art].baum === 'Apfelbaum' })), tonne: FADERS[2].fade }),
+  // Jahreszeiten-Kalender (R5): alle Namen eines Standorts (mon: aus den Monatswerten), dazu seasonAt an den Grenztagen (für Tests)
+  jahreszeiten: (loc, mon) => ({ def: SEASDEF, tab: seasBuild(mon ? KLIMA[loc] : (LOCS[loc] || {}).clim), at: [1, 79, 80, 171, 172, 265, 266, 340, 341].map((d) => seasonAt(d)) }),
   // Vögel: Gäste eines Tages, Futterhaus voll, eine Art ins Vogelbuch eintragen (für Tests)
   guests: (d) => guestsOf(d).slice(), feedFull: (d) => feedFull(d), saw: (k) => sawBird(k, ''), region: () => ({ k: REGK, locs: regLocs(), n: REG.n, win: WIN === REG.win, birds: REG.birds.length }),
   // Figur an eine Stelle setzen; wie stark Bäume und Schuppen gerade ausgeblendet sind (für Tests der Transparenz)

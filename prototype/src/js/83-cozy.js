@@ -104,7 +104,7 @@ const czGarden = (d) => {
     : '<div class="czCalm">' + moodSVG('ok', 34) + '<p>Alles in Ordnung. Genieß den Tag im Garten.</p></div>';
   h += winterCard(d);
   h += wishCard(d) + mowCard() + wishLine();
-  if (d >= 320) h += '<div class="czCard year"><span class="czIco">' + basketSVG('#e0603f') + '</span><p>Das Gartenjahr geht zu Ende.<small>Bilanz ziehen und ins neue Jahr starten</small></p><button class="czGo" data-act="czYear">Jahr abschließen</button></div>';
+  if (d >= seas('jahrAbschlussCozyVon')) h += '<div class="czCard year"><span class="czIco">' + basketSVG('#e0603f') + '</span><p>Das Gartenjahr geht zu Ende.<small>Bilanz ziehen und ins neue Jahr starten</small></p><button class="czGo" data-act="czYear">Jahr abschließen</button></div>';
   h += '<h3>Beete</h3><div class="czBeds">' + BEDS.map((b) => {
     const cnt = {}; b.cells.forEach((c) => { const k = moodOf(c, d).k; if (k !== 'free') cnt[k] = (cnt[k] || 0) + 1; });
     const ks = Object.keys(cnt).sort((x, y) => (x === 'ok') - (y === 'ok') || cnt[y] - cnt[x]).slice(0, 4);
@@ -285,11 +285,14 @@ const czDay = (d) => {
   if (d - czSkip.from > 75 && st.year === czSkip.y) czSkipStop('Lange war nichts zu tun. Zeit für einen Blick in die Beete.');
 };
 // ---------- Jahreszeiten-Streifen ----------
-const SEAS = [[1, 79, '#b9c7cf', 'Winter'], [80, 171, '#a9cf8a', 'Frühling'], [172, 265, '#e3c65a', 'Sommer'], [266, 354, '#dc9a5a', 'Herbst'], [355, 366, '#b9c7cf', '']];
 const czTimeEl = $('#czTime'), czX = (d) => 6 + (d - 1) / 365 * 288;
+// Streifen nach den Jahreszeiten des Standorts; wird neu gezeichnet, wenn der Standort wechselt
+let czBandsFor = null;
+const czBands = () => { const S = SEAS(), B = [[1, S.winterEnde - 1, '#b9c7cf', 'Winter'], [S.winterEnde, S.fruehlingEnde - 1, '#a9cf8a', 'Frühling'], [S.fruehlingEnde, S.sommerEnde - 1, '#e3c65a', 'Sommer'], [S.sommerEnde, S.herbstEnde - 1, '#dc9a5a', 'Herbst'], [S.herbstEnde, 366, '#b9c7cf', '']]; czBandsFor = S;
+  return B.map(([a, b, col]) => '<rect x="' + czX(a).toFixed(1) + '" y="22" width="' + (czX(b) - czX(a) + 0.6).toFixed(1) + '" height="14" fill="' + col + '"/>').join('')
+    + B.slice(0, 4).map(([a, b, , t]) => '<text x="' + czX((a + b) / 2).toFixed(1) + '" y="16" text-anchor="middle" font-size="10" font-weight="800" fill="currentColor" opacity=".6">' + t + '</text>').join(''); };
 czTimeEl.innerHTML = '<svg id="czBar" viewBox="0 0 300 54" role="slider" aria-label="Jahreszeiten: Tag wählen" aria-valuemin="1" aria-valuemax="365" tabindex="0">'
-  + SEAS.map(([a, b, col]) => '<rect x="' + czX(a).toFixed(1) + '" y="22" width="' + (czX(b) - czX(a) + 0.6).toFixed(1) + '" height="14" fill="' + col + '"/>').join('')
-  + SEAS.slice(0, 4).map(([a, b, , t]) => '<text x="' + czX((a + b) / 2).toFixed(1) + '" y="16" text-anchor="middle" font-size="10" font-weight="800" fill="currentColor" opacity=".6">' + t + '</text>').join('')
+  + '<g id="czBands">' + czBands() + '</g>'
   + MON.map((t, i) => '<text x="' + czX(fromM(i + 0.5)).toFixed(1) + '" y="49" text-anchor="middle" font-size="8" font-weight="700" fill="currentColor" opacity=".45">' + t[0] + '</text>').join('')
   + '<rect x="6" y="22" width="288" height="14" rx="7" fill="none" stroke="currentColor" stroke-opacity=".15"/><g id="czMark"><circle r="10" cy="29" fill="#fff" stroke="#e0603f" stroke-width="3"/><circle r="3.5" cy="29" fill="#e0603f"/></g></svg>'
   + '<div class="czTempo" role="group" aria-label="Tempo"><button data-cs="0">Pause</button><button data-cs="0.05">Spielen</button><button data-cs="1">Schnell</button><button data-skip="1" aria-label="Vorspulen, bis etwas Wichtiges zu tun ist">Vorspulen</button><button data-skip="7" aria-label="Eine Woche vorspulen">1 Woche</button></div>';
@@ -304,7 +307,7 @@ const holdCheck = () => { if (holdSp == null || holdBusy()) return; const s = ho
 let pauseOn = null;
 const pauseTick = () => { const on = isCozy() && st.speed === 0 && holdSp == null && !czSkip && !dlg.open && st.guide == null && tourI < 0 && !st.watch; if (on === pauseOn) return; pauseOn = on; $('#pausePill').hidden = !on; };
 const setSpeed = (s) => { if (s > 0) holdSp = null; st.speed = s; document.querySelectorAll('.tempo button').forEach((x) => x.setAttribute('aria-pressed', +x.dataset.s === s)); czTempoMark(); };
-const updCzTime = () => { const d = st.day; $('#czMark').setAttribute('transform', 'translate(' + czX(d).toFixed(1) + ',0)'); $('#czBar').setAttribute('aria-valuenow', Math.floor(d)); $('#czBar').setAttribute('aria-valuetext', fmt(d)); czTempoMark(); };
+const updCzTime = () => { const d = st.day; if (SEAS() !== czBandsFor) $('#czBands').innerHTML = czBands(); $('#czMark').setAttribute('transform', 'translate(' + czX(d).toFixed(1) + ',0)'); $('#czBar').setAttribute('aria-valuenow', Math.floor(d)); $('#czBar').setAttribute('aria-valuetext', fmt(d)); czTempoMark(); };
 const czSet = (e) => { const r = $('#czBar').getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 300; st.day = Math.max(1, Math.min(365, Math.round((x - 6) / 288 * 365 + 1))); updWheel(); refresh(); };
 let czDrag = false;
 $('#czBar').addEventListener('pointerdown', (e) => { czDrag = wDrag = true; $('#czBar').setPointerCapture(e.pointerId); czSet(e); });

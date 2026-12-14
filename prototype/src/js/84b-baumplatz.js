@@ -85,7 +85,7 @@ const czTreeShop = () => modal('<div class="kicker">Obstbaum pflanzen</div><h2 i
   + Object.keys(OBST).map((k) => { const v = OSORT[k][0], u = czUl(k); return '<button data-art="' + k + '"><b>' + esc(OBST[k].baum) + '</b><span>' + esc(v.n) + ' · wird etwa ' + m1t(u.H) + ' m hoch</span></button>'; }).join('') + '</div>',
 (el) => el.querySelectorAll('[data-art]').forEach((b) => { b.onclick = () => { const k = b.dataset.art; dlgClose = null; dlg.close(); treePlaceStart(k, OSORT[k][0].id, czUl(k).id); }; }));
 // Pflanzzeit für wurzelnackte Obstbäume: Mitte Oktober bis Anfang Dezember und März bis Mitte April
-const treePlantTime = (d) => (d >= 285 && d <= 340) || (d >= 60 && d <= 105);
+const treePlantTime = (d) => (d >= seas('pflanzHerbstVon') && d <= seas('pflanzHerbstBis')) || (d >= seas('pflanzFruehVon') && d <= seas('pflanzFruehBis'));
 ACT.czTreeShop = () => czTreeShop();
 const czTreePlantCard = (d) => (GARD.trees.length >= 6 ? '' : treePlantTime(d)
   ? '<div class="czCard"><span class="czIco"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><rect x="11" y="12" width="2.4" height="9" rx="1" fill="#8a6a4e"/><circle cx="12" cy="9" r="6.5" fill="#6e9e58"/><circle cx="9.5" cy="8" r="1.2" fill="#c8452f"/><circle cx="14.5" cy="10.5" r="1.2" fill="#c8452f"/></svg></span><p>Pflanzzeit für Obstbäume<small>Einen Baum aussuchen und den Platz im Garten wählen</small></p><button class="czGo" data-act="czTreeShop">Baum pflanzen</button></div>'

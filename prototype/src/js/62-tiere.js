@@ -17,7 +17,7 @@ const updCritters = (d) => {
   flowers = cells.filter((c) => c.show && c.look && blooms(c, d));
   const nb = flowers.length ? Math.min(8, 1 + Math.round(flowers.length / 4)) : 0, warm = WX.tmax[dI(d)] > 12 && WX.rain[dI(d)] < 4;
   BEES.forEach((b, i) => { b.visible = warm && i < nb && !st.roots; b.userData.f = null; });
-  hog.visible = st.hedgehog && d > 85 && d < 305 && !st.roots;
+  hog.visible = st.hedgehog && d > seas('igelVon') && d < seas('igelBis') && !st.roots;
   // Marienkäfer auf Pflanzen in Beeten mit vielen Nützlingen (nur in der Beetansicht gut zu sehen)
   let li = 0; const dd = dI(d);
   if (st.lvl !== 'garden' && !st.roots) BEDS.forEach((b) => { if (!b._ld) return; const n = Math.min(10 - li, Math.round(b._ld[dd] * 12)); const hs = b.cells.filter((c) => c.show && c.look && phaseOf(c, d) && heightOf(c.look) > 0.08); for (let q = 0; q < n && hs.length; q++) { const c = hs[(q * 5 + b.n) % hs.length]; LADY[li].userData = { c, ph: q * 1.7 + b.n }; LADY[li].visible = true; li++; } });

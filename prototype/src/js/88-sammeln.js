@@ -44,11 +44,11 @@ const checkDaily = (d) => {
   Object.keys(hk).forEach((k) => { if (CROP[k] && hk[k] > 0.02 && !st.seeds[k]) { st.seeds[k] = st.year; toast('Neue Samentüte: ' + nmK(k)); } });
   cells.forEach((c) => c.plan.forEach((p) => { if (!YLD[p.k] && d >= p.m && d < endOf(p) && !st.seeds[p.k]) st.seeds[p.k] = st.year; }));
   if (tot > 0.05) goal('ernte1'); if ((hk.T || 0) > 0.05) goal('tomate'); if (tot >= 10) goal('kg10'); if (tot >= 40) goal('kg40');
-  const dd = dI(d); if (d > 240 && SIM.from[dd] > 100 && SIM.from[dd] > SIM.tap[dd]) goal('tonne');
+  const dd = dI(d); if (d > seas('tonneZielVon') && SIM.from[dd] > 100 && SIM.from[dd] > SIM.tap[dd]) goal('tonne');
   // aus dem Modell zählen, nicht aus dem Bild: das hängt an Ansicht und Zeitpunkt
-  if (cells.filter((c) => blooms(c, d)).length >= 6) goal('bienen'); if (BEDS.some((b) => b.roof)) goal('dach'); if (st.hedgehog) goal('igel'); if (titsOn() && d >= 105 && d <= 185) goal('meisen');
+  if (cells.filter((c) => blooms(c, d)).length >= 6) goal('bienen'); if (BEDS.some((b) => b.roof)) goal('dach'); if (st.hedgehog) goal('igel'); if (titsOn() && d >= seas('brutVon') && d <= seas('brutBis')) goal('meisen');
   if (Object.keys(st.seeds).length >= 8) goal('samen');
-  if (d >= 280 && winterList(d).every((x) => x[1])) goal('winterfest');
+  if (d >= seas('winterfestVon') && winterList(d).every((x) => x[1])) goal('winterfest');
   // Obstbäume: erste Ernte, angewachsene Veredlung, Familienbaum, Reiserbank
   if (fruitTo(d) > 0.2) goal('obst1');
   GARD.trees.forEach((t) => { const r = TSIM[t.id]; if (!r) return; const okG = r.graft.filter((q) => q.ok && q.show <= d); if (okG.length) goal('veredelt'); const vs = new Set(t.s.G.filter((g) => g.L > 0.2).map((g) => g.v)); okG.forEach((q) => vs.add(q.v)); if (vs.size >= 3) goal('familie'); vs.forEach((v) => { if (!st.reiser[v]) st.reiser[v] = st.year; }); });

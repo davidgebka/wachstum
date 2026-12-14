@@ -129,3 +129,28 @@ test('Hitze: an heißen Tagen in Japan fallen Tomatenblüten ab, Süddeutschland
   expect(u.mit).toBe(u.ohne);
   expect(errors).toEqual([]);
 });
+
+// R5: Jahreszeiten-Kalender statt fester Tage
+test('Jahreszeiten: Ulm liefert die alten Zahlen, Genua und Tokio haben früheren Frühling', async ({ page }) => {
+  const errors = await open(page);
+  const u = await page.evaluate(() => window.__api.jahreszeiten('ulm'));
+  // ohne clim ist jeder Name genau die Zahl aus der Tabelle, nichts wandert
+  for (const n of Object.keys(u.def)) expect(u.tab[n], n).toBe(u.def[n][0]);
+  // einige der alten Zahlen, die vorher fest im Code standen
+  const alt = { futterVon: 305, futterBis: 90, brutVon: 105, brutBis: 185, igelVon: 85, igelBis: 305, heckeWildVon: 274, heckeSchnittVon: 176, maehVon: 100, maehBis: 260, winterEnde: 80, fruehlingEnde: 172, sommerEnde: 266, winterBeginn: 340 };
+  for (const [n, v] of Object.entries(alt)) expect(u.tab[n], n).toBe(v);
+  expect(u.at).toEqual(['win', 'win', 'spr', 'spr', 'sum', 'sum', 'aut', 'aut', 'win']);
+  // Ulm mit Monatswerten wandert ebenfalls nicht (Bezug ist KLIMA.ulm selbst)
+  const um = await page.evaluate(() => window.__api.jahreszeiten('ulm', true));
+  expect(um.tab).toEqual(u.tab);
+  // Frühjahrsereignisse sind in Genua und Tokio früher, Herbst und Winter später oder gleich; alles im Bereich 1 bis 366
+  for (const l of ['genua', 'tokio']) {
+    const t = (await page.evaluate((x) => window.__api.jahreszeiten(x), l)).tab;
+    for (const n of Object.keys(t)) { expect(t[n], l + ' ' + n).toBeGreaterThanOrEqual(1); expect(t[n], l + ' ' + n).toBeLessThanOrEqual(366); }
+    for (const n of ['brutVon', 'igelVon', 'maehVon', 'winterEnde', 'schneckeVon']) expect(t[n], l + ' ' + n).toBeLessThan(u.tab[n]);
+    expect(t.igelBis, l + ' igelBis').toBeGreaterThanOrEqual(u.tab.igelBis);
+    // Brauch und Regel bleiben auf den süddeutschen Zahlen
+    for (const n of ['futterVon', 'futterBis', 'heckeWildVon', 'winterfestVon']) expect(t[n], l + ' ' + n).toBe(u.tab[n]);
+  }
+  expect(errors).toEqual([]);
+});

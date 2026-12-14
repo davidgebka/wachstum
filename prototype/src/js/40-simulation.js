@@ -181,8 +181,8 @@ const insectary = (p, d) => (p.k === 'X' && bloomX(p, d)) || (p.k === 'M' && d >
 const catDays = () => {
   if (WX._cat) return WX._cat;
   let s = (st.year * 31 + Object.keys(LOCS).indexOf(GARD.loc) * 7 + 3) % 2147483646 + 1; const r = () => { s = (s * 48271) % 2147483647; return s / 2147483647; };
-  const v = new Uint8Array(368), dig = new Float32Array(368), pick = new Float32Array(368);
-  for (let d = 1; d <= 366; d++) { const a = r(), b = r(), c = r(); v[d] = WX.rain[d] < 1 && a < (d > 90 && d < 300 ? 0.3 : 0.12) ? 1 : 0; dig[d] = b; pick[d] = c; }
+  const v = new Uint8Array(368), dig = new Float32Array(368), pick = new Float32Array(368), S = SEAS();
+  for (let d = 1; d <= 366; d++) { const a = r(), b = r(), c = r(); v[d] = WX.rain[d] < 1 && a < (d > S.katzeVon && d < S.katzeBis ? 0.3 : 0.12) ? 1 : 0; dig[d] = b; pick[d] = c; }
   return (WX._cat = { v, dig, pick });
 };
 const CATSEED = 18; // so lange ist eine Saat lockere Erde
@@ -190,7 +190,7 @@ const catSpot = (c, d) => { if (c.b.twigs) return 0; const p = phaseOf(c, d); if
 // Liste der Stellen, an denen die Katze gescharrt hat: { d, k (Feld), b (Beet-Kennung) }
 const catDigs = () => {
   const cd = catDays(), out = [], shoo = new Set(actsOf('shoo', 'cat', st.year).map((e) => e.d));
-  for (let d = 85; d <= 300; d++) {
+  for (let d = seas('katzeGrabVon'); d <= seas('katzeBis'); d++) {
     // wer kommt, wie gern sie scharrt; mit Hund im Garten seltener; verscheucht (Eingriff „shoo“) an diesem Tag gar nicht
     if (!cd.v[d] || cd.dig[d] > 0.25 * catWho(d).dig * (dogOn() ? DOGCAT : 1) || WX.tmax[d] < 6 || shoo.has(d)) continue;
     let sum = 0; const cand = []; cells.forEach((c) => { const w = catSpot(c, d); if (w) { cand.push([c, w]); sum += w; } });
@@ -212,7 +212,7 @@ const POLL = { Q: 0.4, R: 0.2, U: 0.25, Y: 0.35 }; // Anteil des Ertrags, der an
 // Blütezeit nach Entwicklung (Tag der Vorlage): Kürbis, Gurke, Zucchini, Dill
 const BLOOMW = { Q: [185, 238], U: [172, 250], Y: [168, 262], X: [185, 225] };
 const bloomX = (p, d) => { const w = BLOOMW[p.k]; if (!w) return false; const x = devDay(p, d); return x >= w[0] && x < w[1]; };
-const pollWin = (p, d) => (BLOOMW[p.k] && p.k !== 'X' ? bloomX(p, d) : p.k === 'R' ? d >= 115 && d < 152 : false);
+const pollWin = (p, d) => (BLOOMW[p.k] && p.k !== 'X' ? bloomX(p, d) : p.k === 'R' ? d >= seas('erdbBlueteVon') && d < seas('erdbBlueteBis') : false);
 const flyDay = (d) => (WX.rain[d] >= 4 ? 0.15 : cl01((WX.tmax[d] - 8) / 8));
 // ---------- Komposthaufen ----------
 // Liter Erntereste je Pflanze, Küchenabfälle (~220 l im Jahr), Herbstlaub vom Apfelbaum. Rotte je nach Temperatur (Q10 = 2),
@@ -269,15 +269,16 @@ const runSim = (o) => {
   const hosts = beds.map((b) => [b.cells.some((c) => c.plan.some((p) => p.k === 'T')), b.cells.some((c) => c.plan.some((p) => p.k === 'P'))]);
   const slugOff = {}, digs = catDigs(), dug = new Set(digs.map((e) => e.k + '|' + e.d)), ddigs = dogDigs(), ddug = new Set(ddigs.map((e) => e.k + '|' + e.d)), tits = titsOn();
   const bix = new Map(beds.map((b, i) => [b, i])), apN = beds.map(() => 0), ldN = beds.map(() => 0.02), apS = beds.map(() => new Float32Array(368)), ldS = beds.map(() => new Float32Array(368));
+  const SE = SEAS(); // Jahreszeiten des Standorts (R5)
   let polA = 0;
   for (let d = NSTART; d <= 366; d++) {
-    if (d < 90 || d > 300) polA = 0.6 * flyDay(d);
+    if (d < SE.insektVon || d > SE.insektBis) polA = 0.6 * flyDay(d);
     const tf = Math.max(0, Math.sin(2 * Math.PI * (d - 100) / 365)), rain = WX.rain[d], et0 = WX.et0[d], tx = WX.tmax[d];
     // Krautfäule nach Hutton: Nacht ≥ 10 °C und ≥ 6 Stunden mit rF ≥ 90 %; zwei solche Tage hintereinander = Infektionsgefahr
     const tn = WX.tmin[d], hutton = tn >= 10 && WX.hum[d] >= 6, wet = WX.hum[d] >= 6 && tn >= 8 && tx <= 30;
-    kp = kp * 0.5 + (hutton && d >= 165 ? 1 : 0); sp = sp * 0.85 + (rain >= 2 && tx < 27 && d >= 90 && d <= 260 ? 1 : 0);
+    kp = kp * 0.5 + (hutton && d >= SE.huttonVon ? 1 : 0); sp = sp * 0.85 + (rain >= 2 && tx < 27 && d >= SE.schneckenNassVon && d <= SE.schneckenNassBis ? 1 : 0);
     if (d >= tEmpty) tank = 0; else tank = Math.min(capAt(d), tank + rain * roofCatch());
-    if (crackD === 999 && d >= 300 && d < tEmpty && tn <= -7 && tank > 0.5 * TANK) { crackD = crackNew = d; tank = Math.min(tank, capAt(d)); }
+    if (crackD === 999 && d >= SE.frostTonneVon && d < tEmpty && tn <= -7 && tank > 0.5 * TANK) { crackD = crackNew = d; tank = Math.min(tank, capAt(d)); }
     (cmp[d] || []).forEach((e) => { const b = BEDS.find((x) => x.id === e.b); if (b) b.cells.forEach((c) => { const q = idx.get(c); if (q != null) pool[q] += 6; }); });
     // Grasschnitt als Mulch: frisch etwa 0,5 % N; eine dünne Schicht (2–3 cm) hält etwa vier Wochen, bremst die Verdunstung wie Stroh
     // und gibt Stickstoff ab (ein Drittel einer Kompostgabe je Feld). Dicke Schichten faulen, daher höchstens 2 l je Feld.
@@ -288,7 +289,7 @@ const runSim = (o) => {
     (wat[d] || []).forEach((e) => { const b = BEDS.find((x) => x.id === e.b); if (b && beds.includes(b)) give(b, e.mm || 10); });
     if (twat[d]) { const ft = Math.min(tank, twat[d]); tank -= ft; fromSum += ft; tapSum += twat[d] - ft; }
     // Baumwurzeln ziehen Wasser und etwas Stickstoff aus Feldern in ihrer Reichweite
-    for (let q = 0; q < n; q++) { const tr = TRT[q]; for (let u = 0; u < tr.length; u++) { const lf = tr[u][1][d]; if (lf <= 0) continue; W[q] = Math.max(0, W[q] - et0 * 0.3 * tr[u][0] * lf); if (d >= 100 && d <= 250) N[q] = Math.max(0, N[q] - 0.012 * tr[u][0] * lf); } }
+    for (let q = 0; q < n; q++) { const tr = TRT[q]; for (let u = 0; u < tr.length; u++) { const lf = tr[u][1][d]; if (lf <= 0) continue; W[q] = Math.max(0, W[q] - et0 * 0.3 * tr[u][0] * lf); if (d >= SE.baumNVon && d <= SE.baumNBis) N[q] = Math.max(0, N[q] - 0.012 * tr[u][0] * lf); } }
     // Gießautomatik: der Tropfschlauch (mit Strom) nimmt Wasser nur aus der Tonne und braucht etwa ein Fünftel weniger,
     // weil kaum etwas verdunstet; was die Tonne nicht hergibt, gießt der Regner aus der Leitung (wenn eingeschaltet)
     const drip = dripOn(d);
@@ -301,15 +302,15 @@ const runSim = (o) => {
       if (autoWater && mm > 0.01) give(b, mm);
     });
     // Blattläuse und Nützlinge je Beet: warm und trocken vermehren sich die Läuse, Starkregen spült sie ab; Nützlinge folgen mit Verzug und brauchen Blüten
-    if (d >= 90 && d <= 300) {
+    if (d >= SE.laeuseVon && d <= SE.laeuseBis) {
       let fl = 0; cells.forEach((c) => { const p = phaseOf(c, d); if (p && insectary(p, d)) fl++; }); polA = (0.6 + 0.4 * Math.min(1, fl / 3)) * flyDay(d); fl = Math.min(1, fl / 6);
-      const tit = tits && d >= 105 && d <= 185 ? 0.07 : 0;
-      const rAp = d < 110 || d > 270 ? -0.06 : rain >= 8 ? -0.3 : tx >= 17 && tx <= 29 && rain < 2 ? 0.17 : tx < 13 ? -0.05 : 0.05;
+      const tit = tits && d >= SE.brutVon && d <= SE.brutBis ? 0.07 : 0;
+      const rAp = d < SE.laeuseWachsVon || d > SE.laeuseWachsBis ? -0.06 : rain >= 8 ? -0.3 : tx >= 17 && tx <= 29 && rain < 2 ? 0.17 : tx < 13 ? -0.05 : 0.05;
       beds.forEach((b, bi) => {
         let host = 0; b.cells.forEach((c) => { const p = phaseOf(c, d); if (p) host += APH[p.k] || 0; }); host /= b.cells.length;
         let A = apN[bi], L = ldN[bi];
         if (host <= 0) { A *= 0.8; L *= 0.97; }
-        else { A += rAp * A * (1 - A) + (d >= 115 && d <= 230 ? 0.004 * host : 0); const eat = Math.min(A, 0.4 * L * A); A -= eat + tit * (A - eat); L += 0.05 * A * (0.3 + fl) - 0.035 * L + 0.0015 * fl; }
+        else { A += rAp * A * (1 - A) + (d >= SE.laeuseBlueteVon && d <= SE.laeuseBlueteBis ? 0.004 * host : 0); const eat = Math.min(A, 0.4 * L * A); A -= eat + tit * (A - eat); L += 0.05 * A * (0.3 + fl) - 0.035 * L + 0.0015 * fl; }
         if (spr[d] && spr[d].some((e) => e.b === b.id)) { A *= 0.35; L *= 0.85; }
         apN[bi] = Math.max(0, Math.min(1, A)); ldN[bi] = Math.max(0.005, Math.min(1, L)); apS[bi][d] = apN[bi]; ldS[bi][d] = ldN[bi];
       });
@@ -333,7 +334,7 @@ const runSim = (o) => {
       }
       const rl = LT.get(c)[d], sL = lightStress(k, rl);
       // Krautfäule
-      if ((k === 'T' || k === 'P') && d >= 160) {
+      if ((k === 'T' || k === 'P') && d >= SE.krautfaeuleVon) {
         const kpe = b._kp * (k === 'T' && b.roof ? 0.25 : 1);
         const vb = p.vb || 1; // tolerante Sorten: seltener befallen, langsamere Ausbreitung
         if (sev[q] === 0 && (kpe > 1.7 / Math.sqrt(vb) || NB[q].some((r) => sev[r[0]] > 0.15 / vb))) sev[q] = 0.02;

@@ -234,7 +234,7 @@ const placeNest = () => {
 // Wintergäste. Reine Darstellung: das Futterhaus ändert nichts an der Rechnung des Gartens.
 // fortlaufender Tag über Jahre; ohne Angabe der Augenblick (mit Tagesbruchteil, für die Wiese)
 const FEEDT = 7, absDay = (d) => st.year * 366 + (d == null ? st.day : Math.floor(d));
-const feedSeason = (d) => d >= 305 || d <= 90;
+const feedSeason = (d) => d >= seas('futterVon') || d <= seas('futterBis');
 const feedFull = (d) => !!GARD.feeder && feedSeason(d) && st.feed != null && absDay(d) - st.feed >= 0 && absDay(d) - st.feed < FEEDT;
 const feeder = new THREE.Group(); propsG.add(feeder); feeder.visible = false;
 const feedSeed = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.022, 0.17), lam(0xc9a35a));
@@ -420,8 +420,8 @@ const birdActive = (B, d, dd) => {
     if (k !== B.k) { B.k = k; B.m.userData.w = BIRD[k].w; B.m.userData.h = BIRD[k].w * 40 / 48; B.st = 'off'; B.fl = null; B.hop = null; }
     return true;
   }
-  if (B.k === 'meise') { const i = BIRDS.indexOf(B) - 3; return titsOn() ? true : (d < 85 || d > 290) && i === 0; }
-  if (B.k === 'amsel') return BIRDS.indexOf(B) === 0 || (d > 60 && d < 300);
+  if (B.k === 'meise') { const i = BIRDS.indexOf(B) - 3; return titsOn() ? true : (d < seas('meiseVon') || d > seas('meiseBis')) && i === 0; }
+  if (B.k === 'amsel') return BIRDS.indexOf(B) === 0 || (d > seas('amselVon') && d < seas('amselBis'));
   return true;
 };
 let robinT = 0;
@@ -437,7 +437,7 @@ const animBird = (B, t, dt, d, dd) => {
     B.x = nx; B.z = nz; B.y = B.fl.y0 + (B.fl.y1 - B.fl.y0) * e + Math.sin(u * Math.PI) * 0.4;
     tex = 'fly' + (Math.floor(t / 85) % 2);
     if (u >= 1) { const f = B.fl.then; B.fl = null; B.st = 'ground'; B.t0 = t; B.next = t + 400; if (f) f(t); }
-  } else if (B.k === 'meise' && titsOn() && d >= 105 && d <= 185) {
+  } else if (B.k === 'meise' && titsOn() && d >= seas('brutVon') && d <= seas('brutBis')) {
     // Brutzeit: Nistkasten → Pflanze → Nistkasten, im Kasten kurz verschwinden
     if (B.st === 'inbox') { B.m.visible = false; if (t > B.next) { [B.x, B.y, B.z] = [NEST.x, NEST.y, NEST.z]; const gc = cells.filter((c) => c.show && c.look && heightOf(c.look) > 0.1); const c = gc.length ? gc[Math.floor(frnd() * gc.length)] : null; if (c) flyTo(B, t, c.x + (frnd() - 0.5) * 0.1, c.b.h + heightOf(c.look) * 0.85, c.z + (frnd() - 0.5) * 0.1, (tt) => { B.st = 'forage'; B.t0 = tt; B.next = tt + 1800 + frnd() * 1800; }); } return; }
     if (B.st === 'forage') { tex = 'peck' + (Math.floor(t / 260) % 2); if (t > B.next) flyTo(B, t, NEST.x, NEST.y, NEST.z, (tt) => { B.st = 'inbox'; B.next = tt + 1200 + frnd() * 1500; }); }
@@ -493,7 +493,7 @@ const HUM = [0, 1, 2].map(() => mkFlat(0.075, 0.068)), BFL = [0, 1, 2, 3].map(()
 let bflyKinds = [];
 const flowerY = (f) => f.b.h + Math.max(0.12, heightOf(f.look) * 0.8);
 const animInsects = (t, d, dd) => {
-  const ok = !st.roots && !inSnow() && WX.rain[dd] < 4, nh = ok && flowers.length && WX.tmax[dd] > 8 && d > 65 && d < 295 ? Math.min(3, 1 + Math.floor(flowers.length / 7)) : 0;
+  const ok = !st.roots && !inSnow() && WX.rain[dd] < 4, nh = ok && flowers.length && WX.tmax[dd] > 8 && d > seas('bieneVon') && d < seas('bieneBis') ? Math.min(3, 1 + Math.floor(flowers.length / 7)) : 0;
   HUM.forEach((m, i) => {
     if (i >= nh) { m.visible = false; return; }
     const per = 5200 + i * 610, k = Math.floor(t / per + i * 0.53), u = (t / per + i * 0.53) % 1;
@@ -502,8 +502,8 @@ const animInsects = (t, d, dd) => {
     m.userData.face = f1.x - f0.x > 0 ? 1 : -1; faceTo(m, f1.x - f0.x, f1.z - f0.z);
     showFlat(m, x, flowerY(f0) + (flowerY(f1) - flowerY(f0)) * e + Math.sin(e * Math.PI) * 0.25 + Math.sin(t * 0.013 + i) * 0.012 - 0.03, z, humT[Math.floor(t / 45) % 2]);
   });
-  const fly = ok && WX.tmax[dd] > 14 && WX.rain[dd] < 1 && d > 75 && d < 285;
-  if (fly) { const kohl = cells.some((c) => { const p = phaseOf(c, d); return p && p.k === 'K'; }); bflyKinds = []; if (d <= 150) bflyKinds.push('zitron'); if (d > 150) bflyKinds.push('pfau'); if (kohl && d > 120 && d < 265) bflyKinds.push('kohl'); if (d > 150 && d < 200 && !kohl) bflyKinds.push('zitron'); }
+  const fly = ok && WX.tmax[dd] > 14 && WX.rain[dd] < 1 && d > seas('falterVon') && d < seas('falterBis');
+  if (fly) { const kohl = cells.some((c) => { const p = phaseOf(c, d); return p && p.k === 'K'; }); bflyKinds = []; const fm = seas('falterMitte'); if (d <= fm) bflyKinds.push('zitron'); if (d > fm) bflyKinds.push('pfau'); if (kohl && d > seas('kohlfalterVon') && d < seas('kohlfalterBis')) bflyKinds.push('kohl'); if (d > fm && d < seas('falterSpaetBis') && !kohl) bflyKinds.push('zitron'); }
   const nb = fly && bflyKinds.length ? Math.min(bflyKinds.length + (flowers.length > 6 ? 1 : 0), 4) : 0, spots = flowers.length ? flowers : cells.filter((c) => c.show && c.look);
   BFL.forEach((m, i) => {
     if (i >= nb || !spots.length) { m.visible = false; return; }
@@ -523,13 +523,13 @@ let slugAt = [], wormAt = [];
 const updGround = (d) => {
   const dd = dI(d), sp = SIM.sp[dd]; slugAt = []; wormAt = [];
   if (st.roots || inSnow()) return;
-  if (sp > 1.2 && d >= 90 && d <= 290) {
+  if (sp > 1.2 && d >= seas('schneckeVon') && d <= seas('schneckeBis')) {
     const want = Math.min(6, Math.round((sp - 1) * 2.5 * (st.hedgehog ? 0.6 : 1)));
     const spotsS = []; BEDS.forEach((b) => { if (recent('slug', b, d, 3)) return; b.cells.forEach((c) => { const p = phaseOf(c, d); if (p && SLUG[p.k] && d - p.a < 40) spotsS.push(c); }); });
     for (let q = 0; q < want && spotsS.length; q++) slugAt.push({ c: spotsS[(q * 7 + d) % spotsS.length], ph: q * 1.9 });
   }
   const wet = WX.rain[dd] >= 3 || WX.rain[Math.max(1, dd - 1)] >= 6;
-  if (wet && d >= 60 && d <= 330 && WX.tmax[dd] > 3) {
+  if (wet && d >= seas('wurmVon') && d <= seas('wurmBis') && WX.tmax[dd] > 3) {
     const spotsW = []; BEDS.forEach((b) => { const rich = actsOf('comp', b.id, st.year).some((e) => e.d <= d && e.d > d - 60); b.cells.forEach((c) => { if (rich || c.mulch || !phaseOf(c, d)) spotsW.push(c); }); });
     const want = Math.min(7, 2 + Math.round(WX.rain[dd] / 4) + Math.floor(spotsW.length / 12));
     for (let q = 0; q < want && spotsW.length; q++) wormAt.push({ c: spotsW[(q * 11 + d * 3) % spotsW.length], ph: q * 2.3 });
@@ -591,7 +591,7 @@ const updTip = (t) => {
 };
 const birdLine = (B) => (!REGULAR.includes(B.k) ? (birdOf(B.k) || {}).t || '' : B.k === 'amsel' ? (wormAt.length ? 'Eine Amsel. Nach Regen kommen die Regenwürmer hoch, da lohnt sich das Suchen.' : 'Eine Amsel sucht im Rasen nach Würmern und Larven.')
   : B.k === 'rotk' ? 'Ein Rotkehlchen. Es kommt gern, wenn jemand gräbt: Dann springen Würmer und Käfer heraus.'
-  : titsOn() && st.day >= 105 && st.day <= 185 ? 'Eine Kohlmeise füttert ihre Jungen im Nistkasten, viele hundert Mal am Tag, auch mit Blattläusen und Raupen.' : 'Eine Kohlmeise. Mit einem Nistkasten bleibt sie zum Brüten.');
+  : titsOn() && st.day >= seas('brutVon') && st.day <= seas('brutBis') ? 'Eine Kohlmeise füttert ihre Jungen im Nistkasten, viele hundert Mal am Tag, auch mit Blattläusen und Raupen.' : 'Eine Kohlmeise. Mit einem Nistkasten bleibt sie zum Brüten.');
 const tapList = () => {
   const o = [], d = Math.floor(st.day), dd = dI(d);
   if (CAT.m.visible) o.push([CAT.m, 0.2, 0.28, () => { objOpen('cat', CAT.m); return ''; }]);

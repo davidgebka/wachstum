@@ -257,7 +257,7 @@ const rcpHint = (x) => {
 const CZCH = [['Frühling', ['plan', 'korb', 'nest', 'katze', 'geiz']], ['Sommer', ['korbT', 'folge', 'rezept1', 'bienen', 'fleiss']], ['Herbst', ['vorrat', 'igel0', 'rezepte', 'folgefrei', 'jahr2']], ['Winter', ['futterhaus', 'winterfest', 'vogel5', 'wintergast', 'vogel12']]];
 const CZNAME = { plan: ['Erste eigene Aussaat', 'Selbst etwas gesät oder gepflanzt'] };
 const czGoal = (id) => { const g = GOALS.find((x) => x[0] === id); return CZNAME[id] ? [id, ...CZNAME[id]] : g; };
-const czChapter = (d) => (d < 80 || d >= 335 ? 3 : d < 172 ? 0 : d < 266 ? 1 : 2);
+const czChapter = (d) => (d < seas('winterEnde') || d >= seas('kapitelWinterVon') ? 3 : d < seas('fruehlingEnde') ? 0 : d < seas('sommerEnde') ? 1 : 2);
 const czGoalLi = (id) => { const [, t, ds] = czGoal(id), hat = Object.values(HATGOAL).includes(id), ok = !!st.goals[id]; return '<li class="' + (ok ? 'yes' : '') + '"><i></i><div><b>' + t + '</b><span>' + ds + (hat ? (ok ? ' · neuer Hut' : ' · bringt einen neuen Hut') : '') + '</span></div></li>'; };
 const czQuests = () => {
   const c = czChapter(st.day), [nm, ids] = CZCH[c], done = ids.filter((id) => st.goals[id]).length;
@@ -314,7 +314,7 @@ const wPlanned = (k) => cells.some((c) => c.plan.some((p) => p.k === k));
 // noch zu säen: gewünscht, nicht im Plan und die Säzeit läuft
 const wishDue = (d) => { const w = wishOn(); return w ? w.k.filter((k) => !wPlanned(k) && d >= WIN[k][0] - 3 && d <= WIN[k][1]) : []; };
 const wishCard = (d) => {
-  if (st.guide != null || d > 230) return '';
+  if (st.guide != null || d > seas('fuehrungBis')) return '';
   const w = wishOn();
   if (!w) return '<div class="czCard wish"><span class="czIco">' + basketSVG('#86b84e') + '</span><p>Was möchtest du dieses Jahr ernten?<small>Such dir bis zu drei Wunschgemüse aus. Ich erinnere dich, wenn Säzeit ist.</small></p><button class="czGo" data-act="czWish">Wünschen</button></div>';
   const due = wishDue(d)[0];

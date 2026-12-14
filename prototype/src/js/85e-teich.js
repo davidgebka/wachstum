@@ -48,14 +48,14 @@ const flyTex = (f) => hiTex(48, 32, (g) => {
 const PTEX = {}; const ptex = (k, mk) => PTEX[k] || (PTEX[k] = mk());
 const pondFrog = mkFlat(0.16, 0.12), pondFlies = [mkFlat(0.14, 0.09), mkFlat(0.14, 0.09)];
 const pondRipple = (x, z, big) => { const m = new THREE.Mesh(TPG.ring, pondMs.ring); m.rotation.x = -Math.PI / 2; m.position.set(x - GARD.pond.x, 0.017, z - GARD.pond.z); m.userData.t0 = performance.now(); m.userData.big = big ? 1.6 : 1; m.renderOrder = 3; pondG.add(m); POND3.rip.push(m); };
-const pondWarm = (d) => WX.tmax[d] > 12 && d > 95 && d < 270;
+const pondWarm = (d) => WX.tmax[d] > 12 && d > seas('teichWarmVon') && d < seas('teichWarmBis');
 const animPond = (t, dt) => {
   const p = GARD.pond, key = JSON.stringify(p) + st.roots;
   if (key !== pondKey) { pondKey = key; buildPond(); }
   if (!p || st.roots || !pondWater) { pondFrog.visible = false; pondFlies.forEach((m) => { m.visible = false; }); return; }
   const d = Math.floor(st.day), q = dI(d), [w, dd] = pondWD(p), ice = WX.tmax[q] < 0 || (WX.tmax[q] < 2 && WX.tmin[q] < -4), alg = SIM && SIM.pond ? SIM.pond[q] || 0 : 0;
   pondMs.water.color.set(ice ? '#dbe9ef' : lerpC('#6aa3b5', '#7d9c45', Math.min(1, alg * 1.3))); pondMs.water.opacity = ice ? 0.96 : 0.84;
-  pondG.children.forEach((o) => { if (o.userData.pad) o.visible = d > 120 && d < 290 && !ice; if (o.userData.lily) o.visible = d > 160 && d < 240; });
+  pondG.children.forEach((o) => { if (o.userData.pad) o.visible = d > seas('seerosenblattVon') && d < seas('seerosenblattBis') && !ice; if (o.userData.lily) o.visible = d > seas('seerosenBlueteVon') && d < seas('seerosenBlueteBis'); });
   // Fische: langsame Kreise, beim Füttern zum Futter
   POND3.fish.forEach((m) => { const F = m.userData.fish; m.visible = !ice;
     let tx, tz; if (POND3.feedAt && t < POND3.feedT) { [tx, tz] = POND3.feedAt; } else { F.a += (Math.sin(t / 1700 + F.v * 50) * 0.6) * dt; tx = m.position.x + Math.cos(F.a) * 0.2; tz = m.position.z + Math.sin(F.a) * 0.2; }
@@ -69,12 +69,12 @@ const animPond = (t, dt) => {
   // Frosch am Ufer (Naturteich, warme Tage), ab und zu ein Sprung ins Wasser; quakt abends im Frühling
   const amph = pondAmph(d), frog = amph > 0.2 && pondWarm(q) && isCozy();
   if (frog) { const a = 2.2 + 0.25 * Math.sin(d), fx = p.x + Math.cos(a) * (w / 2 + 0.04), fz = p.z + Math.sin(a) * (dd / 2 + 0.04), cyc = (t / 1000 + d * 7) % 16;
-    const pose = cyc > 14.6 ? 'jump' : cyc % 5 < 0.6 && d < 170 ? 'croak' : 'sit'; pondFrog.userData.face = Math.cos(a) > 0 ? -1 : 1;
+    const pose = cyc > 14.6 ? 'jump' : cyc % 5 < 0.6 && d < seas('froschRufBis') ? 'croak' : 'sit'; pondFrog.userData.face = Math.cos(a) > 0 ? -1 : 1;
     showFlat(pondFrog, cyc > 14.6 ? fx - Math.cos(a) * (cyc - 14.6) * 0.25 : fx, cyc > 14.6 ? 0.02 + 0.12 * Math.sin((cyc - 14.6) / 1.4 * Math.PI) : 0.01, cyc > 14.6 ? fz - Math.sin(a) * (cyc - 14.6) * 0.25 : fz, ptex('frog' + pose, () => frogTex(pose)));
     if (cyc > 15.95 && !POND3.splash) { POND3.splash = 1; pondRipple(fx - Math.cos(a) * 0.35, fz - Math.sin(a) * 0.35, true); } else if (cyc < 15) POND3.splash = 0;
     if (cyc > 15.9) pondFrog.visible = false; } else pondFrog.visible = false;
   // Libellen über dem Wasser im Hochsommer an trockenen, warmen Tagen
-  const nFly = isCozy() && d > 150 && d < 250 && WX.tmax[q] > 18 && WX.rain[q] < 1 ? (p.kind === 'natur' && amph > 0 ? 2 : 1) : 0;
+  const nFly = isCozy() && d > seas('libelleVon') && d < seas('libelleBis') && WX.tmax[q] > 18 && WX.rain[q] < 1 ? (p.kind === 'natur' && amph > 0 ? 2 : 1) : 0;
   pondFlies.forEach((m, i) => { if (i >= nFly) { m.visible = false; return; } const u = t / 1000 * (0.7 + i * 0.25) + i * 2, hov = Math.sin(u * 0.5) > 0.6;
     const x = p.x + Math.cos(u * (hov ? 0.05 : 1)) * w * 0.38, z = p.z + Math.sin(u * 1.3 * (hov ? 0.05 : 1)) * dd * 0.35; m.userData.face = Math.cos(u) > 0 ? -1 : 1;
     showFlat(m, x, 0.28 + 0.06 * Math.sin(u * 3), z, ptex('fly' + (Math.floor(t / 60) % 2), () => flyTex(Math.floor(t / 60) % 2))); });

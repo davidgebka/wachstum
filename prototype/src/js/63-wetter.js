@@ -15,7 +15,7 @@ const updWeather = (d) => {
   wxNow.snow = tx < 2 && r > 0.3 ? Math.min(1, r / 6) : 0; wxNow.rain = !wxNow.snow && r >= 1 ? Math.min(1, r / 12) : 0; wxNow.cover = snowCover(dd);
   let r14 = 0, e14 = 0; for (let q = Math.max(1, dd - 13); q <= dd; q++) { r14 += WX.rain[q]; e14 += WX.et0[q]; }
   const drought = cl01((e14 - r14 - 25) / 35), u = (a, b) => SS(a, b, dd);
-  tmpC.copy(LAWNC.win).lerp(LAWNC.spr, u(60, 110)); if (dd > 150) tmpC.lerp(LAWNC.sum, u(150, 180)); if (dd > 150 && dd < 280) tmpC.lerp(LAWNC.dry, drought * 0.85); if (dd > 260) tmpC.lerp(LAWNC.aut, u(260, 300)); if (dd > 320) tmpC.lerp(LAWNC.win, u(320, 350));
+  const S = SEAS(); tmpC.copy(LAWNC.win).lerp(LAWNC.spr, u(S.rasenGruenVon, S.rasenGruenBis)); if (dd > S.rasenSommerVon) tmpC.lerp(LAWNC.sum, u(S.rasenSommerVon, S.rasenSommerBis)); if (dd > S.rasenSommerVon && dd < S.rasenTrockenBis) tmpC.lerp(LAWNC.dry, drought * 0.85); if (dd > S.rasenHerbstVon) tmpC.lerp(LAWNC.aut, u(S.rasenHerbstVon, S.rasenHerbstBis)); if (dd > S.rasenWinterVon) tmpC.lerp(LAWNC.win, u(S.rasenWinterVon, S.rasenWinterBis));
   tmpC.lerp(WHITE, wxNow.cover * 0.9); lawnMats[0].color.copy(tmpC); lawnMats[1].color.copy(SIDEC).lerp(WHITE, wxNow.cover * 0.3);
   const solo = st.roots; rainL.visible = !!wxNow.rain && !solo; snowP.visible = !!wxNow.snow && !solo;
   wxNow.n = Math.round(NDROP * Math.max(wxNow.rain, wxNow.snow * 0.8) + (wxNow.rain || wxNow.snow ? 60 : 0)); wxNow.n = Math.min(NDROP, wxNow.n);
@@ -50,6 +50,6 @@ const chirp = () => {
 const sndUpd = () => { if (!AC || !rainG) return; rainG.gain.setTargetAtTime(st.sound && wxNow.rain ? 0.015 + 0.07 * wxNow.rain : 0, AC.currentTime, 0.4); };
 const sndTick = (now) => {
   if (!st.sound || !AC || now < birdT) return; birdT = now + 1800 + Math.random() * 4200;
-  const d = Math.floor(st.day); if (d > 70 && d < 250 && !wxNow.rain && !wxNow.snow && WX.tmax[dI(d)] > 6 && !document.hidden && st.speed < 1) birdCall(d);
+  const d = Math.floor(st.day); if (d > seas('vogelrufVon') && d < seas('vogelrufBis') && !wxNow.rain && !wxNow.snow && WX.tmax[dI(d)] > 6 && !document.hidden && st.speed < 1) birdCall(d);
 };
 const toggleSound = () => { st.sound = !st.sound; if (st.sound) { sndInit(); if (AC && AC.state === 'suspended') AC.resume(); } sndUpd(); renderPanel(); };

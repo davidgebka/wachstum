@@ -3,10 +3,11 @@
 // Raster 0,2 m. Je Zelle: Tag des letzten Mähens (fortlaufend über die Jahre) und Abnutzung 0..1.
 const MEAD = { s: 0.2, nx: 0, nz: 0, x0: 0, z0: 0, ok: null, cut: null, wear: null, key: '', n: 0, mesh: null, fl: null, ov: null, ovC: null, ovT: null, dirty: true, ovDirty: true, lastD: -1, chk: 0, jit: null };
 // Wachstum je Tag: im Winter nichts, im Mai und Juni am meisten
-const GROW = (() => { const c = new Float32Array(368); for (let d = 1; d <= 367; d++) { const u = (d - 75) / 235, r = u > 0 && u < 1 ? Math.pow(Math.sin(Math.PI * u), 1.2) * (d < 180 ? 1.15 : 0.9) : 0; c[d] = c[d - 1] + r; } return c; })();
+const GROWC = {}; // je Standort und Kalender gemerkt
+const growCurve = () => { const S = SEAS(); if (GROWC.S === S) return GROWC.c; const c = new Float32Array(368), v0 = S.rasenWachsVon, v1 = S.rasenWachsEnde; for (let d = 1; d <= 367; d++) { const u = (d - v0) / (v1 - v0), r = u > 0 && u < 1 ? Math.pow(Math.sin(Math.PI * u), 1.2) * (d < S.rasenWachsMitte ? 1.15 : 0.9) : 0; c[d] = c[d - 1] + r; } GROWC.S = S; GROWC.c = c; return c; };
 const growSince = (a, b) => { // Wachstum zwischen zwei fortlaufenden Tagen
   if (b <= a) return 0; const ya = Math.floor(a / 366), yb = Math.floor(b / 366), da = Math.min(366, a - ya * 366), db = Math.min(366, b - yb * 366);
-  const at = (d) => { const i = Math.floor(d); return GROW[i] + (GROW[i + 1] - GROW[i]) * (d - i); };
+  const GROW = growCurve(), at = (d) => { const i = Math.floor(d); return GROW[i] + (GROW[i + 1] - GROW[i]) * (d - i); };
   return ya === yb ? at(db) - at(da) : GROW[366] - at(da) + (yb - ya - 1) * GROW[366] + at(db);
 };
 const grassH = (i, now) => 1 - Math.exp(-growSince(MEAD.cut[i], now) / 22); // 0 frisch gemäht, gegen 1 hohe Wiese
@@ -51,7 +52,7 @@ const meadowBuild = () => {
 const mObj = new THREE.Object3D(), mCol = new THREE.Color(), mGreen = new THREE.Color(0x6f9e4c), mTall = new THREE.Color(0xcfc27c), mDry = new THREE.Color(0x9a8a5a);
 // Größe, Neigung und Farbe aller Büschel neu setzen (nur wenn sich etwas geändert hat)
 const meadowDraw = () => {
-  const now = absDay(), dd = Math.floor(st.day), s = MEAD.s, base = lawnMats[0].color, bloom = dd > 115 && dd < 265, snow = wxNow.cover > 0.3;
+  const now = absDay(), dd = Math.floor(st.day), s = MEAD.s, base = lawnMats[0].color, bloom = dd > seas('wieseBlueteVon') && dd < seas('wieseBlueteBis'), snow = wxNow.cover > 0.3;
   let k = 0, f = 0;
   for (let q = 0; q < MEAD.ok.length; q++) {
     if (!MEAD.ok[q]) continue;
@@ -86,7 +87,7 @@ const meadowStep = (t) => {
   mPrev = [x, z];
 };
 // neuer Tag: platt getretenes Gras richtet sich langsam wieder auf (im Winter kaum)
-const meadowDay = (n) => { const dd = Math.floor(st.day), k = Math.pow(dd > 80 && dd < 300 ? 0.93 : 0.985, Math.min(60, n)); for (let q = 0; q < MEAD.wear.length; q++) MEAD.wear[q] *= k; MEAD.dirty = true; MEAD.ovDirty = true; };
+const meadowDay = (n) => { const dd = Math.floor(st.day), k = Math.pow(dd > seas('wieseTretVon') && dd < seas('wieseTretBis') ? 0.93 : 0.985, Math.min(60, n)); for (let q = 0; q < MEAD.wear.length; q++) MEAD.wear[q] *= k; MEAD.dirty = true; MEAD.ovDirty = true; };
 const meadowAvg = () => { if (!MEAD.mesh || !MEAD.n) return 0; const now = absDay(); let s = 0; for (let q = 0; q < MEAD.ok.length; q++) if (MEAD.ok[q]) s += grassH(q, now); return s / MEAD.n; };
 const meadowWear = () => { if (!MEAD.mesh) return 0; let n = 0; for (let q = 0; q < MEAD.wear.length; q++) if (MEAD.ok[q] && MEAD.wear[q] > 0.3) n++; return n; };
 const meadowPack = () => { const N = MEAD.cut.length; let a = Infinity; for (let q = 0; q < N; q++) a = Math.min(a, MEAD.cut[q]); a = Math.floor(a); const c = new Array(N), w = new Array(N); for (let q = 0; q < N; q++) { c[q] = Math.max(0, Math.round((MEAD.cut[q] - a) * 10)).toString(36); w[q] = Math.round(MEAD.wear[q] * 35).toString(36); } st.meadow = { n: N, a, c: c.join('.'), w: w.join('') }; };

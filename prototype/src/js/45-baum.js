@@ -49,9 +49,9 @@ const crownOf = (G, stem) => {
 const grpW = (g, i) => (g.L <= 0.05 ? 0 : i === 0 ? 0.25 * g.L : g.L * (0.3 + Math.sin(g.a * Math.PI / 180)));
 const lightInOf = (G) => { let dw = 0, w = 0, ws = 0; G.forEach((g, i) => { ws += g.ws; if (i === 4) return; const q = grpW(g, i); dw += q * g.d; w += q; }); const dm = w ? dw / w : 0.5, c = G[4] && G[4].L > 0.3 ? 0.08 * Math.min(2, G[4].L) : 0; return Math.max(0.3, Math.min(1, 1.34 - 0.42 * dm - 0.035 * ws - c)); };
 const woodQ = (fw) => (fw < 1 ? 0.25 : fw < 2 ? 0.65 : fw <= 5 ? 1 : Math.max(0.45, 1 - 0.07 * (fw - 5)));
-const season3 = (d, bb) => (d < bb || d >= 300 ? 'winter' : d >= bb + 30 && d <= 235 ? 'sommer' : 'frueh');
+const season3 = (d, bb) => (d < bb || d >= seas('baumWinterVon') ? 'winter' : d >= bb + 30 && d <= seas('baumSommerBis') ? 'sommer' : 'frueh');
 // verfügbare Edelreiser: im Winter geschnitten (Dezember bis März), dazu Sorten aus dem eigenen Garten für die Okulation im Sommer
-const scionsFor = (y, d) => { const o = {}; TACTS.forEach((e) => { if (e.t !== 'reiser') return; if ((e.y === y && e.d <= 80) || (e.y === y - 1 && e.d >= 330)) o[e.v] = 'winter'; if (e.y === y && e.d >= 150 && d >= e.d) o[e.v] = 'sommer'; }); return o; };
+const scionsFor = (y, d) => { const o = {}; TACTS.forEach((e) => { if (e.t !== 'reiser') return; if ((e.y === y && e.d <= seas('reiserBis')) || (e.y === y - 1 && e.d >= seas('reiserVon'))) o[e.v] = 'winter'; if (e.y === y && e.d >= seas('sauerSchnittVon') && d >= e.d) o[e.v] = 'sommer'; }); return o; };
 const gardenSorts = () => { const o = {}; GARD.trees.forEach((t) => t.s.G.forEach((g) => { if (g.L > 0.2) o[g.v] = t.art; })); return o; };
 const GRAFTM = { kop: ['Kopulation', 0.72, 'Reis und junger Trieb gleich dick, mit langem Schrägschnitt aufeinander, verbinden. März bis April, vor dem Austrieb'], rind: ['Rindenpfropfen', 0.85, 'Ast einkürzen, Reis hinter die gelöste Rinde schieben. Ab Mitte April, wenn sich die Rinde löst'], oku: ['Okulation', 0.78, 'ein Auge mit Rindenschild in einen T-Schnitt einsetzen. Juli bis August, das Auge treibt im nächsten Frühjahr'] };
 const graftWin = (k, bb) => (k === 'kop' ? [60, Math.max(70, bb + 8)] : k === 'rind' ? [Math.max(95, bb + 4), 150] : [195, 243]);
@@ -81,7 +81,7 @@ const treeYear = (t, o) => {
   let stim = s0.stim, stimCarry = 0, stimYear = s0.stim, inoc = s0.inoc, gdd10 = 0, wdmg = 0;
   const raked0 = ev.some((e) => e.t === 'rake' && e.d < bb); if (raked0) inoc *= 0.6;
   const band = ev.some((e) => e.t === 'band' && e.d < 215), fallN = Math.min(2, ev.filter((e) => e.t === 'fall' && e.d >= 160 && e.d <= 250).length);
-  const mum = ev.some((e) => e.t === 'mumien' && e.d < 200) || (o.prevEv || []).some((e) => e.t === 'mumien' && e.d >= 300);
+  const mum = ev.some((e) => e.t === 'mumien' && e.d < 200) || (o.prevEv || []).some((e) => e.t === 'mumien' && e.d >= seas('baumWinterVon'));
   let flyDays = 0, bloomDays = 0, mDays = 0, monCut = false, thinned = null;
   const fp = G.map(() => 0), F = G.map(() => 0), Leff = G.map(() => 0), gStim = G.map(() => 0);
   let wsF = 0, wsFn = 0, wsG = 0, wsGn = 0, lightJJ = 0, lightJJn = 0, gAcc = 0, gAccN = 0;
@@ -97,12 +97,12 @@ const treeYear = (t, o) => {
         const k = e.k, win = sm === 'winter';
         tgt.forEach((i) => {
           const g = G[i]; if (!g || (g.L <= 0.02 && k !== 'ws')) return;
-          if (k === 'ws') { const n = g.ws; g.ws = 0; const dl = win ? 0.025 * n : sm === 'sommer' ? -0.02 * n : 0.01 * n; if (d >= 300) stimCarry += dl; else { stim += dl; stimYear += dl; } }
-          else if (k === 'comp' && i === 4) { g.L = 0; g.d = 0; g.ws = 0; g.bud = 0; const dl = win ? 0.08 : 0.03; if (d >= 300) stimCarry += dl; else { stim += dl; stimYear += dl; } }
-          else if (k === 'inw') { g.d = Math.max(0.3, g.d - 0.35); if (win && d < bb) g.bud *= 0.88; const dl = win ? 0.06 : sm === 'sommer' ? -0.04 : 0.02; if (d >= 300) stimCarry += dl; else { stim += dl; stimYear += dl; } }
-          else if (k === 'ableit') { g.L *= 0.78; g.a = Math.min(80, g.a + 8); if (d < bb) g.bud *= 0.9; const dl = win ? 0.05 : 0.01; if (d >= 300) stimCarry += dl; else { stim += dl; stimYear += dl; } }
-          else if (k === 'verj') { g.fw = Math.max(1, g.fw * 0.35); g.d = Math.max(0.3, g.d - 0.1); if (d < bb + 20) g.bud *= 0.75; const dl = win ? 0.07 : 0.02; if (d >= 300) stimCarry += dl; else { stim += dl; stimYear += dl; } }
-          else if (k === 'kopf') { g.L *= 0.5; if (d < bb + 20) g.bud *= 0.5; gStim[i] += 0.5; const dl = 0.3; if (d >= 300) stimCarry += dl; else { stim += dl; stimYear += dl; } }
+          if (k === 'ws') { const n = g.ws; g.ws = 0; const dl = win ? 0.025 * n : sm === 'sommer' ? -0.02 * n : 0.01 * n; if (d >= seas('baumWinterVon')) stimCarry += dl; else { stim += dl; stimYear += dl; } }
+          else if (k === 'comp' && i === 4) { g.L = 0; g.d = 0; g.ws = 0; g.bud = 0; const dl = win ? 0.08 : 0.03; if (d >= seas('baumWinterVon')) stimCarry += dl; else { stim += dl; stimYear += dl; } }
+          else if (k === 'inw') { g.d = Math.max(0.3, g.d - 0.35); if (win && d < bb) g.bud *= 0.88; const dl = win ? 0.06 : sm === 'sommer' ? -0.04 : 0.02; if (d >= seas('baumWinterVon')) stimCarry += dl; else { stim += dl; stimYear += dl; } }
+          else if (k === 'ableit') { g.L *= 0.78; g.a = Math.min(80, g.a + 8); if (d < bb) g.bud *= 0.9; const dl = win ? 0.05 : 0.01; if (d >= seas('baumWinterVon')) stimCarry += dl; else { stim += dl; stimYear += dl; } }
+          else if (k === 'verj') { g.fw = Math.max(1, g.fw * 0.35); g.d = Math.max(0.3, g.d - 0.1); if (d < bb + 20) g.bud *= 0.75; const dl = win ? 0.07 : 0.02; if (d >= seas('baumWinterVon')) stimCarry += dl; else { stim += dl; stimYear += dl; } }
+          else if (k === 'kopf') { g.L *= 0.5; if (d < bb + 20) g.bud *= 0.5; gStim[i] += 0.5; const dl = 0.3; if (d >= seas('baumWinterVon')) stimCarry += dl; else { stim += dl; stimYear += dl; } }
           else if (k === 'bind' && i > 0) g.aT = Math.max(g.a, 62);
         });
         stim = Math.max(-0.4, Math.min(0.8, stim));
@@ -196,7 +196,7 @@ const treeYear = (t, o) => {
   R.Sleaf = S.reduce((a, v, i) => a + v * grpW(G[i], i), 0) / wsum;
   // Zustand am Jahresende: Wachstum, Wasserschosse, Fruchtholz, Blütenknospen fürs nächste Jahr
   const gEff = gAccN ? gAcc / gAccN : 0.5, vp = 1 - 0.45 * cl01(gEff - 0.6), ff = ul.ff, jv = SS(ff - 1.5, ff + 1.5, age + 1);
-  const raked = ev.some((e) => e.t === 'rake' && e.d >= 280), ageE = age < 4 ? 1.25 : Math.max(0.55, 1.25 - 0.035 * (age - 4)), wsNew = 8 * Math.max(0, stimYear) + (ul.vig * ageE > 0.9 ? 1.2 : 0.5);
+  const raked = ev.some((e) => e.t === 'rake' && e.d >= seas('harkeVon')), ageE = age < 4 ? 1.25 : Math.max(0.55, 1.25 - 0.035 * (age - 4)), wsNew = 8 * Math.max(0, stimYear) + (ul.vig * ageE > 0.9 ? 1.2 : 0.5);
   const E = { age: age + 1, stim: Math.max(0, Math.min(0.8, stimCarry)), inoc: Math.max(0.15, Math.min(1.8, (0.25 + 1.3 * R.Sleaf) * (raked ? 0.4 : 1))), pop: Math.max(0.15, Math.min(1.6, s0.pop * (0.7 + 2.2 * W2) * (band ? 0.6 : 1) * Math.pow(0.85, fallN))), mon: sp.mon === 'bluete' ? (monCut ? 0.3 + 0.5 * monD[0] : 0.4 + 1.5 * Math.max(...monD)) : s0.mon };
   E.G = G.map((g, i) => {
     const n = Object.assign({}, g); delete n.aT;
@@ -276,30 +276,30 @@ const pruneSuggest = (t, d) => {
 // Schnittzeit je Art und Jahreszeit
 const cutOk = (t, k, d) => {
   const r = TSIM[t.id], bb = r ? r.bb : 90, sp = OBST[t.art], hEnd = r ? Math.max(...r.grp.map((q) => q.hw[1])) : 210;
-  if (k === 'bind') return d >= 100 && d <= 235 ? '' : 'Binden geht von April bis August, wenn die Äste biegsam sind';
-  if (sp.cut === 'ernte') return d >= hEnd - 5 && d <= hEnd + 45 ? '' : (k === 'ws' && d >= 150 && d <= 235 ? '' : 'Sauerkirschen schneidet man direkt nach der Ernte: dann heilen die Wunden schnell, Monilia und Bleiglanz haben es schwer');
-  if (k === 'ws' || k === 'inw' || k === 'ableit') return (d < bb + 5 || d >= 300 || (d >= 160 && d <= 235)) ? '' : 'Schnittzeit: Winter (November bis März) oder Sommer (Mitte Juni bis August)';
-  return d < bb + 5 || d >= 300 ? '' : 'Diesen Schnitt macht man im Winter, wenn der Baum ohne Laub ist';
+  if (k === 'bind') return d >= seas('bindenVon') && d <= seas('bindenBis') ? '' : 'Binden geht von April bis August, wenn die Äste biegsam sind';
+  if (sp.cut === 'ernte') return d >= hEnd - 5 && d <= hEnd + 45 ? '' : (k === 'ws' && d >= seas('sauerSchnittVon') && d <= seas('baumSommerBis') ? '' : 'Sauerkirschen schneidet man direkt nach der Ernte: dann heilen die Wunden schnell, Monilia und Bleiglanz haben es schwer');
+  if (k === 'ws' || k === 'inw' || k === 'ableit') return (d < bb + 5 || d >= seas('baumWinterVon') || (d >= seas('baumSommerVon') && d <= seas('baumSommerBis'))) ? '' : 'Schnittzeit: Winter (November bis März) oder Sommer (Mitte Juni bis August)';
+  return d < bb + 5 || d >= seas('baumWinterVon') ? '' : 'Diesen Schnitt macht man im Winter, wenn der Baum ohne Laub ist';
 };
 // Aufgaben für die Bäume; act: 'T:Art:Gruppe:Sorte/Schnitt', tr: Baum
 const treeTasks = (d) => {
   const out = [], y = st.year;
-  if (!GARD.hotel && d >= 40 && d <= 95 && GARD.trees.some((t) => OBST[t.art].neigh < 1)) out.push({ a: 40, e: 95, b: -1, tr: GARD.trees[0].id, act: 'T:hotel', t: 'Nisthilfe für Mauerbienen aufhängen: sie bestäuben Obstblüten schon ab etwa 10 °C' });
+  if (!GARD.hotel && d >= seas('hotelVon') && d <= seas('hotelBis') && GARD.trees.some((t) => OBST[t.art].neigh < 1)) out.push({ a: seas('hotelVon'), e: seas('hotelBis'), b: -1, tr: GARD.trees[0].id, act: 'T:hotel', t: 'Nisthilfe für Mauerbienen aufhängen: sie bestäuben Obstblüten schon ab etwa 10 °C' });
   GARD.trees.forEach((t) => {
     const r = TSIM[t.id]; if (!r) return; const sp = OBST[t.art], nm = treeShort(t), ev = tactsOf(t.id, y), has = (k, a0, a1) => ev.some((e) => e.t === k && e.d >= a0 && e.d <= a1), G = groupsAt(t, d), ul = ulOf(t.art, t.ul);
     // Schnitt
     const sug = pruneSuggest(t, d).filter(([k]) => !cutOk(t, k, d));
-    const winterCut = sp.cut === 'winter' && (d <= Math.min(80, r.bb) || d >= 315), afterHarvest = sp.cut === 'ernte' && !cutOk(t, 'verj', d);
+    const winterCut = sp.cut === 'winter' && (d <= Math.min(seas('schnittWinterBis'), r.bb) || d >= seas('schnittWinterVon')), afterHarvest = sp.cut === 'ernte' && !cutOk(t, 'verj', d);
     if (winterCut || afterHarvest) sug.filter(([k]) => k !== 'bind').slice(0, 2).forEach(([k, g, why]) => out.push({ a: d, e: d, b: -1, tr: t.id, act: 'T:cut:' + g + ':' + k, t: nm + ': ' + CUTK[k][0] + (g >= 0 ? ' (' + grpName(G[g], g) + ')' : '') + '. ' + why }));
-    if (d >= 165 && d <= 215 && sp.cut === 'winter') { const ws = G.reduce((a, g) => a + g.ws, 0); if (ws >= 2) out.push({ a: 165, e: 215, b: -1, tr: t.id, act: 'T:cut:-1:ws', t: nm + ': Wasserschosse ausreißen (Junischnitt), dann treiben sie kaum nach' }); }
-    if (d >= 120 && d <= 200 && t.s.age < 8) { const st2 = sug.find(([k]) => k === 'bind'); if (st2) out.push({ a: 120, e: 200, b: -1, tr: t.id, act: 'T:cut:' + st2[1] + ':bind', t: nm + ': ' + grpName(G[st2[1]], st2[1]) + ' flacher binden, dann trägt er früher' }); }
+    if (d >= seas('wasserschossVon') && d <= seas('wasserschossBis') && sp.cut === 'winter') { const ws = G.reduce((a, g) => a + g.ws, 0); if (ws >= 2) out.push({ a: seas('wasserschossVon'), e: seas('wasserschossBis'), b: -1, tr: t.id, act: 'T:cut:-1:ws', t: nm + ': Wasserschosse ausreißen (Junischnitt), dann treiben sie kaum nach' }); }
+    if (d >= seas('tippBindenVon') && d <= seas('tippBindenBis') && t.s.age < 8) { const st2 = sug.find(([k]) => k === 'bind'); if (st2) out.push({ a: seas('tippBindenVon'), e: seas('tippBindenBis'), b: -1, tr: t.id, act: 'T:cut:' + st2[1] + ':bind', t: nm + ': ' + grpName(G[st2[1]], st2[1]) + ' flacher binden, dann trägt er früher' }); }
     // Reiser und Veredeln
     const sc = scionsFor(y, d), gsorts = gardenSorts(), missing = (OSORT[t.art] || []).find((v) => v.pl === 2 && !gsorts[v.id] && v.sc < 0.3 && Math.abs(v.bl - sortOf(t.art, t.v).bl) <= 4);
     const needPol = sortOf(t.art, t.v).sf < 1 && !(r.donor[0] || []).length;
-    if (needPol && missing && d >= 20 && d <= 70 && !sc[missing.id]) out.push({ a: 20, e: 70, b: -1, tr: t.id, act: 'T:reiser:-1:' + missing.id, t: 'Reiserbörse: Edelreiser von ‚' + missing.n + '‘ holen. Guter Pollenspender für ' + nm + (sortOf(t.art, t.v).pl === 3 ? ', der als triploide Sorte selbst keinen Pollen gibt' : '') });
+    if (needPol && missing && d >= seas('boerseVon') && d <= seas('boerseBis') && !sc[missing.id]) out.push({ a: seas('boerseVon'), e: seas('boerseBis'), b: -1, tr: t.id, act: 'T:reiser:-1:' + missing.id, t: 'Reiserbörse: Edelreiser von ‚' + missing.n + '‘ holen. Guter Pollenspender für ' + nm + (sortOf(t.art, t.v).pl === 3 ? ', der als triploide Sorte selbst keinen Pollen gibt' : '') });
     const sv = Object.keys(sc).find((v) => sc[v] === 'winter' && sortArt(v) === t.art && !t.s.G.some((g) => g.v === v) && !ev.some((e) => e.t === 'graft' && e.v === v));
     const gi = [1, 2, 3].filter((i) => G[i].L >= 0.2).sort((a, b) => G[b].fw - G[a].fw)[0];
-    if (sv && gi != null && d >= Math.max(95, r.bb + 4) && d <= 145) { out.push({ a: Math.max(95, r.bb + 4), e: 145, b: -1, tr: t.id, act: 'T:graft:' + gi + ':' + sv + ':rind', t: nm + ': ' + grpName(G[gi], gi) + ' mit ‚' + sortOf(t.art, sv).n + '‘ umveredeln (Rindenpfropfen, die Rinde löst sich jetzt)' }); }
+    if (sv && gi != null && d >= Math.max(seas('rindeVon'), r.bb + 4) && d <= seas('rindeBis')) { out.push({ a: Math.max(seas('rindeVon'), r.bb + 4), e: seas('rindeBis'), b: -1, tr: t.id, act: 'T:graft:' + gi + ':' + sv + ':rind', t: nm + ': ' + grpName(G[gi], gi) + ' mit ‚' + sortOf(t.art, sv).n + '‘ umveredeln (Rindenpfropfen, die Rinde löst sich jetzt)' }); }
     // Frost in der Blüte
     if (d >= r.bb && d <= r.bloom + 10) { const h = frostHorizon(d); for (let q = d; q <= Math.min(r.bloom + 10, d + h); q++) { if (WX.tmin[q] >= -1.5) continue; const small = r.geo.H[q] <= 2.8; if (!ev.some((e) => e.t === 'fleeceT' && q >= e.d && q - e.d < 5)) out.push(small ? { b: -1, tr: t.id, act: 'T:fleeceT', n: true, t: nm + ': Frost bis ' + Math.round(WX.tmin[q]).toString().replace('-', '−') + ' °C in der Nacht zum ' + fmt(q) + ', mitten in der Blüte. Vlies über den kleinen Baum' } : { b: -1, tr: t.id, t: nm + ': Frost in der Nacht zum ' + fmt(q) + ' trifft die Blüte. Ein großer Baum lässt sich kaum schützen', n: true }); break; } }
     // Ausdünnen nach dem Junifruchtfall
@@ -308,39 +308,39 @@ const treeTasks = (d) => {
     // Stare an Kirschen: Netz, sobald die Früchte sich färben
     if (BIRDTREE[t.art] && r.kg > 0.3 && !ev.some((e) => e.t === 'netT') && d >= r.bloom + 30 && d <= r.bloom + 70) out.push({ a: r.bloom + 30, e: r.bloom + 70, b: -1, tr: t.id, act: 'T:netT', t: nm + ': Netz über die Krone, bevor die Stare die Kirschen holen' });
     // Wickler
-    if (sp.wick && !r.band && d >= 160 && d <= 190) out.push({ a: 160, e: 190, b: -1, tr: t.id, act: 'T:band', t: nm + ': Wellpappgürtel um den Stamm, darin verpuppen sich die Raupen des ' + sp.wick + 's' });
-    if (sp.wick && r.wick > 0.05 && d >= 185 && d <= 245) out.push({ a: 185, e: 245, b: -1, tr: t.id, act: 'T:fall', t: nm + ': Fallobst aufsammeln, darin stecken Wicklerraupen' });
+    if (sp.wick && !r.band && d >= seas('guertelVon') && d <= seas('guertelBis')) out.push({ a: seas('guertelVon'), e: seas('guertelBis'), b: -1, tr: t.id, act: 'T:band', t: nm + ': Wellpappgürtel um den Stamm, darin verpuppen sich die Raupen des ' + sp.wick + 's' });
+    if (sp.wick && r.wick > 0.05 && d >= seas('fallobstVon') && d <= seas('fallobstBis')) out.push({ a: seas('fallobstVon'), e: seas('fallobstBis'), b: -1, tr: t.id, act: 'T:fall', t: nm + ': Fallobst aufsammeln, darin stecken Wicklerraupen' });
     // Wasser
-    if (d >= 110 && d <= 270 && r.ws[d] < 0.5 && !ev.some((e) => e.t === 'waterT' && e.d <= d && e.d > d - 6)) out.push({ b: -1, tr: t.id, act: 'T:waterT', n: true, t: nm + ' hat Durst' + (t.s.age < 3 ? ' (frisch gepflanzt, Wurzeln noch klein)' : ul.id === 'm9' ? ' (M9 wurzelt flach)' : '') + ': 100 l auf die Baumscheibe' });
+    if (d >= seas('baumDurstVon') && d <= seas('baumDurstBis') && r.ws[d] < 0.5 && !ev.some((e) => e.t === 'waterT' && e.d <= d && e.d > d - 6)) out.push({ b: -1, tr: t.id, act: 'T:waterT', n: true, t: nm + ' hat Durst' + (t.s.age < 3 ? ' (frisch gepflanzt, Wurzeln noch klein)' : ul.id === 'm9' ? ' (M9 wurzelt flach)' : '') + ': 100 l auf die Baumscheibe' });
     // Monilia an Kirschen
     if (sp.mon === 'bluete' && r.grp.some((q) => q.mon > 0.03) && !has('monilia', r.bloom, 366) && d >= r.bloom + 10 && d <= r.bloom + 45) out.push({ a: r.bloom + 10, e: r.bloom + 45, b: -1, tr: t.id, act: 'T:monilia', n: true, t: nm + ': Monilia-Spitzendürre. Welke Triebspitzen bis ins gesunde Holz zurückschneiden' });
     // Ernte
     const byV = {}; r.grp.forEach((q) => { const o = byV[q.v] || (byV[q.v] = { v: q.v, kg: 0, hw: [q.hw[0], q.hw[1]] }); o.kg += q.kg; o.hw = [Math.min(o.hw[0], q.hw[0]), Math.max(o.hw[1], q.hw[1])]; });
     Object.values(byV).forEach((q) => { if (q.kg > 0.2) { const v = sortOf(t.art, q.v); out.push({ a: q.hw[0], e: q.hw[1], b: -1, tr: t.id, t: OBST[t.art].pl + ' ‚' + v.n + '‘ pflücken' + (t.art === 'apfel' || t.art === 'birne' ? ': reif, wenn sich der Stiel mit einer Drehung löst' : '') + (v.lager ? ' · Lager: ' + v.lager : '') }); } });
     // Laub und Fruchtmumien
-    if (sp.scab && r.Sleaf > 0.03 && d >= 300 && d <= 350 && !has('rake', 280, 366)) out.push({ a: 300, e: 350, b: -1, tr: t.id, act: 'T:rake', t: nm + ': schorfiges Laub zusammenrechen und abdecken. Darin reifen im Frühjahr die Sporen' });
-    if (sp.mon === 'frucht' && r.monF > 0.03 && (d >= 330 || d <= 60) && !has('mumien', 1, 366)) out.push({ a: d, e: d, b: -1, tr: t.id, act: 'T:mumien', t: nm + ': Fruchtmumien aus dem Baum holen, sie tragen Monilia ins nächste Jahr' });
+    if (sp.scab && r.Sleaf > 0.03 && d >= seas('laubVon') && d <= seas('laubBis') && !has('rake', 280, 366)) out.push({ a: seas('laubVon'), e: seas('laubBis'), b: -1, tr: t.id, act: 'T:rake', t: nm + ': schorfiges Laub zusammenrechen und abdecken. Darin reifen im Frühjahr die Sporen' });
+    if (sp.mon === 'frucht' && r.monF > 0.03 && (d >= seas('mumienVon') || d <= seas('mumienBis')) && !has('mumien', 1, 366)) out.push({ a: d, e: d, b: -1, tr: t.id, act: 'T:mumien', t: nm + ': Fruchtmumien aus dem Baum holen, sie tragen Monilia ins nächste Jahr' });
   });
   return out;
 };
 // Ist ein Eingriff heute möglich? '' = ja, sonst der Grund (gilt für beide Modi, geprüft im Befehl)
 // Zustand der Baumscheibe an Tag d: 'mulchT' (Mulch bis Ende der Saison), 'disc' (frei, etwa 8 Wochen) oder ''
-const discAt = (ev, d) => { let k = ''; ev.forEach((e) => { if (e.t === 'mulchT' && d >= e.d && d <= 300) k = 'mulchT'; else if (e.t === 'disc' && d >= e.d && d - e.d < 56 && k !== 'mulchT') k = 'disc'; }); return k; };
+const discAt = (ev, d) => { let k = ''; ev.forEach((e) => { if (e.t === 'mulchT' && d >= e.d && d <= seas('mulchBis')) k = 'mulchT'; else if (e.t === 'disc' && d >= e.d && d - e.d < 56 && k !== 'mulchT') k = 'disc'; }); return k; };
 const treeCan = (t, tr, o, d) => {
-  if (t === 'reiser') { if (!sortArt(o.v)) return 'unbekannte Sorte'; if (!((d >= 330) || d <= 80)) return 'Edelreiser schneidet man im Winter, wenn sie ruhen (Dezember bis März)'; if (tr === 'boerse') return d >= 15 && d <= 80 ? '' : 'Reiserbörsen gibt es von Mitte Januar bis März'; const tt = treeById(tr); return tt && tt.s.G.some((g) => g.v === o.v && g.L > 0.2) ? '' : 'Dieser Baum trägt die Sorte nicht'; }
+  if (t === 'reiser') { if (!sortArt(o.v)) return 'unbekannte Sorte'; if (!((d >= seas('reiserVon')) || d <= seas('reiserBis'))) return 'Edelreiser schneidet man im Winter, wenn sie ruhen (Dezember bis März)'; if (tr === 'boerse') return d >= seas('boerseOffenVon') && d <= seas('reiserBis') ? '' : 'Reiserbörsen gibt es von Mitte Januar bis März'; const tt = treeById(tr); return tt && tt.s.G.some((g) => g.v === o.v && g.L > 0.2) ? '' : 'Dieser Baum trägt die Sorte nicht'; }
   const tree = treeById(tr); if (!tree) return 'kein Baum'; const r = TSIM[tr], bb = r ? r.bb : 90, bl = r ? r.bloom : 120, sp = OBST[tree.art];
   if (t === 'cut') { if (!CUTK[o.k]) return 'unbekannter Schnitt'; const G = groupsAt(tree, d); if (o.k === 'comp' && !(G[4] && G[4].L > 0.3)) return 'kein Konkurrenztrieb'; if (o.k === 'ws' && !G.some((g, i) => (o.g == null || o.g < 0 || o.g === i) && g.ws >= 0.5)) return 'keine Wasserschosse'; if (o.k !== 'ws' && o.k !== 'comp' && !(G[o.g] && G[o.g].L > 0.2)) return 'Ast fehlt'; if (o.k === 'bind' && !(o.g > 0 && o.g < 4)) return 'nur Leitäste'; return cutOk(tree, o.k, d); }
   if (t === 'thin') return d >= bl + 20 && d <= bl + 85 ? (r && r.thinned != null ? 'schon ausgedünnt' : '') : 'Ausdünnen geht von etwa drei bis zwölf Wochen nach der Blüte';
   if (t === 'fleeceT') return d >= bb - 5 && d <= bl + 10 ? '' : 'Vlies hilft nur in der Blüte';
-  if (t === 'band') return sp.wick ? (d >= 140 && d <= 215 ? '' : 'Wellpappgürtel legt man im Juni an') : 'kein Wickler an dieser Art';
-  if (t === 'fall') return sp.wick && d >= 160 && d <= 260 ? '' : 'jetzt liegt kein Fallobst';
-  if (t === 'rake') return sp.scab ? (d >= 280 || d < bb ? '' : 'Laub harkt man im Herbst und Winter') : 'kein Schorf an dieser Art';
-  if (t === 'mumien') return sp.mon === 'frucht' && (d >= 300 || d <= 90) ? '' : 'Fruchtmumien holt man im Winter heraus';
+  if (t === 'band') return sp.wick ? (d >= seas('guertelRegelVon') && d <= seas('guertelRegelBis') ? '' : 'Wellpappgürtel legt man im Juni an') : 'kein Wickler an dieser Art';
+  if (t === 'fall') return sp.wick && d >= seas('fallobstRegelVon') && d <= seas('fallobstRegelBis') ? '' : 'jetzt liegt kein Fallobst';
+  if (t === 'rake') return sp.scab ? (d >= seas('harkeVon') || d < bb ? '' : 'Laub harkt man im Herbst und Winter') : 'kein Schorf an dieser Art';
+  if (t === 'mumien') return sp.mon === 'frucht' && (d >= seas('baumWinterVon') || d <= seas('mumienRegelBis')) ? '' : 'Fruchtmumien holt man im Winter heraus';
   if (t === 'monilia') return sp.mon === 'bluete' && d > bl && d <= bl + 60 ? '' : 'nur nach der Blüte, bei Monilia';
-  if (t === 'waterT') return d >= 80 && d <= 300 ? '' : 'im Winter braucht der Baum kein Wasser';
-  if (t === 'disc') return d >= 75 && d <= 280 ? (discAt(TACTS.filter((e) => e.tr === tr && e.y === st.year), d) ? 'die Baumscheibe ist schon frei' : '') : 'Gras und Kräuter wachsen jetzt nicht';
+  if (t === 'waterT') return d >= seas('baumWasserVon') && d <= seas('baumWasserBis') ? '' : 'im Winter braucht der Baum kein Wasser';
+  if (t === 'disc') return d >= seas('scheibeVon') && d <= seas('scheibeBis') ? (discAt(TACTS.filter((e) => e.tr === tr && e.y === st.year), d) ? 'die Baumscheibe ist schon frei' : '') : 'Gras und Kräuter wachsen jetzt nicht';
   if (t === 'netT') return !BIRDTREE[tree.art] ? 'nur Kirschen werden so stark von Staren geplündert' : d >= bl + 20 && d <= bl + 95 ? (TACTS.some((e) => e.t === 'netT' && e.tr === tr && e.y === st.year) ? 'das Netz liegt schon' : '') : 'das Netz kommt drauf, wenn die Kirschen sich färben (Juni)';
-  if (t === 'mulchT') return d >= 90 && d <= 260 ? (discAt(TACTS.filter((e) => e.tr === tr && e.y === st.year), d) === 'mulchT' ? 'die Baumscheibe ist schon gemulcht' : '') : 'Mulch bringt man von April bis September aus';
+  if (t === 'mulchT') return d >= seas('mulchVon') && d <= seas('mulchRegelBis') ? (discAt(TACTS.filter((e) => e.tr === tr && e.y === st.year), d) === 'mulchT' ? 'die Baumscheibe ist schon gemulcht' : '') : 'Mulch bringt man von April bis September aus';
   if (t === 'graft') {
     const m = GRAFTM[o.k], g = tree.s.G[o.g], v = sortOf(tree.art, o.v); if (!m || !g || o.g < 0 || !v || v.id !== o.v) return 'unvollständig'; if (sortArt(o.v) !== tree.art) return 'nur dieselbe Obstart lässt sich aufveredeln';
     const w = graftWin(o.k, bb); if (d < w[0] || d > w[1]) return m[0] + ': ' + m[2];

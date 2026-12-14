@@ -50,7 +50,7 @@ const budWord = (b) => (b >= 0.9 ? 'viele' : b >= 0.55 ? 'mittel' : b >= 0.25 ? 
 const treeSVG = (t, d, sel) => {
   const r = TSIM[t.id], G = groupsAt(t, d), ul = ulOf(t.art, t.ul), sp = OBST[t.art], q = Math.max(1, Math.min(366, Math.floor(d)));
   const lf = r ? r.leaf[q] : 0, H = Math.max(ul.H, crownOf(G, ul.stem).H) + 0.4, W = 300, Hp = 190, s = Math.min((Hp - 24) / H, (W - 40) / (2 * ul.R + 0.4), 70), X = (x) => W / 2 + x * s, Y = (y) => Hp - 10 - y * s;
-  const bloom = r && q >= r.bloom - 3 && q <= r.bloom + 7, crownC = bloom ? sp.blos : q > 280 ? '#c98a3e' : '#6e9e58';
+  const bloom = r && q >= r.bloom - 3 && q <= r.bloom + 7, crownC = bloom ? sp.blos : q > seas('laubHerbstVon') ? '#c98a3e' : '#6e9e58';
   let h = '<svg class="treeSvg" viewBox="0 0 ' + W + ' ' + Hp + '" role="group" aria-label="Seitenansicht von Süden">';
   h += '<rect x="0" y="' + (Hp - 10) + '" width="' + W + '" height="10" fill="#b9cf8e"/>';
   // Platz der Unterlage: so breit und hoch wird der Baum, wenn man ihn lässt
@@ -235,7 +235,7 @@ const TLINE = lineSet('T', ['cut', 'thin', 'waterT', 'fleeceT', 'band', 'fall', 
 const treeMood = (t, d) => {
   const r = TSIM[t.id]; if (!r) return { k: 'rest', why: '' };
   const q = Math.floor(d), dd = dI(q), lf = r.leaf[q];
-  if (q < r.bb || (q > 280 && lf < 0.3)) return { k: 'rest', why: treeStage(t, d) };
+  if (q < r.bb || (q > seas('laubHerbstVon') && lf < 0.3)) return { k: 'rest', why: treeStage(t, d) };
   if (q <= r.bloom + 10 && WX.tmin[dd] < -1.5) return { k: 'cold', why: 'Nachtfrost ' + Math.round(WX.tmin[dd]).toString().replace('-', '−') + ' °C in der Blüte' };
   if (q >= r.bloom - 3 && q <= r.bloom + 7) return { k: 'bloom', why: 'blüht' + (r.fly != null ? '' : ', die Bienen fliegen bei Sonne') };
   if (r.ws[q] < 0.5 && lf > 0.3) return { k: 'dry', why: 'der Wurzelraum ist zu ' + pct(1 - r.ws[q]) + ' ausgetrocknet' };

@@ -12,7 +12,7 @@ const pondAmph = (d) => {
   const p = GARD.pond; if (!p) return 0;
   const y0 = p.kind === 'natur' ? p.ky : p.y, d0 = p.kind === 'natur' ? p.kd : p.d;
   const first = y0 + (d0 <= 80 ? 0 : 1); // erstes Frühjahr mit Laich
-  let a = st.year < first ? 0 : st.year === first ? (d >= 90 ? 0.5 : 0) : st.year === first + 1 && d < 90 ? 0.5 : 1;
+  let a = st.year < first ? 0 : st.year === first ? (d >= seas('teichBewuchsVon') ? 0.5 : 0) : st.year === first + 1 && d < seas('teichBewuchsVon') ? 0.5 : 1;
   if (st.year === y0 && d < d0) a = 0;
   return a * (p.kind === 'fisch' ? 0.15 : 1);
 };

@@ -40,8 +40,8 @@ const hedgeH = (H, y, d) => {
 const hedgeLeaf = (H, d) => { const K = HEDGE[H.k] || HEDGE.wild; return d >= K.leaf[0] && d <= K.leaf[1] ? 1 : K.winter; };
 const hedgeOf = (s) => (GARD.hedges || []).find((H) => H.s === s) || null;
 // Wann darf geschnitten werden? Formhecken ab Johanni (24. Juni) bis Ende Februar, Wildhecken nur Oktober bis Februar
-const hedgeCutOk = (H, d) => (H.k === 'wild' ? d >= 274 || d < 60 : d >= 176 || d < 60);
-const hedgeNest = (d) => d >= 60 && d < 176; // Brutzeit in Hecken: März bis Ende Juni
+const hedgeCutOk = (H, d) => (H.k === 'wild' ? d >= seas('heckeWildVon') || d < seas('heckeSchnittBis') : d >= seas('heckeSchnittVon') || d < seas('heckeSchnittBis'));
+const hedgeNest = (d) => d >= seas('heckeBrutVon') && d < seas('heckeBrutBis'); // Brutzeit in Hecken: März bis Ende Juni
 // Schattenwürfe für das Lichtmodell: je Lichttag die Strecken mit Höhe (kahle Hecken werfen kaum Schatten)
 const hedgeAt = (y, d, extra) => (GARD.hedges || []).concat(extra || []).map((H) => { const g = hedgeSeg(H.s); return [g.ax, g.az, g.bx, g.bz, H.fix != null ? H.fix : hedgeH(H, y, d) * (hedgeLeaf(H, d) > 0.4 ? 1 : 0)]; }).filter((q) => q[4] > 0.1);
 // Trifft der Strahl von (px, py, pz) Richtung Sonne (ex, ey, ez) eine Hecke?
@@ -73,7 +73,7 @@ const bathFills = () => actsOf('bathfill', 'bath', st.year).map((e) => e.d);
 const bathFrozen = (d) => WX.tmax[d] < 1 || WX.tmin[d] < -3;
 const bathFull = (d) => {
   if (!GARD.bath || bathFrozen(d)) return false;
-  if (WX.rain[d] > 4 && d >= 60 && d <= 330) return true; // Regen füllt die Schale nach
+  if (WX.rain[d] > 4 && d >= seas('traenkeVon') && d <= seas('traenkeBis')) return true; // Regen füllt die Schale nach
   return bathFills().some((f) => f <= d && d - f < (WX.tmax[d] > 25 ? 2 : 4));
 };
-const bathSeason = (d) => d >= 121 && d <= 273;
+const bathSeason = (d) => d >= seas('badVon') && d <= seas('badBis');

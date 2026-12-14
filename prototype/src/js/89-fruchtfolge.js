@@ -49,7 +49,7 @@ const applyRot = (map) => {
   Object.entries(map).forEach(([dId, sId]) => { if (dId === sId) return; const d = BEDS.find((x) => x.id === dId), s = BEDS.find((x) => x.id === sId); d.cells.forEach((c) => { const sc = srcCell(s, d, c); c.plan = copyPlan(src[sId][s.cells.indexOf(sc)]); c.cut = [null, null, null]; c.ch = mainK(c); c.mulch = c.plan.length === 0 || c.plan.some((p) => p.k === 'R'); }); });
 };
 ACT.rot = () => {
-  const thisY = st.day < 75 && BEDS.some((b) => b.cells.some((c) => (HIST[cellKey(c)] || []).some((e) => e[0] === st.year - 1))), R = rotPlan(!thisY);
+  const thisY = st.day < seas('fruchtfolgeBis') && BEDS.some((b) => b.cells.some((c) => (HIST[cellKey(c)] || []).some((e) => e[0] === st.year - 1))), R = rotPlan(!thisY);
   let h = '<div class="kicker">Fruchtfolge · ' + (thisY ? 'Plan für ' + R.y : 'Vorschlag für ' + R.y) + '</div><h2 id="dlgT">Fruchtfolge-Assistent</h2>';
   h += '<div class="note">Starkzehrer, dann Mittelzehrer, dann Schwachzehrer; danach Kompost und wieder von vorn. Dabei bleibt jede Familie so lange vom Feld weg, wie es Krankheiten im Boden verlangen (Kohl 4 Jahre, Nachtschatten 3, …).' + ok('belegt') + '</div>';
   if (!R.rows.length) { modal(h + '<div class="note">Kein Beet zum Drehen: mehrjährige Beete bleiben stehen.</div>'); return; }

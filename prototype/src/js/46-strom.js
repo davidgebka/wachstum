@@ -23,8 +23,8 @@ const consNeed = (k, d, wat) => {
   const P = pwrOf(); if (!P.on[k]) return [0, 0];
   if (k === 'vork') return SILL[d] ? [0.45, 0.25] : [0, 0];
   if (k === 'pump') return [0.06 * (wat[d] || 0), 0];
-  if (k === 'drip') return d >= 100 && d <= 280 ? [0.05, 0] : [0, 0];
-  if (k === 'fountain') return GARD.pond && d >= 100 && d <= 290 ? [0.3, 0] : [0, 0];
+  if (k === 'drip') return d >= seas('tropfVon') && d <= seas('tropfBis') ? [0.05, 0] : [0, 0];
+  if (k === 'fountain') return GARD.pond && d >= seas('brunnenVon') && d <= seas('brunnenBis') ? [0.3, 0] : [0, 0];
   if (k === 'lights') return [0, (P.lights.col === 'bunt' ? 0.006 : 0.004) * lightHours(d)];
   if (k === 'lamp') return [0, 0.02];
   return [0, 0];
@@ -69,8 +69,8 @@ const powerSim = () => {
 };
 // Läuft der Verbraucher heute (eingeschaltet, Module da, Bedarf gedeckt)?
 const powOk = (k, d) => !!(POWER && POWER.n && pwrOf().on[k] && POWER.got[k] && POWER.got[k][Math.max(1, Math.min(366, d))] >= 0.95);
-const fountainOn = (d) => !!GARD.pond && d >= 100 && d <= 290 && powOk('fountain', d);
-const dripOn = (d) => d >= 100 && d <= 280 && powOk('drip', d);
+const fountainOn = (d) => !!GARD.pond && d >= seas('brunnenVon') && d <= seas('brunnenBis') && powOk('fountain', d);
+const dripOn = (d) => d >= seas('tropfVon') && d <= seas('tropfBis') && powOk('drip', d);
 // Jungpflanzen mit Lampe gezogen: mindestens 80 % der Fensterbanktage mit Strom
 const vorkOk = (p) => {
   if (!PRE[p.k] || !POWER || !POWER.n || !pwrOf().on.vork) return false; const s = p.a - PRE[p.k]; if (s < 1) return false;
