@@ -9,7 +9,34 @@ const HATFIT = { kurz: 1, bob: 1.04, lang: 1.03, zopf: 1, locken: 1.12, dutt: 1,
 
 // Ebenen: Haar hinten → Körper → Kopf → Pony → Hut. Jeder Hut schneidet das Haar oberhalb seiner Kante ab,
 // damit nichts durch ihn hindurchragt; die Hutgröße folgt dem Haarvolumen.
-// pose: idle | walk | kneel | water | basket; f: Bild 0–3 (im Stand: Atmen); back: von hinten; blink: Augen zu
+// pose: idle | walk | kneel | water | basket | dig | rake | climb | reach; f: Bild 0–3 (im Stand: Atmen); back: von hinten; blink: Augen zu
+// dig: Spaten oder Grabgabel (ex.tool), der Fuß drückt; rake: Rechen hin und her; climb/reach: auf der Leiter (von hinten)
+// Werkzeug in der Hand beim Arbeiten (im selben Bild wie die Figur, damit Hand und Stiel zusammenpassen)
+const workTool = (g, pose, f, hb, hf, tool, by) => {
+  const wood = '#b88a52', woodD = '#8a6638', steel = '#9aa4a0', soil = '#7a5636', soilL = '#93694a', gy = 228;
+  const line = (x0, y0, x1, y1, w, col) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); };
+  const blob = (x, y, rx, ry, col) => { g.fillStyle = col; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fill(); };
+  if (pose === 'dig') {
+    // Spitze des Blatts je Bild: aufsetzen, eintreten, hebeln, Erde heben
+    const B = [[118, 226], [118, 238], [128, 228], [134, 200]][f], dx = B[0] - hb[0], dy = B[1] - hb[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, nx = -uy, ny = ux, bl = 34;
+    const top = [B[0] - ux * bl, B[1] - uy * bl];
+    if (f === 1 || f === 2) blob(B[0] - 2, gy + 3, 30, 8, soil);
+    line(hb[0] - ux * 6, hb[1] - uy * 6, top[0], top[1], 6.5, wood); line(hb[0] - ux * 6 - nx * 10, hb[1] - uy * 6 - ny * 10, hb[0] - ux * 6 + nx * 10, hb[1] - uy * 6 + ny * 10, 5, woodD);
+    g.save(); if (f === 1) { g.beginPath(); g.rect(-40, 0, 260, gy + 1); g.clip(); }
+    if (tool === 'gabel') { line(top[0] - nx * 12, top[1] - ny * 12, top[0] + nx * 12, top[1] + ny * 12, 5, steel); [-10, -3.5, 3.5, 10].forEach((o) => line(top[0] + nx * o, top[1] + ny * o, top[0] + nx * o + ux * 32, top[1] + ny * o + uy * 32, 3.2, steel)); }
+    else { g.fillStyle = steel; g.beginPath(); g.moveTo(top[0] - nx * 12, top[1] - ny * 12); g.lineTo(top[0] + nx * 12, top[1] + ny * 12); g.lineTo(B[0] + nx * 11, B[1] + ny * 11); g.quadraticCurveTo(B[0] + ux * 4, B[1] + uy * 4, B[0] - nx * 11, B[1] - ny * 11); g.closePath(); g.fill(); g.fillStyle = 'rgba(255,255,255,0.25)'; g.fillRect(top[0] - 6, top[1] + 2, 3, 14); }
+    g.restore();
+    if (f === 1) { blob(B[0] - 12, gy + 1, 7, 3, soilL); blob(B[0] + 10, gy + 2, 6, 3, soilL); }
+    if (f === 3) { blob(B[0] + 2, B[1] - 14, 16, 10, soil); blob(B[0] - 2, B[1] - 19, 8, 4, soilL); [[-20, 186], [22, 176], [30, 198]].forEach(([ox, y]) => blob(B[0] + ox, y, 4, 3.4, soil)); blob(118, gy + 2, 22, 6, soil); }
+  } else if (pose === 'rake') {
+    const o = [0, 0.5, 1, 0.5][f], H = [128 + 30 * o, 226], dx = H[0] - hb[0], dy = H[1] - hb[1];
+    line(hb[0] - dx * 0.08, hb[1] - dy * 0.08, H[0], H[1], 4.5, wood);
+    line(H[0] - 17, H[1], H[0] + 17, H[1], 5, steel); for (let q = -15; q <= 15; q += 6) line(H[0] + q, H[1], H[0] + q - 2, H[1] + 8, 2.2, steel);
+    // Spur und ein paar Blätter/Krümel vor dem Rechen
+    g.fillStyle = 'rgba(122,86,54,0.35)'; g.fillRect(122, gy + 3, H[0] - 122 + 14, 4);
+    [[0, '#c9a24a'], [1, '#a8c46a'], [2, '#8a6a44']].forEach(([k, c]) => blob(H[0] + 20 + k * 6 - o * 4, gy + 4 - (k % 2) * 3, 3.2, 2, c));
+  }
+};
 const drawChr = (g, ch, pose, f, back, blink, ex) => {
   ex = ex || {}; // ex.jacket: Regenjacke; ex.hold: 'schirm' (Arm hält den Schirm) oder 'push' (Mäher schieben)
   g.save(); g.translate((CW - 160) / 2, 0); // gezeichnet wird auf 160 px Breite, mittig
@@ -21,7 +48,9 @@ const drawChr = (g, ch, pose, f, back, blink, ex) => {
   const skin = CHR.skin[ch.skin], hairC = CHR.hairC[ch.hairC], top = jk ? '#e2b13c' : CHR.top[ch.top], pants = CHR.pantsC[ch.pantsC], boots = CHR.boots[ch.boots];
   const hs = CHR.hair[ch.hair], hat = ch.hat, fit = HATFIT[hs];
   const ph = f / 4 * Math.PI * 2, walk = pose === 'walk', sw = walk ? Math.sin(ph) : 0, bob = walk ? -Math.abs(Math.cos(ph)) * 4 : pose === 'idle' ? (f % 2) * 1.2 : 0;
-  const kneel = pose === 'kneel', low = kneel ? 42 : 0, cx = 80, by = bob + low;
+  let stepLeg = null; // Fuß auf dem Spatenblatt: nach dem Werkzeug noch einmal darüber zeichnen
+  const dig = pose === 'dig', rake = pose === 'rake', climb = pose === 'climb', reach = pose === 'reach';
+  const kneel = pose === 'kneel', low = kneel ? 42 : dig && f === 1 ? 4 : 0, cx = 80, by = bob + low;
   // leichte Dreivierteldrehung in Blickrichtung; beim Umschauen dreht sich der Kopf weiter oder schaut nach oben
   const look = pose === 'look', tn = back ? -3 : look ? [11, -7, 4, 4][f] : pose === 'phone' ? 2 : 4, eyeUp = look && f === 2 ? -3 : pose === 'phone' || pose === 'scrape' ? 3 : 0;
   const rr = (x, y, w, h, r, col) => { g.fillStyle = col; g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.fill(); };
@@ -156,10 +185,11 @@ const drawChr = (g, ch, pose, f, back, blink, ex) => {
   if (kneel) {
     rr(cx - 26, 188, 52, 22, 10, pants); boot(cx - 32, 206, boots); boot(cx + 4, 208, shade(boots, 0.85));
   } else {
-    [-1, 1].forEach((s) => { const o = s * sw * 9 + (s > 0 ? scr : 0), lift = walk && s * sw > 0.3 ? -5 : s > 0 && scr > 8 ? -4 : 0, x = cx + s * 12 - 10 + o, far = s < 0;
-      if (hot) { rr(x + 2, 150 + by, 16, 58 + lift, 7, far ? shade(skin, 0.9) : skin); rr(x, 150 + by, 20, 26, 8, far ? shade(pants, 0.88) : pants); } // kurze Hose
-      else rr(x, 150 + by, 20, 58 + lift, 8, far ? shade(pants, 0.88) : pants);
-      boot(x - 3, 206 + by + lift, far ? shade(boots, 0.85) : boots, true); });
+    [-1, 1].forEach((s) => { const step = dig && s > 0 && f < 2, o = s * sw * 9 + (s > 0 ? scr : 0) + (step ? 22 : 0), lift = walk && s * sw > 0.3 ? -5 : s > 0 && scr > 8 ? -4 : step ? (f ? -24 : -32) : climb && (f % 2 === 0) === s > 0 ? -16 : 0, x = cx + s * 12 - 10 + o, far = s < 0;
+      const leg = () => { if (hot) { rr(x + 2, 150 + by, 16, 58 + lift, 7, far ? shade(skin, 0.9) : skin); rr(x, 150 + by, 20, 26, 8, far ? shade(pants, 0.88) : pants); } // kurze Hose
+        else rr(x, 150 + by, 20, 58 + lift, 8, far ? shade(pants, 0.88) : pants);
+        boot(x - 3, 206 + by + lift, far ? shade(boots, 0.85) : boots, true); };
+      leg(); if (step) stepLeg = leg; });
   }
   if (back) clipHair(hairBehind);
   // Arm hinten (hinter dem Rumpf)
@@ -171,6 +201,10 @@ const drawChr = (g, ch, pose, f, back, blink, ex) => {
     circ(x1, y1 + 2, gloves ? 8.5 : 7.5, far ? shade(hc, 0.9) : hc); return [x1, y1 + 2]; };
   let angs;
   if (pose === 'water') angs = [[0.15, 44], [1.25, 40]];
+  else if (dig) angs = [[[-1.45, 46], [0.22, 42]], [[-1.45, 46], [0.22, 42]], [[-1.0, 46], [0.5, 42]], [[-1.75, 40], [0.95, 40]]][f];
+  else if (rake) { const o = [0, 0.5, 1, 0.5][f]; angs = [[-1.15 - 0.35 * o, 46], [0.55 + 0.45 * o, 44]]; }
+  else if (climb) angs = f % 2 ? [[2.75, 46], [2.3, 40]] : [[2.3, 40], [2.75, 46]];
+  else if (reach) angs = [[2.5, 46], [2.95 - 0.3 * (f % 2), 48]];
   else if (pose === 'basket') angs = [[0.55, 40], [0.55, 40]];
   else if (kneel) angs = [[0.6, 46], [0.5, 48]];
   else if (pose === 'stretch') angs = f ? [[2.55, 46], [2.55, 46]] : [[2.8, 46], [2.8, 46]];
@@ -178,7 +212,7 @@ const drawChr = (g, ch, pose, f, back, blink, ex) => {
   else if (ex.hold === 'push') angs = [[-0.95, 44], [0.95, 44]];
   else angs = [[0.16 - sw * 0.45, 46], [0.16 + sw * 0.45, 46]];
   if (ex.hold === 'schirm' && !kneel && pose !== 'water' && pose !== 'basket') angs[1] = [2.55, 40];
-  arm(-1, angs[0][0], angs[0][1]);
+  const handB = arm(-1, angs[0][0], angs[0][1]);
   // Rumpf mit Muster und Schattenseite
   g.save(); g.beginPath(); g.moveTo(cx - 29 + 20, ty); g.arcTo(cx + 29, ty, cx + 29, ty + 64, 20); g.arcTo(cx + 29, ty + 64, cx - 29, ty + 64, 10); g.arcTo(cx - 29, ty + 64, cx - 29, ty, 10); g.arcTo(cx - 29, ty, cx + 29, ty, 20); g.closePath();
   g.fillStyle = top; g.fill(); g.clip();
@@ -219,7 +253,11 @@ const drawChr = (g, ch, pose, f, back, blink, ex) => {
   else if (ch.extra === 'halstuch') { g.fillStyle = '#c9553a'; g.beginPath(); g.moveTo(cx - 17, ty - 2); g.lineTo(cx + 17, ty - 2); g.lineTo(cx + 4, ty + 16); g.closePath(); g.fill(); circ(cx + 2, ty + 1, 2, '#f6f1e6'); circ(cx - 8, ty + 2, 2, '#f6f1e6'); }
   // Arm vorn, Werkzeug
   const hand = arm(1, angs[1][0], angs[1][1]);
-  if (pose === 'water') { const [hx, hy2] = hand; rr(hx - 4, hy2 - 6, 30, 24, 6, '#5f9a8a'); rr(hx - 4, hy2 - 6, 30, 6, 3, '#78b2a2'); g.strokeStyle = '#5f9a8a'; g.lineWidth = 5; g.beginPath(); g.moveTo(hx + 24, hy2); g.lineTo(hx + 40, hy2 - 12); g.stroke(); g.fillStyle = 'rgba(120,180,220,0.8)'; [0, 1, 2].forEach((q) => { g.beginPath(); g.arc(hx + 42 + q * 3, hy2 - 4 + q * 9, 2.2, 0, 7); g.fill(); }); }
+  if (dig || rake) { workTool(g, pose, f, handB, hand, ex.tool, by); if (stepLeg) stepLeg(); }
+  if (reach && ex.tool === 'pick') { circ(hand[0] + 2, hand[1] - 10, 8, '#c8323c'); g.strokeStyle = '#4b6b2a'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(hand[0] + 2, hand[1] - 15); g.lineTo(hand[0] + 5, hand[1] - 22); g.stroke(); }
+  if (reach && ex.tool !== 'pick') { g.strokeStyle = '#7f8a86'; g.lineWidth = 4; const o = f % 2 ? 7 : 0; g.beginPath(); g.moveTo(hand[0] - 4, hand[1] - 6); g.lineTo(hand[0] - 8 - o, hand[1] - 28); g.moveTo(hand[0] + 4, hand[1] - 6); g.lineTo(hand[0] + 8 + o, hand[1] - 28); g.stroke(); g.strokeStyle = '#c9553a'; g.lineWidth = 3; g.beginPath(); g.arc(hand[0] - 5, hand[1] + 2, 4, 0, 7); g.arc(hand[0] + 5, hand[1] + 2, 4, 0, 7); g.stroke(); }
+  if (pose === 'water') { const [hx, hy2] = hand; rr(hx - 4, hy2 - 6, 30, 24, 6, '#5f9a8a'); rr(hx - 4, hy2 - 6, 30, 6, 3, '#78b2a2'); g.strokeStyle = '#5f9a8a'; g.lineWidth = 5; g.beginPath(); g.moveTo(hx + 24, hy2); g.lineTo(hx + 40, hy2 - 12); g.stroke(); g.fillStyle = 'rgba(120,180,220,0.85)'; for (let q = 0; q < 6; q++) { const k = (q * 8 + f * 4) % 48; g.beginPath(); g.arc(hx + 42 + k * 0.28 + (q % 2) * 2, hy2 - 6 + k * 1.4, 2.4 - k * 0.02, 0, 7); g.fill(); }
+    g.strokeStyle = 'rgba(120,180,220,0.55)'; g.lineWidth = 1.6; const sy = hy2 + 62; if (sy < 236) [-1, 1].forEach((d) => { g.beginPath(); g.arc(hx + 58 + d * (5 + f), Math.min(234, sy), 3, Math.PI, Math.PI * 1.9); g.stroke(); }); }
   if (pose === 'basket') { const yb = ty + 52; g.strokeStyle = '#a5763a'; g.lineWidth = 4; g.beginPath(); g.arc(cx, yb, 20, Math.PI, 0); g.stroke(); circ(cx - 10, yb - 2, 7, '#e0603f'); circ(cx + 6, yb - 4, 7, '#7aa84e'); rr(cx - 26, yb, 52, 26, 8, '#c8964f'); g.fillStyle = '#b07f3e'; g.fillRect(cx - 26, yb + 9, 52, 3); g.fillRect(cx - 26, yb + 17, 52, 3); }
   // Kopf
   hatBack();
@@ -268,7 +306,7 @@ const dressFor = (ch, w, wet) => {
 const chrWorn = () => { const ch = chrNow(); if (ch.wetter === false) return ch; const x = wearOf(st.day); return dressFor(ch, x.w, x.wet); };
 const texChr = (pose, f, back, blink, ex) => {
   const key = JSON.stringify(chrWorn()); if (key !== chrKey) { Object.values(chrTex).forEach((t) => t.dispose()); chrTex = {}; chrKey = key; }
-  const k = pose + f + (back ? 'b' : 'f') + (blink ? 'z' : '') + (ex && ex.jacket ? 'j' : '') + (ex && ex.hold || ''); if (chrTex[k]) return chrTex[k];
+  const k = pose + f + (back ? 'b' : 'f') + (blink ? 'z' : '') + (ex && ex.jacket ? 'j' : '') + (ex && ex.hold || '') + (ex && ex.tool || ''); if (chrTex[k]) return chrTex[k];
   const ch = chrWorn(); return (chrTex[k] = spriteTex(CW, CH, (g) => drawChr(g, ch, pose, f, back, blink, ex)));
 };
 // senkrechte Fläche, die sich nur um die Hochachse zur Kamera dreht: so verdecken Beete die Figur richtig
@@ -407,6 +445,46 @@ const walkTo = (x, z, look) => {
 };
 const figToCell = (c) => walkTo(c.x, c.z, c);
 const figPlace = (c) => { buildGrid(); const q = nearestFree(c ? c.x : SHED.x - 0.18, c ? c.z : SHED.z + 0.9); if (q >= 0) [FIG.x, FIG.z] = gPos(q); FIG.path = []; FIG.look = c || null; };
+// ---------- Arbeit sichtbar: Spaten, Rechen, Gießkanne, Leiter (Roadmap Phase 5.1) ----------
+// Mit großem Werkzeug in der Hand wird aus der allgemeinen Haltung die passende Bewegung; die Rechnung lief vorher über CMD.
+const WORKF = { dig: 260, rake: 200, water: 170 }; // ms je Bild
+const CLIMBT = [500, 1900, 4500, 5800]; // Leiter: anlehnen, hochsteigen, in der Krone arbeiten, herunter (ms)
+const nearTree = (x, z) => { let b = null, bd = 2.2; GARD.trees.forEach((t) => { const d = Math.hypot(t.x - x, t.z - z); if (d < bd) { bd = d; b = t; } }); return b; };
+const startWork = (q, t) => {
+  const c = FIG.carry, p = c === 'spaten' || c === 'gabel' ? 'dig' : c === 'rechen' ? 'rake' : q.pose;
+  if (q.line) say(q.line); sfx(q.what, q.pose);
+  const tr = c === 'leiter' ? nearTree(FIG.x, FIG.z) : null;
+  if (tr) { // Leiter: Füße so hoch, dass die Hände in die Krone reichen
+    const g = treeGeoAt(tr, st.day), bot = 2 * g.cy - g.H;
+    const h = Math.max(0.2, Math.min(1.4, bot - 0.25)), dx = tr.x - FIG.x, dz = tr.z - FIG.z, L = Math.hypot(dx, dz) || 1, lean = Math.min(L - 0.15, 0.35 + h * 0.35);
+    FIG.climb = { h, pick: q.what === 'Tpick' || q.pose === 'basket', fx: q.fx, popped: false, x: FIG.x, z: FIG.z, top: [FIG.x + dx / L * lean, h + CHRH * 0.8, FIG.z + dz / L * lean] };
+    FIG.look = { x: tr.x, z: tr.z }; FIG.act = { pose: 'climb', until: t + CLIMBT[3], t0: t }; return;
+  }
+  FIG.act = { pose: p, until: t + (p === 'dig' ? 3200 : p === 'rake' ? 2800 : 2200), t0: t }; if (q.fx) popFx(FIG.x, FIG.z, q.fx);
+};
+// Bild auf der Leiter: [Haltung, Bild, Höhe der Füße]
+const climbAt = (e, C) => {
+  const [a, b, c, d] = CLIMBT, h = C.h;
+  if (e < a) return ['climb', 0, 0];
+  if (e < b) return ['climb', Math.floor(e / 220) % 4, h * (e - a) / (b - a)];
+  if (e < c) { if (!C.popped) { C.popped = true; if (C.fx) popFx(FIG.x, FIG.z, C.fx, h + CHRH * 1.1); } return ['reach', Math.floor(e / 300) % 4, h]; }
+  return ['climb', Math.floor(e / 220) % 4, h * Math.max(0, 1 - (e - c) / (d - c))];
+};
+// die Leiter selbst: echtes 3D, vom Standplatz schräg an den Stamm gelehnt (Einheitslänge, wird gestreckt)
+const ladM = (() => {
+  const g = new THREE.Group(), m = new THREE.MeshLambertMaterial({ color: '#b88a52' }), m2 = new THREE.MeshLambertMaterial({ color: '#8a6638' });
+  [-0.12, 0.12].forEach((x) => { const r = new THREE.Mesh(new THREE.BoxGeometry(0.035, 1, 0.035), m); r.position.set(x, 0.5, 0); g.add(r); });
+  for (let k = 1; k < 8; k++) { const r = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.022, 0.022), m2); r.position.set(0, k / 8, 0); g.add(r); }
+  g.visible = false; scene.add(g); return g;
+})();
+const ladUp = new THREE.Vector3(0, 1, 0), ladV = new THREE.Vector3();
+// Leiter von C (Standplatz) bis C.top; die Figur steht beim Steigen auf der Leiter
+const ladderAt = (C) => {
+  ladM.visible = !!C; if (!C) return;
+  ladV.set(C.top[0] - C.x, C.top[1], C.top[2] - C.z); const L = ladV.length();
+  ladM.position.set(C.x, 0, C.z); ladM.quaternion.setFromUnitVectors(ladUp, ladV.normalize()); ladM.scale.set(1, L, 1);
+};
+const onLadder = (C, y) => { const k = Math.min(1, y / C.top[1]); return [C.x + (C.top[0] - C.x) * k, C.z + (C.top[2] - C.z) * k]; };
 // in jedem Bild: laufen, zur Pflanze drehen, Bild wählen
 const figTick = (t, dt) => {
   if (!isCozy()) { chr.visible = false; chrTool.visible = false; return; }
@@ -429,7 +507,7 @@ const figTick = (t, dt) => {
     if (q.stow) FIG.carry = null; // Werkzeug zurück an seinen Platz
     else if (q.dress != null) { FIG.jacket = q.dress; FIG.act = { pose: 'kneel', until: t + 700 }; }
     else if (q.fetch) { FIG.carry = q.fetch; sfx('clank'); if (q.target) { walkTo(q.target.x, q.target.z, q.target); FIG.queue = { pose: q.pose, line: q.line, fx: q.fx, what: q.what }; } }
-    else { FIG.act = { pose: q.pose, until: t + 2200 }; if (q.line) say(q.line); if (q.fx) popFx(FIG.x, FIG.z, q.fx); sfx(q.what, q.pose); } }
+    else startWork(q, t); }
   // fertig: das große Werkzeug nach ein paar Sekunden wieder wegbringen
   if (FIG.carry && !moving && !FIG.act && !FIG.queue && !FIG.mow && FIG.idle && t - FIG.idle > 5000 && st.speed < 1 && tourI < 0 && !(FIG.carry === 'schirm' && rainWear() === 'schirm')) { const at = toolSpot(FIG.carry); if (walkTo(at.x, at.z)) FIG.queue = { stow: true }; else FIG.carry = null; }
   else if (FIG.carry && st.speed >= 1 && !FIG.queue && !FIG.act) FIG.carry = null;
@@ -439,20 +517,24 @@ const figTick = (t, dt) => {
   if (st.lvl === 'garden' && !moving && !FIG.act && !FIG.queue && !FIG.ia && !FIG.mow && t - FIG.idle > 9000 + (FIG.x * 997 % 1) * 6000 && tourI < 0 && !dlg.open) { FIG.idle = t; const grow = cells.filter((c) => phaseOf(c, st.day)), c = grow.length ? grow[Math.floor(Math.random() * grow.length)] : null; if (c && figToCell(c)) FIG.slow = true; }
   // reife Pflanze vor sich: ab und zu etwas in den Korb
   if (!moving && !FIG.act && FIG.look && FIG.look.plan && t > FIG.ripeT) { FIG.ripeT = t + 6500; if (moodOf(FIG.look, st.day).k === 'ripe') { FIG.act = { pose: 'basket', until: t + 1700 }; } }
-  const act = FIG.act && t < FIG.act.until ? FIG.act.pose : null; if (FIG.act && !act) FIG.act = null;
+  const act = FIG.act && t < FIG.act.until ? FIG.act.pose : null; if (FIG.act && !act) { FIG.act = null; FIG.climb = null; }
   const ia = !moving && !act && FIG.ia ? idleFrame(t) : null; if (moving || act) FIG.ia = null;
   // im Stand: alle paar Sekunden Zwinkern; Atmen über die Höhe weiter unten
-  const pose = moving ? 'walk' : act || (ia ? ia[0] : 'idle'), f = moving ? Math.floor((t / (FIG.slow ? 190 : 130))) % 4 : ia ? ia[1] : 0;
+  let pose = moving ? 'walk' : act || (ia ? ia[0] : 'idle'), f = moving ? Math.floor((t / (FIG.slow ? 190 : 130))) % 4 : ia ? ia[1] : 0, lift = 0, back = FIG.back;
+  if (act && WORKF[act]) f = REDUCE ? 0 : Math.floor((t - FIG.act.t0) / WORKF[act]) % 4;
+  if (act === 'climb' && FIG.climb) [pose, f, lift] = climbAt(t - FIG.act.t0, FIG.climb), back = true;
   const blink = pose === 'idle' && !FIG.back && !REDUCE && t % 3900 < 140;
   const hold = FIG.carry === 'schirm' ? 'schirm' : FIG.carry === 'maeher' && (moving || FIG.mow) ? 'push' : '';
-  const tx = texChr(pose, f, FIG.back, blink, { jacket: FIG.jacket, hold }); if (chrM.map !== tx) { chrM.map = tx; chrM.needsUpdate = true; }
+  const tool = pose === 'dig' ? FIG.carry : pose === 'reach' && FIG.climb && FIG.climb.pick ? 'pick' : '';
+  const tx = texChr(pose, f, back, blink, { jacket: FIG.jacket, hold, tool }); if (chrM.map !== tx) { chrM.map = tx; chrM.needsUpdate = true; }
   const sc = CHRH * (st.lvl === 'garden' ? 1 : 1);
   const breathe = pose === 'idle' && !REDUCE ? 1 + 0.012 * Math.sin(t / 650) : 1;
   chr.scale.set(FIG.face * sc * CW / CH, breathe * sc / Math.max(0.5, Math.cos(st.el * Math.PI / 180)), 1);
-  chr.position.set(FIG.x, 0.004, FIG.z);
   const cd = camDir(st.az, st.el); chr.rotation.set(0, Math.atan2(cd.x, cd.z), 0);
+  if (lift && FIG.climb) { const [lx, lz] = onLadder(FIG.climb, lift); chr.position.set(lx + cd.x * 0.08, 0.004 + lift, lz + cd.z * 0.08); } else chr.position.set(FIG.x, 0.004, FIG.z);
   // getragenes oder abgestelltes Werkzeug: dieselbe Fläche wie die Figur, ein Hauch näher zur Kamera
-  const tk = FIG.carry && !(act === 'water' && FIG.carry === 'kanne') ? FIG.carry : null; chrTool.visible = !!tk;
+  const tk = FIG.carry && !(act === 'water' && FIG.carry === 'kanne') && act !== 'dig' && act !== 'rake' && !(act === 'climb' && FIG.climb) ? FIG.carry : null; chrTool.visible = !!tk;
+  ladderAt(act === 'climb' && FIG.climb ? FIG.climb : null);
   if (tk) { const tt = texTool(tk, moving || !act && (tk !== 'maeher' || FIG.mow) ? 'carry' : 'lean'); if (toolM.map !== tt) { toolM.map = tt; toolM.needsUpdate = true; } chrTool.scale.copy(chr.scale); chrTool.position.set(FIG.x + cd.x * 0.03, 0.004, FIG.z + cd.z * 0.03); chrTool.rotation.copy(chr.rotation); }
   // nach der gezeigten Arbeit zurück zur vorigen Ansicht
   if (camBack) { if (st.lvl !== 'garden') camBack = null; else if (!moving && !FIG.queue && !FIG.act && !anim) { if (!camBackT) camBackT = t + 900; else if (t > camBackT) { animTo(camBack, 700); camBack = null; camBackT = 0; } } else camBackT = 0; }

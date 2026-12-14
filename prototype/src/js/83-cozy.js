@@ -253,8 +253,8 @@ ACT.czYear = () => { holdTime(); newYear(); };
 // Gießen: gefragt wird, wenn der Regner zum ersten Mal gießen musste; derselbe Schalter wie „Automatisch gießen“ in der Planung
 const czWaterAsk = (dry) => modal('<div class="kicker">' + (dry ? 'Es ist trocken' : 'Gießen') + '</div><h2 id="dlgT">' + (dry ? 'Der Regner hat gerade die Beete gegossen' : 'Wer gießt?') + '</h2>' + (dry ? '<div class="note">Möchtest du lieber selbst gießen? Dann melden sich durstige Beete bei dir, und du ziehst die Gießkanne auf sie.</div>' : '') + '<div class="tourPick"><button data-w="self"><b>Ich gieße selbst</b><span>Durstige Beete melden sich. Regenwasser aus der Tonne geht zuerst.</span></button><button data-w="auto"><b>' + (dry ? 'Der Regner macht das' : 'Ein Regner') + '</b><span>Gießt von allein, wenn ein Beet zu trocken wird.</span></button></div><div class="note">Das lässt sich jederzeit unten im Garten umstellen.</div>', (el) => { el.querySelectorAll('[data-w]').forEach((b) => { b.onclick = () => { st.wAsk = 1; CMD.autoWater(b.dataset.w === 'auto'); dlg.close(); }; }); });
 // kleine Rückmeldung über der Figur: Herz, Tropfen, Korb
-const popFx = (x, z, html) => {
-  const [sx, sy] = proj(x, CHRH * 1.05 / Math.max(0.5, Math.cos(st.el * Math.PI / 180)), z); if (sx < 0 || sx > vp.w || sy < 0) return;
+const popFx = (x, z, html, h) => {
+  const [sx, sy] = proj(x, (h != null ? h : CHRH * 1.05) / Math.max(0.5, Math.cos(st.el * Math.PI / 180)), z); if (sx < 0 || sx > vp.w || sy < 0) return;
   const el = document.createElement('div'); el.className = 'fx'; el.innerHTML = html; el.style.left = sx + 'px'; el.style.top = sy + 'px'; $('#stage').appendChild(el); setTimeout(() => el.remove(), 1500);
 };
 // ---------- Vorspulen, bis etwas zu tun ist ----------

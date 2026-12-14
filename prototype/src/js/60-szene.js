@@ -46,22 +46,40 @@ const TREES3 = {};
 const UP = new THREE.Vector3(0, 1, 0);
 const stick = (m, from, dir, len, r) => { const o = new THREE.Mesh(unitCyl, m); o.position.copy(from); o.scale.set(r, len, r); o.quaternion.setFromUnitVectors(UP, dir.clone().normalize()); return o; };
 const gDir = (g) => { const a = g.a * Math.PI / 180, az = g.az * Math.PI / 180; return new THREE.Vector3(Math.sin(a) * Math.sin(az), Math.cos(a), -Math.sin(a) * Math.cos(az)); };
+// Kronen-Entwürfe (Roadmap Phase 5.2): kugel = bisher (eckige Kugeln); buschel = Blattkarten; blob = weiche Ballen; lowpoly = kleine Büschel, oben heller
+let CROWN = 'kugel';
+const leafTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+  const leaf = (x, y, a, l, col) => { g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = col; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(l * 0.45, -l * 0.28, l, 0); g.quadraticCurveTo(l * 0.45, l * 0.28, 0, 0); g.fill(); g.strokeStyle = 'rgba(40,70,30,0.35)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(2, 0); g.lineTo(l * 0.9, 0); g.stroke(); g.restore(); };
+  let r = 5; const rn = () => { r = (r * 16807) % 2147483647; return r / 2147483647; };
+  for (let k = 0; k < 16; k++) { const a = rn() * Math.PI * 2, d = 8 + rn() * 26; leaf(64 + Math.cos(a) * d * 0.6, 64 + Math.sin(a) * d * 0.6, a + (rn() - 0.5) * 0.8, 26 + rn() * 14, ['#ffffff', '#e4efd9', '#cddfbe', '#f2f7ec'][k % 4]); }
+  const t = new THREE.CanvasTexture(c); return t; })();
+const cardGeo = new THREE.PlaneGeometry(1, 1), softBall = new THREE.SphereGeometry(1, 14, 10), lowBall = new THREE.IcosahedronGeometry(1, 0), blosGeo = new THREE.SphereGeometry(1, 6, 4);
+const crownBall = (T, p, sz) => {
+  if (CROWN === 'kugel') { const m = new THREE.Mesh(unitBall, T.crownM); m.position.copy(p); m.scale.setScalar(sz); return m; }
+  const g = new THREE.Group(); g.position.copy(p); g.scale.setScalar(sz);
+  if (CROWN === 'buschel') { const core = new THREE.Mesh(lowBall, T.crownM); core.scale.setScalar(0.62); g.add(core); for (let k = 0; k < 34; k++) { const m = new THREE.Mesh(cardGeo, k % 3 ? T.cardM : T.cardL), th = rnd() * 6.28, ph = Math.acos(2 * rnd() - 1), rr = 0.45 + 0.45 * Math.cbrt(rnd()); m.position.set(Math.cos(th) * Math.sin(ph) * rr, Math.cos(ph) * rr * 0.85, Math.sin(th) * Math.sin(ph) * rr); m.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3); m.scale.setScalar(0.85 + rnd() * 0.45); g.add(m); } }
+  if (CROWN === 'blob') for (let k = 0; k < 4; k++) { const m = new THREE.Mesh(softBall, k === 3 ? T.lightM : T.softM), th = rnd() * 6.28; m.position.set(Math.cos(th) * 0.4 * rnd(), k === 3 ? 0.3 : (rnd() - 0.4) * 0.35, Math.sin(th) * 0.4 * rnd()); m.scale.setScalar(k === 3 ? 0.55 : 0.62 + rnd() * 0.18); g.add(m); }
+  if (CROWN === 'lowpoly') for (let k = 0; k < 6; k++) { const up = k >= 4, m = new THREE.Mesh(lowBall, up ? T.lightM : T.crownM), th = rnd() * 6.28, d = 0.25 + 0.4 * rnd(); m.position.set(Math.cos(th) * d, up ? 0.3 + 0.15 * rnd() : (rnd() - 0.5) * 0.5, Math.sin(th) * d); m.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3); m.scale.setScalar(up ? 0.45 : 0.5 + rnd() * 0.2); g.add(m); }
+  // Blüten: helle Tupfen außen an den Zweigspitzen
+  T.blos = T.blos || []; for (let k = 0; k < 22; k++) { const m = new THREE.Mesh(blosGeo, T.blosM), th = rnd() * 6.28, ph = 0.2 + rnd() * 1.7; m.position.set(Math.cos(th) * Math.sin(ph) * 0.97, Math.cos(ph) * 0.88, Math.sin(th) * Math.sin(ph) * 0.97); m.scale.setScalar(0.08 + rnd() * 0.04); m.visible = false; g.add(m); T.blos.push(m); }
+  return g;
+};
 const buildTree3 = (t, G) => {
   let T = TREES3[t.id];
-  if (!T) { T = TREES3[t.id] = { g: new THREE.Group(), barkM: lam(0x8a6a4e), wsM: lam(0x9c9a52), crownM: new THREE.MeshPhongMaterial({ color: 0x6e9e58, flatShading: true, shininess: 0, specular: 0x000000 }), fruitM: lam(0xd8402e), shadow: new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: 0x2a2620, transparent: true, opacity: 0.22, depthWrite: false })), key: '' }; T.shadow.rotation.x = -Math.PI / 2; T.shadow.position.y = 0.005; T.shadow.visible = false; scene.add(T.shadow); T.g.userData.tree = t.id; treesG.add(T.g); T.fade = 1; }
-  const ul = ulOf(t.art, t.ul), stem = ul.stem, key = JSON.stringify([G.map((g) => [Math.round(g.L * 20), Math.round(g.a / 3), Math.round(g.d * 10), Math.round(g.ws), g.az]), stem, t.s.age, ul.pfahl]);
+  if (!T) { T = TREES3[t.id] = { g: new THREE.Group(), barkM: lam(0x8a6a4e), wsM: lam(0x9c9a52), crownM: new THREE.MeshPhongMaterial({ color: 0x6e9e58, flatShading: true, shininess: 0, specular: 0x000000 }), cardM: new THREE.MeshLambertMaterial({ map: leafTex, alphaTest: 0.5, side: THREE.DoubleSide, color: 0x6e9e58 }), cardL: new THREE.MeshLambertMaterial({ map: leafTex, alphaTest: 0.5, side: THREE.DoubleSide, color: 0x86b46a }), softM: lam(0x6e9e58), lightM: new THREE.MeshPhongMaterial({ color: 0x86b46a, flatShading: true, shininess: 0, specular: 0x000000 }), blosM: lam(0xffffff), fruitM: lam(0xd8402e), shadow: new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: 0x2a2620, transparent: true, opacity: 0.22, depthWrite: false })), key: '' }; T.shadow.rotation.x = -Math.PI / 2; T.shadow.position.y = 0.005; T.shadow.visible = false; scene.add(T.shadow); T.g.userData.tree = t.id; treesG.add(T.g); T.fade = 1; }
+  const ul = ulOf(t.art, t.ul), stem = ul.stem, key = CROWN + JSON.stringify([G.map((g) => [Math.round(g.L * 20), Math.round(g.a / 3), Math.round(g.d * 10), Math.round(g.ws), g.az]), stem, t.s.age, ul.pfahl]);
   T.g.position.set(t.x, 0, t.z); T.t = t;
   if (key === T.key) return T; T.key = key;
   while (T.g.children.length) T.g.remove(T.g.children[0]);
   const age = t.s.age, rT = Math.min(0.16, 0.035 + 0.009 * age), base = new THREE.Vector3(0, stem, 0);
   T.g.add(stick(T.barkM, new THREE.Vector3(0, 0, 0), UP, stem + 0.12, rT));
-  T.balls = []; T.fruits = []; T.ws = [];
+  T.balls = []; T.fruits = []; T.ws = []; T.blos = [];
   seed = 97 + (+t.id.slice(1)) * 13;
   G.forEach((g, i) => {
     if (g.L <= 0.03) return; const dir = gDir(g), r = Math.max(0.012, rT * (i === 0 ? 0.7 : i === 4 ? 0.45 : 0.55) * Math.min(1, 0.4 + g.L));
     T.g.add(stick(T.barkM, base, dir, g.L, r));
     const sz = (0.16 + 0.2 * Math.min(1.6, g.d)) * Math.min(1, 0.45 + g.L / 1.4);
-    [0.55, 0.98].forEach((f, q) => { const m = new THREE.Mesh(unitBall, T.crownM), p = base.clone().add(dir.clone().multiplyScalar(g.L * f)); m.position.copy(p); m.scale.setScalar(sz * (q ? 1 : 1.12) * (i === 0 ? 0.9 : 1)); m.userData.s = m.scale.x; T.g.add(m); T.balls.push(m); });
+    [0.55, 0.98].forEach((f, q) => { const p = base.clone().add(dir.clone().multiplyScalar(g.L * f)), m = crownBall(T, p, sz * (q ? 1 : 1.12) * (i === 0 ? 0.9 : 1)); m.userData.s = m.scale.x; T.g.add(m); T.balls.push(m); });
     for (let k = 0; k < Math.min(Math.round(g.ws), 4); k++) { const p = base.clone().add(dir.clone().multiplyScalar(g.L * (0.35 + 0.15 * k))); const w = stick(T.wsM, p, new THREE.Vector3((rnd() - 0.5) * 0.15, 1, (rnd() - 0.5) * 0.15), 0.32 + 0.1 * (k % 2) + 0.04 * g.ws, 0.012); T.g.add(w); T.ws.push(w); }
   });
   if (age < 3 || ul.pfahl) { const p = stick(lam(0xb08a5c), new THREE.Vector3(0.09, 0, 0.04), UP, stem + 0.45, 0.018); T.g.add(p); }
@@ -79,7 +97,8 @@ const treeLook3 = (t, d) => {
   let col = '#6e9e58', sc = 0;
   if (q >= r.bloom - 3 && q <= r.bloom + 7 && r.grp.some((g) => g.surv > 0.05)) { col = lerpC('#9cbf6a', sp.blos, SS(r.bloom - 6, r.bloom - 1, q) * (1 - SS(r.bloom + 4, r.bloom + 8, q))); sc = Math.max(0.7, lf); }
   else if (lf > 0.01) { col = q < 200 ? lerpC('#a9cf7a', '#6e9e58', SS(r.bloom, r.bloom + 30, q)) : q > 280 ? lerpC('#cf9f45', '#bd7238', 1 - lf) : '#6e9e58'; if (r.scab[q] > 0.12 && q > 160) col = lerpC(col, '#7f7a3c', Math.min(0.6, r.scab[q])); sc = 0.55 + 0.45 * lf; }
-  T.crownM.color.set(col); T.balls.forEach((b) => { b.visible = sc > 0.01; b.scale.setScalar(b.userData.s * sc); });
+  T.crownM.color.set(col); T.cardM.color.set(col); T.softM.color.set(col); T.lightM.color.set(col).multiplyScalar(1.18); T.cardL.color.copy(T.lightM.color); T.balls.forEach((b) => { b.visible = sc > 0.01; b.scale.setScalar(b.userData.s * sc); });
+  if (CROWN !== 'kugel') { const bl = q >= r.bloom - 3 && q <= r.bloom + 8 && r.grp.some((g) => g.surv > 0.05); if (bl) { const k = 0.55 * SS(r.bloom - 6, r.bloom - 1, q) * (1 - SS(r.bloom + 4, r.bloom + 8, q)), c0 = lerpC('#9cbf6a', sp.blos, k * 0.35), c1 = lerpC('#b2d488', sp.blos, k * 0.5); [T.crownM, T.cardM, T.softM].forEach((m) => m.color.set(c0)); T.lightM.color.set(c1); T.cardL.color.set(c1); T.blosM.color.set(sp.blos); } T.blos.forEach((m) => { m.visible = bl; }); }
   // Früchte
   let n = 0, ripe = 0; r.grp.forEach((g) => { if (q < r.bloom + 25 || q > g.hw[1]) return; const left = 1 - cl01((q - g.hw[0]) / Math.max(1, g.hw[1] - g.hw[0])); n += g.n * left; ripe = Math.max(ripe, SS(g.hw[0] - 30, g.hw[0], q)); });
   const show = n > 0 ? Math.min(36, Math.max(1, Math.round(n > 36 ? 12 + Math.sqrt(n) : n))) : 0, grow = SS(r.bloom + 25, r.bloom + 25 + 0.7 * (r.grp[0].hw[0] - r.bloom - 25), q);
@@ -303,7 +322,7 @@ rebuildScene();
 // Ausblenden, zwei Gründe: fade = steht vor dem gewählten Beet (Beet- und Pflanzenansicht, sofort, fast ganz);
 // fw = verdeckt im Cozy-Modus Figur oder Katze (gleitet weich, nur halb: der Umriss bleibt zu sehen). Gezeigt wird das Kleinere.
 const FADEW = 0.4;
-const treeMats = (T) => [T.barkM, T.wsM, T.crownM, T.fruitM];
+const treeMats = (T) => [T.barkM, T.wsM, T.crownM, T.fruitM, T.cardM, T.cardL, T.softM, T.lightM, T.blosM];
 const showFade = (o, mats) => { const f = Math.min(o.fade, o.fw == null ? 1 : o.fw); if (f === o.shown) return; o.shown = f; const tr = f < 1; mats.forEach((m) => { m.opacity = f; m.depthWrite = f > 0.5; if (m.transparent !== tr) { m.transparent = tr; m.needsUpdate = true; } }); };
 // Auswahl hervorheben: ist ein Beet, ein Baum oder ein Ding im Garten gewählt (oder zeigt man in der Aufgabenliste darauf),
 // wird alles andere etwas blasser. Ziel: { b: Beet-ID } | { bs: [Beet-IDs] } | { tr: Baum-ID } | { x: 'tonne' | 'heap' | 'heap2' | 'shed' }
@@ -327,8 +346,9 @@ const fadeTick = (t, dt) => {
     fwT = t + 120;
     const dir = camDir(st.az, st.el), ps = (isCozy() ? threats() : []).map(([x, z, k]) => (k === 'fig' ? [new THREE.Vector3(x, CHRH * 0.55, z), 0.16] : [new THREE.Vector3(x, 0.12, z), 0.12]));
     const want = (c, r) => (ps.some(([p, m]) => hides(c, r, p, dir, m)) ? FADEW : 1);
+    const up = isCozy() && FIG.climb ? nearTree(FIG.climb.x, FIG.climb.z) : null; // auf der Leiter: die Figur steckt in der Krone
     Object.values(TREES3).forEach((T) => { const g = treeGeoAt(T.t, st.day), stem = Math.max(0.25, (g.cy - g.r) / 2);
-      T.fwT = Math.min(want(new THREE.Vector3(T.t.x, g.cy, T.t.z), g.r), want(new THREE.Vector3(T.t.x, stem, T.t.z), 0.1)); });
+      T.fwT = T.t === up ? FADEW : Math.min(want(new THREE.Vector3(T.t.x, g.cy, T.t.z), g.r), want(new THREE.Vector3(T.t.x, stem, T.t.z), 0.1)); });
     FADERS.forEach((F) => { F.fwT = want(F.c, F.r); });
   }
   const k = REDUCE ? 1 : Math.min(1, dt * 5);
