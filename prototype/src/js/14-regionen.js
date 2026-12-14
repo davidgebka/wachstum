@@ -2,7 +2,10 @@
 // Alles, was an einer Gegend hängt, steht in einem Datenpaket je Region (15-region-<schlüssel>.js). Kulturen und Tiere lesen
 // nur vom aktiven Paket (REG, 15-region.js). Welche Region aktiv ist, steht im Profil (12-profil.js); jeder Standort in LOCS
 // gehört zu genau einer Region. Eine Region wechseln heißt: Profil speichern und die Seite neu laden.
-// Pflichtfelder eines Pakets: n (Name), loc0 (Standort des Standardgartens), win (Saatfenster), birds (Vögel).
+// Pflichtfelder eines Pakets: n (Name), loc0 (Standort des Standardgartens), win (Saatfenster), birds (Vögel, je Art mit ro = Rollen).
+// Weitere Felder (R6): cats (Katzen der Nachbarschaft; ohne Eintrag kommt nur Mimi), fauna (Wildtiere nach Rolle, z. B. schnecke).
+// Vorgesehen, noch von keinem Paket genutzt: guests (wilde Gäste mit Schaden und Gegenmaßnahme, z. B. Japanmakak: holt Obst und
+// Gemüse, Gegenmaßnahme Netz oder Zaun; wie die Katzen kein Haustier) und pests (Schädlinge mit Saison, heute fest in 40-simulation.js).
 
 const regMon = (on, v, off) => Array.from({ length: 12 }, (_, m) => (on.includes(m + 1) ? v : off || 0));
 const regYr = (s, w) => regMon([1, 2, 3, 11, 12], w, s); // Sommerwert s, Winterwert w (November bis März)

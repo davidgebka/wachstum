@@ -49,11 +49,11 @@ const czStage = (c, d) => { const p = phaseOf(c, d), nx = c.plan.find((q) => q.a
 const listK = (ks) => (ks.length < 2 ? ks.join('') : ks.slice(0, -1).join(', ') + ' und ' + ks[ks.length - 1]);
 // ---------- Aufgaben ----------
 // Alle Aufgaben des Modells (dieselben wie in der Planung) plus „reif zum Einsammeln“; jede bekommt eine Handlung der Figur
-const CZT = { comp: 'hat Hunger: Kompost geben', water: 'ist durstig: gießen', leaf: 'kranke Blätter abzupfen', slug: 'Schnecken absammeln', fleece: 'Frost droht: Vlies auflegen', spray: 'Blattläuse abspritzen', poop: 'hatte Besuch: Katzenhaufen wegräumen', cover: 'für den Winter mit Laub abdecken' };
+const CZT = { comp: 'hat Hunger: Kompost geben', water: 'ist durstig: gießen', leaf: 'kranke Blätter abzupfen', slug: 'Schnecken absammeln', fleece: 'Frost droht: Vlies auflegen', tie: 'Sturm kommt: anbinden', spray: 'Blattläuse abspritzen', poop: 'hatte Besuch: Katzenhaufen wegräumen', cover: 'für den Winter mit Laub abdecken' };
 // Baumaufgaben: act 'T:Art:…', tr: Baum
 const TMOODK = { cut: 'dense', thin: 'heavy', waterT: 'dry', fleeceT: 'cold', rake: 'sick', monilia: 'sick', hotel: 'bloom' };
 const treeTask = (t) => t.act && t.act.slice(0, 2) === 'T:';
-const MODEL_ACTS = ['comp', 'water', 'leaf', 'slug', 'fleece', 'spray', 'turn', 'poop', 'cover', 'empty', 'mend'];
+const MODEL_ACTS = ['comp', 'water', 'leaf', 'slug', 'fleece', 'tie', 'spray', 'turn', 'poop', 'cover', 'empty', 'mend'];
 const czTaskOf = (t) => {
   const o = Object.assign({}, t), bn = t.b >= 0 && BEDS[t.b] ? 'Beet ' + BEDS[t.b].id : '';
   if (treeTask(t)) return Object.assign(o, { line: czTreeLine(t), icon: TMOODK[t.act.split(':')[1]] || 'ok', btn: 'Machen', sig: 'T|' + t.tr + '|' + t.act, w: 3 });
@@ -62,7 +62,7 @@ const czTaskOf = (t) => {
   if (o.act === 'cover' && t.bs && t.bs.length > 1) o.line = 'Beet ' + t.bs.join(', ') + ' für den Winter mit Laub abdecken';
   if (o.act === 'empty') o.line = 'Regentonne vor dem Frost leeren'; if (o.act === 'mend') o.line = 'Regentonne hat einen Riss: flicken';
   if (!o.line) o.line = o.act === 'turn' ? 'Komposthaufen umsetzen' : CZT[o.act] ? bn + ' ' + CZT[o.act] : o.act === 'follow' ? bn + ': Platz frei, etwas Neues säen' : o.act === 'pile' ? 'Laubhaufen für den Igel anlegen' : o.act === 'nest' ? 'Nistkasten für Meisen aufhängen' : (bn ? bn + ': ' : t.pre ? 'Fensterbank: ' : '') + t.t.replace(/: .*$/, '');
-  o.icon = { comp: 'hungry', water: 'dry', leaf: 'sick', slug: 'hurt', fleece: 'cold', spray: 'aphid', poop: 'heal', cover: 'cold', empty: 'cold', mend: 'heal' }[o.act] || (o.act === 'follow' || t.pre || /säen|pflanzen|legen|stecken/.test(t.t) ? 'young' : 'ok');
+  o.icon = { comp: 'hungry', water: 'dry', leaf: 'sick', slug: 'hurt', fleece: 'cold', tie: 'cold', spray: 'aphid', poop: 'heal', cover: 'cold', empty: 'cold', mend: 'heal' }[o.act] || (o.act === 'follow' || t.pre || /säen|pflanzen|legen|stecken/.test(t.t) ? 'young' : 'ok');
   o.btn = o.act === 'follow' ? 'Säen' : o.act || !t.n ? 'Machen' : 'Gut';
   o.sig = (t.b >= 0 ? t.b : '-') + '|' + (o.act || t.t.slice(0, 40));
   o.w = (t.act && t.n ? 4 : 0) + (t.n ? 2 : 0) + (o.act ? 1 : 0);
@@ -146,6 +146,7 @@ const czBed = (c, d) => {
   let acts = '';
   if (grow) acts += btn('water', watered ? 'Gegossen' : 'Gießen', '#3f7fae', watered, false, watered ? '' : SIM.tank[dd] > 10 ? 'aus der Regentonne' : 'Leitungswasser');
   acts += btn('comp', comp ? 'Kompost liegt' : 'Kompost', '#8a6a3c', comp, !comp && hl < cn, comp ? '' : hl < cn ? 'Haufen ist leer' : Math.floor(hl / cn) >= 6 ? 'aus dem Haufen' : 'reicht noch für ' + Math.floor(hl / cn) + '×');
+  if (stormAhead(b, d) || tieOnAt(b, d)) acts += btn('tie', tieOnAt(b, d) ? 'Angebunden' : 'Anbinden', '#6f8aa0', tieOnAt(b, d));
   if (frostAhead(b, d) || fleeceOnAt(b, d)) acts += btn('fleece', fleeceOnAt(b, d) ? 'Vlies liegt' : 'Vlies', '#6f8aa0', fleeceOnAt(b, d));
   if (sick) acts += btn('leaf', 'Blätter abzupfen', '#8a6a3c');
   if (b._ap && b._ap[dd] > 0.2) acts += btn('spray', 'Läuse abspritzen', '#3f7fae');
@@ -208,10 +209,10 @@ const seedSheet = () => {
 const czPanel = (d) => (st.lvl === 'garden' ? czGarden(d) : czBed(cells[st.sel], d));
 // ---------- Handlungen: erst die Wirkung über CMD (wie im Planungsmodus), dann zeigt die Figur die Arbeit ----------
 ACT.czLupe = () => { st.lupe = !st.lupe; renderPanel(); };
-const POSE = { net: 'kneel', cover: 'kneel', empty: 'kneel', mend: 'kneel', poop: 'kneel', twigs: 'kneel', nest: 'kneel', water: 'water', spray: 'water', comp: 'kneel', leaf: 'kneel', slug: 'kneel', fleece: 'kneel', turn: 'kneel', roof: 'kneel', cut: 'kneel', plant: 'kneel', clear: 'kneel', harvest: 'basket', pile: 'kneel' };
-const LINE = lineSet('', ['net', 'cover', 'empty', 'mend', 'poop', 'twigs', 'nest', 'water', 'spray', 'comp', 'leaf', 'slug', 'fleece', 'turn', 'roof', 'cut', 'plant', 'clear', 'pile']);
+const POSE = { net: 'kneel', cover: 'kneel', empty: 'kneel', mend: 'kneel', poop: 'kneel', twigs: 'kneel', nest: 'kneel', water: 'water', spray: 'water', comp: 'kneel', leaf: 'kneel', slug: 'kneel', fleece: 'kneel', tie: 'kneel', turn: 'kneel', roof: 'kneel', cut: 'kneel', plant: 'kneel', clear: 'kneel', harvest: 'basket', pile: 'kneel' };
+const LINE = lineSet('', ['net', 'cover', 'empty', 'mend', 'poop', 'twigs', 'nest', 'water', 'spray', 'comp', 'leaf', 'slug', 'fleece', 'tie', 'turn', 'roof', 'cut', 'plant', 'clear', 'pile']);
 const heart = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 21l-8.2-8a5 5 0 0 1 8.2-6 5 5 0 0 1 8.2 6z" fill="#e0603f"/></svg>', drop = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 2.5c3.6 5 6 8.2 6 11.5a6 6 0 0 1-12 0c0-3.3 2.4-6.5 6-11.5z" fill="#3f7fae"/></svg>', sprout = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 22v-9" stroke="#4f8a3e" stroke-width="2.4" stroke-linecap="round"/><path d="M12 14c-5 0-7.5-2.6-7.5-7 4.8 0 7.5 2.6 7.5 7zM12 12c0-4.2 2.4-6.6 7-6.6 0 4.2-2.4 6.6-7 6.6z" fill="#7fae6a"/></svg>';
-const FX = { net: heart, cover: heart, empty: heart, mend: heart, poop: heart, twigs: heart, nest: heart, water: drop, spray: drop, comp: heart, leaf: heart, slug: heart, fleece: heart, cut: heart, plant: sprout, pile: heart, turn: heart };
+const FX = { net: heart, cover: heart, empty: heart, mend: heart, poop: heart, twigs: heart, nest: heart, water: drop, spray: drop, comp: heart, leaf: heart, slug: heart, fleece: heart, tie: heart, cut: heart, plant: sprout, pile: heart, turn: heart };
 const bedSpot = (b) => ({ x: b.x, z: b.z });
 const heapSpot = () => ({ x: GARD.heap.x, z: GARD.heap.z });
 const shedSpot = () => ({ x: SHED.x - 0.18 * SHED.w, z: SHED.z + SHED.d / 2 + 0.5 });

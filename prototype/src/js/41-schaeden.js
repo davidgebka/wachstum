@@ -4,12 +4,8 @@
 
 // Nachbarskatzen: wer an einem Besuchstag kommt, hängt fest an Tag und Jahr (wie das Wetter). Der Charakter ändert,
 // wie gern sie scharrt, wie sie auf Streicheln, Rufen und Verscheuchen reagiert. Die getigerte Mimi kommt am häufigsten.
-const CATS = [
-  { id: 'mimi', n: 'Mimi', fell: 'getigert', ch: 'verschmust', dig: 1, p: 40, t: 'Mimi ist verschmust. Sie lässt sich gern kraulen und kommt, wenn man sie ruft.' },
-  { id: 'luna', n: 'Luna', fell: 'grau', ch: 'Jägerin', dig: 0.8, p: 25, t: 'Luna ist eine Jägerin. Sie lauert den Vögeln auf, die fliegen aber rechtzeitig weg. Streicheln mag sie nur kurz.' },
-  { id: 'karlo', n: 'Karlo', fell: 'schwarz', ch: 'scheu', dig: 0.6, p: 20, t: 'Karlo ist scheu. Kommt die Figur zu nah, verschwindet er unter der Hecke.' },
-  { id: 'paula', n: 'Paula', fell: 'dreifarbig', ch: 'neugierig', dig: 1.3, p: 15, t: 'Paula ist neugierig und verspielt. Frisch gesäte Erde findet sie besonders spannend.' }
-];
+// Die Liste kommt aus dem Regionen-Paket (REG.cats); ohne Eintrag besucht nur Mimi den Garten.
+const CATS = REG.cats || [{ id: 'mimi', n: 'Mimi', fell: 'getigert', ch: 'verschmust', dig: 1, p: 100, t: 'Mimi ist verschmust. Sie lässt sich gern kraulen und kommt, wenn man sie ruft.' }];
 const catWho = (d) => { const h = ((Math.floor(d) * 2654435761 + st.year * 97) >>> 0) % 100; let s = 0; return CATS.find((c) => (s += c.p) > h) || CATS[0]; };
 
 // Hund: gehört zum eigenen Haushalt (GARD.dog, im Charaktermenü). Katzen meiden Gärten mit Hund: sie scharren seltener.
@@ -32,7 +28,7 @@ const dogDigs = () => {
   return dogDays().dig.map((e) => { const cand = cells.filter((c) => phaseOf(c, e.d) && !c.b.twigs); if (!cand.length) return null; const c = cand[Math.floor(e.pick * cand.length)]; return { d: e.d, k: c.k, b: c.b.id }; }).filter(Boolean);
 };
 
-// Vogelfraß: Amseln an reifen Erdbeeren, Stare an Kirschen. Ohne Schutz holen sie im Hausgarten grob ein Viertel
+// Vogelfraß (Rolle beere): Amseln an reifen Erdbeeren, Stare an Kirschen. Ohne Schutz holen sie im Hausgarten grob ein Viertel
 // der Erdbeeren und ein Drittel der Kirschen (Größenordnung aus Gartenratgebern, noch zu prüfen).
 // Ein Netz hält bis auf wenige Prozent ab. Eine Vogelscheuche wirkt anfangs deutlich, aber Vögel gewöhnen sich:
 // nach etwa zwei Wochen ist die Wirkung halbiert (Gewöhnung an Scheuchen ist in Versuchen gut belegt). Umsetzen frischt sie auf.

@@ -55,7 +55,7 @@ const hedgeHit = (HS, px, py, pz, ex, ey, ez) => {
 };
 const hedgeSig = () => (GARD.hedges || []).map((H) => H.s + H.k + ':' + LDAYS.map((d) => (hedgeH(H, st.year, d) * (hedgeLeaf(H, d) > 0.4 ? 1 : 0)).toFixed(1)).join(',')).join(';');
 // Vögel: Hecken bieten Nistplätze, Beeren im Herbst ziehen Drosseln, Stare, Gimpel und Grasmücken an
-const HEDGEBIRD = ['moench', 'gimpel', 'gruenfink', 'rotk', 'buchfink', 'stieglitz'], BERRYBIRD = ['star', 'moench', 'gimpel', 'amsel'];
+const HEDGEBIRD = ['moench', 'gimpel', 'gruenfink', 'rotk', 'buchfink', 'stieglitz'], BERRYBIRD = REG.birds.filter((b) => hasRole(b, 'beere')).map((b) => b.k);
 const hedgeBirds = (k, d) => {
   let f = 1; (GARD.hedges || []).forEach((H) => { const h = hedgeH(H, st.year, d); if (h < 1) return; const K = HEDGE[H.k];
     if (HEDGEBIRD.includes(k)) f = Math.max(f, 1.5);

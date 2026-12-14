@@ -381,8 +381,9 @@ const popAt = (x, y, z, html) => { const [sx, sy] = proj(x, y, z); if (sx < 0 ||
 // Dazu kommen Gäste des Tages aus dem Regionen-Paket: je nach Monat und Zufall, mit vollem Futterhaus mehr Körnerfresser.
 // Sitzvögel bleiben meist auf Zweigen und am Futterhaus, Spechte und Kleiber klettern am Stamm.
 const mkBird = (k, guest) => ({ k, guest, m: mkFlat(BIRD[k].w, BIRD[k].w * 40 / 48), x: 0, y: 0, z: 0, st: 'off', t0: 0, next: 0, fl: null, pose: 'stand', on: false });
-const REGULAR = ['amsel', 'rotk', 'meise'];
-const BIRDS = [mkBird('amsel'), mkBird('amsel'), mkBird('rotk'), mkBird('meise'), mkBird('meise')].concat([0, 1, 2, 3, 4].map((i) => mkBird('spatz', i)));
+// Rollen: KW = sucht im Rasen nach Würmern (Süddeutschland: Amsel), KL = frisst Läuse und nimmt den Nistkasten (Kohlmeise)
+const KW = roleKey('wurm'), KL = roleKey('laus'), REGULAR = [KW, 'rotk', KL];
+const BIRDS = [mkBird(KW), mkBird(KW), mkBird('rotk'), mkBird(KL), mkBird(KL)].concat([0, 1, 2, 3, 4].map((i) => mkBird('spatz', i)));
 // fester Zufall je Jahr und Tag: wer kommt, bleibt beim Neuladen gleich
 let guestKey = '', guestList = [];
 const guestsOf = (d) => {
@@ -420,8 +421,8 @@ const birdActive = (B, d, dd) => {
     if (k !== B.k) { B.k = k; B.m.userData.w = BIRD[k].w; B.m.userData.h = BIRD[k].w * 40 / 48; B.st = 'off'; B.fl = null; B.hop = null; }
     return true;
   }
-  if (B.k === 'meise') { const i = BIRDS.indexOf(B) - 3; return titsOn() ? true : (d < seas('meiseVon') || d > seas('meiseBis')) && i === 0; }
-  if (B.k === 'amsel') return BIRDS.indexOf(B) === 0 || (d > seas('amselVon') && d < seas('amselBis'));
+  if (B.k === KL) { const i = BIRDS.indexOf(B) - 3; return titsOn() ? true : (d < seas('meiseVon') || d > seas('meiseBis')) && i === 0; }
+  if (B.k === KW) return BIRDS.indexOf(B) === 0 || (d > seas('amselVon') && d < seas('amselBis'));
   return true;
 };
 let robinT = 0;
@@ -437,7 +438,7 @@ const animBird = (B, t, dt, d, dd) => {
     B.x = nx; B.z = nz; B.y = B.fl.y0 + (B.fl.y1 - B.fl.y0) * e + Math.sin(u * Math.PI) * 0.4;
     tex = 'fly' + (Math.floor(t / 85) % 2);
     if (u >= 1) { const f = B.fl.then; B.fl = null; B.st = 'ground'; B.t0 = t; B.next = t + 400; if (f) f(t); }
-  } else if (B.k === 'meise' && titsOn() && d >= seas('brutVon') && d <= seas('brutBis')) {
+  } else if (B.k === KL && titsOn() && d >= seas('brutVon') && d <= seas('brutBis')) {
     // Brutzeit: Nistkasten → Pflanze → Nistkasten, im Kasten kurz verschwinden
     if (B.st === 'inbox') { B.m.visible = false; if (t > B.next) { [B.x, B.y, B.z] = [NEST.x, NEST.y, NEST.z]; const gc = cells.filter((c) => c.show && c.look && heightOf(c.look) > 0.1); const c = gc.length ? gc[Math.floor(frnd() * gc.length)] : null; if (c) flyTo(B, t, c.x + (frnd() - 0.5) * 0.1, c.b.h + heightOf(c.look) * 0.85, c.z + (frnd() - 0.5) * 0.1, (tt) => { B.st = 'forage'; B.t0 = tt; B.next = tt + 1800 + frnd() * 1800; }); } return; }
     if (B.st === 'forage') { tex = 'peck' + (Math.floor(t / 260) % 2); if (t > B.next) flyTo(B, t, NEST.x, NEST.y, NEST.z, (tt) => { B.st = 'inbox'; B.next = tt + 1200 + frnd() * 1500; }); }
@@ -463,7 +464,7 @@ const animBird = (B, t, dt, d, dd) => {
         if (gi >= 0 && GRID.free[gi]) { B.hop = { t0: t, x0: B.x, z0: B.z, x1: nx, z1: nz }; faceTo(B.m, nx - B.x, nz - B.z); }
         B.next = t + 300 + frnd() * 700;
       } else if (r < 0.8) { B.peck = t + 400 + frnd() * 700; B.next = B.peck + 200; }
-      else if ((r < 0.86 || birdWo(B.k) !== 'boden') && B.k !== 'meise') perchGo(B, t, () => 3000 + frnd() * 8000);
+      else if ((r < 0.86 || birdWo(B.k) !== 'boden') && B.k !== KL) perchGo(B, t, () => 3000 + frnd() * 8000);
       else B.next = t + 800 + frnd() * 1600;
     }
     if (B.hop) { const u = Math.min(1, (t - B.hop.t0) / 220); B.x = B.hop.x0 + (B.hop.x1 - B.hop.x0) * u; B.z = B.hop.z0 + (B.hop.z1 - B.hop.z0) * u; B.y = Math.sin(u * Math.PI) * 0.04; if (u >= 1) { B.hop = null; B.y = 0; } }
@@ -589,14 +590,14 @@ const updTip = (t) => {
   if (sx < 0 || sx > vp.w || sy < 0 || sy > vp.h) { tipEl.hidden = true; return; }
   tipEl.hidden = false; tipEl.style.left = Math.max(110, Math.min(vp.w - 110, sx)) + 'px'; tipEl.style.top = sy + 'px';
 };
-const birdLine = (B) => (!REGULAR.includes(B.k) ? (birdOf(B.k) || {}).t || '' : B.k === 'amsel' ? (wormAt.length ? 'Eine Amsel. Nach Regen kommen die Regenwürmer hoch, da lohnt sich das Suchen.' : 'Eine Amsel sucht im Rasen nach Würmern und Larven.')
+const birdLine = (B) => (!REGULAR.includes(B.k) ? (birdOf(B.k) || {}).t || '' : B.k === KW ? (wormAt.length ? 'Eine ' + roleName('wurm') + '. Nach Regen kommen die Regenwürmer hoch, da lohnt sich das Suchen.' : 'Eine ' + roleName('wurm') + ' sucht im Rasen nach Würmern und Larven.')
   : B.k === 'rotk' ? 'Ein Rotkehlchen. Es kommt gern, wenn jemand gräbt: Dann springen Würmer und Käfer heraus.'
-  : titsOn() && st.day >= seas('brutVon') && st.day <= seas('brutBis') ? 'Eine Kohlmeise füttert ihre Jungen im Nistkasten, viele hundert Mal am Tag, auch mit Blattläusen und Raupen.' : 'Eine Kohlmeise. Mit einem Nistkasten bleibt sie zum Brüten.');
+  : titsOn() && st.day >= seas('brutVon') && st.day <= seas('brutBis') ? 'Eine ' + roleName('laus') + ' füttert ihre Jungen im Nistkasten, viele hundert Mal am Tag, auch mit Blattläusen und Raupen.' : 'Eine ' + roleName('laus') + '. Mit einem Nistkasten bleibt sie zum Brüten.');
 const tapList = () => {
   const o = [], d = Math.floor(st.day), dd = dI(d);
   if (CAT.m.visible) o.push([CAT.m, 0.2, 0.28, () => { objOpen('cat', CAT.m); return ''; }]);
   if (DOG.m.visible) o.push([DOG.m, 0.18, 0.32, () => { objOpen('dog', DOG.m); return ''; }]);
-  if (hog.visible) o.push([hog, 0.08, 0.22, () => { hogBall = performance.now() + 3500; return 'Der Igel rollt sich ein. Nachts frisst er Schnecken; im Laubhaufen überwintert er.'; }]);
+  if (hog.visible) o.push([hog, 0.08, 0.22, () => { hogBall = performance.now() + 3500; return fauna('schnecke').t; }]);
   BIRDS.forEach((B) => { if (B.m.visible) o.push([B.m, 0.06, Math.max(0.12, BIRD[B.k].w * 0.6), () => sawBird(B.k, birdLine(B))]); });
   SWAL.forEach((S) => { if (S.m.visible) o.push([S.m, 0.05, 0.14, () => sawBird(S.k, S.k !== 'rauchschw' ? birdOf(S.k).t : swalLow(dd) ? 'Schwalben fliegen tief: Morgen regnet es. Die Insekten, die sie jagen, fliegen vor Regen niedrig.' : 'Schwalben jagen hoch oben Mücken. Das Wetter bleibt schön.')]); });
   if (feeder.visible) o.push([feeder, 0.05, 0.25, () => feederTap(d)]);

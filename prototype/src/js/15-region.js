@@ -4,3 +4,15 @@ const REGK = REGIONS[PROFILE.reg] ? PROFILE.reg : 'sued', REG = REGIONS[REGK];
 const birdOf = (k) => REG.birds.find((b) => b.k === k);
 // Monat (0–11) zu einem Tag im Jahr
 const monthOf = (d) => Math.min(11, Math.floor((Math.max(1, d) - 1) / 30.5));
+// Rollen statt Arten (R6): die Logik fragt „wer frisst Läuse?“ und das Paket antwortet. Fehlt die Rolle im Paket, gelten die
+// früheren Arten (amsel, meise), damit nie ein Vogel ohne Zeichnung gesucht wird.
+const roleBird = (r) => REG.birds.find((b) => (b.ro || []).includes(r));
+const hasRole = (B, r) => { const b = typeof B === 'string' ? birdOf(B) : B && birdOf(B.k); return !!(b && (b.ro || []).includes(r)); };
+const ROLE0 = { wurm: 'amsel', laus: 'meise' };
+const roleKey = (r) => (roleBird(r) || { k: ROLE0[r] }).k;
+const roleName = (r) => (roleBird(r) || { n: 'Vogel' }).n;
+const rolePl = (r) => { const b = roleBird(r); return b ? b.pl || b.n : 'Vögel'; };
+const rolePls = (r, n) => REG.birds.filter((b) => (b.ro || []).includes(r)).slice(0, n).map((b) => b.pl || b.n).join(' und ');
+// Wildtier einer Rolle (Paket-Feld fauna); ohne Eintrag der Igel von heute
+const FAUNA0 = { schnecke: { k: 'igel', n: 'Igel', pl: 'Igel', a: 'Ein', d: 'Der', t: 'Der Igel rollt sich ein. Nachts frisst er Schnecken; im Laubhaufen überwintert er.' } };
+const fauna = (r) => (REG.fauna && REG.fauna[r]) || FAUNA0[r];

@@ -53,6 +53,15 @@ window.__api = {
   },
   // Hitzestress (R4): Tomaten mit und ohne Hitzeschwelle an einem Standort
   hitze: (loc, y) => { let n = 0; const w = genWX(y, loc); for (let d = 1; d <= 365; d++) if (w.tmax[d] > HEAT.T) n++; const mit = window.__api.yieldAt(loc, y).T, h = HEAT.T; HEAT.T = 99; const ohne = window.__api.yieldAt(loc, y).T; HEAT.T = h; return { tage: n, mit, ohne }; },
+  // Rollen und Sturm (R6): Rollen im Paket; Sturmtage eines Jahres; Tomatenertrag mit und ohne Anbinden aller Beete am Tag vor dem Sturm
+  rollen: () => ({ laus: roleKey('laus'), wurm: roleKey('wurm'), beere: REG.birds.filter((b) => hasRole(b, 'beere')).map((b) => b.k), kohl: !!roleBird('kohl'), nektar: !!roleBird('nektar'), fauna: fauna('schnecke').k, katzen: CATS.map((c) => c.id) }),
+  sturmTage: (loc, y) => { const w = genWX(y, loc), o = []; for (let d = 1; d <= 365; d++) if (w.storm && w.storm[d]) o.push(d); return o; },
+  sturmErtrag: (loc, y, tie) => {
+    const o0 = GARD.loc, y0 = st.year, a0 = ACTS.slice(); GARD.loc = loc; st.year = y; WX = genWX(y, loc);
+    if (tie) { const sd = []; for (let d = 1; d <= 365; d++) if (WX.storm && WX.storm[d]) sd.push(d); BEDS.forEach((b) => sd.forEach((d) => ACTS.push({ t: 'tie', b: b.id, d: Math.max(1, d - 1), y }))); }
+    runSim(); let t = 0; cells.forEach((c) => c.plan.forEach((p, i) => { if (p.k === 'T') t += YLD.T * c.yf[i]; }));
+    ACTS = a0; GARD.loc = o0; st.year = y0; WX = genWX(y0, o0); runSim(); return { T: t };
+  },
   ulmMonat: (on) => { tRef(1); LOCS.ulm.clim = on ? KLIMA.ulm : undefined; WX = genWX(st.year, GARD.loc); runSim(); },
   vergleich: () => {
     const r2 = (v) => Math.round(v * 100) / 100, o0 = GARD.loc, y0 = st.year, out = {};

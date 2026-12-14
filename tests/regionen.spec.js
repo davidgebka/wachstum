@@ -154,3 +154,32 @@ test('Jahreszeiten: Ulm liefert die alten Zahlen, Genua und Tokio haben frühere
   }
   expect(errors).toEqual([]);
 });
+
+// R6 (Teil 1): Rollen statt Arten, Katzen und Wildtiere aus dem Paket, Sturmschaden
+test('Rollen: im Paket Süddeutschland sind die Rollen besetzt, Katzen und Igel kommen aus dem Paket', async ({ page }) => {
+  const errors = await open(page);
+  const r = await page.evaluate(() => window.__api.rollen());
+  expect(r.laus).toBe('meise');
+  expect(r.wurm).toBe('amsel');
+  expect(r.beere).toEqual(expect.arrayContaining(['amsel', 'star']));
+  expect(r.kohl).toBe(false);
+  expect(r.nektar).toBe(false);
+  expect(r.fauna).toBe('igel');
+  expect(r.katzen).toEqual(['mimi', 'luna', 'karlo', 'paula']);
+  expect(errors).toEqual([]);
+});
+
+test('Sturm: in Tokio kostet ein Sturm Tomaten, Anbinden schützt, in Ulm gibt es keine Sturmtage', async ({ page }) => {
+  const errors = await open(page);
+  const u = await page.evaluate(() => window.__api.sturmTage('ulm', 2026));
+  expect(u).toEqual([]);
+  // zehn Jahre in Tokio: Anbinden schadet nie, und in mindestens einem Jahr mit Sturm im Tomatenbeet bleibt mehr Ertrag
+  const r = await page.evaluate(() => { const a = window.__api, o = []; for (let y = 2026; y < 2036; y++) if (a.sturmTage('tokio', y).length) o.push([a.sturmErtrag('tokio', y, false).T, a.sturmErtrag('tokio', y, true).T]); return o; });
+  expect(r.length).toBeGreaterThan(0);
+  r.forEach(([ohne, an]) => expect(ohne).toBeLessThanOrEqual(an + 1e-9));
+  expect(r.some(([ohne, an]) => ohne < an * 0.95)).toBe(true);
+  // Ulm: nie ein Unterschied durch Anbinden
+  const um = await page.evaluate(() => { const a = window.__api; return [a.sturmErtrag('ulm', 2026, false).T, a.sturmErtrag('ulm', 2026, true).T]; });
+  expect(um[0]).toBe(um[1]);
+  expect(errors).toEqual([]);
+});
