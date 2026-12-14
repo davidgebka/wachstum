@@ -116,3 +116,16 @@ test('Klima: Ulm aus Monatswerten bringt Erträge in denselben Spannen wie die K
   n.forEach((h) => Object.values(h).forEach((v) => expect(Number.isFinite(v)).toBe(true)));
   expect(errors).toEqual([]);
 });
+
+// R4a: Hitzestress und Frostgrenze aus dem Klima
+test('Hitze: an heißen Tagen in Japan fallen Tomatenblüten ab, Süddeutschland bleibt unberührt', async ({ page }) => {
+  const errors = await open(page);
+  const r = await page.evaluate(() => { const o = []; for (let y = 2026; y <= 2035; y++) o.push(window.__api.hitze('kyoto', y)); return o; });
+  const heiss = r.filter((x) => x.tage > 0);
+  expect(heiss.length).toBeGreaterThan(0);
+  heiss.forEach((x) => expect(x.mit).toBeLessThanOrEqual(x.ohne));
+  expect(heiss.some((x) => x.mit < x.ohne)).toBe(true);
+  const u = await page.evaluate(() => window.__api.hitze('ulm', 2026));
+  expect(u.mit).toBe(u.ohne);
+  expect(errors).toEqual([]);
+});

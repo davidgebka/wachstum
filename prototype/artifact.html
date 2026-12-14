@@ -1513,13 +1513,22 @@ const tRef = (d) => {
   }
   return TREF[Math.max(1, Math.min(366, Math.round(d)))];
 };
-const autumnFrost = () => { if (WX._af == null) { WX._af = 367; for (let d = 245; d <= 366; d++) if (WX.tmin[d] <= -1) { WX._af = d; break; } } return WX._af; };
+// Grenze zwischen Spät- und Frühfrost (R4): Mitte des wärmsten Abschnitts. Die Kurve (Süddeutschland) behält Tag 190 und 245.
+const climNow = () => (LOCS[GARD.loc] || {}).clim;
+const frostSplit = () => { const C = climNow(); if (!C) return 190; if (C._split == null) { let b = 1, v = -99; for (let d = 1; d <= 365; d++) { const t = monVal(C.tx, d); if (t > v) { v = t; b = d; } } C._split = b; } return C._split; };
+const autumnFrom = () => (climNow() ? frostSplit() + 30 : 245);
+// Hitzestress (R4): an Tagen über der Schwelle fallen Blüten ab (Fruchtgemüse) oder die Pflanze schießt und wird bitter
+// (Blattgemüse). Schwellen nach Anbauhinweisen der Landesanstalten und der FAO, gerundet. Gilt vorerst nur an Standorten
+// mit Monatswerten; Süddeutschland folgt, wenn es auf Monatswerte umzieht (sonst ändert sich der Vergleichsstand).
+const HEAT = { T: 34, U: 35, Y: 35, Q: 35, B: 32, b: 38, S: 29, N: 27, D: 29, K: 30, E: 30, F: 25, C: 32, X: 30 };
+const heatDmg = (k, p, d) => { const H = HEAT[k], tx = WX.tmax[d]; if (!H || tx <= H || !climNow() || d < p.a + 10 || d > (p.e || 366)) return 0; return 0.025 * Math.min(2, (tx - H) / 2); };
+const autumnFrost = () => { if (WX._af == null) { WX._af = 367; for (let d = autumnFrom(); d <= 366; d++) if (WX.tmin[d] <= -1) { WX._af = d; break; } } return WX._af; };
 const pheno = (c) => {
   const af = autumnFrost();
   c.plan.forEach((p) => {
     if (p.m0 == null || isPerennial(p.k) || (p._wx === WX && p._a === p.a)) return;
     const b = BT[p.k] || 5, a = p.a;
-    const reach = (x0) => { if (x0 >= 366) return 366; let need = 0; for (let d = a; d < x0; d++) need += Math.max(0, tRef(d) - b); let got = 0, d = a; while (d < 366 && got < need) { got += Math.max(0, (WX.tmax[d] + WX.tmin[d]) / 2 - b); d++; } const L = x0 - a; return Math.round(Math.max(a + 0.6 * L, Math.min(a + 1.6 * L, d, 366))); };
+    const reach = (x0) => { if (x0 >= 366) return 366; let need = 0; for (let d = a; d < x0; d++) need += Math.max(0, tRef(d) - b); let got = 0, d = a; while (d < 366 && got < need) { got += Math.max(0, (WX.tmax[d] + WX.tmin[d]) / 2 - b); d++; } const L = x0 - a, wide = !!climNow(); return Math.round(Math.max(a + (wide ? 0.4 : 0.6) * L, Math.min(a + (wide ? 2 : 1.6) * L, d, 366))); }; // mit Monatswerten weiter, für heiße und kühle Gegenden (R4)
     p.m = reach(p.m0); const dm2 = p.m - p.m0;
     p.e = p.e0 >= 366 ? 366 : Math.min(366, Math.max(p.m + 3, p.e0 + dm2));
     p.hw = p.hw0 ? [Math.min(366, p.hw0[0] + dm2), Math.min(p.e, p.hw0[1] + dm2)] : null;
@@ -1701,7 +1710,8 @@ const runSim = (o) => {
         if (sev[q] > 0) { sev[q] = Math.min(0.9, sev[q] * (1 + vb * (wet ? (k === 'T' && b.roof ? 0.025 : 0.07) : 0.004))); if (b._lf && k === 'T') sev[q] *= 0.5; }
       }
       // Spätfrost: empfindliche Kulturen im Frühjahr, Vlies hält etwa 2,5 Grad ab (5 Nächte)
-      if (FROSTK[k] && d < 190 && age0(p, d) >= (EMERGE[k] || 0)) { const tn = WX.tmin[d] + (fleeceOn[b.id] != null && d - fleeceOn[b.id] < 5 ? 2.5 : 0); if (tn < 0) dmg[q] = Math.min(1, dmg[q] + FROSTK[k] * Math.min(1, -tn / 2.5) * (age0(p, d) < 45 ? 1 : 0.4)); }
+      if (FROSTK[k] && d < frostSplit() && age0(p, d) >= (EMERGE[k] || 0)) { const tn = WX.tmin[d] + (fleeceOn[b.id] != null && d - fleeceOn[b.id] < 5 ? 2.5 : 0); if (tn < 0) dmg[q] = Math.min(1, dmg[q] + FROSTK[k] * Math.min(1, -tn / 2.5) * (age0(p, d) < 45 ? 1 : 0.4)); }
+      dmg[q] = Math.min(1, dmg[q] + heatDmg(k, p, d));
       // Schnecken an Jungpflanzen
       const age = d - p.a;
       if (age >= 0 && age < 28 && SLUG[k]) { const prot = Math.max(b.collar ? 0.8 : 0, slugOff[b.id] != null && d - slugOff[b.id] < 6 ? 0.65 : 0, st.hedgehog ? 0.3 : 0); dmg[q] = Math.min(1, dmg[q] + 0.012 * sp * SLUG[k] * (1 - prot) * (1 - pondSlug(d)) * (VK.has(p) ? 0.7 : 1) * (gmUntil[b.id] >= d ? 1.3 : 1)); } // unter Grasmulch verstecken sich Schnecken
@@ -5284,7 +5294,7 @@ const treeShades = (c, d) => { const sun = sunSamples(Math.round(d / 10) * 10 ||
 const actRow = (title, txt, act, btn, col, pressed) => '<div class="act" style="background:var(--soft)"><p><strong>' + title + '</strong> · ' + txt + '</p><button class="btn' + (pressed != null ? ' tog' : '') + '" data-act="' + act + '"' + (col ? ' style="background:' + col + '"' : '') + (pressed != null ? ' aria-pressed="' + pressed + '"' : '') + '>' + btn + '</button></div>';
 // Frost in den nächsten Nächten, wenn junge empfindliche Pflanzen im Beet stehen (mit echtem Wetter nur so weit, wie der Wetterbericht reicht)
 const frostHorizon = (d) => (WX.real ? Math.max(0, Math.min(10, (WX.fcTo || WX.realTo) - d)) : 10);
-const frostAhead = (b, d) => { const h = frostHorizon(d); for (let q = Math.max(1, d); q <= Math.min(365, d + h); q++) { if (WX.tmin[q] >= 0.5 || q > 190) continue; if (b.cells.some((c) => { const p = phaseOf(c, q); return p && (FROSTK[p.k] || 0) >= 0.5; })) return [q, WX.tmin[q]]; } return null; };
+const frostAhead = (b, d) => { const h = frostHorizon(d); for (let q = Math.max(1, d); q <= Math.min(365, d + h); q++) { if (WX.tmin[q] >= 0.5 || q > frostSplit()) continue; if (b.cells.some((c) => { const p = phaseOf(c, q); return p && (FROSTK[p.k] || 0) >= 0.5; })) return [q, WX.tmin[q]]; } return null; };
 const fleeceOnAt = (b, d) => actsOf('fleece', b.id, st.year).some((e) => d >= e.d && d - e.d < 5);
 const actionsBox = (b, d) => {
   const nm = { comp: 'Kompost', water: 'Gießen', leaf: 'Blätter entfernt', slug: 'Schnecken gesammelt', fleece: 'Vlies', spray: 'Blattläuse abgespritzt', turn: 'Kompost umgesetzt', poop: 'Katzenhaufen weg' };
@@ -8724,6 +8734,8 @@ window.__api = {
     const r1 = (v) => Math.round(v * 10) / 10;
     return { mon: o.map((a) => ({ pr: Math.round(a.pr), rd: r1(a.rd), tx: r1(a.tx / a.n), tn: r1(a.tn / a.n), et: r1(a.et / a.n), hum: r1(a.hum / a.n) })), storms: storms / n };
   },
+  // Hitzestress (R4): Tomaten mit und ohne Hitzeschwelle an einem Standort
+  hitze: (loc, y) => { let n = 0; const w = genWX(y, loc); for (let d = 1; d <= 365; d++) if (w.tmax[d] > HEAT.T) n++; const mit = window.__api.yieldAt(loc, y).T, h = HEAT.T; HEAT.T = 99; const ohne = window.__api.yieldAt(loc, y).T; HEAT.T = h; return { tage: n, mit, ohne }; },
   ulmMonat: (on) => { tRef(1); LOCS.ulm.clim = on ? KLIMA.ulm : undefined; WX = genWX(st.year, GARD.loc); runSim(); },
   vergleich: () => {
     const r2 = (v) => Math.round(v * 100) / 100, o0 = GARD.loc, y0 = st.year, out = {};

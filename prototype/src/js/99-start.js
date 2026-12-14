@@ -51,6 +51,8 @@ window.__api = {
     const r1 = (v) => Math.round(v * 10) / 10;
     return { mon: o.map((a) => ({ pr: Math.round(a.pr), rd: r1(a.rd), tx: r1(a.tx / a.n), tn: r1(a.tn / a.n), et: r1(a.et / a.n), hum: r1(a.hum / a.n) })), storms: storms / n };
   },
+  // Hitzestress (R4): Tomaten mit und ohne Hitzeschwelle an einem Standort
+  hitze: (loc, y) => { let n = 0; const w = genWX(y, loc); for (let d = 1; d <= 365; d++) if (w.tmax[d] > HEAT.T) n++; const mit = window.__api.yieldAt(loc, y).T, h = HEAT.T; HEAT.T = 99; const ohne = window.__api.yieldAt(loc, y).T; HEAT.T = h; return { tage: n, mit, ohne }; },
   ulmMonat: (on) => { tRef(1); LOCS.ulm.clim = on ? KLIMA.ulm : undefined; WX = genWX(st.year, GARD.loc); runSim(); },
   vergleich: () => {
     const r2 = (v) => Math.round(v * 100) / 100, o0 = GARD.loc, y0 = st.year, out = {};
