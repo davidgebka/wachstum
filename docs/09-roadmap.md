@@ -20,7 +20,7 @@ Die Reihenfolge folgt einer Regel: Zuerst wird repariert, was das Spielen stört
 | 3 | Mehr Kulturen und der Grasschnitt-Kreislauf | mittel | umgesetzt, weitere Kulturen offen |
 | 4 | Katzen, Hund, Schäden, Vogelscheuche (`08`, Punkt 5) | groß | umgesetzt, Ameisen offen |
 | 5 | Arbeit sichtbar machen und Baumkronen neu (`08`, Punkt 6) | mittel | umgesetzt |
-| 6 | Planungsrunde Gartenelemente: Teich, Schuppen-Baukasten, Ausbaustufen | groß | offen |
+| 6 | Planungsrunde Gartenelemente: Teich, Schuppen-Baukasten, Ausbaustufen | groß | Teich, Hecke, Wasserschale umgesetzt; Schuppen-Baukasten, Ausbau, Strom offen |
 | 7 | Weitere Regionen | groß | offen |
 | laufend | Daten prüfen (NABU, DüV) | klein | offen |
 
@@ -181,11 +181,26 @@ Diese Runde war in `08` schon als eigene Runde für die Planung vorgesehen. Sie 
 ### 6.1 Neue Elemente platzieren
 Futterhaus, Netz, Hecke, Wasserschale, Buddelecke (aus `08`) sowie Vogelscheuche und Teich.
 
+**Stand (umgesetzt):** Futterhaus, Netz, Buddelecke, Vogelscheuche und Teich gab es schon. Neu sind Hecke und Wasserschale (`43-hecke.js` für das Modell, `85f-hecke.js` für Bild und Menü), beide über das Schuppenmenü und den Gartenbau.
+- **Hecke** an einer der vier Seiten, auf einem Pflanzstreifen außen am Rasen. Drei Arten: Wildhecke (Weißdorn, Hundsrose, Schlehe, Holunder, Hasel; Blüte im April und Mai, rote Beeren im Herbst, im Winter kahl), Hainbuche (braunes Laub bleibt im Winter hängen), Liguster (wintergrün, Blüte im Juni, schwarze Beeren). Gepflanzt wird mit 60–80 cm, sie wächst 40–50 cm im Jahr, vor allem im Mai und Juni.
+- Ein Formschnitt hält Hainbuche und Liguster auf 1,8 bzw. 1,6 m. Erlaubt ist er ab Ende Juni (Johanni) bis Februar, denn von März bis Juni brüten Vögel in der Hecke. Eine Wildhecke wird nur von Oktober bis Februar ausgelichtet. Ohne Schnitt wird die Hecke höher und breiter.
+- **Schatten im Lichtmodell**: Die Hecke ist eine Wand mit ihrer Höhe am Tag; Sonnenstrahlen zu den Feldern werden an ihr geprüft, auch in der Sonnenansicht. Der Dialog sagt vorher, wie viele Felder bei Schnitthöhe im Juni eine Stunde Sonne oder mehr verlieren: Im Westen ist das abends, im Osten morgens. Im Norden gibt es Schatten nur früh und spät im Sommer, wenn die Sonne im Nordosten bzw. Nordwesten steht. Kahle Wildhecken werfen keinen Schatten.
+- **Vögel**: Ab 1 m Höhe kommen Heckenbrüter (Mönchsgrasmücke, Gimpel, Grünfink, Rotkehlchen, Buchfink, Stieglitz) öfter. Zur Beerenzeit kommen Stare, Gimpel und Grasmücken, dazu ein Gast mehr am Tag. Vögel sitzen auch oben auf der Hecke.
+- Hecken auf der Kameraseite werden durchscheinend, damit sie den Garten nicht verdecken.
+- **Wasserschale**: eine Tonschale auf kurzem Fuß, frei im Rasen platziert. Frisches Wasser hält bei Hitze zwei Tage, sonst vier; starker Regen füllt sie auf, bei Frost friert sie ein. Ist sie von Mai bis September voll, kommen Gäste öfter und es gibt einen Gast mehr am Tag. Vögel setzen sich an den Rand und baden, mit Spritzern. Das Menü erinnert daran, das Wasser im Sommer täglich zu wechseln (Hygiene, NABU-Empfehlung).
+- Offen: Schatten der Hecke als Fläche auf dem Rasen in der Sonnenansicht, Igel in der Wildhecke.
+
 ### 6.2 Gartenteich
 - Anlegen im Gartenbau: Form und Größe wählen, flache Uferzone.
 - Leben: Frösche und Molche wandern ein und fressen Schnecken (der gleiche Weg wie beim Igel). Libellen kommen dazu, Vögel trinken und baden.
 - **Fische und Füttern**: sichtbar schwimmende Fische, Füttern über das Menü. Entschieden: eine **Wahl beim Anlegen**, später umstellbar. Ein **Fischteich** hat Fische, die man sieht und füttern kann; Fische fressen aber Laich und Kaulquappen, Frösche und Molche bleiben aus. Ein **Naturteich** hat keine Fische, dafür Frösche, Molche und mehr Libellen, und die Schnecken werden weniger. Beides ist belegt. Zu viel Futter trübt das Wasser und lässt Algen wachsen.
 - **Springbrunnen** als Ausbau: Wasserbewegung im Bild, leises Plätschern. Er läuft mit Solarstrom (6.5).
+
+**Stand (umgesetzt, ohne Springbrunnen):** Ein Teich wird über das Schuppenmenü oder im Gartenbau angelegt (`42-teich.js` für das Modell, `85e-teich.js` für Bild und Menü). Zuerst wählt man die Art (Natur- oder Fischteich) und die Größe (klein 1,4 × 1,0 m, mittel 2,0 × 1,4 m, groß 2,6 × 1,8 m), dann den Platz wie beim Baum. Der Teich braucht Rasen rundherum und Abstand zu Beeten, Weg, Schuppen und Stämmen. Im Bild hat er einen welligen Umriss, ein flaches Ufer mit Steinen und Schilf mit Rohrkolben. Im Naturteich gibt es Seerosen, ab Juni blühend.
+- Naturteich: Grasfrösche und Bergmolche kommen zur Laichzeit. Ist der Teich vor Ende März fertig, kommen sie im selben Frühjahr zur Hälfte, voll besiedelt ist er ein Jahr später. Sie senken den Schneckenschaden an Jungpflanzen um bis zu ein Viertel, zusammen mit Igel, Kragen und Absammeln. Ein Frosch sitzt an warmen Tagen am Ufer, quakt im Frühjahr und springt ins Wasser. Libellen fliegen im Hochsommer über dem Wasser.
+- Fischteich: Fünf Goldfische schwimmen sichtbar und kommen beim Füttern zum Futter. Amphibien gibt es nur zu 15 %. Mehr als drei Futtergaben in einer Woche düngen das Wasser, an heißen Tagen wird es dann grün. Ohne Futter klärt es sich in einigen Wochen. Der Wechsel zwischen den Arten geht über das Menü, die Frösche fangen dann von vorn an.
+- Regen macht Ringe auf dem Wasser, bei strengem Frost friert der Teich zu. Das Menü bietet Füttern, Art wechseln, Umsetzen und Zuschütten.
+- Offen: Springbrunnen (mit Strom, 6.5), Vögel, die trinken und baden.
 
 ### 6.3 Schuppen-Baukasten
 Antippen des Schuppens öffnet einen Baukasten mit Vorschau, aufgebaut wie das Charaktermenü:

@@ -50,18 +50,19 @@ const refresh = (force, quiet, keepPanel) => {
       const shp = [clipLawn(pts2), clipLawn([tq(0, 0.1), tq(tl, 0.07), tq(tl, -0.07), tq(0, -0.1)])].filter((q) => q.length > 2).map((q) => new THREE.Shape(q)); sh.geometry.dispose(); sh.geometry = new THREE.ShapeGeometry(shp); sh.visible = shp.length > 0;
     });
     // Sonnenstunden je Feld: Nachbarpflanzen im selben Beet und die Obstbäume
+    const HSn = hedgeAt(st.year, d);
     sunHours = cells.map((c) => {
       let n = 0;
       for (let h = 4.5; h <= 21.75; h += 0.25) {
         const q = sunAt(d, h); if (q.el < 0.09) continue;
         const ex = -Math.sin(q.az), ez = Math.cos(q.az), sv = sunVec(q);
-        if (treeBlocks(c.x, c.b.h, c.z, sv.x, sv.y, sv.z)) continue;
+        if (treeBlocks(c.x, c.b.h, c.z, sv.x, sv.y, sv.z) || (HSn.length && hedgeHit(HSn, c.x, c.b.h, c.z, sv.x, sv.y, sv.z))) continue;
         const sh = c.b.cells.some((o) => { if (o === c || !o.look) return false; const hh = heightOf(o.look); if (hh < 0.2) return false; const L = hh / Math.tan(q.el), vx = c.x - o.x, vz = c.z - o.z, al = vx * ex + vz * ez, pe = Math.abs(vx * ez - vz * ex); return al > 0 && al < L + 0.05 && pe < 0.06 + 0.06 * o.look.wx; });
         if (!sh) n += 0.25;
       }
       return n;
     });
-    shadeNow = cells.map((c) => s.el > 0.02 && treeBlocks(c.x, c.b.h, c.z, v.x, v.y, v.z));
+    shadeNow = cells.map((c) => s.el > 0.02 && (treeBlocks(c.x, c.b.h, c.z, v.x, v.y, v.z) || (HSn.length > 0 && hedgeHit(HSn, c.x, c.b.h, c.z, v.x, v.y, v.z))));
   } else { cells.forEach((c) => { c.shadow.visible = false; }); Object.values(TREES3).forEach((T) => { T.shadow.visible = false; }); sunHours = null; shadeNow = null; }
   BEDS.forEach((b) => drawSoil(b, big));
   if (solo) drawRoots(solo, d);

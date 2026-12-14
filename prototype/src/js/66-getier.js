@@ -386,11 +386,11 @@ const BIRDS = [mkBird('amsel'), mkBird('amsel'), mkBird('rotk'), mkBird('meise')
 // fester Zufall je Jahr und Tag: wer kommt, bleibt beim Neuladen gleich
 let guestKey = '', guestList = [];
 const guestsOf = (d) => {
-  const full = feedFull(d), key = st.year + ':' + d + ':' + full; if (key === guestKey) return guestList;
+  const full = feedFull(d), bath = bathSeason(d) && bathFull(d), hk = (GARD.hedges || []).map((H) => H.s + H.k + (hedgeH(H, st.year, d) >= 1 ? 1 : 0) + (hedgeBerry(H, d) ? 'b' : '')).join(''), key = st.year + ':' + d + ':' + full + bath + hk; if (key === guestKey) return guestList;
   let sd = (st.year * 977 + d * 131) % 2147483646 + 1; const r = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
   const m = monthOf(d), out = [];
-  REG.birds.forEach((b) => { if (b.wo === 'luft' || REGULAR.includes(b.k) || !BIRD[b.k]) return; let p = b.p[m]; if (full && b.fh) p = Math.min(1, p * 2.2 + 0.08); const u = r(); if (u < p * 0.6) out.push([b.k, r() * p]); });
-  guestKey = key; guestList = out.sort((a, b) => b[1] - a[1]).slice(0, full ? 5 : 3).map(([k]) => k);
+  REG.birds.forEach((b) => { if (b.wo === 'luft' || REGULAR.includes(b.k) || !BIRD[b.k]) return; let p = b.p[m]; if (full && b.fh) p = Math.min(1, p * 2.2 + 0.08); if (hk) p = Math.min(1, p * hedgeBirds(b.k, d)); if (bath) p = Math.min(1, p * 1.3 + 0.03); const u = r(); if (u < p * 0.6) out.push([b.k, r() * p]); });
+  guestKey = key; guestList = out.sort((a, b) => b[1] - a[1]).slice(0, (full ? 5 : 3) + (bath ? 1 : 0) + (/b/.test(hk) ? 1 : 0)).map(([k]) => k);
   return guestList;
 };
 const wantsFeed = (k) => { const b = birdOf(k); return !!(b && b.fh); };
@@ -400,13 +400,15 @@ const perchFor = (B) => {
   const d = Math.floor(st.day), wo = birdWo(B.k);
   if (wantsFeed(B.k) && feedFull(d) && frnd() < 0.75) { const a = frnd() * Math.PI * 2; return [FEED.x + Math.cos(a) * 0.09, FEED.y, FEED.z + Math.sin(a) * 0.09, 'feed']; }
   if (wo === 'stamm' && GARD.trees.length) { const t = GARD.trees[Math.floor(frnd() * GARD.trees.length)], cd = camDir(st.az, st.el), L = Math.hypot(cd.x, cd.z) || 1, top = ulOf(t.art, t.ul).stem; return [t.x + cd.x / L * 0.07, 0.35 + frnd() * Math.max(0.2, top * 0.9 - 0.35), t.z + cd.z / L * 0.07, 'stamm']; }
-  const p = perches(), q = p[Math.floor(frnd() * p.length)]; return [q[0], q[1], q[2], ''];
+  const p = perches(), bath = p.filter((q) => q[3] === 'bath'), q = bath.length && frnd() < 0.35 ? bath[Math.floor(frnd() * bath.length)] : p[Math.floor(frnd() * p.length)]; return [q[0], q[1], q[2], q[3] || ''];
 };
 const perchGo = (B, t, wait) => { const q = perchFor(B); flyTo(B, t, q[0], q[1], q[2], (tt) => { B.st = 'perch'; B.at = q[3]; B.next = tt + wait(); }); };
 const perches = () => {
   const o = [[BARREL.x + 0.12, 0.8, BARREL.z], [SHED.x, 1.57, SHED.z + 0.15], [GARD.heap.x - 0.3, 0.655, GARD.heap.z + 0.41], [GARD.heap.x + 0.3, 0.655, GARD.heap.z + 0.41]];
   BEDS.forEach((b) => o.push([b.x + b.w * 0.3, b.h + 0.02, b.z + b.d / 2 + 0.035], [b.x - b.w * 0.35, b.h + 0.02, b.z - b.d / 2 - 0.035]));
   if (GARD.nest) o.push([nestBox.position.x, nestBox.position.y + 0.25, nestBox.position.z]);
+  if (GARD.bath) { const d = Math.floor(st.day); if (bathFull(d)) o.push([GARD.bath.x + 0.17, 0.47, GARD.bath.z, 'bath'], [GARD.bath.x - 0.12, 0.47, GARD.bath.z + 0.12, 'bath']); }
+  (GARD.hedges || []).forEach((H) => { const h = hedgeH(H, st.year, Math.floor(st.day)); if (h < 0.7) return; const g = hedgeSeg(H.s); [0.25, 0.6, 0.8].forEach((u) => o.push([g.ax + (g.bx - g.ax) * u, h + 0.02, g.az + (g.bz - g.az) * u])); });
   return o;
 };
 const flyTo = (B, t, x, y, z, then) => { const dist = Math.hypot(x - B.x, y - B.y, z - B.z); B.fl = { t0: t, dur: Math.max(500, dist / 1.9 * 1000), x0: B.x, y0: B.y, z0: B.z, x1: x, y1: y, z1: z, then }; B.st = 'fly'; };
@@ -442,7 +444,7 @@ const animBird = (B, t, dt, d, dd) => {
     else if (B.st !== 'fly') { B.st = 'inbox'; B.next = t + frnd() * 2500; }
   } else if (B.st === 'perch') {
     const wo = birdWo(B.k);
-    tex = B.at === 'feed' || B.at === 'stamm' ? (Math.floor(t / 400) % 3 ? 'stand0' : 'peck0') : 'stand' + (Math.floor(t / 900) % 2);
+    tex = B.at === 'feed' || B.at === 'stamm' || B.at === 'bath' ? (Math.floor(t / 400) % 3 ? 'stand0' : 'peck0') : 'stand' + (Math.floor(t / 900) % 2);
     if (B.at === 'feed' && !feedFull(d)) B.next = Math.min(B.next, t);
     if (lure) { const s = landSpot(B, [FIG.x, FIG.z, 0.65]); if (s) flyTo(B, t, s[0], 0, s[1]); }
     else if (B.at && near(0.35)) perchGo(B, t, () => 4000 + frnd() * 6000);

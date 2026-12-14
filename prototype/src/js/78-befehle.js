@@ -20,6 +20,11 @@ const CMD = {
   dog(o) { GARD.dog = o ? sanDog(o) : false; if (!GARD.dog) GARD.dogCorner = null; resim(); },
   dogCorner() { const [x, z] = dogCornerSpot(); GARD.dogCorner = { x: +x.toFixed(2), z: +z.toFixed(2) }; resim(); },
   // Vogelscheuche aufstellen oder umsetzen (frischt die Wirkung auf), null = abbauen; Kleidung nur zum Ansehen
+  // Teich anlegen, umsetzen (x, z), Art wechseln oder zuschütten (null)
+  pond(o) { if (!o) GARD.pond = null; else { const p = GARD.pond, d = today(); GARD.pond = { x: o.x, z: o.z, size: o.size || (p && p.size) || 'mittel', kind: o.kind || (p && p.kind) || 'natur', y: p ? p.y : st.year, d: p ? p.d : d, ky: p && (!o.kind || o.kind === p.kind) ? p.ky : st.year, kd: p && (!o.kind || o.kind === p.kind) ? p.kd : d, fountain: !!(p && p.fountain) }; } applyGarden(false); },
+  hedge(side, kind) { const o = (GARD.hedges || []).filter((H) => H.s !== side); if (kind) o.push({ s: side, k: kind, y: st.year, d: today() }); GARD.hedges = o.length ? o : undefined; if (!kind) ACTS = ACTS.filter((e) => !(e.t === 'hedgecut' && e.b === 'h' + side)); applyGarden(false); },
+  bath(o) { GARD.bath = o ? { x: o.x, z: o.z } : null; applyGarden(false); },
+  pondKind(kind) { const p = GARD.pond; if (!p || p.kind === kind) return; p.kind = kind; p.ky = st.year; p.kd = today(); resim(); },
   scare(x, z) { if (x == null) GARD.scare = null; else GARD.scare = { x, z, y: st.year, d: today(), hat: GARD.scare ? GARD.scare.hat : 0, coat: GARD.scare ? GARD.scare.coat : 0 }; resim(); },
   scareDress(coat, hat) { if (!GARD.scare) return; GARD.scare.coat = coat; GARD.scare.hat = hat; save(); },
   // Vogelnetz über das Beet (Erdbeeren): hält Amseln ab

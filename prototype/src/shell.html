@@ -259,7 +259,12 @@ dialog#dlg.wide{max-width:min(720px,calc(100vw - 24px))}
 #bubble::after{content:"";position:absolute;left:calc(50% + var(--ax,0px));bottom:-8px;margin-left:-8px;border:8px solid transparent;border-top-color:var(--panel);border-bottom:0}
 #bubble.below{transform:translate(-50%,10px)}#bubble.below::after{bottom:auto;top:-8px;border:8px solid transparent;border-bottom-color:var(--panel);border-top:0}
 .fx{position:absolute;pointer-events:none;transform:translate(-50%,-100%);animation:fxUp 1.4s ease-out forwards;z-index:2;display:flex}
-.wuff{font:800 15px/1 var(--font,system-ui);color:#5a3a1a;background:#fff;border-radius:10px;padding:3px 7px;box-shadow:0 2px 6px rgba(0,0,0,.15)}.dogEd{display:flex;gap:12px;align-items:flex-start;margin:6px 0}.dogEd canvas{width:128px;height:96px;flex:none;background:var(--soft);border-radius:14px}.dogEd>div{flex:1;min-width:0}
+.wuff{font:800 15px/1 var(--font,system-ui);color:#5a3a1a;background:#fff;border-radius:10px;padding:3px 7px;box-shadow:0 2px 6px rgba(0,0,0,.15)}.pondKinds { display: grid; gap: 8px; margin: 10px 0; }
+.pondKinds button { text-align: left; border: 1.5px solid var(--line, #d8d2c4); border-radius: 12px; background: #fff; padding: 10px 12px; font: inherit; cursor: pointer; }
+.pondKinds button b { display: block; margin-bottom: 2px; }
+.pondKinds button span { font-size: 13px; color: #5a5a50; }
+.pondKinds button[aria-pressed=true] { border-color: #e0603f; background: #fff6f1; }
+.dogEd{display:flex;gap:12px;align-items:flex-start;margin:6px 0}.dogEd canvas{width:128px;height:96px;flex:none;background:var(--soft);border-radius:14px}.dogEd>div{flex:1;min-width:0}
 .fx .fxB svg{width:40px;height:34px}
 @keyframes fxUp{0%{opacity:0;transform:translate(-50%,-60%) scale(.6)}20%{opacity:1;transform:translate(-50%,-110%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-260%) scale(1)}}
 @media (prefers-reduced-motion:reduce){.fx{animation-duration:.01s}}

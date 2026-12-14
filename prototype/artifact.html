@@ -258,7 +258,12 @@ dialog#dlg.wide{max-width:min(720px,calc(100vw - 24px))}
 #bubble::after{content:"";position:absolute;left:calc(50% + var(--ax,0px));bottom:-8px;margin-left:-8px;border:8px solid transparent;border-top-color:var(--panel);border-bottom:0}
 #bubble.below{transform:translate(-50%,10px)}#bubble.below::after{bottom:auto;top:-8px;border:8px solid transparent;border-bottom-color:var(--panel);border-top:0}
 .fx{position:absolute;pointer-events:none;transform:translate(-50%,-100%);animation:fxUp 1.4s ease-out forwards;z-index:2;display:flex}
-.wuff{font:800 15px/1 var(--font,system-ui);color:#5a3a1a;background:#fff;border-radius:10px;padding:3px 7px;box-shadow:0 2px 6px rgba(0,0,0,.15)}.dogEd{display:flex;gap:12px;align-items:flex-start;margin:6px 0}.dogEd canvas{width:128px;height:96px;flex:none;background:var(--soft);border-radius:14px}.dogEd>div{flex:1;min-width:0}
+.wuff{font:800 15px/1 var(--font,system-ui);color:#5a3a1a;background:#fff;border-radius:10px;padding:3px 7px;box-shadow:0 2px 6px rgba(0,0,0,.15)}.pondKinds { display: grid; gap: 8px; margin: 10px 0; }
+.pondKinds button { text-align: left; border: 1.5px solid var(--line, #d8d2c4); border-radius: 12px; background: #fff; padding: 10px 12px; font: inherit; cursor: pointer; }
+.pondKinds button b { display: block; margin-bottom: 2px; }
+.pondKinds button span { font-size: 13px; color: #5a5a50; }
+.pondKinds button[aria-pressed=true] { border-color: #e0603f; background: #fff6f1; }
+.dogEd{display:flex;gap:12px;align-items:flex-start;margin:6px 0}.dogEd canvas{width:128px;height:96px;flex:none;background:var(--soft);border-radius:14px}.dogEd>div{flex:1;min-width:0}
 .fx .fxB svg{width:40px;height:34px}
 @keyframes fxUp{0%{opacity:0;transform:translate(-50%,-60%) scale(.6)}20%{opacity:1;transform:translate(-50%,-110%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-260%) scale(1)}}
 @media (prefers-reduced-motion:reduce){.fx{animation-duration:.01s}}
@@ -1043,6 +1048,10 @@ const sanGard = () => {
   // Hund: gehört von Anfang an zum Haushalt; nur ein bewusstes „Kein Hund“ (false) bleibt ohne
   { const o = g.dog === false ? false : g.dog && typeof g.dog === 'object' ? g.dog : {};
     g.dog = o === false ? false : { n: cleanTxt(o.n, 18) || 'Fiete', fur: ['braun', 'schwarz', 'hell', 'gefleckt'].includes(o.fur) ? o.fur : 'braun', size: ['klein', 'mittel', 'gross'].includes(o.size) ? o.size : 'mittel', ears: o.ears === 'steh' ? 'steh' : 'schlapp' }; }
+  // Teich (42-teich.js): Lage, Größe, Art und seit wann
+  { const p = g.pond; g.pond = p && typeof p === 'object' ? { x: fin(p.x, -10, 10, 0), z: fin(p.z, -10, 10, 0), size: ['klein', 'mittel', 'gross'].includes(p.size) ? p.size : 'mittel', kind: p.kind === 'fisch' ? 'fisch' : 'natur', y: Math.round(fin(p.y, 2000, 2200, 2026)), d: Math.round(fin(p.d, 1, 366, 1)), ky: Math.round(fin(p.ky, 2000, 2200, fin(p.y, 2000, 2200, 2026))), kd: Math.round(fin(p.kd, 1, 366, fin(p.d, 1, 366, 1))), fountain: !!p.fountain } : null; }
+  { const seen = {}; g.hedges = (Array.isArray(g.hedges) ? g.hedges : []).filter((H) => H && ['N', 'W', 'O', 'S'].includes(H.s) && !seen[H.s] && (seen[H.s] = 1)).map((H) => ({ s: H.s, k: ['wild', 'hainbuche', 'liguster'].includes(H.k) ? H.k : 'wild', y: Math.round(fin(H.y, 2000, 2200, 2026)), d: Math.round(fin(H.d, 1, 366, 1)) })); if (!g.hedges.length) delete g.hedges; }
+  g.bath = g.bath && typeof g.bath === 'object' ? { x: fin(g.bath.x, -10, 10, 0), z: fin(g.bath.z, -10, 10, 0) } : null;
   g.dogCorner = g.dog && g.dogCorner && typeof g.dogCorner === 'object' ? { x: fin(g.dogCorner.x, -10, 10, 0), z: fin(g.dogCorner.z, -10, 10, 0) } : null;
   g.scare = g.scare && typeof g.scare === 'object' ? { x: fin(g.scare.x, -10, 10, 0), z: fin(g.scare.z, -10, 10, 0), y: Math.round(fin(g.scare.y, 2000, 2200, 2026)), d: Math.round(fin(g.scare.d, 1, 366, 100)), hat: Math.round(fin(g.scare.hat, 0, 3, 0)), coat: Math.round(fin(g.scare.coat, 0, 3, 0)) } : null;
   if (g.nest) g.nest = Math.round(fin(g.nest, 2000, 2200, 0)) || undefined; else delete g.nest; // Nistkasten: ab diesem Jahr wohnen Meisen darin
@@ -1215,14 +1224,15 @@ const treeAt = (d) => GARD.trees.map((t) => { const g = treeGeoAt(t, d); return 
 const lightCache = {};
 // part: { base, near } rechnet nur die Felder in near neu (Editor-Vorschau), der Rest kommt aus base
 const bedLight = (b, part) => {
-  const TLs = treeLights(), sig = (part ? 'p' + [...part.near].map((c) => c.k).join('.') + '|' : '') + b.id + '|' + b.x + ',' + b.z + '|' + TLs.sig + '|' + LAT + '|' + b.cells.map((c) => c.plan.map((p) => p.k + p.a + (p.stop || '') + '/' + p.m + '/' + p.e).join(',')).join(';');
+  const TLs = treeLights(), sig = (part ? 'p' + [...part.near].map((c) => c.k).join('.') + '|' : '') + b.id + '|' + b.x + ',' + b.z + '|' + TLs.sig + '|' + hedgeSig() + '|' + LAT + '|' + b.cells.map((c) => c.plan.map((p) => p.k + p.a + (p.stop || '') + '/' + p.m + '/' + p.e).join(',')).join(';');
   if (lightCache[sig]) return lightCache[sig];
   const n = b.cells.length, samp = LDAYS.map((d) => {
-    const sz = b.cells.map((c) => sizeAt(c, d)), sun = sunSamples(d), TL = TLs.by[d];
+    const sz = b.cells.map((c) => sizeAt(c, d)), sun = sunSamples(d), TL = TLs.by[d], HS = hedgeAt(st.year, d);
     return b.cells.map((c, q) => {
       if (part && !part.near.has(c)) return null;
       if (!sun.length) return 1; let lit = 0;
       sun.forEach(([ex, ez, sx, sy, sz2, tn]) => {
+        if (HS.length && hedgeHit(HS, c.x, b.h, c.z, sx, sy, sz2)) return;
         for (let u = 0; u < TL.length; u++) { const tr = TL[u], rr = tr[3]; if (rr <= 0) continue; const cx = tr[0] - c.x, cy = tr[2] - b.h, cz = tr[1] - c.z, t = cx * sx + cy * sy + cz * sz2; if (t > 0 && cx * cx + cy * cy + cz * cz - t * t < rr * rr) return; }
         for (let o = 0; o < n; o++) { if (o === q) continue; const hh = sz[o][0]; if (hh < 0.2) continue; const oc = b.cells[o], vx = c.x - oc.x, vz = c.z - oc.z, al = vx * ex + vz * ez; if (al <= 0 || al > hh / tn + 0.05) continue; if (Math.abs(vx * ez - vz * ex) < 0.06 + 0.06 * sz[o][1]) return; }
         lit++;
@@ -1355,7 +1365,7 @@ const runSim = (o) => {
   const F = () => list.map(() => new Float32Array(368)), F1 = () => list.map(() => new Float32Array(368).fill(1));
   if (!dry) { ns = F(); nst = F1(); ws = F(); wst = F1(); ls = F1(); hs = F(); sd = F(); vig = F1(); tankA = new Float32Array(368); capA = new Float32Array(368); tapA = new Float32Array(368); fromA = new Float32Array(368); kpA = new Float32Array(368); spA = new Float32Array(368); }
   const cmp = {}, gml = {}, gmUntil = {}, wat = {}, leaf = {}, slug = {}, flc = {}, spr = {};
-  ACTS.forEach((e) => { if ((e.y || Y0) !== y || e.t === 'turn' || e.t === 'poop' || e.t === 'grass' || e.t === 'shoo' || e.t === 'rinse' || WINTER_ACTS.includes(e.t)) return; const m = e.t === 'gmulch' ? gml : e.t === 'comp' ? cmp : e.t === 'water' ? wat : e.t === 'leaf' ? leaf : e.t === 'fleece' ? flc : e.t === 'spray' ? spr : slug; (m[e.d] = m[e.d] || []).push(e); });
+  ACTS.forEach((e) => { if ((e.y || Y0) !== y || e.t === 'turn' || e.t === 'poop' || e.t === 'grass' || e.t === 'shoo' || e.t === 'rinse' || e.t === 'fishfeed' || e.t === 'hedgecut' || e.t === 'bathfill' || WINTER_ACTS.includes(e.t)) return; const m = e.t === 'gmulch' ? gml : e.t === 'comp' ? cmp : e.t === 'water' ? wat : e.t === 'leaf' ? leaf : e.t === 'fleece' ? flc : e.t === 'spray' ? spr : slug; (m[e.d] = m[e.d] || []).push(e); });
   const fleeceOn = {};
   // Regentonne im Winter: geleert (Fallrohr umgelegt) bleibt sie bis Jahresende leer. Steht sie in einer strengen Frostnacht
   // (unter −7 °C) noch mehr als halb voll, friert sie auf und reißt; gerissen hält sie nur noch 40 %, bis sie geflickt ist.
@@ -1436,7 +1446,7 @@ const runSim = (o) => {
       if (FROSTK[k] && d < 190 && age0(p, d) >= (EMERGE[k] || 0)) { const tn = WX.tmin[d] + (fleeceOn[b.id] != null && d - fleeceOn[b.id] < 5 ? 2.5 : 0); if (tn < 0) dmg[q] = Math.min(1, dmg[q] + FROSTK[k] * Math.min(1, -tn / 2.5) * (age0(p, d) < 45 ? 1 : 0.4)); }
       // Schnecken an Jungpflanzen
       const age = d - p.a;
-      if (age >= 0 && age < 28 && SLUG[k]) { const prot = Math.max(b.collar ? 0.8 : 0, slugOff[b.id] != null && d - slugOff[b.id] < 6 ? 0.65 : 0, st.hedgehog ? 0.3 : 0); dmg[q] = Math.min(1, dmg[q] + 0.012 * sp * SLUG[k] * (1 - prot) * (gmUntil[b.id] >= d ? 1.3 : 1)); } // unter Grasmulch verstecken sich Schnecken
+      if (age >= 0 && age < 28 && SLUG[k]) { const prot = Math.max(b.collar ? 0.8 : 0, slugOff[b.id] != null && d - slugOff[b.id] < 6 ? 0.65 : 0, st.hedgehog ? 0.3 : 0); dmg[q] = Math.min(1, dmg[q] + 0.012 * sp * SLUG[k] * (1 - prot) * (1 - pondSlug(d)) * (gmUntil[b.id] >= d ? 1.3 : 1)); } // unter Grasmulch verstecken sich Schnecken
       // die Katze hat die frische Saat aufgescharrt
       if (SOWN[k] && age < CATSEED && dug.has(c.k + '|' + d)) dmg[q] = Math.min(1, dmg[q] + 0.3);
       if (ddug.has(c.k + '|' + d)) dmg[q] = Math.min(1, dmg[q] + 0.4); // der Hund gräbt die Pflanze halb aus
@@ -1471,7 +1481,7 @@ const runSim = (o) => {
   });
   if (o.bed == null) {
     for (let d = 0; d < NSTART; d++) { tankA[d] = Math.min(160, capAt(NSTART)); capA[d] = capAt(NSTART); }
-    SIM = { tank: tankA, cap: capA, crack: crackNew, tap: tapA, from: fromA, kp: kpA, sp: spA, nEnd: list.map((c, q) => N[q]), heap: heapSim(), cat: digs, dog: ddigs };
+    SIM = { tank: tankA, cap: capA, crack: crackNew, tap: tapA, from: fromA, kp: kpA, sp: spA, nEnd: list.map((c, q) => N[q]), heap: heapSim(), cat: digs, dog: ddigs, pond: pondSim() };
   }
   simVer++;
   return yf;
@@ -1571,6 +1581,115 @@ const scareEff = (x, z, d) => { const s = GARD.scare; if (!s || Math.hypot(x - s
 const birdLoss = (k, x, z, net, d) => (k ? k * (net ? 0.1 : 1) * (1 - scareEff(x, z, d)) : 0);
 // mittlerer Verlust über das Erntefenster einer Pflanzung im Beet
 const birdBed = (c, p) => { const k = BIRDL[p.k]; if (!k) return 0; const [h0, h1] = p.hw || [p.m, p.e]; let s = 0, n = 0; for (let d = Math.floor(h0); d <= Math.min(366, h1); d += 2) { s += birdLoss(k, c.x, c.z, c.b.net, d); n++; } return n ? s / n : 0; };
+// ---------- Gartenteich (Roadmap Phase 6.2): Modell ----------
+// GARD.pond = { x, z, size, kind: 'natur' | 'fisch', y, d (angelegt), ky, kd (Art zuletzt gewählt), fountain }
+// Naturteich: Grasfrösche und Bergmolche wandern im Frühjahr ein (Laichzeit März/April). Ein Teich, der vor Ende März
+// fertig ist, bekommt im selben Frühjahr die ersten Tiere, voll besiedelt ist er ein Jahr später. Frösche und Molche
+// fressen Nacktschnecken und ihre Eier: bis zu einem Viertel weniger Schneckenschaden (Größenordnung, wie beim Igel).
+// Fischteich: Goldfische fressen Laich und Kaulquappen, Amphibien bleiben fast aus. Füttern ist nur zum Ansehen nötig;
+// zu viel Futter (mehr als drei Gaben in einer Woche) düngt das Wasser, an heißen Tagen wachsen dann Algen.
+const POND = { klein: [1.4, 1.0], mittel: [2.0, 1.4], gross: [2.6, 1.8] };
+const pondWD = (p) => POND[(p || GARD.pond || {}).size] || POND.mittel;
+// Besiedlung durch Amphibien 0–1 am Tag d des laufenden Jahres
+const pondAmph = (d) => {
+  const p = GARD.pond; if (!p) return 0;
+  const y0 = p.kind === 'natur' ? p.ky : p.y, d0 = p.kind === 'natur' ? p.kd : p.d;
+  const first = y0 + (d0 <= 80 ? 0 : 1); // erstes Frühjahr mit Laich
+  let a = st.year < first ? 0 : st.year === first ? (d >= 90 ? 0.5 : 0) : st.year === first + 1 && d < 90 ? 0.5 : 1;
+  if (st.year === y0 && d < d0) a = 0;
+  return a * (p.kind === 'fisch' ? 0.15 : 1);
+};
+const pondSlug = (d) => 0.25 * pondAmph(d);
+// Algen 0–1 je Tag: Futter im Überfluss und Hitze lassen sie wachsen, ein Springbrunnen bringt Sauerstoff und bremst sie
+const pondSim = () => {
+  const p = GARD.pond, a = new Float32Array(367); if (!p) return a;
+  const feeds = actsOf('fishfeed', 'pond', st.year).map((e) => e.d); let v = 0;
+  for (let d = 1; d <= 366; d++) {
+    const live = st.year > p.y || d >= p.d, f7 = feeds.filter((x) => x <= d && d - x < 7).length, hot = WX.tmax[d] > 25 ? 1 : WX.tmax[d] > 20 ? 0.4 : 0;
+    v = !live ? 0 : Math.max(0, Math.min(1, v * 0.93 + 0.03 * Math.max(0, f7 - 3) + 0.012 * hot * (p.kind === 'fisch' ? 1 : 0.4) * (f7 > 3 || p.kind === 'fisch' ? 1 : 0.3) - (p.fountain ? 0.015 : 0)));
+    a[d] = v;
+  }
+  return a;
+};
+// ---------- Hecke und Wasserschale (Roadmap Phase 6.1): Modell ----------
+// GARD.hedges = [{ s: 'N' | 'W' | 'O' | 'S', k: 'wild' | 'hainbuche' | 'liguster', y, d }]: je Seite eine Hecke auf einem
+// Pflanzstreifen außen am Rasen. Gepflanzt wird als kleine Heckenpflanze (60–80 cm), sie wächst vor allem im Mai und Juni.
+// Ein Formschnitt (ACTS 'hedgecut', b = 'h' + Seite) hält die Höhe. Starke Schnitte sind nach dem Naturschutzgesetz
+// vom 1. März bis 30. September verboten; ein schonender Formschnitt ist ab Ende Juni erlaubt, wenn keine Vögel mehr brüten.
+// Eine Wildhecke wird nur im Winter ausgelichtet. Im Westen nimmt eine Hecke den Beeten abends Sonne, im Osten morgens,
+// im Süden den ganzen Tag; im Norden nur früh und spät im Sommer. Heckenbrüter und Beerenfresser kommen öfter als Gäste.
+const HEDGE = {
+  wild: { n: 'Wildhecke', h0: 0.8, rate: 0.5, max: 3.0, cut: 2.0, cutW: true, leaf: [105, 300], bloom: [110, 140], berry: [245, 320], winter: 0,
+    t: 'Weißdorn, Hundsrose, Schlehe, Holunder und Hasel. Blüht im Frühjahr für Wildbienen, im Herbst hängen Beeren für Vögel. Wird nur im Winter ausgelichtet.' },
+  hainbuche: { n: 'Hainbuchenhecke', h0: 0.8, rate: 0.45, max: 3.5, cut: 1.8, leaf: [110, 295], winter: 0.7,
+    t: 'Dicht und schnittverträglich. Das braune Laub bleibt bis zum Frühjahr hängen, so ist die Hecke auch im Winter Sichtschutz und Unterschlupf.' },
+  liguster: { n: 'Ligusterhecke', h0: 0.6, rate: 0.4, max: 3.0, cut: 1.6, leaf: [100, 330], bloom: [165, 195], berry: [260, 350], winter: 0.5,
+    t: 'Wintergrün, im Juni duftende weiße Blüten für Bienen, im Herbst schwarze Beeren für Vögel (für Menschen giftig).' }
+};
+const HSIDE = { N: 'Norden', W: 'Westen', O: 'Osten', S: 'Süden' }, HNORM = { N: [0, -1], S: [0, 1], W: [-1, 0], O: [1, 0] };
+// Strecke einer Hecke: Mitte des Pflanzstreifens 0,3 m außerhalb des Rasens; Rasen ist um (0, −0,2) zentriert
+const hedgeSeg = (s) => {
+  const w = GARD.lawn.w, dd = GARD.lawn.d, z0 = -0.2 - dd / 2, z1 = -0.2 + dd / 2, x0 = -w / 2, x1 = w / 2;
+  if (s === 'N') return { ax: x0 + 0.45, az: z0 - 0.3, bx: x1 - 0.45, bz: z0 - 0.3, dir: 'x' };
+  if (s === 'W') return { ax: x0 - 0.3, az: z0 + 0.45, bx: x0 - 0.3, bz: z1 - 0.45, dir: 'z' };
+  if (s === 'S') return { ax: x0 + 0.45, az: z1 + 0.3, bx: x1 - 0.45, bz: z1 + 0.3, dir: 'x' };
+  return { ax: x1 + 0.3, az: z0 + 0.45, bx: x1 + 0.3, bz: z1 - 0.45, dir: 'z' };
+};
+// Wuchs im Jahr: Anteil des Jahrestriebs bis Tag d (Mai bis Anfang Juli, kleiner Johannistrieb im August)
+const hedgeGrow = (d) => 0.85 * Math.max(0, Math.min(1, (d - 110) / 75)) + 0.15 * Math.max(0, Math.min(1, (d - 205) / 30));
+const hedgeCuts = (H, y) => ACTS.filter((e) => e.t === 'hedgecut' && e.b === 'h' + H.s && (e.y || Y0) === y).map((e) => e.d).sort((a, b) => a - b);
+// Höhe in Metern am Tag d des Jahres y (vor der Pflanzung 0)
+const hedgeH = (H, y, d) => {
+  if (y < H.y || (y === H.y && d < H.d)) return 0;
+  const K = HEDGE[H.k] || HEDGE.wild; let h = K.h0;
+  for (let yy = H.y; yy <= y; yy++) {
+    const end = yy === y ? d : 366; let last = yy === H.y ? hedgeGrow(H.d) : 0;
+    hedgeCuts(H, yy).filter((c) => c <= end && (yy > H.y || c >= H.d)).forEach((c) => { h = Math.min(K.max, h + K.rate * Math.max(0, hedgeGrow(c) - last)); h = Math.min(h, K.cut); last = hedgeGrow(c); });
+    h = Math.min(K.max, h + K.rate * Math.max(0, hedgeGrow(end) - last));
+  }
+  return h;
+};
+// Laub 0–1: voll belaubt 1, kahl 0, im Winter je nach Art (Hainbuche hält braunes Laub, Liguster ist wintergrün)
+const hedgeLeaf = (H, d) => { const K = HEDGE[H.k] || HEDGE.wild; return d >= K.leaf[0] && d <= K.leaf[1] ? 1 : K.winter; };
+const hedgeOf = (s) => (GARD.hedges || []).find((H) => H.s === s) || null;
+// Wann darf geschnitten werden? Formhecken ab Johanni (24. Juni) bis Ende Februar, Wildhecken nur Oktober bis Februar
+const hedgeCutOk = (H, d) => (H.k === 'wild' ? d >= 274 || d < 60 : d >= 176 || d < 60);
+const hedgeNest = (d) => d >= 60 && d < 176; // Brutzeit in Hecken: März bis Ende Juni
+// Schattenwürfe für das Lichtmodell: je Lichttag die Strecken mit Höhe (kahle Hecken werfen kaum Schatten)
+const hedgeAt = (y, d, extra) => (GARD.hedges || []).concat(extra || []).map((H) => { const g = hedgeSeg(H.s); return [g.ax, g.az, g.bx, g.bz, H.fix != null ? H.fix : hedgeH(H, y, d) * (hedgeLeaf(H, d) > 0.4 ? 1 : 0)]; }).filter((q) => q[4] > 0.1);
+// Trifft der Strahl von (px, py, pz) Richtung Sonne (ex, ey, ez) eine Hecke?
+const hedgeHit = (HS, px, py, pz, ex, ey, ez) => {
+  for (let u = 0; u < HS.length; u++) {
+    const [ax, az, bx, bz, h] = HS[u];
+    if (az === bz) { if (Math.abs(ez) < 1e-4) continue; const t = (az - pz) / ez; if (t <= 0) continue; const x = px + ex * t; if (x >= ax && x <= bx && py + ey * t < h) return true; }
+    else { if (Math.abs(ex) < 1e-4) continue; const t = (ax - px) / ex; if (t <= 0) continue; const z = pz + ez * t; if (z >= az && z <= bz && py + ey * t < h) return true; }
+  }
+  return false;
+};
+const hedgeSig = () => (GARD.hedges || []).map((H) => H.s + H.k + ':' + LDAYS.map((d) => (hedgeH(H, st.year, d) * (hedgeLeaf(H, d) > 0.4 ? 1 : 0)).toFixed(1)).join(',')).join(';');
+// Vögel: Hecken bieten Nistplätze, Beeren im Herbst ziehen Drosseln, Stare, Gimpel und Grasmücken an
+const HEDGEBIRD = ['moench', 'gimpel', 'gruenfink', 'rotk', 'buchfink', 'stieglitz'], BERRYBIRD = ['star', 'moench', 'gimpel', 'amsel'];
+const hedgeBirds = (k, d) => {
+  let f = 1; (GARD.hedges || []).forEach((H) => { const h = hedgeH(H, st.year, d); if (h < 1) return; const K = HEDGE[H.k];
+    if (HEDGEBIRD.includes(k)) f = Math.max(f, 1.5);
+    if (K.berry && d >= K.berry[0] && d <= K.berry[1] && BERRYBIRD.includes(k)) f = Math.max(f, 2); });
+  return f;
+};
+const hedgeBerry = (H, d) => { const K = HEDGE[H.k]; return !!(K.berry && d >= K.berry[0] && d <= K.berry[1] && hedgeH(H, st.year, d) >= 1); };
+const hedgeBloom = (H, d) => { const K = HEDGE[H.k]; return !!(K.bloom && d >= K.bloom[0] && d <= K.bloom[1] && hedgeH(H, st.year, d) >= 0.9); };
+
+// ---------- Wasserschale ----------
+// GARD.bath = { x, z }. Frisches Wasser (ACTS 'bathfill', b = 'bath') hält bei Hitze zwei Tage, sonst vier:
+// Dann ist es verdunstet oder verschmutzt (NABU: im Sommer täglich reinigen, damit sich keine Krankheiten ausbreiten).
+// Bei Frost friert sie ein. Volle Schale von Mai bis September: Vögel kommen zum Trinken und Baden, ein Gast mehr am Tag.
+const bathFills = () => actsOf('bathfill', 'bath', st.year).map((e) => e.d);
+const bathFrozen = (d) => WX.tmax[d] < 1 || WX.tmin[d] < -3;
+const bathFull = (d) => {
+  if (!GARD.bath || bathFrozen(d)) return false;
+  if (WX.rain[d] > 4 && d >= 60 && d <= 330) return true; // Regen füllt die Schale nach
+  return bathFills().some((f) => f <= d && d - f < (WX.tmax[d] > 25 ? 2 : 4));
+};
+const bathSeason = (d) => d >= 121 && d <= 273;
 // ---------- Obstbäume: Jahresmodell ----------
 // Jeder Baum hat einen Zustand zu Jahresbeginn (Astgruppen, Blütenknospen, Infektionsdruck). Ein Jahr wird Tag für Tag gerechnet:
 // Kältesumme und Wärmesumme → Austrieb und Blüte; Frost je Knospenstadium; Bestäubung (Sorten, Bienenflug);
@@ -1999,7 +2118,7 @@ const loadSaved = () => {
 const sanData = () => {
   if (GARD && typeof GARD === 'object' && !LOCS[GARD.loc]) GARD.loc = 'ulm'; // unbekannter Standort (Import, alter Stand)
   const okB = (b) => typeof b === 'string' && /^[A-Za-z0-9]{1,5}$/.test(b);
-  ACTS = (Array.isArray(ACTS) ? ACTS : []).filter((e) => e && ['comp', 'water', 'leaf', 'slug', 'fleece', 'spray', 'turn', 'poop', 'cover', 'empty', 'mend', 'grass', 'gmulch', 'shoo', 'rinse'].includes(e.t) && okB(e.b) && Number.isFinite(+e.d)).map((e) => ({ t: e.t, b: e.b, d: +e.d, y: Math.round(fin(e.y, 2000, 2200, Y0)), mm: e.mm != null ? fin(e.mm, 1, 60, 10) : undefined, l: e.l != null ? Math.round(fin(e.l, 0, 999, 0)) : undefined }));
+  ACTS = (Array.isArray(ACTS) ? ACTS : []).filter((e) => e && ['comp', 'water', 'leaf', 'slug', 'fleece', 'spray', 'turn', 'poop', 'cover', 'empty', 'mend', 'grass', 'gmulch', 'shoo', 'rinse', 'fishfeed', 'hedgecut', 'bathfill'].includes(e.t) && okB(e.b) && Number.isFinite(+e.d)).map((e) => ({ t: e.t, b: e.b, d: +e.d, y: Math.round(fin(e.y, 2000, 2200, Y0)), mm: e.mm != null ? fin(e.mm, 1, 60, 10) : undefined, l: e.l != null ? Math.round(fin(e.l, 0, 999, 0)) : undefined }));
   // Eingriffe an Obstbäumen: bekannte Art, Baum, Tag, Astgruppe, Schnitt- oder Veredlungsart, Sorte
   TACTS = (Array.isArray(TACTS) ? TACTS : []).filter((e) => e && TACT_T.includes(e.t) && typeof e.tr === 'string' && /^(O[0-9]{1,3}|boerse)$/.test(e.tr) && Number.isFinite(+e.d)).map((e) => { const o = { t: e.t, tr: e.tr, d: Math.round(fin(e.d, 1, 366, 1)), y: Math.round(fin(e.y, 2000, 2200, Y0)) }; if (e.g != null) o.g = Math.round(fin(e.g, -1, 4, -1)); if (typeof e.k === 'string' && (CUTK[e.k] || GRAFTM[e.k])) o.k = e.k; if (typeof e.v === 'string' && sortArt(e.v)) o.v = e.v; return o; }).filter((e) => (e.t !== 'cut' || e.k) && (e.t !== 'graft' || (e.k && e.v && e.g >= 0)) && (e.t !== 'reiser' || e.v)).slice(-600);
   JOUR = (Array.isArray(JOUR) ? JOUR : []).filter((j) => j && ['harvest', 'work', 'note'].includes(j.t) && Number.isFinite(+j.d)).map((j) => ({ t: j.t, d: Math.round(fin(j.d, 1, 366, 1)), y: Math.round(fin(j.y, 2000, 2200, Y0)), b: okB(j.b) ? j.b : undefined, k: CROP[j.k] ? j.k : undefined, kg: j.kg != null ? fin(j.kg, 0, 1000, 0) : undefined, txt: j.txt != null ? String(j.txt).slice(0, 300) : undefined })).filter((j) => j.t !== 'harvest' || j.k);
@@ -2975,7 +3094,7 @@ const chrM = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.35, s
 const chr = new THREE.Mesh(chrGeo, chrM); chr.visible = false; scene.add(chr);
 // ---------- Große Werkzeuge: holt die Figur aus dem Schuppen (die Gießkanne an der Regentonne) ----------
 // Reine Darstellung: die Arbeit ist über CMD schon erledigt, der Gang zum Schuppen ändert nichts an der Rechnung.
-const BIGT = { cover: 'rechen', comp: 'spaten', turn: 'gabel', clear: 'gabel', pile: 'rechen', fleece: 'vlies', roof: 'vlies', nest: 'kasten', water: 'kanne', Tcut: 'leiter', Tpick: 'leiter', Tthin: 'leiter', Tmumien: 'leiter', Tmonilia: 'leiter', Trake: 'rechen', TfleeceT: 'vlies', TwaterT: 'kanne', Thotel: 'kasten', Tnest: 'kasten' };
+const BIGT = { pond: 'spaten', cover: 'rechen', comp: 'spaten', turn: 'gabel', clear: 'gabel', pile: 'rechen', fleece: 'vlies', roof: 'vlies', nest: 'kasten', water: 'kanne', Tcut: 'leiter', Tpick: 'leiter', Tthin: 'leiter', Tmumien: 'leiter', Tmonilia: 'leiter', Trake: 'rechen', TfleeceT: 'vlies', TwaterT: 'kanne', Thotel: 'kasten', Tnest: 'kasten' };
 const toolSpot = (k) => (k === 'kanne' ? { x: BARREL.x - 0.05, z: BARREL.z + 0.5 } : { x: SHED.x - 0.18, z: SHED.z + 0.9 });
 const drawTool = (g, k, m) => {
   g.save(); g.translate((CW - 160) / 2, 0); const cx = 80, lean = m === 'lean';
@@ -3055,6 +3174,9 @@ const blockers = () => {
   out.push(['r', SHED.x, SHED.z, 0.6, 0.5], ['c', BARREL.x, BARREL.z, 0.36], ...(GARD.tank2 ? [['c', BARREL2.x, BARREL2.z, 0.36]] : []), ['r', GARD.heap.x, GARD.heap.z, 0.52, 0.52]);
   if (GARD.heap2) out.push(['r', GARD.heap2.x, GARD.heap2.z, 0.52, 0.52]);
   if (GARD.pile) out.push(['c', GARD.heap.x + 0.75, GARD.heap.z + 0.05, 0.34]);
+  if (GARD.pond) { const [w, d] = pondWD(); out.push(['r', GARD.pond.x, GARD.pond.z, w / 2 + 0.08, d / 2 + 0.08]); }
+  if (GARD.scare) out.push(['c', GARD.scare.x, GARD.scare.z, 0.2]);
+  if (GARD.bath) out.push(['c', GARD.bath.x, GARD.bath.z, 0.2]);
   return out;
 };
 const buildGrid = () => {
@@ -3335,18 +3457,19 @@ const refresh = (force, quiet, keepPanel) => {
       const shp = [clipLawn(pts2), clipLawn([tq(0, 0.1), tq(tl, 0.07), tq(tl, -0.07), tq(0, -0.1)])].filter((q) => q.length > 2).map((q) => new THREE.Shape(q)); sh.geometry.dispose(); sh.geometry = new THREE.ShapeGeometry(shp); sh.visible = shp.length > 0;
     });
     // Sonnenstunden je Feld: Nachbarpflanzen im selben Beet und die Obstbäume
+    const HSn = hedgeAt(st.year, d);
     sunHours = cells.map((c) => {
       let n = 0;
       for (let h = 4.5; h <= 21.75; h += 0.25) {
         const q = sunAt(d, h); if (q.el < 0.09) continue;
         const ex = -Math.sin(q.az), ez = Math.cos(q.az), sv = sunVec(q);
-        if (treeBlocks(c.x, c.b.h, c.z, sv.x, sv.y, sv.z)) continue;
+        if (treeBlocks(c.x, c.b.h, c.z, sv.x, sv.y, sv.z) || (HSn.length && hedgeHit(HSn, c.x, c.b.h, c.z, sv.x, sv.y, sv.z))) continue;
         const sh = c.b.cells.some((o) => { if (o === c || !o.look) return false; const hh = heightOf(o.look); if (hh < 0.2) return false; const L = hh / Math.tan(q.el), vx = c.x - o.x, vz = c.z - o.z, al = vx * ex + vz * ez, pe = Math.abs(vx * ez - vz * ex); return al > 0 && al < L + 0.05 && pe < 0.06 + 0.06 * o.look.wx; });
         if (!sh) n += 0.25;
       }
       return n;
     });
-    shadeNow = cells.map((c) => s.el > 0.02 && treeBlocks(c.x, c.b.h, c.z, v.x, v.y, v.z));
+    shadeNow = cells.map((c) => s.el > 0.02 && (treeBlocks(c.x, c.b.h, c.z, v.x, v.y, v.z) || (HSn.length > 0 && hedgeHit(HSn, c.x, c.b.h, c.z, v.x, v.y, v.z))));
   } else { cells.forEach((c) => { c.shadow.visible = false; }); Object.values(TREES3).forEach((T) => { T.shadow.visible = false; }); sunHours = null; shadeNow = null; }
   BEDS.forEach((b) => drawSoil(b, big));
   if (solo) drawRoots(solo, d);
@@ -3746,11 +3869,11 @@ const BIRDS = [mkBird('amsel'), mkBird('amsel'), mkBird('rotk'), mkBird('meise')
 // fester Zufall je Jahr und Tag: wer kommt, bleibt beim Neuladen gleich
 let guestKey = '', guestList = [];
 const guestsOf = (d) => {
-  const full = feedFull(d), key = st.year + ':' + d + ':' + full; if (key === guestKey) return guestList;
+  const full = feedFull(d), bath = bathSeason(d) && bathFull(d), hk = (GARD.hedges || []).map((H) => H.s + H.k + (hedgeH(H, st.year, d) >= 1 ? 1 : 0) + (hedgeBerry(H, d) ? 'b' : '')).join(''), key = st.year + ':' + d + ':' + full + bath + hk; if (key === guestKey) return guestList;
   let sd = (st.year * 977 + d * 131) % 2147483646 + 1; const r = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
   const m = monthOf(d), out = [];
-  REG.birds.forEach((b) => { if (b.wo === 'luft' || REGULAR.includes(b.k) || !BIRD[b.k]) return; let p = b.p[m]; if (full && b.fh) p = Math.min(1, p * 2.2 + 0.08); const u = r(); if (u < p * 0.6) out.push([b.k, r() * p]); });
-  guestKey = key; guestList = out.sort((a, b) => b[1] - a[1]).slice(0, full ? 5 : 3).map(([k]) => k);
+  REG.birds.forEach((b) => { if (b.wo === 'luft' || REGULAR.includes(b.k) || !BIRD[b.k]) return; let p = b.p[m]; if (full && b.fh) p = Math.min(1, p * 2.2 + 0.08); if (hk) p = Math.min(1, p * hedgeBirds(b.k, d)); if (bath) p = Math.min(1, p * 1.3 + 0.03); const u = r(); if (u < p * 0.6) out.push([b.k, r() * p]); });
+  guestKey = key; guestList = out.sort((a, b) => b[1] - a[1]).slice(0, (full ? 5 : 3) + (bath ? 1 : 0) + (/b/.test(hk) ? 1 : 0)).map(([k]) => k);
   return guestList;
 };
 const wantsFeed = (k) => { const b = birdOf(k); return !!(b && b.fh); };
@@ -3760,13 +3883,15 @@ const perchFor = (B) => {
   const d = Math.floor(st.day), wo = birdWo(B.k);
   if (wantsFeed(B.k) && feedFull(d) && frnd() < 0.75) { const a = frnd() * Math.PI * 2; return [FEED.x + Math.cos(a) * 0.09, FEED.y, FEED.z + Math.sin(a) * 0.09, 'feed']; }
   if (wo === 'stamm' && GARD.trees.length) { const t = GARD.trees[Math.floor(frnd() * GARD.trees.length)], cd = camDir(st.az, st.el), L = Math.hypot(cd.x, cd.z) || 1, top = ulOf(t.art, t.ul).stem; return [t.x + cd.x / L * 0.07, 0.35 + frnd() * Math.max(0.2, top * 0.9 - 0.35), t.z + cd.z / L * 0.07, 'stamm']; }
-  const p = perches(), q = p[Math.floor(frnd() * p.length)]; return [q[0], q[1], q[2], ''];
+  const p = perches(), bath = p.filter((q) => q[3] === 'bath'), q = bath.length && frnd() < 0.35 ? bath[Math.floor(frnd() * bath.length)] : p[Math.floor(frnd() * p.length)]; return [q[0], q[1], q[2], q[3] || ''];
 };
 const perchGo = (B, t, wait) => { const q = perchFor(B); flyTo(B, t, q[0], q[1], q[2], (tt) => { B.st = 'perch'; B.at = q[3]; B.next = tt + wait(); }); };
 const perches = () => {
   const o = [[BARREL.x + 0.12, 0.8, BARREL.z], [SHED.x, 1.57, SHED.z + 0.15], [GARD.heap.x - 0.3, 0.655, GARD.heap.z + 0.41], [GARD.heap.x + 0.3, 0.655, GARD.heap.z + 0.41]];
   BEDS.forEach((b) => o.push([b.x + b.w * 0.3, b.h + 0.02, b.z + b.d / 2 + 0.035], [b.x - b.w * 0.35, b.h + 0.02, b.z - b.d / 2 - 0.035]));
   if (GARD.nest) o.push([nestBox.position.x, nestBox.position.y + 0.25, nestBox.position.z]);
+  if (GARD.bath) { const d = Math.floor(st.day); if (bathFull(d)) o.push([GARD.bath.x + 0.17, 0.47, GARD.bath.z, 'bath'], [GARD.bath.x - 0.12, 0.47, GARD.bath.z + 0.12, 'bath']); }
+  (GARD.hedges || []).forEach((H) => { const h = hedgeH(H, st.year, Math.floor(st.day)); if (h < 0.7) return; const g = hedgeSeg(H.s); [0.25, 0.6, 0.8].forEach((u) => o.push([g.ax + (g.bx - g.ax) * u, h + 0.02, g.az + (g.bz - g.az) * u])); });
   return o;
 };
 const flyTo = (B, t, x, y, z, then) => { const dist = Math.hypot(x - B.x, y - B.y, z - B.z); B.fl = { t0: t, dur: Math.max(500, dist / 1.9 * 1000), x0: B.x, y0: B.y, z0: B.z, x1: x, y1: y, z1: z, then }; B.st = 'fly'; };
@@ -3802,7 +3927,7 @@ const animBird = (B, t, dt, d, dd) => {
     else if (B.st !== 'fly') { B.st = 'inbox'; B.next = t + frnd() * 2500; }
   } else if (B.st === 'perch') {
     const wo = birdWo(B.k);
-    tex = B.at === 'feed' || B.at === 'stamm' ? (Math.floor(t / 400) % 3 ? 'stand0' : 'peck0') : 'stand' + (Math.floor(t / 900) % 2);
+    tex = B.at === 'feed' || B.at === 'stamm' || B.at === 'bath' ? (Math.floor(t / 400) % 3 ? 'stand0' : 'peck0') : 'stand' + (Math.floor(t / 900) % 2);
     if (B.at === 'feed' && !feedFull(d)) B.next = Math.min(B.next, t);
     if (lure) { const s = landSpot(B, [FIG.x, FIG.z, 0.65]); if (s) flyTo(B, t, s[0], 0, s[1]); }
     else if (B.at && near(0.35)) perchGo(B, t, () => 4000 + frnd() * 6000);
@@ -4364,6 +4489,11 @@ const CMD = {
   dog(o) { GARD.dog = o ? sanDog(o) : false; if (!GARD.dog) GARD.dogCorner = null; resim(); },
   dogCorner() { const [x, z] = dogCornerSpot(); GARD.dogCorner = { x: +x.toFixed(2), z: +z.toFixed(2) }; resim(); },
   // Vogelscheuche aufstellen oder umsetzen (frischt die Wirkung auf), null = abbauen; Kleidung nur zum Ansehen
+  // Teich anlegen, umsetzen (x, z), Art wechseln oder zuschütten (null)
+  pond(o) { if (!o) GARD.pond = null; else { const p = GARD.pond, d = today(); GARD.pond = { x: o.x, z: o.z, size: o.size || (p && p.size) || 'mittel', kind: o.kind || (p && p.kind) || 'natur', y: p ? p.y : st.year, d: p ? p.d : d, ky: p && (!o.kind || o.kind === p.kind) ? p.ky : st.year, kd: p && (!o.kind || o.kind === p.kind) ? p.kd : d, fountain: !!(p && p.fountain) }; } applyGarden(false); },
+  hedge(side, kind) { const o = (GARD.hedges || []).filter((H) => H.s !== side); if (kind) o.push({ s: side, k: kind, y: st.year, d: today() }); GARD.hedges = o.length ? o : undefined; if (!kind) ACTS = ACTS.filter((e) => !(e.t === 'hedgecut' && e.b === 'h' + side)); applyGarden(false); },
+  bath(o) { GARD.bath = o ? { x: o.x, z: o.z } : null; applyGarden(false); },
+  pondKind(kind) { const p = GARD.pond; if (!p || p.kind === kind) return; p.kind = kind; p.ky = st.year; p.kd = today(); resim(); },
   scare(x, z) { if (x == null) GARD.scare = null; else GARD.scare = { x, z, y: st.year, d: today(), hat: GARD.scare ? GARD.scare.hat : 0, coat: GARD.scare ? GARD.scare.coat : 0 }; resim(); },
   scareDress(coat, hat) { if (!GARD.scare) return; GARD.scare.coat = coat; GARD.scare.hat = hat; save(); },
   // Vogelnetz über das Beet (Erdbeeren): hält Amseln ab
@@ -5699,6 +5829,8 @@ const gardenEditor = () => {
   { const [ry, rd] = realNow(); h += '<button class="switch" data-act="realCal" aria-pressed="' + st.realCal + '"><span>Echter Kalender<br><span class="note">' + (st.realCal ? 'Heute ist der ' + fmt(rd) + ' ' + ry + '. Die Zeit läuft wie in echt, beim Wiederkommen zeigt der Rückblick, was passiert ist.' : 'Aus: Beispieljahr ab 21. Mai 2026. An: Heute ist der ' + fmt(rd) + ' ' + ry + '.') + '</span></span><i></i></button>'; }
   h += '<h3>Grundstück</h3>' + stepper('Breite', 'lawn', m1(L.w), 'm', 'w') + stepper('Länge', 'lawn', m1(L.d), 'm', 'd');
   h += treeEditor();
+  h += '<h3>Teich</h3><div class="note">' + (GARD.pond ? (GARD.pond.kind === 'fisch' ? 'Fischteich' : 'Naturteich') + ', ' + GARD.pond.size + '. Antippen im Garten zeigt, wer darin lebt.' : 'Ein Naturteich holt Frösche und Molche in den Garten, die Schnecken fressen. Ein Fischteich hat Goldfische zum Füttern.') + '</div><div class="btnrow"><button class="btn ghost" data-act="pondNew">' + (GARD.pond ? 'Teich ändern oder umsetzen' : 'Teich anlegen') + '</button>' + (GARD.pond ? '<button class="btn ghost" data-act="pondDel">Zuschütten</button>' : '') + '</div>';
+  { const hs = GARD.hedges || []; h += '<h3>Hecke und Wasserschale</h3><div class="note">' + (hs.length ? hs.map((H) => HEDGE[H.k].n + ' im ' + HSIDE[H.s] + ', ' + m1(hedgeH(H, st.year, Math.floor(st.day))) + ' m').join('; ') + '. ' : 'Eine Hecke am Rand gibt Vögeln Nistplätze und Beeren. Im Westen oder Osten nimmt sie den Beeten etwas Sonne. ') + (GARD.bath ? 'Die Wasserschale steht.' : 'Eine Wasserschale lockt im Sommer badende Vögel an.') + '</div><div class="btnrow">' + (hs.length < 4 ? '<button class="btn ghost" data-act="hedgeNew">Hecke pflanzen</button>' : '') + '<button class="btn ghost" data-act="bathNew">' + (GARD.bath ? 'Wasserschale umsetzen' : 'Wasserschale aufstellen') + '</button></div>'; }
   h += '<h3>Beete</h3>';
   BEDS.forEach((b) => {
     h += '<div class="bedEd' + (gs === b.id ? ' sel' : '') + '"><div class="bh"><b>Beet ' + b.id + '</b><input data-bid="' + b.id + '" class="bName" maxlength="30" value="' + esc(b.title) + '" aria-label="Name von Beet ' + b.id + '"><button class="mini" data-act="delBed" data-id="' + b.id + '" aria-label="Beet ' + b.id + ' entfernen">×</button></div>';
@@ -5817,7 +5949,7 @@ const moveDone = (dr) => { const o = typeof dr.w === 'string' ? GARD[dr.w] : dr.
 // Erst antippen zeigt Kronengröße und Schatten, „Hier pflanzen“ setzt den Baum. Beide Modi gehen über CMD.plantTree.
 let treePlace = null; // { art, v, ul, pick: {x, z, shade} }
 // weitere Dinge im Garten, die Platz brauchen (Vogelscheuche …): Liste von { x, z, r }
-const gardenThings = () => (GARD.scare ? [{ x: GARD.scare.x, z: GARD.scare.z, r: 0.3 }] : []);
+const gardenThings = () => (GARD.scare ? [{ x: GARD.scare.x, z: GARD.scare.z, r: 0.3 }] : []).concat(GARD.pond ? [{ x: GARD.pond.x, z: GARD.pond.z, r: Math.max(...pondWD()) / 2 }] : []);
 const extraBlocked = (x, z, r) => gardenThings().some((o) => Math.hypot(x - o.x, z - o.z) < r + o.r);
 const tpG = new THREE.Group(); tpG.visible = false; scene.add(tpG);
 const tpOkM = new THREE.MeshBasicMaterial({ color: 0x2f8a5a, depthTest: false });
@@ -5846,6 +5978,7 @@ const treeSpots = (art, ul) => { const L = GARD.lawn, o = []; for (let x = -L.w 
 const tpBuild = () => {
   tpG.children.slice().forEach((m) => tpG.remove(m));
   if (!treePlace) { tpG.visible = false; return; }
+  if (treePlace.gen) { treePlace.gen.draw(tpG, treePlace.pick); tpG.visible = true; return; }
   if (treePlace.scare) { const p = treePlace.pick; if (p) { const r = new THREE.Mesh(TPG.ring, tpRingM), f = new THREE.Mesh(TPG.circ, tpCrownM); [f, r].forEach((m, i) => { m.scale.set(SCARER, SCARER, 1); m.rotation.x = -Math.PI / 2; m.position.set(p.x, 0.025 + i * 0.003, p.z); tpG.add(m); }); const dt = new THREE.Mesh(TPG.dot, tpOkM); dt.rotation.x = -Math.PI / 2; dt.position.set(p.x, 0.03, p.z); dt.renderOrder = 4; tpG.add(dt); } tpG.visible = true; return; }
   const dot = TPG.dot, edge = TPG.edge;
   treeSpots(treePlace.art, treePlace.ul).forEach((s) => { [[edge, tpEdgeM, 0.02, 3], [dot, s.shade.length ? tpShM : tpOkM, 0.021, 4]].forEach(([g, mt, y, o]) => { const m = new THREE.Mesh(g, mt); m.rotation.x = -Math.PI / 2; m.position.set(s.x, y, s.z); m.renderOrder = o; tpG.add(m); }); });
@@ -5860,6 +5993,7 @@ const tpBuild = () => {
 const tpBar = () => {
   const el = $('#placeBar'); el.style.display = treePlace ? 'flex' : 'none'; if (!treePlace) return;
   const p = treePlace.pick;
+  if (treePlace.gen) { $('#placeT').textContent = treePlace.gen.text(p); $('#placeGo').textContent = treePlace.gen.go; $('#placeGo').hidden = !p; return; }
   if (treePlace.scare) { const cov = p ? scareCovers(p.x, p.z) : []; $('#placeT').textContent = !p ? 'Vogelscheuche: Platz im Rasen antippen' : cov.length ? 'Schützt ' + cov.join(', ') : 'Im Kreis sind keine Erdbeeren oder Kirschen'; $('#placeGo').textContent = 'Hier aufstellen'; $('#placeGo').hidden = !p; return; }
   $('#placeGo').textContent = 'Hier pflanzen';
   const nm = OBST[treePlace.art].baum;
@@ -5877,6 +6011,7 @@ const treePlaceEnd = () => { treePlace = null; tpBuild(); tpBar(); };
 // Tipp in den Garten: nächsten freien Platz wählen (höchstens 0,45 m daneben)
 const tpTap = (x, y) => {
   if (!treePlace) return false; const g = groundAt(x, y); if (!g) return true;
+  if (treePlace.gen) { const s = treePlace.gen.spotAt(g.x, g.z); if (!s) { toast(treePlace.gen.no); return true; } treePlace.pick = s; tpBuild(); tpBar(); return true; }
   if (treePlace.scare) { const s = scareSpotAt(g.x, g.z); if (!s) { toast('Dort geht es nicht: Die Vogelscheuche steht im Rasen, nicht auf dem Weg oder am Schuppen.'); return true; } treePlace.pick = s; tpBuild(); tpBar(); return true; }
   let s = treeSpotAt(g.x, g.z, treePlace.art, treePlace.ul);
   if (!s) { let best = null; treeSpots(treePlace.art, treePlace.ul).forEach((q) => { const dd = Math.hypot(q.x - g.x, q.z - g.z); if (dd < 0.45 && (!best || dd < best.d)) best = { d: dd, q }; }); s = best && best.q; }
@@ -5885,6 +6020,7 @@ const tpTap = (x, y) => {
 };
 const treePlaceGo = () => {
   const tp = treePlace; if (!tp || !tp.pick) return; treePlaceEnd();
+  if (tp.gen) { tp.gen.done(tp.pick); return; }
   if (tp.scare) { scareGo(tp.pick); return; }
   const id = CMD.plantTree(tp.art, tp.v, tp.ul, tp.pick.x, tp.pick.z);
   if (id) { const t = treeById(id); toast('Gepflanzt: ' + treeName(t)); if (isCozy()) figDo(treeSpot(t), 'kneel', null, null, 'plant'); }
@@ -6280,7 +6416,7 @@ const objDef = (k) => {
   }
   if (k === 'shed') {
     return { t: 'Schuppen', i: 'Hier liegen Gießkanne, Kompostgabel, Mäher, Leiter und Saatgut.',
-      a: [cz && MEAD.mesh && !FIG.mow ? ['mow', 'Rasen mähen', true] : null, GARD.trees.length < 6 ? ['tree', 'Obstbaum pflanzen', true] : null, !GARD.scare ? ['scareNew', 'Vogelscheuche aufstellen', true] : null].concat(typeof shedActs === 'function' ? shedActs() : []).filter(Boolean) };
+      a: [cz && MEAD.mesh && !FIG.mow ? ['mow', 'Rasen mähen', true] : null, GARD.trees.length < 6 ? ['tree', 'Obstbaum pflanzen', true] : null, !GARD.scare ? ['scareNew', 'Vogelscheuche aufstellen', true] : null, !GARD.pond ? ['pondNew', 'Teich anlegen', true] : null, (GARD.hedges || []).length < 4 ? ['hedgeNew', 'Hecke pflanzen', true] : null, !GARD.bath ? ['bathNew', 'Wasserschale aufstellen', true] : null].concat(typeof shedActs === 'function' ? shedActs() : []).filter(Boolean) };
   }
   const x = OBJX.find((o) => o.k === k); return x ? x.def() : null;
 };
@@ -6412,6 +6548,310 @@ OBJX.push({
     if (a === 'dcall') callDog();
     if (a === 'drinse') { CMD.act('rinse', 'lawn'); MEAD.ovDirty = true; toast('Nachgegossen: Verdünnt verbrennt der Urin das Gras nicht.'); if (isCozy()) figDo(null, 'water', 'Schnell Wasser drauf.', drop, 'water'); }
     if (a === 'dcorner') { CMD.dogCorner(); toast('Die Buddelecke ist angelegt: Sand in der Rasenecke. Dort darf ' + GARD.dog.n + ' graben, die Beete bleiben heil.'); if (isCozy()) figDo({ x: GARD.dogCorner.x, z: GARD.dogCorner.z + 0.3 }, 'kneel', 'Hier darfst du buddeln.', heart, 'clear'); }
+  }
+});
+// ---------- Gartenteich (Roadmap Phase 6.2): Bild, Leben, Anlegen, Menü ----------
+// Das Modell steht in 42-teich.js. Hier: Wasser mit Ufer und Steinen, Schilf, Seerosen (Naturteich), Goldfische (Fischteich),
+// Frösche am Ufer, Libellen über dem Wasser, Ringe auf dem Wasser. Algen färben das Wasser grün, im Frost friert es zu.
+const pondG = new THREE.Group(); scene.add(pondG);
+const pondMs = {
+  water: new THREE.MeshPhongMaterial({ color: 0x6aa3b5, transparent: true, opacity: 0.84, shininess: 30, specular: 0x24343a, depthWrite: false }),
+  bank: lam(0x5d6a45), rim: lam(0xa89c88), stone: new THREE.MeshPhongMaterial({ color: 0x9c958a, flatShading: true, shininess: 0, specular: 0 }),
+  reed: lam(0x6f8f45), cat: lam(0x6b4a2e), pad: lam(0x4f8a3e), lily: lam(0xfaf4ee), fish: new THREE.MeshBasicMaterial({ color: 0xf07a28, transparent: true, opacity: 0.82, depthWrite: false }),
+  ring: new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.6, depthWrite: false, side: THREE.DoubleSide })
+};
+const PONDG = { stone: new THREE.IcosahedronGeometry(1, 0), reed: new THREE.ConeGeometry(0.012, 1, 4), cat: new THREE.CylinderGeometry(0.018, 0.018, 0.09, 6), pad: new THREE.CircleGeometry(1, 14, 0.3, 5.7), lily: new THREE.IcosahedronGeometry(1, 0), fish: new THREE.CircleGeometry(1, 10) };
+PONDG.reed.translate(0, 0.5, 0);
+let pondKey = '', pondWater = null, pondGeo = [];
+const POND3 = { fish: [], rip: [], frog: null, flies: [], feedT: 0, feedAt: null };
+// Umriss: Ellipse mit leichtem Wellenrand, damit es nicht wie ein Planschbecken aussieht
+const pondShape = (w, d, grow) => { const sh = new THREE.Shape(); for (let k = 0; k <= 40; k++) { const a = k / 40 * Math.PI * 2, r = 1 + 0.06 * Math.sin(3 * a + 1) + 0.04 * Math.sin(5 * a), x = Math.cos(a) * (w / 2 + grow) * r, z = Math.sin(a) * (d / 2 + grow) * r; if (k) sh.lineTo(x, z); else sh.moveTo(x, z); } return sh; };
+const pondFlat = (w, d, grow, m, y) => { const g = new THREE.ShapeGeometry(pondShape(w, d, grow)); g.rotateX(-Math.PI / 2); pondGeo.push(g); const o = new THREE.Mesh(g, m); o.position.y = y; o.userData.pond = 1; return o; };
+const buildPond = () => {
+  pondG.children.slice().forEach((o) => pondG.remove(o)); pondGeo.forEach((g) => g.dispose()); pondGeo = []; POND3.fish = []; POND3.rip = []; pondWater = null;
+  const p = GARD.pond; if (!p || st.roots) return;
+  const [w, d] = pondWD(p); pondG.position.set(p.x, 0, p.z);
+  let s = 31 + Math.round(p.x * 7 + p.z * 13); const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+  pondG.add(pondFlat(w, d, 0.16, pondMs.rim, 0.006), pondFlat(w, d, 0.05, pondMs.bank, 0.008));
+  pondWater = pondFlat(w, d, -0.02, pondMs.water, 0.013); pondWater.renderOrder = 2; pondG.add(pondWater);
+  // Steine am Ufer
+  for (let k = 0; k < 18; k++) { const a = k / 18 * Math.PI * 2 + r() * 0.2, m = new THREE.Mesh(PONDG.stone, pondMs.stone), sc = 0.04 + r() * 0.05; m.position.set(Math.cos(a) * (w / 2 + 0.1), sc * 0.4, Math.sin(a) * (d / 2 + 0.1)); m.scale.set(sc * 1.3, sc, sc); m.rotation.set(r() * 3, r() * 3, r() * 3); m.userData.pond = 1; pondG.add(m); }
+  // Schilf an einem Ende (im Naturteich mehr), mit zwei Rohrkolben
+  const nR = p.kind === 'natur' ? 14 : 6;
+  for (let k = 0; k < nR; k++) { const a = -0.5 + r() * 1.1, m = new THREE.Mesh(PONDG.reed, pondMs.reed), h = 0.35 + r() * 0.3; m.position.set(Math.cos(a) * w * 0.42, 0, Math.sin(a) * d * 0.42); m.scale.set(1, h, 1); m.rotation.z = (r() - 0.5) * 0.25; m.userData.pond = 1; pondG.add(m); if (k < 2) { const c = new THREE.Mesh(PONDG.cat, pondMs.cat); c.position.set(m.position.x, h * 0.85, m.position.z); pondG.add(c); } }
+  // Seerosen im Naturteich
+  if (p.kind === 'natur') for (let k = 0; k < 5; k++) { const m = new THREE.Mesh(PONDG.pad, pondMs.pad), sc = 0.06 + r() * 0.04; m.rotation.set(-Math.PI / 2, 0, r() * 6); m.position.set((r() - 0.6) * w * 0.55, 0.016, (r() - 0.5) * d * 0.55); m.scale.setScalar(sc); m.userData.pad = 1; pondG.add(m); if (k < 2) { const f = new THREE.Mesh(PONDG.lily, pondMs.lily); f.position.set(m.position.x + 0.02, 0.03, m.position.z); f.scale.setScalar(0.025); f.userData.lily = 1; pondG.add(f); } }
+  // Goldfische unter der Wasserfläche
+  if (p.kind === 'fisch') for (let k = 0; k < 5; k++) { const m = new THREE.Mesh(PONDG.fish, pondMs.fish); m.rotation.x = -Math.PI / 2; m.scale.set(0.085, 0.034, 1); m.position.set((r() - 0.5) * w * 0.5, 0.0145, (r() - 0.5) * d * 0.5); m.renderOrder = 3; m.userData.fish = { a: r() * 6.28, v: 0.06 + r() * 0.05, t: 0 }; pondG.add(m); POND3.fish.push(m); }
+};
+// Frosch und Libelle als flache Bilder (wie die übrigen Tiere, 66-getier.js)
+const frogTex = (pose) => hiTex(64, 48, (g) => {
+  const body = '#6f9a3e', dark = '#4f7330', belly = '#d9e2a8';
+  if (pose === 'jump') { fE(g, 34, 24, 15, 7, body, -0.3); g.strokeStyle = body; g.lineWidth = 4; g.beginPath(); g.moveTo(22, 28); g.lineTo(8, 36); g.moveTo(42, 22); g.lineTo(54, 14); g.stroke(); fE(g, 44, 18, 2.4, 2.4, '#ffffff'); fE(g, 44.5, 18, 1.2, 1.2, '#222'); return; }
+  fE(g, 32, 40, 16, 6, dark); fE(g, 32, 32, 15, 11, body); fE(g, 34, 36, 9, 5, belly);
+  [[24, 22], [38, 22]].forEach(([x, y]) => { fE(g, x, y, 5, 5, body); fE(g, x, y - 0.5, 2.6, 2.6, '#f4f2d8'); fE(g, x + 0.6, y - 0.5, 1.4, 1.4, '#222'); });
+  g.strokeStyle = dark; g.lineWidth = 1.6; g.beginPath(); g.arc(31, 28, 6, 0.3, 2.8); g.stroke();
+  if (pose === 'croak') fE(g, 31, 33, 5, 4, '#e8eccb');
+});
+const flyTex = (f) => hiTex(48, 32, (g) => {
+  g.fillStyle = 'rgba(210,230,245,0.75)'; const wy = f ? 10 : 14; [[18, wy], [30, wy]].forEach(([x, y]) => { g.beginPath(); g.ellipse(x, y, 8, 3, x < 24 ? -0.5 : 0.5, 0, 7); g.fill(); g.beginPath(); g.ellipse(x, y + 5, 7, 2.6, x < 24 ? -0.35 : 0.35, 0, 7); g.fill(); });
+  g.strokeStyle = '#2f6fb0'; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.moveTo(10, 18); g.lineTo(38, 18); g.stroke(); fE(g, 40, 18, 3, 3, '#244f8a');
+});
+const PTEX = {}; const ptex = (k, mk) => PTEX[k] || (PTEX[k] = mk());
+const pondFrog = mkFlat(0.16, 0.12), pondFlies = [mkFlat(0.14, 0.09), mkFlat(0.14, 0.09)];
+const pondRipple = (x, z, big) => { const m = new THREE.Mesh(TPG.ring, pondMs.ring); m.rotation.x = -Math.PI / 2; m.position.set(x - GARD.pond.x, 0.017, z - GARD.pond.z); m.userData.t0 = performance.now(); m.userData.big = big ? 1.6 : 1; m.renderOrder = 3; pondG.add(m); POND3.rip.push(m); };
+const pondWarm = (d) => WX.tmax[d] > 12 && d > 95 && d < 270;
+const animPond = (t, dt) => {
+  const p = GARD.pond, key = JSON.stringify(p) + st.roots;
+  if (key !== pondKey) { pondKey = key; buildPond(); }
+  if (!p || st.roots || !pondWater) { pondFrog.visible = false; pondFlies.forEach((m) => { m.visible = false; }); return; }
+  const d = Math.floor(st.day), q = dI(d), [w, dd] = pondWD(p), ice = WX.tmax[q] < 0 || (WX.tmax[q] < 2 && WX.tmin[q] < -4), alg = SIM && SIM.pond ? SIM.pond[q] || 0 : 0;
+  pondMs.water.color.set(ice ? '#dbe9ef' : lerpC('#6aa3b5', '#7d9c45', Math.min(1, alg * 1.3))); pondMs.water.opacity = ice ? 0.96 : 0.84;
+  pondG.children.forEach((o) => { if (o.userData.pad) o.visible = d > 120 && d < 290 && !ice; if (o.userData.lily) o.visible = d > 160 && d < 240; });
+  // Fische: langsame Kreise, beim Füttern zum Futter
+  POND3.fish.forEach((m) => { const F = m.userData.fish; m.visible = !ice;
+    let tx, tz; if (POND3.feedAt && t < POND3.feedT) { [tx, tz] = POND3.feedAt; } else { F.a += (Math.sin(t / 1700 + F.v * 50) * 0.6) * dt; tx = m.position.x + Math.cos(F.a) * 0.2; tz = m.position.z + Math.sin(F.a) * 0.2; }
+    const dx = tx - m.position.x, dz = tz - m.position.z, L = Math.hypot(dx, dz) || 1, sp = (POND3.feedAt && t < POND3.feedT ? 0.18 : F.v) * dt * (REDUCE ? 0.3 : 1);
+    if (L > 0.03) { m.position.x += dx / L * Math.min(sp, L); m.position.z += dz / L * Math.min(sp, L); m.rotation.z = -Math.atan2(dz, dx); }
+    // im Becken halten
+    const ex = m.position.x / (w * 0.4), ez = m.position.z / (dd * 0.4), e = Math.hypot(ex, ez); if (e > 1) { m.position.x /= e; m.position.z /= e; F.a += Math.PI * 0.7; } });
+  // Ringe auf dem Wasser
+  POND3.rip = POND3.rip.filter((m) => { const k = (t - m.userData.t0) / 1400; if (k > 1) { pondG.remove(m); return false; } m.scale.setScalar(0.03 + 0.16 * k * m.userData.big); pondMs.ring.opacity = 0.6 * (1 - k); return true; });
+  if (!REDUCE && !ice && Math.random() < dt * (WX.rain[q] > 1 ? 2.5 : 0.25)) pondRipple(p.x + (Math.random() - 0.5) * w * 0.6, p.z + (Math.random() - 0.5) * dd * 0.6);
+  // Frosch am Ufer (Naturteich, warme Tage), ab und zu ein Sprung ins Wasser; quakt abends im Frühling
+  const amph = pondAmph(d), frog = amph > 0.2 && pondWarm(q) && isCozy();
+  if (frog) { const a = 2.2 + 0.25 * Math.sin(d), fx = p.x + Math.cos(a) * (w / 2 + 0.04), fz = p.z + Math.sin(a) * (dd / 2 + 0.04), cyc = (t / 1000 + d * 7) % 16;
+    const pose = cyc > 14.6 ? 'jump' : cyc % 5 < 0.6 && d < 170 ? 'croak' : 'sit'; pondFrog.userData.face = Math.cos(a) > 0 ? -1 : 1;
+    showFlat(pondFrog, cyc > 14.6 ? fx - Math.cos(a) * (cyc - 14.6) * 0.25 : fx, cyc > 14.6 ? 0.02 + 0.12 * Math.sin((cyc - 14.6) / 1.4 * Math.PI) : 0.01, cyc > 14.6 ? fz - Math.sin(a) * (cyc - 14.6) * 0.25 : fz, ptex('frog' + pose, () => frogTex(pose)));
+    if (cyc > 15.95 && !POND3.splash) { POND3.splash = 1; pondRipple(fx - Math.cos(a) * 0.35, fz - Math.sin(a) * 0.35, true); } else if (cyc < 15) POND3.splash = 0;
+    if (cyc > 15.9) pondFrog.visible = false; } else pondFrog.visible = false;
+  // Libellen über dem Wasser im Hochsommer an trockenen, warmen Tagen
+  const nFly = isCozy() && d > 150 && d < 250 && WX.tmax[q] > 18 && WX.rain[q] < 1 ? (p.kind === 'natur' && amph > 0 ? 2 : 1) : 0;
+  pondFlies.forEach((m, i) => { if (i >= nFly) { m.visible = false; return; } const u = t / 1000 * (0.7 + i * 0.25) + i * 2, hov = Math.sin(u * 0.5) > 0.6;
+    const x = p.x + Math.cos(u * (hov ? 0.05 : 1)) * w * 0.38, z = p.z + Math.sin(u * 1.3 * (hov ? 0.05 : 1)) * dd * 0.35; m.userData.face = Math.cos(u) > 0 ? -1 : 1;
+    showFlat(m, x, 0.28 + 0.06 * Math.sin(u * 3), z, ptex('fly' + (Math.floor(t / 60) % 2), () => flyTex(Math.floor(t / 60) % 2))); });
+};
+// ---------- Anlegen ----------
+const pondSpotAt = (x, z, size) => {
+  const [w, d] = POND[size], self = GARD.pond;
+  for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2, px = x + Math.cos(a) * (w / 2 + 0.15), pz = z + Math.sin(a) * (d / 2 + 0.15); if (!inLawn(px, pz, 0.1)) return null; if (k % 2 === 0 && onPath(x + Math.cos(a) * w * 0.3, z + Math.sin(a) * d * 0.3)) return null; }
+  if (onPath(x, z)) return null;
+  const bl = blockers().filter((b) => !(self && b[0] === 'r' && Math.abs(b[1] - self.x) < 1e-6 && Math.abs(b[2] - self.z) < 1e-6));
+  if (bl.some(([t, bx, bz, a, b]) => { const hw = a, hd = t === 'r' ? b : a; return Math.abs(x - bx) < hw + w / 2 + 0.04 && Math.abs(z - bz) < hd + d / 2 + 0.04; })) return null;
+  if (GARD.trees.some((t) => Math.hypot(x - t.x, z - t.z) < Math.max(w, d) / 2 + 0.25)) return null;
+  return { x: Math.round(x * 20) / 20, z: Math.round(z * 20) / 20 };
+};
+const pondPrevM = new THREE.MeshBasicMaterial({ color: 0x5fa3c0, transparent: true, opacity: 0.45, depthWrite: false });
+const pondPlaceStart = (size, kind) => {
+  if (st.lvl !== 'garden') goGarden(); const [w, d] = POND[size], moving = !!GARD.pond;
+  treePlace = { pick: null, gen: {
+    spotAt: (x, z) => pondSpotAt(x, z, size),
+    draw: (G, p) => { if (!p) return; const f = new THREE.Mesh(TPG.circ, pondPrevM), r = new THREE.Mesh(TPG.ring, tpRingM); [f, r].forEach((m, i) => { m.scale.set(w / 2, d / 2, 1); m.rotation.x = -Math.PI / 2; m.position.set(p.x, 0.03 + i * 0.003, p.z); m.renderOrder = 3; G.add(m); }); },
+    text: (p) => (p ? 'Teich hier, ' + m1(w) + ' × ' + m1(d) + ' m' : (kind === 'fisch' ? 'Fischteich' : 'Naturteich') + ': Platz im Rasen antippen'),
+    go: moving ? 'Hierher umsetzen' : 'Hier anlegen', no: 'Dort ist kein Platz: Der Teich braucht Rasen rundherum, Abstand zu Beeten, Weg, Schuppen und Bäumen.',
+    done: (p) => { CMD.pond({ x: p.x, z: p.z, size, kind }); toast(moving ? 'Der Teich ist umgesetzt.' : kind === 'natur' ? 'Der Naturteich ist angelegt. Frösche und Molche kommen zur Laichzeit im Frühjahr.' : 'Der Fischteich ist angelegt, fünf Goldfische schwimmen darin.'); if (isCozy()) figDo({ x: p.x, z: p.z + d / 2 + 0.35 }, 'kneel', moving ? 'Noch mal gegraben.' : 'Ein Teich! Mal sehen, wer einzieht.', heart, 'pond'); }
+  } };
+  holdTime(); tpBuild(); tpBar();
+};
+const pondDialog = () => {
+  let kind = GARD.pond ? GARD.pond.kind : 'natur', size = GARD.pond ? GARD.pond.size : 'mittel';
+  const draw = (el) => {
+    el.querySelector('#pondOpts').innerHTML = '<div class="pondKinds">' + [['natur', 'Naturteich', 'Ohne Fische. Grasfrösche und Bergmolche ziehen im Frühjahr ein und fressen Nacktschnecken, Libellen kommen dazu.'], ['fisch', 'Fischteich', 'Goldfische, die man sieht und füttern kann. Sie fressen aber Laich und Kaulquappen: Frösche bleiben aus. Zu viel Futter macht das Wasser grün.']]
+      .map(([k, n, tx]) => '<button data-pk="' + k + '" aria-pressed="' + (kind === k) + '"><b>' + n + '</b><span>' + tx + '</span></button>').join('') + '</div>'
+      + '<div class="chrRow"><span>Größe</span><div class="chrOpts">' + Object.entries(POND).map(([k, [w, d]]) => '<button class="chipb" data-ps="' + k + '" aria-pressed="' + (size === k) + '">' + k + ' · ' + m1(w) + ' × ' + m1(d) + ' m</button>').join('') + '</div></div>';
+    el.querySelectorAll('[data-pk]').forEach((b) => { b.onclick = () => { kind = b.dataset.pk; draw(el); }; });
+    el.querySelectorAll('[data-ps]').forEach((b) => { b.onclick = () => { size = b.dataset.ps; draw(el); }; });
+  };
+  modal('<div class="kicker">Gartenteich</div><h2 id="dlgT">Was für ein Teich?</h2><div id="pondOpts"></div><div class="note">Eine flache Uferzone lässt Igel und Vögel sicher trinken. Danach wählst du den Platz im Garten.</div><div class="btnrow"><button class="btn" data-x="pondGo">Platz wählen</button></div>',
+    (el) => { draw(el); el.querySelector('[data-x=pondGo]').onclick = () => { dlgClose = null; dlg.close(); pondPlaceStart(size, kind); }; });
+};
+ACT.pondNew = () => pondDialog();
+ACT.pondDel = () => { CMD.pond(null); toast('Der Teich ist zugeschüttet.'); };
+OBJRUN.pondNew = () => pondDialog();
+// ---------- Menü am Teich ----------
+const pondWord = (d) => {
+  const p = GARD.pond, a = pondAmph(d), alg = SIM && SIM.pond ? SIM.pond[dI(d)] : 0;
+  const life = p.kind === 'fisch' ? 'Fünf Goldfische. Sie fressen Laich und Kaulquappen, deshalb bleiben Frösche und Molche fast aus.'
+    : a === 0 ? 'Noch sind keine Frösche da: Sie wandern zur Laichzeit im März und April ein.' : a < 1 ? 'Die ersten Grasfrösche und Molche sind eingezogen. Nächstes Jahr sind es mehr.' : 'Frösche und Molche leben hier und fressen Nacktschnecken: bis zu einem Viertel weniger Schneckenschaden in den Beeten.';
+  return life + (alg > 0.35 ? ' Das Wasser ist grün geworden: zu viel Futter. Ein paar Tage nicht füttern, dann klärt es sich.' : '');
+};
+OBJX.push({
+  k: 'pond', mesh: () => (pondWater ? pondG : null),
+  def: () => {
+    const p = GARD.pond, d = today(), fed = hasAct('fishfeed', 'pond', d);
+    return { t: p.kind === 'fisch' ? 'Fischteich' : 'Naturteich', i: pondWord(d),
+      a: [p.kind === 'fisch' ? ['pfeed', fed ? 'Heute schon gefüttert' : 'Fische füttern', !fed] : null, ['pkind', p.kind === 'fisch' ? 'Fische umsiedeln (Naturteich)' : 'Fische einsetzen (Fischteich)', true], ['pmove', 'Umsetzen', true], ['pdel', 'Zuschütten', true]].filter(Boolean) };
+  },
+  run: (a) => {
+    const p = GARD.pond;
+    if (a === 'pfeed') { CMD.act('fishfeed', 'pond'); const fx = p.x + 0.1, fz = p.z + pondWD()[1] * 0.25; POND3.feedAt = [fx - p.x, fz - p.z]; POND3.feedT = performance.now() + 6000; for (let k = 0; k < 3; k++) setTimeout(() => GARD.pond && pondRipple(fx + (Math.random() - 0.5) * 0.15, fz + (Math.random() - 0.5) * 0.1), 300 * k); if (isCozy()) figDo({ x: fx, z: p.z + pondWD()[1] / 2 + 0.35 }, 'kneel', 'Eine kleine Prise reicht.', heartSm); return; }
+    if (a === 'pkind') { objClose(); const k = p.kind === 'fisch' ? 'natur' : 'fisch'; CMD.pondKind(k); toast(k === 'natur' ? 'Die Fische sind umgesiedelt. Im nächsten Frühjahr kommen Frösche und Molche.' : 'Fünf Goldfische sind eingesetzt. Frösche laichen hier jetzt kaum noch.'); return; }
+    if (a === 'pmove') { objClose(); pondPlaceStart(p.size, p.kind); return; }
+    if (a === 'pdel') { objClose(); CMD.pond(null); toast('Der Teich ist zugeschüttet.'); }
+  }
+});
+// ---------- Hecke und Wasserschale (Roadmap Phase 6.1): Bild, Anlegen, Menüs ----------
+// Die Hecke steht auf einem Pflanzstreifen außen am Rasen: viele kleine eckige Laubklumpen wie die Baumkronen,
+// im Frühjahr mit Blüten, im Herbst mit Beeren. Die Wasserschale ist eine flache Tonschale auf einem kurzen Fuß.
+const hedgeMs = {
+  soil: lam(0x7a5a3e),
+  leaf: new THREE.MeshPhongMaterial({ color: 0x5f8a3c, flatShading: true, shininess: 0, specular: 0 }),
+  top: new THREE.MeshPhongMaterial({ color: 0x77a04a, flatShading: true, shininess: 0, specular: 0 }),
+  dot: lam(0xffffff)
+};
+const HEDGE3 = { N: null, W: null, O: null, S: null };
+const hedgeLook = (H, d) => {
+  const K = HEDGE[H.k], lf = hedgeLeaf(H, d);
+  if (lf >= 1) { const aut = d > K.leaf[1] - 25; return { leaf: aut ? (H.k === 'liguster' ? '#5d7a3c' : '#b08a3a') : d < K.leaf[0] + 20 ? '#86b350' : '#5f8a3c', top: aut ? (H.k === 'liguster' ? '#6f8f48' : '#c69c48') : d < K.leaf[0] + 20 ? '#9fca62' : '#77a04a', thin: 1 }; }
+  if (H.k === 'hainbuche') return { leaf: '#9a7444', top: '#ad8650', thin: 0.95 };
+  if (H.k === 'liguster') return { leaf: '#4f6f38', top: '#5e7f42', thin: 0.8 };
+  return { leaf: '#7d6a58', top: '#8b7764', thin: 0.55 }; // kahle Zweige
+};
+const buildHedge = (H, d) => {
+  const g = hedgeSeg(H.s), G = new THREE.Group(), L = Math.hypot(g.bx - g.ax, g.bz - g.az), h = Math.max(0.15, hedgeH(H, st.year, d)), K = HEDGE[H.k];
+  const lk = hedgeLook(H, d), wide = 0.32 + 0.12 * h + (h > K.cut + 0.1 ? 0.12 * (h - K.cut) : 0), ux = (g.bx - g.ax) / L, uz = (g.bz - g.az) / L;
+  const soil = new THREE.Mesh(new THREE.BoxGeometry(g.dir === 'x' ? L + 0.5 : 0.6, 0.14, g.dir === 'x' ? 0.6 : L + 0.5), hedgeMs.soil); soil.position.set((g.ax + g.bx) / 2, -0.07, (g.az + g.bz) / 2); G.add(soil);
+  let s = 77 + H.s.charCodeAt(0); const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+  const parts = [], M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), n = Math.max(3, Math.ceil(L / 0.3)), shaggy = h > K.cut + 0.1 || H.k === 'wild';
+  for (let i = 0; i <= n; i++) {
+    const u = i / n, cx = g.ax + (g.bx - g.ax) * u, cz = g.az + (g.bz - g.az) * u;
+    for (let k = 0; k < 2; k++) {
+      const top = k === 1, hh = top ? h * (0.16 + r() * 0.06) * (shaggy ? 1.4 : 1) : h * 0.5, yy = top ? h - hh * 0.6 + (shaggy ? (r() - 0.3) * 0.18 : 0) : h * 0.48, side = (r() - 0.5) * wide * 0.25;
+      E.set(r() * 3, r() * 3, r() * 3); Q.setFromEuler(E);
+      M.compose(new THREE.Vector3(cx + uz * side + ux * (r() - 0.5) * 0.1, yy, cz - ux * side + uz * (r() - 0.5) * 0.1), Q, new THREE.Vector3((0.22 + r() * 0.06) * (g.dir === 'x' ? 1 : wide / 0.44) * lk.thin, hh, (0.22 + r() * 0.06) * (g.dir === 'x' ? wide / 0.44 : 1) * lk.thin));
+      parts.push([lowBall, M.clone(), top ? 1 : 0]);
+    }
+  }
+  const leafM = hedgeMs.leaf.clone(), topM = hedgeMs.top.clone(); leafM.color.set(lk.leaf); topM.color.set(lk.top);
+  if (lk.thin < 0.7) { leafM.transparent = topM.transparent = true; leafM.opacity = topM.opacity = 0.75; }
+  const body = new THREE.Mesh(mergeGeo(parts), [leafM, topM]); body.userData.hedge = H.s; G.add(body);
+  const bloom = hedgeBloom(H, d), berry = hedgeBerry(H, d);
+  if (bloom || berry) {
+    const nD = Math.min(320, Math.round(L * (bloom ? 32 : 24))), dm = bloom ? new THREE.MeshBasicMaterial() : hedgeMs.dot.clone(); dm.color.set(bloom ? (H.k === 'wild' ? '#fbeef0' : '#fbfbf2') : H.k === 'liguster' ? '#2a2633' : '#b8282a');
+    const im = new THREE.InstancedMesh(blosGeo, dm, nD); im.frustumCulled = false;
+    for (let q = 0; q < nD; q++) { const u = r(), sd = r() < 0.5 ? -1 : 1; E.set(r() * 3, r() * 3, 0); Q.setFromEuler(E); const sc = bloom ? 0.032 : 0.026; M.compose(new THREE.Vector3(g.ax + (g.bx - g.ax) * u + uz * sd * wide * (0.3 + r() * 0.12), h * (0.3 + r() * 0.62), g.az + (g.bz - g.az) * u - ux * sd * wide * (0.3 + r() * 0.12)), Q, new THREE.Vector3(sc, sc, sc)); im.setMatrixAt(q, M); }
+    G.add(im);
+  }
+  G.userData.mats = [leafM, topM].concat(G.children.filter((o) => o.isInstancedMesh).map((o) => o.material));
+  return G;
+};
+const hedgeKey = (d) => JSON.stringify(GARD.hedges || []) + st.roots + (GARD.hedges || []).map((H) => hedgeH(H, st.year, d).toFixed(2) + JSON.stringify(hedgeLook(H, d)) + hedgeBloom(H, d) + hedgeBerry(H, d)).join('|');
+let hedgeK = '';
+const hedgeTick = () => {
+  const d = Math.floor(st.day), key = hedgeKey(d); if (key === hedgeK) return; hedgeK = key;
+  Object.keys(HEDGE3).forEach((s) => { const G = HEDGE3[s]; if (!G) return; scene.remove(G); G.traverse((o) => { if (o.geometry && o.geometry !== blosGeo && o.geometry !== lowBall) o.geometry.dispose(); }); (G.userData.mats || []).forEach((m) => m.dispose()); HEDGE3[s] = null; });
+  if (st.roots) return;
+  (GARD.hedges || []).forEach((H) => { const G = buildHedge(H, d); scene.add(G); HEDGE3[H.s] = G; });
+};
+// ---------- Wasserschale ----------
+const bathG = new THREE.Group(); scene.add(bathG);
+const bathMs = { clay: new THREE.MeshPhongMaterial({ color: 0xb9805a, flatShading: true, shininess: 0, specular: 0 }), water: new THREE.MeshPhongMaterial({ color: 0x8fc0cf, transparent: true, opacity: 0.85, shininess: 40, specular: 0x30444a }), drop: new THREE.MeshBasicMaterial({ color: 0xdff2f8, transparent: true, opacity: 0.9 }) };
+{
+  const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.09, 0.4, 8), bathMs.clay); foot.position.y = 0.2;
+  const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.08, 0.07, 14, 1, true), bathMs.clay); bowl.position.y = 0.435; bowl.material.side = THREE.DoubleSide;
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.15, 0.03, 10), bathMs.clay); base.position.y = 0.015;
+  const water = new THREE.Mesh(new THREE.CircleGeometry(0.18, 18), bathMs.water); water.rotation.x = -Math.PI / 2; water.position.y = 0.455; water.userData.water = 1;
+  bathG.add(foot, bowl, base, water); bathG.visible = false;
+}
+const bathDrops = [0, 1, 2, 3, 4].map(() => { const m = new THREE.Mesh(blosGeo, bathMs.drop); m.scale.setScalar(0.012); m.visible = false; bathG.add(m); return m; });
+const animBath = (t) => {
+  const b = GARD.bath; bathG.visible = !!b && !st.roots; if (!bathG.visible) return;
+  const d = Math.floor(st.day), q = dI(d), full = bathFull(q), ice = bathFrozen(q);
+  bathG.position.set(b.x, 0, b.z);
+  const w = bathG.children.find((o) => o.userData.water); w.visible = full || ice; bathMs.water.color.set(ice ? '#e3eef2' : '#8fc0cf');
+  const bather = !REDUCE && full && typeof BIRDS !== 'undefined' && BIRDS.some((B) => B.st === 'perch' && B.at === 'bath' && B.m.visible);
+  bathDrops.forEach((m, i) => { if (!bather) { m.visible = false; return; } const k = ((t / 600 + i * 0.37) % 1), a = i * 1.3 + Math.floor(t / 600 + i * 0.37); m.visible = true; m.position.set(Math.cos(a) * (0.08 + 0.12 * k), 0.46 + Math.sin(k * Math.PI) * 0.1, Math.sin(a) * (0.08 + 0.12 * k)); });
+};
+// Hecken zwischen Kamera und Garten werden durchscheinend, damit sie den Blick nicht verstellen
+const hedgeFade = () => {
+  const cd = camDir(st.az, st.el), L = Math.hypot(cd.x, cd.z) || 1;
+  Object.keys(HEDGE3).forEach((s) => { const G = HEDGE3[s]; if (!G) return; const f = (HNORM[s][0] * cd.x + HNORM[s][1] * cd.z) / L, op = f > 0.3 && st.el < 70 ? 0.28 : 1;
+    if (G.userData.op === op) return; G.userData.op = op; (G.userData.mats || []).forEach((m) => { if (m.userData.op0 == null) m.userData.op0 = m.transparent ? m.opacity : 1; m.transparent = op < 1 || m.userData.op0 < 1; m.opacity = op < 1 ? op : m.userData.op0; m.depthWrite = op >= 1; m.needsUpdate = true; }); });
+};
+const animHedgeBath = (t) => { hedgeTick(); hedgeFade(); animBath(t); };
+// ---------- Hecke anlegen ----------
+// Wie viel Sonne kostet eine Hecke die Beete im Juni, wenn sie auf Schnitthöhe gewachsen ist?
+const hedgeShadeEst = (side, kind) => {
+  const sun = sunSamples(172), HS = hedgeAt(st.year, 172, [{ s: side, fix: HEDGE[kind].cut }]).filter((q) => q[4] === HEDGE[kind].cut); if (!HS.length) return { n: 0, beds: [] };
+  const hit = cells.filter((c) => sun.filter(([, , sx, sy, sz]) => hedgeHit(HS, c.x, c.b.h, c.z, sx, sy, sz)).length >= 2);
+  return { n: hit.length, beds: [...new Set(hit.map((c) => c.b.id))] };
+};
+const hedgeSideTxt = (s, kind) => {
+  const e = hedgeShadeEst(s, kind), when = s === 'W' ? 'abends' : s === 'O' ? 'morgens' : s === 'N' ? 'früh und spät, wenn die Sonne im Norden steht,' : 'den ganzen Tag über';
+  return e.n ? 'Bei ' + m1(HEDGE[kind].cut) + ' m Höhe verlieren ' + e.n + ' Felder (Beet ' + e.beds.join(', ') + ') im Juni ' + when + ' eine Stunde Sonne oder mehr.' : s === 'N' ? 'Ihr Schatten fällt nach Norden aus dem Garten: Die Beete bleiben in der Sonne.' : 'Die Beete bleiben in der Sonne, sie stehen weit genug weg.';
+};
+const hedgeDialog = (side0) => {
+  const free = ['N', 'W', 'O', 'S'].filter((s) => !hedgeOf(s));
+  let kind = 'wild', side = side0 && free.includes(side0) ? side0 : free[0];
+  if (!side) { toast('An allen Seiten wächst schon eine Hecke.'); return; }
+  const draw = (el) => {
+    el.querySelector('#hedgeOpts').innerHTML = '<div class="pondKinds">' + Object.entries(HEDGE).map(([k, K]) => '<button data-hk="' + k + '" aria-pressed="' + (kind === k) + '"><b>' + K.n + '</b><span>' + K.t + '</span></button>').join('') + '</div>'
+      + '<div class="chrRow"><span>Seite</span><div class="chrOpts">' + free.map((s) => '<button class="chipb" data-hs="' + s + '" aria-pressed="' + (side === s) + '">' + HSIDE[s] + '</button>').join('') + '</div></div>'
+      + '<div class="note" id="hedgeShade">' + esc(hedgeSideTxt(side, kind)) + '</div>';
+    el.querySelectorAll('[data-hk]').forEach((b) => { b.onclick = () => { kind = b.dataset.hk; draw(el); }; });
+    el.querySelectorAll('[data-hs]').forEach((b) => { b.onclick = () => { side = b.dataset.hs; draw(el); }; });
+  };
+  modal('<div class="kicker">Hecke pflanzen</div><h2 id="dlgT">Welche Hecke, an welcher Seite?</h2><div id="hedgeOpts"></div><div class="note">Gepflanzt wird auf einem Streifen außen am Rasen, als junge Pflanzen von 60 bis 80 cm. Sie wachsen jedes Jahr 40 bis 50 cm, vor allem im Mai und Juni.</div><div class="btnrow"><button class="btn" data-x="hedgeGo">Pflanzen</button></div>',
+    (el) => { draw(el); el.querySelector('[data-x=hedgeGo]').onclick = () => { dlgClose = null; dlg.close(); CMD.hedge(side, kind); hedgeK = ''; toast(HEDGE[kind].n + ' im ' + HSIDE[side] + ' gepflanzt.' + (side !== 'N' ? ' ' + hedgeSideTxt(side, kind) : '')); const g = hedgeSeg(side); if (isCozy()) figDo({ x: Math.max(-GARD.lawn.w / 2 + 0.4, Math.min(GARD.lawn.w / 2 - 0.4, (g.ax + g.bx) / 2)), z: Math.max(-0.2 - GARD.lawn.d / 2 + 0.4, Math.min(-0.2 + GARD.lawn.d / 2 - 0.4, (g.az + g.bz) / 2)) }, 'dig', 'Eine Hecke für die Vögel.', heart, 'hedge'); }; });
+};
+ACT.hedgeNew = () => hedgeDialog();
+OBJRUN.hedgeNew = () => hedgeDialog();
+const hedgeWord = (H, d) => {
+  const K = HEDGE[H.k], h = hedgeH(H, st.year, d), cut = hedgeCuts(H, st.year).length;
+  let t = K.n + ', ' + m1(h) + ' m hoch. ';
+  if (h < 1) t += 'Noch jung: In ein, zwei Jahren ist sie dicht genug für Nester. ';
+  else if (hedgeNest(d)) t += 'Jetzt brüten Vögel darin: Amsel, Rotkehlchen und Grasmücke. Bitte nicht schneiden. ';
+  if (hedgeBloom(H, d)) t += 'Sie blüht, Wildbienen und Hummeln sind unterwegs. ';
+  if (hedgeBerry(H, d)) t += 'Die Beeren locken Stare, Gimpel und Grasmücken. ';
+  if (h > K.cut + 0.15) t += H.k === 'wild' ? 'Sie ist hoch geworden: Im Winter auslichten hält sie dicht. ' : 'Sie wächst über die Form hinaus: Ein Formschnitt hält sie auf ' + m1(K.cut) + ' m. ';
+  if (cut) t += 'Dieses Jahr schon geschnitten. ';
+  return t.trim();
+};
+['N', 'W', 'O', 'S'].forEach((s) => OBJX.push({
+  k: 'hedge' + s, mesh: () => HEDGE3[s],
+  def: () => {
+    const H = hedgeOf(s); if (!H) return null; const d = today(), ok = hedgeCutOk(H, d), done = hasAct('hedgecut', 'h' + s, d), tall = hedgeH(H, st.year, d) > 0.9;
+    return { t: HEDGE[H.k].n + ' im ' + HSIDE[s], i: hedgeWord(H, d),
+      a: [['hcut', done ? 'Heute geschnitten' : !tall ? 'Noch zu klein zum Schneiden' : ok ? (H.k === 'wild' ? 'Auslichten' : 'Formschnitt') : H.k === 'wild' ? 'Auslichten erst ab Oktober' : 'Schneiden erst ab Ende Juni (Brutzeit)', ok && !done && tall], ['hdel', 'Hecke roden', true]] };
+  },
+  run: (a) => {
+    const H = hedgeOf(s); if (!H) return;
+    if (a === 'hcut') { CMD.act('hedgecut', 'h' + s); hedgeK = ''; const g = hedgeSeg(s); toast(H.k === 'wild' ? 'Ausgelichtet: Die ältesten Triebe sind raus, die Hecke bleibt dicht.' : 'Formschnitt: Die Hecke ist wieder auf ' + m1(HEDGE[H.k].cut) + ' m.'); if (isCozy()) figDo({ x: Math.max(-GARD.lawn.w / 2 + 0.4, Math.min(GARD.lawn.w / 2 - 0.4, (g.ax + g.bx) / 2)), z: Math.max(-0.2 - GARD.lawn.d / 2 + 0.4, Math.min(-0.2 + GARD.lawn.d / 2 - 0.4, (g.az + g.bz) / 2)) }, 'reach', 'Schön gerade.', heartSm); return; }
+    if (a === 'hdel') { objClose(); CMD.hedge(s, null); hedgeK = ''; toast('Die Hecke ist gerodet.'); }
+  }
+}));
+// ---------- Wasserschale aufstellen ----------
+const bathSpotAt = (x, z) => {
+  if (!inLawn(x, z, 0.3) || onPath(x, z)) return null;
+  const self = GARD.bath, bl = blockers().filter((b) => !(self && b[0] === 'c' && Math.abs(b[1] - self.x) < 1e-6 && Math.abs(b[2] - self.z) < 1e-6));
+  if (bl.some(([t, bx, bz, a, b]) => (t === 'c' ? Math.hypot(x - bx, z - bz) < a + 0.22 : Math.abs(x - bx) < a + 0.22 && Math.abs(z - bz) < b + 0.22))) return null;
+  return { x: Math.round(x * 20) / 20, z: Math.round(z * 20) / 20 };
+};
+const bathPlaceStart = () => {
+  if (st.lvl !== 'garden') goGarden(); const moving = !!GARD.bath;
+  treePlace = { pick: null, gen: {
+    spotAt: (x, z) => bathSpotAt(x, z),
+    draw: (G, p) => { if (!p) return; const f = new THREE.Mesh(TPG.circ, pondPrevM), r = new THREE.Mesh(TPG.ring, tpRingM); [f, r].forEach((m, i) => { m.scale.set(0.22, 0.22, 1); m.rotation.x = -Math.PI / 2; m.position.set(p.x, 0.03 + i * 0.003, p.z); m.renderOrder = 3; G.add(m); }); },
+    text: (p) => (p ? 'Wasserschale hier' : 'Wasserschale: Platz im Rasen antippen, gern mit Blick ins Freie'),
+    go: moving ? 'Hierher umsetzen' : 'Hier aufstellen', no: 'Dort ist kein Platz: nicht auf dem Weg und mit etwas Abstand zu Beeten, Bäumen und Schuppen.',
+    done: (p) => { CMD.bath({ x: p.x, z: p.z }); if (!moving) CMD.act('bathfill', 'bath'); toast(moving ? 'Die Wasserschale ist umgesetzt.' : 'Die Wasserschale steht und ist gefüllt. Im Sommer jeden Tag frisch machen, dann baden die Vögel darin.'); if (isCozy()) figDo({ x: p.x, z: p.z + 0.35 }, 'water', moving ? 'Hier sehen sie die Katze kommen.' : 'Frisches Wasser für die Vögel.', heart, 'water'); }
+  } };
+  holdTime(); tpBuild(); tpBar();
+};
+ACT.bathNew = () => bathPlaceStart();
+OBJRUN.bathNew = () => bathPlaceStart();
+OBJX.push({
+  k: 'bath', mesh: () => (GARD.bath ? bathG : null),
+  def: () => {
+    const d = today(), full = bathFull(d), fr = bathFrozen(d), done = hasAct('bathfill', 'bath', d);
+    return { t: 'Wasserschale', i: fr ? 'Das Wasser ist gefroren. Bei Frost brauchen Vögel trotzdem Wasser: morgens lauwarmes Wasser nachgießen.' : full ? (bathSeason(d) ? 'Frisches Wasser: Amseln, Spatzen und Meisen trinken und baden hier. ' : 'Frisches Wasser. ') + 'Im Sommer jeden Tag wechseln, sonst verbreiten sich Krankheiten unter den Vögeln.' : 'Die Schale ist leer oder das Wasser ist alt. Ausspülen und frisch füllen.',
+      a: [['bfill', done ? 'Heute schon frisch' : 'Ausspülen und frisch füllen', !done], ['bmove', 'Umsetzen', true], ['bdel', 'Wegräumen', true]] };
+  },
+  run: (a) => {
+    const b = GARD.bath;
+    if (a === 'bfill') { CMD.act('bathfill', 'bath'); if (isCozy()) figDo({ x: b.x, z: b.z + 0.35 }, 'water', 'Frisches Wasser.', heartSm, 'water'); return; }
+    if (a === 'bmove') { objClose(); bathPlaceStart(); return; }
+    if (a === 'bdel') { objClose(); CMD.bath(null); toast('Die Wasserschale ist weggeräumt.'); }
   }
 });
 // ---------- Gartentagebuch und Export ----------
@@ -7528,6 +7968,7 @@ ACT.tour = () => (isCozy() ? ACT.guide() : tourStart(false));
 const resize = () => { const r = stageEl.getBoundingClientRect(); vp.w = Math.max(1, r.width); vp.h = Math.max(1, r.height); R.setSize(vp.w, vp.h, false); cubeSize(); layoutBars(); };
 const ro = new ResizeObserver(resize); ro.observe(stageEl);
 let lifeErr = 0, last = performance.now(), lastSave = performance.now(), lastCal = performance.now();
+let pondErr = 0;
 const loop = (now) => {
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
   if (anim) { const t = Math.min(1, (now - anim.t0) / anim.dur), e = 1 - Math.pow(1 - t, 3); ['az', 'el', 'ppm', 'tx', 'ty', 'tz'].forEach((k) => { st[k] = anim.from[k] + (anim.to[k] - anim.from[k]) * e; }); if (t >= 1) anim = null; applyCam(); }
@@ -7542,6 +7983,8 @@ const loop = (now) => {
   try { lifeTick(now, dt); } catch (e) { if (!lifeErr++) console.error(e); }
   try { animFauna(now, dt); } catch (e) { if (!faunaErr++) console.error(e); faunaG.visible = false; }
   try { fadeTick(now, dt); } catch (e) { if (!fadeErr++) console.error(e); }
+  try { animPond(now, dt); } catch (e) { if (!pondErr++) console.error(e); }
+  try { animHedgeBath(now); } catch (e) { if (!pondErr++) console.error(e); }
   sndTick(now); R.setClearColor(0x000000, 0); R.render(scene, cam); renderCube(); placeOverlay();
   requestAnimationFrame(loop);
 };
@@ -7600,7 +8043,7 @@ window.__api = {
   modelData: () => JSON.stringify({ gard: packGarden(), acts: ACTS, tacts: TACTS, autoWater, carry: CARRY, hist: HIST, jour: JOUR, year: st.year, done: st.done, vpick: st.vpick, rotNext: st.rotNext || null, heap0: st.heap0 || null, seeds: st.seeds, reiser: st.reiser, goals: Object.keys(st.goals).sort() }),
   simHash: () => { let h = 2166136261; const add = (v) => { const s = Number.isFinite(v) ? v.toFixed(6) : String(v); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } }; Object.keys(SIM).sort().forEach((k) => { const a = SIM[k]; if (a && a.length && typeof a[0] === 'number') a.forEach(add); }); cells.forEach((c) => { ['yf', 'ns', 'ws', 'hs', 'vig'].forEach((k) => { const a = c[k]; if (a && a.length) Array.from(a).forEach(add); }); }); if (SIM.heap) ['mat', 'raw'].forEach((k) => SIM.heap[k].forEach(add)); Object.keys(TSIM).sort().forEach((k) => { const r = TSIM[k]; add(r.kg); add(JSON.stringify(r.end)); Array.from(r.leaf).forEach(add); Array.from(r.ws).forEach(add); r.grp.forEach((q) => { add(q.kg); add(q.F); }); }); return h.toString(16); },
   // Obstbäume: Zugriff für Tests (Modell und Befehle, keine Modusschalter)
-  tx: (f) => f({ get TSIM() { return TSIM; }, get ACTS() { return ACTS; }, get GARD() { return GARD; }, get TACTS() { return TACTS; }, get WX() { return WX; }, set WX(w) { WX = w; }, st, treeYear, treesRun, treePreview, treeProject, pruneSuggest, treeTasks, treeCan, wxYear, genWX, runSim, sortOf, ulOf, OBST, OSORT, OUL, selectTree, renderPanel, bedLight, BEDS, cells, get SIM() { return SIM; }, fruitTo, treeStage, treeMood, phaseOf, mkPhase, resim, harvestByK, WIN, CROP, lookOf, grassDone, grassApply, grassLitres, get MEAD() { return MEAD; }, startMow, heapSim, scene, drawChr, chrWorn, figDo, treeSpot, bedSpot, FIG, TREES3, chrY: () => chr.position.y, DOG, CAT, catWho, dogDays, birdLoss, scareEff, CATS, dogSpots, dogFresh, birdBed, treeYear }),
+  tx: (f) => f({ get TSIM() { return TSIM; }, get ACTS() { return ACTS; }, get GARD() { return GARD; }, get TACTS() { return TACTS; }, get WX() { return WX; }, set WX(w) { WX = w; }, st, treeYear, treesRun, treePreview, treeProject, pruneSuggest, treeTasks, treeCan, wxYear, genWX, runSim, sortOf, ulOf, OBST, OSORT, OUL, selectTree, renderPanel, bedLight, BEDS, cells, get SIM() { return SIM; }, fruitTo, treeStage, treeMood, phaseOf, mkPhase, resim, harvestByK, WIN, CROP, lookOf, grassDone, grassApply, grassLitres, get MEAD() { return MEAD; }, startMow, heapSim, scene, drawChr, chrWorn, figDo, treeSpot, bedSpot, FIG, TREES3, pondAmph, pondSpotAt, pondPlaceStart, POND3, gridFree: (x, z) => { buildGrid(); const q = gIdx(x, z); return q >= 0 && !!GRID.free[q]; }, chrY: () => chr.position.y, DOG, CAT, catWho, dogDays, birdLoss, scareEff, CATS, dogSpots, dogFresh, birdBed, treeYear, hedgeH, hedgeAt, hedgeShadeEst, HEDGE3, bathFull, bathSpotAt, guestsOf, perches, hedgeDialog }),
   // Cozy-Einstieg und Spielspaß: Bildschirmpunkte von Beeten und Feldern, Stimmung, neuer Tag (für Tests)
   bedXY: (n) => { const b = BEDS[n], [x, y] = proj(b.x, b.h, b.z), r = stageEl.getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; },
   cellXY: (k) => { const c = cells[k], [x, y] = proj(c.x, c.b.h + 0.08, c.z), r = stageEl.getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; },

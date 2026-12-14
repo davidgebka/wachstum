@@ -1,0 +1,79 @@
+// ---------- Hecke und Wasserschale (Roadmap Phase 6.1): Modell ----------
+// GARD.hedges = [{ s: 'N' | 'W' | 'O' | 'S', k: 'wild' | 'hainbuche' | 'liguster', y, d }]: je Seite eine Hecke auf einem
+// Pflanzstreifen außen am Rasen. Gepflanzt wird als kleine Heckenpflanze (60–80 cm), sie wächst vor allem im Mai und Juni.
+// Ein Formschnitt (ACTS 'hedgecut', b = 'h' + Seite) hält die Höhe. Starke Schnitte sind nach dem Naturschutzgesetz
+// vom 1. März bis 30. September verboten; ein schonender Formschnitt ist ab Ende Juni erlaubt, wenn keine Vögel mehr brüten.
+// Eine Wildhecke wird nur im Winter ausgelichtet. Im Westen nimmt eine Hecke den Beeten abends Sonne, im Osten morgens,
+// im Süden den ganzen Tag; im Norden nur früh und spät im Sommer. Heckenbrüter und Beerenfresser kommen öfter als Gäste.
+const HEDGE = {
+  wild: { n: 'Wildhecke', h0: 0.8, rate: 0.5, max: 3.0, cut: 2.0, cutW: true, leaf: [105, 300], bloom: [110, 140], berry: [245, 320], winter: 0,
+    t: 'Weißdorn, Hundsrose, Schlehe, Holunder und Hasel. Blüht im Frühjahr für Wildbienen, im Herbst hängen Beeren für Vögel. Wird nur im Winter ausgelichtet.' },
+  hainbuche: { n: 'Hainbuchenhecke', h0: 0.8, rate: 0.45, max: 3.5, cut: 1.8, leaf: [110, 295], winter: 0.7,
+    t: 'Dicht und schnittverträglich. Das braune Laub bleibt bis zum Frühjahr hängen, so ist die Hecke auch im Winter Sichtschutz und Unterschlupf.' },
+  liguster: { n: 'Ligusterhecke', h0: 0.6, rate: 0.4, max: 3.0, cut: 1.6, leaf: [100, 330], bloom: [165, 195], berry: [260, 350], winter: 0.5,
+    t: 'Wintergrün, im Juni duftende weiße Blüten für Bienen, im Herbst schwarze Beeren für Vögel (für Menschen giftig).' }
+};
+const HSIDE = { N: 'Norden', W: 'Westen', O: 'Osten', S: 'Süden' }, HNORM = { N: [0, -1], S: [0, 1], W: [-1, 0], O: [1, 0] };
+// Strecke einer Hecke: Mitte des Pflanzstreifens 0,3 m außerhalb des Rasens; Rasen ist um (0, −0,2) zentriert
+const hedgeSeg = (s) => {
+  const w = GARD.lawn.w, dd = GARD.lawn.d, z0 = -0.2 - dd / 2, z1 = -0.2 + dd / 2, x0 = -w / 2, x1 = w / 2;
+  if (s === 'N') return { ax: x0 + 0.45, az: z0 - 0.3, bx: x1 - 0.45, bz: z0 - 0.3, dir: 'x' };
+  if (s === 'W') return { ax: x0 - 0.3, az: z0 + 0.45, bx: x0 - 0.3, bz: z1 - 0.45, dir: 'z' };
+  if (s === 'S') return { ax: x0 + 0.45, az: z1 + 0.3, bx: x1 - 0.45, bz: z1 + 0.3, dir: 'x' };
+  return { ax: x1 + 0.3, az: z0 + 0.45, bx: x1 + 0.3, bz: z1 - 0.45, dir: 'z' };
+};
+// Wuchs im Jahr: Anteil des Jahrestriebs bis Tag d (Mai bis Anfang Juli, kleiner Johannistrieb im August)
+const hedgeGrow = (d) => 0.85 * Math.max(0, Math.min(1, (d - 110) / 75)) + 0.15 * Math.max(0, Math.min(1, (d - 205) / 30));
+const hedgeCuts = (H, y) => ACTS.filter((e) => e.t === 'hedgecut' && e.b === 'h' + H.s && (e.y || Y0) === y).map((e) => e.d).sort((a, b) => a - b);
+// Höhe in Metern am Tag d des Jahres y (vor der Pflanzung 0)
+const hedgeH = (H, y, d) => {
+  if (y < H.y || (y === H.y && d < H.d)) return 0;
+  const K = HEDGE[H.k] || HEDGE.wild; let h = K.h0;
+  for (let yy = H.y; yy <= y; yy++) {
+    const end = yy === y ? d : 366; let last = yy === H.y ? hedgeGrow(H.d) : 0;
+    hedgeCuts(H, yy).filter((c) => c <= end && (yy > H.y || c >= H.d)).forEach((c) => { h = Math.min(K.max, h + K.rate * Math.max(0, hedgeGrow(c) - last)); h = Math.min(h, K.cut); last = hedgeGrow(c); });
+    h = Math.min(K.max, h + K.rate * Math.max(0, hedgeGrow(end) - last));
+  }
+  return h;
+};
+// Laub 0–1: voll belaubt 1, kahl 0, im Winter je nach Art (Hainbuche hält braunes Laub, Liguster ist wintergrün)
+const hedgeLeaf = (H, d) => { const K = HEDGE[H.k] || HEDGE.wild; return d >= K.leaf[0] && d <= K.leaf[1] ? 1 : K.winter; };
+const hedgeOf = (s) => (GARD.hedges || []).find((H) => H.s === s) || null;
+// Wann darf geschnitten werden? Formhecken ab Johanni (24. Juni) bis Ende Februar, Wildhecken nur Oktober bis Februar
+const hedgeCutOk = (H, d) => (H.k === 'wild' ? d >= 274 || d < 60 : d >= 176 || d < 60);
+const hedgeNest = (d) => d >= 60 && d < 176; // Brutzeit in Hecken: März bis Ende Juni
+// Schattenwürfe für das Lichtmodell: je Lichttag die Strecken mit Höhe (kahle Hecken werfen kaum Schatten)
+const hedgeAt = (y, d, extra) => (GARD.hedges || []).concat(extra || []).map((H) => { const g = hedgeSeg(H.s); return [g.ax, g.az, g.bx, g.bz, H.fix != null ? H.fix : hedgeH(H, y, d) * (hedgeLeaf(H, d) > 0.4 ? 1 : 0)]; }).filter((q) => q[4] > 0.1);
+// Trifft der Strahl von (px, py, pz) Richtung Sonne (ex, ey, ez) eine Hecke?
+const hedgeHit = (HS, px, py, pz, ex, ey, ez) => {
+  for (let u = 0; u < HS.length; u++) {
+    const [ax, az, bx, bz, h] = HS[u];
+    if (az === bz) { if (Math.abs(ez) < 1e-4) continue; const t = (az - pz) / ez; if (t <= 0) continue; const x = px + ex * t; if (x >= ax && x <= bx && py + ey * t < h) return true; }
+    else { if (Math.abs(ex) < 1e-4) continue; const t = (ax - px) / ex; if (t <= 0) continue; const z = pz + ez * t; if (z >= az && z <= bz && py + ey * t < h) return true; }
+  }
+  return false;
+};
+const hedgeSig = () => (GARD.hedges || []).map((H) => H.s + H.k + ':' + LDAYS.map((d) => (hedgeH(H, st.year, d) * (hedgeLeaf(H, d) > 0.4 ? 1 : 0)).toFixed(1)).join(',')).join(';');
+// Vögel: Hecken bieten Nistplätze, Beeren im Herbst ziehen Drosseln, Stare, Gimpel und Grasmücken an
+const HEDGEBIRD = ['moench', 'gimpel', 'gruenfink', 'rotk', 'buchfink', 'stieglitz'], BERRYBIRD = ['star', 'moench', 'gimpel', 'amsel'];
+const hedgeBirds = (k, d) => {
+  let f = 1; (GARD.hedges || []).forEach((H) => { const h = hedgeH(H, st.year, d); if (h < 1) return; const K = HEDGE[H.k];
+    if (HEDGEBIRD.includes(k)) f = Math.max(f, 1.5);
+    if (K.berry && d >= K.berry[0] && d <= K.berry[1] && BERRYBIRD.includes(k)) f = Math.max(f, 2); });
+  return f;
+};
+const hedgeBerry = (H, d) => { const K = HEDGE[H.k]; return !!(K.berry && d >= K.berry[0] && d <= K.berry[1] && hedgeH(H, st.year, d) >= 1); };
+const hedgeBloom = (H, d) => { const K = HEDGE[H.k]; return !!(K.bloom && d >= K.bloom[0] && d <= K.bloom[1] && hedgeH(H, st.year, d) >= 0.9); };
+
+// ---------- Wasserschale ----------
+// GARD.bath = { x, z }. Frisches Wasser (ACTS 'bathfill', b = 'bath') hält bei Hitze zwei Tage, sonst vier:
+// Dann ist es verdunstet oder verschmutzt (NABU: im Sommer täglich reinigen, damit sich keine Krankheiten ausbreiten).
+// Bei Frost friert sie ein. Volle Schale von Mai bis September: Vögel kommen zum Trinken und Baden, ein Gast mehr am Tag.
+const bathFills = () => actsOf('bathfill', 'bath', st.year).map((e) => e.d);
+const bathFrozen = (d) => WX.tmax[d] < 1 || WX.tmin[d] < -3;
+const bathFull = (d) => {
+  if (!GARD.bath || bathFrozen(d)) return false;
+  if (WX.rain[d] > 4 && d >= 60 && d <= 330) return true; // Regen füllt die Schale nach
+  return bathFills().some((f) => f <= d && d - f < (WX.tmax[d] > 25 ? 2 : 4));
+};
+const bathSeason = (d) => d >= 121 && d <= 273;
