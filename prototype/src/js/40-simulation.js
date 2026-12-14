@@ -209,7 +209,7 @@ const heapSim = () => {
 };
 const runSim = (o) => {
   o = o || {};
-  TANK = TANK1 * (GARD.tank2 ? 2 : 1);
+  TANK = (GARD.ups && GARD.ups.tank500 ? 500 : TANK1) + (GARD.tank2 ? TANK1 : 0);
   treesRun();
   POWER = powerSim();
   (o.bed != null ? BEDS[o.bed].cells : cells).forEach(pheno);

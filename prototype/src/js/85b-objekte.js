@@ -29,8 +29,8 @@ const objDef = (k) => {
       a: [cz ? ['water', 'Gießkanne füllen', v > 5] : null, ['tank2', GARD.tank2 ? 'Zweite Tonne abbauen' : 'Zweite Tonne aufstellen', true]].filter(Boolean) };
   }
   if (k === 'shed') {
-    return { t: 'Schuppen', i: 'Hier liegen Gießkanne, Kompostgabel, Mäher, Leiter und Saatgut.',
-      a: [['shedKit', 'Schuppen gestalten', true], ['power', solarN() ? 'Strom und Akku' : 'Strom vom Dach', true], cz && MEAD.mesh && !FIG.mow ? ['mow', 'Rasen mähen', true] : null, GARD.trees.length < 6 ? ['tree', 'Obstbaum pflanzen', true] : null, !GARD.scare ? ['scareNew', 'Vogelscheuche aufstellen', true] : null, !GARD.pond ? ['pondNew', 'Teich anlegen', true] : null, (GARD.hedges || []).length < 4 ? ['hedgeNew', 'Hecke pflanzen', true] : null, !GARD.bath ? ['bathNew', 'Wasserschale aufstellen', true] : null].concat(typeof shedActs === 'function' ? shedActs() : []).filter(Boolean) };
+    return { t: 'Schuppen', i: GARD.build ? buildLine(GARD.build) : 'Hier liegen Gießkanne, Kompostgabel, Mäher, Leiter und Saatgut.',
+      a: [['shedKit', GARD.build ? 'Baustelle ansehen' : 'Schuppen gestalten', true], GARD.build ? ['buildStop', 'Baustelle abbrechen', true] : null, ['power', solarN() ? 'Strom und Akku' : 'Strom vom Dach', true], cz && MEAD.mesh && !FIG.mow ? ['mow', 'Rasen mähen', true] : null, GARD.trees.length < 6 ? ['tree', 'Obstbaum pflanzen', true] : null, !GARD.scare ? ['scareNew', 'Vogelscheuche aufstellen', true] : null, !GARD.pond ? ['pondNew', 'Teich anlegen', true] : null, (GARD.hedges || []).length < 4 ? ['hedgeNew', 'Hecke pflanzen', true] : null, !GARD.bath ? ['bathNew', 'Wasserschale aufstellen', true] : null].concat(typeof shedActs === 'function' ? shedActs() : []).filter(Boolean) };
   }
   const x = OBJX.find((o) => o.k === k); return x ? x.def() : null;
 };

@@ -234,6 +234,10 @@ body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
 .chrStage{background:var(--soft);border-radius:18px;padding:8px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:8px}
 #chrPrev{width:200px;height:240px}
 #shedPrev{width:250px;height:220px;max-width:100%}
+.upRow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;background:var(--soft);border-radius:14px;padding:8px 10px;margin:6px 0}
+.upRow span{display:block;font-size:.82em;opacity:.75;margin-top:2px}.upRow small{font-size:.75em;color:#4a7a3a;font-weight:700}
+.bSteps{margin:4px 0 6px 1.2em;padding:0;font-size:.88em}.bSteps small{opacity:.65}
+.bNow{background:#fff4dc;border-radius:12px;padding:8px 10px}
 #eveSky{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(#232c4a 0%,#4a4f78 45%,#c98a6a 100%)}
 #stage.eve #title,#stage.eve #dateLine,#stage.eve .crumbs{color:#f4efe6;text-shadow:0 1px 3px rgba(0,0,0,.4)}
 #eveBtn{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:5}
@@ -1076,6 +1080,63 @@ const sanPower = (o) => {
   const L = o.lights || {};
   return { order: ord, on, lights: { where: ['schuppen', 'baum'].includes(L.where) ? L.where : 'schuppen', col: ['warm', 'kalt', 'bunt'].includes(L.col) ? L.col : 'warm', timer: L.timer !== false } };
 };
+
+// ---------- Ausbau und Bauen (Roadmap Phase 6.4) ----------
+// GARD.ups = { bench, tools, tank500 }: Werkbank, Werkzeugwand, große Tonne (500 statt 300 l).
+// GARD.build = { k: 'kit' | 'up', kit, up, on, y, d, steps: [[Regel, Arbeitstage, Name]] }: immer nur eine Baustelle.
+// Regeln: 'frost' (Fundament und Mauern: nicht bei Frost), 'dry' (Dach, Module, Streichen: nicht bei Regen), 'any'.
+// Die Figur schafft einen Arbeitstag am Tag; mit Werkzeugwand ein Viertel mehr, mit Werkbank und Licht im Schuppen
+// (Lampe mit Strom) abends noch einen halben dazu. Fertig gebaut gilt die neue Form, vorher bleibt die alte.
+const UPS = {
+  bench: { n: 'Werkbank', t: 'Eine Werkbank unter dem Dachüberstand. Hier entstehen Vogelscheuche und Nistkasten; mit Licht im Schuppen geht es abends weiter (Bauen schneller).', steps: [['any', 2, 'Werkbank']] },
+  tools: { n: 'Werkzeugwand', t: 'Jedes Werkzeug hat seinen Platz: Die Figur arbeitet beim Bauen ein Viertel schneller.', steps: [['any', 1, 'Werkzeugwand']] },
+  tank500: { n: 'Große Regentonne (500 l)', t: 'Mehr Vorrat für trockene Wochen. Sie füllt sich aber nur so schnell, wie das Dach Regen liefert.', steps: [['any', 1, 'Tonne tauschen']] }
+};
+const BRULE = { frost: 'nicht bei Frost', dry: 'nicht bei Regen', any: '' };
+const sanUps = (u) => { const o = {}; if (u && typeof u === 'object') Object.keys(UPS).forEach((k) => { if (u[k]) o[k] = true; }); return o; };
+const sanBuild = (b) => {
+  if (!b || typeof b !== 'object' || !['kit', 'up'].includes(b.k)) return null;
+  const steps = (Array.isArray(b.steps) ? b.steps : []).slice(0, 8).filter((s) => Array.isArray(s) && BRULE[s[0]] != null).map((s) => [s[0], Math.max(1, Math.min(10, Math.round(+s[1] || 1))), String(s[2] || '').replace(/[<>"'`]/g, '').slice(0, 30)]);
+  if (!steps.length) return null;
+  const o = { k: b.k, y: Math.round(fin(b.y, 2000, 2200, 2026)), d: Math.round(fin(b.d, 1, 366, 1)), steps };
+  if (b.k === 'kit') o.kit = sanKit(b.kit); else { if (!UPS[b.up]) return null; o.up = b.up; o.on = !!b.on; }
+  return o;
+};
+// Arbeitsschritte, um vom alten zum neuen Schuppen zu kommen
+const kitSteps = (a, b) => {
+  const s = [], st2 = b.wall === 'stein';
+  if (a.size !== b.size) s.push(['frost', 3, 'Fundament'], [st2 ? 'frost' : 'any', st2 ? 4 : 2, 'Wände'], ['dry', 2, 'Dachstuhl'], ['dry', 1, 'Eindeckung']);
+  else {
+    if (a.wall !== b.wall) s.push([st2 ? 'frost' : 'any', st2 ? 4 : 2, 'Wände']);
+    if (a.roof !== b.roof) s.push(['dry', 2, 'Dachstuhl']);
+    if (a.roof !== b.roof || a.cover !== b.cover) s.push(['dry', 1, 'Eindeckung']);
+  }
+  if (a.door !== b.door || a.win !== b.win) s.push(['any', 1, 'Tür und Fenster']);
+  if (a.solar !== b.solar || (a.size !== b.size && b.solar) || (a.roof !== b.roof && b.solar)) s.push(['dry', 1, b.solar ? 'Solarmodule' : 'Module abbauen']);
+  if (JSON.stringify(a.col) !== JSON.stringify(b.col)) s.push(['dry', 1, 'Streichen']);
+  return s;
+};
+const buildOk = (rule, d) => (rule === 'frost' ? WX.tmin[d] > -1 && WX.tmax[d] > 3 : rule === 'dry' ? WX.rain[d] < 1 : true);
+// Fortschritt einer Baustelle bis Tag d: { done, doneDay, step, part, today: Grund, warum heute nichts geht }
+const buildAt = (B, d) => {
+  const ups = GARD.ups || {}, out = { done: false, doneDay: 0, step: 0, part: 0, wait: '' };
+  if (!B) return out;
+  if (B.y < st.year) { out.done = true; out.doneDay = 1; return out; }
+  if (B.y > st.year) return out;
+  let i = 0, part = 0;
+  for (let dd = B.d + 1; dd <= Math.min(366, d); dd++) { // angefangen wird am Tag nach dem Plan
+    if (i >= B.steps.length) break;
+    const [rule, days] = B.steps[i];
+    if (!buildOk(rule, dd)) { if (dd === d) out.wait = rule === 'frost' ? 'Frost: Fundament und Mauern müssen warten.' : 'Regen: Dach, Module und Farbe müssen warten.'; continue; }
+    part += 1 * (ups.tools ? 1.25 : 1) + (ups.bench && powOk('lamp', dd) ? 0.5 : 0);
+    while (i < B.steps.length && part >= B.steps[i][1] - 1e-6) { part -= B.steps[i][1]; i++; if (i >= B.steps.length) { out.done = true; out.doneDay = dd; break; } }
+  }
+  out.step = i; out.part = part;
+  return out;
+};
+// voraussichtlicher Fertigtag nach dem Modellwetter (bis Jahresende)
+const buildEta = (B) => { const r = buildAt(B, 366); return r.done ? r.doneDay : 0; };
+const buildDays = (steps) => steps.reduce((s, x) => s + x[1], 0);
 // ---------- Garten und Beete ----------
 // Der Garten ist ein Datensatz (GARD): Rasenfläche, Standort, Obstbäume, Schuppen, Kompost und Beete mit ihren Feldern.
 // Daraus entstehen BEDS und cells; Bearbeiten ändert GARD und baut neu.
@@ -1114,6 +1175,7 @@ const sanGard = () => {
   const kit0 = g.shed && g.shed.kit;
   ['shed', 'heap'].forEach((k) => { const o = g[k] || d[k]; g[k] = { x: fin(o.x, -10, 10, d[k].x), z: fin(o.z, -10, 10, d[k].z) }; });
   if (kit0) g.shed.kit = sanKit(kit0);
+  { const u = sanUps(g.ups); if (Object.keys(u).length) g.ups = u; else delete g.ups; g.build = sanBuild(g.build); if (!g.build) delete g.build; }
   if (g.heap2 && typeof g.heap2 === 'object') g.heap2 = { x: fin(g.heap2.x, -10, 10, d.heap2.x), z: fin(g.heap2.z, -10, 10, d.heap2.z) }; else delete g.heap2; // zweite Kompostkiste
   sanTrees(g);
   g.pile = !!g.pile;
@@ -1424,7 +1486,7 @@ const heapSim = () => {
 };
 const runSim = (o) => {
   o = o || {};
-  TANK = TANK1 * (GARD.tank2 ? 2 : 1);
+  TANK = (GARD.ups && GARD.ups.tank500 ? 500 : TANK1) + (GARD.tank2 ? TANK1 : 0);
   treesRun();
   POWER = powerSim();
   (o.bed != null ? BEDS[o.bed].cells : cells).forEach(pheno);
@@ -2761,8 +2823,10 @@ const placeProps = () => {
   dropTrees3(); GARD.trees.forEach((t) => buildTree3(t, groupsAt(t, st.day)));
   heap.position.set(GARD.heap.x, 0.325, GARD.heap.z);
   heap2.visible = !!GARD.heap2; if (GARD.heap2) heap2.position.set(GARD.heap2.x, 0.325, GARD.heap2.z);
-  SHED.x = GARD.shed.x; SHED.z = GARD.shed.z; BARREL.x = SHED.x + SHED.w / 2 + 0.32; BARREL.z = SHED.z + 0.1;
-  shedG.position.set(SHED.x, 0, SHED.z); barrel.position.set(BARREL.x, 0.4, BARREL.z); barrelTop.position.set(BARREL.x, 0.79, BARREL.z);
+  const big = !!(GARD.ups && GARD.ups.tank500), bs = big ? 1.22 : 1, bh = big ? 1.18 : 1; // große Tonne: 500 statt 300 l
+  SHED.x = GARD.shed.x; SHED.z = GARD.shed.z; BARREL.x = SHED.x + SHED.w / 2 + 0.32 + (big ? 0.06 : 0); BARREL.z = SHED.z + 0.1;
+  barrel.scale.set(bs, bh, bs); barrelTop.scale.set(bs, bs, 1);
+  shedG.position.set(SHED.x, 0, SHED.z); barrel.position.set(BARREL.x, 0.4 * bh, BARREL.z); barrelTop.position.set(BARREL.x, 0.79 * bh, BARREL.z);
   BARREL2.x = BARREL.x; BARREL2.z = SHED.z - 0.46; [barrel2, barrelTop2, hose2].forEach((o) => { o.visible = !!GARD.tank2; });
   barrel2.position.set(BARREL2.x, 0.4, BARREL2.z); barrelTop2.position.set(BARREL2.x, 0.79, BARREL2.z); hose2.position.set(BARREL.x + 0.2, 0.12, (BARREL.z + BARREL2.z) / 2);
   FADERS[2].c.set(BARREL.x, 0.4, BARREL.z); FADERS[3].c.set(SHED.x, 1.0, SHED.z); hotelM.visible = !!GARD.hotel; hotelM.position.set(SHED.x - 0.3 * SHED.w, SHED.h - 0.2, SHED.z + SHED.d / 2 + 0.02);
@@ -3397,7 +3461,7 @@ const blockers = () => {
   const out = [];
   BEDS.forEach((b) => out.push(['r', b.x, b.z, b.w / 2 + 0.12, b.d / 2 + 0.12]));
   GARD.trees.forEach((t) => out.push(['c', t.x, t.z, 0.24])); // Stämme
-  out.push(['r', SHED.x, SHED.z, SHED.w / 2 + 0.1, SHED.d / 2 + 0.1], ['c', BARREL.x, BARREL.z, 0.36], ...(GARD.tank2 ? [['c', BARREL2.x, BARREL2.z, 0.36]] : []), ['r', GARD.heap.x, GARD.heap.z, 0.52, 0.52]);
+  out.push(['r', SHED.x, SHED.z, SHED.w / 2 + 0.1, SHED.d / 2 + 0.1], ...(GARD.ups && GARD.ups.bench ? [['r', SHED.x - SHED.w / 2 - 0.17, SHED.z - 0.02, 0.16, 0.3]] : []), ['c', BARREL.x, BARREL.z, GARD.ups && GARD.ups.tank500 ? 0.42 : 0.36], ...(GARD.tank2 ? [['c', BARREL2.x, BARREL2.z, 0.36]] : []), ['r', GARD.heap.x, GARD.heap.z, 0.52, 0.52]);
   if (GARD.heap2) out.push(['r', GARD.heap2.x, GARD.heap2.z, 0.52, 0.52]);
   if (GARD.pile) out.push(['c', GARD.heap.x + 0.75, GARD.heap.z + 0.05, 0.34]);
   if (GARD.pond) { const [w, d] = pondWD(); out.push(['r', GARD.pond.x, GARD.pond.z, w / 2 + 0.08, d / 2 + 0.08]); }
@@ -4113,7 +4177,7 @@ const perchFor = (B) => {
 };
 const perchGo = (B, t, wait) => { const q = perchFor(B); flyTo(B, t, q[0], q[1], q[2], (tt) => { B.st = 'perch'; B.at = q[3]; B.next = tt + wait(); }); };
 const perches = () => {
-  const o = [[BARREL.x + 0.12, 0.8, BARREL.z], [SHED.x, SHED.top, SHED.z + 0.15], [GARD.heap.x - 0.3, 0.655, GARD.heap.z + 0.41], [GARD.heap.x + 0.3, 0.655, GARD.heap.z + 0.41]];
+  const o = [[BARREL.x + 0.12, GARD.ups && GARD.ups.tank500 ? 0.94 : 0.8, BARREL.z], [SHED.x, SHED.top, SHED.z + 0.15], [GARD.heap.x - 0.3, 0.655, GARD.heap.z + 0.41], [GARD.heap.x + 0.3, 0.655, GARD.heap.z + 0.41]];
   BEDS.forEach((b) => o.push([b.x + b.w * 0.3, b.h + 0.02, b.z + b.d / 2 + 0.035], [b.x - b.w * 0.35, b.h + 0.02, b.z - b.d / 2 - 0.035]));
   if (GARD.nest) o.push([nestBox.position.x, nestBox.position.y + 0.25, nestBox.position.z]);
   if (GARD.bath) { const d = Math.floor(st.day); if (bathFull(d)) o.push([GARD.bath.x + 0.17, 0.47, GARD.bath.z, 'bath'], [GARD.bath.x - 0.12, 0.47, GARD.bath.z + 0.12, 'bath']); }
@@ -6057,7 +6121,7 @@ const gardenEditor = () => {
   { const [ry, rd] = realNow(); h += '<button class="switch" data-act="realCal" aria-pressed="' + st.realCal + '"><span>Echter Kalender<br><span class="note">' + (st.realCal ? 'Heute ist der ' + fmt(rd) + ' ' + ry + '. Die Zeit läuft wie in echt, beim Wiederkommen zeigt der Rückblick, was passiert ist.' : 'Aus: Beispieljahr ab 21. Mai 2026. An: Heute ist der ' + fmt(rd) + ' ' + ry + '.') + '</span></span><i></i></button>'; }
   h += '<h3>Grundstück</h3>' + stepper('Breite', 'lawn', m1(L.w), 'm', 'w') + stepper('Länge', 'lawn', m1(L.d), 'm', 'd');
   h += treeEditor();
-  { const k = kitOf(), S = shedDim(k); h += '<h3>Schuppen</h3><div class="note">' + SHEDROOF[k.roof] + ' mit ' + SHEDCOVER[k.cover].n + ', Wand aus ' + SHEDWALL[k.wall] + ', ' + S.real + '. Das Dach füllt die Tonne mit ' + roofCatch(k).toFixed(1).replace('.', ',') + ' l je mm Regen' + (k.solar ? '; ' + k.solar + ' Solarmodule' : '') + '.</div><div class="btnrow"><button class="btn ghost" data-act="shedKit">Schuppen gestalten</button><button class="btn ghost" data-act="power">Stromkarte</button></div>'; }
+  { const k = kitOf(), S = shedDim(k); h += '<h3>Schuppen</h3><div class="note">' + SHEDROOF[k.roof] + ' mit ' + SHEDCOVER[k.cover].n + ', Wand aus ' + SHEDWALL[k.wall] + ', ' + S.real + '. Das Dach füllt die Tonne mit ' + roofCatch(k).toFixed(1).replace('.', ',') + ' l je mm Regen' + (k.solar ? '; ' + k.solar + ' Solarmodule' : '') + '.' + (Object.keys(GARD.ups || {}).length ? ' Ausbau: ' + Object.keys(GARD.ups).map((u) => UPS[u].n).join(', ') + '.' : '') + '</div>' + (GARD.build ? '<div class="note bNow">' + esc(buildLine(GARD.build)) + '</div>' : '') + '<div class="btnrow"><button class="btn ghost" data-act="shedKit">Schuppen gestalten</button><button class="btn ghost" data-act="power">Stromkarte</button></div>'; }
   h += '<h3>Teich</h3><div class="note">' + (GARD.pond ? (GARD.pond.kind === 'fisch' ? 'Fischteich' : 'Naturteich') + ', ' + GARD.pond.size + '. Antippen im Garten zeigt, wer darin lebt.' : 'Ein Naturteich holt Frösche und Molche in den Garten, die Schnecken fressen. Ein Fischteich hat Goldfische zum Füttern.') + '</div><div class="btnrow"><button class="btn ghost" data-act="pondNew">' + (GARD.pond ? 'Teich ändern oder umsetzen' : 'Teich anlegen') + '</button>' + (GARD.pond ? '<button class="btn ghost" data-act="pondDel">Zuschütten</button>' : '') + '</div>';
   { const hs = GARD.hedges || []; h += '<h3>Hecke und Wasserschale</h3><div class="note">' + (hs.length ? hs.map((H) => HEDGE[H.k].n + ' im ' + HSIDE[H.s] + ', ' + m1(hedgeH(H, st.year, Math.floor(st.day))) + ' m').join('; ') + '. ' : 'Eine Hecke am Rand gibt Vögeln Nistplätze und Beeren. Im Westen oder Osten nimmt sie den Beeten etwas Sonne. ') + (GARD.bath ? 'Die Wasserschale steht.' : 'Eine Wasserschale lockt im Sommer badende Vögel an.') + '</div><div class="btnrow">' + (hs.length < 4 ? '<button class="btn ghost" data-act="hedgeNew">Hecke pflanzen</button>' : '') + '<button class="btn ghost" data-act="bathNew">' + (GARD.bath ? 'Wasserschale umsetzen' : 'Wasserschale aufstellen') + '</button></div>'; }
   h += '<h3>Beete</h3>';
@@ -6644,8 +6708,8 @@ const objDef = (k) => {
       a: [cz ? ['water', 'Gießkanne füllen', v > 5] : null, ['tank2', GARD.tank2 ? 'Zweite Tonne abbauen' : 'Zweite Tonne aufstellen', true]].filter(Boolean) };
   }
   if (k === 'shed') {
-    return { t: 'Schuppen', i: 'Hier liegen Gießkanne, Kompostgabel, Mäher, Leiter und Saatgut.',
-      a: [['shedKit', 'Schuppen gestalten', true], ['power', solarN() ? 'Strom und Akku' : 'Strom vom Dach', true], cz && MEAD.mesh && !FIG.mow ? ['mow', 'Rasen mähen', true] : null, GARD.trees.length < 6 ? ['tree', 'Obstbaum pflanzen', true] : null, !GARD.scare ? ['scareNew', 'Vogelscheuche aufstellen', true] : null, !GARD.pond ? ['pondNew', 'Teich anlegen', true] : null, (GARD.hedges || []).length < 4 ? ['hedgeNew', 'Hecke pflanzen', true] : null, !GARD.bath ? ['bathNew', 'Wasserschale aufstellen', true] : null].concat(typeof shedActs === 'function' ? shedActs() : []).filter(Boolean) };
+    return { t: 'Schuppen', i: GARD.build ? buildLine(GARD.build) : 'Hier liegen Gießkanne, Kompostgabel, Mäher, Leiter und Saatgut.',
+      a: [['shedKit', GARD.build ? 'Baustelle ansehen' : 'Schuppen gestalten', true], GARD.build ? ['buildStop', 'Baustelle abbrechen', true] : null, ['power', solarN() ? 'Strom und Akku' : 'Strom vom Dach', true], cz && MEAD.mesh && !FIG.mow ? ['mow', 'Rasen mähen', true] : null, GARD.trees.length < 6 ? ['tree', 'Obstbaum pflanzen', true] : null, !GARD.scare ? ['scareNew', 'Vogelscheuche aufstellen', true] : null, !GARD.pond ? ['pondNew', 'Teich anlegen', true] : null, (GARD.hedges || []).length < 4 ? ['hedgeNew', 'Hecke pflanzen', true] : null, !GARD.bath ? ['bathNew', 'Wasserschale aufstellen', true] : null].concat(typeof shedActs === 'function' ? shedActs() : []).filter(Boolean) };
   }
   const x = OBJX.find((o) => o.k === k); return x ? x.def() : null;
 };
@@ -7085,7 +7149,8 @@ OBJX.push({
 });
 // ---------- Schuppen-Baukasten (Roadmap Phase 6.3): Dialog mit Vorschau ----------
 // Aufgebaut wie das Charaktermenü: links eine drehende 3D-Vorschau, rechts Bereiche mit Wahlknöpfen.
-// Jede Wahl gilt sofort, auch im Garten. Die Größe muss zum Platz passen (Beete, Bäume, Teich, Weg daneben).
+// Gewählt wird ein Plan, zu sehen in der Vorschau; gebaut wird er erst mit „Bauen“, Schritt für Schritt (Phase 6.4).
+// Die Größe muss zum Platz passen (Beete, Bäume, Teich, Weg daneben).
 const shedFits = (size) => {
   const S = SHEDSIZE[size], x0 = GARD.shed.x - S.w / 2 - 0.05, x1 = GARD.shed.x + S.w / 2 + 0.62, z0 = GARD.shed.z - S.d / 2 - 0.05, z1 = GARD.shed.z + S.d / 2 + 0.05;
   const hit = (cx, cz, hw, hd) => cx + hw > x0 && cx - hw < x1 && cz + hd > z0 && cz - hd < z1;
@@ -7094,9 +7159,9 @@ const shedFits = (size) => {
   if (GARD.pond) { const [w, d] = pondWD(); if (hit(GARD.pond.x, GARD.pond.z, w / 2 + 0.1, d / 2 + 0.1)) return false; }
   return [GARD.heap, GARD.heap2].every((h) => !h || !hit(h.x, h.z, 0.45, 0.45));
 };
-const KITTAB = [['form', 'Form'], ['dach', 'Dach'], ['tuer', 'Tür und Fenster'], ['farbe', 'Farben']];
+const KITTAB = [['form', 'Form'], ['dach', 'Dach'], ['tuer', 'Tür und Fenster'], ['farbe', 'Farben'], ['ausbau', 'Ausbau']];
 const shedKitDialog = () => {
-  let kit = JSON.parse(JSON.stringify(kitOf())), tab = 'form', R2 = null, raf = 0;
+  const B0 = GARD.build; let kit = JSON.parse(JSON.stringify(B0 && B0.k === 'kit' ? B0.kit : kitOf())), tab = 'form', R2 = null, raf = 0;
   const G = new THREE.Group(), sc = new THREE.Scene(), cam2 = new THREE.PerspectiveCamera(30, 250 / 220, 0.1, 30);
   sc.add(new THREE.HemisphereLight(0xffffff, 0xa89878, 0.62)); const dl = new THREE.DirectionalLight(0xfff3dc, 0.5); dl.position.set(2, 4, 3); sc.add(dl); sc.add(G);
   const ground = new THREE.Mesh(new THREE.CircleGeometry(1.6, 32), lam(0xb9d39a)); ground.rotation.x = -Math.PI / 2; sc.add(ground);
@@ -7114,16 +7179,37 @@ const shedKitDialog = () => {
     if (tab === 'dach') h = row('Eindeckung', 'cover', Object.entries(SHEDCOVER).map(([k, C]) => [k, C.n])) + row('Solarmodule', 'solar', Array.from({ length: solarMax(kit) + 1 }, (_, i) => [i, i ? String(i) : 'keine']));
     if (tab === 'tuer') h = row('Tür', 'door', [['einfach', 'Einfache Tür'], ['doppel', 'Doppeltür']]) + row('Fenster', 'win', [['kein', 'Kein Fenster'], ['klein', 'Klein'], ['gross', 'Groß']]);
     if (tab === 'farbe') h = cols('Wand', 'wall') + cols('Dach', 'roof') + cols('Tür', 'door') + cols('Fensterrahmen', 'frame');
-    box.innerHTML = h; el.querySelector('#kitInfo').textContent = info();
+    if (tab === 'ausbau') h = upsHtml();
+    box.innerHTML = h; el.querySelector('#kitInfo').textContent = info(); plan(el);
+    box.querySelectorAll('[data-up]').forEach((b) => { b.onclick = () => { const k = b.dataset.up, on = !(GARD.ups || {})[k]; CMD.build({ k: 'up', up: k, on, steps: on ? UPS[k].steps : [['any', 1, 'Abbauen']] }); opts(el); }; });
     box.querySelectorAll('[data-k]').forEach((b) => { b.onclick = () => { const k = b.dataset.k; kit[k] = k === 'solar' ? +b.dataset.v : b.dataset.v; kit = sanKit(kit); apply(el); }; });
     box.querySelectorAll('[data-c]').forEach((b) => { b.onclick = () => { kit.col[b.dataset.c] = b.dataset.v || null; kit = sanKit(kit); apply(el); }; });
   };
-  const apply = (el) => { CMD.shedKit(kit); redraw(); opts(el); };
+  const apply = (el) => { redraw(); opts(el); };
+  // Ausbau: je Stufe ein Knopf; es läuft immer nur eine Baustelle
+  const upsHtml = () => { const U = GARD.ups || {}, B = GARD.build;
+    return Object.entries(UPS).map(([k, X]) => { const busy = B && B.k === 'up' && B.up === k, n = buildDays(X.steps);
+      return '<div class="upRow"><div><b>' + X.n + '</b>' + (U[k] ? ' <small>vorhanden</small>' : '') + '<span>' + X.t + '</span></div><button class="btn" data-up="' + k + '"' + (B ? ' disabled' : '') + '>' + (busy ? 'im Bau' : U[k] ? 'Abbauen' : 'Bauen, ' + n + (n === 1 ? ' Tag' : ' Tage')) + '</button></div>'; }).join(''); };
+  // Plan und Baustelle: was zu tun ist, wann es fertig wäre
+  const plan = (el) => {
+    const box = el.querySelector('#kitPlan'), B = GARD.build, steps = kitSteps(kitOf(), kit), same = B && B.k === 'kit' && JSON.stringify(B.kit) === JSON.stringify(kit);
+    let h = '';
+    if (B) h += '<div class="note bNow">' + esc(buildLine(B)) + '</div>';
+    if (tab !== 'ausbau') {
+      if (!steps.length) h += '<div class="note">So steht der Schuppen schon da.' + (B && B.k === 'kit' ? ' Mit „Abbrechen“ bleibt er so.' : '') + '</div>';
+      else if (!same) { const eta = planEta({ k: 'kit', kit, steps });
+        h += '<div class="note">Für diesen Plan: ' + buildDays(steps) + ' Arbeitstage. ' + (eta ? 'Fertig voraussichtlich am ' + fmt(eta) + '.' : 'Dieses Jahr wird es nicht mehr fertig.') + '</div>' + stepsHtml(steps); }
+    }
+    h += '<div class="btnrow">' + (tab !== 'ausbau' && steps.length && !same ? '<button class="btn" data-b="go"' + (B && B.k !== 'kit' ? ' disabled title="Erst die laufende Baustelle fertig machen"' : '') + '>' + (B && B.k === 'kit' ? 'Plan ändern' : 'Bauen') + '</button>' : '') + (B ? '<button class="btn ghost" data-b="stop">Baustelle abbrechen</button>' : '') + '</div>';
+    box.innerHTML = h;
+    const go = box.querySelector('[data-b=go]'); if (go) go.onclick = () => { CMD.build({ k: 'kit', kit, steps }); opts(el); };
+    const stp = box.querySelector('[data-b=stop]'); if (stp) stp.onclick = () => { CMD.buildStop(); kit = JSON.parse(JSON.stringify(kitOf())); redraw(); opts(el); };
+  };
   const loop = (t) => { if (!R2) return; const a = t / 6000; cam2.position.set(0.2 + Math.sin(a + 0.6) * 4.8, 2.4, Math.cos(a + 0.6) * 4.8); cam2.lookAt(0.2, 0.7, 0); R2.render(sc, cam2); raf = requestAnimationFrame(loop); };
   modal('<div class="kicker">Schuppen-Baukasten</div><h2 id="dlgT">Schuppen gestalten</h2>'
     + '<div class="chrEd"><div class="chrStage"><canvas id="shedPrev" width="500" height="440" aria-label="Vorschau des Schuppens"></canvas></div>'
     + '<div class="chrSet">' + seg('kitTabs', KITTAB, tab) + '<div id="kitOpts"></div></div></div>'
-    + '<div class="note" id="kitInfo"></div><div class="note">Für die Tonne zählt die Grundfläche des Daches, nicht seine Neigung. Blech lässt fast alles ablaufen, Holzschindeln saugen etwas auf.</div>',
+    + '<div class="note" id="kitInfo"></div><div id="kitPlan"></div><div class="note">Für die Tonne zählt die Grundfläche des Daches, nicht seine Neigung. Blech lässt fast alles ablaufen, Holzschindeln saugen etwas auf. Fundament und Mauern brauchen frostfreie Tage, Dach, Module und Farbe trockene; die Figur schafft einen Schritt-Tag am Tag, mit Werkzeugwand und Werkbank mehr.</div>',
     (el) => {
       try { R2 = new THREE.WebGLRenderer({ canvas: el.querySelector('#shedPrev'), antialias: true, alpha: true }); R2.setPixelRatio(1); R2.setSize(250, 220, false); } catch (e) { R2 = null; }
       redraw(); opts(el); raf = requestAnimationFrame(loop);
@@ -7235,6 +7321,88 @@ const eveTick = (t, dt) => {
   jet.forEach((m, i) => { if (!fon) { m.visible = false; return; } const k = ((t / 900 + i / jet.length) % 1), a = i * 2.4; m.visible = true; m.position.set(p.x + Math.cos(a) * 0.12 * k, 0.02 + 0.32 * 4 * k * (1 - k), p.z + Math.sin(a) * 0.12 * k); });
   if (fon && Math.random() < dt * 3 && typeof pondRipple === 'function') pondRipple(p.x + (Math.random() - 0.5) * 0.25, p.z + (Math.random() - 0.5) * 0.2);
 };
+// ---------- Bauen braucht Zeit und Wetter, Ausbaustufen (Roadmap Phase 6.4) ----------
+// Der Baukasten plant nur; gebaut wird Schritt für Schritt an Tagen, deren Wetter passt. Fertig gilt das Neue.
+CMD.build = (o) => { GARD.build = sanBuild(Object.assign({}, o, { y: st.year, d: today() })); if (!GARD.build) delete GARD.build; buildKey = ''; resim(); };
+CMD.buildStop = () => { delete GARD.build; buildKey = ''; resim(); };
+// Ausbau sofort (Editor, Tests): ohne Baustelle
+CMD.ups = (u) => { const o = sanUps(u); if (Object.keys(o).length) GARD.ups = o; else delete GARD.ups; placeProps(); resim(); };
+const buildName = (B) => (B.k === 'kit' ? 'Umbau am Schuppen' : (B.on ? '' : 'Abbau: ') + UPS[B.up].n);
+const buildFinish = () => {
+  const B = GARD.build; if (!B) return; delete GARD.build;
+  if (B.k === 'kit') GARD.shed.kit = B.kit;
+  else { const u = Object.assign({}, GARD.ups || {}); if (B.on) u[B.up] = true; else delete u[B.up]; if (Object.keys(u).length) GARD.ups = u; else delete GARD.ups; }
+  shedTick(); placeProps(); buildGrid(); resim();
+  const t = B.k === 'kit' ? 'Der Umbau am Schuppen ist fertig.' : B.on ? UPS[B.up].n + ' ist fertig.' : UPS[B.up].n + ' ist abgebaut.';
+  if (isCozy()) say(t, 4200); else toast(t);
+};
+// einmal am Tag nachsehen, ob die Baustelle fertig ist; in Cozy arbeitet die Figur dann am Schuppen
+let buildKey = '', buildSt = null;
+const buildNow = () => { const B = GARD.build; if (!B) return null; const k = JSON.stringify(B) + '|' + today() + '|' + st.year; if (k !== buildKey) { buildKey = k; buildSt = buildAt(B, today()); } return buildSt; };
+let buildWorkD = -1;
+const buildTick = () => {
+  const r = buildNow(); if (!r) return;
+  if (r.done) { buildFinish(); return; }
+  const d = today();
+  if (isCozy() && st.speed > 0 && st.speed < 1 && d !== buildWorkD && d > GARD.build.d && !FIG.queue && !FIG.act && !FIG.path.length) {
+    buildWorkD = d; const s = GARD.build.steps[r.step];
+    figDo(shedSpot(), 'kneel', r.wait ? r.wait : s ? s[2] + ': weiter geht’s.' : 'Weiter geht’s am Schuppen.');
+  }
+};
+// Text für Menü und Baukasten
+const buildLine = (B) => {
+  const r = buildNow() || buildAt(B, today()), s = B.steps[r.step], eta = buildEta(B), n = B.steps.length;
+  return buildName(B) + ': Schritt ' + Math.min(n, r.step + 1) + ' von ' + n + (s ? ' (' + s[2] + (BRULE[s[0]] ? ', ' + BRULE[s[0]] : '') + ')' : '') + '. '
+    + (r.wait ? r.wait + ' ' : '') + (eta ? 'Fertig voraussichtlich am ' + fmt(eta) + '.' : 'Dieses Jahr wird es nicht mehr fertig.');
+};
+const stepsHtml = (steps) => '<ol class="bSteps">' + steps.map(([r, n, t]) => '<li>' + esc(t) + ' <small>' + n + (n === 1 ? ' Tag' : ' Tage') + (BRULE[r] ? ', ' + BRULE[r] : '') + '</small></li>').join('') + '</ol>';
+// voraussichtliches Ende eines Plans, als hätte man ihn heute begonnen
+const planEta = (o) => buildEta(sanBuild(Object.assign({}, o, { y: st.year, d: today() })));
+// ---------- Gerüst, Material, Werkbank, Werkzeugwand ----------
+const buildG = new THREE.Group(); propsG.add(buildG);
+const upsG = new THREE.Group(); propsG.add(upsG);
+const woodM = lam(0xb88a5a), woodD = lam(0x8a6440), metM = lam(0x7d8789), tarpM = lam(0x4f8a6a);
+let buildVis = '';
+const gAdd = (G, geo, m, x, y, z, ry) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); if (ry) o.rotation.y = ry; G.add(o); return o; };
+const gClear = (G) => { G.children.slice().forEach((o) => { G.remove(o); o.traverse((q) => { if (q.geometry) q.geometry.dispose(); }); }); };
+const visTick = () => {
+  const B = GARD.build, k = JSON.stringify([B ? [B.k, B.steps.length] : 0, GARD.ups || 0, SHED.x, SHED.z, SHED.w, SHED.d, SHED.h]);
+  if (k === buildVis) return; buildVis = k; gClear(buildG); gClear(upsG);
+  const x = SHED.x, z = SHED.z, W = SHED.w, D = SHED.d, H = SHED.h;
+  if (B) {
+    // Bretter und Ziegel vor der linken Ecke
+    const px = x - W / 2 - 0.18, pz = z + D / 2 + 0.25;
+    for (let i = 0; i < 4; i++) gAdd(buildG, new THREE.BoxGeometry(0.5, 0.03, 0.09), i % 2 ? woodD : woodM, px, 0.02 + i * 0.032, pz + (i % 2) * 0.01, 0.12 * (i % 3 - 1));
+    gAdd(buildG, new THREE.BoxGeometry(0.16, 0.12, 0.12), lam(0xb46a4e), px + 0.12, 0.06, pz - 0.16);
+    if (B.k === 'kit') {
+      // Gerüst: vier Stangen an den Ecken, Bretter rundum, eine Plane über dem Dach
+      const ox = W / 2 + 0.07, oz = D / 2 + 0.07, top = Math.max(H + 0.45, SHED.top + 0.12);
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => gAdd(buildG, new THREE.CylinderGeometry(0.012, 0.012, top, 6), metM, x + a * ox, top / 2, z + b * oz));
+      [H * 0.5, H + 0.08].forEach((y) => {
+        gAdd(buildG, new THREE.BoxGeometry(2 * ox, 0.02, 0.08), woodM, x, y, z + oz);
+        gAdd(buildG, new THREE.BoxGeometry(0.08, 0.02, 2 * oz), woodM, x + ox, y, z);
+        gAdd(buildG, new THREE.BoxGeometry(2 * ox, 0.012, 0.012), metM, x, y + 0.2, z + oz);
+      });
+      const tp = gAdd(buildG, new THREE.BoxGeometry(2 * ox - 0.1, 0.01, 2 * oz - 0.1), tarpM, x, top - 0.02, z); tp.rotation.z = 0.04;
+    }
+  }
+  const U = GARD.ups || {};
+  if (U.bench) { // Werkbank an der linken Wand, mit Schraubstock und Kiste
+    const bx = x - W / 2 - 0.17, bz = z - 0.02, bh = 0.34;
+    gAdd(upsG, new THREE.BoxGeometry(0.24, 0.04, 0.52), woodM, bx, bh, bz);
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => gAdd(upsG, new THREE.BoxGeometry(0.03, bh, 0.03), woodD, bx + a * 0.09, bh / 2, bz + b * 0.22));
+    gAdd(upsG, new THREE.BoxGeometry(0.2, 0.02, 0.46), woodD, bx, 0.08, bz);
+    gAdd(upsG, new THREE.BoxGeometry(0.06, 0.06, 0.07), lam(0x4a6a8a), bx + 0.05, bh + 0.05, bz + 0.18);
+    gAdd(upsG, new THREE.BoxGeometry(0.12, 0.07, 0.1), lam(0xc0392b), bx - 0.02, bh + 0.055, bz - 0.15);
+  }
+  if (U.tools) { // Werkzeugwand vorn rechts neben der Tür
+    const tx = x + W / 2 - 0.1, tz = z + D / 2 + 0.025;
+    gAdd(upsG, new THREE.BoxGeometry(0.15, 0.32, 0.015), lam(0xd9c39a), tx, 0.62, tz);
+    [[-0.045, 0x6b6b6b, 0.2], [0, 0x9a6b3c, 0.24], [0.045, 0x5a7d5a, 0.16]].forEach(([dx, c, l]) => gAdd(upsG, new THREE.BoxGeometry(0.014, l, 0.014), lam(c), tx + dx, 0.62 - (0.24 - l) / 2, tz + 0.015));
+  }
+};
+OBJRUN.buildStop = () => CMD.buildStop();
+ACT.buildStop = () => CMD.buildStop();
 // ---------- Gartentagebuch und Export ----------
 const JT = { harvest: 'Ernte', work: 'Arbeit', note: 'Notiz' };
 const jCrops = (bid) => [...new Set(cells.filter((c) => !bid || c.b.id === bid).flatMap((c) => c.plan.filter((p) => YLD[p.k]).map((p) => p.k)))];
@@ -8366,7 +8534,7 @@ const loop = (now) => {
   try { fadeTick(now, dt); } catch (e) { if (!fadeErr++) console.error(e); }
   try { animPond(now, dt); } catch (e) { if (!pondErr++) console.error(e); }
   try { if (eveOn && st.speed > 0) eveSet(false); eveTick(now, dt); } catch (e) { if (!pondErr++) console.error(e); }
-  try { shedTick(); } catch (e) { if (!pondErr++) console.error(e); }
+  try { shedTick(); visTick(); buildTick(); } catch (e) { if (!pondErr++) console.error(e); }
   try { animHedgeBath(now); } catch (e) { if (!pondErr++) console.error(e); }
   sndTick(now); R.setClearColor(0x000000, 0); R.render(scene, cam); renderCube(); placeOverlay();
   requestAnimationFrame(loop);
@@ -8426,7 +8594,7 @@ window.__api = {
   modelData: () => JSON.stringify({ gard: packGarden(), acts: ACTS, tacts: TACTS, autoWater, carry: CARRY, hist: HIST, jour: JOUR, year: st.year, done: st.done, vpick: st.vpick, rotNext: st.rotNext || null, heap0: st.heap0 || null, seeds: st.seeds, reiser: st.reiser, goals: Object.keys(st.goals).sort() }),
   simHash: () => { let h = 2166136261; const add = (v) => { const s = Number.isFinite(v) ? v.toFixed(6) : String(v); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } }; Object.keys(SIM).sort().forEach((k) => { const a = SIM[k]; if (a && a.length && typeof a[0] === 'number') a.forEach(add); }); cells.forEach((c) => { ['yf', 'ns', 'ws', 'hs', 'vig'].forEach((k) => { const a = c[k]; if (a && a.length) Array.from(a).forEach(add); }); }); if (SIM.heap) ['mat', 'raw'].forEach((k) => SIM.heap[k].forEach(add)); Object.keys(TSIM).sort().forEach((k) => { const r = TSIM[k]; add(r.kg); add(JSON.stringify(r.end)); Array.from(r.leaf).forEach(add); Array.from(r.ws).forEach(add); r.grp.forEach((q) => { add(q.kg); add(q.F); }); }); return h.toString(16); },
   // Obstbäume: Zugriff für Tests (Modell und Befehle, keine Modusschalter)
-  tx: (f) => f({ get TSIM() { return TSIM; }, get ACTS() { return ACTS; }, get GARD() { return GARD; }, get TACTS() { return TACTS; }, get WX() { return WX; }, set WX(w) { WX = w; }, st, treeYear, treesRun, treePreview, treeProject, pruneSuggest, treeTasks, treeCan, wxYear, genWX, runSim, sortOf, ulOf, OBST, OSORT, OUL, selectTree, renderPanel, bedLight, BEDS, cells, get SIM() { return SIM; }, fruitTo, treeStage, treeMood, phaseOf, mkPhase, resim, harvestByK, WIN, CROP, lookOf, grassDone, grassApply, grassLitres, get MEAD() { return MEAD; }, startMow, heapSim, scene, drawChr, chrWorn, figDo, treeSpot, bedSpot, FIG, TREES3, pondAmph, pondSpotAt, pondPlaceStart, POND3, gridFree: (x, z) => { buildGrid(); const q = gIdx(x, z); return q >= 0 && !!GRID.free[q]; }, chrY: () => chr.position.y, DOG, CAT, catWho, dogDays, birdLoss, scareEff, CATS, dogSpots, dogFresh, birdBed, treeYear, get POWER() { return POWER; }, powOk, powerDialog, eveSet, shedKitDialog, get eveK() { return eveK; }, fountainOn, vorkOk, roofShade, hedgeH, hedgeAt, hedgeShadeEst, HEDGE3, bathFull, bathSpotAt, guestsOf, perches, hedgeDialog }),
+  tx: (f) => f({ get TSIM() { return TSIM; }, get ACTS() { return ACTS; }, get GARD() { return GARD; }, get TACTS() { return TACTS; }, get WX() { return WX; }, set WX(w) { WX = w; }, st, treeYear, treesRun, treePreview, treeProject, pruneSuggest, treeTasks, treeCan, wxYear, genWX, runSim, sortOf, ulOf, OBST, OSORT, OUL, selectTree, renderPanel, bedLight, BEDS, cells, get SIM() { return SIM; }, fruitTo, treeStage, treeMood, phaseOf, mkPhase, resim, harvestByK, WIN, CROP, lookOf, grassDone, grassApply, grassLitres, get MEAD() { return MEAD; }, startMow, heapSim, scene, drawChr, chrWorn, figDo, treeSpot, bedSpot, FIG, TREES3, pondAmph, pondSpotAt, pondPlaceStart, POND3, gridFree: (x, z) => { buildGrid(); const q = gIdx(x, z); return q >= 0 && !!GRID.free[q]; }, chrY: () => chr.position.y, DOG, CAT, catWho, dogDays, birdLoss, scareEff, CATS, dogSpots, dogFresh, birdBed, treeYear, get POWER() { return POWER; }, powOk, powerDialog, eveSet, shedKitDialog, get eveK() { return eveK; }, fountainOn, vorkOk, kitOf, buildAt, buildNow, buildEta, kitSteps, UPS, get TANK() { return TANK; }, shedKitDialog, roofShade, hedgeH, hedgeAt, hedgeShadeEst, HEDGE3, bathFull, bathSpotAt, guestsOf, perches, hedgeDialog }),
   // Cozy-Einstieg und Spielspaß: Bildschirmpunkte von Beeten und Feldern, Stimmung, neuer Tag (für Tests)
   bedXY: (n) => { const b = BEDS[n], [x, y] = proj(b.x, b.h, b.z), r = stageEl.getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; },
   cellXY: (k) => { const c = cells[k], [x, y] = proj(c.x, c.b.h + 0.08, c.z), r = stageEl.getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; },

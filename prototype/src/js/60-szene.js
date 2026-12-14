@@ -283,8 +283,10 @@ const placeProps = () => {
   dropTrees3(); GARD.trees.forEach((t) => buildTree3(t, groupsAt(t, st.day)));
   heap.position.set(GARD.heap.x, 0.325, GARD.heap.z);
   heap2.visible = !!GARD.heap2; if (GARD.heap2) heap2.position.set(GARD.heap2.x, 0.325, GARD.heap2.z);
-  SHED.x = GARD.shed.x; SHED.z = GARD.shed.z; BARREL.x = SHED.x + SHED.w / 2 + 0.32; BARREL.z = SHED.z + 0.1;
-  shedG.position.set(SHED.x, 0, SHED.z); barrel.position.set(BARREL.x, 0.4, BARREL.z); barrelTop.position.set(BARREL.x, 0.79, BARREL.z);
+  const big = !!(GARD.ups && GARD.ups.tank500), bs = big ? 1.22 : 1, bh = big ? 1.18 : 1; // große Tonne: 500 statt 300 l
+  SHED.x = GARD.shed.x; SHED.z = GARD.shed.z; BARREL.x = SHED.x + SHED.w / 2 + 0.32 + (big ? 0.06 : 0); BARREL.z = SHED.z + 0.1;
+  barrel.scale.set(bs, bh, bs); barrelTop.scale.set(bs, bs, 1);
+  shedG.position.set(SHED.x, 0, SHED.z); barrel.position.set(BARREL.x, 0.4 * bh, BARREL.z); barrelTop.position.set(BARREL.x, 0.79 * bh, BARREL.z);
   BARREL2.x = BARREL.x; BARREL2.z = SHED.z - 0.46; [barrel2, barrelTop2, hose2].forEach((o) => { o.visible = !!GARD.tank2; });
   barrel2.position.set(BARREL2.x, 0.4, BARREL2.z); barrelTop2.position.set(BARREL2.x, 0.79, BARREL2.z); hose2.position.set(BARREL.x + 0.2, 0.12, (BARREL.z + BARREL2.z) / 2);
   FADERS[2].c.set(BARREL.x, 0.4, BARREL.z); FADERS[3].c.set(SHED.x, 1.0, SHED.z); hotelM.visible = !!GARD.hotel; hotelM.position.set(SHED.x - 0.3 * SHED.w, SHED.h - 0.2, SHED.z + SHED.d / 2 + 0.02);

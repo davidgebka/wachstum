@@ -1,6 +1,7 @@
 // ---------- Schuppen-Baukasten (Roadmap Phase 6.3): Dialog mit Vorschau ----------
 // Aufgebaut wie das Charaktermenü: links eine drehende 3D-Vorschau, rechts Bereiche mit Wahlknöpfen.
-// Jede Wahl gilt sofort, auch im Garten. Die Größe muss zum Platz passen (Beete, Bäume, Teich, Weg daneben).
+// Gewählt wird ein Plan, zu sehen in der Vorschau; gebaut wird er erst mit „Bauen“, Schritt für Schritt (Phase 6.4).
+// Die Größe muss zum Platz passen (Beete, Bäume, Teich, Weg daneben).
 const shedFits = (size) => {
   const S = SHEDSIZE[size], x0 = GARD.shed.x - S.w / 2 - 0.05, x1 = GARD.shed.x + S.w / 2 + 0.62, z0 = GARD.shed.z - S.d / 2 - 0.05, z1 = GARD.shed.z + S.d / 2 + 0.05;
   const hit = (cx, cz, hw, hd) => cx + hw > x0 && cx - hw < x1 && cz + hd > z0 && cz - hd < z1;
@@ -9,9 +10,9 @@ const shedFits = (size) => {
   if (GARD.pond) { const [w, d] = pondWD(); if (hit(GARD.pond.x, GARD.pond.z, w / 2 + 0.1, d / 2 + 0.1)) return false; }
   return [GARD.heap, GARD.heap2].every((h) => !h || !hit(h.x, h.z, 0.45, 0.45));
 };
-const KITTAB = [['form', 'Form'], ['dach', 'Dach'], ['tuer', 'Tür und Fenster'], ['farbe', 'Farben']];
+const KITTAB = [['form', 'Form'], ['dach', 'Dach'], ['tuer', 'Tür und Fenster'], ['farbe', 'Farben'], ['ausbau', 'Ausbau']];
 const shedKitDialog = () => {
-  let kit = JSON.parse(JSON.stringify(kitOf())), tab = 'form', R2 = null, raf = 0;
+  const B0 = GARD.build; let kit = JSON.parse(JSON.stringify(B0 && B0.k === 'kit' ? B0.kit : kitOf())), tab = 'form', R2 = null, raf = 0;
   const G = new THREE.Group(), sc = new THREE.Scene(), cam2 = new THREE.PerspectiveCamera(30, 250 / 220, 0.1, 30);
   sc.add(new THREE.HemisphereLight(0xffffff, 0xa89878, 0.62)); const dl = new THREE.DirectionalLight(0xfff3dc, 0.5); dl.position.set(2, 4, 3); sc.add(dl); sc.add(G);
   const ground = new THREE.Mesh(new THREE.CircleGeometry(1.6, 32), lam(0xb9d39a)); ground.rotation.x = -Math.PI / 2; sc.add(ground);
@@ -29,16 +30,37 @@ const shedKitDialog = () => {
     if (tab === 'dach') h = row('Eindeckung', 'cover', Object.entries(SHEDCOVER).map(([k, C]) => [k, C.n])) + row('Solarmodule', 'solar', Array.from({ length: solarMax(kit) + 1 }, (_, i) => [i, i ? String(i) : 'keine']));
     if (tab === 'tuer') h = row('Tür', 'door', [['einfach', 'Einfache Tür'], ['doppel', 'Doppeltür']]) + row('Fenster', 'win', [['kein', 'Kein Fenster'], ['klein', 'Klein'], ['gross', 'Groß']]);
     if (tab === 'farbe') h = cols('Wand', 'wall') + cols('Dach', 'roof') + cols('Tür', 'door') + cols('Fensterrahmen', 'frame');
-    box.innerHTML = h; el.querySelector('#kitInfo').textContent = info();
+    if (tab === 'ausbau') h = upsHtml();
+    box.innerHTML = h; el.querySelector('#kitInfo').textContent = info(); plan(el);
+    box.querySelectorAll('[data-up]').forEach((b) => { b.onclick = () => { const k = b.dataset.up, on = !(GARD.ups || {})[k]; CMD.build({ k: 'up', up: k, on, steps: on ? UPS[k].steps : [['any', 1, 'Abbauen']] }); opts(el); }; });
     box.querySelectorAll('[data-k]').forEach((b) => { b.onclick = () => { const k = b.dataset.k; kit[k] = k === 'solar' ? +b.dataset.v : b.dataset.v; kit = sanKit(kit); apply(el); }; });
     box.querySelectorAll('[data-c]').forEach((b) => { b.onclick = () => { kit.col[b.dataset.c] = b.dataset.v || null; kit = sanKit(kit); apply(el); }; });
   };
-  const apply = (el) => { CMD.shedKit(kit); redraw(); opts(el); };
+  const apply = (el) => { redraw(); opts(el); };
+  // Ausbau: je Stufe ein Knopf; es läuft immer nur eine Baustelle
+  const upsHtml = () => { const U = GARD.ups || {}, B = GARD.build;
+    return Object.entries(UPS).map(([k, X]) => { const busy = B && B.k === 'up' && B.up === k, n = buildDays(X.steps);
+      return '<div class="upRow"><div><b>' + X.n + '</b>' + (U[k] ? ' <small>vorhanden</small>' : '') + '<span>' + X.t + '</span></div><button class="btn" data-up="' + k + '"' + (B ? ' disabled' : '') + '>' + (busy ? 'im Bau' : U[k] ? 'Abbauen' : 'Bauen, ' + n + (n === 1 ? ' Tag' : ' Tage')) + '</button></div>'; }).join(''); };
+  // Plan und Baustelle: was zu tun ist, wann es fertig wäre
+  const plan = (el) => {
+    const box = el.querySelector('#kitPlan'), B = GARD.build, steps = kitSteps(kitOf(), kit), same = B && B.k === 'kit' && JSON.stringify(B.kit) === JSON.stringify(kit);
+    let h = '';
+    if (B) h += '<div class="note bNow">' + esc(buildLine(B)) + '</div>';
+    if (tab !== 'ausbau') {
+      if (!steps.length) h += '<div class="note">So steht der Schuppen schon da.' + (B && B.k === 'kit' ? ' Mit „Abbrechen“ bleibt er so.' : '') + '</div>';
+      else if (!same) { const eta = planEta({ k: 'kit', kit, steps });
+        h += '<div class="note">Für diesen Plan: ' + buildDays(steps) + ' Arbeitstage. ' + (eta ? 'Fertig voraussichtlich am ' + fmt(eta) + '.' : 'Dieses Jahr wird es nicht mehr fertig.') + '</div>' + stepsHtml(steps); }
+    }
+    h += '<div class="btnrow">' + (tab !== 'ausbau' && steps.length && !same ? '<button class="btn" data-b="go"' + (B && B.k !== 'kit' ? ' disabled title="Erst die laufende Baustelle fertig machen"' : '') + '>' + (B && B.k === 'kit' ? 'Plan ändern' : 'Bauen') + '</button>' : '') + (B ? '<button class="btn ghost" data-b="stop">Baustelle abbrechen</button>' : '') + '</div>';
+    box.innerHTML = h;
+    const go = box.querySelector('[data-b=go]'); if (go) go.onclick = () => { CMD.build({ k: 'kit', kit, steps }); opts(el); };
+    const stp = box.querySelector('[data-b=stop]'); if (stp) stp.onclick = () => { CMD.buildStop(); kit = JSON.parse(JSON.stringify(kitOf())); redraw(); opts(el); };
+  };
   const loop = (t) => { if (!R2) return; const a = t / 6000; cam2.position.set(0.2 + Math.sin(a + 0.6) * 4.8, 2.4, Math.cos(a + 0.6) * 4.8); cam2.lookAt(0.2, 0.7, 0); R2.render(sc, cam2); raf = requestAnimationFrame(loop); };
   modal('<div class="kicker">Schuppen-Baukasten</div><h2 id="dlgT">Schuppen gestalten</h2>'
     + '<div class="chrEd"><div class="chrStage"><canvas id="shedPrev" width="500" height="440" aria-label="Vorschau des Schuppens"></canvas></div>'
     + '<div class="chrSet">' + seg('kitTabs', KITTAB, tab) + '<div id="kitOpts"></div></div></div>'
-    + '<div class="note" id="kitInfo"></div><div class="note">Für die Tonne zählt die Grundfläche des Daches, nicht seine Neigung. Blech lässt fast alles ablaufen, Holzschindeln saugen etwas auf.</div>',
+    + '<div class="note" id="kitInfo"></div><div id="kitPlan"></div><div class="note">Für die Tonne zählt die Grundfläche des Daches, nicht seine Neigung. Blech lässt fast alles ablaufen, Holzschindeln saugen etwas auf. Fundament und Mauern brauchen frostfreie Tage, Dach, Module und Farbe trockene; die Figur schafft einen Schritt-Tag am Tag, mit Werkzeugwand und Werkbank mehr.</div>',
     (el) => {
       try { R2 = new THREE.WebGLRenderer({ canvas: el.querySelector('#shedPrev'), antialias: true, alpha: true }); R2.setPixelRatio(1); R2.setSize(250, 220, false); } catch (e) { R2 = null; }
       redraw(); opts(el); raf = requestAnimationFrame(loop);

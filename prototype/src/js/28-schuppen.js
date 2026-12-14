@@ -59,3 +59,60 @@ const sanPower = (o) => {
   const L = o.lights || {};
   return { order: ord, on, lights: { where: ['schuppen', 'baum'].includes(L.where) ? L.where : 'schuppen', col: ['warm', 'kalt', 'bunt'].includes(L.col) ? L.col : 'warm', timer: L.timer !== false } };
 };
+
+// ---------- Ausbau und Bauen (Roadmap Phase 6.4) ----------
+// GARD.ups = { bench, tools, tank500 }: Werkbank, Werkzeugwand, große Tonne (500 statt 300 l).
+// GARD.build = { k: 'kit' | 'up', kit, up, on, y, d, steps: [[Regel, Arbeitstage, Name]] }: immer nur eine Baustelle.
+// Regeln: 'frost' (Fundament und Mauern: nicht bei Frost), 'dry' (Dach, Module, Streichen: nicht bei Regen), 'any'.
+// Die Figur schafft einen Arbeitstag am Tag; mit Werkzeugwand ein Viertel mehr, mit Werkbank und Licht im Schuppen
+// (Lampe mit Strom) abends noch einen halben dazu. Fertig gebaut gilt die neue Form, vorher bleibt die alte.
+const UPS = {
+  bench: { n: 'Werkbank', t: 'Eine Werkbank unter dem Dachüberstand. Hier entstehen Vogelscheuche und Nistkasten; mit Licht im Schuppen geht es abends weiter (Bauen schneller).', steps: [['any', 2, 'Werkbank']] },
+  tools: { n: 'Werkzeugwand', t: 'Jedes Werkzeug hat seinen Platz: Die Figur arbeitet beim Bauen ein Viertel schneller.', steps: [['any', 1, 'Werkzeugwand']] },
+  tank500: { n: 'Große Regentonne (500 l)', t: 'Mehr Vorrat für trockene Wochen. Sie füllt sich aber nur so schnell, wie das Dach Regen liefert.', steps: [['any', 1, 'Tonne tauschen']] }
+};
+const BRULE = { frost: 'nicht bei Frost', dry: 'nicht bei Regen', any: '' };
+const sanUps = (u) => { const o = {}; if (u && typeof u === 'object') Object.keys(UPS).forEach((k) => { if (u[k]) o[k] = true; }); return o; };
+const sanBuild = (b) => {
+  if (!b || typeof b !== 'object' || !['kit', 'up'].includes(b.k)) return null;
+  const steps = (Array.isArray(b.steps) ? b.steps : []).slice(0, 8).filter((s) => Array.isArray(s) && BRULE[s[0]] != null).map((s) => [s[0], Math.max(1, Math.min(10, Math.round(+s[1] || 1))), String(s[2] || '').replace(/[<>"'`]/g, '').slice(0, 30)]);
+  if (!steps.length) return null;
+  const o = { k: b.k, y: Math.round(fin(b.y, 2000, 2200, 2026)), d: Math.round(fin(b.d, 1, 366, 1)), steps };
+  if (b.k === 'kit') o.kit = sanKit(b.kit); else { if (!UPS[b.up]) return null; o.up = b.up; o.on = !!b.on; }
+  return o;
+};
+// Arbeitsschritte, um vom alten zum neuen Schuppen zu kommen
+const kitSteps = (a, b) => {
+  const s = [], st2 = b.wall === 'stein';
+  if (a.size !== b.size) s.push(['frost', 3, 'Fundament'], [st2 ? 'frost' : 'any', st2 ? 4 : 2, 'Wände'], ['dry', 2, 'Dachstuhl'], ['dry', 1, 'Eindeckung']);
+  else {
+    if (a.wall !== b.wall) s.push([st2 ? 'frost' : 'any', st2 ? 4 : 2, 'Wände']);
+    if (a.roof !== b.roof) s.push(['dry', 2, 'Dachstuhl']);
+    if (a.roof !== b.roof || a.cover !== b.cover) s.push(['dry', 1, 'Eindeckung']);
+  }
+  if (a.door !== b.door || a.win !== b.win) s.push(['any', 1, 'Tür und Fenster']);
+  if (a.solar !== b.solar || (a.size !== b.size && b.solar) || (a.roof !== b.roof && b.solar)) s.push(['dry', 1, b.solar ? 'Solarmodule' : 'Module abbauen']);
+  if (JSON.stringify(a.col) !== JSON.stringify(b.col)) s.push(['dry', 1, 'Streichen']);
+  return s;
+};
+const buildOk = (rule, d) => (rule === 'frost' ? WX.tmin[d] > -1 && WX.tmax[d] > 3 : rule === 'dry' ? WX.rain[d] < 1 : true);
+// Fortschritt einer Baustelle bis Tag d: { done, doneDay, step, part, today: Grund, warum heute nichts geht }
+const buildAt = (B, d) => {
+  const ups = GARD.ups || {}, out = { done: false, doneDay: 0, step: 0, part: 0, wait: '' };
+  if (!B) return out;
+  if (B.y < st.year) { out.done = true; out.doneDay = 1; return out; }
+  if (B.y > st.year) return out;
+  let i = 0, part = 0;
+  for (let dd = B.d + 1; dd <= Math.min(366, d); dd++) { // angefangen wird am Tag nach dem Plan
+    if (i >= B.steps.length) break;
+    const [rule, days] = B.steps[i];
+    if (!buildOk(rule, dd)) { if (dd === d) out.wait = rule === 'frost' ? 'Frost: Fundament und Mauern müssen warten.' : 'Regen: Dach, Module und Farbe müssen warten.'; continue; }
+    part += 1 * (ups.tools ? 1.25 : 1) + (ups.bench && powOk('lamp', dd) ? 0.5 : 0);
+    while (i < B.steps.length && part >= B.steps[i][1] - 1e-6) { part -= B.steps[i][1]; i++; if (i >= B.steps.length) { out.done = true; out.doneDay = dd; break; } }
+  }
+  out.step = i; out.part = part;
+  return out;
+};
+// voraussichtlicher Fertigtag nach dem Modellwetter (bis Jahresende)
+const buildEta = (B) => { const r = buildAt(B, 366); return r.done ? r.doneDay : 0; };
+const buildDays = (steps) => steps.reduce((s, x) => s + x[1], 0);

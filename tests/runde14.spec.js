@@ -142,7 +142,7 @@ test('Wasserschale: aufstellen, frisches Wasser hält im Sommer nur kurz, Vögel
   expect(errors).toEqual([]);
 });
 
-test('Schuppen-Baukasten: Wahl gilt sofort, Dachgröße und Eindeckung füllen die Tonne, bleibt nach dem Neuladen', async ({ page }) => {
+test('Schuppen-Baukasten: erst planen, dann bauen; Dachgröße und Eindeckung füllen die Tonne, bleibt nach dem Neuladen', async ({ page }) => {
   const errors = await startTake(page);
   await page.evaluate(() => { window.__st.day = 150; window.__st.follow = false; window.__api.uiMode('plan'); });
   const sh = await page.evaluate(() => window.__api.tx((o) => o.GARD.shed));
@@ -159,15 +159,73 @@ test('Schuppen-Baukasten: Wahl gilt sofort, Dachgröße und Eindeckung füllen d
   await expect(page.locator('#kitInfo')).toContainText('80 %');
   await page.click('#kitTabs [data-v=farbe]');
   await page.click('#kitOpts [data-c=wall][data-v="#a8423a"]');
+  // erst ein Plan: der Schuppen bleibt, bis gebaut ist
+  expect(await page.evaluate(() => window.__api.tx((o) => (o.GARD.shed.kit || {}).roof || 'sattel'))).toBe('sattel');
+  await expect(page.locator('#kitPlan')).toContainText('Arbeitstage');
+  await expect(page.locator('#kitPlan')).toContainText('nicht bei Regen');
+  await page.click('#kitPlan [data-b=go]');
+  await expect(page.locator('#kitPlan')).toContainText('Schritt 1 von');
+  const eta = await page.evaluate(() => window.__api.tx((o) => o.buildEta(o.GARD.build)));
+  expect(eta).toBeGreaterThan(150); expect(eta).toBeLessThan(200);
+  await page.click('#dlg [data-x=close]');
+  await tapFor(page, sh.x, sh.z, 1.5, 'Schritt');
+  await expect(page.locator('#objMenu [data-o=buildStop]')).toBeVisible();
+  await page.evaluate(() => window.__api.tx((o) => 0)); await page.keyboard.press('Escape');
+  await page.evaluate((d) => { window.__st.day = d; }, eta);
+  await page.waitForFunction(() => window.__api.tx((o) => !o.GARD.build));
   const r = await page.evaluate(() => window.__api.tx((o) => ({ kit: o.GARD.shed.kit, tank: o.SIM.tank.reduce((a, b) => a + b, 0) })));
   expect(r.kit.roof).toBe('pult'); expect(r.kit.cover).toBe('holz'); expect(r.kit.solar).toBe(2); expect(r.kit.col.wall).toBe('#a8423a');
   expect(r.tank).toBeLessThan(tank0[0]); // Holzschindeln saugen etwas auf
-  await page.click('#dlg [data-x=close]');
   // nach dem Neuladen ist der Schuppen noch derselbe
   await page.evaluate(() => window.__api.save && window.__api.save());
   await page.reload(); await page.waitForFunction(() => window.__api && window.__st);
   const k2 = await page.evaluate(() => window.__api.tx((o) => o.GARD.shed.kit));
   expect(k2 && k2.roof).toBe('pult');
+  expect(errors).toEqual([]);
+});
+
+test('Bauen braucht Zeit und Wetter: kein Fundament bei Frost, Werkzeugwand und Werkbank mit Licht helfen, eine Baustelle zur Zeit', async ({ page }) => {
+  const errors = await open(page);
+  await page.evaluate(() => { window.__st.day = 20; window.__st.speed = 0; });
+  const r = await page.evaluate(() => window.__api.tx((o) => {
+    const k0 = o.kitOf(), big = Object.assign({}, k0, { size: 'gross', wall: 'stein' }), steps = o.kitSteps(k0, big), B = (d, st2) => ({ k: 'kit', kit: big, steps: st2 || steps, y: o.st.year, d });
+    const frostOk = (d) => o.WX.tmin[d] > -1 && o.WX.tmax[d] > 3;
+    // im Januar: der erste Arbeitstag am Fundament ist ein frostfreier Tag
+    const jan = o.buildAt(B(10), 60), firstOk = Array.from({ length: 200 }, (_, i) => i + 10).find(frostOk);
+    const eta0 = o.buildEta(B(150));
+    window.__api.cmd('ups', { tools: true }); const eta1 = o.buildEta(B(150));
+    return { steps: steps.map((s) => s[2]), firstOk, jan, eta0, eta1, colour: o.kitSteps(k0, Object.assign({}, k0, { col: Object.assign({}, k0.col, { wall: '#a8423a' }) })) };
+  }));
+  expect(r.steps.slice(0, 2)).toEqual(['Fundament', 'Wände']);
+  expect(r.colour).toEqual([['dry', 1, 'Streichen']]);
+  if (r.firstOk > 60) expect(r.jan.step).toBe(0); // bis dahin kein Frosttag zum Bauen
+  expect(r.eta1).toBeLessThanOrEqual(r.eta0); // Werkzeugwand: schneller
+  // Werkbank mit Licht: Lampe muss Strom haben
+  const lamp = await page.evaluate(() => window.__api.tx((o) => {
+    const k0 = o.kitOf(), big = Object.assign({}, k0, { size: 'gross' }), steps = o.kitSteps(k0, big), B = { k: 'kit', kit: big, steps, y: o.st.year, d: 150 };
+    window.__api.cmd('ups', { bench: true }); const a = o.buildEta(B);
+    window.__api.cmd('shedKit', Object.assign({}, k0, { roof: 'pult', solar: 2 })); const p = JSON.parse(JSON.stringify(o.GARD.power || {})); p.on = Object.assign({}, p.on || {}, { lamp: true });
+    window.__api.cmd('power', Object.assign({ order: ['vork', 'drip', 'pump', 'fountain', 'lights', 'lamp'], lights: { where: 'schuppen', col: 'warm', timer: true } }, p));
+    return { a, b: o.buildEta(B), lampOk: o.powOk('lamp', 160) };
+  }));
+  expect(lamp.lampOk).toBe(true);
+  expect(lamp.b).toBeLessThan(lamp.a);
+  // große Tonne über die Baustelle; solange sie läuft, ist kein zweiter Bau möglich
+  await page.evaluate(() => { window.__api.cmd('ups', {}); window.__st.day = 160; window.__api.uiMode('plan'); });
+  await page.evaluate(() => window.__api.tx((o) => o.shedKitDialog()));
+  await page.click('#kitTabs [data-v=ausbau]');
+  await page.click('#kitOpts [data-up=tank500]');
+  await expect(page.locator('#kitOpts [data-up=bench]')).toBeDisabled();
+  await expect(page.locator('#kitOpts [data-up=tank500]')).toHaveText('im Bau');
+  await page.click('#dlg [data-x=close]');
+  expect(await page.evaluate(() => window.__api.tx((o) => o.TANK))).toBe(300);
+  const eta = await page.evaluate(() => window.__api.tx((o) => o.buildEta(o.GARD.build)));
+  await page.evaluate((d) => { window.__st.day = d; }, eta);
+  await page.waitForFunction(() => window.__api.tx((o) => !o.GARD.build));
+  expect(await page.evaluate(() => window.__api.tx((o) => [o.TANK, o.GARD.ups.tank500]))).toEqual([500, true]);
+  // abbrechen
+  await page.evaluate(() => { window.__api.cmd('build', { k: 'up', up: 'bench', on: true, steps: [['any', 2, 'Werkbank']] }); window.__api.cmd('buildStop'); });
+  expect(await page.evaluate(() => window.__api.tx((o) => [!!o.GARD.build, !!o.GARD.ups.bench]))).toEqual([false, false]);
   expect(errors).toEqual([]);
 });
 

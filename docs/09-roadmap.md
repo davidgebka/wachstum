@@ -20,7 +20,7 @@ Die Reihenfolge folgt einer Regel: Zuerst wird repariert, was das Spielen stört
 | 3 | Mehr Kulturen und der Grasschnitt-Kreislauf | mittel | umgesetzt, weitere Kulturen offen |
 | 4 | Katzen, Hund, Schäden, Vogelscheuche (`08`, Punkt 5) | groß | umgesetzt, Ameisen offen |
 | 5 | Arbeit sichtbar machen und Baumkronen neu (`08`, Punkt 6) | mittel | umgesetzt |
-| 6 | Planungsrunde Gartenelemente: Teich, Schuppen-Baukasten, Ausbaustufen | groß | Teich, Hecke, Wasserschale, Schuppen-Baukasten, Strom umgesetzt; Ausbaustufen (6.4) offen |
+| 6 | Planungsrunde Gartenelemente: Teich, Schuppen-Baukasten, Ausbaustufen | groß | umgesetzt: Teich, Hecke, Wasserschale, Schuppen-Baukasten, Bauen mit Zeit und Wetter samt Ausbau, Strom |
 | 7 | Weitere Regionen | groß | offen |
 | laufend | Daten prüfen (NABU, DüV) | klein | offen |
 
@@ -212,7 +212,7 @@ Antippen des Schuppens öffnet einen Baukasten mit Vorschau, aufgebaut wie das C
 - Solarmodule auf dem Dach, sichtbar und mit Wirkung (6.5).
 - Gespeichert in `GARD` und sofort im Garten zu sehen. Die Dachfläche für die Regentonne richtet sich nach Form und Größe.
 
-**Stand (umgesetzt):** „Schuppen gestalten“ im Schuppenmenü und im Gartenbau öffnet den Baukasten (`28-schuppen.js` Modell, `60b-schuppen.js` Bild, `85g-baukasten.js` Dialog). Links dreht sich eine 3D-Vorschau mit Tonne, rechts gibt es die Bereiche Form, Dach, Tür und Fenster sowie Farben. Jede Wahl gilt sofort und wird gespeichert.
+**Stand (umgesetzt):** „Schuppen gestalten“ im Schuppenmenü und im Gartenbau öffnet den Baukasten (`28-schuppen.js` Modell, `60b-schuppen.js` Bild, `85g-baukasten.js` Dialog). Links dreht sich eine 3D-Vorschau mit Tonne, rechts gibt es die Bereiche Form, Dach, Tür und Fenster sowie Farben. Seit 6.4 ist die Wahl ein Plan: Die Vorschau zeigt ihn, gebaut wird er mit „Bauen“ (siehe 6.4).
 - Größen: klein (2,4 × 1,9 m), mittel (3 × 2,4 m, wie bisher) und groß (3,9 × 3 m). Der Schuppen ist im Bild etwa auf ein Drittel verkleinert. Eine Größe ist gesperrt, wenn neben dem Schuppen samt Tonne kein Platz ist.
 - Wände: Holz, Blech oder Mauerwerk. Dächer: Flach-, Pult- (nach Süden geneigt) oder Satteldach (Flächen nach Osten und Westen). Eindeckung: Wellblech, Trapezblech, Holzschindeln, Bitumenschindeln oder Faserzementplatten. Dazu einfache oder Doppeltür, Fenster kein, klein oder groß, und Farben für Wand, Dach, Tür und Rahmen.
 - Regenrinne und Fallrohr folgen der Dachform: beim Pultdach vorn, sonst an der Tonnenseite.
@@ -229,6 +229,18 @@ Entschieden: **keine Währung, keine Ziele zum Freischalten.** Alles ist von Anf
 - **Alles braucht Platz und wirft Schatten.** Ein größerer Schuppen oder eine Hecke nimmt den Beeten Licht, das zeigt die Vorschau mit dem bestehenden Lichtmodell.
 - **Alles hat eine Folge im Modell**: eine größere Tonne fängt nur so viel, wie das Dach hergibt, eine Pumpe braucht Strom, ein Fischteich verdrängt Frösche.
 - Rückbau geht jederzeit.
+
+**Stand (umgesetzt):** Modell in `28-schuppen.js`, Gerüst, Ausbau-Modelle und Ablauf in `85i-bauen.js`.
+- Der Baukasten plant nur. Unter der Vorschau stehen die Arbeitsschritte, die der Plan braucht, mit der Wetterregel und dem voraussichtlichen Fertigtag nach dem Modellwetter. „Bauen“ startet die Baustelle, „Plan ändern“ ersetzt sie, „Baustelle abbrechen“ lässt den Schuppen, wie er ist. Es läuft immer nur eine Baustelle.
+- Schritte aus dem Unterschied zwischen altem und neuem Schuppen: neue Größe heißt Fundament (3 Tage, nicht bei Frost), Wände (Mauerwerk 4 Tage, nicht bei Frost; Holz und Blech 2 Tage), Dachstuhl (2 Tage) und Eindeckung (1 Tag, beide nicht bei Regen). Eine andere Dachform braucht Dachstuhl und Eindeckung, eine neue Eindeckung nur die Eindeckung. Tür und Fenster brauchen 1 Tag bei jedem Wetter, Solarmodule und Streichen je 1 Tag, nicht bei Regen.
+- Frost heißt: Tiefstwert unter −1 °C oder Höchstwert höchstens 3 °C. Im Modellwetter für Ulm gibt es im Januar und Februar fast keinen Tag fürs Fundament, im März etwa zehn. Regen heißt: ab 1 mm am Tag.
+- Gearbeitet wird ab dem Tag nach dem Plan, ein Schritt-Tag je passendem Tag. In Cozy geht die Figur an jedem Bautag zum Schuppen und sagt, woran sie arbeitet oder warum es heute nicht geht. Fertig gilt das Neue erst, wenn alles gebaut ist; bis dahin rechnen Tonne und Strom mit dem alten Schuppen. Während des Baus steht ein Gerüst mit Plane um den Schuppen, davor liegen Bretter und Steine.
+- Ausbau (Bereich „Ausbau“ im Baukasten), jeder Teil als eigene kleine Baustelle und jederzeit wieder abbaubar (1 Tag):
+  - **Werkbank** (2 Tage), an der Westwand: Mit Licht im Schuppen (Verbraucher „Lampe“ mit Strom, aus 6.5) wird abends weitergebaut, ein halber Schritt-Tag mehr je Tag.
+  - **Werkzeugwand** (1 Tag), vorn neben der Tür: Bauen geht ein Viertel schneller.
+  - **Große Regentonne** (1 Tag): 500 statt 300 l. Sie füllt sich nur so schnell, wie das Dach Regen liefert; die zweite Tonne bleibt wie bisher.
+- Schuppenmenü und Gartenbau zeigen den Fortschritt: Schritt, Wetterregel, Grund für heute und Fertigtag.
+- Offen: das Regal für Saatgut und Reiser (keine klare Wirkung im Modell), Vogelscheuche und Nistkasten an der Werkbank selbst bauen, Pumpe mit Schlauch als eigenes Teil (der Verbraucher „Pumpe“ aus 6.5 rechnet sie schon).
 
 ### 6.5 Strom vom Schuppendach
 Solarmodule auf dem Schuppen liefern Strom für Dinge, die das Gärtnern leichter oder den Abend schöner machen. Damit es kein Selbstzweck ist, rechnet es das bestehende Modell:
