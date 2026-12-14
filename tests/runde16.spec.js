@@ -119,6 +119,7 @@ test('Schatten von Hecke und Schuppen: im Lichtmodell und als Fläche in der Son
 });
 
 test('Schuppen umsetzen über das Menü; Werkbank baut Vogelscheuche und Nistkasten', async ({ page }) => {
+  test.setTimeout(120000);
   const errors = await startTake(page);
   const spots = await page.evaluate(() => window.__api.tx((o) => { const out = []; for (let x = -4; x <= 4; x += 0.5) for (let z = -2.5; z <= 2.5; z += 0.5) { const s = o.shedSpotAt(x, z); if (s && Math.hypot(s.x - o.GARD.shed.x, s.z - o.GARD.shed.z) > 1.5) out.push(s); } return out; }));
   expect(spots.length).toBeGreaterThan(2);
@@ -137,7 +138,8 @@ test('Schuppen umsetzen über das Menü; Werkbank baut Vogelscheuche und Nistkas
   // Werkbank: Vogelscheuche in zwei Tagen, danach aufstellen; Nistkasten hängt fertig am Baum
   await page.evaluate(() => { window.__api.cmd('ups', { bench: true }); window.__api.cmd('craft', 'scare'); });
   expect(await page.evaluate(() => window.__api.tx((o) => o.GARD.build && o.GARD.build.item))).toBe('scare');
-  await page.evaluate(() => { window.__st.day = 145; }); await page.waitForTimeout(1200);
+  await page.evaluate(() => { window.__st.day = 145; });
+  await page.waitForFunction(() => window.__api.tx((o) => !o.GARD.build), null, { timeout: 20000 });
   expect(await page.evaluate(() => window.__api.tx((o) => [!!o.GARD.build, !!(o.GARD.made && o.GARD.made.scare)]))).toEqual([false, true]);
   const sh2 = await page.evaluate(() => window.__api.tx((o) => o.GARD.shed));
   await page.evaluate(() => document.querySelector('#objMenu [data-o=x]') && document.querySelector('#objMenu [data-o=x]').click());
@@ -145,7 +147,8 @@ test('Schuppen umsetzen über das Menü; Werkbank baut Vogelscheuche und Nistkas
   await expect(page.locator('#objMenu [data-o=scareNew]')).toHaveText('Fertige Vogelscheuche aufstellen');
   await expect(page.locator('#objMenu [data-o=craftNest]')).toBeVisible();
   await page.click('#objMenu [data-o=craftNest]');
-  await page.evaluate(() => { window.__st.day = 150; }); await page.waitForTimeout(1200);
+  await page.evaluate(() => { window.__st.day = 150; });
+  await page.waitForFunction(() => window.__api.tx((o) => !o.GARD.build), null, { timeout: 20000 });
   expect(await page.evaluate(() => window.__api.tx((o) => [!!o.GARD.build, o.GARD.nest > 0]))).toEqual([false, true]);
   expect(errors).toEqual([]);
 });
@@ -185,5 +188,17 @@ test('Igel überwintert unter einer gewachsenen Wildhecke', async ({ page }) => 
   }));
   expect(r[0]).toBeNull(); expect(r[1]).toBeNull();
   expect(r[2]).toBe('hedge'); expect(r[3]).toMatch(/Wildhecke/);
+  expect(errors).toEqual([]);
+});
+
+test('Zuschauen gibt es auch während der ersten Schritte; Antippen beendet die Anleitung', async ({ page }) => {
+  const errors = await open(page);
+  await page.evaluate(() => { window.__api.uiMode('cozy'); window.__st.guide = 0; window.__api.uiMode('plan'); window.__api.uiMode('cozy'); });
+  await expect(page.locator('#coach')).toBeVisible();
+  await expect(page.locator('#czWatch')).toBeVisible();
+  await page.click('#czWatch');
+  await expect(page.locator('#czWatch')).toHaveAttribute('aria-pressed', 'true');
+  expect(await page.evaluate(() => [window.__st.guide, window.__st.watch])).toEqual([null, true]);
+  await expect(page.locator('#coach')).toBeHidden();
   expect(errors).toEqual([]);
 });

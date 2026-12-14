@@ -90,8 +90,10 @@ const navBtns = () => {
 };
 $('#czFollow').onclick = () => { if (st.watch) st.watch = st.follow = false; else { st.follow = !st.follow; if (st.follow) followZoom(); } navBtns(); save(); };
 $('#czWatch').onclick = () => {
+  // Zuschauen ist auch während der ersten Schritte da: wer zuschauen will, beendet damit die Anleitung
+  const wasG = st.guide != null && !st.watch; if (wasG) guideDone();
   st.watch = !st.watch; navBtns(); save();
-  if (st.watch) { if (st.lvl !== 'garden') goGarden(); followZoom(); if (st.speed === 0) setSpeed(0.05); say(sayV('th_watch'), 2600); watchT = performance.now() + 2600; toast('Zuschauen: ' + chrNow().name + ' kümmert sich allein um den Garten. Tipp nochmal auf den Knopf, um selbst weiterzumachen.'); }
+  if (st.watch) { if (st.lvl !== 'garden') goGarden(); followZoom(); if (st.speed === 0) setSpeed(0.05); say(sayV('th_watch'), 2600); watchT = performance.now() + 2600; toast((wasG ? 'Erste Schritte beendet. ' : '') + 'Zuschauen: ' + chrNow().name + ' kümmert sich allein um den Garten. Tipp nochmal auf den Knopf, um selbst weiterzumachen.'); }
 };
 $('#czSnd').onclick = (e) => { e.stopPropagation(); const p = $('#czSndPop'), open = p.hidden; p.hidden = !open; $('#czSnd').setAttribute('aria-expanded', open); navBtns(); };
 $('#sndMusic').onchange = (e) => { setMusic(e.target.checked); navBtns(); };
