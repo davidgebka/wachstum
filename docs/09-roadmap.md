@@ -19,7 +19,7 @@ Die Reihenfolge folgt einer Regel: Zuerst wird repariert, was das Spielen stört
 | 2 | Alles antippbar, jeder Zustand sichtbar | mittel bis groß | umgesetzt |
 | 3 | Mehr Kulturen und der Grasschnitt-Kreislauf | mittel | umgesetzt, weitere Kulturen offen |
 | 4 | Katzen, Hund, Schäden, Vogelscheuche (`08`, Punkt 5) | groß | umgesetzt, Ameisen offen |
-| 5 | Arbeit sichtbar machen und Baumkronen neu (`08`, Punkt 6) | mittel | Werkzeuge umgesetzt, Kronen: Entwürfe zur Wahl |
+| 5 | Arbeit sichtbar machen und Baumkronen neu (`08`, Punkt 6) | mittel | umgesetzt |
 | 6 | Planungsrunde Gartenelemente: Teich, Schuppen-Baukasten, Ausbaustufen | groß | offen |
 | 7 | Weitere Regionen | groß | offen |
 | laufend | Daten prüfen (NABU, DüV) | klein | offen |
@@ -170,7 +170,7 @@ Das ist Punkt 5 aus `08-oekosystem-und-regionen.md`. Die Entscheidungen von dort
 ### 5.2 Baumkronen, Blätter und Blüten
 Die Kronen aus eckigen Kugeln wirken klobig. Neu sind lockere Blattbüschel: viele kleine, leicht gedrehte Flächen oder weiche Blobs entlang der fünf Astgruppen aus `45-baum.js`. Blüten erscheinen als helle Tupfen an den Zweigspitzen. Schnitt, Ausdünnen und Blütenknospen müssen weiter sichtbar bleiben. Vorher entstehen zwei oder drei Entwürfe als Bilder zum Vergleichen, auch wegen der Leistung auf dem Handy.
 
-**Stand:** Drei Entwürfe stehen in `kronen-entwuerfe.png` neben den heutigen Kugeln, jeweils im Juli und in der Blüte: A Blattbüschel (Blattkarten um einen kleinen Kern), B weiche Ballen (glatte Kugeln, oben heller), C Low-Poly-Büschel (kleine eckige Klumpen, oben heller). Alle drei zeigen Blüten als helle Tupfen außen an den Zweigspitzen. Im Prototyp lassen sie sich zum Ausprobieren umschalten (`__api.tx((o) => o.setCrown('blob'))`), sichtbar bleibt bis zur Wahl die Kugel. Leistung: A braucht die meisten Flächen und müsste vor dem Einbau auf Instanzen umgestellt werden; B und C sind günstig. Die Blütentupfen werden beim Einbau ebenfalls zu Instanzen.
+**Stand (umgesetzt):** Gewählt wurde Entwurf C aus `kronen-entwuerfe.png`, die Low-Poly-Büschel. Jeder Laubballen besteht aus sechs kleinen eckigen Klumpen, die oberen sind heller. Sie sind zu einem Mesh mit zwei Farben zusammengefasst, deshalb hat ein Baum nicht mehr Einzelteile als vorher. Die Blüten sind helle Tupfen außen an den Zweigspitzen, als Instanzen je Baum. Sie erscheinen nur in der Blütezeit, die Krone ist dann frisch hellgrün mit einem Hauch Blütenfarbe. Schnitt, Ausdünnen, Austrieb, Herbstfarben und Früchte laufen wie vorher über die Ballen.
 
 ---
 

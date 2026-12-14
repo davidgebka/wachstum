@@ -45,15 +45,16 @@ test('Leiter: an den Baum lehnen, hochsteigen, in der Krone schneiden, wieder he
   expect(errors).toEqual([]);
 });
 
-test('Kronen-Entwürfe lassen sich umschalten und zeigen Blüten', async ({ page }) => {
+test('Kronen aus Low-Poly-Büscheln: ein Mesh je Ballen, Blüten nur in der Blütezeit', async ({ page }) => {
   const errors = await open(page);
   const r = await page.evaluate(() => window.__api.tx((o) => {
-    const out = {}; const bloom = o.TSIM[o.GARD.trees[0].id].bloom;
-    ['buschel', 'blob', 'lowpoly', 'kugel'].forEach((k) => { o.setCrown(k); window.__st.day = bloom + 1; o.resim(); out[k] = Object.values(o.TREES3).reduce((s, T) => s + T.blos.length, 0); });
-    return out; }));
-  expect(r.buschel).toBeGreaterThan(0);
-  expect(r.blob).toBeGreaterThan(0);
-  expect(r.kugel).toBe(0);
+    const t = o.GARD.trees[0], T = () => o.TREES3[t.id], bloom = o.TSIM[t.id].bloom, at = (d) => { window.__st.day = d; o.resim(); return { n: T().blosI.count, vis: T().blosI.visible, balls: T().balls.length, kids: T().g.children.length }; };
+    return { b: at(bloom + 1), s: at(200) };
+  }));
+  expect(r.b.vis).toBe(true);
+  expect(r.b.n).toBeGreaterThan(50);
+  expect(r.s.vis).toBe(false);
+  expect(r.s.kids).toBeLessThan(120); // Stamm, Äste, Ballen, Früchte, Blüten: keine Hunderte Einzelteile
   await page.waitForTimeout(500);
   expect(errors).toEqual([]);
 });
