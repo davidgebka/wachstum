@@ -62,3 +62,38 @@ test('Handy: Säen ohne Scrollen, Samentüten und Leiste im Bild', async ({ page
   expect(await inView('#backG')).toBe(true);
   expect(errors).toEqual([]);
 });
+
+test('Handy: untere Leiste wegklappen zum Zuschauen, bleibt gespeichert, Beet antippen holt sie zurück', async ({ page }) => {
+  const errors = await open(page);
+  const stageH = () => page.evaluate(() => document.querySelector('#stage').getBoundingClientRect().height);
+  const h0 = await stageH();
+  await expect(page.locator('#sheetTog')).toBeVisible();
+  await expect(page.locator('#sheetTog')).toHaveAttribute('aria-expanded', 'true');
+  await page.click('#sheetTog');
+  await expect(page.locator('#sheetTog')).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator('#modeSeg')).toBeHidden();
+  await expect(page.locator('#secPlant')).toBeHidden();
+  await expect(page.locator('#sheetTog')).toContainText('Leiste zeigen');
+  await page.waitForTimeout(300);
+  expect(await stageH()).toBeGreaterThan(h0 + 150); // der Garten bekommt den Platz
+  // die Zeit läuft weiter
+  await page.evaluate(() => { window.__st.speed = 1; }); const d0 = await page.evaluate(() => window.__st.day);
+  await page.waitForTimeout(600); expect(await page.evaluate(() => window.__st.day)).toBeGreaterThan(d0);
+  await page.evaluate(() => { window.__st.speed = 0; });
+  // nach dem Neuladen bleibt sie eingeklappt
+  await page.reload(); await page.waitForFunction(() => window.__api && window.__st); await page.waitForTimeout(500);
+  await expect(page.locator('#sheetTog')).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator('#modeSeg')).toBeHidden();
+  // nach oben wischen klappt aus, nach unten wieder ein
+  const b = await page.locator('#sheetTog').boundingBox(), cx = b.x + b.width / 2, cy = b.y + b.height / 2;
+  await page.mouse.move(cx, cy); await page.mouse.down(); await page.mouse.move(cx, cy - 60, { steps: 4 }); await page.mouse.up();
+  await expect(page.locator('#modeSeg')).toBeVisible();
+  const b2 = await page.locator('#sheetTog').boundingBox();
+  await page.mouse.move(b2.x + b2.width / 2, b2.y + 8); await page.mouse.down(); await page.mouse.move(b2.x + b2.width / 2, b2.y + 80, { steps: 4 }); await page.mouse.up();
+  await expect(page.locator('#modeSeg')).toBeHidden();
+  // ein Beet antippen heißt: etwas tun wollen, die Leiste geht auf
+  await page.evaluate(() => window.__api.focus(0, 0));
+  await expect(page.locator('#modeSeg')).toBeVisible();
+  await expect(page.locator('#sheetTog')).toHaveAttribute('aria-expanded', 'true');
+  expect(errors).toEqual([]);
+});

@@ -33,7 +33,7 @@ const firstPlant = (b) => (b.cells.find((c) => c.ch === 'T') || b.cells.find((c)
 const setClose = (on) => { st.close = on; $('#mClose').setAttribute('aria-pressed', on); };
 const focusBed = (n, k) => {
   const b = BEDS[n], changed = st.bed !== n || st.lvl === 'garden';
-  st.bed = n; st.lvl = 'bed'; setClose(false); st.tsel = null;
+  st.bed = n; st.lvl = 'bed'; setClose(false); st.tsel = null; sheetOpen();
   if (k != null && cells[k].b === b) st.sel = k; else if (cells[st.sel].b !== b) st.sel = firstPlant(b);
   animTo({ tx: b.x, ty: b.h + 0.05, tz: b.z, ppm: fitBed(b), el: st.el > 75 ? st.el : Math.max(20, st.el) }, 650);
   if (changed) { drawWheel(); updWheel(); scheduleThumbs(); }

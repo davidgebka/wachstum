@@ -1,0 +1,47 @@
+{
+  "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/09-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
+  "version": "0.15",
+  "datum": "2026-12-14",
+  "neu": [
+    "Dieser Info-Knopf: Version, Neuerungen und was als Nächstes kommt.",
+    "Auf dem Handy lässt sich die untere Leiste wegklappen. Dann sieht man nur den Garten und kann zuschauen.",
+    "Strom vom Schuppendach rechnet mit den Werten des EU-Rechners PVGIS für Ulm: im Sommer etwas weniger, im Winter etwas mehr.",
+    "Elstern, Grünfinken, Blaumeisen und Buntspechte kommen öfter in den Garten, Spatzen und Schwalben etwas seltener, so wie bei der Stunde der Gartenvögel.",
+    "Der Kürbis braucht weniger Stickstoff, passend zur Düngeverordnung."
+  ],
+  "frueher": [
+    {
+      "version": "0.14",
+      "datum": "2026-12-14",
+      "neu": [
+        "Gartenteich als Natur- oder Fischteich, mit Fröschen, Molchen und Libellen.",
+        "Hecke und Wasserschale für die Vögel.",
+        "Den Schuppen selbst gestalten und mit Zeit und Wetter bauen, dazu Werkbank, Werkzeugwand und große Regentonne.",
+        "Strom vom Schuppendach mit Akku, Tropfschlauch, Springbrunnen, Lichterkette und einem Abend im Garten."
+      ]
+    },
+    {
+      "version": "0.13",
+      "datum": "2026-12-14",
+      "neu": [
+        "Die Figur arbeitet sichtbar mit Spaten, Rechen, Gießkanne und Leiter.",
+        "Neue Baumkronen, im Frühling mit Blüten."
+      ]
+    },
+    {
+      "version": "0.12",
+      "datum": "2026-12-13",
+      "neu": [
+        "Ganze Reihe säen, Samentüten unten im Bild, Bäume mit Platzwahl pflanzen.",
+        "Kompost, Regentonne und Schuppen lassen sich antippen.",
+        "Gurke, Zucchini, Radieschen, Spinat, Petersilie und Dill.",
+        "Vier Nachbarskatzen mit Charakter, Hund Fiete, Vogelscheuche und Netze gegen Amseln und Stare."
+      ]
+    }
+  ],
+  "geplant": [
+    "Die Bedienung aufräumen: ein großer Rundgang durch alle Knöpfe, Menüs und Karten.",
+    "Weitere Regionen: Norddeutschland, Alpenraum und Mittelmeer, jeweils mit den beliebtesten Pflanzen der Gegend.",
+    "Später: Hühner, Laufenten und vielleicht Ziege oder Schaf; Frühbeet und Gewächshaus; Samen, Jungpflanzen oder veredelte Pflanzen kaufen."
+  ]
+}

@@ -5,6 +5,7 @@ const treeSel = () => (st.tsel ? treeById(st.tsel) : null);
 const treeSpot = (t) => { const g = treeGeoAt(t, st.day); return { x: t.x, z: t.z + Math.max(0.6, g.R * 0.8) }; };
 const selectTree = (id) => {
   const t = treeById(id); if (!t) return;
+  sheetOpen();
   if (st.tsel !== id) { tGrp = 1; tCut = null; tDel = false; tShowProj = false; }
   st.tsel = id; if (st.roots) setMode('roots', false); st.lvl = 'garden'; setClose(false);
   const g = treeGeoAt(t, st.day);

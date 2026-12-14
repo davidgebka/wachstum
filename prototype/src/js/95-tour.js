@@ -40,7 +40,7 @@ const tourShow = () => {
 // Beim ersten Start steht hinter der Frage schon der ruhige Cozy-Garten; „Überspringen“ lässt alles wie vorher
 let tourPrev = null;
 const tourStart = (ask) => {
-  tourAsk = ask === true; tourI = 0;
+  tourAsk = ask === true; tourI = 0; sheetOpen();
   if (tourAsk) { tourPrev = { m: st.mode, cam: { az: st.az, el: st.el, ppm: st.ppm, tx: st.tx, ty: st.ty, tz: st.tz } }; if (!isCozy()) setUiMode('cozy'); }
   tourShow();
 };

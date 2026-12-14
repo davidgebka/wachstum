@@ -23,7 +23,7 @@ Am 14. Dezember kamen neue Wünsche dazu: ein Info-Knopf mit Version und Neuerun
 | 4 | Katzen, Hund, Schäden, Vogelscheuche (`08`, Punkt 5) | groß | umgesetzt, Ameisen offen |
 | 5 | Arbeit sichtbar machen und Baumkronen neu (`08`, Punkt 6) | mittel | umgesetzt |
 | 6 | Planungsrunde Gartenelemente: Teich, Schuppen-Baukasten, Ausbaustufen | groß | umgesetzt: Teich, Hecke, Wasserschale, Schuppen-Baukasten, Bauen mit Zeit und Wetter samt Ausbau, Strom |
-| 7 | Nächste Veröffentlichung: Info-Knopf, Leiste einklappen | klein | offen |
+| 7 | Nächste Veröffentlichung: Info-Knopf, Leiste einklappen | klein | umgesetzt (Version 0.15) |
 | 8 | Großes Interface-Review | groß | offen |
 | 9 | Weitere Regionen, mit den beliebtesten Pflanzen je Region; Sprache passend zur Region (?) | groß | offen |
 | 10 | Nutztiere: Hühner, Laufenten, Ziege, Schaf | groß | offen, nach den Regionen |
@@ -314,8 +314,12 @@ Ein kleiner Knopf (ⓘ) öffnet eine Karte mit drei Teilen:
 
 Damit die Karte nicht veraltet, kommen Version, Neuerungen und Plan aus einer Datei, die beim Bauen (`build.py`) eingelesen wird. Mit der Versionsnummer lässt sich auch der Service Worker (`sw.js`) versionieren.
 
+**Stand (umgesetzt):** Der Knopf ⓘ steht neben „Planung | Cozy“ (`69-leiste-info.js`). Inhalt aus `prototype/src/info.json`; `build.py` setzt ihn als `INFO` ein und schreibt die Version in den Cache-Namen des Service Workers. Die Karte zeigt die Version mit Datum, „Neu in dieser Version“, aufklappbar „Frühere Versionen“ und „Geplant“. Ein Punkt am Knopf zeigt eine Version, die man noch nicht angesehen hat. Beim ersten Besuch gibt es keinen Punkt; wer schon einen Garten gespeichert hatte, sieht ihn einmal. Die Versionsnummer zählt die Entwicklungsrunden: 0.15 ist Runde 15. Bei jeder Veröffentlichung wird `info.json` nachgezogen (Hinweis in der Datei).
+
 ### 7.2 Untere Leiste einklappen (Handy)
 Auf dem Handy kann man die untere Leiste mit allen Knöpfen nach unten wegklappen, in Cozy und in der Planung. Dann sieht man nur den Garten und kann zuschauen. Ein schmaler Griff oder Pfeil holt die Leiste zurück. Der Zustand bleibt gespeichert. Die Zeit läuft dabei weiter.
+
+**Stand (umgesetzt):** Oben an der Leiste sitzt ein Griff (`#sheetTog`). Antippen oder nach unten wischen klappt die Leiste auf einen Streifen „Leiste zeigen“ zusammen, der Garten bekommt den Platz. Antippen oder hochwischen holt sie zurück. Wer ein Beet oder einen Baum antippt oder den Rundgang startet, will etwas tun: Dann geht die Leiste von selbst auf. Die Knöpfe im Garten (Werkzeuge, Korb, Vogelbuch, Kamera) bleiben. Auf dem Desktop gibt es den Griff nicht.
 
 ---
 
