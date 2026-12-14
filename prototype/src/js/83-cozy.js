@@ -2,20 +2,24 @@
 // Alles hier ist Darstellung. Wirkungen auf das Modell laufen über CMD, genau wie im Planungsmodus.
 const MOODS = {
   ok: ['zufrieden', '#5a9a4e'], dry: ['durstig', '#3f7fae'], hungry: ['hungrig', '#c99a27'], sick: ['krank', '#8a6a3c'],
-  tight: ['zu eng', '#a3887a'], aphid: ['Läuse', '#6f8a2e'], ripe: ['erntereif', '#d9773a'], young: ['wächst an', '#7fae6a'], hurt: ['Schnecken', '#9a7a5a'],
+  tight: ['zu eng', '#a3887a'], aphid: ['Läuse', '#6f8a2e'], ripe: ['erntereif', '#d9773a'], young: ['wächst an', '#7fae6a'], hurt: ['Schnecken', '#9a7a5a'], pee: ['markiert', '#b48a4e'],
   heal: ['erholt sich', '#a3907a'], cared: ['gut versorgt', '#3f9a6a'], free: ['frei', '#a89a7a'], cold: ['friert', '#6f8aa0'],
   bloom: ['blüht', '#d77f9f'], heavy: ['trägt schwer', '#c0603a'], dense: ['zu dicht', '#6d7f3c'], rest: ['ruht', '#8f9aa6']
 };
 // was hilft: kurze Hinweise; traurig schaut nur, wem man gerade helfen kann
-const TIP = { dry: 'Gießen hilft.', hungry: 'Kompost hilft.', sick: 'Kranke Blätter abzupfen.', aphid: 'Läuse abspritzen.', cold: 'Vlies auflegen.', hurt: 'Schnecken absammeln.', ripe: 'Ernten!', tight: 'Nächstes Mal mit mehr Abstand pflanzen.', heal: 'Erholt sich von allein.', young: 'Wächst gerade an.', cared: 'Das tut gut.' };
-const SADM = ['dry', 'hungry', 'sick', 'cold', 'aphid', 'hurt', 'ripe'];
-const MOODACT = { dry: 'water', hungry: 'comp', sick: 'leaf', aphid: 'spray', cold: 'fleece', hurt: 'slug', ripe: 'harvest' };
+const TIP = { dry: 'Gießen hilft.', hungry: 'Kompost hilft.', sick: 'Kranke Blätter abzupfen.', aphid: 'Läuse abspritzen.', cold: 'Vlies auflegen.', hurt: 'Schnecken absammeln.', pee: 'Gleich mit der Gießkanne abspülen.', ripe: 'Ernten!', tight: 'Nächstes Mal mit mehr Abstand pflanzen.', heal: 'Erholt sich von allein.', young: 'Wächst gerade an.', cared: 'Das tut gut.' };
+const SADM = ['dry', 'hungry', 'sick', 'cold', 'aphid', 'hurt', 'pee', 'ripe'];
+const MOODACT = { dry: 'water', hungry: 'comp', sick: 'leaf', aphid: 'spray', cold: 'fleece', hurt: 'slug', pee: 'water', ripe: 'harvest' };
 const recent = (t, b, d, n) => actsOf(t, b.id, st.year).some((e) => e.d <= d && e.d > d - n);
 // Eine einzige Stelle bewertet die Pflanze, mit festen Schwellen aus denselben Modellwerten wie im Planungsmodus
 const moodOf = (c, d) => {
   const p = phaseOf(c, d); if (!p) return { k: 'free', why: stageText(c, d) };
   const dd = dI(d), b = c.b, pi = c.plan.indexOf(p), age = d - p.a, fd = Math.floor(d);
   if (c.hs[dd] > 0.02) return recent('leaf', b, fd, 5) ? { k: 'cared', why: 'kranke Blätter sind ab, Krautfäule an ' + pct(c.hs[dd]) + ' der Blätter' } : { k: 'sick', why: 'Krautfäule an ' + pct(c.hs[dd]) + ' der Blätter' };
+  // der Hund hat die Pflanze markiert: heute oder morgen abspülen hilft, danach werden die Spitzen braun
+  const mk = SIM.mark && SIM.mark.find((e) => e.k === c.k && fd >= e.d && fd - e.d < 24);
+  if (mk && fd - mk.d <= 1 && !recent('water', b, fd + 1, 2)) return { k: 'pee', why: (GARD.dog ? GARD.dog.n : 'Der Hund') + ' hat hier markiert. Gleich abspülen, dann bleiben die Spitzen grün' };
+  if (mk && !mk.rin) return { k: 'heal', why: 'braune Blattspitzen: ' + (GARD.dog ? GARD.dog.n : 'der Hund') + ' hat hier markiert. Wächst sich aus' };
   if (c.sd[dd] > 0.2 && age < 35) {
     if (SIM.sp[dd] > 1.6 && !b.collar && SLUG[p.k] && !recent('slug', b, fd, 3)) return { k: 'hurt', why: 'Schnecken fressen, ' + pct(c.sd[dd]) + ' geschädigt' };
     const cat = SIM.cat && SIM.cat.some((e) => e.k === c.k && e.d <= fd && e.d >= p.a);
@@ -26,7 +30,7 @@ const moodOf = (c, d) => {
   if (b._ap && b._ap[dd] > 0.3 && APH[p.k] >= 0.5 && !recent('spray', b, fd, 4)) return { k: 'aphid', why: 'Blattläuse im Beet, ' + (b._ld[dd] > 0.2 ? 'Marienkäfer helfen schon' : 'noch kaum Marienkäfer') };
   const sw = wstressAt(c, d, 3); if (sw < 0.6 && !recent('water', b, fd, 2)) return { k: 'dry', why: 'bekommt ' + pct(sw) + ' des Wassers, das sie braucht' };
   // Hunger: dieselbe Regel wie die Aufgabe „Kompost geben“ (jetzt oder in den nächsten vier Wochen knapp, kein Kompost seit 30 Tagen)
-  if (p.k !== 'B' && YLD[p.k] && !recent('comp', b, fd, 30)) { const s = nNeed(c, d); if (s < 0.72) return { k: 'hungry', why: 'bekommt bald nur ' + pct(s) + ' des Stickstoffs, den sie braucht' }; }
+  if (!LEGUM[p.k] && YLD[p.k] && !recent('comp', b, fd, 30)) { const s = nNeed(c, d); if (s < 0.72) return { k: 'hungry', why: 'bekommt bald nur ' + pct(s) + ' des Stickstoffs, den sie braucht' }; }
   if (YLD[p.k] && ripeIn(b, fd).some(([k]) => k === p.k)) return { k: 'ripe', why: 'reif, noch nicht eingesammelt' };
   const y = c.ys && c.ys[pi]; if (SPC[p.k] && y && y.room != null && y.room < 0.85) return { k: 'tight', why: 'hat ' + (y.room * SPC[p.k]).toFixed(1).replace('.', ',') + ' von ' + SPC[p.k] + ' Feldern Platz' };
   if (['water', 'comp', 'spray', 'slug', 'fleece', 'leaf'].some((t) => recent(t, b, fd, 3))) return { k: 'cared', why: 'gerade gepflegt' };
@@ -35,9 +39,9 @@ const moodOf = (c, d) => {
 };
 // flaches Gesicht mit kleinem Zeichen, passend zu den Pflanzenbildern
 const moodSVG = (k, s) => {
-  const [t, col] = MOODS[k] || MOODS.ok, sad = ['dry', 'hungry', 'sick', 'cold', 'aphid', 'hurt'].includes(k), flat = ['tight', 'free', 'heal', 'heavy', 'dense', 'rest'].includes(k);
+  const [t, col] = MOODS[k] || MOODS.ok, sad = ['dry', 'hungry', 'sick', 'cold', 'aphid', 'hurt', 'pee'].includes(k), flat = ['tight', 'free', 'heal', 'heavy', 'dense', 'rest'].includes(k);
   const mouth = sad ? '<path d="M8.5 16.2q3.5-2.6 7 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>' : flat ? '<path d="M8.8 15.4h6.4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>' : '<path d="M8.3 14.2q3.7 3.4 7.4 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
-  const glyph = { dry: '<path d="M20 1.5c1.6 2.2 2.6 3.6 2.6 5a2.6 2.6 0 0 1-5.2 0c0-1.4 1-2.8 2.6-5z" fill="#3f7fae" stroke="#fff" stroke-width="1"/>', hungry: '<path d="M17.5 7.5c0-3.5 2.4-5.6 5.5-5.6 0 3.2-2.3 5.6-5.5 5.6z" fill="#d9b23a" stroke="#fff" stroke-width="1"/>', sick: '<circle cx="20" cy="4.5" r="3.2" fill="#6b4a2a" stroke="#fff" stroke-width="1"/>', aphid: '<ellipse cx="20" cy="4.6" rx="3.3" ry="2.6" fill="#8fbf3a" stroke="#fff" stroke-width="1"/>', tight: '<path d="M16.5 4.5h7M16.5 4.5l2-2M16.5 4.5l2 2M23.5 4.5l-2-2M23.5 4.5l-2 2" stroke="#a3887a" stroke-width="1.6" stroke-linecap="round"/>', hurt: '<path d="M17 2.5a3.6 3.6 0 1 0 6 3.8 2.2 2.2 0 1 1-2.6-3.2" fill="#c8ad74" stroke="#fff" stroke-width="1"/>', heal: '<rect x="16.6" y="2.6" width="7" height="3.6" rx="1.8" fill="#e8d4b0" stroke="#fff" stroke-width="1" transform="rotate(-30 20 4.4)"/>', ripe: '<circle cx="20" cy="4.5" r="3.4" fill="#e0603f" stroke="#fff" stroke-width="1"/>', cold: '<path d="M20 1v7M17 2.8l6 3.4M23 2.8l-6 3.4" stroke="#6f8aa0" stroke-width="1.5" stroke-linecap="round"/>', young: '<path d="M20 8V4.5M20 5.5c-1.8 0-2.8-1-2.8-2.6 1.8 0 2.8 1 2.8 2.6zM20 4.8c1.6 0 2.6-.9 2.6-2.4-1.6 0-2.6.9-2.6 2.4z" stroke="#5a9a4e" stroke-width="1.2" fill="#7fae6a"/>', cared: '<path d="M20 8.2l-2.9-2.8a1.8 1.8 0 0 1 2.9-2.2 1.8 1.8 0 0 1 2.9 2.2z" fill="#e0603f" stroke="#fff" stroke-width="1"/>' }[k] || '';
+  const glyph = { dry: '<path d="M20 1.5c1.6 2.2 2.6 3.6 2.6 5a2.6 2.6 0 0 1-5.2 0c0-1.4 1-2.8 2.6-5z" fill="#3f7fae" stroke="#fff" stroke-width="1"/>', hungry: '<path d="M17.5 7.5c0-3.5 2.4-5.6 5.5-5.6 0 3.2-2.3 5.6-5.5 5.6z" fill="#d9b23a" stroke="#fff" stroke-width="1"/>', sick: '<circle cx="20" cy="4.5" r="3.2" fill="#6b4a2a" stroke="#fff" stroke-width="1"/>', aphid: '<ellipse cx="20" cy="4.6" rx="3.3" ry="2.6" fill="#8fbf3a" stroke="#fff" stroke-width="1"/>', tight: '<path d="M16.5 4.5h7M16.5 4.5l2-2M16.5 4.5l2 2M23.5 4.5l-2-2M23.5 4.5l-2 2" stroke="#a3887a" stroke-width="1.6" stroke-linecap="round"/>', pee: '<path d="M20 1.5c1.6 2.2 2.6 3.6 2.6 5a2.6 2.6 0 0 1-5.2 0c0-1.4 1-2.8 2.6-5z" fill="#d9b23a" stroke="#fff" stroke-width="1"/>', hurt: '<path d="M17 2.5a3.6 3.6 0 1 0 6 3.8 2.2 2.2 0 1 1-2.6-3.2" fill="#c8ad74" stroke="#fff" stroke-width="1"/>', heal: '<rect x="16.6" y="2.6" width="7" height="3.6" rx="1.8" fill="#e8d4b0" stroke="#fff" stroke-width="1" transform="rotate(-30 20 4.4)"/>', ripe: '<circle cx="20" cy="4.5" r="3.4" fill="#e0603f" stroke="#fff" stroke-width="1"/>', cold: '<path d="M20 1v7M17 2.8l6 3.4M23 2.8l-6 3.4" stroke="#6f8aa0" stroke-width="1.5" stroke-linecap="round"/>', young: '<path d="M20 8V4.5M20 5.5c-1.8 0-2.8-1-2.8-2.6 1.8 0 2.8 1 2.8 2.6zM20 4.8c1.6 0 2.6-.9 2.6-2.4-1.6 0-2.6.9-2.6 2.4z" stroke="#5a9a4e" stroke-width="1.2" fill="#7fae6a"/>', cared: '<path d="M20 8.2l-2.9-2.8a1.8 1.8 0 0 1 2.9-2.2 1.8 1.8 0 0 1 2.9 2.2z" fill="#e0603f" stroke="#fff" stroke-width="1"/>' }[k] || '';
   return '<svg class="mood" width="' + s + '" height="' + s + '" viewBox="0 0 24 24" role="img" aria-label="' + t + '"><circle cx="12" cy="13" r="9.5" fill="' + col + '"/><circle cx="9" cy="11.3" r="1.25" fill="#fff"/><circle cx="15" cy="11.3" r="1.25" fill="#fff"/>' + mouth + glyph + '</svg>';
 };
 // Sterne statt Prozent: dieselbe Ertragsvorschau (evalPlan) wie im Planungsmodus
@@ -414,7 +418,7 @@ ACT.chrEdit = () => chrEdit(false);
 // Im Garten: die wichtigste Aufgabe. Im Beet: wie es der Pflanze geht und was hilft, mit Knopf direkt an der Figur.
 const bubble = $('#bubble'); let sayTxt = '', sayUntil = 0, bubKey = '', bubDo = null, bubTxt = '', bubBtn = '';
 const say = (t, ms) => { sayTxt = t; sayUntil = performance.now() + (ms || 2800); };
-const MOODLINE = { dry: 'hat Durst.', hungry: 'hat Hunger.', sick: 'sieht krank aus.', aphid: 'hat Läuse.', cold: 'friert.', hurt: 'wird von Schnecken angeknabbert.', ripe: 'ist reif!' };
+const MOODLINE = { dry: 'hat Durst.', hungry: 'hat Hunger.', sick: 'sieht krank aus.', aphid: 'hat Läuse.', cold: 'friert.', hurt: 'wird von Schnecken angeknabbert.', pee: 'riecht nach Hund.', ripe: 'ist reif!' };
 const TMOODLINE = { dry: 'hat Durst.', cold: 'friert in der Blüte.', bloom: 'blüht!', heavy: 'trägt schwer.', sick: 'hat Schorf.', ripe: 'hängt voller reifer Früchte!', dense: 'ist ganz schön dicht.' };
 const MOODBTN = { water: 'Gießen', comp: 'Kompost', leaf: 'Abzupfen', spray: 'Abspritzen', fleece: 'Vlies', slug: 'Absammeln', harvest: 'Ernten' };
 const bubbleTick = (t) => {

@@ -61,24 +61,30 @@ const sanPower = (o) => {
 };
 
 // ---------- Ausbau und Bauen (Roadmap Phase 6.4) ----------
-// GARD.ups = { bench, tools, tank500 }: Werkbank, Werkzeugwand, große Tonne (500 statt 300 l).
-// GARD.build = { k: 'kit' | 'up', kit, up, on, y, d, steps: [[Regel, Arbeitstage, Name]] }: immer nur eine Baustelle.
+// GARD.ups = { bench, tools, pump, tank500 }: Werkbank, Werkzeugwand, Pumpe mit Schlauch, große Tonne (500 statt 300 l).
+// GARD.build = { k: 'kit' | 'up' | 'craft', kit, up, on, item, y, d, steps: [[Regel, Arbeitstage, Name]] }: immer nur eine Baustelle.
+// 'craft': Vogelscheuche oder Nistkasten an der Werkbank (unter dem Dachüberstand, bei jedem Wetter).
 // Regeln: 'frost' (Fundament und Mauern: nicht bei Frost), 'dry' (Dach, Module, Streichen: nicht bei Regen), 'any'.
 // Die Figur schafft einen Arbeitstag am Tag; mit Werkzeugwand ein Viertel mehr, mit Werkbank und Licht im Schuppen
 // (Lampe mit Strom) abends noch einen halben dazu. Fertig gebaut gilt die neue Form, vorher bleibt die alte.
 const UPS = {
   bench: { n: 'Werkbank', t: 'Eine Werkbank unter dem Dachüberstand. Hier entstehen Vogelscheuche und Nistkasten; mit Licht im Schuppen geht es abends weiter (Bauen schneller).', steps: [['any', 2, 'Werkbank']] },
   tools: { n: 'Werkzeugwand', t: 'Jedes Werkzeug hat seinen Platz: Die Figur arbeitet beim Bauen ein Viertel schneller.', steps: [['any', 1, 'Werkzeugwand']] },
+  pump: { n: 'Pumpe mit Schlauch', t: 'Eine kleine Tauchpumpe in der Regentonne, der Schlauch auf einer Trommel daneben. Gießen ohne zu laufen, mit demselben Wasser aus der Tonne. Läuft mit Strom vom Dach (Verbraucher „Pumpe“), ohne Strom bleibt es bei der Kanne.', steps: [['any', 1, 'Pumpe und Schlauch anschließen']] },
   tank500: { n: 'Große Regentonne (500 l)', t: 'Mehr Vorrat für trockene Wochen. Sie füllt sich aber nur so schnell, wie das Dach Regen liefert.', steps: [['any', 1, 'Tonne tauschen']] }
+};
+const CRAFT = {
+  scare: { n: 'Vogelscheuche', steps: [['any', 1, 'Kreuz aus Latten'], ['any', 1, 'Alte Kleider und Hut']] },
+  nest: { n: 'Nistkasten', steps: [['any', 1, 'Bretter zuschneiden'], ['any', 1, 'Zusammenbauen, Flugloch 28 mm']] }
 };
 const BRULE = { frost: 'nicht bei Frost', dry: 'nicht bei Regen', any: '' };
 const sanUps = (u) => { const o = {}; if (u && typeof u === 'object') Object.keys(UPS).forEach((k) => { if (u[k]) o[k] = true; }); return o; };
 const sanBuild = (b) => {
-  if (!b || typeof b !== 'object' || !['kit', 'up'].includes(b.k)) return null;
+  if (!b || typeof b !== 'object' || !['kit', 'up', 'craft'].includes(b.k)) return null;
   const steps = (Array.isArray(b.steps) ? b.steps : []).slice(0, 8).filter((s) => Array.isArray(s) && BRULE[s[0]] != null).map((s) => [s[0], Math.max(1, Math.min(10, Math.round(+s[1] || 1))), String(s[2] || '').replace(/[<>"'`]/g, '').slice(0, 30)]);
   if (!steps.length) return null;
   const o = { k: b.k, y: Math.round(fin(b.y, 2000, 2200, 2026)), d: Math.round(fin(b.d, 1, 366, 1)), steps };
-  if (b.k === 'kit') o.kit = sanKit(b.kit); else { if (!UPS[b.up]) return null; o.up = b.up; o.on = !!b.on; }
+  if (b.k === 'kit') o.kit = sanKit(b.kit); else if (b.k === 'craft') { if (!CRAFT[b.item]) return null; o.item = b.item; } else { if (!UPS[b.up]) return null; o.up = b.up; o.on = !!b.on; }
   return o;
 };
 // Arbeitsschritte, um vom alten zum neuen Schuppen zu kommen

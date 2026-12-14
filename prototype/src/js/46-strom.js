@@ -1,14 +1,26 @@
 // ---------- Strom vom Schuppendach (Roadmap Phase 6.5): Modell ----------
 // Ertrag je Tag = Modulleistung × Monatsertrag je kWp × Wetter × Ausrichtung × Schatten.
-// Monatsertrag: Größenordnung für Süddeutschland nach dem PVGIS-Rechner der EU (Module optimal geneigt, mit
-// Verlusten; rund 1 150 kWh je kWp und Jahr). PVGIS war aus der Entwicklungsumgebung nicht erreichbar, die Werte
-// sind gerundete Erfahrungswerte und gehören noch mit PVGIS für den Standort abgeglichen.
-// Ein Modul hat 400 Wp. Zwei Module bringen im Juni gut 4 kWh am Tag, im Dezember etwa 0,7 kWh.
+// Monatsertrag je Standort aus dem PVGIS-Rechner der EU (PVGIS 5.3, abgerufen Dezember 2026): 1 kWp, 14 % Systemverluste,
+// 15° nach Süden geneigt wie ein Pultdach; im Mittel der Jahre, also schon mit dem üblichen Wetter (Ulm 1 056 kWh im Jahr).
+// Ausrichtung gegen dieses Pultdach, ebenfalls nach PVGIS für Ulm: flach aufgeständert (10° Süd) 1 027 kWh = 0,97;
+// Satteldach mit je halber Fläche nach Osten und Westen (30°) 908 kWh = 0,86.
+// Ein Modul hat 400 Wp. Zwei Module bringen in Ulm im Juni rund 3,7 kWh am Tag, im Dezember etwa 0,7 kWh.
 // Akku 1 kWh (Lade- und Entladeverluste zusammen 10 %). Tagsüber versorgt das Dach die Tagverbraucher in der
 // gewählten Reihenfolge, der Überschuss lädt den Akku, der Rest verfällt. Abends kommt alles aus dem Akku.
-const PVM = [1.3, 2.2, 3.2, 4.4, 4.9, 5.2, 5.3, 4.7, 3.6, 2.3, 1.3, 0.9]; // kWh je kWp und Tag, Januar bis Dezember
+const PVLOC = { // kWh je kWp und Tag, Januar bis Dezember
+  ulm: [1.03, 1.86, 2.97, 3.98, 4.19, 4.65, 4.51, 4.0, 3.33, 2.09, 1.18, 0.91],
+  hamburg: [0.62, 1.32, 2.38, 3.79, 4.17, 4.42, 4.16, 3.58, 2.89, 1.73, 0.8, 0.51],
+  berlin: [0.76, 1.57, 2.58, 3.86, 4.3, 4.58, 4.29, 3.84, 3.1, 1.89, 0.96, 0.63],
+  koeln: [0.88, 1.61, 2.64, 3.75, 4.13, 4.39, 4.12, 3.64, 3.04, 1.91, 1.08, 0.72],
+  freiburg: [1.19, 1.93, 2.92, 3.76, 3.97, 4.44, 4.39, 3.93, 3.36, 2.27, 1.33, 1.0],
+  muenchen: [1.22, 2.06, 2.99, 3.89, 4.04, 4.43, 4.37, 3.95, 3.26, 2.29, 1.39, 1.12],
+  leipzig: [0.84, 1.59, 2.6, 3.88, 4.38, 4.57, 4.35, 3.83, 3.11, 2.0, 1.13, 0.78],
+  wien: [1.17, 2.02, 3.05, 4.14, 4.34, 4.72, 4.67, 4.15, 3.44, 2.25, 1.26, 0.99],
+  zuerich: [1.23, 2.06, 3.1, 4.0, 4.16, 4.58, 4.54, 4.0, 3.4, 2.26, 1.35, 0.99]
+};
+const pvm = (m) => (PVLOC[GARD.loc] || PVLOC.ulm)[m];
 const PVKWP = 0.4, BATT = 1.0;
-const PVDIR = { pult: [1.0, 'nach Süden geneigt'], flach: [0.95, 'flach aufgeständert'], sattel: [0.82, 'nach Osten und Westen'] };
+const PVDIR = { pult: [1.0, 'nach Süden geneigt'], flach: [0.97, 'flach aufgeständert'], sattel: [0.86, 'nach Osten und Westen'] };
 const pwrOf = () => GARD.power || PWR0();
 const solarN = () => ((GARD.shed && GARD.shed.kit) ? GARD.shed.kit.solar || 0 : 0);
 // Sonnenuntergang (Stunde, Ortszeit) am Tag d
@@ -22,7 +34,7 @@ const sillDays = () => { const a = new Uint8Array(367); cells.forEach((c) => c.p
 const consNeed = (k, d, wat) => {
   const P = pwrOf(); if (!P.on[k]) return [0, 0];
   if (k === 'vork') return SILL[d] ? [0.45, 0.25] : [0, 0];
-  if (k === 'pump') return [0.06 * (wat[d] || 0), 0];
+  if (k === 'pump') return GARD.ups && GARD.ups.pump ? [0.06 * (wat[d] || 0), 0] : [0, 0];
   if (k === 'drip') return d >= 100 && d <= 280 ? [0.05, 0] : [0, 0];
   if (k === 'fountain') return GARD.pond && d >= 100 && d <= 290 ? [0.3, 0] : [0, 0];
   if (k === 'lights') return [0, (P.lights.col === 'bunt' ? 0.006 : 0.004) * lightHours(d)];
@@ -57,7 +69,7 @@ const powerSim = () => {
   const shAt = (d) => { const f = (d - LDAYS[0]) / 10, i = Math.max(0, Math.min(LDAYS.length - 2, Math.floor(f))), t = Math.max(0, Math.min(1, f - i)); return shL[LDAYS[i]] * (1 - t) + shL[LDAYS[i + 1]] * t; };
   let soc = BATT * 0.5;
   for (let d = 1; d <= 366; d++) {
-    const sh = shAt(d), g = kwp * PVM[monthOf(d)] * w[d] * dir * sh; out.gen[d] = g; out.shade[d] = sh;
+    const sh = shAt(d), g = kwp * pvm(monthOf(d)) * w[d] * dir * sh; out.gen[d] = g; out.shade[d] = sh;
     let pool = g; const need = {}; keys.forEach((k) => { need[k] = consNeed(k, d, wat); out.need[k][d] = need[k][0] + need[k][1]; });
     const take = (k, amt, fromPool) => { if (amt <= 0) return 1; let a = amt; if (fromPool) { const u = Math.min(pool, a); pool -= u; a -= u; } const b = Math.min(soc, a); soc -= b; a -= b; return 1 - a / amt; };
     const gotD = {}; keys.forEach((k) => { gotD[k] = take(k, need[k][0], true); });
@@ -70,6 +82,14 @@ const powerSim = () => {
 // Läuft der Verbraucher heute (eingeschaltet, Module da, Bedarf gedeckt)?
 const powOk = (k, d) => !!(POWER && POWER.n && pwrOf().on[k] && POWER.got[k] && POWER.got[k][Math.max(1, Math.min(366, d))] >= 0.95);
 const fountainOn = (d) => !!GARD.pond && d >= 100 && d <= 290 && powOk('fountain', d);
+// gießt die Figur mit dem Schlauch? Pumpe eingebaut und heute mit Strom versorgt
+const pumpOn = (d) => !!(GARD.ups && GARD.ups.pump) && powOk('pump', d) && pwrOf().on.pump;
+// Nachtfalter am Licht bestäuben nicht: In beleuchteten Wiesen kamen nachts rund 60 % weniger Bestäuber an die Blüten,
+// der Fruchtansatz sank um etwa 13 % (Knop et al. 2017, Nature). Hier: Anteil der nächtlichen Bestäubung, der dem Garten fehlt,
+// je Nacht 0–1, nach Lichtfarbe (Anlockung wie die Falterzahl am Bild: warmweiß 2, bunt 5, kaltweiß 6) und Zeitschaltuhr
+// (aus um 22 Uhr: die meisten Falter fliegen später). Nur in warmen Nächten der Saison und wenn die Kette Strom hat.
+const mothLoss = (d) => { if (d < 90 || d > 290 || WX.tmin[d] < 5 || !powOk('lights', d)) return 0; const L = pwrOf().lights; return ({ warm: 0.33, kalt: 1, bunt: 0.83 })[L.col] * (L.timer ? 0.3 : 1); };
+const NIGHTP = 0.1; // Anteil nachtaktiver Insekten an der Bestäubung von Kürbis, Gurke, Zucchini und Erdbeere (Größenordnung, plausibel)
 const dripOn = (d) => d >= 100 && d <= 280 && powOk('drip', d);
 // Jungpflanzen mit Lampe gezogen: mindestens 80 % der Fensterbanktage mit Strom
 const vorkOk = (p) => {

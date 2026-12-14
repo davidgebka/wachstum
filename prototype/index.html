@@ -747,9 +747,11 @@ const kg = (v) => (v < 10 ? v.toFixed(1) : Math.round(v).toString()).replace('.'
 // je Monat. Kulturen und Tiere lesen nur von hier. Heute gibt es ein Paket (Süddeutschland); alle Standorte nutzen es,
 // bis es eigene Pakete gibt (Norddeutschland, Alpenraum, Mittelmeer …). Das Klima kommt weiter aus dem Standort (LOCS).
 //
-// Vögel: p = Anteil der Gärten, in denen die Art in diesem Monat zu sehen ist (Jan … Dez), grob nach den NABU-Zählungen
-// „Stunde der Gartenvögel“ (Mai) und „Stunde der Wintervögel“ (Januar) für Bayern und Baden-Württemberg, dazwischen nach
-// Zugzeiten. Die Rangfolge ist aus dem Gedächtnis zusammengestellt und noch gegen die veröffentlichten Ergebnisse zu prüfen.
+// Vögel: p = Anteil der Gärten, in denen die Art in diesem Monat zu sehen ist (Jan … Dez). Geprüft (Dezember 2026) gegen
+// die NABU-Zählungen: Mai nach dem „Anteil der Gärten“ der Stunde der Gartenvögel (bundesweit 2016, Top 20), Winter nach
+// den Vögeln je Garten der Stunde der Wintervögel (bundesweit 2025), dazu die Trends der Pressemeldung vom 26.5.2026
+// (Haussperling −9 %, Mauersegler −25 %, Mehlschwalbe −12 %). Werte für Bayern und Baden-Württemberg allein liefert der NABU
+// nur in seiner interaktiven Karte; sie sind nicht maschinenlesbar zu bekommen. Dazwischen nach Zugzeiten.
 // wo: boden (hüpft und pickt im Rasen), sitz (Zweige, Zaun, Futterhaus), stamm (klettert am Baum), luft (jagt im Flug)
 // fh: kommt ans Futterhaus; pt: Punkte im Vogelbuch (1 häufig, 2 mittel, 3 selten); wg: Wintergast
 const regMon = (on, v, off) => Array.from({ length: 12 }, (_, m) => (on.includes(m + 1) ? v : off || 0));
@@ -758,28 +760,28 @@ const REGIONS = {
   sued: {
     n: 'Süddeutschland',
     // Pflanz- bzw. Saatfenster (Tag im Jahr), Mittelwerte aus Aussaatkalendern
-    win: { T: [130, 165], b: [135, 175], M: [90, 165], B: [125, 190], G: [90, 250], K: [85, 210], E: [160, 205], C: [80, 165], Z: [70, 110], S: [75, 235], F: [215, 270], P: [95, 135], Q: [130, 160], R: [1, 1], L: [110, 170], U: [135, 165], Y: [130, 165], D: [70, 245], N: [70, 110], J: [80, 190], X: [95, 200] },
+    win: { T: [130, 165], b: [135, 175], M: [90, 165], B: [125, 190], G: [90, 250], K: [85, 210], E: [160, 205], C: [80, 165], Z: [70, 110], S: [75, 235], F: [215, 270], P: [95, 135], Q: [130, 160], R: [1, 1], L: [110, 170], U: [135, 165], Y: [130, 165], D: [70, 245], N: [70, 110], J: [80, 190], X: [95, 200] , A: [100, 175], H: [75, 130], V: [110, 170], I: [140, 165], c: [90, 260], t: [100, 250], s: [100, 250], m: [90, 260] },
     birds: [
-      { k: 'spatz', n: 'Haussperling', p: regYr(0.85, 0.8), wo: 'boden', fh: 1, pt: 1, t: 'Der Haussperling lebt gesellig in Gruppen und nistet unter Dachziegeln. Er badet gern im Staub.' },
+      { k: 'spatz', n: 'Haussperling', p: regYr(0.62, 0.75), wo: 'boden', fh: 1, pt: 1, t: 'Der Haussperling lebt gesellig in Gruppen und nistet unter Dachziegeln. Er badet gern im Staub.' },
       { k: 'amsel', n: 'Amsel', p: regYr(0.95, 0.9), wo: 'boden', pt: 1, t: 'Die Amsel sucht im Rasen nach Würmern und Larven. Nach Regen kommen die Regenwürmer hoch, da lohnt sich das Suchen.' },
       { k: 'meise', n: 'Kohlmeise', p: regYr(0.85, 0.95), wo: 'sitz', fh: 1, pt: 1, t: 'Die Kohlmeise frisst Raupen und Blattläuse. Mit einem Nistkasten bleibt sie zum Brüten und füttert ihre Jungen viele hundert Mal am Tag.' },
-      { k: 'star', n: 'Star', p: regMon([3, 4, 5, 6, 7, 8, 9, 10], 0.6, 0.12), wo: 'boden', pt: 1, t: 'Der Star glänzt grün und violett und ahmt andere Vögel nach, sogar Handyklingeln. Im Spätsommer mag er Kirschen und Trauben.' },
-      { k: 'blaumeise', n: 'Blaumeise', p: regYr(0.7, 0.85), wo: 'sitz', fh: 1, pt: 1, t: 'Die Blaumeise ist kleiner als die Kohlmeise und turnt kopfüber an dünnen Zweigen nach Läusen.' },
-      { k: 'feldsp', n: 'Feldsperling', p: regYr(0.45, 0.45), wo: 'boden', fh: 1, pt: 1, t: 'Der Feldsperling hat eine braune Kappe und einen schwarzen Fleck auf der Wange. Er brütet gern in Nistkästen.' },
-      { k: 'elster', n: 'Elster', p: regYr(0.5, 0.55), wo: 'boden', pt: 1, t: 'Die Elster baut hoch im Baum ein überdachtes Nest aus Zweigen. Sie ist schlau und neugierig.' },
-      { k: 'segler', n: 'Mauersegler', p: regMon([5, 6, 7], 0.6, 0).map((v, m) => (m === 7 ? 0.15 : v)), wo: 'luft', pt: 1, t: 'Der Mauersegler verbringt fast sein ganzes Leben in der Luft, er frisst und schläft sogar im Flug. Er ist nur von Mai bis Anfang August hier.' },
-      { k: 'taube', n: 'Ringeltaube', p: regYr(0.55, 0.35), wo: 'boden', pt: 1, t: 'Die Ringeltaube ist die größte Taube bei uns, mit weißem Fleck am Hals. Junge Kohlblätter frisst sie besonders gern.' },
-      { k: 'kraehe', n: 'Rabenkrähe', p: regYr(0.4, 0.4), wo: 'boden', pt: 2, t: 'Die Rabenkrähe ist ganz schwarz und sehr klug. Sie sucht im Rasen nach Larven und Würmern.' },
-      { k: 'buchfink', n: 'Buchfink', p: regYr(0.45, 0.35), wo: 'boden', fh: 1, pt: 1, t: 'Der Buchfink hat zwei weiße Flügelbinden, das Männchen eine rötliche Brust. Sein Lied endet mit einem Schnörkel.' },
-      { k: 'gruenfink', n: 'Grünfink', p: regYr(0.35, 0.4), wo: 'sitz', fh: 1, pt: 2, t: 'Der Grünfink knackt mit seinem kräftigen Schnabel gern Sonnenblumenkerne am Futterhaus.' },
-      { k: 'rotschw', n: 'Hausrotschwanz', p: regMon([4, 5, 6, 7, 8, 9], 0.4, 0).map((v, m) => (m === 2 || m === 9 ? 0.15 : v)), wo: 'sitz', pt: 2, t: 'Der Hausrotschwanz zittert mit dem roten Schwanz und singt schon in der Morgendämmerung. Im Winter zieht er in den Süden.' },
-      { k: 'mehlschw', n: 'Mehlschwalbe', p: regMon([5, 6, 7, 8], 0.35, 0).map((v, m) => (m === 8 ? 0.15 : v)), wo: 'luft', pt: 2, t: 'Die Mehlschwalbe hat einen weißen Bürzel und klebt ihr Nest aus Lehm außen unter den Dachvorsprung.' },
-      { k: 'rotk', n: 'Rotkehlchen', p: regYr(0.5, 0.6), wo: 'boden', fh: 1, pt: 1, t: 'Das Rotkehlchen kommt gern, wenn jemand gräbt: Dann springen Würmer und Käfer heraus.' },
-      { k: 'rauchschw', n: 'Rauchschwalbe', p: regMon([5, 6, 7, 8], 0.3, 0).map((v, m) => (m === 3 || m === 8 ? 0.15 : v)), wo: 'luft', pt: 2, t: 'Die Rauchschwalbe hat eine rote Kehle und lange Schwanzspieße. Vor Regen jagt sie tief, weil die Insekten dann niedrig fliegen.' },
+      { k: 'star', n: 'Star', p: regMon([3, 4, 5, 6, 7, 8, 9, 10], 0.53, 0.12), wo: 'boden', pt: 1, t: 'Der Star glänzt grün und violett und ahmt andere Vögel nach, sogar Handyklingeln. Im Spätsommer mag er Kirschen und Trauben.' },
+      { k: 'blaumeise', n: 'Blaumeise', p: regYr(0.77, 0.85), wo: 'sitz', fh: 1, pt: 1, t: 'Die Blaumeise ist kleiner als die Kohlmeise und turnt kopfüber an dünnen Zweigen nach Läusen.' },
+      { k: 'feldsp', n: 'Feldsperling', p: regYr(0.38, 0.45), wo: 'boden', fh: 1, pt: 1, t: 'Der Feldsperling hat eine braune Kappe und einen schwarzen Fleck auf der Wange. Er brütet gern in Nistkästen.' },
+      { k: 'elster', n: 'Elster', p: regYr(0.7, 0.65), wo: 'boden', pt: 1, t: 'Die Elster baut hoch im Baum ein überdachtes Nest aus Zweigen. Sie ist schlau und neugierig.' },
+      { k: 'segler', n: 'Mauersegler', p: regMon([5, 6, 7], 0.28, 0).map((v, m) => (m === 4 ? 0.18 : m === 7 ? 0.12 : v)), wo: 'luft', pt: 1, t: 'Der Mauersegler verbringt fast sein ganzes Leben in der Luft, er frisst und schläft sogar im Flug. Er ist nur von Mai bis Anfang August hier.' },
+      { k: 'taube', n: 'Ringeltaube', p: regYr(0.5, 0.35), wo: 'boden', pt: 1, t: 'Die Ringeltaube ist die größte Taube bei uns, mit weißem Fleck am Hals. Junge Kohlblätter frisst sie besonders gern.' },
+      { k: 'kraehe', n: 'Rabenkrähe', p: regYr(0.3, 0.35), wo: 'boden', pt: 2, t: 'Die Rabenkrähe ist ganz schwarz und sehr klug. Sie sucht im Rasen nach Larven und Würmern.' },
+      { k: 'buchfink', n: 'Buchfink', p: regYr(0.49, 0.4), wo: 'boden', fh: 1, pt: 1, t: 'Der Buchfink hat zwei weiße Flügelbinden, das Männchen eine rötliche Brust. Sein Lied endet mit einem Schnörkel.' },
+      { k: 'gruenfink', n: 'Grünfink', p: regYr(0.33, 0.35), wo: 'sitz', fh: 1, pt: 2, t: 'Der Grünfink knackt mit seinem kräftigen Schnabel gern Sonnenblumenkerne am Futterhaus.' },
+      { k: 'rotschw', n: 'Hausrotschwanz', p: regMon([4, 5, 6, 7, 8, 9], 0.25, 0).map((v, m) => (m === 2 || m === 9 ? 0.1 : v)), wo: 'sitz', pt: 2, t: 'Der Hausrotschwanz zittert mit dem roten Schwanz und singt schon in der Morgendämmerung. Im Winter zieht er in den Süden.' },
+      { k: 'mehlschw', n: 'Mehlschwalbe', p: regMon([5, 6, 7, 8], 0.18, 0).map((v, m) => (m === 8 ? 0.12 : v)), wo: 'luft', pt: 2, t: 'Die Mehlschwalbe hat einen weißen Bürzel und klebt ihr Nest aus Lehm außen unter den Dachvorsprung.' },
+      { k: 'rotk', n: 'Rotkehlchen', p: regYr(0.56, 0.6), wo: 'boden', fh: 1, pt: 1, t: 'Das Rotkehlchen kommt gern, wenn jemand gräbt: Dann springen Würmer und Käfer heraus.' },
+      { k: 'rauchschw', n: 'Rauchschwalbe', p: regMon([5, 6, 7, 8], 0.12, 0).map((v, m) => (m === 3 || m === 8 ? 0.11 : v)), wo: 'luft', pt: 2, t: 'Die Rauchschwalbe hat eine rote Kehle und lange Schwanzspieße. Vor Regen jagt sie tief, weil die Insekten dann niedrig fliegen.' },
       { k: 'stieglitz', n: 'Stieglitz', p: regYr(0.3, 0.25), wo: 'sitz', fh: 1, pt: 2, t: 'Der Stieglitz oder Distelfink hat ein rotes Gesicht und gelbe Flügelbinden. Er pickt Samen aus Disteln und verblühten Sonnenblumen.' },
       { k: 'moench', n: 'Mönchsgrasmücke', p: regMon([4, 5, 6, 7, 8, 9], 0.3, 0).map((v, m) => (m === 9 ? 0.1 : v)), wo: 'sitz', pt: 2, t: 'Die Mönchsgrasmücke trägt eine Kappe, schwarz beim Männchen, braun beim Weibchen. Im Spätsommer frisst sie Holunder und andere Beeren.' },
       { k: 'kleiber', n: 'Kleiber', p: regYr(0.25, 0.4), wo: 'stamm', fh: 1, pt: 2, t: 'Der Kleiber klettert als einziger Vogel bei uns auch kopfüber den Stamm hinunter.' },
-      { k: 'specht', n: 'Buntspecht', p: regYr(0.2, 0.35), wo: 'stamm', fh: 1, pt: 2, t: 'Der Buntspecht trommelt im Frühjahr auf Äste, um sein Revier zu zeigen. Am Futterhaus mag er Meisenknödel und Nüsse.' },
+      { k: 'specht', n: 'Buntspecht', p: regYr(0.29, 0.35), wo: 'stamm', fh: 1, pt: 2, t: 'Der Buntspecht trommelt im Frühjahr auf Äste, um sein Revier zu zeigen. Am Futterhaus mag er Meisenknödel und Nüsse.' },
       { k: 'gimpel', n: 'Gimpel', p: regYr(0.05, 0.2), wo: 'sitz', fh: 1, pt: 3, wg: 1, t: 'Der Gimpel oder Dompfaff ist rund, mit schwarzer Kappe und rosaroter Brust. Im Winter kommt er öfter in die Gärten.' },
       { k: 'bergfink', n: 'Bergfink', p: regMon([1, 2, 3, 11, 12], 0.12, 0), wo: 'boden', fh: 1, pt: 3, wg: 1, t: 'Der Bergfink brütet in Skandinavien und kommt nur im Winter zu uns, manchmal in großen Schwärmen.' },
       { k: 'zeisig', n: 'Erlenzeisig', p: regMon([1, 2, 3, 10, 11, 12], 0.12, 0.02), wo: 'sitz', fh: 1, pt: 3, wg: 1, t: 'Der Erlenzeisig ist ein kleiner gelbgrüner Fink. Im Winter turnt er an Erlen und Birken nach Samen.' }
@@ -814,12 +816,22 @@ const PLAN = {
   N: [{ n: 'Spinat', a: 80, m: 130, e: 150, s0: 0.35, s1: 1.1, root: [6, 30] }],
   J: [{ n: 'Petersilie', a: 100, m: 175, e: 320, s0: 0.3, s1: 1.1, root: [8, 40] }],
   X: [{ n: 'Dill', a: 110, m: 160, e: 230, s0: 0.3, s1: 1.4, root: [6, 40] }],
+  // neu (Phase 3, Dezember 2026): Mangold, Erbse, Rote Bete gesät, Paprika als Jungpflanze nach den Eisheiligen;
+  // Schnittlauch, Thymian, Salbei und Pfefferminze sind mehrjährig (stehen wie die Erdbeere das ganze Jahr).
+  A: [{ n: 'Mangold', a: 110, m: 170, e: 305, hw: [165, 305], s0: 0.4, s1: 1.4, root: [8, 60] }],
+  H: [{ n: 'Erbse ‚Markerbse‘', a: 95, m: 170, e: 196, hw: [166, 196], s0: 0.4, s1: 1.5, root: [10, 60] }],
+  V: [{ n: 'Rote Bete', a: 125, m: 200, e: 290, hw: [195, 290], s0: 0.35, s1: 1.2, root: [8, 50] }],
+  I: [{ n: 'Paprika', a: 145, m: 220, e: 282, hw: [215, 282], s0: 0.5, s1: 1.4, root: [15, 50] }],
+  c: [{ n: 'Schnittlauch', a: 1, m: 100, e: 366, hw: [100, 290], s0: 0.6, s1: 1.1, root: [10, 30] }],
+  t: [{ n: 'Thymian', a: 1, m: 130, e: 366, hw: [130, 280], s0: 0.7, s1: 1.1, root: [10, 40] }],
+  s: [{ n: 'Salbei', a: 1, m: 120, e: 366, hw: [120, 280], s0: 0.7, s1: 1.15, root: [12, 50] }],
+  m: [{ n: 'Pfefferminze', a: 1, m: 120, e: 366, hw: [120, 290], s0: 0.5, s1: 1.2, root: [8, 30] }],
   '.': []
 };
-const NM2 = Object.assign({}, NM, { P: 'Kartoffel', Q: 'Kürbis', R: 'Erdbeere', L: 'Lauch', U: 'Gurke', Y: 'Zucchini', D: 'Radieschen', N: 'Spinat', J: 'Petersilie', X: 'Dill', '.': 'Strohmulch' });
-const COL = { T: '#e0603f', b: '#2f7d57', M: '#e8902c', B: '#4f9a6a', K: '#8b74c1', C: '#ec7f2f', Z: '#d4a23e', S: '#86b84e', P: '#a8875a', Q: '#d9761f', R: '#d8434f', L: '#4f9c8e', U: '#6fa83a', Y: '#3f8a4a', D: '#d8456a', N: '#2f6b3a', J: '#4f9a3e', X: '#b8c43a' };
+const NM2 = Object.assign({}, NM, { P: 'Kartoffel', Q: 'Kürbis', R: 'Erdbeere', L: 'Lauch', U: 'Gurke', Y: 'Zucchini', D: 'Radieschen', N: 'Spinat', J: 'Petersilie', X: 'Dill', A: 'Mangold', H: 'Erbse', V: 'Rote Bete', I: 'Paprika', c: 'Schnittlauch', t: 'Thymian', s: 'Salbei', m: 'Pfefferminze', '.': 'Strohmulch' });
+const COL = { T: '#e0603f', b: '#2f7d57', M: '#e8902c', B: '#4f9a6a', K: '#8b74c1', C: '#ec7f2f', Z: '#d4a23e', S: '#86b84e', P: '#a8875a', Q: '#d9761f', R: '#d8434f', L: '#4f9c8e', U: '#6fa83a', Y: '#3f8a4a', D: '#d8456a', N: '#2f6b3a', J: '#4f9a3e', X: '#b8c43a', A: '#c9503c', H: '#7cb342', V: '#8e1f45', I: '#d63c2a', c: '#9b6fc4', t: '#8f86a8', s: '#7f9e8a', m: '#2f9e6e' };
 // Ernte in kg je Pflanze und Saison (Beispielwerte für Hausgärten)
-const YLD = { T: 4, b: 0.15, B: 0.25, K: 0.35, E: 0.4, C: 0.12, Z: 0.1, S: 0.35, F: 0.06, P: 0.65, Q: 3.5, R: 0.35, L: 0.3, U: 2.5, Y: 4, D: 0.12, N: 0.25, J: 0.15, X: 0.08 };
+const YLD = { T: 4, b: 0.15, B: 0.25, K: 0.35, E: 0.4, C: 0.12, Z: 0.1, S: 0.35, F: 0.06, P: 0.65, Q: 3.5, R: 0.35, L: 0.3, U: 2.5, Y: 4, D: 0.12, N: 0.25, J: 0.15, X: 0.08, A: 0.9, H: 0.12, V: 0.25, I: 0.6, c: 0.3, t: 0.08, s: 0.15, m: 0.3 };
 const REL = {
   T: [['Kohlrabi dahinter im Schatten, ab Juli −12 %', 'belegt'], ['Basilikum gegen Weiße Fliege', 'Überlieferung'], ['nicht neben Kartoffeln: gleiche Kraut- und Braunfäule', 'belegt']],
   b: [['Basilikum gegen Weiße Fliege an Tomaten', 'Überlieferung'], ['steht im Halbschatten der Tomaten', 'Modell']],
@@ -839,6 +851,14 @@ const REL = {
   N: [['verträgt Halbschatten, schießt bei langen Tagen', 'belegt'], ['lagert bei wenig Licht mehr Nitrat ein', 'belegt']],
   J: [['keimt langsam: drei bis vier Wochen', 'belegt'], ['nicht nach anderen Doldenblütlern säen', 'belegt']],
   X: [['Dolden locken Schwebfliegen und Florfliegen an', 'plausibel'], ['Dill zu Gurken: alte Gärtnerregel', 'Überlieferung']],
+  A: [['äußere Blätter laufend ernten, das Herz wächst nach', 'belegt'], ['verträgt Halbschatten und leichten Frost bis etwa −5 °C', 'belegt'], ['nicht nach Spinat oder Roter Bete: gleiche Familie', 'belegt']],
+  H: [['bindet mit Knöllchenbakterien Luftstickstoff', 'belegt'], ['klettert an Reisig oder Netz', 'belegt'], ['verträgt Kälte: früh säen, im Hochsommer ist sie fertig', 'belegt']],
+  V: [['ein Samenknäuel bringt mehrere Pflanzen: vereinzeln', 'belegt'], ['Knollen mit 5 bis 8 cm ernten, größer werden sie holzig', 'plausibel']],
+  I: [['braucht viel Wärme: im Freiland an die sonnigste Stelle', 'belegt'], ['Früchte erst grün, rot nach weiteren drei bis vier Wochen', 'belegt']],
+  c: [['mehrjährig: treibt jedes Frühjahr neu aus', 'belegt'], ['lila Blüten im Juni locken Bienen und Hummeln', 'belegt'], ['nach der Blüte zurückschneiden, dann kommen zarte Halme', 'plausibel']],
+  t: [['mehrjährig, mag es mager, trocken und sonnig', 'belegt'], ['Blüten sind eine gute Bienenweide', 'belegt'], ['braucht kaum Wasser und Dünger', 'belegt']],
+  s: [['mehrjährig, halbstrauchig: im Frühjahr zurückschneiden', 'belegt'], ['blau-violette Blüten für Hummeln', 'belegt']],
+  m: [['wuchert mit Ausläufern in die Nachbarfelder: am besten mit Wurzelsperre oder im eigenen Eck', 'belegt'], ['mag feuchten Boden und Halbschatten', 'belegt'], ['Blüten im Sommer für Schwebfliegen und Bienen', 'plausibel']],
   '.': [['Stroh hält Feuchte, Kürbis rankt hinein', 'plausibel']]
 };
 const EVC = { belegt: 'var(--ok)', plausibel: 'var(--warn)', Modell: 'var(--ok)', schwach: 'var(--warn)', Überlieferung: 'var(--mute)' };
@@ -849,17 +869,23 @@ const CROP = {};
 Object.entries(PLAN).forEach(([ch, ps]) => ps.forEach((p) => { const k = p.k || ch; if (!CROP[k]) CROP[k] = Object.assign({}, p, { k, n: p.n.split(',')[0] }); }));
 // Pflanz- bzw. Saatfenster (Tag im Jahr): aus dem Regionen-Paket (15-region.js)
 const WIN = REG.win;
-const SOWN = { B: 1, C: 1, F: 1, G: 1, M: 1, D: 1, N: 1, J: 1, X: 1 };
+const SOWN = { B: 1, C: 1, F: 1, G: 1, M: 1, D: 1, N: 1, J: 1, X: 1, A: 1, H: 1, V: 1 };
 const VERB = { P: 'legen', Z: 'stecken' };
 // Lichtbedarf: 1 = volle Sonne nötig, 0,3 = verträgt Halbschatten
-const LD = { T: 1, Q: 0.9, b: 0.9, P: 0.8, B: 0.8, C: 0.7, Z: 0.7, R: 0.7, M: 0.6, K: 0.5, L: 0.5, E: 0.4, G: 0.4, S: 0.3, F: 0.3, U: 0.9, Y: 0.9, D: 0.6, N: 0.4, J: 0.5, X: 0.7 };
+const LD = { T: 1, Q: 0.9, b: 0.9, P: 0.8, B: 0.8, C: 0.7, Z: 0.7, R: 0.7, M: 0.6, K: 0.5, L: 0.5, E: 0.4, G: 0.4, S: 0.3, F: 0.3, U: 0.9, Y: 0.9, D: 0.6, N: 0.4, J: 0.5, X: 0.7, A: 0.5, H: 0.7, V: 0.6, I: 1, c: 0.5, t: 1, s: 0.9, m: 0.5 };
 // Pflanzenfamilien und Anbaupause in Jahren (Fruchtfolge)
-const FAM = { T: 'Nachtschatten', P: 'Nachtschatten', K: 'Kohl', B: 'Hülsenfrüchte', Q: 'Kürbis', C: 'Doldenblütler', Z: 'Lauch', L: 'Lauch', S: 'Korbblütler', E: 'Korbblütler', M: 'Korbblütler', F: 'Baldrian', b: 'Lippenblütler', G: 'Phacelia', R: 'Rosen', U: 'Kürbis', Y: 'Kürbis', D: 'Kohl', N: 'Fuchsschwanz', J: 'Doldenblütler', X: 'Doldenblütler' };
+const FAM = { T: 'Nachtschatten', P: 'Nachtschatten', K: 'Kohl', B: 'Hülsenfrüchte', Q: 'Kürbis', C: 'Doldenblütler', Z: 'Lauch', L: 'Lauch', S: 'Korbblütler', E: 'Korbblütler', M: 'Korbblütler', F: 'Baldrian', b: 'Lippenblütler', G: 'Phacelia', R: 'Rosen', U: 'Kürbis', Y: 'Kürbis', D: 'Kohl', N: 'Fuchsschwanz', J: 'Doldenblütler', X: 'Doldenblütler' , A: 'Fuchsschwanz', H: 'Hülsenfrüchte', V: 'Fuchsschwanz', I: 'Nachtschatten', c: 'Lauch', t: 'Lippenblütler', s: 'Lippenblütler', m: 'Lippenblütler' };
 const PAUSE = { Nachtschatten: [3, 0.8, 'Krautfäule und Nematoden'], Kohl: [4, 0.6, 'Kohlhernie'], 'Hülsenfrüchte': [3, 0.85, 'Bodenmüdigkeit'], Lauch: [3, 0.85, 'Lauchmotte und Fäulen'], Doldenblütler: [3, 0.85, 'Möhrenfliege'], Kürbis: [2, 0.9, 'Mehltau im Boden'], Korbblütler: [2, 0.93, 'Fäulen'], Fuchsschwanz: [3, 0.9, 'Fußkrankheiten'] };
-const isPerennial = (k) => k === 'R';
+const PEREN = { R: 1, c: 1, t: 1, s: 1, m: 1 }, isPerennial = (k) => !!PEREN[k];
+// Kräuter kommen als Topfpflanze und tragen schon im ersten Jahr; junge Erdbeeren erst im nächsten
+const YOUNGNEXT = { R: 1 };
+// Blüte der mehrjährigen Kräuter (Tag im Jahr): Bienenweide und Nützlinge
+const PERBL = { c: [150, 182], t: [160, 205], s: [150, 182], m: [195, 245] };
+// Hülsenfrüchte binden Stickstoff selbst
+const LEGUM = { B: 1, H: 1 };
 // Vorkultur: so viele Tage vor dem Auspflanzen wird auf der Fensterbank gesät (Mittelwerte aus Aussaatkalendern); Kartoffeln werden vorgekeimt
-const PRE = { L: 70, T: 56, b: 42, K: 35, E: 35, S: 28, P: 28, Q: 25, U: 25, Y: 25 };
-const PIK = { T: 1, b: 1, K: 1, E: 1, L: 1, S: 1 }, HARDEN = { T: 1, b: 1, Q: 1, U: 1, Y: 1 };
+const PRE = { L: 70, T: 56, b: 42, K: 35, E: 35, S: 28, P: 28, Q: 25, U: 25, Y: 25, I: 70 };
+const PIK = { T: 1, b: 1, K: 1, E: 1, L: 1, S: 1, I: 1 }, HARDEN = { T: 1, b: 1, Q: 1, U: 1, Y: 1, I: 1 };
 // Sorten: d = Tage früher/später reif, y = Ertrag, bl = Anfälligkeit für Krautfäule (1 = wie Standardsorte). Freigeschaltet mit der Samentüte der Kultur.
 const VAR = {
   T: [{ id: 'h', n: 'Tomate ‚Harzfeuer‘', d: -12, y: 0.75, bl: 1, note: 'früh, robust im Freiland, kleinere Früchte' }, { id: 'p', n: 'Tomate ‚Phantasia‘', d: -4, y: 0.9, bl: 0.35, note: 'krautfäuletolerant (F1)' }],
@@ -872,13 +898,14 @@ const varOf = (k, v) => (v && VAR[k] ? VAR[k].find((x) => x.id === v) : null);
 const mkPhase = (k, a, o) => {
   const t = CROP[k]; if (!t) return null;
   // mehrjährig: steht das ganze Jahr. Nach dem Jahresbeginn gepflanzt, trägt sie erst im nächsten Jahr
-  const young = isPerennial(k) && a > t.a, a0 = a;
+  const young = isPerennial(k) && a > t.a && YOUNGNEXT[k], a0 = a, late = isPerennial(k) && a > t.a && !young;
   if (isPerennial(k)) a = t.a;
   const vr = varOf(k, o && o.v), vd = vr ? vr.d : 0, sh = a - t.a, capv = (v) => Math.min(366, v + sh + vd);
   const ph = Object.assign({ n: t.n, k, a, m: capv(t.m), e: capv(t.e), hw: t.hw ? [capv(t.hw[0]), capv(t.hw[1])] : null, s0: t.s0, s1: t.s1, root: t.root, sh }, o || {});
   if (vr) { ph.v = vr.id; ph.n = vr.n; ph.vy = vr.y; ph.vb = vr.bl; } else delete ph.v;
   ph.m0 = ph.m; ph.e0 = ph.e; ph.hw0 = ph.hw ? ph.hw.slice() : null; // Kalenderwerte im Normaljahr, die Wärmesumme verschiebt m, e, hw
   if (young) Object.assign(ph, { a: a0, hw: [400, 401], n: t.n.split(' ‚')[0] + ' (trägt nächstes Jahr)' });
+  if (late) { const m1 = Math.max(ph.m, a0 + 28); Object.assign(ph, { a: a0, m: m1, m0: m1, hw: ph.hw ? [Math.max(ph.hw[0], m1), ph.hw[1]] : null }); ph.hw0 = ph.hw ? ph.hw.slice() : null; } // Topfkräuter: nach vier Wochen ernten
   return ph;
 };
 const defPlan = (ch) => (PLAN[ch] || []).map((p) => mkPhase(p.k || ch, p.a, p.n !== CROP[p.k || ch].n ? { n: p.n } : null));
@@ -900,9 +927,11 @@ const mainK = (c) => { let best = null, bv = -1; c.plan.forEach((p) => { const v
 const TT = {
   T: [['a', 10, 'm', 30, 'Tomaten ausgeizen', { shoots: true }]], P: [['a', 30, 'a', 62, 'Kartoffeln anhäufeln']],
   R: [[null, 110, null, 140, 'Erdbeeren mit Stroh unterlegen'], [null, 180, null, 235, 'Erdbeer-Ausläufer kappen']], Q: [['m', -40, 'm', -10, 'Kürbis: Früchte auf ein Brett legen']],
-  U: [['a', 14, 'a', 45, 'Gurken an der Rankhilfe hochleiten']]
+  U: [['a', 14, 'a', 45, 'Gurken an der Rankhilfe hochleiten']], H: [['a', 20, 'a', 40, 'Erbsen: Reisig oder Netz stecken']],
+  V: [['a', 18, 'a', 35, 'Rote Bete vereinzeln']], I: [['a', 10, 'a', 40, 'Paprika an einen Stab binden']],
+  c: [[null, 185, null, 200, 'Schnittlauch nach der Blüte zurückschneiden']], s: [[null, 90, null, 110, 'Salbei zurückschneiden']]
 };
-const HARV = { U: 'Gurken jung ernten, alle 2–3 Tage', Y: 'Zucchini mit etwa 20 cm ernten', D: 'Radieschen ernten, bevor sie pelzig werden', N: 'Spinat vor dem Schossen ernten', J: 'Petersilie außen abschneiden', X: 'Dillspitzen laufend ernten', B: 'Buschbohnen alle 2–3 Tage pflücken', R: 'Erdbeeren pflücken', K: 'Kohlrabi ernten, bevor er holzig wird', P: 'Kartoffeln ernten, wenn das Kraut welkt', Q: 'Kürbisse ernten, wenn der Stiel verkorkt', L: 'Lauch nach Bedarf ernten', b: 'Basilikum laufend entspitzen und ernten', C: 'Möhren nach Bedarf ziehen' };
+const HARV = { A: 'Mangold: äußere Blätter abschneiden', H: 'Erbsen pflücken, solange die Hülsen prall und grün sind', V: 'Rote Bete mit 5–8 cm ziehen', I: 'Paprika grün oder rot ernten', c: 'Schnittlauch handbreit über dem Boden schneiden', t: 'Thymianzweige schneiden', s: 'Salbeiblätter zupfen', m: 'Minzetriebe schneiden', U: 'Gurken jung ernten, alle 2–3 Tage', Y: 'Zucchini mit etwa 20 cm ernten', D: 'Radieschen ernten, bevor sie pelzig werden', N: 'Spinat vor dem Schossen ernten', J: 'Petersilie außen abschneiden', X: 'Dillspitzen laufend ernten', B: 'Buschbohnen alle 2–3 Tage pflücken', R: 'Erdbeeren pflücken', K: 'Kohlrabi ernten, bevor er holzig wird', P: 'Kartoffeln ernten, wenn das Kraut welkt', Q: 'Kürbisse ernten, wenn der Stiel verkorkt', L: 'Lauch nach Bedarf ernten', b: 'Basilikum laufend entspitzen und ernten', C: 'Möhren nach Bedarf ziehen' };
 const NOHARV = { M: 1, G: 1 };
 // ---------- Obstbäume: Arten, Sorten, Unterlagen ----------
 // Kenngrößen sind gerundete Werte aus Baumschul- und Sortenbeschreibungen, Phänologie des DWD und Obstbau-Lehrbüchern.
@@ -1082,24 +1111,30 @@ const sanPower = (o) => {
 };
 
 // ---------- Ausbau und Bauen (Roadmap Phase 6.4) ----------
-// GARD.ups = { bench, tools, tank500 }: Werkbank, Werkzeugwand, große Tonne (500 statt 300 l).
-// GARD.build = { k: 'kit' | 'up', kit, up, on, y, d, steps: [[Regel, Arbeitstage, Name]] }: immer nur eine Baustelle.
+// GARD.ups = { bench, tools, pump, tank500 }: Werkbank, Werkzeugwand, Pumpe mit Schlauch, große Tonne (500 statt 300 l).
+// GARD.build = { k: 'kit' | 'up' | 'craft', kit, up, on, item, y, d, steps: [[Regel, Arbeitstage, Name]] }: immer nur eine Baustelle.
+// 'craft': Vogelscheuche oder Nistkasten an der Werkbank (unter dem Dachüberstand, bei jedem Wetter).
 // Regeln: 'frost' (Fundament und Mauern: nicht bei Frost), 'dry' (Dach, Module, Streichen: nicht bei Regen), 'any'.
 // Die Figur schafft einen Arbeitstag am Tag; mit Werkzeugwand ein Viertel mehr, mit Werkbank und Licht im Schuppen
 // (Lampe mit Strom) abends noch einen halben dazu. Fertig gebaut gilt die neue Form, vorher bleibt die alte.
 const UPS = {
   bench: { n: 'Werkbank', t: 'Eine Werkbank unter dem Dachüberstand. Hier entstehen Vogelscheuche und Nistkasten; mit Licht im Schuppen geht es abends weiter (Bauen schneller).', steps: [['any', 2, 'Werkbank']] },
   tools: { n: 'Werkzeugwand', t: 'Jedes Werkzeug hat seinen Platz: Die Figur arbeitet beim Bauen ein Viertel schneller.', steps: [['any', 1, 'Werkzeugwand']] },
+  pump: { n: 'Pumpe mit Schlauch', t: 'Eine kleine Tauchpumpe in der Regentonne, der Schlauch auf einer Trommel daneben. Gießen ohne zu laufen, mit demselben Wasser aus der Tonne. Läuft mit Strom vom Dach (Verbraucher „Pumpe“), ohne Strom bleibt es bei der Kanne.', steps: [['any', 1, 'Pumpe und Schlauch anschließen']] },
   tank500: { n: 'Große Regentonne (500 l)', t: 'Mehr Vorrat für trockene Wochen. Sie füllt sich aber nur so schnell, wie das Dach Regen liefert.', steps: [['any', 1, 'Tonne tauschen']] }
+};
+const CRAFT = {
+  scare: { n: 'Vogelscheuche', steps: [['any', 1, 'Kreuz aus Latten'], ['any', 1, 'Alte Kleider und Hut']] },
+  nest: { n: 'Nistkasten', steps: [['any', 1, 'Bretter zuschneiden'], ['any', 1, 'Zusammenbauen, Flugloch 28 mm']] }
 };
 const BRULE = { frost: 'nicht bei Frost', dry: 'nicht bei Regen', any: '' };
 const sanUps = (u) => { const o = {}; if (u && typeof u === 'object') Object.keys(UPS).forEach((k) => { if (u[k]) o[k] = true; }); return o; };
 const sanBuild = (b) => {
-  if (!b || typeof b !== 'object' || !['kit', 'up'].includes(b.k)) return null;
+  if (!b || typeof b !== 'object' || !['kit', 'up', 'craft'].includes(b.k)) return null;
   const steps = (Array.isArray(b.steps) ? b.steps : []).slice(0, 8).filter((s) => Array.isArray(s) && BRULE[s[0]] != null).map((s) => [s[0], Math.max(1, Math.min(10, Math.round(+s[1] || 1))), String(s[2] || '').replace(/[<>"'`]/g, '').slice(0, 30)]);
   if (!steps.length) return null;
   const o = { k: b.k, y: Math.round(fin(b.y, 2000, 2200, 2026)), d: Math.round(fin(b.d, 1, 366, 1)), steps };
-  if (b.k === 'kit') o.kit = sanKit(b.kit); else { if (!UPS[b.up]) return null; o.up = b.up; o.on = !!b.on; }
+  if (b.k === 'kit') o.kit = sanKit(b.kit); else if (b.k === 'craft') { if (!CRAFT[b.item]) return null; o.item = b.item; } else { if (!UPS[b.up]) return null; o.up = b.up; o.on = !!b.on; }
   return o;
 };
 // Arbeitsschritte, um vom alten zum neuen Schuppen zu kommen
@@ -1185,7 +1220,7 @@ const sanGard = () => {
   // Hund (67-hund.js), Buddelecke, Vogelscheuche (85c-vogelscheuche.js): Ort, Jahr und Tag des Aufstellens oder Umsetzens, Kleidung
   // Hund: gehört von Anfang an zum Haushalt; nur ein bewusstes „Kein Hund“ (false) bleibt ohne
   { const o = g.dog === false ? false : g.dog && typeof g.dog === 'object' ? g.dog : {};
-    g.dog = o === false ? false : { n: cleanTxt(o.n, 18) || 'Fiete', fur: ['braun', 'schwarz', 'hell', 'gefleckt'].includes(o.fur) ? o.fur : 'braun', size: ['klein', 'mittel', 'gross'].includes(o.size) ? o.size : 'mittel', ears: o.ears === 'steh' ? 'steh' : 'schlapp' }; }
+    g.dog = o === false ? false : { n: cleanTxt(o.n, 18) || 'Fiete', fur: ['braun', 'schwarz', 'hell', 'gefleckt'].includes(o.fur) ? o.fur : 'braun', size: ['klein', 'mittel', 'gross'].includes(o.size) ? o.size : 'mittel', ears: o.ears === 'steh' ? 'steh' : 'schlapp', tail: ['rute', 'ringel', 'buschig', 'stummel'].includes(o.tail) ? o.tail : 'rute' }; }
   // Teich (42-teich.js): Lage, Größe, Art und seit wann
   { const p = g.pond; g.pond = p && typeof p === 'object' ? { x: fin(p.x, -10, 10, 0), z: fin(p.z, -10, 10, 0), size: ['klein', 'mittel', 'gross'].includes(p.size) ? p.size : 'mittel', kind: p.kind === 'fisch' ? 'fisch' : 'natur', y: Math.round(fin(p.y, 2000, 2200, 2026)), d: Math.round(fin(p.d, 1, 366, 1)), ky: Math.round(fin(p.ky, 2000, 2200, fin(p.y, 2000, 2200, 2026))), kd: Math.round(fin(p.kd, 1, 366, fin(p.d, 1, 366, 1))), fountain: !!p.fountain } : null; }
   { const seen = {}; g.hedges = (Array.isArray(g.hedges) ? g.hedges : []).filter((H) => H && ['N', 'W', 'O', 'S'].includes(H.s) && !seen[H.s] && (seen[H.s] = 1)).map((H) => ({ s: H.s, k: ['wild', 'hainbuche', 'liguster'].includes(H.k) ? H.k : 'wild', y: Math.round(fin(H.y, 2000, 2200, 2026)), d: Math.round(fin(H.d, 1, 366, 1)) })); if (!g.hedges.length) delete g.hedges; }
@@ -1193,6 +1228,7 @@ const sanGard = () => {
   g.bath = g.bath && typeof g.bath === 'object' ? { x: fin(g.bath.x, -10, 10, 0), z: fin(g.bath.z, -10, 10, 0) } : null;
   g.dogCorner = g.dog && g.dogCorner && typeof g.dogCorner === 'object' ? { x: fin(g.dogCorner.x, -10, 10, 0), z: fin(g.dogCorner.z, -10, 10, 0) } : null;
   g.scare = g.scare && typeof g.scare === 'object' ? { x: fin(g.scare.x, -10, 10, 0), z: fin(g.scare.z, -10, 10, 0), y: Math.round(fin(g.scare.y, 2000, 2200, 2026)), d: Math.round(fin(g.scare.d, 1, 366, 100)), hat: Math.round(fin(g.scare.hat, 0, 3, 0)), coat: Math.round(fin(g.scare.coat, 0, 3, 0)) } : null;
+  if (g.made && g.made.scare) g.made = { scare: true }; else delete g.made; // an der Werkbank gebaut, noch nicht aufgestellt
   if (g.nest) g.nest = Math.round(fin(g.nest, 2000, 2200, 0)) || undefined; else delete g.nest; // Nistkasten: ab diesem Jahr wohnen Meisen darin
   if (g.paths) g.paths = Array.isArray(g.paths) ? g.paths.slice(0, 8).filter((q) => Array.isArray(q) && (q.length === 4 || q.length === 5)).map((q) => q.map((v, i) => fin(v, i === 4 ? -180 : -20, i === 4 ? 180 : 20, 0))) : undefined;
   const seen = {};
@@ -1242,7 +1278,7 @@ const evOfBed = (b) => {
   const seen = {}, out = [];
   b.cells.forEach((c) => c.plan.forEach((p) => {
     const id = p.k + p.a; if (seen[id]) return; seen[id] = 1; const nm = nmK(p.k);
-    if (isPerennial(p.k)) { if (p.a <= 1) { out.push([118, nm + 'blüte']); out.push([(p.hw || [p.m])[0] + 8, nm + 'ernte']); } return; } // junge Pflanzen tragen erst nächstes Jahr
+    if (isPerennial(p.k)) { if (p.a <= 1) { out.push([PERBL[p.k] ? PERBL[p.k][0] : 118, nm + (PERBL[p.k] ? ' blüht' : 'blüte')]); out.push([(p.hw || [p.m])[0] + 8, nm + (PERBL[p.k] ? ': erster Schnitt' : 'ernte')]); } return; } // junge Pflanzen tragen erst nächstes Jahr
     out.push([p.a, nm + (SOWN[p.k] ? ' gesät' : VERB[p.k] ? ' gelegt' : ' gepflanzt')]);
     if (!NOHARV[p.k]) out.push([Math.min(endOf(p) - 2, (p.hw || [p.m])[0] + 6), nm + ' reif']);
     else out.push([Math.min(endOf(p) - 2, p.m), nm + ' blüht']);
@@ -1285,11 +1321,11 @@ const genTasks = () => {
 // Licht: Sonnenstunden je Feld (Sonnenbahn, Nachbarpflanzen, Baumkrone) gegen den Lichtbedarf der Kultur.
 // Gesundheit: Krautfäule nach feucht-warmen Tagen (Tomate, Kartoffel), Schnecken nach Regen an Jungpflanzen,
 // Fruchtfolge (gleiche Familie zu früh auf demselben Feld).
-const NUP = { T: 200, b: 80, M: 60, B: 110, B2: 110, B2p: 110, K: 180, E: 120, C: 110, Z: 110, S: 90, F: 50, G: 80, P: 150, Q: 190, R: 90, L: 160, U: 140, Y: 170, D: 60, N: 120, J: 110, X: 70 };
+const NUP = { T: 200, b: 80, M: 60, B: 110, B2: 110, B2p: 110, K: 180, E: 120, C: 110, Z: 110, S: 90, F: 50, G: 80, P: 150, Q: 190, R: 90, L: 160, U: 140, Y: 170, D: 60, N: 120, J: 110, X: 70, A: 150, H: 50, V: 160, I: 170, c: 80, t: 40, s: 60, m: 100 };
 const NFIX = { B: 0.65 };
 const SPREAD = { T: 0.45, Q: 0.7, P: 0.35, K: 0.2, B: 0.25, G: 0.3, E: 0.2, L: 0.15, R: 0.2, M: 0.2, U: 0.3, Y: 0.6 };
-const KC = { T: 1.15, b: 0.9, M: 0.9, B: 1.05, K: 1.05, E: 1.0, C: 1.05, Z: 1.05, S: 1.0, F: 0.8, G: 0.9, P: 1.15, Q: 1.0, R: 0.85, L: 1.0, U: 1.0, Y: 0.95, D: 0.9, N: 1.0, J: 0.9, X: 0.9 }; // FAO-56 Tab. 12, Kc mitte
-const SLUG = { S: 1, K: 0.9, E: 0.9, b: 0.8, B: 0.7, Q: 0.7, F: 0.6, C: 0.3, T: 0.2, M: 0.3, U: 0.8, Y: 0.6, D: 0.4, N: 0.6, J: 0.5, X: 0.3 };
+const KC = { T: 1.15, b: 0.9, M: 0.9, B: 1.05, K: 1.05, E: 1.0, C: 1.05, Z: 1.05, S: 1.0, F: 0.8, G: 0.9, P: 1.15, Q: 1.0, R: 0.85, L: 1.0, U: 1.0, Y: 0.95, D: 0.9, N: 1.0, J: 0.9, X: 0.9, A: 1.0, H: 1.15, V: 1.05, I: 1.05, c: 0.9, t: 0.7, s: 0.7, m: 0.95 }; // FAO-56 Tab. 12, Kc mitte (Kräuter: Schätzung)
+const SLUG = { S: 1, K: 0.9, E: 0.9, b: 0.8, B: 0.7, Q: 0.7, F: 0.6, C: 0.3, T: 0.2, M: 0.3, U: 0.8, Y: 0.6, D: 0.4, N: 0.6, J: 0.5, X: 0.3, A: 0.5, H: 0.3, V: 0.3, I: 0.4, c: 0.1, t: 0, s: 0.1, m: 0.2 };
 // Arbeiten für den Winter, die nur Regentonne und Übergang ins nächste Jahr betreffen (siehe unten)
 const WINTER_ACTS = ['cover', 'empty', 'mend'];
 const NSTART = 75, CELLA = CELL * CELL, TANK1 = 300, ROOF = 9, Y0 = 2026;
@@ -1354,7 +1390,7 @@ const sunSamples = (d) => {
   const o = []; for (let h = 4.5; h <= 21.75; h += 0.5) { const q = sunAt(d, h); if (q.el < 0.09) continue; o.push([-Math.sin(q.az), Math.cos(q.az), Math.sin(q.az) * Math.cos(q.el), Math.sin(q.el), -Math.cos(q.az) * Math.cos(q.el), Math.tan(q.el)]); }
   return (sunCache[key] = o);
 };
-const HF0 = { T: 0.68, P: 0.3, Q: 0.16, L: 0.3, G: 0.24, M: 0.22, R: 0.1, U: 0.68, Y: 0.35, X: 0.4 };
+const HF0 = { T: 0.68, P: 0.3, Q: 0.16, L: 0.3, G: 0.24, M: 0.22, R: 0.1, U: 0.68, Y: 0.35, X: 0.4, A: 0.35, H: 0.55, V: 0.25, I: 0.45, c: 0.25, t: 0.15, s: 0.35, m: 0.35 };
 const sizeAt = (c, d) => { const p = phaseOf(c, d); if (!p) return [0, 0]; const g = SS(p.a, p.m, d), sc = p.s0 + (p.s1 - p.s0) * g; return [(HF0[p.k] || 0.18) * sc, p.k === 'T' ? 1 + (sc - 1) * 0.5 : sc]; };
 // Baumkronen als Kugeln je Lichttag: Mitte, Radius mit Laub (kahl wirft der Baum im Modell keinen Schatten)
 let tlC = [-1, null];
@@ -1366,7 +1402,7 @@ const bedLight = (b, part) => {
   const TLs = treeLights(), sig = (part ? 'p' + [...part.near].map((c) => c.k).join('.') + '|' : '') + b.id + '|' + b.x + ',' + b.z + '|' + TLs.sig + '|' + hedgeSig() + '|' + LAT + '|' + b.cells.map((c) => c.plan.map((p) => p.k + p.a + (p.stop || '') + '/' + p.m + '/' + p.e).join(',')).join(';');
   if (lightCache[sig]) return lightCache[sig];
   const n = b.cells.length, samp = LDAYS.map((d) => {
-    const sz = b.cells.map((c) => sizeAt(c, d)), sun = sunSamples(d), TL = TLs.by[d], HS = hedgeAt(st.year, d);
+    const sz = b.cells.map((c) => sizeAt(c, d)), sun = sunSamples(d), TL = TLs.by[d], HS = shadeAt(st.year, d);
     return b.cells.map((c, q) => {
       if (part && !part.near.has(c)) return null;
       if (!sun.length) return 1; let lit = 0;
@@ -1386,10 +1422,10 @@ const bedLight = (b, part) => {
 const lightStress = (k, rl) => (rl >= 0.75 ? 1 : 1 - (LD[k] || 0.6) * (0.75 - rl) / 0.75 * 0.8);
 // Entwicklung nach Wärmesumme: Basistemperatur je Kultur, Bezug ist das Normaljahr in Ulm.
 // Wärmere Orte und Jahre bringen Reife und Ernte früher, kühle später. Herbstfrost beendet frostempfindliche Kulturen.
-const BT = { T: 8, b: 9, Q: 8, B: 7, P: 6, M: 6, E: 5, K: 5, R: 5, S: 4, C: 4, Z: 4, L: 4, G: 4, F: 3, U: 10, Y: 9, D: 4, N: 3, J: 4, X: 5 };
-const FROSTK = { T: 1, b: 1, Q: 1, B: 1, P: 0.7, M: 0.4, G: 0.3, E: 0.2, U: 1, Y: 1, X: 0.3, D: 0.1 };
+const BT = { T: 8, b: 9, Q: 8, B: 7, P: 6, M: 6, E: 5, K: 5, R: 5, S: 4, C: 4, Z: 4, L: 4, G: 4, F: 3, U: 10, Y: 9, D: 4, N: 3, J: 4, X: 5, A: 5, H: 4, V: 5, I: 10, c: 4, t: 5, s: 5, m: 5 };
+const FROSTK = { T: 1, b: 1, Q: 1, B: 1, P: 0.7, M: 0.4, G: 0.3, E: 0.2, U: 1, Y: 1, X: 0.3, D: 0.1, A: 0.1, H: 0.05, V: 0.2, I: 1 };
 const age0 = (p, d) => d - p.a;
-const EMERGE = { P: 24, B: 9, G: 10, M: 10, D: 5, N: 10, J: 25, X: 14 }; // Tage bis zum Auflaufen: vorher schützt der Boden vor Frost
+const EMERGE = { P: 24, B: 9, G: 10, M: 10, D: 5, N: 10, J: 25, X: 14, A: 12, H: 12, V: 12 }; // Tage bis zum Auflaufen: vorher schützt der Boden vor Frost
 // Bezug: Tagesmittel im Normaljahr des Modellwetters in Ulm (zwölf Jahre, über drei Wochen geglättet), wie bei den Obstbäumen.
 // So reift in Ulm im Mittel alles zum Kalendertermin; andere Orte und Jahre weichen nur um ihren echten Unterschied ab.
 let TREF = null;
@@ -1421,9 +1457,9 @@ const pheno = (c) => {
 };
 // Hauptrechnung. o.dry: nur Ertragsfaktoren zurück; o.bed: nur dieses Beet (Beete sind bis auf die Regentonne unabhängig)
 // Blattläuse: Anfälligkeit je Kultur (Schwarze Bohnenlaus, Mehlige Kohlblattlaus, Salatblattlaus …)
-const APH = { B: 1, K: 0.8, S: 0.7, E: 0.5, Q: 0.4, P: 0.4, T: 0.3, b: 0.3, F: 0.2, U: 0.4, Y: 0.3, N: 0.5, D: 0.2, J: 0.4, X: 0.3 };
+const APH = { B: 1, K: 0.8, S: 0.7, E: 0.5, Q: 0.4, P: 0.4, T: 0.3, b: 0.3, F: 0.2, U: 0.4, Y: 0.3, N: 0.5, D: 0.2, J: 0.4, X: 0.3, A: 0.4, H: 0.6, V: 0.3, I: 0.5, c: 0.05, t: 0, s: 0.05, m: 0.2 };
 // Blüten für Nützlinge (Schwebfliegen, Marienkäfer, Florfliegen): Ringelblume, Phacelia, blühendes Basilikum
-const insectary = (p, d) => (p.k === 'X' && bloomX(p, d)) || (p.k === 'M' && d > p.a + 40) || (p.k === 'G' && d > p.m - 12) || (p.k === 'b' && d > p.m - 5);
+const insectary = (p, d) => (PERBL[p.k] && d >= PERBL[p.k][0] && d < PERBL[p.k][1]) || (p.k === 'X' && bloomX(p, d)) || (p.k === 'M' && d > p.a + 40) || (p.k === 'G' && d > p.m - 12) || (p.k === 'b' && d > p.m - 5);
 // ---------- Tiere mit Wirkung ----------
 // Nachbarskatze: Besuche aus einem eigenen Zufallsstrom je Jahr und Ort (wie das Wetter, unabhängig von Spiel und Ansicht),
 // an trockenen Tagen, im Sommerhalbjahr öfter. Offene, lockere Erde lädt zum Scharren ein: frisch gesäte Felder
@@ -1467,7 +1503,7 @@ const flyDay = (d) => (WX.rain[d] >= 4 ? 0.15 : cl01((WX.tmax[d] - 8) / 8));
 // ---------- Komposthaufen ----------
 // Liter Erntereste je Pflanze, Küchenabfälle (~220 l im Jahr), Herbstlaub vom Apfelbaum. Rotte je nach Temperatur (Q10 = 2),
 // bei 10 °C etwa 0,5 % am Tag: aus Frischmaterial wird nach 6–12 Monaten reifer Kompost mit halbem Volumen.
-const RES = { T: 8, Q: 10, P: 2, B: 2, K: 1.5, E: 1, S: 0.8, C: 0.5, Z: 0.3, M: 2, b: 0.5, F: 0.2, L: 0.5, U: 4, Y: 6, D: 0.3, N: 0.5, J: 0.5, X: 0.5 };
+const RES = { T: 8, Q: 10, P: 2, B: 2, K: 1.5, E: 1, S: 0.8, C: 0.5, Z: 0.3, M: 2, b: 0.5, F: 0.2, L: 0.5, U: 4, Y: 6, D: 0.3, N: 0.5, J: 0.5, X: 0.5, A: 1.5, H: 1, V: 0.8, I: 2, c: 0.2, t: 0.1, s: 0.3, m: 0.4 };
 const heapSim = () => {
   const h0 = st.heap0 && st.heap0[0] === st.year ? st.heap0 : [st.year, 160, 90], R = new Float32Array(368), M = new Float32Array(368), res = new Float32Array(368), use = {};
   GARD.trees.forEach((t) => { const r = TSIM[t.id]; if (!r) return; const k = 110 * Math.pow(r.geo.R[250] / 1.1, 2); for (let d = 251; d <= 366; d++) res[d] += k * Math.max(0, r.leaf[d - 1] - r.leaf[d]); }); // Herbstlaub
@@ -1518,6 +1554,7 @@ const runSim = (o) => {
   const give = (b, mm) => { let add = 0; b.cells.forEach((c) => { const q = idx.get(c); if (q == null) return; W[q] += mm; add += mm * CELLA; }); const ft = Math.min(tank, add); tank -= ft; fromSum += ft; tapSum += add - ft; };
   const hosts = beds.map((b) => [b.cells.some((c) => c.plan.some((p) => p.k === 'T')), b.cells.some((c) => c.plan.some((p) => p.k === 'P'))]);
   const slugOff = {}, digs = catDigs(), dug = new Set(digs.map((e) => e.k + '|' + e.d)), ddigs = dogDigs(), ddug = new Set(ddigs.map((e) => e.k + '|' + e.d)), tits = titsOn();
+  const dmarks = dogMarks(), dmark = new Map(dmarks.map((e) => [e.k + '|' + e.d, e]));
   const bix = new Map(beds.map((b, i) => [b, i])), apN = beds.map(() => 0), ldN = beds.map(() => 0.02), apS = beds.map(() => new Float32Array(368)), ldS = beds.map(() => new Float32Array(368));
   let polA = 0;
   for (let d = NSTART; d <= 366; d++) {
@@ -1579,7 +1616,7 @@ const runSim = (o) => {
         const spr = SPREAD[k] != null ? SPREAD[k] : 0.12; let capN = N[q]; const nbq = NB[q]; for (let t = 0; t < nbq.length; t++) capN += spr / nbq[t][1] * N[nbq[t][0]];
         const take = Math.min(dd, capN * 0.06 * (0.5 + 0.5 * sw));
         if (capN > 0) { N[q] -= take * N[q] / capN; for (let t = 0; t < nbq.length; t++) { const r = nbq[t][0]; N[r] -= take * spr / nbq[t][1] * N[r] / capN; } }
-        sN = k === 'B' ? 1 : take / dd;
+        sN = LEGUM[k] ? 1 : take / dd;
       }
       const rl = LT.get(c)[d], sL = lightStress(k, rl);
       // Krautfäule
@@ -1597,10 +1634,11 @@ const runSim = (o) => {
       // die Katze hat die frische Saat aufgescharrt
       if (SOWN[k] && age < CATSEED && dug.has(c.k + '|' + d)) dmg[q] = Math.min(1, dmg[q] + 0.3);
       if (ddug.has(c.k + '|' + d)) dmg[q] = Math.min(1, dmg[q] + 0.4); // der Hund gräbt die Pflanze halb aus
+      const mk1 = dmark.get(c.k + '|' + d); if (mk1) { const rin = (WX.rain[d] >= 5 || WX.rain[Math.min(366, d + 1)] >= 5) ? 'Regen' : (wat[d] || []).concat(wat[d + 1] || []).some((e) => e.b === b.id) ? 'abgespült' : ''; mk1.rin = rin; if (!rin) dmg[q] = Math.min(1, dmg[q] + 0.12); }
       if (!dry) { nst[q][d] = sN; wst[q][d] = sw; ls[q][d] = sL; hs[q][d] = sev[q]; sd[q][d] = dmg[q]; }
       const A = pa[q][pi];
       if (d < p.m + 10) { const w = gr + 0.002; if (APH[k]) A.ap = (A.ap || 0) + w * APH[k] * apN[bix.get(b)]; A.w += w; A.s += w * sN * sw; A.sn += w * sN; A.sw += w * sw; A.l += w * sL; A.lw += w; vs[q] += w * sN * sw * sL; vw[q] += w; }
-      if (POLL[k] && pollWin(p, d)) { A.pw = (A.pw || 0) + 1; A.po = (A.po || 0) + 1 - Math.exp(-3 * polA); }
+      if (POLL[k] && pollWin(p, d)) { A.pw = (A.pw || 0) + 1; A.po = (A.po || 0) + (1 - Math.exp(-3 * polA)) * (1 - NIGHTP * mothLoss(d)); }
       const [h0, h1] = p.hw || [p.m, p.e]; if (d >= h0 && d <= h1) { A.h += 1 - (k === 'P' ? 0.45 : 0.85) * sev[q]; A.hw++; }
       A.est = 1 - 0.9 * dmg[q];
       if (!dry) vig[q][d] = vw[q] > 0 ? (vs[q] / vw[q]) * (1 - 0.6 * dmg[q]) : 1;
@@ -1608,7 +1646,7 @@ const runSim = (o) => {
     for (let q = 0; q < n; q++) { const cap = list[q].b.wc; if (W[q] > cap) { const ex = W[q] - cap; W[q] = cap; N[q] -= N[q] * Math.min(0.6, ex * 0.01); } }
     list.forEach((c) => c.plan.forEach((p) => {
       if (d !== endOf(p)) return; const q = idx.get(c);
-      if (p.k === 'B') { N[q] += 2.5; NB[q].forEach((r) => { N[r[0]] += 0.5; }); }
+      if (LEGUM[p.k]) { N[q] += p.k === 'H' ? 2 : 2.5; NB[q].forEach((r) => { N[r[0]] += 0.5; }); }
       if (p.k === 'G') N[q] += 1.5;
     }));
     if (!dry) { for (let q = 0; q < n; q++) { ns[q][d] = N[q]; ws[q][d] = W[q]; } tankA[d] = tank; capA[d] = capAt(d); tapA[d] = tapSum; fromA[d] = fromSum; kpA[d] = kp; spA[d] = sp; }
@@ -1628,7 +1666,7 @@ const runSim = (o) => {
   });
   if (o.bed == null) {
     for (let d = 0; d < NSTART; d++) { tankA[d] = Math.min(160, capAt(NSTART)); capA[d] = capAt(NSTART); }
-    SIM = { tank: tankA, cap: capA, crack: crackNew, tap: tapA, from: fromA, kp: kpA, sp: spA, nEnd: list.map((c, q) => N[q]), heap: heapSim(), cat: digs, dog: ddigs, pond: pondSim() };
+    SIM = { tank: tankA, cap: capA, crack: crackNew, tap: tapA, from: fromA, kp: kpA, sp: spA, nEnd: list.map((c, q) => N[q]), heap: heapSim(), cat: digs, dog: ddigs, mark: dmarks, pond: pondSim() };
   }
   simVer++;
   return yf;
@@ -1638,7 +1676,7 @@ const runSim = (o) => {
 // Eine große Pflanze bekommt ihr eigenes Feld und teilt sich die freien Nachbarfelder mit anderen großen Pflanzen;
 // niedrige Unterpflanzung lässt ihr gut die Hälfte, der Beetrand (Überhang über den Weg) die Hälfte.
 const SPC = { T: 4, Q: 9, P: 2, U: 2, Y: 9 }, SPCT = { T: '60 × 60 cm', Q: '90 × 90 cm', P: '30 × 60 cm', U: '30 × 60 cm am Rankgitter', Y: '90 × 90 cm' };
-const LOWK = { b: 1, S: 1, F: 1, C: 1, Z: 1, E: 1, K: 1, R: 1, L: 1, D: 1, N: 1, J: 1 };
+const LOWK = { b: 1, S: 1, F: 1, C: 1, Z: 1, E: 1, K: 1, R: 1, L: 1, D: 1, N: 1, J: 1, V: 1, c: 1, t: 1 };
 const cellAt = (b, i, j) => (i < 0 || j < 0 || i >= b.nx || j >= b.nz ? null : b.cells[j * b.nx + i]);
 const bigAt = (b, i, j, d) => { let m = 0; for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) { const o = cellAt(b, i + di, j + dj); if (!o) continue; const q = phaseOf(o, d); if (q && SPC[q.k]) m++; } return m; };
 const roomOf = (c, p) => {
@@ -1667,6 +1705,8 @@ const wCol = (f) => (f < 0.5 ? lerpC('#efe1c6', '#9cc4d8', f / 0.5) : lerpC('#9c
 const hCol = (v) => (v < 0.02 ? '#cfe0b8' : v < 0.3 ? lerpC('#e8d58a', '#d08a3c', v / 0.3) : lerpC('#d08a3c', '#7a3b22', (v - 0.3) / 0.6));
 const NPALE = { leaf: '#a8c27c', leaf2: '#8dab66', leaf3: '#dbe6a8', leaf4: '#a9b88f' };
 const DRYPAL = { leaf: '#93a37e', leaf2: '#7b8c68', leaf3: '#c4caa2', leaf4: '#9aa38f', stem: '#6f7c58' };
+// braune Blattspitzen nach Hundeurin: nur die hellen Spitzen und Ränder färben sich
+const PEEPAL = { leaf3: '#b48a4e', leaf4: '#a07c4a' };
 const BLIGHT = { leaf: '#7f8a4c', leaf2: '#6b6a3a', leaf3: '#a99a5a', leaf4: '#8a7b4a', stem: '#6a5a3a' };
 const mainPi = (c) => { let bi = 0, bv = -1; c.plan.forEach((p, i) => { const v = (YLD[p.k] || 0) * (p.e - p.a); if (v > bv) { bv = v; bi = i; } }); return bi; };
 // Mischkultur: symmetrische Paare, Bewertung und Beleglage
@@ -1680,9 +1720,15 @@ const COMPAT = [
   ['D', 'C', 1, 'plausibel', 'Radieschen markieren die Möhrenreihe'], ['D', 'S', 1, 'Überlieferung', ''], ['D', 'K', -1, 'belegt', 'Kreuzblütler teilen Kohlhernie und Erdflöhe'], ['D', 'B', 1, 'Überlieferung', ''],
   ['N', 'K', 1, 'Überlieferung', ''], ['N', 'D', 1, 'Überlieferung', ''], ['N', 'B', 1, 'Überlieferung', ''],
   ['J', 'T', 1, 'Überlieferung', ''], ['J', 'C', -1, 'plausibel', 'beide Doldenblütler: Möhrenfliege'], ['J', 'S', -1, 'Überlieferung', ''],
-  ['X', 'C', 1, 'Überlieferung', ''], ['X', 'K', 1, 'Überlieferung', '']
+  ['X', 'C', 1, 'Überlieferung', ''], ['X', 'K', 1, 'Überlieferung', ''],
+  ['A', 'N', -1, 'plausibel', 'beide Fuchsschwanzgewächse'], ['A', 'V', -1, 'plausibel', 'beide Fuchsschwanzgewächse'], ['A', 'K', 1, 'Überlieferung', ''], ['A', 'D', 1, 'Überlieferung', ''], ['A', 'B', 1, 'Überlieferung', ''],
+  ['H', 'C', 1, 'Überlieferung', ''], ['H', 'S', 1, 'Überlieferung', ''], ['H', 'K', 1, 'Überlieferung', ''], ['H', 'D', 1, 'Überlieferung', ''], ['H', 'Z', -1, 'Überlieferung', ''], ['H', 'L', -1, 'Überlieferung', ''], ['H', 'B', -1, 'plausibel', 'beide Hülsenfrüchte'],
+  ['V', 'Z', 1, 'Überlieferung', ''], ['V', 'K', 1, 'Überlieferung', ''], ['V', 'S', 1, 'Überlieferung', ''], ['V', 'N', -1, 'plausibel', 'beide Fuchsschwanzgewächse'],
+  ['I', 'P', -1, 'plausibel', 'Nachtschattengewächse teilen Krankheiten'], ['I', 'b', 1, 'Überlieferung', ''], ['I', 'Q', -1, 'plausibel', 'Kürbis überwuchert'],
+  ['c', 'C', 1, 'Überlieferung', 'Schnittlauch gegen Möhrenfliege'], ['c', 'R', 1, 'Überlieferung', ''], ['c', 'T', 1, 'Überlieferung', ''], ['c', 'B', -1, 'Überlieferung', ''], ['c', 'H', -1, 'Überlieferung', ''],
+  ['t', 'K', 1, 'Überlieferung', 'Duft soll Kohlweißlinge verwirren'], ['s', 'K', 1, 'Überlieferung', ''], ['s', 'C', 1, 'Überlieferung', '']
 ];
-const compat = (x, y) => { if (x === '.' || y === '.') return null; if (x === 'M' || y === 'M') return [1, 'plausibel', 'Ringelblume lockt Nützlinge an']; const e = COMPAT.find((q) => (q[0] === x && q[1] === y) || (q[0] === y && q[1] === x)); return e ? [e[2], e[3], e[4]] : null; };
+const compat = (x, y) => { if (x === '.' || y === '.') return null; if ((x === 'm') !== (y === 'm')) return [-1, 'belegt', 'Minze wuchert mit Ausläufern hinüber']; if (x === 'M' || y === 'M') return [1, 'plausibel', 'Ringelblume lockt Nützlinge an']; const e = COMPAT.find((q) => (q[0] === x && q[1] === y) || (q[0] === y && q[1] === x)); return e ? [e[2], e[3], e[4]] : null; };
 // ---------- Schäden und Gegenmaßnahmen (Roadmap Phase 4) ----------
 // Alles, was hier steht, rechnet die Simulation; das Bild zeigt es nur (66-getier.js, 67-hund.js, 85c-vogelscheuche.js).
 // Es gibt keine Minuspunkte, aber zu jedem Schaden eine Gegenmaßnahme.
@@ -1709,7 +1755,17 @@ const dogDays = () => {
   const dig = [], pee = [], big = { klein: 0.6, mittel: 1, gross: 1.4 }[GARD.dog.size] || 1;
   for (let d = 100 + Math.floor(r() * 14); d <= 270; d += 16 + Math.floor(r() * 12)) dig.push({ d, pick: r() });
   for (let d = 80 + Math.floor(r() * 6); d <= 300; d += 5 + Math.floor(r() * 6)) pee.push({ d, x: r(), z: r(), s: big * (0.7 + 0.6 * r()) });
-  return (WX._dog = { k: GARD.dog.size + '|' + (GARD.dogCorner ? 1 : 0), dig, pee });
+  // ab und zu markiert er eine Pflanze am Beetrand (nach den Flecken gezogen, damit Graben und Flecken gleich bleiben)
+  const mark = []; for (let d = 110 + Math.floor(r() * 10); d <= 265; d += 20 + Math.floor(r() * 14)) mark.push({ d, pick: r() });
+  return (WX._dog = { k: GARD.dog.size + '|' + (GARD.dogCorner ? 1 : 0), dig, pee, mark });
+};
+// Braune Spitzen: Hundeurin enthält viel Harnstoff und Salz, auf Blättern und im Wurzelraum verbrennt er die Spitzen
+// (Größenordnung: ein Teil der Blattmasse, keine ganze Pflanze). Gleich mit der Gießkanne abspülen oder kräftiger Regen
+// am selben oder nächsten Tag verdünnt ihn, dann bleibt nichts. Nur Pflanzen am Beetrand, die er im Vorbeigehen erreicht.
+const edgeCell = (c) => Math.abs(c.x - c.b.x) > c.b.w / 2 - 0.32 || Math.abs(c.z - c.b.z) > c.b.d / 2 - 0.32;
+const dogMarks = () => {
+  if (!dogOn()) return [];
+  return dogDays().mark.map((e) => { const cand = cells.filter((c) => phaseOf(c, e.d) && !c.b.twigs && edgeCell(c) && (HF0[phaseOf(c, e.d).k] || 0) >= 0.12); if (!cand.length) return null; const c = cand[Math.floor(e.pick * cand.length)]; return { d: e.d, k: c.k, b: c.b.id, ck: phaseOf(c, e.d).k }; }).filter(Boolean);
 };
 // Wo der Hund an diesem Tag gräbt: ein Feld mit Pflanze (frisch gelockerte Erde riecht spannend), sonst nichts
 const dogDigs = () => {
@@ -1767,7 +1823,7 @@ const pondSim = () => {
 // im Süden den ganzen Tag; im Norden nur früh und spät im Sommer. Heckenbrüter und Beerenfresser kommen öfter als Gäste.
 const HEDGE = {
   wild: { n: 'Wildhecke', h0: 0.8, rate: 0.5, max: 3.0, cut: 2.0, cutW: true, leaf: [105, 300], bloom: [110, 140], berry: [245, 320], winter: 0,
-    t: 'Weißdorn, Hundsrose, Schlehe, Holunder und Hasel. Blüht im Frühjahr für Wildbienen, im Herbst hängen Beeren für Vögel. Wird nur im Winter ausgelichtet.' },
+    t: 'Weißdorn, Hundsrose, Schlehe, Holunder und Hasel. Blüht im Frühjahr für Wildbienen, im Herbst hängen Beeren für Vögel. Wird nur im Winter ausgelichtet. Im Laub darunter überwintert gern ein Igel.' },
   hainbuche: { n: 'Hainbuchenhecke', h0: 0.8, rate: 0.45, max: 3.5, cut: 1.8, leaf: [110, 295], winter: 0.7,
     t: 'Dicht und schnittverträglich. Das braune Laub bleibt bis zum Frühjahr hängen, so ist die Hecke auch im Winter Sichtschutz und Unterschlupf.' },
   liguster: { n: 'Ligusterhecke', h0: 0.6, rate: 0.4, max: 3.0, cut: 1.6, leaf: [100, 330], bloom: [165, 195], berry: [260, 350], winter: 0.5,
@@ -1813,7 +1869,13 @@ const hedgeHit = (HS, px, py, pz, ex, ey, ez) => {
   }
   return false;
 };
-const hedgeSig = () => (GARD.hedges || []).map((H) => H.s + H.k + ':' + LDAYS.map((d) => (hedgeH(H, st.year, d) * (hedgeLeaf(H, d) > 0.4 ? 1 : 0)).toFixed(1)).join(',')).join(';');
+// Der Schuppen wirft auch Schatten: im Lichtmodell als vier Wände in Traufhöhe plus halbe Dachhöhe (Maße wie im Bild)
+const shedWalls = (px, pz) => { const s = GARD.shed; if (!s) return []; const S = shedDim(), cx = px != null ? px : s.x, cz = pz != null ? pz : s.z, x0 = cx - S.w / 2, x1 = cx + S.w / 2, z0 = cz - S.d / 2, z1 = cz + S.d / 2, h = S.h + 0.2; return [[x0, z0, x1, z0, h], [x0, z1, x1, z1, h], [x0, z0, x0, z1, h], [x1, z0, x1, z1, h]]; };
+const shadeAt = (y, d) => hedgeAt(y, d).concat(shedWalls());
+// Igel: überwintert im Laubhaufen oder im Laub unter einer Wildhecke, die mindestens ein Jahr steht und 1 m hoch ist (Laub am Boden)
+const hogHedge = () => (GARD.hedges || []).find((H) => H.k === 'wild' && st.year > H.y && hedgeH(H, st.year, 180) >= 1) || null;
+const hogHome = () => { if (GARD.pile) return { k: 'pile', x: GARD.heap.x + 0.75, z: GARD.heap.z + 0.05, t: 'im Laubhaufen' }; const H = hogHedge(); if (!H) return null; const g = hedgeSeg(H.s), L = GARD.lawn, mx = (g.ax + g.bx) / 2, mz = (g.az + g.bz) / 2; return { k: 'hedge', x: mx + (g.dir === 'z' ? (mx < 0 ? 0.75 : -0.75) : 0), z: mz + (g.dir === 'x' ? (mz < -0.2 ? 0.75 : -0.75) : 0), t: 'unter der Wildhecke' }; };
+const hedgeSig = () => (GARD.shed ? 'S' + GARD.shed.x + ',' + GARD.shed.z + shedDim().w + '|' : '') + (GARD.hedges || []).map((H) => H.s + H.k + ':' + LDAYS.map((d) => (hedgeH(H, st.year, d) * (hedgeLeaf(H, d) > 0.4 ? 1 : 0)).toFixed(1)).join(',')).join(';');
 // Vögel: Hecken bieten Nistplätze, Beeren im Herbst ziehen Drosseln, Stare, Gimpel und Grasmücken an
 const HEDGEBIRD = ['moench', 'gimpel', 'gruenfink', 'rotk', 'buchfink', 'stieglitz'], BERRYBIRD = ['star', 'moench', 'gimpel', 'amsel'];
 const hedgeBirds = (k, d) => {
@@ -1844,7 +1906,12 @@ const bathSeason = (d) => d >= 121 && d <= 273;
 // Triebwachstum nach Unterlage, Alter, Schnitt und Wasser; Schorf nach Blattnässe (Mills); Wickler nach Wärmesumme;
 // Monilia; Veredlungen. Am Jahresende wird der Endzustand zum neuen Startzustand.
 let TACTS = (HOT.tacts || []).slice();
-const TACT_T = ['cut', 'thin', 'waterT', 'fleeceT', 'band', 'fall', 'rake', 'mumien', 'graft', 'reiser', 'monilia', 'disc', 'mulchT', 'netT'];
+const TACT_T = ['cut', 'thin', 'waterT', 'fleeceT', 'band', 'fall', 'rake', 'mumien', 'graft', 'reiser', 'monilia', 'disc', 'mulchT', 'netT', 'leim'];
+// Blattläuse an den Trieben im Frühjahr (Mehlige Apfelblattlaus, Schwarze Kirschenlaus, Pflaumenläuse). Ameisen melken sie und
+// vertreiben Marienkäfer und Florfliegen; ein Leimring am Stamm hält die Ameisen unten. Danach fressen Meisen, Marienkäfer und
+// Schwebfliegenlarven die Kolonien ab, im Juli wandern die Läuse ab. Anteil befallener Triebspitzen 0–1.
+const LAUSK = { apfel: 1, kirsche: 1, zwetschge: 0.8, birne: 0.6 };
+const leimOnEv = (ev, pev, d) => ev.some((e) => e.t === 'leim' && e.d <= d) || (pev || []).some((e) => e.t === 'leim' && e.d >= 270);
 // Vogelfraß an Kirschen (41-schaeden.js): Netz über die Krone ab dem Färben der Früchte, Vogelscheuche in der Nähe
 const netTOn = (ev, d) => ev.some((e) => e.t === 'netT' && e.d <= d);
 const birdTree = (t, ev, h0, h1) => { const k = BIRDTREE[t.art]; if (!k) return 0; let s = 0, n = 0; for (let d = Math.floor(h0); d <= h1; d += 2) { s += birdLoss(k, t.x, t.z, netTOn(ev, d), d); n++; } return n ? s / n : 0; };
@@ -1898,7 +1965,7 @@ const graftWin = (k, bb) => (k === 'kop' ? [60, Math.max(70, bb + 8)] : k === 'r
 const treeYear = (t, o) => {
   const sp = OBST[t.art], ul = ulOf(t.art, t.ul), y = o.y, wx = o.wx, wxp = o.wxp, ev = o.ev || [], s0 = o.s || t.s, G = s0.G.map((g) => Object.assign({}, g)), age = s0.age;
   const comp = t.art === 'birne' && ul.id === 'quitte' && G.some((g) => sortOf(t.art, g.v).q === false) ? 0.7 : 1; // unverträglich ohne Zwischenveredlung
-  const R = { id: t.id, y, leaf: new Float32Array(368), geo: { R: new Float32Array(368), H: new Float32Array(368), cy: new Float32Array(368), r: new Float32Array(368) }, ws: new Float32Array(368), scab: new Float32Array(368), snaps: [], notes: [], graft: [], infect: [], frost: [] };
+  const R = { id: t.id, y, leaf: new Float32Array(368), geo: { R: new Float32Array(368), H: new Float32Array(368), cy: new Float32Array(368), r: new Float32Array(368) }, ws: new Float32Array(368), scab: new Float32Array(368), snaps: [], notes: [], graft: [], infect: [], frost: [], laus: new Float32Array(368) };
   // Kältesumme ab 1. November des Vorjahrs, danach Wärmesumme (Basis 4,5 °C)
   let ch = 0; for (let d = 305; d <= 365; d++) ch += chillH(wxp.tmin[d], wxp.tmax[d]);
   let chillDay = 0; const gc = new Float32Array(368); let gs = 0;
@@ -1926,7 +1993,8 @@ const treeYear = (t, o) => {
   let wsF = 0, wsFn = 0, wsG = 0, wsGn = 0, lightJJ = 0, lightJJn = 0, gAcc = 0, gAccN = 0;
   const pol = G.map((g, i) => { const v = sorts[i]; if (v.sf >= 1) return 1; const donor = (o.donors || []).some((q) => q.art === t.art && q.v !== v.id && q.pl === 2 && Math.abs(q.b - B[i]) <= 6 && q.alive); return v.sf + (1 - v.sf) * (donor ? 1 : sp.neigh); });
   R.donor = G.map((g, i) => (o.donors || []).filter((q) => q.art === t.art && q.v !== sorts[i].id && q.pl === 2 && Math.abs(q.b - B[i]) <= 6 && q.alive).map((q) => q.v));
-  const thr = GARD.hotel ? 11 : 13;
+  const thr = GARD.hotel ? 11 : 13, lk = LAUSK[t.art] || 0;
+  let laus = 0, lausS = 0, lausN = 0, lausMax = 0, antDays = 0;
   for (let d = 1; d <= 366; d++) {
     const tn = wx.tmin[d], tx = wx.tmax[d], tm = (tn + tx) / 2, rain = wx.rain[d], sm = season3(d, bb);
     // Eingriffe dieses Tages
@@ -2004,10 +2072,18 @@ const treeYear = (t, o) => {
     // Wickler: Eiablage und Larven nach Wärmesumme (Basis 10 °C), zweite Generation nur in warmen Jahren
     gdd10 += Math.max(0, tm - 10);
     if (sp.wick) { const P = s0.pop * sp.wf * (titsOn() ? 0.8 : 1); if (gdd10 >= 230 && gdd10 <= 520) wdmg += P * 0.12 / 290 * Math.max(0, tm - 10); if (d <= 245 && gdd10 >= 850 && gdd10 <= 1100) wdmg += P * 0.10 / 250 * Math.max(0, tm - 10) * (band ? 0.7 : 1); }
+    // Blattläuse: wachsen an warmen Tagen, mit Ameisen schneller und kaum gefressen; ab Juli verhärten die Triebe, die Läuse wandern ab
+    if (lk && d === bb + 10) laus = 0.03 * lk;
+    if (laus > 0 && d > bb + 10 && d <= 215) {
+      const ant = tm > 10 && !leimOnEv(ev, o.prevEv, d); if (ant) antDays++;
+      const gr = (tm > 11 ? Math.min(0.13, 0.016 * (tm - 11)) : 0) * (ant ? 1.6 : 1) * (d > 168 ? 0.3 : 1);
+      const pr = (0.012 + (titsOn() ? 0.012 : 0) + (GARD.hotel ? 0.006 : 0) + (d >= 140 ? 0.025 : 0.004) + (d >= 172 ? 0.04 : 0)) * (ant ? 0.45 : 1);
+      laus = Math.max(0.002, Math.min(1, laus + laus * gr * (1 - laus) - pr * laus)); R.laus[d] = laus; lausS += laus; lausN++; lausMax = Math.max(lausMax, laus);
+    }
     // Triebwachstum vom Austrieb bis Ende Juli
     if (d > bb && d <= 210) {
       const dg = SS(bb, 210, d) - SS(bb, 210, d - 1), Lr = F.reduce((a, v, i) => a + v * grpW(G[i], i), 0) / Math.max(0.01, G.reduce((a, g, i) => a + grpW(g, i), 0));
-      const ageF = age < 4 ? 1.25 : Math.max(0.55, 1.25 - 0.035 * (age - 4)), vig = ul.vig * ageF * comp * (1 + 0.9 * Math.max(-0.4, stim)) * (0.4 + 0.6 * wsd) * (1 - 0.3 * Math.min(1.5, Lr));
+      const ageF = age < 4 ? 1.25 : Math.max(0.55, 1.25 - 0.035 * (age - 4)), vig = ul.vig * ageF * comp * (1 + 0.9 * Math.max(-0.4, stim)) * (0.4 + 0.6 * wsd) * (1 - 0.3 * Math.min(1.5, Lr)) * (1 - 0.5 * laus);
       const cg = crownOf(G, stem);
       G.forEach((g, i) => {
         if (g.L <= 0.02) return; const a = g.a * Math.PI / 180, space = i === 0 ? 1 - Math.min(0.95, cg.H / ul.H) : 1 - Math.min(0.95, g.L * Math.sin(a) / ul.R);
@@ -2023,15 +2099,16 @@ const treeYear = (t, o) => {
   // Ernte je Astgruppe
   const wf = wsFn ? wsF / wsFn : 1, li = lightJJn ? lightJJ / lightJJn : lightInOf(G), W2 = Math.min(0.6, wdmg);
   const wsum = G.reduce((a, g, i) => a + grpW(g, i), 0) || 1, geoB = { R: R.geo.R[bMain] || geo0.R }, capB = sp.ykg * Math.PI * Math.pow(Math.max(geo0.R, Math.min(geoB.R, geo0.R + 0.15)), 2) * comp;
+  const lausM = lausN ? lausS / lausN : 0;
   const monF = sp.mon === 'frucht' ? Math.min(0.5, (0.03 + 0.5 * W2) * (t.art === 'zwetschge' ? 1 : 0.5) * (mum ? 0.6 : 1)) : 0;
   R.grp = G.map((g, i) => {
     const v = sorts[i], sh = grpW(s0.G[i], i) / Math.max(0.01, s0.G.reduce((a, q, j) => a + grpW(q, j), 0)), Lr = F[i];
     const mf = Math.max(0.6, Math.min(1.25, 1 / (1 + sp.sizeK * (Lr - 0.8)))) * (0.7 + 0.3 * wf) * (0.88 + 0.12 * li), Sf = Math.min(0.9, 1.1 * S[i]);
     const h0 = Math.min(345, B[i] + v.h), h1 = Math.min(360, h0 + v.hl), bird = birdTree(t, ev, h0, h1);
-    const usable = (1 - 0.45 * Sf) * (1 - 0.8 * W2) * (1 - monF) * (1 - bird), kgv = capB * sh * Lr * mf * usable;
+    const usable = (1 - 0.45 * Sf) * (1 - 0.8 * W2) * (1 - monF) * (1 - bird) * (1 - 0.35 * lausM), kgv = capB * sh * Lr * mf * usable;
     return { v: v.id, sh, fp: fp[i], F: Lr, Leff: Leff[i], mf, Sf, surv: surv[i], pol: R.pol ? R.pol[i] : 0, mon: monD[i], kg: kgv, n: Math.round(capB * sh * Lr / v.m), hw: [h0, h1], usable, bird };
   });
-  R.kg = R.grp.reduce((a, q) => a + q.kg, 0); R.wick = W2; R.monF = monF; R.lightIn = li; R.wf = wf; R.thinned = thinned; R.band = band;
+  R.kg = R.grp.reduce((a, q) => a + q.kg, 0); R.wick = W2; R.monF = monF; R.lightIn = li; R.wf = wf; R.thinned = thinned; R.band = band; R.lausM = lausM; R.lausMax = lausMax; R.ants = antDays; R.leim = leimOnEv(ev, o.prevEv, 366) || leimOnEv(ev, o.prevEv, 1);
   R.Sleaf = S.reduce((a, v, i) => a + v * grpW(G[i], i), 0) / wsum;
   // Zustand am Jahresende: Wachstum, Wasserschosse, Fruchtholz, Blütenknospen fürs nächste Jahr
   const gEff = gAccN ? gAcc / gAccN : 0.5, vp = 1 - 0.45 * cl01(gEff - 0.6), ff = ul.ff, jv = SS(ff - 1.5, ff + 1.5, age + 1);
@@ -2148,6 +2225,7 @@ const treeTasks = (d) => {
     if (BIRDTREE[t.art] && r.kg > 0.3 && !ev.some((e) => e.t === 'netT') && d >= r.bloom + 30 && d <= r.bloom + 70) out.push({ a: r.bloom + 30, e: r.bloom + 70, b: -1, tr: t.id, act: 'T:netT', t: nm + ': Netz über die Krone, bevor die Stare die Kirschen holen' });
     // Wickler
     if (sp.wick && !r.band && d >= 160 && d <= 190) out.push({ a: 160, e: 190, b: -1, tr: t.id, act: 'T:band', t: nm + ': Wellpappgürtel um den Stamm, darin verpuppen sich die Raupen des ' + sp.wick + 's' });
+    if (LAUSK[t.art] && !r.leim && r.lausMax > 0.3 && d >= 60 && d <= 130) out.push({ a: 60, e: 130, b: -1, tr: t.id, act: 'T:leim', t: nm + ': Leimring um den Stamm, dann können die Ameisen die Läuse nicht mehr hüten' });
     if (sp.wick && r.wick > 0.05 && d >= 185 && d <= 245) out.push({ a: 185, e: 245, b: -1, tr: t.id, act: 'T:fall', t: nm + ': Fallobst aufsammeln, darin stecken Wicklerraupen' });
     // Wasser
     if (d >= 110 && d <= 270 && r.ws[d] < 0.5 && !ev.some((e) => e.t === 'waterT' && e.d <= d && e.d > d - 6)) out.push({ b: -1, tr: t.id, act: 'T:waterT', n: true, t: nm + ' hat Durst' + (t.s.age < 3 ? ' (frisch gepflanzt, Wurzeln noch klein)' : ul.id === 'm9' ? ' (M9 wurzelt flach)' : '') + ': 100 l auf die Baumscheibe' });
@@ -2172,6 +2250,7 @@ const treeCan = (t, tr, o, d) => {
   if (t === 'thin') return d >= bl + 20 && d <= bl + 85 ? (r && r.thinned != null ? 'schon ausgedünnt' : '') : 'Ausdünnen geht von etwa drei bis zwölf Wochen nach der Blüte';
   if (t === 'fleeceT') return d >= bb - 5 && d <= bl + 10 ? '' : 'Vlies hilft nur in der Blüte';
   if (t === 'band') return sp.wick ? (d >= 140 && d <= 215 ? '' : 'Wellpappgürtel legt man im Juni an') : 'kein Wickler an dieser Art';
+  if (t === 'leim') return !LAUSK[tree.art] ? 'an dieser Art hüten Ameisen keine Läuse' : TACTS.some((e) => e.t === 'leim' && e.tr === tr && e.y === st.year) || (r && r.leim && d < 200) ? 'der Leimring hängt schon' : d >= 45 && d <= 160 || d >= 270 ? '' : 'Leimringe legt man im Frühjahr gegen Ameisen oder im Oktober gegen den Frostspanner an';
   if (t === 'fall') return sp.wick && d >= 160 && d <= 260 ? '' : 'jetzt liegt kein Fallobst';
   if (t === 'rake') return sp.scab ? (d >= 280 || d < bb ? '' : 'Laub harkt man im Herbst und Winter') : 'kein Schorf an dieser Art';
   if (t === 'mumien') return sp.mon === 'frucht' && (d >= 300 || d <= 90) ? '' : 'Fruchtmumien holt man im Winter heraus';
@@ -2192,15 +2271,27 @@ const treeCan = (t, tr, o, d) => {
 };
 // ---------- Strom vom Schuppendach (Roadmap Phase 6.5): Modell ----------
 // Ertrag je Tag = Modulleistung × Monatsertrag je kWp × Wetter × Ausrichtung × Schatten.
-// Monatsertrag: Größenordnung für Süddeutschland nach dem PVGIS-Rechner der EU (Module optimal geneigt, mit
-// Verlusten; rund 1 150 kWh je kWp und Jahr). PVGIS war aus der Entwicklungsumgebung nicht erreichbar, die Werte
-// sind gerundete Erfahrungswerte und gehören noch mit PVGIS für den Standort abgeglichen.
-// Ein Modul hat 400 Wp. Zwei Module bringen im Juni gut 4 kWh am Tag, im Dezember etwa 0,7 kWh.
+// Monatsertrag je Standort aus dem PVGIS-Rechner der EU (PVGIS 5.3, abgerufen Dezember 2026): 1 kWp, 14 % Systemverluste,
+// 15° nach Süden geneigt wie ein Pultdach; im Mittel der Jahre, also schon mit dem üblichen Wetter (Ulm 1 056 kWh im Jahr).
+// Ausrichtung gegen dieses Pultdach, ebenfalls nach PVGIS für Ulm: flach aufgeständert (10° Süd) 1 027 kWh = 0,97;
+// Satteldach mit je halber Fläche nach Osten und Westen (30°) 908 kWh = 0,86.
+// Ein Modul hat 400 Wp. Zwei Module bringen in Ulm im Juni rund 3,7 kWh am Tag, im Dezember etwa 0,7 kWh.
 // Akku 1 kWh (Lade- und Entladeverluste zusammen 10 %). Tagsüber versorgt das Dach die Tagverbraucher in der
 // gewählten Reihenfolge, der Überschuss lädt den Akku, der Rest verfällt. Abends kommt alles aus dem Akku.
-const PVM = [1.3, 2.2, 3.2, 4.4, 4.9, 5.2, 5.3, 4.7, 3.6, 2.3, 1.3, 0.9]; // kWh je kWp und Tag, Januar bis Dezember
+const PVLOC = { // kWh je kWp und Tag, Januar bis Dezember
+  ulm: [1.03, 1.86, 2.97, 3.98, 4.19, 4.65, 4.51, 4.0, 3.33, 2.09, 1.18, 0.91],
+  hamburg: [0.62, 1.32, 2.38, 3.79, 4.17, 4.42, 4.16, 3.58, 2.89, 1.73, 0.8, 0.51],
+  berlin: [0.76, 1.57, 2.58, 3.86, 4.3, 4.58, 4.29, 3.84, 3.1, 1.89, 0.96, 0.63],
+  koeln: [0.88, 1.61, 2.64, 3.75, 4.13, 4.39, 4.12, 3.64, 3.04, 1.91, 1.08, 0.72],
+  freiburg: [1.19, 1.93, 2.92, 3.76, 3.97, 4.44, 4.39, 3.93, 3.36, 2.27, 1.33, 1.0],
+  muenchen: [1.22, 2.06, 2.99, 3.89, 4.04, 4.43, 4.37, 3.95, 3.26, 2.29, 1.39, 1.12],
+  leipzig: [0.84, 1.59, 2.6, 3.88, 4.38, 4.57, 4.35, 3.83, 3.11, 2.0, 1.13, 0.78],
+  wien: [1.17, 2.02, 3.05, 4.14, 4.34, 4.72, 4.67, 4.15, 3.44, 2.25, 1.26, 0.99],
+  zuerich: [1.23, 2.06, 3.1, 4.0, 4.16, 4.58, 4.54, 4.0, 3.4, 2.26, 1.35, 0.99]
+};
+const pvm = (m) => (PVLOC[GARD.loc] || PVLOC.ulm)[m];
 const PVKWP = 0.4, BATT = 1.0;
-const PVDIR = { pult: [1.0, 'nach Süden geneigt'], flach: [0.95, 'flach aufgeständert'], sattel: [0.82, 'nach Osten und Westen'] };
+const PVDIR = { pult: [1.0, 'nach Süden geneigt'], flach: [0.97, 'flach aufgeständert'], sattel: [0.86, 'nach Osten und Westen'] };
 const pwrOf = () => GARD.power || PWR0();
 const solarN = () => ((GARD.shed && GARD.shed.kit) ? GARD.shed.kit.solar || 0 : 0);
 // Sonnenuntergang (Stunde, Ortszeit) am Tag d
@@ -2214,7 +2305,7 @@ const sillDays = () => { const a = new Uint8Array(367); cells.forEach((c) => c.p
 const consNeed = (k, d, wat) => {
   const P = pwrOf(); if (!P.on[k]) return [0, 0];
   if (k === 'vork') return SILL[d] ? [0.45, 0.25] : [0, 0];
-  if (k === 'pump') return [0.06 * (wat[d] || 0), 0];
+  if (k === 'pump') return GARD.ups && GARD.ups.pump ? [0.06 * (wat[d] || 0), 0] : [0, 0];
   if (k === 'drip') return d >= 100 && d <= 280 ? [0.05, 0] : [0, 0];
   if (k === 'fountain') return GARD.pond && d >= 100 && d <= 290 ? [0.3, 0] : [0, 0];
   if (k === 'lights') return [0, (P.lights.col === 'bunt' ? 0.006 : 0.004) * lightHours(d)];
@@ -2249,7 +2340,7 @@ const powerSim = () => {
   const shAt = (d) => { const f = (d - LDAYS[0]) / 10, i = Math.max(0, Math.min(LDAYS.length - 2, Math.floor(f))), t = Math.max(0, Math.min(1, f - i)); return shL[LDAYS[i]] * (1 - t) + shL[LDAYS[i + 1]] * t; };
   let soc = BATT * 0.5;
   for (let d = 1; d <= 366; d++) {
-    const sh = shAt(d), g = kwp * PVM[monthOf(d)] * w[d] * dir * sh; out.gen[d] = g; out.shade[d] = sh;
+    const sh = shAt(d), g = kwp * pvm(monthOf(d)) * w[d] * dir * sh; out.gen[d] = g; out.shade[d] = sh;
     let pool = g; const need = {}; keys.forEach((k) => { need[k] = consNeed(k, d, wat); out.need[k][d] = need[k][0] + need[k][1]; });
     const take = (k, amt, fromPool) => { if (amt <= 0) return 1; let a = amt; if (fromPool) { const u = Math.min(pool, a); pool -= u; a -= u; } const b = Math.min(soc, a); soc -= b; a -= b; return 1 - a / amt; };
     const gotD = {}; keys.forEach((k) => { gotD[k] = take(k, need[k][0], true); });
@@ -2262,6 +2353,14 @@ const powerSim = () => {
 // Läuft der Verbraucher heute (eingeschaltet, Module da, Bedarf gedeckt)?
 const powOk = (k, d) => !!(POWER && POWER.n && pwrOf().on[k] && POWER.got[k] && POWER.got[k][Math.max(1, Math.min(366, d))] >= 0.95);
 const fountainOn = (d) => !!GARD.pond && d >= 100 && d <= 290 && powOk('fountain', d);
+// gießt die Figur mit dem Schlauch? Pumpe eingebaut und heute mit Strom versorgt
+const pumpOn = (d) => !!(GARD.ups && GARD.ups.pump) && powOk('pump', d) && pwrOf().on.pump;
+// Nachtfalter am Licht bestäuben nicht: In beleuchteten Wiesen kamen nachts rund 60 % weniger Bestäuber an die Blüten,
+// der Fruchtansatz sank um etwa 13 % (Knop et al. 2017, Nature). Hier: Anteil der nächtlichen Bestäubung, der dem Garten fehlt,
+// je Nacht 0–1, nach Lichtfarbe (Anlockung wie die Falterzahl am Bild: warmweiß 2, bunt 5, kaltweiß 6) und Zeitschaltuhr
+// (aus um 22 Uhr: die meisten Falter fliegen später). Nur in warmen Nächten der Saison und wenn die Kette Strom hat.
+const mothLoss = (d) => { if (d < 90 || d > 290 || WX.tmin[d] < 5 || !powOk('lights', d)) return 0; const L = pwrOf().lights; return ({ warm: 0.33, kalt: 1, bunt: 0.83 })[L.col] * (L.timer ? 0.3 : 1); };
+const NIGHTP = 0.1; // Anteil nachtaktiver Insekten an der Bestäubung von Kürbis, Gurke, Zucchini und Erdbeere (Größenordnung, plausibel)
 const dripOn = (d) => d >= 100 && d <= 280 && powOk('drip', d);
 // Jungpflanzen mit Lampe gezogen: mindestens 80 % der Fensterbanktage mit Strom
 const vorkOk = (p) => {
@@ -2404,8 +2503,9 @@ const lookOf = (c, d) => {
   if (lk.ov) return lk;
   const hv = c.hs ? c.hs[dI(d)] : 0;
   if (hv > 0.25) { lk.ov = BLIGHT; lk.key += 'h'; lk.droop = 0.92; }
+  else if (SIM && SIM.mark && SIM.mark.some((e) => e.k === c.k && !e.rin && d >= e.d && d - e.d < 24)) { lk.ov = PEEPAL; lk.key += 'u'; }
   else if (wstressAt(c, d, 6) < 0.6) { lk.ov = DRYPAL; lk.key += 'w'; lk.droop = 0.9; }
-  else if (lk.p.k !== 'B' && stressAt(c, d, 12) < 0.72) { lk.ov = NPALE; lk.key += 'n'; }
+  else if (!LEGUM[lk.p.k] && stressAt(c, d, 12) < 0.72) { lk.ov = NPALE; lk.key += 'n'; }
   return lk;
 };
 const lookOf0 = (c, d) => {
@@ -2421,6 +2521,9 @@ const lookOf0 = (c, d) => {
   if (k === 'Q') { const fl = d >= 185 && d < 238, fr = d < 212 ? '' : d < 242 ? 'g' : 'o'; return { key: 'Q' + (fl ? 'f' : '') + fr, k, p, sc, wx: sc, o: { fl, fr } }; }
   if (k === 'U' || k === 'Y') { const w = BLOOMW[k], fl = d >= w[0] && d < w[1], fr = d >= CROP[k].m - 8 ? 1 : 0; return { key: k + (fl ? 'f' : '') + fr, k, p, sc, wx: k === 'U' ? 1 + (sc - 1) * 0.5 : sc, o: { fl, fr } }; }
   if (k === 'X') { const w = BLOOMW.X, fl = d >= w[0] - 6, sd = d >= w[1]; return { key: 'X' + (fl ? 'f' : '') + (sd ? 's' : ''), k, p, sc, wx: sc, o: { fl, sd } }; }
+  if (PERBL[k]) { const w = PERBL[k], fl = d0 >= w[0] && d0 < w[1], dorm = d0 < 80 || d0 > 315; return { key: k + (fl ? 'f' : '') + (dorm ? 'd' : ''), k, p, sc: dorm ? sc * 0.55 : sc, wx: dorm ? sc * 0.55 : sc, o: { fl, dorm } }; }
+  if (k === 'H') { const fl = d >= 150 && d < 172, pd = d >= 160; return { key: 'H' + (fl ? 'f' : '') + (pd ? 'p' : ''), k, p, sc, wx: 1 + (sc - 1) * 0.5, o: { fl, pd } }; }
+  if (k === 'I') { const fr = d < 195 ? '' : d < 228 ? 'g' : 'r'; return { key: 'I' + fr, k, p, sc, wx: sc, o: { fr } }; }
   if (k === 'R') { const fl = d >= 115 && d < 152, fr = d >= 145 && d < 194 ? (d < 157 ? 'g' : 'r') : '', pk = fr === 'r' && birdLoss(BIRDL.R, c.x, c.z, c.b.net, d0) > 0.08; return { key: 'R' + (fl ? 'f' : '') + fr + (pk ? 'p' : ''), k, p, sc, wx: sc, o: { fl, fr, pk } }; }
   return { key: k, k, p, sc, wx: sc };
 };
@@ -2480,6 +2583,40 @@ const SH3 = {
     return m.s;
   }
 };
+// Phase 3, Dezember 2026: Mangold, Erbse, Rote Bete, Paprika, Schnittlauch, Thymian, Salbei, Pfefferminze
+const SH4 = {
+  A: () => { const m = mk(); [[-125, 20], [-105, 24], [-88, 26], [-70, 23], [-52, 19], [-140, 15], [-38, 15]].forEach(([a, l], i) => { const e = pol(a, l * 0.45); m.S('chard', 'M0 0L' + P(e[0], e[1]), 1.6); m.F(i % 2 ? 'leaf2' : 'chardL', leafD(e[0], e[1], a, l * 0.6, 7)); }); return m.s; },
+  H: (o) => {
+    const m = mk(); [[-9, -56], [-2, -60], [7, -54], [12, -46]].forEach(([x, y], i) => m.S('twig', 'M' + P(x * 0.4, 2) + 'L' + P(x, y) + 'M' + P(x * 0.7, y * 0.6) + 'l' + P(i % 2 ? 5 : -5, -6), 0.8));
+    m.S('stem', 'M0 0C-3 -14 3 -26 -1 -38C-4 -46 2 -52 0 -58', 1.1);
+    [[-1, -8], [1, -16], [-1, -24], [1, -32], [-1, -40], [1, -48]].forEach(([x, y], i) => { [-1, 1].forEach((sd) => m.L(i % 2 ? 'leaf' : 'leaf3', x + sd * 4, y, sd > 0 ? -20 : -160, 5, 3.4)); m.S('tendril', 'M' + P(x, y - 2) + 'c4 -2 5 2 2 3', 0.5); });
+    if (o.fl) [[-5, -30], [5, -42], [-4, -50]].forEach(([x, y]) => { m.F('flowerW', petals(x, y, 2.4, 4)); m.F('flowerL', circ(x, y, 0.8)); });
+    if (o.pd) [[4, -22], [-5, -34], [4, -40]].forEach(([x, y]) => m.L('peaPod', x, y, 100, 8, 2.2));
+    return m.s;
+  },
+  V: () => { const m = mk(); [[-130, 18], [-108, 21], [-88, 22], [-68, 20], [-48, 17]].forEach(([a, l], i) => { const e = pol(a, 3); m.S('beetV', 'M0 -3l' + P(e[0] * 3, e[1] * 3), 1.2); m.F(i % 2 ? 'leaf2' : 'beetL', leafD(e[0], -3 + e[1], a, l, 6)); m.S('beetV', 'M' + P(e[0], -3 + e[1]) + 'L' + P(pol(a, l * 0.8)[0], -3 + pol(a, l * 0.8)[1]), 0.6); }); m.F('beet', ell(0, -1, 5, 4.4)); m.S('root2', 'M0 3v4', 0.8); return m.s; },
+  I: (o) => {
+    const m = mk(); m.F('stake', 'M-3.6 2V-38h2V2Z'); m.S('stem', 'M0 0C1 -10 -1 -20 0 -30', 1.8);
+    [[-6, -10, -150], [6, -14, -30], [-6, -20, -160], [6, -24, -20], [-5, -29, -140], [5, -32, -40], [0, -34, -90]].forEach(([x, y, a], i) => m.L(i % 2 ? 'leaf' : 'leaf2', x, y, a, 9, 4.6));
+    if (o.fr) [[-5, -14], [5, -19], [-3, -24]].forEach(([x, y]) => { m.F(o.fr === 'r' ? 'pepper' : 'pepperG', 'M' + P(x - 2.6, y) + 'C' + P(x - 3, y + 5) + ' ' + P(x - 1, y + 8) + ' ' + P(x, y + 8) + 'C' + P(x + 1, y + 8) + ' ' + P(x + 3, y + 5) + ' ' + P(x + 2.6, y) + 'Z'); m.S('stem', 'M' + P(x, y) + 'l0 -2', 0.8); });
+    return m.s;
+  },
+  c: (o) => { const m = mk(); for (let q = 0; q < 14; q++) { const x = (q - 6.5) * 1.3, h = 22 + (q * 7) % 9; m.S(q % 2 ? 'chive' : 'chive2', 'M' + P(x * 0.4, 0) + 'Q' + P(x * 0.7, -h * 0.5) + ' ' + P(x, -h), 1.1); } if (o.fl) [[-4, -28], [3, -31], [7, -25], [-8, -24]].forEach(([x, y]) => m.F('chiveF', circ(x, y, 2.6))); return m.s; },
+  t: (o) => { const m = mk(); for (let q = 0; q < 16; q++) { const a = -170 + q * 10.6, e = pol(a, 9 + (q % 3) * 2); m.S('thymeS', 'M0 0L' + P(e[0], e[1] * 0.8), 0.6); m.F(q % 2 ? 'thyme' : 'thyme2', ell(e[0], e[1] * 0.8, 1.6, 1)); } if (o.fl) for (let q = 0; q < 9; q++) { const e = pol(-160 + q * 17, 11); m.F('thymeF', circ(e[0], e[1] * 0.8 - 1, 1.2)); } return m.s; },
+  s: (o) => { const m = mk(); [[-150, 12], [-125, 14], [-100, 15], [-80, 15], [-55, 14], [-30, 12], [-115, 9], [-65, 9]].forEach(([a, l], i) => { const e = pol(a, 5); m.S('thymeS', 'M0 0L' + P(e[0], e[1]), 0.9); m.F(i % 2 ? 'sage' : 'sage2', leafD(e[0], e[1], a, l, 4.2)); }); if (o.fl) [[-4, -18], [3, -20]].forEach(([x, y]) => { m.S('thymeS', 'M' + P(x, y + 6) + 'L' + P(x, y - 6), 0.8); for (let q = 0; q < 5; q++) m.F('sageF', ell(x + (q % 2 ? 1.2 : -1.2), y - 5 + q * 2.4, 1.5, 1)); }); return m.s; },
+  m: (o) => { const m = mk(); [[-8, 26], [-2, 30], [5, 27], [10, 22]].forEach(([x, h], j) => { m.S('mintS', 'M' + P(x * 0.5, 0) + 'L' + P(x, -h), 1); for (let y = -5; y > -h; y -= 6) [-1, 1].forEach((sd) => m.F(j % 2 ? 'mint' : 'mint2', leafD(x + sd * 1, y, sd > 0 ? -25 : -155, 6, 3.6))); if (o.fl) for (let q = 0; q < 4; q++) m.F('mintF', ell(x, -h - 1 - q * 1.6, 1.3, 1)); }); return m.s; }
+};
+Object.assign(SH3, SH4);
+const TOP4 = {
+  A: () => { const m = mk(); for (let q = 0; q < 7; q++) { const a = q * 51, e = pol(a, 6); m.S('chard', 'M0 0L' + P(e[0], e[1]), 1.6); m.F(q % 2 ? 'leaf2' : 'chardL', leafD(e[0], e[1], a, 13, 7)); } return m.s; },
+  H: (o) => { const m = mk(); m.S('twig', 'M-18 0H18M-14 -4L14 4', 1); for (let q = 0; q < 6; q++) { const x = -15 + q * 6; m.L(q % 2 ? 'leaf' : 'leaf3', x, (q % 2 ? 3 : -3), q % 2 ? 60 : -60, 5, 3.4); } if (o.pd) [[-8, 4], [6, -3]].forEach(([x, y]) => m.L('peaPod', x, y, 20, 7, 2)); return m.s; },
+  V: () => { const m = mk(); for (let q = 0; q < 6; q++) { const a = q * 60 + 15; m.F(q % 2 ? 'leaf2' : 'beetL', leafD(0, 0, a, 12, 5.5)); } m.F('beet', circ(0, 0, 3)); return m.s; },
+  I: (o) => { const m = mk(); for (let q = 0; q < 8; q++) m.L(q % 2 ? 'leaf' : 'leaf2', 0, 0, q * 45 + 10, 12, 5); if (o.fr) [[-5, 4], [6, -3], [1, 7]].forEach(([x, y]) => m.F(o.fr === 'r' ? 'pepper' : 'pepperG', circ(x, y, 2.6))); return m.s; },
+  c: (o) => { const m = mk(); for (let q = 0; q < 12; q++) { const e = pol(q * 30, 9); m.S(q % 2 ? 'chive' : 'chive2', 'M0 0L' + P(e[0], e[1]), 1.2); } if (o.fl) [[-4, -3], [4, 2], [0, 6], [-5, 5]].forEach(([x, y]) => m.F('chiveF', circ(x, y, 2.4))); return m.s; },
+  t: (o) => { const m = mk(); m.F('thyme2', circ(0, 0, 10)); for (let q = 0; q < 14; q++) { const e = pol(q * 26, 3 + (q % 4) * 2); m.F('thyme', ell(e[0], e[1], 1.6, 1.1)); } if (o.fl) for (let q = 0; q < 8; q++) { const e = pol(q * 45 + 20, 6); m.F('thymeF', circ(e[0], e[1], 1.3)); } return m.s; },
+  s: (o) => { const m = mk(); for (let q = 0; q < 8; q++) m.F(q % 2 ? 'sage' : 'sage2', leafD(0, 0, q * 45 + 10, 12, 4.5)); if (o.fl) [[-4, 3], [5, -2]].forEach(([x, y]) => m.F('sageF', circ(x, y, 2.2))); return m.s; },
+  m: (o) => { const m = mk(); for (let q = 0; q < 10; q++) { const a = q * 36, e = pol(a, 7 + (q % 2) * 3); m.F(q % 2 ? 'mint' : 'mint2', leafD(e[0] * 0.4, e[1] * 0.4, a, 7, 4)); } if (o.fl) [[-3, -2], [4, 3]].forEach(([x, y]) => m.F('mintF', circ(x, y, 1.8))); return m.s; }
+};
 const TOP3 = {
   U: (o) => { const m = mk(); m.S('net', 'M-22 0H22', 1.6); for (let q = 0; q < 7; q++) { const x = -18 + q * 6, sd = q % 2 ? 1 : -1; m.L(q % 2 ? 'leaf' : 'leaf2', x, 0, sd * 90 + (q - 3) * 6, 10, 8); } if (o.fl) [[-10, 4], [8, -4]].forEach(([x, y]) => m.F('flower', petals(x, y, 2.6, 5))); if (o.fr) [[-4, 6], [12, 5]].forEach(([x, y]) => m.F('cuke', ell(x, y, 1.8, 4.5))); return m.s; },
   Y: (o) => { const m = mk(); for (let q = 0; q < 8; q++) { const a = q * 45 + 10, e = pol(a, 16); m.S('stem', 'M0 0L' + P(e[0], e[1]), 1.4); m.L(q % 2 ? 'leaf' : 'leaf2', e[0] * 0.6, e[1] * 0.6, a, 17, 12); } if (o.fl) m.F('flower', petals(0, 0, 4, 5)); if (o.fr) [[-8, 9, 120], [10, -6, -40]].forEach(([x, y, a]) => m.L('zucc', x, y, a, 14, 3)); return m.s; },
@@ -2488,7 +2625,7 @@ const TOP3 = {
   J: () => { const m = mk(); for (let q = 0; q < 7; q++) { const a = q * 51, e = pol(a, 12); m.S('stem', 'M0 0L' + P(e[0], e[1]), 0.8); m.F(q % 2 ? 'leaf' : 'leaf2', petals(e[0], e[1], 4, 5)); const f = pol(a, 7); m.F('leaf3', petals(f[0], f[1], 2.6, 5)); } return m.s; },
   X: (o) => { const m = mk(); for (let q = 0; q < 10; q++) { const e = pol(q * 36, 11); m.S('dill', 'M0 0L' + P(e[0], e[1]), 0.6); } if (o.fl) [[0, 0], [-6, 5], [6, -4]].forEach(([x, y]) => { for (let q = 0; q < 7; q++) { const e = pol(q * 51, 3); m.F(o.sd ? 'dillS' : 'dillF', circ(x + e[0], y + e[1], 1)); } }); return m.s; }
 };
-const PAL2 = Object.assign({}, PAL, { net: '#cdb88f', tendril: '#7fae55', cuke: '#4f8a3a', zucc: '#3d6e34', radish: '#d8365a', root2: '#e9e2d0', spin: '#2f6b3a', spin2: '#3f7e44', dill: '#7fae6a', dillF: '#e3d23c', dillS: '#a89a4e', fruitO: '#ec8a2b', fruitG2: '#7fa64a', rib: '#c2651a', berry: '#e2384a', bite: '#f6e6c8', berryG: '#d9e7a6', leek: '#5f9a86', leek2: '#4a826f', leekW: '#eef2dc' });
+const PAL2 = Object.assign({}, PAL, { chard: '#c9503c', chardL: '#2f6a34', twig: '#9b7a52', peaPod: '#8cc456', beet: '#8e1f45', beetL: '#3f6a3a', beetV: '#9b2a4c', pepper: '#d63c2a', pepperG: '#4f8a2e', chive: '#4f9a3e', chive2: '#3f8434', chiveF: '#b58ad8', thyme: '#6f8a62', thyme2: '#58744e', thymeS: '#7a6a4a', thymeF: '#c8a8e0', sage: '#8fa596', sage2: '#7a9485', sageF: '#7a6ad0', mint: '#3f9a5a', mint2: '#2f8048', mintS: '#4a6a3a', mintF: '#d8c4ec', net: '#cdb88f', tendril: '#7fae55', cuke: '#4f8a3a', zucc: '#3d6e34', radish: '#d8365a', root2: '#e9e2d0', spin: '#2f6b3a', spin2: '#3f7e44', dill: '#7fae6a', dillF: '#e3d23c', dillS: '#a89a4e', fruitO: '#ec8a2b', fruitG2: '#7fa64a', rib: '#c2651a', berry: '#e2384a', bite: '#f6e6c8', berryG: '#d9e7a6', leek: '#5f9a86', leek2: '#4a826f', leekW: '#eef2dc' });
 const SHAPES = {
   T: (o) => B.T(o), b: () => B.b(), M: () => B.M(), B: () => B.B(), B2: () => B.B2({}), B2p: () => B.B2({ pods: true }), K: () => B.K(), C: () => B.C(), Z: () => B.Z(), S: () => B.S(), E: () => B.S(), F: () => B.S(), G: () => B.G(),
   P: (o) => { const s = B.P(); return o.fl ? s : s.filter((q) => q.r !== 'flowerW'); }, Q: (o) => SH2.Q(o), R: (o) => SH2.R(o), L: () => SH2.L()
@@ -2513,10 +2650,10 @@ const TOPV = {
   R: (o) => { const m = mk(); for (let q = 0; q < 5; q++) { const a = q * 72 + 10, e = pol(a, 8); m.L('leaf2', e[0], e[1], a - 40, 6, 4); m.L('leaf', e[0], e[1], a, 6.5, 4.2); m.L('leaf2', e[0], e[1], a + 40, 6, 4); } if (o.fl) [[-6, 3], [5, -5]].forEach(([x, y]) => m.F('flowerW', petals(x, y, 2.6, 5))); if (o.fr) [[-8, 6], [7, -3], [2, 9]].forEach(([x, y]) => m.F(o.fr === 'r' ? 'berry' : 'berryG', circ(x, y, 2.4))); if (o.pk) [[-8, 6], [7, -3]].forEach(([x, y]) => m.F('bite', circ(x + 1, y - 1, 1.3))); return m.s; },
   L: () => { const m = mk(); [[12, 18, 'leek'], [192, 16, 'leek2'], [-14, 14, 'leek2'], [168, 15, 'leek']].forEach(([a, l, r]) => { const e = pol(a, l); m.S(r, 'M0 0L' + P(e[0], e[1]), 3); }); m.F('leekW', circ(0, 0, 2.6)); return m.s; }
 };
-Object.assign(TOPV, TOP3);
+Object.assign(TOPV, TOP3, TOP4);
 TOPV.E = TOPV.S; TOPV.F = TOPV.S; TOPV.B2p = () => TOPV.B2({ pods: true });
 // ---------- Texturen ----------
-const VBU = [-24, -82, 48, 88], VBY = [-34, -32, 68, 36], VBX = [-16, -40, 32, 44], VBTOPX = { U: [-26, -16, 52, 32], Y: [-32, -32, 64, 64] }, VBT = [-34, -82, 68, 88], VBO = [-22, -40, 44, 44], VBQ = [-36, -34, 72, 38], VBTOP = [-28, -28, 56, 56], VBTOPQ = [-34, -34, 68, 68];
+const VBH = [-20, -64, 40, 68], VBU = [-24, -82, 48, 88], VBY = [-34, -32, 68, 36], VBX = [-16, -40, 32, 44], VBTOPX = { U: [-26, -16, 52, 32], Y: [-32, -32, 64, 64] }, VBT = [-34, -82, 68, 88], VBO = [-22, -40, 44, 44], VBQ = [-36, -34, 72, 38], VBTOP = [-28, -28, 56, 56], VBTOPQ = [-34, -34, 68, 68];
 const texCache = {};
 const drawShapes = (shapes, vb, px) => {
   const c = document.createElement('canvas'); c.width = Math.round(vb[2] * px); c.height = Math.round(vb[3] * px);
@@ -2530,7 +2667,7 @@ const texFor = (look, top) => {
   const k = look.k;
   const raw = top ? TOPV[k](look.o || {}) : SHAPES[k](look.o || {});
   const shapes = paint(raw, { pal: PAL2, shade: 'rgba(20,40,20,0.13)', over: Object.assign({ stake: 'none' }, look.ov || OVER[k] || {}) });
-  const vb = top ? (k === 'Q' ? VBTOPQ : VBTOPX[k] || VBTOP) : (k === 'T' ? VBT : k === 'U' ? VBU : k === 'Q' ? VBQ : k === 'Y' ? VBY : k === 'X' ? VBX : VBO);
+  const vb = top ? (k === 'Q' ? VBTOPQ : VBTOPX[k] || VBTOP) : (k === 'T' ? VBT : k === 'U' ? VBU : k === 'Q' ? VBQ : k === 'Y' ? VBY : k === 'X' ? VBX : k === 'H' ? VBH : VBO);
   const cv = drawShapes(shapes, vb, top ? 6 : 8);
   const t = new THREE.CanvasTexture(cv); t.anisotropy = 4;
   const alpha = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data;
@@ -2802,6 +2939,8 @@ const arcLine = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMa
 const sunDisc = new THREE.Sprite(new THREE.SpriteMaterial({ map: (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.strokeStyle = '#f2b632'; g.lineWidth = 7; for (let q = 0; q < 12; q++) { const a = q * Math.PI / 6; g.beginPath(); g.moveTo(64 + Math.cos(a) * 40, 64 + Math.sin(a) * 40); g.lineTo(64 + Math.cos(a) * 58, 64 + Math.sin(a) * 58); g.stroke(); } g.fillStyle = '#f6c13d'; g.beginPath(); g.arc(64, 64, 30, 0, 7); g.fill(); return new THREE.CanvasTexture(c); })(), depthTest: false }));
 sunG.add(sunDisc);
 let treeNow = []; // Kronen heute: Mitte, Radius mit Laub
+// Schatten von Hecken und Schuppen auf dem Rasen (nur in der Sonnenansicht)
+const wallShadow = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: 0x2a2620, transparent: true, opacity: 0.22, depthWrite: false })); wallShadow.rotation.x = -Math.PI / 2; wallShadow.position.y = 0.004; wallShadow.visible = false; scene.add(wallShadow);
 // Polygon auf das Rasenrechteck zuschneiden (Sutherland-Hodgman), Punkte als (x, -z)
 const clipLawn = (pts) => {
   const x0 = LAWN.x - LAWN.w / 2 + 0.05, x1 = LAWN.x + LAWN.w / 2 - 0.05, y0 = -(LAWN.z + LAWN.d / 2 - 0.05), y1 = -(LAWN.z - LAWN.d / 2 + 0.05);
@@ -2977,7 +3116,7 @@ const hog = new THREE.Sprite(new THREE.SpriteMaterial({ map: hogT, transparent: 
 const pile = new THREE.Group(); propsG.add(pile);
 [[0, 0, 0.32, 0x9c6a35], [0.18, 0.05, 0.2, 0xb5793a], [-0.15, -0.08, 0.22, 0x8a5a2e], [0.05, -0.16, 0.18, 0xc4893f]].forEach(([x, z, r, col]) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 9, 6, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshPhongMaterial({ color: col, flatShading: true, shininess: 0 })); m.scale.y = 0.7; m.position.set(x, 0, z); pile.add(m); });
 let flowers = [];
-const blooms = (c, d) => { const p = phaseOf(c, d); if (!p) return false; const x = devDay(p, d); return (p.k === 'M' && d > p.a + 40) || (p.k === 'G' && d > p.m - 12) || (BLOOMW[p.k] && bloomX(p, d)) || (p.k === 'R' && x >= 115 && x < 152) || (p.k === 'b' && d > p.m - 5) || (p.k === 'T' && x > 150 && x < 245) || (p.k === 'B' && x > 165 && x < 200) || (p.k === 'P' && x >= 165 && x < 194); };
+const blooms = (c, d) => { const p = phaseOf(c, d); if (!p) return false; const x = devDay(p, d); return (p.k === 'M' && d > p.a + 40) || (p.k === 'G' && d > p.m - 12) || (BLOOMW[p.k] && bloomX(p, d)) || (p.k === 'R' && x >= 115 && x < 152) || (p.k === 'b' && d > p.m - 5) || (p.k === 'T' && x > 150 && x < 245) || (p.k === 'B' && x > 165 && x < 200) || (p.k === 'P' && x >= 165 && x < 194) || (PERBL[p.k] && d >= PERBL[p.k][0] && d < PERBL[p.k][1]) || (p.k === 'H' && x > 150 && x < 172) || (p.k === 'I' && x > 185 && x < 250); };
 const updCritters = (d) => {
   pile.visible = !!GARD.pile; pile.position.set(GARD.heap.x + 0.75, 0, GARD.heap.z + 0.05);
   flowers = cells.filter((c) => c.show && c.look && blooms(c, d));
@@ -3004,7 +3143,7 @@ const animCritters = (t) => {
     // bleibt stehen und schaut, wenn die Figur nah ist
     const dtH = hogLast ? t - hogLast : 0; hogLast = t; if ((chr.visible && Math.hypot(hog.position.x - FIG.x, hog.position.z - FIG.z) < 0.55) || t < hogBall) { hogOff += dtH; } t -= hogOff;
     // trippelt in einer Schleife zwischen Laubhaufen und Beeten, rastet zwischendurch
-    const L = LAWN, cx = pile.position.x, cz = pile.position.z, per = 46000, u = (t % per) / per, a = u * Math.PI * 2, rx = Math.min(1.6, L.w * 0.22), rz = Math.min(1.0, L.d * 0.2);
+    const L = LAWN, hh = hogHome() || { x: pile.position.x, z: pile.position.z }, cx = hh.x, cz = hh.z, per = 46000, u = (t % per) / per, a = u * Math.PI * 2, rx = Math.min(1.6, L.w * 0.22), rz = Math.min(1.0, L.d * 0.2);
     const walk = u < 0.85 ? u / 0.85 : 1, aa = walk * Math.PI * 2;
     let x = cx - rx + Math.cos(aa) * rx, z = cz + Math.sin(aa) * rz;
     x = Math.max(L.x - L.w / 2 + 0.25, Math.min(L.x + L.w / 2 - 0.25, x)); z = Math.max(L.z - L.d / 2 + 0.25, Math.min(L.z + L.d / 2 - 0.25, z));
@@ -3325,7 +3464,8 @@ const drawChr = (g, ch, pose, f, back, blink, ex) => {
   if (dig || rake) { workTool(g, pose, f, handB, hand, ex.tool, by); if (stepLeg) stepLeg(); }
   if (reach && ex.tool === 'pick') { circ(hand[0] + 2, hand[1] - 10, 8, '#c8323c'); g.strokeStyle = '#4b6b2a'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(hand[0] + 2, hand[1] - 15); g.lineTo(hand[0] + 5, hand[1] - 22); g.stroke(); }
   if (reach && ex.tool !== 'pick') { g.strokeStyle = '#7f8a86'; g.lineWidth = 4; const o = f % 2 ? 7 : 0; g.beginPath(); g.moveTo(hand[0] - 4, hand[1] - 6); g.lineTo(hand[0] - 8 - o, hand[1] - 28); g.moveTo(hand[0] + 4, hand[1] - 6); g.lineTo(hand[0] + 8 + o, hand[1] - 28); g.stroke(); g.strokeStyle = '#c9553a'; g.lineWidth = 3; g.beginPath(); g.arc(hand[0] - 5, hand[1] + 2, 4, 0, 7); g.arc(hand[0] + 5, hand[1] + 2, 4, 0, 7); g.stroke(); }
-  if (pose === 'water') { const [hx, hy2] = hand; rr(hx - 4, hy2 - 6, 30, 24, 6, '#5f9a8a'); rr(hx - 4, hy2 - 6, 30, 6, 3, '#78b2a2'); g.strokeStyle = '#5f9a8a'; g.lineWidth = 5; g.beginPath(); g.moveTo(hx + 24, hy2); g.lineTo(hx + 40, hy2 - 12); g.stroke(); g.fillStyle = 'rgba(120,180,220,0.85)'; for (let q = 0; q < 6; q++) { const k = (q * 8 + f * 4) % 48; g.beginPath(); g.arc(hx + 42 + k * 0.28 + (q % 2) * 2, hy2 - 6 + k * 1.4, 2.4 - k * 0.02, 0, 7); g.fill(); }
+  if (pose === 'water' && ex.tool === 'hose') { const [hx, hy2] = hand; g.strokeStyle = '#3f8a4a'; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); g.moveTo(hx + 2, hy2 + 2); g.quadraticCurveTo(hx - 30, hy2 + 40, hx - 70, CH - 12); g.stroke(); rr(hx - 2, hy2 - 5, 20, 9, 3, '#e2a33a'); g.fillStyle = 'rgba(120,180,220,0.85)'; for (let q = 0; q < 9; q++) { const k = (q * 7 + f * 5) % 63; g.beginPath(); g.arc(hx + 22 + k * 0.6, hy2 - 4 + k * 0.03 * k, 2.2 - k * 0.015, 0, 7); g.fill(); } }
+  else if (pose === 'water') { const [hx, hy2] = hand; rr(hx - 4, hy2 - 6, 30, 24, 6, '#5f9a8a'); rr(hx - 4, hy2 - 6, 30, 6, 3, '#78b2a2'); g.strokeStyle = '#5f9a8a'; g.lineWidth = 5; g.beginPath(); g.moveTo(hx + 24, hy2); g.lineTo(hx + 40, hy2 - 12); g.stroke(); g.fillStyle = 'rgba(120,180,220,0.85)'; for (let q = 0; q < 6; q++) { const k = (q * 8 + f * 4) % 48; g.beginPath(); g.arc(hx + 42 + k * 0.28 + (q % 2) * 2, hy2 - 6 + k * 1.4, 2.4 - k * 0.02, 0, 7); g.fill(); }
     g.strokeStyle = 'rgba(120,180,220,0.55)'; g.lineWidth = 1.6; const sy = hy2 + 62; if (sy < 236) [-1, 1].forEach((d) => { g.beginPath(); g.arc(hx + 58 + d * (5 + f), Math.min(234, sy), 3, Math.PI, Math.PI * 1.9); g.stroke(); }); }
   if (pose === 'basket') { const yb = ty + 52; g.strokeStyle = '#a5763a'; g.lineWidth = 4; g.beginPath(); g.arc(cx, yb, 20, Math.PI, 0); g.stroke(); circ(cx - 10, yb - 2, 7, '#e0603f'); circ(cx + 6, yb - 4, 7, '#7aa84e'); rr(cx - 26, yb, 52, 26, 8, '#c8964f'); g.fillStyle = '#b07f3e'; g.fillRect(cx - 26, yb + 9, 52, 3); g.fillRect(cx - 26, yb + 17, 52, 3); }
   // Kopf
@@ -3385,7 +3525,7 @@ const chr = new THREE.Mesh(chrGeo, chrM); chr.visible = false; scene.add(chr);
 // ---------- Große Werkzeuge: holt die Figur aus dem Schuppen (die Gießkanne an der Regentonne) ----------
 // Reine Darstellung: die Arbeit ist über CMD schon erledigt, der Gang zum Schuppen ändert nichts an der Rechnung.
 const BIGT = { pond: 'spaten', cover: 'rechen', comp: 'spaten', turn: 'gabel', clear: 'gabel', pile: 'rechen', fleece: 'vlies', roof: 'vlies', nest: 'kasten', water: 'kanne', Tcut: 'leiter', Tpick: 'leiter', Tthin: 'leiter', Tmumien: 'leiter', Tmonilia: 'leiter', Trake: 'rechen', TfleeceT: 'vlies', TwaterT: 'kanne', Thotel: 'kasten', Tnest: 'kasten' };
-const toolSpot = (k) => (k === 'kanne' ? { x: BARREL.x - 0.05, z: BARREL.z + 0.5 } : { x: SHED.x - 0.18 * SHED.w, z: SHED.z + SHED.d / 2 + 0.5 });
+const toolSpot = (k) => (k === 'kanne' || k === 'schlauch' ? { x: BARREL.x - 0.05, z: BARREL.z + 0.5 } : { x: SHED.x - 0.18 * SHED.w, z: SHED.z + SHED.d / 2 + 0.5 });
 const drawTool = (g, k, m) => {
   g.save(); g.translate((CW - 160) / 2, 0); const cx = 80, lean = m === 'lean';
   const line = (x0, y0, x1, y1, w, col) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); };
@@ -3423,6 +3563,10 @@ const drawTool = (g, k, m) => {
     line(lean ? cx + 56 : cx + 62, lean ? 128 : 136, x, y, 4.5, '#6f7a76'); line(lean ? cx + 50 : cx + 56, lean ? 130 : 138, lean ? cx + 62 : cx + 68, lean ? 126 : 134, 6, '#3f4a46');
     rr(x - 22, y - 6, 44, 14, 6, '#5e8a6e'); for (let o = -16; o <= 16; o += 8) line(x + o, y - 4, x + o + 4, y + 6, 1.6, '#c9d6cf');
     g.fillStyle = '#3c3a36'; g.beginPath(); g.arc(x - 18, y + 8, 10, 0, 7); g.fill(); g.fillStyle = '#c8c2b0'; g.beginPath(); g.arc(x - 18, y + 8, 3.5, 0, 7); g.fill();
+  } else if (k === 'schlauch') { // Schlauch aufgerollt über der Schulter oder am Boden
+    const x = lean ? cx + 52 : cx + 20, y = lean ? 214 : 132; g.strokeStyle = '#3f8a4a'; g.lineWidth = 5;
+    [0, 1, 2].forEach((q) => { g.beginPath(); g.ellipse(x + q * 3, y + (lean ? 0 : q * 2), lean ? 20 : 16, lean ? 9 : 22, 0, 0, Math.PI * 2); g.stroke(); });
+    line(x + 18, y + 6, x + 30, y + 16, 4, '#e2a33a');
   } else if (k === 'kanne') {
     const x = lean ? cx + 40 : cx + 22, y = lean ? 206 : 150;
     rr(x, y, 30, 24, 6, '#5f9a8a'); rr(x, y, 30, 6, 3, '#78b2a2'); line(x + 26, y + 12, x + 42, y - 2, 5, '#5f9a8a'); g.strokeStyle = '#4c8072'; g.lineWidth = 3.5; g.beginPath(); g.arc(x + 15, y + 2, 10, Math.PI, 0); g.stroke();
@@ -3441,7 +3585,7 @@ const FIG = { x: 0, z: 0, path: [], face: 1, back: false, pose: 'idle', t: 0, go
 let figRec = null; // Rundgang: Arbeiten erst sammeln, dann nacheinander zeigen
 const figDo = (target, pose, line, fx, what) => {
   if (!isCozy()) return; if (figRec) { figRec.push([target, pose, line, fx, what]); return; } FIG.slow = false;
-  const tool = BIGT[what] || null;
+  const tool = what === 'water' && pumpOn(today()) ? 'schlauch' : BIGT[what] || null;
   if (tool && FIG.carry !== tool && target && st.speed < 1) { const at = toolSpot(tool); walkTo(at.x, at.z); FIG.queue = { fetch: tool, target, pose, line, fx, what }; say(sayV('tool_' + tool), 2400); }
   else { if (tool) FIG.carry = tool; if (target) walkTo(target.x, target.z, target); FIG.queue = { pose, line, fx, what }; }
   FIG.ia = null; FIG.mow = null;
@@ -3597,7 +3741,7 @@ const figTick = (t, dt) => {
   if (act === 'climb' && FIG.climb) [pose, f, lift] = climbAt(t - FIG.act.t0, FIG.climb), back = true;
   const blink = pose === 'idle' && !FIG.back && !REDUCE && t % 3900 < 140;
   const hold = FIG.carry === 'schirm' ? 'schirm' : FIG.carry === 'maeher' && (moving || FIG.mow) ? 'push' : '';
-  const tool = pose === 'dig' ? FIG.carry : pose === 'reach' && FIG.climb && FIG.climb.pick ? 'pick' : '';
+  const tool = pose === 'dig' ? FIG.carry : pose === 'water' && FIG.carry === 'schlauch' ? 'hose' : pose === 'reach' && FIG.climb && FIG.climb.pick ? 'pick' : '';
   const tx = texChr(pose, f, back, blink, { jacket: FIG.jacket, hold, tool }); if (chrM.map !== tx) { chrM.map = tx; chrM.needsUpdate = true; }
   const sc = CHRH * (st.lvl === 'garden' ? 1 : 1);
   const breathe = pose === 'idle' && !REDUCE ? 1 + 0.012 * Math.sin(t / 650) : 1;
@@ -3605,7 +3749,7 @@ const figTick = (t, dt) => {
   const cd = camDir(st.az, st.el); chr.rotation.set(0, Math.atan2(cd.x, cd.z), 0);
   if (lift && FIG.climb) { const [lx, lz] = onLadder(FIG.climb, lift); chr.position.set(lx + cd.x * 0.08, 0.004 + lift, lz + cd.z * 0.08); } else chr.position.set(FIG.x, 0.004, FIG.z);
   // getragenes oder abgestelltes Werkzeug: dieselbe Fläche wie die Figur, ein Hauch näher zur Kamera
-  const tk = FIG.carry && !(act === 'water' && FIG.carry === 'kanne') && act !== 'dig' && act !== 'rake' && !(act === 'climb' && FIG.climb) ? FIG.carry : null; chrTool.visible = !!tk;
+  const tk = FIG.carry && !(act === 'water' && (FIG.carry === 'kanne' || FIG.carry === 'schlauch')) && act !== 'dig' && act !== 'rake' && !(act === 'climb' && FIG.climb) ? FIG.carry : null; chrTool.visible = !!tk;
   ladderAt(act === 'climb' && FIG.climb ? FIG.climb : null);
   if (tk) { const tt = texTool(tk, moving || !act && (tk !== 'maeher' || FIG.mow) ? 'carry' : 'lean'); if (toolM.map !== tt) { toolM.map = tt; toolM.needsUpdate = true; } chrTool.scale.copy(chr.scale); chrTool.position.set(FIG.x + cd.x * 0.03, 0.004, FIG.z + cd.z * 0.03); chrTool.rotation.copy(chr.rotation); }
   // nach der gezeigten Arbeit zurück zur vorigen Ansicht
@@ -3646,7 +3790,8 @@ const SAYS = {
   TnetT: ['So, ihr Stare, die Kirschen sind für uns.', 'Netz drüber, unten gut zubinden.', 'Ein paar Kirschen lassen wir den Vögeln trotzdem.', 'Damit sich kein Vogel verfängt: straff spannen.'],
   TmulchT: ['Eine warme Decke für die Wurzeln.', 'Mulch hält den Boden feucht.', 'Nicht zu dick, sonst kommen die Mäuse.', 'Bis an den Stamm? Nein, eine Handbreit Abstand.'],
   TfleeceT: ['Warm eingepackt, liebe Blüten.', 'Spätfrost, ihr kriegt mich nicht.', 'Eine Decke über die Blüten.', 'Ohne Blüten keine Früchte, also schön zudecken.', 'Kalte Nacht angesagt, alles einpacken.', 'Vorsichtig, nichts abbrechen.', 'Wie ein Brautschleier.', 'Hoffentlich reicht es.', 'Morgen früh nehme ich es wieder ab.', 'So überstehen die Blüten die Nacht.'],
-  Tband: ['Ein Gürtel gegen die Wickler.', 'Leimring dran, jetzt kommt keiner mehr hoch.', 'Die Raupen bleiben unten.', 'Schön fest um den Stamm.', 'Kein Gift, nur ein Klebegürtel.', 'Die Frostspanner-Weibchen krabbeln hoch, aber nicht mehr lange.', 'So bleiben die Äpfel madenfrei.', 'Ein Pappgürtel als Falle.', 'Ich schau später, wer drin hängt.', 'Fertig, der Baum hat einen Gürtel.'],
+  Tband: ['Ein Gürtel gegen die Wickler.', 'Wellpappe drum, das wird ein Raupenhotel.', 'Die Raupen bleiben unten.', 'Schön fest um den Stamm.', 'Kein Gift, nur ein Versteck mit Falle.', 'So bleiben die Äpfel madenfrei.', 'Ein Pappgürtel als Falle.', 'Ich schau später, wer drin hängt.', 'Fertig, der Baum hat einen Gürtel.', 'Im Winter nehm ich die Pappe ab und schau rein.'],
+  Tleim: ['Leimring dran, jetzt kommt keine Ameise mehr hoch.', 'Ihr Ameisen, die Läuse hütet ihr woanders.', 'Schön glatt anlegen, sonst krabbeln sie drunter durch.', 'Marienkäfer, jetzt seid ihr dran.', 'Die Frostspanner-Weibchen kommen auch nicht mehr hoch.', 'Kein Gift, nur ein Klebegürtel.', 'Unten kleben, oben wachsen.', 'Die Ameisen müssen jetzt einen Umweg suchen.', 'Ohne Leibwache haben die Läuse schlechte Karten.', 'Dann können die Meisen in Ruhe aufräumen.'],
   Tfall: ['Fallobst in den Eimer.', 'Die angebissenen zuerst.', 'Da sind die Maden drin, die müssen weg.', 'Aufsammeln, bevor die Wespen kommen.', 'Ein paar gute sind noch dabei, für Apfelmus.', 'Bücken, aufheben, bücken, aufheben.', 'Die Igel freuen sich über ein paar.', 'Wurmig, aber für den Kompost gut.', 'Sauber unter dem Baum.', 'So brütet nichts im Boden.'],
   Trake: ['Das schorfige Laub kommt weg.', 'Laub zusammenrechen, dann überwintert kein Schorf.', 'Raschel, raschel.', 'Herbstlaub unterm Apfelbaum, schön ist das.', 'Der Schorf überwintert im Laub. Nicht bei mir!', 'Rechen, Haufen, Kompost.', 'Ein Haufen für den Igel bleibt liegen.', 'Das riecht nach Herbst.', 'Sauber unterm Baum für den Frühling.', 'Fast fertig, nur noch die Ecke.'],
   Tmumien: ['Weg mit den Mumien.', 'Die verschrumpelten Früchte stecken voller Pilz.', 'Nicht hängen lassen, sonst steckt es den Baum an.', 'Alle runter, auch die ganz oben.', 'Monilia mag ich gar nicht.', 'Ab in den Müll, nicht auf den Kompost.', 'Gruselig, diese Mumien.', 'So startet der Baum gesund ins Jahr.', 'Ich glaube, das war die letzte.', 'Leiter halten, nicht wackeln.'],
@@ -3660,6 +3805,7 @@ const SAYS = {
   tool_rechen: ['Den Rechen holen.', 'Dafür brauch ich den Rechen.', 'Kurz in den Schuppen, Rechen holen.', 'Rechen, wo bist du?', 'Erst mal den Rechen.', 'Ohne Rechen wird das mühsam.', 'Ich hol schnell den Rechen.', 'Der Rechen hängt an der Wand.', 'Moment, Werkzeug holen.', 'Rechen her, dann geht es los.'],
   tool_vlies: ['Das Vlies liegt im Schuppen.', 'Ich hol das Vlies.', 'Kurz das Vlies holen.', 'Wo war das Vlies? Im Regal.', 'Vlies und Steine zum Beschweren.', 'Erst mal das Vlies.', 'Moment, das Vlies.', 'Ich hol die warme Decke.', 'Gleich wird eingepackt.', 'Das Vlies brauch ich jetzt.'],
   tool_kasten: ['Den Kasten aus dem Schuppen holen.', 'Ich hol den Kasten.', 'Der Kasten wartet schon im Schuppen.', 'Kurz in den Schuppen.', 'Hammer und Kasten, los geht es.', 'Moment, ich hol ihn.', 'Selbst gebaut, der Kasten.', 'Erst mal den Kasten holen.', 'Den hab ich im Winter gezimmert.', 'Gleich häng ich ihn auf.'],
+  tool_schlauch: ['Den Schlauch abrollen.', 'Pumpe an, Schlauch her.', 'Mit dem Schlauch geht es schneller.', 'Erst den Schlauch holen.', 'Das Regenwasser läuft von allein durch.', 'Nicht drüber stolpern.', 'Schön sanft, nicht die Erde wegspülen.', 'Die Pumpe brummt, das Fass macht den Rest.', 'Schlauch ausrollen, Düse auf Brause.', 'Der Schlauch reicht bis ganz hinten.'],
   tool_kanne: ['Erst die Kanne an der Tonne füllen.', 'Kanne füllen, Moment.', 'Regenwasser ist das beste.', 'Kurz zur Regentonne.', 'Die Kanne ist leer, erst mal auffüllen.', 'Gluck, gluck, gluck.', 'Ich hol Wasser.', 'Zur Tonne und zurück.', 'Moment, Wasser holen.', 'Eine volle Kanne, bitte.'],
   tool_schirm: ['Ich hol mir lieber den Schirm.', 'Es tröpfelt. Wo ist mein Schirm?', 'Regen! Schirm holen.', 'Nass werden muss ich ja nicht.', 'Kurz in den Schuppen, Schirm holen.', 'Der Garten freut sich, ich hol den Schirm.', 'Regenwetter, Schirmwetter.', 'Oh, es regnet. Schirm!', 'Wo hab ich den Schirm gelassen?', 'Unterm Schirm ist es gemütlich.'],
   tool_maeher: ['Ich hol den Mäher.', 'Die Wiese ist ganz schön hoch, Mäher her.', 'Kurz in den Schuppen, den Mäher.', 'Zeit zum Mähen.', 'Der Spindelmäher, schön leise.', 'Mähen, dann riecht es nach Sommer.', 'Mäher holen, Moment.', 'Die Gänseblümchen lass ich stehen.', 'Bahn für Bahn, gleich geht es los.', 'Frisch gemähtes Gras, mein Lieblingsduft.'],
@@ -3747,7 +3893,15 @@ const refresh = (force, quiet, keepPanel) => {
       const shp = [clipLawn(pts2), clipLawn([tq(0, 0.1), tq(tl, 0.07), tq(tl, -0.07), tq(0, -0.1)])].filter((q) => q.length > 2).map((q) => new THREE.Shape(q)); sh.geometry.dispose(); sh.geometry = new THREE.ShapeGeometry(shp); sh.visible = shp.length > 0;
     });
     // Sonnenstunden je Feld: Nachbarpflanzen im selben Beet und die Obstbäume
-    const HSn = hedgeAt(st.year, d);
+    // Schatten von Hecken und Schuppen als Fläche auf dem Rasen: je Wand ein Viereck bis zur Spitze des Schattens
+    const HSn = shadeAt(st.year, d);
+    if (s.el > 0.1 && !solo) {
+      const k = 1 / Math.tan(s.el), shp = [], hull = (P) => { P.sort((a, b) => a.x - b.x || a.y - b.y); const cr = (o, a, b) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x), lo = [], up = []; P.forEach((p) => { while (lo.length > 1 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }); P.slice().reverse().forEach((p) => { while (up.length > 1 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); }); return lo.slice(0, -1).concat(up.slice(0, -1)); };
+      const wq = ([ax, az, bx, bz, h]) => { const ox = dx * h * k, oz = dz * h * k; return [new THREE.Vector2(ax, -az), new THREE.Vector2(bx, -bz), new THREE.Vector2(bx + ox, -(bz + oz)), new THREE.Vector2(ax + ox, -(az + oz))]; };
+      hedgeAt(st.year, d).forEach((q) => shp.push(hull(wq(q))));
+      const sw = shedWalls(); if (sw.length) shp.push(hull([].concat(...sw.map(wq))));
+      const cs = shp.map(clipLawn).filter((q) => q.length > 2).map((q) => new THREE.Shape(q)); wallShadow.geometry.dispose(); wallShadow.geometry = new THREE.ShapeGeometry(cs); wallShadow.visible = cs.length > 0;
+    } else wallShadow.visible = false;
     sunHours = cells.map((c) => {
       let n = 0;
       for (let h = 4.5; h <= 21.75; h += 0.25) {
@@ -3760,7 +3914,7 @@ const refresh = (force, quiet, keepPanel) => {
       return n;
     });
     shadeNow = cells.map((c) => s.el > 0.02 && (treeBlocks(c.x, c.b.h, c.z, v.x, v.y, v.z) || (HSn.length > 0 && hedgeHit(HSn, c.x, c.b.h, c.z, v.x, v.y, v.z))));
-  } else { cells.forEach((c) => { c.shadow.visible = false; }); Object.values(TREES3).forEach((T) => { T.shadow.visible = false; }); sunHours = null; shadeNow = null; }
+  } else { wallShadow.visible = false; cells.forEach((c) => { c.shadow.visible = false; }); Object.values(TREES3).forEach((T) => { T.shadow.visible = false; }); sunHours = null; shadeNow = null; }
   BEDS.forEach((b) => drawSoil(b, big));
   if (solo) drawRoots(solo, d);
   BEDS.forEach((b) => { const vis = !solo || b === solo; b.box.visible = vis && !solo; b.top.visible = vis; b.rootBox.visible = b === solo; b.roofM.visible = b.roof && !solo; b.collarRing.visible = b.collar && !solo; });
@@ -4399,8 +4553,9 @@ const faunaTap = (sx, sy) => {
 // Hier: Zeichnung, Laufen, Katzen verjagen, Graben, Flecken, Buddelecke.
 const DOGFUR = { braun: ['#a8733f', '#7f5429', '#e9cfa6'], schwarz: ['#35302d', '#221e1c', '#8a7f78'], hell: ['#e8c993', '#c9a46a', '#f8ecd4'], gefleckt: ['#f3eee5', '#d6cdbf', '#ffffff'] };
 const DOGSZ = { klein: 0.72, mittel: 1, gross: 1.3 };
-const DOG0 = { n: 'Fiete', fur: 'braun', size: 'mittel', ears: 'schlapp' };
-const sanDog = (o) => (o && typeof o === 'object' ? { n: cleanTxt(o.n, 18) || DOG0.n, fur: DOGFUR[o.fur] ? o.fur : DOG0.fur, size: DOGSZ[o.size] ? o.size : DOG0.size, ears: o.ears === 'steh' ? 'steh' : 'schlapp' } : null);
+const DOG0 = { n: 'Fiete', fur: 'braun', size: 'mittel', ears: 'schlapp', tail: 'rute' };
+const DOGTAIL = [['rute', 'Rute'], ['ringel', 'Ringelschwanz'], ['buschig', 'buschig'], ['stummel', 'Stummel']];
+const sanDog = (o) => (o && typeof o === 'object' ? { n: cleanTxt(o.n, 18) || DOG0.n, fur: DOGFUR[o.fur] ? o.fur : DOG0.fur, size: DOGSZ[o.size] ? o.size : DOG0.size, ears: o.ears === 'steh' ? 'steh' : 'schlapp', tail: DOGTAIL.some(([k]) => k === o.tail) ? o.tail : DOG0.tail } : null);
 // 128 × 96, Boden unten, Blick nach rechts
 const drawDog = (g, o, pose, f) => {
   const [fur, dark, light] = DOGFUR[o.fur] || DOGFUR.braun, ink = '#2a211c', spots = o.fur === 'gefleckt';
@@ -4417,7 +4572,14 @@ const drawDog = (g, o, pose, f) => {
     if (mood === 'happy') fP(g, '#e88a8a', [[x + 13, y + 8], [x + 17, y + 8], [x + 15, y + 15]]);
   };
   const body = (x, y, a, b, r) => { fE(g, x, y, a, b, fur, r || 0); fE(g, x + 3, y + b * 0.55, a * 0.7, b * 0.35, light, r || 0); if (spots) { fE(g, x - a * 0.35, y - b * 0.2, 7, 5, '#5b4636'); fE(g, x + a * 0.3, y - b * 0.35, 5, 4, '#a8733f'); } };
-  const tail = (x, y, up) => fQ(g, fur, 5, x, y, x - 10, y - (up ? 14 : 4), x - 14 + (up ? 4 : 0), y - (up ? 26 : -6));
+  const tail = (x, y, up) => {
+    const k = o.tail || 'rute';
+    if (k === 'stummel') return fE(g, x - 3, y - (up ? 3 : 0), 4.5, 3.4, fur, up ? -0.7 : 0);
+    if (k === 'ringel') { g.strokeStyle = fur; g.lineWidth = 5; g.beginPath(); g.arc(x - 2, y - 8, 6, Math.PI * 0.55, Math.PI * 2.25); g.stroke(); return; }
+    const ex = x - 14 + (up ? 4 : 0), ey = y - (up ? 26 : -6);
+    if (k === 'buschig') { fQ(g, fur, 9, x, y, x - 11, y - (up ? 12 : 3), ex, ey); fE(g, ex, ey, 4.5, 3.5, light); return; }
+    fQ(g, fur, 5, x, y, x - 10, y - (up ? 14 : 4), ex, ey);
+  };
   if (pose === 'walk' || pose === 'pee') {
     const ph = f / 4 * Math.PI * 2, s = pose === 'pee' ? 0 : Math.sin(ph), by = 58 - Math.abs(Math.cos(ph)) * 1.2;
     tail(36, by - 6, true);
@@ -4447,7 +4609,7 @@ const drawDog = (g, o, pose, f) => {
 const DOGPOSES = [['walk', 4], ['pee', 1], ['sit', 2], ['bark', 1], ['lie', 2], ['belly', 1], ['dig', 2]];
 const DOG = { m: mkFlat(0.42, 0.315), x: 0, z: 0, st: 'idle', path: [], walk: 0, t0: 0, next: 0, key: '', tex: {}, day: -1, done: {}, chaseT: 0, barkT: 0 };
 const dogTexFor = (pose) => {
-  const o = GARD.dog, key = o.fur + o.ears; if (DOG.key !== key) { DOG.key = key; DOG.tex = {}; }
+  const o = GARD.dog, key = o.fur + o.ears + o.tail; if (DOG.key !== key) { DOG.key = key; DOG.tex = {}; }
   if (!DOG.tex[pose]) { const p = pose.replace(/\d+$/, ''), f = +(pose.match(/\d+$/) || [0])[0]; DOG.tex[pose] = hiTex(128, 96, (g) => drawDog(g, o, p, f)); }
   return DOG.tex[pose];
 };
@@ -4481,6 +4643,7 @@ const dogPlanDay = (d) => {
   DOG.day = d; DOG.todo = [];
   const dg = dogDays().dig.find((e) => e.d === d);
   if (dg) { if (GARD.dogCorner) DOG.todo.push(['dig', GARD.dogCorner.x, GARD.dogCorner.z]); else { const e = SIM.dog.find((x) => x.d === d), c = e && cells[e.k]; if (c) DOG.todo.push(['dig', c.x, c.z + c.b.d / 2 + 0.1]); } }
+  const mk = (SIM.mark || []).find((e) => e.d === d), mc = mk && cells[mk.k]; if (mc) DOG.todo.push(['pee', mc.x + (mc.x > mc.b.x ? 0.22 : -0.22), mc.z + (mc.z > mc.b.z ? 0.22 : -0.22)]);
   const pe = dogDays().pee.find((e) => e.d === d); if (pe) { const L = LAWN; DOG.todo.push(['pee', L.x - L.w / 2 + 0.6 + pe.x * (L.w - 1.2), L.z - L.d / 2 + 0.6 + pe.z * (L.d - 1.2)]); }
 };
 const animDog = (t, dt) => {
@@ -4528,7 +4691,8 @@ const dogOpts = () => {
       + '<label class="chrRow"><span>Name</span><input id="dogName" maxlength="18" value="' + esc(o.n) + '"></label>'
       + '<div class="chrRow"><span>Fell</span><div class="chrOpts">' + Object.keys(DOGFUR).map((k) => sw('fur', k, k, o.fur === k, DOGFUR[k][0])).join('') + '</div></div>'
       + '<div class="chrRow"><span>Größe</span><div class="chrOpts">' + [['klein', 'klein'], ['mittel', 'mittel'], ['gross', 'groß']].map(([k, l]) => sw('size', k, l, o.size === k)).join('') + '</div></div>'
-      + '<div class="chrRow"><span>Ohren</span><div class="chrOpts">' + [['schlapp', 'Schlappohren'], ['steh', 'Stehohren']].map(([k, l]) => sw('ears', k, l, o.ears === k)).join('') + '</div></div></div></div>'
+      + '<div class="chrRow"><span>Ohren</span><div class="chrOpts">' + [['schlapp', 'Schlappohren'], ['steh', 'Stehohren']].map(([k, l]) => sw('ears', k, l, o.ears === k)).join('') + '</div></div>'
+      + '<div class="chrRow"><span>Schwanz</span><div class="chrOpts">' + DOGTAIL.map(([k, l]) => sw('tail', k, l, (o.tail || 'rute') === k)).join('') + '</div></div></div></div>'
       + '<div class="note">Der Hund verjagt Katzen, dann scharren sie seltener in der Saat. Er gräbt aber auch mal ein Loch ins Beet (eine Buddelecke hilft), und gelbe Flecken im Rasen verschwinden, wenn man gleich nachgießt.</div>' : '');
 };
 const dogBind = (box, again) => {
@@ -4542,6 +4706,15 @@ const dogBind = (box, again) => {
 const stG = new THREE.Group(); scene.add(stG);
 const fleeceM = new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: 0x9a9a96, transparent: true, opacity: 0.5, side: THREE.DoubleSide, depthWrite: false });
 const bandM = new THREE.MeshLambertMaterial({ color: 0xe8d9a0 });
+// Leimring (grünlich, glänzend) und Ameisenstraße am Stamm (die Ameisen zeigen, dass oben Läuse sitzen)
+const leimM = new THREE.MeshLambertMaterial({ color: 0x6f7f3a, emissive: 0x1a2008 });
+const antM = new THREE.MeshBasicMaterial({ color: 0x1b1410 });
+const treeLeimOn = (t, d) => { const r = TSIM[t.id]; return TACTS.some((e) => e.t === 'leim' && e.tr === t.id && e.y === st.year && d >= e.d) || (!!r && r.leim && !TACTS.some((e) => e.t === 'leim' && e.tr === t.id && e.y === st.year) && d < 200); };
+// Läuse an Tag d (0–1) und ob Ameisen den Stamm hochlaufen
+// Stammdicke in Höhe h, wie der Stamm in 60-szene.js gebaut ist (Kegelstumpf, oben 55 %)
+const trunkR = (t, h) => { const rT = Math.min(0.16, 0.035 + 0.009 * t.s.age), L = ulOf(t.art, t.ul).stem + 0.12; return rT * (1 - 0.45 * Math.min(1, h / L)); };
+const treeLausAt = (t, d) => { const r = TSIM[t.id]; if (!r || !r.laus) return 0; return r.laus[Math.max(1, Math.min(366, Math.floor(d)))] || 0; };
+const treeAntsAt = (t, d) => treeLausAt(t, d) > 0.05 && !treeLeimOn(t, d) && WX.tmax[Math.max(1, Math.min(366, Math.floor(d)))] > 12;
 // Vogelnetz: dunkelgrünes Gitter, über Beet (Tunnel) oder Baumkrone
 const netM = new THREE.MeshBasicMaterial({ map: (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); g.strokeStyle = 'rgba(40,70,50,0.9)'; g.lineWidth = 3; for (let i = 0; i <= 64; i += 16) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 64); g.stroke(); g.beginPath(); g.moveTo(0, i); g.lineTo(64, i); g.stroke(); } const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(10, 10); return t; })(), transparent: true, side: THREE.DoubleSide, depthWrite: false });
 const treeNetOn = (t, d) => TACTS.some((e) => e.t === 'netT' && e.tr === t.id && e.y === st.year && d >= e.d && d <= 225);
@@ -4561,7 +4734,8 @@ const updStates = (d, solo) => {
   const q = Math.floor(d);
   const gm = BEDS.map((b) => !solo && grassMulchOn(b, q)), bn = BEDS.map((b) => !solo && b.net), tn = GARD.trees.map((t) => treeNetOn(t, q));
   const dc = GARD.trees.map((t) => discOf(t, q)), bf = BEDS.map((b) => !solo && fleeceOnAt(b, q)), tf = GARD.trees.map((t) => treeFleeceOn(t, q)), tb = GARD.trees.map((t) => treeBandOn(t, q));
-  const key = q + '|' + planVer + '|' + simVer + '|' + !!solo + '|' + bf.join('') + gm.join('') + bn.join('') + tn.join('') + tf.join('') + tb.join('') + dc.join(',') + GARD.trees.map((t) => t.id + t.x + t.z).join();
+  const tl = GARD.trees.map((t) => (treeLeimOn(t, q) ? 1 : 0) + (treeAntsAt(t, q) ? 2 : 0) );
+  const key = q + '|' + planVer + '|' + simVer + '|' + !!solo + '|' + bf.join('') + gm.join('') + bn.join('') + tn.join('') + tf.join('') + tb.join('') + tl.join('') + dc.join(',') + GARD.trees.map((t) => t.id + t.x + t.z).join();
   if (key === stKey) return; stKey = key;
   stG.children.slice().forEach((m) => stG.remove(m));
   BEDS.forEach((b, n) => {
@@ -4575,9 +4749,13 @@ const updStates = (d, solo) => {
   GARD.trees.forEach((t, n) => {
     if (dc[n]) { const m = new THREE.Mesh(STG.disc, dc[n] === 'mulchT' ? discMulchM : discSoilM); m.scale.set(DISCR, DISCR, 1); m.rotation.x = -Math.PI / 2; m.position.set(t.x, 0.012, t.z); m.userData.disc = t.id + ':' + dc[n]; stG.add(m); }
     if (tn[n]) { const g = treeGeoAt(t, q), m = new THREE.Mesh(STG.ball, netM); m.scale.set(g.R * 1.1, Math.max(0.4, (g.H - g.cy) * 1.12), g.R * 1.1); m.position.set(t.x, g.cy, t.z); m.renderOrder = 2; m.userData.netT = t.id; stG.add(m); }
-    if (!tf[n] && !tb[n]) return; const g = treeGeoAt(t, q);
+    if (!tf[n] && !tb[n] && !tl[n]) return; const g = treeGeoAt(t, q);
+    const stem = ulOf(t.art, t.ul).stem;
+    if (tl[n] & 1) { const m = new THREE.Mesh(STG.tube, leimM); const rr = trunkR(t, 0.75) + 0.012; m.scale.set(rr, 1.4, rr); m.position.set(t.x, 0.75, t.z); m.userData.leim = t.id; stG.add(m); }
+    if (tl[n] & 2) { for (let i = 0; i < 14; i++) { const h = 0.1 + (stem - 0.1) * i / 13, a = 0.6 + 0.35 * Math.sin(i * 1.7 + q), m = new THREE.Mesh(STG.ball, antM); m.scale.set(0.012, 0.018, 0.012); const rr = trunkR(t, h) + 0.008; m.position.set(t.x + Math.cos(a) * rr, h, t.z + Math.sin(a) * rr); m.userData.ant = t.id; stG.add(m); } }
+    if (!tf[n] && !tb[n]) return;
     if (tf[n]) { const m = new THREE.Mesh(STG.ball, fleeceM); m.scale.set(g.R * 1.08, Math.max(0.4, (g.H - g.cy) * 1.1), g.R * 1.08); m.position.set(t.x, g.cy, t.z); m.renderOrder = 2; m.userData.fleeceT = t.id; stG.add(m); }
-    if (tb[n]) { const m = new THREE.Mesh(STG.tube, bandM); const rr = Math.max(0.035, (g.r || 0.06) * 1.15); m.scale.set(rr, 1, rr); m.position.set(t.x, 0.55, t.z); m.userData.band = t.id; stG.add(m); }
+    if (tb[n]) { const m = new THREE.Mesh(STG.tube, bandM); const rr = trunkR(t, 0.55) + 0.015; m.scale.set(rr, 1.6, rr); m.position.set(t.x, 0.55, t.z); m.userData.band = t.id; stG.add(m); }
   });
 };
 // Baumscheiben ohne Gras: [x, z, Radius] (die Wiese lässt sie aus, 93-wiese.js)
@@ -4784,6 +4962,7 @@ const CMD = {
   hedge(side, kind) { const o = (GARD.hedges || []).filter((H) => H.s !== side); if (kind) o.push({ s: side, k: kind, y: st.year, d: today() }); GARD.hedges = o.length ? o : undefined; if (!kind) ACTS = ACTS.filter((e) => !(e.t === 'hedgecut' && e.b === 'h' + side)); applyGarden(false); },
   power(o) { GARD.power = sanPower(o); resim(); },
   shedKit(k) { if (k) GARD.shed.kit = sanKit(k); else delete GARD.shed.kit; shedTick(); resim(); },
+  shedMove(o) { GARD.shed.x = o.x; GARD.shed.z = o.z; applyGarden(false); },
   bath(o) { GARD.bath = o ? { x: o.x, z: o.z } : null; applyGarden(false); },
   pondKind(kind) { const p = GARD.pond; if (!p || p.kind === kind) return; p.kind = kind; p.ky = st.year; p.kd = today(); resim(); },
   scare(x, z) { if (x == null) GARD.scare = null; else GARD.scare = { x, z, y: st.year, d: today(), hat: GARD.scare ? GARD.scare.hat : 0, coat: GARD.scare ? GARD.scare.coat : 0 }; resim(); },
@@ -4992,6 +5171,9 @@ const stageText = (c, d) => {
   if (k === 'R') return d < 95 ? 'Winterruhe' : d < 115 ? 'treibt aus' : d < 152 ? 'Blüte · BBCH 6x' : d < 194 ? 'Erntezeit · BBCH 8x' : 'bildet Ausläufer';
   if (k === 'U') return x < 172 ? 'Ranken klettern am Gitter' : x < 192 ? 'Blüte, erste Früchte' : 'Erntezeit: jung pflücken, dann kommen neue';
   if (k === 'Y') return x < 168 ? 'Blätter wachsen' : x < 183 ? 'Blüte, erste Früchte' : 'Erntezeit: mit 20 cm pflücken';
+  if (PERBL[k]) return d < 85 ? 'Winterruhe' : d < p.m ? 'treibt aus' : d >= PERBL[k][0] && d < PERBL[k][1] ? 'Blüte · Bienenweide, weiter ernten' : d < p.hw[1] ? 'Erntezeit: laufend schneiden' : 'zieht ein, Winterruhe';
+  if (k === 'H') return x < 150 ? 'rankt am Reisig' : x < 166 ? 'Blüte, Hülsen setzen an' : 'Hülsen prall: pflücken';
+  if (k === 'I') return x < 185 ? 'wächst, braucht Wärme' : x < 215 ? 'Blüte, grüne Früchte' : 'Früchte färben sich rot';
   if (k === 'X') return x < 185 ? 'Laub wächst · Spitzen ernten' : x < 225 ? 'Dolden blühen, Schwebfliegen kommen' : 'Samen reifen';
   if (k === 'Q') return x < 185 ? 'Ranken wachsen' : x < 238 ? 'Blüte, Früchte setzen an' : x < 255 ? 'Früchte färben sich' : 'erntereif, wenn der Stiel verkorkt';
   return d < p.m - 8 ? 'wächst · ' + Math.round(SS(p.a, p.m, d) * 100) + ' %' : d < p.m ? 'fast erntereif' : 'erntereif bis ' + fmt(endOf(p));
@@ -5012,7 +5194,7 @@ const bedById = (id) => BEDS.find((b) => b.id === id);
 // Ertrag erklären: welche Faktoren kosten wie viel
 const yieldWhy = (c, pi) => {
   const y = c.ys && c.ys[pi]; if (!y) return '';
-  const parts = [['Stickstoff', 0.5 + 0.5 * y.n], ['Wasser', 0.5 + 0.5 * y.w], ['Licht', y.l], ['Krautfäule', y.h], ['Schnecken', y.s], ['Fruchtfolge', y.r], ['Platz', y.p == null ? 1 : y.p], ['Blattläuse', y.a == null ? 1 : y.a], ['Bestäubung', y.po == null ? 1 : y.po], ['Vögel', y.bi == null ? 1 : y.bi]].filter(([, v]) => v < 0.985);
+  const parts = [['Stickstoff', 0.5 + 0.5 * y.n], ['Wasser', 0.5 + 0.5 * y.w], ['Licht', y.l], ['Krautfäule', y.h], ['Schäden durch Schnecken, Frost und Tiere', y.s], ['Fruchtfolge', y.r], ['Platz', y.p == null ? 1 : y.p], ['Blattläuse', y.a == null ? 1 : y.a], ['Bestäubung', y.po == null ? 1 : y.po], ['Vögel', y.bi == null ? 1 : y.bi]].filter(([, v]) => v < 0.985);
   return parts.length ? parts.map(([n, v]) => n + ' −' + Math.round((1 - v) * 100) + ' %').join(', ') : 'nichts bremst';
 };
 // Wetter der nächsten 7 Tage: Wetterbericht, wenn geladen, sonst die Witterung des Modells
@@ -5072,7 +5254,7 @@ const healthCard = (d) => {
     if (ap > 0.15) h += '<div class="note" style="margin:0"><strong>Blattläuse</strong> mögen warmes, trockenes Wetter; Starkregen spült sie ab. Marienkäfer, Schwebfliegen und Florfliegen kommen mit etwas Verzug, Blühpflanzen wie Ringelblume und Phacelia locken sie an.' + ok('belegt') + '</div>'; }
   h += '<div class="meter"><span>Schnecken</span><i><u style="width:' + Math.min(100, sp / 3.5 * 100) + '%;background:' + hCol(Math.min(0.9, sp / 4)) + '"></u></i><em>' + (sp > 2.4 ? 'viele' : sp > 1.2 ? 'einige' : 'wenige') + '</em></div>';
   if (blight.length) h += '<div class="note" style="margin:0"><strong>Krautfäule</strong> an ' + blight.length + ' Pflanzen (' + [...new Set(blight.map((c) => nmK(phaseOf(c, d) ? phaseOf(c, d).k : c.ch)))].join(', ') + '). Pilzsporen keimen bei nassen Blättern und 15–25 °C.' + ok('belegt') + '</div>';
-  h += '<div class="note" style="margin:0">' + (st.hedgehog ? 'Ein Igel wohnt im Laubhaufen und frisst nachts Schnecken.' + ok('plausibel') : GARD.pile ? 'Der Laubhaufen liegt bereit. Vielleicht zieht im Frühjahr ein Igel ein.' : 'Ein Laubhaufen in einer ruhigen Ecke lädt Igel ein, die Schnecken fressen.') + '</div>';
+  h += '<div class="note" style="margin:0">' + (st.hedgehog ? 'Ein Igel wohnt ' + (hogHome() || { t: 'im Garten' }).t + ' und frisst nachts Schnecken.' + ok('plausibel') : GARD.pile ? 'Der Laubhaufen liegt bereit. Vielleicht zieht im Frühjahr ein Igel ein.' : hogHedge() ? 'Unter der Wildhecke liegt genug Laub: Vielleicht überwintert dort bald ein Igel.' : 'Ein Laubhaufen in einer ruhigen Ecke oder eine Wildhecke lädt Igel ein, die Schnecken fressen.') + '</div>';
   if (!GARD.pile) h += '<button class="btn ghost" data-act="pile">Laubhaufen anlegen</button>';
   return h + '</div>';
 };
@@ -5105,7 +5287,7 @@ const faunaCard = (d) => {
 };
 const nTiles = (c, d, p) => {
   const k = p.k, s = stressAt(c, d, 7), v = nAt(c, d), sw = wstressAt(c, d, 3), wf = wAt(c, d), sl = lstressAt(c, d), hv = c.hs[dI(d)], dm2 = c.sd[dI(d)], warn = (x) => (x ? ' style="color:var(--acc-ink)"' : '');
-  return '<div class="m"><span>Stickstoff gedeckt</span><b' + warn(k !== 'B' && s < 0.72) + '>' + (k === 'B' ? 'bindet selbst' : pct(s)) + '</b></div><div class="m"><span>Boden-N hier</span><b>' + v.toFixed(1).replace('.', ',') + ' g/m²</b></div>'
+  return '<div class="m"><span>Stickstoff gedeckt</span><b' + warn(!LEGUM[k] && s < 0.72) + '>' + (LEGUM[k] ? 'bindet selbst' : pct(s)) + '</b></div><div class="m"><span>Boden-N hier</span><b>' + v.toFixed(1).replace('.', ',') + ' g/m²</b></div>'
     + '<div class="m"><span>Wasser gedeckt</span><b' + warn(sw < 0.6) + '>' + pct(sw) + '</b></div><div class="m"><span>Bodenfeuchte</span><b>' + pct(wf) + '</b></div>'
     + '<div class="m"><span>Licht gedeckt</span><b' + warn(sl < 0.85) + '>' + pct(sl) + '</b></div><div class="m"><span>Gesundheit</span><b' + warn(hv > 0.1 || dm2 > 0.2) + '>' + (hv > 0.02 ? 'Krautfäule ' + pct(hv) : dm2 > 0.05 ? 'Fraß ' + pct(dm2) : 'gesund') + '</b></div>';
 };
@@ -5117,7 +5299,7 @@ const nNote = (c, d, p) => {
   { const y = c.ys && c.ys[pi]; if (SPC[k] && y && y.room != null) t += '<strong>Platz:</strong> ' + (y.room * SPC[k]).toFixed(1).replace('.', ',') + ' von ' + SPC[k] + ' Feldern, ' + nmK(k) + ' braucht ' + SPCT[k] + (y.room < 0.85 ? '. Freie oder niedrig bepflanzte Nachbarfelder geben ihr Raum' : '') + '.' + ok('plausibel') + ' '; }
   if (BIRDL[k]) { const y = c.ys && c.ys[pi], lo = y && y.bi != null ? 1 - y.bi : 0; t += '<strong>Amseln:</strong> holen ohne Schutz etwa ein Viertel der reifen Erdbeeren' + (c.b.net ? '; das Netz hält sie ab' : GARD.scare && scareEff(c.x, c.z, Math.floor(d)) > 0.05 ? '; die Vogelscheuche schreckt sie noch ab' : '') + '. Hier: ' + pct(lo) + ' Verlust.' + ok('plausibel') + ' '; }
   if (POLL[k]) t += (k === 'Q' || k === 'U' || k === 'Y' ? (k === 'Q' ? 'Kürbis' : k === 'U' ? 'Gurken' : 'Zucchini') + 'blüten sind nur einen Vormittag offen und brauchen Hummeln oder Bienen.' : 'Gut bestäubte Erdbeeren werden größer und gleichmäßiger.') + ' Bestäuber fliegen bei Wärme und ohne Regen; Ringelblume, Phacelia und Basilikum locken mehr davon an.' + ok('belegt') + ' ';
-  if (k === 'B') t += 'Knöllchenbakterien binden Luftstickstoff. Nach der Ernte bleiben Wurzeln und Blätter mit etwa 25 kg N/ha im Beet.' + ok('belegt');
+  if (LEGUM[k]) t += 'Knöllchenbakterien binden Luftstickstoff. Nach der Ernte bleiben Wurzeln und Blätter mit etwa 25 kg N/ha im Beet.' + ok('belegt');
   else if (share.length) t += 'Teilt Wurzelraum mit ' + share.join(', ') + (sp >= 0.3 ? '; reicht weit in die Nachbarfelder.' : '.');
   const rl = c.rl[dI(d)]; if (rl < 0.7) t += ' Bekommt heute ' + pct(rl) + ' der freien Sonne' + (treeShades(c, d) ? ', der Baum beschattet.' : ', Nachbarpflanzen beschatten.');
   const rt = rotOf(c, k, st.year); if (rt[1]) t += ' <span style="color:var(--acc-ink)">' + rt[1] + '.</span>';
@@ -5159,7 +5341,7 @@ const nTasks = (d) => {
   BEDS.forEach((b) => {
     if (actsOf('comp', b.id, st.year).some((e) => e.d <= d && e.d > d - 30)) return;
     let worst = null;
-    b.cells.forEach((c) => { const p = phaseOf(c, d); if (!p || p.k === 'B' || !YLD[p.k]) return; const s = nNeed(c, d); if (s < 0.72 && (!worst || s < worst[1])) worst = [nmK(p.k), s]; });
+    b.cells.forEach((c) => { const p = phaseOf(c, d); if (!p || LEGUM[p.k] || !YLD[p.k]) return; const s = nNeed(c, d); if (s < 0.72 && (!worst || s < worst[1])) worst = [nmK(p.k), s]; });
     if (worst) out.push({ b: b.n, t: worst[0] + ': Stickstoff wird knapp, Kompost geben', n: true, act: 'comp' });
   });
   if (!autoWater) BEDS.forEach((b) => { if (actsOf('water', b.id, st.year).some((e) => e.d <= d && e.d > d - 3)) return; const dryC = b.cells.find((c) => phaseOf(c, d) && Math.min(wstressAt(c, d + 3, 3), wstressAt(c, d, 2)) < 0.7); if (dryC) out.push({ b: b.n, t: 'Boden trocknet aus, gießen', n: true, act: 'water' }); });
@@ -5297,6 +5479,7 @@ const treeLoss = (t) => {
   add('Bienenwetter in der Blüte', 1 - (r.pw || 1), 'plausibel');
   add('Schorf', w((q) => 0.45 * q.Sf), 'belegt');
   add(OBST[t.art].wick || 'Wickler', 0.8 * r.wick, 'plausibel');
+  add('Blattläuse' + (r.ants > 20 ? ', von Ameisen gehütet' : ''), 0.35 * (r.lausM || 0), 'plausibel');
   add('Monilia', r.monF + w((q) => q.mon), 'plausibel');
   add('Trockenheit', 0.3 * (1 - r.wf), 'Modell');
   add('Schatten in der Krone', 0.12 * (1 - r.lightIn), 'Modell');
@@ -5355,8 +5538,8 @@ const cutPreview = (t, k, g, d) => {
   h += '<div class="btnrow"><button class="btn ghost" data-act="tCutX">Abbrechen</button><button class="btn" data-act="tCutDo"' + (why ? ' disabled' : '') + '>Jetzt schneiden</button></div>';
   return h + '<div class="note">Vorschau mit demselben Modell und Wetter wie die Ernteprognose.' + ok('Modell') + '</div>';
 };
-const TACTN = { cut: 'Schnitt', thin: 'Ausgedünnt', waterT: 'Gegossen (100 l)', fleeceT: 'Vlies über der Blüte', band: 'Wellpappgürtel angelegt', fall: 'Fallobst gesammelt', rake: 'Laub gerecht', mumien: 'Fruchtmumien entfernt', graft: 'Veredelt', reiser: 'Edelreiser geschnitten', monilia: 'Monilia-Triebe geschnitten', disc: 'Baumscheibe freigehalten', mulchT: 'Baumscheibe gemulcht', netT: 'Vogelnetz über die Krone' };
-const TCARE = [['thin', 'Ausdünnen', '#c0603a'], ['waterT', 'Gießen, 100 l', '#3f7fae'], ['fleeceT', 'Vlies über die Blüte', '#6f8aa0'], ['band', 'Wellpappgürtel', '#a5763a'], ['fall', 'Fallobst sammeln', '#8a6a3c'], ['rake', 'Laub rechen', '#8a7a3c'], ['mumien', 'Fruchtmumien holen', '#6b4a2a'], ['monilia', 'Monilia-Triebe schneiden', '#8a6a3c'], ['disc', 'Baumscheibe freihalten', '#7a6a3c'], ['mulchT', 'Baumscheibe mulchen', '#9a7a3c'], ['netT', 'Netz gegen Stare', '#4f6a5a']];
+const TACTN = { cut: 'Schnitt', thin: 'Ausgedünnt', waterT: 'Gegossen (100 l)', fleeceT: 'Vlies über der Blüte', band: 'Wellpappgürtel angelegt', fall: 'Fallobst gesammelt', rake: 'Laub gerecht', mumien: 'Fruchtmumien entfernt', graft: 'Veredelt', reiser: 'Edelreiser geschnitten', monilia: 'Monilia-Triebe geschnitten', disc: 'Baumscheibe freigehalten', mulchT: 'Baumscheibe gemulcht', netT: 'Vogelnetz über die Krone', leim: 'Leimring angelegt' };
+const TCARE = [['thin', 'Ausdünnen', '#c0603a'], ['waterT', 'Gießen, 100 l', '#3f7fae'], ['fleeceT', 'Vlies über die Blüte', '#6f8aa0'], ['band', 'Wellpappgürtel', '#a5763a'], ['fall', 'Fallobst sammeln', '#8a6a3c'], ['rake', 'Laub rechen', '#8a7a3c'], ['mumien', 'Fruchtmumien holen', '#6b4a2a'], ['monilia', 'Monilia-Triebe schneiden', '#8a6a3c'], ['disc', 'Baumscheibe freihalten', '#7a6a3c'], ['mulchT', 'Baumscheibe mulchen', '#9a7a3c'], ['netT', 'Netz gegen Stare', '#4f6a5a'], ['leim', 'Leimring gegen Ameisen', '#6a7a3a']];
 const tactLine = (e, t) => TACTN[e.t] + (e.t === 'cut' ? ': ' + CUTK[e.k][0] + (e.g >= 0 && t ? ' (' + grpName(t.s.G[e.g] || {}, e.g) + ')' : '') : e.t === 'graft' ? ': ' + GRAFTM[e.k][0] + ' mit ‚' + sortOf(sortArt(e.v), e.v).n + '‘' + (t ? ' auf ' + grpName(t.s.G[e.g] || {}, e.g) : '') : e.t === 'reiser' ? ': ‚' + sortOf(sortArt(e.v), e.v).n + '‘' + (e.tr === 'boerse' ? ' von der Reiserbörse' : '') : '');
 // ---------- Planungsmodus ----------
 const renderTree = (t, d) => {
@@ -5407,7 +5590,7 @@ const pollBox = (t, r) => {
   if (v.sf < 1) h += dn.length ? 'Pollenspender im Garten: ' + dn.map(esc).join(', ') + '. ' : 'Im Garten blüht keine passende Sorte zur selben Zeit; die Bienen bringen Pollen aus Nachbargärten mit, etwa ' + pct(sp.neigh) + ' Ansatz. ';
   h += 'In der Blüte waren ' + (r.fly || 0) + ' von ' + (r.bloomDays || 0) + ' Tagen gutes Flugwetter für Bienen (ab ' + (GARD.hotel ? '11 °C mit Mauerbienen' : '13 °C') + ').' + ok('belegt') + '</div>';
   if (!GARD.hotel) h += '<div class="btnrow"><button class="btn ghost" data-act="tStruct" data-k="hotel">Nisthilfe für Mauerbienen aufhängen</button></div>';
-  if (!GARD.nest && sp.wick) h += '<div class="btnrow"><button class="btn ghost" data-act="tStruct" data-k="nest">Nistkasten für Meisen aufhängen</button></div>';
+  if (!GARD.nest && sp.wick) h += '<div class="btnrow"><button class="btn ghost" data-act="tStruct" data-k="nest"' + (GARD.build ? ' disabled' : '') + '>Nistkasten für Meisen ' + (GARD.ups && GARD.ups.bench ? 'an der Werkbank bauen' : 'aufhängen') + '</button></div>';
   return h;
 };
 const graftBox = (t, d, G) => {
@@ -5448,7 +5631,7 @@ ACT.tCutX = () => { tCut = null; renderPanel(); };
 ACT.tCutDo = () => { const t = treeSel(); if (!t || !tCut) return; const c = tCut; if (CMD.tact('cut', t.id, { g: c.g, k: c.k })) { tCut = null; figDo(treeSpot(t), 'kneel', TLINE.cut, null, 'Tcut'); toast(CUTK[c.k][0] + ': erledigt'); } };
 ACT.tAct = (el) => { const t = treeSel(), k = el.dataset.t; if (!t || el.getAttribute('aria-pressed') === 'true') return; if (CMD.tact(k, t.id, {})) figDo(treeSpot(t), POSE[k === 'waterT' ? 'water' : 'kneel'], TLINE[k], null, 'T' + k); };
 ACT.tUn = (el) => CMD.untact(el.dataset.t, el.dataset.tr, +el.dataset.d, el.dataset.g === '' ? null : +el.dataset.g, el.dataset.k || null, el.dataset.v || null);
-ACT.tStruct = (el) => CMD.structure(el.dataset.k);
+ACT.tStruct = (el) => { if (el.dataset.k === 'nest' && GARD.ups && GARD.ups.bench) { CMD.craft('nest'); toast('An der Werkbank entsteht ein Nistkasten: zwei Tage, dann hängt er am Baum.'); renderPanel(); return; } CMD.structure(el.dataset.k); };
 ACT.tGv = (el) => { tGv = el.value; renderPanel(); };
 ACT.tGk = (el) => { tGk = el.value; renderPanel(); };
 ACT.tBv = (el) => { tBv = el.value; renderPanel(); };
@@ -5489,7 +5672,7 @@ ACT.pUl = (el) => { pUl = el.value; renderPanel(); };
 ACT.addTree = () => treePlaceStart(pArt, pV, pUl); // Platz im Garten wählen (84b-baumplatz.js)
 ACT.delTree = (el) => CMD.removeTree(el.dataset.id);
 // ---------- Cozy-Modus ----------
-const TLINE = lineSet('T', ['cut', 'thin', 'waterT', 'fleeceT', 'band', 'fall', 'rake', 'mumien', 'monilia', 'graft', 'reiser', 'disc', 'mulchT', 'netT']);
+const TLINE = lineSet('T', ['cut', 'thin', 'waterT', 'fleeceT', 'band', 'fall', 'rake', 'mumien', 'monilia', 'graft', 'reiser', 'disc', 'mulchT', 'netT', 'leim']);
 const treeMood = (t, d) => {
   const r = TSIM[t.id]; if (!r) return { k: 'rest', why: '' };
   const q = Math.floor(d), dd = dI(q), lf = r.leaf[q];
@@ -5534,7 +5717,7 @@ const reiserBank = () => {
 };
 // ---------- Pflanzplan-Editor ----------
 // Ein Feld trägt mehrere Pflanzungen nacheinander. "Ab heute" lässt Vergangenes stehen, "ganze Saison" plant neu.
-const CANDS = ['T', 'b', 'M', 'B', 'K', 'C', 'Z', 'S', 'P', 'Q', 'R', 'L', 'E', 'F', 'G', 'U', 'Y', 'D', 'N', 'J', 'X', '.'];
+const CANDS = ['T', 'b', 'M', 'B', 'K', 'C', 'Z', 'S', 'P', 'Q', 'R', 'L', 'E', 'F', 'G', 'U', 'Y', 'D', 'N', 'J', 'X', 'A', 'H', 'V', 'I', 'c', 't', 's', 'm', '.'];
 const undoStack = [];
 const pushUndo = () => { undoStack.push(JSON.stringify({ g: packGarden(), a: ACTS, ta: TACTS })); if (undoStack.length > 30) undoStack.shift(); };
 const undo = () => { const s = undoStack.pop(); if (!s) return; const o = JSON.parse(s); GARD = o.g; ACTS = o.a; if (o.ta) TACTS = o.ta; st.tsel = st.tsel && GARD.trees.some((t) => t.id === st.tsel) ? st.tsel : null; applyGarden(false); };
@@ -5666,20 +5849,24 @@ const applyGarden = (cam) => {
 // Alles hier ist Darstellung. Wirkungen auf das Modell laufen über CMD, genau wie im Planungsmodus.
 const MOODS = {
   ok: ['zufrieden', '#5a9a4e'], dry: ['durstig', '#3f7fae'], hungry: ['hungrig', '#c99a27'], sick: ['krank', '#8a6a3c'],
-  tight: ['zu eng', '#a3887a'], aphid: ['Läuse', '#6f8a2e'], ripe: ['erntereif', '#d9773a'], young: ['wächst an', '#7fae6a'], hurt: ['Schnecken', '#9a7a5a'],
+  tight: ['zu eng', '#a3887a'], aphid: ['Läuse', '#6f8a2e'], ripe: ['erntereif', '#d9773a'], young: ['wächst an', '#7fae6a'], hurt: ['Schnecken', '#9a7a5a'], pee: ['markiert', '#b48a4e'],
   heal: ['erholt sich', '#a3907a'], cared: ['gut versorgt', '#3f9a6a'], free: ['frei', '#a89a7a'], cold: ['friert', '#6f8aa0'],
   bloom: ['blüht', '#d77f9f'], heavy: ['trägt schwer', '#c0603a'], dense: ['zu dicht', '#6d7f3c'], rest: ['ruht', '#8f9aa6']
 };
 // was hilft: kurze Hinweise; traurig schaut nur, wem man gerade helfen kann
-const TIP = { dry: 'Gießen hilft.', hungry: 'Kompost hilft.', sick: 'Kranke Blätter abzupfen.', aphid: 'Läuse abspritzen.', cold: 'Vlies auflegen.', hurt: 'Schnecken absammeln.', ripe: 'Ernten!', tight: 'Nächstes Mal mit mehr Abstand pflanzen.', heal: 'Erholt sich von allein.', young: 'Wächst gerade an.', cared: 'Das tut gut.' };
-const SADM = ['dry', 'hungry', 'sick', 'cold', 'aphid', 'hurt', 'ripe'];
-const MOODACT = { dry: 'water', hungry: 'comp', sick: 'leaf', aphid: 'spray', cold: 'fleece', hurt: 'slug', ripe: 'harvest' };
+const TIP = { dry: 'Gießen hilft.', hungry: 'Kompost hilft.', sick: 'Kranke Blätter abzupfen.', aphid: 'Läuse abspritzen.', cold: 'Vlies auflegen.', hurt: 'Schnecken absammeln.', pee: 'Gleich mit der Gießkanne abspülen.', ripe: 'Ernten!', tight: 'Nächstes Mal mit mehr Abstand pflanzen.', heal: 'Erholt sich von allein.', young: 'Wächst gerade an.', cared: 'Das tut gut.' };
+const SADM = ['dry', 'hungry', 'sick', 'cold', 'aphid', 'hurt', 'pee', 'ripe'];
+const MOODACT = { dry: 'water', hungry: 'comp', sick: 'leaf', aphid: 'spray', cold: 'fleece', hurt: 'slug', pee: 'water', ripe: 'harvest' };
 const recent = (t, b, d, n) => actsOf(t, b.id, st.year).some((e) => e.d <= d && e.d > d - n);
 // Eine einzige Stelle bewertet die Pflanze, mit festen Schwellen aus denselben Modellwerten wie im Planungsmodus
 const moodOf = (c, d) => {
   const p = phaseOf(c, d); if (!p) return { k: 'free', why: stageText(c, d) };
   const dd = dI(d), b = c.b, pi = c.plan.indexOf(p), age = d - p.a, fd = Math.floor(d);
   if (c.hs[dd] > 0.02) return recent('leaf', b, fd, 5) ? { k: 'cared', why: 'kranke Blätter sind ab, Krautfäule an ' + pct(c.hs[dd]) + ' der Blätter' } : { k: 'sick', why: 'Krautfäule an ' + pct(c.hs[dd]) + ' der Blätter' };
+  // der Hund hat die Pflanze markiert: heute oder morgen abspülen hilft, danach werden die Spitzen braun
+  const mk = SIM.mark && SIM.mark.find((e) => e.k === c.k && fd >= e.d && fd - e.d < 24);
+  if (mk && fd - mk.d <= 1 && !recent('water', b, fd + 1, 2)) return { k: 'pee', why: (GARD.dog ? GARD.dog.n : 'Der Hund') + ' hat hier markiert. Gleich abspülen, dann bleiben die Spitzen grün' };
+  if (mk && !mk.rin) return { k: 'heal', why: 'braune Blattspitzen: ' + (GARD.dog ? GARD.dog.n : 'der Hund') + ' hat hier markiert. Wächst sich aus' };
   if (c.sd[dd] > 0.2 && age < 35) {
     if (SIM.sp[dd] > 1.6 && !b.collar && SLUG[p.k] && !recent('slug', b, fd, 3)) return { k: 'hurt', why: 'Schnecken fressen, ' + pct(c.sd[dd]) + ' geschädigt' };
     const cat = SIM.cat && SIM.cat.some((e) => e.k === c.k && e.d <= fd && e.d >= p.a);
@@ -5690,7 +5877,7 @@ const moodOf = (c, d) => {
   if (b._ap && b._ap[dd] > 0.3 && APH[p.k] >= 0.5 && !recent('spray', b, fd, 4)) return { k: 'aphid', why: 'Blattläuse im Beet, ' + (b._ld[dd] > 0.2 ? 'Marienkäfer helfen schon' : 'noch kaum Marienkäfer') };
   const sw = wstressAt(c, d, 3); if (sw < 0.6 && !recent('water', b, fd, 2)) return { k: 'dry', why: 'bekommt ' + pct(sw) + ' des Wassers, das sie braucht' };
   // Hunger: dieselbe Regel wie die Aufgabe „Kompost geben“ (jetzt oder in den nächsten vier Wochen knapp, kein Kompost seit 30 Tagen)
-  if (p.k !== 'B' && YLD[p.k] && !recent('comp', b, fd, 30)) { const s = nNeed(c, d); if (s < 0.72) return { k: 'hungry', why: 'bekommt bald nur ' + pct(s) + ' des Stickstoffs, den sie braucht' }; }
+  if (!LEGUM[p.k] && YLD[p.k] && !recent('comp', b, fd, 30)) { const s = nNeed(c, d); if (s < 0.72) return { k: 'hungry', why: 'bekommt bald nur ' + pct(s) + ' des Stickstoffs, den sie braucht' }; }
   if (YLD[p.k] && ripeIn(b, fd).some(([k]) => k === p.k)) return { k: 'ripe', why: 'reif, noch nicht eingesammelt' };
   const y = c.ys && c.ys[pi]; if (SPC[p.k] && y && y.room != null && y.room < 0.85) return { k: 'tight', why: 'hat ' + (y.room * SPC[p.k]).toFixed(1).replace('.', ',') + ' von ' + SPC[p.k] + ' Feldern Platz' };
   if (['water', 'comp', 'spray', 'slug', 'fleece', 'leaf'].some((t) => recent(t, b, fd, 3))) return { k: 'cared', why: 'gerade gepflegt' };
@@ -5699,9 +5886,9 @@ const moodOf = (c, d) => {
 };
 // flaches Gesicht mit kleinem Zeichen, passend zu den Pflanzenbildern
 const moodSVG = (k, s) => {
-  const [t, col] = MOODS[k] || MOODS.ok, sad = ['dry', 'hungry', 'sick', 'cold', 'aphid', 'hurt'].includes(k), flat = ['tight', 'free', 'heal', 'heavy', 'dense', 'rest'].includes(k);
+  const [t, col] = MOODS[k] || MOODS.ok, sad = ['dry', 'hungry', 'sick', 'cold', 'aphid', 'hurt', 'pee'].includes(k), flat = ['tight', 'free', 'heal', 'heavy', 'dense', 'rest'].includes(k);
   const mouth = sad ? '<path d="M8.5 16.2q3.5-2.6 7 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>' : flat ? '<path d="M8.8 15.4h6.4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>' : '<path d="M8.3 14.2q3.7 3.4 7.4 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
-  const glyph = { dry: '<path d="M20 1.5c1.6 2.2 2.6 3.6 2.6 5a2.6 2.6 0 0 1-5.2 0c0-1.4 1-2.8 2.6-5z" fill="#3f7fae" stroke="#fff" stroke-width="1"/>', hungry: '<path d="M17.5 7.5c0-3.5 2.4-5.6 5.5-5.6 0 3.2-2.3 5.6-5.5 5.6z" fill="#d9b23a" stroke="#fff" stroke-width="1"/>', sick: '<circle cx="20" cy="4.5" r="3.2" fill="#6b4a2a" stroke="#fff" stroke-width="1"/>', aphid: '<ellipse cx="20" cy="4.6" rx="3.3" ry="2.6" fill="#8fbf3a" stroke="#fff" stroke-width="1"/>', tight: '<path d="M16.5 4.5h7M16.5 4.5l2-2M16.5 4.5l2 2M23.5 4.5l-2-2M23.5 4.5l-2 2" stroke="#a3887a" stroke-width="1.6" stroke-linecap="round"/>', hurt: '<path d="M17 2.5a3.6 3.6 0 1 0 6 3.8 2.2 2.2 0 1 1-2.6-3.2" fill="#c8ad74" stroke="#fff" stroke-width="1"/>', heal: '<rect x="16.6" y="2.6" width="7" height="3.6" rx="1.8" fill="#e8d4b0" stroke="#fff" stroke-width="1" transform="rotate(-30 20 4.4)"/>', ripe: '<circle cx="20" cy="4.5" r="3.4" fill="#e0603f" stroke="#fff" stroke-width="1"/>', cold: '<path d="M20 1v7M17 2.8l6 3.4M23 2.8l-6 3.4" stroke="#6f8aa0" stroke-width="1.5" stroke-linecap="round"/>', young: '<path d="M20 8V4.5M20 5.5c-1.8 0-2.8-1-2.8-2.6 1.8 0 2.8 1 2.8 2.6zM20 4.8c1.6 0 2.6-.9 2.6-2.4-1.6 0-2.6.9-2.6 2.4z" stroke="#5a9a4e" stroke-width="1.2" fill="#7fae6a"/>', cared: '<path d="M20 8.2l-2.9-2.8a1.8 1.8 0 0 1 2.9-2.2 1.8 1.8 0 0 1 2.9 2.2z" fill="#e0603f" stroke="#fff" stroke-width="1"/>' }[k] || '';
+  const glyph = { dry: '<path d="M20 1.5c1.6 2.2 2.6 3.6 2.6 5a2.6 2.6 0 0 1-5.2 0c0-1.4 1-2.8 2.6-5z" fill="#3f7fae" stroke="#fff" stroke-width="1"/>', hungry: '<path d="M17.5 7.5c0-3.5 2.4-5.6 5.5-5.6 0 3.2-2.3 5.6-5.5 5.6z" fill="#d9b23a" stroke="#fff" stroke-width="1"/>', sick: '<circle cx="20" cy="4.5" r="3.2" fill="#6b4a2a" stroke="#fff" stroke-width="1"/>', aphid: '<ellipse cx="20" cy="4.6" rx="3.3" ry="2.6" fill="#8fbf3a" stroke="#fff" stroke-width="1"/>', tight: '<path d="M16.5 4.5h7M16.5 4.5l2-2M16.5 4.5l2 2M23.5 4.5l-2-2M23.5 4.5l-2 2" stroke="#a3887a" stroke-width="1.6" stroke-linecap="round"/>', pee: '<path d="M20 1.5c1.6 2.2 2.6 3.6 2.6 5a2.6 2.6 0 0 1-5.2 0c0-1.4 1-2.8 2.6-5z" fill="#d9b23a" stroke="#fff" stroke-width="1"/>', hurt: '<path d="M17 2.5a3.6 3.6 0 1 0 6 3.8 2.2 2.2 0 1 1-2.6-3.2" fill="#c8ad74" stroke="#fff" stroke-width="1"/>', heal: '<rect x="16.6" y="2.6" width="7" height="3.6" rx="1.8" fill="#e8d4b0" stroke="#fff" stroke-width="1" transform="rotate(-30 20 4.4)"/>', ripe: '<circle cx="20" cy="4.5" r="3.4" fill="#e0603f" stroke="#fff" stroke-width="1"/>', cold: '<path d="M20 1v7M17 2.8l6 3.4M23 2.8l-6 3.4" stroke="#6f8aa0" stroke-width="1.5" stroke-linecap="round"/>', young: '<path d="M20 8V4.5M20 5.5c-1.8 0-2.8-1-2.8-2.6 1.8 0 2.8 1 2.8 2.6zM20 4.8c1.6 0 2.6-.9 2.6-2.4-1.6 0-2.6.9-2.6 2.4z" stroke="#5a9a4e" stroke-width="1.2" fill="#7fae6a"/>', cared: '<path d="M20 8.2l-2.9-2.8a1.8 1.8 0 0 1 2.9-2.2 1.8 1.8 0 0 1 2.9 2.2z" fill="#e0603f" stroke="#fff" stroke-width="1"/>' }[k] || '';
   return '<svg class="mood" width="' + s + '" height="' + s + '" viewBox="0 0 24 24" role="img" aria-label="' + t + '"><circle cx="12" cy="13" r="9.5" fill="' + col + '"/><circle cx="9" cy="11.3" r="1.25" fill="#fff"/><circle cx="15" cy="11.3" r="1.25" fill="#fff"/>' + mouth + glyph + '</svg>';
 };
 // Sterne statt Prozent: dieselbe Ertragsvorschau (evalPlan) wie im Planungsmodus
@@ -6078,7 +6265,7 @@ ACT.chrEdit = () => chrEdit(false);
 // Im Garten: die wichtigste Aufgabe. Im Beet: wie es der Pflanze geht und was hilft, mit Knopf direkt an der Figur.
 const bubble = $('#bubble'); let sayTxt = '', sayUntil = 0, bubKey = '', bubDo = null, bubTxt = '', bubBtn = '';
 const say = (t, ms) => { sayTxt = t; sayUntil = performance.now() + (ms || 2800); };
-const MOODLINE = { dry: 'hat Durst.', hungry: 'hat Hunger.', sick: 'sieht krank aus.', aphid: 'hat Läuse.', cold: 'friert.', hurt: 'wird von Schnecken angeknabbert.', ripe: 'ist reif!' };
+const MOODLINE = { dry: 'hat Durst.', hungry: 'hat Hunger.', sick: 'sieht krank aus.', aphid: 'hat Läuse.', cold: 'friert.', hurt: 'wird von Schnecken angeknabbert.', pee: 'riecht nach Hund.', ripe: 'ist reif!' };
 const TMOODLINE = { dry: 'hat Durst.', cold: 'friert in der Blüte.', bloom: 'blüht!', heavy: 'trägt schwer.', sick: 'hat Schorf.', ripe: 'hängt voller reifer Früchte!', dense: 'ist ganz schön dicht.' };
 const MOODBTN = { water: 'Gießen', comp: 'Kompost', leaf: 'Abzupfen', spray: 'Abspritzen', fleece: 'Vlies', slug: 'Absammeln', harvest: 'Ernten' };
 const bubbleTick = (t) => {
@@ -6357,6 +6544,7 @@ const GLOSS = [
   ['wickler', /gürtel|wickler/i, 'Gürtel gegen Raupen: Die Raupen des Apfelwicklers suchen am Stamm ein Versteck zum Verpuppen. In der Wellpappe fängt man sie.'],
   ['krank', /kranke blätter|krautfäule/i, 'Krautfäule: ein Pilz, der bei nassem Wetter Tomaten und Kartoffeln befällt. Kranke Blätter früh abzupfen bremst ihn.'],
   ['mumien', /mumien|faule früchte/i, 'Fruchtmumien: eingetrocknete, faule Früchte am Baum. Aus ihnen kommt im Frühjahr der Pilz zurück.'],
+  ['leim', /leimring|ameisen/i, 'Leimring: ein Klebeband um den Stamm. Ameisen kommen nicht mehr hoch und können die Läuse nicht mehr gegen Marienkäfer verteidigen.'],
   ['laeuse', /läuse/i, 'Blattläuse: Ein Wasserstrahl spült sie ab. Marienkäfer und Meisen fressen sie auch.']
 ];
 const glossOf = (txt) => GLOSS.find((g) => g[1].test(txt));
@@ -6376,7 +6564,7 @@ const czWhy = (t) => {
 };
 ACT.czWhy = (el) => { czWhyK = czWhyK === el.dataset.k ? '' : el.dataset.k; renderPanel(); };
 // Baumaufgaben kurz: der genaue Text steht hinter „Warum?“
-const TSHORT = { cut: 'schneiden', thin: 'Früchte ausdünnen', waterT: 'gießen', fleeceT: 'Blüten vor Frost schützen', band: 'Gürtel gegen Raupen', fall: 'Fallobst aufsammeln', rake: 'krankes Laub rechen', mumien: 'faule Früchte abnehmen', monilia: 'welke Triebe schneiden', graft: 'veredeln', reiser: 'Edelreiser holen' };
+const TSHORT = { cut: 'schneiden', thin: 'Früchte ausdünnen', waterT: 'gießen', fleeceT: 'Blüten vor Frost schützen', band: 'Gürtel gegen Raupen', fall: 'Fallobst aufsammeln', rake: 'krankes Laub rechen', mumien: 'faule Früchte abnehmen', monilia: 'welke Triebe schneiden', graft: 'veredeln', reiser: 'Edelreiser holen', leim: 'Leimring gegen Ameisen' };
 const czTreeLine = (t) => {
   if (/^T:(hotel|nest)/.test(t.act)) return t.t.replace(/: .*$/, '');
   const ta = t.act.split(':')[1], tr = treeById(t.tr);
@@ -6426,7 +6614,7 @@ ACT.guide = () => { st.guide = 0; gBase = null; if (st.lvl !== 'garden') goGarde
 // ---------- Gießen fragen, wenn es zum ersten Mal trocken ist ----------
 const czNewDay = (d) => { czMoments(d); czWishDay(d); czWaterNew(d); };
 // ---------- Schöne Momente: gute Nachrichten aus dem Modell; Vorspulen hält dafür nicht an, sondern erzählt sie danach ----------
-const MOMBLOOM = { T: 'Die Tomaten blühen.', R: 'Die Erdbeeren blühen.', Q: 'Der Kürbis blüht.', U: 'Die Gurken blühen.', Y: 'Die Zucchini blühen.', X: 'Der Dill blüht gelb.', P: 'Die Kartoffeln blühen.' };
+const MOMBLOOM = { T: 'Die Tomaten blühen.', R: 'Die Erdbeeren blühen.', Q: 'Der Kürbis blüht.', U: 'Die Gurken blühen.', Y: 'Die Zucchini blühen.', X: 'Der Dill blüht gelb.', P: 'Die Kartoffeln blühen.', c: 'Der Schnittlauch blüht lila, die Hummeln kommen.', t: 'Der Thymian blüht.', s: 'Der Salbei blüht blau.', m: 'Die Minze blüht.' };
 let momD = -1;
 const momentsOf = (d) => {
   const out = [], seen = new Set();
@@ -6564,6 +6752,13 @@ const RCP = [
   ['zucchini', 'Zucchinipfanne', { Y: 1.5, Z: 0.1 }],
   ['radies', 'Radieschenbrot', { D: 0.2 }],
   ['spinat', 'Spinat mit Kartoffeln', { N: 0.4, P: 0.5 }],
+  ['mangold', 'Mangold-Quiche', { A: 0.6, Z: 0.05 }],
+  ['erbsen', 'Erbsen mit Minze', { H: 0.4, m: 0.02 }],
+  ['bete', 'Rote-Bete-Salat', { V: 0.5 }],
+  ['paprika', 'Gefüllte Paprika', { I: 0.6, T: 0.3 }],
+  ['quark', 'Kartoffeln mit Kräuterquark', { P: 0.6, c: 0.05 }],
+  ['salbei', 'Salbeibutter zu Nudeln', { s: 0.02 }],
+  ['tee', 'Frischer Minztee', { m: 0.05 }],
   ['endiv', 'Endiviensalat', { E: 0.3 }],
   ['feld', 'Feldsalat mit Kartoffeldressing', { F: 0.1, P: 0.2 }],
   ['apfelmus', 'Apfelmus', { Ap: 1 }],
@@ -6639,7 +6834,7 @@ ACT.czRund = () => {
 };
 const rgTick = () => { if (rgQ.length && !FIG.path.length && !FIG.act && !FIG.queue && isCozy()) figDo(...rgQ.shift()); };
 // ---------- Wunschgemüse: drei Wünsche fürs Jahr, Erinnerung zur Säzeit, Feier bei der ersten Ernte ----------
-const WISHK = ['T', 'S', 'C', 'K', 'B', 'P', 'Q', 'Z', 'L', 'E', 'F', 'b', 'U', 'Y', 'D', 'N'];
+const WISHK = ['T', 'S', 'C', 'K', 'B', 'P', 'Q', 'Z', 'L', 'E', 'F', 'b', 'U', 'Y', 'D', 'N', 'A', 'H', 'V', 'I'];
 const wishOn = () => st.wish && st.wish.y === st.year ? st.wish : null;
 const wPlanned = (k) => cells.some((c) => c.plan.some((p) => p.k === k));
 // noch zu säen: gewünscht, nicht im Plan und die Säzeit läuft
@@ -6709,7 +6904,7 @@ const objDef = (k) => {
   }
   if (k === 'shed') {
     return { t: 'Schuppen', i: GARD.build ? buildLine(GARD.build) : 'Hier liegen Gießkanne, Kompostgabel, Mäher, Leiter und Saatgut.',
-      a: [['shedKit', GARD.build ? 'Baustelle ansehen' : 'Schuppen gestalten', true], GARD.build ? ['buildStop', 'Baustelle abbrechen', true] : null, ['power', solarN() ? 'Strom und Akku' : 'Strom vom Dach', true], cz && MEAD.mesh && !FIG.mow ? ['mow', 'Rasen mähen', true] : null, GARD.trees.length < 6 ? ['tree', 'Obstbaum pflanzen', true] : null, !GARD.scare ? ['scareNew', 'Vogelscheuche aufstellen', true] : null, !GARD.pond ? ['pondNew', 'Teich anlegen', true] : null, (GARD.hedges || []).length < 4 ? ['hedgeNew', 'Hecke pflanzen', true] : null, !GARD.bath ? ['bathNew', 'Wasserschale aufstellen', true] : null].concat(typeof shedActs === 'function' ? shedActs() : []).filter(Boolean) };
+      a: [['shedKit', GARD.build ? 'Baustelle ansehen' : 'Schuppen gestalten', true], GARD.build ? ['buildStop', 'Baustelle abbrechen', true] : null, ['shedMove', 'Schuppen umsetzen', !GARD.build], ['power', solarN() ? 'Strom und Akku' : 'Strom vom Dach', true], cz && MEAD.mesh && !FIG.mow ? ['mow', 'Rasen mähen', true] : null, GARD.trees.length < 6 ? ['tree', 'Obstbaum pflanzen', true] : null, !GARD.scare ? (GARD.ups && GARD.ups.bench && !(GARD.made && GARD.made.scare) ? ['craftScare', GARD.build && GARD.build.k === 'craft' && GARD.build.item === 'scare' ? 'Vogelscheuche entsteht' : 'Vogelscheuche an der Werkbank bauen', !GARD.build] : ['scareNew', GARD.made && GARD.made.scare ? 'Fertige Vogelscheuche aufstellen' : 'Vogelscheuche aufstellen', true]) : null, GARD.ups && GARD.ups.bench && !GARD.nest ? ['craftNest', GARD.build && GARD.build.k === 'craft' && GARD.build.item === 'nest' ? 'Nistkasten entsteht' : 'Nistkasten an der Werkbank bauen', !GARD.build] : null, !GARD.pond ? ['pondNew', 'Teich anlegen', true] : null, (GARD.hedges || []).length < 4 ? ['hedgeNew', 'Hecke pflanzen', true] : null, !GARD.bath ? ['bathNew', 'Wasserschale aufstellen', true] : null].concat(typeof shedActs === 'function' ? shedActs() : []).filter(Boolean) };
   }
   const x = OBJX.find((o) => o.k === k); return x ? x.def() : null;
 };
@@ -6784,7 +6979,7 @@ const scareCovers = (x, z) => BEDS.filter((b) => b.cells.some((c) => c.plan.some
   .concat(GARD.trees.filter((t) => BIRDTREE[t.art] && Math.hypot(t.x - x, t.z - z) <= SCARER).map((t) => OBST[t.art].baum));
 const scareSpotAt = (x, z) => { buildGrid(); const q = gIdx(x, z); if (q < 0 || !GRID.free[q] || !inLawn(x, z, 0.3)) return null; if (Math.hypot(x - GARD.shed.x, z - GARD.shed.z) < 1 || GARD.trees.some((t) => Math.hypot(x - t.x, z - t.z) < 0.6)) return null; return { x: Math.round(x * 20) / 20, z: Math.round(z * 20) / 20 }; };
 const scarePlaceStart = () => { if (st.lvl !== 'garden') goGarden(); treePlace = { scare: true, pick: null }; holdTime(); tpBuild(); tpBar(); };
-const scareGo = (p) => { CMD.scare(p.x, p.z); toast((st.year === GARD.scare.y && GARD.scare.d === today() ? 'Die Vogelscheuche steht. ' : '') + 'Im Kreis von 3 m halten sich Amseln und Stare erst einmal fern. Nach ein paar Wochen gewöhnen sie sich daran: dann umsetzen.'); if (isCozy()) figDo({ x: p.x, z: p.z + 0.4 }, 'kneel', 'So, jetzt guck mal grimmig.', heart); };
+const scareGo = (p) => { delete GARD.made; CMD.scare(p.x, p.z); toast((st.year === GARD.scare.y && GARD.scare.d === today() ? 'Die Vogelscheuche steht. ' : '') + 'Im Kreis von 3 m halten sich Amseln und Stare erst einmal fern. Nach ein paar Wochen gewöhnen sie sich daran: dann umsetzen.'); if (isCozy()) figDo({ x: p.x, z: p.z + 0.4 }, 'kneel', 'So, jetzt guck mal grimmig.', heart); };
 // Menü am Objekt (85b-objekte.js)
 OBJX.push({
   k: 'scare', mesh: () => scareMesh,
@@ -6831,15 +7026,16 @@ OBJX.push({
 OBJX.push({
   k: 'dog', mesh: () => DOG.m,
   def: () => {
-    const o = GARD.dog, d = today(), hole = SIM && SIM.dog ? SIM.dog.find((e) => e.d <= d && d - e.d < 10) : null, fresh = dogFresh(d);
-    return { t: o.n, i: (hole ? 'Hat in Beet ' + hole.b + ' ein Loch gebuddelt. ' : '') + (fresh ? 'Im Rasen ist ein frischer Fleck: gleich nachgießen, dann wird er nicht gelb. ' : '') + (GARD.dogCorner ? 'Gräbt in seiner Buddelecke.' : 'Ohne Buddelecke gräbt er ab und zu im Beet.'),
-      a: [['dpet', 'Streicheln', true], ['dcall', 'Rufen', true], fresh ? ['drinse', 'Fleck nachgießen', true] : null, !GARD.dogCorner ? ['dcorner', 'Buddelecke anlegen', true] : null].filter(Boolean) };
+    const o = GARD.dog, d = today(), hole = SIM && SIM.dog ? SIM.dog.find((e) => e.d <= d && d - e.d < 10) : null, fresh = dogFresh(d), mk = SIM && SIM.mark ? SIM.mark.find((e) => d - e.d <= 1 && d >= e.d && !actsOf('water', e.b, st.year).some((w) => w.d >= e.d)) : null;
+    return { t: o.n, i: (hole ? 'Hat in Beet ' + hole.b + ' ein Loch gebuddelt. ' : '') + (fresh ? 'Im Rasen ist ein frischer Fleck: gleich nachgießen, dann wird er nicht gelb. ' : '') + (mk ? 'Hat in Beet ' + mk.b + ' eine Pflanze markiert: abspülen, sonst werden die Spitzen braun. ' : '') + (GARD.dogCorner ? 'Gräbt in seiner Buddelecke.' : 'Ohne Buddelecke gräbt er ab und zu im Beet.'),
+      a: [['dpet', 'Streicheln', true], ['dcall', 'Rufen', true], fresh ? ['drinse', 'Fleck nachgießen', true] : null, mk ? ['dwash', 'Pflanze abspülen', true] : null, !GARD.dogCorner ? ['dcorner', 'Buddelecke anlegen', true] : null].filter(Boolean) };
   },
   run: (a) => {
     objClose();
     if (a === 'dpet') petDog();
     if (a === 'dcall') callDog();
     if (a === 'drinse') { CMD.act('rinse', 'lawn'); MEAD.ovDirty = true; toast('Nachgegossen: Verdünnt verbrennt der Urin das Gras nicht.'); if (isCozy()) figDo(null, 'water', 'Schnell Wasser drauf.', drop, 'water'); }
+    if (a === 'dwash') { const d = today(), mk = SIM.mark.find((e) => d - e.d <= 1 && d >= e.d); if (mk) { CMD.act('water', mk.b); toast('Abgespült: verdünnt verbrennt der Urin die Blätter nicht.'); if (isCozy()) { const c = cells[mk.k]; figDo({ x: c.x, z: c.z + c.b.d / 2 + 0.15 }, 'water', 'Schnell Wasser drüber.', drop, 'water'); } } }
     if (a === 'dcorner') { CMD.dogCorner(); toast('Die Buddelecke ist angelegt: Sand in der Rasenecke. Dort darf ' + GARD.dog.n + ' graben, die Beete bleiben heil.'); if (isCozy()) figDo({ x: GARD.dogCorner.x, z: GARD.dogCorner.z + 0.3 }, 'kneel', 'Hier darfst du buddeln.', heart, 'clear'); }
   }
 });
@@ -7242,13 +7438,14 @@ const powerDialog = () => {
       + '<div class="note">' + n + (n === 1 ? ' Modul' : ' Module') + ' mit je 400 W, ' + dir[1] + (sh < 0.97 ? '. Bäume oder die Hecke beschatten das Dach: ' + Math.round((1 - sh) * 100) + ' % weniger Sonne' : '') + '. Akku 1 kWh.</div>' + pwrChart()
       + '<h3>Verbraucher, in dieser Reihenfolge versorgt</h3><div class="pwrList">';
     pw.order.forEach((k, i) => {
-      const C = CONS[k], on = pw.on[k], need = P.need[k][q], got = P.got[k][q], st2 = !on ? 'aus' : need <= 0 ? 'heute nicht gebraucht' : got >= 0.95 ? kwh(need) + ', versorgt' : got > 0.05 ? kwh(need) + ', nur ' + Math.round(got * 100) + ' %' : kwh(need) + ', kein Strom';
+      const C = CONS[k], on = pw.on[k], need = P.need[k][q], got = P.got[k][q], st2 = k === 'pump' && !(GARD.ups && GARD.ups.pump) ? 'noch nicht eingebaut (Ausbau am Schuppen)' : !on ? 'aus' : need <= 0 ? 'heute nicht gebraucht' : got >= 0.95 ? kwh(need) + ', versorgt' : got > 0.05 ? kwh(need) + ', nur ' + Math.round(got * 100) + ' %' : kwh(need) + ', kein Strom';
       h += '<div class="pwrRow' + (on && need > 0 && got < 0.95 ? ' short' : '') + '"><div class="pwrOrd"><button data-up="' + k + '" aria-label="' + C.n + ' nach oben"' + (i ? '' : ' disabled') + '>▲</button><button data-dn="' + k + '" aria-label="' + C.n + ' nach unten"' + (i < pw.order.length - 1 ? '' : ' disabled') + '>▼</button></div>'
         + '<div class="pwrTx"><b>' + C.n + '</b><small>' + esc(st2) + '</small><span>' + C.t + '</span></div><button class="switch" data-on="' + k + '" aria-pressed="' + on + '" aria-label="' + C.n + ' an oder aus"><i></i></button></div>';
     });
     h += '</div><h3>Lichterkette</h3><div class="chrRow"><span>Ort</span><div class="chrOpts">' + [['schuppen', 'am Schuppen'], ['baum', 'im Baum']].map(([v, t]) => '<button class="chipb" data-lw="' + v + '" aria-pressed="' + (pw.lights.where === v) + '"' + (v === 'baum' && !GARD.trees.length ? ' disabled' : '') + '>' + t + '</button>').join('') + '</div></div>'
       + '<div class="chrRow"><span>Licht</span><div class="chrOpts">' + [['warm', 'warmweiß'], ['kalt', 'kaltweiß'], ['bunt', 'bunt']].map(([v, t]) => '<button class="chipb" data-lc="' + v + '" aria-pressed="' + (pw.lights.col === v) + '">' + t + '</button>').join('') + '</div></div>'
       + '<label class="chrRow chrWet"><input type="checkbox" id="pwrTimer"' + (pw.lights.timer ? ' checked' : '') + '><span>Zeitschaltuhr: aus um 22 Uhr. Ohne sie leuchtet die Kette, bis der Akku leer ist, und lockt die ganze Nacht Nachtfalter weg von den Blüten.</span></label>'
+      + (() => { let s = 0; for (let d = 150; d <= 250; d++) s += mothLoss(d); const ml = s / 101; return '<div class="note">' + (pw.on.lights && ml > 0.01 ? 'Nachtfalter fliegen zum Licht statt zu den Blüten: Kürbis, Gurken und Erdbeeren werden im Sommer um etwa ' + Math.max(1, Math.round(NIGHTP * ml * 100)) + ' % schlechter bestäubt.' : 'Die Nachtfalter bleiben bei den Blüten.') + '</div>'; })()
       + '<div class="btnrow"><button class="btn" data-pw="eve">Abend im Garten ansehen</button></div>';
     box.innerHTML = h;
     const set = (f) => { const o = JSON.parse(JSON.stringify(pwrOf())); f(o); CMD.power(o); draw(el); };
@@ -7260,7 +7457,7 @@ const powerDialog = () => {
     box.querySelector('#pwrTimer').onchange = (e) => set((o) => { o.lights.timer = e.target.checked; });
     box.querySelector('[data-pw=eve]').onclick = () => { dlgClose = null; dlg.close(); setTimeout(() => eveSet(true), 60); };
   };
-  modal('<div class="kicker">Strom vom Schuppendach</div><h2 id="dlgT">Stromkarte</h2><div id="pwrBox"></div><div class="note">Ertrag nach Monatswerten in der Größenordnung des PVGIS-Rechners der EU für Süddeutschland, dazu Wetter, Ausrichtung und Schatten.</div>', (el) => draw(el));
+  modal('<div class="kicker">Strom vom Schuppendach</div><h2 id="dlgT">Stromkarte</h2><div id="pwrBox"></div><div class="note">Ertrag nach den Monatswerten des PVGIS-Rechners der EU für ' + locNow().n + ', dazu Wetter, Ausrichtung und Schatten.</div>', (el) => draw(el));
 };
 ACT.power = () => powerDialog();
 OBJRUN.power = () => powerDialog();
@@ -7324,12 +7521,15 @@ const eveTick = (t, dt) => {
 // ---------- Bauen braucht Zeit und Wetter, Ausbaustufen (Roadmap Phase 6.4) ----------
 // Der Baukasten plant nur; gebaut wird Schritt für Schritt an Tagen, deren Wetter passt. Fertig gilt das Neue.
 CMD.build = (o) => { GARD.build = sanBuild(Object.assign({}, o, { y: st.year, d: today() })); if (!GARD.build) delete GARD.build; buildKey = ''; resim(); };
+// an der Werkbank bauen: nur mit Werkbank und ohne andere Baustelle
+CMD.craft = (item) => { if (!CRAFT[item] || !(GARD.ups && GARD.ups.bench) || GARD.build) return; CMD.build({ k: 'craft', item, steps: CRAFT[item].steps }); };
 CMD.buildStop = () => { delete GARD.build; buildKey = ''; resim(); };
 // Ausbau sofort (Editor, Tests): ohne Baustelle
 CMD.ups = (u) => { const o = sanUps(u); if (Object.keys(o).length) GARD.ups = o; else delete GARD.ups; placeProps(); resim(); };
-const buildName = (B) => (B.k === 'kit' ? 'Umbau am Schuppen' : (B.on ? '' : 'Abbau: ') + UPS[B.up].n);
+const buildName = (B) => (B.k === 'kit' ? 'Umbau am Schuppen' : B.k === 'craft' ? CRAFT[B.item].n + ' an der Werkbank' : (B.on ? '' : 'Abbau: ') + UPS[B.up].n);
 const buildFinish = () => {
   const B = GARD.build; if (!B) return; delete GARD.build;
+  if (B.k === 'craft') { const t = B.item === 'nest' ? 'Der Nistkasten ist fertig und hängt am Baum.' : 'Die Vogelscheuche ist fertig. Am Schuppen kannst du sie aufstellen.'; if (B.item === 'nest') CMD.nest(); else { GARD.made = { scare: true }; resim(); } if (isCozy()) say(t, 4200); else toast(t); buildKey = ''; return; }
   if (B.k === 'kit') GARD.shed.kit = B.kit;
   else { const u = Object.assign({}, GARD.ups || {}); if (B.on) u[B.up] = true; else delete u[B.up]; if (Object.keys(u).length) GARD.ups = u; else delete GARD.ups; }
   shedTick(); placeProps(); buildGrid(); resim();
@@ -7369,7 +7569,11 @@ const visTick = () => {
   const B = GARD.build, k = JSON.stringify([B ? [B.k, B.steps.length] : 0, GARD.ups || 0, SHED.x, SHED.z, SHED.w, SHED.d, SHED.h]);
   if (k === buildVis) return; buildVis = k; gClear(buildG); gClear(upsG);
   const x = SHED.x, z = SHED.z, W = SHED.w, D = SHED.d, H = SHED.h;
-  if (B) {
+  if (B && B.k === 'craft') { // auf der Werkbank: Latten im Kreuz oder ein halber Kasten
+    const bx = x - W / 2 - 0.17, bz = z - 0.02, by = 0.37;
+    if (B.item === 'nest') { gAdd(buildG, new THREE.BoxGeometry(0.09, 0.11, 0.08), woodM, bx, by + 0.055, bz + 0.05); gAdd(buildG, new THREE.BoxGeometry(0.1, 0.012, 0.1), woodD, bx, by + 0.006, bz - 0.12); }
+    else { gAdd(buildG, new THREE.BoxGeometry(0.03, 0.02, 0.46), woodM, bx, by + 0.01, bz); gAdd(buildG, new THREE.BoxGeometry(0.22, 0.02, 0.03), woodM, bx, by + 0.03, bz + 0.12); gAdd(buildG, new THREE.BoxGeometry(0.1, 0.04, 0.1), lam(0x8a5a3a), bx, by + 0.02, bz - 0.18); }
+  } else if (B) {
     // Bretter und Ziegel vor der linken Ecke
     const px = x - W / 2 - 0.18, pz = z + D / 2 + 0.25;
     for (let i = 0; i < 4; i++) gAdd(buildG, new THREE.BoxGeometry(0.5, 0.03, 0.09), i % 2 ? woodD : woodM, px, 0.02 + i * 0.032, pz + (i % 2) * 0.01, 0.12 * (i % 3 - 1));
@@ -7395,6 +7599,12 @@ const visTick = () => {
     gAdd(upsG, new THREE.BoxGeometry(0.06, 0.06, 0.07), lam(0x4a6a8a), bx + 0.05, bh + 0.05, bz + 0.18);
     gAdd(upsG, new THREE.BoxGeometry(0.12, 0.07, 0.1), lam(0xc0392b), bx - 0.02, bh + 0.055, bz - 0.15);
   }
+  if (U.pump) { // Schlauchtrommel neben der Tonne, Schlauch hängt über den Rand
+    const big = !!U.tank500, rx = BARREL.x + (big ? 0.42 : 0.36), rz = BARREL.z + 0.28, hoseM = lam(0x3f8a4a);
+    const reel = gAdd(upsG, new THREE.TorusGeometry(0.1, 0.035, 8, 18), hoseM, rx, 0.16, rz); reel.rotation.y = Math.PI / 2;
+    gAdd(upsG, new THREE.BoxGeometry(0.03, 0.26, 0.03), metM, rx, 0.13, rz - 0.13); gAdd(upsG, new THREE.BoxGeometry(0.03, 0.26, 0.03), metM, rx, 0.13, rz + 0.13);
+    const arc = gAdd(upsG, new THREE.TorusGeometry(0.16, 0.012, 6, 14, Math.PI), hoseM, (BARREL.x + rx) / 2, 0.62 * (big ? 1.18 : 1), BARREL.z + 0.14); arc.rotation.y = 0.5;
+  }
   if (U.tools) { // Werkzeugwand vorn rechts neben der Tür
     const tx = x + W / 2 - 0.1, tz = z + D / 2 + 0.025;
     gAdd(upsG, new THREE.BoxGeometry(0.15, 0.32, 0.015), lam(0xd9c39a), tx, 0.62, tz);
@@ -7403,6 +7613,34 @@ const visTick = () => {
 };
 OBJRUN.buildStop = () => CMD.buildStop();
 ACT.buildStop = () => CMD.buildStop();
+// ---------- Schuppen umsetzen (Cozy, Objektmenü) ----------
+// Der Schuppen mit Tonnen und Werkbank braucht Rasen, nicht auf dem Weg, mit Abstand zu Beeten, Bäumen, Kompost und Teich.
+// Die Vorschau sagt, wie viele Felder dort im Juni eine Stunde Sonne oder mehr verlieren (dasselbe Lichtmodell wie die Hecke).
+const shedFoot = (x, z) => { const big = !!(GARD.ups && GARD.ups.tank500); return { x0: x - SHED.w / 2 - (GARD.ups && GARD.ups.bench ? 0.36 : 0.12), x1: x + SHED.w / 2 + (big ? 0.85 : 0.72), z0: z - SHED.d / 2 - (GARD.tank2 ? 0.45 : 0.12), z1: z + SHED.d / 2 + 0.25 }; };
+const shedSpotAt = (x, z) => {
+  x = Math.round(x * 20) / 20; z = Math.round(z * 20) / 20; const f = shedFoot(x, z);
+  for (const [px, pz] of [[f.x0, f.z0], [f.x1, f.z0], [f.x0, f.z1], [f.x1, f.z1]]) if (!inLawn(px, pz, -0.1)) return null;
+  for (let i = 0; i <= 4; i++) for (let j = 0; j <= 3; j++) if (onPath(x - SHED.w / 2 + SHED.w * i / 4, z - SHED.d / 2 + SHED.d * j / 3)) return null;
+  const S0 = shedFoot(SHED.x, SHED.z), mine = ([t, bx, bz]) => bx >= S0.x0 - 0.05 && bx <= S0.x1 + 0.05 && bz >= S0.z0 - 0.05 && bz <= S0.z1 + 0.05 && !GARD.trees.some((q) => q.x === bx && q.z === bz) && !BEDS.some((b) => b.x === bx && b.z === bz);
+  if (blockers().filter((b) => !mine(b)).some(([t, bx, bz, a, b]) => { const hw = a, hd = t === 'r' ? b : a; return bx + hw > f.x0 - 0.15 && bx - hw < f.x1 + 0.15 && bz + hd > f.z0 - 0.15 && bz - hd < f.z1 + 0.15; })) return null;
+  return { x, z };
+};
+const shedShadeEst = (x, z) => { const sun = sunSamples(172), HS = shedWalls(x, z); return cells.filter((c) => sun.filter(([, , sx, sy, sz]) => hedgeHit(HS, c.x, c.b.h, c.z, sx, sy, sz)).length >= 2); };
+const shedPrevG = new THREE.PlaneGeometry(1, 1);
+const shedPlaceStart = () => {
+  if (st.lvl !== 'garden') goGarden(); objClose();
+  treePlace = { pick: null, gen: {
+    spotAt: (x, z) => shedSpotAt(x, z),
+    draw: (G, p) => { if (!p) return; const f = shedFoot(p.x, p.z), m = new THREE.Mesh(shedPrevG, pondPrevM); m.scale.set(f.x1 - f.x0, f.z1 - f.z0, 1); m.rotation.x = -Math.PI / 2; m.position.set((f.x0 + f.x1) / 2, 0.03, (f.z0 + f.z1) / 2); m.renderOrder = 3; G.add(m); },
+    text: (p) => { if (!p) return 'Schuppen: neuen Platz im Rasen antippen'; const h = shedShadeEst(p.x, p.z), b = [...new Set(h.map((c) => c.b.id))]; return h.length ? 'Hier nimmt er ' + h.length + ' Feldern (Beet ' + b.join(', ') + ') im Juni eine Stunde Sonne oder mehr' : 'Hier wirft er keinen Schatten auf die Beete'; },
+    go: 'Hierher umsetzen', no: 'Dort ist kein Platz: Der Schuppen mit Tonne braucht Rasen, nicht auf dem Weg, und Abstand zu Beeten, Bäumen, Kompost und Teich.',
+    done: (p) => { CMD.shedMove({ x: p.x, z: p.z }); toast('Der Schuppen steht jetzt an seinem neuen Platz, Tonne und Werkzeug sind mit umgezogen.'); if (isCozy()) figDo({ x: p.x, z: p.z + SHED.d / 2 + 0.4 }, 'kneel', 'Puh, geschafft.', heart, 'clear'); }
+  } };
+  holdTime(); tpBuild(); tpBar();
+};
+OBJRUN.shedMove = () => shedPlaceStart();
+OBJRUN.craftScare = () => { CMD.craft('scare'); toast('An der Werkbank entsteht eine Vogelscheuche: zwei Tage, unter dem Dachüberstand bei jedem Wetter.'); if (isCozy()) figDo(shedSpot(), 'kneel', 'Ein Kreuz aus Latten, dann alte Kleider drüber.'); };
+OBJRUN.craftNest = () => { CMD.craft('nest'); toast('An der Werkbank entsteht ein Nistkasten für Meisen: zwei Tage. Fertig hängt er am Obstbaum.'); if (isCozy()) figDo(shedSpot(), 'kneel', 'Flugloch 28 mm, dann passt keine Spatzenfamilie rein.'); };
 // ---------- Gartentagebuch und Export ----------
 const JT = { harvest: 'Ernte', work: 'Arbeit', note: 'Notiz' };
 const jCrops = (bid) => [...new Set(cells.filter((c) => !bid || c.b.id === bid).flatMap((c) => c.plan.filter((p) => YLD[p.k]).map((p) => p.k)))];
@@ -7552,6 +7790,7 @@ const shopList = () => {
     if (o.k === 'P') { what = 'Pflanzkartoffeln'; qty = n + ' Knollen, etwa ' + kg(n * 0.07) + ' kg'; }
     else if (o.k === 'Z') { what = 'Steckzwiebeln'; qty = o.f + ' Stück'; }
     else if (o.k === 'R') { what = 'Erdbeerpflanzen'; qty = n + ' Pflanzen'; }
+    else if (isPerennial(o.k)) { what = 'Kräuter im Topf'; qty = n + (n === 1 ? ' Topf' : ' Töpfe'); }
     else if (SOWN[o.k] && o.k !== 'G') { what = 'Saatgut, Direktsaat'; qty = m + ' m Reihe'; }
     else if (o.k === 'G') { what = 'Saatgut, breitwürfig'; qty = (o.f * CELL * CELL).toFixed(1).replace('.', ',') + ' m²'; }
     else if (PRE[o.k]) { what = 'Samen für die Fensterbank oder Jungpflanzen'; qty = Math.ceil(n * 1.3) + ' Korn oder ' + n + (n === 1 ? ' Pflanze' : ' Pflanzen'); }
@@ -7606,7 +7845,15 @@ const GOALS = [
 ];
 const goal = (id) => { if (st.goals[id]) return; const g = GOALS.find((x) => x[0] === id); if (!g) return; st.goals[id] = [st.year, Math.floor(st.day)]; toast('Ziel erreicht: ' + g[1] + (Object.keys(HATGOAL).some((h) => HATGOAL[h] === id) ? ' · neuer Hut für die Figur' : '')); save(); };
 // Samentüten: jede Kultur, deren Ernte einmal begonnen hat
-const SEEDNOTE = { U: 'Samen aus überreifen gelben Gurken; F1-Sorten fallen nicht echt', Y: 'kreuzt sich mit Kürbis: Samen besser kaufen', D: 'einige Pflanzen blühen lassen, Schoten trocknen', N: 'Spinat ist zweihäusig: mehrere Pflanzen blühen lassen', J: 'blüht erst im zweiten Jahr', X: 'Dolden trocknen, Samen ausschütteln', T: 'Samen aus reifen Früchten, gären lassen, trocknen', B: 'Hülsen an der Pflanze trocknen lassen', M: 'Samen sammeln, wenn sie braun sind', G: 'Phacelia sät sich gern selbst aus', S: 'einige Pflanzen schossen lassen', b: 'Blütenstände trocknen', Q: 'Kerne waschen und trocknen', Z: 'Steckzwiebeln besser kaufen', R: 'Ausläufer bewurzeln statt Samen', L: 'Lauch blüht im zweiten Jahr', K: 'zweijährig, Samen erst im Folgejahr', C: 'zweijährig, Samen erst im Folgejahr', P: 'Pflanzkartoffeln aufheben', E: 'einige Pflanzen blühen lassen', F: 'sät sich gern selbst aus' };
+const SEEDNOTE = { U: 'Samen aus überreifen gelben Gurken; F1-Sorten fallen nicht echt', Y: 'kreuzt sich mit Kürbis: Samen besser kaufen', D: 'einige Pflanzen blühen lassen, Schoten trocknen', N: 'Spinat ist zweihäusig: mehrere Pflanzen blühen lassen', J: 'blüht erst im zweiten Jahr', X: 'Dolden trocknen, Samen ausschütteln', T: 'Samen aus reifen Früchten, gären lassen, trocknen', B: 'Hülsen an der Pflanze trocknen lassen', M: 'Samen sammeln, wenn sie braun sind', G: 'Phacelia sät sich gern selbst aus', S: 'einige Pflanzen schossen lassen', b: 'Blütenstände trocknen', Q: 'Kerne waschen und trocknen', Z: 'Steckzwiebeln besser kaufen', R: 'Ausläufer bewurzeln statt Samen', L: 'Lauch blüht im zweiten Jahr', K: 'zweijährig, Samen erst im Folgejahr', C: 'zweijährig, Samen erst im Folgejahr', P: 'Pflanzkartoffeln aufheben', E: 'einige Pflanzen blühen lassen', F: 'sät sich gern selbst aus' , A: 'zweijährig: blüht und trägt Samen erst im zweiten Jahr', H: 'einige Hülsen am Strauch trocknen lassen', V: 'zweijährig: Samen erst im zweiten Jahr', I: 'Samen aus reifen roten Früchten, nicht von F1-Sorten', c: 'Samen nach der Blüte; leichter: Horst teilen', t: 'Stecklinge oder Teilung', s: 'Stecklinge im Frühsommer', m: 'Ausläufer abstechen und einpflanzen' };
+// Pfefferminze wuchert: Ihre Ausläufer erobern jedes Jahr ein freies Nachbarfeld im Beet (ohne Wurzelsperre)
+const mintSpread = (y) => {
+  const add = [];
+  cells.forEach((c) => { if (!c.plan.some((p) => p.k === 'm' && p.stop == null)) return; const free = c.nb.map(([o]) => o).filter((o) => o.b === c.b && !o.plan.length && !add.includes(o)); if (free.length) add.push(free[(y + c.i * 3 + c.j) % free.length]); });
+  add.forEach((o) => { o.plan = [mkPhase('m', 1)]; o.ch = 'm'; });
+  if (add.length) JOUR.push({ t: 'note', y: y + 1, d: 1, b: add[0].b.id, txt: 'Die Minze hat sich mit Ausläufern in ' + (add.length === 1 ? 'ein Nachbarfeld' : add.length + ' Nachbarfelder') + ' ausgebreitet.' });
+  return add.length;
+};
 const checkDaily = (d) => {
   if (!SIM) return;
   const hk = harvestByK(cells, NSTART, d), tot = Object.values(hk).reduce((s, v) => s + v, 0);
@@ -7657,15 +7904,16 @@ const newYear = (quiet) => {
     HIST[key] = (HIST[key] || []).filter((e) => e[0] > y - 5).concat([[y, fams.join(',')]]);
     CARRY[key] = [y, +c.ns[366].toFixed(2)].concat(actsOf('cover', c.b.id, y).length && !phaseOf(c, 366) ? [1] : []); // abgedeckt über den Winter
     c.cut = [null, null, null]; // Geiztriebe wachsen im neuen Jahr neu
-    // junge Erdbeeren stehen ab jetzt das ganze Jahr: was vor ihnen im Feld stand, fällt weg
-    const yR = c.plan.find((p) => p.k === 'R' && p.a > 1 && p.stop == null);
-    c.plan = yR ? [mkPhase('R', 1)] : fixOverlap(c.plan.map((p) => (p.k === 'R' ? mkPhase('R', 1) : mkPhase(p.k, p.a, Object.assign(p.n !== CROP[p.k].n && !/nächstes/.test(p.n) ? { n: p.n } : {}, p.stop != null ? { stop: p.stop } : {}, p.v ? { v: p.v } : {})))));
+    // junge Erdbeeren und Kräuter stehen ab jetzt das ganze Jahr: was vor ihnen im Feld stand, fällt weg
+    const yR = c.plan.find((p) => isPerennial(p.k) && p.a > 1 && p.stop == null);
+    c.plan = yR ? [mkPhase(yR.k, 1)] : fixOverlap(c.plan.map((p) => (isPerennial(p.k) ? mkPhase(p.k, 1) : mkPhase(p.k, p.a, Object.assign(p.n !== CROP[p.k].n && !/nächstes/.test(p.n) ? { n: p.n } : {}, p.stop != null ? { stop: p.stop } : {}, p.v ? { v: p.v } : {})))));
   });
+  mintSpread(y);
   if (st.rotNext) { const m = st.rotNext; st.rotNext = null; if (Object.entries(m).every(([a, b]) => BEDS.some((x) => x.id === a) && BEDS.some((x) => x.id === b))) { applyRot(m); packGarden(); } }
   treesNewYear();
   if (SIM.cap[366] < TANK) GARD.crack = GARD.crack || y; else delete GARD.crack; // gerissene Tonne bleibt gerissen, bis sie geflickt ist
   if (SIM.heap) st.heap0 = [y + 1, Math.round(SIM.heap.raw[366]), Math.round(SIM.heap.mat[366])];
-  if (GARD.pile) st.hedgehog = true;
+  if (hogHome()) st.hedgehog = true;
   st.pick = st.pick.filter((p) => p.y >= y - 1);
   st.year = y + 1; st.day = 1; st.seen = 1; st.seenY = st.year;
   undoStack.length = 0; // Rückgängig über den Jahreswechsel würde Bäume und Boden ins alte Jahr zurücksetzen
@@ -7715,7 +7963,7 @@ const showYear = (y) => {
   h += '<div class="row"><i style="background:#c0503a">kg</i><div>Geerntet: <strong>' + kg(r.kg) + ' kg</strong>' + (best.length ? ', vor allem ' + best.map(([k, v]) => nmK(k) + ' ' + kg(v) + ' kg').join(', ') : '') + '.</div></div>';
   h += '<div class="row"><i style="background:#3f7fae">l</i><div>' + r.rain + ' mm Regen. Gegossen ' + (r.tap + r.from) + ' l, davon ' + r.from + ' l aus der Regentonne.</div></div>';
   if (r.kg0 != null) h += '<div class="row"><i style="background:#2f7d57">♥</i><div>' + effLine(r, true) + '</div></div>';
-  if (st.hedgehog) h += '<div class="row"><i style="background:#8a6a4e">♥</i><div>Ein Igel hat im Laubhaufen überwintert.</div></div>';
+  if (st.hedgehog) h += '<div class="row"><i style="background:#8a6a4e">♥</i><div>Ein Igel hat ' + (hogHome() || { t: 'im Laubhaufen' }).t + ' überwintert.</div></div>';
   h += '</div><h3>Fruchtfolge für ' + st.year + '</h3>';
   if (!conf.length) { h += '<div class="note">Keine Konflikte: Jede Kultur steht auf einem Feld, auf dem ihre Familie lange genug pausiert hat.</div>'; goal('folgefrei'); }
   else {
@@ -7788,7 +8036,7 @@ $('#czVogel').onclick = () => birdBook();
 updVogel();
 // ---------- Fruchtfolge-Assistent ----------
 // Nährstoffbedarf: 3 Starkzehrer, 2 Mittelzehrer, 1 Schwachzehrer (Einteilung wie in Anbauratgebern), 0 Gründüngung
-const ZEHR = { T: 3, Q: 3, P: 3, L: 3, K: 2, C: 2, Z: 2, S: 2, E: 2, b: 2, B: 1, F: 1, M: 1, G: 0, U: 3, Y: 3, D: 1, N: 2, J: 2, X: 1 };
+const ZEHR = { T: 3, Q: 3, P: 3, L: 3, K: 2, C: 2, Z: 2, S: 2, E: 2, b: 2, B: 1, F: 1, M: 1, G: 0, U: 3, Y: 3, D: 1, N: 2, J: 2, X: 1, A: 2, H: 1, V: 2, I: 3, c: 1, t: 0, s: 1, m: 1 };
 const ZN = ['Gründüngung', 'Schwachzehrer', 'Mittelzehrer', 'Starkzehrer'];
 const FAMZ = { Nachtschatten: 3, Kürbis: 3, Lauch: 3, Kohl: 2, Doldenblütler: 2, Korbblütler: 2, Lippenblütler: 2, 'Hülsenfrüchte': 1, Baldrian: 1, Phacelia: 0 };
 // im Kreis: Stark → Mittel → Schwach → Stark (Kompost nach den Schwachzehrern)
@@ -7855,7 +8103,7 @@ ACT.rot = () => {
   });
 };
 // ---------- Jahresrad ----------
-const wheel = $('#wheel'), ORDALL = ['T', 'U', 'b', 'J', 'X', 'M', 'B', 'K', 'D', 'E', 'C', 'Z', 'S', 'N', 'F', 'P', 'Q', 'Y', 'R', 'L', 'G'];
+const wheel = $('#wheel'), ORDALL = ['T', 'U', 'b', 'J', 'X', 'M', 'B', 'K', 'D', 'E', 'C', 'Z', 'S', 'N', 'F', 'P', 'Q', 'Y', 'R', 'L', 'G', 'A', 'H', 'V', 'I', 'c', 't', 's', 'm'];
 const ang = (mf) => mf * 30 - 90;
 const evList = () => (st.lvl === 'garden' ? EVG : evOfBed(BEDS[st.bed]));
 const drawWheel = () => {
@@ -8227,7 +8475,7 @@ const klLoops = () => {
   MOW = mk('n', 0, 17, 0.6); const s = AC.createBufferSource(), bp = AC.createBiquadFilter(); s.buffer = NOISE; s.loop = true; bp.type = 'bandpass'; bp.frequency.value = 2300; bp.Q.value = 2; s.connect(bp); bp.connect(MOW.v); s.start();
 };
 // ---- Arbeitsgeräusche ----
-const SFXK = { cut: 'snip', leaf: 'snip', Tcut: 'snip', Tthin: 'snip', Tmonilia: 'snip', Treiser: 'snip', Tgraft: 'snip', comp: 'dig', turn: 'dig', clear: 'dig', plant: 'dig', pile: 'rustle', water: 'water', spray: 'water', TwaterT: 'water', fleece: 'rustle', roof: 'rustle', slug: 'rustle', poop: 'rustle', twigs: 'rustle', Trake: 'rustle', Tfall: 'rustle', Tmumien: 'snip', TfleeceT: 'rustle', Tband: 'rustle', nest: 'knock', Tnest: 'knock', Thotel: 'knock', Tpick: 'pick' };
+const SFXK = { cut: 'snip', leaf: 'snip', Tcut: 'snip', Tthin: 'snip', Tmonilia: 'snip', Treiser: 'snip', Tgraft: 'snip', comp: 'dig', turn: 'dig', clear: 'dig', plant: 'dig', pile: 'rustle', water: 'water', spray: 'water', TwaterT: 'water', fleece: 'rustle', roof: 'rustle', slug: 'rustle', poop: 'rustle', twigs: 'rustle', Trake: 'rustle', Tfall: 'rustle', Tmumien: 'snip', TfleeceT: 'rustle', Tband: 'rustle', Tleim: 'rustle', nest: 'knock', Tnest: 'knock', Thotel: 'knock', Tpick: 'pick' };
 const sfx = (what, pose) => {
   if (!st.sound || !AC || !NOISE || st.speed >= 1 || document.hidden || AC.state !== 'running') return;
   const k = what === 'clank' ? 'clank' : SFXK[what] || (pose === 'water' ? 'water' : pose === 'basket' ? 'pick' : '');
@@ -8594,7 +8842,7 @@ window.__api = {
   modelData: () => JSON.stringify({ gard: packGarden(), acts: ACTS, tacts: TACTS, autoWater, carry: CARRY, hist: HIST, jour: JOUR, year: st.year, done: st.done, vpick: st.vpick, rotNext: st.rotNext || null, heap0: st.heap0 || null, seeds: st.seeds, reiser: st.reiser, goals: Object.keys(st.goals).sort() }),
   simHash: () => { let h = 2166136261; const add = (v) => { const s = Number.isFinite(v) ? v.toFixed(6) : String(v); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } }; Object.keys(SIM).sort().forEach((k) => { const a = SIM[k]; if (a && a.length && typeof a[0] === 'number') a.forEach(add); }); cells.forEach((c) => { ['yf', 'ns', 'ws', 'hs', 'vig'].forEach((k) => { const a = c[k]; if (a && a.length) Array.from(a).forEach(add); }); }); if (SIM.heap) ['mat', 'raw'].forEach((k) => SIM.heap[k].forEach(add)); Object.keys(TSIM).sort().forEach((k) => { const r = TSIM[k]; add(r.kg); add(JSON.stringify(r.end)); Array.from(r.leaf).forEach(add); Array.from(r.ws).forEach(add); r.grp.forEach((q) => { add(q.kg); add(q.F); }); }); return h.toString(16); },
   // Obstbäume: Zugriff für Tests (Modell und Befehle, keine Modusschalter)
-  tx: (f) => f({ get TSIM() { return TSIM; }, get ACTS() { return ACTS; }, get GARD() { return GARD; }, get TACTS() { return TACTS; }, get WX() { return WX; }, set WX(w) { WX = w; }, st, treeYear, treesRun, treePreview, treeProject, pruneSuggest, treeTasks, treeCan, wxYear, genWX, runSim, sortOf, ulOf, OBST, OSORT, OUL, selectTree, renderPanel, bedLight, BEDS, cells, get SIM() { return SIM; }, fruitTo, treeStage, treeMood, phaseOf, mkPhase, resim, harvestByK, WIN, CROP, lookOf, grassDone, grassApply, grassLitres, get MEAD() { return MEAD; }, startMow, heapSim, scene, drawChr, chrWorn, figDo, treeSpot, bedSpot, FIG, TREES3, pondAmph, pondSpotAt, pondPlaceStart, POND3, gridFree: (x, z) => { buildGrid(); const q = gIdx(x, z); return q >= 0 && !!GRID.free[q]; }, chrY: () => chr.position.y, DOG, CAT, catWho, dogDays, birdLoss, scareEff, CATS, dogSpots, dogFresh, birdBed, treeYear, get POWER() { return POWER; }, powOk, powerDialog, eveSet, shedKitDialog, get eveK() { return eveK; }, fountainOn, vorkOk, kitOf, buildAt, buildNow, buildEta, kitSteps, UPS, get TANK() { return TANK; }, shedKitDialog, roofShade, hedgeH, hedgeAt, hedgeShadeEst, HEDGE3, bathFull, bathSpotAt, guestsOf, perches, hedgeDialog }),
+  tx: (f) => f({ get TSIM() { return TSIM; }, get ACTS() { return ACTS; }, get GARD() { return GARD; }, get TACTS() { return TACTS; }, get WX() { return WX; }, set WX(w) { WX = w; }, st, treeYear, treesRun, treePreview, treeProject, pruneSuggest, treeTasks, treeCan, wxYear, genWX, runSim, sortOf, ulOf, OBST, OSORT, OUL, selectTree, renderPanel, bedLight, BEDS, cells, get SIM() { return SIM; }, fruitTo, treeStage, treeMood, phaseOf, mkPhase, resim, harvestByK, WIN, CROP, lookOf, grassDone, grassApply, grassLitres, get MEAD() { return MEAD; }, startMow, heapSim, scene, drawChr, chrWorn, figDo, treeSpot, bedSpot, FIG, TREES3, pondAmph, pondSpotAt, pondPlaceStart, POND3, gridFree: (x, z) => { buildGrid(); const q = gIdx(x, z); return q >= 0 && !!GRID.free[q]; }, chrY: () => chr.position.y, DOG, CAT, catWho, dogDays, birdLoss, scareEff, CATS, dogSpots, dogFresh, birdBed, treeYear, get POWER() { return POWER; }, powOk, powerDialog, eveSet, shedKitDialog, get eveK() { return eveK; }, fountainOn, vorkOk, kitOf, yieldWhy, mintSpread, LEGUM, PEREN, shedSpotAt, shedShadeEst, shedWalls, shadeAt, shedPlaceStart, CRAFT, pumpOn, mothLoss, pvm, PVLOC, hogHome, stG, wallShadow, moodOf, get JOUR() { return JOUR; }, drawDog, dogMarks, LAUSK, sanDog, buildAt, buildNow, buildEta, kitSteps, UPS, get TANK() { return TANK; }, shedKitDialog, roofShade, hedgeH, hedgeAt, hedgeShadeEst, HEDGE3, bathFull, bathSpotAt, guestsOf, perches, hedgeDialog }),
   // Cozy-Einstieg und Spielspaß: Bildschirmpunkte von Beeten und Feldern, Stimmung, neuer Tag (für Tests)
   bedXY: (n) => { const b = BEDS[n], [x, y] = proj(b.x, b.h, b.z), r = stageEl.getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; },
   cellXY: (k) => { const c = cells[k], [x, y] = proj(c.x, c.b.h + 0.08, c.z), r = stageEl.getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; },

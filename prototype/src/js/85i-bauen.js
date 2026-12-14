@@ -1,12 +1,15 @@
 // ---------- Bauen braucht Zeit und Wetter, Ausbaustufen (Roadmap Phase 6.4) ----------
 // Der Baukasten plant nur; gebaut wird Schritt für Schritt an Tagen, deren Wetter passt. Fertig gilt das Neue.
 CMD.build = (o) => { GARD.build = sanBuild(Object.assign({}, o, { y: st.year, d: today() })); if (!GARD.build) delete GARD.build; buildKey = ''; resim(); };
+// an der Werkbank bauen: nur mit Werkbank und ohne andere Baustelle
+CMD.craft = (item) => { if (!CRAFT[item] || !(GARD.ups && GARD.ups.bench) || GARD.build) return; CMD.build({ k: 'craft', item, steps: CRAFT[item].steps }); };
 CMD.buildStop = () => { delete GARD.build; buildKey = ''; resim(); };
 // Ausbau sofort (Editor, Tests): ohne Baustelle
 CMD.ups = (u) => { const o = sanUps(u); if (Object.keys(o).length) GARD.ups = o; else delete GARD.ups; placeProps(); resim(); };
-const buildName = (B) => (B.k === 'kit' ? 'Umbau am Schuppen' : (B.on ? '' : 'Abbau: ') + UPS[B.up].n);
+const buildName = (B) => (B.k === 'kit' ? 'Umbau am Schuppen' : B.k === 'craft' ? CRAFT[B.item].n + ' an der Werkbank' : (B.on ? '' : 'Abbau: ') + UPS[B.up].n);
 const buildFinish = () => {
   const B = GARD.build; if (!B) return; delete GARD.build;
+  if (B.k === 'craft') { const t = B.item === 'nest' ? 'Der Nistkasten ist fertig und hängt am Baum.' : 'Die Vogelscheuche ist fertig. Am Schuppen kannst du sie aufstellen.'; if (B.item === 'nest') CMD.nest(); else { GARD.made = { scare: true }; resim(); } if (isCozy()) say(t, 4200); else toast(t); buildKey = ''; return; }
   if (B.k === 'kit') GARD.shed.kit = B.kit;
   else { const u = Object.assign({}, GARD.ups || {}); if (B.on) u[B.up] = true; else delete u[B.up]; if (Object.keys(u).length) GARD.ups = u; else delete GARD.ups; }
   shedTick(); placeProps(); buildGrid(); resim();
@@ -46,7 +49,11 @@ const visTick = () => {
   const B = GARD.build, k = JSON.stringify([B ? [B.k, B.steps.length] : 0, GARD.ups || 0, SHED.x, SHED.z, SHED.w, SHED.d, SHED.h]);
   if (k === buildVis) return; buildVis = k; gClear(buildG); gClear(upsG);
   const x = SHED.x, z = SHED.z, W = SHED.w, D = SHED.d, H = SHED.h;
-  if (B) {
+  if (B && B.k === 'craft') { // auf der Werkbank: Latten im Kreuz oder ein halber Kasten
+    const bx = x - W / 2 - 0.17, bz = z - 0.02, by = 0.37;
+    if (B.item === 'nest') { gAdd(buildG, new THREE.BoxGeometry(0.09, 0.11, 0.08), woodM, bx, by + 0.055, bz + 0.05); gAdd(buildG, new THREE.BoxGeometry(0.1, 0.012, 0.1), woodD, bx, by + 0.006, bz - 0.12); }
+    else { gAdd(buildG, new THREE.BoxGeometry(0.03, 0.02, 0.46), woodM, bx, by + 0.01, bz); gAdd(buildG, new THREE.BoxGeometry(0.22, 0.02, 0.03), woodM, bx, by + 0.03, bz + 0.12); gAdd(buildG, new THREE.BoxGeometry(0.1, 0.04, 0.1), lam(0x8a5a3a), bx, by + 0.02, bz - 0.18); }
+  } else if (B) {
     // Bretter und Ziegel vor der linken Ecke
     const px = x - W / 2 - 0.18, pz = z + D / 2 + 0.25;
     for (let i = 0; i < 4; i++) gAdd(buildG, new THREE.BoxGeometry(0.5, 0.03, 0.09), i % 2 ? woodD : woodM, px, 0.02 + i * 0.032, pz + (i % 2) * 0.01, 0.12 * (i % 3 - 1));
@@ -72,6 +79,12 @@ const visTick = () => {
     gAdd(upsG, new THREE.BoxGeometry(0.06, 0.06, 0.07), lam(0x4a6a8a), bx + 0.05, bh + 0.05, bz + 0.18);
     gAdd(upsG, new THREE.BoxGeometry(0.12, 0.07, 0.1), lam(0xc0392b), bx - 0.02, bh + 0.055, bz - 0.15);
   }
+  if (U.pump) { // Schlauchtrommel neben der Tonne, Schlauch hängt über den Rand
+    const big = !!U.tank500, rx = BARREL.x + (big ? 0.42 : 0.36), rz = BARREL.z + 0.28, hoseM = lam(0x3f8a4a);
+    const reel = gAdd(upsG, new THREE.TorusGeometry(0.1, 0.035, 8, 18), hoseM, rx, 0.16, rz); reel.rotation.y = Math.PI / 2;
+    gAdd(upsG, new THREE.BoxGeometry(0.03, 0.26, 0.03), metM, rx, 0.13, rz - 0.13); gAdd(upsG, new THREE.BoxGeometry(0.03, 0.26, 0.03), metM, rx, 0.13, rz + 0.13);
+    const arc = gAdd(upsG, new THREE.TorusGeometry(0.16, 0.012, 6, 14, Math.PI), hoseM, (BARREL.x + rx) / 2, 0.62 * (big ? 1.18 : 1), BARREL.z + 0.14); arc.rotation.y = 0.5;
+  }
   if (U.tools) { // Werkzeugwand vorn rechts neben der Tür
     const tx = x + W / 2 - 0.1, tz = z + D / 2 + 0.025;
     gAdd(upsG, new THREE.BoxGeometry(0.15, 0.32, 0.015), lam(0xd9c39a), tx, 0.62, tz);
@@ -80,3 +93,31 @@ const visTick = () => {
 };
 OBJRUN.buildStop = () => CMD.buildStop();
 ACT.buildStop = () => CMD.buildStop();
+// ---------- Schuppen umsetzen (Cozy, Objektmenü) ----------
+// Der Schuppen mit Tonnen und Werkbank braucht Rasen, nicht auf dem Weg, mit Abstand zu Beeten, Bäumen, Kompost und Teich.
+// Die Vorschau sagt, wie viele Felder dort im Juni eine Stunde Sonne oder mehr verlieren (dasselbe Lichtmodell wie die Hecke).
+const shedFoot = (x, z) => { const big = !!(GARD.ups && GARD.ups.tank500); return { x0: x - SHED.w / 2 - (GARD.ups && GARD.ups.bench ? 0.36 : 0.12), x1: x + SHED.w / 2 + (big ? 0.85 : 0.72), z0: z - SHED.d / 2 - (GARD.tank2 ? 0.45 : 0.12), z1: z + SHED.d / 2 + 0.25 }; };
+const shedSpotAt = (x, z) => {
+  x = Math.round(x * 20) / 20; z = Math.round(z * 20) / 20; const f = shedFoot(x, z);
+  for (const [px, pz] of [[f.x0, f.z0], [f.x1, f.z0], [f.x0, f.z1], [f.x1, f.z1]]) if (!inLawn(px, pz, -0.1)) return null;
+  for (let i = 0; i <= 4; i++) for (let j = 0; j <= 3; j++) if (onPath(x - SHED.w / 2 + SHED.w * i / 4, z - SHED.d / 2 + SHED.d * j / 3)) return null;
+  const S0 = shedFoot(SHED.x, SHED.z), mine = ([t, bx, bz]) => bx >= S0.x0 - 0.05 && bx <= S0.x1 + 0.05 && bz >= S0.z0 - 0.05 && bz <= S0.z1 + 0.05 && !GARD.trees.some((q) => q.x === bx && q.z === bz) && !BEDS.some((b) => b.x === bx && b.z === bz);
+  if (blockers().filter((b) => !mine(b)).some(([t, bx, bz, a, b]) => { const hw = a, hd = t === 'r' ? b : a; return bx + hw > f.x0 - 0.15 && bx - hw < f.x1 + 0.15 && bz + hd > f.z0 - 0.15 && bz - hd < f.z1 + 0.15; })) return null;
+  return { x, z };
+};
+const shedShadeEst = (x, z) => { const sun = sunSamples(172), HS = shedWalls(x, z); return cells.filter((c) => sun.filter(([, , sx, sy, sz]) => hedgeHit(HS, c.x, c.b.h, c.z, sx, sy, sz)).length >= 2); };
+const shedPrevG = new THREE.PlaneGeometry(1, 1);
+const shedPlaceStart = () => {
+  if (st.lvl !== 'garden') goGarden(); objClose();
+  treePlace = { pick: null, gen: {
+    spotAt: (x, z) => shedSpotAt(x, z),
+    draw: (G, p) => { if (!p) return; const f = shedFoot(p.x, p.z), m = new THREE.Mesh(shedPrevG, pondPrevM); m.scale.set(f.x1 - f.x0, f.z1 - f.z0, 1); m.rotation.x = -Math.PI / 2; m.position.set((f.x0 + f.x1) / 2, 0.03, (f.z0 + f.z1) / 2); m.renderOrder = 3; G.add(m); },
+    text: (p) => { if (!p) return 'Schuppen: neuen Platz im Rasen antippen'; const h = shedShadeEst(p.x, p.z), b = [...new Set(h.map((c) => c.b.id))]; return h.length ? 'Hier nimmt er ' + h.length + ' Feldern (Beet ' + b.join(', ') + ') im Juni eine Stunde Sonne oder mehr' : 'Hier wirft er keinen Schatten auf die Beete'; },
+    go: 'Hierher umsetzen', no: 'Dort ist kein Platz: Der Schuppen mit Tonne braucht Rasen, nicht auf dem Weg, und Abstand zu Beeten, Bäumen, Kompost und Teich.',
+    done: (p) => { CMD.shedMove({ x: p.x, z: p.z }); toast('Der Schuppen steht jetzt an seinem neuen Platz, Tonne und Werkzeug sind mit umgezogen.'); if (isCozy()) figDo({ x: p.x, z: p.z + SHED.d / 2 + 0.4 }, 'kneel', 'Puh, geschafft.', heart, 'clear'); }
+  } };
+  holdTime(); tpBuild(); tpBar();
+};
+OBJRUN.shedMove = () => shedPlaceStart();
+OBJRUN.craftScare = () => { CMD.craft('scare'); toast('An der Werkbank entsteht eine Vogelscheuche: zwei Tage, unter dem Dachüberstand bei jedem Wetter.'); if (isCozy()) figDo(shedSpot(), 'kneel', 'Ein Kreuz aus Latten, dann alte Kleider drüber.'); };
+OBJRUN.craftNest = () => { CMD.craft('nest'); toast('An der Werkbank entsteht ein Nistkasten für Meisen: zwei Tage. Fertig hängt er am Obstbaum.'); if (isCozy()) figDo(shedSpot(), 'kneel', 'Flugloch 28 mm, dann passt keine Spatzenfamilie rein.'); };

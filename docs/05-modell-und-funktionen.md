@@ -189,7 +189,7 @@ Tomate (1,15), Bohne (1,05), Kürbis (1,0), Erdbeere (0,85) und Lauch (1,0) stim
 - Erdbeeren 3,5 kg.
 - Gießwasser rund 900 l, gut die Hälfte aus der Tonne.
 
-**Noch offen:** Der Stickstoffbedarf je Kultur (z. B. Kohlrabi 180, Kürbis 190 kg N/ha) liegt in der Größenordnung der Düngeempfehlungen. Er ist aber noch nicht Zeile für Zeile gegen die Stickstoffbedarfswerte der DüV (Anlage 4, Tabelle 4) geprüft. Die Tabellen der Landesämter waren aus der Arbeitsumgebung nicht erreichbar.
+**Noch offen:** Der Stickstoffbedarf je Kultur (z. B. Kohlrabi 180, Kürbis 190 kg N/ha) liegt in der Größenordnung der Düngeempfehlungen. Er ist aber noch nicht Zeile für Zeile gegen die Stickstoffbedarfswerte der DüV (Anlage 4, Tabelle 4) geprüft. Die Tabellen der Landesämter waren aus der Arbeitsumgebung nicht erreichbar, und gesetze-im-internet.de bricht die Verbindung ab (zuletzt am 14. Dezember 2026 versucht). Das gilt auch für die neuen Kulturen (Mangold 150, Erbse 50, Rote Bete 160, Paprika 170, Schnittlauch 80, Thymian 40, Salbei 60, Pfefferminze 100 kg N/ha).
 
 ## 4. Aufbau des Codes
 

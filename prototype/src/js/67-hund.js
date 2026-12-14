@@ -5,8 +5,9 @@
 // Hier: Zeichnung, Laufen, Katzen verjagen, Graben, Flecken, Buddelecke.
 const DOGFUR = { braun: ['#a8733f', '#7f5429', '#e9cfa6'], schwarz: ['#35302d', '#221e1c', '#8a7f78'], hell: ['#e8c993', '#c9a46a', '#f8ecd4'], gefleckt: ['#f3eee5', '#d6cdbf', '#ffffff'] };
 const DOGSZ = { klein: 0.72, mittel: 1, gross: 1.3 };
-const DOG0 = { n: 'Fiete', fur: 'braun', size: 'mittel', ears: 'schlapp' };
-const sanDog = (o) => (o && typeof o === 'object' ? { n: cleanTxt(o.n, 18) || DOG0.n, fur: DOGFUR[o.fur] ? o.fur : DOG0.fur, size: DOGSZ[o.size] ? o.size : DOG0.size, ears: o.ears === 'steh' ? 'steh' : 'schlapp' } : null);
+const DOG0 = { n: 'Fiete', fur: 'braun', size: 'mittel', ears: 'schlapp', tail: 'rute' };
+const DOGTAIL = [['rute', 'Rute'], ['ringel', 'Ringelschwanz'], ['buschig', 'buschig'], ['stummel', 'Stummel']];
+const sanDog = (o) => (o && typeof o === 'object' ? { n: cleanTxt(o.n, 18) || DOG0.n, fur: DOGFUR[o.fur] ? o.fur : DOG0.fur, size: DOGSZ[o.size] ? o.size : DOG0.size, ears: o.ears === 'steh' ? 'steh' : 'schlapp', tail: DOGTAIL.some(([k]) => k === o.tail) ? o.tail : DOG0.tail } : null);
 // 128 × 96, Boden unten, Blick nach rechts
 const drawDog = (g, o, pose, f) => {
   const [fur, dark, light] = DOGFUR[o.fur] || DOGFUR.braun, ink = '#2a211c', spots = o.fur === 'gefleckt';
@@ -23,7 +24,14 @@ const drawDog = (g, o, pose, f) => {
     if (mood === 'happy') fP(g, '#e88a8a', [[x + 13, y + 8], [x + 17, y + 8], [x + 15, y + 15]]);
   };
   const body = (x, y, a, b, r) => { fE(g, x, y, a, b, fur, r || 0); fE(g, x + 3, y + b * 0.55, a * 0.7, b * 0.35, light, r || 0); if (spots) { fE(g, x - a * 0.35, y - b * 0.2, 7, 5, '#5b4636'); fE(g, x + a * 0.3, y - b * 0.35, 5, 4, '#a8733f'); } };
-  const tail = (x, y, up) => fQ(g, fur, 5, x, y, x - 10, y - (up ? 14 : 4), x - 14 + (up ? 4 : 0), y - (up ? 26 : -6));
+  const tail = (x, y, up) => {
+    const k = o.tail || 'rute';
+    if (k === 'stummel') return fE(g, x - 3, y - (up ? 3 : 0), 4.5, 3.4, fur, up ? -0.7 : 0);
+    if (k === 'ringel') { g.strokeStyle = fur; g.lineWidth = 5; g.beginPath(); g.arc(x - 2, y - 8, 6, Math.PI * 0.55, Math.PI * 2.25); g.stroke(); return; }
+    const ex = x - 14 + (up ? 4 : 0), ey = y - (up ? 26 : -6);
+    if (k === 'buschig') { fQ(g, fur, 9, x, y, x - 11, y - (up ? 12 : 3), ex, ey); fE(g, ex, ey, 4.5, 3.5, light); return; }
+    fQ(g, fur, 5, x, y, x - 10, y - (up ? 14 : 4), ex, ey);
+  };
   if (pose === 'walk' || pose === 'pee') {
     const ph = f / 4 * Math.PI * 2, s = pose === 'pee' ? 0 : Math.sin(ph), by = 58 - Math.abs(Math.cos(ph)) * 1.2;
     tail(36, by - 6, true);
@@ -53,7 +61,7 @@ const drawDog = (g, o, pose, f) => {
 const DOGPOSES = [['walk', 4], ['pee', 1], ['sit', 2], ['bark', 1], ['lie', 2], ['belly', 1], ['dig', 2]];
 const DOG = { m: mkFlat(0.42, 0.315), x: 0, z: 0, st: 'idle', path: [], walk: 0, t0: 0, next: 0, key: '', tex: {}, day: -1, done: {}, chaseT: 0, barkT: 0 };
 const dogTexFor = (pose) => {
-  const o = GARD.dog, key = o.fur + o.ears; if (DOG.key !== key) { DOG.key = key; DOG.tex = {}; }
+  const o = GARD.dog, key = o.fur + o.ears + o.tail; if (DOG.key !== key) { DOG.key = key; DOG.tex = {}; }
   if (!DOG.tex[pose]) { const p = pose.replace(/\d+$/, ''), f = +(pose.match(/\d+$/) || [0])[0]; DOG.tex[pose] = hiTex(128, 96, (g) => drawDog(g, o, p, f)); }
   return DOG.tex[pose];
 };
@@ -87,6 +95,7 @@ const dogPlanDay = (d) => {
   DOG.day = d; DOG.todo = [];
   const dg = dogDays().dig.find((e) => e.d === d);
   if (dg) { if (GARD.dogCorner) DOG.todo.push(['dig', GARD.dogCorner.x, GARD.dogCorner.z]); else { const e = SIM.dog.find((x) => x.d === d), c = e && cells[e.k]; if (c) DOG.todo.push(['dig', c.x, c.z + c.b.d / 2 + 0.1]); } }
+  const mk = (SIM.mark || []).find((e) => e.d === d), mc = mk && cells[mk.k]; if (mc) DOG.todo.push(['pee', mc.x + (mc.x > mc.b.x ? 0.22 : -0.22), mc.z + (mc.z > mc.b.z ? 0.22 : -0.22)]);
   const pe = dogDays().pee.find((e) => e.d === d); if (pe) { const L = LAWN; DOG.todo.push(['pee', L.x - L.w / 2 + 0.6 + pe.x * (L.w - 1.2), L.z - L.d / 2 + 0.6 + pe.z * (L.d - 1.2)]); }
 };
 const animDog = (t, dt) => {
@@ -134,7 +143,8 @@ const dogOpts = () => {
       + '<label class="chrRow"><span>Name</span><input id="dogName" maxlength="18" value="' + esc(o.n) + '"></label>'
       + '<div class="chrRow"><span>Fell</span><div class="chrOpts">' + Object.keys(DOGFUR).map((k) => sw('fur', k, k, o.fur === k, DOGFUR[k][0])).join('') + '</div></div>'
       + '<div class="chrRow"><span>Größe</span><div class="chrOpts">' + [['klein', 'klein'], ['mittel', 'mittel'], ['gross', 'groß']].map(([k, l]) => sw('size', k, l, o.size === k)).join('') + '</div></div>'
-      + '<div class="chrRow"><span>Ohren</span><div class="chrOpts">' + [['schlapp', 'Schlappohren'], ['steh', 'Stehohren']].map(([k, l]) => sw('ears', k, l, o.ears === k)).join('') + '</div></div></div></div>'
+      + '<div class="chrRow"><span>Ohren</span><div class="chrOpts">' + [['schlapp', 'Schlappohren'], ['steh', 'Stehohren']].map(([k, l]) => sw('ears', k, l, o.ears === k)).join('') + '</div></div>'
+      + '<div class="chrRow"><span>Schwanz</span><div class="chrOpts">' + DOGTAIL.map(([k, l]) => sw('tail', k, l, (o.tail || 'rute') === k)).join('') + '</div></div></div></div>'
       + '<div class="note">Der Hund verjagt Katzen, dann scharren sie seltener in der Saat. Er gräbt aber auch mal ein Loch ins Beet (eine Buddelecke hilft), und gelbe Flecken im Rasen verschwinden, wenn man gleich nachgießt.</div>' : '');
 };
 const dogBind = (box, again) => {

@@ -46,7 +46,7 @@ const sanGard = () => {
   // Hund (67-hund.js), Buddelecke, Vogelscheuche (85c-vogelscheuche.js): Ort, Jahr und Tag des Aufstellens oder Umsetzens, Kleidung
   // Hund: gehört von Anfang an zum Haushalt; nur ein bewusstes „Kein Hund“ (false) bleibt ohne
   { const o = g.dog === false ? false : g.dog && typeof g.dog === 'object' ? g.dog : {};
-    g.dog = o === false ? false : { n: cleanTxt(o.n, 18) || 'Fiete', fur: ['braun', 'schwarz', 'hell', 'gefleckt'].includes(o.fur) ? o.fur : 'braun', size: ['klein', 'mittel', 'gross'].includes(o.size) ? o.size : 'mittel', ears: o.ears === 'steh' ? 'steh' : 'schlapp' }; }
+    g.dog = o === false ? false : { n: cleanTxt(o.n, 18) || 'Fiete', fur: ['braun', 'schwarz', 'hell', 'gefleckt'].includes(o.fur) ? o.fur : 'braun', size: ['klein', 'mittel', 'gross'].includes(o.size) ? o.size : 'mittel', ears: o.ears === 'steh' ? 'steh' : 'schlapp', tail: ['rute', 'ringel', 'buschig', 'stummel'].includes(o.tail) ? o.tail : 'rute' }; }
   // Teich (42-teich.js): Lage, Größe, Art und seit wann
   { const p = g.pond; g.pond = p && typeof p === 'object' ? { x: fin(p.x, -10, 10, 0), z: fin(p.z, -10, 10, 0), size: ['klein', 'mittel', 'gross'].includes(p.size) ? p.size : 'mittel', kind: p.kind === 'fisch' ? 'fisch' : 'natur', y: Math.round(fin(p.y, 2000, 2200, 2026)), d: Math.round(fin(p.d, 1, 366, 1)), ky: Math.round(fin(p.ky, 2000, 2200, fin(p.y, 2000, 2200, 2026))), kd: Math.round(fin(p.kd, 1, 366, fin(p.d, 1, 366, 1))), fountain: !!p.fountain } : null; }
   { const seen = {}; g.hedges = (Array.isArray(g.hedges) ? g.hedges : []).filter((H) => H && ['N', 'W', 'O', 'S'].includes(H.s) && !seen[H.s] && (seen[H.s] = 1)).map((H) => ({ s: H.s, k: ['wild', 'hainbuche', 'liguster'].includes(H.k) ? H.k : 'wild', y: Math.round(fin(H.y, 2000, 2200, 2026)), d: Math.round(fin(H.d, 1, 366, 1)) })); if (!g.hedges.length) delete g.hedges; }
@@ -54,6 +54,7 @@ const sanGard = () => {
   g.bath = g.bath && typeof g.bath === 'object' ? { x: fin(g.bath.x, -10, 10, 0), z: fin(g.bath.z, -10, 10, 0) } : null;
   g.dogCorner = g.dog && g.dogCorner && typeof g.dogCorner === 'object' ? { x: fin(g.dogCorner.x, -10, 10, 0), z: fin(g.dogCorner.z, -10, 10, 0) } : null;
   g.scare = g.scare && typeof g.scare === 'object' ? { x: fin(g.scare.x, -10, 10, 0), z: fin(g.scare.z, -10, 10, 0), y: Math.round(fin(g.scare.y, 2000, 2200, 2026)), d: Math.round(fin(g.scare.d, 1, 366, 100)), hat: Math.round(fin(g.scare.hat, 0, 3, 0)), coat: Math.round(fin(g.scare.coat, 0, 3, 0)) } : null;
+  if (g.made && g.made.scare) g.made = { scare: true }; else delete g.made; // an der Werkbank gebaut, noch nicht aufgestellt
   if (g.nest) g.nest = Math.round(fin(g.nest, 2000, 2200, 0)) || undefined; else delete g.nest; // Nistkasten: ab diesem Jahr wohnen Meisen darin
   if (g.paths) g.paths = Array.isArray(g.paths) ? g.paths.slice(0, 8).filter((q) => Array.isArray(q) && (q.length === 4 || q.length === 5)).map((q) => q.map((v, i) => fin(v, i === 4 ? -180 : -20, i === 4 ? 180 : 20, 0))) : undefined;
   const seen = {};
@@ -103,7 +104,7 @@ const evOfBed = (b) => {
   const seen = {}, out = [];
   b.cells.forEach((c) => c.plan.forEach((p) => {
     const id = p.k + p.a; if (seen[id]) return; seen[id] = 1; const nm = nmK(p.k);
-    if (isPerennial(p.k)) { if (p.a <= 1) { out.push([118, nm + 'blüte']); out.push([(p.hw || [p.m])[0] + 8, nm + 'ernte']); } return; } // junge Pflanzen tragen erst nächstes Jahr
+    if (isPerennial(p.k)) { if (p.a <= 1) { out.push([PERBL[p.k] ? PERBL[p.k][0] : 118, nm + (PERBL[p.k] ? ' blüht' : 'blüte')]); out.push([(p.hw || [p.m])[0] + 8, nm + (PERBL[p.k] ? ': erster Schnitt' : 'ernte')]); } return; } // junge Pflanzen tragen erst nächstes Jahr
     out.push([p.a, nm + (SOWN[p.k] ? ' gesät' : VERB[p.k] ? ' gelegt' : ' gepflanzt')]);
     if (!NOHARV[p.k]) out.push([Math.min(endOf(p) - 2, (p.hw || [p.m])[0] + 6), nm + ' reif']);
     else out.push([Math.min(endOf(p) - 2, p.m), nm + ' blüht']);

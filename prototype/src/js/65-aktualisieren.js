@@ -50,7 +50,15 @@ const refresh = (force, quiet, keepPanel) => {
       const shp = [clipLawn(pts2), clipLawn([tq(0, 0.1), tq(tl, 0.07), tq(tl, -0.07), tq(0, -0.1)])].filter((q) => q.length > 2).map((q) => new THREE.Shape(q)); sh.geometry.dispose(); sh.geometry = new THREE.ShapeGeometry(shp); sh.visible = shp.length > 0;
     });
     // Sonnenstunden je Feld: Nachbarpflanzen im selben Beet und die Obstbäume
-    const HSn = hedgeAt(st.year, d);
+    // Schatten von Hecken und Schuppen als Fläche auf dem Rasen: je Wand ein Viereck bis zur Spitze des Schattens
+    const HSn = shadeAt(st.year, d);
+    if (s.el > 0.1 && !solo) {
+      const k = 1 / Math.tan(s.el), shp = [], hull = (P) => { P.sort((a, b) => a.x - b.x || a.y - b.y); const cr = (o, a, b) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x), lo = [], up = []; P.forEach((p) => { while (lo.length > 1 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }); P.slice().reverse().forEach((p) => { while (up.length > 1 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); }); return lo.slice(0, -1).concat(up.slice(0, -1)); };
+      const wq = ([ax, az, bx, bz, h]) => { const ox = dx * h * k, oz = dz * h * k; return [new THREE.Vector2(ax, -az), new THREE.Vector2(bx, -bz), new THREE.Vector2(bx + ox, -(bz + oz)), new THREE.Vector2(ax + ox, -(az + oz))]; };
+      hedgeAt(st.year, d).forEach((q) => shp.push(hull(wq(q))));
+      const sw = shedWalls(); if (sw.length) shp.push(hull([].concat(...sw.map(wq))));
+      const cs = shp.map(clipLawn).filter((q) => q.length > 2).map((q) => new THREE.Shape(q)); wallShadow.geometry.dispose(); wallShadow.geometry = new THREE.ShapeGeometry(cs); wallShadow.visible = cs.length > 0;
+    } else wallShadow.visible = false;
     sunHours = cells.map((c) => {
       let n = 0;
       for (let h = 4.5; h <= 21.75; h += 0.25) {
@@ -63,7 +71,7 @@ const refresh = (force, quiet, keepPanel) => {
       return n;
     });
     shadeNow = cells.map((c) => s.el > 0.02 && (treeBlocks(c.x, c.b.h, c.z, v.x, v.y, v.z) || (HSn.length > 0 && hedgeHit(HSn, c.x, c.b.h, c.z, v.x, v.y, v.z))));
-  } else { cells.forEach((c) => { c.shadow.visible = false; }); Object.values(TREES3).forEach((T) => { T.shadow.visible = false; }); sunHours = null; shadeNow = null; }
+  } else { wallShadow.visible = false; cells.forEach((c) => { c.shadow.visible = false; }); Object.values(TREES3).forEach((T) => { T.shadow.visible = false; }); sunHours = null; shadeNow = null; }
   BEDS.forEach((b) => drawSoil(b, big));
   if (solo) drawRoots(solo, d);
   BEDS.forEach((b) => { const vis = !solo || b === solo; b.box.visible = vis && !solo; b.top.visible = vis; b.rootBox.visible = b === solo; b.roofM.visible = b.roof && !solo; b.collarRing.visible = b.collar && !solo; });

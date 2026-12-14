@@ -5,7 +5,12 @@
 // Triebwachstum nach Unterlage, Alter, Schnitt und Wasser; Schorf nach Blattnässe (Mills); Wickler nach Wärmesumme;
 // Monilia; Veredlungen. Am Jahresende wird der Endzustand zum neuen Startzustand.
 let TACTS = (HOT.tacts || []).slice();
-const TACT_T = ['cut', 'thin', 'waterT', 'fleeceT', 'band', 'fall', 'rake', 'mumien', 'graft', 'reiser', 'monilia', 'disc', 'mulchT', 'netT'];
+const TACT_T = ['cut', 'thin', 'waterT', 'fleeceT', 'band', 'fall', 'rake', 'mumien', 'graft', 'reiser', 'monilia', 'disc', 'mulchT', 'netT', 'leim'];
+// Blattläuse an den Trieben im Frühjahr (Mehlige Apfelblattlaus, Schwarze Kirschenlaus, Pflaumenläuse). Ameisen melken sie und
+// vertreiben Marienkäfer und Florfliegen; ein Leimring am Stamm hält die Ameisen unten. Danach fressen Meisen, Marienkäfer und
+// Schwebfliegenlarven die Kolonien ab, im Juli wandern die Läuse ab. Anteil befallener Triebspitzen 0–1.
+const LAUSK = { apfel: 1, kirsche: 1, zwetschge: 0.8, birne: 0.6 };
+const leimOnEv = (ev, pev, d) => ev.some((e) => e.t === 'leim' && e.d <= d) || (pev || []).some((e) => e.t === 'leim' && e.d >= 270);
 // Vogelfraß an Kirschen (41-schaeden.js): Netz über die Krone ab dem Färben der Früchte, Vogelscheuche in der Nähe
 const netTOn = (ev, d) => ev.some((e) => e.t === 'netT' && e.d <= d);
 const birdTree = (t, ev, h0, h1) => { const k = BIRDTREE[t.art]; if (!k) return 0; let s = 0, n = 0; for (let d = Math.floor(h0); d <= h1; d += 2) { s += birdLoss(k, t.x, t.z, netTOn(ev, d), d); n++; } return n ? s / n : 0; };
@@ -59,7 +64,7 @@ const graftWin = (k, bb) => (k === 'kop' ? [60, Math.max(70, bb + 8)] : k === 'r
 const treeYear = (t, o) => {
   const sp = OBST[t.art], ul = ulOf(t.art, t.ul), y = o.y, wx = o.wx, wxp = o.wxp, ev = o.ev || [], s0 = o.s || t.s, G = s0.G.map((g) => Object.assign({}, g)), age = s0.age;
   const comp = t.art === 'birne' && ul.id === 'quitte' && G.some((g) => sortOf(t.art, g.v).q === false) ? 0.7 : 1; // unverträglich ohne Zwischenveredlung
-  const R = { id: t.id, y, leaf: new Float32Array(368), geo: { R: new Float32Array(368), H: new Float32Array(368), cy: new Float32Array(368), r: new Float32Array(368) }, ws: new Float32Array(368), scab: new Float32Array(368), snaps: [], notes: [], graft: [], infect: [], frost: [] };
+  const R = { id: t.id, y, leaf: new Float32Array(368), geo: { R: new Float32Array(368), H: new Float32Array(368), cy: new Float32Array(368), r: new Float32Array(368) }, ws: new Float32Array(368), scab: new Float32Array(368), snaps: [], notes: [], graft: [], infect: [], frost: [], laus: new Float32Array(368) };
   // Kältesumme ab 1. November des Vorjahrs, danach Wärmesumme (Basis 4,5 °C)
   let ch = 0; for (let d = 305; d <= 365; d++) ch += chillH(wxp.tmin[d], wxp.tmax[d]);
   let chillDay = 0; const gc = new Float32Array(368); let gs = 0;
@@ -87,7 +92,8 @@ const treeYear = (t, o) => {
   let wsF = 0, wsFn = 0, wsG = 0, wsGn = 0, lightJJ = 0, lightJJn = 0, gAcc = 0, gAccN = 0;
   const pol = G.map((g, i) => { const v = sorts[i]; if (v.sf >= 1) return 1; const donor = (o.donors || []).some((q) => q.art === t.art && q.v !== v.id && q.pl === 2 && Math.abs(q.b - B[i]) <= 6 && q.alive); return v.sf + (1 - v.sf) * (donor ? 1 : sp.neigh); });
   R.donor = G.map((g, i) => (o.donors || []).filter((q) => q.art === t.art && q.v !== sorts[i].id && q.pl === 2 && Math.abs(q.b - B[i]) <= 6 && q.alive).map((q) => q.v));
-  const thr = GARD.hotel ? 11 : 13;
+  const thr = GARD.hotel ? 11 : 13, lk = LAUSK[t.art] || 0;
+  let laus = 0, lausS = 0, lausN = 0, lausMax = 0, antDays = 0;
   for (let d = 1; d <= 366; d++) {
     const tn = wx.tmin[d], tx = wx.tmax[d], tm = (tn + tx) / 2, rain = wx.rain[d], sm = season3(d, bb);
     // Eingriffe dieses Tages
@@ -165,10 +171,18 @@ const treeYear = (t, o) => {
     // Wickler: Eiablage und Larven nach Wärmesumme (Basis 10 °C), zweite Generation nur in warmen Jahren
     gdd10 += Math.max(0, tm - 10);
     if (sp.wick) { const P = s0.pop * sp.wf * (titsOn() ? 0.8 : 1); if (gdd10 >= 230 && gdd10 <= 520) wdmg += P * 0.12 / 290 * Math.max(0, tm - 10); if (d <= 245 && gdd10 >= 850 && gdd10 <= 1100) wdmg += P * 0.10 / 250 * Math.max(0, tm - 10) * (band ? 0.7 : 1); }
+    // Blattläuse: wachsen an warmen Tagen, mit Ameisen schneller und kaum gefressen; ab Juli verhärten die Triebe, die Läuse wandern ab
+    if (lk && d === bb + 10) laus = 0.03 * lk;
+    if (laus > 0 && d > bb + 10 && d <= 215) {
+      const ant = tm > 10 && !leimOnEv(ev, o.prevEv, d); if (ant) antDays++;
+      const gr = (tm > 11 ? Math.min(0.13, 0.016 * (tm - 11)) : 0) * (ant ? 1.6 : 1) * (d > 168 ? 0.3 : 1);
+      const pr = (0.012 + (titsOn() ? 0.012 : 0) + (GARD.hotel ? 0.006 : 0) + (d >= 140 ? 0.025 : 0.004) + (d >= 172 ? 0.04 : 0)) * (ant ? 0.45 : 1);
+      laus = Math.max(0.002, Math.min(1, laus + laus * gr * (1 - laus) - pr * laus)); R.laus[d] = laus; lausS += laus; lausN++; lausMax = Math.max(lausMax, laus);
+    }
     // Triebwachstum vom Austrieb bis Ende Juli
     if (d > bb && d <= 210) {
       const dg = SS(bb, 210, d) - SS(bb, 210, d - 1), Lr = F.reduce((a, v, i) => a + v * grpW(G[i], i), 0) / Math.max(0.01, G.reduce((a, g, i) => a + grpW(g, i), 0));
-      const ageF = age < 4 ? 1.25 : Math.max(0.55, 1.25 - 0.035 * (age - 4)), vig = ul.vig * ageF * comp * (1 + 0.9 * Math.max(-0.4, stim)) * (0.4 + 0.6 * wsd) * (1 - 0.3 * Math.min(1.5, Lr));
+      const ageF = age < 4 ? 1.25 : Math.max(0.55, 1.25 - 0.035 * (age - 4)), vig = ul.vig * ageF * comp * (1 + 0.9 * Math.max(-0.4, stim)) * (0.4 + 0.6 * wsd) * (1 - 0.3 * Math.min(1.5, Lr)) * (1 - 0.5 * laus);
       const cg = crownOf(G, stem);
       G.forEach((g, i) => {
         if (g.L <= 0.02) return; const a = g.a * Math.PI / 180, space = i === 0 ? 1 - Math.min(0.95, cg.H / ul.H) : 1 - Math.min(0.95, g.L * Math.sin(a) / ul.R);
@@ -184,15 +198,16 @@ const treeYear = (t, o) => {
   // Ernte je Astgruppe
   const wf = wsFn ? wsF / wsFn : 1, li = lightJJn ? lightJJ / lightJJn : lightInOf(G), W2 = Math.min(0.6, wdmg);
   const wsum = G.reduce((a, g, i) => a + grpW(g, i), 0) || 1, geoB = { R: R.geo.R[bMain] || geo0.R }, capB = sp.ykg * Math.PI * Math.pow(Math.max(geo0.R, Math.min(geoB.R, geo0.R + 0.15)), 2) * comp;
+  const lausM = lausN ? lausS / lausN : 0;
   const monF = sp.mon === 'frucht' ? Math.min(0.5, (0.03 + 0.5 * W2) * (t.art === 'zwetschge' ? 1 : 0.5) * (mum ? 0.6 : 1)) : 0;
   R.grp = G.map((g, i) => {
     const v = sorts[i], sh = grpW(s0.G[i], i) / Math.max(0.01, s0.G.reduce((a, q, j) => a + grpW(q, j), 0)), Lr = F[i];
     const mf = Math.max(0.6, Math.min(1.25, 1 / (1 + sp.sizeK * (Lr - 0.8)))) * (0.7 + 0.3 * wf) * (0.88 + 0.12 * li), Sf = Math.min(0.9, 1.1 * S[i]);
     const h0 = Math.min(345, B[i] + v.h), h1 = Math.min(360, h0 + v.hl), bird = birdTree(t, ev, h0, h1);
-    const usable = (1 - 0.45 * Sf) * (1 - 0.8 * W2) * (1 - monF) * (1 - bird), kgv = capB * sh * Lr * mf * usable;
+    const usable = (1 - 0.45 * Sf) * (1 - 0.8 * W2) * (1 - monF) * (1 - bird) * (1 - 0.35 * lausM), kgv = capB * sh * Lr * mf * usable;
     return { v: v.id, sh, fp: fp[i], F: Lr, Leff: Leff[i], mf, Sf, surv: surv[i], pol: R.pol ? R.pol[i] : 0, mon: monD[i], kg: kgv, n: Math.round(capB * sh * Lr / v.m), hw: [h0, h1], usable, bird };
   });
-  R.kg = R.grp.reduce((a, q) => a + q.kg, 0); R.wick = W2; R.monF = monF; R.lightIn = li; R.wf = wf; R.thinned = thinned; R.band = band;
+  R.kg = R.grp.reduce((a, q) => a + q.kg, 0); R.wick = W2; R.monF = monF; R.lightIn = li; R.wf = wf; R.thinned = thinned; R.band = band; R.lausM = lausM; R.lausMax = lausMax; R.ants = antDays; R.leim = leimOnEv(ev, o.prevEv, 366) || leimOnEv(ev, o.prevEv, 1);
   R.Sleaf = S.reduce((a, v, i) => a + v * grpW(G[i], i), 0) / wsum;
   // Zustand am Jahresende: Wachstum, Wasserschosse, Fruchtholz, Blütenknospen fürs nächste Jahr
   const gEff = gAccN ? gAcc / gAccN : 0.5, vp = 1 - 0.45 * cl01(gEff - 0.6), ff = ul.ff, jv = SS(ff - 1.5, ff + 1.5, age + 1);
@@ -309,6 +324,7 @@ const treeTasks = (d) => {
     if (BIRDTREE[t.art] && r.kg > 0.3 && !ev.some((e) => e.t === 'netT') && d >= r.bloom + 30 && d <= r.bloom + 70) out.push({ a: r.bloom + 30, e: r.bloom + 70, b: -1, tr: t.id, act: 'T:netT', t: nm + ': Netz über die Krone, bevor die Stare die Kirschen holen' });
     // Wickler
     if (sp.wick && !r.band && d >= 160 && d <= 190) out.push({ a: 160, e: 190, b: -1, tr: t.id, act: 'T:band', t: nm + ': Wellpappgürtel um den Stamm, darin verpuppen sich die Raupen des ' + sp.wick + 's' });
+    if (LAUSK[t.art] && !r.leim && r.lausMax > 0.3 && d >= 60 && d <= 130) out.push({ a: 60, e: 130, b: -1, tr: t.id, act: 'T:leim', t: nm + ': Leimring um den Stamm, dann können die Ameisen die Läuse nicht mehr hüten' });
     if (sp.wick && r.wick > 0.05 && d >= 185 && d <= 245) out.push({ a: 185, e: 245, b: -1, tr: t.id, act: 'T:fall', t: nm + ': Fallobst aufsammeln, darin stecken Wicklerraupen' });
     // Wasser
     if (d >= 110 && d <= 270 && r.ws[d] < 0.5 && !ev.some((e) => e.t === 'waterT' && e.d <= d && e.d > d - 6)) out.push({ b: -1, tr: t.id, act: 'T:waterT', n: true, t: nm + ' hat Durst' + (t.s.age < 3 ? ' (frisch gepflanzt, Wurzeln noch klein)' : ul.id === 'm9' ? ' (M9 wurzelt flach)' : '') + ': 100 l auf die Baumscheibe' });
@@ -333,6 +349,7 @@ const treeCan = (t, tr, o, d) => {
   if (t === 'thin') return d >= bl + 20 && d <= bl + 85 ? (r && r.thinned != null ? 'schon ausgedünnt' : '') : 'Ausdünnen geht von etwa drei bis zwölf Wochen nach der Blüte';
   if (t === 'fleeceT') return d >= bb - 5 && d <= bl + 10 ? '' : 'Vlies hilft nur in der Blüte';
   if (t === 'band') return sp.wick ? (d >= 140 && d <= 215 ? '' : 'Wellpappgürtel legt man im Juni an') : 'kein Wickler an dieser Art';
+  if (t === 'leim') return !LAUSK[tree.art] ? 'an dieser Art hüten Ameisen keine Läuse' : TACTS.some((e) => e.t === 'leim' && e.tr === tr && e.y === st.year) || (r && r.leim && d < 200) ? 'der Leimring hängt schon' : d >= 45 && d <= 160 || d >= 270 ? '' : 'Leimringe legt man im Frühjahr gegen Ameisen oder im Oktober gegen den Frostspanner an';
   if (t === 'fall') return sp.wick && d >= 160 && d <= 260 ? '' : 'jetzt liegt kein Fallobst';
   if (t === 'rake') return sp.scab ? (d >= 280 || d < bb ? '' : 'Laub harkt man im Herbst und Winter') : 'kein Schorf an dieser Art';
   if (t === 'mumien') return sp.mon === 'frucht' && (d >= 300 || d <= 90) ? '' : 'Fruchtmumien holt man im Winter heraus';

@@ -8,8 +8,9 @@ const lookOf = (c, d) => {
   if (lk.ov) return lk;
   const hv = c.hs ? c.hs[dI(d)] : 0;
   if (hv > 0.25) { lk.ov = BLIGHT; lk.key += 'h'; lk.droop = 0.92; }
+  else if (SIM && SIM.mark && SIM.mark.some((e) => e.k === c.k && !e.rin && d >= e.d && d - e.d < 24)) { lk.ov = PEEPAL; lk.key += 'u'; }
   else if (wstressAt(c, d, 6) < 0.6) { lk.ov = DRYPAL; lk.key += 'w'; lk.droop = 0.9; }
-  else if (lk.p.k !== 'B' && stressAt(c, d, 12) < 0.72) { lk.ov = NPALE; lk.key += 'n'; }
+  else if (!LEGUM[lk.p.k] && stressAt(c, d, 12) < 0.72) { lk.ov = NPALE; lk.key += 'n'; }
   return lk;
 };
 const lookOf0 = (c, d) => {
@@ -25,6 +26,9 @@ const lookOf0 = (c, d) => {
   if (k === 'Q') { const fl = d >= 185 && d < 238, fr = d < 212 ? '' : d < 242 ? 'g' : 'o'; return { key: 'Q' + (fl ? 'f' : '') + fr, k, p, sc, wx: sc, o: { fl, fr } }; }
   if (k === 'U' || k === 'Y') { const w = BLOOMW[k], fl = d >= w[0] && d < w[1], fr = d >= CROP[k].m - 8 ? 1 : 0; return { key: k + (fl ? 'f' : '') + fr, k, p, sc, wx: k === 'U' ? 1 + (sc - 1) * 0.5 : sc, o: { fl, fr } }; }
   if (k === 'X') { const w = BLOOMW.X, fl = d >= w[0] - 6, sd = d >= w[1]; return { key: 'X' + (fl ? 'f' : '') + (sd ? 's' : ''), k, p, sc, wx: sc, o: { fl, sd } }; }
+  if (PERBL[k]) { const w = PERBL[k], fl = d0 >= w[0] && d0 < w[1], dorm = d0 < 80 || d0 > 315; return { key: k + (fl ? 'f' : '') + (dorm ? 'd' : ''), k, p, sc: dorm ? sc * 0.55 : sc, wx: dorm ? sc * 0.55 : sc, o: { fl, dorm } }; }
+  if (k === 'H') { const fl = d >= 150 && d < 172, pd = d >= 160; return { key: 'H' + (fl ? 'f' : '') + (pd ? 'p' : ''), k, p, sc, wx: 1 + (sc - 1) * 0.5, o: { fl, pd } }; }
+  if (k === 'I') { const fr = d < 195 ? '' : d < 228 ? 'g' : 'r'; return { key: 'I' + fr, k, p, sc, wx: sc, o: { fr } }; }
   if (k === 'R') { const fl = d >= 115 && d < 152, fr = d >= 145 && d < 194 ? (d < 157 ? 'g' : 'r') : '', pk = fr === 'r' && birdLoss(BIRDL.R, c.x, c.z, c.b.net, d0) > 0.08; return { key: 'R' + (fl ? 'f' : '') + fr + (pk ? 'p' : ''), k, p, sc, wx: sc, o: { fl, fr, pk } }; }
   return { key: k, k, p, sc, wx: sc };
 };
@@ -84,6 +88,40 @@ const SH3 = {
     return m.s;
   }
 };
+// Phase 3, Dezember 2026: Mangold, Erbse, Rote Bete, Paprika, Schnittlauch, Thymian, Salbei, Pfefferminze
+const SH4 = {
+  A: () => { const m = mk(); [[-125, 20], [-105, 24], [-88, 26], [-70, 23], [-52, 19], [-140, 15], [-38, 15]].forEach(([a, l], i) => { const e = pol(a, l * 0.45); m.S('chard', 'M0 0L' + P(e[0], e[1]), 1.6); m.F(i % 2 ? 'leaf2' : 'chardL', leafD(e[0], e[1], a, l * 0.6, 7)); }); return m.s; },
+  H: (o) => {
+    const m = mk(); [[-9, -56], [-2, -60], [7, -54], [12, -46]].forEach(([x, y], i) => m.S('twig', 'M' + P(x * 0.4, 2) + 'L' + P(x, y) + 'M' + P(x * 0.7, y * 0.6) + 'l' + P(i % 2 ? 5 : -5, -6), 0.8));
+    m.S('stem', 'M0 0C-3 -14 3 -26 -1 -38C-4 -46 2 -52 0 -58', 1.1);
+    [[-1, -8], [1, -16], [-1, -24], [1, -32], [-1, -40], [1, -48]].forEach(([x, y], i) => { [-1, 1].forEach((sd) => m.L(i % 2 ? 'leaf' : 'leaf3', x + sd * 4, y, sd > 0 ? -20 : -160, 5, 3.4)); m.S('tendril', 'M' + P(x, y - 2) + 'c4 -2 5 2 2 3', 0.5); });
+    if (o.fl) [[-5, -30], [5, -42], [-4, -50]].forEach(([x, y]) => { m.F('flowerW', petals(x, y, 2.4, 4)); m.F('flowerL', circ(x, y, 0.8)); });
+    if (o.pd) [[4, -22], [-5, -34], [4, -40]].forEach(([x, y]) => m.L('peaPod', x, y, 100, 8, 2.2));
+    return m.s;
+  },
+  V: () => { const m = mk(); [[-130, 18], [-108, 21], [-88, 22], [-68, 20], [-48, 17]].forEach(([a, l], i) => { const e = pol(a, 3); m.S('beetV', 'M0 -3l' + P(e[0] * 3, e[1] * 3), 1.2); m.F(i % 2 ? 'leaf2' : 'beetL', leafD(e[0], -3 + e[1], a, l, 6)); m.S('beetV', 'M' + P(e[0], -3 + e[1]) + 'L' + P(pol(a, l * 0.8)[0], -3 + pol(a, l * 0.8)[1]), 0.6); }); m.F('beet', ell(0, -1, 5, 4.4)); m.S('root2', 'M0 3v4', 0.8); return m.s; },
+  I: (o) => {
+    const m = mk(); m.F('stake', 'M-3.6 2V-38h2V2Z'); m.S('stem', 'M0 0C1 -10 -1 -20 0 -30', 1.8);
+    [[-6, -10, -150], [6, -14, -30], [-6, -20, -160], [6, -24, -20], [-5, -29, -140], [5, -32, -40], [0, -34, -90]].forEach(([x, y, a], i) => m.L(i % 2 ? 'leaf' : 'leaf2', x, y, a, 9, 4.6));
+    if (o.fr) [[-5, -14], [5, -19], [-3, -24]].forEach(([x, y]) => { m.F(o.fr === 'r' ? 'pepper' : 'pepperG', 'M' + P(x - 2.6, y) + 'C' + P(x - 3, y + 5) + ' ' + P(x - 1, y + 8) + ' ' + P(x, y + 8) + 'C' + P(x + 1, y + 8) + ' ' + P(x + 3, y + 5) + ' ' + P(x + 2.6, y) + 'Z'); m.S('stem', 'M' + P(x, y) + 'l0 -2', 0.8); });
+    return m.s;
+  },
+  c: (o) => { const m = mk(); for (let q = 0; q < 14; q++) { const x = (q - 6.5) * 1.3, h = 22 + (q * 7) % 9; m.S(q % 2 ? 'chive' : 'chive2', 'M' + P(x * 0.4, 0) + 'Q' + P(x * 0.7, -h * 0.5) + ' ' + P(x, -h), 1.1); } if (o.fl) [[-4, -28], [3, -31], [7, -25], [-8, -24]].forEach(([x, y]) => m.F('chiveF', circ(x, y, 2.6))); return m.s; },
+  t: (o) => { const m = mk(); for (let q = 0; q < 16; q++) { const a = -170 + q * 10.6, e = pol(a, 9 + (q % 3) * 2); m.S('thymeS', 'M0 0L' + P(e[0], e[1] * 0.8), 0.6); m.F(q % 2 ? 'thyme' : 'thyme2', ell(e[0], e[1] * 0.8, 1.6, 1)); } if (o.fl) for (let q = 0; q < 9; q++) { const e = pol(-160 + q * 17, 11); m.F('thymeF', circ(e[0], e[1] * 0.8 - 1, 1.2)); } return m.s; },
+  s: (o) => { const m = mk(); [[-150, 12], [-125, 14], [-100, 15], [-80, 15], [-55, 14], [-30, 12], [-115, 9], [-65, 9]].forEach(([a, l], i) => { const e = pol(a, 5); m.S('thymeS', 'M0 0L' + P(e[0], e[1]), 0.9); m.F(i % 2 ? 'sage' : 'sage2', leafD(e[0], e[1], a, l, 4.2)); }); if (o.fl) [[-4, -18], [3, -20]].forEach(([x, y]) => { m.S('thymeS', 'M' + P(x, y + 6) + 'L' + P(x, y - 6), 0.8); for (let q = 0; q < 5; q++) m.F('sageF', ell(x + (q % 2 ? 1.2 : -1.2), y - 5 + q * 2.4, 1.5, 1)); }); return m.s; },
+  m: (o) => { const m = mk(); [[-8, 26], [-2, 30], [5, 27], [10, 22]].forEach(([x, h], j) => { m.S('mintS', 'M' + P(x * 0.5, 0) + 'L' + P(x, -h), 1); for (let y = -5; y > -h; y -= 6) [-1, 1].forEach((sd) => m.F(j % 2 ? 'mint' : 'mint2', leafD(x + sd * 1, y, sd > 0 ? -25 : -155, 6, 3.6))); if (o.fl) for (let q = 0; q < 4; q++) m.F('mintF', ell(x, -h - 1 - q * 1.6, 1.3, 1)); }); return m.s; }
+};
+Object.assign(SH3, SH4);
+const TOP4 = {
+  A: () => { const m = mk(); for (let q = 0; q < 7; q++) { const a = q * 51, e = pol(a, 6); m.S('chard', 'M0 0L' + P(e[0], e[1]), 1.6); m.F(q % 2 ? 'leaf2' : 'chardL', leafD(e[0], e[1], a, 13, 7)); } return m.s; },
+  H: (o) => { const m = mk(); m.S('twig', 'M-18 0H18M-14 -4L14 4', 1); for (let q = 0; q < 6; q++) { const x = -15 + q * 6; m.L(q % 2 ? 'leaf' : 'leaf3', x, (q % 2 ? 3 : -3), q % 2 ? 60 : -60, 5, 3.4); } if (o.pd) [[-8, 4], [6, -3]].forEach(([x, y]) => m.L('peaPod', x, y, 20, 7, 2)); return m.s; },
+  V: () => { const m = mk(); for (let q = 0; q < 6; q++) { const a = q * 60 + 15; m.F(q % 2 ? 'leaf2' : 'beetL', leafD(0, 0, a, 12, 5.5)); } m.F('beet', circ(0, 0, 3)); return m.s; },
+  I: (o) => { const m = mk(); for (let q = 0; q < 8; q++) m.L(q % 2 ? 'leaf' : 'leaf2', 0, 0, q * 45 + 10, 12, 5); if (o.fr) [[-5, 4], [6, -3], [1, 7]].forEach(([x, y]) => m.F(o.fr === 'r' ? 'pepper' : 'pepperG', circ(x, y, 2.6))); return m.s; },
+  c: (o) => { const m = mk(); for (let q = 0; q < 12; q++) { const e = pol(q * 30, 9); m.S(q % 2 ? 'chive' : 'chive2', 'M0 0L' + P(e[0], e[1]), 1.2); } if (o.fl) [[-4, -3], [4, 2], [0, 6], [-5, 5]].forEach(([x, y]) => m.F('chiveF', circ(x, y, 2.4))); return m.s; },
+  t: (o) => { const m = mk(); m.F('thyme2', circ(0, 0, 10)); for (let q = 0; q < 14; q++) { const e = pol(q * 26, 3 + (q % 4) * 2); m.F('thyme', ell(e[0], e[1], 1.6, 1.1)); } if (o.fl) for (let q = 0; q < 8; q++) { const e = pol(q * 45 + 20, 6); m.F('thymeF', circ(e[0], e[1], 1.3)); } return m.s; },
+  s: (o) => { const m = mk(); for (let q = 0; q < 8; q++) m.F(q % 2 ? 'sage' : 'sage2', leafD(0, 0, q * 45 + 10, 12, 4.5)); if (o.fl) [[-4, 3], [5, -2]].forEach(([x, y]) => m.F('sageF', circ(x, y, 2.2))); return m.s; },
+  m: (o) => { const m = mk(); for (let q = 0; q < 10; q++) { const a = q * 36, e = pol(a, 7 + (q % 2) * 3); m.F(q % 2 ? 'mint' : 'mint2', leafD(e[0] * 0.4, e[1] * 0.4, a, 7, 4)); } if (o.fl) [[-3, -2], [4, 3]].forEach(([x, y]) => m.F('mintF', circ(x, y, 1.8))); return m.s; }
+};
 const TOP3 = {
   U: (o) => { const m = mk(); m.S('net', 'M-22 0H22', 1.6); for (let q = 0; q < 7; q++) { const x = -18 + q * 6, sd = q % 2 ? 1 : -1; m.L(q % 2 ? 'leaf' : 'leaf2', x, 0, sd * 90 + (q - 3) * 6, 10, 8); } if (o.fl) [[-10, 4], [8, -4]].forEach(([x, y]) => m.F('flower', petals(x, y, 2.6, 5))); if (o.fr) [[-4, 6], [12, 5]].forEach(([x, y]) => m.F('cuke', ell(x, y, 1.8, 4.5))); return m.s; },
   Y: (o) => { const m = mk(); for (let q = 0; q < 8; q++) { const a = q * 45 + 10, e = pol(a, 16); m.S('stem', 'M0 0L' + P(e[0], e[1]), 1.4); m.L(q % 2 ? 'leaf' : 'leaf2', e[0] * 0.6, e[1] * 0.6, a, 17, 12); } if (o.fl) m.F('flower', petals(0, 0, 4, 5)); if (o.fr) [[-8, 9, 120], [10, -6, -40]].forEach(([x, y, a]) => m.L('zucc', x, y, a, 14, 3)); return m.s; },
@@ -92,7 +130,7 @@ const TOP3 = {
   J: () => { const m = mk(); for (let q = 0; q < 7; q++) { const a = q * 51, e = pol(a, 12); m.S('stem', 'M0 0L' + P(e[0], e[1]), 0.8); m.F(q % 2 ? 'leaf' : 'leaf2', petals(e[0], e[1], 4, 5)); const f = pol(a, 7); m.F('leaf3', petals(f[0], f[1], 2.6, 5)); } return m.s; },
   X: (o) => { const m = mk(); for (let q = 0; q < 10; q++) { const e = pol(q * 36, 11); m.S('dill', 'M0 0L' + P(e[0], e[1]), 0.6); } if (o.fl) [[0, 0], [-6, 5], [6, -4]].forEach(([x, y]) => { for (let q = 0; q < 7; q++) { const e = pol(q * 51, 3); m.F(o.sd ? 'dillS' : 'dillF', circ(x + e[0], y + e[1], 1)); } }); return m.s; }
 };
-const PAL2 = Object.assign({}, PAL, { net: '#cdb88f', tendril: '#7fae55', cuke: '#4f8a3a', zucc: '#3d6e34', radish: '#d8365a', root2: '#e9e2d0', spin: '#2f6b3a', spin2: '#3f7e44', dill: '#7fae6a', dillF: '#e3d23c', dillS: '#a89a4e', fruitO: '#ec8a2b', fruitG2: '#7fa64a', rib: '#c2651a', berry: '#e2384a', bite: '#f6e6c8', berryG: '#d9e7a6', leek: '#5f9a86', leek2: '#4a826f', leekW: '#eef2dc' });
+const PAL2 = Object.assign({}, PAL, { chard: '#c9503c', chardL: '#2f6a34', twig: '#9b7a52', peaPod: '#8cc456', beet: '#8e1f45', beetL: '#3f6a3a', beetV: '#9b2a4c', pepper: '#d63c2a', pepperG: '#4f8a2e', chive: '#4f9a3e', chive2: '#3f8434', chiveF: '#b58ad8', thyme: '#6f8a62', thyme2: '#58744e', thymeS: '#7a6a4a', thymeF: '#c8a8e0', sage: '#8fa596', sage2: '#7a9485', sageF: '#7a6ad0', mint: '#3f9a5a', mint2: '#2f8048', mintS: '#4a6a3a', mintF: '#d8c4ec', net: '#cdb88f', tendril: '#7fae55', cuke: '#4f8a3a', zucc: '#3d6e34', radish: '#d8365a', root2: '#e9e2d0', spin: '#2f6b3a', spin2: '#3f7e44', dill: '#7fae6a', dillF: '#e3d23c', dillS: '#a89a4e', fruitO: '#ec8a2b', fruitG2: '#7fa64a', rib: '#c2651a', berry: '#e2384a', bite: '#f6e6c8', berryG: '#d9e7a6', leek: '#5f9a86', leek2: '#4a826f', leekW: '#eef2dc' });
 const SHAPES = {
   T: (o) => B.T(o), b: () => B.b(), M: () => B.M(), B: () => B.B(), B2: () => B.B2({}), B2p: () => B.B2({ pods: true }), K: () => B.K(), C: () => B.C(), Z: () => B.Z(), S: () => B.S(), E: () => B.S(), F: () => B.S(), G: () => B.G(),
   P: (o) => { const s = B.P(); return o.fl ? s : s.filter((q) => q.r !== 'flowerW'); }, Q: (o) => SH2.Q(o), R: (o) => SH2.R(o), L: () => SH2.L()
@@ -117,10 +155,10 @@ const TOPV = {
   R: (o) => { const m = mk(); for (let q = 0; q < 5; q++) { const a = q * 72 + 10, e = pol(a, 8); m.L('leaf2', e[0], e[1], a - 40, 6, 4); m.L('leaf', e[0], e[1], a, 6.5, 4.2); m.L('leaf2', e[0], e[1], a + 40, 6, 4); } if (o.fl) [[-6, 3], [5, -5]].forEach(([x, y]) => m.F('flowerW', petals(x, y, 2.6, 5))); if (o.fr) [[-8, 6], [7, -3], [2, 9]].forEach(([x, y]) => m.F(o.fr === 'r' ? 'berry' : 'berryG', circ(x, y, 2.4))); if (o.pk) [[-8, 6], [7, -3]].forEach(([x, y]) => m.F('bite', circ(x + 1, y - 1, 1.3))); return m.s; },
   L: () => { const m = mk(); [[12, 18, 'leek'], [192, 16, 'leek2'], [-14, 14, 'leek2'], [168, 15, 'leek']].forEach(([a, l, r]) => { const e = pol(a, l); m.S(r, 'M0 0L' + P(e[0], e[1]), 3); }); m.F('leekW', circ(0, 0, 2.6)); return m.s; }
 };
-Object.assign(TOPV, TOP3);
+Object.assign(TOPV, TOP3, TOP4);
 TOPV.E = TOPV.S; TOPV.F = TOPV.S; TOPV.B2p = () => TOPV.B2({ pods: true });
 // ---------- Texturen ----------
-const VBU = [-24, -82, 48, 88], VBY = [-34, -32, 68, 36], VBX = [-16, -40, 32, 44], VBTOPX = { U: [-26, -16, 52, 32], Y: [-32, -32, 64, 64] }, VBT = [-34, -82, 68, 88], VBO = [-22, -40, 44, 44], VBQ = [-36, -34, 72, 38], VBTOP = [-28, -28, 56, 56], VBTOPQ = [-34, -34, 68, 68];
+const VBH = [-20, -64, 40, 68], VBU = [-24, -82, 48, 88], VBY = [-34, -32, 68, 36], VBX = [-16, -40, 32, 44], VBTOPX = { U: [-26, -16, 52, 32], Y: [-32, -32, 64, 64] }, VBT = [-34, -82, 68, 88], VBO = [-22, -40, 44, 44], VBQ = [-36, -34, 72, 38], VBTOP = [-28, -28, 56, 56], VBTOPQ = [-34, -34, 68, 68];
 const texCache = {};
 const drawShapes = (shapes, vb, px) => {
   const c = document.createElement('canvas'); c.width = Math.round(vb[2] * px); c.height = Math.round(vb[3] * px);
@@ -134,7 +172,7 @@ const texFor = (look, top) => {
   const k = look.k;
   const raw = top ? TOPV[k](look.o || {}) : SHAPES[k](look.o || {});
   const shapes = paint(raw, { pal: PAL2, shade: 'rgba(20,40,20,0.13)', over: Object.assign({ stake: 'none' }, look.ov || OVER[k] || {}) });
-  const vb = top ? (k === 'Q' ? VBTOPQ : VBTOPX[k] || VBTOP) : (k === 'T' ? VBT : k === 'U' ? VBU : k === 'Q' ? VBQ : k === 'Y' ? VBY : k === 'X' ? VBX : VBO);
+  const vb = top ? (k === 'Q' ? VBTOPQ : VBTOPX[k] || VBTOP) : (k === 'T' ? VBT : k === 'U' ? VBU : k === 'Q' ? VBQ : k === 'Y' ? VBY : k === 'X' ? VBX : k === 'H' ? VBH : VBO);
   const cv = drawShapes(shapes, vb, top ? 6 : 8);
   const t = new THREE.CanvasTexture(cv); t.anisotropy = 4;
   const alpha = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data;
