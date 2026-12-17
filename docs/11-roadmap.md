@@ -101,7 +101,7 @@ Ligurien und Japan sind bisher ein **Gerüst**. Es ist in keinem Menü wählbar 
 
 **Was jede Region mitbringt** (zusätzlich zu Klima, Kulturen, Hütte, Einfassung, Klang):
 - **Tiere und Namen**: Haustiere mit Standardname und -aussehen, Besuchstiere (nicht überall Katzen; in Japan z. B. Affen) mit festem Namenspool, Vögel und Wildtiere über Rollen.
-- **Sprechblasen in der Landessprache**: In Ligurien spricht die Figur Italienisch, in Japan Japanisch, ohne Übersetzung. Alle beginnen in Süddeutschland auf Deutsch. Wer dort genug gespielt hat, versteht die Lage auch ohne die Sprache. Menüs, Karten und Erklärungen bleiben Deutsch. Die Texte sollte vor der Veröffentlichung jemand mit der Sprache prüfen; sie sollen liebevoll klingen. Damit ist 9.2 aus `09` entschieden (Stufe 2: nur die Sprechblasen).
+- **Sprechblasen in der Landessprache**: In Ligurien spricht die Figur Italienisch, in Japan Japanisch, ohne Übersetzung. Alle beginnen in Süddeutschland auf Deutsch. Wer dort genug gespielt hat, versteht die Lage auch ohne die Sprache. Menüs, Karten und Erklärungen bleiben Deutsch. Die Texte prüft Claude selbst vor jeder Veröffentlichung: Grammatik, natürlicher Ton, regionale Färbung, liebevoll statt komisch. Japanisch in einfacher Sprache, mit Kanji und Kana wie im Alltag. Damit ist 9.2 aus `09` entschieden (Stufe 2: nur die Sprechblasen).
 - **Eigener Stil (später)**: siehe C2, z. B. Holzschnitt in Japan, Aquarell in Ligurien.
 
 ### B1 Regionen-Simulation (vorbereitend ab Etappe 3, unabhängig vom Stil)
@@ -209,6 +209,8 @@ Bestandsaufnahme aller Wege zu jedem Handgriff, Doppelungen finden, eine Regel f
 
 ### D3 Weltkarte und „Meine Gärten“ (R8, Etappe 4)
 - **Weltkarte** im Stil des Spiels (nach C3) zur Regionenauswahl: jede Region als kleine Szene oder Vignette, dazu Jahr und Stand des Gartens.
+- **Alle geplanten Regionen sind von Anfang an markiert** und tragen ihren Namen in der Landessprache, etwa Süddeutschland, Liguria, 東北 (Tōhoku), Ísland, കേരളം (Kerala), بلاد الشام (Levante), Kenya, Costa Rica. Noch nicht gebaute oder nicht freigeschaltete Regionen sind sichtbar, aber nicht anklickbar (etwa ausgegraut oder im Nebel). So sieht man, wohin die Reise geht.
+- Technisch: Die Karte liest eine Liste aller geplanten Regionen mit Name, Lage und Status (`geplant`, `gebaut`). Anklickbar ist eine Region, wenn ihr Paket gebaut ist und sie im Profil freigeschaltet ist. Kommt eine Region dazu, ändert sich nur ihr Status.
 - **R8** wie geplant: Kleidung als Katalog mit Herkunft, Ziele nach Art (Können, Garten, Region), Naturbuch, Rezepte je Region.
 - **Ein gemeinsamer Mechanismus zum Freischalten im Profil** für Kleidung, Deko (A3), Regionen (falls gewünscht) und die Schritte des Tutorials. Er wird schon in Etappe 2 für das Tutorial gebaut; Kleidung und Deko nutzen ihn dann in Etappe 4.
 
@@ -233,9 +235,8 @@ Schrittweise Einführung, die Funktionen nach und nach erklärt **und freischalt
 | **E6** | Reihenfolge | **Fixes → Tutorial → Stil → Weltkarte → Regionen einzeln**: Ligurien, Japan, dann die weiteren. |
 | **E7** | Sprache | **Sprechblasen in der Landessprache**, ohne Übersetzung; Menüs bleiben Deutsch. |
 
-Noch offen:
-- Sind die neuen Regionen von Anfang an auf der Weltkarte wählbar (Entscheidung vom 14.12.), oder öffnen sie sich erst nach dem Tutorial in Süddeutschland?
-- Wer prüft die italienischen und japanischen Sprechblasen?
+| **E8** | Weltkarte | **Alle geplanten Regionen stehen von Anfang an auf der Karte**, in der Landessprache benannt. Anklickbar wird eine Region erst, wenn sie gebaut ist und freigeschaltet wurde (D3). |
+| **E9** | Prüfung der Sprachen | **Claude prüft** die italienischen und japanischen Sprechblasen selbst (B). |
 
 ---|---|---|
 | **E1** | Japan: Tōhoku statt Tokio, Kyōto, Kanazawa – auch für den Start? | Ja, Tōhoku passt zu *Little Forest* und bringt Schnee als Kontrast zu Ligurien. Klima neu holen (B1). |
