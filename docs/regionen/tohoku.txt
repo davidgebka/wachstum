@@ -1,0 +1,1570 @@
+Tōhoku – Regionaldaten für „wachstum“ (tohoku.md)
+0. Kurzfassung
+Ein Hausgarten (katei saien, 家庭菜園) in der nordjapanischen Region Tōhoku (東北) ist geprägt von vier scharf getrennten Jahreszeiten: auf einen kühlen Frühling mit später Schneeschmelze folgt die feuchtwarme Frühsommer-Regenzeit (tsuyu, 梅雨, Mitte Juni bis Ende Juli), ein heiß-schwüler Sommer mit gelegentlichen Kälteeinbrüchen durch den Nordostwind yamase (やませ), ein farbenprächtiger Ernteherbst und ein langer, sehr schneereicher Winter. Im Vergleich zu Süddeutschland ist die Sommerfeuchte deutlich höher (relative Luftfeuchte Juli–September rund 75–82 %), die Sonnenscheindauer auf der dem Japanischen Meer zugewandten Seite (z. B. Shinjō) im Winter extrem niedrig (Dezember 36,8 Std.), und die Schneedecke wächst im Binnenland Yamagatas auf über 125 cm an. Für die Landwirtschaft bedeutet das einerseits das Risiko von Taifunen und Kältesommern, andererseits eine ausgeprägte Vorratskultur aus Einlegen (tsukemono, 漬物), Trocknen und der Lagerung von Gemüse unter dem Schnee (yukishita-yasai, 雪下野菜). Im Spiel „wachstum“ macht genau dieser Kontrast den Reiz aus: kurze intensive Vegetationszeit, Sammeln von Bergkräutern (sansai, 山菜) zur Schneeschmelze, Kochen regionaler Traditionsgemüse wie des Nanbu-Ichirō-Kürbisses oder der Akudo-imo-Taro und das Überwintern mithilfe eigener Vorräte und Schneeräumarbeit. Die nachfolgenden Tabellen übersetzen primäre Klimadaten der Japan Meteorological Agency (JMA, 気象庁, Normalwerte 1991–2020) sowie Agrar- und Regionaldaten direkt in nutzbare Simulationsparameter; fehlende Einzelwerte sind durchgängig als „fehlt“, Unsicherheiten als „(unsicher)“ und Schätzwerte als „(geschätzt)“ markiert.
+1. Standorte
+Als Referenz für die Spielregion Tōhoku dienen drei offizielle JMA-Messstationen (Normalwerte 1991–2020), die das Gefälle zwischen dem gemäßigteren Becken der Präfektur Iwate und den schneereicheren Lagen in Yamagata abbilden. Die realen Drehorte der Verfilmung von Little Forest liegen im ländlichen Berggebiet Ōshū-shi, Koromogawa-ku, Ōmori / Shimo-Ōmori (奥州市衣川区大森・下大森) in der Präfektur Iwate.
+Ort
+	Präfektur
+	JMA-Station (Code)
+	Breite
+	Länge
+	Höhe (m)
+	Lage & Einordnung
+	Morioka (盛岡)
+	Iwate (岩手県)
+	47584 (prec_no=33)
+	39°41,9′ N
+	141°09,9′ E
+	155,2
+	Binnenland-Becken, ländlich-kleinstädtisches Umfeld, mäßiger bis deutlicher Schnee
+	Shinjō (新庄)
+	Yamagata (山形県)
+	47520 (prec_no=35)
+	38°45,4′ N
+	140°18,7′ E
+	105,1
+	Beckenlage auf der schneereichen Seite Yamagatas (Starkschneegebiet)
+	Yamagata (山形)
+	Yamagata (山形県)
+	47588 (prec_no=35)
+	38°15,2′ N
+	140°20,9′ E
+	153,0
+	Yamagata-Becken (Beobachtungsstelle 山形地方気象台), heiße Sommer, winterlicher Becken-Schnee
+	Für die unmittelbare Nähe der Little Forest-Drehorte existieren die JMA-AMeDAS-Stationen Ichinoseki (一関, prec_no=33, block_no=0238), Esashi (江刺, block_no=0236) und Wakayanagi (若柳, block_no=0235). Als extremes Bergtal-Vergleichsbeispiel in Yamagata ist zudem die AMeDAS-Station Mukaimachi (向町, block_no=0910) hervorzuheben, die im Jahresmittel 814 cm Schneefall und 136 cm maximale Schneehöhe erreicht.
+2. Klima
+Alle Monatswerte basieren auf den JMA-Normalwerten (平年値) der Periode 1991–2020. Die Spalten „Tage ≥ 1 mm Niederschlag“ und „Tage < 0 °C (冬日, Frosttage)“ waren in den abgerufenen JMA-Monatsübersichten nicht enthalten und sind deshalb mit „fehlt“ markiert.
+2.1 Morioka (盛岡, Iwate – JMA 47584)
+Quelle: JMA-Normalwerte 1991–2020.
+| Monat | Tmax (°C) | Tmin (°C) | Niederschlag (mm) | Tage ≥ 1 mm | Sonne (Std.) | Tage Tmin < 0 °C | Schneefall (cm) | Max. Schneehöhe (cm) | Rel. Luftfeuchte (%) | | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | | Jan | 2,0 | -5,2 | 49,4 | fehlt | 115,6 | fehlt | 63 | 27 | 73 | | Feb | 3,2 | -4,8 | 48,0 | fehlt | 124,8 | fehlt | 55 | 32 | 71 | | Mär | 7,5 | -1,8 | 82,1 | fehlt | 157,8 | fehlt | 39 | 21 | 67 | | Apr | 14,4 | 3,2 | 85,4 | fehlt | 171,4 | fehlt | 3 | 3 | 65 | | Mai | 20,3 | 9,1 | 106,5 | fehlt | 188,0 | fehlt | 0 | 0 | 68 | | Jun | 24,1 | 14,2 | 109,4 | fehlt | 161,3 | fehlt | 0 | 0 | 74 | | Jul | 27,1 | 18,8 | 197,5 | fehlt | 130,5 | fehlt | 0 | 0 | 80 | | Aug | 28,4 | 19,8 | 185,4 | fehlt | 145,3 | fehlt | 0 | 0 | 79 | | Sep | 24,3 | 15,2 | 151,7 | fehlt | 128,8 | fehlt | 0 | 0 | 80 | | Okt | 17,9 | 7,9 | 108,7 | fehlt | 141,3 | fehlt | 0 | 0 | 78 | | Nov | 10,9 | 1,8 | 85,6 | fehlt | 117,7 | fehlt | 6 | 4 | 76 | | Dez | 4,5 | -2,5 | 70,2 | fehlt | 103,7 | fehlt | 44 | 19 | 75 | | Jahr | 15,4 | 6,3 | 1.279,9 | fehlt | 1.686,3 | fehlt | 209 | 36 | 74 |
+(Hinweis zur Orientierung: Im Einzeljahr 2025 wurden in Morioka 107 Frosttage/冬日 gezählt – dies ist kein 30-Jahres-Normalwert.)
+2.2 Shinjō (新庄, Yamagata – JMA 47520)
+Quelle: JMA-Normalwerte 1991–2020.
+Monat
+	Tmax (°C)
+	Tmin (°C)
+	Niederschlag (mm)
+	Tage ≥ 1 mm
+	Sonne (Std.)
+	Tage Tmin < 0 °C
+	Schneefall (cm)
+	Max. Schneehöhe (cm)
+	Rel. Luftfeuchte (%)
+	Jan
+	2,0
+	-3,7
+	238,4
+	fehlt
+	37,1
+	fehlt
+	233
+	108
+	86
+	Feb
+	3,0
+	-3,9
+	154,0
+	fehlt
+	59,9
+	fehlt
+	165
+	126
+	83
+	Mär
+	7,1
+	-1,6
+	126,7
+	fehlt
+	107,6
+	fehlt
+	77
+	92
+	77
+	Apr
+	14,5
+	3,1
+	97,5
+	fehlt
+	154,5
+	fehlt
+	6
+	19
+	71
+	Mai
+	20,9
+	9,5
+	107,7
+	fehlt
+	176,2
+	fehlt
+	0
+	0
+	73
+	Jun
+	24,7
+	14,9
+	126,0
+	fehlt
+	158,0
+	fehlt
+	0
+	0
+	77
+	Jul
+	27,7
+	19,3
+	219,6
+	fehlt
+	132,7
+	fehlt
+	0
+	0
+	81
+	Aug
+	29,4
+	20,2
+	196,4
+	fehlt
+	164,8
+	fehlt
+	0
+	0
+	80
+	Sep
+	25,1
+	15,9
+	140,5
+	fehlt
+	125,2
+	fehlt
+	0
+	0
+	82
+	Okt
+	18,4
+	9,1
+	156,5
+	fehlt
+	104,7
+	fehlt
+	0
+	0
+	83
+	Nov
+	11,1
+	3,0
+	187,3
+	fehlt
+	66,6
+	fehlt
+	12
+	8
+	85
+	Dez
+	4,4
+	-1,2
+	264,0
+	fehlt
+	36,8
+	fehlt
+	148
+	58
+	87
+	Jahr
+	15,7
+	7,1
+	2.005,6
+	fehlt
+	1.324,6
+	fehlt
+	637
+	128
+	80
+	(Hinweis: Eine Sekundärquelle nennt für Shinjō im Schnitt 106,9 Frosttage/冬日 pro Jahr (unsicher); im Einzeljahr 2025 waren es 99 Tage.)
+2.3 Yamagata (山形, Yamagata – JMA 47588)
+Quelle: JMA-Normalwerte 1991–2020.
+Monat
+	Tmax (°C)
+	Tmin (°C)
+	Niederschlag (mm)
+	Tage ≥ 1 mm
+	Sonne (Std.)
+	Tage Tmin < 0 °C
+	Schneefall (cm)
+	Max. Schneehöhe (cm)
+	Rel. Luftfeuchte (%)
+	Jan
+	3,3
+	-3,1
+	87,8
+	fehlt
+	79,6
+	fehlt
+	103
+	40
+	81
+	Feb
+	4,4
+	-3,1
+	63,0
+	fehlt
+	99,6
+	fehlt
+	79
+	47
+	77
+	Mär
+	9,1
+	-0,3
+	72,1
+	fehlt
+	140,4
+	fehlt
+	35
+	22
+	69
+	Apr
+	16,4
+	4,7
+	63,9
+	fehlt
+	175,9
+	fehlt
+	2
+	2
+	62
+	Mai
+	22,6
+	10,7
+	74,5
+	fehlt
+	196,5
+	fehlt
+	0
+	0
+	64
+	Jun
+	25,9
+	15,7
+	104,8
+	fehlt
+	165,0
+	fehlt
+	0
+	0
+	71
+	Jul
+	29,1
+	20,0
+	187,2
+	fehlt
+	144,5
+	fehlt
+	0
+	0
+	76
+	Aug
+	30,5
+	20,9
+	153,0
+	fehlt
+	171,8
+	fehlt
+	0
+	0
+	75
+	Sep
+	25,8
+	16,6
+	123,8
+	fehlt
+	136,6
+	fehlt
+	0
+	0
+	77
+	Okt
+	19,5
+	9,8
+	105,1
+	fehlt
+	132,1
+	fehlt
+	0
+	0
+	77
+	Nov
+	12,6
+	3,6
+	74,4
+	fehlt
+	102,2
+	fehlt
+	4
+	3
+	78
+	Dez
+	6,1
+	-0,7
+	97,2
+	fehlt
+	73,8
+	fehlt
+	66
+	26
+	81
+	Jahr
+	17,1
+	7,9
+	1.206,7
+	fehlt
+	1.617,9
+	fehlt
+	285
+	51
+	74
+	2.4 Besondere Wetterphänomene für die Simulation
+Regenzeit (tsuyu, 梅雨): In Tōhoku Nord (z. B. Iwate, Akita, Aomori) beginnt die tsuyu im Mittel (1991–2020) um den 15. Juni und endet um den 28. Juli (rund 42–43 Tage). In Tōhoku Süd (z. B. Yamagata, Miyagi, Fukushima) liegt der Beginn um den 12. Juni und das Ende um den 24. Juli. In kühlen Jahren (z. B. 1993, 1998, 2001, 2003, 2009, 2017, 2020, 2022) wurde in Nord-Tōhoku kein klares Ende der Regenzeit festgestellt. Die typische tsuyu-Niederschlagsmenge (Juni–Juli) beträgt laut Weathernews/JMA-Vergleichswerten z. B. in Yamagata 251,6 mm, in Sendai 253,3 mm und in Fukushima 252,9 mm.
+Taifune (台風): In ganz Japan entstehen im Mittel 25–26 Taifune pro Jahr (Normalwert 1991–2020: 25,1), davon nähern sich rund 11–12 den japanischen Inseln an. Die Hauptsaison reicht von August bis September (Entstehungs-Normalwerte: Juli 3,7; August 5,0; September 3,4; Oktober 2,2). Ein genauer Normalwert allein für Taifun-Annäherungen an Tōhoku nach Monaten ist in den vorliegenden Auszügen nicht enthalten (fehlt). Im Spiel bedeuten Taifune kurzzeitig Starkregen, Staunässe, geknickte hohe Pflanzen (Mais, Tomaten, Auberginen) und Fallobst.
+Yamase (やませ / 山背): Zwischen Juni und August weht in Tōhoku der kalte, feuchte Nordostwind yamase über den kalten Oyashio-Strom ins Land. Selbst in normalen Jahren tritt er während der tsuyu häufig an über 10 Tagen auf; hält ein Hoch über dem Ochotskischen Meer an, führt er zu anhaltender Kälte, Lichtmangel und Ernteausfällen (reigai, 冷害), vor allem in der Reisblüte. Historisch traf ein Kältesommer Tōhoku etwa alle 4–5 Jahre (1881–1994 insgesamt 26-mal). Früher war der Wind als gashi-fū (餓死風, „Hungerwind“) gefürchtet.
+Spät- und Frühfrost sowie Schneezeiten: Für Shinjō dokumentiert die JMA (1999–2020) den ersten Schneefall im Mittel am 14. November und den letzten am 13. April; eine langfristige Schneedecke beginnt ab dem 28. November (1991–2020); die Normalwerte für den ersten und letzten Frost (hatsushimo/shūshimo) fehlen (///). Für Yamagata weist die JMA-Saisontabelle die Werte 16. Nov. / 11. Apr. sowie 4. Nov. / 24. Apr. aus (Zuordnung zu Schnee vs. Frost mangels Tabellenkopf (unsicher)). Für Morioka fehlen die exakten Daten im Auszug; die JMA stellte dort am 3. Februar 2020 von visueller auf automatische Schneebeobachtung um.
+Schnee und Schneelast: In Morioka liegt der gesetzliche Bemessungswert für die vertikale Schneelast (suichoku sekisetsuryō, 垂直積雪量) bei 0,88 m (berechnet auf 200 m Höhe nach Morioka-Satzung § 15), in Kitakami bei 0,73 m. Die Präfektur Yamagata weist fast das gesamte Gebiet (außer der Stadt Yamagata) als schneereiche Zone (tasetsu kuiki, 多雪区域) aus und setzt als Einheitsgewicht der Schneelast mindestens 30 N pro m² und cm Schneehöhe an. Im Garten schützt man Bäume und Sträucher traditionell durch Anbinden, Stützen und Seilkonstruktionen (yukitsuri, 雪吊り) vor Astbruch.
+3. Der Garten
+Konkrete Primärstatistiken zu durchschnittlichen Gartenflächen eines katei saien liegen nicht vor (fehlt). Für das Spieldesign ergibt sich folgendes typisches Bild eines ländlichen Bauernhofs in den Bergtälern von Iwate und Yamagata:
+Größe, Beete und Wege: Ein Hausgarten (katei saien, 家庭菜園) direkt am Wohnhaus umfasst typischerweise rund 30–150 m² (geschätzt) in sonniger Süd- oder Ostlage, eingerahmt von Bewässerungsgräben und Reisfeldern. Man legt leicht erhöhte Erddämme (une, 畝) an, damit Starkregen in der tsuyu schnell abläuft und Wurzelfäule verhindert wird. Schmale festgetretene Erdwege trennen die Dämme; als Einfassung dienen oft schlichte Bambusstangen, niedrige Strauchhecken oder Holzlatten gegen Wind und Wild. Reisstroh (inawara, 稲藁) aus den umliegenden Feldern dient als Mulch gegen Unkraut, Spritzwasser und Austrocknung.
+Wasser: Gebirgige Dörfer nutzen oft zulaufendes Bach- oder Quellwasser in kleinen Gräben, einen gemauerten oder abgedeckten Brunnen, einen steinernen oder hölzernen Wassertrog sowie Regentonnen am Dachtrauf. Im heißen Sommer wird früh morgens oder abends gegossen.
+Haus und Schuppen: Das Wohnhaus orientiert sich am alten Bauernhaus (kominka, 古民家) mit dunklem Holztragwerk, weißen oder erdfarbenen Lehmputzwänden, tief herabgezogenem Satteldach (historisch Reet/kayabuki, heute häufig dunkelgraues oder rotes Falzblech zum besseren Abrutschen des Schnees), Schiebetüren (hikido, 引き戸) und einer schmalen Holzveranda (engawa, 縁側). Daneben stehen ein einfacher Geräteschuppen (naya, 納屋) und ein feuer- und frostsicherer Lehmspeicher (kura, 蔵) für Reis, Miso-Fässer und Werkzeuge.
+Ausstattung und Deko (bewusst typisch):
+* Plastikstuhl: Meist ein weißer oder blassgrüner Stapelstuhl vor dem Schuppen für kurze Pausen.
+* Holzbank: Wettergegerbte Sitzbank an der engawa oder unter dem Vordach, um Gemüse zu putzen.
+* Außentisch: Einfacher Klapptisch zum Abstellen von Körben, Saatgut und Teekanne.
+* Wasserstelle: Niedriges Waschbecken mit Kaltwasserhahn direkt am Gartenrand zum Abschrubben erdiger Rettiche.
+* Trocknungsgestell: Holzlatten- oder Bambusgerüst (hasagi) bzw. Hängeschnüre unter dem Dachüberstand für Kaki (hoshigaki, 干し柿), Rettich oder Reisbündel.
+* Vogelscheuche (kakashi, 案山子): Aus alten Hemden, einem Strohhut und gekreuzten Bambusstöcken gebastelt.
+* Windspiel (fūrin, 風鈴): Kleines Glas- oder Gusseisen-Windspiel (nanbu tekki, 南部鉄器, typisch für Iwate) unter dem Dachrand der engawa.
+* Holzstapel: Sauber unter dem Vordach aufgeschichtetes Brennholz für den Ofen oder Herd.
+* Schneeschaufel: Breite, leichte Kunststoff- oder Aluminium-Schneeschaufel sowie ein robuster Schneeschieber an der Hauswand griffbereit für den langen Winter.
+4. Kulturen
+Die Tabelle bündelt 40 zentrale Kulturen für den Hausgarten in Tōhoku – einschließlich regionaler Traditionsgemüse (dentō yasai, 伝統野菜) aus Iwate und Yamagata. Wo keine Primärwerte aus Saatgutfirmen (Takii/Sakata) vorlagen, sind Temperaturgrenzen und Abstände ausdrücklich als (geschätzt) markiert oder mit fehlt gekennzeichnet.
+Deutsch
+	Japanisch (Rōmaji)
+	Familie
+	Aussaat
+	Pflanzung
+	Ernte
+	Abstand Reihe / in Reihe (cm)
+	Wasser
+	Hitze- / Frostgrenze (°C)
+	Besonderheit / Lokale Sorte
+	Rettich (Daikon)
+	大根 (daikon)
+	Kreuzblütler
+	Aug–Sep
+	–
+	Okt–Dez
+	60 / 25 (geschätzt)
+	mittel
+	28 / -3 (geschätzt)
+	Traditionssorte: Anka-jidaikon (安家地だいこん, Iwate); Schneelagerung möglich
+	Komatsuna
+	小松菜 (komatsuna)
+	Kreuzblütler
+	Mär–Okt
+	–
+	Apr–Dez
+	20 / 5 (geschätzt)
+	mittel
+	30 / -5 (geschätzt)
+	Schnellwüchsiges Blattgemüse, sehr frosttolerant
+	Mizuna
+	水菜 (mizuna)
+	Kreuzblütler
+	Apr–Okt
+	–
+	Mai–Dez
+	25 / 10 (geschätzt)
+	mittel
+	28 / -4 (geschätzt)
+	Beliebt für Eintöpfe (nabe) im Herbst/Winter
+	Chinakohl
+	白菜 (hakusai)
+	Kreuzblütler
+	Aug
+	Sep
+	Nov–Dez
+	60 / 45 (geschätzt)
+	hoch
+	26 / -3 (geschätzt)
+	Schneelagerung (yukishita hakusai) macht ihn besonders süß
+	Weißkohl
+	キャベツ (kyabetsu)
+	Kreuzblütler
+	Mär–Jul
+	Apr–Aug
+	Jun–Nov
+	60 / 40 (geschätzt)
+	hoch
+	27 / -4 (geschätzt)
+	Iwate-Marke: Iwate Harumidori (いわて春みどり); schneelagerfähig
+	Yamagata-Seina
+	山形青菜 (yamagata seina)
+	Kreuzblütler
+	Aug–Sep
+	–
+	Okt–Dez
+	fehlt
+	mittel
+	fehlt
+	Traditionsgemüse aus Yamagata für eingelegte Blätter (tsukemono)
+	Speiserübe (Kabu)
+	蕪 (kabu)
+	Kreuzblütler
+	Aug–Sep
+	–
+	Okt–Nov
+	30 / 15 (geschätzt)
+	mittel
+	26 / -3 (geschätzt)
+	Iwate-Traditionssorte: Kuretsubo-kabu (暮坪かぶ)
+	Frühlings-/Lauchzwiebel
+	長ねぎ (naganegi)
+	Lauchgewächse
+	Mär–Apr
+	Mai–Jun
+	Okt–Mär
+	70 / 5 (geschätzt)
+	niedrig
+	32 / -8 (geschätzt)
+	Iwate: gebogene Ichinoseki Magari-negi (曲がりねぎ); Yamagata: Hirata-Akanegi
+	Knoblauch
+	にんにく (ninniku)
+	Lauchgewächse
+	–
+	Sep–Okt
+	Jun–Jul
+	30 / 15 (geschätzt)
+	niedrig
+	30 / -10 (geschätzt)
+	Iwate-Sorte: Hachimantai-Violet (八幡平バイオレット, violette Schale)
+	Zwiebel
+	玉ねぎ (tamanegi)
+	Lauchgewächse
+	Sep
+	Okt–Nov
+	Jun
+	25 / 15 (geschätzt)
+	mittel
+	28 / -5 (geschätzt)
+	Überwintert im Garten, lagerfähig über den Sommer
+	Knoblauch-Schnittlauch
+	ニラ (nira)
+	Lauchgewächse
+	Apr
+	Mai
+	Mai–Okt
+	30 / 15 (geschätzt)
+	mittel
+	32 / -10 (geschätzt)
+	Mehrjährig, nach Schnitt mehrfache Ernte
+	Kartoffel
+	じゃがいも (jagaimo)
+	Nachtschattengewächse
+	–
+	Apr
+	Jul–Aug
+	60 / 30 (geschätzt)
+	mittel
+	27 / 0 (geschätzt)
+	Grundnahrungsmittel für Eintöpfe und Lager
+	Taro (Satoimo)
+	里芋 (satoimo)
+	Aronstabgewächse
+	–
+	Apr–Mai
+	Okt–Dez
+	70 / 40 (geschätzt)
+	hoch
+	35 / 0 (geschätzt)
+	Iwate: Tsushida-Imo (津志田芋); Yamagata: Akudo-Imo (悪戸いも) für Imoni
+	Süßkartoffel
+	さつまいも (satsumaimo)
+	Windengewächse
+	–
+	Mai
+	Sep–Okt
+	80 / 30 (geschätzt)
+	niedrig
+	35 / 2 (geschätzt)
+	Nachreife im Lager für höhere Süße
+	Kürbis (Kabocha)
+	かぼちゃ (kabocha)
+	Kürbisgewächse
+	Apr
+	Mai
+	Aug–Okt
+	150 / 80 (geschätzt)
+	mittel
+	33 / 0 (geschätzt)
+	Iwate: Nanbu-Ichirō (南部一郎, 15–16 °Brix nach ≥2 Wo. Reife); Zaō-Kabocha
+	Gurke
+	きゅうり (kyūri)
+	Kürbisgewächse
+	Apr
+	Mai
+	Jun–Sep
+	90 / 40 (geschätzt)
+	hoch
+	32 / 1 (geschätzt)
+	Yamagata: Tonoijima-Kyūri (外内島きゅうり), Sakata-Kyūri
+	Wassermelone
+	スイカ (suika)
+	Kürbisgewächse
+	Apr
+	Mai
+	Aug
+	200 / 80 (geschätzt)
+	mittel
+	35 / 2 (geschätzt)
+	Iwate-Marke: Takizawa-Suika (滝沢スイカ, Vulkansandboden)
+	Aubergine
+	茄子 (nasu)
+	Nachtschattengewächse
+	Mär
+	Mai
+	Jun–Okt
+	90 / 50 (geschätzt)
+	hoch
+	33 / 2 (geschätzt)
+	Yamagata: Minden-Nasu (民田なす, klein, rund, festes Fleisch zum Einlegen)
+	Tomate
+	トマト (tomato)
+	Nachtschattengewächse
+	Mär
+	Mai
+	Jul–Sep
+	80 / 50 (geschätzt)
+	mittel
+	32 / 1 (geschätzt)
+	Regendach in der tsuyu verhindert Aufplatzen (geschätzt)
+	Paprika / Peperoni
+	ピーマン / 唐辛子 (pīman / nanban)
+	Nachtschattengewächse
+	Mär
+	Mai
+	Jul–Okt
+	60 / 45 (geschätzt)
+	mittel
+	33 / 2 (geschätzt)
+	Yamagata: Akayu-Nanban (赤湯なんばん)
+	Edamame (Grüne Soja)
+	枝豆 (edamame)
+	Hülsenfrüchte
+	Mai–Jun
+	–
+	Jul–Sep
+	60 / 20 (geschätzt)
+	mittel
+	32 / 0 (geschätzt)
+	Yamagata-Berühmtheit: Dadachamame (だだちゃ豆)
+	Schwarze Sojabohne
+	黒豆 (kuromame)
+	Hülsenfrüchte
+	Mai–Jun
+	–
+	Okt–Nov
+	60 / 25 (geschätzt)
+	mittel
+	32 / 0 (geschätzt)
+	Iwate: flache Kurohiramame / Gankuimame (黒平豆 / 雁喰豆)
+	Sojabohne (für Miso/Nattō)
+	大豆 (daizu)
+	Hülsenfrüchte
+	Mai–Jun
+	–
+	Okt–Nov
+	60 / 20 (geschätzt)
+	mittel
+	32 / 0 (geschätzt)
+	Basis für eigenes Miso und Nattō
+	Adzukibohne
+	小豆 (azuki)
+	Hülsenfrüchte
+	Mai–Jun
+	–
+	Sep–Okt
+	60 / 15 (geschätzt)
+	niedrig
+	32 / 1 (geschätzt)
+	Für süße Bohnenpaste (anko) im Winter
+	Busch-/Stangenbohne
+	いんげん (ingen)
+	Hülsenfrüchte
+	Mai
+	–
+	Jul–Sep
+	60 / 25 (geschätzt)
+	mittel
+	30 / 1 (geschätzt)
+	Yamagata (Mogami): Urushino-Ingen (漆野いんげん)
+	Zuckerschote / Erbse
+	さやえんどう (sayaendō)
+	Hülsenfrüchte
+	Okt / Mär
+	–
+	Mai–Jun
+	60 / 15 (geschätzt)
+	mittel
+	25 / -3 (geschätzt)
+	Frühjahrsaussaat in schneereichen Lagen üblich (geschätzt)
+	Spinat
+	ほうれんそう (hōrensō)
+	Fuchsschwanzgewächse
+	Sep–Okt
+	–
+	Nov–Feb
+	25 / 5 (geschätzt)
+	mittel
+	25 / -6 (geschätzt)
+	Iwate: Kanjime-Hōrensō (寒締め); Yamagata: Akane-Hōrensō
+	Salzkraut-Art (Okahijiki)
+	おかひじき (okahijiki)
+	Fuchsschwanzgewächse
+	Apr–Aug
+	–
+	Mai–Okt
+	30 / 10 (geschätzt)
+	niedrig
+	fehlt
+	Traditionelles knackiges Sommergemüse aus Yamagata
+	Karotte
+	人参 (ninjin)
+	Doldenblütler
+	Apr / Jul
+	–
+	Jul / Nov
+	30 / 8 (geschätzt)
+	mittel
+	28 / -3 (geschätzt)
+	Lagert hervorragend unter Schnee (yukishita ninjin)
+	Große Klette (Gobō)
+	牛蒡 (gobō)
+	Korbblütler
+	Apr–Mai
+	–
+	Okt–Dez
+	60 / 10 (geschätzt)
+	niedrig
+	28 / -4 (geschätzt)
+	Yamagata: Kanaya-Gobō (金谷ごぼう); Tiefwurzler
+	Mitsuba
+	三つ葉 (mitsuba)
+	Doldenblütler
+	Apr–Mai
+	–
+	Jul–Nov
+	25 / 10 (geschätzt)
+	hoch
+	26 / -3 (geschätzt)
+	Iwate: würzige Ne-Mitsuba (根みつば, mit Wurzel)
+	Japanischer Wasserfenchel
+	せり (seri)
+	Doldenblütler
+	–
+	Apr
+	Nov–Mär
+	fehlt
+	sehr hoch
+	fehlt
+	Yamagata: Horigome-Seri (堀込せり)
+	Shiso (Perilla)
+	紫蘇 (shiso)
+	Lippenblütler
+	Apr–Mai
+	Mai–Jun
+	Jun–Okt
+	40 / 30 (geschätzt)
+	mittel
+	32 / 1 (geschätzt)
+	Unverzichtbar für Umeboshi, Tempura und Sommertisch
+	Myōga (Japan. Ingwer)
+	茗荷 (myōga)
+	Ingwergewächse
+	–
+	Apr
+	Jul–Okt
+	50 / 30 (geschätzt)
+	hoch
+	30 / -3 (geschätzt)
+	Halbschattige Gartenecke; mehrjährig
+	Ingwer
+	生姜 (shōga)
+	Ingwergewächse
+	–
+	Mai
+	Okt
+	50 / 30 (geschätzt)
+	hoch
+	35 / 3 (geschätzt)
+	Frostempfindlich, rechtzeitig vor Novemberfrost ernten
+	Mais
+	とうもろこし (tōmorokoshi)
+	Süßgräser
+	Apr–Mai
+	–
+	Jul–Aug
+	75 / 30 (geschätzt)
+	hoch
+	34 / 0 (geschätzt)
+	Auf Iwate-Dialekt kimi (きみ) genannt
+	Buchweizen (Soba)
+	そば (soba)
+	Knöterichgewächse
+	Jul–Aug
+	–
+	Okt
+	fehlt
+	niedrig
+	fehlt
+	Typische Spätsommerkultur in Iwate
+	Speisechrysantheme
+	食用菊 (shokuyōgiku)
+	Korbblütler
+	–
+	Mai
+	Okt–Nov
+	fehlt
+	mittel
+	fehlt
+	Iwate: Abōkyū (阿房宮); Yamagata: Motte-no-hoka (もってのほか)
+	Kronenwucherblume (Shungiku)
+	春菊 (shungiku)
+	Korbblütler
+	Apr / Sep
+	–
+	Mai / Nov
+	25 / 10 (geschätzt)
+	mittel
+	25 / -3 (geschätzt)
+	Wichtige Wintergemüsekultur in Iwate
+	Konjak-Wurzel
+	こんにゃく (konnyaku)
+	Aronstabgewächse
+	–
+	Mai
+	Okt
+	fehlt
+	mittel
+	fehlt
+	Grundlage für hausgemachtes Konnyaku in Imoni
+	Winterlagerung im Schnee (yukishita-yasai, 雪下野菜 / yukimuro, 雪室): In schneereichen Teilen von Iwate (z. B. Nishiwaga) und Yamagata (z. B. Shinjō, Sagae) werden im Herbst geerntete Rettiche, Chinakohl, Weißkohl und Karotten direkt unter dem Schnee oder in mit Stroh isolierten Schneekellern (yukimuro) bei 0–2 °C und hoher Luftfeuchte eingelagert. Durch den Kälteschutz baut die Pflanze Stärke in Zucker um, sodass die Gemüse bis in den Frühling hinein erstaunlich saftig und süß bleiben.
+5. Obst- und Nutzbäume
+Für Kern- und Steinobst liegen verbindliche Klimagrenzwerte von ZEN-NOH (全農) und der Agrarforschung vor. Die Kältebedarfsstunden (teion yōkyū jikan, 低温要求時間) messen die aufsummierten Stunden mit Temperaturen von ≤ 7,2 °C zur Brechung der Winterruhe. Ertragsangaben je einzelnem Hausgartenbaum fehlen in den Primärquellen (fehlt).
+Deutsch
+	Japanisch (Rōmaji)
+	Blüte (Monate)
+	Kältebedarf (Std.)
+	Frostgrenze (°C, Winterextrem)
+	Ernte (Monate)
+	Ertrag je Baum (kg)
+	Pflege & Schneeschutz
+	Apfel
+	りんご (ringo)
+	Mai (geschätzt)
+	≥ 1.400 (allg. 800–1.000)
+	≥ -25
+	Sep–Nov (geschätzt)
+	fehlt
+	Winterschnitt, Ausdünnen, Stützen gegen Starkwind und Schneelast
+	Japanische Birne
+	日本なし (nihon-nashi)
+	Apr–Mai (geschätzt)
+	≥ 800 (Kōsui)
+	≥ -20
+	Aug–Okt (geschätzt)
+	fehlt
+	Spätfrostschutz für Blüten; max. Schneehöhe ca. ≤ 2 m
+	Europäische Birne
+	西洋なし (seiyō-nashi)
+	Apr–Mai (geschätzt)
+	≥ 1.000
+	≥ -20
+	Sep–Nov (geschätzt)
+	fehlt
+	Nachreife nach Ernte; max. Schneehöhe ca. ≤ 2 m
+	Kirsche (Süßkirsche)
+	さくらんぼ / おうとう (sakuranbo / ōtō)
+	Apr–Mai (geschätzt)
+	≥ 1.400 (Satō Nishiki in Yamagata: 1.650)
+	≥ -15
+	Jun–Jul (geschätzt)
+	fehlt
+	Regenschutz zur Ernte (Platzgefahr), Spätfrostschutz
+	Pfirsich
+	もも (momo)
+	Apr (geschätzt)
+	≥ 1.000
+	≥ -15
+	Jul–Sep (geschätzt)
+	fehlt
+	Windgeschützter Standort, Schutz vor Schneebruch (≤ 2 m)
+	Traube
+	ぶどう (budō)
+	Mai–Jun (geschätzt)
+	≥ 500 (Kyohō)
+	≥ -20 (europ. Sorte ≥ -15)
+	Aug–Okt (geschätzt)
+	fehlt
+	Pergola vor Schnee entlasten; keine Nordhänge
+	Kaki (Persimone)
+	柿 (kaki)
+	Mai–Jun (geschätzt)
+	Bedarf vorhanden; Wert fehlt
+	fehlt
+	Okt–Nov (geschätzt)
+	fehlt
+	Herbe Sorten (shibugaki) trocknen zu hoshigaki; Schneebruchschutz
+	Ume (Japan. Aprikose)
+	梅 (ume)
+	Mär–Apr (geschätzt)
+	Bedarf vorhanden; Wert fehlt
+	fehlt
+	Jun (geschätzt)
+	fehlt
+	Frühe Blüte, Ernte für Umeboshi und Umeshu
+	Esskastanie
+	栗 (kuri)
+	Jun (geschätzt)
+	fehlt
+	fehlt
+	Sep–Okt (geschätzt)
+	fehlt
+	Auf Fallkastanien achten (Wildtiere/Bären locken)
+	Walnuss
+	くるみ (kurumi)
+	Mai (geschätzt)
+	fehlt
+	fehlt
+	Sep–Okt (geschätzt)
+	fehlt
+	Nüsse waschen, trocknen, kühl lagern
+	Yuzu / Citrus
+	ゆず (yuzu)
+	fehlt
+	fehlt
+	kälteempfindlich (geschätzt)
+	Nov–Dez (geschätzt)
+	fehlt
+	In schneereichen Teilen Tōhokus nur geschützt/im Kübel
+	6. Sammeln im Wald und am Feldrand
+Das Sammeln wilder Bergpflanzen (sansai, 山菜) beginnt in Iwate und Yamagata unmittelbar mit der Schneeschmelze im März und erreicht im April/Mai seinen Höhepunkt. Wichtig für das Spiel ist ein Hinweis auf die reale Verwechslungsgefahr junger Triebe mit giftigen Pflanzen.
+Deutsch
+	Japanisch (Rōmaji)
+	Wo zu finden
+	Monate
+	Verwendung
+	Pestwurz-Knospe
+	蕗の薹 (fukinotō)
+	Schneeränder, Böschungen, Bachufer
+	Mitte Mär – Mitte Apr
+	Tempura, Bakke-miso (ばっけ味噌)
+	Japan. Wasserfenchel
+	セリ (seri)
+	Feuchte Gräben, Reisfeldränder
+	Mär (geschätzt bis Apr)
+	Suppen, Eintöpfe (nabe)
+	Acker-Schachtelhalm
+	ツクシ (tsukushi)
+	Sonnige Feldränder, Böschungen
+	Mär
+	Kurz gebraten, tsukudani
+	Blatt-Wasabi
+	葉わさび (ha-wasabi)
+	Kühle schattige Bachtäler
+	Mitte Mär – Ende Apr
+	Sojasoßen-Einlage
+	Bärlauch-Art
+	行者ニンニク (gyōja-ninniku)
+	Laubbergwälder
+	Anfang/Mitte Apr – Anfang Mai
+	Sojasoßen-Einlage, Pasta, Gyōza
+	Straußenfarn-Triebe
+	こごみ (kogomi)
+	Feuchte Waldränder, Bachufer
+	Mitte Apr – Anfang Mai
+	Tempura, Sesam-Salat (goma-ae)
+	Angelikabaum-Knospen
+	タラの芽 (tara-no-me)
+	Sonnige Waldlichtungen, Waldränder
+	Ende Apr – Anfang Mai (Flachland ab Mär)
+	„König der Sansai“, meist Tempura
+	Adlerfarn
+	ワラビ (warabi)
+	Wiesen, Waldränder, Farnflächen
+	Ende Apr – Anfang Mai (Hochlagen bis Anfang Jul)
+	Entbittern (akunuki), Salat, eingelegt
+	Königsfarn-Art
+	ゼンマイ (zenmai)
+	Waldränder, lichte Hänge
+	Mai
+	Getrocknet als Wintervorrat
+	Koshiabura
+	コシアブラ (koshiabura)
+	Laubwälder
+	Apr – Mai
+	Tempura, miso-ae
+	Funkie (Wildtriebe)
+	ウルイ (urui)
+	Feuchte Wälder, Wiesen
+	Apr
+	Ozasa-Urui (Yamagata GI-geschützt), Salat/Suppe
+	Japanischer Berg-Udo
+	ウド (udo)
+	Bergwälder, Böschungen
+	Ende Apr – Ende Mai
+	Tempura, kinpira
+	Shidoke
+	しどけ (shidoke)
+	Schattige Bergwälder
+	Ende Apr – Anfang Mai
+	Kurz blanchiert (ohitashi), Tempura
+	Bōna
+	ボウナ (bōna)
+	Bergwälder
+	Anfang Mai
+	Blanchiert oder eingelegt
+	Aiko
+	あいこ (aiko)
+	Feuchte Bergtäler
+	Anfang Mai
+	Suppen, Eintöpfe
+	Herbstpilze (z. B. Maitake, Nameko)
+	舞茸 / なめこ (maitake / nameko)
+	Laubwälder / Totholz
+	Sep – Nov (geschätzt)
+	Miso-Suppe, takikomi-gohan; Primärliste fehlt
+	Walnüsse / Esskastanien
+	山胡桃 / 山栗 (yamagurumi / yamaguri)
+	Bergwald, Bachufer
+	Sep – Okt (geschätzt)
+	Wintervorrat, Soßen; Primärliste fehlt
+	7. Tiere
+7.1 Häufige Vögel an Gärten und Bauernhäusern in Tōhoku
+Die Kategorisierung in Jahresvogel (ryūchō, 留鳥), Sommergast (natsudori, 夏鳥) und Wintergast (fuyudori, 冬鳥) entspricht der japanischen Vogelschutzkunde. Wo im Quellenbestand keine Einzelbelege für Brutort oder Rufbeschreibung vorlagen, ist dies markiert.
+Deutsch
+	Japanisch (Rōmaji)
+	Lateinisch
+	Status
+	Nahrung
+	Nistort
+	Ruf (in Worten)
+	Japanseidensänger
+	ウグイス (uguisu)
+	Horornis diphone
+	Jahresvogel
+	Insekten, Raupen
+	Gebüsch/Bambus (geschätzt)
+	Hōhokekyo (Brutzeit), chachacha
+	Rauchschwalbe
+	ツバメ (tsubame)
+	Hirundo rustica
+	Sommergast
+	Fluginsekten
+	Dachtraufen/Veranda
+	chupi-chupi (geschätzt)
+	Gebirgsstelze
+	キセキレイ (kisekirei)
+	Motacilla cinerea
+	Jahres-/Sommervogel
+	Wasser-/Fluginsekten
+	Dachränder, Bachufer
+	chichin-chichin (geschätzt)
+	Blauschnäpper
+	オオルリ (ōruri)
+	Cyanoptila cyanomelana
+	Sommergast
+	Insekten
+	Bachtäler/Felsen
+	pīrīrī-jiji (geschätzt)
+	Narzissenschnäpper
+	キビタキ (kibitaki)
+	Ficedula narcissina
+	Sommergast
+	Insekten, Raupen
+	Laubwald, Baumhöhlen
+	pipikoro-pī (geschätzt)
+	Feldsperling
+	スズメ (suzume)
+	Passer montanus
+	Jahresvogel (geschätzt)
+	Samen, Insekten
+	Dachziegel, Traufen
+	chun-chun (geschätzt)
+	Dickschnabelkrähe
+	ハシブトガラス (hashibutogarasu)
+	Corvus macrorhynchos
+	Jahresvogel (geschätzt)
+	Allesfresser, Obst, Gemüse
+	Hohe Bäume
+	kā-kā (geschätzt)
+	Orpheusbulbul
+	ヒヨドリ (hiyodori)
+	Hypsipetes amaurotis
+	Jahresvogel (geschätzt)
+	Früchte, Kohlblätter, Insekten
+	Bäume, Hecken
+	pīyo-pīyo (geschätzt)
+	Kohlmeise
+	シジュウカラ (shijūkara)
+	Parus minor
+	Jahresvogel (geschätzt)
+	Läuse, Raupen, Samen
+	Baumhöhlen, Nistkästen
+	tsupī-tsupī (geschätzt)
+	Brillenvogel
+	メジロ (mejiro)
+	Zosterops japonicus
+	Jahresvogel (geschätzt)
+	Nektar, Früchte, Insekten
+	Sträucher, Obstbäume
+	chī-chū (geschätzt)
+	Schwanzmeise
+	エナガ (enaga)
+	Aegithalos caudatus
+	Jahresvogel (geschätzt)
+	Kleine Insekten
+	Astgabeln (Kugelnest)
+	juriri-juriri (geschätzt)
+	Star / Graustar
+	ムクドリ (mukudori)
+	Spodiopsar cineraceus
+	Jahresvogel (geschätzt)
+	Insekten, Früchte
+	Dachkästen, Baumhöhlen
+	gī-gī-gyū (geschätzt)
+	(Weitere häufige Arten wie Weißwangenente, Fasan oder Braunkopfammer können bei Bedarf ergänzt werden; eine spezifische Tōhoku-Gartenstatistik des WBSJ liegt hier nicht vor – fehlt.)
+7.2 Wildtiere und Schäden in der Region
+Nach Angaben des japanischen Landwirtschaftsministeriums (MAFF Tōhoku) entstanden in Tōhoku erhebliche Agrarschäden durch Wildtiere: angeführt von Wildschwein (inoshishi, イノシシ: 510 Mio. ¥), Asiatischem Kragenbär (tsukinowaguma, ツキノワグマ: 370 Mio. ¥), Sikahirsch (shika, シカ: 290 Mio. ¥), Krähe (karasu, カラス: 180 Mio. ¥) und Japanmakak (nihonzaru, ニホンザル: 130 Mio. ¥). Nach Kulturart entfielen 44 % auf Obst, 27 % auf Reis und 15 % auf Gemüse; die höchsten Gesamtschäden verzeichneten Yamagata (580 Mio. ¥) und Iwate (570 Mio. ¥) vor Fukushima (200 Mio. ¥) und Miyagi (190 Mio. ¥).
+Der Kragenbär ist damit in Iwate real ein ernstes Thema für Gärten und Obstbäume (auch Gefahr für Menschen). Aus der Schadensübersicht der Präfektur Iwate (Bericht R7/FY2025) gehen zudem Meldungen zu Hirsch (20.572), Bär (7.098), Wildschwein (6.142), Japanischem Serau (kamoshika, カモシカ: 661), Affe (261) und Maulwurf (1) hervor (Spalteneinheit im Tabellenauszug nicht benannt – (unsicher)). Tanuki (タヌキ) und der eingeschleppte Larvenroller (hakubishin, ハクビシン) fressen in kleinerem Umfang Obst und Gemüse; Hakubishin dringt zudem gern auf Dachböden vor.
+Kleintiere und Insekten im Jahreslauf (geschätzt, ohne regionale Einzelstatistik): Kröten und Frösche in den Reisfeldern (Frühjahr–Herbst, fressen Schädlinge), Glühwürmchen (hotaru, 蛍, Juni–Juli an sauberen Bächen), Zikaden (semi, 蝉, Juni–Okt, s. Abschnitt 9), Libellen (tonbo, 蜻蛉, Spätsommer/Herbst, fressen Mücken) sowie Nashornkäfer (kabutomushi, カブトムシ, Juli–Aug am Eichensaft).
+7.3 Schädlinge und Nützlinge
+Eine vollständige, quantitative Tōhoku-Liste mit genauen Monaten und Hausmitteln ist in den vorliegenden Quellen nicht enthalten (fehlt). Im Spiel relevant sind insbesondere: Stinkwanzen (kamemushi, カメムシ – saugen an Obst/Bohnen, überwintern teils im Haus), Blattläuse, Schnecken (stark in der feuchten tsuyu), Raupen des Kohlweißlings (Kreuzblütler), der 28-Punkt-Marienkäfer (nijūyahoshi-tentō, frisst an Auberginen/Kartoffeln) sowie Nützlinge wie Florfliegen, Siebenpunkt-Marienkäfer, Spinnen und Laubfrösche. Gegenmittel im Hausgarten: Absammeln am Morgen, feinmaschige Netze, Mulchpflege, Mischkultur und Förderung von Vögeln/Fröschen.
+7.4 Haustiere und beliebte Namen in Japan
+Traditionell ländlich und mit Tōhoku verbunden sind insbesondere die Hunderassen Akita Inu (秋田犬) und Shiba Inu (柴犬) sowie Hauskatzen; bei Kindern sind Goldfische (kingyo, 金魚) und Nashornkäfer (kabutomushi) beliebt.
+Laut der aktuellen Namen-Erhebung von Anicom Insurance (2025) (anicom-sompo.co.jp) lauten die Top 10 Namen in Japan:
+Platz
+	Hundename (Katakana / Rōmaji)
+	Katzenname (Katakana / Rōmaji)
+	1
+	ムギ (Mugi)
+	ムギ (Mugi)
+	2
+	ココ (Koko)
+	レオ (Reo)
+	3
+	モカ (Moka)
+	ルナ (Runa)
+	4
+	ラテ (Rate)
+	ソラ (Sora)
+	5
+	モコ (Moko)
+	ラテ (Rate)
+	6
+	ソラ (Sora)
+	ココ (Koko)
+	7 (gleich)
+	マロン (Maron) – 699 Nennungen
+	キナコ (Kinako)
+	7 (gleich) / 8
+	レオ (Reo) – 699 Nennungen
+	モカ (Moka)
+	9
+	モモ (Momo)
+	ベル (Beru)
+	10
+	コムギ (Komugi)
+	ルル (Ruru)
+	Beliebte Kanji-Namen sind u. a. 福 (Fuku), 茶々丸 (Chachamaru), 琥珀 (Kohaku), 花 (Hana), 麦 (Mugi) und 凛 (Rin).
+7.5 Besuchstiere für das Spiel
+Regelmäßige, atmosphärische Besucher für „wachstum“ (mit 8 vorgeschlagenen Namen): Nachbarskatze (Chachamaru 茶々丸, Kinako きなこ), Tanuki (Ponta ポン太, Koma コマ), Japanischer Fuchs (Kitsune / Akane あかね), Japanischer Serau (Kamoshika / Iwao いわお), Schwarzer Krähen-Stammgast (Kuro クロ) und Japanischer Hase (Yuki ユキ).
+8. Gartenjahr
+8.1 Monatskalender (Garten, Wald, Haus)
+Monat
+	Im Garten
+	Im Wald / am Feldrand
+	Im Haus / Vorrat
+	Januar
+	Schneeruhe; Obstbäume auf Schneebruch prüfen
+	–
+	Schnee schippen; yukishita-yasai aus dem Schnee holen; Miso/Vorrat prüfen
+	Februar
+	Saatgut planen, Werkzeuge ölen
+	–
+	Schnee schippen; Bohnen kochen, nattō/amazake ansetzen
+	März
+	Vorziehen im Haus (Tomate, Aubergine, Paprika); Boden auftauen lassen
+	Erste Fukinotō (ふきのとう) und Seri (セリ)
+	Bakke-miso kochen; Schneeschutz lockern
+	April
+	Kartoffeln, Taro, Karotten, Zwiebeln, Lauch, Klette säen/legen
+	Ha-wasabi, Gyōja-ninniku, Kogomi, Tara-no-me
+	Sansai-Tempura, Sojasoßen-Einlagen
+	Mai
+	Sommerkulturen pflanzen (Tomate, Aubergine, Gurke, Kürbis, Edamame, Reis-Aussaat/Pflanzung im Dorf)
+	Warabi, Zenmai, Koshiabura, Udo, Shidoke
+	Sansai trocknen/einlegen; erste Frühjahrsblüte pflegen
+	Juni
+	Tsuyu-Beginn: Dämme prüfen, Unkraut jäten, Tomaten überdachen
+	Ume ernten (Garten/Rand)
+	Umeboshi und Umeshu ansetzen
+	Juli
+	Tsuyu-Ende; Gurke, Aubergine, Minden-nasu, Tomate, Edamame ernten
+	Evtl. späte Warabi in Hochlagen
+	Minden-nasu einlegen (ichiyazuke/karashizuke)
+	
+
+	August
+	Gießen, Taifun-Sicherung, Takizawa-Suika und Mais ernten; Herbstrüben/Rettich säen
+	Kabutomushi an Eichen
+	September
+	Herbst-Lauch, Spinat, Chinakohl pflegen; erste Äpfel/Birnen
+	Erste Pilze, Kastanien/Walnüsse sammeln
+	Taifun-Schäden beheben
+	Oktober
+	Kürbis (Nanbu-Ichirō), Satoimo, Süßkartoffel, Sojabohnen, Abōkyū ernten
+	Pilze, Nüsse
+	Kürbis 2 Wochen nachreifen lassen; Hoshigaki aufhängen
+	November
+	Rettich, Chinakohl, Weißkohl ernten; yukitsuri / Schneeschutz anbringen; Knoblauch ruht
+	–
+	Tsukemono einlegen, Gemüse in Schnee/yukimuro einlagern
+	Dezember
+	Gartengeräte verstauen, letzte Akudo-imo ernten
+	–
+	Schnee schippen; Mochi stampfen, Winter-Eintöpfe (Imoni)
+	8.2 Die 24 Sonnenabschnitte (二十四節気)
+Abschnitt
+	Datum (ca.)
+	Bedeutung für den Garten
+	Risshun (立春)
+	4. Feb
+	Noch tiefster Winter unter Schnee; Saatgutpläne entstehen
+	Usui (雨水)
+	19. Feb
+	Schnee wird schwerer und feuchter; erste Vorbereitungen im Haus
+	Keichitsu (啓蟄)
+	6. Mär
+	Insekten erwachen; an sonnigen Stellen schmilzt der Schnee
+	Shunbun (春分)
+	21. Mär
+	Tag- und Nachtgleiche; Anzucht im Haus, erste Fukinotō
+	Seimei (清明)
+	5. Apr
+	Klare Luft; Beete vorbereiten, Kartoffeln legen
+	Kokuu (穀雨)
+	20. Apr
+	Frühlingsregen fördert Keimung; beste Pflanzzeit für Sansai-Gänge
+	Rikka (立夏)
+	6. Mai
+	Beginn des Sommers; Frostempfindliches (Tomate, Aubergine) auspflanzen
+	Shōman (小満)
+	21. Mai
+	Reisfelder sind gefüllt; üppiges Grün im Garten
+	Bōshu (芒種)
+	6. Jun
+	Saatzeit für späte Bohnen; Tsuyu steht bevor
+	Geshi (夏至)
+	21. Jun
+	Längster Tag; Tsuyu in vollem Gange, Schnecken-/Pilzkontrolle
+	Shōsho (小暑)
+	7. Jul
+	Hitze nimmt zu; Reisfeldfrösche und erste Zikaden
+	Taisho (大暑)
+	23. Jul
+	Hochsommer; morgens/abends gießen, Sommerernte
+	Risshū (立秋)
+	8. Aug
+	Kalendarischer Herbstanfang trotz Hitze; Herbstaussaat (Daikon, Kabu)
+	Shosho (処暑)
+	23. Aug
+	Abends wird es merklich kühler; Taifun-Wachsamkeit
+	Hakuro (白露)
+	8. Sep
+	Morgentau auf den Blättern; erste Äpfel/Birnen
+	Shūbun (秋分)
+	23. Sep
+	Herbst-Tagundnachtgleiche; Nüsse und Kürbisse ernten
+	Kanro (寒露)
+	8. Okt
+	Kalter Tau; späte Wurzelgemüse und Taro reifen
+	Sōkō (霜降)
+	24. Okt
+	Erster Reif im Bergtal; empfindliches Gemüse einholen
+	Rittō (立冬)
+	7. Nov
+	Winteranfang; Yukitsuri und Wintermulch anbringen
+	Shōsetsu (小雪)
+	22. Nov
+	Erster Schnee in Shinjō/Morioka; Rettich für Schneelager vorbereiten
+	Taisetsu (大雪)
+	7. Dez
+	Kräftige Schneefälle; Gartentore sichern, Schneeräumen
+	Tōji (冬至)
+	22. Dez
+	Kürzester Tag; Kabocha essen, Yuzu-Bad
+	Shōkan (小寒)
+	6. Jan
+	Tiefe Kälte; Schneelast auf Dächern kontrollieren
+	Daikan (大寒)
+	21. Jan
+	Kälteste Zeit des Jahres; Frostgemüse (kanjime) ist am süßesten
+	8.3 Feste und Bräuche
+(Standard-Kalenderdaten; ohne regionale Einzelquellen in den Auszügen): Shōgatsu (正月, 1.–3. Jan, Neujahr), Setsubun (節分, 3. Feb, Bohnenwerfen gegen Unglück), Hinamatsuri (ひな祭り, 3. Mär), Hanami (花見, Mitte–Ende Apr in Tōhoku, Kirschblüte), Tanabata (七夕, 7. Jul / August-Feste in Tōhoku), Obon (お盆, 13.–16. Aug, Ahnenfest im Sommer), Otsukimi (お月見, Sep, Erntemond-Schau mit Taro), Herbst-Schreinfeste (aki matsuri, 秋祭り, Sep–Okt), Tōji (冬至, ~22. Dez, Kürbis-Brauch).
+8.4 Bauernregeln und Wetter-Sprichwörter (観天望気 / ことわざ)
+Japanisch
+	Übersetzung
+	Erklärung
+	夕焼けの次の日は晴れ
+	Abendrot bedeutet morgen schönes Wetter
+	Wetter zieht von West nach Ost; klares Abendlicht deutet auf Hochdruck hin
+	朝虹は雨、夕虹は晴れ
+	Morgenregenbogen bringt Regen, Abendregenbogen Sonne
+	Westlicher Regen naht morgens bzw. zieht abends bereits ab
+	笠雲は雨が近づくしるし
+	Eine Kappenwolke am Berg kündigt Regen an
+	Feuchte Luft staut sich vor Wetterfronten am Gipfel
+	カエルが鳴くと雨
+	Wenn Frösche quaken, gibt es Regen
+	Steigende Luftfeuchte vor Regen macht Frösche aktiv
+	ツバメが低く飛んだら雨
+	Fliegen Schwalben tief, kommt Regen
+	Insekten sinken bei höherer Luftfeuchte tiefer
+	遠くの音が聞こえると雨
+	Hört man ferne Geräusche klar, folgt Regen
+	Dicke Wolkendecke vor Tiefdruck reflektiert Schallwellen besser
+	太陽や月にかさがかかっていたらお天気は下り坂
+	Ein Halo um Sonne oder Mond kündigt schlechteres Wetter an
+	Hohe Eiskristallwolken gehen Warmfronten voraus
+	カメムシが家の中に多く入ってくると寒い冬／雪が多い
+	Kommen viele Stinkwanzen ins Haus, wird der Winter kalt/schneereich
+	Verbreitete Volksregel in schneereichen Regionen
+	大根食ったら菜っぱ干せ
+	Wer Rettich isst, soll das Laub trocknen
+	Nichts aus der Ernte verschwenden – Vorratskultur (MAFF)
+	雨が降って地固まる
+	Nach dem Regen wird der Boden fest
+	Nach Schwierigkeiten stabilisiert sich die Lage (allg. Sprichwort)
+	9. Klang
+Die akustische Kulisse verändert sich drastisch über die Monate und Tageszeiten:
+| Geräusch | Monate | Tageszeit | Klangbeschreibung | | :--- | :--- | :--- | :--- | | Ezo-haruzemi (エゾハルゼミ) | Juni | Tag | Bergwald-Zikade im Frühsommer | | Nīniizemi (ニイニイゼミ) | Ende Jun – Mitte Sep | ab ~04:15 Uhr, tagsüber | Hohes, durchgehendes „chīīīī“ / „jījī“ | | Higurashi (ヒグラシ) | Anfang Jul – Anfang Sep | Früher Morgen & Abend | Melancholisches „kanakanakanakana“ | | Aburazemi (アブラゼミ) | Mitte Jul – Ende Sep (Peak Aug) | Vormittag & Nachmittag | Feinkörniges „jirijirijirijiri“ (wie bratendes Öl) | | Minminzemi (ミンミンゼミ) | Mitte Jul – Anfang Okt | Morgen bis Abend | „mīn-minmin-minmī“ | | Tsukutsukubōshi (ツクツクボウシ) | Mitte Jul/Aug – Mitte Okt | 06:00–18:00 (Peak 10–11 & 17–18 Uhr) | „ōshi-tsukutsuku“; Zeichen des Sommerendes | | Uguisu (ウグイス) | Mär – Jun | Morgen / Tag | „hōhokekyo“ | | Reisfeld-Frösche (カエル) | Mai – Aug | Abend & Nacht | Gleichmäßiger Chor, stärker vor Regen | | Herbstgrillen (コオロギ u. a.) | Sep – Okt | Abend & Nacht | Feines, ruhiges Zirpen | | Windspiel (fūrin, 風鈴) | Jul – Aug | Windig, Nachmittag | Helles, klares Klingeln (Glas oder nanbu tekki) | | Gebirgsbach / Regen | Apr – Nov (Tsuyu laut) | Ganztägig | Rauschen des Wassers, Prasseln auf dem Blechdach | | Schnee (雪) | Dez – Mär | Ganztägig | Starke Dämpfung der Welt, Knirschen unter Stiefeln, schweres Rutschen vom Dach | | Tempelglocke / Dorflautsprecher | Ganzjährig | Abends (~17–18 Uhr) | Leise Abendmelodie (bōsai musen, 防災無線) über das Tal |
+10. Küche und Vorräte
+Gericht / Vorrat
+	Japanisch (Rōmaji)
+	Zutaten (aus Abschn. 4–6)
+	Saison
+	Haltbarkeit
+	Kurzbeschreibung
+	Bakke-miso
+	ばっけ味噌 (bakke miso)
+	Fukinotō, Miso, Zucker/Sake
+	Mär – Apr
+	~1–2 Wochen gekühlt (geschätzt)
+	Typische Iwate-Frühlingspaste aus fein gehackten Pestwurz-Knospen in süßlich-würzigem Miso
+	Sansai-Tempura
+	山菜の天ぷら (sansai tenpura)
+	Fukinotō, Tara-no-me, Kogomi, Udo
+	Apr – Mai
+	sofort essen
+	Knusprig ausgebackene Bergkräuter mit Meersalz – klassisches Little Forest-Motiv
+	Imoni / Imonokojiru
+	芋煮 / 芋の子汁 (imoni)
+	Tsushida-Imo oder Akudo-Imo, Lauch, Konnyaku, (Fleisch)
+	Okt – Dez
+	1–2 Tage (geschätzt)
+	Wärmender Herbsteintopf; in Yamagata mit Sojasoße & Rind, in Iwate oft mit Miso
+	Eingelegte Minden-Nasu
+	民田なす漬 (minden-nasu zuke)
+	Minden-Nasu, Salz, Senf (karashi), Sake-Trester
+	Jul – Okt
+	mehrere Wochen (geschätzt)
+	Festfleischige Mini-Auberginen aus Tsuruoka als scharfes Senf- oder Schnell-Pickles
+	Nanbu-Ichirō-Kürbisgerichte
+	南部一郎かぼちゃ料理
+	Nanbu-Ichirō-Kürbis
+	Okt – Win
+	roh Wochen–Monate kühl (geschätzt)
+	Extrem süßer (15–16 °Brix) Kürbis für Suppe, Gedämpftes, Pudding oder rohen Salat
+	Schnee-Gemüsesuppe
+	雪下野菜スープ
+	Yukishita-Daikon, Chinakohl, Karotte, Taro
+	Jan – Mär
+	1–2 Tage (geschätzt)
+	Schlichte Suppe, die die durch Schneelagerung verstärkte Eigensüße betont
+	Gekochte Kurohiramame
+	黒平豆の煮豆 (nimame)
+	Schwarze Iwate-Sojabohnen
+	Winter / Neujahr
+	~1 Woche gekühlt (geschätzt)
+	Weiche, aromatische Bohnen mit feiner Runzelstruktur auf der Schale
+	Gyōja-ninniku-Shōyuzuke
+	行者ニンニク醤油漬け
+	Gyōja-ninniku, Sojasoße
+	Apr – Mai
+	mehrere Monate gekühlt (geschätzt)
+	Knoblauchduftende Würzbeilage über heißem Reis
+	Hoshigaki
+	干し柿 (hoshigaki)
+	Herbe Kaki
+	Okt – Dez
+	Monate (geschätzt)
+	Unter dem Dachüberstand geschält und an Schnüren getrocknete Persimonen
+	Umeboshi
+	梅干し (umeboshi)
+	Ume, Salz, rotes Shiso
+	Jun – Aug (Reife)
+	Jahre (geschätzt)
+	Salz-sauer eingelegte Ume, getrocknet in der Sommersonne
+	Nattō / Miso
+	納豆 / 味噌 (nattō / miso)
+	Sojabohnen, Starterkultur / Kōji, Salz
+	Winterherstellung
+	Nattō Tage; Miso Jahre (geschätzt)
+	Traditionelle Fermentationsbasis eines Selbstversorger-Haushalts
+	Onigiri / Amazake
+	おにぎり / 甘酒 (onigiri / amazake)
+	Reis, Umeboshi/Bakke-miso bzw. Kōji
+	Ganzjährig
+	sofort / Tage (geschätzt)
+	Einfache Mahlzeit bei der Feldarbeit bzw. süßes wärmendes Getränk im Winter
+	11. Kleidung
+| Teil | Japanisch (Rōmaji) | Form, Farbe & Funktion | | :--- | :--- | :--- | | Arbeitsjacke | 野良着 (noragi) | Lockere, kimono-inspirierte Baumwoll-/Leinenjacke in Indigo (ai), Grau oder dezenten Streifenmustern | | Arbeitshose | もんぺ (monpe) | Weit geschnittene, an den Knöcheln eng abschließende Stoffhose mit traditionellem Kasuri- oder Blumenmuster; heute auch funktionale Outdoor-Schnitte | | Split-Toe-Arbeitsschuh | 地下足袋 (jika-tabi) | Leichte, atmungsaktive Stofffußbekleidung mit geteilter Großzehe und Gummisohle für sicheren Tritt auf weicher Erde | | Gummistiefel | 長靴 (nagagutsu) | Unverzichtbar bei Regen (tsuyu), Matsch und Schneematsch | | Sonnenhut / Riedhut | 菅笠 / 日よけ帽子 (sugegasa) | Breiter geflochtener Hut gegen Sommersonne und leichten Regen; modern auch Stoffhut mit Nackenschutz | | Baumwolltuch | 手ぬぐい (tenugui) | Schmales, schnell trocknendes Tuch als Schweißband, Kopftuch oder Staubschutz | | Armschoner | 腕抜き / 手甲 (udenuki / tekkō) | Elastische Stoffstulpen über den Unterarmen gegen Erde, Sonne und Kratzer | | Beinwickel (historisch) | ハバキ (habaki) | Traditionelle Wadenwickel über den Hosenenden | | Schneekleidung | 防寒着 (bōkangi) | Dicke gefütterte Arbeitsjacke, wasserdichte Handschuhe und hohe Winterstiefel zum Schneeschippen |
+12. Bildsprache
+12.1 Landschaft und Licht über das Jahr
+Monat
+	Himmel & Licht
+	Berge & Wald
+	Reisfelder & Garten
+	Haus & Wetter
+	Januar
+	Diffus-weißes Winterlicht (Shinjō nur 37,1 Std. Sonne), klare blaue Momente nach Schneefall
+	Schwarzgraue Nadelbäume, weiß überpudert
+	Vollständig unter weißer Schneedecke (27–108 cm im Jan; bis 126 cm im Feb)
+	Helle Fenster am frühen Abend, Rauch aus dem Ofen, Eiszapfen
+	Mai
+	Klares, frisches Frühlingslicht (176–197 Std. Sonne)
+	Zartes Lind- bis Smaragdgrün im frischen Laub
+	Geflutete Reisfelder spiegeln Himmel und Berge; dunkle braune Dämme
+	Offene hikido-Türen, Wäsche im Wind
+	Juli
+	Hohe Luftfeuchte (76–81 %), dichte tsuyu-Wolken, gleißende Mittagssonne nach dem Regen
+	Tiefes, sattes Dunkelgrün, aufsteigender Morgennebel
+	Dichtes Grün der Reishalme, üppige Ranken im Garten
+	Glänzend nasse Blechdächer, fūrin an der engawa
+	Oktober
+	Tiefer stehendes, warmes Goldlicht
+	Buntes Herbstlaub (kōyō): Ocker, Zinnober, Bernstein
+	Goldgelbe bzw. abgeerntete Reisfelder mit Strohgarben
+	Orangefarbene hoshigaki-Schnüre unter dem Dachüberstand
+	12.2 Japanische Kunsttraditionen für den Spielstil
+* Shin-hanga / Ukiyo-e (Kawase Hasui / 川瀬巴水): Poetische Schneelandschaften, abendliches Laternenlicht und feine Regenstimmungen (konkrete Werk-Links im Quellenbestand nicht enthalten – fehlt).
+* Sōsaku-hanga / „Hanga“ (Shikō Munakata / 棟方志功, 1903–1975): Aus Aomori (Tōhoku) stammender Holzschnittmeister, der seine kraftvollen, naturverbundenen Werke als „板画“ (hanga, „Seelen-Abdruck des Holzes“) bezeichnete.
+* Aquarell & Ghibli-Hintergründe: Transparente Wolkenstimmungen und malerische Tōhoku-Landschaften (z. B. Yamagata-Hintergründe in Omohide Poro Poro / Tränen der Erinnerung; direkte Bild-Links fehlen).
+13. Alltagssprache für Sprechblasen
+Alle 30 Sätze sind maximal 15 Zeichen lang; 6 Ausdrücke stammen aus dem Iwate-Dialekt (岩手弁).
+#
+	Japanisch
+	Zeichen
+	Rōmaji
+	Übersetzung
+	Situation / Hinweis
+	1
+	今日も雨かぁ。
+	7
+	Kyō mo ame kā.
+	Schon wieder Regen.
+	Tsuyu-Morgen
+	2
+	梅雨まだかな。
+	7
+	Tsuyu mada kana.
+	Dauert die Regenzeit noch?
+	Feuchter Juni
+	3
+	暑くて溶けそう。
+	8
+	Atsukute tokesō.
+	So heiß, ich schmelze.
+	Hochsommer-Mittag
+	4
+	夕焼けきれい！
+	7
+	Yūyake kirei!
+	Schönes Abendrot!
+	Abend (morgen Sonne!)
+	5
+	今日はしばれるね。
+	9
+	Kyō wa shibareru ne.
+	Heute ist es eisig kalt.
+	Iwate-ben (しばれる)
+	6
+	手がしゃっこい！
+	8
+	Te ga shakkoi!
+	Meine Hände sind eiskalt!
+	Iwate-ben (しゃっこい)
+	7
+	んだんだ、寒いべ。
+	9
+	Nda nda, samui be.
+	Genau, richtig kalt heute.
+	Iwate-ben (んだんだ)
+	8
+	あべ、行ぐべ！
+	7
+	Abe, igu be!
+	Komm, lass uns gehen!
+	Iwate-ben (あべ), Aufbruch zum Wald
+	9
+	見事だごど！
+	6
+	Migoto da godo!
+	Wie wunderbar!
+	Iwate-ben bei schöner Ernte
+	10
+	きみ、甘いなぁ。
+	8
+	Kimi, amai nā.
+	Der Mais ist echt süß.
+	Iwate-ben (きみ = Mais)
+	11
+	種まき完了！
+	6
+	Tanemaki kanryō!
+	Aussaat erledigt!
+	Nach der Frühjahrsarbeit
+	12
+	芽が出たよ！
+	6
+	Me ga deta yo!
+	Es keimt!
+	Freude am Morgen
+	13
+	水やりしなきゃ。
+	8
+	Mizuyari shinakya.
+	Muss noch gießen.
+	Trockener Sommerabend
+	14
+	雑草元気すぎ…。
+	8
+	Zassō genkisugi...
+	Das Unkraut wuchert...
+	Nach der tsuyu
+	15
+	豊作の予感！
+	6
+	Hōsaku no yokan!
+	Riecht nach reicher Ernte!
+	Im Spätsommer
+	16
+	よく育ったね。
+	7
+	Yoku sodatta ne.
+	Gut gewachsen.
+	Bei der Ernte
+	17
+	雪かき疲れた…。
+	8
+	Yukikaki tsukareta...
+	Schneeschippen schafft mich...
+	Wintermorgen
+	18
+	また積もった。
+	7
+	Mata tsumotta.
+	Schon wieder geschneit.
+	Blick aus der Tür
+	19
+	屋根、大丈夫かな。
+	9
+	Yane, daijōbu kana.
+	Ob das Dach hält?
+	Starkschnee-Tag
+	20
+	ばっけ味噌作ろう。
+	9
+	Bakke miso tsukurō.
+	Ich mach Bakke-Miso.
+	Nach Fukinotō-Suche
+	21
+	干し柿いい感じ。
+	8
+	Hoshigaki ii kanji.
+	Die Kaki trocknen gut.
+	Herbst unter der Traufe
+	22
+	雪下大根、甘っ！
+	8
+	Yukishita daikon, ama!
+	Schnee-Rettich ist so süß!
+	Winterernte im Schnee
+	23
+	猿が来たみたい。
+	8
+	Saru ga kita mitai.
+	Sieht aus, als waren Affen da.
+	Nach Wildtierschaden
+	24
+	カエルが騒がしい。
+	9
+	Kaeru ga sawagashii.
+	Die Frösche sind laut.
+	Regen naht
+	25
+	ヒグラシの声だね。
+	9
+	Higurashi no koe da ne.
+	Die Abendzikade singt.
+	Dämmerung im August
+	26
+	いい子、いい子。
+	8
+	Ii ko, ii ko.
+	Braver Junge / braves Tier.
+	Haustier streicheln
+	27
+	ごはんできたよ！
+	8
+	Gohan dekita yo!
+	Essen ist fertig!
+	Nach dem Kochen
+	28
+	ふぅ、ひと休み。
+	8
+	Fū, hitoyasumi.
+	Puh, kurze Pause.
+	Auf der engawa
+	29
+	やっぱり田舎がいい。
+	10
+	Yappari inaka ga ii.
+	Auf dem Land ist es schön.
+	Abendsonne im Tal
+	30
+	明日も頑張ろう。
+	8
+	Ashita mo ganbarō.
+	Morgen packen wir’s wieder.
+	Tagesende
+	14. Offene Punkte
+Folgende Punkte konnten in den vorliegenden Primärquellen nicht abschließend belegt werden und sollten vor der finalen Daten-Einpflege in „wachstum“ gezielt nachrecherchiert werden:
+* JMA-Monatswerte „Tage ≥ 1 mm Niederschlag“ und „Tage Tmin < 0 °C (冬日)“ für 1991–2020 (Morioka, Shinjō, Yamagata): in den abgerufenen JMA-Übersichtstabellen nicht enthalten.
+* Exakte Normalwerte für ersten/letzten Frost (初霜・終霜) in Morioka, Shinjō (///) und Yamagata (Zuordnung von Schnee vs. Frost im Auszug unvollständig).
+* Monatliche Normalwerte der Taifun-Annäherungen speziell an Tōhoku (data.jma.go.jp/typhoon/statistics/accession/tohoku.html nicht vollständig auslesbar).
+* Exakte Saatgut-Kennwerte (Abstände in cm, Hitze-/Frostgrenzen in °C) von Takii/Sakata für alle 40 Kulturen sowie Hausgarten-Erträge in kg und Kältebedarfsstunden für Kaki, Ume, Kastanie und Walnuss.
+* Quantitative Schädling-/Nützlings-Kalender und vollständige Brut-/Rufdaten aller 12–15 Gartenvögel vom Wild Bird Society of Japan (WBSJ).
+* Spalteneinheit der Iwate-Wildtier-Schadensstatistik (R7).
+* Direkte Bild-Links für Holzschnitte von Kawase Hasui, Shikō Munakata und Ghibli-Hintergründe aus Tōhoku (keine lizenzierten Einzelbild-URLs vorhanden).
+Quellenangaben
+1. 過去の梅雨入りと梅雨明け（東北北部） - 気象庁, https://www.data.jma.go.jp/cpd/baiu/kako_baiu12.html 2. 東北南部の過去の梅雨入り梅雨明け - tenki.jp, https://tenki.jp/rainy-season/11.html 3. 山背（やませ）って何？ - はれるんランド, https://www.jma.go.jp/jma/kids/kids/faq/a3_09.html 4. 平年値（年・月ごとの値） - 気象庁｜過去の気象データ検索, https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=33&block_no=47584 5. 山形（山形県) 平年値（年・月ごとの値） - 気象庁, https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=35&block_no=47588 6. 東北地方における水稲冷害の早期警戒システムの開発に関する研究, https://www.naro.go.jp/publicity_report/publication/files/tohoku107-7.pdf 7. ～台風の季節～ - 気象庁, https://www.jma-net.go.jp/aomori/pub-relations/pdf/saijiki/saijiki2022_05a.pdf 8. 感動の甘さ 雪の中で保存された「雪下野菜」がおいしい！, https://topics.tbs.co.jp/article/detail/?id=2436 9. 雪の中は天然の冷蔵庫 - とうほくやさい便, https://tohoku-vege.com/blogs/column/%E9%9B%AA%E3%81%AE%E4%B8%AD%E3%81%AF%E5%A4%A9%E7%84%B6%E3%81%AE%E5%86%B7%E8%94%B5%E5%BA%AB 10. 山菜採り（さんさいとり） - うまずたゆまず, https://www.linderabell.com/entry/spring/sansaitori 11. 岩手県 ご当地野菜・果物｜みなとの野菜大辞典, https://www.hyponex.co.jp/yasai_daijiten/column/column-8520 12. 日本の伝統野菜―06.山形, https://tradveggie.or.jp/traditional-vegetables-prefecture/6-yamagata/ 13. 物語が生まれた「わたしのまちのあの舞台」 - コロカル, https://colocal.jp/japan/20201030_137324.html 14. リトル・フォレストって何処？ - 標本箱・おもちゃ箱・玉手箱, https://pekeyama.exblog.jp/22589690/ 15. リトル・フォレスト - まめ蔵 自家焙煎 下石, https://mamezou.jimdofree.com/2015/08/01/%E3%83%AA%E3%83%88%E3%83%AB-%E3%83%95%E3%82%A9%E3%83%AC%E3%82%B9%E3%83%88/ 16. 衣川ふるさと自然塾と『リトル・フォレスト』 - 岩手大学, https://www.iwate-u.ac.jp/iuic/info/2021/11/004457.html 17. 年月日の選択 - 気象庁｜過去の気象データ検索, https://www.data.jma.go.jp/stats/etrn/index.php?prec_no=33&block_no=0238 18. 気象庁｜過去の気象データ検索, https://www.data.jma.go.jp/stats//etrn/index.php?prec_no=33&block_no=0236&year=2025&month=10&day=6&view=g_pre 19. 2025年冬 冬日等の日数一覧, https://weather.time-j.net/winter/winterdaylist/2025/ 20. 冬日・真冬日が多い都道府県・市町村ランキング【偏差値つき】全, https://yutakani-nikki.com/2026/07/27/ranking-of-winter-days-in-japan/ 21. 東北北部 過去の梅雨入り・梅雨明け - Surf life, https://www.surf-life.blue/weather/573/%E6%9D%B1%E5%8C%97%E5%8C%97%E9%83%A8/ 22. 梅雨の時期と降水量平年比 - 気象人 - ウェザーマップ, https://kishojin.weathermap.jp/data/tsuyu.php?area=tohoku_s 23. 東北の梅雨はいつ？2026年の時期と雨でも楽しめる過ごし方ガイド, https://www.nap-camp.com/mag/96795 24. 北陸と東北南部・北部が梅雨明け 昨年より遅い夏の到来 気象庁発表, https://weathernews.jp/news/202608/030091/ 25. 台風の月別発生・接近・上陸数の平年値 - 日本赤十字社, https://www.jrc.or.jp/chapter/aichi/apeal/pdf/20220222-62752b6c739c5cb25707cd0094d5e36d905584cf.pdf 26. 台風進路予想・最新情報｜気象庁・米国GFS・AIモデル比較, https://turinchu.jp/typhoon/ 27. 台風の統計, https://www.exp-top.com/category2/ 28. 地球温暖化と気候変動の対策情報サイト／農業温暖化ネット, https://www.ondanka-net.jp/index.php?category=column&article_id=1043 29. 東北地方への台風接近数 - 気象庁, https://www.data.jma.go.jp/typhoon/statistics/accession/tohoku.html 30. 台風の平年値 - 気象庁, https://www.data.jma.go.jp/stats/data/mdrr/normal/2020/doc/koumoku_typhoon.pdf 31. 平年値（霜・雪・結氷の初終日と初冠雪日） - 気象庁, https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_season.php?prec_no=33&block_no=47584&year=&month=&day=&view= 32. 盛岡地方気象台 : 気象・季節現象など - 気象庁, https://www.jma-net.go.jp/morioka/shosai/data_kisetsu.html 33. 全国垂直積雪量一覧表, https://daccs5.daikin.co.jp/dk_pv/data/data_20.pdf 34. 質問建設予定地の垂直積雪量が知りたい。 - 盛岡市, https://www.city.morioka.iwate.jp/faq/1036934/sumai/kenchiku/1029066.html 35. 積雪の単位荷重・垂直積雪量 - 山形県, https://www.pref.yamagata.jp/documents/50077/sekisetu.pdf 36. 日本の伝統野菜－03.岩手, https://tradveggie.or.jp/traditional-vegetables-prefecture/3-iwate/ 37. 山形伝統野菜の生産体制と食文化～伝統野菜が承継される背景, https://vegetable.alic.go.jp/yasaijoho/senmon/2410_chosa2.html 38. 悪戸いも｜やまがた伝統野菜 - おいしい山形ホームページ, https://www.yamagata.nmai.org/traditional_vegetables/y04_akudoimo.html 39. 【山形県産 入荷情報】やまがた雪やさい(雪中貯蔵品)人参、キャベツ, https://yamagata-maruka.com/market-news/1619/ 40. 豪雪生かした天然冷蔵庫 「雪室」に雪入れ | お知らせ - JAいわて花巻, https://www.jahanamaki.or.jp/news/article.php?p=2319 41. 瀧波冬の風物詩「雪室」で今年も野菜を美味しくします, https://yamagata-the-takinami.com/yukimuro-2/ 42. 概論（2/4） | 果樹・野菜における気候変動への対応 | 高温対策情報, https://www.zennoh.or.jp/warming/engei/index02.html?anchor=anchor-5 43. おうとう「ジュノハート」の自発休眠覚醒に必要な低温遭遇時間, https://www.aomori-itc.or.jp/docs/2019050800018/files/R6-ks9.pdf 44. 各種果樹の栽培に適した自然的条件の目安, https://www.kasyukyo.or.jp/wp-content/uploads/2015/06/saibaitekichi.pdf 45. 山菜の時期！いつから採れる？春の山菜採りスケジュール, https://genseirin-kuma.com/wild-vegetables-2025/ 46. 山菜の春｜ばっけ味噌から始まる岩手の食卓と、見分け方・あく抜き, https://saunatostove.com/yomimono-sansai.html 47. 野鳥の住む町 - 水巻町, https://www.town.mizumaki.lg.jp/museum/050/060/2015/20150710.pdf 48. 野生鳥獣による農作物被害状況：東北農政局 - 農林水産省, https://www.maff.go.jp/tohoku/seisan/tyozyu/higai/index.html 49. 野生鳥獣による農作物被害状況（令和７年度）, https://www.pref.iwate.jp/_res/projects/default_project/_page_/001/025/184/r7_higainozyoukyou.pdf 50. 有害鳥獣による被害について - 平泉町ホームページ, https://www.town.hiraizumi.iwate.jp/%E6%9C%89%E5%AE%B3%E9%B3%A5%E7%8D%A3%E3%81%AB%E3%82%88%E3%82%8B%E8%A2%AB%E5%AE%B3%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6-22394/ 51. 観天望気 - 社団法人 岐阜県林業経営者協会, https://www.g-rinkeikyo.jp/%E8%A6%B3%E5%A4%A9%E6%9C%9B%E6%B0%97/ 52. 犬の名前ランキング2025 ペット保険のご契約は【アニコム損保】, https://www.anicom-sompo.co.jp/special/name_dog/dog_2025/ 53. 2025年最新版！「猫の名前＆猫種ランキング」 ペット保険のご契約, https://www.anicom-sompo.co.jp/special/name_cat/cat_2025/ 54. 第21回 犬の名前ランキング2025発表！ - アニコム損保, https://www.anicom-sompo.co.jp/news-release/2025/20241030/ 55. セミの声で季節を読む｜日本32種の分布と温暖化で早まる初鳴き, https://lab.bluehub.jp/cicada-species-japan/ 56. セミの種類によって違う 鳴く時期や時間帯 - ウェザーニュース, https://weathernews.jp/s/topics/202208/040365/ 57. 【片瀬山の自然】セミの初鳴き日・遅鳴き日, https://kataseyama.jp/wp/2021/12/14/report-kamimura-cicada-chirping/ 58. セミ, https://www.echizenya.co.jp/old/mini/colum/cicada.html 59. セミの時期と鳴く時間帯。種類ごとにいつからいつまで鳴くか, https://semitama.jp/report/1851/ 60. 公益財団法人みやぎ環境とくらしネットワーク（MELON）, https://www.melon.or.jp/contents/Section/Satoyama/12/semi2012.html 61. なるほど農家に役立つ天気の読み方 ｜ 編集室からとれたて便 - 農文協, https://toretate.nbkbooks.com/9784540251016/ 62. 民田なす｜やまがた伝統野菜 - おいしい山形ホームページ, https://www.nmai.org/traditional_vegetables/y16_mindannasu.html 63. 山菜・野菜 - 岩手県盛岡の壽園ファーム, https://www.kotobukienfarm.net/vegetables 64. 「南部一郎」って知ってますか！？ | 岩手県奥州市の八百屋（青果卸, https://ameblo.jp/vegetable-808/entry-12640385528.html 65. ３．作業着スタイル（昭和時代） - 亀山市歴史博物館, https://kameyamarekihaku.jp/content/18kikaku/webzuroku/corner3.html 66. 農作業服専門店｜のらぎや＜公式＞オンラインストア, https://www.noragiya.com/ 67. SAGYO - 文化実践のための仕事着, https://shop.sagyo.jp/ 68. muzoka - maymay 楽天市場店, https://www.rakuten.co.jp/maymay/contents/muzoka/ 69. 【楽天市場】野良着 もんぺの通販, https://search.rakuten.co.jp/search/mall/%E9%87%8E%E8%89%AF%E7%9D%80+%E3%82%82%E3%82%93%E3%81%BA/ 70. 【農業3年目】過酷な農作業が少しでも楽になるわたしのガチ装備, https://note.com/2da725/n/n2eec91ae4257 71. 庭職衣装（足袋・脚絆・手甲・乗馬ズボン、他） - 庭師道具なら, https://www.kyouenstore.jp/?mode=cate&cbid=360709&csid=0&sort=p 72. 農作業用アームカバー・UV対策, https://www.mamoru-k.com/c/work-clothing/farm-clothing/farm-clothing-armcover 73. 農作業着、もんぺ、腕カバー、製造直販のマルフク福本繊維, https://marufuku-online.com/?mode=cate&cbid=1646501&csid=0&sort=p&page=3 74. 山 | 棟方志功 | 美術作品 | 山田書店美術部オンラインストア, https://www.yamada-shoten.com/onlinestore/art.php?theme=100&search_key=theme&artist=%E6%A3%9F%E6%96%B9%E5%BF%97%E5%8A%9F&page=1 75. ”棟方志功はこんな版画家”強烈な棟方作品誕生の背景に迫る！, https://fukutoraku.com/munakata-shikou-favorite-painter-38/ 76. 岩手の方言一覧！その魅力をかわいい告白から語尾まで徹底大特集, https://okapon-info.com/archives/12851 77. 【岩手県方言一覧】日常会話でよく使う岩手弁を例文で徹底解説！, https://hougen.me/list-iwate/ 78. 盛岡市地域おこし協力隊と学ぶ楽しい盛岡弁講座（基本編）【随時, https://blog.takamikan.jp/chiikiokoshi/morioka/basic-moriokaben-list/ 79. 岩手県の温かい方言「岩手弁」の魅力を深掘り - 生活のイロハ, https://hide5312.hatenablog.com/entry/2025/08/07/053622 80. 岩手の方言でよく使う表現とは？日常で役立つ言葉から温かい訛り, https://hougen.nobody.jp/entry97.html 81. かわいい岩手弁 キュンとくる方言のセリフ10選 - 大日本観光新聞, https://bjtp.tokyo/kawaii-iwateben/ 82. 代表的な岩手弁50選を意味・例文つきで解説 - 47都道府県方言辞典, https://dialect.xsrv.jp/85/

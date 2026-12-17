@@ -1,0 +1,1481 @@
+Regionen-Dossier Ligurien für wachstum
+0. Kurzfassung
+Ein ligurischer Hausgarten (orto) klebt auf einer schmalen Steinterrasse (fascia, Plural fasce; im Osten auch cian), die von einer mörtelfreien Trockenmauer (muro a secco) am Steilhang gehalten wird und über Oliven- und Zitrushaine zum Meer hin abfällt. Anders als in Süddeutschland liegt die vegetationsstärkste und angenehmste Gartensaison nicht im Hochsommer, sondern im milden, frostarmen Winter und im langen Frühjahr. Von Juni bis August drücken Hitze, intensive Sonneneinstrahlung und ausgeprägte Trockenheit die Erträge, sodass Schatten und gesammeltes Regenwasser in Zisternen (cisterne) oder offenen Becken (vasche) zu den knappsten Ressourcen werden. Im Herbst kippt das System oft schlagartig: Warme Meeresluft trifft auf den Küstenbogen und löst Starkregen und Unwetterwarnungen (allerta meteo) aus, die Hänge und Trockenmauern auf die Probe stellen. Im Spiel wachstum erzeugt genau dieser umgekehrte Jahresrhythmus ein eigenständiges Spielgefühl: Über den Jahreswechsel wird fleißig gesät und geerntet, im Sommer heißt es haushalten, beschatten und die Zisterne im Blick behalten, und im Herbst gilt es, sich gegen Starkregen, Wind und Wildschweine zu wappnen. Da nicht für alle gewünschten Einzelwerte Primärdaten der Periode 1991–2020 öffentlich vorlagen, sind ältere Normalperioden (1961–1990 bzw. 1971–2000), Schätzungen und Lücken im gesamten Dossier transparent gekennzeichnet.
+1. Standorte
+Die drei gewählten Küstenstandorte decken den charakteristischen Klimagradienten Liguriens ab: von der sehr trockenen, milden Riviera di Ponente im Westen über den zentralen Golf von Genua bis zur deutlich niederschlagsreicheren Riviera di Levante im Osten.
+Ort (Teilregion)
+	Referenzstation
+	Breite / Länge
+	Höhe (m ü. M.)
+	Entfernung zum Meer
+	Hanglage / Ausrichtung
+	Imperia (Riviera di Ponente)
+	Osservatorio meteorologico di Imperia (Porto Maurizio)
+	43°52′45.92″N, 8°00′58.98″E
+	71 m
+	ca. 0,1–0,5 km (geschätzt; Altstadthügel direkt über dem Meer)
+	Süd- bis Südosthang (geschätzt)
+	Genua (Zentral-Ligurien)
+	Genova-Sestri Ponente (LIMJ / 161200)
+	44°24′43″N, 8°50′48.67″E
+	3 m
+	unmittelbar am Meer (Flughafengelände)
+	Küstenebene; typische Hausgärten am Südhang im Hinterland (geschätzt)
+	La Spezia (Riviera di Levante)
+	Stazione meteorologica della Spezia
+	44°06′00″N, 9°49′12″E
+	5 m
+	unmittelbar am Golf von La Spezia (geschätzt)
+	Süd- bis Südwestexposition in den umliegenden Terrassenhängen (geschätzt)
+	Ergänzend ist für den äußersten Westen die Station Sanremo AM interessant (43°49′12″N, 7°46′48″E, 15 m ü. M.), die im Zeitraum 1951–2000 eine Jahresmitteltemperatur von 16,6 °C, ein Januarmittel von 10,1 °C, ein Julimittel von 23,9 °C und nur 0,8 Frosttage pro Jahr verzeichnete.
+2. Klima
+Die offiziellen Normalwerte 1991–2020 wurden von ISPRA auf nationaler Ebene (Median des Jahresniederschlags 831,2 mm; Temperaturanstieg 1981–2020: +0,39 ± 0,05 °C pro Jahrzehnt) veröffentlicht, lagen als frei abrufbare Monatsdaten für die drei Einzelstationen jedoch nicht vollständig vor. ARPAL stellt im Atlante climatico della Liguria Karten und Auswertungen aus 94 Niederschlags- und 34 Temperaturstationen (Vergleich 1981–2010 vs. 1961–1990) bereit. Für die folgenden Monatstabellen werden die dokumentierten Stationsreihen 1961–1990 bzw. 1971–2000 genutzt; fehlende Parameter sind ausdrücklich mit fehlt markiert.
+Imperia (Porto Maurizio) — Zeitraum: 1961–1990
+Quelle: Stazione meteorologica di Imperia. Die Quelle nennt „Giorni di pioggia“, spezifiziert aber nicht ausdrücklich den Schwellenwert ≥1 mm (unsicher).
+Monat
+	T max (°C)
+	T min (°C)
+	Niederschlag (mm)
+	Regentage
+	Sonnenstd./Tag
+	Frosttage
+	Rel. Luftfeuchte (%)
+	Jan
+	12,8
+	6,9
+	81
+	6
+	4,5
+	fehlt
+	fehlt
+	Feb
+	13,1
+	7,1
+	76
+	5
+	5,2
+	fehlt
+	fehlt
+	Mar
+	15,1
+	8,8
+	72
+	6
+	6,0
+	fehlt
+	fehlt
+	Apr
+	17,8
+	11,1
+	47
+	5
+	7,3
+	fehlt
+	fehlt
+	Mai
+	20,9
+	14,1
+	49
+	6
+	8,2
+	fehlt
+	fehlt
+	Jun
+	24,5
+	17,5
+	33
+	4
+	9,5
+	fehlt
+	fehlt
+	Jul
+	27,4
+	20,2
+	12
+	2
+	10,5
+	fehlt
+	fehlt
+	Aug
+	27,3
+	20,3
+	33
+	3
+	9,4
+	fehlt
+	fehlt
+	Sep
+	24,6
+	17,9
+	49
+	4
+	7,6
+	fehlt
+	fehlt
+	Okt
+	20,8
+	14,3
+	80
+	6
+	6,5
+	fehlt
+	fehlt
+	Nov
+	16,3
+	10,3
+	98
+	8
+	4,8
+	fehlt
+	fehlt
+	Dez
+	13,8
+	7,7
+	62
+	5
+	4,8
+	fehlt
+	fehlt
+	Jahr
+	19,5
+	13,0
+	692
+	60
+	7,0
+	fehlt
+	fehlt
+	Genua (Genova-Sestri Ponente) — Zeitraum: 1971–2000 (Sonnenstd.: 1961–1990)
+Quelle: Stazione meteorologica di Genova-Sestri Ponente. Die Sonnenstunden entstammen mangels Angabe in der Reihe 1971–2000 der vorherigen Referenzperiode 1961–1990 desselben Datensatzes.
+Monat
+	T max (°C)
+	T min (°C)
+	Niederschlag (mm)
+	Regentage
+	Sonnenstd./Tag (1961–1990)
+	Frosttage
+	Rel. Luftfeuchte (%)
+	Jan
+	11,5
+	5,5
+	101,8
+	8
+	3,8
+	2
+	65
+	Feb
+	12,2
+	6,0
+	74,0
+	6
+	4,5
+	1
+	63
+	Mar
+	14,6
+	8,2
+	81,7
+	7
+	5,1
+	0
+	65
+	Apr
+	16,8
+	10,5
+	88,0
+	8
+	6,4
+	0
+	71
+	Mai
+	20,5
+	14,2
+	72,4
+	7
+	7,1
+	0
+	74
+	Jun
+	23,9
+	17,6
+	58,2
+	5
+	8,2
+	0
+	73
+	Jul
+	27,3
+	20,9
+	24,2
+	3
+	9,5
+	0
+	70
+	Aug
+	27,7
+	21,0
+	69,3
+	5
+	8,6
+	0
+	70
+	Sep
+	24,4
+	17,9
+	136,4
+	6
+	6,7
+	0
+	69
+	Okt
+	20,0
+	13,8
+	171,3
+	8
+	5,6
+	0
+	69
+	Nov
+	15,1
+	9,2
+	108,8
+	7
+	3,7
+	0
+	66
+	Dez
+	12,5
+	6,5
+	93,1
+	7
+	3,6
+	0
+	64
+	Jahr
+	18,9
+	12,6
+	1.079,2
+	77
+	6,1
+	3
+	68,3
+	La Spezia — Zeitraum: 1961–1990
+Quelle: Stazione meteorologica della Spezia. Während die Monatssumme der Tabelle 1.314 mm ergibt, nennt der Begleittext typischerweise 1.300–1.400 mm (Infobox: 1.485 mm). Der Schwellenwert ≥1 mm für Regentage ist nicht explizit ausgewiesen (unsicher).
+Monat
+	T max (°C)
+	T min (°C)
+	Niederschlag (mm)
+	Regentage
+	Sonnenstd./Tag
+	Frosttage
+	Rel. Luftfeuchte (%)
+	Jan
+	11,0
+	4,2
+	116
+	9
+	fehlt
+	fehlt
+	fehlt
+	Feb
+	11,9
+	4,7
+	108
+	9
+	fehlt
+	fehlt
+	fehlt
+	Mar
+	14,5
+	6,8
+	115
+	10
+	fehlt
+	fehlt
+	fehlt
+	Apr
+	18,1
+	10,3
+	126
+	10
+	fehlt
+	fehlt
+	fehlt
+	Mai
+	22,3
+	13,7
+	59
+	6
+	fehlt
+	fehlt
+	fehlt
+	Jun
+	26,0
+	17,4
+	51
+	6
+	fehlt
+	fehlt
+	fehlt
+	Jul
+	28,9
+	19,7
+	36
+	4
+	fehlt
+	fehlt
+	fehlt
+	Aug
+	28,2
+	19,4
+	54
+	4
+	fehlt
+	fehlt
+	fehlt
+	Sep
+	25,3
+	16,9
+	84
+	6
+	fehlt
+	fehlt
+	fehlt
+	Okt
+	20,8
+	13,1
+	164
+	10
+	fehlt
+	fehlt
+	fehlt
+	Nov
+	15,7
+	8,8
+	201
+	11
+	fehlt
+	fehlt
+	fehlt
+	Dez
+	12,7
+	5,9
+	200
+	12
+	fehlt
+	fehlt
+	fehlt
+	Jahr
+	19,6
+	11,7
+	1.314
+	97
+	fehlt
+	fehlt
+	fehlt
+	Wetterextreme und Wasserhaushalt
+Im Sommer prägen ausgeprägte Hitzewellen und hohe Nachttemperaturen das Küstenklima. Laut ARPAL wurden im Sommer 2026 in Genua nahezu 90 Tropennächte, 60 „mehr als tropische“ Nächte sowie knapp 50 Tage mit T max ≥30 °C verzeichnet — deutlich über dem Mittel 1991–2020. Für das Pflanzensystem bedeutet dies eine deutlich erhöhte Verdunstung und Hitzestress bei nicht beschatteten Sommerkulturen.
+Im Herbst (September bis November) zeigt der Klimaatlas von ARPAL eine deutliche Zunahme der Niederschlagsmengen, der Regentage und der täglichen Niederschlagsintensität gegenüber 1961–1990. Das offizielle Warnsystem Allerta Liguria unterscheidet vier Stufen (Verde, Gialla, Arancione, Rossa) für verbreiteten Regen, Gewitter, hydrologisches Risiko und Schnee. Allein im Herbst 2026 gab es 8 Tage mit gelber und 5 Tage mit oranger hydrologischer Warnung; am 20. Oktober überschritten zwei Stationen 300 mm/24 h und sieben Stationen 200 mm/24 h. Historische Spitzenwerte aus dem ARPAL-OMIR-Netz belegen das enorme Starkregenpotenzial in ligurischen Gewitterzellen: 948 mm/24 h in Bolzaneto (GE, 8.10.1970), 883 mm/24 h in Rossiglione (GE, 4.10.2021), 620 mm/24 h in Montenotte inferiore (SV, 4.10.2021), 583 mm/24 h in Fiorino (22.11.2014) und 539 mm/24 h in Brugnato (SP, 25.10.2011). Stundenintensitäten erreichten 181 mm/h (Vicomorasso, 4.11.2011), 178,2 mm/h (Urbe, 4.10.2021) und 103 mm/h (Chiavari, 20.8.2026).
+Die Winde entstehen aus dem Zusammenspiel von Tramontana (kalter Nordwind aus den Tälern), Grecale (Nordost), Libeccio (Südwest) und Scirocco (feuchtwarmer Südost). An der Station Imperia liegt die mittlere Windgeschwindigkeit bei 4,2 m/s (Minimum 3,8 m/s im Januar, Maximum 4,6 m/s im April), mit vorherrschendem Grecale von Oktober bis März und Libeccio von April bis September. Bei Herbst- und Gewitterstürmen treten Böen über 80 km/h auf; die schwere Unwetterlage vom 29. Oktober 2018 führte etwa zwischen Diano Marina und Sanremo zu rund 50 % Verlust bei Taggiasca-Oliven. Schnee und Frost bleiben an der Küste selten (Genua-Sestri Ponente: 3 Frosttage/Jahr, Sanremo: 0,8 Frosttage/Jahr); wenn jedoch Kaltluft durchbricht, sind empfindliche Zitruskulturen und früh blühende Bäume bedroht.
+Die Sommertrockenheit dauert im Westen (Imperia) am längsten: Von Juni bis September fallen im Schnitt oft unter 50 mm pro Monat, im Juli nur 12 mm. Wasserknappheit führt in trockenen Jahren regelmäßig zu behördlichen Notverordnungen des Zivilschutzes (z. B. OCDPC n. 1.057/2024 und OCDPC n. 1.091/2024 für die Provinzen Imperia und Savona) sowie zu kommunalen Gieß- und Trinkwasserbeschränkungen ab Juni oder Juli.
+3. Der Garten
+Terrassen und Trockenmauern (fasce und muri a secco)
+Die kultivierbare Fläche liegt auf künstlich angelegten Steinterrassen (fasce, in Ostligurien auch cian), die ohne Mörtel oder Bindemittel von Trockenmauern (muri a secco) gestützt werden. Typische Hausgartenterrassen sind rund 3–8 m tief und 10–30 m lang (geschätzt), die Stützmauern je nach Hangneigung etwa 1,2–2,5 m hoch (geschätzt). In kommunalen Landschaftsordnungen (z. B. Moneglia) werden niedrigere Einfriedungs- und Begrenzungsmauern im Stil von Trockenmauern auf bis zu 1,0 m Höhe begrenzt, häufig ergänzt durch dunkelgrüne Drahtgitter oder immergrüne Hecken bis 1,20 m (Zäune bis 2,20 m) gegen Wildschweine. Die Mauer besteht aus sorgfältig verkeilten Bruchsteinen ohne Mörtel, damit Regenwasser durch die Fugen abfließen kann und der Hangdruck bei Starkregen nicht zum Einsturz führt. In den Ritzen siedeln sich trockenheitsverträgliche Pflanzen wie Kapern, Mauerpfeffer oder Farne an, und sie dienen Mauereidechsen und Geckos als Wärmespeicher und Versteck (geschätzt).
+Anlage, Wege und Beschattung
+Der orto wird meist in schmale, parallele Beete entlang der Mauer unterteilt, verbunden durch Trampelpfade, Schieferplatten (ardesia) oder Kies (geschätzt). Da die Sommersonne intensiv ist, sind eine Wein- oder Kiwi-Pergola (pergolato) sowie Oliven-, Feigen- oder Zitruskronen essenzielle Schattenspender für empfindliche Jungpflanzen und den Arbeitsplatz (geschätzt).
+Wasserversorgung und Speicher
+Weil Trinkwasser in trockenen Sommern rationiert werden kann, bilden Regenwasserspeicher das Rückgrat des Gartens: unterirdische Zisternen (cisterne, im privaten Hausgarten laut einem Erfahrungsbericht aus dem Gartenforum bis zu 25.000 l), offene Stein- oder Betonbecken (vasche, die im Hochsommer rasch verdunsten), Regentonnen sowie gelegentlich Brunnen. Für die Dachwasserernte nennt die Fachpraxis einen Abflussbeiwert von 0,8 (80 % Effizienz) bei traditionellen coppi-Dächern und 0,9 bei glatten Ziegeln. Zur Dimensionierung gilt: Sommerbedarf (Liter/Tag × erwartete Trockentage) gegen das theoretische Dachvolumen abgleichen. Im Hausgarten wird abends von Hand (Gießkanne, Schlauch) oder wassersparend per Tropfschlauch gegossen; ein konkreter Durchschnittsverbrauch in Litern/m² für ligurische Hausgärten lag in den Primärquellen nicht vor (fehlt).
+Hütte und Geräteschuppen (casotto, rustico)
+Der traditionelle Geräteschuppen (casotto oder kleines rustico) besteht aus Bruchsteinmauerwerk, oft in typischen Küstenfarben (Ocker, Terrakotta-Rosa, gebrochenes Weiß) verputzt, mit coppi-Ziegeln (Mönch- und Nonnenziegel) oder in Zentral- und Ostligurien mit grauem Schiefer (ardesia) gedeckt (geschätzt). Typisch sind grüne Holz-Klappläden (persiane alla genovese), die im Hochsommer die Hitze aussperren (geschätzt).
+Deko, Möbel und Gartenzubehör
+* Weißer Plastikstuhl / Klappstuhl aus Eisen: Robust, leicht verschiebbar und wetterfest; steht unter der Pergola für die kurze Mittagspause (geschätzt).
+* Tisch aus Schiefer (ardesia), Mosaik oder Metall: Schlichtes Herzstück für das Auslesen von Bohnen oder das Essen im Freien (geschätzt).
+* Holz- oder Steinbank an der Mauer: Nutzt die von der Sonne aufgewärmte Trockenmauer im Winter als windgeschützten Sitzplatz (geschätzt).
+* Terrakotta-Töpfe (vasi di terracotta): Klassisches Gefäß für Rosmarin, Zitronenbäumchen und Chinotto rund um die Hütte.
+* Außendusche: Einfach am Wasserhahn oder an der Mauer montiert, um sich nach der Sommerarbeit im Garten abzukühlen (geschätzt).
+* Olivennetze (reti per le olive): Dunkelgrüne oder schwarze Kunststoffnetze, die im Spätherbst unter den Taggiasca-Bäumen ausgebreitet werden (geschätzt).
+* Kleine Limonaia / Schutzvlies: Ein geschützter Unterstand oder einfaches Vlies (tessuto non tessuto) zum Schutz von Topf-Zitrus und Chinotto bei seltenen Frostnächten.
+4. Kulturen
+Die folgende Tabelle umfasst 40 typische Kulturen im ligurischen Hausgarten mit besonderem Schwerpunkt auf Winter- und Übergangskulturen (Aussaat im Herbst, Ernte im Frühjahr) sowie geschützten bzw. regionalen Sorten. Für Basilico Genovese DOP stammen die Anbaumerkmale direkt aus dem Consorzio di tutela und Fachbeschreibungen; die Abstands- und Temperaturgrenzen der übrigen Kulturen sind für das Spieldesign als praxisübliche Richtwerte (geschätzt) gekennzeichnet, da sie nicht einzeln durch ligurische Primärdaten belegt waren.
+Deutsch
+	Italienisch (Ligurisch)
+	Familie
+	Aussaat (Monate)
+	Pflanzung (Monate)
+	Ernte (Monate)
+	Abstand Reihe / zw. Reihen (cm)
+	Wasserbedarf
+	Hitzegrenze °C
+	Frostgrenze °C
+	Saison-Typ
+	Besonderheit
+	Basilikum (Genueser)
+	Basilico Genovese DOP (baxaicò)
+	Lamiaceae
+	Mrz–Jul (Freiland)
+	Apr–Jul (geschätzt)
+	Jun–Sep
+	5–10 / 20–30 (geschätzt)
+	hoch
+	ca. 32–35 (geschätzt)
+	+5 (geschätzt)
+	Sommer
+	Jungernte bei 10–12 cm bzw. 2–4 Blattpaaren; ca. 20 Tage warm, >40 Tage kühl
+	Trompetenzucchini
+	Zucchina trombetta di Albenga
+	Cucurbitaceae
+	Apr–Jun (geschätzt)
+	Mai–Jun (geschätzt)
+	Jun–Okt (geschätzt)
+	80–100 / 120–150 (geschätzt)
+	mittel–hoch
+	35
+	+2
+	Sommer
+	Rankend an Pergola/Spalier; lokale Leitkultur aus Albenga
+	Ochsenherztomate
+	Pomodoro Cuore di bue
+	Solanaceae
+	Feb–Apr (geschätzt)
+	Apr–Mai (geschätzt)
+	Jun–Sep (geschätzt)
+	50 / 80–100 (geschätzt)
+	mittel–hoch
+	34
+	0
+	Sommer
+	Große, fleischige Frucht; anfällig für Tuta absoluta
+	Kirschtomate
+	Pomodorino ciliegino
+	Solanaceae
+	Feb–Apr (geschätzt)
+	Apr–Mai (geschätzt)
+	Jun–Okt (geschätzt)
+	40–50 / 80 (geschätzt)
+	mittel
+	35
+	0
+	Sommer
+	Hitzetoleranter als Großfrüchte
+	Aubergine
+	Melanzana
+	Solanaceae
+	Feb–Apr (geschätzt)
+	Apr–Mai (geschätzt)
+	Jul–Okt (geschätzt)
+	50 / 70–80 (geschätzt)
+	mittel–hoch
+	35
+	+2
+	Sommer
+	Wärmeliebend, profitiert von Mauerstrahlung
+	Paprika
+	Peperone
+	Solanaceae
+	Feb–Apr (geschätzt)
+	Apr–Mai (geschätzt)
+	Jul–Okt (geschätzt)
+	45 / 70 (geschätzt)
+	mittel–hoch
+	33
+	+2
+	Sommer
+	Braucht im Juli leichten Schatten gegen Sonnenbrand
+	Peperoncino
+	Peperoncino
+	Solanaceae
+	Feb–Apr (geschätzt)
+	Apr–Mai (geschätzt)
+	Jul–Nov (geschätzt)
+	35–40 / 60 (geschätzt)
+	mittel
+	36
+	+2
+	Sommer
+	Sehr hitzetolerant, trockenheitsfester als Paprika
+	Gurke
+	Cetriolo
+	Cucurbitaceae
+	Apr–Jun (geschätzt)
+	Mai–Jun (geschätzt)
+	Jun–Sep (geschätzt)
+	40 / 100 (geschätzt)
+	hoch
+	32
+	+3
+	Sommer
+	Kletterhilfe spart Platz auf schmaler fascia
+	Melone
+	Melone
+	Cucurbitaceae
+	Apr–Mai (geschätzt)
+	Mai (geschätzt)
+	Jul–Sep (geschätzt)
+	80 / 120 (geschätzt)
+	mittel
+	36
+	+3
+	Sommer
+	Braucht volle Sonne
+	Wassermelone
+	Anguria / Cocomero
+	Cucurbitaceae
+	Apr–Mai (geschätzt)
+	Mai (geschätzt)
+	Jul–Sep (geschätzt)
+	100 / 150 (geschätzt)
+	mittel–hoch
+	37
+	+3
+	Sommer
+	Selten auf engen Terrassen
+	Grüne Buschbohne
+	Fagiolino
+	Fabaceae
+	Apr–Aug (geschätzt)
+	–
+	Jun–Okt (geschätzt)
+	10 / 40 (geschätzt)
+	mittel
+	32
+	+1
+	Sommer
+	Klassiker für Minestrone und Pesto
+	Stangenbohne
+	Fagiolo rampicante
+	Fabaceae
+	Apr–Jun (geschätzt)
+	–
+	Jul–Okt (geschätzt)
+	15 / 80 (geschätzt)
+	mittel
+	32
+	+1
+	Sommer
+	Nutzt vertikale Höhe der Terrasse
+	Trockenbohne (z. B. Pigna / Badalucco)
+	Fagiolo bianco di Pigna
+	Fabaceae
+	Apr–Mai (geschätzt)
+	–
+	Aug–Sep (geschätzt)
+	15 / 50 (geschätzt)
+	mittel
+	32
+	0
+	Sommer
+	Traditionelle lokale Bohnensorten (unsicher für exakte Küstenwerte)
+	Saubohne
+	Fava
+	Fabaceae
+	Okt–Nov (geschätzt)
+	–
+	Mrz–Mai (geschätzt)
+	15–20 / 50 (geschätzt)
+	niedrig–mittel
+	26
+	-6
+	Winter
+	Schlüsselkultur über den Jahreswechsel; Stickstoffsammler
+	Erbse
+	Pisello
+	Fabaceae
+	Okt–Nov, Feb (geschätzt)
+	–
+	Mrz–Mai (geschätzt)
+	5–8 / 50 (geschätzt)
+	mittel
+	25
+	-5
+	Winter
+	Überwintert an der Küste problemlos
+	Kichererbse
+	Cece
+	Fabaceae
+	Feb–Mrz (geschätzt)
+	–
+	Jul–Aug (geschätzt)
+	10 / 40 (geschätzt)
+	niedrig
+	34
+	-3
+	Übergang
+	Basis für Farinata
+	Artischocke (z. B. Perinaldo)
+	Carciofo di Perinaldo
+	Asteraceae
+	– (Ableger)
+	Aug–Sep (geschätzt)
+	Nov–Mai (geschätzt)
+	80–100 / 100–120 (geschätzt)
+	mittel
+	30
+	-5
+	Winter
+	Mehrjährige Winterkultur; mehrtriebige Staude
+	Fenchel
+	Finocchio
+	Apiaceae
+	Jul–Sep (geschätzt)
+	Aug–Okt (geschätzt)
+	Okt–Apr (geschätzt)
+	25 / 45 (geschätzt)
+	mittel–hoch
+	28
+	-4
+	Winter
+	Schosst bei Sommerhitze; ideal über den Winter
+	Mangold
+	Bietola da costa
+	Amaranthaceae
+	Aug–Okt, Mrz (geschätzt)
+	Sep–Okt, Apr (geschätzt)
+	ganzjährig (geschätzt)
+	25–30 / 40 (geschätzt)
+	mittel
+	30
+	-5
+	ganzjährig
+	Kernzutat für Torta pasqualina und Preboggion
+	Spinat
+	Spinacio
+	Amaranthaceae
+	Sep–Nov, Feb (geschätzt)
+	–
+	Nov–Apr (geschätzt)
+	8–10 / 25–30 (geschätzt)
+	mittel
+	24
+	-8
+	Winter
+	Nur in der kühlen Jahreszeit sinnvoll
+	Schwarzkohl
+	Cavolo nero
+	Brassicaceae
+	Jul–Aug (geschätzt)
+	Aug–Sep (geschätzt)
+	Nov–Mrz (geschätzt)
+	50 / 60 (geschätzt)
+	mittel
+	26
+	-10
+	Winter
+	Frostfest, klassische Suppeneinlage
+	Wirsing / Weißkohl
+	Cavolo verza / cappuccio
+	Brassicaceae
+	Jul–Aug (geschätzt)
+	Aug–Sep (geschätzt)
+	Nov–Mrz (geschätzt)
+	50 / 60 (geschätzt)
+	mittel
+	26
+	-8
+	Winter
+	Wintergemüse für Minestrone
+	Blumenkohl
+	Cavolfiore
+	Brassicaceae
+	Jul–Aug (geschätzt)
+	Aug–Sep (geschätzt)
+	Nov–Mrz (geschätzt)
+	50 / 60 (geschätzt)
+	mittel–hoch
+	25
+	-5
+	Winter
+	Braucht gleichmäßige Herbstfeuchte
+	Brokkoli
+	Broccoli
+	Brassicaceae
+	Jul–Aug (geschätzt)
+	Aug–Sep (geschätzt)
+	Nov–Mrz (geschätzt)
+	45 / 60 (geschätzt)
+	mittel
+	26
+	-5
+	Winter
+	Zuverlässige Winterernte
+	Radieschen
+	Ravanello
+	Brassicaceae
+	Sep–Mai (geschätzt)
+	–
+	Okt–Mai (geschätzt)
+	4 / 15 (geschätzt)
+	mittel
+	24
+	-3
+	Winter/Frühjahr
+	Schnelle Lückenfüller-Kultur
+	Kopfsalat / Römersalat
+	Lattuga / Romana
+	Asteraceae
+	Sep–Apr (geschätzt)
+	Sep–Apr (geschätzt)
+	Okt–Mai (geschätzt)
+	25–30 / 30 (geschätzt)
+	mittel–hoch
+	25
+	-4
+	Winter/Frühjahr
+	Im Hochsommer kaum möglich (Schossen)
+	Zichorie / Radicchio
+	Cicoria / Radicchio
+	Asteraceae
+	Jul–Sep (geschätzt)
+	Aug–Okt (geschätzt)
+	Nov–Mrz (geschätzt)
+	20–25 / 35 (geschätzt)
+	niedrig–mittel
+	28
+	-6
+	Winter
+	Trockenheitsverträglicher als Kopfsalat
+	Rucola
+	Rucola
+	Brassicaceae
+	Sep–Mai (geschätzt)
+	–
+	Okt–Jun (geschätzt)
+	5 / 20 (geschätzt)
+	niedrig–mittel
+	26
+	-5
+	Winter/Übergang
+	Wächst leicht wild in Mauernähe
+	Knoblauch (z. B. Vessalico)
+	Aglio di Vessalico
+	Amaryllidaceae
+	–
+	Okt–Nov (geschätzt)
+	Jun–Jul (geschätzt)
+	10–12 / 25–30 (geschätzt)
+	niedrig
+	32
+	-12
+	Winter
+	Regionale Traditionskultur aus dem Imperiese
+	Zwiebel
+	Cipolla
+	Amaryllidaceae
+	Aug–Sep, Feb (geschätzt)
+	Okt–Nov, Mrz (geschätzt)
+	Mai–Aug (geschätzt)
+	10–12 / 25–30 (geschätzt)
+	niedrig–mittel
+	32
+	-8
+	Winter/Übergang
+	Gut lagerfähig für die Sommerküche
+	Lauch
+	Porro
+	Amaryllidaceae
+	Jan–Mrz, Jul (geschätzt)
+	Mrz–Mai, Sep (geschätzt)
+	Okt–Mrz (geschätzt)
+	15 / 35 (geschätzt)
+	mittel
+	28
+	-10
+	Winter
+	Stabil über milde Winter
+	Kartoffel
+	Patata
+	Solanaceae
+	–
+	Feb–Mrz, Aug (geschätzt)
+	Mai–Jul, Nov (geschätzt)
+	30 / 60 (geschätzt)
+	mittel
+	28
+	-1
+	Übergang
+	Frühjahrs- und teils Herbstanbau möglich
+	Möhre
+	Carota
+	Apiaceae
+	Sep–Nov, Feb–Apr (geschätzt)
+	–
+	Dez–Jun (geschätzt)
+	4 / 25 (geschätzt)
+	mittel
+	28
+	-5
+	Winter/Frühjahr
+	Braucht steinfreien, tiefgründigen Terrassenboden
+	Sellerie
+	Sedano
+	Apiaceae
+	Feb–Apr, Jul (geschätzt)
+	Apr–Mai, Aug (geschätzt)
+	Jul–Dez (geschätzt)
+	30 / 40 (geschätzt)
+	hoch
+	28
+	-3
+	Übergang
+	Basis für Soffritto und Minestrone
+	Petersilie
+	Prezzemolo
+	Apiaceae
+	Mrz–Mai, Aug–Sep (geschätzt)
+	–
+	ganzjährig (geschätzt)
+	10 / 25 (geschätzt)
+	mittel
+	28
+	-6
+	ganzjährig
+	Halbschatten im Sommer günstig
+	Rosmarin
+	Rosmarino
+	Lamiaceae
+	– (Steckling)
+	Mrz–Apr, Okt (geschätzt)
+	ganzjährig
+	60–80 / 100 (geschätzt)
+	niedrig
+	38
+	-10
+	mehrjährig
+	Steht oft an der sonnigen Trockenmauer
+	Salbei
+	Salvia
+	Lamiaceae
+	– (Steckling)
+	Mrz–Apr, Okt (geschätzt)
+	ganzjährig
+	50 / 70 (geschätzt)
+	niedrig
+	35
+	-10
+	mehrjährig
+	Typisch für trockene Ränder
+	Thymian
+	Timo
+	Lamiaceae
+	Mrz–Apr (geschätzt)
+	Mrz–Apr, Okt (geschätzt)
+	ganzjährig
+	25 / 30 (geschätzt)
+	niedrig
+	38
+	-12
+	mehrjährig
+	Extrem genügsam, zieht Bestäuber an
+	Majoran
+	Maggiorana
+	Lamiaceae
+	Mrz–Apr (geschätzt)
+	Apr–Mai (geschätzt)
+	Mai–Okt (geschätzt)
+	20 / 30 (geschätzt)
+	niedrig–mittel
+	34
+	-2
+	mehrjährig/einjährig
+	Unverzichtbar für Torta pasqualina und Füllungen
+	Kürbis
+	Zucca
+	Cucurbitaceae
+	Apr–Mai (geschätzt)
+	Mai (geschätzt)
+	Sep–Nov (geschätzt)
+	100 / 150 (geschätzt)
+	mittel
+	34
+	+2
+	Sommer/Herbst
+	Lagerfähig über den Winter
+	5. Obst- und Nutzbäume
+Für die Taggiasca-Olive und den Chinotto di Savona liegen detaillierte Sortendaten aus Baumschul- und Regionalquellen vor; Nespolo germanico, Fico napoletano, Kaki, Bionda genovese und Pernambucchi sind im ISPRA-Quaderno n. 14 als ligurische Obstkultur-Vielfalt belegt. Exakte Kältebedarf-Stunden und Hausgarten-Erträge (kg/Baum) sind in den Primärquellen nicht einheitlich ausgewiesen und entsprechend markiert.
+Deutsch
+	Italienisch
+	Immergrün
+	Blüte (Monate)
+	Kältebedarf (Std.)
+	Frostgrenze °C
+	Ernte (Monate)
+	Ertrag/Baum (kg)
+	Pflegearbeiten im Jahr
+	Olive (Taggiasca)
+	Olivo Taggiasca
+	ja
+	Mai–Jun (geschätzt)
+	ca. 200–400 (geschätzt)
+	-8 bis -10 (geschätzt)
+	Nov–Jan
+	15–40 (geschätzt; ca. 25 % Ölausbeute)
+	Schnitt nach Ernte, Netze auslegen, Bestäuber (Maurino, Pendolino), Kontrolle Olivenfliege
+	Zitrone
+	Limone
+	ja
+	fast ganzjährig (geschätzt)
+	0
+	-2 bis -4 (geschätzt)
+	ganzjährig (Schwerpunkt Winter/Frühjahr) (geschätzt)
+	20–50 (geschätzt)
+	Regelmäßiges Gießen im Sommer, Düngen Frühjahr–Sommer, Frostschutz bei Kälteeinbruch
+	Orange
+	Arancio (z. B. Bionda genovese)
+	ja
+	Apr–Mai (geschätzt)
+	0
+	-4 bis -6 (geschätzt)
+	Nov–Mrz (geschätzt)
+	25–60 (geschätzt)
+	Schnitt Frühjahr, Gießen im Sommer, Boden drainieren
+	Chinotto
+	Chinotto di Savona (Citrus myrtifolia)
+	ja
+	quattro stagioni (Hauptblüte Frühjahr)
+	0
+	bis -7 (geschützt)
+	Winter (grün für Kandieren, reif für Marmelade)
+	fehlt
+	Mulchen, Düngen Ende Winter bis Sommer, Umtopfen alle 2–3 Jahre
+	Feige
+	Fico (z. B. Fico napoletano)
+	nein
+	unsichtbar (Scheinfrucht)
+	ca. 100–300 (geschätzt)
+	-10 bis -12 (geschätzt)
+	Jun (Fioroni) / Aug–Sep (geschätzt)
+	20–50 (geschätzt)
+	Sparsamer Schnitt im Winter, Ernte vor Vögeln schützen
+	Kaki
+	Kaki / Caco
+	nein
+	Mai (geschätzt)
+	ca. 200–400 (geschätzt)
+	-12 bis -15 (geschätzt)
+	Okt–Nov (geschätzt)
+	25–60 (geschätzt)
+	Leichter Auslichtungsschnitt, trägt stabil
+	Mispel
+	Nespolo (japanisch / germanico)
+	ja (jap.) / nein (dt.)
+	Okt–Dez (jap.) (geschätzt)
+	gering (geschätzt)
+	-8 (jap.) (geschätzt)
+	Apr–Jun (jap.) (geschätzt)
+	10–30 (geschätzt)
+	Form- und Auslichtungsschnitt nach der Ernte
+	Pfirsich
+	Pesco
+	nein
+	Feb–Mrz (geschätzt)
+	ca. 300–600 (geschätzt)
+	-15 (Holz), -2 (Blüte) (geschätzt)
+	Ende Mai–Jul (Sortenband)
+	15–35 (geschätzt)
+	Winterschnitt, Ausdünnen im Frühjahr, Bewässern im Sommer
+	Weinrebe
+	Vite
+	nein
+	Mai–Jun (geschätzt)
+	ca. 100–300 (geschätzt)
+	-15 (Holz) (geschätzt)
+	Aug–Sep (geschätzt)
+	5–15 (geschätzt)
+	Rebschnitt im Winter, Laubarbeit an der Pergola, Lese im Spätsommer
+	Edelkastanie
+	Castagno
+	nein
+	Jun–Jul (geschätzt)
+	ca. 400–800 (geschätzt)
+	-20 (geschätzt)
+	Okt–Nov (geschätzt)
+	fehlt
+	Eher im kühleren Hinterland; Schnitt/Auslichtung, Laubpflege
+	Granatapfel
+	Melograno
+	nein
+	Mai–Jun (geschätzt)
+	ca. 100–200 (geschätzt)
+	-10 (geschätzt)
+	Sep–Nov (geschätzt)
+	10–25 (geschätzt)
+	Sehr trockenheitsresistent, leichter Schnitt
+	Mandarine
+	Mandarino
+	ja
+	Apr–Mai (geschätzt)
+	0
+	-4 bis -6 (geschätzt)
+	Nov–Jan (geschätzt)
+	20–40 (geschätzt)
+	Ähnliche Pflege wie Orange
+	6. Tiere
+Vögel im ligurischen Garten
+Laut der Check-list degli uccelli di Liguria sind in der Region insgesamt 410 Vogelarten nachgewiesen, davon 160 Brutvögel. Die folgende Auswahl für den Hausgarten stützt sich auf Artenlisten von LIPU und LIPU Genova.
+Deutsch
+	Italienisch
+	Lateinisch
+	Status in Ligurien
+	Nahrung im Garten
+	Nistplatz
+	Ruf / Lautbeschreibung
+	Amsel
+	Merlo
+	Turdus merula
+	Jahresvogel
+	Regenwürmer, Schnecken, Beeren, Feigen
+	Hecken, dichte Sträucher
+	Flötend-melancholisch; Warnruf hartes „tix-tix“
+	Kohlmeise
+	Cinciallegra
+	Parus major
+	Jahresvogel
+	Raupen, Läuse, Spinnen, Samen
+	Mauerhöhlen, Nistkästen
+	Zweitöniges „zi-bä, zi-bä“
+	Blaumeise
+	Cinciarella
+	Cyanistes caeruleus
+	Jahresvogel
+	Läuse, kleine Raupen
+	Höhlen in alten Oliven, Nistkästen
+	Helles Trillern „tzi-tzi-tirr“
+	Rotkehlchen
+	Pettirosso
+	Erithacus rubecula
+	Jahresvogel / Wintergast
+	Insekten, Larven, Beeren
+	Bodennah, Mauerfuß, Efeu
+	Perlender Gesang; Warnruf scharfes „tick“
+	Mönchsgrasmücke
+	Capinera
+	Sylvia atricapilla
+	Jahresvogel
+	Insekten, Feigen, Beeren
+	Gebüsch, Hecken
+	Kräftiges, klares Überschlags-Flöten
+	Mauersegler
+	Rondone comune
+	Apus apus
+	Sommergast (ab Apr)
+	Fluginsekten
+	Dachziegel, Gebäudespalten
+	Schrilles „sriii“ im Schwarmflug
+	Hausrotschwanz
+	Codirosso spazzacamino
+	Phoenicurus ochruros
+	Wintergast / Jahresvogel
+	Insekten, Spinnen
+	Mauerlöcher, Geräteschuppen
+	Kratzendes „tück-tück“ mit Knirschen
+	Singdrossel
+	Tordo bottaccio
+	Turdus philomelos
+	Wintergast / Durchzügler
+	Schnecken, Oliven, Beeren
+	Gebüsch (v. a. außerhalb der Küste)
+	Wiederholte klare Strophen
+	Bachstelze
+	Ballerina bianca
+	Motacilla alba
+	Jahresvogel
+	Fluginsekten, Larven
+	Mauerspalten, Dachvorsprünge
+	Frisches „zli-witt“
+	Gebirgsstelze
+	Ballerina gialla
+	Motacilla cinerea
+	Jahresvogel
+	Wasser-/Fluginsekten
+	Mauerhöhlen nahe vasche/Bächen
+	Helles, schneidendes „zizitt“
+	Mittelmeermöwe
+	Gabbiano reale zampegialle
+	Larus michahellis
+	Jahresvogel
+	Allesfresser (Abfall, Kleintiere)
+	Küstenfelsen, Hausdächer
+	Lautes, nasales „kjau-kjau“
+	Neuntöter
+	Averla piccola
+	Lanius collurio
+	Sommergast (ab Mai)
+	Großinsekten, Eidechsen
+	Dornensträucher
+	Heiseres „schräk“
+	Bergfink
+	Peppola
+	Fringilla montifringilla
+	Wintergast (Jan)
+	Samen
+	Brütet nicht in Ligurien
+	Quäkendes „kwäk“
+	Zwergohreule
+	Assiolo
+	Otus scops
+	Sommergast
+	Großinsekten (Zikaden, Heuschrecken)
+	Baumhöhlen (alte Oliven)
+	Gleichmäßiges „tjü … tjü“ in der Nacht
+	Wildtiere und Gartengäste
+Tier
+	Italienisch (Ligurisch)
+	Wann im Jahr
+	Wirkung im Garten
+	Wildschwein
+	Cinghiale
+	ganzjährig (v. a. nachts)
+	Starke Schäden an Beeten, Mauern und Ernte; in Ligurien großes Problem mit behördlichem Wildtiermanagement (Confagricoltura Liguria, CIA Savona) und Schutzzaun-Auflagen
+	Mauereidechse
+	Lucertola muraiola
+	ganzjährig an Sonnentagen (aktiv Mrz–Nov)
+	Großer Nutzen: frisst Insekten und Spinnen an der Trockenmauer
+	Gecko
+	Geco
+	Apr–Okt (dämmerungsaktiv)
+	Nutzen: fängt Mücken und Nachtfalter an der Hüttenwand
+	Igel
+	Riccio
+	Mrz–Nov (dämmerungs-/nachtaktiv)
+	Nutzen: frisst Schnecken, Käfer und Raupen
+	Fuchs
+	Volpe
+	ganzjährig (nachts)
+	Meist neutral bis nützlich (Mäusejäger), nascht gelegentlich Obst
+	Siebenschläfer
+	Ghiro
+	Apr–Okt
+	Schaden an Feigen, Kaki und Trauben
+	Singzikade
+	Cicala
+	Jun–Sep (heißeste Tageszeit)
+	Prägender Sommerklang; kein relevanter Schaden im Hausgarten
+	Glühwürmchen
+	Lucciola
+	Mai–Jul (abends)
+	Indikator für gesunde, wenig beleuchtete Gärten
+	Wichtigste Schädlinge und Nützlinge im Orto
+Art / Gruppe
+	Italienisch
+	Befalls-/Aktivitätszeit
+	Wirkung
+	Gegenmittel / Förderung im Hausgarten
+	Olivenfliege
+	Mosca dell'olivo (Bactrocera oleae)
+	Jul–Okt (geschätzt)
+	Wichtigster Olivenschädling; kurative Bekämpfungsschwelle meist 4–10 % aktiver Befall
+	Nahrungs-/Lockstofffallen, Kaolin-Belag (unsicher), frühe Ernte, Netzhygiene
+	Tomatenminiermotte
+	Tuta absoluta
+	Mai–Okt (geschätzt)
+	Zerstört Tomatenblätter und -früchte; Schwerpunkt der Beratung u. a. in Albenga
+	Pheromonfallen, Insektenschutznetze, Bacillus thuringiensis, befallene Triebe entfernen
+	Mittelmeerfruchtfliege
+	Mosca della frutta
+	Jun–Nov (geschätzt)
+	Befällt Pfirsich, Feige, Kaki, Zitrus
+	Lockfallen, abgefallene Früchte konsequent aufsammeln
+	Schnecken
+	Chiocciole / Limacce
+	Okt–Mai (bei Regen)
+	Fraßschäden an Salaten, Mangold, Jungpflanzen
+	Igel fördern, abendliches Absammeln, Schutzkragen
+	Blattläuse
+	Afidi
+	Mrz–Jun, Sep–Okt
+	Saugschäden an jungen Trieben
+	Marienkäfer, Florfliegen, Meisen fördern; Schmierseifenlösung
+	Weiße Fliege
+	Mosca bianca
+	Jun–Okt
+	Saugt an Tomaten und Zitrus, Rußtau
+	Gelbtafeln, Durchlüftung
+	Schildläuse
+	Cocciniglie
+	ganzjährig (v. a. Zitrus/Olive)
+	Schwächen Zitrus und Oliven
+	Auslichtungsschnitt, Paraffin-/Weißöl im Winter
+	Marienkäfer & Schwebfliegen
+	Coccinelle / Sirfidi
+	Apr–Okt
+	Zentrale Blattlaus-Nützlinge
+	Blühende Kräuter (Thymian, Rosmarin, Fenchelblüte) stehen lassen
+	Wildbienen / Hummeln
+	Api selvatiche / Bombi
+	Feb–Okt
+	Bestäubung von Saubohnen, Zucchini, Obstbäumen
+	Offene Mauerritzen und blühende Kräuterinseln
+	Haustiere und beliebte Namen
+Typische Hausgarten-Begleiter in Italien sind neben Mischlingshunden vor allem Jagd- und Begleithunde (z. B. Segugio italiano, Lagotto, Volpino italiano — in den Quellen ist Segugio italiano explizit in den Rasselisten vertreten) sowie Freigängerkatzen.
+Nach aktuellen italienischen Rankings (Rover 2026 via CallMyPaw, Rover-Trendbericht, Tractive, Pawshake) führt in Ligurien regional der Hundename Lucky die Spitze an:
+* 10 beliebte Hundenamen (Italien/Ligurien): Lucky (Spitzenreiter in Ligurien), Luna, Mia, Kira, Leo, Zoe, Lola, Maya, Jack, Argo.
+* 10 beliebte Katzennamen (Italien, Rover 2026): Luna, Mia, Simba, Romeo, Leo, Nala, Pepe, Nina, Coco, Maya. Trendnamen mit regionalem Charme: Pesto, Oliva, Moka, Oreste, Peppino.
+Besuchstiere fürs Spiel
+Regelmäßig zu Besuch kommen könnten: Nachbarskatze (gatta del vicino), Mauereidechse, Gecko, Igel, Amsel, Rotkehlchen und gelegentlich ein neugieriger Fuchs (oder als Ereignis ein Wildschwein am Zaun). 8 passende Namen für Besuchstiere: Pesto, Oliva, Moka, Peppino, Oreste, Tigra, Briciola, Romeo.
+7. Gartenjahr
+Jahreskalender (Januar–Dezember)
+Monat
+	Typische Gartenarbeiten
+	Feste & Bräuche (Datum)
+	Jan
+	Abschluss der Taggiasca-Olivenernte; Wintergemüse (Kohl, Fenchel, Artischocke) ernten; Obstbaum- und Rebschnitt
+	Epifania (6. Jan); Patronatsfeste nach Gemeinde
+	Feb
+	Letzter Schnitt an Oliven und Reben; Zitrus/Chinotto bei Bedarf düngen und umtopfen; Frühkartoffeln und Erbsen stecken
+	Karneval (Carnevale), Candelora (2. Feb)
+	Mrz
+	Beete lockern, Mauern nach Winterregen kontrollieren; Tomaten, Paprika, Basilikum vorziehen
+	San Giuseppe (19. Mrz), Pasqua (variabel, Torta pasqualina)
+	Apr
+	Auspflanzen von Sommerkulturen nach den letzten kühlen Nächten; Artischocken und Saubohnen ernten
+	Festa della Liberazione (25. Apr)
+	Mai
+	Stangen für Trompetenzucchini und Bohnen aufstellen; Basilikum im Freiland säen; Unkraut mulchen
+	Festa dei Lavoratori (1. Mai)
+	Jun
+	Sommerhitze beginnt: abends wässern, Schattierung richten; Knoblauch (Aglio di Vessalico) und erste Tomaten ernten
+	San Giovanni Battista (24. Jun, Stadtpatron Genua)
+	Jul
+	Wassersparen (Zisterne managen); regelmäßige Ernte von Tomaten, Zucchini, Basilikum; Olivenfliege beobachten
+	Festa di N.S. del Carmine / lokale sagre
+	Aug
+	Hochsommerpflege, nur morgens/abends gießen; Aussaat von Herbst-/Winterkulturen (Kohl, Fenchel, Mangold) im Halbschatten
+	Ferragosto (15. Aug)
+	Sep
+	Weinlese; Starkregen-Vorsorge (Abflüsse/Zisternen prüfen); Herbstpflanzung von Salaten, Kohl, Artischocken
+	Herbstbeginn, Ende der Sommersaison
+	Okt
+	Aussaat von Saubohnen und Erbsen; Knoblauch stecken; bei allerta meteo Netze/Gefäße sichern
+	Kaki- und Kastanienernte
+	Nov
+	Olivennetze auslegen, Start der Taggiasca-Ernte; Wintergemüse ernten; Frostschutz für Topfzitrus prüfen
+	Ognissanti (1. Nov)
+	Dez
+	Hauptphase der Olivenernte; Chinotto- und Zitronenernte; Gartengeräte pflegen
+	Immacolata (8. Dez), Natale (25. Dez)
+	15 Bauernregeln (proverbi) aus Ligurien und Italien
+1. Nivure a beretìn, u ciêuve da a seira au matìn (Bordighera) — „Mützchen-Wolken: Es regnet vom Abend bis zum Morgen.“ (Kleinfleckige Bewölkung kündigt Niederschlag an).
+2. Nivure da a Franza, ciêuve in abundanza (Sanremo) — „Wolken aus Frankreich: Es regnet im Überfluss.“ (Atlantische Fronten aus Westen bringen viel Regen).
+3. Russu de séa bun tempu se spéa, russu de matìn, aigua e ventu pu camìn (Taggia) — „Abendrot lässt gutes Wetter hoffen, Morgenrot bringt Wasser und Wind auf den Weg.“.
+4. Nivure faite a pan, se u nu ciêuve ancöi u ciêuve dumàn (Dolceacqua) — „Wolken wie Brotlaibe: Regnet es heute nicht, regnet es morgen.“.
+5. Nivure faite a cü, se u nu ciêuve ancöi u nu ciêuve ciù (Ventimiglia) — „Runde Schichtwolken: Regnet es heute nicht, regnet es nicht mehr.“.
+6. Candu ciêuve e splende u su, sun e bàzure che fan l'amù (Triora) — „Wenn es regnet und die Sonne scheint, machen die Hexen Liebe.“.
+7. Quando e nuvie van a-o-ma, piggia a sappa e vanni a cavà; quando e nuvie van a-o bosco, piggia o cabbàn e mettitelo addosso (Genua) — „Ziehen die Wolken zum Meer, nimm die Hacke; ziehen sie zum Wald, nimm den Mantel.“ (Nordwind vom Berg bringt Klärung, Südwind vom Meer Regen).
+8. Nuvia rossa, o che ciêuve o che boffa (Genua) — „Rote Wolke: Entweder regnet es oder es stürmt.“.
+9. Se ceuve in to sò e oive cazzan sensa baston (Ligurien) — „Regnet es bei Sonnenschein, fallen die Oliven ohne Stock.“.
+10. Lascia andò l'âegua in zù e u ventu in sciù (Ligurien) — „Lass das Wasser nach unten und den Wind nach oben gehen.“ (Nimm Natur und Dinge, wie sie kommen).
+11. L'ægua menûa a l'inganna o villan, pä ch'a no bagne e a ghe passa o gabban (Genua) — „Feiner Nieselregen täuscht den Bauern: Es scheint nicht zu nässen, und doch geht er durch den Mantel.“.
+12. Se l'é néigro a-a tramontann-a, preparite a-a boriann-a (Ligurien) — „Ist der Himmel im Norden (Tramontana) schwarz, rüste dich für den Sturm.“.
+13. Febbraio corto e amaro (Italienisch) — „Februar kurz und bitter.“ (Spätfröste trotz erster warmer Tage möglich).
+14. Marzo asciutto, aprile bagnato: beato il contadino che ha seminato (Italienisch) — „Trockener März, nasser April: Glücklich der Bauer, der gesät hat.“.
+15. Pioggia di giugno, pioggia d'oro (Italienisch) — „Juniregen ist Goldregen.“ (Legt die Wasserbasis für den Sommer).
+8. Klang
+Da für die Geräuschkulisse keine akustischen Primärstudien nötig sind, beschreibt die Tabelle typische Alltags- und Naturklänge eines ligurischen Küstengartens für das Sounddesign (alle Zuordnungen gestalterische Erfahrungswerte).
+Geräusch
+	Monate
+	Tageszeit
+	Klangbeschreibung
+	Singzikaden (cicale)
+	Jun–Sep
+	spärer Vormittag bis später Nachmittag
+	Rhythmisches, metallisches Sirren, das mit der Hitze lauter wird
+	Grillen (grilli)
+	Mai–Okt
+	Dämmerung und Nacht
+	Gleichmäßiges, warmes Zirpen aus den Trockenmauern
+	Mittelmeermöwen
+	ganzjährig
+	tagsüber (v. a. morgens)
+	Fernes, hallendes „kjau-kjau“ über den Dächern
+	Vögel (Amsel, Rotkehlchen, Meisen)
+	ganzjährig (v. a. Feb–Jun)
+	Morgengrauen und Abend
+	Weiches Flöten, feines Gezwitscher zwischen den Oliven
+	Mauersegler (rondoni)
+	Apr–Aug
+	früher Morgen, später Nachmittag
+	Rasches, hohes „sriii“-Schwirren in der Luft
+	Meeresbrandung
+	ganzjährig (lauter bei Libeccio)
+	durchgehend
+	Dumpfes, entferntes Rauschen aus der Tiefe
+	Wind (Tramontana / Libeccio)
+	v. a. Okt–Apr
+	wechselnd
+	Rascheln der harten Olivenblätter, Klappern der Fensterläden
+	Kirchenglocken
+	ganzjährig
+	volle Stunde, Angelus (morgens/mittags/abends)
+	Metallischer Klang, der über die Terrassen trägt
+	Vespa & Piaggio Ape
+	ganzjährig
+	tagsüber
+	Charakteristisches Knattern den steilen Fahrweg hinauf
+	Nachbarn
+	ganzjährig
+	Vormittag und später Nachmittag
+	Kurze Zurufe auf Italienisch/Ligurisch, Hundegebell, Gießkannenklappern
+	9. Küche
+Neun klassische Gerichte und Vorräte, die unmittelbar aus den Kulturen und Bäumen der Abschnitte 4 und 5 entstehen:
+1. Pesto alla genovese: Klassisch im Marmormörser mit Holzstößel aus Basilico Genovese DOP, Knoblauch, Pinienkernen, Taggiasca-Olivenöl sowie je halb Pecorino und Parmigiano gerieben. Saison: Juni–September.
+2. Minestrone alla genovese: Kräftige Gemüsesuppe aus Bohnen, Zucchini, Tomaten, Kartoffeln, Kohl, Mangold, Sellerie und einem Löffel Pesto zum Schluss. Saison: ganzjährig (Sommer- und Wintervariante).
+3. Torta pasqualina: Herzhafte Ostertorte mit dünnen Teigschichten, Mangold (oder Artischocken), Majoran, Eiern und Käse. Saison: Frühjahr (Ostern).
+4. Farinata: Im Holzofen gebackener, knusprig-dünner Fladen aus Kichererbsenmehl, Wasser, Salz und reichlich Olivenöl. Saison: Herbst–Frühjahr.
+5. Sardenaira: Flacher Hefeteig aus dem Westen (Sanremo/Imperia) mit Tomaten, Knoblauch, Kapern, Oliven, Oregano und Basilikum. Saison: ganzjährig.
+6. Preboggion: Traditionelle Wild- und Gartenkräutermischung (u. a. mit Mangold/Zichorie) als Füllung für Ravioli oder Pansoti. Saison: Winter–Frühjahr.
+7. Eingelegte Taggiasca-Oliven: Aus den kleinen, im Spätherbst und Winter geernteten Oliven in Salzlake oder nativem Öl eingelegt. Saison: Winter (Vorrat fürs ganze Jahr).
+8. Chinotti allo sciroppo / canditi: Kleine, herb-aromatische Früchte des Chinotto di Savona (grün geerntet zum Kandieren/Einlegen, reif für Marmelade und Likör). Saison: Winter (Vorrat).
+9. Limoncello: Duftender Zitronenlikör aus der Schale unbehandelter Küstenzitronen, Alkohol und Zucker. Saison: Winter–Frühjahr (Zitronenernte).
+10. Kleidung
+Traditionelle und moderne Gartenkleidung in Ligurien ist klar auf Hitze im Sommer, Wind im Winter und die Arbeit auf steinigen Terrassen abgestimmt (gestalterische Beschreibung für das Charakterdesign):
+* Strohhut (cappello di paglia): Breite Krempe, helles Naturstroh, teils mit dunklem Baumwollband; unverzichtbar gegen die Mittagssonne.
+* Leinen- oder Baumwollhemd: Locker geschnitten, hochkrempelbare Ärmel, in Weiß, verwaschenem Blau, Ocker oder Olivgrün.
+* Schürze (grembiule): Dunkelblau, gestreift oder erdfarben mit großer Vordertasche für Schere, Bast und Samenpäckchen.
+* Arbeitshose: Robuste Baumwoll- oder Leinenhose, im Sommer oft bis unter das Knie gekrempelt.
+* Schuhe: Festes Profil gegen rutschigen Schiefer und unebene Steinwege; traditionell feste Lederschuhe oder Gummistiefel bei Herbstregen, im Sommer oft einfache geschlossene Segeltuchschuhe.
+* Arbeitshandschuhe: Leder oder beschichtetes Gewebe für den Oliven- und Rosenschnitt sowie zum Ausbessern der Trockenmauern.
+* Wetterschutz: Für Herbstregen (allerta meteo) eine schlichte dunkelgrüne oder gelbe Regenjacke; im Winter eine leichte Wollweste oder Strickjacke über dem Hemd.
+11. Bildsprache
+Licht und Farben im Jahresverlauf
+* Januar: Klares, tiefes Winterlicht bei trockenem Nordwind (Tramontana); stahlblauer Himmel, tiefblaues Meer, silbrig-grüne Olivenhänge, warme ocker- und rosafarbene Putzhäuser als starker Kontrast zu den grauen Trockenmauern.
+* April: Frisches, feuchtes Frühlingslicht; helles Grün der jungen Triebe und Wiesen, leuchtende Zitronen und Orangen im dunklen Laub, sanfter Dunst über dem Horizont am Morgen.
+* Juli: Grelles, steiles Zenitlicht mit harten Schatten unter der Pergola; ausgeblichene Gräser, staubige Steine, silbrige Oliven, milchig-türkisfarbener Dunst mittags über dem Meer, warmes Goldlicht erst kurz vor Sonnenuntergang.
+* Oktober: Weiches, wechselhaftes Licht; dramatische dunkle Gewitterwolken über dem Küstenbogen, tiefes Olivgrün nach dem ersten Regen, nass glänzende Schiefer- und Bruchsteinmauern, warmes Bernsteinlicht nach abziehenden Fronten.
+Regionale Kunsttraditionen als Stilreferenz
+* Keramik aus Albisola: Kräftige Blau-, Ocker- und Weißglasuren sowie florale und geometrische Ornamente (u. a. im Museo della Ceramica in Savona/Albisola).
+* Bemalte Fassaden (trompe-l'œil) und Fresken: Typisch ligurische Illusionsmalerei auf Hauswänden mit gemalten Fensterläden, Zierrahmen und Pflanzenmotiven (Hintergrund u. a. in kunsthistorischen Dokumentationen zu Fresken und trompe-l'œil).
+* Maritime Votivbilder (ex-voto): Naiv-liebevolle, flächig gemalte Tafeln in ligurischen Wallfahrtskirchen, die Wetter, Meer und Schutzmotive in klarer Bildsprache zeigen (Kontext u. a. in regionalen Kulturberichten zu Ex voto).
+12. Alltagssprache für Sprechblasen
+Dreißig kurze Sätze (jeweils maximal 8 Wörter) für Selbstgespräche oder die Ansprache von Haustieren — natürlich, warmherzig und mit fünf typisch ligurischen Ausdrücken (mit lig. markiert):
+#
+	Italienisch / Ligurisch
+	Deutsche Übersetzung
+	Situation im Spiel
+	1
+	Che caldo oggi, santa pazienza!
+	Was für eine Hitze heute, du meine Güte!
+	Hochsommermittag
+	2
+	Dai, bevi un po', piccola.
+	Komm, trink ein bisschen, Kleine.
+	Gießen am Abend
+	3
+	La cisterna è quasi vuota…
+	Die Zisterne ist fast leer…
+	Lange Trockenheit
+	4
+	Finalmente due gocce d'acqua!
+	Endlich zwei Tropfen Wasser!
+	Erster Herbstregen
+	5
+	Belìn, che vento oggi! (lig.)
+	Mensch, was für ein Wind heute!
+	Starker Libeccio / Tramontana
+	6
+	Oggi niente orto, allerta arancione.
+	Heute kein Garten, orange Unwetterwarnung.
+	Allerta meteo
+	7
+	Ho rimesso su quella pietra.
+	Ich habe den Stein wieder eingesetzt.
+	Trockenmauer flicken
+	8
+	Guarda che bei pomodori!
+	Schau dir diese schönen Tomaten an!
+	Ernte im Juli
+	9
+	Un altro mazzetto di basilico fresco.
+	Noch ein Sträußchen frisches Basilikum.
+	Ernte fürs Pesto
+	10
+	Le fave sono già alte!
+	Die Saubohnen sind schon hoch!
+	Milder Februar/März
+	11
+	Stasera si fa il minestrone.
+	Heute Abend gibt es Minestrone.
+	Frische Gemüseernte
+	12
+	Ciao bella, sempre al sole?
+	Hallo Hübsche, immer in der Sonne?
+	Zur Eidechse auf der Mauer
+	13
+	Ehi, niente unghie sul muro!
+	Hey, keine Krallen an der Mauer!
+	Zur Nachbarskatze
+	14
+	Bravo Lucky, sta' fermo lì.
+	Braver Lucky, bleib dort sitzen.
+	Zum Hund bei der Arbeit
+	15
+	Chi ha mangiato i miei fichi?
+	Wer hat meine Feigen gegessen?
+	Nach Vogel- oder Siebenschläferbesuch
+	16
+	Di nuovo quelle maledette lumache…
+	Schon wieder diese verdammten Schnecken…
+	Feuchter Morgen
+	17
+	Per fortuna non è passato il cinghiale.
+	Zum Glück war das Wildschwein nicht da.
+	Morgenrundgang am Zaun
+	18
+	Meno male, c'è un po' d'ombra.
+	Gott sei Dank, ein bisschen Schatten.
+	Pause unter der Pergola
+	19
+	L'ægua menûa a bagna, eh! (lig.)
+	Feiner Niesel macht doch nass, oder!
+	Leichter Regen im November
+	20
+	Tempo di stendere le reti.
+	Zeit, die Netze auszubreiten.
+	November, vor der Olivenernte
+	21
+	E oive son bone! (lig.)
+	Die Oliven sind gut!
+	Prüfen der Taggiasca-Reife
+	22
+	Un profumo di limone incredibile.
+	Ein unglaublicher Zitronenduft.
+	Vorbeigehen am Zitrusbaum
+	23
+	Piano piano, senza fretta.
+	Schön langsam, ohne Eile.
+	Entspanntes Arbeiten
+	24
+	Che pace questa sera.
+	Was für ein Frieden heute Abend.
+	Sonnenuntergang über dem Meer
+	25
+	U sô u scàlda ancöi. (lig.)
+	Die Sonne wärmt heute.
+	Klarer Januartag
+	26
+	Stasera pesto fatto a mano!
+	Heute Abend handgemachtes Pesto!
+	Große Basilikumernte
+	27
+	Ciao, Zena! (lig.) — no, basta un caffè.
+	Grüße nach Genua — nein, ein Kaffee reicht.
+	Kleine Arbeitspause
+	28
+	Meglio seminare adesso che fa fresco.
+	Besser jetzt säen, wo es kühl ist.
+	Herbst-Aussaat
+	29
+	Il cielo è rosso, bel tempo domani.
+	Der Himmel ist rot, morgen schönes Wetter.
+	Abendblick nach Westen
+	30
+	Basta per oggi, ci vediamo domani.
+	Genug für heute, bis morgen.
+	Feierabend im Garten
+	13. Offene Punkte
+Trotz gezielter Recherche blieben folgende Punkte unvollständig oder nicht aus ligurischen Primärquellen belegbar und sollten vor der finalen Parametrisierung im Spiel gegengeprüft werden:
+* Vollständige Monatsreihen 1991–2020: Für Imperia, Genua-Sestri Ponente und La Spezia lagen keine frei abrufbaren vollständigen Monatstabellen für die Normalperiode 1991–2020 vor; ersatzweise wurden die Reihen 1961–1990 bzw. 1971–2000 verwendet. Eine Anfrage direkt bei ARPAL oder Aeronautica Militare (dati.meteo@aeronautica.difesa.it) kann diese Lücke schließen.
+* Fehlende Klimaparameter: Für Imperia und La Spezia fehlen in den genutzten Stationstabellen die Werte für Frosttage und relative Luftfeuchte; für La Spezia fehlen zusätzlich die Sonnenstunden/Tag. Zudem ist dort der exakte Schwellenwert (≥1 mm) für Regentage nicht ausgewiesen.
+* Konkreter Sommer-Wasserbedarf (l/m²): Es fand sich kein offizieller ligurischer Richtwert für den täglichen Wasserverbrauch privater Terrassengärten (orto) im Hochsommer; die Berechnungsmethodik über Dachfläche und Abflussbeiwert ist jedoch belegt.
+* Typische Terrassenmaße: Die genauen statistischen Durchschnittswerte für Breite/Länge von fasce und Wandstärken von muri a secco aus dem Handbuch des Parco delle Cinque Terre waren als Volltext nicht abrufbar.
+* Agronomische Detailwerte: Exakte Reihenabstände, Hitze-/Frostgrenzen der meisten der 40 Hausgartenkulturen (außer Basilico Genovese DOP) sowie exakte Kältebedarf-Stunden und Hausgarten-Erträge (kg/Baum) für die Obstbäume stammen nicht aus den abgerufenen ligurischen Primärdaten und sind daher klar als (geschätzt) oder fehlt markiert.
+* Spezifische Hunderassen-Statistik Ligurien: Während die Top-Namen für Italien und der regionale Spitzenreiter für Ligurien (Lucky) gut belegt sind, fehlte eine regionale Häufigkeitsverteilung einzelner Hunderassen (z. B. Volpino italiano vs. Lagotto) für Ligurien.
+Quellenangaben
+1. Sentiero 531 (SP), https://sentieri-digitali.info/531_laspezia/ 2. Da levante a ponente, in Liguria ritorna l'antica e preziosa arte dei, https://www.italiachecambia.org/2022/06/levante-ponente-muri-a-secco/ 3. Oliva Taggiasca - Metodo di coltivazione e frangitura, https://davideguidoranzo.it/extravirgin-olive-oil-taggiasca/cultivation 4. Stazione meteorologica di Sanremo - Wikipedia, https://it.wikipedia.org/wiki/Stazione_meteorologica_di_Sanremo 5. Stazione meteorologica di Imperia - Wikipedia, https://it.wikipedia.org/wiki/Stazione_meteorologica_di_Imperia 6. Estate 2026, a Genova quasi 90 notti tropicali e 60 “più che tropicali”, https://www.arpal.liguria.it/home-page/notizie-tematiche/item/estate-2026-a-genova-quasi-90-notti-tropicali-e-60-piu-che-tropicali.html 7. Dimensionamento Cisterna Acqua Piovana: La Guida per l, https://www.agroittiotecnica.it/come-dimensionare-la-cisterna-di-recupero-piovana-e-garantire-l-acqua-al-tuo-giardino-per-tutta-l-estate/ 8. Raccogliere l'acqua piovana - Forum di Giardinaggio.it, https://forum.giardinaggio.it/threads/raccogliere-lacqua-piovana.36834/ 9. Chiuso l'autunno meteorologico: stagione da record per caldo, https://www.primocanale.it/articoli-meteo/74412-record-allerte-autunno-liguria.html 10. Il mese di Ottobre - Arpal Liguria, https://www.arpal.liguria.it/contenuti_statici/pubblicazioni/rapporti_mensili/2021/202110_ottobre_meteo.pdf 11. AllertaLiguria - Homepage - Regione Liguria, https://allertaliguria.regione.liguria.it/ 12. Allerta meteo, le foto dei danni del maltempo oggi in Liguria, https://tg24.sky.it/cronaca/2026/08/20/allerta-meteo-oggi-maltempo-danni 13. Liguria nella morsa della siccità. Scatta il razionamento dell'acqua, https://www.ilsecoloxix.it/liguria/news/siccita-liguria-razionamento-acqua-ogw6qqc4/ 14. Disciplina Paesistica - Portale Istanze Online, https://moneglia.istanze-online.it/doc/disciplina_paesistica.pdf 15. Danni Cinghiali, petizione popolare: \"Cassette vuote? Si, rischio, https://ciasavona.it/blog/post/270198/danni-cinghiali-petizione-popolare-cassette-vuote-si-rischio-concreto-per-lagroalimentare 16. Stazione meteorologica della Spezia - Wikipedia, https://it.wikipedia.org/wiki/Stazione_meteorologica_della_Spezia 17. I normali climatici 1991-2020 di temperatura e precipitazione ... - Ispra, https://www.isprambiente.gov.it/files2022/pubblicazioni/stato-ambiente/i-normali-climatici-1991-2020-di-temperatura-e-precipitazione-in-italia_19082022.pdf 18. I normali climatici 1991-2020 di temperatura e precipitazione in Italia, https://www.snpambiente.it/notizie/snpa/ispra/i-normali-climatici-1991-2020-di-temperatura-e-precipitazione-in-italia/ 19. Gli indicatori del clima in Italia - Ispra, https://www.isprambiente.gov.it/it/pubblicazioni/stato-dellambiente/rapporto_clima_2020-1.pdf 20. atlante climatico della liguria, https://www.arpal.liguria.it/contenuti_statici/clima/atlante/Atlante_climatico_della_Liguria.pdf 21. L'abbraccio fra libeccio, scirocco e tramontana, Arpal spiega "perché, https://telenord.it/l-abbraccio-fra-libeccio-scirocco-e-tramontana-arpal-spiega-perche-e-cosi-difficile-prevedere-il-meteo-della-liguria-93451 22. Furia del maltempo: la prima mappa dei danni all'agricoltura ligure, https://www.sanremonews.it/2018/10/30/leggi-notizia/argomenti/altre-notizie/articolo/furia-del-maltempo-la-prima-mappa-dei-danni-allagricoltura-ligure-coldiretti-liguria-chiede-l.html 23. Dall'archivio storico di Primocanale, 2018: Liguria sconvolta dalla, https://www.primocanale.it/attualit%C3%A0/16531-dall-archivio-storico-di-primocanale-2018-liguria-sconvolta-dalla-mareggiata.html 24. Ocdpc n. 1091 del 22 luglio 2024 - Protezione Civile, https://www.protezionecivile.gov.it/it/normativa/ocdpc-n-1091-del-22-luglio-2024/ 25. Ocdpc n. 1.057 del 15 gennaio 2024 - Superamento criticità deficit, https://www.protezionecivile.gov.it/it/normativa/ocdpc-n-1057-del-15-gennaio-2024-superamento-criticita-deficit-idrico-regione-liguria/ 26. Siccità, acqua già razionata in nove comuni liguri: estate di vera, https://www.ivg.it/2022/06/siccita-acqua-gia-razionata-in-nove-comuni-liguri-con-lestate-sara-vera-emergenza/ 27. 340, https://imperia-api.municipiumapp.it/s3/3342/allegati/ordinanze/ordinanza_340_.pdf 28. Chinotto di Savona: come coltivarlo in vaso e usare i frutti - Gardenia, https://gardenia.cairoeditore.it/piante-e-fiori/chinotto-di-savona-come-coltivarlo-in-vaso/ 29. Basilico Genovese DOP - www.basilicogenovese.it sito ufficiale del, https://www.basilicogenovese.it/ 30. Basilico Genovese - Wikipedia, https://it.wikipedia.org/wiki/Basilico_Genovese 31. Basilico Genovese DOP - Qualigeo, https://www.qualigeo.eu/prodotto-qualigeo/basilico-genovese-dop/ 32. Basilico Genovese: Storia, Informazioni, Curiosità - WFC, https://webfoodculture.com/basilico-genovese-storia-informazioni-curiosita/ 33. Olivo Taggiasca - Maioli Frutti Antichi, https://www.maiolifruttiantichi.it/olivo-taggiasca 34. Chinotto di Savona (Citrus myrtifolia) - Agrumi Lenzi, https://agrumilenzi.it/citrus/chinotti-citrus-prodotti/chinotto-di-savona-citrus-myrtifolia/ 35. Chinotto: pianta, frutto e coltivazione in vaso e in piena terra - Agrimag, https://www.agrimag.it/chinotto-frutto/ 36. Chinotto di Savona - La Mia Liguria, https://lamialiguria.it/en/sapori/chinotto-di-savona/ 37. FRUTTI DIMENTICATI E BIODIVERSITÀ RECUPERATA - Ispra, https://www.isprambiente.gov.it/files2020/pubblicazioni/quaderni/quaderno-ispra-n-14-umbria-liguria-bassa-risoluzione.pdf 38. Check-list degli uccelli di Liguria, https://sisn.pagepress.org/index.php/rio/article/download/77/71/ 39. La Specie del Mese - Recupero Uccelli Feriti | Lipu Cagliari, https://www.lipugenova.org/it/pages-255/la-specie-del-mese 40. Conoscerli, proteggerli | Lipu ODV, https://www.lipu.it/uccelli/conoscerli-proteggerli 41. Uccelli nidificanti in Italia - Wikipedia, https://it.wikipedia.org/wiki/Uccelli_nidificanti_in_Italia 42. I 100 nomi di cani più popolari in Italia e nel mondo - Tractive, https://tractive.com/blog/it/da-non-perdere/nomi-di-cani-piu-popolari 43. I nomi più di tendenza per cani e gatti nel 2026 - Rover.com, https://www.rover.com/it/blog/i-nomi-piu-di-tendenza-per-cani-e-gatti/ 44. Nome più diffuso tra i gatti in Italia: Luna | CallMyPaw, https://callmypaw.com/it/guide/nomi-cani-gatti-piu-usati 45. Nomi per cani più popolari in Italia | Pawshake Blog, https://www.pawshake.it/blog/nomi-cani-piu-popolari-italia 46. Cani e gatti: ecco i nomi più amati nel mondo! - FocusJunior.it, https://www.focusjunior.it/news/news-e-curiosita/curiosita/cani-e-gatti-ecco-i-nomi-piu-amati-nel-mondo/ 47. Quali sono i nomi di cani più scelti in Italia nel 2024?, https://www.my-personaltrainer.it/mypet/quali-sono-i-nomi-di-cani-piu-scelti-in-italia-nel-2024.html 48. Pill 3 NUVOLE E PROVERBI Piero Anfossi - PRO NATURA GENOVA, https://www.pronaturagenova.it/wp-content/uploads/2020/07/Pill3_Nuvole_e_proverbi.pdf 49. Proverbi Genovesi sul Meteo - Il Tigullio, https://iltigullio.com/proverbi-genovesi-sul-meteo/ 50. Proverbi in dialetto della sezione Liguria - Dialettando.com, https://m.dialettando.com/proverbi/dialetto/?saltarec=80&cerca=&regione=Liguria 51. Rivista Ligure di Meteorologia 59 - NUVOLE NEL FOLKLORE, https://www.nimbus.it/liguria/rlm59/folklore.htm 52. Proverbi e detti di giardinaggio della tradizione italiana - Co zasadit?, https://cozasadit.cz/it/proverbi 53. Basilico genovese Dop | Prodotti Tipici - Sapori, https://www.saporie.com/prodotti-tipici/frutta-e-verdura/basilico-genovese-dop 54. PROVERBI GENOVESI 2 - Provèrbi Zeneixi - Il sito di Paolino, https://paolin.altervista.org/cult_tradiz/proverbi2.html 55. Chinotto di Savona - Agriligurianet, https://www.agriligurianet.it/en/vetrina/prodotti-e-produzioni/frutta-ortaggi-e-piante-aromatiche/prodotti-tipici-frutta-orto/item/191-chinotto-di-savona.html 56. Nel tempo del Déco. Albisola 1925 - Mostra - Savona - Arte.it, https://www.arte.it/calendario-arte/savona/mostra-nel-tempo-del-d%C3%A9co-albisola-1925-102463 57. Sistema Museale del Lago di Bolsena - Simulabo, https://www.simulabo.it/wp-content/uploads/2022/07/Quaderno_19_testo.pdf 58. iniziali - Cuneo Cultura, https://www.cuneocultura.it/wp-content/uploads/2024/12/rendiconti_2016.pdf 59. Disponibilità dei dati - Meteo Aeronautica Militare, https://www.meteoam.it/it/disponibilita-dati 60. Manuale Per La Costruzione Dei Muri A Secco | PDF - Scribd, https://it.scribd.com/document/75482144/Manuale-per-la-costruzione-dei-muri-a-secco 61. Linee guida per la valutazione del dissesto idrogeologico e la ... - Ispra, https://www.isprambiente.gov.it/files/pubblicazioni/manuali-lineeguida/MLG_85_2013.pdf
