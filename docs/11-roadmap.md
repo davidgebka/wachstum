@@ -27,7 +27,7 @@ Grundsatz: **erst Fixes, dann Tutorial, dann Stil, dann Regionen.** Die Regionen
 
 | Etappe | Inhalt | Warum an dieser Stelle |
 |---|---|---|
-| **1** | A1 Bugs, A2 Standardwerte (als Teil des Süd-Pakets) | klein, sofort machbar |
+| **1** | A1 Bugs, A2 Standardwerte (als Teil des Süd-Pakets), A4 Wasser: erste Erweiterungen (Gartenschlauch, Sprenkler) | klein, sofort machbar |
 | **2** | D1 Modi und Komplexität, D4 Tutorial, dazu das Freischalten im Profil (aus R8) | Das Tutorial ist kleiner als der Stil und braucht eine klare Modi-Struktur. Alle Spielenden beginnen in Süddeutschland. |
 | **3** | C1 Look-Studie mit Mockups aller drei Richtungen und Entscheidung, C2 Stil-Schicht, C3 neuer Look für Süddeutschland | Danach entstehen alle regionalen Teile gleich im neuen Look. |
 | **4** | D3 Weltkarte und „Meine Gärten“, R8 (Kleidung, Ziele, Naturbuch), D2 Interface-Review, A3 Deko-Katalog | Die Weltkarte braucht den neuen Look und ist das Tor zur ersten neuen Region. |
@@ -57,7 +57,29 @@ Haustiere, Besuchstiere und ihre Namen sind **Teil der Region**. Die folgenden W
 ### A3 Gartenklischee-Deko (mittel, nach C2)
 Weißer Plastikstuhl, Bank, Metalltisch, Außendusche, jeweils mit regionalen Varianten (z. B. Ligurien: Eisenstuhl und Mosaiktisch; Japan: Holzbank (Engawa-Stil), Bambusdusche). Dafür gibt es einen **Deko-Katalog** wie den Schuppen-Baukasten. Jeder Eintrag hat Varianten je Region und kann im Profil freigeschaltet werden (R8). Die Teile kommen erst nach der Stil-Schicht, damit sie nicht zweimal gebaut werden.
 
-### A4 Laufend
+### A4 Wasser: mehr Quellen, je Region verschieden
+Heute gibt es Regen, Regentonnen, Gießkannen und den Teich. Dazu kommen Wasserquellen als eigene Bauteile. Jede Quelle hat eine Kapazität, eine Förderweise (von selbst, von Hand, per Strom), einen Preis an Arbeit und einen Einfluss auf den Wasserhaushalt. Wer eine Quelle nicht hat, gießt von Hand oder wartet auf Regen.
+
+**Für alle Regionen gemeinsam** (Etappe 1 und später):
+- **Gartenschlauch**: schnell, aber unbegrenzt nur am Wasseranschluss; Ausgangspunkt für Sprenkler und Tropfschlauch.
+- **Sprenkler**: gießt eine Fläche von allein, verdunstet mehr als Tropfschlauch, ist im Modell also weniger effizient.
+- **Tropfschlauch**: sparsam, für Reihen; Wirkung auf Wurzeln und Krankheitsrisiko (Blätter bleiben trocken).
+
+**Je Region** (Auswahl, je Region im Paket gesetzt):
+- **Süddeutschland**: Brunnen mit Pumpe, Wasserhahn am Haus, Regentonne (heute), Gießkanne (heute), Teich (heute), Gartenschlauch, Sprenkler.
+- **Ligurien**: Zisterne (unterirdisch, groß, Vorrat begrenzt), offenes Becken (*vasca*, verdunstet im Sommer stark), Regentonne, Gießkanne, Außendusche (Mauer, Wasseranschluss), Tropfschlauch. Mit dem Abflussbeiwert vom Dach aus dem Dossier (80 % bei Mönch- und Nonnenziegeln).
+- **Japan, Tōhoku**: Bach (Wasser holen, Durchfluss schwankt mit Schneeschmelze und Regen), Brunnen mit Eimer (Hub, Arbeit), Handpumpe (Pumpen als Handgriff, Ergebnis je nach Kraft), Wassertrog, Regentonne, Gießkanne, Dusche (*Shower*, Holzbottich in der Außenküche).
+- **Island** (Innenraum): Wasser kommt aus dem Hahn oder aus der Regenrinne im Glashaus; Erdwärme für warmes Wasser, Umlaufsystem statt Gießen von Hand.
+
+**Regeln, die sich aus den Quellen ergeben:**
+- Brunnen mit Eimer und Handpumpe kosten Zeit und Kraft; sie erscheinen im Tagebuch oder in den Zeitleisten als Handgriff.
+- Gießen mit Eimer ist ergiebiger, aber langsamer als Schlauch.
+- Vorrat endet, wenn er leer ist: Regentonne, Zisterne, Becken. Nachfüllen hängt am Regen oder am Anschluss.
+- Wasserqualität: Brunnenwasser kann im Sommer knapp oder kalt sein; Bachwasser nicht zum Trinken, aber zum Gießen gut. (Nur Spielwirkung, keine Gesundheitsaussage.)
+
+**Umsetzung**: Die Wasserquellen werden Pakete (`water` im Regionspaket), wie Hütte und Einfassung. Das Modell (Wasserhaushalt, Kapazität, Förderung) ist schon vorhanden; neu ist die Liste der Quellen und ihre Eigenschaften. Duschen und Außendusche teilen sich mit A3 (Deko) die Stelle im Paket.
+
+### A5 Laufend
 - Daten prüfen (aus `09`, „Laufend“): Stickstoff für Tomate, Basilikum, Ringelblume und Phacelia; Eichelhäher und Türkentaube.
 - Bekannte wackelige Tests: runde12:195, runde14:78. Bei Gelegenheit robuster machen.
 
