@@ -29,7 +29,7 @@ Grundsatz: **erst Fixes, dann Tutorial, dann Stil, dann Regionen.** Die Regionen
 |---|---|---|
 | **1** | A1 Bugs, A2 Standardwerte (als Teil des Süd-Pakets) | klein, sofort machbar |
 | **2** | D1 Modi und Komplexität, D4 Tutorial, dazu das Freischalten im Profil (aus R8) | Das Tutorial ist kleiner als der Stil und braucht eine klare Modi-Struktur. Alle Spielenden beginnen in Süddeutschland. |
-| **3** | C1 Look-Studie (mit den Inspirationsbildern), C2 Stil-Schicht, C3 neuer Look für Süddeutschland | Danach entstehen alle regionalen Teile gleich im neuen Look. |
+| **3** | C1 Look-Studie mit Mockups aller drei Richtungen und Entscheidung, C2 Stil-Schicht, C3 neuer Look für Süddeutschland | Danach entstehen alle regionalen Teile gleich im neuen Look. |
 | **4** | D3 Weltkarte und „Meine Gärten“, R8 (Kleidung, Ziele, Naturbuch), D2 Interface-Review, A3 Deko-Katalog | Die Weltkarte braucht den neuen Look und ist das Tor zur ersten neuen Region. |
 | **5** | **Ligurien** als volles Paket → Veröffentlichung | Ligurien ist der Basis am ähnlichsten. |
 | **6** | **Japan (Tōhoku)** als volles Paket → Veröffentlichung | |
@@ -162,8 +162,11 @@ Die Idee ist richtig: zuerst die Grafik so umbauen, dass der Stil wechselbar ist
 
 ### C1 Look-Studie (Etappe 3; braucht die Inspirationsbilder)
 - Bilder sammeln und einordnen: Was gefällt an jedem Bild (Farbe, Licht, Formen, Dichte, Kamera, Bewegung)?
-- Daraus ein **Stilblatt**: Palette je Jahreszeit und Tageszeit, Materialarten, Licht und Schatten, Umrisse ja oder nein, Nachbearbeitung, Pflanzen- und Baumformen.
-- **Prototyp an einer Szene**, als Kopie und ohne Umbau: ein Beet, ein Baum, der Schuppen, ein Stück Wiese im neuen Look. Dazu Vorher-Nachher-Bilder und ein Messwert für die Bildrate auf dem Handy.
+- Stand: Das **Stilblatt** liegt vor (`docs/regionen/stilblatt.txt`, Textfassung aus Google Docs, Paletten, Licht, Formen, Nachbearbeitung, drei Richtungen A, B, C). Die Entscheidung für eine Richtung fehlt noch.
+- **Mockups aller drei Richtungen vor der Entscheidung** (Entscheidung am 17.12.): Richtung A (Papier und Gouache, ohne Outlines), B (Comic mit sparsamen Kantenlinien) und C (Ebenen-Diorama mit Nebel und Abendlicht) werden jeweils an **derselben Testszene** gezeigt. Die Testszene: ein Beet, ein Baum, der Schuppen, ein Stück Wiese, dazu eine Tageszeit (Mittag und Abend). Jede Richtung als kleines Standbild, nebeneinander, auf dem Handy-Format und am Desktop.
+- Prüfkriterien je Mockup: Lesbarkeit der Beete und Pflanzen auf kleinem Bildschirm, Trennung von Erde und Rasen (das Stilblatt meldet dort nur 1,6 bis 2,1:1), Stimmung gegenüber den Inspirationsbildern, Bildrate auf einem Mittelklasse-Handy.
+- Nach der Sichtung wird eine Richtung gewählt. Mischformen sind erlaubt, etwa A als Basis mit Abendlicht aus C.
+- Daraus ein **Stilblatt** in verbindlicher Fassung: Palette je Jahreszeit und Tageszeit, Materialarten, Licht und Schatten, Umrisse ja oder nein, Nachbearbeitung, Pflanzen- und Baumformen.
 - Ergebnis: eine Liste, was die Stil-Schicht können muss.
 
 ### C2 Stil-Schicht (Etappe 3)
