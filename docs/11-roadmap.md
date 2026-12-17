@@ -21,10 +21,26 @@ Stand: 17. Dezember 2026. Diese Roadmap löst `09-roadmap.md` als Arbeitsplan ab
 
 Später kommen dazu: Nutztiere, Frühbeet und Gewächshaus, Saatgut in verschiedenen Formen.
 
-### Reihenfolge in Etappen
+### Reihenfolge in Etappen (entschieden am 17.12.)
+
+Grundsatz: **erst Fixes, dann Tutorial, dann Stil, dann Regionen.** Die Regionen kommen **eine nach der anderen**, jede mit eigener Veröffentlichung. Die Weltkarte kommt mit der ersten neuen Region.
 
 | Etappe | Inhalt | Warum an dieser Stelle |
 |---|---|---|
+| **1** | A1 Bugs, A2 Standardwerte (als Teil des Süd-Pakets) | klein, sofort machbar |
+| **2** | D1 Modi und Komplexität, D4 Tutorial, dazu das Freischalten im Profil (aus R8) | Das Tutorial ist kleiner als der Stil und braucht eine klare Modi-Struktur. Alle Spielenden beginnen in Süddeutschland. |
+| **3** | C1 Look-Studie (mit den Inspirationsbildern), C2 Stil-Schicht, C3 neuer Look für Süddeutschland | Danach entstehen alle regionalen Teile gleich im neuen Look. |
+| **4** | D3 Weltkarte und „Meine Gärten“, R8 (Kleidung, Ziele, Naturbuch), D2 Interface-Review, A3 Deko-Katalog | Die Weltkarte braucht den neuen Look und ist das Tor zur ersten neuen Region. |
+| **5** | **Ligurien** als volles Paket → Veröffentlichung | Ligurien ist der Basis am ähnlichsten. |
+| **6** | **Japan (Tōhoku)** als volles Paket → Veröffentlichung | |
+| **7** | **Island** (Szenario drinnen) → Veröffentlichung | neue Technik: Klima unter Dach, Kunstlicht |
+| **8 ff.** | **Stufe 2**, eine Region nach der anderen (Kerala, Levante, Kenia, Costa Rica) | neue Technik: Kalender nach Regen statt nach Temperatur |
+
+Die Simulation einer Region (Klima, Kulturen, Tiere) hängt nicht am Stil. Sie kann deshalb schon während Etappe 3 oder 4 für die nächste Region vorbereitet werden (B1).
+
+Das Tutorial erklärt die Bedienung, das Interface-Review (Etappe 4) ändert sie danach. Damit das Tutorial das übersteht, verweist es nur auf **Kennungen von Funktionen** („säen“, „gießen“), nicht auf feste Knöpfe. Wird ein Knopf verlegt, zeigt das Tutorial automatisch auf den neuen Ort.
+
+---|---|---|
 | **1** | A1 Bugs, A2 Standardwerte | klein, sofort machbar, kein Risiko |
 | **2** | Entscheidungen E1–E6 (unten), Look-Studie C1 mit den Inspirationsbildern | Ohne Zielbild wird die Stil-Schicht falsch geschnitten. |
 | **3** | C2 Stil-Schicht. Parallel B1: Regionen-Simulation (Tōhoku-Klima, R4b/R4c, Schnee, Kältebedarf) | Die Simulation hängt nicht am Stil. |
@@ -46,8 +62,9 @@ D4 (Tutorial) kann auch vor Etappe 6 kommen, falls die Erweiterung mit Tutorial 
 2. **Leiter am Baum**: Die Leiter steht zu weit weg oder im Stamm, weil der Abstand aus der ganzen Krone berechnet wird. Lösung: Abstand aus dem **Stammradius** in Arbeitshöhe. Der Drehpunkt der Leiter liegt dort, wo die Holme den Stamm oder Ast berühren. Datei: `64-figur.js` (Leiter ab Zeile 451). Test: bei jungem und altem Baum und bei Spalier liegt die Spitze der Leiter am Stamm, ohne ihn zu durchdringen.
 
 ### A2 Standardwerte (klein)
+Haustiere, Besuchstiere und ihre Namen sind **Teil der Region**. Die folgenden Werte gehören deshalb ins Paket Süddeutschland (`15-region-sued.js`), nicht in den Code. Andere Regionen bringen eigene Tiere und Namen mit; Besuchstiere sind nicht überall Katzen.
 - **Hund**: Name **Wolle**, Fell **schwarz-weiß**, später änderbar. Heute ist `DOG0` in `16-haustiere.js` „Fiete, braun“. Für schwarz-weiß braucht es ein neues Fell mit Flecken; heute hat jedes Fell nur Grund-, Dunkel- und Hellton. Bestehende Spielstände behalten ihren Hund.
-- **Besuchskatzen**: fester Namenspool **Willy, Bo, Nala, Luna**. Heute heißen sie Mimi, Luna, Karlo und Paula (`15-region-sued.js`). Charaktere und Fellfarben werden neu verteilt, Luna bleibt. Ziele und Texte, die „Mimi“ nennen (z. B. „Schmusekatze“), werden angepasst. Zu klären: Gilt der Pool für alle Regionen (siehe E5)?
+- **Besuchskatzen**: fester Namenspool **Willy, Bo, Nala, Luna**. Heute heißen sie Mimi, Luna, Karlo und Paula (`15-region-sued.js`). Charaktere und Fellfarben werden neu verteilt, Luna bleibt. Ziele und Texte, die „Mimi“ nennen (z. B. „Schmusekatze“), werden angepasst. `DOG0` und `CAT0` (`16-haustiere.js`) werden nur noch Rückfallwerte, wenn ein Paket nichts angibt.
 - **Eigene Katze**: Der Standard ist heute „Minka, weiß“. Mit dem Pool abstimmen, damit keine Namen doppelt vorkommen.
 
 ### A3 Gartenklischee-Deko (mittel, nach C2)
@@ -93,24 +110,33 @@ Ligurien und Japan sind bisher ein **Gerüst**. Es ist in keinem Menü wählbar 
 
 **Optional**: Andenraum (Hochland-Terrassen), arider Wüstenrand (Milpa, Olla-Bewässerung), Südhalbkugel mit umgekehrten Jahreszeiten.
 
-**Gegenüber dem 14.12. geändert**: Brasilien und Kanada fallen weg, Island, Kerala, Levante und Costa Rica kommen dazu. Japan wird Tōhoku statt Tokio, Kyōto und Kanazawa. Norddeutschland wird nicht mehr genannt (siehe E4).
+**Gegenüber dem 14.12. geändert**: Brasilien und Kanada fallen weg, Island, Kerala, Levante und Costa Rica kommen dazu. Japan wird Tōhoku statt Tokio, Kyōto und Kanazawa. Norddeutschland als Probe-Region entfällt.
 
-### B1 Regionen-Simulation zu Ende (Etappe 3, unabhängig vom Stil)
-- **Tōhoku-Klima**: Monatswerte für zwei oder drei Standorte, etwa Morioka (Iwate, nahe am Schauplatz von *Little Forest*), Sendai und Yamagata. Dazu Taifun-Wahrscheinlichkeiten (in Tōhoku seltener als in Tokio). Die vorhandenen Daten für Tokio, Kyōto und Kanazawa bleiben als Reserve.
+**Was jede Region mitbringt** (zusätzlich zu Klima, Kulturen, Hütte, Einfassung, Klang):
+- **Tiere und Namen**: Haustiere mit Standardname und -aussehen, Besuchstiere (nicht überall Katzen; in Japan z. B. Affen) mit festem Namenspool, Vögel und Wildtiere über Rollen.
+- **Sprechblasen in der Landessprache**: In Ligurien spricht die Figur Italienisch, in Japan Japanisch, ohne Übersetzung. Alle beginnen in Süddeutschland auf Deutsch. Wer dort genug gespielt hat, versteht die Lage auch ohne die Sprache. Menüs, Karten und Erklärungen bleiben Deutsch. Die Texte sollte vor der Veröffentlichung jemand mit der Sprache prüfen; sie sollen liebevoll klingen. Damit ist 9.2 aus `09` entschieden (Stufe 2: nur die Sprechblasen).
+- **Eigener Stil (später)**: siehe C2, z. B. Holzschnitt in Japan, Aquarell in Ligurien.
+
+### B1 Regionen-Simulation (vorbereitend ab Etappe 3, unabhängig vom Stil)
+- **Tōhoku-Klima** (Japan ist stark von *Little Forest* inspiriert: kleines Dorf in den Bergen, Jahreszeiten sehr deutlich, Kochen und Einmachen aus der eigenen Ernte, langer Schneewinter): Monatswerte für zwei oder drei Standorte, etwa Morioka (Iwate, nahe am Schauplatz von *Little Forest*), Sendai und Yamagata. Dazu Taifun-Wahrscheinlichkeiten (in Tōhoku seltener als in Tokio). Die vorhandenen Daten für Tokio, Kyōto und Kanazawa bleiben als Reserve.
 - **Schneedecke**: Prüfen, ob das Modell Schnee als Zustand kennt (Boden gefroren, Beete ruhen, Schnee schützt vor Kahlfrost). Wenn nicht: einbauen. Süddeutschland darf sich dadurch nicht ändern, oder nur bewusst und mit Begründung (Vergleichsstand).
 - **R4b**: Pflanzungen über den Jahreswechsel (Knoblauch, Saubohne, Winterzwiebel, Wintersalat). Wichtig für Ligurien, dort ist der Winter die Hauptsaison.
 - **R4c**: immergrüne Obstbäume (Zitrone, Olive) mit Frostgrenze; dazu, dass zu wenig Kälte die Blüte schwächt (bisher treibt der Baum nach mildem Winter nur später aus).
 - **Wasserknappheit** (Ligurien): Regentonne und Zisterne mit begrenztem Vorrat, Gießen kostet Wasser, Mulch und Schatten sparen es. Der Wasserhaushalt im Modell ist vorhanden; neu ist der Vorrat als Grenze.
 
-### B2 Ligurien und Japan als volle Pakete (Etappe 6)
+### B2 Ligurien und Japan als volle Pakete (Etappen 5 und 6, nacheinander)
+**Ligurien**: Trockenmauer am Rand **und Steinterrassen (Fasce)**. Die Terrassen sind eine Frage der Darstellung, keine neue Spielmechanik. Der Garten bleibt eine Spielfläche: Er liegt auf einer Terrasse, die Trockenmauer ist ihre Kante. Weitere Terrassen ober- und unterhalb mit Oliven, Zitronen und Gemüse bilden die Kulisse bis zum Meer. Wasserlauf, Raster und Platzierung bleiben wie heute.
+
+**Japan (Tōhoku)**: Bauernhaus mit Engawa, Beete am Haus, Bergwald und Reisfelder als Kulisse, Schnee im Winter, Vorräte (Einlegen, Trocknen) als Teil der Rezepte.
+
 Je Paket:
 - Kulturen (Recherche 9.1, rund 30 für den Start), Obst, Vögel und Wildtiere über Rollen, Haustiere, Besuchskatzen und -tiere (in Japan z. B. Affen als wilde Gäste);
 - Hütte und Einfassung im neuen Look, Klang, Sprüche, Rezepte, Ziele, Kleidung;
 - Standardgarten (`g0`).
 
-Danach R9: Rauchtest je Region, Paketprüfung, Wechsel der Gärten. Dann **Start der Erweiterung**.
+Dazu für jede Region R9: Rauchtest, Paketprüfung, Wechsel der Gärten. Jede Region wird **einzeln veröffentlicht**: zuerst Ligurien, dann Japan.
 
-### B3 Island – das erste Innenraum-Szenario (Etappe 8)
+### B3 Island – das erste Innenraum-Szenario (Etappe 7)
 Ein Szenario ist mehr als ein Reskin. Das Paket bekommt die Art `drinnen`:
 - **Klima unter Dach**: Die Temperatur kommt aus Erdwärme und Lüften, nicht aus dem Außenwetter. Frost gibt es nur bei einem Ausfall. Die Luftfeuchte ist ein eigener Wert (Schimmel, Krautfäule).
 - **Licht**: Im isländischen Winter gibt es kaum Tageslicht, also Pflanzenlampen mit Strom (an Phase 6.5 anknüpfen). Im Sommer ist es fast immer hell, also schattieren.
@@ -118,7 +144,7 @@ Ein Szenario ist mehr als ein Reskin. Das Paket bekommt die Art `drinnen`:
 - **Kein Regen**: Gießen und Bewässerung sind Pflicht; Bestäubung durch Hummelkasten oder von Hand.
 - Dieselbe Technik dient später dem **Frühbeet und Gewächshaus** in allen Regionen (bisher „Für später“ in `09`). Deshalb hat Island Vorrang vor Stufe 2.
 
-### B4 Stufe 2: Tropen und Südhalbkugel (Etappe 9)
+### B4 Stufe 2: Tropen und Südhalbkugel (Etappe 8 ff.)
 - **Kalender nach Regen**: Der Jahreszeiten-Kalender aus R5 richtet sich nach der Temperatur (Frühlingsbeginn, Sommerspitze, Herbstende). In den Tropen gibt es keinen Winter. Dort zählen Regen- und Trockenzeit. `SEASDEF` bekommt deshalb eine zweite Art von Bezugspunkt: Beginn und Ende der Regenzeit.
 - **Südhalbkugel**: Monatswerte sind schon je Standort hinterlegt. Zu prüfen sind feste Annahmen wie „Tag 1 ist Winter“ und der Jahreswechsel mitten in der Saison (R4b).
 - **Schichten** (Kerala): Bäume über Beeten gibt es schon (Baumschatten). Neu sind mehrere Ebenen und Kletterpflanzen am Baum (Pfeffer).
@@ -127,7 +153,6 @@ Ein Szenario ist mehr als ein Reskin. Das Paket bekommt die Art `drinnen`:
 ### Später
 - **Nutztiere** (Phase 10 aus `09`): Hühner, Laufenten, Ziege, Schaf, je Region andere Rassen.
 - **Saatgut, Jungpflanze, veredelte Pflanze** (aus `09`, „Für später“).
-- **Sprache passend zur Region** (9.2 in `09`): weiter mit Fragezeichen.
 
 ---
 
@@ -146,9 +171,9 @@ Die Idee ist richtig: zuerst die Grafik so umbauen, dass der Stil wechselbar ist
    - andere Pflanzenformen.
 
    Wer die Schicht vorher baut, abstrahiert leicht das Falsche.
-2. **Region und Stil sind zwei getrennte Achsen.** Die Region sagt, *was* da steht: Trockenmauer, Kawara-Dach, Plastikstuhl. Der Stil sagt, *wie* es aussieht: Farbpalette, Materialien, Licht, Linien, Nachbearbeitung. So muss jedes regionale Teil nur einmal gebaut werden und erscheint in jedem Stil. Das ist auch der Grund, den neuen Look **vor** den regionalen Inhalten umzusetzen.
+2. **Region und Stil sind zwei getrennte Achsen.** Die Region sagt, *was* da steht: Trockenmauer, Kawara-Dach, Plastikstuhl. Der Stil sagt, *wie* es aussieht: Farbpalette, Materialien, Licht, Linien, Nachbearbeitung. So muss jedes regionale Teil nur einmal gebaut werden und erscheint in jedem Stil. Das ist auch der Grund, den neuen Look **vor** den regionalen Inhalten umzusetzen. Eine Region darf trotzdem ihren eigenen Stil als Standard haben (C2).
 
-### C1 Look-Studie (Etappe 2; braucht die Inspirationsbilder)
+### C1 Look-Studie (Etappe 3; braucht die Inspirationsbilder)
 - Bilder sammeln und einordnen: Was gefällt an jedem Bild (Farbe, Licht, Formen, Dichte, Kamera, Bewegung)?
 - Daraus ein **Stilblatt**: Palette je Jahreszeit und Tageszeit, Materialarten, Licht und Schatten, Umrisse ja oder nein, Nachbearbeitung, Pflanzen- und Baumformen.
 - **Prototyp an einer Szene**, als Kopie und ohne Umbau: ein Beet, ein Baum, der Schuppen, ein Stück Wiese im neuen Look. Dazu Vorher-Nachher-Bilder und ein Messwert für die Bildrate auf dem Handy.
@@ -163,10 +188,11 @@ Die Idee ist richtig: zuerst die Grafik so umbauen, dass der Stil wechselbar ist
   - Pflanzen- und Baum-„Künstler“, wie in `02-theme-architektur.md` (2.4b) schon angedacht.
 - **Szene-Code fragt nur nach Namen.** Kein Bauteil setzt mehr selbst einen Farbwert. Heute stehen die Farben verstreut in den Modulen (Schuppen, Hecke, Bäume, Tiere, Boden). Das ist der eigentliche Umbau, mechanisch und gut in Teilen machbar.
 - **Der heutige Look wird der Stil „klassisch“** und muss nach dem Umbau gleich aussehen. Neu dazu kommt ein **Bildvergleich**: feste Szenen (Sommer, Winter, Nacht, Regen; Süd, Ligurien, Japan) als Screenshot. Abweichungen über einer Schwelle sind ein Fehler. Das ist das Gegenstück zum Vergleichsstand der Simulation.
-- Wechsel zur Laufzeit: zuerst nur als Entwicklerschalter für Vorher-Nachher. Ob Spielende den Stil wählen dürfen, entscheiden wir später (E3).
+- **Wechsel zur Laufzeit** (entschieden am 17.12.): Zunächst nur intern zum Vergleichen (Entwicklerschalter für Vorher-Nachher), kein Knopf für Spielende. Der Kern ist aber so gebaut, dass ein Umschaltknopf später ohne Umbau möglich ist: Der Stil wird zur Laufzeit getauscht, Szene und Spielstand bleiben.
+- **Stil je Region** (Ausblick): Jede Region kann einen eigenen Stil als Standard mitbringen, etwa Holzschnitt in Japan oder Aquarell in Ligurien. Deshalb gilt: Das Paket nennt seinen Stil (`REG.style`), fehlt er, gilt der Grundstil. Die Geometrie wird nur einmal gebaut, jeder Stil zeichnet sie anders. Die Weltkarte kann dann jede Region in ihrem Stil zeigen.
 - Grenzen: Das Spiel ist eine einzelne HTML-Datei. Texturen also möglichst prozedural oder sehr klein, und die Bildrate auf dem Handy muss halten.
 
-### C3 Neuer Look (Etappe 4)
+### C3 Neuer Look (Etappe 3)
 Schritt für Schritt nach dem Stilblatt, in dieser Reihenfolge:
 1. Licht, Himmel und Palette (größte Wirkung, kleinste Arbeit);
 2. Boden, Rasen, Wege;
@@ -183,7 +209,7 @@ Jeder Schritt bringt Vorher-Nachher-Bilder.
 
 ## Spur D – Bedienung
 
-### D1 Modi und Komplexität (Etappe 5, vor dem Interface-Review)
+### D1 Modi und Komplexität (Etappe 2, mit dem Tutorial)
 Heute gibt es Planung und Cozy, dazu „Zuschauen“ als Unterform. Das ist gewachsen, nicht geplant. Vorschlag zur Diskussion: **eine Achse „wie viel will ich steuern“** mit drei klar benannten Stufen:
 1. **Zuschauen**: Der Garten läuft, die Figur arbeitet allein, man schaut und streichelt.
 2. **Gärtnern** (heute Cozy): Man macht die Handgriffe selbst, mit Hinweisen.
@@ -191,27 +217,40 @@ Heute gibt es Planung und Cozy, dazu „Zuschauen“ als Unterform. Das ist gewa
 
 Dazu die Frage, ob die Stufe je Garten oder im Profil gilt. Die Stufen sind zugleich die Grundlage für das Tutorial.
 
-### D2 Interface-Review (Phase 8 aus `09`, unverändert)
+### D2 Interface-Review (Phase 8 aus `09`, Etappe 4)
 Bestandsaufnahme aller Wege zu jedem Handgriff, Doppelungen finden, eine Regel für das Antippen, eine Stelle pro Handgriff, gleiche Wörter. Mit der neuen Modi-Struktur aus D1 als Rahmen.
 
-### D3 Weltkarte und „Meine Gärten“ (R8)
+### D3 Weltkarte und „Meine Gärten“ (R8, Etappe 4)
 - **Weltkarte** im Stil des Spiels (nach C3) zur Regionenauswahl: jede Region als kleine Szene oder Vignette, dazu Jahr und Stand des Gartens.
 - **R8** wie geplant: Kleidung als Katalog mit Herkunft, Ziele nach Art (Können, Garten, Region), Naturbuch, Rezepte je Region.
-- **Ein gemeinsamer Mechanismus zum Freischalten im Profil** für Kleidung, Deko (A3), Regionen (falls gewünscht) und die Schritte des Tutorials.
+- **Ein gemeinsamer Mechanismus zum Freischalten im Profil** für Kleidung, Deko (A3), Regionen (falls gewünscht) und die Schritte des Tutorials. Er wird schon in Etappe 2 für das Tutorial gebaut; Kleidung und Deko nutzen ihn dann in Etappe 4.
 
-### D4 Tutorial (Etappe 7)
+### D4 Tutorial (Etappe 2)
 Schrittweise Einführung, die Funktionen nach und nach erklärt **und freischaltet**:
-- Baut auf D1 (Stufen) und D3 (Freischalten) auf. Jede Funktion bekommt eine Kennung, das Tutorial schaltet Kennungen frei.
+- Baut auf D1 (Stufen) und dem Freischalten im Profil auf. Jede Funktion bekommt eine Kennung, das Tutorial schaltet Kennungen frei.
 - Ablauf etwa: erstes Beet säen → gießen → Wetter lesen → ernten → Kompost → Bäume → Planung.
 - Wer schon spielt, kann es überspringen. Alte Spielstände gelten als „alles frei“.
-- Je Region ein kurzer Einstieg, der das Besondere zeigt: Regenzeit, Wasserknappheit, Gewächshaus.
+- Das Tutorial spielt in Süddeutschland. Jede neue Region bekommt später einen kurzen Einstieg, der das Besondere zeigt: Wasserknappheit, Regenzeit und Schnee, Gewächshaus.
 
 ---
 
-## Entscheidungen, die vor Etappe 2 fallen sollten
+## Entscheidungen vom 17. Dezember
 
-| | Frage | Vorschlag |
+| | Frage | Entscheidung |
 |---|---|---|
+| **E1** | Japan | **Tōhoku**, stark von *Little Forest* inspiriert. Klima neu holen (B1). |
+| **E2** | Ligurien | **Trockenmauer am Rand und Steinterrassen**, als Darstellung ohne neue Spielmechanik (B2). |
+| **E3** | Stil wählbar? | Zunächst **nur intern** zum Vergleichen. Der Kern wird so gebaut, dass später ein Umschaltknopf möglich ist. Ausblick: eigener Stil je Region (C2). |
+| **E4** | Norddeutschland | **Entfällt** als Probe-Region. |
+| **E5** | Tiere und Namen | **Regionalisiert**: Haustiere, Besuchstiere und ihre Namen kommen aus dem Paket (A2, B). |
+| **E6** | Reihenfolge | **Fixes → Tutorial → Stil → Weltkarte → Regionen einzeln**: Ligurien, Japan, dann die weiteren. |
+| **E7** | Sprache | **Sprechblasen in der Landessprache**, ohne Übersetzung; Menüs bleiben Deutsch. |
+
+Noch offen:
+- Sind die neuen Regionen von Anfang an auf der Weltkarte wählbar (Entscheidung vom 14.12.), oder öffnen sie sich erst nach dem Tutorial in Süddeutschland?
+- Wer prüft die italienischen und japanischen Sprechblasen?
+
+---|---|---|
 | **E1** | Japan: Tōhoku statt Tokio, Kyōto, Kanazawa – auch für den Start? | Ja, Tōhoku passt zu *Little Forest* und bringt Schnee als Kontrast zu Ligurien. Klima neu holen (B1). |
 | **E2** | Ligurien: Am 14.12. hieß es „flach mit Trockenmauer am Rand“, die neue Liste nennt Steinterrassen (Fasce). | Start flach mit Trockenmauer. Terrassen kommen später als Ausbau. Heute ist der Garten eine Ebene; Höhenstufen ändern Raster, Kamera, Wasserlauf und Platzierung. Das ist ein eigenes großes Paket. |
 | **E3** | Soll der Stil für Spielende wählbar sein oder nur intern? | Zuerst nur intern. Wählbar nur, wenn beide Stile gepflegt werden sollen; das verdoppelt die Arbeit an jedem neuen Teil. |
