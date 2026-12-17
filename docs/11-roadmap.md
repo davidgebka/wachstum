@@ -27,7 +27,7 @@ Grundsatz: **erst Fixes, dann Tutorial, dann Stil, dann Regionen.** Die Regionen
 
 | Etappe | Inhalt | Warum an dieser Stelle |
 |---|---|---|
-| **1** | A1 Bugs, A2 Standardwerte (als Teil des Süd-Pakets), A4 Wasser: erste Erweiterungen (Gartenschlauch, Sprenkler) | klein, sofort machbar |
+| **1** | A1 Bugs, A2 Standardwerte (als Teil des Süd-Pakets), A4 Wasser: erste Erweiterungen (Gartenschlauch, Sprenkler), A5 Pause mit dem Vesper für Süddeutschland | klein, sofort machbar |
 | **2** | D1 Modi und Komplexität, D4 Tutorial, dazu das Freischalten im Profil (aus R8) | Das Tutorial ist kleiner als der Stil und braucht eine klare Modi-Struktur. Alle Spielenden beginnen in Süddeutschland. |
 | **3** | C1 Look-Studie mit Mockups aller drei Richtungen und Entscheidung, C2 Stil-Schicht, C3 neuer Look für Süddeutschland | Danach entstehen alle regionalen Teile gleich im neuen Look. |
 | **4** | D3 Weltkarte und „Meine Gärten“, R8 (Kleidung, Ziele, Naturbuch), D2 Interface-Review, A3 Deko-Katalog | Die Weltkarte braucht den neuen Look und ist das Tor zur ersten neuen Region. |
@@ -79,7 +79,26 @@ Heute gibt es Regen, Regentonnen, Gießkannen und den Teich. Dazu kommen Wasserq
 
 **Umsetzung**: Die Wasserquellen werden Pakete (`water` im Regionspaket), wie Hütte und Einfassung. Das Modell (Wasserhaushalt, Kapazität, Förderung) ist schon vorhanden; neu ist die Liste der Quellen und ihre Eigenschaften. Duschen und Außendusche teilen sich mit A3 (Deko) die Stelle im Paket.
 
-### A5 Laufend
+### A5 Pause: regionale Kaffee- und Essenspausen
+Neue Leerlauf-Handlung für die Figur. Wenn der Garten läuft und nichts zu tun ist, setzt sich die Figur irgendwann hin und macht Pause. Die Pause ist regional: Ort, Getränk, Essen und Sprüche kommen aus dem Regionspaket.
+
+**Mechanik** (für alle Regionen gleich):
+- Die Figur sucht sich einen Pausenplatz: Stuhl, Bank, Tisch oder Mauer, bei Hitze lieber im Schatten (Pergola, Baum, Hütte).
+- Dauer: einige Spielminuten, länger am Wochenende oder bei Regen unter dem Dach.
+- Während der Pause läuft die Zeit weiter, aber die Figur reagiert nur auf Wichtiges (Hund, Gewitter, Gießbedarf).
+- Der Pausenplatz zeigt Spuren: eine Tasse steht da, Krümel liegen auf dem Tisch. Das ist eine kleine Sichtbarkeit wie beim Werkzeug in A3.
+- Haustiere kommen dazu: Hund bettelt, Katze setzt sich auf den Schoß, Besuchstiere nehmen Krümel.
+- Die Pause kann man selbst anstoßen; im Tutorial (D4) wird sie als eine der ersten Handlungen eingeführt, weil sie entspannt.
+
+**Regionale Inhalte** (je Paket):
+- **Süddeutschland**: Vesper (Brotzeit mit Brot, Radi oder Brezel, Speck oder Käse, dazu Most oder Apfelsaft), auf der Bank oder am Tisch vor dem Schuppen.
+- **Ligurien**: Mokka (Espresso aus der Moka-Kanne, Kaffee im Stehen oder auf der Mauer), dazu Focaccia oder Taralli; Schatten unter der Pergola, Sprüche über Hitze und Schatten.
+- **Japan, Tōhoku**: grüner Tee (Sencha oder Bancha aus der Thermoskanne), Bento (Onigiri, Tamagoyaki, eingelegtes Gemüse) auf der Veranda (*engawa*); Sprüche über Schnee und Tee.
+- **Island**: Kaffi und Kleinkökur, drinnen am Glashaus-Tisch; Heizung und Aussicht durchs Glas. Noch zu recherchieren.
+
+**Umsetzung**: Pause ist eine Leerlauf-Handlung neben Gießen und Jäten. Sie wird im Regionspaket als `pause` beschrieben: Orte, Getränke, Essen, Sprüche, Klang (Teekessel, Espressomaschine, Vogelstimmen). Das Süd-Paket bekommt das Vesper als ersten Eintrag.
+
+### A6 Laufend
 - Daten prüfen (aus `09`, „Laufend“): Stickstoff für Tomate, Basilikum, Ringelblume und Phacelia; Eichelhäher und Türkentaube.
 - Bekannte wackelige Tests: runde12:195, runde14:78. Bei Gelegenheit robuster machen.
 
