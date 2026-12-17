@@ -1,5 +1,7 @@
 # 10 – Umbau für Regionen
 
+> **Stand 17. Dezember**: Reihenfolge und neue Regionenauswahl (Tōhoku, Island, Stufe 2) stehen jetzt in `11-roadmap.md`, Spur B.
+
 Stand: 14. Dezember 2026. Dieser Plan beschreibt, wie die App umgebaut wird, damit Regionen als Datenpakete dazukommen können, ohne dass der Code für jede Region Sonderwege braucht. Er gehört zu Phase 9 der Roadmap (`09-roadmap.md`).
 
 ## Entscheidungen

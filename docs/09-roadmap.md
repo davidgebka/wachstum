@@ -1,5 +1,7 @@
 # 09 – Roadmap
 
+> **Abgelöst am 17. Dezember** durch `11-roadmap.md` (Gesamtplan mit Regionen, Spielgrafik, Bedienung und Pflege). Dieses Dokument bleibt als Nachschlagewerk.
+
 Stand: 14. Dezember 2026. Diese Roadmap fasst drei Quellen zusammen:
 
 - die offenen Vorhaben aus `08-oekosystem-und-regionen.md` (Punkte 5, 6 und „Für später“),
