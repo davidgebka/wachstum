@@ -1,0 +1,270 @@
+island.txt — Recherchebericht: Island (Gewächshaus / Gróðurhús)
+Dieser Bericht liefert die recherchierten Grundlagen für die Region Island im Gartenspiel „wachstum“ — ausgelegt als reines Innenraum-Szenario in einem erdwärmebeheizten Gewächshaus (gróðurhús), wie es in Hveragerði und Reykir (Ölfus) üblich ist. Sämtliche belegten Zahlen, Links und Normwerte stammen aus den verfügbaren Primär- und Sekundärquellen; wo Daten fehlen oder nicht unabhängig belegt sind, ist dies ausdrücklich mit „fehlt“, „(unsicher)“ oder „(geschätzt)“ gekennzeichnet, ohne Werte zu erfinden.
+0. KURZFASSUNG
+Ein isländisches Gewächshaus (gróðurhús) lebt von einem scharfen Gegensatz: Draußen herrschen subpolares Seeklima, Winterdunkelheit und häufige Niederschläge, während drinnen Erdwärme aus Bohrlöchern und Dampffeld-Systemen ganzjährig frostfreie Wachstumsbedingungen schafft. Im Unterschied zu einem Hausgarten in Süddeutschland ist das Licht — nicht die Kälte — der härteste Engpass: Im Dezember sinkt das Tageslicht in Reykjavík auf rund 4 Stunden 22 Minuten und die direkte Sonnenscheindauer auf 12,6 Stunden im Monat, weshalb Pflanzenlampen (Natriumdampf-Hochdruck/HPS und LED) im Winter unverzichtbar sind. Umgekehrt sorgt die Nähe zum Polarkreis im Mai und Juni für nahezu durchgehende Helligkeit von bis zu knapp 21 Stunden pro Tag. Für das Spiel „wachstum“ entsteht dadurch eine besondere Mechanik: Der Garten findet vollständig drinnen statt; Sturm, Schnee, Dunkelheit und Mitternachtssonne bleiben gedämpfte Kulisse hinter dem Glas und wirken nur indirekt über Licht, Heizbedarf, Dachlast und Lüftung. In Kombination mit Erdwärme, Hummelbestäubung und lokal verankerten Produkten wie Tomatensuppe, Rúgbrauð (Erdofen-Roggenbrot) oder Skyr entsteht ein ruhiges, technisch reizvolles Winter- wie Sommer-Simulationsszenario. Die größten Datenlücken liegen derzeit bei der vollständigen 1991–2020-Monatsreihe direkt für Hveragerði, bei Akureyri sowie bei detaillierten Kultur-, Schädlings- und Wasserverbrauchszahlen (siehe Abschnitt 15).
+1. STANDORTE
+Für die Region werden drei Referenzorte betrachtet: der Gewächshausort Hveragerði im Süden, die Hauptstadt Reykjavík mit der am besten dokumentierten Wetterstation sowie Akureyri im Norden als windgeschützter, winterkälterer Vergleichsort. Für Egilsstaðir im Osten liegt in den gesichteten Berichten nur ein Jahresmittelwert aus 2021 vor (4,0 °C, 0,2 °C über dem Normalwert 1991–2020) Veðurstofa Íslands.
+Ort | Breite | Länge | Höhe (m ü. M.) | Entfernung zur Küste | Lage
+Hveragerði (ehem. Teil von Ölfus, Suðurland) | 63,9992° N (63°59'57" N; Zentrum auch 64,00° N) | 21,2067° W (21°12'24" W; Zentrum auch -21,19° W) | ca. 15 m bis ~65 m (Ortsgebiet ab 15 m; Hveragarðurinn ~45 m; Reykir ~65 m) | fehlt | Hügelfuß / Tal am Fuß des Reykjafjall am Westufer des nicht zufrierenden Flusses Varmá (Sekundärdossier icelandexplained.com)
+Reykjavík (Hauptstadt) | 64°07' N (Küstenstation) | 21°54' W (Küstenstation) | fehlt | direkt an der Küste (Halbinseln, Buchten) | Küstenlage im Südwesten Islands Wikipedia
+Akureyri (Nordisland) | fehlt (ca. 100 km südlich des Polarkreises) | fehlt | fehlt | am Ende eines langen Fjords (Eyjafjörður), Entfernung zur offenen Küste fehlt | Fjordende, von hohen Bergen umgeben (abgeschirmt von starken Winden, eher binnenländischer Charakter) Wikipedia
+Hinweis zu Hveragerði: Als nächstgelegene häufig zitierte Küsten-Wetterstation des Veðurstofa Íslands im Süden dient in Jahresberichten oft Eyrarbakki (Jahresmittel 1991–2020 rechnerisch 4,9 °C; siehe Abschnitt 2). Die Gemeinde Ölfus als Verwaltungsumgebung liegt nach der Aggregatordatenbank db-city.com im Mittel auf 4 m Höhe bei 63,8578° N, -21,3842° W.
+2. KLIMA DRAUSSEN
+2.1 Reykjavík — Normalwerte 1991–2020
+Die Temperatur-, Niederschlags-, Schnee- und Sonnenscheindaten stammen aus der auf Normalwerten 1991–2020 basierenden Wikipedia-Zusammenstellung Template:Reykjavík weatherbox (kein direkter IMO-Rohdatendownload, aber in Übereinstimmung mit den IMO-bezogenen Angaben im Reiseblog northbound.is). Die Windgeschwindigkeit wird in northbound.is in km/h angegeben und hier per Division durch 3,6 in m/s umgerechnet.
+Monat | Tagesmax. (°C) | Tagesmin. (°C) | Niederschlag (mm) | Tage ≥1 mm | Sonnenstunden | Tage mit Frost | Schneetage (≥0 cm) | Windmittel (m/s) | Sturmtage (≥20 m/s)
+Jan | 3,2 | −1,7 | 87,1 | 15,3 | 22,6 | fehlt | 12,2 | 5,3 (19 km/h) | fehlt
+Feb | 3,3 | −1,9 | 90,6 | 15,0 | 61,6 | fehlt | 12,4 | 5,6 (20 km/h) | fehlt
+Mär | 4,2 | −1,3 | 80,7 | 14,2 | 110,3 | fehlt | 9,6 | 5,3 (19 km/h) | fehlt
+Apr | 6,9 | 1,0 | 59,0 | 12,0 | 165,1 | fehlt | 2,1 | 4,7 (17 km/h) | fehlt
+Mai | 10,1 | 4,0 | 52,6 | 10,8 | 209,0 | fehlt | 0,3 | 4,4 (16 km/h) | fehlt
+Jun | 13,0 | 7,2 | 43,3 | 9,3 | 189,5 | fehlt | 0,0 | 3,9 (14 km/h) | fehlt
+Jul | 14,9 | 9,1 | 49,9 | 10,3 | 183,1 | fehlt | 0,0 | 3,3 (12 km/h) | fehlt
+Aug | 14,1 | 8,6 | 64,5 | 11,6 | 164,8 | fehlt | 0,0 | 3,6 (13 km/h) | fehlt
+Sep | 11,4 | 6,2 | 87,0 | 15,0 | 118,3 | fehlt | 0,0 | 4,4 (16 km/h) | fehlt
+Okt | 7,6 | 2,7 | 79,8 | 13,1 | 91,6 | fehlt | 0,6 | 4,4 (16 km/h) | fehlt
+Nov | 4,7 | −0,1 | 86,5 | 13,7 | 39,7 | fehlt | 5,3 | 4,7 (17 km/h) | fehlt
+Dez | 3,3 | −1,6 | 94,9 | 14,6 | 12,6 | fehlt | 12,6 | 5,0 (18 km/h) | fehlt
+Jahr | 8,1 | 2,7 | 875,9 | 154,9 | 1.368,2 | fehlt | 55,1 | ~4,6 (Mittelwert der 12 Monate, geschätzt) | fehlt
+Ergänzende Normalwerte Reykjavík (1991–2020): Jahresmitteltemperatur 5,1 °C, mittlerer Schneefall 101,8 cm/Jahr (März 23,2 cm, Jan 19,9 cm, Dez 17,8 cm, Feb 17,1 cm, Apr 12,1 cm, Nov 8,7 cm, Mai 1,6 cm, Okt 1,4 cm), relative Luftfeuchte im Jahresmittel 77,8 %, UV-Index 0 in Nov–Feb und maximal 4 in Jun/Jul. Im Rekordjahr 2025 erreichte das Landesmittel 5,2 °C (+1,1 °C über 1991–2020) und Reykjavík 924,2 mm Niederschlag (+6 % über Normal) Veðurstofa Íslands.
+2.2 Hveragerði (Referenz: Eyrarbakki)
+Für Hveragerði selbst liegt in den vorliegenden Quellen keine geschlossene Monatsreihe 1991–2020 vor. Als nächstgelegene Südküsten-Station des Veðurstofa Íslands lässt sich für Eyrarbakki das Jahresmittel 1991–2020 aus vier Jahresberichten konsistent rückrechnen (Jahreswert minus Abweichung vom Normalwert 1991–2020): 2021 betrug das Jahresmittel 5,0 °C (+0,1 °C Abweichung) Veðurstofa Íslands, 2023 lag es bei 4,8 °C (−0,1 °C) Veðurstofa Íslands, 2024 bei 4,2 °C (−0,7 °C) Veðurstofa Íslands und 2025 bei 5,7 °C (+0,8 °C) Veðurstofa Íslands. Alle vier Jahre führen übereinstimmend auf einen Normalwert 1991–2020 von 4,9 °C.
+Alle Monatswerte für Hveragerði bzw. Eyrarbakki (Tagesmax., Tagesmin., Niederschlag, Niederschlagstage, Sonnenstunden, Frosttage, Schneetage, Wind, Sturmtage): fehlt.
+2.3 Akureyri — Normalwerte 1991–2020 (fragmentarisch)
+Für Akureyri sind in den vorliegenden Quellen nur einzelne Normalwerte aus Wikipedia belegt; aus den IMO-Abweichungen für 2021 und einer auf IMO-Daten verweisenden Zusammenfassung für Mai 2025 lassen sich zusätzlich zwei Sonnenschein-Normalwerte rückrechnen.
+Monat | Tagesmax. (°C) | Tagesmin. (°C) | Niederschlag (mm) | Tage ≥1 mm | Sonnenstunden | Tage mit Frost | Schneetage (≥0 cm) | Windmittel (m/s) | Sturmtage (≥20 m/s)
+Jan | 2,7 | −3,5 | 60,2 | 11,1 | fehlt | fehlt | 22,0 | fehlt | fehlt
+Feb | 2,6 | −3,6 | 52,2 | 10,2 | fehlt | fehlt | 16,9 | fehlt | fehlt
+Mär | fehlt | fehlt | fehlt | 9,9 | fehlt | fehlt | fehlt | fehlt | fehlt
+Apr | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt
+Mai | fehlt | fehlt | fehlt | fehlt | ca. 171,0 (rückgerechnet aus Mai 2025: 255,5 h, +84,5 h über Normal) | fehlt | fehlt | fehlt | fehlt
+Jun | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt
+Jul | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt
+ | Aug | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt
+Sep | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt
+Okt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt
+Nov | fehlt | fehlt | fehlt | 10,9 | fehlt | fehlt | fehlt | fehlt | fehlt
+Dez | fehlt | fehlt | fehlt | 12,0 | fehlt | fehlt | fehlt | fehlt | fehlt
+Jahr | 7,8 | 1,4 | 573,9 | 108,5 | ca. 1.051,1 (rückgerechnet aus 2021: 1.291,1 h, +240 h über Normal) | fehlt | fehlt | fehlt | fehlt
+Kontrast: Akureyri verzeichnet deutlich weniger Jahresniederschlag als Reykjavík (573,9 mm vs. 875,9 mm), kältere Wintertage (Januar-Mittel −0,5 °C vs. +0,7 °C; Februar −0,8 °C vs. +0,5 °C), aber im Januar fast doppelt so viele Schneetage (22,0 vs. 12,2).
+2.4 Polarnacht, Mitternachtssonne und Tageslänge
+Echte Mitternachtssonne tritt in Island nur auf der nördlich vorgelagerten Insel Grímsey auf; der Rest des Landes liegt knapp südlich des Polarkreises, erlebt im Hochsommer aber nur eine kurze Dämmerungsphase und rund zwei Wochen durchgehende Helligkeit Wikipedia: Climate of Iceland. Für Reykjavík (64°07' N) nennt der Reiseblog northbound.is die folgende mittlere Tageslichtdauer je Monat; exakte Uhrzeiten für Sonnenauf- und -untergang sowie separate Daten für Hveragerði fehlen.
+Monat | Jan | Feb | Mär | Apr | Mai | Jun | Jul | Aug | Sep | Okt | Nov | Dez
+Tageslicht Reykjavík (h:min) | 5:35 | 8:35 | 11:49 | 15:09 | 18:29 | 20:51 | 19:34 | 16:18 | 13:00 | 9:43 | 6:30 | 4:22
+2.5 Sturm, Wind, Schnee und Schneelast
+Im Mittel weht der Wind in Reykjavík am stärksten im Spätwinter (Februar 5,6 m/s) und am schwächsten im Hochsommer (Juli 3,3 m/s). Konkrete Statistiken zu Sturmtagen (≥20 m/s) sowie gemessene Schadenswirkungen von Windböen auf Gewächshaus-Glasdächer oder Folien fehlen in den Quellen.
+Schnee liegt in Reykjavík im 1991–2020-Mittel an 55,1 Tagen im Jahr, konzentriert auf November bis März (Oktober 0,6; November 5,3; Dezember 12,6; Januar 12,2; Februar 12,4; März 9,6; April 2,1; Mai 0,3 Tage). Die Schwankung zwischen den Jahren ist enorm: 2021 gab es in Reykjavík nur 17 Tage mit geschlossener Schneedecke (38 unter dem Mittel 1991–2020) Veðurstofa Íslands, während im Oktober 2025 eine Rekord-Schneehöhe von 40 cm gemessen wurde Veðurstofa Íslands.
+Für die Schneelast (snjóálag) auf Dächern gilt in Island die Norm ÍST EN 1991-1-3:2003 (bzw. FS ENV 1991-1-3:2003) samt nationalem Anhang. In kommunalen Bauunterlagen wird für Zone 1 (z. B. Reykjavík) ein Grundwert von 2,1 kN/m² genannt (in einem Einzeldokument wird zusätzlich ein Ansatz von 1,0 kN/m² erwähnt; in manchen Plänen ist die Einheit verkürzt als „kN/m“ abgedruckt) reykjavik.is. Für Zone 2 nennt ein Bauplan aus Fjallabyggð (Nordisland) 3,0 kN/m² teikningar.fjallabyggd.is. Spezifische Dachlast-Vorgaben für beheizte Gewächshäuser in Hveragerði (wo Schnee schneller abtauen kann) fehlen.
+2.6 Erdbeben und Vulkanausbrüche
+Hveragerði und Ölfus liegen in einer seismisch aktiven Zone Süd-Islands. Beim Ölfus-Erdbeben vom 29. Mai 2008 (Momentenmagnitude Mw 6,3) wurden Wohngebäude in Hveragerði beschädigt; oberhalb der Gartenbauschule Reykir riss laut dem Dossier icelandexplained.com ein Hang auf, und es entstand der Säure-Schlammkessel Leirgerður. In den meteorologischen Jahresberichten wird die Reykjanes-Halbinsel im Kontext regionaler Bedingungen erwähnt; konkrete Primärquellen dazu, ob jüngere Vulkanausbrüche auf Reykjanes den laufenden Gewächshausbetrieb in Hveragerði direkt stören, liegen nicht vor (fehlt).
+3. DAS GEWÄCHSHAUS
+3.1 Fläche, Geschichte und Bauart
+Der kommerzielle Gewächshausbau in Island begann 1924 (erste dokumentierte Erdwärme-Kartoffelversuche 1850; Pionier-Gewächshäuser in Hveragerði laut Sekundärdossier ab 1929 durch Sigurður Sigurðsson) icelandexplained.com, World Geothermal Congress / CPDB. Landesweit umfasste die Gewächshausfläche laut der älteren Erhebung rund 18,5 ha (185.596 m²; aufgeteilt in >50 % Gemüse, 28 % Schnittblumen, 6 % Topfpflanzen, 10 % Baumschule/Beetpflanzen) und laut Bericht von 2023 etwa 25 ha Arctic Portal.
+Typische Betriebsgrößen (m², Firsthöhe) speziell in Hveragerði fehlen in den Quellen. Für ein Hobbygewächshaus nennt ein Inserat im Fachblatt Bændablaðið (2020) als Beispiel ein Aluminiumhaus mit 181 cm Wandhöhe, 254 cm Firsthöhe und 4 mm gehärtetem Glas (hert gler) Bændablaðið 2/2020.
+3.2 Erdwärme, Lüftung, Kunstlicht, Schatten, Bestäubung und Wasser
+Bereich | Belegte Werte & Aussagen | Lücken / Fehlendes
+Erdwärme & Heizung | Landesweite Direktnutzung in Gewächshäusern (Orkustofnun, Daten 2023): 75 MW installierte Leistung, 648 TJ/Jahr (= 180 GWh/Jahr) EGC 2025 Country Update. Ältere Schätzung (2001): 216 GWh/Jahr bei 1.200 kWh/m²/Jahr (Orkusparnefnd 1987). Definition: Niedrigtemperaturgebiete <150 °C in 1 km Tiefe, Hochtemperaturgebiete >200 °C in 1 km Tiefe Samorka Hitaveituhandbók. Freiland-Bodenheizung (Gemüse): Ziel 20–23 °C Bodentemperatur, ca. 130 kWh/m²/Jahr. | Konkrete Bohrloch-Wassertemperatur (°C) in Hveragerði, Verbrauch in l/h und l/m², Rohrdurchmesser, Notheizung bei Ausfall: fehlt.
+Lüftung & CO₂ | In einem Erdbeer-Versuch (Bændablaðið 2020) wurden 800 ppm CO₂ und 8 °C Temperatur gefahren. | Typische Fenster-/Klappenflächen, Ventilatorleistung und relative Zielluftfeuchte (%): fehlt.
+Kunstlicht | Im Winter liegt die Globalstrahlung weit unter dem Pflanzenminimum; selbst im Sommer wird Zusatzlicht für hohe Gemüseerträge eingesetzt. Fast alle Schnittblumenbetriebe nutzen Assimilationslicht, im Gemüsebau ca. 35 % der Fläche (Stand ~2001). Die Agraruniversität (Landbúnaðarháskóli Íslands, LbhÍ) erforscht den Umstieg bzw. die Kombination von HPS (Natriumdampf-Hochdruck) und LED für Tomaten, Gurken, Erdbeeren und Jungpflanzen (Rit LbhÍ Nr. 135, Nr. 117, Nr. 103, Nr. 30). | Genaue Lichtstunden im Winter (h/Tag), Stromverbrauch (kWh/m²) und prozentuale Ertragssteigerung: fehlt.
+Schatten | Keine Primärdaten in den Quellen. | Einsatz von Vorhängen, Kalkanstrich oder Folie im Sommer: fehlt.
+Bestäubung | In isländischen Tomatengewächshäusern (z. B. Friðheimar) werden Hummeln (hunangsflugur / randaflugur) bzw. Bienen (býflugur) eingesetzt, da reines Luftaufwirbeln per Gebläse nicht ausreicht miðjan.is, nature.is. | Anzahl Hummeln je Gewächshaus, Lebensdauer eines Volkes, Kosten je Kasten: fehlt.
+Wasser | Im Erdbeer-Versuch wurde eine Nährlösung verabreicht. | Hahn, Regenrinne, Umlaufsystem, Drainage sowie Liter je Pflanze und Tag: fehlt.
+3.3 Ausstattung und Deko (Gamedesign-Vorschläge)
+Da zu Möbeln und Requisiten in isländischen Gewächshäusern keine Primärquellen vorliegen, sind die folgenden Beschreibungen bewusste, alltagsnahe Stilvorschläge fürs Spiel (keine belegten Inventardaten):
+Objekt | Typisches Aussehen (Vorschlag)
+Holztisch | Schlichter, verwitterter Arbeitstisch aus hellem Kiefernholz mit Erdflecken, kleinen Wasserkränzen und einem Nagel an der Seite für Schere und Bindegarn.
+Metallregal | Verzinktes Steckregal entlang der Seitenwand, vollgeräumt mit Saatgutdosen, Düngerflaschen und gestapelten Kunststoff-Anzuchtschalen.
+Sitzbank | Niedrige Holzbank neben den wärmenden Heizungsrohren, über der oft ein feuchtes Handtuch oder eine Wolljacke zum Trocknen liegt.
+Gießkanne | Robuste, leicht verbeulte Metall- oder Plastikkanne mit langem Ausguss für gezieltes Angießen von Jungpflanzen.
+Heizungsventile | Markante, meist etwas angelaufene Messing- oder Gusseisen-Handräder an den dicken Vor- und Rücklaufrohren, die an kalten Morgen leise knacken und warm strahlen.
+Außentür mit Schneeschaufel | Schwere, abgedichtete Tür mit Kondenswasser im Rahmen; gleich daneben lehnt eine breite, leichte Aluminium- oder Kunststoff-Schneeschaufel für verwehte Schwellen.
+Kaffeekanne am Fenster | Schlichte Thermoskanne samt Keramikbecher auf einem schmalen Holzbrett direkt am Glas, mit Blick auf grauen Himmel oder weißes Gestöber draußen.
+Regal mit Töpfen | Schmales Brett oder altes Leiterregal mit unterschiedlich großen Terrakotta- und Plastiktöpfen, teils mit Kalkrändern, sortiert nach Anzuchtgröße.
+4. KULTUREN (ca. 40 Kulturen)
+Nur für einen kleinen Teil der Kulturen sind in den vorliegenden isländischen Quellen konkrete Gewächshaus-Hinweise belegt — vor allem für Tomate, Gurke, Erdbeere, Kartoffel, Zwerg-Cavendish-Banane (im Tropenhaus der Gartenbauschule Reykir) sowie allgemein Schnittblumen, Topf- und Beetpflanzen. Die folgende Tabelle listet 40 im isländischen Kontext relevante Kulturpflanzen (Nutz- und Zierpflanzen) als Spieldaten-Gerüst. Fehlende Anbauparameter (Monate, Abstände, Temperaturen) sind durchgängig als „fehlt“ markiert, um keine Werte zu erfinden. Bei nicht direkt in den Quellen genannten isländischen Namen gilt „(unsicher)“.
+Name deutsch | Isländisch (Íslenska) | Familie | Aussaat (Mon.) | Pflanzung (Mon.) | Ernte (Mon.) | Abstand Reihe / Reihen (cm) | Wasserbedarf | Temp.-Opt. (°C) | Hitzegrenze (°C) | Besonderheit
+Tomate | tómatur | Solanaceae | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | Bestäubung durch Hummeln (hunangsflugur); Kunstlicht HPS/LED
+Salatgurke | agúrka / gúrka (unsicher) | Cucurbitaceae | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | Kunstlicht HPS/LED für Jungpflanzen & Kultur
+Paprika | paprika (unsicher) | Solanaceae | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt
+Chili | eldpipar (unsicher) | Solanaceae | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt
+Aubergine | eggaldin (unsicher) | Solanaceae | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt
+Kopfsalat | höfuðsalat (unsicher) | Asteraceae | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt
+Blattsalat | salat (unsicher) | Asteraceae | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt
+Rucola | klettasalat (unsicher) | Brassicaceae | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt
+Spinat | spínat (unsicher) | Amaranthaceae | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt
+Mangold | blaðbeðja (unsicher) | Amaranthaceae | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt
+Radieschen | radísa (unsicher) | Brassicaceae | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt
+Möhre / Karotte | gulrót (unsicher) | Apiaceae | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt
+Kartoffel | kartafla (unsicher) | Solanaceae | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | In Island seit 1850 Versuche in erdwärmebeheiztem Boden
+Frühlingszwiebel | vorlaukur (unsicher) | Amaryllidaceae | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt
+Schnittlauch | graslaukur (unsicher) | Amaryllidaceae | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt
+Petersilie | steinselja (unsicher) | Apiaceae | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt
+Dill | dill (unsicher) | Apiaceae | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt
+Basilikum | basilíka (unsicher) | Lamiaceae | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt
+Koriander | kóríander (unsicher) | Apiaceae | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt
+Thymian | timían (unsicher) | Lamiaceae | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt
+Rosmarin | rósmarín (unsicher) | Lamiaceae | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt
+Minze | mynta (unsicher) | Lamiaceae | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt
+Oregano | óreganó (unsicher) | Lamiaceae | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt
+Weißkohl | hvítkál (unsicher) | Brassicaceae | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt
+Rotkohl | rauðkál (unsicher) | Brassicaceae | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt
+Blumenkohl | blómkál (unsicher) | Brassicaceae | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt
+Brokkoli | spergilkál (unsicher) | Brassicaceae | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt
+Grünkohl | grænkál (unsicher) | Brassicaceae | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt
+Chinakohl | kínakál (unsicher) | Brassicaceae | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt
+Kohlrabi | hnúðkál (unsicher) | Brassicaceae | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt
+Steckrübe | rófa (unsicher) | Brassicaceae | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt
+Rote Bete | rauðrófa (unsicher) | Amaranthaceae | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt
+Erbse | grænar baunir (unsicher) | Fabaceae | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt
+Buschbohne | stangabaun / baun (unsicher) | Fabaceae | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt
+Zucchini | kúrbítur (unsicher) | Cucurbitaceae | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt
+Erdbeere | jarðarber | Rosaceae | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | LED-Versuche; 8 °C & 800 ppm CO₂ im Versuch
+Zwerg-Cavendish-Banane | banani (unsicher) | Musaceae | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | Bekannt aus dem tropischen Schaugewächshaus in Reykir
+Rose (Schnittblume) | rós (unsicher) | Rosaceae | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | Schnittblumen: ~28 % der Gewächshausfläche, fast alle mit Kunstlicht
+Hortensie | hortensía | Hydrangeaceae | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | Als Zierpflanze bei artangi.is gelistet
+Rittersporn | riddaraspori | Ranunculaceae | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | fehlt | Blüht im Sommer, lockt Schmetterlinge und Hummeln an
+5. OBST UND BEERE IM GEWÄCHSHAUS
+Name deutsch | Isländisch (Íslenska) | Blüte (Mon.) | Bestäubung | Ernte (Mon.) | Ertrag je Pflanze / Baum (kg) | Pflegearbeiten im Jahr
+Tomate | tómatur | fehlt | Hummel (hunangsflugur) | fehlt | fehlt | Hummelvölker einsetzen; Zusatzlicht HPS/LED
+Paprika | paprika (unsicher) | fehlt | fehlt | fehlt | fehlt | fehlt
+Erdbeere | jarðarber | fehlt | fehlt | fehlt | fehlt | Nährlösung, CO₂ (800 ppm im Versuch), LED-Lichtversuche
+Johannisbeere | rifsber (unsicher) | fehlt | fehlt | fehlt | fehlt | fehlt
+Himbeere | hindber (unsicher) | fehlt | fehlt | fehlt | fehlt | fehlt
+Apfel (Spalier) | epli (unsicher) | fehlt | fehlt | fehlt | fehlt | fehlt
+Birne (Spalier) | pera (unsicher) | fehlt | fehlt | fehlt | fehlt | fehlt
+Banane (Zwerg-Cavendish) | banani (unsicher) | fehlt | fehlt | fehlt | fehlt | Nur im tropischen Schaugewächshaus (Reykir) belegt
+6. SAMMELN ENTFÄLLT
+Dieser Abschnitt entfällt als Spielinhalt. Zu der Frage, welche Wildpflanzen aus der Umgebung (z. B. Hvönn / Angelika oder Blaubeeren) belegbar als Samen oder Ableger ins Gewächshaus geholt werden, liegen keine Quellenbelege vor: entfällt.
+7. TIERE IM GEWÄCHSHAUS
+7.1 Gäste und Schädlinge im Gewächshaus
+Zu konkreten Befallsmonaten, Schadbildern, Nützlingseinsatz, Lebensdauern und Kosten von Blattläusen, Weißen Fliegen, Spinnmilben, Trauermücken, Thripsen, Schnecken, Mäusen und Spinnen in isländischen Gewächshäusern liegen keine Primärquellen vor.
+Deutsch | Isländisch | Lateinisch | Monate | Schaden | Nutzen | Gegenmittel
+Blattläuse | blaðlús (unsicher) | Aphidoidea | fehlt | fehlt | fehlt | fehlt
+Weiße Fliege | mjöllús (unsicher) | Aleyrodidae | fehlt | fehlt | fehlt | fehlt
+Spinnmilben | spunnamaur (unsicher) | Tetranychidae | fehlt | fehlt | fehlt | fehlt
+Trauermücken | sorgarmý (unsicher) | Sciaridae | fehlt | fehlt | fehlt | fehlt
+Thripse | þríp (unsicher) | Thysanoptera | fehlt | fehlt | fehlt | fehlt
+Schnecken | snigill (unsicher) | Gastropoda | fehlt | fehlt | fehlt | fehlt
+Mäuse (Winter) | mús (unsicher) | Mus musculus | fehlt | fehlt | fehlt | fehlt
+Spinnen | könguló (unsicher) | Araneae | fehlt | fehlt | fehlt | fehlt
+7.2 Nützlinge und Hummeln
+Für Raubmilben, Schlupfwespen und Florfliegen fehlen isländische Gewächshausdaten zu Wirkung, Lebensdauer und Kosten vollständig (fehlt). Hummeln (hunangsflugur / randaflugur) hingegen sind im isländischen Gewächshausbau (u. a. bei Friðheimar) für die Bestäubung von Tomaten etabliert, da mechanische Luftverwirbelung durch Gebläse allein nicht ausreicht miðjan.is, nature.is. Konkrete Volksgröße, Lebensdauer, Nachbestellungsintervalle und Kosten sind jedoch nicht belegt (fehlt).
+7.3 Haustiere zu Hause und Besuchstiere im Gewächshaus
+Als typische isländische Hunderasse wird in mehreren Namensportalen der Isländische Schäferhund (Íslenski fjárhundurinn) genannt dognamed.com. Offizielle isländische Haustierregister-Rankings liegen nicht vor; die folgenden 10 isländischen Hundenamen stammen aus Sekundär- bzw. Community-Quellen: Perla (laut einer internationalen Auswertung von Budget Direct, zitiert in apartmenttherapy.com und abandonedpetrescue.org, der beliebteste weibliche Hundename in Island), sowie aus Nutzerberichten auf Reddit r/Iceland und r/Iceland (2021) Snati, Hvutti, Tryggur, Sámur, Brúsi, Vaskur, Tinna, Freyja und Aska.
+Für 10 beliebte Katzennamen in Island gibt es keinen Quellenbeleg (fehlt; ein allgemeiner Ratgeber von Forbes nennt ohne Island-Bezug lediglich internationale Maine-Coon-Spitzenreiter wie Luna und Simba).
+Für Besuchstiere im Gewächshaus (reine Spielvorschläge: Mäuse, Spinnen, Hummeln und gelegentlich Nachbarskatzen) lassen sich aus englischsprachigen Hundenamenslisten mit isländischen Wortbedeutungen (dognamed.com, dogsplanet.com) acht passende isländische Namen ableiten: Frosti (Frost), Eldur (Feuer), Birta (Helligkeit), Aska (Asche), Grár (Grau), Hvítur (Weiß), Blóma (Blüte) und Álfur (Elf).
+8. GARTENJAHR
+8.1 Monatsübersicht (Januar bis Dezember)
+Konkrete isländische Betriebskalender pro Monat fehlen in den Quellen. Die Tabelle verbindet die belegten Klimadaten für Reykjavík (1991–2020) mit den sich daraus plausibel ergebenden Rahmenarbeiten im Gewächshaus (die Arbeitsaufgaben selbst sind daher als „(geschätzt)“ zu verstehen).
+Monat | Außenklima Reykjavík (Tageslicht / Mitteltemp. / Sonne / Schneetage) | Rahmenarbeiten im Gewächshaus
+Jan | 5:35 h / 0,7 °C / 22,6 h / 12,2 d | Heizung & Rohre prüfen, Kunstlicht (HPS/LED) maximal fahren, Schneelast an der Tür prüfen (geschätzt)
+Feb | 8:35 h / 0,5 °C / 61,6 h / 12,4 d | Kunstlicht hoch, erste Jungpflanzen-Anzucht, weiter auf Dach-Schnee achten (geschätzt)
+Mär | 11:49 h / 1,2 °C / 110,3 h / 9,6 d | Zunehmendes Naturlicht nutzen, erste Lüftung an sonnigen Mittagen, Hummelkästen prüfen (geschätzt)
+Apr | 15:09 h / 3,7 °C / 165,1 h / 2,1 d | Kunstlicht schrittweise reduzieren, verstärkt lüften, Gießmenge steigern (geschätzt)
+Mai | 18:29 h / 6,7 °C / 209,0 h / 0,3 d | Sonnenreichster Monat in Reykjavík: regelmäßig lüften, Schattierung vorbereiten (geschätzt)
+Jun | 20:51 h / 9,8 °C / 189,5 h / 0,0 d | Längste Tage, fast durchgehend hell; lüften, beschatten, Haupternte starten (geschätzt)
+Jul | 19:34 h / 11,6 °C / 183,1 h / 0,0 d | Wärmster Monat: Überhitzung per Lüftung & Schatten vermeiden, hohe Wasserabgabe (geschätzt)
+Aug | 16:18 h / 11,0 °C / 164,8 h / 0,0 d | Weiter Haupternte, gegen Monatsende Zusatzlicht für Herbstkulturen planen (geschätzt)
+Sep | 13:00 h / 8,5 °C / 118,3 h / 0,0 d | Feuchter Herbstbeginn: lüften gegen Kondensfeuchte, Heizung hochregeln, Kunstlicht wieder einschalten (geschätzt)
+Okt | 9:43 h / 4,9 °C / 91,6 h / 0,6 d | Stark abnehmendes Tageslicht, erste Schneerisiken (vgl. Okt. 2025: 40 cm), Lichtbetrieb sichern (geschätzt)
+Nov | 6:30 h / 2,2 °C / 39,7 h / 5,3 d | Winterbetrieb: Heizung und Pflanzenlampen laufen dauerhaft, UV-Index 0 (geschätzt)
+Dez | 4:22 h / 0,8 °C / 12,6 h / 12,6 d | Dunkelster Monat: volle Abhängigkeit von Kunstlicht und Erdwärme, Winterstille im Betrieb (geschätzt)
+8.2 Feste im Betriebsjahr
+Mittsommer (Jónsmessa, 24. Juni) fällt in die Zeit des längsten Tageslichts (rund 20:51 h in Reykjavík); konkrete Betriebstraditionen im Gewächshaus sind in den Quellen nicht belegt (fehlt). Die Weihnachtszeit (Jólaljós, Lichterkranz) fällt in den dunkelsten Monat (rund 4:22 h Tageslicht, 12,6 Sonnenstunden in Reykjavík); Lichterketten als Stimmungsbild sind im Spiel passend, quellenmäßig zum Gewächshausbetrieb aber ebenfalls nicht belegt (fehlt).
+8.3 Isländische Sprichwörter und Wetterregeln
+In den Quellen sind einschlägige Standardwerke belegt — Íslenskir málshættir og orðskviðir von Jón G. Friðjónsson (2014) mbl.is sowie Íslenskir málshættir og snjallyrði von Nanna Rögnvaldardóttir und Veðurfræði Eyfellings utgafuskra.is. Einzelne wortwörtliche Sprichwörter oder Wetterregeln liegen jedoch nicht in den Auszügen vor; um keine Zitate zu erfinden: fehlt (10–15 Regeln müssen direkt aus den genannten Büchern nachgetragen werden).
+9. KLANG
+Die folgende Klanglandschaft ist eine atmosphärische Gamedesign-Ausarbeitung, abgestimmt auf die belegten Klimamuster (Sturm/Wind vor allem Oktober–März, Regen ganzjährig mit 154,9 Niederschlagstagen/Jahr in Reykjavík, Hummeln im Tomatenhaus):
+Geräusch | Monate | Tageszeit | Wie es klingt
+Heizungsrohre | Okt–Apr (leiser ganzjährig) | morgens / abends / nachts | Tiefes, metallisches Knacken beim Aufheizen, dazwischen leises Gluckern und sanftes Rauschen von strömendem Warmwasser.
+Ventilatoren / Lüftung | ganzjährig (stärker Mai–Sep) | tagsüber | Gleichmäßiges, tiefes Summen, das sich im leeren Glashaus weich an den Scheiben bricht.
+Glas bei Sturm | v. a. Okt–Mär | unregelmäßig | Feines Singen in den Aluminiumprofilen, bei Böen kurzes Klopfen und gedämpftes Ächzen der Rahmen.
+Wind an der Tür | Okt–Mär | abends / nachts | Dumpfes Heulen am Türspalt, gelegentlich ein sanftes Rütteln an der Klinke.
+Hummeln (hunangsflugur) | Blühphase (ganzjährig bei Kunstlicht) | tagsüber | Warmes, tiefes Brummen zwischen den Tomatenreihen, ein ruhiges Zeichen für aktive Bestäubung.
+Regen auf dem Glas | ganzjährig (Peak Sep–Mär) | jederzeit | Erst einzelne, helle Tropfen, dann ein dichtes, prasselndes Rauschen über dem Kopf — im Inneren aber trocken und warm.
+Winterstille | Nov–Feb | nachmittags / nachts | Bei Windstille und frischem Schnee außen wirkt der Raum wie wattiert; nur die Rohre und das leise Surren der Lampen bleiben hörbar.
+Außengeräusche (Kulisse) | ganzjährig | tagsüber | Durch das Glas stark gedämpft: entferntes Möwengeschrei oder das dumpfe Meckern von Schafen am Zaun — nie aufdringlich, nie Teil des Gameplays.
+10. KÜCHE UND VORRÄTE
+Nur drei kulinarische Bezüge sind in den vorliegenden Quellen direkt mit Hveragerði bzw. isländischen Gewächshäusern verknüpft: Rúgbrauð (Roggenbrot aus den Erdbackgruben Brauðholur in Hveragarðurinn, Hveragerði), Skyr (historisch seit 1930 in der dampfpasteurisierten Molkerei Mjólkurbú Ölfusinga in Hveragerði hergestellt) und Tomatensuppe (bekanntes Produkt isländischer Tomaten-Gewächshäuser wie Friðheimar). Haltbarkeits- und Rezeptdetails fehlen in den Quellen.
+Gericht / Vorrat | Isländisch | Zutaten aus Abschn. 4–6 | Saison | Haltbarkeit | Kurze Beschreibung
+Erdofen-Roggenbrot | rúgbrauð | keine Gewächshauszutat (Basis: Roggen; traditionell in Brauðholur-Backgruben) | ganzjährig | fehlt | Dichtes, leicht süßliches Brot, das in Hveragerði traditionell in Erdwärmegruben gebacken wird.
+Skyr | skyr | optional mit Erdbeeren (jarðarber) | ganzjährig | fehlt | Sauermilchprodukt; in Hveragerði historisch durch dampfpasteurisierte Verarbeitung in der Mjólkurbú Ölfusinga bekannt.
+Tomatensuppe | tómatsúpa | Tomate (tómatur), Kräuter (z. B. Basilikum) | ganzjährig (Gewächshaus) | fehlt | Warmes Klassiker-Gericht direkt aus dem isländischen Tomaten-Gewächshaus miðjan.is.
+Trockenfisch | harðfiskur (unsicher) | fehlt | ganzjährig | fehlt | Traditionelle Pause-Beilage (ohne direkten Gewächshausbezug in den Quellen).
+Fleischsuppe mit Gemüse | kjötsúpa (unsicher) | Kartoffel, Steckrübe, Kohl, Möhre (unsicher) | Herbst/Winter (geschätzt) | fehlt | Deftige Suppe, die im Spiel geerntetes Wurzel- und Kohlgemüse verwertet.
+Eingelegtes Gemüse | súrsað grænmeti (unsicher) | Gurke, Radieschen, Rote Bete, Kohl | Sommer/Herbst (geschätzt) | fehlt | Haltbarmachung der Sommerschwemme für die dunklen Wintermonate.
+Blaubeermarmelade | bláberjasulta (unsicher) | entfällt (keine Kultur in Abschn. 4–6) | entfällt | fehlt | Hinweis: Da Wildsammeln in Island entfällt, nur als zugekaufter Vorrat sinnvoll.
+Kräuterkartoffeln | kartöflur með kryddjurtum (unsicher) | Kartoffel, Dill, Petersilie, Schnittlauch | Sommer (geschätzt) | fehlt | Einfaches Alltagsgericht aus frischen Gewächshaus- oder Erdwärmeboden-Kartoffeln.
+Gurkensalat mit Dill | agúrkusalat (unsicher) | Gurke, Dill | ganzjährig (geschätzt) | fehlt | Frische Beilage aus eigener Gewächshaus-Ernte.
+Erdbeeren mit Skyr | jarðarber með skyri (unsicher) | Erdbeere (jarðarber) | Frühjahr/Sommer (geschätzt) | fehlt | Schlichtes Dessert, das den isländischen Erdbeer-Gewächshausanbau aufgreift.
+11. KLEIDUNG
+Zu typischer Arbeitskleidung in isländischen Gewächshäusern liegen keine Primärquellen vor. Die folgende Übersicht ist ein Gamedesign-Vorschlag mit Fokus auf den Wechsel zwischen kaltem Außenweg und feucht-warmem Gewächshaus:
+Kleidungsstück | Form & Farbe (Vorschlag)
+Lopapeysa (Wollpullover) | Grob gestrickter Rundpassen-Pullover aus isländischer Schafwolle in Naturtönen (Wollweiß, Grau, Braun, Schiefer) — warm genug für zugige Türöffnungen, schnell ausziehbar bei Mittagssonne.
+Regenjacke (regnjakki) | Wetterfeste, weit geschnittene Jacke in Signalfarben (z. B. Senfgelb, Dunkelrot, Seegrün) mit Kapuze für den Weg durch Regen und Schneeregen.
+Gummistiefel (gúmmístígvél) | Hohe, schlichte Stiefel in Dunkelgrün, Schwarz oder Marineblau mit grobem Profil gegen feuchte Erde und Gießwasser.
+Mütze (húfa) | Eng anliegende Strickmütze aus Wolle, einfarbig in Grau, Rostrot oder Blau, fürs Schneeräumen an der Türschwelle.
+Handschuhe (hanskar) | Dünne, gummierte Gartenhandschuhe für Erde und Dornen; im Vorraum zusätzlich grobe Wollfäustlinge für draußen.
+Thermowäsche (ullarnærföt) | Körpernahe, dunkle Merinowoll- oder Funktionsschicht für die kalten Monate November bis März.
+Schürze (svunta) | Robuste Canvas- oder Wachstuchschürze in Moosgrün, Naturbeige oder Dunkelgrau mit tiefer Bauchtasche für Schere, Etiketten und Schnur.
+12. WASSER UND PAUSE
+12.1 Wasserquellen im Gewächshaus
+Konkrete technische Daten zu Kapazitäten (Liter), Förderweisen und Arbeitsaufwand fehlen in den Quellen (fehlt). Bekannt ist lediglich, dass Betriebe im Erdwärme-System Frischwasser über Wärmetauscher erhitzen (Geothermie-/Fernwärmeprinzip) und moderne Erdbeer-Versuche mit Nährlösungssystemen arbeiten. Für das Spiel empfiehlt sich folgende Struktur:
+Quelle | Kapazität | Förderweise | Arbeitsaufwand
+Hahn (Kalt-/Warmwasser) | fehlt | Druckleitung (fehlt) | gering (Kanne füllen)
+Regenrinne / Tank | fehlt | Schwerkraft vom Glasdach (fehlt) | mittel (Prüfen, schöpfen; im Winter Frostgefahr)
+Umlaufsystem (Nährlösung) | fehlt | Pumpe / Drainage (fehlt) | gering im Alltag, mittel bei Wartung
+Warmwasserbecken / Wärmespeicher | fehlt | Geothermie-Zulauf (fehlt) | gering (Temperaturkontrolle)
+12.2 Pause
+Die Pause ist ein atmosphärisches Gamedesign-Element (keine Quellenbelege): Man sitzt auf der Holzbank oder am schlichten Tisch direkt am Fenster, hält einen warmen Becher Kaffee (kaffi), isst dazu ein Stück Rúgbrauð, Skyr, getrockneten Fisch (harðfiskur) oder einfaches Gebäck (kleinur/kleinkökur) und schaut für einen Moment durch die beschlagenen Scheiben hinaus ins graue Licht oder den Schnee. Typische Gedanken dazu drehen sich um das warme Raumklima im Kontrast zum Wetter draußen („Erst mal einen Kaffee, draußen bläst es wieder“).
+13. BILDSPRACHE
+13.1 Licht und Farben über das Jahr
+Aus den Normalwerten für Reykjavík (1991–2020) ergeben sich starke jahreszeitliche Farbkontraste. Im Winter (Nov–Feb) herrscht bei nur 4:22–8:35 Stunden Tageslicht, 12,6–61,6 Sonnenstunden und UV-Index 0 draußen ein kühles Blau-Grau oder schneeweißes Diffuslicht; drinnen dominiert das warme, oft bernsteingelbe bis violett-weiße Leuchten der HPS- und LED-Pflanzenlampen, Dampf steigt aus feuchten Beeten und an den Heizungsrohren auf, und die unteren Glasränder sind von Kondenswasser beschlagen. In den Übergangsmonaten (Mär–Apr, Sep–Okt) bringt tief stehendes, silbrig-klares Streiflicht grüne Blätter und erste rote Tomaten vor nassen, dunklen Basalt- und Wiesenflächen draußen zum Leuchten. Im Sommer (Mai–Aug) lassen 16:18–20:51 Stunden Tageslicht und weiches, goldenes Abend- bzw. Dämmerungslicht (nahezu keine echte Nacht im Juni) das Gewächshaus fast schwebend wirken — klares Grün, tiefes Rot reifer Früchte und helle Holzoberflächen gegen ein weites, ruhiges Hellblau.
+13.2 Isländische Kunsttraditionen (Vorbilder)
+Für einen gemalten Spielstil liefert das Kunstmuseum Reykjavík (Listasafn Reykjavíkur / Kjarvalsstaðir) direkte Referenzen zum Maler Jóhannes S. Kjarval (1885–1972), in dessen Werk isländische Landschaft und Erzählung (saga) miteinander verschmelzen: Seasons in Kjarval's Art (Ausstellung zu den Jahreszeiten, Lichtstimmungen und Farben in Kjarvals Werk), The House of Art and Architecture: Kjarvalsstaðir (Dauerausstellung aus dem Nachlass) und Saga Kjarvalsstaða (geschichtlicher Überblick zum Kjarval-Museum). Zu isländischer Plakatkunst und historischen Postkarten liegen in den Quellen keine Links vor (fehlt).
+14. ALLTAGSSPRACHE FÜR SPRECHBLASEN
+Die folgenden 30 kurzen Sätze (höchstens 10 Wörter) sind Gamedesign-Dialogentwürfe auf natürlichem, herzlichem Isländisch (keine Zitate aus Quellen).
+# | Isländisch (Íslenska) | Deutsche Übersetzung | Situation
+1 | Úff, hvað það blæs úti í dag. | Puh, wie das heute draußen weht. | Wind rüttelt morgens an der Tür
+2 | Það er bara myrkur úti ennþá. | Draußen ist es noch stockdunkel. | Wintermorgen im Dezember
+3 | Loksins hætti að snjóa. | Endlich hat es aufgehört zu schneien. | Blick durchs Dachfenster
+4 | Ótrúlega bjart svona seint að kvöldi. | Unglaublich hell so spät am Abend. | Mitternachtssonne im Juni
+5 | Rigningin hljómar svo notalega á glerinu. | Der Regen klingt so gemütlich auf dem Glas. | Regenschauer am Nachmittag
+6 | Best að kveikja á ljósunum núna. | Am besten mache ich jetzt die Lichter an. | Morgens in der dunklen Jahreszeit
+7 | Þarf að lofta aðeins út. | Ich muss mal kurz durchlüften. | Wenn es drinnen zu warm/feucht wird
+8 | Gætum okkar á hitanum í dag. | Passen wir heute auf die Hitze auf. | Sonnentag im Juli
+9 | Lítil fræ, stórir draumar. | Kleine Samen, große Träume. | Beim Aussäen in Schalen
+10 | Pípan er orðin hlý og góð. | Das Rohr ist schön warm geworden. | Heizungskontrolle im Herbst
+11 | Nú vökvum við hægt og rólega. | Jetzt gießen wir langsam und ruhig. | Gießen der Jungpflanzen
+12 | Sjáðu þessar fallegu rauðu tómata! | Schau dir diese schönen roten Tomaten an! | Bei der Ernte
+13 | Hunangsflugurnar vinna vel í dag. | Die Hummeln arbeiten heute fleißig. | Summen zwischen den Blüten
+14 | Halló litla vinkona, komst þú inn? | Hallo kleine Freundin, bist du reingekommen? | Wenn eine Nachbarskatze reinschaut
+15 | Góðan daginn, elskan. | Guten Morgen, Schatz. | Begrüßung des Haustiers
+16 | Þú mátt sitja hér hjá ofninum. | Du darfst hier bei der Heizung sitzen. | Katze sucht einen warmen Platz
+17 | Engar mýs í dag, vona ég. | Keine Mäuse heute, hoffe ich. | Blick unter das Regal im Winter
+18 | Oh, hvað þetta ilmar vel! | Oh, wie gut das duftet! | Frisches Basilikum oder Tomatenlaub
+19 | Það er gott að vera inni hér. | Es ist schön, hier drinnen zu sein. | Stürmischer Winterabend
+20 | Fyrsta jarðarberið í ár! | Die erste Erdbeere dieses Jahr! | Freude bei der Frühernte
+21 | Æ, ég gleymdi að merkja pottinn. | Ach, ich habe vergessen, den Topf zu beschriften. | Kleiner Seufzer beim Umtopfen
+22 | Alltaf þetta sama vesen með rakann. | Immer derselbe Ärger mit der Feuchtigkeit. | Beschlagene Scheiben im Herbst
+23 | Jæja, svona er þetta bara. | Tja, so ist das eben. | Ruhiger Seufzer bei schlechtem Wetter
+24 | Kominn tími á kaffipásu. | Zeit für eine Kaffeepause. | Nach längerer Arbeit
+25 | Einn bolli af kaffi bjargar deginum. | Eine Tasse Kaffee rettet den Tag. | Pause am Fensterbrett
+26 | Eigum við að fá okkur smá skyr? | Sollen wir uns ein bisschen Skyr nehmen? | Kurze Essenspause
+27 | Brauðið er enn volgt. | Das Brot ist noch warm. | Zum Rúgbrauð in der Pause
+28 | Nú er ég bara orðin svöng. | Jetzt bin ich einfach hungrig geworden. | Vor der Mittagspause
+29 | Þetta verður góð tómatsúpa í kvöld. | Das gibt heute Abend eine gute Tomatensuppe. | Blick in den Erntekorb
+30 | Takk fyrir daginn, gróðurhúsið mitt. | Danke für den Tag, mein Gewächshaus. | Beim Lichtausmachen am Abend
+15. OFFENE PUNKTE
+Für eine vollständige, primärquellen-gestützte Spiel-Datenbank fehlen in den bisher gesichteten Unterlagen noch folgende Daten:
+Klimadaten Hveragerði & Akureyri (1991–2020): Vollständige Monatswerte für Hveragerði (bzw. Eyrarbakki) fehlen ebenso wie zehn fehlende Monate für Akureyri. Für Reykjavík fehlen exakte Angaben zu Frosttagen, Sturmtagen (≥20 m/s) und konkreten Sonnenauf-/-untergangszeiten.
+Höhen & Entfernungen: Exakte Höhe und Küstendistanz für Reykjavík (Station), exakte Koordinaten/Höhe/Distanz zur offenen See für Akureyri sowie genaue Küstendistanz für Hveragerði fehlen.
+Wind-, Schnee- & Vulkan-Wirkungen: Es fehlen Statistiken zu Sturmschäden an Glasdächern/Folien, Schneelast-Sonderregeln für beheizte Gewächshäuser in Hveragerði sowie Berichte, ob jüngere Ausbrüche auf Reykjanes Gewächshäuser beeinträchtigt haben.
+Gewächshaus-Technik in Hveragerði: Typische Betriebsgrößen (m², Firsthöhe), konkrete Bohrloch-Wassertemperaturen (°C), Durchfluss (l/h/m²), Notheizungs-Konzepte, Lüftungstechnik, relative Luftfeuchte, Winter-Lichtstunden, LED-/HPS-Stromverbrauch (kWh/m²), Schattierungsmethoden sowie Wasserverbrauch je Pflanze/Tag fehlen.
+Kultur-, Obst- & Wildpflanzendaten: Für fast alle der 40 Kulturen (Abschnitt 4) und Obst-/Beerenarten (Abschnitt 5) fehlen belegte isländische Aussaat-, Pflanz-, Blüte- und Erntemonate, Pflanzabstände, Wasserbedarf, Temperatur-Optima, Hitzegrenzen und Erträge (kg). Abschnitt 6 (Wildpflanzen als Ableger/Samen) bleibt unbelegt.
+Schädlinge, Nützlinge & Hummeln: Zu Blattläusen, Weißen Fliegen, Spinnmilben, Trauermücken, Thripsen, Schnecken, Mäusen, Spinnen sowie Raubmilben, Schlupfwespen, Florfliegen fehlen isländische Gewächshausdaten; bei Hummeln fehlen Volksgröße, Lebensdauer und Kosten.
+Haustiernamen: Eine island-spezifische Rangliste der 10 beliebtesten Katzennamen fehlt.
+Brauchtum & Sprichwörter: Die konkreten 10–15 isländischen Sprichwörter/Wetterregeln (aus den genannten Werken von Jón G. Friðjónsson und Nanna Rögnvaldardóttir) sowie Belege zu Jónsmessa und Jólaljós im Gewächshausbetrieb fehlen.
+Küche, Kleidung & Kunst: Rezepte/Haltbarkeiten der Gerichte in Abschnitt 10, Quellen zu traditioneller Arbeitskleidung (Abschnitt 11) sowie Links zu isländischer Plakatkunst und historischen Postkarten (Abschnitt 13) müssen bei Bedarf noch direkt recherchiert werden.
+Quellenangaben
+1. Hveragerði Field Notes: Geothermal Town & Culture, https://icelandexplained.com/hveragerdi-field-notes/ 2. Sustainable use of geothermal energy in Icelandic horticulture, https://worldgeothermal.org/cpdb2027/download.php?id=549 3. Reykjavík - Wikipedia, https://en.wikipedia.org/wiki/Reykjav%C3%ADk 4. Iceland Weather by Month: What to Expect - Northbound, https://www.northbound.is/blog/285/weather-in-iceland-everything-you-need-to-know-4-4 5. Rit LbhÍ nr 135 by Landbúnaðarháskóli_Íslands - Issuu, https://issuu.com/landbunadarhaskoli_islands/docs/rit_lbhi_nr_135_finalreportyoungplantsend_hrif_le 6. Climate of Iceland - Wikipedia, https://en.wikipedia.org/wiki/Climate_of_Iceland 7. Besta tómatsúpa í heimi? Nei, varla, eða? - miðjan.is, https://www.midjan.is/besta-tomatsupa-i-heimi-nei-varla-eda/ 8. Akureyri - Wikipedia, https://en.wikipedia.org/wiki/Akureyri 9. The weather in Iceland in 2021 | News - Icelandic Meteorological office, https://en.vedur.is/about-imo/news/the-weather-in-iceland-in-2021 10. Tíðarfar ársins 2025 - Vedur, https://www.vedur.is/frettir/tidarfar-arsins-2025/ 11. Tíðarfar ársins 2021 | Fréttir - Veðurstofa Íslands - Vedur, https://eldri.vedur.is/um-vi/frettir/tidarfar-arsins-2021 12. Tíðarfar ársins 2024 - Reykjavík - Vedur, https://www.vedur.is/frettir/tidarfar-arsins-2024/ 13. Tíðarfar ársins 2023 | Fréttir - Veðurstofa Íslands - Vedur, https://eldri.vedur.is/um-vi/frettir/tidarfar-arsins-2023 14. Ölfus, Suðurland, Iceland - City, Town and Village of the world, https://en.db-city.com/Iceland--Su%C3%B0urland--%C3%96lfus 15. The weather in Iceland in 2025 | News - Icelandic Meteorological office, https://en.vedur.is/about-imo/news/the-weather-in-iceland-in-2025 16. What to Expect: Iceland's Weather in May 2026, https://www.gocarrental.is/guides/weather/weather-iceland-may/ 17. Klambratún 2020—1. áfangi - Reykjavíkurborg, https://reykjavik.is/sites/default/files/framkvaemdasja/skjol_2014/14911_klambratun_1.af_2020_-_teikningasett-heild-0.-view.pdf 18. TÁKNAR 10mm KAMBSTÁL MEÐ 300mm BIL MILLI JÁRNA, http://37.205.32.173/Teikningar/-1227_19.pdf 19. bendistál - Fjallabyggð, https://teikningar.fjallabyggd.is/Olafsvegur/fb-008652.pdf 20. A Comprehensive Assessment of Hveragerði's Geothermal District, https://skemman.is/bitstream/1946/42066/1/MSC-HARPE-2022-R53.pdf 21. Reducing the Seismic Vulnerability of Existing Buildings - MDPI, https://mdpi-res.com/bookfiles/book/1465/Reducing_the_Seismic_Vulnerability_of_Existing_Buildings_Assessment_and_Retrofit.pdf?v=1785459740 22. gis based on analysis of earthquake hazard level using the pga in, https://jssm.umt.edu.my/wp-content/uploads/2025/03/7-JSSM-Volume-19-Number-12-December-2024-FINAL.pdf 23. No wasted energy - Arctic Portal Library, https://library.arcticportal.org/2833/1/2023%20No%20wasted%20energy.pdf 24. Kýrnar í afurðahæsta kúabúinu skiluðu að meðaltali um 8,7 tonnum, https://www.bbl.is/media/1/bbl2.tbl.2020webii.pdf 25. Rit LbhÍ nr 117 by Landbúnaðarháskóli_Íslands - Issuu, https://issuu.com/landbunadarhaskoli_islands/docs/rit_lbhi_nr_117_hrif_led_l_singar_og_vi_eigandi_h 26. Rit LbhÍ nr 103 by Landbúnaðarháskóli_Íslands - Issuu, https://issuu.com/landbunadarhaskoli_islands/docs/rit_lbhi_nr_103_strawberry_2017_2018_hrif_led_l_s 27. Rit LbhÍ nr 30 by Landbúnaðarháskóli_Íslands - Issuu, https://issuu.com/landbunadarhaskoli_islands/docs/rit_lbhi_nr_30_hrif_lj_sstyrks_sta_setningu_lamp 28. Rit Búvísindadeildar - NR. 19 (10.06.1997) - Tímarit.is, https://timarit.is/page/7319083 29. Fyrsta jarðarberið - Náttúran.is greinar, https://nature.is/samfelagid/efni/9467/ 30. Help with naming our puppy! : r/Iceland - Reddit, https://www.reddit.com/r/Iceland/comments/2wnf89/help_with_naming_our_puppy/ 31. Icelandic Sheepdog Names, https://dognamed.com/names/icelandic-sheepdog-names 32. THE MOST POPULAR DOG NAMES IN THE WORLD, https://abandonedpetrescue.org/the-most-popular-dog-names-in-the-world/ 33. Most Popular Dog Names 2021 - Apartment Therapy, https://www.apartmenttherapy.com/most-popular-dog-names-2021-36983896 34. Looking for a great name for this new pup, was thinking Freya or, https://www.reddit.com/r/Iceland/comments/pca3lh/looking_for_a_great_name_for_this_new_pup_was/ 35. Need A Name For Your New Cat? These Are The 20 Most Popular, https://www.forbes.com/advisor/pet-insurance/most-popular-cat-names-lmandp5/ 36. 160+ Icelandic Dog Names You'll Love - DogsPlanet.com, https://www.dogsplanet.com/en/names/icelandic/ 37. Greinar fimmtudaginn 27. nóvember 2014 - mbl.is, https://www.mbl.is/greinasafn/dagur/2014/11/27/ 38. Íslensk útgáfuskrá, https://utgafuskra.is/list.jsp?arFrom=2014&arTo=2014&searchIn=0&search=Yfirlit:14&display=General%20Overview:Customs,%20etiquette,%20folklore 39. The Seasons in Kjarval's Art - Listasafn Reykjavíkur, https://listasafnreykjavikur.is/en/syningar/seasons-kjarvals-art 40. House for Art – the architeture of Kjarvalsstaðir - Listasafn Reykjavíkur, https://listasafnreykjavikur.is/en/syningar/house-art-architeture-kjarvalsstadir 41. Saga Kjarvalsstaða - Listasafn Reykjavíkur, https://listasafnreykjavikur.is/saga_kjarvalsstada
