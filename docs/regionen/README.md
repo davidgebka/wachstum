@@ -7,6 +7,7 @@ Rohdossiers für die Regionspakete (Roadmap `11-roadmap.md`, Spur B). Erstellt a
 | `ligurien.txt` | Ligurien (Orto auf Fasce) | 0–13 vollständig, Quellen am Ende | Rohfassung, ungeprüft |
 | `tohoku.txt` | Japan, Tōhoku (Katei saien, *Little Forest*) | 0–14 vollständig, Quellen am Ende | Rohfassung, ungeprüft |
 | `island.txt` | Island (Gewächshaus, Erdwärme, Innenraum) | 0–15 vollständig, 41 Quellen | Rohfassung, sehr viele „fehlt“ (Kulturen, Schädlinge, Wasser, Hummeln) |
+| `levante.txt` | Levante, syrisch-orthodoxer Klostergarten (Mittelalter, 1000–1250, an-Nabk / Homs / Damaskus-Klima) | 0–14 vollständig, Quellen am Ende | Rohfassung, Belegspalte und Quellen offen, Entscheidungen 14.1–14.4 offen |
 | `stilblatt.txt` | Grafik-Stilblatt (nicht Region) | vollständig | Entscheidung über Stil A/B/C offen |
 
 ## Beim Einbau prüfen
