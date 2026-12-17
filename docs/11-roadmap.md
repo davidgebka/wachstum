@@ -146,7 +146,7 @@ Ligurien und Japan sind bisher ein **Gerüst**. Es ist in keinem Menü wählbar 
 | Reihenfolge | Region | Zeitebene | Besonderheit |
 |---|---|---|---|
 | Basis | Süddeutschland | **2020**, Corona-Gartenboom | Alle gärtnern im Lockdown: Balkon, Gemeinschaftsgarten, Gärtnern als Zuflucht |
-| 1 | Ligurien | offen (Vorschlag: Gegenwart) | mediterran, Trockenmauern, Mokka-Pause |
+| 1 | Ligurien | **1990er** | mediterran, Trockenmauern, Mokka-Pause |
 | 2 | Japan, Tōhoku | **1980er** | Dorf in den Bergen, Einmachen und Schnee, aber Wasserleitung und Haushaltstechnik |
 | 3 | Island | **2030** | futuristisches Glashaus mit Erdwärme, Kunstlicht, Sensoren |
 | 4 | New York, Community Garden | **1970er** | Guerilla-Gärtnern auf Brachflächen, die Stadt gegen den Verfall |
@@ -156,10 +156,9 @@ Ligurien und Japan sind bisher ein **Gerüst**. Es ist in keinem Menü wählbar 
 Tübingen als zusätzlicher Standort in Süddeutschland ist aus der Timeline genommen. Norddeutschland entfällt.
 
 **Offene Fragen zu den Zeiten** (noch nicht entschieden):
-- **Wetter und Klima in alten Zeiten**: Holen wir für 1970er und 1980er historische Daten oder bleibt das Klima heutig? Vorschlag: heutig. Die Zeit wirkt über Technik und Ausstattung, nicht über das Wetter (E11).
 - **Wasser (A4) passt nicht überall**: Brunnen mit Eimer und Handpumpe wirken in Tōhoku 1980er eher wie eine Vorkriegszeit. Vorschlag: Standard ist der Wasserhahn, Eimer und Handpumpe sind Vorstufen, die man freischaltet oder als Erinnerung spielt.
 - **New York: Szenario oder Region?** Kein Klima-Paket nötig. Eher ein Brachland-Szenario mit Kisten, Hydrant und Gießkanne. Vor Etappe 8 klären.
-- **Levante**: Der St. Galler Klosterplan aus dem Dossier liegt am Bodensee und passt nicht. Es braucht eine eigene Recherche. Die frühere Variante Bustān/Innenhof geht im Klostergarten auf. Sprache der Sprechblasen vermutlich Arabisch; Claude prüft (E9).
+- **Levante**: Der St. Galler Klosterplan aus dem Dossier liegt am Bodensee und passt nicht. Eigene Recherche läuft mit eigenem Prompt (Ergebnis `docs/regionen/levante.txt`). Die frühere Variante Bustān/Innenhof ist im Klostergarten aufgegangen. Sprache der Sprechblasen: Arabisch; Claude prüft (E9).
 
 **Was jede Region mitbringt** (zusätzlich zu Klima, Kulturen, Hütte, Einfassung, Klang):
 - **Tiere und Namen**: Haustiere mit Standardname und -aussehen, Besuchstiere (nicht überall Katzen; in Japan z. B. Affen) mit festem Namenspool, Vögel und Wildtiere über Rollen.
@@ -302,8 +301,8 @@ Schrittweise Einführung, die Funktionen nach und nach erklärt **und freischalt
 
 | **E8** | Weltkarte | **Alle geplanten Regionen stehen von Anfang an auf der Karte**, in der Landessprache benannt. Anklickbar wird eine Region erst, wenn sie gebaut ist und freigeschaltet wurde (D3). |
 | **E9** | Prüfung der Sprachen | **Claude prüft** die italienischen und japanischen Sprechblasen selbst (B). |
-| **E10** | Zeitebenen | Süddeutschland 2020, Japan Tōhoku 1980er, Island 2030, New York Community Garden 1970er, Levante Klostergarten Mittelalter. Ligurien offen (Vorschlag Gegenwart). Tübingen aus der Timeline, Norddeutschland entfällt. |
-| **E11** | Klima in alten Zeiten | **Offen**, Vorschlag: heutiges Klima für alle Regionen, die Zeit wirkt über Technik und Ausstattung. |
+| **E10** | Zeitebenen | Süddeutschland 2020, Japan Tōhoku 1980er, Island 2030, New York Community Garden 1970er, Levante Klostergarten Mittelalter. Ligurien 1990er. Levante-Variante Bustān/Innenhof ist im Klostergarten aufgegangen. Tübingen aus der Timeline, Norddeutschland entfällt. |
+| **E11** | Klima in alten Zeiten | **Entschieden**: heutiges Klima für alle Regionen. Die Zeit wirkt über Technik und Ausstattung, nicht über das Wetter. |
 
 ---|---|---|
 | **E1** | Japan: Tōhoku statt Tokio, Kyōto, Kanazawa – auch für den Start? | Ja, Tōhoku passt zu *Little Forest* und bringt Schnee als Kontrast zu Ligurien. Klima neu holen (B1). |
