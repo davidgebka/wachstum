@@ -158,7 +158,7 @@ Tübingen als zusätzlicher Standort in Süddeutschland ist aus der Timeline gen
 **Offene Fragen zu den Zeiten** (noch nicht entschieden):
 - **Wasser (A4) passt nicht überall**: Brunnen mit Eimer und Handpumpe wirken in Tōhoku 1980er eher wie eine Vorkriegszeit. Vorschlag: Standard ist der Wasserhahn, Eimer und Handpumpe sind Vorstufen, die man freischaltet oder als Erinnerung spielt.
 - **New York: Szenario oder Region?** Kein Klima-Paket nötig. Eher ein Brachland-Szenario mit Kisten, Hydrant und Gießkanne. Vor Etappe 8 klären.
-- **Levante**: Der St. Galler Klosterplan aus dem Dossier liegt am Bodensee und passt nicht. Eigene Recherche läuft mit eigenem Prompt (Ergebnis `docs/regionen/levante.txt`). Die frühere Variante Bustān/Innenhof ist im Klostergarten aufgegangen. Sprache der Sprechblasen: Arabisch; Claude prüft (E9).
+- **Levante**: Der St. Galler Klosterplan aus dem Dossier liegt am Bodensee und passt nicht. Eigene Recherche läuft mit eigenem Prompt (Ergebnis `docs/regionen/levante.txt`). Die frühere Variante Bustān/Innenhof ist im Klostergarten aufgegangen. Konfession: syrisch-orthodoxes Kloster (entschieden). Sprechblasen auf Arabisch, Liturgie und Inschriften auf Syrisch; Claude prüft (E9).
 
 **Was jede Region mitbringt** (zusätzlich zu Klima, Kulturen, Hütte, Einfassung, Klang):
 - **Tiere und Namen**: Haustiere mit Standardname und -aussehen, Besuchstiere (nicht überall Katzen; in Japan z. B. Affen) mit festem Namenspool, Vögel und Wildtiere über Rollen.
