@@ -34,7 +34,9 @@ Grundsatz: **erst Fixes, dann Tutorial, dann Stil, dann Regionen.** Die Regionen
 | **5** | **Ligurien** als volles Paket → Veröffentlichung | Ligurien ist der Basis am ähnlichsten. |
 | **6** | **Japan (Tōhoku)** als volles Paket → Veröffentlichung | |
 | **7** | **Island** (Szenario drinnen) → Veröffentlichung | neue Technik: Klima unter Dach, Kunstlicht |
-| **8 ff.** | **Stufe 2**, eine Region nach der anderen (Kerala, Levante, Kenia, Costa Rica) | neue Technik: Kalender nach Regen statt nach Temperatur |
+| **8** | **New York, Community Garden** (Szenario, 1970er, Guerilla-Gärtnern) | kulturelle Referenz; Gärtnern ohne eigenes Land. Form noch offen (siehe Zeitebenen) |
+| **9** | **Levante, Klostergarten** (Mittelalter) | eigene Zeitebene; Mauern, Zisterne, Recherche steht noch aus |
+| **10 ff.** | **Später**: Kenia, dann Kerala, Costa Rica, Brasilien, Kanada (in Klammern) | neue Technik: Kalender nach Regen statt nach Temperatur; Schichten (Kerala) |
 
 Die Simulation einer Region (Klima, Kulturen, Tiere) hängt nicht am Stil. Sie kann deshalb schon während Etappe 3 oder 4 für die nächste Region vorbereitet werden (B1).
 
@@ -127,18 +129,37 @@ Ligurien und Japan sind bisher ein **Gerüst**. Es ist in keinem Menü wählbar 
 | **Ligurien** | Orto / Fasce | mediterran, Steinterrassen, Trockenmauern, Schatten und Wasserknappheit | Wasser als knappe Ressource; Terrassen (siehe E2) |
 | **Island** | Gróðurhús | Gewächshaus mit Erdwärme, man spielt **drinnen**, das Wetter draußen ist Kulisse | Innenraum-Szenario: Klima unter Dach, Heizung, Kunstlicht im dunklen Winter |
 
-**Stufe 2**:
+**Später** (Kenia offen, Kerala und Costa Rica in Klammern):
 
 | Region | Garten | Neue Technik |
 |---|---|---|
 | Südindien / Kerala | mehrstöckiger Agroforst-Hausgarten | Schichten übereinander: Kokospalme, Bananen, Pfeffer, Gemüse; Lichtmodell mit mehreren Ebenen |
-| Syrien / Levante | Bustān / Innenhofgarten | Mikroklima im Hof, Zisterne, Schatten durch Mauern und Weinlaube |
 | Kenia | Shamba / Urban Farming | Trockenzeit, Wassertanks, Sackgärten |
 | Costa Rica | Huertas caseras | Regen- und Trockenzeit, sehr schnelles Wachstum |
 
 **Optional**: Andenraum (Hochland-Terrassen), arider Wüstenrand (Milpa, Olla-Bewässerung), Südhalbkugel mit umgekehrten Jahreszeiten.
 
 **Gegenüber dem 14.12. geändert**: Brasilien und Kanada fallen weg, Island, Kerala, Levante und Costa Rica kommen dazu. Japan wird Tōhoku statt Tokio, Kyōto und Kanazawa. Norddeutschland als Probe-Region entfällt.
+
+**Zeitebenen (17.12., Nachtrag)**: Nicht jede Region spielt in der Gegenwart. Die Zeitebene bestimmt Ausstattung, Kleidung, Technik und Sprüche. Ein Spiel in Japan 1980er sieht anders aus als Island 2030.
+
+| Reihenfolge | Region | Zeitebene | Besonderheit |
+|---|---|---|---|
+| Basis | Süddeutschland | **2020**, Corona-Gartenboom | Alle gärtnern im Lockdown: Balkon, Gemeinschaftsgarten, Gärtnern als Zuflucht |
+| 1 | Ligurien | offen (Vorschlag: Gegenwart) | mediterran, Trockenmauern, Mokka-Pause |
+| 2 | Japan, Tōhoku | **1980er** | Dorf in den Bergen, Einmachen und Schnee, aber Wasserleitung und Haushaltstechnik |
+| 3 | Island | **2030** | futuristisches Glashaus mit Erdwärme, Kunstlicht, Sensoren |
+| 4 | New York, Community Garden | **1970er** | Guerilla-Gärtnern auf Brachflächen, die Stadt gegen den Verfall |
+| 5 | Levante, Klostergarten | **Mittelalter** (Epoche offen) | Mauern, Zisterne, Kräuter- und Obstbeete im Kloster; Recherche steht noch aus |
+| Später | Kenia; Kerala, Costa Rica, Brasilien, Kanada in Klammern | offen | |
+
+Tübingen als zusätzlicher Standort in Süddeutschland ist aus der Timeline genommen. Norddeutschland entfällt.
+
+**Offene Fragen zu den Zeiten** (noch nicht entschieden):
+- **Wetter und Klima in alten Zeiten**: Holen wir für 1970er und 1980er historische Daten oder bleibt das Klima heutig? Vorschlag: heutig. Die Zeit wirkt über Technik und Ausstattung, nicht über das Wetter (E11).
+- **Wasser (A4) passt nicht überall**: Brunnen mit Eimer und Handpumpe wirken in Tōhoku 1980er eher wie eine Vorkriegszeit. Vorschlag: Standard ist der Wasserhahn, Eimer und Handpumpe sind Vorstufen, die man freischaltet oder als Erinnerung spielt.
+- **New York: Szenario oder Region?** Kein Klima-Paket nötig. Eher ein Brachland-Szenario mit Kisten, Hydrant und Gießkanne. Vor Etappe 8 klären.
+- **Levante**: Der St. Galler Klosterplan aus dem Dossier liegt am Bodensee und passt nicht. Es braucht eine eigene Recherche. Die frühere Variante Bustān/Innenhof geht im Klostergarten auf. Sprache der Sprechblasen vermutlich Arabisch; Claude prüft (E9).
 
 **Was jede Region mitbringt** (zusätzlich zu Klima, Kulturen, Hütte, Einfassung, Klang):
 - **Tiere und Namen**: Haustiere mit Standardname und -aussehen, Besuchstiere (nicht überall Katzen; in Japan z. B. Affen) mit festem Namenspool, Vögel und Wildtiere über Rollen.
@@ -172,7 +193,7 @@ Ein Szenario ist mehr als ein Reskin. Das Paket bekommt die Art `drinnen`:
 - **Kein Regen**: Gießen und Bewässerung sind Pflicht; Bestäubung durch Hummelkasten oder von Hand.
 - Dieselbe Technik dient später dem **Frühbeet und Gewächshaus** in allen Regionen (bisher „Für später“ in `09`). Deshalb hat Island Vorrang vor Stufe 2.
 
-### B4 Stufe 2: Tropen und Südhalbkugel (Etappe 8 ff.)
+### B4 Später: Kenia und die Klammer-Regionen (Etappe 10 ff.)
 - **Kalender nach Regen**: Der Jahreszeiten-Kalender aus R5 richtet sich nach der Temperatur (Frühlingsbeginn, Sommerspitze, Herbstende). In den Tropen gibt es keinen Winter. Dort zählen Regen- und Trockenzeit. `SEASDEF` bekommt deshalb eine zweite Art von Bezugspunkt: Beginn und Ende der Regenzeit.
 - **Südhalbkugel**: Monatswerte sind schon je Standort hinterlegt. Zu prüfen sind feste Annahmen wie „Tag 1 ist Winter“ und der Jahreswechsel mitten in der Saison (R4b).
 - **Schichten** (Kerala): Bäume über Beeten gibt es schon (Baumschatten). Neu sind mehrere Ebenen und Kletterpflanzen am Baum (Pfeffer).
@@ -281,6 +302,8 @@ Schrittweise Einführung, die Funktionen nach und nach erklärt **und freischalt
 
 | **E8** | Weltkarte | **Alle geplanten Regionen stehen von Anfang an auf der Karte**, in der Landessprache benannt. Anklickbar wird eine Region erst, wenn sie gebaut ist und freigeschaltet wurde (D3). |
 | **E9** | Prüfung der Sprachen | **Claude prüft** die italienischen und japanischen Sprechblasen selbst (B). |
+| **E10** | Zeitebenen | Süddeutschland 2020, Japan Tōhoku 1980er, Island 2030, New York Community Garden 1970er, Levante Klostergarten Mittelalter. Ligurien offen (Vorschlag Gegenwart). Tübingen aus der Timeline, Norddeutschland entfällt. |
+| **E11** | Klima in alten Zeiten | **Offen**, Vorschlag: heutiges Klima für alle Regionen, die Zeit wirkt über Technik und Ausstattung. |
 
 ---|---|---|
 | **E1** | Japan: Tōhoku statt Tokio, Kyōto, Kanazawa – auch für den Start? | Ja, Tōhoku passt zu *Little Forest* und bringt Schnee als Kontrast zu Ligurien. Klima neu holen (B1). |
