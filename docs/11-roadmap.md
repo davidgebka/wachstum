@@ -40,19 +40,6 @@ Die Simulation einer Region (Klima, Kulturen, Tiere) hängt nicht am Stil. Sie k
 
 Das Tutorial erklärt die Bedienung, das Interface-Review (Etappe 4) ändert sie danach. Damit das Tutorial das übersteht, verweist es nur auf **Kennungen von Funktionen** („säen“, „gießen“), nicht auf feste Knöpfe. Wird ein Knopf verlegt, zeigt das Tutorial automatisch auf den neuen Ort.
 
----|---|---|
-| **1** | A1 Bugs, A2 Standardwerte | klein, sofort machbar, kein Risiko |
-| **2** | Entscheidungen E1–E6 (unten), Look-Studie C1 mit den Inspirationsbildern | Ohne Zielbild wird die Stil-Schicht falsch geschnitten. |
-| **3** | C2 Stil-Schicht. Parallel B1: Regionen-Simulation (Tōhoku-Klima, R4b/R4c, Schnee, Kältebedarf) | Die Simulation hängt nicht am Stil. |
-| **4** | C3 neuer Look für Süddeutschland | Erst danach regionale Assets bauen, sonst entsteht alles doppelt. |
-| **5** | D1 Modi und Komplexität, D2 Interface-Review, D3 Weltkarte und „Meine Gärten“ (R8), A3 Deko-Katalog | Die Weltkarte soll schon im neuen Look entstehen. |
-| **6** | B2 Ligurien und Japan (Tōhoku) als volle Pakete, R9 Tests, Start der Erweiterung | |
-| **7** | D4 Tutorial | Setzt die neue Modi-Struktur und das Freischalten aus R8 voraus. |
-| **8** | B3 Island als erstes Innenraum-Szenario (mit Gewächshaus-Technik) | neue Technik: Klima unter Dach, Kunstlicht |
-| **9** | B4 Stufe 2: Tropen und Südhalbkugel (Kerala, Levante, Kenia, Costa Rica) | neue Technik: Kalender nach Regen statt nach Temperatur |
-
-D4 (Tutorial) kann auch vor Etappe 6 kommen, falls die Erweiterung mit Tutorial starten soll (siehe E6).
-
 ---
 
 ## Spur A – Pflege
