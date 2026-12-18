@@ -151,3 +151,81 @@ test('Etappe 1b: ohne Hahn und Sprenkler bleibt die Rechnung genau wie vorher (V
   expect(r.h1).not.toBe(r.h0); expect(r.h2).toBe(r.h0); expect(r.h3).toBe(r.h0);
   expect(errors).toEqual([]);
 });
+
+// Cozy-Modus mit ruhigem Tag: kein dringender Handgriff offen (sonst macht die Figur keine Pause)
+const cozyRuhig = async (page) => {
+  await page.evaluate(() => { window.__api.uiMode('cozy'); });
+  await page.waitForTimeout(200);
+  if (await page.locator('#dlg[open]').count()) await page.click('#dlg [data-x=close]');
+  const d = await page.evaluate(() => { const A = window.__api; for (let d = 15; d < 70; d++) { window.__st.day = d; if (!A.urgent().length && A.tx((o) => o.WX.rain[d] < 1 && o.WX.tmax[d] < 20 && o.WX.tmax[d] > 5)) return d; } return -1; });
+  await page.waitForTimeout(300);
+  return d;
+};
+
+test('Etappe 1b: Figur macht im Leerlauf Pause (Haltung sit), ein Befehl beendet sie, die Tasse liegt danach am Platz', async ({ page }) => {
+  const errors = await open(page);
+  const d = await cozyRuhig(page);
+  expect(d).toBeGreaterThan(0);
+  // Leerlauf: lange untätig, Zufall auf 1 gestellt; die Figur geht zum Pausenplatz und setzt sich
+  await page.waitForFunction(() => window.__api.tx((o) => !o.FIG.path.length && !o.FIG.queue && !o.FIG.act && !o.FIG.ia), null, { timeout: 30000 }); // erst kommt die Figur im Garten an
+  await page.evaluate(() => { const A = window.__api; A.tx((o) => { o.FIG.carry = null; o.FIG.idle = performance.now() - 30000; o.RAST.p = 1; o.RAST.next = 0; }); });
+  await page.waitForFunction(() => window.__api.tx((o) => o.RAST.on), null, { timeout: 25000 });
+  await page.waitForFunction(() => window.__api.tx((o) => o.RAST.phase === 'sit' && o.FIG.act && o.FIG.act.pose === 'sit'), null, { timeout: 30000 });
+  const sit = await page.evaluate(() => window.__api.tx((o) => ({ kit: o.RAST.kit, k: o.RAST.spot.k, trace: o.RAST.trace && [o.RAST.trace.x, o.RAST.trace.z], d: o.RAST.trace && o.RAST.trace.d, vis: o.rastTraceM.visible })));
+  expect(sit.k).toBe('schwelle'); // ohne Werkbank: Schuppenschwelle
+  expect(sit.kit).toMatch(/^(most|apfelsaft)\|/);
+  expect(sit.vis).toBe(true);
+  // ein Befehl der Spielenden beendet die Pause sofort
+  await page.evaluate(() => window.__api.tx((o) => o.figDo(o.bedSpot(o.BEDS[0]), 'kneel', 'Los geht’s.')));
+  await page.waitForFunction(() => window.__api.tx((o) => !o.RAST.on), null, { timeout: 3000 });
+  const after = await page.evaluate(() => window.__api.tx((o) => ({ act: o.FIG.act && o.FIG.act.pose, trace: o.RAST.trace && [o.RAST.trace.x, o.RAST.trace.z], vis: o.rastTraceM.visible, d: o.RAST.trace && o.RAST.trace.d, today: Math.floor(o.st.day) })));
+  expect(after.act).not.toBe('sit');
+  expect(after.vis).toBe(true); expect(after.trace).toEqual(sit.trace); // Tasse und Krümel bleiben am Platz …
+  expect(after.d).toBe(after.today);
+  await page.evaluate(() => { window.__st.day = Math.floor(window.__st.day) + 1; });
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => window.__api.tx((o) => o.rastTraceM.visible))).toBe(false); // … bis zum nächsten Tag
+  expect(errors).toEqual([]);
+});
+
+test('Etappe 1b: Pause von Hand anstoßen (Befehl und Menü der Figur), Zeitraffer und Hitze, Regen, Wochenende, Werkbank', async ({ page }) => {
+  const errors = await open(page);
+  const d = await cozyRuhig(page);
+  const r = await page.evaluate(() => {
+    const A = window.__api, out = {};
+    // Menü der Figur: Beschriftung „Pause machen“
+    out.menu = A.tx((o) => o.OBJX.find((x) => x.k === 'fig').def().a[0]);
+    out.satz = A.tx((o) => o.REG.pause.sprueche.includes(A.sayV('rast')));
+    // Haltung sit: vier Bilder, alle gezeichnet und verschieden
+    out.bilder = [0, 1, 2, 3].map((f) => A.chrImg('sit', f, { rast: 'most|brot' }));
+    // Zeitraffer: keine Pause
+    window.__st.speed = 1; out.schnell = A.tx((o) => o.rastStart(performance.now(), true)); window.__st.speed = 0;
+    // Plätze: ohne Werkbank Schwelle; mit Werkbank sie; bei Hitze im Schatten; bei Regen unter dem Dach
+    out.ohne = A.tx((o) => o.rastSpot(Math.floor(o.st.day)).k);
+    A.cmd('ups', { bench: true }); out.bench = A.tx((o) => o.rastSpot(Math.floor(o.st.day)).k);
+    A.cmd('ups', {});
+    out.heiss = A.tx((o) => { const q = Math.floor(o.st.day), t = o.WX.tmax[q]; o.WX.tmax[q] = 31; const s = o.rastSpot(q); o.WX.tmax[q] = t; return [s.k, s.shade]; });
+    out.regen = A.tx((o) => { const q = Math.floor(o.st.day); o.wxNow.rain = 1; const s = o.rastSpot(q); o.wxNow.rain = 0; return [s.k, s.roof]; });
+    // Dauer: Wochenende länger als Werktag (2026: Tag 3 ist Samstag, Tag 5 Montag), bei Regen unter dem Dach länger
+    window.__st.day = 5; const wk = A.tx((o) => { const sp = o.rastSpot(5); return [o.wdOf(2026, 5), o.rastMs(5, sp)]; });
+    window.__st.day = 3; const we = A.tx((o) => { const sp = o.rastSpot(3); return [o.wdOf(2026, 3), o.rastMs(3, sp)]; });
+    out.dauer = { wk, we };
+    return out;
+  });
+  expect(r.menu[0]).toBe('rast'); expect(r.menu[1]).toBe('Pause machen');
+  expect(r.satz).toBe(true);
+  expect(new Set(r.bilder).size).toBe(4);
+  expect(r.schnell).toBe(false);
+  expect(r.ohne).toBe('schwelle'); expect(r.bench).toBe('werkbank');
+  expect(r.heiss[1]).toBeTruthy(); expect(r.regen[1]).toBeTruthy();
+  expect(r.dauer.wk[0]).toBe('Mo'); expect(r.dauer.we[0]).toBe('Sa');
+  expect(r.dauer.we[1]).toBeGreaterThan(r.dauer.wk[1] * 1.2);
+  // Befehl „Pause machen“ (wie im Menü): die Figur geht hin und setzt sich
+  await page.evaluate((d) => { window.__st.day = d; window.__api.tx((o) => { o.FIG.carry = null; }); }, d);
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => window.__api.cmd('rast'))).toBe(true);
+  await page.waitForFunction(() => window.__api.tx((o) => o.RAST.phase === 'sit'), null, { timeout: 30000 });
+  // Hund kommt und bettelt (Bild), Spatzen kommen zu den Krümeln
+  await page.waitForFunction(() => window.__api.tx((o) => o.DOG.st === 'beg'), null, { timeout: 30000 });
+  expect(errors).toEqual([]);
+});

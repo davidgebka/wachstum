@@ -86,13 +86,14 @@ REGIONS.sued = {
       { k: 'sprenkler', n: 'Sprenkler', foerder: 'strom', eff: 1.17, quellen: ['tonne', 'hahn'], blatt: true }
     ]
   },
-  // ---- Pause (A5, Etappe 1b): Vesper. Mechanik in 64-figur.js und 91-leben.js (rast), Inhalt hier ----
+  // ---- Pause (A5, Etappe 1b): Vesper. Mechanik in 91b-rast.js und 64-figur.js (Haltung sit), Inhalt hier ----
   // essen und trinken: Schlüssel der Bilder (RASTDRAW in 91-leben.js); orte: Pausenplätze in Reihenfolge der Vorliebe ('werkbank' nur mit
-  // gebauter Werkbank), 'bank' und 'stuhl' sind Platzhalter für A3 und werden erst von einem Deko-Katalog belegt; schatten: bei Hitze
-  // ab dieser Höchsttemperatur lieber Platz im Schatten; dauer: Sekunden Echtzeit am Werktag, am Wochenende oder bei Regen unter dem
-  // Dach (Schuppen, Werkbank, Dachüberstand) die zweite Zahl; sprueche: Satz-Liste (Schlüssel rast in 64-sprueche.js).
+  // gebauter Werkbank), 'bank' und 'stuhl' sind Platzhalter für A3 und werden erst von einem Deko-Katalog belegt; 'mauer' gibt es nur mit
+  // Trockenmauer am Rand (edge); schatten: ab dieser Höchsttemperatur (°C) gilt heiß und die Figur nimmt lieber einen Platz aus heiss (Baum,
+  // Dachüberstand); regen: Plätze unter dem Dach bei Regen; dauer: Sekunden Echtzeit am Werktag, am Wochenende oder bei Regen unter
+  // dem Dach die zweite Zahl; sprueche: Satz-Liste (Schlüssel rast in 64-sprueche.js); kopf: Beschriftung im Menü der Figur.
   pause: {
-    n: 'Vesper', kopf: 'Pause machen', ort: ['werkbank', 'schwelle', 'rasenrand', 'mauer', 'bank', 'stuhl'], schatten: 25, dauer: [26, 48],
+    n: 'Vesper', kopf: 'Pause machen', ort: ['werkbank', 'schwelle', 'rasenrand', 'mauer', 'bank', 'stuhl'], heiss: ['baum', 'werkbank', 'schwelle'], regen: ['werkbank', 'schwelle'], schatten: 25, dauer: [26, 48],
     essen: ['brot', 'radi', 'brezel', 'speck', 'kaese'], trinken: ['most', 'apfelsaft'],
     sprueche: [
       'Zeit für ein Vesper, ha jo.',

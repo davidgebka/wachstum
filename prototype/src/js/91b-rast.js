@@ -1,0 +1,134 @@
+// ---------- Pause (A5, Etappe 1b): die Figur setzt sich hin und macht Rast ----------
+// Reine Darstellung und Verhalten: Simulation und Vergleichsstand bleiben unberührt. Im Code heißt die Figuren-Pause durchgehend rast
+// (die Zeit-Pause heißt pauseTick und #pausePill in 83-cozy.js, st.speed === 0); das Paketfeld heißt pause wie in der Roadmap.
+// Mechanik für alle Regionen gleich, Inhalt aus REG.pause (Vesper in 15-region-sued.js): Orte, Essen, Trinken, Dauer, Sprüche.
+// Ablauf: Platz suchen (rastSpot) → hingehen (FIG.queue mit rast) → sitzen (FIG.act, Haltung sit in 64-figur.js) → aufstehen.
+// Beendet wird sie sofort durch einen Befehl (jeder neue Weg, jede Arbeit, Mähen), Gewitter oder neuen dringenden Gießbedarf (rastGuard).
+// Auf dem Platz bleiben Tasse und Krümel bis zum nächsten Tag; Hund, eigene Katze und Spatzen kommen dazu (nur Bild).
+const RAST = { on: false, phase: '', q: null, spot: null, t0: 0, until: 0, kit: '', chk: 0, chk2: 0, next: 0, p: 0.4, ign: null, said: 0, trace: null, birdsUntil: 0, n: 0 };
+// Zeit-Pause ist etwas anderes: hier gilt nur, ob die Figur gerade nichts Wichtiges tut
+const rastOk = (t) => isCozy() && chr.visible && tourI < 0 && !dlg.open && st.guide == null && st.speed < 1 && st.lvl === 'garden' && !FIG.mow && !document.hidden;
+const rastUrgent = () => czTasks(Math.floor(st.day)).filter(czUrgent).map((x) => x.key);
+const rastStorm = (d) => { const q = dI(d); return !!(WX.storm && WX.storm[q]) || (WX.rain[q] >= 15 && WX.tmax[q] >= 20); }; // Gewitter: Sturmtag oder Starkregen im warmen Wetter
+// Welt aus Schuppen-Koordinaten (x nach rechts, z zur Tür), mit Drehung des Schuppens
+const rastShed = (lx, lz) => { const a = shedAngle(), c = Math.cos(a), s = Math.sin(a); return [SHED.x + lx * c + lz * s, SHED.z - lx * s + lz * c]; };
+// Pausenplätze: x, z = wo die Figur sitzt; tx, tz, ty = wo Tasse und Brotzeit stehen; roof = unter dem Dach; shade = im Schatten
+const RASTSPOT = {
+  werkbank: () => (GARD.ups && GARD.ups.bench ? { k: 'werkbank', x: SHED.x - SHED.w / 2 - 0.5, z: SHED.z + 0.04, tx: SHED.x - SHED.w / 2 - 0.17, tz: SHED.z - 0.02, ty: 0.36, roof: 1, shade: 1 } : null),
+  schwelle: () => { const [x, z] = rastShed(-0.18 * SHED.w, SHED.d / 2 + 0.25), [tx, tz] = rastShed(-0.18 * SHED.w + 0.3, SHED.d / 2 + 0.3); return { k: 'schwelle', x, z, tx, tz, ty: 0, roof: 1, shade: 1 }; },
+  rasenrand: () => ({ k: 'rasenrand', x: LAWN.x + LAWN.w * 0.12, z: LAWN.z + LAWN.d / 2 - 0.45, tx: LAWN.x + LAWN.w * 0.12 + 0.32, tz: LAWN.z + LAWN.d / 2 - 0.4, ty: 0, roof: 0, shade: 0 }),
+  mauer: () => (REG.edge === 'trockenmauer' ? { k: 'mauer', x: LAWN.x - LAWN.w / 2 + 0.6, z: LAWN.z + LAWN.d / 2 - 0.5, tx: LAWN.x - LAWN.w / 2 + 0.9, tz: LAWN.z + LAWN.d / 2 - 0.45, ty: 0, roof: 0, shade: 0 } : null),
+  baum: () => { const T = GARD.trees.slice().sort((a, b) => Math.hypot(a.x - SHED.x, a.z - SHED.z) - Math.hypot(b.x - SHED.x, b.z - SHED.z))[0]; return T ? { k: 'baum', x: T.x + 0.1, z: T.z + 0.55, tx: T.x + 0.45, tz: T.z + 0.6, ty: 0, roof: 0, shade: 1 } : null; },
+  bank: () => null, stuhl: () => null // Platzhalter: Bank und Stuhl kommen mit dem Deko-Katalog (A3)
+};
+const rastSpot = (d) => {
+  const P = REG.pause, q = dI(d), hot = WX.tmax[q] >= P.schatten, rain = wxNow.rain > 0 || wxNow.snow > 0;
+  const get = (list) => list.map((k) => RASTSPOT[k] && RASTSPOT[k]()).filter(Boolean);
+  let c = get(rain ? P.regen || ['werkbank', 'schwelle'] : hot ? (P.heiss || []).concat(P.ort) : P.ort);
+  if (rain) c = c.filter((x) => x.roof); // bei Regen nur unter dem Dach
+  if (hot && !rain) { const sh = c.filter((x) => x.shade); if (sh.length) c = sh; } // bei Hitze lieber im Schatten (Baum, Dachüberstand)
+  return c[0] || get(P.ort).filter((x) => !rain || x.roof)[0] || null;
+};
+// Dauer in Millisekunden: am Wochenende oder bei Regen unter dem Dach die lange (zweite) Zahl
+const rastMs = (d, sp) => { const P = REG.pause, wd = wdOf(st.year, d), long = wd === 'Sa' || wd === 'So' || (wxNow.rain > 0 && sp.roof); return P.dauer[long ? 1 : 0] * 1000 * (0.85 + 0.3 * Math.random()); };
+// Beim Start: Getränk und zwei Sachen zum Essen aus dem Paket (nach Tag gemischt, damit es nicht jedes Mal dasselbe ist)
+const rastKitOf = (d) => { const P = REG.pause, e = P.essen, dr = P.trinken; return dr[(d + RAST.n) % dr.length] + '|' + e[(d * 3 + RAST.n) % e.length] + '|' + e[(d * 3 + RAST.n + 2) % e.length]; };
+// Sitzplatz auf ein freies Rasterfeld legen; Tasse und Brotzeit auf ein freies Feld daneben (nicht hinter Haufen, Tonne oder Beet)
+const rastFit = (sp) => {
+  buildGrid(); const free = (x, z) => { const q = gIdx(x, z); return q >= 0 && !!GRID.free[q]; }, q = nearestFree(sp.x, sp.z); if (q >= 0) [sp.x, sp.z] = gPos(q);
+  if (sp.k === 'werkbank') return;
+  const bl = blockers(), clear = (x, z) => Math.min(0.6, ...bl.map(([t, bx, bz, a, b2]) => (t === 'r' ? Math.hypot(Math.max(0, Math.abs(x - bx) - a), Math.max(0, Math.abs(z - bz) - b2)) : Math.max(0, Math.hypot(x - bx, z - bz) - a))));
+  const c = [[0.32, 0.04], [-0.32, 0.04], [0.04, 0.32], [0.04, -0.32], [0.3, 0.3], [-0.3, 0.3], [0.3, -0.3], [-0.3, -0.3]].filter(([a, b]) => free(sp.x + a, sp.z + b) && free(sp.x + a * 0.5, sp.z + b * 0.5)).sort((u, v) => clear(sp.x + v[0], sp.z + v[1]) - clear(sp.x + u[0], sp.z + u[1]));
+  const o = c[0] || [0.32, 0.04];
+  sp.tx = sp.x + o[0]; sp.tz = sp.z + o[1];
+};
+const rastStart = (t, manual) => {
+  if (RAST.on || !REG.pause) return false;
+  if (!isCozy() || !chr.visible || tourI >= 0 || st.speed >= 1) return false;
+  const d = Math.floor(st.day), sp = rastSpot(d); if (!sp) return false;
+  FIG.ia = null; FIG.mow = null; FIG.carry = null; FIG.slow = false;
+  rastFit(sp);
+  if (!walkTo(sp.x, sp.z)) return false;
+  FIG.look = { x: sp.tx, z: sp.tz };
+  RAST.n++; RAST.on = true; RAST.phase = 'go'; RAST.spot = sp; RAST.t0 = t; RAST.kit = rastKitOf(d); RAST.ign = new Set(manual ? rastUrgent() : []); RAST.said = 0; RAST.said2 = 0; RAST.chk2 = t + 1500;
+  RAST.q = FIG.queue = { pose: 'sit', ms: rastMs(d, sp), rast: true };
+  RAST.until = 0;
+  return true;
+};
+// Platz erreicht: Tasse und Brotzeit stellen, etwas sagen
+const rastSat = (t) => {
+  if (!RAST.on) return; const sp = RAST.spot; RAST.phase = 'sit'; RAST.t0 = t; RAST.until = FIG.act.until;
+  RAST.trace = { y: st.year, d: Math.floor(st.day), x: sp.tx, z: sp.tz, h: sp.ty, kit: RAST.kit };
+  say(sayV('rast'), 3400); RAST.said = 1; RAST.birdsUntil = t + (RAST.until - t) + 14000;
+};
+const rastEnd = (t, why) => {
+  if (!RAST.on) return; RAST.on = false; RAST.next = t + 80000 + Math.random() * 60000;
+  if (RAST.phase === 'sit') { FIG.act = null; FIG.idle = t; } else if (FIG.queue === RAST.q) FIG.queue = null;
+  RAST.phase = ''; RAST.q = null; if (why) say(why, 2600);
+};
+// Jeden Frame aus figTick: was die Pause beendet
+const rastGuard = (t) => {
+  if (!RAST.on) return;
+  if (RAST.phase === 'go') { if (FIG.queue !== RAST.q || FIG.mow || st.speed >= 1 || tourI >= 0) rastEnd(t); return; } // ein anderer Befehl hat die Warteschlange ersetzt
+  const own = FIG.act && FIG.act.pose === 'sit';
+  if (!own || FIG.path.length || FIG.queue || FIG.mow || st.speed >= 1 || tourI >= 0 || st.guide != null) { rastEnd(t); return; } // Befehl: aufstehen
+  if (t > RAST.chk2) {
+    RAST.chk2 = t + 1500; const d = Math.floor(st.day);
+    if (rastStorm(d)) { rastEnd(t, sayV('rast_ende') || 'Gewitter! Ab ins Trockene.'); return; }
+    const nu = rastUrgent().find((k) => !RAST.ign.has(k)); if (nu) { rastEnd(t, 'Da hat jemand Durst, ich muss los.'); return; }
+    if (!RAST.said2 && t - RAST.t0 > (RAST.until - RAST.t0) * 0.5 && t > sayUntil + 1500) { RAST.said2 = 1; say(sayV('rast'), 3000); }
+  }
+};
+// Von selbst: wenn nichts zu tun ist, ab und zu, nicht gleich nach der letzten Arbeit und nie zu oft
+const rastAuto = (t) => {
+  if (RAST.on || t < RAST.chk) return false; RAST.chk = t + 3500;
+  if (!rastOk(t) || FIG.carry || t < RAST.next || t - FIG.idle < 7000 || Math.random() > RAST.p) return false;
+  if (rastUrgent().length || rastStorm(Math.floor(st.day))) return false;
+  return rastStart(t, false);
+};
+// ---------- Spuren und Tiere (Bild) ----------
+const RASTDRAW = {
+  brot: (g, x, y) => { fE(g, x, y, 7, 4.5, '#d9a65c'); fE(g, x, y - 1.2, 7, 2.6, '#b8803c'); fE(g, x - 2, y, 1, 0.8, '#f1d9a2'); fE(g, x + 2, y + 0.8, 1, 0.8, '#f1d9a2'); },
+  radi: (g, x, y) => { fE(g, x, y, 4.2, 3.6, '#c8323c'); fE(g, x + 3.8, y + 0.4, 2.2, 1.2, '#f4efe4'); fL(g, '#4b6b2a', 1.4, [[x - 3.6, y - 1], [x - 7, y - 4]]); },
+  brezel: (g, x, y) => { g.strokeStyle = '#b5773a'; g.lineWidth = 2.2; g.beginPath(); g.ellipse(x, y, 5.2, 3.4, 0, 0, 7); g.stroke(); fL(g, '#b5773a', 2, [[x - 3, y + 1], [x + 3, y - 1]]); fE(g, x - 4, y - 2.4, 0.8, 0.6, '#f0e6d0'); fE(g, x + 3, y + 2.5, 0.8, 0.6, '#f0e6d0'); },
+  speck: (g, x, y) => { fE(g, x, y, 6.5, 2.8, '#e8c4b8'); fL(g, '#c9604a', 1.5, [[x - 5, y - 0.6], [x + 5, y + 0.6]]); fL(g, '#f4e4dc', 1, [[x - 5, y + 1.4], [x + 5, y + 1.4]]); },
+  kaese: (g, x, y) => { fP(g, '#f0cf5a', [[x - 6, y + 3], [x + 6, y + 3], [x + 5, y - 3], [x - 4, y - 3]]); fE(g, x - 2, y, 0.9, 0.9, '#d9b240'); fE(g, x + 2, y - 0.4, 0.7, 0.7, '#d9b240'); },
+  most: (g, x, y) => { fP(g, '#a8957a', [[x - 5, y - 9], [x + 5, y - 9], [x + 5.5, y], [x - 5.5, y]]); fE(g, x, y - 9, 5, 1.6, '#f6efd8'); fL(g, '#8a7860', 1.8, [[x + 5.5, y - 7], [x + 9, y - 5], [x + 5.5, y - 2]]); },
+  apfelsaft: (g, x, y) => { fP(g, 'rgba(238,224,176,0.96)', [[x - 4.6, y - 10], [x + 4.6, y - 10], [x + 4, y], [x - 4, y]]); fP(g, '#e3b64a', [[x - 4.2, y - 7], [x + 4.2, y - 7], [x + 3.8, y - 0.4], [x - 3.8, y - 0.4]]); }
+};
+const rastTraceTex = {};
+const rastTex = (kit) => rastTraceTex[kit] || (rastTraceTex[kit] = hiTex(56, 34, (g) => {
+  const [dr, f1, f2] = kit.split('|');
+  fE(g, 24, 29, 20, 4, 'rgba(60,40,20,0.18)'); fP(g, '#b98a56', [[6, 22], [42, 22], [44, 28], [4, 28]]); fP(g, '#a07644', [[4, 28], [44, 28], [44, 30], [4, 30]]); // Brett
+  if (RASTDRAW[f1]) RASTDRAW[f1](g, 16, 19); if (RASTDRAW[f2]) RASTDRAW[f2](g, 31, 19);
+  if (RASTDRAW[dr]) RASTDRAW[dr](g, 49, 29); // Tasse oder Glas
+  [[10, 31], [22, 32], [37, 31], [42, 32], [28, 33], [52, 33]].forEach(([x, y], i) => fE(g, x, y, 0.9, 0.6, i % 2 ? '#e3c58a' : '#f1d9a2')); // Krümel
+}));
+const rastTraceM = mkFlat(0.3, 0.182);
+const rastBird = [0, 1].map(() => ({ m: mkFlat(0.1, 0.083), x: 0, z: 0, t0: 0 }));
+// Spatzen picken die Krümel: erst während der Pause in der Nähe, danach noch ein paar Sekunden
+const rastBirdKey = () => (BIRDT['spatzpeck0'] ? 'spatz' : Object.keys(BIRD)[0]);
+const animRast = (t, dt) => {
+  const d = Math.floor(st.day), tr = RAST.trace, show = !!tr && isCozy() && !st.roots && tr.y === st.year && tr.d === d;
+  if (!show) { rastTraceM.visible = false; rastBird.forEach((B) => { B.m.visible = false; }); return; }
+  const ky = rastBirdKey(); rastTraceM.userData.w = 0.3; rastTraceM.userData.h = 0.182;
+  showFlat(rastTraceM, tr.x, tr.h + 0.004, tr.z, rastTex(tr.kit)); rastTraceM.userData.face = 1;
+  const nb = t < RAST.birdsUntil && (!RAST.on || t - RAST.t0 > 7000) && !(RAST.on && FIG.path.length) && !REDUCE ? 2 : 0;
+  rastBird.forEach((B, i) => {
+    if (i >= nb || st.speed >= 1) { B.m.visible = false; return; }
+    const k = (t / 900 + i * 0.5) % 1, hop = Math.sin(((t / 650) + i) % 6.28) * 0.06;
+    B.m.userData.w = BIRD[ky].w || 0.12; B.m.userData.h = B.m.userData.w * 40 / 48; B.m.userData.face = i ? -1 : 1;
+    showFlat(B.m, tr.x + (i ? 0.22 : -0.2) + hop, tr.h + 0.004, tr.z + 0.12 + i * 0.04, BIRDT[ky + (k < 0.5 ? 'peck' : 'stand') + (Math.floor(t / 250 + i) % 2)] || BIRDT[ky + 'stand0']);
+  });
+};
+// Wohin Hund und eigene Katze zur Pause kommen (null: keine Pause oder noch nicht gesessen)
+const rastPetAt = (who) => { if (!RAST.on || RAST.phase !== 'sit' || !RAST.spot) return null; const s = RAST.spot; return who === 'dog' ? [s.x + 0.38, s.z + 0.28] : [s.x - 0.34, s.z + 0.3]; };
+// ---------- Befehl und Menü ----------
+CMD.rast = () => rastStart(performance.now(), true);
+CMD.rastEnd = () => rastEnd(performance.now());
+OBJX.push({
+  k: 'fig', mesh: () => (isCozy() && chr.visible ? chr : null),
+  def: () => ({ t: chrNow().name || 'Gärtnerin', i: RAST.on ? (REG.pause.n || 'Pause') + ': Die Figur ruht sich aus. Jeder neue Auftrag beendet die Pause.' : 'Gärtnern macht hungrig. Wenn nichts zu tun ist, setzt sie sich auch von selbst ab und zu hin.',
+    a: [RAST.on ? ['rastEnd', 'Weiter geht’s', true] : ['rast', REG.pause.kopf || 'Pause machen', true]] }),
+  run: (a) => { objClose(); if (a === 'rast') { if (!CMD.rast()) toast('Gerade ist keine Pause möglich.'); } else CMD.rastEnd(); }
+});

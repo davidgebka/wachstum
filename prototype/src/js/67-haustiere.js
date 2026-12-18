@@ -51,10 +51,15 @@ const animPetCats = (t, dt) => {
     else if (P.st === 'go') { if (!pcatStep(P, dt, 0.5)) { P.st = P.act || 'sit'; P.t0 = t; P.act = null; } pose = 'walk' + (Math.floor(P.walk / 0.06) % 4); }
     else if (P.st === 'dig') { pose = 'dig' + (Math.floor((t - P.t0) / 230) % 2); if (t - P.t0 > 3200) { P.st = 'sit'; P.next = t + 1500; } }
     else if (P.st === 'pet') { pose = 'belly' + (Math.floor((t - P.t0) / 380) % 2); if (t > P.heartT) { P.heartT = t + 650; popAt(P.x, 0.32, P.z, heartSm); } if (t - P.t0 > 3600) { P.st = 'sleep'; P.t0 = t; } }
+    else if (P.st === 'rast') { // Pause der Figur: die eigene Katze setzt sich dazu
+      pose = (t % 4200) < 160 ? 'blink0' : 'sit0'; if (t > P.heartT && Math.random() < dt * 0.4) { P.heartT = t + 4000; popAt(P.x, 0.32, P.z, heartSm); } if (!RAST.on) { P.st = 'sit'; P.next = t + 3000; }
+    }
     else if (P.st === 'sleep') { pose = 'sleep' + (REDUCE ? 0 : Math.floor(t / 1300) % 2); if (t - P.t0 > 12000 + i * 4000) { P.st = 'sit'; P.next = t + 800; } }
     else {
       pose = (t % 4200) < 160 ? 'blink0' : 'sit0';
-      if (t > P.next) {
+      const rp = i === 0 ? rastPetAt('cat') : null;
+      if (rp) { pcatGo(P, rp[0], rp[1]); P.st = 'go'; P.act = 'rast'; P.next = t + 6000; }
+      else if (t > P.next) {
         P.next = t + 6000 + Math.random() * 8000;
         const job = P.todo.shift(), r = Math.random();
         if (job) { pcatGo(P, job[1], job[2]); P.st = 'go'; P.act = job[0]; }

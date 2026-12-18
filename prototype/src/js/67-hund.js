@@ -33,6 +33,7 @@ const drawDog = (g, o, pose, f) => {
     tail(42, 84, false);
     body(56, 68, 18, 17, -0.5); leg(66, 66, 0, fur); leg(74, 66, 0, fur);
     fE(g, 50, 84, 12, 5, fur);
+    fE(g, 68, 52, 11, 13, fur, -0.55); // Hals: Kopf und Rumpf hängen zusammen (vorher klaffte beim Sitzen eine Lücke)
     head(78, 38, pose === 'bark' ? 'bark' : f ? 'closed' : 'open');
   } else if (pose === 'lie' || pose === 'belly') {
     tail(30, 76, pose === 'belly');
@@ -104,11 +105,16 @@ const animDog = (t, dt) => {
   else if (DOG.st === 'go') { if (!dogStep(dt, 0.75)) { const a = DOG.act; DOG.st = a || 'sit'; DOG.t0 = t; DOG.act = null; } pose = 'walk' + (Math.floor(DOG.walk / 0.07) % 4); }
   else if (DOG.st === 'dig') { pose = 'dig' + (Math.floor((t - DOG.t0) / 200) % 2); if (t - DOG.t0 > 3500) { DOG.st = 'sit'; DOG.t0 = t; } }
   else if (DOG.st === 'pee') { pose = 'pee0'; if (t - DOG.t0 > 1800) { DOG.st = 'sit'; DOG.t0 = t; } }
+  else if (DOG.st === 'beg') { // Pause der Figur: setzt sich daneben und bettelt (Bild)
+    pose = (t - DOG.t0) % 2600 < 500 ? 'bark0' : (t % 3800) < 160 ? 'sit1' : 'sit0'; if ((t - DOG.t0) % 2600 < 30 && !DOG.begP) { DOG.begP = 1; popAt(DOG.x, 0.45 * s, DOG.z, '<b class="wuff">Wuff!</b>'); } else if ((t - DOG.t0) % 2600 > 60) DOG.begP = 0;
+    if (!RAST.on) { DOG.st = 'sit'; DOG.t0 = t; DOG.next = t + 2500; }
+  }
   else if (DOG.st === 'bark') { pose = (t - DOG.t0) % 500 < 250 ? 'bark0' : 'sit0'; if (t - DOG.t0 > 1500) { DOG.st = 'sit'; DOG.t0 = t; } }
   else if (DOG.st === 'pet') { pose = 'belly0'; if (t > DOG.heartT) { DOG.heartT = t + 700; popAt(DOG.x, 0.3 * s, DOG.z, heartSm); } if (t - DOG.t0 > 3200) { DOG.st = 'lie'; DOG.t0 = t; } }
   else {
     pose = DOG.st === 'lie' ? 'lie' + (REDUCE ? 0 : Math.floor(t / 1600) % 2) : (t % 3800) < 160 ? 'sit1' : 'sit0';
-    if (t > DOG.next) {
+    const rp = rastPetAt('dog'); if (rp) { dogGo(rp[0], rp[1]); DOG.st = 'go'; DOG.act = 'beg'; DOG.next = t + 6000; } // Vesper: hingehen und betteln
+    else if (t > DOG.next) {
       DOG.next = t + 5000 + Math.random() * 7000;
       const job = DOG.todo && DOG.todo.shift();
       if (job) { dogGo(job[1], job[2]); DOG.st = 'go'; DOG.act = job[0]; }

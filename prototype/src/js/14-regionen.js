@@ -16,7 +16,7 @@
 // der Standardgarten aus 30-garten.js), amb (Umgebungsgeräusche: { k: 'glocke' | 'moewe' | 'zikade' | 'frosch' | 'windspiel', von, bis (Tag im Jahr),
 // p (Gewicht) }), say (Sprüche nach Schlüssel: Liste ersetzt, null entfernt, { add: [...], del: [...] } ergänzt oder streicht einzelne Sätze).
 // Etappe 1b: water (Wasserquellen: quellen und geraete mit Wirkungsgrad eff, Aufbau und Quelle der Werte in 15-region-sued.js) und pause (Vesper u. Ä.:
-// Orte, Essen, Trinken, Dauer, Sprüche; Mechanik in 91-leben.js). Pakete ohne eigenes Feld übernehmen das von Süddeutschland (...S).
+// Orte, Essen, Trinken, Dauer, Sprüche; Mechanik in 91b-rast.js). Pakete ohne eigenes Feld übernehmen das von Süddeutschland (...S).
 // Pakete mit wip: true sind in keinem Menü wählbar (nur über __api.switchRegion). Ein Paket, das auf Süddeutschland aufbaut, steht in REGDEF
 // als Funktion (S) => Paket; 15-region.js legt sie an, sobald alle Dateien geladen sind (die Dateien liegen alphabetisch vor Süddeutschland).
 const regMon = (on, v, off) => Array.from({ length: 12 }, (_, m) => (on.includes(m + 1) ? v : off || 0));

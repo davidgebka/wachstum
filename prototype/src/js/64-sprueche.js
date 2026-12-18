@@ -71,11 +71,15 @@ const SAYS = {
   th_wet: ['Gut, dass ich die Regenjacke habe.', 'Unterm Schirm ist es trocken.', 'Ein Gärtner ist nicht aus Zucker.', 'Tropf, tropf.', 'So ein Wetter mögen nur Schnecken und ich.', 'Gummistiefelwetter!'],
   th_phone: ['Nur kurz das Wetter checken.', 'Hm, was sagt der Wetterbericht?', 'Ein Foto von den Tomaten.', 'Was war das nochmal für ein Käfer?', 'Mama fragt, ob ich Zucchini übrig habe.', 'Noch kein Regen in Sicht.', 'Schnell ein Foto für das Tagebuch.', 'Wann war nochmal Vollmond?', 'Die Nachbarin hat Kürbisse, so groß!', 'So, und weg damit. Garten ist wichtiger.'],
   th_mowed: ['Frisch gemäht riecht es am besten.', 'So, wieder ordentlich.', 'Die Gänseblümchen hab ich stehen lassen.', 'Gras auf den Schuhen, Sommer im Herzen.', 'Fertig gemäht!', 'Sieht aus wie ein Teppich.'],
+  // Pause (91b-rast.js): Sätze kommen aus dem Paketfeld pause (sayList); hier nur Rückfall, falls ein Paket keine hat
+  rast: ['Zeit für eine Pause.', 'Kurz hinsetzen und durchatmen.', 'Eine Pause hat noch keinem Garten geschadet.'],
+  rast_ende: ['Gewitter! Ab ins Trockene.', 'Das sieht nach Gewitter aus, ich geh rein.'],
   th_watch: ['Gut, dann mach ich mal.', 'Ich kümmere mich um alles.', 'Schau ruhig zu.', 'Heute hab ich im Garten das Sagen.', 'Na dann, ans Werk!'],
 };
 const sayLast = {};
 // Das Paket der Region (REG.say, R7) kann Sprüche ersetzen (Liste), entfernen (null) oder ergänzen und streichen ({ add, del })
 const sayList = (k) => {
+  if (k === 'rast' && REG.pause && REG.pause.sprueche) return REG.pause.sprueche; // Pause: Sätze aus dem Paketfeld pause
   const o = REG.say && REG.say[k], a = SAYS[k]; if (o === undefined) return a; if (o === null) return null;
   if (Array.isArray(o)) return o;
   return (a || []).filter((t) => !(o.del || []).includes(t)).concat(o.add || []);
