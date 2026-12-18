@@ -1,0 +1,94 @@
+# Aufträge zur Roadmap (Vorbereitung)
+
+Die Aufträge zerlegen `11-roadmap.md` in Etappen. Jeder Auftrag ist so geschrieben, dass ein Sonnet-Agent ihn ohne Rückfrage umsetzen kann. Ich prüfe danach Build, Vergleichsstand, volle Testreihe und Screenshots und pushe erst dann.
+
+## Startklar-Check (Stand der Vorbereitung)
+- Branch `claude/vibrant-bohr-vez62v`, sauber, synchron mit origin.
+- `python3 prototype/build.py` erzeugt keine Abweichung.
+- Testreihe vor Etappe 1: **136 von 136 grün** (`tests/`, `--trace off --workers=3`, rund 7 Minuten). Das ist die Ausgangsbasis.
+- Vergleichsstand `tests/vergleich-sued.json` enthält keine Tiernamen. Die Namensänderungen in A2 brechen ihn daher nicht.
+
+## Grundregeln für jeden Auftrag
+- Nur auf diesem Branch arbeiten. Nie `claude/vigilant-curie-2dicyl` anfassen.
+- Nach jeder Quelländerung `python3 prototype/build.py` ausführen und die generierten Dateien mit committen.
+- Keine Tests löschen. Ein geänderter Test braucht eine Begründung im Commit.
+- `tests/vergleich-sued.json` darf nie neu geschrieben werden (`VERGLEICH_NEU` nicht setzen).
+- Nie zwei Playwright-Läufe gleichzeitig (Port 4173).
+- Tiernamen, Texte und Dekor kommen aus dem Regionspaket, nicht in den Code.
+
+---
+
+## Etappe 1: Fixes und erste Wasserquellen
+**Status:** startklar, keine offenen Entscheidungen.
+
+### 1.1 Lichterkette am Schuppen (A1.1)
+- **Problem:** Der Kettenendpunkt hängt an einer festen Weltposition. Wird der Schuppen versetzt, bleibt die Kette stehen.
+- **Dateien:** `prototype/src/js/85h-strom.js` (Lichterkette ab Zeile 56), `60b-schuppen.js` oder `28-schuppen.js` für den Befestigungspunkt.
+- **Umsetzung:** Der Schuppen bekommt einen Befestigungspunkt (Socket) in seinem eigenen Koordinatensystem. Die Kette liest ihn bei jedem Aufbau neu aus.
+- **Test:** Schuppen versetzen, Kettenende liegt am neuen Ort.
+
+### 1.2 Leiter am Baum (A1.2)
+- **Problem:** Der Abstand der Leiter wird aus der ganzen Krone berechnet. Die Leiter steht zu weit weg oder im Stamm.
+- **Dateien:** `prototype/src/js/64-figur.js` (Leiter ab Zeile 451, insbesondere `CLIMBT` und `nearTree`).
+- **Umsetzung:** Abstand aus dem Stammradius in Arbeitshöhe. Der Drehpunkt liegt dort, wo die Holme den Stamm berühren.
+- **Test:** Junger Baum, alter Baum und Spalier: Die Leiterspitze liegt am Stamm und durchdringt ihn nicht.
+
+### 1.3 Standardwerte Süd (A2)
+- **Hund:** Name **Wolle**, Fell **schwarz-weiß**. Heute ist `DOG0` in `prototype/src/js/16-haustiere.js` (Zeile 18) „Fiete, braun“. Ein neues Fell mit Flecken braucht einen Eintrag in `DOGFUR`. Bestehende Spielstände behalten ihren Hund.
+- **Besuchskatzen:** Pool **Willy, Bo, Nala, Luna**. Heute in `15-region-sued.js` (Zeilen 22–24): Mimi, Karlo, Paula, und Luna. Fellfarben und Charakter neu verteilen, Luna bleibt. Texte mit „Mimi“ anpassen (z. B. „Schmusekatze“).
+- **Eigene Katze:** Standard bleibt Minka, weiß, aber ohne Namensdoppelung mit dem Pool.
+- **`DOG0` und `CAT0`:** werden nur noch Rückfallwerte, wenn ein Paket nichts angibt.
+- **Tests anpassen:** Die Namen kommen in `tests/tiere.spec.js` (Mimi), `tests/regionen.spec.js` und `tests/runde12.spec.js` (Fiete) vor. Diese Stellen werden angepasst und im Commit begründet.
+
+### 1.4 Wasser: erste Quellen (A4, Gartenschlauch und Sprenkler)
+- **Ziel:** Zwei neue Wasserquellen für alle Regionen, mit Kapazität, Förderweise, Arbeitsaufwand und Einfluss auf den Wasserhaushalt.
+- **Gartenschlauch:** schnell, unbegrenzt nur am Wasseranschluss. Ausgangspunkt für Sprenkler und Tropfschlauch.
+- **Sprenkler:** gießt eine Fläche von selbst, verdunstet mehr als der Tropfschlauch, ist also im Modell weniger effizient.
+- **Umsetzung:** Die Quellen werden Felder im Regionspaket (`water`). Das Wasserhaushalt-Modell ist schon da, neu ist nur die Liste mit ihren Eigenschaften.
+- **Test:** Gartenschlauch und Sprenkler gießen eine Fläche mit dem erwarteten Verbrauch. Ohne Anschluss bleibt der Schlauch leer.
+
+### 1.5 Pause: Vesper für Süd (A5)
+- **Ziel:** Neue Leerlauf-Handlung. Die Figur setzt sich irgendwann hin, sucht einen Platz (Bank, Stuhl, Tisch, Mauer, bei Hitze Schatten) und macht Pause.
+- **Dauer:** einige Spielminuten, länger am Wochenende oder bei Regen.
+- **Während der Pause:** Die Figur reagiert nur auf Wichtiges (Hund, Gewitter, Gießbedarf).
+- **Spuren:** Eine Tasse und Krümel bleiben auf dem Tisch.
+- **Inhalt Süd:** Vesper (Brot, Radi oder Brezel, Speck oder Käse, dazu Most oder Apfelsaft) auf der Bank vor dem Schuppen.
+- **Dateien:** `prototype/src/js/64-figur.js` für den Ablauf, `15-region-sued.js` für den Inhalt im Paket `pause`.
+- **Test:** Figur macht im Leerlauf Pause, Tasse liegt danach am Platz, Haustiere reagieren.
+
+**Abnahme Etappe 1:** Build, Vergleichsstand unverändert, volle Testreihe grün (neue Tests für 1.1 bis 1.5 dazu), kurze Screenshots von Lichterkette, Leiter und Vesper.
+
+---
+
+## Etappe 2: Tutorial (D1, D4)
+**Status:** wartet auf Etappe 1. Keine Entscheidungen offen. Der Auftrag wird nach Etappe 1 geschrieben, damit die Ergebnisse von 1.5 einfließen (Pause im Tutorial).
+
+## Etappe 3: Stil (C1, C2, C3)
+**Status:** wartet auf Etappe 2. C1 braucht die Inspirationsbilder und das Stilblatt (`docs/regionen/stilblatt.txt`). Die Entscheidung über Stil A, B oder C fällt erst nach den Mockups.
+
+## Etappe 4: Weltkarte und Meine Gärten (D3, R8, D2, A3)
+**Status:** wartet auf Etappe 3. Braucht den neuen Look für die Weltkarte. Die Regionsnamen in Landessprache stehen in `11-roadmap.md` (D3).
+
+## Etappe 5: Ligurien (1990er)
+**Status:** wartet auf Etappe 4. Das Dossier liegt vor (`docs/regionen/ligurien.txt`). Vor dem Einbau: Klima mit heutigen Normalwerten (E11), Sprechblasen auf Italienisch (E9), Abflussbeiwert der Dachziegel (80 %), Wasserquellen für Ligurien (A4), Pause Mokka (A5).
+
+## Etappe 6: Japan, Tōhoku (1980er)
+**Status:** wartet auf Etappe 5. Das Dossier liegt vor (`docs/regionen/tohoku.txt`). Offen: **Wasserquellen in den 1980ern** (Eimer und Handpumpe passen eher zur Vorkriegszeit; Vorschlag: Wasserhahn als Standard). Sprechblase 2 („梅雨まだかな。“ → „梅雨明けまだかな。“) wird bei der sprachlichen Korrektur geändert.
+
+## Etappe 7: Island (2030)
+**Status:** wartet auf Etappe 6. Das Dossier liegt vor (`docs/regionen/island.txt`), mit vielen Lücken bei Kulturen und Schädlingen (siehe `docs/regionen/README.md`). Braucht Ersatzwerte aus Süd, als solche gekennzeichnet.
+
+## Etappe 8: New York, Community Garden (1970er)
+**Status:** wartet auf Etappe 7. Recherche-Prompt liegt vor, **Dossier fehlt**. Offen: Szenario oder Region, Sprache Englisch oder Spanisch, Umgang mit Hydranten.
+
+## Etappe 9: Levante, Klostergarten (Mittelalter)
+**Status:** wartet auf Etappe 8. Dossier liegt vor (`docs/regionen/levante.txt`). Offen (bewusst zurückgestellt): Standort, Niederschlagsreihe Homs, Schriftbild, Umfang der Liturgie; Belegspalte und Quellen nachzuarbeiten; arabische Sätze durch Redaktion prüfen.
+
+## Etappe 10 ff.: Später
+Kenia (Einordnung offen), dann Kerala, Costa Rica, Brasilien, Kanada. Keine Aufträge vor Etappe 9.
+
+---
+
+## Was ich von dir brauche
+- Dein **Go** für Etappe 1.
+- Nichts sonst für Etappe 1. Alle Entscheidungen, die Etappe 1 betreffen, sind gefallen.
