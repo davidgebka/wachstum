@@ -86,6 +86,8 @@ REGIONS.sued = {
       { k: 'sprenkler', n: 'Sprenkler', foerder: 'strom', eff: 1.17, quellen: ['tonne', 'hahn'], blatt: true }
     ]
   },
+  // intro: kurzer eigener Einstieg einer späteren Region (Text oder Schritte); in Süddeutschland leer, hier läuft das Tutorial (85j-tutorial.js). Ligurien und Japan füllen es erst mit ihrem Paket.
+  intro: '',
   // ---- Pause (A5, Etappe 1b): Vesper. Mechanik in 91b-rast.js und 64-figur.js (Haltung sit), Inhalt hier ----
   // essen und trinken: Schlüssel der Bilder (RASTDRAW in 91-leben.js); orte: Pausenplätze in Reihenfolge der Vorliebe ('werkbank' nur mit
   // gebauter Werkbank), 'bank' und 'stuhl' sind Platzhalter für A3 und werden erst von einem Deko-Katalog belegt; 'mauer' gibt es nur mit

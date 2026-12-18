@@ -98,8 +98,8 @@ aside{background:var(--panel);border-left:1px solid var(--line);display:flex;fle
 #dlg .infoList{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.4}
 #dlg .infoOld summary{cursor:pointer;font-weight:800;font-size:14px}#dlg .infoOld h4{margin:12px 0 6px;font-size:13.5px;color:var(--mute)}
 #sheetTog{display:none}
-.modeSeg{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--soft);border-radius:14px;padding:3px}
-.modeSeg button{height:36px;border:0;border-radius:11px;background:transparent;font-weight:800;font-size:14px;color:var(--mute)}
+.modeSeg{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:var(--soft);border-radius:14px;padding:3px}
+.modeSeg button{height:36px;border:0;border-radius:11px;background:transparent;font-weight:800;font-size:13.5px;color:var(--mute);padding:0 4px;white-space:nowrap}
 .modeSeg button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
 /* Cozy: Erste Schritte, Werkzeuge, Korb, Rezepte */
 #coach{margin-top:6px;max-width:330px;background:var(--panel);border:2px solid #e0603f;border-radius:16px;padding:10px 12px;box-shadow:0 6px 18px rgba(0,0,0,.12);pointer-events:auto;text-shadow:none}
@@ -107,9 +107,11 @@ aside{background:var(--panel);border-left:1px solid var(--line);display:flex;fle
 #coach span{display:block;font-size:11px;font-weight:800;color:#c4512f;text-transform:uppercase;letter-spacing:.05em}
 #coach b{display:block;font-size:16px;margin-top:2px}
 #coach p{margin:4px 0 8px;font-size:13.5px;line-height:1.35;font-weight:600}
+#coach .coachB{display:flex;gap:6px;flex-wrap:wrap}
 #coach button{height:32px;padding:0 12px;border-radius:16px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font-weight:800;font-size:12.5px}
 @keyframes coachP{0%,100%{box-shadow:0 0 0 0 rgba(224,96,63,.6)}50%{box-shadow:0 0 0 8px rgba(224,96,63,0)}}
-body.g0 .czBed.sad,body.g0 .czBeds:not(:has(.sad)) .czBed,body.g0 .bedLbl,body.g1 .czAct.need,body.g1 .czBig.pickb,body.gsow .czBig,body.gsow .pk,body.gsow .czCell[aria-label^=frei],body.g2 .czBack .btn,body.g2 #czHome,body.g3 .czTempo [data-skip="1"]{animation:coachP 1.4s ease-in-out infinite;outline:2px solid #e0603f;outline-offset:1px}
+body.g0 .czBed.sad,.kennZeig,body.g0 .czBeds:not(:has(.sad)) .czBed,body.g0 .bedLbl,body.g1 .czAct.need,body.g1 .czBig.pickb,body.gsow .czBig,body.gsow .pk,body.gsow .czCell[aria-label^=frei],body.g2 .czBack .btn,body.g2 #czHome,body.g3 .czTempo [data-skip="1"]{animation:coachP 1.4s ease-in-out infinite;outline:2px solid #e0603f;outline-offset:1px}
+.gesperrt{opacity:.42;filter:grayscale(.7);cursor:not-allowed}
 #czTools,#czKorb,#czVogel{display:none}
 body.cozy #czTools{display:flex;position:absolute;left:12px;bottom:14px;gap:8px;z-index:2}
 #czTools button{width:54px;height:54px;border-radius:27px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;padding:0;box-shadow:0 2px 10px rgba(0,0,0,.12);touch-action:none;cursor:grab}
@@ -447,7 +449,7 @@ body.cozy #brushBar{bottom:92px}
  #bubble{max-width:190px;padding:6px 8px 6px 10px;border-radius:14px}#bubble p{font-size:12.5px}#bubble button{height:34px;padding:0 11px;font-size:13px}
  body.cozy .top{right:160px}
  body.cozy #czTools,body.cozy #czKorb{bottom:30px}body.cozy #czVogel{bottom:84px}#czTools button{width:48px;height:48px}#czTools button svg{width:30px;height:30px}body.cozy #czKorb{height:46px}
- #coach{max-width:none;width:calc(100vw - 32px);display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:center;padding:7px 10px;border-radius:14px}#coach span{grid-column:1;font-size:10px}#coach b{grid-column:1;font-size:14px;margin:0}#coach p{grid-column:1/3;font-size:12px;margin:3px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}#coach button{grid-column:2;grid-row:1/3;height:30px;padding:0 10px;font-size:12px}
+ #coach{max-width:none;width:calc(100vw - 32px);display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:center;padding:7px 10px;border-radius:14px}#coach span{grid-column:1;font-size:10px}#coach b{grid-column:1;font-size:14px;margin:0}#coach p{grid-column:1/3;font-size:12px;margin:3px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}#coach .coachB{grid-column:2;grid-row:1/3;flex-direction:column}#coach button{grid-column:2;grid-row:1/3;height:30px;padding:0 10px;font-size:12px}
  body.guiding .top{right:16px;top:64px;z-index:6}body.guiding #dateLine,body.guiding #crumbs,body.guiding #title{display:none}
  .tabs button{height:40px;border-radius:12px;border:none;background:transparent;font-weight:800;font-size:14px;color:var(--mute)}
  .tabs button[aria-selected=true]{background:var(--soft);color:var(--ink)}
@@ -532,7 +534,7 @@ body.cozy #brushBar{bottom:92px}
 </main>
 <aside data-tab="plant">
 <button id="sheetTog" aria-expanded="true" aria-label="Leiste einklappen"><span class="grip" aria-hidden="true"></span><span class="sheetLbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>Leiste zeigen</span></button>
-<div class="asHead"><div id="modeSeg" class="modeSeg" role="group" aria-label="Modus"><button data-m="plan" aria-pressed="true">Planung</button><button data-m="cozy" aria-pressed="false">Cozy</button></div><button id="infoBtn" aria-label="Info: Version, Neuerungen und Pläne"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></button></div>
+<div class="asHead"><div id="modeSeg" class="modeSeg" role="group" aria-label="Stufe: wie viel willst du steuern?"><button data-m="watch" data-kenn="zuschauen" aria-pressed="false">Zuschauen</button><button data-m="cozy" aria-pressed="false">Gärtnern</button><button data-m="plan" data-kenn="planen" aria-pressed="true">Planen</button></div><button id="infoBtn" aria-label="Info: Version, Neuerungen und Pläne"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></button></div>
 <div class="tabs" role="tablist"><button role="tab" id="tPlant" aria-selected="true">Auswahl</button><button role="tab" id="tTime" aria-selected="false">Zeit</button></div>
 <section class="sec" id="secPlant" aria-live="polite"></section>
 <section class="sec" id="secTime">
@@ -757,12 +759,38 @@ const kg = (v) => (v < 10 ? v.toFixed(1) : Math.round(v).toString()).replace('.'
 // Der Garten von Süddeutschland bleibt unter dem alten Schlüssel, alte Spielstände laden also ohne Umweg.
 // Profilfelder stehen weiter auch im Garten; so bleibt ein Spielstand mit älteren Versionen lesbar.
 const PKEY = 'wachstum-profil';
-const PROF = ['mode', 'chr', 'chrAuto', 'tour', 'sound', 'music', 'vol', 'follow', 'watch', 'sheetMin', 'wheelMin', 'infoSeen', 'wAsk', 'guide', 'gloss'];
+const PROF = ['mode', 'chr', 'chrAuto', 'tour', 'sound', 'music', 'vol', 'follow', 'watch', 'sheetMin', 'wheelMin', 'infoSeen', 'wAsk', 'guide', 'gloss', 'tut'];
 const PROFILE = (() => {
   let p = null; try { p = JSON.parse(window.localStorage.getItem(PKEY) || 'null'); } catch (e) { p = null; }
   return { reg: p && typeof p.reg === 'string' && /^[a-z]{2,8}$/.test(p.reg) ? p.reg : 'sued', st: p && p.st && typeof p.st === 'object' && !Array.isArray(p.st) ? p.st : null };
 })();
 const gardKey = (r) => (r === 'sued' ? 'wachstum-prototyp-v1' : 'wachstum-garten-' + r);
+// ---------- Kennungen: jede Funktion, die das Tutorial einführt, hat eine Kennung (docs/11-roadmap.md, D4) ----------
+// Das Tutorial zeigt nie auf feste Knöpfe, sondern auf Kennungen. Dieses Verzeichnis ordnet jeder Kennung ihre Bedienelemente zu.
+// Wird ein Knopf verlegt (Interface-Review), ändert sich nur der Selektor hier; Tutorial und Sperre folgen von allein.
+// Selektoren hängen nie an einem Elternelement (nur an data-act, data-t, data-o oder data-kenn), damit ein verlegter Knopf gefunden bleibt.
+// el: alle Bedienelemente, die gesperrt werden, solange die Kennung fehlt. ziel: worauf das Tutorial zeigt (sonst el).
+// Freigeschaltete Kennungen stehen im Profil (st.tut = { i, fr }). st.tut === null heißt: alles frei (alter Spielstand, Überspringen, Stufe Planen).
+const KENN = {
+  saeen: { n: 'Säen', el: ['[data-act=czPick]', '[data-act=czPlant]', '.czGo[data-a=follow]'], ziel: ['[data-act=czPick]', '.czBed', '.czBeds'] },
+  giessen: { n: 'Gießen', el: ['.czAct[data-t=water]', '.czGo[data-a=water]', '[data-o=water]', '[data-act=czWaterMode]'], ziel: ['.czAct[data-t=water]', '.czBed'] },
+  wetter: { n: 'Wetter', el: ['.czDay > div > span'], ziel: ['.czDay'] },
+  rast: { n: 'Pause', el: ['[data-o=rast]'], ziel: ['[data-o=rast]'] },
+  ernten: { n: 'Ernten', el: ['[data-act=czHarvest]', '.czGo[data-a^=harvest]'], ziel: ['[data-act=czHarvest]', '.czGo[data-a^=harvest]', '.czBed'] },
+  kompost: { n: 'Kompost', el: ['.czAct[data-t=comp]', '.czGo[data-a=comp]', '.czGo[data-a=turn]', '[data-o=comp]', '[data-o=turn]'], ziel: ['.czAct[data-t=comp]', '.czBed'] },
+  baeume: { n: 'Bäume', el: ['[data-act=czTreeShop]', '[data-act=addTree]', '[data-o=tree]'], ziel: ['[data-act=czTreeShop]'] },
+  planen: { n: 'Planen', el: ['[data-kenn=planen]'], ziel: ['[data-kenn=planen]'] },
+  // Spätere Freischaltungen ohne eigenen Schritt: frei, sobald das Tutorial zu Ende ist
+  zuschauen: { n: 'Zuschauen', el: ['[data-kenn=zuschauen]', '#czWatch'], ziel: ['[data-kenn=zuschauen]'] },
+  wasser: { n: 'Wasserhahn und Sprenkler', el: ['[data-o=shedKit]', '[data-act=shedKit]'], ziel: ['[data-o=shedKit]'] }
+};
+const KENN_KEYS = Object.keys(KENN);
+const frei = (k) => st.tut == null || st.tut.fr.includes(k);
+// Elemente einer Kennung (nur sichtbare zuerst); das erste passende Ziel gewinnt
+const kennEls = (k, ziel) => (KENN[k] ? KENN[k][ziel ? 'ziel' : 'el'].flatMap((s) => [...document.querySelectorAll(s)]) : []);
+const kennZiel = (k) => { const K = KENN[k]; if (!K) return null; for (const s of K.ziel) { const e = [...document.querySelectorAll(s)].find((x) => x.getClientRects().length); if (e) return e; } return null; };
+// Tutorialfeld aus Speicher oder Datei prüfen: sonst null = alles frei
+const sanTut = (t) => (t && typeof t === 'object' && Number.isInteger(t.i) && t.i >= 0 && t.i < 8 && Array.isArray(t.fr) ? { i: t.i, fr: t.fr.filter((k) => KENN[k]) } : null);
 // ---------- Regionen: Rahmen (docs/10-regionen-umbau.md, R2) ----------
 // Alles, was an einer Gegend hängt, steht in einem Datenpaket je Region (15-region-<schlüssel>.js). Kulturen und Tiere lesen
 // nur vom aktiven Paket (REG, 15-region.js). Welche Region aktiv ist, steht im Profil (12-profil.js); jeder Standort in LOCS
@@ -927,6 +955,8 @@ REGIONS.sued = {
       { k: 'sprenkler', n: 'Sprenkler', foerder: 'strom', eff: 1.17, quellen: ['tonne', 'hahn'], blatt: true }
     ]
   },
+  // intro: kurzer eigener Einstieg einer späteren Region (Text oder Schritte); in Süddeutschland leer, hier läuft das Tutorial (85j-tutorial.js). Ligurien und Japan füllen es erst mit ihrem Paket.
+  intro: '',
   // ---- Pause (A5, Etappe 1b): Vesper. Mechanik in 91b-rast.js und 64-figur.js (Haltung sit), Inhalt hier ----
   // essen und trinken: Schlüssel der Bilder (RASTDRAW in 91-leben.js); orte: Pausenplätze in Reihenfolge der Vorliebe ('werkbank' nur mit
   // gebauter Werkbank), 'bank' und 'stuhl' sind Platzhalter für A3 und werden erst von einem Deko-Katalog belegt; 'mauer' gibt es nur mit
@@ -2773,7 +2803,7 @@ const sanChr = (o) => {
   r.wetter = o.wetter !== false; // Kleidung nach Wetter
   return r;
 };
-const S0 = { lvl: 'garden', bed: 0, close: false, day: TODAY, year: Y0, speed: 1 / 60, az: 45, el: 30, ppm: 0, tx: 0, ty: 0.3, tz: -0.1, sel: 2, roots: false, sun: false, soil: false, water: false, health: false, edit: false, gedit: false, seen: TODAY, seenY: Y0, hour: 17, snap: true, strip: true, hedgehog: false, realCal: false, vpick: {}, done: {}, reiser: {}, tour: 0, yrs: {}, goals: {}, seeds: {}, brush: null, mode: 'plan', chr: null, pick: [], guide: null, wish: null, wAsk: null, chrAuto: 0, gloss: {}, rcp: {}, rec: {}, t0: null, sound: false, music: false, vol: null, follow: false, watch: false, meadow: null, vb: {}, feed: null };
+const S0 = { lvl: 'garden', bed: 0, close: false, day: TODAY, year: Y0, speed: 1 / 60, az: 45, el: 30, ppm: 0, tx: 0, ty: 0.3, tz: -0.1, sel: 2, roots: false, sun: false, soil: false, water: false, health: false, edit: false, gedit: false, seen: TODAY, seenY: Y0, hour: 17, snap: true, strip: true, hedgehog: false, realCal: false, vpick: {}, done: {}, reiser: {}, tour: 0, yrs: {}, goals: {}, seeds: {}, brush: null, mode: 'plan', chr: null, pick: [], guide: null, wish: null, wAsk: null, chrAuto: 0, gloss: {}, rcp: {}, rec: {}, t0: null, sound: false, music: false, vol: null, follow: false, watch: false, meadow: null, vb: {}, feed: null, tut: null };
 // Cozy: so viele Tage läuft die Zeit höchstens weiter, während niemand zuschaut (Planung: 120)
 const AWAYCZ = 7;
 const st = Object.assign({}, S0, HOT.st || {});
@@ -2796,7 +2826,7 @@ const loadSaved = () => {
   gardReset = (sv.gv || 1) < GV;
   if (gardReset) { // alter Grundriss: neuen Standardgarten nehmen (GARD ist hier schon G0)
     buildModel(); JOUR = sv.v === 2 ? sv.jour || [] : []; if (sv.v === 2 && sv.realwx) Object.assign(REALWX, sv.realwx);
-    if (sv.v === 2) ['year', 'seenY', 'hedgehog', 'tour', 'yrs', 'goals', 'seeds', 'hour', 'realCal', 'vpick', 'wheelMin', 'mode', 'chr', 'reiser', 'pick', 'guide', 'wAsk', 'chrAuto', 'gloss', 'rcp', 'rec', 't0', 'wish', 'sound', 'music', 'vol', 'follow', 'watch', 'meadow', 'vb', 'sheetMin', 'infoSeen'].forEach((k) => { if (sv.st && sv.st[k] != null) st[k] = sv.st[k]; });
+    if (sv.v === 2) ['year', 'seenY', 'hedgehog', 'tour', 'yrs', 'goals', 'seeds', 'hour', 'realCal', 'vpick', 'wheelMin', 'mode', 'chr', 'reiser', 'pick', 'guide', 'wAsk', 'chrAuto', 'gloss', 'rcp', 'rec', 't0', 'wish', 'sound', 'music', 'vol', 'follow', 'watch', 'meadow', 'vb', 'sheetMin', 'infoSeen', 'tut'].forEach((k) => { if (sv.st && sv.st[k] != null) st[k] = sv.st[k]; });
   } else if (sv.v === 1) { // alter Stand: nur Zeichen je Feld und Eingriffe mit Beet-Nummer
     (sv.rows || []).forEach((r, n) => { const b = GARD.beds[n]; if (b && b.rows) b.rows = b.rows.map((row, j) => r.slice(j * row.length, (j + 1) * row.length)); });
     buildModel();
@@ -2804,7 +2834,7 @@ const loadSaved = () => {
     ACTS = (sv.compost || []).map((e) => ({ t: 'comp', b: OLDID[e.b], d: e.d, y: Y0 })).concat((sv.watering || []).map((e) => ({ t: 'water', b: OLDID[e.b], d: e.d, mm: e.mm || 10, y: Y0 })));
   } else {
     GARD = sv.gard; buildModel(); ACTS = sv.acts || []; TACTS = sv.tacts || []; CARRY = sv.carry || {}; HIST = sv.hist || {}; JOUR = sv.jour || []; if (sv.realwx) Object.assign(REALWX, sv.realwx); // gemessenes Wetter bleibt geladen
-    ['year', 'seenY', 'hedgehog', 'tour', 'yrs', 'goals', 'seeds', 'hour', 'realCal', 'done', 'vpick', 'rotNext', 'heap0', 'wheelMin', 'mode', 'chr', 'reiser', 'pick', 'guide', 'wAsk', 'chrAuto', 'gloss', 'rcp', 'rec', 't0', 'wish', 'sound', 'music', 'vol', 'follow', 'watch', 'meadow', 'vb', 'feed', 'sheetMin', 'infoSeen'].forEach((k) => { if (sv.st && sv.st[k] != null) st[k] = sv.st[k]; });
+    ['year', 'seenY', 'hedgehog', 'tour', 'yrs', 'goals', 'seeds', 'hour', 'realCal', 'done', 'vpick', 'rotNext', 'heap0', 'wheelMin', 'mode', 'chr', 'reiser', 'pick', 'guide', 'wAsk', 'chrAuto', 'gloss', 'rcp', 'rec', 't0', 'wish', 'sound', 'music', 'vol', 'follow', 'watch', 'meadow', 'vb', 'feed', 'sheetMin', 'infoSeen', 'tut'].forEach((k) => { if (sv.st && sv.st[k] != null) st[k] = sv.st[k]; });
   }
   autoWater = sv.autoWater !== false;
   st.speed = sv.speed != null ? sv.speed : st.speed; st.seen = sv.seen || sv.day || TODAY;
@@ -2835,6 +2865,9 @@ const sanData = () => {
   st.realCal = !!st.realCal; st.wheelMin = !!st.wheelMin; st.sheetMin = !!st.sheetMin; st.infoSeen = typeof st.infoSeen === 'string' ? st.infoSeen.slice(0, 12) : '';
   // Ansicht, nicht Modell: Modus und Figur ändern nichts an der Simulation
   st.mode = st.mode === 'cozy' ? 'cozy' : 'plan'; st.chr = sanChr(st.chr);
+  // Stufe: Planen schließt Zuschauen aus; ein fehlendes oder kaputtes Tutorialfeld heißt „alles frei“ (alte Spielstände)
+  if (st.mode !== 'cozy') st.watch = false;
+  st.tut = sanTut(st.tut);
   // selbst Geerntetes im Cozy-Modus: nur Darstellung und Ziele, keine Wirkung auf die Rechnung
   st.pick = (Array.isArray(st.pick) ? st.pick : []).filter((p) => p && (CROP[p.k] || Object.values(OBST).some((o) => o.k === p.k)) && typeof p.b === 'string' && /^[A-Za-z0-9]{1,5}$/.test(p.b)).slice(-600).map((p) => ({ y: Math.round(fin(p.y, 2000, 2200, Y0)), d: Math.round(fin(p.d, 1, 366, 1)), b: p.b, k: p.k, kg: fin(p.kg, 0, 200, 0), nb: p.nb ? 1 : undefined }));
   // Einstieg und Sammeln im Cozy-Modus: nur Darstellung
@@ -2870,7 +2903,7 @@ LAT = locNow().lat * Math.PI / 180; WX = genWX(st.year, GARD.loc);
 const snapState = () => ({ st: Object.assign({}, st, { edit: false, gedit: false }), gard: packGarden(), acts: ACTS, tacts: TACTS, autoWater, carry: CARRY, hist: HIST, jour: JOUR, realwx: REALWX });
 const save = () => {
   if (!store) return;
-  try { const s = snapState(); store.setItem(SKEY, JSON.stringify({ v: 2, gv: GV, t: Date.now(), day: st.day, speed: st.speed, seen: st.seen, autoWater, gard: s.gard, acts: ACTS, tacts: TACTS, carry: CARRY, hist: HIST, jour: JOUR, realwx: REALWX, st: { year: st.year, seenY: st.seenY, realCal: st.realCal, done: st.done, vpick: st.vpick, rotNext: st.rotNext, heap0: st.heap0, wheelMin: !!st.wheelMin, mode: st.mode, chr: st.chr, pick: st.pick, hedgehog: st.hedgehog, tour: st.tour, yrs: st.yrs, goals: st.goals, seeds: st.seeds, reiser: st.reiser, hour: st.hour, guide: st.guide, wAsk: st.wAsk, chrAuto: st.chrAuto, gloss: st.gloss, rcp: st.rcp, rec: st.rec, t0: st.t0, wish: st.wish, grass: st.grass, sound: !!st.sound, music: !!st.music, vol: st.vol, follow: !!st.follow, watch: !!st.watch, meadow: st.meadow, vb: st.vb, feed: st.feed, sheetMin: !!st.sheetMin, infoSeen: st.infoSeen } })); store.setItem(PKEY, JSON.stringify({ v: 1, reg: REGNEXT || REGK, st: Object.fromEntries(PROF.map((k) => [k, st[k]])) })); } catch (e) { /* voll oder gesperrt */ }
+  try { const s = snapState(); store.setItem(SKEY, JSON.stringify({ v: 2, gv: GV, t: Date.now(), day: st.day, speed: st.speed, seen: st.seen, autoWater, gard: s.gard, acts: ACTS, tacts: TACTS, carry: CARRY, hist: HIST, jour: JOUR, realwx: REALWX, st: { year: st.year, seenY: st.seenY, realCal: st.realCal, done: st.done, vpick: st.vpick, rotNext: st.rotNext, heap0: st.heap0, wheelMin: !!st.wheelMin, mode: st.mode, chr: st.chr, pick: st.pick, hedgehog: st.hedgehog, tour: st.tour, yrs: st.yrs, goals: st.goals, seeds: st.seeds, reiser: st.reiser, hour: st.hour, guide: st.guide, wAsk: st.wAsk, chrAuto: st.chrAuto, gloss: st.gloss, rcp: st.rcp, rec: st.rec, t0: st.t0, wish: st.wish, grass: st.grass, sound: !!st.sound, music: !!st.music, vol: st.vol, follow: !!st.follow, watch: !!st.watch, meadow: st.meadow, vb: st.vb, feed: st.feed, sheetMin: !!st.sheetMin, infoSeen: st.infoSeen, tut: st.tut } })); store.setItem(PKEY, JSON.stringify({ v: 1, reg: REGNEXT || REGK, st: Object.fromEntries(PROF.map((k) => [k, st[k]])) })); } catch (e) { /* voll oder gesperrt */ }
 };
 window.claude?.hot?.snapshot?.(snapState);
 let cutVer = 0;
@@ -5516,11 +5549,25 @@ $('#vTop').onclick = () => animTo({ el: 90, az: near(st.az, 90, 0) });
 $('#vIso').onclick = () => { animTo({ el: 30, az: near(st.az - 45, 90, 0) + 45 }); scheduleThumbs(500); };
 $('#vFit').onclick = () => (st.lvl === 'garden' ? goGarden() : focusBed(st.bed));
 $('#snap').onclick = (e) => { st.snap = !st.snap; e.currentTarget.setAttribute('aria-pressed', st.snap); };
+// ---------- Stufen: Zuschauen, Gärtnern, Planen (docs/11-roadmap.md, D1) ----------
+// Eine Achse „wie viel will ich steuern“. Die Stufe ist reine Ansicht und Bedienung, nie Modelldaten.
+// Sie gilt im Profil, also für alle Gärten. Intern bleiben st.mode und st.watch:
+// Planen = mode plan · Zuschauen = mode cozy + watch · Gärtnern = mode cozy ohne watch.
+const stufeOf = () => (!isCozy() ? 'plan' : st.watch ? 'watch' : 'cozy');
+const setStufe = (s) => {
+  if (s === stufeOf()) return;
+  if (s === 'watch' && !frei('zuschauen')) { toast('Zuschauen kommt im Tutorial.'); return; }
+  if (s === 'plan') { st.watch = false; setUiMode('plan'); return; }
+  if (!isCozy()) setUiMode('cozy');
+  if (st.watch !== (s === 'watch')) watchSet(s === 'watch');
+  updModeSeg();
+};
 // ---------- Modus: Planung oder Cozy ----------
 // Der Modus ist reine Ansicht. Er ändert nur Kamera, Panel und Figur, nie Modelldaten.
 const setUiMode = (m) => {
   if (treePlace) treePlaceEnd();
   st.mode = m === 'cozy' ? 'cozy' : 'plan';
+  if (!isCozy() && typeof tutEnd === 'function') tutEnd(); // wer Planen wählt, bekommt alles frei
   document.body.classList.toggle('cozy', isCozy());
   updModeSeg(); if (isCozy()) cozyEnter(); else cozyLeave();
   refresh(true); save();
@@ -6528,7 +6575,7 @@ const czTasksAll = (d) => {
 };
 const czTasks = (d) => czTasksAll(d).slice(0, czLimit());
 // am Anfang weniger auf einmal: während der Anleitung zwei, in den ersten zwei Wochen drei Aufgaben
-const czLimit = () => (st.guide != null ? 2 : st.t0 && st.t0[0] === st.year && st.day - st.t0[1] < 14 && st.day >= st.t0[1] ? 3 : 5);
+const czLimit = () => (st.guide != null || st.tut != null ? 2 : st.t0 && st.t0[0] === st.year && st.day - st.t0[1] < 14 && st.day >= st.t0[1] ? 3 : 5);
 const czHead = (d) => {
   const dd = dI(d), [dn, m] = dm(d), r = WX.rain[dd];
   return '<div class="czHead"><div class="czDay"><span class="czWx">' + wxIcon(r, WX.tmax[dd]) + '</span><div><b>' + wdOf(st.year, d) + ', ' + dn + '. ' + MONL[m] + '</b><span>' + season(d) + ' · ' + Math.round(WX.tmax[dd]) + ' °C' + (r >= 0.5 ? ', Regen' : '') + '</span></div></div>'
@@ -6550,7 +6597,7 @@ const czGarden = (d) => {
   let gl = st.lupe; // höchstens eine neue Erklärung auf einmal
   h += ts.length ? '<div class="czCards">' + ts.map((t) => { const why = st.lupe ? '' : czWhy(t), open = why && czWhyK === t.key, gn = open || gl ? '' : glossNew(t.line + ' ' + (t.t || '')); if (gn) gl = true;
     return '<div class="czCard"><span class="czIco">' + moodSVG(t.icon, 34) + '</span><p>' + esc(t.line) + (st.lupe && t.t ? '<small>' + esc(t.t) + '</small>' : '') + (open ? '<small>' + why + '</small>' : gn) + '</p>'
-      + (why ? '<button class="czWhy" data-act="czWhy" data-k="' + esc(t.key) + '" aria-expanded="' + !!open + '" aria-label="Warum?">?</button>' : '') + '<button class="czGo' + (/^harvest/.test(t.act) ? ' pickb' : '') + '" data-act="czDo" data-k="' + esc(t.key) + '">' + t.btn + '</button></div>'; }).join('') + '</div>'
+      + (why ? '<button class="czWhy" data-act="czWhy" data-k="' + esc(t.key) + '" aria-expanded="' + !!open + '" aria-label="Warum?">?</button>' : '') + '<button class="czGo' + (/^harvest/.test(t.act) ? ' pickb' : '') + '" data-act="czDo" data-a="' + esc(t.act || '') + '" data-k="' + esc(t.key) + '">' + t.btn + '</button></div>'; }).join('') + '</div>'
     : '<div class="czCalm">' + moodSVG('ok', 34) + '<p>Alles in Ordnung. Genieß den Tag im Garten.</p></div>';
   h += winterCard(d);
   h += wishCard(d) + mowCard() + wishLine();
@@ -6756,7 +6803,7 @@ const holdBusy = () => czPick || treePlace || (st.brush && isCozy() && st.lvl !=
 const holdCheck = () => { if (holdSp == null || holdBusy()) return; const s = holdSp; holdSp = null; if (st.speed === 0 && s > 0) setSpeed(s); };
 // sichtbarer Hinweis, wenn die Zeit steht und kein Dialog der Grund ist
 let pauseOn = null;
-const pauseTick = () => { const on = isCozy() && st.speed === 0 && holdSp == null && !czSkip && !dlg.open && st.guide == null && tourI < 0 && !st.watch; if (on === pauseOn) return; pauseOn = on; $('#pausePill').hidden = !on; };
+const pauseTick = () => { const on = isCozy() && st.speed === 0 && holdSp == null && !czSkip && !dlg.open && st.guide == null && st.tut == null && tourI < 0 && !st.watch; if (on === pauseOn) return; pauseOn = on; $('#pausePill').hidden = !on; };
 const setSpeed = (s) => { if (s > 0) holdSp = null; st.speed = s; document.querySelectorAll('.tempo button').forEach((x) => x.setAttribute('aria-pressed', +x.dataset.s === s)); czTempoMark(); };
 const updCzTime = () => { const d = st.day; if (SEAS() !== czBandsFor) $('#czBands').innerHTML = czBands(); $('#czMark').setAttribute('transform', 'translate(' + czX(d).toFixed(1) + ',0)'); $('#czBar').setAttribute('aria-valuenow', Math.floor(d)); $('#czBar').setAttribute('aria-valuetext', fmt(d)); czTempoMark(); };
 const czSet = (e) => { const r = $('#czBar').getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 300; st.day = Math.max(1, Math.min(365, Math.round((x - 6) / 288 * 365 + 1))); updWheel(); refresh(); };
@@ -6783,8 +6830,8 @@ const cozyEnter = () => {
 const cozyLeave = () => { layoutBars(); };
 $('#czL').onclick = () => cozyRot(-1); $('#czR').onclick = () => cozyRot(1);
 $('#czHome').onclick = () => goGarden();
-document.querySelectorAll('#modeSeg button').forEach((b) => { b.onclick = () => { if ((b.dataset.m === 'cozy') !== isCozy()) setUiMode(b.dataset.m); }; });
-const updModeSeg = () => document.querySelectorAll('#modeSeg button').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.m === 'cozy') === isCozy()));
+document.querySelectorAll('#modeSeg button').forEach((b) => { b.onclick = () => setStufe(b.dataset.m); });
+const updModeSeg = () => document.querySelectorAll('#modeSeg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === stufeOf()));
 // ---------- Charakter-Editor ----------
 // Aussehen und Name: gespeichert, ohne jede Wirkung auf die Simulation
 const CHRL = { skin: 'Haut', hair: 'Frisur', hairC: 'Haarfarbe', top: 'Oberteil', pattern: 'Muster', pants: 'Hose', pantsC: 'Hosenfarbe', boots: 'Stiefel', hat: 'Hut', extra: 'Extra' };
@@ -7189,14 +7236,15 @@ const GUIDE = [
 const coachEl = $('#coach');
 const guideCls = () => { GUIDE.forEach((g, i) => document.body.classList.toggle('g' + i, isCozy() && st.guide === i)); };
 const guideShow = () => {
+  if (st.tut != null) { tutShow(); return; }
   const g = st.guide, on = g != null && isCozy(); coachEl.hidden = !on; document.body.classList.toggle('guiding', on); document.body.classList.toggle('gsow', on && g === 1 && guideSow()); if (!on) { gTxt = ''; return; }
   const [t, x] = GUIDE[g], txt = t + '|' + x() + '|' + g; if (txt === gTxt) return; gTxt = txt;
   coachEl.innerHTML = '<span>Erste Schritte · ' + (g + 1) + ' von ' + GUIDE.length + '</span><b>' + esc(t) + '</b><p>' + esc(x()) + '</p><button id="coachX">Überspringen</button>';
   $('#coachX').onclick = guideDone;
 };
-const guideBegin = (fresh) => {
+const guideBegin = (fresh, tut) => {
   if (fresh) { CMD.fresh(); st.day = 80; st.seen = 80; lastDay = 80; lbls.forEach((el, n) => { const b = BEDS[n]; if (b) el.innerHTML = 'Beet ' + b.id + '<small>' + esc(b.title) + '</small>'; }); }
-  st.guide = 0; st.t0 = [st.year, Math.floor(st.day)]; gBase = null; czSkip = null; setSpeed(0);
+  st.guide = tut ? null : 0; st.tut = tut ? tutAt(0) : null; st.t0 = [st.year, Math.floor(st.day)]; gBase = null; czSkip = null; setSpeed(0);
   if (st.lvl !== 'garden') goGarden();
   updWheel(); refresh(true); guideCls(); guideShow(); save(); if (mq.matches) tab('plant');
 };
@@ -7330,7 +7378,7 @@ let crateCoz = null, czErr = 0;
 const czFrame = () => {
   const cz = isCozy(); if (cz !== crateCoz) { crateCoz = cz; crate.visible = cz; guideCls(); guideShow(); }
   if (!cz) return;
-  updKorb(); rgTick();
+  updKorb(); rgTick(); tutTick();
   if (st.guide == null) return;
   if (!gBase || gBase.g !== st.guide) gBase = { g: st.guide, w: workCount(), pv: planVer, pk: ownPicks().length, d: Math.floor(st.day) };
   guideShow();
@@ -8245,6 +8293,81 @@ const sprTick = (t) => {
     m.visible = true; m.position.set(G.position.x + Math.sin(a) * r, 0.14 + 0.3 * 4 * u * (1 - u), G.position.z - Math.cos(a) * r);
   });
 };
+// ---------- Tutorial mit Freischalten (docs/11-roadmap.md, D4) ----------
+// Stufe Gärtnern, neues Spiel: jeder Schritt erklärt kurz, schaltet eine Kennung frei (12b-kennung.js) und wartet,
+// bis man es getan hat. Der Stand steht im Profil (st.tut = { i, fr }); null heißt: alles frei.
+// Ohne Tutorialfeld (alter Spielstand, Überspringen, Stufe Planen, fertig) ist immer alles frei.
+// Das Tutorial zeigt nur auf Kennungen; welche Knöpfe dazugehören, steht allein im Verzeichnis KENN.
+const tutNow = () => ({
+  s: cells.reduce((n, c) => n + c.plan.filter((p) => !isPerennial(p.k)).length, 0),
+  w: ACTS.filter((e) => e.t === 'water' && (e.y || Y0) === st.year).length,
+  h: ownPicks().length,
+  c: ACTS.filter((e) => (e.t === 'comp' || e.t === 'turn') && (e.y || Y0) === st.year).length,
+  t: GARD.trees.length,
+  r: typeof RAST !== 'undefined' && !!RAST.on
+});
+// k: Kennung, die der Schritt freischaltet · ok: Knopf „Verstanden“ statt Handlung · done(Anfang, jetzt): geschafft?
+const TUT = [
+  { k: 'saeen', t: 'Erstes Beet säen', x: () => 'Tippe auf ein Beet, dann auf ein freies Feld und auf „Säen und pflanzen“. Such dir eine Samentüte aus.', done: (b, n) => n.s > b.s },
+  { k: 'giessen', t: 'Gießen', x: () => 'Pflanzen brauchen Wasser. Tippe in einem Beet mit Pflanzen auf „Gießen“. Deine Figur holt die Kanne.', done: (b, n) => n.w > b.w },
+  { k: 'wetter', t: 'Wetter lesen', x: () => 'Oben stehen Tag, Wärme und Regen. Heiß und trocken heißt gießen. Nach Regen darf die Kanne stehen bleiben.', ok: true },
+  { k: 'rast', t: 'Pause machen', x: () => 'Tippe im Garten auf ' + chrNow().name + ' und dann auf „' + ((REG.pause && REG.pause.kopf) || 'Pause machen') + '“. Gärtnern darf gemütlich sein.', done: (b, n) => n.r },
+  { k: 'ernten', t: 'Ernten', x: () => 'Reifes erntest du im Beet oder bei den Aufgaben. Noch nichts reif? „Vorspulen“ lässt die Zeit laufen.', done: (b, n) => n.h > b.h },
+  { k: 'kompost', t: 'Kompost', x: () => 'Kompost macht den Boden satt. Tippe im Beet auf „Kompost“ oder setze den Haufen im Garten um.', done: (b, n) => n.c > b.c },
+  { k: 'baeume', t: 'Bäume', x: () => 'Ein Obstbaum trägt jahrelang. Tippe auf „Obstbaum pflanzen“, such einen aus und wähle einen Platz.', done: (b, n) => n.t > b.t || n.t >= 6 },
+  { k: 'planen', t: 'Planen', x: () => 'Zum Schluss: Tippe oben auf „Planen“. Dort gibt es Beetplan, Prognose und alle Werkzeuge. Dann ist alles frei.' }
+];
+// Stand bei Schritt i: alle Kennungen bis dahin sind frei
+const tutAt = (i) => ({ i, fr: TUT.slice(0, i + 1).map((s) => s.k) });
+let tutB = null, tutTxt = '';
+const tutShow = () => {
+  const el = $('#coach'), on = st.tut != null && isCozy(), S = on && TUT[st.tut.i];
+  el.hidden = !on; document.body.classList.toggle('guiding', on); document.body.classList.remove('gsow');
+  if (!on) { tutTxt = ''; return; }
+  const txt = S.t + '|' + S.x() + '|' + st.tut.i; if (txt === tutTxt) return; tutTxt = txt;
+  el.innerHTML = '<span>Tutorial · ' + (st.tut.i + 1) + ' von ' + TUT.length + '</span><b>' + esc(S.t) + '</b><p>' + esc(S.x()) + '</p><div class="coachB">' + (S.ok ? '<button id="coachOk">Verstanden</button>' : '') + '<button id="coachX">Überspringen</button></div>';
+  $('#coachX').onclick = () => tutEnd();
+  if (S.ok) $('#coachOk').onclick = tutNext;
+  kennApply();
+};
+const tutNext = () => {
+  if (st.tut == null) return;
+  const i = st.tut.i + 1; if (i >= TUT.length) { tutEnd(true); return; }
+  st.tut = tutAt(i); tutB = null; tutTxt = '';
+  if (mq.matches) tab('plant');
+  tutShow(); renderPanel(); save();
+};
+// fertig (done) oder übersprungen: alles frei
+const tutEnd = (done) => {
+  if (st.tut == null) return;
+  const last = st.tut.i >= TUT.length - 1; st.tut = null; tutB = null; tutTxt = '';
+  guideShow(); kennApply(); renderPanel(); save();
+  toast(done || last ? 'Geschafft! Jetzt ist alles frei. Viel Freude im Garten.' : 'Alles ist frei. Die Lupe oben im Panel erklärt jederzeit, warum.');
+  if (st.chrAuto) setTimeout(chrOffer, 3800);
+};
+// in jedem Bild (Cozy): Schritt prüfen
+const tutTick = () => {
+  if (st.tut == null || !isCozy()) return;
+  if (!tutB || tutB.i !== st.tut.i) { tutB = Object.assign({ i: st.tut.i }, tutNow()); tutShow(); }
+  const S = TUT[st.tut.i]; if (dlg.open || !S.done) return;
+  if (S.done(tutB, tutNow())) tutNext();
+};
+// Sperre und Zeiger auf die Elemente setzen, immer neu (das Panel wird laufend neu gezeichnet)
+const kennApply = () => {
+  document.querySelectorAll('.gesperrt,.kennZeig').forEach((e) => { e.classList.remove('gesperrt', 'kennZeig'); if (e.dataset.kennung) { delete e.dataset.kennung; e.removeAttribute('aria-disabled'); } });
+  if (st.tut == null) return;
+  KENN_KEYS.forEach((k) => { if (!frei(k)) kennEls(k).forEach((e) => { e.classList.add('gesperrt'); e.dataset.kennung = k; e.setAttribute('aria-disabled', 'true'); }); });
+  const S = TUT[st.tut.i], z = S && kennZiel(S.k); if (z) z.classList.add('kennZeig');
+};
+// Gesperrtes antippen: nichts tun, kurzer Hinweis
+document.addEventListener('click', (e) => {
+  if (st.tut == null || !e.target.closest) return;
+  const g = e.target.closest('.gesperrt'); if (!g) return;
+  e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+  toast('Das kommt im Tutorial: ' + (KENN[g.dataset.kennung] ? KENN[g.dataset.kennung].n : 'mehr') + '.');
+}, true);
+let kennQ = 0;
+new MutationObserver(() => { if (kennQ || (st.tut == null && !document.querySelector('.gesperrt,.kennZeig'))) return; kennQ = requestAnimationFrame(() => { kennQ = 0; kennApply(); }); }).observe(document.body, { childList: true, subtree: true });
 // ---------- Gartentagebuch und Export ----------
 const JT = { harvest: 'Ernte', work: 'Arbeit', note: 'Notiz' };
 const jCrops = (bid) => [...new Set(cells.filter((c) => !bid || c.b.id === bid).flatMap((c) => c.plan.filter((p) => YLD[p.k]).map((p) => p.k)))];
@@ -8937,7 +9060,7 @@ const followZoom = () => { if (st.lvl === 'garden') animTo({ tx: FIG.x, ty: 0.15
 // Zuschauen: die Figur erledigt, was ansteht, mäht die Wiese, wenn sie hoch ist, und die Zeit läuft weiter
 let watchT = 0, watchD = -1; const wTried = new Set();
 const watchTick = (t) => {
-  if (!isCozy() || !st.watch || dlg.open || tourI >= 0 || st.guide != null || czSkip) return;
+  if (!isCozy() || !st.watch || dlg.open || tourI >= 0 || st.guide != null || st.tut != null || czSkip) return;
   if (FIG.path.length || FIG.act || FIG.queue || FIG.mow || t < watchT) return;
   watchT = t + 3200 + Math.random() * 2400;
   const d = today(); if (d !== watchD) { watchD = d; wTried.clear(); }
@@ -8952,10 +9075,11 @@ const navBtns = () => {
   $('#sndMusic').checked = !!st.music; $('#sndAmb').checked = !!st.sound; $('#volM').value = st.vol.m; $('#volS').value = st.vol.s;
 };
 $('#czFollow').onclick = () => { if (st.watch) st.watch = st.follow = false; else { st.follow = !st.follow; if (st.follow) followZoom(); } navBtns(); save(); };
-$('#czWatch').onclick = () => {
-  st.watch = !st.watch; navBtns(); save();
+const watchSet = (on) => {
+  st.watch = on; navBtns(); updModeSeg(); save();
   if (st.watch) { if (st.lvl !== 'garden') goGarden(); followZoom(); if (st.speed === 0) setSpeed(0.05); say(sayV('th_watch'), 2600); watchT = performance.now() + 2600; toast('Zuschauen: ' + chrNow().name + ' kümmert sich allein um den Garten. Tipp nochmal auf den Knopf, um selbst weiterzumachen.'); }
 };
+$('#czWatch').onclick = () => watchSet(!st.watch);
 $('#czSnd').onclick = (e) => { e.stopPropagation(); const p = $('#czSndPop'), open = p.hidden; p.hidden = !open; $('#czSnd').setAttribute('aria-expanded', open); navBtns(); };
 $('#sndMusic').onchange = (e) => { setMusic(e.target.checked); navBtns(); };
 $('#sndAmb').onchange = (e) => { setAmb(e.target.checked); navBtns(); };
@@ -9458,7 +9582,7 @@ const TOUR = [
   ['#cubeBox', 'Ansichtswürfel', 'Wie in CAD-Programmen: Würfelseite antippen springt zur Ansicht, Pfeile drehen in 90-Grad-Schritten, Oben zeigt den Plan von oben.'],
   ['#secTime', 'Zeit', 'Das Jahresrad stellt das Datum. Die Zeit läuft im gewählten Tempo weiter, auch wenn du weg bist.', 'time'],
   ['#secPlant', 'Was zu tun ist', 'Hier stehen die Aufgaben der Woche, die Beete und die Ernte. In einem Beet: Feld antippen, dann „Pflanzplan“ zum Umplanen.', 'plant'],
-  ['#modeSeg', 'Zwei Modi, ein Garten', 'Cozy zeigt denselben Garten gemütlicher: mit Figur, Stimmungen und Samentüten. Die Rechnung dahinter ist genau dieselbe.', 'plant']
+  ['#modeSeg', 'Drei Stufen, ein Garten', 'Zuschauen, Gärtnern und Planen zeigen denselben Garten, nur mit mehr oder weniger Handarbeit. Die Rechnung dahinter ist genau dieselbe. Die Stufe gilt für alle deine Gärten.', 'plant']
 ];
 const tourList = () => TOUR;
 let tourAsk = false;
@@ -9470,13 +9594,14 @@ const tourShow = () => {
     $('#tourN').textContent = ''; $('#tourNext').hidden = true;
     if (tourAsk === 'start') {
       $('#tourT').textContent = 'Wie fängst du an?';
-      $('#tourX').innerHTML = '<span class="tourPick"><button data-g="take"><b>Garten übernehmen</b><span>Mitte Mai. Die Beete sind bepflanzt, bald gibt es die erste Ernte.</span></button><button data-g="fresh"><b>Selbst anlegen</b><span>Ende März. Die Beete sind leer, du säst und pflanzt alles selbst.</span></button></span>';
-      $('#tourX').querySelectorAll('button').forEach((b) => { b.onclick = () => { tourAsk = false; tourI = -1; $('#tourNext').hidden = false; ov.hidden = true; st.tour = 1; guideBegin(b.dataset.g === 'fresh'); }; });
+      $('#tourX').innerHTML = '<span class="tourPick"><button data-g="tutorial"><b>Mit Anleitung</b><span>Ende März. Du säst, gießt und erntest Schritt für Schritt. Neue Handgriffe schalten sich nach und nach frei.</span></button><button data-g="take"><b>Garten übernehmen</b><span>Mitte Mai. Die Beete sind bepflanzt, bald gibt es die erste Ernte. Alles ist frei.</span></button><button data-g="fresh"><b>Selbst anlegen</b><span>Ende März. Die Beete sind leer, du säst und pflanzt alles selbst. Alles ist frei.</span></button></span>';
+      $('#tourX').querySelectorAll('button').forEach((b) => { b.onclick = () => { tourAsk = false; tourI = -1; $('#tourNext').hidden = false; ov.hidden = true; st.tour = 1; guideBegin(b.dataset.g !== 'take', b.dataset.g === 'tutorial'); }; });
     } else {
       $('#tourT').textContent = 'Wie möchtest du gärtnern?';
-      $('#tourX').innerHTML = '<span class="tourPick"><button data-m="cozy"><b>Gemütlich</b><span>Mit Figur, Stimmungen und Samentüten</span></button><button data-m="plan"><b>Genau planen</b><span>Alle Zahlen, Ansichten und Werkzeuge</span></button></span><span class="note">Umschalten geht jederzeit, der Garten bleibt derselbe.</span>';
+      $('#tourX').innerHTML = '<span class="tourPick"><button data-m="cozy"><b>Gärtnern</b><span>Du machst die Handgriffe selbst, mit Hinweisen</span></button><button data-m="watch"><b>Zuschauen</b><span>Der Garten läuft, die Figur arbeitet allein</span></button><button data-m="plan"><b>Planen</b><span>Beetplan, Prognose, alle Zahlen und Werkzeuge</span></button></span><span class="note">Umschalten geht jederzeit, der Garten bleibt derselbe.</span>';
       $('#tourX').querySelectorAll('button').forEach((b) => { b.onclick = () => {
         if (b.dataset.m === 'cozy') { tourAsk = 'start'; tourShow(); return; }
+        if (b.dataset.m === 'watch') { tourAsk = false; tourI = -1; $('#tourNext').hidden = false; ov.hidden = true; st.tour = 1; tourPrev = null; setStufe('watch'); save(); return; }
         tourAsk = false; $('#tourNext').hidden = false; setUiMode('plan'); if (tourPrev) Object.assign(st, tourPrev.cam); applyCam(); tourI = 0; setTimeout(tourShow, 400); }; });
     }
     const bx = $('#tourBox'), bw = Math.min(380, innerWidth - 24); bx.style.width = bw + 'px'; bx.style.left = (innerWidth - bw) / 2 + 'px'; bx.style.top = Math.max(12, innerHeight / 2 - 150) + 'px'; $('#tourX button').focus(); return;
@@ -9625,6 +9750,11 @@ window.__api = {
   // Gleichheit der Modi: dieselben Befehle ergeben dieselben Modelldaten und dieselbe Simulation
   cmd: (name, ...args) => CMD[name](...args),
   uiMode: (m) => setUiMode(m),
+  // Etappe 2: Stufen und Tutorial (Prüfhaken)
+  stufe: (s) => (s ? setStufe(s) : stufeOf()),
+  tut: () => ({ tut: st.tut, frei: KENN_KEYS.filter(frei), zeig: [...document.querySelectorAll('.kennZeig')].map((e) => e.id || e.dataset.m || e.dataset.act || e.className), gesperrt: [...document.querySelectorAll('.gesperrt')].map((e) => e.dataset.kennung) }),
+  kennZiel: (k) => { const e = kennZiel(k); return e ? { m: e.dataset.m || null, act: e.dataset.act || null, parent: e.parentElement && (e.parentElement.id || e.parentElement.tagName) } : null; },
+  tutNext: () => tutNext(), tutEnd: () => tutEnd(),
   modelData: () => JSON.stringify({ gard: packGarden(), acts: ACTS, tacts: TACTS, autoWater, carry: CARRY, hist: HIST, jour: JOUR, year: st.year, done: st.done, vpick: st.vpick, rotNext: st.rotNext || null, heap0: st.heap0 || null, seeds: st.seeds, reiser: st.reiser, goals: Object.keys(st.goals).sort() }),
   simHash: () => { let h = 2166136261; const add = (v) => { const s = Number.isFinite(v) ? v.toFixed(6) : String(v); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } }; Object.keys(SIM).sort().forEach((k) => { const a = SIM[k]; if (a && a.length && typeof a[0] === 'number') a.forEach(add); }); cells.forEach((c) => { ['yf', 'ns', 'ws', 'hs', 'vig'].forEach((k) => { const a = c[k]; if (a && a.length) Array.from(a).forEach(add); }); }); if (SIM.heap) ['mat', 'raw'].forEach((k) => SIM.heap[k].forEach(add)); Object.keys(TSIM).sort().forEach((k) => { const r = TSIM[k]; add(r.kg); add(JSON.stringify(r.end)); Array.from(r.leaf).forEach(add); Array.from(r.ws).forEach(add); r.grp.forEach((q) => { add(q.kg); add(q.F); }); }); return h.toString(16); },
   // Obstbäume: Zugriff für Tests (Modell und Befehle, keine Modusschalter)

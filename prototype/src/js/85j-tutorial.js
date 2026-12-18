@@ -1,0 +1,75 @@
+// ---------- Tutorial mit Freischalten (docs/11-roadmap.md, D4) ----------
+// Stufe Gärtnern, neues Spiel: jeder Schritt erklärt kurz, schaltet eine Kennung frei (12b-kennung.js) und wartet,
+// bis man es getan hat. Der Stand steht im Profil (st.tut = { i, fr }); null heißt: alles frei.
+// Ohne Tutorialfeld (alter Spielstand, Überspringen, Stufe Planen, fertig) ist immer alles frei.
+// Das Tutorial zeigt nur auf Kennungen; welche Knöpfe dazugehören, steht allein im Verzeichnis KENN.
+const tutNow = () => ({
+  s: cells.reduce((n, c) => n + c.plan.filter((p) => !isPerennial(p.k)).length, 0),
+  w: ACTS.filter((e) => e.t === 'water' && (e.y || Y0) === st.year).length,
+  h: ownPicks().length,
+  c: ACTS.filter((e) => (e.t === 'comp' || e.t === 'turn') && (e.y || Y0) === st.year).length,
+  t: GARD.trees.length,
+  r: typeof RAST !== 'undefined' && !!RAST.on
+});
+// k: Kennung, die der Schritt freischaltet · ok: Knopf „Verstanden“ statt Handlung · done(Anfang, jetzt): geschafft?
+const TUT = [
+  { k: 'saeen', t: 'Erstes Beet säen', x: () => 'Tippe auf ein Beet, dann auf ein freies Feld und auf „Säen und pflanzen“. Such dir eine Samentüte aus.', done: (b, n) => n.s > b.s },
+  { k: 'giessen', t: 'Gießen', x: () => 'Pflanzen brauchen Wasser. Tippe in einem Beet mit Pflanzen auf „Gießen“. Deine Figur holt die Kanne.', done: (b, n) => n.w > b.w },
+  { k: 'wetter', t: 'Wetter lesen', x: () => 'Oben stehen Tag, Wärme und Regen. Heiß und trocken heißt gießen. Nach Regen darf die Kanne stehen bleiben.', ok: true },
+  { k: 'rast', t: 'Pause machen', x: () => 'Tippe im Garten auf ' + chrNow().name + ' und dann auf „' + ((REG.pause && REG.pause.kopf) || 'Pause machen') + '“. Gärtnern darf gemütlich sein.', done: (b, n) => n.r },
+  { k: 'ernten', t: 'Ernten', x: () => 'Reifes erntest du im Beet oder bei den Aufgaben. Noch nichts reif? „Vorspulen“ lässt die Zeit laufen.', done: (b, n) => n.h > b.h },
+  { k: 'kompost', t: 'Kompost', x: () => 'Kompost macht den Boden satt. Tippe im Beet auf „Kompost“ oder setze den Haufen im Garten um.', done: (b, n) => n.c > b.c },
+  { k: 'baeume', t: 'Bäume', x: () => 'Ein Obstbaum trägt jahrelang. Tippe auf „Obstbaum pflanzen“, such einen aus und wähle einen Platz.', done: (b, n) => n.t > b.t || n.t >= 6 },
+  { k: 'planen', t: 'Planen', x: () => 'Zum Schluss: Tippe oben auf „Planen“. Dort gibt es Beetplan, Prognose und alle Werkzeuge. Dann ist alles frei.' }
+];
+// Stand bei Schritt i: alle Kennungen bis dahin sind frei
+const tutAt = (i) => ({ i, fr: TUT.slice(0, i + 1).map((s) => s.k) });
+let tutB = null, tutTxt = '';
+const tutShow = () => {
+  const el = $('#coach'), on = st.tut != null && isCozy(), S = on && TUT[st.tut.i];
+  el.hidden = !on; document.body.classList.toggle('guiding', on); document.body.classList.remove('gsow');
+  if (!on) { tutTxt = ''; return; }
+  const txt = S.t + '|' + S.x() + '|' + st.tut.i; if (txt === tutTxt) return; tutTxt = txt;
+  el.innerHTML = '<span>Tutorial · ' + (st.tut.i + 1) + ' von ' + TUT.length + '</span><b>' + esc(S.t) + '</b><p>' + esc(S.x()) + '</p><div class="coachB">' + (S.ok ? '<button id="coachOk">Verstanden</button>' : '') + '<button id="coachX">Überspringen</button></div>';
+  $('#coachX').onclick = () => tutEnd();
+  if (S.ok) $('#coachOk').onclick = tutNext;
+  kennApply();
+};
+const tutNext = () => {
+  if (st.tut == null) return;
+  const i = st.tut.i + 1; if (i >= TUT.length) { tutEnd(true); return; }
+  st.tut = tutAt(i); tutB = null; tutTxt = '';
+  if (mq.matches) tab('plant');
+  tutShow(); renderPanel(); save();
+};
+// fertig (done) oder übersprungen: alles frei
+const tutEnd = (done) => {
+  if (st.tut == null) return;
+  const last = st.tut.i >= TUT.length - 1; st.tut = null; tutB = null; tutTxt = '';
+  guideShow(); kennApply(); renderPanel(); save();
+  toast(done || last ? 'Geschafft! Jetzt ist alles frei. Viel Freude im Garten.' : 'Alles ist frei. Die Lupe oben im Panel erklärt jederzeit, warum.');
+  if (st.chrAuto) setTimeout(chrOffer, 3800);
+};
+// in jedem Bild (Cozy): Schritt prüfen
+const tutTick = () => {
+  if (st.tut == null || !isCozy()) return;
+  if (!tutB || tutB.i !== st.tut.i) { tutB = Object.assign({ i: st.tut.i }, tutNow()); tutShow(); }
+  const S = TUT[st.tut.i]; if (dlg.open || !S.done) return;
+  if (S.done(tutB, tutNow())) tutNext();
+};
+// Sperre und Zeiger auf die Elemente setzen, immer neu (das Panel wird laufend neu gezeichnet)
+const kennApply = () => {
+  document.querySelectorAll('.gesperrt,.kennZeig').forEach((e) => { e.classList.remove('gesperrt', 'kennZeig'); if (e.dataset.kennung) { delete e.dataset.kennung; e.removeAttribute('aria-disabled'); } });
+  if (st.tut == null) return;
+  KENN_KEYS.forEach((k) => { if (!frei(k)) kennEls(k).forEach((e) => { e.classList.add('gesperrt'); e.dataset.kennung = k; e.setAttribute('aria-disabled', 'true'); }); });
+  const S = TUT[st.tut.i], z = S && kennZiel(S.k); if (z) z.classList.add('kennZeig');
+};
+// Gesperrtes antippen: nichts tun, kurzer Hinweis
+document.addEventListener('click', (e) => {
+  if (st.tut == null || !e.target.closest) return;
+  const g = e.target.closest('.gesperrt'); if (!g) return;
+  e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+  toast('Das kommt im Tutorial: ' + (KENN[g.dataset.kennung] ? KENN[g.dataset.kennung].n : 'mehr') + '.');
+}, true);
+let kennQ = 0;
+new MutationObserver(() => { if (kennQ || (st.tut == null && !document.querySelector('.gesperrt,.kennZeig'))) return; kennQ = requestAnimationFrame(() => { kennQ = 0; kennApply(); }); }).observe(document.body, { childList: true, subtree: true });

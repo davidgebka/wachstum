@@ -78,7 +78,7 @@ const czTasksAll = (d) => {
 };
 const czTasks = (d) => czTasksAll(d).slice(0, czLimit());
 // am Anfang weniger auf einmal: während der Anleitung zwei, in den ersten zwei Wochen drei Aufgaben
-const czLimit = () => (st.guide != null ? 2 : st.t0 && st.t0[0] === st.year && st.day - st.t0[1] < 14 && st.day >= st.t0[1] ? 3 : 5);
+const czLimit = () => (st.guide != null || st.tut != null ? 2 : st.t0 && st.t0[0] === st.year && st.day - st.t0[1] < 14 && st.day >= st.t0[1] ? 3 : 5);
 const czHead = (d) => {
   const dd = dI(d), [dn, m] = dm(d), r = WX.rain[dd];
   return '<div class="czHead"><div class="czDay"><span class="czWx">' + wxIcon(r, WX.tmax[dd]) + '</span><div><b>' + wdOf(st.year, d) + ', ' + dn + '. ' + MONL[m] + '</b><span>' + season(d) + ' · ' + Math.round(WX.tmax[dd]) + ' °C' + (r >= 0.5 ? ', Regen' : '') + '</span></div></div>'
@@ -100,7 +100,7 @@ const czGarden = (d) => {
   let gl = st.lupe; // höchstens eine neue Erklärung auf einmal
   h += ts.length ? '<div class="czCards">' + ts.map((t) => { const why = st.lupe ? '' : czWhy(t), open = why && czWhyK === t.key, gn = open || gl ? '' : glossNew(t.line + ' ' + (t.t || '')); if (gn) gl = true;
     return '<div class="czCard"><span class="czIco">' + moodSVG(t.icon, 34) + '</span><p>' + esc(t.line) + (st.lupe && t.t ? '<small>' + esc(t.t) + '</small>' : '') + (open ? '<small>' + why + '</small>' : gn) + '</p>'
-      + (why ? '<button class="czWhy" data-act="czWhy" data-k="' + esc(t.key) + '" aria-expanded="' + !!open + '" aria-label="Warum?">?</button>' : '') + '<button class="czGo' + (/^harvest/.test(t.act) ? ' pickb' : '') + '" data-act="czDo" data-k="' + esc(t.key) + '">' + t.btn + '</button></div>'; }).join('') + '</div>'
+      + (why ? '<button class="czWhy" data-act="czWhy" data-k="' + esc(t.key) + '" aria-expanded="' + !!open + '" aria-label="Warum?">?</button>' : '') + '<button class="czGo' + (/^harvest/.test(t.act) ? ' pickb' : '') + '" data-act="czDo" data-a="' + esc(t.act || '') + '" data-k="' + esc(t.key) + '">' + t.btn + '</button></div>'; }).join('') + '</div>'
     : '<div class="czCalm">' + moodSVG('ok', 34) + '<p>Alles in Ordnung. Genieß den Tag im Garten.</p></div>';
   h += winterCard(d);
   h += wishCard(d) + mowCard() + wishLine();
@@ -306,7 +306,7 @@ const holdBusy = () => czPick || treePlace || (st.brush && isCozy() && st.lvl !=
 const holdCheck = () => { if (holdSp == null || holdBusy()) return; const s = holdSp; holdSp = null; if (st.speed === 0 && s > 0) setSpeed(s); };
 // sichtbarer Hinweis, wenn die Zeit steht und kein Dialog der Grund ist
 let pauseOn = null;
-const pauseTick = () => { const on = isCozy() && st.speed === 0 && holdSp == null && !czSkip && !dlg.open && st.guide == null && tourI < 0 && !st.watch; if (on === pauseOn) return; pauseOn = on; $('#pausePill').hidden = !on; };
+const pauseTick = () => { const on = isCozy() && st.speed === 0 && holdSp == null && !czSkip && !dlg.open && st.guide == null && st.tut == null && tourI < 0 && !st.watch; if (on === pauseOn) return; pauseOn = on; $('#pausePill').hidden = !on; };
 const setSpeed = (s) => { if (s > 0) holdSp = null; st.speed = s; document.querySelectorAll('.tempo button').forEach((x) => x.setAttribute('aria-pressed', +x.dataset.s === s)); czTempoMark(); };
 const updCzTime = () => { const d = st.day; if (SEAS() !== czBandsFor) $('#czBands').innerHTML = czBands(); $('#czMark').setAttribute('transform', 'translate(' + czX(d).toFixed(1) + ',0)'); $('#czBar').setAttribute('aria-valuenow', Math.floor(d)); $('#czBar').setAttribute('aria-valuetext', fmt(d)); czTempoMark(); };
 const czSet = (e) => { const r = $('#czBar').getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 300; st.day = Math.max(1, Math.min(365, Math.round((x - 6) / 288 * 365 + 1))); updWheel(); refresh(); };
@@ -333,8 +333,8 @@ const cozyEnter = () => {
 const cozyLeave = () => { layoutBars(); };
 $('#czL').onclick = () => cozyRot(-1); $('#czR').onclick = () => cozyRot(1);
 $('#czHome').onclick = () => goGarden();
-document.querySelectorAll('#modeSeg button').forEach((b) => { b.onclick = () => { if ((b.dataset.m === 'cozy') !== isCozy()) setUiMode(b.dataset.m); }; });
-const updModeSeg = () => document.querySelectorAll('#modeSeg button').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.m === 'cozy') === isCozy()));
+document.querySelectorAll('#modeSeg button').forEach((b) => { b.onclick = () => setStufe(b.dataset.m); });
+const updModeSeg = () => document.querySelectorAll('#modeSeg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === stufeOf()));
 // ---------- Charakter-Editor ----------
 // Aussehen und Name: gespeichert, ohne jede Wirkung auf die Simulation
 const CHRL = { skin: 'Haut', hair: 'Frisur', hairC: 'Haarfarbe', top: 'Oberteil', pattern: 'Muster', pants: 'Hose', pantsC: 'Hosenfarbe', boots: 'Stiefel', hat: 'Hut', extra: 'Extra' };

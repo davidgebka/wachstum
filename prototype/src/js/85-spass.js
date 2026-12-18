@@ -68,14 +68,15 @@ const GUIDE = [
 const coachEl = $('#coach');
 const guideCls = () => { GUIDE.forEach((g, i) => document.body.classList.toggle('g' + i, isCozy() && st.guide === i)); };
 const guideShow = () => {
+  if (st.tut != null) { tutShow(); return; }
   const g = st.guide, on = g != null && isCozy(); coachEl.hidden = !on; document.body.classList.toggle('guiding', on); document.body.classList.toggle('gsow', on && g === 1 && guideSow()); if (!on) { gTxt = ''; return; }
   const [t, x] = GUIDE[g], txt = t + '|' + x() + '|' + g; if (txt === gTxt) return; gTxt = txt;
   coachEl.innerHTML = '<span>Erste Schritte · ' + (g + 1) + ' von ' + GUIDE.length + '</span><b>' + esc(t) + '</b><p>' + esc(x()) + '</p><button id="coachX">Überspringen</button>';
   $('#coachX').onclick = guideDone;
 };
-const guideBegin = (fresh) => {
+const guideBegin = (fresh, tut) => {
   if (fresh) { CMD.fresh(); st.day = 80; st.seen = 80; lastDay = 80; lbls.forEach((el, n) => { const b = BEDS[n]; if (b) el.innerHTML = 'Beet ' + b.id + '<small>' + esc(b.title) + '</small>'; }); }
-  st.guide = 0; st.t0 = [st.year, Math.floor(st.day)]; gBase = null; czSkip = null; setSpeed(0);
+  st.guide = tut ? null : 0; st.tut = tut ? tutAt(0) : null; st.t0 = [st.year, Math.floor(st.day)]; gBase = null; czSkip = null; setSpeed(0);
   if (st.lvl !== 'garden') goGarden();
   updWheel(); refresh(true); guideCls(); guideShow(); save(); if (mq.matches) tab('plant');
 };
@@ -209,7 +210,7 @@ let crateCoz = null, czErr = 0;
 const czFrame = () => {
   const cz = isCozy(); if (cz !== crateCoz) { crateCoz = cz; crate.visible = cz; guideCls(); guideShow(); }
   if (!cz) return;
-  updKorb(); rgTick();
+  updKorb(); rgTick(); tutTick();
   if (st.guide == null) return;
   if (!gBase || gBase.g !== st.guide) gBase = { g: st.guide, w: workCount(), pv: planVer, pk: ownPicks().length, d: Math.floor(st.day) };
   guideShow();

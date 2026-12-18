@@ -74,7 +74,7 @@ const followZoom = () => { if (st.lvl === 'garden') animTo({ tx: FIG.x, ty: 0.15
 // Zuschauen: die Figur erledigt, was ansteht, mäht die Wiese, wenn sie hoch ist, und die Zeit läuft weiter
 let watchT = 0, watchD = -1; const wTried = new Set();
 const watchTick = (t) => {
-  if (!isCozy() || !st.watch || dlg.open || tourI >= 0 || st.guide != null || czSkip) return;
+  if (!isCozy() || !st.watch || dlg.open || tourI >= 0 || st.guide != null || st.tut != null || czSkip) return;
   if (FIG.path.length || FIG.act || FIG.queue || FIG.mow || t < watchT) return;
   watchT = t + 3200 + Math.random() * 2400;
   const d = today(); if (d !== watchD) { watchD = d; wTried.clear(); }
@@ -89,10 +89,11 @@ const navBtns = () => {
   $('#sndMusic').checked = !!st.music; $('#sndAmb').checked = !!st.sound; $('#volM').value = st.vol.m; $('#volS').value = st.vol.s;
 };
 $('#czFollow').onclick = () => { if (st.watch) st.watch = st.follow = false; else { st.follow = !st.follow; if (st.follow) followZoom(); } navBtns(); save(); };
-$('#czWatch').onclick = () => {
-  st.watch = !st.watch; navBtns(); save();
+const watchSet = (on) => {
+  st.watch = on; navBtns(); updModeSeg(); save();
   if (st.watch) { if (st.lvl !== 'garden') goGarden(); followZoom(); if (st.speed === 0) setSpeed(0.05); say(sayV('th_watch'), 2600); watchT = performance.now() + 2600; toast('Zuschauen: ' + chrNow().name + ' kümmert sich allein um den Garten. Tipp nochmal auf den Knopf, um selbst weiterzumachen.'); }
 };
+$('#czWatch').onclick = () => watchSet(!st.watch);
 $('#czSnd').onclick = (e) => { e.stopPropagation(); const p = $('#czSndPop'), open = p.hidden; p.hidden = !open; $('#czSnd').setAttribute('aria-expanded', open); navBtns(); };
 $('#sndMusic').onchange = (e) => { setMusic(e.target.checked); navBtns(); };
 $('#sndAmb').onchange = (e) => { setAmb(e.target.checked); navBtns(); };

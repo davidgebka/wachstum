@@ -115,6 +115,11 @@ window.__api = {
   // Gleichheit der Modi: dieselben Befehle ergeben dieselben Modelldaten und dieselbe Simulation
   cmd: (name, ...args) => CMD[name](...args),
   uiMode: (m) => setUiMode(m),
+  // Etappe 2: Stufen und Tutorial (Prüfhaken)
+  stufe: (s) => (s ? setStufe(s) : stufeOf()),
+  tut: () => ({ tut: st.tut, frei: KENN_KEYS.filter(frei), zeig: [...document.querySelectorAll('.kennZeig')].map((e) => e.id || e.dataset.m || e.dataset.act || e.className), gesperrt: [...document.querySelectorAll('.gesperrt')].map((e) => e.dataset.kennung) }),
+  kennZiel: (k) => { const e = kennZiel(k); return e ? { m: e.dataset.m || null, act: e.dataset.act || null, parent: e.parentElement && (e.parentElement.id || e.parentElement.tagName) } : null; },
+  tutNext: () => tutNext(), tutEnd: () => tutEnd(),
   modelData: () => JSON.stringify({ gard: packGarden(), acts: ACTS, tacts: TACTS, autoWater, carry: CARRY, hist: HIST, jour: JOUR, year: st.year, done: st.done, vpick: st.vpick, rotNext: st.rotNext || null, heap0: st.heap0 || null, seeds: st.seeds, reiser: st.reiser, goals: Object.keys(st.goals).sort() }),
   simHash: () => { let h = 2166136261; const add = (v) => { const s = Number.isFinite(v) ? v.toFixed(6) : String(v); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } }; Object.keys(SIM).sort().forEach((k) => { const a = SIM[k]; if (a && a.length && typeof a[0] === 'number') a.forEach(add); }); cells.forEach((c) => { ['yf', 'ns', 'ws', 'hs', 'vig'].forEach((k) => { const a = c[k]; if (a && a.length) Array.from(a).forEach(add); }); }); if (SIM.heap) ['mat', 'raw'].forEach((k) => SIM.heap[k].forEach(add)); Object.keys(TSIM).sort().forEach((k) => { const r = TSIM[k]; add(r.kg); add(JSON.stringify(r.end)); Array.from(r.leaf).forEach(add); Array.from(r.ws).forEach(add); r.grp.forEach((q) => { add(q.kg); add(q.F); }); }); return h.toString(16); },
   // Obstbäume: Zugriff für Tests (Modell und Befehle, keine Modusschalter)

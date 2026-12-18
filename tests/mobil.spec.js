@@ -97,3 +97,29 @@ test('Handy: untere Leiste wegklappen zum Zuschauen, bleibt gespeichert, Beet an
   await expect(page.locator('#sheetTog')).toHaveAttribute('aria-expanded', 'true');
   expect(errors).toEqual([]);
 });
+
+// Etappe 2: der Stufen-Umschalter und das Tutorial passen aufs Handy
+test('Handy: Stufen-Umschalter mit drei Stufen und Tutorial-Hinweis passen', async ({ page }) => {
+  const errors = await open(page, { keepTour: true, before: (p) => p.addInitScript(() => { if (sessionStorage.getItem('e2m')) return; sessionStorage.setItem('e2m', '1'); try { localStorage.clear(); } catch (e) { /* egal */ } }) });
+  const sp = '/tmp/claude-0/s/558714341856/scratchpad/';
+  await page.waitForSelector('.tourPick [data-m=cozy]');
+  await page.click('.tourPick [data-m=cozy]'); await page.click('.tourPick [data-g=tutorial]');
+  await page.waitForTimeout(500);
+  const w = page.viewportSize().width;
+  const r = await page.evaluate(() => [...document.querySelectorAll('#modeSeg button')].map((b) => { const q = b.getBoundingClientRect(); return { t: b.textContent, l: q.left, r: q.right, h: q.height, clip: b.scrollWidth > b.clientWidth }; }));
+  expect(r.map((b) => b.t)).toEqual(['Zuschauen', 'Gärtnern', 'Planen']);
+  r.forEach((b) => { expect(b.l).toBeGreaterThanOrEqual(0); expect(b.r).toBeLessThanOrEqual(w); expect(b.h).toBeGreaterThanOrEqual(30); expect(b.clip).toBe(false); });
+  await page.screenshot({ path: sp + 'e2-umschalter-handy.png' });
+  // gesperrt: ein Tipp auf „Planen“ tut nichts und sagt, woran es liegt
+  await page.click('#modeSeg [data-m=plan]', { force: true });
+  await expect(page.locator('#toast')).toContainText('kommt im Tutorial');
+  expect(await page.evaluate(() => window.__api.stufe())).toBe('cozy');
+  const c = await page.locator('#coach').boundingBox();
+  expect(c.x).toBeGreaterThanOrEqual(0); expect(c.x + c.width).toBeLessThanOrEqual(w);
+  await page.evaluate(() => { window.__st.tut = { i: 7, fr: ['saeen', 'giessen', 'wetter', 'rast', 'ernten', 'kompost', 'baeume', 'planen'] }; document.body.appendChild(document.createElement('i')); });
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: sp + 'e2-tutorial-handy-planen.png' });
+  await page.click('#modeSeg [data-m=plan]');
+  expect(await page.evaluate(() => [window.__api.stufe(), window.__api.tut().tut])).toEqual(['plan', null]);
+  expect(errors).toEqual([]);
+});

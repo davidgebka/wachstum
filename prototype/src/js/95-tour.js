@@ -5,7 +5,7 @@ const TOUR = [
   ['#cubeBox', 'Ansichtswürfel', 'Wie in CAD-Programmen: Würfelseite antippen springt zur Ansicht, Pfeile drehen in 90-Grad-Schritten, Oben zeigt den Plan von oben.'],
   ['#secTime', 'Zeit', 'Das Jahresrad stellt das Datum. Die Zeit läuft im gewählten Tempo weiter, auch wenn du weg bist.', 'time'],
   ['#secPlant', 'Was zu tun ist', 'Hier stehen die Aufgaben der Woche, die Beete und die Ernte. In einem Beet: Feld antippen, dann „Pflanzplan“ zum Umplanen.', 'plant'],
-  ['#modeSeg', 'Zwei Modi, ein Garten', 'Cozy zeigt denselben Garten gemütlicher: mit Figur, Stimmungen und Samentüten. Die Rechnung dahinter ist genau dieselbe.', 'plant']
+  ['#modeSeg', 'Drei Stufen, ein Garten', 'Zuschauen, Gärtnern und Planen zeigen denselben Garten, nur mit mehr oder weniger Handarbeit. Die Rechnung dahinter ist genau dieselbe. Die Stufe gilt für alle deine Gärten.', 'plant']
 ];
 const tourList = () => TOUR;
 let tourAsk = false;
@@ -17,13 +17,14 @@ const tourShow = () => {
     $('#tourN').textContent = ''; $('#tourNext').hidden = true;
     if (tourAsk === 'start') {
       $('#tourT').textContent = 'Wie fängst du an?';
-      $('#tourX').innerHTML = '<span class="tourPick"><button data-g="take"><b>Garten übernehmen</b><span>Mitte Mai. Die Beete sind bepflanzt, bald gibt es die erste Ernte.</span></button><button data-g="fresh"><b>Selbst anlegen</b><span>Ende März. Die Beete sind leer, du säst und pflanzt alles selbst.</span></button></span>';
-      $('#tourX').querySelectorAll('button').forEach((b) => { b.onclick = () => { tourAsk = false; tourI = -1; $('#tourNext').hidden = false; ov.hidden = true; st.tour = 1; guideBegin(b.dataset.g === 'fresh'); }; });
+      $('#tourX').innerHTML = '<span class="tourPick"><button data-g="tutorial"><b>Mit Anleitung</b><span>Ende März. Du säst, gießt und erntest Schritt für Schritt. Neue Handgriffe schalten sich nach und nach frei.</span></button><button data-g="take"><b>Garten übernehmen</b><span>Mitte Mai. Die Beete sind bepflanzt, bald gibt es die erste Ernte. Alles ist frei.</span></button><button data-g="fresh"><b>Selbst anlegen</b><span>Ende März. Die Beete sind leer, du säst und pflanzt alles selbst. Alles ist frei.</span></button></span>';
+      $('#tourX').querySelectorAll('button').forEach((b) => { b.onclick = () => { tourAsk = false; tourI = -1; $('#tourNext').hidden = false; ov.hidden = true; st.tour = 1; guideBegin(b.dataset.g !== 'take', b.dataset.g === 'tutorial'); }; });
     } else {
       $('#tourT').textContent = 'Wie möchtest du gärtnern?';
-      $('#tourX').innerHTML = '<span class="tourPick"><button data-m="cozy"><b>Gemütlich</b><span>Mit Figur, Stimmungen und Samentüten</span></button><button data-m="plan"><b>Genau planen</b><span>Alle Zahlen, Ansichten und Werkzeuge</span></button></span><span class="note">Umschalten geht jederzeit, der Garten bleibt derselbe.</span>';
+      $('#tourX').innerHTML = '<span class="tourPick"><button data-m="cozy"><b>Gärtnern</b><span>Du machst die Handgriffe selbst, mit Hinweisen</span></button><button data-m="watch"><b>Zuschauen</b><span>Der Garten läuft, die Figur arbeitet allein</span></button><button data-m="plan"><b>Planen</b><span>Beetplan, Prognose, alle Zahlen und Werkzeuge</span></button></span><span class="note">Umschalten geht jederzeit, der Garten bleibt derselbe.</span>';
       $('#tourX').querySelectorAll('button').forEach((b) => { b.onclick = () => {
         if (b.dataset.m === 'cozy') { tourAsk = 'start'; tourShow(); return; }
+        if (b.dataset.m === 'watch') { tourAsk = false; tourI = -1; $('#tourNext').hidden = false; ov.hidden = true; st.tour = 1; tourPrev = null; setStufe('watch'); save(); return; }
         tourAsk = false; $('#tourNext').hidden = false; setUiMode('plan'); if (tourPrev) Object.assign(st, tourPrev.cam); applyCam(); tourI = 0; setTimeout(tourShow, 400); }; });
     }
     const bx = $('#tourBox'), bw = Math.min(380, innerWidth - 24); bx.style.width = bw + 'px'; bx.style.left = (innerWidth - bw) / 2 + 'px'; bx.style.top = Math.max(12, innerHeight / 2 - 150) + 'px'; $('#tourX button').focus(); return;
