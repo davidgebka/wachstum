@@ -169,8 +169,11 @@ test('Etappe 1b: Figur macht im Leerlauf Pause (Haltung sit), ein Befehl beendet
   expect(d).toBeGreaterThan(0);
   // Leerlauf: lange untätig, Zufall auf 1 gestellt; die Figur geht zum Pausenplatz und setzt sich
   await page.waitForFunction(() => window.__api.tx((o) => !o.FIG.path.length && !o.FIG.queue && !o.FIG.act && !o.FIG.ia), null, { timeout: 45000 }); // erst kommt die Figur im Garten an
-  await page.evaluate(() => { const A = window.__api; A.tx((o) => { o.FIG.carry = null; o.FIG.idle = performance.now() - 30000; o.RAST.p = 1; o.RAST.next = 0; }); });
-  await page.waitForFunction(() => window.__api.tx((o) => o.RAST.on), null, { timeout: 45000 });
+  // Die automatische Prüfung (rastAuto) direkt aufrufen statt auf den nächsten Prüftakt zu warten: sonst läuft die Figur
+  // unter Last manchmal vorher von selbst zu einer Pflanze und beendet den Leerlauf (Wettlauf, kein Fehler im Spiel).
+  const started = await page.evaluate(() => window.__api.tx((o) => { o.FIG.carry = null; o.FIG.path = []; o.FIG.queue = null; o.FIG.idle = performance.now() - 30000; o.RAST.p = 1; o.RAST.next = 0; o.RAST.chk = 0; return o.rastAuto(performance.now()); }));
+  expect(started).toBe(true);
+  expect(await page.evaluate(() => window.__api.tx((o) => o.RAST.on))).toBe(true);
   await page.waitForFunction(() => window.__api.tx((o) => o.RAST.phase === 'sit' && o.FIG.act && o.FIG.act.pose === 'sit'), null, { timeout: 45000 });
   const sit = await page.evaluate(() => window.__api.tx((o) => ({ kit: o.RAST.kit, k: o.RAST.spot.k, trace: o.RAST.trace && [o.RAST.trace.x, o.RAST.trace.z], d: o.RAST.trace && o.RAST.trace.d, vis: o.rastTraceM.visible })));
   expect(sit.k).toBe('schwelle'); // ohne Werkbank: Schuppenschwelle

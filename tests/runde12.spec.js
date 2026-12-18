@@ -190,7 +190,9 @@ test('Planung: Baum pflanzen ist im Garten sichtbar und führt zur Platzwahl', a
 
 // Phase 2: Gartenobjekte antippen, Zustände sichtbar, Baumscheibe
 // die Figur kann gerade vor dem Objekt stehen: bis zu dreimal antippen, bis das Menü den Text zeigt
-const tapFor = async (page, x, z, y, txt) => { for (let i = 0; i < 3; i++) { await tapAt(page, x + i * 0.12, z - i * 0.1, y); await page.waitForTimeout(150); const t = await page.locator('#objMenu').innerText().catch(() => ''); if (await page.locator('#objMenu').isVisible() && t.includes(txt)) return; await page.waitForTimeout(500); } };
+// Figur, Hund und Vögel laufen herum; steht eines davor, gewinnt es zu Recht (was man sieht, gewinnt). Deshalb mehrere Versuche um die Stelle.
+const TAPOFF = [[0, 0], [0.12, -0.1], [-0.12, 0.1], [0.2, 0.08], [-0.08, -0.18], [0, 0]];
+const tapFor = async (page, x, z, y, txt) => { for (let i = 0; i < TAPOFF.length; i++) { await tapAt(page, x + TAPOFF[i][0], z + TAPOFF[i][1], y); await page.waitForTimeout(150); const t = await page.locator('#objMenu').innerText().catch(() => ''); if (await page.locator('#objMenu').isVisible() && t.includes(txt)) return; await page.waitForTimeout(500); } };
 const tapAt = async (page, x, z, y) => { const xy = await page.evaluate(([x, z, y]) => window.__api.xyOf(x, z, y), [x, z, y]); await page.mouse.click(xy.x, xy.y); };
 test('Komposthaufen, Regentonne und Schuppen öffnen ein Menü mit Handgriffen', async ({ page }) => {
   const errors = await startTake(page);
