@@ -73,6 +73,9 @@ Abweichungen und offene Reste:
 - Drei Stufen (Zuschauen, Gärtnern, Planen) im Umschalter `#modeSeg`, Abbildung auf `st.mode` und `st.watch` (`stufeOf`, `setStufe` in `76-modus.js`); die Stufe liegt im Profil.
 - Kennungen und Zuordnung zu den Bedienelementen: `12b-kennung.js` (`KENN`); Tutorial: `85j-tutorial.js`; Stand im Profil als `st.tut` (`null` = alles frei).
 - Offen: Die alten Wege „Garten übernehmen“ und „Selbst anlegen“ mit den vier Schritten von `GUIDE` bleiben als dritte Wahl neben „Mit Anleitung“ bestehen (bestehende Tests hängen daran). Paketfeld `intro` ist angelegt, aber noch ohne Auswertung.
+- Nachbesserung: Der Kompostschritt hat zusätzlich „Weiter“, weil er sonst bei leerem oder unreifem Haufen hängen bleibt.
+- Offen: kein automatischer Zeitsprung zur Ernte (nur Hinweis auf Vorspulen). Die Gießknöpfe unten links und die Aufgabenliste sind während des Tutorials nicht gesperrt; im ersten Schritt lenken Aufgaben wie „Nisthilfe aufhängen“ vom Säen ab.
+- Für das Interface-Review (Etappe 4): Auf dem Handy verdeckt die Tutorialbox die runden Knöpfe oben rechts (Folgen, Klang); das war beim alten Einstieg schon so.
 
 ## Etappe 3: Stil (C1, C2, C3)
 **Status:** wartet auf Etappe 2. C1 braucht die Inspirationsbilder und das Stilblatt (`docs/regionen/stilblatt.txt`). Die Entscheidung über Stil A, B oder C fällt erst nach den Mockups.

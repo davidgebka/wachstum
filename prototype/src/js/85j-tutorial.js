@@ -12,13 +12,14 @@ const tutNow = () => ({
   r: typeof RAST !== 'undefined' && !!RAST.on
 });
 // k: Kennung, die der Schritt freischaltet · ok: Knopf „Verstanden“ statt Handlung · done(Anfang, jetzt): geschafft?
+// alt: zusätzlich ein Knopf „Weiter“, falls die Handlung gerade nicht geht (Kompost: Haufen leer oder noch nicht reif)
 const TUT = [
   { k: 'saeen', t: 'Erstes Beet säen', x: () => 'Tippe auf ein Beet, dann auf ein freies Feld und auf „Säen und pflanzen“. Such dir eine Samentüte aus.', done: (b, n) => n.s > b.s },
   { k: 'giessen', t: 'Gießen', x: () => 'Pflanzen brauchen Wasser. Tippe in einem Beet mit Pflanzen auf „Gießen“. Deine Figur holt die Kanne.', done: (b, n) => n.w > b.w },
   { k: 'wetter', t: 'Wetter lesen', x: () => 'Oben stehen Tag, Wärme und Regen. Heiß und trocken heißt gießen. Nach Regen darf die Kanne stehen bleiben.', ok: true },
   { k: 'rast', t: 'Pause machen', x: () => 'Tippe im Garten auf ' + chrNow().name + ' und dann auf „' + ((REG.pause && REG.pause.kopf) || 'Pause machen') + '“. Gärtnern darf gemütlich sein.', done: (b, n) => n.r },
   { k: 'ernten', t: 'Ernten', x: () => 'Reifes erntest du im Beet oder bei den Aufgaben. Noch nichts reif? „Vorspulen“ lässt die Zeit laufen.', done: (b, n) => n.h > b.h },
-  { k: 'kompost', t: 'Kompost', x: () => 'Kompost macht den Boden satt. Tippe im Beet auf „Kompost“ oder setze den Haufen im Garten um.', done: (b, n) => n.c > b.c },
+  { k: 'kompost', t: 'Kompost', x: () => 'Kompost macht den Boden satt. Tippe im Beet auf „Kompost“ oder setze den Haufen im Garten um. Ist der Haufen noch nicht reif, geht es mit „Weiter“.', done: (b, n) => n.c > b.c, alt: true },
   { k: 'baeume', t: 'Bäume', x: () => 'Ein Obstbaum trägt jahrelang. Tippe auf „Obstbaum pflanzen“, such einen aus und wähle einen Platz.', done: (b, n) => n.t > b.t || n.t >= 6 },
   { k: 'planen', t: 'Planen', x: () => 'Zum Schluss: Tippe oben auf „Planen“. Dort gibt es Beetplan, Prognose und alle Werkzeuge. Dann ist alles frei.' }
 ];
@@ -30,9 +31,9 @@ const tutShow = () => {
   el.hidden = !on; document.body.classList.toggle('guiding', on); document.body.classList.remove('gsow');
   if (!on) { tutTxt = ''; return; }
   const txt = S.t + '|' + S.x() + '|' + st.tut.i; if (txt === tutTxt) return; tutTxt = txt;
-  el.innerHTML = '<span>Tutorial · ' + (st.tut.i + 1) + ' von ' + TUT.length + '</span><b>' + esc(S.t) + '</b><p>' + esc(S.x()) + '</p><div class="coachB">' + (S.ok ? '<button id="coachOk">Verstanden</button>' : '') + '<button id="coachX">Überspringen</button></div>';
+  el.innerHTML = '<span>Tutorial · ' + (st.tut.i + 1) + ' von ' + TUT.length + '</span><b>' + esc(S.t) + '</b><p>' + esc(S.x()) + '</p><div class="coachB">' + (S.ok || S.alt ? '<button id="coachOk">' + (S.ok ? 'Verstanden' : 'Weiter') + '</button>' : '') + '<button id="coachX">Überspringen</button></div>';
   $('#coachX').onclick = () => tutEnd();
-  if (S.ok) $('#coachOk').onclick = tutNext;
+  if (S.ok || S.alt) $('#coachOk').onclick = tutNext;
   kennApply();
 };
 const tutNext = () => {

@@ -27,8 +27,8 @@ Grundsatz: **erst Fixes, dann Tutorial, dann Stil, dann Regionen.** Die Regionen
 
 | Etappe | Inhalt | Warum an dieser Stelle |
 |---|---|---|
-| **1** | A1 Bugs, A2 Standardwerte (als Teil des Süd-Pakets), A4 Wasser: erste Erweiterungen (Gartenschlauch, Sprenkler), A5 Pause mit dem Vesper für Süddeutschland | klein, sofort machbar |
-| **2** | D1 Modi und Komplexität, D4 Tutorial, dazu das Freischalten im Profil (aus R8) | Das Tutorial ist kleiner als der Stil und braucht eine klare Modi-Struktur. Alle Spielenden beginnen in Süddeutschland. |
+| **1** | A1 Bugs, A2 Standardwerte (als Teil des Süd-Pakets), A4 Wasser: erste Erweiterungen (Gartenschlauch, Sprenkler), A5 Pause mit dem Vesper für Süddeutschland | klein, sofort machbar. **Umgesetzt** (Stand in `docs/auftraege/README.md`) |
+| **2** | D1 Modi und Komplexität, D4 Tutorial, dazu das Freischalten im Profil (aus R8) | Das Tutorial ist kleiner als der Stil und braucht eine klare Modi-Struktur. Alle Spielenden beginnen in Süddeutschland. **Umgesetzt**: drei Stufen im Profil, Tutorial mit acht Schritten (Stand in `docs/auftraege/README.md`). |
 | **3** | C1 Look-Studie mit Mockups aller drei Richtungen und Entscheidung, C2 Stil-Schicht, C3 neuer Look für Süddeutschland | Danach entstehen alle regionalen Teile gleich im neuen Look. |
 | **4** | D3 Weltkarte und „Meine Gärten“, R8 (Kleidung, Ziele, Naturbuch), D2 Interface-Review, A3 Deko-Katalog | Die Weltkarte braucht den neuen Look und ist das Tor zur ersten neuen Region. |
 | **5** | **Ligurien** als volles Paket → Veröffentlichung | Ligurien ist der Basis am ähnlichsten. |
