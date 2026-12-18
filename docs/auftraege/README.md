@@ -19,7 +19,14 @@ Die Aufträge zerlegen `11-roadmap.md` in Etappen. Jeder Auftrag ist so geschrie
 ---
 
 ## Etappe 1: Fixes und erste Wasserquellen
-**Status:** startklar, keine offenen Entscheidungen.
+**Status:** umgesetzt (Commits 4d2f39b, f58ae55, 58a2569 und Testkorrektur), volle Testreihe 147/147 grün, Vergleichsstand unverändert.
+
+Abweichungen und offene Reste:
+- Spalier gibt es im Spiel noch nicht; die Leiter ist an jungem und altem Baum geprüft.
+- Schuppen-Drehung ist in Daten und Test vorhanden, aber noch ohne Bedienung; die Regentonne dreht nicht mit.
+- Sprenkler: Wirkungsgrad 1,17 gegenüber Gießen von Hand. Annahme: ein Gartensprenkler verliert mehr als eine landwirtschaftliche Beregnung (FAO 75 %), deshalb mit dem FAO-Wert der Oberflächenbewässerung (60 %) angesetzt. Strombedarf der Pumpe für den Sprenkler ist noch nicht modelliert. Optisch ein Sprenkler je Beet, im Modell gießt er alle Beete.
+- Pause heißt im Code `rast` (es gibt schon eine Zeit-Pause). Das Spiel kennt kein Gewitter; als Ersatz beenden Sturmtag oder starker warmer Regen die Pause. Klang der Pause fehlt. Bank und Stuhl sind Platzhalter bis A3.
+- Ligurien und Japan übernehmen `water` und `pause` vorerst vom Süd-Paket.
 
 ### 1.1 Lichterkette am Schuppen (A1.1)
 - **Problem:** Der Kettenendpunkt hängt an einer festen Weltposition. Wird der Schuppen versetzt, bleibt die Kette stehen.

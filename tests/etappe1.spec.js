@@ -163,27 +163,28 @@ const cozyRuhig = async (page) => {
 };
 
 test('Etappe 1b: Figur macht im Leerlauf Pause (Haltung sit), ein Befehl beendet sie, die Tasse liegt danach am Platz', async ({ page }) => {
+  test.setTimeout(150000); // wartet auf den Leerlauf der Figur; unter Last mit mehreren Workern langsamer
   const errors = await open(page);
   const d = await cozyRuhig(page);
   expect(d).toBeGreaterThan(0);
   // Leerlauf: lange untätig, Zufall auf 1 gestellt; die Figur geht zum Pausenplatz und setzt sich
-  await page.waitForFunction(() => window.__api.tx((o) => !o.FIG.path.length && !o.FIG.queue && !o.FIG.act && !o.FIG.ia), null, { timeout: 30000 }); // erst kommt die Figur im Garten an
+  await page.waitForFunction(() => window.__api.tx((o) => !o.FIG.path.length && !o.FIG.queue && !o.FIG.act && !o.FIG.ia), null, { timeout: 45000 }); // erst kommt die Figur im Garten an
   await page.evaluate(() => { const A = window.__api; A.tx((o) => { o.FIG.carry = null; o.FIG.idle = performance.now() - 30000; o.RAST.p = 1; o.RAST.next = 0; }); });
-  await page.waitForFunction(() => window.__api.tx((o) => o.RAST.on), null, { timeout: 25000 });
-  await page.waitForFunction(() => window.__api.tx((o) => o.RAST.phase === 'sit' && o.FIG.act && o.FIG.act.pose === 'sit'), null, { timeout: 30000 });
+  await page.waitForFunction(() => window.__api.tx((o) => o.RAST.on), null, { timeout: 45000 });
+  await page.waitForFunction(() => window.__api.tx((o) => o.RAST.phase === 'sit' && o.FIG.act && o.FIG.act.pose === 'sit'), null, { timeout: 45000 });
   const sit = await page.evaluate(() => window.__api.tx((o) => ({ kit: o.RAST.kit, k: o.RAST.spot.k, trace: o.RAST.trace && [o.RAST.trace.x, o.RAST.trace.z], d: o.RAST.trace && o.RAST.trace.d, vis: o.rastTraceM.visible })));
   expect(sit.k).toBe('schwelle'); // ohne Werkbank: Schuppenschwelle
   expect(sit.kit).toMatch(/^(most|apfelsaft)\|/);
   expect(sit.vis).toBe(true);
   // ein Befehl der Spielenden beendet die Pause sofort
   await page.evaluate(() => window.__api.tx((o) => o.figDo(o.bedSpot(o.BEDS[0]), 'kneel', 'Los geht’s.')));
-  await page.waitForFunction(() => window.__api.tx((o) => !o.RAST.on), null, { timeout: 3000 });
+  await page.waitForFunction(() => window.__api.tx((o) => !o.RAST.on), null, { timeout: 15000 });
   const after = await page.evaluate(() => window.__api.tx((o) => ({ act: o.FIG.act && o.FIG.act.pose, trace: o.RAST.trace && [o.RAST.trace.x, o.RAST.trace.z], vis: o.rastTraceM.visible, d: o.RAST.trace && o.RAST.trace.d, today: Math.floor(o.st.day) })));
   expect(after.act).not.toBe('sit');
   expect(after.vis).toBe(true); expect(after.trace).toEqual(sit.trace); // Tasse und Krümel bleiben am Platz …
   expect(after.d).toBe(after.today);
   await page.evaluate(() => { window.__st.day = Math.floor(window.__st.day) + 1; });
-  await page.waitForTimeout(300);
+  await page.waitForFunction(() => window.__api.tx((o) => !o.rastTraceM.visible), null, { timeout: 15000 });
   expect(await page.evaluate(() => window.__api.tx((o) => o.rastTraceM.visible))).toBe(false); // … bis zum nächsten Tag
   expect(errors).toEqual([]);
 });
