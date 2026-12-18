@@ -219,3 +219,65 @@ Nur die Dateien, die in Abschnitt 2 mit Befund genannt sind, wurden einzeln ausg
 
 - Handgriffe: 41 Tabellenzeilen.
 - Auffälligkeiten: Doppelungen 14, Sonderwege 10, Wörter 18, Antippen 10, Dialoge/Karten/Toasts 8, Handy 10, Tutorial 7, Sonstiges im Bild 6.
+
+---
+
+# Teil 2: Bewertung und Vorschläge
+
+Grundlage sind die Funde aus Teil 1 (Kennzeichen in Klammern). Teil 2 trennt zwei Arten:
+- **A – wird direkt umgesetzt**: klare Fehler oder Regeln, die schon feststehen (Phase 8 in `09`: „Was man sieht und genau trifft, gewinnt“, eine Stelle pro Handgriff, gleiche Wörter).
+- **B – zur Entscheidung**: Umbauten, die das Spielgefühl ändern. Jeweils mit Empfehlung.
+
+## A – wird direkt umgesetzt
+
+### A1 Fehler beim Schließen und Öffnen
+1. Esc schließt auch das Objektmenü `#objMenu` (S10, A7).
+2. Der Panelweg zum Baum (`ACT.tree`) schließt ein offenes Objektmenü wie der Szenenweg (A8).
+3. Tiermenüs in der Beetansicht: entweder sie bleiben offen, oder ein Tier ist dort gar nicht antippbar; nie öffnen und im nächsten Bild wieder schließen (A4).
+4. Der Dialog „Vorratskorb und Rezepte“ öffnet oben, nicht ans Ende gescrollt (K4).
+
+### A2 Gleiche Regel auf allen Wegen
+1. Kompost geben prüft in allen Stufen den leeren Haufen (D2).
+2. Gießen gibt auf allen Wegen dieselbe Rückmeldung: Zustand „Gegossen“ am Knopf und dieselbe Meldung, auch in Planen (D1).
+3. Löschen und Abbauen: Wo heute weder Bestätigung noch „Rückgängig“ greift (Teich zuschütten, Hecke roden, Scheuche abbauen, Wasserschale wegräumen; K7), kommt der Toast mit „Rückgängig“. Zweistufige Bestätigung bleibt nur, wo viel verloren geht (Baum roden, Beet löschen, Garten zurücksetzen).
+
+### A3 Wörter, wo die Sache eindeutig ist
+1. Eine Bezeichnung für die Nisthilfe: „Nisthilfe für Mauerbienen“ in Planen und Gärtnern (D6).
+2. „Samentüten und Ziele“ überall mit „und“; der gleichnamige Knopf in Gärtnern öffnet auch den Dialog „Samentüten und Ziele“, der Korb öffnet „Vorratskorb und Rezepte“ (D9).
+3. „Umsetzen“ nur für den Kompost (Haufen wenden). Verschieben heißt „Versetzen“ (Scheuche, Teich, Wasserschale; S7, W2).
+4. „Nah ran“ und „Nahansicht“ werden „Nahansicht“ (W8).
+5. Zurück zum Garten: überall „‹ Garten“ (W5, Zeile 40).
+
+### A4 Handy
+1. Die Tutorialbox liegt nicht über den runden Knöpfen oben rechts (H5).
+2. Die runden Knöpfe liegen über den Beetbeschriftungen, nicht darunter (H2).
+3. Planen: Die Chipreihe scrollt waagerecht statt abgeschnitten zu werden; der Würfel liegt nicht über Titel und Chips (H3).
+4. Toasts bleiben innerhalb des Bildschirms und verdecken nicht die Zeitknöpfe (K5, H7).
+
+### A5 Tutorial
+1. Während des Tutorials gehören auch Aufgabenkarten, Rundgang, Wünschen, Werkzeuge unten links, Blasenknopf und „Jahr abschließen“ zu einer Kennung und sind gesperrt, bis sie dran sind (T2). Zeit und Vorspulen bleiben frei (der Ernteschritt braucht sie).
+2. Die Beetliste steht im ersten Schritt oben im Panel oder der Zeiger zeigt auf die Beete in der Szene (T3).
+3. Neu gezeichnete Karten sind sofort gesperrt, nicht erst ein Bild später (T6).
+
+### A6 Antippen: eine Regel
+Die Regel steht seit Phase 8 fest: **Was man sieht und genau trifft, gewinnt.**
+1. Ein Tipp prüft alle Kandidaten (Tiere, Figur, Objekte, Bäume, Pflanzen, Beete) auf einen **genauen Treffer** im Bild (Sprite mit Deckkraft, Mesh im Strahl) und nimmt den **vordersten**.
+2. Kronenränder sind durchlässig: Ein Baum zählt nur, wo die Krone dicht ist (Deckkraft), sonst geht der Tipp zum Beet darunter (A2).
+3. Tiere ziehen nur bei genauem Treffer vor; der großzügige Radius gilt nur, wenn sonst nichts getroffen ist (kleine Tiere bleiben antippbar) (A1, A3).
+4. Neue Trefferprobe wie am 14.12. (Ziel: deutlich über 78 % in Gärtnern und 67 % in Planen), als Test.
+
+## B – zur Entscheidung
+
+**B1 Eine Zeitbedienung für alle Stufen** (D11, W13). Heute: Planen „Echt, Tag/Min, Tag/Sek, Woche/Sek“, Gärtnern „Spielen, Schnell, Vorspulen, 1 Woche“. *Empfehlung*: überall dieselben vier Knöpfe „Pause · Spielen · Schnell · Vorspulen“; Planen hat zusätzlich Jahresrad, Rückblick und Heute.
+
+**B2 Zwei Pausen** (W1). Die Zeit-Pause und die Pause der Figur heißen gleich. *Empfehlung*: Die Figur nennt ihre Pause so, wie die Region sie nennt: „Vesper“ in Süddeutschland, später „Caffè“ in Ligurien, „お茶“-Pause in Tōhoku (Feld im Paket). „Pause“ bleibt der Zeit.
+
+**B3 Was in welcher Stufe geht** (S1, S2). *Empfehlung als Grundsatz*: Die Stufen unterscheiden sich in **Tiefe und Ansicht**, nicht darin, welche Handgriffe es gibt. Also: Rasen mähen, Wünsche und Rundgang auch in Planen (über das Panel, ohne Figur); Tagebuch, Fruchtfolge und Garten bearbeiten auch in Gärtnern (über das Schuppenmenü oder einen Knopf „Mehr“). Nur Werkzeuge der Analyse bleiben Planen vorbehalten (Ansichten, Prognose, Jahresrad, Zeitstreifen, Pflanzplan-Pinsel).
+
+**B4 Ein Einstieg statt drei** (S9, T4). Heute: neues Tutorial, alter Vier-Schritte-Einstieg („Garten übernehmen“, „Selbst anlegen“) und Tour in Planen. *Empfehlung*: Das Tutorial ersetzt den alten Einstieg; „Garten übernehmen“ und „Selbst anlegen“ werden zwei Startpunkte für dasselbe Tutorial (bepflanzt im Mai oder leer im März); die Tour bleibt als kurze Einführung in Planen. Dafür müssen bestehende Tests angepasst werden, die am alten Einstieg hängen.
+
+**B5 Eine Form für Dialoge und Menüs** (K1–K3, W15). *Empfehlung*: Jeder Dialog und jedes Menü hat oben den Titel und rechts oben „×“, unten rechts die Handlung; Esc und Tipp daneben schließen. Der rote Knopf „Schließen“ unten entfällt.
+
+**B6 Gießen und andere Handgriffe mit vielen Wegen** (D1, D3, D10). *Empfehlung*: höchstens drei Wege je Handgriff: am Ort (Beet, Baum, Objekt), in der Aufgabenliste und als Werkzeug (Gärtnern). Der Knopf in der Sprechblase der Figur entfällt; die Blase bleibt Stimmung.
+
+**B7 Handy: mehr Garten** (H1, H6). Heute ist die Szene etwa 340 px hoch. *Empfehlung*: Das Blatt startet halb eingeklappt (Aufgaben sichtbar, Rest beim Hochziehen), die Szene bekommt etwa 60 % der Höhe.
