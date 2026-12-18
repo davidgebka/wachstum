@@ -141,8 +141,8 @@ const bathPlaceStart = () => {
     spotAt: (x, z) => bathSpotAt(x, z),
     draw: (G, p) => { if (!p) return; const f = new THREE.Mesh(TPG.circ, pondPrevM), r = new THREE.Mesh(TPG.ring, tpRingM); [f, r].forEach((m, i) => { m.scale.set(0.22, 0.22, 1); m.rotation.x = -Math.PI / 2; m.position.set(p.x, 0.03 + i * 0.003, p.z); m.renderOrder = 3; G.add(m); }); },
     text: (p) => (p ? 'Wasserschale hier' : 'Wasserschale: Platz im Rasen antippen, gern mit Blick ins Freie'),
-    go: moving ? 'Hierher umsetzen' : 'Hier aufstellen', no: 'Dort ist kein Platz: nicht auf dem Weg und mit etwas Abstand zu Beeten, Bäumen und Schuppen.',
-    done: (p) => { CMD.bath({ x: p.x, z: p.z }); if (!moving) CMD.act('bathfill', 'bath'); toast(moving ? 'Die Wasserschale ist umgesetzt.' : 'Die Wasserschale steht und ist gefüllt. Im Sommer jeden Tag frisch machen, dann baden die Vögel darin.'); if (isCozy()) figDo({ x: p.x, z: p.z + 0.35 }, 'water', moving ? 'Hier sehen sie die Katze kommen.' : 'Frisches Wasser für die Vögel.', heart, 'water'); }
+    go: moving ? 'Hierher versetzen' : 'Hier aufstellen', no: 'Dort ist kein Platz: nicht auf dem Weg und mit etwas Abstand zu Beeten, Bäumen und Schuppen.',
+    done: (p) => { CMD.bath({ x: p.x, z: p.z }); if (!moving) CMD.act('bathfill', 'bath'); toast(moving ? 'Die Wasserschale ist versetzt.' : 'Die Wasserschale steht und ist gefüllt. Im Sommer jeden Tag frisch machen, dann baden die Vögel darin.'); if (isCozy()) figDo({ x: p.x, z: p.z + 0.35 }, 'water', moving ? 'Hier sehen sie die Katze kommen.' : 'Frisches Wasser für die Vögel.', heart, 'water'); }
   } };
   holdTime(); tpBuild(); tpBar();
 };
@@ -153,7 +153,7 @@ OBJX.push({
   def: () => {
     const d = today(), full = bathFull(d), fr = bathFrozen(d), done = hasAct('bathfill', 'bath', d);
     return { t: 'Wasserschale', i: fr ? 'Das Wasser ist gefroren. Bei Frost brauchen Vögel trotzdem Wasser: morgens lauwarmes Wasser nachgießen.' : full ? (bathSeason(d) ? 'Frisches Wasser: Amseln, Spatzen und Meisen trinken und baden hier. ' : 'Frisches Wasser. ') + 'Im Sommer jeden Tag wechseln, sonst verbreiten sich Krankheiten unter den Vögeln.' : 'Die Schale ist leer oder das Wasser ist alt. Ausspülen und frisch füllen.',
-      a: [['bfill', done ? 'Heute schon frisch' : 'Ausspülen und frisch füllen', !done], ['bmove', 'Umsetzen', true], ['bdel', 'Wegräumen', true]] };
+      a: [['bfill', done ? 'Heute schon frisch' : 'Ausspülen und frisch füllen', !done], ['bmove', 'Versetzen', true], ['bdel', 'Wegräumen', true]] };
   },
   run: (a) => {
     const b = GARD.bath;

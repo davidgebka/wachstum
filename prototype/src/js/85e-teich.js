@@ -96,8 +96,8 @@ const pondPlaceStart = (size, kind) => {
     spotAt: (x, z) => pondSpotAt(x, z, size),
     draw: (G, p) => { if (!p) return; const f = new THREE.Mesh(TPG.circ, pondPrevM), r = new THREE.Mesh(TPG.ring, tpRingM); [f, r].forEach((m, i) => { m.scale.set(w / 2, d / 2, 1); m.rotation.x = -Math.PI / 2; m.position.set(p.x, 0.03 + i * 0.003, p.z); m.renderOrder = 3; G.add(m); }); },
     text: (p) => (p ? 'Teich hier, ' + m1(w) + ' × ' + m1(d) + ' m' : (kind === 'fisch' ? 'Fischteich' : 'Naturteich') + ': Platz im Rasen antippen'),
-    go: moving ? 'Hierher umsetzen' : 'Hier anlegen', no: 'Dort ist kein Platz: Der Teich braucht Rasen rundherum, Abstand zu Beeten, Weg, Schuppen und Bäumen.',
-    done: (p) => { CMD.pond({ x: p.x, z: p.z, size, kind }); toast(moving ? 'Der Teich ist umgesetzt.' : kind === 'natur' ? 'Der Naturteich ist angelegt. Frösche und Molche kommen zur Laichzeit im Frühjahr.' : 'Der Fischteich ist angelegt, fünf Goldfische schwimmen darin.'); if (isCozy()) figDo({ x: p.x, z: p.z + d / 2 + 0.35 }, 'kneel', moving ? 'Noch mal gegraben.' : 'Ein Teich! Mal sehen, wer einzieht.', heart, 'pond'); }
+    go: moving ? 'Hierher versetzen' : 'Hier anlegen', no: 'Dort ist kein Platz: Der Teich braucht Rasen rundherum, Abstand zu Beeten, Weg, Schuppen und Bäumen.',
+    done: (p) => { CMD.pond({ x: p.x, z: p.z, size, kind }); toast(moving ? 'Der Teich ist versetzt.' : kind === 'natur' ? 'Der Naturteich ist angelegt. Frösche und Molche kommen zur Laichzeit im Frühjahr.' : 'Der Fischteich ist angelegt, fünf Goldfische schwimmen darin.'); if (isCozy()) figDo({ x: p.x, z: p.z + d / 2 + 0.35 }, 'kneel', moving ? 'Noch mal gegraben.' : 'Ein Teich! Mal sehen, wer einzieht.', heart, 'pond'); }
   } };
   holdTime(); tpBuild(); tpBar();
 };
@@ -128,7 +128,7 @@ OBJX.push({
   def: () => {
     const p = GARD.pond, d = today(), fed = hasAct('fishfeed', 'pond', d);
     return { t: p.kind === 'fisch' ? 'Fischteich' : 'Naturteich', i: pondWord(d),
-      a: [p.kind === 'fisch' ? ['pfeed', fed ? 'Heute schon gefüttert' : 'Fische füttern', !fed] : null, ['pkind', p.kind === 'fisch' ? 'Fische umsiedeln (Naturteich)' : 'Fische einsetzen (Fischteich)', true], ['pmove', 'Umsetzen', true], ['pdel', 'Zuschütten', true]].filter(Boolean) };
+      a: [p.kind === 'fisch' ? ['pfeed', fed ? 'Heute schon gefüttert' : 'Fische füttern', !fed] : null, ['pkind', p.kind === 'fisch' ? 'Fische umsiedeln (Naturteich)' : 'Fische einsetzen (Fischteich)', true], ['pmove', 'Versetzen', true], ['pdel', 'Zuschütten', true]].filter(Boolean) };
   },
   run: (a) => {
     const p = GARD.pond;

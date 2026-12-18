@@ -116,7 +116,7 @@ const czGarden = (d) => {
   h += czPantry(d);
   h += czQuests();
   h += '<div class="czFoot"><button class="switch" data-act="czWaterMode" aria-pressed="' + !autoWater + '"><span>Ich gieße selbst<small>' + (autoWater ? 'Jetzt gießt ein Regner, wenn es zu trocken wird' : 'Durstige Beete melden sich bei dir') + '</small></span><i></i></button>'
-    + '<button class="btn ghost" data-act="coll">Samentüten und Ziele</button><button class="btn ghost" data-act="chrEdit">' + esc(chrNow().name) + ' anpassen</button></div>';
+    + '<button class="btn ghost" data-act="collAll">Samentüten und Ziele</button><button class="btn ghost" data-act="chrEdit">' + esc(chrNow().name) + ' anpassen</button></div>';
   return h;
 };
 // Vorratskorb: nur, was selbst eingesammelt wurde

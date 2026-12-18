@@ -258,7 +258,7 @@ const czTree = (t, d) => {
   TCARE.forEach(([k, n, col]) => { const on = hasTact(k, t.id, q); if (on || !treeCan(k, t.id, {}, q)) acts += btn('tAct', on ? '✓ ' + n : n, col, on, ' data-t="' + k + '"'); });
   const sc = scionsFor(st.year, q), sv = Object.keys(sc).find((v) => sc[v] === 'winter' && sortArt(v) === t.art && !t.s.G.some((g) => g.v === v));
   if (sv) { const G3 = groupsAt(t, q), gi = [1, 2, 3].filter((i) => G3[i].L >= 0.2).sort((a, b) => G3[b].fw - G3[a].fw)[0]; if (gi != null && !treeCan('graft', t.id, { g: gi, v: sv, k: 'rind' }, q)) acts += btn('czTGraft', '‚' + sortOf(t.art, sv).n + '‘ aufpfropfen', '#7a5b40', false, ' data-g="' + gi + '" data-v="' + sv + '"'); }
-  if (!GARD.hotel && sp.neigh < 1) acts += btn('tStruct', 'Bienenhotel aufhängen', '#c99a27', false, ' data-k="hotel"');
+  if (!GARD.hotel && sp.neigh < 1) acts += btn('tStruct', 'Nisthilfe für Mauerbienen aufhängen', '#c99a27', false, ' data-k="hotel"');
   h += acts ? '<div class="czActs">' + acts + '</div>' : '<div class="czCalm">' + moodSVG('ok', 34) + '<p>Der Baum braucht gerade nichts.</p></div>';
   h += treeSVG(t, d, -1);
   if (r && r.graft.length) h += r.graft.map((x) => '<div class="note">' + esc(sortOf(t.art, x.v).n) + ': ' + (q < x.show ? 'wartet, ob das Reis anwächst' : x.ok ? 'angewachsen!' : 'leider nicht angewachsen') + '</div>').join('');

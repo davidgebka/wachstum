@@ -485,7 +485,7 @@ body.cozy #brushBar{bottom:92px}
 <main id="stage">
 <canvas id="gl" aria-label="Frei drehbare isometrische 3D-Ansicht des Gartens. Ziehen dreht, Mausrad zoomt, Beet antippen geht hinein, Doppelklick geht nah an eine Pflanze."></canvas>
 <div class="top">
-<button id="backG" hidden>← Zurück zum Garten</button>
+<button id="backG" hidden>‹ Garten</button>
 <nav class="crumbs" id="crumbs" aria-label="Zoomstufe"></nav>
 <h1 id="title">Unser Garten</h1>
 <div class="sub" id="dateLine"></div>
@@ -5886,7 +5886,7 @@ const renderGarden = (d) => {
   if (SIM.heap) { const hp = SIM.heap, dd2 = dI(d); h += actRow('Komposthaufen', Math.round(hp.mat[dd2]) + ' l reifer Kompost, ' + Math.round(hp.raw[dd2]) + ' l rotten noch. Erntereste, Küchenabfälle und Herbstlaub kommen dazu; warm rottet es schneller.' + (hp.buy > 0 ? ' Für die Kompostgaben dieses Jahr fehlen ' + Math.round(hp.buy) + ' l, die zugekauft werden.' : '') + ok('plausibel'), 'turnheap', 'Umsetzen'); }
   { const sn = sillNow(d), soon = preGroups().filter((o) => o.s > d && o.s <= d + 14); if (sn.length || soon.length) h += actRow('Fensterbank', (sn.length ? sn.map((o) => o.n + ' × ' + nmK(o.k)).join(', ') + ' in Töpfen' : '') + (soon.length ? (sn.length ? '. Bald: ' : 'Bald säen: ') + soon.map((o) => nmK(o.k) + ' ab ' + fmt(o.s)).join(', ') : '') + '.', 'sill', 'Ansehen'); }
   if (d >= seas('jahrAbschlussVon')) h += actRow('Gartenjahr abschließen', 'Bilanz ziehen und das Jahr ' + (st.year + 1) + ' planen. Der Boden merkt sich Stickstoff und Fruchtfolge.', 'nextYear', 'Nächstes Jahr');
-  h += '<div class="btnrow"><button class="btn ghost" data-act="gedit">Garten bearbeiten</button><button class="btn ghost" data-act="jour">Tagebuch</button><button class="btn ghost" data-act="coll">Samentüten & Ziele</button><button class="btn ghost" data-act="rot">Fruchtfolge</button><button class="btn ghost" data-act="shop">Einkaufsliste</button><button class="btn ghost" data-act="sill">Fensterbank</button><button class="btn ghost" data-act="export">Exportieren</button><button class="btn ghost" data-act="sound" aria-pressed="' + !!st.sound + '">Geräusche ' + (st.sound ? 'an' : 'aus') + '</button><button class="btn ghost" data-act="tour">Kurze Tour</button></div>';
+  h += '<div class="btnrow"><button class="btn ghost" data-act="gedit">Garten bearbeiten</button><button class="btn ghost" data-act="jour">Tagebuch</button><button class="btn ghost" data-act="coll">Samentüten und Ziele</button><button class="btn ghost" data-act="rot">Fruchtfolge</button><button class="btn ghost" data-act="shop">Einkaufsliste</button><button class="btn ghost" data-act="sill">Fensterbank</button><button class="btn ghost" data-act="export">Exportieren</button><button class="btn ghost" data-act="sound" aria-pressed="' + !!st.sound + '">Geräusche ' + (st.sound ? 'an' : 'aus') + '</button><button class="btn ghost" data-act="tour">Kurze Tour</button></div>';
   h += '<div class="note">Ziehen dreht und kippt, Mausrad oder zwei Finger zoomen. Ein Beet antippen geht hinein.</div>';
   h += '<button class="btn ghost" data-act="reset" style="align-self:flex-start">Beispielgarten zurücksetzen</button>';
   return h;
@@ -6028,7 +6028,7 @@ const renderPlant = (c, d) => {
   const p = phaseOf(c, d), lk = c.look, b = c.b;
   const name = p ? p.n : (c.mulch ? 'Mulch' : 'Freies Feld'), where = 'Beet ' + b.id + ' · Reihe ' + (c.j + 1) + ' · Platz ' + (c.i + 1);
   let h = '<div class="kicker">' + where + '</div><h2>' + name + '</h2><div class="stage">' + stageText(c, d) + '</div>';
-  h += '<div class="btnrow"><button class="btn ghost" data-act="close">' + (st.close ? 'Zurück zum Beet' : 'Nah ran') + '</button><button class="btn' + (st.edit ? '' : ' ghost') + '" data-act="edit" aria-pressed="' + st.edit + '">' + (st.edit ? 'Fertig' : 'Pflanzplan') + '</button><button class="btn ghost" data-act="jadd">Ernte eintragen</button><button class="btn ghost" data-act="garden">Garten</button></div>';
+  h += '<div class="btnrow"><button class="btn ghost" data-act="close">' + (st.close ? 'Zurück zum Beet' : 'Nahansicht') + '</button><button class="btn' + (st.edit ? '' : ' ghost') + '" data-act="edit" aria-pressed="' + st.edit + '">' + (st.edit ? 'Fertig' : 'Pflanzplan') + '</button><button class="btn ghost" data-act="jadd">Ernte eintragen</button><button class="btn ghost" data-act="garden">Garten</button></div>';
   if (st.edit) h += editorBox(c, d);
   if (p && lk) {
     const root = Math.round(p.root[0] + (p.root[1] - p.root[0]) * SS(p.a, p.m + 25, d));
@@ -6361,7 +6361,7 @@ const czTree = (t, d) => {
   TCARE.forEach(([k, n, col]) => { const on = hasTact(k, t.id, q); if (on || !treeCan(k, t.id, {}, q)) acts += btn('tAct', on ? '✓ ' + n : n, col, on, ' data-t="' + k + '"'); });
   const sc = scionsFor(st.year, q), sv = Object.keys(sc).find((v) => sc[v] === 'winter' && sortArt(v) === t.art && !t.s.G.some((g) => g.v === v));
   if (sv) { const G3 = groupsAt(t, q), gi = [1, 2, 3].filter((i) => G3[i].L >= 0.2).sort((a, b) => G3[b].fw - G3[a].fw)[0]; if (gi != null && !treeCan('graft', t.id, { g: gi, v: sv, k: 'rind' }, q)) acts += btn('czTGraft', '‚' + sortOf(t.art, sv).n + '‘ aufpfropfen', '#7a5b40', false, ' data-g="' + gi + '" data-v="' + sv + '"'); }
-  if (!GARD.hotel && sp.neigh < 1) acts += btn('tStruct', 'Bienenhotel aufhängen', '#c99a27', false, ' data-k="hotel"');
+  if (!GARD.hotel && sp.neigh < 1) acts += btn('tStruct', 'Nisthilfe für Mauerbienen aufhängen', '#c99a27', false, ' data-k="hotel"');
   h += acts ? '<div class="czActs">' + acts + '</div>' : '<div class="czCalm">' + moodSVG('ok', 34) + '<p>Der Baum braucht gerade nichts.</p></div>';
   h += treeSVG(t, d, -1);
   if (r && r.graft.length) h += r.graft.map((x) => '<div class="note">' + esc(sortOf(t.art, x.v).n) + ': ' + (q < x.show ? 'wartet, ob das Reis anwächst' : x.ok ? 'angewachsen!' : 'leider nicht angewachsen') + '</div>').join('');
@@ -6625,7 +6625,7 @@ const czGarden = (d) => {
   h += czPantry(d);
   h += czQuests();
   h += '<div class="czFoot"><button class="switch" data-act="czWaterMode" aria-pressed="' + !autoWater + '"><span>Ich gieße selbst<small>' + (autoWater ? 'Jetzt gießt ein Regner, wenn es zu trocken wird' : 'Durstige Beete melden sich bei dir') + '</small></span><i></i></button>'
-    + '<button class="btn ghost" data-act="coll">Samentüten und Ziele</button><button class="btn ghost" data-act="chrEdit">' + esc(chrNow().name) + ' anpassen</button></div>';
+    + '<button class="btn ghost" data-act="collAll">Samentüten und Ziele</button><button class="btn ghost" data-act="chrEdit">' + esc(chrNow().name) + ' anpassen</button></div>';
   return h;
 };
 // Vorratskorb: nur, was selbst eingesammelt wurde
@@ -7634,14 +7634,14 @@ const scareCovers = (x, z) => BEDS.filter((b) => b.cells.some((c) => c.plan.some
   .concat(GARD.trees.filter((t) => BIRDTREE[t.art] && Math.hypot(t.x - x, t.z - z) <= SCARER).map((t) => OBST[t.art].baum));
 const scareSpotAt = (x, z) => { buildGrid(); const q = gIdx(x, z); if (q < 0 || !GRID.free[q] || !inLawn(x, z, 0.3)) return null; if (Math.hypot(x - GARD.shed.x, z - GARD.shed.z) < 1 || GARD.trees.some((t) => Math.hypot(x - t.x, z - t.z) < 0.6)) return null; return { x: Math.round(x * 20) / 20, z: Math.round(z * 20) / 20 }; };
 const scarePlaceStart = () => { if (st.lvl !== 'garden') goGarden(); treePlace = { scare: true, pick: null }; holdTime(); tpBuild(); tpBar(); };
-const scareGo = (p) => { CMD.scare(p.x, p.z); toast((st.year === GARD.scare.y && GARD.scare.d === today() ? 'Die Vogelscheuche steht. ' : '') + 'Im Kreis von 3 m halten sich ' + rolePls('beere', 2) + ' erst einmal fern. Nach ein paar Wochen gewöhnen sie sich daran: dann umsetzen.'); if (isCozy()) figDo({ x: p.x, z: p.z + 0.4 }, 'kneel', 'So, jetzt guck mal grimmig.', heart); };
+const scareGo = (p) => { CMD.scare(p.x, p.z); toast((st.year === GARD.scare.y && GARD.scare.d === today() ? 'Die Vogelscheuche steht. ' : '') + 'Im Kreis von 3 m halten sich ' + rolePls('beere', 2) + ' erst einmal fern. Nach ein paar Wochen gewöhnen sie sich daran: dann versetzen.'); if (isCozy()) figDo({ x: p.x, z: p.z + 0.4 }, 'kneel', 'So, jetzt guck mal grimmig.', heart); };
 // Menü am Objekt (85b-objekte.js)
 OBJX.push({
   k: 'scare', mesh: () => scareMesh,
   def: () => {
     const s = GARD.scare, d = today(), e = scareEff(s.x, s.z, d) / 0.6, cov = scareCovers(s.x, s.z), age = scareAge(d);
-    return { t: 'Vogelscheuche', i: (e > 0.7 ? 'Die Vögel trauen sich noch nicht heran.' : e > 0.3 ? 'Die ' + rolePl('beere') + ' werden mutiger: Sie wirkt noch etwa halb.' : 'Die Vögel haben sich an sie gewöhnt. Umsetzen frischt die Wirkung auf.') + ' Steht ' + (age === 0 ? 'seit heute' : age === 1 ? 'seit gestern' : age > 1 && age < 400 ? 'seit ' + age + ' Tagen' : 'seit ') + (age >= 0 && age < 400 ? '' : 'dem Vorjahr') + ' hier.' + (cov.length ? ' Schützt: ' + cov.join(', ') + '.' : ' In ihrem Kreis sind keine Erdbeeren und keine Kirschen.'),
-      a: [['smove', 'Umsetzen', true], ['sdress', 'Anziehen (Hut und Jacke wechseln)', true], ['sdown', 'Abbauen', true]] };
+    return { t: 'Vogelscheuche', i: (e > 0.7 ? 'Die Vögel trauen sich noch nicht heran.' : e > 0.3 ? 'Die ' + rolePl('beere') + ' werden mutiger: Sie wirkt noch etwa halb.' : 'Die Vögel haben sich an sie gewöhnt. Versetzen frischt die Wirkung auf.') + ' Steht ' + (age === 0 ? 'seit heute' : age === 1 ? 'seit gestern' : age > 1 && age < 400 ? 'seit ' + age + ' Tagen' : 'seit ') + (age >= 0 && age < 400 ? '' : 'dem Vorjahr') + ' hier.' + (cov.length ? ' Schützt: ' + cov.join(', ') + '.' : ' In ihrem Kreis sind keine Erdbeeren und keine Kirschen.'),
+      a: [['smove', 'Versetzen', true], ['sdress', 'Anziehen (Hut und Jacke wechseln)', true], ['sdown', 'Abbauen', true]] };
   },
   run: (a) => {
     if (a === 'smove') { objClose(); scarePlaceStart(); return; }
@@ -7800,8 +7800,8 @@ const pondPlaceStart = (size, kind) => {
     spotAt: (x, z) => pondSpotAt(x, z, size),
     draw: (G, p) => { if (!p) return; const f = new THREE.Mesh(TPG.circ, pondPrevM), r = new THREE.Mesh(TPG.ring, tpRingM); [f, r].forEach((m, i) => { m.scale.set(w / 2, d / 2, 1); m.rotation.x = -Math.PI / 2; m.position.set(p.x, 0.03 + i * 0.003, p.z); m.renderOrder = 3; G.add(m); }); },
     text: (p) => (p ? 'Teich hier, ' + m1(w) + ' × ' + m1(d) + ' m' : (kind === 'fisch' ? 'Fischteich' : 'Naturteich') + ': Platz im Rasen antippen'),
-    go: moving ? 'Hierher umsetzen' : 'Hier anlegen', no: 'Dort ist kein Platz: Der Teich braucht Rasen rundherum, Abstand zu Beeten, Weg, Schuppen und Bäumen.',
-    done: (p) => { CMD.pond({ x: p.x, z: p.z, size, kind }); toast(moving ? 'Der Teich ist umgesetzt.' : kind === 'natur' ? 'Der Naturteich ist angelegt. Frösche und Molche kommen zur Laichzeit im Frühjahr.' : 'Der Fischteich ist angelegt, fünf Goldfische schwimmen darin.'); if (isCozy()) figDo({ x: p.x, z: p.z + d / 2 + 0.35 }, 'kneel', moving ? 'Noch mal gegraben.' : 'Ein Teich! Mal sehen, wer einzieht.', heart, 'pond'); }
+    go: moving ? 'Hierher versetzen' : 'Hier anlegen', no: 'Dort ist kein Platz: Der Teich braucht Rasen rundherum, Abstand zu Beeten, Weg, Schuppen und Bäumen.',
+    done: (p) => { CMD.pond({ x: p.x, z: p.z, size, kind }); toast(moving ? 'Der Teich ist versetzt.' : kind === 'natur' ? 'Der Naturteich ist angelegt. Frösche und Molche kommen zur Laichzeit im Frühjahr.' : 'Der Fischteich ist angelegt, fünf Goldfische schwimmen darin.'); if (isCozy()) figDo({ x: p.x, z: p.z + d / 2 + 0.35 }, 'kneel', moving ? 'Noch mal gegraben.' : 'Ein Teich! Mal sehen, wer einzieht.', heart, 'pond'); }
   } };
   holdTime(); tpBuild(); tpBar();
 };
@@ -7832,7 +7832,7 @@ OBJX.push({
   def: () => {
     const p = GARD.pond, d = today(), fed = hasAct('fishfeed', 'pond', d);
     return { t: p.kind === 'fisch' ? 'Fischteich' : 'Naturteich', i: pondWord(d),
-      a: [p.kind === 'fisch' ? ['pfeed', fed ? 'Heute schon gefüttert' : 'Fische füttern', !fed] : null, ['pkind', p.kind === 'fisch' ? 'Fische umsiedeln (Naturteich)' : 'Fische einsetzen (Fischteich)', true], ['pmove', 'Umsetzen', true], ['pdel', 'Zuschütten', true]].filter(Boolean) };
+      a: [p.kind === 'fisch' ? ['pfeed', fed ? 'Heute schon gefüttert' : 'Fische füttern', !fed] : null, ['pkind', p.kind === 'fisch' ? 'Fische umsiedeln (Naturteich)' : 'Fische einsetzen (Fischteich)', true], ['pmove', 'Versetzen', true], ['pdel', 'Zuschütten', true]].filter(Boolean) };
   },
   run: (a) => {
     const p = GARD.pond;
@@ -7985,8 +7985,8 @@ const bathPlaceStart = () => {
     spotAt: (x, z) => bathSpotAt(x, z),
     draw: (G, p) => { if (!p) return; const f = new THREE.Mesh(TPG.circ, pondPrevM), r = new THREE.Mesh(TPG.ring, tpRingM); [f, r].forEach((m, i) => { m.scale.set(0.22, 0.22, 1); m.rotation.x = -Math.PI / 2; m.position.set(p.x, 0.03 + i * 0.003, p.z); m.renderOrder = 3; G.add(m); }); },
     text: (p) => (p ? 'Wasserschale hier' : 'Wasserschale: Platz im Rasen antippen, gern mit Blick ins Freie'),
-    go: moving ? 'Hierher umsetzen' : 'Hier aufstellen', no: 'Dort ist kein Platz: nicht auf dem Weg und mit etwas Abstand zu Beeten, Bäumen und Schuppen.',
-    done: (p) => { CMD.bath({ x: p.x, z: p.z }); if (!moving) CMD.act('bathfill', 'bath'); toast(moving ? 'Die Wasserschale ist umgesetzt.' : 'Die Wasserschale steht und ist gefüllt. Im Sommer jeden Tag frisch machen, dann baden die Vögel darin.'); if (isCozy()) figDo({ x: p.x, z: p.z + 0.35 }, 'water', moving ? 'Hier sehen sie die Katze kommen.' : 'Frisches Wasser für die Vögel.', heart, 'water'); }
+    go: moving ? 'Hierher versetzen' : 'Hier aufstellen', no: 'Dort ist kein Platz: nicht auf dem Weg und mit etwas Abstand zu Beeten, Bäumen und Schuppen.',
+    done: (p) => { CMD.bath({ x: p.x, z: p.z }); if (!moving) CMD.act('bathfill', 'bath'); toast(moving ? 'Die Wasserschale ist versetzt.' : 'Die Wasserschale steht und ist gefüllt. Im Sommer jeden Tag frisch machen, dann baden die Vögel darin.'); if (isCozy()) figDo({ x: p.x, z: p.z + 0.35 }, 'water', moving ? 'Hier sehen sie die Katze kommen.' : 'Frisches Wasser für die Vögel.', heart, 'water'); }
   } };
   holdTime(); tpBuild(); tpBar();
 };
@@ -7997,7 +7997,7 @@ OBJX.push({
   def: () => {
     const d = today(), full = bathFull(d), fr = bathFrozen(d), done = hasAct('bathfill', 'bath', d);
     return { t: 'Wasserschale', i: fr ? 'Das Wasser ist gefroren. Bei Frost brauchen Vögel trotzdem Wasser: morgens lauwarmes Wasser nachgießen.' : full ? (bathSeason(d) ? 'Frisches Wasser: Amseln, Spatzen und Meisen trinken und baden hier. ' : 'Frisches Wasser. ') + 'Im Sommer jeden Tag wechseln, sonst verbreiten sich Krankheiten unter den Vögeln.' : 'Die Schale ist leer oder das Wasser ist alt. Ausspülen und frisch füllen.',
-      a: [['bfill', done ? 'Heute schon frisch' : 'Ausspülen und frisch füllen', !done], ['bmove', 'Umsetzen', true], ['bdel', 'Wegräumen', true]] };
+      a: [['bfill', done ? 'Heute schon frisch' : 'Ausspülen und frisch füllen', !done], ['bmove', 'Versetzen', true], ['bdel', 'Wegräumen', true]] };
   },
   run: (a) => {
     const b = GARD.bath;
@@ -8608,6 +8608,7 @@ const collAll = () => {
   modal(h);
 };
 ACT.coll = () => (isCozy() ? czColl() : collAll());
+ACT.collAll = () => collAll();
 // Jahreswechsel: Bilanz, Bodenvorrat und Fruchtfolge merken, neues Wetter
 const newYear = (quiet) => {
   const y = st.year, hk = harvestByK(cells, 1, 366), tot = Object.values(hk).reduce((s, v) => s + v, 0);

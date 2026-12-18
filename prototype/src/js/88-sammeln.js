@@ -61,6 +61,7 @@ const collAll = () => {
   modal(h);
 };
 ACT.coll = () => (isCozy() ? czColl() : collAll());
+ACT.collAll = () => collAll();
 // Jahreswechsel: Bilanz, Bodenvorrat und Fruchtfolge merken, neues Wetter
 const newYear = (quiet) => {
   const y = st.year, hk = harvestByK(cells, 1, 366), tot = Object.values(hk).reduce((s, v) => s + v, 0);
