@@ -20,6 +20,8 @@ const SLUG = { S: 1, K: 0.9, E: 0.9, b: 0.8, B: 0.7, Q: 0.7, F: 0.6, C: 0.3, T: 
 // Arbeiten für den Winter, die nur Regentonne und Übergang ins nächste Jahr betreffen (siehe unten)
 const WINTER_ACTS = ['cover', 'empty', 'mend'];
 const NSTART = 75, CELLA = CELL * CELL, TANK1 = 300, ROOF = 9, Y0 = 2026;
+// Sprenkler nässt die Blätter: Krautfäule-Druck (Schwelle 1,7) an Sprenklertagen um 0,45 höher, Ausbreitung 0,012 statt 0,004 am Tag (Größenordnung, noch zu prüfen)
+const SPRKP = 0.45, SPRSEV = 0.012;
 // Fassungsvermögen: eine Tonne, mit dem Ausbau zwei verbundene (GARD.tank2); wird bei jeder Rechnung neu gesetzt
 let TANK = TANK1;
 // Standorte: Breite, Länge, Regen- und Temperaturfaktor gegenüber Ulm (Klimamittel 1991–2020, gerundet)
@@ -270,10 +272,12 @@ const runSim = (o) => {
   let crackD = GARD.crack != null && GARD.crack < y ? 0 : 999, crackNew = null;
   const capAt = (d) => (crackD <= d && !mends.some((m) => m >= crackD && m <= d) ? TANK - 0.6 * TANK1 : TANK); // gerissen hält eine Tonne nur noch 40 %
   let tank = Math.min(160, capAt(NSTART)), tapSum = 0, fromSum = 0, kp = 0, sp = 0;
-  const give = (b, mm) => { let add = 0; b.cells.forEach((c) => { const q = idx.get(c); if (q == null) return; W[q] += mm; add += mm * CELLA; }); const ft = Math.min(tank, add); tank -= ft; fromSum += ft; tapSum += add - ft; };
+  const useTank = !hoseTap(), sprK = waterEff('sprenkler'), dripK = waterEff('tropf'); // mit Wasserhahn nimmt der Schlauch Leitungswasser (46-strom.js)
+  const give = (b, mm) => { let add = 0; b.cells.forEach((c) => { const q = idx.get(c); if (q == null) return; W[q] += mm; add += mm * CELLA; }); const ft = useTank ? Math.min(tank, add) : 0; tank -= ft; fromSum += ft; tapSum += add - ft; };
   const hosts = beds.map((b) => [b.cells.some((c) => c.plan.some((p) => p.k === 'T')), b.cells.some((c) => c.plan.some((p) => p.k === 'P'))]);
   const slugOff = {}, digs = catDigs(), dug = new Set(digs.map((e) => e.k + '|' + e.d)), ddigs = dogDigs(), ddug = new Set(ddigs.map((e) => e.k + '|' + e.d)), tits = titsOn();
   const bix = new Map(beds.map((b, i) => [b, i])), apN = beds.map(() => 0), ldN = beds.map(() => 0.02), apS = beds.map(() => new Float32Array(368)), ldS = beds.map(() => new Float32Array(368));
+  const sprB = beds.map(() => new Uint8Array(368)); // Tage, an denen der Sprenkler im Beet gelaufen ist (Bild: sprTick in 85i-bauen.js)
   const SE = SEAS(); // Jahreszeiten des Standorts (R5)
   let polA = 0;
   for (let d = NSTART; d <= 366; d++) {
@@ -292,18 +296,24 @@ const runSim = (o) => {
     for (let q = 0; q < n; q++) { const rel = pool[q] * 0.045; pool[q] -= rel; N[q] += list[q].b.minr * tf + rel; W[q] += rain; }
     const W2 = W.slice(); for (let q = 0; q < n; q++) { const a = NB1[q], k = a.length; if (!k) continue; let s = 0; for (let t = 0; t < k; t++) s += W2[a[t]]; W[q] += 0.18 * (s / k - W2[q]); }
     (wat[d] || []).forEach((e) => { const b = BEDS.find((x) => x.id === e.b); if (b && beds.includes(b)) give(b, e.mm || 10); });
-    if (twat[d]) { const ft = Math.min(tank, twat[d]); tank -= ft; fromSum += ft; tapSum += twat[d] - ft; }
+    if (twat[d]) { const ft = useTank ? Math.min(tank, twat[d]) : 0; tank -= ft; fromSum += ft; tapSum += twat[d] - ft; }
     // Baumwurzeln ziehen Wasser und etwas Stickstoff aus Feldern in ihrer Reichweite
     for (let q = 0; q < n; q++) { const tr = TRT[q]; for (let u = 0; u < tr.length; u++) { const lf = tr[u][1][d]; if (lf <= 0) continue; W[q] = Math.max(0, W[q] - et0 * 0.3 * tr[u][0] * lf); if (d >= SE.baumNVon && d <= SE.baumNBis) N[q] = Math.max(0, N[q] - 0.012 * tr[u][0] * lf); } }
     // Gießautomatik: der Tropfschlauch (mit Strom) nimmt Wasser nur aus der Tonne und braucht etwa ein Fünftel weniger,
     // weil kaum etwas verdunstet; was die Tonne nicht hergibt, gießt der Regner aus der Leitung (wenn eingeschaltet)
-    const drip = dripOn(d);
-    if (autoWater || drip) beds.forEach((b) => {
+    const drip = dripOn(d), spr = sprOn(d), pumpOk = solarN() > 0 && powOk('pump', d);
+    beds.forEach((b) => { b._spr = 0; });
+    if (autoWater || drip || spr) beds.forEach((b) => {
       const pl = b.cells.filter((c) => phaseOf(c, d)); if (!pl.length) return;
       let m = 0, lo = 1e9; pl.forEach((c) => { const v = W[idx.get(c)]; m += v; lo = Math.min(lo, v); }); m /= pl.length;
       if (!(m < 0.42 * b.wc || lo < 0.3 * b.wc)) return;
       let mm = Math.max(0.1 * b.wc, 0.85 * b.wc - m);
-      if (drip && tank > 0) { const L = mm * b.cells.length * CELLA * 0.78, ft = Math.min(tank, L), f = ft / L; tank -= ft; fromSum += ft; b.cells.forEach((c) => { const q = idx.get(c); if (q != null) W[q] += mm * f; }); mm *= 1 - f; }
+      if (drip && tank > 0) { const L = mm * b.cells.length * CELLA * dripK, ft = Math.min(tank, L), f = ft / L; tank -= ft; fromSum += ft; b.cells.forEach((c) => { const q = idx.get(c); if (q != null) W[q] += mm * f; }); mm *= 1 - f; }
+      // Sprenkler: gießt von oben, nimmt erst Tonnenwasser (mit Pumpe), dann Leitungswasser; mehr Verlust, nasse Blätter (b._spr)
+      if (spr && mm > 0.01) {
+        const L = mm * b.cells.length * CELLA * sprK, tk = useTank && pumpOk ? Math.min(tank, L) : 0, lt = hahnOn() ? L - tk : 0, f = (tk + lt) / L;
+        tank -= tk; fromSum += tk; tapSum += lt; if (f > 0) { b._spr = 1; if (!dry) sprB[bix.get(b)][d] = 1; b.cells.forEach((c) => { const q = idx.get(c); if (q != null) W[q] += mm * f; }); mm *= 1 - f; }
+      }
       if (autoWater && mm > 0.01) give(b, mm);
     });
     // Blattläuse und Nützlinge je Beet: warm und trocken vermehren sich die Läuse, Starkregen spült sie ab; Nützlinge folgen mit Verzug und brauchen Blüten
@@ -320,7 +330,7 @@ const runSim = (o) => {
         apN[bi] = Math.max(0, Math.min(1, A)); ldN[bi] = Math.max(0.005, Math.min(1, L)); apS[bi][d] = apN[bi]; ldS[bi][d] = ldN[bi];
       });
     }
-    beds.forEach((b, bi) => { const lf = leaf[d] && leaf[d].some((e) => e.b === b.id); b._kp = kp * (hosts[bi][0] && hosts[bi][1] ? 1.35 : 1); b._lf = lf; });
+    beds.forEach((b, bi) => { const lf = leaf[d] && leaf[d].some((e) => e.b === b.id); b._kp = kp * (hosts[bi][0] && hosts[bi][1] ? 1.35 : 1) + (b._spr ? SPRKP : 0); b._lf = lf; });
     list.forEach((c, q) => {
       const b = c.b, cap = b.wc, pi = phaseIdx(c, d);
       const mu = c.mulch || gmUntil[b.id] >= d;
@@ -343,7 +353,7 @@ const runSim = (o) => {
         const kpe = b._kp * (k === 'T' && b.roof ? 0.25 : 1);
         const vb = p.vb || 1; // tolerante Sorten: seltener befallen, langsamere Ausbreitung
         if (sev[q] === 0 && (kpe > 1.7 / Math.sqrt(vb) || NB[q].some((r) => sev[r[0]] > 0.15 / vb))) sev[q] = 0.02;
-        if (sev[q] > 0) { sev[q] = Math.min(0.9, sev[q] * (1 + vb * (wet ? (k === 'T' && b.roof ? 0.025 : 0.07) : 0.004))); if (b._lf && k === 'T') sev[q] *= 0.5; }
+        if (sev[q] > 0) { sev[q] = Math.min(0.9, sev[q] * (1 + vb * (wet ? (k === 'T' && b.roof ? 0.025 : 0.07) : b._spr && !(k === 'T' && b.roof) ? SPRSEV : 0.004))); if (b._lf && k === 'T') sev[q] *= 0.5; }
       }
       // Spätfrost: empfindliche Kulturen im Frühjahr, Vlies hält etwa 2,5 Grad ab (5 Nächte)
       if (FROSTK[k] && d < frostSplit() && age0(p, d) >= (EMERGE[k] || 0)) { const tn = WX.tmin[d] + (fleeceOn[b.id] != null && d - fleeceOn[b.id] < 5 ? 2.5 : 0); if (tn < 0) dmg[q] = Math.min(1, dmg[q] + FROSTK[k] * Math.min(1, -tn / 2.5) * (age0(p, d) < 45 ? 1 : 0.4)); }
@@ -388,7 +398,7 @@ const runSim = (o) => {
   });
   if (o.bed == null) {
     for (let d = 0; d < NSTART; d++) { tankA[d] = Math.min(160, capAt(NSTART)); capA[d] = capAt(NSTART); }
-    SIM = { tank: tankA, cap: capA, crack: crackNew, tap: tapA, from: fromA, kp: kpA, sp: spA, nEnd: list.map((c, q) => N[q]), heap: heapSim(), cat: digs, dog: ddigs, pond: pondSim() };
+    SIM = { spr: sprB, tank: tankA, cap: capA, crack: crackNew, tap: tapA, from: fromA, kp: kpA, sp: spA, nEnd: list.map((c, q) => N[q]), heap: heapSim(), cat: digs, dog: ddigs, pond: pondSim() };
   }
   simVer++;
   return yf;

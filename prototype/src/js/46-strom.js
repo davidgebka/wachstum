@@ -72,6 +72,15 @@ const powerSim = () => {
 const powOk = (k, d) => !!(POWER && POWER.n && pwrOf().on[k] && POWER.got[k] && POWER.got[k][Math.max(1, Math.min(366, d))] >= 0.95);
 const fountainOn = (d) => !!GARD.pond && d >= seas('brunnenVon') && d <= seas('brunnenBis') && powOk('fountain', d);
 const dripOn = (d) => d >= seas('tropfVon') && d <= seas('tropfBis') && powOk('drip', d);
+// ---------- Wasserquellen (A4): Faktoren aus dem Paketfeld REG.water, Wasserhahn und Sprenkler ----------
+// Rückfallwerte, wenn ein Paket kein water hat; Begründung der Werte (FAO) steht in 15-region-sued.js.
+const WEFF0 = { kanne: 1, tropf: 0.78, sprenkler: 1.17 };
+const waterEff = (k) => { const g = REG.water && REG.water.geraete && REG.water.geraete.find((x) => x.k === k); return g && g.eff != null ? g.eff : WEFF0[k]; };
+const hahnOn = () => !!(GARD.ups && GARD.ups.hahn);
+// Der Schlauch am Wasserhahn nimmt Leitungswasser und lässt die Tonne in Ruhe; GARD.hose = 'tonne' dreht das um (erst die Tonne leeren)
+const hoseTap = () => hahnOn() && GARD.hose !== 'tonne';
+// Sprenkler läuft, wenn er steht, Saison ist und eine Quelle da ist: der Wasserhahn oder die Tonne mit Pumpe (Strom)
+const sprOn = (d) => !!(GARD.ups && GARD.ups.sprinkler) && d >= seas('tropfVon') && d <= seas('tropfBis') && (hahnOn() || (solarN() > 0 && powOk('pump', d)));
 // Jungpflanzen mit Lampe gezogen: mindestens 80 % der Fensterbanktage mit Strom
 const vorkOk = (p) => {
   if (!PRE[p.k] || !POWER || !POWER.n || !pwrOf().on.vork) return false; const s = p.a - PRE[p.k]; if (s < 1) return false;

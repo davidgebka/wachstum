@@ -60,6 +60,53 @@ REGIONS.sued = {
   amb: [],
   // Sprüche nach Schlüssel (64-sprueche.js): keine Änderungen
   say: {},
+  // ---- Wasserquellen (A4, Etappe 1b): Liste mit Eigenschaften, gelesen von 46-strom.js und 40-simulation.js ----
+  // quellen: woher das Wasser kommt. art: 'regen' (vom Dach, zählt als Regenwasser) oder 'leitung' (Leitungswasser, getrennt gezählt);
+  // kap: Fassungsvermögen in Litern (Liste = Stufen, null = unbegrenzt); foerder: wie es zum Beet kommt ('selbst' = füllt sich oder fließt von
+  // allein, 'keine' = wird nicht zum Gießen genutzt); aufwand: Arbeit in Bautagen (Ausbau, wenn es einen gibt: up = Schlüssel in UPS, 28-schuppen.js).
+  // geraete: womit gegossen wird. foerder: 'hand' (Gießkanne), 'strom' (Pumpe, Tropfschlauch), 'selbst' (am Wasserhahn, braucht keinen Strom);
+  // eff: Wasser, das die Quelle hergeben muss, je Millimeter, der im Beet ankommt, gemessen am Gießen von Hand (= 1).
+  // Die Werte stehen zum Vergleich mit dem Feldwirkungsgrad nach FAO (Irrigation Water Management Training Manual No. 4, 1989):
+  // Oberflächenbewässerung 60 %, Beregnung 75 %, Tropfbewässerung 90 %. Das Modell nahm für den Tropfschlauch schon 0,78 gegenüber der Kanne;
+  // daraus folgt für die Kanne ein Wirkungsgrad von 0,90 × 0,78 = 70 % (zwischen Oberfläche und Beregnung, plausibel für das Gießen von Hand:
+  // etwas Wasser läuft ab oder verdunstet vom Blatt). Für den Gartensprenkler gilt der niedrigere Wert der Oberflächenbewässerung (60 %):
+  // Der Feldwert von 75 % setzt eine gut ausgelegte Beregnungsanlage voraus; ein Gartensprenkler streut auf Wege und Nachbarbeete, verliert in
+  // der Luft und bei Wind Wasser und befeuchtet die Blätter. Faktor also 0,90 × 0,78 / 0,60 = 1,17 (tropf 0,78 < hand 1 < sprenkler 1,17).
+  water: {
+    quellen: [
+      { k: 'tonne', n: 'Regentonne am Schuppendach', art: 'regen', kap: [300, 500], foerder: 'selbst', t: 'Füllt sich über die Dachrinne; Platz für eine zweite Tonne und die große Tonne mit 500 l.' },
+      { k: 'teich', n: 'Teich', art: 'regen', kap: null, foerder: 'keine', t: 'Wasserfläche für Tiere; zum Gießen wird er nicht genutzt.' },
+      { k: 'hahn', n: 'Wasserhahn (Wasseranschluss)', art: 'leitung', kap: null, foerder: 'selbst', up: 'hahn', t: 'Leitungswasser ohne Ende. Der Gartenschlauch hängt daran; Gießen ist nicht mehr an die Tonne gebunden.' }
+    ],
+    geraete: [
+      { k: 'kanne', n: 'Gießkanne', foerder: 'hand', eff: 1, quellen: ['tonne'] },
+      { k: 'pumpe', n: 'Pumpe an der Regentonne', foerder: 'strom', eff: 1, quellen: ['tonne'] },
+      { k: 'schlauch', n: 'Gartenschlauch am Wasserhahn', foerder: 'selbst', eff: 1, quellen: ['hahn'] },
+      { k: 'tropf', n: 'Tropfschlauch', foerder: 'strom', eff: 0.78, quellen: ['tonne'] },
+      { k: 'sprenkler', n: 'Sprenkler', foerder: 'strom', eff: 1.17, quellen: ['tonne', 'hahn'], blatt: true }
+    ]
+  },
+  // ---- Pause (A5, Etappe 1b): Vesper. Mechanik in 64-figur.js und 91-leben.js (rast), Inhalt hier ----
+  // essen und trinken: Schlüssel der Bilder (RASTDRAW in 91-leben.js); orte: Pausenplätze in Reihenfolge der Vorliebe ('werkbank' nur mit
+  // gebauter Werkbank), 'bank' und 'stuhl' sind Platzhalter für A3 und werden erst von einem Deko-Katalog belegt; schatten: bei Hitze
+  // ab dieser Höchsttemperatur lieber Platz im Schatten; dauer: Sekunden Echtzeit am Werktag, am Wochenende oder bei Regen unter dem
+  // Dach (Schuppen, Werkbank, Dachüberstand) die zweite Zahl; sprueche: Satz-Liste (Schlüssel rast in 64-sprueche.js).
+  pause: {
+    n: 'Vesper', kopf: 'Pause machen', ort: ['werkbank', 'schwelle', 'rasenrand', 'mauer', 'bank', 'stuhl'], schatten: 25, dauer: [26, 48],
+    essen: ['brot', 'radi', 'brezel', 'speck', 'kaese'], trinken: ['most', 'apfelsaft'],
+    sprueche: [
+      'Zeit für ein Vesper, ha jo.',
+      'Brot, Käs und Most, mehr brauchts nicht.',
+      'Ein Radi, ein Stück Speck, so lässt sich\'s leben.',
+      'Ich setz mich kurz hin und schau den Pflanzen beim Wachsen zu.',
+      'Die Brezel ist noch warm. Das passt.',
+      'Erst hocke, dann schaffe.',
+      'Ein Schluck Apfelsaft, dann geht\'s weiter.',
+      'So ein Vesper schmeckt im Garten am besten.',
+      'Pause muss sein, die Beete laufen nicht davon.',
+      'Mei, ist das schön hier. Jetzt erst mal Brotzeit.'
+    ]
+  },
   birds: [
     { k: 'spatz', n: 'Haussperling', p: regYr(0.7, 0.8), wo: 'boden', fh: 1, pt: 1, t: 'Der Haussperling lebt gesellig in Gruppen und nistet unter Dachziegeln. Er badet gern im Staub.' },
     { k: 'amsel', n: 'Amsel', ro: ['wurm', 'beere'], pl: 'Amseln', p: regYr(0.95, 0.9), wo: 'boden', pt: 1, t: 'Die Amsel sucht im Rasen nach Würmern und Larven. Nach Regen kommen die Regenwürmer hoch, da lohnt sich das Suchen.' },

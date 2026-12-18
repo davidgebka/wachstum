@@ -33,6 +33,7 @@ const shedKitDialog = () => {
     if (tab === 'ausbau') h = upsHtml();
     box.innerHTML = h; el.querySelector('#kitInfo').textContent = info(); plan(el);
     box.querySelectorAll('[data-up]').forEach((b) => { b.onclick = () => { const k = b.dataset.up, on = !(GARD.ups || {})[k]; CMD.build({ k: 'up', up: k, on, steps: on ? UPS[k].steps : [['any', 1, 'Abbauen']] }); opts(el); }; });
+    box.querySelectorAll('[data-hose]').forEach((b) => { b.onclick = () => { CMD.hose(b.dataset.hose); opts(el); }; });
     box.querySelectorAll('[data-k]').forEach((b) => { b.onclick = () => { const k = b.dataset.k; kit[k] = k === 'solar' ? +b.dataset.v : b.dataset.v; kit = sanKit(kit); apply(el); }; });
     box.querySelectorAll('[data-c]').forEach((b) => { b.onclick = () => { kit.col[b.dataset.c] = b.dataset.v || null; kit = sanKit(kit); apply(el); }; });
   };
@@ -40,7 +41,8 @@ const shedKitDialog = () => {
   // Ausbau: je Stufe ein Knopf; es läuft immer nur eine Baustelle
   const upsHtml = () => { const U = GARD.ups || {}, B = GARD.build;
     return Object.entries(UPS).map(([k, X]) => { const busy = B && B.k === 'up' && B.up === k, n = buildDays(X.steps);
-      return '<div class="upRow"><div><b>' + X.n + '</b>' + (U[k] ? ' <small>vorhanden</small>' : '') + '<span>' + X.t + '</span></div><button class="btn" data-up="' + k + '"' + (B ? ' disabled' : '') + '>' + (busy ? 'im Bau' : U[k] ? 'Abbauen' : 'Bauen, ' + n + (n === 1 ? ' Tag' : ' Tage')) + '</button></div>'; }).join(''); };
+      return '<div class="upRow"><div><b>' + X.n + '</b>' + (U[k] ? ' <small>vorhanden</small>' : '') + '<span>' + X.t + '</span></div><button class="btn" data-up="' + k + '"' + (B ? ' disabled' : '') + '>' + (busy ? 'im Bau' : U[k] ? 'Abbauen' : 'Bauen, ' + n + (n === 1 ? ' Tag' : ' Tage')) + '</button></div>'
+        + (k === 'hahn' && U.hahn ? '<div class="upRow"><div><b>Schlauch am Wasserhahn</b><span>' + (hoseTap() ? 'Gießen mit dem Schlauch nimmt Leitungswasser; die Tonne bleibt voll für trockene Wochen.' : 'Erst die Tonne leeren, dann Leitungswasser.') + '</span></div><button class="btn ghost" data-hose="' + (hoseTap() ? 'tonne' : 'hahn') + '">' + (hoseTap() ? 'Erst Tonne' : 'Nur Leitung') + '</button></div>' : ''); }).join(''); };
   // Plan und Baustelle: was zu tun ist, wann es fertig wäre
   const plan = (el) => {
     const box = el.querySelector('#kitPlan'), B = GARD.build, steps = kitSteps(kitOf(), kit), same = B && B.k === 'kit' && JSON.stringify(B.kit) === JSON.stringify(kit);

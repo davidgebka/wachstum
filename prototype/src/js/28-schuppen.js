@@ -46,7 +46,7 @@ const solarMax = (k) => (({ klein: 2, mittel: 3, gross: 4 })[(k && k.size) || 'm
 // Verbraucher: Bedarf in kWh am Tag, aufgeteilt in Tag und Abend
 const CONS = {
   vork: { n: 'Heizmatte und Pflanzenlampe', t: 'Für die Vorkultur auf der Fensterbank: 20 W Heizmatte mit Thermostat und 30 W Pflanzenlampe, 14 Stunden am Tag, zusammen etwa 0,7 kWh. Die Jungpflanzen wachsen kräftig und gedrungen statt lang und blass; kräftige Jungpflanzen überstehen Schneckenfraß nach dem Auspflanzen besser.' },
-  pump: { n: 'Pumpe an der Regentonne', t: 'Gießen mit dem Schlauch statt mit der Kanne. Gleiche Wassermenge aus der Tonne, nur bequemer.' },
+  pump: { n: 'Pumpe an der Regentonne', t: 'Gießen mit dem Schlauch statt mit der Kanne. Gleiche Wassermenge aus der Tonne, nur bequemer. Auch der Sprenkler braucht sie, wenn er nicht am Wasserhahn hängt.' },
   drip: { n: 'Tropfschlauch', t: 'Gießt durstige Beete von selbst aus der Tonne, solange Wasser und Strom da sind. Weil weniger verdunstet, reicht etwa ein Fünftel weniger Wasser als von oben gegossen.' },
   fountain: { n: 'Springbrunnen im Teich', t: 'Bewegtes Wasser nimmt mehr Sauerstoff auf: weniger Algen an heißen Tagen, und Mücken legen kaum Eier hinein.' },
   lights: { n: 'Lichterkette', t: 'Leuchtet in der Dämmerung. Licht lockt Nachtfalter an, Fledermäuse jagen dann am Licht. Warmweiß lockt deutlich weniger Insekten an als kaltweiß oder bunt; eine Zeitschaltuhr schont die Nachtfalter.' },
@@ -62,7 +62,8 @@ const sanPower = (o) => {
 };
 
 // ---------- Ausbau und Bauen (Roadmap Phase 6.4) ----------
-// GARD.ups = { bench, tools, tank500 }: Werkbank, Werkzeugwand, große Tonne (500 statt 300 l).
+// GARD.ups = { bench, tools, tank500, hahn, sprinkler }: Werkbank, Werkzeugwand, große Tonne (500 statt 300 l), Wasserhahn, Sprenkler.
+// GARD.hose = 'tonne': mit Wasserhahn trotzdem erst die Tonne leeren (sonst nimmt der Schlauch das Leitungswasser).
 // GARD.build = { k: 'kit' | 'up', kit, up, on, y, d, steps: [[Regel, Arbeitstage, Name]] }: immer nur eine Baustelle.
 // Regeln: 'frost' (Fundament und Mauern: nicht bei Frost), 'dry' (Dach, Module, Streichen: nicht bei Regen), 'any'.
 // Die Figur schafft einen Arbeitstag am Tag; mit Werkzeugwand ein Viertel mehr, mit Werkbank und Licht im Schuppen
@@ -70,6 +71,8 @@ const sanPower = (o) => {
 const UPS = {
   bench: { n: 'Werkbank', t: 'Eine Werkbank unter dem Dachüberstand. Hier entstehen Vogelscheuche und Nistkasten; mit Licht im Schuppen geht es abends weiter (Bauen schneller).', steps: [['any', 2, 'Werkbank']] },
   tools: { n: 'Werkzeugwand', t: 'Jedes Werkzeug hat seinen Platz: Die Figur arbeitet beim Bauen ein Viertel schneller.', steps: [['any', 1, 'Werkzeugwand']] },
+  hahn: { n: 'Wasserhahn (Wasseranschluss)', t: 'Ein Hahn an der Schuppenwand mit Leitungswasser ohne Ende. Der Gartenschlauch hängt daran: Gießen ist nicht mehr an die Tonne gebunden. Leitungswasser wird getrennt vom Regenwasser gezählt.', steps: [['frost', 1, 'Leitung legen'], ['any', 1, 'Hahn anschließen']] },
+  sprinkler: { n: 'Sprenkler', t: 'Gießt durstige Beete von selbst von oben, am Wasserhahn oder aus der Tonne (mit Pumpe und Strom). Er verliert durch Verdunstung und Wind mehr Wasser als die Kanne und der Tropfschlauch und macht die Blätter nass: Die Krautfäule bei Tomate und Kartoffel kommt an Sprenklertagen etwas leichter.', steps: [['any', 1, 'Sprenkler aufstellen']] },
   tank500: { n: 'Große Regentonne (500 l)', t: 'Mehr Vorrat für trockene Wochen. Sie füllt sich aber nur so schnell, wie das Dach Regen liefert.', steps: [['any', 1, 'Tonne tauschen']] }
 };
 const BRULE = { frost: 'nicht bei Frost', dry: 'nicht bei Regen', any: '' };
