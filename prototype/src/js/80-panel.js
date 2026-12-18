@@ -40,7 +40,7 @@ const updTitle = () => {
 };
 $('#backG').onclick = () => goGarden();
 // Esc: erst Samentüten oder Samentüte weglegen, dann zurück zum Garten
-addEventListener('keydown', (e) => { if (e.key !== 'Escape' || dlg.open || tourI >= 0 || /INPUT|SELECT|TEXTAREA/.test((document.activeElement || {}).tagName)) return; if (treePlace) treePlaceEnd(); else if (czPick) { czPick = false; renderPanel(); } else if (st.brush) { st.brush = null; updBrushBar(); renderPanel(); } else if (st.lvl !== 'garden' || treeSel()) goGarden(); });
+addEventListener('keydown', (e) => { if (e.key !== 'Escape' || dlg.open || tourI >= 0 || /INPUT|SELECT|TEXTAREA/.test((document.activeElement || {}).tagName)) return; if (objAt) objClose(); else if (treePlace) treePlaceEnd(); else if (czPick) { czPick = false; renderPanel(); } else if (st.brush) { st.brush = null; updBrushBar(); renderPanel(); } else if (st.lvl !== 'garden' || treeSel()) goGarden(); });
 $('#crumbs').addEventListener('click', (e) => { const g = e.target.closest('button'); if (!g) return; if (g.dataset.go === 'garden') goGarden(); else focusBed(st.bed); });
 const updDate = () => {
   const d = Math.floor(st.day), [dd, m] = dm(d), b = BEDS[st.bed];
@@ -245,8 +245,8 @@ const actionsBox = (b, d) => {
   const fa = frostAhead(b, d);
   if (fa || fleeceOnAt(b, d)) h += actRow('Vlies auflegen', (fa ? 'Frost bis ' + fa[1].toFixed(0).replace('-', '−') + ' °C in der Nacht zum ' + fmt(fa[0]) + ' erwartet. ' : 'Liegt gerade. ') + 'Vlies hält etwa 2,5 Grad ab und bleibt fünf Nächte liegen.' + ok('belegt'), 'fleece', fleeceOnAt(b, d) ? 'Liegt' : 'Auflegen', '#6f8aa0');
   { const sa = stormAhead(b, d); if (sa || tieOnAt(b, d)) h += actRow('Anbinden', (sa ? 'Sturm am ' + fmt(sa) + ' angesagt. ' : 'Ist angebunden. ') + 'Mit Schnur an Stäben festgebunden, brechen Tomaten, Bohnen und Gurken viel seltener.' + ok('plausibel'), 'tie', tieOnAt(b, d) ? 'Angebunden' : 'Anbinden', '#6f8aa0', tieOnAt(b, d)); }
-  h += actRow('Kompost geben', 'etwa 3 l/m² (' + Math.round(3 * b.w * b.d) + ' l vom Haufen, dort ' + (SIM.heap ? Math.round(SIM.heap.mat[dI(d)]) : 0) + ' l reif), in zwei Monaten werden rund 60 kg N/ha pflanzenverfügbar.', 'comp', 'Kompost');
-  h += actRow('Gießen', '10 l/m², für dieses Beet ' + lit + ' l. ' + (hoseTap() ? 'Der Schlauch hängt am Wasserhahn: Leitungswasser.' : 'Erst aus der Regentonne, dann Leitungswasser.'), 'water', 'Gießen', '#3f7fae');
+  h += actRow('Kompost geben', 'etwa 3 l/m² (' + Math.round(3 * b.w * b.d) + ' l vom Haufen, dort ' + (SIM.heap ? Math.round(SIM.heap.mat[dI(d)]) : 0) + ' l reif), in zwei Monaten werden rund 60 kg N/ha pflanzenverfügbar.', 'comp', hasAct('comp', b.id, d) ? 'Kompost liegt' : heapLeft(d) < compNeed(b) ? 'Haufen ist leer' : 'Kompost', null, hasAct('comp', b.id, d));
+  h += actRow('Gießen', '10 l/m², für dieses Beet ' + lit + ' l. ' + (hoseTap() ? 'Der Schlauch hängt am Wasserhahn: Leitungswasser.' : 'Erst aus der Regentonne, dann Leitungswasser.'), 'water', hasAct('water', b.id, d) ? 'Gegossen' : 'Gießen', '#3f7fae', hasAct('water', b.id, d));
   if (hasT) h += actRow('Regendach über den Tomaten', 'hält die Blätter trocken, Krautfäule bricht viel seltener aus.' + ok('belegt'), 'roof', b.roof ? 'Dach steht' : 'Aufstellen', null, b.roof);
   if (sick) h += actRow('Kranke Blätter entfernen', 'bremst die Ausbreitung der Krautfäule, heilt aber nicht.' + ok('plausibel'), 'leaf', 'Entfernen', '#8a6a3c');
   h += actRow('Schneckenkragen', 'Ringe aus Kunststoff um Jungpflanzen, schützen etwa vier Fünftel.' + ok('plausibel'), 'collar', b.collar ? 'Liegen' : 'Setzen', null, b.collar);
@@ -337,9 +337,16 @@ const ACT = {
   }
 };
 const addAct = (t) => CMD.act(t, cells[st.sel].b.id);
+// Gießen und Kompost in der Planung: dieselben Regeln und Meldungen wie in Gärtnern (toolUse, czAct)
+const careAct = (t) => {
+  const b = cells[st.sel].b, d = today();
+  if (hasAct(t, b.id, d)) { toast(t === 'water' ? 'Beet ' + b.id + ' ist heute schon gegossen.' : 'In Beet ' + b.id + ' liegt schon frischer Kompost.'); return; }
+  if (t === 'comp' && heapLeft(d) < compNeed(b)) { toast('Der Komposthaufen ist leer.'); return; }
+  addAct(t); toast(t === 'water' ? 'Beet ' + b.id + ' gegossen.' : 'Kompost auf Beet ' + b.id + ' gegeben.');
+};
 ACT.tank2 = () => CMD.tank2();
 ACT.taskDone = (el) => CMD.task(el.dataset.k, el.dataset.t, el.dataset.b, el.dataset.a, el.dataset.tr || undefined);
-ACT.nextYear = () => newYear(); ACT.fleece = () => addAct('fleece'); ACT.tie = () => addAct('tie'); ACT.comp = () => addAct('comp'); ACT.water = () => addAct('water'); ACT.leaf = () => addAct('leaf'); ACT.slug = () => addAct('slug'); ACT.spray = () => addAct('spray'); ACT.poop = () => addAct('poop'); ACT.sound = toggleSound; ACT.turnheap = () => { CMD.turnHeap(); toast('Kompost umgesetzt: rottet dieses Jahr schneller'); };
+ACT.nextYear = () => newYear(); ACT.fleece = () => addAct('fleece'); ACT.tie = () => addAct('tie'); ACT.comp = () => careAct('comp'); ACT.water = () => careAct('water'); ACT.leaf = () => addAct('leaf'); ACT.slug = () => addAct('slug'); ACT.spray = () => addAct('spray'); ACT.poop = () => addAct('poop'); ACT.sound = toggleSound; ACT.turnheap = () => { CMD.turnHeap(); toast('Kompost umgesetzt: rottet dieses Jahr schneller'); };
 const resim = () => { runSim(); refresh(true); scheduleThumbs(); save(); };
 $('#secPlant').addEventListener('change', (e) => { const el = e.target.closest('select[data-act]'); if (el && ACT[el.dataset.act]) ACT[el.dataset.act](el); });
 $('#seedSheet').addEventListener('click', (e) => { const el = e.target.closest('[data-act]'); if (!el || el.disabled) return; const f = ACT[el.dataset.act]; if (f) f(el); });

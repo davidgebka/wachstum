@@ -49,6 +49,6 @@ OBJX.push({
   run: (a) => {
     if (a === 'smove') { objClose(); scarePlaceStart(); return; }
     if (a === 'sdress') { const s = GARD.scare; CMD.scareDress(((s.coat || 0) + 1) % SCOAT.length, ((s.hat || 0) + (s.coat % 2 ? 1 : 0)) % SHAT.length); return; }
-    if (a === 'sdown') { objClose(); CMD.scare(null); toast('Die Vogelscheuche ist abgebaut.'); }
+    if (a === 'sdown') { objClose(); pushUndo(); CMD.scare(null); undoToast('Die Vogelscheuche ist abgebaut.'); }
   }
 });

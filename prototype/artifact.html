@@ -5021,9 +5021,10 @@ const birdLine = (B) => (!REGULAR.includes(B.k) ? (birdOf(B.k) || {}).t || '' : 
   : titsOn() && st.day >= seas('brutVon') && st.day <= seas('brutBis') ? 'Eine ' + roleName('laus') + ' füttert ihre Jungen im Nistkasten, viele hundert Mal am Tag, auch mit Blattläusen und Raupen.' : 'Eine ' + roleName('laus') + '. Mit einem Nistkasten bleibt sie zum Brüten.');
 const tapList = () => {
   const o = [], d = Math.floor(st.day), dd = dI(d);
-  if (CAT.m.visible) o.push([CAT.m, 0.2, 0.28, () => { objOpen('cat', CAT.m); return ''; }]);
-  if (DOG.m.visible) o.push([DOG.m, 0.18, 0.32, () => { objOpen('dog', DOG.m); return ''; }]);
-  PCAT.forEach((P, i) => { if (P.m.visible) o.push([P.m, 0.18, 0.28, () => { objOpen('pcat' + i, P.m); return ''; }]); });
+  const gl = st.lvl === 'garden'; // Tiermenüs nur in der Gartenansicht (sonst schließt sie das nächste Bild wieder)
+  if (gl && CAT.m.visible) o.push([CAT.m, 0.2, 0.28, () => { objOpen('cat', CAT.m); return ''; }]);
+  if (gl && DOG.m.visible) o.push([DOG.m, 0.18, 0.32, () => { objOpen('dog', DOG.m); return ''; }]);
+  PCAT.forEach((P, i) => { if (gl && P.m.visible) o.push([P.m, 0.18, 0.28, () => { objOpen('pcat' + i, P.m); return ''; }]); });
   if (hog.visible) o.push([hog, 0.08, 0.22, () => { hogBall = performance.now() + 3500; return fauna('schnecke').t; }]);
   BIRDS.forEach((B) => { if (B.m.visible) o.push([B.m, 0.06, Math.max(0.12, BIRD[B.k].w * 0.6), () => sawBird(B.k, birdLine(B))]); });
   SWAL.forEach((S) => { if (S.m.visible) o.push([S.m, 0.05, 0.14, () => sawBird(S.k, S.k !== 'rauchschw' ? birdOf(S.k).t : swalLow(dd) ? 'Schwalben fliegen tief: Morgen regnet es. Die Insekten, die sie jagen, fliegen vor Regen niedrig.' : 'Schwalben jagen hoch oben Mücken. Das Wetter bleibt schön.')]); });
@@ -5763,7 +5764,7 @@ const updTitle = () => {
 };
 $('#backG').onclick = () => goGarden();
 // Esc: erst Samentüten oder Samentüte weglegen, dann zurück zum Garten
-addEventListener('keydown', (e) => { if (e.key !== 'Escape' || dlg.open || tourI >= 0 || /INPUT|SELECT|TEXTAREA/.test((document.activeElement || {}).tagName)) return; if (treePlace) treePlaceEnd(); else if (czPick) { czPick = false; renderPanel(); } else if (st.brush) { st.brush = null; updBrushBar(); renderPanel(); } else if (st.lvl !== 'garden' || treeSel()) goGarden(); });
+addEventListener('keydown', (e) => { if (e.key !== 'Escape' || dlg.open || tourI >= 0 || /INPUT|SELECT|TEXTAREA/.test((document.activeElement || {}).tagName)) return; if (objAt) objClose(); else if (treePlace) treePlaceEnd(); else if (czPick) { czPick = false; renderPanel(); } else if (st.brush) { st.brush = null; updBrushBar(); renderPanel(); } else if (st.lvl !== 'garden' || treeSel()) goGarden(); });
 $('#crumbs').addEventListener('click', (e) => { const g = e.target.closest('button'); if (!g) return; if (g.dataset.go === 'garden') goGarden(); else focusBed(st.bed); });
 const updDate = () => {
   const d = Math.floor(st.day), [dd, m] = dm(d), b = BEDS[st.bed];
@@ -5968,8 +5969,8 @@ const actionsBox = (b, d) => {
   const fa = frostAhead(b, d);
   if (fa || fleeceOnAt(b, d)) h += actRow('Vlies auflegen', (fa ? 'Frost bis ' + fa[1].toFixed(0).replace('-', '−') + ' °C in der Nacht zum ' + fmt(fa[0]) + ' erwartet. ' : 'Liegt gerade. ') + 'Vlies hält etwa 2,5 Grad ab und bleibt fünf Nächte liegen.' + ok('belegt'), 'fleece', fleeceOnAt(b, d) ? 'Liegt' : 'Auflegen', '#6f8aa0');
   { const sa = stormAhead(b, d); if (sa || tieOnAt(b, d)) h += actRow('Anbinden', (sa ? 'Sturm am ' + fmt(sa) + ' angesagt. ' : 'Ist angebunden. ') + 'Mit Schnur an Stäben festgebunden, brechen Tomaten, Bohnen und Gurken viel seltener.' + ok('plausibel'), 'tie', tieOnAt(b, d) ? 'Angebunden' : 'Anbinden', '#6f8aa0', tieOnAt(b, d)); }
-  h += actRow('Kompost geben', 'etwa 3 l/m² (' + Math.round(3 * b.w * b.d) + ' l vom Haufen, dort ' + (SIM.heap ? Math.round(SIM.heap.mat[dI(d)]) : 0) + ' l reif), in zwei Monaten werden rund 60 kg N/ha pflanzenverfügbar.', 'comp', 'Kompost');
-  h += actRow('Gießen', '10 l/m², für dieses Beet ' + lit + ' l. ' + (hoseTap() ? 'Der Schlauch hängt am Wasserhahn: Leitungswasser.' : 'Erst aus der Regentonne, dann Leitungswasser.'), 'water', 'Gießen', '#3f7fae');
+  h += actRow('Kompost geben', 'etwa 3 l/m² (' + Math.round(3 * b.w * b.d) + ' l vom Haufen, dort ' + (SIM.heap ? Math.round(SIM.heap.mat[dI(d)]) : 0) + ' l reif), in zwei Monaten werden rund 60 kg N/ha pflanzenverfügbar.', 'comp', hasAct('comp', b.id, d) ? 'Kompost liegt' : heapLeft(d) < compNeed(b) ? 'Haufen ist leer' : 'Kompost', null, hasAct('comp', b.id, d));
+  h += actRow('Gießen', '10 l/m², für dieses Beet ' + lit + ' l. ' + (hoseTap() ? 'Der Schlauch hängt am Wasserhahn: Leitungswasser.' : 'Erst aus der Regentonne, dann Leitungswasser.'), 'water', hasAct('water', b.id, d) ? 'Gegossen' : 'Gießen', '#3f7fae', hasAct('water', b.id, d));
   if (hasT) h += actRow('Regendach über den Tomaten', 'hält die Blätter trocken, Krautfäule bricht viel seltener aus.' + ok('belegt'), 'roof', b.roof ? 'Dach steht' : 'Aufstellen', null, b.roof);
   if (sick) h += actRow('Kranke Blätter entfernen', 'bremst die Ausbreitung der Krautfäule, heilt aber nicht.' + ok('plausibel'), 'leaf', 'Entfernen', '#8a6a3c');
   h += actRow('Schneckenkragen', 'Ringe aus Kunststoff um Jungpflanzen, schützen etwa vier Fünftel.' + ok('plausibel'), 'collar', b.collar ? 'Liegen' : 'Setzen', null, b.collar);
@@ -6060,9 +6061,16 @@ const ACT = {
   }
 };
 const addAct = (t) => CMD.act(t, cells[st.sel].b.id);
+// Gießen und Kompost in der Planung: dieselben Regeln und Meldungen wie in Gärtnern (toolUse, czAct)
+const careAct = (t) => {
+  const b = cells[st.sel].b, d = today();
+  if (hasAct(t, b.id, d)) { toast(t === 'water' ? 'Beet ' + b.id + ' ist heute schon gegossen.' : 'In Beet ' + b.id + ' liegt schon frischer Kompost.'); return; }
+  if (t === 'comp' && heapLeft(d) < compNeed(b)) { toast('Der Komposthaufen ist leer.'); return; }
+  addAct(t); toast(t === 'water' ? 'Beet ' + b.id + ' gegossen.' : 'Kompost auf Beet ' + b.id + ' gegeben.');
+};
 ACT.tank2 = () => CMD.tank2();
 ACT.taskDone = (el) => CMD.task(el.dataset.k, el.dataset.t, el.dataset.b, el.dataset.a, el.dataset.tr || undefined);
-ACT.nextYear = () => newYear(); ACT.fleece = () => addAct('fleece'); ACT.tie = () => addAct('tie'); ACT.comp = () => addAct('comp'); ACT.water = () => addAct('water'); ACT.leaf = () => addAct('leaf'); ACT.slug = () => addAct('slug'); ACT.spray = () => addAct('spray'); ACT.poop = () => addAct('poop'); ACT.sound = toggleSound; ACT.turnheap = () => { CMD.turnHeap(); toast('Kompost umgesetzt: rottet dieses Jahr schneller'); };
+ACT.nextYear = () => newYear(); ACT.fleece = () => addAct('fleece'); ACT.tie = () => addAct('tie'); ACT.comp = () => careAct('comp'); ACT.water = () => careAct('water'); ACT.leaf = () => addAct('leaf'); ACT.slug = () => addAct('slug'); ACT.spray = () => addAct('spray'); ACT.poop = () => addAct('poop'); ACT.sound = toggleSound; ACT.turnheap = () => { CMD.turnHeap(); toast('Kompost umgesetzt: rottet dieses Jahr schneller'); };
 const resim = () => { runSim(); refresh(true); scheduleThumbs(); save(); };
 $('#secPlant').addEventListener('change', (e) => { const el = e.target.closest('select[data-act]'); if (el && ACT[el.dataset.act]) ACT[el.dataset.act](el); });
 $('#seedSheet').addEventListener('click', (e) => { const el = e.target.closest('[data-act]'); if (!el || el.disabled) return; const f = ACT[el.dataset.act]; if (f) f(el); });
@@ -6104,7 +6112,7 @@ const selectTree = (id) => {
   if (isCozy()) walkTo(treeSpot(t).x, treeSpot(t).z, { x: t.x, z: t.z });
   drawWheel(); updWheel(); refresh(true);
 };
-ACT.tree = (el) => selectTree(el.dataset.tr);
+ACT.tree = (el) => { objClose(); selectTree(el.dataset.tr); };
 // Entwicklungsstand am Tag, aus derselben Rechnung wie Ertrag und Bild
 const treeStage = (t, d) => {
   const r = TSIM[t.id]; if (!r) return '';
@@ -7634,7 +7642,7 @@ OBJX.push({
   run: (a) => {
     if (a === 'smove') { objClose(); scarePlaceStart(); return; }
     if (a === 'sdress') { const s = GARD.scare; CMD.scareDress(((s.coat || 0) + 1) % SCOAT.length, ((s.hat || 0) + (s.coat % 2 ? 1 : 0)) % SHAT.length); return; }
-    if (a === 'sdown') { objClose(); CMD.scare(null); toast('Die Vogelscheuche ist abgebaut.'); }
+    if (a === 'sdown') { objClose(); pushUndo(); CMD.scare(null); undoToast('Die Vogelscheuche ist abgebaut.'); }
   }
 });
 // ---------- Katzen und Hund antippen: kleines Menü am Tier (wie Kompost und Tonne, 85b-objekte.js) ----------
@@ -7806,7 +7814,7 @@ const pondDialog = () => {
     (el) => { draw(el); el.querySelector('[data-x=pondGo]').onclick = () => { dlgClose = null; dlg.close(); pondPlaceStart(size, kind); }; });
 };
 ACT.pondNew = () => pondDialog();
-ACT.pondDel = () => { CMD.pond(null); toast('Der Teich ist zugeschüttet.'); };
+ACT.pondDel = () => { pushUndo(); CMD.pond(null); undoToast('Der Teich ist zugeschüttet.'); };
 OBJRUN.pondNew = () => pondDialog();
 // ---------- Menü am Teich ----------
 const pondWord = (d) => {
@@ -7827,7 +7835,7 @@ OBJX.push({
     if (a === 'pfeed') { CMD.act('fishfeed', 'pond'); const fx = p.x + 0.1, fz = p.z + pondWD()[1] * 0.25; POND3.feedAt = [fx - p.x, fz - p.z]; POND3.feedT = performance.now() + 6000; for (let k = 0; k < 3; k++) setTimeout(() => GARD.pond && pondRipple(fx + (Math.random() - 0.5) * 0.15, fz + (Math.random() - 0.5) * 0.1), 300 * k); if (isCozy()) figDo({ x: fx, z: p.z + pondWD()[1] / 2 + 0.35 }, 'kneel', 'Eine kleine Prise reicht.', heartSm); return; }
     if (a === 'pkind') { objClose(); const k = p.kind === 'fisch' ? 'natur' : 'fisch'; CMD.pondKind(k); toast(k === 'natur' ? 'Die Fische sind umgesiedelt. Im nächsten Frühjahr kommen Frösche und Molche.' : 'Fünf Goldfische sind eingesetzt. Frösche laichen hier jetzt kaum noch.'); return; }
     if (a === 'pmove') { objClose(); pondPlaceStart(p.size, p.kind); return; }
-    if (a === 'pdel') { objClose(); CMD.pond(null); toast('Der Teich ist zugeschüttet.'); }
+    if (a === 'pdel') { objClose(); pushUndo(); CMD.pond(null); undoToast('Der Teich ist zugeschüttet.'); }
   }
 });
 // ---------- Hecke und Wasserschale (Roadmap Phase 6.1): Bild, Anlegen, Menüs ----------
@@ -7957,7 +7965,7 @@ const hedgeWord = (H, d) => {
   run: (a) => {
     const H = hedgeOf(s); if (!H) return;
     if (a === 'hcut') { CMD.act('hedgecut', 'h' + s); hedgeK = ''; const g = hedgeSeg(s); toast(H.k === 'wild' ? 'Ausgelichtet: Die ältesten Triebe sind raus, die Hecke bleibt dicht.' : 'Formschnitt: Die Hecke ist wieder auf ' + m1(HEDGE[H.k].cut) + ' m.'); if (isCozy()) figDo({ x: Math.max(-GARD.lawn.w / 2 + 0.4, Math.min(GARD.lawn.w / 2 - 0.4, (g.ax + g.bx) / 2)), z: Math.max(-0.2 - GARD.lawn.d / 2 + 0.4, Math.min(-0.2 + GARD.lawn.d / 2 - 0.4, (g.az + g.bz) / 2)) }, 'reach', 'Schön gerade.', heartSm); return; }
-    if (a === 'hdel') { objClose(); CMD.hedge(s, null); hedgeK = ''; toast('Die Hecke ist gerodet.'); }
+    if (a === 'hdel') { objClose(); pushUndo(); CMD.hedge(s, null); hedgeK = ''; undoToast('Die Hecke ist gerodet.'); }
   }
 }));
 // ---------- Wasserschale aufstellen ----------
@@ -7991,7 +7999,7 @@ OBJX.push({
     const b = GARD.bath;
     if (a === 'bfill') { CMD.act('bathfill', 'bath'); if (isCozy()) figDo({ x: b.x, z: b.z + 0.35 }, 'water', 'Frisches Wasser.', heartSm, 'water'); return; }
     if (a === 'bmove') { objClose(); bathPlaceStart(); return; }
-    if (a === 'bdel') { objClose(); CMD.bath(null); toast('Die Wasserschale ist weggeräumt.'); }
+    if (a === 'bdel') { objClose(); pushUndo(); CMD.bath(null); undoToast('Die Wasserschale ist weggeräumt.'); }
   }
 });
 // ---------- Schuppen-Baukasten (Roadmap Phase 6.3): Dialog mit Vorschau ----------
@@ -8536,7 +8544,7 @@ ACT.shop = () => {
 // ---------- Dialoge, Ziele, Samentüten, Jahreswechsel ----------
 const dlg = $('#dlg');
 let dlgClose = null;
-const modal = (html, bind, onClose) => { dlg.classList.remove('wide'); $('#dlgIn').innerHTML = html + '<button class="btn" data-x="close" style="margin-top:4px">Schließen</button>'; dlgClose = onClose || null; if (bind) bind($('#dlgIn')); if (!dlg.open) dlg.showModal(); };
+const modal = (html, bind, onClose) => { dlg.classList.remove('wide'); $('#dlgIn').innerHTML = html + '<button class="btn" data-x="close" style="margin-top:4px">Schließen</button>'; dlgClose = onClose || null; if (bind) bind($('#dlgIn')); if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; $('#dlgIn').scrollTop = 0; };
 dlg.addEventListener('click', (e) => { if (e.target === dlg || (e.target.closest && e.target.closest('[data-x="close"]'))) dlg.close(); });
 dlg.addEventListener('close', () => { if (dlgClose) { const f = dlgClose; dlgClose = null; f(); } });
 // kleine Meldung unten

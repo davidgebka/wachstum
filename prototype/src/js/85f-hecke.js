@@ -125,7 +125,7 @@ const hedgeWord = (H, d) => {
   run: (a) => {
     const H = hedgeOf(s); if (!H) return;
     if (a === 'hcut') { CMD.act('hedgecut', 'h' + s); hedgeK = ''; const g = hedgeSeg(s); toast(H.k === 'wild' ? 'Ausgelichtet: Die ältesten Triebe sind raus, die Hecke bleibt dicht.' : 'Formschnitt: Die Hecke ist wieder auf ' + m1(HEDGE[H.k].cut) + ' m.'); if (isCozy()) figDo({ x: Math.max(-GARD.lawn.w / 2 + 0.4, Math.min(GARD.lawn.w / 2 - 0.4, (g.ax + g.bx) / 2)), z: Math.max(-0.2 - GARD.lawn.d / 2 + 0.4, Math.min(-0.2 + GARD.lawn.d / 2 - 0.4, (g.az + g.bz) / 2)) }, 'reach', 'Schön gerade.', heartSm); return; }
-    if (a === 'hdel') { objClose(); CMD.hedge(s, null); hedgeK = ''; toast('Die Hecke ist gerodet.'); }
+    if (a === 'hdel') { objClose(); pushUndo(); CMD.hedge(s, null); hedgeK = ''; undoToast('Die Hecke ist gerodet.'); }
   }
 }));
 // ---------- Wasserschale aufstellen ----------
@@ -159,6 +159,6 @@ OBJX.push({
     const b = GARD.bath;
     if (a === 'bfill') { CMD.act('bathfill', 'bath'); if (isCozy()) figDo({ x: b.x, z: b.z + 0.35 }, 'water', 'Frisches Wasser.', heartSm, 'water'); return; }
     if (a === 'bmove') { objClose(); bathPlaceStart(); return; }
-    if (a === 'bdel') { objClose(); CMD.bath(null); toast('Die Wasserschale ist weggeräumt.'); }
+    if (a === 'bdel') { objClose(); pushUndo(); CMD.bath(null); undoToast('Die Wasserschale ist weggeräumt.'); }
   }
 });

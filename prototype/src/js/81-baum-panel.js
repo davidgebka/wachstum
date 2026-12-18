@@ -13,7 +13,7 @@ const selectTree = (id) => {
   if (isCozy()) walkTo(treeSpot(t).x, treeSpot(t).z, { x: t.x, z: t.z });
   drawWheel(); updWheel(); refresh(true);
 };
-ACT.tree = (el) => selectTree(el.dataset.tr);
+ACT.tree = (el) => { objClose(); selectTree(el.dataset.tr); };
 // Entwicklungsstand am Tag, aus derselben Rechnung wie Ertrag und Bild
 const treeStage = (t, d) => {
   const r = TSIM[t.id]; if (!r) return '';
