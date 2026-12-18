@@ -77,10 +77,14 @@ Abweichungen und offene Reste:
 - Offen: kein automatischer Zeitsprung zur Ernte (nur Hinweis auf Vorspulen). Die Gießknöpfe unten links und die Aufgabenliste sind während des Tutorials nicht gesperrt; im ersten Schritt lenken Aufgaben wie „Nisthilfe aufhängen“ vom Säen ab.
 - Für das Interface-Review (Etappe 4): Auf dem Handy verdeckt die Tutorialbox die runden Knöpfe oben rechts (Folgen, Klang); das war beim alten Einstieg schon so.
 
+## Etappe 2b: Interface-Review (D2), vor dem Redesign
+**Status:** läuft. Teil 1 Bestandsaufnahme (`docs/12-interface-review.md`, mit Screenshots), Teil 2 Vorschläge und Umbau. Klare Fehler werden direkt behoben, Umbauten der Struktur werden vorher vorgelegt.
+Bekannte Punkte zum Start: Tutorialbox verdeckt auf dem Handy die Knöpfe oben rechts; Aufgabenliste und Gießknöpfe im Tutorial nicht gesperrt; Tiere nur bei genauem Treffer vorziehen, Kronenränder durchlässig machen (aus `09`).
+
 ## Etappe 3: Stil (C1, C2, C3)
 **Status:** wartet auf Etappe 2. C1 braucht die Inspirationsbilder und das Stilblatt (`docs/regionen/stilblatt.txt`). Die Entscheidung über Stil A, B oder C fällt erst nach den Mockups.
 
-## Etappe 4: Weltkarte und Meine Gärten (D3, R8, D2, A3)
+## Etappe 4: Weltkarte und Meine Gärten (D3, R8, A3)
 **Status:** wartet auf Etappe 3. Braucht den neuen Look für die Weltkarte. Die Regionsnamen in Landessprache stehen in `11-roadmap.md` (D3).
 
 ## Etappe 5: Ligurien (1990er)
