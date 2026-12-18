@@ -75,7 +75,7 @@ Abweichungen und offene Reste:
 - Offen: Die alten Wege „Garten übernehmen“ und „Selbst anlegen“ mit den vier Schritten von `GUIDE` bleiben als dritte Wahl neben „Mit Anleitung“ bestehen (bestehende Tests hängen daran). Paketfeld `intro` ist angelegt, aber noch ohne Auswertung.
 - Nachbesserung: Der Kompostschritt hat zusätzlich „Weiter“, weil er sonst bei leerem oder unreifem Haufen hängen bleibt.
 - Offen: kein automatischer Zeitsprung zur Ernte (nur Hinweis auf Vorspulen). Die Gießknöpfe unten links und die Aufgabenliste sind während des Tutorials nicht gesperrt; im ersten Schritt lenken Aufgaben wie „Nisthilfe aufhängen“ vom Säen ab.
-- Für das Interface-Review (Etappe 4): Auf dem Handy verdeckt die Tutorialbox die runden Knöpfe oben rechts (Folgen, Klang); das war beim alten Einstieg schon so.
+- Für das Interface-Review (Etappe 2b): Auf dem Handy verdeckt die Tutorialbox die runden Knöpfe oben rechts (Folgen, Klang); das war beim alten Einstieg schon so.
 
 ## Etappe 2b: Interface-Review (D2), vor dem Redesign
 **Status:** läuft. Teil 1 Bestandsaufnahme (`docs/12-interface-review.md`, mit Screenshots), Teil 2 Vorschläge und Umbau. Klare Fehler werden direkt behoben, Umbauten der Struktur werden vorher vorgelegt.
