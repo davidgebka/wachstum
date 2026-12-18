@@ -293,3 +293,18 @@ A1 bis A5 sind umgesetzt (A6 und alles unter B nicht). Tests: `tests/etappe2b.sp
 **B6 Gießen und andere Handgriffe mit vielen Wegen** (D1, D3, D10). *Empfehlung*: höchstens drei Wege je Handgriff: am Ort (Beet, Baum, Objekt), in der Aufgabenliste und als Werkzeug (Gärtnern). Der Knopf in der Sprechblase der Figur entfällt; die Blase bleibt Stimmung.
 
 **B7 Handy: mehr Garten** (H1, H6). Heute ist die Szene etwa 340 px hoch. *Empfehlung*: Das Blatt startet halb eingeklappt (Aufgaben sichtbar, Rest beim Hochziehen), die Szene bekommt etwa 60 % der Höhe.
+
+## Entscheidung zu B (18.12.)
+Alle Empfehlungen B1 bis B7 sind angenommen (Roadmap E13).
+
+## C – weitere Funde (werden mit B umgesetzt)
+Funde aus Teil 1, die weder unter A noch unter B fallen.
+- **C1 Knöpfe der Aufgabenkarten nennen die Handlung** („Gießen“, „Aufhängen“, „Ernten“) statt allgemein „Machen“ (W7, W9, W17).
+- **C2 Begriffe festlegen**: *Aufgaben* = was heute ansteht, *Wünsche* = Wunschgemüse, *Ziele* = langfristige Erfolge; „Quests“ nur intern. Der Toast „Ziel erreicht: Erledigt“ (W16) wird untersucht: Ein Ziel darf nicht „Erledigt“ heißen.
+- **C3 Pausen-Pille** „Pausiert · Weiter“ deckt bei angehaltener Zeit den Garten (K8): kleiner und an den Rand.
+- **C4 Desktop-Panel**: Handgriffe im Beet nicht dreizeilig umbrechen, Zellenraster nicht vom fest stehenden Zeitblock abschneiden, Würfel nicht unter Beetbeschriftungen (B1–B3 in 2.8).
+- **C5 Ausbauten und „Abend ansehen“** sind nur tief im Schuppendialog bzw. in der Stromkarte erreichbar (S3, S4): je ein Eintrag im Schuppenmenü.
+- **C6 Baum pflanzen** auf vier Wegen mit verschiedenen Vorgaben (D5): ein gemeinsamer Auswahldialog; Gärtnern zeigt ihn vereinfacht, Planen mit Unterlage.
+- **C7 Tippziele mindestens 44 px** auf dem Handy (H4): `#czNav2` (38 px), `#sheetTog` (24 px), kleine Stepper. Vorher messen.
+- **C8 Doppeltipp zur Zellenwahl in Planen** auf dem Handy (H9) mit der neuen Trefferregel (A6) prüfen.
+- Ohne eigenen Punkt, weil durch B erledigt: Vogelbuch nur über Faunakarte in Planen (S6, durch B3), Fensterbank als Karte und Knopf (D14, durch B6), doppelte Namenszeile auf dem Handy (H8, durch B7).
