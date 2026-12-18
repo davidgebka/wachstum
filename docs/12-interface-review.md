@@ -266,6 +266,18 @@ Die Regel steht seit Phase 8 fest: **Was man sieht und genau trifft, gewinnt.**
 3. Tiere ziehen nur bei genauem Treffer vor; der großzügige Radius gilt nur, wenn sonst nichts getroffen ist (kleine Tiere bleiben antippbar) (A1, A3).
 4. Neue Trefferprobe wie am 14.12. (Ziel: deutlich über 78 % in Gärtnern und 67 % in Planen), als Test.
 
+### Stand A1–A5
+
+A1 bis A5 sind umgesetzt (A6 und alles unter B nicht). Tests: `tests/etappe2b.spec.js`.
+
+- **A1**: Esc schließt `#objMenu`; `ACT.tree` schließt es ebenfalls. Tiermenüs (Katze, Hund, eigene Katzen) sind nur in der Gartenansicht antippbar, in der Beetansicht gar nicht (Variante „nicht antippbar“). `modal()` setzt nach dem Öffnen die Scrollposition auf oben.
+- **A2**: In Planen prüfen Gießen und Kompost jetzt wie in Gärtnern (`careAct` in `80-panel.js`): Knopf „Gegossen“ bzw. „Kompost liegt“, bei leerem Haufen „Haufen ist leer“, dieselben Meldungen („Beet I ist heute schon gegossen.“). Teich zuschütten, Hecke roden, Scheuche abbauen und Wasserschale wegräumen legen `pushUndo()` an und melden mit „Rückgängig“ (`undoToast`).
+- **A3**: Nur Beschriftungen. Der Knopf „Samentüten und Ziele“ in Gärtnern öffnet nun wirklich den Dialog dieses Namens (neues `ACT.collAll`); der Korb öffnet „Vorratskorb und Rezepte“. „Versetzen“ gilt auch für die Texte „Hierher versetzen“ und „… ist versetzt“. Kein bestehender Test prüfte den alten Wortlaut.
+- **A4**: Tutorialbox auf dem Handy schmaler, damit `#czNav2` frei bleibt; `#czNav` und `#czNav2` mit `z-index` über den Beetbeschriftungen (gilt auch am Rechner); Chipreihe mit Auslauf am rechten Rand und Platz neben dem Würfel (`.top{right:118px}`); Toasts stehen auf dem Handy über dem Blatt (Höhe wird beim Zeigen aus der Blattoberkante berechnet), der Toastknopf schrumpft nicht mehr. Geprüft in 390×664 und 360×640.
+- **A5**: Neue Kennungen in `KENN`, die erst mit dem Ende des Tutorials frei werden: `nisthilfe`, `rundgang`, `wuenschen`, `jahr`, `werkzeug`, `blase`, `pflege` (Schnecken, Blätter, Vlies, Netz, Futterhaus, Rasen, Karten ohne eigene Handlung). Aufgabenkarten für Bäume (`T:*` außer Nisthilfe, Ausgeizen/Konkurrenztrieb) gehören zu `baeume`. Zeit und Vorspulen bleiben frei. Die Sperre wird in `renderPanel` und beim Zeichnen der Sprechblase sofort angewendet. A5.2 über die Beetliste: im ersten Schritt steht sie oben im Panel, vor den Aufgabenkarten.
+- **Abweichung**: `tests/etappe2.spec.js` – die Liste `ALLE` enthält nun die neuen Kennungen. Die Planen-Tour und der alte Gartenführer sind unverändert.
+- **Offen**: Die Tiermenü-Prüfung (A1.3) und der Scrollstand des Korbdialogs (A1.4) haben keinen eigenen Test; der Dialog hatte im Testlauf schon vorher Position oben. Das Tippen bleibt für A6.
+
 ## B – zur Entscheidung
 
 **B1 Eine Zeitbedienung für alle Stufen** (D11, W13). Heute: Planen „Echt, Tag/Min, Tag/Sek, Woche/Sek“, Gärtnern „Spielen, Schnell, Vorspulen, 1 Woche“. *Empfehlung*: überall dieselben vier Knöpfe „Pause · Spielen · Schnell · Vorspulen“; Planen hat zusätzlich Jahresrad, Rückblick und Heute.
