@@ -370,6 +370,7 @@ const renderPanel = () => {
   const tr = st.lvl === 'garden' && !st.gedit ? treeSel() : null;
   sec.innerHTML = tr ? (isCozy() ? czTree(tr, d) : renderTree(tr, d)) : isCozy() ? czPanel(d) : st.lvl === 'garden' ? renderGarden(d) : renderPlant(cells[st.sel], d);
   sec.scrollTop = top; seedSheet();
+  if (st.tut != null) kennApply(); // neu gezeichnete Karten sind sofort gesperrt
   if (isCozy() || tr) return;
   bindHarvest(); if (st.gedit) bindGardenEditor();
 };

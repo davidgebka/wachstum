@@ -2,7 +2,7 @@
 const { test, expect } = require('@playwright/test');
 const { open } = require('./helpers');
 
-const ALLE = ['saeen', 'giessen', 'wetter', 'rast', 'ernten', 'kompost', 'baeume', 'planen', 'zuschauen', 'wasser'];
+const ALLE = ['saeen', 'giessen', 'wetter', 'rast', 'ernten', 'kompost', 'baeume', 'planen', 'zuschauen', 'nisthilfe', 'rundgang', 'wuenschen', 'jahr', 'werkzeug', 'blase', 'pflege', 'wasser'];
 const REIHE = ALLE.slice(0, 8);
 const frisch = (page) => page.addInitScript(() => { if (sessionStorage.getItem('e2neu')) return; sessionStorage.setItem('e2neu', '1'); try { localStorage.clear(); } catch (e) { /* egal */ } });
 // neues Spiel: Frage 1 „Gärtnern“, Frage 2 „Mit Anleitung“

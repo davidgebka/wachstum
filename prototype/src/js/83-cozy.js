@@ -105,11 +105,13 @@ const czGarden = (d) => {
   h += winterCard(d);
   h += wishCard(d) + mowCard() + wishLine();
   if (d >= seas('jahrAbschlussCozyVon')) h += '<div class="czCard year"><span class="czIco">' + basketSVG('#e0603f') + '</span><p>Das Gartenjahr geht zu Ende.<small>Bilanz ziehen und ins neue Jahr starten</small></p><button class="czGo" data-act="czYear">Jahr abschließen</button></div>';
-  h += '<h3>Beete</h3><div class="czBeds">' + BEDS.map((b) => {
+  const bedsH = '<h3>Beete</h3><div class="czBeds">' + BEDS.map((b) => {
     const cnt = {}; b.cells.forEach((c) => { const k = moodOf(c, d).k; if (k !== 'free') cnt[k] = (cnt[k] || 0) + 1; });
     const ks = Object.keys(cnt).sort((x, y) => (x === 'ok') - (y === 'ok') || cnt[y] - cnt[x]).slice(0, 4);
     return '<button class="czBed' + (ks.some((k) => SADM.includes(k)) ? ' sad' : '') + '" data-act="bed" data-bed="' + b.n + '"><b>Beet ' + b.id + '</b><span>' + esc(b.title || '') + '</span><i>' + (ks.length ? ks.map((k) => moodSVG(k, 22)).join('') : '<em>noch leer</em>') + '</i></button>';
   }).join('') + '</div>';
+  // Tutorial, erster Schritt: die Beete stehen oben, nicht unter den Aufgabenkarten
+  if (st.tut != null && st.tut.i === 0) h = h.replace('<h3>Was der Garten heute braucht</h3>', bedsH + '<h3>Was der Garten heute braucht</h3>'); else h += bedsH;
   h += czStores(d);
   if (!GARD.tank2 && dryDays(dI(d)) >= 10) h += '<div class="czCard"><span class="czIco"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><rect x="6" y="5" width="12" height="16" rx="3" fill="#3f6f7a"/><ellipse cx="12" cy="5.6" rx="6" ry="1.8" fill="#6f97a0"/><path d="M6 10.5h12M6 16h12" stroke="#2c5058" stroke-width="1.2"/></svg></span><p>Die Regentonne war ' + dryDays(dI(d)) + ' Tage leer.<small>Eine zweite Tonne daneben fängt doppelt so viel Regen auf</small></p><button class="czGo" data-act="tank2">Aufstellen</button></div>';
   h += czTreeCards(d) + czTreePlantCard(d);
@@ -437,7 +439,7 @@ const bubbleTick = (t) => {
   if (!txt) { bubble.hidden = true; return; }
   const btn = !talk && bubDo ? bubBtn : '';
   const html = '<p>' + esc(txt) + '</p>' + (btn ? '<button>' + btn + '</button>' : '');
-  if (bubble.dataset.h !== html) { bubble.innerHTML = html; bubble.dataset.h = html; }
+  if (bubble.dataset.h !== html) { bubble.innerHTML = html; bubble.dataset.h = html; if (st.tut != null) kennApply(); }
   // über dem Kopf; am Rand nach innen schieben, oben zu knapp: unter die Füße
   const [sx, sy] = proj(FIG.x, CHRH * 1.18 / Math.max(0.5, Math.cos(st.el * Math.PI / 180)), FIG.z), [, fy] = proj(FIG.x, 0, FIG.z);
   const bw = bubble.offsetWidth || 200, bh = bubble.offsetHeight || 50, top = vp.t + 64;
