@@ -74,11 +74,14 @@ const CATT = {}; CATPOSES.forEach(([p, n]) => { for (let f = 0; f < n; f++) CATT
 // die anderen Nachbarskatzen (41-schaeden.js): gleiche Zeichnung, eigenes Fell; erst gezeichnet, wenn sie kommen
 const CATPAL = {
   luna: { fur: '#9a9fa6', dark: '#72777e', light: '#e2e4e6', pink: '#e0a2a0', eye: '#7aa04a', ink: '#3a3e44' },
-  karlo: { fur: '#3b3735', dark: '#2a2624', light: '#56504c', pink: '#9c6e6a', eye: '#d8bd3a', ink: '#111111', stripe: false },
-  paula: { fur: '#f5f0e7', dark: '#d8d0c2', light: '#ffffff', pink: '#ec9a92', eye: '#6b8a3a', ink: '#5a3418', patch: ['#e3913f', '#3b3735'] }
+  bo: { fur: '#3b3735', dark: '#2a2624', light: '#56504c', pink: '#9c6e6a', eye: '#d8bd3a', ink: '#111111', stripe: false },
+  nala: { fur: '#f5f0e7', dark: '#d8d0c2', light: '#ffffff', pink: '#ec9a92', eye: '#6b8a3a', ink: '#5a3418', patch: ['#e3913f', '#3b3735'] }
 };
-const CATTS = { mimi: CATT };
-const catTex = (who, pose) => {
+// alte Katzen-IDs (vor Etappe 1a) auf die neuen abbilden, falls ein älterer Stand oder ein Test sie noch nennt
+const CATOLD = { mimi: 'willy', karlo: 'bo', paula: 'nala' };
+const CATTS = { willy: CATT };
+const catTex = (who0, pose) => {
+  const who = CATOLD[who0] || who0;
   if (!CATTS[who]) { const keep = Object.assign({}, CATC), pal = CATPAL[who]; const T = {}; if (pal) { Object.assign(CATC, pal); CATPOSES.forEach(([p, n]) => { for (let f = 0; f < n; f++) T[p + f] = hiTex(128, 96, (g) => drawCat(g, p, f)); }); Object.keys(CATC).forEach((k) => delete CATC[k]); Object.assign(CATC, keep); } CATTS[who] = pal ? T : CATT; }
   return CATTS[who][pose];
 };
@@ -322,7 +325,7 @@ const animCat = (t, dt) => {
     catPlanDay(d, t, fast && CAT.st === 'off');
   }
   // der scheue Kater geht, wenn die Figur näher als gut einen Meter kommt
-  if (CAT.who === 'karlo' && chr.visible && ['sit', 'sleep', 'toRest'].includes(CAT.st) && Math.hypot(FIG.x - CAT.x, FIG.z - CAT.z) < 1.2) catAway(true);
+  if (CAT.who === 'bo' && chr.visible && ['sit', 'sleep', 'toRest'].includes(CAT.st) && Math.hypot(FIG.x - CAT.x, FIG.z - CAT.z) < 1.2) catAway(true);
   let pose = 'sit0', moving = false;
   if (CAT.hop) { // auf das Beet springen oder herunter
     const u = Math.min(1, (t - CAT.hop.t0) / 450); CAT.x = CAT.hop.x0 + (CAT.hop.x1 - CAT.hop.x0) * u; CAT.z = CAT.hop.z0 + (CAT.hop.z1 - CAT.hop.z0) * u; CAT.y = CAT.hop.y0 + (CAT.hop.y1 - CAT.hop.y0) * u + Math.sin(u * Math.PI) * 0.18;
@@ -349,7 +352,7 @@ const animCat = (t, dt) => {
   } else if (CAT.st === 'sit') { pose = (t % 4200) < 160 ? 'blink0' : 'sit0'; if (t - CAT.t0 > 7000) { CAT.st = 'sleep'; CAT.t0 = t; } }
   else if (CAT.st === 'sleep') pose = 'sleep' + (REDUCE ? 0 : Math.floor(t / 1300) % 2);
   if (!CAT.hop && CAT.st !== 'dig') CAT.y = 0;
-  showFlat(CAT.m, CAT.x, CAT.y + 0.004, CAT.z, catTex(CAT.who || 'mimi', pose));
+  showFlat(CAT.m, CAT.x, CAT.y + 0.004, CAT.z, catTex(CAT.who || 'willy', pose));
 };
 // für heute weg: läuft (schnell, wenn verscheucht) zum Gartenrand
 const catAway = (flee) => { CAT.away = st.year * 400 + Math.floor(st.day); CAT.flee = !!flee; if (CAT.hop || CAT.st === 'off' || CAT.st === 'gone') return; CAT.dig = null; const [ex, ez] = catEntry(); catGo(ex, ez); CAT.st = 'out'; };

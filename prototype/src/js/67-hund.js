@@ -6,12 +6,12 @@
 // Hier: Zeichnung, Laufen, Katzen verjagen, Graben, Flecken, Buddelecke.
 // 128 × 96, Boden unten, Blick nach rechts
 const drawDog = (g, o, pose, f) => {
-  const [fur, dark, light] = DOGFUR[o.fur] || DOGFUR.braun, ink = '#2a211c', spots = o.fur === 'gefleckt';
+  const [fur, dark, light, spots] = DOGFUR[o.fur] || DOGFUR.braun, ink = '#2a211c';
   const leg = (x, y0, dx, col) => { fL(g, col, 7, [[x, y0], [x + dx * 0.5, y0 + 11], [x + dx, 88]]); fE(g, x + dx + 2, 89.5, 4.6, 2.6, col === fur ? light : dark); };
   const ear = (x, y, up) => (o.ears === 'steh' || up ? fP(g, dark, [[x - 6, y + 2], [x - 2, y - 15], [x + 4, y + 1]]) : fE(g, x - 4, y + 7, 4.6, 10, dark, 0.35));
   const head = (x, y, mood) => {
     if (o.ears !== 'steh') ear(x - 2, y - 6);
-    fE(g, x, y, 13, 11.5, fur); fE(g, x + 12, y + 5, 9.5, 6.5, light); fE(g, x + 20, y + 2.5, 3.2, 2.6, ink);
+    fE(g, x, y, 13, 11.5, fur); if (spots && spots[0] === light) fE(g, x + 6, y - 5, 2.6, 6, light); fE(g, x + 12, y + 5, 9.5, 6.5, light); fE(g, x + 20, y + 2.5, 3.2, 2.6, ink);
     if (o.ears === 'steh') ear(x - 2, y - 6, true);
     if (mood === 'closed') { g.strokeStyle = ink; g.lineWidth = 1.6; g.beginPath(); g.arc(x + 4, y - 2, 2.6, Math.PI * 1.15, Math.PI * 1.85); g.stroke(); }
     else { fE(g, x + 4, y - 2.5, 2.2, 2.7, ink); fE(g, x + 4.8, y - 3.4, 0.8, 0.8, '#fff'); }
@@ -19,7 +19,7 @@ const drawDog = (g, o, pose, f) => {
     else { g.strokeStyle = ink; g.lineWidth = 1.2; g.beginPath(); g.moveTo(x + 20, y + 5); g.quadraticCurveTo(x + 17, y + 9, x + 12, y + 8); g.stroke(); }
     if (mood === 'happy') fP(g, '#e88a8a', [[x + 13, y + 8], [x + 17, y + 8], [x + 15, y + 15]]);
   };
-  const body = (x, y, a, b, r) => { fE(g, x, y, a, b, fur, r || 0); fE(g, x + 3, y + b * 0.55, a * 0.7, b * 0.35, light, r || 0); if (spots) { fE(g, x - a * 0.35, y - b * 0.2, 7, 5, '#5b4636'); fE(g, x + a * 0.3, y - b * 0.35, 5, 4, '#a8733f'); } };
+  const body = (x, y, a, b, r) => { fE(g, x, y, a, b, fur, r || 0); fE(g, x + 3, y + b * 0.55, a * 0.7, b * 0.35, light, r || 0); if (spots) { fE(g, x - a * 0.35, y - b * 0.2, 7, 5, spots[0]); fE(g, x + a * 0.3, y - b * 0.35, 5, 4, spots[1]); } };
   const tail = (x, y, up) => fQ(g, fur, 5, x, y, x - 10, y - (up ? 14 : 4), x - 14 + (up ? 4 : 0), y - (up ? 26 : -6));
   if (pose === 'walk' || pose === 'pee') {
     const ph = f / 4 * Math.PI * 2, s = pose === 'pee' ? 0 : Math.sin(ph), by = 58 - Math.abs(Math.cos(ph)) * 1.2;

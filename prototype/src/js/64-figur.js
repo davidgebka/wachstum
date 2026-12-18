@@ -452,15 +452,18 @@ const figPlace = (c) => { buildGrid(); const q = nearestFree(c ? c.x : SHED.x - 
 // Mit großem Werkzeug in der Hand wird aus der allgemeinen Haltung die passende Bewegung; die Rechnung lief vorher über CMD.
 const WORKF = { dig: 260, rake: 200, water: 170 }; // ms je Bild
 const CLIMBT = [500, 1900, 4500, 5800]; // Leiter: anlehnen, hochsteigen, in der Krone arbeiten, herunter (ms)
-const nearTree = (x, z) => { let b = null, bd = 2.2; GARD.trees.forEach((t) => { const d = Math.hypot(t.x - x, t.z - z); if (d < bd) { bd = d; b = t; } }); return b; };
+const nearTree = (x, z) => { let b = null, bd = 3.4; GARD.trees.forEach((t) => { const d = Math.hypot(t.x - x, t.z - z); if (d < bd) { bd = d; b = t; } }); return b; };
 const startWork = (q, t) => {
   const c = FIG.carry, p = c === 'spaten' || c === 'gabel' ? 'dig' : c === 'rechen' ? 'rake' : q.pose;
   if (q.line) say(q.line); sfx(q.what, q.pose);
   const tr = c === 'leiter' ? nearTree(FIG.x, FIG.z) : null;
   if (tr) { // Leiter: Füße so hoch, dass die Hände in die Krone reichen
     const g = treeGeoAt(tr, st.day), bot = 2 * g.cy - g.H;
-    const h = Math.max(0.2, Math.min(1.4, bot - 0.25)), dx = tr.x - FIG.x, dz = tr.z - FIG.z, L = Math.hypot(dx, dz) || 1, lean = Math.min(L - 0.15, 0.35 + h * 0.35);
-    FIG.climb = { h, pick: q.what === 'Tpick' || q.pose === 'basket', fx: q.fx, popped: false, x: FIG.x, z: FIG.z, top: [FIG.x + dx / L * lean, h + CHRH * 0.8, FIG.z + dz / L * lean] };
+    // Die Leiter lehnt am Stamm: die Spitze berührt ihn in Handhöhe (Abstand zur Stammachse = Stammradius dort), der Fuß steht um die
+    // Anlehnung davor, auf der Seite, von der die Figur kommt. Nicht die Krone bestimmt den Abstand, sondern der Stamm.
+    const h = Math.max(0.2, Math.min(1.4, bot - 0.25)), ty = h + CHRH * 0.8, rr = trunkR(tr, ty), lean = 0.35 + h * 0.35;
+    let ux = FIG.x - tr.x, uz = FIG.z - tr.z; const L = Math.hypot(ux, uz) || 1; ux /= L; uz /= L;
+    FIG.climb = { h, pick: q.what === 'Tpick' || q.pose === 'basket', fx: q.fx, popped: false, sx: FIG.x, sz: FIG.z, x: tr.x + ux * (rr + lean), z: tr.z + uz * (rr + lean), top: [tr.x + ux * rr, ty, tr.z + uz * rr] };
     FIG.look = { x: tr.x, z: tr.z }; FIG.act = { pose: 'climb', until: t + CLIMBT[3], t0: t }; return;
   }
   FIG.act = { pose: p, until: t + (p === 'dig' ? 3200 : p === 'rake' ? 2800 : 2200), t0: t }; if (q.fx) popFx(FIG.x, FIG.z, q.fx);
@@ -468,7 +471,8 @@ const startWork = (q, t) => {
 // Bild auf der Leiter: [Haltung, Bild, Höhe der Füße]
 const climbAt = (e, C) => {
   const [a, b, c, d] = CLIMBT, h = C.h;
-  if (e < a) return ['climb', 0, 0];
+  if (e < a) { FIG.x = C.sx + (C.x - C.sx) * e / a; FIG.z = C.sz + (C.z - C.sz) * e / a; return ['climb', 0, 0]; } // zum Fuß der Leiter
+  FIG.x = C.x; FIG.z = C.z;
   if (e < b) return ['climb', Math.floor(e / 220) % 4, h * (e - a) / (b - a)];
   if (e < c) { if (!C.popped) { C.popped = true; if (C.fx) popFx(FIG.x, FIG.z, C.fx, h + CHRH * 1.1); } return ['reach', Math.floor(e / 300) % 4, h]; }
   return ['climb', Math.floor(e / 220) % 4, h * Math.max(0, 1 - (e - c) / (d - c))];

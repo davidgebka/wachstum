@@ -4,7 +4,7 @@
 // Rasen, sonnt sich, lässt sich streicheln und scharrt selten in frischer Saat (Tage aus dem Modell: SIM.cat mit own).
 // Sichtbar laufen höchstens PETMAX Tiere: der Hund und bis zu zwei Katzen.
 const PETCATPAL = {
-  getigert: Object.assign({}, CATC), grau: CATPAL.luna, schwarz: CATPAL.karlo, dreifarbig: CATPAL.paula,
+  getigert: Object.assign({}, CATC), grau: CATPAL.luna, schwarz: CATPAL.bo, dreifarbig: CATPAL.nala,
   weiss: { fur: '#f2eee6', dark: '#d6cfc2', light: '#ffffff', pink: '#ec9a92', eye: '#6b8a3a', ink: '#5a4a40', stripe: false }
 };
 // mit dem Fell einer Katze zeichnen: die gemeinsame Palette CATC wird kurz getauscht (wie catTex) und danach wiederhergestellt

@@ -90,6 +90,11 @@ const shedApply = () => {
   FADERS[3].mats = fadeMats(shedG); FADERS[3].fade = 1;
   return r;
 };
+// Befestigungspunkte (Sockel) im Koordinatensystem des Schuppens: Ursprung in der Mitte am Boden, x nach rechts, z zur Tür.
+// shedPt rechnet sie mit Position (GARD.shed.x, z) und Drehung (GARD.shed.rot in Grad, Standard 0) in die Welt um. Die Lichterkette
+// (85h-strom.js) fragt bei jedem Aufbau neu, damit sie dem Schuppen folgt, wenn er versetzt wird.
+const shedSock = (k) => ({ kl: [-SHED.w / 2 - 0.04, SHED.h - 0.02, SHED.d / 2 + 0.13], kr: [SHED.w / 2 + 0.04, SHED.h - 0.02, SHED.d / 2 + 0.13], kb: [-SHED.w / 2, SHED.h, SHED.d / 2 + 0.13] })[k];
+const shedPt = (k) => { const [lx, ly, lz] = shedSock(k); return new THREE.Vector3(lx, ly, lz).applyAxisAngle(new THREE.Vector3(0, 1, 0), shedAngle()).add(new THREE.Vector3(SHED.x, 0, SHED.z)); };
 let shedKey = '';
 const shedTick = () => { const key = JSON.stringify(kitOf()); if (key === shedKey) return; shedKey = key; shedApply(); if (typeof placeProps === 'function') placeProps(); };
 shedTick();

@@ -165,7 +165,7 @@ test('Rollen: im Paket Süddeutschland sind die Rollen besetzt, Katzen und Igel 
   expect(r.kohl).toBe(false);
   expect(r.nektar).toBe(false);
   expect(r.fauna).toBe('igel');
-  expect(r.katzen).toEqual(['mimi', 'luna', 'karlo', 'paula']);
+  expect(r.katzen).toEqual(['willy', 'luna', 'bo', 'nala']);
   expect(errors).toEqual([]);
 });
 
@@ -206,11 +206,11 @@ test('Haustiere: alter Spielstand mit GARD.dog bringt seinen Hund mit, dog=false
   g = await page.evaluate(() => { const G = window.__api.tx((o) => o.GARD); return { pets: G.pets, dog: G.dog, corner: G.dogCorner }; });
   expect(g.pets).toEqual([]); expect(g.dog).toBe(false); expect(g.corner).toBeNull();
   await altStand(page, undefined); await neuLaden(page);
-  expect(await page.evaluate(() => window.__api.tx((o) => o.GARD.pets))).toEqual([{ sp: 'hund', n: 'Fiete', fur: 'braun', size: 'mittel', ears: 'schlapp' }]);
+  expect(await page.evaluate(() => window.__api.tx((o) => o.GARD.pets))).toEqual([{ sp: 'hund', n: 'Wolle', fur: 'schwarzweiss', size: 'mittel', ears: 'schlapp' }]);
   // gespeichert wird die Liste und weiter der Spiegel GARD.dog für ältere Versionen
   await page.evaluate(() => window.__api.save());
   const s = await page.evaluate(() => JSON.parse(localStorage.getItem('wachstum-prototyp-v1')).gard);
-  expect(s.pets.length).toBe(1); expect(s.dog.n).toBe('Fiete');
+  expect(s.pets.length).toBe(1); expect(s.dog.n).toBe('Wolle');
   expect(errors).toEqual([]);
 });
 
@@ -273,16 +273,16 @@ test('Haustiere: Reiter „Haustiere“ fügt eine Katze hinzu, das bleibt nach 
   await page.evaluate(() => document.querySelector('[data-act=chrEdit]').click());
   await expect(page.locator('#chrTabs [data-v=hund]')).toHaveText('Haustiere');
   await page.click('#chrTabs [data-v=hund]');
-  await expect(page.locator('#dogName')).toHaveValue('Fiete');
+  await expect(page.locator('#dogName')).toHaveValue('Wolle');
   await expect(page.locator('#catName')).toHaveCount(0);
   await page.click('[data-ck=on][data-cv="1"]');
   await expect(page.locator('#catName')).toHaveValue('Minka');
   await expect(page.locator('[data-ck=on][data-cv="1"]')).toBeVisible(); // eine zweite Katze ist erlaubt (Hund + 2 Katzen = 3)
   await page.fill('#catName', 'Mohrle'); await page.locator('#catName').blur();
   await page.click('[data-ck=fur][data-cv=grau]');
-  expect(await page.evaluate(() => window.__api.tx((o) => o.GARD.pets.map((p) => p.sp + ':' + p.n + ':' + (p.fur))))).toEqual(['hund:Fiete:braun', 'katze:Mohrle:grau']);
+  expect(await page.evaluate(() => window.__api.tx((o) => o.GARD.pets.map((p) => p.sp + ':' + p.n + ':' + (p.fur))))).toEqual(['hund:Wolle:schwarzweiss', 'katze:Mohrle:grau']);
   await neuLaden(page);
-  expect(await page.evaluate(() => window.__api.tx((o) => o.GARD.pets.map((p) => p.sp + ':' + p.n + ':' + (p.fur))))).toEqual(['hund:Fiete:braun', 'katze:Mohrle:grau']);
+  expect(await page.evaluate(() => window.__api.tx((o) => o.GARD.pets.map((p) => p.sp + ':' + p.n + ':' + (p.fur))))).toEqual(['hund:Wolle:schwarzweiss', 'katze:Mohrle:grau']);
   expect(errors).toEqual([]);
 });
 

@@ -348,7 +348,7 @@ test('Katzen haben Charakter, Verscheuchen verhindert das Scharren an diesem Tag
     const withDog = A.fauna().digs;
     return { dog0, cats, who: who.size, digs, d0, after, withDog };
   });
-  expect(r.dog0).toBe('Fiete');
+  expect(r.dog0).toBe('Wolle');
   expect(new Set(r.cats).size).toBe(4);
   expect(r.who).toBe(4);
   expect(r.after.some((x) => parseInt(x, 10) === r.d0)).toBeFalsy();

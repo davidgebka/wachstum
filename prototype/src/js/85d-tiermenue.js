@@ -23,7 +23,7 @@ OBJX.push({
     }
     if (a === 'cshoo') {
       if (CAT.dug !== d) CMD.act('shoo', 'cat');
-      catAway(true); toast('Weg ist ' + (c.ch === 'scheu' || c.id === 'karlo' ? 'er' : 'sie') + '. Heute scharrt hier keine Katze mehr; auf Dauer helfen Zweige zwischen den Reihen' + (dogOn() ? '.' : ' oder ein Hund.'));
+      catAway(true); toast('Weg ist ' + (c.ch === 'scheu' || c.id === 'bo' ? 'er' : 'sie') + '. Heute scharrt hier keine Katze mehr; auf Dauer helfen Zweige zwischen den Reihen' + (dogOn() ? '.' : ' oder ein Hund.'));
     }
   }
 });

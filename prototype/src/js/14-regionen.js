@@ -3,7 +3,7 @@
 // nur vom aktiven Paket (REG, 15-region.js). Welche Region aktiv ist, steht im Profil (12-profil.js); jeder Standort in LOCS
 // gehört zu genau einer Region. Eine Region wechseln heißt: Profil speichern und die Seite neu laden.
 // Pflichtfelder eines Pakets: n (Name), loc0 (Standort des Standardgartens), win (Saatfenster), birds (Vögel, je Art mit ro = Rollen).
-// Weitere Felder (R6): cats (Katzen der Nachbarschaft; ohne Eintrag kommt nur Mimi), fauna (Wildtiere nach Rolle, z. B. schnecke).
+// Weitere Felder (R6): cats (Katzen der Nachbarschaft; ohne Eintrag kommt nur Willy), fauna (Wildtiere nach Rolle, z. B. schnecke).
 // pets (R6b): { arten: ['hund', 'katze'], start: [Tier, …] }. arten sind Schlüssel aus PETSP (16-haustiere.js) und bestimmen, was man im
 // Charaktermenü aufnehmen kann; start ist die Liste für den Standardgarten, je Tier { sp, n, … Aussehen }. Ohne Eintrag gibt es nur den
 // Hund wie vor R6b. Ein Garten mit eigener Liste (GARD.pets, höchstens drei Tiere) behält sie.

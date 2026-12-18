@@ -19,14 +19,20 @@ REGIONS.sued = {
   // Katzen aus der Nachbarschaft: wer an einem Besuchstag kommt, hängt fest an Tag und Jahr. p = Gewicht in Prozent (Summe 100),
   // fell = Muster der Zeichnung, dig = wie gern sie scharrt, ch = Charakter (Verhalten in 66-getier.js und 85d-tiermenue.js)
   cats: [
-    { id: 'mimi', n: 'Mimi', fell: 'getigert', ch: 'verschmust', dig: 1, p: 40, t: 'Mimi ist verschmust. Sie lässt sich gern kraulen und kommt, wenn man sie ruft.' },
+    { id: 'willy', n: 'Willy', fell: 'getigert', ch: 'verschmust', dig: 1, p: 40, t: 'Willy ist verschmust. Er lässt sich gern kraulen und kommt, wenn man ihn ruft.' },
     { id: 'luna', n: 'Luna', fell: 'grau', ch: 'Jägerin', dig: 0.8, p: 25, t: 'Luna ist eine Jägerin. Sie lauert den Vögeln auf, die fliegen aber rechtzeitig weg. Streicheln mag sie nur kurz.' },
-    { id: 'karlo', n: 'Karlo', fell: 'schwarz', ch: 'scheu', dig: 0.6, p: 20, t: 'Karlo ist scheu. Kommt die Figur zu nah, verschwindet er unter der Hecke.' },
-    { id: 'paula', n: 'Paula', fell: 'dreifarbig', ch: 'neugierig', dig: 1.3, p: 15, t: 'Paula ist neugierig und verspielt. Frisch gesäte Erde findet sie besonders spannend.' }
+    { id: 'bo', n: 'Bo', fell: 'schwarz', ch: 'scheu', dig: 0.6, p: 20, t: 'Bo ist scheu. Kommt die Figur zu nah, verschwindet er unter der Hecke.' },
+    { id: 'nala', n: 'Nala', fell: 'dreifarbig', ch: 'neugierig', dig: 1.3, p: 15, t: 'Nala ist neugierig und verspielt. Frisch gesäte Erde findet sie besonders spannend.' }
   ],
   // Haustiere (R6b, 16-haustiere.js): arten = was man in dieser Region aufnehmen kann, start = wer im Standardgarten lebt
-  // (heutiger Standardhund). Ein Garten mit eigener Liste (GARD.pets) behält sie.
-  pets: { arten: ['hund', 'katze'], start: [{ sp: 'hund', n: 'Fiete', fur: 'braun', size: 'mittel', ears: 'schlapp' }] },
+  // (Hund Wolle, schwarz-weiß). Ein Garten mit eigener Liste (GARD.pets) behält sie. def = Voreinstellung je Art beim Aufnehmen,
+  // names = Namensvorschläge je Art (ohne Namen aus dem Besuchspool cats; die eigene Katze heißt Minka).
+  pets: {
+    arten: ['hund', 'katze'],
+    start: [{ sp: 'hund', n: 'Wolle', fur: 'schwarzweiss', size: 'mittel', ears: 'schlapp' }],
+    def: { hund: { n: 'Wolle', fur: 'schwarzweiss', size: 'mittel', ears: 'schlapp' }, katze: { n: 'Minka', fur: 'weiss' } },
+    names: { hund: ['Wolle', 'Fiete', 'Bello'], katze: ['Minka', 'Findus', 'Mohrle'] }
+  },
   // Wildtiere nach Rolle (R6). schnecke: frisst nachts Schnecken, überwintert im Laubhaufen (−30 % Schneckenschaden). k = Zeichnung
   // (der Igel; eine Kröte zeichnet später das Japan-Paket), a/d = Artikel, n/pl = Name. Weitere Rollen kommen mit den Paketen:
   // bestaeuber, nachtlicht (Glühwürmchen), mauer (Eidechse, Gecko), laut (Zikaden).

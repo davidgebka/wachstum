@@ -768,7 +768,7 @@ const gardKey = (r) => (r === 'sued' ? 'wachstum-prototyp-v1' : 'wachstum-garten
 // nur vom aktiven Paket (REG, 15-region.js). Welche Region aktiv ist, steht im Profil (12-profil.js); jeder Standort in LOCS
 // gehört zu genau einer Region. Eine Region wechseln heißt: Profil speichern und die Seite neu laden.
 // Pflichtfelder eines Pakets: n (Name), loc0 (Standort des Standardgartens), win (Saatfenster), birds (Vögel, je Art mit ro = Rollen).
-// Weitere Felder (R6): cats (Katzen der Nachbarschaft; ohne Eintrag kommt nur Mimi), fauna (Wildtiere nach Rolle, z. B. schnecke).
+// Weitere Felder (R6): cats (Katzen der Nachbarschaft; ohne Eintrag kommt nur Willy), fauna (Wildtiere nach Rolle, z. B. schnecke).
 // pets (R6b): { arten: ['hund', 'katze'], start: [Tier, …] }. arten sind Schlüssel aus PETSP (16-haustiere.js) und bestimmen, was man im
 // Charaktermenü aufnehmen kann; start ist die Liste für den Standardgarten, je Tier { sp, n, … Aussehen }. Ohne Eintrag gibt es nur den
 // Hund wie vor R6b. Ein Garten mit eigener Liste (GARD.pets, höchstens drei Tiere) behält sie.
@@ -858,14 +858,20 @@ REGIONS.sued = {
   // Katzen aus der Nachbarschaft: wer an einem Besuchstag kommt, hängt fest an Tag und Jahr. p = Gewicht in Prozent (Summe 100),
   // fell = Muster der Zeichnung, dig = wie gern sie scharrt, ch = Charakter (Verhalten in 66-getier.js und 85d-tiermenue.js)
   cats: [
-    { id: 'mimi', n: 'Mimi', fell: 'getigert', ch: 'verschmust', dig: 1, p: 40, t: 'Mimi ist verschmust. Sie lässt sich gern kraulen und kommt, wenn man sie ruft.' },
+    { id: 'willy', n: 'Willy', fell: 'getigert', ch: 'verschmust', dig: 1, p: 40, t: 'Willy ist verschmust. Er lässt sich gern kraulen und kommt, wenn man ihn ruft.' },
     { id: 'luna', n: 'Luna', fell: 'grau', ch: 'Jägerin', dig: 0.8, p: 25, t: 'Luna ist eine Jägerin. Sie lauert den Vögeln auf, die fliegen aber rechtzeitig weg. Streicheln mag sie nur kurz.' },
-    { id: 'karlo', n: 'Karlo', fell: 'schwarz', ch: 'scheu', dig: 0.6, p: 20, t: 'Karlo ist scheu. Kommt die Figur zu nah, verschwindet er unter der Hecke.' },
-    { id: 'paula', n: 'Paula', fell: 'dreifarbig', ch: 'neugierig', dig: 1.3, p: 15, t: 'Paula ist neugierig und verspielt. Frisch gesäte Erde findet sie besonders spannend.' }
+    { id: 'bo', n: 'Bo', fell: 'schwarz', ch: 'scheu', dig: 0.6, p: 20, t: 'Bo ist scheu. Kommt die Figur zu nah, verschwindet er unter der Hecke.' },
+    { id: 'nala', n: 'Nala', fell: 'dreifarbig', ch: 'neugierig', dig: 1.3, p: 15, t: 'Nala ist neugierig und verspielt. Frisch gesäte Erde findet sie besonders spannend.' }
   ],
   // Haustiere (R6b, 16-haustiere.js): arten = was man in dieser Region aufnehmen kann, start = wer im Standardgarten lebt
-  // (heutiger Standardhund). Ein Garten mit eigener Liste (GARD.pets) behält sie.
-  pets: { arten: ['hund', 'katze'], start: [{ sp: 'hund', n: 'Fiete', fur: 'braun', size: 'mittel', ears: 'schlapp' }] },
+  // (Hund Wolle, schwarz-weiß). Ein Garten mit eigener Liste (GARD.pets) behält sie. def = Voreinstellung je Art beim Aufnehmen,
+  // names = Namensvorschläge je Art (ohne Namen aus dem Besuchspool cats; die eigene Katze heißt Minka).
+  pets: {
+    arten: ['hund', 'katze'],
+    start: [{ sp: 'hund', n: 'Wolle', fur: 'schwarzweiss', size: 'mittel', ears: 'schlapp' }],
+    def: { hund: { n: 'Wolle', fur: 'schwarzweiss', size: 'mittel', ears: 'schlapp' }, katze: { n: 'Minka', fur: 'weiss' } },
+    names: { hund: ['Wolle', 'Fiete', 'Bello'], katze: ['Minka', 'Findus', 'Mohrle'] }
+  },
   // Wildtiere nach Rolle (R6). schnecke: frisst nachts Schnecken, überwintert im Laubhaufen (−30 % Schneckenschaden). k = Zeichnung
   // (der Igel; eine Kröte zeichnet später das Japan-Paket), a/d = Artikel, n/pl = Name. Weitere Rollen kommen mit den Paketen:
   // bestaeuber, nachtlicht (Glühwürmchen), mauer (Eidechse, Gecko), laut (Zikaden).
@@ -956,21 +962,26 @@ const fauna = (r) => (REG.fauna && REG.fauna[r]) || FAUNA0[r];
 //  - goldfisch: Goldfische im Teich (Wirkung auf Mücken und Algen, braucht den Teich aus 42-teich.js)
 //  - rassen: Volpino und Lagotto (Ligurien), Shiba (Japan) als Voreinstellungen der Art hund
 const PETMAX = 3;
-const DOGFUR = { braun: ['#a8733f', '#7f5429', '#e9cfa6'], schwarz: ['#35302d', '#221e1c', '#8a7f78'], hell: ['#e8c993', '#c9a46a', '#f8ecd4'], gefleckt: ['#f3eee5', '#d6cdbf', '#ffffff'] };
+const DOGFUR = { braun: ['#a8733f', '#7f5429', '#e9cfa6'], schwarz: ['#35302d', '#221e1c', '#8a7f78'], hell: ['#e8c993', '#c9a46a', '#f8ecd4'], gefleckt: ['#f3eee5', '#d6cdbf', '#ffffff', ['#5b4636', '#a8733f']],
+  // schwarz-weiß: schwarzes Fell, weißer Bauch, Schnauze und Pfoten (hell), weiße Flecken (4. Eintrag), Knopffarbe als Verlauf (5.)
+  schwarzweiss: ['#2b2725', '#1c1917', '#f6f3ec', ['#f6f3ec', '#f6f3ec'], 'linear-gradient(135deg,#2b2725 50%,#f6f3ec 50%)'] };
 const DOGSZ = { klein: 0.72, mittel: 1, gross: 1.3 };
 const DOG0 = { n: 'Fiete', fur: 'braun', size: 'mittel', ears: 'schlapp' };
-const sanDog = (o) => (o && typeof o === 'object' ? { n: cleanTxt(o.n, 18) || DOG0.n, fur: DOGFUR[o.fur] ? o.fur : DOG0.fur, size: DOGSZ[o.size] ? o.size : DOG0.size, ears: o.ears === 'steh' ? 'steh' : 'schlapp' } : null);
+const sanDog = (o) => (o && typeof o === 'object' ? { n: cleanTxt(o.n, 18) || petDef('hund').n, fur: DOGFUR[o.fur] ? o.fur : petDef('hund').fur, size: DOGSZ[o.size] ? o.size : petDef('hund').size, ears: o.ears === 'steh' ? 'steh' : 'schlapp' } : null);
+// Rückfallwerte gelten nur, wenn das Paket nichts angibt: petDef(Art) und petNames(Art) lesen zuerst REG.pets.def und REG.pets.names
+const petDef = (sp) => Object.assign({}, PETSP[sp].def, REG.pets && REG.pets.def && REG.pets.def[sp]);
+const petNames = (sp) => (REG.pets && REG.pets.names && REG.pets.names[sp]) || PETSP[sp].names;
 // Farbmuster der eigenen Katze (Farbe für den Auswahlknopf); die Zeichnung steht in 67-haustiere.js
 const CATFUR = { weiss: '#f2eee6', getigert: '#e3913f', grau: '#9a9fa6', schwarz: '#3b3735', dreifarbig: '#e9a85a' };
 const CAT0 = { n: 'Minka', fur: 'weiss' };
-const sanCat = (o) => (o && typeof o === 'object' ? { n: cleanTxt(o.n, 18) || CAT0.n, fur: CATFUR[o.fur] ? o.fur : CAT0.fur } : null);
+const sanCat = (o) => (o && typeof o === 'object' ? { n: cleanTxt(o.n, 18) || petDef('katze').n, fur: CATFUR[o.fur] ? o.fur : petDef('katze').fur } : null);
 // id: Namensteil für Bedienelemente (dogName, catName …), pre: Buchstabe der data-Attribute im Charaktermenü (data-dk, data-ck)
 // opts: [Schlüssel, Beschriftung, 'sw' (Farbknopf) oder 'chip' (Textknopf), Auswahl]
 // Hund: nur einer je Garten, denn seine Wirkung (Katzen, Löcher, Flecken) ist je Garten einmal gerechnet. Katze: bis zu zwei.
 const PETSP = {
   hund: {
     n: 'Hund', max: 1, id: 'dog', pre: 'd', def: DOG0, san: sanDog, names: ['Fiete', 'Bello'],
-    opts: [['fur', 'Fell', 'sw', Object.keys(DOGFUR).map((k) => [k, k, DOGFUR[k][0]])], ['size', 'Größe', 'chip', [['klein', 'klein'], ['mittel', 'mittel'], ['gross', 'groß']]], ['ears', 'Ohren', 'chip', [['schlapp', 'Schlappohren'], ['steh', 'Stehohren']]]],
+    opts: [['fur', 'Fell', 'sw', Object.keys(DOGFUR).map((k) => [k, k, DOGFUR[k][4] || DOGFUR[k][0]])], ['size', 'Größe', 'chip', [['klein', 'klein'], ['mittel', 'mittel'], ['gross', 'groß']]], ['ears', 'Ohren', 'chip', [['schlapp', 'Schlappohren'], ['steh', 'Stehohren']]]],
     note: 'Der Hund verjagt Katzen, dann scharren sie seltener in der Saat. Er gräbt aber auch mal ein Loch ins Beet (eine Buddelecke hilft), und gelbe Flecken im Rasen verschwinden, wenn man gleich nachgießt.'
   },
   katze: {
@@ -985,7 +996,7 @@ const sanPet = (o) => { const sp = o && typeof o === 'object' && PETSP[o.sp] ? o
 const sanPets = (list) => { const n = {}; return (Array.isArray(list) ? list : []).map(sanPet).filter((p) => p && (n[p.sp] = (n[p.sp] || 0) + 1) <= PETSP[p.sp].max).slice(0, PETMAX); };
 // Arten, die das Paket anbietet (ohne Angabe nur der Hund, wie vor R6b)
 const petArten = () => ((REG.pets && REG.pets.arten) || ['hund']).filter((k) => PETSP[k]);
-const petStart = () => (REG.pets && Array.isArray(REG.pets.start) ? REG.pets.start : [Object.assign({ sp: 'hund' }, DOG0)]);
+const petStart = () => (REG.pets && Array.isArray(REG.pets.start) ? REG.pets.start : [Object.assign({ sp: 'hund' }, petDef('hund'))]);
 // GARD.dog als Spiegel des ersten Hundes (ohne sp, wie früher) oder false; ohne Hund keine Buddelecke
 const petsMirror = (g) => { const h = g.pets.find((p) => p.sp === 'hund'); g.dog = h ? sanDog(h) : false; if (!h) g.dogCorner = null; };
 // Garten laden: GARD.pets, sonst der alte Stand (GARD.dog: Objekt = ein Hund, false = keiner, fehlt = Standardtier aus dem Paket)
@@ -1998,9 +2009,9 @@ const compat = (x, y) => { if (x === '.' || y === '.') return null; if (x === 'M
 // Es gibt keine Minuspunkte, aber zu jedem Schaden eine Gegenmaßnahme.
 
 // Nachbarskatzen: wer an einem Besuchstag kommt, hängt fest an Tag und Jahr (wie das Wetter). Der Charakter ändert,
-// wie gern sie scharrt, wie sie auf Streicheln, Rufen und Verscheuchen reagiert. Die getigerte Mimi kommt am häufigsten.
-// Die Liste kommt aus dem Regionen-Paket (REG.cats); ohne Eintrag besucht nur Mimi den Garten.
-const CATS = REG.cats || [{ id: 'mimi', n: 'Mimi', fell: 'getigert', ch: 'verschmust', dig: 1, p: 100, t: 'Mimi ist verschmust. Sie lässt sich gern kraulen und kommt, wenn man sie ruft.' }];
+// wie gern sie scharrt, wie sie auf Streicheln, Rufen und Verscheuchen reagiert. Der getigerte Willy kommt am häufigsten.
+// Die Liste kommt aus dem Regionen-Paket (REG.cats); ohne Eintrag besucht nur Willy den Garten.
+const CATS = REG.cats || [{ id: 'willy', n: 'Willy', fell: 'getigert', ch: 'verschmust', dig: 1, p: 100, t: 'Willy ist verschmust. Er lässt sich gern kraulen und kommt, wenn man ihn ruft.' }];
 const catWho = (d) => { const h = ((Math.floor(d) * 2654435761 + st.year * 97) >>> 0) % 100; let s = 0; return CATS.find((c) => (s += c.p) > h) || CATS[0]; };
 
 // Hund: gehört zum eigenen Haushalt (GARD.dog, im Charaktermenü). Katzen meiden Gärten mit Hund: sie scharren seltener.
@@ -3010,6 +3021,9 @@ const crownBall = (T, p, sz) => {
 };
 // Blüten an die Ballen setzen (nur in der Blütezeit, die Ballen wachsen mit dem Laub)
 const placeBlos = (T) => { let n = 0; T.balls.forEach((b) => { if (!b.visible) return; const s = b.scale.x; b.userData.blos.forEach(([x, y, z, r]) => { bP.set(b.position.x + x * s, b.position.y + y * s, b.position.z + z * s); bS.setScalar(r * s); bQ.identity(); T.blosI.setMatrixAt(n++, bM.compose(bP, bQ, bS)); }); }); T.blosI.count = n; T.blosI.instanceMatrix.needsUpdate = true; };
+// Stammradius unten (wächst mit dem Alter) und in Höhe y über dem Boden: der Stamm läuft nach oben auf 55 % zu (unitCyl); die Leiter (64-figur.js) lehnt sich an diese Fläche
+const trunkR0 = (t) => Math.min(0.16, 0.035 + 0.009 * t.s.age);
+const trunkR = (t, y) => trunkR0(t) * (1 - 0.45 * Math.max(0, Math.min(1, y / (ulOf(t.art, t.ul).stem + 0.12))));
 const buildTree3 = (t, G) => {
   let T = TREES3[t.id];
   if (!T) { T = TREES3[t.id] = { g: new THREE.Group(), barkM: lam(0x8a6a4e), wsM: lam(0x9c9a52), crownM: new THREE.MeshPhongMaterial({ color: 0x6e9e58, flatShading: true, shininess: 0, specular: 0x000000 }), lightM: new THREE.MeshPhongMaterial({ color: 0x86b46a, flatShading: true, shininess: 0, specular: 0x000000 }), blosM: lam(0xffffff), fruitM: lam(0xd8402e), shadow: new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: 0x2a2620, transparent: true, opacity: 0.22, depthWrite: false })), key: '' }; T.shadow.rotation.x = -Math.PI / 2; T.shadow.position.y = 0.005; T.shadow.visible = false; scene.add(T.shadow); T.g.userData.tree = t.id; treesG.add(T.g); T.fade = 1; }
@@ -3017,7 +3031,7 @@ const buildTree3 = (t, G) => {
   T.g.position.set(t.x, 0, t.z); T.t = t;
   if (key === T.key) return T; T.key = key;
   while (T.g.children.length) T.g.remove(T.g.children[0]);
-  const age = t.s.age, rT = Math.min(0.16, 0.035 + 0.009 * age), base = new THREE.Vector3(0, stem, 0);
+  const age = t.s.age, rT = trunkR0(t), base = new THREE.Vector3(0, stem, 0);
   T.g.add(stick(T.barkM, new THREE.Vector3(0, 0, 0), UP, stem + 0.12, rT));
   if (T.geos) T.geos.forEach((g) => g.dispose()); if (T.blosI) T.blosI.dispose();
   T.balls = []; T.fruits = []; T.ws = []; T.geos = [];
@@ -3062,6 +3076,8 @@ const heapMound = new THREE.Mesh(new THREE.SphereGeometry(0.36, 14, 8, 0, Math.P
 // zweite Kiste (falls angelegt): links rottet es, rechts liegt der reife Kompost
 const heap2 = new THREE.Mesh(heap.geometry, heap.material.map((m) => m.clone())); propsG.add(heap2);
 const heapMound2 = new THREE.Mesh(heapMound.geometry, new THREE.MeshLambertMaterial({ color: 0x3a2a1c })); heapMound2.position.set(0, 0.325, 0); heap2.add(heapMound2);
+// Drehung des Schuppens in Grad um die Hochachse (GARD.shed.rot, Standard 0); Befestigungspunkte: shedPt in 60b-schuppen.js
+const shedAngle = () => ((GARD.shed && GARD.shed.rot) || 0) * Math.PI / 180;
 const SHED = { x: GARD.shed.x, z: GARD.shed.z, w: 1, d: 0.8, h: 1.15, top: 1.6 }, BARREL = { x: GARD.shed.x + 0.82, z: GARD.shed.z + 0.1 };
 const shedG = new THREE.Group(); shedG.position.set(SHED.x, 0, SHED.z); propsG.add(shedG);
 // Der Schuppen selbst entsteht in 60b-schuppen.js aus dem Baukasten (GARD.shed.kit)
@@ -3231,7 +3247,7 @@ const placeProps = () => {
   const big = !!(GARD.ups && GARD.ups.tank500), bs = big ? 1.22 : 1, bh = big ? 1.18 : 1; // große Tonne: 500 statt 300 l
   SHED.x = GARD.shed.x; SHED.z = GARD.shed.z; BARREL.x = SHED.x + SHED.w / 2 + 0.32 + (big ? 0.06 : 0); BARREL.z = SHED.z + 0.1;
   barrel.scale.set(bs, bh, bs); barrelTop.scale.set(bs, bs, 1);
-  shedG.position.set(SHED.x, 0, SHED.z); barrel.position.set(BARREL.x, 0.4 * bh, BARREL.z); barrelTop.position.set(BARREL.x, 0.79 * bh, BARREL.z);
+  shedG.position.set(SHED.x, 0, SHED.z); shedG.rotation.y = shedAngle(); barrel.position.set(BARREL.x, 0.4 * bh, BARREL.z); barrelTop.position.set(BARREL.x, 0.79 * bh, BARREL.z);
   BARREL2.x = BARREL.x; BARREL2.z = SHED.z - 0.46; [barrel2, barrelTop2, hose2].forEach((o) => { o.visible = !!GARD.tank2; });
   barrel2.position.set(BARREL2.x, 0.4, BARREL2.z); barrelTop2.position.set(BARREL2.x, 0.79, BARREL2.z); hose2.position.set(BARREL.x + 0.2, 0.12, (BARREL.z + BARREL2.z) / 2);
   FADERS[2].c.set(BARREL.x, 0.4, BARREL.z); FADERS[3].c.set(SHED.x, 1.0, SHED.z); hotelM.visible = !!GARD.hotel; hotelM.position.set(SHED.x - 0.3 * SHED.w, SHED.h - 0.2, SHED.z + SHED.d / 2 + 0.02);
@@ -3368,6 +3384,11 @@ const shedApply = () => {
   FADERS[3].mats = fadeMats(shedG); FADERS[3].fade = 1;
   return r;
 };
+// Befestigungspunkte (Sockel) im Koordinatensystem des Schuppens: Ursprung in der Mitte am Boden, x nach rechts, z zur Tür.
+// shedPt rechnet sie mit Position (GARD.shed.x, z) und Drehung (GARD.shed.rot in Grad, Standard 0) in die Welt um. Die Lichterkette
+// (85h-strom.js) fragt bei jedem Aufbau neu, damit sie dem Schuppen folgt, wenn er versetzt wird.
+const shedSock = (k) => ({ kl: [-SHED.w / 2 - 0.04, SHED.h - 0.02, SHED.d / 2 + 0.13], kr: [SHED.w / 2 + 0.04, SHED.h - 0.02, SHED.d / 2 + 0.13], kb: [-SHED.w / 2, SHED.h, SHED.d / 2 + 0.13] })[k];
+const shedPt = (k) => { const [lx, ly, lz] = shedSock(k); return new THREE.Vector3(lx, ly, lz).applyAxisAngle(new THREE.Vector3(0, 1, 0), shedAngle()).add(new THREE.Vector3(SHED.x, 0, SHED.z)); };
 let shedKey = '';
 const shedTick = () => { const key = JSON.stringify(kitOf()); if (key === shedKey) return; shedKey = key; shedApply(); if (typeof placeProps === 'function') placeProps(); };
 shedTick();
@@ -4010,15 +4031,18 @@ const figPlace = (c) => { buildGrid(); const q = nearestFree(c ? c.x : SHED.x - 
 // Mit großem Werkzeug in der Hand wird aus der allgemeinen Haltung die passende Bewegung; die Rechnung lief vorher über CMD.
 const WORKF = { dig: 260, rake: 200, water: 170 }; // ms je Bild
 const CLIMBT = [500, 1900, 4500, 5800]; // Leiter: anlehnen, hochsteigen, in der Krone arbeiten, herunter (ms)
-const nearTree = (x, z) => { let b = null, bd = 2.2; GARD.trees.forEach((t) => { const d = Math.hypot(t.x - x, t.z - z); if (d < bd) { bd = d; b = t; } }); return b; };
+const nearTree = (x, z) => { let b = null, bd = 3.4; GARD.trees.forEach((t) => { const d = Math.hypot(t.x - x, t.z - z); if (d < bd) { bd = d; b = t; } }); return b; };
 const startWork = (q, t) => {
   const c = FIG.carry, p = c === 'spaten' || c === 'gabel' ? 'dig' : c === 'rechen' ? 'rake' : q.pose;
   if (q.line) say(q.line); sfx(q.what, q.pose);
   const tr = c === 'leiter' ? nearTree(FIG.x, FIG.z) : null;
   if (tr) { // Leiter: Füße so hoch, dass die Hände in die Krone reichen
     const g = treeGeoAt(tr, st.day), bot = 2 * g.cy - g.H;
-    const h = Math.max(0.2, Math.min(1.4, bot - 0.25)), dx = tr.x - FIG.x, dz = tr.z - FIG.z, L = Math.hypot(dx, dz) || 1, lean = Math.min(L - 0.15, 0.35 + h * 0.35);
-    FIG.climb = { h, pick: q.what === 'Tpick' || q.pose === 'basket', fx: q.fx, popped: false, x: FIG.x, z: FIG.z, top: [FIG.x + dx / L * lean, h + CHRH * 0.8, FIG.z + dz / L * lean] };
+    // Die Leiter lehnt am Stamm: die Spitze berührt ihn in Handhöhe (Abstand zur Stammachse = Stammradius dort), der Fuß steht um die
+    // Anlehnung davor, auf der Seite, von der die Figur kommt. Nicht die Krone bestimmt den Abstand, sondern der Stamm.
+    const h = Math.max(0.2, Math.min(1.4, bot - 0.25)), ty = h + CHRH * 0.8, rr = trunkR(tr, ty), lean = 0.35 + h * 0.35;
+    let ux = FIG.x - tr.x, uz = FIG.z - tr.z; const L = Math.hypot(ux, uz) || 1; ux /= L; uz /= L;
+    FIG.climb = { h, pick: q.what === 'Tpick' || q.pose === 'basket', fx: q.fx, popped: false, sx: FIG.x, sz: FIG.z, x: tr.x + ux * (rr + lean), z: tr.z + uz * (rr + lean), top: [tr.x + ux * rr, ty, tr.z + uz * rr] };
     FIG.look = { x: tr.x, z: tr.z }; FIG.act = { pose: 'climb', until: t + CLIMBT[3], t0: t }; return;
   }
   FIG.act = { pose: p, until: t + (p === 'dig' ? 3200 : p === 'rake' ? 2800 : 2200), t0: t }; if (q.fx) popFx(FIG.x, FIG.z, q.fx);
@@ -4026,7 +4050,8 @@ const startWork = (q, t) => {
 // Bild auf der Leiter: [Haltung, Bild, Höhe der Füße]
 const climbAt = (e, C) => {
   const [a, b, c, d] = CLIMBT, h = C.h;
-  if (e < a) return ['climb', 0, 0];
+  if (e < a) { FIG.x = C.sx + (C.x - C.sx) * e / a; FIG.z = C.sz + (C.z - C.sz) * e / a; return ['climb', 0, 0]; } // zum Fuß der Leiter
+  FIG.x = C.x; FIG.z = C.z;
   if (e < b) return ['climb', Math.floor(e / 220) % 4, h * (e - a) / (b - a)];
   if (e < c) { if (!C.popped) { C.popped = true; if (C.fx) popFx(FIG.x, FIG.z, C.fx, h + CHRH * 1.1); } return ['reach', Math.floor(e / 300) % 4, h]; }
   return ['climb', Math.floor(e / 220) % 4, h * Math.max(0, 1 - (e - c) / (d - c))];
@@ -4343,11 +4368,14 @@ const CATT = {}; CATPOSES.forEach(([p, n]) => { for (let f = 0; f < n; f++) CATT
 // die anderen Nachbarskatzen (41-schaeden.js): gleiche Zeichnung, eigenes Fell; erst gezeichnet, wenn sie kommen
 const CATPAL = {
   luna: { fur: '#9a9fa6', dark: '#72777e', light: '#e2e4e6', pink: '#e0a2a0', eye: '#7aa04a', ink: '#3a3e44' },
-  karlo: { fur: '#3b3735', dark: '#2a2624', light: '#56504c', pink: '#9c6e6a', eye: '#d8bd3a', ink: '#111111', stripe: false },
-  paula: { fur: '#f5f0e7', dark: '#d8d0c2', light: '#ffffff', pink: '#ec9a92', eye: '#6b8a3a', ink: '#5a3418', patch: ['#e3913f', '#3b3735'] }
+  bo: { fur: '#3b3735', dark: '#2a2624', light: '#56504c', pink: '#9c6e6a', eye: '#d8bd3a', ink: '#111111', stripe: false },
+  nala: { fur: '#f5f0e7', dark: '#d8d0c2', light: '#ffffff', pink: '#ec9a92', eye: '#6b8a3a', ink: '#5a3418', patch: ['#e3913f', '#3b3735'] }
 };
-const CATTS = { mimi: CATT };
-const catTex = (who, pose) => {
+// alte Katzen-IDs (vor Etappe 1a) auf die neuen abbilden, falls ein älterer Stand oder ein Test sie noch nennt
+const CATOLD = { mimi: 'willy', karlo: 'bo', paula: 'nala' };
+const CATTS = { willy: CATT };
+const catTex = (who0, pose) => {
+  const who = CATOLD[who0] || who0;
   if (!CATTS[who]) { const keep = Object.assign({}, CATC), pal = CATPAL[who]; const T = {}; if (pal) { Object.assign(CATC, pal); CATPOSES.forEach(([p, n]) => { for (let f = 0; f < n; f++) T[p + f] = hiTex(128, 96, (g) => drawCat(g, p, f)); }); Object.keys(CATC).forEach((k) => delete CATC[k]); Object.assign(CATC, keep); } CATTS[who] = pal ? T : CATT; }
   return CATTS[who][pose];
 };
@@ -4591,7 +4619,7 @@ const animCat = (t, dt) => {
     catPlanDay(d, t, fast && CAT.st === 'off');
   }
   // der scheue Kater geht, wenn die Figur näher als gut einen Meter kommt
-  if (CAT.who === 'karlo' && chr.visible && ['sit', 'sleep', 'toRest'].includes(CAT.st) && Math.hypot(FIG.x - CAT.x, FIG.z - CAT.z) < 1.2) catAway(true);
+  if (CAT.who === 'bo' && chr.visible && ['sit', 'sleep', 'toRest'].includes(CAT.st) && Math.hypot(FIG.x - CAT.x, FIG.z - CAT.z) < 1.2) catAway(true);
   let pose = 'sit0', moving = false;
   if (CAT.hop) { // auf das Beet springen oder herunter
     const u = Math.min(1, (t - CAT.hop.t0) / 450); CAT.x = CAT.hop.x0 + (CAT.hop.x1 - CAT.hop.x0) * u; CAT.z = CAT.hop.z0 + (CAT.hop.z1 - CAT.hop.z0) * u; CAT.y = CAT.hop.y0 + (CAT.hop.y1 - CAT.hop.y0) * u + Math.sin(u * Math.PI) * 0.18;
@@ -4618,7 +4646,7 @@ const animCat = (t, dt) => {
   } else if (CAT.st === 'sit') { pose = (t % 4200) < 160 ? 'blink0' : 'sit0'; if (t - CAT.t0 > 7000) { CAT.st = 'sleep'; CAT.t0 = t; } }
   else if (CAT.st === 'sleep') pose = 'sleep' + (REDUCE ? 0 : Math.floor(t / 1300) % 2);
   if (!CAT.hop && CAT.st !== 'dig') CAT.y = 0;
-  showFlat(CAT.m, CAT.x, CAT.y + 0.004, CAT.z, catTex(CAT.who || 'mimi', pose));
+  showFlat(CAT.m, CAT.x, CAT.y + 0.004, CAT.z, catTex(CAT.who || 'willy', pose));
 };
 // für heute weg: läuft (schnell, wenn verscheucht) zum Gartenrand
 const catAway = (flee) => { CAT.away = st.year * 400 + Math.floor(st.day); CAT.flee = !!flee; if (CAT.hop || CAT.st === 'off' || CAT.st === 'gone') return; CAT.dig = null; const [ex, ez] = catEntry(); catGo(ex, ez); CAT.st = 'out'; };
@@ -4896,7 +4924,7 @@ const faunaTap = (sx, sy) => {
 // Rasen, sonnt sich, lässt sich streicheln und scharrt selten in frischer Saat (Tage aus dem Modell: SIM.cat mit own).
 // Sichtbar laufen höchstens PETMAX Tiere: der Hund und bis zu zwei Katzen.
 const PETCATPAL = {
-  getigert: Object.assign({}, CATC), grau: CATPAL.luna, schwarz: CATPAL.karlo, dreifarbig: CATPAL.paula,
+  getigert: Object.assign({}, CATC), grau: CATPAL.luna, schwarz: CATPAL.bo, dreifarbig: CATPAL.nala,
   weiss: { fur: '#f2eee6', dark: '#d6cfc2', light: '#ffffff', pink: '#ec9a92', eye: '#6b8a3a', ink: '#5a4a40', stripe: false }
 };
 // mit dem Fell einer Katze zeichnen: die gemeinsame Palette CATC wird kurz getauscht (wie catTex) und danach wiederhergestellt
@@ -5010,12 +5038,12 @@ const petBind = (box, again) => {
 // Hier: Zeichnung, Laufen, Katzen verjagen, Graben, Flecken, Buddelecke.
 // 128 × 96, Boden unten, Blick nach rechts
 const drawDog = (g, o, pose, f) => {
-  const [fur, dark, light] = DOGFUR[o.fur] || DOGFUR.braun, ink = '#2a211c', spots = o.fur === 'gefleckt';
+  const [fur, dark, light, spots] = DOGFUR[o.fur] || DOGFUR.braun, ink = '#2a211c';
   const leg = (x, y0, dx, col) => { fL(g, col, 7, [[x, y0], [x + dx * 0.5, y0 + 11], [x + dx, 88]]); fE(g, x + dx + 2, 89.5, 4.6, 2.6, col === fur ? light : dark); };
   const ear = (x, y, up) => (o.ears === 'steh' || up ? fP(g, dark, [[x - 6, y + 2], [x - 2, y - 15], [x + 4, y + 1]]) : fE(g, x - 4, y + 7, 4.6, 10, dark, 0.35));
   const head = (x, y, mood) => {
     if (o.ears !== 'steh') ear(x - 2, y - 6);
-    fE(g, x, y, 13, 11.5, fur); fE(g, x + 12, y + 5, 9.5, 6.5, light); fE(g, x + 20, y + 2.5, 3.2, 2.6, ink);
+    fE(g, x, y, 13, 11.5, fur); if (spots && spots[0] === light) fE(g, x + 6, y - 5, 2.6, 6, light); fE(g, x + 12, y + 5, 9.5, 6.5, light); fE(g, x + 20, y + 2.5, 3.2, 2.6, ink);
     if (o.ears === 'steh') ear(x - 2, y - 6, true);
     if (mood === 'closed') { g.strokeStyle = ink; g.lineWidth = 1.6; g.beginPath(); g.arc(x + 4, y - 2, 2.6, Math.PI * 1.15, Math.PI * 1.85); g.stroke(); }
     else { fE(g, x + 4, y - 2.5, 2.2, 2.7, ink); fE(g, x + 4.8, y - 3.4, 0.8, 0.8, '#fff'); }
@@ -5023,7 +5051,7 @@ const drawDog = (g, o, pose, f) => {
     else { g.strokeStyle = ink; g.lineWidth = 1.2; g.beginPath(); g.moveTo(x + 20, y + 5); g.quadraticCurveTo(x + 17, y + 9, x + 12, y + 8); g.stroke(); }
     if (mood === 'happy') fP(g, '#e88a8a', [[x + 13, y + 8], [x + 17, y + 8], [x + 15, y + 15]]);
   };
-  const body = (x, y, a, b, r) => { fE(g, x, y, a, b, fur, r || 0); fE(g, x + 3, y + b * 0.55, a * 0.7, b * 0.35, light, r || 0); if (spots) { fE(g, x - a * 0.35, y - b * 0.2, 7, 5, '#5b4636'); fE(g, x + a * 0.3, y - b * 0.35, 5, 4, '#a8733f'); } };
+  const body = (x, y, a, b, r) => { fE(g, x, y, a, b, fur, r || 0); fE(g, x + 3, y + b * 0.55, a * 0.7, b * 0.35, light, r || 0); if (spots) { fE(g, x - a * 0.35, y - b * 0.2, 7, 5, spots[0]); fE(g, x + a * 0.3, y - b * 0.35, 5, 4, spots[1]); } };
   const tail = (x, y, up) => fQ(g, fur, 5, x, y, x - 10, y - (up ? 14 : 4), x - 14 + (up ? 4 : 0), y - (up ? 26 : -6));
   if (pose === 'walk' || pose === 'pee') {
     const ph = f / 4 * Math.PI * 2, s = pose === 'pee' ? 0 : Math.sin(ph), by = 58 - Math.abs(Math.cos(ph)) * 1.2;
@@ -5414,7 +5442,7 @@ const CMD = {
   petAdd(sp) {
     const S = PETSP[sp], n = GARD.pets.filter((p) => p.sp === sp);
     if (!S || !petArten().includes(sp) || GARD.pets.length >= PETMAX || n.length >= S.max) return false;
-    CMD.pets(GARD.pets.concat([Object.assign({ sp }, S.def, { n: S.names.find((x) => !n.some((p) => p.n === x)) || S.def.n })])); return true;
+    CMD.pets(GARD.pets.concat([Object.assign({ sp }, petDef(sp), { n: petNames(sp).find((x) => !n.some((p) => p.n === x)) || petDef(sp).n })])); return true;
   },
   petDrop(sp, j) { let c = -1; CMD.pets(GARD.pets.filter((p) => p.sp !== sp || ++c !== j)); },
   petSet(sp, j, patch) { let c = -1; CMD.pets(GARD.pets.map((p) => (p.sp === sp && ++c === j ? Object.assign({}, p, patch) : p))); },
@@ -7479,7 +7507,7 @@ OBJX.push({
     }
     if (a === 'cshoo') {
       if (CAT.dug !== d) CMD.act('shoo', 'cat');
-      catAway(true); toast('Weg ist ' + (c.ch === 'scheu' || c.id === 'karlo' ? 'er' : 'sie') + '. Heute scharrt hier keine Katze mehr; auf Dauer helfen Zweige zwischen den Reihen' + (dogOn() ? '.' : ' oder ein Hund.'));
+      catAway(true); toast('Weg ist ' + (c.ch === 'scheu' || c.id === 'bo' ? 'er' : 'sie') + '. Heute scharrt hier keine Katze mehr; auf Dauer helfen Zweige zwischen den Reihen' + (dogOn() ? '.' : ' oder ein Hund.'));
     }
   }
 });
@@ -7945,9 +7973,8 @@ const lightsG = new THREE.Group(); scene.add(lightsG);
 const LCOL = { warm: [0xffc874], kalt: [0xe6f0ff], bunt: [0xff6b6b, 0xffd24a, 0x6bd16b, 0x6bb8ff, 0xd88bff] };
 let lightsKey = '';
 const lightsPath = (where) => {
-  const W = SHED.w, H = SHED.h, D = SHED.d, x = SHED.x, z = SHED.z + D / 2 + 0.13;
-  if (where === 'baum' && GARD.trees.length) { const t = GARD.trees.slice().sort((a, b) => Math.hypot(a.x - x, a.z - z) - Math.hypot(b.x - x, b.z - z))[0], a = new THREE.Vector3(x - W / 2, H, z), b = new THREE.Vector3(t.x, Math.max(1.2, ulOf(t.art, t.ul).stem + 0.2), t.z); return [a, b, 0.35]; }
-  return [new THREE.Vector3(x - W / 2 - 0.04, H - 0.02, z), new THREE.Vector3(x + W / 2 + 0.04, H - 0.02, z), 0.12];
+  if (where === 'baum' && GARD.trees.length) { const a = shedPt('kb'), t = GARD.trees.slice().sort((p, q) => Math.hypot(p.x - a.x, p.z - a.z) - Math.hypot(q.x - a.x, q.z - a.z))[0], b = new THREE.Vector3(t.x, Math.max(1.2, ulOf(t.art, t.ul).stem + 0.2), t.z); return [a, b, 0.35]; }
+  return [shedPt('kl'), shedPt('kr'), 0.12];
 };
 const buildLights = () => {
   lightsG.children.slice().forEach((o) => { lightsG.remove(o); if (o.geometry && o.geometry !== blosGeo) o.geometry.dispose(); if (o.material) o.material.dispose(); });
@@ -7972,7 +7999,7 @@ const eveTick = (t, dt) => {
   eveK += ((eveOn ? 1 : 0) - eveK) * Math.min(1, dt * 2.5);
   hemi.intensity = 0.62 - 0.4 * eveK; hemi.color.copy(hemi0).lerp(hemiEve, eveK); sunL.color.copy(sun0).lerp(sunEve, eveK); sunL.intensity = (sunL.userData.base != null ? sunL.userData.base : 0.5) * (1 - 0.75 * eveK);
   eveSky.style.opacity = eveK.toFixed(3);
-  const d = Math.floor(st.day), q = dI(d), key = JSON.stringify([pwrOf(), solarN(), SHED.w, SHED.h, GARD.trees.map((x) => [x.x, x.z])]);
+  const d = Math.floor(st.day), q = dI(d), key = JSON.stringify([pwrOf(), solarN(), SHED.x, SHED.z, SHED.w, SHED.h, SHED.d, GARD.shed.rot || 0, GARD.trees.map((x) => [x.x, x.z])]);
   if (key !== lightsKey) { lightsKey = key; buildLights(); }
   const lit = eveK > 0.05 && powOk('lights', q), gk = lit ? eveK : 0;
   lightsG.children.forEach((o) => { if (o.userData.glow) o.material.opacity = 0.9 * gk * (0.85 + 0.15 * Math.sin(t / 300 + o.position.x * 9)); else if (o.userData.col != null) o.material.color.set(gk > 0.1 ? o.userData.col : 0x9a978c); });
@@ -9316,6 +9343,11 @@ window.__api = {
   modelData: () => JSON.stringify({ gard: packGarden(), acts: ACTS, tacts: TACTS, autoWater, carry: CARRY, hist: HIST, jour: JOUR, year: st.year, done: st.done, vpick: st.vpick, rotNext: st.rotNext || null, heap0: st.heap0 || null, seeds: st.seeds, reiser: st.reiser, goals: Object.keys(st.goals).sort() }),
   simHash: () => { let h = 2166136261; const add = (v) => { const s = Number.isFinite(v) ? v.toFixed(6) : String(v); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } }; Object.keys(SIM).sort().forEach((k) => { const a = SIM[k]; if (a && a.length && typeof a[0] === 'number') a.forEach(add); }); cells.forEach((c) => { ['yf', 'ns', 'ws', 'hs', 'vig'].forEach((k) => { const a = c[k]; if (a && a.length) Array.from(a).forEach(add); }); }); if (SIM.heap) ['mat', 'raw'].forEach((k) => SIM.heap[k].forEach(add)); Object.keys(TSIM).sort().forEach((k) => { const r = TSIM[k]; add(r.kg); add(JSON.stringify(r.end)); Array.from(r.leaf).forEach(add); Array.from(r.ws).forEach(add); r.grp.forEach((q) => { add(q.kg); add(q.F); }); }); return h.toString(16); },
   // Obstbäume: Zugriff für Tests (Modell und Befehle, keine Modusschalter)
+  // Etappe 1a: Schuppen versetzen (und drehen), Enden der Lichterkette, Leiter an einem Baum anlegen (Prüfhaken)
+  shedTo: (x, z, rot) => { GARD.shed.x = x; GARD.shed.z = z; if (rot != null) GARD.shed.rot = rot; placeProps(); buildGrid(); },
+  lightsEnds: () => { eveTick(0, 0); const l = lightsG.children.find((o) => o.isLine), p = l && l.geometry.getAttribute('position'); return p ? [[p.getX(0), p.getY(0), p.getZ(0)], [p.getX(p.count - 1), p.getY(p.count - 1), p.getZ(p.count - 1)]] : null; },
+  catTexOk: (id) => !!catTex(id, 'sit0'),
+  ladderAt: (i) => { const t = GARD.trees[i]; FIG.carry = 'leiter'; FIG.x = t.x + 0.4; FIG.z = t.z + 2; FIG.climb = null; startWork({ what: 'Tcut', pose: 'reach' }, 0); const C = FIG.climb; if (!C) return null; FIG.x = C.x; FIG.z = C.z; return { axis: [t.x, t.z], top: C.top, base: [C.x, C.z], rTop: Math.hypot(C.top[0] - t.x, C.top[2] - t.z), rStem: trunkR(t, C.top[1]), dBase: Math.hypot(C.x - t.x, C.z - t.z) }; },
   tx: (f) => f({ INFO, infoDot, get TSIM() { return TSIM; }, get ACTS() { return ACTS; }, get GARD() { return GARD; }, get TACTS() { return TACTS; }, get WX() { return WX; }, set WX(w) { WX = w; }, st, treeYear, treesRun, treePreview, treeProject, pruneSuggest, treeTasks, treeCan, wxYear, genWX, runSim, sortOf, ulOf, OBST, OSORT, OUL, selectTree, renderPanel, bedLight, BEDS, cells, get SIM() { return SIM; }, fruitTo, treeStage, treeMood, phaseOf, mkPhase, resim, harvestByK, WIN, CROP, lookOf, grassDone, grassApply, grassLitres, get MEAD() { return MEAD; }, startMow, heapSim, scene, drawChr, chrWorn, figDo, treeSpot, bedSpot, FIG, TREES3, pondAmph, pondSpotAt, pondPlaceStart, POND3, gridFree: (x, z) => { buildGrid(); const q = gIdx(x, z); return q >= 0 && !!GRID.free[q]; }, chrY: () => chr.position.y, DOG, CAT, PCAT, ownCats, catWho, dogDays, birdLoss, scareEff, CATS, dogSpots, dogFresh, birdBed, treeYear, get POWER() { return POWER; }, powOk, powerDialog, eveSet, shedKitDialog, get eveK() { return eveK; }, fountainOn, vorkOk, kitOf, buildAt, buildNow, buildEta, kitSteps, UPS, get TANK() { return TANK; }, shedKitDialog, roofShade, hedgeH, hedgeAt, hedgeShadeEst, HEDGE3, bathFull, bathSpotAt, guestsOf, perches, hedgeDialog }),
   // Cozy-Einstieg und Spielspaß: Bildschirmpunkte von Beeten und Feldern, Stimmung, neuer Tag (für Tests)
   bedXY: (n) => { const b = BEDS[n], [x, y] = proj(b.x, b.h, b.z), r = stageEl.getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; },

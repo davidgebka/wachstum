@@ -59,9 +59,8 @@ const lightsG = new THREE.Group(); scene.add(lightsG);
 const LCOL = { warm: [0xffc874], kalt: [0xe6f0ff], bunt: [0xff6b6b, 0xffd24a, 0x6bd16b, 0x6bb8ff, 0xd88bff] };
 let lightsKey = '';
 const lightsPath = (where) => {
-  const W = SHED.w, H = SHED.h, D = SHED.d, x = SHED.x, z = SHED.z + D / 2 + 0.13;
-  if (where === 'baum' && GARD.trees.length) { const t = GARD.trees.slice().sort((a, b) => Math.hypot(a.x - x, a.z - z) - Math.hypot(b.x - x, b.z - z))[0], a = new THREE.Vector3(x - W / 2, H, z), b = new THREE.Vector3(t.x, Math.max(1.2, ulOf(t.art, t.ul).stem + 0.2), t.z); return [a, b, 0.35]; }
-  return [new THREE.Vector3(x - W / 2 - 0.04, H - 0.02, z), new THREE.Vector3(x + W / 2 + 0.04, H - 0.02, z), 0.12];
+  if (where === 'baum' && GARD.trees.length) { const a = shedPt('kb'), t = GARD.trees.slice().sort((p, q) => Math.hypot(p.x - a.x, p.z - a.z) - Math.hypot(q.x - a.x, q.z - a.z))[0], b = new THREE.Vector3(t.x, Math.max(1.2, ulOf(t.art, t.ul).stem + 0.2), t.z); return [a, b, 0.35]; }
+  return [shedPt('kl'), shedPt('kr'), 0.12];
 };
 const buildLights = () => {
   lightsG.children.slice().forEach((o) => { lightsG.remove(o); if (o.geometry && o.geometry !== blosGeo) o.geometry.dispose(); if (o.material) o.material.dispose(); });
@@ -86,7 +85,7 @@ const eveTick = (t, dt) => {
   eveK += ((eveOn ? 1 : 0) - eveK) * Math.min(1, dt * 2.5);
   hemi.intensity = 0.62 - 0.4 * eveK; hemi.color.copy(hemi0).lerp(hemiEve, eveK); sunL.color.copy(sun0).lerp(sunEve, eveK); sunL.intensity = (sunL.userData.base != null ? sunL.userData.base : 0.5) * (1 - 0.75 * eveK);
   eveSky.style.opacity = eveK.toFixed(3);
-  const d = Math.floor(st.day), q = dI(d), key = JSON.stringify([pwrOf(), solarN(), SHED.w, SHED.h, GARD.trees.map((x) => [x.x, x.z])]);
+  const d = Math.floor(st.day), q = dI(d), key = JSON.stringify([pwrOf(), solarN(), SHED.x, SHED.z, SHED.w, SHED.h, SHED.d, GARD.shed.rot || 0, GARD.trees.map((x) => [x.x, x.z])]);
   if (key !== lightsKey) { lightsKey = key; buildLights(); }
   const lit = eveK > 0.05 && powOk('lights', q), gk = lit ? eveK : 0;
   lightsG.children.forEach((o) => { if (o.userData.glow) o.material.opacity = 0.9 * gk * (0.85 + 0.15 * Math.sin(t / 300 + o.position.x * 9)); else if (o.userData.col != null) o.material.color.set(gk > 0.1 ? o.userData.col : 0x9a978c); });

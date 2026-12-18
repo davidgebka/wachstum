@@ -3,9 +3,9 @@
 // Es gibt keine Minuspunkte, aber zu jedem Schaden eine Gegenmaßnahme.
 
 // Nachbarskatzen: wer an einem Besuchstag kommt, hängt fest an Tag und Jahr (wie das Wetter). Der Charakter ändert,
-// wie gern sie scharrt, wie sie auf Streicheln, Rufen und Verscheuchen reagiert. Die getigerte Mimi kommt am häufigsten.
-// Die Liste kommt aus dem Regionen-Paket (REG.cats); ohne Eintrag besucht nur Mimi den Garten.
-const CATS = REG.cats || [{ id: 'mimi', n: 'Mimi', fell: 'getigert', ch: 'verschmust', dig: 1, p: 100, t: 'Mimi ist verschmust. Sie lässt sich gern kraulen und kommt, wenn man sie ruft.' }];
+// wie gern sie scharrt, wie sie auf Streicheln, Rufen und Verscheuchen reagiert. Der getigerte Willy kommt am häufigsten.
+// Die Liste kommt aus dem Regionen-Paket (REG.cats); ohne Eintrag besucht nur Willy den Garten.
+const CATS = REG.cats || [{ id: 'willy', n: 'Willy', fell: 'getigert', ch: 'verschmust', dig: 1, p: 100, t: 'Willy ist verschmust. Er lässt sich gern kraulen und kommt, wenn man ihn ruft.' }];
 const catWho = (d) => { const h = ((Math.floor(d) * 2654435761 + st.year * 97) >>> 0) % 100; let s = 0; return CATS.find((c) => (s += c.p) > h) || CATS[0]; };
 
 // Hund: gehört zum eigenen Haushalt (GARD.dog, im Charaktermenü). Katzen meiden Gärten mit Hund: sie scharren seltener.

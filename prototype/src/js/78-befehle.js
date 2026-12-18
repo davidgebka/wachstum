@@ -22,7 +22,7 @@ const CMD = {
   petAdd(sp) {
     const S = PETSP[sp], n = GARD.pets.filter((p) => p.sp === sp);
     if (!S || !petArten().includes(sp) || GARD.pets.length >= PETMAX || n.length >= S.max) return false;
-    CMD.pets(GARD.pets.concat([Object.assign({ sp }, S.def, { n: S.names.find((x) => !n.some((p) => p.n === x)) || S.def.n })])); return true;
+    CMD.pets(GARD.pets.concat([Object.assign({ sp }, petDef(sp), { n: petNames(sp).find((x) => !n.some((p) => p.n === x)) || petDef(sp).n })])); return true;
   },
   petDrop(sp, j) { let c = -1; CMD.pets(GARD.pets.filter((p) => p.sp !== sp || ++c !== j)); },
   petSet(sp, j, patch) { let c = -1; CMD.pets(GARD.pets.map((p) => (p.sp === sp && ++c === j ? Object.assign({}, p, patch) : p))); },
