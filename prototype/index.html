@@ -5052,14 +5052,6 @@ const tapList = () => {
 };
 // Schnecken antippen: derselbe Eingriff wie „Schnecken sammeln“ im Beet
 const collectSlug = (c) => { const b = c.b; if (!hasAct('slug', b.id, Math.floor(st.day))) CMD.act('slug', b.id); if (isCozy()) { figDo(c, 'kneel', 'Ab mit euch, Schnecken.', heartSm); return ''; } return 'Schnecken in Beet ' + b.id + ' abgesammelt. Das hilft ein paar Tage.'; };
-const faunaTap = (sx, sy) => {
-  if (!faunaG.visible || st.roots) return false;
-  const ppm = curPPM(); let best = null, bd = 1e9;
-  tapList().forEach(([m, cy, size, fn]) => { const p = m.position, [px, py] = proj(p.x, p.y + cy + (m.userData.h || 0) * 0.35, p.z), r = Math.max(16, size * ppm * 0.6), dist = Math.hypot(px - sx, py - sy); if (dist < r && dist < bd) { bd = dist; best = [m, fn]; } });
-  if (!best) return false;
-  const txt = best[1](); if (txt) showTip(best[0], txt);
-  return true;
-};
 // ---------- Haustiere: eigene Katze und der Reiter „Haustiere“ im Charaktermenü (R6b) ----------
 // Die Arten und ihre Voreinstellungen stehen in 16-haustiere.js, der Hund in 67-hund.js, die Wirkung im Modell in 41-schaeden.js.
 // Die eigene Katze nutzt die Zeichnung der Nachbarskatzen (drawCat, CATC in 66-getier.js) mit eigenem Fell. Sie streift über den
@@ -5465,19 +5457,43 @@ const autoLevel = () => {
 };
 // Eingabe
 const ptrs = new Map(); let gest = null, moved = 0, lastTap = 0;
-const pick = (x, y) => {
+// Treffer auf Pflanze (Sprite mit Deckkraft) oder Beet; d ist der Abstand zur Kamera an der Tippstelle
+const pickAt = (x, y) => {
   const ndc = new THREE.Vector2(x / vp.w * 2 - 1, -(y / vp.h) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cam);
-  if (st.el <= 75) { const hits = rc.intersectObjects(cells.filter((c) => c.spr.visible).map((c) => c.spr)); for (const h of hits) { const c = h.object.userData.cell, tx = texFor(c.look, false), u = h.uv; if (!u) continue; const px = Math.floor(u.x * tx.cv.width), py = Math.floor((1 - u.y) * tx.cv.height); if (tx.alpha[(py * tx.cv.width + px) * 4 + 3] > 40) return c; } }
+  if (st.el <= 75) { const hits = rc.intersectObjects(cells.filter((c) => c.spr.visible).map((c) => c.spr)); for (const h of hits) { const c = h.object.userData.cell, tx = texFor(c.look, false), u = h.uv; if (!u) continue; const px = Math.floor(u.x * tx.cv.width), py = Math.floor((1 - u.y) * tx.cv.height); if (tx.alpha[(py * tx.cv.width + px) * 4 + 3] > 40) return { c, d: h.distance - 0.001, plant: true }; } }
   const objs = []; BEDS.forEach((b) => { if (b.top.visible) objs.push(b.top); if (b.box.visible) objs.push(b.box); });
   const hit = rc.intersectObjects(objs)[0];
-  if (hit) { const b = hit.object.userData.bed, i = Math.max(0, Math.min(b.nx - 1, Math.floor((hit.point.x - (b.x - b.w / 2)) / CELL))), j = Math.max(0, Math.min(b.nz - 1, Math.floor((b.z + b.d / 2 - hit.point.z) / CELL))); return b.cells[j * b.nx + i]; }
+  if (hit) { const b = hit.object.userData.bed, i = Math.max(0, Math.min(b.nx - 1, Math.floor((hit.point.x - (b.x - b.w / 2)) / CELL))), j = Math.max(0, Math.min(b.nz - 1, Math.floor((b.z + b.d / 2 - hit.point.z) / CELL))); return { c: b.cells[j * b.nx + i], d: hit.distance, plant: false }; }
   return null;
 };
+const pick = (x, y) => { const r = pickAt(x, y); return r ? r.c : null; };
 // Obstbaum antippen: Stamm, Äste oder Krone
 const pickTree = (x, y) => {
   const ndc = new THREE.Vector2(x / vp.w * 2 - 1, -(y / vp.h) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cam);
   const h = rc.intersectObjects(Object.values(TREES3).filter((T) => T.fade > 0.5).map((T) => T.g), true).find((q) => q.object.visible); if (!h) return null;
   let o = h.object; while (o && !o.userData.tree) o = o.parent; return o ? { id: o.userData.tree, d: h.distance } : null;
+};
+// Antippen: eine Regel. Was man sieht und genau trifft, gewinnt (Interface-Review A6).
+// Alle Kandidaten mit genauem Treffer (Sprite mit Deckkraft, Mesh im Strahl) werden gesammelt, der vorderste zählt.
+// Tiere ziehen nur bei genauem Treffer vor (Tiere unter 14 px Bildbreite: Mindestfläche mit 7 px Radius); der große Radius gilt nur, wenn sonst nichts getroffen ist.
+const hitAt = (x, y) => {
+  const ndc = new THREE.Vector2(x / vp.w * 2 - 1, -(y / vp.h) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cam);
+  const out = [], ppm = curPPM(), org = rc.ray.origin, dir = rc.ray.direction;
+  const pc = pickAt(x, y); if (pc) out.push({ k: pc.plant ? 'pflanze' : 'beet', ref: pc.c, dist: pc.d });
+  if (!st.brush) { const t = pickTree(x, y); if (t) out.push({ k: 'baum', ref: t.id, dist: t.d }); }
+  if (st.lvl === 'garden' && !st.brush && !st.gedit) { const o = objPick(x, y, true); if (o) out.push({ k: o.k === 'fig' ? 'figur' : 'obj', ref: o, dist: o.d }); }
+  const tl = faunaG.visible && !st.roots ? tapList() : [];
+  tl.forEach((e) => {
+    const [m, cy, size] = e, h = rayHit(rc, m); if (h) { out.push({ k: 'tier', ref: e, dist: h.distance - 0.002 }); return; }
+    if ((m.isSprite ? m.scale.x : m.userData.w || size) * ppm < 14) { const p = m.position, [px, py] = proj(p.x, p.y + cy + (m.userData.h || 0) * 0.35, p.z); if (Math.hypot(px - x, py - y) < 7) out.push({ k: 'tier', ref: e, dist: p.clone().sub(org).dot(dir) - 0.002 }); }
+  });
+  if (!out.length) {
+    let best = null, bd = 1e9;
+    tl.forEach((e) => { const [m, cy, size] = e, p = m.position, [px, py] = proj(p.x, p.y + cy + (m.userData.h || 0) * 0.35, p.z), r = Math.max(16, size * ppm * 0.6), dist = Math.hypot(px - x, py - y); if (dist < r && dist < bd) { bd = dist; best = e; } });
+    if (best) out.push({ k: 'tier', ref: best, dist: 0 });
+  }
+  out.sort((a, b) => a.dist - b.dist);
+  return out[0] || null;
 };
 canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 // Malen (Pflanz-Editor mit gewähltem Pinsel) und Verschieben (Garten bearbeiten)
@@ -5515,16 +5531,16 @@ const endPtr = (e) => {
       if (tpTap(e.offsetX, e.offsetY)) { lastTap = now; return; }
       // Cozy: ein gewähltes Werkzeug geht vor, sonst fängt ein vorbeifliegendes Tier den Tipp ab
       if (isCozy() && toolTap(pick(e.offsetX, e.offsetY))) { lastTap = now; return; }
-      // Tiere zuerst: Katze streicheln, Schnecken sammeln, sonst ein kurzer Text am Tier
-      if (faunaTap(e.offsetX, e.offsetY)) { lastTap = now; return; }
-      const c = pick(e.offsetX, e.offsetY), tp = !st.brush && (st.lvl === 'garden' || !c) ? pickTree(e.offsetX, e.offsetY) : null;
+      // eine Regel: der vorderste genaue Treffer gewinnt (hitAt)
+      const h = hitAt(e.offsetX, e.offsetY), c = h && (h.k === 'pflanze' || h.k === 'beet') ? h.ref : null;
+      if (h && h.k === 'tier') { const txt = h.ref[3](); if (txt) showTip(h.ref[0], txt); lastTap = now; return; }
       // Cozy: reife Pflanze antippen erntet
       if (isCozy() && c && czTapRipe(c)) { lastTap = now; return; }
-      if (tp && isCozy() && ripeTree(treeById(tp.id) || {}, today()).length) { czPickShow(treeById(tp.id)); lastTap = now; return; }
-      if (tp) { objClose(); selectTree(tp.id); lastTap = now; return; }
-      // Kompost, Tonne, Schuppen: kleines Menü am Objekt
-      if (!c && objTap(e.offsetX, e.offsetY)) { lastTap = now; return; }
-      if (!c && isCozy()) { const g = groundAt(e.offsetX, e.offsetY); if (g) { FIG.queue = null; walkTo(g.x, g.z); } }
+      if (h && h.k === 'baum') { if (isCozy() && ripeTree(treeById(h.ref) || {}, today()).length) { czPickShow(treeById(h.ref)); lastTap = now; return; } objClose(); selectTree(h.ref); lastTap = now; return; }
+      // Kompost, Tonne, Schuppen, Figur: kleines Menü am Objekt; ein Tipp ins Leere schließt ein offenes Menü
+      if (h && (h.k === 'obj' || h.k === 'figur')) { objShow(h.ref); lastTap = now; return; }
+      if (!h && objTap(e.offsetX, e.offsetY)) { lastTap = now; return; }
+      if (!h && isCozy()) { const g = groundAt(e.offsetX, e.offsetY); if (g) { FIG.queue = null; walkTo(g.x, g.z); } }
       if (c) {
         if (st.lvl === 'garden' || c.b.n !== st.bed) focusBed(c.b.n, c.k);
         else { if (now - lastTap < 350 && c.k === st.sel && !isCozy()) focusCell(c.k); else { st.sel = c.k; refresh(); } }
@@ -7548,9 +7564,23 @@ const OBJX = []; // weitere antippbare Objekte: { k, mesh: () => Object3D|null, 
 const objCands = () => [[heap, 'heap'], [barrel, 'tonne'], [barrelTop, 'tonne'], [shedG, 'shed']]
   .concat(GARD.heap2 ? [[heap2, 'heap2']] : []).concat(GARD.tank2 ? [[barrel2, 'tonne'], [barrelTop2, 'tonne']] : [])
   .concat(OBJX.map((x) => [x.mesh(), x.k]).filter((r) => r[0] && r[0].visible));
-const objPick = (sx, sy) => {
+// Deckkraft an einer Trefferstelle: Texturen mit Ausschnitt (Sprites, Tiere, Figur) zählen nur, wo sie etwas zeigen
+const alphaAt = (m, uv) => {
+  const t = m.map, im = t && t.image; if (!im || !im.width) return 1;
+  try {
+    const x = Math.max(0, Math.min(im.width - 1, Math.floor(uv.x * im.width))), y = Math.max(0, Math.min(im.height - 1, Math.floor((t.flipY === false ? uv.y : 1 - uv.y) * im.height)));
+    let g = im.getContext ? im.getContext('2d') : null;
+    if (!g) { alphaSc.width = im.width; alphaSc.height = im.height; g = alphaSc.getContext('2d', { willReadFrequently: true }); g.clearRect(0, 0, im.width, im.height); g.drawImage(im, 0, 0); }
+    return g.getImageData(x, y, 1, 1).data[3] / 255;
+  } catch (e) { return 1; }
+};
+const alphaSc = document.createElement('canvas');
+// erster Treffer auf o (samt Kindern), der nicht durch einen durchsichtigen Texturpunkt geht
+const sichtbar = (q) => { for (; q; q = q.parent) if (!q.visible) return false; return true; };
+const rayHit = (rc, o) => { for (const h of rc.intersectObject(o, true)) { const m = h.object.material; if (!sichtbar(h.object)) continue; if (!h.uv || !m || Array.isArray(m) || !m.map || !(m.transparent || m.alphaTest > 0) || alphaAt(m, h.uv) >= Math.max(0.157, m.alphaTest || 0)) return h; } return null; };
+const objPick = (sx, sy, ohneTiere) => {
   const ndc = new THREE.Vector2(sx / vp.w * 2 - 1, -(sy / vp.h) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cam);
-  let best = null; objCands().forEach(([o, k]) => { const h = rc.intersectObject(o, true)[0]; if (h && (!best || h.distance < best.d)) best = { d: h.distance, k, o }; });
+  let best = null; objCands().forEach(([o, k]) => { if (ohneTiere && /^(cat|dog|pcat)/.test(k)) return; const h = rayHit(rc, o); if (h && (!best || h.distance < best.d)) best = { d: h.distance, k, o }; });
   return best;
 };
 // Aufgaben, die gerade zu diesem Objekt gehören (Umsetzen, Tonne leeren, Riss flicken)
@@ -7592,7 +7622,8 @@ const objPlace = () => {
 const objOpen = (k, o) => { objAt = { k, o }; objRender(); };
 const objClose = () => { objAt = null; objEl.hidden = true; };
 // Tipp in den Garten: ein Objekt getroffen?
-const objTap = (sx, sy) => { if (st.lvl !== 'garden' || st.brush || st.gedit) return false; const hit = objPick(sx, sy); if (!hit) { if (objAt) { objClose(); return true; } return false; } objOpen(hit.k, hit.k === 'tonne' ? barrel : hit.o === heap2 ? heap2 : hit.o); return true; };
+const objShow = (hit) => objOpen(hit.k, hit.k === 'tonne' ? barrel : hit.o === heap2 ? heap2 : hit.o);
+const objTap = (sx, sy) => { if (st.lvl !== 'garden' || st.brush || st.gedit) return false; const hit = objPick(sx, sy); if (!hit) { if (objAt) { objClose(); return true; } return false; } objShow(hit); return true; };
 objEl.addEventListener('click', (e) => {
   const b = e.target.closest('[data-o]'); if (!b || b.disabled || !objAt) return; const a = b.dataset.o, k = objAt.k, d = Math.floor(st.day);
   if (a === 'x') { objClose(); return; }
@@ -9790,7 +9821,7 @@ window.__api = {
   lightsEnds: () => { eveTick(0, 0); const l = lightsG.children.find((o) => o.isLine), p = l && l.geometry.getAttribute('position'); return p ? [[p.getX(0), p.getY(0), p.getZ(0)], [p.getX(p.count - 1), p.getY(p.count - 1), p.getZ(p.count - 1)]] : null; },
   catTexOk: (id) => !!catTex(id, 'sit0'),
   ladderAt: (i) => { const t = GARD.trees[i]; FIG.carry = 'leiter'; FIG.x = t.x + 0.4; FIG.z = t.z + 2; FIG.climb = null; startWork({ what: 'Tcut', pose: 'reach' }, 0); const C = FIG.climb; if (!C) return null; FIG.x = C.x; FIG.z = C.z; return { axis: [t.x, t.z], top: C.top, base: [C.x, C.z], rTop: Math.hypot(C.top[0] - t.x, C.top[2] - t.z), rStem: trunkR(t, C.top[1]), dBase: Math.hypot(C.x - t.x, C.z - t.z) }; },
-  tx: (f) => f({ INFO, infoDot, get TSIM() { return TSIM; }, get ACTS() { return ACTS; }, get GARD() { return GARD; }, get TACTS() { return TACTS; }, get WX() { return WX; }, set WX(w) { WX = w; }, st, treeYear, treesRun, treePreview, treeProject, pruneSuggest, treeTasks, treeCan, wxYear, genWX, runSim, sortOf, ulOf, OBST, OSORT, OUL, selectTree, renderPanel, bedLight, BEDS, cells, get SIM() { return SIM; }, fruitTo, treeStage, treeMood, phaseOf, mkPhase, resim, harvestByK, WIN, CROP, lookOf, grassDone, grassApply, grassLitres, get MEAD() { return MEAD; }, startMow, heapSim, scene, drawChr, chrWorn, figDo, treeSpot, bedSpot, FIG, TREES3, pondAmph, pondSpotAt, pondPlaceStart, POND3, gridFree: (x, z) => { buildGrid(); const q = gIdx(x, z); return q >= 0 && !!GRID.free[q]; }, chrY: () => chr.position.y, DOG, CAT, PCAT, ownCats, catWho, dogDays, birdLoss, scareEff, CATS, dogSpots, dogFresh, birdBed, treeYear, get POWER() { return POWER; }, powOk, powerDialog, eveSet, shedKitDialog, get eveK() { return eveK; }, fountainOn, vorkOk, kitOf, buildAt, buildNow, buildEta, kitSteps, UPS, get TANK() { return TANK; }, shedKitDialog, roofShade, hedgeH, hedgeAt, hedgeShadeEst, HEDGE3, bathFull, bathSpotAt, guestsOf, perches, hedgeDialog, waterEff, hahnOn, hoseTap, sprOn, REG, REGIONS, sprSpot, RAST, rastSpot, rastStart, rastEnd, rastGuard, rastAuto, animRast, rastTraceM, rastBird, rastMs, OBJX, wxNow, wdOf, drawDog, DOGFUR }),
+  tx: (f) => f({ INFO, infoDot, get TSIM() { return TSIM; }, get ACTS() { return ACTS; }, get GARD() { return GARD; }, get TACTS() { return TACTS; }, get WX() { return WX; }, set WX(w) { WX = w; }, st, treeYear, treesRun, treePreview, treeProject, pruneSuggest, treeTasks, treeCan, wxYear, genWX, runSim, sortOf, ulOf, OBST, OSORT, OUL, selectTree, renderPanel, bedLight, BEDS, cells, get SIM() { return SIM; }, fruitTo, treeStage, treeMood, phaseOf, mkPhase, resim, harvestByK, WIN, CROP, lookOf, grassDone, grassApply, grassLitres, get MEAD() { return MEAD; }, startMow, heapSim, scene, R, cam, vp, pick, pickTree, objPick, proj, curPPM, hitAt, showFlat, catTex, dogTexFor, slugT, BIRDT, SLUGM, BIRDS, LADY, dogOn, catHere, tapList, objCands, chr, faunaG, drawChr, chrWorn, figDo, treeSpot, bedSpot, FIG, TREES3, pondAmph, pondSpotAt, pondPlaceStart, POND3, gridFree: (x, z) => { buildGrid(); const q = gIdx(x, z); return q >= 0 && !!GRID.free[q]; }, chrY: () => chr.position.y, DOG, CAT, PCAT, ownCats, catWho, dogDays, birdLoss, scareEff, CATS, dogSpots, dogFresh, birdBed, treeYear, get POWER() { return POWER; }, powOk, powerDialog, eveSet, shedKitDialog, get eveK() { return eveK; }, fountainOn, vorkOk, kitOf, buildAt, buildNow, buildEta, kitSteps, UPS, get TANK() { return TANK; }, shedKitDialog, roofShade, hedgeH, hedgeAt, hedgeShadeEst, HEDGE3, bathFull, bathSpotAt, guestsOf, perches, hedgeDialog, waterEff, hahnOn, hoseTap, sprOn, REG, REGIONS, sprSpot, RAST, rastSpot, rastStart, rastEnd, rastGuard, rastAuto, animRast, rastTraceM, rastBird, rastMs, OBJX, wxNow, wdOf, drawDog, DOGFUR }),
   // Cozy-Einstieg und Spielspaß: Bildschirmpunkte von Beeten und Feldern, Stimmung, neuer Tag (für Tests)
   bedXY: (n) => { const b = BEDS[n], [x, y] = proj(b.x, b.h, b.z), r = stageEl.getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; },
   cellXY: (k) => { const c = cells[k], [x, y] = proj(c.x, c.b.h + 0.08, c.z), r = stageEl.getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; },

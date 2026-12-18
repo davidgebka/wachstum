@@ -63,19 +63,43 @@ const autoLevel = () => {
 };
 // Eingabe
 const ptrs = new Map(); let gest = null, moved = 0, lastTap = 0;
-const pick = (x, y) => {
+// Treffer auf Pflanze (Sprite mit Deckkraft) oder Beet; d ist der Abstand zur Kamera an der Tippstelle
+const pickAt = (x, y) => {
   const ndc = new THREE.Vector2(x / vp.w * 2 - 1, -(y / vp.h) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cam);
-  if (st.el <= 75) { const hits = rc.intersectObjects(cells.filter((c) => c.spr.visible).map((c) => c.spr)); for (const h of hits) { const c = h.object.userData.cell, tx = texFor(c.look, false), u = h.uv; if (!u) continue; const px = Math.floor(u.x * tx.cv.width), py = Math.floor((1 - u.y) * tx.cv.height); if (tx.alpha[(py * tx.cv.width + px) * 4 + 3] > 40) return c; } }
+  if (st.el <= 75) { const hits = rc.intersectObjects(cells.filter((c) => c.spr.visible).map((c) => c.spr)); for (const h of hits) { const c = h.object.userData.cell, tx = texFor(c.look, false), u = h.uv; if (!u) continue; const px = Math.floor(u.x * tx.cv.width), py = Math.floor((1 - u.y) * tx.cv.height); if (tx.alpha[(py * tx.cv.width + px) * 4 + 3] > 40) return { c, d: h.distance - 0.001, plant: true }; } }
   const objs = []; BEDS.forEach((b) => { if (b.top.visible) objs.push(b.top); if (b.box.visible) objs.push(b.box); });
   const hit = rc.intersectObjects(objs)[0];
-  if (hit) { const b = hit.object.userData.bed, i = Math.max(0, Math.min(b.nx - 1, Math.floor((hit.point.x - (b.x - b.w / 2)) / CELL))), j = Math.max(0, Math.min(b.nz - 1, Math.floor((b.z + b.d / 2 - hit.point.z) / CELL))); return b.cells[j * b.nx + i]; }
+  if (hit) { const b = hit.object.userData.bed, i = Math.max(0, Math.min(b.nx - 1, Math.floor((hit.point.x - (b.x - b.w / 2)) / CELL))), j = Math.max(0, Math.min(b.nz - 1, Math.floor((b.z + b.d / 2 - hit.point.z) / CELL))); return { c: b.cells[j * b.nx + i], d: hit.distance, plant: false }; }
   return null;
 };
+const pick = (x, y) => { const r = pickAt(x, y); return r ? r.c : null; };
 // Obstbaum antippen: Stamm, Äste oder Krone
 const pickTree = (x, y) => {
   const ndc = new THREE.Vector2(x / vp.w * 2 - 1, -(y / vp.h) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cam);
   const h = rc.intersectObjects(Object.values(TREES3).filter((T) => T.fade > 0.5).map((T) => T.g), true).find((q) => q.object.visible); if (!h) return null;
   let o = h.object; while (o && !o.userData.tree) o = o.parent; return o ? { id: o.userData.tree, d: h.distance } : null;
+};
+// Antippen: eine Regel. Was man sieht und genau trifft, gewinnt (Interface-Review A6).
+// Alle Kandidaten mit genauem Treffer (Sprite mit Deckkraft, Mesh im Strahl) werden gesammelt, der vorderste zählt.
+// Tiere ziehen nur bei genauem Treffer vor (Tiere unter 14 px Bildbreite: Mindestfläche mit 7 px Radius); der große Radius gilt nur, wenn sonst nichts getroffen ist.
+const hitAt = (x, y) => {
+  const ndc = new THREE.Vector2(x / vp.w * 2 - 1, -(y / vp.h) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cam);
+  const out = [], ppm = curPPM(), org = rc.ray.origin, dir = rc.ray.direction;
+  const pc = pickAt(x, y); if (pc) out.push({ k: pc.plant ? 'pflanze' : 'beet', ref: pc.c, dist: pc.d });
+  if (!st.brush) { const t = pickTree(x, y); if (t) out.push({ k: 'baum', ref: t.id, dist: t.d }); }
+  if (st.lvl === 'garden' && !st.brush && !st.gedit) { const o = objPick(x, y, true); if (o) out.push({ k: o.k === 'fig' ? 'figur' : 'obj', ref: o, dist: o.d }); }
+  const tl = faunaG.visible && !st.roots ? tapList() : [];
+  tl.forEach((e) => {
+    const [m, cy, size] = e, h = rayHit(rc, m); if (h) { out.push({ k: 'tier', ref: e, dist: h.distance - 0.002 }); return; }
+    if ((m.isSprite ? m.scale.x : m.userData.w || size) * ppm < 14) { const p = m.position, [px, py] = proj(p.x, p.y + cy + (m.userData.h || 0) * 0.35, p.z); if (Math.hypot(px - x, py - y) < 7) out.push({ k: 'tier', ref: e, dist: p.clone().sub(org).dot(dir) - 0.002 }); }
+  });
+  if (!out.length) {
+    let best = null, bd = 1e9;
+    tl.forEach((e) => { const [m, cy, size] = e, p = m.position, [px, py] = proj(p.x, p.y + cy + (m.userData.h || 0) * 0.35, p.z), r = Math.max(16, size * ppm * 0.6), dist = Math.hypot(px - x, py - y); if (dist < r && dist < bd) { bd = dist; best = e; } });
+    if (best) out.push({ k: 'tier', ref: best, dist: 0 });
+  }
+  out.sort((a, b) => a.dist - b.dist);
+  return out[0] || null;
 };
 canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 // Malen (Pflanz-Editor mit gewähltem Pinsel) und Verschieben (Garten bearbeiten)
@@ -113,16 +137,16 @@ const endPtr = (e) => {
       if (tpTap(e.offsetX, e.offsetY)) { lastTap = now; return; }
       // Cozy: ein gewähltes Werkzeug geht vor, sonst fängt ein vorbeifliegendes Tier den Tipp ab
       if (isCozy() && toolTap(pick(e.offsetX, e.offsetY))) { lastTap = now; return; }
-      // Tiere zuerst: Katze streicheln, Schnecken sammeln, sonst ein kurzer Text am Tier
-      if (faunaTap(e.offsetX, e.offsetY)) { lastTap = now; return; }
-      const c = pick(e.offsetX, e.offsetY), tp = !st.brush && (st.lvl === 'garden' || !c) ? pickTree(e.offsetX, e.offsetY) : null;
+      // eine Regel: der vorderste genaue Treffer gewinnt (hitAt)
+      const h = hitAt(e.offsetX, e.offsetY), c = h && (h.k === 'pflanze' || h.k === 'beet') ? h.ref : null;
+      if (h && h.k === 'tier') { const txt = h.ref[3](); if (txt) showTip(h.ref[0], txt); lastTap = now; return; }
       // Cozy: reife Pflanze antippen erntet
       if (isCozy() && c && czTapRipe(c)) { lastTap = now; return; }
-      if (tp && isCozy() && ripeTree(treeById(tp.id) || {}, today()).length) { czPickShow(treeById(tp.id)); lastTap = now; return; }
-      if (tp) { objClose(); selectTree(tp.id); lastTap = now; return; }
-      // Kompost, Tonne, Schuppen: kleines Menü am Objekt
-      if (!c && objTap(e.offsetX, e.offsetY)) { lastTap = now; return; }
-      if (!c && isCozy()) { const g = groundAt(e.offsetX, e.offsetY); if (g) { FIG.queue = null; walkTo(g.x, g.z); } }
+      if (h && h.k === 'baum') { if (isCozy() && ripeTree(treeById(h.ref) || {}, today()).length) { czPickShow(treeById(h.ref)); lastTap = now; return; } objClose(); selectTree(h.ref); lastTap = now; return; }
+      // Kompost, Tonne, Schuppen, Figur: kleines Menü am Objekt; ein Tipp ins Leere schließt ein offenes Menü
+      if (h && (h.k === 'obj' || h.k === 'figur')) { objShow(h.ref); lastTap = now; return; }
+      if (!h && objTap(e.offsetX, e.offsetY)) { lastTap = now; return; }
+      if (!h && isCozy()) { const g = groundAt(e.offsetX, e.offsetY); if (g) { FIG.queue = null; walkTo(g.x, g.z); } }
       if (c) {
         if (st.lvl === 'garden' || c.b.n !== st.bed) focusBed(c.b.n, c.k);
         else { if (now - lastTap < 350 && c.k === st.sel && !isCozy()) focusCell(c.k); else { st.sel = c.k; refresh(); } }

@@ -8,9 +8,23 @@ const OBJX = []; // weitere antippbare Objekte: { k, mesh: () => Object3D|null, 
 const objCands = () => [[heap, 'heap'], [barrel, 'tonne'], [barrelTop, 'tonne'], [shedG, 'shed']]
   .concat(GARD.heap2 ? [[heap2, 'heap2']] : []).concat(GARD.tank2 ? [[barrel2, 'tonne'], [barrelTop2, 'tonne']] : [])
   .concat(OBJX.map((x) => [x.mesh(), x.k]).filter((r) => r[0] && r[0].visible));
-const objPick = (sx, sy) => {
+// Deckkraft an einer Trefferstelle: Texturen mit Ausschnitt (Sprites, Tiere, Figur) zählen nur, wo sie etwas zeigen
+const alphaAt = (m, uv) => {
+  const t = m.map, im = t && t.image; if (!im || !im.width) return 1;
+  try {
+    const x = Math.max(0, Math.min(im.width - 1, Math.floor(uv.x * im.width))), y = Math.max(0, Math.min(im.height - 1, Math.floor((t.flipY === false ? uv.y : 1 - uv.y) * im.height)));
+    let g = im.getContext ? im.getContext('2d') : null;
+    if (!g) { alphaSc.width = im.width; alphaSc.height = im.height; g = alphaSc.getContext('2d', { willReadFrequently: true }); g.clearRect(0, 0, im.width, im.height); g.drawImage(im, 0, 0); }
+    return g.getImageData(x, y, 1, 1).data[3] / 255;
+  } catch (e) { return 1; }
+};
+const alphaSc = document.createElement('canvas');
+// erster Treffer auf o (samt Kindern), der nicht durch einen durchsichtigen Texturpunkt geht
+const sichtbar = (q) => { for (; q; q = q.parent) if (!q.visible) return false; return true; };
+const rayHit = (rc, o) => { for (const h of rc.intersectObject(o, true)) { const m = h.object.material; if (!sichtbar(h.object)) continue; if (!h.uv || !m || Array.isArray(m) || !m.map || !(m.transparent || m.alphaTest > 0) || alphaAt(m, h.uv) >= Math.max(0.157, m.alphaTest || 0)) return h; } return null; };
+const objPick = (sx, sy, ohneTiere) => {
   const ndc = new THREE.Vector2(sx / vp.w * 2 - 1, -(sy / vp.h) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cam);
-  let best = null; objCands().forEach(([o, k]) => { const h = rc.intersectObject(o, true)[0]; if (h && (!best || h.distance < best.d)) best = { d: h.distance, k, o }; });
+  let best = null; objCands().forEach(([o, k]) => { if (ohneTiere && /^(cat|dog|pcat)/.test(k)) return; const h = rayHit(rc, o); if (h && (!best || h.distance < best.d)) best = { d: h.distance, k, o }; });
   return best;
 };
 // Aufgaben, die gerade zu diesem Objekt gehören (Umsetzen, Tonne leeren, Riss flicken)
@@ -52,7 +66,8 @@ const objPlace = () => {
 const objOpen = (k, o) => { objAt = { k, o }; objRender(); };
 const objClose = () => { objAt = null; objEl.hidden = true; };
 // Tipp in den Garten: ein Objekt getroffen?
-const objTap = (sx, sy) => { if (st.lvl !== 'garden' || st.brush || st.gedit) return false; const hit = objPick(sx, sy); if (!hit) { if (objAt) { objClose(); return true; } return false; } objOpen(hit.k, hit.k === 'tonne' ? barrel : hit.o === heap2 ? heap2 : hit.o); return true; };
+const objShow = (hit) => objOpen(hit.k, hit.k === 'tonne' ? barrel : hit.o === heap2 ? heap2 : hit.o);
+const objTap = (sx, sy) => { if (st.lvl !== 'garden' || st.brush || st.gedit) return false; const hit = objPick(sx, sy); if (!hit) { if (objAt) { objClose(); return true; } return false; } objShow(hit); return true; };
 objEl.addEventListener('click', (e) => {
   const b = e.target.closest('[data-o]'); if (!b || b.disabled || !objAt) return; const a = b.dataset.o, k = objAt.k, d = Math.floor(st.day);
   if (a === 'x') { objClose(); return; }

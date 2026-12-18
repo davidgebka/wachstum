@@ -278,6 +278,17 @@ A1 bis A5 sind umgesetzt (A6 und alles unter B nicht). Tests: `tests/etappe2b.sp
 - **Abweichung**: `tests/etappe2.spec.js` – die Liste `ALLE` enthält nun die neuen Kennungen. Die Planen-Tour und der alte Gartenführer sind unverändert.
 - **Offen**: Die Tiermenü-Prüfung (A1.3) und der Scrollstand des Korbdialogs (A1.4) haben keinen eigenen Test; der Dialog hatte im Testlauf schon vorher Position oben. Das Tippen bleibt für A6.
 
+### Stand A6
+
+A6 ist umgesetzt. Tests: `tests/treffer.spec.js`.
+
+- **Regel**: `hitAt(x, y)` (`70-kamera.js`) sammelt alle genauen Treffer und nimmt den vordersten (kleinster Abstand zur Kamera an der Tippstelle). Kandidaten: Pflanze (Sprite mit Deckkraft) und Beet (`pickAt`), Baum (`pickTree`, Geometrie der Krone, also Kronenränder durchlässig), Objekte und Figur (`objPick`, Mesh im Strahl, Texturen nur mit Deckkraft, nur sichtbare Teile), Tiere (Mesh im Strahl mit Deckkraft). Ergebnis `{ k: 'tier'|'figur'|'obj'|'baum'|'pflanze'|'beet', ref, dist }`; `endPtr` handelt danach. Platzwahl, Pinsel, scharfes Werkzeug in Gärtnern und das Ziehen im Gartenbau-Modus gehen wie bisher vor. `faunaTap` ist entfallen.
+- **Tiere**: ziehen nur bei genauem Treffer vor. Tiere unter 14 px Bildbreite (Marienkäfer, Schnecken, Bienen) haben eine Mindestfläche mit 7 px Radius. Der große Radius `max(16 px, size·ppm·0.6)` gilt nur noch, wenn sonst nichts getroffen ist.
+- **Beetansicht**: Bäume zählen jetzt auch dort nach Abstand und Deckkraft, nicht mehr nur, wenn kein Beet getroffen ist.
+- **Trefferprobe** (fester Stand: drei Bäume, Hund, Katze, Vögel, Schnecken, Marienkäfer auf Beeten, Haufen, Tonne, Schuppen; Kamera 45°/30°; Wahrheit aus einem Farb-ID-Bild mit derselben Kamera; Tippstellen: alle Beetfelder plus Raster über Bäume, Tiere und Objekte): Planen 220/308 (71,4 %) vorher, 297/308 (96,4 %) nachher; Gärtnern 237/354 (66,9 %) vorher, 337/354 (95,2 %) nachher. Nur Beetfelder: Planen 82,5 % auf 93,9 %, Gärtnern 81,6 % auf 93,0 %. Der Test verlangt je Stufe mindestens 90 % (gesamt und nur Beetfelder) und mehr als vorher; die Fehltreffer stehen im Testprotokoll. Die Werte der Probe vom 14.12. (67 %, 78 %) sind wegen anderer Tierlage nicht unmittelbar vergleichbar.
+- **Offene Fehltreffer**: (1) Beetfelder, deren Mitte weniger als 7 px neben einer Schnecke oder einem Käfer liegt, gehen an das Tier (gewollt, damit sie antippbar bleiben); (2) wenige Randpixel zwischen Baum, Schuppen, Tonne und zweitem Haufen (Abstände fast gleich, Kantenglättung des Farbbilds); (3) Tiere unter Pflanzensprites: Der Tipp trifft das Tier, auch wo das Blattwerk es im Bild halb verdeckt.
+- **C8**: kein Fehler. `#stage` trägt `touch-action:none`, damit löst der Doppeltipp keinen Browser-Zoom aus; zwei Tipps in 350 ms auf dasselbe Feld wählen auf dem Handy die Zelle (Test mit Touch, 412×839).
+
 ## B – zur Entscheidung
 
 **B1 Eine Zeitbedienung für alle Stufen** (D11, W13). Heute: Planen „Echt, Tag/Min, Tag/Sek, Woche/Sek“, Gärtnern „Spielen, Schnell, Vorspulen, 1 Woche“. *Empfehlung*: überall dieselben vier Knöpfe „Pause · Spielen · Schnell · Vorspulen“; Planen hat zusätzlich Jahresrad, Rückblick und Heute.

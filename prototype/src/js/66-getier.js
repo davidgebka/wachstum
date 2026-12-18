@@ -617,11 +617,3 @@ const tapList = () => {
 };
 // Schnecken antippen: derselbe Eingriff wie „Schnecken sammeln“ im Beet
 const collectSlug = (c) => { const b = c.b; if (!hasAct('slug', b.id, Math.floor(st.day))) CMD.act('slug', b.id); if (isCozy()) { figDo(c, 'kneel', 'Ab mit euch, Schnecken.', heartSm); return ''; } return 'Schnecken in Beet ' + b.id + ' abgesammelt. Das hilft ein paar Tage.'; };
-const faunaTap = (sx, sy) => {
-  if (!faunaG.visible || st.roots) return false;
-  const ppm = curPPM(); let best = null, bd = 1e9;
-  tapList().forEach(([m, cy, size, fn]) => { const p = m.position, [px, py] = proj(p.x, p.y + cy + (m.userData.h || 0) * 0.35, p.z), r = Math.max(16, size * ppm * 0.6), dist = Math.hypot(px - sx, py - sy); if (dist < r && dist < bd) { bd = dist; best = [m, fn]; } });
-  if (!best) return false;
-  const txt = best[1](); if (txt) showTip(best[0], txt);
-  return true;
-};
