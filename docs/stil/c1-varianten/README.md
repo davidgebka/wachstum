@@ -149,3 +149,16 @@ Auf dem Handy hatten Gärtnerin und Pflanzen in der Nahansicht Treppenkanten. Ur
 Vergleich: `kanten-vorher-nachher.png`, Handy-Pixeldichte 2,6.
 
 **Für das Spiel besser:** Die SVG-Flächen beim Laden in flache Dreiecksnetze umwandeln. Dann bleiben die Kanten bei jedem Zoom scharf, jede Farbrolle wird ein gemeinsames Material, die Gelenke werden Knoten im Szenenbaum, und der Schatten ist echt. Siehe `../regelwerk.md`, Abschnitt 10.
+
+## Gliederpuppe als Vektorflächen (24)
+
+Dieselbe Puppe, dieselben Gelenke und derselbe Ablauf wie in 23 (`PUPPET.pose`). Statt eines Pixelbilds werden die SVG-Pfade beim Laden in flache Dreiecksnetze umgewandelt (`VPUP`).
+- **Umwandlung:** eigener kleiner Pfadleser für die vtracer-Ausgabe (Befehle M, m, C, c, L, l, Z), dann `THREE.ShapePath` und `ShapeGeometry` mit 5 Kurvenschritten.
+- **Umlaufrichtung:** Die y-Achse wird gespiegelt, deshalb `toShapes(true)`. Sonst werden Löcher gefüllt: Gesicht, Hose und Brillengläser fehlten.
+- **Farben:** ein gemeinsames Lambert-Material je Farbrolle. Ein Palettenwechsel ändert nur diese Farben.
+- **Gelenke:** Knoten im Szenenbaum. Der Ellbogen wird über Schnittebenen geteilt (`clippingPlanes`, `R.localClippingEnabled`). Die Teile liegen in 0,0025 Abstand übereinander, in der Zeichenreihenfolge von 23.
+- **Gesichter:** eigene kleine Flächen. Die Augen- und Mundflächen des Kopfes werden beim Laden über ihre Lage erkannt und je nach Ausdruck ausgeblendet.
+- **Schatten:** Eine zweite, unsichtbare Puppe dreht sich zur Sonne, nimmt die Ansicht von der Sonne aus und wirft den Schatten.
+- **Dreiecke:** 90 000 insgesamt (drei Ansichten, sichtbare Puppe und Schattenpuppe), davon sichtbar zu einer Zeit etwa 15 000.
+
+Vergleich bei starkem Zoom (neue Nahstufe, „Nah“ bis zur letzten): `blatt-23-24-nah.jpg`. Links 23 mit Pixelbild, Mitte und rechts 24 mit Vektorflächen.

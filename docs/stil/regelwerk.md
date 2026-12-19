@@ -191,7 +191,7 @@ Automatisch, für jedes neue Teil und jede Bewegung:
 
 ## 10. Offen
 
-- **Darstellung:** Die Tafeln sind heute Pixelbilder aus den SVGs. Beim Heranzoomen werden die Kanten weich oder treppig. Vorschlag fürs Spiel: SVG-Flächen beim Laden in flache Dreiecksnetze umwandeln (three.js `SVGLoader` und `ShapeGeometry`), eine gemeinsame Materialfarbe je Farbrolle, Puppenteile als Knoten im Szenenbaum. Vorteile: Kanten scharf bei jedem Zoom, Palettenwechsel ohne Neuzeichnen, echter Schatten je Teil. Kosten: mehr Dreiecke und eine feste Reihenfolge der übereinanderliegenden Teile.
+- **Darstellung:** Variante 24 zeigt die Puppe als Vektorflächen: Dreiecksnetze aus den SVG-Pfaden, eine Materialfarbe je Rolle, Gelenke im Szenenbaum, Schattenpuppe zur Sonne. Die Kanten sind bei jedem Zoom scharf. Wenn David zustimmt, ist das der Weg für das Spiel (C2). Die Pixelbild-Tafeln bleiben dann nur noch für Gras und sehr kleine Dinge.
 
 - **Teileblatt hinten:** fehlt. Bis dahin nimmt die Puppe für hinten die Seitenansicht. Ein Prompt dafür ist Blatt B der Vorlage oben, mit `qb` und `b`.
 - **Kleine Detailstufe:** fehlt für die Puppe (Abschnitt 4).

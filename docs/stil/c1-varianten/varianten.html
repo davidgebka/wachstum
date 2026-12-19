@@ -49,7 +49,7 @@ if (!__T.includes('nofix')) { const ch = THREE.ShaderChunk, k = 'shadowmap_pars_
 {
 const Q = new URLSearchParams(location.search);
 let SUNH = +HQ.get('s') || +Q.get('sun') || 9;
-let VI = Math.max(1, Math.min(23, +HQ.get('v') || +Q.get('v') || 1)) - 1, ROT = !Q.has('still');
+let VI = Math.max(1, Math.min(24, +HQ.get('v') || +Q.get('v') || 1)) - 1, ROT = !Q.has('still');
 if (Q.has('still')) document.body.classList.add('still');
 const R = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, alpha: true });
 R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.shadowMap.enabled = true;
@@ -683,7 +683,7 @@ const PUPPET = (() => {
   const walkA = (ph, v) => { const s = Math.sin(ph), g = v === 's' ? 1 : v === 'q' ? 0.55 : 0;
     return { hipL: -0.45 * s * g, hipR: 0.45 * s * g, knL: 0.55 * Math.max(0, Math.cos(ph)) * g, knR: 0.55 * Math.max(0, -Math.cos(ph)) * g, shL: 0.35 * s * (g || 0.25), shR: -0.35 * s * (g || 0.25), elL: -0.15, elR: -0.15,
       dy: 9 * Math.abs(s) - 4, ty: g < 1 ? { knL: -12 * Math.max(0, s) * (1 - g), knR: -12 * Math.max(0, -s) * (1 - g) } : {} }; };
-  const update = (now, az) => { const t = (now / 1000) % T, camH = Math.atan2(Math.cos(az), Math.sin(az)); let pos, head, A = {}, ex = 'n', prop = null, mode;
+  const pose = (now, az) => { const t = (now / 1000) % T, camH = Math.atan2(Math.cos(az), Math.sin(az)); let pos, head, A = {}, ex = 'n', prop = null, mode;
     if (t < 5) { const u = t / 5; pos = [P0[0] + (P1[0] - P0[0]) * u, P0[1] + (P1[1] - P0[1]) * u]; head = hd(P0, P1); mode = 'walk'; }
     else if (t < 18) { pos = P1; head = t < 14 ? HB : camH; mode = t < 6 ? 'idle' : t < 10 ? 'water' : t < 14 ? 'dig' : t < 17 ? 'wipe' : 'idle'; }
     else if (t < 23) { const u = (t - 18) / 5; pos = [P1[0] + (P0[0] - P1[0]) * u, P1[1] + (P0[1] - P1[1]) * u]; head = hd(P1, P0); mode = 'walk'; ex = 'happy'; }
@@ -696,10 +696,111 @@ const PUPPET = (() => {
     if (mode === 'wipe') { const k = Math.min(1, (t - 14) / 0.5), w = Math.sin((t - 14) * 6) * 0.12; A = { shL: (2.6 + w) * k, elL: 1.6 * k, neck: 0.06 * k, dy: 1.5 * Math.sin(t * 2) }; ex = 'tired'; }
     if (ex === 'n' && (t % 3.2) < 0.16) ex = 'blink';
     if (v !== 'f' && mode === 'wipe') { A.shL = -A.shL; A.elL = -A.elL; }
-    draw(v, A, ex, prop, t); grp.position.set(pos[0], 0, pos[1]); vis.rotation.y = az; vis.scale.x = fl; pr.scale.x = fl; };
-  return { grp, update, draw, cnv };
+    return { t, pos, head, v, fl, A, ex, prop }; };
+  const update = (now, az) => { const o = pose(now, az); draw(o.v, o.A, o.ex, o.prop, o.t); grp.position.set(o.pos[0], 0, o.pos[1]); vis.rotation.y = az; vis.scale.x = o.fl; pr.scale.x = o.fl; };
+  return { grp, update, draw, cnv, pose, OFF, ORD, PIV, JP, PJ, FACE, FIG, GROUND, can };
 })();
 window.__pup = (t, a) => { PUPPET.update(t * 1000, a); return PUPPET.cnv.toDataURL(); };
+// Variante 24: dieselbe Gliederpuppe wie 23, aber als Vektorflächen. Die SVG-Pfade werden beim Laden in flache Dreiecksnetze
+// umgewandelt (eigener kleiner Pfadleser, THREE.ShapePath), eine gemeinsame Lambert-Farbe je Farbrolle, Gelenke als Knoten im
+// Szenenbaum. Ellbogen über Schnittebenen (clippingPlanes). Gesichter als eigene kleine Flächen, die alten Augen und Münder werden
+// ausgeblendet. Eine zweite, unsichtbare Puppe dreht sich zur Sonne, nimmt die Ansicht von der Sonne aus und wirft den Schatten.
+const VPUP = (() => {
+  const PU = PUPPET, FIG = PU.FIG, GROUND = PU.GROUND, CXV = { f: 395, q: 1267, s: 2085 }, DZ = 0.0025, CURVE = 5;
+  R.localClippingEnabled = true;
+  const RM = {}, rmat = (r) => RM[r] || (RM[r] = patch(new THREE.MeshLambertMaterial({ color: SC[r] || '#ff00ff', side: THREE.DoubleSide }), false));
+  // Pfadleser für die vtracer-Ausgabe (M m C c L l Z) und eine kleine Zeichen-API im Stil von canvas, beide mit 2D-Matrix
+  const parse = (d, sp, T) => { const tk = d.match(/[MmCcLlZz]|-?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/g); let i = 0, cmd = '', x = 0, y = 0, sx = 0, sy = 0; const n = () => +tk[i++];
+    const P = (a, b) => T(a, b); while (i < tk.length) { if (/[A-Za-z]/.test(tk[i])) cmd = tk[i++];
+      if (cmd === 'M' || cmd === 'm') { const a = n(), b = n(); x = cmd === 'm' ? x + a : a; y = cmd === 'm' ? y + b : b; sx = x; sy = y; sp.moveTo(...P(x, y)); cmd = cmd === 'm' ? 'l' : 'L'; }
+      else if (cmd === 'L' || cmd === 'l') { const a = n(), b = n(); x = cmd === 'l' ? x + a : a; y = cmd === 'l' ? y + b : b; sp.lineTo(...P(x, y)); }
+      else if (cmd === 'C' || cmd === 'c') { const r = cmd === 'c', v = [n(), n(), n(), n(), n(), n()]; if (r) { v[0] += x; v[1] += y; v[2] += x; v[3] += y; v[4] += x; v[5] += y; } sp.bezierCurveTo(...P(v[0], v[1]), ...P(v[2], v[3]), ...P(v[4], v[5])); x = v[4]; y = v[5]; }
+      else if (cmd === 'Z' || cmd === 'z') { x = sx; y = sy; cmd = ''; } else i++; } };
+  const M2 = (a, b, c, d, e, f) => (x, y) => [a * x + c * y + e, b * x + d * y + f]; // wie canvas setTransform
+  const mul = (m1, m2) => [m1[0] * m2[0] + m1[2] * m2[1], m1[1] * m2[0] + m1[3] * m2[1], m1[0] * m2[2] + m1[2] * m2[3], m1[1] * m2[2] + m1[3] * m2[3], m1[0] * m2[4] + m1[2] * m2[5] + m1[4], m1[1] * m2[4] + m1[3] * m2[5] + m1[5]];
+  const geoOf = (sp) => { const g = new THREE.ShapeGeometry(sp.toShapes(true), CURVE); const nn = g.attributes.normal; for (let k = 0; k < nn.count; k++) nn.setXYZ(k, 0, 1, 0); return g; };
+  // Blatt-Koordinaten (y nach unten, Pixel) in Figurenkoordinaten (y nach oben, Figurenhöhe 1) einer Ansicht
+  const toFig = (v) => [1 / FIG, 0, 0, -1 / FIG, -CXV[v] / FIG, GROUND / FIG];
+  const pathsOf = (body) => [...body.matchAll(/<path fill='\{(\w+)\}'(?: transform='translate\(([-\d.]+),([-\d.]+)\)')? d='([^']+)'\/>/g)].map((m) => ({ r: m[1], tx: +(m[2] || 0), ty: +(m[3] || 0), d: m[4] }));
+  const centroid = (d) => { const nums = (d.match(/-?(?:\d+\.?\d*|\.\d+)/g) || []).map(Number); const m = d.match(/^M(-?[\d.]+),(-?[\d.]+)/); return m ? [+m[1], +m[2]] : [nums[0], nums[1]]; };
+  // Gesichtsformen (Blattkoordinaten), wie die canvas-Version in 23
+  const exprShapes = (v, ex) => { const F = PU.FACE[v], mw = F.mw, out = []; const add = (r, fn) => out.push([r, fn]);
+    const el = (x, y, rx, ry) => (sp) => { sp.moveTo(x + rx, y); sp.absellipse ? 0 : 0; for (let k = 1; k <= 24; k++) { const a = k / 24 * Math.PI * 2; sp.lineTo(x + Math.cos(a) * rx, y + Math.sin(a) * ry); } };
+    const arc = (x, y, w, h, t) => (sp) => { sp.moveTo(x - w, y); sp.quadraticCurveTo(x, y + h, x + w, y); sp.quadraticCurveTo(x, y + h - t * Math.sign(h || 1), x - w, y); };
+    if (ex === 'blink') F.eyes.forEach(([x, y]) => add('K', arc(x, y + 3, 9, 4, 3.4)));
+    if (ex === 'happy') F.eyes.forEach(([x, y]) => add('K', arc(x, y + 4, 9, -9, 3.6)));
+    if (ex === 'tired') F.eyes.forEach(([x, y]) => { add('K', el(x, y + 4, 7, 5)); add('Sd', (sp) => { sp.moveTo(x - 10, y - 4); sp.lineTo(x + 10, y - 4); sp.lineTo(x + 10, y + 2); sp.lineTo(x - 10, y + 2); }); });
+    if (ex === 'o') F.eyes.forEach(([x, y]) => { add('C', el(x, y, 10, 11)); add('K', el(x, y + 1, 5, 6)); });
+    const [mx, my] = F.mouth;
+    if (ex === 'happy') { add('K', (sp) => { sp.moveTo(mx - 20 * mw, my - 6); sp.quadraticCurveTo(mx, my + 26, mx + 20 * mw, my - 6); }); add('C', (sp) => { sp.moveTo(mx - 16 * mw, my - 6); sp.lineTo(mx + 16 * mw, my - 6); sp.lineTo(mx + 16 * mw, my - 1); sp.lineTo(mx - 16 * mw, my - 1); }); }
+    if (ex === 'o') add('K', el(mx, my + 2, 7 * Math.max(mw, 0.7), 9));
+    if (ex === 'tired') add('K', arc(mx, my + 6, 16 * mw, -8, 3.6));
+    return out; };
+  const shapeMesh = (fn, r, T, mat) => { const sp = new THREE.ShapePath(); const S = { moveTo: (x, y) => sp.moveTo(...T(x, y)), lineTo: (x, y) => sp.lineTo(...T(x, y)), quadraticCurveTo: (a, b, x, y) => sp.quadraticCurveTo(...T(a, b), ...T(x, y)) }; fn(S); return new THREE.Mesh(geoOf(sp), mat || rmat(r)); };
+  // Eine Puppe je Ansicht: Gelenkknoten, Teile als Netze (je Teil und Rolle eins), Gesichts- und Requisitennetze
+  const build = (v, shadow) => { const OFF = PU.OFF[v], PIV = Object.assign({ slL: PU.PIV[v].shL, slR: PU.PIV[v].shR }, PU.PIV[v]), F2 = toFig(v), Tf = M2(...F2);
+    const JP = Object.assign({ slL: 'waist', slR: 'waist' }, PU.JP), J = { root: new THREE.Group() }, root = J.root, mats = shadow ? proxyM : null;
+    const jpos = (j) => PIV[j] ? Tf(...PIV[j]) : [0, 0];
+    const joint = (j) => { if (J[j]) return J[j]; const g = new THREE.Group(), p = jpos(j), q = jpos(JP[j]); g.position.set(p[0] - q[0], p[1] - q[1], 0); g.userData.p = p; g.userData.y0 = g.position.y; joint(JP[j]).add(g); return (J[j] = g); };
+    const off = (j) => { const p = j === 'root' ? [0, 0] : jpos(j); return p; };
+    const clips = [], tags = { eye: [], mouth: [] };
+    const addPart = (n, j, z, clip) => { const p = PUP[v][n]; if (!p) return; const o = OFF[n] || [0, 0], sx = o[2] || 1, ox = p[0] + o[0] + p[2] * (1 - sx) / 2, oy = p[1] + o[1];
+      const by = {}; pathsOf(p[4]).forEach((q) => { let tag = null;
+        if (n === 'head') { const c = centroid(q.d), cx = c[0] + q.tx + p[0], cy = c[1] + q.ty + p[1], F = PU.FACE[v];
+          if ((q.r === 'K' || q.r === 'C') && F.eyes.some(([x, y]) => Math.abs(cx - x) < 14 && Math.abs(cy - y) < 16)) tag = 'eye';
+          else if (q.r === 'K' && Math.abs(cx - F.mouth[0]) < 34 && Math.abs(cy - F.mouth[1]) < 12) tag = 'mouth'; }
+        const k = q.r + (tag || ''); (by[k] = by[k] || { r: q.r, tag, sp: new THREE.ShapePath() }); parse(q.d, by[k].sp, M2(...mul(F2, [sx, 0, 0, 1, ox + q.tx * sx, oy + q.ty]))); });
+      const jo = joint(j), o2 = off(j);
+      Object.values(by).forEach(({ r, tag, sp }) => { let mat = mats || rmat(r); if (clip && !shadow) { const pl = new THREE.Plane(); mat = patch(new THREE.MeshLambertMaterial({ color: SC[r], side: THREE.DoubleSide, clippingPlanes: [pl] }), false); clips.push([pl, jo, clip]); }
+        const m = new THREE.Mesh(geoOf(sp), mat); m.position.set(-o2[0], -o2[1], z); m.castShadow = !!shadow; jo.add(m); if (tag) tags[tag].push(m); }); };
+    PU.ORD[v].forEach((n, i) => { const z = i * DZ;
+      if (n === 'armL' || n === 'armR') { const s = n.slice(-1), e = jpos('el' + s); addPart(n, 'sh' + s, z, [e, +1]); addPart(n, 'el' + s, z, [e, -1]); return; }
+      if (n === 'glasses' && v === 's') { if (shadow) return; const [ex0, ey0] = PU.FACE.s.eyes[0], y0 = ey0 + 45, jo = joint('neck'), o2 = off('neck'), T = (x, y) => { const a = Tf(x, y); return [a[0] - o2[0], a[1] - o2[1]]; };
+        const g1 = shapeMesh((sp) => { sp.moveTo(2088, y0 - 6); sp.lineTo(ex0 - 5, y0 - 6); sp.lineTo(ex0 - 5, y0 - 1); sp.lineTo(2088, y0 - 1); }, 'K', T); g1.position.z = z; jo.add(g1);
+        const ring = new THREE.ShapePath(); const S = (x, y) => T(x, y); ring.moveTo(...S(ex0 + 9, y0)); for (let k = 1; k <= 24; k++) { const a = k / 24 * 6.2832; ring.lineTo(...S(ex0 + 2 + Math.cos(a) * 7, y0 + Math.sin(a) * 17)); }
+        ring.moveTo(...S(ex0 + 5.5, y0)); for (let k = 23; k >= 0; k--) { const a = k / 24 * 6.2832; ring.lineTo(...S(ex0 + 2 + Math.cos(a) * 3.5, y0 + Math.sin(a) * 13)); }
+        const g2 = new THREE.Mesh(geoOf(ring), rmat('K')); g2.position.z = z; jo.add(g2); return; }
+      if (n === 'propL') return; addPart(n, PU.PJ[n], z); });
+    // Gesichter: je Ausdruck eine Gruppe am Hals über dem Kopf
+    const faces = {}; if (!shadow) { const jo = joint('neck'), o2 = off('neck'), zf = (PU.ORD[v].indexOf('head') + 0.5) * DZ, T = (x, y) => { const a = Tf(x, y + 45); return [a[0] - o2[0], a[1] - o2[1]]; };
+      ['blink', 'happy', 'tired', 'o'].forEach((ex) => { const g = new THREE.Group(); g.visible = false; exprShapes(v, ex).forEach(([r, fn]) => { const m = shapeMesh(fn, r, T); m.position.z = zf; g.add(m); }); jo.add(g); faces[ex] = g; }); }
+    // Requisiten an der linken Hand: Gießkanne (Formen aus 23) und Schaufel (Teil aus dem Blatt)
+    const props = {}; { const hd = jpos('hdL'), el = jpos('elL'), gp = new THREE.Group(); gp.position.set(hd[0] - el[0], hd[1] - el[1], PU.ORD[v].indexOf('propL') * DZ); joint('elL').add(gp);
+      const S1 = [1 / FIG, 0, 0, -1 / FIG, 0, 0];
+      const canG = new THREE.Group(); { const ctx = mkCtx(S1, canG, mats, !!shadow); PU.can(ctx); } props.can = canG; gp.add(canG);
+      const drops = []; if (!shadow) for (let k = 0; k < 6; k++) { const m = shapeMesh((sp) => { sp.moveTo(3, 0); for (let a = 1; a <= 12; a++) sp.lineTo(Math.cos(a / 12 * 6.2832) * 3, Math.sin(a / 12 * 6.2832) * 5); }, 'Cl', M2(...S1)); canG.add(m); drops.push(m); } props.drops = drops;
+      const tr = PUP.f.trowel, tg = new THREE.Group(), sp = {}; pathsOf(tr[4]).forEach((q) => { (sp[q.r] = sp[q.r] || new THREE.ShapePath()); parse(q.d, sp[q.r], M2(...mul(mul(S1, [Math.cos(Math.PI + 0.3), Math.sin(Math.PI + 0.3), -Math.sin(Math.PI + 0.3), Math.cos(Math.PI + 0.3), 0, 0]), [1, 0, 0, 1, -tr[2] / 2 + q.tx, -tr[3] * 0.82 + q.ty]))); });
+      Object.entries(sp).forEach(([r, s2]) => { const m = new THREE.Mesh(geoOf(s2), mats || rmat(r)); m.castShadow = !!shadow; tg.add(m); }); props.tool = tg; gp.add(tg); props.g = gp; }
+    root.visible = false; return { root, J, clips, tags, faces, props }; };
+  // Minimale canvas-Nachbildung für die Gießkanne: fillStyle wählt die Rolle, Pfade werden zu Netzen
+  function mkCtx(S1, grp, mats, shadow) { let M = [1, 0, 0, 1, 0, 0], sp = null, role = 'G'; const T = (x, y) => { const m = mul(S1, M); return [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]]; };
+    const roleOf = (c) => Object.keys(SC).find((k) => SC[k] === c) || 'G'; let z = 0;
+    const flush = () => { if (!sp) return; const m = new THREE.Mesh(geoOf(sp), mats || rmat(role)); m.position.z = (z += 0.0004); m.castShadow = shadow; grp.add(m); sp = null; };
+    return { set fillStyle(c) { role = roleOf(c); }, beginPath() { sp = new THREE.ShapePath(); }, moveTo(x, y) { sp.moveTo(...T(x, y)); }, lineTo(x, y) { sp.lineTo(...T(x, y)); }, closePath() {},
+      ellipse(x, y, rx, ry, rot, a0, a1, ccw) { const n = 20, TAU = Math.PI * 2, md = (x) => ((x % TAU) + TAU) % TAU; let span = ccw ? -(md(a0 - a1) || TAU) : (a1 - a0 >= TAU ? TAU : (md(a1 - a0) || TAU)); for (let k = 0; k <= n; k++) { const a = a0 + span * k / n, px = Math.cos(a) * rx, py = Math.sin(a) * ry;
+        const qx = x + px * Math.cos(rot) - py * Math.sin(rot), qy = y + px * Math.sin(rot) + py * Math.cos(rot); if (k === 0 && (!sp.currentPath || !sp.currentPath.curves.length)) sp.moveTo(...T(qx, qy)); else sp.lineTo(...T(qx, qy)); } },
+      fill() { flush(); }, fillRect(x, y, w, h) { sp = new THREE.ShapePath(); sp.moveTo(...T(x, y)); sp.lineTo(...T(x + w, y)); sp.lineTo(...T(x + w, y + h)); sp.lineTo(...T(x, y + h)); flush(); } }; }
+  const grp = new THREE.Group(), vis = new THREE.Group(), sh = new THREE.Group(); grp.add(vis, sh); const RIG = {}, SRIG = {};
+  ['f', 'q', 's'].forEach((v) => { RIG[v] = build(v, false); vis.add(RIG[v].root); SRIG[v] = build(v, true); sh.add(SRIG[v].root); });
+  const tmpV = new THREE.Vector3(), tmpN = new THREE.Vector3(), nm = new THREE.Matrix3();
+  const applyPose = (rig, o, isVis) => { const A = Object.assign({ slL: (o.A.shL || 0) * 0.25, slR: (o.A.shR || 0) * 0.25 }, o.A);
+    Object.entries(rig.J).forEach(([j, g]) => { if (j === 'root') { g.position.y = -(A.dy || 0) / FIG; return; } g.rotation.z = -(A[j] || 0); g.position.y = g.userData.y0 - ((A.ty || {})[j] || 0) / FIG; });
+    if (rig.J.elL) rig.J.elL.position.z = o.ex === 'tired' ? 0.06 : 0; // Hand beim Stirnwischen vor den Kopf
+    const P = rig.props; P.can.visible = o.prop === 'can'; P.tool.visible = o.prop === 'tool';
+    if (o.prop === 'can') { const r = -((A.shL || 0) + (A.elL || 0)) + A.pour; P.can.rotation.z = -r; const sx = o.v === 's' ? 1.45 : 1.1; P.can.scale.set(sx, 1.45, 1);
+      P.can.children.forEach((m) => { if (!P.drops.includes(m)) m.position.set(20 / FIG, -44 / FIG, m.position.z); });
+      P.drops.forEach((m, i) => { const u = (o.t * 1.6 + i / 6) % 1, d = 20 + u * 130; m.visible = A.pour > 0.25; m.position.set((20 + 128 + d * Math.sin(r)) / FIG, -(44 - 36 + d * Math.cos(r)) / FIG, 0.003); }); }
+    if (isVis) { rig.tags.eye.forEach((m) => m.visible = !['blink', 'happy', 'tired', 'o'].includes(o.ex)); rig.tags.mouth.forEach((m) => m.visible = !['happy', 'o', 'tired'].includes(o.ex)); Object.entries(rig.faces).forEach(([k, g]) => g.visible = k === o.ex); } };
+  const update = (now, az) => { const o = PU.pose(now, az); grp.position.set(o.pos[0], 0, o.pos[1]);
+    ['f', 'q', 's'].forEach((v) => RIG[v].root.visible = v === o.v); vis.rotation.y = az; vis.scale.x = o.fl; applyPose(RIG[o.v], o, true);
+    const sa = Math.atan2(sun.position.x, sun.position.z); let [sv, sfl] = MVPICK(o.head, sa); if (sv === 'b') sv = 's';
+    ['f', 'q', 's'].forEach((v) => SRIG[v].root.visible = v === sv); sh.rotation.y = sa; sh.scale.x = sfl; applyPose(SRIG[sv], Object.assign({}, o, { v: sv }), false);
+    grp.updateMatrixWorld(true); RIG[o.v].clips.forEach(([pl, jo, [e, sg]]) => { nm.getNormalMatrix(jo.matrixWorld); tmpN.set(0, sg, 0).applyMatrix3(nm).normalize();
+      const o2 = jo.userData.p || [0, 0]; tmpV.set(e[0] - o2[0], e[1] - o2[1] - sg * 6 / FIG, 0).applyMatrix4(jo.matrixWorld); pl.setFromNormalAndCoplanarPoint(tmpN, tmpV); }); };
+  let tris = 0; grp.traverse((m) => { if (m.isMesh && m.geometry.index) tris += m.geometry.index.count / 3; else if (m.isMesh) tris += m.geometry.attributes.position.count / 3; });
+  return { grp, update, tris };
+})();
+window.__vpup = () => VPUP.tris;
 const figScene = (key, fig) => { const G0 = new THREE.Group(); G0.visible = false; scene.add(G0); SPRG[key] = G0; const save = seed; seed = 4242;
   for (let i = 0; i < 5; i++) card(G0, 'lettuce', 'b', BX - 0.95 + i * 0.47, 0.27, BZ + 0.45, { flip: i % 2, sc: 0.95 + (i % 3) * 0.06 });
   for (let i = 0; i < 3; i++) card(G0, 'tomato', 'b', BX - 0.8 + i * 0.8, 0.27, BZ + 0.02, { flip: i % 2 });
@@ -712,6 +813,7 @@ const figScene = (key, fig) => { const G0 = new THREE.Group(); G0.visible = fals
 figScene('d', (G0) => card(G0, 'girl', 'd', 0.45, 0, 1.55));
 figScene('e', (G0) => mvCard(G0, 'g22', 0.45, 0, 1.55, 0.6));
 figScene('f', (G0) => G0.add(PUPPET.grp));
+figScene('g', (G0) => G0.add(VPUP.grp));
 // Lichter
 const glowT = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.25, 'rgba(255,240,180,.6)'); r.addColorStop(1, 'rgba(255,220,140,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
 const spr = (col, s) => { const o = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowT, color: col, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false })); o.scale.setScalar(s); return o; };
@@ -777,7 +879,7 @@ const V = [
 ];
 V.push(Object.assign({}, V[11], { name: '14 Papierschnitt, etwas detaillierter', detail: 1 }), Object.assign({}, V[11], { name: '15 Papierschnitt, viel detaillierter', detail: 2 }), Object.assign({}, V[11], { name: '16 Gärtner und Tiere', figs: 1 }),
   Object.assign({}, V[11], { name: '17 Papierschnitt organisch, sieben Farben', org: 1, p: Object.assign({}, PP, { gelb: '#e8ad2e', braun: '#8c5530' }) }),
-  ...[['18 Sprites abstrakt', 'a'], ['19 Sprites mittel', 'b'], ['20 Sprites detailreich', 'c'], ['21 Figuren wie im Spiel, flach', 'd'], ['22 Gärtnerin nach externem Entwurf', 'e'], ['23 Gärtnerin als Gliederpuppe', 'f']].map(([name, spr]) => Object.assign({}, V[11], { name, spr, p: Object.assign({}, PP, { gelb: '#e8ad2e', braun: '#8c5530' }) })));
+  ...[['18 Sprites abstrakt', 'a'], ['19 Sprites mittel', 'b'], ['20 Sprites detailreich', 'c'], ['21 Figuren wie im Spiel, flach', 'd'], ['22 Gärtnerin nach externem Entwurf', 'e'], ['23 Gärtnerin als Gliederpuppe', 'f'], ['24 Gliederpuppe als Vektorflächen', 'g']].map(([name, spr]) => Object.assign({}, V[11], { name, spr, p: Object.assign({}, PP, { gelb: '#e8ad2e', braun: '#8c5530' }) })));
 const apply = () => {
   scene.traverse((o) => { if (o.isMesh && o.userData.lvl) o.visible = (V[VI].detail || 0) >= o.userData.lvl; });
   const vo = V[VI], og = !!vo.org, sp = vo.spr; FIGS.forEach((g) => g.visible = !!vo.figs); ORG.visible = og; BASEFIG.forEach((m) => m.visible = !vo.figs && !og && !sp);
@@ -819,7 +921,7 @@ document.getElementById('prev').onclick = () => { VI = (VI + V.length - 1) % V.l
 document.querySelector('#diag span').onclick = () => document.getElementById('diag').classList.toggle('open');
 document.getElementById('rot').onclick = () => { ROT = !ROT; apply(); };
 // Nahansicht für 16: Gesamt → Gärtner und Beet → Schuppen → Wiese → Baum und Zaun
-const FOCI = [null, [-1.0, 0.5, 0.4, 2.5], [0.6, 0.6, -1.0, 2.4], [1.3, 0.2, 1.3, 2.8], [-1.8, 0.4, 1.7, 2.6], [0.1, 0.45, 0.6, 3.2]]; let FOC = +HQ.get('f') || +Q.get('f') || 0;
+const FOCI = [null, [-1.0, 0.5, 0.4, 2.5], [0.6, 0.6, -1.0, 2.4], [1.3, 0.2, 1.3, 2.8], [-1.8, 0.4, 1.7, 2.6], [0.1, 0.45, 0.6, 3.2], [0.05, 0.55, 0.45, 9]]; let FOC = +HQ.get('f') || +Q.get('f') || 0;
 document.getElementById('nah').onclick = () => { FOC = (FOC + 1) % FOCI.length; };
 let az = 0.72;
 const resize = () => { const w = innerWidth, h = innerHeight, asp = w / h, hh = Math.max(3.5, 4.2 / asp); R.setSize(w, h); cam.left = -hh * asp; cam.right = hh * asp; cam.top = hh; cam.bottom = -hh; cam.updateProjectionMatrix(); };
@@ -851,6 +953,7 @@ const loop = (now) => { const dt = Math.min(0.05, (now - last) / 1000); last = n
     SPRF.forEach(([g, x, y, z, i]) => { if (x === 'arm') { g.rotation.z = -0.25 + Math.sin(now / 600) * 0.18; return; } const u = now / 1000 * (1.1 + i * 0.2) + i * 2; g.position.set(x + Math.sin(u) * 0.25, y + Math.sin(u * 2.3) * 0.06, z + Math.cos(u * 0.8) * 0.2); g.rotation.y = az; g.scale.x = Math.cos(u) >= 0 ? 1 : -1; }); }
   if (V[VI].spr === 'e') { const sa = Math.atan2(sun.position.x, sun.position.z); MV.forEach((o) => { let [v, fl] = MVPICK(o.h, az); o.vis.material = smat(o.base + v, 'd'); o.vis.rotation.y = az; o.vis.scale.x = fl;
     [v, fl] = MVPICK(o.h, sa); o.pr.customDepthMaterial = sdep(o.base + v, 'd'); o.pr.scale.x = fl; }); }
+  if (V[VI].spr === 'g') VPUP.update(window.__T23 != null ? window.__T23 * 1000 : now, az);
   if (V[VI].spr === 'f') PUPPET.update(window.__T23 != null ? window.__T23 * 1000 : now, az);
   if (V[VI].org) FLYO.forEach(([g, x, y, z, i]) => { const u = now / 1000 * (1.1 + i * 0.2) + i * 2; g.position.set(x + Math.sin(u) * 0.25, y + Math.sin(u * 2.3) * 0.06, z + Math.cos(u * 0.8) * 0.2); g.rotation.y = -u * 0.8 + Math.PI / 2; });
   if (V[VI].figs) FLY.forEach(([g, x, y, z, i]) => { const u = now / 1000 * (1.3 + i * 0.2) + i * 2; g.position.set(x + Math.sin(u) * 0.25, y + Math.sin(u * 2.3) * 0.06, z + Math.cos(u * 0.8) * 0.2); g.rotation.y = -u * 0.8 + Math.PI / 2; });
