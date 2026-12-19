@@ -1,15 +1,15 @@
 // ---------- Sichtbares Wetter: Regen, Schnee, Jahreszeit und Geräusche ----------
 const NDROP = 420;
 const rainPos = new Float32Array(NDROP * 6), rainGeo = new THREE.BufferGeometry(); rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos, 3));
-const rainL = new THREE.LineSegments(rainGeo, new THREE.LineBasicMaterial({ color: 0x55799a, transparent: true, opacity: 0.7, depthWrite: false })); rainL.frustumCulled = false; rainL.visible = false; scene.add(rainL);
+const rainL = new THREE.LineSegments(rainGeo, new THREE.LineBasicMaterial({ color: STYLE.c('regen'), transparent: true, opacity: 0.7, depthWrite: false })); rainL.frustumCulled = false; rainL.visible = false; scene.add(rainL);
 const snowPos = new Float32Array(NDROP * 3), snowGeo = new THREE.BufferGeometry(); snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPos, 3));
-const snowP = new THREE.Points(snowGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 3.2, sizeAttenuation: false, transparent: true, opacity: 0.95, depthWrite: false })); snowP.frustumCulled = false; snowP.visible = false; scene.add(snowP);
+const snowP = new THREE.Points(snowGeo, new THREE.PointsMaterial({ color: STYLE.c('flocke'), size: 3.2, sizeAttenuation: false, transparent: true, opacity: 0.95, depthWrite: false })); snowP.frustumCulled = false; snowP.visible = false; scene.add(snowP);
 const DROPS = []; { let s = 7; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; for (let q = 0; q < NDROP; q++) DROPS.push({ u: r(), v: r(), y: r() * 3, p: r() }); }
 const wxNow = { rain: 0, snow: 0, cover: 0, n: 0 };
 // Schneedecke: Schnee fällt bei Höchstwerten unter 2 °C, taut ab 3 °C mit etwa 4 mm Wasser je Grad und Tag
 const snowCover = (d) => { let c = 0; for (let q = Math.max(1, d - 40); q <= d; q++) { const tx = WX.tmax[q]; if (tx < 2 && WX.rain[q] > 0.3) c += WX.rain[q]; else if (tx > 3) c = Math.max(0, c - 4 * (tx - 3)); } return Math.min(1, c / 12); };
 // Rasenfarbe: Frühjahr frisch, Hochsommer bei Trockenheit strohig, Herbst matt, Winter grau
-const LAWNC = { win: new THREE.Color(GRD.lawn.win), spr: new THREE.Color(GRD.lawn.spr), sum: new THREE.Color(GRD.lawn.sum), dry: new THREE.Color(GRD.lawn.dry), aut: new THREE.Color(GRD.lawn.aut) }, SIDEC = new THREE.Color(GRD.lawn.side), WHITE = new THREE.Color(0xf4f6f8), tmpC = new THREE.Color();
+const LAWNC = { win: new THREE.Color(GRD.lawn.win || STYLE.c('rasenWinter')), spr: new THREE.Color(GRD.lawn.spr || STYLE.c('rasenFruehling')), sum: new THREE.Color(GRD.lawn.sum || STYLE.c('rasenSommer')), dry: new THREE.Color(GRD.lawn.dry || STYLE.c('rasenDuerr')), aut: new THREE.Color(GRD.lawn.aut || STYLE.c('rasenHerbst')) }, SIDEC = new THREE.Color(GRD.lawn.side || STYLE.c('rasenRand')), WHITE = new THREE.Color(STYLE.c('schnee')), tmpC = new THREE.Color();
 const updWeather = (d) => {
   const dd = dI(d), r = WX.rain[dd], tx = WX.tmax[dd];
   wxNow.snow = tx < 2 && r > 0.3 ? Math.min(1, r / 6) : 0; wxNow.rain = !wxNow.snow && r >= 1 ? Math.min(1, r / 12) : 0; wxNow.cover = snowCover(dd);
@@ -21,8 +21,8 @@ const updWeather = (d) => {
   wxNow.n = Math.round(NDROP * Math.max(wxNow.rain, wxNow.snow * 0.8) + (wxNow.rain || wxNow.snow ? 60 : 0)); wxNow.n = Math.min(NDROP, wxNow.n);
   rainGeo.setDrawRange(0, wxNow.n * 2); snowGeo.setDrawRange(0, wxNow.n);
   sndUpd();
-  if (SIM && SIM.heap && GARD.heap2) { const r = SIM.heap.raw[dd], m = SIM.heap.mat[dd]; heapMound.visible = r > 10; heapMound.scale.set(1, Math.max(0.05, Math.min(0.55, r / 500)), 1); heapMound.material.color.set(0x7a6a3a); heapMound2.visible = m > 10; heapMound2.scale.set(1, Math.max(0.05, Math.min(0.55, m / 500)), 1); }
-  else if (SIM && SIM.heap) { const r = SIM.heap.raw[dd], m = SIM.heap.mat[dd], v = r + m; heapMound.visible = v > 20; heapMound.scale.set(1, Math.max(0.05, Math.min(0.55, v / 900)), 1); heapMound.material.color.set(0x7a6a3a).lerp(tmpC.set(0x3a2a1c), cl01(m / Math.max(1, v) * 1.6)); }
+  if (SIM && SIM.heap && GARD.heap2) { const r = SIM.heap.raw[dd], m = SIM.heap.mat[dd]; heapMound.visible = r > 10; heapMound.scale.set(1, Math.max(0.05, Math.min(0.55, r / 500)), 1); heapMound.material.color.set(STYLE.c('kompostRohNeu')); heapMound2.visible = m > 10; heapMound2.scale.set(1, Math.max(0.05, Math.min(0.55, m / 500)), 1); }
+  else if (SIM && SIM.heap) { const r = SIM.heap.raw[dd], m = SIM.heap.mat[dd], v = r + m; heapMound.visible = v > 20; heapMound.scale.set(1, Math.max(0.05, Math.min(0.55, v / 900)), 1); heapMound.material.color.set(STYLE.c('kompostRohNeu')).lerp(tmpC.set(STYLE.c('kompostReif')), cl01(m / Math.max(1, v) * 1.6)); }
 };
 const animWeather = (t, dt) => {
   if (!rainL.visible && !snowP.visible) return;

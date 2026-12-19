@@ -54,7 +54,7 @@ const eveSet = (on) => {
   if (on) { holdTime(); st.follow = false; const [a, b] = lightsPath(pwrOf().lights.where); animTo({ tx: (a.x + b.x) / 2, tz: (a.z + b.z) / 2 + 0.3, ty: 0.7, ppm: Math.max(st.ppm, 110), az: 150, el: 22 }, 1); }
   refresh(true);
 };
-const hemi0 = hemi.color.clone(), hemiEve = new THREE.Color(0x7f8fc4), sunEve = new THREE.Color(0xff9a5a), sun0 = sunL.color.clone();
+const hemi0 = hemi.color.clone(), hemiEve = new THREE.Color(STYLE.c('hemiAbend')), sunEve = new THREE.Color(STYLE.c('sonneAbend')), sun0 = sunL.color.clone();
 // ---------- Lichterkette ----------
 const glowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.25, 'rgba(255,255,255,0.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
 const lightsG = new THREE.Group(); scene.add(lightsG);
@@ -85,7 +85,7 @@ const mothsAt = (d) => { if (d < seas('mottenVon') || d > seas('mottenBis') || W
 const jet = [0, 1, 2, 3, 4, 5, 6, 7].map(() => { const m = new THREE.Mesh(blosGeo, new THREE.MeshBasicMaterial({ color: 0xdff2f8, transparent: true, opacity: 0.85 })); m.scale.setScalar(0.014); m.visible = false; scene.add(m); return m; });
 const eveTick = (t, dt) => {
   eveK += ((eveOn ? 1 : 0) - eveK) * Math.min(1, dt * 2.5);
-  hemi.intensity = 0.62 - 0.4 * eveK; hemi.color.copy(hemi0).lerp(hemiEve, eveK); sunL.color.copy(sun0).lerp(sunEve, eveK); sunL.intensity = (sunL.userData.base != null ? sunL.userData.base : 0.5) * (1 - 0.75 * eveK);
+  hemi.intensity = STYLE.c('hemiStaerke') - STYLE.c('hemiAbendMinus') * eveK; hemi.color.copy(hemi0).lerp(hemiEve, eveK); sunL.color.copy(sun0).lerp(sunEve, eveK); sunL.intensity = (sunL.userData.base != null ? sunL.userData.base : STYLE.c('sonneStaerke')) * (1 - STYLE.c('sonneAbendMinus') * eveK);
   eveSky.style.opacity = eveK.toFixed(3);
   const d = Math.floor(st.day), q = dI(d), key = JSON.stringify([pwrOf(), solarN(), SHED.x, SHED.z, SHED.w, SHED.h, SHED.d, GARD.shed.rot || 0, GARD.trees.map((x) => [x.x, x.z])]);
   if (key !== lightsKey) { lightsKey = key; buildLights(); }

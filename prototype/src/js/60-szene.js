@@ -8,18 +8,18 @@ const scene = new THREE.Scene();
 const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, -60, 60);
 const SCN = regF('scene'), GRD = regF('ground');
 // Himmel und Horizont aus dem Paket: der Himmel ist die Fläche hinter dem Garten; mit Hügeln und Dunst läuft ein Verlauf vom Horizont oben nach unten
-stageEl.style.setProperty('--scene', 'light-dark(' + SCN.sky[0] + ', ' + SCN.sky[1] + ')');
+stageEl.style.setProperty('--scene', 'light-dark(' + (SCN.sky ? SCN.sky[0] : STYLE.c('himmelTag')) + ', ' + (SCN.sky ? SCN.sky[1] : STYLE.c('himmelNacht')) + ')');
 if (SCN.hill) stageEl.style.backgroundImage = 'linear-gradient(to bottom, light-dark(' + SCN.hill[0] + ', ' + SCN.hill[1] + ') 0%, ' + (SCN.haze || 'var(--scene)') + ' 14%, var(--scene) 40%)';
-const hemi = new THREE.HemisphereLight(SCN.hemi[0], SCN.hemi[1], 0.62); scene.add(hemi);
-const sunL = new THREE.DirectionalLight(SCN.sun, 0.5); scene.add(sunL); scene.add(sunL.target);
+const hemi = new THREE.HemisphereLight(SCN.hemi ? SCN.hemi[0] : STYLE.c('hemiOben'), SCN.hemi ? SCN.hemi[1] : STYLE.c('hemiUnten'), STYLE.c('hemiStaerke')); scene.add(hemi);
+const sunL = new THREE.DirectionalLight(SCN.sun || STYLE.c('sonneLicht'), STYLE.c('sonneStaerke')); scene.add(sunL); scene.add(sunL.target);
 let eveK = 0; // Abendstimmung 0–1 (85h-strom.js)
 const lam = (c, o) => new THREE.MeshLambertMaterial(Object.assign({ color: c }, o || {}));
 // Rasen, Wege, Kompass
 const groundG = new THREE.Group(); scene.add(groundG);
 const LAWN = { x: 0, z: -0.2, w: GARD.lawn.w, d: GARD.lawn.d, r: 0.7 };
 const rrect = (w, d, r) => { const s = new THREE.Shape(), x = -w / 2, y = -d / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + d - r); s.quadraticCurveTo(x + w, y + d, x + w - r, y + d); s.lineTo(x + r, y + d); s.quadraticCurveTo(x, y + d, x, y + d - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; };
-const pathMat = lam(GRD.path), lawnMats = [lam(GRD.lawn.sum), lam(GRD.lawn.side)];
-const letter = (txt) => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.fillStyle = 'rgba(255,255,255,0.88)'; g.beginPath(); g.arc(64, 64, 52, 0, 7); g.fill(); g.fillStyle = '#2b3a30'; g.font = '800 68px Manrope, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 64, 68); return new THREE.CanvasTexture(c); };
+const pathMat = STYLE.mat('weg', { color: GRD.path || STYLE.c('weg') }), lawnMats = [lam(GRD.lawn.sum || STYLE.c('rasenSommer')), lam(GRD.lawn.side || STYLE.c('rasenRand'))];
+const letter = (txt) => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.fillStyle = STYLE.c('kompassGrund'); g.beginPath(); g.arc(64, 64, 52, 0, 7); g.fill(); g.fillStyle = STYLE.c('kompassSchrift'); g.font = '800 68px Manrope, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 64, 68); return new THREE.CanvasTexture(c); };
 const letterT = {}; ['N', 'O', 'S', 'W'].forEach((t) => { letterT[t] = new THREE.MeshBasicMaterial({ map: letter(t), transparent: true }); });
 const clearG = (g) => { while (g.children.length) { const o = g.children.pop(); o.traverse((q) => { if (q.geometry) q.geometry.dispose(); }); } };
 const PATHR = []; // Wege in Weltkoordinaten (für die Wiese)
@@ -120,10 +120,10 @@ const treeLook3 = (t, d) => {
 };
 const compM = lam(0xffffff, { map: woodT }), heap = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.65, 0.85), [compM, compM, lam(0x5a4331), compM, compM, compM]); heap.position.set(GARD.heap.x, 0.325, GARD.heap.z); propsG.add(heap);
 // Füllstand: ein Hügel über dem Kasten, frisch grünbraun, reif fast schwarz
-const heapMound = new THREE.Mesh(new THREE.SphereGeometry(0.36, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshLambertMaterial({ color: 0x6b5a34 })); heapMound.position.set(0, 0.325, 0); heap.add(heapMound);
+const heapMound = new THREE.Mesh(new THREE.SphereGeometry(0.36, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshLambertMaterial({ color: STYLE.c('kompostRoh') })); heapMound.position.set(0, 0.325, 0); heap.add(heapMound);
 // zweite Kiste (falls angelegt): links rottet es, rechts liegt der reife Kompost
 const heap2 = new THREE.Mesh(heap.geometry, heap.material.map((m) => m.clone())); propsG.add(heap2);
-const heapMound2 = new THREE.Mesh(heapMound.geometry, new THREE.MeshLambertMaterial({ color: 0x3a2a1c })); heapMound2.position.set(0, 0.325, 0); heap2.add(heapMound2);
+const heapMound2 = new THREE.Mesh(heapMound.geometry, new THREE.MeshLambertMaterial({ color: STYLE.c('kompostReif') })); heapMound2.position.set(0, 0.325, 0); heap2.add(heapMound2);
 // Drehung des Schuppens in Grad um die Hochachse (GARD.shed.rot, Standard 0); Befestigungspunkte: shedPt in 60b-schuppen.js
 const shedAngle = () => ((GARD.shed && GARD.shed.rot) || 0) * Math.PI / 180;
 const SHED = { x: GARD.shed.x, z: GARD.shed.z, w: 1, d: 0.8, h: 1.15, top: 1.6 }, BARREL = { x: GARD.shed.x + 0.82, z: GARD.shed.z + 0.1 };
@@ -267,12 +267,12 @@ spaceRing.rotation.x = -Math.PI / 2; spaceRing.visible = false; scene.add(spaceR
 // Sonne
 const sunVec = (s) => new THREE.Vector3(Math.sin(s.az) * Math.cos(s.el), Math.sin(s.el), -Math.cos(s.az) * Math.cos(s.el));
 const sunG = new THREE.Group(); scene.add(sunG); sunG.visible = false;
-const arcLine = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0xe9a91c })); sunG.add(arcLine);
-const sunDisc = new THREE.Sprite(new THREE.SpriteMaterial({ map: (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.strokeStyle = '#f2b632'; g.lineWidth = 7; for (let q = 0; q < 12; q++) { const a = q * Math.PI / 6; g.beginPath(); g.moveTo(64 + Math.cos(a) * 40, 64 + Math.sin(a) * 40); g.lineTo(64 + Math.cos(a) * 58, 64 + Math.sin(a) * 58); g.stroke(); } g.fillStyle = '#f6c13d'; g.beginPath(); g.arc(64, 64, 30, 0, 7); g.fill(); return new THREE.CanvasTexture(c); })(), depthTest: false }));
+const arcLine = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: STYLE.c('sonnenbahn') })); sunG.add(arcLine);
+const sunDisc = new THREE.Sprite(new THREE.SpriteMaterial({ map: (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.strokeStyle = STYLE.c('sonneStrahl'); g.lineWidth = 7; for (let q = 0; q < 12; q++) { const a = q * Math.PI / 6; g.beginPath(); g.moveTo(64 + Math.cos(a) * 40, 64 + Math.sin(a) * 40); g.lineTo(64 + Math.cos(a) * 58, 64 + Math.sin(a) * 58); g.stroke(); } g.fillStyle = STYLE.c('sonneScheibe'); g.beginPath(); g.arc(64, 64, 30, 0, 7); g.fill(); return new THREE.CanvasTexture(c); })(), depthTest: false }));
 sunG.add(sunDisc);
 let treeNow = []; // Kronen heute: Mitte, Radius mit Laub
 // Schatten von Hecken und Schuppen auf dem Rasen (nur in der Sonnenansicht)
-const wallShadow = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: 0x2a2620, transparent: true, opacity: 0.22, depthWrite: false })); wallShadow.rotation.x = -Math.PI / 2; wallShadow.position.y = 0.004; wallShadow.visible = false; scene.add(wallShadow);
+const wallShadow = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: STYLE.c('schatten'), transparent: true, opacity: 0.22, depthWrite: false })); wallShadow.rotation.x = -Math.PI / 2; wallShadow.position.y = 0.004; wallShadow.visible = false; scene.add(wallShadow);
 // Polygon auf das Rasenrechteck zuschneiden (Sutherland-Hodgman), Punkte als (x, -z)
 const clipLawn = (pts) => {
   const x0 = LAWN.x - LAWN.w / 2 + 0.05, x1 = LAWN.x + LAWN.w / 2 - 0.05, y0 = -(LAWN.z + LAWN.d / 2 - 0.05), y1 = -(LAWN.z - LAWN.d / 2 + 0.05);

@@ -16,6 +16,7 @@ REGDEF.jp = (S) => ({
   },
   edge: 'bambus',
   // dunkle Erde, grauer Kies, Rasen eher Moos und Bodendecker
+  style: 'klassisch',
   ground: { soil: ['#5e4636', '#664d3b'], path: '#c9c6bb', lawn: { win: '#9aab84', spr: '#8fc27a', sum: '#7fb06a', dry: '#b6bd84', aut: '#9fae78', side: '#5f8a4e' } },
   // Hintergrund: bewaldete Hügel mit Bambus, feuchtwarmer Dunst
   scene: { sky: ['#e5ece8', '#25302d'], hemi: ['#f6fbff', '#9aa088'], sun: '#fff6e6', hill: ['#7c9a74', '#2f4332'], haze: '#e8eee9' },

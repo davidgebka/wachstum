@@ -746,6 +746,42 @@ const INFO = {"version": "0.17", "datum": "2026-12-19", "neu": ["Drei Stufen zum
 
 let seed = 11; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
 const arcP = (cx, cy, r0, rr, a0, a1) => { const p = (r, a) => [cx + r * Math.cos(a * Math.PI / 180), cy + r * Math.sin(a * Math.PI / 180)]; const lg = (a1 - a0) > 180 ? 1 : 0; const q = (v) => P(v[0], v[1]); return 'M' + q(p(rr, a0)) + 'A' + rr + ' ' + rr + ' 0 ' + lg + ' 1 ' + q(p(rr, a1)) + 'L' + q(p(r0, a1)) + 'A' + r0 + ' ' + r0 + ' 0 ' + lg + ' 0 ' + q(p(r0, a0)) + 'Z'; };
+// ---------- Stil-Schicht (C2b): benannte Farben, Zahlen und Materialien je Stil ----------
+// Der heutige Look ist der Stil „klassisch“. Die Regionspakete tragen weiter ihre eigenen Boden- und Szenenfarben
+// (sie gewinnen); der Stil liefert die Rückfallwerte und alles, was fest im Code stand. Umschalten nur intern (REG.style).
+const STYLE = {
+  akt: 'klassisch',
+  stile: {
+    klassisch: {
+      // Rasen, Weg, Himmel, Licht: Rückfallwerte (gleich Süddeutschland), das Paket überschreibt sie
+      rasenWinter: '#a7b597', rasenFruehling: '#b3d98a', rasenSommer: '#b9d39a', rasenDuerr: '#d2cc8c', rasenHerbst: '#b5b886', rasenRand: '#8fa970',
+      weg: '#e8dcc3', himmelTag: '#e6ede0', himmelNacht: '#26302b', hemiOben: '#ffffff', hemiUnten: '#a89878', sonneLicht: '#fff3dc',
+      // Lichtstärken am Tag und am Abend
+      hemiStaerke: 0.62, sonneStaerke: 0.5, sonneStaerkeNacht: 0.1, hemiAbendMinus: 0.4, sonneAbendMinus: 0.75,
+      hemiAbend: 0x7f8fc4, sonneAbend: 0xff9a5a,
+      // Wetter
+      schnee: 0xf4f6f8, regen: 0x55799a, flocke: 0xffffff, kompostRoh: 0x6b5a34, kompostReif: 0x3a2a1c, kompostRohNeu: 0x7a6a3a,
+      // Sonnenbahn und Sonnenzeichen
+      sonnenbahn: 0xe9a91c, sonneStrahl: '#f2b632', sonneScheibe: '#f6c13d',
+      // Kompass am Rasenrand, Schatten
+      kompassGrund: 'rgba(255,255,255,0.88)', kompassSchrift: '#2b3a30', schatten: 0x2a2620,
+      // Zeichenfläche: Löschfarbe und Deckkraft des Renderers
+      klarFarbe: 0x000000, klarAlpha: 0,
+    },
+  },
+  // Farbe (oder Zahl) einer Rolle im aktiven Stil; unbekannter Stil oder fehlende Rolle fällt auf „klassisch“ zurück
+  c(name) { const s = this.stile[this.akt]; return s && s[name] !== undefined ? s[name] : this.stile.klassisch[name]; },
+  // Materialfabrik mit Zwischenspeicher je Name und Optionen. Gemeinsam genutzte Materialien nie umfärben.
+  // opts: typ ('lambert' Standard, 'basic', 'phong'), color (überschreibt die Rolle), alles Übrige geht ans Material.
+  _mat: {},
+  mat(name, opts) {
+    const o = Object.assign({}, opts || {}), key = name + '|' + this.akt + '|' + JSON.stringify(o);
+    if (this._mat[key]) return this._mat[key];
+    const typ = o.typ || 'lambert', color = o.color !== undefined ? o.color : this.c(name); delete o.typ; delete o.color;
+    const K = { lambert: THREE.MeshLambertMaterial, basic: THREE.MeshBasicMaterial, phong: THREE.MeshPhongMaterial }[typ];
+    return (this._mat[key] = new K(Object.assign({ color }, o)));
+  },
+};
 // ---------- Datum ----------
 // "Heute": im Beispiel der 21. Mai 2026, mit echtem Kalender das heutige Datum (Tag im Jahr ohne Schalttag)
 let TODAY = 141, NOWY = 2026;
@@ -850,6 +886,7 @@ REGDEF.jp = (S) => ({
   },
   edge: 'bambus',
   // dunkle Erde, grauer Kies, Rasen eher Moos und Bodendecker
+  style: 'klassisch',
   ground: { soil: ['#5e4636', '#664d3b'], path: '#c9c6bb', lawn: { win: '#9aab84', spr: '#8fc27a', sum: '#7fb06a', dry: '#b6bd84', aut: '#9fae78', side: '#5f8a4e' } },
   // Hintergrund: bewaldete Hügel mit Bambus, feuchtwarmer Dunst
   scene: { sky: ['#e5ece8', '#25302d'], hemi: ['#f6fbff', '#9aa088'], sun: '#fff6e6', hill: ['#7c9a74', '#2f4332'], haze: '#e8eee9' },
@@ -877,6 +914,7 @@ REGDEF.lig = (S) => ({
   },
   edge: 'trockenmauer',
   // rotbraune Erde, heller Kies auf den Wegen, trockenerer Rasen
+  style: 'klassisch',
   ground: { soil: ['#8a4f33', '#935838'], path: '#dccaa6', lawn: { win: '#aeb28d', spr: '#b3d08a', sum: '#b9c98f', dry: '#d6c98a', aut: '#b9b585', side: '#8fa56e' } },
   // Hintergrund: Olivenhänge über dem Meer, warmes Licht, leichter Dunst
   scene: { sky: ['#e3ece9', '#25302f'], hemi: ['#fff6e6', '#b09878'], sun: '#ffe9c4', hill: ['#a6b48e', '#3a4636'], haze: '#eef0e0' },
@@ -939,6 +977,7 @@ REGIONS.sued = {
   // Einfassung am Gartenrand: in Süddeutschland steht heute keine (die Hecken pflanzt man selbst)
   edge: 'keine',
   // Boden, Wege, Rasen: Erde der Beete (zwei Töne im Wechsel), Wegbelag, Rasen je Jahreszeit (win, spr, sum, dry, aut) und seitlicher Rand
+  style: 'klassisch',
   ground: { soil: ['#7a5b42', '#83634a'], path: '#e8dcc3', lawn: { win: '#a7b597', spr: '#b3d98a', sum: '#b9d39a', dry: '#d2cc8c', aut: '#b5b886', side: '#8fa970' } },
   // Hintergrund und Licht: Himmel (hell, dunkel), Himmels- und Bodenlicht, Sonne; ohne hill und haze bleibt der Hintergrund einfarbig
   scene: { sky: ['#e6ede0', '#26302b'], hemi: ['#ffffff', '#a89878'], sun: '#fff3dc', hill: null, haze: null },
@@ -1029,6 +1068,8 @@ Object.keys(REGDEF).forEach((k) => { REGIONS[k] = REGDEF[k](REGIONS.sued); });
 const REGK = REGIONS[PROFILE.reg] ? PROFILE.reg : 'sued', REG = REGIONS[REGK];
 // R7: fehlt ein Feld im Paket, gilt das von Süddeutschland
 const regF = (k) => (REG[k] != null ? REG[k] : REGIONS.sued[k]);
+// Stil der Region (C2b); fehlt er oder ist er unbekannt, gilt „klassisch“
+STYLE.akt = STYLE.stile[REG.style] ? REG.style : 'klassisch';
 const birdOf = (k) => REG.birds.find((b) => b.k === k);
 // Monat (0–11) zu einem Tag im Jahr
 const monthOf = (d) => Math.min(11, Math.floor((Math.max(1, d) - 1) / 30.5));
@@ -3209,18 +3250,18 @@ const scene = new THREE.Scene();
 const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, -60, 60);
 const SCN = regF('scene'), GRD = regF('ground');
 // Himmel und Horizont aus dem Paket: der Himmel ist die Fläche hinter dem Garten; mit Hügeln und Dunst läuft ein Verlauf vom Horizont oben nach unten
-stageEl.style.setProperty('--scene', 'light-dark(' + SCN.sky[0] + ', ' + SCN.sky[1] + ')');
+stageEl.style.setProperty('--scene', 'light-dark(' + (SCN.sky ? SCN.sky[0] : STYLE.c('himmelTag')) + ', ' + (SCN.sky ? SCN.sky[1] : STYLE.c('himmelNacht')) + ')');
 if (SCN.hill) stageEl.style.backgroundImage = 'linear-gradient(to bottom, light-dark(' + SCN.hill[0] + ', ' + SCN.hill[1] + ') 0%, ' + (SCN.haze || 'var(--scene)') + ' 14%, var(--scene) 40%)';
-const hemi = new THREE.HemisphereLight(SCN.hemi[0], SCN.hemi[1], 0.62); scene.add(hemi);
-const sunL = new THREE.DirectionalLight(SCN.sun, 0.5); scene.add(sunL); scene.add(sunL.target);
+const hemi = new THREE.HemisphereLight(SCN.hemi ? SCN.hemi[0] : STYLE.c('hemiOben'), SCN.hemi ? SCN.hemi[1] : STYLE.c('hemiUnten'), STYLE.c('hemiStaerke')); scene.add(hemi);
+const sunL = new THREE.DirectionalLight(SCN.sun || STYLE.c('sonneLicht'), STYLE.c('sonneStaerke')); scene.add(sunL); scene.add(sunL.target);
 let eveK = 0; // Abendstimmung 0–1 (85h-strom.js)
 const lam = (c, o) => new THREE.MeshLambertMaterial(Object.assign({ color: c }, o || {}));
 // Rasen, Wege, Kompass
 const groundG = new THREE.Group(); scene.add(groundG);
 const LAWN = { x: 0, z: -0.2, w: GARD.lawn.w, d: GARD.lawn.d, r: 0.7 };
 const rrect = (w, d, r) => { const s = new THREE.Shape(), x = -w / 2, y = -d / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + d - r); s.quadraticCurveTo(x + w, y + d, x + w - r, y + d); s.lineTo(x + r, y + d); s.quadraticCurveTo(x, y + d, x, y + d - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; };
-const pathMat = lam(GRD.path), lawnMats = [lam(GRD.lawn.sum), lam(GRD.lawn.side)];
-const letter = (txt) => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.fillStyle = 'rgba(255,255,255,0.88)'; g.beginPath(); g.arc(64, 64, 52, 0, 7); g.fill(); g.fillStyle = '#2b3a30'; g.font = '800 68px Manrope, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 64, 68); return new THREE.CanvasTexture(c); };
+const pathMat = STYLE.mat('weg', { color: GRD.path || STYLE.c('weg') }), lawnMats = [lam(GRD.lawn.sum || STYLE.c('rasenSommer')), lam(GRD.lawn.side || STYLE.c('rasenRand'))];
+const letter = (txt) => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.fillStyle = STYLE.c('kompassGrund'); g.beginPath(); g.arc(64, 64, 52, 0, 7); g.fill(); g.fillStyle = STYLE.c('kompassSchrift'); g.font = '800 68px Manrope, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 64, 68); return new THREE.CanvasTexture(c); };
 const letterT = {}; ['N', 'O', 'S', 'W'].forEach((t) => { letterT[t] = new THREE.MeshBasicMaterial({ map: letter(t), transparent: true }); });
 const clearG = (g) => { while (g.children.length) { const o = g.children.pop(); o.traverse((q) => { if (q.geometry) q.geometry.dispose(); }); } };
 const PATHR = []; // Wege in Weltkoordinaten (für die Wiese)
@@ -3321,10 +3362,10 @@ const treeLook3 = (t, d) => {
 };
 const compM = lam(0xffffff, { map: woodT }), heap = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.65, 0.85), [compM, compM, lam(0x5a4331), compM, compM, compM]); heap.position.set(GARD.heap.x, 0.325, GARD.heap.z); propsG.add(heap);
 // Füllstand: ein Hügel über dem Kasten, frisch grünbraun, reif fast schwarz
-const heapMound = new THREE.Mesh(new THREE.SphereGeometry(0.36, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshLambertMaterial({ color: 0x6b5a34 })); heapMound.position.set(0, 0.325, 0); heap.add(heapMound);
+const heapMound = new THREE.Mesh(new THREE.SphereGeometry(0.36, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshLambertMaterial({ color: STYLE.c('kompostRoh') })); heapMound.position.set(0, 0.325, 0); heap.add(heapMound);
 // zweite Kiste (falls angelegt): links rottet es, rechts liegt der reife Kompost
 const heap2 = new THREE.Mesh(heap.geometry, heap.material.map((m) => m.clone())); propsG.add(heap2);
-const heapMound2 = new THREE.Mesh(heapMound.geometry, new THREE.MeshLambertMaterial({ color: 0x3a2a1c })); heapMound2.position.set(0, 0.325, 0); heap2.add(heapMound2);
+const heapMound2 = new THREE.Mesh(heapMound.geometry, new THREE.MeshLambertMaterial({ color: STYLE.c('kompostReif') })); heapMound2.position.set(0, 0.325, 0); heap2.add(heapMound2);
 // Drehung des Schuppens in Grad um die Hochachse (GARD.shed.rot, Standard 0); Befestigungspunkte: shedPt in 60b-schuppen.js
 const shedAngle = () => ((GARD.shed && GARD.shed.rot) || 0) * Math.PI / 180;
 const SHED = { x: GARD.shed.x, z: GARD.shed.z, w: 1, d: 0.8, h: 1.15, top: 1.6 }, BARREL = { x: GARD.shed.x + 0.82, z: GARD.shed.z + 0.1 };
@@ -3468,12 +3509,12 @@ spaceRing.rotation.x = -Math.PI / 2; spaceRing.visible = false; scene.add(spaceR
 // Sonne
 const sunVec = (s) => new THREE.Vector3(Math.sin(s.az) * Math.cos(s.el), Math.sin(s.el), -Math.cos(s.az) * Math.cos(s.el));
 const sunG = new THREE.Group(); scene.add(sunG); sunG.visible = false;
-const arcLine = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0xe9a91c })); sunG.add(arcLine);
-const sunDisc = new THREE.Sprite(new THREE.SpriteMaterial({ map: (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.strokeStyle = '#f2b632'; g.lineWidth = 7; for (let q = 0; q < 12; q++) { const a = q * Math.PI / 6; g.beginPath(); g.moveTo(64 + Math.cos(a) * 40, 64 + Math.sin(a) * 40); g.lineTo(64 + Math.cos(a) * 58, 64 + Math.sin(a) * 58); g.stroke(); } g.fillStyle = '#f6c13d'; g.beginPath(); g.arc(64, 64, 30, 0, 7); g.fill(); return new THREE.CanvasTexture(c); })(), depthTest: false }));
+const arcLine = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: STYLE.c('sonnenbahn') })); sunG.add(arcLine);
+const sunDisc = new THREE.Sprite(new THREE.SpriteMaterial({ map: (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.strokeStyle = STYLE.c('sonneStrahl'); g.lineWidth = 7; for (let q = 0; q < 12; q++) { const a = q * Math.PI / 6; g.beginPath(); g.moveTo(64 + Math.cos(a) * 40, 64 + Math.sin(a) * 40); g.lineTo(64 + Math.cos(a) * 58, 64 + Math.sin(a) * 58); g.stroke(); } g.fillStyle = STYLE.c('sonneScheibe'); g.beginPath(); g.arc(64, 64, 30, 0, 7); g.fill(); return new THREE.CanvasTexture(c); })(), depthTest: false }));
 sunG.add(sunDisc);
 let treeNow = []; // Kronen heute: Mitte, Radius mit Laub
 // Schatten von Hecken und Schuppen auf dem Rasen (nur in der Sonnenansicht)
-const wallShadow = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: 0x2a2620, transparent: true, opacity: 0.22, depthWrite: false })); wallShadow.rotation.x = -Math.PI / 2; wallShadow.position.y = 0.004; wallShadow.visible = false; scene.add(wallShadow);
+const wallShadow = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: STYLE.c('schatten'), transparent: true, opacity: 0.22, depthWrite: false })); wallShadow.rotation.x = -Math.PI / 2; wallShadow.position.y = 0.004; wallShadow.visible = false; scene.add(wallShadow);
 // Polygon auf das Rasenrechteck zuschneiden (Sutherland-Hodgman), Punkte als (x, -z)
 const clipLawn = (pts) => {
   const x0 = LAWN.x - LAWN.w / 2 + 0.05, x1 = LAWN.x + LAWN.w / 2 - 0.05, y0 = -(LAWN.z + LAWN.d / 2 - 0.05), y1 = -(LAWN.z - LAWN.d / 2 + 0.05);
@@ -3776,15 +3817,15 @@ const animCritters = (t) => {
 // ---------- Sichtbares Wetter: Regen, Schnee, Jahreszeit und Geräusche ----------
 const NDROP = 420;
 const rainPos = new Float32Array(NDROP * 6), rainGeo = new THREE.BufferGeometry(); rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos, 3));
-const rainL = new THREE.LineSegments(rainGeo, new THREE.LineBasicMaterial({ color: 0x55799a, transparent: true, opacity: 0.7, depthWrite: false })); rainL.frustumCulled = false; rainL.visible = false; scene.add(rainL);
+const rainL = new THREE.LineSegments(rainGeo, new THREE.LineBasicMaterial({ color: STYLE.c('regen'), transparent: true, opacity: 0.7, depthWrite: false })); rainL.frustumCulled = false; rainL.visible = false; scene.add(rainL);
 const snowPos = new Float32Array(NDROP * 3), snowGeo = new THREE.BufferGeometry(); snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPos, 3));
-const snowP = new THREE.Points(snowGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 3.2, sizeAttenuation: false, transparent: true, opacity: 0.95, depthWrite: false })); snowP.frustumCulled = false; snowP.visible = false; scene.add(snowP);
+const snowP = new THREE.Points(snowGeo, new THREE.PointsMaterial({ color: STYLE.c('flocke'), size: 3.2, sizeAttenuation: false, transparent: true, opacity: 0.95, depthWrite: false })); snowP.frustumCulled = false; snowP.visible = false; scene.add(snowP);
 const DROPS = []; { let s = 7; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; for (let q = 0; q < NDROP; q++) DROPS.push({ u: r(), v: r(), y: r() * 3, p: r() }); }
 const wxNow = { rain: 0, snow: 0, cover: 0, n: 0 };
 // Schneedecke: Schnee fällt bei Höchstwerten unter 2 °C, taut ab 3 °C mit etwa 4 mm Wasser je Grad und Tag
 const snowCover = (d) => { let c = 0; for (let q = Math.max(1, d - 40); q <= d; q++) { const tx = WX.tmax[q]; if (tx < 2 && WX.rain[q] > 0.3) c += WX.rain[q]; else if (tx > 3) c = Math.max(0, c - 4 * (tx - 3)); } return Math.min(1, c / 12); };
 // Rasenfarbe: Frühjahr frisch, Hochsommer bei Trockenheit strohig, Herbst matt, Winter grau
-const LAWNC = { win: new THREE.Color(GRD.lawn.win), spr: new THREE.Color(GRD.lawn.spr), sum: new THREE.Color(GRD.lawn.sum), dry: new THREE.Color(GRD.lawn.dry), aut: new THREE.Color(GRD.lawn.aut) }, SIDEC = new THREE.Color(GRD.lawn.side), WHITE = new THREE.Color(0xf4f6f8), tmpC = new THREE.Color();
+const LAWNC = { win: new THREE.Color(GRD.lawn.win || STYLE.c('rasenWinter')), spr: new THREE.Color(GRD.lawn.spr || STYLE.c('rasenFruehling')), sum: new THREE.Color(GRD.lawn.sum || STYLE.c('rasenSommer')), dry: new THREE.Color(GRD.lawn.dry || STYLE.c('rasenDuerr')), aut: new THREE.Color(GRD.lawn.aut || STYLE.c('rasenHerbst')) }, SIDEC = new THREE.Color(GRD.lawn.side || STYLE.c('rasenRand')), WHITE = new THREE.Color(STYLE.c('schnee')), tmpC = new THREE.Color();
 const updWeather = (d) => {
   const dd = dI(d), r = WX.rain[dd], tx = WX.tmax[dd];
   wxNow.snow = tx < 2 && r > 0.3 ? Math.min(1, r / 6) : 0; wxNow.rain = !wxNow.snow && r >= 1 ? Math.min(1, r / 12) : 0; wxNow.cover = snowCover(dd);
@@ -3796,8 +3837,8 @@ const updWeather = (d) => {
   wxNow.n = Math.round(NDROP * Math.max(wxNow.rain, wxNow.snow * 0.8) + (wxNow.rain || wxNow.snow ? 60 : 0)); wxNow.n = Math.min(NDROP, wxNow.n);
   rainGeo.setDrawRange(0, wxNow.n * 2); snowGeo.setDrawRange(0, wxNow.n);
   sndUpd();
-  if (SIM && SIM.heap && GARD.heap2) { const r = SIM.heap.raw[dd], m = SIM.heap.mat[dd]; heapMound.visible = r > 10; heapMound.scale.set(1, Math.max(0.05, Math.min(0.55, r / 500)), 1); heapMound.material.color.set(0x7a6a3a); heapMound2.visible = m > 10; heapMound2.scale.set(1, Math.max(0.05, Math.min(0.55, m / 500)), 1); }
-  else if (SIM && SIM.heap) { const r = SIM.heap.raw[dd], m = SIM.heap.mat[dd], v = r + m; heapMound.visible = v > 20; heapMound.scale.set(1, Math.max(0.05, Math.min(0.55, v / 900)), 1); heapMound.material.color.set(0x7a6a3a).lerp(tmpC.set(0x3a2a1c), cl01(m / Math.max(1, v) * 1.6)); }
+  if (SIM && SIM.heap && GARD.heap2) { const r = SIM.heap.raw[dd], m = SIM.heap.mat[dd]; heapMound.visible = r > 10; heapMound.scale.set(1, Math.max(0.05, Math.min(0.55, r / 500)), 1); heapMound.material.color.set(STYLE.c('kompostRohNeu')); heapMound2.visible = m > 10; heapMound2.scale.set(1, Math.max(0.05, Math.min(0.55, m / 500)), 1); }
+  else if (SIM && SIM.heap) { const r = SIM.heap.raw[dd], m = SIM.heap.mat[dd], v = r + m; heapMound.visible = v > 20; heapMound.scale.set(1, Math.max(0.05, Math.min(0.55, v / 900)), 1); heapMound.material.color.set(STYLE.c('kompostRohNeu')).lerp(tmpC.set(STYLE.c('kompostReif')), cl01(m / Math.max(1, v) * 1.6)); }
 };
 const animWeather = (t, dt) => {
   if (!rainL.visible && !snowP.visible) return;
@@ -4526,7 +4567,7 @@ const refresh = (force, quiet, keepPanel) => {
   treeNow = GARD.trees.map((t) => { buildTree3(t, groupsAt(t, d)); return treeLook3(t, d); }).filter(Boolean);
   // Sonne und Schatten
   const s = sunAt(d, st.sun ? st.hour : 15), v = sunVec(s);
-  sunL.position.copy(v.clone().multiplyScalar(8)); sunL.userData.base = s.el > 0 ? 0.5 : 0.1; sunL.intensity = sunL.userData.base * (1 - 0.75 * eveK);
+  sunL.position.copy(v.clone().multiplyScalar(8)); sunL.userData.base = s.el > 0 ? STYLE.c('sonneStaerke') : STYLE.c('sonneStaerkeNacht'); sunL.intensity = sunL.userData.base * (1 - STYLE.c('sonneAbendMinus') * eveK);
   sunG.visible = st.sun && !quiet;
   if (st.sun) {
     const dm0 = domeOf(), pts = [];
@@ -8372,7 +8413,7 @@ const eveSet = (on) => {
   if (on) { holdTime(); st.follow = false; const [a, b] = lightsPath(pwrOf().lights.where); animTo({ tx: (a.x + b.x) / 2, tz: (a.z + b.z) / 2 + 0.3, ty: 0.7, ppm: Math.max(st.ppm, 110), az: 150, el: 22 }, 1); }
   refresh(true);
 };
-const hemi0 = hemi.color.clone(), hemiEve = new THREE.Color(0x7f8fc4), sunEve = new THREE.Color(0xff9a5a), sun0 = sunL.color.clone();
+const hemi0 = hemi.color.clone(), hemiEve = new THREE.Color(STYLE.c('hemiAbend')), sunEve = new THREE.Color(STYLE.c('sonneAbend')), sun0 = sunL.color.clone();
 // ---------- Lichterkette ----------
 const glowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.25, 'rgba(255,255,255,0.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
 const lightsG = new THREE.Group(); scene.add(lightsG);
@@ -8403,7 +8444,7 @@ const mothsAt = (d) => { if (d < seas('mottenVon') || d > seas('mottenBis') || W
 const jet = [0, 1, 2, 3, 4, 5, 6, 7].map(() => { const m = new THREE.Mesh(blosGeo, new THREE.MeshBasicMaterial({ color: 0xdff2f8, transparent: true, opacity: 0.85 })); m.scale.setScalar(0.014); m.visible = false; scene.add(m); return m; });
 const eveTick = (t, dt) => {
   eveK += ((eveOn ? 1 : 0) - eveK) * Math.min(1, dt * 2.5);
-  hemi.intensity = 0.62 - 0.4 * eveK; hemi.color.copy(hemi0).lerp(hemiEve, eveK); sunL.color.copy(sun0).lerp(sunEve, eveK); sunL.intensity = (sunL.userData.base != null ? sunL.userData.base : 0.5) * (1 - 0.75 * eveK);
+  hemi.intensity = STYLE.c('hemiStaerke') - STYLE.c('hemiAbendMinus') * eveK; hemi.color.copy(hemi0).lerp(hemiEve, eveK); sunL.color.copy(sun0).lerp(sunEve, eveK); sunL.intensity = (sunL.userData.base != null ? sunL.userData.base : STYLE.c('sonneStaerke')) * (1 - STYLE.c('sonneAbendMinus') * eveK);
   eveSky.style.opacity = eveK.toFixed(3);
   const d = Math.floor(st.day), q = dI(d), key = JSON.stringify([pwrOf(), solarN(), SHED.x, SHED.z, SHED.w, SHED.h, SHED.d, GARD.shed.rot || 0, GARD.trees.map((x) => [x.x, x.z])]);
   if (key !== lightsKey) { lightsKey = key; buildLights(); }
@@ -9989,7 +10030,7 @@ const loop = (now) => {
   try { shedTick(); visTick(); buildTick(); sprTick(now); } catch (e) { if (!pondErr++) console.error(e); }
   try { edgeTick(); } catch (e) { if (!pondErr++) console.error(e); }
   try { animHedgeBath(now); } catch (e) { if (!pondErr++) console.error(e); }
-  sndTick(now); R.setClearColor(0x000000, 0); R.render(scene, cam); renderCube(); placeOverlay();
+  sndTick(now); R.setClearColor(STYLE.c('klarFarbe'), STYLE.c('klarAlpha')); R.render(scene, cam); renderCube(); placeOverlay();
   requestAnimationFrame(loop);
 };
 document.body.classList.toggle('cozy', isCozy()); updModeSeg();

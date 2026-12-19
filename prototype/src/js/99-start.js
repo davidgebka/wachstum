@@ -22,7 +22,7 @@ const loop = (now) => {
   try { shedTick(); visTick(); buildTick(); sprTick(now); } catch (e) { if (!pondErr++) console.error(e); }
   try { edgeTick(); } catch (e) { if (!pondErr++) console.error(e); }
   try { animHedgeBath(now); } catch (e) { if (!pondErr++) console.error(e); }
-  sndTick(now); R.setClearColor(0x000000, 0); R.render(scene, cam); renderCube(); placeOverlay();
+  sndTick(now); R.setClearColor(STYLE.c('klarFarbe'), STYLE.c('klarAlpha')); R.render(scene, cam); renderCube(); placeOverlay();
   requestAnimationFrame(loop);
 };
 document.body.classList.toggle('cozy', isCozy()); updModeSeg();

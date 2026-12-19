@@ -5,6 +5,8 @@ Object.keys(REGDEF).forEach((k) => { REGIONS[k] = REGDEF[k](REGIONS.sued); });
 const REGK = REGIONS[PROFILE.reg] ? PROFILE.reg : 'sued', REG = REGIONS[REGK];
 // R7: fehlt ein Feld im Paket, gilt das von Süddeutschland
 const regF = (k) => (REG[k] != null ? REG[k] : REGIONS.sued[k]);
+// Stil der Region (C2b); fehlt er oder ist er unbekannt, gilt „klassisch“
+STYLE.akt = STYLE.stile[REG.style] ? REG.style : 'klassisch';
 const birdOf = (k) => REG.birds.find((b) => b.k === k);
 // Monat (0–11) zu einem Tag im Jahr
 const monthOf = (d) => Math.min(11, Math.floor((Math.max(1, d) - 1) / 30.5));

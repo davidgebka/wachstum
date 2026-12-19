@@ -53,6 +53,7 @@ REGIONS.sued = {
   // Einfassung am Gartenrand: in Süddeutschland steht heute keine (die Hecken pflanzt man selbst)
   edge: 'keine',
   // Boden, Wege, Rasen: Erde der Beete (zwei Töne im Wechsel), Wegbelag, Rasen je Jahreszeit (win, spr, sum, dry, aut) und seitlicher Rand
+  style: 'klassisch',
   ground: { soil: ['#7a5b42', '#83634a'], path: '#e8dcc3', lawn: { win: '#a7b597', spr: '#b3d98a', sum: '#b9d39a', dry: '#d2cc8c', aut: '#b5b886', side: '#8fa970' } },
   // Hintergrund und Licht: Himmel (hell, dunkel), Himmels- und Bodenlicht, Sonne; ohne hill und haze bleibt der Hintergrund einfarbig
   scene: { sky: ['#e6ede0', '#26302b'], hemi: ['#ffffff', '#a89878'], sun: '#fff3dc', hill: null, haze: null },
