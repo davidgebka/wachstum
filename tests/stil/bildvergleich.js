@@ -10,8 +10,11 @@ const { chromium, devices } = require('playwright');
 const { spawn } = require('child_process');
 const fs = require('fs'), path = require('path'), http = require('http');
 
-const DIR = path.join(__dirname, 'bildvergleich'), REF = path.join(DIR, 'ref'), NEU = path.join(DIR, 'neu');
-const PORT = 4173, URL = `http://localhost:${PORT}/index.html`;
+// Option --stil NAME (nur mit „aufnehmen“): nimmt die Szenen im Stil NAME auf (Adresse ?stil=NAME) nach bildvergleich/NAME/. Das sind Bilder zum
+// Ansehen (Vorher-Nachher), kein strenger Vergleich.
+const SI = process.argv.indexOf('--stil'), STIL = SI > 0 ? process.argv[SI + 1] : null; if (SI > 0) process.argv.splice(SI, 2);
+const DIR = path.join(__dirname, 'bildvergleich'), REF = STIL ? path.join(DIR, STIL) : path.join(DIR, 'ref'), NEU = path.join(DIR, 'neu');
+const PORT = 4173, URL = `http://localhost:${PORT}/index.html` + (STIL ? '?stil=' + STIL : '');
 const ARGS = ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'];
 const TOL = { kanal: 2, anteil: 0.05 }; // Abweichung über 2/255 in einem Kanal; erlaubter Anteil in Prozent
 const SCHRITTE = 400, SCHRITTE_BEET = 400; // Bilder, die vor jeder Aufnahme gerechnet werden (Übergänge wie Abend und Kamerafahrt laufen aus)
@@ -241,6 +244,7 @@ const alsUrl = (f) => 'data:image/png;base64,' + fs.readFileSync(f).toString('ba
   const modus = process.argv[2];
   if (!['aufnehmen', 'vergleichen'].includes(modus)) { console.error('Aufruf: node stil/bildvergleich.js aufnehmen | vergleichen'); process.exit(2); }
   const nur = process.argv[3]; // optional: nur Szenen, deren Name so beginnt
+  if (STIL && modus !== 'aufnehmen') { console.error('--stil gilt nur mit aufnehmen'); process.exit(2); }
   const ziel = modus === 'aufnehmen' ? REF : NEU;
   fs.mkdirSync(ziel, { recursive: true });
   if (modus === 'vergleichen' && !nur) for (const f of fs.readdirSync(NEU)) fs.unlinkSync(path.join(NEU, f));

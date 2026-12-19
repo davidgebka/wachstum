@@ -28,6 +28,10 @@ const STYLE = {
   c(name) { const s = this.stile[this.akt]; return s && s[name] !== undefined ? s[name] : this.stile.klassisch[name]; },
   // Materialfabrik mit Zwischenspeicher je Name und Optionen. Gemeinsam genutzte Materialien nie umfärben.
   // opts: typ ('lambert' Standard, 'basic', 'phong'), color (überschreibt die Rolle), alles Übrige geht ans Material.
+  // Stilwahl von außen (nur intern, keine Oberfläche): ?stil=NAME in der Adresse oder der Schlüssel 'wachstum-stil' im localStorage.
+  // Die Wahl gewinnt vor REG.style der Region; ?stil=aus löscht sie. Gewechselt wird durch Neuladen (setze), nicht im laufenden Spiel.
+  wahl: (() => { try { const q = new URLSearchParams(location.search).get('stil'); if (q === 'aus') localStorage.removeItem('wachstum-stil'); else if (q) localStorage.setItem('wachstum-stil', q); return localStorage.getItem('wachstum-stil') || null; } catch (e) { return null; } })(),
+  setze(name) { try { if (name) localStorage.setItem('wachstum-stil', name); else localStorage.removeItem('wachstum-stil'); } catch (e) {} location.reload(); },
   _mat: {},
   mat(name, opts) {
     const o = Object.assign({}, opts || {}), key = name + '|' + this.akt + '|' + JSON.stringify(o);

@@ -24,6 +24,7 @@ const loop = (now) => {
   try { animHedgeBath(now); } catch (e) { if (!pondErr++) console.error(e); }
   sndTick(now); R.setClearColor(STYLE.c('klarFarbe'), STYLE.c('klarAlpha'));
   if (NAC.an) STYLE.nachTick(hemi, sunL, STYLE.c('hemiStaerke') + STYLE.c('sonneStaerke'));
+  if (LIC.schattenArt === 'karte') { Object.values(TREES3).forEach((T) => { T.shadow.visible = false; }); wallShadow.visible = false; } // gemalte Flecken weichen der Schattenkarte
   if (LIC.schattenArt === 'karte') STYLE.karteTick(R, scene, sunL, sunL.position.y > 0.3);
   R.render(scene, cam); renderCube(); placeOverlay();
   requestAnimationFrame(loop);
@@ -45,6 +46,8 @@ if (st.tour === 0 && !HOT.st && awayFrom == null) setTimeout(() => tourStart(tru
 const yfs = (c) => c.yf.map((v) => v.toFixed(2)).join('/');
 window.__st = st; window.__anim = (o) => animTo(o, 1); window.__fig = () => ({ x: FIG.x, z: FIG.z, n: FIG.path.length, end: FIG.path[FIG.path.length - 1], vis: chr.visible });
 window.__api = {
+  // Stil wechseln (lädt neu) und lesen; nur intern
+  setStil: (n) => STYLE.setze(n), stil: () => STYLE.akt,
   // Zeichenaufrufe und Dreiecke eines Bildes der Hauptszene (Messung für das Bündeln, ohne optische Wirkung)
   renderInfo: () => { R.setClearColor(STYLE.c('klarFarbe'), STYLE.c('klarAlpha')); R.render(scene, cam); const i = R.info; return { calls: i.render.calls, triangles: i.render.triangles, geometries: i.memory.geometries, objekte: (() => { let n = 0; scene.traverse(() => n++); return n; })() }; },
   // Vergleichsstand für den Regionen-Umbau (tests/regionen.spec.js): Wetter je Monat, Reife, Erträge, Wasser, Obst, Vogelgäste

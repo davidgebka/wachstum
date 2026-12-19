@@ -48,6 +48,7 @@ STYLE.nachAn = function (R, nc) {
     if (!typ) return;
     Object.assign(s.uniforms, U, { uBasic: { value: typ === 'basic' ? 1 : 0 } });
     if (typ === 'lit') s.vertexShader = 'varying vec3 vNW;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef USE_INSTANCING\nvNW = normalize(mat3(modelMatrix) * mat3(instanceMatrix) * normal);\n#else\nvNW = normalize(mat3(modelMatrix) * normal);\n#endif');
+    if (this.isMeshPhongMaterial) s.fragmentShader = s.fragmentShader.replace('#include <shadowmap_pars_fragment>', '#include <shadowmap_pars_fragment>\n#include <shadowmask_pars_fragment>'); // Phong hat getShadowMask() nicht von sich aus
     s.fragmentShader = (typ === 'lit' ? '#define NACH_LIT\n' : '') + NACH_KOPF.replace('varying vec3 vNW;\n', typ === 'lit' ? 'varying vec3 vNW;\n' : 'const vec3 vNW = vec3(0.,1.,0.);\n') + s.fragmentShader.replace('#include <fog_fragment>', NACH_ENDE);
   };
 };
@@ -81,8 +82,8 @@ STYLE.karteTick = function (R, scene, sunL, hoch) {
   if (K.n++ % K.alle) return;
   scene.traverse((o) => {
     if (!o.isMesh || o.userData.stilSchatten) return;
-    const m = o.material, lit = m && (m.isMeshLambertMaterial || m.isMeshPhongMaterial);
-    o.receiveShadow = !!lit; o.castShadow = !!lit && !m.transparent; o.userData.stilSchatten = 1;
+    const ms = [].concat(o.material), lit = ms.some((m) => m && (m.isMeshLambertMaterial || m.isMeshPhongMaterial)), tr = ms.some((m) => m && m.transparent);
+    o.receiveShadow = lit; o.castShadow = lit && !tr; o.userData.stilSchatten = 1;
   });
   R.shadowMap.needsUpdate = true;
 };
