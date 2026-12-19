@@ -1,6 +1,6 @@
 # Stil (Etappe 3): Sammlung zu C1
 
-Stand 19.12. C1 ist fertig. **Entscheidung (19.12.): Basis ist Variante 12, Papierschnitt leicht schattiert** (`c1-varianten/`, strenge Palette aus fünf Farben, Flächen in drei sanften Stufen nach Sonnenrichtung, weiche Schlagschatten nach echtem Sonnenstand). Der Weg dahin: M gefiel aus dem ersten Satz am besten, aus zehn weit gestreuten Varianten Papierschnitt (1), dann mit Schatten 12. Als Nächstes folgt das verbindliche Stilblatt auf dieser Basis, dann C2. Danach folgen das verbindliche Stilblatt, C2 und C3.
+Stand 19.12. C1 ist fertig. **Entscheidung (19.12.): Basis ist Variante 12, Papierschnitt leicht schattiert** (Detailgrad wie 12; die Detailstufen 14 und 15 bleiben als spätere Option, die Stil-Schicht soll einen Detailgrad als Parameter vorsehen) (`c1-varianten/`, strenge Palette aus fünf Farben, Flächen in drei sanften Stufen nach Sonnenrichtung, weiche Schlagschatten nach echtem Sonnenstand). Der Weg dahin: M gefiel aus dem ersten Satz am besten, aus zehn weit gestreuten Varianten Papierschnitt (1), dann mit Schatten 12. Als Nächstes folgt das verbindliche Stilblatt auf dieser Basis, dann C2. Danach folgen das verbindliche Stilblatt, C2 und C3.
 
 ## Was es gibt
 | Ordner | Was | Formen |
