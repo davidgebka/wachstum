@@ -93,7 +93,7 @@ const treeChoose = () => {
       + '<div class="fld"><span>Obstart</span><div class="cseg" id="tcArt" role="group" aria-label="Obstart">' + Object.keys(OBST).map((k) => '<button data-art="' + k + '" aria-pressed="' + (k === pArt) + '">' + esc(OBST[k].baum) + '</button>').join('') + '</div></div>'
       + '<label class="fld"><span>Sorte</span><select id="tcV">' + vs.map((x) => '<option value="' + x.id + '"' + (x.id === pV ? ' selected' : '') + '>' + esc(x.n) + '</option>').join('') + '</select></label>'
       + (cz ? '' : '<label class="fld"><span>Unterlage</span><select id="tcUl">' + us.map((x) => '<option value="' + x.id + '"' + (x.id === pUl ? ' selected' : '') + '>' + esc(x.n) + '</option>').join('') + '</select></label>')
-      + '<div class="note">' + esc([sortOf(pArt, pV).note, cz ? '' : u.note].filter(Boolean).map((x) => x.replace(/[.\s]*$/, '.')).join(' ')) + ' Wird etwa ' + m1t(u.H) + ' m hoch und ' + m1t(2 * u.R) + ' m breit.</div>'
+      + '<div class="note">' + esc([sortOf(pArt, pV).note, cz ? '' : u.note].filter(Boolean).map((x) => x.charAt(0).toUpperCase() + x.slice(1).replace(/[.\s]*$/, '.')).join(' ')) + ' Wird etwa ' + m1t(u.H) + ' m hoch und ' + m1t(2 * u.R) + ' m breit.</div>'
       + '<button class="btn" id="treeGo"' + (spot ? '' : ' disabled') + '>' + (spot ? 'Platz wählen' : 'Kein Platz mehr frei') + '</button>',
     (el) => {
       el.querySelectorAll('[data-art]').forEach((b) => { b.onclick = () => { pArt = b.dataset.art; pV = ''; pUl = ''; draw('[data-art=' + pArt + ']'); }; });
