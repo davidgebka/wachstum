@@ -97,6 +97,18 @@ Bekannte Punkte zum Start: Tutorialbox verdeckt auf dem Handy die Knöpfe oben r
 2. **C2 Stil-Schicht:** Paket `STYLE` mit benannten Farben, Materialien, Licht, Nachbearbeitung, Künstlern. Der heutige Look wird Stil „klassisch“ und muss danach **gleich aussehen**; dafür zuerst ein **Bildvergleich** (feste Szenen Sommer, Winter, Nacht, Regen; Süd, Ligurien, Japan) bauen und *vor* dem Umbau aufnehmen. Umschalten nur intern (E3). `REG.style` vorsehen.
 3. **C3 Neuer Look** in der Reihenfolge aus der Roadmap (Licht und Palette zuerst), jeder Schritt mit Vorher-Nachher-Bildern.
 
+### C2a Bildvergleich (Auftrag 19.12.)
+- **Ziel:** feste Szenen des heutigen Spiels als Referenzbilder, *vor* jedem Umbau aufgenommen. Danach zeigt ein Vergleich jede optische Abweichung. Der heutige Look wird Stil „klassisch“ und muss nach C2 pixelgleich bleiben.
+- **Skript:** `tests/stil/bildvergleich.js` (Node und Playwright, nicht Teil der Testreihe).
+  - `node stil/bildvergleich.js aufnehmen` schreibt die Referenzen nach `tests/stil/bildvergleich/ref/`.
+  - `node stil/bildvergleich.js vergleichen` nimmt neu auf und schreibt Unterschiedsbilder und `bericht.md` nach `tests/stil/bildvergleich/neu/` (nicht committet). Liegt eine Szene über der Toleranz, endet das Skript mit Fehler.
+- **Szenen**, Desktop 1280×800, SwiftShader wie die Tests:
+  - Süd: Sommer mittags, Herbst, Winter, Nacht, Regen
+  - Ligurien und Japan: Sommer mittags
+  - Süd Sommer zusätzlich auf dem Handy (Pixel 7)
+- **Bedingung:** reproduzierbar. Zwei Aufnahmen hintereinander ergeben 0 abweichende Pixel. Dafür Zeit, Zufall und Animation einfrieren (zum Beispiel per `addInitScript` und eigener Uhr), nicht das Spiel umbauen. Nötige Testhaken nur über `window.__api`, ohne optische Wirkung.
+- **Toleranz:** Anteil der Pixel mit einer Abweichung über 2/255 in einem Kanal. Grenze 0,05 %, im Bericht je Szene angegeben.
+
 **Offene Reste aus 0.17** (klein, bei Gelegenheit): Läuse am Obstbaum rechnen mit festen Tagen statt `seas()`; die Figur trägt den Schlauch nur bei laufender Pumpe, am Wasserhahn allein die Kanne; Info-Text 0.16 nennt noch die alte Anleitung; im halben Handy-Blatt ist nur etwa eine Aufgabenkarte zu sehen; Textspalten der Aufgabenkarten auf dem Handy schmal (fürs Redesign).
 
 ## Etappe 4: Weltkarte und Meine Gärten (D3, R8, A3)
