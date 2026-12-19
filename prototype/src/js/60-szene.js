@@ -72,9 +72,10 @@ const placeBlos = (T) => { let n = 0; T.balls.forEach((b) => { if (!b.visible) r
 // Stammradius unten (wächst mit dem Alter) und in Höhe y über dem Boden: der Stamm läuft nach oben auf 55 % zu (unitCyl); die Leiter (64-figur.js) lehnt sich an diese Fläche
 const trunkR0 = (t) => Math.min(0.16, 0.035 + 0.009 * t.s.age);
 const trunkR = (t, y) => trunkR0(t) * (1 - 0.45 * Math.max(0, Math.min(1, y / (ulOf(t.art, t.ul).stem + 0.12))));
+const OBSTK = STYLE.g('obst'); // Farben des Baums im Stil-Paket (00a-stil-pflanzen.js)
 const buildTree3 = (t, G) => {
   let T = TREES3[t.id];
-  if (!T) { T = TREES3[t.id] = { g: new THREE.Group(), barkM: lam(0x8a6a4e), wsM: lam(0x9c9a52), crownM: new THREE.MeshPhongMaterial({ color: 0x6e9e58, flatShading: true, shininess: 0, specular: 0x000000 }), lightM: new THREE.MeshPhongMaterial({ color: 0x86b46a, flatShading: true, shininess: 0, specular: 0x000000 }), blosM: lam(0xffffff), fruitM: lam(0xd8402e), shadow: new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: 0x2a2620, transparent: true, opacity: 0.22, depthWrite: false })), key: '' }; T.shadow.rotation.x = -Math.PI / 2; T.shadow.position.y = 0.005; T.shadow.visible = false; scene.add(T.shadow); T.g.userData.tree = t.id; treesG.add(T.g); T.fade = 1; }
+  if (!T) { T = TREES3[t.id] = { g: new THREE.Group(), barkM: lam(OBSTK.rinde), wsM: lam(OBSTK.wasserschoss), crownM: new THREE.MeshPhongMaterial({ color: OBSTK.laub, flatShading: true, shininess: 0, specular: 0x000000 }), lightM: new THREE.MeshPhongMaterial({ color: OBSTK.kroneHell, flatShading: true, shininess: 0, specular: 0x000000 }), blosM: lam(OBSTK.blueteStart), fruitM: lam(OBSTK.fruchtStart), shadow: new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: 0x2a2620, transparent: true, opacity: 0.22, depthWrite: false })), key: '' }; T.shadow.rotation.x = -Math.PI / 2; T.shadow.position.y = 0.005; T.shadow.visible = false; scene.add(T.shadow); T.g.userData.tree = t.id; treesG.add(T.g); T.fade = 1; }
   const ul = ulOf(t.art, t.ul), stem = ul.stem, key = JSON.stringify([G.map((g) => [Math.round(g.L * 20), Math.round(g.a / 3), Math.round(g.d * 10), Math.round(g.ws), g.az]), stem, t.s.age, ul.pfahl]);
   T.g.position.set(t.x, 0, t.z); T.t = t;
   if (key === T.key) return T; T.key = key;
@@ -91,7 +92,7 @@ const buildTree3 = (t, G) => {
     [0.55, 0.98].forEach((f, q) => { const p = base.clone().add(dir.clone().multiplyScalar(g.L * f)), m = crownBall(T, p, sz * (q ? 1 : 1.12) * (i === 0 ? 0.9 : 1)); m.userData.s = m.scale.x; T.g.add(m); T.balls.push(m); });
     for (let k = 0; k < Math.min(Math.round(g.ws), 4); k++) { const p = base.clone().add(dir.clone().multiplyScalar(g.L * (0.35 + 0.15 * k))); const w = stick(T.wsM, p, new THREE.Vector3((rnd() - 0.5) * 0.15, 1, (rnd() - 0.5) * 0.15), 0.32 + 0.1 * (k % 2) + 0.04 * g.ws, 0.012); T.g.add(w); T.ws.push(w); }
   });
-  if (age < 3 || ul.pfahl) { const p = stick(lam(0xb08a5c), new THREE.Vector3(0.09, 0, 0.04), UP, stem + 0.45, 0.018); T.g.add(p); }
+  if (age < 3 || ul.pfahl) { const p = stick(lam(OBSTK.pfahl), new THREE.Vector3(0.09, 0, 0.04), UP, stem + 0.45, 0.018); T.g.add(p); }
   // Früchte auf der Unterseite der Laubballen
   const sp = OBST[t.art], fr = t.art === 'kirsche' ? 0.026 : t.art === 'zwetschge' ? 0.036 : 0.052;
   for (let q = 0; q < 36 && T.balls.length; q++) { const b = T.balls[(q * 7) % T.balls.length], th = rnd() * Math.PI * 2, ph = 1.2 + rnd() * 1.4, v = new THREE.Vector3(Math.cos(th) * Math.sin(ph), Math.cos(ph), Math.sin(th) * Math.sin(ph)).multiplyScalar(b.userData.s * 0.95); const m = new THREE.Mesh(unitFruit, T.fruitM); m.position.copy(b.position).add(v); m.scale.set(fr, fr * (t.art === 'birne' ? 1.3 : 1), fr); m.userData.s = fr; T.g.add(m); T.fruits.push(m); }
@@ -104,12 +105,12 @@ const dropTrees3 = () => { Object.keys(TREES3).forEach((id) => { if (!GARD.trees
 const treeLook3 = (t, d) => {
   const T = TREES3[t.id], r = TSIM[t.id]; if (!T || !r) return null;
   const q = Math.max(1, Math.min(366, Math.floor(d))), lf = r.leaf[q], sp = OBST[t.art];
-  let col = '#6e9e58', sc = 0;
+  let col = OBSTK.laub, sc = 0;
   const bl = q >= r.bloom - 3 && q <= r.bloom + 7 && r.grp.some((g) => g.surv > 0.05);
   if (bl) sc = Math.max(0.7, lf);
-  else if (lf > 0.01) { col = q < seas('laubJungBis') ? lerpC('#a9cf7a', '#6e9e58', SS(r.bloom, r.bloom + 30, q)) : q > seas('laubHerbstVon') ? lerpC('#cf9f45', '#bd7238', 1 - lf) : '#6e9e58'; if (r.scab[q] > 0.12 && q > seas('schorfFleckVon')) col = lerpC(col, '#7f7a3c', Math.min(0.6, r.scab[q])); sc = 0.55 + 0.45 * lf; }
+  else if (lf > 0.01) { col = q < seas('laubJungBis') ? lerpC(OBSTK.laubJung, OBSTK.laub, SS(r.bloom, r.bloom + 30, q)) : q > seas('laubHerbstVon') ? lerpC(OBSTK.laubHerbst1, OBSTK.laubHerbst2, 1 - lf) : OBSTK.laub; if (r.scab[q] > 0.12 && q > seas('schorfFleckVon')) col = lerpC(col, OBSTK.schorf, Math.min(0.6, r.scab[q])); sc = 0.55 + 0.45 * lf; }
   T.crownM.color.set(col); T.lightM.color.set(col).multiplyScalar(1.18); T.balls.forEach((b) => { b.visible = sc > 0.01; b.scale.setScalar(b.userData.s * sc); });
-  T.blosI.visible = bl; if (bl) { const k = SS(r.bloom - 6, r.bloom - 1, q) * (1 - SS(r.bloom + 4, r.bloom + 8, q)); T.crownM.color.set(lerpC('#9cbf6a', sp.blos, k * 0.2)); T.lightM.color.set(lerpC('#b2d488', sp.blos, k * 0.3)); T.blosM.color.set(sp.blos); placeBlos(T); }
+  T.blosI.visible = bl; if (bl) { const k = SS(r.bloom - 6, r.bloom - 1, q) * (1 - SS(r.bloom + 4, r.bloom + 8, q)); T.crownM.color.set(lerpC(OBSTK.blueteKrone, sp.blos, k * 0.2)); T.lightM.color.set(lerpC(OBSTK.blueteKroneHell, sp.blos, k * 0.3)); T.blosM.color.set(sp.blos); placeBlos(T); }
   // Früchte
   let n = 0, ripe = 0; r.grp.forEach((g) => { if (q < r.bloom + 25 || q > g.hw[1]) return; const left = 1 - cl01((q - g.hw[0]) / Math.max(1, g.hw[1] - g.hw[0])); n += g.n * left; ripe = Math.max(ripe, SS(g.hw[0] - 30, g.hw[0], q)); });
   const show = n > 0 ? Math.min(36, Math.max(1, Math.round(n > 36 ? 12 + Math.sqrt(n) : n))) : 0, grow = SS(r.bloom + 25, r.bloom + 25 + 0.7 * (r.grp[0].hw[0] - r.bloom - 25), q);
@@ -178,26 +179,27 @@ const buildBedMeshes = () => {
 let sunHours = null, shadeNow = null;
 // Laubdecke: ab dem Abdecken bis Jahresende, und im neuen Jahr bis Anfang April, solange das Feld noch leer ist
 const winterCover = (c, d) => !phaseOf(c, d) && (actsOf('cover', c.b.id, st.year).some((e) => e.d <= d) || (d < seas('laubdeckeBis') && !!(CARRY[cellKey(c)] || [])[2] && CARRY[cellKey(c)][0] === st.year - 1));
+const BEETK = STYLE.g('beet'); // Farben der Beetfläche, Auswahl und Wurzelansicht (00a-stil-pflanzen.js)
 const drawSoil = (b, big) => {
   const g = b.soilCv.getContext('2d'), w = 128;
   b.cells.forEach((c) => {
     const x = c.i * w, y = (b.nz - 1 - c.j) * w;
     let f = (c.i + c.j) % 2 ? GRD.soil[0] : GRD.soil[1];
-    if (c.mulch) f = (c.i + c.j) % 2 ? '#c8ad74' : '#cfb47b';
-    if (st.sun && sunHours) { const h = sunHours[c.k]; f = lerpC('#5b4a3e', '#e7b443', cl01((h - 6) / 8)); }
+    if (c.mulch) f = (c.i + c.j) % 2 ? BEETK.mulchA : BEETK.mulchB;
+    if (st.sun && sunHours) { const h = sunHours[c.k]; f = lerpC(BEETK.lichtDunkel, BEETK.lichtHell, cl01((h - 6) / 8)); }
     if (st.soil) f = nCol(nAt(c, st.day));
     if (st.water) f = wCol(wAt(c, st.day));
     if (st.health) f = hCol(Math.max(c.hs[dI(st.day)], c.sd[dI(st.day)] * 0.9));
     g.fillStyle = f; g.fillRect(x, y, w, w);
-    if (winterCover(c, st.day) && !(st.sun && sunHours) && !st.soil && !st.water && !st.health) { seed = 7 + c.k; for (let q = 0; q < 26; q++) { const px = x + rnd() * w, py = y + rnd() * w; g.fillStyle = ['#b5652e', '#c98a3a', '#8f5a2e', '#d3a04a'][q % 4]; g.beginPath(); g.ellipse(px, py, 11, 6, rnd() * Math.PI, 0, 7); g.fill(); } }
+    if (winterCover(c, st.day) && !(st.sun && sunHours) && !st.soil && !st.water && !st.health) { seed = 7 + c.k; for (let q = 0; q < 26; q++) { const px = x + rnd() * w, py = y + rnd() * w; g.fillStyle = BEETK.laubdecke[q % 4]; g.beginPath(); g.ellipse(px, py, 11, 6, rnd() * Math.PI, 0, 7); g.fill(); } }
     // nasser Boden dunkler, trockener heller und rissig, frischer Kompost als dunkle Krümel (nur in der normalen Ansicht)
-    if (!c.mulch && !(st.sun && sunHours) && !st.soil && !st.water && !st.health && cells.length && c.ws) { const sm = soilMood(c, st.day); if (sm.wet) { g.fillStyle = 'rgba(45,28,15,' + (0.28 * sm.wet).toFixed(2) + ')'; g.fillRect(x, y, w, w); } if (sm.dry) { g.fillStyle = 'rgba(214,190,150,' + (0.3 * sm.dry).toFixed(2) + ')'; g.fillRect(x, y, w, w); if (sm.dry > 0.5) { g.strokeStyle = 'rgba(90,62,40,0.5)'; g.lineWidth = 2; seed = 11 + c.k; for (let q = 0; q < 4; q++) { let px = x + rnd() * w, py = y + rnd() * w; g.beginPath(); g.moveTo(px, py); for (let s2 = 0; s2 < 3; s2++) { px += (rnd() - 0.5) * 40; py += (rnd() - 0.5) * 40; g.lineTo(px, py); } g.stroke(); } } } if (sm.comp) { seed = 19 + c.k; g.fillStyle = 'rgba(40,26,16,0.75)'; for (let q = 0; q < 30; q++) { g.beginPath(); g.arc(x + rnd() * w, y + rnd() * w, 2 + rnd() * 3, 0, 6.3); g.fill(); } } }
-    if (c.mulch && !(st.sun && sunHours) && !st.soil && !st.water && !st.health) { g.strokeStyle = 'rgba(150,115,60,0.55)'; g.lineWidth = 3; seed = 3 + c.k; for (let q = 0; q < 14; q++) { const px = x + rnd() * w, py = y + rnd() * w, a = rnd() * Math.PI; g.beginPath(); g.moveTo(px, py); g.lineTo(px + Math.cos(a) * 22, py + Math.sin(a) * 22); g.stroke(); } }
-    if (st.sun && shadeNow && shadeNow[c.k]) { g.fillStyle = 'rgba(30,30,50,0.38)'; g.fillRect(x, y, w, w); }
-    g.strokeStyle = 'rgba(255,240,220,0.16)'; g.lineWidth = 3; g.strokeRect(x + 1.5, y + 1.5, w - 3, w - 3);
-    if (st.water && big) { const v = wAt(c, st.day); g.fillStyle = v > 0.55 ? 'rgba(255,255,255,0.92)' : 'rgba(30,40,30,0.8)'; g.font = '700 26px Manrope, sans-serif'; g.textAlign = 'left'; g.fillText(Math.round(v * 100) + ' %', x + 10, y + w - 12); }
-    if (st.soil && big) { const v = nAt(c, st.day); g.fillStyle = v > 9 ? 'rgba(255,255,255,0.92)' : 'rgba(30,40,30,0.8)'; g.font = '700 26px Manrope, sans-serif'; g.textAlign = 'left'; g.fillText(v.toFixed(1).replace('.', ','), x + 10, y + w - 12); }
-    if (st.sun && sunHours && big) { g.fillStyle = 'rgba(255,255,255,0.92)'; g.font = '700 26px Manrope, sans-serif'; g.textAlign = 'left'; g.fillText(sunHours[c.k].toFixed(1).replace('.', ',') + ' h', x + 10, y + w - 12); }
+    if (!c.mulch && !(st.sun && sunHours) && !st.soil && !st.water && !st.health && cells.length && c.ws) { const sm = soilMood(c, st.day); if (sm.wet) { g.fillStyle = 'rgba(' + BEETK.nass + ',' + (0.28 * sm.wet).toFixed(2) + ')'; g.fillRect(x, y, w, w); } if (sm.dry) { g.fillStyle = 'rgba(' + BEETK.trocken + ',' + (0.3 * sm.dry).toFixed(2) + ')'; g.fillRect(x, y, w, w); if (sm.dry > 0.5) { g.strokeStyle = BEETK.riss; g.lineWidth = 2; seed = 11 + c.k; for (let q = 0; q < 4; q++) { let px = x + rnd() * w, py = y + rnd() * w; g.beginPath(); g.moveTo(px, py); for (let s2 = 0; s2 < 3; s2++) { px += (rnd() - 0.5) * 40; py += (rnd() - 0.5) * 40; g.lineTo(px, py); } g.stroke(); } } } if (sm.comp) { seed = 19 + c.k; g.fillStyle = BEETK.kompost; for (let q = 0; q < 30; q++) { g.beginPath(); g.arc(x + rnd() * w, y + rnd() * w, 2 + rnd() * 3, 0, 6.3); g.fill(); } } }
+    if (c.mulch && !(st.sun && sunHours) && !st.soil && !st.water && !st.health) { g.strokeStyle = BEETK.mulchStrich; g.lineWidth = 3; seed = 3 + c.k; for (let q = 0; q < 14; q++) { const px = x + rnd() * w, py = y + rnd() * w, a = rnd() * Math.PI; g.beginPath(); g.moveTo(px, py); g.lineTo(px + Math.cos(a) * 22, py + Math.sin(a) * 22); g.stroke(); } }
+    if (st.sun && shadeNow && shadeNow[c.k]) { g.fillStyle = BEETK.schattenZelle; g.fillRect(x, y, w, w); }
+    g.strokeStyle = BEETK.zellRand; g.lineWidth = 3; g.strokeRect(x + 1.5, y + 1.5, w - 3, w - 3);
+    if (st.water && big) { const v = wAt(c, st.day); g.fillStyle = v > 0.55 ? BEETK.schriftHell : BEETK.schriftDunkel; g.font = '700 26px Manrope, sans-serif'; g.textAlign = 'left'; g.fillText(Math.round(v * 100) + ' %', x + 10, y + w - 12); }
+    if (st.soil && big) { const v = nAt(c, st.day); g.fillStyle = v > 9 ? BEETK.schriftHell : BEETK.schriftDunkel; g.font = '700 26px Manrope, sans-serif'; g.textAlign = 'left'; g.fillText(v.toFixed(1).replace('.', ','), x + 10, y + w - 12); }
+    if (st.sun && sunHours && big) { g.fillStyle = BEETK.schriftHell; g.font = '700 26px Manrope, sans-serif'; g.textAlign = 'left'; g.fillText(sunHours[c.k].toFixed(1).replace('.', ',') + ' h', x + 10, y + w - 12); }
   });
   b.soilT.needsUpdate = true;
 };
@@ -206,10 +208,10 @@ const drawRoot = (g, k, p, d, x0, cw, pxm, col, a, sel) => {
   const dep = (p.root[0] + (p.root[1] - p.root[0]) * SS(p.a, p.m + 25, d)) / 100 * pxm, gr = SS(p.a, p.m, d);
   g.globalAlpha = a; g.strokeStyle = col; g.lineCap = 'round'; g.lineJoin = 'round';
   const w = (v) => v * (sel ? 1.35 : 1);
-  if (k === 'C') { g.fillStyle = '#f08a35'; const r = 0.03 * pxm * gr + 3; g.beginPath(); g.moveTo(x0 - r, 0); g.quadraticCurveTo(x0 - r * 0.8, dep * 0.25, x0, dep * 0.5); g.quadraticCurveTo(x0 + r * 0.8, dep * 0.25, x0 + r, 0); g.closePath(); g.fill(); g.lineWidth = w(2); g.beginPath(); g.moveTo(x0, dep * 0.48); g.lineTo(x0 + 2, dep); g.stroke(); for (let s = 0; s < 5; s++) { const y = dep * (0.55 + s * 0.09), sd = s % 2 ? 1 : -1; g.lineWidth = w(1.2); g.beginPath(); g.moveTo(x0, y); g.lineTo(x0 + sd * 12, y + 10); g.stroke(); } g.globalAlpha = 1; return; }
+  if (k === 'C') { g.fillStyle = BEETK.wurzelMoehre; const r = 0.03 * pxm * gr + 3; g.beginPath(); g.moveTo(x0 - r, 0); g.quadraticCurveTo(x0 - r * 0.8, dep * 0.25, x0, dep * 0.5); g.quadraticCurveTo(x0 + r * 0.8, dep * 0.25, x0 + r, 0); g.closePath(); g.fill(); g.lineWidth = w(2); g.beginPath(); g.moveTo(x0, dep * 0.48); g.lineTo(x0 + 2, dep); g.stroke(); for (let s = 0; s < 5; s++) { const y = dep * (0.55 + s * 0.09), sd = s % 2 ? 1 : -1; g.lineWidth = w(1.2); g.beginPath(); g.moveTo(x0, y); g.lineTo(x0 + sd * 12, y + 10); g.stroke(); } g.globalAlpha = 1; return; }
   if (k === 'P') { // Kartoffel: Büschelwurzeln plus Knollen an Stolonen
     g.lineWidth = w(2); for (let s = 0; s < 9; s++) { const t = s / 8 - 0.5; g.beginPath(); g.moveTo(x0, 0); g.quadraticCurveTo(x0 + t * cw * 0.3, dep * 0.5, x0 + t * cw * 0.7, dep * (0.75 + 0.25 * Math.cos(t * 2.6))); g.stroke(); }
-    const tub = SS(p.a + 50, p.m, d); if (tub > 0.05) { g.fillStyle = '#e2c48a'; [[-0.32, 0.22], [0.3, 0.26], [-0.12, 0.36], [0.16, 0.16], [0.02, 0.3]].forEach(([fx, fy]) => { g.beginPath(); g.ellipse(x0 + fx * cw, fy * pxm * 0.6, 4 + 13 * tub, 3 + 9 * tub, 0.3, 0, 7); g.fill(); }); }
+    const tub = SS(p.a + 50, p.m, d); if (tub > 0.05) { g.fillStyle = BEETK.wurzelKnolle; [[-0.32, 0.22], [0.3, 0.26], [-0.12, 0.36], [0.16, 0.16], [0.02, 0.3]].forEach(([fx, fy]) => { g.beginPath(); g.ellipse(x0 + fx * cw, fy * pxm * 0.6, 4 + 13 * tub, 3 + 9 * tub, 0.3, 0, 7); g.fill(); }); }
     g.globalAlpha = 1; return;
   }
   if (k === 'Z' || k === 'G' || k === 'S' || k === 'F' || k === 'b' || k === 'R' || k === 'L') { const n = k === 'Z' || k === 'L' ? 13 : 10; g.lineWidth = w(k === 'Z' || k === 'L' ? 2.2 : 2); for (let s = 0; s < n; s++) { const t = s / (n - 1) - 0.5, ex = x0 + t * cw * (k === 'Z' || k === 'L' ? 0.5 : 0.85), ey = dep * (0.7 + 0.3 * Math.cos(t * 2.6)); g.beginPath(); g.moveTo(x0 + t * 6, 0); g.bezierCurveTo(x0 + t * cw * 0.15, ey * 0.35, ex - t * 8, ey * 0.7, ex, ey); g.stroke(); } g.globalAlpha = 1; return; }
@@ -221,21 +223,21 @@ const drawRoot = (g, k, p, d, x0, cw, pxm, col, a, sel) => {
     g.lineWidth = w(k === 'T' ? 2.8 : 2.2); g.beginPath(); g.moveTo(x0, y); g.quadraticCurveTo(x0 + sd * sp * 0.55, y + 3, ex, ey); g.stroke();
     g.lineWidth = w(1.3); g.beginPath(); g.moveTo(x0 + sd * sp * 0.6, y + dep * 0.06); g.quadraticCurveTo(x0 + sd * sp * 0.7, y + dep * 0.14, x0 + sd * sp * 0.5, y + dep * 0.24); g.stroke();
   }
-  if ((k === 'B' || k === 'B2' || k === 'B2p') && d > 160) { g.fillStyle = '#f2c3a8'; for (let s = 0; s < 8; s++) { g.beginPath(); g.arc(x0 + (s % 2 ? 1 : -1) * (8 + s * 5), dep * (0.18 + s * 0.08), 4.5, 0, 7); g.fill(); } }
+  if ((k === 'B' || k === 'B2' || k === 'B2p') && d > 160) { g.fillStyle = BEETK.wurzelBohne; for (let s = 0; s < 8; s++) { g.beginPath(); g.arc(x0 + (s % 2 ? 1 : -1) * (8 + s * 5), dep * (0.18 + s * 0.08), 4.5, 0, 7); g.fill(); } }
   g.globalAlpha = 1;
 };
 const drawRoots = (b, d) => {
   b.rootCv.forEach((c, q) => {
     const g = c.getContext('2d'), W = c.width, H = c.height, pxm = H / RD, cols = b.faceCols[q], cw = W / cols.length;
-    [[0, 0.25, '#4a3527'], [0.25, 0.55, '#5a4130'], [0.55, 0.85, '#6c5038'], [0.85, RD, '#7d6043']].forEach(([a, bb, col]) => { g.fillStyle = col; g.fillRect(0, a * pxm, W, (bb - a) * pxm + 1); });
-    seed = 7 + q; for (let s = 0; s < 90; s++) { g.fillStyle = 'rgba(255,235,200,0.08)'; g.beginPath(); g.ellipse(rnd() * W, rnd() * H, 2 + rnd() * 4, 1.4 + rnd() * 2, 0, 0, 7); g.fill(); }
+    [[0, 0.25, BEETK.erde0], [0.25, 0.55, BEETK.erde1], [0.55, 0.85, BEETK.erde2], [0.85, RD, BEETK.erde3]].forEach(([a, bb, col]) => { g.fillStyle = col; g.fillRect(0, a * pxm, W, (bb - a) * pxm + 1); });
+    seed = 7 + q; for (let s = 0; s < 90; s++) { g.fillStyle = BEETK.erdeKruemel; g.beginPath(); g.ellipse(rnd() * W, rnd() * H, 2 + rnd() * 4, 1.4 + rnd() * 2, 0, 0, 7); g.fill(); }
     const depth = cols[0].length;
     for (let k = depth - 1; k >= 0; k--) cols.forEach((col, n) => {
       const cell = col[k], p = phaseOf(cell, d); if (!p) return;
       const sel = st.sel === cell.k, a = k === 0 ? 1 : Math.max(0.1, 0.34 - k * 0.06);
-      drawRoot(g, p.k, p, d, (n + 0.5) * cw, cw, pxm, sel ? '#ffc46b' : k === 0 ? '#f6e9cf' : '#e9d6b2', sel ? 1 : a, sel);
+      drawRoot(g, p.k, p, d, (n + 0.5) * cw, cw, pxm, sel ? BEETK.wurzelWahl : k === 0 ? BEETK.wurzelOben : BEETK.wurzel, sel ? 1 : a, sel);
     });
-    g.fillStyle = 'rgba(255,255,255,0.8)'; g.font = '700 22px Manrope, sans-serif'; g.textAlign = 'left';
+    g.fillStyle = BEETK.tiefeSchrift; g.font = '700 22px Manrope, sans-serif'; g.textAlign = 'left';
     [30, 60, 90].forEach((cmv) => { const y = cmv / 100 * pxm; g.fillRect(0, y - 1, 18, 3); g.fillText(cmv + ' cm', 24, y + 8); });
     b.rootT[q].needsUpdate = true;
   });
@@ -243,7 +245,7 @@ const drawRoots = (b, d) => {
 // Pflanzen
 const blobT = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); const gr = g.createRadialGradient(32, 32, 2, 32, 32, 31); gr.addColorStop(0, 'rgba(30,20,10,0.38)'); gr.addColorStop(1, 'rgba(30,20,10,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
 const plantG = new THREE.Group(); scene.add(plantG);
-const stakeGeo = new THREE.BoxGeometry(0.022, 1.5, 0.022), stakeM = lam(0xd3ab7c), unitPlane = new THREE.PlaneGeometry(1, 1);
+const stakeGeo = new THREE.BoxGeometry(0.022, 1.5, 0.022), stakeM = lam(BEETK.stab), unitPlane = new THREE.PlaneGeometry(1, 1);
 const buildCellMeshes = () => {
   while (plantG.children.length) plantG.remove(plantG.children[0]);
   cells.forEach((c) => {

@@ -34,7 +34,7 @@ const PLAN = {
   '.': []
 };
 const NM2 = Object.assign({}, NM, { P: 'Kartoffel', Q: 'Kürbis', R: 'Erdbeere', L: 'Lauch', U: 'Gurke', Y: 'Zucchini', D: 'Radieschen', N: 'Spinat', J: 'Petersilie', X: 'Dill', A: 'Mangold', H: 'Erbse', V: 'Rote Bete', I: 'Paprika', c: 'Schnittlauch', t: 'Thymian', s: 'Salbei', m: 'Pfefferminze', '.': 'Strohmulch' });
-const COL = { T: '#e0603f', b: '#2f7d57', M: '#e8902c', B: '#4f9a6a', K: '#8b74c1', C: '#ec7f2f', Z: '#d4a23e', S: '#86b84e', P: '#a8875a', Q: '#d9761f', R: '#d8434f', L: '#4f9c8e', U: '#6fa83a', Y: '#3f8a4a', D: '#d8456a', N: '#2f6b3a', J: '#4f9a3e', X: '#b8c43a', A: '#c9503c', H: '#7cb342', V: '#8e1f45', I: '#d63c2a', c: '#9b6fc4', t: '#8f86a8', s: '#7f9e8a', m: '#2f9e6e' };
+const COL = Object.assign({}, STYLE.g('pflanzen').kultur); // Farben je Kultur im Stil-Paket; Obstarten kommen in 25-obst.js dazu
 // Ernte in kg je Pflanze und Saison (Beispielwerte für Hausgärten)
 const YLD = { T: 4, b: 0.15, B: 0.25, K: 0.35, E: 0.4, C: 0.12, Z: 0.1, S: 0.35, F: 0.06, P: 0.65, Q: 3.5, R: 0.35, L: 0.3, U: 2.5, Y: 4, D: 0.12, N: 0.25, J: 0.15, X: 0.08, A: 0.9, H: 0.12, V: 0.25, I: 0.6, c: 0.3, t: 0.08, s: 0.15, m: 0.3 };
 const REL = {

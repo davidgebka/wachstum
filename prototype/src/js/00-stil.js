@@ -21,6 +21,9 @@ const STYLE = {
       klarFarbe: 0x000000, klarAlpha: 0,
     },
   },
+  // Rollengruppe (etwa 'pflanzen', 'tiere'): die Gruppe des aktiven Stils über „klassisch“ gelegt, damit ein Stil einzelne Schlüssel ändern darf.
+  // Gruppen stehen in 00a-stil-*.js (Pflanzen, Tiere). Wer das Ergebnis verändert, kopiert es vorher.
+  g(gruppe) { const k = this.stile.klassisch[gruppe], a = this.stile[this.akt]; return a && a !== this.stile.klassisch && a[gruppe] ? Object.assign({}, k, a[gruppe]) : k; },
   // Farbe (oder Zahl) einer Rolle im aktiven Stil; unbekannter Stil oder fehlende Rolle fällt auf „klassisch“ zurück
   c(name) { const s = this.stile[this.akt]; return s && s[name] !== undefined ? s[name] : this.stile.klassisch[name]; },
   // Materialfabrik mit Zwischenspeicher je Name und Optionen. Gemeinsam genutzte Materialien nie umfärben.

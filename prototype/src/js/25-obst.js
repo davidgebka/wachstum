@@ -3,11 +3,12 @@
 // bloom: Vollblüte im Normaljahr in Ulm (Tag im Jahr), chill: Kältebedarf in Stunden zwischen 0 und 7,2 °C,
 // ykg: Ertrag in kg je m² Kronenfläche bei gutem Behang, sizeK: wie stark die Fruchtgröße auf den Behang reagiert,
 // neigh: Pollen aus der Nachbarschaft (Bäume in Nachbargärten), cut: Hauptschnittzeit.
+const OBSTC = STYLE.g('obst'); // Fruchtfarben je Art im Stil-Paket
 const OBST = {
-  apfel: { n: 'Apfel', baum: 'Apfelbaum', pl: 'Äpfel', k: 'Ap', col: '#c8452f', unripe: '#9cbc4a', blos: '#f7dfe8', bloom: 120, chill: 1000, ykg: 4, sizeK: 0.35, scab: 'Apfelschorf', mon: 'frucht', wick: 'Apfelwickler', wf: 1, neigh: 0.5, cut: 'winter', kc: 0.95 },
-  birne: { n: 'Birne', baum: 'Birnbaum', pl: 'Birnen', k: 'Bi', col: '#c9b84a', unripe: '#a8c25a', blos: '#ffffff', bloom: 112, chill: 900, ykg: 3.5, sizeK: 0.3, scab: 'Birnenschorf', mon: 'frucht', wick: 'Apfelwickler', wf: 0.5, neigh: 0.35, cut: 'winter', kc: 0.95 },
-  kirsche: { n: 'Sauerkirsche', baum: 'Sauerkirsche', pl: 'Sauerkirschen', k: 'Ki', col: '#9e1f2c', unripe: '#b8c46a', blos: '#ffffff', bloom: 114, chill: 900, ykg: 2.2, sizeK: 0.12, scab: null, mon: 'bluete', wick: null, wf: 0, neigh: 0.5, cut: 'ernte', kc: 0.9 },
-  zwetschge: { n: 'Zwetschge', baum: 'Zwetschgenbaum', pl: 'Zwetschgen', k: 'Zw', col: '#4f3a78', unripe: '#9ab25a', blos: '#ffffff', bloom: 108, chill: 850, ykg: 3, sizeK: 0.22, scab: null, mon: 'frucht', wick: 'Pflaumenwickler', wf: 0.8, neigh: 0.4, cut: 'winter', kc: 0.9 }
+  apfel: { n: 'Apfel', baum: 'Apfelbaum', pl: 'Äpfel', k: 'Ap', col: OBSTC.apfel.col, unripe: OBSTC.apfel.unripe, blos: OBSTC.apfel.blos, bloom: 120, chill: 1000, ykg: 4, sizeK: 0.35, scab: 'Apfelschorf', mon: 'frucht', wick: 'Apfelwickler', wf: 1, neigh: 0.5, cut: 'winter', kc: 0.95 },
+  birne: { n: 'Birne', baum: 'Birnbaum', pl: 'Birnen', k: 'Bi', col: OBSTC.birne.col, unripe: OBSTC.birne.unripe, blos: OBSTC.birne.blos, bloom: 112, chill: 900, ykg: 3.5, sizeK: 0.3, scab: 'Birnenschorf', mon: 'frucht', wick: 'Apfelwickler', wf: 0.5, neigh: 0.35, cut: 'winter', kc: 0.95 },
+  kirsche: { n: 'Sauerkirsche', baum: 'Sauerkirsche', pl: 'Sauerkirschen', k: 'Ki', col: OBSTC.kirsche.col, unripe: OBSTC.kirsche.unripe, blos: OBSTC.kirsche.blos, bloom: 114, chill: 900, ykg: 2.2, sizeK: 0.12, scab: null, mon: 'bluete', wick: null, wf: 0, neigh: 0.5, cut: 'ernte', kc: 0.9 },
+  zwetschge: { n: 'Zwetschge', baum: 'Zwetschgenbaum', pl: 'Zwetschgen', k: 'Zw', col: OBSTC.zwetschge.col, unripe: OBSTC.zwetschge.unripe, blos: OBSTC.zwetschge.blos, bloom: 108, chill: 850, ykg: 3, sizeK: 0.22, scab: null, mon: 'frucht', wick: 'Pflaumenwickler', wf: 0.8, neigh: 0.4, cut: 'winter', kc: 0.9 }
 };
 // Sorten: bl Blüte in Tagen gegenüber der Art, pl Chromosomensatz (triploide Sorten geben keinen brauchbaren Pollen),
 // sf Selbstfruchtbarkeit, sc Anfälligkeit (Schorf bei Kernobst, Monilia bei Steinobst), alt Neigung zur Alternanz,

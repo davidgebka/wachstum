@@ -435,14 +435,15 @@ const avgOf = (arr, d, w) => { let s = 0, k = 0; for (let q = Math.floor(d) - (w
 const stressAt = (c, d, w) => avgOf(c.nst, d, w);
 const wstressAt = (c, d, w) => avgOf(c.wst, d, w);
 const lstressAt = (c, d) => c.ls[dI(d)];
-const nCol = (v) => (v < 7 ? lerpC('#f3ead2', '#8fbf8a', v / 7) : lerpC('#8fbf8a', '#2f6e5e', (v - 7) / 8));
-const wCol = (f) => (f < 0.5 ? lerpC('#efe1c6', '#9cc4d8', f / 0.5) : lerpC('#9cc4d8', '#2d6d9c', (f - 0.5) / 0.5));
-const hCol = (v) => (v < 0.02 ? '#cfe0b8' : v < 0.3 ? lerpC('#e8d58a', '#d08a3c', v / 0.3) : lerpC('#d08a3c', '#7a3b22', (v - 0.3) / 0.6));
-const NPALE = { leaf: '#a8c27c', leaf2: '#8dab66', leaf3: '#dbe6a8', leaf4: '#a9b88f' };
-const DRYPAL = { leaf: '#93a37e', leaf2: '#7b8c68', leaf3: '#c4caa2', leaf4: '#9aa38f', stem: '#6f7c58' };
+const PFLC = STYLE.g('pflanzen'); // Farbrollen der Pflanzenbilder und Beetkarten (00a-stil-pflanzen.js)
+const nCol = (v) => (v < 7 ? lerpC(PFLC.nA, PFLC.nB, v / 7) : lerpC(PFLC.nB, PFLC.nC, (v - 7) / 8));
+const wCol = (f) => (f < 0.5 ? lerpC(PFLC.wA, PFLC.wB, f / 0.5) : lerpC(PFLC.wB, PFLC.wC, (f - 0.5) / 0.5));
+const hCol = (v) => (v < 0.02 ? PFLC.hLeer : v < 0.3 ? lerpC(PFLC.hA, PFLC.hB, v / 0.3) : lerpC(PFLC.hB, PFLC.hC, (v - 0.3) / 0.6));
+const NPALE = PFLC.mangelN;
+const DRYPAL = PFLC.mangelWasser;
 // braune Blattspitzen nach Hundeurin: nur die hellen Spitzen und Ränder färben sich
-const PEEPAL = { leaf3: '#b48a4e', leaf4: '#a07c4a' };
-const BLIGHT = { leaf: '#7f8a4c', leaf2: '#6b6a3a', leaf3: '#a99a5a', leaf4: '#8a7b4a', stem: '#6a5a3a' };
+const PEEPAL = PFLC.mangelUrin;
+const BLIGHT = PFLC.faeule;
 const mainPi = (c) => { let bi = 0, bv = -1; c.plan.forEach((p, i) => { const v = (YLD[p.k] || 0) * (p.e - p.a); if (v > bv) { bv = v; bi = i; } }); return bi; };
 // Mischkultur: symmetrische Paare, Bewertung und Beleglage
 const COMPAT = [

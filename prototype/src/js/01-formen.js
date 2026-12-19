@@ -163,7 +163,7 @@
     };
     const lerpC = (a, b, t) => { const h = (s) => [1, 3, 5].map((i) => parseInt(s.substr(i, 2), 16)); const A = h(a), Bq = h(b); return '#' + A.map((v, i) => Math.round(v + (Bq[i] - v) * Math.max(0, Math.min(1, t))).toString(16).padStart(2, '0')).join(''); };
     const ROWS = ['TbTbTbTM', 'BBBBKKKK', 'CZCZCZCZ', 'SSMSSMSS'];
-    const PAL = { stake: '#c9a27a', stem: '#4f7f4a', leaf: '#5f9e6e', leaf2: '#3f7d57', leaf3: '#9fcd84', leaf4: '#6f9f8f', shoot: '#8cc47a', flower: '#f2c84b', flower2: '#f29a3a', flowerC: '#b8612a', flowerW: '#f4f1e6', flowerL: '#a08ad8', bulb: '#8f7cc4', bulbStem: '#8f7cc4', bulb2: '#e3b25a', root: '#ee8a3c', fruit: '#e0432f', fruitG: '#8fbf4a', pod: '#5f9e3e' };
+    const PAL = STYLE.g('pflanzen').pal; // Farbrollen im Stil-Paket (00a-stil-pflanzen.js)
     const sunShade = (x, y) => { if (y < 1) return 0; let s = 0; [0, 2, 4, 6].forEach((tx) => { s += Math.max(0, 1 - Math.abs(x - tx) / 2.2) * Math.max(0, 1 - (y - 1) / 2.2) * 1.4; }); return s; };
     const NM = { T: 'Tomate', b: 'Basilikum', M: 'Ringelblume', B: 'Buschbohne', K: 'Kohlrabi', C: 'Möhre', Z: 'Zwiebel', S: 'Salat' };
 

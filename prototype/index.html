@@ -579,6 +579,92 @@ body.cozy #brushBar{bottom:92px}
 (() => {
 const $ = (s) => document.querySelector(s);
 const INFO = {"version": "0.17", "datum": "2026-12-19", "neu": ["Drei Stufen zum Spielen: Zuschauen, Gärtnern und Planen. Ein neues Tutorial führt Schritt für Schritt durch den Garten und schaltet jeden Handgriff erst frei, wenn er dran ist.", "Wasserhahn am Schuppen und Sprenkler, dazu eine Pause (Vesper) für die Figur mit Sitzplatz, Spuren und Tieren.", "Lichterkette und Leiter sitzen richtig, der Schuppen lässt sich drehen. Im Süden leben jetzt Wolle, Willy, Bo, Nala und Luna.", "Regionen mit eigener Pflanzenwahl, Klima, Tieren und Haustieren: Süddeutschland, Ligurien und Japan.", "Aufgeräumte Bedienung: ein Weg zum Schließen und Öffnen, eine Zeitleiste, einheitliche Wörter und größere Tippflächen auf dem Handy."], "frueher": [{"version": "0.16", "datum": "2026-12-14", "neu": ["Neue Kulturen: Mangold, Erbse, Rote Bete, Paprika und Kräuter. Die Minze wuchert, die Erbse bringt Stickstoff in den Boden.", "Blattläuse am Obstbaum, von Ameisen gehütet. Ein Leimring am Stamm hält die Ameisen unten, dann räumen Meisen und Marienkäfer auf.", "Der Hund markiert Pflanzen am Beetrand. Ohne Regen oder Abspülen bekommen sie braune Spitzen. Seine Schwanzform ist wählbar.", "Hecke und Schuppen werfen Schatten, in der Sonnenansicht als Fläche auf dem Rasen. Der Schuppen lässt sich umsetzen.", "An der Werkbank entstehen Vogelscheuche und Nistkasten. Die Pumpe mit Schlauch ist ein eigener Ausbau, die Figur gießt dann mit dem Schlauch.", "Licht am Abend lockt Nachtfalter an, die dann beim Bestäuben fehlen. Warmweiß mit Zeitschaltuhr schont sie.", "Der Igel überwintert auch unter einer gewachsenen Wildhecke.", "Strom vom Schuppendach rechnet jetzt für jeden Standort mit den PVGIS-Werten, so geneigt wie das Pultdach.", "Der Knopf „Zuschauen“ ist auch während der ersten Schritte da. Wer ihn antippt, beendet die Anleitung und schaut zu."]}, {"version": "0.15", "datum": "2026-12-14", "neu": ["Dieser Info-Knopf: Version, Neuerungen und was als Nächstes kommt.", "Auf dem Handy lässt sich die untere Leiste wegklappen. Dann sieht man nur den Garten und kann zuschauen.", "Strom vom Schuppendach rechnet mit den Werten des EU-Rechners PVGIS für Ulm: im Sommer etwas weniger, im Winter etwas mehr.", "Elstern, Grünfinken, Blaumeisen und Buntspechte kommen öfter in den Garten, Spatzen und Schwalben etwas seltener, so wie bei der Stunde der Gartenvögel.", "Der Kürbis braucht weniger Stickstoff, passend zur Düngeverordnung."]}, {"version": "0.14", "datum": "2026-12-14", "neu": ["Gartenteich als Natur- oder Fischteich, mit Fröschen, Molchen und Libellen.", "Hecke und Wasserschale für die Vögel.", "Den Schuppen selbst gestalten und mit Zeit und Wetter bauen, dazu Werkbank, Werkzeugwand und große Regentonne.", "Strom vom Schuppendach mit Akku, Tropfschlauch, Springbrunnen, Lichterkette und einem Abend im Garten."]}, {"version": "0.13", "datum": "2026-12-14", "neu": ["Die Figur arbeitet sichtbar mit Spaten, Rechen, Gießkanne und Leiter.", "Neue Baumkronen, im Frühling mit Blüten."]}, {"version": "0.12", "datum": "2026-12-13", "neu": ["Ganze Reihe säen, Samentüten unten im Bild, Bäume mit Platzwahl pflanzen.", "Kompost, Regentonne und Schuppen lassen sich antippen.", "Gurke, Zucchini, Radieschen, Spinat, Petersilie und Dill.", "Vier Nachbarskatzen mit Charakter, Hund Fiete, Vogelscheuche und Netze gegen Amseln und Stare."]}], "geplant": ["Ein einheitlicher Zeichenstil für den ganzen Garten.", "Weitere Regionen: Norddeutschland, Alpenraum und Mittelmeer, jeweils mit den beliebtesten Pflanzen der Gegend.", "Später: Hühner, Laufenten und vielleicht Ziege oder Schaf; Frühbeet und Gewächshaus; Samen, Jungpflanzen oder veredelte Pflanzen kaufen."]};
+// ---------- Stil-Schicht (C2b): benannte Farben, Zahlen und Materialien je Stil ----------
+// Der heutige Look ist der Stil „klassisch“. Die Regionspakete tragen weiter ihre eigenen Boden- und Szenenfarben
+// (sie gewinnen); der Stil liefert die Rückfallwerte und alles, was fest im Code stand. Umschalten nur intern (REG.style).
+const STYLE = {
+  akt: 'klassisch',
+  stile: {
+    klassisch: {
+      // Rasen, Weg, Himmel, Licht: Rückfallwerte (gleich Süddeutschland), das Paket überschreibt sie
+      rasenWinter: '#a7b597', rasenFruehling: '#b3d98a', rasenSommer: '#b9d39a', rasenDuerr: '#d2cc8c', rasenHerbst: '#b5b886', rasenRand: '#8fa970',
+      weg: '#e8dcc3', himmelTag: '#e6ede0', himmelNacht: '#26302b', hemiOben: '#ffffff', hemiUnten: '#a89878', sonneLicht: '#fff3dc',
+      // Lichtstärken am Tag und am Abend
+      hemiStaerke: 0.62, sonneStaerke: 0.5, sonneStaerkeNacht: 0.1, hemiAbendMinus: 0.4, sonneAbendMinus: 0.75,
+      hemiAbend: 0x7f8fc4, sonneAbend: 0xff9a5a,
+      // Wetter
+      schnee: 0xf4f6f8, regen: 0x55799a, flocke: 0xffffff, kompostRoh: 0x6b5a34, kompostReif: 0x3a2a1c, kompostRohNeu: 0x7a6a3a,
+      // Sonnenbahn und Sonnenzeichen
+      sonnenbahn: 0xe9a91c, sonneStrahl: '#f2b632', sonneScheibe: '#f6c13d',
+      // Kompass am Rasenrand, Schatten
+      kompassGrund: 'rgba(255,255,255,0.88)', kompassSchrift: '#2b3a30', schatten: 0x2a2620,
+      // Zeichenfläche: Löschfarbe und Deckkraft des Renderers
+      klarFarbe: 0x000000, klarAlpha: 0,
+    },
+  },
+  // Rollengruppe (etwa 'pflanzen', 'tiere'): die Gruppe des aktiven Stils über „klassisch“ gelegt, damit ein Stil einzelne Schlüssel ändern darf.
+  // Gruppen stehen in 00a-stil-*.js (Pflanzen, Tiere). Wer das Ergebnis verändert, kopiert es vorher.
+  g(gruppe) { const k = this.stile.klassisch[gruppe], a = this.stile[this.akt]; return a && a !== this.stile.klassisch && a[gruppe] ? Object.assign({}, k, a[gruppe]) : k; },
+  // Farbe (oder Zahl) einer Rolle im aktiven Stil; unbekannter Stil oder fehlende Rolle fällt auf „klassisch“ zurück
+  c(name) { const s = this.stile[this.akt]; return s && s[name] !== undefined ? s[name] : this.stile.klassisch[name]; },
+  // Materialfabrik mit Zwischenspeicher je Name und Optionen. Gemeinsam genutzte Materialien nie umfärben.
+  // opts: typ ('lambert' Standard, 'basic', 'phong'), color (überschreibt die Rolle), alles Übrige geht ans Material.
+  _mat: {},
+  mat(name, opts) {
+    const o = Object.assign({}, opts || {}), key = name + '|' + this.akt + '|' + JSON.stringify(o);
+    if (this._mat[key]) return this._mat[key];
+    const typ = o.typ || 'lambert', color = o.color !== undefined ? o.color : this.c(name); delete o.typ; delete o.color;
+    const K = { lambert: THREE.MeshLambertMaterial, basic: THREE.MeshBasicMaterial, phong: THREE.MeshPhongMaterial }[typ];
+    return (this._mat[key] = new K(Object.assign({ color }, o)));
+  },
+};
+// ---------- Stil „klassisch“: Pflanzen, Obstbäume, Beetfarben (C2b-2) ----------
+// Gruppen im Stil-Paket (siehe 00-stil.js, STYLE.g). Werte und Schreibweise wie vorher im Code, damit der Look gleich bleibt.
+Object.assign(STYLE.stile.klassisch, {
+  // Pflanzenbilder: Farbrollen der Formen (01-formen.js, 55-pflanzenbild.js), Kulturfarben, Mangelfarben, Beet-Karten
+  pflanzen: {
+    // Grundrollen der Pflanzenformen (Blatt, Stängel, Blüte, Frucht …)
+    pal: { stake: '#c9a27a', stem: '#4f7f4a', leaf: '#5f9e6e', leaf2: '#3f7d57', leaf3: '#9fcd84', leaf4: '#6f9f8f', shoot: '#8cc47a', flower: '#f2c84b', flower2: '#f29a3a', flowerC: '#b8612a', flowerW: '#f4f1e6', flowerL: '#a08ad8', bulb: '#8f7cc4', bulbStem: '#8f7cc4', bulb2: '#e3b25a', root: '#ee8a3c', fruit: '#e0432f', fruitG: '#8fbf4a', pod: '#5f9e3e' },
+    // weitere Rollen der später dazugekommenen Pflanzen
+    pal2: { chard: '#c9503c', chardL: '#2f6a34', twig: '#9b7a52', peaPod: '#8cc456', beet: '#8e1f45', beetL: '#3f6a3a', beetV: '#9b2a4c', pepper: '#d63c2a', pepperG: '#4f8a2e', chive: '#4f9a3e', chive2: '#3f8434', chiveF: '#b58ad8', thyme: '#6f8a62', thyme2: '#58744e', thymeS: '#7a6a4a', thymeF: '#c8a8e0', sage: '#8fa596', sage2: '#7a9485', sageF: '#7a6ad0', mint: '#3f9a5a', mint2: '#2f8048', mintS: '#4a6a3a', mintF: '#d8c4ec', net: '#cdb88f', tendril: '#7fae55', cuke: '#4f8a3a', zucc: '#3d6e34', radish: '#d8365a', root2: '#e9e2d0', spin: '#2f6b3a', spin2: '#3f7e44', dill: '#7fae6a', dillF: '#e3d23c', dillS: '#a89a4e', fruitO: '#ec8a2b', fruitG2: '#7fa64a', rib: '#c2651a', berry: '#e2384a', bite: '#f6e6c8', berryG: '#d9e7a6', leek: '#5f9a86', leek2: '#4a826f', leekW: '#eef2dc' },
+    // Überzüge je Kultur (Salat, Feldsalat, späte Kartoffel)
+    ueber: { E: { leaf: '#b5cf62', leaf2: '#93b84a', leaf3: '#e2eda0' }, F: { leaf: '#4f8a4a', leaf2: '#3b7040', leaf3: '#7fb06a' }, Py: { leaf: '#b8b25e', leaf2: '#9b984e', leaf3: '#d8d08a', stem: '#8f8a4a' } },
+    // Blatttöne bei Mangel und Krankheit: Stickstoff, Trockenheit, Hundeurin, Krautfäule
+    mangelN: { leaf: '#a8c27c', leaf2: '#8dab66', leaf3: '#dbe6a8', leaf4: '#a9b88f' },
+    mangelWasser: { leaf: '#93a37e', leaf2: '#7b8c68', leaf3: '#c4caa2', leaf4: '#9aa38f', stem: '#6f7c58' },
+    mangelUrin: { leaf3: '#b48a4e', leaf4: '#a07c4a' },
+    faeule: { leaf: '#7f8a4c', leaf2: '#6b6a3a', leaf3: '#a99a5a', leaf4: '#8a7b4a', stem: '#6a5a3a' },
+    // Schatten innerhalb der Formen
+    formSchatten: 'rgba(20,40,20,0.13)',
+    // Farbe je Kultur (Kurven, Legenden, Pflanzenkarten)
+    kultur: { T: '#e0603f', b: '#2f7d57', M: '#e8902c', B: '#4f9a6a', K: '#8b74c1', C: '#ec7f2f', Z: '#d4a23e', S: '#86b84e', P: '#a8875a', Q: '#d9761f', R: '#d8434f', L: '#4f9c8e', U: '#6fa83a', Y: '#3f8a4a', D: '#d8456a', N: '#2f6b3a', J: '#4f9a3e', X: '#b8c43a', A: '#c9503c', H: '#7cb342', V: '#8e1f45', I: '#d63c2a', c: '#9b6fc4', t: '#8f86a8', s: '#7f9e8a', m: '#2f9e6e' },
+    // Farbverläufe der Beetkarten: Stickstoff (nA bis nC), Wasser (wA bis wC), Gesundheit (hLeer, hA bis hC)
+    nA: '#f3ead2', nB: '#8fbf8a', nC: '#2f6e5e', wA: '#efe1c6', wB: '#9cc4d8', wC: '#2d6d9c', hLeer: '#cfe0b8', hA: '#e8d58a', hB: '#d08a3c', hC: '#7a3b22',
+  },
+  // Obstbäume: Fruchtfarben je Art und Farben des Baums in der Szene
+  obst: {
+    apfel: { col: '#c8452f', unripe: '#9cbc4a', blos: '#f7dfe8' },
+    birne: { col: '#c9b84a', unripe: '#a8c25a', blos: '#ffffff' },
+    kirsche: { col: '#9e1f2c', unripe: '#b8c46a', blos: '#ffffff' },
+    zwetschge: { col: '#4f3a78', unripe: '#9ab25a', blos: '#ffffff' },
+    // Laub: Normalton, junges Laub, Herbstverlauf, Schorfflecken; Blütenanflug auf Krone (innen, außen)
+    laub: '#6e9e58', laubJung: '#a9cf7a', laubHerbst1: '#cf9f45', laubHerbst2: '#bd7238', schorf: '#7f7a3c', blueteKrone: '#9cbf6a', blueteKroneHell: '#b2d488',
+    // Körper: Rinde, Wasserschosse, helles Laub, Bluetenkörper (Anfangsfarbe), Frucht (Anfangsfarbe), Pfahl
+    rinde: 0x8a6a4e, wasserschoss: 0x9c9a52, kroneHell: 0x86b46a, blueteStart: 0xffffff, fruchtStart: 0xd8402e, pfahl: 0xb08a5c,
+  },
+  // Beete: Boden, Auswahl-Überlagerungen, Wurzelschnitt, Pfähle
+  beet: {
+    mulchA: '#c8ad74', mulchB: '#cfb47b', mulchStrich: 'rgba(150,115,60,0.55)',
+    lichtDunkel: '#5b4a3e', lichtHell: '#e7b443', schattenZelle: 'rgba(30,30,50,0.38)',
+    laubdecke: ['#b5652e', '#c98a3a', '#8f5a2e', '#d3a04a'],
+    nass: '45,28,15', trocken: '214,190,150', riss: 'rgba(90,62,40,0.5)', kompost: 'rgba(40,26,16,0.75)',
+    zellRand: 'rgba(255,240,220,0.16)', schriftHell: 'rgba(255,255,255,0.92)', schriftDunkel: 'rgba(30,40,30,0.8)',
+    // Wurzelansicht: Erdschichten von oben nach unten, Krümel, Wurzelfarben, Tiefenmarken
+    erde0: '#4a3527', erde1: '#5a4130', erde2: '#6c5038', erde3: '#7d6043', erdeKruemel: 'rgba(255,235,200,0.08)',
+    wurzel: '#e9d6b2', wurzelOben: '#f6e9cf', wurzelWahl: '#ffc46b', wurzelMoehre: '#f08a35', wurzelKnolle: '#e2c48a', wurzelBohne: '#f2c3a8', tiefeSchrift: 'rgba(255,255,255,0.8)',
+    stab: 0xd3ab7c,
+  },
+});
 // ---------- Formen der Pflanzen (Pfade) ----------
     const r1 = (n) => Math.round(n * 10) / 10;
     const P = (x, y) => r1(x) + ' ' + r1(y);
@@ -744,48 +830,12 @@ const INFO = {"version": "0.17", "datum": "2026-12-19", "neu": ["Drei Stufen zum
     };
     const lerpC = (a, b, t) => { const h = (s) => [1, 3, 5].map((i) => parseInt(s.substr(i, 2), 16)); const A = h(a), Bq = h(b); return '#' + A.map((v, i) => Math.round(v + (Bq[i] - v) * Math.max(0, Math.min(1, t))).toString(16).padStart(2, '0')).join(''); };
     const ROWS = ['TbTbTbTM', 'BBBBKKKK', 'CZCZCZCZ', 'SSMSSMSS'];
-    const PAL = { stake: '#c9a27a', stem: '#4f7f4a', leaf: '#5f9e6e', leaf2: '#3f7d57', leaf3: '#9fcd84', leaf4: '#6f9f8f', shoot: '#8cc47a', flower: '#f2c84b', flower2: '#f29a3a', flowerC: '#b8612a', flowerW: '#f4f1e6', flowerL: '#a08ad8', bulb: '#8f7cc4', bulbStem: '#8f7cc4', bulb2: '#e3b25a', root: '#ee8a3c', fruit: '#e0432f', fruitG: '#8fbf4a', pod: '#5f9e3e' };
+    const PAL = STYLE.g('pflanzen').pal; // Farbrollen im Stil-Paket (00a-stil-pflanzen.js)
     const sunShade = (x, y) => { if (y < 1) return 0; let s = 0; [0, 2, 4, 6].forEach((tx) => { s += Math.max(0, 1 - Math.abs(x - tx) / 2.2) * Math.max(0, 1 - (y - 1) / 2.2) * 1.4; }); return s; };
     const NM = { T: 'Tomate', b: 'Basilikum', M: 'Ringelblume', B: 'Buschbohne', K: 'Kohlrabi', C: 'Möhre', Z: 'Zwiebel', S: 'Salat' };
 
 let seed = 11; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
 const arcP = (cx, cy, r0, rr, a0, a1) => { const p = (r, a) => [cx + r * Math.cos(a * Math.PI / 180), cy + r * Math.sin(a * Math.PI / 180)]; const lg = (a1 - a0) > 180 ? 1 : 0; const q = (v) => P(v[0], v[1]); return 'M' + q(p(rr, a0)) + 'A' + rr + ' ' + rr + ' 0 ' + lg + ' 1 ' + q(p(rr, a1)) + 'L' + q(p(r0, a1)) + 'A' + r0 + ' ' + r0 + ' 0 ' + lg + ' 0 ' + q(p(r0, a0)) + 'Z'; };
-// ---------- Stil-Schicht (C2b): benannte Farben, Zahlen und Materialien je Stil ----------
-// Der heutige Look ist der Stil „klassisch“. Die Regionspakete tragen weiter ihre eigenen Boden- und Szenenfarben
-// (sie gewinnen); der Stil liefert die Rückfallwerte und alles, was fest im Code stand. Umschalten nur intern (REG.style).
-const STYLE = {
-  akt: 'klassisch',
-  stile: {
-    klassisch: {
-      // Rasen, Weg, Himmel, Licht: Rückfallwerte (gleich Süddeutschland), das Paket überschreibt sie
-      rasenWinter: '#a7b597', rasenFruehling: '#b3d98a', rasenSommer: '#b9d39a', rasenDuerr: '#d2cc8c', rasenHerbst: '#b5b886', rasenRand: '#8fa970',
-      weg: '#e8dcc3', himmelTag: '#e6ede0', himmelNacht: '#26302b', hemiOben: '#ffffff', hemiUnten: '#a89878', sonneLicht: '#fff3dc',
-      // Lichtstärken am Tag und am Abend
-      hemiStaerke: 0.62, sonneStaerke: 0.5, sonneStaerkeNacht: 0.1, hemiAbendMinus: 0.4, sonneAbendMinus: 0.75,
-      hemiAbend: 0x7f8fc4, sonneAbend: 0xff9a5a,
-      // Wetter
-      schnee: 0xf4f6f8, regen: 0x55799a, flocke: 0xffffff, kompostRoh: 0x6b5a34, kompostReif: 0x3a2a1c, kompostRohNeu: 0x7a6a3a,
-      // Sonnenbahn und Sonnenzeichen
-      sonnenbahn: 0xe9a91c, sonneStrahl: '#f2b632', sonneScheibe: '#f6c13d',
-      // Kompass am Rasenrand, Schatten
-      kompassGrund: 'rgba(255,255,255,0.88)', kompassSchrift: '#2b3a30', schatten: 0x2a2620,
-      // Zeichenfläche: Löschfarbe und Deckkraft des Renderers
-      klarFarbe: 0x000000, klarAlpha: 0,
-    },
-  },
-  // Farbe (oder Zahl) einer Rolle im aktiven Stil; unbekannter Stil oder fehlende Rolle fällt auf „klassisch“ zurück
-  c(name) { const s = this.stile[this.akt]; return s && s[name] !== undefined ? s[name] : this.stile.klassisch[name]; },
-  // Materialfabrik mit Zwischenspeicher je Name und Optionen. Gemeinsam genutzte Materialien nie umfärben.
-  // opts: typ ('lambert' Standard, 'basic', 'phong'), color (überschreibt die Rolle), alles Übrige geht ans Material.
-  _mat: {},
-  mat(name, opts) {
-    const o = Object.assign({}, opts || {}), key = name + '|' + this.akt + '|' + JSON.stringify(o);
-    if (this._mat[key]) return this._mat[key];
-    const typ = o.typ || 'lambert', color = o.color !== undefined ? o.color : this.c(name); delete o.typ; delete o.color;
-    const K = { lambert: THREE.MeshLambertMaterial, basic: THREE.MeshBasicMaterial, phong: THREE.MeshPhongMaterial }[typ];
-    return (this._mat[key] = new K(Object.assign({ color }, o)));
-  },
-};
 // ---------- Datum ----------
 // "Heute": im Beispiel der 21. Mai 2026, mit echtem Kalender das heutige Datum (Tag im Jahr ohne Schalttag)
 let TODAY = 141, NOWY = 2026;
@@ -1186,7 +1236,7 @@ const PLAN = {
   '.': []
 };
 const NM2 = Object.assign({}, NM, { P: 'Kartoffel', Q: 'Kürbis', R: 'Erdbeere', L: 'Lauch', U: 'Gurke', Y: 'Zucchini', D: 'Radieschen', N: 'Spinat', J: 'Petersilie', X: 'Dill', A: 'Mangold', H: 'Erbse', V: 'Rote Bete', I: 'Paprika', c: 'Schnittlauch', t: 'Thymian', s: 'Salbei', m: 'Pfefferminze', '.': 'Strohmulch' });
-const COL = { T: '#e0603f', b: '#2f7d57', M: '#e8902c', B: '#4f9a6a', K: '#8b74c1', C: '#ec7f2f', Z: '#d4a23e', S: '#86b84e', P: '#a8875a', Q: '#d9761f', R: '#d8434f', L: '#4f9c8e', U: '#6fa83a', Y: '#3f8a4a', D: '#d8456a', N: '#2f6b3a', J: '#4f9a3e', X: '#b8c43a', A: '#c9503c', H: '#7cb342', V: '#8e1f45', I: '#d63c2a', c: '#9b6fc4', t: '#8f86a8', s: '#7f9e8a', m: '#2f9e6e' };
+const COL = Object.assign({}, STYLE.g('pflanzen').kultur); // Farben je Kultur im Stil-Paket; Obstarten kommen in 25-obst.js dazu
 // Ernte in kg je Pflanze und Saison (Beispielwerte für Hausgärten)
 const YLD = { T: 4, b: 0.15, B: 0.25, K: 0.35, E: 0.4, C: 0.12, Z: 0.1, S: 0.35, F: 0.06, P: 0.65, Q: 3.5, R: 0.35, L: 0.3, U: 2.5, Y: 4, D: 0.12, N: 0.25, J: 0.15, X: 0.08, A: 0.9, H: 0.12, V: 0.25, I: 0.6, c: 0.3, t: 0.08, s: 0.15, m: 0.3 };
 const REL = {
@@ -1295,11 +1345,12 @@ const NOHARV = { M: 1, G: 1 };
 // bloom: Vollblüte im Normaljahr in Ulm (Tag im Jahr), chill: Kältebedarf in Stunden zwischen 0 und 7,2 °C,
 // ykg: Ertrag in kg je m² Kronenfläche bei gutem Behang, sizeK: wie stark die Fruchtgröße auf den Behang reagiert,
 // neigh: Pollen aus der Nachbarschaft (Bäume in Nachbargärten), cut: Hauptschnittzeit.
+const OBSTC = STYLE.g('obst'); // Fruchtfarben je Art im Stil-Paket
 const OBST = {
-  apfel: { n: 'Apfel', baum: 'Apfelbaum', pl: 'Äpfel', k: 'Ap', col: '#c8452f', unripe: '#9cbc4a', blos: '#f7dfe8', bloom: 120, chill: 1000, ykg: 4, sizeK: 0.35, scab: 'Apfelschorf', mon: 'frucht', wick: 'Apfelwickler', wf: 1, neigh: 0.5, cut: 'winter', kc: 0.95 },
-  birne: { n: 'Birne', baum: 'Birnbaum', pl: 'Birnen', k: 'Bi', col: '#c9b84a', unripe: '#a8c25a', blos: '#ffffff', bloom: 112, chill: 900, ykg: 3.5, sizeK: 0.3, scab: 'Birnenschorf', mon: 'frucht', wick: 'Apfelwickler', wf: 0.5, neigh: 0.35, cut: 'winter', kc: 0.95 },
-  kirsche: { n: 'Sauerkirsche', baum: 'Sauerkirsche', pl: 'Sauerkirschen', k: 'Ki', col: '#9e1f2c', unripe: '#b8c46a', blos: '#ffffff', bloom: 114, chill: 900, ykg: 2.2, sizeK: 0.12, scab: null, mon: 'bluete', wick: null, wf: 0, neigh: 0.5, cut: 'ernte', kc: 0.9 },
-  zwetschge: { n: 'Zwetschge', baum: 'Zwetschgenbaum', pl: 'Zwetschgen', k: 'Zw', col: '#4f3a78', unripe: '#9ab25a', blos: '#ffffff', bloom: 108, chill: 850, ykg: 3, sizeK: 0.22, scab: null, mon: 'frucht', wick: 'Pflaumenwickler', wf: 0.8, neigh: 0.4, cut: 'winter', kc: 0.9 }
+  apfel: { n: 'Apfel', baum: 'Apfelbaum', pl: 'Äpfel', k: 'Ap', col: OBSTC.apfel.col, unripe: OBSTC.apfel.unripe, blos: OBSTC.apfel.blos, bloom: 120, chill: 1000, ykg: 4, sizeK: 0.35, scab: 'Apfelschorf', mon: 'frucht', wick: 'Apfelwickler', wf: 1, neigh: 0.5, cut: 'winter', kc: 0.95 },
+  birne: { n: 'Birne', baum: 'Birnbaum', pl: 'Birnen', k: 'Bi', col: OBSTC.birne.col, unripe: OBSTC.birne.unripe, blos: OBSTC.birne.blos, bloom: 112, chill: 900, ykg: 3.5, sizeK: 0.3, scab: 'Birnenschorf', mon: 'frucht', wick: 'Apfelwickler', wf: 0.5, neigh: 0.35, cut: 'winter', kc: 0.95 },
+  kirsche: { n: 'Sauerkirsche', baum: 'Sauerkirsche', pl: 'Sauerkirschen', k: 'Ki', col: OBSTC.kirsche.col, unripe: OBSTC.kirsche.unripe, blos: OBSTC.kirsche.blos, bloom: 114, chill: 900, ykg: 2.2, sizeK: 0.12, scab: null, mon: 'bluete', wick: null, wf: 0, neigh: 0.5, cut: 'ernte', kc: 0.9 },
+  zwetschge: { n: 'Zwetschge', baum: 'Zwetschgenbaum', pl: 'Zwetschgen', k: 'Zw', col: OBSTC.zwetschge.col, unripe: OBSTC.zwetschge.unripe, blos: OBSTC.zwetschge.blos, bloom: 108, chill: 850, ykg: 3, sizeK: 0.22, scab: null, mon: 'frucht', wick: 'Pflaumenwickler', wf: 0.8, neigh: 0.4, cut: 'winter', kc: 0.9 }
 };
 // Sorten: bl Blüte in Tagen gegenüber der Art, pl Chromosomensatz (triploide Sorten geben keinen brauchbaren Pollen),
 // sf Selbstfruchtbarkeit, sc Anfälligkeit (Schorf bei Kernobst, Monilia bei Steinobst), alt Neigung zur Alternanz,
@@ -2176,14 +2227,15 @@ const avgOf = (arr, d, w) => { let s = 0, k = 0; for (let q = Math.floor(d) - (w
 const stressAt = (c, d, w) => avgOf(c.nst, d, w);
 const wstressAt = (c, d, w) => avgOf(c.wst, d, w);
 const lstressAt = (c, d) => c.ls[dI(d)];
-const nCol = (v) => (v < 7 ? lerpC('#f3ead2', '#8fbf8a', v / 7) : lerpC('#8fbf8a', '#2f6e5e', (v - 7) / 8));
-const wCol = (f) => (f < 0.5 ? lerpC('#efe1c6', '#9cc4d8', f / 0.5) : lerpC('#9cc4d8', '#2d6d9c', (f - 0.5) / 0.5));
-const hCol = (v) => (v < 0.02 ? '#cfe0b8' : v < 0.3 ? lerpC('#e8d58a', '#d08a3c', v / 0.3) : lerpC('#d08a3c', '#7a3b22', (v - 0.3) / 0.6));
-const NPALE = { leaf: '#a8c27c', leaf2: '#8dab66', leaf3: '#dbe6a8', leaf4: '#a9b88f' };
-const DRYPAL = { leaf: '#93a37e', leaf2: '#7b8c68', leaf3: '#c4caa2', leaf4: '#9aa38f', stem: '#6f7c58' };
+const PFLC = STYLE.g('pflanzen'); // Farbrollen der Pflanzenbilder und Beetkarten (00a-stil-pflanzen.js)
+const nCol = (v) => (v < 7 ? lerpC(PFLC.nA, PFLC.nB, v / 7) : lerpC(PFLC.nB, PFLC.nC, (v - 7) / 8));
+const wCol = (f) => (f < 0.5 ? lerpC(PFLC.wA, PFLC.wB, f / 0.5) : lerpC(PFLC.wB, PFLC.wC, (f - 0.5) / 0.5));
+const hCol = (v) => (v < 0.02 ? PFLC.hLeer : v < 0.3 ? lerpC(PFLC.hA, PFLC.hB, v / 0.3) : lerpC(PFLC.hB, PFLC.hC, (v - 0.3) / 0.6));
+const NPALE = PFLC.mangelN;
+const DRYPAL = PFLC.mangelWasser;
 // braune Blattspitzen nach Hundeurin: nur die hellen Spitzen und Ränder färben sich
-const PEEPAL = { leaf3: '#b48a4e', leaf4: '#a07c4a' };
-const BLIGHT = { leaf: '#7f8a4c', leaf2: '#6b6a3a', leaf3: '#a99a5a', leaf4: '#8a7b4a', stem: '#6a5a3a' };
+const PEEPAL = PFLC.mangelUrin;
+const BLIGHT = PFLC.faeule;
 const mainPi = (c) => { let bi = 0, bv = -1; c.plan.forEach((p, i) => { const v = (YLD[p.k] || 0) * (p.e - p.a); if (v > bv) { bv = v; bi = i; } }); return bi; };
 // Mischkultur: symmetrische Paare, Bewertung und Beleglage
 const COMPAT = [
@@ -3064,7 +3116,7 @@ const tod = () => (st.year === NOWY ? TODAY : 0);
 const isFut = (d) => st.year > NOWY || (st.year === NOWY && d > TODAY);
 // ---------- Pflanzenbild je Tag ----------
 const shootState = (c, d, k, sh) => { const born = 128 + (sh || 0) + k * 4, cut = c.cut[k]; const start = cut != null && d >= cut ? cut : born; const age = d - start; return age < 6 ? 0 : age < 38 ? 1 : 2; };
-const OVER = { E: { leaf: '#b5cf62', leaf2: '#93b84a', leaf3: '#e2eda0' }, F: { leaf: '#4f8a4a', leaf2: '#3b7040', leaf3: '#7fb06a' }, Py: { leaf: '#b8b25e', leaf2: '#9b984e', leaf3: '#d8d08a', stem: '#8f8a4a' } };
+const OVER = PFLC.ueber;
 // Biomasse: Stress während des Wachstums macht die Pflanze kleiner (bis 30 %), Schneckenfraß zusätzlich
 const lookOf = (c, d) => {
   const lk = lookOf0(c, d); if (!lk) return lk;
@@ -3194,7 +3246,7 @@ const TOP3 = {
   J: () => { const m = mk(); for (let q = 0; q < 7; q++) { const a = q * 51, e = pol(a, 12); m.S('stem', 'M0 0L' + P(e[0], e[1]), 0.8); m.F(q % 2 ? 'leaf' : 'leaf2', petals(e[0], e[1], 4, 5)); const f = pol(a, 7); m.F('leaf3', petals(f[0], f[1], 2.6, 5)); } return m.s; },
   X: (o) => { const m = mk(); for (let q = 0; q < 10; q++) { const e = pol(q * 36, 11); m.S('dill', 'M0 0L' + P(e[0], e[1]), 0.6); } if (o.fl) [[0, 0], [-6, 5], [6, -4]].forEach(([x, y]) => { for (let q = 0; q < 7; q++) { const e = pol(q * 51, 3); m.F(o.sd ? 'dillS' : 'dillF', circ(x + e[0], y + e[1], 1)); } }); return m.s; }
 };
-const PAL2 = Object.assign({}, PAL, { chard: '#c9503c', chardL: '#2f6a34', twig: '#9b7a52', peaPod: '#8cc456', beet: '#8e1f45', beetL: '#3f6a3a', beetV: '#9b2a4c', pepper: '#d63c2a', pepperG: '#4f8a2e', chive: '#4f9a3e', chive2: '#3f8434', chiveF: '#b58ad8', thyme: '#6f8a62', thyme2: '#58744e', thymeS: '#7a6a4a', thymeF: '#c8a8e0', sage: '#8fa596', sage2: '#7a9485', sageF: '#7a6ad0', mint: '#3f9a5a', mint2: '#2f8048', mintS: '#4a6a3a', mintF: '#d8c4ec', net: '#cdb88f', tendril: '#7fae55', cuke: '#4f8a3a', zucc: '#3d6e34', radish: '#d8365a', root2: '#e9e2d0', spin: '#2f6b3a', spin2: '#3f7e44', dill: '#7fae6a', dillF: '#e3d23c', dillS: '#a89a4e', fruitO: '#ec8a2b', fruitG2: '#7fa64a', rib: '#c2651a', berry: '#e2384a', bite: '#f6e6c8', berryG: '#d9e7a6', leek: '#5f9a86', leek2: '#4a826f', leekW: '#eef2dc' });
+const PAL2 = Object.assign({}, PAL, PFLC.pal2);
 const SHAPES = {
   T: (o) => B.T(o), b: () => B.b(), M: () => B.M(), B: () => B.B(), B2: () => B.B2({}), B2p: () => B.B2({ pods: true }), K: () => B.K(), C: () => B.C(), Z: () => B.Z(), S: () => B.S(), E: () => B.S(), F: () => B.S(), G: () => B.G(),
   P: (o) => { const s = B.P(); return o.fl ? s : s.filter((q) => q.r !== 'flowerW'); }, Q: (o) => SH2.Q(o), R: (o) => SH2.R(o), L: () => SH2.L()
@@ -3235,7 +3287,7 @@ const texFor = (look, top) => {
   if (texCache[key]) return texCache[key];
   const k = look.k;
   const raw = top ? TOPV[k](look.o || {}) : SHAPES[k](look.o || {});
-  const shapes = paint(raw, { pal: PAL2, shade: 'rgba(20,40,20,0.13)', over: Object.assign({ stake: 'none' }, look.ov || OVER[k] || {}) });
+  const shapes = paint(raw, { pal: PAL2, shade: PFLC.formSchatten, over: Object.assign({ stake: 'none' }, look.ov || OVER[k] || {}) });
   const vb = top ? (k === 'Q' ? VBTOPQ : VBTOPX[k] || VBTOP) : (k === 'T' ? VBT : k === 'U' ? VBU : k === 'Q' ? VBQ : k === 'Y' ? VBY : k === 'X' ? VBX : k === 'H' ? VBH : VBO);
   const cv = drawShapes(shapes, vb, top ? 6 : 8);
   const t = new THREE.CanvasTexture(cv); t.anisotropy = 4;
@@ -3318,9 +3370,10 @@ const placeBlos = (T) => { let n = 0; T.balls.forEach((b) => { if (!b.visible) r
 // Stammradius unten (wächst mit dem Alter) und in Höhe y über dem Boden: der Stamm läuft nach oben auf 55 % zu (unitCyl); die Leiter (64-figur.js) lehnt sich an diese Fläche
 const trunkR0 = (t) => Math.min(0.16, 0.035 + 0.009 * t.s.age);
 const trunkR = (t, y) => trunkR0(t) * (1 - 0.45 * Math.max(0, Math.min(1, y / (ulOf(t.art, t.ul).stem + 0.12))));
+const OBSTK = STYLE.g('obst'); // Farben des Baums im Stil-Paket (00a-stil-pflanzen.js)
 const buildTree3 = (t, G) => {
   let T = TREES3[t.id];
-  if (!T) { T = TREES3[t.id] = { g: new THREE.Group(), barkM: lam(0x8a6a4e), wsM: lam(0x9c9a52), crownM: new THREE.MeshPhongMaterial({ color: 0x6e9e58, flatShading: true, shininess: 0, specular: 0x000000 }), lightM: new THREE.MeshPhongMaterial({ color: 0x86b46a, flatShading: true, shininess: 0, specular: 0x000000 }), blosM: lam(0xffffff), fruitM: lam(0xd8402e), shadow: new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: 0x2a2620, transparent: true, opacity: 0.22, depthWrite: false })), key: '' }; T.shadow.rotation.x = -Math.PI / 2; T.shadow.position.y = 0.005; T.shadow.visible = false; scene.add(T.shadow); T.g.userData.tree = t.id; treesG.add(T.g); T.fade = 1; }
+  if (!T) { T = TREES3[t.id] = { g: new THREE.Group(), barkM: lam(OBSTK.rinde), wsM: lam(OBSTK.wasserschoss), crownM: new THREE.MeshPhongMaterial({ color: OBSTK.laub, flatShading: true, shininess: 0, specular: 0x000000 }), lightM: new THREE.MeshPhongMaterial({ color: OBSTK.kroneHell, flatShading: true, shininess: 0, specular: 0x000000 }), blosM: lam(OBSTK.blueteStart), fruitM: lam(OBSTK.fruchtStart), shadow: new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: 0x2a2620, transparent: true, opacity: 0.22, depthWrite: false })), key: '' }; T.shadow.rotation.x = -Math.PI / 2; T.shadow.position.y = 0.005; T.shadow.visible = false; scene.add(T.shadow); T.g.userData.tree = t.id; treesG.add(T.g); T.fade = 1; }
   const ul = ulOf(t.art, t.ul), stem = ul.stem, key = JSON.stringify([G.map((g) => [Math.round(g.L * 20), Math.round(g.a / 3), Math.round(g.d * 10), Math.round(g.ws), g.az]), stem, t.s.age, ul.pfahl]);
   T.g.position.set(t.x, 0, t.z); T.t = t;
   if (key === T.key) return T; T.key = key;
@@ -3337,7 +3390,7 @@ const buildTree3 = (t, G) => {
     [0.55, 0.98].forEach((f, q) => { const p = base.clone().add(dir.clone().multiplyScalar(g.L * f)), m = crownBall(T, p, sz * (q ? 1 : 1.12) * (i === 0 ? 0.9 : 1)); m.userData.s = m.scale.x; T.g.add(m); T.balls.push(m); });
     for (let k = 0; k < Math.min(Math.round(g.ws), 4); k++) { const p = base.clone().add(dir.clone().multiplyScalar(g.L * (0.35 + 0.15 * k))); const w = stick(T.wsM, p, new THREE.Vector3((rnd() - 0.5) * 0.15, 1, (rnd() - 0.5) * 0.15), 0.32 + 0.1 * (k % 2) + 0.04 * g.ws, 0.012); T.g.add(w); T.ws.push(w); }
   });
-  if (age < 3 || ul.pfahl) { const p = stick(lam(0xb08a5c), new THREE.Vector3(0.09, 0, 0.04), UP, stem + 0.45, 0.018); T.g.add(p); }
+  if (age < 3 || ul.pfahl) { const p = stick(lam(OBSTK.pfahl), new THREE.Vector3(0.09, 0, 0.04), UP, stem + 0.45, 0.018); T.g.add(p); }
   // Früchte auf der Unterseite der Laubballen
   const sp = OBST[t.art], fr = t.art === 'kirsche' ? 0.026 : t.art === 'zwetschge' ? 0.036 : 0.052;
   for (let q = 0; q < 36 && T.balls.length; q++) { const b = T.balls[(q * 7) % T.balls.length], th = rnd() * Math.PI * 2, ph = 1.2 + rnd() * 1.4, v = new THREE.Vector3(Math.cos(th) * Math.sin(ph), Math.cos(ph), Math.sin(th) * Math.sin(ph)).multiplyScalar(b.userData.s * 0.95); const m = new THREE.Mesh(unitFruit, T.fruitM); m.position.copy(b.position).add(v); m.scale.set(fr, fr * (t.art === 'birne' ? 1.3 : 1), fr); m.userData.s = fr; T.g.add(m); T.fruits.push(m); }
@@ -3350,12 +3403,12 @@ const dropTrees3 = () => { Object.keys(TREES3).forEach((id) => { if (!GARD.trees
 const treeLook3 = (t, d) => {
   const T = TREES3[t.id], r = TSIM[t.id]; if (!T || !r) return null;
   const q = Math.max(1, Math.min(366, Math.floor(d))), lf = r.leaf[q], sp = OBST[t.art];
-  let col = '#6e9e58', sc = 0;
+  let col = OBSTK.laub, sc = 0;
   const bl = q >= r.bloom - 3 && q <= r.bloom + 7 && r.grp.some((g) => g.surv > 0.05);
   if (bl) sc = Math.max(0.7, lf);
-  else if (lf > 0.01) { col = q < seas('laubJungBis') ? lerpC('#a9cf7a', '#6e9e58', SS(r.bloom, r.bloom + 30, q)) : q > seas('laubHerbstVon') ? lerpC('#cf9f45', '#bd7238', 1 - lf) : '#6e9e58'; if (r.scab[q] > 0.12 && q > seas('schorfFleckVon')) col = lerpC(col, '#7f7a3c', Math.min(0.6, r.scab[q])); sc = 0.55 + 0.45 * lf; }
+  else if (lf > 0.01) { col = q < seas('laubJungBis') ? lerpC(OBSTK.laubJung, OBSTK.laub, SS(r.bloom, r.bloom + 30, q)) : q > seas('laubHerbstVon') ? lerpC(OBSTK.laubHerbst1, OBSTK.laubHerbst2, 1 - lf) : OBSTK.laub; if (r.scab[q] > 0.12 && q > seas('schorfFleckVon')) col = lerpC(col, OBSTK.schorf, Math.min(0.6, r.scab[q])); sc = 0.55 + 0.45 * lf; }
   T.crownM.color.set(col); T.lightM.color.set(col).multiplyScalar(1.18); T.balls.forEach((b) => { b.visible = sc > 0.01; b.scale.setScalar(b.userData.s * sc); });
-  T.blosI.visible = bl; if (bl) { const k = SS(r.bloom - 6, r.bloom - 1, q) * (1 - SS(r.bloom + 4, r.bloom + 8, q)); T.crownM.color.set(lerpC('#9cbf6a', sp.blos, k * 0.2)); T.lightM.color.set(lerpC('#b2d488', sp.blos, k * 0.3)); T.blosM.color.set(sp.blos); placeBlos(T); }
+  T.blosI.visible = bl; if (bl) { const k = SS(r.bloom - 6, r.bloom - 1, q) * (1 - SS(r.bloom + 4, r.bloom + 8, q)); T.crownM.color.set(lerpC(OBSTK.blueteKrone, sp.blos, k * 0.2)); T.lightM.color.set(lerpC(OBSTK.blueteKroneHell, sp.blos, k * 0.3)); T.blosM.color.set(sp.blos); placeBlos(T); }
   // Früchte
   let n = 0, ripe = 0; r.grp.forEach((g) => { if (q < r.bloom + 25 || q > g.hw[1]) return; const left = 1 - cl01((q - g.hw[0]) / Math.max(1, g.hw[1] - g.hw[0])); n += g.n * left; ripe = Math.max(ripe, SS(g.hw[0] - 30, g.hw[0], q)); });
   const show = n > 0 ? Math.min(36, Math.max(1, Math.round(n > 36 ? 12 + Math.sqrt(n) : n))) : 0, grow = SS(r.bloom + 25, r.bloom + 25 + 0.7 * (r.grp[0].hw[0] - r.bloom - 25), q);
@@ -3424,26 +3477,27 @@ const buildBedMeshes = () => {
 let sunHours = null, shadeNow = null;
 // Laubdecke: ab dem Abdecken bis Jahresende, und im neuen Jahr bis Anfang April, solange das Feld noch leer ist
 const winterCover = (c, d) => !phaseOf(c, d) && (actsOf('cover', c.b.id, st.year).some((e) => e.d <= d) || (d < seas('laubdeckeBis') && !!(CARRY[cellKey(c)] || [])[2] && CARRY[cellKey(c)][0] === st.year - 1));
+const BEETK = STYLE.g('beet'); // Farben der Beetfläche, Auswahl und Wurzelansicht (00a-stil-pflanzen.js)
 const drawSoil = (b, big) => {
   const g = b.soilCv.getContext('2d'), w = 128;
   b.cells.forEach((c) => {
     const x = c.i * w, y = (b.nz - 1 - c.j) * w;
     let f = (c.i + c.j) % 2 ? GRD.soil[0] : GRD.soil[1];
-    if (c.mulch) f = (c.i + c.j) % 2 ? '#c8ad74' : '#cfb47b';
-    if (st.sun && sunHours) { const h = sunHours[c.k]; f = lerpC('#5b4a3e', '#e7b443', cl01((h - 6) / 8)); }
+    if (c.mulch) f = (c.i + c.j) % 2 ? BEETK.mulchA : BEETK.mulchB;
+    if (st.sun && sunHours) { const h = sunHours[c.k]; f = lerpC(BEETK.lichtDunkel, BEETK.lichtHell, cl01((h - 6) / 8)); }
     if (st.soil) f = nCol(nAt(c, st.day));
     if (st.water) f = wCol(wAt(c, st.day));
     if (st.health) f = hCol(Math.max(c.hs[dI(st.day)], c.sd[dI(st.day)] * 0.9));
     g.fillStyle = f; g.fillRect(x, y, w, w);
-    if (winterCover(c, st.day) && !(st.sun && sunHours) && !st.soil && !st.water && !st.health) { seed = 7 + c.k; for (let q = 0; q < 26; q++) { const px = x + rnd() * w, py = y + rnd() * w; g.fillStyle = ['#b5652e', '#c98a3a', '#8f5a2e', '#d3a04a'][q % 4]; g.beginPath(); g.ellipse(px, py, 11, 6, rnd() * Math.PI, 0, 7); g.fill(); } }
+    if (winterCover(c, st.day) && !(st.sun && sunHours) && !st.soil && !st.water && !st.health) { seed = 7 + c.k; for (let q = 0; q < 26; q++) { const px = x + rnd() * w, py = y + rnd() * w; g.fillStyle = BEETK.laubdecke[q % 4]; g.beginPath(); g.ellipse(px, py, 11, 6, rnd() * Math.PI, 0, 7); g.fill(); } }
     // nasser Boden dunkler, trockener heller und rissig, frischer Kompost als dunkle Krümel (nur in der normalen Ansicht)
-    if (!c.mulch && !(st.sun && sunHours) && !st.soil && !st.water && !st.health && cells.length && c.ws) { const sm = soilMood(c, st.day); if (sm.wet) { g.fillStyle = 'rgba(45,28,15,' + (0.28 * sm.wet).toFixed(2) + ')'; g.fillRect(x, y, w, w); } if (sm.dry) { g.fillStyle = 'rgba(214,190,150,' + (0.3 * sm.dry).toFixed(2) + ')'; g.fillRect(x, y, w, w); if (sm.dry > 0.5) { g.strokeStyle = 'rgba(90,62,40,0.5)'; g.lineWidth = 2; seed = 11 + c.k; for (let q = 0; q < 4; q++) { let px = x + rnd() * w, py = y + rnd() * w; g.beginPath(); g.moveTo(px, py); for (let s2 = 0; s2 < 3; s2++) { px += (rnd() - 0.5) * 40; py += (rnd() - 0.5) * 40; g.lineTo(px, py); } g.stroke(); } } } if (sm.comp) { seed = 19 + c.k; g.fillStyle = 'rgba(40,26,16,0.75)'; for (let q = 0; q < 30; q++) { g.beginPath(); g.arc(x + rnd() * w, y + rnd() * w, 2 + rnd() * 3, 0, 6.3); g.fill(); } } }
-    if (c.mulch && !(st.sun && sunHours) && !st.soil && !st.water && !st.health) { g.strokeStyle = 'rgba(150,115,60,0.55)'; g.lineWidth = 3; seed = 3 + c.k; for (let q = 0; q < 14; q++) { const px = x + rnd() * w, py = y + rnd() * w, a = rnd() * Math.PI; g.beginPath(); g.moveTo(px, py); g.lineTo(px + Math.cos(a) * 22, py + Math.sin(a) * 22); g.stroke(); } }
-    if (st.sun && shadeNow && shadeNow[c.k]) { g.fillStyle = 'rgba(30,30,50,0.38)'; g.fillRect(x, y, w, w); }
-    g.strokeStyle = 'rgba(255,240,220,0.16)'; g.lineWidth = 3; g.strokeRect(x + 1.5, y + 1.5, w - 3, w - 3);
-    if (st.water && big) { const v = wAt(c, st.day); g.fillStyle = v > 0.55 ? 'rgba(255,255,255,0.92)' : 'rgba(30,40,30,0.8)'; g.font = '700 26px Manrope, sans-serif'; g.textAlign = 'left'; g.fillText(Math.round(v * 100) + ' %', x + 10, y + w - 12); }
-    if (st.soil && big) { const v = nAt(c, st.day); g.fillStyle = v > 9 ? 'rgba(255,255,255,0.92)' : 'rgba(30,40,30,0.8)'; g.font = '700 26px Manrope, sans-serif'; g.textAlign = 'left'; g.fillText(v.toFixed(1).replace('.', ','), x + 10, y + w - 12); }
-    if (st.sun && sunHours && big) { g.fillStyle = 'rgba(255,255,255,0.92)'; g.font = '700 26px Manrope, sans-serif'; g.textAlign = 'left'; g.fillText(sunHours[c.k].toFixed(1).replace('.', ',') + ' h', x + 10, y + w - 12); }
+    if (!c.mulch && !(st.sun && sunHours) && !st.soil && !st.water && !st.health && cells.length && c.ws) { const sm = soilMood(c, st.day); if (sm.wet) { g.fillStyle = 'rgba(' + BEETK.nass + ',' + (0.28 * sm.wet).toFixed(2) + ')'; g.fillRect(x, y, w, w); } if (sm.dry) { g.fillStyle = 'rgba(' + BEETK.trocken + ',' + (0.3 * sm.dry).toFixed(2) + ')'; g.fillRect(x, y, w, w); if (sm.dry > 0.5) { g.strokeStyle = BEETK.riss; g.lineWidth = 2; seed = 11 + c.k; for (let q = 0; q < 4; q++) { let px = x + rnd() * w, py = y + rnd() * w; g.beginPath(); g.moveTo(px, py); for (let s2 = 0; s2 < 3; s2++) { px += (rnd() - 0.5) * 40; py += (rnd() - 0.5) * 40; g.lineTo(px, py); } g.stroke(); } } } if (sm.comp) { seed = 19 + c.k; g.fillStyle = BEETK.kompost; for (let q = 0; q < 30; q++) { g.beginPath(); g.arc(x + rnd() * w, y + rnd() * w, 2 + rnd() * 3, 0, 6.3); g.fill(); } } }
+    if (c.mulch && !(st.sun && sunHours) && !st.soil && !st.water && !st.health) { g.strokeStyle = BEETK.mulchStrich; g.lineWidth = 3; seed = 3 + c.k; for (let q = 0; q < 14; q++) { const px = x + rnd() * w, py = y + rnd() * w, a = rnd() * Math.PI; g.beginPath(); g.moveTo(px, py); g.lineTo(px + Math.cos(a) * 22, py + Math.sin(a) * 22); g.stroke(); } }
+    if (st.sun && shadeNow && shadeNow[c.k]) { g.fillStyle = BEETK.schattenZelle; g.fillRect(x, y, w, w); }
+    g.strokeStyle = BEETK.zellRand; g.lineWidth = 3; g.strokeRect(x + 1.5, y + 1.5, w - 3, w - 3);
+    if (st.water && big) { const v = wAt(c, st.day); g.fillStyle = v > 0.55 ? BEETK.schriftHell : BEETK.schriftDunkel; g.font = '700 26px Manrope, sans-serif'; g.textAlign = 'left'; g.fillText(Math.round(v * 100) + ' %', x + 10, y + w - 12); }
+    if (st.soil && big) { const v = nAt(c, st.day); g.fillStyle = v > 9 ? BEETK.schriftHell : BEETK.schriftDunkel; g.font = '700 26px Manrope, sans-serif'; g.textAlign = 'left'; g.fillText(v.toFixed(1).replace('.', ','), x + 10, y + w - 12); }
+    if (st.sun && sunHours && big) { g.fillStyle = BEETK.schriftHell; g.font = '700 26px Manrope, sans-serif'; g.textAlign = 'left'; g.fillText(sunHours[c.k].toFixed(1).replace('.', ',') + ' h', x + 10, y + w - 12); }
   });
   b.soilT.needsUpdate = true;
 };
@@ -3452,10 +3506,10 @@ const drawRoot = (g, k, p, d, x0, cw, pxm, col, a, sel) => {
   const dep = (p.root[0] + (p.root[1] - p.root[0]) * SS(p.a, p.m + 25, d)) / 100 * pxm, gr = SS(p.a, p.m, d);
   g.globalAlpha = a; g.strokeStyle = col; g.lineCap = 'round'; g.lineJoin = 'round';
   const w = (v) => v * (sel ? 1.35 : 1);
-  if (k === 'C') { g.fillStyle = '#f08a35'; const r = 0.03 * pxm * gr + 3; g.beginPath(); g.moveTo(x0 - r, 0); g.quadraticCurveTo(x0 - r * 0.8, dep * 0.25, x0, dep * 0.5); g.quadraticCurveTo(x0 + r * 0.8, dep * 0.25, x0 + r, 0); g.closePath(); g.fill(); g.lineWidth = w(2); g.beginPath(); g.moveTo(x0, dep * 0.48); g.lineTo(x0 + 2, dep); g.stroke(); for (let s = 0; s < 5; s++) { const y = dep * (0.55 + s * 0.09), sd = s % 2 ? 1 : -1; g.lineWidth = w(1.2); g.beginPath(); g.moveTo(x0, y); g.lineTo(x0 + sd * 12, y + 10); g.stroke(); } g.globalAlpha = 1; return; }
+  if (k === 'C') { g.fillStyle = BEETK.wurzelMoehre; const r = 0.03 * pxm * gr + 3; g.beginPath(); g.moveTo(x0 - r, 0); g.quadraticCurveTo(x0 - r * 0.8, dep * 0.25, x0, dep * 0.5); g.quadraticCurveTo(x0 + r * 0.8, dep * 0.25, x0 + r, 0); g.closePath(); g.fill(); g.lineWidth = w(2); g.beginPath(); g.moveTo(x0, dep * 0.48); g.lineTo(x0 + 2, dep); g.stroke(); for (let s = 0; s < 5; s++) { const y = dep * (0.55 + s * 0.09), sd = s % 2 ? 1 : -1; g.lineWidth = w(1.2); g.beginPath(); g.moveTo(x0, y); g.lineTo(x0 + sd * 12, y + 10); g.stroke(); } g.globalAlpha = 1; return; }
   if (k === 'P') { // Kartoffel: Büschelwurzeln plus Knollen an Stolonen
     g.lineWidth = w(2); for (let s = 0; s < 9; s++) { const t = s / 8 - 0.5; g.beginPath(); g.moveTo(x0, 0); g.quadraticCurveTo(x0 + t * cw * 0.3, dep * 0.5, x0 + t * cw * 0.7, dep * (0.75 + 0.25 * Math.cos(t * 2.6))); g.stroke(); }
-    const tub = SS(p.a + 50, p.m, d); if (tub > 0.05) { g.fillStyle = '#e2c48a'; [[-0.32, 0.22], [0.3, 0.26], [-0.12, 0.36], [0.16, 0.16], [0.02, 0.3]].forEach(([fx, fy]) => { g.beginPath(); g.ellipse(x0 + fx * cw, fy * pxm * 0.6, 4 + 13 * tub, 3 + 9 * tub, 0.3, 0, 7); g.fill(); }); }
+    const tub = SS(p.a + 50, p.m, d); if (tub > 0.05) { g.fillStyle = BEETK.wurzelKnolle; [[-0.32, 0.22], [0.3, 0.26], [-0.12, 0.36], [0.16, 0.16], [0.02, 0.3]].forEach(([fx, fy]) => { g.beginPath(); g.ellipse(x0 + fx * cw, fy * pxm * 0.6, 4 + 13 * tub, 3 + 9 * tub, 0.3, 0, 7); g.fill(); }); }
     g.globalAlpha = 1; return;
   }
   if (k === 'Z' || k === 'G' || k === 'S' || k === 'F' || k === 'b' || k === 'R' || k === 'L') { const n = k === 'Z' || k === 'L' ? 13 : 10; g.lineWidth = w(k === 'Z' || k === 'L' ? 2.2 : 2); for (let s = 0; s < n; s++) { const t = s / (n - 1) - 0.5, ex = x0 + t * cw * (k === 'Z' || k === 'L' ? 0.5 : 0.85), ey = dep * (0.7 + 0.3 * Math.cos(t * 2.6)); g.beginPath(); g.moveTo(x0 + t * 6, 0); g.bezierCurveTo(x0 + t * cw * 0.15, ey * 0.35, ex - t * 8, ey * 0.7, ex, ey); g.stroke(); } g.globalAlpha = 1; return; }
@@ -3467,21 +3521,21 @@ const drawRoot = (g, k, p, d, x0, cw, pxm, col, a, sel) => {
     g.lineWidth = w(k === 'T' ? 2.8 : 2.2); g.beginPath(); g.moveTo(x0, y); g.quadraticCurveTo(x0 + sd * sp * 0.55, y + 3, ex, ey); g.stroke();
     g.lineWidth = w(1.3); g.beginPath(); g.moveTo(x0 + sd * sp * 0.6, y + dep * 0.06); g.quadraticCurveTo(x0 + sd * sp * 0.7, y + dep * 0.14, x0 + sd * sp * 0.5, y + dep * 0.24); g.stroke();
   }
-  if ((k === 'B' || k === 'B2' || k === 'B2p') && d > 160) { g.fillStyle = '#f2c3a8'; for (let s = 0; s < 8; s++) { g.beginPath(); g.arc(x0 + (s % 2 ? 1 : -1) * (8 + s * 5), dep * (0.18 + s * 0.08), 4.5, 0, 7); g.fill(); } }
+  if ((k === 'B' || k === 'B2' || k === 'B2p') && d > 160) { g.fillStyle = BEETK.wurzelBohne; for (let s = 0; s < 8; s++) { g.beginPath(); g.arc(x0 + (s % 2 ? 1 : -1) * (8 + s * 5), dep * (0.18 + s * 0.08), 4.5, 0, 7); g.fill(); } }
   g.globalAlpha = 1;
 };
 const drawRoots = (b, d) => {
   b.rootCv.forEach((c, q) => {
     const g = c.getContext('2d'), W = c.width, H = c.height, pxm = H / RD, cols = b.faceCols[q], cw = W / cols.length;
-    [[0, 0.25, '#4a3527'], [0.25, 0.55, '#5a4130'], [0.55, 0.85, '#6c5038'], [0.85, RD, '#7d6043']].forEach(([a, bb, col]) => { g.fillStyle = col; g.fillRect(0, a * pxm, W, (bb - a) * pxm + 1); });
-    seed = 7 + q; for (let s = 0; s < 90; s++) { g.fillStyle = 'rgba(255,235,200,0.08)'; g.beginPath(); g.ellipse(rnd() * W, rnd() * H, 2 + rnd() * 4, 1.4 + rnd() * 2, 0, 0, 7); g.fill(); }
+    [[0, 0.25, BEETK.erde0], [0.25, 0.55, BEETK.erde1], [0.55, 0.85, BEETK.erde2], [0.85, RD, BEETK.erde3]].forEach(([a, bb, col]) => { g.fillStyle = col; g.fillRect(0, a * pxm, W, (bb - a) * pxm + 1); });
+    seed = 7 + q; for (let s = 0; s < 90; s++) { g.fillStyle = BEETK.erdeKruemel; g.beginPath(); g.ellipse(rnd() * W, rnd() * H, 2 + rnd() * 4, 1.4 + rnd() * 2, 0, 0, 7); g.fill(); }
     const depth = cols[0].length;
     for (let k = depth - 1; k >= 0; k--) cols.forEach((col, n) => {
       const cell = col[k], p = phaseOf(cell, d); if (!p) return;
       const sel = st.sel === cell.k, a = k === 0 ? 1 : Math.max(0.1, 0.34 - k * 0.06);
-      drawRoot(g, p.k, p, d, (n + 0.5) * cw, cw, pxm, sel ? '#ffc46b' : k === 0 ? '#f6e9cf' : '#e9d6b2', sel ? 1 : a, sel);
+      drawRoot(g, p.k, p, d, (n + 0.5) * cw, cw, pxm, sel ? BEETK.wurzelWahl : k === 0 ? BEETK.wurzelOben : BEETK.wurzel, sel ? 1 : a, sel);
     });
-    g.fillStyle = 'rgba(255,255,255,0.8)'; g.font = '700 22px Manrope, sans-serif'; g.textAlign = 'left';
+    g.fillStyle = BEETK.tiefeSchrift; g.font = '700 22px Manrope, sans-serif'; g.textAlign = 'left';
     [30, 60, 90].forEach((cmv) => { const y = cmv / 100 * pxm; g.fillRect(0, y - 1, 18, 3); g.fillText(cmv + ' cm', 24, y + 8); });
     b.rootT[q].needsUpdate = true;
   });
@@ -3489,7 +3543,7 @@ const drawRoots = (b, d) => {
 // Pflanzen
 const blobT = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); const gr = g.createRadialGradient(32, 32, 2, 32, 32, 31); gr.addColorStop(0, 'rgba(30,20,10,0.38)'); gr.addColorStop(1, 'rgba(30,20,10,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
 const plantG = new THREE.Group(); scene.add(plantG);
-const stakeGeo = new THREE.BoxGeometry(0.022, 1.5, 0.022), stakeM = lam(0xd3ab7c), unitPlane = new THREE.PlaneGeometry(1, 1);
+const stakeGeo = new THREE.BoxGeometry(0.022, 1.5, 0.022), stakeM = lam(BEETK.stab), unitPlane = new THREE.PlaneGeometry(1, 1);
 const buildCellMeshes = () => {
   while (plantG.children.length) plantG.remove(plantG.children[0]);
   cells.forEach((c) => {
