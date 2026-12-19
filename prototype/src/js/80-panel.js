@@ -11,9 +11,9 @@ const setMode = (k, on) => {
 };
 Object.keys(MODES).forEach((k) => { $(MODES[k]).onclick = () => setMode(k, !st[k]); });
 const LEG = {
-  soil: ['Mineralischer Stickstoff im Boden (Nmin)', 'linear-gradient(90deg,#f3ead2,#8fbf8a 47%,#2f6e5e)', ['0', '5', '10', '15 g/m² = 150 kg/ha']],
-  water: ['Bodenwasser, Anteil der nutzbaren Feldkapazität', 'linear-gradient(90deg,#efe1c6,#9cc4d8 50%,#2d6d9c)', ['trocken', '45 %: Stress beginnt', 'voll']],
-  health: ['Krautfäule und Schneckenfraß', 'linear-gradient(90deg,#cfe0b8,#e8d58a 15%,#d08a3c 40%,#7a3b22)', ['gesund', 'leicht', 'stark']]
+  soil: ['Mineralischer Stickstoff im Boden (Nmin)', 'linear-gradient(90deg,' + PFLC.nA + ',' + PFLC.nB + ' 47%,' + PFLC.nC + ')', ['0', '5', '10', '15 g/m² = 150 kg/ha']],
+  water: ['Bodenwasser, Anteil der nutzbaren Feldkapazität', 'linear-gradient(90deg,' + PFLC.wA + ',' + PFLC.wB + ' 50%,' + PFLC.wC + ')', ['trocken', '45 %: Stress beginnt', 'voll']],
+  health: ['Krautfäule und Schneckenfraß', 'linear-gradient(90deg,' + PFLC.hLeer + ',' + PFLC.hA + ' 15%,' + PFLC.hB + ' 40%,' + PFLC.hC + ')', ['gesund', 'leicht', 'stark']]
 };
 const setLegend = () => {
   const m = ['soil', 'water', 'health'].find((k) => st[k]), lb = $('#legBar'); lb.style.display = m ? 'flex' : 'none'; if (!m) return;
@@ -76,7 +76,7 @@ const harvestSVG = (list) => {
   if (t0 > D0) s += '<path d="' + area + '" fill="var(--harv)" opacity="0.28"/><path d="' + act + '" fill="none" stroke="var(--harv)" stroke-width="2"/>';
   if (t > D0 && t <= D1) s += '<line x1="' + r1(xs(t)) + '" x2="' + r1(xs(t)) + '" y1="' + T + '" y2="' + ys(0) + '" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="2 2"/>';
   if (J.length) { let cum = 0, pth = 'M' + xs(D0) + ' ' + ys(0); J.forEach((j) => { const x = xs(Math.max(D0, Math.min(D1, j.d))); pth += 'L' + r1(x) + ' ' + r1(ys(cum)); cum += +j.kg || 0; pth += 'L' + r1(x) + ' ' + r1(ys(cum)); }); s += '<path d="' + pth + '" fill="none" stroke="var(--ink)" stroke-width="1.5"/>'; cum = 0; J.forEach((j) => { cum += +j.kg || 0; s += '<circle cx="' + r1(xs(Math.max(D0, Math.min(D1, j.d)))) + '" cy="' + r1(ys(cum)) + '" r="2.6" fill="var(--ink)"/>'; }); }
-  s += '<line x1="' + r1(cx) + '" x2="' + r1(cx) + '" y1="' + (T - 4) + '" y2="' + ys(0) + '" stroke="#e0603f" stroke-width="2"/><circle cx="' + r1(cx) + '" cy="' + r1(ys(bv[1])) + '" r="4.5" fill="#e0603f" stroke="var(--soft)" stroke-width="2"/>';
+  s += '<line x1="' + r1(cx) + '" x2="' + r1(cx) + '" y1="' + (T - 4) + '" y2="' + ys(0) + '" stroke="' + UIC.akzent + '" stroke-width="2"/><circle cx="' + r1(cx) + '" cy="' + r1(ys(bv[1])) + '" r="4.5" fill="' + UIC.akzent + '" stroke="var(--soft)" stroke-width="2"/>';
   const lab = kg(bv[1]) + ' kg', tx = Math.min(W - Rr - 2, Math.max(L + 2, cx + (cx > W * 0.7 ? -6 : 6)));
   s += '<text x="' + r1(tx) + '" y="' + (T - 3) + '" font-size="10.5" font-weight="800" fill="currentColor" text-anchor="' + (cx > W * 0.7 ? 'end' : 'start') + '">' + lab + '</text>';
   return s + '</svg>';
@@ -105,7 +105,7 @@ const stageText = (c, d) => {
 };
 const gdd = (a, d) => { let s = 0; for (let q = a; q < d; q++) s += Math.max(0, WX.tmax[q] - 7 - 3); return Math.round(s); };
 const season = (d) => (d < seas('winterEnde') ? 'Winter' : d < seas('eisVon') ? 'Frühling' : d <= seas('eisBis') ? 'Eisheiligen' : d < seas('fruehlingEnde') ? 'Spätfrühling' : d < seas('sommerEnde') ? 'Sommer' : d < seas('herbstEnde') ? 'Herbst' : 'Winter');
-const cropsIn = (list, d) => { const out = []; list.forEach((c) => { const p = phaseOf(c, d); if (!p) return; const n = nmK(p.k); if (!out.find((o) => o[0] === n)) out.push([n, COL[p.k] || COL[c.ch] || '#888']); }); return out; };
+const cropsIn = (list, d) => { const out = []; list.forEach((c) => { const p = phaseOf(c, d); if (!p) return; const n = nmK(p.k); if (!out.find((o) => o[0] === n)) out.push([n, COL[p.k] || COL[c.ch] || UIC.kulturGrau]); }); return out; };
 const tomatoShoots = (b) => BEDS[b] && BEDS[b].cells.some((c) => c.look && c.look.mask && c.look.mask.some((x) => x > 0));
 // Erledigte Aufgaben: einmalige gelten für ihren Termin, länger laufende für die Woche
 const taskKey = (t, d) => st.year + '|' + (t.b >= 0 && BEDS[t.b] ? BEDS[t.b].id : '-') + '|' + t.t.slice(0, 90) + '|' + (t.a == null || t.e - t.a > 14 ? 'w' + Math.floor(d / 7) : Math.round(t.a));
@@ -123,7 +123,7 @@ const yieldWhy = (c, pi) => {
   return parts.length ? parts.map(([n, v]) => n + ' −' + Math.round((1 - v) * 100) + ' %').join(', ') : 'nichts bremst';
 };
 // Wetter der nächsten 7 Tage: Wetterbericht, wenn geladen, sonst die Witterung des Modells
-const wxIcon = (r, tx) => { const sun = '<circle cx="12" cy="11" r="4.2" fill="#e8a83a"/>', cloud = '<path d="M7 17h10a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.6 1.2A3 3 0 0 0 7 17z" fill="#9aa5ab"/>', drops = '<path d="M9 19l-1 2.5M13 19l-1 2.5M17 19l-1 2.5" stroke="#3a78c2" stroke-width="1.8" stroke-linecap="round"/>'; return '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">' + (r >= 1 ? cloud + drops : r >= 0.2 || tx < 8 ? sun + cloud : sun) + '</svg>'; };
+const wxIcon = (r, tx) => { const sun = '<circle cx="12" cy="11" r="4.2" fill="' + UIC.sonneIcon + '"/>', cloud = '<path d="M7 17h10a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.6 1.2A3 3 0 0 0 7 17z" fill="' + UIC.wolkeIcon + '"/>', drops = '<path d="M9 19l-1 2.5M13 19l-1 2.5M17 19l-1 2.5" stroke="' + UIC.regenIcon + '" stroke-width="1.8" stroke-linecap="round"/>'; return '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">' + (r >= 1 ? cloud + drops : r >= 0.2 || tx < 8 ? sun + cloud : sun) + '</svg>'; };
 const fcStrip = (d) => {
   if (st.year !== NOWY || d !== tod() || d > 358) return '';
   const real = WX.real && WX.fcTo > d, part = real && WX.fcTo < d + 7; let h = '<h3>' + (real ? 'Wetterbericht ' + locNow().n + (part ? ' bis ' + fmt(WX.fcTo) + ', danach Modellwetter' : '') : 'Aussicht (Modellwetter)') + '</h3><div class="fc" role="list">';
@@ -246,18 +246,18 @@ const actionsBox = (b, d) => {
   const hasT = b.cells.some((c) => c.plan.some((p) => p.k === 'T')), sick = b.cells.some((c) => c.hs[dI(d)] > 0.02 && phaseOf(c, d) && phaseOf(c, d).k === 'T');
   let h = '<h3>Eingreifen ' + when + '</h3>';
   const fa = frostAhead(b, d);
-  if (fa || fleeceOnAt(b, d)) h += actRow('Vlies auflegen', (fa ? 'Frost bis ' + fa[1].toFixed(0).replace('-', '−') + ' °C in der Nacht zum ' + fmt(fa[0]) + ' erwartet. ' : 'Liegt gerade. ') + 'Vlies hält etwa 2,5 Grad ab und bleibt fünf Nächte liegen.' + ok('belegt'), 'fleece', fleeceOnAt(b, d) ? 'Liegt' : 'Auflegen', '#6f8aa0');
-  { const sa = stormAhead(b, d); if (sa || tieOnAt(b, d)) h += actRow('Anbinden', (sa ? 'Sturm am ' + fmt(sa) + ' angesagt. ' : 'Ist angebunden. ') + 'Mit Schnur an Stäben festgebunden, brechen Tomaten, Bohnen und Gurken viel seltener.' + ok('plausibel'), 'tie', tieOnAt(b, d) ? 'Angebunden' : 'Anbinden', '#6f8aa0', tieOnAt(b, d)); }
+  if (fa || fleeceOnAt(b, d)) h += actRow('Vlies auflegen', (fa ? 'Frost bis ' + fa[1].toFixed(0).replace('-', '−') + ' °C in der Nacht zum ' + fmt(fa[0]) + ' erwartet. ' : 'Liegt gerade. ') + 'Vlies hält etwa 2,5 Grad ab und bleibt fünf Nächte liegen.' + ok('belegt'), 'fleece', fleeceOnAt(b, d) ? 'Liegt' : 'Auflegen', UIC.vlies);
+  { const sa = stormAhead(b, d); if (sa || tieOnAt(b, d)) h += actRow('Anbinden', (sa ? 'Sturm am ' + fmt(sa) + ' angesagt. ' : 'Ist angebunden. ') + 'Mit Schnur an Stäben festgebunden, brechen Tomaten, Bohnen und Gurken viel seltener.' + ok('plausibel'), 'tie', tieOnAt(b, d) ? 'Angebunden' : 'Anbinden', UIC.vlies, tieOnAt(b, d)); }
   h += actRow('Kompost geben', 'etwa 3 l/m² (' + Math.round(3 * b.w * b.d) + ' l vom Haufen, dort ' + (SIM.heap ? Math.round(SIM.heap.mat[dI(d)]) : 0) + ' l reif), in zwei Monaten werden rund 60 kg N/ha pflanzenverfügbar.', 'comp', hasAct('comp', b.id, d) ? 'Kompost liegt' : heapLeft(d) < compNeed(b) ? 'Haufen ist leer' : 'Düngen', null, hasAct('comp', b.id, d));
-  h += actRow('Gießen', '10 l/m², für dieses Beet ' + lit + ' l. ' + (hoseTap() ? 'Der Schlauch hängt am Wasserhahn: Leitungswasser.' : 'Erst aus der Regentonne, dann Leitungswasser.'), 'water', hasAct('water', b.id, d) ? 'Gegossen' : 'Gießen', '#3f7fae', hasAct('water', b.id, d));
+  h += actRow('Gießen', '10 l/m², für dieses Beet ' + lit + ' l. ' + (hoseTap() ? 'Der Schlauch hängt am Wasserhahn: Leitungswasser.' : 'Erst aus der Regentonne, dann Leitungswasser.'), 'water', hasAct('water', b.id, d) ? 'Gegossen' : 'Gießen', UIC.wasser, hasAct('water', b.id, d));
   if (hasT) h += actRow('Regendach über den Tomaten', 'hält die Blätter trocken, Krautfäule bricht viel seltener aus.' + ok('belegt'), 'roof', b.roof ? 'Dach steht' : 'Aufstellen', null, b.roof);
-  if (sick) h += actRow('Kranke Blätter abzupfen', 'bremst die Ausbreitung der Krautfäule, heilt aber nicht.' + ok('plausibel'), 'leaf', 'Abzupfen', '#8a6a3c');
+  if (sick) h += actRow('Kranke Blätter abzupfen', 'bremst die Ausbreitung der Krautfäule, heilt aber nicht.' + ok('plausibel'), 'leaf', 'Abzupfen', UIC.erde);
   h += actRow('Schneckenkragen', 'Ringe aus Kunststoff um Jungpflanzen, schützen etwa vier Fünftel.' + ok('plausibel'), 'collar', b.collar ? 'Liegen' : 'Setzen', null, b.collar);
-  if (b._ap && b._ap[dI(d)] > 0.2) h += actRow('Blattläuse abspritzen', 'mit scharfem Wasserstrahl, wirft rund zwei Drittel ab. Marienkäfer ' + (b._ld[dI(d)] > 0.2 ? 'sind schon da und fressen mit.' : 'kommen erst, wenn genug Läuse da sind.') + ok('plausibel'), 'spray', 'Abspritzen', '#3f7fae');
-  { const poo = catPoops(d).filter((e) => e.b === b.id); if (poo.length) h += actRow('Katzenhaufen entfernen', 'Die Nachbarskatze hat am ' + fmt(poo[0].d) + ' hier gescharrt. Mit der Schaufel weg, nicht auf den Kompost.' + ok('plausibel'), 'poop', 'Wegräumen', '#8a6a3c'); }
+  if (b._ap && b._ap[dI(d)] > 0.2) h += actRow('Blattläuse abspritzen', 'mit scharfem Wasserstrahl, wirft rund zwei Drittel ab. Marienkäfer ' + (b._ld[dI(d)] > 0.2 ? 'sind schon da und fressen mit.' : 'kommen erst, wenn genug Läuse da sind.') + ok('plausibel'), 'spray', 'Abspritzen', UIC.wasser);
+  { const poo = catPoops(d).filter((e) => e.b === b.id); if (poo.length) h += actRow('Katzenhaufen entfernen', 'Die Nachbarskatze hat am ' + fmt(poo[0].d) + ' hier gescharrt. Mit der Schaufel weg, nicht auf den Kompost.' + ok('plausibel'), 'poop', 'Wegräumen', UIC.erde); }
   if (b.twigs || (SIM.cat && SIM.cat.some((e) => e.b === b.id && e.d <= d)) || b.cells.some((c) => { const p = phaseOf(c, d); return p && SOWN[p.k] && d - p.a < CATSEED; })) h += actRow('Zweige stecken', 'Zweige oder Stöckchen zwischen den Reihen: Katzen scharren nicht gern zwischen ihnen.' + ok('plausibel'), 'twigs', b.twigs ? 'Stecken drin' : 'Stecken', null, b.twigs);
   if (b.net || b.cells.some((c) => c.plan.some((p) => BIRDL[p.k]))) h += actRow('Vogelnetz', 'Ein Netz über den Erdbeeren hält ' + rolePl('beere') + ' ab; sonst holen sie etwa ein Viertel der reifen Früchte.' + ok('plausibel'), 'net', b.net ? 'Liegt' : 'Auflegen', null, b.net);
-  if (SIM.sp[dI(d)] > 1.2) h += actRow('Schnecken absammeln', 'abends nach Regen, wirkt ein paar Tage.', 'slug', 'Sammeln', '#76806f');
+  if (SIM.sp[dI(d)] > 1.2) h += actRow('Schnecken absammeln', 'abends nach Regen, wirkt ein paar Tage.', 'slug', 'Sammeln', UIC.schnecke);
   const mean = b.cells.reduce((s2, c) => s2 + nAt(c, d), 0) / b.cells.length;
   if (d >= seas('auswaschVon') && mean > 6) h += '<div class="note">Im Beet stecken noch ' + Math.round(mean * 10) + ' kg N/ha. Über den Winter wäscht Regen auf nacktem Boden einen großen Teil aus. Gründüngung oder Wintergemüse hält ihn fest.' + ok('belegt') + '</div>';
   if (lst.length) h += '<div class="plan">Eingetragen: ' + lst.map((e) => '<span>' + nm[e.t] + ' ' + fmt(e.d) + '<button data-act="unact" data-t="' + e.t + '" data-d="' + e.d + '" aria-label="' + nm[e.t] + ' am ' + fmt(e.d) + ' entfernen">×</button></span>').join('') + '</div>';

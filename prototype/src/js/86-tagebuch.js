@@ -58,7 +58,7 @@ const printPlan = () => {
   const y = st.year; let h = '<h1>' + esc(GARD.name || 'Unser Garten') + ' · Pflanzplan ' + y + '</h1><p>' + locNow().n + ' · ' + BEDS.length + ' Beete · ' + AREA.toFixed(1).replace('.', ',') + ' m² · Raster 30 cm</p>';
   BEDS.forEach((b) => {
     h += '<h2>' + esc(b.name) + ' <small>' + m1(b.w) + ' × ' + m1(b.d) + ' m, ' + SOIL[b.type].lbl + '</small></h2><table class="pg">';
-    for (let j = 0; j < b.nz; j++) { h += '<tr>'; for (let i = 0; i < b.nx; i++) { const c = b.cells[j * b.nx + i]; h += '<td style="background:' + (c.plan.length ? COL[mainK(c)] || '#ccc' : '#eee') + '">' + c.plan.map((p) => nmK(p.k).slice(0, 4)).join(' › ') + '</td>'; } h += '</tr>'; }
+    for (let j = 0; j < b.nz; j++) { h += '<tr>'; for (let i = 0; i < b.nx; i++) { const c = b.cells[j * b.nx + i]; h += '<td style="background:' + (c.plan.length ? COL[mainK(c)] || UIC.tagebuchGrau : UIC.tagebuchLeer) + '">' + c.plan.map((p) => nmK(p.k).slice(0, 4)).join(' › ') + '</td>'; } h += '</tr>'; }
     h += '</table>'; if (!b.cells.some((c) => c.plan.length)) { h += '<p>Noch nichts geplant.</p>'; return; }
     h += '<table class="pl"><tr><th>Kultur</th><th>Felder</th><th>Säen/Pflanzen</th><th>Ernte</th><th>Erwartet</th></tr>';
     const g = {}; b.cells.forEach((c) => c.plan.forEach((p, pi) => { const id = p.k + p.a; (g[id] = g[id] || { p, n: 0, kg: 0 }).n++; g[id].kg += (YLD[p.k] || 0) * c.yf[pi]; }));

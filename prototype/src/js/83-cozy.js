@@ -1,10 +1,10 @@
 // ---------- Cozy-Modus: Panel, Stimmungen, Aufgaben, Ernten, Samentüten ----------
 // Alles hier ist Darstellung. Wirkungen auf das Modell laufen über CMD, genau wie im Planungsmodus.
 const MOODS = {
-  ok: ['zufrieden', '#5a9a4e'], dry: ['durstig', '#3f7fae'], hungry: ['hungrig', '#c99a27'], sick: ['krank', '#8a6a3c'],
-  tight: ['zu eng', '#a3887a'], aphid: ['Läuse', '#6f8a2e'], ripe: ['erntereif', '#d9773a'], young: ['wächst an', '#7fae6a'], hurt: ['Schnecken', '#9a7a5a'], pee: ['markiert', '#b48a4e'],
-  heal: ['erholt sich', '#a3907a'], cared: ['gut versorgt', '#3f9a6a'], free: ['frei', '#a89a7a'], cold: ['friert', '#6f8aa0'],
-  bloom: ['blüht', '#d77f9f'], heavy: ['trägt schwer', '#c0603a'], dense: ['zu dicht', '#6d7f3c'], rest: ['ruht', '#8f9aa6']
+  ok: ['zufrieden', UIC.stimmungOk], dry: ['durstig', UIC.wasser], hungry: ['hungrig', UIC.stimmungHunger], sick: ['krank', UIC.erde],
+  tight: ['zu eng', UIC.stimmungEng], aphid: ['Läuse', UIC.stimmungLaus], ripe: ['erntereif', UIC.stimmungReif], young: ['wächst an', UIC.stimmungJung], hurt: ['Schnecken', UIC.stimmungSchnecke], pee: ['markiert', UIC.stimmungMarkiert],
+  heal: ['erholt sich', UIC.stimmungErholt], cared: ['gut versorgt', UIC.stimmungGepflegt], free: ['frei', UIC.stimmungFrei], cold: ['friert', UIC.vlies],
+  bloom: ['blüht', UIC.stimmungBluete], heavy: ['trägt schwer', UIC.stimmungSchwer], dense: ['zu dicht', UIC.stimmungDicht], rest: ['ruht', UIC.stimmungRuht]
 };
 // was hilft: kurze Hinweise; traurig schaut nur, wem man gerade helfen kann
 const TIP = { dry: 'Gießen hilft.', hungry: 'Kompost hilft.', sick: 'Kranke Blätter abzupfen.', aphid: 'Läuse abspritzen.', cold: 'Vlies auflegen.', hurt: 'Schnecken absammeln.', pee: 'Gleich mit der Gießkanne abspülen.', ripe: 'Ernten!', tight: 'Nächstes Mal mit mehr Abstand pflanzen.', heal: 'Erholt sich von allein.', young: 'Wächst gerade an.', cared: 'Das tut gut.' };
@@ -40,14 +40,14 @@ const moodOf = (c, d) => {
 // flaches Gesicht mit kleinem Zeichen, passend zu den Pflanzenbildern
 const moodSVG = (k, s) => {
   const [t, col] = MOODS[k] || MOODS.ok, sad = ['dry', 'hungry', 'sick', 'cold', 'aphid', 'hurt', 'pee'].includes(k), flat = ['tight', 'free', 'heal', 'heavy', 'dense', 'rest'].includes(k);
-  const mouth = sad ? '<path d="M8.5 16.2q3.5-2.6 7 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>' : flat ? '<path d="M8.8 15.4h6.4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>' : '<path d="M8.3 14.2q3.7 3.4 7.4 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
-  const glyph = { dry: '<path d="M20 1.5c1.6 2.2 2.6 3.6 2.6 5a2.6 2.6 0 0 1-5.2 0c0-1.4 1-2.8 2.6-5z" fill="#3f7fae" stroke="#fff" stroke-width="1"/>', hungry: '<path d="M17.5 7.5c0-3.5 2.4-5.6 5.5-5.6 0 3.2-2.3 5.6-5.5 5.6z" fill="#d9b23a" stroke="#fff" stroke-width="1"/>', sick: '<circle cx="20" cy="4.5" r="3.2" fill="#6b4a2a" stroke="#fff" stroke-width="1"/>', aphid: '<ellipse cx="20" cy="4.6" rx="3.3" ry="2.6" fill="#8fbf3a" stroke="#fff" stroke-width="1"/>', tight: '<path d="M16.5 4.5h7M16.5 4.5l2-2M16.5 4.5l2 2M23.5 4.5l-2-2M23.5 4.5l-2 2" stroke="#a3887a" stroke-width="1.6" stroke-linecap="round"/>', pee: '<path d="M20 1.5c1.6 2.2 2.6 3.6 2.6 5a2.6 2.6 0 0 1-5.2 0c0-1.4 1-2.8 2.6-5z" fill="#d9b23a" stroke="#fff" stroke-width="1"/>', hurt: '<path d="M17 2.5a3.6 3.6 0 1 0 6 3.8 2.2 2.2 0 1 1-2.6-3.2" fill="#c8ad74" stroke="#fff" stroke-width="1"/>', heal: '<rect x="16.6" y="2.6" width="7" height="3.6" rx="1.8" fill="#e8d4b0" stroke="#fff" stroke-width="1" transform="rotate(-30 20 4.4)"/>', ripe: '<circle cx="20" cy="4.5" r="3.4" fill="#e0603f" stroke="#fff" stroke-width="1"/>', cold: '<path d="M20 1v7M17 2.8l6 3.4M23 2.8l-6 3.4" stroke="#6f8aa0" stroke-width="1.5" stroke-linecap="round"/>', young: '<path d="M20 8V4.5M20 5.5c-1.8 0-2.8-1-2.8-2.6 1.8 0 2.8 1 2.8 2.6zM20 4.8c1.6 0 2.6-.9 2.6-2.4-1.6 0-2.6.9-2.6 2.4z" stroke="#5a9a4e" stroke-width="1.2" fill="#7fae6a"/>', cared: '<path d="M20 8.2l-2.9-2.8a1.8 1.8 0 0 1 2.9-2.2 1.8 1.8 0 0 1 2.9 2.2z" fill="#e0603f" stroke="#fff" stroke-width="1"/>' }[k] || '';
-  return '<svg class="mood" width="' + s + '" height="' + s + '" viewBox="0 0 24 24" role="img" aria-label="' + t + '"><circle cx="12" cy="13" r="9.5" fill="' + col + '"/><circle cx="9" cy="11.3" r="1.25" fill="#fff"/><circle cx="15" cy="11.3" r="1.25" fill="#fff"/>' + mouth + glyph + '</svg>';
+  const mouth = sad ? '<path d="M8.5 16.2q3.5-2.6 7 0" stroke="' + UIC.weiss + '" stroke-width="1.8" fill="none" stroke-linecap="round"/>' : flat ? '<path d="M8.8 15.4h6.4" stroke="' + UIC.weiss + '" stroke-width="1.8" stroke-linecap="round"/>' : '<path d="M8.3 14.2q3.7 3.4 7.4 0" stroke="' + UIC.weiss + '" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
+  const glyph = { dry: '<path d="M20 1.5c1.6 2.2 2.6 3.6 2.6 5a2.6 2.6 0 0 1-5.2 0c0-1.4 1-2.8 2.6-5z" fill="' + UIC.wasser + '" stroke="' + UIC.weiss + '" stroke-width="1"/>', hungry: '<path d="M17.5 7.5c0-3.5 2.4-5.6 5.5-5.6 0 3.2-2.3 5.6-5.5 5.6z" fill="' + UIC.symbolGold + '" stroke="' + UIC.weiss + '" stroke-width="1"/>', sick: '<circle cx="20" cy="4.5" r="3.2" fill="' + UIC.symbolKrank + '" stroke="' + UIC.weiss + '" stroke-width="1"/>', aphid: '<ellipse cx="20" cy="4.6" rx="3.3" ry="2.6" fill="' + UIC.symbolLaus + '" stroke="' + UIC.weiss + '" stroke-width="1"/>', tight: '<path d="M16.5 4.5h7M16.5 4.5l2-2M16.5 4.5l2 2M23.5 4.5l-2-2M23.5 4.5l-2 2" stroke="' + UIC.stimmungEng + '" stroke-width="1.6" stroke-linecap="round"/>', pee: '<path d="M20 1.5c1.6 2.2 2.6 3.6 2.6 5a2.6 2.6 0 0 1-5.2 0c0-1.4 1-2.8 2.6-5z" fill="' + UIC.symbolGold + '" stroke="' + UIC.weiss + '" stroke-width="1"/>', hurt: '<path d="M17 2.5a3.6 3.6 0 1 0 6 3.8 2.2 2.2 0 1 1-2.6-3.2" fill="' + UIC.symbolSchnecke + '" stroke="' + UIC.weiss + '" stroke-width="1"/>', heal: '<rect x="16.6" y="2.6" width="7" height="3.6" rx="1.8" fill="' + UIC.symbolPflaster + '" stroke="' + UIC.weiss + '" stroke-width="1" transform="rotate(-30 20 4.4)"/>', ripe: '<circle cx="20" cy="4.5" r="3.4" fill="' + UIC.akzent + '" stroke="' + UIC.weiss + '" stroke-width="1"/>', cold: '<path d="M20 1v7M17 2.8l6 3.4M23 2.8l-6 3.4" stroke="' + UIC.vlies + '" stroke-width="1.5" stroke-linecap="round"/>', young: '<path d="M20 8V4.5M20 5.5c-1.8 0-2.8-1-2.8-2.6 1.8 0 2.8 1 2.8 2.6zM20 4.8c1.6 0 2.6-.9 2.6-2.4-1.6 0-2.6.9-2.6 2.4z" stroke="' + UIC.stimmungOk + '" stroke-width="1.2" fill="' + UIC.stimmungJung + '"/>', cared: '<path d="M20 8.2l-2.9-2.8a1.8 1.8 0 0 1 2.9-2.2 1.8 1.8 0 0 1 2.9 2.2z" fill="' + UIC.akzent + '" stroke="' + UIC.weiss + '" stroke-width="1"/>' }[k] || '';
+  return '<svg class="mood" width="' + s + '" height="' + s + '" viewBox="0 0 24 24" role="img" aria-label="' + t + '"><circle cx="12" cy="13" r="9.5" fill="' + col + '"/><circle cx="9" cy="11.3" r="1.25" fill="' + UIC.weiss + '"/><circle cx="15" cy="11.3" r="1.25" fill="' + UIC.weiss + '"/>' + mouth + glyph + '</svg>';
 };
 // Sterne statt Prozent: dieselbe Ertragsvorschau (evalPlan) wie im Planungsmodus
 const starsN = (yf) => (yf == null ? -1 : yf >= 0.75 ? 3 : yf >= 0.5 ? 2 : yf > 0.15 ? 1 : 0);
-const starSVG = (n) => { if (n < 0) return ''; let s = '<span class="stars" role="img" aria-label="' + n + ' von 3 Sternen">'; for (let i = 0; i < 3; i++) s += '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 2.5l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8 6.2 20l1.4-6.4-4.9-4.4 6.5-.7z" fill="' + (i < n ? '#e8a83a' : 'none') + '" stroke="#d29529" stroke-width="1.6" stroke-linejoin="round"/></svg>'; return s + '</span>'; };
-const basketSVG = (col) => '<svg viewBox="0 0 32 28" width="30" height="26" aria-hidden="true"><circle cx="11" cy="9" r="4.5" fill="' + col + '"/><circle cx="18" cy="7.5" r="4.5" fill="' + col + '"/><circle cx="23" cy="10" r="4" fill="' + col + '" opacity=".85"/><path d="M3 11h26l-3 14H6z" fill="#c8964f"/><path d="M5 15h22M6 19h20M8 11l2 14M16 11v14M24 11l-2 14" stroke="#a5763a" stroke-width="1.2"/><path d="M8 11c0-7 16-7 16 0" stroke="#a5763a" stroke-width="1.8" fill="none"/></svg>';
+const starSVG = (n) => { if (n < 0) return ''; let s = '<span class="stars" role="img" aria-label="' + n + ' von 3 Sternen">'; for (let i = 0; i < 3; i++) s += '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 2.5l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8 6.2 20l1.4-6.4-4.9-4.4 6.5-.7z" fill="' + (i < n ? UIC.stern : 'none') + '" stroke="' + UIC.sternRand + '" stroke-width="1.6" stroke-linejoin="round"/></svg>'; return s + '</span>'; };
+const basketSVG = (col) => '<svg viewBox="0 0 32 28" width="30" height="26" aria-hidden="true"><circle cx="11" cy="9" r="4.5" fill="' + col + '"/><circle cx="18" cy="7.5" r="4.5" fill="' + col + '"/><circle cx="23" cy="10" r="4" fill="' + col + '" opacity=".85"/><path d="M3 11h26l-3 14H6z" fill="' + UIC.korbBraun + '"/><path d="M5 15h22M6 19h20M8 11l2 14M16 11v14M24 11l-2 14" stroke="' + UIC.korbHenkel + '" stroke-width="1.2"/><path d="M8 11c0-7 16-7 16 0" stroke="' + UIC.korbHenkel + '" stroke-width="1.8" fill="none"/></svg>';
 let czPick = false, czAll = false;
 const czStage = (c, d) => { const p = phaseOf(c, d), nx = c.plan.find((q) => q.a > d); return p ? stageText(c, d).replace(/ · BBCH.*$/, '') : nx ? 'bald: ' + nmK(nx.k) + ' ab ' + fmt(nx.a) : 'wartet auf Samen'; };
 const listK = (ks) => (ks.length < 2 ? ks.join('') : ks.slice(0, -1).join(', ') + ' und ' + ks[ks.length - 1]);
@@ -112,7 +112,7 @@ const czGarden = (d) => {
     : '<div class="czCalm">' + moodSVG('ok', 34) + '<p>Alles in Ordnung. Genieß den Tag im Garten.</p></div>';
   h += winterCard(d);
   h += wishCard(d) + mowCard() + wishLine();
-  if (d >= seas('jahrAbschlussCozyVon')) h += '<div class="czCard year"><span class="czIco">' + basketSVG('#e0603f') + '</span><p>Das Gartenjahr geht zu Ende.<small>Bilanz ziehen und ins neue Jahr starten</small></p><button class="czGo" data-act="czYear">Jahr abschließen</button></div>';
+  if (d >= seas('jahrAbschlussCozyVon')) h += '<div class="czCard year"><span class="czIco">' + basketSVG(UIC.akzent) + '</span><p>Das Gartenjahr geht zu Ende.<small>Bilanz ziehen und ins neue Jahr starten</small></p><button class="czGo" data-act="czYear">Jahr abschließen</button></div>';
   const bedsH = '<h3>Beete</h3><div class="czBeds">' + BEDS.map((b) => {
     const cnt = {}; b.cells.forEach((c) => { const k = moodOf(c, d).k; if (k !== 'free') cnt[k] = (cnt[k] || 0) + 1; });
     const ks = Object.keys(cnt).sort((x, y) => (x === 'ok') - (y === 'ok') || cnt[y] - cnt[x]).slice(0, 4);
@@ -121,7 +121,7 @@ const czGarden = (d) => {
   // Tutorial, erster Schritt: die Beete stehen oben, nicht unter den Aufgabenkarten
   if (st.tut != null && st.tut.i === 0) h = h.replace('<h3>Aufgaben heute</h3>', bedsH + '<h3>Aufgaben heute</h3>'); else h += bedsH;
   h += czStores(d);
-  if (!GARD.tank2 && dryDays(dI(d)) >= 10) h += '<div class="czCard"><span class="czIco"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><rect x="6" y="5" width="12" height="16" rx="3" fill="#3f6f7a"/><ellipse cx="12" cy="5.6" rx="6" ry="1.8" fill="#6f97a0"/><path d="M6 10.5h12M6 16h12" stroke="#2c5058" stroke-width="1.2"/></svg></span><p>Die Regentonne war ' + dryDays(dI(d)) + ' Tage leer.<small>Eine zweite Tonne daneben fängt doppelt so viel Regen auf</small></p><button class="czGo" data-act="tank2">Aufstellen</button></div>';
+  if (!GARD.tank2 && dryDays(dI(d)) >= 10) h += '<div class="czCard"><span class="czIco"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><rect x="6" y="5" width="12" height="16" rx="3" fill="' + UIC.tonneIcon + '"/><ellipse cx="12" cy="5.6" rx="6" ry="1.8" fill="' + UIC.tonneIconHell + '"/><path d="M6 10.5h12M6 16h12" stroke="' + UIC.tonneIconStrich + '" stroke-width="1.2"/></svg></span><p>Die Regentonne war ' + dryDays(dI(d)) + ' Tage leer.<small>Eine zweite Tonne daneben fängt doppelt so viel Regen auf</small></p><button class="czGo" data-act="tank2">Aufstellen</button></div>';
   h += czTreeCards(d) + czTreePlantCard(d);
   h += czPantry(d);
   h += czQuests();
@@ -135,7 +135,7 @@ const czPantry = (d) => {
   const ks = Object.keys(hk).filter((k) => hk[k] > 0.01).sort((a, b) => hk[b] - hk[a]);
   let h = '<h3>Vorratskorb</h3>';
   if (!ks.length) return h + '<div class="note">Noch leer. Reifes Gemüse sammelst du mit „Ernten“ ein.</div>';
-  return h + '<div class="czPantry">' + ks.map((k) => { const n = Math.max(1, Math.round(hk[k] / 2)); return '<div><span>' + basketSVG(COL[k] || '#8a9a6a') + (n > 1 ? '<em>×' + n + '</em>' : '') + '</span><b>' + nmK(k) + '</b>' + (st.lupe ? '<small>' + kg(hk[k]) + ' kg</small>' : '') + '</div>'; }).join('') + '</div>'
+  return h + '<div class="czPantry">' + ks.map((k) => { const n = Math.max(1, Math.round(hk[k] / 2)); return '<div><span>' + basketSVG(COL[k] || UIC.kulturStandard) + (n > 1 ? '<em>×' + n + '</em>' : '') + '</span><b>' + nmK(k) + '</b>' + (st.lupe ? '<small>' + kg(hk[k]) + ' kg</small>' : '') + '</div>'; }).join('') + '</div>'
     + (st.lupe ? '<div class="note">Selbst geerntet: ' + kg(pickedKg()) + ' kg. Der Garten hat bis heute ' + kg(Object.values(harvestByK(cells, NSTART, d)).reduce((s, v) => s + v, 0)) + ' kg getragen.</div>' : '');
 };
 const czBed = (c, d) => {
@@ -147,31 +147,31 @@ const czBed = (c, d) => {
   h += '<div class="czPlant">' + moodSVG(m.k, 54) + '<div><b>' + (p ? nmK(p.k) : c.mulch ? 'Freies Feld mit Mulch' : 'Freies Feld') + '</b>' + (p ? '<span class="czMood" style="color:' + MOODS[m.k][1] + '">' + MOODS[m.k][0] + '</span>' : '') + (p && YLD[p.k] ? starSVG(starsN(c.yf[pi])) : '') + '<span class="czSt">' + esc(czStage(c, d)) + '</span>' + (TIP[m.k] ? '<span class="czTip">' + TIP[m.k] + '</span>' : '') + (st.lupe ? '<small>' + esc(m.why) + '</small>' : '') + '</div></div>';
   // Ernten zuerst, wenn etwas reif ist
   const ripe = ripeIn(b, fd);
-  if (ripe.length) h += '<div class="czRow"><button class="czBig pickb" data-act="czHarvest">' + basketSVG('#fff') + 'Ernten: ' + listK(ripe.map(([k]) => nmK(k))) + '</button></div>';
+  if (ripe.length) h += '<div class="czRow"><button class="czBig pickb" data-act="czHarvest">' + basketSVG(UIC.weiss) + 'Ernten: ' + listK(ripe.map(([k]) => nmK(k))) + '</button></div>';
   // Pflege: große Knöpfe, nur was gerade passt; was gebraucht wird, ist hervorgehoben
   const need = new Set(b.cells.map((q) => MOODACT[moodOf(q, d).k]).filter(Boolean).concat(czTasks(fd).filter((t) => t.b === b.n).map((t) => t.act)));
   const btn = (act, t, col, on, dis, sub) => '<button class="czAct' + (need.has(act) && !on ? ' need' : '') + '" data-act="czAct" data-t="' + act + '"' + (on ? ' aria-pressed="true"' : '') + (dis ? ' disabled' : '') + ' style="--c:' + col + '">' + t + (sub ? '<small>' + sub + '</small>' : '') + '</button>';
   const grow = b.cells.some((q) => phaseOf(q, d)), hasT = b.cells.some((q) => phaseOf(q, d) && phaseOf(q, d).k === 'T'), sick = b.cells.some((q) => q.hs[dd] > 0.02 && phaseOf(q, d));
   const watered = hasAct('water', b.id, fd), comp = hasAct('comp', b.id, fd), hl = heapLeft(d), cn = compNeed(b);
   let acts = '';
-  if (grow) acts += btn('water', watered ? 'Gegossen' : 'Gießen', '#3f7fae', watered, false, watered ? '' : SIM.tank[dd] > 10 && !hoseTap() ? 'aus der Regentonne' : 'Leitungswasser');
-  acts += btn('comp', comp ? 'Kompost liegt' : 'Düngen', '#8a6a3c', comp, !comp && hl < cn, comp ? '' : hl < cn ? 'Haufen ist leer' : Math.floor(hl / cn) >= 6 ? 'aus dem Haufen' : 'reicht noch für ' + Math.floor(hl / cn) + '×');
-  if (stormAhead(b, d) || tieOnAt(b, d)) acts += btn('tie', tieOnAt(b, d) ? 'Angebunden' : 'Anbinden', '#6f8aa0', tieOnAt(b, d));
-  if (frostAhead(b, d) || fleeceOnAt(b, d)) acts += btn('fleece', fleeceOnAt(b, d) ? 'Vlies liegt' : 'Vlies auflegen', '#6f8aa0', fleeceOnAt(b, d));
-  if (sick) acts += btn('leaf', 'Blätter abzupfen', '#8a6a3c');
-  if (b._ap && b._ap[dd] > 0.2) acts += btn('spray', 'Läuse abspritzen', '#3f7fae');
-  if (catPoops(fd).some((e) => e.b === b.id)) acts += btn('poop', 'Haufen wegräumen', '#8a6a3c');
+  if (grow) acts += btn('water', watered ? 'Gegossen' : 'Gießen', UIC.wasser, watered, false, watered ? '' : SIM.tank[dd] > 10 && !hoseTap() ? 'aus der Regentonne' : 'Leitungswasser');
+  acts += btn('comp', comp ? 'Kompost liegt' : 'Düngen', UIC.erde, comp, !comp && hl < cn, comp ? '' : hl < cn ? 'Haufen ist leer' : Math.floor(hl / cn) >= 6 ? 'aus dem Haufen' : 'reicht noch für ' + Math.floor(hl / cn) + '×');
+  if (stormAhead(b, d) || tieOnAt(b, d)) acts += btn('tie', tieOnAt(b, d) ? 'Angebunden' : 'Anbinden', UIC.vlies, tieOnAt(b, d));
+  if (frostAhead(b, d) || fleeceOnAt(b, d)) acts += btn('fleece', fleeceOnAt(b, d) ? 'Vlies liegt' : 'Vlies auflegen', UIC.vlies, fleeceOnAt(b, d));
+  if (sick) acts += btn('leaf', 'Blätter abzupfen', UIC.erde);
+  if (b._ap && b._ap[dd] > 0.2) acts += btn('spray', 'Läuse abspritzen', UIC.wasser);
+  if (catPoops(fd).some((e) => e.b === b.id)) acts += btn('poop', 'Haufen wegräumen', UIC.erde);
   { const catHere = SIM.cat && SIM.cat.some((e) => e.b === b.id && e.d <= fd && fd - e.d < 30), seed = b.cells.some((q) => { const pp = phaseOf(q, d); return pp && SOWN[pp.k] && fd - pp.a < CATSEED; });
-    if (b.twigs || catHere || seed) { if (catHere && !b.twigs) need.add('twigs'); acts += btn('twigs', 'Zweige stecken', '#8a7a4e', b.twigs, false, b.twigs ? '' : 'gegen die Katze'); } }
-  if (b.net || b.cells.some((q) => q.plan.some((pp) => BIRDL[pp.k] && fd >= pp.m - 30 && fd <= endOf(pp)))) acts += btn('net', b.net ? 'Netz liegt' : 'Vogelnetz', '#4f6a5a', b.net, false, b.net ? '' : 'gegen Amseln');
-  if (SIM.sp[dd] > 1.2) acts += btn('slug', 'Schnecken sammeln', '#76806f');
-  if (hasT) acts += btn('roof', b.roof ? 'Dach steht' : 'Regendach', '#5a6f7a', b.roof);
-  if (p && p.k === 'T' && c.look && c.look.mask && c.look.mask.some((x) => x > 0)) acts += btn('cut', 'Ausgeizen', '#2f7d57');
+    if (b.twigs || catHere || seed) { if (catHere && !b.twigs) need.add('twigs'); acts += btn('twigs', 'Zweige stecken', UIC.zweige, b.twigs, false, b.twigs ? '' : 'gegen die Katze'); } }
+  if (b.net || b.cells.some((q) => q.plan.some((pp) => BIRDL[pp.k] && fd >= pp.m - 30 && fd <= endOf(pp)))) acts += btn('net', b.net ? 'Netz liegt' : 'Vogelnetz', UIC.netz, b.net, false, b.net ? '' : 'gegen Amseln');
+  if (SIM.sp[dd] > 1.2) acts += btn('slug', 'Schnecken sammeln', UIC.schnecke);
+  if (hasT) acts += btn('roof', b.roof ? 'Dach steht' : 'Regendach', UIC.dach, b.roof);
+  if (p && p.k === 'T' && c.look && c.look.mask && c.look.mask.some((x) => x > 0)) acts += btn('cut', 'Ausgeizen', UIC.ertragMit);
   h += '<div class="czActs">' + acts + '</div>';
   // Säen und Pflanzen: Samentüten mit Sternen, Folgekulturen inklusive
   h += czSeeds(c, d);
   // alle Felder des Beets mit Stimmung
-  h += '<h3>Im Beet</h3><div class="czGrid" style="grid-template-columns:repeat(' + b.nx + ',minmax(0,1fr))">' + b.cells.map((q) => { const mm = moodOf(q, d), pp = phaseOf(q, d); return '<button class="czCell' + (q.k === c.k ? ' on' : '') + '" data-act="czSel" data-k="' + q.k + '" aria-label="' + (pp ? nmK(pp.k) : 'frei') + ', ' + MOODS[mm.k][0] + '" style="--c:' + (pp ? COL[pp.k] || '#9a8' : 'transparent') + '">' + (pp ? moodSVG(mm.k, 20) : '') + '</button>'; }).join('') + '</div>';
+  h += '<h3>Im Beet</h3><div class="czGrid" style="grid-template-columns:repeat(' + b.nx + ',minmax(0,1fr))">' + b.cells.map((q) => { const mm = moodOf(q, d), pp = phaseOf(q, d); return '<button class="czCell' + (q.k === c.k ? ' on' : '') + '" data-act="czSel" data-k="' + q.k + '" aria-label="' + (pp ? nmK(pp.k) : 'frei') + ', ' + MOODS[mm.k][0] + '" style="--c:' + (pp ? COL[pp.k] || UIC.kulturKurz : 'transparent') + '">' + (pp ? moodSVG(mm.k, 20) : '') + '</button>'; }).join('') + '</div>';
   return h;
 };
 // Frost in den nächsten Nächten: empfindliche Tüten warnen, robuste beruhigen
@@ -184,7 +184,7 @@ const pkFrost = (x) => {
 const czPacket = (x, e, act, extra) => {
   if (!e || e.late) return '';
   const ok = e.good.length && !e.bad.length && !e.rot, warn = e.bad.length || e.rot;
-  return '<button class="pk" data-act="' + act + '" data-ch="' + x + '" style="--c:' + (COL[x] || '#8a9a6a') + '"><i></i><b>' + nmK(x) + '</b>' + (YLD[x] ? starSVG(starsN(e.own)) : '<span class="pkN">' + (x === 'G' ? 'Gründüngung' : x === 'M' ? 'Blüten' : 'Beere') + '</span>') + (extra ? '<span class="pkN">' + extra + '</span>' : '') + (warn ? '<span class="pkB">' + (e.rot ? 'stand hier zuletzt' : 'mag ' + e.bad[0][0] + ' nicht') + '</span>' : ok ? '<span class="pkG">mag die Nachbarn</span>' : '') + (SPC[x] ? '<span class="pkN">braucht ' + SPC[x] + ' Felder</span>' : '') + pkFrost(x) + (rcpHint(x) ? '<span class="pkR">' + rcpHint(x) + '</span>' : '') + (st.lupe && e.own != null ? '<small>' + pct(e.own) + ' vom möglichen Ertrag</small>' : '') + '</button>';
+  return '<button class="pk" data-act="' + act + '" data-ch="' + x + '" style="--c:' + (COL[x] || UIC.kulturStandard) + '"><i></i><b>' + nmK(x) + '</b>' + (YLD[x] ? starSVG(starsN(e.own)) : '<span class="pkN">' + (x === 'G' ? 'Gründüngung' : x === 'M' ? 'Blüten' : 'Beere') + '</span>') + (extra ? '<span class="pkN">' + extra + '</span>' : '') + (warn ? '<span class="pkB">' + (e.rot ? 'stand hier zuletzt' : 'mag ' + e.bad[0][0] + ' nicht') + '</span>' : ok ? '<span class="pkG">mag die Nachbarn</span>' : '') + (SPC[x] ? '<span class="pkN">braucht ' + SPC[x] + ' Felder</span>' : '') + pkFrost(x) + (rcpHint(x) ? '<span class="pkR">' + rcpHint(x) + '</span>' : '') + (st.lupe && e.own != null ? '<small>' + pct(e.own) + ' vom möglichen Ertrag</small>' : '') + '</button>';
 };
 // Reihenfolge der Tüten: erst was gut passt und viel trägt, Warnungen zuletzt
 const pkScore = (x, e) => (e.bad.length || e.rot ? -2 : 0) + (e.own != null ? e.own * 3 : 1.2) + (e.good.length ? 0.4 : 0) - (SPC[x] ? 0.6 : 0);
@@ -221,7 +221,7 @@ const czPanel = (d) => (st.lvl === 'garden' ? (st.gedit ? czEdit() : czGarden(d)
 ACT.czLupe = () => { st.lupe = !st.lupe; renderPanel(); };
 const POSE = { net: 'kneel', cover: 'kneel', empty: 'kneel', mend: 'kneel', poop: 'kneel', twigs: 'kneel', nest: 'kneel', water: 'water', spray: 'water', comp: 'kneel', leaf: 'kneel', slug: 'kneel', fleece: 'kneel', tie: 'kneel', turn: 'kneel', roof: 'kneel', cut: 'kneel', plant: 'kneel', clear: 'kneel', harvest: 'basket', pile: 'kneel' };
 const LINE = lineSet('', ['net', 'cover', 'empty', 'mend', 'poop', 'twigs', 'nest', 'water', 'spray', 'comp', 'leaf', 'slug', 'fleece', 'tie', 'turn', 'roof', 'cut', 'plant', 'clear', 'pile']);
-const heart = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 21l-8.2-8a5 5 0 0 1 8.2-6 5 5 0 0 1 8.2 6z" fill="#e0603f"/></svg>', drop = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 2.5c3.6 5 6 8.2 6 11.5a6 6 0 0 1-12 0c0-3.3 2.4-6.5 6-11.5z" fill="#3f7fae"/></svg>', sprout = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 22v-9" stroke="#4f8a3e" stroke-width="2.4" stroke-linecap="round"/><path d="M12 14c-5 0-7.5-2.6-7.5-7 4.8 0 7.5 2.6 7.5 7zM12 12c0-4.2 2.4-6.6 7-6.6 0 4.2-2.4 6.6-7 6.6z" fill="#7fae6a"/></svg>';
+const heart = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 21l-8.2-8a5 5 0 0 1 8.2-6 5 5 0 0 1 8.2 6z" fill="' + UIC.akzent + '"/></svg>', drop = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 2.5c3.6 5 6 8.2 6 11.5a6 6 0 0 1-12 0c0-3.3 2.4-6.5 6-11.5z" fill="' + UIC.wasser + '"/></svg>', sprout = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 22v-9" stroke="' + UIC.symbolStiel + '" stroke-width="2.4" stroke-linecap="round"/><path d="M12 14c-5 0-7.5-2.6-7.5-7 4.8 0 7.5 2.6 7.5 7zM12 12c0-4.2 2.4-6.6 7-6.6 0 4.2-2.4 6.6-7 6.6z" fill="' + UIC.stimmungJung + '"/></svg>';
 const FX = { net: heart, cover: heart, empty: heart, mend: heart, poop: heart, twigs: heart, nest: heart, water: drop, spray: drop, comp: heart, leaf: heart, slug: heart, fleece: heart, tie: heart, cut: heart, plant: sprout, pile: heart, turn: heart };
 const bedSpot = (b) => ({ x: b.x, z: b.z });
 const heapSpot = () => ({ x: GARD.heap.x, z: GARD.heap.z });
@@ -299,13 +299,13 @@ const czSkipDay = (d) => {
 const czTimeEl = $('#czTime'), czX = (d) => 6 + (d - 1) / 365 * 288;
 // Streifen nach den Jahreszeiten des Standorts; wird neu gezeichnet, wenn der Standort wechselt
 let czBandsFor = null;
-const czBands = () => { const S = SEAS(), B = [[1, S.winterEnde - 1, '#b9c7cf', 'Winter'], [S.winterEnde, S.fruehlingEnde - 1, '#a9cf8a', 'Frühling'], [S.fruehlingEnde, S.sommerEnde - 1, '#e3c65a', 'Sommer'], [S.sommerEnde, S.herbstEnde - 1, '#dc9a5a', 'Herbst'], [S.herbstEnde, 366, '#b9c7cf', '']]; czBandsFor = S;
+const czBands = () => { const S = SEAS(), B = [[1, S.winterEnde - 1, UIC.bandWinter, 'Winter'], [S.winterEnde, S.fruehlingEnde - 1, UIC.bandFruehling, 'Frühling'], [S.fruehlingEnde, S.sommerEnde - 1, UIC.bandSommer, 'Sommer'], [S.sommerEnde, S.herbstEnde - 1, UIC.bandHerbst, 'Herbst'], [S.herbstEnde, 366, UIC.bandWinter, '']]; czBandsFor = S;
   return B.map(([a, b, col]) => '<rect x="' + czX(a).toFixed(1) + '" y="22" width="' + (czX(b) - czX(a) + 0.6).toFixed(1) + '" height="14" fill="' + col + '"/>').join('')
     + B.slice(0, 4).map(([a, b, , t]) => '<text x="' + czX((a + b) / 2).toFixed(1) + '" y="16" text-anchor="middle" font-size="10" font-weight="800" fill="currentColor" opacity=".6">' + t + '</text>').join(''); };
 czTimeEl.innerHTML = '<svg id="czBar" viewBox="0 0 300 54" role="slider" aria-label="Jahreszeiten: Tag wählen" aria-valuemin="1" aria-valuemax="365" tabindex="0">'
   + '<g id="czBands">' + czBands() + '</g>'
   + MON.map((t, i) => '<text x="' + czX(fromM(i + 0.5)).toFixed(1) + '" y="49" text-anchor="middle" font-size="8" font-weight="700" fill="currentColor" opacity=".45">' + t[0] + '</text>').join('')
-  + '<rect x="6" y="22" width="288" height="14" rx="7" fill="none" stroke="currentColor" stroke-opacity=".15"/><g id="czMark"><circle r="10" cy="29" fill="#fff" stroke="#e0603f" stroke-width="3"/><circle r="3.5" cy="29" fill="#e0603f"/></g></svg>';
+  + '<rect x="6" y="22" width="288" height="14" rx="7" fill="none" stroke="currentColor" stroke-opacity=".15"/><g id="czMark"><circle r="10" cy="29" fill="' + UIC.weiss + '" stroke="' + UIC.akzent + '" stroke-width="3"/><circle r="3.5" cy="29" fill="' + UIC.akzent + '"/></g></svg>';
 const czTempoMark = () => document.querySelectorAll('.tempo button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.skip ? !!czSkip : !czSkip && +x.dataset.s === st.speed));
 // Zeit für einen Dialog anhalten (Samentüten, Gießfrage, Jahresbilanz): Ist man fertig, läuft sie im Tempo von vorher weiter.
 // Wer selbst ein Tempo wählt, hebt das Anhalten auf.
@@ -401,7 +401,7 @@ const chrEdit = (first) => {
     const cv = $('#chrPrev'); if (!cv || !dlg.open) return;
     const cw = dressFor(ch, wx, wx === 'regen'); // Wetter zum Anprobieren
     const g = cv.getContext('2d'); g.clearRect(0, 0, cv.width, cv.height); g.save(); g.scale(2, 2);
-    g.fillStyle = '#b9d69c'; g.beginPath(); g.ellipse(CW / 2, 231, 70, 11, 0, 0, 7); g.fill();
+    g.fillStyle = UIC.vorschauBoden; g.beginPath(); g.ellipse(CW / 2, 231, 70, 11, 0, 0, 7); g.fill();
     const blink = !REDUCE && t % 3400 < 150, br = REDUCE ? 0 : Math.floor(t / 800) % 2;
     if (view === 'walk') drawChr(g, cw, 'walk', REDUCE ? 1 : Math.floor(t / 130) % 4, false);
     else if (view === 'water') drawChr(g, cw, 'water', 0, false, blink);

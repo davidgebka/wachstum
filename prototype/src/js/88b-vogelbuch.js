@@ -35,7 +35,7 @@ const drawVb = (cv, k, seen) => {
   if (AIR[k]) { g.translate(0, 12); g.scale(cv.width / 56, cv.width / 56); drawAir(g, AIR[k], 0); }
   else { g.scale(cv.width / 48, cv.height / 40); drawBird(g, k, 'stand', 0); }
   g.restore();
-  if (!seen) { g.globalCompositeOperation = 'source-in'; g.fillStyle = '#a7ae9f'; g.fillRect(0, 0, cv.width, cv.height); g.globalCompositeOperation = 'source-over'; }
+  if (!seen) { g.globalCompositeOperation = 'source-in'; g.fillStyle = UIC.unbekannt; g.fillRect(0, 0, cv.width, cv.height); g.globalCompositeOperation = 'source-over'; }
 };
 const birdBook = () => {
   const y = st.year, list = REG.birds, seen = vbYear(y);

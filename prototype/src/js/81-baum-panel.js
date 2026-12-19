@@ -51,13 +51,13 @@ const budWord = (b) => (b >= 0.9 ? 'viele' : b >= 0.55 ? 'mittel' : b >= 0.25 ? 
 const treeSVG = (t, d, sel) => {
   const r = TSIM[t.id], G = groupsAt(t, d), ul = ulOf(t.art, t.ul), sp = OBST[t.art], q = Math.max(1, Math.min(366, Math.floor(d)));
   const lf = r ? r.leaf[q] : 0, H = Math.max(ul.H, crownOf(G, ul.stem).H) + 0.4, W = 300, Hp = 190, s = Math.min((Hp - 24) / H, (W - 40) / (2 * ul.R + 0.4), 70), X = (x) => W / 2 + x * s, Y = (y) => Hp - 10 - y * s;
-  const bloom = r && q >= r.bloom - 3 && q <= r.bloom + 7, crownC = bloom ? sp.blos : q > seas('laubHerbstVon') ? '#c98a3e' : '#6e9e58';
+  const bloom = r && q >= r.bloom - 3 && q <= r.bloom + 7, crownC = bloom ? sp.blos : q > seas('laubHerbstVon') ? UIC.kroneHerbst : UIC.kroneGruen;
   let h = '<svg class="treeSvg" viewBox="0 0 ' + W + ' ' + Hp + '" role="group" aria-label="Seitenansicht von Süden">';
-  h += '<rect x="0" y="' + (Hp - 10) + '" width="' + W + '" height="10" fill="#b9cf8e"/>';
+  h += '<rect x="0" y="' + (Hp - 10) + '" width="' + W + '" height="10" fill="' + UIC.wiese + '"/>';
   // Platz der Unterlage: so breit und hoch wird der Baum, wenn man ihn lässt
   h += '<rect x="' + X(-ul.R).toFixed(1) + '" y="' + Y(ul.H).toFixed(1) + '" width="' + (2 * ul.R * s).toFixed(1) + '" height="' + ((ul.H - ul.stem * 0.6) * s).toFixed(1) + '" rx="' + (ul.R * s * 0.6).toFixed(1) + '" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-dasharray="4 4"/>';
   const rT = Math.min(0.16, 0.035 + 0.009 * t.s.age);
-  h += '<rect x="' + X(-rT).toFixed(1) + '" y="' + Y(ul.stem).toFixed(1) + '" width="' + Math.max(3, 2 * rT * s).toFixed(1) + '" height="' + (ul.stem * s).toFixed(1) + '" fill="#8a6a4e"/>';
+  h += '<rect x="' + X(-rT).toFixed(1) + '" y="' + Y(ul.stem).toFixed(1) + '" width="' + Math.max(3, 2 * rT * s).toFixed(1) + '" height="' + (ul.stem * s).toFixed(1) + '" fill="' + UIC.stamm + '"/>';
   const order = G.map((g, i) => i).sort((a, b) => -Math.cos(G[a].az * Math.PI / 180) * Math.sin(G[a].a * Math.PI / 180) * G[a].L - -Math.cos(G[b].az * Math.PI / 180) * Math.sin(G[b].a * Math.PI / 180) * G[b].L);
   let fr = 0; const nF = r ? Math.min(40, r.grp.reduce((a, g) => a + (q >= r.bloom + 25 && q <= g.hw[1] ? g.n : 0), 0)) : 0;
   order.forEach((i) => {
@@ -67,8 +67,8 @@ const treeSVG = (t, d, sel) => {
     h += '<g class="tg' + (on ? ' on' : '') + '" data-act="tGrp" data-g="' + i + '" role="button" tabindex="0" aria-label="' + grpName(g, i) + (other ? ', Sorte ' + v.n : '') + '">';
     h += '<line x1="' + x0.toFixed(1) + '" y1="' + y0.toFixed(1) + '" x2="' + x1.toFixed(1) + '" y2="' + y1.toFixed(1) + '" stroke="transparent" stroke-width="22" stroke-linecap="round"/>';
     if (lf > 0.02 || bloom) [0.55, 0.98].forEach((f) => { const rr = (0.16 + 0.2 * Math.min(1.6, g.d)) * Math.min(1, 0.45 + g.L / 1.4) * s * (bloom ? 1 : 0.55 + 0.45 * lf); h += '<circle cx="' + (x0 + (x1 - x0) * f).toFixed(1) + '" cy="' + (y0 + (y1 - y0) * f).toFixed(1) + '" r="' + rr.toFixed(1) + '" fill="' + crownC + '" fill-opacity="' + (on ? 0.85 : 0.6) + '"/>'; });
-    h += '<line x1="' + x0.toFixed(1) + '" y1="' + y0.toFixed(1) + '" x2="' + x1.toFixed(1) + '" y2="' + y1.toFixed(1) + '" stroke="' + (on ? 'var(--acc,#e0603f)' : '#7a5b40') + '" stroke-width="' + (on ? 5 : i === 0 ? 4.5 : i === 4 ? 2.5 : 3.5) + '" stroke-linecap="round"/>';
-    for (let k = 0; k < Math.min(Math.round(g.ws), 5); k++) { const f = 0.3 + 0.13 * k, wx = x0 + (x1 - x0) * f, wy = y0 + (y1 - y0) * f; h += '<line x1="' + wx.toFixed(1) + '" y1="' + wy.toFixed(1) + '" x2="' + (wx + (k % 2 ? 2 : -2)).toFixed(1) + '" y2="' + (wy - 0.35 * s).toFixed(1) + '" stroke="#9c9a52" stroke-width="1.6"/>'; }
+    h += '<line x1="' + x0.toFixed(1) + '" y1="' + y0.toFixed(1) + '" x2="' + x1.toFixed(1) + '" y2="' + y1.toFixed(1) + '" stroke="' + (on ? 'var(--acc,' + UIC.akzent + ')' : UIC.astRuhe) + '" stroke-width="' + (on ? 5 : i === 0 ? 4.5 : i === 4 ? 2.5 : 3.5) + '" stroke-linecap="round"/>';
+    for (let k = 0; k < Math.min(Math.round(g.ws), 5); k++) { const f = 0.3 + 0.13 * k, wx = x0 + (x1 - x0) * f, wy = y0 + (y1 - y0) * f; h += '<line x1="' + wx.toFixed(1) + '" y1="' + wy.toFixed(1) + '" x2="' + (wx + (k % 2 ? 2 : -2)).toFixed(1) + '" y2="' + (wy - 0.35 * s).toFixed(1) + '" stroke="' + UIC.baumTrieb + '" stroke-width="1.6"/>'; }
     const share = r ? Math.round(nF * r.grp[i].sh) : 0;
     for (let k = 0; k < share && fr < nF; k++, fr++) { const f = 0.45 + 0.5 * ((k * 37) % 11) / 11, off = ((k * 53) % 9 - 4) * 1.6; h += '<circle cx="' + (x0 + (x1 - x0) * f + off).toFixed(1) + '" cy="' + (y0 + (y1 - y0) * f + 5 + (k % 3) * 2).toFixed(1) + '" r="' + (t.art === 'kirsche' ? 1.8 : 2.6) + '" fill="' + sp.col + '"/>'; }
     if (other) h += '<text x="' + x1.toFixed(1) + '" y="' + (y1 - 6).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="800" fill="currentColor">' + esc(v.n) + '</text>';
@@ -99,7 +99,7 @@ const cutPreview = (t, k, g, d) => {
   return h + '<div class="note">Vorschau mit demselben Modell und Wetter wie die Ernteprognose.' + ok('Modell') + '</div>';
 };
 const TACTN = { cut: 'Schnitt', thin: 'Ausgedünnt', waterT: 'Gegossen (100 l)', fleeceT: 'Vlies über der Blüte', band: 'Wellpappgürtel angelegt', fall: 'Fallobst gesammelt', rake: 'Laub gerecht', mumien: 'Fruchtmumien entfernt', graft: 'Veredelt', reiser: 'Edelreiser geschnitten', monilia: 'Monilia-Triebe geschnitten', disc: 'Baumscheibe freigehalten', mulchT: 'Baumscheibe gemulcht', netT: 'Vogelnetz über die Krone', leim: 'Leimring angelegt' };
-const TCARE = [['thin', 'Ausdünnen', '#c0603a'], ['waterT', 'Gießen, 100 l', '#3f7fae'], ['fleeceT', 'Vlies über die Blüte', '#6f8aa0'], ['band', 'Wellpappgürtel', '#a5763a'], ['fall', 'Fallobst sammeln', '#8a6a3c'], ['rake', 'Laub rechen', '#8a7a3c'], ['mumien', 'Fruchtmumien holen', '#6b4a2a'], ['monilia', 'Monilia-Triebe schneiden', '#8a6a3c'], ['disc', 'Baumscheibe freihalten', '#7a6a3c'], ['mulchT', 'Baumscheibe mulchen', '#9a7a3c'], ['netT', 'Netz gegen Stare', '#4f6a5a'], ['leim', 'Leimring gegen Ameisen', '#6a7a3a']];
+const TCARE = [['thin', 'Ausdünnen', UIC.stimmungSchwer], ['waterT', 'Gießen, 100 l', UIC.wasser], ['fleeceT', 'Vlies über die Blüte', UIC.vlies], ['band', 'Wellpappgürtel', UIC.wellpappe], ['fall', 'Fallobst sammeln', UIC.erde], ['rake', 'Laub rechen', UIC.laub], ['mumien', 'Fruchtmumien holen', UIC.mumien], ['monilia', 'Monilia-Triebe schneiden', UIC.erde], ['disc', 'Baumscheibe freihalten', UIC.scheibe], ['mulchT', 'Baumscheibe mulchen', UIC.mulch], ['netT', 'Netz gegen Stare', UIC.netz], ['leim', 'Leimring gegen Ameisen', UIC.leim]];
 const tactLine = (e, t) => TACTN[e.t] + (e.t === 'cut' ? ': ' + CUTK[e.k][0] + (e.g >= 0 && t ? ' (' + grpName(t.s.G[e.g] || {}, e.g) + ')' : '') : e.t === 'graft' ? ': ' + GRAFTM[e.k][0] + ' mit ‚' + sortOf(sortArt(e.v), e.v).n + '‘' + (t ? ' auf ' + grpName(t.s.G[e.g] || {}, e.g) : '') : e.t === 'reiser' ? ': ‚' + sortOf(sortArt(e.v), e.v).n + '‘' + (e.tr === 'boerse' ? ' von der Reiserbörse' : '') : '');
 // ---------- Planungsmodus ----------
 const renderTree = (t, d) => {
@@ -178,11 +178,11 @@ const projBox = (t) => {
   if (key !== tProjK) { tProjK = key; tProj = [treeProject(t, 10, false), treeProject(t, 10, true)]; }
   const [a, b] = tProj, W = 300, H = 120, mk = Math.max(1, ...a.map((x) => x.kg), ...b.map((x) => x.kg)), X = (i) => 26 + i * (W - 36) / 9, Y = (v) => 12 + (1 - v / mk) * (H - 34);
   const line = (p, col, dash) => '<polyline fill="none" stroke="' + col + '" stroke-width="2.4"' + (dash ? ' stroke-dasharray="5 4"' : '') + ' points="' + p.map((x, i) => X(i).toFixed(1) + ',' + Y(x.kg).toFixed(1)).join(' ') + '"/>';
-  let h = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="treeSvg" role="img" aria-label="Ertrag der nächsten zehn Jahre">' + line(a, '#b0546e', true) + line(b, '#2f7d57');
+  let h = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="treeSvg" role="img" aria-label="Ertrag der nächsten zehn Jahre">' + line(a, UIC.ertragOhne, true) + line(b, UIC.ertragMit);
   a.forEach((x, i) => { if (i % 3 === 0) h += '<text x="' + X(i).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="9" fill="currentColor" opacity=".6">' + x.y + '</text>'; });
   h += '<text x="4" y="' + (Y(mk) + 4).toFixed(1) + '" font-size="9" fill="currentColor" opacity=".6">' + kg(mk) + ' kg</text></svg>';
   const sum = (p) => p.reduce((s, x) => s + x.kg, 0);
-  h += '<div class="note"><b style="color:#2f7d57">Mit Erhaltungsschnitt und Ausdünnen</b>: ' + kg(sum(b)) + ' kg in zehn Jahren, nach zehn Jahren ' + m1t(b[9].H) + ' m hoch. <b style="color:#b0546e">Ohne Schnitt</b>: ' + kg(sum(a)) + ' kg, ' + m1t(a[9].H) + ' m hoch, die Krone verdichtet und trägt im Wechsel. Wetter aus dem Klimamodell.' + ok('Modell') + '</div>';
+  h += '<div class="note"><b style="color:' + UIC.ertragMit + '">Mit Erhaltungsschnitt und Ausdünnen</b>: ' + kg(sum(b)) + ' kg in zehn Jahren, nach zehn Jahren ' + m1t(b[9].H) + ' m hoch. <b style="color:' + UIC.ertragOhne + '">Ohne Schnitt</b>: ' + kg(sum(a)) + ' kg, ' + m1t(a[9].H) + ' m hoch, die Krone verdichtet und trägt im Wechsel. Wetter aus dem Klimamodell.' + ok('Modell') + '</div>';
   return h;
 };
 ACT.tGrp = (el) => { tGrp = +el.dataset.g; if (tCut && tCut.k !== 'ws' && tCut.k !== 'comp') tCut.g = tGrp; renderPanel(); };
@@ -246,11 +246,11 @@ const czTree = (t, d) => {
   // Pflege: dieselben Prüfungen wie im Planungsmodus, nur was heute geht
   const btn = (act, txt, col, on, data) => '<button class="czAct" data-act="' + act + '"' + (data || '') + (on ? ' aria-pressed="true"' : '') + ' style="--c:' + col + '">' + txt + '</button>';
   let acts = '';
-  pruneSuggest(t, q).filter(([k, g]) => !treeCan('cut', t.id, { k, g }, q)).filter(([k], i, a) => a.findIndex((x) => x[0] === k) === i).slice(0, 3).forEach(([k, g]) => { acts += btn('czTCut', CUTK[k][0], '#2f7d57', false, ' data-k="' + k + '" data-g="' + g + '"'); });
+  pruneSuggest(t, q).filter(([k, g]) => !treeCan('cut', t.id, { k, g }, q)).filter(([k], i, a) => a.findIndex((x) => x[0] === k) === i).slice(0, 3).forEach(([k, g]) => { acts += btn('czTCut', CUTK[k][0], UIC.ertragMit, false, ' data-k="' + k + '" data-g="' + g + '"'); });
   TCARE.forEach(([k, n, col]) => { const on = hasTact(k, t.id, q); if (on || !treeCan(k, t.id, {}, q)) acts += btn('tAct', on ? '✓ ' + n : n, col, on, ' data-t="' + k + '"'); });
   const sc = scionsFor(st.year, q), sv = Object.keys(sc).find((v) => sc[v] === 'winter' && sortArt(v) === t.art && !t.s.G.some((g) => g.v === v));
-  if (sv) { const G3 = groupsAt(t, q), gi = [1, 2, 3].filter((i) => G3[i].L >= 0.2).sort((a, b) => G3[b].fw - G3[a].fw)[0]; if (gi != null && !treeCan('graft', t.id, { g: gi, v: sv, k: 'rind' }, q)) acts += btn('czTGraft', '‚' + sortOf(t.art, sv).n + '‘ aufpfropfen', '#7a5b40', false, ' data-g="' + gi + '" data-v="' + sv + '"'); }
-  if (!GARD.hotel && sp.neigh < 1) acts += btn('tStruct', 'Nisthilfe für Mauerbienen aufhängen', '#c99a27', false, ' data-k="hotel"');
+  if (sv) { const G3 = groupsAt(t, q), gi = [1, 2, 3].filter((i) => G3[i].L >= 0.2).sort((a, b) => G3[b].fw - G3[a].fw)[0]; if (gi != null && !treeCan('graft', t.id, { g: gi, v: sv, k: 'rind' }, q)) acts += btn('czTGraft', '‚' + sortOf(t.art, sv).n + '‘ aufpfropfen', UIC.astRuhe, false, ' data-g="' + gi + '" data-v="' + sv + '"'); }
+  if (!GARD.hotel && sp.neigh < 1) acts += btn('tStruct', 'Nisthilfe für Mauerbienen aufhängen', UIC.hotel, false, ' data-k="hotel"');
   h += acts ? '<div class="czActs">' + acts + '</div>' : '<div class="czCalm">' + moodSVG('ok', 34) + '<p>Der Baum braucht gerade nichts.</p></div>';
   h += treeSVG(t, d, -1);
   if (r && r.graft.length) h += r.graft.map((x) => '<div class="note">' + esc(sortOf(t.art, x.v).n) + ': ' + (q < x.show ? 'wartet, ob das Reis anwächst' : x.ok ? 'angewachsen!' : 'leider nicht angewachsen') + '</div>').join('');

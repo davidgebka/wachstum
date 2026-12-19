@@ -16,15 +16,15 @@ const sillSVG = (d) => {
   const gs = sillNow(d), pots = []; gs.forEach((o) => { for (let i = 0; i < Math.min(6, o.n); i++) pots.push(o); });
   const W = 340, H = 150, n = Math.max(1, pots.length), w = Math.min(44, (W - 30) / n);
   let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Fensterbank: ' + (gs.length ? gs.map((o) => o.n + ' × ' + nmK(o.k)).join(', ') : 'leer') + '">';
-  s += '<rect x="10" y="4" width="' + (W - 20) + '" height="112" rx="6" fill="#cfe3ef" stroke="#8a7a62" stroke-width="5"/><line x1="' + W / 2 + '" y1="4" x2="' + W / 2 + '" y2="116" stroke="#8a7a62" stroke-width="4"/><rect x="2" y="116" width="' + (W - 4) + '" height="12" rx="3" fill="#b9a27e"/>';
+  s += '<rect x="10" y="4" width="' + (W - 20) + '" height="112" rx="6" fill="' + UIC.kastenGlas + '" stroke="' + UIC.kastenRahmen + '" stroke-width="5"/><line x1="' + W / 2 + '" y1="4" x2="' + W / 2 + '" y2="116" stroke="' + UIC.kastenRahmen + '" stroke-width="4"/><rect x="2" y="116" width="' + (W - 4) + '" height="12" rx="3" fill="' + UIC.kastenBoden + '"/>';
   pots.forEach((o, i) => {
-    const cx = 15 + w * (i + 0.5) + (W - 30 - w * n) / 2, f = Math.max(0.08, Math.min(1, (d - o.s) / (o.a - o.s))), h = 10 + 48 * f, col = COL[o.k] === '#e0603f' || COL[o.k] === '#d8434f' ? '#4f9a6a' : COL[o.k] || '#4f9a6a', pw = Math.min(30, w * 0.8);
-    if (o.k === 'P') { s += '<ellipse cx="' + r1(cx) + '" cy="110" rx="' + r1(pw * 0.4) + '" ry="7" fill="#c9a874"/><path d="M' + r1(cx) + ' 104v-' + r1(4 + 8 * f) + '" stroke="#6a8f4a" stroke-width="2.5" stroke-linecap="round"/>'; return; }
-    s += '<path d="M' + r1(cx) + ' 100v-' + r1(h - 12) + '" stroke="#5c8a46" stroke-width="2"/>';
+    const cx = 15 + w * (i + 0.5) + (W - 30 - w * n) / 2, f = Math.max(0.08, Math.min(1, (d - o.s) / (o.a - o.s))), h = 10 + 48 * f, col = COL[o.k] === COL.T || COL[o.k] === COL.R ? UIC.keimGruen : COL[o.k] || UIC.keimGruen, pw = Math.min(30, w * 0.8);
+    if (o.k === 'P') { s += '<ellipse cx="' + r1(cx) + '" cy="110" rx="' + r1(pw * 0.4) + '" ry="7" fill="' + UIC.keimBoden + '"/><path d="M' + r1(cx) + ' 104v-' + r1(4 + 8 * f) + '" stroke="' + UIC.keimStiel + '" stroke-width="2.5" stroke-linecap="round"/>'; return; }
+    s += '<path d="M' + r1(cx) + ' 100v-' + r1(h - 12) + '" stroke="' + UIC.keimStiel2 + '" stroke-width="2"/>';
     for (let q = 0; q < 1 + Math.floor(f * 4); q++) { const y = 100 - (h - 12) * (q + 1) / (1 + Math.floor(f * 4) + 0.3), sz = 4 + 5 * f; s += '<ellipse cx="' + r1(cx - sz * 0.8) + '" cy="' + r1(y) + '" rx="' + r1(sz) + '" ry="' + r1(sz * 0.45) + '" fill="' + col + '" transform="rotate(-25 ' + r1(cx - sz * 0.8) + ' ' + r1(y) + ')"/><ellipse cx="' + r1(cx + sz * 0.8) + '" cy="' + r1(y + 2) + '" rx="' + r1(sz) + '" ry="' + r1(sz * 0.45) + '" fill="' + col + '" transform="rotate(25 ' + r1(cx + sz * 0.8) + ' ' + r1(y + 2) + ')"/>'; }
-    s += '<path d="M' + r1(cx - pw / 2) + ' 98h' + r1(pw) + 'l-3 18h-' + r1(pw - 6) + 'z" fill="#c8693f"/><rect x="' + r1(cx - pw / 2 - 1) + '" y="96" width="' + r1(pw + 2) + '" height="5" rx="1.5" fill="#b35a33"/>';
+    s += '<path d="M' + r1(cx - pw / 2) + ' 98h' + r1(pw) + 'l-3 18h-' + r1(pw - 6) + 'z" fill="' + UIC.keimTopf + '"/><rect x="' + r1(cx - pw / 2 - 1) + '" y="96" width="' + r1(pw + 2) + '" height="5" rx="1.5" fill="' + UIC.keimTopfRand + '"/>';
   });
-  if (!pots.length) s += '<text x="' + W / 2 + '" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#4d5d66">Gerade steht nichts auf der Fensterbank</text>';
+  if (!pots.length) s += '<text x="' + W / 2 + '" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="' + UIC.hinweis + '">Gerade steht nichts auf der Fensterbank</text>';
   let lx = 14; gs.forEach((o) => { s += '<text x="' + lx + '" y="143" font-size="11" font-weight="700" fill="currentColor">' + o.n + ' × ' + esc(nmK(o.k)) + '</text>'; lx += 12 + 7 * (String(o.n).length + nmK(o.k).length + 3); });
   return s + '</svg>';
 };
@@ -60,7 +60,7 @@ const shopCSV = () => '﻿' + [['Kultur', 'Was', 'Menge', 'Gebraucht ab']].conca
 ACT.shop = () => {
   const L = shopList();
   let h = '<div class="kicker">' + esc(GARD.name || 'Unser Garten') + ' · ' + st.year + '</div><h2 id="dlgT">Einkaufsliste</h2>';
-  h += L.length ? '<table class="shop"><thead><tr><th>Kultur</th><th>Was</th><th>Menge</th><th>ab</th></tr></thead><tbody>' + L.map((r) => '<tr><td><i style="background:' + (COL[r.k] || '#8a9a6a') + '"></i>' + esc(r.nm) + '</td><td>' + r.what + '</td><td>' + r.qty + '</td><td>' + fmt(r.by) + '</td></tr>').join('') + '</tbody></table>' : '<div class="note">Noch nichts geplant.</div>';
+  h += L.length ? '<table class="shop"><thead><tr><th>Kultur</th><th>Was</th><th>Menge</th><th>ab</th></tr></thead><tbody>' + L.map((r) => '<tr><td><i style="background:' + (COL[r.k] || UIC.kulturStandard) + '"></i>' + esc(r.nm) + '</td><td>' + r.what + '</td><td>' + r.qty + '</td><td>' + fmt(r.by) + '</td></tr>').join('') + '</tbody></table>' : '<div class="note">Noch nichts geplant.</div>';
   h += '<div class="note">Eine Pflanze bzw. 30 cm Reihe je Feld. Bei Samen für die Fensterbank etwa ein Drittel Reserve, Saatgut reicht meist für mehrere Jahre.</div><div class="btnrow"><button class="btn ghost" data-x="shopcsv">Als Tabelle speichern</button></div><div class="note" data-x="shopmsg"></div>';
   modal(h, (el) => { el.querySelector('[data-x=shopcsv]').onclick = async () => { const f = (GARD.name || 'garten').toLowerCase().replace(/[^a-z0-9äöüß]+/g, '-') + '-einkauf-' + st.year + '.csv'; el.querySelector('[data-x=shopmsg]').textContent = (await download(f, shopCSV(), 'text/csv')) ? 'Gespeichert: ' + f : 'Nicht gespeichert.'; }; });
 };

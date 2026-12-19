@@ -53,4 +53,4 @@ Grundlegend ändern sollten wir aber vier Dinge. Sie gehören in C2 und C3:
 
 Offen zur Entscheidung, nicht dringend: **three.js r128 aktualisieren.** Vorteile sind richtiges Farbmanagement und Tone-Mapping, `BatchedMesh` und später WebGPU. Kosten: Ab r160 gibt es nur noch Module (`build.py` müsste three.js als Modul einbetten), und die Lichtstärken haben seit r155 neue Einheiten (alle Lichter neu einstellen). Ein sinnvoller Zeitpunkt wäre erst nach C3, wenn das alte Aussehen nicht mehr bewahrt werden muss. Für die Richtungen A bis D reicht r128.
 
-Stand C2b-1: Das Stil-Paket `STYLE` (Szene und Licht) steht in `prototype/src/js/02-stil.js`, siehe „C2b-1 Stil-Paket: Szene und Licht (erledigt)“ in `docs/auftraege/README.md`.
+Stand C2b-1: Das Stil-Paket `STYLE` (Szene und Licht) steht in `prototype/src/js/00-stil.js`, siehe „C2b-1 Stil-Paket: Szene und Licht (erledigt)“ in `docs/auftraege/README.md`. Die Gruppen liegen in `00a-stil-pflanzen.js` (pflanzen, obst, beet), `00b-stil-tiere.js` (tiere, getier, haustiere), `00c-stil-figuren.js` (figuren), `00d-stil-bauten.js` (bauten, szene), `00e-stil-moebel.js` (moebel) und `00f-stil-ui.js` (ui); siehe „C2b-3“ dort.
