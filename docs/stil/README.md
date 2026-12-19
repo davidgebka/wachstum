@@ -1,12 +1,13 @@
 # Stil (Etappe 3): Sammlung zu C1
 
-Stand 19.12. C1 ist fertig. **Es wartet auf Davids Wahl der Richtung, Mischformen sind erlaubt.** Danach folgen das verbindliche Stilblatt, C2 und C3.
+Stand 19.12. C1 ist fertig. David findet **M** am besten und hat zehn weiter gestreute Varianten erbeten (`c1-varianten/`). **Es wartet auf die endgültige Wahl, Mischformen sind erlaubt.** Danach folgen das verbindliche Stilblatt, C2 und C3.
 
 ## Was es gibt
 | Ordner | Was | Formen |
 |---|---|---|
 | `vorbilder/` | Davids Inspirationsbilder (1–13, mit Einordnung) | – |
 | `c1/` | Richtungen **A** Papier und Gouache, **B** Comic mit Kantenlinien, **C** Ebenen-Diorama, dazu **heute**. Ein Überzug zur Laufzeit auf das echte Spiel (`tests/stil/stile.js`), das Spiel selbst bleibt unverändert. Bögen: `c1/blatt-desktop.jpg`, `c1/blatt-handy.jpg` | heutige Formen |
+| `c1-varianten/` | **Zehn weit gestreute Varianten** nach Davids Wunsch (nach der Wahl von M): Papierschnitt, Siebdruck, Volkskunst-Muster, Architekturzeichnung, Comic-Tusche, Dunst, Holzschnitt am Abend, Zedern und Schatten, Aquarell, Blaudruck. Stil-Maschine `c1-varianten/varianten.html`. Bögen: `c1-varianten/blatt-desktop.jpg`, `blatt-handy.jpg` | neue Formen wie M |
 | `c1-eigen/` | **M** Mischform (A mit Abendlicht aus C) und **D** Holzschnitt (nach den Shin-hanga-Vorbildern 8–10). Eigenständige Szene `c1-eigen/szene.html`. Bogen: `c1-eigen/blatt.jpg` | neue Formen: 3D-Pflanzen, Ballenkronen, Platte mit Erdschichten |
 
 Neu erzeugen (aus `tests/`, vorher `npm ci`): `node stil/c1-mockups.js` und `node stil/c1-eigen-bilder.js`. Live-Seite für das Handy: `python3 stil/c1-live.py <ziel.html>` (Spiel mit Stilumschalter und Bildratenanzeige). `c1-eigen/szene.html` lässt sich direkt öffnen.
