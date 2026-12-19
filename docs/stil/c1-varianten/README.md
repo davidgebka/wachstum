@@ -100,12 +100,15 @@ Nach Davids Rückmeldung (19.12., mit Screenshot aus dem Spiel): Die Detaillieru
 
 ## Gärtnerin nach externem Entwurf (22)
 
-Grundlage: `../entwuerfe/gaertnerin-extern-1.jpg`, erzeugt mit `../prompt-gaertnerin.md`. Variante 22 zeichnet die Gärtnerin daraus als SVG nach, in vier Ansichten (vorn, dreiviertel, Seite, hinten; `ART.g22f/q/s/b`).
+Grundlage: `../entwuerfe/gaertnerin-extern-1.jpg`, erzeugt mit `../prompt-gaertnerin.md`. Ein erster Versuch, die Figur von Hand als SVG nachzuzeichnen (Commit 21a4683), blieb deutlich hinter dem Entwurf zurück. Variante 22 vektorisiert deshalb die vier Ansichten der oberen Reihe automatisch: `tests/stil/c1-gaertnerin-vektor.py` (braucht `pip install vtracer scipy`).
+- Jedes Pixel wird der nächsten Farbrolle zugeordnet: Haut `S`, Hautschatten `Sd`, Haar `B`, dunkles Braun `Bd`, Rot, Gelb, Grün, helles und dunkles Grün, Wange `P`, Schwarz, Metall `Cd`, Schnur `Bl`, Glanzpunkt `C`.
+- Danach wird geglättet (Modusfilter 7 px), kleine Inseln unter 90 px gehen an die Nachbarfläche, und vtracer setzt alles in Flächen um. Die Füllfarben werden durch Rollen ersetzt, der Palettentausch bleibt also möglich.
+- Das Ergebnis sind etwa 40–55 KB SVG je Ansicht und 36–77 Flächen. Die Brille besteht schon im Entwurf aus Flächen, Striche gibt es keine.
 - Die Ansicht wählt sich im Loop nach dem Winkel zwischen Blickrichtung der Figur und Kamera (`MVPICK`), für die andere Seite gespiegelt. Bis 22° vorn, bis 68° dreiviertel, bis 126° Seite, darüber hinten. Eine Dreiviertel-Rückansicht fehlt noch.
-- Die Schattenkopie wählt ihre Ansicht nach der Sonne, der Schatten zeigt also die richtige Silhouette (Dutt im Profil).
-- Haut ist eine neue Farbrolle `S` (#f3c594). Brille als ausgeschnittene Ringe, Mund als Sichel, Werkzeug als Flächen; keine Striche.
-- Teilflächen (Körper, Ärmel) sind einzelne Pfade: in einem gemeinsamen Pfad löschen sich gegenläufige Umrisse aus.
-- Der Körper ist horizontal auf 0,84 gestaucht, damit Kopf und Rumpf im Verhältnis zum Entwurf passen.
-- Noch abweichend vom Entwurf: Ärmel weniger bauschig, Sandalen von vorn statt von oben, keine vereinfachte kleine Fassung (der Entwurf hat eine).
+- Die Schattenkopie wählt ihre Ansicht nach der Sonne.
+- Hautschatten `Sd` ist warm (#dc9670) wie im Entwurf, nicht ins Violette gemischt.
+- Die Textur wird mit 0,7 px je SVG-Einheit gerastert (233×602), eigener Wert `px` je Zeichnung.
 
-Bilder: `blatt-gaertnerin-22.jpg` (oben Entwurf, unten SVG groß und in 110 und 60 px), `v22-gesamt.jpg`, `v22-nah3.jpg`. Nächste Ausbaustufe fragt `../prompt-gaertnerin-2.md` beim externen Agenten an: Dreiviertel-Rückansicht, Gliederpuppen-Teile, Posen, Gesichter.
+Bedienung ist jetzt fürs Handy kompakt: Variante über ‹ › oder die aufklappbare Liste. Testknöpfe und Schattenkarten-Vorschau erscheinen erst nach Tippen auf die Diagnosezeile unten rechts.
+
+Bilder: `blatt-gaertnerin-22.jpg` (oben Entwurf, unten SVG groß und in 110 und 60 px), `v22-gesamt.jpg`, `v22-nah3.jpg`. Für die Ausarbeitung fragt `../prompt-gaertnerin-2.md` beim externen Agenten an: Dreiviertel-Rückansicht, Gliederpuppen-Teile, Posen, Gesichter. Gliederpuppen-Teile lassen sich mit demselben Skript vektorisieren.

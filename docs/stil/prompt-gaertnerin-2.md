@@ -1,9 +1,9 @@
 # Prompt 2 für den externen Bildagenten: Ausarbeitung der Gärtnerin
 
-Stand 19.12. Grundlage ist der erste Entwurf `entwuerfe/gaertnerin-extern-1.jpg` (vier Ansichten, groß und vereinfacht). Variante 22 der Mockup-Seite zeichnet ihn als SVG nach (`c1-varianten/blatt-gaertnerin-22.jpg`). Dieser Prompt fragt nach dem, was zum Nachzeichnen und Animieren noch fehlt. Mitschicken: den ersten Entwurf, `blatt-gaertnerin-22.jpg` und ein Szenenbild (`c1-varianten/v22-nah3.jpg`).
+Stand 19.12. Grundlage ist der erste Entwurf `entwuerfe/gaertnerin-extern-1.jpg` (vier Ansichten, groß und vereinfacht). Variante 22 der Mockup-Seite setzt ihn automatisch in SVG um (`c1-varianten/blatt-gaertnerin-22.jpg`). Dieser Prompt fragt nach dem, was zum Nachzeichnen und Animieren noch fehlt. Mitschicken: den ersten Entwurf, `blatt-gaertnerin-22.jpg` und ein Szenenbild (`c1-varianten/v22-nah3.jpg`).
 
 ```
-Thank you, the gardener character sheet is exactly the direction we want (image 1). Keep her design, proportions, palette and level of detail unchanged. I have redrawn her as SVG for the game (image 2, bottom half) and placed her in the garden (image 3). The next step is to make her ready for animation and for colour swaps. Please deliver the following, one sheet at a time, and wait for my feedback after sheet 1.
+Thank you, the gardener character sheet is exactly the direction we want (image 1). Keep her design, proportions, palette and level of detail unchanged. I have converted her to SVG for the game (image 2, bottom half) and placed her in the garden (image 3). The next step is to make her ready for animation and for colour swaps. Please deliver the following, one sheet at a time, and wait for my feedback after sheet 1.
 
 GENERAL RULES FOR ALL SHEETS
 - Same character, same scale on every sheet, upright neutral pose, feet on one common ground line.
