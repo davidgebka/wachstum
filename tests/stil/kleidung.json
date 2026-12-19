@@ -1,0 +1,49 @@
+{
+  "_hilfe": "Regeln für kleidung.py. saetze: Name des Hash-Werts k=... -> Kleidungsstücke. Ein Stück hat verdeckt (Teile, die ausgeblendet werden) und stuecke (Formen). teil = Teil, an dem das Stück hängt (Gelenk, Pivot, Zeichenplatz); ueber_nah = bei nahen Stücken Platz über diesem Teil; fern = Rolle für die ferne Seite; lage = Reihenfolge innerhalb des Platzes. Formen: umriss (puffer, strecke, schnitt, mit), rechteck, trapez, ellipse, linse, linie. Maße relativ zur Umgrenzung des Bezugsteils (bezug, sonst das Teil selbst), px wo _px steht. ansicht: Änderungen je Ansicht f/q/s.",
+  "saetze": { "latzhose": ["hose", "hut"] },
+  "kleidung": {
+    "hose": {
+      "verdeckt": ["shorts", "shortsL", "shortsR", "belt"],
+      "stuecke": [
+        { "n": "bein-oben", "teil": ["shorts", "shortsL", "shortsR"], "rolle": "G", "fern": "Gd", "ueber_nah": "torso", "lage": 0,
+          "form": { "art": "umriss", "puffer": 3, "glatt": 12, "strecke": [0, -45], "ansicht": { "f": { "puffer": -7 } } } },
+        { "n": "bein", "teil": ["legL", "legR"], "rolle": "G", "fern": "Gd", "lage": 0,
+          "form": { "art": "umriss", "puffer": 7, "strecke": [0, -40], "schnitt": { "y": [-1, 0.72] } } },
+        { "n": "umschlag", "teil": ["legL", "legR"], "rolle": "Gl", "fern": "G", "lage": 1,
+          "form": { "art": "umriss", "puffer": 7, "schnitt": { "y": [0.62, 0.72] } } },
+        { "n": "latz", "teil": ["torso"], "rolle": "G", "lage": 0,
+          "form": { "art": "rechteck", "x": [0.27, 0.73], "y": [0.30, 1.02], "rund": 14, "begrenzt": 2,
+            "ansicht": { "q": { "x": [0.38, 0.95] }, "s": { "x": [0.35, 1.05] } } } },
+        { "n": "naht", "teil": ["torso"], "rolle": "Gd", "lage": 1,
+          "form": { "art": "rechteck", "x": [0.27, 0.73], "y": [0.80, 0.84], "begrenzt": 2,
+            "ansicht": { "q": { "x": [0.38, 0.95] }, "s": { "x": [0.35, 1.05] } } } },
+        { "n": "traeger", "teil": ["torso"], "rolle": "G", "lage": 1,
+          "form": { "art": "linie", "breite_px": 16, "punkte": [[0.34, 0.36], [0.30, -0.02]],
+            "ansicht": { "q": { "punkte": [[0.5, 0.36], [0.44, -0.02]] }, "s": { "punkte": [[0.52, 0.36], [0.50, -0.02]] } } } },
+        { "n": "traeger2", "teil": ["torso"], "rolle": "G", "lage": 1,
+          "form": { "art": "linie", "breite_px": 16, "punkte": [[0.66, 0.36], [0.70, -0.02]],
+            "ansicht": { "q": { "punkte": [[0.84, 0.36], [0.80, -0.02]] }, "s": { "punkte": [[0.80, 0.36], [0.78, -0.02]] } } } },
+        { "n": "knopf", "teil": ["torso"], "rolle": "Y", "lage": 2,
+          "form": { "art": "ellipse", "mitte": [0.34, 0.36], "rx_px": 6, "ry_px": 6,
+            "ansicht": { "q": { "mitte": [0.5, 0.36] }, "s": { "mitte": [0.52, 0.36] } } } },
+        { "n": "knopf2", "teil": ["torso"], "rolle": "Y", "lage": 2,
+          "form": { "art": "ellipse", "mitte": [0.66, 0.36], "rx_px": 6, "ry_px": 6,
+            "ansicht": { "q": { "mitte": [0.84, 0.36] }, "s": { "mitte": [0.80, 0.36] } } } }
+      ]
+    },
+    "hut": {
+      "verdeckt": ["bun"],
+      "stuecke": [
+        { "n": "krempe", "teil": ["hairF"], "rolle": "Y", "lage": 0,
+          "form": { "art": "ellipse", "mitte": [0.5, 0.30], "breite": 1.7, "hoehe": 0.17,
+            "ansicht": { "q": { "breite": 1.6, "hoehe": 0.14 }, "s": { "art": "linse", "breite": 1.7, "hoehe": 0.07 } } } },
+        { "n": "krone", "teil": ["hairF"], "rolle": "Y", "lage": 1,
+          "form": { "art": "trapez", "y": [-0.25, 0.30], "breite": [0.74, 0.99], "rund": 14 } },
+        { "n": "band", "teil": ["hairF"], "rolle": "R", "lage": 2,
+          "form": { "art": "trapez", "y": [0.12, 0.27], "breite": [0.93, 0.98] } },
+        { "n": "kuppe", "teil": ["hairF"], "rolle": "Yl", "lage": 3,
+          "form": { "art": "ellipse", "mitte": [0.5, -0.22], "breite": 0.6, "hoehe": 0.08 } }
+      ]
+    }
+  }
+}

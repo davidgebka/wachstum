@@ -163,6 +163,25 @@ Dieselbe Puppe, dieselben Gelenke und derselbe Ablauf wie in 23 (`PUPPET.pose`).
 
 Vergleich bei starkem Zoom (neue Nahstufe, „Nah“ bis zur letzten): `blatt-23-24-nah.jpg`. Links 23 mit Pixelbild, Mitte und rechts 24 mit Vektorflächen.
 
+## Kleidung aus Regeln (zu 24)
+
+Latzhose und Strohhut kommen nicht als Bild von außen, sondern werden aus den Umrissen der Puppenteile berechnet.
+- **Skript:** `tests/stil/kleidung.py` liest `const PUP` und die Tabellen `OFF`, `ORD`, `PIV`, `PJ` aus der Seite, die Regeln aus `tests/stil/kleidung.json`. Mit shapely: Umriss aller Farbflächen eines Teils vereinigen, aufweiten (`puffer`), strecken, schneiden, glätten, vereinfachen. Ergebnis sind Pfade je Ansicht (f, q, s) im Block `const KLEID` (zwischen `// KLEID anfang` und `// KLEID ende`, rund 13 KB, das Skript ersetzt ihn). Mit `--bild x.png` entsteht eine Vorschau der drei Ansichten mit und ohne Kleidung.
+- **Aufbau der Regeln:** `saetze` (Hash-Wert `k=latzhose` → Stücke `hose`, `hut`), je Stück `verdeckt` (Teile, die ausgeblendet werden: Shorts und Gürtel unter der Latzhose, Dutt unter dem Hut) und `stuecke`.
+- **Ein Stück** hängt an einem Teil (`teil`: Liste, was in der Ansicht fehlt, wird übersprungen). Es nimmt dessen Gelenk und die Stelle knapp über ihm in der Zeichenreihenfolge, `ueber_nah` setzt nahe Stücke über ein anderes Teil (Hosenoberteil über das Shirt). Ferne Seite (R in Dreiviertel und Seite) nimmt die Rolle `fern`. `lage` ordnet Stücke innerhalb eines Platzes. Formen: `umriss`, `rechteck`, `trapez`, `ellipse`, `linse`, `linie`; Maße als Anteil der Umgrenzung des Bezugsteils (`bezug`) oder in Pixel (`_px`); `ansicht` überschreibt je Ansicht.
+
+Beispiel (Hosenbein, schneidet kurz über dem Knöchel, damit die Sandalen frei bleiben):
+
+```json
+{ "n": "bein", "teil": ["legL", "legR"], "rolle": "G", "fern": "Gd",
+  "form": { "art": "umriss", "puffer": 7, "strecke": [0, -40], "schnitt": { "y": [-1, 0.72] } } }
+```
+
+**Neues Kleidungsstück:** einen Eintrag unter `kleidung` anlegen (`verdeckt`, `stuecke`), ihn in einen Satz in `saetze` aufnehmen, `python3 tests/stil/kleidung.py --bild x.png` laufen lassen, ansehen, Maße anpassen. Eine neue Figur braucht nur ihre eigenen Teilnamen in `teil`.
+- **Seite:** die Stücke sind zusätzliche Netze an denselben Gelenkknoten (`VPUP`), auch die Schattenpuppe hat sie. Umschalten mit dem Knopf „Kleidung“ in der Leiste (nur bei 24, 25, 26) oder `#k=latzhose`; Standard aus, 24 sonst unverändert.
+- **Bilder:** `blatt-kleidung-24.jpg` (Spalten: gehen, gehen, gießen, graben, Stirn wischen, fröhlich zurück; Zeilen oben ohne, unten mit Kleidung, je Seite, Dreiviertel, vorn), `v24-latzhose-nah.jpg`, `v24-latzhose-nah2.jpg`. Erzeugt mit `node stil/kleidung-bilder.js` (aus `tests/`).
+- **Schwach:** Das Hosenoberteil ist in der Vorderansicht etwas weit (der Umriss der Shorts), beim Graben in Dreiviertel wölbt sich das Gesäß. Der Hut sitzt fest wie aufgesetzt, er schwingt nicht nach. Arm beim Stirnwischen in der Vorderansicht liegt wie schon ohne Kleidung hinter dem Kopf.
+
 ## Dackel als Daumenkino (25)
 
 Tiere werden nicht mehr als Gliederpuppen gebaut. Ein extern erzeugtes Posenblatt (Seitenansicht, weißer Grund) wird vollautomatisch zu einem Daumenkino aus Vektorflächen. Bewiesen am Dackel (`docs/stil/entwuerfe/dackel-extern-posen.jpg`, 15 Bilder: gehen 1–4, traben 1–4, sitzen, liegen, schlafen, schnuppern, bellen, wedeln, betteln).
