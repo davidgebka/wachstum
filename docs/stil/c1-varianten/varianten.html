@@ -49,7 +49,7 @@ if (!__T.includes('nofix')) { const ch = THREE.ShaderChunk, k = 'shadowmap_pars_
 {
 const Q = new URLSearchParams(location.search);
 let SUNH = +HQ.get('s') || +Q.get('sun') || 9;
-let VI = Math.max(1, Math.min(25, +HQ.get('v') || +Q.get('v') || 1)) - 1, ROT = !Q.has('still');
+let VI = Math.max(1, Math.min(26, +HQ.get('v') || +Q.get('v') || 1)) - 1, ROT = !Q.has('still');
 if (Q.has('still')) document.body.classList.add('still');
 const R = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, alpha: true });
 R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.shadowMap.enabled = true;
@@ -870,20 +870,185 @@ window.__dackel = (name) => { const W = 800, H = 600, rt = new THREE.WebGLRender
   const px = new Uint8Array(W * H * 4); R.readRenderTargetPixels(rt, 0, 0, W, H, px); rt.dispose();
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d'), im = x.createImageData(W, H);
   for (let y = 0; y < H; y++) im.data.set(px.subarray((H - 1 - y) * W * 4, (H - y) * W * 4), y * W * 4); x.putImageData(im, 0, 0); return cv.toDataURL('image/png'); };
-const figScene = (key, fig, noDog) => { const G0 = new THREE.Group(); G0.visible = false; scene.add(G0); SPRG[key] = G0; const save = seed; seed = 4242;
+// Variante 26: Kleintiere aus einer Vorlage. Eine kleine Fabrik (KLEIN) baut aus einem Parameterblock ein Tier aus Flächen
+// (ein Netz je Form, Farbe über Rollen wie rmat). Zwei Ansichten wie im Regelwerk: Seite und Aufsicht. Die Seite zeigt die Seitenansicht
+// als stehende Tafel zur Kamera, bei steilem Blick (Höhenwinkel über 0,95) liegt die Aufsicht flach auf dem Boden.
+// Neue Art = ein Eintrag in SPEC (Körperteile, Muster, Flügel, Beine, Fühler, Schale) und ein Ablauf in ABL. Bewegung nur durch Verformung:
+// Flügel und Beine drehen sich um ihren Ansatz, Decken klappen auf, Körper dehnt sich, Fühler fahren ein.
+// Größen: Gärtnerin 1,0 = 1,6 m. Die Tiere sind UEB = 4-fach übertrieben, damit sie in der Szene lesbar bleiben.
+const KLEIN = (() => {
+  const TAU = Math.PI * 2, D = Math.PI / 180, UEB = 4, ME = 1.6, ZS = 0.012;
+  // Farbmaterial je Rolle wie rmat, aber die Normale bleibt immer "nach oben" (wie bei den stehenden Tafeln). Sonst würden gedrehte Flügel, Decken
+  // und die flach liegende Aufsicht anders schattiert als der Körper.
+  const KM = {}, rmat = (r) => KM[r] || (KM[r] = (() => { const m = patch(new THREE.MeshLambertMaterial({ color: SC[r] || '#ff00ff', side: THREE.DoubleSide }), false), ob = m.onBeforeCompile;
+    m.onBeforeCompile = (s) => { ob(s); s.vertexShader = s.vertexShader.replace('vNW = normalize(mat3(modelMatrix) * normal);', 'vNW = vec3(0., 1., 0.);').replace('#include <defaultnormal_vertex>', '#include <defaultnormal_vertex>\ntransformedNormal = normalize((viewMatrix * vec4(0., 1., 0., 0.)).xyz);'); }; return m; })());
+  // Parameterblöcke. Längen in Körperlängen (x nach vorn, y nach oben, in der Aufsicht y seitlich). seg: Körperteile (Mitte x, y, Länge l, Höhe h in der Seite,
+  // Breite b oben, Formexponent e, halb = Kuppel, Rolle r, Reihenfolge z). Winkel in Grad.
+  const SPEC = {
+    marienkaefer: { name: 'Marienkäfer', cm: 0.8, stride: 0.6,
+      seg: [{ n: 'kopf', x: 0.41, y: 0.2, l: 0.2, h: 0.2, b: 0.3, r: 'K', z: 0 }, { n: 'hals', x: 0.28, y: 0.1, l: 0.26, h: 0.36, b: 0.54, e: 2.2, halb: 1, r: 'K', z: 2 },
+        { n: 'bauch', x: -0.1, y: 0.1, l: 0.7, h: 0.3, b: 0.5, e: 2.2, halb: 1, r: 'K', z: 0.5 }, { n: 'schale', x: -0.07, y: 0.1, l: 0.8, h: 0.5, b: 0.78, e: 2.3, halb: 1, r: 'R', z: 1, decke: 0.17, naht: 'K' }],
+      muster: [{ auf: 'schale', art: 'punkte', n: 7, gr: 0.075, seed: 3, sym: 1, r: 'K' }, { auf: 'hals', art: 'punkte', pos: [[0.1, 0.5], [0.1, -0.5]], gr: 0.045, r: 'C' }],
+      fluegel: [{ n: 'unter', x: 0.17, y: 0.3, q: 0.1, l: 0.78, w: 0.26, a: 0.6, b: 0.5, winkel: [180, 125, 70], winkelT: [10, 50, 75], r: 'Cd', rf: 'Cd', z: 0.5, nur: 'offen' }],
+      beine: { n: 3, x: [0.3, 0.06, -0.2], y: 0.11, q: 0.3, l1: 0.1, l2: 0.1, w: 0.04, r: 'K', rf: 'Kd' },
+      fuehler: { n: 2, x: 0.5, y: 0.26, q: 0.08, l: 0.2, w: 0.035, winkel: [50, 30], winkelT: [35, -35], ball: 0, r: 'K' } },
+    biene: { name: 'Biene', cm: 1.5, stride: 0.5,
+      seg: [{ n: 'kopf', x: 0.41, y: 0.3, l: 0.2, h: 0.26, b: 0.26, r: 'K', z: 0 }, { n: 'brust', x: 0.2, y: 0.32, l: 0.32, h: 0.34, b: 0.32, r: 'Y', z: 1 },
+        { n: 'hinterleib', x: -0.2, y: 0.3, l: 0.62, h: 0.34, b: 0.34, e: 2.4, r: 'Y', z: 0 }, { n: 'stachel', x: -0.5, y: 0.28, l: 0.12, h: 0.07, b: 0.07, r: 'K', z: 0 }],
+      muster: [{ auf: 'hinterleib', art: 'streifen', n: 3, breite: 0.17, von: -0.55, bis: 0.45, r: 'K' }],
+      fluegel: [{ n: 'v', x: 0.22, y: 0.48, q: 0.14, l: 0.62, w: 0.22, a: 0.55, b: 0.6, winkel: [168, 115, 205], winkelT: [12, 55, 95], r: 'Cl', rf: 'C', z: 3, fern: 12 },
+        { n: 'h', x: 0.16, y: 0.46, q: 0.14, l: 0.44, w: 0.16, a: 0.55, b: 0.6, winkel: [175, 125, 215], winkelT: [8, 40, 80], r: 'Cl', rf: 'C', z: 2.5, fern: 12 }],
+      beine: { n: 3, x: [0.3, 0.18, 0.06], y: 0.17, q: 0.15, l1: 0.12, l2: 0.12, w: 0.035, r: 'K', rf: 'Kd' },
+      fuehler: { n: 2, x: 0.5, y: 0.37, q: 0.07, l: 0.2, w: 0.03, winkel: [55, 35], winkelT: [40, -40], ball: 0, r: 'K' } },
+    schnecke: { name: 'Schnecke', cm: 3.5, stride: 0.5,
+      seg: [{ n: 'fuss', x: 0, y: 0.09, l: 1, h: 0.18, b: 0.26, e: 2.6, r: 'Sd', z: 0 }, { n: 'sohle', x: 0, y: 0.025, l: 0.96, h: 0.05, e: 3, r: 'C', z: 1, ansicht: 'seite' },
+        { n: 'kopf', x: 0.4, y: 0.21, l: 0.22, h: 0.22, b: 0.2, r: 'Sd', z: 0 }],
+      schale: { x: -0.08, y: 0.38, R: 0.36, windungen: 2.6, r1: 'Bh', r2: 'Bhd', z: 3 },
+      fuehler: { n: 2, x: 0.46, y: 0.3, q: 0.05, l: 0.3, w: 0.05, winkel: [62, 86], winkelT: [28, -28], ball: 0.045, r: 'Sd', rb: 'K' },
+      dehn: { segs: ['fuss', 'sohle'], rear: -0.5, vorn: ['kopf', 'fuehler'], mitte: ['schale'] } },
+    zitronenfalter: { name: 'Zitronenfalter', cm: 2.5, stride: 0.5,
+      seg: [{ n: 'kopf', x: 0.4, y: 0.34, l: 0.13, h: 0.13, b: 0.13, r: 'K', z: 1 }, { n: 'brust', x: 0.22, y: 0.34, l: 0.3, h: 0.15, b: 0.13, r: 'K', z: 1 }, { n: 'hinterleib', x: -0.2, y: 0.33, l: 0.62, h: 0.1, b: 0.1, e: 2.2, r: 'K', z: 1 }],
+      muster: [{ auf: 'v', art: 'punkte', pos: [[0.55, 0.1]], gr: 0.05, r: 'Y' }, { auf: 'h', art: 'punkte', pos: [[0.5, 0.0]], gr: 0.04, r: 'Y' }],
+      fluegel: [{ n: 'h', x: 0.2, y: 0.38, q: 0.06, l: 0.58, w: 0.44, a: 0.7, b: 0.8, winkel: [118, 85, 140], winkelT: [14, 45, 85], r: 'Yl', rf: 'Y', z: 0.5, fern: -6 },
+        { n: 'v', x: 0.24, y: 0.38, q: 0.06, l: 0.72, w: 0.52, a: 0.8, b: 1.0, winkel: [100, 62, 125], winkelT: [22, 60, 100], r: 'Yl', rf: 'Y', z: 2, fern: -6 }],
+      fuehler: { n: 2, x: 0.46, y: 0.4, q: 0.05, l: 0.35, w: 0.022, winkel: [55, 38], winkelT: [30, -30], ball: 0.03, r: 'K' } }
+  };
+  // ---- Formen
+  const sup = (a, b, e, halb, n = 40) => { const o = [], t1 = halb ? Math.PI : TAU; for (let k = 0; k <= n; k++) { const t = t1 * k / n, c = Math.cos(t), s = Math.sin(t); o.push([a * Math.sign(c) * Math.abs(c) ** (2 / e), b * Math.sign(s) * Math.abs(s) ** (2 / e)]); } return o; };
+  const hy = (S, u) => S.b * Math.max(0, 1 - Math.abs(u) ** S.e) ** (1 / S.e);
+  const ge = (pts, top) => { const g = new THREE.ShapeGeometry(new THREE.Shape(pts.map((p) => new THREE.Vector2(p[0], p[1])))); if (!top) { const nn = g.attributes.normal; for (let k = 0; k < nn.count; k++) nn.setXYZ(k, 0, 1, 0); } return g; };
+  const quad = (l, w0, w1) => [[0, -w0 / 2], [l, -w1 / 2], [l, w1 / 2], [0, w0 / 2]];
+  const leaf = (l, w, a, b, n = 20) => { const f = (s) => s ** a * (1 - s) ** b, m = f(a / (a + b)), u = [], d = []; for (let k = 0; k <= n; k++) { const s = k / n, y = w / 2 * f(s) / m; u.push([s * l, y]); d.unshift([s * l, -y]); } return u.concat(d); };
+  const ell = (cx, cy, rx, ry, n = 20) => { const o = []; for (let k = 0; k < n; k++) o.push([cx + Math.cos(k / n * TAU) * rx, cy + Math.sin(k / n * TAU) * ry]); return o; };
+  const rng = (s) => () => (s = (s * 16807) % 2147483647) / 2147483647;
+  // Tupfenlage (u, v) auf der Fläche: n und seed, sym = gespiegelte Paare (ungerade Zahl: einer vorn auf der Naht), oder feste Liste pos
+  const tupfen = (m) => { if (m.pos) return m.pos; const R = rng((m.seed || 1) * 7919), o = [], np = Math.floor(m.n / 2); if (m.n % 2) o.push([0.55, 0]);
+    if (m.sym) for (let k = 0; k < np; k++) { const u = 0.2 - k * 0.95 / Math.max(1, np - 1) * 0.95, v = (k % 2 ? 0.62 : 0.4) + (R() - 0.5) * 0.14; o.push([u, v], [u, -v]); }
+    else while (o.length < m.n) { const u = R() * 1.6 - 0.8, v = R() * 1.6 - 0.8; if (u * u + v * v < 0.7 && o.every((p) => Math.hypot(p[0] - u, p[1] - v) > m.gr * 3)) o.push([u, v]); } return o; };
+  // ---- Aufbau einer Ansicht ('seite' oder 'oben'); schatten = unsichtbares Material, wirft nur Schatten
+  const build = (sp, view, shadow) => { const top = view === 'oben', root = new THREE.Group(), P = { root, wings: [], legs: [], stalks: [], flaps: [], dehn: {}, shell: null };
+    const mk = (pts, r, z, par) => { const m = new THREE.Mesh(ge(pts, top), shadow ? proxyM : rmat(r)); m.position.z = z * ZS; m.castShadow = !!shadow; par.add(m); return m; };
+    const gp = (x, y, par) => { const g = new THREE.Group(); g.position.set(x, y, 0); par.add(g); return g; };
+    const dh = sp.dehn, D0 = dh ? { fuss: gp(dh.rear, 0, root), vorn: gp(0, 0, root), mitte: gp(0, 0, root) } : null; P.dehn = D0 || {};
+    const parOf = (n) => !dh ? root : dh.segs.includes(n) ? D0.fuss : dh.vorn.includes(n) ? D0.vorn : dh.mitte.includes(n) ? D0.mitte : root;
+    const ox = (n) => dh && dh.segs.includes(n) ? -dh.rear : 0;
+    const S = {};
+    sp.seg.forEach((s) => { if (s.ansicht && s.ansicht !== (top ? 'oben' : 'seite')) return; const a = s.l / 2, b = top ? (s.b != null ? s.b : s.h) / 2 : (s.halb ? s.h : s.h / 2), y = top ? 0 : s.y; S[s.n] = { a, b, x: s.x, y, e: s.e || 2, dome: !top && !!s.halb, s };
+      const pts = sup(a, b, S[s.n].e, !top && s.halb);
+      if (s.decke) { const hx = s.decke, hy0 = y;
+        const half = (sg) => { const g = gp(hx, hy0, root), q = sup(a, b, S[s.n].e, true).map((p) => [p[0] + s.x - hx, p[1] * sg]); mk(q, s.r, s.z, g); if (s.naht) mk([[-a + s.x - hx, 0], [a + s.x - hx, 0], [a + s.x - hx, sg * 0.016], [-a + s.x - hx, sg * 0.016]], s.naht, s.z + 0.1, g); return g; };
+        if (top) { S[s.n].flaps = [half(1), half(-1)]; P.flaps.push(...S[s.n].flaps); } else { const g = gp(hx, hy0, root); mk(pts.map((p) => [p[0] + s.x - hx, p[1]]), s.r, s.z, g); S[s.n].flaps = [g]; P.flaps.push(g); S[s.n].g = g; S[s.n].hx = hx; return; }
+        S[s.n].hx = hx; return; }
+      mk(pts.map((p) => [p[0] + s.x + ox(s.n), p[1] + y]), s.r, s.z, parOf(s.n)); });
+    // Flügel: Blattform um den Ansatz gedreht. Seite: einer nah, einer fern; oben: links und rechts
+    (sp.fluegel || []).forEach((w) => { const pts = leaf(w.l, w.w, w.a, w.b), W = { w, gs: [], gf: [], sg: [] };
+      if (top) [1, -1].forEach((sg) => { const g = gp(w.x, sg * w.q, root); mk(pts, w.r, w.z, g); W.gs.push(g); W.sg.push(sg); });
+      else { const gF = gp(w.x, w.y, root); mk(pts, w.rf || w.r, w.z - 4, gF); const g = gp(w.x, w.y, root); mk(pts, w.r, w.z, g); W.gs.push(g); W.gf.push(gF); }
+      P.wings.push(W); });
+    // Muster: Tupfen auf Kuppel oder Fläche (Kugelabbildung mit Verkürzung zur Kamera), Streifen entlang der Körperform
+    (sp.muster || []).forEach((m) => { const T = S[m.auf], Wg = P.wings.find((q) => q.w.n === m.auf);
+      if (m.art === 'streifen' && T) { for (let k = 0; k < m.n; k++) { const uc = m.n > 1 ? m.von + (m.bis - m.von) * k / (m.n - 1) : m.von, u0 = Math.max(-0.98, uc - m.breite), u1 = Math.min(0.98, uc + m.breite), up = [], dn = [];
+          for (let j = 0; j <= 8; j++) { const u = u0 + (u1 - u0) * j / 8, yy = hy(T, u); up.push([T.x + u * T.a, T.y + yy]); dn.unshift([T.x + u * T.a, T.y - yy]); } mk(up.concat(dn), m.r, T.s.z + 0.2, parOf(m.auf)); } return; }
+      if (m.art !== 'punkte') return;
+      tupfen(m).forEach(([u, v]) => {
+        if (Wg) { Wg.w.nur !== 'offen' && Wg.gs.forEach((g) => mk(ell(u * Wg.w.l, v * Wg.w.w * 0.25, m.gr, m.gr), m.r, Wg.w.z + 0.4, g)); return; }
+        if (!T || u * u + v * v > 0.97) return; const w = Math.sqrt(1 - u * u - v * v), a = T.a, hh = T.b; let cx, cy, nx, ny, f;
+        if (top) { cx = u * a; cy = v * hh; nx = u; ny = v; f = Math.max(0.3, w); } else { if (v < 0) return; cx = u * a; cy = w * hh; nx = u * hh / a; ny = w; f = Math.max(0.3, v); }
+        const nl = Math.hypot(nx, ny) || 1, dx = nx / nl, dy = ny / nl, o = [];
+        for (let k = 0; k < 18; k++) { const t = k / 18 * TAU, p = m.gr * f * Math.cos(t), q = m.gr * Math.sin(t); o.push([cx + dx * p - dy * q, cy + dy * p + dx * q]); }
+        const off = T.flaps ? [T.x - T.hx, 0] : [T.x + ox(m.auf), T.y], tgt = T.flaps ? (top ? T.flaps[v > 0 ? 0 : 1] : T.flaps[0]) : parOf(m.auf);
+        mk(o.map((p) => [p[0] + off[0], p[1] + off[1]]), m.r, T.s.z + 0.4, tgt); }); });
+    // Beine: zwei Glieder, gedrehte Dreiecksflächen
+    if (sp.beine) { const B = sp.beine; B.x.forEach((bx, i) => { const mkLeg = (par, r, z, x0, y0) => { const g = gp(x0, y0, par); mk(quad(B.l1, B.w, B.w * 0.7), r, z, g); const g2 = gp(B.l1, 0, g); mk(quad(B.l2, B.w * 0.7, B.w * 0.35), r, z, g2); return [g, g2]; };
+        if (top) [1, -1].forEach((sg) => P.legs.push({ i, sg, gg: mkLeg(root, B.r, -1, bx, sg * B.q) })); else { P.legs.push({ i, far: 0, gg: mkLeg(root, B.r, 1.5, bx, B.y) }); P.legs.push({ i, far: 1, gg: mkLeg(root, B.rf || B.r, -2, bx + 0.025, B.y) }); } }); }
+    // Fühler und Augenstiele: Stiel (skaliert beim Einfahren) und Kugel an der Spitze
+    if (sp.fuehler) { const F = sp.fuehler, par = parOf('fuehler'); for (let j = 0; j < F.n; j++) { const sg = j ? -1 : 1, g = gp(F.x, top ? sg * F.q : F.y, par), st = mk(quad(F.l, F.w, F.w * 0.6), j && !top ? (F.rf || F.r) : F.r, j && !top ? -2 : 1.2, g), ball = F.ball ? mk(ell(0, 0, F.ball, F.ball), F.rb || F.r, 1.3, g) : null;
+        P.stalks.push({ g, st, ball, a: (top ? F.winkelT[j] : F.winkel[j]) * D * (top ? 1 : 1), l: F.l }); } }
+    // Schneckenhaus: Scheibe mit Spirale (Aufsicht gestaucht)
+    if (sp.schale) { const H = sp.schale, g = gp(H.x, top ? 0 : H.y, parOf('schale')), sy = top ? 0.85 : 1, T = H.windungen * TAU, hw = H.R / H.windungen * 0.28;
+      mk(ell(0, 0, H.R, H.R * sy, 36), H.r1, H.z, g); const up = [], dn = []; for (let k = 0; k <= 80; k++) { const t = 0.5 + (T - 0.5) * k / 80, r = H.R * t / T * 0.98; up.push([Math.cos(t) * (r + hw), Math.sin(t) * (r + hw) * sy]); dn.unshift([Math.cos(t) * (r - hw * 0.4), Math.sin(t) * (r - hw * 0.4) * sy]); }
+      mk(up.concat(dn), H.r2, H.z + 0.3, g); P.shell = g; }
+    return P; };
+  // ---- Pose anwenden (nur Verformung)
+  const apply = (P, sp, st, top, t) => { const ofen = st.ofen || 0, s = st.s || 0;
+    P.wings.forEach((W) => { const w = W.w, A = top ? w.winkelT : w.winkel, ang = A[0] + (A[1] + (A[2] - A[1]) * s - A[0]) * ofen, vis = !w.nur || ofen > 0.04;
+      W.gs.forEach((g, i) => { g.visible = vis; if (top) { g.rotation.z = W.sg[i] * (180 - ang) * D; g.scale.set(1 - 0.28 * s * ofen, 1, 1); } else g.rotation.z = ang * D; }); W.gf.forEach((g) => { g.visible = vis; g.rotation.z = (ang + (w.fern || 10)) * D; }); });
+    P.flaps.forEach((g, i) => { g.rotation.z = top ? (i ? 1 : -1) * ofen * 65 * D : -ofen * 70 * D; });
+    P.legs.forEach((L) => { const ph = st.gang + (L.i % 2) * Math.PI + (L.far ? Math.PI : 0) + (L.sg < 0 ? Math.PI : 0), sw = st.amp * 0.55 * Math.sin(ph) - (st.hang || 0) * 0.7, lift = st.amp * 0.5 * Math.max(0, Math.cos(ph)), hang = st.hang || 0;
+      if (top) { L.gg[0].rotation.z = L.sg * (Math.PI / 2) - L.sg * sw; L.gg[1].rotation.z = L.sg * (-0.5 - hang * 0.4); } else { L.gg[0].rotation.z = -Math.PI / 2 + sw - hang * 0.15; L.gg[1].rotation.z = -sw * 0.6 + 0.35 + lift * 0.8 + hang * 0.9; } });
+    const ein = st.ein != null ? st.ein : 1, ew = st.wiggle || 0;
+    P.stalks.forEach((q, j) => { q.g.rotation.z = q.a + Math.sin(t * 5 + j * 1.7) * 0.12 * ew * (top ? 1 : 0.6); q.st.scale.x = Math.max(0.1, ein); if (q.ball) q.ball.position.x = q.l * Math.max(0.1, ein); });
+    if (P.dehn.fuss) { const k = st.st || 1, L = 1; P.dehn.fuss.scale.x = k; P.dehn.vorn.position.x = (k - 1) * L; P.dehn.mitte.position.x = (k - 1) * L * 0.45; }
+    if (P.shell) P.shell.rotation.z = (st.bob || 0) * (top ? 0 : 1); };
+  // ---- Abläufe: Phasen mit Dauer d, Anfang a, Ende b, Blickrichtung h; f liefert Verformungswerte; walk = Schrittzahl an die Strecke gekoppelt
+  const es = (x) => x * x * (3 - 2 * x), hd = (a, b) => Math.atan2(b[2] - a[2], b[0] - a[0]), flap = (t, hz) => (Math.floor(t * hz * 2) & 1);
+  const L0 = [-2.15, 0, 2.55], L1 = [-1.9, 0, 2.65], L2 = [-2.2, 0, 2.7], F0 = [-2.6, 0.46, 2.3], F1 = [-2.2, 0.55, 2.6], F2 = [-1.9, 0.47, 2.35], S0 = [-1.75, 0, 2.45], S1 = [-1.6, 0, 2.5];
+  const lift = (a, dy) => [a[0], a[1] + dy, a[2]];
+  const ABL = {
+    marienkaefer: { len: 22, ph: [{ d: 6, a: L0, b: L1, h: hd(L0, L1), walk: 1 }, { d: 2, a: L1, h: hd(L0, L1), f: (u, k, t) => ({ wiggle: 1 }) }, { d: 1, a: L1, h: hd(L1, L2), f: (u) => ({ ofen: es(u), wiggle: 0 }) },
+      { d: 2, a: L1, b: L2, h: hd(L1, L2), f: (u, k, t) => ({ ofen: 1, s: flap(t, 20), hang: 1, dy: 0.13 * Math.sin(Math.PI * u) }) }, { d: 1, a: L2, h: hd(L1, L2), f: (u, k, t) => ({ ofen: 1 - es(u), s: flap(t, 20) * (1 - u) }) },
+      { d: 3, a: L2, h: hd(L1, L2), f: () => ({ wiggle: 1 }) }, { d: 7, a: L2, b: L0, h: hd(L2, L0), walk: 1 }] },
+    biene: { len: 24, ph: [{ d: 2, a: F0, h: hd(F0, F1), f: (u, k, t) => ({ ofen: 1, s: flap(t, 20), hang: 1, dy: 0.012 * Math.sin(t * 3) }) },
+      { d: 3, a: F0, b: F1, h: hd(F0, F1), f: (u, k, t) => ({ ofen: 1, s: flap(t, 20), hang: 1, dy: 0.04 * Math.sin(TAU * u) }) },
+      { d: 1, a: F1, b: lift(F1, -0.05), h: hd(F0, F1), f: (u, k, t) => ({ ofen: 1 - 0.7 * es(u), s: flap(t, 20), hang: 1 - u }) },
+      { d: 2.5, a: lift(F1, -0.05), h: hd(F0, F1), f: (u, k, t) => ({ ofen: 0.3 * (1 - es(Math.min(1, k / 0.6))), s: 0.5 + 0.5 * Math.sin(t * 9), wiggle: 1 }) },
+      { d: 1, a: lift(F1, -0.05), b: F1, h: hd(F1, F2), f: (u, k, t) => ({ ofen: 0.3 + 0.7 * es(u), s: flap(t, 20), hang: u }) },
+      { d: 3.5, a: F1, b: F2, h: hd(F1, F2), f: (u, k, t) => ({ ofen: 1, s: flap(t, 20), hang: 1, dy: 0.05 * Math.sin(TAU * u * 1.5) }) },
+      { d: 2.5, a: F2, h: hd(F1, F2), f: (u, k, t) => ({ ofen: 1, s: flap(t, 20), hang: 1, dy: 0.012 * Math.sin(t * 3 + 1) }) },
+      { d: 3.5, a: F2, b: F0, h: hd(F2, F0), f: (u, k, t) => ({ ofen: 1, s: flap(t, 20), hang: 1, dy: 0.04 * Math.sin(TAU * u) }) },
+      { d: 2, a: F0, b: lift(F0, -0.05), h: hd(F2, F0), f: (u, k, t) => ({ ofen: 1 - 0.7 * es(u), s: flap(t, 20), hang: 1 - u }) },
+      { d: 1.5, a: lift(F0, -0.05), h: hd(F2, F0), f: (u, k, t) => ({ ofen: 0, wiggle: 1 }) }, { d: 1.5, a: lift(F0, -0.05), b: F0, h: hd(F0, F1), f: (u, k, t) => ({ ofen: es(u), s: flap(t, 20), hang: u }) }] },
+    schnecke: { len: 24, ph: [{ d: 9, a: S0, b: S1, h: hd(S0, S1), f: (u, k, t) => ({ amp: 0, st: 1 + 0.07 * Math.sin(t * TAU / 2.2), bob: 0.03 * Math.sin(t * TAU / 2.2 + 1), wiggle: 0.5 }) },
+      { d: 1.2, a: S1, h: hd(S0, S1), f: (u) => ({ ein: 1 - 0.88 * es(u) }) }, { d: 2.2, a: S1, h: hd(S0, S1), f: () => ({ ein: 0.12 }) }, { d: 1.6, a: S1, h: hd(S0, S1), f: (u) => ({ ein: 0.12 + 0.88 * es(u), wiggle: u }) },
+      { d: 10, a: S1, b: S0, h: hd(S1, S0), f: (u, k, t) => ({ st: 1 + 0.07 * Math.sin(t * TAU / 2.2), bob: 0.03 * Math.sin(t * TAU / 2.2 + 1), wiggle: 0.5 }) }] },
+    zitronenfalter: { len: 20, ph: [{ d: 11, a: F1, h: 0, fp: (u) => [-2.45 + Math.sin(u * TAU) * 0.3, 0.7 + 0.12 * Math.sin(u * TAU * 2), 2.3 + Math.sin(u * TAU * 2) * 0.22], f: (u, k, t) => ({ ofen: 1, s: 0.5 + 0.5 * Math.sin(t * 14) }) },
+      { d: 2, a: [-2.45, 0.7, 2.3], b: F1, h: hd([-2.45, 0.7, 2.3], F1), f: (u, k, t) => ({ ofen: 1 - es(u) * 0.5, s: 0.5 + 0.5 * Math.sin(t * 10) }) },
+      { d: 4, a: F1, h: hd([-2.45, 0.7, 2.3], F1), f: (u, k, t) => ({ ofen: 0, wiggle: 1 }) }, { d: 3, a: F1, b: [-2.45, 0.7, 2.3], h: hd(F1, [-2.45, 0.7, 2.3]), f: (u, k, t) => ({ ofen: es(u), s: 0.5 + 0.5 * Math.sin(t * 12) }) }] }
+  };
+  // Zustand zur Zeit t (Sekunden): Position, Blickrichtung h (Winkel in der Bodenebene) und Verformungswerte
+  const sched = (name, t) => { const A = ABL[name], sp = SPEC[name], W = sp.cm / 100 / ME * UEB, PH = A.ph; t = ((t % A.len) + A.len) % A.len; let i = 0, t0 = 0; while (i < PH.length - 1 && t > t0 + PH[i].d) t0 += PH[i++].d;
+    const p = PH[i], pr = PH[(i + PH.length - 1) % PH.length], k = t - t0, u = Math.min(1, k / p.d), b = p.b || p.a; let pos = p.fp ? p.fp(u) : p.a.map((v, j) => v + (b[j] - v) * (p.walk ? u : es(u))), h = p.h;
+    if (p.fp) { const q = p.fp(Math.min(1, u + 0.02)); if (Math.hypot(q[0] - pos[0], q[2] - pos[2]) > 1e-5) h = Math.atan2(q[2] - pos[2], q[0] - pos[0]); } else { const dh = ((p.h - pr.h + 3 * Math.PI) % TAU + TAU) % TAU - Math.PI; const tt = Math.min(0.6, p.d); if (k < tt) h = pr.h + dh * es(k / tt); }
+    const st = Object.assign({ amp: 0, gang: 0, hang: 0, ofen: 0, s: 0, ein: 1, st: 1, bob: 0, wiggle: 0, dy: 0 }, p.f ? p.f(u, k, t) : {});
+    if (p.walk) { st.amp = 1; st.gang = Math.hypot(b[0] - p.a[0], b[2] - p.a[2]) * u / (sp.stride * W) * TAU; }
+    st.pos = [pos[0], pos[1] + st.dy, pos[2]]; st.h = h; st.W = W; return st; };
+  // ---- Szene
+  const grp = new THREE.Group(), AN = []; let CAM = 0.6;
+  Object.keys(SPEC).forEach((name) => { const sp = SPEC[name], g = new THREE.Group(), vS = new THREE.Group(), yT = new THREE.Group(), vT = new THREE.Group(), sh = new THREE.Group();
+    const side = build(sp, 'seite', false), top = build(sp, 'oben', false), shd = build(sp, 'seite', true); vS.add(side.root); vT.add(top.root); vT.rotation.x = -Math.PI / 2; yT.add(vT); sh.add(shd.root); g.add(vS, yT); grp.add(g, sh); AN.push({ name, sp, g, vS, yT, side, top, shd, sh }); });
+  const update = (now, az, el) => { const t = now / 1000, topV = el > 0.95, sa = Math.atan2(sun.position.x, sun.position.z); CAM = el;
+    AN.forEach((a) => { const st = sched(a.name, t), W = st.W, dx = Math.cos(st.h), dz = Math.sin(st.h); a.g.position.set(...st.pos); a.sh.position.set(...st.pos);
+      a.vS.visible = !topV; a.yT.visible = topV; a.vS.rotation.y = az; a.vS.scale.set((Math.cos(az) * dx - Math.sin(az) * dz < 0 ? -1 : 1) * W, W, W);
+      a.yT.rotation.y = -st.h; a.yT.position.y = 0.006 + 0.002; a.yT.scale.setScalar(W); a.sh.rotation.y = sa; a.sh.scale.set((Math.cos(sa) * dx - Math.sin(sa) * dz < 0 ? -1 : 1) * W, W, W);
+      apply(topV ? a.top : a.side, a.sp, st, topV, t); apply(a.shd, a.sp, st, false, t); }); };
+  // Eine Art allein in einem Kasten rendern (für das Blatt): name, Ansicht 'seite' oder 'oben', Zustand (Verformungswerte), weißer Grund
+  const bild = (name, view, o) => { const sp = SPEC[name], P = build(sp, view, false), W = 800, H = 600, rt = new THREE.WebGLRenderTarget(W, H), sc = new THREE.Scene(), top = view === 'oben', c = new THREE.OrthographicCamera(-0.9, 0.9, top ? 0.675 : 1.2, top ? -0.675 : -0.15, 0.1, 10);
+    sc.add(new THREE.AmbientLight(0xffffff, 1)); sc.add(P.root); if (top) { P.root.rotation.x = -Math.PI / 2; c.position.set(0, 5, 0); c.up.set(0, 0, -1); c.lookAt(0, 0, 0); } else c.position.set(0, 0, 5); apply(P, sp, Object.assign({ amp: 0, gang: 0.9, hang: 0, ofen: 0, s: 0, ein: 1, st: 1, bob: 0, wiggle: 0 }, o || {}), top, 1.3);
+    const oc = R.getClearColor(new THREE.Color()).getHex(), oa = R.getClearAlpha(); R.setClearColor(0xffffff, 1); R.setRenderTarget(rt); R.render(sc, c); R.setRenderTarget(null); R.setClearColor(oc, oa);
+    const px = new Uint8Array(W * H * 4); R.readRenderTargetPixels(rt, 0, 0, W, H, px); rt.dispose(); const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d'), im = x.createImageData(W, H);
+    for (let y = 0; y < H; y++) im.data.set(px.subarray((H - 1 - y) * W * 4, (H - y) * W * 4), y * W * 4); x.putImageData(im, 0, 0); return cv.toDataURL('image/png'); };
+  // Kamera folgt einem Tier (Voreinstellung mit Artname an sechster Stelle)
+  const folge = (fc) => { const a = AN.find((q) => q.name === fc[5]); return a ? [a.g.position.x, a.g.position.y + 0.02, a.g.position.z, fc[3], fc[4]] : fc; };
+  return { grp, update, SPEC, ABL, bild, sched, UEB, ME, folge };
+})();
+window.__T26 = null;
+window.__klein = (name, view, o) => KLEIN.bild(name, view || 'seite', o);
+window.__kleinSpec = (name) => KLEIN.SPEC[name];
+const figScene = (key, fig, noDog, noBee) => { const G0 = new THREE.Group(); G0.visible = false; scene.add(G0); SPRG[key] = G0; const save = seed; seed = 4242;
   for (let i = 0; i < 5; i++) card(G0, 'lettuce', 'b', BX - 0.95 + i * 0.47, 0.27, BZ + 0.45, { flip: i % 2, sc: 0.95 + (i % 3) * 0.06 });
   for (let i = 0; i < 3; i++) card(G0, 'tomato', 'b', BX - 0.8 + i * 0.8, 0.27, BZ + 0.02, { flip: i % 2 });
   for (let i = 0; i < 7; i++) card(G0, 'carrot', 'b', BX - 1.0 + i * 0.33, 0.27, BZ - 0.48, { flip: i % 2, sc: 0.9 + (i % 3) * 0.08 });
   [[-2.6, 2.3], [-2.2, 2.6], [-2.9, 1.9], [-1.9, 2.35], [-2.5, 1.6]].forEach(([x, z], i) => card(G0, 'poppy', 'b', x, 0, z, { flip: i % 2, sc: 0.85 + (i % 3) * 0.15 }));
   spots(28, (x, z) => card(G0, 'grass', 'b', x, 0, z, { flip: rnd() < 0.5, sc: 0.8 + rnd() * 0.5, noShadow: true }));
   fig(G0); if (!noDog) card(G0, 'dog', 'd', 1.15, 0, 1.75, { heading: 0, sc: 1.2 }); card(G0, 'amsel', 'd', SX + 0.4, 1.8, SZ, { heading: Math.PI, sc: 1.6 });
-  [[-2.5, 0.75, 2.0], [-2.2, 0.85, 2.4]].forEach(([x, y, z], i) => { const b = card(G0, 'bee', 'b', 0, 0, 0, { heading: 0, noShadow: true, sc: 1.8 }); SPRF.push([b, x, y, z, i]); });
+  if (!noBee) [[-2.5, 0.75, 2.0], [-2.2, 0.85, 2.4]].forEach(([x, y, z], i) => { const b = card(G0, 'bee', 'b', 0, 0, 0, { heading: 0, noShadow: true, sc: 1.8 }); SPRF.push([b, x, y, z, i]); });
   seed = save; };
 figScene('d', (G0) => card(G0, 'girl', 'd', 0.45, 0, 1.55));
 figScene('e', (G0) => mvCard(G0, 'g22', 0.45, 0, 1.55, 0.6));
 figScene('f', (G0) => G0.add(PUPPET.grp));
 figScene('g', (G0) => G0.add(VPUP.grp));
 figScene('h', (G0) => G0.add(VDOG.grp), true);
+figScene('i', (G0) => G0.add(KLEIN.grp), true, true);
 // Lichter
 const glowT = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.25, 'rgba(255,240,180,.6)'); r.addColorStop(1, 'rgba(255,220,140,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
 const spr = (col, s) => { const o = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowT, color: col, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false })); o.scale.setScalar(s); return o; };
@@ -949,7 +1114,7 @@ const V = [
 ];
 V.push(Object.assign({}, V[11], { name: '14 Papierschnitt, etwas detaillierter', detail: 1 }), Object.assign({}, V[11], { name: '15 Papierschnitt, viel detaillierter', detail: 2 }), Object.assign({}, V[11], { name: '16 Gärtner und Tiere', figs: 1 }),
   Object.assign({}, V[11], { name: '17 Papierschnitt organisch, sieben Farben', org: 1, p: Object.assign({}, PP, { gelb: '#e8ad2e', braun: '#8c5530' }) }),
-  ...[['18 Sprites abstrakt', 'a'], ['19 Sprites mittel', 'b'], ['20 Sprites detailreich', 'c'], ['21 Figuren wie im Spiel, flach', 'd'], ['22 Gärtnerin nach externem Entwurf', 'e'], ['23 Gärtnerin als Gliederpuppe', 'f'], ['24 Gliederpuppe als Vektorflächen', 'g'], ['25 Dackel als Daumenkino', 'h']].map(([name, spr]) => Object.assign({}, V[11], { name, spr, p: Object.assign({}, PP, { gelb: '#e8ad2e', braun: '#8c5530' }) })));
+  ...[['18 Sprites abstrakt', 'a'], ['19 Sprites mittel', 'b'], ['20 Sprites detailreich', 'c'], ['21 Figuren wie im Spiel, flach', 'd'], ['22 Gärtnerin nach externem Entwurf', 'e'], ['23 Gärtnerin als Gliederpuppe', 'f'], ['24 Gliederpuppe als Vektorflächen', 'g'], ['25 Dackel als Daumenkino', 'h'], ['26 Kleintiere aus einer Vorlage', 'i']].map(([name, spr]) => Object.assign({}, V[11], { name, spr, p: Object.assign({}, PP, { gelb: '#e8ad2e', braun: '#8c5530' }) })));
 const apply = () => {
   scene.traverse((o) => { if (o.isMesh && o.userData.lvl) o.visible = (V[VI].detail || 0) >= o.userData.lvl; });
   const vo = V[VI], og = !!vo.org, sp = vo.spr; FIGS.forEach((g) => g.visible = !!vo.figs); ORG.visible = og; BASEFIG.forEach((m) => m.visible = !vo.figs && !og && !sp);
@@ -991,8 +1156,8 @@ document.getElementById('prev').onclick = () => { VI = (VI + V.length - 1) % V.l
 document.querySelector('#diag span').onclick = () => document.getElementById('diag').classList.toggle('open');
 document.getElementById('rot').onclick = () => { ROT = !ROT; apply(); };
 // Nahansicht für 16: Gesamt → Gärtner und Beet → Schuppen → Wiese → Baum und Zaun
-const FOCI = [null, [-1.0, 0.5, 0.4, 2.5], [0.6, 0.6, -1.0, 2.4], [1.3, 0.2, 1.3, 2.8], [-1.8, 0.4, 1.7, 2.6], [0.1, 0.45, 0.6, 3.2], [0.05, 0.55, 0.45, 9], [2.4, 0.2, 2.5, 3.2]]; let FOC = +HQ.get('f') || +Q.get('f') || 0;
-document.getElementById('nah').onclick = () => { FOC = (FOC + 1) % FOCI.length; };
+const FOCI = [null, [-1.0, 0.5, 0.4, 2.5], [0.6, 0.6, -1.0, 2.4], [1.3, 0.2, 1.3, 2.8], [-1.8, 0.4, 1.7, 2.6], [0.1, 0.45, 0.6, 3.2], [0.05, 0.55, 0.45, 9], [2.4, 0.2, 2.5, 3.2], [-2.1, 0.4, 2.55, 6], [-2.1, 0.0, 2.6, 7, 1.25], [0, 0, 0, 40, 0.6, 'marienkaefer'], [0, 0, 0, 25, 0.6, 'biene'], [0, 0, 0, 22, 0.6, 'schnecke'], [0, 0, 0, 28, 1.25, 'marienkaefer']]; let FOC = +HQ.get('f') || +Q.get('f') || 0;
+document.getElementById('nah').onclick = () => { FOC = (FOC + 1) % (V[VI].spr === 'i' ? FOCI.length : 8); };
 // Kleidung (zu 24): Hash k=latzhose oder der Knopf; standardmäßig aus
 let KSEL = HQ.get('k') || Q.get('k') || null; if (!KLEID.saetze[KSEL]) KSEL = null; VPUP.setK(KSEL);
 document.getElementById('kl').onclick = () => { KSEL = KSEL ? null : Object.keys(KLEID.saetze)[0]; VPUP.setK(KSEL); document.getElementById('kl').classList.toggle('on', !!KSEL); };
@@ -1020,7 +1185,7 @@ const drawHud = () => { if (!sun.castShadow || !sun.shadow.map) return; hudM.uni
   R.autoClear = false; R.setScissorTest(true); R.setViewport(8, 80, s, s); R.setScissor(8, 80, s, s); R.clear(); R.render(hudS, hudC); R.setScissorTest(false); R.setViewport(0, 0, innerWidth, innerHeight); R.autoClear = true; };
 let fr = 0, ft = performance.now(), last = performance.now();
 const loop = (now) => { const dt = Math.min(0.05, (now - last) / 1000); last = now; if (ROT) az += dt * 0.12;
-  const el = 0.6, d = 20, fc = FOCI[FOC] || [0, 0.6, 0, 1]; cam.position.set(fc[0] + Math.sin(az) * Math.cos(el) * d, Math.sin(el) * d + fc[1], fc[2] + Math.cos(az) * Math.cos(el) * d); cam.lookAt(fc[0], fc[1], fc[2]);
+  const d = 20, fc0 = FOCI[FOC] || [0, 0.6, 0, 1], el = fc0[4] != null ? fc0[4] : 0.6, fc = fc0[5] ? KLEIN.folge(fc0) : fc0; cam.position.set(fc[0] + Math.sin(az) * Math.cos(el) * d, Math.sin(el) * d + fc[1], fc[2] + Math.cos(az) * Math.cos(el) * d); cam.lookAt(fc[0], fc[1], fc[2]);
   if (cam.zoom !== fc[3]) { cam.zoom = fc[3]; cam.updateProjectionMatrix(); }
   if (V[VI].spr) { const rx = Math.cos(az), rz = -Math.sin(az);
     SPRS.forEach(([m, h, fl]) => { if (h === 'grp') { m.rotation.y = az; return; } if (!Object.values(SPRG).includes(m.parent)) return; m.rotation.y = az; m.scale.x = (h == null ? fl : (Math.cos(h) * rx + Math.sin(h) * rz < 0 ? -1 : 1)); });
@@ -1028,7 +1193,8 @@ const loop = (now) => { const dt = Math.min(0.05, (now - last) / 1000); last = n
   if (V[VI].spr === 'e') { const sa = Math.atan2(sun.position.x, sun.position.z); MV.forEach((o) => { let [v, fl] = MVPICK(o.h, az); o.vis.material = smat(o.base + v, 'd'); o.vis.rotation.y = az; o.vis.scale.x = fl;
     [v, fl] = MVPICK(o.h, sa); o.pr.customDepthMaterial = sdep(o.base + v, 'd'); o.pr.scale.x = fl; }); }
   if (V[VI].spr === 'g') VPUP.update(window.__T23 != null ? window.__T23 * 1000 : now, az);
-  if (V[VI].spr === 'h') { const t25 = window.__T25 != null ? window.__T25 * 1000 : now; if (VPUP.grp.parent !== SPRG.h) SPRG.h.add(VPUP.grp); VPUP.update(t25, az); VDOG.update(t25, az); } else if (VPUP.grp.parent !== SPRG.g) SPRG.g.add(VPUP.grp);
+  if (V[VI].spr === 'h') { const t25 = window.__T25 != null ? window.__T25 * 1000 : now; if (VPUP.grp.parent !== SPRG.h) SPRG.h.add(VPUP.grp); VPUP.update(t25, az); VDOG.update(t25, az); } else if (V[VI].spr !== 'i' && VPUP.grp.parent !== SPRG.g) SPRG.g.add(VPUP.grp);
+  if (V[VI].spr === 'i') { const t26 = window.__T26 != null ? window.__T26 * 1000 : now; if (VPUP.grp.parent !== SPRG.i) SPRG.i.add(VPUP.grp); VPUP.update(t26, az); KLEIN.update(t26, az, el); }
   if (V[VI].spr === 'f') PUPPET.update(window.__T23 != null ? window.__T23 * 1000 : now, az);
   if (V[VI].org) FLYO.forEach(([g, x, y, z, i]) => { const u = now / 1000 * (1.1 + i * 0.2) + i * 2; g.position.set(x + Math.sin(u) * 0.25, y + Math.sin(u * 2.3) * 0.06, z + Math.cos(u * 0.8) * 0.2); g.rotation.y = -u * 0.8 + Math.PI / 2; });
   if (V[VI].figs) FLY.forEach(([g, x, y, z, i]) => { const u = now / 1000 * (1.3 + i * 0.2) + i * 2; g.position.set(x + Math.sin(u) * 0.25, y + Math.sin(u * 2.3) * 0.06, z + Math.cos(u * 0.8) * 0.2); g.rotation.y = -u * 0.8 + Math.PI / 2; });

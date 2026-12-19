@@ -215,3 +215,36 @@ Rollen des Dackels: B Fell, Bd dunkles Fell (Ohr, ferne Beine), **Bh helles Fell
 **Weiteres Tier hinzufügen:** ein Prompt für das Posenblatt (Seitenansicht, gleiche Größe, weißer Grund, Bewegungsstriche egal), eine JSON-Datei nach dem Muster von `dackel-daumenkino.json` (Bildname je Pose in Lesereihenfolge, Zeilenzahlen, Palette aus den Rollen), ein Skriptlauf. Danach nur noch den Ablauf (Bildfolge) schreiben.
 
 Offen: Die Pfade könnten mit Rollen-Zusammenfassung über Bilder hinweg kleiner werden. Die Creme des Bauchs wirkt dünner als im Original, weil das Original dort Mischtöne zwischen Creme und Tan hat.
+
+## 26 Kleintiere aus einer Vorlage
+
+Kleine Tiere kommen nicht als Bild von außen, sondern aus einer Fabrik in der Seite (`KLEIN`), die aus einem Parameterblock Flächennetze baut (ein Netz je Form, Farbe über Rollen). Kein Skript, keine Bilddatei. Die Szene ist dieselbe wie bei 24 (`figScene`, Gärtnerin läuft mit, Hund und die alten Bienen sind weggelassen).
+- **Größe:** Gärtnerin 1,0 = 1,6 m. Alle Tiere sind **4-fach übertrieben** (`UEB` in `KLEIN`): Biene 1,5 cm → 0,0375, Marienkäfer 0,8 cm → 0,02, Schnecke 3,5 cm → 0,0875, Zitronenfalter 2,5 cm Körperlänge → 0,0625 Welteinheiten. In der Gesamtansicht sind sie deshalb kaum zu sehen, in den Nahstufen schon.
+- **Ansichten:** Seite (stehende Tafel zur Kamera, nach Blickrichtung gespiegelt) und Aufsicht (liegt flach, dreht sich mit der Blickrichtung). Gewählt nach dem Höhenwinkel der Kamera: über 0,95 Aufsicht, sonst Seite. Die Seite hat sonst immer 0,6, nur die Nahstufe „Aufsicht“ ist steil (Voreinstellung mit fünftem Wert).
+- **Material:** wie `rmat`, aber die Normale bleibt immer nach oben. Sonst würden gedrehte Flügel und die flach liegende Aufsicht dunkler schattiert als der Körper.
+- **Schatten:** unsichtbare Kopie der Seitenansicht, zur Sonne gedreht.
+
+**Ein Eintrag in `SPEC` (hier der Marienkäfer, gekürzt):**
+
+```js
+marienkaefer: { name: 'Marienkäfer', cm: 0.8, stride: 0.6,
+  seg: [{ n: 'schale', x: -0.07, y: 0.1, l: 0.8, h: 0.5, b: 0.78, e: 2.3, halb: 1, r: 'R', z: 1, decke: 0.17, naht: 'K' }, /* kopf, hals, bauch */],
+  muster: [{ auf: 'schale', art: 'punkte', n: 7, gr: 0.075, seed: 3, sym: 1, r: 'K' }, { auf: 'hals', art: 'punkte', pos: [[0.1, 0.5], [0.1, -0.5]], gr: 0.045, r: 'C' }],
+  fluegel: [{ n: 'unter', x: 0.17, y: 0.3, q: 0.1, l: 0.78, w: 0.26, winkel: [180, 125, 70], winkelT: [10, 50, 75], r: 'Cd', nur: 'offen' }],
+  beine: { n: 3, x: [0.3, 0.06, -0.2], y: 0.11, q: 0.3, l1: 0.1, l2: 0.1, w: 0.04, r: 'K', rf: 'Kd' },
+  fuehler: { n: 2, x: 0.5, y: 0.26, q: 0.08, l: 0.2, w: 0.035, winkel: [50, 30], winkelT: [35, -35], r: 'K' } }
+```
+- **Maße** in Körperlängen (x nach vorn, y nach oben, in der Aufsicht y seitlich). Körperteile `seg` (Mitte `x`/`y`, Länge `l`, Höhe `h` in der Seite, Breite `b` oben, Formexponent `e` als Superellipse, `halb` = Kuppel, Rolle `r`, Reihenfolge `z`). Winkel in Grad.
+- **Muster:** `punkte` (Anzahl `n`, Größe `gr`, `seed`, `sym` = gespiegelte Paare, oder feste Liste `pos`) werden auf die Kuppel abgebildet und zur Kamera verkürzt. `streifen` (Anzahl, Breite, von/bis) folgen der Körperform. Auf Flügel geht `punkte` ebenfalls (`auf` = Flügelname).
+- **Flügel:** Blattform (`l`, `w`, Profil `a`/`b`), Ansatz, Winkel `[Ruhe, Schlag 1, Schlag 2]` für Seite (`winkel`) und Aufsicht (`winkelT`, Spreizung nach außen). `decke` an einem `seg` lässt die Flügeldecke um das Scharnier aufklappen. Beine: zwei Glieder, Dreiergang. Fühler und Augenstiele: Stiel mit optionaler Kugel, fahren ein. `schale`: Schneckenhaus als Scheibe mit Spirale (`windungen`, zwei Rollen). `dehn`: Teile, die sich beim Kriechen strecken und mitschieben.
+- **Rollen:** nur aus der Tabelle der Seite (`SC`). Ein Rollenname `H` für das Hellbraun gibt es dort nicht, die Schale nimmt `Bh` (helles Fell des Dackels) und `Bhd`; Körper der Schnecke `Sd` und `C`.
+
+**Ablauf einer Art** (`ABL`, Phasen mit Dauer, Anfang, Ende, Blickrichtung, Verformungswerte): Marienkäfer läuft mit Beintakt (an die Strecke gekoppelt), bleibt stehen, klappt die Decken auf, hüpft mit schlagenden Unterflügeln (20 Hz, zwei Winkel im Wechsel), landet, läuft zurück. Biene schwebt mit schnellem Flügelschlag, fliegt zwischen den Mohnblüten, landet und wartet. Schnecke kriecht (Körper dehnt und zieht sich zusammen, Haus wippt), die Augenstiele fahren ein und wieder aus. Zitronenfalter fliegt eine Acht, landet mit geschlossenen Flügeln.
+
+**Neue Art:** einen Eintrag in `SPEC` und einen Ablauf in `ABL` schreiben, mehr nicht. Prüfen mit `window.__klein('name', 'seite'|'oben', { ofen: 1, s: 1 })` (liefert ein PNG, Verformungswerte `ofen` Decken/Flügel auf, `s` Schlagstellung, `ein` Stiele, `st` Dehnung, `amp`/`gang` Beinschritt, `hang` Beine hängend).
+
+**Bedienung:** Knopf „Nah“ schaltet in 26 weiter durch: Bühne (Seite), Bühne Aufsicht, dann Kamera folgt Marienkäfer, Biene, Schnecke, Marienkäfer von oben (`#f=8` … `#f=13`). `window.__T26` friert die Zeit ein, der Knopf „Kleidung“ gilt auch hier für die Gärtnerin.
+
+**Bilder** (`node stil/kleintiere-bilder.js` aus `tests/`): `blatt-kleintiere-26.jpg` (je Art Seite und Aufsicht, ruhig und in Aktion, links der Parameterblock), `v26-gesamt.jpg`, `v26-nah.jpg` (Bühne), `v26-nah-kaefer.jpg`, `v26-nah-biene.jpg`, `v26-aufsicht.jpg`.
+
+**Schwach:** Der Zitronenfalter wirkt wie ein gelbes Blatt, die Flügelform ist zu rund. Die Beine sind starre Striche, die Biene hat keinen Flaum. Die Blüten-Landepunkte sind geschätzt (Mohn ist eine Tafel). Ohne Zoom sind die Tiere zu klein, um zu lesen. Aufsicht hat keine Schnecke mit Haus aus anderem Winkel, das Haus ist nur gestaucht.
