@@ -6,6 +6,14 @@ Dieses Regelwerk soll reichen, um Figuren, Tiere, Werkzeuge und Möbel im Stil v
 
 ## 1. Was wie gebaut wird
 
+**Festgelegt am 19.12. mit David:** Alles, was als Vektor vorliegt (Menschen, Tiere, Pflanzen, Werkzeug), wird im Spiel als Vektorfläche dargestellt, wie in Variante 24:
+- Dreiecksnetze aus den SVG-Pfaden
+- eine gemeinsame Materialfarbe je Farbrolle
+- Gelenke als Knoten im Szenenbaum
+- Schatten über eine unsichtbare Schattenpuppe, die zur Sonne gedreht ist
+
+Pixelbild-Tafeln gibt es nur noch übergangsweise.
+
 | Art | Bauweise | Grund |
 |---|---|---|
 | Landschaft, Beete, Wege, Gebäude, große Möbel (Bank, Tisch, Regentonne) | 3D-Papierschnitt wie Variante 12 | Man geht darum herum, die Kamera dreht sich |
@@ -89,6 +97,22 @@ Dieses Regelwerk soll reichen, um Figuren, Tiere, Werkzeuge und Möbel im Stil v
 
   Mit `qb` würde die Seite bis 112° reichen, `qb` bis 158°. Bei negativem a wird gespiegelt.
 - Die Schattenkopie soll die Ansicht von der Sonne aus nehmen. Variante 22 tut das, Variante 23 nimmt noch die Kameraansicht.
+
+### Anzahl der Ansichten je Art
+
+Heute hat die Gärtnerin drei gezeichnete Ansichten (f, q, s). Durch Spiegeln werden daraus fünf Richtungen auf der Vorderseite; für die Rückseite wird behelfsweise die Seitenansicht genommen.
+
+Ziel ist eine Ansicht alle 45°. Feiner lohnt nicht: Der Sprung zwischen gezeichneten Ansichten passt zum Papiertheater. Er lässt sich mit einem kurzen Umklappen weicher machen (Breite für 0,1 s auf null und zurück, wie eine Pappfigur, die man dreht).
+
+| Art | Gezeichnete Ansichten | Richtungen mit Spiegeln | Grund |
+|---|---|---|---|
+| Menschen | 5: f, q, s, qb, b | 8 | Hauptfigur, nah zu sehen, läuft in alle Richtungen |
+| Vierbeiner (Hund, Katze, Fuchs, Hase) | 5: f, q, s, qb, b | 8 | Laufen viel herum, Seite ist die wichtigste |
+| Igel, Schnecke, Frosch, Ente | 3: f, s, b | 6 | Klein und langsam |
+| Vögel, Insekten | 2: s, f | 4 | Sehr klein, meist seitlich oder fliegend |
+| Pflanzen | 1, bei unsymmetrischen 2 (s, f) | 2 bis 4 | Fast rund, drehen sich mit der Kamera |
+| Werkzeug, Requisiten in der Hand | 1–2 | – | Hängen an der Hand der Figur |
+| Möbel, Gebäude, Beete | – | – | 3D-Papierschnitt |
 
 ## 6. Gelenkstandard
 
@@ -191,7 +215,6 @@ Automatisch, für jedes neue Teil und jede Bewegung:
 
 ## 10. Offen
 
-- **Darstellung:** Variante 24 zeigt die Puppe als Vektorflächen: Dreiecksnetze aus den SVG-Pfaden, eine Materialfarbe je Rolle, Gelenke im Szenenbaum, Schattenpuppe zur Sonne. Die Kanten sind bei jedem Zoom scharf. Wenn David zustimmt, ist das der Weg für das Spiel (C2). Die Pixelbild-Tafeln bleiben dann nur noch für Gras und sehr kleine Dinge.
 
 - **Teileblatt hinten:** fehlt. Bis dahin nimmt die Puppe für hinten die Seitenansicht. Ein Prompt dafür ist Blatt B der Vorlage oben, mit `qb` und `b`.
 - **Kleine Detailstufe:** fehlt für die Puppe (Abschnitt 4).
