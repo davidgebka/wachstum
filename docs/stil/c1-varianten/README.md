@@ -97,3 +97,15 @@ Nach Davids Rückmeldung (19.12., mit Screenshot aus dem Spiel): Die Detaillieru
 - **Hund:** liegend, Schlappohr, geschlossenes Auge und Lächeln, heller Bauch, Schnauze und Pfoten. **Amsel:** gelber Augenring und Schnabel, Flügel als dunklere Lage.
 - **Ohne Striche:** Brille, Lächeln, Augen und Riemen sind gefüllte Flächen (Ringe mit `evenodd`), keine Linien.
 - **Für C2:** Statt alle Figuren neu zu zeichnen, lässt sich der bestehende Zeichencode (`64-figur.js`, `67-hund.js`, `66-getier.js`) umstellen: Farben über Rollen der Palette, Linien als Flächen. Dann bleiben alle Einstellungen des Charaktermenüs (Frisuren, Kleidung, Fellfarben) erhalten.
+
+## Gärtnerin nach externem Entwurf (22)
+
+Grundlage: `../entwuerfe/gaertnerin-extern-1.jpg`, erzeugt mit `../prompt-gaertnerin.md`. Variante 22 zeichnet die Gärtnerin daraus als SVG nach, in vier Ansichten (vorn, dreiviertel, Seite, hinten; `ART.g22f/q/s/b`).
+- Die Ansicht wählt sich im Loop nach dem Winkel zwischen Blickrichtung der Figur und Kamera (`MVPICK`), für die andere Seite gespiegelt. Bis 22° vorn, bis 68° dreiviertel, bis 126° Seite, darüber hinten. Eine Dreiviertel-Rückansicht fehlt noch.
+- Die Schattenkopie wählt ihre Ansicht nach der Sonne, der Schatten zeigt also die richtige Silhouette (Dutt im Profil).
+- Haut ist eine neue Farbrolle `S` (#f3c594). Brille als ausgeschnittene Ringe, Mund als Sichel, Werkzeug als Flächen; keine Striche.
+- Teilflächen (Körper, Ärmel) sind einzelne Pfade: in einem gemeinsamen Pfad löschen sich gegenläufige Umrisse aus.
+- Der Körper ist horizontal auf 0,84 gestaucht, damit Kopf und Rumpf im Verhältnis zum Entwurf passen.
+- Noch abweichend vom Entwurf: Ärmel weniger bauschig, Sandalen von vorn statt von oben, keine vereinfachte kleine Fassung (der Entwurf hat eine).
+
+Bilder: `blatt-gaertnerin-22.jpg` (oben Entwurf, unten SVG groß und in 110 und 60 px), `v22-gesamt.jpg`, `v22-nah3.jpg`. Nächste Ausbaustufe fragt `../prompt-gaertnerin-2.md` beim externen Agenten an: Dreiviertel-Rückansicht, Gliederpuppen-Teile, Posen, Gesichter.

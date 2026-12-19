@@ -46,7 +46,7 @@ if (!__T.includes('nofix')) { const ch = THREE.ShaderChunk, k = 'shadowmap_pars_
 {
 const Q = new URLSearchParams(location.search);
 let SUNH = +HQ.get('s') || +Q.get('sun') || 9;
-let VI = Math.max(1, Math.min(21, +HQ.get('v') || +Q.get('v') || 1)) - 1, ROT = !Q.has('still');
+let VI = Math.max(1, Math.min(22, +HQ.get('v') || +Q.get('v') || 1)) - 1, ROT = !Q.has('still');
 if (Q.has('still')) document.body.classList.add('still');
 const R = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, alpha: true });
 R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.shadowMap.enabled = true;
@@ -445,7 +445,7 @@ oflyer(0.9, 0.7, 0.4, () => { put('ink', ttube([[-0.03, 0, 0], [0.03, 0, 0]], 0.
 // ihre Rolle tragen und der Shader die Farbe aus der aktuellen Palette einsetzen (Jahreszeit, Tageszeit, Wetter, Region).
 const SPRG = { a: new THREE.Group(), b: new THREE.Group(), c: new THREE.Group() }; Object.values(SPRG).forEach((g) => { g.visible = false; scene.add(g); });
 const SPRS = [], SPRP = [], SPRF = [];
-const SC = { R: '#e3261c', G: '#2e6b22', Y: '#e8ad2e', B: '#8c5530', K: '#1c1716', C: '#f2e4c2', P: '#d98d96' };
+const SC = { R: '#e3261c', G: '#2e6b22', Y: '#e8ad2e', B: '#8c5530', K: '#1c1716', C: '#f2e4c2', P: '#d98d96', S: '#f3c594' };
 const cmix = (a, b, t) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), t).getHexString();
 Object.keys(SC).forEach((k) => { SC[k + 'd'] = cmix(SC[k], '#4a2f52', 0.32); SC[k + 'l'] = cmix(SC[k], '#fff6e0', 0.3); });
 const dots = (x0, y, n, dx, r, c) => [...Array(n)].map((_, i) => `<circle fill='{${c}}' cx='${x0 + i * dx}' cy='${y}' r='${r}'/>`).join('');
@@ -549,11 +549,13 @@ const TEXC = {}, texOf = (name, lvl) => { const k = name + lvl; if (TEXC[k]) ret
   img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgOf(name, lvl)); return (TEXC[k] = t); };
 const cardGeo = (w, h, ax) => { const g = new THREE.PlaneGeometry(w, h); g.translate(ax == null ? 0 : ax, h / 2, 0); const n = g.attributes.normal; for (let i = 0; i < n.count; i++) n.setXYZ(i, 0, 1, 0); return g; };
 const SMAT = {}, SDEP = {}, proxyM = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, side: THREE.DoubleSide });
+const smat = (name, lvl) => SMAT[name + lvl] || (SMAT[name + lvl] = patch(new THREE.MeshLambertMaterial({ map: texOf(name, lvl), alphaTest: 0.5, side: THREE.DoubleSide }), false));
+const sdep = (name, lvl) => SDEP[name + lvl] || (SDEP[name + lvl] = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: texOf(name, lvl), alphaTest: 0.5, side: THREE.DoubleSide }));
 // card: sichtbare Tafel (zur Kamera) und Schattenkopie (zur Sonne). heading: Laufrichtung in der Welt (Winkel), null = frontal/ohne Spiegeln.
 const card = (to, name, lvl, x, y, z, o) => { o = o || {}; const [w0, h0] = ART[name].s, sc = o.sc || 1, w = w0 * sc, h = h0 * sc, t = texOf(name, lvl);
-  const mk = name + lvl, m = SMAT[mk] || (SMAT[mk] = patch(new THREE.MeshLambertMaterial({ map: t, alphaTest: 0.5, side: THREE.DoubleSide }), false)), g = cardGeo(w, h, o.ax ? o.ax * w : 0);
+  const m = smat(name, lvl), g = cardGeo(w, h, o.ax ? o.ax * w : 0);
   const vis = new THREE.Mesh(g, m); vis.position.set(x, y, z); vis.receiveShadow = false; vis.castShadow = false; to.add(vis);
-  if (!o.noShadow) { const pr = new THREE.Mesh(g, proxyM); pr.position.set(x, y, z); pr.castShadow = true; pr.customDepthMaterial = SDEP[mk] || (SDEP[mk] = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: t, alphaTest: 0.5, side: THREE.DoubleSide })); to.add(pr); SPRP.push(pr); }
+  if (!o.noShadow) { const pr = new THREE.Mesh(g, proxyM); pr.position.set(x, y, z); pr.castShadow = true; pr.customDepthMaterial = sdep(name, lvl); to.add(pr); SPRP.push(pr); }
   SPRS.push([vis, o.heading == null ? null : o.heading, o.flip ? -1 : 1]); return vis; };
 ['a', 'b', 'c'].forEach((L) => { const G0 = SPRG[L], save = seed; seed = 4242;
   for (let i = 0; i < 5; i++) card(G0, 'lettuce', L, BX - 0.95 + i * 0.47, 0.27, BZ + 0.45, { flip: i % 2, sc: 0.95 + (i % 3) * 0.06 });
@@ -596,15 +598,83 @@ Object.assign(ART, {
     <path fill='{K}' d='M6 28 L22 35 L21 40 L3 34Z'/><rect fill='{B}' x='31' y='44' width='2.2' height='14'/><rect fill='{B}' x='37' y='44' width='2.2' height='14'/><rect fill='{B}' x='29' y='57' width='6' height='1.6'/><rect fill='{B}' x='35' y='57' width='6' height='1.6'/>
     <ellipse fill='{K}' cx='34' cy='35' rx='18' ry='12.5' transform='rotate(-12 34 35)'/><circle fill='{K}' cx='50' cy='23' r='10'/><path fill='{Kd}' d='M20 31 C28 27 42 29 47 37 C39 43 27 43 19 38Z'/>
     <path fill='{K}' d='M24 36 C30 34 38 35 43 38 C36 41 29 41 24 39Z'/><path fill='{Y}' d='M57 22 L68 24.5 L57 27.5Z'/><path fill='{Y}' fill-rule='evenodd' d='${ring(53, 20.5, 4.2, 2.4)}'/><circle fill='{K}' cx='53' cy='20.5' r='2.4'/><circle fill='{C}' cx='53.8' cy='19.7' r='0.8'/>`]] } });
-{ const G0 = new THREE.Group(); G0.visible = false; scene.add(G0); SPRG.d = G0; const save = seed; seed = 4242;
+// Variante 22: Gärtnerin nach dem externen Entwurf (docs/stil/entwuerfe/gaertnerin-extern-1.jpg) als SVG in vier Ansichten:
+// vorn (f), dreiviertel (q), Seite (s), hinten (b). Die Ansicht wählt sich nach dem Winkel zwischen Blickrichtung der Figur und
+// Kamera, gespiegelt für die andere Seite; die Schattenkopie wählt ihre Ansicht nach der Sonne. Haut ist eine neue Farbrolle (S).
+// Körper schmaler gestaucht (0,84) wie im Entwurf. Keine Striche: Brille als ausgeschnittene Ringe, Mund als Sichel, Werkzeug als Flächen.
+const ringE = (cx, cy, rx, ry, ix, iy) => `M${cx - rx} ${cy} a${rx} ${ry} 0 1 0 ${2 * rx} 0 a${rx} ${ry} 0 1 0 ${-2 * rx} 0Z M${cx - ix} ${cy} a${ix} ${iy} 0 1 0 ${2 * ix} 0 a${ix} ${iy} 0 1 0 ${-2 * ix} 0Z`;
+const G22 = (() => {
+  // Teilflächen einzeln zeichnen: in einem gemeinsamen Pfad würden sich gegenläufige Umrisse (Ärmel, Körper) auslöschen
+  const sub = (d, fill) => d.trim().split(/\s(?=M)/).map((x) => `<path${fill ? ` fill='${fill}'` : ''} d='${x}'/>`).join('');
+  let kid = 0; const strp = (d) => { const id = 'k' + (++kid); return `${sub(d, '{R}')}<clipPath id='${id}'>${sub(d)}</clipPath><g clip-path='url(#${id})'>${[40.4, 44.4, 48.4, 52.4, 56.4, 60.4].map((y) => `<rect fill='{Y}' x='0' y='${y}' width='60' height='2.1'/>`).join('')}</g>`; };
+  const shirtF = (dx, wl, wr) => `M${14 + dx} 43 C${15 + dx} 39 ${21 + dx} 38 ${30 + dx} 38 C${39 + dx} 38 ${45 + dx} 39 ${46 + dx} 43 L${46.5 + dx} 63 L${13.5 + dx} 63Z M${16 + dx} 39 C${16 - wl} 37.5 ${15 - wl} 42 ${15 - wl} 50 C${15 - wl * 0.5} 53 ${17} 53 ${18 + dx} 51Z M${44 + dx} 39 C${44 + wr} 37.5 ${45 + wr} 42 ${45 + wr} 50 C${45 + wr * 0.5} 53 ${43 + dx * 2} 53 ${42 + dx} 51Z`;
+  const feetF = (dx) => [[19.5, 0], [40.5, 0]].map(([x]) => { x += dx; return `<ellipse fill='{S}' cx='${x}' cy='105.6' rx='5.6' ry='2.8'/><rect fill='{B}' x='${x - 6.4}' y='106.7' width='12.8' height='3' rx='1.5'/><rect fill='{B}' x='${x - 5.4}' y='102.4' width='10.8' height='2' rx='1'/><rect fill='{B}' x='${x - 5.8}' y='104.8' width='11.6' height='1.7' rx='0.8'/>`; }).join('');
+  const legsF = `<path fill='{S}' d='M17 82 L25.5 82 L25 104 L18 104Z M34.5 82 L43 82 L42 104 L35 104Z'/>`;
+  const shortsF = (slit) => `<path fill='{G}' d='M14 62 L46 62 L47.5 84 L31 84 L30 ${slit} L29 84 L12.5 84Z'/><path fill='{Gd}' d='M12.7 80.6 L29.4 80.6 L29 84 L12.5 84Z M30.6 80.6 L47.3 80.6 L47.5 84 L31 84Z'/>`;
+  const armsF = (dl, dr) => `<path fill='{S}' d='M${8.6 + dl} 49 L${14 + dl} 49 L${14.6 + dl} 66 C${14.6 + dl} 70.5 ${8 + dl} 70.5 ${8 + dl} 66Z M${46 + dr} 49 L${51.4 + dr} 49 L${52 + dr} 66 C${52 + dr} 70.5 ${45.4 + dr} 70.5 ${45.4 + dr} 66Z'/>`;
+  const toolsF = (dx) => `<rect fill='{Bd}' x='${16.2 + dx}' y='55.5' width='2' height='9' rx='0.8'/><path fill='{Cd}' d='M${21.5 + dx} 52.5 C${24.5 + dx} 55 ${24.8 + dx} 60 ${23 + dx} 64 L${20 + dx} 64 C${18.2 + dx} 60 ${18.5 + dx} 55 ${21.5 + dx} 52.5Z'/>
+    <path fill='{B}' d='M${15 + dx} 64 L${24.8 + dx} 64 L${24.3 + dx} 75 Q${19.8 + dx} 77.2 ${15.5 + dx} 75Z'/><path fill='{Bd}' d='M${15 + dx} 64 L${24.8 + dx} 64 L${24.6 + dx} 67.6 L${15.2 + dx} 67.6Z'/><rect fill='{Y}' x='${19 + dx}' y='66.6' width='2' height='2.2'/>
+    <rect fill='{C}' x='${34 + dx}' y='59.8' width='4.6' height='7.4' rx='1'/>${[61.3, 63.2, 65.1].map((y) => `<rect fill='{Cd}' x='${34 + dx}' y='${y}' width='4.6' height='0.8'/>`).join('')}
+    <path fill='{Cd}' fill-rule='evenodd' d='${ring(40.4 + dx, 61, 1.7, 0.8)} ${ring(43.4 + dx, 61, 1.7, 0.8)}'/><path fill='{Cd}' d='M${40.8 + dx} 62.5 L${42 + dx} 72.5 L${42.4 + dx} 62.8Z M${43 + dx} 62.5 L${42.3 + dx} 72 L${41.9 + dx} 63.5Z'/>`;
+  const beltF = (bx) => `<rect fill='{Bd}' x='13.4' y='61.8' width='33.2' height='3.6' rx='1'/>${bx == null ? '' : `<path fill='{Y}' fill-rule='evenodd' d='M${bx - 2.5} 61.3 h5 v4.6 h-5Z M${bx - 1.3} 62.5 h2.6 v2.2 h-2.6Z'/>`}`;
+  const eyes = (pts) => pts.map(([x, y]) => `<circle fill='{K}' cx='${x}' cy='${y}' r='1.7'/><circle fill='{C}' cx='${x + 0.6}' cy='${y - 0.6}' r='0.6'/>`).join('');
+  const f = `<g transform='matrix(0.84 0 0 1 4.8 0)'>${feetF(0)}${legsF}${shortsF(77)}${armsF(0, 0)}${strp(shirtF(0, 8, 8))}<path fill='{S}' d='M25 37.6 Q30 42.6 35 37.6Z'/>${beltF(30)}${toolsF(0)}</g>
+    <rect fill='{S}' x='26' y='33' width='8' height='6'/><circle fill='{Bd}' cx='30' cy='6.4' r='5.4'/><circle fill='{B}' cx='30' cy='5.6' r='5.4'/><circle fill='{B}' cx='30' cy='22.6' r='16'/>
+    <circle fill='{S}' cx='15.2' cy='27.2' r='3'/><circle fill='{S}' cx='44.8' cy='27.2' r='3'/><circle fill='{S}' cx='30' cy='24' r='15'/>
+    <path fill='{B}' d='M14.8 26 C14 13 21 8.5 30 8.5 C39 8.5 46 13 45.2 26 C44 19 41 15.5 36 14.5 C33 16.5 27 17.5 21 17 C18.5 19 16.2 22 14.8 26Z'/>
+    <path fill='{B}' d='M15.4 21 C14.8 28 15.4 33 17.6 37.4 C17.2 31 17.8 26 19.2 21Z M44.6 21 C45.2 28 44.6 33 42.4 37.4 C42.8 31 42.2 26 40.8 21Z'/>
+    <rect fill='{B}' x='20.8' y='18.6' width='5.8' height='1.7' rx='0.8'/><rect fill='{B}' x='33.4' y='18.6' width='5.8' height='1.7' rx='0.8'/>
+    <circle fill='{P}' cx='19.2' cy='31.6' r='2.9'/><circle fill='{P}' cx='40.8' cy='31.6' r='2.9'/><path fill='{Sd}' d='M29.4 28.4 Q31.8 30.4 29.4 31.6 Q30.8 30 29.4 28.4Z'/>
+    <path fill='{K}' fill-rule='evenodd' d='${ring(24, 25.6, 5, 4.1)} ${ring(36, 25.6, 5, 4.1)}'/><rect fill='{K}' x='28.6' y='24.7' width='2.8' height='1.1'/><rect fill='{K}' x='15.6' y='24.5' width='3.6' height='1.1'/><rect fill='{K}' x='40.8' y='24.5' width='3.6' height='1.1'/>
+    ${eyes([[24.3, 26.2], [35.7, 26.2]])}<path fill='{K}' d='M26.8 33.4 Q30 37.2 33.2 33.4 Q30 35.4 26.8 33.4Z'/>`;
+  // Dreiviertel: Gesicht nach rechts gerückt, Dutt und Hinterkopf nach links, ferne Seite schmaler
+  const q = `<g transform='matrix(0.84 0 0 1 4.8 0)'>${[[21.5, 0], [41, 1]].map(([x, k]) => `<ellipse fill='{S}' cx='${x + 1}' cy='105.6' rx='6' ry='2.8'/><rect fill='{B}' x='${x - 5.6}' y='106.7' width='14' height='3' rx='1.5'/><rect fill='{B}' x='${x - 4}' y='102.4' width='10' height='2' rx='1'/><rect fill='{B}' x='${x - 4.4}' y='104.8' width='11.6' height='1.7' rx='0.8'/>`).join('')}
+    <path fill='{S}' d='M18 82 L26.5 82 L26 104 L19 104Z M34.5 82 L42 82 L41.2 104 L35 104Z'/>${shortsF(77)}<path fill='{Sd}' d='M46.4 49 L50.6 49 L51 65 C51 69 46.4 69 46.4 65Z'/><path fill='{S}' d='M9.2 49 L14.8 49 L15.4 66 C15.4 70.5 8.6 70.5 8.6 66Z'/>
+    ${strp(shirtF(0, 8, 5))}<path fill='{S}' d='M27 37.6 Q32 42.4 37 37.6Z'/>${beltF(34)}${toolsF(2.4)}</g>
+    <rect fill='{S}' x='27' y='33' width='8' height='6'/><circle fill='{Bd}' cx='24.6' cy='7.6' r='5.4'/><circle fill='{B}' cx='24.6' cy='6.8' r='5.4'/><circle fill='{B}' cx='28.6' cy='22.6' r='16'/>
+    <circle fill='{S}' cx='17.6' cy='27.6' r='3'/><circle fill='{S}' cx='31' cy='24' r='14.8'/><path fill='{S}' d='M44.6 26 Q47.6 29 45 31Z'/>
+    <path fill='{B}' d='M14 27 C13 13 21 8.5 30.5 8.5 C39.5 8.5 46 13 45.6 24 C44.5 18 42 15.5 38 14.5 C35 17 30 18 24 17.4 C21 20 19.4 24 18.6 29 L16 33Z'/>
+    <path fill='{B}' d='M19.6 22 C19 28 19.6 33 21.6 37.4 C21.2 31 21.8 26 23.2 22Z M45.8 21 C46.2 27 45.8 31 44.4 35 C44.4 30 44 26 43 22Z'/>
+    <rect fill='{B}' x='24' y='18.6' width='5.8' height='1.7' rx='0.8'/><rect fill='{B}' x='36.4' y='18.8' width='4.8' height='1.7' rx='0.8'/>
+    <circle fill='{P}' cx='22.6' cy='31.6' r='2.9'/><circle fill='{P}' cx='42.4' cy='31.4' r='2.4'/><path fill='{Sd}' d='M33.6 28.4 Q36.2 30.4 33.8 31.6 Q35.2 30 33.6 28.4Z'/>
+    <path fill='{K}' fill-rule='evenodd' d='${ring(27.2, 25.6, 5, 4.1)} ${ringE(38.8, 25.6, 4.1, 5, 3.3, 4.1)}'/><rect fill='{K}' x='32' y='24.7' width='2.8' height='1.1'/><rect fill='{K}' x='18.4' y='24.5' width='4' height='1.1'/>
+    ${eyes([[27.8, 26.2], [39, 26.2]])}<path fill='{K}' d='M30.4 33.4 Q33.6 37 36.6 33.2 Q33.6 35.2 30.4 33.4Z'/>`;
+  // Seite: Profil nach rechts, ein Arm, fernes Bein dunkler
+  const sb = 'M21 43 C21 39 25 38 30 38 C35 38 38 39.5 39 43 C41.5 47 42 54 41 63 L20.5 63 C20 56 20 49 21 43Z M23 42 C23 37.5 34 37 35 42 L35.2 50 C31 52.4 26.4 52.4 23 50Z';
+  const s = `${[[4, 'Sd'], [0, 'S']].map(([dx, c]) => `<path fill='{${c}}' d='M${23 + dx} 104 L${32 + dx} 104 C${36 + dx} 104 ${38 + dx} 105.5 ${38 + dx} 108 L${23 + dx} 108Z'/><rect fill='{B}' x='${22.4 + dx}' y='107.2' width='16.2' height='2.6' rx='1.3'/><rect fill='{B}' x='${29 + dx}' y='103.8' width='2.6' height='3.8'/><rect fill='{B}' x='${33.2 + dx}' y='104.6' width='2.2' height='3'/>`).join('')}
+    <path fill='{Sd}' d='M28.5 82 L35 82 L34.4 105 L28.8 105Z'/><path fill='{S}' d='M24 82 L31 82 L30.4 105 L24.4 105Z'/>
+    <path fill='{G}' d='M22 62 L39 62 C41 70 42 77 41.5 84 L21 84 C18.5 76 18 68 22 62Z'/><path fill='{Gd}' d='M20.6 80.6 L41.7 80.6 L41.5 84 L21 84Z'/>
+    ${strp(sb)}<rect fill='{Bd}' x='20.3' y='61.8' width='21.4' height='3.6' rx='1'/><rect fill='{Y}' x='40.4' y='61.3' width='1.6' height='4.6'/>
+    <path fill='{Cd}' d='M36.5 52.5 C39 55 39.2 60 37.8 64 L35.2 64 C33.8 60 34 55 36.5 52.5Z'/><path fill='{B}' d='M33.2 64 L40.6 64 L40.2 74 Q36.8 76 33.6 74Z'/><path fill='{Bd}' d='M33.2 64 L40.6 64 L40.4 67.4 L33.4 67.4Z'/>
+    <path fill='{S}' d='M25.6 49.6 L32.4 49.6 L32 66 C32 70.4 26 70.4 26 66Z'/>
+    <rect fill='{S}' x='26.6' y='33' width='7' height='6.4'/><circle fill='{Bd}' cx='19.4' cy='10' r='5.6'/><circle fill='{B}' cx='19' cy='9.2' r='5.6'/><circle fill='{S}' cx='31' cy='24' r='14.2'/><path fill='{S}' d='M44.2 24.6 Q48 28 44.6 30.6Z'/>
+    <path fill='{B}' d='M17 31 C14 19 20 8.4 31 8.4 C40 8.4 45.4 13.4 45.4 20 C41 15.6 35 15.4 30.6 17.6 C29.6 22 27.6 27 25.4 30.6 L24.6 37.6 C21.4 36.6 18.4 34.6 17 31Z'/>
+    <circle fill='{S}' cx='27' cy='27.6' r='3.2'/><path fill='{B}' d='M29.4 20 C27.6 26 28 32 30 37 C29.6 31 30.4 26 31.8 21Z'/>
+    <rect fill='{B}' x='38.4' y='18.8' width='4.6' height='1.7' rx='0.8'/><circle fill='{P}' cx='37.4' cy='31.4' r='2.9'/>
+    <path fill='{K}' fill-rule='evenodd' d='${ringE(41.2, 25.6, 2.3, 5, 1.3, 4.1)}'/><rect fill='{K}' x='28' y='24.5' width='11' height='1.1'/>
+    ${eyes([[41.4, 26.2]])}<path fill='{K}' d='M39.4 33.2 Q41.6 35.9 43.4 33.6 Q41.4 34.7 39.4 33.2Z'/>`;
+  const b = `<g transform='matrix(0.84 0 0 1 4.8 0)'>${feetF(0)}${legsF}<path fill='{G}' d='M14 62 L46 62 L47.5 84 L31 84 L30 78.5 L29 84 L12.5 84Z'/><path fill='{Gd}' d='M12.7 80.6 L29.4 80.6 L29 84 L12.5 84Z M30.6 80.6 L47.3 80.6 L47.5 84 L31 84Z'/>${armsF(0, 0)}
+    ${strp(shirtF(0, 8, 8))}${beltF(null)}</g>
+    <rect fill='{S}' x='26' y='32' width='8' height='8'/><circle fill='{S}' cx='15.2' cy='27.2' r='3'/><circle fill='{S}' cx='44.8' cy='27.2' r='3'/>
+    <path fill='{B}' d='M30 7.6 C39 7.6 46 14 45.6 24 C45.4 30 43 34 40 36.5 L38 35 C37 36.6 34 37 31 36.4 L30 38.2 L29 36.4 C26 37 23 36.6 22 35 L20 36.5 C17 34 14.6 30 14.4 24 C14 14 21 7.6 30 7.6Z'/>
+    <ellipse fill='{Bd}' cx='30' cy='10.4' rx='5.6' ry='1.9'/><circle fill='{B}' cx='30' cy='5.8' r='5.6'/>`;
+  return { f, q, s, b };
+})();
+Object.assign(ART, Object.fromEntries(Object.entries(G22).map(([k, d]) => ['g22' + k, { s: [0.55, 1.0], vb: [60, 110], p: [['d', d]] }])));
+const MV = [];
+const mvCard = (to, base, x, y, z, h, o) => { const vis = card(to, base + 'f', 'd', x, y, z, o); SPRS.pop(); MV.push({ vis, pr: SPRP[SPRP.length - 1], h, base }); };
+const MVPICK = (h, A) => { const a = Math.atan2(Math.cos(h + A), Math.sin(h + A)), b = Math.abs(a); return [b < 0.39 ? 'f' : b < 1.18 ? 'q' : b < 2.2 ? 's' : 'b', a < 0 ? -1 : 1]; };
+const figScene = (key, fig) => { const G0 = new THREE.Group(); G0.visible = false; scene.add(G0); SPRG[key] = G0; const save = seed; seed = 4242;
   for (let i = 0; i < 5; i++) card(G0, 'lettuce', 'b', BX - 0.95 + i * 0.47, 0.27, BZ + 0.45, { flip: i % 2, sc: 0.95 + (i % 3) * 0.06 });
   for (let i = 0; i < 3; i++) card(G0, 'tomato', 'b', BX - 0.8 + i * 0.8, 0.27, BZ + 0.02, { flip: i % 2 });
   for (let i = 0; i < 7; i++) card(G0, 'carrot', 'b', BX - 1.0 + i * 0.33, 0.27, BZ - 0.48, { flip: i % 2, sc: 0.9 + (i % 3) * 0.08 });
   [[-2.6, 2.3], [-2.2, 2.6], [-2.9, 1.9], [-1.9, 2.35], [-2.5, 1.6]].forEach(([x, z], i) => card(G0, 'poppy', 'b', x, 0, z, { flip: i % 2, sc: 0.85 + (i % 3) * 0.15 }));
   spots(28, (x, z) => card(G0, 'grass', 'b', x, 0, z, { flip: rnd() < 0.5, sc: 0.8 + rnd() * 0.5, noShadow: true }));
-  card(G0, 'girl', 'd', 0.45, 0, 1.55); card(G0, 'dog', 'd', 1.15, 0, 1.75, { heading: 0, sc: 1.2 }); card(G0, 'amsel', 'd', SX + 0.4, 1.8, SZ, { heading: Math.PI, sc: 1.6 });
+  fig(G0); card(G0, 'dog', 'd', 1.15, 0, 1.75, { heading: 0, sc: 1.2 }); card(G0, 'amsel', 'd', SX + 0.4, 1.8, SZ, { heading: Math.PI, sc: 1.6 });
   [[-2.5, 0.75, 2.0], [-2.2, 0.85, 2.4]].forEach(([x, y, z], i) => { const b = card(G0, 'bee', 'b', 0, 0, 0, { heading: 0, noShadow: true, sc: 1.8 }); SPRF.push([b, x, y, z, i]); });
-  seed = save; }
+  seed = save; };
+figScene('d', (G0) => card(G0, 'girl', 'd', 0.45, 0, 1.55));
+figScene('e', (G0) => mvCard(G0, 'g22', 0.45, 0, 1.55, 0.6));
 // Lichter
 const glowT = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.25, 'rgba(255,240,180,.6)'); r.addColorStop(1, 'rgba(255,220,140,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
 const spr = (col, s) => { const o = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowT, color: col, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false })); o.scale.setScalar(s); return o; };
@@ -670,7 +740,7 @@ const V = [
 ];
 V.push(Object.assign({}, V[11], { name: '14 Papierschnitt, etwas detaillierter', detail: 1 }), Object.assign({}, V[11], { name: '15 Papierschnitt, viel detaillierter', detail: 2 }), Object.assign({}, V[11], { name: '16 Gärtner und Tiere', figs: 1 }),
   Object.assign({}, V[11], { name: '17 Papierschnitt organisch, sieben Farben', org: 1, p: Object.assign({}, PP, { gelb: '#e8ad2e', braun: '#8c5530' }) }),
-  ...[['18 Sprites abstrakt', 'a'], ['19 Sprites mittel', 'b'], ['20 Sprites detailreich', 'c'], ['21 Figuren wie im Spiel, flach', 'd']].map(([name, spr]) => Object.assign({}, V[11], { name, spr, p: Object.assign({}, PP, { gelb: '#e8ad2e', braun: '#8c5530' }) })));
+  ...[['18 Sprites abstrakt', 'a'], ['19 Sprites mittel', 'b'], ['20 Sprites detailreich', 'c'], ['21 Figuren wie im Spiel, flach', 'd'], ['22 Gärtnerin nach externem Entwurf', 'e']].map(([name, spr]) => Object.assign({}, V[11], { name, spr, p: Object.assign({}, PP, { gelb: '#e8ad2e', braun: '#8c5530' }) })));
 const apply = () => {
   scene.traverse((o) => { if (o.isMesh && o.userData.lvl) o.visible = (V[VI].detail || 0) >= o.userData.lvl; });
   const vo = V[VI], og = !!vo.org, sp = vo.spr; FIGS.forEach((g) => g.visible = !!vo.figs); ORG.visible = og; BASEFIG.forEach((m) => m.visible = !vo.figs && !og && !sp);
@@ -737,6 +807,8 @@ const loop = (now) => { const dt = Math.min(0.05, (now - last) / 1000); last = n
   if (V[VI].spr) { const rx = Math.cos(az), rz = -Math.sin(az);
     SPRS.forEach(([m, h, fl]) => { if (h === 'grp') { m.rotation.y = az; return; } if (!Object.values(SPRG).includes(m.parent)) return; m.rotation.y = az; m.scale.x = (h == null ? fl : (Math.cos(h) * rx + Math.sin(h) * rz < 0 ? -1 : 1)); });
     SPRF.forEach(([g, x, y, z, i]) => { if (x === 'arm') { g.rotation.z = -0.25 + Math.sin(now / 600) * 0.18; return; } const u = now / 1000 * (1.1 + i * 0.2) + i * 2; g.position.set(x + Math.sin(u) * 0.25, y + Math.sin(u * 2.3) * 0.06, z + Math.cos(u * 0.8) * 0.2); g.rotation.y = az; g.scale.x = Math.cos(u) >= 0 ? 1 : -1; }); }
+  if (V[VI].spr === 'e') { const sa = Math.atan2(sun.position.x, sun.position.z); MV.forEach((o) => { let [v, fl] = MVPICK(o.h, az); o.vis.material = smat(o.base + v, 'd'); o.vis.rotation.y = az; o.vis.scale.x = fl;
+    [v, fl] = MVPICK(o.h, sa); o.pr.customDepthMaterial = sdep(o.base + v, 'd'); o.pr.scale.x = fl; }); }
   if (V[VI].org) FLYO.forEach(([g, x, y, z, i]) => { const u = now / 1000 * (1.1 + i * 0.2) + i * 2; g.position.set(x + Math.sin(u) * 0.25, y + Math.sin(u * 2.3) * 0.06, z + Math.cos(u * 0.8) * 0.2); g.rotation.y = -u * 0.8 + Math.PI / 2; });
   if (V[VI].figs) FLY.forEach(([g, x, y, z, i]) => { const u = now / 1000 * (1.3 + i * 0.2) + i * 2; g.position.set(x + Math.sin(u) * 0.25, y + Math.sin(u * 2.3) * 0.06, z + Math.cos(u * 0.8) * 0.2); g.rotation.y = -u * 0.8 + Math.PI / 2; });
   if (flies.visible) flies.children.forEach((s, i) => { const u = now / 1000 * (0.6 + (i % 5) * 0.1) + i; s.position.set(s.userData.p.x + Math.sin(u) * 0.12, s.userData.p.y + Math.sin(u * 1.3) * 0.08, s.userData.p.z + Math.cos(u) * 0.12); s.material.opacity = 0.55 + 0.45 * Math.sin(u * 2.1); });
