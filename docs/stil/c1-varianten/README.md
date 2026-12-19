@@ -44,3 +44,5 @@ Beobachtungen:
 - Die Beete bleiben in allen Sonnenständen lesbar (mindestens 4,4:1). Schwarze Erde liegt auch im Schatten klar gegen Rosa.
 - In 11 und 13 wirken facettierte Pflanzen und Kronen unruhig, weil einzelne Facetten in den Schatten kippen. Abhilfe im echten Umbau: Pflanzen aus wenigen großen Flächen oder mit gemittelten Normalen nur für den Flächenton.
 - Harte Schatten brauchen eine feine Schattenkarte (2048). Im Spiel nur bei Änderungen neu berechnen, dann kostet das fast nichts.
+
+**Nachtrag Handy:** Auf Davids Handy (60 fps) fehlten in 12 die Bodenschatten, in der Emulation nicht. Alle Varianten nutzen jetzt `PCFShadowMap` (Weichheit über `shadow.radius`) statt `PCFSoftShadowMap`, die Schattenkarte hat 2048, der Schatten in 12 ist kräftiger (`[0.64, 0.56, 0.7]`). Unten rechts steht eine Diagnosezeile (WebGL-Version, Genauigkeit, Schattenkarte, Shaderfehler).

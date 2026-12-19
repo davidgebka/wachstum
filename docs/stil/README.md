@@ -1,6 +1,6 @@
 # Stil (Etappe 3): Sammlung zu C1
 
-Stand 19.12. C1 ist fertig. David findet **M** am besten und hat zehn weiter gestreute Varianten erbeten (`c1-varianten/`). **Es wartet auf die endgültige Wahl, Mischformen sind erlaubt.** Danach folgen das verbindliche Stilblatt, C2 und C3.
+Stand 19.12. C1 ist fertig. **Entscheidung (19.12.): Basis ist Variante 12, Papierschnitt leicht schattiert** (`c1-varianten/`, strenge Palette aus fünf Farben, Flächen in drei sanften Stufen nach Sonnenrichtung, weiche Schlagschatten nach echtem Sonnenstand). Der Weg dahin: M gefiel aus dem ersten Satz am besten, aus zehn weit gestreuten Varianten Papierschnitt (1), dann mit Schatten 12. Als Nächstes folgt das verbindliche Stilblatt auf dieser Basis, dann C2. Danach folgen das verbindliche Stilblatt, C2 und C3.
 
 ## Was es gibt
 | Ordner | Was | Formen |

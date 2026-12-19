@@ -18,7 +18,8 @@ canvas{position:fixed;inset:0;display:block}
 #ui button.on{background:#3a2f28;color:#fffaf0}
 #fps{position:fixed;right:8px;top:8px;z-index:3;background:#fffaf0d9;border-radius:12px;padding:6px 10px;color:#3a2f28;font-variant-numeric:tabular-nums}
 #name{position:fixed;left:12px;bottom:12px;z-index:3;background:#fffaf0d9;border-radius:12px;padding:6px 10px;color:#3a2f28}
-.still #ui,.still #fps,.still #name{display:none}
+.still #ui,.still #fps,.still #name,.still #diag{display:none}
+#diag{position:fixed;right:8px;bottom:12px;z-index:3;font-size:11px;color:#3a2f28aa;max-width:60%;text-align:right}
 </style>
 </head>
 <body>
@@ -28,6 +29,7 @@ canvas{position:fixed;inset:0;display:block}
 <div id="ui"></div>
 <div id="fps">– fps</div>
 <div id="name"></div>
+<div id="diag"></div>
 <script src="../../../prototype/lib/three.min.js"></script>
 <script>
 {
@@ -203,7 +205,7 @@ const V = [
     mono: ['#1d3a78', '#f3ead4'], keep: ['tomato', 'poppy', 'apple'], outline: ['#1d3a78', 0.03, ['arch', 'tree', 'plant']], sun: ['#ffffff', 0.9, 140, 50], hemi: ['#ffffff', '#666666', 0.55],
     p: { lawn: '#c8c8c8', side: '#707070', stone: '#f0f0f0', soil: '#303030', wood: '#d0d0d0', leaf: '#555555', leafL: '#9a9a9a', acc: '#d8382e', acc2: '#888888', trunk: '#404040', wall: '#e6e6e6', roof: '#5a5a5a', ink: '#202020', fig: '#606060', skin: '#e0e0e0', win: '#404040' } },
   { name: '11 Papierschnitt, flache Schlagschatten', ref: '02 Möllard', tz: 'Sonnenstand', bg: PAPERBG, paper: 0.5, mode: 4, faceLo: 1, self: 1, shade: [0.52, 0.44, 0.6], shadow: 'hard', grain: 0.035, sun: ['#ffffff', 1, 160, 26], hemi: ['#ffffff', '#ffffff', 0.4], p: PP },
-  { name: '12 Papierschnitt, leicht schattiert', ref: '02 Möllard', tz: 'Sonnenstand', bg: PAPERBG, paper: 0.5, mode: 4, faceLo: 0.82, faceSteps: 3, self: 0, shade: [0.76, 0.7, 0.8], shadow: 'soft', grain: 0.035, sun: ['#ffffff', 1, 160, 26], hemi: ['#ffffff', '#ffffff', 0.4], p: PP },
+  { name: '12 Papierschnitt, leicht schattiert', ref: '02 Möllard', tz: 'Sonnenstand', bg: PAPERBG, paper: 0.5, mode: 4, faceLo: 0.82, faceSteps: 3, self: 0, shade: [0.64, 0.56, 0.7], shadow: 'soft', grain: 0.035, sun: ['#ffffff', 1, 160, 26], hemi: ['#ffffff', '#ffffff', 0.4], p: PP },
   { name: '13 Papierschnitt, Schatten als sechste Farbe', ref: '02 Möllard', tz: 'Sonnenstand', bg: PAPERBG, paper: 0.5, mode: 4, faceLo: 1, self: 1, sink: ['#4a2f52', 0.55], shadow: 'hard', grain: 0.035, sun: ['#ffffff', 1, 160, 26], hemi: ['#ffffff', '#ffffff', 0.4], p: PP }
 ];
 const apply = () => {
@@ -218,8 +220,8 @@ const apply = () => {
   G.uSunDir.value.copy(sun.position).normalize(); G.uFaceLo.value = v.faceLo == null ? 1 : v.faceLo; G.uFaceSteps.value = v.faceSteps || 0; G.uSelf.value = v.self ? 1 : 0;
   G.uInkAmt.value = v.sink ? v.sink[1] : 0; if (v.sink) G.uSInk.value.set(v.sink[0]);
   const hm = v.hemi || ['#e8eef4', '#8a6a48', 0.55]; hemi.color.set(hm[0]); hemi.groundColor.set(hm[1]); hemi.intensity = hm[2];
-  sun.castShadow = !!v.shadow; R.shadowMap.type = v.shadow === 'hard' ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
-  const ms = v.shadow === 'hard' ? 2048 : 1024; if (sun.shadow.mapSize.x !== ms) { sun.shadow.mapSize.set(ms, ms); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } }
+  sun.castShadow = !!v.shadow; R.shadowMap.type = THREE.PCFShadowMap; sun.shadow.radius = v.shadow === 'hard' ? 1 : 3; // PCF statt PCFSoft: läuft auf mehr Handy-Grafiktreibern
+  const ms = 2048; if (sun.shadow.mapSize.x !== ms) { sun.shadow.mapSize.set(ms, ms); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } }
   Object.assign(G, {}); G.uMode.value = v.mode; G.uBands.value = v.bands || 3; G.uLmax.value = si + hm[2]; G.uDot.value = (v.dot || 6) * R.getPixelRatio(); G.uFlatMix.value = v.flatMix == null ? 0.1 : v.flatMix;
   G.uLit.value.set(...(v.lit || [1, 1, 1])); G.uShadeC.value.set(...(v.shade || [0.55, 0.55, 0.65])); G.uTint.value.set(...(v.tint || [0.8, 0.76, 0.95]));
   G.uGrain.value = v.grain || 0; G.uWood.value = v.wood || 0; G.uGran.value = v.gran || 0; G.uSat.value = v.sat || 1; G.uPost.value = v.post || 0;
@@ -244,6 +246,10 @@ window.__plants = (on) => scene.traverse((o) => { if (o.isMesh && o.userData.cat
 window.__xy = (x, y, z) => { const p = new THREE.Vector3(x, y, z).project(cam); return [(p.x + 1) / 2 * innerWidth, (1 - p.y) / 2 * innerHeight]; };
 window.__render = (n) => { const gl = R.getContext(), px = new Uint8Array(4), t = []; for (let i = 0; i < n; i++) { const t0 = performance.now(); R.render(scene, cam); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); t.push(performance.now() - t0); } t.sort((a, b) => a - b); return { ms: t[n >> 1], calls: R.info.render.calls, tris: R.info.render.triangles }; };
 window.__names = V.map((v) => [v.name, v.tz, v.ref]);
+// Diagnose für echte Handys: Grafikmodus, Schatten, Shaderfehler
+const errs = []; const ce = console.error.bind(console); console.error = (...a) => { errs.push(String(a[0]).slice(0, 160)); ce(...a); };
+const diag = () => { const c = R.capabilities, v = V[VI]; document.getElementById('diag').textContent = (c.isWebGL2 ? 'WebGL2' : 'WebGL1') + ' · ' + c.precision + ' · Schatten ' + (v.shadow ? (sun.shadow.map ? 'Karte ' + sun.shadow.map.width : 'keine Karte') : 'aus') + ' · Programme ' + R.info.programs.length + (errs.length ? ' · Fehler: ' + errs[errs.length - 1] : ''); };
+setInterval(diag, 1000);
 let fr = 0, ft = performance.now(), last = performance.now();
 const loop = (now) => { const dt = Math.min(0.05, (now - last) / 1000); last = now; if (ROT) az += dt * 0.12;
   const el = 0.6, d = 20; cam.position.set(Math.sin(az) * Math.cos(el) * d, Math.sin(el) * d + 0.6, Math.cos(az) * Math.cos(el) * d); cam.lookAt(0, 0.6, 0);
