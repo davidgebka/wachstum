@@ -136,3 +136,16 @@ Bilder:
 - `v23-gesamt.jpg`
 
 Erzeugt werden sie mit `node stil/c1-puppe-bilder.js` (aus `tests/`).
+
+## Kanten der Tafeln
+
+Auf dem Handy hatten Gärtnerin und Pflanzen in der Nahansicht Treppenkanten. Ursache: Die SVGs werden beim Laden in Pixelbilder fester Größe umgewandelt, und der Rand wurde hart abgeschnitten (alphaTest 0,5).
+
+**Schnelle Korrektur:**
+- doppelte Auflösung (`SPQ`, Puppe `Q`)
+- Mipmaps
+- weiche Ränder über Alpha-to-Coverage (`A2C`, braucht die Kantenglättung, die eingeschaltet ist)
+
+Vergleich: `kanten-vorher-nachher.png`, Handy-Pixeldichte 2,6.
+
+**Für das Spiel besser:** Die SVG-Flächen beim Laden in flache Dreiecksnetze umwandeln. Dann bleiben die Kanten bei jedem Zoom scharf, jede Farbrolle wird ein gemeinsames Material, die Gelenke werden Knoten im Szenenbaum, und der Schatten ist echt. Siehe `../regelwerk.md`, Abschnitt 10.

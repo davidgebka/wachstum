@@ -543,16 +543,18 @@ const ART = {
       <path fill='{G}' d='M30 9 L43 9 L45 25 L28 25Z'/><path fill='{Gd}' d='M29.5 13 h14.5 v2 h-14.5Z'/><path fill='{G}' d='M43 15 L54 6 L56 9 L45 19Z'/><path fill='{G}' d='M53 3 L60 6 L57 12 L52 9Z'/>`],
     ['c', `${[[58, 15, 1.2], [56, 20, 1], [59, 24, 1.1], [55, 27, 0.9]].map(([x, y, r]) => `<ellipse fill='{Cl}' cx='${x}' cy='${y}' rx='${r * 0.8}' ry='${r * 1.5}'/>`).join('')}<g filter='url(#F)'><circle fill='{Y}' cx='36.5' cy='19' r='2.2'/><path fill='{C}' d='M35 18.4 h3 v1.2 h-3Z'/></g>`]] },
 };
+// Tafeln: doppelte Auflösung (TQ) und weiche Kanten über Alpha-to-Coverage (MSAA) statt hartem Alpha-Schnitt
+const SPQ = 2, A2C = { alphaTest: 0.02, alphaToCoverage: true };
 const svgOf = (name, lvl) => { const a = ART[name], [w, h] = a.vb; let body = a.p.filter(([l]) => l.includes(lvl)).map(([, s]) => typeof s === 'function' ? s() : s).join('');
   body = body.replace(/\{(\w+)\}/g, (m, k) => SC[k] || m);
-  return `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${w} ${h}' width='${w * (a.px || 5)}' height='${h * (a.px || 5)}'><defs><filter id='F' x='-20%' y='-20%' width='140%' height='140%'><feDropShadow dx='0.7' dy='0.9' stdDeviation='0.45' flood-color='#2a1a22' flood-opacity='0.45'/></filter></defs>${body}</svg>`; };
+  return `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${w} ${h}' width='${w * (a.px || 5) * SPQ}' height='${h * (a.px || 5) * SPQ}'><defs><filter id='F' x='-20%' y='-20%' width='140%' height='140%'><feDropShadow dx='0.7' dy='0.9' stdDeviation='0.45' flood-color='#2a1a22' flood-opacity='0.45'/></filter></defs>${body}</svg>`; };
 window.__svg = (n, l) => svgOf(n, l);
-const TEXC = {}, texOf = (name, lvl) => { const k = name + lvl; if (TEXC[k]) return TEXC[k]; const [w, h] = ART[name].vb, px = ART[name].px || 5, c = document.createElement('canvas'); c.width = Math.round(w * px); c.height = Math.round(h * px);
-  const t = new THREE.CanvasTexture(c); t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; const img = new Image(); img.onload = () => { c.getContext('2d').drawImage(img, 0, 0); t.needsUpdate = true; };
+const TEXC = {}, texOf = (name, lvl) => { const k = name + lvl; if (TEXC[k]) return TEXC[k]; const [w, h] = ART[name].vb, px = (ART[name].px || 5) * SPQ, c = document.createElement('canvas'); c.width = Math.round(w * px); c.height = Math.round(h * px);
+  const t = new THREE.CanvasTexture(c); t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 4; const img = new Image(); img.onload = () => { c.getContext('2d').drawImage(img, 0, 0); t.needsUpdate = true; };
   img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgOf(name, lvl)); return (TEXC[k] = t); };
 const cardGeo = (w, h, ax) => { const g = new THREE.PlaneGeometry(w, h); g.translate(ax == null ? 0 : ax, h / 2, 0); const n = g.attributes.normal; for (let i = 0; i < n.count; i++) n.setXYZ(i, 0, 1, 0); return g; };
 const SMAT = {}, SDEP = {}, proxyM = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, side: THREE.DoubleSide });
-const smat = (name, lvl) => SMAT[name + lvl] || (SMAT[name + lvl] = patch(new THREE.MeshLambertMaterial({ map: texOf(name, lvl), alphaTest: 0.5, side: THREE.DoubleSide }), false));
+const smat = (name, lvl) => SMAT[name + lvl] || (SMAT[name + lvl] = patch(new THREE.MeshLambertMaterial(Object.assign({ map: texOf(name, lvl), side: THREE.DoubleSide }, A2C)), false));
 const sdep = (name, lvl) => SDEP[name + lvl] || (SDEP[name + lvl] = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: texOf(name, lvl), alphaTest: 0.5, side: THREE.DoubleSide }));
 // card: sichtbare Tafel (zur Kamera) und Schattenkopie (zur Sonne). heading: Laufrichtung in der Welt (Winkel), null = frontal/ohne Spiegeln.
 const card = (to, name, lvl, x, y, z, o) => { o = o || {}; const [w0, h0] = ART[name].s, sc = o.sc || 1, w = w0 * sc, h = h0 * sc, t = texOf(name, lvl);
@@ -616,7 +618,7 @@ const MVPICK = (h, A) => { const a = Math.atan2(Math.cos(h + A), Math.sin(h + A)
 // Jede Ansicht zeichnet nach rechts blickend; die Puppe wird jedes Bild auf eine Leinwand gezeichnet, die als Tafel im Garten steht.
 // Ansicht nach Kamerawinkel wie in 22; für hinten fehlt noch ein Teileblatt (Seite wird verwendet). Der Schatten nimmt dieselbe Leinwand.
 const PUPPET = (() => {
-  const K = 0.42, OX = { f: 395 - 450, q: 1267 - 450, s: 2085 - 450 }, OY = 300, CW = Math.round(900 * K), CH = Math.round(1100 * K), FIG = 851, GROUND = 1181;
+  const K = 0.42, Q = 2, OX = { f: 395 - 450, q: 1267 - 450, s: 2085 - 450 }, OY = 300, CW = Math.round(900 * K * Q), CH = Math.round(1100 * K * Q), FIG = 851, GROUND = 1181;
   const OFF = { f: { bun: [0, 267], hairB: [-260, 240], hairF: [0, 224], head: [0, 45], glasses: [-271, 20], sleeveL: [64, 12], sleeveR: [-62, 12], armL: [114, -50], armR: [-112, -50], belt: [0, -45], shorts: [0, -160], legL: [0, -184], legR: [0, -184], footL: [0, -205], footR: [0, -205] },
     q: { bun: [-30, 270], hairB: [-275, 240], hairF: [0, 224], head: [0, 45], glasses: [-252, 20, 0.84], sleeveL: [59, 12], sleeveR: [-68, 12], armL: [109, -50], armR: [-119, -50], belt: [0, -45], shortsL: [5, -160], shortsR: [-5, -160], legL: [8, -184], legR: [-6, -184], footL: [0, -205], footR: [-20, -206] },
     s: { bun: [-70, 280], hairB: [-260, 240], hairF: [0, 224], head: [0, 45], sleeveL: [150, 12], sleeveR: [-165, 12], armL: [188, -50], armR: [-210, -50], belt: [0, -45], shortsL: [62, -160], shortsR: [-58, -160], legL: [61, -184], legR: [-61, -184], footL: [63, -207], footR: [-61, -202] } };
@@ -633,8 +635,8 @@ const PUPPET = (() => {
   const col = (r) => SC[r]; const img = {}, heads = {};
   const svgImg = (p, sc) => { const [x, y, w, h, body] = p, im = new Image();
     im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${w} ${h}' width='${Math.round(w * sc)}' height='${Math.round(h * sc)}'>${body.replace(/\{(\w+)\}/g, (m, k) => SC[k] || m)}</svg>`); return im; };
-  Object.entries(PUP).forEach(([v, parts]) => { img[v] = {}; Object.entries(parts).forEach(([n, p]) => img[v][n] = svgImg(p, K * 1.5)); });
-  const face = (v, ex) => { const p = PUP[v].head, c = document.createElement('canvas'), s = K * 1.5; c.width = Math.round(p[2] * s); c.height = Math.round(p[3] * s);
+  Object.entries(PUP).forEach(([v, parts]) => { img[v] = {}; Object.entries(parts).forEach(([n, p]) => img[v][n] = svgImg(p, K * Q * 1.2)); });
+  const face = (v, ex) => { const p = PUP[v].head, c = document.createElement('canvas'), s = K * Q * 1.2; c.width = Math.round(p[2] * s); c.height = Math.round(p[3] * s);
     const g = c.getContext('2d'); g.drawImage(img[v].head, 0, 0, c.width, c.height); if (ex === 'n') return c;
     g.globalCompositeOperation = 'source-atop'; g.setTransform(s, 0, 0, s, -p[0] * s, -p[1] * s); const F = FACE[v], mw = F.mw;
     const fill = (r) => { g.fillStyle = col(r); g.fill(); }, el = (x, y, rx, ry) => { g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); };
@@ -654,12 +656,12 @@ const PUPPET = (() => {
     g.fillStyle = col('Gd'); g.beginPath(); g.moveTo(40, 10); g.lineTo(120, -40); g.lineTo(128, -30); g.lineTo(44, 34); g.closePath(); g.fill(); g.beginPath(); g.ellipse(126, -38, 12, 7, -0.6, 0, 7); g.fill();
     g.fillStyle = col('G'); g.beginPath(); g.ellipse(-20, -22, 34, 30, 0, Math.PI, 0); g.ellipse(-20, -22, 22, 19, 0, 0, Math.PI, true); g.fill(); g.fillStyle = col('Gl'); g.fillRect(-46, 14, 88, 10); };
   const cnv = document.createElement('canvas'); cnv.width = CW; cnv.height = CH; const ctx = cnv.getContext('2d');
-  const tex = new THREE.CanvasTexture(cnv); tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
+  const tex = new THREE.CanvasTexture(cnv); tex.minFilter = THREE.LinearMipmapLinearFilter;
   const w = 900 / FIG, h = 1100 / FIG, geo = cardGeo(w, h, 0), grp = new THREE.Group();
-  const vis = new THREE.Mesh(geo, patch(new THREE.MeshLambertMaterial({ map: tex, alphaTest: 0.5, side: THREE.DoubleSide }), false)); vis.position.y = -(1400 - GROUND) / FIG; grp.add(vis);
+  const vis = new THREE.Mesh(geo, patch(new THREE.MeshLambertMaterial(Object.assign({ map: tex, side: THREE.DoubleSide }, A2C)), false)); vis.position.y = -(1400 - GROUND) / FIG; grp.add(vis);
   const pr = new THREE.Mesh(geo, proxyM); pr.position.y = vis.position.y; pr.castShadow = true; pr.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.5, side: THREE.DoubleSide }); grp.add(pr); SPRP.push(pr);
   const drops = [...Array(6)].map((_, i) => i);
-  const draw = (v, A, ex, prop, t) => { const P = Object.assign({ slL: PIV[v].shL, slR: PIV[v].shR }, PIV[v]), M = {}; A = Object.assign({ slL: (A.shL || 0) * 0.25, slR: (A.shR || 0) * 0.25 }, A); const base = new DOMMatrix().scale(K, K).translate(-OX[v], -OY);
+  const draw = (v, A, ex, prop, t) => { const P = Object.assign({ slL: PIV[v].shL, slR: PIV[v].shR }, PIV[v]), M = {}; A = Object.assign({ slL: (A.shL || 0) * 0.25, slR: (A.shR || 0) * 0.25 }, A); const base = new DOMMatrix().scale(K * Q, K * Q).translate(-OX[v], -OY);
     const mat = (j) => { if (M[j]) return M[j]; if (j === 'root') return (M.root = base.translate(0, A.dy || 0)); const p = P[j], m = mat(JP[j]).translate(p[0], p[1] + ((A.ty || {})[j] || 0)).rotate((A[j] || 0) * 57.2958).translate(-p[0], -p[1]); return (M[j] = m); };
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, CW, CH);
     const put = (n, j, clip) => { const p = PUP[v][n]; if (!p) return; const o = OFF[v][n] || [0, 0], sx = o[2] || 1, im = n === 'head' ? (heads[v + ex] || (heads[v + ex] = face(v, ex))) : img[v][n];
