@@ -46,7 +46,7 @@ if (!__T.includes('nofix')) { const ch = THREE.ShaderChunk, k = 'shadowmap_pars_
 {
 const Q = new URLSearchParams(location.search);
 let SUNH = +HQ.get('s') || +Q.get('sun') || 9;
-let VI = Math.max(1, Math.min(20, +HQ.get('v') || +Q.get('v') || 1)) - 1, ROT = !Q.has('still');
+let VI = Math.max(1, Math.min(21, +HQ.get('v') || +Q.get('v') || 1)) - 1, ROT = !Q.has('still');
 if (Q.has('still')) document.body.classList.add('still');
 const R = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, alpha: true });
 R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.shadowMap.enabled = true;
@@ -543,6 +543,7 @@ const ART = {
 const svgOf = (name, lvl) => { const a = ART[name], [w, h] = a.vb; let body = a.p.filter(([l]) => l.includes(lvl)).map(([, s]) => typeof s === 'function' ? s() : s).join('');
   body = body.replace(/\{(\w+)\}/g, (m, k) => SC[k] || m);
   return `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${w} ${h}' width='${w * 5}' height='${h * 5}'><defs><filter id='F' x='-20%' y='-20%' width='140%' height='140%'><feDropShadow dx='0.7' dy='0.9' stdDeviation='0.45' flood-color='#2a1a22' flood-opacity='0.45'/></filter></defs>${body}</svg>`; };
+window.__svg = (n, l) => svgOf(n, l);
 const TEXC = {}, texOf = (name, lvl) => { const k = name + lvl; if (TEXC[k]) return TEXC[k]; const [w, h] = ART[name].vb, c = document.createElement('canvas'); c.width = w * 5; c.height = h * 5;
   const t = new THREE.CanvasTexture(c); t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; const img = new Image(); img.onload = () => { c.getContext('2d').drawImage(img, 0, 0); t.needsUpdate = true; };
   img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgOf(name, lvl)); return (TEXC[k] = t); };
@@ -565,6 +566,45 @@ const card = (to, name, lvl, x, y, z, o) => { o = o || {}; const [w0, h0] = ART[
   const gd = new THREE.Group(); gd.position.set(-0.95, 0, -0.42); G0.add(gd); card(gd, 'gardener', L, 0, 0, 0);
   const sh = new THREE.Group(); sh.position.set(0.13, 0.6, 0.004); gd.add(sh); const arm = card(sh, 'arm', L, 0, -0.15, 0, { ax: 0.5 }); SPRS.push([gd, 'grp', 1]); SPRF.push([sh, 'arm']);
   seed = save; });
+// Variante 21: Figuren mit der Detaillierung des heutigen Spiels (Gärtnerin, liegender Hund, Amsel), aber flach, ohne Striche,
+// in den sieben Farben. Brille, Lächeln und Augen sind gefüllte Flächen statt Linien. Pflanzen wie in 19.
+const ring = (cx, cy, r1, r2) => `M${cx - r1} ${cy} a${r1} ${r1} 0 1 0 ${2 * r1} 0 a${r1} ${r1} 0 1 0 ${-2 * r1} 0Z M${cx - r2} ${cy} a${r2} ${r2} 0 1 0 ${2 * r2} 0 a${r2} ${r2} 0 1 0 ${-2 * r2} 0Z`;
+Object.assign(ART, {
+  girl: { s: [0.55, 1.0], vb: [60, 110], p: [['d', `
+    <rect fill='{B}' x='13' y='104' width='14' height='4.5' rx='2'/><rect fill='{B}' x='33' y='104' width='14' height='4.5' rx='2'/><rect fill='{C}' x='15' y='100' width='11' height='4.5' rx='2'/><rect fill='{C}' x='34' y='100' width='11' height='4.5' rx='2'/>
+    <rect fill='{K}' x='14.5' y='100.6' width='12' height='1.5'/><rect fill='{K}' x='14.5' y='103' width='12' height='1.3'/><rect fill='{K}' x='33.5' y='100.6' width='12' height='1.5'/><rect fill='{K}' x='33.5' y='103' width='12' height='1.3'/>
+    <rect fill='{C}' x='17.5' y='76' width='8' height='26' rx='3.5'/><rect fill='{C}' x='34.5' y='76' width='8' height='26' rx='3.5'/>
+    <path fill='{G}' d='M15 66 L45 66 L46.5 81 L32 81 L30 75 L28 81 L13.5 81Z'/><path fill='{Gd}' d='M29 70 L31 70 L31 79 L30 75 L29 79Z'/>
+    <ellipse fill='{R}' cx='12' cy='46' rx='6.5' ry='6'/><ellipse fill='{R}' cx='48' cy='46' rx='6.5' ry='6'/><rect fill='{Y}' x='6' y='44' width='12.5' height='2.4'/><rect fill='{Y}' x='41.5' y='44' width='12.5' height='2.4'/>
+    <rect fill='{C}' x='8.5' y='49' width='6' height='18' rx='3'/><rect fill='{C}' x='45.5' y='49' width='6' height='18' rx='3'/><circle fill='{C}' cx='11.5' cy='68' r='3.4'/><circle fill='{C}' cx='48.5' cy='68' r='3.4'/>
+    <path fill='{R}' d='M14 45 C14 40 20 38 30 38 C40 38 46 40 46 45 L46 65 L14 65Z'/>${[43, 48.5, 54, 59.5].map((y) => `<rect fill='{Y}' x='14' y='${y}' width='32' height='2.8'/>`).join('')}
+    <rect fill='{Bd}' x='13.5' y='63' width='33' height='5' rx='1.5'/><path fill='{C}' d='M19.5 55 L23 55 L22.6 62 L19.9 62Z'/><rect fill='{K}' x='20' y='60' width='2.4' height='5'/><path fill='{B}' d='M16.5 64 L25.5 64 L24.5 75 L17.5 75Z'/>
+    <path fill='{C}' fill-rule='evenodd' d='${ring(31, 66, 2.8, 1.1)}'/><path fill='{R}' fill-rule='evenodd' d='${ring(37.2, 65, 1.9, 0.8)} ${ring(41.4, 65, 1.9, 0.8)}'/><path fill='{C}' d='M38.6 66.5 L40 66.5 L41.6 72 L40.6 72.3 L39.3 68 L38 72.3 L37 72Z'/>
+    <rect fill='{C}' x='26' y='34' width='8' height='6'/><circle fill='{C}' cx='15.3' cy='26' r='3.2'/><circle fill='{C}' cx='44.7' cy='26' r='3.2'/><circle fill='{C}' cx='30' cy='24' r='15'/>
+    <path fill='{B}' d='M14.6 24 C14 12 21 8 30 8 C39 8 46 12 45.4 24 C43 17 37 14 30 14 C23 14 17 17 14.6 24Z'/><circle fill='{B}' cx='30' cy='6.6' r='6'/><circle fill='{Bl}' cx='28.2' cy='4.9' r='1.8'/>
+    <rect fill='{B}' x='20.5' y='18' width='6.5' height='2' rx='1'/><rect fill='{B}' x='33' y='18' width='6.5' height='2' rx='1'/>
+    <path fill='{K}' fill-rule='evenodd' d='${ring(24, 25, 5, 3.8)} ${ring(36, 25, 5, 3.8)}'/><rect fill='{K}' x='28.6' y='24.2' width='2.8' height='1.3'/>
+    <circle fill='{K}' cx='24' cy='25.2' r='2'/><circle fill='{K}' cx='36' cy='25.2' r='2'/><circle fill='{C}' cx='24.8' cy='24.4' r='0.7'/><circle fill='{C}' cx='36.8' cy='24.4' r='0.7'/>
+    <circle fill='{P}' cx='18.5' cy='31' r='3.2'/><circle fill='{P}' cx='41.5' cy='31' r='3.2'/><path fill='{K}' d='M26.2 30.6 Q30 35.6 33.8 30.6 Q30 33.2 26.2 30.6Z'/>`]] },
+  dog: { s: [0.62, 0.26], vb: [120, 50], p: [['d', `
+    <path fill='{B}' d='M9 36 C2 32 2 24 7 21 C8 26 10 30 15 32Z'/><path fill='{B}' d='M15 44 C8 46 4 47 2 46 C3 42 9 40.5 17 40.5Z'/><ellipse fill='{C}' cx='3.5' cy='45.5' rx='3' ry='2'/>
+    <path fill='{B}' d='M10 36 C10 26 24 22 44 24 L80 26 C90 26 94 32 92 40 C88 46 70 47 50 47 L18 46 C12 45 10 41 10 36Z'/><path fill='{C}' d='M24 44 C34 40 60 40 84 42 C76 47 40 48 24 46Z'/>
+    <path fill='{B}' d='M78 41 L104 43.5 C108 44.5 108 48 104 48 L78 47.5Z'/><ellipse fill='{C}' cx='104.5' cy='46' rx='4' ry='2.3'/>
+    <circle fill='{B}' cx='95' cy='26' r='12'/><ellipse fill='{C}' cx='105' cy='32' rx='9.5' ry='6.2'/><ellipse fill='{K}' cx='113.5' cy='29.5' rx='3.4' ry='2.4'/>
+    <path fill='{Bd}' d='M87 15 C80 18 80 31 85 35 C89 31 91 22 87 15Z'/><path fill='{K}' d='M94.5 24 Q98.5 20 102.5 24 L101.6 24.8 Q98.5 22.2 95.4 24.8Z'/><path fill='{K}' d='M103 35 Q106 38 110 35.5 Q106 36.6 103 35Z'/>`]] },
+  amsel: { s: [0.26, 0.22], vb: [70, 60], p: [['d', `
+    <path fill='{K}' d='M6 28 L22 35 L21 40 L3 34Z'/><rect fill='{B}' x='31' y='44' width='2.2' height='14'/><rect fill='{B}' x='37' y='44' width='2.2' height='14'/><rect fill='{B}' x='29' y='57' width='6' height='1.6'/><rect fill='{B}' x='35' y='57' width='6' height='1.6'/>
+    <ellipse fill='{K}' cx='34' cy='35' rx='18' ry='12.5' transform='rotate(-12 34 35)'/><circle fill='{K}' cx='50' cy='23' r='10'/><path fill='{Kd}' d='M20 31 C28 27 42 29 47 37 C39 43 27 43 19 38Z'/>
+    <path fill='{K}' d='M24 36 C30 34 38 35 43 38 C36 41 29 41 24 39Z'/><path fill='{Y}' d='M57 22 L68 24.5 L57 27.5Z'/><path fill='{Y}' fill-rule='evenodd' d='${ring(53, 20.5, 4.2, 2.4)}'/><circle fill='{K}' cx='53' cy='20.5' r='2.4'/><circle fill='{C}' cx='53.8' cy='19.7' r='0.8'/>`]] } });
+{ const G0 = new THREE.Group(); G0.visible = false; scene.add(G0); SPRG.d = G0; const save = seed; seed = 4242;
+  for (let i = 0; i < 5; i++) card(G0, 'lettuce', 'b', BX - 0.95 + i * 0.47, 0.27, BZ + 0.45, { flip: i % 2, sc: 0.95 + (i % 3) * 0.06 });
+  for (let i = 0; i < 3; i++) card(G0, 'tomato', 'b', BX - 0.8 + i * 0.8, 0.27, BZ + 0.02, { flip: i % 2 });
+  for (let i = 0; i < 7; i++) card(G0, 'carrot', 'b', BX - 1.0 + i * 0.33, 0.27, BZ - 0.48, { flip: i % 2, sc: 0.9 + (i % 3) * 0.08 });
+  [[-2.6, 2.3], [-2.2, 2.6], [-2.9, 1.9], [-1.9, 2.35], [-2.5, 1.6]].forEach(([x, z], i) => card(G0, 'poppy', 'b', x, 0, z, { flip: i % 2, sc: 0.85 + (i % 3) * 0.15 }));
+  spots(28, (x, z) => card(G0, 'grass', 'b', x, 0, z, { flip: rnd() < 0.5, sc: 0.8 + rnd() * 0.5, noShadow: true }));
+  card(G0, 'girl', 'd', 0.45, 0, 1.55); card(G0, 'dog', 'd', 1.15, 0, 1.75, { heading: 0, sc: 1.2 }); card(G0, 'amsel', 'd', SX + 0.4, 1.8, SZ, { heading: Math.PI, sc: 1.6 });
+  [[-2.5, 0.75, 2.0], [-2.2, 0.85, 2.4]].forEach(([x, y, z], i) => { const b = card(G0, 'bee', 'b', 0, 0, 0, { heading: 0, noShadow: true, sc: 1.8 }); SPRF.push([b, x, y, z, i]); });
+  seed = save; }
 // Lichter
 const glowT = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.25, 'rgba(255,240,180,.6)'); r.addColorStop(1, 'rgba(255,220,140,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
 const spr = (col, s) => { const o = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowT, color: col, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false })); o.scale.setScalar(s); return o; };
@@ -630,7 +670,7 @@ const V = [
 ];
 V.push(Object.assign({}, V[11], { name: '14 Papierschnitt, etwas detaillierter', detail: 1 }), Object.assign({}, V[11], { name: '15 Papierschnitt, viel detaillierter', detail: 2 }), Object.assign({}, V[11], { name: '16 Gärtner und Tiere', figs: 1 }),
   Object.assign({}, V[11], { name: '17 Papierschnitt organisch, sieben Farben', org: 1, p: Object.assign({}, PP, { gelb: '#e8ad2e', braun: '#8c5530' }) }),
-  ...[['18 Sprites abstrakt', 'a'], ['19 Sprites mittel', 'b'], ['20 Sprites detailreich', 'c']].map(([name, spr]) => Object.assign({}, V[11], { name, spr, p: Object.assign({}, PP, { gelb: '#e8ad2e', braun: '#8c5530' }) })));
+  ...[['18 Sprites abstrakt', 'a'], ['19 Sprites mittel', 'b'], ['20 Sprites detailreich', 'c'], ['21 Figuren wie im Spiel, flach', 'd']].map(([name, spr]) => Object.assign({}, V[11], { name, spr, p: Object.assign({}, PP, { gelb: '#e8ad2e', braun: '#8c5530' }) })));
 const apply = () => {
   scene.traverse((o) => { if (o.isMesh && o.userData.lvl) o.visible = (V[VI].detail || 0) >= o.userData.lvl; });
   const vo = V[VI], og = !!vo.org, sp = vo.spr; FIGS.forEach((g) => g.visible = !!vo.figs); ORG.visible = og; BASEFIG.forEach((m) => m.visible = !vo.figs && !og && !sp);
@@ -695,7 +735,7 @@ const loop = (now) => { const dt = Math.min(0.05, (now - last) / 1000); last = n
   const el = 0.6, d = 20, fc = FOCI[FOC] || [0, 0.6, 0, 1]; cam.position.set(fc[0] + Math.sin(az) * Math.cos(el) * d, Math.sin(el) * d + fc[1], fc[2] + Math.cos(az) * Math.cos(el) * d); cam.lookAt(fc[0], fc[1], fc[2]);
   if (cam.zoom !== fc[3]) { cam.zoom = fc[3]; cam.updateProjectionMatrix(); }
   if (V[VI].spr) { const rx = Math.cos(az), rz = -Math.sin(az);
-    SPRS.forEach(([m, h, fl]) => { if (h === 'grp') { m.rotation.y = az; return; } if (m.parent && m.parent.type === 'Group' && m.parent !== SPRG.a && m.parent !== SPRG.b && m.parent !== SPRG.c) return; m.rotation.y = az; m.scale.x = (h == null ? fl : (Math.cos(h) * rx + Math.sin(h) * rz < 0 ? -1 : 1)); });
+    SPRS.forEach(([m, h, fl]) => { if (h === 'grp') { m.rotation.y = az; return; } if (!Object.values(SPRG).includes(m.parent)) return; m.rotation.y = az; m.scale.x = (h == null ? fl : (Math.cos(h) * rx + Math.sin(h) * rz < 0 ? -1 : 1)); });
     SPRF.forEach(([g, x, y, z, i]) => { if (x === 'arm') { g.rotation.z = -0.25 + Math.sin(now / 600) * 0.18; return; } const u = now / 1000 * (1.1 + i * 0.2) + i * 2; g.position.set(x + Math.sin(u) * 0.25, y + Math.sin(u * 2.3) * 0.06, z + Math.cos(u * 0.8) * 0.2); g.rotation.y = az; g.scale.x = Math.cos(u) >= 0 ? 1 : -1; }); }
   if (V[VI].org) FLYO.forEach(([g, x, y, z, i]) => { const u = now / 1000 * (1.1 + i * 0.2) + i * 2; g.position.set(x + Math.sin(u) * 0.25, y + Math.sin(u * 2.3) * 0.06, z + Math.cos(u * 0.8) * 0.2); g.rotation.y = -u * 0.8 + Math.PI / 2; });
   if (V[VI].figs) FLY.forEach(([g, x, y, z, i]) => { const u = now / 1000 * (1.3 + i * 0.2) + i * 2; g.position.set(x + Math.sin(u) * 0.25, y + Math.sin(u * 2.3) * 0.06, z + Math.cos(u * 0.8) * 0.2); g.rotation.y = -u * 0.8 + Math.PI / 2; });

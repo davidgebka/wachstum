@@ -89,3 +89,11 @@ Nach Davids Einwand zu 17 (19.12.): Gärtner, Tiere und vielleicht Pflanzen lieb
 - **20 detailreich:** zusätzlich Papierlagen mit leichtem Schatten, Fellkerben und Punktreihen wie bei Wycinanki, Flicken mit Steppnaht an der Hose, Strohgeflecht und Blume am Hut, Blattadern, Tomatenblüten, Marienkäfer, Apfel auf dem Igel, Wurm im Amselschnabel.
 - **Im Spiel** würde jede Fläche statt einer Farbe ihre Rolle tragen; der Shader setzt die Farbe aus der aktuellen Palette ein (Jahreszeit, Tageszeit, Wetter, Region). Gebaut ist das im Mockup noch nicht, die Farben stehen fest im SVG.
 - **Offen:** Vorder- und Rückansicht des Gärtners für Laufwege; Baumkrone als Sprite oder 3D; wer die Zeichnungen macht (selbst gezeichnete Pfade oder echte ausgeschnittene und fotografierte Papierfiguren).
+
+## Figuren wie im Spiel, flach (21)
+Nach Davids Rückmeldung (19.12., mit Screenshot aus dem Spiel): Die Detaillierung von Gärtnerin und Tieren aus dem heutigen Spiel gefällt, aber im erarbeiteten Stil, also Palette, flach, keine Striche. Bogen `blatt-figuren-flach.jpg` (links heute im Spiel, rechts Variante 21), Szenenbilder `v21-gesamt.jpg`, `v21-nah2.jpg`, `v21-nah3.jpg`. Pflanzen wie in 19.
+
+- **Gärtnerin:** Dutt mit Lichtpunkt, Augenbrauen, runde Brille, Augen mit Glanzpunkt, rosa Wangen, Lächeln; Ringelshirt in Rot und Gelb mit Puffärmeln, Werkzeuggürtel mit Kelle in der Tasche, Schnurrolle und roter Schere, grüne Shorts, Sandalen mit Riemen. Haut in Creme.
+- **Hund:** liegend, Schlappohr, geschlossenes Auge und Lächeln, heller Bauch, Schnauze und Pfoten. **Amsel:** gelber Augenring und Schnabel, Flügel als dunklere Lage.
+- **Ohne Striche:** Brille, Lächeln, Augen und Riemen sind gefüllte Flächen (Ringe mit `evenodd`), keine Linien.
+- **Für C2:** Statt alle Figuren neu zu zeichnen, lässt sich der bestehende Zeichencode (`64-figur.js`, `67-hund.js`, `66-getier.js`) umstellen: Farben über Rollen der Palette, Linien als Flächen. Dann bleiben alle Einstellungen des Charaktermenüs (Frisuren, Kleidung, Fellfarben) erhalten.
