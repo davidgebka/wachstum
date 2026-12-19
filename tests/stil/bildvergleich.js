@@ -14,7 +14,7 @@ const DIR = path.join(__dirname, 'bildvergleich'), REF = path.join(DIR, 'ref'), 
 const PORT = 4173, URL = `http://localhost:${PORT}/index.html`;
 const ARGS = ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'];
 const TOL = { kanal: 2, anteil: 0.05 }; // Abweichung über 2/255 in einem Kanal; erlaubter Anteil in Prozent
-const SCHRITTE = 400; // Bilder, die vor jeder Aufnahme gerechnet werden (Übergänge wie Abend und Kamerafahrt laufen aus)
+const SCHRITTE = 400, SCHRITTE_BEET = 400; // Bilder, die vor jeder Aufnahme gerechnet werden (Übergänge wie Abend und Kamerafahrt laufen aus)
 
 // Szenen: reg = Region, jz = Jahreszeit (Tag gesucht), abend = Abendansicht, regen = Regentag, handy = Pixel 7
 const SZENEN = [
@@ -25,7 +25,16 @@ const SZENEN = [
   { n: 'sued-regen', reg: 'sued', jz: 'regen' },
   { n: 'ligurien-sommer', reg: 'lig', jz: 'sommer' },
   { n: 'japan-sommer', reg: 'jp', jz: 'sommer' },
-  { n: 'sued-sommer-handy', reg: 'sued', jz: 'sommer', handy: true }
+  { n: 'sued-sommer-handy', reg: 'sued', jz: 'sommer', handy: true },
+  // C2b-2: Pflanzen und Tiere. Blüte und Früchte der Bäume, Beet aus der Nähe (Pflanzen, Marienkäfer, Bienen) und
+  // Paraden: alle gemalten Bilder der Tiere und Pflanzen nebeneinander (die Tiere laufen im Spiel nur zu bestimmten Zeiten)
+  { n: 'sued-bluete', reg: 'sued', jz: 'tag', tag: 117 },
+  { n: 'sued-obst', reg: 'sued', jz: 'tag', tag: 245 },
+  { n: 'sued-beet-nah', reg: 'sued', jz: 'sommer', beet: 0 },
+  { n: 'parade-tiere', reg: 'sued', jz: 'sommer', parade: 'tiere' },
+  { n: 'parade-voegel', reg: 'sued', jz: 'sommer', parade: 'voegel' },
+  { n: 'parade-hunde', reg: 'sued', jz: 'sommer', parade: 'hunde' },
+  { n: 'parade-pflanzen', reg: 'sued', jz: 'sommer', parade: 'pflanzen' }
 ];
 
 // ---------- Uhr, Zufall, Datum: läuft vor dem Spielcode ----------
@@ -68,20 +77,53 @@ const oeffnen = async (browser, sz) => {
 
 // Tag zur Jahreszeit suchen (aus dem Wetter der Region, deterministisch): Sommer mittags = Mitte Juli, Herbst = Mitte Oktober,
 // Winter = Tag mit der dicksten Schneedecke, Regen = regenreichster Tag im Sommerhalbjahr (warm genug für Regen)
-const tagFinden = (page, jz) => page.evaluate((jz) => window.__api.tx((o) => {
+const tagFinden = (page, jz, tag) => page.evaluate(([jz, tag]) => window.__api.tx((o) => {
   const W = o.WX;
   if (jz === 'sommer') return 196;
+  if (jz === 'tag') return tag;
   if (jz === 'herbst') return 288;
   if (jz === 'regen') { let b = 150, m = -1; for (let d = 150; d < 260; d++) if (W.tmax[d] > 12 && W.rain[d] > m) { m = W.rain[d]; b = d; } return b; }
   // Winter: Schneedecke wie im Spiel gerechnet (Schnee bei Höchstwert unter 2 Grad, Tauen ab 3 Grad)
   let best = 20, bc = -1;
   for (let d = 1; d <= 60; d++) { let c = 0; for (let q = Math.max(1, d - 40); q <= d; q++) { const t = W.tmax[q]; if (t < 2 && W.rain[q] > 0.3) c += W.rain[q]; else if (t > 3) c = Math.max(0, c - 4 * (t - 3)); } if (c > bc) { bc = c; best = d; } }
   return best;
-}), jz);
+}), [jz, tag]);
+
+// Parade: alle gemalten Bilder (Canvas) in Originalgröße (Pflanzen auf ein Viertel verkleinert) auf einer Fläche über dem Spiel
+const PARADE = (art) => window.__api.tx((o) => {
+  const L = [], VOEGEL = /^(amsel|rotk|meise|spatz|feldsp|star|blaumeise|elster|taube|kraehe|buchfink|gruenfink|rotschw|stieglitz|moench|kleiber|specht|gimpel|bergfink|zeisig|rauchschw|mehlschw|segler)(stand|peck|fly|0|1)/; // [Canvas, Maßstab]
+  const dogPoses = [['walk', 4], ['pee', 1], ['sit', 2], ['bark', 1], ['lie', 2], ['belly', 1], ['dig', 2]], catPoses = [['walk', 4], ['sit', 1], ['blink', 1], ['sleep', 2], ['dig', 2], ['belly', 2]];
+  const tex = (w, h, fn) => o.hiTex(w, h, fn).image;
+  if (art === 'tiere') {
+    const F = window.__api.faunaTex().filter(([k]) => !VOEGEL.test(k));
+    F.forEach(([k, im]) => L.push([im, 1]));
+    [o.beeT, o.hogT, o.ladyT].forEach((t) => L.push([t.image, 1]));
+    ['luna', 'bo', 'nala'].forEach((w) => catPoses.forEach(([p, n]) => { for (let f = 0; f < n; f++) L.push([o.catTex(w, p + f).image, 1]); }));
+    Object.keys(o.CATFUR).forEach((fur) => catPoses.forEach(([p, n]) => { for (let f = 0; f < n; f++) L.push([o.petCatTex(fur, p + f).image, 1]); }));
+  } else if (art === 'voegel') {
+    window.__api.faunaTex().filter(([k]) => VOEGEL.test(k)).forEach(([k, im]) => L.push([im, 1]));
+  } else if (art === 'hunde') {
+    Object.keys(o.DOGFUR).forEach((fur) => dogPoses.forEach(([p, n]) => { for (let f = 0; f < n; f++) L.push([tex(128, 96, (g) => o.drawDog(g, { fur, ears: 'schlapp', tail: 'rute' }, p, f)), 1]); }));
+    ['steh', 'schlapp'].forEach((ears) => ['ringel', 'buschig', 'stummel'].forEach((tail) => ['walk', 'sit', 'lie'].forEach((p) => L.push([tex(128, 96, (g) => o.drawDog(g, { fur: 'gefleckt', ears, tail }, p, 0)), 1]))));
+  } else if (art === 'pflanzen') {
+    const A = { fl: true, fr: 'r', fruit: 'red', pk: true, sd: true, pd: true, pods: true, dorm: false }, B = { fl: false, fr: 'o', fruit: 'green', pk: false, sd: false, pd: false, dorm: true }, C = {};
+    const V = [[A, null], [B, null], [C, null], [A, o.BLIGHT], [A, o.PEEPAL], [A, o.DRYPAL], [A, o.NPALE]];
+    Object.keys(o.SHAPES).forEach((k) => V.forEach(([oo, ov], vi) => [false, true].forEach((top) => {
+      const lk = { key: 'parade' + k + vi, k, o: oo, ov, p: { k } };
+      if (!top || o.TOPV[k]) L.push([o.texFor(lk, top).cv, 0.25]);
+    })));
+  }
+  const cv = document.createElement('canvas'), W = art === 'pflanzen' ? 1800 : 1280; let x = 4, y = 4, rowH = 0;
+  const pos = L.map(([c, s]) => { const w = Math.round(c.width * s) + 4, h = Math.round(c.height * s) + 4; if (x + w > W) { x = 4; y += rowH; rowH = 0; } const r = [x, y, w - 4, h - 4]; x += w; rowH = Math.max(rowH, h); return r; });
+  cv.width = W; cv.height = y + rowH + 4; cv.id = 'parade'; cv.style.cssText = 'position:absolute;left:0;top:0;z-index:99999';
+  const g = cv.getContext('2d'); g.fillStyle = '#d9e3cf'; g.fillRect(0, 0, cv.width, cv.height);
+  L.forEach(([c], i) => g.drawImage(c, pos[i][0], pos[i][1], pos[i][2], pos[i][3]));
+  document.body.appendChild(cv); return L.length;
+});
 
 const aufnehmen1 = async (browser, sz, datei) => {
   const { ctx, page, fehler } = await oeffnen(browser, sz);
-  const tag = await tagFinden(page, sz.jz);
+  const tag = await tagFinden(page, sz.jz, sz.tag);
   await page.evaluate(([tag, abend, N]) => {
     const st = window.__st;
     st.speed = 0; st.day = tag + 0.5;
@@ -89,8 +131,10 @@ const aufnehmen1 = async (browser, sz, datei) => {
     if (abend) window.__api.tx((o) => o.eveSet(true));
     window.__schritt(N);
   }, [tag, !!sz.abend, SCHRITTE]);
+  if (sz.beet != null) { await page.evaluate(([n, N]) => { window.__api.focus(n); window.__schritt(N); }, [sz.beet, SCHRITTE_BEET]); }
   // Kamera fest: Ausgangsstand des Spiels; bei der Abendansicht fährt das Spiel selbst auf die Lichterkette (bleibt wie es ist)
-  await page.screenshot({ path: datei, animations: 'disabled', caret: 'hide' });
+  if (sz.parade) { await page.evaluate(PARADE, sz.parade); await page.locator('#parade').screenshot({ path: datei, animations: 'disabled', caret: 'hide' }); }
+  else await page.screenshot({ path: datei, animations: 'disabled', caret: 'hide' });
   const info = await page.evaluate(() => { const s = window.__st; return { day: s.day, year: s.year, az: s.az, el: s.el, ppm: s.ppm, rain: window.__api.tx((o) => o.wxNow.rain), snow: window.__api.tx((o) => o.wxNow.snow), cover: window.__api.tx((o) => o.wxNow.cover) }; });
   await ctx.close();
   return { tag, info, fehler };
@@ -119,9 +163,10 @@ const alsUrl = (f) => 'data:image/png;base64,' + fs.readFileSync(f).toString('ba
 (async () => {
   const modus = process.argv[2];
   if (!['aufnehmen', 'vergleichen'].includes(modus)) { console.error('Aufruf: node stil/bildvergleich.js aufnehmen | vergleichen'); process.exit(2); }
+  const nur = process.argv[3]; // optional: nur Szenen, deren Name so beginnt
   const ziel = modus === 'aufnehmen' ? REF : NEU;
   fs.mkdirSync(ziel, { recursive: true });
-  if (modus === 'vergleichen') for (const f of fs.readdirSync(NEU)) fs.unlinkSync(path.join(NEU, f));
+  if (modus === 'vergleichen' && !nur) for (const f of fs.readdirSync(NEU)) fs.unlinkSync(path.join(NEU, f));
   let srv = null;
   if (!(await laeuft(URL))) { srv = spawn('python3', ['-m', 'http.server', String(PORT), '--directory', path.join(__dirname, '..', '..', 'prototype')], { stdio: 'ignore' }); }
   let rc = 0;
@@ -131,6 +176,7 @@ const alsUrl = (f) => 'data:image/png;base64,' + fs.readFileSync(f).toString('ba
     const bericht = ['# Bildvergleich', '', `Toleranz: Pixel mit Abweichung über ${TOL.kanal}/255 in einem Kanal, Grenze ${TOL.anteil} %.`, '', '| Szene | Tag | Anteil über Toleranz | Pixel über Toleranz | größte Kanalabweichung | Ergebnis |', '|---|---|---|---|---|---|'];
     const cmp = modus === 'vergleichen' ? await browser.newPage() : null;
     for (const sz of SZENEN) {
+      if (nur && !sz.n.startsWith(nur)) continue;
       const datei = path.join(ziel, sz.n + '.png');
       const r = await aufnehmen1(browser, sz, datei);
       let zeile;
