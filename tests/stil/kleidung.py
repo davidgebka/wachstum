@@ -39,6 +39,9 @@ def lies_seite(H):
             if depth == 0:
                 break
         tab[n] = js_obj(H[s:e])
+    i = H.index('const RUECK = ') + 14; rk = json.loads(H[i:H.index('\n', i)].rstrip(';'))      # Rückansicht b (c1-puppe-teile-hinten.py)
+    for n in ('OFF', 'PIV'): tab[n]['b'] = rk[n]
+    tab['ORD']['b'] = rk['ORD']; tab['CX'] = rk['CX']
     return pup, tab
 
 
@@ -181,15 +184,17 @@ def rechnen(R, pup, tab):
     tol = R.get('vereinfachen', 0.5)
     ausgabe = {'saetze': R['saetze'], 'teile': {}}
     for kn, k in R['kleidung'].items():
-        eintrag = {'verdeckt': k.get('verdeckt', []), 'f': [], 'q': [], 's': []}
-        for v in 'fqs':
+        eintrag = {'verdeckt': k.get('verdeckt', []), 'f': [], 'q': [], 's': [], 'b': []}
+        for v in 'fqsb':
             ums = {n: teil_umriss(p, tab['OFF'][v].get(n, [0, 0]), v) for n, p in pup[v].items()}
             for st in k['stuecke']:
                 for tn in st['teil']:
                     if tn not in ums:
                         continue
-                    fern = v != 'f' and tn.endswith('R')
+                    fern = v in 'qs' and tn.endswith('R')
                     f = dict(st['form'])
+                    if f.get('ansicht', {}).get(v, {}).get('aus'):      # Stück fehlt in dieser Ansicht (z. B. Latz von hinten)
+                        continue
                     bez = ums.get(f.get('bezug', tn), ums[tn])
                     f['mit_g'] = [ums[m] for m in f.get('mit', []) if m in ums]
                     g = form_bauen(f, bez, ums[tn], v)
@@ -200,7 +205,7 @@ def rechnen(R, pup, tab):
                     slot = st.get('ueber_nah') if (st.get('ueber_nah') and not fern) else tn
                     if slot not in tab['ORD'][v]:
                         slot = tn
-                    eintrag[v].append({'n': st['n'], 't': tn, 'j': tab['PJ'][tn], 'o': slot, 'r': ru, 'k': st.get('lage', 0), 'd': als_pfad(g, tol)})
+                    eintrag[v].append({'n': st['n'], 't': tn, 'j': tab['PJ'][tn], 'o': slot, 'r': ru, 'k': st['form'].get('ansicht', {}).get(v, {}).get('lage', st.get('lage', 0)), 'd': als_pfad(g, tol)})
         ausgabe['teile'][kn] = eintrag
     return ausgabe
 
@@ -220,9 +225,9 @@ def palette():
 
 def vorschau(pup, tab, K, ziel, saetze=('latzhose',), mit=True):
     import cairosvg
-    sc = palette(); svg = ["<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1500 1100' width='1500' height='1100'><rect width='1500' height='1100' fill='#f2e4c2'/>"]
-    cx = {'f': 395, 'q': 1267, 's': 2085}
-    for vi, v in enumerate('fqs'):
+    sc = palette(); svg = ["<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2000 1100' width='2000' height='1100'><rect width='2000' height='1100' fill='#f2e4c2'/>"]
+    cx = {'f': 395, 'q': 1267, 's': 2085, 'b': tab['CX']}
+    for vi, v in enumerate('fqsb'):
         verd = set(); aktiv = []
         if mit:
             for s in saetze:

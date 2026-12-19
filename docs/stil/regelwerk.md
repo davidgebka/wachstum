@@ -116,7 +116,7 @@ Gilt für Kleintiere (Insekten, Schnecken), Vögel in der Ferne, Früchte und fe
 
 ### Anzahl der Ansichten je Art
 
-Heute hat die Gärtnerin drei gezeichnete Ansichten (f, q, s). Durch Spiegeln werden daraus fünf Richtungen auf der Vorderseite; für die Rückseite wird behelfsweise die Seitenansicht genommen.
+Heute hat die Gärtnerin drei gezeichnete Ansichten (f, q, s). Durch Spiegeln werden daraus fünf Richtungen auf der Vorderseite; hinten `b` hat die Gärtnerin seit der Rückansicht ebenfalls, nur `qb` (dreiviertel hinten) wird noch durch die Seitenansicht ersetzt.
 
 Ziel ist eine Ansicht alle 45°. Feiner lohnt nicht: Der Sprung zwischen gezeichneten Ansichten passt zum Papiertheater. Er lässt sich mit einem kurzen Umklappen weicher machen (Breite für 0,1 s auf null und zurück, wie eine Pappfigur, die man dreht).
 
@@ -232,7 +232,7 @@ Automatisch, für jedes neue Teil und jede Bewegung:
 ## 10. Offen
 
 
-- **Teileblatt hinten:** fehlt. Bis dahin nimmt die Puppe für hinten die Seitenansicht. Ein Prompt dafür ist Blatt B der Vorlage oben, mit `qb` und `b`.
+- **Teileblatt dreiviertel hinten (`qb`):** fehlt. Die Rückansicht `b` ist da (README von C1, Abschnitt 24, „Rückansicht“); `qb` fällt noch auf die Seitenansicht zurück. Ein Prompt dafür ist Blatt B der Vorlage oben.
 - **Kleine Detailstufe:** fehlt für die Puppe (Abschnitt 4).
 - **Knien und Pflanzen:** noch nicht gebaut. Die Vorlage ist im Posenblatt.
 - **Schatten:** Die Schattenkopie der Puppe nimmt noch die Kameraansicht statt der Sonnenansicht. Abhilfe wäre eine zweite Leinwand.

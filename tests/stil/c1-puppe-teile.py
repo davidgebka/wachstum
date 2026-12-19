@@ -24,11 +24,18 @@ NQ = ['bun', 'hairB', 'hairF', 'head', 'glasses', 'torso', 'sleeveL', 'sleeveR',
 assert len(boxes) == 59, len(boxes)
 VIEWS = {'f': dict(zip(NF, boxes[0:19])), 'q': dict(zip(NQ, boxes[19:39])), 's': dict(zip(NQ, boxes[39:59]))}
 KEY = [(i * 37 % 256, (i * 91 + 40) % 256, (i * 151 + 80) % 256) for i in range(len(ROLES))]; keyhex = {'%02X%02X%02X' % k: r for k, r in zip(KEY, ROLES)}
+def quant(A):
+    """Farbrolle (Index in ROLES) je Pixel: nächste Referenzfarbe."""
+    return ri[np.argmin(((A[:, :, None, :] - rc[None, None]) ** 2).sum(3), 2)].astype(np.uint8)
 def vec(x0, y0, x1, y1, lb, fill):
-    mk = ~bg[y0:y1, x0:x1] & (cc[y0:y1, x0:x1] == lb); mk = ndimage.binary_closing(mk, iterations=2)
+    mk = ~bg[y0:y1, x0:x1] & (cc[y0:y1, x0:x1] == lb)
+    return vec_kern(a[y0:y1, x0:x1], mk, x0, y0, fill)
+def vec_kern(Ac, mk, x0, y0, fill):
+    """Ein Teil (RGB-Ausschnitt Ac, Maske mk, links oben bei x0, y0) auf Farbrollen bringen und mit vtracer vektorisieren."""
+    y1, x1 = y0 + mk.shape[0], x0 + mk.shape[1]; mk = ndimage.binary_closing(mk, iterations=2)
     if fill: mk = ndimage.binary_fill_holes(mk)
-    p = 6; A = np.pad(a[y0:y1, x0:x1], ((p, p), (p, p), (0, 0)), constant_values=255); mk = np.pad(mk, p)
-    lab = ri[np.argmin(((A[:, :, None, :] - rc[None, None]) ** 2).sum(3), 2)].astype(np.uint8)
+    p = 6; A = np.pad(Ac, ((p, p), (p, p), (0, 0)), constant_values=255); mk = np.pad(mk, p)
+    lab = quant(A)
     lab[~mk] = BG; lab[mk & (lab == BG)] = ROLES.index('C')
     lab = np.asarray(Image.fromarray(lab, 'L').filter(ImageFilter.ModeFilter(5))).copy(); lab[~mk] = BG
     for k in range(len(ROLES)):
@@ -46,13 +53,16 @@ def vec(x0, y0, x1, y1, lb, fill):
         r = keyhex.get(col.upper()) or ROLES[int(np.argmin([sum((int(col[j:j + 2], 16) - k[j // 2]) ** 2 for j in (0, 2, 4)) for k in KEY]))]
         if r != 'BG': body.append(f"<path fill='{{{r}}}'" + (f" transform='translate({tx},{ty})'" if tx else '') + f" d='{d}'/>")
     return [int(x0 - p), int(y0 - p), int(x1 - x0 + 2 * p), int(y1 - y0 + 2 * p), ''.join(body)]
-PUP = {}
-for v, parts in VIEWS.items():
-    PUP[v] = {}
-    for name, (x0, y0, x1, y1, lb) in parts.items():
-        if v != 'f' and name in ('trowel', 'scissors', 'spool', 'glasses') and not (v == 'q' and name == 'glasses'): continue
-        PUP[v][name] = vec(x0, y0, x1, y1, lb, name != 'glasses')
-    print(v, len(PUP[v]), sum(len(p[4]) for p in PUP[v].values()))
-page = ROOT + 'docs/stil/c1-varianten/varianten.html'; H0 = open(page).read()
-i = H0.index('const PUP = '); j = H0.index('\n', i)
-open(page, 'w').write(H0[:i] + 'const PUP = ' + json.dumps(PUP, ensure_ascii=False, separators=(',', ':')) + ';' + H0[j:])
+if __name__ == '__main__':
+    PUP = {}
+    for v, parts in VIEWS.items():
+        PUP[v] = {}
+        for name, (x0, y0, x1, y1, lb) in parts.items():
+            if v != 'f' and name in ('trowel', 'scissors', 'spool', 'glasses') and not (v == 'q' and name == 'glasses'): continue
+            PUP[v][name] = vec(x0, y0, x1, y1, lb, name != 'glasses')
+        print(v, len(PUP[v]), sum(len(p[4]) for p in PUP[v].values()))
+    page = ROOT + 'docs/stil/c1-varianten/varianten.html'; H0 = open(page).read()
+    i = H0.index('const PUP = '); j = H0.index('\n', i)
+    old = json.loads(H0[i + 12:j].rstrip(';'))
+    if 'b' in old: PUP['b'] = old['b']      # Rückansicht kommt aus c1-puppe-teile-hinten.py und bleibt erhalten
+    open(page, 'w').write(H0[:i] + 'const PUP = ' + json.dumps(PUP, ensure_ascii=False, separators=(',', ':')) + ';' + H0[j:])

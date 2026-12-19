@@ -128,7 +128,7 @@ Bilder: `blatt-gaertnerin-22.jpg` (oben Entwurf, unten SVG groß und in 110 und 
 
   Zwischendurch blinzelt sie.
 - **Gesichter:** werden auf den Kopf gemalt (`FACE`, mit source-atop), es gibt keine eigenen Teile dafür.
-- **Noch nicht drin:** eine Rückansicht (es wird die Seitenansicht genommen), die kleine Detailstufe und Knien. Der Schatten nimmt die Kameraansicht.
+- **Noch nicht drin:** dreiviertel hinten (`qb`, es wird die Seitenansicht genommen), die kleine Detailstufe und Knien. Die Rückansicht `b` ist drin (siehe Abschnitt 24, „Rückansicht“). Der Schatten nimmt die Kameraansicht.
 
 Bilder:
 - `blatt-puppe-23.jpg`: Posenblatt. Zeilen sind Kamerawinkel (Seite, dreiviertel, vorn), Spalten die Zeitpunkte im Ablauf.
@@ -162,6 +162,21 @@ Dieselbe Puppe, dieselben Gelenke und derselbe Ablauf wie in 23 (`PUPPET.pose`).
 - **Dreiecke:** 90 000 insgesamt (drei Ansichten, sichtbare Puppe und Schattenpuppe), davon sichtbar zu einer Zeit etwa 15 000.
 
 Vergleich bei starkem Zoom (neue Nahstufe, „Nah“ bis zur letzten): `blatt-23-24-nah.jpg`. Links 23 mit Pixelbild, Mitte und rechts 24 mit Vektorflächen.
+
+### Rückansicht (b)
+
+Teileblatt `../entwuerfe/gaertnerin-extern-teile-hinten.jpg` (17 Teile), Zusammensetzen nach der Rückfigur im Entwurf `../entwuerfe/gaertnerin-extern-hinten.jpg` (Figur ganz rechts). Beides macht `tests/stil/c1-puppe-teile-hinten.py` (nutzt Farbrollen und Vektorisierer aus `c1-puppe-teile.py`; Aufruf aus dem Wurzelordner, `--bild x.jpg` schreibt das Prüfbild).
+- **Zerlegen:** zusammenhängende Teile, von oben nach unten und links vor rechts benannt; die Zahl (17) und die Farbe je Name werden geprüft. In `b` liegt die linke Seite der Figur links im Bild.
+- **Namen:** `bun`, `hairF` (Haar hinten mit Strähnen und Ohrenansatz), `head`, `torso` (mit Halsansatz), `sleeveL/R`, `armL/R` (Oberarm, Gelenk Schulter), `foreL/R` (Unterarm mit Hand, Gelenk Ellbogen; neu gegenüber f/q/s), `belt` (Tasche rechts im Bild), `shortsL/R`, `legL/R` (Unterschenkel), `footL/R` (Sandale). Kein Gesicht, keine Brille, kein Werkzeug (`FACE.b` fehlt, Ausdrücke entfallen).
+- **Maßstab:** Rückfigur im Entwurf 1235 px hoch, Vorderansicht der Puppe 863 px, also 0,699. Das Blatt liegt bei 0,78 der Rückfigur (Breiten von Füßen, Shorts, Ärmeln), also 0,545 der Puppe. Haar (0,86) und Rumpf (0,85) sind im Entwurf größer als im Blatt und haben einen eigenen Maßstab. Die Unterschenkel des Blatts sind kürzer als im Entwurf und werden senkrecht um 1,83 gestreckt, die Shorts um 1,15 (die runden Oberkanten sollen unter dem Gürtel liegen).
+- **Lage der Teile:** Vorlagenabgleich auf Farbfamilien (Haut, Braun, dunkles Braun, Grün, Rot, Gelb, Schwarz) per Kreuzkorrelation, Treffer minus Fläche auf Weiß. Frei gesucht werden Haar, Shorts, Ärmel, Sandalen. Dutt, Rumpf, Gürtel, Kopf, Arme und Beine haben ein Suchfenster relativ zu schon gefundenen Teilen, sonst rutschen gleichfarbige Flächen aufeinander.
+- **Gelenke:** wie in f aus den Überlappungen (Knie, Knöchel, Ellbogen in der Mitte, Hals zwischen Halsansatz und Kinn, Taille an der Unterkante des Rumpfs, Schulter oben im Oberarm, Hüfte kurz unter der Oberkante der Shorts, Hand kurz über der Unterkante des Unterarms). Ergebnis im Block `// RUECK anfang … ende` der Seite (`OFF`, `PIV`, `ORD`, Mitte), auch von `kleidung.py` gelesen.
+- **Zeichenreihenfolge:** Requisit (hinten, vom Körper verdeckt), Beine, Sandalen, Shorts, Oberarme, Unterarme, Rumpf, Ärmel, Gürtel, Kopf, Haar, Dutt.
+- **Güte** (Prüfbild `abgleich-puppe-hinten.jpg`: Entwurf, Puppe, überblendet): Umriss der zusammengesetzten Puppe gegen die Rückfigur IoU 0,92, mittlerer Randabstand 5,1 px im Entwurf (3,6 px in der Puppe), Median 3,0.
+- **Haltungen:** `MVPICK` wählt `b` in 23 und 24 (auch Schattenpuppe). Beim Laufen drehen die Beine nicht (wie f, nur Heben), der Armschwung ist gespiegelt. Gießen: Arm und Kanne gehen nach außen (links im Bild), die Kanne ist gespiegelt und liegt hinter dem Körper. Graben: Beine gerade, Körper abgesenkt, Schaufel an der Hand nach außen. Stirnwischen und Gesichter gibt es in `b` nicht (sie wendet sich dann zur Kamera, also `f`).
+- **Kleidung:** `kleidung.json` kennt `b`: Latzhose mit gekreuzten Trägern und Rückenteil ohne Latz, Naht und Knöpfe (`aus`), Strohhut wie vorn. `lage` lässt sich je Ansicht überschreiben.
+- **Bilder:** `blatt-puppe-hinten.jpg` (oben Entwurf und Puppe; Zeilen 23, 24, 24 mit Latzhose, dann zwei Kamerawinkel am Rand von `b`), `v24-hinten.jpg`, `v24-hinten-latzhose.jpg`. Erzeugt mit `node stil/c1-puppe-hinten-bilder.js` (aus `tests/`).
+- **Schwach:** Der Gürtel hat im Blatt eine Tasche, im Entwurf nicht. Gestreckte Beine und Shorts weichen von den Proportionen von f ab (Hüfte höher, beim Drehen ein Sprung). Fugen zwischen Ärmel und Rumpf sichtbar. Gießen und Graben von hinten ist erfunden (Arm nach außen statt nach vorn). Die Armfarbe dunkelt bei gedrehten Gelenken (Normalen drehen mit, in f/q/s schon so). `qb` fällt auf die Seitenansicht zurück.
 
 ## Kleidung aus Regeln (zu 24)
 
