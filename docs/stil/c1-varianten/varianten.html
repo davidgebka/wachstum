@@ -34,13 +34,13 @@ canvas{position:fixed;inset:0;display:block}
 <script src="../../../prototype/lib/three.min.js"></script>
 <script>
 // Schattentest auf echten Handys über den Hash: #basic (einfache Schattenauslesung), #roh (Materialien ohne Shader-Zusatz), #basic-roh
-window.__T = (location.hash || '').slice(1).split('-');
+const HQ = new URLSearchParams((location.hash || '').slice(1)); window.__T = (HQ.get('t') || '').split('-');
 </script>
 <script>
 {
 const Q = new URLSearchParams(location.search);
-let SUNH = +Q.get('sun') || 9;
-let VI = Math.max(1, Math.min(13, +Q.get('v') || 1)) - 1, ROT = !Q.has('still');
+let SUNH = +HQ.get('s') || +Q.get('sun') || 9;
+let VI = Math.max(1, Math.min(13, +HQ.get('v') || +Q.get('v') || 1)) - 1, ROT = !Q.has('still');
 if (Q.has('still')) document.body.classList.add('still');
 const R = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, alpha: true });
 R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.shadowMap.enabled = true;
@@ -255,12 +255,20 @@ window.__names = V.map((v) => [v.name, v.tz, v.ref]);
 const errs = []; const ce = console.error.bind(console); console.error = (...a) => { errs.push(String(a[0]).slice(0, 160)); ce(...a); };
 const diag = () => { const c = R.capabilities, v = V[VI]; document.getElementById('diag').firstChild.textContent = 'three r' + THREE.REVISION + ' · ' + (__T.includes('basic') ? 'Basic' : 'PCF') + (__T.includes('roh') ? ' · roh' : '') + ' · ' + (c.isWebGL2 ? 'WebGL2' : 'WebGL1') + ' · ' + c.precision + ' · Schatten ' + (v.shadow ? (sun.shadow.map ? 'Karte ' + sun.shadow.map.width : 'keine Karte') : 'aus') + ' · Programme ' + R.info.programs.length + (errs.length ? ' · Fehler: ' + errs[errs.length - 1] : ''); };
 setInterval(diag, 1000);
-document.querySelectorAll('#diag button').forEach((b) => b.onclick = () => { location.hash = b.dataset.t; location.reload(); });
+document.querySelectorAll('#diag button').forEach((b) => b.onclick = () => { location.hash = 't=' + b.dataset.t + '&v=' + (VI + 1) + '&s=' + SUNH; location.reload(); });
+// Vorschau der Schattenkarte unten links: zeigt, ob das Gerät die Tiefen überhaupt hineinschreibt (Silhouetten dunkel, leer = weiß)
+const hudS = new THREE.Scene(), hudC = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+const hudM = new THREE.ShaderMaterial({ uniforms: { tMap: { value: null } }, depthTest: false, depthWrite: false,
+  vertexShader: 'varying vec2 vU; void main(){ vU = uv; gl_Position = vec4(position.xy, 0., 1.); }',
+  fragmentShader: '#include <packing>\nuniform sampler2D tMap; varying vec2 vU; void main(){ float d = unpackRGBAToDepth(texture2D(tMap, vU)); gl_FragColor = vec4(vec3(pow(d, 6.)), 1.); }' });
+hudS.add(new THREE.Mesh(new THREE.PlaneBufferGeometry(2, 2), hudM));
+const drawHud = () => { if (!sun.castShadow || !sun.shadow.map) return; hudM.uniforms.tMap.value = sun.shadow.map.texture; const s = Math.round(Math.min(innerWidth, innerHeight) * 0.28);
+  R.autoClear = false; R.setScissorTest(true); R.setViewport(8, 80, s, s); R.setScissor(8, 80, s, s); R.clear(); R.render(hudS, hudC); R.setScissorTest(false); R.setViewport(0, 0, innerWidth, innerHeight); R.autoClear = true; };
 let fr = 0, ft = performance.now(), last = performance.now();
 const loop = (now) => { const dt = Math.min(0.05, (now - last) / 1000); last = now; if (ROT) az += dt * 0.12;
   const el = 0.6, d = 20; cam.position.set(Math.sin(az) * Math.cos(el) * d, Math.sin(el) * d + 0.6, Math.cos(az) * Math.cos(el) * d); cam.lookAt(0, 0.6, 0);
   if (flies.visible) flies.children.forEach((s, i) => { const u = now / 1000 * (0.6 + (i % 5) * 0.1) + i; s.position.set(s.userData.p.x + Math.sin(u) * 0.12, s.userData.p.y + Math.sin(u * 1.3) * 0.08, s.userData.p.z + Math.cos(u) * 0.12); s.material.opacity = 0.55 + 0.45 * Math.sin(u * 2.1); });
-  R.render(scene, cam);
+  R.render(scene, cam); if (!document.body.classList.contains("still")) drawHud();
   fr++; if (now - ft > 2000) { document.getElementById('fps').textContent = Math.round(fr * 1000 / (now - ft)) + ' fps'; fr = 0; ft = now; }
   requestAnimationFrame(loop); };
 requestAnimationFrame(loop);
