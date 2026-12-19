@@ -15,9 +15,9 @@ STYLE.stile.papier = {
   hemiStaerke: 0.4, sonneStaerke: 1, sonneStaerkeNacht: 0.1, hemiAbendMinus: 0.2, sonneAbendMinus: 0.6,
   regen: '@Wasser#', sonnenbahn: '@Y#', sonneStrahl: '@Y', sonneScheibe: '@Y',
   kompassGrund: '@C/0.9', kompassSchrift: '@K', schatten: '@K#',
-  // Licht: echte, weiche Schattenkarte; Nachbearbeitung: Papierkorn, drei Flächenstufen nach Sonnenrichtung
-  licht: { schattenArt: 'karte' },
-  nach: { an: true, korn: 0.035, stufen: 3, stufenTief: 0.82, schattenTon: [0.64, 0.56, 0.7], lichtTon: [1, 1, 1], sonnenFlaeche: true },
+  // Licht: echte, weiche Schattenkarte (nur bei Änderung neu gezeichnet, sonst alle 90 Bilder; Bildtafeln im Licht und mit Schatten, C3-2); Nachbearbeitung: Papierkorn, drei Flächenstufen nach Sonnenrichtung
+  licht: { schattenArt: 'karte', karteAlle: 90 },
+  nach: { an: true, korn: 0.035, stufen: 3, stufenTief: 0.82, schattenTon: [0.64, 0.56, 0.7], lichtTon: [1, 1, 1], sonnenFlaeche: true, brett: true },
 };
 // Die Gruppen werden beim Laden der Module gelesen (const PFLC = STYLE.g(…)): der Stil muss schon jetzt feststehen, nicht erst in 15-region.js
 if (STYLE.stile[STYLE.wahl]) STYLE.akt = STYLE.wahl;

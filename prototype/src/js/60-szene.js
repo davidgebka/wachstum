@@ -17,7 +17,7 @@ stageEl.style.setProperty('--scene', 'light-dark(' + (SCN.sky ? SCN.sky[0] : STY
 if (SCN.hill) stageEl.style.backgroundImage = 'linear-gradient(to bottom, light-dark(' + SCN.hill[0] + ', ' + SCN.hill[1] + ') 0%, ' + (SCN.haze || 'var(--scene)') + ' 14%, var(--scene) 40%)';
 const hemi = new THREE.HemisphereLight(SCN.hemi ? SCN.hemi[0] : STYLE.c('hemiOben'), SCN.hemi ? SCN.hemi[1] : STYLE.c('hemiUnten'), STYLE.c('hemiStaerke')); scene.add(hemi);
 const sunL = new THREE.DirectionalLight(SCN.sun || STYLE.c('sonneLicht'), STYLE.c('sonneStaerke')); scene.add(sunL); scene.add(sunL.target);
-if (LIC.schattenArt === 'karte') STYLE.karteAn(R, sunL, LIC);
+if (LIC.schattenArt === 'karte') STYLE.karteAn(R, sunL, LIC, scene);
 let eveK = 0; // Abendstimmung 0–1 (85h-strom.js)
 const lam = (c, o) => new THREE.MeshLambertMaterial(Object.assign({ color: c }, o || {}));
 // Rasen, Wege, Kompass
@@ -257,6 +257,7 @@ const blobT = (() => { const c = document.createElement('canvas'); c.width = c.h
 const plantG = new THREE.Group(); scene.add(plantG);
 const stakeGeo = new THREE.BoxGeometry(0.022, 1.5, 0.022), stakeM = lam(BEETK.stab), unitPlane = new THREE.PlaneGeometry(1, 1);
 const buildCellMeshes = () => {
+  plantG.children.forEach((o) => STYLE.brettWeg(o)); // Schattenwerfer der alten Tafeln aufräumen
   while (plantG.children.length) plantG.remove(plantG.children[0]);
   cells.forEach((c) => {
     const y = c.b.h;
@@ -264,6 +265,7 @@ const buildCellMeshes = () => {
     c.spr.position.set(c.x, y, c.z); c.spr.userData.cell = c; plantG.add(c.spr);
     c.topm = new THREE.Mesh(unitPlane, new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.05, depthWrite: false }));
     c.topm.rotation.x = -Math.PI / 2; c.topm.position.set(c.x, y + 0.004, c.z); plantG.add(c.topm);
+    STYLE.brett(c.spr, { art: 'sprite', schatten: true, alt: c.topm, fest: true }); STYLE.brett(c.topm); // Bildtafeln im Licht (nur papier)
     c.blob = new THREE.Mesh(unitPlane, new THREE.MeshBasicMaterial({ map: blobT, transparent: true, depthWrite: false }));
     c.blob.rotation.x = -Math.PI / 2; c.blob.position.set(c.x + 0.02, y + 0.002, c.z + 0.02); plantG.add(c.blob);
     c.stake = new THREE.Mesh(stakeGeo, stakeM); c.stake.position.set(c.x - 0.06, y + 0.75, c.z + 0.04); c.stake.visible = false; plantG.add(c.stake);

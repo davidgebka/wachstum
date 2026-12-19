@@ -6,7 +6,7 @@ const SZGC = STYLE.g('szene'); // Farben der Szene im Stil-Paket (00d-stil-baute
 const faunaG = new THREE.Group(); scene.add(faunaG);
 const hiTex = (w, h, draw) => spriteTex(w * 2, h * 2, (g) => { g.scale(2, 2); g.lineCap = 'round'; g.lineJoin = 'round'; draw(g); });
 const flatGeo = new THREE.PlaneGeometry(1, 1); flatGeo.translate(0, 0.5, 0);
-const mkFlat = (w, h) => { const m = new THREE.Mesh(flatGeo, new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.3, side: THREE.DoubleSide })); m.userData.w = w; m.userData.h = h; m.visible = false; faunaG.add(m); return m; };
+const mkFlat = (w, h) => { const m = new THREE.Mesh(flatGeo, new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.3, side: THREE.DoubleSide })); m.userData.w = w; m.userData.h = h; m.visible = false; faunaG.add(m); return STYLE.brett(m, { schatten: w >= 0.3 }); };
 // Zeichenhilfen
 const fE = (g, x, y, a, b, col, r) => { g.fillStyle = col; g.beginPath(); g.ellipse(x, y, a, b, r || 0, 0, Math.PI * 2); g.fill(); };
 const fP = (g, col, pts) => { g.fillStyle = col; g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fill(); };

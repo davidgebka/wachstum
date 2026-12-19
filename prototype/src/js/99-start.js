@@ -48,6 +48,9 @@ window.__st = st; window.__anim = (o) => animTo(o, 1); window.__fig = () => ({ x
 window.__api = {
   // Stil wechseln (lädt neu) und lesen; nur intern
   setStil: (n) => STYLE.setze(n), stil: () => STYLE.akt,
+  // Schattenkarte und Tafeln (C3-2): wie oft die Karte neu gezeichnet wurde, wie viele Tafeln und Schattenwerfer es gibt; messe(n) = mittlere ms je Bild über n echte Bilder
+  stilInfo: () => ({ stil: STYLE.akt, karteZeichnungen: STYLE.zahl || 0, bretter: STYLE.karte ? STYLE.karte.bretter.length : 0, werfer: STYLE.karte ? STYLE.karte.bretter.filter((e) => e.p.visible).length : 0 }),
+  messe: (n) => new Promise((ok) => { let i = 0, t0 = 0; const z0 = STYLE.zahl || 0; const f = (t) => { if (i === 0) t0 = t; if (++i > n) return ok({ ms: (t - t0) / n, karte: (STYLE.zahl || 0) - z0, info: window.__api.renderInfo() }); requestAnimationFrame(f); }; requestAnimationFrame(f); }),
   // Zeichenaufrufe und Dreiecke eines Bildes der Hauptszene (Messung für das Bündeln, ohne optische Wirkung)
   renderInfo: () => { R.setClearColor(STYLE.c('klarFarbe'), STYLE.c('klarAlpha')); R.render(scene, cam); const i = R.info; return { calls: i.render.calls, triangles: i.render.triangles, geometries: i.memory.geometries, objekte: (() => { let n = 0; scene.traverse(() => n++); return n; })() }; },
   // Vergleichsstand für den Regionen-Umbau (tests/regionen.spec.js): Wetter je Monat, Reife, Erträge, Wasser, Obst, Vogelgäste
