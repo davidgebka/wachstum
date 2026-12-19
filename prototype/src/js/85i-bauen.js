@@ -1,5 +1,6 @@
 // ---------- Bauen braucht Zeit und Wetter, Ausbaustufen (Roadmap Phase 6.4) ----------
 // Der Baukasten plant nur; gebaut wird Schritt für Schritt an Tagen, deren Wetter passt. Fertig gilt das Neue.
+const BAUC = STYLE.g('bauten'); // Farben der Bauteile im Stil-Paket (00d-stil-bauten.js)
 CMD.build = (o) => { GARD.build = sanBuild(Object.assign({}, o, { y: st.year, d: today() })); if (!GARD.build) delete GARD.build; buildKey = ''; resim(); };
 // an der Werkbank bauen: nur mit Werkbank und ohne andere Baustelle
 CMD.craft = (item) => { if (!CRAFT[item] || !(GARD.ups && GARD.ups.bench) || GARD.build) return; CMD.build({ k: 'craft', item, steps: CRAFT[item].steps }); };
@@ -43,7 +44,7 @@ const planEta = (o) => buildEta(sanBuild(Object.assign({}, o, { y: st.year, d: t
 // ---------- Gerüst, Material, Werkbank, Werkzeugwand ----------
 const buildG = new THREE.Group(); propsG.add(buildG);
 const upsG = new THREE.Group(); propsG.add(upsG);
-const woodM = lam(0xb88a5a), woodD = lam(0x8a6440), metM = lam(0x7d8789), tarpM = lam(0x4f8a6a);
+const woodM = lam(BAUC.holz), woodD = lam(BAUC.holzD), metM = lam(BAUC.metall), tarpM = lam(BAUC.plane);
 let buildVis = '';
 const gAdd = (G, geo, m, x, y, z, ry) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); if (ry) o.rotation.y = ry; G.add(o); return o; };
 const gClear = (G) => { G.children.slice().forEach((o) => { G.remove(o); o.traverse((q) => { if (q.geometry) q.geometry.dispose(); }); }); };
@@ -59,12 +60,12 @@ const visTick = () => {
   if (B && B.k === 'craft') { // auf der Werkbank: Latten im Kreuz oder ein halber Kasten
     const bx = x - W / 2 - 0.17, bz = z - 0.02, by = 0.37;
     if (B.item === 'nest') { gAdd(buildG, new THREE.BoxGeometry(0.09, 0.11, 0.08), woodM, bx, by + 0.055, bz + 0.05); gAdd(buildG, new THREE.BoxGeometry(0.1, 0.012, 0.1), woodD, bx, by + 0.006, bz - 0.12); }
-    else { gAdd(buildG, new THREE.BoxGeometry(0.03, 0.02, 0.46), woodM, bx, by + 0.01, bz); gAdd(buildG, new THREE.BoxGeometry(0.22, 0.02, 0.03), woodM, bx, by + 0.03, bz + 0.12); gAdd(buildG, new THREE.BoxGeometry(0.1, 0.04, 0.1), lam(0x8a5a3a), bx, by + 0.02, bz - 0.18); }
+    else { gAdd(buildG, new THREE.BoxGeometry(0.03, 0.02, 0.46), woodM, bx, by + 0.01, bz); gAdd(buildG, new THREE.BoxGeometry(0.22, 0.02, 0.03), woodM, bx, by + 0.03, bz + 0.12); gAdd(buildG, new THREE.BoxGeometry(0.1, 0.04, 0.1), lam(BAUC.nistBrett), bx, by + 0.02, bz - 0.18); }
   } else if (B) {
     // Bretter und Ziegel vor der linken Ecke
     const px = x - W / 2 - 0.18, pz = z + D / 2 + 0.25;
     for (let i = 0; i < 4; i++) gAdd(buildG, new THREE.BoxGeometry(0.5, 0.03, 0.09), i % 2 ? woodD : woodM, px, 0.02 + i * 0.032, pz + (i % 2) * 0.01, 0.12 * (i % 3 - 1));
-    gAdd(buildG, new THREE.BoxGeometry(0.16, 0.12, 0.12), lam(0xb46a4e), px + 0.12, 0.06, pz - 0.16);
+    gAdd(buildG, new THREE.BoxGeometry(0.16, 0.12, 0.12), lam(BAUC.ziegel), px + 0.12, 0.06, pz - 0.16);
     if (B.k === 'kit') {
       // Gerüst: vier Stangen an den Ecken, Bretter rundum, eine Plane über dem Dach
       const ox = W / 2 + 0.07, oz = D / 2 + 0.07, top = Math.max(H + 0.45, SHED.top + 0.12);
@@ -83,17 +84,17 @@ const visTick = () => {
     gAdd(upsG, new THREE.BoxGeometry(0.24, 0.04, 0.52), woodM, bx, bh, bz);
     [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => gAdd(upsG, new THREE.BoxGeometry(0.03, bh, 0.03), woodD, bx + a * 0.09, bh / 2, bz + b * 0.22));
     gAdd(upsG, new THREE.BoxGeometry(0.2, 0.02, 0.46), woodD, bx, 0.08, bz);
-    gAdd(upsG, new THREE.BoxGeometry(0.06, 0.06, 0.07), lam(0x4a6a8a), bx + 0.05, bh + 0.05, bz + 0.18);
-    gAdd(upsG, new THREE.BoxGeometry(0.12, 0.07, 0.1), lam(0xc0392b), bx - 0.02, bh + 0.055, bz - 0.15);
+    gAdd(upsG, new THREE.BoxGeometry(0.06, 0.06, 0.07), lam(BAUC.nutzBlau), bx + 0.05, bh + 0.05, bz + 0.18);
+    gAdd(upsG, new THREE.BoxGeometry(0.12, 0.07, 0.1), lam(BAUC.rot), bx - 0.02, bh + 0.055, bz - 0.15);
   }
   if (U.hahn) { // Wasserhahn an der Vorderwand (Befestigungspunkt hn, wandert mit dem Schuppen), Schlauch zum nächsten Sprenkler
     const G = new THREE.Group(), p = shedPt('hn'); G.position.copy(p); G.rotation.y = shedAngle(); upsG.add(G);
-    const brass = lam(0xc9a24a), red = lam(0xc0392b), hoseM = lam(0x3f8a5a);
+    const brass = lam(BAUC.messing), red = lam(BAUC.rot), hoseM = lam(BAUC.schlauch);
     gAdd(G, new THREE.BoxGeometry(0.08, 0.1, 0.012), metM, 0, 0, 0.006);
     const body = gAdd(G, new THREE.CylinderGeometry(0.013, 0.013, 0.08, 10), brass, 0, 0, 0.05); body.rotation.x = Math.PI / 2;
     gAdd(G, new THREE.CylinderGeometry(0.011, 0.011, 0.045, 10), brass, 0, -0.022, 0.083);
     gAdd(G, new THREE.CylinderGeometry(0.004, 0.004, 0.03, 6), brass, 0, 0.025, 0.04); gAdd(G, new THREE.BoxGeometry(0.06, 0.01, 0.016), red, 0, 0.042, 0.04);
-    gAdd(G, new THREE.CylinderGeometry(0.05, 0.05, 0.002, 14), lam(0x5a4a3a), 0, -p.y + 0.003, 0.14);
+    gAdd(G, new THREE.CylinderGeometry(0.05, 0.05, 0.002, 14), lam(BAUC.hahnFleck), 0, -p.y + 0.003, 0.14);
     if (!U.sprinkler) { const c = gAdd(G, new THREE.TorusGeometry(0.055, 0.011, 6, 16), hoseM, -0.17, 0.1, 0.03); c.scale.set(1, 1, 1); gAdd(G, new THREE.BoxGeometry(0.02, 0.02, 0.03), metM, -0.17, 0.165, 0.015); }
     else if (BEDS.length) { // Schlauch über den Rasen zum nächsten Sprenkler
       const nb = BEDS.slice().sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z))[0], [tx, tz] = sprSpot(nb);
@@ -103,27 +104,27 @@ const visTick = () => {
   }
   if (U.sprinkler) BEDS.forEach((b) => { // Sprenkler vorn am Beetrand: Fuß, Rohr, drehender Kopf
     const [sx, sz] = sprSpot(b), G = new THREE.Group(); G.position.set(sx, 0, sz); upsG.add(G); G.userData.dir = Math.atan2(b.x - sx, -(b.z - sz));
-    gAdd(G, new THREE.CylinderGeometry(0.05, 0.065, 0.02, 12), lam(0x3f8a5a), 0, 0.01, 0); gAdd(G, new THREE.CylinderGeometry(0.011, 0.011, 0.11, 8), metM, 0, 0.075, 0);
-    const hd = gAdd(G, new THREE.BoxGeometry(0.09, 0.022, 0.022), lam(0xd9b43a), 0, 0.14, 0); hd.userData.head = 1;
+    gAdd(G, new THREE.CylinderGeometry(0.05, 0.065, 0.02, 12), lam(BAUC.schlauch), 0, 0.01, 0); gAdd(G, new THREE.CylinderGeometry(0.011, 0.011, 0.11, 8), metM, 0, 0.075, 0);
+    const hd = gAdd(G, new THREE.BoxGeometry(0.09, 0.022, 0.022), lam(BAUC.sprenkler), 0, 0.14, 0); hd.userData.head = 1;
     G.userData.spr = b;
   });
   if (U.pump) { // Schlauchtrommel neben der Tonne, Schlauch hängt über den Rand
-    const big = !!U.tank500, rx = BARREL.x + (big ? 0.42 : 0.36), rz = BARREL.z + 0.28, hoseM = lam(0x3f8a4a);
+    const big = !!U.tank500, rx = BARREL.x + (big ? 0.42 : 0.36), rz = BARREL.z + 0.28, hoseM = lam(BAUC.schlauchTonne);
     const reel = gAdd(upsG, new THREE.TorusGeometry(0.1, 0.035, 8, 18), hoseM, rx, 0.16, rz); reel.rotation.y = Math.PI / 2;
     gAdd(upsG, new THREE.BoxGeometry(0.03, 0.26, 0.03), metM, rx, 0.13, rz - 0.13); gAdd(upsG, new THREE.BoxGeometry(0.03, 0.26, 0.03), metM, rx, 0.13, rz + 0.13);
     const arc = gAdd(upsG, new THREE.TorusGeometry(0.16, 0.012, 6, 14, Math.PI), hoseM, (BARREL.x + rx) / 2, 0.62 * (big ? 1.18 : 1), BARREL.z + 0.14); arc.rotation.y = 0.5;
   }
   if (U.tools) { // Werkzeugwand vorn rechts neben der Tür
     const tx = x + W / 2 - 0.1, tz = z + D / 2 + 0.025;
-    gAdd(upsG, new THREE.BoxGeometry(0.15, 0.32, 0.015), lam(0xd9c39a), tx, 0.62, tz);
-    [[-0.045, 0x6b6b6b, 0.2], [0, 0x9a6b3c, 0.24], [0.045, 0x5a7d5a, 0.16]].forEach(([dx, c, l]) => gAdd(upsG, new THREE.BoxGeometry(0.014, l, 0.014), lam(c), tx + dx, 0.62 - (0.24 - l) / 2, tz + 0.015));
+    gAdd(upsG, new THREE.BoxGeometry(0.15, 0.32, 0.015), lam(BAUC.werkzeugBrett), tx, 0.62, tz);
+    [[-0.045, BAUC.werkzeugGrau, 0.2], [0, BAUC.werkzeugBraun, 0.24], [0.045, BAUC.werkzeugGruen, 0.16]].forEach(([dx, c, l]) => gAdd(upsG, new THREE.BoxGeometry(0.014, l, 0.014), lam(c), tx + dx, 0.62 - (0.24 - l) / 2, tz + 0.015));
   }
 };
 OBJRUN.buildStop = () => CMD.buildStop();
 ACT.buildStop = () => CMD.buildStop();
 // ---------- Sprenkler in Betrieb: Wasserbogen an Tagen, an denen das Modell ihn laufen lässt (SIM.spr) ----------
 // Morgens im Lauf des Tages (Spielzeit steht still: immer), je Beet ein Fächer aus Tropfen, der Kopf dreht sich.
-const sprDrops = [], sprDropM = new THREE.MeshBasicMaterial({ color: 0xcfeaf6, transparent: true, opacity: 0.85 });
+const sprDrops = [], sprDropM = new THREE.MeshBasicMaterial({ color: BAUC.spritzer, transparent: true, opacity: 0.85 });
 const sprRun = (b) => { const d = Math.floor(st.day), q = dI(d); if (!SIM || !SIM.spr || st.roots) return false; const a = SIM.spr[BEDS.indexOf(b)]; if (!a || !a[q]) return false; if (st.speed <= 0) return true; const f = st.day - d; return f >= 0.2 && f < 0.5; };
 const sprTick = (t) => {
   const run = [];

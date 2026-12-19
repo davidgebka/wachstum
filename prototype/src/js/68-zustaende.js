@@ -1,26 +1,27 @@
 // ---------- Zustände sichtbar machen: was das Modell rechnet, soll man auch im Bild sehen ----------
 // Vlies über Beeten (5 Tage ab dem Auflegen), Vlies über der Baumkrone in der Blüte, Raupen- und Leimring am Stamm,
 // frischer Kompost auf dem Beet. Nasser und trockener Boden färbt drawSoil (60-szene.js) über soilMood.
+const SZZC = STYLE.g('szene'); // Farben der Szene im Stil-Paket (00d-stil-bauten.js)
 const stG = new THREE.Group(); scene.add(stG);
-const fleeceM = new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: 0x9a9a96, transparent: true, opacity: 0.5, side: THREE.DoubleSide, depthWrite: false });
-const bandM = new THREE.MeshLambertMaterial({ color: 0xe8d9a0 });
+const fleeceM = new THREE.MeshLambertMaterial({ color: SZZC.vliesTon, emissive: SZZC.vliesGlut, transparent: true, opacity: 0.5, side: THREE.DoubleSide, depthWrite: false });
+const bandM = new THREE.MeshLambertMaterial({ color: SZZC.band });
 // Leimring (grünlich, glänzend) und Ameisenstraße am Stamm (die Ameisen zeigen, dass oben Läuse sitzen)
-const leimM = new THREE.MeshLambertMaterial({ color: 0x6f7f3a, emissive: 0x1a2008 });
-const antM = new THREE.MeshBasicMaterial({ color: 0x1b1410 });
+const leimM = new THREE.MeshLambertMaterial({ color: SZZC.leim, emissive: SZZC.leimGlut });
+const antM = new THREE.MeshBasicMaterial({ color: SZZC.ameise });
 const treeLeimOn = (t, d) => { const r = TSIM[t.id]; return TACTS.some((e) => e.t === 'leim' && e.tr === t.id && e.y === st.year && d >= e.d) || (!!r && r.leim && !TACTS.some((e) => e.t === 'leim' && e.tr === t.id && e.y === st.year) && d < 200); };
 // Läuse an Tag d (0–1) und ob Ameisen den Stamm hochlaufen
 // Stammdicke in Höhe h: trunkR aus 60-szene.js
 const treeLausAt = (t, d) => { const r = TSIM[t.id]; if (!r || !r.laus) return 0; return r.laus[Math.max(1, Math.min(366, Math.floor(d)))] || 0; };
 const treeAntsAt = (t, d) => treeLausAt(t, d) > 0.05 && !treeLeimOn(t, d) && WX.tmax[Math.max(1, Math.min(366, Math.floor(d)))] > 12;
 // Vogelnetz: dunkelgrünes Gitter, über Beet (Tunnel) oder Baumkrone
-const netM = new THREE.MeshBasicMaterial({ map: (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); g.strokeStyle = 'rgba(40,70,50,0.9)'; g.lineWidth = 3; for (let i = 0; i <= 64; i += 16) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 64); g.stroke(); g.beginPath(); g.moveTo(0, i); g.lineTo(64, i); g.stroke(); } const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(10, 10); return t; })(), transparent: true, side: THREE.DoubleSide, depthWrite: false });
+const netM = new THREE.MeshBasicMaterial({ map: (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); g.strokeStyle = SZZC.netz; g.lineWidth = 3; for (let i = 0; i <= 64; i += 16) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 64); g.stroke(); g.beginPath(); g.moveTo(0, i); g.lineTo(64, i); g.stroke(); } const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(10, 10); return t; })(), transparent: true, side: THREE.DoubleSide, depthWrite: false });
 const treeNetOn = (t, d) => TACTS.some((e) => e.t === 'netT' && e.tr === t.id && e.y === st.year && d >= e.d && d <= seas('netzBis'));
 let stKey = '';
 // feste Formen, nur skaliert (nie freigeben): Halbtunnel entlang z, Kugel, Rohr, Scheibe
 const STG = { tun: new THREE.CylinderGeometry(1, 1, 1, 18, 1, true, Math.PI / 2, Math.PI).rotateX(Math.PI / 2), ball: new THREE.SphereGeometry(1, 20, 14), tube: new THREE.CylinderGeometry(1, 1, 0.07, 16, 1, true), disc: new THREE.CircleGeometry(1, 32) };
 // Baumscheibe: offene Erde oder Mulch aus Grasschnitt (Textur mit Halmen)
 const discSoilM = new THREE.MeshLambertMaterial({ color: GRD.soil[0] });
-const discMulchM = new THREE.MeshLambertMaterial({ map: (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.fillStyle = '#a89050'; g.fillRect(0, 0, 128, 128); let r = 5; const rn = () => { r = (r * 16807) % 2147483647; return r / 2147483647; }; for (let i = 0; i < 160; i++) { g.strokeStyle = ['#c8b06a', '#8f7a3c', '#d6c27c', '#7f8a44'][i % 4]; g.lineWidth = 1.5; const x = rn() * 128, y = rn() * 128, a = rn() * 6.3; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * 12, y + Math.sin(a) * 12); g.stroke(); } const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; })() });
+const discMulchM = new THREE.MeshLambertMaterial({ map: (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.fillStyle = SZZC.strohGrund; g.fillRect(0, 0, 128, 128); let r = 5; const rn = () => { r = (r * 16807) % 2147483647; return r / 2147483647; }; for (let i = 0; i < 160; i++) { g.strokeStyle = [SZZC.strohHalm1, SZZC.strohHalm2, SZZC.strohHalm3, SZZC.strohHalm4][i % 4]; g.lineWidth = 1.5; const x = rn() * 128, y = rn() * 128, a = rn() * 6.3; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * 12, y + Math.sin(a) * 12); g.stroke(); } const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; })() });
 const treeFleeceOn = (t, d) => TACTS.some((e) => e.t === 'fleeceT' && e.tr === t.id && e.y === st.year && d >= e.d && d - e.d < 5);
 const treeBandOn = (t, d) => TACTS.some((e) => e.t === 'band' && e.tr === t.id && e.y === st.year && d >= e.d);
 // Grasschnitt als Mulch auf einem Beet: vier Wochen sichtbar (dieselbe Dauer rechnet die Simulation)

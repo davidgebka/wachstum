@@ -1,4 +1,5 @@
 // ---------- Aktualisieren ----------
+const SZAC = STYLE.g('szene'); // Farben der Szene im Stil-Paket (00d-stil-bauten.js)
 const setVis = (c) => { const elOn = st.el > 60 ? Math.min(1, (st.el - 60) / 15) : 0, fd = c.b.fade; const on = !!c.look && c.show; c.spr.material.opacity = (1 - elOn) * fd; c.topm.material.opacity = elOn * fd; if (c.stake) { c.stake.material.transparent = fd < 1; c.stake.material.opacity = fd; } c.topm.visible = elOn > 0.01 && on; c.spr.visible = elOn < 0.99 && on; c.blob.material.opacity = 1 - elOn * 0.6; };
 let lastDay = -1, lastKey = '';
 const domeOf = () => (st.lvl === 'garden' ? { c: new THREE.Vector3(0, 0, LAWN.z), r: Math.max(LAWN.w, LAWN.d) * 0.55, s: 0.62 } : { c: new THREE.Vector3(BEDS[st.bed].x, BEDS[st.bed].h, BEDS[st.bed].z), r: 2.4, s: 0.34 });
@@ -79,6 +80,6 @@ const refresh = (force, quiet, keepPanel) => {
   groundG.visible = propsG.visible = !solo;
   const sc = cells[st.sel]; selRing.position.set(sc.x, sc.b.h + 0.006, sc.z); selRing.visible = !quiet && sc.show;
   { const p = phaseOf(sc, Math.floor(d)), pi = p ? sc.plan.indexOf(p) : -1, y = pi >= 0 && sc.ys && sc.ys[pi]; spaceRing.visible = !quiet && sc.show && st.lvl !== 'garden' && !!p && !!SPC[p.k];
-    if (spaceRing.visible) { const r = Math.sqrt(SPC[p.k] * CELL * CELL / Math.PI); spaceRing.scale.set(r, r, 1); spaceRing.position.set(sc.x, sc.b.h + 0.008, sc.z); spaceRing.material.color.set(y && y.room < 0.85 ? 0xd9761f : 0x2f7a3f); } }
+    if (spaceRing.visible) { const r = Math.sqrt(SPC[p.k] * CELL * CELL / Math.PI); spaceRing.scale.set(r, r, 1); spaceRing.position.set(sc.x, sc.b.h + 0.008, sc.z); spaceRing.material.color.set(y && y.room < 0.85 ? SZAC.ringEng : SZAC.ringGut); } }
   if (!quiet && !keepPanel) { renderPanel(); updTitle(); }
 };

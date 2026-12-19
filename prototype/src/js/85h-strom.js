@@ -1,4 +1,5 @@
 // ---------- Strom vom Schuppendach (Roadmap Phase 6.5): Stromkarte, Abend, Lichterkette, Springbrunnen ----------
+const MOESC = STYLE.g('moebel'); // Farben im Stil-Paket (00e-stil-moebel.js)
 const kwh = (v) => (v < 0.1 ? Math.round(v * 1000) + ' Wh' : v.toFixed(1).replace('.', ',') + ' kWh');
 const pwrMonths = () => {
   const P = POWER, gen = new Array(12).fill(0), need = new Array(12).fill(0); if (!P) return { gen, need };
@@ -8,8 +9,8 @@ const pwrMonths = () => {
 const pwrChart = () => {
   const { gen, need } = pwrMonths(), mx = Math.max(1, ...gen, ...need), W = 300, H = 92, bw = W / 12;
   let s = '<svg viewBox="0 0 ' + W + ' ' + (H + 16) + '" class="pwrChart" role="img" aria-label="Strom je Monat: erzeugt und gebraucht">';
-  gen.forEach((g, i) => { const h = g / mx * H, h2 = need[i] / mx * H; s += '<rect x="' + (i * bw + 3) + '" y="' + (H - h) + '" width="' + (bw * 0.5 - 2) + '" height="' + h + '" rx="2" fill="#e0a83a"/><rect x="' + (i * bw + bw * 0.5 + 1) + '" y="' + (H - h2) + '" width="' + (bw * 0.5 - 4) + '" height="' + h2 + '" rx="2" fill="#5d7f9a"/><text x="' + (i * bw + bw / 2) + '" y="' + (H + 13) + '" text-anchor="middle" font-size="10" fill="currentColor">' + 'JFMAMJJASOND'[i] + '</text>'; });
-  return s + '</svg><div class="pwrLeg"><i style="background:#e0a83a"></i>erzeugt <i style="background:#5d7f9a"></i>gebraucht</div>';
+  gen.forEach((g, i) => { const h = g / mx * H, h2 = need[i] / mx * H; s += '<rect x="' + (i * bw + 3) + '" y="' + (H - h) + '" width="' + (bw * 0.5 - 2) + '" height="' + h + '" rx="2" fill="' + UIC.stromErzeugt + '"/><rect x="' + (i * bw + bw * 0.5 + 1) + '" y="' + (H - h2) + '" width="' + (bw * 0.5 - 4) + '" height="' + h2 + '" rx="2" fill="' + UIC.stromGebraucht + '"/><text x="' + (i * bw + bw / 2) + '" y="' + (H + 13) + '" text-anchor="middle" font-size="10" fill="currentColor">' + 'JFMAMJJASOND'[i] + '</text>'; });
+  return s + '</svg><div class="pwrLeg"><i style="background:' + UIC.stromErzeugt + '"></i>erzeugt <i style="background:' + UIC.stromGebraucht + '"></i>gebraucht</div>';
 };
 const powerDialog = () => {
   const draw = (el) => {
@@ -56,9 +57,9 @@ const eveSet = (on) => {
 };
 const hemi0 = hemi.color.clone(), hemiEve = new THREE.Color(STYLE.c('hemiAbend')), sunEve = new THREE.Color(STYLE.c('sonneAbend')), sun0 = sunL.color.clone();
 // ---------- Lichterkette ----------
-const glowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.25, 'rgba(255,255,255,0.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+const glowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, MOESC.lichtKern); gr.addColorStop(0.25, MOESC.lichtMitte); gr.addColorStop(1, MOESC.lichtAus); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
 const lightsG = new THREE.Group(); scene.add(lightsG);
-const LCOL = { warm: [0xffc874], kalt: [0xe6f0ff], bunt: [0xff6b6b, 0xffd24a, 0x6bd16b, 0x6bb8ff, 0xd88bff] };
+const LCOL = { warm: [MOESC.lichtWarm], kalt: [MOESC.lichtKalt], bunt: [MOESC.lichtRot, MOESC.lichtGelb, MOESC.lichtGruen, MOESC.lichtBlau, MOESC.lichtLila] };
 let lightsKey = '';
 const lightsPath = (where) => {
   if (where === 'baum' && GARD.trees.length) { const a = shedPt('kb'), t = GARD.trees.slice().sort((p, q) => Math.hypot(p.x - a.x, p.z - a.z) - Math.hypot(q.x - a.x, q.z - a.z))[0], b = new THREE.Vector3(t.x, Math.max(1.2, ulOf(t.art, t.ul).stem + 0.2), t.z); return [a, b, 0.35]; }
@@ -69,20 +70,20 @@ const buildLights = () => {
   if (!solarN() || !pwrOf().on.lights) return;
   const L = pwrOf().lights, [a, b, sag] = lightsPath(L.where), n = Math.max(8, Math.round(a.distanceTo(b) / 0.09)), pts = [];
   for (let i = 0; i <= n; i++) { const u = i / n, p = a.clone().lerp(b, u); p.y -= sag * 4 * u * (1 - u); pts.push(p); }
-  lightsG.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0x3a3a34 })));
+  lightsG.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: MOESC.draht })));
   const cols = LCOL[L.col];
   pts.forEach((p, i) => { if (i % 2) return; const col = cols[(i / 2) % cols.length];
-    const bulb = new THREE.Mesh(blosGeo, new THREE.MeshBasicMaterial({ color: 0x9a978c })); bulb.scale.setScalar(0.016); bulb.position.copy(p).add(new THREE.Vector3(0, -0.02, 0)); bulb.userData.col = col; lightsG.add(bulb);
+    const bulb = new THREE.Mesh(blosGeo, new THREE.MeshBasicMaterial({ color: MOESC.lampeAus })); bulb.scale.setScalar(0.016); bulb.position.copy(p).add(new THREE.Vector3(0, -0.02, 0)); bulb.userData.col = col; lightsG.add(bulb);
     const gl = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: col, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0 })); gl.scale.setScalar(0.22); gl.position.copy(bulb.position); gl.userData.glow = 1; lightsG.add(gl); });
 };
-const mothTex = (f) => hiTex(32, 24, (g) => { g.fillStyle = 'rgba(214,200,170,0.95)'; const wy = f ? 8 : 12; g.beginPath(); g.ellipse(10, wy, 8, 5, -0.4, 0, 7); g.fill(); g.beginPath(); g.ellipse(22, wy, 8, 5, 0.4, 0, 7); g.fill(); fE(g, 16, 13, 2.5, 6, '#7a6a52'); });
-const batTex = (f) => hiTex(64, 32, (g) => { g.fillStyle = '#2b2530'; g.beginPath(); g.moveTo(32, 14); if (f) { g.quadraticCurveTo(18, 2, 2, 8); g.quadraticCurveTo(14, 14, 32, 20); g.quadraticCurveTo(50, 14, 62, 8); g.quadraticCurveTo(46, 2, 32, 14); } else { g.quadraticCurveTo(16, 18, 4, 26); g.quadraticCurveTo(16, 20, 32, 20); g.quadraticCurveTo(48, 20, 60, 26); g.quadraticCurveTo(48, 18, 32, 14); } g.fill(); fE(g, 32, 16, 4, 5, '#2b2530'); });
+const mothTex = (f) => hiTex(32, 24, (g) => { g.fillStyle = MOESC.mottenFluegel; const wy = f ? 8 : 12; g.beginPath(); g.ellipse(10, wy, 8, 5, -0.4, 0, 7); g.fill(); g.beginPath(); g.ellipse(22, wy, 8, 5, 0.4, 0, 7); g.fill(); fE(g, 16, 13, 2.5, 6, MOESC.mottenLeib); });
+const batTex = (f) => hiTex(64, 32, (g) => { g.fillStyle = MOESC.fledermaus; g.beginPath(); g.moveTo(32, 14); if (f) { g.quadraticCurveTo(18, 2, 2, 8); g.quadraticCurveTo(14, 14, 32, 20); g.quadraticCurveTo(50, 14, 62, 8); g.quadraticCurveTo(46, 2, 32, 14); } else { g.quadraticCurveTo(16, 18, 4, 26); g.quadraticCurveTo(16, 20, 32, 20); g.quadraticCurveTo(48, 20, 60, 26); g.quadraticCurveTo(48, 18, 32, 14); } g.fill(); fE(g, 32, 16, 4, 5, MOESC.fledermaus); });
 const moths = [0, 1, 2, 3, 4, 5].map(() => mkFlat(0.06, 0.045)), bat = mkFlat(0.22, 0.11);
 const LTEX = {}; const ltex = (k, mk) => LTEX[k] || (LTEX[k] = mk());
 // Nachtfalter am Licht: warmweiß wenige, kaltweiß und bunt viele (mehr Blau- und UV-Anteil)
 const mothsAt = (d) => { if (d < seas('mottenVon') || d > seas('mottenBis') || WX.tmin[d] < 5) return 0; return ({ warm: 2, kalt: 6, bunt: 5 })[pwrOf().lights.col] || 2; };
 // ---------- Springbrunnen ----------
-const jet = [0, 1, 2, 3, 4, 5, 6, 7].map(() => { const m = new THREE.Mesh(blosGeo, new THREE.MeshBasicMaterial({ color: 0xdff2f8, transparent: true, opacity: 0.85 })); m.scale.setScalar(0.014); m.visible = false; scene.add(m); return m; });
+const jet = [0, 1, 2, 3, 4, 5, 6, 7].map(() => { const m = new THREE.Mesh(blosGeo, new THREE.MeshBasicMaterial({ color: MOESC.brunnenTropfen, transparent: true, opacity: 0.85 })); m.scale.setScalar(0.014); m.visible = false; scene.add(m); return m; });
 const eveTick = (t, dt) => {
   eveK += ((eveOn ? 1 : 0) - eveK) * Math.min(1, dt * 2.5);
   hemi.intensity = STYLE.c('hemiStaerke') - STYLE.c('hemiAbendMinus') * eveK; hemi.color.copy(hemi0).lerp(hemiEve, eveK); sunL.color.copy(sun0).lerp(sunEve, eveK); sunL.intensity = (sunL.userData.base != null ? sunL.userData.base : STYLE.c('sonneStaerke')) * (1 - STYLE.c('sonneAbendMinus') * eveK);
@@ -90,7 +91,7 @@ const eveTick = (t, dt) => {
   const d = Math.floor(st.day), q = dI(d), key = JSON.stringify([pwrOf(), solarN(), SHED.x, SHED.z, SHED.w, SHED.h, SHED.d, GARD.shed.rot || 0, GARD.trees.map((x) => [x.x, x.z])]);
   if (key !== lightsKey) { lightsKey = key; buildLights(); }
   const lit = eveK > 0.05 && powOk('lights', q), gk = lit ? eveK : 0;
-  lightsG.children.forEach((o) => { if (o.userData.glow) o.material.opacity = 0.9 * gk * (0.85 + 0.15 * Math.sin(t / 300 + o.position.x * 9)); else if (o.userData.col != null) o.material.color.set(gk > 0.1 ? o.userData.col : 0x9a978c); });
+  lightsG.children.forEach((o) => { if (o.userData.glow) o.material.opacity = 0.9 * gk * (0.85 + 0.15 * Math.sin(t / 300 + o.position.x * 9)); else if (o.userData.col != null) o.material.color.set(gk > 0.1 ? o.userData.col : MOESC.lampeAus); });
   const nm = lit && !REDUCE ? mothsAt(q) : 0, bulbs = lightsG.children.filter((o) => o.userData.glow);
   moths.forEach((m, i) => { if (i >= nm || !bulbs.length) { m.visible = false; return; } const c = bulbs[(i * 3) % bulbs.length].position, u = t / 1000 * (2.2 + i * 0.3) + i;
     showFlat(m, c.x + Math.cos(u) * 0.12, c.y + Math.sin(u * 1.7) * 0.07, c.z + Math.sin(u) * 0.1, ltex('moth' + (Math.floor(t / 70 + i) % 2), () => mothTex(Math.floor(t / 70 + i) % 2))); });

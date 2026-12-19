@@ -2,6 +2,7 @@
 // Flach gezeichnet wie Figur und Pflanzen. Was ein Tier im Modell bewirkt (die Katze scharrt in frischer Saat,
 // Meisen fressen Läuse, Bienen und Hummeln bestäuben), rechnet die Simulation; hier wird es nur gezeigt.
 // Antippen erklärt ein Tier, streichelt die Katze oder sammelt Schnecken ab (derselbe Befehl wie der Knopf im Beet).
+const SZGC = STYLE.g('szene'); // Farben der Szene im Stil-Paket (00d-stil-bauten.js)
 const faunaG = new THREE.Group(); scene.add(faunaG);
 const hiTex = (w, h, draw) => spriteTex(w * 2, h * 2, (g) => { g.scale(2, 2); g.lineCap = 'round'; g.lineJoin = 'round'; draw(g); });
 const flatGeo = new THREE.PlaneGeometry(1, 1); flatGeo.translate(0, 0.5, 0);
@@ -561,7 +562,7 @@ const hogTex = hog.material.map;
 const updFauna = (d) => {
   d = Math.floor(d);
   placeNest(); placeFeeder(d); placeTwigs(); updGround(d);
-  crackM.visible = SIM.cap[dI(d)] < TANK; barrelTop.material.color.setHex(SIM.tank[dI(d)] < 8 ? 0x2b383c : 0x3c6c8a); // Tonne: gerissen, leer
+  crackM.visible = SIM.cap[dI(d)] < TANK; barrelTop.material.color.setHex(SIM.tank[dI(d)] < 8 ? SZGC.fassLeer : SZGC.fassDeckel); // Tonne: gerissen, leer
   const ps = st.roots ? [] : catPoops(d);
   poopM.forEach((m, i) => { const e = ps[i]; if (!e) { m.visible = false; m.userData.e = null; return; } const c = cells[e.k]; m.userData.e = e; m.userData.cell = c; m.userData.face = e.d % 2 ? 1 : -1; m.userData.x = c.x + ((e.d * 7) % 5 - 2) * 0.025; m.userData.z = c.z + ((e.d * 3) % 5 - 2) * 0.02; });
   twigG.visible = !st.roots; updDog(d);

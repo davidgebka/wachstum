@@ -1,4 +1,5 @@
 // ---------- Kamera ----------
+const SZKC = STYLE.g('szene'); // Farben der Szene im Stil-Paket (00d-stil-bauten.js)
 const vp = { w: 1, h: 1, t: 0, b: 0 };
 const hEff = () => Math.max(120, vp.h - 0.6 * (vp.t + vp.b));
 const fitBed = (b) => Math.min(vp.w / (b.w + 0.9), hEff() / (b.d + 1.1));
@@ -161,11 +162,11 @@ canvas.addEventListener('wheel', (e) => { e.preventDefault(); anim = null; camBa
 // ---------- Ansichtswürfel ----------
 const cubeC = $('#cube'), CR = new THREE.WebGLRenderer({ canvas: cubeC, antialias: true, alpha: true }); CR.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 const cScene = new THREE.Scene(), cCam = new THREE.OrthographicCamera(-1.75, 1.75, 1.75, -1.75, -10, 10);
-const faceTex = (t, bg) => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.fillStyle = bg; g.fillRect(0, 0, 128, 128); g.strokeStyle = '#8a958d'; g.lineWidth = 6; g.strokeRect(3, 3, 122, 122); g.fillStyle = '#26302a'; g.font = '800 ' + (t.length > 4 ? 32 : t.length > 2 ? 38 : 46) + 'px Manrope, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, 64, 68); return new THREE.CanvasTexture(c); };
-const cube = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2), [['O', '#f4f2ec'], ['W', '#f4f2ec'], ['Oben', '#ffffff'], ['Unten', '#e6e3db'], ['S', '#f4f2ec'], ['N', '#f4f2ec']].map(([t, b]) => new THREE.MeshBasicMaterial({ map: faceTex(t, b) })));
+const faceTex = (t, bg) => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.fillStyle = bg; g.fillRect(0, 0, 128, 128); g.strokeStyle = SZKC.wuerfelRand; g.lineWidth = 6; g.strokeRect(3, 3, 122, 122); g.fillStyle = SZKC.wuerfelSchrift; g.font = '800 ' + (t.length > 4 ? 32 : t.length > 2 ? 38 : 46) + 'px Manrope, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, 64, 68); return new THREE.CanvasTexture(c); };
+const cube = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2), [['O', SZKC.wuerfelSeite], ['W', SZKC.wuerfelSeite], ['Oben', SZKC.wuerfelOben], ['Unten', SZKC.wuerfelUnten], ['S', SZKC.wuerfelSeite], ['N', SZKC.wuerfelSeite]].map(([t, b]) => new THREE.MeshBasicMaterial({ map: faceTex(t, b) })));
 cube.material[2].map.center.set(0.5, 0.5); cube.material[2].map.rotation = Math.PI; cScene.add(cube);
-const ringM = new THREE.Mesh(new THREE.RingGeometry(1.75, 1.95, 64), new THREE.MeshBasicMaterial({ color: 0x9aa59c, side: THREE.DoubleSide })); ringM.rotation.x = -Math.PI / 2; ringM.position.y = -1.05; cScene.add(ringM);
-const hl = new THREE.Mesh(new THREE.SphereGeometry(0.28, 16, 12), new THREE.MeshBasicMaterial({ color: 0xe0603f, transparent: true, opacity: 0.85, depthTest: false })); hl.visible = false; cScene.add(hl);
+const ringM = new THREE.Mesh(new THREE.RingGeometry(1.75, 1.95, 64), new THREE.MeshBasicMaterial({ color: SZKC.kompassRing, side: THREE.DoubleSide })); ringM.rotation.x = -Math.PI / 2; ringM.position.y = -1.05; cScene.add(ringM);
+const hl = new THREE.Mesh(new THREE.SphereGeometry(0.28, 16, 12), new THREE.MeshBasicMaterial({ color: SZKC.kompassPunkt, transparent: true, opacity: 0.85, depthTest: false })); hl.visible = false; cScene.add(hl);
 const cubeSize = () => { const r = cubeC.getBoundingClientRect(); CR.setSize(r.width, r.height, false); };
 const renderCube = () => { cCam.position.copy(camDir(st.az, st.el).multiplyScalar(5)); cCam.up.set(0, 1, 0); cCam.lookAt(0, 0, 0); cCam.zoom = 0.72; cCam.updateProjectionMatrix(); CR.render(cScene, cCam); };
 const cubeHit = (e) => { const r = cubeC.getBoundingClientRect(), ndc = new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cCam); const h = rc.intersectObject(cube)[0]; if (!h) return null; const p = h.point; return [p.x, p.y, p.z].map((q) => (Math.abs(q) > 0.55 ? Math.sign(q) : 0)); };

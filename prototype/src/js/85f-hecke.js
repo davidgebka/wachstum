@@ -1,19 +1,20 @@
 // ---------- Hecke und Wasserschale (Roadmap Phase 6.1): Bild, Anlegen, Menüs ----------
 // Die Hecke steht auf einem Pflanzstreifen außen am Rasen: viele kleine eckige Laubklumpen wie die Baumkronen,
 // im Frühjahr mit Blüten, im Herbst mit Beeren. Die Wasserschale ist eine flache Tonschale auf einem kurzen Fuß.
+const MOEHC = STYLE.g('moebel'); // Farben im Stil-Paket (00e-stil-moebel.js)
 const hedgeMs = {
-  soil: lam(0x7a5a3e),
-  leaf: new THREE.MeshPhongMaterial({ color: 0x5f8a3c, flatShading: true, shininess: 0, specular: 0 }),
-  top: new THREE.MeshPhongMaterial({ color: 0x77a04a, flatShading: true, shininess: 0, specular: 0 }),
-  dot: lam(0xffffff)
+  soil: lam(MOEHC.erde),
+  leaf: new THREE.MeshPhongMaterial({ color: MOEHC.laub, flatShading: true, shininess: 0, specular: 0 }),
+  top: new THREE.MeshPhongMaterial({ color: MOEHC.laubOben, flatShading: true, shininess: 0, specular: 0 }),
+  dot: lam(MOEHC.punkt)
 };
 const HEDGE3 = { N: null, W: null, O: null, S: null };
 const hedgeLook = (H, d) => {
   const K = HEDGE[H.k], lf = hedgeLeaf(H, d);
-  if (lf >= 1) { const aut = d > K.leaf[1] - 25; return { leaf: aut ? (H.k === 'liguster' ? '#5d7a3c' : '#b08a3a') : d < K.leaf[0] + 20 ? '#86b350' : '#5f8a3c', top: aut ? (H.k === 'liguster' ? '#6f8f48' : '#c69c48') : d < K.leaf[0] + 20 ? '#9fca62' : '#77a04a', thin: 1 }; }
-  if (H.k === 'hainbuche') return { leaf: '#9a7444', top: '#ad8650', thin: 0.95 };
-  if (H.k === 'liguster') return { leaf: '#4f6f38', top: '#5e7f42', thin: 0.8 };
-  return { leaf: '#7d6a58', top: '#8b7764', thin: 0.55 }; // kahle Zweige
+  if (lf >= 1) { const aut = d > K.leaf[1] - 25; return { leaf: aut ? (H.k === 'liguster' ? MOEHC.ligusterHerbstBlatt : MOEHC.herbstBlatt) : d < K.leaf[0] + 20 ? MOEHC.fruehBlatt : MOEHC.normalBlatt, top: aut ? (H.k === 'liguster' ? MOEHC.ligusterHerbstOben : MOEHC.herbstOben) : d < K.leaf[0] + 20 ? MOEHC.fruehOben : MOEHC.normalOben, thin: 1 }; }
+  if (H.k === 'hainbuche') return { leaf: MOEHC.hainbucheBlatt, top: MOEHC.hainbucheOben, thin: 0.95 };
+  if (H.k === 'liguster') return { leaf: MOEHC.ligusterBlatt, top: MOEHC.ligusterOben, thin: 0.8 };
+  return { leaf: MOEHC.kahlBlatt, top: MOEHC.kahlOben, thin: 0.55 }; // kahle Zweige
 };
 const buildHedge = (H, d) => {
   const g = hedgeSeg(H.s), G = new THREE.Group(), L = Math.hypot(g.bx - g.ax, g.bz - g.az), h = Math.max(0.15, hedgeH(H, st.year, d)), K = HEDGE[H.k];
@@ -35,7 +36,7 @@ const buildHedge = (H, d) => {
   const body = new THREE.Mesh(mergeGeo(parts), [leafM, topM]); body.userData.hedge = H.s; G.add(body);
   const bloom = hedgeBloom(H, d), berry = hedgeBerry(H, d);
   if (bloom || berry) {
-    const nD = Math.min(320, Math.round(L * (bloom ? 32 : 24))), dm = bloom ? new THREE.MeshBasicMaterial() : hedgeMs.dot.clone(); dm.color.set(bloom ? (H.k === 'wild' ? '#fbeef0' : '#fbfbf2') : H.k === 'liguster' ? '#2a2633' : '#b8282a');
+    const nD = Math.min(320, Math.round(L * (bloom ? 32 : 24))), dm = bloom ? new THREE.MeshBasicMaterial() : hedgeMs.dot.clone(); dm.color.set(bloom ? (H.k === 'wild' ? MOEHC.wildBluete : MOEHC.weissBluete) : H.k === 'liguster' ? MOEHC.ligusterBeere : MOEHC.wildBeere);
     const im = new THREE.InstancedMesh(blosGeo, dm, nD); im.frustumCulled = false;
     for (let q = 0; q < nD; q++) { const u = r(), sd = r() < 0.5 ? -1 : 1; E.set(r() * 3, r() * 3, 0); Q.setFromEuler(E); const sc = bloom ? 0.032 : 0.026; M.compose(new THREE.Vector3(g.ax + (g.bx - g.ax) * u + uz * sd * wide * (0.3 + r() * 0.12), h * (0.3 + r() * 0.62), g.az + (g.bz - g.az) * u - ux * sd * wide * (0.3 + r() * 0.12)), Q, new THREE.Vector3(sc, sc, sc)); im.setMatrixAt(q, M); }
     G.add(im);
@@ -53,7 +54,7 @@ const hedgeTick = () => {
 };
 // ---------- Wasserschale ----------
 const bathG = new THREE.Group(); scene.add(bathG);
-const bathMs = { clay: new THREE.MeshPhongMaterial({ color: 0xb9805a, flatShading: true, shininess: 0, specular: 0 }), water: new THREE.MeshPhongMaterial({ color: 0x8fc0cf, transparent: true, opacity: 0.85, shininess: 40, specular: 0x30444a }), drop: new THREE.MeshBasicMaterial({ color: 0xdff2f8, transparent: true, opacity: 0.9 }) };
+const bathMs = { clay: new THREE.MeshPhongMaterial({ color: MOEHC.badTon, flatShading: true, shininess: 0, specular: 0 }), water: new THREE.MeshPhongMaterial({ color: MOEHC.badWasser, transparent: true, opacity: 0.85, shininess: 40, specular: MOEHC.badGlanz }), drop: new THREE.MeshBasicMaterial({ color: MOEHC.badTropfen, transparent: true, opacity: 0.9 }) };
 {
   const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.09, 0.4, 8), bathMs.clay); foot.position.y = 0.2;
   const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.08, 0.07, 14, 1, true), bathMs.clay); bowl.position.y = 0.435; bowl.material.side = THREE.DoubleSide;
@@ -66,7 +67,7 @@ const animBath = (t) => {
   const b = GARD.bath; bathG.visible = !!b && !st.roots; if (!bathG.visible) return;
   const d = Math.floor(st.day), q = dI(d), full = bathFull(q), ice = bathFrozen(q);
   bathG.position.set(b.x, 0, b.z);
-  const w = bathG.children.find((o) => o.userData.water); w.visible = full || ice; bathMs.water.color.set(ice ? '#e3eef2' : '#8fc0cf');
+  const w = bathG.children.find((o) => o.userData.water); w.visible = full || ice; bathMs.water.color.set(ice ? MOEHC.badEis : MOEHC.badWasserStr);
   const bather = !REDUCE && full && typeof BIRDS !== 'undefined' && BIRDS.some((B) => B.st === 'perch' && B.at === 'bath' && B.m.visible);
   bathDrops.forEach((m, i) => { if (!bather) { m.visible = false; return; } const k = ((t / 600 + i * 0.37) % 1), a = i * 1.3 + Math.floor(t / 600 + i * 0.37); m.visible = true; m.position.set(Math.cos(a) * (0.08 + 0.12 * k), 0.46 + Math.sin(k * Math.PI) * 0.1, Math.sin(a) * (0.08 + 0.12 * k)); });
 };

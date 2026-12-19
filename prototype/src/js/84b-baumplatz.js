@@ -1,19 +1,20 @@
 // ---------- Baum pflanzen: freie Plätze im Garten zeigen, den Platz selbst wählen ----------
 // Grün: wirft keinen Schatten auf Beete. Gelb: beschattet grob ein Beet (der Schatten fällt nach Norden, also zu −z).
 // Erst antippen zeigt Kronengröße und Schatten, „Hier pflanzen“ setzt den Baum. Beide Modi gehen über CMD.plantTree.
+const SZPC = STYLE.g('szene'); // Farben der Szene im Stil-Paket (00d-stil-bauten.js)
 let treePlace = null; // { art, v, ul, pick: {x, z, shade} }
 // weitere Dinge im Garten, die Platz brauchen (Vogelscheuche …): Liste von { x, z, r }
 const gardenThings = () => (GARD.scare ? [{ x: GARD.scare.x, z: GARD.scare.z, r: 0.3 }] : []).concat(GARD.pond ? [{ x: GARD.pond.x, z: GARD.pond.z, r: Math.max(...pondWD()) / 2 }] : []);
 const extraBlocked = (x, z, r) => gardenThings().some((o) => Math.hypot(x - o.x, z - o.z) < r + o.r);
 const tpG = new THREE.Group(); tpG.visible = false; scene.add(tpG);
-const tpOkM = new THREE.MeshBasicMaterial({ color: 0x2f8a5a, depthTest: false });
-const tpShM = new THREE.MeshBasicMaterial({ color: 0xc8662f, depthTest: false });
-const tpEdgeM = new THREE.MeshBasicMaterial({ color: 0xffffff, depthTest: false });
+const tpOkM = new THREE.MeshBasicMaterial({ color: SZPC.platzOk, depthTest: false });
+const tpShM = new THREE.MeshBasicMaterial({ color: SZPC.platzRot, depthTest: false });
+const tpEdgeM = new THREE.MeshBasicMaterial({ color: SZPC.platzRand, depthTest: false });
 // feste Formen, nur skaliert: nie freigeben, solange sie noch gezeichnet werden könnten
 const TPG = { dot: new THREE.CircleGeometry(0.1, 20), edge: new THREE.CircleGeometry(0.14, 20), circ: new THREE.CircleGeometry(1, 40), ring: new THREE.RingGeometry(0.96, 1, 48), plane: new THREE.PlaneGeometry(1, 1) };
-const tpRingM = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9, depthWrite: false, side: THREE.DoubleSide });
-const tpCrownM = new THREE.MeshBasicMaterial({ color: 0x3f9a6a, transparent: true, opacity: 0.22, depthWrite: false });
-const tpShadeM = new THREE.MeshBasicMaterial({ color: 0x26302a, transparent: true, opacity: 0.16, depthWrite: false });
+const tpRingM = new THREE.MeshBasicMaterial({ color: SZPC.platzRing, transparent: true, opacity: 0.9, depthWrite: false, side: THREE.DoubleSide });
+const tpCrownM = new THREE.MeshBasicMaterial({ color: SZPC.platzKrone, transparent: true, opacity: 0.22, depthWrite: false });
+const tpShadeM = new THREE.MeshBasicMaterial({ color: SZPC.platzSchatten, transparent: true, opacity: 0.16, depthWrite: false });
 const treeSpotAt = (x, z, art, ul) => {
   const L = GARD.lawn;
   if (Math.abs(x) > L.w / 2 - 0.8 || Math.abs(z + 0.2) > L.d / 2 - 0.8) return null;
@@ -110,5 +111,5 @@ const treePlantTime = (d) => (d >= seas('pflanzHerbstVon') && d <= seas('pflanzH
 ACT.czTreeShop = () => treeChoose();
 ACT.addTree = () => treeChoose();
 const czTreePlantCard = (d) => (GARD.trees.length >= 6 ? '' : treePlantTime(d)
-  ? '<div class="czCard"><span class="czIco"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><rect x="11" y="12" width="2.4" height="9" rx="1" fill="#8a6a4e"/><circle cx="12" cy="9" r="6.5" fill="#6e9e58"/><circle cx="9.5" cy="8" r="1.2" fill="#c8452f"/><circle cx="14.5" cy="10.5" r="1.2" fill="#c8452f"/></svg></span><p>Pflanzzeit für Obstbäume<small>Einen Baum aussuchen und den Platz im Garten wählen</small></p><button class="czGo" data-act="czTreeShop">Baum pflanzen</button></div>'
+  ? '<div class="czCard"><span class="czIco"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><rect x="11" y="12" width="2.4" height="9" rx="1" fill="' + UIC.iconStamm + '"/><circle cx="12" cy="9" r="6.5" fill="' + UIC.iconLaub + '"/><circle cx="9.5" cy="8" r="1.2" fill="' + UIC.iconApfel + '"/><circle cx="14.5" cy="10.5" r="1.2" fill="' + UIC.iconApfel + '"/></svg></span><p>Pflanzzeit für Obstbäume<small>Einen Baum aussuchen und den Platz im Garten wählen</small></p><button class="czGo" data-act="czTreeShop">Baum pflanzen</button></div>'
   : '<button class="btn ghost czTreeAdd" data-act="czTreeShop">Obstbaum pflanzen</button>');

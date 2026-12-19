@@ -1,6 +1,7 @@
 // ---------- Wiese: Gras wächst über die Saison, die Figur mäht und tritt Trampelpfade ----------
 // Reine Darstellung im Cozy-Modus: die Simulation der Beete kennt die Wiese nicht.
 // Raster 0,2 m. Je Zelle: Tag des letzten Mähens (fortlaufend über die Jahre) und Abnutzung 0..1.
+const SZWC = STYLE.g('szene'); // Farben der Szene im Stil-Paket (00d-stil-bauten.js)
 const MEAD = { s: 0.2, nx: 0, nz: 0, x0: 0, z0: 0, ok: null, cut: null, wear: null, key: '', n: 0, mesh: null, fl: null, ov: null, ovC: null, ovT: null, dirty: true, ovDirty: true, lastD: -1, chk: 0, jit: null };
 // Wachstum je Tag: im Winter nichts, im Mai und Juni am meisten
 const GROWC = {}; // je Standort und Kalender gemerkt
@@ -20,7 +21,7 @@ const tuftGeo = (() => { // fünf schmale Halme, nach außen geneigt; Normalen n
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nrm, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); return g; })();
 const tuftMat = new THREE.MeshLambertMaterial({ vertexColors: true });
 const flowGeo = new THREE.OctahedronGeometry(0.018, 0), flowMat = new THREE.MeshLambertMaterial({});
-const FLC = [0xffffff, 0xf6e27a, 0xb9a3e3, 0xf2a7c3, 0xffffff];
+const FLC = [SZWC.blumeWeiss, SZWC.blumeGelb, SZWC.blumeLila, SZWC.blumeRosa, SZWC.blumeWeiss];
 const meadowBuild = () => {
   buildGrid(); const bl = blockers(), bd = bareDiscs(Math.floor(st.day)), key = JSON.stringify([LAWN.w, LAWN.d, LAWN.z, bl, PATHR, bd]); if (key === MEAD.key && MEAD.mesh) return; MEAD.key = key;
   const s = MEAD.s; MEAD.x0 = LAWN.x - LAWN.w / 2 + s / 2; MEAD.z0 = LAWN.z - LAWN.d / 2 + s / 2; MEAD.nx = Math.max(1, Math.floor(LAWN.w / s)); MEAD.nz = Math.max(1, Math.floor(LAWN.d / s));
@@ -49,7 +50,7 @@ const meadowBuild = () => {
   MEAD.ov.rotation.x = -Math.PI / 2; MEAD.ov.position.set(MEAD.x0 - s / 2 + MEAD.nx * s / 2, 0.0015, MEAD.z0 - s / 2 + MEAD.nz * s / 2); scene.add(MEAD.ov);
   MEAD.dirty = true; MEAD.ovDirty = true;
 };
-const mObj = new THREE.Object3D(), mCol = new THREE.Color(), mGreen = new THREE.Color(0x6f9e4c), mTall = new THREE.Color(0xcfc27c), mDry = new THREE.Color(0x9a8a5a);
+const mObj = new THREE.Object3D(), mCol = new THREE.Color(), mGreen = new THREE.Color(SZWC.wieseGruen), mTall = new THREE.Color(SZWC.wieseHoch), mDry = new THREE.Color(SZWC.wieseDuerr);
 // Größe, Neigung und Farbe aller Büschel neu setzen (nur wenn sich etwas geändert hat)
 const meadowDraw = () => {
   const now = absDay(), dd = Math.floor(st.day), s = MEAD.s, base = lawnMats[0].color, bloom = dd > seas('wieseBlueteVon') && dd < seas('wieseBlueteBis'), snow = wxNow.cover > 0.3;
@@ -145,5 +146,5 @@ const startMow = () => {
 };
 const MOWH = 0.55; // ab dieser mittleren Höhe schlägt die Figur das Mähen vor
 const mowCard = () => (isCozy() && MEAD.mesh && !FIG.mow && meadowAvg() > MOWH ? '<div class="czCard mow"><span class="czIco">' + mowIco + '</span><p>Die Wiese ist hoch.<small>Mähen oder als Blumenwiese stehen lassen</small></p><button class="czGo" data-act="czMow">Mähen</button></div>' : '');
-const mowIco = '<svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path d="M4 26c2-6 3-12 3-16M9 26c1-5 3-9 6-12M14 26c0-4 1-8 1-13M19 26c1-5 3-8 6-10M24 26c0-3 1-6 3-8" stroke="#6f9a4e" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="15" cy="12" r="2.4" fill="#f2c14e"/><circle cx="25" cy="15" r="2" fill="#fff"/></svg>';
+const mowIco = '<svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path d="M4 26c2-6 3-12 3-16M9 26c1-5 3-9 6-12M14 26c0-4 1-8 1-13M19 26c1-5 3-8 6-10M24 26c0-3 1-6 3-8" stroke="' + UIC.iconGras + '" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="15" cy="12" r="2.4" fill="' + UIC.iconBluete + '"/><circle cx="25" cy="15" r="2" fill="' + UIC.iconWeiss + '"/></svg>';
 ACT.czMow = () => { if (startMow()) renderPanel(); };

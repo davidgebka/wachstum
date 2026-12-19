@@ -2,11 +2,12 @@
 // Gegenmaßnahme zu Amseln an Erdbeeren und Staren an Kirschen (Modell in 41-schaeden.js): Schutzkreis 3 m, die Wirkung
 // sinkt mit der Gewöhnung der Vögel (nach etwa zwei Wochen halb so stark). Umsetzen frischt sie auf. Kleidung ist nur
 // zum Ansehen. Aufstellen geht über die Platzwahl der Bäume (84b-baumplatz.js) mit treePlace.scare.
+const MOEBC = STYLE.g('moebel'); // Farben im Stil-Paket (00e-stil-moebel.js)
 const scareG = new THREE.Group(); scene.add(scareG);
-const SCOAT = [0x7a4a8a, 0x3f6f9a, 0xb0503a, 0x5f7a3a], SHAT = [0x8a6a3a, 0x3a3a3a, 0xc9a25a, 0x6a2a2a];
-const scareMs = { pole: new THREE.MeshLambertMaterial({ color: 0x8a6a45 }), head: new THREE.MeshLambertMaterial({ color: 0xe2cf9a }), straw: new THREE.MeshLambertMaterial({ color: 0xe8c860 }), coat: new THREE.MeshLambertMaterial({ color: SCOAT[0] }), hat: new THREE.MeshLambertMaterial({ color: SHAT[0] }), eye: new THREE.MeshBasicMaterial({ color: 0x3a2a1a }) };
-const scareRingM = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.75, depthWrite: false, side: THREE.DoubleSide });
-const scareFillM = new THREE.MeshBasicMaterial({ color: 0x8fbf6a, transparent: true, opacity: 0.16, depthWrite: false });
+const SCOAT = MOEBC.mantel, SHAT = MOEBC.hut;
+const scareMs = { pole: new THREE.MeshLambertMaterial({ color: MOEBC.pfahl }), head: new THREE.MeshLambertMaterial({ color: MOEBC.kopf }), straw: new THREE.MeshLambertMaterial({ color: MOEBC.stroh }), coat: new THREE.MeshLambertMaterial({ color: SCOAT[0] }), hat: new THREE.MeshLambertMaterial({ color: SHAT[0] }), eye: new THREE.MeshBasicMaterial({ color: MOEBC.auge }) };
+const scareRingM = new THREE.MeshBasicMaterial({ color: MOEBC.scheuchRing, transparent: true, opacity: 0.75, depthWrite: false, side: THREE.DoubleSide });
+const scareFillM = new THREE.MeshBasicMaterial({ color: MOEBC.scheuchFlaeche, transparent: true, opacity: 0.16, depthWrite: false });
 let scareMesh = null, scareKey = '';
 const buildScare = () => {
   const g = new THREE.Group(), add = (geo, m, x, y, z, rz) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); if (rz) o.rotation.z = rz; g.add(o); return o; };

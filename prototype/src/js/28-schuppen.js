@@ -4,6 +4,7 @@
 // mit Dachüberstand fängt sein Dach 9 m² Regen auf, wie das Modell schon immer rechnete.
 // Für die Regentonne zählt die Grundfläche des Daches; die Dachform ändert sie nicht, nur wohin das Wasser läuft.
 // Der Abflussbeiwert hängt von der Eindeckung ab: Blech lässt fast alles ablaufen, Holzschindeln saugen etwas auf.
+const SHDC = STYLE.g('bauten'); // Farben der Schuppen im Stil-Paket (00d-stil-bauten.js)
 const SHEDSIZE = {
   klein: { n: 'klein', w: 0.8, d: 0.65, h: 1.0, real: '2,4 × 1,9 m', area: 6 },
   mittel: { n: 'mittel', w: 1.0, d: 0.8, h: 1.15, real: '3 × 2,4 m', area: 9 },
@@ -12,18 +13,18 @@ const SHEDSIZE = {
 const SHEDWALL = { holz: 'Holz', blech: 'Blech', stein: 'Mauerwerk' };
 const SHEDROOF = { flach: 'Flachdach', pult: 'Pultdach', sattel: 'Satteldach' };
 const SHEDCOVER = {
-  well: { n: 'Wellblech', c: '#9aa3a3', run: 0.95 },
-  trapez: { n: 'Trapezblech', c: '#3d4245', run: 0.95 },
-  holz: { n: 'Holzschindeln', c: '#8a6a4a', run: 0.8 },
-  bitumen: { n: 'Bitumenschindeln', c: '#9c5b45', run: 0.9 },
-  faser: { n: 'Faserzementplatten', c: '#8c8f8c', run: 0.9 },
-  ziegel: { n: 'Mönch- und Nonnenziegel', c: '#b4623c', run: 0.9 },
-  kawara: { n: 'Kawara-Ziegel', c: '#4a4d52', run: 0.9 }
+  well: { n: 'Wellblech', c: SHDC.dachWell, run: 0.95 },
+  trapez: { n: 'Trapezblech', c: SHDC.dachTrapez, run: 0.95 },
+  holz: { n: 'Holzschindeln', c: SHDC.dachHolz, run: 0.8 },
+  bitumen: { n: 'Bitumenschindeln', c: SHDC.dachBitumen, run: 0.9 },
+  faser: { n: 'Faserzementplatten', c: SHDC.dachFaser, run: 0.9 },
+  ziegel: { n: 'Mönch- und Nonnenziegel', c: SHDC.dachZiegel, run: 0.9 },
+  kawara: { n: 'Kawara-Ziegel', c: SHDC.dachKawara, run: 0.9 }
 };
 // Erlaubte Teile und Farben stehen im Paket der Region (REG.shed, R7); die Kataloge oben kennen alle Teile
 const SHEDCOL = { get wall() { return regF('shed').col.wall; }, get roof() { return regF('shed').col.roof; }, get door() { return regF('shed').col.door; }, get frame() { return regF('shed').col.frame; } };
 const shedOk = (k) => regF('shed')[k];
-const KIT0 = () => Object.assign({ size: 'mittel', wall: 'holz', roof: 'sattel', cover: 'bitumen', door: 'einfach', win: 'klein', col: { wall: null, roof: null, door: '#7d5a3c', frame: '#f1ead8' }, solar: 0 }, JSON.parse(JSON.stringify(regF('shed').kit || {})));
+const KIT0 = () => Object.assign({ size: 'mittel', wall: 'holz', roof: 'sattel', cover: 'bitumen', door: 'einfach', win: 'klein', col: { wall: null, roof: null, door: SHDC.tuer, frame: SHDC.rahmen }, solar: 0 }, JSON.parse(JSON.stringify(regF('shed').kit || {})));
 const okCol = (v, list) => (list.includes(v) ? v : null);
 const sanKit = (k) => {
   const d = KIT0(); if (!k || typeof k !== 'object') return d;

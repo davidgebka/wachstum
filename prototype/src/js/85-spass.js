@@ -1,5 +1,6 @@
 // ---------- Cozy: Einstieg, Werkzeuge im Garten, Ernte, Rezepte, Kapitel-Ziele ----------
 // Alles hier ist Darstellung. Was im Modell wirkt, läuft über CMD, genau wie in der Planung.
+const MOEBS = STYLE.g('moebel'); // Farben im Stil-Paket (00e-stil-moebel.js)
 
 // ---------- Figur: zufällig zum Start, anpassen später ----------
 const chrRandom = (name) => {
@@ -143,7 +144,7 @@ const czPickShow = (b, k, from) => {
   const isT = !b.cells, n0 = st.pick.length, r = ripeOf(b, today()).map(([x]) => x).filter((x) => !k || x === k), kg0 = CMD.harvest(b.id, k);
   if (!kg0) return 0;
   const got = {}; st.pick.slice(n0).forEach((p) => { got[p.k] = (got[p.k] || 0) + p.kg; });
-  const pos = from || { x: b.x, z: b.z }, cols = Object.keys(got).map((x) => COL[x] || '#e0603f');
+  const pos = from || { x: b.x, z: b.z }, cols = Object.keys(got).map((x) => COL[x] || MOEBS.ballStandard);
   flyFruit(pos.x, isT ? 1.4 : b.h + 0.15, pos.z, cols, Math.min(9, 3 + Math.round(kg0 * (isT ? 0.6 : 1.5)))); pling();
   figDo(from || (isT ? treeSpot(b) : bedSpot(b)), 'basket', pickSay(kg0, r), '<span class="fxB">' + basketSVG(cols[0]) + '</span>', isT ? 'Tpick' : undefined);
   // Rekord: die größte Ernte einer Sorte auf einmal (erst ab der zweiten Ernte)
@@ -158,15 +159,15 @@ const czTapRipe = (c) => {
 };
 // Kiste vor dem Schuppen: füllt sich mit dem, was im Korb ist
 const crate = new THREE.Group(); crate.visible = false; propsG.add(crate);
-{ const wood = lam(0xffffff, { map: woodT }), dark = lam(0x8a6a44);
+{ const wood = lam(MOEBS.holzTon, { map: woodT }), dark = lam(MOEBS.holzDunkel);
   const base = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.04, 0.32), dark); base.position.y = 0.02; crate.add(base);
   [[0, 0.16, 0.24, 0.46, 0.02], [0, -0.16, 0.24, 0.46, 0.02], [0.23, 0, 0.24, 0.02, 0.32], [-0.23, 0, 0.24, 0.02, 0.32]].forEach(([x, z, h, w, d]) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wood); m.position.set(x, h / 2, z); crate.add(m); }); }
-const crateFruit = []; { const g = new THREE.SphereGeometry(0.055, 10, 8); for (let i = 0; i < 12; i++) { const m = new THREE.Mesh(g, lam(0xe0603f)); m.position.set(-0.15 + (i % 4) * 0.1, 0.1 + Math.floor(i / 8) * 0.07, -0.08 + (Math.floor(i / 4) % 2) * 0.13 + (i >= 8 ? 0.06 : 0)); m.visible = false; crate.add(m); crateFruit.push(m); } }
+const crateFruit = []; { const g = new THREE.SphereGeometry(0.055, 10, 8); for (let i = 0; i < 12; i++) { const m = new THREE.Mesh(g, lam(MOEBS.ball)); m.position.set(-0.15 + (i % 4) * 0.1, 0.1 + Math.floor(i / 8) * 0.07, -0.08 + (Math.floor(i / 4) % 2) * 0.13 + (i >= 8 ? 0.06 : 0)); m.visible = false; crate.add(m); crateFruit.push(m); } }
 const updCrate = () => {
   const hk = {}; st.pick.forEach((p) => { if (p.y === st.year) hk[p.k] = (hk[p.k] || 0) + p.kg; });
   const tot = Object.values(hk).reduce((s, v) => s + v, 0), n = tot > 0.01 ? Math.min(12, Math.max(1, Math.round(tot * 1.2))) : 0, ks = Object.keys(hk).sort((a, b) => hk[b] - hk[a]);
   crate.position.set(SHED.x + 0.32 * SHED.w, 0, SHED.z + SHED.d / 2 + 0.26);
-  crateFruit.forEach((m, i) => { m.visible = i < n; if (i < n) m.material.color.set(COL[ks[i % ks.length]] || '#e0603f'); });
+  crateFruit.forEach((m, i) => { m.visible = i < n; if (i < n) m.material.color.set(COL[ks[i % ks.length]] || MOEBS.ballStandard); });
 };
 let crateCoz = null, czErr = 0;
 // in jedem Bild (nur im Cozy-Modus): Anleitung prüfen, Korb und Kiste nachführen
@@ -237,8 +238,8 @@ const czQuests = () => {
 const czColl = () => {
   const hk = yearPick(), own = yearPick(true), ks = Object.keys(hk).filter((k) => hk[k] > 0.01).sort((a, b) => hk[b] - hk[a]), nr = Object.keys(st.rcp).length;
   let h = '<div class="kicker">' + kg(pickedKg()) + ' kg im Korb · ' + nr + ' von ' + RCP.length + ' Rezepten</div><h2 id="dlgT">Vorratskorb und Rezepte</h2>';
-  h += ks.length ? '<div class="czPantry big">' + ks.map((k) => '<div><span>' + basketSVG(COL[k] || '#8a9a6a') + '</span><b>' + nmK(k) + '</b><small>' + kg(hk[k]) + ' kg' + (st.rec[k] ? ' · Rekord ' + kg(st.rec[k]) + ' kg' : '') + '</small></div>').join('') + '</div>' : '<div class="note">Noch leer. Tippe im Garten auf eine reife Pflanze oder nimm „Ernten“.</div>';
-  h += '<h3>Rezepte</h3><div class="rcps">' + RCP.map(([id, nm, z]) => { const ok = !!st.rcp[id]; return '<div class="rcp' + (ok ? ' yes' : '') + '"><b>' + (ok ? nm : '???') + '</b><span>' + Object.entries(z).map(([k, q]) => '<em class="' + ((own[k] || 0) >= q || ok ? 'ok' : '') + '" style="--c:' + (COL[k] || '#8a9a6a') + '">' + nmK(k) + '</em>').join('') + '</span></div>'; }).join('') + '</div>';
+  h += ks.length ? '<div class="czPantry big">' + ks.map((k) => '<div><span>' + basketSVG(COL[k] || UIC.kulturStandard) + '</span><b>' + nmK(k) + '</b><small>' + kg(hk[k]) + ' kg' + (st.rec[k] ? ' · Rekord ' + kg(st.rec[k]) + ' kg' : '') + '</small></div>').join('') + '</div>' : '<div class="note">Noch leer. Tippe im Garten auf eine reife Pflanze oder nimm „Ernten“.</div>';
+  h += '<h3>Rezepte</h3><div class="rcps">' + RCP.map(([id, nm, z]) => { const ok = !!st.rcp[id]; return '<div class="rcp' + (ok ? ' yes' : '') + '"><b>' + (ok ? nm : '???') + '</b><span>' + Object.entries(z).map(([k, q]) => '<em class="' + ((own[k] || 0) >= q || ok ? 'ok' : '') + '" style="--c:' + (COL[k] || UIC.kulturStandard) + '">' + nmK(k) + '</em>').join('') + '</span></div>'; }).join('') + '</div>';
   h += '<div class="note">Rezepte kommen mit der eigenen Ernte eines Jahres. Fehlt eine Zutat, steht das an der Samentüte.</div>';
   CZCH.forEach(([nm, ids]) => { h += '<h3>' + nm + '</h3><ul class="czQ ch">' + ids.map(czGoalLi).join('') + '</ul>'; });
   h += '<div class="btnrow"><button class="btn ghost" id="collAll">Samentüten und alle Ziele</button></div>';
@@ -260,7 +261,7 @@ const nbPick = (d0, d1) => {
 // ---------- Rundgang: alle kleinen Pflichten auf einmal ----------
 // Jeder Handgriff läuft über denselben Weg wie sein eigener Knopf (czRun → CMD); die Figur zeigt danach die Stationen nacheinander.
 // Ausgelassen wird, was eine Entscheidung braucht: säen, Bäume schneiden oder veredeln, reine Hinweise.
-const rgIcon = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 19c3-1 4-5 7-5s3 3 7 2" stroke="#2f7d57" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-dasharray="1 3.4"/><circle cx="5" cy="19" r="2.4" fill="#2f7d57"/><path d="M19 4l1.6 3.4L24 8l-2.6 2.4.7 3.6L19 12.3 15.9 14l.7-3.6L14 8l3.4-.6z" fill="#e8a83a"/></svg>';
+const rgIcon = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 19c3-1 4-5 7-5s3 3 7 2" stroke="' + UIC.ertragMit + '" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-dasharray="1 3.4"/><circle cx="5" cy="19" r="2.4" fill="' + UIC.ertragMit + '"/><path d="M19 4l1.6 3.4L24 8l-2.6 2.4.7 3.6L19 12.3 15.9 14l.7-3.6L14 8l3.4-.6z" fill="' + UIC.stern + '"/></svg>';
 const rgList = (d) => czTasksAll(d).filter((t) => t.act !== 'follow' && !t.gut && !(t.act && /^T:(cut|graft|reiser)/.test(t.act)));
 let rgQ = [];
 ACT.czRund = () => {
@@ -283,7 +284,7 @@ const wishDue = (d) => { const w = wishOn(); return w ? w.k.filter((k) => !wPlan
 const wishCard = (d) => {
   if (d > seas('fuehrungBis')) return '';
   const w = wishOn();
-  if (!w) return '<div class="czCard wish"><span class="czIco">' + basketSVG('#86b84e') + '</span><p>Was möchtest du dieses Jahr ernten?<small>Such dir bis zu drei Wunschgemüse aus. Ich erinnere dich, wenn Säzeit ist.</small></p><button class="czGo" data-act="czWish">Wünschen</button></div>';
+  if (!w) return '<div class="czCard wish"><span class="czIco">' + basketSVG(UIC.wunschKorb) + '</span><p>Was möchtest du dieses Jahr ernten?<small>Such dir bis zu drei Wunschgemüse aus. Ich erinnere dich, wenn Säzeit ist.</small></p><button class="czGo" data-act="czWish">Wünschen</button></div>';
   const due = wishDue(d)[0];
   return due ? '<div class="czCard wish"><span class="czIco">' + moodSVG('young', 34) + '</span><p>Dein Wunsch: ' + esc(nmK(due)) + '<small>Jetzt ist ' + (SOWN[due] ? 'Säzeit' : 'Pflanzzeit') + '. Ich suche dir ein gutes freies Feld.</small></p><button class="czGo" data-act="czWishGo" data-ch="' + due + '">' + (SOWN[due] ? 'Säen' : 'Pflanzen') + '</button></div>' : '';
 };
@@ -292,7 +293,7 @@ ACT.czWish = () => {
   const d = Math.floor(st.day), w = wishOn(), sel = new Set(w ? w.k : []);
   const list = WISHK.filter((k) => WIN[k] && (WIN[k][1] >= d || wPlanned(k)));
   const html = () => '<div class="kicker">Gartenjahr ' + st.year + '</div><h2 id="dlgT">Deine Wunschgemüse</h2><div class="note">Bis zu drei. Zur Säzeit erinnere ich dich, und die erste Ernte feiern wir.</div><div class="wishes">'
-    + list.map((k) => '<button class="wishB" data-w="' + k + '" aria-pressed="' + sel.has(k) + '" style="--c:' + (COL[k] || '#8a9a6a') + '"><i></i><b>' + nmK(k) + '</b><small>' + (wPlanned(k) ? 'schon geplant' : (SOWN[k] ? 'säen' : 'pflanzen') + ' ' + fmt(Math.max(d, WIN[k][0])) + '–' + fmt(WIN[k][1])) + '</small></button>').join('') + '</div>';
+    + list.map((k) => '<button class="wishB" data-w="' + k + '" aria-pressed="' + sel.has(k) + '" style="--c:' + (COL[k] || UIC.kulturStandard) + '"><i></i><b>' + nmK(k) + '</b><small>' + (wPlanned(k) ? 'schon geplant' : (SOWN[k] ? 'säen' : 'pflanzen') + ' ' + fmt(Math.max(d, WIN[k][0])) + '–' + fmt(WIN[k][1])) + '</small></button>').join('') + '</div>';
   const bind = (el) => el.querySelectorAll('[data-w]').forEach((b) => { b.onclick = () => { const k = b.dataset.w; if (sel.has(k)) sel.delete(k); else if (sel.size < 3) sel.add(k); else return; b.setAttribute('aria-pressed', sel.has(k)); }; });
   modal(html(), bind, () => { if (!sel.size) return; st.wish = { y: st.year, k: [...sel], got: w ? w.got.filter((k) => sel.has(k)) : [] }; save(); renderPanel(); });
 };

@@ -1,12 +1,13 @@
 // ---------- Gartenteich (Roadmap Phase 6.2): Bild, Leben, Anlegen, Menü ----------
 // Das Modell steht in 42-teich.js. Hier: Wasser mit Ufer und Steinen, Schilf, Seerosen (Naturteich), Goldfische (Fischteich),
 // Frösche am Ufer, Libellen über dem Wasser, Ringe auf dem Wasser. Algen färben das Wasser grün, im Frost friert es zu.
+const MOETC = STYLE.g('moebel'); // Farben im Stil-Paket (00e-stil-moebel.js)
 const pondG = new THREE.Group(); scene.add(pondG);
 const pondMs = {
-  water: new THREE.MeshPhongMaterial({ color: 0x6aa3b5, transparent: true, opacity: 0.84, shininess: 30, specular: 0x24343a, depthWrite: false }),
-  bank: lam(0x5d6a45), rim: lam(0xa89c88), stone: new THREE.MeshPhongMaterial({ color: 0x9c958a, flatShading: true, shininess: 0, specular: 0 }),
-  reed: lam(0x6f8f45), cat: lam(0x6b4a2e), pad: lam(0x4f8a3e), lily: lam(0xfaf4ee), fish: new THREE.MeshBasicMaterial({ color: 0xf07a28, transparent: true, opacity: 0.82, depthWrite: false }),
-  ring: new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.6, depthWrite: false, side: THREE.DoubleSide })
+  water: new THREE.MeshPhongMaterial({ color: MOETC.wasser, transparent: true, opacity: 0.84, shininess: 30, specular: MOETC.wasserGlanz, depthWrite: false }),
+  bank: lam(MOETC.ufer), rim: lam(MOETC.rand), stone: new THREE.MeshPhongMaterial({ color: MOETC.stein, flatShading: true, shininess: 0, specular: 0 }),
+  reed: lam(MOETC.schilf), cat: lam(MOETC.kolben), pad: lam(MOETC.blatt), lily: lam(MOETC.lilie), fish: new THREE.MeshBasicMaterial({ color: MOETC.fisch, transparent: true, opacity: 0.82, depthWrite: false }),
+  ring: new THREE.MeshBasicMaterial({ color: MOETC.wellenRing, transparent: true, opacity: 0.6, depthWrite: false, side: THREE.DoubleSide })
 };
 const PONDG = { stone: new THREE.IcosahedronGeometry(1, 0), reed: new THREE.ConeGeometry(0.012, 1, 4), cat: new THREE.CylinderGeometry(0.018, 0.018, 0.09, 6), pad: new THREE.CircleGeometry(1, 14, 0.3, 5.7), lily: new THREE.IcosahedronGeometry(1, 0), fish: new THREE.CircleGeometry(1, 10) };
 PONDG.reed.translate(0, 0.5, 0);
@@ -34,16 +35,16 @@ const buildPond = () => {
 };
 // Frosch und Libelle als flache Bilder (wie die übrigen Tiere, 66-getier.js)
 const frogTex = (pose) => hiTex(64, 48, (g) => {
-  const body = '#6f9a3e', dark = '#4f7330', belly = '#d9e2a8';
-  if (pose === 'jump') { fE(g, 34, 24, 15, 7, body, -0.3); g.strokeStyle = body; g.lineWidth = 4; g.beginPath(); g.moveTo(22, 28); g.lineTo(8, 36); g.moveTo(42, 22); g.lineTo(54, 14); g.stroke(); fE(g, 44, 18, 2.4, 2.4, '#ffffff'); fE(g, 44.5, 18, 1.2, 1.2, '#222'); return; }
+  const body = MOETC.froschKoerper, dark = MOETC.froschDunkel, belly = MOETC.froschBauch;
+  if (pose === 'jump') { fE(g, 34, 24, 15, 7, body, -0.3); g.strokeStyle = body; g.lineWidth = 4; g.beginPath(); g.moveTo(22, 28); g.lineTo(8, 36); g.moveTo(42, 22); g.lineTo(54, 14); g.stroke(); fE(g, 44, 18, 2.4, 2.4, MOETC.froschAugeWeiss); fE(g, 44.5, 18, 1.2, 1.2, MOETC.froschPupille); return; }
   fE(g, 32, 40, 16, 6, dark); fE(g, 32, 32, 15, 11, body); fE(g, 34, 36, 9, 5, belly);
-  [[24, 22], [38, 22]].forEach(([x, y]) => { fE(g, x, y, 5, 5, body); fE(g, x, y - 0.5, 2.6, 2.6, '#f4f2d8'); fE(g, x + 0.6, y - 0.5, 1.4, 1.4, '#222'); });
+  [[24, 22], [38, 22]].forEach(([x, y]) => { fE(g, x, y, 5, 5, body); fE(g, x, y - 0.5, 2.6, 2.6, MOETC.froschAuge); fE(g, x + 0.6, y - 0.5, 1.4, 1.4, MOETC.froschPupille); });
   g.strokeStyle = dark; g.lineWidth = 1.6; g.beginPath(); g.arc(31, 28, 6, 0.3, 2.8); g.stroke();
-  if (pose === 'croak') fE(g, 31, 33, 5, 4, '#e8eccb');
+  if (pose === 'croak') fE(g, 31, 33, 5, 4, MOETC.froschKehle);
 });
 const flyTex = (f) => hiTex(48, 32, (g) => {
-  g.fillStyle = 'rgba(210,230,245,0.75)'; const wy = f ? 10 : 14; [[18, wy], [30, wy]].forEach(([x, y]) => { g.beginPath(); g.ellipse(x, y, 8, 3, x < 24 ? -0.5 : 0.5, 0, 7); g.fill(); g.beginPath(); g.ellipse(x, y + 5, 7, 2.6, x < 24 ? -0.35 : 0.35, 0, 7); g.fill(); });
-  g.strokeStyle = '#2f6fb0'; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.moveTo(10, 18); g.lineTo(38, 18); g.stroke(); fE(g, 40, 18, 3, 3, '#244f8a');
+  g.fillStyle = MOETC.libelleFluegel; const wy = f ? 10 : 14; [[18, wy], [30, wy]].forEach(([x, y]) => { g.beginPath(); g.ellipse(x, y, 8, 3, x < 24 ? -0.5 : 0.5, 0, 7); g.fill(); g.beginPath(); g.ellipse(x, y + 5, 7, 2.6, x < 24 ? -0.35 : 0.35, 0, 7); g.fill(); });
+  g.strokeStyle = MOETC.libelleLeib; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.moveTo(10, 18); g.lineTo(38, 18); g.stroke(); fE(g, 40, 18, 3, 3, MOETC.libelleKopf);
 });
 const PTEX = {}; const ptex = (k, mk) => PTEX[k] || (PTEX[k] = mk());
 const pondFrog = mkFlat(0.16, 0.12), pondFlies = [mkFlat(0.14, 0.09), mkFlat(0.14, 0.09)];
@@ -54,7 +55,7 @@ const animPond = (t, dt) => {
   if (key !== pondKey) { pondKey = key; buildPond(); }
   if (!p || st.roots || !pondWater) { pondFrog.visible = false; pondFlies.forEach((m) => { m.visible = false; }); return; }
   const d = Math.floor(st.day), q = dI(d), [w, dd] = pondWD(p), ice = WX.tmax[q] < 0 || (WX.tmax[q] < 2 && WX.tmin[q] < -4), alg = SIM && SIM.pond ? SIM.pond[q] || 0 : 0;
-  pondMs.water.color.set(ice ? '#dbe9ef' : lerpC('#6aa3b5', '#7d9c45', Math.min(1, alg * 1.3))); pondMs.water.opacity = ice ? 0.96 : 0.84;
+  pondMs.water.color.set(ice ? MOETC.eis : lerpC(MOETC.wasserKlar, MOETC.wasserAlgen, Math.min(1, alg * 1.3))); pondMs.water.opacity = ice ? 0.96 : 0.84;
   pondG.children.forEach((o) => { if (o.userData.pad) o.visible = d > seas('seerosenblattVon') && d < seas('seerosenblattBis') && !ice; if (o.userData.lily) o.visible = d > seas('seerosenBlueteVon') && d < seas('seerosenBlueteBis'); });
   // Fische: langsame Kreise, beim Füttern zum Futter
   POND3.fish.forEach((m) => { const F = m.userData.fish; m.visible = !ice;
@@ -89,7 +90,7 @@ const pondSpotAt = (x, z, size) => {
   if (GARD.trees.some((t) => Math.hypot(x - t.x, z - t.z) < Math.max(w, d) / 2 + 0.25)) return null;
   return { x: Math.round(x * 20) / 20, z: Math.round(z * 20) / 20 };
 };
-const pondPrevM = new THREE.MeshBasicMaterial({ color: 0x5fa3c0, transparent: true, opacity: 0.45, depthWrite: false });
+const pondPrevM = new THREE.MeshBasicMaterial({ color: MOETC.vorschau, transparent: true, opacity: 0.45, depthWrite: false });
 const pondPlaceStart = (size, kind) => {
   if (st.lvl !== 'garden') goGarden(); const [w, d] = POND[size], moving = !!GARD.pond;
   treePlace = { pick: null, gen: {

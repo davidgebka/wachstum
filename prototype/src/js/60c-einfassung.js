@@ -18,7 +18,8 @@ const edgeMesh = (items, mats) => {
   items.forEach(([geo, M, c]) => { const g = geo.index ? geo.toNonIndexed() : geo.clone(); g.applyMatrix4(M); const o = by[c] || (by[c] = { pos: [], nor: [] }); o.pos.push(...g.attributes.position.array); o.nor.push(...g.attributes.normal.array); g.dispose(); });
   return Object.keys(by).map((c) => { const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(by[c].pos, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(by[c].nor, 3)); const m = new THREE.Mesh(geo, mats[c]); return m; });
 };
-const EDGESTONE = ['#9a968c', '#b3aa97', '#8c8a84', '#c2b8a0', '#a39d90', '#aaa293'], EDGEBAMBOO = ['#b8b46a', '#a3ac58', '#c9c47e'];
+const EINC = STYLE.g('bauten'); // Farben der Einfassungen im Stil-Paket (00d-stil-bauten.js)
+const EDGESTONE = EINC.kantenStein, EDGEBAMBOO = EINC.kantenBambus;
 const edgeBox = new THREE.BoxGeometry(1, 1, 1), edgeCyl = new THREE.CylinderGeometry(1, 1, 1, 6);
 const edgeSide = (kind, s, soilCol) => {
   const g = edgeSeg(s), L = Math.hypot(g.bx - g.ax, g.bz - g.az), ux = (g.bx - g.ax) / L, uz = (g.bz - g.az) / L, nx = uz, nz = -ux, ang = Math.atan2(-uz, ux);
@@ -43,7 +44,7 @@ const edgeSide = (kind, s, soilCol) => {
     for (let u = 0; u < L;) { const l0 = 0.3 + 0.25 * r(), l = Math.min(l0, L - u), h = 0.06 + 0.04 * r(); if (l > 0.06) put(edgeBox, Math.floor(r() * mats.length), u + l / 2, (r() - 0.5) * 0.03, y0 + h / 2 - 0.005, l - 0.01, h, EDGEW * (1 + 0.08 * r()), (r() - 0.5) * 0.1); u += l0; }
   } else {
     // Bambuszaun: dicht gestellte Stangen verschiedener Länge, außen und innen zwei Querstangen mit dunklen Bindungen
-    mats = EDGEBAMBOO.map((c) => lam(c)); mats.push(lam('#4a3a2a'), lam('#8f9a4c'));
+    mats = EDGEBAMBOO.map((c) => lam(c)); mats.push(lam(EINC.bambusBand), lam(EINC.bambusLaub));
     const sp = 0.085, n = Math.floor(L / sp);
     for (let i = 0; i <= n; i++) { const u = i * sp + (L - n * sp) / 2, h = 0.92 + 0.14 * r(), rad = 0.019 + 0.006 * r(); put(edgeCyl, Math.floor(r() * 3), u, (r() - 0.5) * 0.02, h / 2, rad, h, rad, 0, 0); }
     [0.26, 0.7].forEach((y) => [-1, 1].forEach((f) => {

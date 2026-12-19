@@ -5,6 +5,7 @@
 // Ablauf: Platz suchen (rastSpot) → hingehen (FIG.queue mit rast) → sitzen (FIG.act, Haltung sit in 64-figur.js) → aufstehen.
 // Beendet wird sie sofort durch einen Befehl (jeder neue Weg, jede Arbeit, Mähen), Gewitter oder neuen dringenden Gießbedarf (rastGuard).
 // Auf dem Platz bleiben Tasse und Krümel bis zum nächsten Tag; Hund, eigene Katze und Spatzen kommen dazu (nur Bild).
+const SZRC = STYLE.g('szene'); // Farben im Stil-Paket (00d-stil-bauten.js)
 const RAST = { on: false, phase: '', q: null, spot: null, t0: 0, until: 0, kit: '', chk: 0, chk2: 0, next: 0, p: 0.4, ign: null, said: 0, trace: null, birdsUntil: 0, n: 0 };
 // Zeit-Pause ist etwas anderes: hier gilt nur, ob die Figur gerade nichts Wichtiges tut
 const rastOk = (t) => isCozy() && chr.visible && tourI < 0 && !dlg.open && st.speed < 1 && st.lvl === 'garden' && !FIG.mow && !document.hidden;
@@ -88,21 +89,21 @@ const rastAuto = (t) => {
 };
 // ---------- Spuren und Tiere (Bild) ----------
 const RASTDRAW = {
-  brot: (g, x, y) => { fE(g, x, y, 7, 4.5, '#d9a65c'); fE(g, x, y - 1.2, 7, 2.6, '#b8803c'); fE(g, x - 2, y, 1, 0.8, '#f1d9a2'); fE(g, x + 2, y + 0.8, 1, 0.8, '#f1d9a2'); },
-  radi: (g, x, y) => { fE(g, x, y, 4.2, 3.6, '#c8323c'); fE(g, x + 3.8, y + 0.4, 2.2, 1.2, '#f4efe4'); fL(g, '#4b6b2a', 1.4, [[x - 3.6, y - 1], [x - 7, y - 4]]); },
-  brezel: (g, x, y) => { g.strokeStyle = '#b5773a'; g.lineWidth = 2.2; g.beginPath(); g.ellipse(x, y, 5.2, 3.4, 0, 0, 7); g.stroke(); fL(g, '#b5773a', 2, [[x - 3, y + 1], [x + 3, y - 1]]); fE(g, x - 4, y - 2.4, 0.8, 0.6, '#f0e6d0'); fE(g, x + 3, y + 2.5, 0.8, 0.6, '#f0e6d0'); },
-  speck: (g, x, y) => { fE(g, x, y, 6.5, 2.8, '#e8c4b8'); fL(g, '#c9604a', 1.5, [[x - 5, y - 0.6], [x + 5, y + 0.6]]); fL(g, '#f4e4dc', 1, [[x - 5, y + 1.4], [x + 5, y + 1.4]]); },
-  kaese: (g, x, y) => { fP(g, '#f0cf5a', [[x - 6, y + 3], [x + 6, y + 3], [x + 5, y - 3], [x - 4, y - 3]]); fE(g, x - 2, y, 0.9, 0.9, '#d9b240'); fE(g, x + 2, y - 0.4, 0.7, 0.7, '#d9b240'); },
-  most: (g, x, y) => { fP(g, '#a8957a', [[x - 5, y - 9], [x + 5, y - 9], [x + 5.5, y], [x - 5.5, y]]); fE(g, x, y - 9, 5, 1.6, '#f6efd8'); fL(g, '#8a7860', 1.8, [[x + 5.5, y - 7], [x + 9, y - 5], [x + 5.5, y - 2]]); },
-  apfelsaft: (g, x, y) => { fP(g, 'rgba(238,224,176,0.96)', [[x - 4.6, y - 10], [x + 4.6, y - 10], [x + 4, y], [x - 4, y]]); fP(g, '#e3b64a', [[x - 4.2, y - 7], [x + 4.2, y - 7], [x + 3.8, y - 0.4], [x - 3.8, y - 0.4]]); }
+  brot: (g, x, y) => { fE(g, x, y, 7, 4.5, SZRC.brot); fE(g, x, y - 1.2, 7, 2.6, SZRC.brotKruste); fE(g, x - 2, y, 1, 0.8, SZRC.brotKorn); fE(g, x + 2, y + 0.8, 1, 0.8, SZRC.brotKorn); },
+  radi: (g, x, y) => { fE(g, x, y, 4.2, 3.6, SZRC.radi); fE(g, x + 3.8, y + 0.4, 2.2, 1.2, SZRC.radiWeiss); fL(g, SZRC.radiGruen, 1.4, [[x - 3.6, y - 1], [x - 7, y - 4]]); },
+  brezel: (g, x, y) => { g.strokeStyle = SZRC.brezel; g.lineWidth = 2.2; g.beginPath(); g.ellipse(x, y, 5.2, 3.4, 0, 0, 7); g.stroke(); fL(g, SZRC.brezel, 2, [[x - 3, y + 1], [x + 3, y - 1]]); fE(g, x - 4, y - 2.4, 0.8, 0.6, SZRC.brezelSalz); fE(g, x + 3, y + 2.5, 0.8, 0.6, SZRC.brezelSalz); },
+  speck: (g, x, y) => { fE(g, x, y, 6.5, 2.8, SZRC.speck); fL(g, SZRC.speckRand, 1.5, [[x - 5, y - 0.6], [x + 5, y + 0.6]]); fL(g, SZRC.speckFett, 1, [[x - 5, y + 1.4], [x + 5, y + 1.4]]); },
+  kaese: (g, x, y) => { fP(g, SZRC.kaese, [[x - 6, y + 3], [x + 6, y + 3], [x + 5, y - 3], [x - 4, y - 3]]); fE(g, x - 2, y, 0.9, 0.9, SZRC.kaeseLoch); fE(g, x + 2, y - 0.4, 0.7, 0.7, SZRC.kaeseLoch); },
+  most: (g, x, y) => { fP(g, SZRC.becher, [[x - 5, y - 9], [x + 5, y - 9], [x + 5.5, y], [x - 5.5, y]]); fE(g, x, y - 9, 5, 1.6, SZRC.becherSchaum); fL(g, SZRC.becherRand, 1.8, [[x + 5.5, y - 7], [x + 9, y - 5], [x + 5.5, y - 2]]); },
+  apfelsaft: (g, x, y) => { fP(g, SZRC.glas, [[x - 4.6, y - 10], [x + 4.6, y - 10], [x + 4, y], [x - 4, y]]); fP(g, SZRC.saft, [[x - 4.2, y - 7], [x + 4.2, y - 7], [x + 3.8, y - 0.4], [x - 3.8, y - 0.4]]); }
 };
 const rastTraceTex = {};
 const rastTex = (kit) => rastTraceTex[kit] || (rastTraceTex[kit] = hiTex(56, 34, (g) => {
   const [dr, f1, f2] = kit.split('|');
-  fE(g, 24, 29, 20, 4, 'rgba(60,40,20,0.18)'); fP(g, '#b98a56', [[6, 22], [42, 22], [44, 28], [4, 28]]); fP(g, '#a07644', [[4, 28], [44, 28], [44, 30], [4, 30]]); // Brett
+  fE(g, 24, 29, 20, 4, SZRC.brettSchatten); fP(g, SZRC.brett, [[6, 22], [42, 22], [44, 28], [4, 28]]); fP(g, SZRC.brettKante, [[4, 28], [44, 28], [44, 30], [4, 30]]); // Brett
   if (RASTDRAW[f1]) RASTDRAW[f1](g, 16, 19); if (RASTDRAW[f2]) RASTDRAW[f2](g, 31, 19);
   if (RASTDRAW[dr]) RASTDRAW[dr](g, 49, 29); // Tasse oder Glas
-  [[10, 31], [22, 32], [37, 31], [42, 32], [28, 33], [52, 33]].forEach(([x, y], i) => fE(g, x, y, 0.9, 0.6, i % 2 ? '#e3c58a' : '#f1d9a2')); // Krümel
+  [[10, 31], [22, 32], [37, 31], [42, 32], [28, 33], [52, 33]].forEach(([x, y], i) => fE(g, x, y, 0.9, 0.6, i % 2 ? SZRC.kruemelA : SZRC.kruemelB)); // Krümel
 }));
 const rastTraceM = mkFlat(0.3, 0.182);
 const rastBird = [0, 1].map(() => ({ m: mkFlat(0.1, 0.083), x: 0, z: 0, t0: 0 }));
