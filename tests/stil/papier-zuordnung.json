@@ -25,13 +25,13 @@
     "Haut4": "#b8774c",
     "Haut5": "#8a5233",
     "Haut6": "#5a3523"}},
-  {"titel": "Rasen, Weg, Erde (Rasen: grün und heller als das Laub; Erde: rosa)", "rollen": {
-    "Rasen": "#8cc84c",
-    "RasenFruehling": "#9ad65a",
-    "RasenSommer": "#8cc84c",
-    "RasenHerbst": "#d6b95a",
-    "RasenDuerr": "#d8c872",
-    "RasenWinter": "#e6e8cc",
+  {"titel": "Rasen, Weg, Erde (Rasen: gedämpftes Salbeigrün, heller als das Laub; Herbst warmes Stroh; Erde: rosa)", "rollen": {
+    "Rasen": "#9db57a",
+    "RasenFruehling": "#abc486",
+    "RasenSommer": "#9db57a",
+    "RasenHerbst": "#cbaf6a",
+    "RasenDuerr": "#cfc07f",
+    "RasenWinter": "#e0e2cf",
     "RasenRand": "#d6c79c",
     "Weg": "#fbf2da",
     "Erde": "#c8727f",
@@ -255,5 +255,6 @@
   "moebel\\.(mantel|hut)\\.\\d",
   "tiere\\.laubhaufen\\.\\d"
  ],
+ "zusatz": {"bauten": {"kantenSockel": "@SteinD"}},
  "literal": ["szene.ohneTon", "szene.ohneGlanz", "szene.vliesTon", "moebel.holzTon", "bauten.wandStein", "bauten.solarPlatte"]
 }

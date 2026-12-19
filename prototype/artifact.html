@@ -832,6 +832,7 @@ Object.assign(STYLE.stile.klassisch, {
   // Schuppen (Dachfarben, Texturen, Bauteile), Einfassungen, Baukasten-Vorschau, Ausbauten
   bauten: {
     // Einfassungen: Steine und Bambusstangen (Reihenfolge wie im Code, die Auswahl rechnet mit der Stelle)
+    kantenSockel: null, // Erdstreifen unter der Einfassung: null = Erde des Bodens (papier: Stein)
     kantenStein: ['#9a968c', '#b3aa97', '#8c8a84', '#c2b8a0', '#a39d90', '#aaa293'], kantenBambus: ['#b8b46a', '#a3ac58', '#c9c47e'],
     // 28-schuppen.js
     dachWell: '#9aa3a3', dachTrapez: '#3d4245', dachHolz: '#8a6a4a', dachBitumen: '#9c5b45', dachFaser: '#8c8f8c', dachZiegel: '#b4623c', dachKawara: '#4a4d52',
@@ -1083,8 +1084,8 @@ STYLE.paletten.papier = {
   Or: '#e8802c', Li: '#8e6bb5', Grau: '#9a9690', Teal: '#4a8f87', Oliv: '#8a9a40', Gf: '#8fc255', Wein: '#8e1f45',
   // Haut (Stufen 1 und 2 sind S.l und S, Schatten Sd)
   Haut4: '#b8774c', Haut5: '#8a5233', Haut6: '#5a3523',
-  // Rasen, Weg, Erde (Rasen: grün und heller als das Laub; Erde: rosa)
-  Rasen: '#8cc84c', RasenFruehling: '#9ad65a', RasenSommer: '#8cc84c', RasenHerbst: '#d6b95a', RasenDuerr: '#d8c872', RasenWinter: '#e6e8cc', RasenRand: '#d6c79c', Weg: '#fbf2da', Erde: '#c8727f', ErdeNass: '#a85a6c', ErdeTrocken: '#d98d96', Erde2: '#c06b79',
+  // Rasen, Weg, Erde (Rasen: gedämpftes Salbeigrün, heller als das Laub; Herbst warmes Stroh; Erde: rosa)
+  Rasen: '#9db57a', RasenFruehling: '#abc486', RasenSommer: '#9db57a', RasenHerbst: '#cbaf6a', RasenDuerr: '#cfc07f', RasenWinter: '#e0e2cf', RasenRand: '#d6c79c', Weg: '#fbf2da', Erde: '#c8727f', ErdeNass: '#a85a6c', ErdeTrocken: '#d98d96', Erde2: '#c06b79',
   // Holz, Stein, Wand, Dach, Metall, Glas, Wasser, Himmel
   Holz: '#c99560', HolzD: '#8c5530', HolzL: '#e3bd8a', Stein: '#cfc6b4', SteinD: '#a39d90', Wand: '#f2e4c2', Dach: '#e3261c', DachZiegel: '#c4552f', Metall: '#a9b4b4', MetallD: '#6f7a7c', Glas: '#a9cfd6', Wasser: '#3d6597', WasserL: '#8fb4d6', Himmel: '#f3e7c6', Nacht: '#26211f',
   // Laub (Blatt, Baum, Gras) und Herbst
@@ -1356,6 +1357,7 @@ Object.assign(STYLE.stile.papier, {
     kanneHenkel: '@Bu.d',
   },
   bauten: {
+    kantenSockel: '@SteinD',
     kantenStein: ['@Grau', '@C.d', '@Stein.d', '@Stein', '@SteinD', '@Grau.l'],
     kantenBambus: ['@Oliv.l', '@Oliv', '@Oliv.l'],
     dachWell: '@Metall',
@@ -4755,7 +4757,7 @@ const edgeTick = () => {
     Object.keys(EDGE3).forEach((s) => { const G = EDGE3[s]; if (!G) return; scene.remove(G); G.traverse((o) => { if (o.geometry) o.geometry.dispose(); }); (G.userData.mats || []).forEach((m) => m.dispose()); EDGE3[s] = null; });
     while (EDGESOIL.children.length) { const o = EDGESOIL.children.pop(); o.geometry.dispose(); o.material.dispose(); }
     if (st.roots || (kind !== 'trockenmauer' && kind !== 'bambus')) return;
-    const sides = ['N', 'W', 'O', 'S'].filter((s) => !hs.includes(s)), soilM = lam(GRD.soil[0]);
+    const sides = ['N', 'W', 'O', 'S'].filter((s) => !hs.includes(s)), soilM = lam(EINC.kantenSockel != null ? EINC.kantenSockel : GRD.soil[0]);
     sides.forEach((s) => {
       const G = edgeSide(kind, s); scene.add(G); EDGE3[s] = G;
       // Erdstreifen unter der Einfassung (knapp unter dem Rasen), damit sie nicht in der Luft steht

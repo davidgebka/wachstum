@@ -9,8 +9,8 @@ STYLE.paletten.papier = {
   Or: '#e8802c', Li: '#8e6bb5', Grau: '#9a9690', Teal: '#4a8f87', Oliv: '#8a9a40', Gf: '#8fc255', Wein: '#8e1f45',
   // Haut (Stufen 1 und 2 sind S.l und S, Schatten Sd)
   Haut4: '#b8774c', Haut5: '#8a5233', Haut6: '#5a3523',
-  // Rasen, Weg, Erde (Rasen: grün und heller als das Laub; Erde: rosa)
-  Rasen: '#8cc84c', RasenFruehling: '#9ad65a', RasenSommer: '#8cc84c', RasenHerbst: '#d6b95a', RasenDuerr: '#d8c872', RasenWinter: '#e6e8cc', RasenRand: '#d6c79c', Weg: '#fbf2da', Erde: '#c8727f', ErdeNass: '#a85a6c', ErdeTrocken: '#d98d96', Erde2: '#c06b79',
+  // Rasen, Weg, Erde (Rasen: gedämpftes Salbeigrün, heller als das Laub; Herbst warmes Stroh; Erde: rosa)
+  Rasen: '#9db57a', RasenFruehling: '#abc486', RasenSommer: '#9db57a', RasenHerbst: '#cbaf6a', RasenDuerr: '#cfc07f', RasenWinter: '#e0e2cf', RasenRand: '#d6c79c', Weg: '#fbf2da', Erde: '#c8727f', ErdeNass: '#a85a6c', ErdeTrocken: '#d98d96', Erde2: '#c06b79',
   // Holz, Stein, Wand, Dach, Metall, Glas, Wasser, Himmel
   Holz: '#c99560', HolzD: '#8c5530', HolzL: '#e3bd8a', Stein: '#cfc6b4', SteinD: '#a39d90', Wand: '#f2e4c2', Dach: '#e3261c', DachZiegel: '#c4552f', Metall: '#a9b4b4', MetallD: '#6f7a7c', Glas: '#a9cfd6', Wasser: '#3d6597', WasserL: '#8fb4d6', Himmel: '#f3e7c6', Nacht: '#26211f',
   // Laub (Blatt, Baum, Gras) und Herbst
@@ -282,6 +282,7 @@ Object.assign(STYLE.stile.papier, {
     kanneHenkel: '@Bu.d',
   },
   bauten: {
+    kantenSockel: '@SteinD',
     kantenStein: ['@Grau', '@C.d', '@Stein.d', '@Stein', '@SteinD', '@Grau.l'],
     kantenBambus: ['@Oliv.l', '@Oliv', '@Oliv.l'],
     dachWell: '@Metall',

@@ -65,7 +65,7 @@ const edgeTick = () => {
     Object.keys(EDGE3).forEach((s) => { const G = EDGE3[s]; if (!G) return; scene.remove(G); G.traverse((o) => { if (o.geometry) o.geometry.dispose(); }); (G.userData.mats || []).forEach((m) => m.dispose()); EDGE3[s] = null; });
     while (EDGESOIL.children.length) { const o = EDGESOIL.children.pop(); o.geometry.dispose(); o.material.dispose(); }
     if (st.roots || (kind !== 'trockenmauer' && kind !== 'bambus')) return;
-    const sides = ['N', 'W', 'O', 'S'].filter((s) => !hs.includes(s)), soilM = lam(GRD.soil[0]);
+    const sides = ['N', 'W', 'O', 'S'].filter((s) => !hs.includes(s)), soilM = lam(EINC.kantenSockel != null ? EINC.kantenSockel : GRD.soil[0]);
     sides.forEach((s) => {
       const G = edgeSide(kind, s); scene.add(G); EDGE3[s] = G;
       // Erdstreifen unter der Einfassung (knapp unter dem Rasen), damit sie nicht in der Luft steht

@@ -119,6 +119,8 @@ if '--kontrast' in sys.argv:
          ('Weg / Rasen (Sommer)', ('#e8dcc3', '#b9d39a'), (rg('Weg'), rg('Rasen'))),
          ('Erde / Weg', ('#7a5b42', '#e8dcc3'), (rg('Erde'), rg('Weg'))),
          ('Rasen / Himmel (Seitenrand)', ('#b9d39a', '#e6ede0'), (rg('Rasen'), rg('Himmel'))),
+         ('Baumlaub (Laub) / Rasen', ('#6e9e58', '#b9d39a'), (rg('Laub'), rg('Rasen'))),
+         ('Blatt dunkel (LaubD) / Rasen', ('#2e6b22', '#b9d39a'), (rg('LaubD'), rg('Rasen'))),
          ('Hose der Figur / Rasen', ('#3b4f6b', '#b9d39a'), (P('figuren.chr.pantsC.0') or rg('Bu.d'), rg('Rasen')))]
     print('%-34s %10s %8s' % ('Paar (Sollfarben, unbeleuchtet)', 'klassisch', 'papier'))
     for n, a, b in k: print('%-34s %10.2f %8.2f' % (n, wcag(*a), wcag(*b)))
@@ -137,6 +139,7 @@ def umschreiben(pfad, v):
         return verweis(zuteilung[p], f[1], f[2])
     return v
 GR = {g: umschreiben([g], K[g]) for g in GRUPPEN if g in K}
+for g, d in Z.get('zusatz', {}).items(): GR[g].update(d)  # Schlüssel, die nur papier kennt (in klassisch null)
 
 # 5. Ausgabe
 def lit(v):

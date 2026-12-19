@@ -5,6 +5,7 @@ Object.assign(STYLE.stile.klassisch, {
   // Schuppen (Dachfarben, Texturen, Bauteile), Einfassungen, Baukasten-Vorschau, Ausbauten
   bauten: {
     // Einfassungen: Steine und Bambusstangen (Reihenfolge wie im Code, die Auswahl rechnet mit der Stelle)
+    kantenSockel: null, // Erdstreifen unter der Einfassung: null = Erde des Bodens (papier: Stein)
     kantenStein: ['#9a968c', '#b3aa97', '#8c8a84', '#c2b8a0', '#a39d90', '#aaa293'], kantenBambus: ['#b8b46a', '#a3ac58', '#c9c47e'],
     // 28-schuppen.js
     dachWell: '#9aa3a3', dachTrapez: '#3d4245', dachHolz: '#8a6a4a', dachBitumen: '#9c5b45', dachFaser: '#8c8f8c', dachZiegel: '#b4623c', dachKawara: '#4a4d52',
