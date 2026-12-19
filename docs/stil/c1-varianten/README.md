@@ -70,3 +70,12 @@ Nach Davids Wunsch (19.12.): Wie sehen Figur und Tiere im Papierschnitt aus? Bas
 - **Fliegende (bewegt):** Bienen schwarz mit cremefarbenen Ringen, Steinhummel mit rotem Hinterleib, Kohlweißling creme mit schwarzen Spitzen.
 
 Gelb fehlt in der Palette, deshalb sind Biene und Meise mit Creme gelöst. Tiere sind gegenüber dem Gärtner etwa 1,3- bis 2,2-fach vergrößert, sonst sind sie aus der Spielansicht nicht zu erkennen.
+
+## Organisch, sieben Farben (17)
+Nach Davids Rückmeldung zu 16 (19.12.): Tiere, Pflanzen und Gärtner detaillierter und weniger geometrisch; die Palette darf um zwei Farben wachsen. Bogen `blatt-organisch.jpg`, Einzelbilder `v17-gesamt.jpg`, `v17-nah1…4.jpg`. Bauten, Zaun, Beetrand und Wege bleiben wie in 12.
+
+- **Palette, sieben Farben:** Rosa `#d98d96`, Creme `#f2e4c2`, Grün `#2e6b22`, Rot `#e3261c`, Schwarz `#1c1716`, neu **Gelb `#e8ad2e`** (Strohhut, Bienen, Meisenbrust, Löwenzahn, Salatherz, Katzenaugen, Amselschnabel) und **Braun `#8c5530`** (Stamm, Haar, Hund, Igel, Hase, Rotkehlchen, Schneckenhaus, Tomatenstab). Rosa dient zusätzlich für Wangen, Nasen und Ohrinnen.
+- **Formen:** Kugeln, Drehkörper, gebogene und spitz zulaufende Röhren, gewölbte Blätter (`leafG`), zusammengeführt je Farbe. Die drei Stufen der Flächenschattierung zerlegen die runden Formen in Papierlagen.
+- **Pflanzen:** Salat als Rosette aus gewölbten Blättern mit gelbem Herz, Tomaten mit Fiederblättern, Rispen und Kelchsternen am Stab, Möhren mit Laub, Mohn mit vier Blütenblättern, Knospe und Grundblättern, Löwenzahn, Gänseblümchen, Grasbüschel aus Halmen, Apfelbaum mit Wurzelanlauf, Ästen, runden Laubballen und gestielten Äpfeln.
+- **Gärtner:** Strohhut mit rotem Band, Gesicht mit Augen, Nase, Mund, rosa Wangen, braunes Haar, Hemd, Latzhose mit Trägern und Knöpfen, Gießkanne mit Brause und Wassertropfen. Er steht hinter dem Beet und schaut zur Kamera.
+- **Tiere:** Hund mit braunem Sattel, Schlappohren und Halsband mit Marke; Katze schwarz mit heller Schnauze und gelben Augen; Igel mit 60 Stacheln; Schnecke mit Spiralhaus und Fühlern; Hase mit rosa Ohrinnen und heller Blume; Fuchs mit buschigem Schwanz; Amsel, Rotkehlchen, Kohlmeise; Honigbiene, Erdhummel, Zitronenfalter, Kohlweißling (bewegt).

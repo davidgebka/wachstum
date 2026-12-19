@@ -46,7 +46,7 @@ if (!__T.includes('nofix')) { const ch = THREE.ShaderChunk, k = 'shadowmap_pars_
 {
 const Q = new URLSearchParams(location.search);
 let SUNH = +HQ.get('s') || +Q.get('sun') || 9;
-let VI = Math.max(1, Math.min(16, +HQ.get('v') || +Q.get('v') || 1)) - 1, ROT = !Q.has('still');
+let VI = Math.max(1, Math.min(17, +HQ.get('v') || +Q.get('v') || 1)) - 1, ROT = !Q.has('still');
 if (Q.has('still')) document.body.classList.add('still');
 const R = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, alpha: true });
 R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.shadowMap.enabled = true;
@@ -294,6 +294,150 @@ flyer(-1.2, 0.85, 0.3, (p) => { p(box(0.06, 0.012, 0.012), 'ink', 0, 0, 0); [-1,
   p(box(0.06, 0.1, 0.1), 'wall', 0.18, 0.25, 0); [-1, 1].forEach((s) => p(cone(0.035, 0.09, 4), 'ink', 0.2, 0.42, s * 0.04));
   p(cone(0.06, 0.3, 6), 'apple', -0.3, 0.24, 0, { rot: [0, 0, 1.9] }); p(cone(0.04, 0.08, 6), 'wall', -0.46, 0.18, 0, { rot: [0, 0, 1.9] }); }
 
+// ---------- Variante 17: Pflanzen, Gärtner und Tiere organisch und detaillierter, Palette mit sieben Farben ----------
+// Runde Formen (Kugeln, Drehkörper, gebogene Röhren, gewölbte Blätter) statt Kästen und Ikosaeder. Die Stufen der Flächenschattierung
+// (faceSteps 3) zerlegen sie in Papierlagen. Neu in der Palette: Gelb 'gelb' und Braun 'braun'; Rosa 'lawn' für Wangen, Nase, Ohrinnen.
+const ORG = new THREE.Group(); scene.add(ORG); const FLYO = [];
+const sph = (r, w, h) => new THREE.SphereGeometry(r, w || 14, h || 10);
+const lathe = (pts, n) => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), n || 14);
+const ttube = (pts, r0, r1, seg, rs) => { seg = seg || 12; rs = rs || 6; const c = new THREE.CatmullRomCurve3(pts.map(V3)), g = new THREE.TubeGeometry(c, seg, 1, rs, false), P = g.attributes.position, v = new THREE.Vector3();
+  for (let j = 0; j <= seg; j++) { const cp = c.getPointAt(j / seg), r = r0 + (r1 - r0) * j / seg; for (let k = 0; k <= rs; k++) { const i = j * (rs + 1) + k; v.fromBufferAttribute(P, i).sub(cp).multiplyScalar(r).add(cp); P.setXYZ(i, v.x, v.y, v.z); } }
+  g.computeVertexNormals(); return g; };
+const LEAFC = {}, leafG = (len, wid, bend, curl) => { const key = [len, wid, bend, curl || 0].join(); if (LEAFC[key]) return LEAFC[key];
+  const s = new THREE.Shape(); s.moveTo(0, 0); s.quadraticCurveTo(wid * 1.25, len * 0.35, 0, len); s.quadraticCurveTo(-wid * 1.25, len * 0.35, 0, 0);
+  const g = new THREE.ShapeGeometry(s, 6), P = g.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i); P.setZ(i, bend * (y / len) * (y / len) * len + (curl || 0) * x * x / wid); }
+  g.computeVertexNormals(); return (LEAFC[key] = g); };
+// T: skalieren, um z, x, y drehen, verschieben. TQ: Spitze (+y) in Richtung d drehen.
+const T = (g, x, y, z, rx, ry, rz, s) => { const h = g.clone(); if (s) h.scale(...(Array.isArray(s) ? s : [s, s, s])); if (rz) h.rotateZ(rz); if (rx) h.rotateX(rx); if (ry) h.rotateY(ry); h.translate(x, y, z); return h; };
+const TQ = (g, p, d) => { const h = g.clone(); h.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(new THREE.Quaternion().setFromUnitVectors(V3([0, 1, 0]), V3(d).normalize()))); h.translate(...p); return h; };
+const BAG = {}, put = (k, g) => (BAG[k] = BAG[k] || []).push(g);
+const flushTo = (to, o) => { Object.entries(BAG).forEach(([k, list]) => { add(merge(list.map((g) => [g, 0, 0, 0])), k, 0, 0, 0, Object.assign({ to, noHull: true, cat: 'org' }, o || {})); delete BAG[k]; }); };
+const ogrp = (x, y, z, ry, s) => { const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = ry || 0; if (s) g.scale.setScalar(s); ORG.add(g); return g; };
+['leaf', 'grass', 'apple', 'gelb', 'braun', 'lawn'].forEach((k) => mat(k).side = THREE.DoubleSide);
+
+// --- Pflanzen im Beet ---
+for (let i = 0; i < 5; i++) { const x = BX - 0.95 + i * 0.47, z = BZ + 0.45, y = 0.29, w = i * 0.7;
+  for (let j = 0; j < 9; j++) put('leaf', T(leafG(0.2, 0.1, -0.28, 0.25), x, y, z, 1.05, w + j * 0.698, 0));
+  for (let j = 0; j < 6; j++) put('leaf', T(leafG(0.15, 0.08, -0.35, 0.3), x, y + 0.02, z, 0.6, w + j * 1.05 + 0.5, 0));
+  for (let j = 0; j < 4; j++) put('gelb', T(leafG(0.09, 0.05, -0.4, 0.3), x, y + 0.03, z, 0.25, w + j * 1.57 + 0.3, 0)); }
+for (let i = 0; i < 3; i++) { const x = BX - 0.8 + i * 0.8, z = BZ + 0.02, y0 = 0.29;
+  put('braun', ttube([[x + 0.1, y0, z], [x + 0.1, 1.08, z]], 0.012, 0.01, 2, 5));
+  put('leaf', ttube([[x, y0, z], [x + 0.03, 0.5, z + 0.02], [x - 0.02, 0.72, z], [x + 0.06, 1.0, z - 0.02]], 0.02, 0.01, 10, 6));
+  [0.42, 0.56, 0.7, 0.84, 0.97].forEach((h, n) => { const a = n * 2.4 + i, d = [Math.cos(a), 0, Math.sin(a)], bx = x + 0.01, bz = z;
+    put('leaf', ttube([[bx, h, bz], [bx + d[0] * 0.1, h + 0.03, bz + d[2] * 0.1], [bx + d[0] * 0.17, h - 0.02, bz + d[2] * 0.17]], 0.008, 0.005, 6, 4));
+    [0.06, 0.11, 0.16].forEach((t, m) => [-1, 1].forEach((s) => put('leaf', T(leafG(0.07, 0.035, -0.15, 0.2), bx + d[0] * t, h + 0.02 - t * 0.12, bz + d[2] * t, 1.25, -a + Math.PI / 2 + s * 1.1, 0))));
+    put('leaf', T(leafG(0.08, 0.04, -0.15, 0.2), bx + d[0] * 0.17, h - 0.02, bz + d[2] * 0.17, 1.35, -a + Math.PI / 2, 0)); });
+  [[0.12, 0.52, 0.1], [-0.1, 0.66, 0.12], [0.08, 0.82, -0.12]].forEach(([dx, h, dz]) => [[0, 0, 0], [0.06, -0.04, 0.03], [-0.04, -0.05, 0.05]].forEach(([a, b, c]) => {
+    const px = x + dx + a, py = h + b, pz = z + dz + c; put('apple', T(sph(0.05, 12, 9), px, py, pz, 0, 0, 0, [1, 0.88, 1]));
+    for (let k = 0; k < 5; k++) put('leaf', T(leafG(0.03, 0.009, -0.4), px, py + 0.04, pz, 1.3, k * 1.257, 0)); })); }
+for (let i = 0; i < 7; i++) { const x = BX - 1.0 + i * 0.33, z = BZ - 0.48, y = 0.29; put('apple', T(sph(0.035, 10, 6), x, y + 0.01, z, 0, 0, 0, [1, 0.7, 1]));
+  for (let j = 0; j < 7; j++) { const a = j * 0.9 + i, t = 0.25 + (j % 3) * 0.2; put('leaf', T(leafG(0.2 - (j % 3) * 0.03, 0.03, -0.18, 0), x, y + 0.02, z, t, a, 0));
+    put('leaf', T(leafG(0.06, 0.03, -0.1), x + Math.sin(a) * Math.sin(t) * 0.12, y + 0.02 + Math.cos(t) * 0.12, z + Math.cos(a) * Math.sin(t) * 0.12, t + 0.6, a + 0.9, 0)); } }
+// --- Mohn, Löwenzahn, Gänseblümchen, Gras ---
+const poppy = (x, z, h, bud) => { put('leaf', ttube([[x, 0, z], [x + 0.03, h * 0.5, z + 0.01], [x + 0.01, h, z]], 0.011, 0.007, 8, 5));
+  for (let k = 0; k < 4; k++) put('apple', T(leafG(0.09, 0.075, -0.3, 0.1), x + 0.01, h, z, 0.85, k * 1.57 + x * 3, 0));
+  put('ink', T(sph(0.022, 10, 6), x + 0.01, h + 0.02, z)); put('gelb', T(sph(0.012, 8, 5), x + 0.01, h + 0.04, z));
+  for (let k = 0; k < 3; k++) put('leaf', T(leafG(0.14, 0.035, -0.2, 0.2), x, 0.005, z, 1.2, k * 2.1 + z, 0));
+  if (bud) { put('leaf', ttube([[x, 0, z], [x - 0.05, h * 0.6, z + 0.02], [x - 0.09, h * 0.62, z + 0.03]], 0.008, 0.006, 6, 4)); put('leaf', T(sph(0.028, 10, 7), x - 0.1, h * 0.58, z + 0.03, 0, 0, 0.6, [0.8, 1.3, 0.8])); } };
+[[-2.6, 2.3], [-2.2, 2.6], [-2.9, 1.9], [-1.9, 2.35], [-2.5, 1.6]].forEach(([x, z], i) => poppy(x, z, 0.45 + (i % 3) * 0.12, i % 2 === 0));
+const spots = (n, fn) => { let c = 0; while (c < n) { const x = -3.2 + rnd() * 6.4, z = -2.8 + rnd() * 5.6; if (!free(x, z) || onPath(x, z)) continue; c++; fn(x, z); } };
+spots(9, (x, z) => { for (let k = 0; k < 5; k++) put('leaf', T(leafG(0.1, 0.03, -0.05, 0.1), x, 0.005, z, 1.4, k * 1.26, 0)); put('leaf', ttube([[x, 0, z], [x + 0.01, 0.12, z]], 0.006, 0.005, 2, 4)); put('gelb', T(sph(0.032, 12, 8), x + 0.01, 0.13, z, 0, 0, 0, [1, 0.6, 1])); });
+spots(12, (x, z) => { for (let k = 0; k < 9; k++) put('wall', T(leafG(0.035, 0.012, 0), x, 0.012, z, 1.5, k * 0.698, 0)); put('gelb', T(sph(0.014, 8, 5), x, 0.014, z, 0, 0, 0, [1, 0.5, 1])); });
+spots(30, (x, z) => { for (let k = 0; k < 6; k++) put('grass', T(leafG(0.14 + (k % 3) * 0.04, 0.016, -0.12), x + (k - 2.5) * 0.012, 0, z, 0.15 + (k % 3) * 0.2, k * 1.05 + x, 0)); });
+// --- Apfelbaum: brauner Stamm mit Wurzelanlauf und Ästen, Krone aus runden Laubballen, Äpfel mit Stiel ---
+put('braun', ttube([[TX, 0, TZ0], [TX + 0.03, 0.7, TZ0], [TX - 0.02, 1.35, TZ0 + 0.02]], 0.16, 0.09, 10, 9));
+[0, 2.1, 4.2].forEach((a) => put('braun', ttube([[TX, 0.35, TZ0], [TX + Math.cos(a) * 0.12, 0.08, TZ0 + Math.sin(a) * 0.12], [TX + Math.cos(a) * 0.26, 0.0, TZ0 + Math.sin(a) * 0.26]], 0.07, 0.02, 6, 6)));
+[[0.45, 1.85, 0.1], [-0.4, 1.9, 0.15], [0.05, 2.2, -0.3], [0.2, 2.05, 0.4]].forEach(([dx, y, dz]) => put('braun', ttube([[TX, 1.2, TZ0], [TX + dx * 0.5, (1.2 + y) / 2 + 0.05, TZ0 + dz * 0.5], [TX + dx, y, TZ0 + dz]], 0.06, 0.025, 8, 6)));
+[[0, 1.9, 0, 0.62], [0.55, 1.8, 0.1, 0.48], [-0.48, 1.85, 0.15, 0.48], [0.1, 2.38, -0.05, 0.52], [0.32, 2.15, 0.45, 0.42], [-0.25, 2.3, -0.38, 0.42], [-0.1, 1.75, 0.5, 0.4], [0.5, 2.4, -0.25, 0.36]]
+  .forEach(([x, y, z, r], i) => put('leaf', T(sph(r, 18, 12), TX + x, y, TZ0 + z, 0, i, 0, [1, 0.84, 1])));
+for (let i = 0; i < 12; i++) { const a = i * 2.1, y = 1.65 + (i % 4) * 0.22, r = 0.7 + (i % 3) * 0.06, px = TX + Math.cos(a) * r, pz = TZ0 + Math.sin(a) * r;
+  put('apple', T(sph(0.07, 12, 9), px, y, pz, 0, 0, 0, [1, 0.9, 1])); put('braun', ttube([[px, y + 0.05, pz], [px + 0.01, y + 0.09, pz]], 0.006, 0.005, 2, 4)); put('leaf', T(leafG(0.06, 0.025, -0.1), px + 0.01, y + 0.08, pz, 1.0, a, 0)); }
+flushTo(ORG);
+
+// --- Gärtner: Strohhut (Gelb) mit rotem Band, Gesicht mit Augen, Nase und rosa Wangen, braunes Haar, rotes Hemd, grüne Latzhose, Gießkanne ---
+{ const g = ogrp(-0.95, 0, -0.42, 0.35);
+  [-1, 1].forEach((s) => { put('ink', T(sph(0.06), s * 0.065, 0.04, 0.025, 0, 0, 0, [1, 0.7, 1.5])); put('leaf', ttube([[s * 0.065, 0.06, 0], [s * 0.068, 0.25, 0.01], [s * 0.07, 0.44, 0]], 0.048, 0.056, 6, 9)); });
+  put('leaf', T(lathe([[0, 0], [0.13, 0], [0.155, 0.08], [0.145, 0.17], [0, 0.17]], 16), 0, 0.37, 0, 0, 0, 0, [1, 1, 0.78]));
+  put('apple', T(lathe([[0, 0], [0.13, 0], [0.145, 0.1], [0.15, 0.2], [0.12, 0.27], [0.05, 0.31], [0, 0.31]], 16), 0, 0.5, 0, 0, 0, 0, [1, 1, 0.74]));
+  put('leaf', T(sph(0.1, 14, 10), 0, 0.6, 0.075, 0, 0, 0, [0.95, 1.05, 0.3])); [-1, 1].forEach((s) => put('leaf', ttube([[s * 0.07, 0.66, 0.1], [s * 0.1, 0.78, 0.04], [s * 0.09, 0.79, -0.08], [s * 0.07, 0.6, -0.1]], 0.013, 0.013, 8, 4)));
+  put('gelb', T(sph(0.012, 8, 6), -0.07, 0.68, 0.11)); put('gelb', T(sph(0.012, 8, 6), 0.07, 0.68, 0.11));
+  put('apple', ttube([[-0.14, 0.76, 0], [-0.19, 0.62, 0.02], [-0.2, 0.48, 0.07]], 0.045, 0.036, 8, 7)); put('wall', T(sph(0.036), -0.2, 0.45, 0.08));
+  put('apple', ttube([[0.14, 0.76, 0], [0.2, 0.64, 0.1], [0.2, 0.6, 0.22]], 0.045, 0.036, 8, 7)); put('wall', T(sph(0.036), 0.2, 0.6, 0.25));
+  put('wall', ttube([[0, 0.78, 0], [0, 0.84, 0]], 0.045, 0.042, 2, 8)); put('wall', T(sph(0.112, 16, 12), 0, 0.92, 0.01, 0, 0, 0, [1, 1.08, 1]));
+  put('wall', T(sph(0.026), 0, 0.905, 0.12, 0, 0, 0, [1, 0.9, 1.2])); [-1, 1].forEach((s) => { put('wall', T(sph(0.025), s * 0.108, 0.91, 0, 0, 0, 0, [0.6, 1, 1])); put('ink', T(sph(0.013, 8, 6), s * 0.042, 0.94, 0.1)); put('lawn', T(sph(0.022, 10, 6), s * 0.065, 0.895, 0.085, 0, 0, 0, [1, 0.7, 0.5]));
+    put('braun', T(sph(0.05, 10, 8), s * 0.085, 0.95, -0.04, 0, 0, 0, [0.6, 1, 1])); }); put('braun', T(sph(0.112, 14, 10), 0, 0.96, -0.035, 0, 0, 0, [1.03, 0.8, 0.95]));
+  put('ink', ttube([[-0.03, 0.875, 0.105], [0, 0.868, 0.112], [0.03, 0.875, 0.105]], 0.005, 0.005, 4, 3));
+  put('gelb', T(lathe([[0, 0], [0.25, 0], [0.265, 0.018], [0.14, 0.032], [0.12, 0.12], [0.09, 0.15], [0, 0.155]], 22), 0, 0.985, -0.02, -0.25, 0, 0)); put('apple', T(new THREE.CylinderGeometry(0.128, 0.13, 0.032, 18, 1, true), 0, 1.035, -0.035, -0.25, 0, 0));
+  flushTo(g);
+  const c = new THREE.Group(); c.position.set(0.2, 0.47, 0.3); c.rotation.x = 0.55; g.add(c);
+  put('leaf', lathe([[0, 0], [0.072, 0], [0.078, 0.06], [0.074, 0.12], [0.05, 0.14], [0, 0.14]], 16)); put('leaf', ttube([[0, 0.03, 0.06], [0, 0.1, 0.17], [0, 0.13, 0.25]], 0.016, 0.01, 8, 6));
+  put('leaf', T(lathe([[0.008, 0], [0.03, 0.02], [0.03, 0.03], [0, 0.032]], 10), 0, 0.13, 0.26, 1.2, 0, 0)); put('leaf', T(new THREE.TorusGeometry(0.055, 0.009, 5, 12, Math.PI), 0, 0.12, -0.01, 0, Math.PI / 2, 0));
+  [0, 1, 2, 3].forEach((i) => put('wall', T(sph(0.01, 6, 4), (i % 2 - 0.5) * 0.02, 0.1 - i * 0.07, 0.3 + i * 0.015, 0, 0, 0, [1, 1.6, 1]))); flushTo(c, { noCast: false }); }
+// --- Hund: creme mit braunem Sattel und Schlappohren, rotes Halsband ---
+{ const g = ogrp(0.95, 0, -0.5, 0.5, 1.3);
+  put('wall', T(sph(0.1, 16, 10), 0, 0.24, 0, 0, 0, 0, [1.8, 1, 1])); put('braun', T(sph(0.1, 14, 10), -0.04, 0.265, 0, 0, 0, 0, [1.05, 0.78, 1.05])); put('wall', T(sph(0.08), 0.12, 0.25, 0));
+  [[0.11, 1], [0.11, -1], [-0.12, 1], [-0.12, -1]].forEach(([x, s]) => { put('wall', ttube([[x, 0.22, s * 0.055], [x + 0.01, 0.1, s * 0.058], [x, 0.025, s * 0.058]], 0.036, 0.027, 6, 7)); put('wall', T(sph(0.032, 10, 6), x + 0.015, 0.018, s * 0.058, 0, 0, 0, [1.4, 0.6, 1])); });
+  put('wall', T(sph(0.08, 16, 12), 0.22, 0.37, 0)); put('wall', T(sph(0.05, 12, 8), 0.3, 0.34, 0, 0, 0, 0, [1.4, 0.8, 0.9])); put('ink', T(sph(0.02, 10, 6), 0.37, 0.355, 0));
+  [-1, 1].forEach((s) => { put('ink', T(sph(0.012, 8, 6), 0.275, 0.395, s * 0.045)); put('braun', T(leafG(0.12, 0.05, 0.03, 0.3), 0.2, 0.43, s * 0.065, s * 2.5, 0, 0.2)); });
+  put('apple', T(new THREE.TorusGeometry(0.065, 0.013, 6, 16), 0.16, 0.31, 0, 0, Math.PI / 2, 0.5)); put('gelb', T(sph(0.016, 8, 6), 0.19, 0.25, 0));
+  put('wall', ttube([[-0.17, 0.28, 0], [-0.25, 0.36, 0], [-0.24, 0.47, 0]], 0.026, 0.01, 8, 6)); put('ink', T(sph(0.015, 8, 6), 0.305, 0.31, 0, 0, 0, 0, [1.4, 0.4, 1.6]));
+  flushTo(g); }
+// --- Katze: schwarz mit cremefarbener Schnauze und Brust, gelbe Augen; sitzt auf dem Fass ---
+{ const g = ogrp(SX - 1.35, 0.7, SZ + 0.55, -0.85, 1.5);
+  put('ink', T(lathe([[0, 0], [0.07, 0], [0.09, 0.05], [0.08, 0.12], [0.05, 0.17], [0, 0.19]], 16), 0, 0, 0, 0, 0, 0, [1, 1, 0.85])); put('wall', T(sph(0.04), 0.06, 0.1, 0, 0, 0, 0, [0.5, 1.2, 0.8]));
+  put('ink', T(sph(0.062, 16, 12), 0.02, 0.215, 0, 0, 0, 0, [1, 0.92, 1.05])); put('wall', T(sph(0.026, 10, 8), 0.075, 0.195, 0, 0, 0, 0, [0.8, 0.8, 1.2])); put('lawn', T(sph(0.009, 6, 4), 0.095, 0.205, 0));
+  [-1, 1].forEach((s) => { put('ink', T(new THREE.ConeGeometry(0.026, 0.06, 10), 0.015, 0.27, s * 0.033, s * 0.3, 0, 0)); put('lawn', T(new THREE.ConeGeometry(0.014, 0.035, 8), 0.025, 0.265, s * 0.033, s * 0.3, 0, 0));
+    put('gelb', T(sph(0.012, 8, 6), 0.068, 0.225, s * 0.024)); put('ink', T(sph(0.005, 6, 4), 0.078, 0.225, s * 0.024)); put('ink', T(sph(0.026, 10, 6), 0.06, 0.012, s * 0.03, 0, 0, 0, [1.3, 0.6, 1])); });
+  put('ink', ttube([[-0.07, 0.03, 0], [-0.1, -0.04, 0.05], [-0.11, -0.15, 0.07], [-0.07, -0.23, 0.11]], 0.017, 0.013, 12, 6)); flushTo(g); }
+// --- Igel: brauner Körper, Stacheln braun und schwarz mit hellen Spitzen, spitze helle Schnauze ---
+{ const g = ogrp(-1.25, 0, 2.3, 0.3, 1.7);
+  put('braun', T(sph(0.1, 16, 10), 0, 0.07, 0, 0, 0, 0, [1.35, 0.8, 1.05]));
+  for (let i = 0; i < 70; i++) { const u = rnd() * Math.PI * 2, v = 0.15 + rnd() * 1.25, d = [Math.cos(v) * -0.0 + Math.sin(v) * Math.cos(u) * 1, Math.cos(v), Math.sin(v) * Math.sin(u)]; if (d[0] > 0.6) continue;
+    const p = [d[0] * 0.125, 0.07 + d[1] * 0.075, d[2] * 0.1]; put(i % 3 ? 'braun' : 'ink', TQ(new THREE.ConeGeometry(0.013, 0.08, 5), p, [d[0] - 0.7, d[1] + 0.2, d[2]])); }
+  put('wall', T(new THREE.ConeGeometry(0.05, 0.12, 12), 0.15, 0.055, 0, 0, 0, -Math.PI / 2)); put('ink', T(sph(0.016, 8, 6), 0.21, 0.055, 0));
+  [-1, 1].forEach((s) => { put('ink', T(sph(0.01, 6, 4), 0.14, 0.08, s * 0.03)); put('braun', T(sph(0.014, 8, 5), 0.12, 0.1, s * 0.045)); put('wall', T(sph(0.016, 8, 5), 0.08, 0.01, s * 0.06)); put('wall', T(sph(0.016, 8, 5), -0.07, 0.01, s * 0.06)); });
+  flushTo(g); }
+// --- Schnecke: heller Körper mit Fühlern, braunes Spiralhaus mit gelbem Band ---
+{ const g = ogrp(0.25, 0, 1.15, 2.4, 2.0);
+  put('wall', ttube([[-0.08, 0.008, 0], [0, 0.012, 0], [0.08, 0.016, 0], [0.11, 0.045, 0]], 0.012, 0.02, 10, 7)); put('wall', T(sph(0.022, 10, 8), 0.11, 0.05, 0));
+  [-1, 1].forEach((s) => { put('wall', ttube([[0.12, 0.06, s * 0.01], [0.14, 0.1, s * 0.025]], 0.005, 0.004, 3, 4)); put('ink', T(sph(0.007, 6, 4), 0.14, 0.103, s * 0.025)); });
+  const sp = (off) => { const pts = []; for (let t = 0; t <= 14; t++) { const a = t / 14 * Math.PI * 3.2, r = 0.05 * Math.exp(-0.32 * a); pts.push([-0.005 + Math.cos(a) * r, 0.065 + Math.sin(a) * r, off + a * 0.004]); } return pts; };
+  put('braun', ttube(sp(0), 0.03, 0.006, 40, 9)); put('gelb', ttube(sp(0.022), 0.008, 0.003, 40, 5)); flushTo(g); }
+// --- Vögel ---
+const bird = (x, y, z, ry, s, f) => { const g = ogrp(x, y, z, ry, s); f(); flushTo(g); };
+bird(1.7, 0, 1.0, 0.72, 1.9, () => { put('ink', T(sph(0.055, 14, 10), 0, 0.075, 0, 0, 0, -0.2, [1.6, 1, 1])); put('ink', T(sph(0.036, 12, 9), 0.075, 0.055, 0)); put('gelb', T(new THREE.ConeGeometry(0.011, 0.045, 8), 0.115, 0.04, 0, 0, 0, -2.2));
+  [-1, 1].forEach((s) => { put('gelb', T(new THREE.TorusGeometry(0.009, 0.003, 4, 8), 0.088, 0.064, s * 0.031)); put('ink', T(leafG(0.07, 0.025, 0.02), 0, 0.09, s * 0.04, s * 1.4, 0, 2.0, [1, 1, 1])); put('braun', ttube([[0, 0.05, s * 0.018], [0.005, 0, s * 0.02]], 0.004, 0.003, 2, 3)); });
+  put('ink', T(leafG(0.08, 0.025, 0.02), -0.07, 0.1, 0, 0, 0, 1.2)); });
+bird(BX + BW / 2, 0.34, BZ - BD / 2 + 0.2, 0.7, 1.9, () => { put('braun', T(sph(0.05, 14, 10), -0.01, 0.06, 0, 0, 0, 0, [1.25, 1.05, 1])); put('apple', T(sph(0.04, 12, 9), 0.03, 0.06, 0, 0, 0, 0, [0.8, 1, 0.95])); put('wall', T(sph(0.03, 10, 8), 0.01, 0.03, 0));
+  put('braun', T(sph(0.034, 12, 9), 0.045, 0.1, 0)); put('apple', T(sph(0.026, 10, 8), 0.06, 0.093, 0)); put('ink', T(new THREE.ConeGeometry(0.007, 0.024, 6), 0.085, 0.1, 0, 0, 0, -1.57));
+  [-1, 1].forEach((s) => { put('ink', T(sph(0.006, 6, 4), 0.07, 0.108, s * 0.022)); put('braun', ttube([[0, 0.02, s * 0.015], [0.005, -0.01, s * 0.017]], 0.004, 0.003, 2, 3)); }); put('braun', T(leafG(0.06, 0.022, 0.01), -0.06, 0.07, 0, 0, 0, 1.3)); });
+bird(SX + 0.5, 1.85, SZ, 0.6, 1.9, () => { put('leaf', T(sph(0.042, 14, 10), -0.01, 0.05, 0, 0, 0, 0, [1.3, 1, 1])); put('gelb', T(sph(0.034, 12, 9), 0.02, 0.045, 0)); put('ink', T(sph(0.011, 8, 6), 0.045, 0.045, 0, 0, 0, 0, [0.8, 3, 1]));
+  put('ink', T(sph(0.03, 12, 9), 0.04, 0.09, 0)); [-1, 1].forEach((s) => { put('wall', T(sph(0.014, 8, 6), 0.052, 0.085, s * 0.02)); put('ink', T(leafG(0.06, 0.02, 0.01), -0.01, 0.065, s * 0.035, s * 1.4, 0, 1.9)); put('wall', T(sph(0.006, 6, 4), -0.005, 0.07, s * 0.042)); });
+  put('ink', T(new THREE.ConeGeometry(0.006, 0.02, 6), 0.075, 0.09, 0, 0, 0, -1.57)); put('ink', T(leafG(0.06, 0.016, 0.01), -0.06, 0.06, 0, 0, 0, 1.4)); });
+// --- Fliegende: Honigbiene, Erdhummel, Zitronenfalter, Kohlweißling ---
+const oflyer = (x, y, z, f) => { const g = ogrp(x, y, z, 0, 2.2); f(); flushTo(g, { noCast: false }); FLYO.push([g, x, y, z, FLYO.length]); };
+const wings = (k, len, wid, sp) => [-1, 1].forEach((s) => put(k, T(leafG(len, wid, 0.01), 0, 0.02, s * 0.005, s * -1.2, 0, sp || 0.2)));
+[[-2.5, 0.75, 2.0], [-2.2, 0.85, 2.4]].forEach(([x, y, z]) => oflyer(x, y, z, () => { put('gelb', T(sph(0.028, 12, 8), 0, 0, 0, 0, 0, 0, [1.5, 1, 1])); [-0.005, -0.022].forEach((dx) => put('ink', T(new THREE.TorusGeometry(0.026, 0.007, 5, 14), dx, 0, 0, 0, Math.PI / 2, 0, [1, 1, 1])));
+  put('ink', T(sph(0.017, 10, 8), 0.042, 0.003, 0)); wings('wall', 0.05, 0.022); }));
+oflyer(-1.95, 0.7, 2.1, () => { put('ink', T(sph(0.04, 14, 10), 0, 0, 0, 0, 0, 0, [1.3, 1.1, 1.1])); put('gelb', T(new THREE.TorusGeometry(0.041, 0.014, 6, 16), 0.018, 0, 0, 0, Math.PI / 2, 0)); put('wall', T(sph(0.024, 10, 8), -0.048, 0, 0)); put('ink', T(sph(0.02, 10, 8), 0.05, 0, 0)); wings('wall', 0.055, 0.025); });
+oflyer(-1.2, 0.85, 0.3, () => { put('ink', ttube([[-0.03, 0, 0], [0.03, 0, 0]], 0.006, 0.005, 2, 5)); [-1, 1].forEach((s) => { put('gelb', T(leafG(0.075, 0.05, 0.01, 0.1), 0.005, 0, 0, s * -1.4, 0, -0.5)); put('gelb', T(leafG(0.055, 0.04, 0.01, 0.1), -0.005, 0, 0, s * -1.5, 0, -2.2)); }); });
+oflyer(0.9, 0.7, 0.4, () => { put('ink', ttube([[-0.03, 0, 0], [0.03, 0, 0]], 0.006, 0.005, 2, 5)); [-1, 1].forEach((s) => { put('wall', T(leafG(0.07, 0.05, 0.01, 0.1), 0.005, 0, 0, s * -1.3, 0, -0.6)); put('wall', T(leafG(0.05, 0.04, 0.01, 0.1), -0.005, 0, 0, s * -1.45, 0, -2.2));
+  put('ink', T(sph(0.012, 8, 5), 0.04, 0.005, s * 0.065, 0, 0, 0, [1, 0.3, 1])); }); });
+// --- Hase: braun, heller Bauch und Blume, lange Ohren innen rosa ---
+{ const g = ogrp(2.5, 0, 1.9, 1.2, 1.6);
+  put('braun', T(sph(0.09, 16, 12), 0, 0.09, 0, 0, 0, 0.25, [1.3, 1, 0.95])); [-1, 1].forEach((s) => put('braun', T(sph(0.065, 12, 9), -0.04, 0.065, s * 0.045, 0, 0, 0, [1.3, 1, 0.8])));
+  put('wall', T(sph(0.06, 12, 9), 0.06, 0.085, 0, 0, 0, 0, [0.7, 1.1, 0.8])); put('braun', T(sph(0.056, 16, 12), 0.1, 0.18, 0, 0, 0, 0, [1.15, 1, 0.95])); put('wall', T(sph(0.026, 10, 8), 0.155, 0.165, 0)); put('lawn', T(sph(0.01, 6, 4), 0.175, 0.175, 0));
+  [-1, 1].forEach((s) => { put('ink', T(sph(0.012, 8, 6), 0.135, 0.2, s * 0.037)); put('braun', T(leafG(0.16, 0.035, -0.06, 0.4), 0.08, 0.22, s * 0.025, s * 0.2, 0, 0.35)); put('lawn', T(leafG(0.12, 0.02, -0.06, 0.4), 0.082, 0.235, s * 0.03, s * 0.2, 0, 0.35));
+    put('braun', T(sph(0.022, 8, 6), 0.11, 0.015, s * 0.03, 0, 0, 0, [1.5, 0.6, 1])); put('braun', T(sph(0.03, 8, 6), -0.03, 0.015, s * 0.06, 0, 0, 0, [2, 0.5, 1])); });
+  put('wall', T(sph(0.032, 10, 8), -0.12, 0.09, 0)); flushTo(g); }
+// --- Fuchs: rot mit heller Brust, Schnauze und Schwanzspitze, schwarze Läufe und Ohrspitzen ---
+{ const g = ogrp(2.7, 0, 0.1, 3.86, 1.4);
+  put('apple', T(sph(0.1, 18, 12), 0, 0.25, 0, 0, 0, 0, [1.9, 0.85, 0.85])); put('wall', T(sph(0.065, 12, 9), 0.15, 0.22, 0, 0, 0, 0, [1, 1.1, 0.9]));
+  [[0.12, 1, 0.03], [0.12, -1, -0.03], [-0.13, 1, -0.03], [-0.13, -1, 0.03]].forEach(([x, s, st]) => put('ink', ttube([[x, 0.22, s * 0.045], [x + st, 0.1, s * 0.048], [x + st * 2, 0.01, s * 0.048]], 0.03, 0.02, 6, 7)));
+  put('apple', T(sph(0.07, 16, 12), 0.25, 0.34, 0)); put('apple', T(new THREE.ConeGeometry(0.042, 0.13, 12), 0.34, 0.32, 0, 0, 0, -Math.PI / 2)); put('wall', T(new THREE.ConeGeometry(0.03, 0.1, 10), 0.33, 0.305, 0, 0, 0, -Math.PI / 2, [1, 1, 1.1]));
+  put('ink', T(sph(0.016, 8, 6), 0.405, 0.32, 0)); [-1, 1].forEach((s) => { put('ink', T(sph(0.01, 6, 4), 0.29, 0.365, s * 0.035)); put('wall', T(sph(0.03, 8, 6), 0.27, 0.31, s * 0.045, 0, 0, 0, [1, 0.8, 0.6]));
+    put('apple', T(new THREE.ConeGeometry(0.032, 0.085, 10), 0.22, 0.43, s * 0.04, s * 0.2, 0, 0)); put('ink', T(new THREE.ConeGeometry(0.014, 0.03, 8), 0.22, 0.47, s * 0.046, s * 0.2, 0, 0)); });
+  put('apple', T(lathe([[0, 0], [0.04, 0.03], [0.065, 0.12], [0.055, 0.22], [0, 0.28]], 14), -0.18, 0.26, 0, 0, 0, 1.9)); put('wall', T(sph(0.04, 10, 8), -0.43, 0.175, 0, 0, 0, 1.9, [1, 1.4, 1])); flushTo(g); }
 // Lichter
 const glowT = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.25, 'rgba(255,240,180,.6)'); r.addColorStop(1, 'rgba(255,220,140,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
 const spr = (col, s) => { const o = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowT, color: col, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false })); o.scale.setScalar(s); return o; };
@@ -306,7 +450,7 @@ const mix = (a, b, t) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), t).ge
 const roles = (p) => Object.assign({ lawn: p.lawn, grass: mix(p.lawn, p.leaf, 0.4), soilSide: p.side, soilDeep: mix(p.side, p.ink, 0.45), stone: p.stone, bedSoil: p.soil,
   wood: p.wood, woodDark: mix(p.wood, p.ink, 0.5), lettuce: p.leafL, lettuceIn: mix(p.leafL, '#ffffff', 0.35), leaf: p.leaf, leafLight: p.leafL, tomato: p.acc,
   carrotLeaf: mix(p.leaf, p.leafL, 0.5), carrot: p.acc2, trunk: p.trunk, apple: p.acc, wall: p.wall, door: mix(p.wood, p.ink, 0.35), roof: p.roof,
-  barrel: mix(p.roof, p.ink, 0.25), fence: p.wood, stem: p.leaf, poppy: p.acc, ink: p.ink, fig: p.fig || p.acc2, figHead: p.skin || '#e8c4a0', win: p.win || mix(p.roof, p.ink, 0.4) }, p.o || {});
+  barrel: mix(p.roof, p.ink, 0.25), gelb: p.gelb || p.acc2, braun: p.braun || p.trunk, fence: p.wood, stem: p.leaf, poppy: p.acc, ink: p.ink, fig: p.fig || p.acc2, figHead: p.skin || '#e8c4a0', win: p.win || mix(p.roof, p.ink, 0.4) }, p.o || {});
 const PAPER = (c) => `radial-gradient(ellipse at 50% 46%, ${c[0]} 0%, ${c[1]} 62%, ${c[2]} 100%)`;
 const SVG = (s) => `url("data:image/svg+xml;utf8,${encodeURIComponent(s)}")`;
 const STARS = [[12, 18], [28, 9], [44, 22], [63, 12], [81, 20], [90, 8], [20, 36], [72, 33], [55, 4], [6, 50], [94, 44], [36, 44]].map(([x, y]) => `radial-gradient(circle at ${x}% ${y}%, #f2e2c0 0 3px, transparent 4px)`).join(',');
@@ -357,10 +501,13 @@ const V = [
   { name: '12 Papierschnitt, leicht schattiert', ref: '02 Möllard', tz: 'Sonnenstand', bg: PAPERBG, paper: 0.5, mode: 4, faceLo: 0.82, faceSteps: 3, self: 0, shade: [0.64, 0.56, 0.7], shadow: 'soft', grain: 0.035, sun: ['#ffffff', 1, 160, 26], hemi: ['#ffffff', '#ffffff', 0.4], p: PP },
   { name: '13 Papierschnitt, Schatten als sechste Farbe', ref: '02 Möllard', tz: 'Sonnenstand', bg: PAPERBG, paper: 0.5, mode: 4, faceLo: 1, self: 1, sink: ['#4a2f52', 0.55], shadow: 'hard', grain: 0.035, sun: ['#ffffff', 1, 160, 26], hemi: ['#ffffff', '#ffffff', 0.4], p: PP }
 ];
-V.push(Object.assign({}, V[11], { name: '14 Papierschnitt, etwas detaillierter', detail: 1 }), Object.assign({}, V[11], { name: '15 Papierschnitt, viel detaillierter', detail: 2 }), Object.assign({}, V[11], { name: '16 Gärtner und Tiere', figs: 1 }));
+V.push(Object.assign({}, V[11], { name: '14 Papierschnitt, etwas detaillierter', detail: 1 }), Object.assign({}, V[11], { name: '15 Papierschnitt, viel detaillierter', detail: 2 }), Object.assign({}, V[11], { name: '16 Gärtner und Tiere', figs: 1 }),
+  Object.assign({}, V[11], { name: '17 Papierschnitt organisch, sieben Farben', org: 1, p: Object.assign({}, PP, { gelb: '#e8ad2e', braun: '#8c5530' }) }));
 const apply = () => {
   scene.traverse((o) => { if (o.isMesh && o.userData.lvl) o.visible = (V[VI].detail || 0) >= o.userData.lvl; });
-  FIGS.forEach((g) => g.visible = !!V[VI].figs); BASEFIG.forEach((m) => m.visible = !V[VI].figs); document.getElementById('nah').style.display = V[VI].figs ? '' : 'none'; if (!V[VI].figs) FOC = 0;
+  const vo = V[VI], og = !!vo.org; FIGS.forEach((g) => g.visible = !!vo.figs); ORG.visible = og; BASEFIG.forEach((m) => m.visible = !vo.figs && !og);
+  scene.children.forEach((o) => { if (o.isMesh && !o.userData.lvl && (o.userData.cat === 'plant' || o.userData.cat === 'tree')) o.visible = !og; });
+  document.getElementById('nah').style.display = vo.figs || og ? '' : 'none'; if (!vo.figs && !og) FOC = 0;
   const v = V[VI], P = roles(v.p);
   document.getElementById('bg').style.background = v.bg;
   document.getElementById('paper').style.opacity = v.paper;
@@ -391,7 +538,7 @@ document.querySelectorAll('#ui [data-s]').forEach((b) => b.onclick = () => { SUN
 document.querySelectorAll('#ui [data-v]').forEach((b) => b.onclick = () => { VI = +b.dataset.v; apply(); });
 document.getElementById('rot').onclick = () => { ROT = !ROT; apply(); };
 // Nahansicht für 16: Gesamt → Gärtner und Beet → Schuppen → Wiese → Baum und Zaun
-const FOCI = [null, [-0.5, 0.45, 1.0, 2.6], [0.6, 0.6, -1.0, 2.4], [1.3, 0.2, 1.3, 2.8], [-1.8, 0.4, 1.7, 2.6]]; let FOC = +HQ.get('f') || +Q.get('f') || 0;
+const FOCI = [null, [-1.0, 0.5, 0.4, 2.5], [0.6, 0.6, -1.0, 2.4], [1.3, 0.2, 1.3, 2.8], [-1.8, 0.4, 1.7, 2.6]]; let FOC = +HQ.get('f') || +Q.get('f') || 0;
 document.getElementById('nah').onclick = () => { FOC = (FOC + 1) % FOCI.length; };
 let az = 0.72;
 const resize = () => { const w = innerWidth, h = innerHeight, asp = w / h, hh = Math.max(3.5, 4.2 / asp); R.setSize(w, h); cam.left = -hh * asp; cam.right = hh * asp; cam.top = hh; cam.bottom = -hh; cam.updateProjectionMatrix(); };
@@ -418,6 +565,7 @@ let fr = 0, ft = performance.now(), last = performance.now();
 const loop = (now) => { const dt = Math.min(0.05, (now - last) / 1000); last = now; if (ROT) az += dt * 0.12;
   const el = 0.6, d = 20, fc = FOCI[FOC] || [0, 0.6, 0, 1]; cam.position.set(fc[0] + Math.sin(az) * Math.cos(el) * d, Math.sin(el) * d + fc[1], fc[2] + Math.cos(az) * Math.cos(el) * d); cam.lookAt(fc[0], fc[1], fc[2]);
   if (cam.zoom !== fc[3]) { cam.zoom = fc[3]; cam.updateProjectionMatrix(); }
+  if (V[VI].org) FLYO.forEach(([g, x, y, z, i]) => { const u = now / 1000 * (1.1 + i * 0.2) + i * 2; g.position.set(x + Math.sin(u) * 0.25, y + Math.sin(u * 2.3) * 0.06, z + Math.cos(u * 0.8) * 0.2); g.rotation.y = -u * 0.8 + Math.PI / 2; });
   if (V[VI].figs) FLY.forEach(([g, x, y, z, i]) => { const u = now / 1000 * (1.3 + i * 0.2) + i * 2; g.position.set(x + Math.sin(u) * 0.25, y + Math.sin(u * 2.3) * 0.06, z + Math.cos(u * 0.8) * 0.2); g.rotation.y = -u * 0.8 + Math.PI / 2; });
   if (flies.visible) flies.children.forEach((s, i) => { const u = now / 1000 * (0.6 + (i % 5) * 0.1) + i; s.position.set(s.userData.p.x + Math.sin(u) * 0.12, s.userData.p.y + Math.sin(u * 1.3) * 0.08, s.userData.p.z + Math.cos(u) * 0.12); s.material.opacity = 0.55 + 0.45 * Math.sin(u * 2.1); });
   R.render(scene, cam); if (!document.body.classList.contains("still")) drawHud();
