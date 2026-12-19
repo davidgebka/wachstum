@@ -170,12 +170,24 @@ Tiere werden nicht mehr als Gliederpuppen gebaut. Ein extern erzeugtes Posenblat
 **Pipeline** (`tests/stil/tier-daumenkino.py`, Einstellungen in `tests/stil/dackel-daumenkino.json`):
 1. Hintergrund abschneiden, Figuren als Zusammenhangskomponenten finden (kleine Aufweitung, damit Teile einer Figur zusammenbleiben). Kleine und graue Teile fallen weg, so auch die Bewegungsstriche am Schwanz im Bild „wedeln“.
 2. Nach Zeilen, dann von links nach rechts ordnen. Die Anzahl wird gegen die Konfiguration geprüft (Abbruch bei Abweichung).
-3. Jedes Bild auf die Farbrollen runden (nächste Rolle, Mehrheitsfilter, Kantenring übernimmt die Innenrolle, kleine Inseln werden zugeschlagen).
+3. Jedes Bild ausschneiden, 4-fach hochrechnen (Lanczos) und im Lab-Raum auf die Farbrollen runden. Danach Mehrheitsfilter, der Kantenring übernimmt die Innenrolle, kleine Inseln werden zugeschlagen. Von genau einer anderen Rolle umschlossene Inseln bleiben (Augenlichter, Marke). Blasse Flächen (Creme) zählen nur mit, wenn sie am Figurenkern hängen. Dünne Bewegungsstriche fallen über ein Öffnen der Fläche weg.
 4. vtracer (cutout, spline, 2-fach hochgerechnet) macht daraus Flächen. Die Pfade sind überlappungsfrei, Löcher sind eigene Teilpfade.
 5. Ausgabe: `const TIER_DACKEL = { scale, frames: { name: { w, h, ax, q, paths: [[Rolle, d], ...] } } }`. Alle Bilder haben denselben Maßstab. y=0 ist der unterste Pixel (Boden), `ax` der Schwerpunkt-x der Fläche (stabil beim Gehen), `q` der Ausschnitt im Blatt (für Vergleichsbilder).
 6. Mit `--seite docs/stil/c1-varianten/varianten.html` ersetzt das Skript den Block zwischen `// TIER_DACKEL anfang` und `// TIER_DACKEL ende`.
 
-Rollen des Dackels: B Fell, Bd dunkles Fell (Ohr, ferne Beine), C Creme, K Schwarz, P Rosa, R Halsband, Y Marke, Sd Schnauze und Pfoten.
+Rollen des Dackels: B Fell, Bd dunkles Fell (Ohr, ferne Beine), **Bh helles Fell** (Schnauze, Pfoten; eigene Rolle, #d39760 als Median der Pixel im Blatt gemessen, in der Palette der JSON-Datei mit dem Zusatz `"messen"`), C Creme, K Schwarz, P Rosa, R Halsband, Y Marke. Ein anderes Tier bringt seine Fellrollen auf dieselbe Weise mit. Die Seite nimmt unbekannte Rollen aus `TIER_*.rollen` auf; `Bh` steht zusätzlich in `SC` (Stufen `d`/`l` entstehen automatisch).
+
+**Prüfung beim Skriptlauf:** Das Vektorbild wird mit cairosvg zurückgerechnet und gegen die rohe Lab-Zuordnung des Originals verglichen (Innenfläche, 2 Blatt-Pixel vom Rand entfernt). Ergebnis Dackel, alle 15 Bilder:
+
+| Größe | Wert |
+|---|---|
+| Pixel-Übereinstimmung | Mittel 96,1 %, Minimum 95,4 % |
+| Anteil Creme C (Original / Vektor) | z. B. 6,0 / 5,7 %, 7,3 / 7,0 %, größte relative Abweichung 13 % |
+| Anteil helles Fell Bh | z. B. 9,5 / 8,6 %, 11,8 / 10,9 %, größte relative Abweichung 12 % |
+| Anteil B / Bd | 59,9–72,4 % / 9,1–15,9 %, Abweichung unter 1 Punkt |
+| Block | 210 KB, 18–28 Pfade je Bild |
+
+**Zur Anzeige:** vtracer legt die Flächen übereinander (große zuerst). Die Seite baut deshalb ein Netz je Pfad mit wachsendem z (0,0002 je Pfad). Gleichfarbige Netze zusammenzufassen vermischt die Reihenfolge. Das Blatt wird auf weißem Grund gerendert: Creme hat dieselbe Farbe wie der Seitenhintergrund und wäre sonst unsichtbar. Der Geisterschwanz im Bild „wedeln“ bleibt als blasser Schwanz stehen, die dünnen Striche daneben fallen weg.
 
 **Seite** (`VDOG` in `varianten.html`): jedes Bild wird einmal zu einer Gruppe aus Netzen (eins je Rolle, Umwandlung wie in 24 über `VPUP.H`), nur das aktuelle ist sichtbar. Billboard zur Kamera, gespiegelt bei Gehen nach links. Schatten über Kopien mit unsichtbarem Material, zur Sonne gedreht. Maßstab: Schulterhöhe etwa 0,22, Länge etwa 0,6 (Gärtnerin 1,0). Ablauf in 24 s: gehen (8 Bilder/s, an die Strecke gekoppelt), traben, schnuppern, sitzen, wedeln (wechselt mit einem Standbild), einmal bellen (kleiner Hüpfer), hinlegen, schlafen, betteln, zurückgehen. Nur Verformung: Atmen (scale.y ±1,5 %) in Ruhe, Wippen (6 mm) beim Gehen. Die Gärtnerin aus 24 läuft in derselben Szene. `window.__T25` friert die Zeit ein, `window.__dackel(name)` liefert ein Bild als PNG.
 
@@ -183,4 +195,4 @@ Rollen des Dackels: B Fell, Bd dunkles Fell (Ohr, ferne Beine), C Creme, K Schwa
 
 **Weiteres Tier hinzufügen:** ein Prompt für das Posenblatt (Seitenansicht, gleiche Größe, weißer Grund, Bewegungsstriche egal), eine JSON-Datei nach dem Muster von `dackel-daumenkino.json` (Bildname je Pose in Lesereihenfolge, Zeilenzahlen, Palette aus den Rollen), ein Skriptlauf. Danach nur noch den Ablauf (Bildfolge) schreiben.
 
-Größe: 15 Bilder, rund 215 KB Pfade (Seite von 503 auf 735 KB). Offen: Die Pfade könnten mit Rollen-Zusammenfassung über Bilder hinweg kleiner werden. Die Creme des Bauchs wirkt dünner als im Original, weil das Original dort Mischtöne zwischen Creme und Tan hat.
+Offen: Die Pfade könnten mit Rollen-Zusammenfassung über Bilder hinweg kleiner werden. Die Creme des Bauchs wirkt dünner als im Original, weil das Original dort Mischtöne zwischen Creme und Tan hat.
