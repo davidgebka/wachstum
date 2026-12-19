@@ -26,3 +26,21 @@ Live: `varianten.html?v=1..10` öffnen, oben umschalten, „Drehen“, rechts ob
 Erde gegen Rasen ist im Bild gemessen, ohne Pflanzen. Heute im Spiel: 1,1 bis 2,1. Unter 3 liegen nur die dunklen Stimmungen 2, 6 und 7; dort hilft die helle Beeteinfassung.
 
 **Renderzeit** (SwiftShader, Desktop, siehe `messung.json`): Varianten ohne Schatten (1, 6) brauchen etwa 19 ms, mit Schatten 49–70 ms. Die Schatten sind der größte Kostenblock. Das stützt den Vorschlag, die Schattenkarte nur bei Änderungen neu zu berechnen (`docs/stil/README.md`, Engine). Linien kosten Zeichenaufrufe (139 → bis 202), aber wenig Zeit.
+
+## Papierschnitt mit Sonne (11–13)
+David mag Variante 1 (Papierschnitt), weil sie so reduziert ist. Schatten sind aber wichtig, auch für die Spielmechanik (echte Sonnenstände). Deshalb drei Varianten auf einer **strengen Palette aus genau fünf Farben**: Altrosa `#d98d96`, Creme `#f2e4c2`, Grün `#2e6b22`, Zinnober `#e3261c`, Schwarz `#1c1716`. Variante 1 hatte noch 13 Farbwerte (4 Cremes, 2 Rosa, 4 Grüns, ein zufälliges Grau-Braun).
+
+Neuer Lichtmodus 4: Der Flächenton kommt aus der Sonnenrichtung (Normale gegen Sonne, wahlweise in Stufen), der Schlagschatten aus der Schattenkarte als eigener Ton. Beides ist getrennt steuerbar. Drei Sonnenstände zur Anschauung (`?sun=9|13|17`), im Spiel kämen sie aus Datum und Ort.
+
+| Nr. | Variante | Schatten | sichtbare Töne | Erde/Rasen 9 / 13 / 17 Uhr |
+|---|---|---|---|---|
+| 11 | flache Schlagschatten | harte Kante, je Farbe ein Schattenton; Flächen, die von der Sonne weg zeigen, liegen im selben Ton | 5 + 5 | 6,9 / 6,9 / 5,1 |
+| 12 | leicht schattiert | Flächen in 3 sanften Stufen nach Sonnenrichtung, weicher, heller Schatten | 5 Farben in Stufen | 5,6 / 6,9 / 4,7 |
+| 13 | Schatten als sechste Farbe | ein Pflaumenton `#4a2f52` legt sich zu 55 % über alles im Schatten (wie eine sechste Druckfarbe) | 5 + 1 | 6,9 / 6,9 / 4,4 |
+
+Bogen: `blatt-papierschnitt.jpg` (Farbfelder, je drei Sonnenstände, Handy). Bilder neu (aus `tests/`): `node stil/c1-papier-bilder.js`. Messung: `messung-papier.json`.
+
+Beobachtungen:
+- Die Beete bleiben in allen Sonnenständen lesbar (mindestens 4,4:1). Schwarze Erde liegt auch im Schatten klar gegen Rosa.
+- In 11 und 13 wirken facettierte Pflanzen und Kronen unruhig, weil einzelne Facetten in den Schatten kippen. Abhilfe im echten Umbau: Pflanzen aus wenigen großen Flächen oder mit gemittelten Normalen nur für den Flächenton.
+- Harte Schatten brauchen eine feine Schattenkarte (2048). Im Spiel nur bei Änderungen neu berechnen, dann kostet das fast nichts.

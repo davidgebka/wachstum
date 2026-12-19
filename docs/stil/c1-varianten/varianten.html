@@ -32,7 +32,8 @@ canvas{position:fixed;inset:0;display:block}
 <script>
 {
 const Q = new URLSearchParams(location.search);
-let VI = Math.max(1, Math.min(10, +Q.get('v') || 1)) - 1, ROT = !Q.has('still');
+let SUNH = +Q.get('sun') || 9;
+let VI = Math.max(1, Math.min(13, +Q.get('v') || 1)) - 1, ROT = !Q.has('still');
 if (Q.has('still')) document.body.classList.add('still');
 const R = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, alpha: true });
 R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.shadowMap.enabled = true;
@@ -47,8 +48,8 @@ const G = { uMode: { value: 0 }, uBands: { value: 3 }, uLmax: { value: 1.4 }, uD
   uLit: { value: V3([1, 1, 1]) }, uShadeC: { value: V3([0.5, 0.5, 0.6]) }, uTint: { value: V3([0.8, 0.76, 0.95]) },
   uGrain: { value: 0.04 }, uWood: { value: 0 }, uGran: { value: 0 }, uSat: { value: 1 }, uPost: { value: 0 },
   uBoka: { value: 0 }, uBokaLo: { value: V3([1, 1, 1]) }, uBokaHi: { value: V3([1, 1, 1]) },
-  uMono: { value: 0 }, uInk: { value: new THREE.Color() }, uPaperC: { value: new THREE.Color('#f3ead6') }, uTh: { value: 0.02 } };
-const HEAD = 'uniform float uMode,uBands,uLmax,uDot,uFlatMix,uGrain,uWood,uGran,uSat,uPost,uBoka,uMono,uPat,uPatS,uKeep,uBasic;\nuniform vec3 uLit,uShadeC,uTint,uBokaLo,uBokaHi,uPatC,uInk,uPaperC;\nvarying vec3 vLP; varying vec3 vWP;\nfloat h12(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}\nconst vec3 LW=vec3(.299,.587,.114);\n';
+  uMono: { value: 0 }, uInk: { value: new THREE.Color() }, uSunDir: { value: new THREE.Vector3(0, 1, 0) }, uSInk: { value: new THREE.Color() }, uFaceLo: { value: 1 }, uFaceSteps: { value: 0 }, uSelf: { value: 0 }, uInkAmt: { value: 0 }, uPaperC: { value: new THREE.Color('#f3ead6') }, uTh: { value: 0.02 } };
+const HEAD = 'uniform float uMode,uBands,uLmax,uDot,uFlatMix,uGrain,uWood,uGran,uSat,uPost,uBoka,uMono,uPat,uPatS,uKeep,uBasic;\nuniform vec3 uLit,uShadeC,uTint,uBokaLo,uBokaHi,uPatC,uInk,uPaperC,uSunDir,uSInk; uniform float uFaceLo,uFaceSteps,uSelf,uInkAmt;\nvarying vec3 vLP; varying vec3 vWP; varying vec3 vNW;\nfloat h12(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}\nconst vec3 LW=vec3(.299,.587,.114);\n';
 const PATC = `#include <color_fragment>
 if (uPat > .5) { vec3 p = vLP * uPatS; float m = 0.;
   if (uPat < 1.5) m = step(.5, fract(p.x)); else if (uPat < 2.5) m = step(.5, fract(p.y)); else if (uPat < 3.5) m = step(length(fract(p) - .5), .22);
@@ -58,7 +59,16 @@ if (uPat > .5) { vec3 p = vLP * uPatS; float m = 0.;
 const POST = `vec3 c = gl_FragColor.rgb, dc = diffuseColor.rgb; vec2 q = gl_FragCoord.xy;
 float ld = max(dot(dc, LW), .02), lc = dot(c, LW), lf = clamp(lc / ld / uLmax, 0., 1.3);
 if (uBasic < .5) {
-  if (uMode > 2.5) { vec2 g = mat2(.707, -.707, .707, .707) * q / uDot; float s = 1. - clamp(lf * 1.15, 0., 1.);
+  if (uMode > 3.5) { // Papierschnitt mit Sonne: Flächenton nach Sonnenrichtung in Stufen, Schlagschatten aus der Schattenkarte als eigener Ton
+    float face = clamp(dot(normalize(vNW), uSunDir), 0., 1.), fq = uFaceSteps > .5 ? floor(face * uFaceSteps + .5) / uFaceSteps : face;
+    float sm = 1.;
+    #if defined(WL_LAMBERT) && defined(USE_SHADOWMAP)
+    sm = getShadowMask();
+    #endif
+    if (uSelf > .5) sm = min(sm, step(.08, face));
+    vec3 sc = uInkAmt > 0. ? mix(dc, uSInk, uInkAmt) : dc * uShadeC;
+    c = mix(sc, dc * uLit, sm) * mix(uFaceLo, 1., fq); }
+  else if (uMode > 2.5) { vec2 g = mat2(.707, -.707, .707, .707) * q / uDot; float s = 1. - clamp(lf * 1.15, 0., 1.);
     c = mix(dc * uLit, dc * uShadeC, step(length(fract(g) - .5), sqrt(s) * .64)); }
   else if (uMode > 1.5) { float k = clamp(floor(lf * uBands + .35) / uBands, 0., 1.); c = dc * mix(uShadeC, uLit, k); }
   else if (uMode > .5) c = dc * mix(vec3(1.), mix(uShadeC, uLit, clamp(lf, 0., 1.)), uFlatMix);
@@ -73,8 +83,8 @@ gl_FragColor.rgb = c;
 #include <fog_fragment>`;
 const patch = (m, basic) => { m.userData.u = { uPat: { value: 0 }, uPatS: { value: 4 }, uPatC: { value: new THREE.Color() }, uKeep: { value: 0 }, uBasic: { value: basic ? 1 : 0 } };
   m.onBeforeCompile = (s) => { Object.assign(s.uniforms, G, m.userData.u);
-    s.vertexShader = 'varying vec3 vLP; varying vec3 vWP;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvLP = position; vWP = (modelMatrix * vec4(position, 1.)).xyz;');
-    s.fragmentShader = HEAD + s.fragmentShader.replace('#include <color_fragment>', PATC).replace('#include <fog_fragment>', POST); }; return m; };
+    s.vertexShader = 'varying vec3 vLP; varying vec3 vWP; varying vec3 vNW;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvLP = position; vWP = (modelMatrix * vec4(position, 1.)).xyz; vNW = normalize(mat3(modelMatrix) * normal);');
+    s.fragmentShader = (basic ? '' : '#define WL_LAMBERT\n') + HEAD + s.fragmentShader.replace('#include <color_fragment>', PATC).replace('#include <fog_fragment>', POST); }; return m; };
 const MAT = {}, mat = (k) => MAT[k] || (MAT[k] = patch(k === 'win' ? new THREE.MeshBasicMaterial() : new THREE.MeshLambertMaterial(), k === 'win'));
 // Kantenlinien: Kopie mit gemittelten Normalen, nach außen geschoben, Rückseite in Linienfarbe
 const hullM = new THREE.MeshBasicMaterial({ color: 0x2a1e1e, side: THREE.BackSide });
@@ -154,6 +164,13 @@ const HILLS = (a, b, c) => SVG(`<svg xmlns='http://www.w3.org/2000/svg' viewBox=
 const CLOUDS = SVG("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'><path d='M10 40 Q60 30 140 38 T260 34 Q200 46 120 48 T10 40Z' fill='#f2a6bc' opacity='.85'/><path d='M180 70 Q250 58 380 66 Q300 78 220 78Z' fill='#f6b8c4' opacity='.8'/><path d='M0 92 Q90 82 200 90 Q120 100 0 100Z' fill='#e890b0' opacity='.65'/></svg>") + ' top/100% 70% no-repeat';
 const WASH = 'radial-gradient(ellipse at 22% 24%, #cfe0ea88 0 18%, transparent 40%), radial-gradient(ellipse at 80% 70%, #f2c8b888 0 16%, transparent 38%), radial-gradient(ellipse at 70% 18%, #e8e0b866 0 12%, transparent 30%)';
 const CEDARS = SVG("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none'><path d='M0 300 V60 Q20 20 40 70 Q55 10 75 80 V300Z M325 300 V80 Q345 0 365 60 Q385 20 400 70 V300Z' fill='#163a26'/><path d='M60 300 V120 Q80 70 95 130 V300Z M290 300 V110 Q310 60 330 120 V300Z' fill='#23502f'/></svg>") + ' bottom/100% 100% no-repeat';
+// Strenge Papierschnitt-Palette: genau fünf Farben
+const P5 = { rosa: '#d98d96', creme: '#f2e4c2', gruen: '#2e6b22', rot: '#e3261c', schwarz: '#1c1716' };
+const PP = { lawn: P5.rosa, side: P5.creme, stone: P5.creme, soil: P5.schwarz, wood: P5.creme, leaf: P5.gruen, leafL: P5.gruen, acc: P5.rot, acc2: P5.rot, trunk: P5.schwarz, wall: P5.creme, roof: P5.rot, ink: P5.schwarz, fig: P5.schwarz, skin: P5.creme, win: P5.schwarz,
+  o: { grass: P5.gruen, soilDeep: P5.creme, woodDark: P5.schwarz, lettuceIn: P5.creme, carrotLeaf: P5.gruen, door: P5.gruen, barrel: P5.gruen, fence: P5.gruen } };
+const PAPERBG = PAPER(['#f3e7c6', '#eddcb4', '#e2cc9c']);
+// Sonnenstände zur Anschauung (im Spiel aus Datum und Ort): Azimut im Szenenkreis, Höhe in Grad
+const SUNS = { 9: [160, 26], 13: [250, 58], 17: [325, 22] };
 const V = [
   { name: '1 Papierschnitt', ref: '02 Möllard', tz: 'Mittag', bg: PAPER(['#f3e7c6', '#eddcb4', '#e2cc9c']), paper: 0.5, mode: 1, flatMix: 0.12, shadow: null, grain: 0.035,
     p: { lawn: '#d98d96', side: '#efe0bd', stone: '#f3e6c4', soil: '#1c1716', wood: '#f2e4c2', leaf: '#2e6b22', leafL: '#3f8a2a', acc: '#e3261c', acc2: '#e3261c', trunk: '#1c1716', wall: '#f2e4c2', roof: '#e3261c', ink: '#1c1716', fig: '#1c1716', skin: '#f2e4c2', win: '#1c1716', o: { soilDeep: '#e3d1a8', fence: '#2e6b22', grass: '#c97a84', door: '#2e6b22', barrel: '#2e6b22' } } },
@@ -184,17 +201,22 @@ const V = [
     p: { lawn: '#b6d094', side: '#d8b49a', stone: '#f6eee0', soil: '#7a4a3a', wood: '#dcb890', leaf: '#6f9470', leafL: '#a6c48a', acc: '#e8705a', acc2: '#f0a050', trunk: '#9a7462', wall: '#f2ac8c', roof: '#d06c4c', ink: '#5a4a50', fig: '#6a86b0', win: '#8aa4c0' } },
   { name: '10 Blaudruck', ref: '09 Holzschnitt, Aizuri-e', tz: 'Mittag', bg: PAPER(['#f6efdc', '#f0e6cc', '#e4d6b4']), paper: 0.6, mode: 2, bands: 3, shade: [0.35, 0.35, 0.4], lit: [1, 1, 1], shadow: 'soft', grain: 0.03, wood: 0.025,
     mono: ['#1d3a78', '#f3ead4'], keep: ['tomato', 'poppy', 'apple'], outline: ['#1d3a78', 0.03, ['arch', 'tree', 'plant']], sun: ['#ffffff', 0.9, 140, 50], hemi: ['#ffffff', '#666666', 0.55],
-    p: { lawn: '#c8c8c8', side: '#707070', stone: '#f0f0f0', soil: '#303030', wood: '#d0d0d0', leaf: '#555555', leafL: '#9a9a9a', acc: '#d8382e', acc2: '#888888', trunk: '#404040', wall: '#e6e6e6', roof: '#5a5a5a', ink: '#202020', fig: '#606060', skin: '#e0e0e0', win: '#404040' } }
+    p: { lawn: '#c8c8c8', side: '#707070', stone: '#f0f0f0', soil: '#303030', wood: '#d0d0d0', leaf: '#555555', leafL: '#9a9a9a', acc: '#d8382e', acc2: '#888888', trunk: '#404040', wall: '#e6e6e6', roof: '#5a5a5a', ink: '#202020', fig: '#606060', skin: '#e0e0e0', win: '#404040' } },
+  { name: '11 Papierschnitt, flache Schlagschatten', ref: '02 Möllard', tz: 'Sonnenstand', bg: PAPERBG, paper: 0.5, mode: 4, faceLo: 1, self: 1, shade: [0.52, 0.44, 0.6], shadow: 'hard', grain: 0.035, sun: ['#ffffff', 1, 160, 26], hemi: ['#ffffff', '#ffffff', 0.4], p: PP },
+  { name: '12 Papierschnitt, leicht schattiert', ref: '02 Möllard', tz: 'Sonnenstand', bg: PAPERBG, paper: 0.5, mode: 4, faceLo: 0.82, faceSteps: 3, self: 0, shade: [0.76, 0.7, 0.8], shadow: 'soft', grain: 0.035, sun: ['#ffffff', 1, 160, 26], hemi: ['#ffffff', '#ffffff', 0.4], p: PP },
+  { name: '13 Papierschnitt, Schatten als sechste Farbe', ref: '02 Möllard', tz: 'Sonnenstand', bg: PAPERBG, paper: 0.5, mode: 4, faceLo: 1, self: 1, sink: ['#4a2f52', 0.55], shadow: 'hard', grain: 0.035, sun: ['#ffffff', 1, 160, 26], hemi: ['#ffffff', '#ffffff', 0.4], p: PP }
 ];
 const apply = () => {
   const v = V[VI], P = roles(v.p);
   document.getElementById('bg').style.background = v.bg;
   document.getElementById('paper').style.opacity = v.paper;
-  document.getElementById('name').textContent = v.name + ' · ' + v.tz + ' · nach ' + v.ref;
+  document.getElementById('name').textContent = v.name + ' · ' + (v.mode === 4 ? SUNH + ' Uhr' : v.tz) + ' · nach ' + v.ref;
   Object.entries(MAT).forEach(([k, m]) => { m.color.set(P[k] || '#ff00ff'); const pt = v.pat && v.pat[k]; m.userData.u.uPat.value = pt ? pt[0] : 0;
     if (pt) { m.userData.u.uPatC.value.set(pt[1]); m.userData.u.uPatS.value = pt[2]; } m.userData.u.uKeep.value = v.keep && v.keep.includes(k) ? 1 : 0; m.needsUpdate = true; });
-  const [sc, si, az, el] = v.sun || ['#fff4dc', 0.85, 135, 52], a = az * Math.PI / 180, e = el * Math.PI / 180;
+  let [sc, si, az, el] = v.sun || ['#fff4dc', 0.85, 135, 52]; if (v.mode === 4 && SUNS[SUNH]) [az, el] = SUNS[SUNH]; const a = az * Math.PI / 180, e = el * Math.PI / 180;
   sun.color.set(sc); sun.intensity = si; sun.position.set(Math.cos(a) * Math.cos(e) * 14, Math.sin(e) * 14, Math.sin(a) * Math.cos(e) * 14);
+  G.uSunDir.value.copy(sun.position).normalize(); G.uFaceLo.value = v.faceLo == null ? 1 : v.faceLo; G.uFaceSteps.value = v.faceSteps || 0; G.uSelf.value = v.self ? 1 : 0;
+  G.uInkAmt.value = v.sink ? v.sink[1] : 0; if (v.sink) G.uSInk.value.set(v.sink[0]);
   const hm = v.hemi || ['#e8eef4', '#8a6a48', 0.55]; hemi.color.set(hm[0]); hemi.groundColor.set(hm[1]); hemi.intensity = hm[2];
   sun.castShadow = !!v.shadow; R.shadowMap.type = v.shadow === 'hard' ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
   const ms = v.shadow === 'hard' ? 2048 : 1024; if (sun.shadow.mapSize.x !== ms) { sun.shadow.mapSize.set(ms, ms); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } }
@@ -208,8 +230,10 @@ const apply = () => {
   flies.visible = !!v.flies; lamp.visible = !!v.lamp;
   document.querySelectorAll('#ui [data-v]').forEach((b) => b.classList.toggle('on', +b.dataset.v === VI));
   document.getElementById('rot').classList.toggle('on', ROT);
+  document.querySelectorAll('#ui [data-s]').forEach((b) => b.classList.toggle('on', +b.dataset.s === SUNH));
 };
-document.getElementById('ui').innerHTML = V.map((v, i) => `<button data-v="${i}">${v.name}</button>`).join('') + '<button id="rot">Drehen</button>';
+document.getElementById('ui').innerHTML = V.map((v, i) => `<button data-v="${i}">${v.name}</button>`).join('') + '<button data-s="9">9 Uhr</button><button data-s="13">13 Uhr</button><button data-s="17">17 Uhr</button><button id="rot">Drehen</button>';
+document.querySelectorAll('#ui [data-s]').forEach((b) => b.onclick = () => { SUNH = +b.dataset.s; apply(); });
 document.querySelectorAll('#ui [data-v]').forEach((b) => b.onclick = () => { VI = +b.dataset.v; apply(); });
 document.getElementById('rot').onclick = () => { ROT = !ROT; apply(); };
 let az = 0.72;
