@@ -20,7 +20,14 @@ const drawDog = (g, o, pose, f) => {
     if (mood === 'happy') fP(g, '#e88a8a', [[x + 13, y + 8], [x + 17, y + 8], [x + 15, y + 15]]);
   };
   const body = (x, y, a, b, r) => { fE(g, x, y, a, b, fur, r || 0); fE(g, x + 3, y + b * 0.55, a * 0.7, b * 0.35, light, r || 0); if (spots) { fE(g, x - a * 0.35, y - b * 0.2, 7, 5, spots[0]); fE(g, x + a * 0.3, y - b * 0.35, 5, 4, spots[1]); } };
-  const tail = (x, y, up) => fQ(g, fur, 5, x, y, x - 10, y - (up ? 14 : 4), x - 14 + (up ? 4 : 0), y - (up ? 26 : -6));
+  const tail = (x, y, up) => {
+    const k = o.tail || 'rute';
+    if (k === 'stummel') return fE(g, x - 3, y - (up ? 3 : 0), 4.5, 3.4, fur, up ? -0.7 : 0);
+    if (k === 'ringel') { g.strokeStyle = fur; g.lineWidth = 5; g.beginPath(); g.arc(x - 2, y - 8, 6, Math.PI * 0.55, Math.PI * 2.25); g.stroke(); return; }
+    const ex = x - 14 + (up ? 4 : 0), ey = y - (up ? 26 : -6);
+    if (k === 'buschig') { fQ(g, fur, 9, x, y, x - 11, y - (up ? 12 : 3), ex, ey); fE(g, ex, ey, 4.5, 3.5, light); return; }
+    fQ(g, fur, 5, x, y, x - 10, y - (up ? 14 : 4), ex, ey);
+  };
   if (pose === 'walk' || pose === 'pee') {
     const ph = f / 4 * Math.PI * 2, s = pose === 'pee' ? 0 : Math.sin(ph), by = 58 - Math.abs(Math.cos(ph)) * 1.2;
     tail(36, by - 6, true);
@@ -51,7 +58,7 @@ const drawDog = (g, o, pose, f) => {
 const DOGPOSES = [['walk', 4], ['pee', 1], ['sit', 2], ['bark', 1], ['lie', 2], ['belly', 1], ['dig', 2]];
 const DOG = { m: mkFlat(0.42, 0.315), x: 0, z: 0, st: 'idle', path: [], walk: 0, t0: 0, next: 0, key: '', tex: {}, day: -1, done: {}, chaseT: 0, barkT: 0 };
 const dogTexFor = (pose) => {
-  const o = GARD.dog, key = o.fur + o.ears; if (DOG.key !== key) { DOG.key = key; DOG.tex = {}; }
+  const o = GARD.dog, key = o.fur + o.ears + o.tail; if (DOG.key !== key) { DOG.key = key; DOG.tex = {}; }
   if (!DOG.tex[pose]) { const p = pose.replace(/\d+$/, ''), f = +(pose.match(/\d+$/) || [0])[0]; DOG.tex[pose] = hiTex(128, 96, (g) => drawDog(g, o, p, f)); }
   return DOG.tex[pose];
 };
@@ -85,6 +92,7 @@ const dogPlanDay = (d) => {
   DOG.day = d; DOG.todo = [];
   const dg = dogDays().dig.find((e) => e.d === d);
   if (dg) { if (GARD.dogCorner) DOG.todo.push(['dig', GARD.dogCorner.x, GARD.dogCorner.z]); else { const e = SIM.dog.find((x) => x.d === d), c = e && cells[e.k]; if (c) DOG.todo.push(['dig', c.x, c.z + c.b.d / 2 + 0.1]); } }
+  const mk = (SIM.mark || []).find((e) => e.d === d), mc = mk && cells[mk.k]; if (mc) DOG.todo.push(['pee', mc.x + (mc.x > mc.b.x ? 0.22 : -0.22), mc.z + (mc.z > mc.b.z ? 0.22 : -0.22)]);
   const pe = dogDays().pee.find((e) => e.d === d); if (pe) { const L = LAWN; DOG.todo.push(['pee', L.x - L.w / 2 + 0.6 + pe.x * (L.w - 1.2), L.z - L.d / 2 + 0.6 + pe.z * (L.d - 1.2)]); }
 };
 const animDog = (t, dt) => {

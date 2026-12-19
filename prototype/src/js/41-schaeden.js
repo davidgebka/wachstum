@@ -14,13 +14,23 @@ const catWho = (d) => { const h = ((Math.floor(d) * 2654435761 + st.year * 97) >
 const dogOn = () => !!GARD.dog;
 const DOGCAT = 0.4; // Anteil der Katzen-Scharrtage, die mit Hund bleiben (Größenordnung, plausibel)
 const dogDays = () => {
-  if (!dogOn()) return { dig: [], pee: [] };
+  if (!dogOn()) return { dig: [], pee: [], mark: [] };
   if (WX._dog && WX._dog.k === GARD.dog.size + '|' + (GARD.dogCorner ? 1 : 0)) return WX._dog;
   let s = (st.year * 53 + 17) % 2147483646 + 1; const r = () => { s = (s * 48271) % 2147483647; return s / 2147483647; };
   const dig = [], pee = [], big = { klein: 0.6, mittel: 1, gross: 1.4 }[GARD.dog.size] || 1;
   for (let d = seas('hundGrabVon') + Math.floor(r() * 14); d <= seas('hundGrabBis'); d += 16 + Math.floor(r() * 12)) dig.push({ d, pick: r() });
   for (let d = seas('hundMarkVon') + Math.floor(r() * 6); d <= seas('hundMarkBis'); d += 5 + Math.floor(r() * 6)) pee.push({ d, x: r(), z: r(), s: big * (0.7 + 0.6 * r()) });
-  return (WX._dog = { k: GARD.dog.size + '|' + (GARD.dogCorner ? 1 : 0), dig, pee });
+  // ab und zu markiert er eine Pflanze am Beetrand (nach den Flecken gezogen, damit Graben und Flecken gleich bleiben)
+  const mark = []; for (let d = seas('hundBeetVon') + Math.floor(r() * 10); d <= seas('hundBeetBis'); d += 20 + Math.floor(r() * 14)) mark.push({ d, pick: r() });
+  return (WX._dog = { k: GARD.dog.size + '|' + (GARD.dogCorner ? 1 : 0), dig, pee, mark });
+};
+// Braune Spitzen: Hundeurin enthält viel Harnstoff und Salz, auf Blättern und im Wurzelraum verbrennt er die Spitzen
+// (Größenordnung: ein Teil der Blattmasse, keine ganze Pflanze). Gleich mit der Gießkanne abspülen oder kräftiger Regen
+// am selben oder nächsten Tag verdünnt ihn, dann bleibt nichts. Nur Pflanzen am Beetrand, die er im Vorbeigehen erreicht.
+const edgeCell = (c) => Math.abs(c.x - c.b.x) > c.b.w / 2 - 0.32 || Math.abs(c.z - c.b.z) > c.b.d / 2 - 0.32;
+const dogMarks = () => {
+  if (!dogOn()) return [];
+  return dogDays().mark.map((e) => { const cand = cells.filter((c) => phaseOf(c, e.d) && !c.b.twigs && edgeCell(c) && (HF0[phaseOf(c, e.d).k] || 0) >= 0.12); if (!cand.length) return null; const c = cand[Math.floor(e.pick * cand.length)]; return { d: e.d, k: c.k, b: c.b.id, ck: phaseOf(c, e.d).k }; }).filter(Boolean);
 };
 // Wo der Hund an diesem Tag gräbt: ein Feld mit Pflanze (frisch gelockerte Erde riecht spannend), sonst nichts
 const dogDigs = () => {

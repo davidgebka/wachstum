@@ -1,15 +1,16 @@
 // ---------- Strom vom Schuppendach (Roadmap Phase 6.5): Modell ----------
 // Ertrag je Tag = Modulleistung × Monatsertrag je kWp × Wetter × Ausrichtung × Schatten.
-// Monatsertrag: PVGIS 5.3 der EU (re.jrc.ec.europa.eu, Strahlung SARAH3 2005–2023) für Ulm (48,40° N, 9,99° O),
-// Module 35° nach Süden (nahe am Optimum), 14 % Systemverluste: 1 115 kWh je kWp und Jahr. Die Werte je Standort stehen
-// in LOCS[k].pvm (40-simulation.js, dort mit Quelle); ein Standort ohne eigene Werte nimmt die von Ulm. Die Faktoren für die
-// Ausrichtung passen zu PVGIS: Ost-West mit 25° Neigung 0,83, flach aufgeständert mit 10–15° 0,92–0,95.
-// Ein Modul hat 400 Wp. Zwei Module bringen im Juni gut 3,5 kWh am Tag, im Dezember knapp 1 kWh.
+// Monatsertrag je Standort aus dem PVGIS-Rechner der EU (PVGIS 5.3, abgerufen Dezember 2026): 1 kWp, 14 % Systemverluste,
+// 15° nach Süden geneigt wie ein Pultdach; im Mittel der Jahre, also schon mit dem üblichen Wetter (Ulm 1 056 kWh im Jahr).
+// Die Werte je Standort stehen in LOCS[k].pvm (40-simulation.js, dort mit Quelle); ein Standort ohne eigene Werte nimmt die von Ulm.
+// Ausrichtung gegen dieses Pultdach, ebenfalls nach PVGIS für Ulm: flach aufgeständert (10° Süd) 1 027 kWh = 0,97;
+// Satteldach mit je halber Fläche nach Osten und Westen (30°) 908 kWh = 0,86.
+// Ein Modul hat 400 Wp. Zwei Module bringen in Ulm im Juni rund 3,7 kWh am Tag, im Dezember etwa 0,7 kWh.
 // Akku 1 kWh (Lade- und Entladeverluste zusammen 10 %). Tagsüber versorgt das Dach die Tagverbraucher in der
 // gewählten Reihenfolge, der Überschuss lädt den Akku, der Rest verfällt. Abends kommt alles aus dem Akku.
 const pvmOf = () => (LOCS[GARD.loc] && LOCS[GARD.loc].pvm) || LOCS.ulm.pvm; // kWh je kWp und Tag, Januar bis Dezember
 const PVKWP = 0.4, BATT = 1.0;
-const PVDIR = { pult: [1.0, 'nach Süden geneigt'], flach: [0.95, 'flach aufgeständert'], sattel: [0.82, 'nach Osten und Westen'] };
+const PVDIR = { pult: [1.0, 'nach Süden geneigt'], flach: [0.97, 'flach aufgeständert'], sattel: [0.86, 'nach Osten und Westen'] };
 const pwrOf = () => GARD.power || PWR0();
 const solarN = () => ((GARD.shed && GARD.shed.kit) ? GARD.shed.kit.solar || 0 : 0);
 // Sonnenuntergang (Stunde, Ortszeit) am Tag d
@@ -23,7 +24,7 @@ const sillDays = () => { const a = new Uint8Array(367); cells.forEach((c) => c.p
 const consNeed = (k, d, wat) => {
   const P = pwrOf(); if (!P.on[k]) return [0, 0];
   if (k === 'vork') return SILL[d] ? [0.45, 0.25] : [0, 0];
-  if (k === 'pump') return [0.06 * (wat[d] || 0), 0];
+  if (k === 'pump') return GARD.ups && GARD.ups.pump ? [0.06 * (wat[d] || 0), 0] : [0, 0];
   if (k === 'drip') return d >= seas('tropfVon') && d <= seas('tropfBis') ? [0.05, 0] : [0, 0];
   if (k === 'fountain') return GARD.pond && d >= seas('brunnenVon') && d <= seas('brunnenBis') ? [0.3, 0] : [0, 0];
   if (k === 'lights') return [0, (P.lights.col === 'bunt' ? 0.006 : 0.004) * lightHours(d)];
@@ -72,6 +73,14 @@ const powerSim = () => {
 const powOk = (k, d) => !!(POWER && POWER.n && pwrOf().on[k] && POWER.got[k] && POWER.got[k][Math.max(1, Math.min(366, d))] >= 0.95);
 const fountainOn = (d) => !!GARD.pond && d >= seas('brunnenVon') && d <= seas('brunnenBis') && powOk('fountain', d);
 const dripOn = (d) => d >= seas('tropfVon') && d <= seas('tropfBis') && powOk('drip', d);
+// Pumpe als Ausbau eingebaut, Module da und heute mit Strom versorgt: Die Tonne liefert Wasser an Schlauch und Sprenkler
+const pumpOn = (d) => !!(GARD.ups && GARD.ups.pump) && solarN() > 0 && powOk('pump', d);
+// Nachtfalter am Licht bestäuben nicht: In beleuchteten Wiesen kamen nachts rund 60 % weniger Bestäuber an die Blüten,
+// der Fruchtansatz sank um etwa 13 % (Knop et al. 2017, Nature). Hier: Anteil der nächtlichen Bestäubung, der dem Garten fehlt,
+// je Nacht 0–1, nach Lichtfarbe (Anlockung wie die Falterzahl am Bild: warmweiß 2, bunt 5, kaltweiß 6) und Zeitschaltuhr
+// (aus um 22 Uhr: die meisten Falter fliegen später). Nur in warmen Nächten der Saison und wenn die Kette Strom hat.
+const mothLoss = (d) => { if (d < seas('nachtfalterVon') || d > seas('nachtfalterBis') || WX.tmin[d] < 5 || !powOk('lights', d)) return 0; const L = pwrOf().lights; return ({ warm: 0.33, kalt: 1, bunt: 0.83 })[L.col] * (L.timer ? 0.3 : 1); };
+const NIGHTP = 0.1; // Anteil nachtaktiver Insekten an der Bestäubung von Kürbis, Gurke, Zucchini und Erdbeere (Größenordnung, plausibel)
 // ---------- Wasserquellen (A4): Faktoren aus dem Paketfeld REG.water, Wasserhahn und Sprenkler ----------
 // Rückfallwerte, wenn ein Paket kein water hat; Begründung der Werte (FAO) steht in 15-region-sued.js.
 const WEFF0 = { kanne: 1, tropf: 0.78, sprenkler: 1.17 };
@@ -80,7 +89,7 @@ const hahnOn = () => !!(GARD.ups && GARD.ups.hahn);
 // Der Schlauch am Wasserhahn nimmt Leitungswasser und lässt die Tonne in Ruhe; GARD.hose = 'tonne' dreht das um (erst die Tonne leeren)
 const hoseTap = () => hahnOn() && GARD.hose !== 'tonne';
 // Sprenkler läuft, wenn er steht, Saison ist und eine Quelle da ist: der Wasserhahn oder die Tonne mit Pumpe (Strom)
-const sprOn = (d) => !!(GARD.ups && GARD.ups.sprinkler) && d >= seas('tropfVon') && d <= seas('tropfBis') && (hahnOn() || (solarN() > 0 && powOk('pump', d)));
+const sprOn = (d) => !!(GARD.ups && GARD.ups.sprinkler) && d >= seas('tropfVon') && d <= seas('tropfBis') && (hahnOn() || pumpOn(d));
 // Jungpflanzen mit Lampe gezogen: mindestens 80 % der Fensterbanktage mit Strom
 const vorkOk = (p) => {
   if (!PRE[p.k] || !POWER || !POWER.n || !pwrOf().on.vork) return false; const s = p.a - PRE[p.k]; if (s < 1) return false;

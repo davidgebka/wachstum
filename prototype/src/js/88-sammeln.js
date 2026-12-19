@@ -41,7 +41,15 @@ const GOALS = [
 ];
 const goal = (id) => { if (st.goals[id]) return; const g = GOALS.find((x) => x[0] === id); if (!g) return; st.goals[id] = [st.year, Math.floor(st.day)]; toast('Ziel erreicht: ' + g[1] + (Object.keys(HATGOAL).some((h) => HATGOAL[h] === id) ? ' · neuer Hut für die Figur' : '')); save(); };
 // Samentüten: jede Kultur, deren Ernte einmal begonnen hat
-const SEEDNOTE = { U: 'Samen aus überreifen gelben Gurken; F1-Sorten fallen nicht echt', Y: 'kreuzt sich mit Kürbis: Samen besser kaufen', D: 'einige Pflanzen blühen lassen, Schoten trocknen', N: 'Spinat ist zweihäusig: mehrere Pflanzen blühen lassen', J: 'blüht erst im zweiten Jahr', X: 'Dolden trocknen, Samen ausschütteln', T: 'Samen aus reifen Früchten, gären lassen, trocknen', B: 'Hülsen an der Pflanze trocknen lassen', M: 'Samen sammeln, wenn sie braun sind', G: 'Phacelia sät sich gern selbst aus', S: 'einige Pflanzen schossen lassen', b: 'Blütenstände trocknen', Q: 'Kerne waschen und trocknen', Z: 'Steckzwiebeln besser kaufen', R: 'Ausläufer bewurzeln statt Samen', L: 'Lauch blüht im zweiten Jahr', K: 'zweijährig, Samen erst im Folgejahr', C: 'zweijährig, Samen erst im Folgejahr', P: 'Pflanzkartoffeln aufheben', E: 'einige Pflanzen blühen lassen', F: 'sät sich gern selbst aus' };
+const SEEDNOTE = { U: 'Samen aus überreifen gelben Gurken; F1-Sorten fallen nicht echt', Y: 'kreuzt sich mit Kürbis: Samen besser kaufen', D: 'einige Pflanzen blühen lassen, Schoten trocknen', N: 'Spinat ist zweihäusig: mehrere Pflanzen blühen lassen', J: 'blüht erst im zweiten Jahr', X: 'Dolden trocknen, Samen ausschütteln', T: 'Samen aus reifen Früchten, gären lassen, trocknen', B: 'Hülsen an der Pflanze trocknen lassen', M: 'Samen sammeln, wenn sie braun sind', G: 'Phacelia sät sich gern selbst aus', S: 'einige Pflanzen schossen lassen', b: 'Blütenstände trocknen', Q: 'Kerne waschen und trocknen', Z: 'Steckzwiebeln besser kaufen', R: 'Ausläufer bewurzeln statt Samen', L: 'Lauch blüht im zweiten Jahr', K: 'zweijährig, Samen erst im Folgejahr', C: 'zweijährig, Samen erst im Folgejahr', P: 'Pflanzkartoffeln aufheben', E: 'einige Pflanzen blühen lassen', F: 'sät sich gern selbst aus' , A: 'zweijährig: blüht und trägt Samen erst im zweiten Jahr', H: 'einige Hülsen am Strauch trocknen lassen', V: 'zweijährig: Samen erst im zweiten Jahr', I: 'Samen aus reifen roten Früchten, nicht von F1-Sorten', c: 'Samen nach der Blüte; leichter: Horst teilen', t: 'Stecklinge oder Teilung', s: 'Stecklinge im Frühsommer', m: 'Ausläufer abstechen und einpflanzen' };
+// Pfefferminze wuchert: Ihre Ausläufer erobern jedes Jahr ein freies Nachbarfeld im Beet (ohne Wurzelsperre)
+const mintSpread = (y) => {
+  const add = [];
+  cells.forEach((c) => { if (!c.plan.some((p) => p.k === 'm' && p.stop == null)) return; const free = c.nb.map(([o]) => o).filter((o) => o.b === c.b && !o.plan.length && !add.includes(o)); if (free.length) add.push(free[(y + c.i * 3 + c.j) % free.length]); });
+  add.forEach((o) => { o.plan = [mkPhase('m', 1)]; o.ch = 'm'; });
+  if (add.length) JOUR.push({ t: 'note', y: y + 1, d: 1, b: add[0].b.id, txt: 'Die Minze hat sich mit Ausläufern in ' + (add.length === 1 ? 'ein Nachbarfeld' : add.length + ' Nachbarfelder') + ' ausgebreitet.' });
+  return add.length;
+};
 const checkDaily = (d) => {
   if (!SIM) return;
   const hk = harvestByK(cells, NSTART, d), tot = Object.values(hk).reduce((s, v) => s + v, 0);
@@ -93,15 +101,16 @@ const newYear = (quiet) => {
     HIST[key] = (HIST[key] || []).filter((e) => e[0] > y - 5).concat([[y, fams.join(',')]]);
     CARRY[key] = [y, +c.ns[366].toFixed(2)].concat(actsOf('cover', c.b.id, y).length && !phaseOf(c, 366) ? [1] : []); // abgedeckt über den Winter
     c.cut = [null, null, null]; // Geiztriebe wachsen im neuen Jahr neu
-    // junge Erdbeeren stehen ab jetzt das ganze Jahr: was vor ihnen im Feld stand, fällt weg
-    const yR = c.plan.find((p) => p.k === 'R' && p.a > 1 && p.stop == null);
-    c.plan = yR ? [mkPhase('R', 1)] : fixOverlap(c.plan.map((p) => (p.k === 'R' ? mkPhase('R', 1) : mkPhase(p.k, p.a, Object.assign(p.n !== CROP[p.k].n && !/nächstes/.test(p.n) ? { n: p.n } : {}, p.stop != null ? { stop: p.stop } : {}, p.v ? { v: p.v } : {})))));
+    // junge Erdbeeren und Kräuter stehen ab jetzt das ganze Jahr: was vor ihnen im Feld stand, fällt weg
+    const yR = c.plan.find((p) => isPerennial(p.k) && p.a > 1 && p.stop == null);
+    c.plan = yR ? [mkPhase(yR.k, 1)] : fixOverlap(c.plan.map((p) => (isPerennial(p.k) ? mkPhase(p.k, 1) : mkPhase(p.k, p.a, Object.assign(p.n !== CROP[p.k].n && !/nächstes/.test(p.n) ? { n: p.n } : {}, p.stop != null ? { stop: p.stop } : {}, p.v ? { v: p.v } : {})))));
   });
+  mintSpread(y);
   if (st.rotNext) { const m = st.rotNext; st.rotNext = null; if (Object.entries(m).every(([a, b]) => BEDS.some((x) => x.id === a) && BEDS.some((x) => x.id === b))) { applyRot(m); packGarden(); } }
   treesNewYear();
   if (SIM.cap[366] < TANK) GARD.crack = GARD.crack || y; else delete GARD.crack; // gerissene Tonne bleibt gerissen, bis sie geflickt ist
   if (SIM.heap) st.heap0 = [y + 1, Math.round(SIM.heap.raw[366]), Math.round(SIM.heap.mat[366])];
-  if (GARD.pile) st.hedgehog = true;
+  if (hogHome()) st.hedgehog = true;
   st.pick = st.pick.filter((p) => p.y >= y - 1);
   st.year = y + 1; st.day = 1; st.seen = 1; st.seenY = st.year;
   undoStack.length = 0; // Rückgängig über den Jahreswechsel würde Bäume und Boden ins alte Jahr zurücksetzen
@@ -151,7 +160,7 @@ const showYear = (y) => {
   h += '<div class="row"><i style="background:#c0503a">kg</i><div>Geerntet: <strong>' + kg(r.kg) + ' kg</strong>' + (best.length ? ', vor allem ' + best.map(([k, v]) => nmK(k) + ' ' + kg(v) + ' kg').join(', ') : '') + '.</div></div>';
   h += '<div class="row"><i style="background:#3f7fae">l</i><div>' + r.rain + ' mm Regen. Gegossen ' + (r.tap + r.from) + ' l: ' + r.from + ' l Regenwasser aus der Tonne, ' + r.tap + ' l Leitungswasser.</div></div>';
   if (r.kg0 != null) h += '<div class="row"><i style="background:#2f7d57">♥</i><div>' + effLine(r, true) + '</div></div>';
-  if (st.hedgehog) h += '<div class="row"><i style="background:#8a6a4e">♥</i><div>' + fauna('schnecke').a + ' ' + fauna('schnecke').n + ' hat im Laubhaufen überwintert.</div></div>';
+  if (st.hedgehog) h += '<div class="row"><i style="background:#8a6a4e">♥</i><div>' + fauna('schnecke').a + ' ' + fauna('schnecke').n + ' hat ' + (hogHome() || { t: 'im Laubhaufen' }).t + ' überwintert.</div></div>';
   h += '</div><h3>Fruchtfolge für ' + st.year + '</h3>';
   if (!conf.length) { h += '<div class="note">Keine Konflikte: Jede Kultur steht auf einem Feld, auf dem ihre Familie lange genug pausiert hat.</div>'; goal('folgefrei'); }
   else {

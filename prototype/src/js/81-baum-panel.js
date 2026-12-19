@@ -39,6 +39,7 @@ const treeLoss = (t) => {
   add('Bienenwetter in der Blüte', 1 - (r.pw || 1), 'plausibel');
   add('Schorf', w((q) => 0.45 * q.Sf), 'belegt');
   add(OBST[t.art].wick || 'Wickler', 0.8 * r.wick, 'plausibel');
+  add('Blattläuse' + (r.ants > 20 ? ', von Ameisen gehütet' : ''), 0.35 * (r.lausM || 0), 'plausibel');
   add('Monilia', r.monF + w((q) => q.mon), 'plausibel');
   add('Trockenheit', 0.3 * (1 - r.wf), 'Modell');
   add('Schatten in der Krone', 0.12 * (1 - r.lightIn), 'Modell');
@@ -97,8 +98,8 @@ const cutPreview = (t, k, g, d) => {
   h += '<div class="btnrow"><button class="btn ghost" data-act="tCutX">Abbrechen</button><button class="btn" data-act="tCutDo"' + (why ? ' disabled' : '') + '>Jetzt schneiden</button></div>';
   return h + '<div class="note">Vorschau mit demselben Modell und Wetter wie die Ernteprognose.' + ok('Modell') + '</div>';
 };
-const TACTN = { cut: 'Schnitt', thin: 'Ausgedünnt', waterT: 'Gegossen (100 l)', fleeceT: 'Vlies über der Blüte', band: 'Wellpappgürtel angelegt', fall: 'Fallobst gesammelt', rake: 'Laub gerecht', mumien: 'Fruchtmumien entfernt', graft: 'Veredelt', reiser: 'Edelreiser geschnitten', monilia: 'Monilia-Triebe geschnitten', disc: 'Baumscheibe freigehalten', mulchT: 'Baumscheibe gemulcht', netT: 'Vogelnetz über die Krone' };
-const TCARE = [['thin', 'Ausdünnen', '#c0603a'], ['waterT', 'Gießen, 100 l', '#3f7fae'], ['fleeceT', 'Vlies über die Blüte', '#6f8aa0'], ['band', 'Wellpappgürtel', '#a5763a'], ['fall', 'Fallobst sammeln', '#8a6a3c'], ['rake', 'Laub rechen', '#8a7a3c'], ['mumien', 'Fruchtmumien holen', '#6b4a2a'], ['monilia', 'Monilia-Triebe schneiden', '#8a6a3c'], ['disc', 'Baumscheibe freihalten', '#7a6a3c'], ['mulchT', 'Baumscheibe mulchen', '#9a7a3c'], ['netT', 'Netz gegen Stare', '#4f6a5a']];
+const TACTN = { cut: 'Schnitt', thin: 'Ausgedünnt', waterT: 'Gegossen (100 l)', fleeceT: 'Vlies über der Blüte', band: 'Wellpappgürtel angelegt', fall: 'Fallobst gesammelt', rake: 'Laub gerecht', mumien: 'Fruchtmumien entfernt', graft: 'Veredelt', reiser: 'Edelreiser geschnitten', monilia: 'Monilia-Triebe geschnitten', disc: 'Baumscheibe freigehalten', mulchT: 'Baumscheibe gemulcht', netT: 'Vogelnetz über die Krone', leim: 'Leimring angelegt' };
+const TCARE = [['thin', 'Ausdünnen', '#c0603a'], ['waterT', 'Gießen, 100 l', '#3f7fae'], ['fleeceT', 'Vlies über die Blüte', '#6f8aa0'], ['band', 'Wellpappgürtel', '#a5763a'], ['fall', 'Fallobst sammeln', '#8a6a3c'], ['rake', 'Laub rechen', '#8a7a3c'], ['mumien', 'Fruchtmumien holen', '#6b4a2a'], ['monilia', 'Monilia-Triebe schneiden', '#8a6a3c'], ['disc', 'Baumscheibe freihalten', '#7a6a3c'], ['mulchT', 'Baumscheibe mulchen', '#9a7a3c'], ['netT', 'Netz gegen Stare', '#4f6a5a'], ['leim', 'Leimring gegen Ameisen', '#6a7a3a']];
 const tactLine = (e, t) => TACTN[e.t] + (e.t === 'cut' ? ': ' + CUTK[e.k][0] + (e.g >= 0 && t ? ' (' + grpName(t.s.G[e.g] || {}, e.g) + ')' : '') : e.t === 'graft' ? ': ' + GRAFTM[e.k][0] + ' mit ‚' + sortOf(sortArt(e.v), e.v).n + '‘' + (t ? ' auf ' + grpName(t.s.G[e.g] || {}, e.g) : '') : e.t === 'reiser' ? ': ‚' + sortOf(sortArt(e.v), e.v).n + '‘' + (e.tr === 'boerse' ? ' von der Reiserbörse' : '') : '');
 // ---------- Planungsmodus ----------
 const renderTree = (t, d) => {
@@ -149,7 +150,7 @@ const pollBox = (t, r) => {
   if (v.sf < 1) h += dn.length ? 'Pollenspender im Garten: ' + dn.map(esc).join(', ') + '. ' : 'Im Garten blüht keine passende Sorte zur selben Zeit; die Bienen bringen Pollen aus Nachbargärten mit, etwa ' + pct(sp.neigh) + ' Ansatz. ';
   h += 'In der Blüte waren ' + (r.fly || 0) + ' von ' + (r.bloomDays || 0) + ' Tagen gutes Flugwetter für Bienen (ab ' + (GARD.hotel ? '11 °C mit Mauerbienen' : '13 °C') + ').' + ok('belegt') + '</div>';
   if (!GARD.hotel) h += '<div class="btnrow"><button class="btn ghost" data-act="tStruct" data-k="hotel">Nisthilfe für Mauerbienen aufhängen</button></div>';
-  if (!GARD.nest && sp.wick) h += '<div class="btnrow"><button class="btn ghost" data-act="tStruct" data-k="nest">Nistkasten für ' + rolePl('laus') + ' aufhängen</button></div>';
+  if (!GARD.nest && sp.wick) h += '<div class="btnrow"><button class="btn ghost" data-act="tStruct" data-k="nest"' + (GARD.build ? ' disabled' : '') + '>Nistkasten für ' + rolePl('laus') + ' ' + (GARD.ups && GARD.ups.bench ? 'an der Werkbank bauen' : 'aufhängen') + '</button></div>';
   return h;
 };
 const graftBox = (t, d, G) => {
@@ -190,7 +191,7 @@ ACT.tCutX = () => { tCut = null; renderPanel(); };
 ACT.tCutDo = () => { const t = treeSel(); if (!t || !tCut) return; const c = tCut; if (CMD.tact('cut', t.id, { g: c.g, k: c.k })) { tCut = null; figDo(treeSpot(t), 'kneel', TLINE.cut, null, 'Tcut'); toast(CUTK[c.k][0] + ': erledigt'); } };
 ACT.tAct = (el) => { const t = treeSel(), k = el.dataset.t; if (!t || el.getAttribute('aria-pressed') === 'true') return; if (CMD.tact(k, t.id, {})) figDo(treeSpot(t), POSE[k === 'waterT' ? 'water' : 'kneel'], TLINE[k], null, 'T' + k); };
 ACT.tUn = (el) => CMD.untact(el.dataset.t, el.dataset.tr, +el.dataset.d, el.dataset.g === '' ? null : +el.dataset.g, el.dataset.k || null, el.dataset.v || null);
-ACT.tStruct = (el) => CMD.structure(el.dataset.k);
+ACT.tStruct = (el) => { if (el.dataset.k === 'nest' && GARD.ups && GARD.ups.bench) { CMD.craft('nest'); toast('An der Werkbank entsteht ein Nistkasten: zwei Tage, dann hängt er am Baum.'); renderPanel(); return; } CMD.structure(el.dataset.k); };
 ACT.tGv = (el) => { tGv = el.value; renderPanel(); };
 ACT.tGk = (el) => { tGk = el.value; renderPanel(); };
 ACT.tBv = (el) => { tBv = el.value; renderPanel(); };
@@ -222,7 +223,7 @@ const treeEditor = () => {
 };
 ACT.delTree = (el) => CMD.removeTree(el.dataset.id);
 // ---------- Cozy-Modus ----------
-const TLINE = lineSet('T', ['cut', 'thin', 'waterT', 'fleeceT', 'band', 'fall', 'rake', 'mumien', 'monilia', 'graft', 'reiser', 'disc', 'mulchT', 'netT']);
+const TLINE = lineSet('T', ['cut', 'thin', 'waterT', 'fleeceT', 'band', 'fall', 'rake', 'mumien', 'monilia', 'graft', 'reiser', 'disc', 'mulchT', 'netT', 'leim']);
 const treeMood = (t, d) => {
   const r = TSIM[t.id]; if (!r) return { k: 'rest', why: '' };
   const q = Math.floor(d), dd = dI(q), lf = r.leaf[q];

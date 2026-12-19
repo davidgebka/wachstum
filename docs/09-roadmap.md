@@ -21,16 +21,16 @@ Am 14. Dezember kamen neue Wünsche dazu: ein Info-Knopf mit Version und Neuerun
 | 0 | Fehler, die das Spielen stören | klein | umgesetzt |
 | 1 | Säen und Navigation ohne Scrollen | mittel | umgesetzt |
 | 2 | Alles antippbar, jeder Zustand sichtbar | mittel bis groß | umgesetzt |
-| 3 | Mehr Kulturen und der Grasschnitt-Kreislauf | mittel | umgesetzt, weitere Kulturen offen |
-| 4 | Katzen, Hund, Schäden, Vogelscheuche (`08`, Punkt 5) | groß | umgesetzt, Ameisen offen |
+| 3 | Mehr Kulturen und der Grasschnitt-Kreislauf | mittel | umgesetzt |
+| 4 | Katzen, Hund, Schäden, Vogelscheuche (`08`, Punkt 5) | groß | umgesetzt |
 | 5 | Arbeit sichtbar machen und Baumkronen neu (`08`, Punkt 6) | mittel | umgesetzt |
-| 6 | Planungsrunde Gartenelemente: Teich, Schuppen-Baukasten, Ausbaustufen | groß | umgesetzt: Teich, Hecke, Wasserschale, Schuppen-Baukasten, Bauen mit Zeit und Wetter samt Ausbau, Strom |
+| 6 | Planungsrunde Gartenelemente: Teich, Schuppen-Baukasten, Ausbaustufen | groß | umgesetzt: Teich, Hecke, Wasserschale, Schuppen-Baukasten, Bauen mit Zeit und Wetter samt Ausbau, Strom, dazu die offenen Punkte vom 14.12. (das Regal ist bewusst weggelassen) |
 | 7 | Nächste Veröffentlichung: Info-Knopf, Leiste einklappen | klein | umgesetzt (Version 0.15) |
 | 8 | Großes Interface-Review | groß | offen |
 | 9 | Weitere Regionen: Umbau (`10-regionen-umbau.md`), dann Ligurien und Japan, mit den beliebtesten Pflanzen je Region; Sprache passend zur Region (?) | groß | Umbau läuft: R0–R3, R4a, R5, R6 Teil 1, R6b und R7 umgesetzt |
 | 10 | Nutztiere: Hühner, Laufenten, Ziege, Schaf | groß | offen, nach den Regionen |
 | später | Frühbeet und Gewächshaus; Samen, Jungpflanzen oder veredelte Pflanzen | groß | Idee, noch ohne Phase |
-| laufend | Daten prüfen (NABU, DüV, PVGIS) | klein | am 14.12. geprüft, Rest siehe unten |
+| laufend | Daten prüfen (NABU, DüV, PVGIS) | klein | am 14.12. geprüft; offen: Stickstoff der neuen Kulturen, Vögel je Bundesland und im Winter |
 
 ---
 
@@ -157,7 +157,13 @@ Nach dem Mähen fragt eine kleine Auswahl, mit „Merken“ für die nächsten M
 
 Heute verschwindet der Schnitt ohne Wirkung. Die Werte kommen aus Quellen zu Grasschnitt als Mulch und Kompostmaterial.
 
-**Stand (umgesetzt):** Neu sind Gurke (am Rankgitter), Zucchini, Radieschen, Spinat, Petersilie und Dill, jeweils mit Saatfenster, Wärmesumme, Platz, Familie, Stickstoff, Wasserbedarf (FAO-56), Blühfenster für die Bestäubung, Pflanzenbild, Samentüte und Rezept. Offen sind Mangold, Erbse, Rote Bete, Paprika sowie Schnittlauch, Thymian, Salbei und Pfefferminze. Der Grasschnitt-Dialog kommt nach jedem Mähen (`93b-grasschnitt.js`). Auf den Kompost geht höchstens ein Viertel des Haufens, mindestens 15 l. Mulch auf dem Beet hält Feuchte und bringt Stickstoff, lockt aber Schnecken (×1,3). Liegen lassen zeigt Heu auf dem Rasen. „Merken“ lässt sich im Schuppenmenü zurücksetzen.
+**Stand (umgesetzt):** Neu sind Gurke (am Rankgitter), Zucchini, Radieschen, Spinat, Petersilie und Dill, jeweils mit Saatfenster, Wärmesumme, Platz, Familie, Stickstoff, Wasserbedarf (FAO-56), Blühfenster für die Bestäubung, Pflanzenbild, Samentüte und Rezept. Der Grasschnitt-Dialog kommt nach jedem Mähen (`93b-grasschnitt.js`). Auf den Kompost geht höchstens ein Viertel des Haufens, mindestens 15 l. Mulch auf dem Beet hält Feuchte und bringt Stickstoff, lockt aber Schnecken (×1,3). Liegen lassen zeigt Heu auf dem Rasen. „Merken“ lässt sich im Schuppenmenü zurücksetzen.
+
+**Stand (14. Dezember, weitere Kulturen):** Dazu kommen Mangold, Erbse (Markerbse am Reisig), Rote Bete und Paprika (Jungpflanze nach den Eisheiligen) sowie die mehrjährigen Kräuter Schnittlauch, Thymian, Salbei und Pfefferminze (im Topf gekauft). Jede hat Saatfenster, Wärmesumme, Familie (Fuchsschwanz-, Hülsenfrucht-, Nachtschatten-, Lauch- und Lippenblütlergewächse), Stickstoffbedarf, Kc-Wert nach FAO-56, Schnecken-, Frost- und Läuseempfindlichkeit, Pflanzenbild mit Blüte, Samentüte und Rezept.
+- **Erbse** sammelt wie die Bohne Stickstoff (`LEGUM`): Sie braucht kaum Dünger und lässt etwas Stickstoff im Boden.
+- **Kräuter** bleiben über den Jahreswechsel stehen (`PEREN`), ziehen im Winter ein und blühen im Sommer (Schnittlauch und Salbei Juni, Thymian Juni bis Juli, Minze August). Dann kommen Bienen und Hummeln.
+- **Pfefferminze** wuchert: Jedes Jahr erobert sie ein freies Nachbarfeld im selben Beet, das Tagebuch vermerkt es. Neben ihr steht nichts gut (Mischkultur „belegt“).
+
 
 ---
 
@@ -176,7 +182,9 @@ Das ist Punkt 5 aus `08-oekosystem-und-regionen.md`. Die Entscheidungen von dort
 - **Hund** (`67-hund.js`): Reiter „Hund“ im Charaktermenü mit Name, Fell (braun, schwarz, hell, gefleckt), Größe, Ohren und „Kein Hund“. Er läuft mit, jagt eine sichtbare Katze weg („Wuff!“) und legt sich bei schnellem Tempo hin. Mit Hund bleiben nur 40 % der Katzen-Scharrtage. Etwa alle drei Wochen gräbt er ein Loch ins Beet (Schaden an der Pflanze). Mit einer Buddelecke im Rasen gräbt er dort. Gelbe Flecken bleiben drei Wochen, außer man gießt am selben oder nächsten Tag nach. Sein Menü bietet Streicheln, Rufen, „Fleck nachgießen“ und „Buddelecke anlegen“. Der Hund ist von Anfang an da (Fiete); „Kein Hund“ im Charaktermenü bleibt gespeichert.
 - **Vögel an Erdbeeren und Kirschen**: Amseln holen ohne Schutz etwa ein Viertel der Erdbeeren, Stare etwa ein Drittel der Kirschen. Das steht in der Ertragserklärung unter „Vögel“. Angepickte Beeren sind im Pflanzenbild zu sehen. Das Netz übers Beet (Cozy-Knopf und Planung) und das Netz über die Kirschkrone (Baumpflege, mit Aufgabe zur Reife) halten 90 % ab und sind im Garten zu sehen.
 - **Vogelscheuche** (`85c-vogelscheuche.js`): Sie wird im Schuppenmenü aufgestellt, mit Platzwahl wie beim Baum. Ihr Schutzkreis hat 3 m Radius und ist beim Antippen zu sehen. Sie wirkt anfangs zu 60 %, die Wirkung halbiert sich alle zwei Wochen (Gewöhnung). Umsetzen frischt sie auf. Anziehen wechselt Hut und Jacke.
-- **Offen**: Ameisen und Läuse mit Leimring (Tabelle in `08`), braune Spitzen an Pflanzen durch den Hund, Schwanzform des Hundes.
+- **Läuse, Ameisen und Leimring** (`45-baum.js`, Bild in `68-zustaende.js`): An Apfel, Kirsche, Zwetschge und Birne wachsen ab dem Austrieb Blattläuse an warmen Tagen. Ameisen melken sie und vertreiben Marienkäfer und Florfliegen: Mit Ameisen wachsen die Kolonien schneller und werden kaum gefressen. Meisen (Nistkasten), Marienkäfer und ab Juli harte Triebe bremsen sie. Läuse kosten Triebwachstum und bis zu einem Drittel der Ernte. Der neue Handgriff „Leimring gegen Ameisen“ (Februar bis Juni oder im Oktober) hält die Ameisen unten, dann bleiben die Läuse etwa bei einem Fünftel. Im Frühjahr schlägt eine Aufgabe den Ring vor. Am Stamm sieht man die Ameisenstraße und den grünen Leimring.
+- **Braune Spitzen durch den Hund** (`41-schaeden.js`): Alle drei bis fünf Wochen markiert der Hund eine Pflanze am Beetrand. Gießt man das Beet am selben oder nächsten Tag oder regnet es kräftig, passiert nichts. Sonst werden die Blattspitzen drei Wochen braun, und die Pflanze verliert etwas Ertrag. Die Pflanze zeigt „markiert“ mit Tipp, das Hundemenü bietet „Pflanze abspülen“.
+- **Schwanzform**: Rute, Ringelschwanz, buschig oder Stummel, im Charaktermenü.
 
 ---
 
@@ -209,7 +217,8 @@ Futterhaus, Netz, Hecke, Wasserschale, Buddelecke (aus `08`) sowie Vogelscheuche
 - **Vögel**: Ab 1 m Höhe kommen Heckenbrüter (Mönchsgrasmücke, Gimpel, Grünfink, Rotkehlchen, Buchfink, Stieglitz) öfter. Zur Beerenzeit kommen Stare, Gimpel und Grasmücken, dazu ein Gast mehr am Tag. Vögel sitzen auch oben auf der Hecke.
 - Hecken auf der Kameraseite werden durchscheinend, damit sie den Garten nicht verdecken.
 - **Wasserschale**: eine Tonschale auf kurzem Fuß, frei im Rasen platziert. Frisches Wasser hält bei Hitze zwei Tage, sonst vier; starker Regen füllt sie auf, bei Frost friert sie ein. Ist sie von Mai bis September voll, kommen Gäste öfter und es gibt einen Gast mehr am Tag. Vögel setzen sich an den Rand und baden, mit Spritzern. Das Menü erinnert daran, das Wasser im Sommer täglich zu wechseln (Hygiene, NABU-Empfehlung).
-- Offen: Schatten der Hecke als Fläche auf dem Rasen in der Sonnenansicht, Igel in der Wildhecke.
+- In der Sonnenansicht liegt der Schatten von Hecken und Schuppen als Fläche auf dem Rasen.
+- Unter einer Wildhecke, die mindestens ein Jahr steht und 1 m hoch ist, überwintert ein Igel im Laub, auch ohne Laubhaufen. Er frisst dann Schnecken wie der Igel aus dem Laubhaufen.
 
 ### 6.2 Gartenteich
 - Anlegen im Gartenbau: Form und Größe wählen, flache Uferzone.
@@ -239,7 +248,8 @@ Antippen des Schuppens öffnet einen Baukasten mit Vorschau, aufgebaut wie das C
 - Regenrinne und Fallrohr folgen der Dachform: beim Pultdach vorn, sonst an der Tonnenseite.
 - **Folge im Modell**: Für die Tonne zählt die Grundfläche des Daches mit Überstand (klein 6, mittel 9, groß 14 m²), nicht die Neigung. Der Abflussbeiwert hängt an der Eindeckung: Blech 0,95, Bitumen und Faserzement 0,9, Holzschindeln 0,8. Der Standardschuppen rechnet wie vorher mit 9 m² × 0,9.
 - Solarmodule: zwei bis vier Plätze je nach Größe, sichtbar auf dem Dach. Ihren Ertrag rechnet 6.5.
-- Offen: Schatten des Schuppens im Lichtmodell, Schuppen versetzen.
+- **Schatten**: Der Schuppen wirft im Lichtmodell Schatten (vier Wände in Traufhöhe plus halbe Dachhöhe), auf Beete und in der Sonnenansicht.
+- **Umsetzen**: „Schuppen umsetzen“ im Schuppenmenü (nicht während einer Baustelle). Tonne, Werkbank und Pumpe ziehen mit. Die Vorschau sagt, wie vielen Feldern der Schuppen am neuen Platz im Juni eine Stunde Sonne nimmt.
 
 ### 6.4 Ausbaustufen für Schuppen und Regentonne
 - Schuppen: mehr Werkzeug, eine Werkbank (Vogelscheuche und Nistkasten bauen), ein Regal für Saatgut und Reiser.
@@ -261,7 +271,9 @@ Entschieden: **keine Währung, keine Ziele zum Freischalten.** Alles ist von Anf
   - **Werkzeugwand** (1 Tag), vorn neben der Tür: Bauen geht ein Viertel schneller.
   - **Große Regentonne** (1 Tag): 500 statt 300 l. Sie füllt sich nur so schnell, wie das Dach Regen liefert; die zweite Tonne bleibt wie bisher.
 - Schuppenmenü und Gartenbau zeigen den Fortschritt: Schritt, Wetterregel, Grund für heute und Fertigtag.
-- Offen: das Regal für Saatgut und Reiser (keine klare Wirkung im Modell), Vogelscheuche und Nistkasten an der Werkbank selbst bauen, Pumpe mit Schlauch als eigenes Teil (der Verbraucher „Pumpe“ aus 6.5 rechnet sie schon).
+- **Werkbank**: Mit Werkbank entstehen Vogelscheuche und Nistkasten dort, je zwei Arbeitstage bei jedem Wetter. Das Werkstück liegt auf der Bank. Die fertige Vogelscheuche stellt man über das Schuppenmenü auf, der Nistkasten hängt gleich am Baum. Ohne Werkbank geht beides wie bisher sofort.
+- **Pumpe mit Schlauch** ist ein eigenes Ausbauteil (ein Tag): Tauchpumpe in der Tonne, Schlauchtrommel daneben. Hat sie Strom, holt die Figur zum Gießen den Schlauch statt der Kanne und gießt mit Strahl. Es ist dasselbe Wasser aus der Tonne. Ohne Pumpe sagt die Stromkarte „noch nicht eingebaut“.
+- **Regal**: Es wird nicht gebaut. Es hätte im Modell keine Wirkung, und die Regel lautet: Alles hat eine Folge im Modell.
 
 ### 6.5 Strom vom Schuppendach
 Solarmodule auf dem Schuppen liefern Strom für Dinge, die das Gärtnern leichter oder den Abend schöner machen. Damit es kein Selbstzweck ist, rechnet es das bestehende Modell:
@@ -290,7 +302,7 @@ Verbraucher, jeder mit einer echten Wirkung:
 Was bewusst fehlt: Ein Mähroboter. Das Mähen von Hand ist ein eigener schöner Handgriff im Spiel.
 
 **Stand (umgesetzt):** Modell in `46-strom.js`, Verbraucher in `28-schuppen.js`, Stromkarte, Abend, Lichterkette und Springbrunnen in `85h-strom.js`. Die Stromkarte ist über das Schuppenmenü („Strom und Akku“) und den Gartenbau erreichbar. Ohne Module verweist sie auf den Baukasten.
-- **Ertrag**: Jedes Modul hat 400 Wp. Die Monatswerte je kWp liegen in der Größenordnung von PVGIS für Süddeutschland, rund 1 150 kWh je kWp im Jahr. Die Wetterfolge kommt aus dem Modellwetter: Regentage sind trüb, der Monatsmittelwert bleibt gleich. Die Ausrichtung zählt (Pultdach nach Süden 1,0, Flachdach aufgeständert 0,95, Satteldach Ost-West 0,82). Schatten von Bäumen und Hecken auf dem Dach wird nach Sonnenhöhe gewichtet. Zwei Module auf dem Pultdach lieferten im Juni etwa 4,2 kWh am Tag, im Dezember 0,7 kWh, im Jahr rund 950 kWh. Am 14.12. mit PVGIS abgeglichen, siehe „Daten prüfen“: Seitdem liefern zwei Module im Juni gut 3,5 kWh am Tag, im Dezember knapp 1 kWh, im Jahr rund 890 kWh.
+- **Ertrag**: Jedes Modul hat 400 Wp. Die Wetterfolge kommt aus dem Modellwetter: Regentage sind trüb, der Monatsmittelwert bleibt gleich. Die Ausrichtung zählt (Pultdach nach Süden 1,0, Flachdach aufgeständert 0,97, Satteldach Ost-West 0,86). Schatten von Bäumen und Hecken auf dem Dach wird nach Sonnenhöhe gewichtet. **Geprüft (14. Dezember):** Monatswerte und Ausrichtung kommen aus dem PVGIS-Rechner der EU (Version 5.3, 1 kWp, 14 % Verluste, 15° nach Süden), je Standort (`PVLOC` in `46-strom.js`). Ulm liefert 1 056 kWh je kWp im Jahr. Zwei Module auf dem Pultdach liefern in Ulm im Juni etwa 3,7 kWh am Tag, im Dezember 0,7 kWh, im Jahr rund 850 kWh.
 - **Akku** 1 kWh mit 10 % Verlust. Tagsüber versorgt das Dach die Tagverbraucher in der gewählten Reihenfolge, der Überschuss lädt den Akku, der Rest verfällt. Abends kommt alles aus dem Akku. Die Karte zeigt den Tag (erzeugt, Akku am Abend, verfallen), Monatsbalken für erzeugt und gebraucht und je Verbraucher, ob er heute versorgt ist. Die Reihenfolge stellt man mit ▲▼ um, jeder Verbraucher lässt sich ein- und ausschalten.
 - **Verbraucher mit Wirkung im Modell:**
   - Tropfschlauch (April bis Anfang Oktober): gießt durstige Beete aus der Tonne mit etwa einem Fünftel weniger Wasser. Fehlt Wasser, springt der Regner aus der Leitung ein.
@@ -300,7 +312,8 @@ Was bewusst fehlt: Ein Mähroboter. Das Mähen von Hand ist ein eigener schöner
   - Lampe im Schuppen: für 6.4.
 - **Abend im Garten**: Ein Knopf in der Stromkarte hält die Zeit an. Himmel und Licht wechseln zur Dämmerung, die Kamera schwenkt zur Lichterkette, die Vögel schlafen. „Zurück zum Tag“ beendet den Abend, ebenso das Weiterlaufen der Zeit.
 - **Lichterkette** am Schuppen oder vom Schuppen zum nächsten Baum, in warmweiß, kaltweiß oder bunt. Sie leuchtet nur, wenn der Akku sie trägt. Nachtfalter flattern am Licht (warmweiß 2, kaltweiß 6, bunt 5, nur bei warmen Nächten), ab zwei Faltern jagt eine Fledermaus. Mit Zeitschaltuhr brennt sie bis 22 Uhr, sonst bis zum Morgen.
-- Offen: die Wirkung der Nachtfalter auf die Bestäubung im Modell, der Schlauch im Bild der Figur.
+- **Nachtfalter und Bestäubung**: Eine Lichterkette, die in warmen Nächten brennt, zieht Nachtfalter von den Blüten weg. In Versuchen kamen auf beleuchteten Wiesen rund 60 % weniger nächtliche Bestäuber an die Blüten, der Fruchtansatz sank um etwa 13 % (Knop et al. 2017, Nature). Im Modell tragen Nachtfalter ein Zehntel der Bestäubung von Kürbis, Gurke, Zucchini und Erdbeere. Kaltweiß die ganze Nacht nimmt davon alles, bunt 83 %, warmweiß ein Drittel; die Zeitschaltuhr (aus um 22 Uhr) lässt nur 30 % übrig. Die Stromkarte nennt den Verlust.
+- Der Schlauch ist im Bild der Figur zu sehen (siehe 6.4, Pumpe).
 
 ---
 
@@ -391,7 +404,7 @@ Im Modell ändert die Wahl den Start (Pflanzdatum, Größe), das Risiko (Keimung
 
 ### Ergebnis vom 14. Dezember
 
-**Solarstrom (PVGIS):** PVGIS 5.3 ist erreichbar. Für Ulm (Module 35° nach Süden, 14 % Verluste, Strahlung SARAH3 2005–2023) liefert es 1 115 kWh je kWp im Jahr. Das Modell hatte rund 1 200 kWh mit zu viel Sommer (Juni 5,2 statt 4,4 kWh je kWp und Tag) und zu wenig Dezember (0,9 statt 1,2). Die Monatswerte in `46-strom.js` sind jetzt die von PVGIS. Die Faktoren für die Ausrichtung passen: Ost-West mit 25° Neigung bringt bei PVGIS das 0,83-fache (Modell 0,82), flach aufgeständert mit 10–15° das 0,92- bis 0,95-fache (Modell 0,95).
+**Solarstrom (PVGIS):** PVGIS 5.3 ist erreichbar. Zwei Abfragen am selben Tag: einmal Ulm mit 35° (nahe am Optimum, 1 115 kWh je kWp im Jahr), einmal je Standort mit 15° nach Süden wie das Pultdach des Schuppens (Ulm 1 056 kWh). Das Modell nutzt die zweite Abfrage, je Standort (`PVLOC` in `46-strom.js`), weil die Module auf dem flachen Pultdach liegen. Die Faktoren für die Ausrichtung kommen aus derselben Abfrage: flach aufgeständert (10° Süd) 0,97, Satteldach Ost-West (30°) 0,86. Zwei Module liefern in Ulm im Juni rund 3,7 kWh am Tag, im Dezember 0,7 kWh, im Jahr rund 850 kWh.
 
 **Gartenvögel (NABU):** Die Ergebnisse je Bundesland sind über nabu.de nicht mehr zu bekommen. Die alten Ergebnisseiten sind nach dem Umbau der Seite verschwunden. Geprüft wurde deshalb gegen die bundesweite Tabelle der Stunde der Gartenvögel 2016, die die deutsche Wikipedia mit Quelle NABU zitiert (Anteil der Gärten mit der Art in einer Zählstunde im Mai). Ein Monat im Garten sieht mehr als eine Stunde, deshalb darf das Modell nicht darunter liegen und bei Arten, die nur überfliegen, etwas darüber.
 
@@ -439,11 +452,13 @@ Offen: **Eichelhäher** (25 %) und **Türkentaube** (19 %) gehören zu den 20 h�
 | Petersilie | 160 bis zum 1. Schnitt | 110 | passt |
 | Dill | 85 (Frischmarkt) | 70 | passt |
 | Tomate, Basilikum, Ringelblume, Phacelia | nicht in der Tabelle | 200, 80, 60, 80 | Quelle fehlt noch |
+| Mangold, Erbse, Rote Bete, Paprika, Schnittlauch, Thymian, Salbei, Pfefferminze (neu in Phase 3) | noch nicht nachgeschlagen | 150, 50, 160, 170, 80, 40, 60, 100 | offen, siehe unten |
 
 ### Weiter offen
 - **Vogelhäufigkeiten je Bundesland und im Winter**: sobald NABU die Auswertung wieder anbietet, sonst über die LBV-Ergebnisse für Bayern.
 - **Eichelhäher und Türkentaube** ins Spiel aufnehmen.
 - **Stickstoff** für Tomate, Basilikum, Ringelblume und Phacelia aus einer anderen Quelle belegen (zum Beispiel Düngeempfehlungen der Landesanstalten).
+- **Stickstoff der neuen Kulturen** (Mangold, Erbse, Rote Bete, Paprika, Schnittlauch, Thymian, Salbei, Pfefferminze) in Tabelle 4 nachschlagen. In der Runde, die sie angelegt hat, war gesetze-im-internet.de nicht erreichbar.
 - Neue Kulturen und Mechaniken gleich mit Quellen anlegen.
 
 ---

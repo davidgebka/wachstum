@@ -200,13 +200,14 @@ test('Haustiere: alter Spielstand mit GARD.dog bringt seinen Hund mit, dog=false
   await page.evaluate(() => window.__api.save());
   await altStand(page, { n: 'Bello', fur: 'schwarz', size: 'gross', ears: 'steh' }); await neuLaden(page);
   let g = await page.evaluate(() => { const G = window.__api.tx((o) => o.GARD); return { pets: G.pets, dog: G.dog }; });
-  expect(g.pets).toEqual([{ sp: 'hund', n: 'Bello', fur: 'schwarz', size: 'gross', ears: 'steh' }]);
-  expect(g.dog).toEqual({ n: 'Bello', fur: 'schwarz', size: 'gross', ears: 'steh' });
+  // Schwanzform (Version 0.16) ist ein neues Feld des Hundes: ältere Stände bekommen 'rute'
+  expect(g.pets).toEqual([{ sp: 'hund', n: 'Bello', fur: 'schwarz', size: 'gross', ears: 'steh', tail: 'rute' }]);
+  expect(g.dog).toEqual({ n: 'Bello', fur: 'schwarz', size: 'gross', ears: 'steh', tail: 'rute' });
   await altStand(page, false); await neuLaden(page);
   g = await page.evaluate(() => { const G = window.__api.tx((o) => o.GARD); return { pets: G.pets, dog: G.dog, corner: G.dogCorner }; });
   expect(g.pets).toEqual([]); expect(g.dog).toBe(false); expect(g.corner).toBeNull();
   await altStand(page, undefined); await neuLaden(page);
-  expect(await page.evaluate(() => window.__api.tx((o) => o.GARD.pets))).toEqual([{ sp: 'hund', n: 'Wolle', fur: 'schwarzweiss', size: 'mittel', ears: 'schlapp' }]);
+  expect(await page.evaluate(() => window.__api.tx((o) => o.GARD.pets))).toEqual([{ sp: 'hund', n: 'Wolle', fur: 'schwarzweiss', size: 'mittel', ears: 'schlapp', tail: 'rute' }]);
   // gespeichert wird die Liste und weiter der Spiegel GARD.dog für ältere Versionen
   await page.evaluate(() => window.__api.save());
   const s = await page.evaluate(() => JSON.parse(localStorage.getItem('wachstum-prototyp-v1')).gard);
@@ -350,8 +351,9 @@ test('R7: Strom je Standort, zwölf Monatswerte über null, Ulm wie bisher', asy
   const errors = await open(page);
   const v = await page.evaluate(() => window.__api.locsPvm());
   for (const k of ['ulm', 'genua', 'sanremo', 'laspezia', 'tokio', 'kyoto', 'kanazawa']) { expect(v[k], k).toHaveLength(12); v[k].forEach((x) => expect(x).toBeGreaterThan(0)); }
-  expect(v.ulm).toEqual([1.32, 2.25, 3.31, 4.11, 4.08, 4.43, 4.34, 4.03, 3.61, 2.45, 1.47, 1.21]);
-  expect(v.hamburg).toBeNull(); // ohne eigene Werte gelten die von Ulm
+  // seit dem Zusammenführen mit Version 0.16: PVGIS 15° nach Süden (Pultdach) für alle Standorte, auch Hamburg hat eigene Werte
+  expect(v.ulm).toEqual([1.03, 1.86, 2.97, 3.98, 4.19, 4.65, 4.51, 4.0, 3.33, 2.09, 1.18, 0.91]);
+  expect(v.hamburg).toHaveLength(12); expect(v.hamburg[0]).toBeLessThan(v.ulm[0]); // Norden: im Winter weniger
   expect(errors).toEqual([]);
 });
 

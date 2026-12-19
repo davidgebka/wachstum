@@ -55,6 +55,7 @@ const sanGard = () => {
   g.bath = g.bath && typeof g.bath === 'object' ? { x: fin(g.bath.x, -10, 10, 0), z: fin(g.bath.z, -10, 10, 0) } : null;
   g.dogCorner = g.dog && g.dogCorner && typeof g.dogCorner === 'object' ? { x: fin(g.dogCorner.x, -10, 10, 0), z: fin(g.dogCorner.z, -10, 10, 0) } : null;
   g.scare = g.scare && typeof g.scare === 'object' ? { x: fin(g.scare.x, -10, 10, 0), z: fin(g.scare.z, -10, 10, 0), y: Math.round(fin(g.scare.y, 2000, 2200, 2026)), d: Math.round(fin(g.scare.d, 1, 366, 100)), hat: Math.round(fin(g.scare.hat, 0, 3, 0)), coat: Math.round(fin(g.scare.coat, 0, 3, 0)) } : null;
+  if (g.made && g.made.scare) g.made = { scare: true }; else delete g.made; // an der Werkbank gebaut, noch nicht aufgestellt
   if (g.nest) g.nest = Math.round(fin(g.nest, 2000, 2200, 0)) || undefined; else delete g.nest; // Nistkasten: ab diesem Jahr wohnen Meisen darin
   if (g.paths) g.paths = Array.isArray(g.paths) ? g.paths.slice(0, 8).filter((q) => Array.isArray(q) && (q.length === 4 || q.length === 5)).map((q) => q.map((v, i) => fin(v, i === 4 ? -180 : -20, i === 4 ? 180 : 20, 0))) : undefined;
   const seen = {};
@@ -104,7 +105,7 @@ const evOfBed = (b) => {
   const seen = {}, out = [];
   b.cells.forEach((c) => c.plan.forEach((p) => {
     const id = p.k + p.a; if (seen[id]) return; seen[id] = 1; const nm = nmK(p.k);
-    if (isPerennial(p.k)) { if (p.a <= 1) { out.push([118, nm + 'blüte']); out.push([(p.hw || [p.m])[0] + 8, nm + 'ernte']); } return; } // junge Pflanzen tragen erst nächstes Jahr
+    if (isPerennial(p.k)) { if (p.a <= 1) { out.push([PERBL[p.k] ? PERBL[p.k][0] : 118, nm + (PERBL[p.k] ? ' blüht' : 'blüte')]); out.push([(p.hw || [p.m])[0] + 8, nm + (PERBL[p.k] ? ': erster Schnitt' : 'ernte')]); } return; } // junge Pflanzen tragen erst nächstes Jahr
     out.push([p.a, nm + (SOWN[p.k] ? ' gesät' : VERB[p.k] ? ' gelegt' : ' gepflanzt')]);
     if (!NOHARV[p.k]) out.push([Math.min(endOf(p) - 2, (p.hw || [p.m])[0] + 6), nm + ' reif']);
     else out.push([Math.min(endOf(p) - 2, p.m), nm + ' blüht']);

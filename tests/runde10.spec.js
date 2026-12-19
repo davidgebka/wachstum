@@ -15,8 +15,8 @@ test('Sprüche: jede Handlung hat zehn Varianten, nie zweimal hintereinander der
   const errors = await open(page);
   const n = await page.evaluate(() => window.__api.says());
   ['poop', 'twigs', 'nest', 'water', 'spray', 'comp', 'leaf', 'slug', 'fleece', 'turn', 'roof', 'cut', 'plant', 'clear', 'pile', 'done', 'pre', 'pick', 'pet',
-    'Tcut', 'Tthin', 'TwaterT', 'TfleeceT', 'Tband', 'Tfall', 'Trake', 'Tmumien', 'Tmonilia', 'Tgraft', 'Treiser',
-    'tool_leiter', 'tool_spaten', 'tool_gabel', 'tool_rechen', 'tool_vlies', 'tool_kasten', 'tool_kanne', 'tool_schirm', 'tool_maeher'].forEach((k) => expect(n[k], k).toBeGreaterThanOrEqual(10));
+    'Tcut', 'Tthin', 'TwaterT', 'TfleeceT', 'Tband', 'Tfall', 'Trake', 'Tmumien', 'Tmonilia', 'Tgraft', 'Treiser', 'Tleim',
+    'tool_leiter', 'tool_spaten', 'tool_gabel', 'tool_rechen', 'tool_vlies', 'tool_kasten', 'tool_kanne', 'tool_schirm', 'tool_maeher', 'tool_schlauch'].forEach((k) => expect(n[k], k).toBeGreaterThanOrEqual(10));
   const seq = await page.evaluate(() => Array.from({ length: 40 }, () => window.__api.sayV('slug')));
   expect(new Set(seq).size).toBeGreaterThanOrEqual(6);
   for (let i = 1; i < seq.length; i++) expect(seq[i]).not.toBe(seq[i - 1]);

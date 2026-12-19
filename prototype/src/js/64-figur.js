@@ -260,7 +260,8 @@ const drawChr = (g, ch, pose, f, back, blink, ex) => {
   if (dig || rake) { workTool(g, pose, f, handB, hand, ex.tool, by); if (stepLeg) stepLeg(); }
   if (reach && ex.tool === 'pick') { circ(hand[0] + 2, hand[1] - 10, 8, '#c8323c'); g.strokeStyle = '#4b6b2a'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(hand[0] + 2, hand[1] - 15); g.lineTo(hand[0] + 5, hand[1] - 22); g.stroke(); }
   if (reach && ex.tool !== 'pick') { g.strokeStyle = '#7f8a86'; g.lineWidth = 4; const o = f % 2 ? 7 : 0; g.beginPath(); g.moveTo(hand[0] - 4, hand[1] - 6); g.lineTo(hand[0] - 8 - o, hand[1] - 28); g.moveTo(hand[0] + 4, hand[1] - 6); g.lineTo(hand[0] + 8 + o, hand[1] - 28); g.stroke(); g.strokeStyle = '#c9553a'; g.lineWidth = 3; g.beginPath(); g.arc(hand[0] - 5, hand[1] + 2, 4, 0, 7); g.arc(hand[0] + 5, hand[1] + 2, 4, 0, 7); g.stroke(); }
-  if (pose === 'water') { const [hx, hy2] = hand; rr(hx - 4, hy2 - 6, 30, 24, 6, '#5f9a8a'); rr(hx - 4, hy2 - 6, 30, 6, 3, '#78b2a2'); g.strokeStyle = '#5f9a8a'; g.lineWidth = 5; g.beginPath(); g.moveTo(hx + 24, hy2); g.lineTo(hx + 40, hy2 - 12); g.stroke(); g.fillStyle = 'rgba(120,180,220,0.85)'; for (let q = 0; q < 6; q++) { const k = (q * 8 + f * 4) % 48; g.beginPath(); g.arc(hx + 42 + k * 0.28 + (q % 2) * 2, hy2 - 6 + k * 1.4, 2.4 - k * 0.02, 0, 7); g.fill(); }
+  if (pose === 'water' && ex.tool === 'hose') { const [hx, hy2] = hand; g.strokeStyle = '#3f8a4a'; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); g.moveTo(hx + 2, hy2 + 2); g.quadraticCurveTo(hx - 30, hy2 + 40, hx - 70, CH - 12); g.stroke(); rr(hx - 2, hy2 - 5, 20, 9, 3, '#e2a33a'); g.fillStyle = 'rgba(120,180,220,0.85)'; for (let q = 0; q < 9; q++) { const k = (q * 7 + f * 5) % 63; g.beginPath(); g.arc(hx + 22 + k * 0.6, hy2 - 4 + k * 0.03 * k, 2.2 - k * 0.015, 0, 7); g.fill(); } }
+  else if (pose === 'water') { const [hx, hy2] = hand; rr(hx - 4, hy2 - 6, 30, 24, 6, '#5f9a8a'); rr(hx - 4, hy2 - 6, 30, 6, 3, '#78b2a2'); g.strokeStyle = '#5f9a8a'; g.lineWidth = 5; g.beginPath(); g.moveTo(hx + 24, hy2); g.lineTo(hx + 40, hy2 - 12); g.stroke(); g.fillStyle = 'rgba(120,180,220,0.85)'; for (let q = 0; q < 6; q++) { const k = (q * 8 + f * 4) % 48; g.beginPath(); g.arc(hx + 42 + k * 0.28 + (q % 2) * 2, hy2 - 6 + k * 1.4, 2.4 - k * 0.02, 0, 7); g.fill(); }
     g.strokeStyle = 'rgba(120,180,220,0.55)'; g.lineWidth = 1.6; const sy = hy2 + 62; if (sy < 236) [-1, 1].forEach((d) => { g.beginPath(); g.arc(hx + 58 + d * (5 + f), Math.min(234, sy), 3, Math.PI, Math.PI * 1.9); g.stroke(); }); }
   if (pose === 'basket') { const yb = ty + 52; g.strokeStyle = '#a5763a'; g.lineWidth = 4; g.beginPath(); g.arc(cx, yb, 20, Math.PI, 0); g.stroke(); circ(cx - 10, yb - 2, 7, '#e0603f'); circ(cx + 6, yb - 4, 7, '#7aa84e'); rr(cx - 26, yb, 52, 26, 8, '#c8964f'); g.fillStyle = '#b07f3e'; g.fillRect(cx - 26, yb + 9, 52, 3); g.fillRect(cx - 26, yb + 17, 52, 3); }
   // Kopf
@@ -333,7 +334,7 @@ const chr = new THREE.Mesh(chrGeo, chrM); chr.visible = false; scene.add(chr);
 // ---------- Große Werkzeuge: holt die Figur aus dem Schuppen (die Gießkanne an der Regentonne) ----------
 // Reine Darstellung: die Arbeit ist über CMD schon erledigt, der Gang zum Schuppen ändert nichts an der Rechnung.
 const BIGT = { pond: 'spaten', cover: 'rechen', comp: 'spaten', turn: 'gabel', clear: 'gabel', pile: 'rechen', fleece: 'vlies', roof: 'vlies', nest: 'kasten', water: 'kanne', Tcut: 'leiter', Tpick: 'leiter', Tthin: 'leiter', Tmumien: 'leiter', Tmonilia: 'leiter', Trake: 'rechen', TfleeceT: 'vlies', TwaterT: 'kanne', Thotel: 'kasten', Tnest: 'kasten' };
-const toolSpot = (k) => (k === 'kanne' ? { x: BARREL.x - 0.05, z: BARREL.z + 0.5 } : { x: SHED.x - 0.18 * SHED.w, z: SHED.z + SHED.d / 2 + 0.5 });
+const toolSpot = (k) => (k === 'kanne' || k === 'schlauch' ? { x: BARREL.x - 0.05, z: BARREL.z + 0.5 } : { x: SHED.x - 0.18 * SHED.w, z: SHED.z + SHED.d / 2 + 0.5 });
 const drawTool = (g, k, m) => {
   g.save(); g.translate((CW - 160) / 2, 0); const cx = 80, lean = m === 'lean';
   const line = (x0, y0, x1, y1, w, col) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); };
@@ -371,6 +372,10 @@ const drawTool = (g, k, m) => {
     line(lean ? cx + 56 : cx + 62, lean ? 128 : 136, x, y, 4.5, '#6f7a76'); line(lean ? cx + 50 : cx + 56, lean ? 130 : 138, lean ? cx + 62 : cx + 68, lean ? 126 : 134, 6, '#3f4a46');
     rr(x - 22, y - 6, 44, 14, 6, '#5e8a6e'); for (let o = -16; o <= 16; o += 8) line(x + o, y - 4, x + o + 4, y + 6, 1.6, '#c9d6cf');
     g.fillStyle = '#3c3a36'; g.beginPath(); g.arc(x - 18, y + 8, 10, 0, 7); g.fill(); g.fillStyle = '#c8c2b0'; g.beginPath(); g.arc(x - 18, y + 8, 3.5, 0, 7); g.fill();
+  } else if (k === 'schlauch') { // Schlauch aufgerollt über der Schulter oder am Boden
+    const x = lean ? cx + 52 : cx + 20, y = lean ? 214 : 132; g.strokeStyle = '#3f8a4a'; g.lineWidth = 5;
+    [0, 1, 2].forEach((q) => { g.beginPath(); g.ellipse(x + q * 3, y + (lean ? 0 : q * 2), lean ? 20 : 16, lean ? 9 : 22, 0, 0, Math.PI * 2); g.stroke(); });
+    line(x + 18, y + 6, x + 30, y + 16, 4, '#e2a33a');
   } else if (k === 'kanne') {
     const x = lean ? cx + 40 : cx + 22, y = lean ? 206 : 150;
     rr(x, y, 30, 24, 6, '#5f9a8a'); rr(x, y, 30, 6, 3, '#78b2a2'); line(x + 26, y + 12, x + 42, y - 2, 5, '#5f9a8a'); g.strokeStyle = '#4c8072'; g.lineWidth = 3.5; g.beginPath(); g.arc(x + 15, y + 2, 10, Math.PI, 0); g.stroke();
@@ -389,7 +394,7 @@ const FIG = { x: 0, z: 0, path: [], face: 1, back: false, pose: 'idle', t: 0, go
 let figRec = null; // Rundgang: Arbeiten erst sammeln, dann nacheinander zeigen
 const figDo = (target, pose, line, fx, what) => {
   if (!isCozy()) return; if (figRec) { figRec.push([target, pose, line, fx, what]); return; } FIG.slow = false;
-  const tool = BIGT[what] || null;
+  const tool = what === 'water' && pumpOn(today()) ? 'schlauch' : BIGT[what] || null;
   if (tool && FIG.carry !== tool && target && st.speed < 1) { const at = toolSpot(tool); walkTo(at.x, at.z); FIG.queue = { fetch: tool, target, pose, line, fx, what }; say(sayV('tool_' + tool), 2400); }
   else { if (tool) FIG.carry = tool; if (target) walkTo(target.x, target.z, target); FIG.queue = { pose, line, fx, what }; }
   FIG.ia = null; FIG.mow = null;
@@ -552,7 +557,7 @@ const figTick = (t, dt) => {
   if (act === 'climb' && FIG.climb) [pose, f, lift] = climbAt(t - FIG.act.t0, FIG.climb), back = true;
   const blink = (pose === 'idle' || pose === 'sit') && !FIG.back && !REDUCE && t % 3900 < 140;
   const hold = FIG.carry === 'schirm' ? 'schirm' : FIG.carry === 'maeher' && (moving || FIG.mow) ? 'push' : '';
-  const tool = pose === 'dig' ? FIG.carry : pose === 'reach' && FIG.climb && FIG.climb.pick ? 'pick' : '';
+  const tool = pose === 'dig' ? FIG.carry : pose === 'water' && FIG.carry === 'schlauch' ? 'hose' : pose === 'reach' && FIG.climb && FIG.climb.pick ? 'pick' : '';
   const tx = texChr(pose, f, back, blink, { jacket: FIG.jacket, hold, tool, rast: pose === 'sit' ? RAST.kit : '' }); if (chrM.map !== tx) { chrM.map = tx; chrM.needsUpdate = true; }
   const sc = CHRH * (st.lvl === 'garden' ? 1 : 1);
   const breathe = pose === 'idle' && !REDUCE ? 1 + 0.012 * Math.sin(t / 650) : 1;
@@ -560,7 +565,7 @@ const figTick = (t, dt) => {
   const cd = camDir(st.az, st.el); chr.rotation.set(0, Math.atan2(cd.x, cd.z), 0);
   if (lift && FIG.climb) { const [lx, lz] = onLadder(FIG.climb, lift); chr.position.set(lx + cd.x * 0.08, 0.004 + lift, lz + cd.z * 0.08); } else chr.position.set(FIG.x, 0.004, FIG.z);
   // getragenes oder abgestelltes Werkzeug: dieselbe Fläche wie die Figur, ein Hauch näher zur Kamera
-  const tk = FIG.carry && !(act === 'water' && FIG.carry === 'kanne') && act !== 'dig' && act !== 'rake' && !(act === 'climb' && FIG.climb) ? FIG.carry : null; chrTool.visible = !!tk;
+  const tk = FIG.carry && !(act === 'water' && (FIG.carry === 'kanne' || FIG.carry === 'schlauch')) && act !== 'dig' && act !== 'rake' && !(act === 'climb' && FIG.climb) ? FIG.carry : null; chrTool.visible = !!tk;
   ladderAt(act === 'climb' && FIG.climb ? FIG.climb : null);
   if (tk) { const tt = texTool(tk, moving || !act && (tk !== 'maeher' || FIG.mow) ? 'carry' : 'lean'); if (toolM.map !== tt) { toolM.map = tt; toolM.needsUpdate = true; } chrTool.scale.copy(chr.scale); chrTool.position.set(FIG.x + cd.x * 0.03, 0.004, FIG.z + cd.z * 0.03); chrTool.rotation.copy(chr.rotation); }
   // nach der gezeigten Arbeit zurück zur vorigen Ansicht

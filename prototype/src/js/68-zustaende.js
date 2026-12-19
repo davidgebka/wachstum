@@ -4,6 +4,14 @@
 const stG = new THREE.Group(); scene.add(stG);
 const fleeceM = new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: 0x9a9a96, transparent: true, opacity: 0.5, side: THREE.DoubleSide, depthWrite: false });
 const bandM = new THREE.MeshLambertMaterial({ color: 0xe8d9a0 });
+// Leimring (grünlich, glänzend) und Ameisenstraße am Stamm (die Ameisen zeigen, dass oben Läuse sitzen)
+const leimM = new THREE.MeshLambertMaterial({ color: 0x6f7f3a, emissive: 0x1a2008 });
+const antM = new THREE.MeshBasicMaterial({ color: 0x1b1410 });
+const treeLeimOn = (t, d) => { const r = TSIM[t.id]; return TACTS.some((e) => e.t === 'leim' && e.tr === t.id && e.y === st.year && d >= e.d) || (!!r && r.leim && !TACTS.some((e) => e.t === 'leim' && e.tr === t.id && e.y === st.year) && d < 200); };
+// Läuse an Tag d (0–1) und ob Ameisen den Stamm hochlaufen
+// Stammdicke in Höhe h: trunkR aus 60-szene.js
+const treeLausAt = (t, d) => { const r = TSIM[t.id]; if (!r || !r.laus) return 0; return r.laus[Math.max(1, Math.min(366, Math.floor(d)))] || 0; };
+const treeAntsAt = (t, d) => treeLausAt(t, d) > 0.05 && !treeLeimOn(t, d) && WX.tmax[Math.max(1, Math.min(366, Math.floor(d)))] > 12;
 // Vogelnetz: dunkelgrünes Gitter, über Beet (Tunnel) oder Baumkrone
 const netM = new THREE.MeshBasicMaterial({ map: (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); g.strokeStyle = 'rgba(40,70,50,0.9)'; g.lineWidth = 3; for (let i = 0; i <= 64; i += 16) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 64); g.stroke(); g.beginPath(); g.moveTo(0, i); g.lineTo(64, i); g.stroke(); } const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(10, 10); return t; })(), transparent: true, side: THREE.DoubleSide, depthWrite: false });
 const treeNetOn = (t, d) => TACTS.some((e) => e.t === 'netT' && e.tr === t.id && e.y === st.year && d >= e.d && d <= seas('netzBis'));
@@ -23,7 +31,8 @@ const updStates = (d, solo) => {
   const q = Math.floor(d);
   const gm = BEDS.map((b) => !solo && grassMulchOn(b, q)), bn = BEDS.map((b) => !solo && b.net), tn = GARD.trees.map((t) => treeNetOn(t, q));
   const dc = GARD.trees.map((t) => discOf(t, q)), bf = BEDS.map((b) => !solo && fleeceOnAt(b, q)), tf = GARD.trees.map((t) => treeFleeceOn(t, q)), tb = GARD.trees.map((t) => treeBandOn(t, q));
-  const key = q + '|' + planVer + '|' + simVer + '|' + !!solo + '|' + bf.join('') + gm.join('') + bn.join('') + tn.join('') + tf.join('') + tb.join('') + dc.join(',') + GARD.trees.map((t) => t.id + t.x + t.z).join();
+  const tl = GARD.trees.map((t) => (treeLeimOn(t, q) ? 1 : 0) + (treeAntsAt(t, q) ? 2 : 0) );
+  const key = q + '|' + planVer + '|' + simVer + '|' + !!solo + '|' + bf.join('') + gm.join('') + bn.join('') + tn.join('') + tf.join('') + tb.join('') + tl.join('') + dc.join(',') + GARD.trees.map((t) => t.id + t.x + t.z).join();
   if (key === stKey) return; stKey = key;
   stG.children.slice().forEach((m) => stG.remove(m));
   BEDS.forEach((b, n) => {
@@ -37,9 +46,13 @@ const updStates = (d, solo) => {
   GARD.trees.forEach((t, n) => {
     if (dc[n]) { const m = new THREE.Mesh(STG.disc, dc[n] === 'mulchT' ? discMulchM : discSoilM); m.scale.set(DISCR, DISCR, 1); m.rotation.x = -Math.PI / 2; m.position.set(t.x, 0.012, t.z); m.userData.disc = t.id + ':' + dc[n]; stG.add(m); }
     if (tn[n]) { const g = treeGeoAt(t, q), m = new THREE.Mesh(STG.ball, netM); m.scale.set(g.R * 1.1, Math.max(0.4, (g.H - g.cy) * 1.12), g.R * 1.1); m.position.set(t.x, g.cy, t.z); m.renderOrder = 2; m.userData.netT = t.id; stG.add(m); }
-    if (!tf[n] && !tb[n]) return; const g = treeGeoAt(t, q);
+    if (!tf[n] && !tb[n] && !tl[n]) return; const g = treeGeoAt(t, q);
+    const stem = ulOf(t.art, t.ul).stem;
+    if (tl[n] & 1) { const m = new THREE.Mesh(STG.tube, leimM); const rr = trunkR(t, 0.75) + 0.012; m.scale.set(rr, 1.4, rr); m.position.set(t.x, 0.75, t.z); m.userData.leim = t.id; stG.add(m); }
+    if (tl[n] & 2) { for (let i = 0; i < 14; i++) { const h = 0.1 + (stem - 0.1) * i / 13, a = 0.6 + 0.35 * Math.sin(i * 1.7 + q), m = new THREE.Mesh(STG.ball, antM); m.scale.set(0.012, 0.018, 0.012); const rr = trunkR(t, h) + 0.008; m.position.set(t.x + Math.cos(a) * rr, h, t.z + Math.sin(a) * rr); m.userData.ant = t.id; stG.add(m); } }
+    if (!tf[n] && !tb[n]) return;
     if (tf[n]) { const m = new THREE.Mesh(STG.ball, fleeceM); m.scale.set(g.R * 1.08, Math.max(0.4, (g.H - g.cy) * 1.1), g.R * 1.08); m.position.set(t.x, g.cy, t.z); m.renderOrder = 2; m.userData.fleeceT = t.id; stG.add(m); }
-    if (tb[n]) { const m = new THREE.Mesh(STG.tube, bandM); const rr = Math.max(0.035, (g.r || 0.06) * 1.15); m.scale.set(rr, 1, rr); m.position.set(t.x, 0.55, t.z); m.userData.band = t.id; stG.add(m); }
+    if (tb[n]) { const m = new THREE.Mesh(STG.tube, bandM); const rr = trunkR(t, 0.55) + 0.015; m.scale.set(rr, 1.6, rr); m.position.set(t.x, 0.55, t.z); m.userData.band = t.id; stG.add(m); }
   });
 };
 // Baumscheiben ohne Gras: [x, z, Radius] (die Wiese lässt sie aus, 93-wiese.js)

@@ -17,8 +17,9 @@ const DOGFUR = { braun: ['#a8733f', '#7f5429', '#e9cfa6'], schwarz: ['#35302d', 
   // schwarz-weiß: schwarzes Fell, weißer Bauch, Schnauze und Pfoten (hell), weiße Flecken (4. Eintrag), Knopffarbe als Verlauf (5.)
   schwarzweiss: ['#2b2725', '#1c1917', '#f6f3ec', ['#f6f3ec', '#f6f3ec'], 'linear-gradient(135deg,#2b2725 50%,#f6f3ec 50%)'] };
 const DOGSZ = { klein: 0.72, mittel: 1, gross: 1.3 };
-const DOG0 = { n: 'Fiete', fur: 'braun', size: 'mittel', ears: 'schlapp' };
-const sanDog = (o) => (o && typeof o === 'object' ? { n: cleanTxt(o.n, 18) || petDef('hund').n, fur: DOGFUR[o.fur] ? o.fur : petDef('hund').fur, size: DOGSZ[o.size] ? o.size : petDef('hund').size, ears: o.ears === 'steh' ? 'steh' : 'schlapp' } : null);
+const DOG0 = { n: 'Fiete', fur: 'braun', size: 'mittel', ears: 'schlapp', tail: 'rute' };
+const DOGTAIL = [['rute', 'Rute'], ['ringel', 'Ringelschwanz'], ['buschig', 'buschig'], ['stummel', 'Stummel']];
+const sanDog = (o) => (o && typeof o === 'object' ? { n: cleanTxt(o.n, 18) || petDef('hund').n, fur: DOGFUR[o.fur] ? o.fur : petDef('hund').fur, size: DOGSZ[o.size] ? o.size : petDef('hund').size, ears: o.ears === 'steh' ? 'steh' : 'schlapp', tail: DOGTAIL.some(([k]) => k === o.tail) ? o.tail : petDef('hund').tail } : null);
 // Rückfallwerte gelten nur, wenn das Paket nichts angibt: petDef(Art) und petNames(Art) lesen zuerst REG.pets.def und REG.pets.names
 const petDef = (sp) => Object.assign({}, PETSP[sp].def, REG.pets && REG.pets.def && REG.pets.def[sp]);
 const petNames = (sp) => (REG.pets && REG.pets.names && REG.pets.names[sp]) || PETSP[sp].names;
@@ -32,7 +33,7 @@ const sanCat = (o) => (o && typeof o === 'object' ? { n: cleanTxt(o.n, 18) || pe
 const PETSP = {
   hund: {
     n: 'Hund', max: 1, id: 'dog', pre: 'd', def: DOG0, san: sanDog, names: ['Fiete', 'Bello'],
-    opts: [['fur', 'Fell', 'sw', Object.keys(DOGFUR).map((k) => [k, k, DOGFUR[k][4] || DOGFUR[k][0]])], ['size', 'Größe', 'chip', [['klein', 'klein'], ['mittel', 'mittel'], ['gross', 'groß']]], ['ears', 'Ohren', 'chip', [['schlapp', 'Schlappohren'], ['steh', 'Stehohren']]]],
+    opts: [['fur', 'Fell', 'sw', Object.keys(DOGFUR).map((k) => [k, k, DOGFUR[k][4] || DOGFUR[k][0]])], ['size', 'Größe', 'chip', [['klein', 'klein'], ['mittel', 'mittel'], ['gross', 'groß']]], ['ears', 'Ohren', 'chip', [['schlapp', 'Schlappohren'], ['steh', 'Stehohren']]], ['tail', 'Schwanz', 'chip', DOGTAIL]],
     note: 'Der Hund verjagt Katzen, dann scharren sie seltener in der Saat. Er gräbt aber auch mal ein Loch ins Beet (eine Buddelecke hilft), und gelbe Flecken im Rasen verschwinden, wenn man gleich nachgießt.'
   },
   katze: {

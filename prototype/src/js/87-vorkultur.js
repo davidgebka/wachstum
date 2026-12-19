@@ -48,6 +48,7 @@ const shopList = () => {
     if (o.k === 'P') { what = 'Pflanzkartoffeln'; qty = n + ' Knollen, etwa ' + kg(n * 0.07) + ' kg'; }
     else if (o.k === 'Z') { what = 'Steckzwiebeln'; qty = o.f + ' Stück'; }
     else if (o.k === 'R') { what = 'Erdbeerpflanzen'; qty = n + ' Pflanzen'; }
+    else if (isPerennial(o.k)) { what = 'Kräuter im Topf'; qty = n + (n === 1 ? ' Topf' : ' Töpfe'); }
     else if (SOWN[o.k] && o.k !== 'G') { what = 'Saatgut, Direktsaat'; qty = m + ' m Reihe'; }
     else if (o.k === 'G') { what = 'Saatgut, breitwürfig'; qty = (o.f * CELL * CELL).toFixed(1).replace('.', ',') + ' m²'; }
     else if (PRE[o.k]) { what = 'Samen für die Fensterbank oder Jungpflanzen'; qty = Math.ceil(n * 1.3) + ' Korn oder ' + n + (n === 1 ? ' Pflanze' : ' Pflanzen'); }

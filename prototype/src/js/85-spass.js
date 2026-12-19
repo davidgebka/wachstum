@@ -26,6 +26,7 @@ const GLOSS = [
   ['wickler', /gürtel|wickler/i, 'Gürtel gegen Raupen: Die Raupen des Apfelwicklers suchen am Stamm ein Versteck zum Verpuppen. In der Wellpappe fängt man sie.'],
   ['krank', /kranke blätter|krautfäule/i, 'Krautfäule: ein Pilz, der bei nassem Wetter Tomaten und Kartoffeln befällt. Kranke Blätter früh abzupfen bremst ihn.'],
   ['mumien', /mumien|faule früchte/i, 'Fruchtmumien: eingetrocknete, faule Früchte am Baum. Aus ihnen kommt im Frühjahr der Pilz zurück.'],
+  ['leim', /leimring|ameisen/i, 'Leimring: ein Klebeband um den Stamm. Ameisen kommen nicht mehr hoch und können die Läuse nicht mehr gegen Marienkäfer verteidigen.'],
   ['laeuse', /läuse/i, 'Blattläuse: Ein Wasserstrahl spült sie ab. Marienkäfer und Meisen fressen sie auch.']
 ];
 const glossOf = (txt) => GLOSS.find((g) => g[1].test(txt));
@@ -45,7 +46,7 @@ const czWhy = (t) => {
 };
 ACT.czWhy = (el) => { czWhyK = czWhyK === el.dataset.k ? '' : el.dataset.k; renderPanel(); };
 // Baumaufgaben kurz: der genaue Text steht hinter „Warum?“
-const TSHORT = { cut: 'schneiden', thin: 'Früchte ausdünnen', waterT: 'gießen', fleeceT: 'Blüten vor Frost schützen', band: 'Gürtel gegen Raupen', fall: 'Fallobst aufsammeln', rake: 'krankes Laub rechen', mumien: 'faule Früchte abnehmen', monilia: 'welke Triebe schneiden', graft: 'veredeln', reiser: 'Edelreiser holen' };
+const TSHORT = { cut: 'schneiden', thin: 'Früchte ausdünnen', waterT: 'gießen', fleeceT: 'Blüten vor Frost schützen', band: 'Gürtel gegen Raupen', fall: 'Fallobst aufsammeln', rake: 'krankes Laub rechen', mumien: 'faule Früchte abnehmen', monilia: 'welke Triebe schneiden', graft: 'veredeln', reiser: 'Edelreiser holen', leim: 'Leimring gegen Ameisen' };
 const czTreeLine = (t) => {
   if (/^T:(hotel|nest)/.test(t.act)) return t.t.replace(/: .*$/, '');
   const ta = t.act.split(':')[1], tr = treeById(t.tr);
@@ -58,7 +59,7 @@ const czTreeLine = (t) => {
 // ---------- Gießen fragen, wenn es zum ersten Mal trocken ist ----------
 const czNewDay = (d) => { czMoments(d); czWishDay(d); czWaterNew(d); };
 // ---------- Schöne Momente: gute Nachrichten aus dem Modell; Vorspulen hält dafür nicht an, sondern erzählt sie danach ----------
-const MOMBLOOM = { T: 'Die Tomaten blühen.', R: 'Die Erdbeeren blühen.', Q: 'Der Kürbis blüht.', U: 'Die Gurken blühen.', Y: 'Die Zucchini blühen.', X: 'Der Dill blüht gelb.', P: 'Die Kartoffeln blühen.' };
+const MOMBLOOM = { T: 'Die Tomaten blühen.', R: 'Die Erdbeeren blühen.', Q: 'Der Kürbis blüht.', U: 'Die Gurken blühen.', Y: 'Die Zucchini blühen.', X: 'Der Dill blüht gelb.', P: 'Die Kartoffeln blühen.', c: 'Der Schnittlauch blüht lila, die Hummeln kommen.', t: 'Der Thymian blüht.', s: 'Der Salbei blüht blau.', m: 'Die Minze blüht.' };
 let momD = -1;
 const momentsOf = (d) => {
   const out = [], seen = new Set();
@@ -192,6 +193,13 @@ const RCP = [
   ['zucchini', 'Zucchinipfanne', { Y: 1.5, Z: 0.1 }],
   ['radies', 'Radieschenbrot', { D: 0.2 }],
   ['spinat', 'Spinat mit Kartoffeln', { N: 0.4, P: 0.5 }],
+  ['mangold', 'Mangold-Quiche', { A: 0.6, Z: 0.05 }],
+  ['erbsen', 'Erbsen mit Minze', { H: 0.4, m: 0.02 }],
+  ['bete', 'Rote-Bete-Salat', { V: 0.5 }],
+  ['paprika', 'Gefüllte Paprika', { I: 0.6, T: 0.3 }],
+  ['quark', 'Kartoffeln mit Kräuterquark', { P: 0.6, c: 0.05 }],
+  ['salbei', 'Salbeibutter zu Nudeln', { s: 0.02 }],
+  ['tee', 'Frischer Minztee', { m: 0.05 }],
   ['endiv', 'Endiviensalat', { E: 0.3 }],
   ['feld', 'Feldsalat mit Kartoffeldressing', { F: 0.1, P: 0.2 }],
   ['apfelmus', 'Apfelmus', { Ap: 1 }],
@@ -267,7 +275,7 @@ ACT.czRund = () => {
 };
 const rgTick = () => { if (rgQ.length && !FIG.path.length && !FIG.act && !FIG.queue && isCozy()) figDo(...rgQ.shift()); };
 // ---------- Wunschgemüse: drei Wünsche fürs Jahr, Erinnerung zur Säzeit, Feier bei der ersten Ernte ----------
-const WISHK = ['T', 'S', 'C', 'K', 'B', 'P', 'Q', 'Z', 'L', 'E', 'F', 'b', 'U', 'Y', 'D', 'N'];
+const WISHK = ['T', 'S', 'C', 'K', 'B', 'P', 'Q', 'Z', 'L', 'E', 'F', 'b', 'U', 'Y', 'D', 'N', 'A', 'H', 'V', 'I'];
 const wishOn = () => st.wish && st.wish.y === st.year ? st.wish : null;
 const wPlanned = (k) => cells.some((c) => c.plan.some((p) => p.k === k));
 // noch zu säen: gewünscht, nicht im Plan und die Säzeit läuft

@@ -189,7 +189,7 @@ Tomate (1,15), Bohne (1,05), Kürbis (1,0), Erdbeere (0,85) und Lauch (1,0) stim
 - Erdbeeren 3,5 kg.
 - Gießwasser rund 900 l, gut die Hälfte aus der Tonne.
 
-**Geprüft am 14. Dezember 2026:** Die Stickstoffaufnahme je Kultur ist Zeile für Zeile gegen die Stickstoffbedarfswerte der DüV (Anlage 4, Tabelle 4; Kartoffel Tabelle 2) abgeglichen. Die Aufnahme im Modell liegt unter dem Bedarfswert, der einen Vorrat im Boden einschließt. Nur Kürbis lag darüber und ist von 190 auf 130 kg N/ha gesenkt. Die Tabelle steht in `09-roadmap.md` unter „Daten prüfen“. Für Tomate, Basilikum, Ringelblume und Phacelia fehlt noch eine Quelle.
+**Geprüft am 14. Dezember 2026:** Die Stickstoffaufnahme je Kultur ist Zeile für Zeile gegen die Stickstoffbedarfswerte der DüV (Anlage 4, Tabelle 4; Kartoffel Tabelle 2) abgeglichen. Die Aufnahme im Modell liegt unter dem Bedarfswert, der einen Vorrat im Boden einschließt. Nur Kürbis lag darüber und ist von 190 auf 130 kg N/ha gesenkt. Die Tabelle steht in `09-roadmap.md` unter „Daten prüfen“. Für Tomate, Basilikum, Ringelblume und Phacelia fehlt noch eine Quelle. Die neuen Kulturen aus Phase 3 (Mangold 150, Erbse 50, Rote Bete 160, Paprika 170, Schnittlauch 80, Thymian 40, Salbei 60, Pfefferminze 100 kg N/ha) sind noch nicht gegen die Tabelle geprüft: Aus der Arbeitsumgebung dieser Runde war gesetze-im-internet.de nicht erreichbar.
 
 ## 4. Aufbau des Codes
 
