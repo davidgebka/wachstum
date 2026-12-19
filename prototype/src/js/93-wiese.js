@@ -135,13 +135,15 @@ const mowNext = () => {
 const mowEdges = () => { const now = absDay(); for (let q = 0; q < MEAD.ok.length; q++) if (MEAD.ok[q] && mowReach(q) < 0) MEAD.cut[q] = now; MEAD.dirty = true; };
 const mowAll = () => { const now = absDay(); for (let q = 0; q < MEAD.cut.length; q++) MEAD.cut[q] = now; MEAD.dirty = true; };
 const startMow = () => {
-  if (!isCozy() || !MEAD.mesh) return false;
+  // Planen hat keine Figur: dasselbe Ergebnis wie das Schnellmähen (ganze Wiese gemäht, Grasschnitt-Frage), ohne Lauf (B3)
+  if (!isCozy()) { if (!MEAD.mesh) meadowBuild(); }
+  if (!MEAD.mesh) return false;
   const h0 = meadowAvg();
-  if (st.speed >= 1) { mowAll(); renderPanel(); grassDone(h0); return true; }
+  if (!isCozy() || st.speed >= 1) { mowAll(); renderPanel(); if (!isCozy()) toast('Rasen gemäht.'); grassDone(h0); return true; }
   FIG.ia = null; FIG.mow = mowLanes(); FIG.mowH0 = h0; FIG.mowFix = 0; FIG.mowSkip = new Set(); if (MEAD.reach) MEAD.reach.fill(-2); if (st.lvl !== 'garden') goGarden();
   return true;
 };
 const MOWH = 0.55; // ab dieser mittleren Höhe schlägt die Figur das Mähen vor
-const mowCard = () => (isCozy() && MEAD.mesh && !FIG.mow && st.guide == null && meadowAvg() > MOWH ? '<div class="czCard mow"><span class="czIco">' + mowIco + '</span><p>Die Wiese ist hoch.<small>Mähen oder als Blumenwiese stehen lassen</small></p><button class="czGo" data-act="czMow">Mähen</button></div>' : '');
+const mowCard = () => (isCozy() && MEAD.mesh && !FIG.mow && meadowAvg() > MOWH ? '<div class="czCard mow"><span class="czIco">' + mowIco + '</span><p>Die Wiese ist hoch.<small>Mähen oder als Blumenwiese stehen lassen</small></p><button class="czGo" data-act="czMow">Mähen</button></div>' : '');
 const mowIco = '<svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path d="M4 26c2-6 3-12 3-16M9 26c1-5 3-9 6-12M14 26c0-4 1-8 1-13M19 26c1-5 3-8 6-10M24 26c0-3 1-6 3-8" stroke="#6f9a4e" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="15" cy="12" r="2.4" fill="#f2c14e"/><circle cx="25" cy="15" r="2" fill="#fff"/></svg>';
 ACT.czMow = () => { if (startMow()) renderPanel(); };

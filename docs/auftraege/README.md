@@ -79,6 +79,7 @@ Abweichungen und offene Reste:
 
 ## Etappe 2b: Interface-Review (D2), vor dem Redesign
 **Status:** läuft. Teil 1 Bestandsaufnahme (`docs/12-interface-review.md`, mit Screenshots), Teil 2 Vorschläge und Umbau. Klare Fehler werden direkt behoben, Umbauten der Struktur werden vorher vorgelegt.
+Stand: Teil 3a (B1, B2, B5, B7, C3, C4, C7) und Teil 3b (B3, B4, B6, C1, C2, C5, C6) sind umgesetzt, siehe „Stand Teil 3a“ und „Stand Teil 3b“ in `docs/12-interface-review.md`. Offen: Regionswechsel in Gärtnern (mit der Weltkarte, Etappe 4).
 Bekannte Punkte zum Start: Tutorialbox verdeckt auf dem Handy die Knöpfe oben rechts; Aufgabenliste und Gießknöpfe im Tutorial nicht gesperrt; Tiere nur bei genauem Treffer vorziehen, Kronenränder durchlässig machen (aus `09`).
 
 ## Etappe 3: Stil (C1, C2, C3)

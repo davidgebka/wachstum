@@ -44,7 +44,7 @@ const objDef = (k) => {
   }
   if (k === 'shed') {
     return { t: 'Schuppen', i: GARD.build ? buildLine(GARD.build) : 'Hier liegen Gießkanne, Kompostgabel, Mäher, Leiter und Saatgut.',
-      a: [['shedKit', GARD.build ? 'Baustelle ansehen' : 'Schuppen gestalten', true], GARD.build ? ['buildStop', 'Baustelle abbrechen', true] : null, ['power', solarN() ? 'Strom und Akku' : 'Strom vom Dach', true], cz && MEAD.mesh && !FIG.mow ? ['mow', 'Rasen mähen', true] : null, GARD.trees.length < 6 ? ['tree', 'Obstbaum pflanzen', true] : null, !GARD.scare ? ['scareNew', 'Vogelscheuche aufstellen', true] : null, !GARD.pond ? ['pondNew', 'Teich anlegen', true] : null, (GARD.hedges || []).length < 4 ? ['hedgeNew', 'Hecke pflanzen', true] : null, !GARD.bath ? ['bathNew', 'Wasserschale aufstellen', true] : null].concat(typeof shedActs === 'function' ? shedActs() : []).filter(Boolean) };
+      a: [['shedKit', GARD.build ? 'Baustelle ansehen' : 'Schuppen gestalten', true], GARD.build ? ['buildStop', 'Baustelle abbrechen', true] : null, ['shedUps', 'Ausbauen', true], ['power', solarN() ? 'Strom und Akku' : 'Strom vom Dach', true], solarN() ? ['eve', 'Abend ansehen', true] : null, cz && MEAD.mesh && !FIG.mow ? ['mow', 'Rasen mähen', true] : null, GARD.trees.length < 6 ? ['tree', 'Obstbaum pflanzen', true] : null, !GARD.scare ? ['scareNew', 'Vogelscheuche aufstellen', true] : null, !GARD.pond ? ['pondNew', 'Teich anlegen', true] : null, (GARD.hedges || []).length < 4 ? ['hedgeNew', 'Hecke pflanzen', true] : null, !GARD.bath ? ['bathNew', 'Wasserschale aufstellen', true] : null].concat(typeof shedActs === 'function' ? shedActs() : []).filter(Boolean) };
   }
   const x = OBJX.find((o) => o.k === k); return x ? x.def() : null;
 };
@@ -76,7 +76,7 @@ objEl.addEventListener('click', (e) => {
   if (a === 'comp' || a === 'water') { objClose(); toolArm = a; toolMark(); say(a === 'water' ? 'Welches Beet soll Wasser bekommen? Tippe darauf.' : 'Welches Beet bekommt Kompost? Tippe darauf.'); return; }
   if (a === 'tank2') { objClose(); CMD.tank2(); toast(GARD.tank2 ? 'Die zweite Tonne steht. Sie fängt doppelt so viel Regen auf.' : 'Die zweite Tonne ist abgebaut.'); renderPanel(); return; }
   if (a === 'mow') { objClose(); if (startMow()) renderPanel(); return; }
-  if (a === 'tree') { objClose(); if (isCozy()) czTreeShop(); else treePlaceStart(pArt, pV, pUl); return; }
+  if (a === 'tree') { objClose(); treeChoose(); return; }
   if (a === 'scareNew') { objClose(); scarePlaceStart(); return; }
   if (OBJRUN[a]) { objClose(); OBJRUN[a](k); renderPanel(); return; }
   const x = OBJX.find((o) => o.k === k); if (x && x.run) { x.run(a); objRender(); }

@@ -291,7 +291,7 @@ A6 ist umgesetzt. Tests: `tests/treffer.spec.js`.
 
 ### Stand Teil 3a
 
-B1, B2, B5, B7, C3, C4 und C7 sind umgesetzt (B3, B4, B6, C1, C2, C5, C6 stehen noch aus). Tests: `tests/etappe2b.spec.js`, Block „Teil 3a“.
+B1, B2, B5, B7, C3, C4 und C7 sind umgesetzt (B3, B4, B6, C1, C2, C5, C6 folgen unter „Stand Teil 3b“). Tests: `tests/etappe2b.spec.js`, Block „Teil 3a“.
 
 - **B1 Zeitbedienung**: In allen drei Stufen dieselbe Gruppe `.tempo` mit „Pause · Spielen · Schnell · Vorspulen“, am selben Ort (unter Jahresband bzw. Jahresrad, im Reiter „Zeit“ auf dem Handy). Abbildung der Tempi: **Spielen = 0,05 Tage je Sekunde** (bisher Gärtnern „Spielen“; in Planen war „Tag/Min“ = 1/60, der Start-Wert steht jetzt auch auf 0,05), **Schnell = 1 Tag je Sekunde** (wie „Schnell“ und „Tag/Sek“), **Vorspulen = bis zum nächsten wichtigen Ereignis** (Tempo 6, Regel `czDay`/`czSkipDay` jetzt auch in Planen; die Meldung beim Anhalten kommt dort als Toast). „Woche/Sek“ und „1 Woche“ entfallen als Knöpfe; **Umschalt + Vorspulen** spult eine Woche. „Echt“ ist kein Knopf mehr, bleibt über „Echter Kalender“ im Gartenbau erreichbar (setzt das Tempo auf einen Tag je Tag; ohne Kalender wieder Spielen). Alte Spielstände: ein gespeichertes Tempo unter 0,5 wird Spielen, darüber Schnell (außer bei echtem Kalender). Planen hat zusätzlich Jahresrad, Rückblick, Heute und Zeitstreifen.
 - **B2 Vesper**: Paketfeld `pause.kopf` in `15-region-sued.js` heißt jetzt „Vesper machen“; Menü und Tutorialschritt (Titel und Text) lesen es aus dem Paket. Ligurien und Japan erben Süd.
@@ -302,6 +302,20 @@ B1, B2, B5, B7, C3, C4 und C7 sind umgesetzt (B3, B4, B6, C1, C2, C5, C6 stehen 
 - **C7 Tippziele**: Gemessen mit `getBoundingClientRect` an allen sichtbaren Knöpfen, Reitern, Feldern und Zusammenfassungen im Handy (390×664) in drei Stufen, in Garten, Beet, Baum, Objektmenü, Info-Dialog und allen 15 Dialogen aus 2.5 (Gärtnern und Planen), in Planen zusätzlich „Garten bearbeiten“. **Vorher: 90 verschiedene Ziele von 133 unter 44 px** (u. a. `#sheetTog` 24, `#czNav2` 38, `.tick` 22, Würfelknöpfe 32, Chips 34, Stufenumschalter 36, Reiter 40, Tempo 40–42, Dialogreiter 36, Eingabefelder 40–42, `#awayOk` 20 wegen Schrumpfen). **Nachher: 0 von 129.** Der Test (`C7`, 390×664 und 360×640) hält das fest.
 - **Abweichungen bestehender Tests** (nur Auswahl der Knöpfe): `.czTempo [...]` wird zu `.tempo [...]`; „1 Woche“ ist Umschalt + Vorspulen; „Pause machen“ heißt „Vesper machen“ (`etappe1`); in `mobil.spec.js` startet das Blatt halb, das Einklappen geschieht deshalb mit einer Wischgeste statt mit einem Tipp (ein Tipp öffnet nun ganz).
 - **Offen**: Die Beetbeschriftungen auf dem Handy sind jetzt 44 px hoch und liegen dichter; die Bildschirmprüfung bei 360×640 nutzt dieselbe Messung. Das halbe Blatt zeigt auf dem Handy etwa eine Aufgabenkarte; mehr gibt es erst beim Hochziehen.
+
+### Stand Teil 3b
+
+B3, B4, B6, C1, C2, C5 und C6 sind umgesetzt. Tests: `tests/etappe2b.spec.js`, Block „Teil 3b“.
+
+- **B3 Stufen**: Planen hat jetzt im Panel „Rasen mähen“ (gleiches Ergebnis wie Gärtnern: ganze Wiese gemäht, dieselbe Grasschnitt-Frage), „Wünsche“ und „Rundgang“. Gärtnern hat in der Gartenkarte „Mehr“ (`85k-mehr.js`): Tagebuch, Fruchtfolge, Garten bearbeiten, Vogelbuch, jeweils derselbe Dialog wie in Planen. Nur Analyse bleibt Planen: Ansichten, Prognose, Jahresrad, Zeitstreifen, Pflanzplan-Pinsel, Baumschnitt mit Vorschau. Keine Regionswahl in Gärtnern (kommt mit der Weltkarte).
+- **B4 Einstieg**: Das alte Vier-Schritte-Anleitungsfeld (`GUIDE` in `85-spass.js`) ist entfernt. „Garten übernehmen“ (Mitte Mai, bepflanzt) und „Selbst anlegen“ (Ende März, leer) starten beide das Tutorial (`tutBegin`); Schritt 1 heißt bei „übernehmen“ „Ein Feld bepflanzen“. `TOUR` bleibt die kurze Einführung in Planen, `ACT.tour` startet in Gärtnern das Tutorial. Alte Spielstände mit `guide` laden, das Feld wird verworfen.
+- **B6 Wege**: Tabelle `WEGE` in `78b-wege.js` (je Handgriff und Stufe höchstens drei Wege: Ort, Liste, Werkzeug), vom Test geprüft. Gestrichen: der Knopf in der Sprechblase der Figur (acht Handgriffe: Gießen, Düngen, Abzupfen, Abspritzen, Vlies, Absammeln, Ernten, Säen; die Blase zeigt nur noch die Stimmung und schweigt im Tutorial), der Panelknopf „Fensterbank“ in Planen (die Karte bleibt), die Auswahlfelder im Baumeditor von Planen (siehe C6).
+- **C1 Verben**: Aufgabenkarten tragen das Verb („Gießen“, „Düngen“, „Ernten“, „Säen“, „Aufhängen“, „Ausgeizen“ …), reine Hinweise „Verstanden“ statt „Gut“.
+- **C2 Wörter**: Aufgaben = heute fällig („Aufgaben heute“, „Aufgaben diese Woche“), Wünsche = Wunschgemüse, Ziele = lange Ziele („Ziele im Sommer“); „Quests“ bleibt intern. **Ursache von „Ziel erreicht: Erledigt“**: Das Ziel `abhaken` (erste Aufgabe abgehakt) hieß in `88-sammeln.js` wörtlich „Erledigt“; es heißt jetzt „Erste Aufgabe“.
+- **C5 Schuppenmenü**: neu „Ausbauen“ (öffnet den Schuppendialog auf dem Reiter „Ausbau“) und, mit Solarmodulen, „Abend ansehen“.
+- **C6 Baumwahl**: Alle vier Wege (Planen-Panel, Karte, Schuppenmenü, Baumkarte) öffnen `treeChoose()` (`84b-baumplatz.js`): Obstart und Sorte, in Planen zusätzlich Unterlage; in Gärtnern ist die Unterlage automatisch (schwächste ab 3 m). Danach die Platzwahl wie zuvor. Form wie alle Dialoge (× oben rechts, Aktion unten rechts, Esc schließt).
+- **Abweichungen bestehender Tests**: Einstieg über `data-g=fresh` statt `tutorial` (B4); `.tourPick [data-g=take]` startet nun das Tutorial statt der Anleitung, daher Text „Ein Feld bepflanzen“, `st.tut` statt `st.guide` (B4); Kennung „blase“ aus den Listen gestrichen (B6); Überschrift „Ziele im Sommer“ (C2); Baumwahl in runde12 klickt nach der Obstart `#treeGo` (C6); Sprechblase schweigt im Tutorial (runde9).
+- **Offen**: Regionswechsel in Gärtnern erst mit der Weltkarte (Etappe 4). Die Wege-Tabelle ist eine Prüfliste, keine Steuerung: neue Wege müssen dort eingetragen werden.
 
 ## B – zur Entscheidung
 

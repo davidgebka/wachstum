@@ -17,8 +17,8 @@ const tourShow = () => {
     $('#tourN').textContent = ''; $('#tourNext').hidden = true;
     if (tourAsk === 'start') {
       $('#tourT').textContent = 'Wie fängst du an?';
-      $('#tourX').innerHTML = '<span class="tourPick"><button data-g="tutorial"><b>Mit Anleitung</b><span>Ende März. Du säst, gießt und erntest Schritt für Schritt. Neue Handgriffe schalten sich nach und nach frei.</span></button><button data-g="take"><b>Garten übernehmen</b><span>Mitte Mai. Die Beete sind bepflanzt, bald gibt es die erste Ernte. Alles ist frei.</span></button><button data-g="fresh"><b>Selbst anlegen</b><span>Ende März. Die Beete sind leer, du säst und pflanzt alles selbst. Alles ist frei.</span></button></span>';
-      $('#tourX').querySelectorAll('button').forEach((b) => { b.onclick = () => { tourAsk = false; tourI = -1; $('#tourNext').hidden = false; ov.hidden = true; st.tour = 1; guideBegin(b.dataset.g !== 'take', b.dataset.g === 'tutorial'); }; });
+      $('#tourX').innerHTML = '<span class="tourPick"><button data-g="take"><b>Garten übernehmen</b><span>Mitte Mai. Die Beete sind bepflanzt, bald gibt es die erste Ernte. Du lernst Schritt für Schritt, was jetzt zu tun ist.</span></button><button data-g="fresh"><b>Selbst anlegen</b><span>Ende März. Die Beete sind leer, du säst und pflanzt alles selbst. Neue Handgriffe schalten sich nach und nach frei.</span></button></span>';
+      $('#tourX').querySelectorAll('button').forEach((b) => { b.onclick = () => { tourAsk = false; tourI = -1; $('#tourNext').hidden = false; ov.hidden = true; st.tour = 1; tutBegin(b.dataset.g === 'fresh'); }; });
     } else {
       $('#tourT').textContent = 'Wie möchtest du gärtnern?';
       $('#tourX').innerHTML = '<span class="tourPick"><button data-m="cozy"><b>Gärtnern</b><span>Du machst die Handgriffe selbst, mit Hinweisen</span></button><button data-m="watch"><b>Zuschauen</b><span>Der Garten läuft, die Figur arbeitet allein</span></button><button data-m="plan"><b>Planen</b><span>Beetplan, Prognose, alle Zahlen und Werkzeuge</span></button></span><span class="note">Umschalten geht jederzeit, der Garten bleibt derselbe.</span>';
@@ -55,4 +55,4 @@ $('#tourNext').onclick = () => { tourI++; if (tourI >= tourList().length) tourEn
 $('#tourSkip').onclick = tourEnd;
 addEventListener('keydown', (e) => { if (tourI >= 0 && e.key === 'Escape') tourEnd(); });
 addEventListener('resize', () => { if (tourI >= 0) tourShow(); });
-ACT.tour = () => (isCozy() ? ACT.guide() : tourStart(false));
+ACT.tour = () => (isCozy() ? tutBegin(false) : tourStart(false)); // Gärtnern: das Tutorial; Planen: die kurze Tour

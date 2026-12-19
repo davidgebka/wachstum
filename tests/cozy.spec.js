@@ -17,11 +17,11 @@ test('Start fragt über dem Cozy-Garten nach dem Modus, dann wie es losgeht', as
   await page.click('.tourPick [data-m=cozy]');
   await page.click('.tourPick [data-g=take]');
   await expect(page.locator('#tour')).toBeHidden();
-  await expect(page.locator('#coach')).toContainText('Tippe auf ein Beet');
+  await expect(page.locator('#coach')).toContainText('Ein Feld bepflanzen'); // Garten übernehmen startet das Tutorial (B4)
   // kein Editor und keine Gießfrage vorab: die Figur ist zufällig, Anpassen kommt später
   expect(await page.locator('#dlg[open]').count()).toBe(0);
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('wachstum-prototyp-v1')).st);
-  expect(saved.mode).toBe('cozy'); expect(saved.chr).toBeTruthy(); expect(saved.chrAuto).toBe(1); expect(saved.guide).toBe(0);
+  expect(saved.mode).toBe('cozy'); expect(saved.chr).toBeTruthy(); expect(saved.chrAuto).toBe(1); expect(saved.tut.i).toBe(0); expect(saved.guide).toBeUndefined();
   expect(await page.evaluate(() => window.__fig().vis)).toBeTruthy();
   expect(errors).toEqual([]);
 });
@@ -32,7 +32,7 @@ test('Überspringen bei der ersten Frage lässt die Planung, wie sie war', async
   const cam0 = await page.evaluate(() => window.__st.az);
   await page.click('#tourSkip');
   await page.waitForTimeout(300);
-  expect(await page.evaluate(() => [window.__st.mode, window.__st.tour, window.__st.guide])).toEqual(['plan', 1, null]);
+  expect(await page.evaluate(() => [window.__st.mode, window.__st.tour, window.__st.tut])).toEqual(['plan', 1, null]);
   await expect(page.locator('#cubeBox')).toBeVisible();
   expect(await page.evaluate(() => window.__st.az)).toBe(cam0);
   expect(errors).toEqual([]);

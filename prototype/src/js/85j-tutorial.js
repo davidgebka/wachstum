@@ -1,4 +1,5 @@
 // ---------- Tutorial mit Freischalten (docs/11-roadmap.md, D4) ----------
+// Der einzige Einstieg (B4): „Garten übernehmen“ (bepflanzt, Mitte Mai) und „Selbst anlegen“ (leer, Ende März) sind zwei Startpunkte desselben Tutorials.
 // Stufe Gärtnern, neues Spiel: jeder Schritt erklärt kurz, schaltet eine Kennung frei (12b-kennung.js) und wartet,
 // bis man es getan hat. Der Stand steht im Profil (st.tut = { i, fr }); null heißt: alles frei.
 // Ohne Tutorialfeld (alter Spielstand, Überspringen, Stufe Planen, fertig) ist immer alles frei.
@@ -9,22 +10,26 @@ const tutNow = () => ({
   h: ownPicks().length,
   c: ACTS.filter((e) => (e.t === 'comp' || e.t === 'turn') && (e.y || Y0) === st.year).length,
   t: GARD.trees.length,
+  f: cells.filter((c) => !phaseOf(c, st.day)).length,
   r: typeof RAST !== 'undefined' && !!RAST.on
 });
 // k: Kennung, die der Schritt freischaltet · ok: Knopf „Verstanden“ statt Handlung · done(Anfang, jetzt): geschafft?
 // alt: zusätzlich ein Knopf „Weiter“, falls die Handlung gerade nicht geht (Kompost: Haufen leer oder noch nicht reif)
 const TUT = [
-  { k: 'saeen', t: 'Erstes Beet säen', x: () => 'Tippe auf ein Beet, dann auf ein freies Feld und auf „Säen und pflanzen“. Such dir eine Samentüte aus.', done: (b, n) => n.s > b.s },
+  { k: 'saeen', get t() { return tutFresh() ? 'Erstes Beet säen' : 'Ein Feld bepflanzen'; },
+    x: () => (tutFresh() ? 'Tippe auf ein Beet, dann auf ein freies Feld und auf „Säen und pflanzen“. Such dir eine Samentüte aus.'
+      : 'Tippe auf ein Beet. Such ein Feld, das frei oder abgeerntet ist, und tippe auf „Säen und pflanzen“. Ist alles belegt, räum ein Feld mit „Abräumen“ frei.'), done: (b, n) => n.s > b.s || n.f > b.f },
   { k: 'giessen', t: 'Gießen', x: () => 'Pflanzen brauchen Wasser. Tippe in einem Beet mit Pflanzen auf „Gießen“. Deine Figur holt die Kanne.', done: (b, n) => n.w > b.w },
   { k: 'wetter', t: 'Wetter lesen', x: () => 'Oben stehen Tag, Wärme und Regen. Heiß und trocken heißt gießen. Nach Regen darf die Kanne stehen bleiben.', ok: true },
   { k: 'rast', get t() { return (REG.pause && REG.pause.kopf) || 'Pause machen'; }, x: () => 'Tippe im Garten auf ' + chrNow().name + ' und dann auf „' + ((REG.pause && REG.pause.kopf) || 'Pause machen') + '“. Gärtnern darf gemütlich sein.', done: (b, n) => n.r },
   { k: 'ernten', t: 'Ernten', x: () => 'Reifes erntest du im Beet oder bei den Aufgaben. Noch nichts reif? „Vorspulen“ lässt die Zeit laufen.', done: (b, n) => n.h > b.h },
-  { k: 'kompost', t: 'Kompost', x: () => 'Kompost macht den Boden satt. Tippe im Beet auf „Kompost“ oder setze den Haufen im Garten um. Ist der Haufen noch nicht reif, geht es mit „Weiter“.', done: (b, n) => n.c > b.c, alt: true },
+  { k: 'kompost', t: 'Kompost', x: () => 'Kompost macht den Boden satt. Tippe im Beet auf „Düngen“ oder setze den Haufen im Garten um. Ist der Haufen noch nicht reif, geht es mit „Weiter“.', done: (b, n) => n.c > b.c, alt: true },
   { k: 'baeume', t: 'Bäume', x: () => 'Ein Obstbaum trägt jahrelang. Tippe auf „Obstbaum pflanzen“, such einen aus und wähle einen Platz.', done: (b, n) => n.t > b.t || n.t >= 6 },
   { k: 'planen', t: 'Planen', x: () => 'Zum Schluss: Tippe oben auf „Planen“. Dort gibt es Beetplan, Prognose und alle Werkzeuge. Dann ist alles frei.' }
 ];
 // Stand bei Schritt i: alle Kennungen bis dahin sind frei
-const tutAt = (i) => ({ i, fr: TUT.slice(0, i + 1).map((s) => s.k) });
+const tutAt = (i, v) => (v === 'fresh' ? { i, fr: TUT.slice(0, i + 1).map((s) => s.k), v } : { i, fr: TUT.slice(0, i + 1).map((s) => s.k) });
+const tutFresh = () => !!(st.tut && st.tut.v === 'fresh');
 let tutB = null, tutTxt = '';
 const tutShow = () => {
   const el = $('#coach'), on = st.tut != null && isCozy(), S = on && TUT[st.tut.i];
@@ -39,7 +44,7 @@ const tutShow = () => {
 const tutNext = () => {
   if (st.tut == null) return;
   const i = st.tut.i + 1; if (i >= TUT.length) { tutEnd(true); return; }
-  st.tut = tutAt(i); tutB = null; tutTxt = '';
+  st.tut = tutAt(i, st.tut.v); tutB = null; tutTxt = '';
   if (mq.matches) tab('plant');
   tutShow(); renderPanel(); save();
 };
@@ -47,7 +52,7 @@ const tutNext = () => {
 const tutEnd = (done) => {
   if (st.tut == null) return;
   const last = st.tut.i >= TUT.length - 1; st.tut = null; tutB = null; tutTxt = '';
-  guideShow(); kennApply(); renderPanel(); save();
+  tutShow(); kennApply(); renderPanel(); save();
   toast(done || last ? 'Geschafft! Jetzt ist alles frei. Viel Freude im Garten.' : 'Alles ist frei. Die Lupe oben im Panel erklärt jederzeit, warum.');
   if (st.chrAuto) setTimeout(chrOffer, 3800);
 };
@@ -74,3 +79,10 @@ document.addEventListener('click', (e) => {
 }, true);
 let kennQ = 0;
 new MutationObserver(() => { if (kennQ || (st.tut == null && !document.querySelector('.gesperrt,.kennZeig'))) return; kennQ = requestAnimationFrame(() => { kennQ = 0; kennApply(); }); }).observe(document.body, { childList: true, subtree: true });
+// Start: neues Spiel oder „Kurze Tour“ in Gärtnern. fresh: leere Beete Ende März, sonst der bepflanzte Garten wie er ist.
+const tutBegin = (fresh) => {
+  if (fresh) { CMD.fresh(); st.day = 80; st.seen = 80; lastDay = 80; lbls.forEach((el, n) => { const b = BEDS[n]; if (b) el.innerHTML = 'Beet ' + b.id + '<small>' + esc(b.title) + '</small>'; }); }
+  st.tut = tutAt(0, fresh ? 'fresh' : undefined); st.t0 = [st.year, Math.floor(st.day)]; tutB = null; tutTxt = ''; czSkip = null; setSpeed(0);
+  if (st.lvl !== 'garden') goGarden();
+  updWheel(); refresh(true); tutShow(); save(); if (mq.matches) tab('plant');
+};

@@ -42,6 +42,7 @@ const powerDialog = () => {
 };
 ACT.power = () => powerDialog();
 OBJRUN.power = () => powerDialog();
+OBJRUN.eve = () => eveSet(true); // „Abend ansehen“ im Schuppenmenü, wie in der Stromkarte
 // ---------- Abendstimmung ----------
 const eveSky = document.createElement('div'); eveSky.id = 'eveSky'; stageEl.insertBefore(eveSky, stageEl.firstChild);
 const eveBtn = document.createElement('button'); eveBtn.id = 'eveBtn'; eveBtn.className = 'btn'; eveBtn.textContent = 'Zurück zum Tag'; eveBtn.hidden = true; stageEl.appendChild(eveBtn);

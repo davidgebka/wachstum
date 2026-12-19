@@ -105,7 +105,7 @@ test('Handy: Stufen-Umschalter mit drei Stufen und Tutorial-Hinweis passen', asy
   const errors = await open(page, { keepTour: true, before: (p) => p.addInitScript(() => { if (sessionStorage.getItem('e2m')) return; sessionStorage.setItem('e2m', '1'); try { localStorage.clear(); } catch (e) { /* egal */ } }) });
   const sp = '/tmp/claude-0/s/558714341856/scratchpad/';
   await page.waitForSelector('.tourPick [data-m=cozy]');
-  await page.click('.tourPick [data-m=cozy]'); await page.click('.tourPick [data-g=tutorial]');
+  await page.click('.tourPick [data-m=cozy]'); await page.click('.tourPick [data-g=fresh]');
   await page.waitForTimeout(500);
   const w = page.viewportSize().width;
   const r = await page.evaluate(() => [...document.querySelectorAll('#modeSeg button')].map((b) => { const q = b.getBoundingClientRect(); return { t: b.textContent, l: q.left, r: q.right, h: q.height, clip: b.scrollWidth > b.clientWidth }; }));

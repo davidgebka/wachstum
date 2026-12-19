@@ -11,8 +11,8 @@ const shedFits = (size) => {
   return [GARD.heap, GARD.heap2].every((h) => !h || !hit(h.x, h.z, 0.45, 0.45));
 };
 const KITTAB = [['form', 'Form'], ['dach', 'Dach'], ['tuer', 'Tür und Fenster'], ['farbe', 'Farben'], ['ausbau', 'Ausbau']];
-const shedKitDialog = () => {
-  const B0 = GARD.build; let kit = JSON.parse(JSON.stringify(B0 && B0.k === 'kit' ? B0.kit : kitOf())), tab = 'form', R2 = null, raf = 0;
+const shedKitDialog = (tab0) => { // tab0: Reiter zum Öffnen, z. B. 'ausbau' (Schuppenmenü „Ausbauen“)
+  const B0 = GARD.build; let kit = JSON.parse(JSON.stringify(B0 && B0.k === 'kit' ? B0.kit : kitOf())), tab = KITTAB.some((q) => q[0] === tab0) ? tab0 : 'form', R2 = null, raf = 0;
   const G = new THREE.Group(), sc = new THREE.Scene(), cam2 = new THREE.PerspectiveCamera(30, 250 / 220, 0.1, 30);
   sc.add(new THREE.HemisphereLight(0xffffff, 0xa89878, 0.62)); const dl = new THREE.DirectionalLight(0xfff3dc, 0.5); dl.position.set(2, 4, 3); sc.add(dl); sc.add(G);
   const ground = new THREE.Mesh(new THREE.CircleGeometry(1.6, 32), lam(GRD.lawn.sum)); ground.rotation.x = -Math.PI / 2; sc.add(ground);
@@ -73,3 +73,4 @@ const shedKitDialog = () => {
 };
 ACT.shedKit = () => shedKitDialog();
 OBJRUN.shedKit = () => shedKitDialog();
+OBJRUN.shedUps = () => shedKitDialog('ausbau');

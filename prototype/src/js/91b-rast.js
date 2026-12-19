@@ -7,7 +7,7 @@
 // Auf dem Platz bleiben Tasse und Krümel bis zum nächsten Tag; Hund, eigene Katze und Spatzen kommen dazu (nur Bild).
 const RAST = { on: false, phase: '', q: null, spot: null, t0: 0, until: 0, kit: '', chk: 0, chk2: 0, next: 0, p: 0.4, ign: null, said: 0, trace: null, birdsUntil: 0, n: 0 };
 // Zeit-Pause ist etwas anderes: hier gilt nur, ob die Figur gerade nichts Wichtiges tut
-const rastOk = (t) => isCozy() && chr.visible && tourI < 0 && !dlg.open && st.guide == null && st.speed < 1 && st.lvl === 'garden' && !FIG.mow && !document.hidden;
+const rastOk = (t) => isCozy() && chr.visible && tourI < 0 && !dlg.open && st.speed < 1 && st.lvl === 'garden' && !FIG.mow && !document.hidden;
 const rastUrgent = () => czTasks(Math.floor(st.day)).filter(czUrgent).map((x) => x.key);
 const rastStorm = (d) => { const q = dI(d); return !!(WX.storm && WX.storm[q]) || (WX.rain[q] >= 15 && WX.tmax[q] >= 20); }; // Gewitter: Sturmtag oder Starkregen im warmen Wetter
 // Welt aus Schuppen-Koordinaten (x nach rechts, z zur Tür), mit Drehung des Schuppens
@@ -71,7 +71,7 @@ const rastGuard = (t) => {
   if (!RAST.on) return;
   if (RAST.phase === 'go') { if (FIG.queue !== RAST.q || FIG.mow || st.speed >= 1 || tourI >= 0) rastEnd(t); return; } // ein anderer Befehl hat die Warteschlange ersetzt
   const own = FIG.act && FIG.act.pose === 'sit';
-  if (!own || FIG.path.length || FIG.queue || FIG.mow || st.speed >= 1 || tourI >= 0 || st.guide != null) { rastEnd(t); return; } // Befehl: aufstehen
+  if (!own || FIG.path.length || FIG.queue || FIG.mow || st.speed >= 1 || tourI >= 0) { rastEnd(t); return; } // Befehl: aufstehen
   if (t > RAST.chk2) {
     RAST.chk2 = t + 1500; const d = Math.floor(st.day);
     if (rastStorm(d)) { rastEnd(t, sayV('rast_ende') || 'Gewitter! Ab ins Trockene.'); return; }

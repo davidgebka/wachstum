@@ -29,7 +29,7 @@ const GOALS = [
   ['bienen', 'Bienenweide', 'Sechs Felder blühen gleichzeitig'], ['igel0', 'Laubhaufen', 'Unterschlupf für ' + fauna('schnecke').pl + ' angelegt'], ['igel', 'Stachliger Gast', fauna('schnecke').a + ' ' + fauna('schnecke').n + ' ist eingezogen'],
   ['dach', 'Trockene Füße', 'Regendach über den Tomaten'], ['bauen', 'Gartenplaner', 'Den Garten umgebaut'], ['wetter', 'Wetterfrosch', 'Echtes Wetter geladen'],
   ['tagebuch', 'Tagebuch', 'Die erste eigene Ernte eingetragen'], ['jahr2', 'Zweites Jahr', 'Ein Gartenjahr abgeschlossen'], ['folgefrei', 'Gute Fruchtfolge', 'Ein Jahr ohne Fruchtfolge-Konflikt'],
-  ['samen', 'Samenbank', 'Acht Samentüten gesammelt'], ['abhaken', 'Erledigt', 'Eine Aufgabe abgehakt'],
+  ['samen', 'Samenbank', 'Acht Samentüten gesammelt'], ['abhaken', 'Erste Aufgabe', 'Die erste Aufgabe abgehakt'],
   ['katze', 'Schmusekatze', 'Die Nachbarskatze gestreichelt'], ['nest', 'Nistkasten', 'Einen Nistkasten für ' + rolePl('laus') + ' aufgehängt'], ['meisen', rolePl('laus') + 'familie', rolePl('laus') + ' brüten im Nistkasten'],
   ['korb', 'Erster Korb', 'Selbst etwas geerntet'], ['korbT', 'Tomatenkorb', 'Tomaten selbst geerntet'], ['vorrat', 'Volle Speisekammer', '10 kg selbst geerntet'], ['fleiss', 'Fleißig', 'Vierzig Arbeiten im Garten erledigt'], ['wunsch', 'Wunsch erfüllt', 'Ein Wunschgemüse selbst geerntet'],
   ['rezept1', 'Erstes Rezept', 'Genug für ein Rezept geerntet'], ['rezepte', 'Kochbuch', 'Fünf Rezepte freigeschaltet'],

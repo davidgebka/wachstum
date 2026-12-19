@@ -8,7 +8,7 @@ const chrRandom = (name) => {
 };
 // nach der ersten Arbeit (oder am Ende der Anleitung) einmal fragen; eine Meldung mit Knopf wird nicht verdrängt
 const chrOffer = () => {
-  if (!st.chrAuto || !isCozy() || st.guide != null) return;
+  if (!st.chrAuto || !isCozy() || st.tut != null) return;
   const el = $('#toast'); if (dlg.open || (el.classList.contains('on') && el.classList.contains('act'))) { setTimeout(chrOffer, 3000); return; }
   st.chrAuto = 0; save(); toast('Deine Figur hilft dir im Garten. Willst du ihr Aussehen ändern?', () => chrEdit(false), 'Anpassen', 9000);
 };
@@ -55,44 +55,6 @@ const czTreeLine = (t) => {
   const f = t.t.split('. ')[0]; return f.length > 48 ? f.replace(/: .*$/, '') : f;
 };
 
-// ---------- Erste Schritte: mitmachen statt lesen ----------
-const guideSow = () => st.lvl === 'bed' && !BEDS[st.bed].cells.some((c) => { const p = phaseOf(c, st.day); return p && !isPerennial(p.k); });
-let gBase = null, gTxt = '';
-const GUIDE = [
-  ['Tippe auf ein Beet', () => 'Die Gesichter zeigen, wie es den Pflanzen geht. Tippe auf ein Beet, hier in der Liste oder direkt im Garten.', () => st.lvl === 'bed'],
-  ['Hilf deinen Pflanzen', () => (guideSow() ? 'Hier wächst noch nichts. Wähle unten ein freies Feld, tippe auf „Säen und pflanzen“ und dann auf eine Samentüte. Die Sterne zeigen, wie gut sie hier gedeiht.' : 'Leuchtende Knöpfe zeigen, was gerade hilft. Tippe auf einen: Deine Figur geht hin und macht die Arbeit.'),
-    () => workCount() > gBase.w || planVer !== gBase.pv || ownPicks().length > gBase.pk],
-  ['Zurück in den Garten', () => '„‹ Garten“ oder das Haus oben rechts zeigen wieder den ganzen Garten.', () => st.lvl === 'garden'],
-  ['Lass die Zeit laufen', () => '„Vorspulen“ lässt die Tage vergehen und hält an, sobald im Garten etwas Wichtiges ansteht.', () => Math.floor(st.day) > gBase.d && !czSkip]
-];
-const coachEl = $('#coach');
-const guideCls = () => { GUIDE.forEach((g, i) => document.body.classList.toggle('g' + i, isCozy() && st.guide === i)); };
-const guideShow = () => {
-  if (st.tut != null) { tutShow(); return; }
-  const g = st.guide, on = g != null && isCozy(); coachEl.hidden = !on; document.body.classList.toggle('guiding', on); document.body.classList.toggle('gsow', on && g === 1 && guideSow()); if (!on) { gTxt = ''; return; }
-  const [t, x] = GUIDE[g], txt = t + '|' + x() + '|' + g; if (txt === gTxt) return; gTxt = txt;
-  coachEl.innerHTML = '<span>Erste Schritte · ' + (g + 1) + ' von ' + GUIDE.length + '</span><b>' + esc(t) + '</b><p>' + esc(x()) + '</p><button id="coachX">Überspringen</button>';
-  $('#coachX').onclick = guideDone;
-};
-const guideBegin = (fresh, tut) => {
-  if (fresh) { CMD.fresh(); st.day = 80; st.seen = 80; lastDay = 80; lbls.forEach((el, n) => { const b = BEDS[n]; if (b) el.innerHTML = 'Beet ' + b.id + '<small>' + esc(b.title) + '</small>'; }); }
-  st.guide = tut ? null : 0; st.tut = tut ? tutAt(0) : null; st.t0 = [st.year, Math.floor(st.day)]; gBase = null; czSkip = null; setSpeed(0);
-  if (st.lvl !== 'garden') goGarden();
-  updWheel(); refresh(true); guideCls(); guideShow(); save(); if (mq.matches) tab('plant');
-};
-const guideNext = () => {
-  st.guide++; gBase = null;
-  if (st.guide >= GUIDE.length) { guideDone(); return; }
-  if (mq.matches) tab(st.guide === 3 ? 'time' : 'plant');
-  guideCls(); guideShow(); renderPanel(); save();
-};
-const guideDone = () => {
-  const was = st.guide; st.guide = null; gBase = null; guideCls(); guideShow(); renderPanel(); save(); if (mq.matches) tab('plant');
-  if (was != null && was >= GUIDE.length - 1) toast('Geschafft! Die Lupe oben im Panel erklärt jederzeit, warum.');
-  if (st.chrAuto) setTimeout(chrOffer, 3800);
-};
-ACT.guide = () => { st.guide = 0; gBase = null; if (st.lvl !== 'garden') goGarden(); guideCls(); guideShow(); renderPanel(); save(); };
-
 // ---------- Gießen fragen, wenn es zum ersten Mal trocken ist ----------
 const czNewDay = (d) => { czMoments(d); czWishDay(d); czWaterNew(d); };
 // ---------- Schöne Momente: gute Nachrichten aus dem Modell; Vorspulen hält dafür nicht an, sondern erzählt sie danach ----------
@@ -110,7 +72,7 @@ const momentsOf = (d) => {
   return [...new Set(out)];
 };
 const czMoments = (d) => {
-  if (d === momD || st.guide != null || !SIM || d <= NSTART) return; momD = d;
+  if (d === momD || !SIM || d <= NSTART) return; momD = d;
   const m = momentsOf(d); if (!m.length) return;
   if (czSkip) { czSkip.mom = (czSkip.mom || []).concat(m); return; }
   toast(m.slice(0, 2).join(' ')); if (chr.visible && !FIG.path.length) popFx(FIG.x, FIG.z, '<span class="fxB">' + heart + '</span>');
@@ -118,7 +80,7 @@ const czMoments = (d) => {
 // nach dem Vorspulen: was unterwegs Schönes passiert ist
 const momTell = (m) => { if (m && m.length) setTimeout(() => toast('Inzwischen: ' + m.slice(0, 3).join(' ') + (m.length > 3 ? ' Und noch mehr.' : '')), 600); };
 const czWaterNew = (d) => {
-  if (st.wAsk || !autoWater || st.guide != null || dlg.open || d <= NSTART + 1 || !SIM) return;
+  if (st.wAsk || !autoWater || dlg.open || d <= NSTART + 1 || !SIM) return;
   const a = dI(d), b = dI(d - 1);
   if (SIM.tap[a] + SIM.from[a] - SIM.tap[b] - SIM.from[b] > 0.5) { st.wAsk = 1; save(); holdTime(); czWaterAsk(true); }
 };
@@ -161,7 +123,7 @@ let korbKey = '';
 const updKorb = () => { const k = st.pick.length + '|' + st.year; if (k === korbKey) return; korbKey = k; $('#czKorbN').textContent = kg(pickedKg()) + ' kg'; updCrate(); };
 const flyFruit = (x, y, z, cols, n) => {
   const [sx, sy] = proj(x, y, z), kr = korbEl.getBoundingClientRect(), sr = stageEl.getBoundingClientRect(), tx = kr.left - sr.left + kr.width / 2, ty = kr.top - sr.top + kr.height / 2;
-  if (REDUCE || sx < -40 || sx > vp.w + 40 || sy < -40 || sy > vp.h + 40) { korbEl.classList.remove('bump'); void korbEl.offsetWidth; korbEl.classList.add('bump'); return; }
+  if (REDUCE || !isCozy() || sx < -40 || sx > vp.w + 40 || sy < -40 || sy > vp.h + 40) { korbEl.classList.remove('bump'); void korbEl.offsetWidth; korbEl.classList.add('bump'); return; }
   for (let i = 0; i < n; i++) {
     const el = document.createElement('i'); el.className = 'fly'; el.style.background = cols[i % cols.length]; el.style.left = (sx + (Math.random() - 0.5) * 30) + 'px'; el.style.top = (sy + (Math.random() - 0.5) * 16) + 'px';
     stageEl.appendChild(el);
@@ -208,13 +170,9 @@ const updCrate = () => {
 let crateCoz = null, czErr = 0;
 // in jedem Bild (nur im Cozy-Modus): Anleitung prüfen, Korb und Kiste nachführen
 const czFrame = () => {
-  const cz = isCozy(); if (cz !== crateCoz) { crateCoz = cz; crate.visible = cz; guideCls(); guideShow(); }
+  const cz = isCozy(); if (cz !== crateCoz) { crateCoz = cz; crate.visible = cz; tutShow(); }
   if (!cz) return;
   updKorb(); rgTick(); tutTick();
-  if (st.guide == null) return;
-  if (!gBase || gBase.g !== st.guide) gBase = { g: st.guide, w: workCount(), pv: planVer, pk: ownPicks().length, d: Math.floor(st.day) };
-  guideShow();
-  if (!dlg.open && GUIDE[st.guide][2]()) guideNext();
 };
 
 // ---------- Rezepte: Geerntetes schaltet Rezeptkarten frei ----------
@@ -262,7 +220,7 @@ const czChapter = (d) => (d < seas('winterEnde') || d >= seas('kapitelWinterVon'
 const czGoalLi = (id) => { const [, t, ds] = czGoal(id), hat = Object.values(HATGOAL).includes(id), ok = !!st.goals[id]; return '<li class="' + (ok ? 'yes' : '') + '"><i></i><div><b>' + t + '</b><span>' + ds + (hat ? (ok ? ' · neuer Hut' : ' · bringt einen neuen Hut') : '') + '</span></div></li>'; };
 const czQuests = () => {
   const c = czChapter(st.day), [nm, ids] = CZCH[c], done = ids.filter((id) => st.goals[id]).length;
-  let h = '<h3>' + nm + ' im Garten · ' + done + ' von ' + ids.length + '</h3>';
+  let h = '<h3>Ziele im ' + nm + ' · ' + done + ' von ' + ids.length + '</h3>';
   if (done === ids.length) { const [n2, i2] = CZCH[(c + 1) % CZCH.length]; return h + '<div class="note">Alles geschafft! Weiter geht es im ' + n2 + '.</div><ul class="czQ">' + i2.filter((id) => !st.goals[id]).slice(0, 2).map(czGoalLi).join('') + '</ul>'; }
   // offene zuerst, erledigte abgehakt darunter
   return h + '<ul class="czQ ch">' + ids.filter((id) => !st.goals[id]).concat(ids.filter((id) => st.goals[id])).map(czGoalLi).join('') + '</ul>';
@@ -295,7 +253,7 @@ const nbPick = (d0, d1) => {
 // Jeder Handgriff läuft über denselben Weg wie sein eigener Knopf (czRun → CMD); die Figur zeigt danach die Stationen nacheinander.
 // Ausgelassen wird, was eine Entscheidung braucht: säen, Bäume schneiden oder veredeln, reine Hinweise.
 const rgIcon = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 19c3-1 4-5 7-5s3 3 7 2" stroke="#2f7d57" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-dasharray="1 3.4"/><circle cx="5" cy="19" r="2.4" fill="#2f7d57"/><path d="M19 4l1.6 3.4L24 8l-2.6 2.4.7 3.6L19 12.3 15.9 14l.7-3.6L14 8l3.4-.6z" fill="#e8a83a"/></svg>';
-const rgList = (d) => czTasksAll(d).filter((t) => t.act !== 'follow' && t.btn !== 'Gut' && t.btn !== 'Säen' && !(t.act && /^T:(cut|graft|reiser)/.test(t.act)));
+const rgList = (d) => czTasksAll(d).filter((t) => t.act !== 'follow' && !t.gut && !(t.act && /^T:(cut|graft|reiser)/.test(t.act)));
 let rgQ = [];
 ACT.czRund = () => {
   const d = Math.floor(st.day), list = rgList(d); if (!list.length) return;
@@ -315,7 +273,7 @@ const wPlanned = (k) => cells.some((c) => c.plan.some((p) => p.k === k));
 // noch zu säen: gewünscht, nicht im Plan und die Säzeit läuft
 const wishDue = (d) => { const w = wishOn(); return w ? w.k.filter((k) => !wPlanned(k) && d >= WIN[k][0] - 3 && d <= WIN[k][1]) : []; };
 const wishCard = (d) => {
-  if (st.guide != null || d > seas('fuehrungBis')) return '';
+  if (d > seas('fuehrungBis')) return '';
   const w = wishOn();
   if (!w) return '<div class="czCard wish"><span class="czIco">' + basketSVG('#86b84e') + '</span><p>Was möchtest du dieses Jahr ernten?<small>Such dir bis zu drei Wunschgemüse aus. Ich erinnere dich, wenn Säzeit ist.</small></p><button class="czGo" data-act="czWish">Wünschen</button></div>';
   const due = wishDue(d)[0];
@@ -336,7 +294,7 @@ let czWant = null;
 ACT.czWishGo = (el) => { const d = Math.floor(st.day), k = el.dataset.ch, c = rotFree(k, d); if (!c) { say('Gerade ist kein Feld frei. Räum ein Beet ab oder warte auf die nächste Ernte.'); return; } czWant = k; czPick = true; czAll = true; focusBed(c.b.n, c.k); renderPanel(); };
 ACT.czGoAlt = (el) => { st.brush = null; updBrushBar(); czWant = el.dataset.ch; czPick = true; czAll = true; focusBed(+el.dataset.b, +el.dataset.k); renderPanel(); };
 const czWishDay = (d) => {
-  const w = wishOn(); if (!w || st.guide != null) return;
+  const w = wishOn(); if (!w) return;
   w.k.forEach((k) => {
     if (wPlanned(k) || !WIN[k]) return;
     if (d === WIN[k][0]) { const t = (SOWN[k] ? 'Säzeit' : 'Pflanzzeit') + ' für deinen Wunsch: ' + nmK(k) + '.'; if (czSkip) czSkipStop(t); else toast(t); }

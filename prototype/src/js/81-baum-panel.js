@@ -214,21 +214,12 @@ const freeTreeSpot = () => {
   return best;
 };
 const treeEditor = () => {
-  const vs = OSORT[pArt], us = OUL[pArt]; if (!vs.some((x) => x.id === pV)) pV = vs[0].id; if (!us.some((x) => x.id === pUl)) pUl = us[Math.min(1, us.length - 1)].id;
   let h = '<h3>Obstbäume</h3>';
   h += GARD.trees.length ? GARD.trees.map((t) => '<div class="stp"><span>' + esc(treeName(t)) + ' · ' + esc(ulOf(t.art, t.ul).n) + '</span><button class="mini" data-act="delTree" data-id="' + t.id + '" aria-label="' + esc(treeName(t)) + ' roden">×</button></div>').join('') : '<div class="note">Noch kein Obstbaum.</div>';
-  h += '<div class="tgf"><label class="fld"><span>Obstart</span><select data-act="pArt">' + Object.keys(OBST).map((k) => '<option value="' + k + '"' + (k === pArt ? ' selected' : '') + '>' + OBST[k].baum + '</option>').join('') + '</select></label>'
-    + '<label class="fld"><span>Sorte</span><select data-act="pV">' + vs.map((x) => '<option value="' + x.id + '"' + (x.id === pV ? ' selected' : '') + '>' + esc(x.n) + '</option>').join('') + '</select></label>'
-    + '<label class="fld"><span>Unterlage</span><select data-act="pUl">' + us.map((x) => '<option value="' + x.id + '"' + (x.id === pUl ? ' selected' : '') + '>' + esc(x.n) + '</option>').join('') + '</select></label></div>';
-  const u = ulOf(pArt, pUl), spot = freeTreeSpot();
-  h += '<div class="note">' + esc(sortOf(pArt, pV).note) + ' ' + esc(u.note) + ' Wird etwa ' + m1t(u.H) + ' m hoch und ' + m1t(2 * u.R) + ' m breit.' + ok('Überlieferung') + '</div>';
+  const spot = freeTreeSpot();
   h += '<div class="btnrow"><button class="btn ghost" data-act="addTree"' + (GARD.trees.length >= 6 || !spot ? ' disabled' : '') + '>' + (spot ? 'Baum pflanzen' : 'Kein Platz mehr frei') + '</button></div>';
   return h;
 };
-ACT.pArt = (el) => { pArt = el.value; pV = ''; pUl = ''; renderPanel(); };
-ACT.pV = (el) => { pV = el.value; renderPanel(); };
-ACT.pUl = (el) => { pUl = el.value; renderPanel(); };
-ACT.addTree = () => treePlaceStart(pArt, pV, pUl); // Platz im Garten wählen (84b-baumplatz.js)
 ACT.delTree = (el) => CMD.removeTree(el.dataset.id);
 // ---------- Cozy-Modus ----------
 const TLINE = lineSet('T', ['cut', 'thin', 'waterT', 'fleeceT', 'band', 'fall', 'rake', 'mumien', 'monilia', 'graft', 'reiser', 'disc', 'mulchT', 'netT']);

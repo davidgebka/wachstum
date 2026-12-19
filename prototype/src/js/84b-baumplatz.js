@@ -79,14 +79,36 @@ const treePlaceGo = () => {
   const id = CMD.plantTree(tp.art, tp.v, tp.ul, tp.pick.x, tp.pick.z);
   if (id) { const t = treeById(id); toast('Gepflanzt: ' + treeName(t)); if (isCozy()) figDo(treeSpot(t), 'kneel', null, null, 'plant'); }
 };
-// Cozy: Obstart wählen (erste Sorte, gartentaugliche Unterlage: die schwächste ab 3 m Höhe), dann den Platz
+// Ein Auswahldialog für alle Wege (C6): Schuppenmenü, Gartenkarte (Gärtnern), Panelknopf (Planen) und Garten bearbeiten.
+// Obstart und Sorte; in Planen zusätzlich die Unterlage. Gärtnern nimmt die Unterlage nach der Regel czUl (schwächste ab 3 m). Danach die Platzwahl.
 const czUl = (k) => OUL[k].slice().sort((a, b) => a.H - b.H).find((u) => u.H >= 3) || OUL[k][0];
-const czTreeShop = () => modal('<div class="kicker">Obstbaum pflanzen</div><h2 id="dlgT">Welcher Baum soll es sein?</h2><div class="note">' + (treePlantTime(today()) ? 'Jetzt ist Pflanzzeit.' : 'Am besten pflanzt man im Herbst (Oktober, November) oder im zeitigen Frühjahr, solange der Baum noch ruht.') + ' Danach wählst du den Platz im Garten.</div><div class="tourPick">'
-  + Object.keys(OBST).map((k) => { const v = OSORT[k][0], u = czUl(k); return '<button data-art="' + k + '"><b>' + esc(OBST[k].baum) + '</b><span>' + esc(v.n) + ' · wird etwa ' + m1t(u.H) + ' m hoch</span></button>'; }).join('') + '</div>',
-(el) => el.querySelectorAll('[data-art]').forEach((b) => { b.onclick = () => { const k = b.dataset.art; dlgClose = null; dlg.close(); treePlaceStart(k, OSORT[k][0].id, czUl(k).id); }; }));
+const treeChoose = () => {
+  if (GARD.trees.length >= 6) { toast('Mehr als sechs Bäume passen nicht in den Garten.'); return; }
+  const cz = isCozy();
+  const draw = (focus) => {
+    const vs = OSORT[pArt], us = OUL[pArt]; if (!vs.some((x) => x.id === pV)) pV = vs[0].id;
+    if (cz) pUl = czUl(pArt).id; else if (!us.some((x) => x.id === pUl)) pUl = us[Math.min(1, us.length - 1)].id;
+    const u = ulOf(pArt, pUl), spot = freeTreeSpot();
+    modal('<div class="kicker">Obstbaum pflanzen</div><h2 id="dlgT">Welcher Baum soll es sein?</h2><div class="note">' + (treePlantTime(today()) ? 'Jetzt ist Pflanzzeit.' : 'Am besten pflanzt man im Herbst (Oktober, November) oder im zeitigen Frühjahr, solange der Baum noch ruht.') + ' Danach wählst du den Platz im Garten.</div>'
+      + '<div class="fld"><span>Obstart</span><div class="cseg" id="tcArt" role="group" aria-label="Obstart">' + Object.keys(OBST).map((k) => '<button data-art="' + k + '" aria-pressed="' + (k === pArt) + '">' + esc(OBST[k].baum) + '</button>').join('') + '</div></div>'
+      + '<label class="fld"><span>Sorte</span><select id="tcV">' + vs.map((x) => '<option value="' + x.id + '"' + (x.id === pV ? ' selected' : '') + '>' + esc(x.n) + '</option>').join('') + '</select></label>'
+      + (cz ? '' : '<label class="fld"><span>Unterlage</span><select id="tcUl">' + us.map((x) => '<option value="' + x.id + '"' + (x.id === pUl ? ' selected' : '') + '>' + esc(x.n) + '</option>').join('') + '</select></label>')
+      + '<div class="note">' + esc([sortOf(pArt, pV).note, cz ? '' : u.note].filter(Boolean).map((x) => x.replace(/[.\s]*$/, '.')).join(' ')) + ' Wird etwa ' + m1t(u.H) + ' m hoch und ' + m1t(2 * u.R) + ' m breit.</div>'
+      + '<button class="btn" id="treeGo"' + (spot ? '' : ' disabled') + '>' + (spot ? 'Platz wählen' : 'Kein Platz mehr frei') + '</button>',
+    (el) => {
+      el.querySelectorAll('[data-art]').forEach((b) => { b.onclick = () => { pArt = b.dataset.art; pV = ''; pUl = ''; draw('[data-art=' + pArt + ']'); }; });
+      el.querySelector('#tcV').onchange = (e) => { pV = e.target.value; draw('#tcV'); };
+      const ul = el.querySelector('#tcUl'); if (ul) ul.onchange = (e) => { pUl = e.target.value; draw('#tcUl'); };
+      el.querySelector('#treeGo').onclick = () => { dlgClose = null; dlg.close(); treePlaceStart(pArt, pV, pUl); };
+      const f = focus && el.querySelector(focus); if (f) f.focus();
+    });
+  };
+  draw();
+};
 // Pflanzzeit für wurzelnackte Obstbäume: Mitte Oktober bis Anfang Dezember und März bis Mitte April
 const treePlantTime = (d) => (d >= seas('pflanzHerbstVon') && d <= seas('pflanzHerbstBis')) || (d >= seas('pflanzFruehVon') && d <= seas('pflanzFruehBis'));
-ACT.czTreeShop = () => czTreeShop();
+ACT.czTreeShop = () => treeChoose();
+ACT.addTree = () => treeChoose();
 const czTreePlantCard = (d) => (GARD.trees.length >= 6 ? '' : treePlantTime(d)
   ? '<div class="czCard"><span class="czIco"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><rect x="11" y="12" width="2.4" height="9" rx="1" fill="#8a6a4e"/><circle cx="12" cy="9" r="6.5" fill="#6e9e58"/><circle cx="9.5" cy="8" r="1.2" fill="#c8452f"/><circle cx="14.5" cy="10.5" r="1.2" fill="#c8452f"/></svg></span><p>Pflanzzeit für Obstbäume<small>Einen Baum aussuchen und den Platz im Garten wählen</small></p><button class="czGo" data-act="czTreeShop">Baum pflanzen</button></div>'
   : '<button class="btn ghost czTreeAdd" data-act="czTreeShop">Obstbaum pflanzen</button>');

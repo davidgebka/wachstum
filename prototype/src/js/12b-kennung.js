@@ -20,10 +20,10 @@ const KENN = {
   wuenschen: { n: 'Wünschen', el: ['[data-act=czWish]', '[data-act=czWishGo]'], ziel: ['[data-act=czWish]'] },
   jahr: { n: 'Jahr abschließen', el: ['[data-act=czYear]'], ziel: ['[data-act=czYear]'] },
   werkzeug: { n: 'Werkzeuge', el: ['#czTools button'], ziel: ['#czTools button'] },
-  blase: { n: 'Hilfe aus der Sprechblase', el: ['#bubble button'], ziel: ['#bubble button'] },
+  mehr: { n: 'Mehr im Garten', el: ['[data-act=czMehr]'], ziel: ['[data-act=czMehr]'] },
   // übrige Aufgabenkarten (Schnecken, Blätter, Vlies, Netz, Futterhaus, Rasen …) und Karten ohne eigene Handlung
   pflege: { n: 'Pflege', el: ['.czGo[data-a=slug]', '.czGo[data-a=leaf]', '.czGo[data-a=spray]', '.czGo[data-a=fleece]', '.czGo[data-a=tie]', '.czGo[data-a=poop]', '.czGo[data-a=cover]', '.czGo[data-a=empty]', '.czGo[data-a=mend]', '.czGo[data-a=pile]', '.czGo[data-a=nest]', '.czGo[data-a=feed]', '.czGo[data-a=feeder]', '.czGo[data-a=""]', '[data-act=czMow]'], ziel: ['.czGo[data-a=slug]'] },
-  wasser: { n: 'Wasserhahn und Sprenkler', el: ['[data-o=shedKit]', '[data-act=shedKit]'], ziel: ['[data-o=shedKit]'] }
+  wasser: { n: 'Wasserhahn und Sprenkler', el: ['[data-o=shedKit]', '[data-o=shedUps]', '[data-act=shedKit]'], ziel: ['[data-o=shedKit]'] }
 };
 const KENN_KEYS = Object.keys(KENN);
 const frei = (k) => st.tut == null || st.tut.fr.includes(k);
@@ -31,4 +31,4 @@ const frei = (k) => st.tut == null || st.tut.fr.includes(k);
 const kennEls = (k, ziel) => (KENN[k] ? KENN[k][ziel ? 'ziel' : 'el'].flatMap((s) => [...document.querySelectorAll(s)]) : []);
 const kennZiel = (k) => { const K = KENN[k]; if (!K) return null; for (const s of K.ziel) { const e = [...document.querySelectorAll(s)].find((x) => x.getClientRects().length); if (e) return e; } return null; };
 // Tutorialfeld aus Speicher oder Datei prüfen: sonst null = alles frei
-const sanTut = (t) => (t && typeof t === 'object' && Number.isInteger(t.i) && t.i >= 0 && t.i < 8 && Array.isArray(t.fr) ? { i: t.i, fr: t.fr.filter((k) => KENN[k]) } : null);
+const sanTut = (t) => (t && typeof t === 'object' && Number.isInteger(t.i) && t.i >= 0 && t.i < 8 && Array.isArray(t.fr) ? Object.assign({ i: t.i, fr: t.fr.filter((k) => KENN[k]) }, t.v === 'fresh' ? { v: 'fresh' } : {}) : null);

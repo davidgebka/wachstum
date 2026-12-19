@@ -150,6 +150,7 @@ test('Baum pflanzen: Obstart wählen, freie Plätze sehen, Platz antippen, Schat
   const n0 = await page.evaluate(() => window.__api.tx((o) => o.GARD.trees.length));
   await page.click('[data-act=czTreeShop]');
   await page.click('#dlg [data-art=kirsche]');
+  await page.click('#treeGo');
   await expect(page.locator('#placeBar')).toBeVisible();
   await expect(page.locator('#placeGo')).toBeHidden();
   const spots = await page.evaluate(() => window.__api.treeSpots());
@@ -171,6 +172,7 @@ test('Baum pflanzen: Obstart wählen, freie Plätze sehen, Platz antippen, Schat
   // neben dem neuen Baum ist kein Platz mehr frei
   await page.click('[data-act=czTreeShop]');
   await page.click('#dlg [data-art=apfel]');
+  await page.click('#treeGo');
   const sp2 = await page.evaluate(() => window.__api.treeSpots());
   expect(sp2.every((q) => Math.hypot(q.x - t.x, q.z - t.z) >= 1.2)).toBe(true);
   await page.click('#placeOff');
@@ -182,6 +184,7 @@ test('Planung: Baum pflanzen ist im Garten sichtbar und führt zur Platzwahl', a
   const errors = await open(page);
   await expect(page.locator('#secPlant [data-act=addTree]')).toBeVisible();
   await page.click('#secPlant [data-act=addTree]');
+  await page.click('#treeGo');
   await expect(page.locator('#placeBar')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.locator('#placeBar')).toBeHidden();

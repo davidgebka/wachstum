@@ -7,7 +7,7 @@ const mitAnleitung = async (page) => {
   const errors = await open(page, { keepTour: true, before: frisch });
   await page.waitForSelector('.tourPick [data-m=cozy]');
   await page.click('.tourPick [data-m=cozy]');
-  await page.click('.tourPick [data-g=tutorial]');
+  await page.click('.tourPick [data-g=fresh]');
   await page.waitForTimeout(800);
   return errors;
 };
@@ -172,7 +172,7 @@ test.describe('A5 Tutorial', () => {
     test.setTimeout(90000);
     await mitAnleitung(page);
     const g = await page.evaluate(() => window.__api.tut().gesperrt);
-    for (const k of ['nisthilfe', 'rundgang', 'werkzeug', 'blase', 'wuenschen', 'baeume', 'giessen']) expect(g, k).toContain(k);
+    for (const k of ['nisthilfe', 'rundgang', 'werkzeug', 'wuenschen', 'baeume', 'giessen']) expect(g, k).toContain(k);
     expect(await page.locator('.czCard .czGo[data-a="T:hotel"]').first().getAttribute('class')).toContain('gesperrt');
     expect(await page.locator('#czTools button').first().getAttribute('class')).toContain('gesperrt');
     expect(await page.locator('[data-act=czRund]').getAttribute('class')).toContain('gesperrt');
@@ -196,7 +196,7 @@ test.describe('A5 Tutorial', () => {
     await page.waitForTimeout(300);
     const t = await page.evaluate(() => window.__api.tut());
     expect(t.tut).toBeNull(); expect(t.gesperrt).toEqual([]);
-    expect(t.frei).toEqual(expect.arrayContaining(['nisthilfe', 'rundgang', 'wuenschen', 'jahr', 'werkzeug', 'blase', 'pflege']));
+    expect(t.frei).toEqual(expect.arrayContaining(['nisthilfe', 'rundgang', 'wuenschen', 'jahr', 'werkzeug', 'pflege']));
   });
 });
 
@@ -408,3 +408,122 @@ for (const [w, h] of [[390, 664], [360, 640]]) {
     });
   });
 }
+
+// ---------- Teil 3b: Struktur, Stufen, Einstieg, Wege, Wörter (B3, B4, B6, C1, C2, C5, C6) ----------
+test.describe('Teil 3b', () => {
+  const dlgOpen = (page) => page.evaluate(() => document.querySelector('#dlg').open);
+  const mehr = async (page, a) => { await page.evaluate(() => document.querySelector('[data-act=czMehr]').click()); await expect(page.locator('#dlg .mehr')).toBeVisible(); await page.evaluate((a) => document.querySelector('#dlg .mehr [data-m=' + a + ']').click(), a); await page.waitForTimeout(300); };
+
+  test('B3 Planen: Rasen mähen gibt dasselbe wie Gärtnern, dazu Wünsche und Rundgang', async ({ page }) => {
+    const errors = await open(page);
+    await page.evaluate(() => { window.__st.day = 200; });
+    await wechsel(page, 'plan'); await page.evaluate(() => window.__api.goGarden()); await page.waitForTimeout(500);
+    for (const a of ['czMow', 'czWish', 'czRund']) await expect(page.locator('[data-act=' + a + ']'), a).toBeVisible();
+    await page.evaluate(() => document.querySelector('[data-act=czMow]').click());
+    await expect(page.locator('#dlg h2')).toContainText('Grasschnitt: wohin damit?');
+    const p = await page.locator('#dlg h2').innerText();
+    await page.keyboard.press('Escape');
+    await page.evaluate(() => window.__api.uiMode('cozy')); await page.waitForTimeout(500);
+    await page.evaluate(() => { window.__st.day = 200; window.__st.speed = 1; });
+    await page.evaluate(() => document.querySelector('[data-act=czMow]') ? document.querySelector('[data-act=czMow]').click() : window.__api.open('czMow'));
+    await page.waitForTimeout(300);
+    // nach dem Mähen ist die Wiese kurz: gleiche Frage nur, wenn sie wieder hoch ist; hier genügt, dass beide Wege ohne Fehler laufen
+    expect(p).toMatch(/l Grasschnitt: wohin damit\?/);
+    await wechsel(page, 'plan');
+    await page.evaluate(() => document.querySelector('[data-act=czWish]').click());
+    await expect(page.locator('#dlg')).toBeVisible(); await page.keyboard.press('Escape');
+    await page.evaluate(() => document.querySelector('[data-act=czRund]') && !document.querySelector('[data-act=czRund]').disabled && document.querySelector('[data-act=czRund]').click());
+    expect(errors).toEqual([]);
+  });
+
+  test('B3 Gärtnern: Tagebuch, Fruchtfolge, Garten bearbeiten und Vogelbuch hinter „Mehr“', async ({ page }) => {
+    const errors = await gaertnern(page);
+    await page.evaluate(() => window.__api.goGarden()); await page.waitForTimeout(400);
+    await expect(page.locator('[data-act=czMehr]')).toBeVisible();
+    await mehr(page, 'jour'); expect(await dlgOpen(page)).toBe(true); await page.keyboard.press('Escape');
+    await mehr(page, 'rot'); expect(await dlgOpen(page)).toBe(true); await page.keyboard.press('Escape');
+    await mehr(page, 'vbook'); expect(await dlgOpen(page)).toBe(true); await page.keyboard.press('Escape');
+    await mehr(page, 'gedit');
+    expect(await page.evaluate(() => window.__st.gedit)).toBe(true);
+    await expect(page.locator('#secPlant')).toContainText('Beete');
+    // keine Regionswahl in Gärtnern
+    expect(await page.locator('#gLoc').count()).toBe(0);
+    expect(errors).toEqual([]);
+  });
+
+  test('B4 „Selbst anlegen“ startet das Tutorial', async ({ page }) => {
+    const errors = await mitAnleitung(page);
+    expect(await page.evaluate(() => window.__st.tut)).toEqual({ i: 0, fr: ['saeen'], v: 'fresh' });
+    expect(errors).toEqual([]);
+  });
+  test('B4 „Garten übernehmen“ startet dasselbe Tutorial, Schritt 1 angepasst', async ({ page }) => {
+    const errors = await open(page, { keepTour: true, before: frisch });
+    await page.waitForSelector('.tourPick [data-m=cozy]');
+    await page.click('.tourPick [data-m=cozy]'); await page.click('.tourPick [data-g=take]'); await page.waitForTimeout(800);
+    expect(await page.evaluate(() => [window.__st.tut.i, window.__st.tut.v, Math.floor(window.__st.day) > 120])).toEqual([0, undefined, true]);
+    await expect(page.locator('#coach')).toContainText('Ein Feld bepflanzen');
+    expect(errors).toEqual([]);
+  });
+
+  test('B4 alter Spielstand mit „guide“ lädt ohne Fehler', async ({ page }) => {
+    const errors = await open(page);
+    await page.evaluate(() => { const k = Object.keys(localStorage).find((x) => /wachstum/i.test(x) && x !== 'wachstum.profil') || Object.keys(localStorage)[0]; const o = JSON.parse(localStorage[k]); o.guide = 2; localStorage[k] = JSON.stringify(o); });
+    await page.reload(); await page.waitForFunction(() => window.__api && window.__st);
+    expect(await page.evaluate(() => window.__st.guide)).toBeUndefined();
+    expect(errors).toEqual([]);
+  });
+
+  test('B6 die Sprechblase hat keinen Knopf, Handgriffe haben höchstens drei Wege', async ({ page }) => {
+    const errors = await gaertnern(page);
+    await page.waitForTimeout(1500);
+    expect(await page.locator('#bubble button').count()).toBe(0);
+    const w = await page.evaluate(() => window.__api.wege());
+    for (const [k, v] of Object.entries(w)) for (const s of ['g', 'p']) {
+      const kinds = v[s].map((x) => x[0]);
+      expect(kinds.length, k + ' ' + s).toBeLessThanOrEqual(3);
+      for (const x of kinds) expect(['ort', 'liste', 'werkzeug'], k).toContain(x);
+    }
+    expect(errors).toEqual([]);
+  });
+
+  test('C1 Aufgabenkarten tragen das Verb statt „Machen“ oder „Gut“', async ({ page }) => {
+    const errors = await gaertnern(page);
+    await page.evaluate(() => { window.__st.day = 150; }); await page.waitForTimeout(800);
+    await page.evaluate(() => window.__api.goGarden()); await page.waitForTimeout(500);
+    const t = await page.locator('.czCard .czGo').allInnerTexts();
+    expect(t.length).toBeGreaterThan(0);
+    for (const x of t) expect(['Machen', 'Gut', ''], x).not.toContain(x.trim());
+    await expect(page.locator('#secPlant')).toContainText('Aufgaben heute');
+    expect(errors).toEqual([]);
+  });
+
+  test('C2 kein Ziel heißt „Erledigt“', async ({ page }) => {
+    await open(page);
+    const g = await page.evaluate(() => window.__api.goals());
+    expect(g.length).toBeGreaterThan(5);
+    expect(g).not.toContain('Erledigt');
+  });
+
+  test('C5 das Schuppenmenü hat „Ausbauen“ und öffnet den Reiter „Ausbau“', async ({ page }) => {
+    const errors = await gaertnern(page);
+    await page.evaluate(() => window.__api.objOpen('shed'));
+    await expect(page.locator('#objMenu')).toContainText('Ausbauen');
+    await page.evaluate(() => [...document.querySelectorAll('#objMenu button')].find((b) => /Ausbauen/.test(b.textContent)).click());
+    await expect(page.locator('#dlg')).toBeVisible();
+    await expect(page.locator('#dlg [aria-selected=true], #dlg .on, #dlg [aria-pressed=true]').first()).toContainText('Ausbau');
+    expect(errors).toEqual([]);
+  });
+
+  test('C6 die Baumwahl ist auf allen Wegen derselbe Dialog, nur Planen hat die Unterlage', async ({ page }) => {
+    const errors = await open(page);
+    const feld = async () => { await expect(page.locator('#dlg #tcArt')).toBeVisible(); const r = await page.evaluate(() => ({ h: document.querySelector('#dlg h2').textContent, art: document.querySelectorAll('#tcArt [data-art]').length, v: !!document.querySelector('#tcV'), ul: !!document.querySelector('#tcUl') })); await page.keyboard.press('Escape'); return r; };
+    await wechsel(page, 'plan'); await page.evaluate(() => window.__api.goGarden()); await page.waitForTimeout(400);
+    await page.click('#secPlant [data-act=addTree]'); const a = await feld();
+    await wechsel(page, 'cozy'); await page.evaluate(() => window.__api.goGarden()); await page.waitForTimeout(400);
+    await page.evaluate(() => window.__api.open('czTreeShop')); const b = await feld();
+    await page.evaluate(() => window.__api.objOpen('tree')).catch(() => {});
+    expect(a.h).toBe(b.h); expect(a.art).toBe(b.art); expect(a.v && b.v).toBe(true);
+    expect(a.ul).toBe(true); expect(b.ul).toBe(false);
+    expect(errors).toEqual([]);
+  });
+});

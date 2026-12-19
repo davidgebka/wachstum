@@ -16,41 +16,42 @@ const startCozy = async (page, how) => {
   return errors;
 };
 
-test('Erste Schritte: mitmachen statt lesen, am Anfang höchstens zwei Aufgaben', async ({ page }) => {
+// B4: Der alte Vier-Schritte-Einstieg ist im Tutorial aufgegangen; „Garten übernehmen“ und „Selbst anlegen“ sind zwei Startpunkte desselben Tutorials.
+test('Garten übernehmen: bepflanzt im Mai, Tutorial mit angepasstem ersten Schritt, am Anfang höchstens zwei Aufgaben', async ({ page }) => {
   const errors = await startCozy(page, 'take');
   expect(await page.locator('.czCards .czCard .czGo').count()).toBeLessThanOrEqual(2);
-  expect(await page.evaluate(() => document.body.classList.contains('g0'))).toBeTruthy();
-  // 1: Beet antippen
-  await page.locator('.czBed.sad').first().click();
-  await expect(page.locator('#coach')).toContainText('Hilf deinen Pflanzen');
-  // 2: ein hervorgehobener Knopf
-  await page.locator('.czAct.need').first().click();
-  await expect(page.locator('#coach')).toContainText('Zurück in den Garten');
-  // 3: zurück in den Garten
-  await page.click('.czBack .btn');
-  await expect(page.locator('#coach')).toContainText('Lass die Zeit laufen');
-  // 4: vorspulen
-  await page.click('.tempo [data-skip="1"]');
-  await page.waitForFunction(() => window.__st.guide === null, null, { timeout: 40000 });
+  expect(await page.evaluate(() => [Math.floor(window.__st.day), window.__st.tut.i, window.__st.tut.v || null])).toEqual([141, 0, null]);
+  await expect(page.locator('#coach')).toContainText('Tutorial · 1 von 8');
+  await expect(page.locator('#coach')).toContainText('Ein Feld bepflanzen');
+  // ein Feld abräumen zählt als „vorbereitet“ und bringt das Tutorial weiter
+  await page.locator('.czBed').first().click();
+  await page.locator('.czCell').first().click();
+  await page.click('[data-act=czClear]');
+  await page.waitForFunction(() => window.__st.tut && window.__st.tut.i === 1);
+  await expect(page.locator('#coach')).toContainText('Gießen');
+  // Überspringen: alles frei, in den ersten zwei Wochen drei Aufgaben
+  await page.click('#coachX');
   await expect(page.locator('#coach')).toBeHidden();
-  expect(await page.evaluate(() => [...document.body.classList].filter((c) => /^g\d$/.test(c)))).toEqual([]);
-  // in den ersten zwei Wochen drei Aufgaben, danach wieder fünf
+  expect(await page.evaluate(() => window.__st.tut)).toBeNull();
+  expect(await page.evaluate(() => document.body.classList.contains('guiding'))).toBe(false);
   expect(await page.locator('.czCards .czCard .czGo').count()).toBeLessThanOrEqual(3);
   expect(errors).toEqual([]);
 });
 
-test('Selbst anlegen: leere Beete Ende März, Säen bringt die Anleitung weiter', async ({ page }) => {
+test('Selbst anlegen: leere Beete Ende März, Säen bringt das Tutorial weiter', async ({ page }) => {
   const errors = await startCozy(page, 'fresh');
-  const s = await page.evaluate(() => ({ day: Math.floor(window.__st.day), plans: JSON.parse(window.__api.modelData()).gard.beds.flatMap((b) => b.cells.flatMap((c) => c[2] || [])) }));
+  const s = await page.evaluate(() => ({ day: Math.floor(window.__st.day), tut: window.__st.tut, plans: JSON.parse(window.__api.modelData()).gard.beds.flatMap((b) => b.cells.flatMap((c) => c[2] || [])) }));
   expect(s.day).toBe(80);
+  expect(s.tut).toEqual({ i: 0, fr: ['saeen'], v: 'fresh' });
   // nur mehrjährige Erdbeeren bleiben stehen
   expect(s.plans.every((p) => p[0] === 'R')).toBeTruthy();
+  await expect(page.locator('#coach')).toContainText('Erstes Beet säen');
   await page.locator('.czBed').first().click();
-  await expect(page.locator('#coach')).toContainText('Hier wächst noch nichts');
   await page.locator('.czCell[aria-label^="frei"]').first().click();
   await page.click('[data-act=czPick]');
   await page.locator('.pk').first().click();
-  await expect(page.locator('#coach')).toContainText('Zurück in den Garten');
+  await page.waitForFunction(() => window.__st.tut && window.__st.tut.i === 1);
+  await expect(page.locator('#coach')).toContainText('Gießen');
   expect(await page.evaluate(() => Object.keys(window.__st.goals))).toContain('plan');
   expect(errors).toEqual([]);
 });
@@ -174,7 +175,7 @@ test('Rezepte: genug geerntet schaltet eine Karte frei', async ({ page }) => {
 test('Ziele im Cozy-Modus: ein Kapitel je Jahreszeit, Fleißig erst ab 40 Arbeiten', async ({ page }) => {
   const errors = await open(page);
   await cozy(page, { day: 200 });
-  await expect(page.locator('#secPlant h3', { hasText: 'Sommer im Garten' })).toBeVisible();
+  await expect(page.locator('#secPlant h3', { hasText: 'Ziele im Sommer' })).toBeVisible();
   await page.evaluate(() => { for (let d = 150; d < 162; d++) { window.__st.day = d; window.__api.cmd('act', 'water', 'I'); } });
   expect(await page.evaluate(() => Object.keys(window.__st.goals))).not.toContain('fleiss');
   expect(errors).toEqual([]);

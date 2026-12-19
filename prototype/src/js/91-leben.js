@@ -44,13 +44,13 @@ const lifeFig = (t) => {
     FIG.iaT = t + 6000 + Math.random() * 8000;
     const c = [['look', 3], ['scrape', 2]]; if (!FIG.carry) c.push(['stretch', 1.2], ['phone', 1]);
     const k = wpick(c); FIG.ia = { k, t0: t };
-    if (k === 'phone' && t > sayUntil && st.guide == null && !dlg.open) say(sayV('th_phone'), 3200);
+    if (k === 'phone' && t > sayUntil && !dlg.open) say(sayV('th_phone'), 3200);
   }
 };
 // Gedanken zwischendurch: passend zu Wetter, Jahreszeit, Tageszeit und den Tieren, die gerade da sind
 let thinkT = 0, lastThought = '';
 const thinkTick = (t) => {
-  if (!isCozy() || !chr.visible || tourI >= 0 || dlg.open || st.guide != null || st.speed >= 1 || document.hidden || czSkip) return;
+  if (!isCozy() || !chr.visible || tourI >= 0 || dlg.open || st.speed >= 1 || document.hidden || czSkip) return;
   if (!thinkT) { thinkT = t + 14000; return; }
   if (t < thinkT || t < sayUntil + 3000 || FIG.act || FIG.queue) return;
   thinkT = t + 24000 + Math.random() * 24000;
@@ -74,7 +74,7 @@ const followZoom = () => { if (st.lvl === 'garden') animTo({ tx: FIG.x, ty: 0.15
 // Zuschauen: die Figur erledigt, was ansteht, mäht die Wiese, wenn sie hoch ist, und die Zeit läuft weiter
 let watchT = 0, watchD = -1; const wTried = new Set();
 const watchTick = (t) => {
-  if (!isCozy() || !st.watch || dlg.open || tourI >= 0 || st.guide != null || st.tut != null || czSkip) return;
+  if (!isCozy() || !st.watch || dlg.open || tourI >= 0 || st.tut != null || czSkip) return;
   if (FIG.path.length || FIG.act || FIG.queue || FIG.mow || t < watchT) return;
   watchT = t + 3200 + Math.random() * 2400;
   const d = today(); if (d !== watchD) { watchD = d; wTried.clear(); }

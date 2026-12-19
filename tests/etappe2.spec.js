@@ -2,7 +2,7 @@
 const { test, expect } = require('@playwright/test');
 const { open } = require('./helpers');
 
-const ALLE = ['saeen', 'giessen', 'wetter', 'rast', 'ernten', 'kompost', 'baeume', 'planen', 'zuschauen', 'nisthilfe', 'rundgang', 'wuenschen', 'jahr', 'werkzeug', 'blase', 'pflege', 'wasser'];
+const ALLE = ['saeen', 'giessen', 'wetter', 'rast', 'ernten', 'kompost', 'baeume', 'planen', 'zuschauen', 'nisthilfe', 'rundgang', 'wuenschen', 'jahr', 'werkzeug', 'mehr', 'pflege', 'wasser'];
 const REIHE = ALLE.slice(0, 8);
 const frisch = (page) => page.addInitScript(() => { if (sessionStorage.getItem('e2neu')) return; sessionStorage.setItem('e2neu', '1'); try { localStorage.clear(); } catch (e) { /* egal */ } });
 // neues Spiel: Frage 1 „Gärtnern“, Frage 2 „Mit Anleitung“
@@ -10,7 +10,7 @@ const mitAnleitung = async (page) => {
   const errors = await open(page, { keepTour: true, before: frisch });
   await page.waitForSelector('.tourPick [data-m=cozy]');
   await page.click('.tourPick [data-m=cozy]');
-  await page.click('.tourPick [data-g=tutorial]');
+  await page.click('.tourPick [data-g=fresh]');
   await page.waitForTimeout(300);
   await page.evaluate(() => { window.__st.wAsk = 1; });
   return errors;
@@ -91,7 +91,7 @@ test('Tutorial: zu Beginn nur „säen“ frei, jeder Schritt schaltet eine Kenn
   test.setTimeout(120000);
   const errors = await mitAnleitung(page);
   let s = await tut(page);
-  expect(s.tut).toEqual({ i: 0, fr: ['saeen'] }); expect(s.frei).toEqual(['saeen']);
+  expect(s.tut).toEqual({ i: 0, fr: ['saeen'], v: 'fresh' }); expect(s.frei).toEqual(['saeen']);
   await expect(page.locator('#coach')).toContainText('Tutorial · 1 von 8');
   // gesperrt: gießen, Planen und Zuschauen; ein Tipp darauf tut nichts und erklärt kurz
   await page.locator('.czBed:not(:has(em))').first().click();
