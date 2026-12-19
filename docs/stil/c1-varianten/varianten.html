@@ -46,7 +46,7 @@ if (!__T.includes('nofix')) { const ch = THREE.ShaderChunk, k = 'shadowmap_pars_
 {
 const Q = new URLSearchParams(location.search);
 let SUNH = +HQ.get('s') || +Q.get('sun') || 9;
-let VI = Math.max(1, Math.min(15, +HQ.get('v') || +Q.get('v') || 1)) - 1, ROT = !Q.has('still');
+let VI = Math.max(1, Math.min(16, +HQ.get('v') || +Q.get('v') || 1)) - 1, ROT = !Q.has('still');
 if (Q.has('still')) document.body.classList.add('still');
 const R = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, alpha: true });
 R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.shadowMap.enabled = true;
@@ -225,8 +225,75 @@ tufts(180, L2); blooms(26, L2); pebbles(90, L2);
 [[-1.6, 2.6], [-1.2, 2.75], [-2.0, 2.75], [2.9, 2.5], [2.6, 2.75], [3.0, 2.0], [-3.0, 2.6], [-1.4, -2.6]].forEach(([x, z], i) => { const h = 0.35 + (i % 3) * 0.1;
   add(new THREE.CylinderGeometry(0.012, 0.015, h, 4), 'stem', x, h / 2, z, L2({ noCast: true, cat: 'plant' })); add(ico(0.1), 'poppy', x, h + 0.02, z, L2({ sc: [1, 0.45, 1], cat: 'plant' })); });
 // Figur neben dem Beet (Maßstab, Blickpunkt)
-add(new THREE.CylinderGeometry(0.1, 0.15, 0.55, 8), 'fig', -0.05, 0.3, 1.45, { cat: 'arch' });
-add(new THREE.SphereGeometry(0.11, 10, 8), 'figHead', -0.05, 0.7, 1.45, { cat: 'arch' });
+const BASEFIG = [add(new THREE.CylinderGeometry(0.1, 0.15, 0.55, 8), 'fig', -0.05, 0.3, 1.45, { cat: 'arch' }),
+  add(new THREE.SphereGeometry(0.11, 10, 8), 'figHead', -0.05, 0.7, 1.45, { cat: 'arch' })];
+// ---------- Gärtner und Tiere (Variante 16): gefaltete Papierformen aus den fünf Farben ----------
+// Creme 'wall', Schwarz 'ink', Grün 'leaf', Rot 'apple'. Tiere schauen nach +x, der Gärtner nach +z; die Gruppe dreht sie.
+const FIGS = [], FLY = [];
+const grp = (x, y, z, ry, s) => { const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = ry || 0; if (s) g.scale.setScalar(s); scene.add(g); FIGS.push(g); return g; };
+const part = (g) => (geo, k, x, y, z, o) => add(geo, k, x, y, z, Object.assign({ to: g, noHull: true, cat: 'fig' }, o || {}));
+const cyl = (r1, r2, h, n) => new THREE.CylinderGeometry(r1, r2, h, n || 7), cone = (r, h, n) => new THREE.ConeGeometry(r, h, n || 5);
+// Gärtner: Strohhut mit rotem Band, rotes Hemd, grüne Latzhose, schwarze Stiefel, grüne Gießkanne, gießt ins Beet
+{ const g = grp(-0.05, 0, 1.45, -1.9), p = part(g);
+  [-1, 1].forEach((s) => { p(box(0.09, 0.08, 0.15), 'ink', s * 0.06, 0.04, 0.02); p(box(0.085, 0.3, 0.09), 'leaf', s * 0.06, 0.23, 0); });
+  p(box(0.27, 0.13, 0.16), 'leaf', 0, 0.42, 0); p(box(0.24, 0.3, 0.14), 'apple', 0, 0.6, 0); p(box(0.17, 0.17, 0.02), 'leaf', 0, 0.56, 0.075);
+  [-1, 1].forEach((s) => p(box(0.025, 0.2, 0.02), 'leaf', s * 0.07, 0.66, 0.07));
+  p(box(0.07, 0.26, 0.07), 'apple', -0.16, 0.6, 0, { rot: [0.15, 0, -0.12] }); p(ico(0.04), 'wall', -0.18, 0.46, 0.02);
+  p(box(0.07, 0.26, 0.07), 'apple', 0.15, 0.62, 0.08, { rot: [-0.9, 0, 0.1] }); p(ico(0.04), 'wall', 0.16, 0.56, 0.2);
+  p(box(0.06, 0.07, 0.07), 'wall', 0, 0.78, 0); p(ico(0.105), 'wall', 0, 0.88, 0.01, { sc: [1, 1.08, 1] }); p(ico(0.09), 'ink', 0, 0.92, -0.05, { sc: [1, 0.85, 0.8] });
+  p(cyl(0.21, 0.21, 0.02, 12), 'wall', 0, 0.96, 0, { rot: [0.12, 0, 0] }); p(cyl(0.1, 0.115, 0.1, 9), 'wall', 0, 1.01, -0.01); p(cyl(0.118, 0.118, 0.03, 9), 'apple', 0, 0.985, -0.01);
+  p(cyl(0.075, 0.08, 0.13, 9), 'leaf', 0.17, 0.48, 0.25, { rot: [0.5, 0, 0] }); p(cyl(0.012, 0.018, 0.24, 5), 'leaf', 0.17, 0.48, 0.42, { rot: [1.9, 0, 0] }); p(cyl(0.035, 0.012, 0.03, 7), 'leaf', 0.17, 0.43, 0.54, { rot: [1.9, 0, 0] });
+  p(box(0.02, 0.1, 0.02), 'leaf', 0.17, 0.57, 0.2, { rot: [0.5, 0, 0] });
+  [0, 1, 2].forEach((i) => p(box(0.012, 0.06, 0.012), 'wall', 0.17 + (i - 1) * 0.02, 0.36 - i * 0.05, 0.57 + i * 0.01, { noCast: true })); }
+// Hund: creme, schwarze Ohren und Schwanzspitze, rotes Halsband; steht vor dem Schuppen
+{ const g = grp(0.95, 0, -0.5, 0.5, 1.3), p = part(g);
+  p(box(0.34, 0.14, 0.15), 'wall', 0, 0.22, 0); [[0.12, 1], [0.12, -1], [-0.12, 1], [-0.12, -1]].forEach(([x, s]) => p(box(0.05, 0.16, 0.05), 'wall', x, 0.08, s * 0.05));
+  p(box(0.14, 0.13, 0.13), 'wall', 0.2, 0.33, 0); p(box(0.09, 0.065, 0.075), 'wall', 0.3, 0.3, 0); p(ico(0.022), 'ink', 0.35, 0.32, 0);
+  [-1, 1].forEach((s) => p(cone(0.035, 0.08, 4), 'ink', 0.17, 0.43, s * 0.045, { rot: [s * -0.3, 0, 0.15] })); p(box(0.04, 0.03, 0.145), 'apple', 0.15, 0.28, 0);
+  [-1, 1].forEach((s) => p(ico(0.012), 'ink', 0.27, 0.36, s * 0.04, { noCast: true })); p(cone(0.03, 0.16, 5), 'wall', -0.2, 0.32, 0, { rot: [0, 0, 0.8] }); p(cone(0.02, 0.05, 5), 'ink', -0.26, 0.38, 0, { rot: [0, 0, 0.8] }); }
+// Katze: schwarz, grüne Augen, sitzt auf dem Fass, Schwanz hängt herab
+{ const g = grp(SX - 1.35, 0.7, SZ + 0.55, 0.9, 1.6), p = part(g);
+  p(ico(0.085), 'ink', 0, 0.09, 0, { sc: [0.9, 1.3, 0.85] }); p(ico(0.065), 'ink', 0.03, 0.22, 0); [-1, 1].forEach((s) => { p(cone(0.025, 0.06, 4), 'ink', 0.02, 0.29, s * 0.035); p(ico(0.013), 'leaf', 0.085, 0.23, s * 0.025, { noCast: true }); });
+  p(cyl(0.015, 0.015, 0.2, 5), 'ink', -0.08, -0.02, 0.05, { rot: [0.2, 0, 0.35] }); p(cyl(0.015, 0.015, 0.14, 5), 'ink', -0.09, -0.16, 0.08, { rot: [-0.1, 0, -0.2] }); }
+// Igel: schwarzer Stachelmantel aus Spitzen, cremefarbene Schnauze; vorn beim Mohn
+{ const g = grp(-1.25, 0, 2.3, 0.3, 1.9), p = part(g);
+  p(ico(0.1), 'ink', 0, 0.07, 0, { sc: [1.3, 0.75, 1] });
+  for (let i = 0; i < 14; i++) { const a = (i % 7) / 7 * Math.PI - Math.PI / 2, b = i < 7 ? 0.6 : 1.3; p(cone(0.025, 0.08, 4), 'ink', -0.03 + Math.sin(a) * 0.1, 0.07 + Math.cos(b) * 0.06, Math.cos(a) * Math.sin(b) * 0.09 * (i % 2 ? 1 : -1), { rot: [Math.cos(a) * 0.9 * (i % 2 ? 1 : -1), 0, -1.2 - Math.sin(a) * 0.5] }); }
+  p(cone(0.05, 0.12, 5), 'wall', 0.15, 0.06, 0, { rot: [0, 0, -Math.PI / 2] }); p(ico(0.018), 'ink', 0.21, 0.06, 0); }
+// Schnecke: cremefarbener Körper, schwarzes Haus mit cremefarbenem Band; auf dem Rasen am Beet
+{ const g = grp(0.25, 0, 1.15, 2.4, 2.2), p = part(g);
+  p(box(0.16, 0.03, 0.05), 'wall', 0, 0.015, 0); p(cyl(0.012, 0.012, 0.06, 4), 'wall', 0.075, 0.05, 0.012, { rot: [0, 0, -0.4] }); p(cyl(0.012, 0.012, 0.06, 4), 'wall', 0.075, 0.05, -0.012, { rot: [0, 0, -0.4] });
+  p(ico(0.055), 'ink', -0.015, 0.07, 0, { sc: [1, 1, 0.7] }); p(new THREE.TorusGeometry(0.038, 0.009, 4, 10), 'wall', -0.015, 0.07, 0.03, { noCast: true }); }
+// Amsel: schwarz mit rotem Schnabel, pickt im Rasen
+{ const g = grp(1.7, 0, 1.0, 2.6, 1.9), p = part(g);
+  p(ico(0.06), 'ink', 0, 0.09, 0, { sc: [1.5, 1, 1] }); p(ico(0.04), 'ink', 0.08, 0.08, 0); p(cone(0.014, 0.05, 4), 'apple', 0.13, 0.06, 0, { rot: [0, 0, -2.0] });
+  p(box(0.1, 0.012, 0.04), 'ink', -0.11, 0.13, 0, { rot: [0, 0, -0.45] }); [-1, 1].forEach((s) => p(cyl(0.005, 0.005, 0.05, 3), 'ink', 0, 0.025, s * 0.02, { noCast: true })); }
+// Rotkehlchen: grüner Rücken, rote Brust, cremefarbener Bauch; auf der Beetkante
+{ const g = grp(BX + BW / 2, 0.34, BZ - BD / 2 + 0.2, 0.7, 1.9), p = part(g);
+  p(ico(0.05), 'leaf', -0.01, 0.06, 0, { sc: [1.3, 1, 1] }); p(ico(0.04), 'apple', 0.03, 0.05, 0, { sc: [0.9, 1.1, 1] }); p(ico(0.03), 'wall', 0.0, 0.025, 0);
+  p(ico(0.03), 'leaf', 0.05, 0.11, 0); p(ico(0.022), 'apple', 0.07, 0.095, 0); p(cone(0.008, 0.025, 4), 'ink', 0.085, 0.11, 0, { rot: [0, 0, -1.57] }); p(box(0.06, 0.01, 0.03), 'leaf', -0.08, 0.08, 0, { rot: [0, 0, -0.5] }); }
+// Kohlmeise: grüner Rücken, schwarze Kappe und Brustband, cremefarbene Wangen und Brust; auf dem First
+{ const g = grp(SX + 0.5, 1.85, SZ, 0.6, 1.9), p = part(g);
+  p(ico(0.045), 'leaf', -0.01, 0.05, 0, { sc: [1.3, 1, 1] }); p(ico(0.035), 'wall', 0.025, 0.04, 0); p(box(0.04, 0.05, 0.012), 'ink', 0.05, 0.04, 0, { noCast: true });
+  p(ico(0.03), 'ink', 0.04, 0.095, 0); [-1, 1].forEach((s) => p(ico(0.014), 'wall', 0.055, 0.09, s * 0.022, { noCast: true })); p(box(0.06, 0.008, 0.025), 'ink', -0.075, 0.07, 0, { rot: [0, 0, -0.4] }); }
+// Fliegende: Biene (schwarz, cremefarbene Ringe), Steinhummel (schwarz, roter Hinterleib), Kohlweißling (creme, schwarze Spitzen)
+const flyer = (x, y, z, f) => { const g = grp(x, y, z, 0, 2.2); f(part(g)); FLY.push([g, x, y, z, FLY.length]); };
+[[-2.5, 0.75, 2.0], [-2.2, 0.85, 2.4]].forEach(([x, y, z]) => flyer(x, y, z, (p) => { p(ico(0.03), 'ink', 0, 0, 0, { sc: [1.5, 1, 1] }); p(box(0.012, 0.045, 0.045), 'wall', 0, 0, 0, { noCast: true }); p(box(0.012, 0.042, 0.042), 'wall', -0.022, 0, 0, { noCast: true });
+  [-1, 1].forEach((s) => p(box(0.03, 0.004, 0.05), 'wall', 0, 0.03, s * 0.03, { rot: [s * 0.4, 0, 0], noCast: true })); }));
+flyer(-1.95, 0.7, 2.1, (p) => { p(ico(0.04), 'ink', 0, 0, 0, { sc: [1.3, 1.1, 1.1] }); p(ico(0.03), 'apple', -0.04, -0.005, 0); [-1, 1].forEach((s) => p(box(0.035, 0.004, 0.055), 'wall', 0, 0.035, s * 0.035, { rot: [s * 0.4, 0, 0], noCast: true })); });
+flyer(-1.2, 0.85, 0.3, (p) => { p(box(0.06, 0.012, 0.012), 'ink', 0, 0, 0); [-1, 1].forEach((s) => { p(box(0.07, 0.004, 0.08), 'wall', 0, 0, s * 0.045, { rot: [s * 0.5, 0, 0] }); p(box(0.02, 0.005, 0.02), 'ink', 0.03, 0.002 + 0.015, s * 0.07, { rot: [s * 0.5, 0, 0], noCast: true }); }); });
+// Hase: creme, schwarze Ohrspitzen; sitzt vorn am Rand
+{ const g = grp(2.5, 0, 1.9, 1.2, 1.6), p = part(g);
+  p(ico(0.09), 'wall', 0, 0.09, 0, { sc: [1.25, 1, 0.9] }); p(ico(0.06), 'wall', 0.1, 0.17, 0); p(ico(0.03), 'wall', -0.11, 0.1, 0);
+  [-1, 1].forEach((s) => { p(box(0.03, 0.15, 0.04), 'wall', 0.08, 0.29, s * 0.025, { rot: [s * 0.2, 0, 0.25] }); p(box(0.032, 0.04, 0.042), 'ink', 0.06, 0.36, s * 0.04, { rot: [s * 0.2, 0, 0.25] }); });
+  p(ico(0.012), 'ink', 0.15, 0.19, 0.035, { noCast: true }); p(ico(0.012), 'ink', 0.15, 0.19, -0.035, { noCast: true }); }
+// Fuchs: rot, cremefarbene Brust und Schwanzspitze, schwarze Beine und Ohren; schleicht vom Baum her
+{ const g = grp(-1.2, 0, -1.05, -0.3, 1.4), p = part(g);
+  p(box(0.36, 0.13, 0.13), 'apple', 0, 0.24, 0); [[0.13, 1], [0.13, -1], [-0.13, 1], [-0.13, -1]].forEach(([x, s]) => p(box(0.045, 0.18, 0.045), 'ink', x, 0.09, s * 0.045));
+  p(box(0.12, 0.11, 0.12), 'apple', 0.22, 0.32, 0); p(cone(0.05, 0.14, 4), 'wall', 0.33, 0.29, 0, { rot: [0.785, 0, -Math.PI / 2] }); p(ico(0.016), 'ink', 0.4, 0.29, 0);
+  p(box(0.06, 0.1, 0.1), 'wall', 0.18, 0.25, 0); [-1, 1].forEach((s) => p(cone(0.035, 0.09, 4), 'ink', 0.2, 0.42, s * 0.04));
+  p(cone(0.06, 0.3, 6), 'apple', -0.3, 0.24, 0, { rot: [0, 0, 1.9] }); p(cone(0.04, 0.08, 6), 'wall', -0.46, 0.18, 0, { rot: [0, 0, 1.9] }); }
+
 // Lichter
 const glowT = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.25, 'rgba(255,240,180,.6)'); r.addColorStop(1, 'rgba(255,220,140,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
 const spr = (col, s) => { const o = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowT, color: col, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false })); o.scale.setScalar(s); return o; };
@@ -290,9 +357,10 @@ const V = [
   { name: '12 Papierschnitt, leicht schattiert', ref: '02 Möllard', tz: 'Sonnenstand', bg: PAPERBG, paper: 0.5, mode: 4, faceLo: 0.82, faceSteps: 3, self: 0, shade: [0.64, 0.56, 0.7], shadow: 'soft', grain: 0.035, sun: ['#ffffff', 1, 160, 26], hemi: ['#ffffff', '#ffffff', 0.4], p: PP },
   { name: '13 Papierschnitt, Schatten als sechste Farbe', ref: '02 Möllard', tz: 'Sonnenstand', bg: PAPERBG, paper: 0.5, mode: 4, faceLo: 1, self: 1, sink: ['#4a2f52', 0.55], shadow: 'hard', grain: 0.035, sun: ['#ffffff', 1, 160, 26], hemi: ['#ffffff', '#ffffff', 0.4], p: PP }
 ];
-V.push(Object.assign({}, V[11], { name: '14 Papierschnitt, etwas detaillierter', detail: 1 }), Object.assign({}, V[11], { name: '15 Papierschnitt, viel detaillierter', detail: 2 }));
+V.push(Object.assign({}, V[11], { name: '14 Papierschnitt, etwas detaillierter', detail: 1 }), Object.assign({}, V[11], { name: '15 Papierschnitt, viel detaillierter', detail: 2 }), Object.assign({}, V[11], { name: '16 Gärtner und Tiere', figs: 1 }));
 const apply = () => {
   scene.traverse((o) => { if (o.isMesh && o.userData.lvl) o.visible = (V[VI].detail || 0) >= o.userData.lvl; });
+  FIGS.forEach((g) => g.visible = !!V[VI].figs); BASEFIG.forEach((m) => m.visible = !V[VI].figs); document.getElementById('nah').style.display = V[VI].figs ? '' : 'none'; if (!V[VI].figs) FOC = 0;
   const v = V[VI], P = roles(v.p);
   document.getElementById('bg').style.background = v.bg;
   document.getElementById('paper').style.opacity = v.paper;
@@ -318,10 +386,13 @@ const apply = () => {
   document.getElementById('rot').classList.toggle('on', ROT);
   document.querySelectorAll('#ui [data-s]').forEach((b) => b.classList.toggle('on', +b.dataset.s === SUNH));
 };
-document.getElementById('ui').innerHTML = V.map((v, i) => `<button data-v="${i}">${v.name}</button>`).join('') + '<button data-s="9">9 Uhr</button><button data-s="13">13 Uhr</button><button data-s="17">17 Uhr</button><button id="rot">Drehen</button>';
+document.getElementById('ui').innerHTML = V.map((v, i) => `<button data-v="${i}">${v.name}</button>`).join('') + '<button data-s="9">9 Uhr</button><button data-s="13">13 Uhr</button><button data-s="17">17 Uhr</button><button id="rot">Drehen</button><button id="nah">Nah</button>';
 document.querySelectorAll('#ui [data-s]').forEach((b) => b.onclick = () => { SUNH = +b.dataset.s; apply(); });
 document.querySelectorAll('#ui [data-v]').forEach((b) => b.onclick = () => { VI = +b.dataset.v; apply(); });
 document.getElementById('rot').onclick = () => { ROT = !ROT; apply(); };
+// Nahansicht für 16: Gesamt → Gärtner und Beet → Schuppen → Wiese → Baum und Zaun
+const FOCI = [null, [-0.5, 0.45, 1.0, 2.6], [0.6, 0.6, -1.0, 2.4], [1.3, 0.2, 1.3, 2.8], [-1.8, 0.4, 1.7, 2.6]]; let FOC = +HQ.get('f') || +Q.get('f') || 0;
+document.getElementById('nah').onclick = () => { FOC = (FOC + 1) % FOCI.length; };
 let az = 0.72;
 const resize = () => { const w = innerWidth, h = innerHeight, asp = w / h, hh = Math.max(3.5, 4.2 / asp); R.setSize(w, h); cam.left = -hh * asp; cam.right = hh * asp; cam.top = hh; cam.bottom = -hh; cam.updateProjectionMatrix(); };
 addEventListener('resize', resize); resize(); apply();
@@ -345,7 +416,9 @@ const drawHud = () => { if (!sun.castShadow || !sun.shadow.map) return; hudM.uni
   R.autoClear = false; R.setScissorTest(true); R.setViewport(8, 80, s, s); R.setScissor(8, 80, s, s); R.clear(); R.render(hudS, hudC); R.setScissorTest(false); R.setViewport(0, 0, innerWidth, innerHeight); R.autoClear = true; };
 let fr = 0, ft = performance.now(), last = performance.now();
 const loop = (now) => { const dt = Math.min(0.05, (now - last) / 1000); last = now; if (ROT) az += dt * 0.12;
-  const el = 0.6, d = 20; cam.position.set(Math.sin(az) * Math.cos(el) * d, Math.sin(el) * d + 0.6, Math.cos(az) * Math.cos(el) * d); cam.lookAt(0, 0.6, 0);
+  const el = 0.6, d = 20, fc = FOCI[FOC] || [0, 0.6, 0, 1]; cam.position.set(fc[0] + Math.sin(az) * Math.cos(el) * d, Math.sin(el) * d + fc[1], fc[2] + Math.cos(az) * Math.cos(el) * d); cam.lookAt(fc[0], fc[1], fc[2]);
+  if (cam.zoom !== fc[3]) { cam.zoom = fc[3]; cam.updateProjectionMatrix(); }
+  if (V[VI].figs) FLY.forEach(([g, x, y, z, i]) => { const u = now / 1000 * (1.3 + i * 0.2) + i * 2; g.position.set(x + Math.sin(u) * 0.25, y + Math.sin(u * 2.3) * 0.06, z + Math.cos(u * 0.8) * 0.2); g.rotation.y = -u * 0.8 + Math.PI / 2; });
   if (flies.visible) flies.children.forEach((s, i) => { const u = now / 1000 * (0.6 + (i % 5) * 0.1) + i; s.position.set(s.userData.p.x + Math.sin(u) * 0.12, s.userData.p.y + Math.sin(u * 1.3) * 0.08, s.userData.p.z + Math.cos(u) * 0.12); s.material.opacity = 0.55 + 0.45 * Math.sin(u * 2.1); });
   R.render(scene, cam); if (!document.body.classList.contains("still")) drawHud();
   fr++; if (now - ft > 2000) { document.getElementById('fps').textContent = Math.round(fr * 1000 / (now - ft)) + ' fps'; fr = 0; ft = now; }

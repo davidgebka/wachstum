@@ -59,3 +59,14 @@ Nach Davids Wunsch (19.12.): dieselbe Palette, dasselbe Licht wie 12, nur mehr g
 | 15 viel detaillierter | dazu Schindeln, Bretter rundum, Türstreben, Fensterläden, Regenrinne mit Fallrohr, Vogelhaus, Laubbüschel, Fallobst, Etiketten, Tomatenlaub, Karottenkraut, Zaunlatten, Hecke, Schubkarre, Gießkanne, 180 Grasbüschel, mehr Blüten und Mohn | 209 | 22 000 | 3,7 |
 
 Gleiche Kleinteile sind zu einer Geometrie zusammengeführt (`merge` in `varianten.html`), deshalb steigen die Aufrufe kaum. Die Zeit wächst vor allem mit den Dreiecken im Schattendurchgang. Mit statischer Schattenkarte (Umbau 2 in `../README.md`) fällt das im Spiel weitgehend weg.
+
+## Gärtner und Tiere (16)
+Nach Davids Wunsch (19.12.): Wie sehen Figur und Tiere im Papierschnitt aus? Basis 12, gleiche fünf Farben, gefaltete Formen aus Kästen, Ikosaedern und Kegeln, alle werfen Schatten. Knopf **Nah** schaltet durch vier Nahansichten (Gärtner und Beet, Schuppen, Wiese, Mohn). Bogen `blatt-figuren.jpg`, Einzelbilder `v16-gesamt.jpg`, `v16-nah1…4.jpg`.
+
+- **Gärtner:** Strohhut (Creme) mit rotem Band, rotes Hemd, grüne Latzhose, schwarze Stiefel, grüne Gießkanne mit Wasserstrahl.
+- **Haustiere:** Hund creme mit schwarzen Ohren und rotem Halsband; Katze schwarz mit grünen Augen, auf dem Fass.
+- **Gartentiere:** Igel (schwarzer Stachelmantel, cremefarbene Schnauze), Schnecke (schwarzes Haus mit Band), Hase (creme, schwarze Ohrspitzen), Fuchs (rot, cremefarbene Brust und Schwanzspitze, schwarze Läufe).
+- **Vögel:** Amsel schwarz mit rotem Schnabel, Rotkehlchen mit grünem Rücken und roter Brust, Kohlmeise mit grünem Rücken, schwarzer Kappe und cremefarbenen Wangen.
+- **Fliegende (bewegt):** Bienen schwarz mit cremefarbenen Ringen, Steinhummel mit rotem Hinterleib, Kohlweißling creme mit schwarzen Spitzen.
+
+Gelb fehlt in der Palette, deshalb sind Biene und Meise mit Creme gelöst. Tiere sind gegenüber dem Gärtner etwa 1,3- bis 2,2-fach vergrößert, sonst sind sie aus der Spielansicht nicht zu erkennen.

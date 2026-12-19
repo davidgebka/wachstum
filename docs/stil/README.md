@@ -12,6 +12,15 @@ Stand 19.12. C1 ist fertig. **Entscheidung (19.12.): Basis ist Variante 12, Papi
 
 Neu erzeugen (aus `tests/`, vorher `npm ci`): `node stil/c1-mockups.js` und `node stil/c1-eigen-bilder.js`. Live-Seite für das Handy: `python3 stil/c1-live.py <ziel.html>` (Spiel mit Stilumschalter und Bildratenanzeige). `c1-eigen/szene.html` lässt sich direkt öffnen.
 
+## Plan: Farben nach Region, Jahreszeit, Wetter und Tageszeit (19.12., mit David)
+Grundregel: **In jedem Moment genau fünf Farben, aber welche fünf, hängt von Region, Jahreszeit, Wetter und Tageszeit ab.** Die vier Achsen haben verschiedene Aufgaben, in dieser Reihenfolge:
+1. **Region wählt die Grundpalette** (stärkster Hebel, `REG.style`). Süd wie Variante 12 (Rosa, Creme, Grün, Rot, Schwarz); Ligurien etwa Ocker, Terrakotta, Oliv, Meerblau, Tinte; Japan etwa Indigo, Papierweiß, Moosgrün, Zinnober, Tusche.
+2. **Jahreszeit tauscht Farben innerhalb der Region**, die Rollen bleiben: Frühling helleres Grün und Blüte als Akzent, Sommer die Grundpalette, Herbst Laub in Akzentrot und Ocker, Winter kahle Bäume und Boden gegen Creme (Schnee, Reif). Von Hand gewählt: vier Fassungen je Region (4 × 5 Farben).
+3. **Wetter verändert Kontrast und Schatten** (gerechnet): Sonne harte Schatten; bewölkt keine Schlagschatten und gedämpfte Farben (stimmt auch mechanisch, ohne direkte Sonne keine Sonnenstunden); Regen dunkler, kühler, nasse Erde; Nebel verblasst mit der Entfernung zur Papierfarbe.
+4. **Tageszeit verändert das Licht, nicht die Palette** (gerechnet, stufenlos nach echtem Sonnenstand): morgens warm und blass, mittags neutral, abends Schatten violett und Lichter orange, nachts eine dunkle Fassung der Palette in Blau mit Fenster und Laterne als Akzent.
+
+Von Hand gewählt werden nur die Paletten je Region und Jahreszeit (etwa 20 Farben je Region), alles andere sind Regeln der Stil-Schicht. **Prüfregel:** Erde gegen Rasen und Schatten bei Sonne müssen in jeder Kombination lesbar bleiben; ein Test misst das für alle Kombinationen (wie in C1). Nächster Schritt dazu: Regler für Jahreszeit, Tageszeit und Wetter in `c1-varianten/varianten.html` mit einem ersten Wurf der vier Süd-Paletten, danach das Stilblatt.
+
 ## Prüfkriterien im Überblick
 Erde gegen Rasen ist im gerenderten Bild gemessen, Pflanzen ausgeblendet (WCAG-Kontrast). Renderzeit: Software-Rendering (SwiftShader), deshalb nur als Faktor zu „heute“ aussagekräftig. Echte Werte vom Handy über die Live-Seiten.
 
