@@ -1,14 +1,15 @@
 // ---------- Zustand ----------
 // Figur im Cozy-Modus: nur Aussehen, kein Einfluss auf das Modell
+const CHRC = STYLE.g('figuren').chr; // Hauttöne, Haar-, Kleiderfarben im Stil-Paket (00c-stil-figuren.js)
 const CHR = {
   // neue Einträge nur hinten anhängen: gespeichert wird die Stelle in der Liste
-  skin: ['#f3d2b6', '#e2b48f', '#c98e64', '#9c6644', '#6e4630', '#4e3122'],
+  skin: CHRC.skin,
   hair: ['kurz', 'zopf', 'locken', 'glatze', 'dutt', 'bob', 'lang'],
-  hairC: ['#2b1d14', '#5a3a22', '#a8642e', '#d9b45a', '#9a9a9a', '#b8483a'],
-  top: ['#d9773a', '#5a8f4e', '#3f6fa8', '#c9a227', '#b0546e', '#ece4d4'],
+  hairC: CHRC.hairC,
+  top: CHRC.top,
   pattern: ['uni', 'streifen', 'karo'],
-  pants: ['hose', 'latz'], pantsC: ['#3b4f6b', '#6b5a3b', '#4f6b3b', '#7a3b3b'],
-  boots: ['#2f4a2a', '#c9a227', '#7a3b2a', '#333'],
+  pants: ['hose', 'latz'], pantsC: CHRC.pantsC,
+  boots: CHRC.boots,
   hat: ['stroh', 'muetze', 'keiner', 'sonne', 'kranz', 'kappe'],
   extra: ['keins', 'sommersprossen', 'brille', 'halstuch']
 };
