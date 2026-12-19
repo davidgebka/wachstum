@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wachstum – C1 eigene Mockups (Formen)</title>
+<!-- Eigenständige Testszene für C1: ein Beet, ein Baum, Schuppen, Wiese, mit neuen Formen.
+     Stile: M = Mischform (A Papier und Gouache am Mittag, Abendlicht aus C), D = Holzschnitt (Shin-hanga).
+     URL: ?stil=M|D&tz=mittag|abend&still=1 (still = keine Drehung, keine Bedienung, für Screenshots) -->
+<style>
+html,body{margin:0;height:100%;overflow:hidden;font:14px/1.3 system-ui,sans-serif}
+#bg,#paper{position:fixed;inset:0;pointer-events:none}
+#paper{mix-blend-mode:multiply;opacity:.55;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .5  0 0 0 0 .42  0 0 0 .22 0'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>")}
+canvas{position:fixed;inset:0;display:block}
+#ui{position:fixed;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;z-index:3}
+#ui button{border:0;border-radius:16px;padding:7px 12px;background:#fffaf0d9;color:#3a2f28;font-weight:600}
+#ui button.on{background:#3a2f28;color:#fffaf0}
+#fps{position:fixed;right:10px;top:10px;z-index:3;background:#fffaf0d9;border-radius:12px;padding:6px 10px;color:#3a2f28;font-variant-numeric:tabular-nums}
+.still #ui,.still #fps{display:none}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<canvas id="gl"></canvas>
+<div id="paper"></div>
+<div id="ui">
+  <button data-s="M">M Mischform</button><button data-s="D">D Holzschnitt</button>
+  <button data-t="mittag">Mittag</button><button data-t="abend">Abend</button>
+  <button id="rot">Drehen</button>
+</div>
+<div id="fps">– fps</div>
+<script src="../../../prototype/lib/three.min.js"></script>
+<script>
+const Q = new URLSearchParams(location.search);
+let STIL = Q.get('stil') || 'M', TZ = Q.get('tz') || 'mittag', ROT = !Q.has('still');
+if (Q.has('still')) document.body.classList.add('still');
+const canvas = document.getElementById('gl');
+const R = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 60);
+const sun = new THREE.DirectionalLight(0xffffff, 0.9); sun.castShadow = true;
+sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 1, far: 40 });
+sun.shadow.bias = -0.0008; sun.shadow.normalBias = 0.02; scene.add(sun, sun.target);
+const hemi = new THREE.HemisphereLight(0xffffff, 0x886644, 0.55); scene.add(hemi);
+
+// Gemeinsamer Shader-Zusatz: Farbstimmung, farbige Schatten, Körnung, Holzmaserung (alles im Material, kein Zusatz-Pass)
+const U = { uGrain: { value: 0.05 }, uWood: { value: 0 }, uSat: { value: 1 }, uShade: { value: new THREE.Color(0.8, 0.76, 0.95) } };
+const patch = (m) => { m.onBeforeCompile = (s) => { Object.assign(s.uniforms, U);
+  s.fragmentShader = 'uniform float uGrain, uWood, uSat; uniform vec3 uShade;\nfloat h12(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}\n' + s.fragmentShader.replace('#include <dithering_fragment>',
+  `vec3 c = gl_FragColor.rgb; float l = dot(c, vec3(.299,.587,.114));
+   c = mix(vec3(l), c, uSat);
+   c = mix(c * uShade, c, smoothstep(.06, .62, l));
+   vec2 q = gl_FragCoord.xy;
+   c += (h12(floor(q / 1.5)) - .5) * uGrain;
+   c += sin(q.y * .2 + 7. * h12(floor(q * vec2(.005, .06)))) * uWood;
+   gl_FragColor.rgb = c;
+   #include <dithering_fragment>`); }; return m; };
+const MAT = {};
+const mat = (k) => MAT[k] || (MAT[k] = patch(new THREE.MeshLambertMaterial({ color: 0xffffff })));
+const add = (geo, k, x, y, z, o) => { const m = new THREE.Mesh(geo, mat(k)); m.position.set(x, y, z); m.castShadow = !(o && o.noCast); m.receiveShadow = true; if (o && o.rot) m.rotation.set(...o.rot); if (o && o.sc) m.scale.set(...o.sc); (o && o.to || scene).add(m); return m; };
+const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+// Platte: Rasen oben, Erdschichten an der Seite (Diorama)
+add(box(7, 0.22, 6), 'lawn', 0, -0.11, 0, { noCast: true });
+add(box(7, 0.34, 6), 'soilSide', 0, -0.39, 0, { noCast: true });
+add(box(7, 0.16, 6), 'soilDeep', 0, -0.64, 0, { noCast: true });
+// Weg aus Platten
+[[-0.2, 1.9], [0.35, 1.35], [0.15, 0.75], [0.6, 0.2], [1.25, -0.15], [1.9, -0.35]].forEach(([x, z], i) => add(new THREE.CylinderGeometry(0.26, 0.28, 0.05, 7), 'stone', x, 0.02, z, { noCast: true, rot: [0, i, 0] }));
+// Hochbeet: Einfassung hell, Erde dunkel, drei Reihen Gemüse
+const BX = -1.4, BZ = 0.6, BW = 2.4, BD = 1.4;
+add(box(BW, 0.18, BD), 'bedSoil', BX, 0.2, BZ, { noCast: true });
+[[0, BD / 2], [0, -BD / 2]].forEach(([dx, dz]) => add(box(BW + 0.12, 0.34, 0.08), 'wood', BX + dx, 0.17, BZ + dz));
+[[BW / 2], [-BW / 2]].forEach(([dx]) => add(box(0.08, 0.34, BD), 'wood', BX + dx, 0.17, BZ));
+for (let i = 0; i < 5; i++) { // Salat
+  const x = BX - 0.95 + i * 0.47, z = BZ + 0.45;
+  add(new THREE.IcosahedronGeometry(0.2, 0), 'lettuce', x, 0.38, z, { sc: [1, 0.7, 1] });
+  add(new THREE.IcosahedronGeometry(0.11, 0), 'lettuceIn', x, 0.48, z);
+}
+for (let i = 0; i < 3; i++) { // Tomaten an Stäben
+  const x = BX - 0.8 + i * 0.8, z = BZ + 0.02;
+  add(new THREE.CylinderGeometry(0.018, 0.018, 1.0, 5), 'woodDark', x + 0.12, 0.75, z);
+  add(new THREE.IcosahedronGeometry(0.26, 0), 'leaf', x, 0.62, z, { sc: [1, 1.25, 1] });
+  add(new THREE.IcosahedronGeometry(0.17, 0), 'leafLight', x - 0.05, 0.95, z + 0.04);
+  [[0.15, 0.55, 0.16], [-0.12, 0.7, 0.18], [0.05, 0.82, -0.18]].forEach(([a, b, c]) => add(new THREE.IcosahedronGeometry(0.075, 1), 'tomato', x + a, b, z + c));
+}
+for (let i = 0; i < 7; i++) { // Möhren: gefiedertes Kraut
+  const x = BX - 1.0 + i * 0.33, z = BZ - 0.48;
+  add(new THREE.ConeGeometry(0.08, 0.26, 5), 'carrotLeaf', x, 0.45, z, { rot: [0.25 * (i % 2 ? 1 : -1), i, 0] });
+  add(new THREE.ConeGeometry(0.045, 0.1, 5), 'carrot', x, 0.31, z, { rot: [Math.PI, 0, 0] });
+}
+// Baum: schlanker Stamm, Krone aus Ballen (unten dunkel, oben hell), Äpfel als Tupfen
+const TX = -2.3, TZ0 = -1.5;
+add(new THREE.CylinderGeometry(0.09, 0.15, 1.5, 7), 'trunk', TX, 0.75, TZ0);
+add(new THREE.CylinderGeometry(0.04, 0.07, 0.8, 6), 'trunk', TX + 0.25, 1.45, TZ0, { rot: [0, 0, -0.7] });
+add(new THREE.CylinderGeometry(0.04, 0.07, 0.7, 6), 'trunk', TX - 0.2, 1.5, TZ0 + 0.1, { rot: [0.3, 0, 0.6] });
+[[0, 1.85, 0, 0.75, 'leaf'], [0.55, 1.75, 0.1, 0.55, 'leaf'], [-0.45, 1.8, 0.15, 0.55, 'leaf'], [0.1, 2.35, -0.05, 0.6, 'leafLight'], [0.3, 2.1, 0.45, 0.45, 'leafLight'], [-0.25, 2.25, -0.35, 0.45, 'leafLight']]
+  .forEach(([x, y, z, r, k]) => add(new THREE.IcosahedronGeometry(r, 0), k, TX + x, y, TZ0 + z, { rot: [rnd(), rnd(), rnd()] }));
+for (let i = 0; i < 9; i++) { const a = i * 2.4, y = 1.7 + rnd() * 0.8; add(new THREE.IcosahedronGeometry(0.07, 0), 'apple', TX + Math.cos(a) * 0.72, y, TZ0 + Math.sin(a) * 0.72); }
+// Schuppen: helle Wand mit Latten, farbiges Dach, Tür, Fenster (leuchtet am Abend)
+const SX = 1.2, SZ = -1.6, shed = new THREE.Group(); shed.position.set(SX, 0, SZ); scene.add(shed);
+add(box(2.0, 1.3, 1.4), 'wall', 0, 0.65, 0, { to: shed });
+for (let i = 0; i < 9; i++) add(box(0.05, 1.3, 0.03), 'woodDark', -0.9 + i * 0.225, 0.65, 0.71, { to: shed, noCast: true });
+add(box(0.46, 0.9, 0.05), 'door', -0.45, 0.45, 0.72, { to: shed });
+const win = new THREE.Mesh(box(0.5, 0.4, 0.05), patch(new THREE.MeshBasicMaterial({ color: 0x3b4a5e }))); win.position.set(0.45, 0.85, 0.73); shed.add(win);
+add(box(0.6, 0.06, 0.08), 'wood', 0.45, 0.62, 0.76, { to: shed });
+[[1, 1], [-1, -1]].forEach(([s]) => add(box(2.3, 0.08, 1.0), 'roof', 0, 1.56, s * 0.42, { to: shed, rot: [s * 0.62, 0, 0] }));
+add(box(2.3, 0.1, 0.12), 'wood', 0, 1.8, 0, { to: shed });
+const tri = new THREE.Shape([new THREE.Vector2(-0.7, 0), new THREE.Vector2(0.7, 0), new THREE.Vector2(0, 0.5)]); // Giebel an den Schmalseiten
+[1.0, -1.0].forEach((x) => add(new THREE.ShapeGeometry(tri), 'wall', x, 1.3, 0, { to: shed, rot: [0, Math.PI / 2, 0] })); mat('wall').side = THREE.DoubleSide;
+// Regentonne und Zaun
+add(new THREE.CylinderGeometry(0.28, 0.25, 0.7, 10), 'barrel', SX - 1.35, 0.35, SZ + 0.55);
+for (let i = 0; i < 8; i++) add(box(0.08, 0.6 + (i % 2) * 0.08, 0.06), 'fence', -3.3, 0.3, -2.6 + i * 0.42);
+[0.2, 0.45].forEach((y) => add(box(0.04, 0.06, 3.1), 'fence', -3.26, y, -1.1));
+// Wiese: Mohn als Akzent (Möllard), Grasbüschel
+[[-2.6, 2.3], [-2.2, 2.6], [-2.9, 1.9], [-1.9, 2.35], [-2.5, 1.6]].forEach(([x, z], i) => {
+  const h = 0.45 + (i % 3) * 0.12;
+  add(new THREE.CylinderGeometry(0.012, 0.015, h, 4), 'stem', x, h / 2, z, { noCast: true });
+  add(new THREE.IcosahedronGeometry(0.11, 0), 'poppy', x, h + 0.02, z, { sc: [1, 0.45, 1] });
+  add(new THREE.IcosahedronGeometry(0.04, 0), 'ink', x, h + 0.07, z);
+});
+for (let i = 0; i < 26; i++) { const x = -3.2 + rnd() * 6.4, z = -2.7 + rnd() * 5.4; if (Math.abs(x - BX) < 1.5 && Math.abs(z - BZ) < 1) continue; if (Math.abs(x - SX) < 1.3 && Math.abs(z - SZ) < 1) continue;
+  add(new THREE.ConeGeometry(0.06, 0.22, 4), 'grass', x, 0.11, z, { noCast: true, rot: [0.2, rnd() * 3, 0.15] }); }
+// Glühwürmchen und Pollen (deterministisch)
+const glowT = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.25, 'rgba(255,240,180,.6)'); r.addColorStop(1, 'rgba(255,220,140,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+const flies = new THREE.Group(); scene.add(flies);
+for (let i = 0; i < 40; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowT, color: 0xffe08a, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false })); s.position.set(-3 + rnd() * 6, 0.3 + rnd() * 1.8, -2.5 + rnd() * 5); s.userData.p = s.position.clone(); s.scale.setScalar(0.18); flies.add(s); }
+const lamp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowT, color: 0xffb14a, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false })); lamp.scale.setScalar(1.6); lamp.position.set(SX + 0.45, 0.85, SZ + 0.9); scene.add(lamp);
+
+// Paletten. M mittag: Stilblatt Mittag, Erde/Rasen nachgeschärft; M abend: Abendpalette mit Licht aus C.
+const C = {
+  M: {
+    mittag: { bg: 'radial-gradient(ellipse at 50% 46%, #f7efdc 0%, #efe2c5 58%, #ddc9a4 100%)', paper: .55,
+      sun: ['#fff3d6', 0.85, 135, 52], hemi: ['#dfe8f2', '#8f6c4a', 0.55], shade: [0.80, 0.75, 0.95], grain: 0.045, wood: 0, sat: 1, fog: null, flies: 0, lamp: 0, win: '#3b4a5e',
+      p: { lawn: '#9dbb68', soilSide: '#7c5538', soilDeep: '#5c3d2b', stone: '#dccfb2', bedSoil: '#4f3527', wood: '#d4a56c', woodDark: '#8a5e3b', lettuce: '#b4d36f', lettuceIn: '#dcea9a', leaf: '#3d6e42', leafLight: '#6fa14a', tomato: '#e04428', carrotLeaf: '#5f9a3e', carrot: '#e8762c', trunk: '#7a4f33', apple: '#e04428', wall: '#ecd9b0', door: '#9a5b3a', roof: '#3a5c94', barrel: '#2f5f73', fence: '#b98a5a', stem: '#4f7d3a', poppy: '#e8452a', ink: '#2a2320', grass: '#6c9a46' } },
+    abend: { bg: 'linear-gradient(to bottom, #e9a67e 0%, #dc8e76 30%, #9a7290 62%, #463b5c 100%)', paper: .45, hills: 1,
+      sun: ['#ffb070', 1.0, 15, 22], hemi: ['#a08cb8', '#5a4048', 0.72], shade: [0.74, 0.64, 0.92], grain: 0.045, wood: 0, sat: 0.95, fog: ['#9a7290', 25, 42], flies: 1, lamp: 1, win: '#f7ba4a',
+      p: { lawn: '#a3bf5e', soilSide: '#6a4532', soilDeep: '#4a3030', stone: '#d9c2ae', bedSoil: '#432a24', wood: '#c48e5c', woodDark: '#7a4c33', lettuce: '#a2b860', lettuceIn: '#c9d68a', leaf: '#34523b', leafLight: '#7a8a3e', tomato: '#e8502e', carrotLeaf: '#557f3a', carrot: '#ec7a34', trunk: '#6b4030', apple: '#e8502e', wall: '#e8bf8e', door: '#8a4c34', roof: '#384a80', barrel: '#2c4f68', fence: '#a87a52', stem: '#4a6e36', poppy: '#f0502e', ink: '#2a2028', grass: '#62853e' } }
+  },
+  // D Holzschnitt nach den Shin-hanga-Vorbildern: Preußischblau, tiefe Blaugrüns, rotbraune Stämme, Maserung im Papier
+  D: {
+    mittag: { bg: 'linear-gradient(to bottom, #2f5f9e 0%, #6f9fca 26%, #bcd6de 52%, #efe8d2 78%)', paper: .5,
+      sun: ['#fff6e0', 0.9, 150, 58], hemi: ['#b9d2e6', '#5a5a3a', 0.55], shade: [0.68, 0.78, 1.0], grain: 0.03, wood: 0.016, sat: 1.05, fog: null, flies: 0, lamp: 0, win: '#2b3d5c',
+      p: { lawn: '#84b552', soilSide: '#6b4a33', soilDeep: '#3f2f2a', stone: '#e2d4b2', bedSoil: '#4a3226', wood: '#c89a5e', woodDark: '#7a4a2e', lettuce: '#a9cf5e', lettuceIn: '#d6e88a', leaf: '#1f5a3e', leafLight: '#4f9a3c', tomato: '#d9402a', carrotLeaf: '#3f8a3a', carrot: '#e07028', trunk: '#8a4a2e', apple: '#e06070', wall: '#d8c49a', door: '#7a3e2a', roof: '#2a4c7e', barrel: '#24496e', fence: '#a8784e', stem: '#3f7a36', poppy: '#e8a0b0', ink: '#3a2a2a', grass: '#4f8f3a' } },
+    abend: { bg: 'linear-gradient(to bottom, #4f6aa8 0%, #7a7fc0 18%, #d690b4 34%, #f2a486 46%, #b48ab8 64%, #5c5a94 100%)', paper: .5, clouds: 1,
+      sun: ['#ff9a5a', 1.1, 10, 19], hemi: ['#9a8cd0', '#6a4d68', 0.72], shade: [0.68, 0.6, 0.98], grain: 0.03, wood: 0.016, sat: 1.05, fog: null, flies: 0, lamp: 1, win: '#f5b04c',
+      p: { lawn: '#c2b86a', soilSide: '#6a4440', soilDeep: '#3e2c40', stone: '#e8c2a8', bedSoil: '#3e2632', wood: '#e0a066', woodDark: '#8a4a36', lettuce: '#b8b860', lettuceIn: '#e0d08a', leaf: '#2e4a5a', leafLight: '#d08a3e', tomato: '#e8502e', carrotLeaf: '#5a7a44', carrot: '#f08038', trunk: '#a04e2e', apple: '#e8604a', wall: '#ecaa78', door: '#8a4036', roof: '#3a4a8e', barrel: '#33447a', fence: '#c08458', stem: '#5a6e44', poppy: '#f0a0b0', ink: '#3a2a3a', grass: '#7a8a4a' } }
+  }
+};
+const HILLS = "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'><path d='M0 120 Q60 70 120 100 T240 90 T400 95 V200 H0Z' fill='%23b07c8c' opacity='.55'/><path d='M0 145 Q80 105 160 130 T300 120 T400 135 V200 H0Z' fill='%23705a7a' opacity='.7'/><path d='M0 170 Q90 140 190 160 T400 155 V200 H0Z' fill='%23443a58'/></svg>\") bottom/100% 55% no-repeat";
+const CLOUDS = "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'><path d='M10 40 Q60 30 140 38 T260 34 Q200 46 120 48 T10 40Z' fill='%23f2a6bc' opacity='.8'/><path d='M180 70 Q250 58 380 66 Q300 78 220 78Z' fill='%23f6b8c4' opacity='.75'/><path d='M0 92 Q90 82 200 90 Q120 100 0 100Z' fill='%23e890b0' opacity='.6'/></svg>\") top/100% 70% no-repeat";
+const apply = () => {
+  const c = C[STIL][TZ];
+  document.getElementById('bg').style.background = (c.hills ? HILLS + ',' : '') + (c.clouds ? CLOUDS + ',' : '') + c.bg;
+  document.getElementById('paper').style.opacity = c.paper;
+  Object.entries(c.p).forEach(([k, v]) => mat(k).color.set(v));
+  const [sc, si, az, el] = c.sun, a = az * Math.PI / 180, e = el * Math.PI / 180;
+  sun.color.set(sc); sun.intensity = si; sun.position.set(Math.cos(a) * Math.cos(e) * 14, Math.sin(e) * 14, Math.sin(a) * Math.cos(e) * 14);
+  hemi.color.set(c.hemi[0]); hemi.groundColor.set(c.hemi[1]); hemi.intensity = c.hemi[2];
+  U.uShade.value.setRGB(...c.shade); U.uGrain.value = c.grain; U.uWood.value = c.wood; U.uSat.value = c.sat;
+  scene.fog = c.fog ? new THREE.Fog(c.fog[0], c.fog[1], c.fog[2]) : null;
+  Object.values(MAT).forEach((m) => { m.needsUpdate = true; });
+  flies.visible = !!c.flies; lamp.visible = !!c.lamp; win.material.color.set(c.win);
+  document.querySelectorAll('#ui [data-s]').forEach((b) => b.classList.toggle('on', b.dataset.s === STIL));
+  document.querySelectorAll('#ui [data-t]').forEach((b) => b.classList.toggle('on', b.dataset.t === TZ));
+  document.getElementById('rot').classList.toggle('on', ROT);
+};
+document.querySelectorAll('#ui [data-s]').forEach((b) => b.onclick = () => { STIL = b.dataset.s; apply(); });
+document.querySelectorAll('#ui [data-t]').forEach((b) => b.onclick = () => { TZ = b.dataset.t; apply(); });
+document.getElementById('rot').onclick = () => { ROT = !ROT; apply(); };
+let az = 0.72;
+const resize = () => { const w = innerWidth, h = innerHeight, asp = w / h, hh = Math.max(3.5, 4.2 / asp); R.setSize(w, h); cam.left = -hh * asp; cam.right = hh * asp; cam.top = hh; cam.bottom = -hh; cam.updateProjectionMatrix(); };
+addEventListener('resize', resize); resize(); apply();
+// Bildschirmpunkt eines Weltpunkts (für Messungen)
+// Messbild ohne Pflanzen
+const PLANTS = ['lettuce', 'lettuceIn', 'leaf', 'leafLight', 'tomato', 'carrotLeaf', 'carrot', 'woodDark'];
+window.__plants = (on) => scene.traverse((o) => { if (o.isMesh && o.parent === scene && PLANTS.some((k) => o.material === MAT[k]) && Math.abs(o.position.x - BX) < BW / 2 && Math.abs(o.position.z - BZ) < BD / 2) o.visible = on; });
+window.__xy = (x, y, z) => { const v = new THREE.Vector3(x, y, z).project(cam); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; };
+window.__render = (n) => { const gl = R.getContext(), px = new Uint8Array(4), t = []; for (let i = 0; i < n; i++) { const t0 = performance.now(); R.render(scene, cam); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); t.push(performance.now() - t0); } t.sort((a, b) => a - b); return { ms: t[n >> 1], calls: R.info.render.calls, tris: R.info.render.triangles }; };
+let fr = 0, ft = performance.now(), last = performance.now();
+const loop = (now) => {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (ROT) az += dt * 0.12;
+  const el = 0.6, d = 20; cam.position.set(Math.sin(az) * Math.cos(el) * d, Math.sin(el) * d + 0.6, Math.cos(az) * Math.cos(el) * d); cam.lookAt(0, 0.6, 0);
+  if (flies.visible) flies.children.forEach((s, i) => { const u = now / 1000 * (0.6 + (i % 5) * 0.1) + i; s.position.set(s.userData.p.x + Math.sin(u) * 0.12, s.userData.p.y + Math.sin(u * 1.3) * 0.08, s.userData.p.z + Math.cos(u) * 0.12); s.material.opacity = 0.55 + 0.45 * Math.sin(u * 2.1); });
+  R.render(scene, cam);
+  fr++; if (now - ft > 2000) { document.getElementById('fps').textContent = Math.round(fr * 1000 / (now - ft)) + ' fps'; fr = 0; ft = now; }
+  requestAnimationFrame(loop);
+};
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

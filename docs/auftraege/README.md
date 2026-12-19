@@ -88,7 +88,7 @@ Stand: Teil 3a (B1, B2, B5, B7, C3, C4, C7) und Teil 3b (B3, B4, B6, C1, C2, C5,
 Bekannte Punkte zum Start: Tutorialbox verdeckt auf dem Handy die Knöpfe oben rechts; Aufgabenliste und Gießknöpfe im Tutorial nicht gesperrt; Tiere nur bei genauem Treffer vorziehen, Kronenränder durchlässig machen (aus `09`).
 
 ## Etappe 3: Stil (C1, C2, C3)
-**Status:** bereit. Startet in einem neuen Chat.
+**Status:** C1 umgesetzt (19.12., Branch `claude/determined-lovelace-iz4s50`), **wartet auf Davids Wahl der Richtung.** Sammlung, Messwerte und Engine-Einschätzung: `docs/stil/README.md`. Mockups A, B, C als Überzug auf das Spiel (`docs/stil/c1/`), dazu eigene Mockups mit neuen Formen, M Mischform und D Holzschnitt (`docs/stil/c1-eigen/`). Vorbilder: `docs/stil/vorbilder/`. Spiel, Tests und Vergleichsstand unverändert.
 
 **Zuerst lesen:** diese Datei; `docs/11-roadmap.md` Abschnitt C (C1–C3) und Entscheidungen E3, E10; `docs/regionen/stilblatt.txt` (beschreibt die sieben Inspirationsbilder ausführlich und die Richtungen A, B, C; die Bilder selbst liegen nicht im Repo, David kann sie in den Chat hochladen); `docs/02-theme-architektur.md` (Pflanzen- und Baum-„Künstler“); `docs/12-interface-review.md` nur die Stand-Abschnitte (aktuelle Oberfläche).
 

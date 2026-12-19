@@ -1,0 +1,40 @@
+# Stil (Etappe 3): Sammlung zu C1
+
+Stand 19.12. C1 ist fertig. **Es wartet auf Davids Wahl der Richtung, Mischformen sind erlaubt.** Danach folgen das verbindliche Stilblatt, C2 und C3.
+
+## Was es gibt
+| Ordner | Was | Formen |
+|---|---|---|
+| `vorbilder/` | Davids Inspirationsbilder (1–13, mit Einordnung) | – |
+| `c1/` | Richtungen **A** Papier und Gouache, **B** Comic mit Kantenlinien, **C** Ebenen-Diorama, dazu **heute**. Ein Überzug zur Laufzeit auf das echte Spiel (`tests/stil/stile.js`), das Spiel selbst bleibt unverändert. Bögen: `c1/blatt-desktop.jpg`, `c1/blatt-handy.jpg` | heutige Formen |
+| `c1-eigen/` | **M** Mischform (A mit Abendlicht aus C) und **D** Holzschnitt (nach den Shin-hanga-Vorbildern 8–10). Eigenständige Szene `c1-eigen/szene.html`. Bogen: `c1-eigen/blatt.jpg` | neue Formen: 3D-Pflanzen, Ballenkronen, Platte mit Erdschichten |
+
+Neu erzeugen (aus `tests/`, vorher `npm ci`): `node stil/c1-mockups.js` und `node stil/c1-eigen-bilder.js`. Live-Seite für das Handy: `python3 stil/c1-live.py <ziel.html>` (Spiel mit Stilumschalter und Bildratenanzeige). `c1-eigen/szene.html` lässt sich direkt öffnen.
+
+## Prüfkriterien im Überblick
+Erde gegen Rasen ist im gerenderten Bild gemessen, Pflanzen ausgeblendet (WCAG-Kontrast). Renderzeit: Software-Rendering (SwiftShader), deshalb nur als Faktor zu „heute“ aussagekräftig. Echte Werte vom Handy über die Live-Seiten.
+
+| Richtung | Erde/Rasen Mittag / Abend | Pflanze/Erde Mittag | Renderzeit-Faktor | Stimmung gegenüber den Vorbildern |
+|---|---|---|---|---|
+| heute | 1,5 / 1,1 | 5,0 | 1 | kühl-hell, Abend fast schwarz |
+| A Papier, Gouache | 4,7 / 4,2 | 2,1 | ~3 | nah an 11, 12 und den PSTR-Drucken; am Abend matt |
+| B Comic | 6,0 / 5,6 | 2,0 | ~3,5 | nah an 13 und Chants; plakativ, Abendhimmel laut |
+| C Diorama | 4,4 / 7,8 | 2,0 | ~5 | Abend wie Mutazione (06); Mittag blass, Nebel leert den Rand |
+| M Mischform (neue Formen) | 7,1 / 3,9 | – | – (eigene Szene) | Mittag wie 12, Abend mit Dunst, Fensterschein, Glühwürmchen |
+| D Holzschnitt (neue Formen) | 7,2 / 3,7 | – | – (eigene Szene) | Kronen im Abendlicht wie 08, Bokashi-Himmel wie 09/10 |
+
+Befunde:
+- Erde gegen Rasen ist in allen neuen Richtungen gelöst (heute 1,1 bis 2,1, neu 3,7 bis 7,8). Ausschlaggebend sind dunklere Erde, hellerer Rasen und eine helle Beeteinfassung.
+- **Pflanze gegen Erde** fällt im Überzug auf etwa 2 (heute 5). Die Pflanzen sind heute unbeleuchtete Bildtafeln und nehmen Palette und Licht nicht an. Die 3D-Pflanzen in `c1-eigen` lösen das, weil sie Licht und Schatten bekommen.
+- Die Kosten machen vor allem Schatten (PCF), Körnung und große halbtransparente Flächen (Nebel in C). Zeichenaufrufe und Dreiecke bleiben fast gleich (B +25 % durch die Linien).
+
+## Engine: genügt three.js für den Look?
+Kurz: **Ja, ein Wechsel der Engine ist nicht nötig.** Alle Richtungen brauchen matte Farbflächen, farbige Schatten, Nebel, Körnung und wenige Partikel. Das ist in three.js günstig zu haben, und beide Mockup-Sätze zeigen es schon mit r128. Ein Wechsel zu Godot (Web-Export mit großem WASM-Paket, langsamer Start auf dem Handy) oder Babylon (ähnliche Klasse wie three.js) brächte keinen Gewinn und kostete den ganzen Szene-Code.
+
+Grundlegend ändern sollten wir aber vier Dinge. Sie gehören in C2 und C3:
+1. **Bild nur bei Bedarf zeichnen.** Heute läuft jedes Bild die ganze Spiellogik und ein volles Rendern, auch wenn nichts sich bewegt (`99-start.js`, Schleife). Ruhezustand mit niedriger Bildrate oder Rendern nur bei Änderung spart auf dem Handy mehr als jede Stilwahl.
+2. **Schatten statisch.** Die Szene steht meist still: `shadowMap.autoUpdate = false`, neu nur bei Sonnenstand, Bau oder Wachstum. Dann kosten Schatten fast nichts.
+3. **Pflanzen beleuchtbar machen.** Entweder die Bildtafeln auf beleuchtetes Material mit `alphaTest` umstellen (kleiner Schritt), oder Low-Poly-3D-Pflanzen als `InstancedMesh` je Art und Stadium (größerer Schritt, so in `c1-eigen`). Ohne das trägt kein Stil am Abend.
+4. **Eine Materialfabrik mit Shader-Zusatz.** Farbstimmung, farbige Schatten und Körnung über `onBeforeCompile` an einer Stelle, das ist in beiden Mockups erprobt. Genau das ist der Haken für das Paket `STYLE` in C2. Gleiche Teile (Zaun, Einfassung, Gras, Latten) bündeln (Instanzen oder zusammengeführte Geometrie), damit die Zeichenaufrufe nicht mit dem Detail wachsen.
+
+Offen zur Entscheidung, nicht dringend: **three.js r128 aktualisieren.** Vorteile sind richtiges Farbmanagement und Tone-Mapping, `BatchedMesh` und später WebGPU. Kosten: Ab r160 gibt es nur noch Module (`build.py` müsste three.js als Modul einbetten), und die Lichtstärken haben seit r155 neue Einheiten (alle Lichter neu einstellen). Ein sinnvoller Zeitpunkt wäre erst nach C3, wenn das alte Aussehen nicht mehr bewahrt werden muss. Für die Richtungen A bis D reicht r128.
