@@ -55,7 +55,7 @@ const SZENEN = [
 // ---------- Uhr, Zufall, Datum: läuft vor dem Spielcode ----------
 const INIT = () => {
   let s = 123456789; // mulberry32
-  Math.random = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  window.__rc = 0; Math.random = () => { window.__rc++; s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const FIX = new Date(2026, 5, 15, 12, 0, 0).getTime(), D0 = Date;
   const FD = function (...a) { return a.length ? new D0(...a) : new D0(FIX); };
   FD.prototype = D0.prototype; FD.now = () => FIX; FD.UTC = D0.UTC; FD.parse = D0.parse; window.Date = FD;
@@ -77,6 +77,10 @@ const oeffnen = async (browser, sz) => {
   page.on('pageerror', (e) => fehler.push(e.message));
   page.on('console', (m) => { if (m.type() === 'error' && !/fonts\.(googleapis|gstatic)|ERR_FAILED|ERR_INTERNET_DISCONNECTED/.test(m.text())) fehler.push(m.text()); });
   await page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+  // three.js erzeugt für jedes Objekt, jede Geometrie und jedes Material eine UUID aus Math.random. Wer Teile bündelt, ändert damit
+  // die Zahl der Zufallsaufrufe und verschiebt die Zufallsfolge der Spielbilder (Teich, Wetter). Darum bekommt three.js hier
+  // einen eigenen Zähler für UUIDs; der Zufall des Spiels bleibt von der Zahl der Objekte unberührt.
+  await page.route(/lib\/three\.min\.js/, async (r) => { const res = await r.fetch(); await r.fulfill({ response: res, body: (await res.text()) + '\n;(() => { let n = 0; THREE.MathUtils.generateUUID = () => \'u\' + (++n); })();' }); });
   await page.addInitScript(INIT);
   await page.goto(URL);
   await page.waitForFunction(() => window.__api && window.__st);
@@ -196,6 +200,12 @@ const aufnehmen1 = async (browser, sz, datei) => {
   // Kamera fest: Ausgangsstand des Spiels; bei der Abendansicht fährt das Spiel selbst auf die Lichterkette (bleibt wie es ist)
   if (sz.parade) { await page.evaluate(PARADE, sz.parade); await page.locator('#parade').screenshot({ path: datei, animations: 'disabled', caret: 'hide' }); }
   else await page.screenshot({ path: datei, animations: 'disabled', caret: 'hide' });
+  if (process.env.BV_INFO === '2') console.log(await page.evaluate(() => window.__api.tx((o) => {
+    const G = {}; o.scene.traverse((m) => { if (!(m.isMesh || m.isSprite || m.isLine || m.isPoints)) return; let v = true, p = m; while (p) { if (!p.visible) v = false; p = p.parent; } if (!v) return;
+      const par = m.parent === o.scene ? 'scene' : (m.parent.children.length + 'ch/' + (m.parent.parent === o.scene ? 'top' : 'sub'));
+      const k = [m.type, m.geometry && m.geometry.type, m.geometry && m.geometry.attributes.position ? m.geometry.attributes.position.count : 0, m.material.type + (m.material.transparent ? 'T' : ''), par].join(' '); (G[k] = G[k] || { n: 0, geo: new Set(), mat: new Set() }).n++; G[k].geo.add(m.geometry && m.geometry.uuid); G[k].mat.add(m.material.uuid); });
+    return Object.entries(G).sort((a, b) => b[1].n - a[1].n).slice(0, 30).map(([k, g]) => g.n + 'x geo' + g.geo.size + ' mat' + g.mat.size + ' ' + k).join('\n'); })));
+  if (process.env.BV_INFO) console.log(sz.n + ' renderInfo ' + JSON.stringify(await page.evaluate(() => Object.assign({ rc: window.__rc }, window.__api.renderInfo()))));
   const info = await page.evaluate(() => { const s = window.__st; return { day: s.day, year: s.year, az: s.az, el: s.el, ppm: s.ppm, rain: window.__api.tx((o) => o.wxNow.rain), snow: window.__api.tx((o) => o.wxNow.snow), cover: window.__api.tx((o) => o.wxNow.cover) }; });
   await ctx.close();
   return { tag, info, fehler };
