@@ -12,6 +12,10 @@ Stand 19.12. C1 ist fertig. **Entscheidung (19.12.): Basis ist Variante 12, Papi
 
 Neu erzeugen (aus `tests/`, vorher `npm ci`): `node stil/c1-mockups.js` und `node stil/c1-eigen-bilder.js`. Live-Seite für das Handy: `python3 stil/c1-live.py <ziel.html>` (Spiel mit Stilumschalter und Bildratenanzeige). `c1-eigen/szene.html` lässt sich direkt öffnen.
 
+## Regelwerk Figuren und Dinge
+
+Verbindlich für Figuren, Tiere, Werkzeug und Möbel: [`regelwerk.md`](regelwerk.md). Es umfasst Farbrollen, Formsprache, Ansichten, Gelenkstandard, Bewegungen, Gesichter, den Ablauf von Prompt bis Spiel und die Prüfungen. Referenz ist die Gärtnerin in den Varianten 22 und 23.
+
 ## Plan: Farben nach Region, Jahreszeit, Wetter und Tageszeit (19.12., mit David)
 Grundregel: **In jedem Moment genau fünf Farben, aber welche fünf, hängt von Region, Jahreszeit, Wetter und Tageszeit ab.** Die vier Achsen haben verschiedene Aufgaben, in dieser Reihenfolge:
 1. **Region wählt die Grundpalette** (stärkster Hebel, `REG.style`). Süd wie Variante 12 (Rosa, Creme, Grün, Rot, Schwarz); Ligurien etwa Ocker, Terrakotta, Oliv, Meerblau, Tinte; Japan etwa Indigo, Papierweiß, Moosgrün, Zinnober, Tusche.

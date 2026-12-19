@@ -112,3 +112,27 @@ Grundlage: `../entwuerfe/gaertnerin-extern-1.jpg`, erzeugt mit `../prompt-gaertn
 Bedienung ist jetzt fürs Handy kompakt: Variante über ‹ › oder die aufklappbare Liste. Testknöpfe und Schattenkarten-Vorschau erscheinen erst nach Tippen auf die Diagnosezeile unten rechts.
 
 Bilder: `blatt-gaertnerin-22.jpg` (oben Entwurf, unten SVG groß und in 110 und 60 px), `v22-gesamt.jpg`, `v22-nah3.jpg`. Für die Ausarbeitung fragt `../prompt-gaertnerin-2.md` beim externen Agenten an: Dreiviertel-Rückansicht, Gliederpuppen-Teile, Posen, Gesichter. Gliederpuppen-Teile lassen sich mit demselben Skript vektorisieren.
+
+## Gärtnerin als Gliederpuppe (23)
+
+- **Teile:** aus `../entwuerfe/gaertnerin-extern-teile.jpg`, zerlegt und umgewandelt mit `tests/stil/c1-puppe-teile.py`. Das sind 52 Teile in drei Ansichten, rund 180 KB, abgelegt in `const PUP`.
+- **Zusammensetzen:** Gelenke, Verschiebungen und Zeichenreihenfolge stehen in `PUPPET`. Die Regeln dazu sind in `../regelwerk.md`, Abschnitt 6.
+- **Zeichnen:** Jedes Bild wird die Puppe neu auf eine Leinwand (378×462) gezeichnet, die als Tafel im Garten steht.
+- **Ablauf, 24 s im Kreis:**
+  - vom Rasen zum Beetende laufen
+  - gießen (Gesicht wird fröhlich)
+  - graben
+  - zur Kamera drehen und die Stirn wischen (müde)
+  - fröhlich zurücklaufen
+  - kurz überrascht
+
+  Zwischendurch blinzelt sie.
+- **Gesichter:** werden auf den Kopf gemalt (`FACE`, mit source-atop), es gibt keine eigenen Teile dafür.
+- **Noch nicht drin:** eine Rückansicht (es wird die Seitenansicht genommen), die kleine Detailstufe und Knien. Der Schatten nimmt die Kameraansicht.
+
+Bilder:
+- `blatt-puppe-23.jpg`: Posenblatt. Zeilen sind Kamerawinkel (Seite, dreiviertel, vorn), Spalten die Zeitpunkte im Ablauf.
+- `blatt-puppe-23-garten.jpg`: Gießen, Graben, Stirnwischen im Garten.
+- `v23-gesamt.jpg`
+
+Erzeugt werden sie mit `node stil/c1-puppe-bilder.js` (aus `tests/`).

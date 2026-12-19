@@ -1,0 +1,199 @@
+# Regelwerk Figuren und Dinge (Stand 19.12., aus C1)
+
+Dieses Regelwerk soll reichen, um Figuren, Tiere, Werkzeuge und Möbel im Stil von wachstum selbstständig zu bauen und zu bewegen. Externe Bildgenerierung wird nur noch für neue Entwürfe gebraucht, mit fertigen Prompts (Abschnitt 8).
+- **Referenz für den Stil:** die Gärtnerin, Varianten 22 und 23 in `c1-varianten/varianten.html`. Ihre Entwürfe liegen unter `entwuerfe/`.
+- **Herkunft der Zahlen:** Alle Maße sind am Teileblatt gemessen (`entwuerfe/gaertnerin-extern-teile.jpg`, 2576×1449). Angegeben sind sie in dessen Pixeln oder als Anteil der Figurenhöhe H. Für die Gärtnerin gilt H = 851 px, vom Dutt bis zur Sohle.
+
+## 1. Was wie gebaut wird
+
+| Art | Bauweise | Grund |
+|---|---|---|
+| Landschaft, Beete, Wege, Gebäude, große Möbel (Bank, Tisch, Regentonne) | 3D-Papierschnitt wie Variante 12 | Man geht darum herum, die Kamera dreht sich |
+| Menschen, Tiere | Gliederpuppe auf einer Tafel, die zur Kamera blickt (Variante 23) | Ausdruck und Bewegung ohne 3D-Modelle |
+| Pflanzen, kleine Dinge, Werkzeug, Requisiten in der Hand | Einzelne Tafel (wie 19/21), Werkzeug als Teil der Puppe | Billig, liest sich gut |
+
+## 2. Farben
+
+- **Nur Farbrollen, nie feste Farben.** Jede Fläche trägt eine Rolle, zum Beispiel `{S}`. Die Region wählt die Palette, Jahreszeit, Tageszeit und Wetter verschieben sie (Plan in `README.md`).
+- **Süd-Palette:** Rot R #e3261c, Grün G #2e6b22, Gelb Y #e8ad2e, Braun B #8c5530, Schwarz K #1c1716, Creme C #f2e4c2, Rosa P #d98d96, Haut S #f3c594.
+- **Stufen:** Jede Rolle hat eine dunkle Stufe `d` (32 % zu #4a2f52 gemischt) und eine helle `l` (30 % zu #fff6e0). Ausnahme ist der Hautschatten `Sd` #dc9670: er bleibt warm und wird nicht ins Violette gemischt.
+- **Feste Rollen an der Gärtnerin:**
+
+| Rolle | Wofür |
+|---|---|
+| S | Haut |
+| Sd | ferne Gliedmaßen, Hautschatten |
+| B | Haar, Leder |
+| Bd | Gürtel, Dutt, Sandalen-Schatten |
+| R/Y | Shirtstreifen |
+| G | Hose |
+| Gl | Aufschlag |
+| Gd | fernes Hosenbein |
+| P | Wangen |
+| K | Augen, Brille, Mund |
+| Cd | Metall |
+| Bl | Schnur |
+| C | Glanzpunkte |
+
+- **Neue Dinge** nutzen dieselben Rollen. Eine neue Rolle braucht eine Zeile in dieser Tabelle und einen Wert in jeder Regionspalette.
+- **Ferne Teile** (hinteres Bein, hinterer Arm) nehmen die `d`-Stufe. Daran liest man die Tiefe ohne Schattierung.
+
+## 3. Formsprache
+
+- Flache Flächen mit klaren Kanten. Keine Umrisslinien, keine Verläufe, keine Körnung in den Flächen. Die Papierkörnung kommt einmal über das ganze Bild.
+- **Linien nur als gefüllte Flächen:**
+  - Brille als Ring mit Rand von etwa 0,8 % H
+  - Mund als Sichel
+  - Brauen als Balken
+
+  Bei 60 px Figurenhöhe ist ein Rand von 0,8 % H nur 0,5 px und flimmert. Für die kleine Detailstufe (Abschnitt 4) wird er auf mindestens 2 % H verdickt.
+- **Proportionen Mensch (Chibi):**
+  - Kopf mit Haar 26 % H, mit Dutt 32 % H
+  - Kopfbreite 1,25 × Rumpfbreite
+  - Beine (Hosenaufschlag bis Sohle) 24 % H
+- **Gesicht:**
+  - Augen schwarze Ovale, 7 % der Kopfbreite breit, mit cremefarbenem Glanzpunkt oben rechts
+  - Wangen rosa Kreise, 15 % der Kopfbreite
+  - Augen auf halber Kopfhöhe
+  - Nase als kleiner Haken, Mund klein und mittig
+- **Kleidung:**
+  - Puffärmel
+  - Aufschläge in der hellen Stufe
+  - Muster nur als Streifen oder einfache Punkte, mindestens 1,5 % H breit
+- **Tiere:** dieselbe Verniedlichung. Großer Kopf (35–45 % der Körperlänge), runde Augen mit Glanzpunkt, Wangenfleck P, wo es passt. Fell nur als zwei bis drei Flächen (Grundton, Bauch hell, Abzeichen dunkel).
+- **Dinge:** dieselben Rundungen, Metall Cd mit einer hellen Kante Cl, Holz B mit Maserung höchstens als zwei Streifen Bd.
+
+## 4. Detailstufen
+
+- **Nah** (Figur über 120 px auf dem Schirm): volle Teile.
+- **Klein** (unter 120 px):
+  - Streifen auf die halbe Anzahl
+  - Werkzeug am Gürtel als zwei Flächen
+  - Brille dicker
+  - Nase und Brauen weg
+
+  Vorbild ist die untere Reihe von `entwuerfe/gaertnerin-extern-1.jpg`.
+- Der Wechsel richtet sich nach der Figurenhöhe in Bildschirmpixeln, also nach Zoom und Gerät. Die kleine Stufe fehlt noch (Abschnitt 10).
+
+## 5. Ansichten
+
+- Jede Figur hat die Ansichten vorn `f`, dreiviertel `q`, Seite `s`, dreiviertel hinten `qb` und hinten `b`, alle nach rechts blickend. Die linke Seite entsteht durch Spiegeln.
+- **Auswahl (`MVPICK`):** Winkel a zwischen Blickrichtung der Figur und Richtung zur Kamera.
+
+  | Winkel a | Ansicht |
+  |---|---|
+  | unter 22° | f |
+  | unter 68° | q |
+  | unter 126° | s |
+  | darüber | b |
+
+  Mit `qb` würde die Seite bis 112° reichen, `qb` bis 158°. Bei negativem a wird gespiegelt.
+- Die Schattenkopie soll die Ansicht von der Sonne aus nehmen. Variante 22 tut das, Variante 23 nimmt noch die Kameraansicht.
+
+## 6. Gelenkstandard
+
+### Mensch (Variante 23, `PUPPET` in `varianten.html`)
+
+**Gelenke und Eltern:**
+
+| Gelenk | Elter |
+|---|---|
+| root (Becken, verschiebbar) | – |
+| waist | root |
+| neck | waist |
+| shL / shR (Schulter), slL / slR (Ärmel) | waist |
+| elL / elR (Ellbogen) | shL / shR |
+| hipL / hipR | root |
+| knL / knR | hipL / hipR |
+| anL / anR (Knöchel) | knL / knR |
+| hdL / hdR (Hand) | Ankerpunkt für Requisiten, kein Gelenk |
+
+**Teile an Gelenken:**
+
+| Gelenk | Teile |
+|---|---|
+| waist | torso |
+| neck | head, hairF, hairB, bun, glasses |
+| slL / slR | sleeve |
+| shL / shR, elL / elR | arm |
+| root | belt, shorts (vorn) |
+| hip | shortsL / shortsR |
+| kn | leg |
+| an | foot |
+
+**Regeln:**
+- **Koordinaten:** Teile liegen in Koordinaten des Teileblatts. `OFF` verschiebt jedes Teil an seinen Platz in der zusammengesetzten Figur (Wert [dx, dy, Breitenfaktor]). `PIV` gibt die Drehpunkte in diesen zusammengesetzten Koordinaten. `ORD` legt die Zeichenreihenfolge je Ansicht fest.
+- **Winkel** im Bogenmaß, positiv im Uhrzeigersinn auf dem Schirm. In der Seitenansicht heißt das: Arm oder Bein nach vorn ist negativ, Oberkörper nach vorn beugen ist positiv, Knie beugen ist positiv.
+- **Ärmel** folgen der Schulter zu 25 %. Sonst klappen sie beim Armheben über den Kopf.
+- **Arme** sind ein Stück und werden am Ellbogen per Ausschnitt geteilt, mit 6 px Überlappung, damit keine Fuge entsteht.
+- **Vorderansicht:** Beine drehen nicht, sie werden beim Gehen um bis zu 12 px angehoben (`ty`). In der Dreiviertelansicht gilt halbe Drehung plus halbes Anheben.
+
+### Geplante Typen
+
+| Typ | Gelenke | Tiere |
+|---|---|---|
+| Vierbeiner | root, Rumpf vorn/hinten, Hals, Kopf, Ohr, 4 × (Ober-/Unterbein), Schwanz in 2 Gliedern | Hund, Katze, Fuchs, Hase, Igel als Sonderfall ohne Beine |
+| Vogel | root, Körper, Kopf, Schnabel, Flügel (zwei Stellungen: angelegt und offen als getauschte Teile), Schwanz, 2 Beine | – |
+| Insekt | Körper und zwei Flügelpaare als getauschte Teile, Flattern über Skalierung | – |
+| Pflanze | Stängel in 2–3 Gliedern, Wiegen im Wind | – |
+
+## 7. Bewegungen und Gesichter
+
+- **Bewegung:** eine Funktion von Zeit und Ansicht, die Gelenkwinkel liefert (`walkA`, Gießen, Graben, Stirnwischen in `update`). Neue Bewegungen schreibe ich als neue Funktion und prüfe sie im Posenblatt (`tests/stil/c1-puppe-bilder.js`), neben der Vorlage, falls es eine gibt (`entwuerfe/gaertnerin-extern-posen.jpg`).
+- **Laufen:**
+  - Phase 7,5 rad/s
+  - Hüfte ±0,45, Knie bis 0,55, Arme ±0,35 gegenläufig
+  - Körper senkt sich bei weitem Schritt um bis zu 9 px
+- **Handlungen mit Gegenstand:** Der Gegenstand hängt an der Hand (`hdL`). Er wird gegen die Armdrehung zurückgedreht und um den eigenen Winkel ergänzt, zum Beispiel beim Gießen.
+- **Blickrichtung:** Handlungen am Beet blicken zum Beet. Gefühle (Erschöpfung, Freude) wenden sich zur Kamera, damit die Vorderansicht das Gesicht zeigt.
+- **Gesichter** werden auf den Kopf gemalt, ohne neue Teile. Mit `source-atop` bleibt alles innerhalb der Kopffläche. Zuerst decken Hautflecken die alten Augen und den alten Mund ab, dann kommen die neuen Formen darauf.
+  - Ausdrücke: neutral, Blinzeln (alle 3,2 s für 0,16 s), fröhlich, müde, überrascht.
+  - Augen und Mund sind je Ansicht gemessen (`FACE`).
+  - Vorlage für weitere Ausdrücke: `entwuerfe/gaertnerin-extern-gesichter.jpg`.
+
+## 8. Ablauf für neue Figuren, Tiere und Dinge
+
+1. **Prompt:** Ich schreibe ihn nach der Vorlage unten. David schickt ihn ab und legt die Bilder unter `docs/stil/entwuerfe/` ab. Mitgeschickt werden immer: `entwuerfe/gaertnerin-extern-1.jpg`, `entwuerfe/gaertnerin-extern-teile.jpg` und ein Szenenbild.
+2. **Zerlegen und umwandeln:** nach dem Muster von `tests/stil/c1-puppe-teile.py`.
+   - Jedes Pixel bekommt die nächste Farbrolle.
+   - Modusfilter, Inseln unter 40 px gehen an die Nachbarfläche.
+   - vtracer setzt die Flächen um, Füllfarben werden Rollen.
+   - Teile werden über ihre Lage im Blatt benannt.
+3. **Zusammensetzen:** `OFF`, `PIV` und `ORD` messen und eintragen. Prüfen in einer Vorschau neben dem Charakterblatt.
+4. **Bewegungen schreiben.** Prüfen mit dem Posenblatt und im Garten.
+5. **Prüfungen** aus Abschnitt 9 laufen lassen. Zum Durchsehen bekommt David Sammelblätter, nicht jedes einzelne Teil.
+
+### Prompt-Vorlage (für den externen Bildagenten, englisch)
+
+```
+You are designing assets for the cozy gardening game "wachstum". Attached: (1) the gardener character sheet, (2) her paper-puppet parts sheet, (3) a game scene. Match their style exactly: flat colour areas with crisp edges, no outlines, no gradients, no texture inside shapes, chibi proportions, glasses/mouth/brows as filled shapes.
+Colours (use only these; every colour must stay one flat area, the game swaps palettes): skin #f3c594, skin shadow #dc9670, brown #8c5530, dark brown #77493b, red #e3261c, yellow #e8ad2e, green #2e6b22, light green #6d955b, dark green #375831, cream #f2e4c2, metal #bcaa9e, near-black #1c1716, pink #d98d96.
+Pure white background, no text, no ground shadows, at least 2048 px, all views at the same scale on one ground line, facing the viewer's right where not symmetric.
+
+ASSET: [name, short description, size relative to the gardener]
+SHEET A – turnaround: front, three-quarter front, side, three-quarter back, back.
+SHEET B – paper puppet parts for front, three-quarter and side: [list of pieces, e.g. for a dog: head, ear near/far, body, tail in two segments, each upper and lower leg, collar], laid out separately with space between them; overlapping edges extend a little under the neighbouring piece so joints stay closed when rotated. Far-side pieces in the darker shade.
+SHEET C (optional) – key poses as reference: [e.g. walk 4 frames, sit, lie down, sniff, bark].
+Please deliver sheet A first and wait for feedback.
+```
+
+Für Dinge ohne Gelenke (Werkzeug, Topf) reicht Blatt A in einer Ansicht, plus eine zweite, wenn das Ding nicht symmetrisch ist.
+
+## 9. Prüfungen
+
+Automatisch, für jedes neue Teil und jede Bewegung:
+- Nur Farben aus den Rollen: Die SVGs enthalten nur `{Rolle}`.
+- Lesbarkeit: ein Sammelblatt in 60 und 110 px Höhe (wie `blatt-gaertnerin-22.jpg`).
+- Posenblatt: Zeiten × Ansichten (wie `blatt-puppe-23.jpg`). Damit sieht man Fugen, Sprünge beim Ansichtswechsel und falsche Drehrichtungen.
+- Szenenbild im Garten, ohne JS-Fehler.
+- Größe: Gesamt-SVG je Figur unter 200 KB (Gärtnerin: 180 KB für drei Ansichten).
+- Für Etappe 3 wie bisher: Build ohne Abweichung, Vergleichsstand unverändert, volle Testreihe.
+
+## 10. Offen
+
+- **Teileblatt hinten:** fehlt. Bis dahin nimmt die Puppe für hinten die Seitenansicht. Ein Prompt dafür ist Blatt B der Vorlage oben, mit `qb` und `b`.
+- **Kleine Detailstufe:** fehlt für die Puppe (Abschnitt 4).
+- **Knien und Pflanzen:** noch nicht gebaut. Die Vorlage ist im Posenblatt.
+- **Schatten:** Die Schattenkopie der Puppe nimmt noch die Kameraansicht statt der Sonnenansicht. Abhilfe wäre eine zweite Leinwand.
+- **Leistung:** Die Puppe wird jedes Bild neu auf eine 378×462-Leinwand gezeichnet. Für viele Tiere auf einmal wäre ein vorab gezeichneter Bildvorrat je Bewegung billiger.
+- **Requisiten:** Die Gießkanne ist von Hand gezeichnet. Sie sollte später aus einem Entwurf kommen, wie die Schaufel.
