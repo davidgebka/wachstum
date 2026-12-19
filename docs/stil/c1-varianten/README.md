@@ -46,3 +46,5 @@ Beobachtungen:
 - Harte Schatten brauchen eine feine Schattenkarte (2048). Im Spiel nur bei Änderungen neu berechnen, dann kostet das fast nichts.
 
 **Nachtrag Handy:** Auf Davids Handy (60 fps) fehlten in 12 die Bodenschatten, in der Emulation nicht. Alle Varianten nutzen jetzt `PCFShadowMap` (Weichheit über `shadow.radius`) statt `PCFSoftShadowMap`, die Schattenkarte hat 2048, der Schatten in 12 ist kräftiger (`[0.64, 0.56, 0.7]`). Unten rechts steht eine Diagnosezeile (WebGL-Version, Genauigkeit, Schattenkarte, Shaderfehler).
+
+**Ursache gefunden (19.12.):** Die Diagnose mit Vorschau der Schattenkarte zeigte, dass Davids Handy die Karte richtig schreibt, aber beim Auslesen nie Schatten liefert, auch mit reinem three.js-Material ohne Zusatz. Schuld ist der Bereichstest in `shadowmap_pars_fragment` von three r128 (`bvec4` mit `all()`), den manche Handy-Grafiktreiber falsch auswerten. `varianten.html` ersetzt ihn beim Start durch einfache Vergleiche (`THREE.ShaderChunk`, wie in späteren three-Versionen). Danach sind die Schatten auf dem Handy da (47 fps). Testschalter über den Hash: `#t=basic`, `#t=roh`, `#t=nofix` (Gegenprobe), dazu `&v=12&s=9`.
