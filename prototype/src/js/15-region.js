@@ -4,7 +4,7 @@ Object.keys(REGDEF).forEach((k) => { REGIONS[k] = REGDEF[k](REGIONS.sued); });
 // Aus dem Profil; eine unbekannte Region (älterer oder fremder Stand) fällt auf Süddeutschland zurück.
 const REGK = REGIONS[PROFILE.reg] ? PROFILE.reg : 'sued', REG = REGIONS[REGK];
 // R7: fehlt ein Feld im Paket, gilt das von Süddeutschland
-const regF = (k) => { const v = REG[k] != null ? REG[k] : REGIONS.sued[k], pk = STYLE.stile[STYLE.akt].paket; return pk && pk[k] ? Object.assign({}, v, pk[k]) : v; }; // ein Stil kann Boden und Szene des Pakets überstimmen
+const regF = (k) => { const v = REG[k] != null ? REG[k] : REGIONS.sued[k], pk = STYLE.paket(); return pk && pk[k] ? Object.assign({}, v, pk[k]) : v; }; // ein Stil kann Boden und Szene des Pakets überstimmen
 // Stil der Region (C2b); fehlt er oder ist er unbekannt, gilt „klassisch“
 STYLE.akt = STYLE.stile[STYLE.wahl] ? STYLE.wahl : STYLE.stile[REG.style] ? REG.style : 'klassisch'; // Wahl von außen (00-stil.js) vor dem Paket
 const birdOf = (k) => REG.birds.find((b) => b.k === k);

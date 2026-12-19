@@ -21,11 +21,60 @@ const STYLE = {
       klarFarbe: 0x000000, klarAlpha: 0,
     },
   },
-  // Rollengruppe (etwa 'pflanzen', 'tiere'): die Gruppe des aktiven Stils über „klassisch“ gelegt, damit ein Stil einzelne Schlüssel ändern darf.
-  // Gruppen stehen in 00a-stil-*.js (Pflanzen, Tiere). Wer das Ergebnis verändert, kopiert es vorher.
-  g(gruppe) { const k = this.stile.klassisch[gruppe], a = this.stile[this.akt]; return a && a !== this.stile.klassisch && a[gruppe] ? Object.assign({}, k, a[gruppe]) : k; },
+  // ---------- Farbrollen und Paletten (C3-1) ----------
+  // Ein Stil kann seine Farben als Verweise auf Rollen schreiben statt als Literale („klassisch“ bleibt bei Literalen). Palette = flache Tabelle Rolle -> Farbe.
+  // Verweis (Zeichenkette, die mit @ beginnt):  @Rolle  |  @Rolle.d / @Rolle.l (dunkle / helle Stufe)  |  @Rolle/0.4 (mit Deckkraft: rgba)
+  //   Endung # = Zahl 0xRRGGBB (für Materialfarben)  |  Endung % = „r,g,b“ als Text. Beispiel: '@Rasen.d/0.35', '@Holz#', '@Erde%'.
+  // Stufen: ist 'Rolle.d' in keiner Palette ausdrücklich eingetragen, wird sie aus der Rolle gemischt wie in den Mockups (cmix):
+  //   .d = 32 % zu #4a2f52, .l = 30 % zu #fff6e0. Ein ausdrücklicher Eintrag (etwa 'Sd') gewinnt vor der Rechnung.
+  // Ein Stil nennt seine Palette (`palette: 'papier'` oder eine Liste). Darüber lassen sich weitere Paletten schichten (Jahreszeit, Tageszeit, Wetter,
+  // Region): STYLE.palette.ueber('herbst') oder eine Liste, die letzte gewinnt, je Rolle. Gruppen werden beim Laden der Module gelesen: Schichten vor dem Laden setzen.
+  paletten: {},
+  palette: {
+    _ueber: [],
+    ueber(namen) { this._ueber = this._ueber.concat(namen); STYLE._leeren(); }, // Schicht(en) obenauf legen
+    ohne() { this._ueber = []; STYLE._leeren(); },
+    liste() { const a = STYLE.stile[STYLE.akt], p = a && a.palette; return [].concat(p || [], this._ueber); },
+    rolle(r) {
+      const m = /^(\w+)(?:\.([dl]))?$/.exec(r), L = this.liste(); if (!m) return '#ff00ff';
+      for (let i = L.length - 1; i >= 0; i--) {
+        const t = STYLE.paletten[L[i]]; if (!t) continue;
+        if (t[r] !== undefined) return t[r];
+        if (m[2] && t[m[1]] !== undefined) return STYLE.mische(t[m[1]], m[2] === 'd' ? '#4a2f52' : '#fff6e0', m[2] === 'd' ? 0.32 : 0.3);
+      }
+      return '#ff00ff'; // unbekannte Rolle fällt auf (Magenta)
+    },
+  },
+  mische(a, b, t) { return '#' + new THREE.Color(a).lerp(new THREE.Color(b), t).getHexString(); },
+  _gc: {}, _leeren() { this._gc = {}; },
+  // Verweise in einem Wert (Text, Liste, Tabelle) durch Farben ersetzen; Kopie, Eingabe bleibt unverändert
+  aufl(v) {
+    if (typeof v === 'string') {
+      if (v[0] !== '@') return v;
+      const m = /^@(\w+(?:\.[dl])?)(?:\/([\d.]+))?([#%])?$/.exec(v); if (!m) return v;
+      const h = this.palette.rolle(m[1]);
+      if (m[3] === '#') return parseInt(h.slice(1), 16);
+      const r = parseInt(h.slice(1, 3), 16), g = parseInt(h.slice(3, 5), 16), b = parseInt(h.slice(5, 7), 16);
+      return m[3] === '%' ? r + ',' + g + ',' + b : m[2] !== undefined ? 'rgba(' + r + ',' + g + ',' + b + ',' + m[2] + ')' : h;
+    }
+    if (Array.isArray(v)) return v.map((x) => this.aufl(x));
+    if (v && typeof v === 'object') { const o = {}; for (const k in v) o[k] = this.aufl(v[k]); return o; }
+    return v;
+  },
+  // Paket des Stils (Boden und Szene der Region überstimmen), Verweise aufgelöst
+  paket() { const a = this.stile[this.akt], k = this.akt + '|paket'; return a && a.paket ? this._gc[k] || (this._gc[k] = this.aufl(a.paket)) : null; },
+  // Rollengruppe (etwa 'pflanzen', 'tiere'): die Gruppe des aktiven Stils über „klassisch“ gelegt, damit ein Stil einzelne Schlüssel ändern darf; Verweise
+  // werden über die Palette aufgelöst (Zwischenspeicher je Stil und Gruppe). Gruppen stehen in 00a-stil-*.js. Wer das Ergebnis verändert, kopiert es vorher.
+  g(gruppe) {
+    const k = this.stile.klassisch[gruppe], a = this.stile[this.akt];
+    if (!a || a === this.stile.klassisch || !a[gruppe]) return k;
+    const key = this.akt + '|' + gruppe; return this._gc[key] || (this._gc[key] = this.aufl(Object.assign({}, k, a[gruppe])));
+  },
   // Farbe (oder Zahl) einer Rolle im aktiven Stil; unbekannter Stil oder fehlende Rolle fällt auf „klassisch“ zurück
-  c(name) { const s = this.stile[this.akt]; return s && s[name] !== undefined ? s[name] : this.stile.klassisch[name]; },
+  c(name) {
+    const s = this.stile[this.akt], v = s && s[name] !== undefined ? s[name] : this.stile.klassisch[name];
+    return typeof v === 'string' && v[0] === '@' ? (this._gc['c|' + v] !== undefined ? this._gc['c|' + v] : (this._gc['c|' + v] = this.aufl(v))) : v;
+  },
   // Materialfabrik mit Zwischenspeicher je Name und Optionen. Gemeinsam genutzte Materialien nie umfärben.
   // opts: typ ('lambert' Standard, 'basic', 'phong'), color (überschreibt die Rolle), alles Übrige geht ans Material.
   // Stilwahl von außen (nur intern, keine Oberfläche): ?stil=NAME in der Adresse oder der Schlüssel 'wachstum-stil' im localStorage.

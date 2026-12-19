@@ -45,6 +45,25 @@ Pixelbild-Tafeln gibt es nur noch übergangsweise.
 | Bl | Schnur |
 | C | Glanzpunkte |
 
+- **Rollen des Spiels (Palette papier, C3-1):** zusätzlich zu den festen Rollen der Gärtnerin gibt es Rollen für die Welt. Hex und Vollständigkeit: `tests/stil/papier-zuordnung.json`.
+
+| Rolle | Wofür | Hex (papier) |
+|---|---|---|
+| Rasen, RasenFruehling / -Sommer / -Herbst / -Duerr / -Winter, RasenRand | Rasen je Jahreszeit (grün, heller als das Laub), Rand der Platte | #8cc84c, #9ad65a, #8cc84c, #d6b95a, #d8c872, #e6e8cc, #d6c79c |
+| Weg | Wege | #fbf2da |
+| Erde (rosa), Erde2, ErdeNass, ErdeTrocken | Beeterde, zweiter Ton im Schachbrett, nass, trocken | #c8727f, #c06b79, #a85a6c, #d98d96 (das Rosa des Mockups) |
+| Holz, HolzD, HolzL | Bretter, Rahmen, Griffe | #c99560, #8c5530, #e3bd8a |
+| Stein, SteinD | Einfassung, Mauern, Pflaster | #cfc6b4, #a39d90 |
+| Wand, Dach, DachZiegel | Hauswände, Dächer | #f2e4c2, #e3261c, #c4552f |
+| Metall, MetallD, Glas | Blech, Werkzeug, Fenster | #a9b4b4, #6f7a7c, #a9cfd6 |
+| Wasser, WasserL | Teich, Regentonne, Gießkanne | #3d6597, #8fb4d6 |
+| Himmel, Nacht | Hintergrund Tag und Nacht | #f3e7c6, #26211f |
+| Laub, LaubD, LaubL, LaubJung, LaubHerbst1/2 | Blätter, Kronen, Hecken | #3d7f2e, #2e6b22, #6aa443, #8fc255, #e0a030, #c0562a |
+| BlueteRosa, -Weiss, -Gelb, -Lila, -Blau, -Rot | Blüten | siehe JSON |
+| FruchtRot, -Orange, -Gelb, -Gruen, -Violett | Früchte | siehe JSON |
+| Or, Li, Grau, Teal, Oliv, Gf, Wein, Haut4 bis Haut6, Weiss | Ergänzungen, damit Arten, Felle und Hauttöne unterscheidbar bleiben | siehe JSON |
+
+- **Regel: Stile verweisen auf Rollen, Paletten legen die Rollen fest, Paletten lassen sich schichten.** Ein Stil schreibt Farben als `@Rolle` (Syntax in `00-stil.js` und `docs/auftraege/README.md`, C3-1), nie als Hex. Eine Palette ist eine flache Tabelle Rolle -> Farbe. Jahreszeit, Tageszeit, Wetter und Region sind weitere Paletten, die nur einzelne Rollen überschreiben und mit `STYLE.palette.ueber(...)` obenauf liegen (letzte gewinnt). Stufen `.d` und `.l` werden aus der Rolle gerechnet, solange die Palette sie nicht ausdrücklich nennt. Eine neue Rolle braucht einen Wert in der Grundpalette; die anderen erben.
 - **Neue Dinge** nutzen dieselben Rollen. Eine neue Rolle braucht eine Zeile in dieser Tabelle und einen Wert in jeder Regionspalette.
 - **Ferne Teile** (hinteres Bein, hinterer Arm) nehmen die `d`-Stufe. Daran liest man die Tiefe ohne Schattierung.
 
