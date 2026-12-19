@@ -207,7 +207,7 @@ def rechnen(R, pup, tab):
 
 # Vorschau: Rollenfarben wie in der Seite
 def palette():
-    base = {'R': '#e3261c', 'G': '#2e6b22', 'Y': '#e8ad2e', 'B': '#8c5530', 'K': '#1c1716', 'C': '#f2e4c2', 'P': '#d98d96', 'S': '#f3c594'}
+    base = {'R': '#e3261c', 'G': '#2e6b22', 'Y': '#e8ad2e', 'B': '#8c5530', 'K': '#1c1716', 'C': '#f2e4c2', 'P': '#d98d96', 'S': '#f3c594', 'Bu': '#3d6597'}
     def mix(a, b, t):
         pa = [int(a[i:i + 2], 16) for i in (1, 3, 5)]; pb = [int(b[i:i + 2], 16) for i in (1, 3, 5)]
         return '#%02x%02x%02x' % tuple(round(x + (y - x) * t) for x, y in zip(pa, pb))

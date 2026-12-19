@@ -23,7 +23,7 @@ Pixelbild-Tafeln gibt es nur noch übergangsweise.
 ## 2. Farben
 
 - **Nur Farbrollen, nie feste Farben.** Jede Fläche trägt eine Rolle, zum Beispiel `{S}`. Die Region wählt die Palette, Jahreszeit, Tageszeit und Wetter verschieben sie (Plan in `README.md`).
-- **Süd-Palette:** Rot R #e3261c, Grün G #2e6b22, Gelb Y #e8ad2e, Braun B #8c5530, Schwarz K #1c1716, Creme C #f2e4c2, Rosa P #d98d96, Haut S #f3c594.
+- **Süd-Palette:** Rot R #e3261c, Grün G #2e6b22, Gelb Y #e8ad2e, Braun B #8c5530, Schwarz K #1c1716, Creme C #f2e4c2, Rosa P #d98d96, Haut S #f3c594, Blau Bu #3d6597.
 - **Stufen:** Jede Rolle hat eine dunkle Stufe `d` (32 % zu #4a2f52 gemischt) und eine helle `l` (30 % zu #fff6e0). Ausnahme ist der Hautschatten `Sd` #dc9670: er bleibt warm und wird nicht ins Violette gemischt.
 - **Feste Rollen an der Gärtnerin:**
 
@@ -37,6 +37,8 @@ Pixelbild-Tafeln gibt es nur noch übergangsweise.
 | G | Hose |
 | Gl | Aufschlag |
 | Gd | fernes Hosenbein |
+| Bu | Arbeitskleidung (Latzhose, Träger, Latz), Gießkannen, Eimer, Wasser, blaue Blüten, Himmelsakzente |
+| Bud / Bul | ferne Seite der Latzhose, Wasserschatten / Hosenaufschlag, Lichter auf Wasser |
 | P | Wangen |
 | K | Augen, Brille, Mund |
 | Cd | Metall |
@@ -82,6 +84,20 @@ Pixelbild-Tafeln gibt es nur noch übergangsweise.
 
   Vorbild ist die untere Reihe von `entwuerfe/gaertnerin-extern-1.jpg`.
 - Der Wechsel richtet sich nach der Figurenhöhe in Bildschirmpixeln, also nach Zoom und Gerät. Die kleine Stufe fehlt noch (Abschnitt 10).
+
+### Detailstufen nach Größe auf dem Schirm (für alle kleinen Dinge)
+
+Gilt für Kleintiere (Insekten, Schnecken), Vögel in der Ferne, Früchte und ferne Blumen. Gemessen wird die Länge des Körpers (bei Pflanzen die größte Ausdehnung) in **Gerätepixeln**, jedes Bild neu aus Kamerahöhe, Zoom, Schirmgröße, Pixelverhältnis (bei Perspektive zusätzlich Abstand).
+
+| Stufe | Körperlänge | Was gezeichnet wird |
+|---|---|---|
+| punkt | unter 5 px | eine flache Scheibe in der Hauptfarbe, nie kleiner als 2,5 px; Falter und Bienen lassen die Breite abwechselnd schrumpfen (Flügelflimmern); Schatten weg |
+| einfach | 5 bis 16 px | Umriss in der Hauptfarbe plus ein Akzent; keine Beine, Fühler, Muster; Schatten einfach |
+| voll | über 16 px | das volle Netz mit Mustern, Beinen, Fühlern |
+
+- **Hauptfarbe aus der Vorlage:** jede Art nennt sie selbst (`punkt: 'R'`, `einfach: { r: 'R', akzent: 'K' }`). So bleibt die Art auch als Punkt am Farbton erkennbar.
+- **Schwellen** sind benannte Konstanten (`PX_PUNKT`, `PX_EINFACH`, `PX_MIN`) mit Hysterese (Faktor 1,15 beim Auf- und Abwechseln), damit die Stufe beim Zoomen nicht flackert.
+- Tiere werden höchstens 1,5-fach übertrieben, sonst nur in Echtgröße. Was zu klein zum Erkennen ist, wird zum Punkt statt vergrößert.
 
 ## 5. Ansichten
 
