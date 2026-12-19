@@ -39,9 +39,11 @@ def lies_seite(H):
             if depth == 0:
                 break
         tab[n] = js_obj(H[s:e])
-    i = H.index('const RUECK = ') + 14; rk = json.loads(H[i:H.index('\n', i)].rstrip(';'))      # Rückansicht b (c1-puppe-teile-hinten.py)
-    for n in ('OFF', 'PIV'): tab[n]['b'] = rk[n]
-    tab['ORD']['b'] = rk['ORD']; tab['CX'] = rk['CX']
+    i = H.index('const RUECK = ') + 14; rk = json.loads(H[i:H.index('\n', i)].rstrip(';'))      # Rückansichten b, qb (c1-puppe-teile-hinten.py)
+    tab['CX'] = {}
+    for v, r in rk.items():
+        for n in ('OFF', 'PIV', 'ORD'): tab[n][v] = r[n]
+        tab['CX'][v] = r['CX']
     return pup, tab
 
 
@@ -184,14 +186,14 @@ def rechnen(R, pup, tab):
     tol = R.get('vereinfachen', 0.5)
     ausgabe = {'saetze': R['saetze'], 'teile': {}}
     for kn, k in R['kleidung'].items():
-        eintrag = {'verdeckt': k.get('verdeckt', []), 'f': [], 'q': [], 's': [], 'b': []}
-        for v in 'fqsb':
+        eintrag = {'verdeckt': k.get('verdeckt', []), 'f': [], 'q': [], 's': [], 'qb': [], 'b': []}
+        for v in ('f', 'q', 's', 'qb', 'b'):
             ums = {n: teil_umriss(p, tab['OFF'][v].get(n, [0, 0]), v) for n, p in pup[v].items()}
             for st in k['stuecke']:
                 for tn in st['teil']:
                     if tn not in ums:
                         continue
-                    fern = v in 'qs' and tn.endswith('R')
+                    fern = v in ('q', 's', 'qb') and tn.endswith('R')
                     f = dict(st['form'])
                     if f.get('ansicht', {}).get(v, {}).get('aus'):      # Stück fehlt in dieser Ansicht (z. B. Latz von hinten)
                         continue
@@ -225,9 +227,9 @@ def palette():
 
 def vorschau(pup, tab, K, ziel, saetze=('latzhose',), mit=True):
     import cairosvg
-    sc = palette(); svg = ["<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2000 1100' width='2000' height='1100'><rect width='2000' height='1100' fill='#f2e4c2'/>"]
-    cx = {'f': 395, 'q': 1267, 's': 2085, 'b': tab['CX']}
-    for vi, v in enumerate('fqsb'):
+    sc = palette(); svg = ["<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2500 1200' width='2500' height='1200'><rect width='2500' height='1200' fill='#f2e4c2'/>"]
+    cx = dict({'f': 395, 'q': 1267, 's': 2085}, **tab['CX'])
+    for vi, v in enumerate(('f', 'q', 's', 'qb', 'b')):
         verd = set(); aktiv = []
         if mit:
             for s in saetze:

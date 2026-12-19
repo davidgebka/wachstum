@@ -14,55 +14,76 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..
 spec = importlib.util.spec_from_file_location('tf', HERE + '/c1-puppe-teile.py'); tf = importlib.util.module_from_spec(spec); spec.loader.exec_module(tf)
 ED = ROOT + 'docs/stil/entwuerfe/'; SEITE = ROOT + 'docs/stil/c1-varianten/varianten.html'
 BILD = '--bild' in sys.argv and sys.argv[sys.argv.index('--bild') + 1]
-# --- Maße ---------------------------------------------------------------------------------------------------------------
-S_BLATT = 0.78          # Blatt -> Rückfigur des Entwurfs (aus Breiten von Füßen, Shorts, Ärmeln, Haar; Abtastung in scan())
-FIG_ENTWURF = (104, 1339)   # Rückfigur im Entwurf: Oberkante Dutt, Unterkante Sandalen (y)
+# --- Ansichten ----------------------------------------------------------------------------------------------------------
+# b: Rückansicht (Entwurf: Figur ganz rechts), qb: dreiviertel hinten (Entwurf: vierte Figur, Blick nach rechts, wir sehen Rücken und ihre linke Seite).
+# s = Maßstab Blatt (nach dem Hochrechnen um up) -> Figur im Entwurf; fig = Oberkante Dutt und Unterkante Sandalen der Figur im Entwurf (y);
+# x0t, x1t = Ausschnitt der Figur im Entwurf; cx = Mitte der Figur in Puppenkoordinaten (f 395, q 1267, s 2085); wf = Weite der Suchfenster;
+# fern = Rollen, die auf der fernen Seite (Teile mit R am Ende) tauschen, ohne Entwurf für die ferne Seite.
+FIG_B = ['bun', 'hairF', 'head', 'torso', 'sleeveL', 'sleeveR', 'armL', 'armR', 'foreL', 'foreR', 'belt', 'shortsL', 'shortsR', 'legL', 'legR', 'footL', 'footR']
+CFG = {
+    'b': dict(dil=4, blatt='gaertnerin-extern-teile-hinten.jpg', up=1, bunfx=(-15, 15), namen=FIG_B, s=0.78, scale={'hairF': 0.86, 'torso': 0.85}, x0t=1960, x1t=2500, fig=(104, 1339), cx=2950, achse='mitte', wf=1.0, fern=None,
+              ord=['propL', 'legL', 'legR', 'footL', 'footR', 'shortsL', 'shortsR', 'armL', 'armR', 'foreL', 'foreR', 'torso', 'sleeveL', 'sleeveR', 'belt', 'head', 'hairF', 'bun']),
+    'qb': dict(dil=2, blatt='gaertnerin-extern-teile-dreiviertel-hinten.png', up=4, bunfx=(-120, 40), bunregel=True, namen=['bun', 'hairF', 'head', 'sleeveL', 'sleeveR', 'torso', 'armL', 'armR', 'foreL', 'foreR', 'belt', 'shortsL', 'shortsR', 'legL', 'legR', 'footL', 'footR'],
+               s=0.42, scale={'hairF': 0.45}, x0t=1500, x1t=1980, fig=(122, 1341), cx=3830, achse='rumpf', wf=1.7, fern={'G': 'Gd', 'Gl': 'G', 'S': 'Sd'},
+               ord=['legR', 'footR', 'shortsR', 'legL', 'footL', 'shortsL', 'armR', 'foreR', 'torso', 'sleeveR', 'belt', 'armL', 'foreL', 'sleeveL', 'head', 'hairF', 'bun', 'propL'])}
+ANS = sys.argv[sys.argv.index('--ansicht') + 1] if '--ansicht' in sys.argv else 'b'
+C = CFG[ANS]; UP = C['up']; S_BLATT = C['s']; FIG_ENTWURF = C['fig']; CXB = C['cx']; X0T = C['x0t']; NAMEN = C['namen']; WF = C['wf']
 FIG_PUPPE = (324, 1187)     # Vorderansicht der Puppe, zusammengesetzt: Oberkante Dutt, Unterkante Sandalen
 K = (FIG_PUPPE[1] - FIG_PUPPE[0]) / (FIG_ENTWURF[1] - FIG_ENTWURF[0])   # Entwurf -> Puppe
 S = S_BLATT * K          # Blatt -> Puppe
 SK = lambda nme: SCALE.get(nme, S_BLATT) * K
-CXB = 2950               # Mitte der Rückfigur in Puppenkoordinaten (f 395, q 1267, s 2085)
-X0T = 1960               # linker Rand des Ausschnitts der Rückfigur im Entwurf
-NAMEN = ['bun', 'hairF', 'head', 'torso', 'sleeveL', 'sleeveR', 'armL', 'armR', 'foreL', 'foreR', 'belt', 'shortsL', 'shortsR', 'legL', 'legR', 'footL', 'footR']
 # armL/R = Oberarm (Gelenk shL/R), foreL/R = Unterarm mit Hand (Gelenk elL/R), legL/R = Unterschenkel (knL/R), footL/R = Sandale
 # --- Blatt zerlegen (zusammenhängende Teile) --------------------------------------------------------------------------
-sh = np.asarray(Image.open(ED + 'gaertnerin-extern-teile-hinten.jpg').convert('RGB')).astype(float)
-bg = np.linalg.norm(sh - 255, axis=2) < 40
-m = ndimage.binary_closing(ndimage.binary_opening(~bg, iterations=1), iterations=3)
-cc, n = ndimage.label(ndimage.binary_dilation(m, iterations=4))
-boxes = [(sl[1].start, sl[0].start, sl[1].stop, sl[0].stop, i + 1) for i, sl in enumerate(ndimage.find_objects(cc)) if (cc[sl] == i + 1).sum() >= 400]
+# Teile werden auf dem Blatt in Originalgröße gefunden; bei up > 1 wird das Blatt danach um up hochgerechnet (Lanczos) und die Teile
+# werden auf dem großen Bild beschnitten und in Farbrollen gebracht (glattere Kanten bei kleinen Blättern).
+im0 = Image.open(ED + C['blatt'])
+if im0.mode == 'RGBA': w0 = Image.new('RGB', im0.size, 'white'); w0.paste(im0, mask=im0.split()[3]); im0 = w0
+sh0 = np.asarray(im0.convert('RGB')).astype(float)
+bg0 = np.linalg.norm(sh0 - 255, axis=2) < 40
+m = ndimage.binary_closing(ndimage.binary_opening(~bg0, iterations=1), iterations=3)
+cc0, n = ndimage.label(ndimage.binary_dilation(m, iterations=C['dil']))
+boxes = [(sl[1].start, sl[0].start, sl[1].stop, sl[0].stop, i + 1) for i, sl in enumerate(ndimage.find_objects(cc0)) if (cc0[sl] == i + 1).sum() >= 400 / UP / UP]
 assert len(boxes) == 17, len(boxes)
 boxes.sort(key=lambda b: (b[1], b[0]))       # von oben nach unten, bei gleicher Höhe links vor rechts
-P = dict(zip(NAMEN, boxes))
+P0 = dict(zip(NAMEN, boxes))
+if UP > 1:
+    sh = np.asarray(im0.convert('RGB').resize((im0.width * UP, im0.height * UP), Image.LANCZOS)); sh = sh.astype(np.float32)
+    bg = (255 - sh).max(2) < 24; cc = np.kron(cc0, np.ones((UP, UP), cc0.dtype)); del sh0
+    P = {k: (b[0] * UP, b[1] * UP, b[2] * UP, b[3] * UP, b[4]) for k, b in P0.items()}
+else: sh, bg, cc, P = sh0, bg0, cc0, P0
 FAM = {'S': 'S', 'Sd': 'S', 'P': 'S', 'Cd': 'S', 'C': 'S', 'B': 'B', 'Bd': 'Bd', 'Bl': 'B', 'G': 'G', 'Gl': 'G', 'Gd': 'G', 'R': 'R', 'Y': 'Y', 'K': 'K'}
 FAMS = ['S', 'B', 'Bd', 'G', 'R', 'Y', 'K']
-SCALE = {'hairF': 0.86, 'torso': 0.85}   # Teile, deren Maßstab vom Rest des Blatts abweicht (Haar und Rumpf sind im Entwurf größer)
+SCALE = C['scale']   # Teile, deren Maßstab vom Rest des Blatts abweicht (bei b: Haar und Rumpf sind im Entwurf größer als im Blatt)
 SY = {}      # senkrechte Streckung einzelner Teile (die Unterschenkel des Blatts sind kürzer als im Entwurf)
+def quantc(A):      # tf.quant blockweise (große Ausschnitte)
+    return np.concatenate([tf.quant(A[i:i + 48].astype(float)) for i in range(0, A.shape[0], 48)], 0)
 def fam_plane(L, f): return np.isin(L, [i for i, r in enumerate(tf.ROLES) if FAM.get(r) == f])
 def prufe_farben():       # Namen nach Lage; Farbe gegenprüfen
     erwartet = {'bun': 'B', 'hairF': 'B', 'head': 'S', 'torso': 'R', 'sleeveL': 'R', 'sleeveR': 'R', 'armL': 'S', 'armR': 'S', 'foreL': 'S', 'foreR': 'S', 'belt': 'B', 'shortsL': 'G', 'shortsR': 'G', 'legL': 'S', 'legR': 'S'}
     for nme, f in erwartet.items():
-        x0, y0, x1, y1, lb = P[nme]; mk = (cc[y0:y1, x0:x1] == lb) & ~bg[y0:y1, x0:x1]; L = tf.quant(sh[y0:y1, x0:x1])
+        x0, y0, x1, y1, lb = P[nme]; mk = (cc[y0:y1, x0:x1] == lb) & ~bg[y0:y1, x0:x1]; L = quantc(sh[y0:y1, x0:x1])
         anteile = {g: (fam_plane(L, g) & mk).sum() for g in FAMS}
         assert max(anteile, key=anteile.get) == f or (nme in ('torso', 'sleeveL', 'sleeveR') and anteile['R'] + anteile['Y'] > anteile['S']), (nme, anteile)
     assert P['legL'][0] < P['legR'][0] and P['footL'][0] < P['footR'][0] and P['shortsL'][0] < P['shortsR'][0] and P['armL'][0] < P['armR'][0]
 prufe_farben()
 # --- Rückfigur im Entwurf auf Farbrollen bringen --------------------------------------------------------------------
-tu = np.asarray(Image.open(ED + 'gaertnerin-extern-hinten.jpg').convert('RGB')).astype(float)[:, X0T:2500]
+tu = np.asarray(Image.open(ED + 'gaertnerin-extern-hinten.jpg').convert('RGB')).astype(float)[:, X0T:C['x1t']]
 TL = tf.quant(tu); TP = {f: fam_plane(TL, f).astype(float) for f in FAMS}; TBG = (TL == tf.BG).astype(float)
 TW = TL.shape[1]
+_LC = {}
 def blatt_teil(nme, s, sy=None):
     s = SCALE.get(nme, s)
     """Maske und Farbfamilien-Ebenen eines Blattteils, auf Maßstab s gebracht."""
-    x0, y0, x1, y1, lb = P[nme]; mk = ndimage.binary_fill_holes((cc[y0:y1, x0:x1] == lb) & ~bg[y0:y1, x0:x1])
-    L = np.where(mk, tf.quant(sh[y0:y1, x0:x1]), tf.BG); h, w = mk.shape; sy = SY.get(nme, 1.0) if sy is None else sy; sz = (max(1, round(w * s)), max(1, round(h * s * sy)))
+    if nme not in _LC:
+        x0, y0, x1, y1, lb = P[nme]; mk = ndimage.binary_fill_holes((cc[y0:y1, x0:x1] == lb) & ~bg[y0:y1, x0:x1]); _LC[nme] = (mk, np.where(mk, quantc(sh[y0:y1, x0:x1]), tf.BG))
+    mk, L = _LC[nme]; h, w = mk.shape; sy = SY.get(nme, 1.0) if sy is None else sy; sz = (max(1, round(w * s)), max(1, round(h * s * sy)))
     rs = lambda b: np.asarray(Image.fromarray(b.astype(np.uint8) * 255).resize(sz, Image.BILINEAR)).astype(float) / 255
     return {f: rs(fam_plane(L, f)) for f in FAMS}, rs(mk)
 def korr(a, b): return fftconvolve(b, a[::-1, ::-1], mode='valid')
-def suche(nme, s, fx=None, fy=None):
+def suche(nme, s, fx=None, fy=None, TPx=None):
     """Beste Verschiebung (links oben) im Entwurf: Treffer der Farbfamilie minus Fläche auf Hintergrund. fx, fy: erlaubte Bereiche (min, max) von links oben."""
     pl, mm = blatt_teil(nme, s); h, w = mm.shape
-    sc = sum(korr(pl[f], TP[f]) for f in FAMS) - 1.5 * korr(mm, TBG)
+    sc = sum(korr(pl[f], (TPx or TP)[f]) for f in FAMS) - 1.5 * korr(mm, TBG)
     X = np.arange(sc.shape[1])[None, :]; Y = np.arange(sc.shape[0])[:, None]
     if fx: sc = np.where((X >= fx[0]) & (X <= fx[1]), sc, -1e9)
     if fy: sc = np.where((Y >= fy[0]) & (Y <= fy[1]), sc, -1e9)
@@ -76,23 +97,27 @@ def registrieren(s=S_BLATT):
         A[nme] = suche(nme, s, fx, fy)
     for nme in ['hairF', 'shortsL', 'shortsR', 'sleeveL', 'sleeveR', 'footL', 'footR']: sp(nme)
     hx, hy = A['hairF'][0], A['hairF'][1]; wb = blatt_teil('bun', s)[1].shape[1]; ax0 = hx + A['hairF'][2] / 2
-    A['bun'] = suche('bun', s, (ax0 - wb / 2 - 15, ax0 - wb / 2 + 15), (hy - 100, hy - 20))
+    TPx = None
+    if C.get('bunregel'):       # Dutt = braune Fläche, die das Haar nicht deckt (sein Rand liegt auf dem Haar, ohne Lippe im Blatt)
+        hm = np.zeros(TBG.shape, bool); hmk = blatt_teil('hairF', s)[1] > 0.5; hm[hy:hy + hmk.shape[0], hx:hx + hmk.shape[1]] = hmk
+        hm = ndimage.binary_dilation(hm, iterations=3); TPx = dict(TP); TPx['B'] = TP['B'] * ~hm; TPx['Bd'] = TP['Bd'] * ~hm
+    A['bun'] = suche('bun', s, (ax0 - wb / 2 + C['bunfx'][0], ax0 - wb / 2 + C['bunfx'][1]), (hy - 100, hy - 20), TPx)
     # Rumpf nahe der Mittelachse (Haar), Kopf an das Haar, Beine unter die Shorts, Arme unter die Ärmel
-    ax = A['hairF'][0] + A['hairF'][2] / 2
-    A['torso'] = suche('torso', s, (ax - blatt_teil('torso', s)[1].shape[1] / 2 - 20, ax - blatt_teil('torso', s)[1].shape[1] / 2 + 20), (A['hairF'][1] + 150, A['hairF'][1] + 330))
-    pl, mm = blatt_teil('head', s); A['head'] = suche('head', s, (ax - mm.shape[1] / 2 - 25, ax - mm.shape[1] / 2 + 25), (A['hairF'][1] - 20, A['hairF'][1] + 70))
-    wbe = blatt_teil('belt', s)[1].shape[1]; A['belt'] = suche('belt', s, (ax - wbe / 2 - 45, ax - wbe / 2 + 45), (A['torso'][1] + A['torso'][3] - 60, A['torso'][1] + A['torso'][3] + 30))
+    ax = A['hairF'][0] + A['hairF'][2] / 2; wt = blatt_teil('torso', s)[1].shape[1]; tx0 = ax if ANS == 'b' else TW / 2      # Mittelachse für den Rumpf: Haar (b) oder Ausschnittsmitte (qb)
+    A['torso'] = suche('torso', s, (tx0 - wt / 2 - 20 * WF, tx0 - wt / 2 + 20 * WF), (A['hairF'][1] + 150, A['hairF'][1] + 330))
+    pl, mm = blatt_teil('head', s); A['head'] = suche('head', s, (ax - mm.shape[1] / 2 - 25 * WF, ax - mm.shape[1] / 2 + 25 * WF), (A['hairF'][1] - 20 * WF, A['hairF'][1] + 70 * WF))
+    wbe = blatt_teil('belt', s)[1].shape[1]; A['belt'] = suche('belt', s, (ax - wbe / 2 - 45 * WF, ax - wbe / 2 + 45 * WF), (A['torso'][1] + A['torso'][3] - 60, A['torso'][1] + A['torso'][3] + 30))
     for sd in 'LR':      # Shorts nach oben bis unter den Gürtel strecken (die runden Oberkanten des Blatts liegen sonst frei)
         so = A['shorts' + sd]; top = A['belt'][1] + 0.3 * A['belt'][3]; w0 = blatt_teil('shorts' + sd, s, 1.0)[1].shape
         SY['shorts' + sd] = (so[1] + so[3] - top) / w0[0]; A['shorts' + sd] = suche('shorts' + sd, s, (so[0] - 20, so[0] + 20), (int(top), int(top)))
     for sd in 'LR':
         sl = A['sleeve' + sd]; scx = sl[0] + sl[2] / 2; w = blatt_teil('arm' + sd, s)[1].shape[1]
-        A['arm' + sd] = suche('arm' + sd, s, (scx - w / 2 - 45, scx + w / 2 + 45), (sl[1] - 10, sl[1] + 70))
+        A['arm' + sd] = suche('arm' + sd, s, (scx - w / 2 - 45 * WF, scx + w / 2 + 45 * WF), (sl[1] - 10, sl[1] + 70))
         a = A['arm' + sd]; bcx = a[0] + a[2] / 2; w2 = blatt_teil('fore' + sd, s)[1].shape[1]
-        A['fore' + sd] = suche('fore' + sd, s, (bcx - w2 / 2 - 60, bcx - w2 / 2 + 60), (a[1] + a[3] - 110, a[1] + a[3] - 5))
+        A['fore' + sd] = suche('fore' + sd, s, (bcx - w2 / 2 - 60 * WF, bcx - w2 / 2 + 60 * WF), (a[1] + a[3] - 110, a[1] + a[3] - 5))
         so = A['shorts' + sd]; fo = A['foot' + sd]; lcx = so[0] + so[2] / 2; top = so[1] + so[3] - 45; bot = fo[1] + 0.25 * fo[3]
         SY['leg' + sd] = (bot - top) / (blatt_teil('leg' + sd, s, 1.0)[1].shape[0])       # Bein von unter den Shorts bis in die Sandale strecken
-        w3 = blatt_teil('leg' + sd, s)[1].shape[1]; A['leg' + sd] = suche('leg' + sd, s, (lcx - w3 / 2 - 35, lcx - w3 / 2 + 35), (int(top), int(top)))
+        w3 = blatt_teil('leg' + sd, s)[1].shape[1]; A['leg' + sd] = suche('leg' + sd, s, (lcx - w3 / 2 - 35 * WF, lcx - w3 / 2 + 35 * WF), (int(top), int(top)))
     return A
 def zusammen(A, s=S_BLATT):
     """Masken der Teile an ihren Plätzen im Entwurf (Ausschnittskoordinaten)."""
@@ -100,19 +125,20 @@ def zusammen(A, s=S_BLATT):
 # --- Ausgabe in Puppenkoordinaten ---------------------------------------------------------------------------------------
 def vektorisieren():
     PUPB = {}; sc0 = {}
+    tausch = C['fern']
     for nme, (x0, y0, x1, y1, lb) in P.items():
         mk = ndimage.binary_fill_holes((cc[y0:y1, x0:x1] == lb) & ~bg[y0:y1, x0:x1])
         w, h = max(1, round((x1 - x0) * SK(nme))), max(1, round((y1 - y0) * SK(nme) * SY.get(nme, 1.0)))
         Ac = np.asarray(Image.fromarray(sh[y0:y1, x0:x1].astype(np.uint8)).resize((w, h), Image.LANCZOS)).astype(float)
         mc = np.asarray(Image.fromarray(mk.astype(np.uint8) * 255).resize((w, h), Image.BILINEAR)) > 127
-        X, Y = int(round(x0 * SK(nme))), int(round(y0 * SK(nme))); PUPB[nme] = tf.vec_kern(Ac, mc, X, Y, True); sc0[nme] = (X, Y, w, h, mc)
+        X, Y = int(round(x0 * SK(nme))), int(round(y0 * SK(nme))); PUPB[nme] = tf.vec_kern(Ac, mc, X, Y, True, tausch if nme.endswith('R') else None); sc0[nme] = (X, Y, w, h, mc)
     return PUPB, sc0
 def main():
     s = S_BLATT; A = registrieren(s); Z = zusammen(A, s)
     # Ziel (links oben des Teils) in Puppenkoordinaten
-    cxT = np.mean([A['hairF'][0] + A['hairF'][2] / 2, A['torso'][0] + A['torso'][2] / 2])     # Achse der Rückfigur (Ausschnitt)
+    cxT = np.mean([A['hairF'][0] + A['hairF'][2] / 2, A['torso'][0] + A['torso'][2] / 2]) if ANS == 'b' else A['torso'][0] + A['torso'][2] / 2     # Achse der Rückfigur (Ausschnitt)
     yT0 = FIG_ENTWURF[0]
-    zx = lambda x: (x - cxT) * K + CXB; zy = lambda y: (y + 60 - yT0) * K + FIG_PUPPE[0]
+    zx = lambda x: (x - cxT) * K + CXB; zy = lambda y: (y - yT0) * K + FIG_PUPPE[0]
     PUPB, sc0 = vektorisieren()
     OFF = {}; BOX = {}
     for nme, a in A.items():
@@ -132,7 +158,7 @@ def main():
         yk = (ob('leg' + sd) + un('shorts' + sd)) / 2; PIV['kn' + sd] = [(zeile_x('shorts' + sd, yk) + zeile_x('leg' + sd, yk)) / 2, yk]
         ya = (ob('foot' + sd) + un('leg' + sd)) / 2; PIV['an' + sd] = [(zeile_x('leg' + sd, ya) + zeile_x('foot' + sd, ya)) / 2, ya]
     PIV = {k: [int(round(v[0])), int(round(v[1]))] for k, v in PIV.items()}
-    ORD = ['propL', 'legL', 'legR', 'footL', 'footR', 'shortsL', 'shortsR', 'armL', 'armR', 'foreL', 'foreR', 'torso', 'sleeveL', 'sleeveR', 'belt', 'head', 'hairF', 'bun']
+    ORD = C['ord']
     print('Maßstab Blatt->Puppe %.4f (Haar %.4f, Rumpf %.4f), Beine senkrecht x%.2f, Shorts x%.2f' % (S, SK('hairF'), SK('torso'), SY['legL'], SY['shortsL']))
     sil = np.zeros(TBG.shape, bool)       # Gesamtumriss der zusammengesetzten Teile gegen Umriss der Rückfigur
     for nme, (x, y, mk) in Z.items(): sil[y:y + mk.shape[0], x:x + mk.shape[1]] |= mk
@@ -153,10 +179,14 @@ def main():
         ov = ov.resize((ov.width * 2, ov.height * 2), Image.NEAREST); wd = Image.new('RGB', (ov.width * 2 + asm.width + mix.width, ov.height), 'white')
         band = Image.new('RGB', (asm.width * 3, asm.height), 'white'); band.paste(Image.fromarray(tu.astype(np.uint8)), (0, 0)); band.paste(asm, (asm.width, 0)); band.paste(mix, (asm.width * 2, 0)); band.save(BILD, quality=90)
     if '--trocken' in sys.argv: return
-    H = open(SEITE).read(); i = H.index('const PUP = '); j = H.index('\n', i); PUP = json.loads(H[i + 12:j].rstrip(';')); PUP['b'] = PUPB
+    H = open(SEITE).read(); i = H.index('const PUP = '); j = H.index('\n', i); PUP = json.loads(H[i + 12:j].rstrip(';')); PUP[ANS] = PUPB
     H = H[:i] + 'const PUP = ' + json.dumps(PUP, ensure_ascii=False, separators=(',', ':')) + ';' + H[j:]
-    blk = '// RUECK anfang\nconst RUECK = ' + json.dumps({'OFF': OFF, 'PIV': PIV, 'ORD': ORD, 'CX': CXB}, separators=(',', ':')) + ';\n// RUECK ende'
+    alt = {}
+    if '// RUECK anfang' in H: k0 = H.index('const RUECK = ') + 14; alt = json.loads(H[k0:H.index('\n', k0)].rstrip(';'))
+    if 'OFF' in alt: alt = {'b': alt}      # älteres Format (nur b)
+    alt[ANS] = {'OFF': OFF, 'PIV': PIV, 'ORD': ORD, 'CX': CXB}
+    blk = '// RUECK anfang\nconst RUECK = ' + json.dumps(alt, separators=(',', ':')) + ';\n// RUECK ende'
     if '// RUECK anfang' in H: a0 = H.index('// RUECK anfang'); a1 = H.index('// RUECK ende') + len('// RUECK ende'); H = H[:a0] + blk + H[a1:]
     else: k = H.index('const PUPPET = (() => {'); H = H[:k] + blk + '\n' + H[k:]
-    open(SEITE, 'w').write(H); print('geschrieben, PUP.b', sum(len(p[4]) for p in PUPB.values()), 'Bytes')
+    open(SEITE, 'w').write(H); print('geschrieben, PUP.' + ANS, sum(len(p[4]) for p in PUPB.values()), 'Bytes')
 if __name__ == "__main__": main()

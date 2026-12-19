@@ -30,12 +30,16 @@ def quant(A):
 def vec(x0, y0, x1, y1, lb, fill):
     mk = ~bg[y0:y1, x0:x1] & (cc[y0:y1, x0:x1] == lb)
     return vec_kern(a[y0:y1, x0:x1], mk, x0, y0, fill)
-def vec_kern(Ac, mk, x0, y0, fill):
+def vec_kern(Ac, mk, x0, y0, fill, tausch=None):
     """Ein Teil (RGB-Ausschnitt Ac, Maske mk, links oben bei x0, y0) auf Farbrollen bringen und mit vtracer vektorisieren."""
     y1, x1 = y0 + mk.shape[0], x0 + mk.shape[1]; mk = ndimage.binary_closing(mk, iterations=2)
     if fill: mk = ndimage.binary_fill_holes(mk)
     p = 6; A = np.pad(Ac, ((p, p), (p, p), (0, 0)), constant_values=255); mk = np.pad(mk, p)
     lab = quant(A)
+    if tausch:      # Rollen tauschen (ferne Seite: G -> Gd, S -> Sd), gleichzeitig
+        lut = np.arange(len(ROLES), dtype=np.uint8)
+        for r0, r1 in tausch.items(): lut[ROLES.index(r0)] = ROLES.index(r1)
+        lab = lut[lab]
     lab[~mk] = BG; lab[mk & (lab == BG)] = ROLES.index('C')
     lab = np.asarray(Image.fromarray(lab, 'L').filter(ImageFilter.ModeFilter(5))).copy(); lab[~mk] = BG
     for k in range(len(ROLES)):

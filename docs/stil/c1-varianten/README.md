@@ -128,7 +128,7 @@ Bilder: `blatt-gaertnerin-22.jpg` (oben Entwurf, unten SVG groß und in 110 und 
 
   Zwischendurch blinzelt sie.
 - **Gesichter:** werden auf den Kopf gemalt (`FACE`, mit source-atop), es gibt keine eigenen Teile dafür.
-- **Noch nicht drin:** dreiviertel hinten (`qb`, es wird die Seitenansicht genommen), die kleine Detailstufe und Knien. Die Rückansicht `b` ist drin (siehe Abschnitt 24, „Rückansicht“). Der Schatten nimmt die Kameraansicht.
+- **Noch nicht drin:** die kleine Detailstufe und Knien. Die Rückansichten `b` und `qb` sind drin (siehe Abschnitt 24). Der Schatten nimmt die Kameraansicht.
 
 Bilder:
 - `blatt-puppe-23.jpg`: Posenblatt. Zeilen sind Kamerawinkel (Seite, dreiviertel, vorn), Spalten die Zeitpunkte im Ablauf.
@@ -176,7 +176,20 @@ Teileblatt `../entwuerfe/gaertnerin-extern-teile-hinten.jpg` (17 Teile), Zusamme
 - **Haltungen:** `MVPICK` wählt `b` in 23 und 24 (auch Schattenpuppe). Beim Laufen drehen die Beine nicht (wie f, nur Heben), der Armschwung ist gespiegelt. Gießen: Arm und Kanne gehen nach außen (links im Bild), die Kanne ist gespiegelt und liegt hinter dem Körper. Graben: Beine gerade, Körper abgesenkt, Schaufel an der Hand nach außen. Stirnwischen und Gesichter gibt es in `b` nicht (sie wendet sich dann zur Kamera, also `f`).
 - **Kleidung:** `kleidung.json` kennt `b`: Latzhose mit gekreuzten Trägern und Rückenteil ohne Latz, Naht und Knöpfe (`aus`), Strohhut wie vorn. `lage` lässt sich je Ansicht überschreiben.
 - **Bilder:** `blatt-puppe-hinten.jpg` (oben Entwurf und Puppe; Zeilen 23, 24, 24 mit Latzhose, dann zwei Kamerawinkel am Rand von `b`), `v24-hinten.jpg`, `v24-hinten-latzhose.jpg`. Erzeugt mit `node stil/c1-puppe-hinten-bilder.js` (aus `tests/`).
-- **Schwach:** Der Gürtel hat im Blatt eine Tasche, im Entwurf nicht. Gestreckte Beine und Shorts weichen von den Proportionen von f ab (Hüfte höher, beim Drehen ein Sprung). Fugen zwischen Ärmel und Rumpf sichtbar. Gießen und Graben von hinten ist erfunden (Arm nach außen statt nach vorn). Die Armfarbe dunkelt bei gedrehten Gelenken (Normalen drehen mit, in f/q/s schon so). `qb` fällt auf die Seitenansicht zurück.
+- **Schwach:** Der Gürtel hat im Blatt eine Tasche, im Entwurf nicht. Gestreckte Beine und Shorts weichen von den Proportionen von f ab (Hüfte höher, beim Drehen ein Sprung). Fugen zwischen Ärmel und Rumpf sichtbar. Gießen und Graben von hinten ist erfunden (Arm nach außen statt nach vorn). Die Armfarbe dunkelt bei gedrehten Gelenken (Normalen drehen mit, in f/q/s schon so). `qb` siehe unten.
+
+### Dreiviertel hinten (qb)
+
+Teileblatt `../entwuerfe/gaertnerin-extern-teile-dreiviertel-hinten.png` (864×1152, 17 Teile wie bei b), Zusammensetzen nach der vierten Figur des Entwurfs `gaertnerin-extern-hinten.jpg`. Dasselbe Skript: `python3 tests/stil/c1-puppe-teile-hinten.py --ansicht qb --bild x.jpg` (ohne `--ansicht` ist es b; die Ansichten stehen als `CFG` oben im Skript).
+- **Hochrechnen:** Das kleine Blatt wird 4-fach mit Lanczos vergrößert; Teile werden auf dem Blatt in Originalgröße gefunden (Zusammenhänge, 17 geprüft), dann auf dem großen Bild beschnitten und in Farbrollen gebracht.
+- **Maßstab:** Blatt 0,42 der Figur im Entwurf (Abtastung über Füße, Shorts, Ärmel, Haar wie bei b), Figur 1219 px hoch, also 0,708 zur Puppe. Haar 0,45. Unterschenkel um 1,62, Shorts um 1,08 gestreckt.
+- **Ferne Seite per Regel:** Teile mit R am Ende bekommen beim Vektorisieren Rollen getauscht (`G`→`Gd`, `Gl`→`G`, `S`→`Sd`), also dunkle ferne Shorts, wie in q und s. Das kleine rote Ärmelstück am Rand des Rumpfs bleibt, der ferne Ärmel (`sleeveR`) liegt darüber.
+- **Dutt per Regel:** Im Blatt hat der Dutt keine dunkle Lippe, also wird die braune Fläche gesucht, die das schon gesetzte Haar nicht deckt.
+- **Güte:** Umriss IoU 0,93, mittlerer Randabstand 4,0 px im Entwurf (2,8 px in der Puppe), Median 2,0 (`abgleich-puppe-dreiviertel-hinten.jpg`).
+- **Reihenfolge:** ferne Beine, ferne Shorts, fernes Bein und ferner Arm, Rumpf, ferner Ärmel, Gürtel, nahe Arme, nahe Ärmel, Kopf, Haar, Dutt, Requisit (vorn, wie in q).
+- **Auswahl:** `MVPICK` mit qb: f bis 22°, q bis 68°, s bis 112°, qb bis 158°, dann b (Seite also nur noch 44° statt 58°, jede Ansicht rund 45°). Für Sprites ohne qb (Variante 22) gilt die alte Grenze. Gehen, Gießen und Graben laufen wie in q (sie blickt nach rechts, nichts wird gespiegelt), nur ohne Gesicht.
+- **Kleidung:** `kleidung.json` hat `qb` (Träger gekreuzt, Rückenteil, Hut wie q). Bilder: `blatt-puppe-hinten.jpg`, unterste drei Zeilen (23, 24, 24 mit Latzhose).
+- **Schwach:** Das Gießen zeigt die Kanne vor dem Körper der abgewandten Figur, der Arm greift hinter dem Rücken durch. Die Fugen an Ärmel und Rumpf sieht man. Die Schwenkung zwischen s, qb und b ist ein Sprung (Papiertheater); Haar und Dutt sitzen von qb zu b nicht auf derselben Stelle.
 
 ## Kleidung aus Regeln (zu 24)
 

@@ -111,12 +111,12 @@ Gilt für Kleintiere (Insekten, Schnecken), Vögel in der Ferne, Früchte und fe
   | unter 126° | s |
   | darüber | b |
 
-  Mit `qb` würde die Seite bis 112° reichen, `qb` bis 158°. Bei negativem a wird gespiegelt.
+  Mit `qb` (Gärtnerin): s bis 112°, qb bis 158°, dann b. Bei negativem a wird gespiegelt.
 - Die Schattenkopie soll die Ansicht von der Sonne aus nehmen. Variante 22 tut das, Variante 23 nimmt noch die Kameraansicht.
 
 ### Anzahl der Ansichten je Art
 
-Heute hat die Gärtnerin drei gezeichnete Ansichten (f, q, s). Durch Spiegeln werden daraus fünf Richtungen auf der Vorderseite; hinten `b` hat die Gärtnerin seit der Rückansicht ebenfalls, nur `qb` (dreiviertel hinten) wird noch durch die Seitenansicht ersetzt.
+Heute hat die Gärtnerin drei gezeichnete Ansichten (f, q, s). Durch Spiegeln werden daraus fünf Richtungen auf der Vorderseite; `b` und `qb` hat die Gärtnerin ebenfalls (Auswahl mit `qb`: Seite bis 112°, `qb` bis 158°, dann `b`).
 
 Ziel ist eine Ansicht alle 45°. Feiner lohnt nicht: Der Sprung zwischen gezeichneten Ansichten passt zum Papiertheater. Er lässt sich mit einem kurzen Umklappen weicher machen (Breite für 0,1 s auf null und zurück, wie eine Pappfigur, die man dreht).
 
@@ -232,7 +232,7 @@ Automatisch, für jedes neue Teil und jede Bewegung:
 ## 10. Offen
 
 
-- **Teileblatt dreiviertel hinten (`qb`):** fehlt. Die Rückansicht `b` ist da (README von C1, Abschnitt 24, „Rückansicht“); `qb` fällt noch auf die Seitenansicht zurück. Ein Prompt dafür ist Blatt B der Vorlage oben.
+- **Hinten:** `b` und `qb` sind für die Gärtnerin da (README von C1, Abschnitt 24). Für neue Figuren ist das Teileblatt hinten (Blatt B der Vorlage oben, mit `qb` und `b`) noch zu zeichnen.
 - **Kleine Detailstufe:** fehlt für die Puppe (Abschnitt 4).
 - **Knien und Pflanzen:** noch nicht gebaut. Die Vorlage ist im Posenblatt.
 - **Schatten:** Die Schattenkopie der Puppe nimmt noch die Kameraansicht statt der Sonnenansicht. Abhilfe wäre eine zweite Leinwand.
