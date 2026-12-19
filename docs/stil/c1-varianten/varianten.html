@@ -46,7 +46,7 @@ if (!__T.includes('nofix')) { const ch = THREE.ShaderChunk, k = 'shadowmap_pars_
 {
 const Q = new URLSearchParams(location.search);
 let SUNH = +HQ.get('s') || +Q.get('sun') || 9;
-let VI = Math.max(1, Math.min(17, +HQ.get('v') || +Q.get('v') || 1)) - 1, ROT = !Q.has('still');
+let VI = Math.max(1, Math.min(20, +HQ.get('v') || +Q.get('v') || 1)) - 1, ROT = !Q.has('still');
 if (Q.has('still')) document.body.classList.add('still');
 const R = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, alpha: true });
 R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.shadowMap.enabled = true;
@@ -438,6 +438,133 @@ oflyer(0.9, 0.7, 0.4, () => { put('ink', ttube([[-0.03, 0, 0], [0.03, 0, 0]], 0.
   put('ink', T(sph(0.016, 8, 6), 0.405, 0.32, 0)); [-1, 1].forEach((s) => { put('ink', T(sph(0.01, 6, 4), 0.29, 0.365, s * 0.035)); put('wall', T(sph(0.03, 8, 6), 0.27, 0.31, s * 0.045, 0, 0, 0, [1, 0.8, 0.6]));
     put('apple', T(new THREE.ConeGeometry(0.032, 0.085, 10), 0.22, 0.43, s * 0.04, s * 0.2, 0, 0)); put('ink', T(new THREE.ConeGeometry(0.014, 0.03, 8), 0.22, 0.47, s * 0.046, s * 0.2, 0, 0)); });
   put('apple', T(lathe([[0, 0], [0.04, 0.03], [0.065, 0.12], [0.055, 0.22], [0, 0.28]], 14), -0.18, 0.26, 0, 0, 0, 1.9)); put('wall', T(sph(0.04, 10, 8), -0.43, 0.175, 0, 0, 0, 1.9, [1, 1.4, 1])); flushTo(g); }
+// ---------- Varianten 18–20: Sprites wie im Papiertheater, Abstraktion a (abstrakt), b (mittel), c (detailreich) ----------
+// Gärtner, Tiere und Pflanzen sind ausgeschnittene Bildtafeln (SVG, zur Laufzeit gerastert), die sich zur Kamera drehen und
+// je nach Laufrichtung spiegeln. Eine unsichtbare Kopie dreht sich zur Sonne und wirft den Schatten in der Silhouette.
+// Normalen zeigen nach oben: die Tafeln bekommen dasselbe Licht wie der Boden. Im Spiel würde jede Fläche statt einer Farbe
+// ihre Rolle tragen und der Shader die Farbe aus der aktuellen Palette einsetzen (Jahreszeit, Tageszeit, Wetter, Region).
+const SPRG = { a: new THREE.Group(), b: new THREE.Group(), c: new THREE.Group() }; Object.values(SPRG).forEach((g) => { g.visible = false; scene.add(g); });
+const SPRS = [], SPRP = [], SPRF = [];
+const SC = { R: '#e3261c', G: '#2e6b22', Y: '#e8ad2e', B: '#8c5530', K: '#1c1716', C: '#f2e4c2', P: '#d98d96' };
+const cmix = (a, b, t) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), t).getHexString();
+Object.keys(SC).forEach((k) => { SC[k + 'd'] = cmix(SC[k], '#4a2f52', 0.32); SC[k + 'l'] = cmix(SC[k], '#fff6e0', 0.3); });
+const dots = (x0, y, n, dx, r, c) => [...Array(n)].map((_, i) => `<circle fill='{${c}}' cx='${x0 + i * dx}' cy='${y}' r='${r}'/>`).join('');
+const zig = (pts) => 'M' + pts.map((p) => p.join(' ')).join(' L') + 'Z';
+const spikes = (cx, cy, rx, ry, a0, a1, n, len, jit) => { const o = []; for (let i = 0; i <= n; i++) { const a = a0 + (a1 - a0) * i / n, r = i % 2 ? 1 + len : 1; const j = jit ? (i * 37 % 7) / 7 * jit : 0;
+  o.push([(cx + Math.cos(a) * rx * (r + j)).toFixed(1), (cy - Math.sin(a) * ry * (r + j)).toFixed(1)]); } return o; };
+// Jede Zeichnung: Größe der Tafel (Welt), viewBox, Teile mit Stufen, in denen sie erscheinen ('a', 'bc', 'c' …). F = Papierlagen-Schatten.
+const ART = {
+  fox: { s: [0.8, 0.514], vb: [140, 90], p: [
+    ['a', `<path fill='{R}' d='M48 50 C30 40 8 44 4 64 C14 58 26 60 34 66 C40 60 46 56 48 50Z'/><path fill='{C}' d='M4 64 C8 57 14 56 19 58 C12 59 8 61 4 64Z'/><ellipse fill='{R}' cx='72' cy='52' rx='30' ry='13'/>
+      <path fill='{R}' d='M96 40 L112 24 L116 38 L136 50 L104 58Z'/><path fill='{C}' d='M100 52 L124 52 L104 62Z'/>` + [50, 58, 88, 96].map((x) => `<rect fill='{K}' x='${x}' y='60' width='6' height='28'/>`).join('')],
+    ['bc', `<path fill='{R}' d='M50 48 C36 34 12 36 4 56 C2 64 8 70 16 68 C24 66 34 62 44 58 C48 56 50 52 50 48Z'/><path fill='{C}' d='M4 56 C2 64 8 70 16 68 C14 64 12 60 13 56 C9 54 6 54 4 56Z'/>
+      <path fill='{Kd}' d='M60 60 L66 60 L64 76 L66 88 L60 88 L59 76Z'/><path fill='{Kd}' d='M96 56 L101 56 L102 88 L96 88Z'/>
+      <path fill='{R}' d='M44 46 C56 38 84 38 98 42 L104 56 C96 62 84 64 70 64 C58 64 48 60 44 54Z'/><path fill='{K}' d='M50 58 L56 58 L54 74 L57 88 L51 88 L49 74Z'/><path fill='{K}' d='M88 58 L94 58 L94 88 L88 88Z'/>
+      <path fill='{Rd}' d='M100 34 L102 22 L108 32Z'/><path fill='{R}' d='M94 42 C98 36 104 32 106 26 L110 18 L114 30 C118 34 124 40 138 48 C132 52 124 54 112 56 C106 58 100 58 96 56Z'/>
+      <path fill='{K}' d='M108.3 22.5 L110 18 L111.6 23.5Z'/><path fill='{C}' d='M112 56 C120 54 130 51 138 48 C130 54 120 58 110 60 C104 60 100 58 98 56Z'/><path fill='{C}' d='M96 48 C100 54 100 60 96 66 C92 62 90 56 92 50Z'/>
+      <circle fill='{K}' cx='138' cy='48' r='2.2'/><path fill='{K}' d='M114 37 C116 35.5 118.5 35.5 120.5 38 C118 39 116 39 114 37Z'/>`],
+    ['c', `<g filter='url(#F)'><path fill='{Rd}' d='M50 44 L56 39 L58 43 L64 38 L66 42 L72 37 L74 41 L80 37 L82 41 L88 38 L90 42 L96 40 L96 44 C80 42 64 43 50 47Z'/>
+      <path fill='{Rd}' d='M42 49 C32 44 18 46 10 54 C20 50 30 50 40 53Z'/><path fill='{Rd}' d='M38 56 C30 55 20 58 14 63 C22 60 30 60 36 60Z'/><path fill='{Rd}' d='M52 58 C64 62 80 62 92 60 C80 64 64 65 52 60Z'/>
+      ${dots(58, 51, 5, 7, 1.5, 'C')}<path fill='{C}' d='M50 86 l3 -3 l3 3Z M88 86 l3 -3 l3 3Z'/></g><path stroke='{K}' stroke-width='0.7' fill='none' d='M128 51 L137 55 M127 52 L134 58 M129 50 L138 51'/>`]] },
+  hedgehog: { s: [0.42, 0.252], vb: [100, 60], p: [
+    ['a', `<path fill='{B}' d='M8 57 C8 26 36 14 60 18 C76 20 84 34 86 44 L98 51 L86 57Z'/><path fill='{C}' d='M76 40 L98 51 L80 57Z'/><circle fill='{K}' cx='98' cy='51' r='2.6'/>`],
+    ['bc', () => `<path fill='{Bd}' d='${zig([[10, 57], ...spikes(46, 57, 38, 38, Math.PI, 0.55, 26, 0.16, 0.05), [80, 57]])}'/><path fill='{B}' d='${zig([[12, 57], ...spikes(46, 58, 34, 34, Math.PI - 0.05, 0.6, 24, 0.13), [78, 57]])}'/>
+      <path fill='{C}' d='M70 34 C78 34 86 40 98 50 C92 54 84 57 72 57 C66 50 65 40 70 34Z'/><circle fill='{K}' cx='98' cy='50' r='2.4'/><circle fill='{K}' cx='82' cy='42' r='1.8'/><circle fill='{Bd}' cx='73' cy='35' r='3'/>
+      <ellipse fill='{K}' cx='30' cy='57.5' rx='5' ry='2'/><ellipse fill='{K}' cx='66' cy='57.5' rx='5' ry='2'/>`],
+    ['c', () => `<g filter='url(#F)'><path fill='{K}' d='${zig(spikes(44, 50, 24, 22, Math.PI - 0.2, 0.7, 20, 0.2))}'/><path fill='{B}' d='${zig(spikes(44, 50, 18, 16, Math.PI - 0.3, 0.8, 16, 0.22))}'/>
+      <path fill='{G}' d='M30 22 C36 12 48 12 52 18 C46 22 38 24 30 22Z'/><circle fill='{R}' cx='42' cy='26' r='5'/><path fill='{G}' d='M42 21 l1 -4 l2 3Z'/></g>
+      ${[...Array(12)].map((_, i) => { const a = Math.PI - 0.2 - i * 0.2; return `<circle fill='{C}' cx='${(46 + Math.cos(a) * 41).toFixed(1)}' cy='${(57 - Math.sin(a) * 41).toFixed(1)}' r='0.9'/>`; }).join('')}<path stroke='{K}' stroke-width='0.6' fill='none' d='M92 48 L99 45 M92 50 L99 50'/>`]] },
+  blackbird: { s: [0.3, 0.21], vb: [100, 70], p: [
+    ['a', `<path fill='{K}' d='M20 40 C30 22 60 20 72 28 L84 26 C90 26 92 30 90 34 L74 40 C66 50 46 54 30 50 L6 58 L14 46Z'/><path fill='{Y}' d='M88 28 L99 31 L89 34Z'/><rect fill='{B}' x='50' y='50' width='3' height='18'/><rect fill='{B}' x='58' y='49' width='3' height='19'/>`],
+    ['bc', `<path fill='{B}' d='M50 50 L53 50 L53 66 L58 68 L46 68 L50 66Z M59 49 L62 49 L62 66 L67 68 L55 68 L59 66Z'/><path fill='{K}' d='M18 40 C26 24 56 20 70 26 C76 22 86 22 90 28 C92 32 90 36 84 38 C76 48 58 54 38 52 C28 52 18 50 18 40Z'/>
+      <path fill='{K}' d='M24 44 L2 54 L4 60 L30 50Z'/><path fill='{Kl}' d='M32 36 C44 30 60 34 66 42 C56 48 42 48 30 44Z'/><path fill='{Y}' d='M88 27 L100 31 L89 35Z'/><circle fill='none' stroke='{Y}' stroke-width='1.6' cx='80' cy='29' r='3'/><circle fill='{K}' cx='80' cy='29' r='1.6'/>`],
+    ['c', `<g filter='url(#F)'>${[0, 1, 2].map((r) => [...Array(4 - r)].map((_, i) => `<path fill='{Kd}' d='M${36 + i * 8 + r * 4} ${38 + r * 3} a4 4 0 0 0 8 0Z'/>`).join('')).join('')}
+      <path fill='{Kd}' d='M4 58 L28 50 L6 54Z M6 54 L26 47 L3 52Z'/></g><path fill='none' stroke='{P}' stroke-width='2.6' stroke-linecap='round' d='M98 33 C100 40 93 44 97 51'/>`]] },
+  bee: { s: [0.17, 0.125], vb: [60, 44], p: [
+    ['a', `<ellipse fill='{C}' cx='24' cy='12' rx='10' ry='6'/><ellipse fill='{Y}' cx='30' cy='27' rx='16' ry='10'/><path fill='{K}' d='M24 17.5 L29 17 L29 37 L24 36.5Z M33 17 L37 17.5 L37 36.5 L33 37Z'/>`],
+    ['bc', `<ellipse fill='{Cd}' cx='34' cy='11' rx='9' ry='5' transform='rotate(20 34 11)'/><ellipse fill='{C}' cx='24' cy='12' rx='10' ry='6' transform='rotate(-15 24 12)'/><ellipse fill='{Y}' cx='29' cy='27' rx='16' ry='10'/>
+      <path fill='{K}' d='M22 18.5 L27 17.2 L27 36.8 L22 35.5Z M31 17.2 L35 17.8 L35 36.2 L31 36.8Z'/><path fill='{K}' d='M13 27 L7 26 L13 29Z'/><circle fill='{K}' cx='47' cy='26' r='6'/><circle fill='{C}' cx='49' cy='24' r='1.4'/>
+      <path stroke='{K}' stroke-width='1' fill='none' d='M50 21 C52 15 55 14 57 15 M48 20 C49 14 51 12 53 12'/>`],
+    ['c', `<path stroke='{Cd}' stroke-width='0.7' fill='none' d='M16 12 L32 12 M20 9 L28 15 M27 8 L40 13'/><path stroke='{K}' stroke-width='1.1' fill='none' d='M24 36 L21 42 M30 37 L30 43 M36 36 L39 42'/>
+      <circle fill='{Yd}' cx='30' cy='41' r='2'/><path fill='{Yd}' d='${zig(spikes(29, 27, 16, 10, -0.3, -2.8, 18, 0.1))}' opacity='0.0'/>${dots(17, 25, 3, 3.5, 0.8, 'Yd')}`]] },
+  poppy: { s: [0.36, 0.6], vb: [60, 100], p: [
+    ['a', `<rect fill='{G}' x='28.5' y='30' width='3' height='70'/><circle fill='{R}' cx='30' cy='24' r='15'/><circle fill='{K}' cx='30' cy='24' r='5'/><path fill='{G}' d='M28 99 L14 80 L30 92Z M32 99 L46 82 L30 92Z'/>`],
+    ['bc', `<path stroke='{G}' stroke-width='2.6' fill='none' d='M30 99 C28 80 33 56 30 32'/><path stroke='{G}' stroke-width='2' fill='none' d='M30 80 C36 70 44 62 46 54'/><ellipse fill='{G}' cx='47' cy='50' rx='4' ry='6' transform='rotate(30 47 50)'/>
+      <path fill='{G}' d='M30 99 L18 92 L20 88 L12 84 L16 80 L10 74 L22 80 L22 84 L28 90Z M31 99 L42 90 L41 86 L48 82 L44 79 L50 72 L38 80 L38 85 L33 92Z'/>
+      <path fill='{Rd}' d='M16 26 C12 14 22 6 30 10 C38 6 48 14 44 26 C40 32 20 32 16 26Z'/><path fill='{R}' d='M30 34 C18 36 10 26 16 18 C20 14 26 18 30 22Z'/><path fill='{R}' d='M30 34 C42 36 50 26 44 18 C40 14 34 18 30 22Z'/>
+      <circle fill='{K}' cx='30' cy='22' r='4.5'/><path fill='{Gd}' d='M27 20 h6 v2 h-6Z'/>`],
+    ['c', `<g filter='url(#F)'><path stroke='{Rd}' stroke-width='0.8' fill='none' d='M30 30 C24 30 18 26 17 20 M30 30 C36 30 42 26 43 20 M22 24 C20 20 21 17 23 15 M38 24 C40 20 39 17 37 15'/>
+      ${[...Array(8)].map((_, i) => `<circle fill='{K}' cx='${(30 + Math.cos(i * 0.785) * 7).toFixed(1)}' cy='${(22 + Math.sin(i * 0.785) * 6).toFixed(1)}' r='1.1'/>`).join('')}
+      <path fill='{K}' d='M24 30 C26 32 28 32 30 31 C26 30 25 29 24 30Z M36 30 C34 32 32 32 30 31 C34 30 35 29 36 30Z'/></g><path stroke='{G}' stroke-width='0.6' fill='none' d='M29 60 l-3 -1 M31 50 l3 -1 M29 70 l-3 -1 M31 76 l3 -1'/>`]] },
+  lettuce: { s: [0.42, 0.252], vb: [100, 60], p: [
+    ['a', `<path fill='{G}' d='M8 59 C8 30 30 16 50 16 C70 16 92 30 92 59Z'/><path fill='{Y}' d='M34 59 C34 40 42 32 50 32 C58 32 66 40 66 59Z'/>`],
+    ['bc', `<path fill='{Gd}' d='M14 59 C10 44 18 30 32 24 C30 34 34 46 42 59Z'/><path fill='{Gd}' d='M86 59 C90 44 82 30 68 24 C70 34 66 46 58 59Z'/>
+      <path fill='{G}' d='M4 59 C2 50 6 42 12 40 C10 34 16 30 22 32 C24 26 32 26 34 32 L40 59Z'/><path fill='{G}' d='M96 59 C98 50 94 42 88 40 C90 34 84 30 78 32 C76 26 68 26 66 32 L60 59Z'/>
+      <path fill='{G}' d='M30 59 C28 40 36 22 50 18 C64 22 72 40 70 59Z'/><path fill='{Y}' d='M40 59 C38 46 44 36 50 34 C56 36 62 46 60 59Z'/>`],
+    ['c', `<g filter='url(#F)'><path stroke='{Cl}' stroke-width='0.9' fill='none' d='M50 58 L50 22 M50 44 L40 34 M50 44 L60 34 M50 52 L36 42 M50 52 L64 42 M14 58 L22 40 M86 58 L78 40'/>
+      <path fill='{Gd}' d='${zig(spikes(50, 59, 46, 40, 2.9, 0.24, 30, 0.05))}' opacity='0'/><circle fill='{R}' cx='64' cy='30' r='4'/><path fill='{K}' d='M64 26 v8' stroke='{K}' stroke-width='0.8'/><circle fill='{K}' cx='62' cy='29' r='0.9'/><circle fill='{K}' cx='66' cy='31' r='0.9'/><circle fill='{K}' cx='67.5' cy='28' r='1.3'/></g>`]] },
+  tomato: { s: [0.45, 0.9], vb: [60, 120], p: [
+    ['a', `<rect fill='{B}' x='40' y='8' width='3' height='112'/><rect fill='{G}' x='27' y='18' width='4' height='102'/>` + [[18, 40], [40, 55], [16, 72], [40, 88], [22, 22]].map(([x, y]) => `<ellipse fill='{G}' cx='${x}' cy='${y}' rx='11' ry='6'/>`).join('') + [[22, 52], [34, 64], [26, 92]].map(([x, y]) => `<circle fill='{R}' cx='${x}' cy='${y}' r='6'/>`).join('')],
+    ['bc', `<rect fill='{B}' x='40' y='6' width='3' height='114'/><path stroke='{G}' stroke-width='3' fill='none' d='M29 120 C26 96 33 70 28 44 C26 30 31 20 30 10'/>` +
+      [[29, 30, -1], [30, 46, 1], [28, 62, -1], [30, 78, 1], [29, 96, -1]].map(([x, y, s]) => `<path stroke='{G}' stroke-width='1.4' fill='none' d='M${x} ${y} l${s * 16} 4'/>` + [0.3, 0.6, 1].map((t) => `<ellipse fill='{G}' cx='${x + s * 16 * t}' cy='${y + 4 * t + 3}' rx='4.5' ry='2.6' transform='rotate(${s * 30} ${x + s * 16 * t} ${y + 4 * t + 3})'/><ellipse fill='{Gd}' cx='${x + s * 16 * t}' cy='${y + 4 * t - 2}' rx='4' ry='2.3' transform='rotate(${-s * 30} ${x + s * 16 * t} ${y + 4 * t - 2})'/>`).join('')).join('') +
+      [[34, 54], [40, 60], [33, 62], [20, 86], [26, 92], [18, 94], [36, 104]].map(([x, y]) => `<circle fill='{R}' cx='${x}' cy='${y}' r='5.2'/><path fill='{G}' d='M${x - 3} ${y - 5} L${x} ${y - 3} L${x + 3} ${y - 5} L${x + 1} ${y - 6.5} L${x - 1} ${y - 6.5}Z'/>`).join('') + `<path fill='{C}' d='M38 40 h7 v2 h-7Z M38 80 h7 v2 h-7Z'/>`],
+    ['c', `<g filter='url(#F)'>` + [[34, 54], [40, 60], [33, 62], [20, 86], [26, 92], [18, 94], [36, 104]].map(([x, y]) => `<ellipse fill='{Rl}' cx='${x - 1.8}' cy='${y - 1.5}' rx='1.6' ry='1'/>`).join('') +
+      `${[[12, 30], [46, 47], [12, 64]].map(([x, y]) => [0, 1, 2, 3, 4].map((k) => `<ellipse fill='{Y}' cx='${(x + Math.cos(k * 1.257) * 2.4).toFixed(1)}' cy='${(y + Math.sin(k * 1.257) * 2.4).toFixed(1)}' rx='1.8' ry='1'/>`).join('')).join('')}</g>`]] },
+  carrot: { s: [0.3, 0.3], vb: [50, 50], p: [
+    ['a', `<path fill='{G}' d='M25 44 L10 8 L22 40Z M25 44 L25 2 L28 40Z M25 44 L42 10 L30 42Z'/><path fill='{R}' d='M17 49 C17 42 33 42 33 49Z'/>`],
+    ['bc', () => [-0.5, -0.25, 0, 0.25, 0.5].map((a, i) => { const ex = 25 + Math.sin(a) * 40, ey = 44 - Math.cos(a) * 38; return `<path stroke='{G}' stroke-width='1.3' fill='none' d='M25 44 Q${25 + Math.sin(a) * 18} ${30} ${ex.toFixed(1)} ${ey.toFixed(1)}'/>` +
+      [0.45, 0.65, 0.85].map((t) => { const px = 25 + (ex - 25) * t, py = 44 + (ey - 44) * t; return `<path fill='{${i % 2 ? 'Gd' : 'G'}}' d='M${px.toFixed(1)} ${py.toFixed(1)} l-5 -2 l2 -2 l3 1 l3 -1 l2 2Z'/>`; }).join(''); }).join('') + `<path fill='{R}' d='M17 49 C17 42 33 42 33 49Z'/>`],
+    ['c', `<path stroke='{Rd}' stroke-width='0.7' fill='none' d='M20 47 h4 M27 46 h4'/><circle fill='{K}' cx='12' cy='49' r='1'/><circle fill='{K}' cx='38' cy='48.5' r='1.2'/><circle fill='{K}' cx='42' cy='49.2' r='0.8'/>`]] },
+  grass: { s: [0.2, 0.15], vb: [40, 30], p: [
+    ['a', `<path fill='{G}' d='M10 30 L14 6 L18 30Z M17 30 L22 2 L26 30Z M24 30 L31 10 L32 30Z'/>`],
+    ['bc', `<path fill='{G}' d='M8 30 C8 20 6 14 2 8 C10 14 12 22 13 30Z M14 30 C14 18 16 10 20 2 C19 12 19 22 19 30Z M19 30 C22 20 28 12 36 8 C30 16 26 22 25 30Z M23 30 C26 24 30 20 38 18 C32 22 30 26 29 30Z'/>`],
+    ['c', `<path fill='{Gd}' d='M11 30 C12 22 10 16 8 12 C13 16 15 23 15 30Z'/><path stroke='{G}' stroke-width='0.8' fill='none' d='M27 30 C27 22 29 14 30 8'/><ellipse fill='{Y}' cx='30' cy='6' rx='1.6' ry='3.4'/><ellipse fill='{Y}' cx='5' cy='12' rx='1.4' ry='2.8' transform='rotate(-30 5 12)'/>`]] },
+  gardener: { s: [0.6, 1.0], vb: [60, 100], p: [
+    ['a', `<path fill='{G}' d='M18 60 L42 60 L44 92 L33 92 L30 70 L27 92 L16 92Z'/><rect fill='{K}' x='14' y='92' width='14' height='7'/><rect fill='{K}' x='32' y='92' width='14' height='7'/><rect fill='{R}' x='16' y='36' width='28' height='26' rx='4'/>
+      <rect fill='{G}' x='21' y='44' width='18' height='18'/><rect fill='{R}' x='9' y='38' width='7' height='22' rx='3'/><circle fill='{C}' cx='12.5' cy='62' r='3.5'/><circle fill='{C}' cx='30' cy='26' r='10'/>
+      <ellipse fill='{Y}' cx='30' cy='17' rx='17' ry='3.5'/><path fill='{Y}' d='M21 17 C21 6 39 6 39 17Z'/><rect fill='{R}' x='21' y='13' width='18' height='3'/>`],
+    ['bc', `<path fill='{K}' d='M14 99 C13 94 16 91 22 91 L28 91 L28 99Z M32 99 L32 91 L38 91 C44 91 47 94 46 99Z'/><path fill='{G}' d='M17 58 L43 58 L45 92 L33 92 L30 70 L27 92 L15 92Z'/><path fill='{Gd}' d='M29 72 L30 70 L31 72 L31 92 L29 92Z'/>
+      <path fill='{R}' d='M15 40 C15 35 20 33 30 33 C40 33 45 35 45 40 L44 60 L16 60Z'/><path fill='{R}' d='M15 37 C10 40 8 48 9 60 L15 60 L17 44Z'/><circle fill='{C}' cx='12' cy='62' r='3.6'/>
+      <path fill='{G}' d='M21 44 L39 44 L40 62 L20 62Z'/><path fill='{G}' d='M21 44 L18 34 L21 33 L24 44Z M39 44 L42 34 L39 33 L36 44Z'/><circle fill='{Y}' cx='22.5' cy='45.5' r='1.3'/><circle fill='{Y}' cx='37.5' cy='45.5' r='1.3'/><path fill='{Gd}' d='M26 50 h8 v6 h-8Z'/>
+      <rect fill='{C}' x='27' y='31' width='6' height='4'/><path fill='{B}' d='M19 24 C18 16 24 12 30 12 C36 12 42 16 41 24 L38 22 L22 22Z'/><circle fill='{C}' cx='30' cy='25' r='9.5'/>
+      <circle fill='{K}' cx='26.5' cy='25' r='1.2'/><circle fill='{K}' cx='33.5' cy='25' r='1.2'/><circle fill='{P}' cx='24' cy='28.5' r='2'/><circle fill='{P}' cx='36' cy='28.5' r='2'/><path stroke='{K}' stroke-width='0.9' fill='none' d='M27.5 30 Q30 32 32.5 30'/>
+      <path fill='{Y}' d='M10 18 C12 15 20 14 30 14 C40 14 48 15 50 18 C46 21 14 21 10 18Z'/><path fill='{Y}' d='M21.5 16 C21 7 25 4 30 4 C35 4 39 7 38.5 16Z'/><path fill='{R}' d='M21.6 12.5 C27 13.5 33 13.5 38.4 12.5 L38.5 15.5 C33 16.5 27 16.5 21.5 15.5Z'/>`],
+    ['c', `<g filter='url(#F)'><path fill='{Gd}' d='M34 74 h7 v7 h-7Z'/><path stroke='{C}' stroke-width='0.6' stroke-dasharray='1 1' fill='none' d='M34.6 74.6 h5.8 v5.8 h-5.8Z'/>
+      <path stroke='{Rd}' stroke-width='0.7' fill='none' d='M17 40 h26 M16.5 46 h4 M39.5 46 h4 M16.3 52 h4 M39.7 52 h4 M20 34.5 v6 M40 34.5 v6 M10 44 h6 M9.5 52 h6'/>
+      <path stroke='{Yd}' stroke-width='0.6' fill='none' d='M14 18 h32 M23 8 h14 M22 11 h16 M24 5.8 h12'/>${[0, 1, 2, 3, 4].map((k) => `<ellipse fill='{C}' cx='${(41 + Math.cos(k * 1.257) * 2.2).toFixed(1)}' cy='${(13.5 + Math.sin(k * 1.257) * 2.2).toFixed(1)}' rx='1.6' ry='1.1' transform='rotate(${k * 72} ${(41 + Math.cos(k * 1.257) * 2.2).toFixed(1)} ${(13.5 + Math.sin(k * 1.257) * 2.2).toFixed(1)})'/>`).join('')}
+      <circle fill='{Y}' cx='41' cy='13.5' r='1.2'/><path fill='{K}' d='M15 60 h30 v2.4 h-30Z'/><rect fill='{Y}' x='28.5' y='59.8' width='3' height='2.8'/></g>${dots(24.5, 27, 3, 1.6, 0.35, 'B')}${dots(32.5, 27, 3, 1.6, 0.35, 'B')}
+      <path stroke='{C}' stroke-width='0.6' fill='none' d='M18 93 l3 2 M21 93 l-3 2 M38 93 l3 2 M41 93 l-3 2'/><path stroke='{K}' stroke-width='0.6' fill='none' d='M30 27 l-0.6 1.6 h1.2'/>`]] },
+  arm: { s: [0.6, 0.3], vb: [60, 30], p: [
+    ['a', `<rect fill='{R}' x='0' y='11' width='26' height='8' rx='3'/><circle fill='{C}' cx='27' cy='15' r='3.6'/><rect fill='{G}' x='29' y='8' width='14' height='16'/><path fill='{G}' d='M42 12 L56 4 L57 8 L43 17Z'/>`],
+    ['bc', `<path fill='{R}' d='M0 10 C8 9 18 10 25 12 L25 19 C18 20 8 21 0 20Z'/><path fill='{Rd}' d='M22 11.5 h4 v8 h-4Z'/><circle fill='{C}' cx='28' cy='15.5' r='3.8'/><path stroke='{G}' stroke-width='2.2' fill='none' d='M31 10 C31 2 43 2 43 10'/>
+      <path fill='{G}' d='M30 9 L43 9 L45 25 L28 25Z'/><path fill='{Gd}' d='M29.5 13 h14.5 v2 h-14.5Z'/><path fill='{G}' d='M43 15 L54 6 L56 9 L45 19Z'/><path fill='{G}' d='M53 3 L60 6 L57 12 L52 9Z'/>`],
+    ['c', `${[[58, 15, 1.2], [56, 20, 1], [59, 24, 1.1], [55, 27, 0.9]].map(([x, y, r]) => `<ellipse fill='{Cl}' cx='${x}' cy='${y}' rx='${r * 0.8}' ry='${r * 1.5}'/>`).join('')}<g filter='url(#F)'><circle fill='{Y}' cx='36.5' cy='19' r='2.2'/><path fill='{C}' d='M35 18.4 h3 v1.2 h-3Z'/></g>`]] },
+};
+const svgOf = (name, lvl) => { const a = ART[name], [w, h] = a.vb; let body = a.p.filter(([l]) => l.includes(lvl)).map(([, s]) => typeof s === 'function' ? s() : s).join('');
+  body = body.replace(/\{(\w+)\}/g, (m, k) => SC[k] || m);
+  return `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${w} ${h}' width='${w * 5}' height='${h * 5}'><defs><filter id='F' x='-20%' y='-20%' width='140%' height='140%'><feDropShadow dx='0.7' dy='0.9' stdDeviation='0.45' flood-color='#2a1a22' flood-opacity='0.45'/></filter></defs>${body}</svg>`; };
+const TEXC = {}, texOf = (name, lvl) => { const k = name + lvl; if (TEXC[k]) return TEXC[k]; const [w, h] = ART[name].vb, c = document.createElement('canvas'); c.width = w * 5; c.height = h * 5;
+  const t = new THREE.CanvasTexture(c); t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; const img = new Image(); img.onload = () => { c.getContext('2d').drawImage(img, 0, 0); t.needsUpdate = true; };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgOf(name, lvl)); return (TEXC[k] = t); };
+const cardGeo = (w, h, ax) => { const g = new THREE.PlaneGeometry(w, h); g.translate(ax == null ? 0 : ax, h / 2, 0); const n = g.attributes.normal; for (let i = 0; i < n.count; i++) n.setXYZ(i, 0, 1, 0); return g; };
+const SMAT = {}, SDEP = {}, proxyM = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, side: THREE.DoubleSide });
+// card: sichtbare Tafel (zur Kamera) und Schattenkopie (zur Sonne). heading: Laufrichtung in der Welt (Winkel), null = frontal/ohne Spiegeln.
+const card = (to, name, lvl, x, y, z, o) => { o = o || {}; const [w0, h0] = ART[name].s, sc = o.sc || 1, w = w0 * sc, h = h0 * sc, t = texOf(name, lvl);
+  const mk = name + lvl, m = SMAT[mk] || (SMAT[mk] = patch(new THREE.MeshLambertMaterial({ map: t, alphaTest: 0.5, side: THREE.DoubleSide }), false)), g = cardGeo(w, h, o.ax ? o.ax * w : 0);
+  const vis = new THREE.Mesh(g, m); vis.position.set(x, y, z); vis.receiveShadow = false; vis.castShadow = false; to.add(vis);
+  if (!o.noShadow) { const pr = new THREE.Mesh(g, proxyM); pr.position.set(x, y, z); pr.castShadow = true; pr.customDepthMaterial = SDEP[mk] || (SDEP[mk] = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: t, alphaTest: 0.5, side: THREE.DoubleSide })); to.add(pr); SPRP.push(pr); }
+  SPRS.push([vis, o.heading == null ? null : o.heading, o.flip ? -1 : 1]); return vis; };
+['a', 'b', 'c'].forEach((L) => { const G0 = SPRG[L], save = seed; seed = 4242;
+  for (let i = 0; i < 5; i++) card(G0, 'lettuce', L, BX - 0.95 + i * 0.47, 0.27, BZ + 0.45, { flip: i % 2, sc: 0.95 + (i % 3) * 0.06 });
+  for (let i = 0; i < 3; i++) card(G0, 'tomato', L, BX - 0.8 + i * 0.8, 0.27, BZ + 0.02, { flip: i % 2 });
+  for (let i = 0; i < 7; i++) card(G0, 'carrot', L, BX - 1.0 + i * 0.33, 0.27, BZ - 0.48, { flip: i % 2, sc: 0.9 + (i % 3) * 0.08 });
+  [[-2.6, 2.3], [-2.2, 2.6], [-2.9, 1.9], [-1.9, 2.35], [-2.5, 1.6]].forEach(([x, z], i) => card(G0, 'poppy', L, x, 0, z, { flip: i % 2, sc: 0.85 + (i % 3) * 0.15 }));
+  spots(28, (x, z) => card(G0, 'grass', L, x, 0, z, { flip: rnd() < 0.5, sc: 0.8 + rnd() * 0.5, noShadow: true }));
+  card(G0, 'fox', L, 2.55, 0, 1.6, { heading: Math.PI, sc: 1.35 }); card(G0, 'hedgehog', L, -1.25, 0, 2.3, { heading: 0, sc: 1.6 }); card(G0, 'blackbird', L, 1.7, 0, 1.0, { heading: 0.4, sc: 1.8 });
+  [[-2.5, 0.75, 2.0], [-2.2, 0.85, 2.4]].forEach(([x, y, z], i) => { const b = card(G0, 'bee', L, 0, 0, 0, { heading: 0, noShadow: true, sc: 1.8 }); SPRF.push([b, x, y, z, i]); });
+  const gd = new THREE.Group(); gd.position.set(-0.95, 0, -0.42); G0.add(gd); card(gd, 'gardener', L, 0, 0, 0);
+  const sh = new THREE.Group(); sh.position.set(0.13, 0.6, 0.004); gd.add(sh); const arm = card(sh, 'arm', L, 0, -0.15, 0, { ax: 0.5 }); SPRS.push([gd, 'grp', 1]); SPRF.push([sh, 'arm']);
+  seed = save; });
 // Lichter
 const glowT = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.25, 'rgba(255,240,180,.6)'); r.addColorStop(1, 'rgba(255,220,140,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
 const spr = (col, s) => { const o = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowT, color: col, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false })); o.scale.setScalar(s); return o; };
@@ -502,12 +629,14 @@ const V = [
   { name: '13 Papierschnitt, Schatten als sechste Farbe', ref: '02 Möllard', tz: 'Sonnenstand', bg: PAPERBG, paper: 0.5, mode: 4, faceLo: 1, self: 1, sink: ['#4a2f52', 0.55], shadow: 'hard', grain: 0.035, sun: ['#ffffff', 1, 160, 26], hemi: ['#ffffff', '#ffffff', 0.4], p: PP }
 ];
 V.push(Object.assign({}, V[11], { name: '14 Papierschnitt, etwas detaillierter', detail: 1 }), Object.assign({}, V[11], { name: '15 Papierschnitt, viel detaillierter', detail: 2 }), Object.assign({}, V[11], { name: '16 Gärtner und Tiere', figs: 1 }),
-  Object.assign({}, V[11], { name: '17 Papierschnitt organisch, sieben Farben', org: 1, p: Object.assign({}, PP, { gelb: '#e8ad2e', braun: '#8c5530' }) }));
+  Object.assign({}, V[11], { name: '17 Papierschnitt organisch, sieben Farben', org: 1, p: Object.assign({}, PP, { gelb: '#e8ad2e', braun: '#8c5530' }) }),
+  ...[['18 Sprites abstrakt', 'a'], ['19 Sprites mittel', 'b'], ['20 Sprites detailreich', 'c']].map(([name, spr]) => Object.assign({}, V[11], { name, spr, p: Object.assign({}, PP, { gelb: '#e8ad2e', braun: '#8c5530' }) })));
 const apply = () => {
   scene.traverse((o) => { if (o.isMesh && o.userData.lvl) o.visible = (V[VI].detail || 0) >= o.userData.lvl; });
-  const vo = V[VI], og = !!vo.org; FIGS.forEach((g) => g.visible = !!vo.figs); ORG.visible = og; BASEFIG.forEach((m) => m.visible = !vo.figs && !og);
-  scene.children.forEach((o) => { if (o.isMesh && !o.userData.lvl && (o.userData.cat === 'plant' || o.userData.cat === 'tree')) o.visible = !og; });
-  document.getElementById('nah').style.display = vo.figs || og ? '' : 'none'; if (!vo.figs && !og) FOC = 0;
+  const vo = V[VI], og = !!vo.org, sp = vo.spr; FIGS.forEach((g) => g.visible = !!vo.figs); ORG.visible = og; BASEFIG.forEach((m) => m.visible = !vo.figs && !og && !sp);
+  Object.entries(SPRG).forEach(([k, g]) => g.visible = sp === k);
+  scene.children.forEach((o) => { if (o.isMesh && !o.userData.lvl && (o.userData.cat === 'plant' || (o.userData.cat === 'tree' && og))) o.visible = !og && !sp; });
+  document.getElementById('nah').style.display = vo.figs || og || sp ? '' : 'none'; if (!vo.figs && !og && !sp) FOC = 0;
   const v = V[VI], P = roles(v.p);
   document.getElementById('bg').style.background = v.bg;
   document.getElementById('paper').style.opacity = v.paper;
@@ -516,7 +645,7 @@ const apply = () => {
     if (pt) { m.userData.u.uPatC.value.set(pt[1]); m.userData.u.uPatS.value = pt[2]; } m.userData.u.uKeep.value = v.keep && v.keep.includes(k) ? 1 : 0; m.needsUpdate = true; });
   let [sc, si, az, el] = v.sun || ['#fff4dc', 0.85, 135, 52]; if (v.mode === 4 && SUNS[SUNH]) [az, el] = SUNS[SUNH]; const a = az * Math.PI / 180, e = el * Math.PI / 180;
   sun.color.set(sc); sun.intensity = si; sun.position.set(Math.cos(a) * Math.cos(e) * 14, Math.sin(e) * 14, Math.sin(a) * Math.cos(e) * 14);
-  G.uSunDir.value.copy(sun.position).normalize(); G.uFaceLo.value = v.faceLo == null ? 1 : v.faceLo; G.uFaceSteps.value = v.faceSteps || 0; G.uSelf.value = v.self ? 1 : 0;
+  G.uSunDir.value.copy(sun.position).normalize(); SPRP.forEach((p) => p.rotation.y = Math.atan2(sun.position.x, sun.position.z)); G.uFaceLo.value = v.faceLo == null ? 1 : v.faceLo; G.uFaceSteps.value = v.faceSteps || 0; G.uSelf.value = v.self ? 1 : 0;
   G.uInkAmt.value = v.sink ? v.sink[1] : 0; if (v.sink) G.uSInk.value.set(v.sink[0]);
   const hm = v.hemi || ['#e8eef4', '#8a6a48', 0.55]; hemi.color.set(hm[0]); hemi.groundColor.set(hm[1]); hemi.intensity = hm[2];
   sun.castShadow = !!v.shadow; R.shadowMap.type = __T.includes('basic') ? THREE.BasicShadowMap : THREE.PCFShadowMap; sun.shadow.radius = v.shadow === 'hard' ? 1 : 3; // PCF statt PCFSoft: läuft auf mehr Handy-Grafiktreibern
@@ -565,6 +694,9 @@ let fr = 0, ft = performance.now(), last = performance.now();
 const loop = (now) => { const dt = Math.min(0.05, (now - last) / 1000); last = now; if (ROT) az += dt * 0.12;
   const el = 0.6, d = 20, fc = FOCI[FOC] || [0, 0.6, 0, 1]; cam.position.set(fc[0] + Math.sin(az) * Math.cos(el) * d, Math.sin(el) * d + fc[1], fc[2] + Math.cos(az) * Math.cos(el) * d); cam.lookAt(fc[0], fc[1], fc[2]);
   if (cam.zoom !== fc[3]) { cam.zoom = fc[3]; cam.updateProjectionMatrix(); }
+  if (V[VI].spr) { const rx = Math.cos(az), rz = -Math.sin(az);
+    SPRS.forEach(([m, h, fl]) => { if (h === 'grp') { m.rotation.y = az; return; } if (m.parent && m.parent.type === 'Group' && m.parent !== SPRG.a && m.parent !== SPRG.b && m.parent !== SPRG.c) return; m.rotation.y = az; m.scale.x = (h == null ? fl : (Math.cos(h) * rx + Math.sin(h) * rz < 0 ? -1 : 1)); });
+    SPRF.forEach(([g, x, y, z, i]) => { if (x === 'arm') { g.rotation.z = -0.25 + Math.sin(now / 600) * 0.18; return; } const u = now / 1000 * (1.1 + i * 0.2) + i * 2; g.position.set(x + Math.sin(u) * 0.25, y + Math.sin(u * 2.3) * 0.06, z + Math.cos(u * 0.8) * 0.2); g.rotation.y = az; g.scale.x = Math.cos(u) >= 0 ? 1 : -1; }); }
   if (V[VI].org) FLYO.forEach(([g, x, y, z, i]) => { const u = now / 1000 * (1.1 + i * 0.2) + i * 2; g.position.set(x + Math.sin(u) * 0.25, y + Math.sin(u * 2.3) * 0.06, z + Math.cos(u * 0.8) * 0.2); g.rotation.y = -u * 0.8 + Math.PI / 2; });
   if (V[VI].figs) FLY.forEach(([g, x, y, z, i]) => { const u = now / 1000 * (1.3 + i * 0.2) + i * 2; g.position.set(x + Math.sin(u) * 0.25, y + Math.sin(u * 2.3) * 0.06, z + Math.cos(u * 0.8) * 0.2); g.rotation.y = -u * 0.8 + Math.PI / 2; });
   if (flies.visible) flies.children.forEach((s, i) => { const u = now / 1000 * (0.6 + (i % 5) * 0.1) + i; s.position.set(s.userData.p.x + Math.sin(u) * 0.12, s.userData.p.y + Math.sin(u * 1.3) * 0.08, s.userData.p.z + Math.cos(u) * 0.12); s.material.opacity = 0.55 + 0.45 * Math.sin(u * 2.1); });
