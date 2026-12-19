@@ -123,40 +123,58 @@ def zusammen(A, s=S_BLATT):
     """Masken der Teile an ihren Plätzen im Entwurf (Ausschnittskoordinaten)."""
     return {nme: (a[0], a[1], blatt_teil(nme, s)[1] > 0.5) for nme, a in A.items()}
 # --- Ausgabe in Puppenkoordinaten ---------------------------------------------------------------------------------------
-def vektorisieren():
+def vektorisieren(UF):
+    """UF[name] = Faktor auf den Blattmaßstab (aus den Marken der Vorderansicht, siehe LM)."""
     PUPB = {}; sc0 = {}
     tausch = C['fern']
     for nme, (x0, y0, x1, y1, lb) in P.items():
         mk = ndimage.binary_fill_holes((cc[y0:y1, x0:x1] == lb) & ~bg[y0:y1, x0:x1])
-        w, h = max(1, round((x1 - x0) * SK(nme))), max(1, round((y1 - y0) * SK(nme) * SY.get(nme, 1.0)))
+        sku = SK(nme) * UF[nme]; w, h = max(1, round((x1 - x0) * sku)), max(1, round((y1 - y0) * sku))
         Ac = np.asarray(Image.fromarray(sh[y0:y1, x0:x1].astype(np.uint8)).resize((w, h), Image.LANCZOS)).astype(float)
         mc = np.asarray(Image.fromarray(mk.astype(np.uint8) * 255).resize((w, h), Image.BILINEAR)) > 127
-        X, Y = int(round(x0 * SK(nme))), int(round(y0 * SK(nme))); PUPB[nme] = tf.vec_kern(Ac, mc, X, Y, True, tausch if nme.endswith('R') else None); sc0[nme] = (X, Y, w, h, mc)
+        X, Y = int(round(x0 * sku)), int(round(y0 * sku)); PUPB[nme] = tf.vec_kern(Ac, mc, X, Y, True, tausch if nme.endswith('R') else None); sc0[nme] = (X, Y, w, h, mc)
     return PUPB, sc0
+# Marken der Vorderansicht f (und q für die Breite der Dreiviertelansicht), gemessen an der zusammengesetzten Puppe (y nach unten, Puppenpixel):
+# Teile (oben, unten) sind die gezeichneten Teile ohne den Rand von 6 px; PIV-Höhen: Hals 610, Taille 820, Schulter 650, Ellbogen 800, Hand 890, Hüfte 840, Knie 968, Knöchel 1110, Boden 1181.
+LM = dict(bun=(330, 433), hairF=(398, 617), head=(410, 616), torso=(575, 813), sleeve=(621, 747), shorts=(800, 978), leg=(960, 1119), foot=(1100, 1181), belt_oben=776, belt_u=1.2,
+          el=800, u_arm=1.0, arm_unten=903, piv=dict(neck=610, waist=820, sh=650, hd=890, hip=840, kn=968, an=1110))
+BREITE = {'b': (213, 100), 'qb': (205, 117)}      # Abstand der Ärmelmitten, der Shortsmitten (f bzw. q)
 def main():
     s = S_BLATT; A = registrieren(s); Z = zusammen(A, s)
     # Ziel (links oben des Teils) in Puppenkoordinaten
     cxT = np.mean([A['hairF'][0] + A['hairF'][2] / 2, A['torso'][0] + A['torso'][2] / 2]) if ANS == 'b' else A['torso'][0] + A['torso'][2] / 2     # Achse der Rückfigur (Ausschnitt)
     yT0 = FIG_ENTWURF[0]
-    zx = lambda x: (x - cxT) * K + CXB; zy = lambda y: (y - yT0) * K + FIG_PUPPE[0]
-    PUPB, sc0 = vektorisieren()
+    zx = lambda x: (x - cxT) * K + CXB
+    # --- Normieren auf die Marken der Vorderansicht: senkrecht gilt f, der Entwurf liefert nur die Lage von links nach rechts ---
+    nat = lambda n: (P[n][3] - P[n][1]) * SK(n)                # natürliche Höhe des Teils in Puppenpixeln (ohne Streckung)
+    kk = lambda n: n[:-1] if n[-1] in 'LR' else n
+    UF = {}; TOP = {}
+    for n in P:
+        g = kk(n)
+        if g in ('bun', 'hairF', 'head', 'torso', 'sleeve', 'shorts', 'leg', 'foot'):
+            t, u = LM[g]; UF[n] = (u - t) / nat(n); TOP[n] = t
+        elif n == 'belt': UF[n] = LM['belt_u']; TOP[n] = LM['belt_oben']
+    for sd in 'LR':      # Arme: Ellbogen auf f, Oberarm und Unterarm je mit eigenem Maßstab
+        t_u, bu_, tf_, bf_ = [A[k][1] * K + (FIG_PUPPE[0] - yT0 * K) + d * K for k, d in (('arm' + sd, 0), ('arm' + sd, A['arm' + sd][3]), ('fore' + sd, 0), ('fore' + sd, A['fore' + sd][3]))]
+        el = (bu_ + tf_) / 2; UF['arm' + sd] = LM['u_arm']; UF['fore' + sd] = (LM['arm_unten'] - LM['el']) / (bf_ - el)      # Unterarm: Fingerspitzen auf die Unterkante des Arms von f
+        TOP['arm' + sd] = LM['el'] - (el - t_u) * LM['u_arm']; TOP['fore' + sd] = LM['el'] - (el - tf_) * UF['fore' + sd]
+    # Breiten: Mitten von Ärmeln, Armen (Schulterbreite) und Shorts, Beinen, Sandalen (Hüftbreite) von der Mittelachse auf die Werte von f / q ziehen
+    cx0 = {n: zx(a[0] + a[2] / 2) for n, a in A.items()}
+    fu = BREITE[ANS][0] / abs(cx0['sleeveL'] - cx0['sleeveR']); fl = BREITE[ANS][1] / abs(cx0['shortsL'] - cx0['shortsR'])
+    cx = {n: CXB + (c - CXB) * (fu if kk(n) in ('sleeve', 'arm', 'fore') else fl if kk(n) in ('shorts', 'leg', 'foot') else 1.0) for n, c in cx0.items()}
+    PUPB, sc0 = vektorisieren(UF)
     OFF = {}; BOX = {}
-    for nme, a in A.items():
-        X, Y, w, h, mc = sc0[nme]; tx, ty = zx(a[0]), zy(a[1]); OFF[nme] = [int(round(tx - X)), int(round(ty - Y))]; BOX[nme] = (tx, ty, w, h, mc)
-    # Gelenke aus den Überlappungen: Knie, Knöchel, Ellbogen (Mitte der Überlappung), Hals, Taille, Hüfte, Schulter
+    for nme in A:
+        X, Y, w, h, mc = sc0[nme]; tx, ty = cx[nme] - w / 2, TOP[nme]; OFF[nme] = [int(round(tx - X)), int(round(ty - Y))]; BOX[nme] = (tx, ty, w, h, mc)
     def zeile_x(nme, y):         # Mittelpunkt des Teils in der Bildzeile y (Puppenkoordinaten)
         tx, ty, w, h, mc = BOX[nme]; r = int(round(y - ty)); r = min(max(r, 0), mc.shape[0] - 1); xs = np.where(mc[r])[0]
         return tx + (xs.mean() if len(xs) else w / 2)
     ob = lambda nme: BOX[nme][1]; un = lambda nme: BOX[nme][1] + BOX[nme][3]
-    PIV = {}; PIV['neck'] = [CXB, (ob('torso') + un('head')) / 2]
-    PIV['waist'] = [BOX['torso'][0] + BOX['torso'][2] / 2, un('torso')]
-    for sd in 'LR':
-        a = BOX['arm' + sd]; ys = ob('arm' + sd) + 0.35 * a[2]; PIV['sh' + sd] = [zeile_x('arm' + sd, ys), ys]
-        ye = (ob('fore' + sd) + un('arm' + sd)) / 2; PIV['el' + sd] = [(zeile_x('arm' + sd, ye) + zeile_x('fore' + sd, ye)) / 2, ye]
-        yh = un('fore' + sd) - 40 * K / 0.7; PIV['hd' + sd] = [zeile_x('fore' + sd, yh), yh]
-        yh2 = ob('shorts' + sd) + 40; PIV['hip' + sd] = [zeile_x('shorts' + sd, yh2), yh2]
-        yk = (ob('leg' + sd) + un('shorts' + sd)) / 2; PIV['kn' + sd] = [(zeile_x('shorts' + sd, yk) + zeile_x('leg' + sd, yk)) / 2, yk]
-        ya = (ob('foot' + sd) + un('leg' + sd)) / 2; PIV['an' + sd] = [(zeile_x('leg' + sd, ya) + zeile_x('foot' + sd, ya)) / 2, ya]
+    L_ = LM['piv']; PIV = {'neck': [zeile_x('torso', L_['neck']), L_['neck']], 'waist': [BOX['torso'][0] + BOX['torso'][2] / 2, L_['waist']]}
+    for sd in 'LR':      # Gelenkhöhen wie f, die Seitenlage aus den Teilen
+        PIV['sh' + sd] = [zeile_x('arm' + sd, L_['sh']), L_['sh']]; ye = LM['el']; PIV['el' + sd] = [(zeile_x('arm' + sd, ye) + zeile_x('fore' + sd, ye)) / 2, ye]
+        PIV['hd' + sd] = [zeile_x('fore' + sd, L_['hd']), L_['hd']]; PIV['hip' + sd] = [zeile_x('shorts' + sd, L_['hip']), L_['hip']]
+        PIV['kn' + sd] = [(zeile_x('shorts' + sd, L_['kn']) + zeile_x('leg' + sd, L_['kn'])) / 2, L_['kn']]; PIV['an' + sd] = [(zeile_x('leg' + sd, L_['an']) + zeile_x('foot' + sd, L_['an'])) / 2, L_['an']]
     PIV = {k: [int(round(v[0])), int(round(v[1]))] for k, v in PIV.items()}
     ORD = C['ord']
     print('Maßstab Blatt->Puppe %.4f (Haar %.4f, Rumpf %.4f), Beine senkrecht x%.2f, Shorts x%.2f' % (S, SK('hairF'), SK('torso'), SY['legL'], SY['shortsL']))
