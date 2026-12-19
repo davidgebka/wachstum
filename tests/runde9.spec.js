@@ -159,7 +159,7 @@ test('Schöne Momente: Aufgehen und Blühen kommen als gute Nachricht', async ({
   // beim Vorspulen werden sie gesammelt und danach erzählt
   await page.evaluate((d) => { window.__st.day = d + 3; }, d);
   await page.waitForTimeout(200);
-  await page.click('[data-skip="7"]');
+  await page.click('.tempo [data-skip="1"]', { modifiers: ['Shift'] });
   await page.waitForFunction(() => window.__st.speed === 0, null, { timeout: 60000 });
   await expect(page.locator('#toast')).toContainText('Inzwischen', { timeout: 15000 });
   expect(errors).toEqual([]);

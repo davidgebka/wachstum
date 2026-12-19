@@ -95,7 +95,7 @@ REGIONS.sued = {
   // Dachüberstand); regen: Plätze unter dem Dach bei Regen; dauer: Sekunden Echtzeit am Werktag, am Wochenende oder bei Regen unter
   // dem Dach die zweite Zahl; sprueche: Satz-Liste (Schlüssel rast in 64-sprueche.js); kopf: Beschriftung im Menü der Figur.
   pause: {
-    n: 'Vesper', kopf: 'Pause machen', ort: ['werkbank', 'schwelle', 'rasenrand', 'mauer', 'bank', 'stuhl'], heiss: ['baum', 'werkbank', 'schwelle'], regen: ['werkbank', 'schwelle'], schatten: 25, dauer: [26, 48],
+    n: 'Vesper', kopf: 'Vesper machen', ort: ['werkbank', 'schwelle', 'rasenrand', 'mauer', 'bank', 'stuhl'], heiss: ['baum', 'werkbank', 'schwelle'], regen: ['werkbank', 'schwelle'], schatten: 25, dauer: [26, 48],
     essen: ['brot', 'radi', 'brezel', 'speck', 'kaese'], trinken: ['most', 'apfelsaft'],
     sprueche: [
       'Zeit für ein Vesper, ha jo.',

@@ -197,7 +197,7 @@ test('Etappe 1b: Pause von Hand anstoßen (Befehl und Menü der Figur), Zeitraff
   const d = await cozyRuhig(page);
   const r = await page.evaluate(() => {
     const A = window.__api, out = {};
-    // Menü der Figur: Beschriftung „Pause machen“
+    // Menü der Figur: Beschriftung „Vesper machen“
     out.menu = A.tx((o) => o.OBJX.find((x) => x.k === 'fig').def().a[0]);
     out.satz = A.tx((o) => o.REG.pause.sprueche.includes(A.sayV('rast')));
     // Haltung sit: vier Bilder, alle gezeichnet und verschieden
@@ -216,7 +216,7 @@ test('Etappe 1b: Pause von Hand anstoßen (Befehl und Menü der Figur), Zeitraff
     out.dauer = { wk, we };
     return out;
   });
-  expect(r.menu[0]).toBe('rast'); expect(r.menu[1]).toBe('Pause machen');
+  expect(r.menu[0]).toBe('rast'); expect(r.menu[1]).toBe('Vesper machen');
   expect(r.satz).toBe(true);
   expect(new Set(r.bilder).size).toBe(4);
   expect(r.schnell).toBe(false);
@@ -224,7 +224,7 @@ test('Etappe 1b: Pause von Hand anstoßen (Befehl und Menü der Figur), Zeitraff
   expect(r.heiss[1]).toBeTruthy(); expect(r.regen[1]).toBeTruthy();
   expect(r.dauer.wk[0]).toBe('Mo'); expect(r.dauer.we[0]).toBe('Sa');
   expect(r.dauer.we[1]).toBeGreaterThan(r.dauer.wk[1] * 1.2);
-  // Befehl „Pause machen“ (wie im Menü): die Figur geht hin und setzt sich
+  // Befehl „Vesper machen“ (wie im Menü): die Figur geht hin und setzt sich
   await page.evaluate((d) => { window.__st.day = d; window.__api.tx((o) => { o.FIG.carry = null; }); }, d);
   await page.waitForTimeout(300);
   expect(await page.evaluate(() => window.__api.cmd('rast'))).toBe(true);

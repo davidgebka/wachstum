@@ -4,21 +4,26 @@
 // Wer ein Beet oder einen Baum antippt, will etwas tun: Dann geht die Leiste von selbst wieder auf (focusBed, selectTree).
 // Auf dem Desktop ist der Griff ausgeblendet und die Einstellung ohne Wirkung (nur CSS in der Handy-Ansicht).
 const sheetBtn = $('#sheetTog');
-const setSheetMin = (on, keep) => {
-  st.sheetMin = !!on; document.body.classList.toggle('sheetMin', st.sheetMin);
-  sheetBtn.setAttribute('aria-expanded', String(!st.sheetMin));
-  sheetBtn.setAttribute('aria-label', st.sheetMin ? 'Leiste ausklappen' : 'Leiste einklappen');
+// Drei Stellungen: 0 halb (Start: Aufgaben sichtbar, der Garten bekommt etwa 60 % der Höhe), 1 eingeklappt, 2 ganz offen.
+const SH_HALF = 0, SH_MIN = 1, SH_FULL = 2;
+const setSheet = (v, keep) => {
+  st.sheetMin = v; document.body.classList.toggle('sheetMin', v === SH_MIN); document.body.classList.toggle('sheetFull', v === SH_FULL);
+  sheetBtn.setAttribute('aria-expanded', String(v !== SH_MIN));
+  sheetBtn.setAttribute('aria-label', v === SH_MIN ? 'Leiste ausklappen' : v === SH_HALF ? 'Leiste ganz öffnen' : 'Leiste verkleinern');
+  sheetBtn.dataset.sheet = ['half', 'min', 'full'][v];
   if (!keep) save();
 };
-const sheetOpen = () => { if (st.sheetMin) setSheetMin(false); };
+const setSheetMin = (on, keep) => setSheet(on ? SH_MIN : SH_HALF, keep);
+// wer etwas tun will (Beet, Baum, Tour), braucht mindestens die halbe Leiste
+const sheetOpen = () => { if (st.sheetMin === SH_MIN) setSheet(SH_HALF); };
 {
-  // Antippen schaltet um; Wischen nach unten klappt ein, nach oben aus (der Klick danach zählt dann nicht)
+  // Antippen: halb oder eingeklappt wird ganz, ganz wird halb; Wischen nach oben zeigt mehr, nach unten weniger
   let y0 = null, swiped = false;
   sheetBtn.addEventListener('pointerdown', (e) => { y0 = e.clientY; swiped = false; try { sheetBtn.setPointerCapture(e.pointerId); } catch (err) { /* ohne Capture */ } });
-  sheetBtn.addEventListener('pointerup', (e) => { if (y0 == null) return; const dy = e.clientY - y0; y0 = null; if (Math.abs(dy) > 24) { swiped = true; setSheetMin(dy > 0); } });
-  sheetBtn.addEventListener('click', () => { if (swiped) { swiped = false; return; } setSheetMin(!st.sheetMin); });
+  sheetBtn.addEventListener('pointerup', (e) => { if (y0 == null) return; const dy = e.clientY - y0; y0 = null; if (Math.abs(dy) > 24) { swiped = true; const o = [SH_MIN, SH_HALF, SH_FULL], i = o.indexOf(st.sheetMin) + (dy > 0 ? -1 : 1); setSheet(o[Math.max(0, Math.min(2, i))]); } });
+  sheetBtn.addEventListener('click', () => { if (swiped) { swiped = false; return; } setSheet(st.sheetMin === SH_FULL ? SH_HALF : SH_FULL); });
 }
-setSheetMin(st.sheetMin, true);
+setSheet(st.sheetMin, true);
 
 // Info-Knopf: Version, was neu ist, was geplant ist (Inhalt aus src/info.json, beim Bauen als INFO eingesetzt).
 // Ein Punkt am Knopf zeigt eine Version, die man noch nicht angesehen hat; beim allerersten Besuch gibt es keinen Punkt.

@@ -37,7 +37,7 @@ test('Handy im Cozy-Modus: Panel, Jahreszeiten, Figuren-Editor passen', async ({
   expect(wide).toBeLessThanOrEqual(1);
   await page.locator('#tTime').click();
   await expect(page.locator('#czBar')).toBeVisible();
-  await page.click('.czTempo [data-cs="1"]');
+  await page.click('.tempo [data-s="1"]');
   expect(await page.evaluate(() => window.__st.speed)).toBe(1);
   expect(errors).toEqual([]);
 });
@@ -69,7 +69,9 @@ test('Handy: untere Leiste wegklappen zum Zuschauen, bleibt gespeichert, Beet an
   const h0 = await stageH();
   await expect(page.locator('#sheetTog')).toBeVisible();
   await expect(page.locator('#sheetTog')).toHaveAttribute('aria-expanded', 'true');
-  await page.click('#sheetTog');
+  // das Blatt startet halb; nach unten wischen klappt es ganz ein
+  const g = await page.locator('#sheetTog').boundingBox();
+  await page.mouse.move(g.x + g.width / 2, g.y + 8); await page.mouse.down(); await page.mouse.move(g.x + g.width / 2, g.y + 80, { steps: 4 }); await page.mouse.up();
   await expect(page.locator('#sheetTog')).toHaveAttribute('aria-expanded', 'false');
   await expect(page.locator('#modeSeg')).toBeHidden();
   await expect(page.locator('#secPlant')).toBeHidden();

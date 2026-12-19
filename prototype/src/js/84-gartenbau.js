@@ -45,7 +45,7 @@ const REALSPEED = 0.0000115741; // ein Tag je Tag
 ACT.realCal = () => {
   st.realCal = !st.realCal; setCalendar(st.realCal);
   if (st.realCal) { catchUpYears(); if (st.year === NOWY) st.day = TODAY; setSpeed(REALSPEED); }
-  else { if (st.year === NOWY) st.day = TODAY; if (st.speed === REALSPEED) setSpeed(0.0166667); } // ohne echten Kalender wieder das übliche Tempo
+  else { if (st.year === NOWY) st.day = TODAY; if (st.speed === REALSPEED) setSpeed(0.05); } // ohne echten Kalender wieder das übliche Tempo
   WX = genWX(st.year, GARD.loc); planVer++; runSim(); drawWheel(); updWheel(); refresh(true); scheduleThumbs(); save();
 };
 // mit echtem Kalender: verpasste Gartenjahre nachholen (Bilanz nur für das letzte zeigen)

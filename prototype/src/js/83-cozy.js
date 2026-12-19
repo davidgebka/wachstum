@@ -273,10 +273,10 @@ const czRepeat = (t) => { const b = BEDS[t.b], d = Math.floor(st.day); return !!
 const czUrgent = (t) => (t.act === 'harvest' || t.act === 'harvestT' ? harvFirst(t) || harvLast(t, Math.floor(st.day)) : (URGENT.includes(t.act) && !czRepeat(t)) || (treeTask(t) && /^T:(fleeceT|waterT)/.test(t.act)));
 const czSkipStart = (week) => { const d = Math.floor(st.day); czSkip = { seen: czSigs(d), from: d, y: st.year, pend: null, until: week ? d + 7 : 0, sp0: czSkip ? czSkip.sp0 : st.speed }; setSpeed(6); };
 // nach dem Vorspulen weiter im Tempo von vorher (war es Pause, bleibt es Pause)
-const czSkipStop = (t) => { const m = czSkip && czSkip.mom, s0 = czSkip ? czSkip.sp0 : 0; czSkip = null; setSpeed(s0 > 0 && s0 < 6 ? s0 : 0); if (t) say(t, 4200); momTell(m); };
+const czSkipStop = (t) => { const m = czSkip && czSkip.mom, s0 = czSkip ? czSkip.sp0 : 0; czSkip = null; setSpeed(s0 > 0 && s0 < 6 ? s0 : 0); if (t) { if (isCozy()) say(t, 4200); else toast(t); } momTell(m); };
 // jeden neuen Tag: beim Vorspulen anhalten, wenn etwas Dringendes ansteht; Kleinigkeiten höchstens einmal pro Woche
-const czDay = (d) => {
-  czNewDay(d);
+const czDay = (d) => { czNewDay(d); czSkipDay(d); };
+const czSkipDay = (d) => {
   if (!czSkip) return;
   if (dlg.open) { czSkipStop(); return; }
   const ts = czTasks(d), fresh = ts.filter((t) => !czSkip.seen.has(t.sig)), urg = fresh.find(czUrgent);
@@ -297,9 +297,8 @@ const czBands = () => { const S = SEAS(), B = [[1, S.winterEnde - 1, '#b9c7cf', 
 czTimeEl.innerHTML = '<svg id="czBar" viewBox="0 0 300 54" role="slider" aria-label="Jahreszeiten: Tag wählen" aria-valuemin="1" aria-valuemax="365" tabindex="0">'
   + '<g id="czBands">' + czBands() + '</g>'
   + MON.map((t, i) => '<text x="' + czX(fromM(i + 0.5)).toFixed(1) + '" y="49" text-anchor="middle" font-size="8" font-weight="700" fill="currentColor" opacity=".45">' + t[0] + '</text>').join('')
-  + '<rect x="6" y="22" width="288" height="14" rx="7" fill="none" stroke="currentColor" stroke-opacity=".15"/><g id="czMark"><circle r="10" cy="29" fill="#fff" stroke="#e0603f" stroke-width="3"/><circle r="3.5" cy="29" fill="#e0603f"/></g></svg>'
-  + '<div class="czTempo" role="group" aria-label="Tempo"><button data-cs="0">Pause</button><button data-cs="0.05">Spielen</button><button data-cs="1">Schnell</button><button data-skip="1" aria-label="Vorspulen, bis etwas Wichtiges zu tun ist">Vorspulen</button><button data-skip="7" aria-label="Eine Woche vorspulen">1 Woche</button></div>';
-const czTempoMark = () => document.querySelectorAll('.czTempo button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.skip ? !!czSkip && !!czSkip.until === (x.dataset.skip === '7') : !czSkip && +x.dataset.cs === st.speed));
+  + '<rect x="6" y="22" width="288" height="14" rx="7" fill="none" stroke="currentColor" stroke-opacity=".15"/><g id="czMark"><circle r="10" cy="29" fill="#fff" stroke="#e0603f" stroke-width="3"/><circle r="3.5" cy="29" fill="#e0603f"/></g></svg>';
+const czTempoMark = () => document.querySelectorAll('.tempo button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.skip ? !!czSkip : !czSkip && +x.dataset.s === st.speed));
 // Zeit für einen Dialog anhalten (Samentüten, Gießfrage, Jahresbilanz): Ist man fertig, läuft sie im Tempo von vorher weiter.
 // Wer selbst ein Tempo wählt, hebt das Anhalten auf.
 let holdSp = null;
@@ -309,7 +308,7 @@ const holdCheck = () => { if (holdSp == null || holdBusy()) return; const s = ho
 // sichtbarer Hinweis, wenn die Zeit steht und kein Dialog der Grund ist
 let pauseOn = null;
 const pauseTick = () => { const on = isCozy() && st.speed === 0 && holdSp == null && !czSkip && !dlg.open && st.guide == null && st.tut == null && tourI < 0 && !st.watch; if (on === pauseOn) return; pauseOn = on; $('#pausePill').hidden = !on; };
-const setSpeed = (s) => { if (s > 0) holdSp = null; st.speed = s; document.querySelectorAll('.tempo button').forEach((x) => x.setAttribute('aria-pressed', +x.dataset.s === s)); czTempoMark(); };
+const setSpeed = (s) => { if (s > 0) holdSp = null; st.speed = s; czTempoMark(); };
 const updCzTime = () => { const d = st.day; if (SEAS() !== czBandsFor) $('#czBands').innerHTML = czBands(); $('#czMark').setAttribute('transform', 'translate(' + czX(d).toFixed(1) + ',0)'); $('#czBar').setAttribute('aria-valuenow', Math.floor(d)); $('#czBar').setAttribute('aria-valuetext', fmt(d)); czTempoMark(); };
 const czSet = (e) => { const r = $('#czBar').getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 300; st.day = Math.max(1, Math.min(365, Math.round((x - 6) / 288 * 365 + 1))); updWheel(); refresh(); };
 let czDrag = false;
@@ -317,7 +316,8 @@ $('#czBar').addEventListener('pointerdown', (e) => { czDrag = wDrag = true; $('#
 $('#czBar').addEventListener('pointermove', (e) => { if (czDrag) czSet(e); });
 $('#czBar').addEventListener('pointerup', () => { czDrag = wDrag = false; });
 $('#czBar').addEventListener('keydown', (e) => { const k = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 7, PageDown: -7 }[e.key]; if (k) { e.preventDefault(); st.day = Math.max(1, Math.min(365, Math.floor(st.day) + k)); updWheel(); refresh(); } });
-document.querySelectorAll('.czTempo button').forEach((b) => { b.onclick = () => { if (b.dataset.skip) { const wk = b.dataset.skip === '7'; if (czSkip && !!czSkip.until === wk) czSkipStop(); else czSkipStart(wk); return; } czSkip = null; holdSp = null; setSpeed(+b.dataset.cs); }; });
+// eine Zeitbedienung für alle Stufen; Vorspulen mit Umschalt: eine Woche
+document.querySelectorAll('.tempo button').forEach((b) => { b.onclick = (e) => { if (b.dataset.skip) { const wk = e.shiftKey; if (czSkip && (!wk || !!czSkip.until)) czSkipStop(); else czSkipStart(wk); return; } czSkip = null; holdSp = null; setSpeed(+b.dataset.s); }; });
 // ---------- Kamera und Umschalten ----------
 const isoAz = (a) => near(a - 45, 90, 0) + 45;
 const cozyRot = (dir) => { animTo({ az: isoAz(st.az) + 90 * dir, el: 30 }, 520); scheduleThumbs(600); };

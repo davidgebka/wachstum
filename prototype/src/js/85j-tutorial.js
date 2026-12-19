@@ -17,7 +17,7 @@ const TUT = [
   { k: 'saeen', t: 'Erstes Beet säen', x: () => 'Tippe auf ein Beet, dann auf ein freies Feld und auf „Säen und pflanzen“. Such dir eine Samentüte aus.', done: (b, n) => n.s > b.s },
   { k: 'giessen', t: 'Gießen', x: () => 'Pflanzen brauchen Wasser. Tippe in einem Beet mit Pflanzen auf „Gießen“. Deine Figur holt die Kanne.', done: (b, n) => n.w > b.w },
   { k: 'wetter', t: 'Wetter lesen', x: () => 'Oben stehen Tag, Wärme und Regen. Heiß und trocken heißt gießen. Nach Regen darf die Kanne stehen bleiben.', ok: true },
-  { k: 'rast', t: 'Pause machen', x: () => 'Tippe im Garten auf ' + chrNow().name + ' und dann auf „' + ((REG.pause && REG.pause.kopf) || 'Pause machen') + '“. Gärtnern darf gemütlich sein.', done: (b, n) => n.r },
+  { k: 'rast', get t() { return (REG.pause && REG.pause.kopf) || 'Pause machen'; }, x: () => 'Tippe im Garten auf ' + chrNow().name + ' und dann auf „' + ((REG.pause && REG.pause.kopf) || 'Pause machen') + '“. Gärtnern darf gemütlich sein.', done: (b, n) => n.r },
   { k: 'ernten', t: 'Ernten', x: () => 'Reifes erntest du im Beet oder bei den Aufgaben. Noch nichts reif? „Vorspulen“ lässt die Zeit laufen.', done: (b, n) => n.h > b.h },
   { k: 'kompost', t: 'Kompost', x: () => 'Kompost macht den Boden satt. Tippe im Beet auf „Kompost“ oder setze den Haufen im Garten um. Ist der Haufen noch nicht reif, geht es mit „Weiter“.', done: (b, n) => n.c > b.c, alt: true },
   { k: 'baeume', t: 'Bäume', x: () => 'Ein Obstbaum trägt jahrelang. Tippe auf „Obstbaum pflanzen“, such einen aus und wähle einen Platz.', done: (b, n) => n.t > b.t || n.t >= 6 },

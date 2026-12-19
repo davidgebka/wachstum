@@ -35,7 +35,7 @@ button:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid var
 .chip{height:38px;padding:0 14px;border-radius:19px;border:1px solid var(--line);background:var(--panel);font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;gap:7px}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip svg{width:16px;height:16px}
-#cubeBox{position:absolute;right:12px;top:10px;width:128px;display:flex;flex-direction:column;align-items:center;gap:6px}
+#cubeBox{position:absolute;z-index:3;right:12px;top:10px;width:128px;display:flex;flex-direction:column;align-items:center;gap:6px}
 #cube{width:118px;height:118px;display:block;cursor:pointer}
 .cubeBtns{display:grid;grid-template-columns:repeat(3,38px);gap:4px}
 .cubeBtns button{height:36px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0}
@@ -68,7 +68,7 @@ button:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid var
 dialog#away{border:0;border-radius:20px;padding:0;max-width:min(460px,calc(100vw - 24px));width:100%;background:var(--panel);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.25)}
 dialog#away::backdrop{background:rgba(20,28,22,.35)}
 #away .in{padding:20px 22px;display:flex;flex-direction:column;gap:12px;max-height:80vh;overflow:auto}
-#away h2{font-size:21px}
+#away h2{font-size:21px;margin:0}
 #away .rows,#dlg .rows{display:flex;flex-direction:column;gap:8px}
 #away .row,#dlg .row{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4}
 #away .row i,#dlg .row i{flex:none;width:28px;height:28px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:14px;font-weight:800;color:#fff}
@@ -114,7 +114,7 @@ aside{background:var(--panel);border-left:1px solid var(--line);display:flex;fle
 #coach .coachB{display:flex;gap:6px;flex-wrap:wrap}
 #coach button{height:32px;padding:0 12px;border-radius:16px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font-weight:800;font-size:12.5px}
 @keyframes coachP{0%,100%{box-shadow:0 0 0 0 rgba(224,96,63,.6)}50%{box-shadow:0 0 0 8px rgba(224,96,63,0)}}
-body.g0 .czBed.sad,.kennZeig,body.g0 .czBeds:not(:has(.sad)) .czBed,body.g0 .bedLbl,body.g1 .czAct.need,body.g1 .czBig.pickb,body.gsow .czBig,body.gsow .pk,body.gsow .czCell[aria-label^=frei],body.g2 .czBack .btn,body.g2 #czHome,body.g3 .czTempo [data-skip="1"]{animation:coachP 1.4s ease-in-out infinite;outline:2px solid #e0603f;outline-offset:1px}
+body.g0 .czBed.sad,.kennZeig,body.g0 .czBeds:not(:has(.sad)) .czBed,body.g0 .bedLbl,body.g1 .czAct.need,body.g1 .czBig.pickb,body.gsow .czBig,body.gsow .pk,body.gsow .czCell[aria-label^=frei],body.g2 .czBack .btn,body.g2 #czHome,body.g3 .tempo [data-skip="1"]{animation:coachP 1.4s ease-in-out infinite;outline:2px solid #e0603f;outline-offset:1px}
 .gesperrt{opacity:.42;filter:grayscale(.7);cursor:not-allowed}
 #czTools,#czKorb,#czVogel{display:none}
 body.cozy #czTools{display:flex;position:absolute;left:12px;bottom:14px;gap:8px;z-index:2}
@@ -163,14 +163,11 @@ body.guiding #czWatch{display:none}
 body.cozy #czNav{display:flex;position:absolute;right:12px;top:10px;gap:6px;z-index:3}
 #czNav button{width:46px;height:46px;border-radius:23px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 #czNav svg{width:20px;height:20px}
-body.cozy .chips,body.cozy #badge,body.cozy #cubeBox,body.cozy #strip,body.cozy #legBar,body.cozy #sunBar,body.cozy .crumbs,body.cozy .wheelRow,body.cozy .tempo,body.cozy #wheelTog,body.cozy .timeFoot,body.cozy .hot{display:none!important}
+body.cozy .chips,body.cozy #badge,body.cozy #cubeBox,body.cozy #strip,body.cozy #legBar,body.cozy #sunBar,body.cozy .crumbs,body.cozy .wheelRow,body.cozy #wheelTog,body.cozy .timeFoot,body.cozy .hot{display:none!important}
 body.cozy .top{right:170px}
 body.cozy #secTime{padding-top:12px}
 body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
 #czBar{width:100%;height:auto;display:block;touch-action:none;cursor:pointer;color:var(--ink)}
-.czTempo{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}.czTempo button{grid-column:span 2}.czTempo [data-skip="1"]{grid-column:span 4}
-.czTempo button{height:42px;border-radius:21px;border:1.5px solid var(--line);background:var(--panel);font-weight:800;font-size:13.5px;padding:0 4px}
-.czTempo button[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
 .czHead{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .czDay{display:flex;align-items:center;gap:10px}.czDay b{display:block;font-size:17px}.czDay span{font-size:13px;color:var(--mute);font-weight:700}
 .czWx svg{width:38px;height:38px;display:block}
@@ -222,9 +219,11 @@ body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
 .czAct{height:44px;padding:0 15px;border-radius:22px;border:2px solid var(--c);background:var(--panel);color:var(--ink);font-weight:800;font-size:14px}
 .czAct[aria-pressed=true]{background:var(--c);color:#fff}
 .czAct{display:inline-flex;flex-direction:column;justify-content:center;line-height:1.1}.czAct small{font-size:11px;font-weight:700;opacity:.75}
+@media (min-width:821px){.czActs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.czAct{height:auto;min-height:44px;padding:4px 6px;font-size:12.5px;white-space:normal;text-align:center;align-items:center}.czAct small{font-size:10.5px}#secPlant{-webkit-mask-image:linear-gradient(#000 calc(100% - 14px),transparent);mask-image:linear-gradient(#000 calc(100% - 14px),transparent)}}
 .czAct.need{background:color-mix(in srgb,var(--c) 16%,var(--panel));box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent);animation:needP 1.6s ease-in-out infinite}
 .czAct:disabled{opacity:.5;border-style:dashed}
 @keyframes needP{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 12%,transparent)}}
+@media (max-width:420px){#pausePill span{display:none}}
 @media (prefers-reduced-motion:reduce){.czAct.need{animation:none}}
 .czRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .czPlan{display:flex;flex-wrap:wrap;gap:6px}.czPlan span{background:var(--soft);border-radius:12px;padding:2px 4px 2px 10px;font-weight:700;font-size:13px;display:inline-flex;align-items:center}
@@ -313,6 +312,7 @@ h3{margin:4px 0 0;font-size:14px;font-weight:800}
 .act p{margin:0;flex:1;font-size:14px;line-height:1.35}
 .btn{height:44px;padding:0 16px;border-radius:22px;border:none;background:var(--acc);color:#fff;font-weight:800;font-size:14px;white-space:nowrap}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.sm{height:38px}
 .btn:disabled{opacity:.45;cursor:default}
 .rel{display:flex;flex-direction:column;gap:7px;font-size:14px}
 .rel div{display:flex;justify-content:space-between;gap:10px}
@@ -347,7 +347,7 @@ h3{margin:4px 0 0;font-size:14px;font-weight:800}
 .harv svg{width:100%;height:auto;display:block;cursor:pointer;touch-action:none}
 .wheelRow{display:flex;gap:14px;align-items:center}
 #wheel{width:220px;height:220px;flex:none;touch-action:none;cursor:grab}
-.tempo{display:grid;grid-template-columns:44px repeat(4,minmax(0,1fr));gap:4px;background:var(--soft);border-radius:16px;padding:4px}
+.tempo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--soft);border-radius:16px;padding:4px}
 .tempo button{height:40px;border-radius:12px;border:none;background:transparent;font-size:12.5px;font-weight:700;white-space:nowrap;padding:0 4px;display:flex;align-items:center;justify-content:center}
 .tempo button[aria-pressed=true]{background:var(--panel);box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:800}
 .legend{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}
@@ -357,7 +357,7 @@ h3{margin:4px 0 0;font-size:14px;font-weight:800}
 dialog#dlg{border:0;border-radius:20px;padding:0;max-width:min(520px,calc(100vw - 24px));width:100%;background:var(--panel);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.25)}
 dialog#dlg::backdrop{background:rgba(20,28,22,.35)}
 #dlg .in{padding:20px 22px;display:flex;flex-direction:column;gap:12px;max-height:84vh;overflow:auto}
-#dlg h2{font-size:21px;margin:0}#dlg h3{margin:4px 0 0;font-size:15px}
+#dlg h2{font-size:21px;margin:0}.dlgHead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.dlgHead:has(h2){min-height:36px}.dlgX{flex:none;margin:-4px -8px 0 auto;width:40px;height:40px;border-radius:20px;border:0;background:transparent;font-size:26px;line-height:1;font-weight:600;color:var(--mute)}.dlgX:hover{background:var(--soft)}#dlg .in>.btn,#away .in>.btn{align-self:flex-end}#dlg h3{margin:4px 0 0;font-size:15px}
 .btnrow{display:flex;flex-wrap:wrap;gap:8px}
 .btnrow .btn{flex:1 1 auto}
 h4{margin:2px 0 -2px;font-size:13.5px;font-weight:800}
@@ -427,7 +427,7 @@ table.cmp td+td,table.cmp th+th{text-align:right;font-variant-numeric:tabular-nu
 body.cozy #brushBar{bottom:92px}
 #seedSheet{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:min(660px,calc(100% - 24px));max-height:min(56%,430px);overflow:auto;z-index:6;background:var(--panel);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.22);padding:4px 14px 14px;overscroll-behavior:contain}#seedSheet[hidden]{display:none}#seedSheet .pks{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.ssHead{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;background:var(--panel);z-index:1;padding-top:8px}.ssHead h3{margin:4px 0 8px}.ssHead h3 small{display:block;font-size:12px;font-weight:600;color:var(--mute);text-transform:none;letter-spacing:0}.ssX{width:36px;height:36px;border-radius:18px;border:1.5px solid var(--line);background:var(--panel);font-size:20px;font-weight:700;flex:none}body.sheetOn #czTools,body.sheetOn #czKorb,body.sheetOn #czVogel{visibility:hidden}
 #objMenu{position:absolute;left:0;top:0;z-index:6;width:250px;background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:8px 10px 10px;box-shadow:0 8px 22px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:6px}#objMenu[hidden]{display:none}#objMenu p{margin:0;font-size:12.5px;font-weight:600;color:var(--mute);line-height:1.35}.omHead{display:flex;align-items:center;justify-content:space-between}.omHead b{font-size:15px}.omX{width:30px;height:30px;border-radius:15px;border:1.5px solid var(--line);background:var(--panel);font-size:17px;font-weight:700}.omB{min-height:38px;border-radius:19px;border:1.5px solid var(--line);background:var(--panel);font-weight:800;font-size:13px;text-align:left;padding:4px 14px}.omB.need{background:var(--ok);border-color:var(--ok);color:#fff}.omB[disabled]{opacity:.45}
-#pausePill{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);z-index:4;height:36px;border-radius:18px;border:0;background:var(--ink);color:var(--bg);font-weight:800;font-size:13.5px;padding:0 6px 0 14px;display:flex;align-items:center;gap:8px;box-shadow:0 4px 14px rgba(0,0,0,.18)}#pausePill[hidden]{display:none}#pausePill b{background:var(--bg);color:var(--ink);border-radius:14px;height:28px;display:flex;align-items:center;padding:0 10px}
+#pausePill{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:4;height:30px;border-radius:15px;border:0;background:var(--ink);color:var(--bg);font-weight:800;font-size:12px;padding:0 4px 0 11px;display:flex;align-items:center;gap:6px;box-shadow:0 2px 8px rgba(0,0,0,.18);opacity:.92}#pausePill[hidden]{display:none}#pausePill b{background:var(--bg);color:var(--ink);border-radius:12px;height:22px;display:flex;align-items:center;padding:0 9px;font-size:12px}
 #print{display:none}
 @media print{
  body.printing{overflow:visible;height:auto;background:#fff;color:#000}
@@ -442,15 +442,16 @@ body.cozy #brushBar{bottom:92px}
 }
 @media (max-width:820px){
  #app{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
- aside{border-left:0;border-top:1px solid var(--line);max-height:48vh;border-radius:18px 18px 0 0;margin-top:-18px;position:relative;z-index:3;box-shadow:0 -8px 24px rgba(0,0,0,.08)}
+ aside{border-left:0;border-top:1px solid var(--line);height:40vh;max-height:none;border-radius:18px 18px 0 0;margin-top:-18px;position:relative;z-index:3;box-shadow:0 -8px 24px rgba(0,0,0,.08)}
  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:10px 14px 0}
  .asHead{padding:2px 14px 0}.pks{grid-template-columns:repeat(2,minmax(0,1fr))}
- #sheetTog{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:24px;padding:0;border:0;background:transparent;flex:none;touch-action:none;color:var(--mute);font-weight:800;font-size:13.5px}
+ #sheetTog{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:44px;padding:0;border:0;background:transparent;flex:none;touch-action:none;color:var(--mute);font-weight:800;font-size:13.5px}
  #sheetTog .grip{width:46px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--mute) 45%,transparent)}
  #sheetTog .sheetLbl{display:none;align-items:center;gap:6px}#sheetTog .sheetLbl svg{width:16px;height:16px}
- body.sheetMin aside>:not(#sheetTog){display:none!important}
+ body:not(.sheetFull) .czHead{display:none}body.sheetFull aside{height:auto;max-height:48vh}body.sheetMin aside{height:auto}body.sheetMin aside>:not(#sheetTog){display:none!important}
+ #pausePill{height:44px;border-radius:22px;bottom:30px;padding:0 5px 0 12px;font-size:12.5px}#pausePill b{height:34px;border-radius:17px;padding:0 12px}
  body.sheetMin #sheetTog{height:46px;flex-direction:column;gap:4px;padding-bottom:env(safe-area-inset-bottom)}body.sheetMin #sheetTog .sheetLbl{display:flex}
- #bubble{max-width:190px;padding:6px 8px 6px 10px;border-radius:14px}#bubble p{font-size:12.5px}#bubble button{height:34px;padding:0 11px;font-size:13px}
+ #bubble{max-width:190px;padding:6px 8px 6px 10px;border-radius:14px}#bubble p{font-size:12.5px}#bubble button{height:44px;padding:0 11px;font-size:13px}
  body.cozy .top{right:160px}
  body.cozy #czTools,body.cozy #czKorb{bottom:30px}body.cozy #czVogel{bottom:84px}#czTools button{width:48px;height:48px}#czTools button svg{width:30px;height:30px}body.cozy #czKorb{height:46px}
  #coach{max-width:none;width:calc(100vw - 32px);display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:center;padding:7px 10px;border-radius:14px}#coach span{grid-column:1;font-size:10px}#coach b{grid-column:1;font-size:14px;margin:0}#coach p{grid-column:1/3;font-size:12px;margin:3px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}#coach .coachB{grid-column:2;grid-row:1/3;flex-direction:column}#coach button{grid-column:2;grid-row:1/3;height:30px;padding:0 10px;font-size:12px}
@@ -475,7 +476,16 @@ body.cozy #brushBar{bottom:92px}
  .chip{height:34px;padding:0 11px;font-size:12.5px;gap:5px;flex:none}
  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;align-self:stretch;margin-right:0;padding:0 22px 2px 0;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);-webkit-overflow-scrolling:touch;touch-action:pan-x}
  .chips::-webkit-scrollbar{display:none}
- .bedLbl small{display:none}.bedLbl{height:30px;font-size:12.5px}
+ .bedLbl small{display:none}.bedLbl{height:44px;font-size:12.5px;min-width:44px}
+ /* Tippziele mindestens 44 px (Interface-Review C7) */
+ #cubeBox{width:140px}.cubeBtns{grid-template-columns:repeat(3,44px)}.cubeBtns button{height:44px}.top{right:154px}body.cozy .top{right:160px}
+ .tempo button{height:44px}.czBack .btn{height:44px}
+ #backG{height:44px;border-radius:22px}.crumbs button{min-height:44px}.crumbs{margin-bottom:-8px}
+ #infoBtn{width:44px;height:44px}.modeSeg button{height:44px}.tabs button{height:44px}.chip{height:44px}.btn.sm{height:44px}.mini,.tcuts .mini,.tsug .mini{min-height:44px;height:44px;min-width:44px}
+ #czNav2 button{height:44px}#czNav2 button{width:44px}body.cozy #czNav2{top:62px}body.cozy #czSndPop:not([hidden]){top:62px;right:62px}
+ #dlg summary,#away summary{min-height:44px;display:flex;align-items:center}.dlgX{width:44px;height:44px}
+ .cseg button{height:44px}.chrBtns .btn{height:44px}.chrRow input{height:44px}.seg button{min-height:44px}.chipb{min-height:44px}.fld input,.fld select,.fld textarea,.bName{min-height:44px}.plan span button,.czPlan button{width:44px;height:44px}.omX{width:44px;height:44px}#dlg .in>*,#away .in>*{flex-shrink:0}
+ .tick{width:44px;height:44px;margin:-11px;border:0;background:none!important}.tick::before{inset:11px;border:2px solid var(--line);border-radius:7px;background:var(--panel)}.tick[aria-pressed=true]::before{background:var(--ok);border-color:var(--ok)}.tick[aria-pressed=true]::after{left:19px;top:14px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -531,7 +541,7 @@ body.cozy #brushBar{bottom:92px}
 <div id="strip" role="group" aria-label="Zeitstreifen: Momentaufnahmen der Saison"></div>
 <div id="objMenu" hidden role="dialog" aria-label="Was tun?"></div>
 <div id="seedSheet" hidden role="dialog" aria-label="Samentüten"></div>
-<button id="pausePill" hidden aria-label="Die Zeit steht. Weiter spielen">Pausiert <b>Weiter ▶</b></button>
+<button id="pausePill" hidden aria-label="Die Zeit steht. Weiter spielen"><span>Pausiert</span> <b>Weiter ▶</b></button>
 <div id="placeBar" class="bar2"><span id="placeT"></span><button id="placeGo" hidden>Hier pflanzen</button><button id="placeOff">Abbrechen</button></div>
 <div id="brushBar"><span id="brushT"></span><button id="brushRow">Ganze Reihe</button><button id="brushAll">Alle freien</button><button id="brushOff">Fertig</button></div>
 <div id="nogl">Dieser Browser zeigt kein WebGL. Der Prototyp braucht es für die 3D-Ansicht.</div>
@@ -549,13 +559,12 @@ body.cozy #brushBar{bottom:92px}
 <div class="legend" id="legend"></div>
 </div>
 <div class="tempo" role="group" aria-label="Tempo">
-<button data-s="0" aria-label="Pause"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg></button>
-<button data-s="0.0000115741" aria-label="Echtzeit: ein Tag pro Tag">Echt</button>
-<button data-s="0.0166667" aria-pressed="true" aria-label="Ein Tag pro Minute">Tag/Min</button>
-<button data-s="1" aria-label="Ein Tag pro Sekunde">Tag/Sek</button>
-<button data-s="7" aria-label="Eine Woche pro Sekunde">Woche/Sek</button>
+<button data-s="0" aria-label="Pause: die Zeit steht">Pause</button>
+<button data-s="0.05" aria-label="Spielen: gemütliches Tempo">Spielen</button>
+<button data-s="1" aria-label="Schnell: ein Tag pro Sekunde">Schnell</button>
+<button data-skip="1" aria-label="Vorspulen, bis etwas Wichtiges zu tun ist (mit Umschalt: eine Woche)">Vorspulen</button>
 </div>
-<div class="timeFoot" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="note" style="min-width:0">Wachstum stark vereinfacht, Werte sind Beispiele.</span><span style="display:flex;gap:6px;flex:none"><button class="btn ghost" id="doAway" style="height:38px">Rückblick</button><button class="btn ghost" id="toToday" style="height:38px">Heute</button></span></div>
+<div class="timeFoot" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="note" style="min-width:0">Wachstum stark vereinfacht, Werte sind Beispiele.</span><span style="display:flex;gap:6px;flex:none"><button class="btn ghost sm" id="doAway">Rückblick</button><button class="btn ghost sm" id="toToday">Heute</button></span></div>
 </section>
 </aside>
 </div>
@@ -976,7 +985,7 @@ REGIONS.sued = {
   // Dachüberstand); regen: Plätze unter dem Dach bei Regen; dauer: Sekunden Echtzeit am Werktag, am Wochenende oder bei Regen unter
   // dem Dach die zweite Zahl; sprueche: Satz-Liste (Schlüssel rast in 64-sprueche.js); kopf: Beschriftung im Menü der Figur.
   pause: {
-    n: 'Vesper', kopf: 'Pause machen', ort: ['werkbank', 'schwelle', 'rasenrand', 'mauer', 'bank', 'stuhl'], heiss: ['baum', 'werkbank', 'schwelle'], regen: ['werkbank', 'schwelle'], schatten: 25, dauer: [26, 48],
+    n: 'Vesper', kopf: 'Vesper machen', ort: ['werkbank', 'schwelle', 'rasenrand', 'mauer', 'bank', 'stuhl'], heiss: ['baum', 'werkbank', 'schwelle'], regen: ['werkbank', 'schwelle'], schatten: 25, dauer: [26, 48],
     essen: ['brot', 'radi', 'brezel', 'speck', 'kaese'], trinken: ['most', 'apfelsaft'],
     sprueche: [
       'Zeit für ein Vesper, ha jo.',
@@ -2815,7 +2824,7 @@ const sanChr = (o) => {
   r.wetter = o.wetter !== false; // Kleidung nach Wetter
   return r;
 };
-const S0 = { lvl: 'garden', bed: 0, close: false, day: TODAY, year: Y0, speed: 1 / 60, az: 45, el: 30, ppm: 0, tx: 0, ty: 0.3, tz: -0.1, sel: 2, roots: false, sun: false, soil: false, water: false, health: false, edit: false, gedit: false, seen: TODAY, seenY: Y0, hour: 17, snap: true, strip: true, hedgehog: false, realCal: false, vpick: {}, done: {}, reiser: {}, tour: 0, yrs: {}, goals: {}, seeds: {}, brush: null, mode: 'plan', chr: null, pick: [], guide: null, wish: null, wAsk: null, chrAuto: 0, gloss: {}, rcp: {}, rec: {}, t0: null, sound: false, music: false, vol: null, follow: false, watch: false, meadow: null, vb: {}, feed: null, tut: null };
+const S0 = { lvl: 'garden', bed: 0, close: false, day: TODAY, year: Y0, speed: 0.05, az: 45, el: 30, ppm: 0, tx: 0, ty: 0.3, tz: -0.1, sel: 2, roots: false, sun: false, soil: false, water: false, health: false, edit: false, gedit: false, seen: TODAY, seenY: Y0, hour: 17, snap: true, strip: true, hedgehog: false, realCal: false, vpick: {}, done: {}, reiser: {}, tour: 0, yrs: {}, goals: {}, seeds: {}, brush: null, mode: 'plan', chr: null, pick: [], guide: null, wish: null, wAsk: null, chrAuto: 0, gloss: {}, rcp: {}, rec: {}, t0: null, sound: false, music: false, vol: null, follow: false, watch: false, meadow: null, vb: {}, feed: null, tut: null };
 // Cozy: so viele Tage läuft die Zeit höchstens weiter, während niemand zuschaut (Planung: 120)
 const AWAYCZ = 7;
 const st = Object.assign({}, S0, HOT.st || {});
@@ -2873,8 +2882,8 @@ const sanData = () => {
   if (HIST && typeof HIST === 'object') Object.entries(HIST).forEach(([k, v]) => { if (okK(k) && Array.isArray(v)) H2[k] = v.filter(Array.isArray).slice(-6).map((e) => [Math.round(fin(e[0], 2000, 2200, Y0)), cleanTxt(e[1], 80)]); });
   CARRY = C2; HIST = H2;
   st.year = Math.round(fin(st.year, 2000, 2200, Y0)); st.seenY = Math.round(fin(st.seenY, 2000, 2200, st.year));
-  st.day = fin(st.day, 1, 365.99, TODAY); st.seen = Math.round(fin(st.seen, 1, 366, st.day)); st.speed = fin(st.speed, 0, 7, 1 / 60); st.hour = fin(st.hour, 5, 21.5, 17);
-  st.realCal = !!st.realCal; st.wheelMin = !!st.wheelMin; st.sheetMin = !!st.sheetMin; st.infoSeen = typeof st.infoSeen === 'string' ? st.infoSeen.slice(0, 12) : '';
+  st.day = fin(st.day, 1, 365.99, TODAY); st.seen = Math.round(fin(st.seen, 1, 366, st.day)); st.speed = fin(st.speed, 0, 7, 0.05); st.hour = fin(st.hour, 5, 21.5, 17);
+  st.realCal = !!st.realCal; if (!st.realCal && st.speed > 0) st.speed = st.speed < 0.5 ? 0.05 : 1; /* nur noch Spielen und Schnell */ st.wheelMin = !!st.wheelMin; st.sheetMin = st.sheetMin === true ? 1 : [0, 1, 2].includes(st.sheetMin) ? st.sheetMin : 0; st.infoSeen = typeof st.infoSeen === 'string' ? st.infoSeen.slice(0, 12) : '';
   // Ansicht, nicht Modell: Modus und Figur ändern nichts an der Simulation
   st.mode = st.mode === 'cozy' ? 'cozy' : 'plan'; st.chr = sanChr(st.chr);
   // Stufe: Planen schließt Zuschauen aus; ein fehlendes oder kaputtes Tutorialfeld heißt „alles frei“ (alte Spielstände)
@@ -2915,7 +2924,7 @@ LAT = locNow().lat * Math.PI / 180; WX = genWX(st.year, GARD.loc);
 const snapState = () => ({ st: Object.assign({}, st, { edit: false, gedit: false }), gard: packGarden(), acts: ACTS, tacts: TACTS, autoWater, carry: CARRY, hist: HIST, jour: JOUR, realwx: REALWX });
 const save = () => {
   if (!store) return;
-  try { const s = snapState(); store.setItem(SKEY, JSON.stringify({ v: 2, gv: GV, t: Date.now(), day: st.day, speed: st.speed, seen: st.seen, autoWater, gard: s.gard, acts: ACTS, tacts: TACTS, carry: CARRY, hist: HIST, jour: JOUR, realwx: REALWX, st: { year: st.year, seenY: st.seenY, realCal: st.realCal, done: st.done, vpick: st.vpick, rotNext: st.rotNext, heap0: st.heap0, wheelMin: !!st.wheelMin, mode: st.mode, chr: st.chr, pick: st.pick, hedgehog: st.hedgehog, tour: st.tour, yrs: st.yrs, goals: st.goals, seeds: st.seeds, reiser: st.reiser, hour: st.hour, guide: st.guide, wAsk: st.wAsk, chrAuto: st.chrAuto, gloss: st.gloss, rcp: st.rcp, rec: st.rec, t0: st.t0, wish: st.wish, grass: st.grass, sound: !!st.sound, music: !!st.music, vol: st.vol, follow: !!st.follow, watch: !!st.watch, meadow: st.meadow, vb: st.vb, feed: st.feed, sheetMin: !!st.sheetMin, infoSeen: st.infoSeen, tut: st.tut } })); store.setItem(PKEY, JSON.stringify({ v: 1, reg: REGNEXT || REGK, st: Object.fromEntries(PROF.map((k) => [k, st[k]])) })); } catch (e) { /* voll oder gesperrt */ }
+  try { const s = snapState(); store.setItem(SKEY, JSON.stringify({ v: 2, gv: GV, t: Date.now(), day: st.day, speed: st.speed, seen: st.seen, autoWater, gard: s.gard, acts: ACTS, tacts: TACTS, carry: CARRY, hist: HIST, jour: JOUR, realwx: REALWX, st: { year: st.year, seenY: st.seenY, realCal: st.realCal, done: st.done, vpick: st.vpick, rotNext: st.rotNext, heap0: st.heap0, wheelMin: !!st.wheelMin, mode: st.mode, chr: st.chr, pick: st.pick, hedgehog: st.hedgehog, tour: st.tour, yrs: st.yrs, goals: st.goals, seeds: st.seeds, reiser: st.reiser, hour: st.hour, guide: st.guide, wAsk: st.wAsk, chrAuto: st.chrAuto, gloss: st.gloss, rcp: st.rcp, rec: st.rec, t0: st.t0, wish: st.wish, grass: st.grass, sound: !!st.sound, music: !!st.music, vol: st.vol, follow: !!st.follow, watch: !!st.watch, meadow: st.meadow, vb: st.vb, feed: st.feed, sheetMin: st.sheetMin, infoSeen: st.infoSeen, tut: st.tut } })); store.setItem(PKEY, JSON.stringify({ v: 1, reg: REGNEXT || REGK, st: Object.fromEntries(PROF.map((k) => [k, st[k]])) })); } catch (e) { /* voll oder gesperrt */ }
 };
 window.claude?.hot?.snapshot?.(snapState);
 let cutVer = 0;
@@ -5356,21 +5365,26 @@ const soilMood = (c, d) => { const w = wAt(c, d), comp = ACTS.some((e) => e.t ==
 // Wer ein Beet oder einen Baum antippt, will etwas tun: Dann geht die Leiste von selbst wieder auf (focusBed, selectTree).
 // Auf dem Desktop ist der Griff ausgeblendet und die Einstellung ohne Wirkung (nur CSS in der Handy-Ansicht).
 const sheetBtn = $('#sheetTog');
-const setSheetMin = (on, keep) => {
-  st.sheetMin = !!on; document.body.classList.toggle('sheetMin', st.sheetMin);
-  sheetBtn.setAttribute('aria-expanded', String(!st.sheetMin));
-  sheetBtn.setAttribute('aria-label', st.sheetMin ? 'Leiste ausklappen' : 'Leiste einklappen');
+// Drei Stellungen: 0 halb (Start: Aufgaben sichtbar, der Garten bekommt etwa 60 % der Höhe), 1 eingeklappt, 2 ganz offen.
+const SH_HALF = 0, SH_MIN = 1, SH_FULL = 2;
+const setSheet = (v, keep) => {
+  st.sheetMin = v; document.body.classList.toggle('sheetMin', v === SH_MIN); document.body.classList.toggle('sheetFull', v === SH_FULL);
+  sheetBtn.setAttribute('aria-expanded', String(v !== SH_MIN));
+  sheetBtn.setAttribute('aria-label', v === SH_MIN ? 'Leiste ausklappen' : v === SH_HALF ? 'Leiste ganz öffnen' : 'Leiste verkleinern');
+  sheetBtn.dataset.sheet = ['half', 'min', 'full'][v];
   if (!keep) save();
 };
-const sheetOpen = () => { if (st.sheetMin) setSheetMin(false); };
+const setSheetMin = (on, keep) => setSheet(on ? SH_MIN : SH_HALF, keep);
+// wer etwas tun will (Beet, Baum, Tour), braucht mindestens die halbe Leiste
+const sheetOpen = () => { if (st.sheetMin === SH_MIN) setSheet(SH_HALF); };
 {
-  // Antippen schaltet um; Wischen nach unten klappt ein, nach oben aus (der Klick danach zählt dann nicht)
+  // Antippen: halb oder eingeklappt wird ganz, ganz wird halb; Wischen nach oben zeigt mehr, nach unten weniger
   let y0 = null, swiped = false;
   sheetBtn.addEventListener('pointerdown', (e) => { y0 = e.clientY; swiped = false; try { sheetBtn.setPointerCapture(e.pointerId); } catch (err) { /* ohne Capture */ } });
-  sheetBtn.addEventListener('pointerup', (e) => { if (y0 == null) return; const dy = e.clientY - y0; y0 = null; if (Math.abs(dy) > 24) { swiped = true; setSheetMin(dy > 0); } });
-  sheetBtn.addEventListener('click', () => { if (swiped) { swiped = false; return; } setSheetMin(!st.sheetMin); });
+  sheetBtn.addEventListener('pointerup', (e) => { if (y0 == null) return; const dy = e.clientY - y0; y0 = null; if (Math.abs(dy) > 24) { swiped = true; const o = [SH_MIN, SH_HALF, SH_FULL], i = o.indexOf(st.sheetMin) + (dy > 0 ? -1 : 1); setSheet(o[Math.max(0, Math.min(2, i))]); } });
+  sheetBtn.addEventListener('click', () => { if (swiped) { swiped = false; return; } setSheet(st.sheetMin === SH_FULL ? SH_HALF : SH_FULL); });
 }
-setSheetMin(st.sheetMin, true);
+setSheet(st.sheetMin, true);
 
 // Info-Knopf: Version, was neu ist, was geplant ist (Inhalt aus src/info.json, beim Bauen als INFO eingesetzt).
 // Ein Punkt am Knopf zeigt eine Version, die man noch nicht angesehen hat; beim allerersten Besuch gibt es keinen Punkt.
@@ -6807,10 +6821,10 @@ const czRepeat = (t) => { const b = BEDS[t.b], d = Math.floor(st.day); return !!
 const czUrgent = (t) => (t.act === 'harvest' || t.act === 'harvestT' ? harvFirst(t) || harvLast(t, Math.floor(st.day)) : (URGENT.includes(t.act) && !czRepeat(t)) || (treeTask(t) && /^T:(fleeceT|waterT)/.test(t.act)));
 const czSkipStart = (week) => { const d = Math.floor(st.day); czSkip = { seen: czSigs(d), from: d, y: st.year, pend: null, until: week ? d + 7 : 0, sp0: czSkip ? czSkip.sp0 : st.speed }; setSpeed(6); };
 // nach dem Vorspulen weiter im Tempo von vorher (war es Pause, bleibt es Pause)
-const czSkipStop = (t) => { const m = czSkip && czSkip.mom, s0 = czSkip ? czSkip.sp0 : 0; czSkip = null; setSpeed(s0 > 0 && s0 < 6 ? s0 : 0); if (t) say(t, 4200); momTell(m); };
+const czSkipStop = (t) => { const m = czSkip && czSkip.mom, s0 = czSkip ? czSkip.sp0 : 0; czSkip = null; setSpeed(s0 > 0 && s0 < 6 ? s0 : 0); if (t) { if (isCozy()) say(t, 4200); else toast(t); } momTell(m); };
 // jeden neuen Tag: beim Vorspulen anhalten, wenn etwas Dringendes ansteht; Kleinigkeiten höchstens einmal pro Woche
-const czDay = (d) => {
-  czNewDay(d);
+const czDay = (d) => { czNewDay(d); czSkipDay(d); };
+const czSkipDay = (d) => {
   if (!czSkip) return;
   if (dlg.open) { czSkipStop(); return; }
   const ts = czTasks(d), fresh = ts.filter((t) => !czSkip.seen.has(t.sig)), urg = fresh.find(czUrgent);
@@ -6831,9 +6845,8 @@ const czBands = () => { const S = SEAS(), B = [[1, S.winterEnde - 1, '#b9c7cf', 
 czTimeEl.innerHTML = '<svg id="czBar" viewBox="0 0 300 54" role="slider" aria-label="Jahreszeiten: Tag wählen" aria-valuemin="1" aria-valuemax="365" tabindex="0">'
   + '<g id="czBands">' + czBands() + '</g>'
   + MON.map((t, i) => '<text x="' + czX(fromM(i + 0.5)).toFixed(1) + '" y="49" text-anchor="middle" font-size="8" font-weight="700" fill="currentColor" opacity=".45">' + t[0] + '</text>').join('')
-  + '<rect x="6" y="22" width="288" height="14" rx="7" fill="none" stroke="currentColor" stroke-opacity=".15"/><g id="czMark"><circle r="10" cy="29" fill="#fff" stroke="#e0603f" stroke-width="3"/><circle r="3.5" cy="29" fill="#e0603f"/></g></svg>'
-  + '<div class="czTempo" role="group" aria-label="Tempo"><button data-cs="0">Pause</button><button data-cs="0.05">Spielen</button><button data-cs="1">Schnell</button><button data-skip="1" aria-label="Vorspulen, bis etwas Wichtiges zu tun ist">Vorspulen</button><button data-skip="7" aria-label="Eine Woche vorspulen">1 Woche</button></div>';
-const czTempoMark = () => document.querySelectorAll('.czTempo button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.skip ? !!czSkip && !!czSkip.until === (x.dataset.skip === '7') : !czSkip && +x.dataset.cs === st.speed));
+  + '<rect x="6" y="22" width="288" height="14" rx="7" fill="none" stroke="currentColor" stroke-opacity=".15"/><g id="czMark"><circle r="10" cy="29" fill="#fff" stroke="#e0603f" stroke-width="3"/><circle r="3.5" cy="29" fill="#e0603f"/></g></svg>';
+const czTempoMark = () => document.querySelectorAll('.tempo button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.skip ? !!czSkip : !czSkip && +x.dataset.s === st.speed));
 // Zeit für einen Dialog anhalten (Samentüten, Gießfrage, Jahresbilanz): Ist man fertig, läuft sie im Tempo von vorher weiter.
 // Wer selbst ein Tempo wählt, hebt das Anhalten auf.
 let holdSp = null;
@@ -6843,7 +6856,7 @@ const holdCheck = () => { if (holdSp == null || holdBusy()) return; const s = ho
 // sichtbarer Hinweis, wenn die Zeit steht und kein Dialog der Grund ist
 let pauseOn = null;
 const pauseTick = () => { const on = isCozy() && st.speed === 0 && holdSp == null && !czSkip && !dlg.open && st.guide == null && st.tut == null && tourI < 0 && !st.watch; if (on === pauseOn) return; pauseOn = on; $('#pausePill').hidden = !on; };
-const setSpeed = (s) => { if (s > 0) holdSp = null; st.speed = s; document.querySelectorAll('.tempo button').forEach((x) => x.setAttribute('aria-pressed', +x.dataset.s === s)); czTempoMark(); };
+const setSpeed = (s) => { if (s > 0) holdSp = null; st.speed = s; czTempoMark(); };
 const updCzTime = () => { const d = st.day; if (SEAS() !== czBandsFor) $('#czBands').innerHTML = czBands(); $('#czMark').setAttribute('transform', 'translate(' + czX(d).toFixed(1) + ',0)'); $('#czBar').setAttribute('aria-valuenow', Math.floor(d)); $('#czBar').setAttribute('aria-valuetext', fmt(d)); czTempoMark(); };
 const czSet = (e) => { const r = $('#czBar').getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 300; st.day = Math.max(1, Math.min(365, Math.round((x - 6) / 288 * 365 + 1))); updWheel(); refresh(); };
 let czDrag = false;
@@ -6851,7 +6864,8 @@ $('#czBar').addEventListener('pointerdown', (e) => { czDrag = wDrag = true; $('#
 $('#czBar').addEventListener('pointermove', (e) => { if (czDrag) czSet(e); });
 $('#czBar').addEventListener('pointerup', () => { czDrag = wDrag = false; });
 $('#czBar').addEventListener('keydown', (e) => { const k = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 7, PageDown: -7 }[e.key]; if (k) { e.preventDefault(); st.day = Math.max(1, Math.min(365, Math.floor(st.day) + k)); updWheel(); refresh(); } });
-document.querySelectorAll('.czTempo button').forEach((b) => { b.onclick = () => { if (b.dataset.skip) { const wk = b.dataset.skip === '7'; if (czSkip && !!czSkip.until === wk) czSkipStop(); else czSkipStart(wk); return; } czSkip = null; holdSp = null; setSpeed(+b.dataset.cs); }; });
+// eine Zeitbedienung für alle Stufen; Vorspulen mit Umschalt: eine Woche
+document.querySelectorAll('.tempo button').forEach((b) => { b.onclick = (e) => { if (b.dataset.skip) { const wk = e.shiftKey; if (czSkip && (!wk || !!czSkip.until)) czSkipStop(); else czSkipStart(wk); return; } czSkip = null; holdSp = null; setSpeed(+b.dataset.s); }; });
 // ---------- Kamera und Umschalten ----------
 const isoAz = (a) => near(a - 45, 90, 0) + 45;
 const cozyRot = (dir) => { animTo({ az: isoAz(st.az) + 90 * dir, el: 30 }, 520); scheduleThumbs(600); };
@@ -7031,7 +7045,7 @@ const REALSPEED = 0.0000115741; // ein Tag je Tag
 ACT.realCal = () => {
   st.realCal = !st.realCal; setCalendar(st.realCal);
   if (st.realCal) { catchUpYears(); if (st.year === NOWY) st.day = TODAY; setSpeed(REALSPEED); }
-  else { if (st.year === NOWY) st.day = TODAY; if (st.speed === REALSPEED) setSpeed(0.0166667); } // ohne echten Kalender wieder das übliche Tempo
+  else { if (st.year === NOWY) st.day = TODAY; if (st.speed === REALSPEED) setSpeed(0.05); } // ohne echten Kalender wieder das übliche Tempo
   WX = genWX(st.year, GARD.loc); planVer++; runSim(); drawWheel(); updWheel(); refresh(true); scheduleThumbs(); save();
 };
 // mit echtem Kalender: verpasste Gartenjahre nachholen (Bilanz nur für das letzte zeigen)
@@ -8366,7 +8380,7 @@ const TUT = [
   { k: 'saeen', t: 'Erstes Beet säen', x: () => 'Tippe auf ein Beet, dann auf ein freies Feld und auf „Säen und pflanzen“. Such dir eine Samentüte aus.', done: (b, n) => n.s > b.s },
   { k: 'giessen', t: 'Gießen', x: () => 'Pflanzen brauchen Wasser. Tippe in einem Beet mit Pflanzen auf „Gießen“. Deine Figur holt die Kanne.', done: (b, n) => n.w > b.w },
   { k: 'wetter', t: 'Wetter lesen', x: () => 'Oben stehen Tag, Wärme und Regen. Heiß und trocken heißt gießen. Nach Regen darf die Kanne stehen bleiben.', ok: true },
-  { k: 'rast', t: 'Pause machen', x: () => 'Tippe im Garten auf ' + chrNow().name + ' und dann auf „' + ((REG.pause && REG.pause.kopf) || 'Pause machen') + '“. Gärtnern darf gemütlich sein.', done: (b, n) => n.r },
+  { k: 'rast', get t() { return (REG.pause && REG.pause.kopf) || 'Pause machen'; }, x: () => 'Tippe im Garten auf ' + chrNow().name + ' und dann auf „' + ((REG.pause && REG.pause.kopf) || 'Pause machen') + '“. Gärtnern darf gemütlich sein.', done: (b, n) => n.r },
   { k: 'ernten', t: 'Ernten', x: () => 'Reifes erntest du im Beet oder bei den Aufgaben. Noch nichts reif? „Vorspulen“ lässt die Zeit laufen.', done: (b, n) => n.h > b.h },
   { k: 'kompost', t: 'Kompost', x: () => 'Kompost macht den Boden satt. Tippe im Beet auf „Kompost“ oder setze den Haufen im Garten um. Ist der Haufen noch nicht reif, geht es mit „Weiter“.', done: (b, n) => n.c > b.c, alt: true },
   { k: 'baeume', t: 'Bäume', x: () => 'Ein Obstbaum trägt jahrelang. Tippe auf „Obstbaum pflanzen“, such einen aus und wähle einen Platz.', done: (b, n) => n.t > b.t || n.t >= 6 },
@@ -8590,7 +8604,9 @@ ACT.shop = () => {
 // ---------- Dialoge, Ziele, Samentüten, Jahreswechsel ----------
 const dlg = $('#dlg');
 let dlgClose = null;
-const modal = (html, bind, onClose) => { dlg.classList.remove('wide'); $('#dlgIn').innerHTML = html + '<button class="btn" data-x="close" style="margin-top:4px">Schließen</button>'; dlgClose = onClose || null; if (bind) bind($('#dlgIn')); if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; $('#dlgIn').scrollTop = 0; };
+// eine Form für alle Dialoge: Titel oben, „×“ rechts oben, Inhalt, Handlung unten rechts; Esc und Tipp auf den Hintergrund schließen
+const dlgHead = (root) => { const h = root.querySelector('h2'), x = '<button class="dlgX" data-x="close" aria-label="Schließen">×</button>'; if (!h) { root.insertAdjacentHTML('afterbegin', '<div class="dlgHead">' + x + '</div>'); return; } const w = document.createElement('div'); w.className = 'dlgHead'; h.before(w); w.append(h); w.insertAdjacentHTML('beforeend', x); };
+const modal = (html, bind, onClose) => { dlg.classList.remove('wide'); $('#dlgIn').innerHTML = html; dlgHead($('#dlgIn')); dlgClose = onClose || null; if (bind) bind($('#dlgIn')); if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; $('#dlgIn').scrollTop = 0; };
 dlg.addEventListener('click', (e) => { if (e.target === dlg || (e.target.closest && e.target.closest('[data-x="close"]'))) dlg.close(); });
 dlg.addEventListener('close', () => { if (dlgClose) { const f = dlgClose; dlgClose = null; f(); } });
 // kleine Meldung unten
@@ -8914,7 +8930,6 @@ wheel.addEventListener('pointerdown', (e) => { wDrag = true; wheel.setPointerCap
 wheel.addEventListener('pointermove', (e) => { if (wDrag) wheelSet(e); });
 wheel.addEventListener('pointerup', () => { wDrag = false; });
 wheel.addEventListener('keydown', (e) => { const k = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 7, PageDown: -7 }[e.key]; if (k) { e.preventDefault(); st.day = Math.max(1, Math.min(365, Math.floor(st.day) + k)); updWheel(); refresh(); } });
-document.querySelectorAll('.tempo button').forEach((b) => { b.onclick = () => { st.speed = +b.dataset.s; document.querySelectorAll('.tempo button').forEach((x) => x.setAttribute('aria-pressed', x === b)); }; });
 $('#toToday').onclick = () => { if (st.year !== NOWY) return; st.day = TODAY; updWheel(); refresh(); };
 // ---------- Während du weg warst ----------
 const harvestByK = (list, d0, d1) => { const o = {}; list.forEach((c) => c.plan.forEach((p, pi) => { const y = YLD[p.k] || 0; if (!y) return; const g = y * c.yf[pi] * (harvFrac(p, d1) - harvFrac(p, d0)); if (g > 0.005) o[p.k] = (o[p.k] || 0) + g; })); if (list === cells) Object.entries(fruitByK(d0, d1)).forEach(([k, v]) => { o[k] = (o[k] || 0) + v; }); return o; };
@@ -8946,12 +8961,12 @@ const awayDlg = $('#away');
 const showAway = (d0, nb) => {
   const d1 = Math.floor(st.day); if (d1 - Math.floor(d0) < 1 || !awayDlg.showModal) return;
   const got = nb && isCozy() ? nbPick(Math.floor(d0), d1) : null;
-  $('#awayIn').innerHTML = awayReport(d0, d1, got);
+  $('#awayIn').innerHTML = awayReport(d0, d1, got); dlgHead($('#awayIn'));
   $('#awayOk').onclick = () => awayDlg.close();
   if (!awayDlg.open) awayDlg.showModal();
 };
 awayDlg.addEventListener('close', () => { st.seen = Math.floor(st.day); save(); });
-awayDlg.addEventListener('click', (e) => { if (e.target === awayDlg) awayDlg.close(); });
+awayDlg.addEventListener('click', (e) => { if (e.target === awayDlg || (e.target.closest && e.target.closest('[data-x="close"]'))) awayDlg.close(); });
 $('#doAway').onclick = () => { if (st.seen > st.day) st.seen = Math.max(NSTART, Math.floor(st.day) - 7); showAway(Math.min(st.seen, Math.floor(st.day) - 7)); };
 let hiddenAt = 0;
 document.addEventListener('visibilitychange', () => {
@@ -9700,7 +9715,7 @@ const loop = (now) => {
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
   if (anim) { const t = Math.min(1, (now - anim.t0) / anim.dur), e = 1 - Math.pow(1 - t, 3); ['az', 'el', 'ppm', 'tx', 'ty', 'tz'].forEach((k) => { st[k] = anim.from[k] + (anim.to[k] - anim.from[k]) * e; }); if (t >= 1) anim = null; applyCam(); }
   if (st.speed > 0 && !wDrag) { st.day += st.speed * dt; if (st.day >= 366) { st.day = 1; holdTime(); newYear(); } }
-  if (Math.floor(st.day) !== lastDay && !wDrag) { const first = lastDay < 0; lastDay = Math.floor(st.day); updWheel(); if (st.speed > 0 && !first && tourI < 0) { checkDaily(lastDay); if (isCozy()) czDay(lastDay); } }
+  if (Math.floor(st.day) !== lastDay && !wDrag) { const first = lastDay < 0; lastDay = Math.floor(st.day); updWheel(); if (st.speed > 0 && !first && tourI < 0) { checkDaily(lastDay); if (isCozy()) czDay(lastDay); else if (czSkip) czSkipDay(lastDay); } }
   if (holdSp != null) holdCheck(); pauseTick(); updScare(); if (objAt) { if (st.lvl !== 'garden' || st.gedit) objClose(); else objPlace(); }
   refresh(); try { czFrame(); } catch (e) { if (!czErr++) console.error(e); }
   if (now - lastSave > 5000) { lastSave = now; save(); }
@@ -9726,7 +9741,7 @@ if (st.roots) setMode('roots', true); if (st.sun) setMode('sun', true); if (st.s
 const setWheelMin = (on) => { st.wheelMin = on; const s = $('#secTime'), b = $('#wheelTog'); s.classList.toggle('min', on); b.setAttribute('aria-expanded', !on); b.setAttribute('aria-label', on ? 'Jahresrad zeigen' : 'Jahresrad einklappen'); layoutBars(); };
 $('#wheelTog').onclick = () => { setWheelMin(!st.wheelMin); save(); }; if (st.wheelMin) setWheelMin(true);
 $('#brushOff').onclick = () => { st.brush = null; updBrushBar(); renderPanel(); }; $('#placeGo').onclick = () => treePlaceGo(); $('#placeOff').onclick = () => treePlaceEnd(); $('#brushRow').onclick = () => czRow(); $('#brushAll').onclick = () => czBedAll(); $('#pausePill').onclick = () => setSpeed(st.realCal ? REALSPEED : 0.05); updBrushBar();
-document.querySelectorAll('.tempo button').forEach((x) => x.setAttribute('aria-pressed', +x.dataset.s === st.speed));
+czTempoMark();
 requestAnimationFrame(loop);
 if (gardReset) { save(); setTimeout(() => toast('Neuer Standardgarten: dein Garten wurde einmalig auf die neue Vorlage gesetzt. Tagebuch, Ziele und Figur bleiben.'), 600); }
 if (st.realCal && st.year < NOWY) setTimeout(catchUpYears, 500);

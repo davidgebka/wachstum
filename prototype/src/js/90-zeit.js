@@ -35,7 +35,6 @@ wheel.addEventListener('pointerdown', (e) => { wDrag = true; wheel.setPointerCap
 wheel.addEventListener('pointermove', (e) => { if (wDrag) wheelSet(e); });
 wheel.addEventListener('pointerup', () => { wDrag = false; });
 wheel.addEventListener('keydown', (e) => { const k = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 7, PageDown: -7 }[e.key]; if (k) { e.preventDefault(); st.day = Math.max(1, Math.min(365, Math.floor(st.day) + k)); updWheel(); refresh(); } });
-document.querySelectorAll('.tempo button').forEach((b) => { b.onclick = () => { st.speed = +b.dataset.s; document.querySelectorAll('.tempo button').forEach((x) => x.setAttribute('aria-pressed', x === b)); }; });
 $('#toToday').onclick = () => { if (st.year !== NOWY) return; st.day = TODAY; updWheel(); refresh(); };
 // ---------- Während du weg warst ----------
 const harvestByK = (list, d0, d1) => { const o = {}; list.forEach((c) => c.plan.forEach((p, pi) => { const y = YLD[p.k] || 0; if (!y) return; const g = y * c.yf[pi] * (harvFrac(p, d1) - harvFrac(p, d0)); if (g > 0.005) o[p.k] = (o[p.k] || 0) + g; })); if (list === cells) Object.entries(fruitByK(d0, d1)).forEach(([k, v]) => { o[k] = (o[k] || 0) + v; }); return o; };
@@ -67,12 +66,12 @@ const awayDlg = $('#away');
 const showAway = (d0, nb) => {
   const d1 = Math.floor(st.day); if (d1 - Math.floor(d0) < 1 || !awayDlg.showModal) return;
   const got = nb && isCozy() ? nbPick(Math.floor(d0), d1) : null;
-  $('#awayIn').innerHTML = awayReport(d0, d1, got);
+  $('#awayIn').innerHTML = awayReport(d0, d1, got); dlgHead($('#awayIn'));
   $('#awayOk').onclick = () => awayDlg.close();
   if (!awayDlg.open) awayDlg.showModal();
 };
 awayDlg.addEventListener('close', () => { st.seen = Math.floor(st.day); save(); });
-awayDlg.addEventListener('click', (e) => { if (e.target === awayDlg) awayDlg.close(); });
+awayDlg.addEventListener('click', (e) => { if (e.target === awayDlg || (e.target.closest && e.target.closest('[data-x="close"]'))) awayDlg.close(); });
 $('#doAway').onclick = () => { if (st.seen > st.day) st.seen = Math.max(NSTART, Math.floor(st.day) - 7); showAway(Math.min(st.seen, Math.floor(st.day) - 7)); };
 let hiddenAt = 0;
 document.addEventListener('visibilitychange', () => {

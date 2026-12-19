@@ -12,7 +12,7 @@ const startTake = async (page) => {
   await page.evaluate(() => { window.__st.wAsk = 1; if (document.querySelector('#coachX')) document.querySelector('#coachX').click(); });
   return errors;
 };
-const play = (page) => page.click('.czTempo [data-cs="0.05"]');
+const play = (page) => page.click('.tempo [data-s="0.05"]');
 const speed = (page) => page.evaluate(() => window.__st.speed);
 // ein Feld wählen, auf dem nichts wächst, aber später etwas geplant ist
 const plannedFree = (page) => page.evaluate(() => window.__api.tx((o) => { const d = Math.floor(window.__st.day); const c = o.cells.find((c) => !o.phaseOf(c, d) && c.plan.some((p) => p.a > d)); return c ? { k: c.k, b: c.b.n } : null; }));
@@ -79,7 +79,7 @@ test('Nach den Samentüten läuft die Zeit weiter; eine eigene Pause bleibt', as
   await page.waitForTimeout(100);
   expect(await speed(page)).toBe(0.05);
   // selbst auf Pause gestellt: bleibt Pause, und das ist zu sehen
-  await page.click('.czTempo [data-cs="0"]');
+  await page.click('.tempo [data-s="0"]');
   await page.click('[data-act=czPick]');
   await page.click('[data-act=czPick]');
   await page.waitForTimeout(100);
@@ -101,10 +101,10 @@ test('Gießfrage und Vorspulen: danach geht es im Tempo von vorher weiter', asyn
   await page.waitForTimeout(100);
   expect(await speed(page)).toBe(0.05);
   // Vorspulen und selbst anhalten: zurück zu „Spielen“
-  await page.click('.czTempo [data-skip="7"]');
+  await page.click('.tempo [data-skip="1"]', { modifiers: ['Shift'] });
   expect(await speed(page)).toBe(6);
   // unter Last kann das Vorspulen schon von selbst angehalten haben (etwas Wichtiges kam); dann nicht neu starten
-  await page.evaluate(() => { if (window.__api.skip()) document.querySelector('.czTempo [data-skip="7"]').click(); });
+  await page.evaluate(() => { if (window.__api.skip()) document.querySelector('.tempo [data-skip="1"]').dispatchEvent(new MouseEvent('click', { shiftKey: true })); });
   expect(await speed(page)).toBe(0.05);
   expect(errors).toEqual([]);
 });

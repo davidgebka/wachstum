@@ -30,7 +30,7 @@ test('Erste Schritte: mitmachen statt lesen, am Anfang höchstens zwei Aufgaben'
   await page.click('.czBack .btn');
   await expect(page.locator('#coach')).toContainText('Lass die Zeit laufen');
   // 4: vorspulen
-  await page.click('.czTempo [data-skip="1"]');
+  await page.click('.tempo [data-skip="1"]');
   await page.waitForFunction(() => window.__st.guide === null, null, { timeout: 40000 });
   await expect(page.locator('#coach')).toBeHidden();
   expect(await page.evaluate(() => [...document.body.classList].filter((c) => /^g\d$/.test(c)))).toEqual([]);
@@ -131,8 +131,8 @@ test('Vorspulen: „1 Woche“ hält spätestens nach sieben Tagen', async ({ pa
   const errors = await open(page);
   await cozy(page, { day: 230 });
   const d0 = await page.evaluate(() => Math.floor(window.__st.day));
-  await page.click('.czTempo [data-skip="7"]');
-  await expect(page.locator('.czTempo [data-skip="7"]')).toHaveAttribute('aria-pressed', 'true');
+  await page.click('.tempo [data-skip="1"]', { modifiers: ['Shift'] });
+  await expect(page.locator('.tempo [data-skip="1"]')).toHaveAttribute('aria-pressed', 'true');
   await page.waitForFunction(() => window.__st.speed === 0, null, { timeout: 20000 });
   const d1 = await page.evaluate(() => Math.floor(window.__st.day));
   expect(d1).toBeGreaterThan(d0); expect(d1).toBeLessThanOrEqual(d0 + 8);
