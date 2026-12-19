@@ -78,12 +78,12 @@ Abweichungen und offene Reste:
 - Für das Interface-Review (Etappe 2b): Auf dem Handy verdeckt die Tutorialbox die runden Knöpfe oben rechts (Folgen, Klang); das war beim alten Einstieg schon so.
 
 ## Etappe 2b: Interface-Review (D2), vor dem Redesign
-**Status:** läuft. Teil 1 Bestandsaufnahme (`docs/12-interface-review.md`, mit Screenshots), Teil 2 Vorschläge und Umbau. Klare Fehler werden direkt behoben, Umbauten der Struktur werden vorher vorgelegt.
+**Status:** umgesetzt (19.12., volle Suite 216/216). Teil 1 Bestandsaufnahme (`docs/12-interface-review.md`, mit Screenshots), Teil 2 Vorschläge und Umbau. Klare Fehler werden direkt behoben, Umbauten der Struktur werden vorher vorgelegt.
 Stand: Teil 3a (B1, B2, B5, B7, C3, C4, C7) und Teil 3b (B3, B4, B6, C1, C2, C5, C6) sind umgesetzt, siehe „Stand Teil 3a“ und „Stand Teil 3b“ in `docs/12-interface-review.md`. Offen: Regionswechsel in Gärtnern (mit der Weltkarte, Etappe 4).
 Bekannte Punkte zum Start: Tutorialbox verdeckt auf dem Handy die Knöpfe oben rechts; Aufgabenliste und Gießknöpfe im Tutorial nicht gesperrt; Tiere nur bei genauem Treffer vorziehen, Kronenränder durchlässig machen (aus `09`).
 
 ## Etappe 3: Stil (C1, C2, C3)
-**Status:** wartet auf Etappe 2. C1 braucht die Inspirationsbilder und das Stilblatt (`docs/regionen/stilblatt.txt`). Die Entscheidung über Stil A, B oder C fällt erst nach den Mockups.
+**Status:** bereit, wartet auf David: C1 braucht die Inspirationsbilder und das Stilblatt (`docs/regionen/stilblatt.txt`). Die Entscheidung über Stil A, B oder C fällt erst nach den Mockups.
 
 ## Etappe 4: Weltkarte und Meine Gärten (D3, R8, A3)
 **Status:** wartet auf Etappe 3. Braucht den neuen Look für die Weltkarte. Die Regionsnamen in Landessprache stehen in `11-roadmap.md` (D3).
