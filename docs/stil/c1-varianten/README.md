@@ -162,3 +162,25 @@ Dieselbe Puppe, dieselben Gelenke und derselbe Ablauf wie in 23 (`PUPPET.pose`).
 - **Dreiecke:** 90 000 insgesamt (drei Ansichten, sichtbare Puppe und Schattenpuppe), davon sichtbar zu einer Zeit etwa 15 000.
 
 Vergleich bei starkem Zoom (neue Nahstufe, „Nah“ bis zur letzten): `blatt-23-24-nah.jpg`. Links 23 mit Pixelbild, Mitte und rechts 24 mit Vektorflächen.
+
+## Dackel als Daumenkino (25)
+
+Tiere werden nicht mehr als Gliederpuppen gebaut. Ein extern erzeugtes Posenblatt (Seitenansicht, weißer Grund) wird vollautomatisch zu einem Daumenkino aus Vektorflächen. Bewiesen am Dackel (`docs/stil/entwuerfe/dackel-extern-posen.jpg`, 15 Bilder: gehen 1–4, traben 1–4, sitzen, liegen, schlafen, schnuppern, bellen, wedeln, betteln).
+
+**Pipeline** (`tests/stil/tier-daumenkino.py`, Einstellungen in `tests/stil/dackel-daumenkino.json`):
+1. Hintergrund abschneiden, Figuren als Zusammenhangskomponenten finden (kleine Aufweitung, damit Teile einer Figur zusammenbleiben). Kleine und graue Teile fallen weg, so auch die Bewegungsstriche am Schwanz im Bild „wedeln“.
+2. Nach Zeilen, dann von links nach rechts ordnen. Die Anzahl wird gegen die Konfiguration geprüft (Abbruch bei Abweichung).
+3. Jedes Bild auf die Farbrollen runden (nächste Rolle, Mehrheitsfilter, Kantenring übernimmt die Innenrolle, kleine Inseln werden zugeschlagen).
+4. vtracer (cutout, spline, 2-fach hochgerechnet) macht daraus Flächen. Die Pfade sind überlappungsfrei, Löcher sind eigene Teilpfade.
+5. Ausgabe: `const TIER_DACKEL = { scale, frames: { name: { w, h, ax, q, paths: [[Rolle, d], ...] } } }`. Alle Bilder haben denselben Maßstab. y=0 ist der unterste Pixel (Boden), `ax` der Schwerpunkt-x der Fläche (stabil beim Gehen), `q` der Ausschnitt im Blatt (für Vergleichsbilder).
+6. Mit `--seite docs/stil/c1-varianten/varianten.html` ersetzt das Skript den Block zwischen `// TIER_DACKEL anfang` und `// TIER_DACKEL ende`.
+
+Rollen des Dackels: B Fell, Bd dunkles Fell (Ohr, ferne Beine), C Creme, K Schwarz, P Rosa, R Halsband, Y Marke, Sd Schnauze und Pfoten.
+
+**Seite** (`VDOG` in `varianten.html`): jedes Bild wird einmal zu einer Gruppe aus Netzen (eins je Rolle, Umwandlung wie in 24 über `VPUP.H`), nur das aktuelle ist sichtbar. Billboard zur Kamera, gespiegelt bei Gehen nach links. Schatten über Kopien mit unsichtbarem Material, zur Sonne gedreht. Maßstab: Schulterhöhe etwa 0,22, Länge etwa 0,6 (Gärtnerin 1,0). Ablauf in 24 s: gehen (8 Bilder/s, an die Strecke gekoppelt), traben, schnuppern, sitzen, wedeln (wechselt mit einem Standbild), einmal bellen (kleiner Hüpfer), hinlegen, schlafen, betteln, zurückgehen. Nur Verformung: Atmen (scale.y ±1,5 %) in Ruhe, Wippen (6 mm) beim Gehen. Die Gärtnerin aus 24 läuft in derselben Szene. `window.__T25` friert die Zeit ein, `window.__dackel(name)` liefert ein Bild als PNG.
+
+**Bilder** (`tests/stil/dackel-bilder.js`, aus `tests/` mit `node stil/dackel-bilder.js`): `blatt-dackel-25.jpg` (oben Original, unten Vektor), `v25-gesamt.jpg`, `v25-nah.jpg` (neue Nahstufe 7), `v25-handy.jpg` (412×915).
+
+**Weiteres Tier hinzufügen:** ein Prompt für das Posenblatt (Seitenansicht, gleiche Größe, weißer Grund, Bewegungsstriche egal), eine JSON-Datei nach dem Muster von `dackel-daumenkino.json` (Bildname je Pose in Lesereihenfolge, Zeilenzahlen, Palette aus den Rollen), ein Skriptlauf. Danach nur noch den Ablauf (Bildfolge) schreiben.
+
+Größe: 15 Bilder, rund 215 KB Pfade (Seite von 503 auf 735 KB). Offen: Die Pfade könnten mit Rollen-Zusammenfassung über Bilder hinweg kleiner werden. Die Creme des Bauchs wirkt dünner als im Original, weil das Original dort Mischtöne zwischen Creme und Tan hat.

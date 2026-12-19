@@ -1,0 +1,10 @@
+{
+  "tier": "DACKEL",
+  "bild": "docs/stil/entwuerfe/dackel-extern-posen.jpg",
+  "zeilen": [8, 7],
+  "namen": ["gehen1", "gehen2", "gehen3", "gehen4", "traben1", "traben2", "traben3", "traben4",
+            "sitzen", "liegen", "schlafen", "schnuppern", "bellen", "wedeln", "betteln"],
+  "weglassen": [],
+  "palette": [["B", "8c5530"], ["Bd", "77493b"], ["C", "f2e4c2"], ["K", "1c1716"], ["P", "d98d96"], ["R", "e3261c"], ["Y", "e8ad2e"], ["Sd", "dc9670"]],
+  "hochskala": 2
+}
