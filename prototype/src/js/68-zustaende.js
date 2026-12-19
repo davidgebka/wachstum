@@ -35,7 +35,7 @@ const updStates = (d, solo) => {
   const tl = GARD.trees.map((t) => (treeLeimOn(t, q) ? 1 : 0) + (treeAntsAt(t, q) ? 2 : 0) );
   const key = q + '|' + planVer + '|' + simVer + '|' + !!solo + '|' + bf.join('') + gm.join('') + bn.join('') + tn.join('') + tf.join('') + tb.join('') + tl.join('') + dc.join(',') + GARD.trees.map((t) => t.id + t.x + t.z).join();
   if (key === stKey) return; stKey = key;
-  stG.children.slice().forEach((m) => stG.remove(m));
+  stG.children.slice().forEach((m) => { stG.remove(m); if (m.isInstancedMesh) m.dispose(); });
   BEDS.forEach((b, n) => {
     if (gm[n]) { const m = new THREE.Mesh(unitPlane, gmMatFor(b)); m.scale.set(b.w - 0.04, b.d - 0.04, 1); m.rotation.x = -Math.PI / 2; m.position.set(b.x, b.h + 0.006, b.z); m.userData.gmulch = b.id; stG.add(m); }
     if (bn[n] && !bf[n]) { const long = b.w >= b.d, len = long ? b.w : b.d, wid = long ? b.d : b.w; const m = new THREE.Mesh(STG.tun, netM); m.scale.set(wid / 2 + 0.03, 0.4, len + 0.06); if (long) m.rotation.y = Math.PI / 2; m.position.set(b.x, b.h, b.z); m.renderOrder = 2; m.userData.net = b.id; stG.add(m); }
@@ -50,7 +50,10 @@ const updStates = (d, solo) => {
     if (!tf[n] && !tb[n] && !tl[n]) return; const g = treeGeoAt(t, q);
     const stem = ulOf(t.art, t.ul).stem;
     if (tl[n] & 1) { const m = new THREE.Mesh(STG.tube, leimM); const rr = trunkR(t, 0.75) + 0.012; m.scale.set(rr, 1.4, rr); m.position.set(t.x, 0.75, t.z); m.userData.leim = t.id; stG.add(m); }
-    if (tl[n] & 2) { for (let i = 0; i < 14; i++) { const h = 0.1 + (stem - 0.1) * i / 13, a = 0.6 + 0.35 * Math.sin(i * 1.7 + q), m = new THREE.Mesh(STG.ball, antM); m.scale.set(0.012, 0.018, 0.012); const rr = trunkR(t, h) + 0.008; m.position.set(t.x + Math.cos(a) * rr, h, t.z + Math.sin(a) * rr); m.userData.ant = t.id; stG.add(m); } }
+    if (tl[n] & 2) { // Ameisen am Stamm: eine InstancedMesh je Baum (14 Instanzen, ein Zeichenaufruf)
+      const mi = new THREE.InstancedMesh(STG.ball, antM, 14), aQ = new THREE.Quaternion(), aS = new THREE.Vector3(0.012, 0.018, 0.012), aP = new THREE.Vector3(), aM = new THREE.Matrix4();
+      for (let i = 0; i < 14; i++) { const h = 0.1 + (stem - 0.1) * i / 13, a = 0.6 + 0.35 * Math.sin(i * 1.7 + q), rr = trunkR(t, h) + 0.008; mi.setMatrixAt(i, aM.compose(aP.set(t.x + Math.cos(a) * rr, h, t.z + Math.sin(a) * rr), aQ, aS)); }
+      mi.frustumCulled = false; mi.userData.ant = t.id; stG.add(mi); }
     if (!tf[n] && !tb[n]) return;
     if (tf[n]) { const m = new THREE.Mesh(STG.ball, fleeceM); m.scale.set(g.R * 1.08, Math.max(0.4, (g.H - g.cy) * 1.1), g.R * 1.08); m.position.set(t.x, g.cy, t.z); m.renderOrder = 2; m.userData.fleeceT = t.id; stG.add(m); }
     if (tb[n]) { const m = new THREE.Mesh(STG.tube, bandM); const rr = trunkR(t, 0.55) + 0.015; m.scale.set(rr, 1.6, rr); m.position.set(t.x, 0.55, t.z); m.userData.band = t.id; stG.add(m); }

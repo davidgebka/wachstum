@@ -77,7 +77,7 @@ test('Obstbaum: Läuse mit Ameisen, Leimring hält sie unten; Ameisenstraße und
   const tasks = await page.evaluate(() => { window.__st.day = 100; return window.__api.tx((o) => { o.treesRun(true); return o.treeTasks(100).filter((x) => x.act === 'T:leim').length; }); });
   expect(tasks).toBeGreaterThan(0);
   await page.evaluate(() => { window.__st.day = 165; }); await page.waitForTimeout(700);
-  const ants = () => page.evaluate((id) => window.__api.tx((o) => [o.stG.children.filter((m) => m.userData.ant === id).length, o.stG.children.filter((m) => m.userData.leim === id).length]), r.id);
+  const ants = () => page.evaluate((id) => window.__api.tx((o) => [o.stG.children.filter((m) => m.userData.ant === id).reduce((n, m) => n + (m.count || 1), 0), o.stG.children.filter((m) => m.userData.leim === id).length]), r.id);
   expect((await ants())[0]).toBeGreaterThan(5);
   await page.evaluate((id) => { window.__st.day = 90; window.__api.cmd('tact', 'leim', id, {}); window.__st.day = 165; }, r.id); await page.waitForTimeout(700);
   expect(await ants()).toEqual([0, 1]);

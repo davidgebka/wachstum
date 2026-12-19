@@ -79,8 +79,11 @@ const oeffnen = async (browser, sz) => {
   await page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
   // three.js erzeugt für jedes Objekt, jede Geometrie und jedes Material eine UUID aus Math.random. Wer Teile bündelt, ändert damit
   // die Zahl der Zufallsaufrufe und verschiebt die Zufallsfolge der Spielbilder (Teich, Wetter). Darum bekommt three.js hier
-  // einen eigenen Zähler für UUIDs; der Zufall des Spiels bleibt von der Zahl der Objekte unberührt.
-  await page.route(/lib\/three\.min\.js/, async (r) => { const res = await r.fetch(); await r.fulfill({ response: res, body: (await res.text()) + '\n;(() => { let n = 0; THREE.MathUtils.generateUUID = () => \'u\' + (++n); })();' }); });
+  // einen eigenen Zähler für UUIDs (Textersatz in three.min.js, die Funktion ist eingefroren); der Zufall des Spiels bleibt von der Zahl der Objekte unberührt.
+  await page.route(/lib\/three\.min\.js/, async (r) => {
+    const res = await r.fetch(), t = (await res.text()).replace(/(function \w+\(\)\{const t=)4294967295\*Math\.random\(\)\|0,e=4294967295\*Math\.random\(\)\|0,n=4294967295\*Math\.random\(\)\|0,i=4294967295\*Math\.random\(\)\|0/, '$1(self.__u=(self.__u|0)+1)*2654435761|0,e=self.__u*40503|0,n=self.__u*69069|0,i=self.__u*1103515245|0');
+    await r.fulfill({ response: res, body: t });
+  });
   await page.addInitScript(INIT);
   await page.goto(URL);
   await page.waitForFunction(() => window.__api && window.__st);
@@ -205,7 +208,7 @@ const aufnehmen1 = async (browser, sz, datei) => {
       const par = m.parent === o.scene ? 'scene' : (m.parent.children.length + 'ch/' + (m.parent.parent === o.scene ? 'top' : 'sub'));
       const k = [m.type, m.geometry && m.geometry.type, m.geometry && m.geometry.attributes.position ? m.geometry.attributes.position.count : 0, m.material.type + (m.material.transparent ? 'T' : ''), par].join(' '); (G[k] = G[k] || { n: 0, geo: new Set(), mat: new Set() }).n++; G[k].geo.add(m.geometry && m.geometry.uuid); G[k].mat.add(m.material.uuid); });
     return Object.entries(G).sort((a, b) => b[1].n - a[1].n).slice(0, 30).map(([k, g]) => g.n + 'x geo' + g.geo.size + ' mat' + g.mat.size + ' ' + k).join('\n'); })));
-  if (process.env.BV_INFO) console.log(sz.n + ' renderInfo ' + JSON.stringify(await page.evaluate(() => Object.assign({ rc: window.__rc }, window.__api.renderInfo()))));
+  if (process.env.BV_INFO) console.log(sz.n + ' renderInfo ' + JSON.stringify(await page.evaluate(() => Object.assign({ rc: window.__rc }, window.__api.renderInfo ? window.__api.renderInfo() : {}))));
   const info = await page.evaluate(() => { const s = window.__st; return { day: s.day, year: s.year, az: s.az, el: s.el, ppm: s.ppm, rain: window.__api.tx((o) => o.wxNow.rain), snow: window.__api.tx((o) => o.wxNow.snow), cover: window.__api.tx((o) => o.wxNow.cover) }; });
   await ctx.close();
   return { tag, info, fehler };

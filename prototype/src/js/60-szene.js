@@ -88,7 +88,7 @@ const buildTree3 = (t, G) => {
   while (T.g.children.length) T.g.remove(T.g.children[0]);
   const age = t.s.age, rT = trunkR0(t), base = new THREE.Vector3(0, stem, 0);
   T.g.add(stick(T.barkM, new THREE.Vector3(0, 0, 0), UP, stem + 0.12, rT));
-  if (T.geos) T.geos.forEach((g) => g.dispose()); if (T.blosI) T.blosI.dispose();
+  if (T.geos) T.geos.forEach((g) => g.dispose()); if (T.blosI) T.blosI.dispose(); if (T.fruitI) T.fruitI.dispose();
   T.balls = []; T.fruits = []; T.ws = []; T.geos = [];
   seed = 97 + (+t.id.slice(1)) * 13;
   G.forEach((g, i) => {
@@ -101,13 +101,17 @@ const buildTree3 = (t, G) => {
   if (age < 3 || ul.pfahl) { const p = stick(lam(OBSTK.pfahl), new THREE.Vector3(0.09, 0, 0.04), UP, stem + 0.45, 0.018); T.g.add(p); }
   // Früchte auf der Unterseite der Laubballen
   const sp = OBST[t.art], fr = t.art === 'kirsche' ? 0.026 : t.art === 'zwetschge' ? 0.036 : 0.052;
-  for (let q = 0; q < 36 && T.balls.length; q++) { const b = T.balls[(q * 7) % T.balls.length], th = rnd() * Math.PI * 2, ph = 1.2 + rnd() * 1.4, v = new THREE.Vector3(Math.cos(th) * Math.sin(ph), Math.cos(ph), Math.sin(th) * Math.sin(ph)).multiplyScalar(b.userData.s * 0.95); const m = new THREE.Mesh(unitFruit, T.fruitM); m.position.copy(b.position).add(v); m.scale.set(fr, fr * (t.art === 'birne' ? 1.3 : 1), fr); m.userData.s = fr; T.g.add(m); T.fruits.push(m); }
+  for (let q = 0; q < 36 && T.balls.length; q++) { const b = T.balls[(q * 7) % T.balls.length], th = rnd() * Math.PI * 2, ph = 1.2 + rnd() * 1.4, v = new THREE.Vector3(Math.cos(th) * Math.sin(ph), Math.cos(ph), Math.sin(th) * Math.sin(ph)).multiplyScalar(b.userData.s * 0.95); const m = new THREE.Mesh(unitFruit, T.fruitM); m.position.copy(b.position).add(v); m.visible = false; T.g.add(m); T.fruits.push({ p: m.position.clone(), s: fr, m }); }
+  // Früchte: solange der Baum voll sichtbar ist, zeichnet eine InstancedMesh alle in einem Aufruf (statt bis zu 36). Ist der Baum durchscheinend
+  // (Figur oder Beet davor), kommen die Einzelkugeln zum Zug: halbdurchsichtige Teile müssen einzeln nach Tiefe sortiert werden, sonst ändert sich das Bild.
+  T.fruitI = new THREE.InstancedMesh(unitFruit, T.fruitM, Math.max(1, T.fruits.length)); T.fruitI.count = 0; T.fruitI.frustumCulled = false; T.g.add(T.fruitI);
   T.blosI = new THREE.InstancedMesh(blosGeo, T.blosM, Math.max(1, T.balls.length * BLOSN)); T.blosI.count = 0; T.blosI.visible = false; T.blosI.frustumCulled = false; T.g.add(T.blosI);
   T.sp = sp;
   return T;
 };
 const dropTrees3 = () => { Object.keys(TREES3).forEach((id) => { if (!GARD.trees.some((t) => t.id === id)) { treesG.remove(TREES3[id].g); scene.remove(TREES3[id].shadow); delete TREES3[id]; } }); };
 // Aussehen am Tag: kahl, Austrieb, Blüte, Laub, Schorf, Herbstfarben, Früchte vom Ansatz bis zur Ernte
+const fruitMode = (T) => { const tr = T.fruitM.transparent; T.fruitI.visible = !tr; T.fruits.forEach((f, i) => { f.m.visible = tr && i < T.fruitN; }); };
 const treeLook3 = (t, d) => {
   const T = TREES3[t.id], r = TSIM[t.id]; if (!T || !r) return null;
   const q = Math.max(1, Math.min(366, Math.floor(d))), lf = r.leaf[q], sp = OBST[t.art];
@@ -121,7 +125,7 @@ const treeLook3 = (t, d) => {
   let n = 0, ripe = 0; r.grp.forEach((g) => { if (q < r.bloom + 25 || q > g.hw[1]) return; const left = 1 - cl01((q - g.hw[0]) / Math.max(1, g.hw[1] - g.hw[0])); n += g.n * left; ripe = Math.max(ripe, SS(g.hw[0] - 30, g.hw[0], q)); });
   const show = n > 0 ? Math.min(36, Math.max(1, Math.round(n > 36 ? 12 + Math.sqrt(n) : n))) : 0, grow = SS(r.bloom + 25, r.bloom + 25 + 0.7 * (r.grp[0].hw[0] - r.bloom - 25), q);
   T.fruitM.color.set(lerpC(sp.unripe, sp.col, ripe));
-  T.fruits.forEach((m, i) => { m.visible = i < show; const s2 = m.userData.s * (0.35 + 0.65 * grow); m.scale.set(s2, s2 * (t.art === 'birne' ? 1.3 : 1), s2); });
+  { const nf = Math.min(show, T.fruits.length); bQ.identity(); for (let i = 0; i < nf; i++) { const f = T.fruits[i], s2 = f.s * (0.35 + 0.65 * grow), s3 = s2 * (t.art === 'birne' ? 1.3 : 1); bS.set(s2, s3, s2); T.fruitI.setMatrixAt(i, bM.compose(f.p, bQ, bS)); f.m.scale.set(s2, s3, s2); } T.fruitI.count = nf; T.fruitI.instanceMatrix.needsUpdate = true; T.fruitN = nf; fruitMode(T); }
   T.ws.forEach((w) => { w.visible = true; });
   const g = treeGeoAt(t, q); return { x: t.x, z: t.z, cy: g.cy, r: g.r * (lf > 0.02 ? 0.75 + 0.25 * lf : 0), H: g.H, T };
 };
@@ -328,7 +332,7 @@ const updFade = () => {
   const dir = camDir(st.az, st.el), on = st.lvl !== 'garden', sel = selTarget(), dim = (hit) => (sel && !hit ? SELDIM : 1);
   const occ = (c, r, f) => { if (!on) return 1; const b = f, d = c.clone().sub(new THREE.Vector3(b.x, b.h + 0.3, b.z)), t = d.dot(dir); if (t <= 0) return 1; const perp = d.sub(dir.clone().multiplyScalar(t)).length(); return perp < r + Math.hypot(b.w, b.d) * 0.42 + 0.1 ? 0.16 : 1; };
   const fb = BEDS[st.bed];
-  Object.values(TREES3).forEach((T) => { const g = treeGeoAt(T.t, st.day); T.fade = Math.min(occ(new THREE.Vector3(T.t.x, g.cy, T.t.z), g.r * 1.1, fb), dim(sel && sel.tr === T.t.id)); showFade(T, treeMats(T)); });
+  Object.values(TREES3).forEach((T) => { const g = treeGeoAt(T.t, st.day); T.fade = Math.min(occ(new THREE.Vector3(T.t.x, g.cy, T.t.z), g.r * 1.1, fb), dim(sel && sel.tr === T.t.id)); showFade(T, treeMats(T)); if (T.fruitN != null) fruitMode(T); });
   FADERS.forEach((F) => { F.fade = Math.min(occ(F.c, F.r, fb), dim(sel && sel.x === F.k)); showFade(F, F.mats); });
   BEDS.forEach((b) => { const sd = dim(sel && (sel.b === b.id || (sel.bs && sel.bs.includes(b.id)))), f = Math.min(b === fb ? 1 : occ(new THREE.Vector3(b.x, b.h + 0.2, b.z), Math.hypot(b.w, b.d) * 0.42, fb), sd); b.sdim = sd < 1; if (f !== b.fade) { b.fade = f; b.fadeMats.forEach((m) => { m.opacity = f; m.transparent = f < 1; m.depthWrite = f > 0.5; m.needsUpdate = true; }); } });
 };

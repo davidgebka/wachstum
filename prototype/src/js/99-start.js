@@ -45,6 +45,8 @@ if (st.tour === 0 && !HOT.st && awayFrom == null) setTimeout(() => tourStart(tru
 const yfs = (c) => c.yf.map((v) => v.toFixed(2)).join('/');
 window.__st = st; window.__anim = (o) => animTo(o, 1); window.__fig = () => ({ x: FIG.x, z: FIG.z, n: FIG.path.length, end: FIG.path[FIG.path.length - 1], vis: chr.visible });
 window.__api = {
+  // Zeichenaufrufe und Dreiecke eines Bildes der Hauptszene (Messung für das Bündeln, ohne optische Wirkung)
+  renderInfo: () => { R.setClearColor(STYLE.c('klarFarbe'), STYLE.c('klarAlpha')); R.render(scene, cam); const i = R.info; return { calls: i.render.calls, triangles: i.render.triangles, geometries: i.memory.geometries, objekte: (() => { let n = 0; scene.traverse(() => n++); return n; })() }; },
   // Vergleichsstand für den Regionen-Umbau (tests/regionen.spec.js): Wetter je Monat, Reife, Erträge, Wasser, Obst, Vogelgäste
   // Klima eines Standorts im Mittel über n Jahre (R3); mon: Ulm testweise aus Monatswerten statt aus der Kurve
   klima: (loc, n, mon) => {
