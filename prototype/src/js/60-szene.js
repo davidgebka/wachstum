@@ -1,10 +1,14 @@
 // ---------- three.js ----------
 const SZC = STYLE.g('szene'); // Farben der Szene im Stil-Paket (00d-stil-bauten.js)
+const LIC = STYLE.g('licht'), NAC = STYLE.g('nach'); // Renderer, Licht und Nachbearbeitung (00g-stil-licht.js)
 const canvas = $('#gl'), stageEl = $('#stage');
 let R;
-try { R = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { R = null; }
+try { R = new THREE.WebGLRenderer({ canvas, antialias: LIC.antialias, alpha: true }); } catch (e) { R = null; }
 if (!R) { $('#nogl').style.display = 'flex'; return; }
-R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+R.setPixelRatio(Math.min(window.devicePixelRatio || 1, LIC.pixelMax));
+if (LIC.toneMapping) R.toneMapping = LIC.toneMapping;
+if (LIC.ausgabe !== 3000) R.outputEncoding = LIC.ausgabe;
+if (NAC.an) STYLE.nachAn(R, NAC);
 const scene = new THREE.Scene();
 const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, -60, 60);
 const SCN = regF('scene'), GRD = regF('ground');
@@ -13,6 +17,7 @@ stageEl.style.setProperty('--scene', 'light-dark(' + (SCN.sky ? SCN.sky[0] : STY
 if (SCN.hill) stageEl.style.backgroundImage = 'linear-gradient(to bottom, light-dark(' + SCN.hill[0] + ', ' + SCN.hill[1] + ') 0%, ' + (SCN.haze || 'var(--scene)') + ' 14%, var(--scene) 40%)';
 const hemi = new THREE.HemisphereLight(SCN.hemi ? SCN.hemi[0] : STYLE.c('hemiOben'), SCN.hemi ? SCN.hemi[1] : STYLE.c('hemiUnten'), STYLE.c('hemiStaerke')); scene.add(hemi);
 const sunL = new THREE.DirectionalLight(SCN.sun || STYLE.c('sonneLicht'), STYLE.c('sonneStaerke')); scene.add(sunL); scene.add(sunL.target);
+if (LIC.schattenArt === 'karte') STYLE.karteAn(R, sunL, LIC);
 let eveK = 0; // Abendstimmung 0–1 (85h-strom.js)
 const lam = (c, o) => new THREE.MeshLambertMaterial(Object.assign({ color: c }, o || {}));
 // Rasen, Wege, Kompass

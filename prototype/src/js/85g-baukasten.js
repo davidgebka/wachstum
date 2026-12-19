@@ -15,7 +15,7 @@ const KITTAB = [['form', 'Form'], ['dach', 'Dach'], ['tuer', 'Tür und Fenster']
 const shedKitDialog = (tab0) => { // tab0: Reiter zum Öffnen, z. B. 'ausbau' (Schuppenmenü „Ausbauen“)
   const B0 = GARD.build; let kit = JSON.parse(JSON.stringify(B0 && B0.k === 'kit' ? B0.kit : kitOf())), tab = KITTAB.some((q) => q[0] === tab0) ? tab0 : 'form', R2 = null, raf = 0;
   const G = new THREE.Group(), sc = new THREE.Scene(), cam2 = new THREE.PerspectiveCamera(30, 250 / 220, 0.1, 30);
-  sc.add(new THREE.HemisphereLight(STYLE.c('hemiOben'), STYLE.c('hemiUnten'), 0.62)); const dl = new THREE.DirectionalLight(STYLE.c('sonneLicht'), 0.5); dl.position.set(2, 4, 3); sc.add(dl); sc.add(G);
+  sc.add(new THREE.HemisphereLight(STYLE.c('hemiOben'), STYLE.c('hemiUnten'), LIC.vorschauHemi)); const dl = new THREE.DirectionalLight(STYLE.c('sonneLicht'), LIC.vorschauSonne); dl.position.set(...LIC.vorschauSonnePos); sc.add(dl); sc.add(G);
   const ground = new THREE.Mesh(new THREE.CircleGeometry(1.6, 32), lam(GRD.lawn.sum)); ground.rotation.x = -Math.PI / 2; sc.add(ground);
   const tank = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.24, 0.8, 20), lam(BKC.vorschauTonne)); sc.add(tank);
   const redraw = () => { const r = shedBuild(G, kit); tank.position.set(r.W / 2 + 0.32, 0.4, 0.1); };

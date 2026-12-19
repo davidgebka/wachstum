@@ -22,7 +22,10 @@ const loop = (now) => {
   try { shedTick(); visTick(); buildTick(); sprTick(now); } catch (e) { if (!pondErr++) console.error(e); }
   try { edgeTick(); } catch (e) { if (!pondErr++) console.error(e); }
   try { animHedgeBath(now); } catch (e) { if (!pondErr++) console.error(e); }
-  sndTick(now); R.setClearColor(STYLE.c('klarFarbe'), STYLE.c('klarAlpha')); R.render(scene, cam); renderCube(); placeOverlay();
+  sndTick(now); R.setClearColor(STYLE.c('klarFarbe'), STYLE.c('klarAlpha'));
+  if (NAC.an) STYLE.nachTick(hemi, sunL, STYLE.c('hemiStaerke') + STYLE.c('sonneStaerke'));
+  if (LIC.schattenArt === 'karte') STYLE.karteTick(R, scene, sunL, sunL.position.y > 0.3);
+  R.render(scene, cam); renderCube(); placeOverlay();
   requestAnimationFrame(loop);
 };
 document.body.classList.toggle('cozy', isCozy()); updModeSeg();

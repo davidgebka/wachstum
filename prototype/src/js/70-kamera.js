@@ -160,7 +160,7 @@ canvas.addEventListener('pointerup', endPtr); canvas.addEventListener('pointerca
 let wheelT = 0;
 canvas.addEventListener('wheel', (e) => { e.preventDefault(); anim = null; camBack = null; st.ppm = zoomClamp(curPPM() * Math.exp(-e.deltaY * 0.0015)); applyCam(); clearTimeout(wheelT); wheelT = setTimeout(autoLevel, 180); }, { passive: false });
 // ---------- Ansichtswürfel ----------
-const cubeC = $('#cube'), CR = new THREE.WebGLRenderer({ canvas: cubeC, antialias: true, alpha: true }); CR.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+const cubeC = $('#cube'), CR = new THREE.WebGLRenderer({ canvas: cubeC, antialias: LIC.antialias, alpha: true }); CR.setPixelRatio(Math.min(window.devicePixelRatio || 1, LIC.pixelMax));
 const cScene = new THREE.Scene(), cCam = new THREE.OrthographicCamera(-1.75, 1.75, 1.75, -1.75, -10, 10);
 const faceTex = (t, bg) => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.fillStyle = bg; g.fillRect(0, 0, 128, 128); g.strokeStyle = SZKC.wuerfelRand; g.lineWidth = 6; g.strokeRect(3, 3, 122, 122); g.fillStyle = SZKC.wuerfelSchrift; g.font = '800 ' + (t.length > 4 ? 32 : t.length > 2 ? 38 : 46) + 'px Manrope, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, 64, 68); return new THREE.CanvasTexture(c); };
 const cube = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2), [['O', SZKC.wuerfelSeite], ['W', SZKC.wuerfelSeite], ['Oben', SZKC.wuerfelOben], ['Unten', SZKC.wuerfelUnten], ['S', SZKC.wuerfelSeite], ['N', SZKC.wuerfelSeite]].map(([t, b]) => new THREE.MeshBasicMaterial({ map: faceTex(t, b) })));
