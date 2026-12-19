@@ -2,19 +2,24 @@
 
 Die Aufträge zerlegen `11-roadmap.md` in Etappen. Jeder Auftrag ist so geschrieben, dass ein Sonnet-Agent ihn ohne Rückfrage umsetzen kann. Ich prüfe danach Build, Vergleichsstand, volle Testreihe und Screenshots und pushe erst dann.
 
-## Startklar-Check (Stand der Vorbereitung)
-- Branch `claude/vibrant-bohr-vez62v`, sauber, synchron mit origin.
+## Stand für den nächsten Chat (19.12., Version 0.17)
+- `claude/vigilant-curie-2dicyl` (Hauptbranch, Release) und `claude/vibrant-bohr-vez62v` stehen beide auf **4aaf9fe**: Etappe 1, 2 und 2b, zusammengeführt mit 0.16 (Datenprüfung) zu **Version 0.17**.
 - `python3 prototype/build.py` erzeugt keine Abweichung.
-- Testreihe vor Etappe 1: **136 von 136 grün** (`tests/`, `--trace off --workers=3`, rund 7 Minuten). Das ist die Ausgangsbasis.
-- Vergleichsstand `tests/vergleich-sued.json` enthält keine Tiernamen. Die Namensänderungen in A2 brechen ihn daher nicht.
+- Volle Testreihe: **225 von 225 grün** (`cd tests && npx playwright test --trace off --workers=3`, rund 10 Minuten). Bekannt wackelig unter Last: runde12:195, runde14:78 (einzeln wiederholen).
+- Vergleichsstand `tests/vergleich-sued.json` wurde beim Merge einmal neu geschrieben, mit nachgewiesener Ursache: Hund markiert Beetrand-Pflanzen (Ulm 2026 Tomate −3,3 %) und Läuse am Obstbaum (Obst −5 bis −13 %). Beide zurückgedreht ergibt exakt den alten Stand.
+
+## Arbeitsweise
+- Ein Chat mit dem großen Modell plant, schreibt Aufträge (Briefs) und prüft; Sonnet-Agenten setzen die Briefs um und committen lokal, ohne zu pushen.
+- Geprüft wird vor jedem Push selbst: Build ohne Abweichung, Vergleichsstand, volle Testreihe, Screenshots ansehen.
+- Testschnittstelle: `window.__api` (`99-start.js`), z. B. `tx((o) => …)` für Zugriff auf `st`, `GARD`, `FIG`; der Code liegt in einem gemeinsamen Scope, nicht global.
 
 ## Grundregeln für jeden Auftrag
-- Nur auf diesem Branch arbeiten. Nie `claude/vigilant-curie-2dicyl` anfassen.
+- Gearbeitet wird auf dem eigenen `claude/…`-Branch des Chats, abgezweigt vom Hauptbranch `claude/vigilant-curie-2dicyl`. Der Hauptbranch bleibt spielbar und wird nur auf ausdrückliche Ansage von David vorgespult (Release). Liegen dort neue Commits, erst in den Arbeitsbranch zusammenführen, prüfen, dann vorspulen.
 - Nach jeder Quelländerung `python3 prototype/build.py` ausführen und die generierten Dateien mit committen.
-- Keine Tests löschen. Ein geänderter Test braucht eine Begründung im Commit.
-- `tests/vergleich-sued.json` darf nie neu geschrieben werden (`VERGLEICH_NEU` nicht setzen).
+- Keine Tests löschen oder überspringen. Ein geänderter Test braucht eine Begründung im Commit.
+- `tests/vergleich-sued.json` nicht neu schreiben (`VERGLEICH_NEU` nicht setzen). Einzige Ausnahme: beabsichtigte Datenänderungen, deren Wirkung einzeln nachgewiesen ist (Vorbild: Merge 0.17). **Etappe 3 ist rein optisch, dort darf er sich nicht ändern.**
 - Nie zwei Playwright-Läufe gleichzeitig (Port 4173).
-- Tiernamen, Texte und Dekor kommen aus dem Regionspaket, nicht in den Code.
+- Tiernamen, Texte und Dekor kommen aus dem Regionspaket, nicht in den Code. Farben kommen ab C2 aus dem Stil-Paket.
 
 ---
 
@@ -83,7 +88,16 @@ Stand: Teil 3a (B1, B2, B5, B7, C3, C4, C7) und Teil 3b (B3, B4, B6, C1, C2, C5,
 Bekannte Punkte zum Start: Tutorialbox verdeckt auf dem Handy die Knöpfe oben rechts; Aufgabenliste und Gießknöpfe im Tutorial nicht gesperrt; Tiere nur bei genauem Treffer vorziehen, Kronenränder durchlässig machen (aus `09`).
 
 ## Etappe 3: Stil (C1, C2, C3)
-**Status:** bereit, wartet auf David: C1 braucht die Inspirationsbilder und das Stilblatt (`docs/regionen/stilblatt.txt`). Die Entscheidung über Stil A, B oder C fällt erst nach den Mockups.
+**Status:** bereit. Startet in einem neuen Chat.
+
+**Zuerst lesen:** diese Datei; `docs/11-roadmap.md` Abschnitt C (C1–C3) und Entscheidungen E3, E10; `docs/regionen/stilblatt.txt` (beschreibt die sieben Inspirationsbilder ausführlich und die Richtungen A, B, C; die Bilder selbst liegen nicht im Repo, David kann sie in den Chat hochladen); `docs/02-theme-architektur.md` (Pflanzen- und Baum-„Künstler“); `docs/12-interface-review.md` nur die Stand-Abschnitte (aktuelle Oberfläche).
+
+**Ablauf:**
+1. **C1 Mockups** (braucht David am Ende): A Papier und Gouache ohne Outlines, B Comic mit sparsamen Kantenlinien, C Ebenen-Diorama mit Nebel und Abendlicht. Alle an derselben Testszene (ein Beet, ein Baum, Schuppen, Stück Wiese), je Mittag und Abend, Handy- und Desktop-Format, nebeneinander. Prüfen: Lesbarkeit der Beete auf kleinem Bildschirm, Kontrast Erde gegen Rasen (heute nur 1,6–2,1:1), Stimmung gegenüber den Vorbildern, Bildrate. Mockups dürfen eigenständig sein (Szene aus dem Spiel mit getauschten Farben, Licht und Nachbearbeitung); sie ändern das Spiel noch nicht. **Dann hält die Arbeit an: David wählt (Mischformen erlaubt).** Danach das verbindliche Stilblatt schreiben.
+2. **C2 Stil-Schicht:** Paket `STYLE` mit benannten Farben, Materialien, Licht, Nachbearbeitung, Künstlern. Der heutige Look wird Stil „klassisch“ und muss danach **gleich aussehen**; dafür zuerst ein **Bildvergleich** (feste Szenen Sommer, Winter, Nacht, Regen; Süd, Ligurien, Japan) bauen und *vor* dem Umbau aufnehmen. Umschalten nur intern (E3). `REG.style` vorsehen.
+3. **C3 Neuer Look** in der Reihenfolge aus der Roadmap (Licht und Palette zuerst), jeder Schritt mit Vorher-Nachher-Bildern.
+
+**Offene Reste aus 0.17** (klein, bei Gelegenheit): Läuse am Obstbaum rechnen mit festen Tagen statt `seas()`; die Figur trägt den Schlauch nur bei laufender Pumpe, am Wasserhahn allein die Kanne; Info-Text 0.16 nennt noch die alte Anleitung; im halben Handy-Blatt ist nur etwa eine Aufgabenkarte zu sehen; Textspalten der Aufgabenkarten auf dem Handy schmal (fürs Redesign).
 
 ## Etappe 4: Weltkarte und Meine Gärten (D3, R8, A3)
 **Status:** wartet auf Etappe 3. Braucht den neuen Look für die Weltkarte. Die Regionsnamen in Landessprache stehen in `11-roadmap.md` (D3).
