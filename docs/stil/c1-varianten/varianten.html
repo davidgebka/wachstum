@@ -46,7 +46,7 @@ if (!__T.includes('nofix')) { const ch = THREE.ShaderChunk, k = 'shadowmap_pars_
 {
 const Q = new URLSearchParams(location.search);
 let SUNH = +HQ.get('s') || +Q.get('sun') || 9;
-let VI = Math.max(1, Math.min(13, +HQ.get('v') || +Q.get('v') || 1)) - 1, ROT = !Q.has('still');
+let VI = Math.max(1, Math.min(15, +HQ.get('v') || +Q.get('v') || 1)) - 1, ROT = !Q.has('still');
 if (Q.has('still')) document.body.classList.add('still');
 const R = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, alpha: true });
 R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.shadowMap.enabled = true;
@@ -107,7 +107,7 @@ const smoothN = (geo) => { const p = geo.attributes.position, nrm = geo.attribut
   const sn = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) { const a = acc[key(i)]; sn.set(a, i * 3); } geo.setAttribute('sn', new THREE.BufferAttribute(sn, 3)); };
 const HULLS = [];
 const add = (geo, k, x, y, z, o) => { o = o || {}; const m = new THREE.Mesh(geo, mat(k)); m.position.set(x, y, z); m.castShadow = !o.noCast; m.receiveShadow = true;
-  if (o.rot) m.rotation.set(...o.rot); if (o.sc) m.scale.set(...o.sc); m.userData = { k, cat: o.cat || 'arch' }; (o.to || scene).add(m);
+  if (o.rot) m.rotation.set(...o.rot); if (o.sc) m.scale.set(...o.sc); m.userData = { k, cat: o.cat || 'arch', lvl: o.lvl || 0 }; (o.to || scene).add(m);
   if (!o.noHull) { smoothN(geo); const h = new THREE.Mesh(geo, hullM); h.userData.cat = m.userData.cat; m.add(h); HULLS.push(h); } return m; };
 const box = (w, h, d) => new THREE.BoxGeometry(w, h, d), ico = (r, d) => new THREE.IcosahedronGeometry(r, d || 0);
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -153,6 +153,77 @@ for (let i = 0; i < 8; i++) add(box(0.08, 0.6 + (i % 2) * 0.08, 0.06), 'fence', 
   add(ico(0.11), 'poppy', x, h + 0.02, z, { sc: [1, 0.45, 1], cat: 'plant' }); add(ico(0.04), 'ink', x, h + 0.07, z, { cat: 'plant', noHull: true }); });
 for (let i = 0; i < 26; i++) { const x = -3.2 + rnd() * 6.4, z = -2.7 + rnd() * 5.4; if (Math.abs(x - BX) < 1.5 && Math.abs(z - BZ) < 1) continue; if (Math.abs(x - SX) < 1.3 && Math.abs(z - SZ) < 1) continue;
   add(new THREE.ConeGeometry(0.06, 0.22, 4), 'grass', x, 0.11, z, { noCast: true, rot: [0.2, rnd() * 3, 0.15], cat: 'plant', noHull: true }); }
+// ---------- Detailstufen: nur in 14 (etwas detaillierter, lvl 1) und 15 (viel detaillierter, lvl 2) sichtbar ----------
+// Gleiche Kleinteile werden zu einer Geometrie zusammengeführt, damit die Zeichenaufrufe nicht mit dem Detail wachsen.
+const merge = (items) => { const pos = [], nrm = [], m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
+  items.forEach(([g, x, y, z, r, s]) => { const h = g.index ? g.toNonIndexed() : g.clone(); e.set(...(r || [0, 0, 0])); q.setFromEuler(e);
+    m4.compose(new THREE.Vector3(x, y, z), q, new THREE.Vector3(...(s || [1, 1, 1]))); h.applyMatrix4(m4);
+    for (const v of h.attributes.position.array) pos.push(v); for (const v of h.attributes.normal.array) nrm.push(v); });
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nrm, 3)); return g; };
+const L1 = (o) => Object.assign({ lvl: 1, noHull: true }, o || {}), L2 = (o) => Object.assign({ lvl: 2, noHull: true }, o || {});
+const addM = (items, k, o) => add(merge(items), k, 0, 0, 0, o);
+const free = (x, z) => !(Math.abs(x - BX) < 1.45 && Math.abs(z - BZ) < 0.95) && !(Math.abs(x - SX) < 1.25 && Math.abs(z - SZ) < 0.95) && !(Math.abs(x - TX) < 0.3 && Math.abs(z - TZ0) < 0.3) && !(x < -3.15 && z < 0.5);
+const PATH = [[-0.2, 1.9], [0.35, 1.35], [0.15, 0.75], [0.6, 0.2], [1.25, -0.15], [1.9, -0.35]];
+const onPath = (x, z) => PATH.some(([a, b]) => Math.hypot(x - a, z - b) < 0.32);
+const tufts = (n, lvl) => { const it = []; let c = 0; while (c < n) { const x = -3.3 + rnd() * 6.6, z = -2.85 + rnd() * 5.7; if (!free(x, z) || onPath(x, z)) continue; c++;
+  for (let j = 0; j < 3; j++) it.push([new THREE.ConeGeometry(0.035, 0.16 + rnd() * 0.08, 4), x + (j - 1) * 0.045, 0.08, z + (rnd() - 0.5) * 0.05, [(j - 1) * 0.35, rnd() * 3, 0]]); }
+  addM(it, 'grass', lvl({ noCast: true, cat: 'plant' })); };
+const blooms = (n, lvl, k) => { const it = [], mid = []; let c = 0; while (c < n) { const x = -3.3 + rnd() * 6.6, z = -2.85 + rnd() * 5.7; if (!free(x, z) || onPath(x, z)) continue; c++;
+  it.push([ico(0.05), x, 0.035, z, [0, rnd() * 3, 0], [1, 0.35, 1]]); mid.push([ico(0.018), x, 0.055, z]); }
+  addM(it, k || 'stone', lvl({ noCast: true, cat: 'plant' })); addM(mid, 'apple', lvl({ noCast: true, cat: 'plant' })); };
+const pebbles = (n, lvl) => { const it = []; for (let i = 0; i < n; i++) { const [a, b] = PATH[i % PATH.length], w = rnd() * 6.28, r = 0.3 + rnd() * 0.12;
+  it.push([ico(0.025 + rnd() * 0.02), a + Math.cos(w) * r, 0.01, b + Math.sin(w) * r, [rnd(), rnd(), rnd()], [1, 0.6, 1]]); } addM(it, 'stone', lvl({ noCast: true })); };
+
+// Stufe 1: Schuppen mit Sockel, Türrahmen, Knauf, Fensterkreuz, Blumenkasten, Traufbrettern; Fassreifen; Baum voller; Zaunkappen; Beetpfosten; Salatblätter; Gras, Blüten, Kies; Spaten
+add(box(2.06, 0.08, 1.46), 'ink', 0, 0.04, 0, L1({ to: shed, noCast: true }));
+addM([[box(0.05, 0.95, 0.03), -0.7, 0.475, 0.745], [box(0.05, 0.95, 0.03), -0.2, 0.475, 0.745], [box(0.55, 0.05, 0.03), -0.45, 0.93, 0.745]], 'wood', L1({ to: shed }));
+add(ico(0.035), 'ink', -0.28, 0.45, 0.77, L1({ to: shed }));
+addM([[box(0.5, 0.03, 0.02), 0.45, 0.85, 0.765], [box(0.03, 0.4, 0.02), 0.45, 0.85, 0.765], [box(0.58, 0.04, 0.03), 0.45, 1.06, 0.76]], 'wood', L1({ to: shed }));
+add(box(0.56, 0.12, 0.14), 'barrel', 0.45, 0.53, 0.83, L1({ to: shed }));
+addM([[-0.17, 0], [-0.03, 0.03], [0.1, -0.02], [0.2, 0.02]].map(([dx, dz]) => [ico(0.055), 0.45 + dx, 0.66, 0.83 + dz, [0, dx * 9, 0], [1, 0.6, 1]]), 'poppy', L1({ to: shed }));
+[1, -1].forEach((s) => add(box(2.34, 0.07, 0.05), 'wood', 0, 1.25, s * 0.85, L1({ to: shed })));
+addM([0.12, 0.58].map((y) => [new THREE.CylinderGeometry(0.29, 0.29, 0.04, 10, 1, true), SX - 1.35, y, SZ + 0.55]), 'ink', L1());
+[[0.65, 2.05, -0.25, 0.38, 'leafLight'], [-0.6, 2.05, -0.2, 0.36, 'leaf'], [0.05, 1.62, 0.55, 0.4, 'leaf'], [-0.1, 2.62, 0.2, 0.32, 'leaf'], [0.45, 2.45, -0.3, 0.3, 'leafLight'], [-0.55, 1.55, -0.35, 0.34, 'leafLight']]
+  .forEach(([x, y, z, r, k]) => add(ico(r), k, TX + x, y, TZ0 + z, L1({ rot: [rnd(), rnd(), rnd()], cat: 'tree' })));
+addM([...Array(7)].map((_, i) => { const a = i * 0.9 + 0.4; return [ico(0.07), TX + Math.cos(a) * 0.86, 1.6 + rnd() * 0.9, TZ0 + Math.sin(a) * 0.86]; }), 'apple', L1({ cat: 'tree' }));
+addM([0, 2.1, 4.2].map((a) => [new THREE.ConeGeometry(0.09, 0.3, 5), TX + Math.cos(a) * 0.14, 0.08, TZ0 + Math.sin(a) * 0.14, [Math.sin(a) * 1.1, 0, -Math.cos(a) * 1.1]]), 'trunk', L1({ cat: 'tree' }));
+addM([...Array(8)].map((_, i) => [new THREE.ConeGeometry(0.055, 0.1, 4), -3.3, 0.3 + (0.6 + (i % 2) * 0.08) / 2 + 0.05, -2.6 + i * 0.42, [0, 0.785, 0]]), 'fence', L1());
+addM([[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([a, b]) => [box(0.11, 0.46, 0.11), BX + a * BW / 2, 0.23, BZ + b * BD / 2]), 'wood', L1());
+addM([...Array(5)].flatMap((_, i) => [...Array(5)].map((_, j) => { const a = j * 1.26 + i; return [ico(0.11), BX - 0.95 + i * 0.47 + Math.cos(a) * 0.17, 0.33, BZ + 0.45 + Math.sin(a) * 0.17, [0, a, 0.3], [1, 0.4, 1]]; })), 'lettuce', L1({ cat: 'plant' }));
+tufts(40, L1); blooms(10, L1); pebbles(30, L1);
+add(new THREE.CylinderGeometry(0.02, 0.02, 1.0, 5), 'ink', 1.06, 0.55, 0.25, L1({ to: shed, rot: [0, 0, -0.22] }));
+add(box(0.03, 0.22, 0.16), 'stone', 1.17, 0.1, 0.25, L1({ to: shed, rot: [0, 0, -0.22] }));
+
+// Stufe 2: Schindeln, Bretter rundum, Türstreben, Fensterläden, Regenrinne mit Fallrohr, Vogelhaus, Laubbüschel, Fallobst, Etiketten, Tomatenlaub, Karottenkraut,
+// Zaunlatten, Hecke, Schubkarre, Gießkanne, dichtes Gras, mehr Blüten und Mohn, Kiesrand
+[1, -1].forEach((s) => { const it = []; for (let r = 0; r < 6; r++) for (let c = 0; c < 13; c++) { const x = -1.12 + c * 0.19 + (r % 2) * 0.095; if (x > 1.14) continue;
+  it.push([box(0.18, 0.03, 0.2), x, 0.06, s * (-0.42 + r * 0.17), [-s * 0.12, 0, 0]]); } add(merge(it), 'roof', 0, 1.56, s * 0.42, L2({ to: shed, rot: [s * 0.62, 0, 0] })); });
+addM([...[...Array(7)].flatMap((_, i) => [[box(0.03, 1.3, 0.05), 1.015, 0.65, -0.6 + i * 0.2], [box(0.03, 1.3, 0.05), -1.015, 0.65, -0.6 + i * 0.2]]),
+  ...[...Array(9)].map((_, i) => [box(0.05, 1.3, 0.03), -0.9 + i * 0.225, 0.65, -0.715])], 'woodDark', L2({ to: shed, noCast: true }));
+addM([[box(0.4, 0.05, 0.02), -0.45, 0.2, 0.765], [box(0.4, 0.05, 0.02), -0.45, 0.72, 0.765], [box(0.045, 0.6, 0.02), -0.45, 0.46, 0.765, [0, 0, 0.72]]], 'wood', L2({ to: shed }));
+addM([-1, 1].map((s) => [box(0.15, 0.42, 0.03), 0.45 + s * 0.34, 0.85, 0.75]), 'door', L2({ to: shed }));
+addM([[box(2.3, 0.06, 0.07), 0, 1.2, 0.88], [box(0.05, 0.48, 0.05), -1.12, 0.96, 0.88], [box(0.05, 0.05, 0.3), -1.12, 0.72, 0.73]], 'ink', L2({ to: shed }));
+add(box(0.17, 0.2, 0.15), 'wall', TX + 0.17, 1.02, TZ0 + 0.17, L2({ rot: [0, 0.78, 0], cat: 'tree' }));
+addM([-1, 1].map((s) => [box(0.24, 0.025, 0.14), TX + 0.17 + s * 0.05, 1.16, TZ0 + 0.17 - s * 0.05, [0, 0.78, s * 0.6]]), 'roof', L2({ cat: 'tree' }));
+add(ico(0.03), 'ink', TX + 0.23, 1.04, TZ0 + 0.23, L2({ cat: 'tree' }));
+['leaf', 'leafLight'].forEach((k, n) => { const it = []; for (let i = 0; i < 22; i++) { const u = rnd() * 6.28, v = -0.35 + rnd() * 1.25, r = 0.78 + rnd() * 0.15;
+  it.push([ico(0.15 + rnd() * 0.1), TX + Math.cos(u) * Math.cos(v) * r, 2.0 + Math.sin(v) * r * 0.85, TZ0 + Math.sin(u) * Math.cos(v) * r, [rnd(), rnd(), rnd()]]); }
+  addM(it, k, L2({ cat: 'tree' })); });
+addM([[0.5, 0.3], [-0.4, 0.6], [0.8, -0.3], [0.2, 0.9], [-0.7, -0.2]].map(([a, b]) => [ico(0.07), TX + a, 0.05, TZ0 + b]), 'apple', L2({ noCast: true }));
+addM([0, 1, 2].flatMap((i) => [[box(0.02, 0.3, 0.02), BX + BW / 2 - 0.16, 0.35, BZ + 0.45 - i * 0.47], [box(0.14, 0.09, 0.015), BX + BW / 2 - 0.16, 0.5, BZ + 0.45 - i * 0.47, [0, 0.6, 0]]]), 'wall', L2({ cat: 'plant' }));
+addM([0, 1, 2].flatMap((i) => [...Array(9)].map((_, j) => { const a = j * 2.4, y = 0.45 + (j % 5) * 0.1; return [ico(0.08), BX - 0.8 + i * 0.8 + Math.cos(a) * 0.2, y, BZ + 0.02 + Math.sin(a) * 0.2, [rnd(), rnd(), rnd()], [1, 0.55, 1]]; })), 'leaf', L2({ cat: 'plant' }));
+addM([0, 1, 2].flatMap((i) => [[0.2, 0.45, -0.1], [-0.18, 0.5, 0.05], [0.0, 0.62, 0.22]].map(([a, b, c]) => [ico(0.07, 1), BX - 0.8 + i * 0.8 + a, b, BZ + 0.02 + c])), 'tomato', L2({ cat: 'plant' }));
+addM([...Array(7)].flatMap((_, i) => [-1, 1].map((s) => [new THREE.ConeGeometry(0.05, 0.22, 4), BX - 1.0 + i * 0.33 + s * 0.06, 0.42, BZ - 0.48, [0, i, s * 0.5]])), 'carrotLeaf', L2({ cat: 'plant' }));
+{ const it = []; for (let z = -2.6; z < 0.36; z += 0.105) { if (Math.abs(((z + 2.6) / 0.42) - Math.round((z + 2.6) / 0.42)) < 0.15) continue;
+  it.push([box(0.035, 0.42, 0.05), -3.29, 0.21, z], [new THREE.ConeGeometry(0.035, 0.07, 4), -3.29, 0.455, z, [0, 0.785, 0]]); } addM(it, 'fence', L2()); }
+['leaf', 'leafLight'].forEach((k, n) => addM([...Array(9)].map((_, i) => [ico(0.27 - n * 0.06), 3.08 - n * 0.06, 0.2 + n * 0.12, -2.55 + i * 0.62 + n * 0.3, [rnd(), rnd(), rnd()], [1, 0.85, 1]]), k, L2({ cat: 'plant' })));
+{ const WX = 2.55, WZ = 0.75, it = [[box(0.48, 0.16, 0.36), WX, 0.34, WZ, [0, 0, 0.08]], [box(0.04, 0.24, 0.04), WX - 0.16, 0.14, WZ + 0.12], [box(0.04, 0.24, 0.04), WX - 0.16, 0.14, WZ - 0.12]];
+  addM(it, 'barrel', L2()); addM([[box(0.62, 0.035, 0.035), WX - 0.12, 0.3, WZ + 0.15, [0, 0, 0.12]], [box(0.62, 0.035, 0.035), WX - 0.12, 0.3, WZ - 0.15, [0, 0, 0.12]]], 'wood', L2());
+  add(new THREE.CylinderGeometry(0.12, 0.12, 0.05, 12), 'ink', WX + 0.3, 0.12, WZ, L2({ rot: [Math.PI / 2, 0, 0] })); add(box(0.4, 0.04, 0.28), 'bedSoil', WX, 0.43, WZ, L2({ rot: [0, 0, 0.08], noCast: true })); }
+addM([[new THREE.CylinderGeometry(0.09, 0.1, 0.2, 10), -0.05, 0.1, -0.3], [new THREE.CylinderGeometry(0.015, 0.02, 0.26, 5), 0.09, 0.17, -0.3, [0, 0, -0.9]], [box(0.03, 0.03, 0.14), -0.05, 0.25, -0.3]], 'barrel', L2());
+tufts(180, L2); blooms(26, L2); pebbles(90, L2);
+[[-1.6, 2.6], [-1.2, 2.75], [-2.0, 2.75], [2.9, 2.5], [2.6, 2.75], [3.0, 2.0], [-3.0, 2.6], [-1.4, -2.6]].forEach(([x, z], i) => { const h = 0.35 + (i % 3) * 0.1;
+  add(new THREE.CylinderGeometry(0.012, 0.015, h, 4), 'stem', x, h / 2, z, L2({ noCast: true, cat: 'plant' })); add(ico(0.1), 'poppy', x, h + 0.02, z, L2({ sc: [1, 0.45, 1], cat: 'plant' })); });
 // Figur neben dem Beet (Maßstab, Blickpunkt)
 add(new THREE.CylinderGeometry(0.1, 0.15, 0.55, 8), 'fig', -0.05, 0.3, 1.45, { cat: 'arch' });
 add(new THREE.SphereGeometry(0.11, 10, 8), 'figHead', -0.05, 0.7, 1.45, { cat: 'arch' });
@@ -219,7 +290,9 @@ const V = [
   { name: '12 Papierschnitt, leicht schattiert', ref: '02 Möllard', tz: 'Sonnenstand', bg: PAPERBG, paper: 0.5, mode: 4, faceLo: 0.82, faceSteps: 3, self: 0, shade: [0.64, 0.56, 0.7], shadow: 'soft', grain: 0.035, sun: ['#ffffff', 1, 160, 26], hemi: ['#ffffff', '#ffffff', 0.4], p: PP },
   { name: '13 Papierschnitt, Schatten als sechste Farbe', ref: '02 Möllard', tz: 'Sonnenstand', bg: PAPERBG, paper: 0.5, mode: 4, faceLo: 1, self: 1, sink: ['#4a2f52', 0.55], shadow: 'hard', grain: 0.035, sun: ['#ffffff', 1, 160, 26], hemi: ['#ffffff', '#ffffff', 0.4], p: PP }
 ];
+V.push(Object.assign({}, V[11], { name: '14 Papierschnitt, etwas detaillierter', detail: 1 }), Object.assign({}, V[11], { name: '15 Papierschnitt, viel detaillierter', detail: 2 }));
 const apply = () => {
+  scene.traverse((o) => { if (o.isMesh && o.userData.lvl) o.visible = (V[VI].detail || 0) >= o.userData.lvl; });
   const v = V[VI], P = roles(v.p);
   document.getElementById('bg').style.background = v.bg;
   document.getElementById('paper').style.opacity = v.paper;

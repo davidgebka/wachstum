@@ -48,3 +48,14 @@ Beobachtungen:
 **Nachtrag Handy:** Auf Davids Handy (60 fps) fehlten in 12 die Bodenschatten, in der Emulation nicht. Alle Varianten nutzen jetzt `PCFShadowMap` (Weichheit über `shadow.radius`) statt `PCFSoftShadowMap`, die Schattenkarte hat 2048, der Schatten in 12 ist kräftiger (`[0.64, 0.56, 0.7]`). Unten rechts steht eine Diagnosezeile (WebGL-Version, Genauigkeit, Schattenkarte, Shaderfehler).
 
 **Ursache gefunden (19.12.):** Die Diagnose mit Vorschau der Schattenkarte zeigte, dass Davids Handy die Karte richtig schreibt, aber beim Auslesen nie Schatten liefert, auch mit reinem three.js-Material ohne Zusatz. Schuld ist der Bereichstest in `shadowmap_pars_fragment` von three r128 (`bvec4` mit `all()`), den manche Handy-Grafiktreiber falsch auswerten. `varianten.html` ersetzt ihn beim Start durch einfache Vergleiche (`THREE.ShaderChunk`, wie in späteren three-Versionen). Danach sind die Schatten auf dem Handy da (47 fps). Testschalter über den Hash: `#t=basic`, `#t=roh`, `#t=nofix` (Gegenprobe), dazu `&v=12&s=9`.
+
+## Detailstufen auf Basis von 12 (14, 15)
+Nach Davids Wunsch (19.12.): dieselbe Palette, dasselbe Licht wie 12, nur mehr grafische Komplexität. Bogen: `blatt-detail.jpg` (Spalten 12, 14, 15; Zeilen 9, 13, 17 Uhr). Einzelbilder `v14-*`, `v15-*` (neu mit `node stil/c1-papier-bilder.js 14,15` aus `tests/`).
+
+| Variante | Was dazukommt | Aufrufe | Dreiecke | Zeit (SwiftShader, relativ zu 12) |
+|---|---|---|---|---|
+| 12 Basis | – | 139 | 3 000 | 1 |
+| 14 etwas detaillierter | Sockel, Türrahmen und Knauf, Fensterkreuz, Blumenkasten, Traufbretter, Fassreifen, vollere Baumkrone, Wurzelansatz, Zaunkappen, Beetpfosten, Salatblätter, 40 Grasbüschel, Blüten, Kies, Spaten | 165 | 6 700 | 2,1 |
+| 15 viel detaillierter | dazu Schindeln, Bretter rundum, Türstreben, Fensterläden, Regenrinne mit Fallrohr, Vogelhaus, Laubbüschel, Fallobst, Etiketten, Tomatenlaub, Karottenkraut, Zaunlatten, Hecke, Schubkarre, Gießkanne, 180 Grasbüschel, mehr Blüten und Mohn | 209 | 22 000 | 3,7 |
+
+Gleiche Kleinteile sind zu einer Geometrie zusammengeführt (`merge` in `varianten.html`), deshalb steigen die Aufrufe kaum. Die Zeit wächst vor allem mit den Dreiecken im Schattendurchgang. Mit statischer Schattenkarte (Umbau 2 in `../README.md`) fällt das im Spiel weitgehend weg.
