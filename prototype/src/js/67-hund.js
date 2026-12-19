@@ -6,7 +6,7 @@
 // Hier: Zeichnung, Laufen, Katzen verjagen, Graben, Flecken, Buddelecke.
 // 128 × 96, Boden unten, Blick nach rechts
 const drawDog = (g, o, pose, f) => {
-  const [fur, dark, light, spots] = DOGFUR[o.fur] || DOGFUR.braun, ink = '#2a211c';
+  const [fur, dark, light, spots] = DOGFUR[o.fur] || DOGFUR.braun, ink = HAUSC.hundTinte;
   const leg = (x, y0, dx, col) => { fL(g, col, 7, [[x, y0], [x + dx * 0.5, y0 + 11], [x + dx, 88]]); fE(g, x + dx + 2, 89.5, 4.6, 2.6, col === fur ? light : dark); };
   const ear = (x, y, up) => (o.ears === 'steh' || up ? fP(g, dark, [[x - 6, y + 2], [x - 2, y - 15], [x + 4, y + 1]]) : fE(g, x - 4, y + 7, 4.6, 10, dark, 0.35));
   const head = (x, y, mood) => {
@@ -14,10 +14,10 @@ const drawDog = (g, o, pose, f) => {
     fE(g, x, y, 13, 11.5, fur); if (spots && spots[0] === light) fE(g, x + 6, y - 5, 2.6, 6, light); fE(g, x + 12, y + 5, 9.5, 6.5, light); fE(g, x + 20, y + 2.5, 3.2, 2.6, ink);
     if (o.ears === 'steh') ear(x - 2, y - 6, true);
     if (mood === 'closed') { g.strokeStyle = ink; g.lineWidth = 1.6; g.beginPath(); g.arc(x + 4, y - 2, 2.6, Math.PI * 1.15, Math.PI * 1.85); g.stroke(); }
-    else { fE(g, x + 4, y - 2.5, 2.2, 2.7, ink); fE(g, x + 4.8, y - 3.4, 0.8, 0.8, '#fff'); }
-    if (mood === 'bark') fP(g, '#c0504a', [[x + 13, y + 8], [x + 22, y + 7], [x + 15, y + 13]]);
+    else { fE(g, x + 4, y - 2.5, 2.2, 2.7, ink); fE(g, x + 4.8, y - 3.4, 0.8, 0.8, HAUSC.hundGlanz); }
+    if (mood === 'bark') fP(g, HAUSC.hundZunge, [[x + 13, y + 8], [x + 22, y + 7], [x + 15, y + 13]]);
     else { g.strokeStyle = ink; g.lineWidth = 1.2; g.beginPath(); g.moveTo(x + 20, y + 5); g.quadraticCurveTo(x + 17, y + 9, x + 12, y + 8); g.stroke(); }
-    if (mood === 'happy') fP(g, '#e88a8a', [[x + 13, y + 8], [x + 17, y + 8], [x + 15, y + 15]]);
+    if (mood === 'happy') fP(g, HAUSC.hundZungeFroh, [[x + 13, y + 8], [x + 17, y + 8], [x + 15, y + 15]]);
   };
   const body = (x, y, a, b, r) => { fE(g, x, y, a, b, fur, r || 0); fE(g, x + 3, y + b * 0.55, a * 0.7, b * 0.35, light, r || 0); if (spots) { fE(g, x - a * 0.35, y - b * 0.2, 7, 5, spots[0]); fE(g, x + a * 0.3, y - b * 0.35, 5, 4, spots[1]); } };
   const tail = (x, y, up) => {
@@ -52,7 +52,7 @@ const drawDog = (g, o, pose, f) => {
     body(60, 56, 26, 13, 0.35);
     fL(g, fur, 7, [[78, 66], [88 + (f ? 6 : -2), f ? 78 : 86]]); fL(g, dark, 7, [[74, 68], [84 + (f ? -2 : 6), f ? 86 : 78]]);
     head(92, 70, 'open');
-    [[106, 76], [112, 70], [101, 68]].forEach(([x, y], i) => fE(g, x + (f ? i * 2 : -i), y - (f ? 4 : 0), 2.2, 2, '#6b4a2e'));
+    [[106, 76], [112, 70], [101, 68]].forEach(([x, y], i) => fE(g, x + (f ? i * 2 : -i), y - (f ? 4 : 0), 2.2, 2, HAUSC.hundKruemel));
   }
 };
 const DOGPOSES = [['walk', 4], ['pee', 1], ['sit', 2], ['bark', 1], ['lie', 2], ['belly', 1], ['dig', 2]];
@@ -72,7 +72,7 @@ const dogStep = (dt, sp) => {
 // Buddelecke: Sandfleck in der Rasenecke beim Komposthaufen
 const dogCornerSpot = () => { buildGrid(); const L = LAWN, q = nearestFree(L.x - L.w / 2 + 0.7, L.z + L.d / 2 - 0.7); return q >= 0 ? gPos(q) : [L.x - L.w / 2 + 0.7, L.z + L.d / 2 - 0.9]; };
 const dogG = new THREE.Group(); scene.add(dogG);
-const sandM = new THREE.MeshLambertMaterial({ color: 0xd9c08a }), holeM = new THREE.MeshBasicMaterial({ color: 0x4a3524, transparent: true, opacity: 0.85, depthWrite: false });
+const sandM = new THREE.MeshLambertMaterial({ color: HAUSC.sand }), holeM = new THREE.MeshBasicMaterial({ color: HAUSC.loch, transparent: true, opacity: 0.85, depthWrite: false });
 let dogKey = '';
 // Löcher im Beet (zehn Tage sichtbar) und die Buddelecke
 const updDog = (d) => {

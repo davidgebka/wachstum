@@ -26,7 +26,7 @@ npm test
 
 ## Bildvergleich (C2a)
 
-`stil/bildvergleich.js` hält acht feste Szenen als Referenzbilder fest (Süd: Sommer, Herbst, Winter, Nacht, Regen; Ligurien und Japan: Sommer; Süd Sommer auf dem Handy). Es ist kein Playwright-Test und nicht Teil von `npm test`. Es startet bei Bedarf selbst den Server auf Port 4173; nie gleichzeitig mit einem Testlauf starten.
+`stil/bildvergleich.js` hält 15 feste Szenen als Referenzbilder fest (Süd: Sommer, Herbst, Winter, Nacht, Regen; Ligurien und Japan: Sommer; Süd Sommer auf dem Handy; seit C2b-2 Blüte, Obst, Beet nah und vier Paraden mit allen gemalten Tier- und Pflanzenbildern). Ein Namensanfang als dritter Parameter nimmt nur passende Szenen. Es ist kein Playwright-Test und nicht Teil von `npm test`. Es startet bei Bedarf selbst den Server auf Port 4173; nie gleichzeitig mit einem Testlauf starten.
 
 ```sh
 node stil/bildvergleich.js aufnehmen     # schreibt stil/bildvergleich/ref/*.png (committet)

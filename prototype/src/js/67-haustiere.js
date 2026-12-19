@@ -5,7 +5,7 @@
 // Sichtbar laufen höchstens PETMAX Tiere: der Hund und bis zu zwei Katzen.
 const PETCATPAL = {
   getigert: Object.assign({}, CATC), grau: CATPAL.luna, schwarz: CATPAL.bo, dreifarbig: CATPAL.nala,
-  weiss: { fur: '#f2eee6', dark: '#d6cfc2', light: '#ffffff', pink: '#ec9a92', eye: '#6b8a3a', ink: '#5a4a40', stripe: false }
+  weiss: HAUSC.katzeWeiss
 };
 // mit dem Fell einer Katze zeichnen: die gemeinsame Palette CATC wird kurz getauscht (wie catTex) und danach wiederhergestellt
 const withCatPal = (fur, fn) => {
@@ -101,7 +101,7 @@ const petBind = (box, again) => {
   const cnt = {};
   GARD.pets.forEach((p) => {
     const S = PETSP[p.sp], i = cnt[p.sp] = (cnt[p.sp] || 0), cv = box.querySelector('#' + S.id + (i ? i : '') + 'Prev'); cnt[p.sp]++;
-    if (cv && S.draw) { const g = cv.getContext('2d'); g.clearRect(0, 0, 256, 192); g.save(); g.scale(2, 2); g.fillStyle = '#b9d69c'; g.beginPath(); g.ellipse(64, 90, 46, 6, 0, 0, 7); g.fill(); S.draw(g, p); g.restore(); }
+    if (cv && S.draw) { const g = cv.getContext('2d'); g.clearRect(0, 0, 256, 192); g.save(); g.scale(2, 2); g.fillStyle = HAUSC.vorschauGras; g.beginPath(); g.ellipse(64, 90, 46, 6, 0, 0, 7); g.fill(); S.draw(g, p); g.restore(); }
   });
   Object.keys(PETSP).forEach((sp) => {
     const x = PETSP[sp].pre;

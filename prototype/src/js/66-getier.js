@@ -13,7 +13,8 @@ const fL = (g, col, w, pts) => { g.strokeStyle = col; g.lineWidth = w; g.beginPa
 const fQ = (g, col, w, x0, y0, cx, cy, x1, y1) => { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(cx, cy, x1, y1); g.stroke(); };
 
 // ---------- Katze (128 × 96, Boden unten, Blick nach rechts) ----------
-const CATC = { fur: '#e3913f', dark: '#c2692a', light: '#f8e3c2', pink: '#ec9a92', eye: '#4b5d24', ink: '#5a3418' };
+const GETC = STYLE.g('getier'); // Farben der Tiere im Stil-Paket (00b-stil-tiere.js)
+const CATC = Object.assign({}, GETC.katze); // wird für andere Felle kurz getauscht
 const catHead = (g, x, y, mood) => {
   const C = CATC;
   fP(g, C.fur, [[x - 14, y - 3], [x - 11, y - 23], [x - 1, y - 12]]); fP(g, C.pink, [[x - 11.5, y - 7], [x - 10, y - 17], [x - 4, y - 11]]);
@@ -22,12 +23,12 @@ const catHead = (g, x, y, mood) => {
   fL(g, C.dark, 2.4, [[x - 4, y - 13], [x - 3, y - 7]]); fL(g, C.dark, 2.4, [[x + 1.5, y - 13.5], [x + 2, y - 7.5]]); fL(g, C.dark, 2.4, [[x - 14, y + 1], [x - 9, y + 1]]);
   fE(g, x + 8, y + 5, 8.5, 6.5, C.light);
   g.strokeStyle = C.ink; g.lineWidth = 1.8;
-  if (mood === 'open') { fE(g, x + 0.5, y - 1.5, 2.6, 3.6, C.eye); fE(g, x + 10, y - 1.5, 2.3, 3.4, C.eye); fE(g, x + 1.3, y - 2.8, 0.9, 0.9, '#fff'); fE(g, x + 10.7, y - 2.8, 0.9, 0.9, '#fff'); }
-  else if (mood === 'happy') { [x + 0.5, x + 10].forEach((ex) => { g.beginPath(); g.arc(ex, y + 0.5, 3, Math.PI * 1.15, Math.PI * 1.85); g.stroke(); }); fE(g, x - 4, y + 5, 3, 2, 'rgba(236,120,120,.45)'); }
+  if (mood === 'open') { fE(g, x + 0.5, y - 1.5, 2.6, 3.6, C.eye); fE(g, x + 10, y - 1.5, 2.3, 3.4, C.eye); fE(g, x + 1.3, y - 2.8, 0.9, 0.9, GETC.katzeGlanz); fE(g, x + 10.7, y - 2.8, 0.9, 0.9, GETC.katzeGlanz); }
+  else if (mood === 'happy') { [x + 0.5, x + 10].forEach((ex) => { g.beginPath(); g.arc(ex, y + 0.5, 3, Math.PI * 1.15, Math.PI * 1.85); g.stroke(); }); fE(g, x - 4, y + 5, 3, 2, GETC.katzeWange); }
   else { [x + 0.5, x + 10].forEach((ex) => { g.beginPath(); g.arc(ex, y - 2.5, 3, Math.PI * 0.15, Math.PI * 0.85); g.stroke(); }); }
   fP(g, C.pink, [[x + 12, y + 1.5], [x + 16.5, y + 1.5], [x + 14.3, y + 4.5]]);
   g.lineWidth = 1.2; g.beginPath(); g.moveTo(x + 14.3, y + 4.5); g.lineTo(x + 14.3, y + 6.5); g.quadraticCurveTo(x + 12, y + 8.5, x + 10.5, y + 7); g.stroke();
-  fL(g, 'rgba(90,52,24,.5)', 0.9, [[x + 15, y + 6], [x + 27, y + 3.5]]); fL(g, 'rgba(90,52,24,.5)', 0.9, [[x + 15, y + 7.5], [x + 27, y + 8.5]]);
+  fL(g, GETC.katzeBart, 0.9, [[x + 15, y + 6], [x + 27, y + 3.5]]); fL(g, GETC.katzeBart, 0.9, [[x + 15, y + 7.5], [x + 27, y + 8.5]]);
 };
 const catTail = (g, x0, y0, cx, cy, x1, y1) => { fQ(g, CATC.fur, 7.5, x0, y0, cx, cy, x1, y1); const t = 0.8, px = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * cx + t * t * x1, py = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * cy + t * t * y1; fQ(g, CATC.dark, 7.5, px, py, (px + x1) / 2, (py + y1) / 2, x1, y1); };
 const catLeg = (g, x, y0, dx, col) => { fL(g, col, 7.5, [[x, y0], [x + dx * 0.5, y0 + 12], [x + dx, 89]]); fE(g, x + dx + 2, 90.5, 5.2, 3, CATC.light); };
@@ -51,14 +52,14 @@ const drawCat = (g, pose, f) => {
     catTail(g, 28, 76, 30, 93, 70, 88);
     fE(g, 60, 73, 36, 16 + f * 0.8, C.fur); catStripes(g, [40, 51, 62], 58, 10); fE(g, 66, 83, 24, 4, C.light);
     g.save(); g.translate(92, 72); g.scale(0.86, 0.86); catHead(g, 0, 0, 'closed'); g.restore();
-    if (f) { g.fillStyle = 'rgba(80,90,130,.75)'; g.font = '800 13px sans-serif'; g.fillText('z', 106, 46); g.font = '800 9px sans-serif'; g.fillText('z', 116, 36); }
+    if (f) { g.fillStyle = GETC.katzeSchlaf; g.font = '800 13px sans-serif'; g.fillText('z', 106, 46); g.font = '800 9px sans-serif'; g.fillText('z', 116, 36); }
   } else if (pose === 'dig') {
     catTail(g, 34, 58, 20, 44, 26, 20);
     fE(g, 42, 79, 15, 12, C.fur); catStripes(g, [36, 44], 68, 10); fE(g, 48, 90.5, 6, 3, C.light);
     fE(g, 62, 66, 25, 13, C.fur, 0.35); catStripes(g, [56, 64], 54, 10, 3);
     catLeg(g, 74, 72, f ? -10 : 4, C.dark); fL(g, C.fur, 7.5, [[82, 74], [86 + (f ? 6 : -2), f ? 80 : 86]]); fE(g, 88 + (f ? 6 : -2), f ? 82 : 88, 5, 3, C.light);
     catHead(g, 92, 62, 'closed');
-    if (f) [[18, 74], [24, 66], [14, 82], [28, 80], [20, 58]].forEach(([x, y], i) => fE(g, x, y, 2.2 - i * 0.2, 2 - i * 0.2, '#6b4a30'));
+    if (f) [[18, 74], [24, 66], [14, 82], [28, 80], [20, 58]].forEach(([x, y], i) => fE(g, x, y, 2.2 - i * 0.2, 2 - i * 0.2, GETC.katzeKruemel));
   } else { // belly: auf dem Rücken, gestreichelt
     catTail(g, 28, 82, 8, 86 + f * 4, 8, 66 - f * 5);
     fL(g, C.dark, 7, [[40, 78], [32, 68], [27 + f * 2, 60]]); fE(g, 27 + f * 2, 58.5, 4.8, 3.6, C.light);
@@ -72,11 +73,7 @@ const drawCat = (g, pose, f) => {
 const CATPOSES = [['walk', 4], ['sit', 1], ['blink', 1], ['sleep', 2], ['dig', 2], ['belly', 2]];
 const CATT = {}; CATPOSES.forEach(([p, n]) => { for (let f = 0; f < n; f++) CATT[p + f] = hiTex(128, 96, (g) => drawCat(g, p, f)); });
 // die anderen Nachbarskatzen (41-schaeden.js): gleiche Zeichnung, eigenes Fell; erst gezeichnet, wenn sie kommen
-const CATPAL = {
-  luna: { fur: '#9a9fa6', dark: '#72777e', light: '#e2e4e6', pink: '#e0a2a0', eye: '#7aa04a', ink: '#3a3e44' },
-  bo: { fur: '#3b3735', dark: '#2a2624', light: '#56504c', pink: '#9c6e6a', eye: '#d8bd3a', ink: '#111111', stripe: false },
-  nala: { fur: '#f5f0e7', dark: '#d8d0c2', light: '#ffffff', pink: '#ec9a92', eye: '#6b8a3a', ink: '#5a3418', patch: ['#e3913f', '#3b3735'] }
-};
+const CATPAL = GETC.katzenfelle;
 // alte Katzen-IDs (vor Etappe 1a) auf die neuen abbilden, falls ein älterer Stand oder ein Test sie noch nennt
 const CATOLD = { mimi: 'willy', karlo: 'bo', paula: 'nala' };
 const CATTS = { willy: CATT };
@@ -87,38 +84,40 @@ const catTex = (who0, pose) => {
 };
 // eingerollter Igel: Stachelkugel, nur die Nasenspitze schaut heraus
 const ballT = hiTex(80, 60, (g) => {
-  fE(g, 40, 56, 22, 3.5, 'rgba(60,45,30,.35)');
-  for (let q = 0; q < 40; q++) { const a = Math.PI * 0.8 + q / 39 * Math.PI * 1.4, x = 40 + Math.cos(a) * 17, y = 36 + Math.sin(a) * 16; fL(g, '#4b3a2c', 2.6, [[x, y], [x + Math.cos(a) * 8, y + Math.sin(a) * 8]]); }
-  fE(g, 40, 37, 19, 18, '#6d5440'); for (let q = 0; q < 18; q++) { const a = Math.PI * 0.9 + q / 17 * Math.PI * 1.2; fL(g, '#4b3a2c', 2, [[40 + Math.cos(a) * 8, 37 + Math.sin(a) * 8], [40 + Math.cos(a) * 15, 37 + Math.sin(a) * 14]]); }
-  fE(g, 52, 48, 6, 4.5, '#c9a77f', -0.4); fE(g, 56.5, 46.5, 1.8, 1.8, '#222');
+  fE(g, 40, 56, 22, 3.5, TIERC.igelSchatten);
+  for (let q = 0; q < 40; q++) { const a = Math.PI * 0.8 + q / 39 * Math.PI * 1.4, x = 40 + Math.cos(a) * 17, y = 36 + Math.sin(a) * 16; fL(g, TIERC.igelStachel, 2.6, [[x, y], [x + Math.cos(a) * 8, y + Math.sin(a) * 8]]); }
+  fE(g, 40, 37, 19, 18, TIERC.igelFell); for (let q = 0; q < 18; q++) { const a = Math.PI * 0.9 + q / 17 * Math.PI * 1.2; fL(g, TIERC.igelStachel, 2, [[40 + Math.cos(a) * 8, 37 + Math.sin(a) * 8], [40 + Math.cos(a) * 15, 37 + Math.sin(a) * 14]]); }
+  fE(g, 52, 48, 6, 4.5, TIERC.igelSchnauze, -0.4); fE(g, 56.5, 46.5, 1.8, 1.8, TIERC.igelAuge);
 });
 
 // ---------- Vögel (48 × 40, Boden unten, Blick nach rechts) ----------
 // Aussehen je Art (wo und wann sie vorkommt, steht im Regionen-Paket). w: Breite in Metern.
 // Merkmale: cap Kappe, bib Kehlfleck, dot Wangenfleck, mask Gesicht um den Schnabel, bar/bar2 Flügelbinden, spots Sprenkel,
 // eye Augenstreif, neck Halsfleck, nape Nackenfleck, vent Unterschwanz, bk Schnabelform (dick, lang), tl Schwanzlänge, leg Beinfarbe
-const BIRD = {
-  amsel: { n: 'Amsel', body: '#2c2926', back: '#252220', belly: '#36312d', head: '#2c2926', beak: '#efa21b', ring: '#efa21b', tail: '#1f1d1b', w: 0.2 },
-  rotk: { n: 'Rotkehlchen', body: '#8a7556', back: '#7c6a4c', belly: '#efe7d8', head: '#8a7556', face: '#e8743a', breast: '#e8743a', beak: '#3a2e24', tail: '#6f5d44', w: 0.15, round: 1 },
-  meise: { n: 'Kohlmeise', body: '#8aa35a', back: '#7d9a4f', belly: '#f1d33a', head: '#22211f', cheek: '#fbfbf6', beak: '#2a2622', tail: '#5f7590', wing: '#6f86a3', stripe: '#22211f', w: 0.14 },
-  spatz: { body: '#8a6a4a', back: '#7a5a3c', belly: '#c9c3b6', head: '#9c6a44', cap: '#8c8f93', cheek: '#e6e2d8', bib: '#232120', beak: '#3a3530', wing: '#7b5636', bar: '#efe9dc', tail: '#6a4e34', bk: 'dick', w: 0.15 },
-  feldsp: { body: '#8a6a4a', back: '#7a5a3c', belly: '#d8d0c0', head: '#8a4a2a', cap: '#8a4a2a', cheek: '#f1ede4', dot: '#1d1b19', bib: '#232120', beak: '#2e2a26', wing: '#7b5636', bar: '#efe9dc', tail: '#6a4e34', bk: 'dick', w: 0.14 },
-  star: { body: '#2a2a33', back: '#26262e', belly: '#30303a', head: '#2a2c33', beak: '#e3c23a', wing: '#3c3a48', tail: '#22222a', spots: '#e9e3c6', bk: 'lang', tl: 0.75, w: 0.19 },
-  blaumeise: { body: '#9ab56a', back: '#8aa860', belly: '#f1d33a', head: '#f6f6f0', cap: '#3b7fd0', eye: '#1f3355', beak: '#2a2622', wing: '#4f86c8', bar: '#f6f6f0', tail: '#4f86c8', w: 0.12, round: 1 },
-  elster: { body: '#16181c', back: '#16181c', belly: '#f5f5f2', head: '#16181c', beak: '#16181c', wing: '#22303f', bar: '#f5f5f2', tail: '#1d2a3a', bk: 'lang', tl: 1.9, w: 0.4 },
-  taube: { body: '#8d96a3', back: '#86909c', belly: '#b9a2a8', head: '#8d96a3', neck: '#f4f4f4', beak: '#e6c1a2', wing: '#7f8996', bar: '#eef0f2', tail: '#6d7682', leg: '#c97a7a', w: 0.3, round: 1 },
-  kraehe: { body: '#1d1d21', back: '#19191c', belly: '#232328', head: '#1d1d21', beak: '#111113', wing: '#26262c', tail: '#151518', bk: 'lang', leg: '#1a1a1a', w: 0.38 },
-  buchfink: { body: '#c78a72', back: '#7a6a52', belly: '#ddb09a', head: '#c78a72', cap: '#6f86a3', beak: '#9aa4a8', wing: '#3a3a36', bar: '#f3f1ea', bar2: '#f3f1ea', tail: '#3a3a36', bk: 'dick', w: 0.15 },
-  gruenfink: { body: '#8aa040', back: '#7a8f3a', belly: '#b5c25a', head: '#8aa040', beak: '#d8b8a0', wing: '#6a7a3a', bar: '#f0d630', tail: '#5a6a34', bk: 'dick', w: 0.15 },
-  rotschw: { body: '#3a3a3e', back: '#4a4a50', belly: '#5a5a62', head: '#3a3a3e', face: '#18181a', beak: '#111', wing: '#3a3a40', bar: '#e8e8e4', tail: '#d8542e', vent: '#d8542e', w: 0.14 },
-  stieglitz: { body: '#c9a07a', back: '#b48e68', belly: '#efe7da', head: '#f4f2ee', cap: '#151515', mask: '#d6322e', beak: '#e8d6c0', wing: '#1c1c1c', bar: '#f2d32c', tail: '#1c1c1c', w: 0.13 },
-  moench: { body: '#8f8d86', back: '#8a877c', belly: '#cfcdc4', head: '#8f8d86', cap: '#1a1a1a', beak: '#2a2a2a', wing: '#7c7a70', tail: '#77756c', w: 0.14 },
-  kleiber: { body: '#7d93a8', back: '#7590a8', belly: '#e3a36a', head: '#7d93a8', cheek: '#f3efe6', eye: '#151515', beak: '#2b2b2b', wing: '#7590a8', tail: '#6a8095', bk: 'lang', tl: 0.6, w: 0.14 },
-  specht: { body: '#1a1a1a', back: '#1a1a1a', belly: '#efece6', head: '#f1eee8', cap: '#1a1a1a', nape: '#d42e2a', eye: '#1a1a1a', beak: '#2a2a2a', wing: '#1a1a1a', bar: '#f5f5f2', tail: '#1a1a1a', vent: '#d42e2a', bk: 'lang', w: 0.2 },
-  gimpel: { body: '#d8706e', back: '#8a8f98', belly: '#e07a6e', head: '#d8706e', cap: '#151515', beak: '#151515', wing: '#1c1c1c', bar: '#d8d8d8', tail: '#1c1c1c', bk: 'dick', w: 0.16, round: 1 },
-  bergfink: { body: '#e89a4a', back: '#3a3028', belly: '#f3ece0', head: '#2a2420', beak: '#e8c46a', wing: '#2a2420', bar: '#e89a4a', tail: '#2a2420', bk: 'dick', w: 0.15 },
-  zeisig: { body: '#b7c43a', back: '#8c9a3a', belly: '#e9eab8', head: '#b7c43a', cap: '#151515', beak: '#c9b48a', wing: '#2a2f1e', bar: '#f0dd30', tail: '#2a2f1e', w: 0.12 }
+const BIRDX = {
+  amsel: { n: 'Amsel', w: 0.2 },
+  rotk: { n: 'Rotkehlchen', w: 0.15, round: 1 },
+  meise: { n: 'Kohlmeise', w: 0.14 },
+  spatz: { bk: 'dick', w: 0.15 },
+  feldsp: { bk: 'dick', w: 0.14 },
+  star: { bk: 'lang', tl: 0.75, w: 0.19 },
+  blaumeise: { w: 0.12, round: 1 },
+  elster: { bk: 'lang', tl: 1.9, w: 0.4 },
+  taube: { w: 0.3, round: 1 },
+  kraehe: { bk: 'lang', w: 0.38 },
+  buchfink: { bk: 'dick', w: 0.15 },
+  gruenfink: { bk: 'dick', w: 0.15 },
+  rotschw: { w: 0.14 },
+  stieglitz: { w: 0.13 },
+  moench: { w: 0.14 },
+  kleiber: { bk: 'lang', tl: 0.6, w: 0.14 },
+  specht: { bk: 'lang', w: 0.2 },
+  gimpel: { bk: 'dick', w: 0.16, round: 1 },
+  bergfink: { bk: 'dick', w: 0.15 },
+  zeisig: { w: 0.12 }
 };
+// Farben je Art aus dem Stil-Paket, dazu Name, Größe und Formmerkmale
+const BIRD = Object.fromEntries(Object.keys(BIRDX).map((k) => [k, Object.assign({}, GETC.voegel[k], BIRDX[k])]));
 const beakPts = (C, hx, hy, peck) => {
   if (peck) return C.bk === 'lang' ? [[hx + 4, hy + 1], [hx + 10, hy + 10], [hx + 2, hy + 4]] : [[hx + 4, hy + 1], [hx + 8, hy + 7], [hx + 2, hy + 4]];
   if (C.bk === 'dick') return [[hx + 4.5, hy - 2.8], [hx + 10, hy + 0.4], [hx + 4.5, hy + 3]];
@@ -147,17 +146,17 @@ const drawBird = (g, k, pose, f) => {
     if (f) fP(g, C.wing || C.back, [[17, 23], [11, 37], [21, 35], [29, 23]]);
     if (C.bar) fL(g, C.bar, 1.8, f ? [[19, 27], [26, 26]] : [[18, 16], [26, 16]]);
     birdHead(g, C, 35, 19, 0.86);
-    fP(g, C.beak, beakPts(C, 35, 19.5, false).map(([x, y]) => [x - 0.5, y])); fE(g, 37.5, 17.5, 1.3, 1.3, '#111');
+    fP(g, C.beak, beakPts(C, 35, 19.5, false).map(([x, y]) => [x - 0.5, y])); fE(g, 37.5, 17.5, 1.3, 1.3, GETC.vogelAuge);
     g.restore(); return;
   }
-  const peck = pose === 'peck', tilt = peck ? 0.55 : -0.22, leg = C.leg || '#6a5240';
+  const peck = pose === 'peck', tilt = peck ? 0.55 : -0.22, leg = C.leg || GETC.vogelBein;
   fL(g, leg, 1.6, [[21, 29], [20, 38]]); fL(g, leg, 1.6, [[26, 29], [27, 38]]); fL(g, leg, 1.4, [[18, 38], [23, 38]]); fL(g, leg, 1.4, [[25, 38], [30, 38]]);
   fP(g, C.tail, tailP(peck ? [[15, 21], [3, 9], [7, 7], [18, 17]] : long ? [[15, 25], [3, 30], [7, 33], [18, 27]] : [[15, 25], [3, 33], [7, 36], [18, 27]]));
   if (C.vent) fE(g, peck ? 15 : 16, peck ? 22 : 28, 3.5, 2.6, C.vent);
   g.save(); g.translate(23, peck ? 25 : 23); g.rotate(tilt);
   fE(g, 0, 0, 12 * rnd, 8.2 * rnd, C.body); fE(g, 3, 3.5, 8.5, 5, C.belly); if (C.breast) fE(g, 6, 0, 6.5, 6.5, C.breast);
   if (C.spots) [[-5, -3], [-1, -5], [3, -2], [6, 2], [1, 3], [-4, 1], [8, -2], [-8, -1]].forEach(([x, y]) => fE(g, x, y, 0.9, 0.9, C.spots));
-  fE(g, -3, -1.5, 8, 4.6, C.wing || C.back, -0.15); fL(g, 'rgba(0,0,0,.18)', 1, [[-9, 0], [2, -2]]);
+  fE(g, -3, -1.5, 8, 4.6, C.wing || C.back, -0.15); fL(g, GETC.fluegelStrich, 1, [[-9, 0], [2, -2]]);
   if (C.bar) fL(g, C.bar, 1.7, [[-7, -2.5], [1, -3.6]]); if (C.bar2) fL(g, C.bar2, 1.5, [[-8, 0.4], [-1, -0.6]]);
   g.restore();
   const hx = peck ? 34 : 32, hy = peck ? 31 + f * 1.5 : 14 - f;
@@ -165,61 +164,62 @@ const drawBird = (g, k, pose, f) => {
   if (C.bib && !peck) fE(g, hx + 2.5, hy + 6.5, 2.8, 3.6, C.bib);
   if (C.stripe && !peck) fL(g, C.stripe, 2.2, [[29, 21], [30, 31]]);
   fP(g, C.beak, beakPts(C, hx, hy, peck));
-  fE(g, hx + 2.6, hy - 1.6, 1.4, 1.4, '#111'); if (C.ring) { g.strokeStyle = C.ring; g.lineWidth = 0.9; g.beginPath(); g.arc(hx + 2.6, hy - 1.6, 2.1, 0, 7); g.stroke(); }
+  fE(g, hx + 2.6, hy - 1.6, 1.4, 1.4, GETC.vogelAuge); if (C.ring) { g.strokeStyle = C.ring; g.lineWidth = 0.9; g.beginPath(); g.arc(hx + 2.6, hy - 1.6, 2.1, 0, 7); g.stroke(); }
   g.restore();
 };
 const BIRDT = {}; Object.keys(BIRD).forEach((k) => { [['stand', 2], ['peck', 2], ['fly', 2]].forEach(([p, n]) => { for (let f = 0; f < n; f++) BIRDT[k + p + f] = hiTex(48, 40, (g) => drawBird(g, k, p, f)); }); });
 // Schwalben und Segler im Flug (56 × 28): Rauchschwalbe mit roter Kehle und Schwanzspießen, Mehlschwalbe mit weißem Bürzel,
 // Mauersegler ganz dunkel mit Sichelflügeln
-const AIR = { rauchschw: { back: '#1d2b52', wing: '#22305a', belly: '#f3efe6', throat: '#b8432e', fork: 1 }, mehlschw: { back: '#1d2b52', wing: '#22305a', belly: '#fbfbf8', rump: '#fbfbf8' }, segler: { back: '#3a3330', wing: '#2f2926', belly: '#3a3330', throat: '#a39a90', sickle: 1 } };
+const AIR = { rauchschw: Object.assign({ fork: 1 }, GETC.luft.rauchschw), mehlschw: Object.assign({}, GETC.luft.mehlschw), segler: Object.assign({ sickle: 1 }, GETC.luft.segler) };
 const drawAir = (g, A, f) => {
   fP(g, A.back, A.fork ? [[18, 13], [2, 8], [12, 14], [2, 20], [18, 16]] : [[18, 13], [7, 10], [11, 14.5], [7, 19], [18, 16]]);
   const wing = (up) => (A.sickle ? (up ? [[22, 12], [3, 3], [10, 2], [33, 11]] : [[22, 15], [3, 26], [10, 27], [33, 16]]) : (up ? [[22, 12], [10, 1], [16, 1], [33, 11]] : [[22, 15], [12, 27], [18, 27], [33, 16]]));
   if (!f) fP(g, A.wing, wing(true));
   fE(g, 28, 14, 12, 4.5, A.back); fE(g, 30, 16.5, 8, 2.4, A.belly); if (A.rump) fE(g, 19, 14, 3.5, 2.6, A.rump); if (A.throat) fE(g, 39, 15, 3, 2.6, A.throat); fE(g, 40, 13, 4.6, 4.2, A.back);
-  fP(g, '#111', [[44, 12], [47.5, 13.5], [44, 14.5]]); fE(g, 41.5, 12, 0.9, 0.9, '#fff');
+  fP(g, GETC.luftSchnabel, [[44, 12], [47.5, 13.5], [44, 14.5]]); fE(g, 41.5, 12, 0.9, 0.9, GETC.luftGlanz);
   if (f) fP(g, A.wing, wing(false));
 };
 const airT = {}; Object.keys(AIR).forEach((k) => { [0, 1].forEach((f) => { airT[k + f] = hiTex(56, 28, (g) => drawAir(g, AIR[k], f)); }); });
 // ---------- Insekten, Schnecken, Würmer ----------
 const humT = [0, 1].map((f) => hiTex(40, 36, (g) => {
-  fE(g, 18, f ? 9 : 11, 7, 4.5, 'rgba(255,255,255,.75)', f ? -0.7 : -0.3); fE(g, 25, f ? 9 : 11, 6, 4, 'rgba(255,255,255,.65)', f ? 0.7 : 0.3);
-  fL(g, '#222', 1.2, [[16, 27], [14, 32]]); fL(g, '#222', 1.2, [[21, 28], [21, 33]]); fL(g, '#222', 1.2, [[26, 27], [28, 32]]);
-  for (let q = 0; q < 26; q++) { const a = q / 26 * Math.PI * 2; fE(g, 20 + Math.cos(a) * 11, 21 + Math.sin(a) * 8.5, 2.3, 2.3, '#262320'); }
-  fE(g, 20, 21, 11, 8.5, '#262320'); fE(g, 25, 21, 3.2, 8, '#f2c53a'); fE(g, 15, 21, 2.6, 7.5, '#f2c53a'); fE(g, 10, 21, 3, 6, '#f4efe6');
-  fE(g, 32, 21, 4.5, 4.5, '#1d1b19'); fL(g, '#1d1b19', 1, [[34, 18], [37, 13]]);
+  fE(g, 18, f ? 9 : 11, 7, 4.5, GETC.hummelFluegel1, f ? -0.7 : -0.3); fE(g, 25, f ? 9 : 11, 6, 4, GETC.hummelFluegel2, f ? 0.7 : 0.3);
+  fL(g, GETC.hummelBein, 1.2, [[16, 27], [14, 32]]); fL(g, GETC.hummelBein, 1.2, [[21, 28], [21, 33]]); fL(g, GETC.hummelBein, 1.2, [[26, 27], [28, 32]]);
+  for (let q = 0; q < 26; q++) { const a = q / 26 * Math.PI * 2; fE(g, 20 + Math.cos(a) * 11, 21 + Math.sin(a) * 8.5, 2.3, 2.3, GETC.hummelLeib); }
+  fE(g, 20, 21, 11, 8.5, GETC.hummelLeib); fE(g, 25, 21, 3.2, 8, GETC.hummelStreifen); fE(g, 15, 21, 2.6, 7.5, GETC.hummelStreifen); fE(g, 10, 21, 3, 6, GETC.hummelWeiss);
+  fE(g, 32, 21, 4.5, 4.5, GETC.hummelKopf); fL(g, GETC.hummelKopf, 1, [[34, 18], [37, 13]]);
 }));
-const BFLY = { zitron: ['#f3df48', '#e9cf2c', null, 'Zitronenfalter'], pfau: ['#c4432e', '#a8372a', '#3b6fb0', 'Tagpfauenauge'], kohl: ['#f6f4ee', '#e9e6dc', '#2b2b2b', 'Kohlweißling'] };
+const BFLYN = { zitron: 'Zitronenfalter', pfau: 'Tagpfauenauge', kohl: 'Kohlweißling' };
+const BFLY = Object.fromEntries(Object.keys(BFLYN).map((k) => [k, GETC.falter[k].concat([BFLYN[k]])]));
 const bflyT = {}; Object.keys(BFLY).forEach((k) => { [0, 1].forEach((f) => { bflyT[k + f] = hiTex(44, 36, (g) => {
   const [c1, c2, sp] = BFLY[k]; g.save(); g.translate(22, 18); g.scale(f ? 0.3 : 1, 1);
   [-1, 1].forEach((s) => { fE(g, s * 10, -5, 10, 8, c1, s * 0.35); fE(g, s * 8, 7, 7, 6, c2, -s * 0.4);
-    if (k === 'pfau') { fE(g, s * 13, -7, 3.6, 3.6, '#f2d05a'); fE(g, s * 13, -7, 2.4, 2.4, sp); fE(g, s * 13, -7, 1, 1, '#111'); fE(g, s * 9, 8, 2.4, 2.4, '#2a2a2a'); }
+    if (k === 'pfau') { fE(g, s * 13, -7, 3.6, 3.6, GETC.pfauRand); fE(g, s * 13, -7, 2.4, 2.4, sp); fE(g, s * 13, -7, 1, 1, GETC.pfauPupille); fE(g, s * 9, 8, 2.4, 2.4, GETC.pfauFleck); }
     if (k === 'kohl') { fE(g, s * 16, -10, 3.4, 2.6, sp, s * 0.4); fE(g, s * 10, -3, 1.6, 1.6, sp); }
-    if (k === 'zitron') fE(g, s * 9, -4, 1.3, 1.3, '#e07a2a'); });
-  g.restore(); fE(g, 22, 19, 1.8, 8, '#2b2520'); fL(g, '#2b2520', 0.9, [[21, 11], [18, 4]]); fL(g, '#2b2520', 0.9, [[23, 11], [26, 4]]);
+    if (k === 'zitron') fE(g, s * 9, -4, 1.3, 1.3, GETC.zitronFleck); });
+  g.restore(); fE(g, 22, 19, 1.8, 8, GETC.falterLeib); fL(g, GETC.falterLeib, 0.9, [[21, 11], [18, 4]]); fL(g, GETC.falterLeib, 0.9, [[23, 11], [26, 4]]);
 }); }); });
 const slugT = [0, 1].map((f) => hiTex(56, 22, (g) => {
-  const L = f ? 4 : 0; g.fillStyle = '#c0622c'; g.beginPath(); g.moveTo(3 - L, 19); g.quadraticCurveTo(12, 9, 28, 8); g.quadraticCurveTo(44, 7, 48 + L * 0.3, 14); g.lineTo(51 + L * 0.3, 19); g.closePath(); g.fill();
-  fE(g, 32, 11, 11, 5, '#a9521f'); for (let q = 0; q < 6; q++) fE(g, 25 + q * 3, 10 + (q % 2), 0.9, 0.9, '#8f4419');
-  fE(g, 20, 11, 6, 1.4, 'rgba(255,230,200,.45)', -0.15); fL(g, '#9a4a1c', 1.6, [[45, 11], [50, 3 - f]]); fL(g, '#9a4a1c', 1.4, [[43, 11], [45, 5]]); fE(g, 50, 3 - f, 1.4, 1.4, '#7a3814');
+  const L = f ? 4 : 0; g.fillStyle = GETC.schneckeLeib; g.beginPath(); g.moveTo(3 - L, 19); g.quadraticCurveTo(12, 9, 28, 8); g.quadraticCurveTo(44, 7, 48 + L * 0.3, 14); g.lineTo(51 + L * 0.3, 19); g.closePath(); g.fill();
+  fE(g, 32, 11, 11, 5, GETC.schneckeHaus); for (let q = 0; q < 6; q++) fE(g, 25 + q * 3, 10 + (q % 2), 0.9, 0.9, GETC.schneckeWindung);
+  fE(g, 20, 11, 6, 1.4, GETC.schneckeGlanz, -0.15); fL(g, GETC.schneckeFuehler, 1.6, [[45, 11], [50, 3 - f]]); fL(g, GETC.schneckeFuehler, 1.4, [[43, 11], [45, 5]]); fE(g, 50, 3 - f, 1.4, 1.4, GETC.schneckeAuge);
 }));
 const wormT = [0, 1].map((f) => hiTex(44, 16, (g) => {
-  fE(g, 8, 12, 7, 2.6, '#4e3a2a'); g.strokeStyle = '#d98d88'; g.lineWidth = 3.6; g.beginPath();
+  fE(g, 8, 12, 7, 2.6, GETC.wurmLoch); g.strokeStyle = GETC.wurmLeib; g.lineWidth = 3.6; g.beginPath();
   for (let x = 8; x <= 38; x += 2) { const y = 11 - Math.sin((x - 8) / 30 * Math.PI) * (f ? 6 : 3) + Math.sin(x * 0.35 + f * 2) * 1.6; x === 8 ? g.moveTo(x, y) : g.lineTo(x, y); } g.stroke();
-  fE(g, 18, f ? 7.5 : 9, 2.4, 2.1, '#c46f6b');
+  fE(g, 18, f ? 7.5 : 9, 2.4, 2.1, GETC.wurmGurt);
 }));
 const poopT = hiTex(36, 30, (g) => {
-  fE(g, 18, 26, 16, 3.6, '#5a4130'); [[8, 25], [27, 24], [12, 27.5], [25, 27.5]].forEach(([x, y]) => fE(g, x, y, 2, 1.4, '#6e523b'));
-  fE(g, 18, 23, 9, 4, '#6f4a2d'); fE(g, 18, 19.5, 6.6, 3.4, '#7b5434'); fE(g, 18.5, 16.4, 4.2, 2.6, '#86603d'); fE(g, 19, 14, 2, 1.6, '#86603d'); fE(g, 15.5, 18.5, 1.8, 0.9, 'rgba(255,255,255,.3)');
-  [12, 18, 24].forEach((x, i) => { g.strokeStyle = 'rgba(120,140,90,.8)'; g.lineWidth = 1.3; g.beginPath(); g.moveTo(x, 11 - i % 2); g.bezierCurveTo(x - 2.5, 8, x + 2.5, 6, x, 2 + i % 2); g.stroke(); });
+  fE(g, 18, 26, 16, 3.6, GETC.haufenSchatten); [[8, 25], [27, 24], [12, 27.5], [25, 27.5]].forEach(([x, y]) => fE(g, x, y, 2, 1.4, GETC.haufenBrocken));
+  fE(g, 18, 23, 9, 4, GETC.haufen1); fE(g, 18, 19.5, 6.6, 3.4, GETC.haufen2); fE(g, 18.5, 16.4, 4.2, 2.6, GETC.haufen3); fE(g, 19, 14, 2, 1.6, GETC.haufen3); fE(g, 15.5, 18.5, 1.8, 0.9, GETC.haufenGlanz);
+  [12, 18, 24].forEach((x, i) => { g.strokeStyle = GETC.haufenHalm; g.lineWidth = 1.3; g.beginPath(); g.moveTo(x, 11 - i % 2); g.bezierCurveTo(x - 2.5, 8, x + 2.5, 6, x, 2 + i % 2); g.stroke(); });
 });
 
 // ---------- Nistkasten und Zweige (echte Körper, vom Modell gesteuert) ----------
 const nestBox = new THREE.Group(); propsG.add(nestBox); nestBox.visible = false;
-{ const wood = lam(0xa8794e), dark = lam(0x7a5636);
+{ const wood = lam(GETC.nistHolz), dark = lam(GETC.nistDunkel);
   const bx = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.22, 0.13), wood); bx.position.y = 0.11; nestBox.add(bx);
   const rf = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.025, 0.18), dark); rf.position.set(0, 0.235, 0.015); rf.rotation.x = 0.25; nestBox.add(rf);
-  const hole = new THREE.Mesh(new THREE.CircleGeometry(0.027, 16), new THREE.MeshBasicMaterial({ color: 0x2a1d12 })); hole.position.set(0, 0.15, 0.0655); nestBox.add(hole);
+  const hole = new THREE.Mesh(new THREE.CircleGeometry(0.027, 16), new THREE.MeshBasicMaterial({ color: GETC.nistLoch })); hole.position.set(0, 0.15, 0.0655); nestBox.add(hole);
   const perch = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.05, 6), dark); perch.rotation.x = Math.PI / 2; perch.position.set(0, 0.1, 0.085); nestBox.add(perch); }
 // Nistkasten hängt am Baum mit Wicklern, sonst am ersten Baum, ohne Baum am Schuppen
 const nestTree = () => GARD.trees.find((q) => OBST[q.art].wick) || GARD.trees[0];
@@ -240,10 +240,10 @@ const FEEDT = 7, absDay = (d) => st.year * 366 + (d == null ? st.day : Math.floo
 const feedSeason = (d) => d >= seas('futterVon') || d <= seas('futterBis');
 const feedFull = (d) => !!GARD.feeder && feedSeason(d) && st.feed != null && absDay(d) - st.feed >= 0 && absDay(d) - st.feed < FEEDT;
 const feeder = new THREE.Group(); propsG.add(feeder); feeder.visible = false;
-const feedSeed = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.022, 0.17), lam(0xc9a35a));
-const feedPole = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.025, 1.1, 8), lam(0x8a6a48));
-const feedRope = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.42, 4), lam(0x8a7a60));
-{ const wood = lam(0xa8794a), dark = lam(0x7a5233);
+const feedSeed = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.022, 0.17), lam(GETC.futterKorn));
+const feedPole = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.025, 1.1, 8), lam(GETC.futterPfahl));
+const feedRope = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.42, 4), lam(GETC.futterSeil));
+{ const wood = lam(GETC.futterHolz), dark = lam(GETC.futterDunkel);
   feeder.add(new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.025, 0.24), wood));
   [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => { const q = new THREE.Mesh(new THREE.BoxGeometry(0.015, 0.13, 0.015), dark); q.position.set(a * 0.1, 0.075, b * 0.1); feeder.add(q); });
   [-1, 1].forEach((sg) => { const r = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.018, 0.18), dark); r.position.set(0, 0.175, sg * 0.068); r.rotation.x = sg * 0.6; feeder.add(r); });
@@ -258,7 +258,7 @@ const placeFeeder = (d) => {
   FEED.x = feeder.position.x; FEED.y = feeder.position.y + 0.035; FEED.z = feeder.position.z;
 };
 const twigG = new THREE.Group(); propsG.add(twigG); let twigKey = '';
-const twigM = lam(0x8a6a48), twigGeo = new THREE.CylinderGeometry(0.005, 0.007, 1, 5); twigGeo.translate(0, 0.5, 0);
+const twigM = lam(GETC.reisig), twigGeo = new THREE.CylinderGeometry(0.005, 0.007, 1, 5); twigGeo.translate(0, 0.5, 0);
 const placeTwigs = () => {
   const key = BEDS.map((b) => (b.twigs ? b.id + b.x + ',' + b.z + ',' + b.nx + ',' + b.nz : '')).join('|'); if (key === twigKey) return; twigKey = key;
   while (twigG.children.length) twigG.remove(twigG.children[0]);
@@ -375,7 +375,7 @@ const purr = (sec) => {
   for (let i = 0; i < n; i++) { const t = i / AC.sampleRate, env = Math.min(1, t * 3, (sec - t) * 3), br = 0.55 + 0.45 * Math.sin(2 * Math.PI * t / 1.4); ch[i] = (Math.random() * 2 - 1) * Math.pow(0.5 + 0.5 * Math.sin(2 * Math.PI * 26 * t), 3) * env * br; }
   const src = AC.createBufferSource(), f = AC.createBiquadFilter(), gn = AC.createGain(); src.buffer = buf; f.type = 'lowpass'; f.frequency.value = 380; gn.gain.value = 0.5; src.connect(f); f.connect(gn); gn.connect(AMB); src.start();
 };
-const heartSm = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 21l-8.2-8a5 5 0 0 1 8.2-6 5 5 0 0 1 8.2 6z" fill="#e0603f"/></svg>';
+const heartSm = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 21l-8.2-8a5 5 0 0 1 8.2-6 5 5 0 0 1 8.2 6z" fill="' + GETC.herz + '"/></svg>';
 const popAt = (x, y, z, html) => { const [sx, sy] = proj(x, y, z); if (sx < 0 || sx > vp.w || sy < 0 || sy > vp.h) return; const el = document.createElement('div'); el.className = 'fx'; el.innerHTML = html; el.style.left = sx + 'px'; el.style.top = sy + 'px'; $('#stage').appendChild(el); setTimeout(() => el.remove(), 1500); };
 
 // ---------- Vögel ----------
