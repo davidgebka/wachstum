@@ -23,3 +23,16 @@ npm test
 - `regionen.spec.js` (Regionen-Umbau, `docs/10-regionen-umbau.md`): Vergleichsstand Süddeutschland (`vergleich-sued.json`, neu schreiben mit `VERGLEICH_NEU=1`), Profil getrennt vom Garten, alter Spielstand ohne Profil, aktive Region aus dem Profil; Klima aus Monatswerten (`klima-mittel.json`) trifft die Monatsmittel, trockene Sommer in Ligurien, Pflaumenregen und Taifune in Japan, Ulm mit Monatswerten in denselben Ertragsspannen; Hitzestress kostet in Kyōto Tomaten, in Ulm nichts; Jahreszeiten-Kalender (R5): Ulm liefert für jeden Namen die alte Zahl, in Genua und Tokio beginnt der Frühling früher, Werte zwischen 1 und 366, Brauch und Regel wandern nicht; Rollen (R6): Süddeutschland besetzt `laus`, `wurm`, `beere`, Katzen und Schneckenfresser kommen aus dem Paket; Sturmschaden in Tokio kostet Tomaten, Anbinden schützt, Ulm hat keine Sturmtage; Haustiere (R6b): alter Stand mit `GARD.dog` oder `dog=false` wird zu `GARD.pets`, höchstens drei Tiere, eigene Katze senkt die Besuche der Nachbarskatzen, der Hund verjagt die eigene Katze nicht, Reiter „Haustiere“ fügt eine Katze hinzu und sie bleibt nach dem Neuladen
 - `treffer.spec.js` (Interface-Review A6): Trefferprobe zum Antippen in Planen und Gärtnern gegen ein Farb-ID-Bild (mindestens 90 %), Tier-Rückfall, Doppeltipp auf dem Handy (C8); Bilder mit `TREFFER_BILDER=<Ordner>`
 - `mobil.spec.js`: Handy-Ansicht (Pixel 7), dazu die untere Leiste: wegklappen, wischen, bleibt gespeichert, Beet antippen klappt sie wieder auf
+
+## Bildvergleich (C2a)
+
+`stil/bildvergleich.js` hält acht feste Szenen als Referenzbilder fest (Süd: Sommer, Herbst, Winter, Nacht, Regen; Ligurien und Japan: Sommer; Süd Sommer auf dem Handy). Es ist kein Playwright-Test und nicht Teil von `npm test`. Es startet bei Bedarf selbst den Server auf Port 4173; nie gleichzeitig mit einem Testlauf starten.
+
+```sh
+node stil/bildvergleich.js aufnehmen     # schreibt stil/bildvergleich/ref/*.png (committet)
+node stil/bildvergleich.js vergleichen   # schreibt stil/bildvergleich/neu/ (nicht committet): Bilder, *-diff.png, bericht.md
+```
+
+- Reproduzierbar: Zufall, Datum, `performance.now` und `requestAnimationFrame` ersetzt das Skript per `addInitScript` durch eine eigene Uhr und rechnet 400 Bilder zu je 1/60 s vor jeder Aufnahme. Zwei Aufnahmen hintereinander ergeben 0 abweichende Pixel.
+- Toleranz: Anteil der Pixel mit Abweichung über 2/255 in einem Kanal, Grenze 0,05 %. Im Unterschiedsbild sind diese Pixel magenta über einer abgedunkelten Kopie. Liegt eine Szene darüber, endet das Skript mit Fehler.
+- Die Referenzen nur neu aufnehmen, wenn sich das Aussehen beabsichtigt ändert (Stil-Umbau), nicht um einen Fehler zu verdecken.
