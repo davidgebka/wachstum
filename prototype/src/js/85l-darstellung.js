@@ -8,7 +8,7 @@ const darstPaletten = () => ['standard'].concat(Object.keys(STYLE.labor || {}));
 // Zeile „Technik“ (20.12.): zeigt, ob Bildtafel und Karten laufen, den ersten Fehler und die GPU; zum Abfotografieren, wenn auf einem Gerät etwas fehlt
 const darstTechnik = () => {
   let gpu = ''; try { const gl = R.getContext(), x = gl.getExtension('WEBGL_debug_renderer_info'); gpu = x ? gl.getParameter(x.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER); } catch (e) { /* ohne WebGL */ }
-  const t = ['Bildtafel ' + (PB.an ? 'an' : PB.fall ? 'Rückfall' : 'aus'), 'Karten ' + (kAn() ? 'an' : K.fall ? 'Rückfall' : 'aus')];
+  const t = ['Bildtafel ' + (PB.an ? 'an' : PB.fall ? 'Rückfall' : 'aus'), 'Karten ' + (kAn() ? 'an' : K.fall ? 'Rückfall' : 'aus'), 'Kantenglättung ' + (PB.a2c ? 'an' : 'aus')];
   if (PB.msg || K.msg) t.push('Fehler: ' + (PB.msg || K.msg)); if (gpu) t.push('GPU: ' + gpu); t.push('Pixel ' + R.getPixelRatio().toFixed(2));
   return t.join(' · ');
 };

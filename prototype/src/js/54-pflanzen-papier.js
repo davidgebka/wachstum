@@ -103,7 +103,7 @@ void main() {
   gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.);
 }`;
 const PB_FS = `#include <packing>
-uniform sampler2D uMap, uShMap; uniform float uGOp; uniform float uKorn, uKornPx, uStufen, uStufenTief, uSonneAn, uShAn, uShPx, uShBias; uniform vec3 uSchattenTon, uLichtTon, uLit, uSonne, uBrettP;
+uniform sampler2D uMap, uShMap; uniform float uGOp, uA2C; uniform float uKorn, uKornPx, uStufen, uStufenTief, uSonneAn, uShAn, uShPx, uShBias; uniform vec3 uSchattenTon, uLichtTon, uLit, uSonne, uBrettP;
 varying vec2 vUv; varying float vOp; varying vec4 vSh; varying vec3 vTint; varying float vLit;
 float h12(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 float brettSm() {
@@ -117,8 +117,9 @@ float brettSm() {
   return s / 5.;
 }
 void main() {
-  vec4 t = texture2D(uMap, vUv); float a = t.a * vOp * uGOp; if (a < .04) discard;
-  vec3 c = t.rgb * vTint, dc = c; vec2 q = gl_FragCoord.xy;
+  vec4 t = texture2D(uMap, vUv); float a = t.a * vOp * uGOp; vec2 q = gl_FragCoord.xy;
+  if (uA2C > .5) { if (a < .04) discard; } else { if (t.a < .5 || vOp * uGOp < h12(floor(q))) discard; a = 1.; } // ohne Alpha-to-Coverage: harte Kante, Durchsicht als Punktraster
+  vec3 c = t.rgb * vTint, dc = c;
   if (uSonneAn > .5) {
     float face = clamp(uSonne.y, 0., 1.), fq = uStufen > .5 ? floor(face * uStufen + .5) / uStufen : face;
     vec3 lit = mix(uLit, vec3(1.), uBrettP.z);
@@ -136,13 +137,18 @@ const pbNetz = (s, blob, capQ) => {
   g.setAttribute('aTint', new THREE.BufferAttribute(new Float32Array(cap * 3).fill(1), 3)); g.setAttribute('aB', new THREE.BufferAttribute(new Float32Array(cap * 3), 3)); g.setAttribute('aLit', new THREE.BufferAttribute(new Float32Array(cap).fill(1), 1));
   const ix = new Uint16Array(cap / 4 * 6); for (let q = 0; q < cap / 4; q++) ix.set([q * 4, q * 4 + 1, q * 4 + 2, q * 4, q * 4 + 2, q * 4 + 3], q * 6);
   g.setIndex(new THREE.BufferAttribute(ix, 1)); g.setDrawRange(0, 0);
-  const U = Object.assign({ uMap: { value: blob ? blobT : s.t }, uRight: PB.uR, uUp: PB.uU, uGOp: { value: 1 } }, STYLE.nachU);
-  const m = new THREE.ShaderMaterial({ uniforms: U, vertexShader: PB_VS, fragmentShader: blob ? PB_BFS : PB_FS, side: THREE.DoubleSide, transparent: !!blob, depthWrite: !blob, alphaToCoverage: !blob });
+  const U = Object.assign({ uMap: { value: blob ? blobT : s.t }, uRight: PB.uR, uUp: PB.uU, uGOp: { value: 1 }, uA2C: { value: PB.a2c ? 1 : 0 } }, STYLE.nachU);
+  const m = new THREE.ShaderMaterial({ uniforms: U, vertexShader: PB_VS, fragmentShader: blob ? PB_BFS : PB_FS, side: THREE.DoubleSide, transparent: !!blob, depthWrite: !blob, alphaToCoverage: !blob && PB.a2c });
   const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; mesh.userData.stilSchatten = 1; if (blob) mesh.renderOrder = -1; PB.gruppe.add(mesh); return { mesh, g, n: 0, U };
 };
+// Alpha-to-Coverage (20.12.): Auf Davids Handy (PowerVR B-Series, ANGLE auf OpenGL ES) läuft der Shader, die Tafel bleibt trotzdem unsichtbar;
+// Puppe und Tiere (Alpha-Test statt Coverage) sind zu sehen. Vermutung: Treiberfehler bei Alpha-to-Coverage. Auf PowerVR deshalb aus (harte Kante,
+// Durchsicht als Punktraster). `?a2c=1` oder `?a2c=0` in der Adresse überstimmt das für diesen Aufruf (zum Prüfen).
+const pbGpu = () => { try { const gl = R.getContext(), x = gl.getExtension('WEBGL_debug_renderer_info'); return String(x ? gl.getParameter(x.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)); } catch (e) { return ''; } };
+const pbA2C = () => { try { const q = new URLSearchParams(location.search).get('a2c'); if (q === '0' || q === '1') return q === '1'; } catch (e) { /* ohne Adresse */ } return !/PowerVR/i.test(pbGpu()); };
 const pbInit = () => {
   PB.an = false; if (!PPAP || PB.fall || !STYLE.nachU || !R || !STYLE.brettAn) return false;
-  PB.cap = Math.max(64, cells.length * 2); PB.uR = { value: new THREE.Vector3(1, 0, 0) }; PB.uU = { value: new THREE.Vector3(0, 1, 0) };
+  PB.a2c = pbA2C(); PB.cap = Math.max(64, cells.length * 2); PB.uR = { value: new THREE.Vector3(1, 0, 0) }; PB.uU = { value: new THREE.Vector3(0, 1, 0) };
   if (PB.gruppe) { scene.remove(PB.gruppe); PB.gruppe.children.forEach((m) => m.geometry.dispose()); }
   kReset(); PB.gruppe = new THREE.Group(); scene.add(PB.gruppe); PB.netze = []; PB.blob = pbNetz(null, true); PB.an = true; return true;
 };
