@@ -5,6 +5,7 @@ Die Aufträge zerlegen `11-roadmap.md` in Etappen. Jeder Auftrag ist so geschrie
 ## Stand für den nächsten Chat (19.12., Version 0.17)
 - `claude/vigilant-curie-2dicyl` (Hauptbranch, Release) und `claude/vibrant-bohr-vez62v` stehen beide auf **4aaf9fe**: Etappe 1, 2 und 2b, zusammengeführt mit 0.16 (Datenprüfung) zu **Version 0.17**.
 - `python3 prototype/build.py` erzeugt keine Abweichung.
+- **Stil seit C3-6:** Das Spiel startet ohne `?stil=` im Stil **papier** (Papierschnitt-Regler: `__api.papierschnitt({ an, staerke })`, Stärke 0 bis 2); `?stil=klassisch` (auch `?stil=aus`) bleibt erreichbar, `?stil=standard` löscht die gespeicherte Wahl. Die Playwright-Reihe läuft damit im Papier-Stil; Tests mit Klassik-Voraussetzung wählen ausdrücklich `?stil=klassisch` (siehe `tests/README.md`). Der Bildvergleich `vergleichen` läuft in klassisch gegen `ref/`.
 - Volle Testreihe: **225 von 225 grün** (`cd tests && npx playwright test --trace off --workers=3`, rund 10 Minuten). Bekannt wackelig unter Last: runde12:195, runde14:78 (einzeln wiederholen); spass:112 „Reife Pflanze antippen“ scheitert in etwa 2–3 % der Läufe auch auf dem Stand vor C3-5b (3 von 130): an der Tippstelle liegt manchmal eine Nachbarpflanze oder ein vorbeifliegendes Tier vorn (offen: Tipp auf reife Pflanzen eindeutiger machen).
 - Vergleichsstand `tests/vergleich-sued.json` wurde beim Merge einmal neu geschrieben, mit nachgewiesener Ursache: Hund markiert Beetrand-Pflanzen (Ulm 2026 Tomate −3,3 %) und Läuse am Obstbaum (Obst −5 bis −13 %). Beide zurückgedreht ergibt exakt den alten Stand.
 
