@@ -147,7 +147,7 @@ const pbInit = () => {
   kReset(); PB.gruppe = new THREE.Group(); scene.add(PB.gruppe); PB.netze = []; PB.blob = pbNetz(null, true); PB.an = true; return true;
 };
 const pbAus = (e) => { // Rückfall auf die Einzeltafeln je Zelle (alte Zeichnung); die Bilder werden neu gemalt
-  if (e && !PB.fehler++) console.error('Pflanzen-Papierschnitt aus:', e);
+  if (e && !PB.fehler++) { console.error('Pflanzen-Papierschnitt aus:', e); PB.msg = String((e && e.message) || e).slice(0, 400); }
   PB.an = false; PB.fall = true; if (PB.gruppe) PB.gruppe.visible = false;
   try { kartenAus(); } catch (x) { console.error(x); }
   Object.keys(texCache).forEach((k) => delete texCache[k]);
@@ -162,10 +162,21 @@ const pbSchreiben = (nm, i, fx, fy, fz, x0, y0, x1, y1, r, op, top) => { // ein 
   for (let k = 0; k < 4; k++) { const j = o + k; P[j * 3] = fx; P[j * 3 + 1] = fy; P[j * 3 + 2] = fz; UV[j * 2] = ux[k]; UV[j * 2 + 1] = uy[k]; O[j * 2] = ox[k]; O[j * 2 + 1] = oy[k]; A[j] = op; T[j] = top; }
 };
 const pbFertig = (nm, n) => { const g = nm.g; ['position', 'uv', 'aOff', 'aOp', 'aTop', 'aTint', 'aB', 'aLit'].forEach((a) => { g.attributes[a].needsUpdate = true; }); g.setDrawRange(0, n * 6); nm.n = n; };
+// Shader prüfen (20.12.): Übersetzt eine Handy-GPU den Shader der Tafel nicht, wirft three.js keinen Fehler; die Netze bleiben dann unsichtbar
+// (Bäume, Hecke, Wiese und Pflanzen fehlen, ihre Schatten bleiben). Jedes Netz wird nach seinem ersten Zeichnen einmal geprüft; läuft sein
+// Programm nicht, gilt das als Fehler: Rückfall auf die alte Zeichnung (pbAus), die Meldung steht in PB.msg (Menü „Darstellung“, Zeile Technik).
+const pbShaderOk = () => {
+  const alle = PB.netze.concat(PB.blob ? [PB.blob] : []); Object.keys(K.G).forEach((k) => K.G[k].nets.forEach((nm) => alle.push(nm)));
+  alle.forEach((nm) => {
+    if (!nm || nm.ok || !nm.mesh) return; const pr = R.properties.get(nm.mesh.material).currentProgram; if (!pr) return; nm.ok = true;
+    const d = pr.diagnostics; if (d && d.runnable === false) throw new Error('Shader der Bildtafel läuft auf diesem Gerät nicht: ' + [d.programLog, d.vertexShader && d.vertexShader.log, d.fragmentShader && d.fragmentShader.log].filter(Boolean).join(' | '));
+  });
+};
 // Je Bild vor dem Zeichnen: Kameravektoren, Stufen nach Gerätepixeln, Vierecke in die Netze schreiben, Tafelseiten bei Änderung hochladen
 const pbTick = () => {
   if (!PB.an) return;
   try {
+    pbShaderOk();
     cam.updateMatrixWorld(); const E = cam.matrixWorld.elements; PB.uR.value.set(E[0], E[1], E[2]); PB.uU.value.set(E[4], E[5], E[6]);
     kartenVor(); // Bäume, Hecke, Wiese und Reste (54c-karten-papier.js, C3-5b): Karten in die gemeinsame Tafel schreiben
     const pr = R.getPixelRatio(), pp = curPPM() * pr, merk = PPAP.merkmal; let stufen = [0, 0, 0, 0];

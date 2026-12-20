@@ -130,7 +130,7 @@ const kartenVor = () => {
 // pbInit baut die Netzgruppe neu: alle Gruppen und ihre Zeichen verwerfen, Besitzer schreiben beim nächsten Bild neu
 const kReset = () => { K.G = {}; try { Object.values(TREES3).forEach((T) => { T.kSig = ''; }); hedgeK = ''; MEAD.kDirty = true; MEAD.kSig = ''; } catch (e) { /* Module noch nicht geladen: nichts zu tun */ } };
 const kartenAus = (e) => {
-  if (e && !K.fehler++) console.error('Karten-Papierschnitt aus:', e);
+  if (e && !K.fehler++) { console.error('Karten-Papierschnitt aus:', e); K.msg = String((e && e.message) || e).slice(0, 400); }
   if (K.fall) return; K.fall = true;
   Object.keys(K.G).forEach((k) => { K.G[k].nets.forEach((nm) => { nm.mesh.visible = false; }); });
   try { baumAus(); heckeAus(); wieseAus(); resteAus(); } catch (x) { console.error(x); }
