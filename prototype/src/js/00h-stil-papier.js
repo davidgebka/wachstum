@@ -11,6 +11,9 @@ STYLE.stile.papier = {
   wieseRuhig: true, // ruhiger Negativraum statt 1.000 verstreuter Grasbüschel über dem Rasen
   bodenSchichten: true, // geschichtete Diorama-Platte (Rasen + helle Oberkante + dunkle Erdschicht)
   flacheTexturen: true, // keine verrauschten Holz-/Plankentexturen auf Schuppen/Kompost
+  hillsAn: true, // W2 / E18: ferne Hügelsilhouetten aus dem aktiven Regionen-Paket (scene.hills)
+  abendHimmel: true, // W1: Papier-Mond, dezente Sterne, Fenster-Leuchtschein und Glühwürmchen
+  regenSchleier: true, // W1: leichter Regen-/Dunstschleier im Hintergrund bei Niederschlag
   // Pakete der Region geben Boden und Szene vor und gewinnen sonst vor dem Stil; „paket“ setzt sich ausnahmsweise über sie (regF in 15-region.js).
   // Erde: dunkle Kohle für hohen Kontrast; Rasen je Jahreszeit
   paket: {

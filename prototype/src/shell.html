@@ -242,7 +242,10 @@ body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
 .upRow span{display:block;font-size:.82em;opacity:.75;margin-top:2px}.upRow small{font-size:.75em;color:#4a7a3a;font-weight:700}
 .bSteps{margin:4px 0 6px 1.2em;padding:0;font-size:.88em}.bSteps small{opacity:.65}
 .bNow{background:#fff4dc;border-radius:12px;padding:8px 10px}
-#eveSky{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(#232c4a 0%,#4a4f78 45%,#c98a6a 100%)}
+#bgHills{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#rainWash{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(rgba(116,128,142,.28) 0%,rgba(146,154,160,.16) 55%,rgba(166,170,172,.08) 100%);z-index:0}
+#eveSky{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(#1b2240 0%,#3a3d6b 38%,#8a5b6a 76%,#db986f 100%);z-index:0}
+#eveSky svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 #stage.eve #title,#stage.eve #dateLine,#stage.eve .crumbs{color:#f4efe6;text-shadow:0 1px 3px rgba(0,0,0,.4)}
 #eveBtn{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:5}
 .pwrTop{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 8px}.pwrTop div{background:var(--soft);border-radius:14px;padding:8px 10px;display:flex;flex-direction:column}.pwrTop b{font-size:18px}.pwrTop span{font-size:12px;color:var(--mute)}

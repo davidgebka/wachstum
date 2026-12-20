@@ -1,9 +1,9 @@
 // ---------- Sichtbares Wetter: Regen, Schnee, Jahreszeit und Geräusche ----------
 const NDROP = 420;
 const rainPos = new Float32Array(NDROP * 6), rainGeo = new THREE.BufferGeometry(); rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos, 3));
-const rainL = new THREE.LineSegments(rainGeo, new THREE.LineBasicMaterial({ color: STYLE.c('regen'), transparent: true, opacity: 0.7, depthWrite: false })); rainL.frustumCulled = false; rainL.visible = false; scene.add(rainL);
+const rainL = new THREE.LineSegments(rainGeo, new THREE.LineBasicMaterial({ color: STYLE.c('regen'), transparent: true, opacity: 0.78, depthWrite: false })); rainL.frustumCulled = false; rainL.visible = false; scene.add(rainL);
 const snowPos = new Float32Array(NDROP * 3), snowGeo = new THREE.BufferGeometry(); snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPos, 3));
-const snowP = new THREE.Points(snowGeo, new THREE.PointsMaterial({ color: STYLE.c('flocke'), size: 3.2, sizeAttenuation: false, transparent: true, opacity: 0.95, depthWrite: false })); snowP.frustumCulled = false; snowP.visible = false; scene.add(snowP);
+const snowP = new THREE.Points(snowGeo, new THREE.PointsMaterial({ color: STYLE.c('flocke'), size: 4.4, sizeAttenuation: false, transparent: true, opacity: 0.96, depthWrite: false })); snowP.frustumCulled = false; snowP.visible = false; scene.add(snowP);
 const DROPS = []; { let s = 7; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; for (let q = 0; q < NDROP; q++) DROPS.push({ u: r(), v: r(), y: r() * 3, p: r() }); }
 const wxNow = { rain: 0, snow: 0, cover: 0, n: 0 };
 // Schneedecke: Schnee fällt bei Höchstwerten unter 2 °C, taut ab 3 °C mit etwa 4 mm Wasser je Grad und Tag
@@ -29,9 +29,9 @@ const animWeather = (t, dt) => {
   const g = st.lvl === 'garden', bx = g ? LAWN.x : BEDS[st.bed].x, bz = g ? LAWN.z : BEDS[st.bed].z, w = g ? LAWN.w : 3, dp = g ? LAWN.d : 2.4, top = g ? 3.2 : 1.8;
   const n = wxNow.n, rain = rainL.visible;
   for (let q = 0; q < n; q++) {
-    const o = DROPS[q]; o.y -= (rain ? 5.5 + o.p * 2 : 0.45 + o.p * 0.3) * dt; if (o.y < 0) { o.y += top; o.u = (o.u + 0.618) % 1; }
-    const x = bx + (o.u - 0.5) * w + (rain ? 0 : Math.sin(t * 0.001 + o.p * 9) * 0.08), z = bz + (o.v - 0.5) * dp;
-    if (rain) { const i = q * 6; rainPos[i] = x; rainPos[i + 1] = o.y + 0.18; rainPos[i + 2] = z; rainPos[i + 3] = x + 0.015; rainPos[i + 4] = o.y; rainPos[i + 5] = z; }
+    const o = DROPS[q]; o.y -= (rain ? 5.8 + o.p * 2 : 0.45 + o.p * 0.3) * dt; if (o.y < 0) { o.y += top; o.u = (o.u + 0.618) % 1; }
+    const x = bx + (o.u - 0.5) * w + (rain ? 0 : Math.sin(t * 0.001 + o.p * 9) * 0.11), z = bz + (o.v - 0.5) * dp;
+    if (rain) { const i = q * 6; rainPos[i] = x; rainPos[i + 1] = o.y + 0.24; rainPos[i + 2] = z; rainPos[i + 3] = x + 0.045; rainPos[i + 4] = o.y; rainPos[i + 5] = z; }
     else { const i = q * 3; snowPos[i] = x; snowPos[i + 1] = o.y; snowPos[i + 2] = z; }
   }
   if (rain) rainGeo.attributes.position.needsUpdate = true; else snowGeo.attributes.position.needsUpdate = true;

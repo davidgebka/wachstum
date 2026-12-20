@@ -46,7 +46,18 @@ ACT.power = () => powerDialog();
 OBJRUN.power = () => powerDialog();
 OBJRUN.eve = () => eveSet(true); // „Abend ansehen“ im Schuppenmenü, wie in der Stromkarte
 // ---------- Abendstimmung ----------
-const eveSky = document.createElement('div'); eveSky.id = 'eveSky'; stageEl.insertBefore(eveSky, stageEl.firstChild);
+const ABEND_DEKO = !!(STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].abendHimmel);
+const REGEN_SCHLEIER = !!(STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].regenSchleier);
+const rainWash = document.createElement('div'); rainWash.id = 'rainWash';
+if (REGEN_SCHLEIER) stageEl.insertBefore(rainWash, bgHills ? bgHills.nextSibling : stageEl.firstChild);
+const eveSky = document.createElement('div'); eveSky.id = 'eveSky';
+if (ABEND_DEKO) {
+  let s = 1337, r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }, stars = '';
+  for (let i = 0; i < 42; i++) { const x = (20 + r() * 960).toFixed(1), y = (12 + r() * 210).toFixed(1), rr = (0.9 + r() * 1.6).toFixed(1), op = (0.4 + r() * 0.5).toFixed(2); stars += '<circle cx="' + x + '" cy="' + y + '" r="' + rr + '" fill="#f6ecd1" opacity="' + op + '"/>'; }
+  eveSky.innerHTML = '<svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMin slice" aria-hidden="true">' + stars + '<circle cx="650" cy="88" r="44" fill="#f6ecd1" opacity=".13"/><circle cx="650" cy="88" r="22" fill="#f6ecd1" opacity=".94"/></svg>';
+}
+// eveSky sits above bgHills base but below canvas; bgHills itself blends to eve colors smoothly
+stageEl.insertBefore(eveSky, bgHills || stageEl.firstChild);
 const eveBtn = document.createElement('button'); eveBtn.id = 'eveBtn'; eveBtn.className = 'btn'; eveBtn.textContent = 'Zurück zum Tag'; eveBtn.hidden = true; stageEl.appendChild(eveBtn);
 eveBtn.onclick = () => eveSet(false);
 let eveOn = false;
@@ -56,8 +67,19 @@ const eveSet = (on) => {
   refresh(true);
 };
 const hemi0 = hemi.color.clone(), hemiEve = new THREE.Color(STYLE.c('hemiAbend')), sunEve = new THREE.Color(STYLE.c('sonneAbend')), sun0 = sunL.color.clone();
+const hillTmp = new THREE.Color(), hillDay = [], hillEve = [], hillWin = [], hillRain = [];
+if (typeof HILLS_DATA !== 'undefined' && HILLS_DATA) HILLS_DATA.forEach((h) => { hillDay.push(new THREE.Color(h.fill)); hillEve.push(new THREE.Color(h.eve || h.fill)); hillWin.push(new THREE.Color(h.win || h.fill)); hillRain.push(new THREE.Color(h.rain || h.fill)); });
+let hillLastK = '';
 // ---------- Lichterkette ----------
 const glowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, MOESC.lichtKern); gr.addColorStop(0.25, MOESC.lichtMitte); gr.addColorStop(1, MOESC.lichtAus); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+const winGlowSp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: MOESC.lichtWarm, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0 }));
+winGlowSp.scale.setScalar(0.95); scene.add(winGlowSp);
+const fireflies = ABEND_DEKO ? Array.from({ length: 14 }, (_, i) => {
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: '#ffe57f', blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0 }));
+  sp.scale.setScalar(0.11 + (i % 3) * 0.03);
+  sp.userData = { u: (i * 0.618) % 1, v: (i * 0.381 + 0.17) % 1, h: 0.25 + (i % 5) * 0.18, ph: i * 1.7, sp: 0.7 + (i % 4) * 0.25 };
+  sp.visible = false; scene.add(sp); return sp;
+}) : [];
 const lightsG = new THREE.Group(); scene.add(lightsG);
 const LCOL = { warm: [MOESC.lichtWarm], kalt: [MOESC.lichtKalt], bunt: [MOESC.lichtRot, MOESC.lichtGelb, MOESC.lichtGruen, MOESC.lichtBlau, MOESC.lichtLila] };
 let lightsKey = '';
@@ -88,11 +110,32 @@ const eveTick = (t, dt) => {
   eveK += ((eveOn ? 1 : 0) - eveK) * Math.min(1, dt * 2.5);
   hemi.intensity = STYLE.c('hemiStaerke') - STYLE.c('hemiAbendMinus') * eveK; hemi.color.copy(hemi0).lerp(hemiEve, eveK); sunL.color.copy(sun0).lerp(sunEve, eveK); sunL.intensity = (sunL.userData.base != null ? sunL.userData.base : STYLE.c('sonneStaerke')) * (1 - STYLE.c('sonneAbendMinus') * eveK);
   eveSky.style.opacity = eveK.toFixed(3);
-  if (typeof shedBody !== 'undefined') shedBody.traverse((o) => { if (o.userData.winGlow && o.material) { if (!o.userData.w0) o.userData.w0 = o.material.color.clone(); o.material.color.copy(o.userData.w0).lerp(new THREE.Color(MOESC.lichtWarm), eveK * 0.95); if (o.material.emissive) { o.material.emissive.set(MOESC.lichtWarm); o.material.emissiveIntensity = eveK * 0.85; } } });
+  if (REGEN_SCHLEIER) rainWash.style.opacity = (wxNow.rain * 0.72 * (1 - eveK)).toFixed(3);
+  if (typeof bgHillPaths !== 'undefined' && bgHillPaths.length) {
+    const hk = eveK.toFixed(2) + '|' + wxNow.cover.toFixed(2) + '|' + wxNow.rain.toFixed(2);
+    if (hk !== hillLastK) {
+      hillLastK = hk;
+      bgHillPaths.forEach((p, i) => {
+        hillTmp.copy(hillDay[i]).lerp(hillRain[i], wxNow.rain * 0.75).lerp(hillWin[i], wxNow.cover * 0.85).lerp(hillEve[i], eveK);
+        p.setAttribute('fill', '#' + hillTmp.getHexString());
+      });
+    }
+  }
+  let winWorld = null;
+  if (typeof shedBody !== 'undefined') shedBody.traverse((o) => { if (o.userData.winGlow && o.material) { if (!o.userData.w0) o.userData.w0 = o.material.color.clone(); o.material.color.copy(o.userData.w0).lerp(new THREE.Color(MOESC.lichtWarm), eveK * 0.95); if (o.material.emissive) { o.material.emissive.set(MOESC.lichtWarm); o.material.emissiveIntensity = eveK * 0.9; } if (!winWorld) { winWorld = new THREE.Vector3(); o.getWorldPosition(winWorld); } } });
+  if (ABEND_DEKO && winWorld && eveK > 0.04) { winGlowSp.visible = true; winGlowSp.position.copy(winWorld); winGlowSp.material.opacity = eveK * (0.55 + 0.08 * Math.sin(t / 420)); } else winGlowSp.visible = false;
   const d = Math.floor(st.day), q = dI(d), key = JSON.stringify([pwrOf(), solarN(), SHED.x, SHED.z, SHED.w, SHED.h, SHED.d, GARD.shed.rot || 0, GARD.trees.map((x) => [x.x, x.z])]);
   if (key !== lightsKey) { lightsKey = key; buildLights(); }
   const lit = eveK > 0.05 && powOk('lights', q), gk = lit ? eveK : 0;
   lightsG.children.forEach((o) => { if (o.userData.glow) o.material.opacity = 0.9 * gk * (0.85 + 0.15 * Math.sin(t / 300 + o.position.x * 9)); else if (o.userData.col != null) o.material.color.set(gk > 0.1 ? o.userData.col : MOESC.lampeAus); });
+  const ffOn = ABEND_DEKO && eveK > 0.12 && d >= seas('mottenVon') && d <= seas('mottenBis') && WX.tmin[q] >= 6 && !wxNow.rain;
+  fireflies.forEach((sp) => {
+    if (!ffOn) { sp.visible = false; return; }
+    const u = sp.userData, tt = t / 1000 * u.sp + u.ph;
+    sp.visible = true;
+    sp.position.set(LAWN.x + (u.u - 0.5) * LAWN.w * 0.85 + Math.sin(tt * 0.7) * 0.25, u.h + Math.sin(tt * 1.1) * 0.12, LAWN.z + (u.v - 0.5) * LAWN.d * 0.85 + Math.cos(tt * 0.55) * 0.22);
+    sp.material.opacity = eveK * (0.25 + 0.65 * Math.max(0, Math.sin(tt * 2.1)));
+  });
   const nm = lit && !REDUCE ? mothsAt(q) : 0, bulbs = lightsG.children.filter((o) => o.userData.glow);
   moths.forEach((m, i) => { if (i >= nm || !bulbs.length) { m.visible = false; return; } const c = bulbs[(i * 3) % bulbs.length].position, u = t / 1000 * (2.2 + i * 0.3) + i;
     showFlat(m, c.x + Math.cos(u) * 0.12, c.y + Math.sin(u * 1.7) * 0.07, c.z + Math.sin(u) * 0.1, ltex('moth' + (Math.floor(t / 70 + i) % 2), () => mothTex(Math.floor(t / 70 + i) % 2))); });

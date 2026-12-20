@@ -21,7 +21,7 @@ STYLE.effekte = STYLE.effekte || {}; // Effektwerte je Palette (siehe 00l)
     a.palette = [].concat(a.palette, name);
     const e = STYLE.effekte[name] || {};
     if (e.flach) STYLE.palette.flach = true;
-    ['nach', 'papierschnitt'].forEach((k) => { if (e[k]) a[k] = Object.assign({}, a[k], e[k]); });
+    ['nach', 'papierschnitt', 'beet'].forEach((k) => { if (e[k]) a[k] = Object.assign({}, a[k], e[k]); });
     STYLE._leeren();
   } else name = null;
   STYLE.paletteName = name || 'standard';

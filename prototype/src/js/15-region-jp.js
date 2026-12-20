@@ -19,7 +19,14 @@ REGDEF.jp = (S) => ({
   style: 'klassisch',
   ground: { soil: ['#5e4636', '#664d3b'], path: '#c9c6bb', lawn: { win: '#9aab84', spr: '#8fc27a', sum: '#7fb06a', dry: '#b6bd84', aut: '#9fae78', side: '#5f8a4e' } },
   // Hintergrund: bewaldete Hügel mit Bambus, feuchtwarmer Dunst
-  scene: { sky: ['#e5ece8', '#25302d'], hemi: ['#f6fbff', '#9aa088'], sun: '#fff6e6', hill: ['#7c9a74', '#2f4332'], haze: '#e8eee9' },
+  scene: {
+    sky: ['#e5ece8', '#25302d'], hemi: ['#f6fbff', '#9aa088'], sun: '#fff6e6', hill: ['#7c9a74', '#2f4332'], haze: '#e8eee9',
+    hills: [
+      { d: 'M0 184 Q190 120 340 156 L510 108 L690 162 Q860 124 1000 168 L1000 300 L0 300 Z', fill: '#dce3e2', eve: '#262d48', win: '#d5dde2', rain: '#c8cfd1' },
+      { d: 'M0 214 Q230 162 470 198 T880 172 L1000 194 L1000 300 L0 300 Z', fill: '#c4cfc4', eve: '#1e243a', win: '#c2ccd3', rain: '#b7c0be' },
+      { d: 'M0 242 Q200 214 430 232 T1000 222 L1000 300 L0 300 Z', fill: '#adbca9', eve: '#171c2e', win: '#b2bdc4', rain: '#a7b0ae' },
+    ],
+  },
   // Zikaden und Frösche im Sommer, ein Windspiel
   amb: [{ k: 'zikade', von: 180, bis: 250, p: 2 }, { k: 'frosch', von: 130, bis: 230, p: 1 }, { k: 'windspiel', von: 160, bis: 260, p: 1 }],
   // kein Spätfrost-Spruch mit Eisheiligen, dafür der Pflaumenregen

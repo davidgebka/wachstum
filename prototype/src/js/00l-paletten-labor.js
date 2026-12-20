@@ -79,6 +79,16 @@ STYLE.labor = {
     stufen: { Sd: '#dc9670', 'Erde2': '#231c1b', 'Holz.l': '#d8b58a', 'Holz.d': '#6e4226', 'RasenFruehling': '#a8c77f', 'RasenHerbst': '#d9a459' },
     effekte: {
       papierschnitt: { an: false, staerke: 0 },
+      beet: {
+        mulchA: '@ErdeTrocken',
+        mulchB: '@Erde2',
+        mulchStrich: '@HolzL/0.62',
+        kompost: '@K/0.82',
+        nass: '@K%',
+        trocken: '@ErdeTrocken%',
+        riss: '@C/0.22',
+        zellRand: '@C/0.14',
+      },
     },
   },
 };

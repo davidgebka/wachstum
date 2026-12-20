@@ -241,7 +241,10 @@ body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
 .upRow span{display:block;font-size:.82em;opacity:.75;margin-top:2px}.upRow small{font-size:.75em;color:#4a7a3a;font-weight:700}
 .bSteps{margin:4px 0 6px 1.2em;padding:0;font-size:.88em}.bSteps small{opacity:.65}
 .bNow{background:#fff4dc;border-radius:12px;padding:8px 10px}
-#eveSky{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(#232c4a 0%,#4a4f78 45%,#c98a6a 100%)}
+#bgHills{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#rainWash{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(rgba(116,128,142,.28) 0%,rgba(146,154,160,.16) 55%,rgba(166,170,172,.08) 100%);z-index:0}
+#eveSky{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(#1b2240 0%,#3a3d6b 38%,#8a5b6a 76%,#db986f 100%);z-index:0}
+#eveSky svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 #stage.eve #title,#stage.eve #dateLine,#stage.eve .crumbs{color:#f4efe6;text-shadow:0 1px 3px rgba(0,0,0,.4)}
 #eveBtn{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:5}
 .pwrTop{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 8px}.pwrTop div{background:var(--soft);border-radius:14px;padding:8px 10px;display:flex;flex-direction:column}.pwrTop b{font-size:18px}.pwrTop span{font-size:12px;color:var(--mute)}
@@ -1221,6 +1224,9 @@ STYLE.stile.papier = {
   wieseRuhig: true, // ruhiger Negativraum statt 1.000 verstreuter Grasbüschel über dem Rasen
   bodenSchichten: true, // geschichtete Diorama-Platte (Rasen + helle Oberkante + dunkle Erdschicht)
   flacheTexturen: true, // keine verrauschten Holz-/Plankentexturen auf Schuppen/Kompost
+  hillsAn: true, // W2 / E18: ferne Hügelsilhouetten aus dem aktiven Regionen-Paket (scene.hills)
+  abendHimmel: true, // W1: Papier-Mond, dezente Sterne, Fenster-Leuchtschein und Glühwürmchen
+  regenSchleier: true, // W1: leichter Regen-/Dunstschleier im Hintergrund bei Niederschlag
   // Pakete der Region geben Boden und Szene vor und gewinnen sonst vor dem Stil; „paket“ setzt sich ausnahmsweise über sie (regF in 15-region.js).
   // Erde: dunkle Kohle für hohen Kontrast; Rasen je Jahreszeit
   paket: {
@@ -1923,6 +1929,16 @@ STYLE.labor = {
     stufen: { Sd: '#dc9670', 'Erde2': '#231c1b', 'Holz.l': '#d8b58a', 'Holz.d': '#6e4226', 'RasenFruehling': '#a8c77f', 'RasenHerbst': '#d9a459' },
     effekte: {
       papierschnitt: { an: false, staerke: 0 },
+      beet: {
+        mulchA: '@ErdeTrocken',
+        mulchB: '@Erde2',
+        mulchStrich: '@HolzL/0.62',
+        kompost: '@K/0.82',
+        nass: '@K%',
+        trocken: '@ErdeTrocken%',
+        riss: '@C/0.22',
+        zellRand: '@C/0.14',
+      },
     },
   },
 };
@@ -1949,7 +1965,7 @@ STYLE.effekte = STYLE.effekte || {}; // Effektwerte je Palette (siehe 00l)
     a.palette = [].concat(a.palette, name);
     const e = STYLE.effekte[name] || {};
     if (e.flach) STYLE.palette.flach = true;
-    ['nach', 'papierschnitt'].forEach((k) => { if (e[k]) a[k] = Object.assign({}, a[k], e[k]); });
+    ['nach', 'papierschnitt', 'beet'].forEach((k) => { if (e[k]) a[k] = Object.assign({}, a[k], e[k]); });
     STYLE._leeren();
   } else name = null;
   STYLE.paletteName = name || 'standard';
@@ -2232,7 +2248,14 @@ REGDEF.jp = (S) => ({
   style: 'klassisch',
   ground: { soil: ['#5e4636', '#664d3b'], path: '#c9c6bb', lawn: { win: '#9aab84', spr: '#8fc27a', sum: '#7fb06a', dry: '#b6bd84', aut: '#9fae78', side: '#5f8a4e' } },
   // Hintergrund: bewaldete Hügel mit Bambus, feuchtwarmer Dunst
-  scene: { sky: ['#e5ece8', '#25302d'], hemi: ['#f6fbff', '#9aa088'], sun: '#fff6e6', hill: ['#7c9a74', '#2f4332'], haze: '#e8eee9' },
+  scene: {
+    sky: ['#e5ece8', '#25302d'], hemi: ['#f6fbff', '#9aa088'], sun: '#fff6e6', hill: ['#7c9a74', '#2f4332'], haze: '#e8eee9',
+    hills: [
+      { d: 'M0 184 Q190 120 340 156 L510 108 L690 162 Q860 124 1000 168 L1000 300 L0 300 Z', fill: '#dce3e2', eve: '#262d48', win: '#d5dde2', rain: '#c8cfd1' },
+      { d: 'M0 214 Q230 162 470 198 T880 172 L1000 194 L1000 300 L0 300 Z', fill: '#c4cfc4', eve: '#1e243a', win: '#c2ccd3', rain: '#b7c0be' },
+      { d: 'M0 242 Q200 214 430 232 T1000 222 L1000 300 L0 300 Z', fill: '#adbca9', eve: '#171c2e', win: '#b2bdc4', rain: '#a7b0ae' },
+    ],
+  },
   // Zikaden und Frösche im Sommer, ein Windspiel
   amb: [{ k: 'zikade', von: 180, bis: 250, p: 2 }, { k: 'frosch', von: 130, bis: 230, p: 1 }, { k: 'windspiel', von: 160, bis: 260, p: 1 }],
   // kein Spätfrost-Spruch mit Eisheiligen, dafür der Pflaumenregen
@@ -2260,7 +2283,14 @@ REGDEF.lig = (S) => ({
   style: 'klassisch',
   ground: { soil: ['#8a4f33', '#935838'], path: '#dccaa6', lawn: { win: '#aeb28d', spr: '#b3d08a', sum: '#b9c98f', dry: '#d6c98a', aut: '#b9b585', side: '#8fa56e' } },
   // Hintergrund: Olivenhänge über dem Meer, warmes Licht, leichter Dunst
-  scene: { sky: ['#e3ece9', '#25302f'], hemi: ['#fff6e6', '#b09878'], sun: '#ffe9c4', hill: ['#a6b48e', '#3a4636'], haze: '#eef0e0' },
+  scene: {
+    sky: ['#e3ece9', '#25302f'], hemi: ['#fff6e6', '#b09878'], sun: '#ffe9c4', hill: ['#a6b48e', '#3a4636'], haze: '#eef0e0',
+    hills: [
+      { d: 'M0 176 Q140 128 290 158 T620 126 Q810 100 1000 154 L1000 300 L0 300 Z', fill: '#dde4d8', eve: '#2b3954', win: '#d2dce0', rain: '#c9d1d1' },
+      { d: 'M0 212 Q180 170 390 198 T760 176 Q900 162 1000 186 L1000 300 L0 300 Z', fill: '#c8d1ba', eve: '#222c44', win: '#c2cdd2', rain: '#b8c1c0' },
+      { d: 'M0 242 Q260 226 520 238 T1000 230 L1000 300 L0 300 Z', fill: '#b3c2aa', eve: '#1b2236', win: '#b2c0c7', rain: '#aab3b3' },
+    ],
+  },
   // Möwen vom Meer, im Sommer Zikaden
   amb: [{ k: 'moewe', von: 1, bis: 366, p: 1 }, { k: 'zikade', von: 150, bis: 260, p: 2 }, { k: 'glocke', von: 1, bis: 366, p: 0.3 }],
   say: {}
@@ -2322,8 +2352,15 @@ REGIONS.sued = {
   // Boden, Wege, Rasen: Erde der Beete (zwei Töne im Wechsel), Wegbelag, Rasen je Jahreszeit (win, spr, sum, dry, aut) und seitlicher Rand
   style: 'klassisch',
   ground: { soil: ['#7a5b42', '#83634a'], path: '#e8dcc3', lawn: { win: '#a7b597', spr: '#b3d98a', sum: '#b9d39a', dry: '#d2cc8c', aut: '#b5b886', side: '#8fa970' } },
-  // Hintergrund und Licht: Himmel (hell, dunkel), Himmels- und Bodenlicht, Sonne; ohne hill und haze bleibt der Hintergrund einfarbig
-  scene: { sky: ['#e6ede0', '#26302b'], hemi: ['#ffffff', '#a89878'], sun: '#fff3dc', hill: null, haze: null },
+  // Hintergrund und Licht: Himmel (hell, dunkel), Himmels- und Bodenlicht, Sonne; hills = optionale geschichtete Horizont-Silhouetten (E18)
+  scene: {
+    sky: ['#e6ede0', '#26302b'], hemi: ['#ffffff', '#a89878'], sun: '#fff3dc', hill: null, haze: null,
+    hills: [
+      { d: 'M0 170 Q160 112 340 142 T710 120 Q870 96 1000 138 L1000 300 L0 300 Z', fill: '#e8d9bc', eve: '#2f3258', win: '#dde3e8', rain: '#d9d8cf' },
+      { d: 'M0 202 Q210 148 420 182 T820 156 Q920 146 1000 168 L1000 300 L0 300 Z', fill: '#dfc9b3', eve: '#252646', win: '#cfd7df', rain: '#cbc9c0' },
+      { d: 'M0 236 Q180 206 390 226 T760 212 Q910 204 1000 224 L1000 300 L0 300 Z', fill: '#d6b6aa', eve: '#1d1d36', win: '#c2cbd4', rain: '#bebcb3' },
+    ],
+  },
   // Umgebungsgeräusche (92-klang.js): heute klingen nur Vögel, Regen und Arbeit; die Kirchenglocken kommen später
   amb: [],
   // Sprüche nach Schlüssel (64-sprueche.js): keine Änderungen
@@ -5189,6 +5226,14 @@ const SCN = regF('scene'), GRD = regF('ground');
 // Himmel und Horizont aus dem Paket: der Himmel ist die Fläche hinter dem Garten; mit Hügeln und Dunst läuft ein Verlauf vom Horizont oben nach unten
 stageEl.style.setProperty('--scene', 'light-dark(' + (SCN.sky ? SCN.sky[0] : STYLE.c('himmelTag')) + ', ' + (SCN.sky ? SCN.sky[1] : STYLE.c('himmelNacht')) + ')');
 if (SCN.hill) stageEl.style.backgroundImage = 'linear-gradient(to bottom, light-dark(' + SCN.hill[0] + ', ' + SCN.hill[1] + ') 0%, ' + (SCN.haze || 'var(--scene)') + ' 14%, var(--scene) 40%)';
+const HILLS_DATA = (STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].hillsAn && Array.isArray(SCN.hills)) ? SCN.hills : null;
+let bgHills = null, bgHillPaths = [];
+if (HILLS_DATA && HILLS_DATA.length) {
+  bgHills = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  bgHills.id = 'bgHills'; bgHills.setAttribute('viewBox', '0 0 1000 300'); bgHills.setAttribute('preserveAspectRatio', 'none'); bgHills.setAttribute('aria-hidden', 'true');
+  bgHillPaths = HILLS_DATA.map((h) => { const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', h.d); p.setAttribute('fill', h.fill); bgHills.appendChild(p); return p; });
+  stageEl.insertBefore(bgHills, stageEl.firstChild);
+}
 const hemi = new THREE.HemisphereLight(SCN.hemi ? SCN.hemi[0] : STYLE.c('hemiOben'), SCN.hemi ? SCN.hemi[1] : STYLE.c('hemiUnten'), STYLE.c('hemiStaerke')); scene.add(hemi);
 const sunL = new THREE.DirectionalLight(SCN.sun || STYLE.c('sonneLicht'), STYLE.c('sonneStaerke')); scene.add(sunL); scene.add(sunL.target);
 if (LIC.schattenArt === 'karte') STYLE.karteAn(R, sunL, LIC, scene);
@@ -5784,9 +5829,9 @@ const animCritters = (t) => {
 // ---------- Sichtbares Wetter: Regen, Schnee, Jahreszeit und Geräusche ----------
 const NDROP = 420;
 const rainPos = new Float32Array(NDROP * 6), rainGeo = new THREE.BufferGeometry(); rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos, 3));
-const rainL = new THREE.LineSegments(rainGeo, new THREE.LineBasicMaterial({ color: STYLE.c('regen'), transparent: true, opacity: 0.7, depthWrite: false })); rainL.frustumCulled = false; rainL.visible = false; scene.add(rainL);
+const rainL = new THREE.LineSegments(rainGeo, new THREE.LineBasicMaterial({ color: STYLE.c('regen'), transparent: true, opacity: 0.78, depthWrite: false })); rainL.frustumCulled = false; rainL.visible = false; scene.add(rainL);
 const snowPos = new Float32Array(NDROP * 3), snowGeo = new THREE.BufferGeometry(); snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPos, 3));
-const snowP = new THREE.Points(snowGeo, new THREE.PointsMaterial({ color: STYLE.c('flocke'), size: 3.2, sizeAttenuation: false, transparent: true, opacity: 0.95, depthWrite: false })); snowP.frustumCulled = false; snowP.visible = false; scene.add(snowP);
+const snowP = new THREE.Points(snowGeo, new THREE.PointsMaterial({ color: STYLE.c('flocke'), size: 4.4, sizeAttenuation: false, transparent: true, opacity: 0.96, depthWrite: false })); snowP.frustumCulled = false; snowP.visible = false; scene.add(snowP);
 const DROPS = []; { let s = 7; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; for (let q = 0; q < NDROP; q++) DROPS.push({ u: r(), v: r(), y: r() * 3, p: r() }); }
 const wxNow = { rain: 0, snow: 0, cover: 0, n: 0 };
 // Schneedecke: Schnee fällt bei Höchstwerten unter 2 °C, taut ab 3 °C mit etwa 4 mm Wasser je Grad und Tag
@@ -5812,9 +5857,9 @@ const animWeather = (t, dt) => {
   const g = st.lvl === 'garden', bx = g ? LAWN.x : BEDS[st.bed].x, bz = g ? LAWN.z : BEDS[st.bed].z, w = g ? LAWN.w : 3, dp = g ? LAWN.d : 2.4, top = g ? 3.2 : 1.8;
   const n = wxNow.n, rain = rainL.visible;
   for (let q = 0; q < n; q++) {
-    const o = DROPS[q]; o.y -= (rain ? 5.5 + o.p * 2 : 0.45 + o.p * 0.3) * dt; if (o.y < 0) { o.y += top; o.u = (o.u + 0.618) % 1; }
-    const x = bx + (o.u - 0.5) * w + (rain ? 0 : Math.sin(t * 0.001 + o.p * 9) * 0.08), z = bz + (o.v - 0.5) * dp;
-    if (rain) { const i = q * 6; rainPos[i] = x; rainPos[i + 1] = o.y + 0.18; rainPos[i + 2] = z; rainPos[i + 3] = x + 0.015; rainPos[i + 4] = o.y; rainPos[i + 5] = z; }
+    const o = DROPS[q]; o.y -= (rain ? 5.8 + o.p * 2 : 0.45 + o.p * 0.3) * dt; if (o.y < 0) { o.y += top; o.u = (o.u + 0.618) % 1; }
+    const x = bx + (o.u - 0.5) * w + (rain ? 0 : Math.sin(t * 0.001 + o.p * 9) * 0.11), z = bz + (o.v - 0.5) * dp;
+    if (rain) { const i = q * 6; rainPos[i] = x; rainPos[i + 1] = o.y + 0.24; rainPos[i + 2] = z; rainPos[i + 3] = x + 0.045; rainPos[i + 4] = o.y; rainPos[i + 5] = z; }
     else { const i = q * 3; snowPos[i] = x; snowPos[i + 1] = o.y; snowPos[i + 2] = z; }
   }
   if (rain) rainGeo.attributes.position.needsUpdate = true; else snowGeo.attributes.position.needsUpdate = true;
@@ -9750,7 +9795,7 @@ const czTempoMark = () => document.querySelectorAll('.tempo button').forEach((x)
 // Wer selbst ein Tempo wählt, hebt das Anhalten auf.
 let holdSp = null;
 const holdTime = () => { if (holdSp == null) holdSp = czSkip ? czSkip.sp0 || 0 : st.speed; czSkip = null; setSpeed(0); holdSp = holdSp || 0; };
-const holdBusy = () => czPick || treePlace || (st.brush && isCozy() && st.lvl !== 'garden') || dlg.open || tourI >= 0;
+const holdBusy = () => czPick || treePlace || (st.brush && isCozy() && st.lvl !== 'garden') || dlg.open || tourI >= 0 || (typeof eveOn !== 'undefined' && eveOn);
 const holdCheck = () => { if (holdSp == null || holdBusy()) return; const s = holdSp; holdSp = null; if (st.speed === 0 && s > 0) setSpeed(s); };
 // sichtbarer Hinweis, wenn die Zeit steht und kein Dialog der Grund ist
 let pauseOn = null;
@@ -11079,7 +11124,18 @@ ACT.power = () => powerDialog();
 OBJRUN.power = () => powerDialog();
 OBJRUN.eve = () => eveSet(true); // „Abend ansehen“ im Schuppenmenü, wie in der Stromkarte
 // ---------- Abendstimmung ----------
-const eveSky = document.createElement('div'); eveSky.id = 'eveSky'; stageEl.insertBefore(eveSky, stageEl.firstChild);
+const ABEND_DEKO = !!(STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].abendHimmel);
+const REGEN_SCHLEIER = !!(STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].regenSchleier);
+const rainWash = document.createElement('div'); rainWash.id = 'rainWash';
+if (REGEN_SCHLEIER) stageEl.insertBefore(rainWash, bgHills ? bgHills.nextSibling : stageEl.firstChild);
+const eveSky = document.createElement('div'); eveSky.id = 'eveSky';
+if (ABEND_DEKO) {
+  let s = 1337, r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }, stars = '';
+  for (let i = 0; i < 42; i++) { const x = (20 + r() * 960).toFixed(1), y = (12 + r() * 210).toFixed(1), rr = (0.9 + r() * 1.6).toFixed(1), op = (0.4 + r() * 0.5).toFixed(2); stars += '<circle cx="' + x + '" cy="' + y + '" r="' + rr + '" fill="#f6ecd1" opacity="' + op + '"/>'; }
+  eveSky.innerHTML = '<svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMin slice" aria-hidden="true">' + stars + '<circle cx="650" cy="88" r="44" fill="#f6ecd1" opacity=".13"/><circle cx="650" cy="88" r="22" fill="#f6ecd1" opacity=".94"/></svg>';
+}
+// eveSky sits above bgHills base but below canvas; bgHills itself blends to eve colors smoothly
+stageEl.insertBefore(eveSky, bgHills || stageEl.firstChild);
 const eveBtn = document.createElement('button'); eveBtn.id = 'eveBtn'; eveBtn.className = 'btn'; eveBtn.textContent = 'Zurück zum Tag'; eveBtn.hidden = true; stageEl.appendChild(eveBtn);
 eveBtn.onclick = () => eveSet(false);
 let eveOn = false;
@@ -11089,8 +11145,19 @@ const eveSet = (on) => {
   refresh(true);
 };
 const hemi0 = hemi.color.clone(), hemiEve = new THREE.Color(STYLE.c('hemiAbend')), sunEve = new THREE.Color(STYLE.c('sonneAbend')), sun0 = sunL.color.clone();
+const hillTmp = new THREE.Color(), hillDay = [], hillEve = [], hillWin = [], hillRain = [];
+if (typeof HILLS_DATA !== 'undefined' && HILLS_DATA) HILLS_DATA.forEach((h) => { hillDay.push(new THREE.Color(h.fill)); hillEve.push(new THREE.Color(h.eve || h.fill)); hillWin.push(new THREE.Color(h.win || h.fill)); hillRain.push(new THREE.Color(h.rain || h.fill)); });
+let hillLastK = '';
 // ---------- Lichterkette ----------
 const glowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, MOESC.lichtKern); gr.addColorStop(0.25, MOESC.lichtMitte); gr.addColorStop(1, MOESC.lichtAus); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+const winGlowSp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: MOESC.lichtWarm, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0 }));
+winGlowSp.scale.setScalar(0.95); scene.add(winGlowSp);
+const fireflies = ABEND_DEKO ? Array.from({ length: 14 }, (_, i) => {
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: '#ffe57f', blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0 }));
+  sp.scale.setScalar(0.11 + (i % 3) * 0.03);
+  sp.userData = { u: (i * 0.618) % 1, v: (i * 0.381 + 0.17) % 1, h: 0.25 + (i % 5) * 0.18, ph: i * 1.7, sp: 0.7 + (i % 4) * 0.25 };
+  sp.visible = false; scene.add(sp); return sp;
+}) : [];
 const lightsG = new THREE.Group(); scene.add(lightsG);
 const LCOL = { warm: [MOESC.lichtWarm], kalt: [MOESC.lichtKalt], bunt: [MOESC.lichtRot, MOESC.lichtGelb, MOESC.lichtGruen, MOESC.lichtBlau, MOESC.lichtLila] };
 let lightsKey = '';
@@ -11121,11 +11188,32 @@ const eveTick = (t, dt) => {
   eveK += ((eveOn ? 1 : 0) - eveK) * Math.min(1, dt * 2.5);
   hemi.intensity = STYLE.c('hemiStaerke') - STYLE.c('hemiAbendMinus') * eveK; hemi.color.copy(hemi0).lerp(hemiEve, eveK); sunL.color.copy(sun0).lerp(sunEve, eveK); sunL.intensity = (sunL.userData.base != null ? sunL.userData.base : STYLE.c('sonneStaerke')) * (1 - STYLE.c('sonneAbendMinus') * eveK);
   eveSky.style.opacity = eveK.toFixed(3);
-  if (typeof shedBody !== 'undefined') shedBody.traverse((o) => { if (o.userData.winGlow && o.material) { if (!o.userData.w0) o.userData.w0 = o.material.color.clone(); o.material.color.copy(o.userData.w0).lerp(new THREE.Color(MOESC.lichtWarm), eveK * 0.95); if (o.material.emissive) { o.material.emissive.set(MOESC.lichtWarm); o.material.emissiveIntensity = eveK * 0.85; } } });
+  if (REGEN_SCHLEIER) rainWash.style.opacity = (wxNow.rain * 0.72 * (1 - eveK)).toFixed(3);
+  if (typeof bgHillPaths !== 'undefined' && bgHillPaths.length) {
+    const hk = eveK.toFixed(2) + '|' + wxNow.cover.toFixed(2) + '|' + wxNow.rain.toFixed(2);
+    if (hk !== hillLastK) {
+      hillLastK = hk;
+      bgHillPaths.forEach((p, i) => {
+        hillTmp.copy(hillDay[i]).lerp(hillRain[i], wxNow.rain * 0.75).lerp(hillWin[i], wxNow.cover * 0.85).lerp(hillEve[i], eveK);
+        p.setAttribute('fill', '#' + hillTmp.getHexString());
+      });
+    }
+  }
+  let winWorld = null;
+  if (typeof shedBody !== 'undefined') shedBody.traverse((o) => { if (o.userData.winGlow && o.material) { if (!o.userData.w0) o.userData.w0 = o.material.color.clone(); o.material.color.copy(o.userData.w0).lerp(new THREE.Color(MOESC.lichtWarm), eveK * 0.95); if (o.material.emissive) { o.material.emissive.set(MOESC.lichtWarm); o.material.emissiveIntensity = eveK * 0.9; } if (!winWorld) { winWorld = new THREE.Vector3(); o.getWorldPosition(winWorld); } } });
+  if (ABEND_DEKO && winWorld && eveK > 0.04) { winGlowSp.visible = true; winGlowSp.position.copy(winWorld); winGlowSp.material.opacity = eveK * (0.55 + 0.08 * Math.sin(t / 420)); } else winGlowSp.visible = false;
   const d = Math.floor(st.day), q = dI(d), key = JSON.stringify([pwrOf(), solarN(), SHED.x, SHED.z, SHED.w, SHED.h, SHED.d, GARD.shed.rot || 0, GARD.trees.map((x) => [x.x, x.z])]);
   if (key !== lightsKey) { lightsKey = key; buildLights(); }
   const lit = eveK > 0.05 && powOk('lights', q), gk = lit ? eveK : 0;
   lightsG.children.forEach((o) => { if (o.userData.glow) o.material.opacity = 0.9 * gk * (0.85 + 0.15 * Math.sin(t / 300 + o.position.x * 9)); else if (o.userData.col != null) o.material.color.set(gk > 0.1 ? o.userData.col : MOESC.lampeAus); });
+  const ffOn = ABEND_DEKO && eveK > 0.12 && d >= seas('mottenVon') && d <= seas('mottenBis') && WX.tmin[q] >= 6 && !wxNow.rain;
+  fireflies.forEach((sp) => {
+    if (!ffOn) { sp.visible = false; return; }
+    const u = sp.userData, tt = t / 1000 * u.sp + u.ph;
+    sp.visible = true;
+    sp.position.set(LAWN.x + (u.u - 0.5) * LAWN.w * 0.85 + Math.sin(tt * 0.7) * 0.25, u.h + Math.sin(tt * 1.1) * 0.12, LAWN.z + (u.v - 0.5) * LAWN.d * 0.85 + Math.cos(tt * 0.55) * 0.22);
+    sp.material.opacity = eveK * (0.25 + 0.65 * Math.max(0, Math.sin(tt * 2.1)));
+  });
   const nm = lit && !REDUCE ? mothsAt(q) : 0, bulbs = lightsG.children.filter((o) => o.userData.glow);
   moths.forEach((m, i) => { if (i >= nm || !bulbs.length) { m.visible = false; return; } const c = bulbs[(i * 3) % bulbs.length].position, u = t / 1000 * (2.2 + i * 0.3) + i;
     showFlat(m, c.x + Math.cos(u) * 0.12, c.y + Math.sin(u * 1.7) * 0.07, c.z + Math.sin(u) * 0.1, ltex('moth' + (Math.floor(t / 70 + i) % 2), () => mothTex(Math.floor(t / 70 + i) % 2))); });

@@ -15,6 +15,14 @@ const SCN = regF('scene'), GRD = regF('ground');
 // Himmel und Horizont aus dem Paket: der Himmel ist die Fläche hinter dem Garten; mit Hügeln und Dunst läuft ein Verlauf vom Horizont oben nach unten
 stageEl.style.setProperty('--scene', 'light-dark(' + (SCN.sky ? SCN.sky[0] : STYLE.c('himmelTag')) + ', ' + (SCN.sky ? SCN.sky[1] : STYLE.c('himmelNacht')) + ')');
 if (SCN.hill) stageEl.style.backgroundImage = 'linear-gradient(to bottom, light-dark(' + SCN.hill[0] + ', ' + SCN.hill[1] + ') 0%, ' + (SCN.haze || 'var(--scene)') + ' 14%, var(--scene) 40%)';
+const HILLS_DATA = (STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].hillsAn && Array.isArray(SCN.hills)) ? SCN.hills : null;
+let bgHills = null, bgHillPaths = [];
+if (HILLS_DATA && HILLS_DATA.length) {
+  bgHills = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  bgHills.id = 'bgHills'; bgHills.setAttribute('viewBox', '0 0 1000 300'); bgHills.setAttribute('preserveAspectRatio', 'none'); bgHills.setAttribute('aria-hidden', 'true');
+  bgHillPaths = HILLS_DATA.map((h) => { const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', h.d); p.setAttribute('fill', h.fill); bgHills.appendChild(p); return p; });
+  stageEl.insertBefore(bgHills, stageEl.firstChild);
+}
 const hemi = new THREE.HemisphereLight(SCN.hemi ? SCN.hemi[0] : STYLE.c('hemiOben'), SCN.hemi ? SCN.hemi[1] : STYLE.c('hemiUnten'), STYLE.c('hemiStaerke')); scene.add(hemi);
 const sunL = new THREE.DirectionalLight(SCN.sun || STYLE.c('sonneLicht'), STYLE.c('sonneStaerke')); scene.add(sunL); scene.add(sunL.target);
 if (LIC.schattenArt === 'karte') STYLE.karteAn(R, sunL, LIC, scene);

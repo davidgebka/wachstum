@@ -311,7 +311,7 @@ const czTempoMark = () => document.querySelectorAll('.tempo button').forEach((x)
 // Wer selbst ein Tempo wählt, hebt das Anhalten auf.
 let holdSp = null;
 const holdTime = () => { if (holdSp == null) holdSp = czSkip ? czSkip.sp0 || 0 : st.speed; czSkip = null; setSpeed(0); holdSp = holdSp || 0; };
-const holdBusy = () => czPick || treePlace || (st.brush && isCozy() && st.lvl !== 'garden') || dlg.open || tourI >= 0;
+const holdBusy = () => czPick || treePlace || (st.brush && isCozy() && st.lvl !== 'garden') || dlg.open || tourI >= 0 || (typeof eveOn !== 'undefined' && eveOn);
 const holdCheck = () => { if (holdSp == null || holdBusy()) return; const s = holdSp; holdSp = null; if (st.speed === 0 && s > 0) setSpeed(s); };
 // sichtbarer Hinweis, wenn die Zeit steht und kein Dialog der Grund ist
 let pauseOn = null;
