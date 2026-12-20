@@ -205,8 +205,8 @@ test('Zuschauen ist auch während der ersten Schritte zu sehen; Antippen beendet
   await page.waitForTimeout(300);
   await page.evaluate(() => { window.__st.wAsk = 1; });
   await expect(page.locator('#coach')).toBeVisible();
-  await expect(page.locator('#czWatch')).toBeVisible();
-  await page.click('#czWatch', { force: true });
+  await expect(page.locator('#modeSeg [data-m=watch]')).toBeVisible();
+  await page.click('#modeSeg [data-m=watch]', { force: true });
   await expect(page.locator('#toast')).toContainText('kommt im Tutorial');
   expect(await page.evaluate(() => [window.__st.tut != null, window.__st.watch])).toEqual([true, false]);
   await expect(page.locator('#coach')).toBeVisible();

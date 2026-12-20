@@ -30,8 +30,8 @@ test('Drei Stufen: Umschalter, Abbildung auf Modus und Zuschauen, Modelldaten bl
   await page.click('#modeSeg [data-m=watch]');
   expect(await page.evaluate(() => [window.__st.mode, window.__st.watch, window.__api.stufe()])).toEqual(['cozy', true, 'watch']);
   expect(await pressed()).toEqual(['watch']);
-  // der Knopf im Garten (Zuschauen an und aus) führt dieselbe Achse nach
-  await page.click('#czWatch');
+  // Rückkehr auf Gärtnern führt dieselbe Achse nach (F7: doppelter Knopf #czWatch entfernt)
+  await page.click('#modeSeg [data-m=cozy]');
   expect(await page.evaluate(() => window.__api.stufe())).toBe('cozy'); expect(await pressed()).toEqual(['cozy']);
   await page.click('#modeSeg [data-m=watch]');
   await page.click('#modeSeg [data-m=plan]');

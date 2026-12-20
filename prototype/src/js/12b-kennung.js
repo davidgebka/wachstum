@@ -14,7 +14,7 @@ const KENN = {
   baeume: { n: 'Bäume', el: ['[data-act=czTreeShop]', '[data-act=addTree]', '[data-o=tree]', '.czGo[data-a^="T:"]:not([data-a="T:hotel"])', '.czGo[data-a=cut]'], ziel: ['[data-act=czTreeShop]'] },
   planen: { n: 'Planen', el: ['[data-kenn=planen]'], ziel: ['[data-kenn=planen]'] },
   // Spätere Freischaltungen ohne eigenen Schritt: frei, sobald das Tutorial zu Ende ist
-  zuschauen: { n: 'Zuschauen', el: ['[data-kenn=zuschauen]', '#czWatch'], ziel: ['[data-kenn=zuschauen]'] },
+  zuschauen: { n: 'Zuschauen', el: ['[data-kenn=zuschauen]'], ziel: ['[data-kenn=zuschauen]'] },
   nisthilfe: { n: 'Nisthilfe', el: ['.czGo[data-a="T:hotel"]', '[data-act=tStruct][data-k=hotel]'], ziel: ['.czGo[data-a="T:hotel"]'] },
   rundgang: { n: 'Rundgang', el: ['[data-act=czRund]'], ziel: ['[data-act=czRund]'] },
   wuenschen: { n: 'Wünschen', el: ['[data-act=czWish]', '[data-act=czWishGo]'], ziel: ['[data-act=czWish]'] },

@@ -1,15 +1,26 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.18",
+  "version": "0.19",
   "datum": "2026-12-20",
   "neu": [
-    "Ein neuer Look: Der ganze Garten sieht jetzt aus wie aus Papier geschnitten, mit flachen Farben und weichem Licht.",
-    "Die Gärtnerin ist eine Papierpuppe mit neuen Bewegungen: Sie geht, kniet, gräbt, gießt und macht Pause.",
-    "Katzen, Hund und Vögel sind neu gezeichnet, ebenso Gemüse, Blumen, Bäume, Hecken und die Wiese.",
-    "Auf dem Handy läuft der Garten flüssiger.",
-    "Neu unter „Mehr“: „Darstellung“ mit Stil (Papier oder die alte Zeichnung), Farbpaletten und der Stärke des Papierschnitts. Das Aussehen der Figur änderst du jetzt auch, indem du sie antippst."
+    "Hybrid-Welt im Siebdruck-Stil: matte 3D-Bäume und -Hecken, tiefdunkle Kohlebeete, eine kühle Überdruck-Schattenfarbe und eine geschichtete Diorama-Platte ohne weiße Schnittkanten.",
+    "Neue native 2D-Gärtnerin mit echtem Seitenprofil, Frisuren, Bärten, Brillen, Hüten (auch regional), Kleidung, Mustern, Schuhen und Werkzeuggürtel – sofort sichtbar in Vorschau und Spiel.",
+    "Kräftige Pflanzen nach biologischer Logik (Keimblätter, Monokot-Speere, Knollen-Austrieb, Jungpflanzen, Stauden), flache 2D-Vogelscheuche (0,9 m), scharfe Tiere und Randbüschel entlang Beeten und Wegen als Mähsignal.",
+    "Abend- und Nachtlicht mit Mond, Sternen, Glühwürmchen, leuchtendem Schuppenfenster und regionalen Hügelsilhouetten sowie ruhiger Papier-Oberfläche und Stempel-Kompasswürfel.",
+    "Aufgeräumte Bedienung: Der Folgen-Knopf steuert nur noch die Kamera, das doppelte „Zuschauen“ ist weg (jetzt nur noch oben rechts in der Stufenwahl)."
   ],
   "frueher": [
+    {
+      "version": "0.18",
+      "datum": "2026-12-20",
+      "neu": [
+        "Ein neuer Look: Der ganze Garten sieht jetzt aus wie aus Papier geschnitten, mit flachen Farben und weichem Licht.",
+        "Die Gärtnerin ist eine Papierpuppe mit neuen Bewegungen: Sie geht, kniet, gräbt, gießt und macht Pause.",
+        "Katzen, Hund und Vögel sind neu gezeichnet, ebenso Gemüse, Blumen, Bäume, Hecken und die Wiese.",
+        "Auf dem Handy läuft der Garten flüssiger.",
+        "Neu unter „Mehr“: „Darstellung“ mit Stil (Papier oder die alte Zeichnung), Farbpaletten und der Stärke des Papierschnitts. Das Aussehen der Figur änderst du jetzt auch, indem du sie antippst."
+      ]
+    },
     {
       "version": "0.17",
       "datum": "2026-12-19",

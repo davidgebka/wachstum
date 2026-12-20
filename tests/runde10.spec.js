@@ -76,12 +76,12 @@ test('Kamera folgt der Figur; Zuschauen: sie arbeitet allein', async ({ page }) 
   await page.waitForTimeout(1500);
   let l = await life(page); expect(Math.hypot(l.cam[0] - l.fig[0], l.cam[1] - l.fig[1])).toBeLessThan(0.6);
   const w0 = await page.evaluate(() => Object.keys(window.__st.done).length + window.__st.pick.length);
-  await page.click('#czWatch');
-  await expect(page.locator('#czWatch')).toHaveAttribute('aria-pressed', 'true');
+  await page.click('#modeSeg [data-m=watch]');
+  await expect(page.locator('#modeSeg [data-m=watch]')).toHaveAttribute('aria-pressed', 'true');
   const did = await until(page, (w0) => Object.keys(window.__st.done).length + window.__st.pick.length > w0, 30000, w0);
   expect(did).toBeTruthy();
   expect(await page.evaluate(() => window.__st.speed)).toBeGreaterThan(0);
-  await page.click('#czWatch');
+  await page.click('#modeSeg [data-m=cozy]');
   l = await life(page); expect(l.watch).toBe(false);
   expect(errors).toEqual([]);
 });

@@ -63,8 +63,8 @@ const thinkTick = (t) => {
   if (meadowAvg() > MOWH) c.push(['tall', 2.5]);
   lastThought = sayV('th_' + wpick(c)); say(lastThought, 4200);
 };
-// Kamera folgt der Figur (Knopf oben rechts; im Zuschau-Modus immer)
-const following = () => isCozy() && !eveOn && (st.follow || st.watch);
+// Kamera folgt der Figur nur, wenn der Folgen-Knopf aktiv ist (F1)
+const following = () => isCozy() && !eveOn && !!st.follow;
 const followTick = (t, dt) => {
   if (!following() || st.lvl !== 'garden' || anim || ptrs.size || drag || paintS || tourI >= 0) return;
   const k = Math.min(1, dt * 2.2), dx = FIG.x - st.tx, dz = FIG.z - st.tz; if (Math.abs(dx) + Math.abs(dz) < 0.004) return;
@@ -84,16 +84,15 @@ const watchTick = (t) => {
   if (st.speed === 0) setSpeed(0.05);
 };
 const navBtns = () => {
-  const f = $('#czFollow'), w = $('#czWatch'), s = $('#czSnd'); if (!f) return;
-  f.setAttribute('aria-pressed', !!st.follow || !!st.watch); w.setAttribute('aria-pressed', !!st.watch); s.setAttribute('aria-pressed', !!(st.music || st.sound));
+  const f = $('#czFollow'), s = $('#czSnd'); if (!f) return;
+  f.setAttribute('aria-pressed', !!st.follow); s.setAttribute('aria-pressed', !!(st.music || st.sound));
   $('#sndMusic').checked = !!st.music; $('#sndAmb').checked = !!st.sound; $('#volM').value = st.vol.m; $('#volS').value = st.vol.s;
 };
-$('#czFollow').onclick = () => { if (st.watch) st.watch = st.follow = false; else { st.follow = !st.follow; if (st.follow) followZoom(); } navBtns(); save(); };
+$('#czFollow').onclick = () => { st.follow = !st.follow; if (st.follow) followZoom(); navBtns(); save(); };
 const watchSet = (on) => {
-  st.watch = on; navBtns(); updModeSeg(); save();
-  if (st.watch) { if (st.lvl !== 'garden') goGarden(); followZoom(); if (st.speed === 0) setSpeed(0.05); say(sayV('th_watch'), 2600); watchT = performance.now() + 2600; toast('Zuschauen: ' + chrNow().name + ' kümmert sich allein um den Garten. Tipp nochmal auf den Knopf, um selbst weiterzumachen.'); }
+  st.watch = on; if (on) st.follow = true; navBtns(); updModeSeg(); save();
+  if (st.watch) { if (st.lvl !== 'garden') goGarden(); followZoom(); if (st.speed === 0) setSpeed(0.05); say(sayV('th_watch'), 2600); watchT = performance.now() + 2600; toast('Zuschauen: ' + chrNow().name + ' kümmert sich allein um den Garten. Oben rechts auf „Gärtnern“ oder „Planen“ tippen, um selbst weiterzumachen.'); }
 };
-$('#czWatch').onclick = () => watchSet(!st.watch);
 $('#czSnd').onclick = (e) => { e.stopPropagation(); const p = $('#czSndPop'), open = p.hidden; p.hidden = !open; $('#czSnd').setAttribute('aria-expanded', open); navBtns(); };
 $('#sndMusic').onchange = (e) => { setMusic(e.target.checked); navBtns(); };
 $('#sndAmb').onchange = (e) => { setAmb(e.target.checked); navBtns(); };

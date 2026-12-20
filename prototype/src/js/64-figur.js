@@ -413,7 +413,7 @@ const figDo = (target, pose, line, fx, what) => {
 // Kamera zeigt die Arbeit: im ganzen Garten sanft zur Figur zoomen, danach wieder zurück (nicht beim Vorspulen, nicht während man selbst die Kamera bewegt)
 let camBack = null, camBackT = 0;
 const camFollow = () => {
-  if (REDUCE || st.lvl !== 'garden' || st.speed >= 1 || ptrs.size || paintS || drag || following()) return;
+  if (!following() || REDUCE || st.lvl !== 'garden' || st.speed >= 1 || ptrs.size || paintS || drag) return;
   const z = fitGarden() * 1.8; if (curPPM() >= z * 0.95) return;
   if (!camBack) camBack = { ppm: curPPM(), tx: st.tx, ty: st.ty, tz: st.tz };
   animTo({ tx: FIG.x, ty: 0.15, tz: FIG.z, ppm: z }, 650); camBackT = 0;

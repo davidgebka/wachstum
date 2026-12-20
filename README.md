@@ -10,9 +10,11 @@ Ein gemütliches Garten-Idle-Spiel mit wissenschaftlicher Grundlage – und zugl
 - **Zwei Modi: Planung und Cozy, eine Simulation:** [docs/06-zwei-modi.md](docs/06-zwei-modi.md)
 - **Obstbäume: Schnitt, Veredeln, Bestäubung, Schorf, Alternanz:** [docs/07-obstbaeume.md](docs/07-obstbaeume.md)
 - **Tiere, Ökosystem und Regionen:** [docs/08-oekosystem-und-regionen.md](docs/08-oekosystem-und-regionen.md)
-- **Roadmap (was als Nächstes kommt):** [docs/09-roadmap.md](docs/09-roadmap.md)
+- **Roadmap (was als Nächstes kommt):** [docs/11-roadmap.md](docs/11-roadmap.md) (älterer Stand: [docs/09-roadmap.md](docs/09-roadmap.md))
+- **Interface-Review:** [docs/12-interface-review.md](docs/12-interface-review.md)
+- **App-Review & Verbesserungen:** [docs/13-app-review-und-verbesserungen.md](docs/13-app-review-und-verbesserungen.md)
 - **Tests (Playwright):** [tests/](tests/)
 - **Design-Feedback:** [docs/03-design-feedback.md](docs/03-design-feedback.md)
 - **Design-Richtungen (10 Entwürfe):** Canvas „Wachstum – 10 Design-Richtungen“ in Claude: https://claude.ai/artifact/GwzcrRxVF5F8yRS7cF43S5
 
-Status: Konzeptphase, klickbarer Prototyp mit Planungsfunktionen und Cozy-Modus mit Ernten, Vorspulen und eigenem Gießen (Runde 7); leichter Einstieg mit Erste-Schritte-Anleitung, Werkzeugen im Garten, Rezepten und Kapitel-Zielen (Runde 8); Obst im Korb, Reihensäen, Rundgang, Erntezeit, schöne Momente und Wunschgemüse (Runde 9); Sprüche mit Varianten, Gesten, Regenschirm und Jacke, wachsende Wiese mit Mähen und Trampelpfaden, Kamera folgt, Zuschauen, Musik und Geräusche (Runde 10). Aktuelle Version: 0.16 (Info-Knopf im Spiel mit allen Neuerungen und dem Plan; Inhalt in `prototype/src/info.json`).
+Status: **Version 0.19** (Etappe 3b abgeschlossen, 20.12.2026) — Hybrid aus 3D-Siebdruck-Welt (Überdruck-Schattenfarbe, matte Low-Poly-Bäume/-Hecken, Kohlebeete, regionale Hügelsilhouetten, Abend-/Nacht-/Wetterlicht) und nativen, kantenlosen 2D-Figuren (offener Garderoben-Katalog `PUP_KAT`, Profilansicht, kräftige Pflanzen mit biologischen Jugendstadien, flache 2D-Vogelscheuche, scharfe Kleintiere, Randbüschel als Mähsignal) sowie angeglichener Papier-Oberfläche und Stempel-Kompasswürfel. Drei Spielstufen (Zuschauen, Gärtnern, Planen), Tutorial, regionale Pakete (Süddeutschland, Ligurien, Japan als Datenbasis). Details und Neuerungen im Info-Knopf (`prototype/src/info.json`).
