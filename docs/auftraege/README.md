@@ -189,7 +189,15 @@ Bekannte Punkte zum Start: Tutorialbox verdeckt auf dem Handy die Knöpfe oben r
 - **Bildkosten (Pixel 7, swiftshader, 120 Bilder, Gärtnerin im Cozy-Modus):** Sprite 85 bis 90 ms, Puppe 90 bis 95 ms je Bild (396 gegen 438 Aufrufe, 27 700 gegen 40 200 Dreiecke); die Schattenkarte wird nur bei Bewegung neu gezeichnet. Auf echter GPU kaum messbar.
 - **Bilder:** `docs/stil/c3-3-posen.jpg` (jede Pose in fünf Ansichten, Kleidung), `docs/stil/c3-3-vorher-nachher.jpg` (papier C3-2 gegen jetzt, Cozy-Modus mit `BV_COZY=1 node stil/bildvergleich.js aufnehmen --stil papier`).
 - **Prüfung:** klassisch `vergleichen` 26 Szenen 0 Pixel (bekannte 2 Pixel bei `sued-regen`, maskierte Fläche bei `sued-garten-winter`); `vergleich-sued.json` unverändert; Specs cozy, etappe1/2/2b, garten, mobil (104) und regionen, runde9 bis 16, spass, tiere, treffer (100) grün mit `--workers=2`.
-- **Offen:** Besucher und Nachbarn als Sprites; Frisur, Oberteil- und Hosenfarbe der Figurenwahl nicht abgebildet (nur Haut und Haar); Hocke von vorn und hinten sowie Sitzen schwach; Schirm, Mäher, Leiter, Vlies, Kasten, Schlauch bleiben Sprites; Kranz und Handschuhe fehlen; winken und überrascht löst das Spiel noch nicht aus.
+- **Offen:** Besucher und Nachbarn als Sprites; Frisur, Oberteil- und Hosenfarbe der Figurenwahl nicht abgebildet (nur Haut und Haar); Hocke, Sitzen, Strecken und Spatenstiel seit C3-3b ausgebessert (Reste dort); Schirm, Mäher, Leiter, Vlies, Kasten, Schlauch bleiben Sprites; Kranz und Handschuhe fehlen; winken und überrascht löst das Spiel noch nicht aus.
+
+### C3-3b Posen ausgebessert (erledigt)
+- **Hocke, jäten, säen (`64b-puppe.js`):** von vorn und hinten (`beine` bei `hocke`) Hüfte ±0,9 und Knie ∓1,0 statt ±0,55 (Knie nach außen, Schienbeine fast senkrecht, Füße am Boden); `ans` je Ansicht f/b setzt Taille und Hals auf fast 0 (Beugen in der Bildebene kippte den Rumpf seitlich) und hängt die Arme locker zwischen die Knie; qb mit flacherer Vorneigung (Taille −0,3, Hals 0), damit der Hut nicht zum Boden kippt.
+- **Sitzen:** Beckenhöhe `dy` 270 -> 248 (Gesäß auf dem Boden, Beine lagen darunter); von vorn und hinten Schneidersitz (Hüfte ±1,1, Knie ∓2,3, `dy` 232) statt Beine im Boden; Arme in qb/b angelegt statt abstehend.
+- **Arme:** stretch (Schulter 2,5, Ellbogen 0,5 statt gestreckter 2,8) und climb (Schulter 2,45 und 2,1, Ellbogen 0,4) im Bogen; ernte: rechter Arm stärker gebeugt (Ellbogen −0,9 bis −1,0).
+- **Spatenstiel von hinten:** `STIEL` verschiebt Spaten und Gabel in qb und b (Blatt-Pixel, 190 / −70), so sitzt der Griff in der Hand und das Blatt steht am Boden; der Rechen blieb unverändert (saß schon an der Hand).
+- **Bilder:** `docs/stil/c3-3-posen.jpg` neu, `docs/stil/c3-3b-vorher-nachher.jpg` (je Pose alt aus 3caea5f oben, neu darunter).
+- **Reste:** Sitzen von vorn und hinten bleibt eine Näherung (Beine lassen sich nur in der Bildebene drehen, kein Verkürzen); die Hocke in q und qb ist nur mäßig tief; ernte zeigt den Korb weiter nur am Arm hängend ohne eigene Schlaufe; Spatenblatt in b steht knapp über dem Boden.
 
 ## Etappe 10 ff.: Später
 Kenia (Einordnung offen), dann Kerala, Costa Rica, Brasilien, Kanada. Keine Aufträge vor Etappe 9.
