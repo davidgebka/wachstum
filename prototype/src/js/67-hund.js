@@ -58,8 +58,8 @@ const drawDog = (g, o, pose, f) => {
 const DOGPOSES = [['walk', 4], ['pee', 1], ['sit', 2], ['bark', 1], ['lie', 2], ['belly', 1], ['dig', 2]];
 const DOG = { m: mkFlat(0.42, 0.315), x: 0, z: 0, st: 'idle', path: [], walk: 0, t0: 0, next: 0, key: '', tex: {}, day: -1, done: {}, chaseT: 0, barkT: 0 };
 const dogTexFor = (pose) => {
-  const o = GARD.dog, key = o.fur + o.ears + o.tail; if (DOG.key !== key) { DOG.key = key; DOG.tex = {}; }
-  if (!DOG.tex[pose]) { const p = pose.replace(/\d+$/, ''), f = +(pose.match(/\d+$/) || [0])[0]; DOG.tex[pose] = hiTex(128, 96, (g) => drawDog(g, o, p, f)); }
+  const o = DOG.test && DOG.test.fur ? Object.assign({}, GARD.dog, { fur: DOG.test.fur }) : GARD.dog, key = o.fur + o.ears + o.tail; if (DOG.key !== key) { DOG.key = key; DOG.tex = {}; }
+  if (!DOG.tex[pose]) { const p = pose.replace(/\d+$/, ''), f = +(pose.match(/\d+$/) || [0])[0]; DOG.tex[pose] = (HUND.an && HUND.tex(pose, o)) || hiTex(128, 96, (g) => drawDog(g, o, p, f)); }
   return DOG.tex[pose];
 };
 const dogGo = (x, z) => { buildGrid(); let a = gIdx(DOG.x, DOG.z); if (a < 0 || !GRID.free[a]) a = nearestFree(DOG.x, DOG.z); const b = nearestFree(x, z), p = astar(a, b); DOG.path = p ? p.slice(1) : []; return !!p; };
@@ -98,7 +98,8 @@ const dogPlanDay = (d) => {
 const animDog = (t, dt) => {
   const on = dogOn() && isCozy() && !st.roots && !!SIM;
   if (!on) { DOG.m.visible = false; return; }
-  const s = DOGSZ[GARD.dog.size] || 1; DOG.m.userData.w = 0.42 * s; DOG.m.userData.h = 0.315 * s;
+  const s = DOGSZ[GARD.dog.size] || 1; if (DOG.test) { DOG.m.userData.w = (HUND.an ? HUND.W : 0.42) * s; DOG.m.userData.h = DOG.m.userData.w * (HUND.an ? HUND.ASP : 0.75); showFlat(DOG.m, DOG.test.x, 0.004, DOG.test.z, dogTexFor(DOG.test.pose)); return; } // Prüfhaken __api.hund
+  DOG.m.userData.w = (HUND.an ? HUND.W : 0.42) * s; DOG.m.userData.h = DOG.m.userData.w * (HUND.an ? HUND.ASP : 0.75);
   const d = Math.floor(st.day), fast = st.speed >= 0.9 || !!czSkip;
   if (!DOG.m.visible || DOG.day < 0) { const q = nearestFree(LAWN.x + 0.6, LAWN.z + LAWN.d * 0.3); [DOG.x, DOG.z] = q >= 0 ? gPos(q) : [LAWN.x, LAWN.z]; DOG.st = 'idle'; }
   if (DOG.day !== d) dogPlanDay(d);
@@ -109,12 +110,12 @@ const animDog = (t, dt) => {
     if (DOG.st !== 'chase') { DOG.st = 'chase'; dogGo(CAT.x, CAT.z); DOG.t0 = t; }
     if (Math.hypot(CAT.x - DOG.x, CAT.z - DOG.z) < 0.9 || t - DOG.t0 > 9000) { catAway(true); DOG.st = 'bark'; DOG.t0 = t; DOG.chaseT = t + 20000; popAt(DOG.x, 0.45 * s, DOG.z, '<b class="wuff">Wuff!</b>'); }
   }
-  if (DOG.st === 'chase') { if (t - DOG.t0 > 600 && !DOG.path.length) dogGo(CAT.x, CAT.z); dogStep(dt, 1.3); pose = 'walk' + (Math.floor(DOG.walk / 0.07) % 4); }
+  if (DOG.st === 'chase') { if (t - DOG.t0 > 600 && !DOG.path.length) dogGo(CAT.x, CAT.z); dogStep(dt, 1.3); pose = (HUND.an ? 'run' : 'walk') + (Math.floor(DOG.walk / 0.07) % 4); }
   else if (DOG.st === 'go') { if (!dogStep(dt, 0.75)) { const a = DOG.act; DOG.st = a || 'sit'; DOG.t0 = t; DOG.act = null; } pose = 'walk' + (Math.floor(DOG.walk / 0.07) % 4); }
   else if (DOG.st === 'dig') { pose = 'dig' + (Math.floor((t - DOG.t0) / 200) % 2); if (t - DOG.t0 > 3500) { DOG.st = 'sit'; DOG.t0 = t; } }
   else if (DOG.st === 'pee') { pose = 'pee0'; if (t - DOG.t0 > 1800) { DOG.st = 'sit'; DOG.t0 = t; } }
   else if (DOG.st === 'beg') { // Pause der Figur: setzt sich daneben und bettelt (Bild)
-    pose = (t - DOG.t0) % 2600 < 500 ? 'bark0' : (t % 3800) < 160 ? 'sit1' : 'sit0'; if ((t - DOG.t0) % 2600 < 30 && !DOG.begP) { DOG.begP = 1; popAt(DOG.x, 0.45 * s, DOG.z, '<b class="wuff">Wuff!</b>'); } else if ((t - DOG.t0) % 2600 > 60) DOG.begP = 0;
+    pose = (t - DOG.t0) % 2600 < 500 ? 'bark0' : HUND.an ? 'beg0' : (t % 3800) < 160 ? 'sit1' : 'sit0'; if ((t - DOG.t0) % 2600 < 30 && !DOG.begP) { DOG.begP = 1; popAt(DOG.x, 0.45 * s, DOG.z, '<b class="wuff">Wuff!</b>'); } else if ((t - DOG.t0) % 2600 > 60) DOG.begP = 0;
     if (!RAST.on) { DOG.st = 'sit'; DOG.t0 = t; DOG.next = t + 2500; }
   }
   else if (DOG.st === 'bark') { pose = (t - DOG.t0) % 500 < 250 ? 'bark0' : 'sit0'; if (t - DOG.t0 > 1500) { DOG.st = 'sit'; DOG.t0 = t; } }
@@ -136,4 +137,4 @@ const petDog = () => {
   DOG.path = []; DOG.st = 'pet'; DOG.t0 = performance.now(); DOG.heartT = 0;
 };
 const callDog = () => { dogGo(FIG.x + 0.4, FIG.z + 0.2); DOG.st = 'go'; DOG.act = 'sit'; popAt(DOG.x, 0.4, DOG.z, '<b class="wuff">Wuff!</b>'); };
-PETSP.hund.draw = (g, p) => drawDog(g, p, 'sit', 0);
+PETSP.hund.draw = (g, p) => { if (!(HUND.an && HUND.vorschau(g, p))) drawDog(g, p, 'sit', 0); };

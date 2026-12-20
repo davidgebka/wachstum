@@ -52,6 +52,9 @@ window.__api = {
   // 0 vorn, 45 q, 90 Seite, 135 qb, 180 hinten, negativ gespiegelt), x, z, prop, kleid (Liste von Stücken), ch (Figurenwahl), ex (Ausdruck), speed, phase }. Keine Wirkung im Spiel ohne Aufruf.
   puppe: (o) => { if (!PUPPE.an) return null; PUPPE.test = o || null; if (o) { if (o.x != null) { FIG.x = o.x; FIG.z = o.z; FIG.path = []; } PUPPE.S.p0 = ''; } return { posen: Object.keys(PUPPE.POSEN), aktionen: PUPPE.AKTION, info: PUPPE.info() }; },
   puppeScreen: () => proj(chr.position.x, 0.3 / Math.max(0.5, Math.cos(st.el * Math.PI / 180)), chr.position.z),
+  tier: (o) => { if (!KT.an) return null; if (!o) { KT.demoWeg(); return true; } if (o.liste) KT.demo(o.liste); return { arten: Object.fromEntries(Object.keys(KT.SPEC).map((k) => [k, KT.GROESSE[k]])), hund: Object.keys(HUND.POSE2BILD), felle: Object.keys(HAUSC.hundFell) }; },
+  tierInfo: () => (KT.an ? { sichtbar: KT.info(), hund: HUND.an } : null),
+  hund: (o) => { DOG.test = o || null; DOG.key = ''; return !!DOG.test; },
   puppeInfo: () => (PUPPE.an ? { posen: Object.keys(PUPPE.POSEN), kleid: Object.keys(PUPPE.KLEID), dreiecke: PUPPE.dreiecke, farben: ['S', 'Sd', 'B', 'R', 'Y', 'G'].map((r) => r + ' ' + PUPPE.farbe(r)).join(' '), info: PUPPE.info() } : null),
   // Schattenkarte und Tafeln (C3-2): wie oft die Karte neu gezeichnet wurde, wie viele Tafeln und Schattenwerfer es gibt; messe(n) = mittlere ms je Bild über n echte Bilder
   stilInfo: () => ({ stil: STYLE.akt, karteZeichnungen: STYLE.zahl || 0, bretter: STYLE.karte ? STYLE.karte.bretter.length : 0, werfer: STYLE.karte ? STYLE.karte.bretter.filter((e) => e.p.visible).length : 0 }),

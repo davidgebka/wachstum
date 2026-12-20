@@ -3,6 +3,7 @@
 // nennen nur Rollen (@Rolle, siehe 00-stil.js). Andere Paletten können einzelne Rollen überschreiben (STYLE.palette.ueber). Gewählt über ?stil=papier.
 STYLE.stile.papier = {
   palette: 'papier',
+  tierAn: true, // Tiere in Papierschnitt: Kleintiere und Hund (65b-tiere-papier.js, Daten 00k-tier-daten.js, C3-4)
   puppeAn: true, // die Gärtnerin ist die Vektorpuppe (64b-puppe.js, Daten 00j-puppe-daten.js, C3-3)
   // Pakete der Region geben Boden und Szene vor und gewinnen sonst vor dem Stil; „paket“ setzt sich ausnahmsweise über sie (regF in 15-region.js).
   // Erde: zwei fast gleiche Töne im Schachbrett (wie im Paket); Rasen je Jahreszeit

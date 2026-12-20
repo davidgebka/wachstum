@@ -77,6 +77,9 @@
  "nichtNaechste": "^(Rasen|Himmel|Nacht|Weg|Erde|Bluete|Frucht|Dach$|DachZiegel|Wand$|Haut|Wasser|HolzD$|Weiss$)",
  "stufenRollen": ["R", "G", "Y", "B", "K", "C", "P", "Bu", "Or", "Li", "Grau", "Teal", "Oliv", "Wein", "Holz", "Stein", "Metall", "Laub"],
  "regeln": [
+  ["haustiere\\.hundFell\\.braun\\.0", "@B"],
+  ["haustiere\\.hundFell\\.braun\\.1", "@B.d"],
+  ["haustiere\\.hundFell\\.braun\\.2", "@Bh"],
   ["pflanzen\\.pal\\.shoot", "@LaubL"],
   ["pflanzen\\.pal\\.leaf4", "@Teal"],
   ["pflanzen\\.pal\\.leaf3", "@Laub"],

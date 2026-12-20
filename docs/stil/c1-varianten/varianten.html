@@ -923,7 +923,31 @@ const KLEIN = (() => {
       muster: [{ auf: 'v', art: 'punkte', pos: [[0.55, 0.1]], gr: 0.05, r: 'Y' }, { auf: 'h', art: 'punkte', pos: [[0.5, 0.0]], gr: 0.04, r: 'Y' }],
       fluegel: [{ n: 'h', x: 0.2, y: 0.38, q: 0.06, l: 0.58, w: 0.44, a: 0.7, b: 0.8, winkel: [118, 85, 140], winkelT: [14, 45, 85], r: 'Yl', rf: 'Y', z: 0.5, fern: -6 },
         { n: 'v', x: 0.24, y: 0.38, q: 0.06, l: 0.72, w: 0.52, a: 0.8, b: 1.0, winkel: [100, 62, 125], winkelT: [22, 60, 100], r: 'Yl', rf: 'Y', z: 2, fern: -6 }],
-      fuehler: { n: 2, x: 0.46, y: 0.4, q: 0.05, l: 0.35, w: 0.022, winkel: [55, 38], winkelT: [30, -30], ball: 0.03, r: 'K' } }
+      fuehler: { n: 2, x: 0.46, y: 0.4, q: 0.05, l: 0.35, w: 0.022, winkel: [55, 38], winkelT: [30, -30], ball: 0.03, r: 'K' } },
+    // C3-4: weitere Arten, die das Spiel zeigt (Tagpfauenauge, Kohlweißling, Hummel, Regenwurm)
+    pfau: { name: 'Tagpfauenauge', cm: 3, stride: 0.5, punkt: 'Rd', einfach: { r: 'K', fluegel: 1 }, flimmer: 1,
+      seg: [{ n: 'kopf', x: 0.4, y: 0.34, l: 0.13, h: 0.13, b: 0.13, r: 'K', z: 1 }, { n: 'brust', x: 0.22, y: 0.34, l: 0.3, h: 0.15, b: 0.13, r: 'K', z: 1 }, { n: 'hinterleib', x: -0.2, y: 0.33, l: 0.62, h: 0.1, b: 0.1, e: 2.2, r: 'K', z: 1 }],
+      muster: [{ auf: 'v', art: 'punkte', pos: [[0.72, 0.12]], gr: 0.075, r: 'Y' }, { auf: 'v', art: 'punkte', pos: [[0.72, 0.12]], gr: 0.05, r: 'Bu' }, { auf: 'v', art: 'punkte', pos: [[0.72, 0.12]], gr: 0.022, r: 'K' }, { auf: 'h', art: 'punkte', pos: [[0.6, 0.0]], gr: 0.05, r: 'Bu' }],
+      fluegel: [{ n: 'h', x: 0.2, y: 0.38, q: 0.06, l: 0.58, w: 0.44, a: 0.7, b: 0.8, winkel: [118, 85, 140], winkelT: [14, 45, 85], r: 'Rd', rf: 'R', z: 0.5, fern: -6 },
+        { n: 'v', x: 0.24, y: 0.38, q: 0.06, l: 0.72, w: 0.52, a: 0.8, b: 1.0, winkel: [100, 62, 125], winkelT: [22, 60, 100], r: 'R', rf: 'Rd', z: 2, fern: -6 }],
+      fuehler: { n: 2, x: 0.46, y: 0.4, q: 0.05, l: 0.35, w: 0.022, winkel: [55, 38], winkelT: [30, -30], ball: 0.03, r: 'K' } },
+    kohl: { name: 'Kohlweißling', cm: 2.5, stride: 0.5, punkt: 'Cl', einfach: { r: 'K', fluegel: 1 }, flimmer: 1,
+      seg: [{ n: 'kopf', x: 0.4, y: 0.34, l: 0.13, h: 0.13, b: 0.13, r: 'K', z: 1 }, { n: 'brust', x: 0.22, y: 0.34, l: 0.3, h: 0.15, b: 0.13, r: 'K', z: 1 }, { n: 'hinterleib', x: -0.2, y: 0.33, l: 0.62, h: 0.1, b: 0.1, e: 2.2, r: 'K', z: 1 }],
+      muster: [{ auf: 'v', art: 'punkte', pos: [[0.62, 0.14]], gr: 0.05, r: 'K' }, { auf: 'v', art: 'punkte', pos: [[0.3, 0.0]], gr: 0.028, r: 'K' }],
+      fluegel: [{ n: 'h', x: 0.2, y: 0.38, q: 0.06, l: 0.58, w: 0.44, a: 0.7, b: 0.8, winkel: [118, 85, 140], winkelT: [14, 45, 85], r: 'Cl', rf: 'C', z: 0.5, fern: -6 },
+        { n: 'v', x: 0.24, y: 0.38, q: 0.06, l: 0.72, w: 0.52, a: 0.8, b: 1.0, winkel: [100, 62, 125], winkelT: [22, 60, 100], r: 'Cl', rf: 'C', z: 2, fern: -6 }],
+      fuehler: { n: 2, x: 0.46, y: 0.4, q: 0.05, l: 0.35, w: 0.022, winkel: [55, 38], winkelT: [30, -30], ball: 0.03, r: 'K' } },
+    hummel: { name: 'Hummel', cm: 2.2, stride: 0.5, punkt: 'Y', einfach: { r: 'Y', akzent: 'K', fluegel: 1 }, flimmer: 1,
+      seg: [{ n: 'kopf', x: 0.41, y: 0.3, l: 0.2, h: 0.26, b: 0.26, r: 'K', z: 0 }, { n: 'brust', x: 0.2, y: 0.32, l: 0.34, h: 0.4, b: 0.4, r: 'Y', z: 1 },
+        { n: 'hinterleib', x: -0.2, y: 0.3, l: 0.62, h: 0.42, b: 0.42, e: 2.2, r: 'Y', z: 0 }],
+      muster: [{ auf: 'hinterleib', art: 'streifen', n: 2, breite: 0.2, von: -0.15, bis: 0.3, r: 'K' }, { auf: 'hinterleib', art: 'streifen', n: 1, breite: 0.2, von: -0.8, bis: -0.8, r: 'C' }],
+      fluegel: [{ n: 'v', x: 0.22, y: 0.5, q: 0.14, l: 0.58, w: 0.22, a: 0.55, b: 0.6, winkel: [168, 115, 205], winkelT: [12, 55, 95], r: 'Cl', rf: 'C', z: 3, fern: 12 },
+        { n: 'h', x: 0.16, y: 0.48, q: 0.14, l: 0.42, w: 0.16, a: 0.55, b: 0.6, winkel: [175, 125, 215], winkelT: [8, 40, 80], r: 'Cl', rf: 'C', z: 2.5, fern: 12 }],
+      beine: { n: 3, x: [0.3, 0.18, 0.06], y: 0.18, q: 0.15, l1: 0.12, l2: 0.12, w: 0.035, r: 'K', rf: 'Kd' },
+      fuehler: { n: 2, x: 0.5, y: 0.37, q: 0.07, l: 0.2, w: 0.03, winkel: [55, 35], winkelT: [40, -40], ball: 0, r: 'K' } },
+    wurm: { name: 'Regenwurm', cm: 9, stride: 0.5, punkt: 'Pd', einfach: { r: 'Pd', akzent: 'P' },
+      seg: [{ n: 'leib', x: 0, y: 0.1, l: 1, h: 0.2, b: 0.2, e: 2.6, r: 'Pd', z: 0 }, { n: 'gurt', x: 0.18, y: 0.1, l: 0.16, h: 0.24, b: 0.24, e: 2.4, r: 'P', z: 1 }, { n: 'kopf', x: 0.47, y: 0.1, l: 0.1, h: 0.13, b: 0.13, r: 'Pd', z: 0 }],
+      dehn: { segs: ['leib', 'gurt'], rear: -0.5, vorn: ['kopf'], mitte: [] } }
   };
   // ---- Formen
   const sup = (a, b, e, halb, n = 40) => { const o = [], t1 = halb ? Math.PI : TAU; for (let k = 0; k <= n; k++) { const t = t1 * k / n, c = Math.cos(t), s = Math.sin(t); o.push([a * Math.sign(c) * Math.abs(c) ** (2 / e), b * Math.sign(s) * Math.abs(s) ** (2 / e)]); } return o; };
@@ -1017,6 +1041,9 @@ const KLEIN = (() => {
       { d: 2, a: [-2.45, 0.7, 2.3], b: F1, h: hd([-2.45, 0.7, 2.3], F1), f: (u, k, t) => ({ ofen: 1 - es(u) * 0.5, s: 0.5 + 0.5 * Math.sin(t * 10) }) },
       { d: 4, a: F1, h: hd([-2.45, 0.7, 2.3], F1), f: (u, k, t) => ({ ofen: 0, wiggle: 1 }) }, { d: 3, a: F1, b: [-2.45, 0.7, 2.3], h: hd(F1, [-2.45, 0.7, 2.3]), f: (u, k, t) => ({ ofen: es(u), s: 0.5 + 0.5 * Math.sin(t * 12) }) }] }
   };
+  // C3-4: die neuen Arten laufen die Wege der verwandten, leicht versetzt
+  const vers = (A, dx, dz) => ({ len: A.len, ph: A.ph.map((p) => Object.assign({}, p, p.a ? { a: [p.a[0] + dx, p.a[1], p.a[2] + dz] } : {}, p.b ? { b: [p.b[0] + dx, p.b[1], p.b[2] + dz] } : {}, p.fp ? { fp: (u) => { const q = p.fp(u); return [q[0] + dx, q[1], q[2] + dz]; } } : {})) });
+  ABL.pfau = vers(ABL.zitronenfalter, 0.5, -0.4); ABL.kohl = vers(ABL.zitronenfalter, -0.5, 0.5); ABL.hummel = vers(ABL.biene, 0.4, 0.6); ABL.wurm = vers(ABL.schnecke, 0.5, 0.6);
   // Zustand zur Zeit t (Sekunden): Position, Blickrichtung h (Winkel in der Bodenebene) und Verformungswerte
   const sched = (name, t) => { const A = ABL[name], sp = SPEC[name], W = sp.cm / 100 / ME * UEB, PH = A.ph; t = ((t % A.len) + A.len) % A.len; let i = 0, t0 = 0; while (i < PH.length - 1 && t > t0 + PH[i].d) t0 += PH[i++].d;
     const p = PH[i], pr = PH[(i + PH.length - 1) % PH.length], k = t - t0, u = Math.min(1, k / p.d), b = p.b || p.a; let pos = p.fp ? p.fp(u) : p.a.map((v, j) => v + (b[j] - v) * (p.walk ? u : es(u))), h = p.h;

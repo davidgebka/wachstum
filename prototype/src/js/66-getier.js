@@ -516,7 +516,7 @@ const animInsects = (t, d, dd) => {
     const f0 = spots[(k * 3 + i * 7) % spots.length], f1 = spots[((k + 1) * 3 + i * 7) % spots.length], sit = u < 0.35, e = sit ? 0 : SS(0.35, 1, u);
     const y0 = f0.b.h + Math.max(0.1, heightOf(f0.look) * 0.9), y1 = f1.b.h + Math.max(0.1, heightOf(f1.look) * 0.9);
     const x = f0.x + (f1.x - f0.x) * e + (sit ? 0 : Math.sin(t * 0.004 + i) * 0.12), z = f0.z + (f1.z - f0.z) * e + (sit ? 0 : Math.cos(t * 0.003 + i) * 0.1);
-    faceTo(m, f1.x - f0.x, f1.z - f0.z); m.userData.kind = kind;
+    faceTo(m, f1.x - f0.x, f1.z - f0.z); m.userData.kind = kind; m.userData.sit = sit;
     const wing = sit ? (Math.floor(t / 900 + i) % 3 === 0 ? 1 : 0) : Math.floor(t / 120 + i) % 2;
     showFlat(m, x, (sit ? y0 : y0 + (y1 - y0) * e + Math.sin(e * Math.PI) * 0.5 + Math.abs(Math.sin(t * 0.009 + i)) * 0.08) - 0.02, z, bflyT[kind + wing]);
   });
@@ -580,7 +580,7 @@ const animFauna = (t, dt) => {
   // Katzenhaufen: der von heute erst, wenn die Katze fertig gescharrt hat
   poopM.forEach((m) => { const e = m.userData.e; if (!e) return; const c = m.userData.cell; if (e.d === d && CAT.dug !== d && CAT.day === d && CAT.m.visible) { m.visible = false; return; } showFlat(m, m.userData.x, c.b.h + 0.002, m.userData.z); });
   if (hog.visible) { const ball = t < hogBall; if ((hog.material.map === ballT) !== ball) { hog.material.map = ball ? ballT : hogTex; hog.material.needsUpdate = true; if (ball) hog.scale.y = 0.21; } }
-  updTip(t);
+  updTip(t); ktStep(t);
 };
 
 // ---------- Antippen ----------
