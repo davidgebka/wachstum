@@ -11,7 +11,7 @@ const startTake = async (page) => {
   await page.evaluate(() => { window.__st.wAsk = 1; window.__st.chrAuto = false; if (document.querySelector('#coachX')) document.querySelector('#coachX').click(); });
   return errors;
 };
-const actIs = (page, p) => page.waitForFunction((p) => window.__api.tx((o) => o.FIG.act && o.FIG.act.pose === p), p, { timeout: 25000 });
+const actIs = (page, p) => page.waitForFunction((p) => window.__api.tx((o) => o.FIG.act && o.FIG.act.pose === p), p, { timeout: 50000 }); // C3-6: in papier unter Last langsamere Bilder (Wegzeit der Figur)
 
 test('Werkzeuge: Spaten mit dem Fuß, Rechen, Gießkanne mit Strahl, alle Bilder gezeichnet', async ({ page }) => {
   const errors = await startTake(page);

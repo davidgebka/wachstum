@@ -77,9 +77,11 @@ const STYLE = {
   },
   // Materialfabrik mit Zwischenspeicher je Name und Optionen. Gemeinsam genutzte Materialien nie umfärben.
   // opts: typ ('lambert' Standard, 'basic', 'phong'), color (überschreibt die Rolle), alles Übrige geht ans Material.
-  // Stilwahl von außen (nur intern, keine Oberfläche): ?stil=NAME in der Adresse oder der Schlüssel 'wachstum-stil' im localStorage.
-  // Die Wahl gewinnt vor REG.style der Region; ?stil=aus löscht sie. Gewechselt wird durch Neuladen (setze), nicht im laufenden Spiel.
-  wahl: (() => { try { const q = new URLSearchParams(location.search).get('stil'); if (q === 'aus') localStorage.removeItem('wachstum-stil'); else if (q) localStorage.setItem('wachstum-stil', q); return localStorage.getItem('wachstum-stil') || null; } catch (e) { return null; } })(),
+  // Stilwahl: ?stil=NAME in der Adresse oder der Schlüssel 'wachstum-stil' im localStorage; ohne beides gilt der Standard (C3-6: papier). Die Wahl gewinnt vor REG.style
+  // der Region. ?stil=klassisch (auch ?stil=aus) wählt die alte Zeichnung und merkt sie sich; ?stil=standard löscht die Wahl (zurück zum Standard). Gewechselt wird durch
+  // Neuladen (setze), nicht im laufenden Spiel. Eine Oberfläche dafür gibt es nicht.
+  wahl: (() => { let q = null; try { q = new URLSearchParams(location.search).get('stil'); if (q === 'aus') q = 'klassisch';
+    if (q === 'standard') localStorage.removeItem('wachstum-stil'); else if (q) localStorage.setItem('wachstum-stil', q); return localStorage.getItem('wachstum-stil') || (q && q !== 'standard' ? q : 'papier'); } catch (e) { return q && q !== 'standard' ? q : 'papier'; } })(),
   setze(name) { try { if (name) localStorage.setItem('wachstum-stil', name); else localStorage.removeItem('wachstum-stil'); } catch (e) {} location.reload(); },
   _mat: {},
   mat(name, opts) {

@@ -104,7 +104,8 @@ test('Hund: markiert Pflanzen am Beetrand, abspülen verhindert braune Spitzen; 
 });
 
 test('Schatten von Hecke und Schuppen: im Lichtmodell und als Fläche in der Sonnenansicht', async ({ page }) => {
-  const errors = await open(page);
+  const errors = await open(page, { path: 'index.html?stil=klassisch' });
+  // C3-6: die gemalte Schattenfläche (wallShadow) gibt es nur in klassisch; papier zeichnet die Schattenkarte
   const r = await page.evaluate(() => window.__api.tx((o) => {
     const b = o.BEDS[0], near = o.shedShadeEst(b.x, b.z + b.d / 2 + 0.7).length, far = o.shedShadeEst(b.x, b.z + b.d / 2 + 6).length;
     return { near, far, walls: o.shedWalls().length, sh: o.shadeAt(o.st.year, 172).length };

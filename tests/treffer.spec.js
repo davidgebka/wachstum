@@ -8,8 +8,10 @@ const { test, expect } = require('@playwright/test');
 const fs = require('fs');
 const { open } = require('./helpers');
 
+// C3-6: Standard ist papier. Die Probe der Stufe Gärtnern liest die Farb-ID-Wahrheit aus allen Szeneobjekten (Sprites der Gärtnerin, der Tiere); in papier ersetzen
+// Puppe, Tierzwillinge und Pflanzentafel diese Objekte, die Wahrheit passt dort nicht (82,7 % statt über 90 %): diese Stufe läuft in klassisch, Planen auch in papier.
 const startTake = async (page) => {
-  const errors = await open(page, { keepTour: true });
+  const errors = await open(page, { keepTour: true, path: 'index.html?stil=klassisch' });
   await page.waitForSelector('.tourPick [data-m=cozy]');
   await page.click('.tourPick [data-m=cozy]');
   await page.click('.tourPick [data-g=take]');

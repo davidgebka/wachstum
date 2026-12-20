@@ -291,7 +291,8 @@ test('Haustiere: Reiter „Haustiere“ fügt eine Katze hinzu, das bleibt nach 
 const inRegion = (page, k) => page.addInitScript((r) => { if (!localStorage.getItem('wachstum-profil')) localStorage.setItem('wachstum-profil', JSON.stringify({ v: 1, reg: r, st: {} })); }, k);
 
 test('R7: das Paket Süddeutschland hat die Bildfelder mit den Werten von vorher, ohne Einfassung', async ({ page }) => {
-  const errors = await open(page);
+  const errors = await open(page, { path: 'index.html?stil=klassisch' });
+  // C3-6: Standard ist papier (eigener Boden und Weg im Stil); das Paket der Region wird in klassisch geprüft
   const p = await page.evaluate(() => window.__api.pkg());
   expect(p.k).toBe('sued'); expect(p.wip).toBe(false);
   expect(p.shed).toEqual(expect.arrayContaining(['wall', 'roof', 'cover', 'door', 'win', 'col']));
@@ -312,7 +313,8 @@ test('R7: das Paket Süddeutschland hat die Bildfelder mit den Werten von vorher
 
 test('R7: in Ligurien steht eine Trockenmauer, der Baukasten zeigt nur erlaubte Teile, ein anderer Schuppen fällt auf den Standard zurück', async ({ page }) => {
   await inRegion(page, 'lig');
-  const errors = await open(page);
+  const errors = await open(page, { path: 'index.html?stil=klassisch' });
+  // C3-6: Paketfarben der Region gelten in klassisch (papier hat eigenen Weg und Boden)
   const p = await page.evaluate(() => window.__api.pkg());
   expect(p.k).toBe('lig'); expect(p.wip).toBe(true);
   expect(p.kit).toMatchObject({ wall: 'stein', cover: 'ziegel', win: 'gross' });

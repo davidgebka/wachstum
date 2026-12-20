@@ -410,8 +410,8 @@ table.cmp td+td,table.cmp th+th{text-align:right;font-variant-numeric:tabular-nu
 .exp .act{border:0;text-align:left;width:100%;background:var(--soft)}
 #toast{position:fixed;left:50%;width:max-content;text-align:center;bottom:22px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);font-weight:800;font-size:14px;padding:10px 16px;border-radius:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:30;max-width:calc(100vw - 32px)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
-#toast.act{pointer-events:auto;display:flex;align-items:center;gap:12px;padding:6px 6px 6px 16px}#toast.act:not(.on){pointer-events:none}
-#toast button{flex:none;white-space:nowrap;height:36px;padding:0 14px;border-radius:18px;border:0;background:var(--bg);color:var(--ink);font-weight:800}
+#toast.act{pointer-events:auto;display:flex;align-items:center;gap:12px;padding:4px 4px 4px 16px}#toast.act:not(.on){pointer-events:none}
+#toast button{flex:none;white-space:nowrap;height:44px;padding:0 14px;border-radius:22px;border:0;background:var(--bg);color:var(--ink);font-weight:800}
 #tour{position:fixed;inset:0;z-index:40}
 #tour[hidden]{display:none}
 #tourHole{position:fixed;border-radius:16px;box-shadow:0 0 0 9999px rgba(15,22,18,.55);pointer-events:none;transition:all .25s}
@@ -658,9 +658,11 @@ const STYLE = {
   },
   // Materialfabrik mit Zwischenspeicher je Name und Optionen. Gemeinsam genutzte Materialien nie umfärben.
   // opts: typ ('lambert' Standard, 'basic', 'phong'), color (überschreibt die Rolle), alles Übrige geht ans Material.
-  // Stilwahl von außen (nur intern, keine Oberfläche): ?stil=NAME in der Adresse oder der Schlüssel 'wachstum-stil' im localStorage.
-  // Die Wahl gewinnt vor REG.style der Region; ?stil=aus löscht sie. Gewechselt wird durch Neuladen (setze), nicht im laufenden Spiel.
-  wahl: (() => { try { const q = new URLSearchParams(location.search).get('stil'); if (q === 'aus') localStorage.removeItem('wachstum-stil'); else if (q) localStorage.setItem('wachstum-stil', q); return localStorage.getItem('wachstum-stil') || null; } catch (e) { return null; } })(),
+  // Stilwahl: ?stil=NAME in der Adresse oder der Schlüssel 'wachstum-stil' im localStorage; ohne beides gilt der Standard (C3-6: papier). Die Wahl gewinnt vor REG.style
+  // der Region. ?stil=klassisch (auch ?stil=aus) wählt die alte Zeichnung und merkt sie sich; ?stil=standard löscht die Wahl (zurück zum Standard). Gewechselt wird durch
+  // Neuladen (setze), nicht im laufenden Spiel. Eine Oberfläche dafür gibt es nicht.
+  wahl: (() => { let q = null; try { q = new URLSearchParams(location.search).get('stil'); if (q === 'aus') q = 'klassisch';
+    if (q === 'standard') localStorage.removeItem('wachstum-stil'); else if (q) localStorage.setItem('wachstum-stil', q); return localStorage.getItem('wachstum-stil') || (q && q !== 'standard' ? q : 'papier'); } catch (e) { return q && q !== 'standard' ? q : 'papier'; } })(),
   setze(name) { try { if (name) localStorage.setItem('wachstum-stil', name); else localStorage.removeItem('wachstum-stil'); } catch (e) {} location.reload(); },
   _mat: {},
   mat(name, opts) {

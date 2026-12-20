@@ -24,12 +24,16 @@ npm test
 - `treffer.spec.js` (Interface-Review A6): Trefferprobe zum Antippen in Planen und Gärtnern gegen ein Farb-ID-Bild (mindestens 90 %), Tier-Rückfall, Doppeltipp auf dem Handy (C8); Bilder mit `TREFFER_BILDER=<Ordner>`
 - `mobil.spec.js`: Handy-Ansicht (Pixel 7), dazu die untere Leiste: wegklappen, wischen, bleibt gespeichert, Beet antippen klappt sie wieder auf
 
+## Stil in den Tests (C3-6)
+
+Seit C3-6 startet das Spiel ohne `?stil=` und ohne gespeicherte Wahl im Stil **papier**; die Testreihe läuft also im Papier-Stil (Abdeckung des neuen Standards). Tests, die Klassik-Optik oder Klassik-Objekte voraussetzen, wählen den Stil ausdrücklich: `open(page, { path: 'index.html?stil=klassisch' })` (Kennzeichen: Kommentar „C3-6“ im Test): `regionen.spec.js` (R7 Süddeutschland, R7 Ligurien: Weg- und Bodenfarben des Regionspakets), `runde16.spec.js` (Schatten von Hecke und Schuppen: gemalte Schattenfläche `wallShadow` gibt es nur in klassisch), `treffer.spec.js` (Stufe Gärtnern der Trefferprobe: Farb-ID-Wahrheit aus den Sprites von Gärtnerin und Tieren; Stufe Planen läuft in papier). Zeitfenster verlängert (langsamerer Start und Bilder in papier): `runde10.spec.js` „Gesten im Stand“ (30 s), `runde13.spec.js` Werkzeuge (50 s). Stilnamen: `?stil=klassisch` (auch `?stil=aus`) wählt die alte Zeichnung und merkt sie sich im localStorage, `?stil=standard` löscht die Wahl, `?schnitt=<Faktor>` überstimmt die Papierschnitt-Stärke für einen Aufruf.
+
 ## Bildvergleich (C2a)
 
 `stil/bildvergleich.js` hält 26 feste Szenen als Referenzbilder fest (Süd: Sommer, Herbst, Winter, Nacht, Regen; Ligurien und Japan: Sommer; Süd Sommer auf dem Handy; seit C2b-2 Blüte, Obst, Beet nah und vier Paraden mit allen gemalten Tier- und Pflanzenbildern; seit C2b-3 Figuren-Parade, Schuppen-Paraden je Region, vier Gartenszenen und drei Abendszenen mit Lichterkette). Ein Namensanfang als dritter Parameter nimmt nur passende Szenen. Es ist kein Playwright-Test und nicht Teil von `npm test`. Es startet bei Bedarf selbst den Server auf Port 4173; nie gleichzeitig mit einem Testlauf starten.
 
 ```sh
-node stil/bildvergleich.js aufnehmen     # schreibt stil/bildvergleich/ref/*.png (committet)
+node stil/bildvergleich.js aufnehmen     # (immer mit ?stil=klassisch, seit C3-6 der Standard papier ist) schreibt stil/bildvergleich/ref/*.png (committet)
 node stil/bildvergleich.js vergleichen   # schreibt stil/bildvergleich/neu/ (nicht committet): Bilder, *-diff.png, bericht.md
 ```
 
