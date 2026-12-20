@@ -31,16 +31,16 @@ const pflMalen = (liste, vb, px, art, ohneSchatten) => {
   const W = Math.max(2, Math.round(vb[2] * px)), H = Math.max(2, Math.round(vb[3] * px)), c = document.createElement('canvas'); c.width = W; c.height = H;
   const g = c.getContext('2d'); g.setTransform(px, 0, 0, px, -vb[0] * px, -vb[1] * px); g.lineCap = 'round'; g.lineJoin = 'round';
   const P2 = liste.map((e) => new Path2D(e.d));
-  if (!ohneSchatten && art !== 'punkt' && PPAP.schattenA > 0) {
+  if (!ohneSchatten && art !== 'punkt' && PSC.f() > 0) {
     const t = document.createElement('canvas'); t.width = W; t.height = H; const h = t.getContext('2d'); h.setTransform(px, 0, 0, px, -vb[0] * px, -vb[1] * px); h.lineCap = 'round'; h.lineJoin = 'round';
     h.fillStyle = h.strokeStyle = PPAP.schatten;
     liste.forEach((e, i) => { if (e.falte) return; if (e.f !== 'none') h.fill(P2[i]); if (e.st !== 'none' && e.sw) { h.lineWidth = e.sw; h.stroke(P2[i]); } });
-    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = PPAP.schattenA; g.drawImage(t, PPAP.versatz[0] * px, PPAP.versatz[1] * px); g.restore();
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = PSC.sA(PPAP.schattenA); g.drawImage(t, PPAP.versatz[0] * px, PPAP.versatz[1] * px); g.restore();
   }
   liste.forEach((e, i) => {
     if (e.f !== 'none') { g.fillStyle = e.f; g.fill(P2[i]); }
     if (e.st !== 'none' && e.sw) { g.lineWidth = e.sw; g.strokeStyle = e.st; g.stroke(P2[i]); }
-    if (e.kante && px >= 2) { g.lineWidth = PPAP.kanteBreit; g.strokeStyle = PPAP.kante; g.stroke(P2[i]); }
+    if (e.kante && px >= 2 && PSC.f() > 0) { g.lineWidth = PSC.kw(PPAP.kanteBreit); g.strokeStyle = PPAP.kante; g.stroke(P2[i]); }
   });
   return c;
 };
@@ -154,6 +154,8 @@ const pbAus = (e) => { // Rückfall auf die Einzeltafeln je Zelle (alte Zeichnun
   cells.forEach((c) => { [c.spr, c.topm, c.blob].forEach((o) => { o.material.visible = true; }); });
   try { refresh(true); } catch (x) { console.error(x); }
 };
+// Regler geändert (__api.papierschnitt): alle Seiten der Tafel gelten als geleert; Bilder, Karten und Gruppen werden beim nächsten Bild neu gemalt
+PSC.hooks.push(() => { PB.seiten.forEach((s) => { s.g.clearRect(0, 0, PB.S, PB.S); s.x = s.y = s.h = 0; s.id = ++pflId; s.dirty = true; }); });
 const pbSchreiben = (nm, i, fx, fy, fz, x0, y0, x1, y1, r, op, top) => { // ein Viereck in Netz nm an Platz i
   const g = nm.g, P = g.attributes.position.array, UV = g.attributes.uv.array, O = g.attributes.aOff.array, A = g.attributes.aOp.array, T = g.attributes.aTop.array, o = i * 4;
   const ox = [x0, x1, x1, x0], oy = [y0, y0, y1, y1], ux = [r.u0, r.u1, r.u1, r.u0], uy = [r.v0, r.v0, r.v1, r.v1];

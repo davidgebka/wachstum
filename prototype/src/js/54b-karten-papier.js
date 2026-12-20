@@ -22,10 +22,10 @@ const kGrau = (v) => { const h = Math.round(255 * v); return 'rgb(' + h + ',' + 
 // Papierform: Schatten, Fläche, Falte (dunkel unten rechts), heller Schnittrand
 const kForm = (g, P, fill, o) => {
   o = o || {}; const sv = KPAR.versatz;
-  if (o.schatten !== false) { g.save(); g.globalAlpha = PPAP.schattenA * (o.sa || 1); g.fillStyle = PPAP.schatten; g.translate(sv[0], sv[1]); g.fill(P); g.restore(); }
+  if (o.schatten !== false && PSC.f() > 0) { g.save(); g.globalAlpha = PSC.sA(PPAP.schattenA * (o.sa || 1)); g.fillStyle = PPAP.schatten; g.translate(sv[0], sv[1]); g.fill(P); g.restore(); }
   g.fillStyle = fill; g.fill(P);
   if (o.fold) { const f = o.fd || [0.045, 0.06]; g.save(); g.clip(P); g.fillStyle = o.fold; g.fillRect(-1, -1, 4, 4); g.translate(-f[0], -f[1]); g.fillStyle = fill; g.fill(P); g.restore(); }
-  if (o.kante !== false) { g.lineWidth = o.kw || 0.012; g.strokeStyle = PPAP.kante; g.stroke(P); }
+  if (o.kante !== false && PSC.f() > 0) { g.lineWidth = PSC.kw(o.kw || 0.012); g.strokeStyle = PPAP.kante; g.stroke(P); }
 };
 const K_BODY = () => kGrau(K.M0), K_FOLD = () => kGrau(K.M0 * 0.79), K_HELL = () => kGrau(1);
 // ----- Eckpunktfarbe: Rolle (THREE.Color, Hexzahl oder CSS) geteilt durch die Maskenhelligkeit -----
@@ -142,10 +142,10 @@ const kTex = (w, h, draw) => spriteTex(w * 3, h * 3, (g) => { g.scale(3, 3); g.l
 // Form in Papier mit festen Rollenfarben (Pixel-Einheiten der Tafel)
 const kFormP = (g, P, fill, o) => {
   o = o || {}; const sv = o.sv || [1.4, 1.8];
-  if (o.schatten !== false) { g.save(); g.globalAlpha = PPAP.schattenA; g.fillStyle = PPAP.schatten; g.translate(sv[0], sv[1]); g.fill(P); g.restore(); }
+  if (o.schatten !== false && PSC.f() > 0) { g.save(); g.globalAlpha = PSC.sA(PPAP.schattenA); g.fillStyle = PPAP.schatten; g.translate(sv[0], sv[1]); g.fill(P); g.restore(); }
   g.fillStyle = fill; g.fill(P);
   if (o.fold) { const f = o.fd || [2, 2.5]; g.save(); g.clip(P); g.fillStyle = o.fold; g.fillRect(-500, -500, 1000, 1000); g.translate(-f[0], -f[1]); g.fillStyle = fill; g.fill(P); g.restore(); }
-  if (o.kante !== false) { g.lineWidth = o.kw || 0.7; g.strokeStyle = PPAP.kante; g.stroke(P); }
+  if (o.kante !== false && PSC.f() > 0) { g.lineWidth = PSC.kw(o.kw || 0.7); g.strokeStyle = PPAP.kante; g.stroke(P); }
 };
 const kStachelPfad = (cx, cy, rx, ry, a0, a1, n, tief) => { // Kuppel mit spitzen Stacheln (a0 bis a1 im Bogenmaß)
   const P = new Path2D(); for (let i = 0; i <= n * 2; i++) { const a = a0 + (a1 - a0) * i / (n * 2), k = i % 2 ? 1 + tief : 1, x = cx + Math.cos(a) * rx * k, y = cy + Math.sin(a) * ry * k; if (i) P.lineTo(x, y); else P.moveTo(x, y); } return P;
@@ -181,7 +181,7 @@ const kNistkasten = (px, T) => kMal(px, 1.45, (g) => { // Breite 0,2 m; Kasten 0
   const hex = (n) => '#' + ('000000' + n.toString(16)).slice(-6);
   const body = new Path2D(); body.rect(0.1, 0.26, 0.8, 1.1); kForm(g, body, hex(T.nistHolz), { fold: hex(T.nistDunkel), fd: [0.04, 0.05], kw: 0.01 });
   const roof = new Path2D(); roof.moveTo(0.0, 0.3); roof.lineTo(0.12, 0.05); roof.lineTo(0.88, 0.05); roof.lineTo(1.0, 0.3); roof.closePath(); kForm(g, roof, hex(T.nistDunkel), { fold: PPAP.schatten, fd: [0.02, 0.03], kw: 0.01 });
-  const hole = new Path2D(); hole.arc(0.5, 0.62, 0.135, 0, 7); g.fillStyle = hex(T.nistLoch); g.fill(hole); g.lineWidth = 0.012; g.strokeStyle = PPAP.kante; g.stroke(hole);
+  const hole = new Path2D(); hole.arc(0.5, 0.62, 0.135, 0, 7); g.fillStyle = hex(T.nistLoch); g.fill(hole); if (PSC.f() > 0) { g.lineWidth = PSC.kw(0.012); g.strokeStyle = PPAP.kante; g.stroke(hole); }
   const stab = new Path2D(); stab.rect(0.44, 0.9, 0.12, 0.4); g.fillStyle = hex(T.nistDunkel); g.fill(stab);
 });
 const kFutterhaus = (px, T, voll) => kMal(px, 0.72, (g) => { // Breite 0,34 m: Dach (zwei Bretter), Pfosten, Tablett mit Körnern

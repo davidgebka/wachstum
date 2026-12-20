@@ -1184,6 +1184,11 @@ STYLE.stile.papier = {
   regen: '@Wasser#', sonnenbahn: '@Y#', sonneStrahl: '@Y', sonneScheibe: '@Y',
   kompassGrund: '@C/0.9', kompassSchrift: '@K', schatten: '@K#',
   // Licht: echte, weiche Schattenkarte (nur bei Änderung neu gezeichnet, sonst alle 90 Bilder; Bildtafeln im Licht und mit Schatten, C3-2); Nachbearbeitung: Papierkorn, drei Flächenstufen nach Sonnenrichtung
+  // Papierschnitt-Regler (53-papierschnitt.js, C3-6): an, staerke (Faktor 0 bis 2: Schattendeckkraft und Kantenbreite aller Maler); Grundwerte der Tiere (Einheiten der
+  // Tafel, 128 Einheiten Breite = Katze) und der Puppe (Einheiten der Figurenhöhe 1); Pflanzen und Karten: pflanzen.papier
+  papierschnitt: { an: true, staerke: 1,
+    tiere: { schatten: '@PflanzenSchatten', schattenA: 0.3, versatz: [3.5, 4.5], kante: '@Papierkante/0.34', kanteBreit: 0.8 },
+    puppe: { schatten: '@PflanzenSchatten', schattenA: 0.3, versatz: [0.016, -0.02], kante: '@Papierkante', kanteA: 0.34 } },
   licht: { schattenArt: 'karte', karteAlle: 90 },
   nach: { an: true, korn: 0.035, stufen: 3, stufenTief: 0.82, schattenTon: [0.64, 0.56, 0.7], lichtTon: [1, 1, 1], sonnenFlaeche: true, brett: true },
 };
@@ -4236,6 +4241,39 @@ let cutVer = 0;
 const isCozy = () => st.mode === 'cozy'; // Ansicht: welcher Modus gerade gezeigt wird
 const tod = () => (st.year === NOWY ? TODAY : 0);
 const isFut = (d) => st.year > NOWY || (st.year === NOWY && d > TODAY);
+// ---------- Papierschnitt-Regler (C3-6): ein Block für helle Schnittkante und versetzten Papierschatten ----------
+// Werte stehen im Stil (Gruppe `papierschnitt` in 00h-stil-papier.js): `an`, `staerke` (Faktor 0 bis 2) und die Grundwerte für Tiere und Puppe; die Grundwerte
+// der Pflanzen und Karten stehen weiter in `pflanzen.papier` (papier-zuordnung.json). Alle Maler lesen hier: `an: false` oder `staerke: 0` schaltet Kante und
+// Papierschatten überall ab, `staerke: 2` verdoppelt Schattendeckkraft und Kantenbreite. In klassisch gibt es die Gruppe nicht: f() ist 0, nichts läuft.
+// Zur Laufzeit: __api.papierschnitt({ an, staerke }) wirkt sofort auf Pflanzen, Karten und Puppe; die gemalten Tiertafeln (Katzen, Vögel, Schwalben, Hund)
+// tragen den Wert, der beim Laden galt (`?schnitt=<Faktor>` in der Adresse überstimmt `staerke` nur für diesen Aufruf, zum Prüfen).
+const PSG = STYLE.g('papierschnitt') || null;
+const PSC = {
+  g: PSG, an: !!(PSG && PSG.an), staerke: PSG ? PSG.staerke : 0, hooks: [],
+  f() { return PSG && this.an ? Math.max(0, Math.min(2, this.staerke)) : 0; }, // wirksamer Faktor 0..2
+  sA(a) { return Math.min(1, a * this.f()); }, // Schattendeckkraft
+  kw(w) { return w * this.f(); }, // Kantenbreite
+  // Gemalte Tiertafel (Leinwand mit fertigem Bild, Einheiten der Tafel: k Pixel je Einheit): Schatten versetzt darunter, helle Kante innen am Rand.
+  // Wird einmal beim Anlegen der Tafel angewandt (kein Rohbild gemerkt: das spart Speicher auf dem Handy).
+  tafel(c, k) {
+    const f = this.f(), P = PSG && PSG.tiere; if (!(f > 0) || !P) return;
+    const W = c.width, H = c.height, g = c.getContext('2d'), mk = () => { const o = document.createElement('canvas'); o.width = W; o.height = H; return o; };
+    const raw = mk(); raw.getContext('2d').drawImage(c, 0, 0);
+    const tint = (col) => { const o = mk(), h = o.getContext('2d'); h.drawImage(raw, 0, 0); h.globalCompositeOperation = 'source-in'; h.fillStyle = col; h.fillRect(0, 0, W, H); return o; };
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H);
+    g.globalAlpha = this.sA(P.schattenA); g.drawImage(tint(P.schatten), P.versatz[0] * k, P.versatz[1] * k); g.globalAlpha = 1;
+    g.drawImage(raw, 0, 0);
+    const e = Math.max(1, Math.round(P.kanteBreit * f * k)); // Kante: Rand = Bild ohne das um e Pixel nach innen geschobene Bild
+    const er = mk(), h = er.getContext('2d'); h.drawImage(raw, 0, 0); h.globalCompositeOperation = 'destination-in';
+    [[e, 0], [-e, 0], [0, e], [0, -e]].forEach(([dx, dy]) => h.drawImage(raw, dx, dy));
+    const ring = mk(), r = ring.getContext('2d'); r.drawImage(raw, 0, 0); r.globalCompositeOperation = 'destination-out'; r.drawImage(er, 0, 0);
+    r.globalCompositeOperation = 'source-in'; r.fillStyle = P.kante; r.fillRect(0, 0, W, H);
+    g.drawImage(ring, 0, 0); g.restore();
+  },
+  // Änderung zur Laufzeit melden (Pflanzen, Karten, Puppe melden sich mit einer Funktion an)
+  setze(o) { if (o) { if (o.an !== undefined) this.an = !!o.an; if (o.staerke !== undefined) this.staerke = +o.staerke; } this.hooks.forEach((fn) => { try { fn(); } catch (e) { console.error(e); } }); return { an: this.an, staerke: this.staerke, f: this.f() }; },
+};
+try { const q = new URLSearchParams(location.search).get('schnitt'); if (q !== null && q !== '' && isFinite(+q)) { PSC.staerke = +q; PSC.an = true; } } catch (e) { /* ohne Adresse */ }
 // ---------- Pflanzen in Papierschnitt (C3-5, nur Stil papier) ----------
 // Die Formen der Pflanzen (SHAPES, TOPV in 55-pflanzenbild.js) bleiben die Vorlage; hier werden sie anders gemalt und anders gezeichnet:
 //  1. Maler „Papierschnitt“: flache Flächen ohne Tinte, Blatt mit Falte (Halbschatten der Form), heller Schnittrand, Papierschatten (die ganze
@@ -4269,16 +4307,16 @@ const pflMalen = (liste, vb, px, art, ohneSchatten) => {
   const W = Math.max(2, Math.round(vb[2] * px)), H = Math.max(2, Math.round(vb[3] * px)), c = document.createElement('canvas'); c.width = W; c.height = H;
   const g = c.getContext('2d'); g.setTransform(px, 0, 0, px, -vb[0] * px, -vb[1] * px); g.lineCap = 'round'; g.lineJoin = 'round';
   const P2 = liste.map((e) => new Path2D(e.d));
-  if (!ohneSchatten && art !== 'punkt' && PPAP.schattenA > 0) {
+  if (!ohneSchatten && art !== 'punkt' && PSC.f() > 0) {
     const t = document.createElement('canvas'); t.width = W; t.height = H; const h = t.getContext('2d'); h.setTransform(px, 0, 0, px, -vb[0] * px, -vb[1] * px); h.lineCap = 'round'; h.lineJoin = 'round';
     h.fillStyle = h.strokeStyle = PPAP.schatten;
     liste.forEach((e, i) => { if (e.falte) return; if (e.f !== 'none') h.fill(P2[i]); if (e.st !== 'none' && e.sw) { h.lineWidth = e.sw; h.stroke(P2[i]); } });
-    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = PPAP.schattenA; g.drawImage(t, PPAP.versatz[0] * px, PPAP.versatz[1] * px); g.restore();
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = PSC.sA(PPAP.schattenA); g.drawImage(t, PPAP.versatz[0] * px, PPAP.versatz[1] * px); g.restore();
   }
   liste.forEach((e, i) => {
     if (e.f !== 'none') { g.fillStyle = e.f; g.fill(P2[i]); }
     if (e.st !== 'none' && e.sw) { g.lineWidth = e.sw; g.strokeStyle = e.st; g.stroke(P2[i]); }
-    if (e.kante && px >= 2) { g.lineWidth = PPAP.kanteBreit; g.strokeStyle = PPAP.kante; g.stroke(P2[i]); }
+    if (e.kante && px >= 2 && PSC.f() > 0) { g.lineWidth = PSC.kw(PPAP.kanteBreit); g.strokeStyle = PPAP.kante; g.stroke(P2[i]); }
   });
   return c;
 };
@@ -4392,6 +4430,8 @@ const pbAus = (e) => { // Rückfall auf die Einzeltafeln je Zelle (alte Zeichnun
   cells.forEach((c) => { [c.spr, c.topm, c.blob].forEach((o) => { o.material.visible = true; }); });
   try { refresh(true); } catch (x) { console.error(x); }
 };
+// Regler geändert (__api.papierschnitt): alle Seiten der Tafel gelten als geleert; Bilder, Karten und Gruppen werden beim nächsten Bild neu gemalt
+PSC.hooks.push(() => { PB.seiten.forEach((s) => { s.g.clearRect(0, 0, PB.S, PB.S); s.x = s.y = s.h = 0; s.id = ++pflId; s.dirty = true; }); });
 const pbSchreiben = (nm, i, fx, fy, fz, x0, y0, x1, y1, r, op, top) => { // ein Viereck in Netz nm an Platz i
   const g = nm.g, P = g.attributes.position.array, UV = g.attributes.uv.array, O = g.attributes.aOff.array, A = g.attributes.aOp.array, T = g.attributes.aTop.array, o = i * 4;
   const ox = [x0, x1, x1, x0], oy = [y0, y0, y1, y1], ux = [r.u0, r.u1, r.u1, r.u0], uy = [r.v0, r.v0, r.v1, r.v1];
@@ -4459,10 +4499,10 @@ const kGrau = (v) => { const h = Math.round(255 * v); return 'rgb(' + h + ',' + 
 // Papierform: Schatten, Fläche, Falte (dunkel unten rechts), heller Schnittrand
 const kForm = (g, P, fill, o) => {
   o = o || {}; const sv = KPAR.versatz;
-  if (o.schatten !== false) { g.save(); g.globalAlpha = PPAP.schattenA * (o.sa || 1); g.fillStyle = PPAP.schatten; g.translate(sv[0], sv[1]); g.fill(P); g.restore(); }
+  if (o.schatten !== false && PSC.f() > 0) { g.save(); g.globalAlpha = PSC.sA(PPAP.schattenA * (o.sa || 1)); g.fillStyle = PPAP.schatten; g.translate(sv[0], sv[1]); g.fill(P); g.restore(); }
   g.fillStyle = fill; g.fill(P);
   if (o.fold) { const f = o.fd || [0.045, 0.06]; g.save(); g.clip(P); g.fillStyle = o.fold; g.fillRect(-1, -1, 4, 4); g.translate(-f[0], -f[1]); g.fillStyle = fill; g.fill(P); g.restore(); }
-  if (o.kante !== false) { g.lineWidth = o.kw || 0.012; g.strokeStyle = PPAP.kante; g.stroke(P); }
+  if (o.kante !== false && PSC.f() > 0) { g.lineWidth = PSC.kw(o.kw || 0.012); g.strokeStyle = PPAP.kante; g.stroke(P); }
 };
 const K_BODY = () => kGrau(K.M0), K_FOLD = () => kGrau(K.M0 * 0.79), K_HELL = () => kGrau(1);
 // ----- Eckpunktfarbe: Rolle (THREE.Color, Hexzahl oder CSS) geteilt durch die Maskenhelligkeit -----
@@ -4579,10 +4619,10 @@ const kTex = (w, h, draw) => spriteTex(w * 3, h * 3, (g) => { g.scale(3, 3); g.l
 // Form in Papier mit festen Rollenfarben (Pixel-Einheiten der Tafel)
 const kFormP = (g, P, fill, o) => {
   o = o || {}; const sv = o.sv || [1.4, 1.8];
-  if (o.schatten !== false) { g.save(); g.globalAlpha = PPAP.schattenA; g.fillStyle = PPAP.schatten; g.translate(sv[0], sv[1]); g.fill(P); g.restore(); }
+  if (o.schatten !== false && PSC.f() > 0) { g.save(); g.globalAlpha = PSC.sA(PPAP.schattenA); g.fillStyle = PPAP.schatten; g.translate(sv[0], sv[1]); g.fill(P); g.restore(); }
   g.fillStyle = fill; g.fill(P);
   if (o.fold) { const f = o.fd || [2, 2.5]; g.save(); g.clip(P); g.fillStyle = o.fold; g.fillRect(-500, -500, 1000, 1000); g.translate(-f[0], -f[1]); g.fillStyle = fill; g.fill(P); g.restore(); }
-  if (o.kante !== false) { g.lineWidth = o.kw || 0.7; g.strokeStyle = PPAP.kante; g.stroke(P); }
+  if (o.kante !== false && PSC.f() > 0) { g.lineWidth = PSC.kw(o.kw || 0.7); g.strokeStyle = PPAP.kante; g.stroke(P); }
 };
 const kStachelPfad = (cx, cy, rx, ry, a0, a1, n, tief) => { // Kuppel mit spitzen Stacheln (a0 bis a1 im Bogenmaß)
   const P = new Path2D(); for (let i = 0; i <= n * 2; i++) { const a = a0 + (a1 - a0) * i / (n * 2), k = i % 2 ? 1 + tief : 1, x = cx + Math.cos(a) * rx * k, y = cy + Math.sin(a) * ry * k; if (i) P.lineTo(x, y); else P.moveTo(x, y); } return P;
@@ -4618,7 +4658,7 @@ const kNistkasten = (px, T) => kMal(px, 1.45, (g) => { // Breite 0,2 m; Kasten 0
   const hex = (n) => '#' + ('000000' + n.toString(16)).slice(-6);
   const body = new Path2D(); body.rect(0.1, 0.26, 0.8, 1.1); kForm(g, body, hex(T.nistHolz), { fold: hex(T.nistDunkel), fd: [0.04, 0.05], kw: 0.01 });
   const roof = new Path2D(); roof.moveTo(0.0, 0.3); roof.lineTo(0.12, 0.05); roof.lineTo(0.88, 0.05); roof.lineTo(1.0, 0.3); roof.closePath(); kForm(g, roof, hex(T.nistDunkel), { fold: PPAP.schatten, fd: [0.02, 0.03], kw: 0.01 });
-  const hole = new Path2D(); hole.arc(0.5, 0.62, 0.135, 0, 7); g.fillStyle = hex(T.nistLoch); g.fill(hole); g.lineWidth = 0.012; g.strokeStyle = PPAP.kante; g.stroke(hole);
+  const hole = new Path2D(); hole.arc(0.5, 0.62, 0.135, 0, 7); g.fillStyle = hex(T.nistLoch); g.fill(hole); if (PSC.f() > 0) { g.lineWidth = PSC.kw(0.012); g.strokeStyle = PPAP.kante; g.stroke(hole); }
   const stab = new Path2D(); stab.rect(0.44, 0.9, 0.12, 0.4); g.fillStyle = hex(T.nistDunkel); g.fill(stab);
 });
 const kFutterhaus = (px, T, voll) => kMal(px, 0.72, (g) => { // Breite 0,34 m: Dach (zwei Bretter), Pfosten, Tablett mit Körnern
@@ -6288,6 +6328,13 @@ const PUPPE = (() => {
   const RM = {}, FUSS = { value: new THREE.Vector3() }, brettMat = (m) => STYLE.brettMat(m, FUSS); // Schatten am Fußpunkt der Puppe lesen
   const rmat = (r) => RM[r] || (RM[r] = brettMat(new THREE.MeshLambertMaterial({ color: PC[r] || '#ff00ff', side: THREE.DoubleSide })));
   const shMat = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }); // Schattenpuppe: nie sichtbar (Ebene 1), nur Tiefe
+  // Papierschnitt (C3-6): Kante (Linien in der Zeichenreihenfolge der Teile) und versetzter Papierschatten (dieselbe Silhouette wie die Schattenpuppe, aber sichtbar,
+  // dunkel, mit Schablone: je Bildpunkt nur einmal gezeichnet, sonst addierte sich die Deckkraft, wo sich Teile überlappen). Werte aus PSC (53-papierschnitt.js).
+  const PSP = PSC.g && PSC.g.puppe || null;
+  const EDGE_SKIP = { K: 1, C: 1, P: 1, Cl: 1 }; // Tinte, Weiß, Rosa, Kleinteile: nur die großen Flächen bekommen die Kante
+  const EDGE = new THREE.LineBasicMaterial({ color: PSP ? PSP.kante : '#ffffff', transparent: true, opacity: 0, depthWrite: false });
+  const SCH = new THREE.MeshBasicMaterial({ color: PSP ? PSP.schatten : '#000000', transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide,
+    stencilWrite: true, stencilRef: 1, stencilFunc: THREE.NotEqualStencilFunc, stencilZPass: THREE.ReplaceStencilOp });
 
   // ---------- Pfadleser für die vtracer-Ausgabe (M m C c L l Z), Zeichen-API wie canvas ----------
   const parse = (d, sp, T) => { const tk = d.match(/[MmCcLlZz]|-?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/g); let i = 0, cmd = '', x = 0, y = 0, sx = 0, sy = 0; const n = () => +tk[i++];
@@ -6379,6 +6426,9 @@ const PUPPE = (() => {
       roles.forEach(({ r, tag, sp }) => { let mat = rmat(r);
         if (clip) { const pl = new THREE.Plane(); mat = brettMat(new THREE.MeshLambertMaterial({ color: PC[r], side: THREE.DoubleSide, clippingPlanes: [pl] })); (mat.userData.rolle = r); clips.push([pl, jo, clip]); }
         const m = new THREE.Mesh(geoOf(sp), mat); m.position.set(-o2[0], -o2[1], z); m.userData.stilSchatten = 1; m.userData.rolle = r; jo.add(m); (pm[n] = pm[n] || []).push(m); if (tag) tags[tag].push(m); });
+      // Papierschnitt (C3-6): helle Schnittkante als Linien um jede Form des Teils, ein Netz je Teil (bei geteilten Armen nur einmal)
+      if (!(clip && clip[1] < 0)) { const seg = []; roles.filter((b) => !EDGE_SKIP[b.r]).forEach(({ sp }) => sp.toShapes(true).forEach((shp) => { const ex = shp.extractPoints(CURVE); [ex.shape].concat(ex.holes).forEach((pts) => { for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length]; seg.push(a.x, a.y, 0, b.x, b.y, 0); } }); }));
+        if (seg.length) { const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.Float32BufferAttribute(seg, 3)); const ln = new THREE.LineSegments(gg, EDGE); ln.position.set(-o2[0], -o2[1], z + DZ * 0.45); ln.renderOrder = 1; jo.add(ln); (pm[n] = pm[n] || []).push(ln); } }
     };
     const addPart = (n, j, z, clip) => { const p = PUP[v][n]; if (!p) return; const o = OFF[n] || [0, 0], sx = o[2] || 1, ox = p[0] + o[0] + p[2] * (1 - sx) / 2, oy = p[1] + o[1];
       const by = {}; pathsOf(p[4]).forEach((q) => { let tag = null;
@@ -6416,9 +6466,11 @@ const PUPPE = (() => {
     root.visible = false; return { root, J, clips, tags, faces, props, pm, garm };
   };
   const grp = new THREE.Group(), vis = new THREE.Group(), sh = new THREE.Group(); grp.add(vis); scene.add(grp); scene.add(sh); sh.userData.brettP = 1;
-  const RIG = {}, SRIG = {}; VIEWS.forEach((v) => { RIG[v] = build(v, false); vis.add(RIG[v].root); SRIG[v] = build(v, true); sh.add(SRIG[v].root); });
+  const psh = new THREE.Group(); scene.add(psh); // Papierschatten: Silhouette hinter der Puppe, in der Bildebene versetzt
+  const RIG = {}, SRIG = {}, PRIG = {}; VIEWS.forEach((v) => { RIG[v] = build(v, false); vis.add(RIG[v].root); SRIG[v] = build(v, true); sh.add(SRIG[v].root); PRIG[v] = build(v, true); psh.add(PRIG[v].root); });
   sh.traverse((o) => { if (o.isMesh) o.layers.set(1); });
-  grp.visible = false; sh.visible = false;
+  psh.traverse((o) => { if (o.isMesh) { o.material = SCH; o.castShadow = false; o.layers.set(0); o.userData.brettP = 0; o.renderOrder = -1; } });
+  grp.visible = false; sh.visible = false; psh.visible = false;
   let dreiecke = 0; vis.traverse((m) => { if (m.isMesh) dreiecke += (m.geometry.index ? m.geometry.index.count : m.geometry.attributes.position.count) / 3; });
 
   // ---------- Bewegungen: Gelenkwinkel als Schlüsselbilder ----------
@@ -6528,7 +6580,7 @@ const PUPPE = (() => {
   // Kleidungssatz: Liste von Stücknamen (null/leer = ohne)
   const setK = (list) => { const on = list || [], key = on.join(','); if (key === S.sat) return; S.sat = key;
     const verd = new Set(on.flatMap((kn) => (D.KLEID[kn] ? D.KLEID[kn].verdeckt : [])));
-    [RIG, SRIG].forEach((SS) => Object.values(SS).forEach((rg) => { rg.garm.forEach(([kn, m]) => { m.visible = on.includes(kn); }); Object.entries(rg.pm).forEach(([n, ms]) => ms.forEach((m) => { m.visible = !verd.has(n); })); })); };
+    [RIG, SRIG, PRIG].forEach((SS) => Object.values(SS).forEach((rg) => { rg.garm.forEach(([kn, m]) => { m.visible = on.includes(kn); }); Object.entries(rg.pm).forEach(([n, ms]) => ms.forEach((m) => { m.visible = !verd.has(n); })); })); };
   // Hautton und Haarfarbe der gewählten Figur auf die Rollenmaterialien (Teile am Ellbogen haben eigene Materialien wegen der Schnittebene)
   const clipMats = []; vis.traverse((o) => { if (o.isMesh && o.material.clippingPlanes && o.material.clippingPlanes.length) clipMats.push(o.material); });
   const farben = (ch) => { const sk = CHR.skin[ch.skin], hc = CHR.hairC[ch.hairC], mix = (a, b, t) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), t).getHexString();
@@ -6576,9 +6628,13 @@ const PUPPE = (() => {
     const sun = sunL.position, sa = Math.atan2(sun.x, sun.z), [sv, sfl] = MV(S.hd - wende, sa);
     VIEWS.forEach((w) => { RIG[w].root.visible = w === v; SRIG[w].root.visible = w === sv; });
     applyPose(RIG[v], o, true); applyPose(SRIG[sv], Object.assign({}, o, { v: sv, A: conv(sv) }), false);
+    const fs = PSC.f(); psh.visible = fs > 0; EDGE.opacity = Math.min(1, (PSP ? PSP.kanteA : 0) * fs); SCH.opacity = PSP ? PSC.sA(PSP.schattenA) : 0; // Papierschnitt-Regler
+    if (fs > 0 && PSP) { VIEWS.forEach((w) => { PRIG[w].root.visible = w === v; }); applyPose(PRIG[v], o, false); }
     // Platz und Größe
     const comp = 1 / Math.max(0.5, Math.cos(st.el * Math.PI / 180));
     grp.position.set(s.x, s.y, s.z); grp.rotation.set(0, azr, 0); grp.scale.set(HEIGHT * fl, HEIGHT * comp, HEIGHT); grp.visible = true;
+    if (fs > 0 && PSP) { cam.updateMatrixWorld(); const ce = cam.matrixWorld.elements, cb = camDir(st.az, st.el), dx = PSP.versatz[0] * HEIGHT, dy = PSP.versatz[1] * HEIGHT, bk = 0.03;
+      psh.position.set(s.x + ce[0] * dx - cb.x * bk, s.y + ce[1] * dx + dy - cb.y * bk, s.z + ce[2] * dx - cb.z * bk); psh.rotation.set(0, azr, 0); psh.scale.set(HEIGHT * fl, HEIGHT * comp, HEIGHT); }
     sh.position.set(s.x, s.y, s.z); sh.rotation.set(0, sa, 0); sh.scale.set(HEIGHT * sfl, HEIGHT, HEIGHT); sh.visible = true;
     FUSS.value.set(s.x, s.y, s.z);
     grp.updateMatrixWorld(true);
@@ -6588,7 +6644,7 @@ const PUPPE = (() => {
     if (STYLE.karte && (s.moving || pn !== 'idle' || S.tp < 0.5)) STYLE.karte.offen = true;
     S.info = { v, sv, pose: pn, ex: o.ex };
   };
-  const aus = () => { grp.visible = false; sh.visible = false; };
+  const aus = () => { grp.visible = false; sh.visible = false; psh.visible = false; };
   return { an: true, dreiecke, farbe: (r) => (RM[r] ? '#' + RM[r].color.getHexString() : null), grp, sh, tick, aus, setK, farben, kleidFuer, hand: HAND, POSEN, AKTION, HALT, PROPS, S, RIG, SRIG, MV, KLEID: D.KLEID, info: () => S.info };
 })();
 
@@ -6844,7 +6900,7 @@ const faunaG = new THREE.Group(); scene.add(faunaG);
 const HIF = TIER_AN ? 3 : 2; // Auflösung der gemalten Tafeln: in papier 3-fach (Papierschnitt-Formen sind scharf)
 const hiTex = (w, h, draw) => spriteTex(w * HIF, h * HIF, (g) => { g.scale(HIF, HIF); g.lineCap = 'round'; g.lineJoin = 'round'; draw(g); });
 const flatGeo = new THREE.PlaneGeometry(1, 1); flatGeo.translate(0, 0.5, 0);
-const mkFlat = (w, h) => { const m = new THREE.Mesh(flatGeo, new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.3, side: THREE.DoubleSide })); m.userData.w = w; m.userData.h = h; m.visible = false; faunaG.add(m); return STYLE.brett(m, { schatten: w >= 0.3 }); };
+const mkFlat = (w, h) => { const m = new THREE.Mesh(flatGeo, new THREE.MeshBasicMaterial({ transparent: true, alphaTest: TIER_AN ? 0.04 : 0.3, side: THREE.DoubleSide })); m.userData.w = w; m.userData.h = h; m.visible = false; faunaG.add(m); return STYLE.brett(m, { schatten: w >= 0.3 }); };
 // Zeichenhilfen
 const fE = (g, x, y, a, b, col, r) => { g.fillStyle = col; g.beginPath(); g.ellipse(x, y, a, b, r || 0, 0, Math.PI * 2); g.fill(); };
 const fP = (g, col, pts) => { g.fillStyle = col; g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fill(); };
@@ -6873,7 +6929,7 @@ const catTail = (g, x0, y0, cx, cy, x1, y1) => { fQ(g, CATC.fur, 7.5, x0, y0, cx
 const catLeg = (g, x, y0, dx, col) => { fL(g, col, 7.5, [[x, y0], [x + dx * 0.5, y0 + 12], [x + dx, 89]]); fE(g, x + dx + 2, 90.5, 5.2, 3, CATC.light); };
 const catStripes = (g, xs, y, len, tilt) => xs.forEach((x, i) => (CATC.patch ? fE(g, x + 1, y + len * 0.55, 6.5, len * 0.55 + 2, CATC.patch[i % 2], (tilt || 0) * 0.08) : CATC.stripe === false ? null : fQ(g, CATC.dark, 3, x, y, x + 2 + (tilt || 0), y + len * 0.5, x - 1, y + len)));
 const drawCat = (g, pose, f) => {
-  if (TIER_AN) return drawCatP(g, CATC, GETC, pose, f);
+  if (TIER_AN) { drawCatP(g, CATC, GETC, pose, f); return PSC.tafel(g.canvas, g.getTransform().a); }
   const C = CATC;
   if (pose === 'walk') {
     const ph = f / 4 * Math.PI * 2, s = Math.sin(ph), by = 58 - Math.abs(Math.cos(ph)) * 1.5;
@@ -6976,7 +7032,7 @@ const birdHead = (g, C, hx, hy, r) => {
   if (C.neck) fE(g, hx - 2.5, hy + 5.5, 2.6, 1.7, C.neck);
 };
 const drawBird = (g, k, pose, f) => {
-  if (TIER_AN) return drawBirdP(g, BIRD[k], GETC, pose, f);
+  if (TIER_AN) { drawBirdP(g, BIRD[k], GETC, pose, f); return PSC.tafel(g.canvas, g.getTransform().a); }
   const C = BIRD[k], rnd = C.round ? 1.15 : 1, tl = C.tl || 1;
   const long = tl > 1.3; g.save(); if (long) { g.translate(7, 5.5); g.scale(0.85, 0.85); } // langer Schwanz: etwas kleiner und nach rechts, damit er ins Bild passt
   const tailP = (pts) => pts.map(([x, y], i) => (i === 1 || i === 2 ? [pts[0][0] + (x - pts[0][0]) * tl, pts[0][1] + (y - pts[0][1]) * tl] : [x, y]));
@@ -7013,7 +7069,7 @@ const BIRDT = {}; Object.keys(BIRD).forEach((k) => { [['stand', 2], ['peck', 2],
 // Mauersegler ganz dunkel mit Sichelflügeln
 const AIR = { rauchschw: Object.assign({ fork: 1 }, GETC.luft.rauchschw), mehlschw: Object.assign({}, GETC.luft.mehlschw), segler: Object.assign({ sickle: 1 }, GETC.luft.segler) };
 const drawAir = (g, A, f) => {
-  if (TIER_AN) return drawAirP(g, A, GETC, f);
+  if (TIER_AN) { drawAirP(g, A, GETC, f); return PSC.tafel(g.canvas, g.getTransform().a); }
   fP(g, A.back, A.fork ? [[18, 13], [2, 8], [12, 14], [2, 20], [18, 16]] : [[18, 13], [7, 10], [11, 14.5], [7, 19], [18, 16]]);
   const wing = (up) => (A.sickle ? (up ? [[22, 12], [3, 3], [10, 2], [33, 11]] : [[22, 15], [3, 26], [10, 27], [33, 16]]) : (up ? [[22, 12], [10, 1], [16, 1], [33, 11]] : [[22, 15], [12, 27], [18, 27], [33, 16]]));
   if (!f) fP(g, A.wing, wing(true));
@@ -7623,7 +7679,7 @@ const HUND = (() => {
       if (base === 'lie' && n) { g.translate(W0 / 2, H0); g.scale(1, 1.02); g.translate(-W0 / 2, -H0); }
       g.translate(W0 / 2 - fr.ax * SK, H0 - fr.h * SK); g.scale(SK, SK);
       pathsOf(name).forEach(([r, p]) => { g.fillStyle = col[r] || PC[r] || '#ff00ff'; g.fill(p); });
-      g.restore(); const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
+      g.restore(); PSC.tafel(c, 5); const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
     } catch (e) { console.error(e); return null; }
   };
   // Vorschau im Charaktermenü (Reiter Haustiere): das Bild „sitzen“ in die 128 × 96 große Fläche
@@ -12473,6 +12529,7 @@ window.__st = st; window.__anim = (o) => animTo(o, 1); window.__fig = () => ({ x
 window.__api = {
   // Stil wechseln (lädt neu) und lesen; nur intern
   setStil: (n) => STYLE.setze(n), stil: () => STYLE.akt,
+  papierschnitt: (o) => PSC.setze(o), // { an, staerke }: Kante und Papierschatten (Pflanzen, Karten, Puppe sofort; Tiertafeln gelten ab Laden), ohne Argument nur lesen
   // Vektorpuppe (C3-3, nur Stil papier): Pose, Zeit und Ansicht festlegen (für das Posenblatt); puppe(null) gibt das Spiel wieder frei. o: { pose, te (s), a (Grad zwischen Blickrichtung und Kamera:
   // 0 vorn, 45 q, 90 Seite, 135 qb, 180 hinten, negativ gespiegelt), x, z, prop, kleid (Liste von Stücken), ch (Figurenwahl), ex (Ausdruck), speed, phase }. Keine Wirkung im Spiel ohne Aufruf.
   puppe: (o) => { if (!PUPPE.an) return null; PUPPE.test = o || null; if (o) { if (o.x != null) { FIG.x = o.x; FIG.z = o.z; FIG.path = []; } PUPPE.S.p0 = ''; } return { posen: Object.keys(PUPPE.POSEN), aktionen: PUPPE.AKTION, info: PUPPE.info() }; },
@@ -12576,7 +12633,7 @@ window.__api = {
   lightsEnds: () => { eveTick(0, 0); const l = lightsG.children.find((o) => o.isLine), p = l && l.geometry.getAttribute('position'); return p ? [[p.getX(0), p.getY(0), p.getZ(0)], [p.getX(p.count - 1), p.getY(p.count - 1), p.getZ(p.count - 1)]] : null; },
   catTexOk: (id) => !!catTex(id, 'sit0'),
   ladderAt: (i) => { const t = GARD.trees[i]; FIG.carry = 'leiter'; FIG.x = t.x + 0.4; FIG.z = t.z + 2; FIG.climb = null; startWork({ what: 'Tcut', pose: 'reach' }, 0); const C = FIG.climb; if (!C) return null; FIG.x = C.x; FIG.z = C.z; return { axis: [t.x, t.z], top: C.top, base: [C.x, C.z], rTop: Math.hypot(C.top[0] - t.x, C.top[2] - t.z), rStem: trunkR(t, C.top[1]), dBase: Math.hypot(C.x - t.x, C.z - t.z) }; },
-  tx: (f) => f({ hog, pile, nestBox, feeder, K, kAn, pflBild, PB, PLAN, INFO, infoDot, get TSIM() { return TSIM; }, get ACTS() { return ACTS; }, get GARD() { return GARD; }, get TACTS() { return TACTS; }, get WX() { return WX; }, set WX(w) { WX = w; }, st, treeYear, treesRun, treePreview, treeProject, pruneSuggest, treeTasks, treeCan, wxYear, genWX, runSim, sortOf, ulOf, OBST, OSORT, OUL, selectTree, renderPanel, bedLight, BEDS, cells, get SIM() { return SIM; }, fruitTo, treeStage, treeMood, phaseOf, mkPhase, resim, harvestByK, WIN, CROP, lookOf, grassDone, grassApply, grassLitres, get MEAD() { return MEAD; }, startMow, heapSim, scene, R, cam, vp, pick, pickTree, objPick, proj, curPPM, hitAt, showFlat, catTex, dogTexFor, slugT, BIRDT, SLUGM, BIRDS, LADY, dogOn, catHere, tapList, objCands, chr, faunaG, drawChr, chrWorn, figDo, treeSpot, bedSpot, FIG, TREES3, pondAmph, pondSpotAt, pondPlaceStart, POND3, gridFree: (x, z) => { buildGrid(); const q = gIdx(x, z); return q >= 0 && !!GRID.free[q]; }, chrY: () => chr.position.y, DOG, CAT, PCAT, ownCats, catWho, dogDays, birdLoss, scareEff, CATS, dogSpots, dogFresh, birdBed, treeYear, get POWER() { return POWER; }, powOk, powerDialog, eveSet, shedKitDialog, get eveK() { return eveK; }, fountainOn, vorkOk, kitOf, LOCS, pvmOf, yieldWhy, mintSpread, LEGUM, PEREN, shedSpotAt, shedShadeEst, shedWalls, shadeAt, shedPlaceStart, CRAFT, pumpOn, mothLoss, hogHome, stG, wallShadow, moodOf, get JOUR() { return JOUR; }, dogMarks, LAUSK, sanDog, buildAt, buildNow, buildEta, kitSteps, UPS, get TANK() { return TANK; }, shedKitDialog, roofShade, hedgeH, hedgeAt, hedgeShadeEst, HEDGE3, bathFull, bathSpotAt, guestsOf, perches, hedgeDialog, waterEff, hahnOn, hoseTap, sprOn, REG, REGIONS, sprSpot, RAST, rastSpot, rastStart, rastEnd, rastGuard, rastAuto, animRast, rastTraceM, rastBird, rastMs, OBJX, wxNow, wdOf, drawDog, DOGFUR, drawCat, CATC, petCatTex, beeT, hogT, ladyT, texFor, SHAPES, TOPV, BLIGHT, PEEPAL, DRYPAL, NPALE, hiTex, CATFUR, shedBuild, sanKit, KIT0, SHEDSIZE, SHEDCOVER, regF }),
+  tx: (f) => f({ CAT, mkFlat, hog, pile, nestBox, feeder, K, kAn, pflBild, PB, PLAN, INFO, infoDot, get TSIM() { return TSIM; }, get ACTS() { return ACTS; }, get GARD() { return GARD; }, get TACTS() { return TACTS; }, get WX() { return WX; }, set WX(w) { WX = w; }, st, treeYear, treesRun, treePreview, treeProject, pruneSuggest, treeTasks, treeCan, wxYear, genWX, runSim, sortOf, ulOf, OBST, OSORT, OUL, selectTree, renderPanel, bedLight, BEDS, cells, get SIM() { return SIM; }, fruitTo, treeStage, treeMood, phaseOf, mkPhase, resim, harvestByK, WIN, CROP, lookOf, grassDone, grassApply, grassLitres, get MEAD() { return MEAD; }, startMow, heapSim, scene, R, cam, vp, pick, pickTree, objPick, proj, curPPM, hitAt, showFlat, catTex, dogTexFor, slugT, BIRDT, SLUGM, BIRDS, LADY, dogOn, catHere, tapList, objCands, chr, faunaG, drawChr, chrWorn, figDo, treeSpot, bedSpot, FIG, TREES3, pondAmph, pondSpotAt, pondPlaceStart, POND3, gridFree: (x, z) => { buildGrid(); const q = gIdx(x, z); return q >= 0 && !!GRID.free[q]; }, chrY: () => chr.position.y, DOG, CAT, PCAT, ownCats, catWho, dogDays, birdLoss, scareEff, CATS, dogSpots, dogFresh, birdBed, treeYear, get POWER() { return POWER; }, powOk, powerDialog, eveSet, shedKitDialog, get eveK() { return eveK; }, fountainOn, vorkOk, kitOf, LOCS, pvmOf, yieldWhy, mintSpread, LEGUM, PEREN, shedSpotAt, shedShadeEst, shedWalls, shadeAt, shedPlaceStart, CRAFT, pumpOn, mothLoss, hogHome, stG, wallShadow, moodOf, get JOUR() { return JOUR; }, dogMarks, LAUSK, sanDog, buildAt, buildNow, buildEta, kitSteps, UPS, get TANK() { return TANK; }, shedKitDialog, roofShade, hedgeH, hedgeAt, hedgeShadeEst, HEDGE3, bathFull, bathSpotAt, guestsOf, perches, hedgeDialog, waterEff, hahnOn, hoseTap, sprOn, REG, REGIONS, sprSpot, RAST, rastSpot, rastStart, rastEnd, rastGuard, rastAuto, animRast, rastTraceM, rastBird, rastMs, OBJX, wxNow, wdOf, drawDog, DOGFUR, drawCat, CATC, petCatTex, beeT, hogT, ladyT, texFor, SHAPES, TOPV, BLIGHT, PEEPAL, DRYPAL, NPALE, hiTex, CATFUR, shedBuild, sanKit, KIT0, SHEDSIZE, SHEDCOVER, regF }),
   // Cozy-Einstieg und Spielspaß: Bildschirmpunkte von Beeten und Feldern, Stimmung, neuer Tag (für Tests)
   bedXY: (n) => { const b = BEDS[n], [x, y] = proj(b.x, b.h, b.z), r = stageEl.getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; },
   cellXY: (k) => { const c = cells[k], [x, y] = proj(c.x, c.b.h + 0.08, c.z), r = stageEl.getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; },

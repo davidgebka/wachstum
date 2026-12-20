@@ -18,6 +18,11 @@ STYLE.stile.papier = {
   regen: '@Wasser#', sonnenbahn: '@Y#', sonneStrahl: '@Y', sonneScheibe: '@Y',
   kompassGrund: '@C/0.9', kompassSchrift: '@K', schatten: '@K#',
   // Licht: echte, weiche Schattenkarte (nur bei Änderung neu gezeichnet, sonst alle 90 Bilder; Bildtafeln im Licht und mit Schatten, C3-2); Nachbearbeitung: Papierkorn, drei Flächenstufen nach Sonnenrichtung
+  // Papierschnitt-Regler (53-papierschnitt.js, C3-6): an, staerke (Faktor 0 bis 2: Schattendeckkraft und Kantenbreite aller Maler); Grundwerte der Tiere (Einheiten der
+  // Tafel, 128 Einheiten Breite = Katze) und der Puppe (Einheiten der Figurenhöhe 1); Pflanzen und Karten: pflanzen.papier
+  papierschnitt: { an: true, staerke: 1,
+    tiere: { schatten: '@PflanzenSchatten', schattenA: 0.3, versatz: [3.5, 4.5], kante: '@Papierkante/0.34', kanteBreit: 0.8 },
+    puppe: { schatten: '@PflanzenSchatten', schattenA: 0.3, versatz: [0.016, -0.02], kante: '@Papierkante', kanteA: 0.34 } },
   licht: { schattenArt: 'karte', karteAlle: 90 },
   nach: { an: true, korn: 0.035, stufen: 3, stufenTief: 0.82, schattenTon: [0.64, 0.56, 0.7], lichtTon: [1, 1, 1], sonnenFlaeche: true, brett: true },
 };

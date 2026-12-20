@@ -17,6 +17,13 @@ const PUPPE = (() => {
   const RM = {}, FUSS = { value: new THREE.Vector3() }, brettMat = (m) => STYLE.brettMat(m, FUSS); // Schatten am Fußpunkt der Puppe lesen
   const rmat = (r) => RM[r] || (RM[r] = brettMat(new THREE.MeshLambertMaterial({ color: PC[r] || '#ff00ff', side: THREE.DoubleSide })));
   const shMat = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }); // Schattenpuppe: nie sichtbar (Ebene 1), nur Tiefe
+  // Papierschnitt (C3-6): Kante (Linien in der Zeichenreihenfolge der Teile) und versetzter Papierschatten (dieselbe Silhouette wie die Schattenpuppe, aber sichtbar,
+  // dunkel, mit Schablone: je Bildpunkt nur einmal gezeichnet, sonst addierte sich die Deckkraft, wo sich Teile überlappen). Werte aus PSC (53-papierschnitt.js).
+  const PSP = PSC.g && PSC.g.puppe || null;
+  const EDGE_SKIP = { K: 1, C: 1, P: 1, Cl: 1 }; // Tinte, Weiß, Rosa, Kleinteile: nur die großen Flächen bekommen die Kante
+  const EDGE = new THREE.LineBasicMaterial({ color: PSP ? PSP.kante : '#ffffff', transparent: true, opacity: 0, depthWrite: false });
+  const SCH = new THREE.MeshBasicMaterial({ color: PSP ? PSP.schatten : '#000000', transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide,
+    stencilWrite: true, stencilRef: 1, stencilFunc: THREE.NotEqualStencilFunc, stencilZPass: THREE.ReplaceStencilOp });
 
   // ---------- Pfadleser für die vtracer-Ausgabe (M m C c L l Z), Zeichen-API wie canvas ----------
   const parse = (d, sp, T) => { const tk = d.match(/[MmCcLlZz]|-?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/g); let i = 0, cmd = '', x = 0, y = 0, sx = 0, sy = 0; const n = () => +tk[i++];
@@ -108,6 +115,9 @@ const PUPPE = (() => {
       roles.forEach(({ r, tag, sp }) => { let mat = rmat(r);
         if (clip) { const pl = new THREE.Plane(); mat = brettMat(new THREE.MeshLambertMaterial({ color: PC[r], side: THREE.DoubleSide, clippingPlanes: [pl] })); (mat.userData.rolle = r); clips.push([pl, jo, clip]); }
         const m = new THREE.Mesh(geoOf(sp), mat); m.position.set(-o2[0], -o2[1], z); m.userData.stilSchatten = 1; m.userData.rolle = r; jo.add(m); (pm[n] = pm[n] || []).push(m); if (tag) tags[tag].push(m); });
+      // Papierschnitt (C3-6): helle Schnittkante als Linien um jede Form des Teils, ein Netz je Teil (bei geteilten Armen nur einmal)
+      if (!(clip && clip[1] < 0)) { const seg = []; roles.filter((b) => !EDGE_SKIP[b.r]).forEach(({ sp }) => sp.toShapes(true).forEach((shp) => { const ex = shp.extractPoints(CURVE); [ex.shape].concat(ex.holes).forEach((pts) => { for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length]; seg.push(a.x, a.y, 0, b.x, b.y, 0); } }); }));
+        if (seg.length) { const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.Float32BufferAttribute(seg, 3)); const ln = new THREE.LineSegments(gg, EDGE); ln.position.set(-o2[0], -o2[1], z + DZ * 0.45); ln.renderOrder = 1; jo.add(ln); (pm[n] = pm[n] || []).push(ln); } }
     };
     const addPart = (n, j, z, clip) => { const p = PUP[v][n]; if (!p) return; const o = OFF[n] || [0, 0], sx = o[2] || 1, ox = p[0] + o[0] + p[2] * (1 - sx) / 2, oy = p[1] + o[1];
       const by = {}; pathsOf(p[4]).forEach((q) => { let tag = null;
@@ -145,9 +155,11 @@ const PUPPE = (() => {
     root.visible = false; return { root, J, clips, tags, faces, props, pm, garm };
   };
   const grp = new THREE.Group(), vis = new THREE.Group(), sh = new THREE.Group(); grp.add(vis); scene.add(grp); scene.add(sh); sh.userData.brettP = 1;
-  const RIG = {}, SRIG = {}; VIEWS.forEach((v) => { RIG[v] = build(v, false); vis.add(RIG[v].root); SRIG[v] = build(v, true); sh.add(SRIG[v].root); });
+  const psh = new THREE.Group(); scene.add(psh); // Papierschatten: Silhouette hinter der Puppe, in der Bildebene versetzt
+  const RIG = {}, SRIG = {}, PRIG = {}; VIEWS.forEach((v) => { RIG[v] = build(v, false); vis.add(RIG[v].root); SRIG[v] = build(v, true); sh.add(SRIG[v].root); PRIG[v] = build(v, true); psh.add(PRIG[v].root); });
   sh.traverse((o) => { if (o.isMesh) o.layers.set(1); });
-  grp.visible = false; sh.visible = false;
+  psh.traverse((o) => { if (o.isMesh) { o.material = SCH; o.castShadow = false; o.layers.set(0); o.userData.brettP = 0; o.renderOrder = -1; } });
+  grp.visible = false; sh.visible = false; psh.visible = false;
   let dreiecke = 0; vis.traverse((m) => { if (m.isMesh) dreiecke += (m.geometry.index ? m.geometry.index.count : m.geometry.attributes.position.count) / 3; });
 
   // ---------- Bewegungen: Gelenkwinkel als Schlüsselbilder ----------
@@ -257,7 +269,7 @@ const PUPPE = (() => {
   // Kleidungssatz: Liste von Stücknamen (null/leer = ohne)
   const setK = (list) => { const on = list || [], key = on.join(','); if (key === S.sat) return; S.sat = key;
     const verd = new Set(on.flatMap((kn) => (D.KLEID[kn] ? D.KLEID[kn].verdeckt : [])));
-    [RIG, SRIG].forEach((SS) => Object.values(SS).forEach((rg) => { rg.garm.forEach(([kn, m]) => { m.visible = on.includes(kn); }); Object.entries(rg.pm).forEach(([n, ms]) => ms.forEach((m) => { m.visible = !verd.has(n); })); })); };
+    [RIG, SRIG, PRIG].forEach((SS) => Object.values(SS).forEach((rg) => { rg.garm.forEach(([kn, m]) => { m.visible = on.includes(kn); }); Object.entries(rg.pm).forEach(([n, ms]) => ms.forEach((m) => { m.visible = !verd.has(n); })); })); };
   // Hautton und Haarfarbe der gewählten Figur auf die Rollenmaterialien (Teile am Ellbogen haben eigene Materialien wegen der Schnittebene)
   const clipMats = []; vis.traverse((o) => { if (o.isMesh && o.material.clippingPlanes && o.material.clippingPlanes.length) clipMats.push(o.material); });
   const farben = (ch) => { const sk = CHR.skin[ch.skin], hc = CHR.hairC[ch.hairC], mix = (a, b, t) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), t).getHexString();
@@ -305,9 +317,13 @@ const PUPPE = (() => {
     const sun = sunL.position, sa = Math.atan2(sun.x, sun.z), [sv, sfl] = MV(S.hd - wende, sa);
     VIEWS.forEach((w) => { RIG[w].root.visible = w === v; SRIG[w].root.visible = w === sv; });
     applyPose(RIG[v], o, true); applyPose(SRIG[sv], Object.assign({}, o, { v: sv, A: conv(sv) }), false);
+    const fs = PSC.f(); psh.visible = fs > 0; EDGE.opacity = Math.min(1, (PSP ? PSP.kanteA : 0) * fs); SCH.opacity = PSP ? PSC.sA(PSP.schattenA) : 0; // Papierschnitt-Regler
+    if (fs > 0 && PSP) { VIEWS.forEach((w) => { PRIG[w].root.visible = w === v; }); applyPose(PRIG[v], o, false); }
     // Platz und Größe
     const comp = 1 / Math.max(0.5, Math.cos(st.el * Math.PI / 180));
     grp.position.set(s.x, s.y, s.z); grp.rotation.set(0, azr, 0); grp.scale.set(HEIGHT * fl, HEIGHT * comp, HEIGHT); grp.visible = true;
+    if (fs > 0 && PSP) { cam.updateMatrixWorld(); const ce = cam.matrixWorld.elements, cb = camDir(st.az, st.el), dx = PSP.versatz[0] * HEIGHT, dy = PSP.versatz[1] * HEIGHT, bk = 0.03;
+      psh.position.set(s.x + ce[0] * dx - cb.x * bk, s.y + ce[1] * dx + dy - cb.y * bk, s.z + ce[2] * dx - cb.z * bk); psh.rotation.set(0, azr, 0); psh.scale.set(HEIGHT * fl, HEIGHT * comp, HEIGHT); }
     sh.position.set(s.x, s.y, s.z); sh.rotation.set(0, sa, 0); sh.scale.set(HEIGHT * sfl, HEIGHT, HEIGHT); sh.visible = true;
     FUSS.value.set(s.x, s.y, s.z);
     grp.updateMatrixWorld(true);
@@ -317,7 +333,7 @@ const PUPPE = (() => {
     if (STYLE.karte && (s.moving || pn !== 'idle' || S.tp < 0.5)) STYLE.karte.offen = true;
     S.info = { v, sv, pose: pn, ex: o.ex };
   };
-  const aus = () => { grp.visible = false; sh.visible = false; };
+  const aus = () => { grp.visible = false; sh.visible = false; psh.visible = false; };
   return { an: true, dreiecke, farbe: (r) => (RM[r] ? '#' + RM[r].color.getHexString() : null), grp, sh, tick, aus, setK, farben, kleidFuer, hand: HAND, POSEN, AKTION, HALT, PROPS, S, RIG, SRIG, MV, KLEID: D.KLEID, info: () => S.info };
 })();
 

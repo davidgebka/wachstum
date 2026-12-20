@@ -274,3 +274,6 @@ Automatisch, für jedes neue Teil und jede Bewegung:
 - **Farbe:** Karten sind graue Masken, die Farbe kommt je Karte aus der Rolle (Laub, Herbst, Blüte, Frucht, Rinde); Jahreszeiten ändern die Farbe, nicht das Bild. Igel, Kot, Laubhaufen, Nistkasten und Futterhaus haben feste Rollenfarben.
 - **Stufen** nach Gerätepixeln: Baum nach Kronenradius (7 und 26 px), Wiese nach Büschelbreite (5 und 11 px, fern nur hohes Gras); Blüten und Früchte nie unter etwa 3,4 px.
 - **Alte Körper** bleiben als unsichtbare Träger (nur Schattenkarte) für Treffer und Schatten.
+
+### Papierschnitt-Regler (C3-6)
+- **Ein Regler für Kante und Papierschatten:** Gruppe `papierschnitt` im Stil papier (`an`, `staerke` 0 bis 2) plus Grundwerte für Tiere und Puppe; Pflanzen und Karten haben ihre in `pflanzen.papier`. Alle Maler fragen `PSC.f()`, `PSC.sA(a)`, `PSC.kw(w)` (`53-papierschnitt.js`). Neue Figuren, Tiere oder Dinge in Papierschnitt lesen von dort, keine eigenen Schattenwerte. Aus: `an: false` oder `staerke: 0`; stärker: `staerke` bis 2. Zur Laufzeit `__api.papierschnitt({ an, staerke })` (Tiertafeln gelten ab Laden), zum Prüfen `?schnitt=<Faktor>`.

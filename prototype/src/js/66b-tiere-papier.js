@@ -162,7 +162,7 @@ const HUND = (() => {
       if (base === 'lie' && n) { g.translate(W0 / 2, H0); g.scale(1, 1.02); g.translate(-W0 / 2, -H0); }
       g.translate(W0 / 2 - fr.ax * SK, H0 - fr.h * SK); g.scale(SK, SK);
       pathsOf(name).forEach(([r, p]) => { g.fillStyle = col[r] || PC[r] || '#ff00ff'; g.fill(p); });
-      g.restore(); const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
+      g.restore(); PSC.tafel(c, 5); const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
     } catch (e) { console.error(e); return null; }
   };
   // Vorschau im Charaktermenü (Reiter Haustiere): das Bild „sitzen“ in die 128 × 96 große Fläche
