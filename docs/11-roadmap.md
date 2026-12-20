@@ -80,11 +80,12 @@ Liste von David vom 20.12. Etappe 3b beginnt, sobald der laufende Auftrag aus Et
 - Ob am Ende `acht` die Standardpalette wird, entscheidet David nach U3. Die Kontrastschwäche Frucht rot auf Erde (1,33 in `acht`) ist dabei mitzuprüfen.
 
 ### Reihenfolge in 3b
-1. F3 und F6 Figur-Editor und Puppe (zusammen; Ursachen bestätigt, F6 ist mittelgroß wegen Frisuren und Extras) F1 Folgen und F7 doppeltes Zuschauen (zusammen, klein; F1 erst nachstellen).
-2. F2 helle Ränder und F4 Hecke (beide in den Kartentafeln, zusammen anfassen).
-3. F5 abstrakte Schlagschatten (mittel, eigener Auftrag mit Bildvergleich).
-4. U1–U4 Oberfläche (mittel bis groß; U3 braucht Davids Wahl).
-5. V1 und V2 zum Schluss, dann Veröffentlichung als **0.18**.
+1. F3 und F6 Figur-Editor und Puppe (zusammen; Ursachen bestätigt, F6 ist mittelgroß wegen Frisuren und Extras), dazu F1 Folgen und F7 doppeltes Zuschauen (zusammen, klein; F1 erst nachstellen).
+2. U1 zweites Interface-Review, früh, damit seine Befunde in die übrigen Schritte einfließen.
+3. F2 helle Ränder und F4 Hecke (beide in den Kartentafeln, zusammen anfassen).
+4. F5 abstrakte Schlagschatten (mittel, eigener Auftrag mit Bildvergleich).
+5. U2–U4 Oberfläche an den neuen Stil angleichen (mittel bis groß; U3 braucht Davids Wahl).
+6. V1 und V2 zum Schluss, dann Veröffentlichung als **0.18**.
 
 Abnahme wie in Etappe 3: Build ohne Abweichung, Vergleichsstand unverändert (rein optisch), Bildvergleich klassisch 0 Pixel, Papier-Referenzen bewusst neu aufgenommen, volle Testreihe grün.
 
