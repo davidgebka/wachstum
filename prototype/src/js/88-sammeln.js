@@ -11,9 +11,9 @@ dlg.addEventListener('close', () => { if (dlgClose) { const f = dlgClose; dlgClo
 // Eine Meldung mit Knopf („Rückgängig“ …) wird nicht überschrieben: was währenddessen kommt, wartet dahinter
 let toastT = 0, toastUndo = false, toastAt = 0, toastQT = 0; const toastQ = [];
 const toastEnd = () => { clearTimeout(toastT); $('#toast').classList.remove('on'); toastUndo = false; if (toastQ.length) { clearTimeout(toastQT); toastQT = setTimeout(toastNext, 250); } };
-const toast = (t, fn, label, ms) => {
+const toast = (t, fn, label, ms, vorn) => { // vorn: sofort zeigen (Antwort auf den eigenen Knopf), was wartet, kommt danach
   const el = $('#toast'), now = performance.now();
-  if (!fn && (toastUndo || (el.classList.contains('on') && now - toastAt < 1600))) { if (toastQ.length < 8) toastQ.push(t); if (!toastUndo) { clearTimeout(toastQT); toastQT = setTimeout(toastNext, 1700 - (now - toastAt)); } return; }
+  if (!fn && !vorn && (toastUndo || (el.classList.contains('on') && now - toastAt < 1600))) { if (toastQ.length < 8) toastQ.push(t); if (!toastUndo) { clearTimeout(toastQT); toastQT = setTimeout(toastNext, 1700 - (now - toastAt)); } return; }
   el.textContent = t; el.classList.toggle('act', !!fn); toastAt = now; toastUndo = !!fn;
   if (fn) { const b = document.createElement('button'); b.textContent = label || 'Rückgängig'; b.onclick = () => { toastEnd(); fn(); }; el.appendChild(b); }
   // Handy: über dem Blatt statt über Listen und Zeitknöpfen

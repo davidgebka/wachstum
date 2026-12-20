@@ -271,7 +271,7 @@ ACT.czRund = () => {
   try { const done = new Set(); let l = list; for (let pass = 0; pass < 3 && l.length; pass++) { l.forEach((t) => { done.add(t.key); czRun(t); n++; }); l = rgList(d).filter((t) => !done.has(t.key)); } } finally { const an = figRec; figRec = null;
     // gleiche Stelle nur einmal, höchstens sechs Stationen; Werkzeuge holt sie trotzdem
     const seen = new Set(); rgQ = an.filter((a) => { const k = a[0] ? Math.round(a[0].x * 2) + ',' + Math.round(a[0].z * 2) : '-'; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 6); }
-  toast('Rundgang: ' + n + (n === 1 ? ' Handgriff' : ' Handgriffe') + ' erledigt.');
+  toast('Rundgang: ' + n + (n === 1 ? ' Handgriff' : ' Handgriffe') + ' erledigt.', null, null, 7000, true); // vor den Ziel- und Rezept-Meldungen, die der Rundgang auslöst
   refresh(true);
 };
 const rgTick = () => { if (rgQ.length && !FIG.path.length && !FIG.act && !FIG.queue && isCozy()) figDo(...rgQ.shift()); };

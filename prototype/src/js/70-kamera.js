@@ -92,9 +92,12 @@ const hitAt = (x, y) => {
   const tl = faunaG.visible && !st.roots ? tapList() : [];
   tl.forEach((e) => {
     const [m, cy, size] = e, h = rayHit(rc, m); if (h) { out.push({ k: 'tier', ref: e, dist: h.distance - 0.002 }); return; }
-    if ((m.isSprite ? m.scale.x : m.userData.w || size) * ppm < 14) { const p = m.position, [px, py] = proj(p.x, p.y + cy + (m.userData.h || 0) * 0.35, p.z); if (Math.hypot(px - x, py - y) < 7) out.push({ k: 'tier', ref: e, dist: p.clone().sub(org).dot(dir) - 0.002 }); }
+    if ((m.isSprite ? m.scale.x : m.userData.w || size) * ppm < 14) { const p = m.position, [px, py] = proj(p.x, p.y + cy + (m.userData.h || 0) * 0.35, p.z); if (Math.hypot(px - x, py - y) < 7) out.push({ k: 'tier', ref: e, dist: p.clone().sub(org).dot(dir) - 0.002, klein: Math.hypot(px - x, py - y) < 3 }); }
   });
-  if (!out.length) {
+  // Mindestfläche: ein kleines Tier (Schnecke) geht einer Pflanze an der Stelle vor, einem Beet nicht
+  out.forEach((q) => { if (q.klein) out.forEach((o) => { if (o.k === 'pflanze' && o.dist - 0.002 < q.dist) q.dist = o.dist - 0.002; }); });
+  // Die Trefferfläche der Gärtnerin ist ein Sprite (in papier das Bild einer Pose, größer als die Puppe): trifft nur sie, zählt ein Tier im Radius trotzdem vorn (Katze neben ihr streicheln)
+  if (!out.length || (out.every((q) => q.k === 'figur'))) {
     let best = null, bd = 1e9;
     tl.forEach((e) => { const [m, cy, size] = e, p = m.position, [px, py] = proj(p.x, p.y + cy + (m.userData.h || 0) * 0.35, p.z), r = Math.max(16, size * ppm * 0.6), dist = Math.hypot(px - x, py - y); if (dist < r && dist < bd) { bd = dist; best = e; } });
     if (best) out.push({ k: 'tier', ref: best, dist: 0 });
