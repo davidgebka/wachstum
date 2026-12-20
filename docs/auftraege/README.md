@@ -166,6 +166,14 @@ Bekannte Punkte zum Start: Tutorialbox verdeckt auf dem Handy die Knöpfe oben r
 - **Prüfung:** Standard unverändert: `sued-sommer`, `sued-sommer-handy`, `sued-beet-nah`, `sued-nacht`, `sued-regen` in papier aufgenommen (`BV_OUT`), pixelgleich zu `stil/bildvergleich/papier/` (Unterschied leer). Konsole bei `?palette=quatsch`: Warnung, keine Fehler.
 - **Offen:** Kontrast Frucht rot/Erde in `acht` schwach (1,33), nicht nachgebessert; die UI-Farben bleiben klassisch und gehören nicht zur Palette; die gemalten Tiertafeln tragen den Papierschnitt-Wert beim Laden (wie C3-6). Volle Testreihe 225 von 225 grün (16,3 min), `vergleichen` klassisch 26 Szenen 0 (bekannte 2 Pixel `sued-regen`, 2 `sued-garten-winter`).
 
+### C3-8 Menü Darstellung, Zugang zum Charakter-Editor (erledigt)
+- **Klickweg:** Gärtnern, Gartenkarte, „Mehr“, dann „Darstellung“ (`ACT.darst`, `85l-darstellung.js`, Eintrag in `MEHR` in `85k-mehr.js`). Eine eigene Einstellungs-Ecke gibt es nicht. Bild: `docs/stil/c3-8-darstellung.jpg` (Desktop und Handy).
+- **Inhalt:** Stil (Papier, Klassisch), Palette (Standard zuerst, dann alle aus `STYLE.labor`; nur im Papier-Stil, sonst ausgegraut mit Hinweis), Papierschnitt (Regler 0 bis 2, Schritt 0,25, Schalter an/aus). Stil und Palette schreiben `wachstum-stil` und `wachstum-palette`, rufen vorher `save()` und laden neu (Adresswerte `?stil=`/`?palette=` werden dabei aus der Adresse entfernt, sonst überstimmten sie die Wahl). Der Regler wirkt sofort über `PSC.setze`, Tiertafeln erst beim nächsten Laden (Hinweis im Menü).
+- **Papierschnitt, wer gewinnt:** `?schnitt=` (nur dieser Aufruf) vor der gespeicherten Wahl `wachstum-schnitt` (`{ an, staerke }`, wird bei der ersten Bedienung des Reglers angelegt, gelesen in `53-papierschnitt.js`) vor den Werten der Palette (`effekte.papierschnitt`) vor dem Stil. Ohne Bedienung bleibt alles wie vorher. Bedienelemente mindestens 44 px, Gruppen und Regler mit `aria-label`/`aria-pressed`.
+- **Charakter-Editor:** Das Objektmenü der Figur gab es schon (`OBJX` `fig` in `91b-rast.js`); neuer erster Eintrag „Aussehen ändern“ (`chrEdit(false)`). Außerdem „Figur anpassen“ in „Mehr“. Der Knopf unten in der Leiste bleibt. Liegt ein Baum vor der Figur, gewinnt beim Antippen der Baum (Regel „vorderster Treffer“).
+- **Haken:** keine neuen. Test: `tests/darstellung.spec.js` (5 Tests).
+- **Prüfung:** `vergleichen` klassisch 26 von 26 Szenen 0 (bekannte 2 Pixel `sued-regen`, 2 `sued-garten-winter`); `sued-sommer`, `sued-sommer-handy`, `sued-beet-nah`, `sued-nacht` in papier (`BV_OUT`) pixelgleich zu den Referenzen.
+
 ## Etappe 4: Weltkarte und Meine Gärten (D3, R8, A3)
 **Status:** wartet auf Etappe 3. Braucht den neuen Look für die Weltkarte. Die Regionsnamen in Landessprache stehen in `11-roadmap.md` (D3).
 

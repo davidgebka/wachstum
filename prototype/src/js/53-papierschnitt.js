@@ -30,4 +30,6 @@ const PSC = {
   // Änderung zur Laufzeit melden (Pflanzen, Karten, Puppe melden sich mit einer Funktion an)
   setze(o) { if (o) { if (o.an !== undefined) this.an = !!o.an; if (o.staerke !== undefined) this.staerke = +o.staerke; } this.hooks.forEach((fn) => { try { fn(); } catch (e) { console.error(e); } }); return { an: this.an, staerke: this.staerke, f: this.f() }; },
 };
+// Gespeicherte Wahl aus dem Menü „Darstellung“ (localStorage 'wachstum-schnitt' = { an, staerke }): sie gewinnt vor der Palette und dem Stil, ?schnitt= gewinnt vor ihr.
+try { const w = JSON.parse(localStorage.getItem('wachstum-schnitt') || 'null'); if (w && PSG) { if (typeof w.an === 'boolean') PSC.an = w.an; if (isFinite(+w.staerke)) PSC.staerke = Math.max(0, Math.min(2, +w.staerke)); } } catch (e) { /* ohne Speicher */ }
 try { const q = new URLSearchParams(location.search).get('schnitt'); if (q !== null && q !== '' && isFinite(+q)) { PSC.staerke = +q; PSC.an = true; } } catch (e) { /* ohne Adresse */ }
