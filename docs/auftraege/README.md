@@ -12,6 +12,7 @@ Die Aufträge zerlegen `11-roadmap.md` in Etappen. Jeder Auftrag ist so geschrie
 ## Arbeitsweise
 - Ein Chat mit dem großen Modell plant, schreibt Aufträge (Briefs) und prüft; Sonnet-Agenten setzen die Briefs um und committen lokal, ohne zu pushen.
 - Geprüft wird vor jedem Push selbst: Build ohne Abweichung, Vergleichsstand, volle Testreihe, Screenshots ansehen.
+- Seit 20.12. (David): Die eigene volle Testreihe vor dem Push darf entfallen, wenn sie nichts Neues zeigen würde, etwa wenn der Agent sie auf genau diesem Stand grün hatte (`tests/test-results/.last-run.json`) oder der Commit nur Doku und Bilder ändert. Dann selbst: Build ohne Abweichung, Vergleichsstand, Bildvergleich klassisch und die betroffenen Tests einzeln mit Wiederholung. Tests im Code bleiben unangetastet (nicht löschen, nicht überspringen).
 - Testschnittstelle: `window.__api` (`99-start.js`), z. B. `tx((o) => …)` für Zugriff auf `st`, `GARD`, `FIG`; der Code liegt in einem gemeinsamen Scope, nicht global.
 
 ## Grundregeln für jeden Auftrag
