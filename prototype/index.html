@@ -13390,17 +13390,22 @@ const meadowDraw = () => {
   for (let q = 0; q < MEAD.ok.length; q++) {
     if (!MEAD.ok[q]) continue;
     const i = q % MEAD.nx, j = (q - i) / MEAD.nx, x = MEAD.x0 + i * s, z = MEAD.z0 + j * s, J = MEAD.jit, w = MEAD.wear[q], H = grassH(q, now), h = (0.014 + 0.12 * H) * (1 - 0.8 * w) * (snow ? 0.4 : 1);
-    const edge = i <= 1 || j <= 1 || i >= MEAD.nx - 2 || j >= MEAD.nz - 2;
-    const keepTuft = !ruhig || (H > 0.56 && w < 0.25 && (edge || J[q * 4 + 3] < 0.14));
+    const edge = i <= 1 || j <= 1 || i >= MEAD.nx - 2 || j >= MEAD.nz - 2 || !MEAD.ok[q - 1] || !MEAD.ok[q + 1] || !MEAD.ok[q - MEAD.nx] || !MEAD.ok[q + MEAD.nx];
+    const edgeFade = Math.max(0, Math.min(1, (H - 0.46) / 0.14));
+    const keepTuft = !ruhig || (w < 0.25 && ((edge && H > 0.46) || (H > 0.56 && J[q * 4 + 3] < 0.14)));
     for (let t = 0; t < 2; t++) {
       const jx = (J[q * 4 + t] - 0.5) * s * 0.9, jz = (J[q * 4 + 1 + t] - 0.5) * s * 0.9;
       mObj.position.set(x + jx, 0, z + jz); mObj.rotation.set(w * 0.9 * (J[q * 4 + 2] - 0.5), J[q * 4 + 2] * 6.28 + t, w * 0.9 * (J[q * 4 + 3] - 0.5));
-      if (keepTuft && (!ruhig || t === 0)) mObj.scale.set(0.1 + 0.04 * H, h * (0.8 + 0.4 * J[q * 4 + t]), 0.1 + 0.04 * H);
-      else mObj.scale.setScalar(0.0001);
+      const useT = !ruhig || t === 0 || (edge && H > MOWH);
+      if (keepTuft && useT) {
+        const edgeBoost = ruhig && edge ? 1.28 * edgeFade : 1;
+        const wSc = (0.1 + 0.045 * H) * (ruhig && edge ? 1.15 : 1);
+        mObj.scale.set(wSc, h * (0.8 + 0.4 * J[q * 4 + t]) * edgeBoost, wSc);
+      } else mObj.scale.setScalar(0.0001);
       mObj.updateMatrix(); MEAD.mesh.setMatrixAt(k, mObj.matrix);
       mCol.copy(base).lerp(mGreen, 0.3 + 0.15 * H).multiplyScalar(0.98 + 0.12 * J[q * 4 + 3 - t]); if (H > 0.55) mCol.lerp(mTall, (H - 0.55) * 0.9); if (w > 0.3) mCol.lerp(mDry, (w - 0.3) * 0.5); MEAD.mesh.setColorAt(k, mCol); k++;
     }
-    const on = bloom && H > 0.5 && w < 0.3 && J[q * 4 + 2] < (ruhig ? 0.09 : 0.2) + (H - 0.5) * (ruhig ? 0.18 : 0.5);
+    const on = bloom && H > 0.5 && w < 0.3 && J[q * 4 + 2] < (ruhig ? (edge ? 0.16 : 0.08) : 0.2) + (H - 0.5) * (ruhig ? 0.22 : 0.5);
     mObj.position.set(x + (J[q * 4] - 0.5) * s * 0.9, h * 0.95, z + (J[q * 4 + 1] - 0.5) * s * 0.9); mObj.rotation.set(0, 0, 0); mObj.scale.setScalar(on ? 0.8 + 0.5 * J[q * 4 + 1] : 0.0001); mObj.updateMatrix(); MEAD.fl.setMatrixAt(f++, mObj.matrix);
   }
   MEAD.mesh.instanceMatrix.needsUpdate = true; if (MEAD.mesh.instanceColor) MEAD.mesh.instanceColor.needsUpdate = true; MEAD.fl.instanceMatrix.needsUpdate = true; if (MEAD.fl.instanceColor) MEAD.fl.instanceColor.needsUpdate = true;
