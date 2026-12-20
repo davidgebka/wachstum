@@ -28,8 +28,9 @@ const GARTEN = () => window.__api.tx((o) => {
 const SZ = [
   ['obst-sommer', 175, 'baum', 520, 380], ['obst-fruehling', 117, 'baum', 520, 380], ['obst-herbst', 288, 'baum', 520, 380], ['obst-winter', 15, 'baum', 520, 380],
   ['obstgarten', 245, 'garten', 700, 440], ['hecke-sommer', 175, 'hecke', 520, 380], ['hecke-winter', 15, 'hecke', 520, 380], ['wiese', 150, 'wiese', 520, 380],
-  ['stufen-fruehling', 117, 'stufen', 760, 300], ['stufen-sommer', 245, 'stufen', 760, 300], ['stufen-herbst', 288, 'stufen', 760, 300], ['stufen-winter', 15, 'stufen', 760, 300],
-  ['herbst', 288, 'garten', 700, 440], ['winter', 15, 'garten', 700, 440], ['igel', 140, 'igel', 360, 260], ['laub', 140, 'laub', 360, 260], ['nistkasten', 140, 'nest', 300, 240], ['futterhaus', 330, 'futter', 300, 240]
+  ['herbst', 288, 'garten', 700, 440], ['winter', 15, 'garten', 700, 440], ['igel', 140, 'igel', 360, 260], ['laub', 140, 'laub', 360, 260], ['nistkasten', 140, 'nest', 300, 240], ['futterhaus', 330, 'futter', 300, 240],
+  // zuletzt: pflanzt fünf Bäume um und ändert den Garten für alle folgenden Szenen
+  ['stufen-fruehling', 117, 'stufen', 760, 300], ['stufen-sommer', 245, 'stufen', 760, 300], ['stufen-herbst', 288, 'stufen', 760, 300], ['stufen-winter', 15, 'stufen', 760, 300]
 ];
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
@@ -59,7 +60,7 @@ const SZ = [
         if (ans === 'wiese') return { x: -1.5, y: 0, z: 1.0, ppm: 230 };
         if (ans === 'garten') return { x: 0, y: 0.5, z: 0.5, ppm: 62 };
         if (ans === 'igel') return o.hog.visible ? { x: o.hog.position.x, y: 0.1, z: o.hog.position.z, ppm: 380 } : { x: o.pile.position.x, y: 0.1, z: o.pile.position.z, ppm: 380 };
-        if (ans === 'laub') return { x: o.pile.position.x, y: 0.1, z: o.pile.position.z, ppm: 360 };
+        if (ans === 'laub') return { x: o.pile.position.x, y: 0.22, z: o.pile.position.z, ppm: 280 };
         if (ans === 'nest') { const n = o.scene.getObjectByProperty('isNest', true); return null; }
         return null; }); }, [tag, ans]);
       let p = v;
@@ -67,8 +68,12 @@ const SZ = [
       if (!p) { console.log(name, 'nicht gefunden'); continue; }
       const AV = { igel: [215, 70], laub: [215, 70], nest: [Number(process.env.BV_NAZ || 35), 22], futter: [35, 22] }[ans] || [null, null];
       await page.evaluate(([p, av]) => { window.__anim({ tx: p.x, ty: p.y, tz: p.z, ppm: p.ppm, az: av[0] == null ? window.__st.az : av[0], el: av[1] == null ? window.__st.el : av[1] }); window.__schritt(60); }, [p, AV]);
+      if (ans === 'igel') for (let k = 0; k < 3; k++) { // der Igel läuft: Kamera ihm nachführen, bis er im Bild steht
+        const q = await page.evaluate(() => window.__api.tx((o) => (o.hog.visible ? { x: o.hog.position.x, y: 0.1, z: o.hog.position.z } : null))); if (!q) break;
+        await page.evaluate(([q, av]) => { window.__anim({ tx: q.x, ty: q.y, tz: q.z, ppm: 380, az: av[0], el: av[1] }); window.__schritt(40); }, [q, AV]); }
       const sz = await page.evaluate(() => ({ w: window.innerWidth, h: window.innerHeight }));
       await page.screenshot({ path: path.join(OUT, name + '.png'), clip: { x: sz.w / 2 - W / 2 - 100, y: sz.h / 2 - H / 2, width: W, height: H } });
+      if (process.env.BV_DBG) console.log(name, JSON.stringify(await page.evaluate(() => window.__api.tx((o) => Object.values(o.TREES3).map((T) => [T.shown, T.fwT, T.fw, T.fade, T.t.x.toFixed(1), T.t.z.toFixed(1)])))));
       console.log(name, 'ok');
     }
     if (fehler.length) { console.error(fehler.join('\n')); rc = 1; }
