@@ -13,7 +13,7 @@ const loop = (now) => {
   if (now - lastSave > 5000) { lastSave = now; save(); }
   if (st.realCal && now - lastCal > 30000) { lastCal = now; syncCal(false); }
   // Figur und Sprechblase sind reine Darstellung: ein Fehler dort darf die Zeit nie anhalten
-  animCritters(now); animWeather(now, dt); try { figTick(now, dt); bubbleTick(now); } catch { chr.visible = false; chrTool.visible = false; bubble.hidden = true; }
+  animCritters(now); animWeather(now, dt); try { figTick(now, dt); bubbleTick(now); } catch { chr.visible = false; chrTool.visible = false; bubble.hidden = true; if (PUPPE.an) PUPPE.aus(); }
   try { lifeTick(now, dt); } catch (e) { if (!lifeErr++) console.error(e); }
   try { animFauna(now, dt); } catch (e) { if (!faunaErr++) console.error(e); faunaG.visible = false; }
   try { fadeTick(now, dt); } catch (e) { if (!fadeErr++) console.error(e); }
@@ -48,6 +48,11 @@ window.__st = st; window.__anim = (o) => animTo(o, 1); window.__fig = () => ({ x
 window.__api = {
   // Stil wechseln (lädt neu) und lesen; nur intern
   setStil: (n) => STYLE.setze(n), stil: () => STYLE.akt,
+  // Vektorpuppe (C3-3, nur Stil papier): Pose, Zeit und Ansicht festlegen (für das Posenblatt); puppe(null) gibt das Spiel wieder frei. o: { pose, te (s), a (Grad zwischen Blickrichtung und Kamera:
+  // 0 vorn, 45 q, 90 Seite, 135 qb, 180 hinten, negativ gespiegelt), x, z, prop, kleid (Liste von Stücken), ch (Figurenwahl), ex (Ausdruck), speed, phase }. Keine Wirkung im Spiel ohne Aufruf.
+  puppe: (o) => { if (!PUPPE.an) return null; PUPPE.test = o || null; if (o) { if (o.x != null) { FIG.x = o.x; FIG.z = o.z; FIG.path = []; } PUPPE.S.p0 = ''; } return { posen: Object.keys(PUPPE.POSEN), aktionen: PUPPE.AKTION, info: PUPPE.info() }; },
+  puppeScreen: () => proj(chr.position.x, 0.3 / Math.max(0.5, Math.cos(st.el * Math.PI / 180)), chr.position.z),
+  puppeInfo: () => (PUPPE.an ? { posen: Object.keys(PUPPE.POSEN), kleid: Object.keys(PUPPE.KLEID), dreiecke: PUPPE.dreiecke, farben: ['S', 'Sd', 'B', 'R', 'Y', 'G'].map((r) => r + ' ' + PUPPE.farbe(r)).join(' '), info: PUPPE.info() } : null),
   // Schattenkarte und Tafeln (C3-2): wie oft die Karte neu gezeichnet wurde, wie viele Tafeln und Schattenwerfer es gibt; messe(n) = mittlere ms je Bild über n echte Bilder
   stilInfo: () => ({ stil: STYLE.akt, karteZeichnungen: STYLE.zahl || 0, bretter: STYLE.karte ? STYLE.karte.bretter.length : 0, werfer: STYLE.karte ? STYLE.karte.bretter.filter((e) => e.p.visible).length : 0 }),
   messe: (n) => new Promise((ok) => { let i = 0, t0 = 0; const z0 = STYLE.zahl || 0; const f = (t) => { if (i === 0) t0 = t; if (++i > n) return ok({ ms: (t - t0) / n, karte: (STYLE.zahl || 0) - z0, info: window.__api.renderInfo() }); requestAnimationFrame(f); }; requestAnimationFrame(f); }),

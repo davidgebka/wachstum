@@ -85,8 +85,13 @@ STYLE.nachAn = function (R, nc) {
     if (!typ) return;
     Object.assign(s.uniforms, U, { uBasic: { value: typ === 'basic' ? 1 : 0 } });
     if (this.userData.brett) { // Bildtafel (Sprite oder Fläche mit Bild): eigener Lichtweg
-      s.vertexShader = BRETT_VKOPF + s.vertexShader.replace('#include <fog_vertex>', BRETT_VENDE);
-      s.fragmentShader = NACH_KOPF.replace('varying vec3 vNW;\n', 'const vec3 vNW = vec3(0.,1.,0.);\n') + BRETT_FKOPF + s.fragmentShader.replace('#include <fog_fragment>', BRETT_ENDE);
+      // mit userData.fuss (Puppe, C3-3) liest jedes Teil den Schatten am gemeinsamen Fußpunkt statt am eigenen Ursprung (Teile hängen an Gelenken in anderer Höhe)
+      if (this.userData.fuss) { s.uniforms.uFuss = this.userData.fuss; s.vertexShader = 'uniform vec3 uFuss;\n' + BRETT_VKOPF + s.vertexShader.replace('#include <fog_vertex>', BRETT_VENDE.replace('modelMatrix[3].xyz', 'uFuss')); }
+      else s.vertexShader = BRETT_VKOPF + s.vertexShader.replace('#include <fog_vertex>', BRETT_VENDE);
+      const kopf = NACH_KOPF.replace('varying vec3 vNW;\n', 'const vec3 vNW = vec3(0.,1.,0.);\n');
+      // Lambert bringt <packing> selbst mit (ohne Schutz gegen doppeltes Einbinden): dann hinter dessen Einbindung einsetzen
+      if (typ === 'lit') s.fragmentShader = kopf + s.fragmentShader.replace('#include <packing>', '#include <packing>\n' + BRETT_FKOPF.replace('#include <packing>\n', '')).replace('#include <fog_fragment>', BRETT_ENDE);
+      else s.fragmentShader = kopf + BRETT_FKOPF + s.fragmentShader.replace('#include <fog_fragment>', BRETT_ENDE);
       return;
     }
     if (typ === 'lit') s.vertexShader = 'varying vec3 vNW;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef USE_INSTANCING\nvNW = normalize(mat3(modelMatrix) * mat3(instanceMatrix) * normal);\n#else\nvNW = normalize(mat3(modelMatrix) * normal);\n#endif');
@@ -137,6 +142,11 @@ STYLE.brett = function (obj, o) {
   this.karte.scene.add(p);
   this.karte.bretter.push({ q: obj, alt: o.alt || null, art: o.art || 'flach', fest: !!o.fest, p, dm, k: [0, 0, 0, 0, 0, 0, 0] });
   return obj;
+};
+// Material einer Gelenkfigur (Puppe) als Tafel ins Licht stellen: wie brett, nur mit gemeinsamem Fußpunkt `fuss` ({ value: Vector3 }). Ohne Tafel-Licht (klassisch) tut es nichts.
+STYLE.brettMat = function (m, fuss) {
+  if (!this.brettAn || !this.karte) return m;
+  m.userData.brett = true; m.userData.fuss = fuss; m.customProgramCacheKey = () => 'brettF'; m.needsUpdate = true; return m;
 };
 STYLE.brettWeg = function (obj) {
   const K = this.karte; if (!K) return;

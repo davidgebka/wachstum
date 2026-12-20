@@ -1,0 +1,19 @@
+{
+  "_hilfe": "Farbrollen der Vektorpuppe. Je Rolle: [Hex in 'klassisch' (nur Rückfall, die Puppe erscheint dort nie), Verweis in der Palette 'papier']. puppe-export.py prüft, dass jede Rolle in den Teilen, in der Kleidung und in den Requisiten hier steht.",
+  "rollen": {
+    "S": ["#f3c594", "@S"], "Sd": ["#dc9670", "@Sd"],
+    "B": ["#8c5530", "@B"], "Bd": ["#6a4e66", "@B.d"], "Bl": ["#a6845a", "@B.l"],
+    "C": ["#f2e4c2", "@C"], "Cl": ["#f6ead0", "@C.l"], "Cd": ["#bcaa9e", "@Metall"],
+    "G": ["#2e6b22", "@G"], "Gd": ["#375831", "@G.d"], "Gl": ["#6d955b", "@G.l"],
+    "K": ["#1c1716", "@K"], "P": ["#d98d96", "@P"], "R": ["#e3261c", "@R"], "Rd": ["#9a2a3a", "@R.d"],
+    "Y": ["#e8ad2e", "@Y"], "Yl": ["#eec45a", "@Y.l"], "Yd": ["#b98a3a", "@Y.d"],
+    "Bu": ["#3d6597", "@Bu"], "Bud": ["#34436a", "@Bu.d"], "Bul": ["#7d94b5", "@Bu.l"],
+    "Ho": ["#c99560", "@Holz"], "Hod": ["#8c5530", "@HolzD"], "Hol": ["#e3bd8a", "@HolzL"],
+    "Me": ["#a9b4b4", "@Metall"], "Med": ["#6f7a7c", "@MetallD"],
+    "Wa": ["#8fb4d6", "@WasserL"],
+    "Mk": ["#7a3b3b", "@Wein"], "Mkd": ["#5a2a35", "@Wein.d"], "Mkl": ["#9a5a5a", "@Wein.l"],
+    "Sc": ["#e3261c", "@R"], "Scd": ["#9a2a3a", "@R.d"],
+    "Mu": ["#3d6597", "@Teal"], "Mud": ["#34436a", "@Teal.d"], "Mul": ["#7d94b5", "@Teal.l"],
+    "Ka": ["#2e6b22", "@Oliv"], "Kad": ["#375831", "@Oliv.d"]
+  }
+}

@@ -3,7 +3,7 @@
 # kleidung.json berechnet (shapely) und als Pfade in den Block `const KLEID` der Seite geschrieben.
 # Aufruf (aus dem Repo-Wurzelordner):
 #   python3 tests/stil/kleidung.py                      # Block in der Seite ersetzen
-#   python3 tests/stil/kleidung.py --bild a.png         # zusätzlich Vorschau der drei Ansichten (cairosvg)
+#   python3 tests/stil/kleidung.py --bild a.png [--satz winter]   # zusätzlich Vorschau der fünf Ansichten (cairosvg), Satz aus kleidung.json
 # Koordinaten: Teileblatt, nach OFF verschoben (wie die zusammengesetzte Figur, PIV gilt dort). y nach unten.
 import re, json, sys, os
 from shapely.geometry import Polygon, MultiPolygon, box, Point, LineString
@@ -186,6 +186,9 @@ def rechnen(R, pup, tab):
     tol = R.get('vereinfachen', 0.5)
     ausgabe = {'saetze': R['saetze'], 'teile': {}}
     for kn, k in R['kleidung'].items():
+        if k.get('wie'):      # gleiche Stücke wie ein anderer Eintrag, nur andere Rollen (Regenjacke = Mantel in Gelb)
+            q = R['kleidung'][k['wie']]; rm = k.get('rollen', {})
+            k = dict(k, stuecke=[dict(s, rolle=rm.get(s['rolle'], s['rolle']), **({'fern': rm.get(s['fern'], s['fern'])} if 'fern' in s else {})) for s in q['stuecke']])
         eintrag = {'verdeckt': k.get('verdeckt', []), 'f': [], 'q': [], 's': [], 'qb': [], 'b': []}
         for v in ('f', 'q', 's', 'qb', 'b'):
             ums = {n: teil_umriss(p, tab['OFF'][v].get(n, [0, 0]), v) for n, p in pup[v].items()}
@@ -222,6 +225,9 @@ def palette():
     for k, c in base.items():
         sc[k + 'd'] = mix(c, '#4a2f52', .32); sc[k + 'l'] = mix(c, '#fff6e0', .3)
     sc['Sd'] = '#dc9670'
+    try:      # weitere Rollen (Mantel, Schal, Mütze …) aus puppe-rollen.json
+        for k, (hx, _) in json.load(open(os.path.join(HERE, 'puppe-rollen.json')))['rollen'].items(): sc[k] = hx
+    except OSError: pass
     return sc
 
 
@@ -260,7 +266,8 @@ def main():
     blk = A + '\nconst KLEID = ' + json.dumps(K, ensure_ascii=False, separators=(',', ':')) + ';\n' + B
     if '--bild' in a:
         z = a[a.index('--bild') + 1]
-        vorschau(pup, tab, K, z)
+        satz = a[a.index('--satz') + 1] if '--satz' in a else 'latzhose'
+        vorschau(pup, tab, K, z, saetze=(satz,))
         vorschau(pup, tab, K, z.replace('.png', '-ohne.png'), mit=False)
     if '--trocken' in a:
         print(len(blk), 'Bytes'); return
