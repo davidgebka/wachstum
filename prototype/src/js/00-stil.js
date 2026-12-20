@@ -31,7 +31,7 @@ const STYLE = {
   // Region): STYLE.palette.ueber('herbst') oder eine Liste, die letzte gewinnt, je Rolle. Gruppen werden beim Laden der Module gelesen: Schichten vor dem Laden setzen.
   paletten: {},
   palette: {
-    _ueber: [],
+    _ueber: [], flach: false, // flach (C3-7, Palettenlabor): .d und .l liefern die Farbe der Grundrolle (nur ausdrückliche Einträge wie 'Holz.d' weichen ab)
     ueber(namen) { this._ueber = this._ueber.concat(namen); STYLE._leeren(); }, // Schicht(en) obenauf legen
     ohne() { this._ueber = []; STYLE._leeren(); },
     liste() { const a = STYLE.stile[STYLE.akt], p = a && a.palette; return [].concat(p || [], this._ueber); },
@@ -40,7 +40,7 @@ const STYLE = {
       for (let i = L.length - 1; i >= 0; i--) {
         const t = STYLE.paletten[L[i]]; if (!t) continue;
         if (t[r] !== undefined) return t[r];
-        if (m[2] && t[m[1]] !== undefined) return STYLE.mische(t[m[1]], m[2] === 'd' ? '#4a2f52' : '#fff6e0', m[2] === 'd' ? 0.32 : 0.3);
+        if (m[2] && t[m[1]] !== undefined) return this.flach ? t[m[1]] : STYLE.mische(t[m[1]], m[2] === 'd' ? '#4a2f52' : '#fff6e0', m[2] === 'd' ? 0.32 : 0.3);
       }
       return '#ff00ff'; // unbekannte Rolle fällt auf (Magenta)
     },

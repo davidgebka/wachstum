@@ -47,7 +47,7 @@ const yfs = (c) => c.yf.map((v) => v.toFixed(2)).join('/');
 window.__st = st; window.__anim = (o) => animTo(o, 1); window.__fig = () => ({ x: FIG.x, z: FIG.z, n: FIG.path.length, end: FIG.path[FIG.path.length - 1], vis: chr.visible });
 window.__api = {
   // Stil wechseln (lädt neu) und lesen; nur intern
-  setStil: (n) => STYLE.setze(n), stil: () => STYLE.akt,
+  setStil: (n) => STYLE.setze(n), stil: () => STYLE.akt, palette: () => STYLE.paletteName, // palette: Name der aktiven Palette (Wahl per ?palette=, siehe 00m), 'standard' ohne Wahl
   papierschnitt: (o) => PSC.setze(o), // { an, staerke }: Kante und Papierschatten (Pflanzen, Karten, Puppe sofort; Tiertafeln gelten ab Laden), ohne Argument nur lesen
   // Vektorpuppe (C3-3, nur Stil papier): Pose, Zeit und Ansicht festlegen (für das Posenblatt); puppe(null) gibt das Spiel wieder frei. o: { pose, te (s), a (Grad zwischen Blickrichtung und Kamera:
   // 0 vorn, 45 q, 90 Seite, 135 qb, 180 hinten, negativ gespiegelt), x, z, prop, kleid (Liste von Stücken), ch (Figurenwahl), ex (Ausdruck), speed, phase }. Keine Wirkung im Spiel ohne Aufruf.

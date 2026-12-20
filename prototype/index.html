@@ -612,7 +612,7 @@ const STYLE = {
   // Region): STYLE.palette.ueber('herbst') oder eine Liste, die letzte gewinnt, je Rolle. Gruppen werden beim Laden der Module gelesen: Schichten vor dem Laden setzen.
   paletten: {},
   palette: {
-    _ueber: [],
+    _ueber: [], flach: false, // flach (C3-7, Palettenlabor): .d und .l liefern die Farbe der Grundrolle (nur ausdrückliche Einträge wie 'Holz.d' weichen ab)
     ueber(namen) { this._ueber = this._ueber.concat(namen); STYLE._leeren(); }, // Schicht(en) obenauf legen
     ohne() { this._ueber = []; STYLE._leeren(); },
     liste() { const a = STYLE.stile[STYLE.akt], p = a && a.palette; return [].concat(p || [], this._ueber); },
@@ -621,7 +621,7 @@ const STYLE = {
       for (let i = L.length - 1; i >= 0; i--) {
         const t = STYLE.paletten[L[i]]; if (!t) continue;
         if (t[r] !== undefined) return t[r];
-        if (m[2] && t[m[1]] !== undefined) return STYLE.mische(t[m[1]], m[2] === 'd' ? '#4a2f52' : '#fff6e0', m[2] === 'd' ? 0.32 : 0.3);
+        if (m[2] && t[m[1]] !== undefined) return this.flach ? t[m[1]] : STYLE.mische(t[m[1]], m[2] === 'd' ? '#4a2f52' : '#fff6e0', m[2] === 'd' ? 0.32 : 0.3);
       }
       return '#ff00ff'; // unbekannte Rolle fällt auf (Magenta)
     },
@@ -1801,6 +1801,78 @@ const KLEIN_SPEC = {
 };
 Object.assign(STYLE.stile.klassisch, { tierpapier: {"B":"#8c5530","Bd":"#77493b","Bh":"#d39761","Bhd":"#a7765c","Bu":"#3d6597","C":"#f2e4c2","Cd":"#bcaa9e","Cl":"#f6e9cb","K":"#1c1716","Kd":"#2b1f29","P":"#d98d96","Pd":"#ab6f80","R":"#e3261c","Rd":"#b2292d","Sd":"#dc9670","Y":"#e8ad2e","Yl":"#efc363"} });
 STYLE.stile.papier.tierpapier = {"B":"@B","Bd":"@B.d","Bh":"@Bh","Bhd":"@Bh.d","Bu":"@Bu","C":"@C","Cd":"@C.d","Cl":"@C.l","K":"@K","Kd":"@K.d","P":"@P","Pd":"@P.d","R":"@R","Rd":"@R.d","Sd":"@Sd","Y":"@Y","Yl":"@Y.l"};
+// ---------- Palettenlabor (C3-7): Paletten als lesbare Tabelle ----------
+// REINE DATEN. Hier legt man eigene Paletten an; 00m-palette-wahl.js macht daraus die flache Tabelle Rolle -> Farbe (STYLE.paletten) und wählt per Adresse.
+// Ausprobieren:  ?palette=acht  (oder ?palette=acht-flach) an die Adresse hängen, zurück zum Standard mit ?palette=standard. Danach python3 prototype/build.py.
+//
+// Format einer Palette (STYLE.labor.NAME):
+//   farben:  Liste von { farbe: '#rrggbb', rollen: 'Rolle Rolle ...', info: 'wofür' }: jede Farbe nennt ihre Rollen. Rollen, die in keiner Zeile stehen,
+//            fallen auf die Palette papier zurück (so darf eine Palette auch nur einzelne Rollen ändern). Alle 68 Rollen von papier stehen in „acht“.
+//   stufen:  (optional) ausdrückliche Werte für abgeleitete Stufen, z. B. { 'Holz.d': '#7a4a2a' }; sie gewinnen vor jeder Ableitung.
+//   effekte: (optional) überstimmt die Stilwerte (alles optional):
+//     nach: { stufen (Lichtstufen der Flächen, 1 = eine, 0 = stufenlos), stufenTief (dunkelste Stufe, 1 = keine Abdunklung), korn (Papierkorn, 0 = keins),
+//             schattenTon [r,g,b] (Faktor im Schatten, [1,1,1] = Schatten ohne Tönung), lichtTon [r,g,b] },
+//     papierschnitt: { an, staerke (0 bis 2) },
+//     flach: true  (.d und .l einer Rolle liefern dieselbe Farbe wie die Grundrolle: keine abgeleiteten Töne)
+//   wie:     (optional) Name einer anderen Palette, deren farben und stufen übernommen werden (nur die Effekte sind eigen).
+STYLE.labor = {
+  // 8 Farben für alle Rollen. Kopieren: den Block „acht“ unter neuem Namen einfügen, Farbwerte ändern, Rollen zwischen Gruppen verschieben.
+  acht: {
+    farben: [
+      { farbe: '#f2e4c2', info: 'Papiergrund, hell: Wände, Weg, Himmel, Weiß, Steine, Glas, Metall, Blüten weiß, helle Haut',
+        rollen: 'C Wand Weg Himmel Weiss BlueteWeiss Papierkante RasenWinter RasenRand Stein Metall Glas S' },
+      { farbe: '#1c1716', info: 'Tinte, dunkel: Umrisse, Schwarz, Nacht, Schatten, dunkle Steine und Metalle, dunkle Haut',
+        rollen: 'K Nacht PflanzenSchatten SteinD MetallD Grau Haut6 FruchtViolett' },
+      { farbe: '#9cc766', info: 'Hellgrün: Rasen, junges Laub, frisches Gemüse',
+        rollen: 'Rasen RasenSommer RasenFruehling Gf LaubJung LaubL FruchtGruen' },
+      { farbe: '#2f6f2a', info: 'Dunkelgrün: Blätter, Laub, Hecken, Stängel',
+        rollen: 'G Laub LaubD Oliv Teal' },
+      { farbe: '#b9804e', info: 'Erde und Holz: Beete, Stämme, Bretter, Braun, Fell, mittlere Haut',
+        rollen: 'B Holz HolzD HolzL Erde Erde2 ErdeNass ErdeTrocken Haut4 Haut5 Sd Bh' },
+      { farbe: '#d9402a', info: 'Warmer Akzent (Rot, Orange): Dächer, Früchte, Herbstlaub, Blüten rot und rosa',
+        rollen: 'R Or P Wein Dach DachZiegel FruchtRot FruchtOrange LaubHerbst2 BlueteRot BlueteRosa' },
+      { farbe: '#e8ad2e', info: 'Gelb: Sonne, Blüten gelb, Herbstlaub, trockener Rasen, Stroh',
+        rollen: 'Y FruchtGelb BlueteGelb LaubHerbst1 RasenHerbst RasenDuerr' },
+      { farbe: '#3d6597', info: 'Blau: Wasser, Kleidung, Blüten blau und lila',
+        rollen: 'Bu Wasser WasserL Li BlueteLila BlueteBlau' },
+    ],
+  },
+  // Dieselben acht Farben, alle Effekte flach: eine Lichtstufe, kein Korn, kein Papierschnitt, Schatten ohne Tönung, keine abgeleiteten Töne
+  'acht-flach': {
+    wie: 'acht',
+    effekte: {
+      nach: { stufen: 1, stufenTief: 1, korn: 0, schattenTon: [1, 1, 1], lichtTon: [1, 1, 1] },
+      papierschnitt: { an: false, staerke: 0 },
+      flach: true,
+    },
+  },
+};
+// ---------- Palettenlabor (C3-7): Palette per Adresse wählen ----------
+// ?palette=NAME wählt eine Palette (STYLE.paletten oder die Tabellen in 00l-paletten-labor.js) und merkt sie in localStorage 'wachstum-palette'; ?palette=standard löscht die Wahl.
+// Unbekannte Namen: Warnung in der Konsole, es gilt der Standard. Die Wahl gilt beim Laden (Gruppen werden beim Laden gelesen); gewählt wird obenauf über die Palette des Stils.
+STYLE.effekte = STYLE.effekte || {}; // Effektwerte je Palette (siehe 00l)
+(() => {
+  for (const n in STYLE.labor || {}) { // Tabelle „Farbe -> Rollen“ in die flache Palette Rolle -> Farbe umsetzen
+    const L = STYLE.labor[n], B = L.wie ? STYLE.labor[L.wie] : L, t = {};
+    (B.farben || []).forEach((f) => f.rollen.split(/\s+/).filter(Boolean).forEach((r) => { t[r] = f.farbe; }));
+    STYLE.paletten[n] = Object.assign(t, B.stufen || {});
+    STYLE.effekte[n] = Object.assign({}, B.effekte, L.effekte);
+  }
+  const KEY = 'wachstum-palette'; let q = null, s = null, name = null;
+  try { q = new URLSearchParams(location.search).get('palette'); if (q === 'standard') localStorage.removeItem(KEY); s = localStorage.getItem(KEY); } catch (e) {}
+  name = q === 'standard' ? null : (q || s);
+  if (name && !Object.prototype.hasOwnProperty.call(STYLE.paletten, name)) { console.warn('Palette „' + name + '“ ist unbekannt, es gilt der Standard. Bekannt: ' + Object.keys(STYLE.paletten).join(', ')); if (name === s) try { localStorage.removeItem(KEY); } catch (e) {} name = null; }
+  else if (name && q) try { localStorage.setItem(KEY, name); } catch (e) {}
+  const a = STYLE.stile[STYLE.akt];
+  if (name && a && a.palette) { // nur Stile mit Palette (papier); klassisch bleibt bei Literalen
+    a.palette = [].concat(a.palette, name);
+    const e = STYLE.effekte[name] || {};
+    if (e.flach) STYLE.palette.flach = true;
+    ['nach', 'papierschnitt'].forEach((k) => { if (e[k]) a[k] = Object.assign({}, a[k], e[k]); });
+    STYLE._leeren();
+  } else name = null;
+  STYLE.paletteName = name || 'standard';
+})();
 // ---------- Formen der Pflanzen (Pfade) ----------
     const r1 = (n) => Math.round(n * 10) / 10;
     const P = (x, y) => r1(x) + ' ' + r1(y);
@@ -12541,7 +12613,7 @@ const yfs = (c) => c.yf.map((v) => v.toFixed(2)).join('/');
 window.__st = st; window.__anim = (o) => animTo(o, 1); window.__fig = () => ({ x: FIG.x, z: FIG.z, n: FIG.path.length, end: FIG.path[FIG.path.length - 1], vis: chr.visible });
 window.__api = {
   // Stil wechseln (lädt neu) und lesen; nur intern
-  setStil: (n) => STYLE.setze(n), stil: () => STYLE.akt,
+  setStil: (n) => STYLE.setze(n), stil: () => STYLE.akt, palette: () => STYLE.paletteName, // palette: Name der aktiven Palette (Wahl per ?palette=, siehe 00m), 'standard' ohne Wahl
   papierschnitt: (o) => PSC.setze(o), // { an, staerke }: Kante und Papierschatten (Pflanzen, Karten, Puppe sofort; Tiertafeln gelten ab Laden), ohne Argument nur lesen
   // Vektorpuppe (C3-3, nur Stil papier): Pose, Zeit und Ansicht festlegen (für das Posenblatt); puppe(null) gibt das Spiel wieder frei. o: { pose, te (s), a (Grad zwischen Blickrichtung und Kamera:
   // 0 vorn, 45 q, 90 Seite, 135 qb, 180 hinten, negativ gespiegelt), x, z, prop, kleid (Liste von Stücken), ch (Figurenwahl), ex (Ausdruck), speed, phase }. Keine Wirkung im Spiel ohne Aufruf.

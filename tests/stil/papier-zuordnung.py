@@ -4,8 +4,10 @@
 #   Quelle der Rollen und der Zuordnung von Hand:  tests/stil/papier-zuordnung.json
 #   Ablauf je Farbe:  1. Regel aus "regeln" (Pfad als Regex, Bedeutung zuerst), 2. sonst nächste Rolle im Lab-Raum,
 #   3. in Mengen aus "eindeutig" bekommt jede Farbe eine eigene Rolle (die Reihenfolge nach Abstand entscheidet).
-# Aufruf (Wurzel des Repos):  python3 tests/stil/papier-zuordnung.py [--vorschlag | --kontrast]
+# Aufruf (Wurzel des Repos):  python3 tests/stil/papier-zuordnung.py [--vorschlag | --kontrast [--palette NAME]]
 #   --vorschlag: nur die Tabelle der Zuordnung ausgeben;  --kontrast: WCAG-Verhältnisse der Sollfarben klassisch gegen papier ausgeben
+#   --kontrast --palette NAME (C3-7): Kontraste wichtiger Paare für eine Palette aus prototype/src/js/00l-paletten-labor.js (papier zum Vergleich),
+#   dazu die Zahl der verschiedenen Farbwerte nach den Ableitungen (.d/.l, Schalter „flach“) und fehlende Rollen
 import json, re, subprocess, sys, os, math
 W = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 Z = json.load(open(os.path.join(W, 'tests/stil/papier-zuordnung.json'), encoding='utf-8'))
@@ -110,7 +112,57 @@ def lum(h):
     r, g, b = hx(h); return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b)
 def wcag(a, b):
     A, B = sorted([lum(a), lum(b)], reverse=True); return (A + 0.05) / (B + 0.05)
+# ---- Palettenlabor (C3-7): Palette aus 00l lesen, Rollen auflösen, Farbwerte zählen ----
+def labor_palette(name):
+    js = "const STYLE={};const fs=require('fs');eval(fs.readFileSync('%s/prototype/src/js/00l-paletten-labor.js','utf8'));console.log(JSON.stringify(STYLE.labor));" % W
+    L = json.loads(subprocess.check_output(['node', '-e', js]))
+    if name not in L: sys.exit('Palette %r nicht in 00l-paletten-labor.js (bekannt: %s)' % (name, ', '.join(L)))
+    e = L[name]; B = L[e['wie']] if e.get('wie') else e; tab = {}
+    for f in B.get('farben', []):
+        for r in f['rollen'].split(): tab[r] = f['farbe']
+    tab.update(B.get('stufen', {}))
+    return tab, bool({**B.get('effekte', {}), **e.get('effekte', {})}.get('flach')), L
+def aufloesen(r, tab=None, flach=False):
+    """Farbe einer Rolle (auch Rolle.d / Rolle.l): Palette tab über papier; flach = Stufen gleich Grundrolle"""
+    tab = tab or {}
+    if r in tab: return tab[r]
+    if '.' in r:
+        b, st = r.rsplit('.', 1); g = aufloesen(b, tab, flach)
+        if flach: return g
+        if r in ROLLEN: return ROLLEN[r]
+        return mix(g, '#4a2f52', 0.32) if st == 'd' else mix(g, '#fff6e0', 0.3)
+    return ROLLEN[r]
+def benutzt():
+    t = ''.join(open(os.path.join(W, 'prototype/src/js/' + f + '.js'), encoding='utf-8').read() for f in ['00h-stil-papier', '00i-papier-gruppen', '00j-puppe-daten', '00k-tier-daten'])
+    t = re.sub(r'//[^\n]*', '', t)
+    return sorted(set(m.group(1) for m in re.finditer(r"'@(\w+(?:\.[dl])?)", t)))
 if '--kontrast' in sys.argv:
+    PI = sys.argv.index('--palette') if '--palette' in sys.argv else -1
+    if PI > 0:
+        PN = sys.argv[PI + 1]; tab, flach, _ = labor_palette(PN)
+        R1 = lambda r: aufloesen(r)  # papier
+        R2 = lambda r: aufloesen(r, tab, flach)
+        P1 = lambda pfad: R1(zuteilung[pfad]); P2 = lambda pfad: R2(zuteilung[pfad])
+        paare = [('Pflanze (Blatt) / Erde', ('pflanzen.pal.leaf', 'Erde')), ('Pflanze (Blatt dunkel) / Erde', ('pflanzen.pal.leaf2', 'Erde')),
+                 ('Pflanze (Blatt) / Rasen', ('pflanzen.pal.leaf', 'Rasen')), ('Pflanze (Blatt dunkel) / Rasen', ('pflanzen.pal.leaf2', 'Rasen')),
+                 ('Baumlaub (Laub) / Rasen', ('Laub', 'Rasen')), ('Figur (Hose) / Rasen', ('figuren.chr.pantsC.0', 'Rasen')),
+                 ('Figur (Hose) / Erde', ('figuren.chr.pantsC.0', 'Erde')), ('Frucht rot / Erde', ('FruchtRot', 'Erde')),
+                 ('Frucht rot / Blatt', ('FruchtRot', 'pflanzen.pal.leaf')), ('Erde / Rasen', ('Erde', 'Rasen')), ('Weg / Rasen', ('Weg', 'Rasen')), ('Erde / Weg', ('Erde', 'Weg'))]
+        def wert(x, P, R): return P(x) if x in zuteilung else R(x)
+        print('Kontrast (WCAG, Sollfarben unbeleuchtet); Palette %s%s, Stufen .d/.l %s' % (PN, '', 'flach (gleich der Grundrolle)' if flach else 'abgeleitet'))
+        print('%-34s %8s %10s' % ('Paar', 'papier', PN))
+        for n, (a, b) in paare:
+            c1 = wcag(wert(a, P1, R1), wert(b, P1, R1)); c2 = wcag(wert(a, P2, R2), wert(b, P2, R2))
+            print('%-34s %8.2f %10.2f%s' % (n, c1, c2, '   <- unter 1,5: Paar fast gleich' if c2 < 1.5 else ''))
+        u = benutzt(); fehlt = sorted(set(b.split('.')[0] for b in u) - set(tab))
+        print('\nFarbwerte nach den Ableitungen (alle Rollen, die Stil und Gruppen nennen: %d Verweise, %d Grundrollen):' % (len(u), len(set(b.split('.')[0] for b in u))))
+        for n, f, R in [('papier', False, R1), (PN, flach, R2)]:
+            print('  %-12s %3d verschiedene Farbwerte' % (n, len(set(R(r).lower() for r in u))))
+        if fehlt: print('  Rollen ohne Eintrag in %s (fallen auf papier zurück): %s' % (PN, ' '.join(fehlt)))
+        allr = [r for r in ROLLEN if r not in tab]
+        if allr: print('  Rollen von papier ohne Eintrag (alle 68 geprüft): %s' % ' '.join(allr))
+        elif not fehlt: print('  alle %d Rollen sind belegt' % len(ROLLEN))
+        sys.exit()
     P = lambda pfad: rolle_hex(zuteilung[pfad]) if pfad in zuteilung else None
     rg = lambda r: rolle_hex(r)
     k = [('Erde / Rasen (Sommer)', ('#7a5b42', '#b9d39a'), (rg('Erde'), rg('Rasen'))),
