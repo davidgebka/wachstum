@@ -90,17 +90,21 @@ const pflStufe = (cur, f) => {
 };
 
 // ---------- Netze: je Tafelseite ein Netz mit allen Pflanzen, ein Netz mit allen Fußschatten ----------
-const PB_VS = `attribute vec2 aOff; attribute float aOp; attribute float aTop;
+// aTop: 0 Tafel zur Kamera, 1 Draufsicht (liegt am Boden), 2 Band (C3-5b: Äste und Stämme; aB = anderes Ende, aOff.x = halbe Breite, zur Kamera gedreht).
+// aTint färbt das Bild (Karten der Bäume, Hecke und Wiese sind neutrale Masken, die Farbe kommt aus der Rolle); aLit 0 = kein Schattenempfang am Fußpunkt.
+const PB_VS = `attribute vec2 aOff; attribute float aOp; attribute float aTop; attribute vec3 aTint; attribute vec3 aB; attribute float aLit;
 uniform vec3 uRight, uUp; uniform mat4 uShMat; uniform vec3 uBrettOff;
-varying vec2 vUv; varying float vOp; varying vec4 vSh;
+varying vec2 vUv; varying float vOp; varying vec4 vSh; varying vec3 vTint; varying float vLit;
 void main() {
-  vec3 p = position + (aTop > .5 ? vec3(aOff.x, 0., -aOff.y) : uRight * aOff.x + uUp * aOff.y);
-  vUv = uv; vOp = aOp; vSh = uShMat * vec4(position + uBrettOff, 1.);
+  vec3 p;
+  if (aTop > 1.5) { vec3 dd = aB - position; vec2 d = vec2(dot(dd, uRight), dot(dd, uUp)); float l = length(d); vec2 n = l > 1e-5 ? vec2(-d.y, d.x) / l : vec2(1., 0.); p = position + uRight * n.x * aOff.x + uUp * n.y * aOff.x; }
+  else p = position + (aTop > .5 ? vec3(aOff.x, 0., -aOff.y) : uRight * aOff.x + uUp * aOff.y);
+  vUv = uv; vOp = aOp; vTint = aTint; vLit = aLit; vSh = uShMat * vec4(position + uBrettOff, 1.);
   gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.);
 }`;
 const PB_FS = `#include <packing>
-uniform sampler2D uMap, uShMap; uniform float uKorn, uKornPx, uStufen, uStufenTief, uSonneAn, uShAn, uShPx, uShBias; uniform vec3 uSchattenTon, uLichtTon, uLit, uSonne, uBrettP;
-varying vec2 vUv; varying float vOp; varying vec4 vSh;
+uniform sampler2D uMap, uShMap; uniform float uGOp; uniform float uKorn, uKornPx, uStufen, uStufenTief, uSonneAn, uShAn, uShPx, uShBias; uniform vec3 uSchattenTon, uLichtTon, uLit, uSonne, uBrettP;
+varying vec2 vUv; varying float vOp; varying vec4 vSh; varying vec3 vTint; varying float vLit;
 float h12(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 float brettSm() {
   vec3 sc = vSh.xyz / vSh.w;
@@ -113,37 +117,39 @@ float brettSm() {
   return s / 5.;
 }
 void main() {
-  vec4 t = texture2D(uMap, vUv); float a = t.a * vOp; if (a < .04) discard;
-  vec3 c = t.rgb, dc = t.rgb; vec2 q = gl_FragCoord.xy;
+  vec4 t = texture2D(uMap, vUv); float a = t.a * vOp * uGOp; if (a < .04) discard;
+  vec3 c = t.rgb * vTint, dc = c; vec2 q = gl_FragCoord.xy;
   if (uSonneAn > .5) {
     float face = clamp(uSonne.y, 0., 1.), fq = uStufen > .5 ? floor(face * uStufen + .5) / uStufen : face;
     vec3 lit = mix(uLit, vec3(1.), uBrettP.z);
-    c = mix(dc * uSchattenTon * lit, dc * uLichtTon * lit, mix(1. - uBrettP.y, 1., brettSm())) * mix(1., mix(uStufenTief, 1., fq), uBrettP.x);
+    c = mix(dc * uSchattenTon * lit, dc * uLichtTon * lit, mix(1. - uBrettP.y, 1., mix(1., brettSm(), vLit))) * mix(1., mix(uStufenTief, 1., fq), uBrettP.x);
   }
   c += (h12(floor(q / uKornPx)) - .5) * uKorn;
   gl_FragColor = vec4(c, a);
 }`;
-const PB_BFS = `uniform sampler2D uMap; varying vec2 vUv; varying float vOp; varying vec4 vSh;
-void main() { vec4 t = texture2D(uMap, vUv); gl_FragColor = vec4(t.rgb, t.a * vOp); }`;
-const pbNetz = (s, blob) => {
-  const cap = (PB.cap || 64) * 4, g = new THREE.BufferGeometry();
+const PB_BFS = `uniform sampler2D uMap; uniform float uGOp; varying vec2 vUv; varying float vOp; varying vec4 vSh;
+void main() { vec4 t = texture2D(uMap, vUv); gl_FragColor = vec4(t.rgb, t.a * vOp * uGOp); }`;
+const pbNetz = (s, blob, capQ) => {
+  const cap = (capQ || PB.cap || 64) * 4, g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(cap * 3), 3)); g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(cap * 2), 2));
   g.setAttribute('aOff', new THREE.BufferAttribute(new Float32Array(cap * 2), 2)); g.setAttribute('aOp', new THREE.BufferAttribute(new Float32Array(cap), 1)); g.setAttribute('aTop', new THREE.BufferAttribute(new Float32Array(cap), 1));
+  g.setAttribute('aTint', new THREE.BufferAttribute(new Float32Array(cap * 3).fill(1), 3)); g.setAttribute('aB', new THREE.BufferAttribute(new Float32Array(cap * 3), 3)); g.setAttribute('aLit', new THREE.BufferAttribute(new Float32Array(cap).fill(1), 1));
   const ix = new Uint16Array(cap / 4 * 6); for (let q = 0; q < cap / 4; q++) ix.set([q * 4, q * 4 + 1, q * 4 + 2, q * 4, q * 4 + 2, q * 4 + 3], q * 6);
   g.setIndex(new THREE.BufferAttribute(ix, 1)); g.setDrawRange(0, 0);
-  const U = Object.assign({ uMap: { value: blob ? blobT : s.t }, uRight: PB.uR, uUp: PB.uU }, STYLE.nachU);
+  const U = Object.assign({ uMap: { value: blob ? blobT : s.t }, uRight: PB.uR, uUp: PB.uU, uGOp: { value: 1 } }, STYLE.nachU);
   const m = new THREE.ShaderMaterial({ uniforms: U, vertexShader: PB_VS, fragmentShader: blob ? PB_BFS : PB_FS, side: THREE.DoubleSide, transparent: !!blob, depthWrite: !blob, alphaToCoverage: !blob });
-  const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; mesh.userData.stilSchatten = 1; if (blob) mesh.renderOrder = -1; PB.gruppe.add(mesh); return { mesh, g, n: 0 };
+  const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; mesh.userData.stilSchatten = 1; if (blob) mesh.renderOrder = -1; PB.gruppe.add(mesh); return { mesh, g, n: 0, U };
 };
 const pbInit = () => {
   PB.an = false; if (!PPAP || PB.fall || !STYLE.nachU || !R || !STYLE.brettAn) return false;
   PB.cap = Math.max(64, cells.length * 2); PB.uR = { value: new THREE.Vector3(1, 0, 0) }; PB.uU = { value: new THREE.Vector3(0, 1, 0) };
   if (PB.gruppe) { scene.remove(PB.gruppe); PB.gruppe.children.forEach((m) => m.geometry.dispose()); }
-  PB.gruppe = new THREE.Group(); scene.add(PB.gruppe); PB.netze = []; PB.blob = pbNetz(null, true); PB.an = true; return true;
+  kReset(); PB.gruppe = new THREE.Group(); scene.add(PB.gruppe); PB.netze = []; PB.blob = pbNetz(null, true); PB.an = true; return true;
 };
 const pbAus = (e) => { // Rückfall auf die Einzeltafeln je Zelle (alte Zeichnung); die Bilder werden neu gemalt
   if (e && !PB.fehler++) console.error('Pflanzen-Papierschnitt aus:', e);
   PB.an = false; PB.fall = true; if (PB.gruppe) PB.gruppe.visible = false;
+  try { kartenAus(); } catch (x) { console.error(x); }
   Object.keys(texCache).forEach((k) => delete texCache[k]);
   cells.forEach((c) => { [c.spr, c.topm, c.blob].forEach((o) => { o.material.visible = true; }); });
   try { refresh(true); } catch (x) { console.error(x); }
@@ -159,6 +165,7 @@ const pbTick = () => {
   if (!PB.an) return;
   try {
     cam.updateMatrixWorld(); const E = cam.matrixWorld.elements; PB.uR.value.set(E[0], E[1], E[2]); PB.uU.value.set(E[4], E[5], E[6]);
+    kartenVor(); // Bäume, Hecke, Wiese und Reste (54c-karten-papier.js, C3-5b): Karten in die gemeinsame Tafel schreiben
     const pr = R.getPixelRatio(), pp = curPPM() * pr, merk = PPAP.merkmal; let stufen = [0, 0, 0, 0];
         const lisAusSeiten = new Map(); // Seite -> { nm, n }
     const slot = (s) => { let q = lisAusSeiten.get(s); if (!q) { let nm = PB.netze.find((x) => !x.used && x.s === s); if (!nm) { nm = pbNetz(s, false); nm.s = s; PB.netze.push(nm); } nm.used = true; q = { nm, n: 0 }; lisAusSeiten.set(s, q); } return q; };

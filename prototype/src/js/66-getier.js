@@ -86,7 +86,7 @@ const catTex = (who0, pose) => {
   return CATTS[who][pose];
 };
 // eingerollter Igel: Stachelkugel, nur die Nasenspitze schaut heraus
-const ballT = hiTex(80, 60, (g) => {
+const ballT = KPAR ? kTex(80, 60, (g) => kIgelBall(g, TIERC)) : hiTex(80, 60, (g) => {
   fE(g, 40, 56, 22, 3.5, TIERC.igelSchatten);
   for (let q = 0; q < 40; q++) { const a = Math.PI * 0.8 + q / 39 * Math.PI * 1.4, x = 40 + Math.cos(a) * 17, y = 36 + Math.sin(a) * 16; fL(g, TIERC.igelStachel, 2.6, [[x, y], [x + Math.cos(a) * 8, y + Math.sin(a) * 8]]); }
   fE(g, 40, 37, 19, 18, TIERC.igelFell); for (let q = 0; q < 18; q++) { const a = Math.PI * 0.9 + q / 17 * Math.PI * 1.2; fL(g, TIERC.igelStachel, 2, [[40 + Math.cos(a) * 8, 37 + Math.sin(a) * 8], [40 + Math.cos(a) * 15, 37 + Math.sin(a) * 14]]); }
@@ -213,7 +213,7 @@ const wormT = [0, 1].map((f) => hiTex(44, 16, (g) => {
   for (let x = 8; x <= 38; x += 2) { const y = 11 - Math.sin((x - 8) / 30 * Math.PI) * (f ? 6 : 3) + Math.sin(x * 0.35 + f * 2) * 1.6; x === 8 ? g.moveTo(x, y) : g.lineTo(x, y); } g.stroke();
   fE(g, 18, f ? 7.5 : 9, 2.4, 2.1, GETC.wurmGurt);
 }));
-const poopT = hiTex(36, 30, (g) => {
+const poopT = KPAR ? kTex(36, 30, (g) => kKot(g, GETC)) : hiTex(36, 30, (g) => {
   fE(g, 18, 26, 16, 3.6, GETC.haufenSchatten); [[8, 25], [27, 24], [12, 27.5], [25, 27.5]].forEach(([x, y]) => fE(g, x, y, 2, 1.4, GETC.haufenBrocken));
   fE(g, 18, 23, 9, 4, GETC.haufen1); fE(g, 18, 19.5, 6.6, 3.4, GETC.haufen2); fE(g, 18.5, 16.4, 4.2, 2.6, GETC.haufen3); fE(g, 19, 14, 2, 1.6, GETC.haufen3); fE(g, 15.5, 18.5, 1.8, 0.9, GETC.haufenGlanz);
   [12, 18, 24].forEach((x, i) => { g.strokeStyle = GETC.haufenHalm; g.lineWidth = 1.3; g.beginPath(); g.moveTo(x, 11 - i % 2); g.bezierCurveTo(x - 2.5, 8, x + 2.5, 6, x, 2 + i % 2); g.stroke(); });
@@ -297,7 +297,7 @@ const inSnow = () => wxNow.cover > 0.4;
 
 // ---------- Katze ----------
 const CAT = { m: mkFlat(0.38, 0.285), x: 0, y: 0, z: 0, st: 'off', path: [], walk: 0, day: -1, dug: -1, t0: 0, until: 0, rest: null, dig: null, hop: null, heartT: 0 };
-const sightRay = new THREE.Raycaster();
+const sightRay = new THREE.Raycaster(); sightRay.layers.enable(1); // Ebene 1: Träger der Baumkarten (C3-5b)
 const seenFromCam = (x, z) => { sightRay.set(new THREE.Vector3(x, 0.15, z), camDir(st.az, st.el)); return !sightRay.intersectObjects([heap, shedG, barrel].concat(Object.values(TREES3).map((T) => T.g.children[0]).filter(Boolean), BEDS.map((b) => b.box)), true).length; };
 const catEntry = () => { buildGrid(); const q = nearestFree(LAWN.x - LAWN.w / 2 + 0.1, LAWN.z - LAWN.d / 2 + 0.3 + frnd() * LAWN.d * 0.5); return q >= 0 ? gPos(q) : [LAWN.x - LAWN.w / 2 + 0.3, LAWN.z]; };
 const catGo = (x, z) => { buildGrid(); let a = gIdx(CAT.x, CAT.z); if (a < 0 || !GRID.free[a]) a = nearestFree(CAT.x, CAT.z); const b = nearestFree(x, z), p = astar(a, b); CAT.path = p ? p.slice(1) : []; return !!p; };

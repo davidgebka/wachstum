@@ -89,16 +89,16 @@ const buildTree3 = (t, G) => {
   const age = t.s.age, rT = trunkR0(t), base = new THREE.Vector3(0, stem, 0);
   T.g.add(stick(T.barkM, new THREE.Vector3(0, 0, 0), UP, stem + 0.12, rT));
   if (T.geos) T.geos.forEach((g) => g.dispose()); if (T.blosI) T.blosI.dispose(); if (T.fruitI) T.fruitI.dispose();
-  T.balls = []; T.fruits = []; T.ws = []; T.geos = [];
+  T.balls = []; T.fruits = []; T.ws = []; T.geos = []; T.segs = [[0, 0, 0, 0, stem + 0.12, 0, rT, rT * 0.55, 'b']]; // Segmente für die Papierkarten (54c): Anfang, Ende, Radien, Art
   seed = 97 + (+t.id.slice(1)) * 13;
   G.forEach((g, i) => {
     if (g.L <= 0.03) return; const dir = gDir(g), r = Math.max(0.012, rT * (i === 0 ? 0.7 : i === 4 ? 0.45 : 0.55) * Math.min(1, 0.4 + g.L));
-    T.g.add(stick(T.barkM, base, dir, g.L, r));
+    T.g.add(stick(T.barkM, base, dir, g.L, r)); T.segs.push([base.x, base.y, base.z, base.x + dir.x * g.L, base.y + dir.y * g.L, base.z + dir.z * g.L, r, r * 0.45, 'b']);
     const sz = (0.16 + 0.2 * Math.min(1.6, g.d)) * Math.min(1, 0.45 + g.L / 1.4);
     [0.55, 0.98].forEach((f, q) => { const p = base.clone().add(dir.clone().multiplyScalar(g.L * f)), m = crownBall(T, p, sz * (q ? 1 : 1.12) * (i === 0 ? 0.9 : 1)); m.userData.s = m.scale.x; T.g.add(m); T.balls.push(m); });
-    for (let k = 0; k < Math.min(Math.round(g.ws), 4); k++) { const p = base.clone().add(dir.clone().multiplyScalar(g.L * (0.35 + 0.15 * k))); const w = stick(T.wsM, p, new THREE.Vector3((rnd() - 0.5) * 0.15, 1, (rnd() - 0.5) * 0.15), 0.32 + 0.1 * (k % 2) + 0.04 * g.ws, 0.012); T.g.add(w); T.ws.push(w); }
+    for (let k = 0; k < Math.min(Math.round(g.ws), 4); k++) { const p = base.clone().add(dir.clone().multiplyScalar(g.L * (0.35 + 0.15 * k))); const wd = new THREE.Vector3((rnd() - 0.5) * 0.15, 1, (rnd() - 0.5) * 0.15), wl = 0.32 + 0.1 * (k % 2) + 0.04 * g.ws, w = stick(T.wsM, p, wd, wl, 0.012); T.g.add(w); T.ws.push(w); wd.normalize(); T.segs.push([p.x, p.y, p.z, p.x + wd.x * wl, p.y + wd.y * wl, p.z + wd.z * wl, 0.012, 0.006, 'w']); }
   });
-  if (age < 3 || ul.pfahl) { const p = stick(lam(OBSTK.pfahl), new THREE.Vector3(0.09, 0, 0.04), UP, stem + 0.45, 0.018); T.g.add(p); }
+  if (age < 3 || ul.pfahl) { const p = stick(lam(OBSTK.pfahl), new THREE.Vector3(0.09, 0, 0.04), UP, stem + 0.45, 0.018); T.g.add(p); T.segs.push([0.09, 0, 0.04, 0.09, stem + 0.45, 0.04, 0.018, 0.018, 'p']); }
   // Früchte auf der Unterseite der Laubballen
   const sp = OBST[t.art], fr = t.art === 'kirsche' ? 0.026 : t.art === 'zwetschge' ? 0.036 : 0.052;
   for (let q = 0; q < 36 && T.balls.length; q++) { const b = T.balls[(q * 7) % T.balls.length], th = rnd() * Math.PI * 2, ph = 1.2 + rnd() * 1.4, v = new THREE.Vector3(Math.cos(th) * Math.sin(ph), Math.cos(ph), Math.sin(th) * Math.sin(ph)).multiplyScalar(b.userData.s * 0.95); const m = new THREE.Mesh(unitFruit, T.fruitM); m.position.copy(b.position).add(v); m.visible = false; T.g.add(m); T.fruits.push({ p: m.position.clone(), s: fr, m }); }

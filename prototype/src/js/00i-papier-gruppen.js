@@ -41,7 +41,7 @@ Object.assign(STYLE.stile.papier, {
     hA: '@HolzL',
     hB: '@Y.d',
     hC: '@B',
-    papier: { schatten: '@PflanzenSchatten', schattenA: 0.3, versatz: [0.9, 1.1], kante: '@Papierkante/0.34', kanteBreit: 0.5, merkmal: 9, hyst: 1.15, stufen: [{ bis: 0.556, art: 'punkt', px: 1.2 }, { bis: 1.78, art: 'einfach', px: 2.4 }, { bis: 3.2, art: 'voll', px: 3.6 }, { bis: 1000000000, art: 'voll', px: 5 }] },
+    papier: { schatten: '@PflanzenSchatten', schattenA: 0.3, versatz: [0.9, 1.1], kante: '@Papierkante/0.34', kanteBreit: 0.5, merkmal: 9, hyst: 1.15, stufen: [{ bis: 0.556, art: 'punkt', px: 1.2 }, { bis: 1.78, art: 'einfach', px: 2.4 }, { bis: 3.2, art: 'voll', px: 3.6 }, { bis: 1000000000, art: 'voll', px: 5 }], karten: { maske: 0.84, versatz: [0.03, 0.04], px: { laub: 160, scheibe: 64, bluete: 64, band: 24, hecke: 160, buschel: 96 }, baum: { stufen: [7, 26], hyst: 1.15, kartenBreite: 3.0, schub: 0.06, schubS: 0.1, schubF: 0.12, blueteBreite: 2.6, fruchtBreite: 1.15 }, hecke: { schub: 0.05 }, wiese: { stufen: [5, 11], hyst: 1.15, hoehe: 1.0, breite: 1.25 } } },
   },
   obst: {
     apfel: { col: '@FruchtRot', unripe: '@Gf', blos: '@BlueteRosa' },

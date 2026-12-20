@@ -1232,7 +1232,7 @@ Object.assign(STYLE.stile.papier, {
     hA: '@HolzL',
     hB: '@Y.d',
     hC: '@B',
-    papier: { schatten: '@PflanzenSchatten', schattenA: 0.3, versatz: [0.9, 1.1], kante: '@Papierkante/0.34', kanteBreit: 0.5, merkmal: 9, hyst: 1.15, stufen: [{ bis: 0.556, art: 'punkt', px: 1.2 }, { bis: 1.78, art: 'einfach', px: 2.4 }, { bis: 3.2, art: 'voll', px: 3.6 }, { bis: 1000000000, art: 'voll', px: 5 }] },
+    papier: { schatten: '@PflanzenSchatten', schattenA: 0.3, versatz: [0.9, 1.1], kante: '@Papierkante/0.34', kanteBreit: 0.5, merkmal: 9, hyst: 1.15, stufen: [{ bis: 0.556, art: 'punkt', px: 1.2 }, { bis: 1.78, art: 'einfach', px: 2.4 }, { bis: 3.2, art: 'voll', px: 3.6 }, { bis: 1000000000, art: 'voll', px: 5 }], karten: { maske: 0.84, versatz: [0.03, 0.04], px: { laub: 160, scheibe: 64, bluete: 64, band: 24, hecke: 160, buschel: 96 }, baum: { stufen: [7, 26], hyst: 1.15, kartenBreite: 3.0, schub: 0.06, schubS: 0.1, schubF: 0.12, blueteBreite: 2.6, fruchtBreite: 1.15 }, hecke: { schub: 0.05 }, wiese: { stufen: [5, 11], hyst: 1.15, hoehe: 1.0, breite: 1.25 } } },
   },
   obst: {
     apfel: { col: '@FruchtRot', unripe: '@Gf', blos: '@BlueteRosa' },
@@ -4328,17 +4328,21 @@ const pflStufe = (cur, f) => {
 };
 
 // ---------- Netze: je Tafelseite ein Netz mit allen Pflanzen, ein Netz mit allen Fußschatten ----------
-const PB_VS = `attribute vec2 aOff; attribute float aOp; attribute float aTop;
+// aTop: 0 Tafel zur Kamera, 1 Draufsicht (liegt am Boden), 2 Band (C3-5b: Äste und Stämme; aB = anderes Ende, aOff.x = halbe Breite, zur Kamera gedreht).
+// aTint färbt das Bild (Karten der Bäume, Hecke und Wiese sind neutrale Masken, die Farbe kommt aus der Rolle); aLit 0 = kein Schattenempfang am Fußpunkt.
+const PB_VS = `attribute vec2 aOff; attribute float aOp; attribute float aTop; attribute vec3 aTint; attribute vec3 aB; attribute float aLit;
 uniform vec3 uRight, uUp; uniform mat4 uShMat; uniform vec3 uBrettOff;
-varying vec2 vUv; varying float vOp; varying vec4 vSh;
+varying vec2 vUv; varying float vOp; varying vec4 vSh; varying vec3 vTint; varying float vLit;
 void main() {
-  vec3 p = position + (aTop > .5 ? vec3(aOff.x, 0., -aOff.y) : uRight * aOff.x + uUp * aOff.y);
-  vUv = uv; vOp = aOp; vSh = uShMat * vec4(position + uBrettOff, 1.);
+  vec3 p;
+  if (aTop > 1.5) { vec3 dd = aB - position; vec2 d = vec2(dot(dd, uRight), dot(dd, uUp)); float l = length(d); vec2 n = l > 1e-5 ? vec2(-d.y, d.x) / l : vec2(1., 0.); p = position + uRight * n.x * aOff.x + uUp * n.y * aOff.x; }
+  else p = position + (aTop > .5 ? vec3(aOff.x, 0., -aOff.y) : uRight * aOff.x + uUp * aOff.y);
+  vUv = uv; vOp = aOp; vTint = aTint; vLit = aLit; vSh = uShMat * vec4(position + uBrettOff, 1.);
   gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.);
 }`;
 const PB_FS = `#include <packing>
-uniform sampler2D uMap, uShMap; uniform float uKorn, uKornPx, uStufen, uStufenTief, uSonneAn, uShAn, uShPx, uShBias; uniform vec3 uSchattenTon, uLichtTon, uLit, uSonne, uBrettP;
-varying vec2 vUv; varying float vOp; varying vec4 vSh;
+uniform sampler2D uMap, uShMap; uniform float uGOp; uniform float uKorn, uKornPx, uStufen, uStufenTief, uSonneAn, uShAn, uShPx, uShBias; uniform vec3 uSchattenTon, uLichtTon, uLit, uSonne, uBrettP;
+varying vec2 vUv; varying float vOp; varying vec4 vSh; varying vec3 vTint; varying float vLit;
 float h12(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 float brettSm() {
   vec3 sc = vSh.xyz / vSh.w;
@@ -4351,37 +4355,39 @@ float brettSm() {
   return s / 5.;
 }
 void main() {
-  vec4 t = texture2D(uMap, vUv); float a = t.a * vOp; if (a < .04) discard;
-  vec3 c = t.rgb, dc = t.rgb; vec2 q = gl_FragCoord.xy;
+  vec4 t = texture2D(uMap, vUv); float a = t.a * vOp * uGOp; if (a < .04) discard;
+  vec3 c = t.rgb * vTint, dc = c; vec2 q = gl_FragCoord.xy;
   if (uSonneAn > .5) {
     float face = clamp(uSonne.y, 0., 1.), fq = uStufen > .5 ? floor(face * uStufen + .5) / uStufen : face;
     vec3 lit = mix(uLit, vec3(1.), uBrettP.z);
-    c = mix(dc * uSchattenTon * lit, dc * uLichtTon * lit, mix(1. - uBrettP.y, 1., brettSm())) * mix(1., mix(uStufenTief, 1., fq), uBrettP.x);
+    c = mix(dc * uSchattenTon * lit, dc * uLichtTon * lit, mix(1. - uBrettP.y, 1., mix(1., brettSm(), vLit))) * mix(1., mix(uStufenTief, 1., fq), uBrettP.x);
   }
   c += (h12(floor(q / uKornPx)) - .5) * uKorn;
   gl_FragColor = vec4(c, a);
 }`;
-const PB_BFS = `uniform sampler2D uMap; varying vec2 vUv; varying float vOp; varying vec4 vSh;
-void main() { vec4 t = texture2D(uMap, vUv); gl_FragColor = vec4(t.rgb, t.a * vOp); }`;
-const pbNetz = (s, blob) => {
-  const cap = (PB.cap || 64) * 4, g = new THREE.BufferGeometry();
+const PB_BFS = `uniform sampler2D uMap; uniform float uGOp; varying vec2 vUv; varying float vOp; varying vec4 vSh;
+void main() { vec4 t = texture2D(uMap, vUv); gl_FragColor = vec4(t.rgb, t.a * vOp * uGOp); }`;
+const pbNetz = (s, blob, capQ) => {
+  const cap = (capQ || PB.cap || 64) * 4, g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(cap * 3), 3)); g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(cap * 2), 2));
   g.setAttribute('aOff', new THREE.BufferAttribute(new Float32Array(cap * 2), 2)); g.setAttribute('aOp', new THREE.BufferAttribute(new Float32Array(cap), 1)); g.setAttribute('aTop', new THREE.BufferAttribute(new Float32Array(cap), 1));
+  g.setAttribute('aTint', new THREE.BufferAttribute(new Float32Array(cap * 3).fill(1), 3)); g.setAttribute('aB', new THREE.BufferAttribute(new Float32Array(cap * 3), 3)); g.setAttribute('aLit', new THREE.BufferAttribute(new Float32Array(cap).fill(1), 1));
   const ix = new Uint16Array(cap / 4 * 6); for (let q = 0; q < cap / 4; q++) ix.set([q * 4, q * 4 + 1, q * 4 + 2, q * 4, q * 4 + 2, q * 4 + 3], q * 6);
   g.setIndex(new THREE.BufferAttribute(ix, 1)); g.setDrawRange(0, 0);
-  const U = Object.assign({ uMap: { value: blob ? blobT : s.t }, uRight: PB.uR, uUp: PB.uU }, STYLE.nachU);
+  const U = Object.assign({ uMap: { value: blob ? blobT : s.t }, uRight: PB.uR, uUp: PB.uU, uGOp: { value: 1 } }, STYLE.nachU);
   const m = new THREE.ShaderMaterial({ uniforms: U, vertexShader: PB_VS, fragmentShader: blob ? PB_BFS : PB_FS, side: THREE.DoubleSide, transparent: !!blob, depthWrite: !blob, alphaToCoverage: !blob });
-  const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; mesh.userData.stilSchatten = 1; if (blob) mesh.renderOrder = -1; PB.gruppe.add(mesh); return { mesh, g, n: 0 };
+  const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; mesh.userData.stilSchatten = 1; if (blob) mesh.renderOrder = -1; PB.gruppe.add(mesh); return { mesh, g, n: 0, U };
 };
 const pbInit = () => {
   PB.an = false; if (!PPAP || PB.fall || !STYLE.nachU || !R || !STYLE.brettAn) return false;
   PB.cap = Math.max(64, cells.length * 2); PB.uR = { value: new THREE.Vector3(1, 0, 0) }; PB.uU = { value: new THREE.Vector3(0, 1, 0) };
   if (PB.gruppe) { scene.remove(PB.gruppe); PB.gruppe.children.forEach((m) => m.geometry.dispose()); }
-  PB.gruppe = new THREE.Group(); scene.add(PB.gruppe); PB.netze = []; PB.blob = pbNetz(null, true); PB.an = true; return true;
+  kReset(); PB.gruppe = new THREE.Group(); scene.add(PB.gruppe); PB.netze = []; PB.blob = pbNetz(null, true); PB.an = true; return true;
 };
 const pbAus = (e) => { // Rückfall auf die Einzeltafeln je Zelle (alte Zeichnung); die Bilder werden neu gemalt
   if (e && !PB.fehler++) console.error('Pflanzen-Papierschnitt aus:', e);
   PB.an = false; PB.fall = true; if (PB.gruppe) PB.gruppe.visible = false;
+  try { kartenAus(); } catch (x) { console.error(x); }
   Object.keys(texCache).forEach((k) => delete texCache[k]);
   cells.forEach((c) => { [c.spr, c.topm, c.blob].forEach((o) => { o.material.visible = true; }); });
   try { refresh(true); } catch (x) { console.error(x); }
@@ -4397,6 +4403,7 @@ const pbTick = () => {
   if (!PB.an) return;
   try {
     cam.updateMatrixWorld(); const E = cam.matrixWorld.elements; PB.uR.value.set(E[0], E[1], E[2]); PB.uU.value.set(E[4], E[5], E[6]);
+    kartenVor(); // Bäume, Hecke, Wiese und Reste (54c-karten-papier.js, C3-5b): Karten in die gemeinsame Tafel schreiben
     const pr = R.getPixelRatio(), pp = curPPM() * pr, merk = PPAP.merkmal; let stufen = [0, 0, 0, 0];
         const lisAusSeiten = new Map(); // Seite -> { nm, n }
     const slot = (s) => { let q = lisAusSeiten.get(s); if (!q) { let nm = PB.netze.find((x) => !x.used && x.s === s); if (!nm) { nm = pbNetz(s, false); nm.s = s; PB.netze.push(nm); } nm.used = true; q = { nm, n: 0 }; lisAusSeiten.set(s, q); } return q; };
@@ -4428,6 +4435,335 @@ const pbTick = () => {
     if (PB.tauschen && !PB.nochmal) { PB.nochmal = true; try { pbTick(); } finally { PB.nochmal = false; } } // eine Seite wurde geleert: Bilder neu legen
   } catch (e) { pbAus(e); }
 };
+// ---------- Karten in Papierschnitt (C3-5b, nur Stil papier): Grundlagen ----------
+// Bäume, Hecke, Wiese, Laubhaufen, Nistkasten und Futterhaus werden aus flachen Papierkarten gezeichnet; Igel und Kot sind gemalte Tafeln.
+// Alle Karten liegen in der gemeinsamen Bildtafel der Pflanzen (54-pflanzen-papier.js, ein Netz je Tafelseite und Gruppe).
+//  - Neutrale Masken: Laub, Äste, Früchte, Blüten, Gras sind graue Masken (Mitte `maske`, Falte dunkler, heller Aufsatz), die Farbe kommt je Karte
+//    aus der Palettenrolle über den Eckpunkt (aTint); so ändert sich die Farbe über die Jahreszeit, ohne neue Bilder zu malen.
+//  - Direkte Rollenfarben: Igel, Kot, Laubhaufen, Nistkasten, Futterhaus (Farben aus den Stilgruppen tiere und getier).
+//  - Jede Karte hat Papierschatten (versetzte Silhouette in der Rolle PflanzenSchatten), eine Falte (Halbschatten) und eine helle Schnittkante (Rolle Papierkante).
+//  - Gruppen: ein Satz Vierecke (zum Beispiel alle Karten eines Baums), nur bei Änderung neu geschrieben, mit eigener Gesamt-Deckkraft (Überblenden).
+//  - Rückfall: bei Fehlern `kartenAus()` – die alten Körper (Baumkronen, Hecke, Wiese, Laubhaufen, …) werden wieder gezeichnet. Die alten Körper bleiben
+//    sonst als unsichtbare Träger (Ebene 1: nur die Schattenkarte zeichnet sie) für Treffer, Schatten und Lage.
+// In „klassisch“ ist PPAP.karten leer: nichts davon läuft.
+const KPAR = PPAP && PPAP.karten || null;
+const K = { fall: false, G: {}, R: {}, M0: KPAR ? KPAR.maske : 0.84, stat: { gruppen: 0, quads: 0 }, fehler: 0 };
+const kAn = () => !!(KPAR && PB.an && !K.fall);
+// ----- Bildspeicher: ein Bild je Schlüssel in der Tafel; ist die Seite geleert worden, wird neu gemalt -----
+const kRect = (key, malen) => { const r = K.R[key]; if (r && r.s.id === r.sid) return r; return (K.R[key] = pflLegen(malen())); };
+const kCanvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+// Zeichenfläche mit Einheit „Breite = 1“ (y nach unten, Höhe = h/w)
+const kMal = (px, ar, fn) => { const c = kCanvas(px, Math.max(2, Math.round(px * ar))), g = c.getContext('2d'); g.scale(px, px); g.lineCap = g.lineJoin = 'round'; fn(g); return c; };
+const kRng = (s) => () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+const kGrau = (v) => { const h = Math.round(255 * v); return 'rgb(' + h + ',' + h + ',' + h + ')'; };
+// Papierform: Schatten, Fläche, Falte (dunkel unten rechts), heller Schnittrand
+const kForm = (g, P, fill, o) => {
+  o = o || {}; const sv = KPAR.versatz;
+  if (o.schatten !== false) { g.save(); g.globalAlpha = PPAP.schattenA * (o.sa || 1); g.fillStyle = PPAP.schatten; g.translate(sv[0], sv[1]); g.fill(P); g.restore(); }
+  g.fillStyle = fill; g.fill(P);
+  if (o.fold) { const f = o.fd || [0.045, 0.06]; g.save(); g.clip(P); g.fillStyle = o.fold; g.fillRect(-1, -1, 4, 4); g.translate(-f[0], -f[1]); g.fillStyle = fill; g.fill(P); g.restore(); }
+  if (o.kante !== false) { g.lineWidth = o.kw || 0.012; g.strokeStyle = PPAP.kante; g.stroke(P); }
+};
+const K_BODY = () => kGrau(K.M0), K_FOLD = () => kGrau(K.M0 * 0.79), K_HELL = () => kGrau(1);
+// ----- Eckpunktfarbe: Rolle (THREE.Color, Hexzahl oder CSS) geteilt durch die Maskenhelligkeit -----
+const kTintC = new THREE.Color();
+const kTint = (col, f) => { kTintC.set(col); f = (f || 1) / K.M0; return [kTintC.r * f, kTintC.g * f, kTintC.b * f]; };
+
+// ---------- Maler der Masken ----------
+// Laubkarte: gewellte Kontur (Lappen), darunter Falte, oben aufgesetztes helles Blatt (Lichtstufe)
+const kLappen = (rnd, cx, cy, R, n) => { // Kontur aus n Lappen: Täler auf 0,82 bis 0,92 R, Wölbungen darüber
+  const P = new Path2D(), v = []; for (let i = 0; i < n; i++) v.push(R * (0.82 + 0.1 * rnd()));
+  const A = (i) => i / n * Math.PI * 2; P.moveTo(cx + Math.cos(0) * v[0], cy);
+  for (let i = 0; i < n; i++) { const j = (i + 1) % n, am = A(i) + Math.PI / n, r1 = R * (1.2 + 0.18 * rnd()); P.quadraticCurveTo(cx + Math.cos(am) * r1, cy + Math.sin(am) * r1, cx + Math.cos(A(j)) * v[j], cy + Math.sin(A(j)) * v[j]); }
+  P.closePath(); return P;
+};
+const kLaub = (v, px) => kMal(px, 1, (g) => {
+  const rnd = kRng(11 + v * 37), n = 7 + (v % 3);
+  kForm(g, kLappen(rnd, 0.47, 0.47, 0.37, n), K_BODY(), { fold: K_FOLD(), fd: [0.05, 0.065], kw: 0.014 });
+  const hv = kLappen(rnd, 0.41, 0.4, 0.2, 6); kForm(g, hv, K_HELL(), { sa: 0.7, kw: 0.01 });
+});
+const kScheibe = (px) => kMal(px, 1, (g) => {
+  const P = new Path2D(); P.arc(0.46, 0.46, 0.4, 0, 6.2832); kForm(g, P, K_BODY(), { fold: K_FOLD(), fd: [0.07, 0.09], kw: 0.03 });
+  const h = new Path2D(); h.arc(0.34, 0.33, 0.1, 0, 6.2832); g.fillStyle = K_HELL(); g.fill(h);
+});
+const kBluete = (px) => kMal(px, 1, (g) => {
+  const P = new Path2D(); for (let i = 0; i < 5; i++) { const a = i / 5 * 6.2832 - 1.57; P.moveTo(0.46 + Math.cos(a) * 0.2 + 0.2, 0.46 + Math.sin(a) * 0.2); P.arc(0.46 + Math.cos(a) * 0.2, 0.46 + Math.sin(a) * 0.2, 0.2, 0, 6.2832); }
+  kForm(g, P, K_HELL(), { fold: K_FOLD(), fd: [0.04, 0.05], kw: 0.025, sa: 0.8 }); const m = new Path2D(); m.arc(0.46, 0.46, 0.085, 0, 6.2832); g.fillStyle = kGrau(0.55); g.fill(m);
+});
+const kBand = (px) => kMal(px, 0.5, (g) => { g.fillStyle = K_BODY(); g.fillRect(0, 0, 1, 0.5); g.fillStyle = K_FOLD(); g.fillRect(0.55, 0, 0.45, 0.5); g.fillStyle = K_HELL(); g.fillRect(0, 0, 0.12, 0.5); g.fillRect(0.9, 0, 0.1, 0.5); });
+// Heckenkarte: schnitt = flache Oberkante, wild = unruhig; kappe = hellere Oberkarte
+const kHeckePfad = (art, kappe, v) => {
+  const rnd = kRng(5 + v * 19), P = new Path2D();
+  if (kappe) return kLappen(rnd, 0.5, 0.5, 0.34, 6);
+  if (art === 'wild') return kLappen(rnd, 0.5, 0.52, 0.4, 8 + (v % 2)); // Lappen rundum: Karte aus Laubklumpen
+  const x0 = 0.06, x1 = 0.94, y0 = 0.08, y1 = 0.94, r = 0.16; // Formhecke: abgerundetes Rechteck mit leicht gewellter Oberkante
+  P.moveTo(x0, y1 - r); P.lineTo(x0, y0 + r); P.quadraticCurveTo(x0, y0, x0 + r, y0); P.quadraticCurveTo(0.35, y0 - 0.025, 0.5, y0 + 0.01); P.quadraticCurveTo(0.68, y0 - 0.025, x1 - r, y0);
+  P.quadraticCurveTo(x1, y0, x1, y0 + r); P.lineTo(x1, y1 - r); P.quadraticCurveTo(x1, y1, x1 - r, y1); P.lineTo(x0 + r, y1); P.quadraticCurveTo(x0, y1, x0, y1 - r); P.closePath(); return P;
+};
+const kHecke = (art, kappe, v, px) => kMal(px, 1, (g) => kForm(g, kHeckePfad(art, kappe, v), kappe ? K_HELL() : K_BODY(), { fold: kappe ? null : K_FOLD(), fd: [0.04, 0.05], kw: 0.012, sa: kappe ? 0.7 : 1 }));
+// Grasbüschel: fünf spitze Blätter, rechte Hälfte gefaltet
+const kBuschel = (v, px) => kMal(px, 1, (g) => {
+  const rnd = kRng(3 + v * 23); const cols = [0.5, 0.36, 0.64, 0.24, 0.76];
+  cols.forEach((tx, i) => { const bx = 0.5 + (tx - 0.5) * 0.35, tipx = tx + (rnd() - 0.5) * 0.08, tipy = 0.08 + 0.2 * rnd() + (i === 0 ? 0 : 0.12), P = new Path2D(); P.moveTo(bx - 0.07, 0.96); P.quadraticCurveTo(bx - 0.03 + (tipx - bx) * 0.4, 0.55, tipx, tipy); P.quadraticCurveTo(bx + 0.05 + (tipx - bx) * 0.4, 0.55, bx + 0.07, 0.96); P.closePath(); kForm(g, P, i % 2 ? K_BODY() : K_HELL(), { fold: K_FOLD(), fd: [0.025, 0.02], kw: 0.01, sa: 0.5 }); });
+});
+
+// ---------- Bilder je Art (Schlüssel -> Rechteck in der Tafel) ----------
+const kPx = KPAR ? KPAR.px : { laub: 160, scheibe: 64, bluete: 64, band: 24, hecke: 160, buschel: 96 };
+const kImgLaub = (v) => kRect('laub' + v, () => kLaub(v, kPx.laub));
+const kImgScheibe = () => kRect('scheibe', () => kScheibe(kPx.scheibe));
+const kImgBluete = () => kRect('bluete', () => kBluete(kPx.bluete));
+const kImgBand = () => kRect('band', () => kBand(kPx.band));
+const kImgHecke = (art, kappe, v) => kRect('hecke' + art + (kappe ? 'k' : '') + v, () => kHecke(art, kappe, v, kPx.hecke));
+const kImgBuschel = (v) => kRect('buschel' + v, () => kBuschel(v, kPx.buschel));
+const kBildAus = (e) => { const c = e.cv; return c; }; // (für Bildtafeln der Dokumentation: Masken als Canvas)
+
+// ---------- Gruppen: Sätze von Vierecken in eigenen Netzen ----------
+// Eintrag: { r: Rechteck, p: [x, y, z] Fußpunkt, b: [x0, y0, x1, y1] (Kamera-Rechts/Oben, wie pbSchreiben), tint: [r, g, b], op, lit (0 ohne Schatten), top (1 liegt am Boden) }
+//          oder Band: { r, p: Anfang, e: Ende, w0, w1 (volle Breite am Anfang/Ende), tint, lit }
+const kGr = (name) => K.G[name] || (K.G[name] = { name, nets: new Map(), rs: [], n: 0, sig: '', U: [], op: 1 });
+const kNetWeg = (nm) => { if (PB.gruppe) PB.gruppe.remove(nm.mesh); nm.g.dispose(); nm.mesh.material.dispose(); };
+const kGrWeg = (name) => { const gr = K.G[name]; if (!gr) return; gr.nets.forEach(kNetWeg); delete K.G[name]; };
+const kViereck = (nm, i, it) => {
+  const g = nm.g, A = g.attributes, P = A.position.array, UV = A.uv.array, O = A.aOff.array, OP = A.aOp.array, T = A.aTop.array, TI = A.aTint.array, B = A.aB.array, L = A.aLit.array, o = i * 4, r = it.r, tn = it.tint || [1, 1, 1], lit = it.lit == null ? 1 : it.lit, op = it.op == null ? 1 : it.op;
+  const ux = [r.u0, r.u1, r.u1, r.u0], uy = [r.v0, r.v0, r.v1, r.v1];
+  for (let k = 0; k < 4; k++) {
+    const j = o + k; let px = it.p[0], py = it.p[1], pz = it.p[2], bx = px, by = py, bz = pz, ox = 0, oy = 0, top = it.top ? 1 : 0;
+    if (it.e) { top = 2; const end = k === 2 || k === 3, s = (k === 1 || k === 2) ? 1 : -1; if (end) { px = it.e[0]; py = it.e[1]; pz = it.e[2]; bx = it.p[0]; by = it.p[1]; bz = it.p[2]; } else { bx = it.e[0]; by = it.e[1]; bz = it.e[2]; } ox = (end ? -s : s) * (end ? it.w1 : it.w0) / 2; }
+    else { const b = it.b; ox = [b[0], b[2], b[2], b[0]][k]; oy = [b[1], b[1], b[3], b[3]][k]; }
+    P[j * 3] = px; P[j * 3 + 1] = py; P[j * 3 + 2] = pz; B[j * 3] = bx; B[j * 3 + 1] = by; B[j * 3 + 2] = bz; UV[j * 2] = ux[k]; UV[j * 2 + 1] = uy[k]; O[j * 2] = ox; O[j * 2 + 1] = oy; OP[j] = op; T[j] = top; L[j] = lit;
+    TI[j * 3] = tn[0]; TI[j * 3 + 1] = tn[1]; TI[j * 3 + 2] = tn[2];
+  }
+};
+// Satz der Gruppe setzen (bei jeder Änderung einmal); gibt die Zahl der Vierecke zurück
+const kSetze = (gr, list) => {
+  const per = new Map(), rs = new Set(); let n = 0;
+  list.forEach((it) => { let a = per.get(it.r.s); if (!a) per.set(it.r.s, a = []); a.push(it); rs.add(it.r); });
+  gr.nets.forEach((nm) => { nm.benutzt = false; });
+  per.forEach((items, s) => {
+    let nm = gr.nets.get(s); const need = Math.min(16000, items.length);
+    if (!nm || nm.capQ < need) { if (nm) kNetWeg(nm); const cq = Math.min(16000, Math.max(48, Math.ceil(need * 1.4))); nm = pbNetz(s, false, cq); nm.capQ = cq; nm.s = s; gr.nets.set(s, nm); }
+    items.slice(0, nm.capQ).forEach((it, i) => kViereck(nm, i, it)); pbFertig(nm, Math.min(items.length, nm.capQ)); nm.benutzt = true; n += items.length;
+  });
+  gr.nets.forEach((nm) => { if (!nm.benutzt) { nm.g.setDrawRange(0, 0); nm.n = 0; } });
+  gr.rs = Array.from(rs); gr.n = n; return n;
+};
+const kStale = (gr) => gr.rs.some((r) => r.s.id !== r.sid);
+const kDeck = (gr, op) => { if (gr.op === op) return; gr.op = op; gr.nets.forEach((nm) => { nm.U.uGOp.value = op; nm.mesh.visible = op > 0.01; }); };
+const kSicht = (gr, v) => gr.nets.forEach((nm) => { nm.mesh.visible = v; });
+
+// ---------- Tick: je Bild vor dem Zeichnen ----------
+const kPr = () => R.getPixelRatio();
+const kPxM = () => curPPM() * kPr(); // Gerätepixel je Meter
+const kCamPush = (m) => { const cd = camDir(st.az, st.el); return [cd.x * m, cd.y * m, cd.z * m]; }; // Verschiebung zur Kamera hin (Ortho: keine Bildwirkung, nur Tiefe)
+const kartenVor = () => {
+  if (!KPAR || K.fall) return;
+  try {
+    K.stat.quads = 0; K.n = 0;
+    baumKarten(); heckeKarten(); wieseKarten(); resteKarten();
+    Object.keys(K.G).forEach((k) => { K.stat.quads += K.G[k].n; K.n++; });
+    K.stat.gruppen = K.n;
+  } catch (e) { kartenAus(e); }
+};
+// pbInit baut die Netzgruppe neu: alle Gruppen und ihre Zeichen verwerfen, Besitzer schreiben beim nächsten Bild neu
+const kReset = () => { K.G = {}; try { Object.values(TREES3).forEach((T) => { T.kSig = ''; }); hedgeK = ''; MEAD.kDirty = true; MEAD.kSig = ''; } catch (e) { /* Module noch nicht geladen: nichts zu tun */ } };
+const kartenAus = (e) => {
+  if (e && !K.fehler++) console.error('Karten-Papierschnitt aus:', e);
+  if (K.fall) return; K.fall = true;
+  Object.keys(K.G).forEach((k) => { K.G[k].nets.forEach((nm) => { nm.mesh.visible = false; }); });
+  try { baumAus(); heckeAus(); wieseAus(); resteAus(); } catch (x) { console.error(x); }
+};
+
+// ---------- Reste: Igel, Kot, Laubhaufen, Nistkasten, Futterhaus ----------
+// Igel und Kot sind gemalte Tafeln (wie vorher, nur anders gemalt: Papierschnitt mit Schatten, Falte, Schnittrand); die übrigen drei sind Karten.
+const kTex = (w, h, draw) => spriteTex(w * 3, h * 3, (g) => { g.scale(3, 3); g.lineCap = g.lineJoin = 'round'; draw(g); });
+// Form in Papier mit festen Rollenfarben (Pixel-Einheiten der Tafel)
+const kFormP = (g, P, fill, o) => {
+  o = o || {}; const sv = o.sv || [1.4, 1.8];
+  if (o.schatten !== false) { g.save(); g.globalAlpha = PPAP.schattenA; g.fillStyle = PPAP.schatten; g.translate(sv[0], sv[1]); g.fill(P); g.restore(); }
+  g.fillStyle = fill; g.fill(P);
+  if (o.fold) { const f = o.fd || [2, 2.5]; g.save(); g.clip(P); g.fillStyle = o.fold; g.fillRect(-500, -500, 1000, 1000); g.translate(-f[0], -f[1]); g.fillStyle = fill; g.fill(P); g.restore(); }
+  if (o.kante !== false) { g.lineWidth = o.kw || 0.7; g.strokeStyle = PPAP.kante; g.stroke(P); }
+};
+const kStachelPfad = (cx, cy, rx, ry, a0, a1, n, tief) => { // Kuppel mit spitzen Stacheln (a0 bis a1 im Bogenmaß)
+  const P = new Path2D(); for (let i = 0; i <= n * 2; i++) { const a = a0 + (a1 - a0) * i / (n * 2), k = i % 2 ? 1 + tief : 1, x = cx + Math.cos(a) * rx * k, y = cy + Math.sin(a) * ry * k; if (i) P.lineTo(x, y); else P.moveTo(x, y); } return P;
+};
+const kIgel = (g, T) => { // 128 × 80, Boden bei y = 56, Blick nach rechts
+  const dome = kStachelPfad(58, 54, 42, 28, Math.PI, 2 * Math.PI, 13, 0.2); dome.lineTo(100, 58); dome.lineTo(16, 58); dome.closePath();
+  kFormP(g, dome, T.igelStachel, { fold: T.igelSchatten, fd: [3, 4] });
+  const inner = new Path2D(); inner.ellipse(58, 52, 33, 21, 0, Math.PI, 2 * Math.PI); inner.lineTo(91, 56); inner.lineTo(25, 56); inner.closePath(); kFormP(g, inner, T.igelFell, { schatten: false, kw: 0.5 });
+  const sn = new Path2D(); sn.moveTo(92, 40); sn.quadraticCurveTo(122, 48, 119, 57); sn.lineTo(90, 58); sn.closePath(); kFormP(g, sn, T.igelSchnauze, { fold: T.igelSchatten, fd: [1, 1.5], sv: [1, 1.4] });
+  g.fillStyle = T.igelAuge; g.beginPath(); g.arc(112, 49, 2.4, 0, 7); g.fill(); g.beginPath(); g.arc(119, 54.5, 2.6, 0, 7); g.fill();
+  [30, 50, 74, 90].forEach((x) => { const f = new Path2D(); f.rect(x, 56, 6, 8); kFormP(g, f, T.igelStachel, { sv: [0.8, 1], kw: 0.4 }); });
+};
+const kIgelBall = (g, T) => { // 80 × 60, eingerollt, Nase schaut rechts heraus
+  const ball = kStachelPfad(40, 38, 21, 20, 0, 2 * Math.PI, 16, 0.22); ball.closePath(); kFormP(g, ball, T.igelStachel, { fold: T.igelSchatten, fd: [2, 3] });
+  const inner = new Path2D(); inner.ellipse(40, 38, 15, 14, 0, 0, 7); kFormP(g, inner, T.igelFell, { schatten: false, kw: 0.4 });
+  const sn = new Path2D(); sn.ellipse(53, 49, 6.5, 5, -0.4, 0, 7); kFormP(g, sn, T.igelSchnauze, { sv: [0.8, 1.2] }); g.fillStyle = T.igelAuge; g.beginPath(); g.arc(57.5, 47.5, 1.9, 0, 7); g.fill();
+};
+const kKot = (g, T) => { // 36 × 30, Boden bei y = 26
+  [[8, 25], [27, 24], [12, 27.5], [25, 27.5]].forEach(([x, y]) => { const P = new Path2D(); P.ellipse(x, y, 2.4, 1.6, 0, 0, 7); kFormP(g, P, T.haufenBrocken, { sv: [0.5, 0.7], kw: 0.3 }); });
+  [[18, 22.5, 9.5, 4.4, T.haufen1], [18, 19, 7, 3.7, T.haufen2], [18.5, 15.8, 4.6, 2.9, T.haufen3]].forEach(([x, y, a, b, c]) => { const P = new Path2D(); P.ellipse(x, y, a, b, 0, 0, 7); kFormP(g, P, c, { fold: T.haufenSchatten, fd: [0.9, 1.1], sv: [0.8, 1], kw: 0.45 }); });
+  const tip = new Path2D(); tip.moveTo(16.5, 14.5); tip.quadraticCurveTo(19, 9, 21.5, 14.5); tip.closePath(); kFormP(g, tip, T.haufen3, { sv: [0.6, 0.8], kw: 0.35 });
+  [12, 18, 24].forEach((x, i) => { const P = new Path2D(); P.moveTo(x - 1.1, 11 - i % 2); P.quadraticCurveTo(x - 2.5, 6, x, 2 + i % 2); P.quadraticCurveTo(x + 2.5, 6, x + 1.1, 11 - i % 2); P.closePath(); kFormP(g, P, T.haufenHalm, { sv: [0.5, 0.7], kw: 0.3 }); });
+};
+// Karten der Reste (feste Rollenfarben, Breite 1 = Kartenbreite)
+const kLaubhaufen = (px, T, GT) => kMal(px, 0.5, (g) => {
+  const rnd = kRng(71), cols = T.laubhaufen;
+  [[0.5, 0.44, 0.44, 0.4, 0], [0.7, 0.46, 0.28, 0.3, 1], [0.3, 0.45, 0.28, 0.28, 2], [0.52, 0.34, 0.25, 0.25, 3]].forEach(([cx, cy, rx, ry, c]) => {
+    const P = new Path2D(), n = 9; for (let i = 0; i <= n; i++) { const a = Math.PI + Math.PI * i / n, k = 1 + 0.07 * (i % 2 ? 1 : -1) * (0.6 + rnd()); const x = cx + Math.cos(a) * rx * k, y = cy + Math.sin(a) * ry * k * 1.1 + ry * 0.12; if (i) P.lineTo(x, y); else P.moveTo(x, y); }
+    P.lineTo(cx + rx, cy + ry * 0.45); P.lineTo(cx - rx, cy + ry * 0.45); P.closePath(); kForm(g, P, '#' + ('000000' + cols[c].toString(16)).slice(-6), { fold: PPAP.schatten, fd: [0.02, 0.025], kw: 0.008, sa: 0.8 });
+  });
+});
+const kNistkasten = (px, T) => kMal(px, 1.45, (g) => { // Breite 0,2 m; Kasten 0,16 × 0,22, Dach schräg
+  const hex = (n) => '#' + ('000000' + n.toString(16)).slice(-6);
+  const body = new Path2D(); body.rect(0.1, 0.26, 0.8, 1.1); kForm(g, body, hex(T.nistHolz), { fold: hex(T.nistDunkel), fd: [0.04, 0.05], kw: 0.01 });
+  const roof = new Path2D(); roof.moveTo(0.0, 0.3); roof.lineTo(0.12, 0.05); roof.lineTo(0.88, 0.05); roof.lineTo(1.0, 0.3); roof.closePath(); kForm(g, roof, hex(T.nistDunkel), { fold: PPAP.schatten, fd: [0.02, 0.03], kw: 0.01 });
+  const hole = new Path2D(); hole.arc(0.5, 0.62, 0.135, 0, 7); g.fillStyle = hex(T.nistLoch); g.fill(hole); g.lineWidth = 0.012; g.strokeStyle = PPAP.kante; g.stroke(hole);
+  const stab = new Path2D(); stab.rect(0.44, 0.9, 0.12, 0.4); g.fillStyle = hex(T.nistDunkel); g.fill(stab);
+});
+const kFutterhaus = (px, T, voll) => kMal(px, 0.72, (g) => { // Breite 0,34 m: Dach (zwei Bretter), Pfosten, Tablett mit Körnern
+  const hex = (n) => '#' + ('000000' + n.toString(16)).slice(-6);
+  const tray = new Path2D(); tray.rect(0.13, 0.62, 0.74, 0.08); kForm(g, tray, hex(T.futterHolz), { fold: hex(T.futterDunkel), fd: [0.01, 0.015], kw: 0.007 });
+  if (voll) { const s = new Path2D(); s.moveTo(0.16, 0.62); s.quadraticCurveTo(0.5, 0.5, 0.84, 0.62); s.closePath(); kForm(g, s, hex(T.futterKorn), { schatten: false, kw: 0.006 }); }
+  [0.15, 0.82].forEach((x) => { const p = new Path2D(); p.rect(x, 0.3, 0.035, 0.34); kForm(g, p, hex(T.futterDunkel), { sa: 0.6, kw: 0.005 }); });
+  const roof = new Path2D(); roof.moveTo(0.0, 0.34); roof.lineTo(0.5, 0.04); roof.lineTo(1.0, 0.34); roof.lineTo(0.9, 0.38); roof.lineTo(0.5, 0.15); roof.lineTo(0.1, 0.38); roof.closePath(); kForm(g, roof, hex(T.futterHolz), { fold: hex(T.futterDunkel), fd: [0.02, 0.03], kw: 0.008 });
+});
+const resteKarten = () => {
+  const GT = STYLE.g('getier'), TT = STYLE.g('tiere'), cd = kCamPush(0.12);
+  if (!K.reste) { K.reste = 1; kTraeger(pile); kTraeger(nestBox); kTraeger(feeder); }
+  // Laubhaufen
+  const pv = typeof pile !== 'undefined' && pile.visible && !st.roots;
+  if (pv) { const sig = 'p' + pile.position.x.toFixed(2) + pile.position.z.toFixed(2); const gr = kGr('laubhaufen'); if (gr.sig !== sig || kStale(gr)) { gr.sig = sig; const r = kRect('laubhaufen', () => kLaubhaufen(160, TT, GT)), w = 0.95; kSetze(gr, [{ r, p: [pile.position.x + cd[0], 0.0 + cd[1] * 0.2, pile.position.z + cd[2]], b: [-w / 2, 0, w / 2, w * 0.5], lit: 1 }]); } kSicht(gr, true); }
+  else if (K.G.laubhaufen) kSicht(K.G.laubhaufen, false);
+  // Nistkasten
+  const nv = nestBox.visible && !st.roots;
+  if (nv) { const gr = kGr('nistkasten'), sig = 'n' + nestBox.position.x.toFixed(2) + nestBox.position.y.toFixed(2) + nestBox.position.z.toFixed(2) + nestBox.rotation.y.toFixed(2); if (gr.sig !== sig || kStale(gr)) { gr.sig = sig; const r = kRect('nistkasten', () => kNistkasten(128, GT)), w = 0.2; kSetze(gr, [{ r, p: [nestBox.position.x + cd[0] * 0.5, nestBox.position.y, nestBox.position.z + cd[2] * 0.5], b: [-w / 2, 0, w / 2, w * 1.45], lit: 0 }]); } kSicht(gr, true); }
+  else if (K.G.nistkasten) kSicht(K.G.nistkasten, false);
+  // Futterhaus (Seil nach oben oder Pfahl nach unten als Band)
+  const fv = feeder.visible && !st.roots;
+  if (fv) {
+    const gr = kGr('futterhaus'), full = feedSeed.visible, sig = 'f' + feeder.position.x.toFixed(2) + feeder.position.y.toFixed(2) + feeder.position.z.toFixed(2) + full + feedPole.visible;
+    if (gr.sig !== sig || kStale(gr)) {
+      gr.sig = sig; const r = kRect('futterhaus' + (full ? 'v' : 'l'), () => kFutterhaus(192, GT, full)), rb = kImgBand(), w = 0.36, x = feeder.position.x, y = feeder.position.y, z = feeder.position.z, tb = kTint(GT.futterSeil), tp = kTint(GT.futterPfahl), L = [];
+      if (feedPole.visible) L.push({ r: rb, p: [x, y - 0.02, z], e: [x, 0, z], w0: 0.045, w1: 0.06, tint: tp, lit: 0 });
+      else L.push({ r: rb, p: [x, y + 0.2, z], e: [x, y + 0.62, z], w0: 0.012, w1: 0.012, tint: tb, lit: 0 });
+      L.push({ r, p: [x + cd[0], y - 0.03 + cd[1] * 0.2, z + cd[2]], b: [-w / 2, 0, w / 2, w * 0.72], lit: 0 }); kSetze(gr, L);
+    } kSicht(gr, true);
+  } else if (K.G.futterhaus) kSicht(K.G.futterhaus, false);
+};
+const resteAus = () => { ['laubhaufen', 'nistkasten', 'futterhaus'].forEach(kGrWeg); [pile, nestBox, feeder].forEach((o) => o.traverse((m) => { if (m.isMesh) m.layers.set(0); })); };
+// Träger markieren: die alten Körper bleiben (Lage, Schatten), werden aber nicht gezeichnet
+const kTraeger = (o) => o.traverse((m) => { if (m.isMesh) m.layers.set(1); });
+// ---------- Karten in Papierschnitt (C3-5b): Bäume, Hecke, Wiese ----------
+// Die alten Körper (Kronenballen, Äste, Früchte; Hecke; Grasbüschel) bleiben als unsichtbare Träger auf Ebene 1 (nur die Schattenkarte zeichnet sie,
+// sie tragen Treffer, Lage und Schatten); gezeichnet werden Karten, die zur Kamera stehen (Ortho: Drehen der Ansicht kippt nichts).
+// Detailstufen nach Gerätepixeln (Stilwerte `karten.*.stufen`, Hysterese `hyst`).
+const kStufe = (cur, v, T, H) => { // Stufe 0..T.length nach Wert v mit Hysterese
+  let i = cur == null || cur < 0 ? 0 : cur; const h = cur == null || cur < 0 ? 1 : H;
+  while (i < T.length && v > T[i] * h) i++; while (i > 0 && v < T[i - 1] / h) i--; return i;
+};
+// ---------- Bäume ----------
+const baumKarten = () => {
+  const KB = KPAR.baum, ids = Object.keys(TREES3);
+  Object.keys(K.G).forEach((k) => { if (k.slice(0, 5) === 'baum:' && !TREES3[k.slice(5)]) kGrWeg(k); });
+  ids.forEach((id) => {
+    const T = TREES3[id]; if (!T || !T.t || !T.balls) return;
+    if (T.kKey !== T.key) { kTraeger(T.g); T.kKey = T.key; T.kSig = ''; }
+    const gp = T.g.position, g0 = treeGeoAt(T.t, st.day), pxm = kPxM(), rpx = Math.max(0.2, g0.r) * pxm;
+    T.kS = kStufe(T.kS, rpx, KB.stufen, KB.hyst);
+    const sc = T.balls.length && T.balls[0].visible ? 1 : 0, ci = (c) => c.getHex();
+    const sig = [T.key, T.kS, T.balls.map((b) => (b.visible ? Math.round(b.scale.x * 400) : 0)).join(','), ci(T.crownM.color), ci(T.blosM.color), ci(T.fruitM.color), T.blosI.visible ? T.blosI.count : 0, T.fruitN || 0, sc, g0.cy.toFixed(2)].join('|');
+    const gr = kGr('baum:' + id);
+    if (sig !== T.kSig || kStale(gr)) { T.kSig = sig; baumBauen(T, gr, KB, rpx, g0); }
+    kDeck(gr, T.shown == null ? 1 : T.shown); kSicht(gr, gr.op > 0.01);
+  });
+};
+const baumBauen = (T, gr, KB, rpx, g0) => {
+  const L = [], gp = T.g.position, S = T.kS, rb = kImgBand(), rs = kImgScheibe(), rbl = kImgBluete(), cd = kCamPush(1), px1 = 1 / kPxM();
+  const tb = kTint(T.barkM.color), tw = kTint(T.wsM.color), tc = kTint(T.crownM.color), tf = kTint(T.fruitM.color), tbl = kTint(T.blosM.color), tpf = kTint(OBSTK.pfahl);
+  const push = (m) => [gp.x + cd[0] * m, cd[1] * m, gp.z + cd[2] * m];
+  const lauf = T.balls.some((b) => b.visible);
+  // Stamm und Äste als Bänder (Mindestbreite 1,6 Pixel)
+  const minW = 1.6 * px1;
+  T.segs.forEach((q, i) => {
+    if (S === 0 && i > 0) return; if (S === 1 && q[8] !== 'b') return; if (S === 1 && i > 0 && lauf) return;
+    const t = q[8] === 'w' ? tw : q[8] === 'p' ? tpf : tb;
+    L.push({ r: rb, p: [gp.x + q[0], q[1], gp.z + q[2]], e: [gp.x + q[3], q[4], gp.z + q[5]], w0: Math.max(minW, 2 * q[6]), w1: Math.max(minW, 2 * q[7]), tint: t, lit: 0 });
+  });
+  // kahle Zweige (Winterbild): je Ast ein paar dünne Bänder
+  if (!lauf && S >= 2) { const rnd = kRng(31 + (+T.t.id.slice(1))); T.segs.forEach((q, i) => { if (i === 0 || q[8] !== 'b') return; const dx = q[3] - q[0], dy = q[4] - q[1], dz = q[5] - q[2], len = Math.hypot(dx, dy, dz) || 1;
+    for (let k = 0; k < 4; k++) { const u = 0.4 + 0.2 * k, bx = q[0] + dx * u, by = q[1] + dy * u, bz = q[2] + dz * u, a = rnd() * 6.28, l = len * (0.28 + 0.18 * rnd()) * (1.1 - u * 0.4); L.push({ r: rb, p: [gp.x + bx, by, gp.z + bz], e: [gp.x + bx + Math.cos(a) * l * 0.8 + dx / len * l * 0.4, by + l * (0.35 + 0.4 * rnd()), gp.z + bz + Math.sin(a) * l * 0.8 + dz / len * l * 0.4], w0: Math.max(minW, 0.02), w1: Math.max(minW * 0.8, 0.006), tint: tb, lit: 0 }); } }); }
+  // Krone
+  if (S === 0 && lauf) { const R = Math.max(0.25, g0.r * 1.05), W = R * 2 / 0.76, p = push(0.1); p[1] = g0.cy; L.push({ r: kImgLaub(0), p, b: [-W / 2, -W / 2, W / 2, W / 2], tint: tc, lit: 0 }); }
+  else if (lauf) {
+    T.balls.forEach((b, i) => { if (!b.visible) return; const s = b.scale.x, W = s * KB.kartenBreite, m = KB.schub + KB.schubS * s, p = push(m); p[0] += b.position.x; p[1] = b.position.y; p[2] += b.position.z; L.push({ r: kImgLaub(i % 3), p, b: [-W / 2, -W / 2 - W * 0.02, W / 2, W / 2 - W * 0.02], tint: tc, lit: 0 }); });
+  }
+  // Blüten
+  if (T.blosI.visible && S >= 1) T.balls.forEach((b) => { if (!b.visible) return; const s = b.scale.x; b.userData.blos.forEach(([x, y, z, r], k) => { if (S === 1 && k % 3) return; const W = Math.max(r * s * KB.blueteBreite, 3.4 * px1), p = push(KB.schub + KB.schubS * s + KB.schubF); p[0] += b.position.x + x * s; p[1] = b.position.y + y * s; p[2] += b.position.z + z * s; L.push({ r: rbl, p, b: [-W / 2, -W / 2, W / 2, W / 2], tint: tbl, lit: 0 }); }); });
+  // Früchte als Papierscheiben
+  const nf = Math.min(T.fruitN || 0, T.fruits.length);
+  for (let i = 0; i < nf; i++) { const f = T.fruits[i], w = Math.max(f.m.scale.x * 2 * KB.fruchtBreite, 3.4 * px1), h = Math.max(f.m.scale.y * 2 * KB.fruchtBreite, 3.4 * px1), p = push(KB.schub + KB.schubF + KB.schubS * 0.4); p[0] += f.p.x; p[1] = f.p.y; p[2] += f.p.z; L.push({ r: rs, p, b: [-w / 2, -h / 2, w / 2, h / 2], tint: tf, lit: 0 }); }
+  kSetze(gr, L);
+};
+const baumAus = () => { Object.keys(TREES3).forEach((id) => { const T = TREES3[id]; T.g.traverse((m) => { if (m.isMesh) m.layers.set(0); }); T.kKey = null; kGrWeg('baum:' + id); }); };
+
+// ---------- Hecke ----------
+// buildHedge (85f-hecke.js) ruft heckeKarte auf, wenn Karten an sind: der Körper wird Träger (Schatten), die Karten kommen in die Gruppe 'hecke:<Seite>'
+const heckeKarte = (H, d, G, lk, h, wide, g, L, K0, bloom, berry) => {
+  const KH = KPAR.hecke, gr = kGr('hecke:' + H.s), ux = (g.bx - g.ax) / L, uz = (g.bz - g.az) / L, art = (H.k === 'wild' || h > K0.cut + 0.1) ? 'wild' : 'schnitt';
+  const rnd = kRng(77 + H.s.charCodeAt(0)), px1 = 1 / kPxM(), out = [], cdp = kCamPush(1);
+  const tL = kTint(lk.leaf, lk.thin < 0.7 ? 0.8 : 1), tT = kTint(lk.top, lk.thin < 0.7 ? 0.8 : 1), S = G.userData.kS = 1;
+  const W = Math.max(0.8, wide * 1.7), Hh = h * (art === 'wild' ? 1.12 : 1.04), yb = -0.04 * h, step = 0.36, n2 = Math.max(3, Math.ceil(L / step));
+  for (let i = 0; i <= n2; i++) {
+    const u = i / n2, cx = g.ax + (g.bx - g.ax) * u, cz = g.az + (g.bz - g.az) * u, v = i % 3, jh = art === 'wild' ? 1 + (rnd() - 0.5) * 0.14 : 1;
+    const m = KH.schub + 0.025 * (i % 2);
+    out.push({ r: kImgHecke(art, false, v), p: [cx + cdp[0] * m, yb + cdp[1] * m, cz + cdp[2] * m], b: [-W / 2, 0, W / 2, Hh * jh], tint: tL, lit: 0 });
+    out.push({ r: kImgHecke(art, true, v), p: [cx + cdp[0] * (m + 0.03), yb + Hh * jh * 0.5 + cdp[1] * (m + 0.03), cz + cdp[2] * (m + 0.03)], b: [-W * 0.38, 0, W * 0.38, Hh * jh * 0.42], tint: tT, lit: 0 });
+  }
+  if (bloom || berry) {
+    const nD = Math.min(150, Math.round(L * (bloom ? 16 : 12))), col = bloom ? (H.k === 'wild' ? MOEHC.wildBluete : MOEHC.weissBluete) : H.k === 'liguster' ? MOEHC.ligusterBeere : MOEHC.wildBeere, t = kTint(col), r0 = bloom ? kImgBluete() : kImgScheibe(), w = bloom ? 0.075 : 0.055;
+    for (let q = 0; q < nD; q++) { const u = rnd(), cx = g.ax + (g.bx - g.ax) * u, cz = g.az + (g.bz - g.az) * u, y = h * (0.28 + 0.66 * rnd()), m = KH.schub + 0.12; out.push({ r: r0, p: [cx + cdp[0] * m, y + cdp[1] * m, cz + cdp[2] * m], b: [-Math.max(w, 3.4 * px1) / 2, -Math.max(w, 3.4 * px1) / 2, Math.max(w, 3.4 * px1) / 2, Math.max(w, 3.4 * px1) / 2], tint: t, lit: 0 }); }
+  }
+  kSetze(gr, out); G.userData.gr = gr; return gr;
+};
+const heckeKarten = () => { // je Bild: Durchsichtigkeit der Hecke (hedgeFade) auf die Karten übertragen, Karten nach Tafeltausch neu setzen
+  Object.keys(HEDGE3).forEach((s) => { const G = HEDGE3[s], gr = K.G['hecke:' + s]; if (!G || !gr) return; if (kStale(gr)) { hedgeK = ''; return; } kDeck(gr, G.userData.op == null ? 1 : G.userData.op); kSicht(gr, true); });
+  Object.keys(K.G).forEach((k) => { if (k.slice(0, 6) === 'hecke:' && !HEDGE3[k.slice(6)]) kGrWeg(k); });
+};
+const heckeAus = () => { Object.keys(K.G).filter((k) => k.slice(0, 6) === 'hecke:').forEach(kGrWeg); Object.keys(HEDGE3).forEach((s) => { const G = HEDGE3[s]; if (G) G.traverse((m) => { if (m.isMesh) m.layers.set(0); }); }); hedgeK = ''; };
+
+// ---------- Wiese ----------
+// Je Zelle zwei Grasbüschel und eine Blume als Karten; Stufen nach Büschelbreite in Gerätepixeln: 0 fern (nur hohes Gras, einzelne Karten, ruhig),
+// 1 mittel (ein Büschel je Zelle und Blumen), 2 nah (zwei Büschel je Zelle). Die Karten werden nur bei Änderung neu geschrieben.
+const wieseKarten = () => {
+  const KW = KPAR.wiese; if (typeof MEAD === 'undefined' || !MEAD.mesh) return;
+  const on = isCozy() && !st.roots, gr = kGr('wiese');
+  if (!MEAD.kTr) { MEAD.mesh.layers.set(1); MEAD.fl.layers.set(1); MEAD.kTr = MEAD.mesh; MEAD.kFl = MEAD.fl; }
+  if (MEAD.mesh !== MEAD.kTr) { MEAD.mesh.layers.set(1); MEAD.fl.layers.set(1); MEAD.kTr = MEAD.mesh; MEAD.kFl = MEAD.fl; MEAD.kSig = ''; }
+  if (!on) { kSicht(gr, false); return; }
+  const bw = 0.14 * kPxM(); MEAD.kS = kStufe(MEAD.kS, bw, KW.stufen, KW.hyst);
+  const sig = MEAD.kS + '|' + MEAD.nx + 'x' + MEAD.nz + '|' + MEAD.n;
+  if (MEAD.kDirty !== false || sig !== MEAD.kSig || kStale(gr)) { MEAD.kSig = sig; MEAD.kDirty = false; wieseBauen(gr, KW); }
+  kSicht(gr, true);
+};
+const wieseBauen = (gr, KW) => {
+  const S = MEAD.kS, now = absDay(), dd = Math.floor(st.day), s = MEAD.s, base = lawnMats[0].color, bloom = dd > seas('wieseBlueteVon') && dd < seas('wieseBlueteBis'), snow = wxNow.cover > 0.3, px1 = 1 / kPxM(), L = [];
+  const rImg = [kImgBuschel(0), kImgBuschel(1), kImgBuschel(2)], rb = kImgBluete(), cc = new THREE.Color(), J = MEAD.jit, cd = kCamPush(0.02);
+  for (let q = 0; q < MEAD.ok.length; q++) {
+    if (!MEAD.ok[q]) continue;
+    const i = q % MEAD.nx, j = (q - i) / MEAD.nx, x = MEAD.x0 + i * s, z = MEAD.z0 + j * s, w = MEAD.wear[q], H = grassH(q, now), h = (0.014 + 0.12 * H) * (1 - 0.8 * w) * (snow ? 0.4 : 1);
+    if (S === 0 && H < 0.38) continue; // fern: nur hohes Gras
+    const nT = S === 2 ? 2 : 1;
+    for (let t = 0; t < nT; t++) {
+      const jx = (J[q * 4 + t] - 0.5) * s * 0.9, jz = (J[q * 4 + 1 + t] - 0.5) * s * 0.9, hh = Math.max(h * (0.8 + 0.4 * J[q * 4 + t]) * KW.hoehe, 2.2 * px1), ww = Math.max((0.1 + 0.04 * H) * KW.breite * (S === 0 ? 1.6 : 1), 2.6 * px1);
+      cc.copy(base).lerp(mGreen, 0.3 + 0.15 * H).multiplyScalar(0.98 + 0.12 * J[q * 4 + 3 - t]); if (H > 0.55) cc.lerp(mTall, (H - 0.55) * 0.9); if (w > 0.3) cc.lerp(mDry, (w - 0.3) * 0.5);
+      L.push({ r: rImg[(q + t) % 3], p: [x + jx + cd[0], 0 + cd[1], z + jz + cd[2]], b: [-ww / 2, 0, ww / 2, hh * (S === 0 ? 1.15 : 1.1)], tint: kTint(cc), lit: 1 });
+    }
+    if (S >= 1) { const on = bloom && H > 0.5 && w < 0.3 && J[q * 4 + 2] < 0.2 + (H - 0.5) * 0.5; if (on) { const fw = Math.max(0.05 * (0.8 + 0.5 * J[q * 4 + 1]), 3.2 * px1); cc.set(FLC[Math.floor(J[q * 4 + 3] * FLC.length)]); L.push({ r: rb, p: [x + (J[q * 4] - 0.5) * s * 0.9 + cd[0] * 2, h * 0.95 + cd[1] * 2, z + (J[q * 4 + 1] - 0.5) * s * 0.9 + cd[2] * 2], b: [-fw / 2, -fw / 2, fw / 2, fw / 2], tint: kTint(cc), lit: 1 }); } }
+  }
+  kSetze(gr, L);
+};
+const wieseAus = () => { kGrWeg('wiese'); if (typeof MEAD !== 'undefined' && MEAD.mesh) { MEAD.mesh.layers.set(0); MEAD.fl.layers.set(0); MEAD.kTr = null; } };
 // ---------- Pflanzenbild je Tag ----------
 const shootState = (c, d, k, sh) => { const born = 128 + (sh || 0) + k * 4, cut = c.cut[k]; const start = cut != null && d >= cut ? cut : born; const age = d - start; return age < 6 ? 0 : age < 38 ? 1 : 2; };
 const OVER = PFLC.ueber;
@@ -4702,16 +5038,16 @@ const buildTree3 = (t, G) => {
   const age = t.s.age, rT = trunkR0(t), base = new THREE.Vector3(0, stem, 0);
   T.g.add(stick(T.barkM, new THREE.Vector3(0, 0, 0), UP, stem + 0.12, rT));
   if (T.geos) T.geos.forEach((g) => g.dispose()); if (T.blosI) T.blosI.dispose(); if (T.fruitI) T.fruitI.dispose();
-  T.balls = []; T.fruits = []; T.ws = []; T.geos = [];
+  T.balls = []; T.fruits = []; T.ws = []; T.geos = []; T.segs = [[0, 0, 0, 0, stem + 0.12, 0, rT, rT * 0.55, 'b']]; // Segmente für die Papierkarten (54c): Anfang, Ende, Radien, Art
   seed = 97 + (+t.id.slice(1)) * 13;
   G.forEach((g, i) => {
     if (g.L <= 0.03) return; const dir = gDir(g), r = Math.max(0.012, rT * (i === 0 ? 0.7 : i === 4 ? 0.45 : 0.55) * Math.min(1, 0.4 + g.L));
-    T.g.add(stick(T.barkM, base, dir, g.L, r));
+    T.g.add(stick(T.barkM, base, dir, g.L, r)); T.segs.push([base.x, base.y, base.z, base.x + dir.x * g.L, base.y + dir.y * g.L, base.z + dir.z * g.L, r, r * 0.45, 'b']);
     const sz = (0.16 + 0.2 * Math.min(1.6, g.d)) * Math.min(1, 0.45 + g.L / 1.4);
     [0.55, 0.98].forEach((f, q) => { const p = base.clone().add(dir.clone().multiplyScalar(g.L * f)), m = crownBall(T, p, sz * (q ? 1 : 1.12) * (i === 0 ? 0.9 : 1)); m.userData.s = m.scale.x; T.g.add(m); T.balls.push(m); });
-    for (let k = 0; k < Math.min(Math.round(g.ws), 4); k++) { const p = base.clone().add(dir.clone().multiplyScalar(g.L * (0.35 + 0.15 * k))); const w = stick(T.wsM, p, new THREE.Vector3((rnd() - 0.5) * 0.15, 1, (rnd() - 0.5) * 0.15), 0.32 + 0.1 * (k % 2) + 0.04 * g.ws, 0.012); T.g.add(w); T.ws.push(w); }
+    for (let k = 0; k < Math.min(Math.round(g.ws), 4); k++) { const p = base.clone().add(dir.clone().multiplyScalar(g.L * (0.35 + 0.15 * k))); const wd = new THREE.Vector3((rnd() - 0.5) * 0.15, 1, (rnd() - 0.5) * 0.15), wl = 0.32 + 0.1 * (k % 2) + 0.04 * g.ws, w = stick(T.wsM, p, wd, wl, 0.012); T.g.add(w); T.ws.push(w); wd.normalize(); T.segs.push([p.x, p.y, p.z, p.x + wd.x * wl, p.y + wd.y * wl, p.z + wd.z * wl, 0.012, 0.006, 'w']); }
   });
-  if (age < 3 || ul.pfahl) { const p = stick(lam(OBSTK.pfahl), new THREE.Vector3(0.09, 0, 0.04), UP, stem + 0.45, 0.018); T.g.add(p); }
+  if (age < 3 || ul.pfahl) { const p = stick(lam(OBSTK.pfahl), new THREE.Vector3(0.09, 0, 0.04), UP, stem + 0.45, 0.018); T.g.add(p); T.segs.push([0.09, 0, 0.04, 0.09, stem + 0.45, 0.04, 0.018, 0.018, 'p']); }
   // Früchte auf der Unterseite der Laubballen
   const sp = OBST[t.art], fr = t.art === 'kirsche' ? 0.026 : t.art === 'zwetschge' ? 0.036 : 0.052;
   for (let q = 0; q < 36 && T.balls.length; q++) { const b = T.balls[(q * 7) % T.balls.length], th = rnd() * Math.PI * 2, ph = 1.2 + rnd() * 1.4, v = new THREE.Vector3(Math.cos(th) * Math.sin(ph), Math.cos(ph), Math.sin(th) * Math.sin(ph)).multiplyScalar(b.userData.s * 0.95); const m = new THREE.Mesh(unitFruit, T.fruitM); m.position.copy(b.position).add(v); m.visible = false; T.g.add(m); T.fruits.push({ p: m.position.clone(), s: fr, m }); }
@@ -5160,7 +5496,7 @@ const TIERC = STYLE.g('tiere'); // Farben der Kleintiere im Stil-Paket (00b-stil
 const critG = new THREE.Group(); scene.add(critG);
 const spriteTex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')); const t = new THREE.CanvasTexture(c); return t; };
 const beeT = spriteTex(64, 64, (g) => { g.fillStyle = TIERC.bieneFluegel; g.beginPath(); g.ellipse(24, 20, 11, 7, -0.5, 0, 7); g.ellipse(40, 20, 11, 7, 0.5, 0, 7); g.fill(); g.fillStyle = TIERC.bieneLeib; g.beginPath(); g.ellipse(32, 36, 15, 11, 0, 0, 7); g.fill(); g.fillStyle = TIERC.bieneStreifen; [26, 34].forEach((x) => g.fillRect(x, 26, 4, 20)); g.beginPath(); g.arc(47, 34, 5, 0, 7); g.fill(); });
-const hogT = spriteTex(128, 80, (g) => { g.fillStyle = TIERC.igelFell; g.beginPath(); g.ellipse(58, 50, 44, 26, 0, Math.PI, 0); g.lineTo(102, 56); g.lineTo(14, 56); g.fill(); g.strokeStyle = TIERC.igelStachel; g.lineWidth = 3; for (let q = 0; q < 22; q++) { const a = Math.PI + q / 21 * Math.PI, x = 58 + Math.cos(a) * 40, y = 50 + Math.sin(a) * 23; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * 9, y + Math.sin(a) * 9); g.stroke(); } g.fillStyle = TIERC.igelSchnauze; g.beginPath(); g.moveTo(96, 40); g.quadraticCurveTo(122, 48, 118, 56); g.lineTo(92, 58); g.fill(); g.fillStyle = TIERC.igelAuge; g.beginPath(); g.arc(119, 54, 3, 0, 7); g.arc(104, 46, 2.2, 0, 7); g.fill(); g.fillStyle = TIERC.igelStachel; [30, 50, 74, 90].forEach((x) => g.fillRect(x, 54, 6, 8)); });
+const hogT = KPAR ? kTex(128, 80, (g) => kIgel(g, TIERC)) : spriteTex(128, 80, (g) => { g.fillStyle = TIERC.igelFell; g.beginPath(); g.ellipse(58, 50, 44, 26, 0, Math.PI, 0); g.lineTo(102, 56); g.lineTo(14, 56); g.fill(); g.strokeStyle = TIERC.igelStachel; g.lineWidth = 3; for (let q = 0; q < 22; q++) { const a = Math.PI + q / 21 * Math.PI, x = 58 + Math.cos(a) * 40, y = 50 + Math.sin(a) * 23; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * 9, y + Math.sin(a) * 9); g.stroke(); } g.fillStyle = TIERC.igelSchnauze; g.beginPath(); g.moveTo(96, 40); g.quadraticCurveTo(122, 48, 118, 56); g.lineTo(92, 58); g.fill(); g.fillStyle = TIERC.igelAuge; g.beginPath(); g.arc(119, 54, 3, 0, 7); g.arc(104, 46, 2.2, 0, 7); g.fill(); g.fillStyle = TIERC.igelStachel; [30, 50, 74, 90].forEach((x) => g.fillRect(x, 54, 6, 8)); });
 const BEES = []; for (let q = 0; q < 8; q++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: beeT, transparent: true, depthWrite: false })); s.scale.set(0.075, 0.075, 1); s.visible = false; critG.add(s); STYLE.brett(s); BEES.push(s); }
 const ladyT = spriteTex(48, 48, (g) => { g.fillStyle = TIERC.kaeferKopf; g.beginPath(); g.arc(24, 12, 6, 0, 7); g.fill(); g.fillStyle = TIERC.kaeferRot; g.beginPath(); g.arc(24, 27, 14, 0, 7); g.fill(); g.strokeStyle = TIERC.kaeferKopf; g.lineWidth = 2; g.beginPath(); g.moveTo(24, 13); g.lineTo(24, 41); g.stroke(); g.fillStyle = TIERC.kaeferPunkt; [[17, 22], [31, 22], [16, 33], [32, 33], [24, 18]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 3, 0, 7); g.fill(); }); });
 const LADY = []; for (let q = 0; q < 10; q++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: ladyT, transparent: true, depthWrite: false })); s.scale.set(0.06, 0.06, 1); s.visible = false; critG.add(s); STYLE.brett(s); LADY.push(s); }
@@ -6587,7 +6923,7 @@ const catTex = (who0, pose) => {
   return CATTS[who][pose];
 };
 // eingerollter Igel: Stachelkugel, nur die Nasenspitze schaut heraus
-const ballT = hiTex(80, 60, (g) => {
+const ballT = KPAR ? kTex(80, 60, (g) => kIgelBall(g, TIERC)) : hiTex(80, 60, (g) => {
   fE(g, 40, 56, 22, 3.5, TIERC.igelSchatten);
   for (let q = 0; q < 40; q++) { const a = Math.PI * 0.8 + q / 39 * Math.PI * 1.4, x = 40 + Math.cos(a) * 17, y = 36 + Math.sin(a) * 16; fL(g, TIERC.igelStachel, 2.6, [[x, y], [x + Math.cos(a) * 8, y + Math.sin(a) * 8]]); }
   fE(g, 40, 37, 19, 18, TIERC.igelFell); for (let q = 0; q < 18; q++) { const a = Math.PI * 0.9 + q / 17 * Math.PI * 1.2; fL(g, TIERC.igelStachel, 2, [[40 + Math.cos(a) * 8, 37 + Math.sin(a) * 8], [40 + Math.cos(a) * 15, 37 + Math.sin(a) * 14]]); }
@@ -6714,7 +7050,7 @@ const wormT = [0, 1].map((f) => hiTex(44, 16, (g) => {
   for (let x = 8; x <= 38; x += 2) { const y = 11 - Math.sin((x - 8) / 30 * Math.PI) * (f ? 6 : 3) + Math.sin(x * 0.35 + f * 2) * 1.6; x === 8 ? g.moveTo(x, y) : g.lineTo(x, y); } g.stroke();
   fE(g, 18, f ? 7.5 : 9, 2.4, 2.1, GETC.wurmGurt);
 }));
-const poopT = hiTex(36, 30, (g) => {
+const poopT = KPAR ? kTex(36, 30, (g) => kKot(g, GETC)) : hiTex(36, 30, (g) => {
   fE(g, 18, 26, 16, 3.6, GETC.haufenSchatten); [[8, 25], [27, 24], [12, 27.5], [25, 27.5]].forEach(([x, y]) => fE(g, x, y, 2, 1.4, GETC.haufenBrocken));
   fE(g, 18, 23, 9, 4, GETC.haufen1); fE(g, 18, 19.5, 6.6, 3.4, GETC.haufen2); fE(g, 18.5, 16.4, 4.2, 2.6, GETC.haufen3); fE(g, 19, 14, 2, 1.6, GETC.haufen3); fE(g, 15.5, 18.5, 1.8, 0.9, GETC.haufenGlanz);
   [12, 18, 24].forEach((x, i) => { g.strokeStyle = GETC.haufenHalm; g.lineWidth = 1.3; g.beginPath(); g.moveTo(x, 11 - i % 2); g.bezierCurveTo(x - 2.5, 8, x + 2.5, 6, x, 2 + i % 2); g.stroke(); });
@@ -6798,7 +7134,7 @@ const inSnow = () => wxNow.cover > 0.4;
 
 // ---------- Katze ----------
 const CAT = { m: mkFlat(0.38, 0.285), x: 0, y: 0, z: 0, st: 'off', path: [], walk: 0, day: -1, dug: -1, t0: 0, until: 0, rest: null, dig: null, hop: null, heartT: 0 };
-const sightRay = new THREE.Raycaster();
+const sightRay = new THREE.Raycaster(); sightRay.layers.enable(1); // Ebene 1: Träger der Baumkarten (C3-5b)
 const seenFromCam = (x, z) => { sightRay.set(new THREE.Vector3(x, 0.15, z), camDir(st.az, st.el)); return !sightRay.intersectObjects([heap, shedG, barrel].concat(Object.values(TREES3).map((T) => T.g.children[0]).filter(Boolean), BEDS.map((b) => b.box)), true).length; };
 const catEntry = () => { buildGrid(); const q = nearestFree(LAWN.x - LAWN.w / 2 + 0.1, LAWN.z - LAWN.d / 2 + 0.3 + frnd() * LAWN.d * 0.5); return q >= 0 ? gPos(q) : [LAWN.x - LAWN.w / 2 + 0.3, LAWN.z]; };
 const catGo = (x, z) => { buildGrid(); let a = gIdx(CAT.x, CAT.z); if (a < 0 || !GRID.free[a]) a = nearestFree(CAT.x, CAT.z); const b = nearestFree(x, z), p = astar(a, b); CAT.path = p ? p.slice(1) : []; return !!p; };
@@ -7755,7 +8091,7 @@ const pickAt = (x, y) => {
 const pick = (x, y) => { const r = pickAt(x, y); return r ? r.c : null; };
 // Obstbaum antippen: Stamm, Äste oder Krone
 const pickTree = (x, y) => {
-  const ndc = new THREE.Vector2(x / vp.w * 2 - 1, -(y / vp.h) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cam);
+  const ndc = new THREE.Vector2(x / vp.w * 2 - 1, -(y / vp.h) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cam); rc.layers.enable(1); // Ebene 1: Träger der Baumkarten
   const h = rc.intersectObjects(Object.values(TREES3).filter((T) => T.fade > 0.5).map((T) => T.g), true).find((q) => q.object.visible); if (!h) return null;
   let o = h.object; while (o && !o.userData.tree) o = o.parent; return o ? { id: o.userData.tree, d: h.distance } : null;
 };
@@ -7786,7 +8122,7 @@ canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 let paintS = null, drag = null;
 const groundAt = (x, y) => { const ndc = new THREE.Vector2(x / vp.w * 2 - 1, -(y / vp.h) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cam); const t = -rc.ray.origin.y / rc.ray.direction.y; return t > 0 || rc.ray.direction.y !== 0 ? rc.ray.origin.clone().add(rc.ray.direction.clone().multiplyScalar(t)) : null; };
 const pickMovable = (x, y) => {
-  const ndc = new THREE.Vector2(x / vp.w * 2 - 1, -(y / vp.h) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cam);
+  const ndc = new THREE.Vector2(x / vp.w * 2 - 1, -(y / vp.h) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cam); rc.layers.enable(1);
   const cand = Object.values(TREES3).map((T) => [T.g, { tree: T.t, spec: T.t, id: T.t.id }]).concat([[shedG, 'shed'], [heap, 'heap'], [barrel, 'shed']].concat(GARD.heap2 ? [[heap2, 'heap2']] : []).concat(BEDS.map((b) => [b.box, b]).concat(BEDS.map((b) => [b.top, b]))));
   let best = null; cand.forEach(([o, w]) => { const h = rc.intersectObject(o, true)[0]; if (h && (!best || h.distance < best.d)) best = { d: h.distance, w }; });
   return best ? best.w : null;
@@ -10234,6 +10570,7 @@ const buildHedge = (H, d) => {
     for (let q = 0; q < nD; q++) { const u = r(), sd = r() < 0.5 ? -1 : 1; E.set(r() * 3, r() * 3, 0); Q.setFromEuler(E); const sc = bloom ? 0.032 : 0.026; M.compose(new THREE.Vector3(g.ax + (g.bx - g.ax) * u + uz * sd * wide * (0.3 + r() * 0.12), h * (0.3 + r() * 0.62), g.az + (g.bz - g.az) * u - ux * sd * wide * (0.3 + r() * 0.12)), Q, new THREE.Vector3(sc, sc, sc)); im.setMatrixAt(q, M); }
     G.add(im);
   }
+  if (kAn()) { body.layers.set(1); G.children.forEach((o) => { if (o.isInstancedMesh) o.layers.set(1); }); heckeKarte(H, d, G, lk, h, wide, g, L, K, bloom, berry); }
   G.userData.mats = [leafM, topM].concat(G.children.filter((o) => o.isInstancedMesh).map((o) => o.material));
   return G;
 };
@@ -10241,7 +10578,7 @@ const hedgeKey = (d) => JSON.stringify(GARD.hedges || []) + st.roots + (GARD.hed
 let hedgeK = '';
 const hedgeTick = () => {
   const d = Math.floor(st.day), key = hedgeKey(d); if (key === hedgeK) return; hedgeK = key;
-  Object.keys(HEDGE3).forEach((s) => { const G = HEDGE3[s]; if (!G) return; scene.remove(G); G.traverse((o) => { if (o.geometry && o.geometry !== blosGeo && o.geometry !== lowBall) o.geometry.dispose(); }); (G.userData.mats || []).forEach((m) => m.dispose()); HEDGE3[s] = null; });
+  Object.keys(HEDGE3).forEach((s) => { const G = HEDGE3[s]; if (!G) return; if (G.userData.gr) kGrWeg('hecke:' + s); scene.remove(G); G.traverse((o) => { if (o.geometry && o.geometry !== blosGeo && o.geometry !== lowBall) o.geometry.dispose(); }); (G.userData.mats || []).forEach((m) => m.dispose()); HEDGE3[s] = null; });
   if (st.roots) return;
   (GARD.hedges || []).forEach((H) => { const G = buildHedge(H, d); scene.add(G); HEDGE3[H.s] = G; });
 };
@@ -11895,7 +12232,7 @@ const meadowDraw = () => {
     mObj.position.set(x + (J[q * 4] - 0.5) * s * 0.9, h * 0.95, z + (J[q * 4 + 1] - 0.5) * s * 0.9); mObj.rotation.set(0, 0, 0); mObj.scale.setScalar(on ? 0.8 + 0.5 * J[q * 4 + 1] : 0.0001); mObj.updateMatrix(); MEAD.fl.setMatrixAt(f++, mObj.matrix);
   }
   MEAD.mesh.instanceMatrix.needsUpdate = true; if (MEAD.mesh.instanceColor) MEAD.mesh.instanceColor.needsUpdate = true; MEAD.fl.instanceMatrix.needsUpdate = true; if (MEAD.fl.instanceColor) MEAD.fl.instanceColor.needsUpdate = true;
-  MEAD.dirty = false;
+  MEAD.dirty = false; MEAD.kDirty = true;
 };
 const meadowOverlay = () => {
   const g = MEAD.ovC.getContext('2d'), img = g.createImageData(MEAD.nx, MEAD.nz), D = img.data;
@@ -12149,6 +12486,8 @@ window.__api = {
   messe: (n) => new Promise((ok) => { let i = 0, t0 = 0; const z0 = STYLE.zahl || 0; const f = (t) => { if (i === 0) t0 = t; if (++i > n) return ok({ ms: (t - t0) / n, karte: (STYLE.zahl || 0) - z0, info: window.__api.renderInfo() }); requestAnimationFrame(f); }; requestAnimationFrame(f); }),
   // Zeichenaufrufe und Dreiecke eines Bildes der Hauptszene (Messung für das Bündeln, ohne optische Wirkung)
   pflInfo: () => (PB.an ? Object.assign({ seiten: PB.seiten.length, bilder: PB.bilder, netze: PB.netze.length }, PB.stat) : null), pflAus: () => pbAus(null),
+  // C3-5b: Karten der Bäume, Hecke, Wiese und Reste (54b, 54c); ohne Aufruf ohne Wirkung
+  kartenInfo: () => (KPAR && PB.an ? { an: kAn(), gruppen: Object.keys(K.G).map((k) => [k, K.G[k].n, K.G[k].nets.size]), quads: K.stat.quads, baeume: Object.values(TREES3).map((T) => T.kS), wiese: MEAD.kS, fehler: K.fehler } : null), kartenAus: () => kartenAus(null),
   renderInfo: () => { R.setClearColor(STYLE.c('klarFarbe'), STYLE.c('klarAlpha')); R.render(scene, cam); const i = R.info; return { calls: i.render.calls, triangles: i.render.triangles, geometries: i.memory.geometries, objekte: (() => { let n = 0; scene.traverse(() => n++); return n; })() }; },
   // Vergleichsstand für den Regionen-Umbau (tests/regionen.spec.js): Wetter je Monat, Reife, Erträge, Wasser, Obst, Vogelgäste
   // Klima eines Standorts im Mittel über n Jahre (R3); mon: Ulm testweise aus Monatswerten statt aus der Kurve
@@ -12237,7 +12576,7 @@ window.__api = {
   lightsEnds: () => { eveTick(0, 0); const l = lightsG.children.find((o) => o.isLine), p = l && l.geometry.getAttribute('position'); return p ? [[p.getX(0), p.getY(0), p.getZ(0)], [p.getX(p.count - 1), p.getY(p.count - 1), p.getZ(p.count - 1)]] : null; },
   catTexOk: (id) => !!catTex(id, 'sit0'),
   ladderAt: (i) => { const t = GARD.trees[i]; FIG.carry = 'leiter'; FIG.x = t.x + 0.4; FIG.z = t.z + 2; FIG.climb = null; startWork({ what: 'Tcut', pose: 'reach' }, 0); const C = FIG.climb; if (!C) return null; FIG.x = C.x; FIG.z = C.z; return { axis: [t.x, t.z], top: C.top, base: [C.x, C.z], rTop: Math.hypot(C.top[0] - t.x, C.top[2] - t.z), rStem: trunkR(t, C.top[1]), dBase: Math.hypot(C.x - t.x, C.z - t.z) }; },
-  tx: (f) => f({ pflBild, PB, PLAN, INFO, infoDot, get TSIM() { return TSIM; }, get ACTS() { return ACTS; }, get GARD() { return GARD; }, get TACTS() { return TACTS; }, get WX() { return WX; }, set WX(w) { WX = w; }, st, treeYear, treesRun, treePreview, treeProject, pruneSuggest, treeTasks, treeCan, wxYear, genWX, runSim, sortOf, ulOf, OBST, OSORT, OUL, selectTree, renderPanel, bedLight, BEDS, cells, get SIM() { return SIM; }, fruitTo, treeStage, treeMood, phaseOf, mkPhase, resim, harvestByK, WIN, CROP, lookOf, grassDone, grassApply, grassLitres, get MEAD() { return MEAD; }, startMow, heapSim, scene, R, cam, vp, pick, pickTree, objPick, proj, curPPM, hitAt, showFlat, catTex, dogTexFor, slugT, BIRDT, SLUGM, BIRDS, LADY, dogOn, catHere, tapList, objCands, chr, faunaG, drawChr, chrWorn, figDo, treeSpot, bedSpot, FIG, TREES3, pondAmph, pondSpotAt, pondPlaceStart, POND3, gridFree: (x, z) => { buildGrid(); const q = gIdx(x, z); return q >= 0 && !!GRID.free[q]; }, chrY: () => chr.position.y, DOG, CAT, PCAT, ownCats, catWho, dogDays, birdLoss, scareEff, CATS, dogSpots, dogFresh, birdBed, treeYear, get POWER() { return POWER; }, powOk, powerDialog, eveSet, shedKitDialog, get eveK() { return eveK; }, fountainOn, vorkOk, kitOf, LOCS, pvmOf, yieldWhy, mintSpread, LEGUM, PEREN, shedSpotAt, shedShadeEst, shedWalls, shadeAt, shedPlaceStart, CRAFT, pumpOn, mothLoss, hogHome, stG, wallShadow, moodOf, get JOUR() { return JOUR; }, dogMarks, LAUSK, sanDog, buildAt, buildNow, buildEta, kitSteps, UPS, get TANK() { return TANK; }, shedKitDialog, roofShade, hedgeH, hedgeAt, hedgeShadeEst, HEDGE3, bathFull, bathSpotAt, guestsOf, perches, hedgeDialog, waterEff, hahnOn, hoseTap, sprOn, REG, REGIONS, sprSpot, RAST, rastSpot, rastStart, rastEnd, rastGuard, rastAuto, animRast, rastTraceM, rastBird, rastMs, OBJX, wxNow, wdOf, drawDog, DOGFUR, drawCat, CATC, petCatTex, beeT, hogT, ladyT, texFor, SHAPES, TOPV, BLIGHT, PEEPAL, DRYPAL, NPALE, hiTex, CATFUR, shedBuild, sanKit, KIT0, SHEDSIZE, SHEDCOVER, regF }),
+  tx: (f) => f({ hog, pile, nestBox, feeder, K, kAn, pflBild, PB, PLAN, INFO, infoDot, get TSIM() { return TSIM; }, get ACTS() { return ACTS; }, get GARD() { return GARD; }, get TACTS() { return TACTS; }, get WX() { return WX; }, set WX(w) { WX = w; }, st, treeYear, treesRun, treePreview, treeProject, pruneSuggest, treeTasks, treeCan, wxYear, genWX, runSim, sortOf, ulOf, OBST, OSORT, OUL, selectTree, renderPanel, bedLight, BEDS, cells, get SIM() { return SIM; }, fruitTo, treeStage, treeMood, phaseOf, mkPhase, resim, harvestByK, WIN, CROP, lookOf, grassDone, grassApply, grassLitres, get MEAD() { return MEAD; }, startMow, heapSim, scene, R, cam, vp, pick, pickTree, objPick, proj, curPPM, hitAt, showFlat, catTex, dogTexFor, slugT, BIRDT, SLUGM, BIRDS, LADY, dogOn, catHere, tapList, objCands, chr, faunaG, drawChr, chrWorn, figDo, treeSpot, bedSpot, FIG, TREES3, pondAmph, pondSpotAt, pondPlaceStart, POND3, gridFree: (x, z) => { buildGrid(); const q = gIdx(x, z); return q >= 0 && !!GRID.free[q]; }, chrY: () => chr.position.y, DOG, CAT, PCAT, ownCats, catWho, dogDays, birdLoss, scareEff, CATS, dogSpots, dogFresh, birdBed, treeYear, get POWER() { return POWER; }, powOk, powerDialog, eveSet, shedKitDialog, get eveK() { return eveK; }, fountainOn, vorkOk, kitOf, LOCS, pvmOf, yieldWhy, mintSpread, LEGUM, PEREN, shedSpotAt, shedShadeEst, shedWalls, shadeAt, shedPlaceStart, CRAFT, pumpOn, mothLoss, hogHome, stG, wallShadow, moodOf, get JOUR() { return JOUR; }, dogMarks, LAUSK, sanDog, buildAt, buildNow, buildEta, kitSteps, UPS, get TANK() { return TANK; }, shedKitDialog, roofShade, hedgeH, hedgeAt, hedgeShadeEst, HEDGE3, bathFull, bathSpotAt, guestsOf, perches, hedgeDialog, waterEff, hahnOn, hoseTap, sprOn, REG, REGIONS, sprSpot, RAST, rastSpot, rastStart, rastEnd, rastGuard, rastAuto, animRast, rastTraceM, rastBird, rastMs, OBJX, wxNow, wdOf, drawDog, DOGFUR, drawCat, CATC, petCatTex, beeT, hogT, ladyT, texFor, SHAPES, TOPV, BLIGHT, PEEPAL, DRYPAL, NPALE, hiTex, CATFUR, shedBuild, sanKit, KIT0, SHEDSIZE, SHEDCOVER, regF }),
   // Cozy-Einstieg und Spielspaß: Bildschirmpunkte von Beeten und Feldern, Stimmung, neuer Tag (für Tests)
   bedXY: (n) => { const b = BEDS[n], [x, y] = proj(b.x, b.h, b.z), r = stageEl.getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; },
   cellXY: (k) => { const c = cells[k], [x, y] = proj(c.x, c.b.h + 0.08, c.z), r = stageEl.getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; },

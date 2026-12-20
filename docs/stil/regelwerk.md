@@ -268,3 +268,9 @@ Automatisch, für jedes neue Teil und jede Bewegung:
 - **Papierschnitt statt Tinte:** Blatt, Stängel, Blüte, Frucht als flache Flächen aus Rollen; Falte als Halbschatten der Form, heller Schnittrand (`Papierkante`), die ganze Pflanze wirft einen versetzten Papierschatten (`PflanzenSchatten`). Linien nur als Stängel (Streifen mit runden Enden).
 - **Stufen für Blüten und Früchte** (Merkmal etwa 9 Einheiten der Vorlage): punkt unter 5 px (Kleckse in der Hauptfarbe, Blüte und Frucht oben), einfach bis 16 px (Blüten und Früchte mit Rand verdickt, Linien mindestens 1,5 Einheiten, ohne Falte), voll darüber. Hysterese 1,15.
 - **Zeichnung:** alle Pflanzen eines Bildes liegen auf gemeinsamen Tafeln (Atlas) und werden als ein Netz mit Alpha-Test gezeichnet.
+
+### Bäume, Hecke, Wiese und Reste (C3-5b)
+- **Karten statt Körper:** Baumkronen sind geschichtete Laubkarten (gewellte Kontur, Falte, aufgesetzte hellere Karte), Stamm und Äste flache Bänder, Früchte Papierscheiben, Blüten Fünfblatt-Karten; die Hecke eine Reihe überlappender Karten, die Wiese Grasbüschel-Karten. Alle Karten haben Papierschatten, Falte und helle Schnittkante und stehen zur Kamera.
+- **Farbe:** Karten sind graue Masken, die Farbe kommt je Karte aus der Rolle (Laub, Herbst, Blüte, Frucht, Rinde); Jahreszeiten ändern die Farbe, nicht das Bild. Igel, Kot, Laubhaufen, Nistkasten und Futterhaus haben feste Rollenfarben.
+- **Stufen** nach Gerätepixeln: Baum nach Kronenradius (7 und 26 px), Wiese nach Büschelbreite (5 und 11 px, fern nur hohes Gras); Blüten und Früchte nie unter etwa 3,4 px.
+- **Alte Körper** bleiben als unsichtbare Träger (nur Schattenkarte) für Treffer und Schatten.
