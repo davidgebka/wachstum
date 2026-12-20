@@ -27,6 +27,9 @@ REGDEF.jp = (S) => ({
       { d: 'M0 242 Q200 214 430 232 T1000 222 L1000 300 L0 300 Z', fill: '#adbca9', eve: '#171c2e', win: '#b2bdc4', rain: '#a7b0ae' },
     ],
   },
+  // Regionale Requisitenfarben & Kopfbedeckungen (A1, P1, E18)
+  props: { barrel: '#4c5e5a', barrelRim: '#2f3d3a' },
+  chr: { hats: ['sugegasa'] },
   // Zikaden und Frösche im Sommer, ein Windspiel
   amb: [{ k: 'zikade', von: 180, bis: 250, p: 2 }, { k: 'frosch', von: 130, bis: 230, p: 1 }, { k: 'windspiel', von: 160, bis: 260, p: 1 }],
   // kein Spätfrost-Spruch mit Eisheiligen, dafür der Pflaumenregen

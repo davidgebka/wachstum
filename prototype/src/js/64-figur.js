@@ -2,6 +2,7 @@
 // Flach gezeichnet wie die Pflanzen. Reine Darstellung: die Figur ändert nie Modelldaten.
 const FIGC = STYLE.g('figuren'); // Farben der Figur im Stil-Paket (00c-stil-figuren.js)
 const PUP_AN = !!(STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].puppeAn); // Stil mit Vektorpuppe (C3-3): die Gärtnerin ist dann PUPPE (64b-puppe.js), das Sprite nur Rückfall und Trefferfläche
+const NATIV_PUP_AN = !!(STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].puppeNativ && typeof NATIV_PUP !== 'undefined'); // P1: offener Katalog + scharfe native 2D-Figur (00n-puppe-katalog.js)
 const CW = 200, CH = 240; // etwas breiter als die Figur, damit Krempe und Gießkanne Platz haben
 const shade = (hex, k) => { const n = parseInt(hex.slice(1), 16), f = (v) => Math.max(0, Math.min(255, Math.round(v * k))); return 'rgb(' + f(n >> 16) + ',' + f((n >> 8) & 255) + ',' + f(n & 255) + ')'; };
 // Farben der Wetterkleidung
@@ -41,6 +42,7 @@ const workTool = (g, pose, f, hb, hf, tool, by) => {
 };
 const drawChr = (g, ch, pose, f, back, blink, ex) => {
   ex = ex || {}; // ex.jacket: Regenjacke; ex.hold: 'schirm' (Arm hält den Schirm) oder 'push' (Mäher schieben)
+  if (NATIV_PUP_AN) { NATIV_PUP.draw(g, ch, pose, f, back, blink, ex); return; }
   g.save(); g.translate((CW - 160) / 2, 0); // gezeichnet wird auf 160 px Breite, mittig
   // Kleidung nach Wetter (siehe dressFor): Regenjacke oder Jacke über allem, kurze Sachen bei Hitze, Gummistiefel oder Sandalen
   const wear = ch.wear || '', feet = ch.feet || '', hot = wear === 'heiss', cold = wear === 'kalt' || wear === 'schnee';
@@ -326,8 +328,14 @@ const dressFor = (ch, w, wet) => {
 const chrWorn = () => { const ch = chrNow(); if (ch.wetter === false) return ch; const x = wearOf(st.day); return dressFor(ch, x.w, x.wet); };
 const texChr = (pose, f, back, blink, ex) => {
   const key = JSON.stringify(chrWorn()); if (key !== chrKey) { Object.values(chrTex).forEach((t) => t.dispose()); chrTex = {}; chrKey = key; }
-  const k = pose + f + (back ? 'b' : 'f') + (blink ? 'z' : '') + (ex && ex.jacket ? 'j' : '') + (ex && ex.hold || '') + (ex && ex.tool || '') + (ex && ex.rast || ''); if (chrTex[k]) return chrTex[k];
-  const ch = chrWorn(); return (chrTex[k] = spriteTex(CW, CH, (g) => drawChr(g, ch, pose, f, back, blink, ex)));
+  const k = pose + f + (back ? 'b' : 'f') + (ex && ex.angle || '') + (blink ? 'z' : '') + (ex && ex.jacket ? 'j' : '') + (ex && ex.hold || '') + (ex && ex.tool || '') + (ex && ex.rast || ''); if (chrTex[k]) return chrTex[k];
+  const ch = chrWorn();
+  if (NATIV_PUP_AN) {
+    const t = spriteTex(CW * 2, CH * 2, (g) => { g.scale(2, 2); drawChr(g, ch, pose, f, back, blink, ex); });
+    t.minFilter = THREE.LinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; t.needsUpdate = true;
+    return (chrTex[k] = t);
+  }
+  return (chrTex[k] = spriteTex(CW, CH, (g) => drawChr(g, ch, pose, f, back, blink, ex)));
 };
 // senkrechte Fläche, die sich nur um die Hochachse zur Kamera dreht: so verdecken Beete die Figur richtig
 const chrGeo = new THREE.PlaneGeometry(1, 1); chrGeo.translate(0, 0.5, 0);
@@ -561,7 +569,8 @@ const figTick = (t, dt) => {
   const hold = FIG.carry === 'schirm' ? 'schirm' : FIG.carry === 'maeher' && (moving || FIG.mow) ? 'push' : '';
   const tool = pose === 'dig' ? FIG.carry : pose === 'water' && FIG.carry === 'schlauch' ? 'hose' : pose === 'reach' && FIG.climb && FIG.climb.pick ? 'pick' : '';
   const puppe = PUPPE.an && !PUPPE.fehler; // Vektorpuppe statt Sprite (nur Stil mit puppeAn)
-  const tx = puppe ? null : texChr(pose, f, back, blink, { jacket: FIG.jacket, hold, tool, rast: pose === 'sit' ? RAST.kit : '' }); if (tx && chrM.map !== tx) { chrM.map = tx; chrM.needsUpdate = true; }
+  const angLive = NATIV_PUP_AN ? (back ? 'b' : (moving && Math.abs(Math.sin(FIG.dir)) < 0.72 ? 's' : 'f')) : '';
+  const tx = puppe ? null : texChr(pose, f, back, blink, { jacket: FIG.jacket, hold, tool, rast: pose === 'sit' ? RAST.kit : '', angle: angLive || undefined }); if (tx && chrM.map !== tx) { chrM.map = tx; chrM.needsUpdate = true; }
   const sc = CHRH * (st.lvl === 'garden' ? 1 : 1);
   const breathe = pose === 'idle' && !REDUCE ? 1 + 0.012 * Math.sin(t / 650) : 1;
   chr.scale.set(FIG.face * sc * CW / CH, breathe * sc / Math.max(0.5, Math.cos(st.el * Math.PI / 180)), 1);

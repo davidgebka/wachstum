@@ -6,22 +6,32 @@ const CHR = {
   skin: CHRC.skin,
   hair: ['kurz', 'zopf', 'locken', 'glatze', 'dutt', 'bob', 'lang'],
   hairC: CHRC.hairC,
+  beard: ['keiner', 'stoppel', 'schnurrbart', 'spitzbart', 'vollbart'],
+  glasses: ['keine', 'rund', 'eckig'],
   top: CHRC.top,
+  topArt: ['tee', 'hemd', 'pulli'],
   pattern: ['uni', 'streifen', 'karo'],
-  pants: ['hose', 'latz'], pantsC: CHRC.pantsC,
+  pants: ['hose', 'latz', 'shorts', 'rock'], pantsC: CHRC.pantsC,
   boots: CHRC.boots,
+  bootArt: ['stiefel', 'sandale', 'gummi'],
   hat: ['stroh', 'muetze', 'keiner', 'sonne', 'kranz', 'kappe'],
-  extra: ['keins', 'sommersprossen', 'brille', 'halstuch']
+  extra: ['keins', 'sommersprossen', 'brille', 'halstuch', 'guertel']
 };
 // besondere Hüte: kommen mit erreichten Zielen, sonst ohne Wirkung
 const HATGOAL = { sonne: 'korbT', kranz: 'folge', kappe: 'fleiss' };
-const CHR0 = { name: 'Gärtnerin', skin: 1, hair: 1, hairC: 2, top: 1, pattern: 'uni', pants: 'latz', pantsC: 0, boots: 0, hat: 'stroh', extra: 'keins', wetter: true };
+const CHR0 = { name: 'Gärtnerin', skin: 1, hair: 1, hairC: 2, beard: 'keiner', glasses: 'keine', top: 1, topArt: 'tee', pattern: 'uni', pants: 'latz', pantsC: 0, boots: 0, bootArt: 'stiefel', hat: 'stroh', extra: 'guertel', wetter: true };
+const chrHatsNow = () => {
+  const base = CHR.hat.slice(), rH = typeof REG !== 'undefined' && REG && REG.chr && Array.isArray(REG.chr.hats) ? REG.chr.hats : [];
+  rH.forEach((h) => { if (!base.includes(h)) base.push(h); });
+  return base;
+};
 const sanChr = (o) => {
   if (!o || typeof o !== 'object') return null;
   const r = {}, idx = (k, v) => Math.round(fin(v, 0, CHR[k].length - 1, CHR0[k]));
   r.name = typeof o.name === 'string' ? cleanTxt(o.name, 18).trim() || CHR0.name : CHR0.name;
   ['skin', 'hair', 'hairC', 'top', 'pantsC', 'boots'].forEach((k) => { r[k] = idx(k, o[k]); });
-  ['pants', 'hat', 'pattern', 'extra'].forEach((k) => { r[k] = CHR[k].includes(o[k]) ? o[k] : CHR0[k]; });
+  ['pants', 'pattern', 'extra', 'beard', 'glasses', 'topArt', 'bootArt'].forEach((k) => { r[k] = CHR[k].includes(o[k]) ? o[k] : CHR0[k]; });
+  r.hat = chrHatsNow().includes(o.hat) ? o.hat : CHR0.hat;
   r.wetter = o.wetter !== false; // Kleidung nach Wetter
   return r;
 };

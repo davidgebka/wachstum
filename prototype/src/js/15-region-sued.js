@@ -64,6 +64,9 @@ REGIONS.sued = {
       { d: 'M0 236 Q180 206 390 226 T760 212 Q910 204 1000 224 L1000 300 L0 300 Z', fill: '#d6b6aa', eve: '#1d1d36', win: '#c2cbd4', rain: '#bebcb3' },
     ],
   },
+  // Regionale Requisitenfarben (A1, E18): jede Region wählt ihre Regentonnen-/Zisternenfarben selbst
+  props: { barrel: '#3d6597', barrelRim: '#2a476d' },
+  chr: { hats: [] },
   // Umgebungsgeräusche (92-klang.js): heute klingen nur Vögel, Regen und Arbeit; die Kirchenglocken kommen später
   amb: [],
   // Sprüche nach Schlüssel (64-sprueche.js): keine Änderungen

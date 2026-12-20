@@ -5,7 +5,8 @@ STYLE.stile.papier = {
   palette: 'papier',
   defaultPalette: 'siebdruck', // flexibler Startentwurf (00l-paletten-labor.js); frei überschreibbar über ?palette= oder Menü Darstellung
   tierAn: true, // Tiere in Papierschnitt: Kleintiere und Hund (65b-tiere-papier.js, Daten 00k-tier-daten.js, C3-4)
-  puppeAn: true, // die Gärtnerin ist die Vektorpuppe (64b-puppe.js, Daten 00j-puppe-daten.js, C3-3)
+  puppeAn: false, // alte vtracer-Gliederpuppe (64b-puppe.js) abgelöst durch native Bezier-Figur
+  puppeNativ: true, // P1 (20.12.): offener Katalog (00n-puppe-katalog.js) + scharfe native 2D-Vektorfigur im Garten & Editor
   baum3d: true, // E14 (20.12.): Bäume wieder als klares mattes Low-Poly-3D statt flacher Karten
   hecke3d: true, // E14/F4 (20.12.): Hecken wieder als klares mattes Low-Poly-3D statt gestreckter Karten
   wieseRuhig: true, // ruhiger Negativraum statt 1.000 verstreuter Grasbüschel über dem Rasen
