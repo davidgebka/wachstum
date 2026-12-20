@@ -257,3 +257,8 @@ Automatisch, für jedes neue Teil und jede Bewegung:
 - **Schatten:** Die Schattenkopie der Puppe nimmt noch die Kameraansicht statt der Sonnenansicht. Abhilfe wäre eine zweite Leinwand.
 - **Leistung:** Die Puppe wird jedes Bild neu auf eine 378×462-Leinwand gezeichnet. Für viele Tiere auf einmal wäre ein vorab gezeichneter Bildvorrat je Bewegung billiger.
 - **Requisiten:** Die Gießkanne ist von Hand gezeichnet. Sie sollte später aus einem Entwurf kommen, wie die Schaufel.
+
+### Pflanzen (C3-5)
+- **Papierschnitt statt Tinte:** Blatt, Stängel, Blüte, Frucht als flache Flächen aus Rollen; Falte als Halbschatten der Form, heller Schnittrand (`Papierkante`), die ganze Pflanze wirft einen versetzten Papierschatten (`PflanzenSchatten`). Linien nur als Stängel (Streifen mit runden Enden).
+- **Stufen für Blüten und Früchte** (Merkmal etwa 9 Einheiten der Vorlage): punkt unter 5 px (Kleckse in der Hauptfarbe, Blüte und Frucht oben), einfach bis 16 px (Blüten und Früchte mit Rand verdickt, Linien mindestens 1,5 Einheiten, ohne Falte), voll darüber. Hysterese 1,15.
+- **Zeichnung:** alle Pflanzen eines Bildes liegen auf gemeinsamen Tafeln (Atlas) und werden als ein Netz mit Alpha-Test gezeichnet.

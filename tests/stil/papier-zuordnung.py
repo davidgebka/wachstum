@@ -121,6 +121,11 @@ if '--kontrast' in sys.argv:
          ('Rasen / Himmel (Seitenrand)', ('#b9d39a', '#e6ede0'), (rg('Rasen'), rg('Himmel'))),
          ('Baumlaub (Laub) / Rasen', ('#6e9e58', '#b9d39a'), (rg('Laub'), rg('Rasen'))),
          ('Blatt dunkel (LaubD) / Rasen', ('#2e6b22', '#b9d39a'), (rg('LaubD'), rg('Rasen'))),
+         ('Blüte gelb / Erde', ('#f2c84b', '#7a5b42'), (rg('BlueteGelb'), rg('Erde'))),
+         ('Frucht rot / Erde', ('#e0432f', '#7a5b42'), (rg('FruchtRot'), rg('Erde'))),
+         ('Frucht rot / Laub (am Blatt)', ('#e0432f', '#5f9e6e'), (rg('FruchtRot'), P('pflanzen.pal.leaf'))),
+         ('Blüte weiß / Rasen', ('#f4f1e6', '#b9d39a'), (rg('BlueteWeiss'), rg('Rasen'))),
+         ('Papierschatten / Erde', ('#7a5b42', '#7a5b42'), (rg('PflanzenSchatten'), rg('Erde'))),
          ('Hose der Figur / Rasen', ('#3b4f6b', '#b9d39a'), (P('figuren.chr.pantsC.0') or rg('Bu.d'), rg('Rasen')))]
     print('%-34s %10s %8s' % ('Paar (Sollfarben, unbeleuchtet)', 'klassisch', 'papier'))
     for n, a, b in k: print('%-34s %10.2f %8.2f' % (n, wcag(*a), wcag(*b)))

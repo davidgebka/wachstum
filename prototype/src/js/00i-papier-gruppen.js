@@ -16,7 +16,9 @@ STYLE.paletten.papier = {
   // Laub (Blatt, Baum, Gras) und Herbst
   Laub: '#3d7f2e', LaubD: '#2e6b22', LaubL: '#6aa443', LaubJung: '#8fc255', LaubHerbst1: '#e0a030', LaubHerbst2: '#c0562a',
   // Blüten und Früchte
-  BlueteRosa: '#e8a6b0', BlueteWeiss: '#fbf3e0', BlueteGelb: '#f0c33c', BlueteLila: '#a98ad0', BlueteBlau: '#6f95c8', FruchtViolett: '#6a3f7a', FruchtRot: '#e3261c', FruchtOrange: '#e8802c', FruchtGelb: '#e8ad2e', FruchtGruen: '#8fc255', BlueteRot: '#e3261c',
+  BlueteRosa: '#e8a6b0', BlueteWeiss: '#fbf3e0', BlueteGelb: '#f0c33c', BlueteLila: '#a98ad0', BlueteBlau: '#6f95c8', FruchtViolett: '#6a3f7a', FruchtRot: '#c91c1c', FruchtOrange: '#e8802c', FruchtGelb: '#e8ad2e', FruchtGruen: '#8fc255', BlueteRot: '#e3261c',
+  // Pflanzen im Papierschnitt (C3-5): Papierschatten unter der Pflanze, heller Schnittrand
+  PflanzenSchatten: '#5a3a5c', Papierkante: '#fff6e0',
 };
 Object.assign(STYLE.stile.papier, {
   pflanzen: {
@@ -39,6 +41,7 @@ Object.assign(STYLE.stile.papier, {
     hA: '@HolzL',
     hB: '@Y.d',
     hC: '@B',
+    papier: { schatten: '@PflanzenSchatten', schattenA: 0.3, versatz: [0.9, 1.1], kante: '@Papierkante/0.34', kanteBreit: 0.5, merkmal: 9, hyst: 1.15, stufen: [{ bis: 0.556, art: 'punkt', px: 1.2 }, { bis: 1.78, art: 'einfach', px: 2.4 }, { bis: 3.2, art: 'voll', px: 3.6 }, { bis: 1000000000, art: 'voll', px: 5 }] },
   },
   obst: {
     apfel: { col: '@FruchtRot', unripe: '@Gf', blos: '@BlueteRosa' },

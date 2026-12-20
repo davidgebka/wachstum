@@ -272,6 +272,8 @@ const buildCellMeshes = () => {
     c.shadow = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: SZC.schattenZelle, transparent: true, opacity: 0.2, depthWrite: false }));
     c.shadow.visible = false; plantG.add(c.shadow);
   });
+  // C3-5 (nur papier): Pflanzen und Fußschatten zeichnet das gemeinsame Netz (54-pflanzen-papier.js); die Einzeltafeln bleiben als unsichtbare Träger für Größe, Lage, Treffer und Schattenwerfer
+  if (pbInit()) cells.forEach((c) => { [c.spr, c.topm, c.blob].forEach((o) => { o.material.visible = false; }); });
 };
 const selRing = (() => { const o = CELL / 2 - 0.006, i = o - 0.018, sh = new THREE.Shape([new THREE.Vector2(-o, -o), new THREE.Vector2(o, -o), new THREE.Vector2(o, o), new THREE.Vector2(-o, o)]); sh.holes.push(new THREE.Path([new THREE.Vector2(-i, -i), new THREE.Vector2(-i, i), new THREE.Vector2(i, i), new THREE.Vector2(i, -i)])); const m = new THREE.Mesh(new THREE.ShapeGeometry(sh), new THREE.MeshBasicMaterial({ color: SZC.markeRot, depthWrite: false })); m.rotation.x = -Math.PI / 2; return m; })();
 scene.add(selRing);

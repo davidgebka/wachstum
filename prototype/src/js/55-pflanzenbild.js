@@ -167,6 +167,7 @@ const drawShapes = (shapes, vb, px) => {
   return c;
 };
 const texFor = (look, top) => {
+  if (PB.an) return pflTex(look, top); // papier: Papierschnitt-Maler und gemeinsame Tafel (54-pflanzen-papier.js)
   const key = (top ? 'top:' : '') + look.key;
   if (texCache[key]) return texCache[key];
   const k = look.k;
