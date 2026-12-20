@@ -297,8 +297,8 @@ const inSnow = () => wxNow.cover > 0.4;
 
 // ---------- Katze ----------
 const CAT = { m: mkFlat(0.38, 0.285), x: 0, y: 0, z: 0, st: 'off', path: [], walk: 0, day: -1, dug: -1, t0: 0, until: 0, rest: null, dig: null, hop: null, heartT: 0 };
-const sightRay = new THREE.Raycaster(); sightRay.layers.enable(1); // Ebene 1: Träger der Baumkarten (C3-5b)
-const seenFromCam = (x, z) => { sightRay.set(new THREE.Vector3(x, 0.15, z), camDir(st.az, st.el)); return !sightRay.intersectObjects([heap, shedG, barrel].concat(Object.values(TREES3).map((T) => T.g.children[0]).filter(Boolean), BEDS.map((b) => b.box)), true).length; };
+const sightRay = new THREE.Raycaster(); // Ebene 1: Träger der Baumkarten (C3-5b)
+const seenFromCam = (x, z) => { if (kAn()) sightRay.layers.enable(1); else sightRay.layers.disable(1); sightRay.set(new THREE.Vector3(x, 0.15, z), camDir(st.az, st.el)); return !sightRay.intersectObjects([heap, shedG, barrel].concat(Object.values(TREES3).map((T) => T.g.children[0]).filter(Boolean), BEDS.map((b) => b.box)), true).length; };
 const catEntry = () => { buildGrid(); const q = nearestFree(LAWN.x - LAWN.w / 2 + 0.1, LAWN.z - LAWN.d / 2 + 0.3 + frnd() * LAWN.d * 0.5); return q >= 0 ? gPos(q) : [LAWN.x - LAWN.w / 2 + 0.3, LAWN.z]; };
 const catGo = (x, z) => { buildGrid(); let a = gIdx(CAT.x, CAT.z); if (a < 0 || !GRID.free[a]) a = nearestFree(CAT.x, CAT.z); const b = nearestFree(x, z), p = astar(a, b); CAT.path = p ? p.slice(1) : []; return !!p; };
 const catToday = (d) => SIM && SIM.cat ? SIM.cat.find((e) => e.d === d && !e.own) : null;

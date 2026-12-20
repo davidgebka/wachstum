@@ -4541,7 +4541,7 @@ const kSetze = (gr, list) => {
   gr.nets.forEach((nm) => { nm.benutzt = false; });
   per.forEach((items, s) => {
     let nm = gr.nets.get(s); const need = Math.min(16000, items.length);
-    if (!nm || nm.capQ < need) { if (nm) kNetWeg(nm); const cq = Math.min(16000, Math.max(48, Math.ceil(need * 1.4))); nm = pbNetz(s, false, cq); nm.capQ = cq; nm.s = s; gr.nets.set(s, nm); }
+    if (!nm || nm.capQ < need) { if (nm) kNetWeg(nm); const cq = Math.min(16000, Math.max(48, Math.ceil(need * 1.4))); nm = pbNetz(s, false, cq); nm.capQ = cq; nm.s = s; nm.U.uGOp.value = gr.op; nm.mesh.visible = gr.op > 0.01; gr.nets.set(s, nm); }
     items.slice(0, nm.capQ).forEach((it, i) => kViereck(nm, i, it)); pbFertig(nm, Math.min(items.length, nm.capQ)); nm.benutzt = true; n += items.length;
   });
   gr.nets.forEach((nm) => { if (!nm.benutzt) { nm.g.setDrawRange(0, 0); nm.n = 0; } });
@@ -7134,8 +7134,8 @@ const inSnow = () => wxNow.cover > 0.4;
 
 // ---------- Katze ----------
 const CAT = { m: mkFlat(0.38, 0.285), x: 0, y: 0, z: 0, st: 'off', path: [], walk: 0, day: -1, dug: -1, t0: 0, until: 0, rest: null, dig: null, hop: null, heartT: 0 };
-const sightRay = new THREE.Raycaster(); sightRay.layers.enable(1); // Ebene 1: Träger der Baumkarten (C3-5b)
-const seenFromCam = (x, z) => { sightRay.set(new THREE.Vector3(x, 0.15, z), camDir(st.az, st.el)); return !sightRay.intersectObjects([heap, shedG, barrel].concat(Object.values(TREES3).map((T) => T.g.children[0]).filter(Boolean), BEDS.map((b) => b.box)), true).length; };
+const sightRay = new THREE.Raycaster(); // Ebene 1: Träger der Baumkarten (C3-5b)
+const seenFromCam = (x, z) => { if (kAn()) sightRay.layers.enable(1); else sightRay.layers.disable(1); sightRay.set(new THREE.Vector3(x, 0.15, z), camDir(st.az, st.el)); return !sightRay.intersectObjects([heap, shedG, barrel].concat(Object.values(TREES3).map((T) => T.g.children[0]).filter(Boolean), BEDS.map((b) => b.box)), true).length; };
 const catEntry = () => { buildGrid(); const q = nearestFree(LAWN.x - LAWN.w / 2 + 0.1, LAWN.z - LAWN.d / 2 + 0.3 + frnd() * LAWN.d * 0.5); return q >= 0 ? gPos(q) : [LAWN.x - LAWN.w / 2 + 0.3, LAWN.z]; };
 const catGo = (x, z) => { buildGrid(); let a = gIdx(CAT.x, CAT.z); if (a < 0 || !GRID.free[a]) a = nearestFree(CAT.x, CAT.z); const b = nearestFree(x, z), p = astar(a, b); CAT.path = p ? p.slice(1) : []; return !!p; };
 const catToday = (d) => SIM && SIM.cat ? SIM.cat.find((e) => e.d === d && !e.own) : null;
@@ -8091,7 +8091,7 @@ const pickAt = (x, y) => {
 const pick = (x, y) => { const r = pickAt(x, y); return r ? r.c : null; };
 // Obstbaum antippen: Stamm, Äste oder Krone
 const pickTree = (x, y) => {
-  const ndc = new THREE.Vector2(x / vp.w * 2 - 1, -(y / vp.h) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cam); rc.layers.enable(1); // Ebene 1: Träger der Baumkarten
+  const ndc = new THREE.Vector2(x / vp.w * 2 - 1, -(y / vp.h) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cam); if (kAn()) rc.layers.enable(1); // Ebene 1: Träger der Baumkarten (nur Papier)
   const h = rc.intersectObjects(Object.values(TREES3).filter((T) => T.fade > 0.5).map((T) => T.g), true).find((q) => q.object.visible); if (!h) return null;
   let o = h.object; while (o && !o.userData.tree) o = o.parent; return o ? { id: o.userData.tree, d: h.distance } : null;
 };
@@ -8122,7 +8122,7 @@ canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 let paintS = null, drag = null;
 const groundAt = (x, y) => { const ndc = new THREE.Vector2(x / vp.w * 2 - 1, -(y / vp.h) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cam); const t = -rc.ray.origin.y / rc.ray.direction.y; return t > 0 || rc.ray.direction.y !== 0 ? rc.ray.origin.clone().add(rc.ray.direction.clone().multiplyScalar(t)) : null; };
 const pickMovable = (x, y) => {
-  const ndc = new THREE.Vector2(x / vp.w * 2 - 1, -(y / vp.h) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cam); rc.layers.enable(1);
+  const ndc = new THREE.Vector2(x / vp.w * 2 - 1, -(y / vp.h) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cam); if (kAn()) rc.layers.enable(1);
   const cand = Object.values(TREES3).map((T) => [T.g, { tree: T.t, spec: T.t, id: T.t.id }]).concat([[shedG, 'shed'], [heap, 'heap'], [barrel, 'shed']].concat(GARD.heap2 ? [[heap2, 'heap2']] : []).concat(BEDS.map((b) => [b.box, b]).concat(BEDS.map((b) => [b.top, b]))));
   let best = null; cand.forEach(([o, w]) => { const h = rc.intersectObject(o, true)[0]; if (h && (!best || h.distance < best.d)) best = { d: h.distance, w }; });
   return best ? best.w : null;

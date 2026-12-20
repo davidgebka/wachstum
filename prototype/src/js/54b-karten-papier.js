@@ -104,7 +104,7 @@ const kSetze = (gr, list) => {
   gr.nets.forEach((nm) => { nm.benutzt = false; });
   per.forEach((items, s) => {
     let nm = gr.nets.get(s); const need = Math.min(16000, items.length);
-    if (!nm || nm.capQ < need) { if (nm) kNetWeg(nm); const cq = Math.min(16000, Math.max(48, Math.ceil(need * 1.4))); nm = pbNetz(s, false, cq); nm.capQ = cq; nm.s = s; gr.nets.set(s, nm); }
+    if (!nm || nm.capQ < need) { if (nm) kNetWeg(nm); const cq = Math.min(16000, Math.max(48, Math.ceil(need * 1.4))); nm = pbNetz(s, false, cq); nm.capQ = cq; nm.s = s; nm.U.uGOp.value = gr.op; nm.mesh.visible = gr.op > 0.01; gr.nets.set(s, nm); }
     items.slice(0, nm.capQ).forEach((it, i) => kViereck(nm, i, it)); pbFertig(nm, Math.min(items.length, nm.capQ)); nm.benutzt = true; n += items.length;
   });
   gr.nets.forEach((nm) => { if (!nm.benutzt) { nm.g.setDrawRange(0, 0); nm.n = 0; } });
