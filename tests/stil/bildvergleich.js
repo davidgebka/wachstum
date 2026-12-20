@@ -14,7 +14,7 @@ const fs = require('fs'), path = require('path'), http = require('http');
 // Ansehen (Vorher-Nachher), kein strenger Vergleich.
 const SI = process.argv.indexOf('--stil'), STIL = SI > 0 ? process.argv[SI + 1] : null; if (SI > 0) process.argv.splice(SI, 2);
 const COZY = !!process.env.BV_COZY; // C3-3: Szenen im Cozy-Modus (mit Gärtnerin) nach bildvergleich/<stil>-cozy/, nur zum Ansehen
-const DIR = path.join(__dirname, 'bildvergleich'), REF = STIL ? path.join(DIR, STIL + (COZY ? '-cozy' : '')) : path.join(DIR, 'ref'), NEU = path.join(DIR, 'neu');
+const DIR = path.join(__dirname, 'bildvergleich'), REF = process.env.BV_OUT || (STIL ? path.join(DIR, STIL + (COZY ? '-cozy' : '')) : path.join(DIR, 'ref')), NEU = path.join(DIR, 'neu');
 const PORT = +process.env.BV_PORT || 4173, URL = `http://localhost:${PORT}/index.html` + (STIL ? '?stil=' + STIL : '');
 const ARGS = ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'];
 const TOL = { kanal: 2, anteil: 0.05 }; // Abweichung über 2/255 in einem Kanal; erlaubter Anteil in Prozent
