@@ -62,6 +62,19 @@ Liste von David vom 20.12. Etappe 3b beginnt, sobald der laufende Auftrag aus Et
 | **F4** | **Hecke wirkt verzerrt** | Im Code nachvollzogen: `heckeKarte` (`54c-karten-pflanzen.js`, ab Zeile 56) malt quadratische Karten (`kHecke`, Seitenverhältnis 1) und spannt sie auf Breite `W = max(0,8; Breite × 1,7)` und Höhe `≈ Heckenhöhe`. Bei einer hohen, schmalen Hecke werden die Lappen deshalb senkrecht in die Länge gezogen, die Kappenkarte wird gestaucht. Dazu kommt alle 0,36 m eine neue Karte, die Karten überlappen stark. | Karten im Seitenverhältnis malen (`kMal` mit eigener Höhe) oder mehrere Reihen übereinander statt einer gestreckten Karte. Formhecke als ruhiger Block mit wenigen Lappen an der Oberkante, Wildhecke aus Laubklumpen in mehreren Größen (wie die Baumkronen). Vorher-Nachher an niedriger, mittlerer und hoher Hecke, beide Arten. |
 | **F5** | **Schatten zu weich und zugleich zu detailliert** | Im Papier-Stil kommen die Schatten aus der Schattenkarte (`schattenArt: 'karte'`, PCF, Radius 3, 2048 Pixel, auf dem Handy Radius 2 und 1024 Pixel; `00g-stil-licht.js`, `00h-stil-papier.js`). Sie zeichnet jedes Blatt nach und hat weiche Ränder. Die Schattenstärke hängt nicht ausdrücklich vom Wetter ab (`schattenTon` ist fest). | **Abstrakte Schlagschatten**: je Objekt eine einfache, flache Form mit harter oder nur leicht weicher Kante (Krone als Ellipse oder Lappenform, Hecke als Band, Schuppen als Quader, Figur und Tiere als Oval). Die Formen liegen in der Sonnenrichtung und sind so lang, wie die Sonne hoch steht. **Deckkraft nach Wetter**: volle Sonne kräftig, leicht bewölkt schwächer, bedeckt und Regen kaum, nachts aus. Die Schattenkarte bleibt nur, wo sie für Licht im Modell gebraucht wird, oder fällt im Papier-Stil weg. Nebenwirkung: Auf dem Handy würde es schneller (die Schattenkarte kostet laut C3-6 bis zu 11 ms je Bild, wenn sie neu gezeichnet wird). |
 
+### 3b-1b Flach oder Körper: welche Objekte werden Papierkarten? (Nachtrag 20.12.)
+
+Im Papier-Stil ist heute ein Teil der Objekte flach (Karten oder Tafeln, die zur Kamera zeigen) und ein Teil noch als Körper aus Kästen, Kugeln und Zylindern gebaut. Das ist gewachsen, nicht entschieden. Das Bild wirkt dadurch gemischt.
+
+**Stand (aus dem Code, 20.12.)**
+- **Flach**: Pflanzen (Pflanzentafel), Bäume (Kronenkarten), Hecken, Wiese, Laubhaufen, Nistkasten, Futterhaus (`kTraeger` in `54b`/`54c`), Tiere (gemalte Tafeln), Gärtnerin (Vektorpuppe).
+- **Körper**: Schuppen mit Ausbauten, Regentonnen, Hochbeete und Beeteinfassung, Kompost, Teich mit Rand, Vogelbad, Bank und Stuhl der Pause, Sprenkler und Schlauch, Lichterkette, Leiter, Werkzeuge, **Vogelscheuche** (`85c-vogelscheuche.js`: Kästen, Kugel und Zylinder).
+
+**Aufgabe**
+- **O1 Entscheidungsliste**: jedes Objekt mit Vorschlag „flach“, „Körper“ oder „Körper mit flachen Teilen“, dazu der Grund. Faustregel als Vorschlag: Was man begehen, bebauen oder von mehreren Seiten lesen muss (Beete, Wege, Schuppen, Teich), bleibt Körper. Was davor oder darauf steht und eine klare Silhouette hat (Vogelscheuche, Vogelbad, Bank, Werkzeuge, Regentonne?), wird flach. Mit Vorher-Nachher-Bildern der strittigen Fälle. **David entscheidet** die Liste.
+- **O2 Umsetzung** Objekt für Objekt nach der Liste, wie in C3-5b (Karten in der gemeinsamen Tafel, Farben aus der Palette, Schatten nach F5).
+- **O3 Größen prüfen**: alle Objekte gegen die Gärtnerin (0,7 m, `CHRH` in `64-figur.js`) und die Beete messen. **Vogelscheuche**: heute 1,64 m hoch (Pfahl 1,5 m, Hut bis 1,64 m) mit 0,9 m Armspanne, also mehr als doppelt so groß wie die Figur. **Entschieden (20.12.)**: Die Vogelscheuche wird **flach** und deutlich kleiner, etwa so groß wie die Figur oder etwas größer (Vorschlag 0,8 bis 0,9 m). Der Schutzkreis von 3 m im Modell bleibt.
+
 ### 3b-2 Version und Doku
 
 | | Punkt | Befund | Richtung |
@@ -82,8 +95,9 @@ Liste von David vom 20.12. Etappe 3b beginnt, sobald der laufende Auftrag aus Et
 ### Reihenfolge in 3b
 1. F3 und F6 Figur-Editor und Puppe (zusammen; Ursachen bestätigt, F6 ist mittelgroß wegen Frisuren und Extras), dazu F1 Folgen und F7 doppeltes Zuschauen (zusammen, klein; F1 erst nachstellen).
 2. U1 zweites Interface-Review, früh, damit seine Befunde in die übrigen Schritte einfließen.
+   Gleichzeitig O1: Entscheidungsliste flach oder Körper, mit O3-Größenprüfung (David entscheidet die Liste).
 3. F2 helle Ränder und F4 Hecke (beide in den Kartentafeln, zusammen anfassen).
-4. F5 abstrakte Schlagschatten (mittel, eigener Auftrag mit Bildvergleich).
+4. O2 Objekte nach der Liste umbauen, zuerst die Vogelscheuche (flach und kleiner), dann F5 abstrakte Schlagschatten (mittel, eigener Auftrag mit Bildvergleich). Die Schatten kommen nach O2, damit sie zu den endgültigen Formen passen.
 5. U2–U4 Oberfläche an den neuen Stil angleichen (mittel bis groß; U3 braucht Davids Wahl).
 6. V1 und V2 zum Schluss, dann Veröffentlichung als **0.18**.
 
