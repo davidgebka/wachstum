@@ -14,11 +14,17 @@ Dieses Regelwerk soll reichen, um Figuren, Tiere, Werkzeuge und Möbel im Stil v
 
 Pixelbild-Tafeln gibt es nur noch übergangsweise.
 
+**Aktualisiert am 20.12. (siehe `docs/11-roadmap.md`, E14–E18):**
+- **3D-Welt:** Landschaft/Diorama-Platte, Beete, Wege, Schuppen, Kompost, Regentonne, Zaun, große Möbel, **Bäume und Hecken** werden als **klares, mattes Low-Poly-3D im Siebdruck-Überdruckstil (Variante 13)** gebaut (keine gestreckten Baum-/Heckenkarten mehr).
+- **Nativer 2D-Vektor:** Menschen (kompletter nativer Neubau P1 auf dem Niveau von `entwuerfe/garderobe-extern.jpg` & `gaertnerin-extern-gesichter.jpg`, inkl. Bärten, Frisuren, voller Garderobe), Tiere, Kleintiere, Pflanzen, Blumen und flache Requisiten (Vogelscheuche) werden als **kantenlose Vektorflächen ohne `Papierkante`** dargestellt, mit sanfter Ambient-Lichttönung am Abend/Nacht und klarem Kontaktschatten.
+- **Palette:** Rollenbasiert (`@Rolle`), keine hartcodierte Größe oder Farbe; Zielrahmen **ca. 8–12 Druckfarben + 1 kühle Überdruck-Schattenfarbe**.
+- **Regional offen, nichts hartcodieren (E18):** Alle Gegenstände, Architekturteile, Paletten, Figuren-Optionen (Frisuren, Bärte, Hüte, Kleidung, Muster, Extras), Tiere, Pflanzen und Kulissen laufen über **erweiterbare, datengetriebene Kataloge je Region** — keine festen Listen, Anzahlen oder Süddeutschland-Sonderfälle im Zeichencode.
+
 | Art | Bauweise | Grund |
 |---|---|---|
-| Landschaft, Beete, Wege, Gebäude, große Möbel (Bank, Tisch, Regentonne) | 3D-Papierschnitt wie Variante 12 | Man geht darum herum, die Kamera dreht sich |
-| Menschen, Tiere | Gliederpuppe auf einer Tafel, die zur Kamera blickt (Variante 23) | Ausdruck und Bewegung ohne 3D-Modelle |
-| Pflanzen, kleine Dinge, Werkzeug, Requisiten in der Hand | Einzelne Tafel (wie 19/21), Werkzeug als Teil der Puppe | Billig, liest sich gut |
+| Landschaft, Diorama-Platte, Beete, Wege, Schuppen, Kompost, Tonne, Zaun, **Bäume, Hecken**, große Möbel | Mattes Low-Poly-3D (Variante 13, Überdruck-Schattenfarbe) | Drehbar, saubere Schlagschatten, keine verzerrten Karten oder Träger-Versatz |
+| Menschen, Tiere, Kleintiere | Nativ gebaute 2D-Vektorpuppe / -tafel (zur Kamera gerichtet, kantenlos) | Ausdruck, Mimik, Bärte, Frisuren, Kleidung und Charakter ohne 3D-Grenzen |
+| Pflanzen, Blumen, Werkzeug, Vogelscheuche, Hand-Requisiten | Nativer 2D-Vektor (kantenlos, kräftige Möllard-Silhouetten) | Klare Lesbarkeit gegen dunkle Erde, leicht anpassbar |
 
 ## 2. Farben
 

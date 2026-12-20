@@ -1,6 +1,14 @@
 # Stil (Etappe 3): Sammlung zu C1
 
-Stand 19.12. C1 ist fertig. **Entscheidung (19.12.): Basis ist Variante 12, Papierschnitt leicht schattiert** (Detailgrad wie 12; die Detailstufen 14 und 15 bleiben als spätere Option, die Stil-Schicht soll einen Detailgrad als Parameter vorsehen) (`c1-varianten/`, strenge Palette aus fünf Farben, Flächen in drei sanften Stufen nach Sonnenrichtung, weiche Schlagschatten nach echtem Sonnenstand). Der Weg dahin: M gefiel aus dem ersten Satz am besten, aus zehn weit gestreuten Varianten Papierschnitt (1), dann mit Schatten 12. Als Nächstes folgt das verbindliche Stilblatt auf dieser Basis, dann C2. Danach folgen das verbindliche Stilblatt, C2 und C3.
+Stand 20.12. **Überarbeitung der Entscheidung (20.12., `docs/11-roadmap.md`, Etappe 3b / E14–E18):**
+- Basis ist jetzt die **Hybrid-Architektur: 3D-Siebdruck-Welt (Variante 13, eine kühle Überdruck-Schattenfarbe) + nativ neu gebaute, kantenlose 2D-Vektortafeln** (Schwerpunkt: ausdrucksstarke Figuren-Puppe mit voller Garderobe, Gesichtern & Bärten auf dem Niveau von `entwuerfe/garderobe-extern.jpg` und `gaertnerin-extern-gesichter.jpg`; danach Pflanzen & Tiere).
+- **Bäume & Hecken** kehren als klares, mattes **Low-Poly-3D** zurück (keine gestreckten Karten, kein Trägerschatten-Versatz).
+- **`Papierkante` komplett aus**; reine Trennung über Flächenkontrast und Schatten.
+- **Rollenpalette flexibel:** ca. **8–12 Druckfarben + 1 kühle Überdruck-Schattenfarbe** (keine hartcodierte Größe oder Farbe; Startentwurf mit hohem Erde/Rasen-Kontrast).
+- **Alles regional erweiterbar, nichts hartcodieren (E18):** Gegenstände, Architektur, Paletten, Figuren-Anpassung (Frisuren, Bärte, Hüte, Kleidung), Tiere, Pflanzen und Kulissen sind datengetriebene Kataloge je Region.
+- **`klassisch` wird archiviert** (`archive/klassisch`); **UI** folgt erst, wenn die 3D/2D-Gartenwelt steht.
+
+*(Vorheriger Stand 19.12.:)* C1 ist fertig. **Damalige Entscheidung:** Basis ist Variante 12, Papierschnitt leicht schattiert (Detailgrad wie 12; die Detailstufen 14 und 15 bleiben als spätere Option, die Stil-Schicht soll einen Detailgrad als Parameter vorsehen) (`c1-varianten/`, strenge Palette aus fünf Farben, Flächen in drei sanften Stufen nach Sonnenrichtung, weiche Schlagschatten nach echtem Sonnenstand). Der Weg dahin: M gefiel aus dem ersten Satz am besten, aus zehn weit gestreuten Varianten Papierschnitt (1), dann mit Schatten 12.
 
 ## Was es gibt
 | Ordner | Was | Formen |

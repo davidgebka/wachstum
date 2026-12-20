@@ -173,8 +173,10 @@ Bekannte Punkte zum Start: Tutorialbox verdeckt auf dem Handy die Knöpfe oben r
 - **Charakter-Editor:** Das Objektmenü der Figur gab es schon (`OBJX` `fig` in `91b-rast.js`); neuer erster Eintrag „Aussehen ändern“ (`chrEdit(false)`). Außerdem „Figur anpassen“ in „Mehr“. Der Knopf unten in der Leiste bleibt. Liegt ein Baum vor der Figur, gewinnt beim Antippen der Baum (Regel „vorderster Treffer“).
 - **Haken:** keine neuen. Test: `tests/darstellung.spec.js` (5 Tests).
 - **Prüfung:** `vergleichen` klassisch 26 von 26 Szenen 0 (bekannte 2 Pixel `sued-regen`, 2 `sued-garten-winter`); `sued-sommer`, `sued-sommer-handy`, `sued-beet-nah`, `sued-nacht` in papier (`BV_OUT`) pixelgleich zu den Referenzen.
-## Etappe 3b: Fehler und Aufräumen nach dem Stilwechsel (eingeschoben am 20.12.)
-**Status:** geplant. Beginnt, sobald der laufende Auftrag aus Etappe 3 fertig ist. Liste, Befund und Reihenfolge: `docs/11-roadmap.md`, Abschnitt „Etappe 3b“ (F1 Folgen-Knopf, F2 helle Ränder, F3 Figur-Anpassung zeigt die alte Figur, F4 Hecke verzerrt, F5 abstrakte Schlagschatten nach Wetter, F6 Figur-Editor wirkt im Spiel nur teilweise, F7 zwei Knöpfe „Zuschauen“, V1 Version 0.18, V2 README, O1–O3 flach oder Körper je Objekt und Größen (Vogelscheuche flach und kleiner), W1 Wetter-Effekte und W2 Hintergrund (aus C3 übernommen), U1 zweites Interface-Review, U2–U4 Oberfläche an den neuen Stil angleichen). Aufträge werden daraus geschrieben, wenn 3b dran ist.
+## Etappe 3b: Visuelle Neuausrichtung & Aufräumen (überarbeitet am 20.12.)
+**Status:** geplant, neu ausgerichtet in `docs/11-roadmap.md` (Abschnitt „Etappe 3b“ und **E14–E18**). Kern: `klassisch` archivieren (**A0**), **3D-Siebdruck-Welt (Variante 13, Überdruck-Schattenfarbe)** inkl. Rückkehr von Bäumen & Hecken zu Low-Poly-3D (**F4/F8/O1/O2**), `Papierkante` komplett aus (**F2**), flexible **8–12 Rollenfarben + 1 Schattenfarbe**, organische Papiertextur & Nacht-/Wetterlicht (**F5/W1/W2**), **nativer 2D-Neubau** mit Schwerpunkt **Figuren-Puppe & Garderobe (P1, F3/F6 — Niveau `entwuerfe/garderobe-extern.jpg` & `gaertnerin-extern-gesichter.jpg`)**, dann Pflanzen (**P2**) und Tiere/Vogelscheuche (**P3/O3**). **Nichts hartcodieren (E18):** Dinge, Architektur, Paletten, Figuren-Optionen, Tiere & Pflanzen bleiben datengetriebene Kataloge je Region. UI (**U1–U4**) bewusst danach.
+
+---
 
 ## Etappe 4: Weltkarte und Meine Gärten (D3, R8, A3)
 **Status:** wartet auf Etappe 3. Braucht den neuen Look für die Weltkarte. Die Regionsnamen in Landessprache stehen in `11-roadmap.md` (D3).
