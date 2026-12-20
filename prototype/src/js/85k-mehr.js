@@ -5,7 +5,9 @@ const MEHR = [
   ['jour', 'Tagebuch', 'Ernte und Arbeit eintragen'],
   ['rot', 'Fruchtfolge', 'Was nächstes Jahr in welches Beet kommt'],
   ['gedit', 'Garten bearbeiten', 'Beete, Bäume, Schuppen und Teich ändern'],
-  ['vbook', 'Vogelbuch', 'Welche Vögel schon zu Gast waren']
+  ['vbook', 'Vogelbuch', 'Welche Vögel schon zu Gast waren'],
+  ['chrEdit', 'Figur anpassen', 'Aussehen, Kleidung und Name der Gärtnerin'],
+  ['darst', 'Darstellung', 'Stil, Palette und Papierschnitt']
 ];
 ACT.czMehr = () => modal('<h2 id="dlgT">Mehr im Garten</h2><div class="tourPick mehr">' + MEHR.map(([a, t, s]) => '<button data-m="' + a + '"><b>' + t + '</b><span>' + s + '</span></button>').join('') + '</div>',
   (el) => el.querySelectorAll('[data-m]').forEach((b) => { b.onclick = () => { const a = b.dataset.m; dlgClose = null; dlg.close(); ACT[a](); }; }));

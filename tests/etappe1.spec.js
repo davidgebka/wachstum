@@ -198,7 +198,7 @@ test('Etappe 1b: Pause von Hand anstoßen (Befehl und Menü der Figur), Zeitraff
   const r = await page.evaluate(() => {
     const A = window.__api, out = {};
     // Menü der Figur: Beschriftung „Vesper machen“
-    out.menu = A.tx((o) => o.OBJX.find((x) => x.k === 'fig').def().a[0]);
+    out.menu = A.tx((o) => o.OBJX.find((x) => x.k === 'fig').def().a.find((e) => e[0] === 'rast' || e[0] === 'rastEnd'));
     out.satz = A.tx((o) => o.REG.pause.sprueche.includes(A.sayV('rast')));
     // Haltung sit: vier Bilder, alle gezeichnet und verschieden
     out.bilder = [0, 1, 2, 3].map((f) => A.chrImg('sit', f, { rast: 'most|brot' }));
