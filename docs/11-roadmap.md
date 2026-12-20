@@ -1,6 +1,6 @@
 # 11 – Roadmap (Gesamtplan ab 17. Dezember)
 
-Stand: 17. Dezember 2026. Diese Roadmap löst `09-roadmap.md` als Arbeitsplan ab. Sie fasst zusammen:
+Stand: 17. Dezember 2026, Nachtrag 20. Dezember (Etappe 3b: Fehler und Aufräumen nach dem Stilwechsel). Diese Roadmap löst `09-roadmap.md` als Arbeitsplan ab. Sie fasst zusammen:
 - die offenen Phasen aus `09-roadmap.md`: 8 Interface-Review, 9 Regionen, 10 Nutztiere, „Für später“, Daten prüfen;
 - den Regionen-Umbau aus `10-regionen-umbau.md` (R0–R9, Stand nach R7);
 - die neue Liste vom 17. Dezember: Bugs, Defaults, Modi, Tutorial, Weltkarte, neue Regionenauswahl;
@@ -31,6 +31,7 @@ Grundsatz: **erst Fixes, dann Tutorial, dann Stil, dann Regionen.** Die Regionen
 | **2** | D1 Modi und Komplexität, D4 Tutorial, dazu das Freischalten im Profil (aus R8) | Das Tutorial ist kleiner als der Stil und braucht eine klare Modi-Struktur. Alle Spielenden beginnen in Süddeutschland. **Umgesetzt**: drei Stufen im Profil, Tutorial mit acht Schritten (Stand in `docs/auftraege/README.md`). |
 | **2b** | **D2 Interface-Review** (eingeschoben am 18.12.): Bestandsaufnahme, Doppelungen, Antippen, eine Stelle pro Handgriff, gleiche Wörter | Das Redesign soll auf einer aufgeräumten Bedienung aufbauen, nicht umgekehrt. **Umgesetzt** (A1–A6, B1–B7, C1–C8; Stand in `docs/12-interface-review.md`). Mit 0.16 vom Hauptbranch zusammengeführt als **Version 0.17** (19.12.). |
 | **3** | C1 Look-Studie mit Mockups aller drei Richtungen und Entscheidung, C2 Stil-Schicht, C3 neuer Look für Süddeutschland | Danach entstehen alle regionalen Teile gleich im neuen Look. |
+| **3b** | **Fehler und Aufräumen nach dem Stilwechsel** (eingeschoben am 20.12.): Folgen-Knopf, helle Ränder, Figur-Anpassung im Papier-Stil, Hecke, Schatten, Version 0.18 und README, Oberfläche an den neuen Stil angleichen | Beginnt, sobald der laufende Auftrag aus Etappe 3 fertig ist. Der Papier-Stil ist seit C3-6 der Standard, also müssen seine Fehler vor der Weltkarte weg. Die Weltkarte baut auf dem fertigen Look auf. Details unten im Abschnitt „Etappe 3b“. |
 | **4** | D3 Weltkarte und „Meine Gärten“, R8 (Kleidung, Ziele, Naturbuch), A3 Deko-Katalog | Die Weltkarte braucht den neuen Look und ist das Tor zur ersten neuen Region. |
 | **5** | **Ligurien** als volles Paket → Veröffentlichung | Ligurien ist der Basis am ähnlichsten. |
 | **6** | **Japan (Tōhoku)** als volles Paket → Veröffentlichung | |
@@ -42,6 +43,48 @@ Grundsatz: **erst Fixes, dann Tutorial, dann Stil, dann Regionen.** Die Regionen
 Die Simulation einer Region (Klima, Kulturen, Tiere) hängt nicht am Stil. Sie kann deshalb schon während Etappe 3 oder 4 für die nächste Region vorbereitet werden (B1).
 
 Das Tutorial erklärt die Bedienung, das Interface-Review (Etappe 2b) ändert sie danach. Damit das Tutorial das übersteht, verweist es nur auf **Kennungen von Funktionen** („säen“, „gießen“), nicht auf feste Knöpfe. Wird ein Knopf verlegt, zeigt das Tutorial automatisch auf den neuen Ort.
+
+---
+
+## Etappe 3b – Fehler und Aufräumen nach dem Stilwechsel (eingeschoben am 20.12.)
+
+Liste von David vom 20.12. Etappe 3b beginnt, sobald der laufende Auftrag aus Etappe 3 fertig ist, und kommt vor der Weltkarte (Etappe 4). Der Befund stammt aus einer ersten Sichtung von Code und Screenshots am 20.12. auf Stand `81b2a24`. Die Ursachen sind Vermutungen, solange dort nicht „bestätigt“ steht.
+
+### 3b-1 Fehler
+
+| | Fehler | Befund | Richtung |
+|---|---|---|---|
+| **F1** | **Folgen-Knopf ohne Funktion** | Der Code ist da (`91-leben.js`: `followTick`, `followZoom`), und der Test `runde10.spec.js:71` „Kamera folgt der Figur“ ist am 20.12. grün. Vermutete Ursache: Ohne den Knopf folgt die Kamera schon von selbst. `camFollow` und das sanfte Mitgehen in `64-figur.js` (ab Zeile 407 und 577) zoomen bei jeder Arbeit zur Figur und gehen nah herangezoomt mit. Der Knopf ändert deshalb sichtbar fast nichts: `followZoom` zoomt nur, wenn man weiter weg ist, und der Unterschied zeigt sich erst, wenn man die Kamera wegzieht. | Zuerst nachstellen, wann David den Knopf drückt (Stufe, Zoom, Handy oder Desktop). Dann eine klare Rolle festlegen. Entweder: Folgen an = Kamera bleibt eng an der Figur und dreht mit, Folgen aus = kein automatisches Mitgehen. Oder der Knopf entfällt, weil das automatische Folgen reicht (Interface-Regel: höchstens drei Wege je Handgriff). |
+| **F2** | **Helle Ränder** an Hecken, Bäumen und Gemüse | Im Papier-Stil zeichnen Pflanzen, Karten und Tiere eine helle Schnittkante (`PPAP.kante`, über `PSC.f()`). Die Ränder bleiben aber auch bei `?palette=acht-flach&schnitt=0`, wo die Kante aus ist (Screenshot einer Krone, 20.12.). Neben der Kante gibt es also eine zweite Ursache, vermutlich einen Farbsaum der Tafeltexturen: Ränder mit halber Deckkraft, Mipmaps oder Alpha-zu-Abdeckung (Kartentafel `kMal`, Pflanzentafel `pflMalen`). | Zwei Schritte. (1) Den Saum ohne Kante beseitigen: Randfarbe der Tafeln in die Kante hinein auffüllen, Alpha und Filter prüfen, Vorher-Nachher bei `schnitt=0`. (2) Mit David entscheiden, ob die Papierkante bleibt, schmaler wird oder entfällt. Dazu Stärke 0, 0,5 und 1 auf einem Blatt vergleichen. |
+| **F3** | **Figur-Anpassung zeigt die alte Figur** (Cosy, „Anpassen“) | **Bestätigt im Code**: Der Dialog `chrEdit` (`83-cozy.js`, Vorschau `#chrPrev` ab Zeile 372, Auswahlkacheln ab Zeile 393) zeichnet mit `drawChr`, der alten Sprite-Figur aus `64-figur.js`. Im Spiel steht im Papier-Stil die Vektorpuppe aus `64b-puppe.js`. | Vorschau und Auswahlkacheln über die Puppe zeichnen, wenn der Stil Papier ist (es gibt `__api.puppe` und `puppeScreen` als Vorbild). In klassisch bleibt `drawChr`. Test: Im Papier-Stil zeigt die Vorschau die Puppe, Kleidung und Haare wechseln sichtbar. |
+| **F4** | **Hecke wirkt verzerrt** | Im Code nachvollzogen: `heckeKarte` (`54c-karten-pflanzen.js`, ab Zeile 56) malt quadratische Karten (`kHecke`, Seitenverhältnis 1) und spannt sie auf Breite `W = max(0,8; Breite × 1,7)` und Höhe `≈ Heckenhöhe`. Bei einer hohen, schmalen Hecke werden die Lappen deshalb senkrecht in die Länge gezogen, die Kappenkarte wird gestaucht. Dazu kommt alle 0,36 m eine neue Karte, die Karten überlappen stark. | Karten im Seitenverhältnis malen (`kMal` mit eigener Höhe) oder mehrere Reihen übereinander statt einer gestreckten Karte. Formhecke als ruhiger Block mit wenigen Lappen an der Oberkante, Wildhecke aus Laubklumpen in mehreren Größen (wie die Baumkronen). Vorher-Nachher an niedriger, mittlerer und hoher Hecke, beide Arten. |
+| **F5** | **Schatten zu weich und zugleich zu detailliert** | Im Papier-Stil kommen die Schatten aus der Schattenkarte (`schattenArt: 'karte'`, PCF, Radius 3, 2048 Pixel, auf dem Handy Radius 2 und 1024 Pixel; `00g-stil-licht.js`, `00h-stil-papier.js`). Sie zeichnet jedes Blatt nach und hat weiche Ränder. Die Schattenstärke hängt nicht ausdrücklich vom Wetter ab (`schattenTon` ist fest). | **Abstrakte Schlagschatten**: je Objekt eine einfache, flache Form mit harter oder nur leicht weicher Kante (Krone als Ellipse oder Lappenform, Hecke als Band, Schuppen als Quader, Figur und Tiere als Oval). Die Formen liegen in der Sonnenrichtung und sind so lang, wie die Sonne hoch steht. **Deckkraft nach Wetter**: volle Sonne kräftig, leicht bewölkt schwächer, bedeckt und Regen kaum, nachts aus. Die Schattenkarte bleibt nur, wo sie für Licht im Modell gebraucht wird, oder fällt im Papier-Stil weg. Nebenwirkung: Auf dem Handy würde es schneller (die Schattenkarte kostet laut C3-6 bis zu 11 ms je Bild, wenn sie neu gezeichnet wird). |
+
+### 3b-2 Version und Doku
+
+| | Punkt | Befund | Richtung |
+|---|---|---|---|
+| **V1** | **Versionsnummer im Info-Knopf zeigt 0.17** | Das ist kein Fehler im Code: `prototype/src/info.json` steht auf 0.17 (19.12.), weil seitdem nichts veröffentlicht wurde. Alles aus Etappe 3 (Papier-Stil, Puppe, Tiere, Pflanzen, Bäume, Paletten) fehlt in „neu“. Unter „geplant“ steht noch Norddeutschland, das entfallen ist. | Mit Abschluss von 3b als **0.18** veröffentlichen: 0.17 nach „früher“, neue Liste in Spielsprache, „geplant“ aus dieser Roadmap statt aus `09` nachziehen (auch den Hinweis in `info.json`). |
+| **V2** | **README auf GitHub veraltet** | `README.md` nennt Version 0.16, „Konzeptphase“ und den Stand von Runde 10 und verweist auf `09-roadmap.md` statt auf `11-roadmap.md`. Interface-Review (`12`), Regionen (`10`), Stil (`docs/stil/`) und Aufträge fehlen. | Neu schreiben: kurz, was das Spiel ist, ein aktueller Screenshot im Papier-Stil, Link zum Prototyp, Stand (0.18), Liste der Doku mit `11` als Plan, Hinweis auf Tests und Bildvergleich. |
+
+### 3b-3 Oberfläche an den neuen Stil angleichen
+
+- **Befund (David, 20.12.)**: Die Oberfläche steht stilistisch auf halbem Weg zwischen altem und neuem Konzept. Mit Palette `acht` ist es schon viel besser. Bekannt aus C3-7: Die Farben der Oberfläche bleiben klassisch und gehören nicht zur Palette (`00f-stil-ui.js`, CSS in `shell.html`).
+- **Richtung**:
+  - **U1 Bestandsaufnahme**: alle Oberflächen (Kopf, Knopfleisten, Seitenleiste, Zeitrad, Zeitstreifen, Dialoge, Meldungen, Tutorial, Cosy-Leiste, Info) als Screenshots in papier und `acht`, auf Handy und Desktop.
+  - **U2 Oberfläche aus der Palette**: Die Oberfläche bekommt Rollen in der Palette (Grund, Fläche, Tinte, Akzent, aktiv), statt Farbwerte im CSS. Schriften, Radien, Schatten und Rahmen bekommen einen Satz Werte, der zum Papierschnitt passt (z. B. Papierkarten mit leichtem Versatzschatten statt Glas und Weichzeichner).
+  - **U3 Entwurf vor dem Umbau**: zwei oder drei Richtungen als Mockup auf einem echten Screenshot zeigen, David wählt, dann erst umbauen (wie in C1).
+  - **U4 Umbau Teil für Teil** mit Vorher-Nachher; die Regeln aus dem Interface-Review (`12`) bleiben (44 px Tippfläche, eine Stelle je Handgriff, gleiche Wörter).
+- Ob am Ende `acht` die Standardpalette wird, entscheidet David nach U3. Die Kontrastschwäche Frucht rot auf Erde (1,33 in `acht`) ist dabei mitzuprüfen.
+
+### Reihenfolge in 3b
+1. F3 Figur-Anpassung (klein, Ursache bestätigt) und F1 Folgen (klein, erst nachstellen).
+2. F2 helle Ränder und F4 Hecke (beide in den Kartentafeln, zusammen anfassen).
+3. F5 abstrakte Schlagschatten (mittel, eigener Auftrag mit Bildvergleich).
+4. U1–U4 Oberfläche (mittel bis groß; U3 braucht Davids Wahl).
+5. V1 und V2 zum Schluss, dann Veröffentlichung als **0.18**.
+
+Abnahme wie in Etappe 3: Build ohne Abweichung, Vergleichsstand unverändert (rein optisch), Bildvergleich klassisch 0 Pixel, Papier-Referenzen bewusst neu aufgenommen, volle Testreihe grün.
 
 ---
 

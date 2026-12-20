@@ -166,6 +166,9 @@ Bekannte Punkte zum Start: Tutorialbox verdeckt auf dem Handy die Knöpfe oben r
 - **Prüfung:** Standard unverändert: `sued-sommer`, `sued-sommer-handy`, `sued-beet-nah`, `sued-nacht`, `sued-regen` in papier aufgenommen (`BV_OUT`), pixelgleich zu `stil/bildvergleich/papier/` (Unterschied leer). Konsole bei `?palette=quatsch`: Warnung, keine Fehler.
 - **Offen:** Kontrast Frucht rot/Erde in `acht` schwach (1,33), nicht nachgebessert; die UI-Farben bleiben klassisch und gehören nicht zur Palette; die gemalten Tiertafeln tragen den Papierschnitt-Wert beim Laden (wie C3-6). Volle Testreihe 225 von 225 grün (16,3 min), `vergleichen` klassisch 26 Szenen 0 (bekannte 2 Pixel `sued-regen`, 2 `sued-garten-winter`).
 
+## Etappe 3b: Fehler und Aufräumen nach dem Stilwechsel (eingeschoben am 20.12.)
+**Status:** geplant. Beginnt, sobald der laufende Auftrag aus Etappe 3 fertig ist. Liste, Befund und Reihenfolge: `docs/11-roadmap.md`, Abschnitt „Etappe 3b“ (F1 Folgen-Knopf, F2 helle Ränder, F3 Figur-Anpassung zeigt die alte Figur, F4 Hecke verzerrt, F5 abstrakte Schlagschatten nach Wetter, V1 Version 0.18, V2 README, U1–U4 Oberfläche an den neuen Stil angleichen). Aufträge werden daraus geschrieben, wenn 3b dran ist.
+
 ## Etappe 4: Weltkarte und Meine Gärten (D3, R8, A3)
 **Status:** wartet auf Etappe 3. Braucht den neuen Look für die Weltkarte. Die Regionsnamen in Landessprache stehen in `11-roadmap.md` (D3).
 
