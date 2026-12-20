@@ -6,6 +6,8 @@ Object.assign(STYLE.stile.klassisch, {
   licht: {
     // Renderer: Tonwert (0 = keiner), Ausgabekodierung (3000 = linear), größte Pixeldichte, Kantenglättung (nur beim Anlegen wirksam)
     toneMapping: 0, ausgabe: 3000, pixelMax: 2, antialias: true,
+    // Handy (Zeigegerät „grob“, C3-6): eigene Grenzen für Pixeldichte und Schattenkarte; 0 = keine eigene Grenze (klassisch bleibt unverändert)
+    pixelMaxHandy: 0, karteGroesseHandy: 0, karteRadiusHandy: 0,
     // Sonnenlicht sitzt so weit vom Mittelpunkt weg; Vorschaulicht des Baukastens (Stärken und Lage)
     sonneAbstand: 8, vorschauHemi: 0.62, vorschauSonne: 0.5, vorschauSonnePos: [2, 4, 3],
     // Schatten: 'blob' = gemalte Flecken (heutiger Look), 'karte' = echte, weiche Schattenkarte der Sonne (mit r128-Korrektur).
@@ -29,6 +31,7 @@ Object.assign(STYLE.stile.klassisch, {
 // ---------- Nachbearbeitung im Material (nur aktiv, wenn der Stil `nach.an` setzt) ----------
 // Gemeinsame Uniforms; sie werden je Bild von STYLE.nachTick gesetzt.
 STYLE.nachU = null;
+STYLE.handy = (() => { try { return !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches); } catch (e) { return false; } })(); // Handy und Tablet: Zeigegerät „grob“
 const NACH_KOPF = 'uniform float uKorn,uKornPx,uStufen,uStufenTief,uSonneAn,uBasic;\nuniform vec3 uSchattenTon,uLichtTon,uLit,uSonne;\nvarying vec3 vNW;\nfloat h12(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}\n';
 // Tafeln: Licht ohne Normale. Die Tafel hat eine feste Normale nach oben („Normalen oben“ wie im Mockup der Puppe): die Helligkeit folgt der Sonnenhöhe
 // (Stufen wie bei Flächen, nur sanft), die Lichtfarbe dem Tag und Abend. Der Schatten wird am Fußpunkt der Tafel aus der Schattenkarte gelesen
@@ -119,13 +122,13 @@ STYLE.karteAn = function (R, sunL, lc, scene) {
   this.schattenFix();
   R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.shadowMap.autoUpdate = false;
   const f = lc.karteFeld; Object.assign(sunL.shadow.camera, { left: -f, right: f, top: f, bottom: -f, near: lc.karteNah, far: lc.karteFern });
-  sunL.shadow.normalBias = lc.karteNormalBias; sunL.shadow.bias = lc.karteBias; sunL.shadow.radius = lc.karteRadius; sunL.shadow.mapSize.set(lc.karteGroesse, lc.karteGroesse);
+  sunL.shadow.normalBias = lc.karteNormalBias; sunL.shadow.bias = lc.karteBias; sunL.shadow.radius = STYLE.handy && lc.karteRadiusHandy ? lc.karteRadiusHandy : lc.karteRadius; const kg = STYLE.handy && lc.karteGroesseHandy ? lc.karteGroesseHandy : lc.karteGroesse; this.karteG = kg; sunL.shadow.mapSize.set(kg, kg);
   sunL.castShadow = true;
   this.karte = { n: 0, alle: lc.karteAlle, sonne: lc.karteSonne, weich: lc.karteWeich, letzte: -1e9, h: 0, sun: new THREE.Vector3(), hoch: null, offen: false, scene, bretter: [] }; this.zahl = 0;
   // Schattenwerfer der Bildtafeln liegen auf Ebene 1: die Kamera zeichnet sie nie, nur die Schattenkarte (three.js prüft dort die Ebenen der Hauptkamera)
   const sm = R.shadowMap, rend = sm.render.bind(sm);
   sm.render = (l, sc, cam) => { cam.layers.enable(1); try { rend(l, sc, cam); } finally { cam.layers.disable(1); } };
-  if (this.nachU) { this.nachU.uShMat.value = sunL.shadow.matrix; this.nachU.uShPx.value = 1.5 / lc.karteGroesse; }
+  if (this.nachU) { this.nachU.uShMat.value = sunL.shadow.matrix; this.nachU.uShPx.value = 1.5 / (this.karteG || lc.karteGroesse); }
 };
 // Bildtafel (Sprite oder senkrechte Fläche mit gemaltem Bild) ins Licht stellen (nur mit nach.brett): Licht und Schattenempfang im Material,
 // optional ein Schattenwerfer. o.schatten: wirft Schatten; o.art: 'sprite' (Mittelpunkt nach center) oder 'flach' (Fuß unten, Bild senkrecht);

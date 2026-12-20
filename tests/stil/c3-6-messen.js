@@ -24,7 +24,7 @@ const GARTEN = () => window.__api.tx((o) => {
     await page.goto(URL); await page.waitForFunction(() => window.__api && window.__st); await page.waitForTimeout(2000);
     await page.evaluate(() => { const s = document.querySelector('#tourSkip'); if (s) s.click(); window.__st.speed = 0; window.__st.wAsk = 1; });
     await page.evaluate(GARTEN); await page.evaluate(() => { window.__st.day = 175.5; });
-    const mess = async (name) => { const r = []; let info = null, m; for (let i = 0; i < 3; i++) { m = await page.evaluate(() => window.__api.messe(120)); r.push(m.ms); } info = m.info;
+    const mess = async (name) => { const r = []; let info = null, m; for (let i = 0; i < (+process.env.BV_N || 3); i++) { m = await page.evaluate(() => window.__api.messe(120)); r.push(m.ms); } info = m.info;
       return { teil: name, ms: +Math.min(...r).toFixed(1), calls: info.calls, dreiecke: info.triangles }; };
     // Teile abschalten: je Eintrag [Name, an(), aus()] ; an stellt zurück
     const TEILE = [
@@ -35,11 +35,14 @@ const GARTEN = () => window.__api.tx((o) => {
       ['ohne Tiere', () => window.__api.tx((o) => { o.faunaG.visible = false; }), () => window.__api.tx((o) => { o.faunaG.visible = true; })],
       ['ohne Gärtnerin', () => window.__api.tx((o) => { o.chr.visible = false; window.__gp = o.scene.children.filter((c) => c.visible && c.type === 'Group'); }), () => window.__api.tx((o) => { o.chr.visible = true; })],
       ['ohne Schattenwerfer (Schattenkarte aus)', () => window.__api.tx((o) => { o.R.shadowMap.enabled = false; o.scene.traverse((q) => { if (q.isLight && q.shadow) { q.castShadow = false; } }); }), () => window.__api.tx((o) => { o.R.shadowMap.enabled = true; o.scene.traverse((q) => { if (q.isLight && q.shadow && q.userData.cs !== false) q.castShadow = true; }); })],
+      // Schattenkarte jedes Bild neu: so teuer wie bei bewegter Figur und bewegten Tieren im ungünstigsten Fall
+      ['Schattenkarte jedes Bild neu (Bewegung)', () => window.__api.tx((o) => { const k = o.STYLE.karte; window.__ka0 = k.alle; k.alle = 1; window.__ka = k; }), () => window.__api.tx((o) => { window.__ka.alle = window.__ka0; })],
     ];
+    const NUR = process.env.BV_ROWS ? process.env.BV_ROWS.split(',') : null; // nur diese Zeilen messen (Grundwert immer)
     const out = {};
     for (const [ansicht, stellen] of [['Übersicht', () => window.__api.uiMode('plan')], ['Cozy', () => window.__api.uiMode('cozy')]]) {
       await page.evaluate(stellen); await page.waitForTimeout(1500); const tab = [await mess('Grundwert')];
-      for (const [n, aus, an] of TEILE) { await page.evaluate(aus); await page.waitForTimeout(300); tab.push(await mess(n)); await page.evaluate(an); await page.waitForTimeout(300); }
+      for (const [n, aus, an] of TEILE.filter((t) => !NUR || NUR.includes(t[0]))) { await page.evaluate(aus); await page.waitForTimeout(300); tab.push(await mess(n)); await page.evaluate(an); await page.waitForTimeout(300); }
       out[ansicht] = tab;
     }
     out.info = await page.evaluate(() => ({ dpr: window.devicePixelRatio, pr: window.__api.tx((o) => o.R.getPixelRatio()), css: [window.innerWidth, window.innerHeight], kartenInfo: window.__api.kartenInfo && window.__api.kartenInfo(), pfl: window.__api.pflInfo && window.__api.pflInfo() }));

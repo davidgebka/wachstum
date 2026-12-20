@@ -5,7 +5,7 @@ const canvas = $('#gl'), stageEl = $('#stage');
 let R;
 try { R = new THREE.WebGLRenderer({ canvas, antialias: LIC.antialias, alpha: true }); } catch (e) { R = null; }
 if (!R) { $('#nogl').style.display = 'flex'; return; }
-R.setPixelRatio(Math.min(window.devicePixelRatio || 1, LIC.pixelMax));
+R.setPixelRatio(Math.min(window.devicePixelRatio || 1, STYLE.handy && LIC.pixelMaxHandy ? Math.min(LIC.pixelMax, LIC.pixelMaxHandy) : LIC.pixelMax));
 if (LIC.toneMapping) R.toneMapping = LIC.toneMapping;
 if (LIC.ausgabe !== 3000) R.outputEncoding = LIC.ausgabe;
 if (NAC.an) STYLE.nachAn(R, NAC);

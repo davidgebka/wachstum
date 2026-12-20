@@ -971,6 +971,8 @@ Object.assign(STYLE.stile.klassisch, {
   licht: {
     // Renderer: Tonwert (0 = keiner), Ausgabekodierung (3000 = linear), größte Pixeldichte, Kantenglättung (nur beim Anlegen wirksam)
     toneMapping: 0, ausgabe: 3000, pixelMax: 2, antialias: true,
+    // Handy (Zeigegerät „grob“, C3-6): eigene Grenzen für Pixeldichte und Schattenkarte; 0 = keine eigene Grenze (klassisch bleibt unverändert)
+    pixelMaxHandy: 0, karteGroesseHandy: 0, karteRadiusHandy: 0,
     // Sonnenlicht sitzt so weit vom Mittelpunkt weg; Vorschaulicht des Baukastens (Stärken und Lage)
     sonneAbstand: 8, vorschauHemi: 0.62, vorschauSonne: 0.5, vorschauSonnePos: [2, 4, 3],
     // Schatten: 'blob' = gemalte Flecken (heutiger Look), 'karte' = echte, weiche Schattenkarte der Sonne (mit r128-Korrektur).
@@ -994,6 +996,7 @@ Object.assign(STYLE.stile.klassisch, {
 // ---------- Nachbearbeitung im Material (nur aktiv, wenn der Stil `nach.an` setzt) ----------
 // Gemeinsame Uniforms; sie werden je Bild von STYLE.nachTick gesetzt.
 STYLE.nachU = null;
+STYLE.handy = (() => { try { return !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches); } catch (e) { return false; } })(); // Handy und Tablet: Zeigegerät „grob“
 const NACH_KOPF = 'uniform float uKorn,uKornPx,uStufen,uStufenTief,uSonneAn,uBasic;\nuniform vec3 uSchattenTon,uLichtTon,uLit,uSonne;\nvarying vec3 vNW;\nfloat h12(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}\n';
 // Tafeln: Licht ohne Normale. Die Tafel hat eine feste Normale nach oben („Normalen oben“ wie im Mockup der Puppe): die Helligkeit folgt der Sonnenhöhe
 // (Stufen wie bei Flächen, nur sanft), die Lichtfarbe dem Tag und Abend. Der Schatten wird am Fußpunkt der Tafel aus der Schattenkarte gelesen
@@ -1084,13 +1087,13 @@ STYLE.karteAn = function (R, sunL, lc, scene) {
   this.schattenFix();
   R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.shadowMap.autoUpdate = false;
   const f = lc.karteFeld; Object.assign(sunL.shadow.camera, { left: -f, right: f, top: f, bottom: -f, near: lc.karteNah, far: lc.karteFern });
-  sunL.shadow.normalBias = lc.karteNormalBias; sunL.shadow.bias = lc.karteBias; sunL.shadow.radius = lc.karteRadius; sunL.shadow.mapSize.set(lc.karteGroesse, lc.karteGroesse);
+  sunL.shadow.normalBias = lc.karteNormalBias; sunL.shadow.bias = lc.karteBias; sunL.shadow.radius = STYLE.handy && lc.karteRadiusHandy ? lc.karteRadiusHandy : lc.karteRadius; const kg = STYLE.handy && lc.karteGroesseHandy ? lc.karteGroesseHandy : lc.karteGroesse; this.karteG = kg; sunL.shadow.mapSize.set(kg, kg);
   sunL.castShadow = true;
   this.karte = { n: 0, alle: lc.karteAlle, sonne: lc.karteSonne, weich: lc.karteWeich, letzte: -1e9, h: 0, sun: new THREE.Vector3(), hoch: null, offen: false, scene, bretter: [] }; this.zahl = 0;
   // Schattenwerfer der Bildtafeln liegen auf Ebene 1: die Kamera zeichnet sie nie, nur die Schattenkarte (three.js prüft dort die Ebenen der Hauptkamera)
   const sm = R.shadowMap, rend = sm.render.bind(sm);
   sm.render = (l, sc, cam) => { cam.layers.enable(1); try { rend(l, sc, cam); } finally { cam.layers.disable(1); } };
-  if (this.nachU) { this.nachU.uShMat.value = sunL.shadow.matrix; this.nachU.uShPx.value = 1.5 / lc.karteGroesse; }
+  if (this.nachU) { this.nachU.uShMat.value = sunL.shadow.matrix; this.nachU.uShPx.value = 1.5 / (this.karteG || lc.karteGroesse); }
 };
 // Bildtafel (Sprite oder senkrechte Fläche mit gemaltem Bild) ins Licht stellen (nur mit nach.brett): Licht und Schattenempfang im Material,
 // optional ein Schattenwerfer. o.schatten: wirft Schatten; o.art: 'sprite' (Mittelpunkt nach center) oder 'flach' (Fuß unten, Bild senkrecht);
@@ -1191,7 +1194,8 @@ STYLE.stile.papier = {
   papierschnitt: { an: true, staerke: 1,
     tiere: { schatten: '@PflanzenSchatten', schattenA: 0.3, versatz: [3.5, 4.5], kante: '@Papierkante/0.34', kanteBreit: 0.8 },
     puppe: { schatten: '@PflanzenSchatten', schattenA: 0.3, versatz: [0.016, -0.02], kante: '@Papierkante', kanteA: 0.34 } },
-  licht: { schattenArt: 'karte', karteAlle: 90 },
+  // Handy (C3-6): Pixeldichte höchstens 1,5 und Schattenkarte 1024 (Radius 2) statt 2048 (Radius 3): halb so viele Pixel, kaum sichtbar
+  licht: { schattenArt: 'karte', karteAlle: 90, pixelMaxHandy: 1.5, karteGroesseHandy: 1024, karteRadiusHandy: 2 },
   nach: { an: true, korn: 0.035, stufen: 3, stufenTief: 0.82, schattenTon: [0.64, 0.56, 0.7], lichtTon: [1, 1, 1], sonnenFlaeche: true, brett: true },
 };
 // Die Gruppen werden beim Laden der Module gelesen (const PFLC = STYLE.g(…)): der Stil muss schon jetzt feststehen, nicht erst in 15-region.js
@@ -4996,7 +5000,7 @@ const canvas = $('#gl'), stageEl = $('#stage');
 let R;
 try { R = new THREE.WebGLRenderer({ canvas, antialias: LIC.antialias, alpha: true }); } catch (e) { R = null; }
 if (!R) { $('#nogl').style.display = 'flex'; return; }
-R.setPixelRatio(Math.min(window.devicePixelRatio || 1, LIC.pixelMax));
+R.setPixelRatio(Math.min(window.devicePixelRatio || 1, STYLE.handy && LIC.pixelMaxHandy ? Math.min(LIC.pixelMax, LIC.pixelMaxHandy) : LIC.pixelMax));
 if (LIC.toneMapping) R.toneMapping = LIC.toneMapping;
 if (LIC.ausgabe !== 3000) R.outputEncoding = LIC.ausgabe;
 if (NAC.an) STYLE.nachAn(R, NAC);
@@ -12635,7 +12639,7 @@ window.__api = {
   lightsEnds: () => { eveTick(0, 0); const l = lightsG.children.find((o) => o.isLine), p = l && l.geometry.getAttribute('position'); return p ? [[p.getX(0), p.getY(0), p.getZ(0)], [p.getX(p.count - 1), p.getY(p.count - 1), p.getZ(p.count - 1)]] : null; },
   catTexOk: (id) => !!catTex(id, 'sit0'),
   ladderAt: (i) => { const t = GARD.trees[i]; FIG.carry = 'leiter'; FIG.x = t.x + 0.4; FIG.z = t.z + 2; FIG.climb = null; startWork({ what: 'Tcut', pose: 'reach' }, 0); const C = FIG.climb; if (!C) return null; FIG.x = C.x; FIG.z = C.z; return { axis: [t.x, t.z], top: C.top, base: [C.x, C.z], rTop: Math.hypot(C.top[0] - t.x, C.top[2] - t.z), rStem: trunkR(t, C.top[1]), dBase: Math.hypot(C.x - t.x, C.z - t.z) }; },
-  tx: (f) => f({ CAT, mkFlat, hog, pile, nestBox, feeder, K, kAn, pflBild, PB, PLAN, INFO, infoDot, get TSIM() { return TSIM; }, get ACTS() { return ACTS; }, get GARD() { return GARD; }, get TACTS() { return TACTS; }, get WX() { return WX; }, set WX(w) { WX = w; }, st, treeYear, treesRun, treePreview, treeProject, pruneSuggest, treeTasks, treeCan, wxYear, genWX, runSim, sortOf, ulOf, OBST, OSORT, OUL, selectTree, renderPanel, bedLight, BEDS, cells, get SIM() { return SIM; }, fruitTo, treeStage, treeMood, phaseOf, mkPhase, resim, harvestByK, WIN, CROP, lookOf, grassDone, grassApply, grassLitres, get MEAD() { return MEAD; }, startMow, heapSim, scene, R, cam, vp, pick, pickTree, objPick, proj, curPPM, hitAt, showFlat, catTex, dogTexFor, slugT, BIRDT, SLUGM, BIRDS, LADY, dogOn, catHere, tapList, objCands, chr, faunaG, drawChr, chrWorn, figDo, treeSpot, bedSpot, FIG, TREES3, pondAmph, pondSpotAt, pondPlaceStart, POND3, gridFree: (x, z) => { buildGrid(); const q = gIdx(x, z); return q >= 0 && !!GRID.free[q]; }, chrY: () => chr.position.y, DOG, CAT, PCAT, ownCats, catWho, dogDays, birdLoss, scareEff, CATS, dogSpots, dogFresh, birdBed, treeYear, get POWER() { return POWER; }, powOk, powerDialog, eveSet, shedKitDialog, get eveK() { return eveK; }, fountainOn, vorkOk, kitOf, LOCS, pvmOf, yieldWhy, mintSpread, LEGUM, PEREN, shedSpotAt, shedShadeEst, shedWalls, shadeAt, shedPlaceStart, CRAFT, pumpOn, mothLoss, hogHome, stG, wallShadow, moodOf, get JOUR() { return JOUR; }, dogMarks, LAUSK, sanDog, buildAt, buildNow, buildEta, kitSteps, UPS, get TANK() { return TANK; }, shedKitDialog, roofShade, hedgeH, hedgeAt, hedgeShadeEst, HEDGE3, bathFull, bathSpotAt, guestsOf, perches, hedgeDialog, waterEff, hahnOn, hoseTap, sprOn, REG, REGIONS, sprSpot, RAST, rastSpot, rastStart, rastEnd, rastGuard, rastAuto, animRast, rastTraceM, rastBird, rastMs, OBJX, wxNow, wdOf, drawDog, DOGFUR, drawCat, CATC, petCatTex, beeT, hogT, ladyT, texFor, SHAPES, TOPV, BLIGHT, PEEPAL, DRYPAL, NPALE, hiTex, CATFUR, shedBuild, sanKit, KIT0, SHEDSIZE, SHEDCOVER, regF }),
+  tx: (f) => f({ CAT, mkFlat, STYLE, hog, pile, nestBox, feeder, K, kAn, pflBild, PB, PLAN, INFO, infoDot, get TSIM() { return TSIM; }, get ACTS() { return ACTS; }, get GARD() { return GARD; }, get TACTS() { return TACTS; }, get WX() { return WX; }, set WX(w) { WX = w; }, st, treeYear, treesRun, treePreview, treeProject, pruneSuggest, treeTasks, treeCan, wxYear, genWX, runSim, sortOf, ulOf, OBST, OSORT, OUL, selectTree, renderPanel, bedLight, BEDS, cells, get SIM() { return SIM; }, fruitTo, treeStage, treeMood, phaseOf, mkPhase, resim, harvestByK, WIN, CROP, lookOf, grassDone, grassApply, grassLitres, get MEAD() { return MEAD; }, startMow, heapSim, scene, R, cam, vp, pick, pickTree, objPick, proj, curPPM, hitAt, showFlat, catTex, dogTexFor, slugT, BIRDT, SLUGM, BIRDS, LADY, dogOn, catHere, tapList, objCands, chr, faunaG, drawChr, chrWorn, figDo, treeSpot, bedSpot, FIG, TREES3, pondAmph, pondSpotAt, pondPlaceStart, POND3, gridFree: (x, z) => { buildGrid(); const q = gIdx(x, z); return q >= 0 && !!GRID.free[q]; }, chrY: () => chr.position.y, DOG, CAT, PCAT, ownCats, catWho, dogDays, birdLoss, scareEff, CATS, dogSpots, dogFresh, birdBed, treeYear, get POWER() { return POWER; }, powOk, powerDialog, eveSet, shedKitDialog, get eveK() { return eveK; }, fountainOn, vorkOk, kitOf, LOCS, pvmOf, yieldWhy, mintSpread, LEGUM, PEREN, shedSpotAt, shedShadeEst, shedWalls, shadeAt, shedPlaceStart, CRAFT, pumpOn, mothLoss, hogHome, stG, wallShadow, moodOf, get JOUR() { return JOUR; }, dogMarks, LAUSK, sanDog, buildAt, buildNow, buildEta, kitSteps, UPS, get TANK() { return TANK; }, shedKitDialog, roofShade, hedgeH, hedgeAt, hedgeShadeEst, HEDGE3, bathFull, bathSpotAt, guestsOf, perches, hedgeDialog, waterEff, hahnOn, hoseTap, sprOn, REG, REGIONS, sprSpot, RAST, rastSpot, rastStart, rastEnd, rastGuard, rastAuto, animRast, rastTraceM, rastBird, rastMs, OBJX, wxNow, wdOf, drawDog, DOGFUR, drawCat, CATC, petCatTex, beeT, hogT, ladyT, texFor, SHAPES, TOPV, BLIGHT, PEEPAL, DRYPAL, NPALE, hiTex, CATFUR, shedBuild, sanKit, KIT0, SHEDSIZE, SHEDCOVER, regF }),
   // Cozy-Einstieg und Spielspaß: Bildschirmpunkte von Beeten und Feldern, Stimmung, neuer Tag (für Tests)
   bedXY: (n) => { const b = BEDS[n], [x, y] = proj(b.x, b.h, b.z), r = stageEl.getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; },
   cellXY: (k) => { const c = cells[k], [x, y] = proj(c.x, c.b.h + 0.08, c.z), r = stageEl.getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; },

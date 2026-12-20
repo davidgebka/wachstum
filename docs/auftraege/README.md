@@ -253,6 +253,33 @@ Bekannte Punkte zum Start: Tutorialbox verdeckt auf dem Handy die Knöpfe oben r
 - **Service Worker:** der Cache-Name enthält einen Hash der Seite, die Seite selbst wird bei Neuladen vom Netz geholt: geprüft mit einem alten Stand (Standard klassisch) im Browser mit Service Worker, dann neue Dateien eingespielt, Neuladen: sofort `papier`, auch beim zweiten Neuladen, `localStorage` ohne Eintrag.
 - **Testreihe im Papier-Stil** (siehe `tests/README.md`): Von 225 scheiterten 9 beim ersten Lauf. Klassik-Voraussetzung, darum ausdrücklich klassisch: `regionen.spec.js` R7 (2 Tests: Weg und Boden des Regionspakets), `runde16.spec.js:106` (gemalte Schattenfläche), `treffer.spec.js` Stufe Gärtnern (Farb-ID-Wahrheit aus Sprites; in papier 82,7 % statt über 90 %, siehe Offen). Zeitfenster: `runde10.spec.js:26` (papier startet rund 3 s später), `runde13.spec.js:16` (Weg der Figur unter Last). Echter Fehler im Code behoben: die Aktionsschaltfläche der Meldung („Anpassen“) war 36 px hoch (C7 verlangt 44 px); sie erscheint in papier zur Messzeit des Tests: `#toast button` jetzt 44 px. Wackler, die allein wieder grün waren: `tiere.spec.js:92` (Schnecke antippen), `treffer.spec.js:186` (Doppeltipp, in etwa einem von fünf Läufen).
 
+**Teil 3: Bildrate auf dem Handy**
+- **Messung** (`tests/stil/c3-6-messen.js`; Pixel-7-Emulation mit Software-Renderer, Stil papier, voller Garten im Sommer: drei Hecken, Teich, Vogelbad, Schuppen mit Ausbauten, Igel, Nistkasten, Futterhaus; je 120 Bilder im Ruhezustand, beste von drei Läufen; ein Teil nach dem anderen abgeschaltet). Die Zeiten gelten für den Software-Renderer (Füllrate zählt, Zahlen schwanken um etwa ±10 ms); auf einer echten GPU zählen eher Zeichenaufrufe und Dreiecke.
+
+| Teil abgeschaltet | Übersicht ms | Cozy ms | Aufrufe (Üb./Cozy) | Dreiecke (Üb./Cozy) |
+|---|---|---|---|---|
+| Grundwert (Pixelverhältnis 2) | 120,3 | 155,1 | 309 / 303 | 23 978 / 48 365 |
+| Pixelverhältnis 1,5 | 94,2 | 108,9 | 213 / 301 | 20 605 / 41 482 |
+| Pixelverhältnis 1 | 59,4 | 73,3 | 191 / 281 | 19 739 / 40 620 |
+| ohne Pflanzentafel (83 Pflanzen) | 81,4 | 93,6 | 202 / 290 | 19 585 / 38 422 |
+| ohne Wiese (Karten, 1 021 Vierecke) | 136,8 | 147,2 | 212 / 302 | 20 603 / 41 484 |
+| ohne Tiere | 137,4 | 157,6 | 213 / 300 | 20 605 / 41 444 |
+| ohne Gärtnerin | 134,3 | 157,9 | 213 / 311 | 20 605 / 41 562 |
+| ohne Schattenwerfer (Schattenkarte aus) | 115,0 | 137,1 | 212 / 301 | 20 603 / 41 482 |
+
+  Die Nachbearbeitung (`nach`: Korn, Stufen, Schatten im Material) lässt sich nicht einzeln abschalten (sie steckt in den Materialien). Ergebnis: **Pixelverhältnis** und **Pflanzentafel** (Überdeckung mit Alpha-zu-Abdeckung bei MSAA) kosten fast alles; Wiese, Tiere und Gärtnerin liegen im Rauschen; die Schattenkarte kostet im Ruhezustand wenig, bei bewegter Figur oder Tieren (Neuzeichnen etwa alle 4 Bilder) mehr.
+- **Umgesetzt** (nur Stilwerte, nichts im Code festgelegt; klassisch hat 0 = keine eigene Grenze und bleibt unverändert): Gruppe `licht` im Stil papier: `pixelMaxHandy: 1.5` (Pixeldichte auf Geräten mit grobem Zeigegerät höchstens 1,5, statt 2), `karteGroesseHandy: 1024` und `karteRadiusHandy: 2` (Schattenkarte auf dem Handy 1024 statt 2048 Pixel, weicher Rand angepasst). `STYLE.handy` = Zeigegerät „grob“ (`matchMedia('(pointer: coarse)')`). Desktop: unverändert.
+- **Vorher / nachher** (gleiche Messung, Pixel 7, Software-Renderer):
+
+| Ansicht | vorher ms | nachher ms | Aufrufe vorher → nachher | Dreiecke vorher → nachher | Schattenkarte jedes Bild neu: vorher / nachher |
+|---|---|---|---|---|---|
+| Übersicht | 113,7 | **83,7** (−26 %) | 308 → 213 | 23 976 → 20 605 | +11,2 ms / +1,0 ms |
+| Cozy | 146,2 | **101,8** (−30 %) | 401 → 291 | 50 507 → 39 651 | +9,2 ms / −0,7 ms |
+
+  (Aufrufe und Dreiecke hängen vom Bild ab, in dem `renderInfo` zählt: beim Grundwert-Lauf lag ein Neuzeichnen der Schattenkarte darin.)
+- **Was es kostet:** auf Handys mit 2,6-facher Pixeldichte (Pixel 7) wird das Bild mit 1,5 statt 2 Pixeln je CSS-Pixel gerechnet und hochskaliert: Kanten und Papierkorn sind minimal weicher (im Vergleich von Hand kaum zu sehen); Schattenränder wurden durch den kleineren Radius angeglichen. Wer es wieder schärfer will: `pixelMaxHandy` auf 2 und `karteGroesseHandy` auf 0.
+- **Nicht umgesetzt:** MSAA auf dem Handy abschalten (sichtbar gezackte Kanten, besonders an den Pflanzentafeln), Schattenkarte seltener (Ruhezustand schon alle 90 Bilder), Pflanzentafel ohne Abdeckung (würde die weichen Kanten ändern). Kandidaten für später: Pflanzen-Draufsicht und -Seite nur in einer Auflösung auf dem Handy, Stufen der Pflanzen früher vereinfachen.
+
 ## Etappe 10 ff.: Später
 Kenia (Einordnung offen), dann Kerala, Costa Rica, Brasilien, Kanada. Keine Aufträge vor Etappe 9.
 

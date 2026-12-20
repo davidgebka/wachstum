@@ -23,7 +23,8 @@ STYLE.stile.papier = {
   papierschnitt: { an: true, staerke: 1,
     tiere: { schatten: '@PflanzenSchatten', schattenA: 0.3, versatz: [3.5, 4.5], kante: '@Papierkante/0.34', kanteBreit: 0.8 },
     puppe: { schatten: '@PflanzenSchatten', schattenA: 0.3, versatz: [0.016, -0.02], kante: '@Papierkante', kanteA: 0.34 } },
-  licht: { schattenArt: 'karte', karteAlle: 90 },
+  // Handy (C3-6): Pixeldichte höchstens 1,5 und Schattenkarte 1024 (Radius 2) statt 2048 (Radius 3): halb so viele Pixel, kaum sichtbar
+  licht: { schattenArt: 'karte', karteAlle: 90, pixelMaxHandy: 1.5, karteGroesseHandy: 1024, karteRadiusHandy: 2 },
   nach: { an: true, korn: 0.035, stufen: 3, stufenTief: 0.82, schattenTon: [0.64, 0.56, 0.7], lichtTon: [1, 1, 1], sonnenFlaeche: true, brett: true },
 };
 // Die Gruppen werden beim Laden der Module gelesen (const PFLC = STYLE.g(…)): der Stil muss schon jetzt feststehen, nicht erst in 15-region.js
