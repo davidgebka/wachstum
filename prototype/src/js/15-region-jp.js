@@ -28,7 +28,7 @@ REGDEF.jp = (S) => ({
     ],
   },
   // Regionale Requisitenfarben & Kopfbedeckungen (A1, P1, E18)
-  props: { barrel: '#4c5e5a', barrelRim: '#2f3d3a' },
+  props: { barrel: '#4c5e5a', barrelRim: '#2f3d3a', scareCoats: ['#243554', '#5c7066', '#a6653e'], scareHats: ['#dfc487', '#4c5e5a'] },
   chr: { hats: ['sugegasa'] },
   // Zikaden und Frösche im Sommer, ein Windspiel
   amb: [{ k: 'zikade', von: 180, bis: 250, p: 2 }, { k: 'frosch', von: 130, bis: 230, p: 1 }, { k: 'windspiel', von: 160, bis: 260, p: 1 }],

@@ -29,7 +29,7 @@ REGDEF.lig = (S) => ({
     ],
   },
   // Regionale Requisitenfarben (A1, E18)
-  props: { barrel: '#a6653e', barrelRim: '#784426' },
+  props: { barrel: '#a6653e', barrelRim: '#784426', scareCoats: ['#d45c2a', '#f2e4c2', '#4c7a52'], scareHats: ['#ecd49a', '#a6653e'] },
   chr: { hats: ['sonne'] },
   // Möwen vom Meer, im Sommer Zikaden
   amb: [{ k: 'moewe', von: 1, bis: 366, p: 1 }, { k: 'zikade', von: 150, bis: 260, p: 2 }, { k: 'glocke', von: 1, bis: 366, p: 0.3 }],

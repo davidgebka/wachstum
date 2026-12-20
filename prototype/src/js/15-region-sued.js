@@ -65,7 +65,7 @@ REGIONS.sued = {
     ],
   },
   // Regionale Requisitenfarben (A1, E18): jede Region wählt ihre Regentonnen-/Zisternenfarben selbst
-  props: { barrel: '#3d6597', barrelRim: '#2a476d' },
+  props: { barrel: '#3d6597', barrelRim: '#2a476d', scareCoats: ['#3d6597', '#3d862c', '#d45c2a', '#8c5530'], scareHats: ['#ecd49a', '#6e4226', '#2e6b22'] },
   chr: { hats: [] },
   // Umgebungsgeräusche (92-klang.js): heute klingen nur Vögel, Regen und Arbeit; die Kirchenglocken kommen später
   amb: [],

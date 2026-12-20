@@ -14,15 +14,18 @@ const PB = { an: false, fall: false, seiten: [], netze: [], blob: null, S: 2048,
 // Rollen der Blüten und Früchte (werden in den Stufen „einfach“ und „punkt“ verdickt)
 const PFL_AKZENT = /^(flower|fruit|berry|pepper|pod$|peaPod|bite|rib|bulb|root|radish|beet$|cuke|zucc|dillF|chiveF|thymeF|sageF|mintF|leekW)/;
 const pflRgba = (s) => { const m = /rgba?\(([^)]+)\)/.exec(s); return m ? m[1].split(',').map(Number) : null; };
+const MOELLARD_AN = !!(STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].moellardStil);
 // Liste der Formen für eine Stufe (art: 'voll' | 'einfach' | 'punkt'): Farben aus den Rollen (PAL2, Überzüge `ov` des Zustands)
 const pflListe = (raw, ov, art) => {
   const over = Object.assign({ stake: 'none' }, ov || {}), out = [], voll = art === 'voll', pk = art === 'punkt';
+  const folCol = MOELLARD_AN ? 'rgba(28,23,22,0.22)' : PFLC0.formSchatten;
   raw.forEach((sh) => {
     const col = over[sh.r] || PAL2[sh.r] || PAL2.leaf, acc = PFL_AKZENT.test(sh.r);
     if (col === 'none') return;
-    if (sh.sw) { out.push({ d: sh.d, f: 'none', st: col, sw: voll ? sh.sw : Math.max(sh.sw, pk ? 2.4 : 1.5), acc }); return; }
-    out.push({ d: sh.d, f: col, st: voll ? 'none' : col, sw: voll ? 0 : acc ? (pk ? 3.2 : 1.5) : (pk ? 2.2 : 0), acc, kante: voll });
-    if (!pk && sh.h) out.push({ d: sh.h, f: PFLC0.formSchatten, st: 'none', sw: 0, falte: true });
+    if (sh.sw) { out.push({ d: sh.d, f: 'none', st: col, sw: voll ? sh.sw : Math.max(sh.sw, pk ? (MOELLARD_AN ? 3.2 : 2.4) : (MOELLARD_AN ? 2.1 : 1.5)), acc }); return; }
+    const accSw = MOELLARD_AN ? (pk ? 4.4 : voll ? 1.15 : 2.2) : (pk ? 3.2 : 1.5);
+    out.push({ d: sh.d, f: col, st: (voll && !(MOELLARD_AN && acc)) ? 'none' : col, sw: (voll && !(MOELLARD_AN && acc)) ? 0 : acc ? accSw : (pk ? 2.2 : 0), acc, kante: voll });
+    if (!pk && sh.h) out.push({ d: sh.h, f: folCol, st: 'none', sw: 0, falte: true });
   });
   return pk ? out.filter((e) => !e.acc).concat(out.filter((e) => e.acc)) : out;
 };
@@ -78,7 +81,8 @@ const pflLegen = (cv) => {
 // Rechteck der Stufe i eines Eintrags (bei Bedarf malen und in die Tafel legen)
 const pflRect = (e, i) => {
   const r = e.r[i]; if (r && r.s.id === r.sid) return r;
-  const T = PPAP.stufen[i], cv = pflMalen(pflListe(e.raw, e.ov, T.art), e.vb, T.px, T.art);
+  const T = PPAP.stufen[i], px = MOELLARD_AN && T.art !== 'punkt' ? Math.min(6, T.px * 1.25) : T.px;
+  const cv = pflMalen(pflListe(e.raw, e.ov, T.art), e.vb, px, T.art);
   PB.bilder++; return (e.r[i] = pflLegen(cv));
 };
 // Stufe nach Pixelgröße f (Gerätepixel je Einheit) mit Hysterese; cur = bisherige Stufe oder -1

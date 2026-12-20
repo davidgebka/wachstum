@@ -1228,6 +1228,8 @@ STYLE.stile.papier = {
   hillsAn: true, // W2 / E18: ferne Hügelsilhouetten aus dem aktiven Regionen-Paket (scene.hills)
   abendHimmel: true, // W1: Papier-Mond, dezente Sterne, Fenster-Leuchtschein und Glühwürmchen
   regenSchleier: true, // W1: leichter Regen-/Dunstschleier im Hintergrund bei Niederschlag
+  moellardStil: true, // P2 (20.12.): kräftigere Früchte/Blüten & Blattfalten im Siebdruck-Stil ohne weiße Kante
+  scheucheNativ: true, // O3 (20.12.): kleinere flache native 2D-Vogelscheuche (0,88 m) statt 1,5 m 3D-Block
   // Pakete der Region geben Boden und Szene vor und gewinnen sonst vor dem Stil; „paket“ setzt sich ausnahmsweise über sie (regF in 15-region.js).
   // Erde: dunkle Kohle für hohen Kontrast; Rasen je Jahreszeit
   paket: {
@@ -1906,15 +1908,15 @@ STYLE.labor = {
         rollen: 'K Erde Erde2 ErdeNass Nacht Grau Haut6' },
       { farbe: '#2b2422', info: 'Etwas hellere Kohle für trockene Erde (bleibt deutlich gegen Rasen)',
         rollen: 'ErdeTrocken SteinD MetallD' },
-      { farbe: '#2e6b22', info: 'Tiefes Waldgrün: Baumkronen, Hecken, Zaun, Tonne, Laub',
+      { farbe: '#3d862c', info: 'Tiefes Waldgrün: Baumkronen, Hecken, Zaun, Laub',
         rollen: 'G Laub LaubD Oliv' },
-      { farbe: '#4c8c32', info: 'Frischeres Blattgrün: junge Triebe, Akzentlaub, Frühjahrsrasen',
+      { farbe: '#6bb340', info: 'Frischeres Blattgrün: junge Triebe, Akzentlaub, Frühjahrsrasen',
         rollen: 'LaubL LaubJung Gf RasenFruehling FruchtGruen Teal' },
-      { farbe: '#e3261c', info: 'Zinnoberrot: Dach, Mohn, reife Früchte, rote Blüten',
+      { farbe: '#eb3626', info: 'Zinnoberrot: Dach, Mohn, reife Früchte, rote Blüten',
         rollen: 'R Dach DachZiegel FruchtRot BlueteRot Wein' },
-      { farbe: '#e8ad2e', info: 'Ockergelb: Herbstlaub, trockener Rasen, Sonne, Blüten, Früchte',
+      { farbe: '#f4c030', info: 'Ockergelb: Herbstlaub, trockener Rasen, Sonne, Blüten, Früchte',
         rollen: 'Y FruchtGelb BlueteGelb LaubHerbst1 RasenHerbst RasenDuerr' },
-      { farbe: '#c9562a', info: 'Warmer Terrakotta-Akzent: Herbstlaub, Möhren, Orangen',
+      { farbe: '#d45c2a', info: 'Warmer Terrakotta-Akzent: Herbstlaub, Möhren, Orangen',
         rollen: 'Or LaubHerbst2 FruchtOrange' },
       { farbe: '#8c5530', info: 'Warmes Holz / Fell / Leder (sparsam für Holzteile & Tiere)',
         rollen: 'B Holz HolzD HolzL Bh Haut5' },
@@ -2889,7 +2891,7 @@ REGDEF.jp = (S) => ({
     ],
   },
   // Regionale Requisitenfarben & Kopfbedeckungen (A1, P1, E18)
-  props: { barrel: '#4c5e5a', barrelRim: '#2f3d3a' },
+  props: { barrel: '#4c5e5a', barrelRim: '#2f3d3a', scareCoats: ['#243554', '#5c7066', '#a6653e'], scareHats: ['#dfc487', '#4c5e5a'] },
   chr: { hats: ['sugegasa'] },
   // Zikaden und Frösche im Sommer, ein Windspiel
   amb: [{ k: 'zikade', von: 180, bis: 250, p: 2 }, { k: 'frosch', von: 130, bis: 230, p: 1 }, { k: 'windspiel', von: 160, bis: 260, p: 1 }],
@@ -2927,7 +2929,7 @@ REGDEF.lig = (S) => ({
     ],
   },
   // Regionale Requisitenfarben (A1, E18)
-  props: { barrel: '#a6653e', barrelRim: '#784426' },
+  props: { barrel: '#a6653e', barrelRim: '#784426', scareCoats: ['#d45c2a', '#f2e4c2', '#4c7a52'], scareHats: ['#ecd49a', '#a6653e'] },
   chr: { hats: ['sonne'] },
   // Möwen vom Meer, im Sommer Zikaden
   amb: [{ k: 'moewe', von: 1, bis: 366, p: 1 }, { k: 'zikade', von: 150, bis: 260, p: 2 }, { k: 'glocke', von: 1, bis: 366, p: 0.3 }],
@@ -3000,7 +3002,7 @@ REGIONS.sued = {
     ],
   },
   // Regionale Requisitenfarben (A1, E18): jede Region wählt ihre Regentonnen-/Zisternenfarben selbst
-  props: { barrel: '#3d6597', barrelRim: '#2a476d' },
+  props: { barrel: '#3d6597', barrelRim: '#2a476d', scareCoats: ['#3d6597', '#3d862c', '#d45c2a', '#8c5530'], scareHats: ['#ecd49a', '#6e4226', '#2e6b22'] },
   chr: { hats: [] },
   // Umgebungsgeräusche (92-klang.js): heute klingen nur Vögel, Regen und Arbeit; die Kirchenglocken kommen später
   amb: [],
@@ -5143,15 +5145,18 @@ const PB = { an: false, fall: false, seiten: [], netze: [], blob: null, S: 2048,
 // Rollen der Blüten und Früchte (werden in den Stufen „einfach“ und „punkt“ verdickt)
 const PFL_AKZENT = /^(flower|fruit|berry|pepper|pod$|peaPod|bite|rib|bulb|root|radish|beet$|cuke|zucc|dillF|chiveF|thymeF|sageF|mintF|leekW)/;
 const pflRgba = (s) => { const m = /rgba?\(([^)]+)\)/.exec(s); return m ? m[1].split(',').map(Number) : null; };
+const MOELLARD_AN = !!(STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].moellardStil);
 // Liste der Formen für eine Stufe (art: 'voll' | 'einfach' | 'punkt'): Farben aus den Rollen (PAL2, Überzüge `ov` des Zustands)
 const pflListe = (raw, ov, art) => {
   const over = Object.assign({ stake: 'none' }, ov || {}), out = [], voll = art === 'voll', pk = art === 'punkt';
+  const folCol = MOELLARD_AN ? 'rgba(28,23,22,0.22)' : PFLC0.formSchatten;
   raw.forEach((sh) => {
     const col = over[sh.r] || PAL2[sh.r] || PAL2.leaf, acc = PFL_AKZENT.test(sh.r);
     if (col === 'none') return;
-    if (sh.sw) { out.push({ d: sh.d, f: 'none', st: col, sw: voll ? sh.sw : Math.max(sh.sw, pk ? 2.4 : 1.5), acc }); return; }
-    out.push({ d: sh.d, f: col, st: voll ? 'none' : col, sw: voll ? 0 : acc ? (pk ? 3.2 : 1.5) : (pk ? 2.2 : 0), acc, kante: voll });
-    if (!pk && sh.h) out.push({ d: sh.h, f: PFLC0.formSchatten, st: 'none', sw: 0, falte: true });
+    if (sh.sw) { out.push({ d: sh.d, f: 'none', st: col, sw: voll ? sh.sw : Math.max(sh.sw, pk ? (MOELLARD_AN ? 3.2 : 2.4) : (MOELLARD_AN ? 2.1 : 1.5)), acc }); return; }
+    const accSw = MOELLARD_AN ? (pk ? 4.4 : voll ? 1.15 : 2.2) : (pk ? 3.2 : 1.5);
+    out.push({ d: sh.d, f: col, st: (voll && !(MOELLARD_AN && acc)) ? 'none' : col, sw: (voll && !(MOELLARD_AN && acc)) ? 0 : acc ? accSw : (pk ? 2.2 : 0), acc, kante: voll });
+    if (!pk && sh.h) out.push({ d: sh.h, f: folCol, st: 'none', sw: 0, falte: true });
   });
   return pk ? out.filter((e) => !e.acc).concat(out.filter((e) => e.acc)) : out;
 };
@@ -5207,7 +5212,8 @@ const pflLegen = (cv) => {
 // Rechteck der Stufe i eines Eintrags (bei Bedarf malen und in die Tafel legen)
 const pflRect = (e, i) => {
   const r = e.r[i]; if (r && r.s.id === r.sid) return r;
-  const T = PPAP.stufen[i], cv = pflMalen(pflListe(e.raw, e.ov, T.art), e.vb, T.px, T.art);
+  const T = PPAP.stufen[i], px = MOELLARD_AN && T.art !== 'punkt' ? Math.min(6, T.px * 1.25) : T.px;
+  const cv = pflMalen(pflListe(e.raw, e.ov, T.art), e.vb, px, T.art);
   PB.bilder++; return (e.r[i] = pflLegen(cv));
 };
 // Stufe nach Pixelgröße f (Gerätepixel je Einheit) mit Hysterese; cur = bisherige Stufe oder -1
@@ -5692,10 +5698,24 @@ const lookOf = (c, d) => {
   else if (!LEGUM[lk.p.k] && stressAt(c, d, 12) < 0.72) { lk.ov = NPALE; lk.key += 'n'; }
   return lk;
 };
+// E19: vereinfachte, aber biologisch stimmige Keim- & Jugendstadien (Monokotyle, Dikotyle, Knolle, Jungpflanze, Staude; offen überschreibbar je Kultur via p.bio / CROP[k].bio, E18)
+const PFL_BIO = { Z: 'monokot', L: 'monokot', c: 'stauden', P: 'knolle', R: 'stauden', t: 'stauden', s: 'stauden', m: 'stauden', T: 'jungpflanze', I: 'jungpflanze', U: 'jungpflanze', Y: 'jungpflanze', b: 'jungpflanze' };
+const BIO_AN = !!(STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].moellardStil);
 const lookOf0 = (c, d) => {
   const p = phaseOf(c, d); if (!p) return null;
   const k = p.k, g = SS(p.a, p.m, d), sc = p.s0 + (p.s1 - p.s0) * g;
   const d0 = d; d = devDay(p, d); // Stadien nach Entwicklung (Wärmesumme), nicht nach Kalender
+  if (BIO_AN && !(typeof PERBL !== 'undefined' && PERBL[k])) {
+    const bio = p.bio || (CROP[k] && CROP[k].bio) || PFL_BIO[k] || 'dikot';
+    if (bio !== 'stauden' && g < 0.14) {
+      const sk = bio === 'monokot' ? 'keimM' : bio === 'knolle' ? 'jungK' : bio === 'jungpflanze' ? 'jungD' : 'keimD';
+      return { key: sk, k: sk, p, sc: Math.max(bio === 'jungpflanze' ? 0.72 : 0.55, sc * (bio === 'jungpflanze' ? 0.9 : 1.4)), wx: Math.max(0.65, sc) };
+    }
+    if (bio !== 'stauden' && bio !== 'jungpflanze' && g < 0.28) {
+      const sk = bio === 'monokot' ? 'jungM' : bio === 'knolle' ? 'jungK' : 'jungD';
+      return { key: sk, k: sk, p, sc: Math.max(0.68, sc * 1.2), wx: Math.max(0.68, sc * 1.2) };
+    }
+  }
   if (k === 'T') {
     const fruit = d < 165 ? 'none' : d < 206 ? 'green' : 'red', mask = [0, 1, 2].map((q) => shootState(c, d0, q, p.sh));
     return { key: 'T' + fruit + mask.join(''), k, p, sc, wx: 1 + (sc - 1) * 0.5, o: { fruit, mask, big: false }, mask };
@@ -5814,7 +5834,14 @@ const SHAPES = {
   T: (o) => B.T(o), b: () => B.b(), M: () => B.M(), B: () => B.B(), B2: () => B.B2({}), B2p: () => B.B2({ pods: true }), K: () => B.K(), C: () => B.C(), Z: () => B.Z(), S: () => B.S(), E: () => B.S(), F: () => B.S(), G: () => B.G(),
   P: (o) => { const s = B.P(); return o.fl ? s : s.filter((q) => q.r !== 'flowerW'); }, Q: (o) => SH2.Q(o), R: (o) => SH2.R(o), L: () => SH2.L()
 };
-Object.assign(SHAPES, SH3);
+Object.assign(SHAPES, SH3, {
+  // E19: Biologische Keim- und Jugendstadien (ohne weiße Kante, kräftige Siebdruck-Silhouetten)
+  keimD: () => { const m = mk(); m.S('stem', 'M0 0C-1 -6 0 -10 0 -13', 1.8); m.L('shoot', 0, -12, -148, 8.5, 4.4); m.L('leaf3', 0, -12, -32, 8.5, 4.4); return m.s; },
+  jungD: () => { const m = mk(); m.S('stem', 'M0 0C-1 -8 0 -13 0 -19', 2); m.L('leaf3', 0, -11, -152, 7.5, 3.8); m.L('leaf3', 0, -11, -28, 7.5, 3.8); m.L('leaf', 0, -18, -126, 11, 5.8); m.L('leaf2', 0, -18, -54, 11, 5.8); return m.s; },
+  keimM: () => { const m = mk(); m.S('shoot', 'M0 0C-2 -7 -4 -14 -7 -19', 2.2); m.S('leaf3', 'M1 0C2 -5 4 -10 6 -13', 1.8); return m.s; },
+  jungM: () => { const m = mk(); m.S('leaf', 'M0 0C-3 -9 -8 -17 -13 -22', 2.4); m.S('leaf2', 'M0 0C-1 -10 -1 -19 -2 -26', 2.3); m.S('shoot', 'M1 0C4 -8 9 -15 13 -19', 2.2); return m.s; },
+  jungK: () => { const m = mk(); m.S('stem', 'M0 0C-1 -7 -1 -13 0 -19', 2.8); m.L('leaf2', 0, -10, -145, 9, 5); m.L('leaf', 0, -12, -35, 9, 5); m.L('shoot', 0, -19, -115, 8.5, 4.6); m.L('leaf3', 0, -19, -65, 8.5, 4.6); return m.s; },
+});
 // Draufsicht-Formen
 const TOPV = {
   T: (o) => { const m = mk(); for (let i = 0; i < 7; i++) { const a = i * 51 + 10, L = 24 - (i % 3) * 3, e = pol(a, L); m.S('stem', 'M0 0L' + P(e[0], e[1]), 1.2); [0.36, 0.64, 0.9].forEach((f, q) => { const p = pol(a, L * f); m.L(q % 2 ? 'leaf2' : 'leaf', p[0], p[1], a - 60, 6.5, 2.8); m.L('leaf', p[0], p[1], a + 60, 6.5, 2.8); }); m.L('leaf2', e[0], e[1], a, 7, 3); }
@@ -5832,7 +5859,12 @@ const TOPV = {
   P: (o) => { const m = mk(); for (let q = 0; q < 7; q++) { const a = q * 51 + 5, e = pol(a, 12); m.L(q % 2 ? 'leaf' : 'leaf2', 0, 0, a, 14, 5.5); m.L('leaf2', e[0], e[1], a + 50, 6, 3); m.L('leaf', e[0], e[1], a - 50, 6, 3); } if (o.fl) [[-4, -5], [6, 2], [-2, 7]].forEach(([x, y]) => m.F('flowerW', petals(x, y, 2.6, 5))); return m.s; },
   Q: (o) => { const m = mk(); for (let q = 0; q < 6; q++) { const a = q * 60 + 15, e = pol(a, 18); m.S('stem', 'M0 0L' + P(e[0], e[1]), 1.6); m.L(q % 2 ? 'leaf' : 'leaf2', e[0], e[1], a, 14, 11); } if (o.fl) [[-8, 10], [12, -8]].forEach(([x, y]) => m.F('flower', petals(x, y, 4, 5))); if (o.fr) [[-14, -4], [10, 14]].forEach(([x, y]) => m.F(o.fr === 'o' ? 'fruitO' : 'fruitG2', circ(x, y, 6.5))); return m.s; },
   R: (o) => { const m = mk(); for (let q = 0; q < 5; q++) { const a = q * 72 + 10, e = pol(a, 8); m.L('leaf2', e[0], e[1], a - 40, 6, 4); m.L('leaf', e[0], e[1], a, 6.5, 4.2); m.L('leaf2', e[0], e[1], a + 40, 6, 4); } if (o.fl) [[-6, 3], [5, -5]].forEach(([x, y]) => m.F('flowerW', petals(x, y, 2.6, 5))); if (o.fr) [[-8, 6], [7, -3], [2, 9]].forEach(([x, y]) => m.F(o.fr === 'r' ? 'berry' : 'berryG', circ(x, y, 2.4))); if (o.pk) [[-8, 6], [7, -3]].forEach(([x, y]) => m.F('bite', circ(x + 1, y - 1, 1.3))); return m.s; },
-  L: () => { const m = mk(); [[12, 18, 'leek'], [192, 16, 'leek2'], [-14, 14, 'leek2'], [168, 15, 'leek']].forEach(([a, l, r]) => { const e = pol(a, l); m.S(r, 'M0 0L' + P(e[0], e[1]), 3); }); m.F('leekW', circ(0, 0, 2.6)); return m.s; }
+  L: () => { const m = mk(); [[12, 18, 'leek'], [192, 16, 'leek2'], [-14, 14, 'leek2'], [168, 15, 'leek']].forEach(([a, l, r]) => { const e = pol(a, l); m.S(r, 'M0 0L' + P(e[0], e[1]), 3); }); m.F('leekW', circ(0, 0, 2.6)); return m.s; },
+  keimD: () => { const m = mk(); m.L('shoot', 0, 0, -180, 7.5, 4); m.L('leaf3', 0, 0, 0, 7.5, 4); return m.s; },
+  jungD: () => { const m = mk(); m.L('leaf3', 0, 0, -180, 7, 3.6); m.L('leaf3', 0, 0, 0, 7, 3.6); m.L('leaf', 0, 0, -90, 9.5, 5); m.L('leaf2', 0, 0, 90, 9.5, 5); return m.s; },
+  keimM: () => { const m = mk(); m.S('shoot', 'M-5 0L5 0', 2.4); return m.s; },
+  jungM: () => { const m = mk(); [0, 120, 240].forEach((a, i) => { const e = pol(a, 10); m.S(i ? 'leaf' : 'shoot', 'M0 0L' + P(e[0], e[1]), 2.2); }); return m.s; },
+  jungK: () => { const m = mk(); [0, 90, 180, 270].forEach((a, i) => m.L(i % 2 ? 'leaf' : 'leaf2', 0, 0, a, 9.5, 5.2)); m.F('shoot', circ(0, 0, 2.4)); return m.s; },
 };
 Object.assign(TOPV, TOP3, TOP4);
 TOPV.E = TOPV.S; TOPV.F = TOPV.S; TOPV.B2p = () => TOPV.B2({ pods: true });
@@ -6432,13 +6464,13 @@ const edgeTick = () => {
 // ---------- Tiere: Bienen an Blüten, Igel im Laubhaufen (weitere Tiere in 66-getier.js) ----------
 const TIERC = STYLE.g('tiere'); // Farben der Kleintiere im Stil-Paket (00b-stil-tiere.js)
 const critG = new THREE.Group(); scene.add(critG);
-const spriteTex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')); const t = new THREE.CanvasTexture(c); return t; };
-const beeT = spriteTex(64, 64, (g) => { g.fillStyle = TIERC.bieneFluegel; g.beginPath(); g.ellipse(24, 20, 11, 7, -0.5, 0, 7); g.ellipse(40, 20, 11, 7, 0.5, 0, 7); g.fill(); g.fillStyle = TIERC.bieneLeib; g.beginPath(); g.ellipse(32, 36, 15, 11, 0, 0, 7); g.fill(); g.fillStyle = TIERC.bieneStreifen; [26, 34].forEach((x) => g.fillRect(x, 26, 4, 20)); g.beginPath(); g.arc(47, 34, 5, 0, 7); g.fill(); });
-const hogT = KPAR ? kTex(128, 80, (g) => kIgel(g, TIERC)) : spriteTex(128, 80, (g) => { g.fillStyle = TIERC.igelFell; g.beginPath(); g.ellipse(58, 50, 44, 26, 0, Math.PI, 0); g.lineTo(102, 56); g.lineTo(14, 56); g.fill(); g.strokeStyle = TIERC.igelStachel; g.lineWidth = 3; for (let q = 0; q < 22; q++) { const a = Math.PI + q / 21 * Math.PI, x = 58 + Math.cos(a) * 40, y = 50 + Math.sin(a) * 23; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * 9, y + Math.sin(a) * 9); g.stroke(); } g.fillStyle = TIERC.igelSchnauze; g.beginPath(); g.moveTo(96, 40); g.quadraticCurveTo(122, 48, 118, 56); g.lineTo(92, 58); g.fill(); g.fillStyle = TIERC.igelAuge; g.beginPath(); g.arc(119, 54, 3, 0, 7); g.arc(104, 46, 2.2, 0, 7); g.fill(); g.fillStyle = TIERC.igelStachel; [30, 50, 74, 90].forEach((x) => g.fillRect(x, 54, 6, 8)); });
-const BEES = []; for (let q = 0; q < 8; q++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: beeT, transparent: true, depthWrite: false })); s.scale.set(0.075, 0.075, 1); s.visible = false; critG.add(s); STYLE.brett(s); BEES.push(s); }
-const ladyT = spriteTex(48, 48, (g) => { g.fillStyle = TIERC.kaeferKopf; g.beginPath(); g.arc(24, 12, 6, 0, 7); g.fill(); g.fillStyle = TIERC.kaeferRot; g.beginPath(); g.arc(24, 27, 14, 0, 7); g.fill(); g.strokeStyle = TIERC.kaeferKopf; g.lineWidth = 2; g.beginPath(); g.moveTo(24, 13); g.lineTo(24, 41); g.stroke(); g.fillStyle = TIERC.kaeferPunkt; [[17, 22], [31, 22], [16, 33], [32, 33], [24, 18]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 3, 0, 7); g.fill(); }); });
-const LADY = []; for (let q = 0; q < 10; q++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: ladyT, transparent: true, depthWrite: false })); s.scale.set(0.06, 0.06, 1); s.visible = false; critG.add(s); STYLE.brett(s); LADY.push(s); }
-const hog = new THREE.Sprite(new THREE.SpriteMaterial({ map: hogT, transparent: true, depthWrite: false })); hog.scale.set(0.34, 0.21, 1); hog.center.set(0.5, 0.1); hog.visible = false; critG.add(hog); STYLE.brett(hog, { art: 'sprite', schatten: true });
+const spriteTex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')); const t = new THREE.CanvasTexture(c); t.minFilter = THREE.LinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; return t; };
+const beeT = spriteTex(128, 128, (g) => { g.scale(2, 2); g.fillStyle = TIERC.bieneFluegel; g.beginPath(); g.ellipse(24, 20, 12, 7.5, -0.5, 0, 7); g.ellipse(40, 20, 12, 7.5, 0.5, 0, 7); g.fill(); g.fillStyle = TIERC.bieneLeib; g.beginPath(); g.ellipse(32, 36, 15.5, 11.5, 0, 0, 7); g.fill(); g.fillStyle = TIERC.bieneStreifen; [24, 33].forEach((x) => { g.beginPath(); g.roundRect ? g.roundRect(x, 25, 4.5, 22, 2) : g.rect(x, 25, 4.5, 22); g.fill(); }); g.beginPath(); g.arc(47, 34, 5.5, 0, 7); g.fill(); g.fillStyle = '#fffaf0'; g.beginPath(); g.arc(48.5, 32.5, 1.6, 0, 7); g.fill(); });
+const hogT = KPAR ? kTex(128, 80, (g) => kIgel(g, TIERC)) : spriteTex(256, 160, (g) => { g.scale(2, 2); g.fillStyle = TIERC.igelFell; g.beginPath(); g.ellipse(58, 50, 44, 26, 0, Math.PI, 0); g.lineTo(102, 56); g.lineTo(14, 56); g.fill(); g.strokeStyle = TIERC.igelStachel; g.lineWidth = 3; for (let q = 0; q < 22; q++) { const a = Math.PI + q / 21 * Math.PI, x = 58 + Math.cos(a) * 40, y = 50 + Math.sin(a) * 23; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * 9, y + Math.sin(a) * 9); g.stroke(); } g.fillStyle = TIERC.igelSchnauze; g.beginPath(); g.moveTo(96, 40); g.quadraticCurveTo(122, 48, 118, 56); g.lineTo(92, 58); g.fill(); g.fillStyle = TIERC.igelAuge; g.beginPath(); g.arc(119, 54, 3, 0, 7); g.arc(104, 46, 2.2, 0, 7); g.fill(); g.fillStyle = TIERC.igelStachel; [30, 50, 74, 90].forEach((x) => g.fillRect(x, 54, 6, 8)); });
+const BEES = []; for (let q = 0; q < 8; q++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: beeT, transparent: true, depthWrite: false })); s.scale.set(0.085, 0.085, 1); s.visible = false; critG.add(s); STYLE.brett(s); BEES.push(s); }
+const ladyT = spriteTex(96, 96, (g) => { g.scale(2, 2); g.fillStyle = TIERC.kaeferKopf; g.beginPath(); g.arc(24, 12, 6.2, 0, 7); g.fill(); g.fillStyle = TIERC.kaeferRot; g.beginPath(); g.arc(24, 27, 14.5, 0, 7); g.fill(); g.strokeStyle = TIERC.kaeferKopf; g.lineWidth = 2.2; g.beginPath(); g.moveTo(24, 13); g.lineTo(24, 41); g.stroke(); g.fillStyle = TIERC.kaeferPunkt; [[17, 22], [31, 22], [16, 33], [32, 33], [24, 18]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 3, 0, 7); g.fill(); }); g.fillStyle = '#fffaf0'; g.beginPath(); g.arc(21.5, 10, 1.3, 0, 7); g.arc(26.5, 10, 1.3, 0, 7); g.fill(); });
+const LADY = []; for (let q = 0; q < 10; q++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: ladyT, transparent: true, depthWrite: false })); s.scale.set(0.068, 0.068, 1); s.visible = false; critG.add(s); STYLE.brett(s); LADY.push(s); }
+const hog = new THREE.Sprite(new THREE.SpriteMaterial({ map: hogT, transparent: true, depthWrite: false })); hog.scale.set(0.36, 0.22, 1); hog.center.set(0.5, 0.1); hog.visible = false; critG.add(hog); STYLE.brett(hog, { art: 'sprite', schatten: true });
 // Laubhaufen
 const pile = new THREE.Group(); propsG.add(pile);
 [[0, 0, 0.32, TIERC.laubhaufen[0]], [0.18, 0.05, 0.2, TIERC.laubhaufen[1]], [-0.15, -0.08, 0.22, TIERC.laubhaufen[2]], [0.05, -0.16, 0.18, TIERC.laubhaufen[3]]].forEach(([x, z, r, col]) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 9, 6, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshPhongMaterial({ color: col, flatShading: true, shininess: 0 })); m.scale.y = 0.7; m.position.set(x, 0, z); pile.add(m); });
@@ -11271,7 +11303,54 @@ const scareMs = { pole: new THREE.MeshLambertMaterial({ color: MOEBC.pfahl }), h
 const scareRingM = new THREE.MeshBasicMaterial({ color: MOEBC.scheuchRing, transparent: true, opacity: 0.75, depthWrite: false, side: THREE.DoubleSide });
 const scareFillM = new THREE.MeshBasicMaterial({ color: MOEBC.scheuchFlaeche, transparent: true, opacity: 0.16, depthWrite: false });
 let scareMesh = null, scareKey = '';
+const SCHEUCHE_NATIV = !!(STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].scheucheNativ);
+const hexCss = (v) => (typeof v === 'number' ? '#' + v.toString(16).padStart(6, '0') : v);
+const drawScare2D = (g, coatCol, hatCol) => {
+  const cC = hexCss(coatCol), hC = hexCss(hatCol);
+  const dk = (hex, a = 0.2) => { const n = parseInt(hex.replace('#', ''), 16), f = (v) => Math.max(0, Math.min(255, Math.round(v * (1 - a)))); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; };
+  const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+  const cx = 100;
+  // Holzpfahl + Querlatte
+  g.fillStyle = '#7a4a2a'; rr(g, cx - 5, 62, 10, 174, 4); g.fill();
+  g.fillStyle = '#5b351d'; rr(g, cx - 64, 104, 128, 10, 4); g.fill();
+  // Strohbüschel an Ärmeln & Saum
+  g.fillStyle = '#e8ad2e';
+  [[-64, 109, -1], [64, 109, 1]].forEach(([bx, by, s]) => { for (let i = -2; i <= 2; i++) { g.beginPath(); g.moveTo(bx, by + i * 3.5); g.lineTo(bx + s * (16 + Math.abs(i) * 2), by + i * 6); g.lineTo(bx, by + i * 3.5 + 4); g.closePath(); g.fill(); } });
+  for (let i = -4; i <= 4; i++) { g.beginPath(); g.moveTo(cx + i * 6, 176); g.lineTo(cx + i * 7.5, 198 + (i % 2) * 5); g.lineTo(cx + i * 6 + 4, 176); g.closePath(); g.fill(); }
+  // Mantel + Ärmel (flache Siebdruckfläche mit Flicken!)
+  g.fillStyle = cC;
+  g.beginPath(); g.moveTo(cx - 28, 98); g.lineTo(cx + 28, 98); g.lineTo(cx + 38, 180); g.quadraticCurveTo(cx, 188, cx - 38, 180); g.closePath(); g.fill();
+  rr(g, cx - 62, 98, 124, 24, 9); g.fill();
+  // Flicken + Knopfnaht
+  g.fillStyle = '#ecd49a'; g.save(); g.translate(cx + 12, 148); g.rotate(0.14); rr(g, -10, -10, 20, 20, 3); g.fill();
+  g.strokeStyle = '#5b351d'; g.lineWidth = 1.6; g.setLineDash([3, 3]); g.stroke(); g.restore();
+  g.fillStyle = dk(cC, 0.25); [118, 138, 158].forEach((y) => { g.beginPath(); g.arc(cx - 2, y, 3.2, 0, Math.PI * 2); g.fill(); });
+  // Roter Schal
+  g.fillStyle = '#d93829'; rr(g, cx - 24, 88, 48, 15, 7); g.fill();
+  g.fillStyle = '#b0291e'; rr(g, cx + 6, 98, 13, 28, 4); g.fill();
+  // Jute-Kopf + Knopfaugen + genähtes Lächeln
+  g.fillStyle = '#e5cf9f'; g.beginPath(); g.ellipse(cx, 66, 25, 27, 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#d98d96'; g.globalAlpha = 0.45; g.beginPath(); g.ellipse(cx - 12, 74, 5.5, 3.5, 0, 0, Math.PI * 2); g.ellipse(cx + 12, 74, 5.5, 3.5, 0, 0, Math.PI * 2); g.fill(); g.globalAlpha = 1;
+  g.fillStyle = '#1c1716'; g.beginPath(); g.arc(cx - 9, 64, 3.6, 0, Math.PI * 2); g.arc(cx + 9, 64, 3.6, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = '#1c1716'; g.lineWidth = 2.4; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(cx - 9, 76); g.quadraticCurveTo(cx, 83, cx + 9, 76); g.stroke();
+  // Schiefer Stroh-/Filzhut
+  g.save(); g.translate(cx, 45); g.rotate(-0.11);
+  g.fillStyle = dk(hC, 0.14); g.beginPath(); g.ellipse(0, 3, 44, 10, 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = hC; g.beginPath(); g.ellipse(0, 0, 43, 8.5, 0, 0, Math.PI * 2); g.fill();
+  g.beginPath(); g.moveTo(-22, 0); g.lineTo(-16, -32); g.quadraticCurveTo(0, -37, 16, -32); g.lineTo(22, 0); g.closePath(); g.fill();
+  g.fillStyle = '#d93829'; rr(g, -21, -10, 42, 7, 2); g.fill();
+  g.restore();
+};
+let scareTex2D = null, scareKey2D = '';
 const buildScare = () => {
+  if (SCHEUCHE_NATIV) {
+    const geo = new THREE.PlaneGeometry(0.76, 0.90); geo.translate(0, 0.45, 0); // O3: dezente 0,90 m Höhe neben der 0,60 m Figur
+    const mat = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.25, side: THREE.DoubleSide });
+    const m = new THREE.Mesh(geo, mat); m.userData.scare = 1; m.userData.nativ = 1;
+    STYLE.brett(m, { schatten: true });
+    return m;
+  }
   const g = new THREE.Group(), add = (geo, m, x, y, z, rz) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); if (rz) o.rotation.z = rz; g.add(o); return o; };
   add(new THREE.BoxGeometry(0.05, 1.5, 0.05), scareMs.pole, 0, 0.75, 0);
   add(new THREE.BoxGeometry(0.9, 0.05, 0.05), scareMs.pole, 0, 1.12, 0);
@@ -11288,12 +11367,30 @@ const buildScare = () => {
 const scareRing = (x, z, eff) => { const f = new THREE.Mesh(TPG.circ, scareFillM), r = new THREE.Mesh(TPG.ring, scareRingM); [f, r].forEach((m, i) => { m.scale.set(SCARER, SCARER, 1); m.rotation.x = -Math.PI / 2; m.position.set(x, 0.026 + i * 0.002, z); m.renderOrder = 3; m.userData.ring = 1; scareG.add(m); }); scareFillM.opacity = 0.08 + 0.2 * eff; };
 const updScare = () => {
   const s = GARD.scare, menu = objAt && objAt.k === 'scare', d = Math.floor(st.day), key = JSON.stringify(s) + menu + st.roots + (menu ? Math.round(scareEff(s.x, s.z, d) * 20) : '');
-  if (key === scareKey) return; scareKey = key;
-  scareG.children.slice().forEach((m) => { if (m.userData.ring) scareG.remove(m); });
-  if (!s || st.roots) { if (scareMesh) scareMesh.visible = false; return; }
-  if (!scareMesh) { scareMesh = buildScare(); scareG.add(scareMesh); }
-  scareMesh.visible = true; scareMesh.position.set(s.x, 0, s.z); scareMs.coat.color.setHex(SCOAT[s.coat || 0]); scareMs.hat.color.setHex(SHAT[s.hat || 0]);
-  if (menu) scareRing(s.x, s.z, scareEff(s.x, s.z, d) / 0.6);
+  if (key !== scareKey) {
+    scareKey = key;
+    scareG.children.slice().forEach((m) => { if (m.userData.ring) scareG.remove(m); });
+    if (!s || st.roots) { if (scareMesh) scareMesh.visible = false; return; }
+    if (!scareMesh) { scareMesh = buildScare(); scareG.add(scareMesh); }
+    scareMesh.visible = true; scareMesh.position.set(s.x, 0, s.z);
+    if (SCHEUCHE_NATIV && scareMesh.userData.nativ) {
+      const rp = (typeof REG !== 'undefined' && REG && REG.props) || {};
+      const cList = rp.scareCoats || SCOAT, hList = rp.scareHats || SHAT;
+      const cCol = cList[(s.coat || 0) % cList.length], hCol = hList[(s.hat || 0) % hList.length];
+      const sk = cCol + '|' + hCol;
+      if (sk !== scareKey2D) {
+        scareKey2D = sk; if (scareTex2D) scareTex2D.dispose();
+        const cv = document.createElement('canvas'); cv.width = 400; cv.height = 480;
+        const g = cv.getContext('2d'); g.scale(2, 2); drawScare2D(g, cCol, hCol);
+        scareTex2D = new THREE.CanvasTexture(cv); scareTex2D.minFilter = THREE.LinearFilter; scareTex2D.magFilter = THREE.LinearFilter; scareTex2D.generateMipmaps = false;
+        scareMesh.material.map = scareTex2D; scareMesh.material.needsUpdate = true;
+      }
+    } else { scareMs.coat.color.setHex(SCOAT[s.coat || 0]); scareMs.hat.color.setHex(SHAT[s.hat || 0]); }
+    if (menu) scareRing(s.x, s.z, scareEff(s.x, s.z, d) / 0.6);
+  }
+  if (SCHEUCHE_NATIV && scareMesh && scareMesh.visible && typeof camDir === 'function') {
+    const cd = camDir(st.az, st.el); scareMesh.rotation.set(0, Math.atan2(cd.x, cd.z), 0);
+  }
 };
 // was im Schutzkreis liegt: Beete mit Erdbeeren, Kirschbäume
 const scareCovers = (x, z) => BEDS.filter((b) => b.cells.some((c) => c.plan.some((p) => BIRDL[p.k])) && b.cells.some((c) => Math.hypot(c.x - x, c.z - z) <= SCARER)).map((b) => 'Beet ' + b.id)

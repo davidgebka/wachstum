@@ -13,10 +13,24 @@ const lookOf = (c, d) => {
   else if (!LEGUM[lk.p.k] && stressAt(c, d, 12) < 0.72) { lk.ov = NPALE; lk.key += 'n'; }
   return lk;
 };
+// E19: vereinfachte, aber biologisch stimmige Keim- & Jugendstadien (Monokotyle, Dikotyle, Knolle, Jungpflanze, Staude; offen überschreibbar je Kultur via p.bio / CROP[k].bio, E18)
+const PFL_BIO = { Z: 'monokot', L: 'monokot', c: 'stauden', P: 'knolle', R: 'stauden', t: 'stauden', s: 'stauden', m: 'stauden', T: 'jungpflanze', I: 'jungpflanze', U: 'jungpflanze', Y: 'jungpflanze', b: 'jungpflanze' };
+const BIO_AN = !!(STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].moellardStil);
 const lookOf0 = (c, d) => {
   const p = phaseOf(c, d); if (!p) return null;
   const k = p.k, g = SS(p.a, p.m, d), sc = p.s0 + (p.s1 - p.s0) * g;
   const d0 = d; d = devDay(p, d); // Stadien nach Entwicklung (Wärmesumme), nicht nach Kalender
+  if (BIO_AN && !(typeof PERBL !== 'undefined' && PERBL[k])) {
+    const bio = p.bio || (CROP[k] && CROP[k].bio) || PFL_BIO[k] || 'dikot';
+    if (bio !== 'stauden' && g < 0.14) {
+      const sk = bio === 'monokot' ? 'keimM' : bio === 'knolle' ? 'jungK' : bio === 'jungpflanze' ? 'jungD' : 'keimD';
+      return { key: sk, k: sk, p, sc: Math.max(bio === 'jungpflanze' ? 0.72 : 0.55, sc * (bio === 'jungpflanze' ? 0.9 : 1.4)), wx: Math.max(0.65, sc) };
+    }
+    if (bio !== 'stauden' && bio !== 'jungpflanze' && g < 0.28) {
+      const sk = bio === 'monokot' ? 'jungM' : bio === 'knolle' ? 'jungK' : 'jungD';
+      return { key: sk, k: sk, p, sc: Math.max(0.68, sc * 1.2), wx: Math.max(0.68, sc * 1.2) };
+    }
+  }
   if (k === 'T') {
     const fruit = d < 165 ? 'none' : d < 206 ? 'green' : 'red', mask = [0, 1, 2].map((q) => shootState(c, d0, q, p.sh));
     return { key: 'T' + fruit + mask.join(''), k, p, sc, wx: 1 + (sc - 1) * 0.5, o: { fruit, mask, big: false }, mask };
@@ -135,7 +149,14 @@ const SHAPES = {
   T: (o) => B.T(o), b: () => B.b(), M: () => B.M(), B: () => B.B(), B2: () => B.B2({}), B2p: () => B.B2({ pods: true }), K: () => B.K(), C: () => B.C(), Z: () => B.Z(), S: () => B.S(), E: () => B.S(), F: () => B.S(), G: () => B.G(),
   P: (o) => { const s = B.P(); return o.fl ? s : s.filter((q) => q.r !== 'flowerW'); }, Q: (o) => SH2.Q(o), R: (o) => SH2.R(o), L: () => SH2.L()
 };
-Object.assign(SHAPES, SH3);
+Object.assign(SHAPES, SH3, {
+  // E19: Biologische Keim- und Jugendstadien (ohne weiße Kante, kräftige Siebdruck-Silhouetten)
+  keimD: () => { const m = mk(); m.S('stem', 'M0 0C-1 -6 0 -10 0 -13', 1.8); m.L('shoot', 0, -12, -148, 8.5, 4.4); m.L('leaf3', 0, -12, -32, 8.5, 4.4); return m.s; },
+  jungD: () => { const m = mk(); m.S('stem', 'M0 0C-1 -8 0 -13 0 -19', 2); m.L('leaf3', 0, -11, -152, 7.5, 3.8); m.L('leaf3', 0, -11, -28, 7.5, 3.8); m.L('leaf', 0, -18, -126, 11, 5.8); m.L('leaf2', 0, -18, -54, 11, 5.8); return m.s; },
+  keimM: () => { const m = mk(); m.S('shoot', 'M0 0C-2 -7 -4 -14 -7 -19', 2.2); m.S('leaf3', 'M1 0C2 -5 4 -10 6 -13', 1.8); return m.s; },
+  jungM: () => { const m = mk(); m.S('leaf', 'M0 0C-3 -9 -8 -17 -13 -22', 2.4); m.S('leaf2', 'M0 0C-1 -10 -1 -19 -2 -26', 2.3); m.S('shoot', 'M1 0C4 -8 9 -15 13 -19', 2.2); return m.s; },
+  jungK: () => { const m = mk(); m.S('stem', 'M0 0C-1 -7 -1 -13 0 -19', 2.8); m.L('leaf2', 0, -10, -145, 9, 5); m.L('leaf', 0, -12, -35, 9, 5); m.L('shoot', 0, -19, -115, 8.5, 4.6); m.L('leaf3', 0, -19, -65, 8.5, 4.6); return m.s; },
+});
 // Draufsicht-Formen
 const TOPV = {
   T: (o) => { const m = mk(); for (let i = 0; i < 7; i++) { const a = i * 51 + 10, L = 24 - (i % 3) * 3, e = pol(a, L); m.S('stem', 'M0 0L' + P(e[0], e[1]), 1.2); [0.36, 0.64, 0.9].forEach((f, q) => { const p = pol(a, L * f); m.L(q % 2 ? 'leaf2' : 'leaf', p[0], p[1], a - 60, 6.5, 2.8); m.L('leaf', p[0], p[1], a + 60, 6.5, 2.8); }); m.L('leaf2', e[0], e[1], a, 7, 3); }
@@ -153,7 +174,12 @@ const TOPV = {
   P: (o) => { const m = mk(); for (let q = 0; q < 7; q++) { const a = q * 51 + 5, e = pol(a, 12); m.L(q % 2 ? 'leaf' : 'leaf2', 0, 0, a, 14, 5.5); m.L('leaf2', e[0], e[1], a + 50, 6, 3); m.L('leaf', e[0], e[1], a - 50, 6, 3); } if (o.fl) [[-4, -5], [6, 2], [-2, 7]].forEach(([x, y]) => m.F('flowerW', petals(x, y, 2.6, 5))); return m.s; },
   Q: (o) => { const m = mk(); for (let q = 0; q < 6; q++) { const a = q * 60 + 15, e = pol(a, 18); m.S('stem', 'M0 0L' + P(e[0], e[1]), 1.6); m.L(q % 2 ? 'leaf' : 'leaf2', e[0], e[1], a, 14, 11); } if (o.fl) [[-8, 10], [12, -8]].forEach(([x, y]) => m.F('flower', petals(x, y, 4, 5))); if (o.fr) [[-14, -4], [10, 14]].forEach(([x, y]) => m.F(o.fr === 'o' ? 'fruitO' : 'fruitG2', circ(x, y, 6.5))); return m.s; },
   R: (o) => { const m = mk(); for (let q = 0; q < 5; q++) { const a = q * 72 + 10, e = pol(a, 8); m.L('leaf2', e[0], e[1], a - 40, 6, 4); m.L('leaf', e[0], e[1], a, 6.5, 4.2); m.L('leaf2', e[0], e[1], a + 40, 6, 4); } if (o.fl) [[-6, 3], [5, -5]].forEach(([x, y]) => m.F('flowerW', petals(x, y, 2.6, 5))); if (o.fr) [[-8, 6], [7, -3], [2, 9]].forEach(([x, y]) => m.F(o.fr === 'r' ? 'berry' : 'berryG', circ(x, y, 2.4))); if (o.pk) [[-8, 6], [7, -3]].forEach(([x, y]) => m.F('bite', circ(x + 1, y - 1, 1.3))); return m.s; },
-  L: () => { const m = mk(); [[12, 18, 'leek'], [192, 16, 'leek2'], [-14, 14, 'leek2'], [168, 15, 'leek']].forEach(([a, l, r]) => { const e = pol(a, l); m.S(r, 'M0 0L' + P(e[0], e[1]), 3); }); m.F('leekW', circ(0, 0, 2.6)); return m.s; }
+  L: () => { const m = mk(); [[12, 18, 'leek'], [192, 16, 'leek2'], [-14, 14, 'leek2'], [168, 15, 'leek']].forEach(([a, l, r]) => { const e = pol(a, l); m.S(r, 'M0 0L' + P(e[0], e[1]), 3); }); m.F('leekW', circ(0, 0, 2.6)); return m.s; },
+  keimD: () => { const m = mk(); m.L('shoot', 0, 0, -180, 7.5, 4); m.L('leaf3', 0, 0, 0, 7.5, 4); return m.s; },
+  jungD: () => { const m = mk(); m.L('leaf3', 0, 0, -180, 7, 3.6); m.L('leaf3', 0, 0, 0, 7, 3.6); m.L('leaf', 0, 0, -90, 9.5, 5); m.L('leaf2', 0, 0, 90, 9.5, 5); return m.s; },
+  keimM: () => { const m = mk(); m.S('shoot', 'M-5 0L5 0', 2.4); return m.s; },
+  jungM: () => { const m = mk(); [0, 120, 240].forEach((a, i) => { const e = pol(a, 10); m.S(i ? 'leaf' : 'shoot', 'M0 0L' + P(e[0], e[1]), 2.2); }); return m.s; },
+  jungK: () => { const m = mk(); [0, 90, 180, 270].forEach((a, i) => m.L(i % 2 ? 'leaf' : 'leaf2', 0, 0, a, 9.5, 5.2)); m.F('shoot', circ(0, 0, 2.4)); return m.s; },
 };
 Object.assign(TOPV, TOP3, TOP4);
 TOPV.E = TOPV.S; TOPV.F = TOPV.S; TOPV.B2p = () => TOPV.B2({ pods: true });

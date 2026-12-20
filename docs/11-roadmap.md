@@ -139,8 +139,8 @@ Durch die Entscheidung vom 20.12. (**E14**) ist die Grenze klar und nicht mehr g
 2. **3D-Welt aufräumen (O1/O2 + F4 + F8):** Bäume & Hecken zurück auf klares Low-Poly-3D, Schuppen/Kompost/Regentonne von verrauschten Texturen befreien, leuchtendes Fenster einbauen, Wiese auf ruhige Büschel-Gruppen reduzieren.
 3. **W1/W2 Stimmung, Wetter & Hintergrund:** Abend-/Nacht-Indigo + Glühwürmchen + 2D-Ambient-Tönung, wetterabhängige Schatten, Winter-/Regen-Stimmung, schlichter Himmelverlauf & Hügelsilhouetten für Süddeutschland.
 4. **P1 Native Figuren-Puppe & Garderobe (Schwerpunkt):** Erst Design-/Teileblätter auf dem Niveau von `garderobe-extern.jpg` & `gaertnerin-extern-gesichter.jpg` abstimmen (inkl. Bärten, Frisuren, Kleidung, 5 Ansichten), dann nativ bauen und Editor (**F3/F6**) verdrahten.
-5. **F1 + F7 + F9:** Folgen/Zuschauen aufräumen und Trefferprobe für die neue Hybrid-Szene aktualisieren.
-6. **P2 + P3:** Native 2D-Pflanzen/Blumen (Möllard-Silhouetten), dann native 2D-Tiere/Kleintiere und flache, kleinere Vogelscheuche (**O3**).
+5. **P2 + P3 + O3 + E19:** Native 2D-Pflanzen/Blumen (Möllard-Silhouetten + biologische Entwicklungsstadien **E19**), native 2D-Tiere/Kleintiere und flache, kleinere Vogelscheuche (**O3**).
+6. **F1 + F7 + F9:** Folgen/Zuschauen aufräumen und Trefferprobe für die neue Hybrid-Szene aktualisieren.
 7. **U1–U4 (späterer Block):** Oberfläche auf die finale Palette ziehen (U3 mit Mockup-Wahl).
 8. **V2 README** & Veröffentlichung als **0.19**.
 
@@ -418,6 +418,7 @@ Schrittweise Einführung, die Funktionen nach und nach erklärt **und freischalt
 | **E16** | Palette & Schnittkante (20.12.) | **Rollenpalette bleibt flexibel** (keine hartcodierte Größe oder Farbe); Zielrahmen **ca. 8–12 Druckfarben + 1 kühle Überdruck-Schattenfarbe** (leicht anpassbar über `00l-paletten-labor.js`). **`Papierkante` komplett aus** — reine Trennung über Flächenkontrast und Schatten. |
 | **E17** | Reihenfolge UI (20.12.) | **Erst die 3D/2D-Gartenwelt fertigstellen**; die Oberfläche (**U1–U4**) folgt danach und erbt die feststehende Palette. |
 | **E18** | Regionale Erweiterbarkeit (20.12.) | **Nichts hartcodieren:** Dinge/Werkzeuge, Architektur (Hütten, Dächer, Mauern, Zäune, Beete, Möbel), Paletten (Größe und Farben), Figuren-Anpassung (Frisuren, Bärte, Hüte, Kleidung, Muster, Schuhe, Extras), Tiere/Besucher, Pflanzen und Kulissen bleiben **offene, datengetriebene Kataloge je Region**. Süddeutschland ist nur das erste Paket. |
+| **E19** | Biologische Pflanzenentwicklung (20.12.) | **Pflanzen wachsen nach vereinfachter, aber wissenschaftlich/biologisch stimmiger Logik:** Keimung → Keimblätter (monokotyl/dikotyl passend zur Familie) → junge Laubblätter/Rosette → vegetatives Wachstum → Blüte/Bestäubung → Fruchtansatz/Reife → ggf. Seneszenz/Samenreife oder Winterruhe — gekoppelt an Wärmesumme (`devDay`) und Stresszustände, statt nur ein fertiges Bild klein zu skalieren. |
 
 ---
 

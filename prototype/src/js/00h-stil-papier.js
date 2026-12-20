@@ -15,6 +15,8 @@ STYLE.stile.papier = {
   hillsAn: true, // W2 / E18: ferne Hügelsilhouetten aus dem aktiven Regionen-Paket (scene.hills)
   abendHimmel: true, // W1: Papier-Mond, dezente Sterne, Fenster-Leuchtschein und Glühwürmchen
   regenSchleier: true, // W1: leichter Regen-/Dunstschleier im Hintergrund bei Niederschlag
+  moellardStil: true, // P2 (20.12.): kräftigere Früchte/Blüten & Blattfalten im Siebdruck-Stil ohne weiße Kante
+  scheucheNativ: true, // O3 (20.12.): kleinere flache native 2D-Vogelscheuche (0,88 m) statt 1,5 m 3D-Block
   // Pakete der Region geben Boden und Szene vor und gewinnen sonst vor dem Stil; „paket“ setzt sich ausnahmsweise über sie (regF in 15-region.js).
   // Erde: dunkle Kohle für hohen Kontrast; Rasen je Jahreszeit
   paket: {
