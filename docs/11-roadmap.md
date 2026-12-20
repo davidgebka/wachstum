@@ -31,7 +31,7 @@ Grundsatz: **erst Fixes, dann Tutorial, dann Stil, dann Regionen.** Die Regionen
 | **2** | D1 Modi und Komplexität, D4 Tutorial, dazu das Freischalten im Profil (aus R8) | Das Tutorial ist kleiner als der Stil und braucht eine klare Modi-Struktur. Alle Spielenden beginnen in Süddeutschland. **Umgesetzt**: drei Stufen im Profil, Tutorial mit acht Schritten (Stand in `docs/auftraege/README.md`). |
 | **2b** | **D2 Interface-Review** (eingeschoben am 18.12.): Bestandsaufnahme, Doppelungen, Antippen, eine Stelle pro Handgriff, gleiche Wörter | Das Redesign soll auf einer aufgeräumten Bedienung aufbauen, nicht umgekehrt. **Umgesetzt** (A1–A6, B1–B7, C1–C8; Stand in `docs/12-interface-review.md`). Mit 0.16 vom Hauptbranch zusammengeführt als **Version 0.17** (19.12.). |
 | **3** | C1 Look-Studie mit Mockups aller drei Richtungen und Entscheidung, C2 Stil-Schicht, C3 neuer Look für Süddeutschland | Danach entstehen alle regionalen Teile gleich im neuen Look. |
-| **3b** | **Fehler und Aufräumen nach dem Stilwechsel** (eingeschoben am 20.12.): Folgen-Knopf, helle Ränder, Figur-Anpassung im Papier-Stil, Hecke, Schatten, Version 0.18 und README, Oberfläche an den neuen Stil angleichen | Beginnt, sobald der laufende Auftrag aus Etappe 3 fertig ist. Der Papier-Stil ist seit C3-6 der Standard, also müssen seine Fehler vor der Weltkarte weg. Die Weltkarte baut auf dem fertigen Look auf. Details unten im Abschnitt „Etappe 3b“. |
+| **3b** | **Fehler und Aufräumen nach dem Stilwechsel** (eingeschoben am 20.12.): Folgen-Knopf, helle Ränder, Figur-Editor im Papier-Stil, Hecke, Schatten, flach oder Körper je Objekt, Wetter-Effekte und Hintergrund, zweites Interface-Review, Oberfläche an den neuen Stil angleichen, README | Beginnt, sobald der laufende Auftrag aus Etappe 3 fertig ist. Der Papier-Stil ist seit C3-6 der Standard, also müssen seine Fehler vor der Weltkarte weg. Die Weltkarte baut auf dem fertigen Look auf. Details unten im Abschnitt „Etappe 3b“. |
 | **4** | D3 Weltkarte und „Meine Gärten“, R8 (Kleidung, Ziele, Naturbuch), A3 Deko-Katalog | Die Weltkarte braucht den neuen Look und ist das Tor zur ersten neuen Region. |
 | **5** | **Ligurien** als volles Paket → Veröffentlichung | Ligurien ist der Basis am ähnlichsten. |
 | **6** | **Japan (Tōhoku)** als volles Paket → Veröffentlichung | |
@@ -79,6 +79,13 @@ Im Papier-Stil ist heute ein Teil der Objekte flach (Karten oder Tafeln, die zur
   - Die Simulation bleibt unberührt: Kapazitäten (Regentonne in Litern), Schutzkreise (Vogelscheuche 3 m) und Flächen hängen nicht an der gezeichneten Größe. Ausnahme ist die Leiter: Die Arbeitshöhe am Baum muss weiter stimmen (Stamm und Krone sind echt groß), also die Leiter zur Figur passend, aber hoch genug für die Krone, oder die Figur steigt höher, als die Leiter es echt erlaubte. Das entscheidet der Auftrag mit Bild.
 - **O3 Größen prüfen**: alle Objekte nach der Maßstabsregel gegen die Gärtnerin (0,7 m) und die Beete messen, als Tabelle mit heutiger Größe, Maßstab und Zielgröße. **Vogelscheuche**: heute 1,64 m hoch (Pfahl 1,5 m, Hut bis 1,64 m) mit 0,9 m Armspanne, also mehr als doppelt so groß wie die Figur. **Entschieden (20.12.)**: Die Vogelscheuche wird **flach** und deutlich kleiner, etwa so groß wie die Figur oder etwas größer (Vorschlag 0,8 bis 0,9 m). Der Schutzkreis von 3 m im Modell bleibt.
 
+### 3b-1c Wetter und Hintergrund (aus C3 übernommen am 20.12.)
+
+Die Schritte 7 und 8 aus C3 waren noch offen und gehören jetzt zu 3b.
+
+- **W1 Wetter-Effekte im Papier-Stil**: Heute ist Regen ein Feld aus Linien (`rainL`) und Schnee ein Feld aus Punkten (`snowP`, beide in `63-wetter.js`), Farben aus dem Stil, Formen wie in klassisch. Neu: Regen als kurze Papierstriche oder Tropfen in wenigen Schichten, Schnee als Papierflocken und liegende Schneedecke als Fläche, dazu Wolken, die als flache Formen über den Garten ziehen und Schatten werfen, Nebel als Schichten (Dunst zwischen Garten und Hintergrund), Wind sichtbar an Gras und Kronen. Zusammen mit F5: Die Deckkraft der Schlagschatten folgt demselben Wetterwert (Sonne, bewölkt, bedeckt, Regen, Nacht). Bildrate auf dem Handy prüfen (C3-6-Messung).
+- **W2 Hintergrund je Region**: Heute sind Hügel und Dunst nur ein Farbverlauf hinter dem Garten, in Süddeutschland aus (`hill`, `haze`, `10-regionen-umbau.md`, R7 offen). Neu: gezeichnete Kulisse in Papierschichten, mehrere Ebenen hintereinander mit Dunst dazwischen (wie Richtung C im Stilblatt). Süddeutschland: Hügel mit Streuobstwiesen und Waldrand. Ligurien: Terrassen mit Oliven und Zitronen bis zum Meer (E2). Japan, Tōhoku: bewaldete Berge mit Bambushang und Reisfeldern. Die Kulisse steht im Regionspaket (was), gezeichnet wird sie vom Stil (wie). Sie folgt Jahreszeit und Tageszeit (Laub, Schnee, Abendlicht). Gebaut wird zuerst Süddeutschland; Ligurien und Japan kommen mit ihren Etappen (5, 6), nutzen aber dieselbe Technik.
+
 ### 3b-2 Version und Doku
 
 | | Punkt | Befund | Richtung |
@@ -102,8 +109,9 @@ Im Papier-Stil ist heute ein Teil der Objekte flach (Karten oder Tafeln, die zur
    Gleichzeitig O1: Entscheidungsliste flach oder Körper, mit O3-Größenprüfung (David entscheidet die Liste).
 3. F2 helle Ränder und F4 Hecke (beide in den Kartentafeln, zusammen anfassen).
 4. O2 Objekte nach der Liste umbauen, zuerst die Vogelscheuche (flach und kleiner), dann F5 abstrakte Schlagschatten (mittel, eigener Auftrag mit Bildvergleich). Die Schatten kommen nach O2, damit sie zu den endgültigen Formen passen.
-5. U2–U4 Oberfläche an den neuen Stil angleichen (mittel bis groß; U3 braucht Davids Wahl).
-6. V1 und V2 zum Schluss, dann Veröffentlichung als **0.18**.
+5. W1 Wetter-Effekte (zusammen mit dem Wetterwert für F5) und W2 Hintergrund für Süddeutschland (mittel bis groß, je ein Auftrag mit Bildvergleich und Messung auf dem Handy).
+6. U2–U4 Oberfläche an den neuen Stil angleichen (mittel bis groß; U3 braucht Davids Wahl).
+7. V2 README zum Schluss, dann Veröffentlichung als **0.19** (V1 ist mit 0.18 schon erledigt).
 
 Abnahme wie in Etappe 3: Build ohne Abweichung, Vergleichsstand unverändert (rein optisch), Bildvergleich klassisch 0 Pixel, Papier-Referenzen bewusst neu aufgenommen, volle Testreihe grün.
 
@@ -318,6 +326,8 @@ Schritt für Schritt nach dem Stilblatt, in dieser Reihenfolge:
 6. Tiere und Figur;
 7. Wetter-Effekte;
 8. Hintergrund mit echten Hügeln, Meer und Bambushang (bisher nur Farbverlauf, siehe R7 offen).
+
+**Stand 20.12.**: Schritte 1 bis 6 sind umgesetzt (C3-1 bis C3-8, Version 0.18). Schritt 7 (Wetter) und 8 (Hintergrund) sind nach Etappe 3b gewandert (W1, W2).
 
 Jeder Schritt bringt Vorher-Nachher-Bilder.
 
