@@ -31,8 +31,20 @@ const clearG = (g) => { while (g.children.length) { const o = g.children.pop(); 
 const PATHR = []; // Wege in Weltkoordinaten (für die Wiese)
 const buildGround = () => {
   clearG(groundG); LAWN.w = GARD.lawn.w; LAWN.d = GARD.lawn.d; LAWN.z = -0.2;
-  const lawn = new THREE.Mesh(new THREE.ExtrudeGeometry(rrect(LAWN.w, LAWN.d, LAWN.r), { depth: 0.14, bevelEnabled: false, curveSegments: 10 }), lawnMats);
-  lawn.rotation.x = -Math.PI / 2; lawn.position.set(LAWN.x, -0.14, LAWN.z); groundG.add(lawn);
+  const schicht = !!(STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].bodenSchichten);
+  const sh = rrect(LAWN.w, LAWN.d, LAWN.r);
+  if (schicht) {
+    const cap = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.06, bevelEnabled: false, curveSegments: 10 }), lawnMats);
+    cap.rotation.x = -Math.PI / 2; cap.position.set(LAWN.x, -0.06, LAWN.z); groundG.add(cap);
+    const mid = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.16, bevelEnabled: false, curveSegments: 10 }), lawnMats[1]);
+    mid.rotation.x = -Math.PI / 2; mid.position.set(LAWN.x, -0.22, LAWN.z); groundG.add(mid);
+    const deepC = STYLE.palette.rolle('K');
+    const bot = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.24, bevelEnabled: false, curveSegments: 10 }), lam(deepC && deepC !== '#ff00ff' ? deepC : 0x1c1716));
+    bot.rotation.x = -Math.PI / 2; bot.position.set(LAWN.x, -0.46, LAWN.z); groundG.add(bot);
+  } else {
+    const lawn = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.14, bevelEnabled: false, curveSegments: 10 }), lawnMats);
+    lawn.rotation.x = -Math.PI / 2; lawn.position.set(LAWN.x, -0.14, LAWN.z); groundG.add(lawn);
+  }
   // eigene Wege stehen in Metern im Datensatz; die alten Standardwege wachsen mit dem Rasen mit
   const own = !!GARD.paths, fx = own ? 1 : LAWN.w / 7.8, fz = own ? 1 : LAWN.d / 5.6;
   PATHR.length = 0;
@@ -43,10 +55,11 @@ const buildGround = () => {
   const spot = (x, z) => { if (!hid(x, z)) return [x, z]; let best = [x, z], bd = 1e9; for (let px = x0 + 0.35; px <= x1 - 0.35; px += 0.1) for (let pz = z0 + 0.35; pz <= z1 - 0.35; pz += 0.1) { const dd = Math.hypot(px - x, pz - z); if (dd < bd && !hid(px, pz)) { bd = dd; best = [px, pz]; } } return best; };
   [['N', LAWN.x + 0.9, z0 + 0.3], ['O', x1 - 0.35, LAWN.z + 0.07], ['S', LAWN.x, z1 - 0.35], ['W', x0 + 0.35, LAWN.z - 1.7 * fz]].forEach(([t, x, z]) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.26), letterT[t]); m.rotation.x = -Math.PI / 2; const [px, pz] = spot(x, z); m.position.set(px, 0.006, pz); groundG.add(m); });
 };
-// Holz
+// Holz (im flachen Siebdruck-Stil ohne verrauschte Maserung)
+const FLACH_TEX = !!(STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].flacheTexturen);
 const woodCv = (() => { const c = document.createElement('canvas'); c.width = 512; c.height = 128; const g = c.getContext('2d'); [SZC.holzBrett1, SZC.holzBrett2, SZC.holzBrett3].forEach((col, q) => { g.fillStyle = col; g.fillRect(0, q * 43, 512, 43); g.fillStyle = SZC.holzFuge; g.fillRect(0, q * 43 + 41, 512, 2); }); g.strokeStyle = SZC.holzMaser; for (let q = 0; q < 14; q++) { g.beginPath(); const y = 6 + q * 9; g.moveTo(0, y); g.bezierCurveTo(140, y + 4, 300, y - 4, 512, y + 2); g.stroke(); } return c; })();
 const woodT = new THREE.CanvasTexture(woodCv); woodT.wrapS = THREE.RepeatWrapping;
-const wallM = lam(SZC.ohneTon, { map: woodT }), wallTopM = lam(SZC.wandHolz);
+const wallM = FLACH_TEX ? lam(SZC.wandHolz) : lam(SZC.ohneTon, { map: woodT }), wallTopM = lam(SZC.wandHolz);
 // Requisiten: Obstbäume, Kompost, Regentonne
 const propsG = new THREE.Group(); scene.add(propsG);
 // Obstbäume: je Baum Stamm, Äste, Laubballen, Wasserschosse und Früchte, gebaut aus den Astgruppen des Modells
@@ -129,7 +142,7 @@ const treeLook3 = (t, d) => {
   T.ws.forEach((w) => { w.visible = true; });
   const g = treeGeoAt(t, q); return { x: t.x, z: t.z, cy: g.cy, r: g.r * (lf > 0.02 ? 0.75 + 0.25 * lf : 0), H: g.H, T };
 };
-const compM = lam(SZC.ohneTon, { map: woodT }), heap = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.65, 0.85), [compM, compM, lam(SZC.kompostDeckel), compM, compM, compM]); heap.position.set(GARD.heap.x, 0.325, GARD.heap.z); propsG.add(heap);
+const compM = FLACH_TEX ? lam(SZC.wandHolz) : lam(SZC.ohneTon, { map: woodT }), heap = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.65, 0.85), [compM, compM, lam(SZC.kompostDeckel), compM, compM, compM]); heap.position.set(GARD.heap.x, 0.325, GARD.heap.z); propsG.add(heap);
 // Füllstand: ein Hügel über dem Kasten, frisch grünbraun, reif fast schwarz
 const heapMound = new THREE.Mesh(new THREE.SphereGeometry(0.36, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshLambertMaterial({ color: STYLE.c('kompostRoh') })); heapMound.position.set(0, 0.325, 0); heap.add(heapMound);
 // zweite Kiste (falls angelegt): links rottet es, rechts liegt der reife Kompost

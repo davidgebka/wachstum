@@ -61,7 +61,7 @@ const pflBild = (look, top, px, art) => { const e = pflTex(look, top); return pf
 let pflId = 0;
 const pflSeite = () => {
   const c = document.createElement('canvas'); c.width = c.height = PB.S; const t = new THREE.CanvasTexture(c);
-  t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = 2; t.generateMipmaps = true;
+  t.minFilter = THREE.LinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = false;
   const s = { c, g: c.getContext('2d'), t, x: 0, y: 0, h: 0, id: ++pflId, dirty: false }; PB.seiten.push(s); return s;
 };
 const pflLegen = (cv) => {
@@ -103,9 +103,10 @@ void main() {
   gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.);
 }`;
 const PB_FS = `#include <packing>
-uniform sampler2D uMap, uShMap; uniform float uGOp; uniform float uKorn, uKornPx, uStufen, uStufenTief, uSonneAn, uShAn, uShPx, uShBias; uniform vec3 uSchattenTon, uLichtTon, uLit, uSonne, uBrettP;
+uniform sampler2D uMap, uShMap, uKornTex; uniform float uGOp; uniform float uKorn, uKornPx, uKornArt, uStufen, uStufenTief, uSonneAn, uShAn, uShPx, uShBias, uUeber, uUeberS, uWetterSh; uniform vec3 uSchattenTon, uLichtTon, uUeberF, uLit, uSonne, uBrettP;
 varying vec2 vUv; varying float vOp; varying vec4 vSh; varying vec3 vTint; varying float vLit;
 float h12(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+float kornW(vec2 q) { return uKornArt > .5 ? (texture2D(uKornTex, q / 192.).r - .5) * 2. : (h12(floor(q / uKornPx)) - .5); }
 float brettSm() {
   vec3 sc = vSh.xyz / vSh.w;
   if (uShAn < .5 || sc.x < 0. || sc.x > 1. || sc.y < 0. || sc.y > 1. || sc.z > 1.) return 1.;
@@ -117,15 +118,20 @@ float brettSm() {
   return s / 5.;
 }
 void main() {
-  vec4 t = texture2D(uMap, vUv); float a = t.a * vOp * uGOp; if (a < .04) discard;
+  vec4 t = texture2D(uMap, vUv); float a = t.a * vOp * uGOp; if (a < .22) discard;
   vec3 c = t.rgb * vTint, dc = c; vec2 q = gl_FragCoord.xy;
   if (uSonneAn > .5) {
-    float face = clamp(uSonne.y, 0., 1.), fq = uStufen > .5 ? floor(face * uStufen + .5) / uStufen : face;
     vec3 lit = mix(uLit, vec3(1.), uBrettP.z);
-    c = mix(dc * uSchattenTon * lit, dc * uLichtTon * lit, mix(1. - uBrettP.y, 1., mix(1., brettSm(), vLit))) * mix(1., mix(uStufenTief, 1., fq), uBrettP.x);
+    if (uUeber > .5) {
+      float sm = mix(1., mix(1., brettSm(), vLit), uWetterSh);
+      c = mix(dc, dc * uUeberF, (1. - sm) * uUeberS * uBrettP.y) * lit;
+    } else {
+      float face = clamp(uSonne.y, 0., 1.), fq = uStufen > .5 ? floor(face * uStufen + .5) / uStufen : face;
+      c = mix(dc * uSchattenTon * lit, dc * uLichtTon * lit, mix(1. - uBrettP.y * uWetterSh, 1., mix(1., brettSm(), vLit))) * mix(1., mix(uStufenTief, 1., fq), uBrettP.x);
+    }
   }
-  c += (h12(floor(q / uKornPx)) - .5) * uKorn;
-  gl_FragColor = vec4(c, a);
+  c += kornW(q) * uKorn;
+  gl_FragColor = vec4(c, 1.);
 }`;
 const PB_BFS = `uniform sampler2D uMap; uniform float uGOp; varying vec2 vUv; varying float vOp; varying vec4 vSh;
 void main() { vec4 t = texture2D(uMap, vUv); gl_FragColor = vec4(t.rgb, t.a * vOp * uGOp); }`;
@@ -137,7 +143,7 @@ const pbNetz = (s, blob, capQ) => {
   const ix = new Uint16Array(cap / 4 * 6); for (let q = 0; q < cap / 4; q++) ix.set([q * 4, q * 4 + 1, q * 4 + 2, q * 4, q * 4 + 2, q * 4 + 3], q * 6);
   g.setIndex(new THREE.BufferAttribute(ix, 1)); g.setDrawRange(0, 0);
   const U = Object.assign({ uMap: { value: blob ? blobT : s.t }, uRight: PB.uR, uUp: PB.uU, uGOp: { value: 1 } }, STYLE.nachU);
-  const m = new THREE.ShaderMaterial({ uniforms: U, vertexShader: PB_VS, fragmentShader: blob ? PB_BFS : PB_FS, side: THREE.DoubleSide, transparent: !!blob, depthWrite: !blob, alphaToCoverage: !blob });
+  const m = new THREE.ShaderMaterial({ uniforms: U, vertexShader: PB_VS, fragmentShader: blob ? PB_BFS : PB_FS, side: THREE.DoubleSide, transparent: !!blob, depthWrite: !blob });
   const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; mesh.userData.stilSchatten = 1; if (blob) mesh.renderOrder = -1; PB.gruppe.add(mesh); return { mesh, g, n: 0, U };
 };
 const pbInit = () => {

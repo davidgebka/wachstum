@@ -8,6 +8,7 @@ const kStufe = (cur, v, T, H) => { // Stufe 0..T.length nach Wert v mit Hysteres
 };
 // ---------- Bäume ----------
 const baumKarten = () => {
+  if (STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].baum3d) { baumAus(); return; }
   const KB = KPAR.baum, ids = Object.keys(TREES3);
   Object.keys(K.G).forEach((k) => { if (k.slice(0, 5) === 'baum:' && !TREES3[k.slice(5)]) kGrWeg(k); });
   ids.forEach((id) => {
@@ -71,15 +72,17 @@ const heckeKarte = (H, d, G, lk, h, wide, g, L, K0, bloom, berry) => {
   kSetze(gr, out); G.userData.gr = gr; return gr;
 };
 const heckeKarten = () => { // je Bild: Durchsichtigkeit der Hecke (hedgeFade) auf die Karten übertragen, Karten nach Tafeltausch neu setzen
+  if (STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].hecke3d) { heckeAus(); return; }
   Object.keys(HEDGE3).forEach((s) => { const G = HEDGE3[s], gr = K.G['hecke:' + s]; if (!G || !gr) return; if (kStale(gr)) { hedgeK = ''; return; } kDeck(gr, G.userData.op == null ? 1 : G.userData.op); kSicht(gr, true); });
   Object.keys(K.G).forEach((k) => { if (k.slice(0, 6) === 'hecke:' && !HEDGE3[k.slice(6)]) kGrWeg(k); });
 };
-const heckeAus = () => { Object.keys(K.G).filter((k) => k.slice(0, 6) === 'hecke:').forEach(kGrWeg); Object.keys(HEDGE3).forEach((s) => { const G = HEDGE3[s]; if (G) G.traverse((m) => { if (m.isMesh) m.layers.set(0); }); }); hedgeK = ''; };
+const heckeAus = () => { Object.keys(K.G).filter((k) => k.slice(0, 6) === 'hecke:').forEach(kGrWeg); Object.keys(HEDGE3).forEach((s) => { const G = HEDGE3[s]; if (G) G.traverse((m) => { if (m.isMesh) m.layers.set(0); }); }); };
 
 // ---------- Wiese ----------
 // Je Zelle zwei Grasbüschel und eine Blume als Karten; Stufen nach Büschelbreite in Gerätepixeln: 0 fern (nur hohes Gras, einzelne Karten, ruhig),
 // 1 mittel (ein Büschel je Zelle und Blumen), 2 nah (zwei Büschel je Zelle). Die Karten werden nur bei Änderung neu geschrieben.
 const wieseKarten = () => {
+  if (STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].wieseRuhig) { wieseAus(); return; }
   const KW = KPAR.wiese; if (typeof MEAD === 'undefined' || !MEAD.mesh) return;
   const on = isCozy() && !st.roots, gr = kGr('wiese');
   if (!MEAD.kTr) { MEAD.mesh.layers.set(1); MEAD.fl.layers.set(1); MEAD.kTr = MEAD.mesh; MEAD.kFl = MEAD.fl; }

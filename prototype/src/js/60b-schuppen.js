@@ -29,9 +29,11 @@ const shedBuild = (G, kit) => {
   const add = (geo, m, x, y, z) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.userData.own = 1; G.add(o); return o; };
   const box = (w, h, d, m, x, y, z) => add(new THREE.BoxGeometry(w, h, d), m, x, y, z);
   const trimM = lam(kit.wall === 'blech' ? SHBC.leisteBlech : SHBC.leisteSonst), darkM = lam(SHBC.holzDunkel), stoneM = lam(SHBC.stein), zincM = lam(SHBC.zink), glassM = lam(SHBC.glas), frameM = lam(kit.col.frame), doorM = lam(kit.col.door);
-  // Wände
+  // Wände (flach ohne verrauschte Texturen im Siebdruck-Stil)
   let wallM;
-  if (kit.wall === 'holz') { const t = woodT.clone(); t.needsUpdate = true; t.repeat.set(W, H / 1.15); wallM = lam(kit.col.wall || SHBC.wandStein, { map: t }); }
+  if (FLACH_TEX) {
+    wallM = lam(kit.col.wall || (kit.wall === 'holz' ? SHBC.wandHolz : kit.wall === 'blech' ? SHBC.wandBlech : SHBC.wandPutz));
+  } else if (kit.wall === 'holz') { const t = woodT.clone(); t.needsUpdate = true; t.repeat.set(W, H / 1.15); wallM = lam(kit.col.wall || SHBC.wandStein, { map: t }); }
   else if (kit.wall === 'blech') { const t = SHEDTEX.blech.clone(); t.needsUpdate = true; t.repeat.set(W * 1.5, 1); wallM = lam(kit.col.wall || SHBC.wandBlech, { map: t }); }
   else { const t = SHEDTEX.stein.clone(); t.needsUpdate = true; t.repeat.set(W * 1.5, H * 1.3); wallM = lam(kit.col.wall || SHBC.wandPutz, { map: t }); }
   box(W + 0.06, 0.07, D + 0.06, stoneM, 0, 0.035, 0);
@@ -43,12 +45,13 @@ const shedBuild = (G, kit) => {
   box(dw + 0.08, 0.05, 0.03, frameM, dx, dh + 0.035, fz); box(0.04, dh, 0.03, frameM, dx - dw / 2 - 0.02, dh / 2 + 0.01, fz); box(0.04, dh, 0.03, frameM, dx + dw / 2 + 0.02, dh / 2 + 0.01, fz);
   if (kit.door === 'doppel') { box(0.015, dh - 0.02, 0.025, darkM, dx, dh / 2 + 0.01, fz + 0.01); [-1, 1].forEach((s) => add(new THREE.SphereGeometry(0.02, 8, 6), lam(SHBC.knauf), dx + s * 0.05, dh * 0.53, fz + 0.03)); }
   else { [0.2, 0.68].forEach((y) => box(dw - 0.04, 0.06, 0.015, darkM, dx, y * dh / 0.85, fz + 0.015)); const br = box(0.05, dh * 0.66, 0.015, darkM, dx, dh * 0.52, fz + 0.015); br.rotation.z = -0.62; add(new THREE.SphereGeometry(0.022, 8, 6), lam(SHBC.knauf), dx + dw * 0.37, dh * 0.53, fz + 0.03); }
-  // Fenster an der Tonnenseite (Osten)
+  // Fenster an der Tonnenseite (Osten) – leuchtet am Abend/Nacht warm
   if (kit.win !== 'kein') { const big = kit.win === 'gross', fh = big ? 0.3 : 0.19, fw = big ? Math.min(0.44, D - 0.2) : 0.27, wy = H - 0.1 - fh / 2, wz = -D * 0.25, ex = W / 2;
-    box(0.02, fh + 0.05, fw + 0.05, frameM, ex + 0.005, wy, wz); box(0.02, fh, fw, glassM, ex + 0.012, wy, wz);
+    box(0.02, fh + 0.05, fw + 0.05, frameM, ex + 0.005, wy, wz);
+    const wm = box(0.02, fh, fw, glassM, ex + 0.012, wy, wz); wm.userData.winGlow = 1;
     box(0.015, fh, 0.02, frameM, ex + 0.02, wy, wz); box(0.015, 0.02, fw, frameM, ex + 0.02, wy, wz); box(0.06, 0.03, fw + 0.09, frameM, ex + 0.02, wy - fh / 2 - 0.03, wz); }
   // Dach
-  const t = SHEDTEX[kit.cover].clone(); t.needsUpdate = true; const roofM = lam(kit.col.roof || C.c, { map: t }); const solarM = lam(SHBC.solarPlatte, { map: SHEDTEX.solar }), alM = lam(SHBC.alu);
+  const t = SHEDTEX[kit.cover].clone(); t.needsUpdate = true; const roofM = FLACH_TEX ? lam(kit.col.roof || C.c) : lam(kit.col.roof || C.c, { map: t }); const solarM = lam(SHBC.solarPlatte, { map: SHEDTEX.solar }), alM = lam(SHBC.alu);
   const gutM = new THREE.MeshLambertMaterial({ color: SHBC.dachrinne, side: THREE.DoubleSide }); gutM.userData = {}; const gut = (len) => new THREE.CylinderGeometry(0.035, 0.035, len, 10, 1, true, 0, Math.PI);
   const solar = [], gx = W / 2 + 0.155; let top = H + 0.4;
   const pipe = (x1, y1, z1, x2, y2, z2) => { const v = new THREE.Vector3(x2 - x1, y2 - y1, z2 - z1), L = v.length(); const o = add(new THREE.CylinderGeometry(0.022, 0.022, L + 0.02, 8), zincM, (x1 + x2) / 2, (y1 + y2) / 2, (z1 + z2) / 2); o.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), v.normalize()); return o; };

@@ -978,16 +978,19 @@ Object.assign(STYLE.stile.klassisch, {
     sonneAbstand: 8, vorschauHemi: 0.62, vorschauSonne: 0.5, vorschauSonnePos: [2, 4, 3],
     // Schatten: 'blob' = gemalte Flecken (heutiger Look), 'karte' = echte, weiche Schattenkarte der Sonne (mit r128-Korrektur).
     // Karte: Größe in Pixeln, Weichheit (PCF-Radius), Bias, Normalbias, halbe Kantenlänge des Bereichs in m, nah/fern, Neuzeichnen jedes n-te Bild
-    schattenArt: 'blob', karteGroesse: 2048, karteRadius: 3, karteBias: -0.0006, karteNormalBias: 0.02, karteFeld: 8, karteNah: 1, karteFern: 40, karteAlle: 1,
+    schattenArt: 'blob', karteGroesse: 2048, karteRadius: 1.25, karteBias: -0.00025, karteNormalBias: 0.04, karteFeld: 8, karteNah: 1, karteFern: 40, karteAlle: 1,
     // Karte nur bei Änderung neu zeichnen (C3-2): Sonne um mehr als karteSonne (Bogenmaß) bewegt, Körper bewegt, Bildtafeln geändert; sonst höchstens alle karteAlle Bilder.
     // Bewegte Tafeln (Figur, Tiere) lösen höchstens alle karteWeich Bilder aus. karteAlle = 1 zeichnet jedes Bild (heutiges Verhalten).
     karteSonne: 0.003, karteWeich: 4,
   },
   nach: {
     // an: Material-Nachbearbeitung (onBeforeCompile) an. korn: Stärke des Papierkorns im Bildschirmraum (0 = keins), kornPx: Körnung in Pixeln.
+    // kornArt: 'rauschen' (digitales h12) oder 'papier' (organische Baumwollpapier-Textur, kachelbar).
     // stufen: Flächenton nach Sonnenrichtung in n Stufen (0 = stufenlos), stufenTief: Faktor der dunkelsten Stufe (1 = keine Abdunklung),
     // schattenTon: Faktor der Farbe im Schatten, lichtTon: Faktor im Licht. sonnenFlaeche: Fläche nach Sonnenrichtung tönen (statt Lambert).
-    an: false, korn: 0.035, kornPx: 1.5, stufen: 3, stufenTief: 0.82, schattenTon: [0.64, 0.56, 0.7], lichtTon: [1, 1, 1], sonnenFlaeche: true,
+    // ueberdruck: Variante 13 – eine einzige kühle Überdruck-Schattenfarbe (z. B. #4a2f52) multipliziert alle Schatten- und abgewandten Flächen.
+    an: false, korn: 0.035, kornPx: 1.5, kornArt: 'rauschen', stufen: 3, stufenTief: 0.82, schattenTon: [0.64, 0.56, 0.7], lichtTon: [1, 1, 1], sonnenFlaeche: true,
+    ueberdruck: false, ueberdruckFarbe: [0.29, 0.184, 0.322], ueberdruckStaerke: 0.55, ueberdruckSchwelle: 0.24,
     // Bildtafeln (Pflanzen, Tiere, Figur) im Licht (C3-2, nur mit an): brett = Tafeln bekommen Licht, Flächenstufen und Schatten; brettStufen und brettSchatten = Anteil
     // der Stufen und des Schattentons (1 = wie Flächen), brettBoden = Mindesthelle bei Nacht und Abend (Anteil Weiß).
     brett: false, brettStufen: 0.7, brettSchatten: 0.6, brettBoden: 0.2,
@@ -998,10 +1001,24 @@ Object.assign(STYLE.stile.klassisch, {
 // Gemeinsame Uniforms; sie werden je Bild von STYLE.nachTick gesetzt.
 STYLE.nachU = null;
 STYLE.handy = (() => { try { return !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches); } catch (e) { return false; } })(); // Handy und Tablet: Zeigegerät „grob“
-const NACH_KOPF = 'uniform float uKorn,uKornPx,uStufen,uStufenTief,uSonneAn,uBasic;\nuniform vec3 uSchattenTon,uLichtTon,uLit,uSonne;\nvarying vec3 vNW;\nfloat h12(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}\n';
-// Tafeln: Licht ohne Normale. Die Tafel hat eine feste Normale nach oben („Normalen oben“ wie im Mockup der Puppe): die Helligkeit folgt der Sonnenhöhe
-// (Stufen wie bei Flächen, nur sanft), die Lichtfarbe dem Tag und Abend. Der Schatten wird am Fußpunkt der Tafel aus der Schattenkarte gelesen
-// (etwas zur Sonne hin versetzt, damit sich die Tafel nicht selbst beschattet).
+// Kleine, kachelbare organische Baumwollpapier-Textur (0,1 s einmalig beim Start, praktisch 0 GPU-Last)
+STYLE.papierTex = () => {
+  const S = 192, c = document.createElement('canvas'); c.width = c.height = S;
+  const g = c.getContext('2d'), img = g.createImageData(S, S);
+  let seed = 31; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  for (let i = 0; i < img.data.length; i += 4) { const n = 128 + (rnd() - 0.5) * 62; img.data[i] = img.data[i + 1] = img.data[i + 2] = n; img.data[i + 3] = 255; }
+  g.putImageData(img, 0, 0);
+  // sehr zarte Papierfasern (gekrümmt, kaum sichtbar auf dunklen Flächen)
+  for (let i = 0; i < 64; i++) {
+    const x = rnd() * S, y = rnd() * S, l = 4 + rnd() * 10, a = rnd() * Math.PI * 2;
+    g.strokeStyle = rnd() > 0.5 ? 'rgba(210,205,195,0.28)' : 'rgba(90,82,76,0.22)';
+    g.lineWidth = 0.8; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(a + 0.4) * l * 0.5, y + Math.sin(a + 0.4) * l * 0.5, x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke();
+  }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; return t;
+};
+const NACH_KOPF = 'uniform float uKorn,uKornPx,uKornArt,uStufen,uStufenTief,uSonneAn,uBasic,uUeber,uUeberS,uUeberSch,uWetterSh;\nuniform sampler2D uKornTex;\nuniform vec3 uSchattenTon,uLichtTon,uUeberF,uLit,uSonne;\nvarying vec3 vNW;\nfloat h12(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}\nfloat kornW(vec2 q){return uKornArt>.5?(texture2D(uKornTex,q/192.).r-.5)*2.:(h12(floor(q/uKornPx))-.5);}\n';
+// Tafeln: Licht ohne Normale. Die Tafel hat eine feste Normale nach oben: Helligkeit und Farbton folgen Tag, Abend und Nacht,
+// damit 2D-Figuren/Pflanzen/Tiere im Mondlicht eingebettet sind statt unnatürlich zu leuchten.
 const BRETT_VKOPF = 'varying vec4 vBrettSh;\nuniform mat4 uShMat;\nuniform vec3 uBrettOff;\n';
 const BRETT_VENDE = '#include <fog_vertex>\nvBrettSh = uShMat * vec4(modelMatrix[3].xyz + uBrettOff, 1.);';
 const BRETT_FKOPF = `#include <packing>
@@ -1019,30 +1036,47 @@ float brettSm() {
 `;
 const BRETT_ENDE = `vec3 c = gl_FragColor.rgb, dc = diffuseColor.rgb; vec2 q = gl_FragCoord.xy;
 if (uSonneAn > .5) {
-  float face = clamp(uSonne.y, 0., 1.), fq = uStufen > .5 ? floor(face * uStufen + .5) / uStufen : face;
   vec3 lit = mix(uLit, vec3(1.), uBrettP.z);
-  c = mix(dc * uSchattenTon * lit, dc * uLichtTon * lit, mix(1. - uBrettP.y, 1., brettSm())) * mix(1., mix(uStufenTief, 1., fq), uBrettP.x);
+  if (uUeber > .5) {
+    float sm = mix(1., brettSm(), uWetterSh);
+    vec3 sh = mix(dc, dc * uUeberF, (1. - sm) * uUeberS * uBrettP.y);
+    c = sh * lit;
+  } else {
+    float face = clamp(uSonne.y, 0., 1.), fq = uStufen > .5 ? floor(face * uStufen + .5) / uStufen : face;
+    c = mix(dc * uSchattenTon * lit, dc * uLichtTon * lit, mix(1. - uBrettP.y * uWetterSh, 1., brettSm())) * mix(1., mix(uStufenTief, 1., fq), uBrettP.x);
+  }
 }
-c += (h12(floor(q / uKornPx)) - .5) * uKorn;
+c += kornW(q) * uKorn;
 gl_FragColor.rgb = c;
 #include <fog_fragment>`;
 const NACH_ENDE = `vec3 c = gl_FragColor.rgb, dc = diffuseColor.rgb; vec2 q = gl_FragCoord.xy;
 if (uBasic < .5 && uSonneAn > .5) {
-  float face = clamp(dot(normalize(vNW), uSonne), 0., 1.), fq = uStufen > .5 ? floor(face * uStufen + .5) / uStufen : face;
+  float ndl = clamp(dot(normalize(vNW), uSonne), 0., 1.);
   float sm = 1.;
   #if defined(NACH_LIT) && defined(USE_SHADOWMAP)
   sm = getShadowMask();
   #endif
-  c = mix(dc * uSchattenTon * uLit, dc * uLichtTon * uLit, sm) * mix(uStufenTief, 1., fq);
+  if (uUeber > .5) {
+    float dark = ((sm < 0.5 || ndl < uUeberSch) ? 1.0 : 0.0) * uWetterSh;
+    c = mix(dc, dc * uUeberF, dark * uUeberS) * uLit;
+  } else {
+    float fq = uStufen > .5 ? floor(ndl * uStufen + .5) / uStufen : ndl;
+    c = mix(dc * uSchattenTon * uLit, dc * uLichtTon * uLit, mix(1., sm, uWetterSh)) * mix(uStufenTief, 1., fq);
+  }
 }
-c += (h12(floor(q / uKornPx)) - .5) * uKorn;
+c += kornW(q) * uKorn;
 gl_FragColor.rgb = c;
 #include <fog_fragment>`;
 
 // Haken für alle Materialien (Lambert, Phong, Basic, Sprite); Programme unterscheiden sich über den Shadernamen
 STYLE.nachAn = function (R, nc) {
+  const stHex = this.palette && this.palette.rolle ? this.palette.rolle('SchattenTinte') : '#ff00ff';
+  const sc = stHex && stHex !== '#ff00ff' ? new THREE.Color(stHex) : null;
+  const uf = sc ? [sc.r, sc.g, sc.b] : nc.ueberdruckFarbe;
   const U = this.nachU = {
-    uKorn: { value: nc.korn }, uKornPx: { value: nc.kornPx * R.getPixelRatio() }, uStufen: { value: nc.stufen }, uStufenTief: { value: nc.stufenTief }, uSonneAn: { value: nc.sonnenFlaeche ? 1 : 0 },
+    uKorn: { value: nc.korn }, uKornPx: { value: nc.kornPx * R.getPixelRatio() }, uKornArt: { value: nc.kornArt === 'papier' ? 1 : 0 }, uKornTex: { value: this.papierTex() },
+    uStufen: { value: nc.stufen }, uStufenTief: { value: nc.stufenTief }, uSonneAn: { value: nc.sonnenFlaeche ? 1 : 0 },
+    uUeber: { value: nc.ueberdruck ? 1 : 0 }, uUeberF: { value: new THREE.Vector3(...uf) }, uUeberS: { value: nc.ueberdruckStaerke }, uUeberSch: { value: nc.ueberdruckSchwelle }, uWetterSh: { value: 1 },
     uSchattenTon: { value: new THREE.Vector3(...nc.schattenTon) }, uLichtTon: { value: new THREE.Vector3(...nc.lichtTon) }, uLit: { value: new THREE.Vector3(1, 1, 1) }, uSonne: { value: new THREE.Vector3(0, 1, 0) },
     // Tafeln: Schattenkarte lesen (Matrix und Karte setzt karteAn / karteTick), Versatz zur Sonne, Anteile von Stufen, Schatten, Mindesthelle
     uShMat: { value: new THREE.Matrix4() }, uShMap: { value: null }, uShAn: { value: 0 }, uShPx: { value: 1.5 / 2048 }, uShBias: { value: -0.002 }, uBrettOff: { value: new THREE.Vector3() },
@@ -1068,12 +1102,16 @@ STYLE.nachAn = function (R, nc) {
     s.fragmentShader = (typ === 'lit' ? '#define NACH_LIT\n' : '') + NACH_KOPF.replace('varying vec3 vNW;\n', typ === 'lit' ? 'varying vec3 vNW;\n' : 'const vec3 vNW = vec3(0.,1.,0.);\n') + s.fragmentShader.replace('#include <fog_fragment>', NACH_ENDE);
   };
 };
-// Je Bild: Sonnenrichtung und Lichtfarbe (Tag 1, Abend und Nacht dunkler und getönt) aus den Lichtern der Szene
+// Je Bild: Sonnenrichtung, Lichtfarbe (Tag 1, Abend und Nacht dunkler und getönt) und wetterabhängige Schattenstärke
 STYLE.nachTick = function (hemi, sunL, ref) {
   const U = this.nachU; if (!U) return;
   U.uSonne.value.copy(sunL.position).normalize(); U.uBrettOff.value.copy(U.uSonne.value).multiplyScalar(0.12).y += 0.05;
+  const rain = typeof wxNow !== 'undefined' ? (wxNow.rain || 0) : 0;
+  const snow = typeof wxNow !== 'undefined' ? (wxNow.snow || 0) : 0;
+  U.uWetterSh.value = Math.max(0.15, 1 - rain * 0.78 - snow * 0.35);
   const hc = hemi.color, sc = sunL.color, h = hemi.intensity, s = sunL.intensity;
-  U.uLit.value.set(Math.min(1.2, (hc.r * h + sc.r * s) / ref), Math.min(1.2, (hc.g * h + sc.g * s) / ref), Math.min(1.2, (hc.b * h + sc.b * s) / ref));
+  const r = Math.min(1.2, (hc.r * h + sc.r * s) / ref), g = Math.min(1.2, (hc.g * h + sc.g * s) / ref), b = Math.min(1.2, (hc.b * h + sc.b * s) / ref);
+  U.uLit.value.set(r, g, b);
 };
 
 // ---------- Weiche Schattenkarte (nur bei licht.schattenArt = 'karte') ----------
@@ -1175,10 +1213,16 @@ STYLE.karteTick = function (R, scene, sunL, hoch) {
 // nennen nur Rollen (@Rolle, siehe 00-stil.js). Andere Paletten können einzelne Rollen überschreiben (STYLE.palette.ueber). Gewählt über ?stil=papier.
 STYLE.stile.papier = {
   palette: 'papier',
+  defaultPalette: 'siebdruck', // flexibler Startentwurf (00l-paletten-labor.js); frei überschreibbar über ?palette= oder Menü Darstellung
   tierAn: true, // Tiere in Papierschnitt: Kleintiere und Hund (65b-tiere-papier.js, Daten 00k-tier-daten.js, C3-4)
   puppeAn: true, // die Gärtnerin ist die Vektorpuppe (64b-puppe.js, Daten 00j-puppe-daten.js, C3-3)
+  baum3d: true, // E14 (20.12.): Bäume wieder als klares mattes Low-Poly-3D statt flacher Karten
+  hecke3d: true, // E14/F4 (20.12.): Hecken wieder als klares mattes Low-Poly-3D statt gestreckter Karten
+  wieseRuhig: true, // ruhiger Negativraum statt 1.000 verstreuter Grasbüschel über dem Rasen
+  bodenSchichten: true, // geschichtete Diorama-Platte (Rasen + helle Oberkante + dunkle Erdschicht)
+  flacheTexturen: true, // keine verrauschten Holz-/Plankentexturen auf Schuppen/Kompost
   // Pakete der Region geben Boden und Szene vor und gewinnen sonst vor dem Stil; „paket“ setzt sich ausnahmsweise über sie (regF in 15-region.js).
-  // Erde: zwei fast gleiche Töne im Schachbrett (wie im Paket); Rasen je Jahreszeit
+  // Erde: dunkle Kohle für hohen Kontrast; Rasen je Jahreszeit
   paket: {
     ground: { soil: ['@Erde', '@Erde2'], path: '@Weg', lawn: { win: '@RasenWinter', spr: '@RasenFruehling', sum: '@RasenSommer', dry: '@RasenDuerr', aut: '@RasenHerbst', side: '@RasenRand' } },
     scene: { sky: ['@Himmel', '@Nacht'], hemi: ['@Weiss', '@Weiss'], sun: '@Weiss', hill: null, haze: null },
@@ -1186,18 +1230,18 @@ STYLE.stile.papier = {
   // Rollen für Rasen, Weg, Himmel, Licht (Rückfälle, falls ein Paket nichts vorgibt)
   rasenWinter: '@RasenWinter', rasenFruehling: '@RasenFruehling', rasenSommer: '@RasenSommer', rasenDuerr: '@RasenDuerr', rasenHerbst: '@RasenHerbst', rasenRand: '@RasenRand',
   weg: '@Weg', himmelTag: '@Himmel', himmelNacht: '@Nacht', hemiOben: '@Weiss', hemiUnten: '@Weiss', sonneLicht: '@Weiss',
-  hemiStaerke: 0.4, sonneStaerke: 1, sonneStaerkeNacht: 0.1, hemiAbendMinus: 0.2, sonneAbendMinus: 0.6,
+  hemiStaerke: 0.45, sonneStaerke: 1, sonneStaerkeNacht: 0.14, hemiAbendMinus: 0.18, sonneAbendMinus: 0.58,
+  hemiAbend: 0x5c5b8c, sonneAbend: 0xf2a679,
   regen: '@Wasser#', sonnenbahn: '@Y#', sonneStrahl: '@Y', sonneScheibe: '@Y',
-  kompassGrund: '@C/0.9', kompassSchrift: '@K', schatten: '@K#',
-  // Licht: echte, weiche Schattenkarte (nur bei Änderung neu gezeichnet, sonst alle 90 Bilder; Bildtafeln im Licht und mit Schatten, C3-2); Nachbearbeitung: Papierkorn, drei Flächenstufen nach Sonnenrichtung
-  // Papierschnitt-Regler (53-papierschnitt.js, C3-6): an, staerke (Faktor 0 bis 2: Schattendeckkraft und Kantenbreite aller Maler); Grundwerte der Tiere (Einheiten der
-  // Tafel, 128 Einheiten Breite = Katze) und der Puppe (Einheiten der Figurenhöhe 1); Pflanzen und Karten: pflanzen.papier
-  papierschnitt: { an: true, staerke: 1,
-    tiere: { schatten: '@PflanzenSchatten', schattenA: 0.3, versatz: [3.5, 4.5], kante: '@Papierkante/0.34', kanteBreit: 0.8 },
-    puppe: { schatten: '@PflanzenSchatten', schattenA: 0.3, versatz: [0.016, -0.02], kante: '@Papierkante', kanteA: 0.34 } },
-  // Handy (C3-6): Pixeldichte höchstens 1,5 und Schattenkarte 1024 (Radius 2) statt 2048 (Radius 3): halb so viele Pixel, kaum sichtbar
-  licht: { schattenArt: 'karte', karteAlle: 90, pixelMaxHandy: 1.5, karteGroesseHandy: 1024, karteRadiusHandy: 2 },
-  nach: { an: true, korn: 0.035, stufen: 3, stufenTief: 0.82, schattenTon: [0.64, 0.56, 0.7], lichtTon: [1, 1, 1], sonnenFlaeche: true, brett: true },
+  kompassGrund: '@C/0.92', kompassSchrift: '@K', schatten: '@SchattenTinte#',
+  // E16 / F2 (20.12.): weiße Papierkante komplett AUS; reine Trennung über Flächenkontrast und Schatten
+  papierschnitt: { an: false, staerke: 0,
+    tiere: { schatten: '@PflanzenSchatten', schattenA: 0, versatz: [3.5, 4.5], kante: '@Papierkante/0', kanteBreit: 0 },
+    puppe: { schatten: '@PflanzenSchatten', schattenA: 0, versatz: [0.016, -0.02], kante: '@Papierkante', kanteA: 0 } },
+  // Handy (C3-6): Pixeldichte höchstens 1,5 und Schattenkarte 1024 (Radius 1.1) statt 2048
+  licht: { schattenArt: 'karte', karteAlle: 90, karteRadius: 1.2, karteBias: -0.00025, karteNormalBias: 0.045, pixelMaxHandy: 1.5, karteGroesseHandy: 1024, karteRadiusHandy: 1.0 },
+  // Variante 13: eine einzige kühle Überdruck-Schattenfarbe (@SchattenTinte) + organische Baumwollpapier-Textur
+  nach: { an: true, korn: 0.028, kornArt: 'papier', stufen: 0, stufenTief: 1, ueberdruck: true, ueberdruckStaerke: 0.55, ueberdruckSchwelle: 0.24, schattenTon: [0.64, 0.56, 0.7], lichtTon: [1, 1, 1], sonnenFlaeche: true, brett: true, brettStufen: 0, brettSchatten: 0.45, brettBoden: 0.14 },
 };
 // Die Gruppen werden beim Laden der Module gelesen (const PFLC = STYLE.g(…)): der Stil muss schon jetzt feststehen, nicht erst in 15-region.js
 if (STYLE.stile[STYLE.wahl]) STYLE.akt = STYLE.wahl;
@@ -1843,6 +1887,44 @@ STYLE.labor = {
       flach: true,
     },
   },
+  // Etappe 3b (20.12., E14–E16): flexibler Startentwurf (~11 Druckfarben + 1 Überdruck-Schattenfarbe).
+  // Größe und Farben sind nicht festgeschrieben – jede Region/Jahreszeit kann beliebig Rollen anpassen oder tauschen.
+  siebdruck: {
+    farben: [
+      { farbe: '#d98d96', info: 'Altrosa: Rasengrund (Süd Sommer), Wangen, zarte Blüten',
+        rollen: 'Rasen RasenSommer P BlueteRosa' },
+      { farbe: '#f2e4c2', info: 'Warmes Creme: Papiergrund, Wände, Weg, Steine, Rasenrand, Schnee',
+        rollen: 'C Wand Weg Himmel Weiss BlueteWeiss Papierkante RasenRand Stein Metall Glas' },
+      { farbe: '#1c1716', info: 'Tiefe Kohle-Tinte: Erde (6,9:1 gegen Altrosa), Stämme, Umrisse, Nacht',
+        rollen: 'K Erde Erde2 ErdeNass Nacht Grau Haut6' },
+      { farbe: '#2b2422', info: 'Etwas hellere Kohle für trockene Erde (bleibt deutlich gegen Rasen)',
+        rollen: 'ErdeTrocken SteinD MetallD' },
+      { farbe: '#2e6b22', info: 'Tiefes Waldgrün: Baumkronen, Hecken, Zaun, Tonne, Laub',
+        rollen: 'G Laub LaubD Oliv' },
+      { farbe: '#4c8c32', info: 'Frischeres Blattgrün: junge Triebe, Akzentlaub, Frühjahrsrasen',
+        rollen: 'LaubL LaubJung Gf RasenFruehling FruchtGruen Teal' },
+      { farbe: '#e3261c', info: 'Zinnoberrot: Dach, Mohn, reife Früchte, rote Blüten',
+        rollen: 'R Dach DachZiegel FruchtRot BlueteRot Wein' },
+      { farbe: '#e8ad2e', info: 'Ockergelb: Herbstlaub, trockener Rasen, Sonne, Blüten, Früchte',
+        rollen: 'Y FruchtGelb BlueteGelb LaubHerbst1 RasenHerbst RasenDuerr' },
+      { farbe: '#c9562a', info: 'Warmer Terrakotta-Akzent: Herbstlaub, Möhren, Orangen',
+        rollen: 'Or LaubHerbst2 FruchtOrange' },
+      { farbe: '#8c5530', info: 'Warmes Holz / Fell / Leder (sparsam für Holzteile & Tiere)',
+        rollen: 'B Holz HolzD HolzL Bh Haut5' },
+      { farbe: '#f3c594', info: 'Warme Haut',
+        rollen: 'S Haut4' },
+      { farbe: '#3d6597', info: 'Schieferblau: Wasser, Arbeitskleidung, blaue/lila Akzente',
+        rollen: 'Bu Wasser WasserL Li BlueteLila BlueteBlau FruchtViolett' },
+      { farbe: '#e8ecee', info: 'Winter-Cremeweiß: Schnee & Frost',
+        rollen: 'RasenWinter' },
+      { farbe: '#4a2f52', info: '+1 Überdruck-Schattenfarbe (Pflaume): alle Schattenflächen',
+        rollen: 'SchattenTinte PflanzenSchatten' },
+    ],
+    stufen: { Sd: '#dc9670', 'Erde2': '#231c1b', 'Holz.l': '#d8b58a', 'Holz.d': '#6e4226', 'RasenFruehling': '#a8c77f', 'RasenHerbst': '#d9a459' },
+    effekte: {
+      papierschnitt: { an: false, staerke: 0 },
+    },
+  },
 };
 // ---------- Palettenlabor (C3-7): Palette per Adresse wählen ----------
 // ?palette=NAME wählt eine Palette (STYLE.paletten oder die Tabellen in 00l-paletten-labor.js) und merkt sie in localStorage 'wachstum-palette'; ?palette=standard löscht die Wahl.
@@ -1858,9 +1940,11 @@ STYLE.effekte = STYLE.effekte || {}; // Effektwerte je Palette (siehe 00l)
   const KEY = 'wachstum-palette'; let q = null, s = null, name = null;
   try { q = new URLSearchParams(location.search).get('palette'); if (q === 'standard') localStorage.removeItem(KEY); s = localStorage.getItem(KEY); } catch (e) {}
   name = q === 'standard' ? null : (q || s);
-  if (name && !Object.prototype.hasOwnProperty.call(STYLE.paletten, name)) { console.warn('Palette „' + name + '“ ist unbekannt, es gilt der Standard. Bekannt: ' + Object.keys(STYLE.paletten).join(', ')); if (name === s) try { localStorage.removeItem(KEY); } catch (e) {} name = null; }
-  else if (name && q) try { localStorage.setItem(KEY, name); } catch (e) {}
   const a = STYLE.stile[STYLE.akt];
+  const useDefault = !name && q !== 'standard' && a && a.defaultPalette && Object.prototype.hasOwnProperty.call(STYLE.paletten, a.defaultPalette);
+  if (useDefault) name = a.defaultPalette;
+  if (name && !Object.prototype.hasOwnProperty.call(STYLE.paletten, name)) { console.warn('Palette „' + name + '“ ist unbekannt, es gilt der Standard. Bekannt: ' + Object.keys(STYLE.paletten).join(', ')); if (name === s) try { localStorage.removeItem(KEY); } catch (e) {} name = null; }
+  else if (name && q && !useDefault) try { localStorage.setItem(KEY, name); } catch (e) {}
   if (name && a && a.palette) { // nur Stile mit Palette (papier); klassisch bleibt bei Literalen
     a.palette = [].concat(a.palette, name);
     const e = STYLE.effekte[name] || {};
@@ -4418,7 +4502,7 @@ const pflBild = (look, top, px, art) => { const e = pflTex(look, top); return pf
 let pflId = 0;
 const pflSeite = () => {
   const c = document.createElement('canvas'); c.width = c.height = PB.S; const t = new THREE.CanvasTexture(c);
-  t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = 2; t.generateMipmaps = true;
+  t.minFilter = THREE.LinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = false;
   const s = { c, g: c.getContext('2d'), t, x: 0, y: 0, h: 0, id: ++pflId, dirty: false }; PB.seiten.push(s); return s;
 };
 const pflLegen = (cv) => {
@@ -4460,9 +4544,10 @@ void main() {
   gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.);
 }`;
 const PB_FS = `#include <packing>
-uniform sampler2D uMap, uShMap; uniform float uGOp; uniform float uKorn, uKornPx, uStufen, uStufenTief, uSonneAn, uShAn, uShPx, uShBias; uniform vec3 uSchattenTon, uLichtTon, uLit, uSonne, uBrettP;
+uniform sampler2D uMap, uShMap, uKornTex; uniform float uGOp; uniform float uKorn, uKornPx, uKornArt, uStufen, uStufenTief, uSonneAn, uShAn, uShPx, uShBias, uUeber, uUeberS, uWetterSh; uniform vec3 uSchattenTon, uLichtTon, uUeberF, uLit, uSonne, uBrettP;
 varying vec2 vUv; varying float vOp; varying vec4 vSh; varying vec3 vTint; varying float vLit;
 float h12(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+float kornW(vec2 q) { return uKornArt > .5 ? (texture2D(uKornTex, q / 192.).r - .5) * 2. : (h12(floor(q / uKornPx)) - .5); }
 float brettSm() {
   vec3 sc = vSh.xyz / vSh.w;
   if (uShAn < .5 || sc.x < 0. || sc.x > 1. || sc.y < 0. || sc.y > 1. || sc.z > 1.) return 1.;
@@ -4474,15 +4559,20 @@ float brettSm() {
   return s / 5.;
 }
 void main() {
-  vec4 t = texture2D(uMap, vUv); float a = t.a * vOp * uGOp; if (a < .04) discard;
+  vec4 t = texture2D(uMap, vUv); float a = t.a * vOp * uGOp; if (a < .22) discard;
   vec3 c = t.rgb * vTint, dc = c; vec2 q = gl_FragCoord.xy;
   if (uSonneAn > .5) {
-    float face = clamp(uSonne.y, 0., 1.), fq = uStufen > .5 ? floor(face * uStufen + .5) / uStufen : face;
     vec3 lit = mix(uLit, vec3(1.), uBrettP.z);
-    c = mix(dc * uSchattenTon * lit, dc * uLichtTon * lit, mix(1. - uBrettP.y, 1., mix(1., brettSm(), vLit))) * mix(1., mix(uStufenTief, 1., fq), uBrettP.x);
+    if (uUeber > .5) {
+      float sm = mix(1., mix(1., brettSm(), vLit), uWetterSh);
+      c = mix(dc, dc * uUeberF, (1. - sm) * uUeberS * uBrettP.y) * lit;
+    } else {
+      float face = clamp(uSonne.y, 0., 1.), fq = uStufen > .5 ? floor(face * uStufen + .5) / uStufen : face;
+      c = mix(dc * uSchattenTon * lit, dc * uLichtTon * lit, mix(1. - uBrettP.y * uWetterSh, 1., mix(1., brettSm(), vLit))) * mix(1., mix(uStufenTief, 1., fq), uBrettP.x);
+    }
   }
-  c += (h12(floor(q / uKornPx)) - .5) * uKorn;
-  gl_FragColor = vec4(c, a);
+  c += kornW(q) * uKorn;
+  gl_FragColor = vec4(c, 1.);
 }`;
 const PB_BFS = `uniform sampler2D uMap; uniform float uGOp; varying vec2 vUv; varying float vOp; varying vec4 vSh;
 void main() { vec4 t = texture2D(uMap, vUv); gl_FragColor = vec4(t.rgb, t.a * vOp * uGOp); }`;
@@ -4494,7 +4584,7 @@ const pbNetz = (s, blob, capQ) => {
   const ix = new Uint16Array(cap / 4 * 6); for (let q = 0; q < cap / 4; q++) ix.set([q * 4, q * 4 + 1, q * 4 + 2, q * 4, q * 4 + 2, q * 4 + 3], q * 6);
   g.setIndex(new THREE.BufferAttribute(ix, 1)); g.setDrawRange(0, 0);
   const U = Object.assign({ uMap: { value: blob ? blobT : s.t }, uRight: PB.uR, uUp: PB.uU, uGOp: { value: 1 } }, STYLE.nachU);
-  const m = new THREE.ShaderMaterial({ uniforms: U, vertexShader: PB_VS, fragmentShader: blob ? PB_BFS : PB_FS, side: THREE.DoubleSide, transparent: !!blob, depthWrite: !blob, alphaToCoverage: !blob });
+  const m = new THREE.ShaderMaterial({ uniforms: U, vertexShader: PB_VS, fragmentShader: blob ? PB_BFS : PB_FS, side: THREE.DoubleSide, transparent: !!blob, depthWrite: !blob });
   const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; mesh.userData.stilSchatten = 1; if (blob) mesh.renderOrder = -1; PB.gruppe.add(mesh); return { mesh, g, n: 0, U };
 };
 const pbInit = () => {
@@ -4796,6 +4886,7 @@ const kStufe = (cur, v, T, H) => { // Stufe 0..T.length nach Wert v mit Hysteres
 };
 // ---------- Bäume ----------
 const baumKarten = () => {
+  if (STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].baum3d) { baumAus(); return; }
   const KB = KPAR.baum, ids = Object.keys(TREES3);
   Object.keys(K.G).forEach((k) => { if (k.slice(0, 5) === 'baum:' && !TREES3[k.slice(5)]) kGrWeg(k); });
   ids.forEach((id) => {
@@ -4859,15 +4950,17 @@ const heckeKarte = (H, d, G, lk, h, wide, g, L, K0, bloom, berry) => {
   kSetze(gr, out); G.userData.gr = gr; return gr;
 };
 const heckeKarten = () => { // je Bild: Durchsichtigkeit der Hecke (hedgeFade) auf die Karten übertragen, Karten nach Tafeltausch neu setzen
+  if (STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].hecke3d) { heckeAus(); return; }
   Object.keys(HEDGE3).forEach((s) => { const G = HEDGE3[s], gr = K.G['hecke:' + s]; if (!G || !gr) return; if (kStale(gr)) { hedgeK = ''; return; } kDeck(gr, G.userData.op == null ? 1 : G.userData.op); kSicht(gr, true); });
   Object.keys(K.G).forEach((k) => { if (k.slice(0, 6) === 'hecke:' && !HEDGE3[k.slice(6)]) kGrWeg(k); });
 };
-const heckeAus = () => { Object.keys(K.G).filter((k) => k.slice(0, 6) === 'hecke:').forEach(kGrWeg); Object.keys(HEDGE3).forEach((s) => { const G = HEDGE3[s]; if (G) G.traverse((m) => { if (m.isMesh) m.layers.set(0); }); }); hedgeK = ''; };
+const heckeAus = () => { Object.keys(K.G).filter((k) => k.slice(0, 6) === 'hecke:').forEach(kGrWeg); Object.keys(HEDGE3).forEach((s) => { const G = HEDGE3[s]; if (G) G.traverse((m) => { if (m.isMesh) m.layers.set(0); }); }); };
 
 // ---------- Wiese ----------
 // Je Zelle zwei Grasbüschel und eine Blume als Karten; Stufen nach Büschelbreite in Gerätepixeln: 0 fern (nur hohes Gras, einzelne Karten, ruhig),
 // 1 mittel (ein Büschel je Zelle und Blumen), 2 nah (zwei Büschel je Zelle). Die Karten werden nur bei Änderung neu geschrieben.
 const wieseKarten = () => {
+  if (STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].wieseRuhig) { wieseAus(); return; }
   const KW = KPAR.wiese; if (typeof MEAD === 'undefined' || !MEAD.mesh) return;
   const on = isCozy() && !st.roots, gr = kGr('wiese');
   if (!MEAD.kTr) { MEAD.mesh.layers.set(1); MEAD.fl.layers.set(1); MEAD.kTr = MEAD.mesh; MEAD.kFl = MEAD.fl; }
@@ -5112,8 +5205,20 @@ const clearG = (g) => { while (g.children.length) { const o = g.children.pop(); 
 const PATHR = []; // Wege in Weltkoordinaten (für die Wiese)
 const buildGround = () => {
   clearG(groundG); LAWN.w = GARD.lawn.w; LAWN.d = GARD.lawn.d; LAWN.z = -0.2;
-  const lawn = new THREE.Mesh(new THREE.ExtrudeGeometry(rrect(LAWN.w, LAWN.d, LAWN.r), { depth: 0.14, bevelEnabled: false, curveSegments: 10 }), lawnMats);
-  lawn.rotation.x = -Math.PI / 2; lawn.position.set(LAWN.x, -0.14, LAWN.z); groundG.add(lawn);
+  const schicht = !!(STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].bodenSchichten);
+  const sh = rrect(LAWN.w, LAWN.d, LAWN.r);
+  if (schicht) {
+    const cap = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.06, bevelEnabled: false, curveSegments: 10 }), lawnMats);
+    cap.rotation.x = -Math.PI / 2; cap.position.set(LAWN.x, -0.06, LAWN.z); groundG.add(cap);
+    const mid = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.16, bevelEnabled: false, curveSegments: 10 }), lawnMats[1]);
+    mid.rotation.x = -Math.PI / 2; mid.position.set(LAWN.x, -0.22, LAWN.z); groundG.add(mid);
+    const deepC = STYLE.palette.rolle('K');
+    const bot = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.24, bevelEnabled: false, curveSegments: 10 }), lam(deepC && deepC !== '#ff00ff' ? deepC : 0x1c1716));
+    bot.rotation.x = -Math.PI / 2; bot.position.set(LAWN.x, -0.46, LAWN.z); groundG.add(bot);
+  } else {
+    const lawn = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.14, bevelEnabled: false, curveSegments: 10 }), lawnMats);
+    lawn.rotation.x = -Math.PI / 2; lawn.position.set(LAWN.x, -0.14, LAWN.z); groundG.add(lawn);
+  }
   // eigene Wege stehen in Metern im Datensatz; die alten Standardwege wachsen mit dem Rasen mit
   const own = !!GARD.paths, fx = own ? 1 : LAWN.w / 7.8, fz = own ? 1 : LAWN.d / 5.6;
   PATHR.length = 0;
@@ -5124,10 +5229,11 @@ const buildGround = () => {
   const spot = (x, z) => { if (!hid(x, z)) return [x, z]; let best = [x, z], bd = 1e9; for (let px = x0 + 0.35; px <= x1 - 0.35; px += 0.1) for (let pz = z0 + 0.35; pz <= z1 - 0.35; pz += 0.1) { const dd = Math.hypot(px - x, pz - z); if (dd < bd && !hid(px, pz)) { bd = dd; best = [px, pz]; } } return best; };
   [['N', LAWN.x + 0.9, z0 + 0.3], ['O', x1 - 0.35, LAWN.z + 0.07], ['S', LAWN.x, z1 - 0.35], ['W', x0 + 0.35, LAWN.z - 1.7 * fz]].forEach(([t, x, z]) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.26), letterT[t]); m.rotation.x = -Math.PI / 2; const [px, pz] = spot(x, z); m.position.set(px, 0.006, pz); groundG.add(m); });
 };
-// Holz
+// Holz (im flachen Siebdruck-Stil ohne verrauschte Maserung)
+const FLACH_TEX = !!(STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].flacheTexturen);
 const woodCv = (() => { const c = document.createElement('canvas'); c.width = 512; c.height = 128; const g = c.getContext('2d'); [SZC.holzBrett1, SZC.holzBrett2, SZC.holzBrett3].forEach((col, q) => { g.fillStyle = col; g.fillRect(0, q * 43, 512, 43); g.fillStyle = SZC.holzFuge; g.fillRect(0, q * 43 + 41, 512, 2); }); g.strokeStyle = SZC.holzMaser; for (let q = 0; q < 14; q++) { g.beginPath(); const y = 6 + q * 9; g.moveTo(0, y); g.bezierCurveTo(140, y + 4, 300, y - 4, 512, y + 2); g.stroke(); } return c; })();
 const woodT = new THREE.CanvasTexture(woodCv); woodT.wrapS = THREE.RepeatWrapping;
-const wallM = lam(SZC.ohneTon, { map: woodT }), wallTopM = lam(SZC.wandHolz);
+const wallM = FLACH_TEX ? lam(SZC.wandHolz) : lam(SZC.ohneTon, { map: woodT }), wallTopM = lam(SZC.wandHolz);
 // Requisiten: Obstbäume, Kompost, Regentonne
 const propsG = new THREE.Group(); scene.add(propsG);
 // Obstbäume: je Baum Stamm, Äste, Laubballen, Wasserschosse und Früchte, gebaut aus den Astgruppen des Modells
@@ -5210,7 +5316,7 @@ const treeLook3 = (t, d) => {
   T.ws.forEach((w) => { w.visible = true; });
   const g = treeGeoAt(t, q); return { x: t.x, z: t.z, cy: g.cy, r: g.r * (lf > 0.02 ? 0.75 + 0.25 * lf : 0), H: g.H, T };
 };
-const compM = lam(SZC.ohneTon, { map: woodT }), heap = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.65, 0.85), [compM, compM, lam(SZC.kompostDeckel), compM, compM, compM]); heap.position.set(GARD.heap.x, 0.325, GARD.heap.z); propsG.add(heap);
+const compM = FLACH_TEX ? lam(SZC.wandHolz) : lam(SZC.ohneTon, { map: woodT }), heap = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.65, 0.85), [compM, compM, lam(SZC.kompostDeckel), compM, compM, compM]); heap.position.set(GARD.heap.x, 0.325, GARD.heap.z); propsG.add(heap);
 // Füllstand: ein Hügel über dem Kasten, frisch grünbraun, reif fast schwarz
 const heapMound = new THREE.Mesh(new THREE.SphereGeometry(0.36, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshLambertMaterial({ color: STYLE.c('kompostRoh') })); heapMound.position.set(0, 0.325, 0); heap.add(heapMound);
 // zweite Kiste (falls angelegt): links rottet es, rechts liegt der reife Kompost
@@ -5470,9 +5576,11 @@ const shedBuild = (G, kit) => {
   const add = (geo, m, x, y, z) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.userData.own = 1; G.add(o); return o; };
   const box = (w, h, d, m, x, y, z) => add(new THREE.BoxGeometry(w, h, d), m, x, y, z);
   const trimM = lam(kit.wall === 'blech' ? SHBC.leisteBlech : SHBC.leisteSonst), darkM = lam(SHBC.holzDunkel), stoneM = lam(SHBC.stein), zincM = lam(SHBC.zink), glassM = lam(SHBC.glas), frameM = lam(kit.col.frame), doorM = lam(kit.col.door);
-  // Wände
+  // Wände (flach ohne verrauschte Texturen im Siebdruck-Stil)
   let wallM;
-  if (kit.wall === 'holz') { const t = woodT.clone(); t.needsUpdate = true; t.repeat.set(W, H / 1.15); wallM = lam(kit.col.wall || SHBC.wandStein, { map: t }); }
+  if (FLACH_TEX) {
+    wallM = lam(kit.col.wall || (kit.wall === 'holz' ? SHBC.wandHolz : kit.wall === 'blech' ? SHBC.wandBlech : SHBC.wandPutz));
+  } else if (kit.wall === 'holz') { const t = woodT.clone(); t.needsUpdate = true; t.repeat.set(W, H / 1.15); wallM = lam(kit.col.wall || SHBC.wandStein, { map: t }); }
   else if (kit.wall === 'blech') { const t = SHEDTEX.blech.clone(); t.needsUpdate = true; t.repeat.set(W * 1.5, 1); wallM = lam(kit.col.wall || SHBC.wandBlech, { map: t }); }
   else { const t = SHEDTEX.stein.clone(); t.needsUpdate = true; t.repeat.set(W * 1.5, H * 1.3); wallM = lam(kit.col.wall || SHBC.wandPutz, { map: t }); }
   box(W + 0.06, 0.07, D + 0.06, stoneM, 0, 0.035, 0);
@@ -5484,12 +5592,13 @@ const shedBuild = (G, kit) => {
   box(dw + 0.08, 0.05, 0.03, frameM, dx, dh + 0.035, fz); box(0.04, dh, 0.03, frameM, dx - dw / 2 - 0.02, dh / 2 + 0.01, fz); box(0.04, dh, 0.03, frameM, dx + dw / 2 + 0.02, dh / 2 + 0.01, fz);
   if (kit.door === 'doppel') { box(0.015, dh - 0.02, 0.025, darkM, dx, dh / 2 + 0.01, fz + 0.01); [-1, 1].forEach((s) => add(new THREE.SphereGeometry(0.02, 8, 6), lam(SHBC.knauf), dx + s * 0.05, dh * 0.53, fz + 0.03)); }
   else { [0.2, 0.68].forEach((y) => box(dw - 0.04, 0.06, 0.015, darkM, dx, y * dh / 0.85, fz + 0.015)); const br = box(0.05, dh * 0.66, 0.015, darkM, dx, dh * 0.52, fz + 0.015); br.rotation.z = -0.62; add(new THREE.SphereGeometry(0.022, 8, 6), lam(SHBC.knauf), dx + dw * 0.37, dh * 0.53, fz + 0.03); }
-  // Fenster an der Tonnenseite (Osten)
+  // Fenster an der Tonnenseite (Osten) – leuchtet am Abend/Nacht warm
   if (kit.win !== 'kein') { const big = kit.win === 'gross', fh = big ? 0.3 : 0.19, fw = big ? Math.min(0.44, D - 0.2) : 0.27, wy = H - 0.1 - fh / 2, wz = -D * 0.25, ex = W / 2;
-    box(0.02, fh + 0.05, fw + 0.05, frameM, ex + 0.005, wy, wz); box(0.02, fh, fw, glassM, ex + 0.012, wy, wz);
+    box(0.02, fh + 0.05, fw + 0.05, frameM, ex + 0.005, wy, wz);
+    const wm = box(0.02, fh, fw, glassM, ex + 0.012, wy, wz); wm.userData.winGlow = 1;
     box(0.015, fh, 0.02, frameM, ex + 0.02, wy, wz); box(0.015, 0.02, fw, frameM, ex + 0.02, wy, wz); box(0.06, 0.03, fw + 0.09, frameM, ex + 0.02, wy - fh / 2 - 0.03, wz); }
   // Dach
-  const t = SHEDTEX[kit.cover].clone(); t.needsUpdate = true; const roofM = lam(kit.col.roof || C.c, { map: t }); const solarM = lam(SHBC.solarPlatte, { map: SHEDTEX.solar }), alM = lam(SHBC.alu);
+  const t = SHEDTEX[kit.cover].clone(); t.needsUpdate = true; const roofM = FLACH_TEX ? lam(kit.col.roof || C.c) : lam(kit.col.roof || C.c, { map: t }); const solarM = lam(SHBC.solarPlatte, { map: SHEDTEX.solar }), alM = lam(SHBC.alu);
   const gutM = new THREE.MeshLambertMaterial({ color: SHBC.dachrinne, side: THREE.DoubleSide }); gutM.userData = {}; const gut = (len) => new THREE.CylinderGeometry(0.035, 0.035, len, 10, 1, true, 0, Math.PI);
   const solar = [], gx = W / 2 + 0.155; let top = H + 0.4;
   const pipe = (x1, y1, z1, x2, y2, z2) => { const v = new THREE.Vector3(x2 - x1, y2 - y1, z2 - z1), L = v.length(); const o = add(new THREE.CylinderGeometry(0.022, 0.022, L + 0.02, 8), zincM, (x1 + x2) / 2, (y1 + y2) / 2, (z1 + z2) / 2); o.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), v.normalize()); return o; };
@@ -10721,7 +10830,8 @@ const buildHedge = (H, d) => {
     for (let q = 0; q < nD; q++) { const u = r(), sd = r() < 0.5 ? -1 : 1; E.set(r() * 3, r() * 3, 0); Q.setFromEuler(E); const sc = bloom ? 0.032 : 0.026; M.compose(new THREE.Vector3(g.ax + (g.bx - g.ax) * u + uz * sd * wide * (0.3 + r() * 0.12), h * (0.3 + r() * 0.62), g.az + (g.bz - g.az) * u - ux * sd * wide * (0.3 + r() * 0.12)), Q, new THREE.Vector3(sc, sc, sc)); im.setMatrixAt(q, M); }
     G.add(im);
   }
-  if (kAn()) { body.layers.set(1); G.children.forEach((o) => { if (o.isInstancedMesh) o.layers.set(1); }); heckeKarte(H, d, G, lk, h, wide, g, L, K, bloom, berry); }
+  const hecke3d = STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].hecke3d;
+  if (kAn() && !hecke3d) { body.layers.set(1); G.children.forEach((o) => { if (o.isInstancedMesh) o.layers.set(1); }); heckeKarte(H, d, G, lk, h, wide, g, L, K, bloom, berry); }
   G.userData.mats = [leafM, topM].concat(G.children.filter((o) => o.isInstancedMesh).map((o) => o.material));
   return G;
 };
@@ -11011,6 +11121,7 @@ const eveTick = (t, dt) => {
   eveK += ((eveOn ? 1 : 0) - eveK) * Math.min(1, dt * 2.5);
   hemi.intensity = STYLE.c('hemiStaerke') - STYLE.c('hemiAbendMinus') * eveK; hemi.color.copy(hemi0).lerp(hemiEve, eveK); sunL.color.copy(sun0).lerp(sunEve, eveK); sunL.intensity = (sunL.userData.base != null ? sunL.userData.base : STYLE.c('sonneStaerke')) * (1 - STYLE.c('sonneAbendMinus') * eveK);
   eveSky.style.opacity = eveK.toFixed(3);
+  if (typeof shedBody !== 'undefined') shedBody.traverse((o) => { if (o.userData.winGlow && o.material) { if (!o.userData.w0) o.userData.w0 = o.material.color.clone(); o.material.color.copy(o.userData.w0).lerp(new THREE.Color(MOESC.lichtWarm), eveK * 0.95); if (o.material.emissive) { o.material.emissive.set(MOESC.lichtWarm); o.material.emissiveIntensity = eveK * 0.85; } } });
   const d = Math.floor(st.day), q = dI(d), key = JSON.stringify([pwrOf(), solarN(), SHED.x, SHED.z, SHED.w, SHED.h, SHED.d, GARD.shed.rot || 0, GARD.trees.map((x) => [x.x, x.z])]);
   if (key !== lightsKey) { lightsKey = key; buildLights(); }
   const lit = eveK > 0.05 && powOk('lights', q), gk = lit ? eveK : 0;
@@ -12407,16 +12518,22 @@ const mObj = new THREE.Object3D(), mCol = new THREE.Color(), mGreen = new THREE.
 // Größe, Neigung und Farbe aller Büschel neu setzen (nur wenn sich etwas geändert hat)
 const meadowDraw = () => {
   const now = absDay(), dd = Math.floor(st.day), s = MEAD.s, base = lawnMats[0].color, bloom = dd > seas('wieseBlueteVon') && dd < seas('wieseBlueteBis'), snow = wxNow.cover > 0.3;
+  const ruhig = !!(STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].wieseRuhig);
   let k = 0, f = 0;
   for (let q = 0; q < MEAD.ok.length; q++) {
     if (!MEAD.ok[q]) continue;
     const i = q % MEAD.nx, j = (q - i) / MEAD.nx, x = MEAD.x0 + i * s, z = MEAD.z0 + j * s, J = MEAD.jit, w = MEAD.wear[q], H = grassH(q, now), h = (0.014 + 0.12 * H) * (1 - 0.8 * w) * (snow ? 0.4 : 1);
+    const edge = i <= 1 || j <= 1 || i >= MEAD.nx - 2 || j >= MEAD.nz - 2;
+    const keepTuft = !ruhig || (H > 0.56 && w < 0.25 && (edge || J[q * 4 + 3] < 0.14));
     for (let t = 0; t < 2; t++) {
       const jx = (J[q * 4 + t] - 0.5) * s * 0.9, jz = (J[q * 4 + 1 + t] - 0.5) * s * 0.9;
-      mObj.position.set(x + jx, 0, z + jz); mObj.rotation.set(w * 0.9 * (J[q * 4 + 2] - 0.5), J[q * 4 + 2] * 6.28 + t, w * 0.9 * (J[q * 4 + 3] - 0.5)); mObj.scale.set(0.1 + 0.04 * H, h * (0.8 + 0.4 * J[q * 4 + t]), 0.1 + 0.04 * H); mObj.updateMatrix(); MEAD.mesh.setMatrixAt(k, mObj.matrix);
+      mObj.position.set(x + jx, 0, z + jz); mObj.rotation.set(w * 0.9 * (J[q * 4 + 2] - 0.5), J[q * 4 + 2] * 6.28 + t, w * 0.9 * (J[q * 4 + 3] - 0.5));
+      if (keepTuft && (!ruhig || t === 0)) mObj.scale.set(0.1 + 0.04 * H, h * (0.8 + 0.4 * J[q * 4 + t]), 0.1 + 0.04 * H);
+      else mObj.scale.setScalar(0.0001);
+      mObj.updateMatrix(); MEAD.mesh.setMatrixAt(k, mObj.matrix);
       mCol.copy(base).lerp(mGreen, 0.3 + 0.15 * H).multiplyScalar(0.98 + 0.12 * J[q * 4 + 3 - t]); if (H > 0.55) mCol.lerp(mTall, (H - 0.55) * 0.9); if (w > 0.3) mCol.lerp(mDry, (w - 0.3) * 0.5); MEAD.mesh.setColorAt(k, mCol); k++;
     }
-    const on = bloom && H > 0.5 && w < 0.3 && J[q * 4 + 2] < 0.2 + (H - 0.5) * 0.5;
+    const on = bloom && H > 0.5 && w < 0.3 && J[q * 4 + 2] < (ruhig ? 0.09 : 0.2) + (H - 0.5) * (ruhig ? 0.18 : 0.5);
     mObj.position.set(x + (J[q * 4] - 0.5) * s * 0.9, h * 0.95, z + (J[q * 4 + 1] - 0.5) * s * 0.9); mObj.rotation.set(0, 0, 0); mObj.scale.setScalar(on ? 0.8 + 0.5 * J[q * 4 + 1] : 0.0001); mObj.updateMatrix(); MEAD.fl.setMatrixAt(f++, mObj.matrix);
   }
   MEAD.mesh.instanceMatrix.needsUpdate = true; if (MEAD.mesh.instanceColor) MEAD.mesh.instanceColor.needsUpdate = true; MEAD.fl.instanceMatrix.needsUpdate = true; if (MEAD.fl.instanceColor) MEAD.fl.instanceColor.needsUpdate = true;
