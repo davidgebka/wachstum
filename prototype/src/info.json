@@ -1,15 +1,26 @@
 {
-  "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/09-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.17",
-  "datum": "2026-12-19",
+  "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
+  "version": "0.18",
+  "datum": "2026-12-20",
   "neu": [
-    "Drei Stufen zum Spielen: Zuschauen, Gärtnern und Planen. Ein neues Tutorial führt Schritt für Schritt durch den Garten und schaltet jeden Handgriff erst frei, wenn er dran ist.",
-    "Wasserhahn am Schuppen und Sprenkler, dazu eine Pause (Vesper) für die Figur mit Sitzplatz, Spuren und Tieren.",
-    "Lichterkette und Leiter sitzen richtig, der Schuppen lässt sich drehen. Im Süden leben jetzt Wolle, Willy, Bo, Nala und Luna.",
-    "Regionen mit eigener Pflanzenwahl, Klima, Tieren und Haustieren: Süddeutschland, Ligurien und Japan.",
-    "Aufgeräumte Bedienung: ein Weg zum Schließen und Öffnen, eine Zeitleiste, einheitliche Wörter und größere Tippflächen auf dem Handy."
+    "Ein neuer Look: Der ganze Garten sieht jetzt aus wie aus Papier geschnitten, mit flachen Farben und weichem Licht.",
+    "Die Gärtnerin ist eine Papierpuppe mit neuen Bewegungen: Sie geht, kniet, gräbt, gießt und macht Pause.",
+    "Katzen, Hund und Vögel sind neu gezeichnet, ebenso Gemüse, Blumen, Bäume, Hecken und die Wiese.",
+    "Auf dem Handy läuft der Garten flüssiger.",
+    "Wer die alte Zeichnung mag, findet sie noch unter ?stil=klassisch in der Adresse."
   ],
   "frueher": [
+    {
+      "version": "0.17",
+      "datum": "2026-12-19",
+      "neu": [
+        "Drei Stufen zum Spielen: Zuschauen, Gärtnern und Planen. Ein neues Tutorial führt Schritt für Schritt durch den Garten und schaltet jeden Handgriff erst frei, wenn er dran ist.",
+        "Wasserhahn am Schuppen und Sprenkler, dazu eine Pause (Vesper) für die Figur mit Sitzplatz, Spuren und Tieren.",
+        "Lichterkette und Leiter sitzen richtig, der Schuppen lässt sich drehen. Im Süden leben jetzt Wolle, Willy, Bo, Nala und Luna.",
+        "Regionen mit eigener Pflanzenwahl, Klima, Tieren und Haustieren: Süddeutschland, Ligurien und Japan.",
+        "Aufgeräumte Bedienung: ein Weg zum Schließen und Öffnen, eine Zeitleiste, einheitliche Wörter und größere Tippflächen auf dem Handy."
+      ]
+    },
     {
       "version": "0.16",
       "datum": "2026-12-14",
@@ -66,8 +77,9 @@
     }
   ],
   "geplant": [
-    "Ein einheitlicher Zeichenstil für den ganzen Garten.",
-    "Weitere Regionen: Norddeutschland, Alpenraum und Mittelmeer, jeweils mit den beliebtesten Pflanzen der Gegend.",
+    "Aufräumen nach dem neuen Look: Figur-Editor, Folgen-Knopf, Hecken, Schatten und eine einheitliche Bedienung.",
+    "Eine Weltkarte mit allen Gärten, Kleidung, Zielen und einem Naturbuch.",
+    "Neue Regionen, eine nach der anderen: Ligurien, Japan (Tōhoku) und Island mit einem Gewächshaus.",
     "Später: Hühner, Laufenten und vielleicht Ziege oder Schaf; Frühbeet und Gewächshaus; Samen, Jungpflanzen oder veredelte Pflanzen kaufen."
   ]
 }
