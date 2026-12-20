@@ -6,7 +6,6 @@
 //   Detailstufen nach Gerätepixeln: voll > PX_EINFACH, einfach > PX_PUNKT, sonst einfarbiger Punkt (mindestens PX_MIN, Hysterese HYS).
 // HUND = Dackel-Daumenkino: die Bilder (Pfade der Vektorisierung) werden mit Fellfarben aus dem Charaktermenü auf eine Tafel gemalt; dieselbe Tafel (DOG.m) wie vorher,
 //   darum gelten Licht, Schatten und Antippen unverändert. Pose des Spiels -> Bild: POSE2BILD.
-const TIER_AN = !!(STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].tierAn);
 const KT = (() => {
   if (!TIER_AN || !R || typeof KLEIN_SPEC === 'undefined') return { an: false, add() {}, tick() {}, info: () => null };
   const TAU = Math.PI * 2, D = Math.PI / 180, ZS = 0.012;

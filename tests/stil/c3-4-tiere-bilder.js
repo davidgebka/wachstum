@@ -44,11 +44,11 @@ const PX = +(process.env.PX || 0.5), PZ = +(process.env.PZ || 1.3);
     for (const [k, Wk] of Object.entries(info.arten)) {
       for (let z = 0; z < 2; z++) {
         await page.evaluate(([k, zu]) => window.__api.tier({ liste: [{ kind: k, x: window.__PX, z: window.__PZ, lv: 2, zust: zu, sg: 1 }] }), [k, AKT[k][z]]);
-        await aufn(`${k}-gross${z}`, 0.5 * Wk, 170 / Wk, 300, 240);
+        await aufn(`${k}-gross${z}`, (/^(schnecke|wurm|marienkaefer)$/.test(k) ? 0.2 : /falter|pfau|kohl/.test(k) ? 0.62 : 0.45) * Wk, 170 / Wk, 300, 240);
       }
       for (const [lv, px] of [[0, 3], [1, 10], [2, 24]]) {
         await page.evaluate(([k, lv]) => window.__api.tier({ liste: [{ kind: k, x: window.__PX, z: window.__PZ, lv, zust: {}, sg: 1 }] }), [k, lv]);
-        await aufn(`${k}-px${lv}`, 0.35 * Wk, px / Wk, 64, 48);
+        await aufn(`${k}-px${lv}`, (/falter|pfau|kohl/.test(k) ? 0.5 : 0.3) * Wk, px / Wk, 40, 30);
       }
     }
     await page.evaluate(() => window.__api.tier(null));
@@ -60,6 +60,18 @@ const PX = +(process.env.PX || 0.5), PZ = +(process.env.PZ || 1.3);
     }
     for (const fell of felle) { await page.evaluate(([fell]) => window.__api.hund({ pose: 'sit0', fur: fell, x: window.__PX, z: window.__PZ }), [fell]); await aufn(`fell-${fell}`, 0.2, 330, 300, 230); }
     await page.evaluate(() => window.__api.hund(null));
+    // Katzen (Nachbarskatzen, eigene Katzen in allen Fellen) und Vögel/Schwalben: die gemalten Tafeln nebeneinander auf Rasengrund (2-fach vergrößert)
+    const PARA = (art) => window.__api.tx((o) => {
+      const L = [], VOEGEL = /^(amsel|rotk|meise|spatz|feldsp|star|blaumeise|elster|taube|kraehe|buchfink|gruenfink|rotschw|stieglitz|moench|kleiber|specht|gimpel|bergfink|zeisig|rauchschw|mehlschw|segler)(stand|peck|fly|0|1)/;
+      const catPoses = [['walk', 4], ['sit', 1], ['blink', 1], ['sleep', 2], ['dig', 2], ['belly', 2]];
+      if (art === 'katzen') { ['willy', 'luna', 'bo', 'nala'].forEach((w) => catPoses.forEach(([p, n]) => { for (let f = 0; f < n; f++) L.push([o.catTex(w, p + f).image, 1]); }));
+        Object.keys(o.CATFUR).forEach((fur) => catPoses.forEach(([p, n]) => { for (let f = 0; f < n; f++) L.push([o.petCatTex(fur, p + f).image, 1]); })); }
+      else window.__api.faunaTex().filter(([k]) => VOEGEL.test(k)).forEach(([k, im]) => L.push([im, 1]));
+      const cell = art === 'katzen' ? [160, 120, 10] : [112, 80, 10], cols = cell[2], rows = Math.ceil(L.length / cols), cv = document.createElement('canvas'); cv.width = cols * cell[0]; cv.height = rows * cell[1]; cv.id = 'parade2'; cv.style.cssText = 'position:absolute;left:0;top:0;z-index:99999';
+      const g = cv.getContext('2d'); g.fillStyle = '#9db57a'; g.fillRect(0, 0, cv.width, cv.height); g.imageSmoothingQuality = 'high';
+      L.forEach(([im], i) => { const k = Math.min(cell[0] / im.width, cell[1] / im.height); g.drawImage(im, (i % cols) * cell[0] + (cell[0] - im.width * k) / 2, Math.floor(i / cols) * cell[1] + (cell[1] - im.height * k) / 2, im.width * k, im.height * k); });
+      document.body.appendChild(cv); return L.length; });
+    for (const art of ['katzen', 'voegel']) { const n = await page.evaluate(PARA, art); await page.locator('#parade2').screenshot({ path: path.join(OUT, 'parade-' + art + '.png') }); await page.evaluate(() => document.querySelector('#parade2').remove()); console.log(art, n); }
     if (fehler.length) { console.error('Fehler im Spiel:\n' + fehler.join('\n')); rc = 1; }
     await browser.close();
   } catch (e) { console.error(e); rc = 1; } finally { if (srv) srv.kill(); }

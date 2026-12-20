@@ -248,6 +248,12 @@ Automatisch, für jedes neue Teil und jede Bewegung:
 - Größe: Gesamt-SVG je Figur unter 200 KB (Gärtnerin: 180 KB für drei Ansichten).
 - Für Etappe 3 wie bisher: Build ohne Abweichung, Vergleichsstand unverändert, volle Testreihe.
 
+### Tiere im Spiel (C3-4)
+
+- **Kleintiere** (Falter, Hummel, Biene, Marienkäfer, Schnecke, Wurm) laufen im Spiel nach den Vorlagen aus Variante 26 (`KLEIN_SPEC`), mit drei Stufen nach Gerätepixeln: voll (über 16 px), einfach (5 bis 16 px), Punkt (unter 5 px, nie kleiner als 2,5 px, Hysterese 1,15). Die Größe der Tiere ist im Spiel nicht die echte mal 1,5 des Mockups: die Spielfigur ist 0,6 hoch für 1,6 m, der stärkste Zoom (2400 px je Meter) machte einen echten Marienkäfer nur 11 px lang. Es bleiben die Maße der bisherigen Sprites (Tabelle `GROESSE` in `66b-tiere-papier.js`), nicht größer als vorher.
+- **Hund:** Dackel-Daumenkino aus Variante 25. Fellrollen: `B` Fell, `Bd` dunkel (Ohr, fernes Bein), `Bh` hell (Schnauze, Pfoten); `C K P R Y` bleiben aus der Palette (Bauch, Nase und Auge, Zunge und Wange, Halsband, Marke). Haben Fell und dunkle Stufe denselben Ton (schwarz), wird die dunkle Stufe leicht aufgehellt, damit sich fernes Bein und Ohr abheben. Stehohren, Ringelschwanz, Busch- und Stummelrute und Fellflecken gibt es im Daumenkino nicht.
+- **Katzen, Vögel, Schwalben:** eigene Zeichenfunktionen für Papierschnitt (`65b-tiere-papier-zeichnung.js`): Linien als gefüllte Bänder und Sicheln, Fell in Grundton, Bauch hell, Abzeichen dunkel, ferne Teile in der dunklen Stufe (Mischung wie in der Palette), runde Augen mit Glanzpunkt, kein Umriss.
+
 ## 10. Offen
 
 

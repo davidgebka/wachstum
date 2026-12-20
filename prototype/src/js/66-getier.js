@@ -4,7 +4,8 @@
 // Antippen erklärt ein Tier, streichelt die Katze oder sammelt Schnecken ab (derselbe Befehl wie der Knopf im Beet).
 const SZGC = STYLE.g('szene'); // Farben der Szene im Stil-Paket (00d-stil-bauten.js)
 const faunaG = new THREE.Group(); scene.add(faunaG);
-const hiTex = (w, h, draw) => spriteTex(w * 2, h * 2, (g) => { g.scale(2, 2); g.lineCap = 'round'; g.lineJoin = 'round'; draw(g); });
+const HIF = TIER_AN ? 3 : 2; // Auflösung der gemalten Tafeln: in papier 3-fach (Papierschnitt-Formen sind scharf)
+const hiTex = (w, h, draw) => spriteTex(w * HIF, h * HIF, (g) => { g.scale(HIF, HIF); g.lineCap = 'round'; g.lineJoin = 'round'; draw(g); });
 const flatGeo = new THREE.PlaneGeometry(1, 1); flatGeo.translate(0, 0.5, 0);
 const mkFlat = (w, h) => { const m = new THREE.Mesh(flatGeo, new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.3, side: THREE.DoubleSide })); m.userData.w = w; m.userData.h = h; m.visible = false; faunaG.add(m); return STYLE.brett(m, { schatten: w >= 0.3 }); };
 // Zeichenhilfen
@@ -35,6 +36,7 @@ const catTail = (g, x0, y0, cx, cy, x1, y1) => { fQ(g, CATC.fur, 7.5, x0, y0, cx
 const catLeg = (g, x, y0, dx, col) => { fL(g, col, 7.5, [[x, y0], [x + dx * 0.5, y0 + 12], [x + dx, 89]]); fE(g, x + dx + 2, 90.5, 5.2, 3, CATC.light); };
 const catStripes = (g, xs, y, len, tilt) => xs.forEach((x, i) => (CATC.patch ? fE(g, x + 1, y + len * 0.55, 6.5, len * 0.55 + 2, CATC.patch[i % 2], (tilt || 0) * 0.08) : CATC.stripe === false ? null : fQ(g, CATC.dark, 3, x, y, x + 2 + (tilt || 0), y + len * 0.5, x - 1, y + len)));
 const drawCat = (g, pose, f) => {
+  if (TIER_AN) return drawCatP(g, CATC, GETC, pose, f);
   const C = CATC;
   if (pose === 'walk') {
     const ph = f / 4 * Math.PI * 2, s = Math.sin(ph), by = 58 - Math.abs(Math.cos(ph)) * 1.5;
@@ -137,6 +139,7 @@ const birdHead = (g, C, hx, hy, r) => {
   if (C.neck) fE(g, hx - 2.5, hy + 5.5, 2.6, 1.7, C.neck);
 };
 const drawBird = (g, k, pose, f) => {
+  if (TIER_AN) return drawBirdP(g, BIRD[k], GETC, pose, f);
   const C = BIRD[k], rnd = C.round ? 1.15 : 1, tl = C.tl || 1;
   const long = tl > 1.3; g.save(); if (long) { g.translate(7, 5.5); g.scale(0.85, 0.85); } // langer Schwanz: etwas kleiner und nach rechts, damit er ins Bild passt
   const tailP = (pts) => pts.map(([x, y], i) => (i === 1 || i === 2 ? [pts[0][0] + (x - pts[0][0]) * tl, pts[0][1] + (y - pts[0][1]) * tl] : [x, y]));
@@ -173,6 +176,7 @@ const BIRDT = {}; Object.keys(BIRD).forEach((k) => { [['stand', 2], ['peck', 2],
 // Mauersegler ganz dunkel mit Sichelflügeln
 const AIR = { rauchschw: Object.assign({ fork: 1 }, GETC.luft.rauchschw), mehlschw: Object.assign({}, GETC.luft.mehlschw), segler: Object.assign({ sickle: 1 }, GETC.luft.segler) };
 const drawAir = (g, A, f) => {
+  if (TIER_AN) return drawAirP(g, A, GETC, f);
   fP(g, A.back, A.fork ? [[18, 13], [2, 8], [12, 14], [2, 20], [18, 16]] : [[18, 13], [7, 10], [11, 14.5], [7, 19], [18, 16]]);
   const wing = (up) => (A.sickle ? (up ? [[22, 12], [3, 3], [10, 2], [33, 11]] : [[22, 15], [3, 26], [10, 27], [33, 16]]) : (up ? [[22, 12], [10, 1], [16, 1], [33, 11]] : [[22, 15], [12, 27], [18, 27], [33, 16]]));
   if (!f) fP(g, A.wing, wing(true));
