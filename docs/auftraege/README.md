@@ -164,7 +164,7 @@ Bekannte Punkte zum Start: Tutorialbox verdeckt auf dem Handy die Knöpfe oben r
 - **Vergleichsblatt:** `docs/stil/c3-7-paletten.jpg` (Sommer, Beet nah, Herbst, Nacht; papier | acht | acht-flach); Skript `tests/stil/c3-7-paletten.py` (`--aufnehmen` nimmt neu auf), `bildvergleich.js` kennt dafür `BV_PALETTE`.
 - **Anleitung:** `docs/stil/regelwerk.md`, Abschnitt „Paletten ausprobieren“.
 - **Prüfung:** Standard unverändert: `sued-sommer`, `sued-sommer-handy`, `sued-beet-nah`, `sued-nacht`, `sued-regen` in papier aufgenommen (`BV_OUT`), pixelgleich zu `stil/bildvergleich/papier/` (Unterschied leer). Konsole bei `?palette=quatsch`: Warnung, keine Fehler.
-- **Offen:** Regionspakete (Ligurien, Japan) bringen eigene Boden- und Szenenfarben mit, die Palette ändert sie nicht, wo das Paket gewinnt (in papier setzt sich der Stil über das Paket, die Region-Rollen eigener Pakete gehen an der Palette vorbei). Der Papierschatten der gemalten Tiertafeln gilt ab Laden (wie bei C3-6), das passt zum Laden mit Wahl. UI bleibt klassisch (nicht Teil der Palette).
+- **Offen:** Kontrast Frucht rot/Erde in `acht` schwach (1,33), nicht nachgebessert; die UI-Farben bleiben klassisch und gehören nicht zur Palette; die gemalten Tiertafeln tragen den Papierschnitt-Wert beim Laden (wie C3-6). Volle Testreihe 225 von 225 grün (16,3 min), `vergleichen` klassisch 26 Szenen 0 (bekannte 2 Pixel `sued-regen`, 2 `sued-garten-winter`).
 
 ## Etappe 4: Weltkarte und Meine Gärten (D3, R8, A3)
 **Status:** wartet auf Etappe 3. Braucht den neuen Look für die Weltkarte. Die Regionsnamen in Landessprache stehen in `11-roadmap.md` (D3).
