@@ -65,7 +65,8 @@ const SZ = [
       let p = v;
       if (ans === 'nest' || ans === 'futter') p = await page.evaluate((ans) => window.__api.tx((o) => { const m = ans === 'nest' ? o.nestBox : o.feeder; return { x: m.position.x, y: m.position.y + 0.1, z: m.position.z, ppm: 420 }; }), ans);
       if (!p) { console.log(name, 'nicht gefunden'); continue; }
-      await page.evaluate((p) => { window.__anim({ tx: p.x, ty: p.y, tz: p.z, ppm: p.ppm, az: window.__st.az, el: window.__st.el }); window.__schritt(60); }, p);
+      const AV = { igel: [215, 70], laub: [215, 70], nest: [Number(process.env.BV_NAZ || 35), 22], futter: [35, 22] }[ans] || [null, null];
+      await page.evaluate(([p, av]) => { window.__anim({ tx: p.x, ty: p.y, tz: p.z, ppm: p.ppm, az: av[0] == null ? window.__st.az : av[0], el: av[1] == null ? window.__st.el : av[1] }); window.__schritt(60); }, [p, AV]);
       const sz = await page.evaluate(() => ({ w: window.innerWidth, h: window.innerHeight }));
       await page.screenshot({ path: path.join(OUT, name + '.png'), clip: { x: sz.w / 2 - W / 2 - 100, y: sz.h / 2 - H / 2, width: W, height: H } });
       console.log(name, 'ok');

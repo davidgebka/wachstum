@@ -159,7 +159,7 @@ const pbSchreiben = (nm, i, fx, fy, fz, x0, y0, x1, y1, r, op, top) => { // ein 
   const ox = [x0, x1, x1, x0], oy = [y0, y0, y1, y1], ux = [r.u0, r.u1, r.u1, r.u0], uy = [r.v0, r.v0, r.v1, r.v1];
   for (let k = 0; k < 4; k++) { const j = o + k; P[j * 3] = fx; P[j * 3 + 1] = fy; P[j * 3 + 2] = fz; UV[j * 2] = ux[k]; UV[j * 2 + 1] = uy[k]; O[j * 2] = ox[k]; O[j * 2 + 1] = oy[k]; A[j] = op; T[j] = top; }
 };
-const pbFertig = (nm, n) => { const g = nm.g; ['position', 'uv', 'aOff', 'aOp', 'aTop'].forEach((a) => { g.attributes[a].needsUpdate = true; }); g.setDrawRange(0, n * 6); nm.n = n; };
+const pbFertig = (nm, n) => { const g = nm.g; ['position', 'uv', 'aOff', 'aOp', 'aTop', 'aTint', 'aB', 'aLit'].forEach((a) => { g.attributes[a].needsUpdate = true; }); g.setDrawRange(0, n * 6); nm.n = n; };
 // Je Bild vor dem Zeichnen: Kameravektoren, Stufen nach Gerätepixeln, Vierecke in die Netze schreiben, Tafelseiten bei Änderung hochladen
 const pbTick = () => {
   if (!PB.an) return;
