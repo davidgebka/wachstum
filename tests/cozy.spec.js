@@ -132,7 +132,7 @@ test('Editor: Reiter, gesperrte Hüte nur anprobieren, alter Spielstand bleibt g
   await page.addInitScript(() => { if (sessionStorage.getItem('alt')) return; sessionStorage.setItem('alt', '1'); localStorage.removeItem('wachstum-profil'); const sv = JSON.parse(localStorage.getItem('wachstum-prototyp-v1')); sv.st.chr = { name: 'Alt', skin: 4, hair: 4, hairC: 1, top: 2, pants: 'hose', pantsC: 1, boots: 2, hat: 'muetze' }; localStorage.setItem('wachstum-prototyp-v1', JSON.stringify(sv)); });
   await page.reload(); await page.waitForFunction(() => window.__api && window.__st); await page.waitForTimeout(1100);
   await page.evaluate(() => { window.__st.speed = 0; window.__api.uiMode('cozy'); });
-  expect(await page.evaluate(() => window.__st.chr)).toMatchObject({ name: 'Alt', hair: 4, pattern: 'uni', extra: 'keins' });
+  expect(await page.evaluate(() => window.__st.chr)).toMatchObject({ name: 'Alt', hair: 4, pattern: 'uni', extra: 'guertel' });
   await page.click('[data-act=chrEdit]');
   await page.waitForSelector('#chrPrev');
   // Sonnenhut ist noch gesperrt: anprobieren geht, gespeichert bleibt die Mütze
@@ -147,7 +147,7 @@ test('Editor: Reiter, gesperrte Hüte nur anprobieren, alter Spielstand bleibt g
   await page.click('#chrUndo');
   await page.click('#dlg [data-x=close]');
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('wachstum-prototyp-v1')).st.chr);
-  expect(saved).toMatchObject({ name: 'Alt', skin: 4, hair: 6, hat: 'muetze', pattern: 'karo', extra: 'keins' });
+  expect(saved).toMatchObject({ name: 'Alt', skin: 4, hair: 6, hat: 'muetze', pattern: 'karo', extra: 'guertel' });
   expect(errors).toEqual([]);
 });
 

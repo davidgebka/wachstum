@@ -29,5 +29,5 @@ const darstHtml = () => {
     + '<h3>Technik</h3><p class="dsHint" id="dsTechnik">' + esc(darstTechnik()) + '</p></div>';
 };
 ACT.darst = () => modal(darstHtml(), (el) => {
-  el.querySelectorAll('#dsPal button').forEach((b) => { b.onclick = () => { if (b.getAttribute('aria-pressed') === 'true') return; darstNeu(() => { if (b.dataset.v === 'standard') localStorage.removeItem('wachstum-palette'); else localStorage.setItem('wachstum-palette', b.dataset.v); }); }; });
+  el.querySelectorAll('#dsPal button').forEach((b) => { b.onclick = () => { if (b.getAttribute('aria-pressed') === 'true') return; darstNeu(() => { localStorage.setItem('wachstum-palette', b.dataset.v); }); }; });
 });

@@ -9,15 +9,18 @@ dlg.addEventListener('close', () => { if (dlgClose) { const f = dlgClose; dlgClo
 // kleine Meldung unten
 // Meldungen ohne Knopf warten kurz, wenn gerade eine andere zu lesen ist.
 // Eine Meldung mit Knopf („Rückgängig“ …) wird nicht überschrieben: was währenddessen kommt, wartet dahinter
-let toastT = 0, toastUndo = false, toastAt = 0, toastQT = 0; const toastQ = [];
-const toastEnd = () => { clearTimeout(toastT); $('#toast').classList.remove('on'); toastUndo = false; if (toastQ.length) { clearTimeout(toastQT); toastQT = setTimeout(toastNext, 250); } };
+let toastT = 0, toastUndo = false, toastAt = 0, toastHold = 0, toastQT = 0; const toastQ = [];
+const toastEnd = () => { clearTimeout(toastT); $('#toast').classList.remove('on'); toastUndo = false; toastHold = 0; if (toastQ.length) { clearTimeout(toastQT); toastQT = setTimeout(toastNext, 250); } };
 const toast = (t, fn, label, ms, vorn) => { // vorn: sofort zeigen (Antwort auf den eigenen Knopf), was wartet, kommt danach
   const el = $('#toast'), now = performance.now();
-  if (!fn && !vorn && (toastUndo || (el.classList.contains('on') && now - toastAt < 1600))) { if (toastQ.length < 8) toastQ.push(t); if (!toastUndo) { clearTimeout(toastQT); toastQT = setTimeout(toastNext, 1700 - (now - toastAt)); } return; }
+  if (!fn && !vorn && (toastUndo || (el.classList.contains('on') && now < toastHold))) { if (toastQ.length < 8) toastQ.push(t); if (!toastUndo) { clearTimeout(toastQT); toastQT = setTimeout(toastNext, Math.max(100, toastHold - now + 100)); } return; }
   el.textContent = t; el.classList.toggle('act', !!fn); toastAt = now; toastUndo = !!fn;
+  toastHold = now + (vorn && ms ? Math.min(ms, 3600) : 1600);
   if (fn) { const b = document.createElement('button'); b.textContent = label || 'Rückgängig'; b.onclick = () => { toastEnd(); fn(); }; el.appendChild(b); }
-  // Handy: über dem Blatt statt über Listen und Zeitknöpfen
-  el.style.bottom = window.matchMedia('(max-width:820px)').matches ? Math.max(12, Math.round(innerHeight - $('aside').getBoundingClientRect().top + 10)) + 'px' : '';
+  // Über Handy-Blatt sowie über sichtbaren #brushBar / #placeBar halten, damit nichts verdeckt wird
+  let bot = window.matchMedia('(max-width:820px)').matches ? Math.max(12, Math.round(innerHeight - $('aside').getBoundingClientRect().top + 10)) : 0;
+  ['#brushBar', '#placeBar'].forEach((s) => { const b = $(s); if (b && getComputedStyle(b).display !== 'none') { const r = b.getBoundingClientRect(); if (r.height > 1) bot = Math.max(bot, Math.round(innerHeight - r.top + 10)); } });
+  el.style.bottom = bot ? bot + 'px' : '';
   el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(toastEnd, ms || (fn ? 6000 : toastQ.length ? 2200 : 3600)); // wartet mehr, geht es schneller
 };
 const toastNext = () => { const t = toastQ.shift(); if (t) toast(t); };

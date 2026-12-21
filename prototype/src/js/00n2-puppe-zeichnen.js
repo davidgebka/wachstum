@@ -64,11 +64,11 @@ const NATIV_PUP = (() => {
 
     // Blickwinkel bestimmen: ex.angle ('f'|'q'|'s'|'qb'|'b') > back/side
     let angle = (ex && ex.angle) || (back ? 'b' : (ex && ex.side ? 's' : 'f'));
-    const expr = (ex && ex.expr) || (blink ? 'blink' : pose === 'basket' || pose === 'reach' ? 'happy' : pose === 'dig' || pose === 'rake' || pose === 'water' ? 'focused' : 'neutral');
+    const expr = (ex && ex.expr) || (blink ? 'blink' : pose === 'sit' && f % 4 === 2 ? 'blink' : pose === 'basket' || pose === 'reach' || (pose === 'sit' && f % 4 === 1) ? 'happy' : pose === 'dig' || pose === 'rake' || pose === 'water' ? 'focused' : 'neutral');
 
     // Lauf-/Arbeits-Phasen
     const wk = pose === 'walk' ? [0.75, 0, -0.75, 0][f % 4] : 0;
-    const bob = pose === 'walk' ? (f % 2 ? -3 : 1) : (pose === 'idle' && f % 2 ? -1.5 : 0);
+    const bob = pose === 'walk' ? (f % 2 ? -3 : 1) : (pose === 'sit' ? [0, -2.5, 0.8, -1.2][f % 4] : (pose === 'idle' && f % 2 ? -1.5 : 0));
     const kneel = pose === 'kneel' ? 28 : (pose === 'sit' ? 22 : 0);
     return { P, angle, expr, skin, hair, hairCol, beard, glasses, freckles, belt, neckScarf, hat, top, topCol, pattern, bottom, bottomCol, boots, bootCol, stride: wk, armSwing: wk * 0.42, bob, kneel, pose, f, hold: (ex && ex.hold) || '', tool: (ex && ex.tool) || '' };
   };

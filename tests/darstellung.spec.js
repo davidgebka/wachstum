@@ -37,7 +37,9 @@ test('Palette wählen hält die Palette, Standard stellt zurück', async ({ page
 
 test('Figur antippen öffnet das Objektmenü, „Aussehen ändern“ den Editor; „Figur anpassen“ in Mehr', async ({ page }) => {
   const errors = await gaertnern(page);
-  const xy = await page.evaluate(() => window.__api.tx((o) => { const [x, y] = o.proj(o.FIG.x, 0.9, o.FIG.z), r = document.querySelector('#stage').getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; }));
+  await page.evaluate(() => { window.__api.figAt(0, 1.8); window.__st.follow = false; });
+  await page.waitForTimeout(250);
+  const xy = await page.evaluate(() => window.__api.tx((o) => { const [x, y] = o.proj(o.FIG.x, 0.45, o.FIG.z), r = document.querySelector('#stage').getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; }));
   await page.mouse.click(xy.x, xy.y);
   await expect(page.locator('#objMenu')).toBeVisible();
   await expect(page.locator('#objMenu [data-o=chr]')).toHaveText('Aussehen ändern');
