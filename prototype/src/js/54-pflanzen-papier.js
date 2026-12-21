@@ -150,9 +150,10 @@ const pbNetz = (s, blob, capQ) => {
   const m = new THREE.ShaderMaterial({ uniforms: U, vertexShader: PB_VS, fragmentShader: blob ? PB_BFS : PB_FS, side: THREE.DoubleSide, transparent: !!blob, depthWrite: !blob });
   const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; mesh.userData.stilSchatten = 1; if (blob) mesh.renderOrder = -1; PB.gruppe.add(mesh); return { mesh, g, n: 0, U };
 };
+// Alpha-to-Coverage ist seit Etappe 3b generell aus (behebt auch das PowerVR-Problem auf Davids Handy: unsichtbare Bäume durch Treiberfehler).
 const pbInit = () => {
   PB.an = false; if (!PPAP || PB.fall || !STYLE.nachU || !R || !STYLE.brettAn) return false;
-  PB.cap = Math.max(64, cells.length * 2); PB.uR = { value: new THREE.Vector3(1, 0, 0) }; PB.uU = { value: new THREE.Vector3(0, 1, 0) };
+  PB.a2c = false; PB.cap = Math.max(64, cells.length * 2); PB.uR = { value: new THREE.Vector3(1, 0, 0) }; PB.uU = { value: new THREE.Vector3(0, 1, 0) };
   if (PB.gruppe) { scene.remove(PB.gruppe); PB.gruppe.children.forEach((m) => m.geometry.dispose()); }
   kReset(); PB.gruppe = new THREE.Group(); scene.add(PB.gruppe); PB.netze = []; PB.blob = pbNetz(null, true); PB.an = true; return true;
 };
