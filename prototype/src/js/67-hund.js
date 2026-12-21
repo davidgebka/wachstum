@@ -6,6 +6,7 @@
 // Hier: Zeichnung, Laufen, Katzen verjagen, Graben, Flecken, Buddelecke.
 // 128 × 96, Boden unten, Blick nach rechts
 const drawDog = (g, o, pose, f) => {
+  if (typeof NATIV_TIER_AN !== 'undefined' && NATIV_TIER_AN) { NATIV_TIER.drawDog(g, o, pose, f); return; }
   const [fur, dark, light, spots] = DOGFUR[o.fur] || DOGFUR.braun, ink = HAUSC.hundTinte;
   const leg = (x, y0, dx, col) => { fL(g, col, 7, [[x, y0], [x + dx * 0.5, y0 + 11], [x + dx, 88]]); fE(g, x + dx + 2, 89.5, 4.6, 2.6, col === fur ? light : dark); };
   const ear = (x, y, up) => (o.ears === 'steh' || up ? fP(g, dark, [[x - 6, y + 2], [x - 2, y - 15], [x + 4, y + 1]]) : fE(g, x - 4, y + 7, 4.6, 10, dark, 0.35));
@@ -59,7 +60,7 @@ const DOGPOSES = [['walk', 4], ['pee', 1], ['sit', 2], ['bark', 1], ['lie', 2], 
 const DOG = { m: mkFlat(0.42, 0.315), x: 0, z: 0, st: 'idle', path: [], walk: 0, t0: 0, next: 0, key: '', tex: {}, day: -1, done: {}, chaseT: 0, barkT: 0 };
 const dogTexFor = (pose) => {
   const o = DOG.test && DOG.test.fur ? Object.assign({}, GARD.dog, { fur: DOG.test.fur }) : GARD.dog, key = o.fur + o.ears + o.tail; if (DOG.key !== key) { DOG.key = key; DOG.tex = {}; }
-  if (!DOG.tex[pose]) { const p = pose.replace(/\d+$/, ''), f = +(pose.match(/\d+$/) || [0])[0]; DOG.tex[pose] = (HUND.an && HUND.tex(pose, o)) || hiTex(128, 96, (g) => drawDog(g, o, p, f)); }
+  if (!DOG.tex[pose]) { const p = pose.replace(/\d+$/, ''), f = +(pose.match(/\d+$/) || [0])[0]; DOG.tex[pose] = (!(typeof NATIV_TIER_AN !== 'undefined' && NATIV_TIER_AN) && HUND.an && HUND.tex(pose, o)) || hiTex(128, 96, (g) => drawDog(g, o, p, f)); }
   return DOG.tex[pose];
 };
 const dogGo = (x, z) => { buildGrid(); let a = gIdx(DOG.x, DOG.z); if (a < 0 || !GRID.free[a]) a = nearestFree(DOG.x, DOG.z); const b = nearestFree(x, z), p = astar(a, b); DOG.path = p ? p.slice(1) : []; return !!p; };

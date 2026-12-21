@@ -36,6 +36,7 @@ const catTail = (g, x0, y0, cx, cy, x1, y1) => { fQ(g, CATC.fur, 7.5, x0, y0, cx
 const catLeg = (g, x, y0, dx, col) => { fL(g, col, 7.5, [[x, y0], [x + dx * 0.5, y0 + 12], [x + dx, 89]]); fE(g, x + dx + 2, 90.5, 5.2, 3, CATC.light); };
 const catStripes = (g, xs, y, len, tilt) => xs.forEach((x, i) => (CATC.patch ? fE(g, x + 1, y + len * 0.55, 6.5, len * 0.55 + 2, CATC.patch[i % 2], (tilt || 0) * 0.08) : CATC.stripe === false ? null : fQ(g, CATC.dark, 3, x, y, x + 2 + (tilt || 0), y + len * 0.5, x - 1, y + len)));
 const drawCat = (g, pose, f) => {
+  if (typeof NATIV_TIER_AN !== 'undefined' && NATIV_TIER_AN) { NATIV_TIER.drawCat(g, CATC, GETC, pose, f); return PSC.tafel(g.canvas, g.getTransform().a); }
   if (TIER_AN) { drawCatP(g, CATC, GETC, pose, f); return PSC.tafel(g.canvas, g.getTransform().a); }
   const C = CATC;
   if (pose === 'walk') {
