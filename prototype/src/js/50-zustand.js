@@ -129,6 +129,10 @@ const sanData = () => {
 // Profil über den Garten legen: Figur und Einstellungen gelten in jedem Garten (nicht beim Neuladen im Editor)
 const applyProfile = () => { if (!store || HOT.st || !PROFILE.st) return; PROF.forEach((k) => { if (k in PROFILE.st) st[k] = PROFILE.st[k]; }); };
 loadSaved(); applyProfile(); sanData();
+// Ältere Ligurien-Spielstände vor v0.23 hatten noch das Süddeutschland-Startlayout (Gemüsebeet West)
+if (REGK === 'lig' && GARD.beds && GARD.beds[0] && GARD.beds[0].name === 'Gemüsebeet West' && (!GARD.deko || !GARD.deko.length)) {
+  GARD = G0(); ACTS = []; TACTS = []; buildModel(); save();
+}
 // Region wechseln (R2): Garten und Profil speichern, neue Region ins Profil, Seite neu laden. Jeder Garten behält seinen Stand.
 let REGNEXT = null; // Region nach dem Neuladen: das Speichern beim Verlassen der Seite (pagehide) darf sie nicht zurücksetzen
 const switchRegion = (k) => { if (!REGIONS[k] || k === REGK || !store) return false; save(); REGNEXT = k; let p = {}; try { p = JSON.parse(store.getItem(PKEY) || '{}') || {}; } catch (e) { p = {}; } p.v = 1; p.reg = k; p.unlocks = PROFILE.unlocks; store.setItem(PKEY, JSON.stringify(p)); location.reload(); return true; };

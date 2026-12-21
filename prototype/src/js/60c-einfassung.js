@@ -29,19 +29,21 @@ const edgeSide = (kind, s, soilCol) => {
   const put = (geo, c, u, v, y, l, h, t, rot, tilt) => { P.set(g.ax + ux * u + nx * v, y, g.az + uz * u + nz * v); Q.setFromEuler(E.set(tilt || 0, ang + (rot || 0), 0, 'YXZ')); S.set(l, h, t); items.push([geo, M.clone().compose(P, Q, S), c]); };
   let mats;
   if (kind === 'trockenmauer') {
-    // flache Bruchsteinmauer: drei Lagen unregelmäßiger Steine, nach oben etwas schmaler, darauf flache Deckplatten; zusammen etwa 0,7 m
-    mats = EDGESTONE.map((c) => lam(c));
+    // Regionale Bruchsteinmauer (muro a secco): warme, harmonische Naturtöne statt harter Kontraste
+    const wp = (typeof REG !== 'undefined' && REG && REG.props && Array.isArray(REG.props.wallStones) && REG.props.wallStones.length) ? REG.props.wallStones : EDGESTONE;
+    mats = wp.map((c) => lam(c));
+    const hScale = 0.72; // angenehme Terrassen-Mauerhöhe (~0,52 m)
     let y0 = 0;
     for (let c = 0; c < 3; c++) {
-      const hc = 0.2 + 0.015 * (c === 1 ? 1 : 0), dep = EDGEW - 0.04 * c;
-      for (let u = c % 2 ? -0.12 : 0; u < L;) {
-        const l0 = 0.24 + 0.26 * r(), l = Math.min(l0, L - Math.max(0, u)), u0 = Math.max(0, u), h = hc * (0.85 + 0.3 * r());
-        if (l > 0.06) put(edgeBox, Math.floor(r() * mats.length), u0 + l / 2, (r() - 0.5) * 0.04, y0 + h / 2, l - 0.012, h, dep * (0.9 + 0.12 * r()), (r() - 0.5) * 0.12);
+      const hc = (0.16 + 0.015 * (c === 1 ? 1 : 0)) * hScale, dep = EDGEW - 0.035 * c;
+      for (let u = c % 2 ? -0.14 : 0; u < L;) {
+        const l0 = 0.28 + 0.28 * r(), l = Math.min(l0, L - Math.max(0, u)), u0 = Math.max(0, u), h = hc * (0.9 + 0.16 * r());
+        if (l > 0.08) put(edgeBox, Math.floor(r() * mats.length), u0 + l / 2, (r() - 0.5) * 0.025, y0 + h / 2, l - 0.008, h, dep * (0.95 + 0.08 * r()), (r() - 0.5) * 0.05);
         u += l0;
       }
       y0 += hc;
     }
-    for (let u = 0; u < L;) { const l0 = 0.3 + 0.25 * r(), l = Math.min(l0, L - u), h = 0.06 + 0.04 * r(); if (l > 0.06) put(edgeBox, Math.floor(r() * mats.length), u + l / 2, (r() - 0.5) * 0.03, y0 + h / 2 - 0.005, l - 0.01, h, EDGEW * (1 + 0.08 * r()), (r() - 0.5) * 0.1); u += l0; }
+    for (let u = 0; u < L;) { const l0 = 0.36 + 0.28 * r(), l = Math.min(l0, L - u), h = 0.055; if (l > 0.08) put(edgeBox, Math.floor(r() * mats.length), u + l / 2, (r() - 0.5) * 0.015, y0 + h / 2 - 0.004, l - 0.006, h, EDGEW * 1.04, (r() - 0.5) * 0.03); u += l0; }
   } else {
     // Bambuszaun: dicht gestellte Stangen verschiedener Länge, außen und innen zwei Querstangen mit dunklen Bindungen
     mats = EDGEBAMBOO.map((c) => lam(c)); mats.push(lam(EINC.bambusBand), lam(EINC.bambusLaub));
@@ -59,25 +61,37 @@ const edgeSide = (kind, s, soilCol) => {
 };
 let edgeK = '';
 const edgeTick = () => {
-  const kind = REG.edge, hs = (GARD.hedges || []).map((H) => H.s).join(''), key = [kind, GARD.lawn.w, GARD.lawn.d, hs, st.roots].join('|');
+  const kind = REG.edge, hs = (GARD.hedges || []).map((H) => H.s).join(''), key = [kind, GARD.lawn.w, GARD.lawn.d, hs, st.roots, (typeof REGK !== 'undefined' ? REGK : 'sued')].join('|');
   if (key !== edgeK) {
     edgeK = key;
     Object.keys(EDGE3).forEach((s) => { const G = EDGE3[s]; if (!G) return; scene.remove(G); G.traverse((o) => { if (o.geometry) o.geometry.dispose(); }); (G.userData.mats || []).forEach((m) => m.dispose()); EDGE3[s] = null; });
     while (EDGESOIL.children.length) { const o = EDGESOIL.children.pop(); o.geometry.dispose(); o.material.dispose(); }
     if (st.roots || (kind !== 'trockenmauer' && kind !== 'bambus')) return;
-    const sides = ['N', 'W', 'O', 'S'].filter((s) => !hs.includes(s)), soilM = lam(EINC.kantenSockel != null ? EINC.kantenSockel : GRD.soil[0]);
+    const rp = (typeof REG !== 'undefined' && REG && REG.props) || {};
+    const baseCol = rp.wallBase || (EINC.kantenSockel != null ? EINC.kantenSockel : GRD.soil[0]);
+    const sides = ['N', 'W', 'O', 'S'].filter((s) => !hs.includes(s)), soilM = lam(baseCol);
     sides.forEach((s) => {
       const G = edgeSide(kind, s); scene.add(G); EDGE3[s] = G;
-      // Erdstreifen unter der Einfassung (knapp unter dem Rasen), damit sie nicht in der Luft steht
+      // Erd-/Steinstreifen unter der Einfassung (knapp unter dem Rasen), damit sie sauber aufsitzt
       const g = edgeSeg(s), w = g.dir === 'x' ? Math.abs(g.bx - g.ax) : EDGEW + 0.3, d = g.dir === 'x' ? EDGEW + 0.3 : Math.abs(g.bz - g.az);
       const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.14, d), soilM); m.position.set((g.ax + g.bx) / 2, -0.09, (g.az + g.bz) / 2); EDGESOIL.add(m);
     });
-    // die Ecken des Rasens sind rund: Erde dahinter füllen
+    // die Ecken des Rasens sind rund: Sockel dahinter füllen
     const e = GARD.lawn, cx = e.w / 2, cz = e.d / 2;
     [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.14, 0.8), soilM); m.position.set(sx * (cx - 0.3), -0.09, -0.2 + sz * (cz - 0.3)); EDGESOIL.add(m); });
   }
-  // Seiten zwischen Kamera und Garten werden durchscheinend
+  // Seiten zwischen Kamera und Garten werden als saubere niedrige Terrassenkante abgesenkt (keine durchscheinende Klötzchen-Suppe)
   const cd = camDir(st.az, st.el), L = Math.hypot(cd.x, cd.z) || 1;
-  Object.keys(EDGE3).forEach((s) => { const G = EDGE3[s]; if (!G) return; const f = (HNORM[s][0] * cd.x + HNORM[s][1] * cd.z) / L, op = f > 0.3 && st.el < 70 ? 0.3 : 1;
-    if (G.userData.op === op) return; G.userData.op = op; G.userData.mats.forEach((m) => { m.transparent = op < 1; m.opacity = op; m.depthWrite = op >= 1; m.needsUpdate = true; }); });
+  Object.keys(EDGE3).forEach((s) => {
+    const G = EDGE3[s]; if (!G) return;
+    const f = (HNORM[s][0] * cd.x + HNORM[s][1] * cd.z) / L, front = f > 0.3 && st.el < 70;
+    if (kind === 'trockenmauer') {
+      const sy = front ? 0.24 : 1;
+      if (G.scale.y !== sy) G.scale.y = sy;
+      return;
+    }
+    const op = front ? 0.3 : 1;
+    if (G.userData.op === op) return;
+    G.userData.op = op; G.userData.mats.forEach((m) => { m.transparent = op < 1; m.opacity = op; m.depthWrite = op >= 1; m.needsUpdate = true; });
+  });
 };

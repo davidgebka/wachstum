@@ -3,7 +3,43 @@
 // kein unbegrenzter Leitungswasser-Rückfall), Mokka-Pause, ligurischer Tier-/Namenswelt, Rezepten und
 // geprüften italienischen Sprechblasen (E7/E9). Menüs bleiben auf Deutsch.
 REGDEF.lig = (S) => ({
-  ...S, wip: false, n: 'Ligurien', loc0: 'genua',
+  ...S, wip: false, ownLook: true, n: 'Ligurien', gardenName: 'Orto sulla fascia', loc0: 'genua',
+  // Eigener ligurischer Startgarten (vollständig verschieden von Süddeutschland!):
+  // Lange, schmale Küstenterrasse (10,2 × 5,2 m), Steinschuppen im Nordwesten, ein dezenter Kompost im Schatten,
+  // Kiespromenade als Ost-West-Achse, kleiner Sitzplatz im Osten mit Steinbank, Mosaiktisch & Eisenstuhl,
+  // vier mediterrane Beete (Basilico & Pomodori, Zucchini & Cipolle, Erbe & Orto Invernale, Fave & Fragole).
+  g0: () => ({
+    name: 'Orto sulla fascia',
+    lawn: { w: 10.2, d: 5.2 },
+    loc: 'genua',
+    trees: [
+      Object.assign(tree0(), { id: 't1', x: -3.8, z: -1.45, art: 'zwetschge' }),
+      Object.assign(plum0(), { id: 't2', x: 3.95, z: -1.25, art: 'birne' })
+    ],
+    shed: {
+      x: -2.25, z: -1.55,
+      kit: { size: 'mittel', wall: 'stein', roof: 'sattel', cover: 'ziegel', door: 'einfach', win: 'gross', col: { wall: '#e4c28f', roof: '#b55d3a', door: '#3f6b52', frame: '#3f6b52' }, solar: 0 }
+    },
+    heap: { x: -4.25, z: 1.45 },
+    // kein heap2 — schlanke Terrasse!
+    // Langer Terrassen-Kiesweg (Ost-West-Achse) mit kleiner Piazza im Osten für die Mokka-Pause
+    paths: [
+      [-0.3, 0.05, 8.4, 0.55],
+      [-2.25, -0.55, 0.65, 1.2],
+      [2.95, 1.15, 2.4, 1.9]
+    ],
+    beds: [
+      { id: 'I', name: 'Basilico & Pomodori', x: 0.25, z: -1.45, type: 'boden', h: 0.14, wc: 56, n0: 9, minr: 0.06, rows: ['TTTTT', 'bTbTb', 'bbbbb', 'TTTTT'] },
+      { id: 'II', name: 'Zucchini & Cipolle', x: 2.15, z: -1.45, type: 'boden', h: 0.12, wc: 58, n0: 8, minr: 0.06, rows: ['Y.Y.Y', 'ZZZZZ', 'Y.Y.Y', 'ZZmZZ'] },
+      { id: 'III', name: 'Erbe & Orto Invernale', x: -2.25, z: 1.45, type: 'boden', h: 0.16, wc: 54, n0: 7, minr: 0.07, rows: ['AAAAAA', 'SSSSSS', 'NNccss', 'ttmmmm'] },
+      { id: 'IV', name: 'Fave & Fragole', x: 0.25, z: 1.45, type: 'boden', h: 0.12, wc: 56, n0: 7, minr: 0.065, rows: ['HHHHHH', 'RRRRRR', 'BBBBBB', 'RMRRMR'] }
+    ],
+    deko: [
+      { id: 'dk_lig1', k: 'holzbank', x: 2.85, z: 0.55, r: 0 },
+      { id: 'dk_lig2', k: 'metalltisch', x: 2.85, z: 1.25, r: 0 },
+      { id: 'dk_lig3', k: 'plastikstuhl', x: 3.6, z: 1.25, r: 3 }
+    ]
+  }),
   // Früheres, milderes Saatfenster am Mittelmeer: Herbst-/Wintergemüse & langer Frühling
   win: {
     ...S.win,
@@ -27,36 +63,48 @@ REGDEF.lig = (S) => ({
     def: { hund: { n: 'Lucky', fur: 'braun', size: 'mittel', ears: 'steh' }, katze: { n: 'Nina', fur: 'weiss' } },
     names: { hund: ['Lucky', 'Luna', 'Argo', 'Leo', 'Kira', 'Jack'], katze: ['Nina', 'Coco', 'Oreste', 'Peppino', 'Tigra', 'Briciola'] }
   },
-  // Hütte: Bruchstein in Ocker und Rosa, Mönch- und Nonnenziegel, grüne Fensterläden
+  // Hütte: warmer Kalkputz / Ocker-Bruchstein, echtes Terrakotta-Dach (#b55d3a), grüne Fensterläden
   shed: {
     wall: ['stein'], roof: ['sattel', 'pult'], cover: ['ziegel'], door: ['einfach', 'doppel'], win: ['klein', 'gross'],
     col: {
-      wall: ['#d9a35c', '#d8a08a', '#e3c48a', null],
-      roof: [null, '#a85a3a', '#c27a50'],
-      door: ['#3f6b52', '#7d5a3c', '#5b4636', '#2f4f6f'],
-      frame: ['#3f6b52', '#f1ead8', '#7d5a3c']
+      wall: ['#e4c28f', '#d9a88c', '#ead7b0', '#cfbfa3'],
+      roof: ['#b55d3a', '#a35132', '#c4744c'],
+      door: ['#3f6b52', '#6e5239', '#4f5d52', '#3a576e'],
+      frame: ['#3f6b52', '#f1ead8', '#6e5239']
     },
-    kit: { wall: 'stein', roof: 'sattel', cover: 'ziegel', door: 'einfach', win: 'gross', col: { wall: '#d9a35c', roof: null, door: '#3f6b52', frame: '#3f6b52' } }
+    kit: { wall: 'stein', roof: 'sattel', cover: 'ziegel', door: 'einfach', win: 'gross', col: { wall: '#e4c28f', roof: '#b55d3a', door: '#3f6b52', frame: '#3f6b52' } }
   },
   edge: 'trockenmauer',
   style: 'papier',
-  // Rotbraune Erde, heller Kalkkies, trockenerer Mittelmeer-Rasen
-  ground: { soil: ['#8a4f33', '#935838'], path: '#dccaa6', lawn: { win: '#aeb28d', spr: '#b3d08a', sum: '#b9c98f', dry: '#d6c98a', aut: '#b9b585', side: '#8fa56e' } },
-  // Hintergrund: Steinterrassen (fasce), Olivenhänge und Meerhorizont
+  // Rotbraune Mittelmeer-Erde, heller Kalkkies, warm-olivgrüner Rasen
+  ground: { soil: ['#7c4b32', '#87543a'], path: '#e8d8b7', lawn: { win: '#adb58c', spr: '#b4c98b', sum: '#bfc990', dry: '#d8c98a', aut: '#beb682', side: '#9aa07a' } },
+  // Hintergrund: weiches Küstenlicht, Meerhorizont und gestaffelte Oliven-Terrassen (fasce)
   scene: {
-    sky: ['#e3ece9', '#25302f'], hemi: ['#fff6e6', '#b09878'], sun: '#ffe9c4', hill: ['#a6b48e', '#3a4636'], haze: '#eef0e0',
+    sky: ['#dfeae9', '#222f3c'], hemi: ['#fff5e4', '#b8a07e'], sun: '#ffebca', hill: ['#9fb296', '#33423c'], haze: '#e9ede2',
     hills: [
-      { d: 'M0 176 Q140 128 290 158 T620 126 Q810 100 1000 154 L1000 300 L0 300 Z', fill: '#cfdce0', eve: '#263452', win: '#cad5dc', rain: '#c2ccce' },
-      { d: 'M0 212 Q180 170 390 198 T760 176 Q900 162 1000 186 L1000 300 L0 300 Z', fill: '#c4cfba', eve: '#222c44', win: '#bdc8cd', rain: '#b4bebd' },
-      { d: 'M0 242 L180 242 L180 250 L410 250 L410 242 L700 242 L700 250 L1000 246 L1000 300 L0 300 Z', fill: '#aab99e', eve: '#1b2236', win: '#aebbc2', rain: '#a4aeae' },
+      { d: 'M0 174 Q140 132 290 158 T620 128 Q810 104 1000 152 L1000 300 L0 300 Z', fill: '#c8dbe0', eve: '#263452', win: '#c2d3dc', rain: '#bcc9cc' },
+      { d: 'M0 210 Q180 174 390 198 T760 176 Q900 166 1000 186 L1000 300 L0 300 Z', fill: '#bccab0', eve: '#212d42', win: '#b6c4c7', rain: '#b0bab8' },
+      { d: 'M0 242 L200 242 L200 250 L430 250 L430 242 L710 242 L710 250 L1000 246 L1000 300 L0 300 Z', fill: '#a5b596', eve: '#1a2335', win: '#a6b4b9', rain: '#9fa9a8' },
     ],
   },
-  // Terrakotta-Requisitenfarben & mediterraner Deko-Override (A3/E18)
-  props: { barrel: '#a6653e', barrelRim: '#784426', scareCoats: ['#d45c2a', '#f2e4c2', '#4c7a52', '#3d6597'], scareHats: ['#ecd49a', '#a6653e', '#5b4636'] },
+  // Harmonische ligurische Kalkstein-/Terrakotta-/Olivfarben (keine schwarzen Zebra-Blöcke!)
+  props: {
+    wallStones: ['#d6ccb4', '#c7bb9f', '#ddd4be', '#b8ab8e', '#cfc0a2', '#beb39b'],
+    wallBase: '#8f826a',
+    slabBot: '#7c6b53',
+    treeLeaf: '#6f8756',
+    compostWall: '#a89a82',
+    compostTop: '#6d5c46',
+    barrel: '#b86c43',
+    barrelRim: '#8c4e2e',
+    barrelTop: '#6e8c96',
+    scareCoats: ['#d45c2a', '#f2e4c2', '#4c7a52', '#3d6597'],
+    scareHats: ['#ecd49a', '#a6653e', '#5b4636']
+  },
   deko: {
     plastikstuhl: { n: 'Eisenstuhl', c: '#4b6658', c2: '#364a40' },
-    holzbank: { n: 'Steinbank', c: '#cfc7b4', c2: '#a89f8b' },
-    metalltisch: { n: 'Mosaiktisch', c: '#d8b58a', c2: '#4f736d' },
+    holzbank: { n: 'Steinbank', c: '#d8d0bc', c2: '#ada28c' },
+    metalltisch: { n: 'Mosaiktisch', c: '#e0c094', c2: '#4b736c' },
     dusche: { n: 'Mauerdusche', c: '#d4a36e', c2: '#6d827a' }
   },
   // Kleidung: Strohhut, Sonnenhut, Kappe, Regenkapuze (aus docs/regionen/ligurien.txt Abschnitt 10)
