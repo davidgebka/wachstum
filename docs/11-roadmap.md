@@ -1,6 +1,6 @@
 # 11 – Roadmap (Gesamtplan ab 17. Dezember)
 
-Stand: 17. Dezember 2026, Nachtrag 20. Dezember (Etappe 3b neu ausgerichtet: Hybrid 3D-Siebdruck + nativer 2D-Neubau, `klassisch` archiviert, Fokus Figuren-Puppe). Diese Roadmap löst `09-roadmap.md` als Arbeitsplan ab. Sie fasst zusammen:
+Stand: 17. Dezember 2026, Nachtrag 20. Dezember (Etappe 3b neu ausgerichtet: Hybrid 3D-Siebdruck + nativer 2D-Neubau, `klassisch` archiviert, Fokus Figuren-Puppe), Nachtrag 21. Dezember (neue Ausgangslage: v0.19 + Bézier-Hybrid-Gärtnerin; **Etappe 3c** vor der Weltkarte eingeschoben: Stil-Kodifizierung & Papier-Puppen-Tiere). Diese Roadmap löst `09-roadmap.md` als Arbeitsplan ab. Sie fasst zusammen:
 - die offenen Phasen aus `09-roadmap.md`: 8 Interface-Review, 9 Regionen, 10 Nutztiere, „Für später“, Daten prüfen;
 - den Regionen-Umbau aus `10-regionen-umbau.md` (R0–R9, Stand nach R7);
 - die neue Liste vom 17. Dezember: Bugs, Defaults, Modi, Tutorial, Weltkarte, neue Regionenauswahl;
@@ -32,6 +32,7 @@ Grundsatz: **erst Fixes, dann Tutorial, dann Stil, dann Regionen.** Die Regionen
 | **2b** | **D2 Interface-Review** (eingeschoben am 18.12.): Bestandsaufnahme, Doppelungen, Antippen, eine Stelle pro Handgriff, gleiche Wörter | Das Redesign soll auf einer aufgeräumten Bedienung aufbauen, nicht umgekehrt. **Umgesetzt** (A1–A6, B1–B7, C1–C8; Stand in `docs/12-interface-review.md`). Mit 0.16 vom Hauptbranch zusammengeführt als **Version 0.17** (19.12.). |
 | **3** | C1 Look-Studie mit Mockups aller drei Richtungen und Entscheidung, C2 Stil-Schicht, C3 neuer Look für Süddeutschland | Danach entstehen alle regionalen Teile gleich im neuen Look. |
 | **3b** | **Visuelle Neuausrichtung & Aufräumen** (überarbeitet am 20.12.): `klassisch` archiviert, **3D-Siebdruck-Welt**, flexible **8–12 Rollenfarben + 1 Schattenfarbe**, **nativer 2D-Neubau** (Figuren-Puppe, Pflanzen + E19, Tiere, Vogelscheuche, Randbüschel), F1/F7/F9 und Papier-UI (U1–U4). **Umgesetzt als Version 0.19** (20.12.); offene Feinpunkte in `docs/13-app-review-und-verbesserungen.md`. | Der bisherige Papier-Stil wirkte wie ein Kompromiss aus drei konkurrierenden Bildsprachen. Vor Weltkarte und Regionen ist die Gartenwelt jetzt aus einem Guss gebaut. Details im Abschnitt „Etappe 3b“. |
+| **3c** | **Stil-Kodifizierung & Papier-Puppen-Tiere** (eingeschoben am 21.12.): verbindlicher Stil-Vertrag für die Bézier-Hybrid-Gärtnerin (`docs/stil/papier-puppe-stil.md`), automatischer `PUP_KAT`-Kontaktbogen-Test, und datengetriebenes Papier-Puppen-Rig für größere Tiere (`TIER_FORMEN` + `TIER_KAT`: Start mit **Hund & Katze**, erweiterbar für regionale Tiere). **Ausgangslage:** v0.19 + Bézier-Hybrid-Gärtnerin (21.12.). | Sichert den abgenommenen Gärtnerinnen-Stil gegen späteres Auseinanderlaufen im Editor ab und bringt Hund/Katze (sowie spätere Regionstiere) vor Weltkarte & Regionen in dieselbe Bildsprache. Details im Abschnitt „Etappe 3c“. |
 | **4** | D3 Weltkarte und „Meine Gärten“, R8 (Kleidung, Ziele, Naturbuch), A3 Deko-Katalog | Die Weltkarte braucht den neuen Look und ist das Tor zur ersten neuen Region. |
 | **5** | **Ligurien** als volles Paket → Veröffentlichung | Ligurien ist der Basis am ähnlichsten. |
 | **6** | **Japan (Tōhoku)** als volles Paket → Veröffentlichung | |
@@ -145,6 +146,56 @@ Durch die Entscheidung vom 20.12. (**E14**) ist die Grenze klar und nicht mehr g
 8. **V2 README** & Veröffentlichung als **0.19**.
 
 Abnahme: Build ohne Abweichung, Simulations-Vergleichsstand `tests/vergleich-sued.json` unverändert, volle Testreihe grün, Vorher-Nachher-Screenshots in Sonne, Abend, Nacht, Regen und Winter (Desktop & Handy).
+
+---
+
+## Etappe 3c – Stil-Kodifizierung & Papier-Puppen-Tiere (vor der Weltkarte, 21.12.)
+
+**Neue Ausgangslage (Baseline, 21. Dezember 2026):** **Version 0.19** (`a664943`, Merge `85cbd69`) **plus die abgenommene Bézier-Hybrid-Gärtnerin**:
+- `prototype/src/js/00m2-puppe-formen.js`: kubische Bézier-Formen (`PUP_FORMEN`) für Kopf, Gesichtslinien, Brille, Vorder-/Rückhaar und Dutt in allen 5 Ansichten (`f`, `q`, `s`, `qb`, `b`).
+- `prototype/src/js/00n-puppe-katalog.js`: `NATIV_PUP` mit offenem `PUP_KAT`-Katalog, Papier-Puppen-Proportionen, Hals/Kragen, Regen-/Wintermantel-Armabstand (`coatPad`), X-Trägern auf der Rückseite der Latzhose, gerundeter Frame-Indizierung (`Math.floor(Math.abs(c.f)) % 4`) und geschlossener Knie-/Sitz-Pose.
+- `prototype/src/js/64-figur.js`: lebendige 3/4-Ansichten (`q`, `qb`) im Garten.
+- `prototype/src/js/00l-paletten-labor.js`: `Haut4` und `Grau` in `siebdruck` ergänzt.
+- Neu gebaut (`prototype/index.html`, `prototype/artifact.html`, `prototype/sw.js`) und visuell sowie gegen `drawChr` geprüft (0 Ladefehler, 0 leere Arbeitspose-Frames, `water` ≠ `water+hose`).
+
+### 3c-1 Stil-Vertrag & Prüfnetz für den Figuren-Editor
+Ziel: Wenn später neue Frisuren, Hüte, Kleidung, Muster, Extras oder regionale Trachten zu `PUP_KAT` kommen, bleiben sie automatisch im selben Papier-Puppen-Stil.
+
+1. **Verbindlicher Stil-Vertrag (`docs/stil/papier-puppe-stil.md`):**
+   - **Raster & Ansichten:** logische `200×240`-Fläche (`x = 100`, Boden `y = 231`); Ansichten `f`, `q`, `s`, `qb`, `b` (live: `q`, `qb`, `b`, `s`).
+   - **Silhouette & Proportionen:** abgerundete Raglan-Schultern, kurzer gebogener Hals in runden Kragen, kompakter Kopf, höhere Taille, schlanke Beine, wuchtige Flachpapier-Requisiten.
+   - **Farbe & Schattierung:** keine harte schwarze Außenkontur um die Figur; flache Papierflächen mit genau einer dunkleren (`dk`) und einer helleren (`lt`) Stufe je Material; ausschließlich Palettenrollen (`inkPal()` / `roleCol()`), keine hartcodierten Hex-Werte für Kleidung/Haut/Haar.
+   - **Schichtung & Komposition:** feste Reihenfolge (Rückhaar/Zopf → Rück-Requisiten → Beine/Schuhe → Torso/Mantel → Gürtel/Latzhose mit X-Trägern auf der Rückseite → Hals → Kopf → Bart/Gesicht/Brille/Sommersprossen → Vorderhaar → Hut → Front-Requisiten); feste Haut-Außenkontur mit getrennten Bézier-Ebenen, damit Ausdrücke und Extras frei kombinierbar bleiben.
+   - **Daten- & Sicherheitsregeln:** neue Einträge immer zuerst in `PUP_KAT` mit Metadaten (`full`, `long`, `bare`, `bun`); Frame-Zugriffe in Posen/Requisiten immer mit `Math.floor(Math.abs(c.f)) % 4` absichern.
+2. **Automatisierte Kontaktbogen-Prüfung (`tests/`):**
+   - Iteriert automatisch über **alle** Einträge in `PUP_KAT` über die Ansichten `f`, `q`, `s`, `qb`, `b` und Kernposen (`idle`, `water`, `dig`, `rake`, `kneel`).
+   - Schlägt bei Konsolenfehlern oder `< 2000` opaken Pixeln fehl (wie `tests/runde13.spec.js`) und erzeugt einen Vergleichs-Kontaktbogen neben der Referenz-Gärtnerin.
+
+### 3c-2 Papier-Puppen-Rig für größere Tiere (`TIER_FORMEN` + `TIER_KAT`)
+Ziel: Hund (`67-hund.js`), Katze (`66-getier.js` / `67-haustiere.js`) und spätere regionale Tiere (z. B. Fuchs, Kaninchen, Huhn, Igel, Shiba, Waschbär) in exakt derselben Bézier-Flachfarb-Sprache wie die Gärtnerin — ohne pro Art einen eigenen Renderer zu schreiben.
+
+1. **Ein Bézier-Silhouetten-Paket pro Körperbau (`00m3-tier-formen.js`):**
+   - Start mit den Basis-Körperplänen `quad_dog` und `quad_cat` (logischer Raum z. B. `128×96`, Boden `y = 90`, Blick nach rechts).
+   - Kubische Bézier-`Path2D`-Teile je Ebene: `tail`, `legBackL/R`, `body`, `chest`, `legFrontL/R`, `head`, `earBack`, `earFront`, `muzzle`, `eye`, `nose`, `marking`.
+   - Neue regionale Tiere entstehen über Form-Presets (z. B. Dackel = längerer Körper/kürzere Beine, Shiba = Ringelrute/Stehohren, Fuchs = schmalere Schnauze/Buschrute) oder ein neues Basis-Teilblatt statt neuem Zeichencode.
+2. **Austauschbarer Tier-Katalog (`TIER_KAT`):**
+   - **Ohren:** `steh`, `klapp`, `rund`, `lang`.
+   - **Ruten:** `gerade`, `ringel`, `buschel`, `kurz`, `katze` (S-Schwung).
+   - **Fellmuster:** `uni`, `flecken`, `gestromt`, `brust`, `maske`.
+   - **Fellfarben:** direkt aus den Rollen der aktiven Palette (`inkPal()` / `siebdruck`), sodass Haustiere und Wildtiere zu jeder Region und Jahreszeit passen.
+3. **Gemeinsamer Posen-Treiber & Drop-in-Integration:**
+   - Posen: `idle`, `walk0..3`, `sit`, `sleep`, `sniff`/`dig`, `happy`/`bark` über Gelenk-Offsets (Schwanzwinkel, Ohrneigung, Kopfnicken, Beinschwung) und dieselben Augen-/Stimmungszustände (`open`, `closed`, `happy`).
+   - Hinter Feature-Flag `NATIV_TIER_AN`; die Signaturen von `drawDog(g, o, pose, f)` und `drawCat(...)` bleiben unverändert, sodass KI, Wegfindung und Spielstand in `67-haustiere.js` / `67-hund.js` unangetastet bleiben.
+4. **Effiziente Asset-Pipeline für künftige Regionen:**
+   - Bei Bedarf eine flache Papier-Seitenansicht skizzieren (wie `docs/stil/prompt-dackel.md`) → nur die **Basis-Silhouetten** als kubische Béziers nachzeichnen → Ohren/Rute/Muster/Farben als Daten in `TIER_KAT` registrieren → denselben Kontaktbogen-Test laufen lassen.
+
+### Reihenfolge in 3c
+1. `docs/stil/papier-puppe-stil.md` schreiben und aktuelle Baseline (21.12.) festschreiben.
+2. Automatische `PUP_KAT`-Kontaktbogen-Prüfung ergänzen.
+3. `00m3-tier-formen.js` + `TIER_KAT` als Prototyp für **Hund & Katze** bauen und im direkten Vorher-Nachher-Vergleich gegen `drawDog` / `drawCat` abnehmen.
+4. Nach Abnahme `NATIV_TIER_AN` aktivieren, `prototype/build.py` bauen und alle Tier-/Werkzeugtests prüfen.
+
+Abnahme: Stil-Vertrag und Kontaktbogen-Prüfung liegen vor; Hund und Katze sind in allen Posen im selben Bézier-Flachfarb-Stil umgesetzt und abgenommen; Build und bestehende Tests grün — danach Start von **Etappe 4 (Weltkarte)**.
 
 ---
 

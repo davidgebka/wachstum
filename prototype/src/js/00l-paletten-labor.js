@@ -76,7 +76,7 @@ STYLE.labor = {
       { farbe: '#4a2f52', info: '+1 Überdruck-Schattenfarbe (Pflaume): alle Schattenflächen',
         rollen: 'SchattenTinte PflanzenSchatten' },
     ],
-    stufen: { Sd: '#dc9670', 'Erde2': '#231c1b', 'Holz.l': '#d8b58a', 'Holz.d': '#6e4226', 'RasenFruehling': '#a8c77f', 'RasenHerbst': '#d9a459' },
+    stufen: { Sd: '#dc9670', Haut4: '#b8774c', Grau: '#9a9690', 'Erde2': '#231c1b', 'Holz.l': '#d8b58a', 'Holz.d': '#6e4226', 'RasenFruehling': '#a8c77f', 'RasenHerbst': '#d9a459' },
     effekte: {
       papierschnitt: { an: false, staerke: 0 },
       beet: {
