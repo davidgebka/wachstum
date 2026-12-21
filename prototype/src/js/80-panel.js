@@ -42,10 +42,12 @@ $('#backG').onclick = () => goGarden();
 // Esc: erst Samentüten oder Samentüte weglegen, dann zurück zum Garten
 addEventListener('keydown', (e) => { if (e.key !== 'Escape' || dlg.open || tourI >= 0 || /INPUT|SELECT|TEXTAREA/.test((document.activeElement || {}).tagName)) return; if (objAt) objClose(); else if (treePlace) treePlaceEnd(); else if (czPick) { czPick = false; renderPanel(); } else if (st.brush) { st.brush = null; updBrushBar(); renderPanel(); } else if (st.lvl !== 'garden' || treeSel()) goGarden(); });
 $('#crumbs').addEventListener('click', (e) => { const g = e.target.closest('button'); if (!g) return; if (g.dataset.go === 'garden') goGarden(); else focusBed(st.bed); });
+const fmtDeg = (v) => String(Math.round(v)).replace('-', '−');
+const wxWord = (r, tx) => (tx < 2 ? 'Schnee' : 'Regen');
 const updDate = () => {
   const d = Math.floor(st.day), [dd, m] = dm(d), b = BEDS[st.bed];
   const size = st.lvl === 'garden' ? BEDS.length + ' Beete, ' + AREA.toFixed(1).replace('.', ',') + ' m² · ' + locNow().n : (b.w.toFixed(1) + ' × ' + b.d.toFixed(1)).replace(/\./g, ',') + ' m, ' + SOIL[b.type].lbl;
-  const r = WX.rain[dI(d)], wx = Math.round(WX.tmax[dI(d)]) + ' °C' + (WX.tmin[dI(d)] < 0.5 ? ' / Nacht ' + Math.round(WX.tmin[dI(d)]).toString().replace('-', '−') + ' °C' : '') + ', ' + (r >= 0.5 ? 'Regen ' + r.toFixed(0) + ' mm' : 'trocken');
+  const r = WX.rain[dI(d)], tx = WX.tmax[dI(d)], tn = WX.tmin[dI(d)], wx = fmtDeg(tx) + ' °C' + (tn < 0.5 ? ' / Nacht ' + fmtDeg(tn) + ' °C' : '') + ', ' + (r >= 0.5 ? wxWord(r, tx) + ' ' + r.toFixed(0) + ' mm' : 'trocken');
   $('#dateLine').textContent = wdOf(st.year, d) + ' ' + dd + '. ' + MONL[m] + ' ' + st.year + ' · ' + wx + ' · ' + size;
   const bd = $('#badge'), t = tod(); bd.style.display = d === t ? 'none' : 'block';
   bd.textContent = st.year > NOWY ? 'Plan · Gartenjahr ' + st.year : st.year < NOWY ? 'Rückblick · ' + st.year : d > t ? 'Prognose · ' + (d - t) + ' Tage voraus' : 'Rückblick · vor ' + (t - d) + ' Tagen';
@@ -127,7 +129,7 @@ const wxIcon = (r, tx) => { const sun = '<circle cx="12" cy="11" r="4.2" fill="'
 const fcStrip = (d) => {
   if (st.year !== NOWY || d !== tod() || d > 358) return '';
   const real = WX.real && WX.fcTo > d, part = real && WX.fcTo < d + 7; let h = '<h3>' + (real ? 'Wetterbericht ' + locNow().n + (part ? ' bis ' + fmt(WX.fcTo) + ', danach Modellwetter' : '') : 'Aussicht (Modellwetter)') + '</h3><div class="fc" role="list">';
-  for (let q = d + 1; q <= d + 7; q++) { const r = WX.rain[q], tx = Math.round(WX.tmax[q]), tn = Math.round(WX.tmin[q]); h += '<div role="listitem" aria-label="' + wdOf(st.year, q) + ' ' + fmt(q) + ': ' + tx + ' bis ' + tn + ' Grad, ' + r.toFixed(0) + ' mm Regen"><b>' + wdOf(st.year, q) + '</b>' + wxIcon(r, tx) + tx + '°<br><span class="' + (tn <= 0 ? 'fr' : 'rn') + '">' + tn + '°</span>' + (r >= 1 ? '<br><span class="rn">' + Math.round(r) + ' mm</span>' : '') + '</div>'; }
+  for (let q = d + 1; q <= d + 7; q++) { const r = WX.rain[q], tx = Math.round(WX.tmax[q]), tn = Math.round(WX.tmin[q]); h += '<div role="listitem" aria-label="' + wdOf(st.year, q) + ' ' + fmt(q) + ': ' + fmtDeg(tx) + ' bis ' + fmtDeg(tn) + ' Grad, ' + r.toFixed(0) + ' mm ' + wxWord(r, tx) + '"><b>' + wdOf(st.year, q) + '</b>' + wxIcon(r, tx) + fmtDeg(tx) + '°<br><span class="' + (tn <= 0 ? 'fr' : 'rn') + '">' + fmtDeg(tn) + '°</span>' + (r >= 1 ? '<br><span class="rn">' + Math.round(r) + ' mm</span>' : '') + '</div>'; }
   return h + '</div>' + (real ? '' : '<div class="note" style="margin-top:-4px">Echtes Wetter und Wetterbericht lädst du im Gartenbau unter „Echtes Wetter“.</div>');
 };
 const renderGarden = (d) => {

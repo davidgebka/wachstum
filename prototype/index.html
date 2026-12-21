@@ -65,8 +65,8 @@ button:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid var
 .switch i{width:44px;height:26px;border-radius:13px;background:var(--line);position:relative;flex:none;transition:background .2s}
 .switch i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:10px;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .switch[aria-pressed=true] i{background:#4f8fb8}.switch[aria-pressed=true] i::after{left:21px}
-dialog#away{border:0;border-radius:20px;padding:0;max-width:min(460px,calc(100vw - 24px));width:100%;background:var(--panel);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.25)}
-dialog#away::backdrop{background:rgba(20,28,22,.35)}
+dialog#away{border:2px solid var(--frame);border-radius:18px;padding:0;max-width:min(460px,calc(100vw - 24px));width:100%;background:var(--panel);color:var(--ink);box-shadow:5px 5px 0 var(--sh)}
+dialog#away::backdrop{background:rgba(24,20,28,.45)}
 #away .in{padding:20px 22px;display:flex;flex-direction:column;gap:12px;max-height:80vh;overflow:auto}
 #away h2{font-size:21px;margin:0}
 #away .rows,#dlg .rows{display:flex;flex-direction:column;gap:8px}
@@ -174,18 +174,19 @@ body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
 .czLupe{width:44px;height:44px;border-radius:22px;border:1.5px solid var(--line);background:var(--panel);display:grid;place-items:center;padding:0;flex:none}
 .czLupe[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .czCards{display:flex;flex-direction:column;gap:8px}
-.czCard,.czCalm{display:flex;align-items:center;gap:10px;background:light-dark(#fbf3e4,#2f2a22);border-radius:18px;padding:10px 12px}
-.czRund{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 8px;padding:8px 12px;border-radius:16px;border:1.5px dashed #2f7d57;background:light-dark(#eef6ee,#22302a);color:var(--ink);font-weight:800;font-size:14.5px;text-align:left;cursor:pointer}.czRund small{display:block;font-size:12px;font-weight:700;color:var(--mute)}.czRund:hover{background:light-dark(#e2f0e2,#29392f)}
+.czCard,.czCalm{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;background:light-dark(#fbf3e4,#2f2a22);border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;box-shadow:2px 2px 0 var(--sh)}
+.czRund{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 8px;padding:8px 12px;border-radius:14px;border:1.5px dashed var(--ok);background:light-dark(#eef6ee,#22302a);color:var(--ink);font-weight:800;font-size:14.5px;text-align:left;cursor:pointer}.czRund small{display:block;font-size:12px;font-weight:700;color:var(--mute)}.czRund:hover{background:light-dark(#e2f0e2,#29392f)}
 .czCard.wish{background:light-dark(#eef6e4,#26301f)}.czWishL{margin-top:8px}.czAlt{margin-top:8px;white-space:normal;height:auto;min-height:38px;padding:6px 14px;text-align:left;line-height:1.3}
 .wishes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 12px}
 .wishB{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 10px 9px;border-radius:14px;border:2px solid var(--line);background:light-dark(#fbf3e4,#2f2a22);color:var(--ink);text-align:left;cursor:pointer;overflow:hidden}
 .wishB i{position:absolute;left:0;right:0;top:0;height:6px;background:var(--c)}.wishB b{font-size:14px}.wishB small{font-size:11.5px;color:var(--mute);font-weight:700}
-.wishB[aria-pressed=true]{border-color:#2f7d57;box-shadow:0 0 0 2px #2f7d57 inset}.wishB[aria-pressed=true] b::after{content:" ✓";color:#2f7d57}
+.wishB[aria-pressed=true]{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok) inset}.wishB[aria-pressed=true] b::after{content:" ✓";color:var(--ok)}
 @media (max-width:600px){.wishes{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.czCard p,.czCalm p{margin:0;flex:1;font-weight:700;font-size:14.5px;line-height:1.3}
+.czCard p,.czCalm p{margin:0;flex:1 1 calc(100% - 54px);font-weight:700;font-size:14.5px;line-height:1.32;overflow-wrap:break-word;hyphens:auto}
+.czCard>button:first-of-type{margin-left:auto}
 .czCard small,.czPlant small,.pk small,.czPantry small{display:block;font-weight:600;font-size:12px;color:var(--mute);margin-top:2px}
 .czIco{flex:none;display:flex}
-.czGo,.czBig{height:46px;padding:0 18px;border-radius:23px;border:0;background:var(--ok);color:#fff;font-weight:800;font-size:15px;flex:none}
+.czGo,.czBig{height:44px;padding:0 18px;border-radius:22px;border:1.5px solid var(--frame);background:var(--ok);color:#fff;font-weight:800;font-size:14.5px;flex:none;box-shadow:2px 2px 0 var(--sh)}
 .czGo.pickb,.czBig.pickb{background:#d9773a}.czBig.pickb{display:inline-flex;align-items:center;gap:8px;height:52px;font-size:15.5px;padding:0 20px 0 12px;max-width:100%}.czBig.pickb svg{flex:none}
 .czCard.year{background:light-dark(#f6e6d6,#3a2c22)}.czCard.year .czIco svg{width:34px;height:30px}
 .czTip{display:block;font-size:13px;font-weight:800;margin-top:2px}
@@ -229,7 +230,7 @@ body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
 .czPlan{display:flex;flex-wrap:wrap;gap:6px}.czPlan span{background:var(--soft);border-radius:12px;padding:2px 4px 2px 10px;font-weight:700;font-size:13px;display:inline-flex;align-items:center}
 .czPlan button{border:0;background:none;width:30px;height:30px;font-weight:800;color:var(--mute)}
 .pks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.pk{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:0;border-radius:12px 12px 16px 16px;background:light-dark(#f7efdc,#332e25);padding:0 9px 9px;overflow:hidden;min-height:92px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.pk{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:1.5px solid var(--frame);border-radius:10px 10px 14px 14px;background:var(--panel);padding:0 9px 9px;overflow:hidden;min-height:92px;box-shadow:2px 2px 0 var(--sh)}
 .pk i{display:block;height:24px;margin:0 -9px 3px;align-self:stretch;background:var(--c);border-bottom:3px dotted rgba(255,255,255,.55)}
 .pk b{font-size:13.5px;font-weight:800;line-height:1.15}
 .pkN{font-size:11.5px;color:var(--mute);font-weight:700}.pkG{font-size:11px;color:var(--ok);font-weight:800}.pkB{font-size:11px;color:var(--acc-ink);font-weight:800}
@@ -257,9 +258,9 @@ body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
 .pwrOrd{display:flex;flex-direction:column;gap:2px}.pwrOrd button{border:0;background:var(--panel);border-radius:8px;width:30px;height:24px;font-size:11px;color:var(--ink)}.pwrOrd button:disabled{opacity:.35}
 .pwrTx{display:flex;flex-direction:column;gap:1px;min-width:0}.pwrTx small{font-weight:700;color:var(--mute)}.pwrTx span{font-size:12.5px;color:var(--mute)}
 .chrBtns{display:flex;gap:6px}.chrBtns .btn{height:40px}
-.cseg{display:inline-flex;flex-wrap:wrap;gap:2px;background:var(--soft);border-radius:20px;padding:3px;align-self:flex-start}
-.cseg button{border:0;background:none;height:36px;padding:0 12px;border-radius:18px;font:inherit;font-size:13.5px;font-weight:800;color:var(--mute)}
-.cseg button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.cseg{display:inline-flex;flex-wrap:wrap;gap:2px;background:var(--soft);border:1.5px solid var(--frame);border-radius:14px;padding:3px;align-self:flex-start}
+.cseg button{border:0;background:none;height:34px;padding:0 12px;border-radius:10px;font:inherit;font-size:13.5px;font-weight:800;color:var(--mute)}
+.cseg button[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
 .chrStage .cseg{background:var(--panel);align-self:center;flex-wrap:nowrap;max-width:100%}.chrStage .cseg button{padding:0 7px;font-size:12px}.chrStage .cseg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .chrSet{display:flex;flex-direction:column;gap:9px}
 #chrOptsBox{display:flex;flex-direction:column;gap:9px}
@@ -277,19 +278,19 @@ body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
 .chrHint{font-size:13px;font-weight:700;color:var(--acc-ink);min-height:18px}
 dialog#dlg.wide{max-width:min(720px,calc(100vw - 24px))}
 @media (max-width:600px){.chrEd{grid-template-columns:minmax(0,1fr)}#chrPrev{width:160px;height:192px}}
-#bubble{position:absolute;left:0;top:0;transform:translate(-50%,calc(-100% - 10px));background:var(--panel);color:var(--ink);border:1.5px solid var(--line);border-radius:16px;padding:8px 12px;max-width:230px;display:flex;align-items:center;gap:8px;box-shadow:0 4px 14px rgba(0,0,0,.12);z-index:2}
+#bubble{position:absolute;left:0;top:0;transform:translate(-50%,calc(-100% - 10px));background:var(--panel);color:var(--ink);border:1.5px solid var(--frame);border-radius:14px;padding:8px 12px;max-width:230px;display:flex;align-items:center;gap:8px;box-shadow:3px 3px 0 var(--sh);z-index:2}
 #bubble[hidden]{display:none}
-.critTip{position:absolute;left:0;top:0;transform:translate(-50%,calc(-100% - 8px));background:var(--panel);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:6px 10px;max-width:220px;font-weight:700;font-size:12.5px;line-height:1.35;box-shadow:0 4px 14px rgba(0,0,0,.12);z-index:2;pointer-events:none}
+.critTip{position:absolute;left:0;top:0;transform:translate(-50%,calc(-100% - 8px));background:var(--panel);color:var(--ink);border:1.5px solid var(--frame);border-radius:12px;padding:6px 10px;max-width:220px;font-weight:700;font-size:12.5px;line-height:1.35;box-shadow:2px 2px 0 var(--sh);z-index:2;pointer-events:none}
 .critTip[hidden]{display:none}
-.critTip::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-top-color:var(--panel);border-bottom:0}
-#bubble::after{content:"";position:absolute;left:calc(50% + var(--ax,0px));bottom:-8px;margin-left:-8px;border:8px solid transparent;border-top-color:var(--panel);border-bottom:0}
-#bubble.below{transform:translate(-50%,10px)}#bubble.below::after{bottom:auto;top:-8px;border:8px solid transparent;border-bottom-color:var(--panel);border-top:0}
+.critTip::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-top-color:var(--frame);border-bottom:0}
+#bubble::after{content:"";position:absolute;left:calc(50% + var(--ax,0px));bottom:-8px;margin-left:-8px;border:8px solid transparent;border-top-color:var(--frame);border-bottom:0}
+#bubble.below{transform:translate(-50%,10px)}#bubble.below::after{bottom:auto;top:-8px;border:8px solid transparent;border-bottom-color:var(--frame);border-top:0}
 .fx{position:absolute;pointer-events:none;transform:translate(-50%,-100%);animation:fxUp 1.4s ease-out forwards;z-index:2;display:flex}
-.wuff{font:800 15px/1 var(--font,system-ui);color:#5a3a1a;background:#fff;border-radius:10px;padding:3px 7px;box-shadow:0 2px 6px rgba(0,0,0,.15)}.pondKinds { display: grid; gap: 8px; margin: 10px 0; }
-.pondKinds button { text-align: left; border: 1.5px solid var(--line, #d8d2c4); border-radius: 12px; background: #fff; padding: 10px 12px; font: inherit; cursor: pointer; }
+.wuff{font:800 15px/1 var(--font,system-ui);color:var(--ink);background:var(--panel);border:1.5px solid var(--frame);border-radius:10px;padding:3px 7px;box-shadow:2px 2px 0 var(--sh)}.pondKinds { display: grid; gap: 8px; margin: 10px 0; }
+.pondKinds button { text-align: left; border: 1.5px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--ink); padding: 10px 12px; font: inherit; cursor: pointer; }
 .pondKinds button b { display: block; margin-bottom: 2px; }
-.pondKinds button span { font-size: 13px; color: #5a5a50; }
-.pondKinds button[aria-pressed=true] { border-color: #e0603f; background: #fff6f1; }
+.pondKinds button span { font-size: 13px; color: var(--mute); }
+.pondKinds button[aria-pressed=true] { border-color: var(--acc); background: var(--soft); }
 .petBox{border-top:1.5px solid var(--line);margin-top:8px;padding-top:4px}
 .dogEd{display:flex;gap:12px;align-items:flex-start;margin:6px 0}.dogEd canvas{width:128px;height:96px;flex:none;background:var(--soft);border-radius:14px}.dogEd>div{flex:1;min-width:0}
 .fx .fxB svg{width:40px;height:34px}
@@ -378,9 +379,9 @@ h4{margin:2px 0 -2px;font-size:13.5px;font-weight:800}
 .vsel{align-self:flex-start;margin:3px 0 2px;font:inherit;font-size:12.5px;font-weight:700;padding:3px 6px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-height:30px}.prow span.vnote{color:var(--ok)}
 .mini{min-width:36px;height:36px;padding:0 8px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-weight:800;font-size:13px;flex:none}
 .mini:disabled{opacity:.4;cursor:default}
-.seg{display:flex;background:var(--soft);border-radius:12px;padding:3px;gap:3px}
-.seg button{flex:1;min-height:38px;border:0;border-radius:10px;background:none;font-weight:700;font-size:13px;padding:0 6px}
-.seg button[aria-pressed=true]{background:var(--panel);box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:800}
+.seg{display:flex;background:var(--soft);border:1.5px solid var(--frame);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;min-height:36px;border:0;border-radius:9px;background:none;font-weight:700;font-size:13px;padding:0 6px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none;font-weight:800}
 .cands.brush{grid-template-columns:repeat(3,minmax(0,1fr))}
 .chipb{display:flex;align-items:center;gap:6px;min-height:40px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);font-weight:700;font-size:12.5px;padding:0 8px;text-align:left}
 .chipb i{width:10px;height:10px;border-radius:3px;flex:none}
@@ -488,7 +489,7 @@ body.cozy #brushBar{bottom:92px}
  #infoBtn{width:44px;height:44px}.modeSeg button{height:44px}.tabs button{height:44px}.chip{height:44px}.btn.sm{height:44px}.mini,.tcuts .mini,.tsug .mini{min-height:44px;height:44px;min-width:44px}
  #czNav2 button{height:44px}#czNav2 button{width:44px}body.cozy #czNav2{top:62px}body.cozy #czSndPop:not([hidden]){top:62px;right:62px}
  #dlg summary,#away summary{min-height:44px;display:flex;align-items:center}.dlgX{width:44px;height:44px}
- .cseg button{height:44px}.chrBtns .btn{height:44px}.chrRow input{height:44px}.omB{min-height:44px}.seg button{min-height:44px}.chipb{min-height:44px}.fld input,.fld select,.fld textarea,.bName{min-height:44px}.plan span button,.czPlan button{width:44px;height:44px}.omX{width:44px;height:44px}#dlg .in>*,#away .in>*{flex-shrink:0}
+ .cseg button{height:44px}.czWhy{width:44px;height:44px;border-radius:22px}.chrBtns .btn{height:44px}.chrRow input{height:44px}.omB{min-height:44px}.seg button{min-height:44px}.chipb{min-height:44px}.fld input,.fld select,.fld textarea,.bName{min-height:44px}.plan span button,.czPlan button{width:44px;height:44px}.omX{width:44px;height:44px}#dlg .in>*,#away .in>*{flex-shrink:0}
  .tick{width:44px;height:44px;margin:-11px;border:0;background:none!important}.tick::before{inset:11px;border:2px solid var(--line);border-radius:7px;background:var(--panel)}.tick[aria-pressed=true]::before{background:var(--ok);border-color:var(--ok)}.tick[aria-pressed=true]::after{left:19px;top:14px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -582,7 +583,7 @@ body.cozy #brushBar{bottom:92px}
 <script>
 (() => {
 const $ = (s) => document.querySelector(s);
-const INFO = {"version": "0.19", "datum": "2026-12-20", "neu": ["Hybrid-Welt im Siebdruck-Stil: matte 3D-Bäume und -Hecken, tiefdunkle Kohlebeete, eine kühle Überdruck-Schattenfarbe und eine geschichtete Diorama-Platte ohne weiße Schnittkanten.", "Neue native 2D-Gärtnerin mit echtem Seitenprofil, Frisuren, Bärten, Brillen, Hüten (auch regional), Kleidung, Mustern, Schuhen und Werkzeuggürtel – sofort sichtbar in Vorschau und Spiel.", "Kräftige Pflanzen nach biologischer Logik (Keimblätter, Monokot-Speere, Knollen-Austrieb, Jungpflanzen, Stauden), flache 2D-Vogelscheuche (0,9 m), scharfe Tiere und Randbüschel entlang Beeten und Wegen als Mähsignal.", "Abend- und Nachtlicht mit Mond, Sternen, Glühwürmchen, leuchtendem Schuppenfenster und regionalen Hügelsilhouetten sowie ruhiger Papier-Oberfläche und Stempel-Kompasswürfel.", "Aufgeräumte Bedienung: Der Folgen-Knopf steuert nur noch die Kamera, das doppelte „Zuschauen“ ist weg (jetzt nur noch oben rechts in der Stufenwahl)."], "frueher": [{"version": "0.18", "datum": "2026-12-20", "neu": ["Ein neuer Look: Der ganze Garten sieht jetzt aus wie aus Papier geschnitten, mit flachen Farben und weichem Licht.", "Die Gärtnerin ist eine Papierpuppe mit neuen Bewegungen: Sie geht, kniet, gräbt, gießt und macht Pause.", "Katzen, Hund und Vögel sind neu gezeichnet, ebenso Gemüse, Blumen, Bäume, Hecken und die Wiese.", "Auf dem Handy läuft der Garten flüssiger.", "Neu unter „Mehr“: „Darstellung“ mit Stil (Papier oder die alte Zeichnung), Farbpaletten und der Stärke des Papierschnitts. Das Aussehen der Figur änderst du jetzt auch, indem du sie antippst."]}, {"version": "0.17", "datum": "2026-12-19", "neu": ["Drei Stufen zum Spielen: Zuschauen, Gärtnern und Planen. Ein neues Tutorial führt Schritt für Schritt durch den Garten und schaltet jeden Handgriff erst frei, wenn er dran ist.", "Wasserhahn am Schuppen und Sprenkler, dazu eine Pause (Vesper) für die Figur mit Sitzplatz, Spuren und Tieren.", "Lichterkette und Leiter sitzen richtig, der Schuppen lässt sich drehen. Im Süden leben jetzt Wolle, Willy, Bo, Nala und Luna.", "Regionen mit eigener Pflanzenwahl, Klima, Tieren und Haustieren: Süddeutschland, Ligurien und Japan.", "Aufgeräumte Bedienung: ein Weg zum Schließen und Öffnen, eine Zeitleiste, einheitliche Wörter und größere Tippflächen auf dem Handy."]}, {"version": "0.16", "datum": "2026-12-14", "neu": ["Neue Kulturen: Mangold, Erbse, Rote Bete, Paprika und Kräuter. Die Minze wuchert, die Erbse bringt Stickstoff in den Boden.", "Blattläuse am Obstbaum, von Ameisen gehütet. Ein Leimring am Stamm hält die Ameisen unten, dann räumen Meisen und Marienkäfer auf.", "Der Hund markiert Pflanzen am Beetrand. Ohne Regen oder Abspülen bekommen sie braune Spitzen. Seine Schwanzform ist wählbar.", "Hecke und Schuppen werfen Schatten, in der Sonnenansicht als Fläche auf dem Rasen. Der Schuppen lässt sich umsetzen.", "An der Werkbank entstehen Vogelscheuche und Nistkasten. Die Pumpe mit Schlauch ist ein eigener Ausbau, die Figur gießt dann mit dem Schlauch.", "Licht am Abend lockt Nachtfalter an, die dann beim Bestäuben fehlen. Warmweiß mit Zeitschaltuhr schont sie.", "Der Igel überwintert auch unter einer gewachsenen Wildhecke.", "Strom vom Schuppendach rechnet jetzt für jeden Standort mit den PVGIS-Werten, so geneigt wie das Pultdach.", "Der Knopf „Zuschauen“ ist auch während der ersten Schritte da. Wer ihn antippt, beendet die Anleitung und schaut zu."]}, {"version": "0.15", "datum": "2026-12-14", "neu": ["Dieser Info-Knopf: Version, Neuerungen und was als Nächstes kommt.", "Auf dem Handy lässt sich die untere Leiste wegklappen. Dann sieht man nur den Garten und kann zuschauen.", "Strom vom Schuppendach rechnet mit den Werten des EU-Rechners PVGIS für Ulm: im Sommer etwas weniger, im Winter etwas mehr.", "Elstern, Grünfinken, Blaumeisen und Buntspechte kommen öfter in den Garten, Spatzen und Schwalben etwas seltener, so wie bei der Stunde der Gartenvögel.", "Der Kürbis braucht weniger Stickstoff, passend zur Düngeverordnung."]}, {"version": "0.14", "datum": "2026-12-14", "neu": ["Gartenteich als Natur- oder Fischteich, mit Fröschen, Molchen und Libellen.", "Hecke und Wasserschale für die Vögel.", "Den Schuppen selbst gestalten und mit Zeit und Wetter bauen, dazu Werkbank, Werkzeugwand und große Regentonne.", "Strom vom Schuppendach mit Akku, Tropfschlauch, Springbrunnen, Lichterkette und einem Abend im Garten."]}, {"version": "0.13", "datum": "2026-12-14", "neu": ["Die Figur arbeitet sichtbar mit Spaten, Rechen, Gießkanne und Leiter.", "Neue Baumkronen, im Frühling mit Blüten."]}, {"version": "0.12", "datum": "2026-12-13", "neu": ["Ganze Reihe säen, Samentüten unten im Bild, Bäume mit Platzwahl pflanzen.", "Kompost, Regentonne und Schuppen lassen sich antippen.", "Gurke, Zucchini, Radieschen, Spinat, Petersilie und Dill.", "Vier Nachbarskatzen mit Charakter, Hund Fiete, Vogelscheuche und Netze gegen Amseln und Stare."]}], "geplant": ["Aufräumen nach dem neuen Look: Figur-Editor, Folgen-Knopf, Hecken, Schatten und eine einheitliche Bedienung.", "Eine Weltkarte mit allen Gärten, Kleidung, Zielen und einem Naturbuch.", "Neue Regionen, eine nach der anderen: Ligurien, Japan (Tōhoku) und Island mit einem Gewächshaus.", "Später: Hühner, Laufenten und vielleicht Ziege oder Schaf; Frühbeet und Gewächshaus; Samen, Jungpflanzen oder veredelte Pflanzen kaufen."]};
+const INFO = {"version": "0.19.1", "datum": "2026-12-21", "neu": ["Aufgabenkarten in „Gärtnern“ sind jetzt zweizeilig und deutlich besser lesbar – auch bei langen Baumpflege-Texten.", "Wetterangaben zeigen bei Frost/Schneewetter „Schnee“ statt „Regen“ und nutzen echte Minuszeichen (−).", "Rückblick-Dialog, Sprechblasen, Tier-Tipps, Samentüten und Auswahlleisten sprechen jetzt dieselbe klare Papier-Optik.", "Auf dem Handy sind alle sichtbaren Knöpfe mindestens 44 × 44 px groß (inkl. „?“-Hilfeknopf an den Aufgabenkarten)."], "frueher": [{"version": "0.19", "datum": "2026-12-20", "neu": ["Hybrid-Welt im Siebdruck-Stil: matte 3D-Bäume und -Hecken, tiefdunkle Kohlebeete, eine kühle Überdruck-Schattenfarbe und eine geschichtete Diorama-Platte ohne weiße Schnittkanten.", "Neue native 2D-Gärtnerin mit echtem Seitenprofil, Frisuren, Bärten, Brillen, Hüten (auch regional), Kleidung, Mustern, Schuhen und Werkzeuggürtel – sofort sichtbar in Vorschau und Spiel.", "Kräftige Pflanzen nach biologischer Logik (Keimblätter, Monokot-Speere, Knollen-Austrieb, Jungpflanzen, Stauden), flache 2D-Vogelscheuche (0,9 m), scharfe Tiere und Randbüschel entlang Beeten und Wegen als Mähsignal.", "Abend- und Nachtlicht mit Mond, Sternen, Glühwürmchen, leuchtendem Schuppenfenster und regionalen Hügelsilhouetten sowie ruhiger Papier-Oberfläche und Stempel-Kompasswürfel.", "Aufgeräumte Bedienung: Der Folgen-Knopf steuert nur noch die Kamera, das doppelte „Zuschauen“ ist weg (jetzt nur noch oben rechts in der Stufenwahl)."]}, {"version": "0.18", "datum": "2026-12-20", "neu": ["Ein neuer Look: Der ganze Garten sieht jetzt aus wie aus Papier geschnitten, mit flachen Farben und weichem Licht.", "Die Gärtnerin ist eine Papierpuppe mit neuen Bewegungen: Sie geht, kniet, gräbt, gießt und macht Pause.", "Katzen, Hund und Vögel sind neu gezeichnet, ebenso Gemüse, Blumen, Bäume, Hecken und die Wiese.", "Auf dem Handy läuft der Garten flüssiger.", "Neu unter „Mehr“: „Darstellung“ mit Stil (Papier oder die alte Zeichnung), Farbpaletten und der Stärke des Papierschnitts. Das Aussehen der Figur änderst du jetzt auch, indem du sie antippst."]}, {"version": "0.17", "datum": "2026-12-19", "neu": ["Drei Stufen zum Spielen: Zuschauen, Gärtnern und Planen. Ein neues Tutorial führt Schritt für Schritt durch den Garten und schaltet jeden Handgriff erst frei, wenn er dran ist.", "Wasserhahn am Schuppen und Sprenkler, dazu eine Pause (Vesper) für die Figur mit Sitzplatz, Spuren und Tieren.", "Lichterkette und Leiter sitzen richtig, der Schuppen lässt sich drehen. Im Süden leben jetzt Wolle, Willy, Bo, Nala und Luna.", "Regionen mit eigener Pflanzenwahl, Klima, Tieren und Haustieren: Süddeutschland, Ligurien und Japan.", "Aufgeräumte Bedienung: ein Weg zum Schließen und Öffnen, eine Zeitleiste, einheitliche Wörter und größere Tippflächen auf dem Handy."]}, {"version": "0.16", "datum": "2026-12-14", "neu": ["Neue Kulturen: Mangold, Erbse, Rote Bete, Paprika und Kräuter. Die Minze wuchert, die Erbse bringt Stickstoff in den Boden.", "Blattläuse am Obstbaum, von Ameisen gehütet. Ein Leimring am Stamm hält die Ameisen unten, dann räumen Meisen und Marienkäfer auf.", "Der Hund markiert Pflanzen am Beetrand. Ohne Regen oder Abspülen bekommen sie braune Spitzen. Seine Schwanzform ist wählbar.", "Hecke und Schuppen werfen Schatten, in der Sonnenansicht als Fläche auf dem Rasen. Der Schuppen lässt sich umsetzen.", "An der Werkbank entstehen Vogelscheuche und Nistkasten. Die Pumpe mit Schlauch ist ein eigener Ausbau, die Figur gießt dann mit dem Schlauch.", "Licht am Abend lockt Nachtfalter an, die dann beim Bestäuben fehlen. Warmweiß mit Zeitschaltuhr schont sie.", "Der Igel überwintert auch unter einer gewachsenen Wildhecke.", "Strom vom Schuppendach rechnet jetzt für jeden Standort mit den PVGIS-Werten, so geneigt wie das Pultdach.", "Der Knopf „Zuschauen“ ist auch während der ersten Schritte da. Wer ihn antippt, beendet die Anleitung und schaut zu."]}, {"version": "0.15", "datum": "2026-12-14", "neu": ["Dieser Info-Knopf: Version, Neuerungen und was als Nächstes kommt.", "Auf dem Handy lässt sich die untere Leiste wegklappen. Dann sieht man nur den Garten und kann zuschauen.", "Strom vom Schuppendach rechnet mit den Werten des EU-Rechners PVGIS für Ulm: im Sommer etwas weniger, im Winter etwas mehr.", "Elstern, Grünfinken, Blaumeisen und Buntspechte kommen öfter in den Garten, Spatzen und Schwalben etwas seltener, so wie bei der Stunde der Gartenvögel.", "Der Kürbis braucht weniger Stickstoff, passend zur Düngeverordnung."]}, {"version": "0.14", "datum": "2026-12-14", "neu": ["Gartenteich als Natur- oder Fischteich, mit Fröschen, Molchen und Libellen.", "Hecke und Wasserschale für die Vögel.", "Den Schuppen selbst gestalten und mit Zeit und Wetter bauen, dazu Werkbank, Werkzeugwand und große Regentonne.", "Strom vom Schuppendach mit Akku, Tropfschlauch, Springbrunnen, Lichterkette und einem Abend im Garten."]}, {"version": "0.13", "datum": "2026-12-14", "neu": ["Die Figur arbeitet sichtbar mit Spaten, Rechen, Gießkanne und Leiter.", "Neue Baumkronen, im Frühling mit Blüten."]}, {"version": "0.12", "datum": "2026-12-13", "neu": ["Ganze Reihe säen, Samentüten unten im Bild, Bäume mit Platzwahl pflanzen.", "Kompost, Regentonne und Schuppen lassen sich antippen.", "Gurke, Zucchini, Radieschen, Spinat, Petersilie und Dill.", "Vier Nachbarskatzen mit Charakter, Hund Fiete, Vogelscheuche und Netze gegen Amseln und Stare."]}], "geplant": ["Aufräumen nach dem neuen Look: Figur-Editor, Folgen-Knopf, Hecken, Schatten und eine einheitliche Bedienung.", "Eine Weltkarte mit allen Gärten, Kleidung, Zielen und einem Naturbuch.", "Neue Regionen, eine nach der anderen: Ligurien, Japan (Tōhoku) und Island mit einem Gewächshaus.", "Später: Hühner, Laufenten und vielleicht Ziege oder Schaf; Frühbeet und Gewächshaus; Samen, Jungpflanzen oder veredelte Pflanzen kaufen."]};
 // ---------- Stil-Schicht (C2b): benannte Farben, Zahlen und Materialien je Stil ----------
 // Der heutige Look ist der Stil „klassisch“. Die Regionspakete tragen weiter ihre eigenen Boden- und Szenenfarben
 // (sie gewinnen); der Stil liefert die Rückfallwerte und alles, was fest im Code stand. Umschalten nur intern (REG.style).
@@ -2883,7 +2884,7 @@ REGDEF.jp = (S) => ({
   },
   edge: 'bambus',
   // dunkle Erde, grauer Kies, Rasen eher Moos und Bodendecker
-  style: 'klassisch',
+  style: 'papier',
   ground: { soil: ['#5e4636', '#664d3b'], path: '#c9c6bb', lawn: { win: '#9aab84', spr: '#8fc27a', sum: '#7fb06a', dry: '#b6bd84', aut: '#9fae78', side: '#5f8a4e' } },
   // Hintergrund: bewaldete Hügel mit Bambus, feuchtwarmer Dunst
   scene: {
@@ -2921,7 +2922,7 @@ REGDEF.lig = (S) => ({
   },
   edge: 'trockenmauer',
   // rotbraune Erde, heller Kies auf den Wegen, trockenerer Rasen
-  style: 'klassisch',
+  style: 'papier',
   ground: { soil: ['#8a4f33', '#935838'], path: '#dccaa6', lawn: { win: '#aeb28d', spr: '#b3d08a', sum: '#b9c98f', dry: '#d6c98a', aut: '#b9b585', side: '#8fa56e' } },
   // Hintergrund: Olivenhänge über dem Meer, warmes Licht, leichter Dunst
   scene: {
@@ -2994,7 +2995,7 @@ REGIONS.sued = {
   // Einfassung am Gartenrand: in Süddeutschland steht heute keine (die Hecken pflanzt man selbst)
   edge: 'keine',
   // Boden, Wege, Rasen: Erde der Beete (zwei Töne im Wechsel), Wegbelag, Rasen je Jahreszeit (win, spr, sum, dry, aut) und seitlicher Rand
-  style: 'klassisch',
+  style: 'papier',
   ground: { soil: ['#7a5b42', '#83634a'], path: '#e8dcc3', lawn: { win: '#a7b597', spr: '#b3d98a', sum: '#b9d39a', dry: '#d2cc8c', aut: '#b5b886', side: '#8fa970' } },
   // Hintergrund und Licht: Himmel (hell, dunkel), Himmels- und Bodenlicht, Sonne; hills = optionale geschichtete Horizont-Silhouetten (E18)
   scene: {
@@ -5085,7 +5086,7 @@ const applyProfile = () => { if (!store || HOT.st || !PROFILE.st) return; PROF.f
 loadSaved(); applyProfile(); sanData();
 // Region wechseln (R2): Garten und Profil speichern, neue Region ins Profil, Seite neu laden. Jeder Garten behält seinen Stand.
 let REGNEXT = null; // Region nach dem Neuladen: das Speichern beim Verlassen der Seite (pagehide) darf sie nicht zurücksetzen
-const switchRegion = (k) => { if (!REGIONS[k] || k === REGK || !store) return false; save(); REGNEXT = k; const p = JSON.parse(store.getItem(PKEY) || '{}'); p.v = 1; p.reg = k; store.setItem(PKEY, JSON.stringify(p)); location.reload(); return true; };
+const switchRegion = (k) => { if (!REGIONS[k] || k === REGK || !store) return false; save(); REGNEXT = k; let p = {}; try { p = JSON.parse(store.getItem(PKEY) || '{}') || {}; } catch (e) { p = {}; } p.v = 1; p.reg = k; store.setItem(PKEY, JSON.stringify(p)); location.reload(); return true; };
 LAT = locNow().lat * Math.PI / 180; WX = genWX(st.year, GARD.loc);
 const snapState = () => ({ st: Object.assign({}, st, { edit: false, gedit: false }), gard: packGarden(), acts: ACTS, tacts: TACTS, autoWater, carry: CARRY, hist: HIST, jour: JOUR, realwx: REALWX });
 const save = () => {
@@ -9447,10 +9448,12 @@ $('#backG').onclick = () => goGarden();
 // Esc: erst Samentüten oder Samentüte weglegen, dann zurück zum Garten
 addEventListener('keydown', (e) => { if (e.key !== 'Escape' || dlg.open || tourI >= 0 || /INPUT|SELECT|TEXTAREA/.test((document.activeElement || {}).tagName)) return; if (objAt) objClose(); else if (treePlace) treePlaceEnd(); else if (czPick) { czPick = false; renderPanel(); } else if (st.brush) { st.brush = null; updBrushBar(); renderPanel(); } else if (st.lvl !== 'garden' || treeSel()) goGarden(); });
 $('#crumbs').addEventListener('click', (e) => { const g = e.target.closest('button'); if (!g) return; if (g.dataset.go === 'garden') goGarden(); else focusBed(st.bed); });
+const fmtDeg = (v) => String(Math.round(v)).replace('-', '−');
+const wxWord = (r, tx) => (tx < 2 ? 'Schnee' : 'Regen');
 const updDate = () => {
   const d = Math.floor(st.day), [dd, m] = dm(d), b = BEDS[st.bed];
   const size = st.lvl === 'garden' ? BEDS.length + ' Beete, ' + AREA.toFixed(1).replace('.', ',') + ' m² · ' + locNow().n : (b.w.toFixed(1) + ' × ' + b.d.toFixed(1)).replace(/\./g, ',') + ' m, ' + SOIL[b.type].lbl;
-  const r = WX.rain[dI(d)], wx = Math.round(WX.tmax[dI(d)]) + ' °C' + (WX.tmin[dI(d)] < 0.5 ? ' / Nacht ' + Math.round(WX.tmin[dI(d)]).toString().replace('-', '−') + ' °C' : '') + ', ' + (r >= 0.5 ? 'Regen ' + r.toFixed(0) + ' mm' : 'trocken');
+  const r = WX.rain[dI(d)], tx = WX.tmax[dI(d)], tn = WX.tmin[dI(d)], wx = fmtDeg(tx) + ' °C' + (tn < 0.5 ? ' / Nacht ' + fmtDeg(tn) + ' °C' : '') + ', ' + (r >= 0.5 ? wxWord(r, tx) + ' ' + r.toFixed(0) + ' mm' : 'trocken');
   $('#dateLine').textContent = wdOf(st.year, d) + ' ' + dd + '. ' + MONL[m] + ' ' + st.year + ' · ' + wx + ' · ' + size;
   const bd = $('#badge'), t = tod(); bd.style.display = d === t ? 'none' : 'block';
   bd.textContent = st.year > NOWY ? 'Plan · Gartenjahr ' + st.year : st.year < NOWY ? 'Rückblick · ' + st.year : d > t ? 'Prognose · ' + (d - t) + ' Tage voraus' : 'Rückblick · vor ' + (t - d) + ' Tagen';
@@ -9532,7 +9535,7 @@ const wxIcon = (r, tx) => { const sun = '<circle cx="12" cy="11" r="4.2" fill="'
 const fcStrip = (d) => {
   if (st.year !== NOWY || d !== tod() || d > 358) return '';
   const real = WX.real && WX.fcTo > d, part = real && WX.fcTo < d + 7; let h = '<h3>' + (real ? 'Wetterbericht ' + locNow().n + (part ? ' bis ' + fmt(WX.fcTo) + ', danach Modellwetter' : '') : 'Aussicht (Modellwetter)') + '</h3><div class="fc" role="list">';
-  for (let q = d + 1; q <= d + 7; q++) { const r = WX.rain[q], tx = Math.round(WX.tmax[q]), tn = Math.round(WX.tmin[q]); h += '<div role="listitem" aria-label="' + wdOf(st.year, q) + ' ' + fmt(q) + ': ' + tx + ' bis ' + tn + ' Grad, ' + r.toFixed(0) + ' mm Regen"><b>' + wdOf(st.year, q) + '</b>' + wxIcon(r, tx) + tx + '°<br><span class="' + (tn <= 0 ? 'fr' : 'rn') + '">' + tn + '°</span>' + (r >= 1 ? '<br><span class="rn">' + Math.round(r) + ' mm</span>' : '') + '</div>'; }
+  for (let q = d + 1; q <= d + 7; q++) { const r = WX.rain[q], tx = Math.round(WX.tmax[q]), tn = Math.round(WX.tmin[q]); h += '<div role="listitem" aria-label="' + wdOf(st.year, q) + ' ' + fmt(q) + ': ' + fmtDeg(tx) + ' bis ' + fmtDeg(tn) + ' Grad, ' + r.toFixed(0) + ' mm ' + wxWord(r, tx) + '"><b>' + wdOf(st.year, q) + '</b>' + wxIcon(r, tx) + fmtDeg(tx) + '°<br><span class="' + (tn <= 0 ? 'fr' : 'rn') + '">' + fmtDeg(tn) + '°</span>' + (r >= 1 ? '<br><span class="rn">' + Math.round(r) + ' mm</span>' : '') + '</div>'; }
   return h + '</div>' + (real ? '' : '<div class="note" style="margin-top:-4px">Echtes Wetter und Wetterbericht lädst du im Gartenbau unter „Echtes Wetter“.</div>');
 };
 const renderGarden = (d) => {
@@ -10270,8 +10273,8 @@ const czTasks = (d) => czTasksAll(d).slice(0, czLimit());
 // am Anfang weniger auf einmal: während der Anleitung zwei, in den ersten zwei Wochen drei Aufgaben
 const czLimit = () => (st.tut != null ? 2 : st.t0 && st.t0[0] === st.year && st.day - st.t0[1] < 14 && st.day >= st.t0[1] ? 3 : 5);
 const czHead = (d) => {
-  const dd = dI(d), [dn, m] = dm(d), r = WX.rain[dd];
-  return '<div class="czHead"><div class="czDay"><span class="czWx">' + wxIcon(r, WX.tmax[dd]) + '</span><div><b>' + wdOf(st.year, d) + ', ' + dn + '. ' + MONL[m] + '</b><span>' + season(d) + ' · ' + Math.round(WX.tmax[dd]) + ' °C' + (r >= 0.5 ? ', Regen' : '') + '</span></div></div>'
+  const dd = dI(d), [dn, m] = dm(d), r = WX.rain[dd], tx = WX.tmax[dd];
+  return '<div class="czHead"><div class="czDay"><span class="czWx">' + wxIcon(r, tx) + '</span><div><b>' + wdOf(st.year, d) + ', ' + dn + '. ' + MONL[m] + '</b><span>' + season(d) + ' · ' + fmtDeg(tx) + ' °C' + (r >= 0.5 ? ', ' + wxWord(r, tx) : '') + '</span></div></div>'
     + '<button class="czLupe" data-act="czLupe" aria-pressed="' + !!st.lupe + '" aria-label="Lupe: Erklärungen zeigen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M20 20l-5-5"/></svg></button></div>';
 };
 // Vorräte des Gartens: Regentonne und reifer Kompost aus dem Modell

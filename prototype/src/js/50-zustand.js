@@ -130,7 +130,7 @@ const applyProfile = () => { if (!store || HOT.st || !PROFILE.st) return; PROF.f
 loadSaved(); applyProfile(); sanData();
 // Region wechseln (R2): Garten und Profil speichern, neue Region ins Profil, Seite neu laden. Jeder Garten behält seinen Stand.
 let REGNEXT = null; // Region nach dem Neuladen: das Speichern beim Verlassen der Seite (pagehide) darf sie nicht zurücksetzen
-const switchRegion = (k) => { if (!REGIONS[k] || k === REGK || !store) return false; save(); REGNEXT = k; const p = JSON.parse(store.getItem(PKEY) || '{}'); p.v = 1; p.reg = k; store.setItem(PKEY, JSON.stringify(p)); location.reload(); return true; };
+const switchRegion = (k) => { if (!REGIONS[k] || k === REGK || !store) return false; save(); REGNEXT = k; let p = {}; try { p = JSON.parse(store.getItem(PKEY) || '{}') || {}; } catch (e) { p = {}; } p.v = 1; p.reg = k; store.setItem(PKEY, JSON.stringify(p)); location.reload(); return true; };
 LAT = locNow().lat * Math.PI / 180; WX = genWX(st.year, GARD.loc);
 const snapState = () => ({ st: Object.assign({}, st, { edit: false, gedit: false }), gard: packGarden(), acts: ACTS, tacts: TACTS, autoWater, carry: CARRY, hist: HIST, jour: JOUR, realwx: REALWX });
 const save = () => {
