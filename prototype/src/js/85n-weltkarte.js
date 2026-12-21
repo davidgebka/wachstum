@@ -10,7 +10,8 @@ const WELT_REG = [
   { k: 'lev', local: 'بلاد الشام', de: 'Levante · Klostergarten', era: 'Mittelalter', status: 'geplant', lat: 34.7, lon: 36.7, lx: 1016, ly: 348, al: 'start', pal: ['#e3ebe4', '#8f9b78', '#ead7b4', '#6e5638', '#a85232'], note: 'Mauern, Zisterne, Heilkräuter und Obstbäume im syrisch-orthodoxen Kloster.' },
   { k: 'ke', local: 'Kenya', de: 'Kenia · Shamba', era: 'offen', status: 'geplant', lat: -1.3, lon: 36.8, lx: 1016, ly: 526, al: 'start', pal: ['#e9e4d3', '#9e8c6b', '#d9bc8e', '#5a4332', '#b34c2e'], note: 'Trocken- und Regenzeit, Wassertanks und Sackgärten.' },
   { k: 'kl', local: 'കേരളം', de: 'Südindien · Kerala', era: 'offen', status: 'geplant', lat: 10.0, lon: 76.3, lx: 1188, ly: 484, al: 'start', pal: ['#d4e6e4', '#5c9382', '#c8d6a8', '#4e3c28', '#c45b2c'], note: 'Mehrstöckiger Agroforst-Hausgarten mit Kokospalme, Banane und Pfeffer.' },
-  { k: 'cr', local: 'Costa Rica', de: 'Huerta casera', era: 'offen', status: 'geplant', lat: 9.9, lon: -84.1, lx: 376, ly: 484, al: 'end', pal: ['#d6e6e8', '#629c78', '#cbd9b3', '#493c2a', '#c97e2a'], note: 'Regen- und Trockenzeit, sehr rasches tropisches Wachstum.' }
+  { k: 'xoc', local: 'Xochimilco', de: 'Mexiko · Chinampas', era: 'um 1500', status: 'geplant', lat: 19.3, lon: -99.1, lx: 318, ly: 430, al: 'end', pal: ['#cfe4e2', '#4f8b7a', '#c9d6b2', '#3d3328', '#d47c2a'], note: 'Künstliche Kanalinseln (chinampas) mit Weiden (ahuejotes), Schlammdüngung, Axolotl und bis zu 7 Ernten im Jahr.' },
+  { k: 'aot', local: 'Aotearoa', de: 'Neuseeland · Māra Kai', era: 'um 1700', status: 'geplant', lat: -37.8, lon: 175.3, lx: 1545, ly: 675, al: 'end', pal: ['#d5e4e8', '#5c7f67', '#cfd6c0', '#36332c', '#b88a2e'], note: 'Traditioneller Māori-Garten (māra kai) mit Kies-/Steinmulch, puke-Erdhügeln, rua-kūmara-Grube und Maramataka-Mondkalender.' }
 ];
 
 // Exakte Web-Mercator-Projektion (Breiten 75°N bis 56°S -> 1600×800 Einheiten)

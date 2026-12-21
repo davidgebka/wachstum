@@ -1,0 +1,359 @@
+# Recherche-Dossier: Traditioneller Māori-Garten (māra kai) im vorkolonialen Aotearoa (ca. 1650–1750 n. Chr.)
+
+Dieses Dossier liefert eine quellenbasierte Arbeitsgrundlage für das Gartenspiel „Wachstum“ zur Gestaltung eines ruhigen, offenen *māra kai* in einer unbefestigten Gartensiedlung (*kāinga*) der späten Klassischen Periode (ca. 1650–1750 n. Chr., vor dem europäischen Kontakt 1769). Als Hauptstandort wird das **Waikato-Becken** (Raum Kirikiriroa/Hamilton am Waikato River) empfohlen, da dort ein ausgeprägter Vier-Jahreszeiten-Rhythmus mit spürbaren Winterfrösten und der archäologisch herausragend dokumentierte *Waikato Horticultural Complex* (Kies- und Sand-Bodenverbesserung aus *borrow pits*, anthropogene *Tamahere*-Böden) spielmechanisch einzigartige Tiefe bieten1.
+
+Durchgängig unterscheidet dieses Dossier konsequent zwischen **(a) gesicherten Befunden** (direkt durch Fach-, Institutions- oder offizielle Statistikquellen belegt), **(b) plausiblen Rekonstruktionen** (aus dem ökologischen oder historischen Gesamtkontext abgeleitet, aber im Detail nicht für Ort und Zeitraum gesichert) und **(c) fehlenden Daten**, die ausdrücklich als (nicht belegt) oder fehlt markiert sind. Wo eine Einzelangabe lediglich aus einer sekundären Enzyklopädiequelle (Wikipedia) stammt, wird dies direkt im Text ausgewiesen.
+
+## 0. Kurzfassung und Leitidee
+
+Ein *māra kai* des späten 17. und frühen 18. Jahrhunderts ist kein Ort hastiger Ertragsmaximierung und kein Schauplatz kriegerischer Befestigungen (*pā*), sondern ein ruhiger, aufmerksamer Lebensraum in einer offenen Siedlung (*kāinga*). Das Spielgefühl entsteht aus dem geduldigen Beobachten von Bodenwärme, Frostgefahr, Mondphase (*maramataka*), Vogelrufen und Wolkenzug sowie aus konzentrierter Handarbeit mit Hartholzwerkzeugen und lokal abgebautem Flusskies2.
+
+Die Wahl des Zeitfensters **1650–1750 n. Chr.** ist historisch wie spielerisch tragfähig. Nach der polynesischen Besiedlung Aotearoas (ca. 1250–1300 n. Chr.) hatten die Vorfahren der Māori mehrere Jahrhunderte Zeit, subtropische Nutzpflanzen an das gemäßigtere Klima anzupassen7. Im Waikato-Becken ist die großflächige Entwicklung dieses Gartenbausystems durch Radiokarbondatierungen ab etwa 1500 n. Chr. belegt3. Gleichzeitig endet das Zeitfenster bewusst **vor 1769** (Ankunft von James Cook), um den ökologischen und kulturellen Umbruch durch europäische Pflanzen, Werkzeuge und Tiere vollständig auszuschließen8.
+
+## 1. Standorte (Vergleich + Empfehlung)
+
+Für ein authentisches *māra kai* der Nordinsel stehen zwei ökologisch und archäologisch markante Regionen im Vergleich: das **Waikato-Becken** im Binnenland und die küstennahe **Bay of Plenty / Northland-Region**.
+
+
+| **Merkmal** | **Waikato-Becken (z. B. Kirikiriroa/Hamilton)** | **Bay of Plenty / Küsten-Northland (z. B. Tauranga)** |
+| --- | --- | --- |
+| **Landschaftstyp** | Flussterrassen, Alluvialebenen (*Horotiu Plain*), Feuchtgebiete entlang von Waikato und Waipā River1 | Mildes Küstentiefland, Flussmündungen, geschützte Buchten (Regionendetails: fehlt) |
+| **Geologie & Boden** | *Hinuera Formation* (18.000–20.000 J. altes vulkanogenes Alluvium mit 500–700 mm Tephra-Auflage) und *Taupō Pumice Alluvium* (ca. 1.800 J.); anthropogene *Tamahere*-Böden (*Mh*/*Mw*, Artifact Fill Anthropic Soils)2 | Küstennahe Vulkanasche-/Schwemmböden (spezifische Profilangaben in den vorliegenden Quellen: (nicht belegt)) |
+| **Archäologischer Befund** | *Waikato Horticultural Complex*: hunderte kreisförmige *borrow pits* (ursprünglich meist 3–5 m tief, 100–300 m² Fläche; auf Taupō-Terrassen ca. 2–2,5 m) und Holzkohle-Kies-Sand-Schichten (10–20 cm); historische Gesamtfläche laut Schätzung von Taylor (1958) ca. 2.000 ha2 | Prähistorische Stärkekörner von *taro* und *uwhi* (Yam) in Northland nachgewiesen9; Detailkartierung von *borrow pits*: (nicht belegt) |
+| **Jahresmitteltemp. (1991–2020)** | 13,9 °C (Tagesmax. 19,3 °C / Tagesmin. 8,5 °C)11 | 15,1 °C (Tagesmax. 19,4 °C / Tagesmin. 10,8 °C)11 |
+| **Niederschlag & Sonne (1991–2020)** | 1.124,2 mm/Jahr; 119,6 Regentage; 2.033,8 Sonnenstunden13 | 1.201,5 mm/Jahr; 110,7 Regentage; 2.401,5 Sonnenstunden13 |
+| **Frosttage (Bodenfrost)** | Ausgeprägt: ca. 45,6 Bodenfrosttage/Jahr (Spitze Juli: 11,6 Tage)4 | Milder als im Binnenland; exakte Monats-/Jahreswerte für Tauranga: fehlt |
+| **Kultureignung** | Hervorragend für *kūmara* (durch Kies-/Sandmulch) und *hue*; *taro* nur in feuchten Senken2 | Günstiger für *taro*, *uwhi*, *aute* und (vermutlich nur im äußersten Norden) *tī pore*7 |
+
+Für das Gartenspiel „Wachstum“ ist das **Waikato-Becken** die stärkere Wahl. Während die Bay of Plenty ein gleichmäßigeres, sonnigeres Küstenklima bietet, erzwingt das Binnenklima des Waikato mit durchschnittlich knapp 46 Bodenfrosttagen pro Jahr ein **glasklares Vier-Jahreszeiten-Jahr**4. Genau diese klimatische Härte machte die im Waikato archäologisch herausragend belegte Bodenverbesserung — das Ausheben von *borrow pits*, das Einarbeiten von Flusskies, Sand und Holzkohle zur Bodenerwärmung und Drainage sowie die rechtzeitige Einlagerung der *kūmara* in *rua*-Gruben vor dem Herbstfrost — zu einer präzisen technischen Anpassung an ein gemäßigtes Klima1. Das übersetzt sich unmittelbar in verständliche, befriedigende Spielmechaniken.
+
+## 2. Klima (Monatstabellen, heutige Normalperiode 1991–2020)
+
+Auf der **Südhalbkugel** liegen die Jahreszeiten um ein halbes Jahr versetzt zu Mitteleuropa: **Sommer** dauert von Dezember bis Februar, **Herbst** von März bis Mai, **Winter** von Juni bis August und **Frühling** von September bis November. Die nachfolgenden **Sonnenscheinstunden pro Tag** wurden aus den offiziellen NIWA-Monatssummen (1991–2020) durch Division durch die jeweilige Monatslänge (Februar = 28 Tage; Schaltjahre unberücksichtigt) berechnet. Die Jahressumme der Bodenfrosttage in Hamilton (\~45,6) ergibt sich durch Addition der ungerundeten NIWA-Monatsmittelwerte (0 + 0,08 + 0,40 + 2,20 + 5,93 + 8,08 + 11,57 + 7,80 + 5,53 + 2,77 + 1,00 + 0,19 = 45,55)4.
+
+### Hauptstandort: Hamilton / Waikato (NIWA-Klimamittel 1991–2020)
+
+| **Monat (Südhalbkugel)** | **T-Min (°C)** | **T-Max (°C)** | **T-Mittel (°C)** | **Boden 10 cm (°C)** | **Niederschlag (mm)** | **Regentage (≥1 mm)** | **Sonne/Tag (h)** | **Bodenfrost (Tage)** |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Jan** (Sommer) | 12,8 | 24,6 | 18,7 | 19,3 | 75,4 | 6,6 | 7,6 | 0,0 |
+| **Feb** (Sommer) | 13,1 | 25,1 | 19,1 | 19,4 | 65,0 | 5,8 | 6,6 | 0,1 |
+| **Mär** (Herbst) | 11,4 | 23,4 | 17,4 | 17,1 | 75,4 | 6,1 | 6,4 | 0,4 |
+| **Apr** (Herbst) | 9,1 | 20,3 | 14,7 | 14,2 | 92,3 | 9,5 | 5,4 | 2,2 |
+| **Mai** (Herbst) | 6,8 | 17,2 | 12,0 | 11,2 | 103,3 | 11,4 | 4,6 | 5,9 |
+| **Jun** (Winter) | 4,7 | 14,8 | 9,7 | 8,8 | 117,8 | 12,1 | 4,0 | 8,1 |
+| **Jul** (Winter) | 3,8 | 14,1 | 9,0 | 7,5 | 124,2 | 12,7 | 4,1 | 11,6 |
+| **Aug** (Winter) | 4,7 | 14,9 | 9,8 | 8,5 | 106,5 | 13,8 | 4,7 | 7,8 |
+| **Sep** (Frühling) | 6,5 | 16,6 | 11,6 | 10,7 | 100,1 | 12,8 | 4,9 | 5,5 |
+| **Okt** (Frühling) | 8,1 | 18,1 | 13,1 | 12,6 | 86,0 | 10,6 | 5,5 | 2,8 |
+| **Nov** (Frühling) | 9,4 | 20,1 | 14,8 | 15,3 | 79,0 | 9,0 | 6,5 | 1,0 |
+| **Dez** (Sommer) | 11,9 | 22,5 | 17,2 | 18,1 | 99,2 | 9,1 | 6,5 | 0,2 |
+| **Jahr / Schnitt** | **8,5** | **19,3** | **13,9** | fehlt | **1.124,2** | **119,6** | **5,6** | **\~45,6** |
+
+Datenbasis: NIWA-Datensatz „Climate Averages: 1991–2020 mean values“ (bereitgestellt über Figure.NZ) für T-Min/T-Max12, T-Mittel und 10-cm-Bodentemperatur11, Niederschlag13, Regentage14, Monatssonnenstunden15 und Bodenfrosttage4.
+
+### Vergleichsstandort: Tauranga / Bay of Plenty (NIWA-Klimamittel 1991–2020)
+
+Für Tauranga liegen in den ausgewerteten NIWA-Auszügen die monatlichen Luftmitteltemperaturen21 sowie die Jahreswerte11 vor; monatlich aufgeschlüsselte T-Min/T-Max-, Niederschlags-, Regentags-, Sonnenschein- und Frostwerte fehlen und werden nicht geschätzt.
+
+| **Monat (Südhalbkugel)** | **T-Mittel (°C)** | **T-Min / T-Max** | **Niederschlag (mm)** | **Regentage** | **Sonne/Tag (h)** | **Bodenfrost** |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Jan** (Sommer) | 19,8 | fehlt | fehlt | fehlt | fehlt | fehlt |
+| **Feb** (Sommer) | 20,1 | fehlt | fehlt | fehlt | fehlt | fehlt |
+| **Mär** (Herbst) | 18,4 | fehlt | fehlt | fehlt | fehlt | fehlt |
+| **Apr** (Herbst) | 15,9 | fehlt | fehlt | fehlt | fehlt | fehlt |
+| **Mai** (Herbst) | 13,6 | fehlt | fehlt | fehlt | fehlt | fehlt |
+| **Jun** (Winter) | 11,2 | fehlt | fehlt | fehlt | fehlt | fehlt |
+| **Jul** (Winter) | 10,5 | fehlt | fehlt | fehlt | fehlt | fehlt |
+| **Aug** (Winter) | 11,0 | fehlt | fehlt | fehlt | fehlt | fehlt |
+| **Sep** (Frühling) | 12,5 | fehlt | fehlt | fehlt | fehlt | fehlt |
+| **Okt** (Frühling) | 14,3 | fehlt | fehlt | fehlt | fehlt | fehlt |
+| **Nov** (Frühling) | 16,1 | fehlt | fehlt | fehlt | fehlt | fehlt |
+| **Dez** (Sommer) | 18,3 | fehlt | fehlt | fehlt | fehlt | fehlt |
+| **Jahr / Schnitt** | **15,1** | **10,8 / 19,4 °C** | **1.201,5** | **110,7** | **\~6,6** *(2.401,5 h/Jahr)* | fehlt |
+
+### Vergleich zur „Kleinen Eiszeit“ (ca. 1650–1750 n. Chr.) in Aotearoa
+
+Die paläoklimatische Rekonstruktion von Lorrey et al. (2014) auf Basis von Kar-Gletschern der Südalpen — flankiert durch Baumringdaten (Cook et al. 2002) und Paläohydrologie (Lorrey et al. 2008) — weist für die lokale Kleine Eiszeit (LIA, regionaler Beginn möglicherweise schon ab Mitte des 15. Jahrhunderts) eine sommerliche Temperaturabkühlung (DJF) von **−0,56 °C (±0,29 °C)** gegenüber modernen Vergleichswerten aus22. Als atmosphärische Ursache gilt eine verstärkte Südwestströmung bei selteneren blockierenden Hochdrucklagen, was landesweit tendenziell **kühlere und feuchtere Verhältnisse** sowie eine kühlere Tasmansee begünstigte22. Für das **Waikato-Tiefland** selbst liegen keine direkten quantitativen Temperaturrekonstruktionen für 1650–1750 vor (nicht belegt). Als plausible Rekonstruktion für das Spiel kann jedoch eine tendenziell knappere Vegetationszeit mit etwas früheren oder unberechenbareren Herbstfrösten sowie feuchteren Phasen angenommen werden.
+
+## 3. Der Garten (māra kai) und seine Bauweise
+
+Die Gärten des *Waikato Horticultural Complex* lagen bevorzugt auf gut drainierten Flussterrassen entlang des Waikato und Waipā River1. Typische Parzellengrößen einzelner Haushalte im Vergleich zu Gemeinschaftsanlagen sind in den ausgewerteten Quellen nicht quantifiziert (nicht belegt); insgesamt erreichten die modifizierten Böden im Waikato-Becken nach einer Schätzung von Taylor (1958) historisch rund 2.000 ha2. Eine Ausrichtung an sonnigen Nordhängen (Südhalbkugel) entspricht der agronomischen Logik zur Maximierung der Wintersonne und Kaltluftableitung *(plausible Rekonstruktion)*. Als Einfassung und Windschutz sind für Aotearoa archäologisch und historisch Steinmauern, Steinreihen, Zäune und flache Gräben belegt9; ob speziell *mānuka*- oder *kānuka*-Reisig im Waikato 1650–1750 als geflochtener Windschutz diente, bleibt (nicht belegt).
+
+Das markanteste Merkmal des Waikato-Gartenbaus sind handgegrabene **Entnahmegruben (*****borrow pits*****)**, die ursprünglich meist 3–5 m tief und 100–300 m² groß waren (auf den jüngeren Taupō-Alluvialterrassen ca. 2–2,5 m tief)2. Aus diesen Gruben wurden Sand und Flusskies des alluvialen Untergrunds abgebaut und mit Holzkohle angereichert als **10–20 cm starke Schicht** über den natürlichen Lehmboden aufgebracht oder eingearbeitet1. Diese anthropogenen Böden (*Tamahere gravelly sand*, Mh/Mw) erwärmten sich rascher und drainierten Starkregen effizient2. Die *kūmara*-Pflanzen selbst wuchsen in geordneten Erdhügeln (*puke*)9; bei Grabungen (z. B. Fundplatz S15/374 in Ngāruawāhia) zeigten sich zudem schüsselförmige Bodenvertiefungen (*dimpled interface*) unter den Kulturschichten1. Die Nutzung größerer, flacher Einzelsteine als nächtlicher Wärmespeicher-Mulch ist für das Waikato abseits von Steinreihen (nicht belegt).
+
+Zur **Lagerung (*****rua kūmara*****)** mussten die Knollen nach der Ernte ab März sortiert und frostfrei überwintert werden, um gleichmäßige Temperaturen und hohe Luftfeuchtigkeit zu sichern6. Belegt sind drei Grundtypen: kleine rechteckige Erdgruben, miteinander verbundene höhlenartige Gruben in ebenem Gelände oder an Hängen sowie große halbunterirdische, rechteckig überdachte Gruben6. Vor dem Befüllen wurden die Gruben **mit Feuer sterilisiert** und anschließend mit **kleinen Holztüren** gegen Schädlinge und Witterung verschlossen6. Spezifische Glockengeometrien oder Drainagekanäle innerhalb einzelner Waikato-*rua* sind in den ausgewerteten Quellen nicht beschrieben (nicht belegt).
+
+Die **Wasserversorgung** stützte sich auf Niederschlag, gezielte Standortwahl und Bodenstruktur: *taro* wuchs in Sümpfen mit Entwässerungsgräben und *hue* in feuchten Senken (*hollows*)7. Hinweise auf künstliche Zuleitungs-Bewässerungskanäle auf *kūmara*-Beete liegen nicht vor (nicht belegt).
+
+### Traditionelle Holzwerkzeuge
+
+Für den *hoto*-Spaten ist *maire*-Holz explizit belegt6; ob *mānuka*, *kānuka* und *akeake* jeweils für die anderen nachstehenden Werkzeuge verwendet wurden, ist in den ausgewerteten Quellen (nicht belegt).
+
+- ***kō*****:** ca. 2 m langer Grabstock, mit oder ohne Fußstütze (*teka*), zum groben Aufbrechen des Bodens6.
+- ***kāheru*****:** leichterer Spaten zum Anhäufeln der *puke* und Pflegen der *kūmara* (drei Formen: kurzes quadratisches Blatt, dreieckiges Blatt, *kō*-ähnlich)6.
+- ***hoto*****:** Spaten aus *maire*-Holz6.
+- ***puka*****:** langblättriger Spaten6.
+- ***timo*****:** Hack- bzw. Grubberspitzgerät (*grubber*)6.
+- ***ketu*****:** kleines paddelartiges Werkzeug zum Lockern des Bodens vor dem Ausheben der Knollen6.
+- ***patupatu*****:** Schlägel zum Zerkleinern von Erdklumpen6.
+- ***kōkō*****:** Schaufel6.
+- ***hengahenga*****:** Hacke (*hoe*)6.
+- ***tipi*** **/** ***pere*****:** sehr kleines Blatt an einem Stiel zum Jäten von Unkraut6.
+
+## 4. Kulturen (tabellarisch)
+
+### Vorkoloniale „Kanu-Pflanzen“ (von Polynesiern eingeführte Kulturpflanzen)
+
+
+| **Pflanze (te reo Māori / deutsch / botanisch)** | **Standortanspruch** | **Pflanz- / Erntezeit (Südhalbkugel)** | **Wachstumsdauer** | **Nutzung & Ertrag** | **Belegstatus** |
+| --- | --- | --- | --- | --- | --- |
+| ***kūmara*** / Süßkartoffel / *Ipomoea batatas* | Warm, vollsonnig, drainierter Kies-/Sandboden, in *puke*-Hügeln7 | Pflanzung: Frühling (frostfrei); Ernte: ab März / vor erstem Frost6 | ca. 3–6 Monate *(allg. Polynesien-Angabe laut Wikipedia)*24; Waikato: fehlt | Hauptnahrungsmittel; kleine, längliche Knollen (weiß-weiß oder rot-lila); junge Blätter essbar9. Historische Sorten laut Te Ara: *Taputini*, *Rekamaroa*, *Hutihuti* (DNA-Provenienzprüfung)23; laut Wikipedia zudem *parapara*, *paukena*, *poporo*, *rekarawa*, *romanawa*24. | **Gesichert**9 |
+| ***taro*** / Taro / *Colocasia esculenta* | Feucht, Senken oder Sümpfe mit Entwässerungsgräben7 | Pflanz-/Erntezeiten im Waikato: (nicht belegt) | fehlt | Stärkereiche Knolle; galt als besondere Speise für Häuptlinge und Rangpersonen7. | **Gesichert** (im Waikato geringer als im Norden)7 |
+| ***hue*** / Flaschenkürbis / *Lagenaria siceraria* | Feuchte Senken (*hollows*), Rankhilfe oder über Hausdächern7 | Unreife Früchte im Sommer gegessen; Pflanzdatum: fehlt | fehlt | Junge Früchte als Gemüse; reife, harte Schalen als Wasser- und Vorratsgefäße7. | **Gesichert** (1769 von W. Monkhouse an der Ostküste beobachtet)9 |
+| ***uwhi*** / Yam / *Dioscorea* spp. | Warm, getrennte Regen-/Trockenzeit bevorzugt9 | (nicht belegt) | Lang (gedieh daher in NZ schlecht)7 | Stärkeknolle; im kühlen Klima Neuseelands kaum erfolgreich. Stärkekörner in Northland belegt7. | **Gesichert** (im Waikato marginal / (nicht belegt)) |
+| ***aute*** / Papiermaulbeerbaum / *Broussonetia papyrifera* | Geschützt, warm; gedieh in NZ schlecht7 | (nicht belegt) | Mehrjähriger Strauch / kleiner Baum9 | Rinde zu geringen Mengen Tapa-Stoff verarbeitet (z. B. Ohrschmuck-Rollen 1769 in Bay of Islands); Tapa-Klopfer südlich bis Taranaki9. | **Gesichert** (Waikato-Anbau: (nicht belegt)) |
+| ***tī pore*** / Pazifische Keulenlilie / *Cordyline fruticosa* | Warm, frostfrei (vermutlich nur im äußersten Norden von NZ)7 | (nicht belegt) | Mehrjährig | Wurzel im *hāngī* gegart7. | **Gesichert** (für Waikato **nicht** anzunehmen) |
+
+### Heimische Nutz- und Begleitpflanzen (gehegt / genutzt)
+
+
+| **Pflanze (te reo Māori / deutsch / botanisch)** | **Standortanspruch** | **Rolle / Nutzung** | **Kultiviert im Garten?** | **Belegstatus** |
+| --- | --- | --- | --- | --- |
+| ***tī kōuka*** / Neuseeländischer Kohlbaum / *Cordyline australis* | Offenland, Feuchtränder (Details fehlen) | Wurzel wurde im *hāngī* gegart und gegessen7. | **Nein** — laut Te Ara ausdrücklich *nicht* im Garten kultiviert, sondern wild genutzt7. | **Gesichert**7 |
+| ***harakeke*** / Neuseelandflachs / *Phormium tenax* | Feuchtgebiete, Flussufer (Details fehlen) | Zentrale Faserpflanze für *whatu*-Weberei, Regencapes und Körbe (*kete*)27. | Pflege von Beständen wahrscheinlich (*plausible Rekonstruktion*), im *māra kai*-Kontext (nicht belegt). | Nutzung **gesichert**27 |
+| ***kawakawa*** / Neuseeland-Pfefferbaum / *Piper excelsum* | Halbschatten, Waldrand (Details fehlen) | Traditionelle Flora / *rongoā*-Heilpflanze (Anwendung im Detail: (nicht belegt)). | (nicht belegt) | Artname **gesichert**29 |
+| ***pōhue*** / Zaunwinde / *Calystegia sepium* | *Kein* Nutzgewächs — **traditionelles Unkraut** in *kūmara*-Gärten24. | Als Begleitkraut überliefert, das gejätet werden musste *(Wikipedia-Angabe)*24. | Nein (Beikraut) | Sekundär belegt *(Fachquelle prüfen)*24 |
+
+### Ausgeschlossene nachkoloniale Pflanzen (strikter Anachronismus-Ausschluss)
+
+Auf James Cooks zweiter Reise (1772–1775) wurden in Tōtaranui / Queen Charlotte Sound **Kartoffeln (*****taewa*****), Rüben, Möhren, Pastinaken, Weizen, Bohnen, Erbsen, Sellerie, Petersilie, Knoblauch, Zwiebeln und Erdbeeren** gepflanzt8; sie alle sind für 1650–1750 strikt ausgeschlossen. Ebenfalls ausgeschlossen sind **Mais, Gartenkürbis/Zucchini, Pfirsiche, Tee und Kaffee** *(nachkoloniale Einführungen im Sinne des Anachronismus-Ausschlusses)* sowie **moderne** ***kūmara*****-Zuchtsorten** wie *Beauregard* (1987 in den USA entwickelt, 1991 eingeführt) oder *Purple Dawn* und *Orange Sunset* (2014)24.
+
+## 5. Nutz- und Begleitbäume / -sträucher
+
+In den ausgewerteten Quellen ist ***karaka*** (*Corynocarpus laevigatus*) explizit als gepflanzte Nahrungspflanze in Siedlungsnähe dokumentiert (u. a. in Traditionen zu *uru karaka*-Hainen)8. Zu beachten ist dabei ein wichtiger botanischer Sicherheitshinweis: Die Kerne der *karaka*-Beere sind roh giftig und erfordern vor dem Verzehr eine gründliche Entgiftung durch Garen und Wässern *(das konkrete traditionelle Verfahren ist in den ausgewerteten Quellen (nicht belegt) und vor einer detaillierten Darstellung anhand von Manaaki Whenua / Te Ara zu prüfen)*.
+
+Daneben dienen heimische Gehölze wie ***kōwhai*** (*Sophora* spp., als Nektarquelle für heimische Bestäuber und Vögel31) sowie ***mānuka***, ***kānuka***, ***pūriri***, ***tōtara***, ***kahikatea*** und ***ponga*** (Baumfarn) als ökologische Begleitkulisse der Tieflandwälder und Feuchtgebietsränder. Ihre spezifischen Blütezeiten und historischen Nutzungsdaten im Waikato zwischen 1650 und 1750 sind in den vorliegenden Auszügen (nicht belegt) und sollten für die visuelle Jahreszeitenplanung separat über Manaaki Whenua / NZPCN ergänzt werden.
+
+## 6. Sammeln in Wald, Feuchtgebiet und am Wasser (mahinga kai)
+
+Neben dem Gartenbau sicherte das Sammeln, Fangen und Ernten wilder Ressourcen (*mahinga kai*) den Jahreskalender ab32. Gesichert sind dabei vor allem ***aruhe*** (Adlerfarnwurzel, *Pteridium esculentum*) als bedeutende traditionelle Grundnahrung32, **Beeren** (darunter *tutu*-Beeren32 sowie entgiftete *karaka*-Früchte30) und die **Flussfischerei auf Süßwasseraale (*****tuna*****)**32. Für **Wildkräuter** (*kōkihi*34), **Pilze**, **Süßwasserkrebse (*****kōura*****)** und küstennahe **Muscheln** fehlen in den vorliegenden Quellen spezifische Belege für den Raum Waikato 1650–1750 (nicht belegt).
+
+## 7. Tiere im und am Garten
+
+Zur heimischen Vogelwelt im Umfeld von *mahinga kai*-Gebieten zählen laut den ausgewerteten Quellen ***tūī*** und ***kererū*** (Neuseeländische Fruchttaube)32. ***Korimako*** (Bellbird), ***pīwakawaka*** (Fächerschwanz/Fantail), ***rūrū*** (Morepork), ***pūkeko*** und ***kārearea*** (Neuseelandfalke) sind typische Vertreter der Avifauna Aotearoas; detaillierte Verhaltens-, Stimm- und Jahreszeitenprofile für den Gartenkontext fehlen hier (nicht belegt) und sollten anhand von *NZ Birds Online* ergänzt werden. Ein **zwingender Anachronismus-Ausschluss** betrifft den Brillenvogel ***tauhou*** **/ Silvereye (*****Zosterops lateralis*****)**: Laut Wikipedia wurde er in Neuseeland erst **1832** erstmals gesichtet und erreichte das Land erst **1856** in größerer Zahl über die Tasmansee; sein Name bedeutet wörtlich „Fremder“35. Er darf im Spiel 1650–1750 nicht auftauchen.
+
+Bei den **Bestäubern und Insekten** ist entscheidend, dass es im vorkolonialen Aotearoa **keine sozialen Honigbienen (*****Apis mellifera*****) und keine Hummeln (*****Bombus*** **spp.)** gab36. Die heimische Bienenfauna besteht aus **41 kurzzungigen, solitären (teils primitiv eusozialen) Arten** der Gattungen *Leioproctus* (inkl. *Nesocolletes*), *Hylaeus* (Colletidae) und *Lasioglossum* (Halictidae)36. Die häufigste Art, *Lasioglossum sordidum* (4,9–6,1 mm), nistet im Boden und zwischen kleinen Kieseln, erscheint im späten Winter beziehungsweise Oktober und fliegt vor allem morgens und mittags37. Als typischer Blattschädling der Süßkartoffel ist die Raupe des *kūmara*-Schwärmers (***anuhe***, ***toronū***, ***moko***) überliefert23. Für ***wētā***, ***pūriri*****-Mottenraupe**, **Zikaden (*****kihikihi*****)**, **Skinke/Geckos** sowie die **Polynesische Ratte (*****kiore*****)** liegen in den ausgewerteten Quellen keine Detailbeschreibungen vor (nicht belegt).
+
+**Strikt ausgeschlossene Tiere (nach 1769 eingeführt):** Katzen, Hausmäuse, Wanderratten, Amseln, Stare, Haussperlinge (Spatzen), europäische Honigbienen (*Apis mellifera*), Hummeln (*Bombus*) und europäische Gartenschnecken36.
+
+## 8. Gartenjahr und Maramataka
+
+Der traditionelle Māori-Mond-Stern-Kalender (*maramataka*) gliedert das Jahr überwiegend in **vier Jahreszeiten** — ***kōanga*** (Frühling/Pflanzzeit), ***raumati*** (Sommer), ***ngahuru*** (Herbst/Erntezeit) und ***takurua*** (Winter) — sowie **zwölf Mondmonate**, deren Beginn sich am morgendlichen Aufgang bestimmter Sterne ausrichtet5. Jedes *iwi* pflegte eigene Traditionen rund um *Matariki* und *maramataka*: Für die meisten beginnt der Monat mit dem Neumond (*Whiro*), für einige mit dem Vollmond (*Rākaunui*)5. Zu ***Matariki*** (Juni/Juli) beginnt das neue Jahr mit dem ersten Neumond nach dem Erscheinen der Plejaden am Morgenhimmel41.
+
+
+| **Monat (maramataka)** | **Ungefähre Lage** | **Jahreszeit** | **Naturzeichen / Gartenbezug** | **Belegstatus** |
+| --- | --- | --- | --- | --- |
+| ***Pipiri*** | Mai–Juni / Juni | *Takurua* (Winter) | „*Ka pipiri ngā mea katoa i te whenua i te mātao*“ — alles auf der Erde zieht sich vor Kälte zusammen42; Ruhezeit, Vorräte in *rua*. | **Gesichert**41 |
+| ***Hōngongoi*** | Jun–Jul / Juli | *Takurua* (Winter) | Tiefwinter, höchste Frostgefahr (Hamilton: 11,6 Tage4); *Matariki*-Zeit. | **Gesichert**41 |
+| ***Hereturikōkā*** | Jul–Aug / August | *Takurua* (Winter) | Übergang zum späten Winter; Werkzeugpflege/Planung *(plausible Rekonstruktion)*. | **Gesichert**41 |
+| ***Mahuru*** | Aug–Sep / September | *Kōanga* (Frühling) | Frühlingsbeginn; Bodenvorbereitung *(plausible Rekonstruktion)*. | **Gesichert**41 |
+| ***Whiringa-ā-nuku*** | Sep–Okt / Oktober | *Kōanga* (Frühling) | Die Erde ist nun spürbar warm (*kua mahana te whenua*)5; typische Pflanzphase. | **Gesichert**5 |
+| ***Whiringa-ā-rangi*** | Okt–Nov / November | *Kōanga* / *Raumati* | „*Kua raumati, kua kaha te rā.*“ — Es ist Sommer geworden, die Sonne hat Kraft gewonnen5. | **Gesichert**5 |
+| *(12. Monat)* | Dez | *Raumati* (Sommer) | In manchen *iwi*-Zählungen wird ein 12. Name (oft *Hakihea*) geführt; in den vorliegenden Auszügen (nicht belegt). | (nicht belegt) |
+| ***Kohitātea*** | Dez–Jan / Januar | *Raumati* (Sommer) | „*Kua makuru te kai: ka kai te tangata i ngā kai hou o te tau.*“ — Fülle; man isst die neuen Früchte des Jahres5. | **Gesichert**5 |
+| ***Huitanguru*** | Jan–Feb / Februar | *Raumati* (Sommer) | Hochsommer, höchste Tagesmaxima (25,1 °C in Hamilton)16. | **Gesichert**41 |
+| ***Poutūterangi*** | Feb–Mär / März | *Ngahuru* (Herbst) | Hauptzeit der *kūmara*-Ernte (ab März)6. | **Gesichert**41 |
+| ***Paengawhāwhā*** | Mär–Apr / April | *Ngahuru* (Herbst) | Ernteabschluss, Einlagerung in *rua kūmara* vor ersten starken Frösten *(plausible Rekonstruktion)*. | **Gesichert**43 |
+| ***Haratua*** | Apr–Mai / Mai | *Ngahuru* / *Takurua* | Spätherbst, Übergang zur Winterruhe. | **Gesichert**43 |
+
+Bei den **Mondnächten (*****ngā pō o te marama*****)** markiert ***Whiro*** (Neumond) für die meisten *iwi* den Monatsbeginn und gilt in überlieferten Darstellungen (Te Papa) mitunter als günstig für Pflanzung und Fischfang5. ***Mawharu*** (zunehmender Buckelmond) ist als sehr günstiger Pflanztag überliefert, mit dem realistischen Vermerk, dass die *kūmara* zwar groß werden, aber rasch verderben5. ***Atua*** wird dagegen durchgehend als ungünstig für alle Formen der Nahrungssuche beschrieben5, während ***Rākaunui*** (Vollmond) bei einigen *iwi* den Monatsanfang markiert5. Spezifische Waikato-Zuordnungen für ***Korekore*****-Nächte** und ***Mutuwhenua*** fehlen in den vorliegenden Quellen (nicht belegt) und sollten direkt mit einer regionalen *iwi*-Quelle abgestimmt werden.
+
+## 9. Klang und Tages-/Jahresatmosphäre
+
+Da aus der Epoche 1650–1750 keine Tonaufnahmen existieren, beruht die Klangkulisse auf einer **plausiblen Rekonstruktion** anhand der belegten Ökologie und Arbeitsgeräte. Den Morgen prägt der Ruf heimischer Vögel (*tūī*, *kererū*32), den warmen Mittag das leise Summen kleiner solitärer Bienen (*Lasioglossum*37), und die Dämmerung bzw. Nacht gedämpfte Waldlaute. Im Garten selbst dominieren dumpfe, trockene Einstechgeräusche der Hartholz-*kō* im kiesig-sandigen *Tamahere*-Boden2, das Rascheln von *harakeke* beim Flechten von Körben und Regencapes27 sowie das leise Knistern beim Ausbrennen einer *rua kūmara*6. Der Einsatz traditioneller Musikinstrumente (*taonga puoro* wie *pūtōrino* oder *kōauau*) im gewöhnlichen Gartenalltag ist in den ausgewerteten Quellen (nicht belegt) und sollte daher zurückhaltend oder nur nach fachlicher Beratung erwogen werden.
+
+## 10. Küche, Haltbarmachung und Vorräte
+
+Die zentrale Garmethode für große *kūmara*-Knollen sowie für *tī pore*- und *tī kōuka*-Wurzeln war der **Erdofen (*****hāngī*** **/** ***umu*****)**6. Darüber hinaus wurden große *kūmara* in heißer Asche gebacken, gerieben (*roroi*), an der Küste geröstet mit *kina*-Flüssigkeit gegessen oder regional in geothermischem Wasser gegart6. Kleine Knollen wurden geschabt und in der Sonne getrocknet, um ***kao*** herzustellen — eine haltbare Delikatesse, die roh, eingeweicht und zerdrückt oder im *hāngī* gedämpft gegessen wurde6. Fermentierte *kūmara* (oft Knollen, die während der Lagerung weich wurden, aber süß blieben) hießen ***kōtero*** *(laut Wikipedia)*24. Während **unterirdische** ***rua kūmara*** die feucht-kühle Überwinterung von Speise- und Saatknollen sicherten6, schützten **erhöhte Vorratsspeicher (*****pātaka*****)** weitere trockene Vorräte45. Als kurze **Pause während der Gartenarbeit** — völlig ohne Tee oder Kaffee — passen klares Quellwasser aus einem gereiften *hue*-Flaschenkürbis7 sowie ein Stück *kao kūmara*6 oder *aruhe*-Farnwurzel32.
+
+## 11. Kleidung und Alltagsobjekte im Garten
+
+Māori arbeiteten ohne Webstuhl und Spinnrad in der Fingerwebtechnik ***whatu***27. Für die körperliche Gartenarbeit im Regen eigneten sich robuste, praktische Regencapes in einfacher *whatu aho pātahi*-Technik (einpaariges Zwirnen), an die Bündel ungewebten Pflanzenmaterials als Nässeschutz angebracht wurden27. Einfache Schürzen (*rāpaki*/*maro*) als Alltagskleidung sind historisch verbreitet; konkrete Materialdetails (*harakeke*, *kiekie*) für 1650–1750 im Waikato sind in den vorliegenden Quellen (nicht belegt). Prachtvolle, mehrjährig gefertigte Mäntel (*kākahu*) in *whatu aho rua*-Technik — wie *kahu kurī* (Hundefell), *kaitaka* (feine *tāniko*-Borten), *korowai* oder Federmäntel (*kahu huruhuru*) — waren kostbare Status- und Tauschobjekte und **keine** Alltagskleidung im Beet27. Zu den typischen Alltagsobjekten zählen geflochtene Körbe (*kete* / *rourou*28) für Saatgut, Knollen und Kies sowie *hue*-Flaschenkürbisse als Wassergefäße7; die Nutzung eines Muschelhorns (*pūtātara*) im normalen Gartenalltag ist (nicht belegt).
+
+## 12. Pause, Wasser und Spielbezug
+
+
+| **Historisches Konzept** | **Konkrete Spielmechanik in „Wachstum“** |
+| --- | --- |
+| ***Tamahere*****-Boden &** ***borrow pits***1 | Abbau von Flusskies/Sand und Mischung mit Holzkohle erwärmt Beete und schützt vor Staunässe im Frühjahr/Herbst. |
+| ***Puke*****-Erdhügel &** ***kō*****-Arbeit**6 | Rhythmische Beetformung mit *kō*/*kāheru*; Bodenlockerung mit *ketu* vor dem Ernten senkt Knollenverlust. |
+| ***Maramataka*****-Zyklus**5 | Optionale Boni/Signale durch Mondphasen (z. B. *Mawharu* = große Knollen, kürzere Haltbarkeit) statt starrer Kalenderzwänge. |
+| ***Rua kūmara***6 | Rechtzeitiges Sortieren, Ausbrennen der Grube und Einlagern vor den ersten Waikato-Nachtfrösten im April/Mai. |
+| **Gießfreier Regen- & Standortanbau**7 | Statt Gießkannen-Mikromanagement entscheidet die richtige Platzierung (*hue*/*taro* in feuchten Senken, *kūmara* trocken-kiesig). |
+| **Pause mit** ***hue*****-Wasser &** ***kao***6 | Kurze Erholung im Schatten, Beobachten des Himmels und der Vögel als ruhiges Spieltempo. |
+
+Bei der gestalterischen Umsetzung sind vier Risiken strikt zu vermeiden. Erstens verbieten sich **Kriegs- und Haka-Klischees**: *Rongo-mā-Tāne* (*Rongo*) ist der Gott des Gartenbaus **und des Friedens** — das direkte Gegenbild kriegerischer Überzeichnung23. Zweitens erfordern ***tapu*****,** ***karakia*** **und** ***atua*** (*māra tautāne*, *pure*, *taumata atua*23) höchsten Respekt; sie dürfen niemals als triviale Spiel-Buffs oder Minispiele gamifiziert werden und setzen vor jeder Darstellung eine Konsultation mit Māori-Kulturträgern voraus. Drittens darf es **keine pan-polynesische Vermischung** mit Hawaii-, Samoa- oder Tahiti-Motiven geben (keine Kokospalmen, keine Tiki-Klischees). Viertens sollte **kein „Edler Wilde“-Kitsch** entstehen: Der Waikato-Gartenbau ist nüchterne, erfahrungsgesättigte Ingenieurs- und Beobachtungskunst2.
+
+## 13. Bildsprache und Farbpalette
+
+Die visuelle Anmutung sollte kühl-klare Morgenlichtstimmungen mit herbstlichem und winterlichem Waikato-Flussnebel gegen warme, trockene Sommertage setzen. Die Bodenfarben bestimmen das tiefe Anthrazit-Braun der holzkohleangereicherten *Tamahere*-Schichten, durchsetzt von grauem und hellem Flusskies über rötlich-ockerfarbenen Vulkanasche-Unterböden1. Die Pflanzenpalette bleibt erdig und zurückhaltend: sattes Grün der buschigen, ausläuferarmen alten *kūmara*-Sorten (Knollen in Weiß/Creme oder Rot-Violett)9, Olivgrün von *harakeke*, silbrige Unterseiten von *ponga* und gedämpftes Gelb von *kōwhai*. Auf dominierendes *pōhutukawa*-Rot sollte im Binnenland Waikato verzichtet werden (im Inland wäre *rātā* plausibler). Prägende Silhouetten sind lange *kō*-Grabstöcke mit Fußstütze (*teka*), ordentlich aufgereihte *puke*-Erdhügel9, flache *rua*-Holztüren an begrünten Hängen6, kreisförmige *borrow pits* am Feldrand2 und geflochtene *kete*-Körbe28.
+
+## 14. Alltagssprache für Sprechblasen (te reo Māori)
+
+Alle 22 folgenden Alltagssätze sind **frei formuliert** und mit \[Eigene Formulierung\] gekennzeichnet. Sie **müssen** vor dem Einbau ins Spiel muttersprachlich und fachlich (inkl. korrekter *tohutō*/Längungsstriche und regionaler Waikato-Formulierungen) geprüft werden.
+
+| **\#** | **te reo Māori** | **Deutsche Übersetzung** | **Kontext / Jahreszeit** | **Markierung** |
+| --- | --- | --- | --- | --- |
+| 1 | *Kua mahana te whenua i te rā nei.* | Die Erde ist heute warm geworden. | Frühling (*kōanga*) | \[Eigene Formulierung\] |
+| 2 | *He pai te kō nei mō te huri i te oneone.* | Dieser Grabstock ist gut zum Umbrechen des Bodens. | Bodenvorbereitung | \[Eigene Formulierung\] |
+| 3 | *Haria mai he kirikiri anō mō ngā puke.* | Bring noch etwas Kies für die Erdhügel. | Bodenverbesserung | \[Eigene Formulierung\] |
+| 4 | *Kia tūpato ki ngā pakiaka.* | Pass auf die Wurzeln auf. | Pflege / Ernte | \[Eigene Formulierung\] |
+| 5 | *Kua tae mai te hukapapa i tēnei ata.* | Heute Morgen ist der Frost gekommen. | Herbst / Winter | \[Eigene Formulierung\] |
+| 6 | *Me whakatō tātou i te kūmara i te ata.* | Wir sollten die *kūmara* am Morgen pflanzen. | Frühling (*kōanga*) | \[Eigene Formulierung\] |
+| 7 | *Titiro ki te marama — e pai ana mō te mahi.* | Schau auf den Mond — er ist gut für die Arbeit. | *Maramataka*-Hinweis | \[Eigene Formulierung\] |
+| 8 | *He wā whakatā tēnei i roto i te marama.* | Das ist eine Zeit der Ruhe im Mondzyklus. | Ruhetag | \[Eigene Formulierung\] |
+| 9 | *Kei te haere mai te ua.* | Der Regen kommt. | Wetterbeobachtung | \[Eigene Formulierung\] |
+| 10 | *E mākū ana te wāhi mō te taro.* | Die Stelle für den *taro* ist schön feucht. | Feuchte Senke | \[Eigene Formulierung\] |
+| 11 | *Kua nui ngā hue i tēnei tau.* | Die Flaschenkürbisse sind dieses Jahr groß geworden. | Sommer (*raumati*) | \[Eigene Formulierung\] |
+| 12 | *Hukea te taru i waenganui i ngā puke.* | Jäte das Unkraut zwischen den Hügeln. | Pflege | \[Eigene Formulierung\] |
+| 13 | *Kua kitea te anuhe i runga i te rau.* | Auf dem Blatt ist eine Raupe (*anuhe*) zu sehen. | Schädlingssichtung | \[Eigene Formulierung\] |
+| 14 | *Whakamahia te ketu kia kore ai e pakaru.* | Benutze den *ketu*, damit nichts beschädigt wird. | Ernte (*Poutūterangi*) | \[Eigene Formulierung\] |
+| 15 | *Tēnei te wā o te hauhake.* | Dies ist die Zeit der Ernte. | Herbst (*ngahuru*) | \[Eigene Formulierung\] |
+| 16 | *Tahuna te ahi i roto i te rua i mua i te whakakī.* | Zünde ein Feuer in der Grube an, bevor wir sie füllen. | *Rua*-Vorbereitung | \[Eigene Formulierung\] |
+| 17 | *Katia te kūaha o te rua.* | Schließ die Tür der *rua*-Grube. | Einlagerung | \[Eigene Formulierung\] |
+| 18 | *Kua tae mai a Matariki — he tau hou.* | *Matariki* ist erschienen — ein neues Jahr. | Jahreswechsel (Jun/Jul) | \[Eigene Formulierung\] |
+| 19 | *Whakarongo ki te tūī i te ngahere.* | Hör den *tūī* im Wald. | Morgenstimmung | \[Eigene Formulierung\] |
+| 20 | *Homai te hue wai kia inu au.* | Reich mir den Wasserkürbis zum Trinken. | Pause | \[Eigene Formulierung\] |
+| 21 | *He kao tēnei — he reka tonu.* | Das ist getrocknete *kūmara* — immer noch süß. | Pause / Winter | \[Eigene Formulierung\] |
+| 22 | *He pai te mahi i tēnei rā; kia ora.* | Gute Arbeit heute; danke. | Tagesabschluss | \[Eigene Formulierung\] |
+
+### Authentische Whakataukī (Sprichwörter)
+
+- ***„Kāore te kūmara e kōrero mō tōna māngaro.“*** — „Die *kūmara* spricht nicht von ihrer eigenen Süße.“ Mahnung zur Bescheidenheit23.
+- ***„E tupu atu kūmara, e ohu e te anuhe.“*** — „Während die *kūmara* wächst, versammeln sich die Raupen um sie.“ Metapher für angesehene Anführer, die viele Anhänger anziehen23.
+- ***„Ngahuru, kura kai, kura tangata.“*** — „Erntezeit: Fülle an Nahrung, Fülle an Menschen.“ Würdigt den Reichtum der Herbstzeit (*ngahuru*)47.
+- ***„Ka mate kāinga tahi, ka ora kāinga rua.“*** — „Versagt ein Wohnort, überlebt man durch einen zweiten.“ Verweist auf vorausschauende Ressourcendiversität48.
+- ***„Tangata akona ki te kāinga, tūngia ki te marae, tau ana.“*** — „Ein Mensch, der im *kāinga* gut unterwiesen wurde, steht auf dem *marae* sicher.“ Betont das Lernen im Alltag der Siedlung50.
+- ***„Nāu te rourou, nāku te rourou, ka ora ai te iwi.“*** — „Mit deinem Essenskorb und meinem Essenskorb wird das Volk gedeihen.“ Klassisches Sinnbild geteilter Garten- und Erntearbeit28.
+- ***„Mā pango, mā whero, ka oti te mahi.“*** — „Durch Schwarz (Arbeitende) und Rot (Häuptlinge) wird die Arbeit vollendet.“ Gemeinsames Anpacken aller51.
+- ***„Ko koe ki tēnā, ko ahau ki tēnei kīwai o te kete.“*** — „Du nimmst jenen Griff des Korbes, ich nehme diesen.“ Arbeitsteilung im Alltag28.
+- ***„He waka eke noa.“*** — „Wir sitzen alle im selben Kanu.“ Gemeinsame Verantwortung28.
+- ***„Tama tū, tama ora; tama noho, tama mate.“*** — „Wer aufsteht und arbeitet, lebt; wer sitzen bleibt, geht unter.“ Wertschätzung tatkräftiger Arbeit54.
+
+## 15. Offene Punkte & Quellenverzeichnis
+
+### Als (nicht belegt) oder fehlt markierte Daten
+
+- **Tauranga (Bay of Plenty):** Monatlich aufgeschlüsselte T-Min-, T-Max-, Niederschlags-, Regentags-, Sonnenschein- und Bodenfrostwerte (fehlt).
+- **Kleine Eiszeit im Waikato-Tiefland:** Direkte lokale Temperaturrekonstruktionen für 1650–1750 n. Chr. ((nicht belegt)); nur Südalpen-Rekonstruktionen liegen vor22.
+- **Gartenarchitektur & Werkzeugholz im Detail:** Haushalts- vs. Gemeinschaftsparzellengröße, genaue botanische Zusammensetzung von Windschutzzäunen, Glockengeometrie/Drainagekanäle der *rua kūmara* im Waikato, Wärmestein-Mulch außerhalb von Steinreihen, aktive Bewässerungskanäle sowie exakte Holzarten für alle Werkzeuge außer *hoto* (*maire*) ((nicht belegt)).
+- **Kultur- & Ökologiedetails:** Wachstumsdauern und Pflanzdaten für *taro*, *hue*, *uwhi* und *aute* im Waikato; konkrete *māra kai*-Kultivierung von *harakeke* und *kawakawa*; traditionelle Entgiftungsrezeptur für *karaka*-Kerne; detaillierte *rongoā*-Anwendungen; Süßwasserkrebse (*kōura*) und Pilze im lokalen Kontext; Verhalten/Stimmen einzelner Vögel (*pīwakawaka*, *rūrū*, *pūkeko*, *kārearea*) sowie *wētā*, Zikaden, Skinke und *kiore* ((nicht belegt)).
+- ***Maramataka*****:** Der 12. Monatsname (*Hakihea*) sowie die genauen Waikato-Regeln für *Korekore*- und *Mutuwhenua*-Nächte ((nicht belegt)).
+- **Sekundär belegte Einzelpunkte zur Nachprüfung:** *tauhou*-Ankunft 1832/185635, *pōhue*-Unkrautstatus sowie erweiterte *kūmara*-Sortenliste24 (in diesem Dossier über Wikipedia gestützt).
+
+### Entscheidungen des Entwicklers vor dem Einbau
+
+- **Standortwahl bestätigen:** Waikato-Becken (empfohlen wegen *borrow pits* & klarem Frost-Winter) oder Bay of Plenty (milder, besser für *taro*).
+- **Strenge des Anachronismus-Ausschlusses:** Rein vorkolonial (1650–1750, ohne *taewa*, Honigbienen, *tauhou*) oder spätere Kontaktphase (ab \~1800).
+- **Umgang mit** ***tapu*****,** ***karakia*** **und** ***Rongo-mā-Tāne*****:** Bewusstes Weglassen religiöser Riten oder respektvolle Einbindung nach Konsultation mit Māori-Kulturträgern (insbesondere *Waikato-Tainui*).
+- **Te-reo-Māori-Lektorat:** Verbindliche Prüfung aller 22 \[Eigene Formulierung\]-Sätze sowie der *whakataukī*-Übersetzungen und *maramataka*-Varianten durch muttersprachliche Fachpersonen.
+
+### Quellenverzeichnis
+
+- NIWA (National Institute of Water and Atmospheric Research) — Climate Data and Activities (1991–2020): https://niwa.co.nz/climate-and-weather/climate-data-and-activities57
+- Figure.NZ (Quelle: NIWA Climate Averages 1991–2020) — Mean min/max temperatures in Hamilton: https://figure.nz/chart/suDfDLV40cwPuZWq-kTaCIKIUfutf444K16
+- Figure.NZ (Quelle: NIWA) — Mean temperature & 10cm earth temperature in Hamilton 1991–2020: https://figure.nz/chart/0XDWHElzb2bBqQMm-TNiKRpCVpcwzmWaJ17
+- Figure.NZ (Quelle: NIWA) — Days of ground frost in Hamilton 1991–2020: https://figure.nz/chart/xhIApPqblK6MAEwe-E57I20XD4lBA7BZ14
+- Figure.NZ (Quelle: NIWA) — Monthly rainfall in Hamilton 1991–2020: https://figure.nz/chart/5IuPMt4ZwD9Sdkf7-DaAhW4a6z3SnsWtj18
+- Figure.NZ (Quelle: NIWA) — Wet days in Hamilton 1991–2020: https://figure.nz/chart/Rk3TXzYbq02mKSA2-3iXMXwISaJwbzK8e19
+- Figure.NZ (Quelle: NIWA) — Total sunshine hours in Hamilton 1991–2020: https://figure.nz/chart/Dw7SFR3tvOBaS2Oe-ju75qxJqiAqDm8Az20
+- Figure.NZ (Quelle: NIWA) — Mean temperature in Tauranga 1991–2020: https://figure.nz/chart/0XDWHElzb2bBqQMm-jBA6pho0pRPfXOpn21
+- Figure.NZ (Quelle: NIWA) — Annual mean temperatures (selected locations 1991–2020): https://figure.nz/chart/keQWX6vVfJjY18FX11
+- Figure.NZ (Quelle: NIWA) — Annual mean daily high/low temperatures (1991–2020): https://figure.nz/chart/o8z9jarzXANn2H5N12
+- Figure.NZ (Quelle: NIWA) — Annual rainfall (1991–2020): https://figure.nz/chart/ZTxszXEFmV4KmKP213
+- Figure.NZ (Quelle: NIWA) — Annual wet days (1991–2020): https://figure.nz/chart/9dXdcHwVoaE17eVO14
+- Figure.NZ (Quelle: NIWA) — Annual total sunshine hours (1991–2020): https://figure.nz/chart/KCFvVXndcpjM8Rfx15
+- Lorrey, A., Fauchereau, N., Stanton, C., Chappell, P., Phipps, S., & Mackintosh, A. (2014) — *The Little Ice Age climate of New Zealand reconstructed from Southern Alps cirque glaciers: a synoptic type approach*: https://www.researchgate.net/publication/236878045\_The\_Little\_Ice\_Age\_climate\_of\_New\_Zealand\_reconstructed\_from\_Southern\_Alps\_cirque\_glaciers\_A\_synoptic\_type\_approach22
+- Gumbley, W. (2020) — *Archaeological investigation report: pre-European occupation site S15/772* (Waikato Horticultural Complex, Tamahere soils, borrow pits): https://www.researchgate.net/publication/339551368\_Archaeological\_investigation\_report\_pre-\_European\_occupation\_site\_S157722
+- Gumbley, W. — *Preliminary Archaeological Report: 99 Ngaruawahia Road* (Waikato District Council): https://www.waikatodistrict.govt.nz/docs/default-source/your-council/plans-policies-and-bylaws/plans/district-plan-review/variations/variation-3-enabling-housing-supply/session-2-ipi-waikato-district-council-variation-3-hearing/hearing-recording/day-4/next-gumbley---preliminary-report-99-ngaruawahia-road.pdf?sfvrsn=524b68c8\_21
+- Gumbley, W. — *Archaeology Statement of Evidence* (Hamilton City Council; Radiokarbondatierung Waikato ca. 1500 AD): https://hamilton.govt.nz/assets/Uploads/PNRC-Documents/Western-Lea-Limited/Applicants-Evidence/Archaeology-Statement-of-Evidence-by-Warren-Gumbley.pdf3
+- Fasttrack NZ — *Waikato Thoroughbred Racing Greenfields Hub Archaeological Assessment* (S15/573): https://www.fasttrack.govt.nz/\_\_data/assets/pdf\_file/0008/40031/Appendix-L-26-09-29-Waikato-Thoroughbred-Racing-Greenfields-Hub-Archaeological-Assessment\_Redacted.pdf10
+- Adds, P. — *Kūmara – Tools and storage pits*, Te Ara Encyclopedia of New Zealand: https://teara.govt.nz/en/kumara/page-36
+- Adds, P. — *Kūmara* (Print-Gesamtversion inkl. *Rongomātāne*, *māra tautāne*, *whakataukī*), Te Ara: https://teara.govt.nz/en/kumara/print23
+- Te Ara — *Kūmara varieties photograph (Rekamaroa, Hutihiti, Taputini)*: https://teara.govt.nz/en/photograph/3734/kumara25
+- Furey, L. — *Ngā tupu mai i Hawaiki – plants from Polynesia*, Te Ara: https://teara.govt.nz/en/nga-tupu-mai-i-hawaiki-plants-from-polynesia7
+- Furey, L. — *Ngā tupu mai i Hawaiki* (Print-Gesamtversion), Te Ara: https://teara.govt.nz/en/nga-tupu-mai-i-hawaiki-plants-from-polynesia/print9
+- Te Ara — *Māori weaving and tukutuku – te raranga me te whatu* (Page 2): https://teara.govt.nz/en/maori-weaving-and-tukutuku-te-raranga-me-te-whatu/page-227
+- Museum of New Zealand Te Papa Tongarewa — *Months of the Maramataka*: https://www.tepapa.govt.nz/digital-museum/explore-digital-museum/maori/matariki-maori-new-year/months-maramataka-maori-lunar41
+- Te Papa Tongarewa / Khan Academy — *By the moon: Maramataka*: https://www.khanacademy.org/partner-content/museum-of-new-zealand-te-papa-tongarewa/x97ff253fed28b43c:new-zealand-culture/x97ff253fed28b43c:tangata-whenua-people-of-the-land/a/by-the-moon-maramataka5
+- New Zealand Journal of Ecology — *Behavioural ecology of New Zealand native bees*: https://newzealandecology.org/nzje/3579/pdf39
+- ResearchGate — *Floral usage partitioning and competition between social Apis mellifera, Bombus terrestris and solitary bees in New Zealand*: https://www.researchgate.net/publication/326571377\_Floral\_usage\_partitioning\_and\_competition\_between\_social\_Apis\_mellifera\_Bombus\_terrestris\_and\_solitary\_bees\_in\_New\_Zealand\_Niche\_partitioning\_via\_floral\_preferences36
+- ResearchGate — *Food plants and foraging distances for the native bee Lasioglossum sordidum*: https://www.researchgate.net/publication/320620105\_Food\_plants\_and\_foraging\_distances\_for\_the\_native\_bee\_Lasioglossum\_sordidum\_in\_Christchurch\_Botanic\_Gardens37
+- ResearchGate — *Honeybees (Apis mellifera) on public conservation lands: a risk analysis*: https://www.researchgate.net/publication/282737619\_Honeybees\_Apis\_mellifera\_on\_public\_conservation\_lands\_a\_risk\_analysis38
+- Wikipedia (DE) — *Graumantel-Brillenvogel (tauhou / Zosterops lateralis, Ankunft 1832/1856)* *(Sekundärquelle)*: https://de.wikipedia.org/wiki/Graumantel-Brillenvogel35
+- Wikipedia (EN) — *Sweet potato cultivation in Polynesia* *(Sekundärquelle)*: https://en.wikipedia.org/wiki/Sweet\_potato\_cultivation\_in\_Polynesia24
+- ResearchGate — *Chapter 4 (Introduced European crops, Cook's second voyage 1772–75)*: https://www.researchgate.net/profile/Simon-Lambert-13/post/Are-there-any-references-for-migration-food-learning-across-generations/attachment/59d63680c49f478072ea444e/AS%3A273674651799553%401442260529418/download/Chapter+4.pdf8
+- Otago Regional Council — *Cultural Impact Assessment Macraes Flat (mahinga kai: tuna, tūī, kererū, āruhe, tutu)*: https://www.orc.govt.nz/media/lobgwo5k/cultural-impact-assessment-macraes-flat-8-may-25-rm24184.pdf32
+- Whenua Ora — *Mātauranga (Pipiri-Beschreibung)*: https://www.whenuaora.com/matauranga42
+- Te Pūtahitanga o Te Waipounamu — *Nourishing Ngahuru (Whakataukī)*: https://www.tpo.org.nz/whanau-news/2023/5/5/nourishing-ngahuru-rndkk-x6mfp47
+
+#### Works cited
+
+- Preliminary report on the results of archaeological investigations at, [https://www.waikatodistrict.govt.nz/docs/default-source/your-council/plans-policies-and-bylaws/plans/district-plan-review/variations/variation-3-enabling-housing-supply/session-2-ipi-waikato-district-council-variation-3-hearing/hearing-recording/day-4/next-gumbley---preliminary-report-99-ngaruawahia-road.pdf?sfvrsn=524b68c8\_2](https://www.waikatodistrict.govt.nz/docs/default-source/your-council/plans-policies-and-bylaws/plans/district-plan-review/variations/variation-3-enabling-housing-supply/session-2-ipi-waikato-district-council-variation-3-hearing/hearing-recording/day-4/next-gumbley---preliminary-report-99-ngaruawahia-road.pdf?sfvrsn=524b68c8_2)
+- Archaeological investigation report: pre- European occupation site, [https://www.researchgate.net/publication/339551368\_Archaeological\_investigation\_report\_pre-\_European\_occupation\_site\_S15772](https://www.researchgate.net/publication/339551368_Archaeological_investigation_report_pre-_European_occupation_site_S15772)
+- Archaeology-Statement-of-Evidence-by-Warren-Gumbley.pdf, [https://hamilton.govt.nz/assets/Uploads/PNRC-Documents/Western-Lea-Limited/Applicants-Evidence/Archaeology-Statement-of-Evidence-by-Warren-Gumbley.pdf](https://hamilton.govt.nz/assets/Uploads/PNRC-Documents/Western-Lea-Limited/Applicants-Evidence/Archaeology-Statement-of-Evidence-by-Warren-Gumbley.pdf)
+- Days of ground frost in Hamilton, New Zealand - Figure.NZ, [https://figure.nz/chart/xhIApPqblK6MAEwe-E57I20XD4lBA7BZ1](https://figure.nz/chart/xhIApPqblK6MAEwe-E57I20XD4lBA7BZ1)
+- By the moon: Maramataka (article) - Khan Academy, [https://www.khanacademy.org/partner-content/museum-of-new-zealand-te-papa-tongarewa/x97ff253fed28b43c:new-zealand-culture/x97ff253fed28b43c:tangata-whenua-people-of-the-land/a/by-the-moon-maramataka](https://www.khanacademy.org/partner-content/museum-of-new-zealand-te-papa-tongarewa/x97ff253fed28b43c:new-zealand-culture/x97ff253fed28b43c:tangata-whenua-people-of-the-land/a/by-the-moon-maramataka)
+- Tools and storage pits - Te Ara Encyclopedia of New Zealand, [https://teara.govt.nz/en/kumara/page-3](https://teara.govt.nz/en/kumara/page-3)
+- Story: Ngā tupu mai i Hawaiki – plants from Polynesia, [https://teara.govt.nz/en/nga-tupu-mai-i-hawaiki-plants-from-polynesia](https://teara.govt.nz/en/nga-tupu-mai-i-hawaiki-plants-from-polynesia)
+- Chapter 4: Innovation Diffusion and Māori Horticulture - ResearchGate, [https://www.researchgate.net/profile/Simon-Lambert-13/post/Are-there-any-references-for-migration-food-learning-across-generations/attachment/59d63680c49f478072ea444e/AS%3A273674651799553%401442260529418/download/Chapter+4.pdf](https://www.researchgate.net/profile/Simon-Lambert-13/post/Are-there-any-references-for-migration-food-learning-across-generations/attachment/59d63680c49f478072ea444e/AS%3A273674651799553%401442260529418/download/Chapter+4.pdf)
+- Ngā tupu mai i Hawaiki – plants from Polynesia, [https://teara.govt.nz/en/nga-tupu-mai-i-hawaiki-plants-from-polynesia/print](https://teara.govt.nz/en/nga-tupu-mai-i-hawaiki-plants-from-polynesia/print)
+- Assessment of archaeological values for S15/573 at Pencarrow and, [https://www.fasttrack.govt.nz/\_\_data/assets/pdf\_file/0008/40031/Appendix-L-26-09-29-Waikato-Thoroughbred-Racing-Greenfields-Hub-Archaeological-Assessment\_Redacted.pdf](https://www.fasttrack.govt.nz/__data/assets/pdf_file/0008/40031/Appendix-L-26-09-29-Waikato-Thoroughbred-Racing-Greenfields-Hub-Archaeological-Assessment_Redacted.pdf)
+- Mean temperatures across selected New Zealand locations, [https://figure.nz/chart/keQWX6vVfJjY18FX](https://figure.nz/chart/keQWX6vVfJjY18FX)
+- Mean daily maximum and minimum temperatures across selected, [https://figure.nz/chart/o8z9jarzXANn2H5N](https://figure.nz/chart/o8z9jarzXANn2H5N)
+- Annual rainfall across selected New Zealand locations - Figure.NZ, [https://figure.nz/chart/ZTxszXEFmV4KmKP2](https://figure.nz/chart/ZTxszXEFmV4KmKP2)
+- Annual wet days across selected New Zealand locations - Figure.NZ, [https://figure.nz/chart/9dXdcHwVoaE17eVO](https://figure.nz/chart/9dXdcHwVoaE17eVO)
+- Total sunshine hours across selected New Zealand locations, [https://figure.nz/chart/KCFvVXndcpjM8Rfx](https://figure.nz/chart/KCFvVXndcpjM8Rfx)
+- Mean minimum and maximum temperatures in Hamilton, New Zealand, [https://figure.nz/chart/suDfDLV40cwPuZWq-kTaCIKIUfutf444K](https://figure.nz/chart/suDfDLV40cwPuZWq-kTaCIKIUfutf444K)
+- Mean temperature in Hamilton, New Zealand - Figure.NZ, [https://figure.nz/chart/0XDWHElzb2bBqQMm-TNiKRpCVpcwzmWaJ](https://figure.nz/chart/0XDWHElzb2bBqQMm-TNiKRpCVpcwzmWaJ)
+- Monthly rainfall in Hamilton, New Zealand - Figure.NZ, [https://figure.nz/chart/5IuPMt4ZwD9Sdkf7-DaAhW4a6z3SnsWtj](https://figure.nz/chart/5IuPMt4ZwD9Sdkf7-DaAhW4a6z3SnsWtj)
+- Mean number of wet days per month in Hamilton, New Zealand, [https://figure.nz/chart/Rk3TXzYbq02mKSA2-3iXMXwISaJwbzK8e](https://figure.nz/chart/Rk3TXzYbq02mKSA2-3iXMXwISaJwbzK8e)
+- Total sunshine hours in Hamilton, New Zealand - Figure.NZ, [https://figure.nz/chart/Dw7SFR3tvOBaS2Oe-ju75qxJqiAqDm8Az](https://figure.nz/chart/Dw7SFR3tvOBaS2Oe-ju75qxJqiAqDm8Az)
+- Mean temperature in Tauranga, New Zealand - Figure.NZ, [https://figure.nz/chart/0XDWHElzb2bBqQMm-jBA6pho0pRPfXOpn](https://figure.nz/chart/0XDWHElzb2bBqQMm-jBA6pho0pRPfXOpn)
+- (PDF) The Little Ice Age climate of New Zealand reconstructed from, [https://www.researchgate.net/publication/236878045\_The\_Little\_Ice\_Age\_climate\_of\_New\_Zealand\_reconstructed\_from\_Southern\_Alps\_cirque\_glaciers\_A\_synoptic\_type\_approach](https://www.researchgate.net/publication/236878045_The_Little_Ice_Age_climate_of_New_Zealand_reconstructed_from_Southern_Alps_cirque_glaciers_A_synoptic_type_approach)
+- Kūmara - Te Ara Encyclopedia of New Zealand, [https://teara.govt.nz/en/kumara/print](https://teara.govt.nz/en/kumara/print)
+- Sweet potato cultivation in Polynesia - Wikipedia, [https://en.wikipedia.org/wiki/Sweet\_potato\_cultivation\_in\_Polynesia](https://en.wikipedia.org/wiki/Sweet_potato_cultivation_in_Polynesia)
+- Kūmara | Ngā tupu mai i Hawaiki – plants from Polynesia, [https://teara.govt.nz/en/photograph/3734/kumara](https://teara.govt.nz/en/photograph/3734/kumara)
+- Budidaya ubi jalar di Polinesia - Wikipedia, [https://id.wikipedia.org/wiki/Budidaya\_ubi\_jalar\_di\_Polinesia](https://id.wikipedia.org/wiki/Budidaya_ubi_jalar_di_Polinesia)
+- Kākahu – woven cloaks | Te Ara Encyclopedia of New Zealand, [https://teara.govt.nz/en/maori-weaving-and-tukutuku-te-raranga-me-te-whatu/page-2](https://teara.govt.nz/en/maori-weaving-and-tukutuku-te-raranga-me-te-whatu/page-2)
+- Whakataukī about Working Together: Māori Proverbs for Community, [https://www.superprof.co.nz/blog/collaborative-whakatauki/](https://www.superprof.co.nz/blog/collaborative-whakatauki/)
+- Taro - Wikipedia, [https://mi.wikipedia.org/wiki/Taro](https://mi.wikipedia.org/wiki/Taro)
+- Research Commons at the University of Waikato Copyright Statement, [https://researchcommons.waikato.ac.nz/server/api/core/bitstreams/230d5199-25a0-4e15-8a4a-6ccb02938d88/content](https://researchcommons.waikato.ac.nz/server/api/core/bitstreams/230d5199-25a0-4e15-8a4a-6ccb02938d88/content)
+- Silvereye | Tauhou | New Zealand Birds Online, [https://www.nzbirdsonline.org.nz/species/silvereye](https://www.nzbirdsonline.org.nz/species/silvereye)
+- Cultural Impact Assessment Macraes Phase 4 (Stage 3) Oceana, [https://www.orc.govt.nz/media/lobgwo5k/cultural-impact-assessment-macraes-flat-8-may-25-rm24184.pdf](https://www.orc.govt.nz/media/lobgwo5k/cultural-impact-assessment-macraes-flat-8-may-25-rm24184.pdf)
+- w2B-Papakupu-o-Tai-Tokerau.pdf - Whangaroa Papa Hapu, [https://whangaroapapahapu.org.nz/wp-content/uploads/2023/07/w2B-Papakupu-o-Tai-Tokerau.pdf](https://whangaroapapahapu.org.nz/wp-content/uploads/2023/07/w2B-Papakupu-o-Tai-Tokerau.pdf)
+- Tē - Online Te Reo Māori Dictionary, [https://www.dictionary.maori.nz/T%C4%93](https://www.dictionary.maori.nz/T%C4%93)
+- Graumantel-Brillenvogel - Wikipedia, [https://de.wikipedia.org/wiki/Graumantel-Brillenvogel](https://de.wikipedia.org/wiki/Graumantel-Brillenvogel)
+- Floral usage partitioning and competition between social (Apis, [https://www.researchgate.net/publication/326571377\_Floral\_usage\_partitioning\_and\_competition\_between\_social\_Apis\_mellifera\_Bombus\_terrestris\_and\_solitary\_bees\_in\_New\_Zealand\_Niche\_partitioning\_via\_floral\_preferences](https://www.researchgate.net/publication/326571377_Floral_usage_partitioning_and_competition_between_social_Apis_mellifera_Bombus_terrestris_and_solitary_bees_in_New_Zealand_Niche_partitioning_via_floral_preferences)
+- Food plants and foraging distances for the native bee Lasioglossum, [https://www.researchgate.net/publication/320620105\_Food\_plants\_and\_foraging\_distances\_for\_the\_native\_bee\_Lasioglossum\_sordidum\_in\_Christchurch\_Botanic\_Gardens](https://www.researchgate.net/publication/320620105_Food_plants_and_foraging_distances_for_the_native_bee_Lasioglossum_sordidum_in_Christchurch_Botanic_Gardens)
+- (PDF) Honeybees (Apis mellifera) on public conservation lands, [https://www.researchgate.net/publication/282737619\_Honeybees\_Apis\_mellifera\_on\_public\_conservation\_lands\_a\_risk\_analysis](https://www.researchgate.net/publication/282737619_Honeybees_Apis_mellifera_on_public_conservation_lands_a_risk_analysis)
+- Behaviour of ground nesting bees - New Zealand Ecological Society, [https://newzealandecology.org/nzje/3579/pdf](https://newzealandecology.org/nzje/3579/pdf)
+- maramataka: the māori lunar calendar - Cornwall Park, [http://cornwallpark.co.nz/uploads/logos/Maramataka\_MatarikiExhibition\_Website\_2020\_FINAL.pdf](http://cornwallpark.co.nz/uploads/logos/Maramataka_MatarikiExhibition_Website_2020_FINAL.pdf)
+- Months of the Maramataka | the Māori lunar calendar - Te Papa, [https://www.tepapa.govt.nz/digital-museum/explore-digital-museum/maori/matariki-maori-new-year/months-maramataka-maori-lunar](https://www.tepapa.govt.nz/digital-museum/explore-digital-museum/maori/matariki-maori-new-year/months-maramataka-maori-lunar)
+- Mātauranga Māori · Knowledge - Te Whenua Ora o Taranaki, [https://www.whenuaora.com/matauranga](https://www.whenuaora.com/matauranga)
+- Matariki Activity book - The Arts Centre, [https://www.artscentre.org.nz/assets/Uploads/matariki-book-a5.pdf](https://www.artscentre.org.nz/assets/Uploads/matariki-book-a5.pdf)
+- Maori Delta, [https://www.unicode.org/cldr/cldr-aux/charts/34/delta/mi.html](https://www.unicode.org/cldr/cldr-aux/charts/34/delta/mi.html)
+- Te Wharekura 8 - Kauwhata Reo, [https://kauwhatareo.tahurangi.education.govt.nz/te-wharekura-8/5637194843.p](https://kauwhatareo.tahurangi.education.govt.nz/te-wharekura-8/5637194843.p)
+- Informing Ecosystem-Based Fisheries ... - Researcher.Life, [https://artefacts-discovery.researcher.life/full\_text/DA-2/6f/6f001d070de334668681a47813475065/full\_text/a7f0649ab98f3417a801df4855d674e9.pdf](https://artefacts-discovery.researcher.life/full_text/DA-2/6f/6f001d070de334668681a47813475065/full_text/a7f0649ab98f3417a801df4855d674e9.pdf)
+- Nourishing ngahuru — Te Piki Oranga | Māori Wellness Services, [https://www.tpo.org.nz/whanau-news/2023/5/5/nourishing-ngahuru-rndkk-x6mfp](https://www.tpo.org.nz/whanau-news/2023/5/5/nourishing-ngahuru-rndkk-x6mfp)
+- Te Pātaka Kōrero, [https://korerorero.online/pataka/](https://korerorero.online/pataka/)
+- TAIAO AND MAURI ORA - MAI Journal, [https://www.journal.mai.ac.nz/system/files/Lipsham\_FNL\_webready.pdf](https://www.journal.mai.ac.nz/system/files/Lipsham_FNL_webready.pdf)
+- Te Reo o Ngā Kaumātua \ Voices of the Elders, [https://mro.massey.ac.nz/bitstreams/f787ee7c-cf7d-443d-b119-bd2ba2665ac9/download](https://mro.massey.ac.nz/bitstreams/f787ee7c-cf7d-443d-b119-bd2ba2665ac9/download)
+- Whakataukī (Proverbs) - Hail, [https://hail.to/breens-intermediate/article/lMf6Rbl](https://hail.to/breens-intermediate/article/lMf6Rbl)
+- Whakatauki.pdf - Playcentre, [https://www.playcentre.org.nz/wp-content/uploads/2022/04/Whakatauki.pdf](https://www.playcentre.org.nz/wp-content/uploads/2022/04/Whakatauki.pdf)
+- "Nāu te rourou, nāku te rourou, ka ora ai te iwi." Māori whakataukī, [https://www.anaboo.ai/quotes/maori-whakatauki-nau-te-rourou-naku-te-rourou-ka](https://www.anaboo.ai/quotes/maori-whakatauki-nau-te-rourou-naku-te-rourou-ka)
+- Whakataukī - Raewyn Jones, [https://raewynjones.weebly.com/whakatauk299.html](https://raewynjones.weebly.com/whakatauk299.html)
+- Whakataukī - Proverbs Flashcards in Eye Bee's My Te Reo Collection, [https://www.brainscape.com/flashcards/whakatauki-proverbs-19070234/packs/21476099](https://www.brainscape.com/flashcards/whakatauki-proverbs-19070234/packs/21476099)
+- Māori Understanding a Proverb in Context - Bubblegum, [https://bubblegum.la/grammar/maori/understanding-a-proverb-in-context-a326ec0d](https://bubblegum.la/grammar/maori/understanding-a-proverb-in-context-a326ec0d)
+- Climate data and activities | Earth Sciences New Zealand - NIWA, [https://niwa.co.nz/climate-and-weather/climate-data-and-activities](https://niwa.co.nz/climate-and-weather/climate-data-and-activities)
+

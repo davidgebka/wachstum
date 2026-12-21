@@ -31,7 +31,7 @@ Grundsatz (**E6**): **erst Fixes, dann Tutorial, dann Stil, dann Weltkarte, dann
 | **7** | ⏳ Offen | **Island** (Innenraum / Gewächshaus) → Veröffentlichung | Neue Technik: Klima unter Dach, Erdwärme, Kunstlicht |
 | **8** | ⏳ Offen | **New York, Community Garden** (1970er) | Form (Szenario vs. Region) vor Start klären |
 | **9** | ⏳ Offen | **Levante, Klostergarten** (Mittelalter) | Syrisch-orthodoxes Kloster; Dossier vorhanden (`docs/regionen/levante.txt`) |
-| **10 ff.** | ⏳ Später | Kenia; optional Kerala, Costa Rica; Nutztiere, Frühbeet/Gewächshaus, Saatgutformen | Kalender nach Regenzeit, Mehrschichtigkeit |
+| **10 ff.** | ⏳ Später | Kenia; optional Kerala, Xochimilco (Chinampas); Nutztiere, Frühbeet/Gewächshaus, Saatgutformen | Kalender nach Regenzeit, Mehrschichtigkeit |
 
 ---
 
@@ -287,13 +287,14 @@ Ligurien und Japan sind bisher ein **Gerüst**. Es ist in keinem Menü wählbar 
 | **Ligurien** | Orto / Fasce | mediterran, Steinterrassen, Trockenmauern, Schatten und Wasserknappheit | Wasser als knappe Ressource; Terrassen (siehe E2) |
 | **Island** | Gróðurhús | Gewächshaus mit Erdwärme, man spielt **drinnen**, das Wetter draußen ist Kulisse | Innenraum-Szenario: Klima unter Dach, Heizung, Kunstlicht im dunklen Winter |
 
-**Später** (Kenia offen, Kerala und Costa Rica in Klammern):
+**Später** (Kenia offen, Kerala, Xochimilco und Aotearoa in Klammern):
 
 | Region | Garten | Neue Technik |
 |---|---|---|
 | Südindien / Kerala | mehrstöckiger Agroforst-Hausgarten | Schichten übereinander: Kokospalme, Bananen, Pfeffer, Gemüse; Lichtmodell mit mehreren Ebenen |
 | Kenia | Shamba / Urban Farming | Trockenzeit, Wassertanks, Sackgärten |
-| Costa Rica | Huertas caseras | Regen- und Trockenzeit, sehr schnelles Wachstum |
+| Mexiko / Xochimilco | Chinampas (um 1500) | Künstliche Kanalinseln, Kapillar-Bewässerung, Schlammdüngung (*zoquitl*), Axolotl |
+| Aotearoa / Neuseeland | Māra Kai (um 1700) | Südhalbkugel, Kies-/Steinmulch, *puke*-Erdhügel, *rua kūmara*-Lagergrube, *maramataka*-Mondkalender |
 
 **Optional**: Andenraum (Hochland-Terrassen), arider Wüstenrand (Milpa, Olla-Bewässerung), Südhalbkugel mit umgekehrten Jahreszeiten.
 
@@ -309,7 +310,7 @@ Ligurien und Japan sind bisher ein **Gerüst**. Es ist in keinem Menü wählbar 
 | 3 | Island | **2030** | futuristisches Glashaus mit Erdwärme, Kunstlicht, Sensoren |
 | 4 | New York, Community Garden | **1970er** | Guerilla-Gärtnern auf Brachflächen, die Stadt gegen den Verfall |
 | 5 | Levante, Klostergarten | **Mittelalter** (Epoche offen) | Mauern, Zisterne, Kräuter- und Obstbeete im Kloster; Recherche steht noch aus |
-| Später | Kenia; Kerala, Costa Rica, Brasilien, Kanada in Klammern | offen | |
+| Später | Kenia; Kerala, Xochimilco (Chinampas, um 1500), Aotearoa (Māra Kai, um 1700), Brasilien, Kanada in Klammern | offen / historisch | |
 
 Tübingen als zusätzlicher Standort in Süddeutschland ist aus der Timeline genommen. Norddeutschland entfällt.
 
@@ -435,7 +436,7 @@ Bestandsaufnahme aller Wege zu jedem Handgriff, Doppelungen finden, eine Regel f
 
 ### D3 Weltkarte und „Meine Gärten“ (R8, Etappe 4)
 - **Weltkarte** im Stil des Spiels (nach C3) zur Regionenauswahl: jede Region als kleine Szene oder Vignette, dazu Jahr und Stand des Gartens.
-- **Alle geplanten Regionen sind von Anfang an markiert** und tragen ihren Namen in der Landessprache, etwa Süddeutschland, Liguria, 東北 (Tōhoku), Ísland, കേരളം (Kerala), بلاد الشام (Levante), Kenya, Costa Rica. Noch nicht gebaute oder nicht freigeschaltete Regionen sind sichtbar, aber nicht anklickbar (etwa ausgegraut oder im Nebel). So sieht man, wohin die Reise geht.
+- **Alle geplanten Regionen sind von Anfang an markiert** und tragen ihren Namen in der Landessprache, etwa Süddeutschland, Liguria, 東北 (Tōhoku), Ísland, കേരളം (Kerala), بلاد الشام (Levante), Kenya, Xochimilco, Aotearoa. Noch nicht gebaute oder nicht freigeschaltete Regionen sind sichtbar, aber nicht anklickbar (etwa ausgegraut oder im Nebel). So sieht man, wohin die Reise geht.
 - Technisch: Die Karte liest eine Liste aller geplanten Regionen mit Name, Lage und Status (`geplant`, `gebaut`). Anklickbar ist eine Region, wenn ihr Paket gebaut ist und sie im Profil freigeschaltet ist. Kommt eine Region dazu, ändert sich nur ihr Status.
 - **R8** wie geplant: Kleidung als Katalog mit Herkunft, Ziele nach Art (Können, Garten, Region), Naturbuch, Rezepte je Region.
 - **Ein gemeinsamer Mechanismus zum Freischalten im Profil** für Kleidung, Deko (A3), Regionen (falls gewünscht) und die Schritte des Tutorials. Er wird schon in Etappe 2 für das Tutorial gebaut; Kleidung und Deko nutzen ihn dann in Etappe 4.

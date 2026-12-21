@@ -314,7 +314,7 @@ Bekannte Punkte zum Start: Tutorialbox verdeckt auf dem Handy die Knöpfe oben r
 - **Nicht umgesetzt:** MSAA auf dem Handy abschalten (sichtbar gezackte Kanten, besonders an den Pflanzentafeln), Schattenkarte seltener (Ruhezustand schon alle 90 Bilder), Pflanzentafel ohne Abdeckung (würde die weichen Kanten ändern). Kandidaten für später: Pflanzen-Draufsicht und -Seite nur in einer Auflösung auf dem Handy, Stufen der Pflanzen früher vereinfachen.
 
 ## Etappe 10 ff.: Später
-Kenia (Einordnung offen), dann Kerala, Costa Rica, Brasilien, Kanada. Keine Aufträge vor Etappe 9.
+Kenia (Einordnung offen), dann Kerala, Xochimilco (Chinampas), Aotearoa (Māra Kai), Brasilien, Kanada. Keine Aufträge vor Etappe 9.
 
 ---
 

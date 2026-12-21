@@ -1,0 +1,308 @@
+# Recherche-Dossier: Traditionelle Chinampa-Garteninsel am See von Xochimilco (ca. 1460–1515)
+
+Dieses Dossier liefert eine quellenbasierte Arbeitsgrundlage für das Gartenspiel „Wachstum“ über eine bäuerliche *chinampero*-Familieninsel im Süßwasserbecken von Xochimilco vor der spanischen Eroberung. Es trennt durchgängig zwischen archäologisch oder historisch belegten Fakten, plausiblen Rekonstruktionen für das Spieldesign und ausdrücklich als (nicht belegt) oder (fehlt) markierten Datenlücken. Zwei wesentliche Einschränkungen gelten vorab: Erstens war die vollständige amtliche SMN/CONAGUA-Normalwertdatei (1991–2020) für Stationen in Xochimilco oder Tacubaya im Rahmen dieser Auswertung nicht direkt abrufbar1, weshalb neben einem offiziellen April-Wert2 nur Sekundärwiedergaben und Aggregatoren vorlagen. Zweitens lagen die vollständigen Nahuatl-Originaltexte landwirtschaftlicher Sprichwörter aus dem *Florentine Codex* nicht im Volltext vor3.
+
+## 0. Kurzfassung und Leitidee
+
+Die *chinampa* (aus Nahuatl *chinamitl* bzw. *chinampan*, sinngemäß „in der Rohrumzäunung“4) zählt zu den produktivsten und nachhaltigsten Agrarsystemen der vorkolonialen Amerikas4. Für das Spielgefühl von „Wachstum“ steht kein Tempel-, Kriegs- oder Palastsetting im Mittelpunkt, sondern die ruhige Alltagsrhythmik einer Familieninsel zwischen Wasser und dunkler, humusreicher Erde: schmale, von Kanälen eingefasste Gartenbeete, Reihen heimischer *ahuejote*-Weiden (*Salix bonplandiana*) als lebendige Grenze4, die Stille des Bootsverkehrs, das wiederkehrende Ausheben von Seeschlamm zur Düngung sowie der Duft feuchter Erde und saisonaler Blütenkulturen wie *cempasúchil* und Dahlien4.
+
+Die Wahl der Epoche **ca. 1460–1515 n. Chr.** ist historisch wie spielerisch schlüssig. In dieser späten Azteken-/Mexica-Zeit befand sich die *chinampa*-Landwirtschaft im südlichen Tal von Mexiko (Becken von Xochimilco und Chalco) in einem intakten, quellgespeisten Süßwassersystem vor dem Kontakt 1519 und vor der späteren Trockenlegung der Seen10. Archäologische Untersuchungen (u. a. Armillas sowie Parsons et al.) zeigen, dass die Ausdehnung dieser angelegten Felder in der Aztekenzeit deutlich größer war als lange angenommen10. Gleichzeitig schließt das Zeitfenster vor 1519 sämtliche nachkolonial eingeführten Pflanzen, Tiere, Werkzeuge und Gewässerarten sauber aus.
+
+Als kurzer Abgleich mit der Gegenwart überlebt ein Fragment dieser Kulturlandschaft bis heute in Xochimilco, rund 28 km südlich des historischen Zentrums von Mexiko-Stadt13. Das Gebiet wurde 1987 gemeinsam mit dem historischen Zentrum von Mexiko-Stadt als UNESCO-Welterbe eingeschrieben (Dossier C 412, Kriterien ii, iii, iv und v; Kernzone 3.010,86 ha, Pufferzone 8.264 ha13), 2004 als Ramsar-Feuchtgebiet (Nr. 136311) ausgewiesen und von der FAO als *Globally Important Agricultural Heritage System* (GIAHS; Antrag 2017, Anerkennung 20187) gewürdigt. Infolge starker Urbanisierung schrumpfte die bewirtschaftete *chinampa*-Fläche in der zweiten Hälfte des 20. Jahrhunderts jedoch um über 60 % (von rund 7,4–7,5 % auf 2,5 % der Fläche Xochimilcos4); da die historischen Quellen weitgehend versiegt sind, wird das heutige Kanalsystem zu einem erheblichen Teil mit geklärten Abwässern gespeist6.
+
+## 1. Standorte im Seesystem (Xochimilco vs. Chalco und Texcoco)
+
+Das ehemalige „Große Seenbecken von Mexiko“ (geschätzte Gesamtfläche 800–1.000 km²19) bildete in der Regenzeit eine zusammenhängende Wasserfläche, trennte sich in der Trockenzeit jedoch in fünf Seen: die brackigen nördlichen Becken Zumpango und Xaltocán, den zentralen, niedrigsten Texcoco-See sowie die beiden südlichen Seen Xochimilco und Chalco11. Die übrigen Becken lagen rund 3–6 m höher als der Texcoco-See19. Da dieser als tiefster Punkt des abflusslosen Beckens Wasser aus allen anderen Seen und Flüssen aufnahm, war sein Wasser deutlich stärker salzhaltig bzw. alkalisch11.
+
+Die beiden südlichen Becken Xochimilco und Chalco (Niederungsfläche zusammen ca. 200 km²10) werden in der archäologischen und historischen Literatur überwiegend als Süßwasserseen und Kernraum des vorkolonialen *chinampa*-Anbaus beschrieben10. Ausschlaggebend für Xochimilco waren zahlreiche natürliche Süßwasserquellen entlang des Südufers sowie der Zustrom aus dem Chalco-See10. Eine vergleichende Studie in *Frontiers in Environmental Science* (2023) ergänzt eine wichtige Differenzierung: Während Xochimilco unter den heutigen Überresten den höchsten Wasserqualitätswert erreicht, zeigten Chalco und Texcoco im Vergleich stärkere Veränderungen; in den dort ausgewerteten Vergleichsdaten (Table 3) wiesen sowohl Texcoco als auch Chalco eine höhere Dichte und Salinität auf als die übrigen Becken, wobei Chalco dennoch klares, farbloses Wasser besaß11. Im Texcoco-See selbst wurde der *chinampa*-Anbau im Süßwasserabschnitt erst möglich, nachdem Deichsysteme das Eindringen von Salzwasser begrenzt und die Böden ausgespült hatten10.
+
+
+| **Parameter** | **Historischer Befund (Xochimilco)** | **Belegstatus und Quellen** |
+| --- | --- | --- |
+| Höhenlage | ca. 2.240 m ü. M. (Becken insgesamt 2.200–2.250 m) | Belegt4 |
+| Lage und Beckengröße | Süden des Tals von Mexiko; Xochimilco-Chalco-Niederung ca. 200 km² | Belegt10 |
+| Wassertiefe (Kanäle) | Durchschnittlich ca. 1,5 m im Bewässerungs-Kanalsystem (Texcoco zum Vergleich: 0,5–7 m je nach Saison) | Belegt11 |
+| Bodenbeschaffenheit | Stark organisch, faserig-torfige Horizonte, Diatomit-Schichten, dünne Lage umgelagerter vulkanischer Asche | Belegt4 |
+| Nahuatl-Begriff für Seeschlamm (*zoquitl*) | Gebräuchlicher Begriff; in den hier ausgewerteten Quellen nicht lexikalisch definiert | (nicht belegt in den ausgewerteten Quellen) |
+
+## 2. Klima (Monatstabellen 1991–2020 und Mikroklima)
+
+Das Hochtal von Mexiko besitzt ein subtropisches Hochlandklima mit trockenen Wintern (Köppen-Klassifikation **Cwb**22). Das Jahr teilt sich klar in eine **Regenzeit (ca. Mai bis Oktober)** und eine **Trockenzeit (ca. November bis April)**. Laut dem Wetter-Aggregator WeatherSpark beginnt in Xochimilco die wolkenreichere Phase Ende Mai (ca. 28. Mai) und endet Ende Oktober (ca. 31. Oktober), mit dem trübsten Monat im September (88 % bewölkt oder stark bewölkt); die klarste Zeit reicht von November bis Mai mit dem klarsten Himmel im Februar23.
+
+**Quellen- und Datenqualitätshinweis:** Die direkte amtliche SMN/CONAGUA-Datei für 1991–2020 (z. B. Tacubaya nor9120\_09048.txt sowie Stationen in Xochimilco, San Gregorio Atlapulco oder Tlalpan) war nicht vollständig abrufbar1. Direkt aus einem offiziellen SMN/CONAGUA-Bericht stammt daher lediglich der **April-Referenzwert** für Tacubaya (T-Mittel 19,4 °C, Niederschlag 24,7 mm2). Die in der Tabelle zusätzlich aufgeführten Tacubaya-Werte für Januar, Februar und Juli stammen aus einem Sekundärartikel/Blog, der die SMN-Normalwerte 1991–2020 zitiert24, und sollten vor dem finalen Einbau gegen die Originaldatei des SMN geprüft werden. Amtliche Monatszahlen zu **Sonnenscheinstunden pro Tag** und **Frostnächten (*****heladas*****)** liegen nicht vor (fehlt).
+
+
+| **Monat** | **T-Min (°C) Tacubaya (1991–2020)** | **T-Max (°C) Tacubaya (1991–2020)** | **Niederschlag (mm) Tacubaya (1991–2020)** | **Regentage Tacubaya** | **Saison und Orientierung Xochimilco (Aggregator WeatherSpark)** |
+| --- | --- | --- | --- | --- | --- |
+| Jan | 8,3\*24 | 22,2\*24 | 11,9\*24 | 2,7\*24 | Trockenzeit; kältester Monat (Ø Min 6 °C, Max 21 °C23) |
+| Feb | 9,5\*24 | 24,3\*24 | 5,7\*24 | 2,1\*24 | Trockenzeit; klarster Himmel23 |
+| Mär | (fehlt) | (fehlt) | (fehlt) | (fehlt) | Trockenzeit; warme Phase ab ca. 22. Mär (>25 °C Max23) |
+| Apr | (fehlt) | (fehlt) | 24,72 | (fehlt) | Trockenzeit; offizielles SMN-T-Mittel 19,4 °C2; Xochimilco Ø Max 26 °C23 |
+| Mai | (fehlt) | (fehlt) | (fehlt) | (fehlt) | Übergang/Beginn Regenzeit; Xochimilco Ø Min 13 °C, Max 26 °C23 |
+| Jun | (fehlt) | (fehlt) | (fehlt) | (fehlt) | Regenzeit; stark bewölkt |
+| Jul | 13,0\*24 | 24,7\*24 | 174,0\*24 | 21,8\*24 | Regenzeit; in Xochimilco feuchtester Monat (ca. 128 mm23) |
+| Aug | (fehlt) | (fehlt) | (fehlt) | (fehlt) | Regenzeit; hohe Niederschläge |
+| Sep | (fehlt) | (fehlt) | (fehlt) | (fehlt) | Regenzeit; stärkste Bewölkung (88 %23) |
+| Okt | (fehlt) | (fehlt) | (fehlt) | (fehlt) | Ausklang Regenzeit; Übergang zur Trockenzeit ab ca. 31. Okt23 |
+| Nov | (fehlt) | (fehlt) | (fehlt) | (fehlt) | Trockenzeit; kühle Phase ab ca. 22. Nov (<22 °C Max23) |
+| Dez | (fehlt) | (fehlt) | (fehlt) | (fehlt) | Trockenzeit; trockenster Monat in Xochimilco; kürzester Tag 21. Dez (10 h 58 min23) |
+
+\*Mit Stern markierte Werte stammen aus einem Sekundärartikel, der SMN-Normalwerte 1991–2020 (Observatorium Tacubaya, 2.308 m) wiedergibt24; die direkte Prüfung in der amtlichen SMN-Tabelle steht noch aus1.
+
+Für Xochimilco verzeichnet der Aggregator ganzjährig typische Temperaturen zwischen 6 °C und 26 °C, die selten unter 3 °C fallen oder über 30 °C steigen23. Zu berücksichtigen ist, dass der moderne urbane Wärmeinseleffekt die heutigen Nachttemperaturen gegenüber ca. 1500 anhebt, während die damals weitaus größere offene Wasserfläche die Tag-Nacht-Schwankungen dämpfte.
+
+**Mikroklima-Effekt der Kanäle:** In begutachteter Fachliteratur (*HortTechnology*, unter Verweis auf Morehart & Frederick 2014; sowie *Sustainability* 2022) ist **belegt**, dass die Kanäle ein eigenes Mikroklima schaffen, das Kulturen vor Frost schützt4. Eine populärwissenschaftliche Übersicht beschreibt die Kanäle anschaulich als thermischen Speicher, bei dem bereits wenige Grad Pufferung genügen, um leichte Kälteereignisse abzufedern8. Ein exakt gemessener Temperaturunterschied (ΔT in °C) für historische *chinampas* liegt in den ausgewerteten Quellen jedoch nicht vor und bleibt eine **plausible Schätzung** (exakter Wert nicht belegt).
+
+## 3. Die Chinampa und ihre Bauweise
+
+Anders als der populäre Ausdruck „schwimmende Gärten“ suggeriert, ist nicht gesichert, ob *chinampas* jemals frei wie Flöße auf dem Wasser trieben25. Archäologisch und ethnohistorisch sicher belegt ist ihre Anlage als **fest verankerte, künstlich aufgeschüttete Plattformen (*****raised fields*****)** in flachen Seen und Sümpfen4.
+
+**Parzellenmaße und Kanalbreiten:** Der oft zitierte *Codex Vergara* (datiert 1539/1545) ist ein bedeutendes indigenes Katasterdokument mit rechteckigen (tlahuelmantli) und unregelmäßigen (milcocoli) Parzellen, Bodentypen, Umfängen und Flächenangaben in Vigesimalnotation (Basis 20) — er stammt jedoch aus **Tepetlaoztoc (nordöstlich von Texcoco)** und nicht aus Xochimilco26. Spezifische Zahlenwerte wie „30 × 2,5 m“ für Familienparzellen oder „4–6 m“ Kanalbreite lassen sich aus den ausgewerteten Quellen nicht belegen (nicht belegt).
+
+**Aufbau Schritt für Schritt (belegte Bauprinzipien):**
+
+- **Abgrenzung und Verankerung:** Im flachen Wasserbereich (Kanäle im Schnitt ca. 1,5 m tief11) wird eine schmale, rechteckige Plattform mit Pfählen und einem Geflecht aus Rohr und Zweigen abgesteckt4.
+- **Aufschichtung des Inselkerns:** Auf einer verflochtenen Unterlage aus Wasserpflanzen und Ästen werden Lagen aus abgeschöpftem Seeschlamm, Steinen und verrottender Vegetation geschichtet4.
+- **Höhe über dem Wasserspiegel:** Die Fachliteratur (*HortTechnology*) belegt eine ideale Überhöhung von **45–65 cm** über dem Wasserspiegel4. Der höhere Wert „bis 85 cm“ ist in den ausgewerteten Quellen nicht belegt.
+- **Uferbefestigung mit Weiden:** Entlang der Kanten werden heimische *ahuejote*-Weiden (*Salix bonplandiana*) gepflanzt, deren Wurzeln den Inselkörper verankern und die als Windschutz, Erosionsschutz und Barriere gegen Schädlinge wirken4.
+- **Kapillar-Bewässerung und geschlossener Nährstoffkreislauf:** Bei 45–65 cm Höhe steigt Kanalwasser über **Kapillarkräfte von unten (*****sub-irrigation*****)** bis in den Wurzelraum flachwurzelnder Pflanzen auf, was zusätzliches Gießen stark reduziert4. Regelmäßig ausgehobener Kanalschlamm erneuert fortlaufend die Bodenfruchtbarkeit4.
+- **Voranzucht in Saatbeeten:** Ethnohistorische und archäologische Studien (u. a. Armillas) belegen die Nutzung von **Saatbeeten** zur Voranzucht von Jungpflanzen10. Der spezifische Begriff *chapines* für die daraus geschnittenen Schlamm-Saatwürfel ist in den ausgewerteten Quellen nicht direkt belegt (Terminologie-Prüfung erforderlich).
+
+**Wohn-/Lagerhütte, Kanu und Werkzeuge:** Boots- und Kanutransport im Seebecken sind historisch und archäologisch belegt19. Für die exakten vorkolonialen Nahuatl-Bezeichnungen und konstruktiven Details einfacher Familienhütten (*xacalli*), Grabstöcke (*uictli* / *coa*) und Schlammschöpfer (*zoquimaitl*) speziell für Xochimilco um 1460–1515 fehlen in den ausgewerteten Quellen direkte Belege (Details nicht belegt; Abgleich gegen Florentine Codex und INAH-Publikationen empfohlen).
+
+## 4. Kulturen und Nutzungspflanzen
+
+Die in *HortTechnology* berichtete Produktivität von **„bis zu 7 Ernten pro Jahr“**4 ist fachlich belegt, darf aber nicht als siebenfache Maisernte missverstanden werden. Sie entsteht durch **komplexe Fruchtfolgen, Mischkulturen und die Voranzucht in Saatbeeten**, bei denen schnell wachsende Kulturen und Zierpflanzen gestaffelt auf derselben Fläche rotieren4.
+
+
+| **Kultur (Nahuatl / Spanisch / Deutsch / Botanisch)** | **Standort auf der Insel** | **Saat- / Erntezeit** | **Mehrfachernten** | **Nutzung** | **Belegstatus und Quellengüte** |
+| --- | --- | --- | --- | --- | --- |
+| *tlaōlli* / maíz / Mais (*Zea mays*) | Mitte (tiefgründiger Boden) | (exakter Xochimilco-Termin nicht belegt) | 1–2 Zyklen (plausibel) | Grundnahrungsmittel | *Chinampa*-Anbau belegt (Fachliteratur)10 |
+| *etl* / frijol / Bohne (*Phaseolus* spp.) | Mitte (oft Mischkultur) | (nicht belegt) | gestaffelt | Proteinquelle | *Chinampa*-Anbau belegt (Fachliteratur)10 |
+| *ayōtli* / calabaza / Kürbis (*Cucurbita* spp.) | Mitte / Rand | (nicht belegt) | 1–2 Zyklen | Frucht, Kerne | *Chinampa*-Anbau belegt (Fachliteratur)10 |
+| *huāuhtli* / amaranto / Amaranth (*Amaranthus* spp.) | Mitte | (nicht belegt) | (nicht belegt) | Körner, Blattgemüse | *Chinampa*-Anbau belegt (Fachliteratur)10 |
+| *jītomatl* / jitomate / Tomate (*Solanum lycopersicum*) | Mitte / sonniger Rand | frostfrei, gestaffelt | mehrfach | Küche, Soßen | *Chinampa*-Anbau belegt (Fachliteratur)10 |
+| *chīlli* / chile / Chili (*Capsicum* spp.) | Mitte | frostfrei, gestaffelt | mehrfach | Würzmittel | *Chinampa*-Anbau belegt (Fachliteratur)10 |
+| *chiyān* / chía (*Salvia hispanica*) | (nicht belegt) | (nicht belegt) | (nicht belegt) | Samen, Getränk | (nicht belegt in den ausgewerteten Quellen) |
+| *miltōmatl* / tomate verde / Tomatillo (*Physalis philadelphica*) | (nicht belegt) | (nicht belegt) | (nicht belegt) | Soßen | (nicht belegt in den ausgewerteten Quellen) |
+| *chayote*, *epazote* und weitere *quelites* | (nicht belegt) | (nicht belegt) | (nicht belegt) | Gemüse, Würzkraut | (nicht belegt in den ausgewerteten Quellen) |
+| *cempasúchil* / Tagetes (*Tagetes erecta*) | Rand bis Mitte | Aussaat ca. Juli, Blüte Ende Okt / Anfang Nov29 | 1 saisonale Hauptblüte | Zier-, Ritual- und Färbepflanze29 | Aktueller Anbau in Xochimilco durch Pressebericht (AP) belegt29; vorkolonialer Detailbeleg aus Fachliteratur (fehlt) |
+| *cocoxōchitl* / dalia / Dahlie (*Dahlia* spp.) | sonniger Bereich | (saisonal, nicht exakt belegt) | (nicht belegt) | Zierpflanze, Blüten essbar31 | Nur über Sekundär-/Kulturquellen genannt9 (Peer-Review-Beleg fehlt) |
+| *huacalxōchitl*, *acocōxōchitl* u. a. Blüten | (nicht belegt) | (nicht belegt) | (nicht belegt) | Zierpflanzen | (nicht belegt in den ausgewerteten Quellen) |
+
+**Ausgeschlossene nachkoloniale Pflanzen (strikter Anachronismus-Ausschluss):** Folgende nach 1519 eingeführte Pflanzen dürfen im Setting 1460–1515 **nicht** vorkommen: Salat (*lechuga*), Rettich (*rábano*), Kohl (*col*), Karotte (*zanahoria*), Zwiebel (*cebolla*), Knoblauch (*ajo*), Weizen, Gerste, Kaffee, Zuckerrohr sowie europäische Zierpflanzen.
+
+## 5. Begleitbäume und Uferpflanzen
+
+Der prägende Baum der *chinampas* ist die heimische Weide ***ahuejote*** (*Salix bonplandiana*)4. Ihr schlanker, hoch aufragender Wuchs beschattet die Beete kaum, während ihr Wurzelwerk die Uferkanten zusammenhält, Erosion bremst, Wind abschirmt und eine Barriere gegen Schädlinge bildet4. Im heutigen Schutzgebiet von Xochimilco und San Gregorio Atlapulco wurden insgesamt 146 Pflanzenarten erfasst, darunter 115 Wasserpflanzenarten in 63 Gattungen15.
+
+Für ***ahuēhuētl*** (*Taxodium mucronatum*) sowie Schilf und Rohrkolben (*tōllin*, *Typha* spp., *Schoenoplectus* spp.) fehlen in den ausgewerteten Quellen direkte Nachweise speziell für die *chinampa*-Parzellen von Xochimilco (nicht belegt). Als heimische Ufervegetation kann Röhricht im Spiel als plausible Rekonstruktion eingesetzt werden. **Strikt auszuschließen** ist die invasive Wasserhyazinthe (*Eichhornia crassipes*, span. *lirio acuático*).
+
+## 6. Sammeln, Fischfang und Gewässernutzung
+
+Die Süßwasserseen Xochimilco und Chalco waren reich an lakustrischen Nahrungsressourcen21. Dabei ist die ökologische Abgrenzung zum alkalisch-salzhaltigen Texcoco-See entscheidend:
+
+
+| **Ressource (Nahuatl / Spanisch / Wissenschaftlich)** | **Gewässertyp und Vorkommen** | **Nutzung** | **Belegstatus** |
+| --- | --- | --- | --- |
+| *acocil* (*Cambarellus montezumae*) | Süßwasser-Seen und Kanäle | Kleiner Süßwasserkrebs, als Nahrung gesammelt | Belegt33 |
+| *ahuautle* / *axayacatl* (*Corisella edulis* u. a.) | Primär Texcoco-See (alkalisch/salin) | Wasserwanzen und deren Eier, u. a. als *tortita de ahuautle* | Belegt (primär Texcoco)33 |
+| *tecuitlatl* (Algen) und *amomoxtli* (*Nostoc commune*) | Primär Texcoco-See (alkalisch/salin) | Abgeschöpfte Algen, historisch mit Käsegeschmack beschrieben | Belegt (primär Texcoco, **nicht** typisch für Xochimilco)34 |
+| Heimische Fische | Quellgespeistes Süßwasser in Xochimilco | Fischfang als wichtige Nahrungsquelle | Für Zeit vor ca. 1920 belegt10; vorkoloniale Artnamen (nicht belegt) |
+| Schilf und Wasserpflanzen | Kanäle und Ufer | Flechtwerk sowie Substrat für den *chinampa*-Aufbau | Substratnutzung belegt4 |
+
+*Tecuitlatl* und die große *ahuautle*-Ernte sollten in Xochimilco daher nicht als Hauptprodukt der eigenen Süßwasserkanäle dargestellt werden, sondern höchstens als Handelsgut aus dem Texcoco-Becken.
+
+## 7. Tiere im Kanal und auf der Insel
+
+Das bekannteste Charaktertier der Kanäle ist der **Axolotl (*****āxōlōtl*****,** ***Ambystoma mexicanum*****)**. Er ist mikroendemisch auf das Süßwassersystem von Xochimilco (und historisch Chalco) beschränkt38. Langjährige Forschungen der UNAM (Instituto de Biología, Luis Zambrano) dokumentieren seinen starken Rückgang in der Gegenwart infolge von Urbanisierung und Wasserverschmutzung39; für 1460–1515 steht er als stilles Indikatortier für klares, quellgespeistes Wasser.
+
+Zur Vogelwelt verzeichnet das heutige Schutzgebiet (Ejidos de Xochimilco y San Gregorio Atlapulco) rund **212 Wildvogelarten**: etwa 80 an Wasser oder Feuchtgebiete gebundene Arten, 57 Brutvögel und rund 90 Zugvogelarten, die vor allem im Winter aus Kanada und den USA entlang des *Central Flyway* eintreffen15. Eine UNAM-Studie nennt zudem 58 Kernarten (35 Standvögel, 22 Zugvögel, 1 exotische Art)43. Namentlich erwähnt sind unter den Zugvögeln Nashornpelikan (*Pelecanus erythrorhynchos*), Ohrenscharbe (*Phalacrocorax auritus*) sowie Möwen und Seeschwalben15. CONABIO führt für Mexiko allgemein u. a. Reiher, Enten/Gänse, Kolibris, Greifvögel und Spechte44. Eine vorkoloniale Artenliste mit historischen Nahuatl-Namen, Stimmen und Brutzeiten speziell für Xochimilco fehlt (nicht belegt / fehlt).
+
+Das moderne Wirbeltierinventar des Schutzgebiets listet neben den 212 Vogelarten auch 21 Fisch-, 6 Amphibien-, 10 Reptilien- und 23 Säugetierarten15, enthält heute jedoch auch eingeführte Arten. **Strikte Ausschlüsse für 1460–1515:** Keine Hauskatzen, Hühner, Schweine, Rinder, Pferde, Schafe und keine eingeführten Fischarten wie **Karpfen** oder **Tilapia** (Tilapia erscheint erst in neueren lokalen Erinnerungen45 und ist im vorkolonialen Xochimilco anachronistisch).
+
+## 8. Gartenjahr und saisonale Arbeit
+
+Auf Basis der Klimasaisonalität (Abschnitt 2), des Frostpuffers der Kanäle4 und des saisonalen *cempasúchil*-Zyklus29 ergibt sich folgende Jahresübersicht (einzelne monatliche Arbeitszuteilungen außerhalb der explizit belegten Daten sind als **plausible Rekonstruktion** zu lesen):
+
+
+| **Monat** | **Klima-Phase** | **Saisonale Arbeit (Rekonstruktion auf Basis belegter Zyklen)** | **Wasser und Frost** |
+| --- | --- | --- | --- |
+| Jan | Trockenzeit, kältester Monat (Ø Min ca. 6 °C23) | Pflege robuster Kulturen, Kanalschlamm-Aushub, Instandhaltung der Uferränder | Höchste Nachtfrostgefahr; Kanalwasser puffert4 |
+| Feb | Trockenzeit, klarster Himmel23 | Vorbereitung von Saatbeeten, Ausbesserung von Flechtkanten | Leichte Nachtfröste möglich |
+| Mär | Trockenzeit, wärmer ab ca. 22. Mär23 | Voranzucht wärmeliebender Jungpflanzen in Saatbeeten10 | Abnehmende Frostgefahr; Kapillar-Bewässerung aktiv4 |
+| Apr | Trockenzeit, warm (Ø Max ca. 26 °C23) | Verpflanzen, Schlamm-Düngung vor Einsetzen der Regenzeit | Frostfrei |
+| Mai | Übergang / Beginn Regenzeit23 | Aussaat und Pflege der Hauptkulturen (Mais, Bohnen, Kürbis) | Erste Regenschauer |
+| Jun | Regenzeit | Pflege, Unkrautkontrolle, Ernte schnell wachsender Kulturen | Steigende Bodenfeuchte |
+| Jul | Regenzeit, feuchtester Monat23 | **Aussaat von** ***cempasúchil*** (aktueller Zyklus29) | Hoher Wasserstand im Kanal |
+| Aug | Regenzeit | Hauptwachstum der Blüten- und *milpa*-Kulturen | Starkregenrisiko |
+| Sep | Regenzeit, stärkste Bewölkung (88 %23) | Blütenpflege, gestaffelte Gemüseernten | Hohe Luftfeuchtigkeit |
+| Okt | Ausklang Regenzeit23 | **Ernte der** ***cempasúchil*****-Blüten** (Ende Okt/Anfang Nov29) | Sinkende Nachttemperaturen |
+| Nov | Beginn Trockenzeit / kühle Phase23 | Späternten, Rückschnitt, Ausbaggern von Kanalschlamm | Zunehmende Nachtkühle; Zugvögel treffen ein15 |
+| Dez | Trockenzeit, trockenster Monat23 | Pflege, Instandsetzung von Kanu und Hütte | Kürzester Tag (21. Dez: 10 h 58 min23); Frostpuffer aktiv |
+
+*Verweis auf den Jahreszyklus (xiuhpōhualli):* Detaillierte bäuerliche Kalendertafeln speziell für *chinamperos* in Xochimilco liegen in den ausgewerteten Quellen nicht vor (nicht belegt / fehlt). Auf spekulative oder blutige Ritual-Details sollte für das Gartenspiel verzichtet werden.
+
+## 9. Klang und Tages-/Jahresatmosphäre
+
+Dieser Abschnitt stellt eine **plausible atmosphärische Rekonstruktion** auf Grundlage der belegten Umweltfaktoren dar. Ohne Großstadtlärm und ohne moderne Touristenboote wird die Klangwelt von ruhigen Natur- und Handwerksgeräuschen getragen: dem gleichmäßigen Paddelschlag im ca. 1,5 m tiefen Kanal11, dem dumpfen Schmatzen beim Ausheben feuchten Schlamms, leichtem Wind in den *ahuejote*-Weidenreihen4, morgendlichen Rufen von Stand- und winterlichen Zugvögeln15, Froschrufen in der Dämmerung und kräftigen Regengüssen zwischen Mai und Oktober23.
+
+## 10. Küche, Vorräte und Pause
+
+Die Grundzutaten stützen sich auf belegte Kulturen und Gewässerressourcen: Mais, Bohnen, Kürbis, Amaranth, Tomaten und Chili10, ergänzt durch Süßwasserkrebse (*acocil*)33 und lokalen Fisch10. Für die ruhige **Arbeitspause im Spiel** (plausible Rekonstruktion) bietet sich ein Moment im Halbschatten der *ahuejote*-Weiden oder am Landesteg an — ein Schluck klares Quellwasser aus einem Tonkrug, eine einfache Mais-Tortilla oder warmer Maisbrei (*atole*), während der Blick über den stillen Kanal gleitet. Europäische Getränke, Zuckerrohr und Gewürze bleiben ausgeschlossen.
+
+## 11. Kleidung und Alltagsobjekte
+
+Da kaum vorkoloniale Originaltextilien erhalten sind, stützt sich das Wissen über die Kleidung überwiegend auf bilderschriftliche Kodizes wie den *Codex Mendoza* (zitiert in einer enzyklopädischen Übersicht nach Hassig46). Strenge Aufwandsgesetze (*sumptuary laws*) trennten Stände über Material und Schmuck: Frauen trugen Rock und Bluse, Männer Umhang und Lendenschurz; einfache Bauern kleideten sich deutlich schlichter als der Adel, dem kostbare Verzierungen, Gold und Quetzalfedern vorbehalten waren46. Für geflochtene Schilfhüte als Arbeitskleidung um 1500 fehlen in den ausgewerteten Quellen direkte Belege (nicht belegt).
+
+## 12. Pause, Wasser und Spielbezug
+
+Die ökologische Logik der *chinampa* lässt sich direkt in ruhige Spielmechaniken für „Wachstum“ übersetzen:
+
+- **Wasserkanal und** ***ahuejote*****-Reihe statt Umfassungsmauer:** Lebendige Grenze mit Wind-, Erosions- und Schädlingsschutz4.
+- **Selbstbewässerung von unten:** Gleichmäßige Bodenfeuchte durch Kapillarwirkung aus dem Kanal4 reduziert hektisches Gießen.
+- **Schlamm-Aushub als Nährstoffkreislauf:** Regelmäßiges Ausbaggern organischen Schlamms düngt die Beete und hält den Kanal offen4.
+- **Voranzucht in Saatbeeten:** Gestaffeltes Nachsetzen vorgezogener Jungpflanzen erklärt die hohe Jahresproduktivität glaubwürdig4.
+- **Frostpuffer im Winter:** Das Kanalwasser mildert nächtlichen Frost im Winter spürbar ab4.
+- **Axolotl als stilles Kanal-Tier:** Ruhiger Indikator für klares Quellwasser ohne Fang- oder Kampfmechanik.
+
+**Risiken und Fettnäpfchen:** Keine Opfer-, Kriegs- oder Herrscherklischees, keine Verwechslung mit modernen *trajinera*-Partybooten samt Mariachi-Musik und keine kolonialen Anachronismen (Gemüse, Haustiere, Eisenwerkzeuge, Wasserhyazinthe, Karpfen/Tilapia45).
+
+## 13. Bildsprache und Farbpalette
+
+Im Hochtal auf ca. 2.240 m ü. M.4 prägt in der Trockenzeit (November–Mai) glasklares Morgenlicht mit feinem Dunst über den Kanälen und weiter Sicht auf die Vulkan-Silhouette das Bild (der Iztaccíhuatl erhebt sich rund 28 km entfernt etwa 3.000 m über den alten Seegrund19). In der Regenzeit (Mai–Oktober) dominieren dichte Wolkenbänke und weiches Nachmittagslicht. Die Farbpalette bleibt erdig und ruhig: tiefes Braunschwarz für nassen Kanalschlamm, gedämpftes Blaugrün für klares Quellwasser, silbriges Grün der *ahuejote*-Weiden und gezielte Farbakzente durch *cempasúchil*-Orange und Chili-Rot.
+
+## 14. Alltagssprache für Sprechblasen (Nahuatl)
+
+Alle 20 folgenden kurzen Sätze sind **frei formuliert** und vor einem produktiven Einbau zwingend durch eine Fachperson für klassisches/zentrales Nahuatl zu prüfen (\[Eigene Formulierung\]):
+
+| **Nahuatl** | **Deutsche Übersetzung** | **Kontext im Spiel** | **Vermerk** |
+| --- | --- | --- | --- |
+| *Quēnamīca!* | Wie geht es! / Guten Tag! | Ruhige Begrüßung | \[Eigene Formulierung\] |
+| *Cencah yēctli in ātl.* | Sehr klar/gut ist das Wasser. | Morgenblick in den Kanal | \[Eigene Formulierung\] |
+| *In ācaltōntli yōlic yāuh.* | Das kleine Kanu fährt langsam. | Bootsfahrt im Kanal | \[Eigene Formulierung\] |
+| *Niquīxtiā in zoquitl.* | Ich hebe den Schlamm aus. | Düngung / Ausbaggern | \[Eigene Formulierung\] |
+| *In tlālli cencah yamānqui.* | Die Erde ist sehr weich. | Beetpflege | \[Eigene Formulierung\] |
+| *Āxcān titōcah.* | Heute säen wir. | Aussaat | \[Eigene Formulierung\] |
+| *In āhuēxōtl techpalēhuia.* | Die *ahuejote*-Weide hilft uns. | Blick auf die Baumreihe | \[Eigene Formulierung\] |
+| *Yōlic motlacīz in xōchitl.* | Langsam öffnet sich die Blume. | Blütenwachstum | \[Eigene Formulierung\] |
+| *In cempōhualxōchitl cōzauhqui.* | Die *cempasúchil* ist gelb/orange. | Herbsternte der Blumen | \[Eigene Formulierung\] |
+| *Huāllāuh in quiyahuitl.* | Der Regen kommt. | Regenzeit-Wetter | \[Eigene Formulierung\] |
+| *Cencah cecec āxcān yōhuac.* | Sehr kalt ist es heute Nacht. | Wintermorgen / Frost | \[Eigene Formulierung\] |
+| *In ātl quintlapohua in quilitl.* | Das Wasser schützt/wärmt das Grünzeug. | Mikroklima-Puffer | \[Eigene Formulierung\] |
+| *Āxōlōtl nēci īpan ātl.* | Ein Axolotl zeigt sich im Wasser. | Entdeckung im Kanal | \[Eigene Formulierung\] |
+| *In tōtōmeh huāllauh.* | Die Vögel kommen herbei. | Ankunft von Zugvögeln | \[Eigene Formulierung\] |
+| *In tlaōlli huēyiya.* | Der Mais wächst heran. | *Milpa*-Kontrolle | \[Eigene Formulierung\] |
+| *Āxcān tipixcah.* | Heute ernten wir. | Erntezeit | \[Eigene Formulierung\] |
+| *Nēchmāca ātl.* | Gib mir Wasser. / Zeit für Wasser. | Pause | \[Eigene Formulierung\] |
+| *Ximocēhui!* | Ruhe dich aus! | Beginn der Arbeitspause | \[Eigene Formulierung\] |
+| *Tlamahcēhualiztli in tequitl.* | Arbeit ist ein Verdienst / etwas Gutes. | Reflexion am Abend | \[Eigene Formulierung\] |
+| *Mōztla occeppa.* | Morgen wieder. | Tagesende | \[Eigene Formulierung\] |
+
+**Dokumentierte Sprichwörter /** ***machiotlahtōlli*** **(*****Florentine Codex*****, Buch 6, Kap. 41):** Der *Florentine Codex* (Bernardino de Sahagún, Buch 6, Kap. 41–43) sammelt traditionelle Nahua-Sprichwörter, Rätsel und Metaphern3, übersetzt ins Englische u. a. von Thelma D. Sullivan (UNAM)3. Direkt in den ausgewerteten Auszügen belegt (nur als englische Übersetzung, ohne Nahuatl-Originalwortlaut) sind folgende 5 Einträge:
+
+- „It is really my arrow“ (*Florentine Codex*, Buch 6, Kap. 4149).
+- „He is poor and needy on earth“ (*Florentine Codex*, Buch 6, Kap. 4149).
+- „My task is to guard turkeys“ (*Florentine Codex*, Buch 6, Kap. 4149).
+- „I have yet a day“ (*Florentine Codex*, Buch 6, Kap. 4149).
+- *Ixnex* („Ash-Face“ / Aschengesicht — *Florentine Codex*, Buch 6, Kap. 4150).
+
+**Datenlücke:** Die gewünschten 6–8 dokumentierten Nahuatl-Originalzitate mit direktem Natur-, Wasser-, Regen- oder Arbeitsbezug lagen nicht im Volltext vor (fehlt — vor dem Einbau direkt aus der Sullivan/UNAM-Edition oder Anderson & Dibble nachschlagen).
+
+## 15. Offene Punkte und Quellenverzeichnis
+
+**Zusammenfassung aller (nicht belegt) / fehlenden Daten:**
+
+- Vollständige amtliche SMN/CONAGUA-Monatstabellen 1991–2020 (T-Min, T-Max, Niederschlag, Regentage, Sonnenscheinstunden/Tag, Frostnächte) für Xochimilco, San Gregorio Atlapulco oder Tlalpan1.
+- Exakt gemessener Frostpuffer (ΔT in °C) historischer *chinampa*-Kanäle.
+- Konkrete Parzellenmaße (z. B. 30 × 2,5 m) und Kanalbreiten (4–6 m) direkt aus Xochimilco (der *Codex Vergara* stammt aus Tepetlaoztoc26).
+- Lokale vorkoloniale Nahuatl-Bezeichnungen für Werkzeuge (*zoquimaitl*, *uictli*, *coa*), Saatwürfel (*chapines*) und Hüttentyp (*xacalli*).
+- Vorkoloniale Artenlisten für Xochimilco zu *ahuēhuētl*, *tōllin*, *quelites*, *chia*, *tomatillo*, *huacalxōchitl*, *acocōxōchitl*, Fischen sowie heimischen Vögeln samt historischen Nahuatl-Namen und Stimmen.
+- Vollständige Nahuatl-Originaltexte landwirtschaftlicher Sprichwörter (*Florentine Codex*, Buch 6, Kap. 41–43)3 sowie Details des *xiuhpōhualli*.
+
+**Offene Entscheidungen vor dem Einbau:**
+
+- Streng vorkoloniale Darstellung um 1460–1515 vs. behutsamer Gegenwartsbezug zum revitalisierten Xochimilco.
+- Fachliche Endprüfung aller 20 \[Eigene Formulierung\]-Nahuatl-Zeilen sowie Ergänzung echter Original-Sprichwörter aus Sullivan/UNAM.
+- Spielmechanischer Umfang von Kanal und Kanu (reine Atmosphäre vs. steuerbarer Schlamm-Aushub vom Boot aus).
+
+**Quellenverzeichnis (getrennt nach Primär-/Fachquellen und Sekundärquellen):**
+
+*Primär-, Institutions- und Peer-Reviewed-Quellen:*
+
+- FAO GIAHS: *Chinampas Agricultural System in Mexico City, Mexico* (Antrag 2017, anerkannt 2018). https://www.fao.org/giahs/around-the-world/detail/mexico-chinampas/es17 | https://www.fao.org/giahs/giahs-around-the-world/mexico-chinampas-agricultural-system/en16 | https://www.fao.org/giahs/around-the-world/detail/mexico-chinampas/en?utm\_source=chatgpt.com7
+- UNESCO World Heritage Centre: *Historic Centre of Mexico City and Xochimilco* (Dossier 412, 1987). https://whc.unesco.org/en/list/412/14 | https://whc.unesco.org/document/15340713
+- *HortTechnology*: „Chinampas: An Urban Farming Model of the Aztecs and a Potential Solution for Modern Megalopolis“. https://www.researchgate.net/publication/335878826\_Chinampas\_An\_Urban\_Farming\_Model\_of\_the\_Aztecs\_and\_a\_Potential\_Solution\_for\_Modern\_Megalopolis4
+- *Sustainability* (2022, 14, 15743): „Sustainable Gardening for Economic Inclusion, Poverty Reduction, and Culture Preservation“. https://www.researchgate.net/publication/365884465\_Sustainable\_Gardening\_for\_Economic\_Inclusion\_Poverty\_Reduction\_and\_Culture\_Preservation6
+- *Frontiers in Environmental Science* (2023): „A comparing vision of the lakes of the basin of Mexico from the first physicochemical evaluation of Alexander von Humboldt to the current condition“. https://www.frontiersin.org/journals/environmental-science/articles/10.3389/fenvs.2023.1217343/full20 | https://www.researchgate.net/publication/372453624\_A\_comparing\_vision\_of\_the\_lakes\_of\_the\_basin\_of\_Mexico\_from\_the\_first\_physicochemical\_evaluation\_of\_Alexander\_von\_Humboldt\_to\_the\_current\_condition11
+- „The Aztec Chinampas: Aquatic Adaptations in the Basin of Mexico“ (u. a. zu Armillas). https://www.researchgate.net/publication/358888310\_The\_Aztec\_Chinampas\_Aquatic\_Adaptations\_in\_the\_Basin\_of\_Mexico10
+- „A Lacustrine Cultural Landscape in the Prehispanic Basin of Mexico“. https://www.researchgate.net/publication/346158242\_A\_Lacustrine\_Cultural\_Landscape\_in\_the\_Prehispanic\_Basin\_of\_Mexico19
+- Parsons, J. R., Brumfiel, E., Parsons, M. H., Wilson, D. J. (1982): *Prehispanic Settlement Patterns in the Southern Valley of Mexico: The Chalco-Xochimilco Region*. https://dokumen.pub/prehispanic-settlement-patterns-in-the-southern-valley-of-mexico-the-chalco-xochimilco-region-9781951538132-9780932206886.html12
+- SMN/CONAGUA: Normales Climatológicas 1991–2020 (Portal & Tacubaya-April-Bericht). https://smn.conagua.gob.mx/es/climatologia/informacion-climatologica/informacion-estadistica-climatologica51 | https://smn.conagua.gob.mx/tools/DATA/Formularios/Reporte%20Diario%20del%20Observatorio%20de%20Tacubaya/Reporte%20Diario%20del%20Observatorio%20de%20Tacubaya\_4980.pdf2
+- Zambrano, L. (UNAM Instituto de Biología): Axolotl-Forschung Xochimilco. https://www.researchgate.net/publication/283712016\_The\_conservation\_of\_the\_axolotl\_Ambystoma\_mexicanum\_in\_Xochimilco\_Mexico\_City\_a\_specieshabitat\_action\_plan52 | https://ru.dgb.unam.mx/server/api/core/bitstreams/172a6caa-e63f-4bc4-bff6-e394d77015fa/content39
+- Revollo-Fernández, D. A.: „Does Money Fly? The Economic Value of Migratory Birdwatching in Xochimilco, Mexico“. https://www.researchgate.net/publication/279232994\_Does\_Money\_Fly\_The\_Economic\_Value\_of\_Migratory\_Birdwatching\_in\_Xochimilco\_Mexico15
+- CONABIO: *AvesMX*. https://avesmx.conabio.gob.mx/44
+- UNAM (SIIA): Brut- und Zugvogelstudie Xochimilco. https://produccion.siia.unam.mx/Publicaciones/ProdCientif/PublicacionFrw.aspx?scopus=0&id=65531143
+- Museo Nacional de Agricultura (Chapingo): *Recursos Lacustres*. https://museonacionaldeagricultura.chapingo.mx/wp-content/uploads/2024/12/Folleto-Recursos-Lacustres-Dr.-Morett-Definitivo-y-corregido\_compressed.pdf36
+- CONANP: *Programa de Manejo Lago de Texcoco*. https://www.conanp.gob.mx/programademanejo/PMLagoDeTexcoco.pdf35
+- Sahagún, B. de / Anderson & Dibble: *Florentine Codex*, Book 6 (u. a. Ch. 41). https://archive.org/stream/volume-11-book-11-earthly-things-florentine-codex-general-history-of-the-things-of-new-spain/Volume%206%2C%20Book%206%20-%20Rhetoric%20and%20Moral%20Philosophy%20-%20%5BFlorentine%20Codex%20General%20History%20of%20the%20Things%20of%20New%20Spain%5D\_djvu.txt49
+- Sullivan, T. D. (UNAM): „Nahuatl Proverbs, Conundrums, and Metaphors, Collected by Sahagún“. https://nahuatl.historicas.unam.mx/index.php/ecn/article/view/78605/695483
+- *Codex Vergara* (Tepetlaoztoc, 1539/1545). https://archive.org/details/codex-vergara27 | https://www.facsimilefinder.com/facsimiles/vergara-codex-facsimile26
+
+*Sekundärquellen, Presse und Aggregatoren (nur ergänzend herangezogen und im Text entsprechend gekennzeichnet):* 19. Courthouse News / Associated Press (30.10.2025): *Cempasúchil*-Anbau in Xochimilco. https://www.courthousenews.com/this-orange-flower-cloaks-mexico-during-day-of-the-dead-climate-change-is-putting-it-at-risk29 20. WeatherSpark (Aggregator): Xochimilco. https://es.weatherspark.com/y/5570/Tiempo-promedio-en-Xochimilco-M%C3%A9xico-durante-todo-el-a%C3%B1o23 21. Climate-Zone (Köppen Cwb). https://www.climate-zone.com/climate/mx/mexico-city22 22. Sekundärwiedergabe SMN-Tacubaya 1991–2020 (Blog): https://www.casagoliana.com/blog/mexico-city-in-january-2027/24 23. Übersicht zu *chinampa*-Mikroklima, Verankerung und Blütenkultur: https://brewminate.com/ancient-agriculture-harsh-environments/8 | https://www.journal21.ch/artikel/die-chinampas-von-xochimilco25 | https://en.wikipedia.org/wiki/Aztec\_clothing46 | https://www.eatingwithcarmen.com/xochimilco-chinampas/9 | https://opendata.smc.edu.ng/mexican-native-flowers31 | https://www.seasonsofmyheart.com/campaigns/view-campaign/v2zjyLko5gAqvVK9ZTS5KX0CxROv-sjnndjyC8ZxeYJHvVUaVvENoQaoA8VLdqYuMPv4Re2fQK3XXZ\_IYpCTIKt-PHgpk8Hn30
+
+#### Works cited
+
+- [https://smn.conagua.gob.mx/tools/RESOURCES/Normales\_Climatologicas/Normales9120/df/nor9120\_09048.txt](https://smn.conagua.gob.mx/tools/RESOURCES/Normales_Climatologicas/Normales9120/df/nor9120_09048.txt)
+- Reporte Diario del Observatorio de Tacubaya, [https://smn.conagua.gob.mx/tools/DATA/Formularios/Reporte%20Diario%20del%20Observatorio%20de%20Tacubaya/Reporte%20Diario%20del%20Observatorio%20de%20Tacubaya\_4980.pdf](https://smn.conagua.gob.mx/tools/DATA/Formularios/Reporte%20Diario%20del%20Observatorio%20de%20Tacubaya/Reporte%20Diario%20del%20Observatorio%20de%20Tacubaya_4980.pdf)
+- Vista de Nahuatl proverbs, conundrums, and metaphors, collected, [https://nahuatl.historicas.unam.mx/index.php/ecn/article/view/78605/69548](https://nahuatl.historicas.unam.mx/index.php/ecn/article/view/78605/69548)
+- Chinampas: An Urban Farming Model of the Aztecs and a Potential, [https://www.researchgate.net/publication/335878826\_Chinampas\_An\_Urban\_Farming\_Model\_of\_the\_Aztecs\_and\_a\_Potential\_Solution\_for\_Modern\_Megalopolis](https://www.researchgate.net/publication/335878826_Chinampas_An_Urban_Farming_Model_of_the_Aztecs_and_a_Potential_Solution_for_Modern_Megalopolis)
+- Los Códices de las Chinampas : David Jesús Arreola Gutiérrez, [https://archive.org/details/los-codices-de-las-chinampas](https://archive.org/details/los-codices-de-las-chinampas)
+- Sustainable Gardening for Economic Inclusion, Poverty Reduction, [https://www.researchgate.net/publication/365884465\_Sustainable\_Gardening\_for\_Economic\_Inclusion\_Poverty\_Reduction\_and\_Culture\_Preservation](https://www.researchgate.net/publication/365884465_Sustainable_Gardening_for_Economic_Inclusion_Poverty_Reduction_and_Culture_Preservation)
+- Chinampas system in Mexico, [https://www.fao.org/giahs/around-the-world/detail/mexico-chinampas/en?utm\_source=chatgpt.com](https://www.fao.org/giahs/around-the-world/detail/mexico-chinampas/en?utm_source=chatgpt.com)
+- Ancient Agriculture in Harsh Environments - Brewminate, [https://brewminate.com/ancient-agriculture-harsh-environments/](https://brewminate.com/ancient-agriculture-harsh-environments/)
+- Xochimilco Chinampas: Floating Gardens, History & Food, [https://www.eatingwithcarmen.com/xochimilco-chinampas/](https://www.eatingwithcarmen.com/xochimilco-chinampas/)
+- The Aztec Chinampas Aquatic Adaptations in the Basin of Mexico, [https://www.researchgate.net/publication/358888310\_The\_Aztec\_Chinampas\_Aquatic\_Adaptations\_in\_the\_Basin\_of\_Mexico](https://www.researchgate.net/publication/358888310_The_Aztec_Chinampas_Aquatic_Adaptations_in_the_Basin_of_Mexico)
+- A comparing vision of the lakes of the basin of Mexico - ResearchGate, [https://www.researchgate.net/publication/372453624\_A\_comparing\_vision\_of\_the\_lakes\_of\_the\_basin\_of\_Mexico\_from\_the\_first\_physicochemical\_evaluation\_of\_Alexander\_von\_Humboldt\_to\_the\_current\_condition](https://www.researchgate.net/publication/372453624_A_comparing_vision_of_the_lakes_of_the_basin_of_Mexico_from_the_first_physicochemical_evaluation_of_Alexander_von_Humboldt_to_the_current_condition)
+- Prehispanic Settlement Patterns in the Southern Valley of Mexico, [https://dokumen.pub/prehispanic-settlement-patterns-in-the-southern-valley-of-mexico-the-chalco-xochimilco-region-9781951538132-9780932206886.html](https://dokumen.pub/prehispanic-settlement-patterns-in-the-southern-valley-of-mexico-the-chalco-xochimilco-region-9781951538132-9780932206886.html)
+- Historic Centre of Mexico City and Xochimilco 412, [https://whc.unesco.org/document/153407](https://whc.unesco.org/document/153407)
+- Historic Centre of Mexico City and Xochimilco, [https://whc.unesco.org/en/list/412/](https://whc.unesco.org/en/list/412/)
+- Does Money Fly? The Economic Value of Migratory Birdwatching in, [https://www.researchgate.net/publication/279232994\_Does\_Money\_Fly\_The\_Economic\_Value\_of\_Migratory\_Birdwatching\_in\_Xochimilco\_Mexico](https://www.researchgate.net/publication/279232994_Does_Money_Fly_The_Economic_Value_of_Migratory_Birdwatching_in_Xochimilco_Mexico)
+- Chinampas Mexico | Globally Important Agricultural Heritage Systems, [https://www.fao.org/giahs/giahs-around-the-world/mexico-chinampas-agricultural-system/en](https://www.fao.org/giahs/giahs-around-the-world/mexico-chinampas-agricultural-system/en)
+- Sistema agrícola de la chinampa en Ciudad de México, [https://www.fao.org/giahs/around-the-world/detail/mexico-chinampas/es](https://www.fao.org/giahs/around-the-world/detail/mexico-chinampas/es)
+- Système agricole des chinampas de Mexico, [https://www.fao.org/giahs/around-the-world/detail/mexico-chinampas/fr](https://www.fao.org/giahs/around-the-world/detail/mexico-chinampas/fr)
+- A Lacustrine Cultural Landscape in the Prehispanic Basin of Mexico, [https://www.researchgate.net/publication/346158242\_A\_Lacustrine\_Cultural\_Landscape\_in\_the\_Prehispanic\_Basin\_of\_Mexico](https://www.researchgate.net/publication/346158242_A_Lacustrine_Cultural_Landscape_in_the_Prehispanic_Basin_of_Mexico)
+- A comparing vision of the lakes of the basin of Mexico - Frontiers, [https://www.frontiersin.org/journals/environmental-science/articles/10.3389/fenvs.2023.1217343/full](https://www.frontiersin.org/journals/environmental-science/articles/10.3389/fenvs.2023.1217343/full)
+- LIVING ON THE LAND - Cambridge University Press & Assessment, [https://resolve.cambridge.org/core/services/aop-cambridge-core/content/view/B34CF426AF8DFC5C86D2883AC35778B5/9781139017046c3\_p49-88\_CBO.pdf/living\_on\_the\_land.pdf](https://resolve.cambridge.org/core/services/aop-cambridge-core/content/view/B34CF426AF8DFC5C86D2883AC35778B5/9781139017046c3_p49-88_CBO.pdf/living_on_the_land.pdf)
+- Mexico City climate, [https://www.climate-zone.com/climate/mx/mexico-city](https://www.climate-zone.com/climate/mx/mexico-city)
+- El clima y el tiempo promedio en todo el año en Xochimilco, [https://es.weatherspark.com/y/5570/Tiempo-promedio-en-Xochimilco-M%C3%A9xico-durante-todo-el-a%C3%B1o](https://es.weatherspark.com/y/5570/Tiempo-promedio-en-Xochimilco-M%C3%A9xico-durante-todo-el-a%C3%B1o)
+- Mexico City in January 2027, Weather, Dates and Tips - Casa Goliana, [https://www.casagoliana.com/blog/mexico-city-in-january-2027/](https://www.casagoliana.com/blog/mexico-city-in-january-2027/)
+- Die Chinampas von Xochimilco - Journal21, [https://www.journal21.ch/artikel/die-chinampas-von-xochimilco](https://www.journal21.ch/artikel/die-chinampas-von-xochimilco)
+- Vergara Codex « Facsimile edition, [https://www.facsimilefinder.com/facsimiles/vergara-codex-facsimile](https://www.facsimilefinder.com/facsimiles/vergara-codex-facsimile)
+- Codex Vergara : Unknown Nahua Tlacuilo - Internet Archive, [https://archive.org/details/codex-vergara](https://archive.org/details/codex-vergara)
+- The Plant and Flower Markets of Xochimilco, [https://www.xochimilco-tours.com/blog/the-plant-and-flower-markets-of-xochimilco/](https://www.xochimilco-tours.com/blog/the-plant-and-flower-markets-of-xochimilco/)
+- This orange flower cloaks Mexico during Day of the Dead. Climate, [https://www.courthousenews.com/this-orange-flower-cloaks-mexico-during-day-of-the-dead-climate-change-is-putting-it-at-risk](https://www.courthousenews.com/this-orange-flower-cloaks-mexico-during-day-of-the-dead-climate-change-is-putting-it-at-risk)
+- Cempasúchil, a flower full of tradition - Oaxaca - Seasons of My Heart, [https://www.seasonsofmyheart.com/campaigns/view-campaign/v2zjyLko5gAqvVK9ZTS5KX0CxROv-sjnndjyC8ZxeYJHvVUaVvENoQaoA8VLdqYuMPv4Re2fQK3XXZ\_IYpCTIKt-PHgpk8Hn](https://www.seasonsofmyheart.com/campaigns/view-campaign/v2zjyLko5gAqvVK9ZTS5KX0CxROv-sjnndjyC8ZxeYJHvVUaVvENoQaoA8VLdqYuMPv4Re2fQK3XXZ_IYpCTIKt-PHgpk8Hn)
+- Mexican Native Flowers: The Hidden Beauty and Cultural Soul of, [https://opendata.smc.edu.ng/mexican-native-flowers](https://opendata.smc.edu.ng/mexican-native-flowers)
+- Mexican Flowers: Meanings and Traditions - abcFlora, [https://abcflora.com/pages/flowers-mexico](https://abcflora.com/pages/flowers-mexico)
+- Estudio de contenidos en recipientes cerámicos de Xochimilco, [https://www.tdx.cat/bitstream/handle/10803/692570/MHG\_TESIS.pdf?sequence=1&isAllowed=y](https://www.tdx.cat/bitstream/handle/10803/692570/MHG_TESIS.pdf?sequence=1&isAllowed=y)
+- (PDF) Saline lake ecosystems of Mexico - ResearchGate, [https://www.researchgate.net/publication/244802659\_Saline\_lake\_ecosystems\_of\_Mexico](https://www.researchgate.net/publication/244802659_Saline_lake_ecosystems_of_Mexico)
+- ÁREA DE PROTECCIÓN DE RECURSOS NATURALES LAGO DE, [https://www.conanp.gob.mx/programademanejo/PMLagoDeTexcoco.pdf](https://www.conanp.gob.mx/programademanejo/PMLagoDeTexcoco.pdf)
+- Los recursos lacustres y la caza recolección en la ribera oriental del, [https://museonacionaldeagricultura.chapingo.mx/wp-content/uploads/2024/12/Folleto-Recursos-Lacustres-Dr.-Morett-Definitivo-y-corregido\_compressed.pdf](https://museonacionaldeagricultura.chapingo.mx/wp-content/uploads/2024/12/Folleto-Recursos-Lacustres-Dr.-Morett-Definitivo-y-corregido_compressed.pdf)
+- Comida Prehispánica: Tradición y Sabores | PDF | Maíz - Scribd, [https://es.scribd.com/document/184453261/Presencia-de-La-Comida-Prehispanica-Teresa-Castellc3b3-Yturbide](https://es.scribd.com/document/184453261/Presencia-de-La-Comida-Prehispanica-Teresa-Castellc3b3-Yturbide)
+- CONABIO-Proyectos, [http://www.conabio.gob.mx/institucion/cgi-bin/proy\_apoyados.cgi?ComiteEval=1](http://www.conabio.gob.mx/institucion/cgi-bin/proy_apoyados.cgi?ComiteEval=1)
+- Untitled - UNAM, [https://ru.dgb.unam.mx/server/api/core/bitstreams/172a6caa-e63f-4bc4-bff6-e394d77015fa/content](https://ru.dgb.unam.mx/server/api/core/bitstreams/172a6caa-e63f-4bc4-bff6-e394d77015fa/content)
+- Amphibians and reptiles of the Transvolcanic Belt biogeographic, [https://natureconservation.pensoft.net/article\_preview.php?id=125561&skip\_redirect=1&](https://natureconservation.pensoft.net/article_preview.php?id=125561&skip_redirect=1&)
+- Luis ZAMBRANO - Institute of Biology - ResearchGate, [https://www.researchgate.net/profile/Luis-Zambrano-11](https://www.researchgate.net/profile/Luis-Zambrano-11)
+- Does Money Fly? The Economic Value of Migratory Birdwatching in, [https://www.scirp.org/journal/paperinformation?paperid=56969](https://www.scirp.org/journal/paperinformation?paperid=56969)
+- Historic checklist, core species and temporal composition turnover of, [https://produccion.siia.unam.mx/Publicaciones/ProdCientif/PublicacionFrw.aspx?scopus=0&id=655311](https://produccion.siia.unam.mx/Publicaciones/ProdCientif/PublicacionFrw.aspx?scopus=0&id=655311)
+- avesmx – conabio, [https://avesmx.conabio.gob.mx/](https://avesmx.conabio.gob.mx/)
+- Narrativas Antropologicas Ene-Jun 2020 PDF - Scribd, [https://es.scribd.com/document/466281223/Narrativas-antropologicas-Ene-Jun-2020-pdf](https://es.scribd.com/document/466281223/Narrativas-antropologicas-Ene-Jun-2020-pdf)
+- Aztec clothing - Wikipedia, [https://en.wikipedia.org/wiki/Aztec\_clothing](https://en.wikipedia.org/wiki/Aztec_clothing)
+- Machiotlahtolli - Anawawiki - Miraheze, [https://anawawiki.miraheze.org/wiki/Machiotlahtolli](https://anawawiki.miraheze.org/wiki/Machiotlahtolli)
+- Aztec Latin: Renaissance Learning and Nahuatl Traditions in Early, [https://dokumen.pub/aztec-latin-renaissance-learning-and-nahuatl-traditions-in-early-colonial-mexico-019758635x-9780197586358.html](https://dokumen.pub/aztec-latin-renaissance-learning-and-nahuatl-traditions-in-early-colonial-mexico-019758635x-9780197586358.html)
+- Full text of "The General History Of The Things Of New Spain (12, [https://archive.org/stream/volume-11-book-11-earthly-things-florentine-codex-general-history-of-the-things-of-new-spain/Volume%206%2C%20Book%206%20-%20Rhetoric%20and%20Moral%20Philosophy%20-%20%5BFlorentine%20Codex%20General%20History%20of%20the%20Things%20of%20New%20Spain%5D\_djvu.txt](https://archive.org/stream/volume-11-book-11-earthly-things-florentine-codex-general-history-of-the-things-of-new-spain/Volume%206%2C%20Book%206%20-%20Rhetoric%20and%20Moral%20Philosophy%20-%20%5BFlorentine%20Codex%20General%20History%20of%20the%20Things%20of%20New%20Spain%5D_djvu.txt)
+- Unmaking Waste: New Histories of Old Things 9780226826387, [https://dokumen.pub/unmaking-waste-new-histories-of-old-things-9780226826387.html](https://dokumen.pub/unmaking-waste-new-histories-of-old-things-9780226826387.html)
+- Información Estadística Climatológica, [https://smn.conagua.gob.mx/es/climatologia/informacion-climatologica/informacion-estadistica-climatologica](https://smn.conagua.gob.mx/es/climatologia/informacion-climatologica/informacion-estadistica-climatologica)
+- (PDF) The conservation of the axolotl (Ambystoma mexicanum) in, [https://www.researchgate.net/publication/283712016\_The\_conservation\_of\_the\_axolotl\_Ambystoma\_mexicanum\_in\_Xochimilco\_Mexico\_City\_a\_specieshabitat\_action\_plan](https://www.researchgate.net/publication/283712016_The_conservation_of_the_axolotl_Ambystoma_mexicanum_in_Xochimilco_Mexico_City_a_specieshabitat_action_plan)
+

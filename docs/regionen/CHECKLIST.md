@@ -40,4 +40,5 @@ Jede spielbare Region (`wip: false`) durchläuft automatisch den Validator `node
 | **New York** (`nyc`) | Städtische Hitzeinsel, Hochkisten | Ziegelmauer, community garden boxes | Stadtvögel, Tomaten, Kräuter, Kürbis |
 | **Levante** (`lev`) | Heiße Trockenzeit, Zisterne, Klostermauer | Kalksteinmauer, Schattenlaube | Granatapfel, Feige, Olive, Heilkräuter |
 | **Kerala** (`kl`) | Monsun, Mehrstock-Agroforst | Lateritstein, Palmdach | Kokos, Banane, Pfeffer, Gewürze |
-| **Kenia / Costa Rica** | Regen-/Trockenzeiten, rasches Wachstum | Wassertanks, Sackgärten | Tropische Nutzpflanzen & Vögel |
+| **Kenia / Xochimilco (Chinampas)** | Regen-/Trockenzeiten, Kapillar-Bewässerung vom Kanal | Kanäle, *ahuejote*-Weiden, Schlamm-Beete | Mais, Bohne, Kürbis, Chili, Amaranth, Cempasúchil, Axolotl |
+| **Aotearoa (Māra Kai)** | Südhalbkugel, *maramataka*-Mondkalender, *rua kūmara* | *Mānuka*-Windschutz, Kies-/Steinmulch, *puke*-Hügel | *Kūmara*, *taro*, *hue*, *uwhi*, *tī kōuka*, *karaka*, *tūī*, *pīwakawaka* |
