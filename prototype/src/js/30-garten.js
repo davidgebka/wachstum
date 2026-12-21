@@ -41,7 +41,7 @@ const sanGard = () => {
   ['shed', 'heap'].forEach((k) => { const o = g[k] || d[k]; g[k] = { x: fin(o.x, -10, 10, d[k].x), z: fin(o.z, -10, 10, d[k].z) }; });
   if (kit0) g.shed.kit = sanKit(kit0);
   { const u = sanUps(g.ups); if (Object.keys(u).length) g.ups = u; else delete g.ups; g.build = sanBuild(g.build); if (!g.build) delete g.build; } if (g.hose !== 'tonne' || !(g.ups && g.ups.hahn)) delete g.hose;
-  if (g.heap2 && typeof g.heap2 === 'object') g.heap2 = { x: fin(g.heap2.x, -10, 10, d.heap2.x), z: fin(g.heap2.z, -10, 10, d.heap2.z) }; else delete g.heap2; // zweite Kompostkiste
+  if (g.heap2 && typeof g.heap2 === 'object') { const h2 = d.heap2 || d.heap || { x: 0, z: 0 }; g.heap2 = { x: fin(g.heap2.x, -10, 10, h2.x), z: fin(g.heap2.z, -10, 10, h2.z) }; } else delete g.heap2; // zweite Kompostkiste
   sanTrees(g);
   g.pile = !!g.pile;
   if (g.feeder) g.feeder = true; else delete g.feeder;
