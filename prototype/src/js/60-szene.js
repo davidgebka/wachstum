@@ -22,7 +22,7 @@ const hemi = new THREE.HemisphereLight(SCN.hemi ? SCN.hemi[0] : STYLE.c('hemiObe
 const sunL = new THREE.DirectionalLight(SCN.sun || STYLE.c('sonneLicht'), STYLE.c('sonneStaerke')); scene.add(sunL); scene.add(sunL.target);
 if (LIC.schattenArt === 'karte') STYLE.karteAn(R, sunL, LIC, scene);
 let eveK = 0; // Abendstimmung 0–1 (85h-strom.js)
-const lam = (c, o) => new THREE.MeshLambertMaterial(Object.assign({ color: typeof c === 'string' && c.startsWith('#') ? palSnap(c) : c }, o || {}));
+const lam = (c, o) => new THREE.MeshLambertMaterial(Object.assign({ color: typeof c === 'string' && c.startsWith('#') && typeof palSnap === 'function' ? palSnap(c) : c }, o || {}));
 // Rasen, Wege, Kompass
 const groundG = new THREE.Group(); scene.add(groundG);
 const LAWN = { x: 0, z: -0.2, w: GARD.lawn.w, d: GARD.lawn.d, r: 0.7 };
