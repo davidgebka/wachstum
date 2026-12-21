@@ -321,7 +321,9 @@ test('R7: in Ligurien steht eine Trockenmauer, der Baukasten zeigt nur erlaubte 
   expect(p.sum).not.toBe('#b9d39a'); expect(p.path).toBe('dccaa6');
   await page.waitForTimeout(600);
   const e = await page.evaluate(() => window.__api.edge());
-  expect(e.k).toBe('trockenmauer'); expect(e.sides.sort()).toEqual(['N', 'O', 'S', 'W']); expect(e.meshes).toBeGreaterThan(8); expect(e.vis).toBe(true);
+  expect(e.k).toBe('keine'); expect(e.sides.length).toBe(0);
+  const hasTerrace = await page.evaluate(() => window.__api.tx((o) => !!o.REG.house && o.REG.house.kind === 'lig' && o.houseG.children.length > 0 && o.houseG.visible));
+  expect(hasTerrace).toBe(true);
   // Baukasten: nur Mauerwerk, keine Wellblech- und Holzwand
   await page.evaluate(() => window.__api.open('shedKit'));
   const txt = await page.evaluate(() => document.querySelector('#kitOpts').innerText);

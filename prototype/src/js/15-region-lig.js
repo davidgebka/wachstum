@@ -7,48 +7,46 @@ REGDEF.lig = (S) => ({
   trees: ['olive', 'feige', 'zitrone', 'birne'],
   crops: ['T', 'b', 'a', 'f', 'e', 'r', 'o', 'Y', 'U', 'I', 'H', 'B', 'A', 'S', 'E', 'C', 'Z', 'L', 'D', 'N', 'J', 'M', 'R', 't', 's', 'm'],
   waterVessel: 'cistern',
-  pergola: { x: 2.95, z: 1.15, w: 2.3, d: 1.8, h: 1.82, wood: '#7d6245', leaf: '#637e4a', leaf2: '#7c9660' },
+  pergola: { x: 2.55, z: -1.95, y: 0.34, w: 2.9, d: 1.5, h: 1.85, wood: '#7d6245', leaf: '#637e4a', leaf2: '#7c9660' },
   labels: {
     tank: 'Zisterne (Cisterna)', tankPl: 'Zisternen',
     tankCrack: ' Die Zisterne hat einen Riss im Putz.',
     tank2Add: 'Zweite Zisterne anlegen', tank2Del: 'Zweite Zisterne schließen'
   },
-  // Eigener ligurischer Startgarten (vollständig verschieden von Süddeutschland!):
-  // Lange, schmale Küstenterrasse (10,2 × 5,2 m), Taggiasca-Olive, Sfusato-Zitrone & Dottato-Feige,
-  // Steinschuppen im Nordwesten, Kalkstein-Zisterne, ein dezenter Kompost im Schatten,
-  // Kiespromenade als Ost-West-Achse, schattige Pergola-Piazza im Osten mit Steinbank, Mosaiktisch & Eisenstuhl,
-  // vier mediterrane Beete inkl. Artischocke, Fenchel, Aubergine, Rosmarin & Oregano.
+  // Eigener ligurischer Startgarten (Option C — zweistufige fascia mit Meerblick):
+  // Obere Terrasse (y = +0,34 m) mit hoher Trockenmauer, ockerfarbenem Rustico, angeschlossener Pergola,
+  // eingebauter steinerner Vasca, Zitronentöpfen und Zypressen; dreistufige Ardesia-Treppe hinunter
+  // auf die untere Arbeits-Terrasse mit 4 schmalen Parallelbeeten, Schieferweg, Olive, Zitrone & Feige.
   g0: () => ({
     name: 'Orto sulla fascia',
     lawn: { w: 10.2, d: 5.2 },
     loc: 'genua',
     trees: [
-      olive0(),
-      lemon0(),
-      fig0()
+      Object.assign(olive0(), { x: -4.2, z: 0.45 }),
+      Object.assign(lemon0(), { x: 3.75, z: -0.4 }),
+      Object.assign(fig0(), { x: 3.6, z: 1.45 })
     ],
     shed: {
-      x: -2.25, z: -1.55,
+      x: -3.65, z: 1.5,
       kit: { size: 'mittel', wall: 'stein', roof: 'sattel', cover: 'ziegel', door: 'einfach', win: 'gross', col: { wall: '#e4c28f', roof: '#b55d3a', door: '#3f6b52', frame: '#3f6b52' }, solar: 0 }
     },
-    heap: { x: -4.25, z: 1.45 },
+    heap: { x: -3.95, z: -0.45 },
     // kein heap2 — schlanke Terrasse!
-    // Langer Terrassen-Kiesweg (Ost-West-Achse) mit kleiner Pergola-Piazza im Osten für die Mokka-Pause
+    // Ardesia-Schieferweg: Hauptachse zwischen den Beeten + Stichweg zur dreistufigen Steintreppe
     paths: [
-      [-0.3, 0.05, 8.4, 0.55],
-      [-2.25, -0.55, 0.65, 1.2],
-      [2.95, 1.15, 2.4, 1.9]
+      [-0.15, 0.45, 7.6, 0.52],
+      [-0.15, -0.45, 0.72, 1.35]
     ],
     beds: [
-      { id: 'I', name: 'Basilico & Pomodori', x: 0.25, z: -1.45, type: 'boden', h: 0.14, wc: 56, n0: 9, minr: 0.06, rows: ['TTTTT', 'bTbTb', 'bbbbb', 'eTeTe'] },
-      { id: 'II', name: 'Zucchini & Melanzane', x: 2.15, z: -1.45, type: 'boden', h: 0.12, wc: 58, n0: 8, minr: 0.06, rows: ['Y.Y.Y', 'ZZZZZ', 'e.e.e', 'ZZoZZ'] },
-      { id: 'III', name: 'Carciofi, Finocchi & Erbe', x: -2.25, z: 1.45, type: 'boden', h: 0.16, wc: 54, n0: 7, minr: 0.07, rows: ['a.a.a.', 'ffffff', 'rrssmm', 'ooAAtt'] },
-      { id: 'IV', name: 'Fave & Fragole', x: 0.25, z: 1.45, type: 'boden', h: 0.12, wc: 56, n0: 7, minr: 0.065, rows: ['HHHHHH', 'RRRRRR', 'BBBBBB', 'RMRRMR'] }
+      { id: 'I', name: 'Basilico & Pomodori', x: -1.85, z: -0.45, type: 'boden', h: 0.14, wc: 56, n0: 9, minr: 0.06, rows: ['TTTTTT', 'bTbTbT', 'ebbbbe'] },
+      { id: 'II', name: 'Zucchini & Melanzane', x: 1.55, z: -0.45, type: 'boden', h: 0.12, wc: 58, n0: 8, minr: 0.06, rows: ['Y.Y.YY', 'ZZZZZZ', 'e.e.eo'] },
+      { id: 'III', name: 'Carciofi, Finocchi & Erbe', x: -1.85, z: 1.35, type: 'boden', h: 0.16, wc: 54, n0: 7, minr: 0.07, rows: ['a.a.a.', 'ffffff', 'rrssmm'] },
+      { id: 'IV', name: 'Fave & Fragole', x: 1.55, z: 1.35, type: 'boden', h: 0.12, wc: 56, n0: 7, minr: 0.065, rows: ['HHHHHH', 'RRRRRR', 'RMRRMR'] }
     ],
     deko: [
-      { id: 'dk_lig1', k: 'holzbank', x: 2.85, z: 0.55, r: 0 },
-      { id: 'dk_lig2', k: 'metalltisch', x: 2.85, z: 1.25, r: 0 },
-      { id: 'dk_lig3', k: 'plastikstuhl', x: 3.6, z: 1.25, r: 3 }
+      { id: 'dk_lig1', k: 'holzbank', x: 2.55, z: -2.35, y: 0.34, r: 0 },
+      { id: 'dk_lig2', k: 'metalltisch', x: 2.55, z: -1.7, y: 0.34, r: 0 },
+      { id: 'dk_lig3', k: 'plastikstuhl', x: 3.35, z: -1.7, y: 0.34, r: 3 }
     ]
   }),
   // Früheres, milderes Saatfenster am Mittelmeer: Herbst-/Wintergemüse & langer Frühling
@@ -86,17 +84,20 @@ REGDEF.lig = (S) => ({
     },
     kit: { wall: 'stein', roof: 'sattel', cover: 'ziegel', door: 'einfach', win: 'gross', col: { wall: '#e4c28f', roof: '#b55d3a', door: '#3f6b52', frame: '#3f6b52' } }
   },
-  edge: 'trockenmauer',
+  edge: 'keine',
+  house: {
+    kind: 'lig', terraceY: 0.34, terraceD: 1.70
+  },
   style: 'papier',
-  // Rotbraune Mittelmeer-Erde, heller Kalkkies, warm-olivgrüner Rasen
-  ground: { soil: ['#7c4b32', '#87543a'], path: '#e8d8b7', lawn: { win: '#adb58c', spr: '#b4c98b', sum: '#bfc990', dry: '#d8c98a', aut: '#beb682', side: '#9aa07a' } },
-  // Hintergrund: weiches Küstenlicht, Meerhorizont und gestaffelte Oliven-Terrassen (fasce)
+  // Rotbraune Mittelmeer-Erde, Levante-Schiefer (ardesia), warm-olivgrüner Rasen
+  ground: { soil: ['#7c4b32', '#87543a'], path: '#626b70', lawn: { win: '#adb58c', spr: '#b4c98b', sum: '#bfc990', dry: '#d8c98a', aut: '#beb682', side: '#9aa07a' } },
+  // Hintergrund: leuchtender Mittelmeer-Horizont (Mar Ligure) und gestaffelte Oliven-Terrassen (fasce)
   scene: {
-    sky: ['#dfeae9', '#222f3c'], hemi: ['#fff5e4', '#b8a07e'], sun: '#ffebca', hill: ['#9fb296', '#33423c'], haze: '#e9ede2',
+    sky: ['#d8e8ec', '#1e2c3e'], hemi: ['#fff5e4', '#b8a07e'], sun: '#ffebca', hill: ['#8ca894', '#2e3e38'], haze: '#e7ece2',
     hills: [
-      { d: 'M0 174 Q140 132 290 158 T620 128 Q810 104 1000 152 L1000 300 L0 300 Z', fill: '#c8dbe0', eve: '#263452', win: '#c2d3dc', rain: '#bcc9cc' },
-      { d: 'M0 210 Q180 174 390 198 T760 176 Q900 166 1000 186 L1000 300 L0 300 Z', fill: '#bccab0', eve: '#212d42', win: '#b6c4c7', rain: '#b0bab8' },
-      { d: 'M0 242 L200 242 L200 250 L430 250 L430 242 L710 242 L710 250 L1000 246 L1000 300 L0 300 Z', fill: '#a5b596', eve: '#1a2335', win: '#a6b4b9', rain: '#9fa9a8' },
+      { d: 'M0 162 L1000 162 L1000 300 L0 300 Z', fill: '#88b6cb', eve: '#1d2f48', win: '#a6c1d0', rain: '#8fa4ad' },
+      { d: 'M0 192 Q150 154 310 176 Q510 142 720 172 Q880 150 1000 170 L1000 300 L0 300 Z', fill: '#a4ba9e', eve: '#1f2b3a', win: '#b2c0c4', rain: '#97a6a2' },
+      { d: 'M0 226 L180 226 L180 234 L410 234 L410 226 L690 226 L690 234 L1000 230 L1000 300 L0 300 Z', fill: '#859c7c', eve: '#18212f', win: '#95a5aa', rain: '#7e8e89' },
     ],
   },
   // Harmonische ligurische Kalkstein-/Terrakotta-/Olivfarben (keine schwarzen Zebra-Blöcke!)

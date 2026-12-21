@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "0.28",
-    "generatedAt": "2026-12-21T17:31:14.460Z",
+    "generatedAt": "2026-12-21T17:39:52.925Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -3590,14 +3590,14 @@
           }
         }
       },
-      "edge": "trockenmauer",
+      "edge": "keine",
       "style": "papier",
       "ground": {
         "soil": [
           "#7c4b32",
           "#87543a"
         ],
-        "path": "#e8d8b7",
+        "path": "#626b70",
         "lawn": {
           "win": "#adb58c",
           "spr": "#b4c98b",
@@ -3609,8 +3609,8 @@
       },
       "scene": {
         "sky": [
-          "#dfeae9",
-          "#222f3c"
+          "#d8e8ec",
+          "#1e2c3e"
         ],
         "hemi": [
           "#fff5e4",
@@ -3618,31 +3618,31 @@
         ],
         "sun": "#ffebca",
         "hill": [
-          "#9fb296",
-          "#33423c"
+          "#8ca894",
+          "#2e3e38"
         ],
-        "haze": "#e9ede2",
+        "haze": "#e7ece2",
         "hills": [
           {
-            "d": "M0 174 Q140 132 290 158 T620 128 Q810 104 1000 152 L1000 300 L0 300 Z",
-            "fill": "#c8dbe0",
-            "eve": "#263452",
-            "win": "#c2d3dc",
-            "rain": "#bcc9cc"
+            "d": "M0 162 L1000 162 L1000 300 L0 300 Z",
+            "fill": "#88b6cb",
+            "eve": "#1d2f48",
+            "win": "#a6c1d0",
+            "rain": "#8fa4ad"
           },
           {
-            "d": "M0 210 Q180 174 390 198 T760 176 Q900 166 1000 186 L1000 300 L0 300 Z",
-            "fill": "#bccab0",
-            "eve": "#212d42",
-            "win": "#b6c4c7",
-            "rain": "#b0bab8"
+            "d": "M0 192 Q150 154 310 176 Q510 142 720 172 Q880 150 1000 170 L1000 300 L0 300 Z",
+            "fill": "#a4ba9e",
+            "eve": "#1f2b3a",
+            "win": "#b2c0c4",
+            "rain": "#97a6a2"
           },
           {
-            "d": "M0 242 L200 242 L200 250 L430 250 L430 242 L710 242 L710 250 L1000 246 L1000 300 L0 300 Z",
-            "fill": "#a5b596",
-            "eve": "#1a2335",
-            "win": "#a6b4b9",
-            "rain": "#9fa9a8"
+            "d": "M0 226 L180 226 L180 234 L410 234 L410 226 L690 226 L690 234 L1000 230 L1000 300 L0 300 Z",
+            "fill": "#859c7c",
+            "eve": "#18212f",
+            "win": "#95a5aa",
+            "rain": "#7e8e89"
           }
         ]
       },
@@ -4818,14 +4818,20 @@
       "wip": false,
       "ownLook": true,
       "pergola": {
-        "x": 2.95,
-        "z": 1.15,
-        "w": 2.3,
-        "d": 1.8,
-        "h": 1.82,
+        "x": 2.55,
+        "z": -1.95,
+        "y": 0.34,
+        "w": 2.9,
+        "d": 1.5,
+        "h": 1.85,
         "wood": "#7d6245",
         "leaf": "#637e4a",
         "leaf2": "#7c9660"
+      },
+      "house": {
+        "kind": "lig",
+        "terraceY": 0.34,
+        "terraceD": 1.7
       },
       "waterCap": 1200,
       "roofCatch": 0.8,
@@ -5125,7 +5131,9 @@
             "s": {
               "age": 18,
               "G": []
-            }
+            },
+            "x": -4.2,
+            "z": 0.45
           },
           {
             "id": "O2",
@@ -5135,7 +5143,9 @@
             "s": {
               "age": 7,
               "G": []
-            }
+            },
+            "x": 3.75,
+            "z": -0.4
           },
           {
             "id": "O3",
@@ -5145,12 +5155,14 @@
             "s": {
               "age": 10,
               "G": []
-            }
+            },
+            "x": 3.6,
+            "z": 1.45
           }
         ],
         "shed": {
-          "x": -2.25,
-          "z": -1.55,
+          "x": -3.65,
+          "z": 1.5,
           "kit": {
             "size": "mittel",
             "wall": "stein",
@@ -5168,69 +5180,61 @@
           }
         },
         "heap": {
-          "x": -4.25,
-          "z": 1.45
+          "x": -3.95,
+          "z": -0.45
         },
         "paths": [
           [
-            -0.3,
-            0.05,
-            8.4,
-            0.55
+            -0.15,
+            0.45,
+            7.6,
+            0.52
           ],
           [
-            -2.25,
-            -0.55,
-            0.65,
-            1.2
-          ],
-          [
-            2.95,
-            1.15,
-            2.4,
-            1.9
+            -0.15,
+            -0.45,
+            0.72,
+            1.35
           ]
         ],
         "beds": [
           {
             "id": "I",
             "name": "Basilico & Pomodori",
-            "x": 0.25,
-            "z": -1.45,
+            "x": -1.85,
+            "z": -0.45,
             "type": "boden",
             "h": 0.14,
             "wc": 56,
             "n0": 9,
             "minr": 0.06,
             "rows": [
-              "TTTTT",
-              "bTbTb",
-              "bbbbb",
-              "eTeTe"
+              "TTTTTT",
+              "bTbTbT",
+              "ebbbbe"
             ]
           },
           {
             "id": "II",
             "name": "Zucchini & Melanzane",
-            "x": 2.15,
-            "z": -1.45,
+            "x": 1.55,
+            "z": -0.45,
             "type": "boden",
             "h": 0.12,
             "wc": 58,
             "n0": 8,
             "minr": 0.06,
             "rows": [
-              "Y.Y.Y",
-              "ZZZZZ",
-              "e.e.e",
-              "ZZoZZ"
+              "Y.Y.YY",
+              "ZZZZZZ",
+              "e.e.eo"
             ]
           },
           {
             "id": "III",
             "name": "Carciofi, Finocchi & Erbe",
-            "x": -2.25,
-            "z": 1.45,
+            "x": -1.85,
+            "z": 1.35,
             "type": "boden",
             "h": 0.16,
             "wc": 54,
@@ -5239,15 +5243,14 @@
             "rows": [
               "a.a.a.",
               "ffffff",
-              "rrssmm",
-              "ooAAtt"
+              "rrssmm"
             ]
           },
           {
             "id": "IV",
             "name": "Fave & Fragole",
-            "x": 0.25,
-            "z": 1.45,
+            "x": 1.55,
+            "z": 1.35,
             "type": "boden",
             "h": 0.12,
             "wc": 56,
@@ -5256,7 +5259,6 @@
             "rows": [
               "HHHHHH",
               "RRRRRR",
-              "BBBBBB",
               "RMRRMR"
             ]
           }
@@ -5265,22 +5267,25 @@
           {
             "id": "dk_lig1",
             "k": "holzbank",
-            "x": 2.85,
-            "z": 0.55,
+            "x": 2.55,
+            "z": -2.35,
+            "y": 0.34,
             "r": 0
           },
           {
             "id": "dk_lig2",
             "k": "metalltisch",
-            "x": 2.85,
-            "z": 1.25,
+            "x": 2.55,
+            "z": -1.7,
+            "y": 0.34,
             "r": 0
           },
           {
             "id": "dk_lig3",
             "k": "plastikstuhl",
-            "x": 3.6,
-            "z": 1.25,
+            "x": 3.35,
+            "z": -1.7,
+            "y": 0.34,
             "r": 3
           }
         ]
@@ -12405,7 +12410,7 @@
           "id": "edge",
           "label": "edge / pergola",
           "status": "ok",
-          "detail": "trockenmauer + pergola"
+          "detail": "keine + pergola"
         },
         {
           "id": "intro",
