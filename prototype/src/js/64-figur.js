@@ -313,7 +313,16 @@ const drawChr = (g, ch, pose, f, back, blink, ex) => {
 };
 // Texturen je Pose und Bild, neu bei geändertem Aussehen
 let chrTex = {}, chrKey = '';
-const chrNow = () => (st.chr ? Object.assign({}, CHR0, st.chr) : CHR0);
+const chrBase = () => Object.assign({}, CHR0, (typeof REG !== 'undefined' && REG && REG.chr && REG.chr.def) || {});
+const chrNow = () => {
+  const base = chrBase();
+  if (!st.chr) return base;
+  // Regionale Standardkleidung greift automatisch, solange das Outfit nicht manuell geändert wurde
+  if (typeof REG !== 'undefined' && REG && REG.chr && REG.chr.def && !st.chr.own && (st.chrAuto || (st.chr.topArt === CHR0.topArt && st.chr.pants === CHR0.pants && st.chr.bootArt === CHR0.bootArt && st.chr.extra === CHR0.extra))) {
+    return Object.assign({}, st.chr, REG.chr.def);
+  }
+  return Object.assign({}, base, st.chr);
+};
 // ---------- Kleidung nach Wetter ----------
 // Das Wetter des Tages zieht der gewählten Figur etwas über; gespeichert bleibt ihre Wahl. Abschaltbar im Charaktermenü.
 // Schnee bei Höchstwerten unter 2 °C, Regen ab 1 mm, kalt unter 6 °C, heiß ab 25 °C; Gummistiefel auch auf nassem Boden.

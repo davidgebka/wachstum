@@ -76,6 +76,14 @@ const SAYS = {
   // Pause (91b-rast.js): Sätze kommen aus dem Paketfeld pause (sayList); hier nur Rückfall, falls ein Paket keine hat
   rast: ['Zeit für eine Pause.', 'Kurz hinsetzen und durchatmen.', 'Eine Pause hat noch keinem Garten geschadet.'],
   rast_ende: ['Gewitter! Ab ins Trockene.', 'Das sieht nach Gewitter aus, ich geh rein.'],
+  feed: ['Frisches Futter für die Vögel.', 'Hier gibt es im Winter Futter.', 'Guten Appetit, ihr Piepmätze!'],
+  scare: ['So, jetzt guck mal grimmig.', 'Pass mir gut auf die Beeren auf!'],
+  deko: ['So gefällt es mir.', 'Gleich viel gemütlicher hier.', 'Perfekt für die nächste Pause.'],
+  pond: ['Ein Teich! Mal sehen, wer einzieht.', 'Platsch! Das wird den Fröschen gefallen.'],
+  rinse: ['Schnell Wasser drauf.', 'Gut verdünnen, dann bleibt alles grün.'],
+  dig_corner: ['Hier darfst du buddeln.', 'Eine eigene Ecke für dich!'],
+  bath: ['Frisches Wasser für die Vögel.', 'Frisches Wasser.'],
+  bath_move: ['Hier sehen sie die Katze kommen.', 'Guter Platz für die Wasserschale.'],
   th_watch: ['Gut, dann mach ich mal.', 'Ich kümmere mich um alles.', 'Schau ruhig zu.', 'Heute hab ich im Garten das Sagen.', 'Na dann, ans Werk!'],
 };
 const sayLast = {};

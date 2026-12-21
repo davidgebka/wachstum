@@ -33,6 +33,7 @@ const sanChr = (o) => {
   ['pants', 'pattern', 'extra', 'beard', 'glasses', 'topArt', 'bootArt'].forEach((k) => { r[k] = CHR[k].includes(o[k]) ? o[k] : CHR0[k]; });
   r.hat = chrHatsNow().includes(o.hat) ? o.hat : CHR0.hat;
   r.wetter = o.wetter !== false; // Kleidung nach Wetter
+  if (o.own) r.own = true;
   return r;
 };
 const S0 = { lvl: 'garden', bed: 0, close: false, day: TODAY, year: Y0, speed: 0.05, az: 45, el: 30, ppm: 0, tx: 0, ty: 0.3, tz: -0.1, sel: 2, roots: false, sun: false, soil: false, water: false, health: false, edit: false, gedit: false, seen: TODAY, seenY: Y0, hour: 17, snap: true, strip: true, hedgehog: false, realCal: false, vpick: {}, done: {}, reiser: {}, tour: 0, yrs: {}, goals: {}, seeds: {}, brush: null, mode: 'plan', chr: null, pick: [],  wish: null, wAsk: null, chrAuto: 0, gloss: {}, rcp: {}, rec: {}, t0: null, sound: false, music: false, vol: null, follow: false, watch: false, meadow: null, vb: {}, feed: null, tut: null };

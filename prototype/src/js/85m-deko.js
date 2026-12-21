@@ -158,7 +158,7 @@ const dekoPlaceStart = (k, moveId) => {
       done: (p) => {
         if (moveId) { CMD.dekoMove(moveId, p.x, p.z); toast(v.n + ' umgesetzt.'); }
         else { CMD.dekoAdd(k, p.x, p.z); toast(v.n + ' steht im Garten.'); }
-        if (isCozy()) figDo({ x: p.x, z: p.z + 0.45 }, 'kneel', 'So gefällt es mir.', heart);
+        if (isCozy()) figDo({ x: p.x, z: p.z + 0.45 }, 'kneel', sayV('deko'), heart);
       }
     },
     pick: null

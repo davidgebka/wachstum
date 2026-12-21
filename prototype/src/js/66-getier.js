@@ -622,4 +622,4 @@ const tapList = () => {
   return o;
 };
 // Schnecken antippen: derselbe Eingriff wie „Schnecken sammeln“ im Beet
-const collectSlug = (c) => { const b = c.b; if (!hasAct('slug', b.id, Math.floor(st.day))) CMD.act('slug', b.id); if (isCozy()) { figDo(c, 'kneel', 'Ab mit euch, Schnecken.', heartSm); return ''; } return 'Schnecken in Beet ' + b.id + ' abgesammelt. Das hilft ein paar Tage.'; };
+const collectSlug = (c) => { const b = c.b; if (!hasAct('slug', b.id, Math.floor(st.day))) CMD.act('slug', b.id); if (isCozy()) { figDo(c, 'kneel', sayV('slug'), heartSm); return ''; } return 'Schnecken in Beet ' + b.id + ' abgesammelt. Das hilft ein paar Tage.'; };

@@ -38,9 +38,9 @@ OBJX.push({
     objClose();
     if (a === 'dpet') petDog();
     if (a === 'dcall') callDog();
-    if (a === 'drinse') { CMD.act('rinse', 'lawn'); MEAD.ovDirty = true; toast('Nachgegossen: Verdünnt verbrennt der Urin das Gras nicht.'); if (isCozy()) figDo(null, 'water', 'Schnell Wasser drauf.', drop, 'water'); }
-    if (a === 'dwash') { const d = today(), mk = SIM.mark.find((e) => d - e.d <= 1 && d >= e.d); if (mk) { CMD.act('water', mk.b); toast('Abgespült: verdünnt verbrennt der Urin die Blätter nicht.'); if (isCozy()) { const c = cells[mk.k]; figDo({ x: c.x, z: c.z + c.b.d / 2 + 0.15 }, 'water', 'Schnell Wasser drüber.', drop, 'water'); } } }
-    if (a === 'dcorner') { CMD.dogCorner(); toast('Die Buddelecke ist angelegt: Sand in der Rasenecke. Dort darf ' + GARD.dog.n + ' graben, die Beete bleiben heil.'); if (isCozy()) figDo({ x: GARD.dogCorner.x, z: GARD.dogCorner.z + 0.3 }, 'kneel', 'Hier darfst du buddeln.', heart, 'clear'); }
+    if (a === 'drinse') { CMD.act('rinse', 'lawn'); MEAD.ovDirty = true; toast('Nachgegossen: Verdünnt verbrennt der Urin das Gras nicht.'); if (isCozy()) figDo(null, 'water', sayV('rinse'), drop, 'water'); }
+    if (a === 'dwash') { const d = today(), mk = SIM.mark.find((e) => d - e.d <= 1 && d >= e.d); if (mk) { CMD.act('water', mk.b); toast('Abgespült: verdünnt verbrennt der Urin die Blätter nicht.'); if (isCozy()) { const c = cells[mk.k]; figDo({ x: c.x, z: c.z + c.b.d / 2 + 0.15 }, 'water', sayV('rinse'), drop, 'water'); } } }
+    if (a === 'dcorner') { CMD.dogCorner(); toast('Die Buddelecke ist angelegt: Sand in der Rasenecke. Dort darf ' + GARD.dog.n + ' graben, die Beete bleiben heil.'); if (isCozy()) figDo({ x: GARD.dogCorner.x, z: GARD.dogCorner.z + 0.3 }, 'kneel', sayV('dig_corner'), heart, 'clear'); }
   }
 });
 // eigene Katzen (67-haustiere.js): je Katze ein Eintrag pcat0, pcat1

@@ -496,20 +496,24 @@ body.cozy #brushBar{bottom:92px}
 @media (max-width:600px){body:not(.cozy) .chips{position:absolute;left:0;top:212px;width:calc(100vw - 32px);max-width:none;margin:0;padding-right:24px}body:not(.cozy) #cube{width:80px;height:80px}}
 @media (max-width:380px){body.cozy #pausePill{bottom:84px}body.cozy #czVogel{bottom:136px}body.cozy #czKorb{padding:0 12px 0 8px;font-size:14px}}
 /* Etappe 4: D3 Weltkarte, A3 Deko-Katalog, R8 Naturbuch */
-.wkMap{width:100%;height:auto;aspect-ratio:720/350;flex:none;border:1.5px solid var(--frame);border-radius:12px;display:block;margin:8px 0 6px;box-shadow:2px 2px 0 var(--sh)}
-.wkLeg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mute);margin:2px 2px 10px}
-.wkLeg span{display:inline-flex;align-items:center;gap:5px}
-.wkLeg i.d{width:9px;height:9px;border-radius:50%;display:inline-block;border:1.5px solid #fbf7ec;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
-.wkLeg i.act{background:#2f6b3e}.wkLeg i.play{background:#c46336}.wkLeg i.wip{background:#8c816c}.wkLeg i.plan{background:#b2aa99}
-.wkPin{cursor:pointer;outline:none}.wkPin .wkLbl{font-size:11px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#f7f3e8;stroke-width:3.2px;stroke-linejoin:round}.wkPin.dim .wkLbl{opacity:.68;font-weight:600}.wkPin.play .wkLbl{fill:#4f2e1e}.wkPin.act .wkLbl{fill:#1d4b29;font-size:11.5px}
-.wkPin:focus-visible circle:last-of-type{stroke:#265432;stroke-width:3px}
-.wkInfo{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:rgba(255,255,255,.45);margin-bottom:10px}
+.wkWrap{display:block}
+.wkMap{width:100%;height:auto;aspect-ratio:2/1;flex:none;border:0;border-radius:12px;display:block;margin:8px 0 6px;box-shadow:2px 2px 0 var(--sh)}
+.wkLegRow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:2px 2px 10px}
+.wkLeg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mute)}
+.wkLeg span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.wkLeg i.d{width:10px;height:10px;flex:0 0 10px;padding:0;border-radius:50%;display:inline-block;border:1.5px solid var(--wp0,#fbf7ec);box-shadow:0 0 0 1px rgba(0,0,0,.22)}
+.wkLeg i.is-act{background:var(--wp4,#2f6b3e)}.wkLeg i.is-play{background:var(--wp3,#7a5b42)}.wkLeg i.is-wip{background:var(--wp1,#8c816c)}.wkLeg i.is-plan{background:var(--wp2,#cfc8ae)}
+.wkPal{display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.4)}
+.wkPal i{width:11px;height:11px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.18)}
+.wkPin{cursor:pointer;outline:none}.wkPin .wkLbl{font-size:24px;font-weight:700}.wkPin.dim .wkLbl{opacity:.76;font-weight:600}.wkPin.play .wkLbl{font-weight:800}.wkPin.sel .wkLbl{font-size:27px;font-weight:800}
+.wkPin:focus-visible circle:last-of-type{stroke-width:6px}
+.wkInfo{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 12px;border:1.5px solid var(--wp1,var(--line));border-radius:10px;background:color-mix(in srgb,var(--wp0,#ffffff) 55%,var(--panel));margin-bottom:10px}
 .wkInfo p{margin:4px 0 0;font-size:13px;color:var(--muted)}.wkEra{font-size:12px;color:var(--muted);margin-left:6px}
 .wkBadge,.wkTag{font-style:normal;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap;border:1px solid var(--line)}
-.wkBadge.gebaut,.wkTag.gebaut{background:#e1f0e3;color:#265432;border-color:#9cc2a2}.wkBadge.wip,.wkTag.wip{background:#f5efe0;color:#6e5d3a}.wkBadge.geplant,.wkTag.geplant{background:#efece4;color:#6f6a5f}
+.wkBadge.gebaut,.wkTag.gebaut{background:color-mix(in srgb,var(--wp4,#2f6b3e) 16%,#ffffff);color:var(--wp4,#265432);border-color:color-mix(in srgb,var(--wp4,#2f6b3e) 42%,transparent)}.wkBadge.wip,.wkTag.wip{background:#f5efe0;color:#6e5d3a}.wkBadge.geplant,.wkTag.geplant{background:#efece4;color:#6f6a5f}
 .wkList{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:8px}
 .wkCard{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);text-align:left;cursor:pointer;min-height:52px}
-.wkCard b{display:block;font-size:14px}.wkCard span{display:block;font-size:12px;color:var(--muted)}.wkCard.act{border-color:#3f7a4d;background:#edf5ee}.wkCard.dim{opacity:.78}
+.wkCard b{display:block;font-size:14px}.wkCard span{display:block;font-size:12px;color:var(--muted)}.wkCard.is-act{border-color:var(--wp4,#3f7a4d);background:color-mix(in srgb,var(--wp0,#edf5ee) 55%,var(--panel))}.wkCard.sel{box-shadow:0 0 0 1.5px var(--wp4,#3f7a4d)}.wkCard.dim{opacity:.78}
 .dekoGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:10px 0 14px}
 .dekoCard{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel)}.dekoCard.lock{opacity:.72}
 .dekoCard>div{flex:1;min-width:0}.dekoCard b{display:block;font-size:14px}.dekoCard small{display:block;font-size:12px;color:var(--muted)}
@@ -611,7 +615,7 @@ body.cozy #brushBar{bottom:92px}
 <script>
 (() => {
 const $ = (s) => document.querySelector(s);
-const INFO = {"version": "0.23", "datum": "2026-12-21", "neu": ["Ligurien (Orto sulla fascia) komplett überarbeitet: eigene schmale Küstenterrasse (10,2 × 5,2 m), warmer Kalkputz-Schuppen mit echtem Terrakotta-Dach, harmonische Kalkstein-Trockenmauer ohne harte Kontraste, abgesenkte vordere Terrassenkante, olivgrünes Baumlaub, dezenter Kompost und eine kleine Kies-Piazza mit Steinbank, Mosaiktisch und Eisenstuhl.", "Vier eigene mediterrane Startbeete in Ligurien: Basilico & Pomodori, Zucchini & Cipolle, Erbe & Orto Invernale sowie Fave & Fragole.", "Weltkarte als geschichteter Papierschnitt-Atlas neu gestaltet: organische Küstenlinien, feines Gradnetz, kleiner Kompass, Legende und saubere Hilfslinien für Süddeutschland und Ligurien."], "frueher": [{"version": "0.22", "datum": "2026-12-21", "neu": ["Neue spielbare Region: Ligurien (Liguria) ist auf der Weltkarte freigeschaltet! Dein Orto liegt auf einer Steinterrasse (fascia) mit Trockenmauer, ockerfarbenem Steinschuppen, Terrakotta-Dach und Meerhorizont.", "Echte Mittelmeer-Mechanik: Zisterne (1.200 l) mit 80 % Dachabfluss und ohne unbegrenztes Leitungswasser — im trockenen Sommer wird Mulchen und sparsames Gießen wichtig. Klima jetzt auch für Imperia (neben Genua, Sanremo und La Spezia).", "Voll lokalisiert: italienische Sprechblasen, Mokka-Pause mit Focaccia, Hund Lucky, Nachbarskatzen (Pesto, Oliva, Moka, Romeo), 9 ligurische Rezepte (u. a. Pesto alla genovese, Torta pasqualina, Farinata) und regionale Deko (Eisenstuhl, Steinbank, Mosaiktisch, Mauerdusche)."]}, {"version": "0.21", "datum": "2026-12-21", "neu": ["Weltkarte & „Meine Gärten“: Alle geplanten Regionen stehen jetzt in ihrer Landessprache auf der Papier-Weltkarte. Süddeutschland ist spielbar, Ligurien und 東北 (Tōhoku) sind als „In Arbeit“ vorgemerkt.", "Neues Naturbuch mit vier Reitern: Vögel, Samentüten & Reiser, Rezepte und Ziele (gegliedert nach Können, Garten und Region).", "Deko-Katalog im Garten: Weißer Plastikstuhl, Holzbank, Metalltisch und Außendusche lassen sich frei im Rasen aufstellen, drehen, umsetzen und abbauen — mit regionalen Varianten und gemeinsamer Freischaltung im Profil."]}, {"version": "0.20", "datum": "2026-12-21", "neu": ["Überarbeitete Gärtnerin im weichen Papierschnitt-Stil: rundere Gesichts- und Haarformen, klarer Hals und Kragen, lebendige 3/4-Ansichten im Garten sowie sauber sitzende Mäntel, Latzhosen-Träger auf dem Rücken und Werkzeuge.", "Hund und Katzen passen jetzt im selben Papierschnitt-Stil direkt zur Gärtnerin – mit weichen Bewegungen beim Gehen, Sitzen, Schlafen, Graben und Bauch-Streicheln sowie wählbaren Ohren, Ruten und Fellmustern.", "Auch in Hock- und Grabposen bleiben Figuren und Werkzeuge sauber zusammengesetzt; neue Katalog-Optionen lassen sich künftig nach demselben Stil ergänzen."]}, {"version": "0.19.5", "datum": "2026-12-21", "neu": ["Farbpalette „Standard“ bleibt nach dem Neuladen dauerhaft gespeichert statt auf „Siebdruck“ zurückzuspringen.", "Hinweise (Toasts) sitzen jetzt sauber über der Pinsel-/Platzierleiste, damit weder „Rückgängig“ noch „Ganze Reihe“ verdeckt werden; Meldungen nach dem Rundgang bleiben länger lesbar.", "Vesper-Pause der Gärtnerin hat wieder vier animierte Bilder; alle Knöpfe im Figuren-Editor sind auf schmalen Handys mindestens 44 × 44 px groß."]}, {"version": "0.19.4", "datum": "2026-12-21", "neu": ["Reifer Salat und Radieschen zeigen jetzt spätes Schossen und Samenstände, späte Buschbohnen herbstliches Vergilben.", "Ziele, Rezepte, Blütenmeldungen und Pflanzen-Metadaten sind jetzt offen pro Region erweiterbar – bereit für Weltkarte, Ligurien und Japan.", "Bessere Bedienbarkeit: ruhigere Screenreader-Ausgabe, „Esc“ schließt das Klangmenü mit Fokus-Rückkehr und ein Hinweis erscheint, falls der Browserspeicher voll ist."]}, {"version": "0.19.3", "datum": "2026-12-21", "neu": ["Abend- und Nachtlicht jetzt mit einem Tipp erreichbar: Mond-Knopf rechts oben neben „Folgen“ und „Klang“ (wechselt beim Planen automatisch zurück zum Tag).", "Bienen, Hummeln, Marienkäfer, Schnecken, Würmer und Falter sind im Beet-Zoom etwas größer und damit klarer im Detail zu erkennen."]}, {"version": "0.19.2", "datum": "2026-12-21", "neu": ["Menü „Darstellung“ aufgeräumt: übersichtliches Farbkarten-Raster mit Farbpunkten statt langer Knopfreihe.", "Beet-Beschriftungen weichen dem Kompasswürfel und den Knöpfen sauber aus (Desktop und Handy).", "Kleineres und schnelleres Spiel (rund 390 KB Altcode der früheren Puppe entfernt) sowie bessere Lesbarkeit auf schmalen Handys."]}, {"version": "0.19.1", "datum": "2026-12-21", "neu": ["Aufgabenkarten in „Gärtnern“ sind jetzt zweizeilig und deutlich besser lesbar – auch bei langen Baumpflege-Texten.", "Wetterangaben zeigen bei Frost/Schneewetter „Schnee“ statt „Regen“ und nutzen echte Minuszeichen (−).", "Rückblick-Dialog, Sprechblasen, Tier-Tipps, Samentüten und Auswahlleisten sprechen jetzt dieselbe klare Papier-Optik.", "Auf dem Handy sind alle sichtbaren Knöpfe mindestens 44 × 44 px groß (inkl. „?“-Hilfeknopf an den Aufgabenkarten)."]}, {"version": "0.19", "datum": "2026-12-20", "neu": ["Hybrid-Welt im Siebdruck-Stil: matte 3D-Bäume und -Hecken, tiefdunkle Kohlebeete, eine kühle Überdruck-Schattenfarbe und eine geschichtete Diorama-Platte ohne weiße Schnittkanten.", "Neue native 2D-Gärtnerin mit echtem Seitenprofil, Frisuren, Bärten, Brillen, Hüten (auch regional), Kleidung, Mustern, Schuhen und Werkzeuggürtel – sofort sichtbar in Vorschau und Spiel.", "Kräftige Pflanzen nach biologischer Logik (Keimblätter, Monokot-Speere, Knollen-Austrieb, Jungpflanzen, Stauden), flache 2D-Vogelscheuche (0,9 m), scharfe Tiere und Randbüschel entlang Beeten und Wegen als Mähsignal.", "Abend- und Nachtlicht mit Mond, Sternen, Glühwürmchen, leuchtendem Schuppenfenster und regionalen Hügelsilhouetten sowie ruhiger Papier-Oberfläche und Stempel-Kompasswürfel.", "Aufgeräumte Bedienung: Der Folgen-Knopf steuert nur noch die Kamera, das doppelte „Zuschauen“ ist weg (jetzt nur noch oben rechts in der Stufenwahl)."]}, {"version": "0.18", "datum": "2026-12-20", "neu": ["Ein neuer Look: Der ganze Garten sieht jetzt aus wie aus Papier geschnitten, mit flachen Farben und weichem Licht.", "Die Gärtnerin ist eine Papierpuppe mit neuen Bewegungen: Sie geht, kniet, gräbt, gießt und macht Pause.", "Katzen, Hund und Vögel sind neu gezeichnet, ebenso Gemüse, Blumen, Bäume, Hecken und die Wiese.", "Auf dem Handy läuft der Garten flüssiger.", "Neu unter „Mehr“: „Darstellung“ mit Stil (Papier oder die alte Zeichnung), Farbpaletten und der Stärke des Papierschnitts. Das Aussehen der Figur änderst du jetzt auch, indem du sie antippst."]}, {"version": "0.17", "datum": "2026-12-19", "neu": ["Drei Stufen zum Spielen: Zuschauen, Gärtnern und Planen. Ein neues Tutorial führt Schritt für Schritt durch den Garten und schaltet jeden Handgriff erst frei, wenn er dran ist.", "Wasserhahn am Schuppen und Sprenkler, dazu eine Pause (Vesper) für die Figur mit Sitzplatz, Spuren und Tieren.", "Lichterkette und Leiter sitzen richtig, der Schuppen lässt sich drehen. Im Süden leben jetzt Wolle, Willy, Bo, Nala und Luna.", "Regionen mit eigener Pflanzenwahl, Klima, Tieren und Haustieren: Süddeutschland, Ligurien und Japan.", "Aufgeräumte Bedienung: ein Weg zum Schließen und Öffnen, eine Zeitleiste, einheitliche Wörter und größere Tippflächen auf dem Handy."]}, {"version": "0.16", "datum": "2026-12-14", "neu": ["Neue Kulturen: Mangold, Erbse, Rote Bete, Paprika und Kräuter. Die Minze wuchert, die Erbse bringt Stickstoff in den Boden.", "Blattläuse am Obstbaum, von Ameisen gehütet. Ein Leimring am Stamm hält die Ameisen unten, dann räumen Meisen und Marienkäfer auf.", "Der Hund markiert Pflanzen am Beetrand. Ohne Regen oder Abspülen bekommen sie braune Spitzen. Seine Schwanzform ist wählbar.", "Hecke und Schuppen werfen Schatten, in der Sonnenansicht als Fläche auf dem Rasen. Der Schuppen lässt sich umsetzen.", "An der Werkbank entstehen Vogelscheuche und Nistkasten. Die Pumpe mit Schlauch ist ein eigener Ausbau, die Figur gießt dann mit dem Schlauch.", "Licht am Abend lockt Nachtfalter an, die dann beim Bestäuben fehlen. Warmweiß mit Zeitschaltuhr schont sie.", "Der Igel überwintert auch unter einer gewachsenen Wildhecke.", "Strom vom Schuppendach rechnet jetzt für jeden Standort mit den PVGIS-Werten, so geneigt wie das Pultdach.", "Der Knopf „Zuschauen“ ist auch während der ersten Schritte da. Wer ihn antippt, beendet die Anleitung und schaut zu."]}, {"version": "0.15", "datum": "2026-12-14", "neu": ["Dieser Info-Knopf: Version, Neuerungen und was als Nächstes kommt.", "Auf dem Handy lässt sich die untere Leiste wegklappen. Dann sieht man nur den Garten und kann zuschauen.", "Strom vom Schuppendach rechnet mit den Werten des EU-Rechners PVGIS für Ulm: im Sommer etwas weniger, im Winter etwas mehr.", "Elstern, Grünfinken, Blaumeisen und Buntspechte kommen öfter in den Garten, Spatzen und Schwalben etwas seltener, so wie bei der Stunde der Gartenvögel.", "Der Kürbis braucht weniger Stickstoff, passend zur Düngeverordnung."]}, {"version": "0.14", "datum": "2026-12-14", "neu": ["Gartenteich als Natur- oder Fischteich, mit Fröschen, Molchen und Libellen.", "Hecke und Wasserschale für die Vögel.", "Den Schuppen selbst gestalten und mit Zeit und Wetter bauen, dazu Werkbank, Werkzeugwand und große Regentonne.", "Strom vom Schuppendach mit Akku, Tropfschlauch, Springbrunnen, Lichterkette und einem Abend im Garten."]}, {"version": "0.13", "datum": "2026-12-14", "neu": ["Die Figur arbeitet sichtbar mit Spaten, Rechen, Gießkanne und Leiter.", "Neue Baumkronen, im Frühling mit Blüten."]}, {"version": "0.12", "datum": "2026-12-13", "neu": ["Ganze Reihe säen, Samentüten unten im Bild, Bäume mit Platzwahl pflanzen.", "Kompost, Regentonne und Schuppen lassen sich antippen.", "Gurke, Zucchini, Radieschen, Spinat, Petersilie und Dill.", "Vier Nachbarskatzen mit Charakter, Hund Fiete, Vogelscheuche und Netze gegen Amseln und Stare."]}], "geplant": ["Eine Weltkarte mit allen Gärten, Kleidung, Zielen und einem Naturbuch.", "Neue Regionen, eine nach der anderen: Ligurien, Japan (Tōhoku) und Island mit einem Gewächshaus.", "Später: Hühner, Laufenten und vielleicht Ziege oder Schaf; Frühbeet und Gewächshaus; Samen, Jungpflanzen oder veredelte Pflanzen kaufen."]};
+const INFO = {"version": "0.24", "datum": "2026-12-21", "neu": ["Weltkarte komplett neu als echte Mercator-Projektion mit feinen Küstenlinien (Natural Earth 1:50m) und dezenten Landesgrenzen. Die Karte nutzt exakt 5 Farben aus der Palette der gewählten Region und färbt sich beim Anklicken anderer Regionen sofort um.", "Alle Sprechblasen in Ligurien sind jetzt durchgängig auf Italienisch — fehlende Arbeitssprüche sowie direkte Meldungen (Schnecken, Vogelfutter, Vogelscheuche, Deko, Vasca, Wasserschale, Abspülen, Buddelecke) wurden über das Regionspaket ergänzt.", "Eigene Standardkleidung für Ligurien: cremefarbenes Leinenhemd, hochgekrempelte Hose, Ledersandalen, Strohhut und Halstuch. Wer sein Outfit anpasst, behält die eigene Wahl dauerhaft gespeichert.", "Legendenpunkt „Aktiv“ auf der Weltkarte wieder rund statt gestreckt."], "frueher": [{"version": "0.23", "datum": "2026-12-21", "neu": ["Ligurien (Orto sulla fascia) komplett überarbeitet: eigene schmale Küstenterrasse (10,2 × 5,2 m), warmer Kalkputz-Schuppen mit echtem Terrakotta-Dach, harmonische Kalkstein-Trockenmauer ohne harte Kontraste, abgesenkte vordere Terrassenkante, olivgrünes Baumlaub, dezenter Kompost und eine kleine Kies-Piazza mit Steinbank, Mosaiktisch und Eisenstuhl.", "Vier eigene mediterrane Startbeete in Ligurien: Basilico & Pomodori, Zucchini & Cipolle, Erbe & Orto Invernale sowie Fave & Fragole.", "Weltkarte als geschichteter Papierschnitt-Atlas neu gestaltet: organische Küstenlinien, feines Gradnetz, kleiner Kompass, Legende und saubere Hilfslinien für Süddeutschland und Ligurien."]}, {"version": "0.22", "datum": "2026-12-21", "neu": ["Neue spielbare Region: Ligurien (Liguria) ist auf der Weltkarte freigeschaltet! Dein Orto liegt auf einer Steinterrasse (fascia) mit Trockenmauer, ockerfarbenem Steinschuppen, Terrakotta-Dach und Meerhorizont.", "Echte Mittelmeer-Mechanik: Zisterne (1.200 l) mit 80 % Dachabfluss und ohne unbegrenztes Leitungswasser — im trockenen Sommer wird Mulchen und sparsames Gießen wichtig. Klima jetzt auch für Imperia (neben Genua, Sanremo und La Spezia).", "Voll lokalisiert: italienische Sprechblasen, Mokka-Pause mit Focaccia, Hund Lucky, Nachbarskatzen (Pesto, Oliva, Moka, Romeo), 9 ligurische Rezepte (u. a. Pesto alla genovese, Torta pasqualina, Farinata) und regionale Deko (Eisenstuhl, Steinbank, Mosaiktisch, Mauerdusche)."]}, {"version": "0.21", "datum": "2026-12-21", "neu": ["Weltkarte & „Meine Gärten“: Alle geplanten Regionen stehen jetzt in ihrer Landessprache auf der Papier-Weltkarte. Süddeutschland ist spielbar, Ligurien und 東北 (Tōhoku) sind als „In Arbeit“ vorgemerkt.", "Neues Naturbuch mit vier Reitern: Vögel, Samentüten & Reiser, Rezepte und Ziele (gegliedert nach Können, Garten und Region).", "Deko-Katalog im Garten: Weißer Plastikstuhl, Holzbank, Metalltisch und Außendusche lassen sich frei im Rasen aufstellen, drehen, umsetzen und abbauen — mit regionalen Varianten und gemeinsamer Freischaltung im Profil."]}, {"version": "0.20", "datum": "2026-12-21", "neu": ["Überarbeitete Gärtnerin im weichen Papierschnitt-Stil: rundere Gesichts- und Haarformen, klarer Hals und Kragen, lebendige 3/4-Ansichten im Garten sowie sauber sitzende Mäntel, Latzhosen-Träger auf dem Rücken und Werkzeuge.", "Hund und Katzen passen jetzt im selben Papierschnitt-Stil direkt zur Gärtnerin – mit weichen Bewegungen beim Gehen, Sitzen, Schlafen, Graben und Bauch-Streicheln sowie wählbaren Ohren, Ruten und Fellmustern.", "Auch in Hock- und Grabposen bleiben Figuren und Werkzeuge sauber zusammengesetzt; neue Katalog-Optionen lassen sich künftig nach demselben Stil ergänzen."]}, {"version": "0.19.5", "datum": "2026-12-21", "neu": ["Farbpalette „Standard“ bleibt nach dem Neuladen dauerhaft gespeichert statt auf „Siebdruck“ zurückzuspringen.", "Hinweise (Toasts) sitzen jetzt sauber über der Pinsel-/Platzierleiste, damit weder „Rückgängig“ noch „Ganze Reihe“ verdeckt werden; Meldungen nach dem Rundgang bleiben länger lesbar.", "Vesper-Pause der Gärtnerin hat wieder vier animierte Bilder; alle Knöpfe im Figuren-Editor sind auf schmalen Handys mindestens 44 × 44 px groß."]}, {"version": "0.19.4", "datum": "2026-12-21", "neu": ["Reifer Salat und Radieschen zeigen jetzt spätes Schossen und Samenstände, späte Buschbohnen herbstliches Vergilben.", "Ziele, Rezepte, Blütenmeldungen und Pflanzen-Metadaten sind jetzt offen pro Region erweiterbar – bereit für Weltkarte, Ligurien und Japan.", "Bessere Bedienbarkeit: ruhigere Screenreader-Ausgabe, „Esc“ schließt das Klangmenü mit Fokus-Rückkehr und ein Hinweis erscheint, falls der Browserspeicher voll ist."]}, {"version": "0.19.3", "datum": "2026-12-21", "neu": ["Abend- und Nachtlicht jetzt mit einem Tipp erreichbar: Mond-Knopf rechts oben neben „Folgen“ und „Klang“ (wechselt beim Planen automatisch zurück zum Tag).", "Bienen, Hummeln, Marienkäfer, Schnecken, Würmer und Falter sind im Beet-Zoom etwas größer und damit klarer im Detail zu erkennen."]}, {"version": "0.19.2", "datum": "2026-12-21", "neu": ["Menü „Darstellung“ aufgeräumt: übersichtliches Farbkarten-Raster mit Farbpunkten statt langer Knopfreihe.", "Beet-Beschriftungen weichen dem Kompasswürfel und den Knöpfen sauber aus (Desktop und Handy).", "Kleineres und schnelleres Spiel (rund 390 KB Altcode der früheren Puppe entfernt) sowie bessere Lesbarkeit auf schmalen Handys."]}, {"version": "0.19.1", "datum": "2026-12-21", "neu": ["Aufgabenkarten in „Gärtnern“ sind jetzt zweizeilig und deutlich besser lesbar – auch bei langen Baumpflege-Texten.", "Wetterangaben zeigen bei Frost/Schneewetter „Schnee“ statt „Regen“ und nutzen echte Minuszeichen (−).", "Rückblick-Dialog, Sprechblasen, Tier-Tipps, Samentüten und Auswahlleisten sprechen jetzt dieselbe klare Papier-Optik.", "Auf dem Handy sind alle sichtbaren Knöpfe mindestens 44 × 44 px groß (inkl. „?“-Hilfeknopf an den Aufgabenkarten)."]}, {"version": "0.19", "datum": "2026-12-20", "neu": ["Hybrid-Welt im Siebdruck-Stil: matte 3D-Bäume und -Hecken, tiefdunkle Kohlebeete, eine kühle Überdruck-Schattenfarbe und eine geschichtete Diorama-Platte ohne weiße Schnittkanten.", "Neue native 2D-Gärtnerin mit echtem Seitenprofil, Frisuren, Bärten, Brillen, Hüten (auch regional), Kleidung, Mustern, Schuhen und Werkzeuggürtel – sofort sichtbar in Vorschau und Spiel.", "Kräftige Pflanzen nach biologischer Logik (Keimblätter, Monokot-Speere, Knollen-Austrieb, Jungpflanzen, Stauden), flache 2D-Vogelscheuche (0,9 m), scharfe Tiere und Randbüschel entlang Beeten und Wegen als Mähsignal.", "Abend- und Nachtlicht mit Mond, Sternen, Glühwürmchen, leuchtendem Schuppenfenster und regionalen Hügelsilhouetten sowie ruhiger Papier-Oberfläche und Stempel-Kompasswürfel.", "Aufgeräumte Bedienung: Der Folgen-Knopf steuert nur noch die Kamera, das doppelte „Zuschauen“ ist weg (jetzt nur noch oben rechts in der Stufenwahl)."]}, {"version": "0.18", "datum": "2026-12-20", "neu": ["Ein neuer Look: Der ganze Garten sieht jetzt aus wie aus Papier geschnitten, mit flachen Farben und weichem Licht.", "Die Gärtnerin ist eine Papierpuppe mit neuen Bewegungen: Sie geht, kniet, gräbt, gießt und macht Pause.", "Katzen, Hund und Vögel sind neu gezeichnet, ebenso Gemüse, Blumen, Bäume, Hecken und die Wiese.", "Auf dem Handy läuft der Garten flüssiger.", "Neu unter „Mehr“: „Darstellung“ mit Stil (Papier oder die alte Zeichnung), Farbpaletten und der Stärke des Papierschnitts. Das Aussehen der Figur änderst du jetzt auch, indem du sie antippst."]}, {"version": "0.17", "datum": "2026-12-19", "neu": ["Drei Stufen zum Spielen: Zuschauen, Gärtnern und Planen. Ein neues Tutorial führt Schritt für Schritt durch den Garten und schaltet jeden Handgriff erst frei, wenn er dran ist.", "Wasserhahn am Schuppen und Sprenkler, dazu eine Pause (Vesper) für die Figur mit Sitzplatz, Spuren und Tieren.", "Lichterkette und Leiter sitzen richtig, der Schuppen lässt sich drehen. Im Süden leben jetzt Wolle, Willy, Bo, Nala und Luna.", "Regionen mit eigener Pflanzenwahl, Klima, Tieren und Haustieren: Süddeutschland, Ligurien und Japan.", "Aufgeräumte Bedienung: ein Weg zum Schließen und Öffnen, eine Zeitleiste, einheitliche Wörter und größere Tippflächen auf dem Handy."]}, {"version": "0.16", "datum": "2026-12-14", "neu": ["Neue Kulturen: Mangold, Erbse, Rote Bete, Paprika und Kräuter. Die Minze wuchert, die Erbse bringt Stickstoff in den Boden.", "Blattläuse am Obstbaum, von Ameisen gehütet. Ein Leimring am Stamm hält die Ameisen unten, dann räumen Meisen und Marienkäfer auf.", "Der Hund markiert Pflanzen am Beetrand. Ohne Regen oder Abspülen bekommen sie braune Spitzen. Seine Schwanzform ist wählbar.", "Hecke und Schuppen werfen Schatten, in der Sonnenansicht als Fläche auf dem Rasen. Der Schuppen lässt sich umsetzen.", "An der Werkbank entstehen Vogelscheuche und Nistkasten. Die Pumpe mit Schlauch ist ein eigener Ausbau, die Figur gießt dann mit dem Schlauch.", "Licht am Abend lockt Nachtfalter an, die dann beim Bestäuben fehlen. Warmweiß mit Zeitschaltuhr schont sie.", "Der Igel überwintert auch unter einer gewachsenen Wildhecke.", "Strom vom Schuppendach rechnet jetzt für jeden Standort mit den PVGIS-Werten, so geneigt wie das Pultdach.", "Der Knopf „Zuschauen“ ist auch während der ersten Schritte da. Wer ihn antippt, beendet die Anleitung und schaut zu."]}, {"version": "0.15", "datum": "2026-12-14", "neu": ["Dieser Info-Knopf: Version, Neuerungen und was als Nächstes kommt.", "Auf dem Handy lässt sich die untere Leiste wegklappen. Dann sieht man nur den Garten und kann zuschauen.", "Strom vom Schuppendach rechnet mit den Werten des EU-Rechners PVGIS für Ulm: im Sommer etwas weniger, im Winter etwas mehr.", "Elstern, Grünfinken, Blaumeisen und Buntspechte kommen öfter in den Garten, Spatzen und Schwalben etwas seltener, so wie bei der Stunde der Gartenvögel.", "Der Kürbis braucht weniger Stickstoff, passend zur Düngeverordnung."]}, {"version": "0.14", "datum": "2026-12-14", "neu": ["Gartenteich als Natur- oder Fischteich, mit Fröschen, Molchen und Libellen.", "Hecke und Wasserschale für die Vögel.", "Den Schuppen selbst gestalten und mit Zeit und Wetter bauen, dazu Werkbank, Werkzeugwand und große Regentonne.", "Strom vom Schuppendach mit Akku, Tropfschlauch, Springbrunnen, Lichterkette und einem Abend im Garten."]}, {"version": "0.13", "datum": "2026-12-14", "neu": ["Die Figur arbeitet sichtbar mit Spaten, Rechen, Gießkanne und Leiter.", "Neue Baumkronen, im Frühling mit Blüten."]}, {"version": "0.12", "datum": "2026-12-13", "neu": ["Ganze Reihe säen, Samentüten unten im Bild, Bäume mit Platzwahl pflanzen.", "Kompost, Regentonne und Schuppen lassen sich antippen.", "Gurke, Zucchini, Radieschen, Spinat, Petersilie und Dill.", "Vier Nachbarskatzen mit Charakter, Hund Fiete, Vogelscheuche und Netze gegen Amseln und Stare."]}], "geplant": ["Neue Regionen, eine nach der anderen: Japan (Tōhoku), Island mit Erdwärme-Gewächshaus, New York, Levante, Kenia, Kerala und Costa Rica.", "Später: Hühner, Laufenten und vielleicht Ziege oder Schaf; Frühbeet und Gewächshaus; Samen, Jungpflanzen oder veredelte Pflanzen kaufen."]};
 // ---------- Stil-Schicht (C2b): benannte Farben, Zahlen und Materialien je Stil ----------
 // Der heutige Look ist der Stil „klassisch“. Die Regionspakete tragen weiter ihre eigenen Boden- und Szenenfarben
 // (sie gewinnen); der Stil liefert die Rückfallwerte und alles, was fest im Code stand. Umschalten nur intern (REG.style).
@@ -3810,8 +3814,16 @@ REGDEF.lig = (S) => ({
     metalltisch: { n: 'Mosaiktisch', c: '#e0c094', c2: '#4b736c' },
     dusche: { n: 'Mauerdusche', c: '#d4a36e', c2: '#6d827a' }
   },
-  // Kleidung: Strohhut, Sonnenhut, Kappe, Regenkapuze (aus docs/regionen/ligurien.txt Abschnitt 10)
-  chr: { hats: ['stroh', 'sonne', 'kappe', 'kapuze'] },
+  // Kleidung: Strohhut, Sonnenhut, Kappe, Regenkapuze + eigenes Standard-Outfit (docs/regionen/ligurien.txt Abschnitt 10)
+  chr: {
+    hats: ['stroh', 'sonne', 'kappe', 'kapuze'],
+    def: {
+      top: 5, topArt: 'hemd', pattern: 'uni',
+      pants: 'hose', pantsC: 0,
+      boots: 2, bootArt: 'sandale',
+      hat: 'stroh', extra: 'halstuch'
+    }
+  },
   // Endliche Wasserknappheit: Zisterne (1200 l), 80 % Dachabfluss (Mönch-/Nonnenziegel), kein endloser Leitungswasser-Rückfall
   waterCap: 1200,
   roofCatch: 0.8,
@@ -3862,23 +3874,70 @@ REGDEF.lig = (S) => ({
   },
   // Möwen vom Meer, im Sommer Zikaden, Kirchenglocken
   amb: [{ k: 'moewe', von: 1, bis: 366, p: 1 }, { k: 'zikade', von: 150, bis: 260, p: 2 }, { k: 'glocke', von: 1, bis: 366, p: 0.3 }],
-  // Geprüfte italienische Sprechblasen (E7 / E9 — ohne Übersetzung, natürlicher Alltagston)
+  // Vollständige, geprüfte italienische Sprechblasen (E7 / E9 — alle 75 SAYS-Schlüssel, null Deutsch-Rückfälle!)
   say: {
-    cover: ['Una bella coperta per la terra.', 'Così la terra resta protetta.', 'Riposa bene, orto mio.'],
+    // Arbeit im Beet
+    cover: ['Una bella coperta di foglie per la terra.', 'Così la terra resta protetta.', 'Riposa bene, orto mio.'],
+    empty: ['Svuotiamo la cisterna prima del gelo.', 'Vuota non si spacca con la tramontana.', 'Arrivederci alla primavera, acqua.'],
+    mend: ['Crepa riparata, tiene di nuovo!', 'Una toppa e torna come nuova.', 'Così non si perde una goccia.'],
+    poop: ['Oh no, gatta! Non nell\'orto!', 'Guanti e via, ma non nel compost.', 'La lettiera è da un\'altra parte, eh!'],
+    net: ['Rete sopra, le fragole sono per noi.', 'Tesa bene, così nessun uccello si ferisce.', 'Oggi niente merende per i merli.'],
+    twigs: ['Qualche rametto e la gatta non scava più.', 'Qui dormono solo i semi, micio.', 'Rametti in fila, terra al sicuro.'],
+    nest: ['Una casetta per le cinciallegre!', 'Benvenute, piccole cacciatrici di bruchi.', 'Con vista sugli ulivi, naturalmente.'],
     water: ['Poca acqua, ma dritta alle radici.', 'Piano piano, che l\'acqua è preziosa.', 'Ecco da bere per le piante.', 'La cisterna scende, usiamola bene.'],
-    comp: ['Compost fresco, oro nero per le fasce.', 'Nutrimento naturale per la terra.'],
-    leaf: ['Via le foglie secche.', 'Così la pianta respira meglio.'],
-    slug: ['Via le lumache dall\'insalata!', 'Fuori dall\'orto, piccole!'],
-    tie: ['Legato bene contro il libeccio.', 'Così non si spezza col vento.'],
-    fleece: ['Un po\' di tessuto se arriva la tramontana.', 'Stanotte fa fresco, meglio coprire.'],
-    turn: ['Giriamo il compost, aria nuova!', 'Fatica fatta, la terra ringrazia.'],
-    roof: ['Un piccolo riparo per i pomodori.', 'Pronti anche per l\'acquazzone.'],
-    cut: ['Togliamo le femminelle ai pomodori.', 'Tutto il sole ai frutti.'],
+    spray: ['Via gli afidi, solo con acqua!', 'Una bella doccia fresca.', 'Le coccinelle faranno il resto.'],
+    comp: ['Compost fresco, oro nero per le fasce.', 'Nutrimento naturale per la terra.', 'Un po\' di forza per l\'orto.'],
+    leaf: ['Via le foglie secche.', 'Così la pianta respira meglio.', 'Niente foglie malate nel compost.'],
+    slug: ['Via le lumache dall\'insalata!', 'Fuori dall\'orto, piccole!', 'Non la mia lattuga, stasera.'],
+    tie: ['Legato bene contro il libeccio.', 'Così non si spezza col vento.', 'Un nodo saldo e via.'],
+    fleece: ['Un po\' di tessuto se arriva la tramontana.', 'Stanotte fa fresco, meglio coprire.', 'Al riparo fino a domani mattina.'],
+    turn: ['Giriamo il compost, aria nuova!', 'Fatica fatta, la terra ringrazia.', 'Sotto sopra, così matura prima.'],
+    roof: ['Un piccolo riparo per i pomodori.', 'Pronti anche per l\'acquazzone.', 'Foglie asciutte, pomodori sani.'],
+    cut: ['Togliamo le femminelle ai pomodori.', 'Tutto il sole ai frutti.', 'Che profumo di foglie di pomodoro!'],
     plant: ['Benvenuta nell\'orto!', 'Cresci bene, piccola pianta.', 'Dentro la terra rossa.'],
-    clear: ['Spazio libero per la prossima semina.', 'Grazie per il raccolto!'],
+    clear: ['Spazio libero per la prossima semina.', 'Grazie per il raccolto!', 'Un\'aiuola pulita è una promessa.'],
+    pile: ['Un rifugio per i ricci sotto il muretto.', 'Foglie e rami, la casa perfetta per la notte.'],
     done: ['Fatto!', 'Ecco qua, perfetto.', 'Tutto a posto.', 'Un passo alla volta.'],
+    pre: ['Sul davanzale è tutto pronto.', 'Al calduccio vicino alla finestra germinano prima.', 'Piccoli vasetti, grandi progetti.'],
+    // Arbeit am Baum
+    Tcut: ['Un po\' di luce nella chioma.', 'Forbici pulite e mano leggera.', 'Tagliamo i rami che vanno verso l\'interno.'],
+    Tthin: ['Meno frutti, ma più buoni.', 'Lasciamo respirare il ramo.', 'I più piccoli vanno tolti, a malincuore.'],
+    TwaterT: ['Un bel sorso alle radici profonde.', 'Piano, così l\'acqua entra bene nel terreno.', 'Anche gli alberi hanno sete d\'estate.'],
+    Tdisc: ['Via l\'erba sotto l\'albero, così beve da solo.', 'Cerchio pulito attorno al tronco.'],
+    TnetT: ['Rete tesa bene, ma qualcuno lo lasciamo agli uccelli.', 'Pronti per la raccolta!'],
+    TmulchT: ['Una coperta di pacciame per tenere l\'umidità.', 'Un palmo di spazio attorno al tronco.'],
+    TfleeceT: ['Copriamo i fiori se fa freddo stanotte.', 'Delicati, non spezziamo nulla.'],
+    Tband: ['Una fascia di cartone attorno al tronco.', 'Senza veleni, solo un trappolino furbo.'],
+    Tleim: ['Così le formiche non proteggono più gli afidi.', 'Anello pronto attorno al tronco.'],
+    Tfall: ['Raccogliamo i frutti caduti.', 'Sotto l\'albero deve restare pulito.'],
+    Trake: ['Rastrelliamo le foglie malate.', 'Un angolo però lo lasciamo al riccio.'],
+    Tmumien: ['Via i frutti secchi, niente funghi in primavera.', 'Pulizia fatta sulla scala!'],
+    Tmonilia: ['Tagliamo fino al legno sano.', 'Scusa albero, è per il tuo bene.'],
+    Tgraft: ['Innesto legato con pazienza.', 'Speriamo che attacchi bene!', 'Due varietà su un solo albero.'],
+    Treiser: ['Marze pronte per la primavera.', 'Etichettiamo bene per non confonderle.'],
+    // Werkzeuge holen
+    tool_leiter: ['Prendo la scala dal capanno.', 'Senza scala non ci arrivo.'],
+    tool_spaten: ['Vado a prendere la vanga.', 'Ci vuole la vanga per questo.'],
+    tool_gabel: ['Prendo la forca da giardino.', 'La forca rispetta i lombrichi.'],
+    tool_rechen: ['Prendo il rastrello.', 'Un attimo, prendo il rastrello.'],
+    tool_vlies: ['Prendo il tessuto non tessuto.', 'Copriamole bene per la notte.'],
+    tool_kasten: ['Prendo la cassetta dal capanno.', 'Fatta a mano, pronta per gli uccelli.'],
+    tool_schlauch: ['Srotolo il tubo.', 'Piano, non laviamo via la terra.'],
+    tool_kanne: ['Riempio l\'annaffiatoio alla cisterna.', 'Glug, glug… acqua preziosa!'],
+    tool_schirm: ['Meglio prendere l\'ombrello!', 'Acquazzone ligure, arrivo!'],
+    tool_maeher: ['Prendo il tosaerba.', 'Una passata e l\'erba profuma d\'estate.'],
+    // Ernten & Tiere
     pick: ['Che raccolto: {x}!', '{x} per la cucina!', 'Fresco dalle fasce: {x}!'],
     pet: ['Ciao bella, vieni qui.', 'Che fusa! Non scavare nei pomodori, eh?', 'Brava gatta del muretto.'],
+    feed: ['Semi freschi per gli uccellini.', 'Buon appetito tra gli ulivi!'],
+    scare: ['Ecco, fai la faccia buffa!', 'Tieni d\'occhio le fragole, mi raccomando.'],
+    deko: ['Che bello così!', 'Subito più accogliente sulla fascia.', 'Perfetto per la prossima moka.'],
+    pond: ['Una bella vasca! Vediamo chi arriva.', 'Un po\' di fresco sul terrazzo.'],
+    rinse: ['Subito un po\' d\'acqua.', 'Così l\'erba non si brucia.'],
+    dig_corner: ['Qui puoi scavare quanto vuoi!', 'Un angolino tutto tuo, Lucky.'],
+    bath: ['Acqua fresca per gli uccellini.', 'Un po\' di fresco sul terrazzo.'],
+    bath_move: ['Qui vedono arrivare il gatto.', 'Ottimo posto per la ciotola d\'acqua.'],
+    // Gedanken zwischendurch
     th_gen: ['Che vista sul mare oggi.', 'Profumo di basilico e rosmarino.', 'Qui il tempo scorre piano.', 'Le fasce sono la nostra casa.'],
     th_rain: ['Finalmente piove! La cisterna si riempie.', 'Che profumo di terra bagnata.', 'Pioggia d\'oro per l\'orto.'],
     th_hot: ['Che caldo! Meglio stare all\'ombra.', 'Senti le cicale? Estate piena.', 'Stasera si annaffia con calma.', 'Il sole brucia, il pacciame aiuta.'],
@@ -3892,7 +3951,10 @@ REGDEF.lig = (S) => ({
     th_bird: ['Senti il merlo tra gli ulivi.', 'I gabbiani volano alti oggi.'],
     th_mor: ['Buongiorno, orto!', 'Che aria fresca dal mare stamattina.'],
     th_eve: ['Che bella luce della sera sul mare.', 'Si rinfresca finalmente.'],
+    th_tall: ['L\'erba è cresciuta bene sulla fascia.', 'Presto toccherà tagliarla un po\'.'],
     th_wet: ['Acquazzone ligure! Meglio mettersi al riparo.', 'La cisterna ringrazia.'],
+    th_phone: ['Un\'occhiata veloce alle allerte meteo.', 'Una foto dei pomodori per il diario.', 'Basta schermo, torno tra le piante.'],
+    th_mowed: ['Che profumo d\'erba appena tagliata!', 'Tutto in ordine sul terrazzo.'],
     th_watch: ['Ci penso io all\'orto.', 'Rilassati e guarda il mare.', 'Tutto sotto controllo sulle fasce!'],
     rast_ende: ['Sta arrivando un temporale, rientriamo!']
   }
@@ -5970,6 +6032,7 @@ const sanChr = (o) => {
   ['pants', 'pattern', 'extra', 'beard', 'glasses', 'topArt', 'bootArt'].forEach((k) => { r[k] = CHR[k].includes(o[k]) ? o[k] : CHR0[k]; });
   r.hat = chrHatsNow().includes(o.hat) ? o.hat : CHR0.hat;
   r.wetter = o.wetter !== false; // Kleidung nach Wetter
+  if (o.own) r.own = true;
   return r;
 };
 const S0 = { lvl: 'garden', bed: 0, close: false, day: TODAY, year: Y0, speed: 0.05, az: 45, el: 30, ppm: 0, tx: 0, ty: 0.3, tz: -0.1, sel: 2, roots: false, sun: false, soil: false, water: false, health: false, edit: false, gedit: false, seen: TODAY, seenY: Y0, hour: 17, snap: true, strip: true, hedgehog: false, realCal: false, vpick: {}, done: {}, reiser: {}, tour: 0, yrs: {}, goals: {}, seeds: {}, brush: null, mode: 'plan', chr: null, pick: [],  wish: null, wAsk: null, chrAuto: 0, gloss: {}, rcp: {}, rec: {}, t0: null, sound: false, music: false, vol: null, follow: false, watch: false, meadow: null, vb: {}, feed: null, tut: null };
@@ -7898,7 +7961,16 @@ const drawChr = (g, ch, pose, f, back, blink, ex) => {
 };
 // Texturen je Pose und Bild, neu bei geändertem Aussehen
 let chrTex = {}, chrKey = '';
-const chrNow = () => (st.chr ? Object.assign({}, CHR0, st.chr) : CHR0);
+const chrBase = () => Object.assign({}, CHR0, (typeof REG !== 'undefined' && REG && REG.chr && REG.chr.def) || {});
+const chrNow = () => {
+  const base = chrBase();
+  if (!st.chr) return base;
+  // Regionale Standardkleidung greift automatisch, solange das Outfit nicht manuell geändert wurde
+  if (typeof REG !== 'undefined' && REG && REG.chr && REG.chr.def && !st.chr.own && (st.chrAuto || (st.chr.topArt === CHR0.topArt && st.chr.pants === CHR0.pants && st.chr.bootArt === CHR0.bootArt && st.chr.extra === CHR0.extra))) {
+    return Object.assign({}, st.chr, REG.chr.def);
+  }
+  return Object.assign({}, base, st.chr);
+};
 // ---------- Kleidung nach Wetter ----------
 // Das Wetter des Tages zieht der gewählten Figur etwas über; gespeichert bleibt ihre Wahl. Abschaltbar im Charaktermenü.
 // Schnee bei Höchstwerten unter 2 °C, Regen ab 1 mm, kalt unter 6 °C, heiß ab 25 °C; Gummistiefel auch auf nassem Boden.
@@ -8250,6 +8322,14 @@ const SAYS = {
   // Pause (91b-rast.js): Sätze kommen aus dem Paketfeld pause (sayList); hier nur Rückfall, falls ein Paket keine hat
   rast: ['Zeit für eine Pause.', 'Kurz hinsetzen und durchatmen.', 'Eine Pause hat noch keinem Garten geschadet.'],
   rast_ende: ['Gewitter! Ab ins Trockene.', 'Das sieht nach Gewitter aus, ich geh rein.'],
+  feed: ['Frisches Futter für die Vögel.', 'Hier gibt es im Winter Futter.', 'Guten Appetit, ihr Piepmätze!'],
+  scare: ['So, jetzt guck mal grimmig.', 'Pass mir gut auf die Beeren auf!'],
+  deko: ['So gefällt es mir.', 'Gleich viel gemütlicher hier.', 'Perfekt für die nächste Pause.'],
+  pond: ['Ein Teich! Mal sehen, wer einzieht.', 'Platsch! Das wird den Fröschen gefallen.'],
+  rinse: ['Schnell Wasser drauf.', 'Gut verdünnen, dann bleibt alles grün.'],
+  dig_corner: ['Hier darfst du buddeln.', 'Eine eigene Ecke für dich!'],
+  bath: ['Frisches Wasser für die Vögel.', 'Frisches Wasser.'],
+  bath_move: ['Hier sehen sie die Katze kommen.', 'Guter Platz für die Wasserschale.'],
   th_watch: ['Gut, dann mach ich mal.', 'Ich kümmere mich um alles.', 'Schau ruhig zu.', 'Heute hab ich im Garten das Sagen.', 'Na dann, ans Werk!'],
 };
 const sayLast = {};
@@ -9116,7 +9196,7 @@ const tapList = () => {
   return o;
 };
 // Schnecken antippen: derselbe Eingriff wie „Schnecken sammeln“ im Beet
-const collectSlug = (c) => { const b = c.b; if (!hasAct('slug', b.id, Math.floor(st.day))) CMD.act('slug', b.id); if (isCozy()) { figDo(c, 'kneel', 'Ab mit euch, Schnecken.', heartSm); return ''; } return 'Schnecken in Beet ' + b.id + ' abgesammelt. Das hilft ein paar Tage.'; };
+const collectSlug = (c) => { const b = c.b; if (!hasAct('slug', b.id, Math.floor(st.day))) CMD.act('slug', b.id); if (isCozy()) { figDo(c, 'kneel', sayV('slug'), heartSm); return ''; } return 'Schnecken in Beet ' + b.id + ' abgesammelt. Das hilft ein paar Tage.'; };
 // ---------- Tiere in Papierschnitt (C3-4): Kleintiere und Hund ----------
 // Nur in Stilen mit `tierAn` (papier). In klassisch bleibt alles beim Alten (KT.an = HUND.an = false, die Sprites aus 62-tiere.js und 66-getier.js unverändert).
 // Daten: 00k-tier-daten.js (erzeugt aus dem Mockup, tests/stil/tier-export.py): KLEIN_SPEC (Variante 26) und TIER_DACKEL (Variante 25), Farben als Rollen (Gruppe `tierpapier`).
@@ -11088,7 +11168,7 @@ const czRun = (t) => {
   if (t.act === 'cut') b.cells.forEach((c) => { const p = phaseOf(c, st.day); if (p && p.k === 'T' && c.look && c.look.mask && c.look.mask.some((x) => x > 0)) CMD.cut(c.k); });
   if (t.act === 'pile') CMD.pile();
   if (t.act === 'nest') CMD.nest();
-  if (t.act === 'feed' || t.act === 'feeder') { const was = st.done[t.key] != null; CMD.task(t.key, t.t, '', t.act); if (!was) figDo({ x: FEED.x + 0.3, z: FEED.z + 0.3 }, 'basket', t.act === 'feed' ? 'Frisches Futter für die Vögel.' : 'Hier gibt es im Winter Futter.', heart); return; }
+  if (t.act === 'feed' || t.act === 'feeder') { const was = st.done[t.key] != null; CMD.task(t.key, t.t, '', t.act); if (!was) figDo({ x: FEED.x + 0.3, z: FEED.z + 0.3 }, 'basket', sayV('feed'), heart); return; }
   const was = st.done[t.key] != null;
   CMD.task(t.key, t.t, bid, MODEL_ACTS.includes(t.act) ? t.act : undefined);
   if (!was) figDo(spot, POSE[t.act] || 'kneel', LINE[t.act] || (t.pre ? sayV('pre') : /säen|pflanzen|legen|stecken/.test(t.t) ? sayV('plant') : sayV('done')), FX[t.act] || heart, t.act || (/säen|pflanzen|legen|stecken/.test(t.t || '') ? 'plant' : undefined));
@@ -11185,8 +11265,8 @@ const cozyEnter = () => {
   if (st.lvl === 'bed') { const b = BEDS[st.bed]; Object.assign(to, { tx: b.x, ty: b.h + 0.05, tz: b.z, ppm: fitBed(b) }); } else Object.assign(to, { ppm: Math.min(curPPM(), fitGarden() * 1.1) });
   animTo(to, 600); layoutBars(); updCzTime();
   figPlace(cells[st.sel]); FIG.goal = st.lvl === 'garden' ? '' : 'c' + st.sel;
-  // neue Spielende bekommen eine zufällige Figur; anpassen kommt nach der ersten Arbeit
-  if (!st.chr) { st.chr = sanChr(chrRandom()); st.chrAuto = 1; save(); }
+  // neue Spielende bekommen eine zufällige Figur (mit regionaler Standardkleidung, falls vorhanden)
+  if (!st.chr) { st.chr = sanChr(chrRandom(null, true)); st.chrAuto = 1; save(); }
 };
 const cozyLeave = () => { layoutBars(); };
 $('#czL').onclick = () => cozyRot(-1); $('#czR').onclick = () => cozyRot(1);
@@ -11224,7 +11304,7 @@ const chrEdit = (first) => {
   const hist = [];
   // gesperrte Hüte lassen sich anprobieren; gespeichert bleibt der letzte freie Hut
   let keepHat = hatLocked(ch.hat) ? CHR0.hat : ch.hat;
-  const keep = () => { const o = Object.assign({}, ch); if (hatLocked(o.hat)) o.hat = keepHat; else keepHat = o.hat; st.chr = sanChr(o); save(); };
+  const keep = () => { const o = Object.assign({}, ch); if (hatLocked(o.hat)) o.hat = keepHat; else keepHat = o.hat; o.own = true; st.chr = sanChr(o); save(); };
   const seg = (id, items, cur, lab) => '<div class="cseg" id="' + id + '" role="group" aria-label="' + lab + '">' + items.map(([v, t]) => '<button data-v="' + v + '" aria-pressed="' + (v === cur) + '">' + t + '</button>').join('') + '</div>';
   const h = '<div class="kicker">' + (first ? 'Willkommen im Garten' : 'Deine Figur') + '</div><h2 id="dlgT">' + (first ? 'Wer gärtnert hier?' : 'Figur anpassen') + '</h2>'
     + '<div class="chrEd"><div class="chrStage"><canvas id="chrPrev" width="' + CW * 2 + '" height="' + CH * 2 + '" aria-label="Vorschau der Figur"></canvas>'
@@ -11569,9 +11649,11 @@ const czTreePlantCard = (d) => (GARD.trees.length >= 6 ? '' : treePlantTime(d)
 const MOEBS = STYLE.g('moebel'); // Farben im Stil-Paket (00e-stil-moebel.js)
 
 // ---------- Figur: zufällig zum Start, anpassen später ----------
-const chrRandom = (name) => {
+const chrRandom = (name, keepDef) => {
   const pick = (a) => a[Math.floor(Math.random() * a.length)], rnd = (k) => Math.floor(Math.random() * CHR[k].length);
-  return { name: name || CHR0.name, skin: rnd('skin'), hair: rnd('hair'), hairC: rnd('hairC'), top: rnd('top'), pattern: pick(['uni', 'uni', 'streifen', 'karo']), pants: pick(CHR.pants), pantsC: rnd('pantsC'), boots: rnd('boots'), hat: pick(CHR.hat.filter((x) => !hatLocked(x))), extra: pick(['keins', 'keins', 'sommersprossen', 'brille', 'halstuch']) };
+  const o = { name: name || CHR0.name, skin: rnd('skin'), hair: rnd('hair'), hairC: rnd('hairC'), top: rnd('top'), pattern: pick(['uni', 'uni', 'streifen', 'karo']), pants: pick(CHR.pants), pantsC: rnd('pantsC'), boots: rnd('boots'), hat: pick(CHR.hat.filter((x) => !hatLocked(x))), extra: pick(['keins', 'keins', 'sommersprossen', 'brille', 'halstuch']) };
+  if (keepDef && typeof REG !== 'undefined' && REG && REG.chr && REG.chr.def) Object.assign(o, REG.chr.def);
+  return o;
 };
 // nach der ersten Arbeit (oder am Ende der Anleitung) einmal fragen; eine Meldung mit Knopf wird nicht verdrängt
 const chrOffer = () => {
@@ -12071,7 +12153,7 @@ const scareCovers = (x, z) => BEDS.filter((b) => b.cells.some((c) => c.plan.some
   .concat(GARD.trees.filter((t) => BIRDTREE[t.art] && Math.hypot(t.x - x, t.z - z) <= SCARER).map((t) => OBST[t.art].baum));
 const scareSpotAt = (x, z) => { buildGrid(); const q = gIdx(x, z); if (q < 0 || !GRID.free[q] || !inLawn(x, z, 0.3)) return null; if (Math.hypot(x - GARD.shed.x, z - GARD.shed.z) < 1 || GARD.trees.some((t) => Math.hypot(x - t.x, z - t.z) < 0.6)) return null; return { x: Math.round(x * 20) / 20, z: Math.round(z * 20) / 20 }; };
 const scarePlaceStart = () => { if (st.lvl !== 'garden') goGarden(); treePlace = { scare: true, pick: null }; holdTime(); tpBuild(); tpBar(); };
-const scareGo = (p) => { delete GARD.made; CMD.scare(p.x, p.z); toast((st.year === GARD.scare.y && GARD.scare.d === today() ? 'Die Vogelscheuche steht. ' : '') + 'Im Kreis von 3 m halten sich ' + rolePls('beere', 2) + ' erst einmal fern. Nach ein paar Wochen gewöhnen sie sich daran: dann versetzen.'); if (isCozy()) figDo({ x: p.x, z: p.z + 0.4 }, 'kneel', 'So, jetzt guck mal grimmig.', heart); };
+const scareGo = (p) => { delete GARD.made; CMD.scare(p.x, p.z); toast((st.year === GARD.scare.y && GARD.scare.d === today() ? 'Die Vogelscheuche steht. ' : '') + 'Im Kreis von 3 m halten sich ' + rolePls('beere', 2) + ' erst einmal fern. Nach ein paar Wochen gewöhnen sie sich daran: dann versetzen.'); if (isCozy()) figDo({ x: p.x, z: p.z + 0.4 }, 'kneel', sayV('scare'), heart); };
 // Menü am Objekt (85b-objekte.js)
 OBJX.push({
   k: 'scare', mesh: () => scareMesh,
@@ -12126,9 +12208,9 @@ OBJX.push({
     objClose();
     if (a === 'dpet') petDog();
     if (a === 'dcall') callDog();
-    if (a === 'drinse') { CMD.act('rinse', 'lawn'); MEAD.ovDirty = true; toast('Nachgegossen: Verdünnt verbrennt der Urin das Gras nicht.'); if (isCozy()) figDo(null, 'water', 'Schnell Wasser drauf.', drop, 'water'); }
-    if (a === 'dwash') { const d = today(), mk = SIM.mark.find((e) => d - e.d <= 1 && d >= e.d); if (mk) { CMD.act('water', mk.b); toast('Abgespült: verdünnt verbrennt der Urin die Blätter nicht.'); if (isCozy()) { const c = cells[mk.k]; figDo({ x: c.x, z: c.z + c.b.d / 2 + 0.15 }, 'water', 'Schnell Wasser drüber.', drop, 'water'); } } }
-    if (a === 'dcorner') { CMD.dogCorner(); toast('Die Buddelecke ist angelegt: Sand in der Rasenecke. Dort darf ' + GARD.dog.n + ' graben, die Beete bleiben heil.'); if (isCozy()) figDo({ x: GARD.dogCorner.x, z: GARD.dogCorner.z + 0.3 }, 'kneel', 'Hier darfst du buddeln.', heart, 'clear'); }
+    if (a === 'drinse') { CMD.act('rinse', 'lawn'); MEAD.ovDirty = true; toast('Nachgegossen: Verdünnt verbrennt der Urin das Gras nicht.'); if (isCozy()) figDo(null, 'water', sayV('rinse'), drop, 'water'); }
+    if (a === 'dwash') { const d = today(), mk = SIM.mark.find((e) => d - e.d <= 1 && d >= e.d); if (mk) { CMD.act('water', mk.b); toast('Abgespült: verdünnt verbrennt der Urin die Blätter nicht.'); if (isCozy()) { const c = cells[mk.k]; figDo({ x: c.x, z: c.z + c.b.d / 2 + 0.15 }, 'water', sayV('rinse'), drop, 'water'); } } }
+    if (a === 'dcorner') { CMD.dogCorner(); toast('Die Buddelecke ist angelegt: Sand in der Rasenecke. Dort darf ' + GARD.dog.n + ' graben, die Beete bleiben heil.'); if (isCozy()) figDo({ x: GARD.dogCorner.x, z: GARD.dogCorner.z + 0.3 }, 'kneel', sayV('dig_corner'), heart, 'clear'); }
   }
 });
 // eigene Katzen (67-haustiere.js): je Katze ein Eintrag pcat0, pcat1
@@ -12240,7 +12322,7 @@ const pondPlaceStart = (size, kind) => {
     draw: (G, p) => { if (!p) return; const f = new THREE.Mesh(TPG.circ, pondPrevM), r = new THREE.Mesh(TPG.ring, tpRingM); [f, r].forEach((m, i) => { m.scale.set(w / 2, d / 2, 1); m.rotation.x = -Math.PI / 2; m.position.set(p.x, 0.03 + i * 0.003, p.z); m.renderOrder = 3; G.add(m); }); },
     text: (p) => (p ? 'Teich hier, ' + m1(w) + ' × ' + m1(d) + ' m' : (kind === 'fisch' ? 'Fischteich' : 'Naturteich') + ': Platz im Rasen antippen'),
     go: moving ? 'Hierher versetzen' : 'Hier anlegen', no: 'Dort ist kein Platz: Der Teich braucht Rasen rundherum, Abstand zu Beeten, Weg, Schuppen und Bäumen.',
-    done: (p) => { CMD.pond({ x: p.x, z: p.z, size, kind }); toast(moving ? 'Der Teich ist versetzt.' : kind === 'natur' ? 'Der Naturteich ist angelegt. Frösche und Molche kommen zur Laichzeit im Frühjahr.' : 'Der Fischteich ist angelegt, fünf Goldfische schwimmen darin.'); if (isCozy()) figDo({ x: p.x, z: p.z + d / 2 + 0.35 }, 'kneel', moving ? 'Noch mal gegraben.' : 'Ein Teich! Mal sehen, wer einzieht.', heart, 'pond'); }
+    done: (p) => { CMD.pond({ x: p.x, z: p.z, size, kind }); toast(moving ? 'Der Teich ist versetzt.' : kind === 'natur' ? 'Der Naturteich ist angelegt. Frösche und Molche kommen zur Laichzeit im Frühjahr.' : 'Der Fischteich ist angelegt, fünf Goldfische schwimmen darin.'); if (isCozy()) figDo({ x: p.x, z: p.z + d / 2 + 0.35 }, 'kneel', moving ? sayV('done') : sayV('pond'), heart, 'pond'); }
   } };
   holdTime(); tpBuild(); tpBar();
 };
@@ -12428,7 +12510,7 @@ const bathPlaceStart = () => {
     draw: (G, p) => { if (!p) return; const f = new THREE.Mesh(TPG.circ, pondPrevM), r = new THREE.Mesh(TPG.ring, tpRingM); [f, r].forEach((m, i) => { m.scale.set(0.22, 0.22, 1); m.rotation.x = -Math.PI / 2; m.position.set(p.x, 0.03 + i * 0.003, p.z); m.renderOrder = 3; G.add(m); }); },
     text: (p) => (p ? 'Wasserschale hier' : 'Wasserschale: Platz im Rasen antippen, gern mit Blick ins Freie'),
     go: moving ? 'Hierher versetzen' : 'Hier aufstellen', no: 'Dort ist kein Platz: nicht auf dem Weg und mit etwas Abstand zu Beeten, Bäumen und Schuppen.',
-    done: (p) => { CMD.bath({ x: p.x, z: p.z }); if (!moving) CMD.act('bathfill', 'bath'); toast(moving ? 'Die Wasserschale ist versetzt.' : 'Die Wasserschale steht und ist gefüllt. Im Sommer jeden Tag frisch machen, dann baden die Vögel darin.'); if (isCozy()) figDo({ x: p.x, z: p.z + 0.35 }, 'water', moving ? 'Hier sehen sie die Katze kommen.' : 'Frisches Wasser für die Vögel.', heart, 'water'); }
+    done: (p) => { CMD.bath({ x: p.x, z: p.z }); if (!moving) CMD.act('bathfill', 'bath'); toast(moving ? 'Die Wasserschale ist versetzt.' : 'Die Wasserschale steht und ist gefüllt. Im Sommer jeden Tag frisch machen, dann baden die Vögel darin.'); if (isCozy()) figDo({ x: p.x, z: p.z + 0.35 }, 'water', moving ? sayV('bath_move') : sayV('bath'), heart, 'water'); }
   } };
   holdTime(); tpBuild(); tpBar();
 };
@@ -12443,7 +12525,7 @@ OBJX.push({
   },
   run: (a) => {
     const b = GARD.bath;
-    if (a === 'bfill') { CMD.act('bathfill', 'bath'); if (isCozy()) figDo({ x: b.x, z: b.z + 0.35 }, 'water', 'Frisches Wasser.', heartSm, 'water'); return; }
+    if (a === 'bfill') { CMD.act('bathfill', 'bath'); if (isCozy()) figDo({ x: b.x, z: b.z + 0.35 }, 'water', sayV('bath'), heartSm, 'water'); return; }
     if (a === 'bmove') { objClose(); bathPlaceStart(); return; }
     if (a === 'bdel') { objClose(); pushUndo(); CMD.bath(null); undoToast('Die Wasserschale ist weggeräumt.'); }
   }
@@ -12832,7 +12914,7 @@ const shedPlaceStart = () => {
     draw: (G, p) => { if (!p) return; const f = shedFoot(p.x, p.z), m = new THREE.Mesh(shedPrevG, pondPrevM); m.scale.set(f.x1 - f.x0, f.z1 - f.z0, 1); m.rotation.x = -Math.PI / 2; m.position.set((f.x0 + f.x1) / 2, 0.03, (f.z0 + f.z1) / 2); m.renderOrder = 3; G.add(m); },
     text: (p) => { if (!p) return 'Schuppen: neuen Platz im Rasen antippen'; const h = shedShadeEst(p.x, p.z), b = [...new Set(h.map((c) => c.b.id))]; return h.length ? 'Hier nimmt er ' + h.length + ' Feldern (Beet ' + b.join(', ') + ') im Juni eine Stunde Sonne oder mehr' : 'Hier wirft er keinen Schatten auf die Beete'; },
     go: 'Hierher umsetzen', no: 'Dort ist kein Platz: Der Schuppen mit Tonne braucht Rasen, nicht auf dem Weg, und Abstand zu Beeten, Bäumen, Kompost und Teich.',
-    done: (p) => { CMD.shedMove({ x: p.x, z: p.z }); toast('Der Schuppen steht jetzt an seinem neuen Platz, Tonne und Werkzeug sind mit umgezogen.'); if (isCozy()) figDo({ x: p.x, z: p.z + SHED.d / 2 + 0.4 }, 'kneel', 'Puh, geschafft.', heart, 'clear'); }
+    done: (p) => { CMD.shedMove({ x: p.x, z: p.z }); toast('Der Schuppen steht jetzt an seinem neuen Platz, Tonne und Werkzeug sind mit umgezogen.'); if (isCozy()) figDo({ x: p.x, z: p.z + SHED.d / 2 + 0.4 }, 'kneel', sayV('done'), heart, 'clear'); }
   } };
   holdTime(); tpBuild(); tpBar();
 };
@@ -13138,7 +13220,7 @@ const dekoPlaceStart = (k, moveId) => {
       done: (p) => {
         if (moveId) { CMD.dekoMove(moveId, p.x, p.z); toast(v.n + ' umgesetzt.'); }
         else { CMD.dekoAdd(k, p.x, p.z); toast(v.n + ' steht im Garten.'); }
-        if (isCozy()) figDo({ x: p.x, z: p.z + 0.45 }, 'kneel', 'So gefällt es mir.', heart);
+        if (isCozy()) figDo({ x: p.x, z: p.z + 0.45 }, 'kneel', sayV('deko'), heart);
       }
     },
     pick: null
@@ -13205,19 +13287,50 @@ const dekoDialog = () => {
 ACT.deko = () => dekoDialog();
 OBJRUN.deko = () => dekoDialog();
 // ---------- D3 Weltkarte & „Meine Gärten“ (docs/11-roadmap.md, D3 / E8) ----------
-// Alle geplanten Regionen stehen von Anfang an in ihrer Landessprache auf einer Papierschnitt-Weltkarte.
-// Anklickbar / spielbar ist eine Region erst, wenn sie gebaut (nicht wip) und im Profil freigeschaltet ist.
+// Echte Mercator-Projektion (Natural Earth 1:50m Küsten + 1:110m Landesgrenzen, eingebettet für Offline-Nutzung).
+// Die Karte nutzt exakt 5 Farben aus der Palette der aktuell ausgewählten Region und färbt sich beim Klick live um.
 const WELT_REG = [
-  { k: 'sued', local: 'Süddeutschland', de: 'Stückle / Gütle', era: '2020', status: 'gebaut', x: 374, y: 98, lx: 404, ly: 76, al: 'start', note: 'Gemäßigte vier Jahreszeiten — dein Ausgangsgarten mit Apfel, Zwetschge und Hochbeet.' },
-  { k: 'lig', local: 'Liguria', de: 'Ligurien · Orto', era: '1990er', status: 'gebaut', x: 372, y: 112, lx: 334, ly: 126, al: 'end', note: 'Steinterrassen (fasce), Trockenmauern, Mokka-Pause, 1.200-l-Zisterne und knapper Sommerregen.' },
-  { k: 'jp', local: '東北', de: 'Japan · Tōhoku', era: '1980er', status: 'wip', x: 616, y: 114, lx: 604, ly: 98, al: 'end', note: 'Regenzeit (Tsuyu), langer Schneewinter und Einmachen für die kalten Monate.' },
-  { k: 'is', local: 'Ísland', de: 'Island · Gróðurhús', era: '2030', status: 'geplant', x: 318, y: 60, lx: 298, ly: 52, al: 'end', note: 'Gewächshaus mit Erdwärme, Lüftung und Pflanzenlicht im dunklen Winter.' },
-  { k: 'nyc', local: 'New York', de: 'Community Garden', era: '1970er', status: 'geplant', x: 204, y: 112, lx: 186, ly: 114, al: 'end', note: 'Guerilla-Gärtnern in Kisten und Beeten auf einer Brachfläche.' },
-  { k: 'lev', local: 'بلاد الشام', de: 'Levante · Klostergarten', era: 'Mittelalter', status: 'geplant', x: 432, y: 130, lx: 454, ly: 136, al: 'start', note: 'Mauern, Zisterne, Heilkräuter und Obstbäume im syrisch-orthodoxen Kloster.' },
-  { k: 'ke', local: 'Kenya', de: 'Kenia · Shamba', era: 'offen', status: 'geplant', x: 436, y: 204, lx: 456, ly: 208, al: 'start', note: 'Trocken- und Regenzeit, Wassertanks und Sackgärten.' },
-  { k: 'kl', local: 'കേരളം', de: 'Südindien · Kerala', era: 'offen', status: 'geplant', x: 522, y: 180, lx: 540, ly: 186, al: 'start', note: 'Mehrstöckiger Agroforst-Hausgarten mit Kokospalme, Banane und Pfeffer.' },
-  { k: 'cr', local: 'Costa Rica', de: 'Huerta casera', era: 'offen', status: 'geplant', x: 170, y: 184, lx: 152, ly: 190, al: 'end', note: 'Regen- und Trockenzeit, sehr rasches tropisches Wachstum.' }
+  { k: 'sued', local: 'Süddeutschland', de: 'Stückle / Gütle', era: '2020', status: 'gebaut', lat: 48.4, lon: 10.0, lx: 878, ly: 220, al: 'start', note: 'Gemäßigte vier Jahreszeiten — dein Ausgangsgarten mit Apfel, Zwetschge und Hochbeet.' },
+  { k: 'lig', local: 'Liguria', de: 'Ligurien · Orto', era: '1990er', status: 'gebaut', lat: 44.4, lon: 8.9, lx: 750, ly: 318, al: 'end', note: 'Steinterrassen (fasce), Trockenmauern, Mokka-Pause, 1.200-l-Zisterne und knapper Sommerregen.' },
+  { k: 'jp', local: '東北', de: 'Japan · Tōhoku', era: '1980er', status: 'wip', lat: 39.7, lon: 141.1, lx: 1372, ly: 280, al: 'end', note: 'Regenzeit (Tsuyu), langer Schneewinter und Einmachen für die kalten Monate.' },
+  { k: 'is', local: 'Ísland', de: 'Island · Gróðurhús', era: '2030', status: 'geplant', lat: 64.1, lon: -21.9, lx: 656, ly: 118, al: 'end', pal: ['#d9e5ec', '#7c96a8', '#e8e6e0', '#485058', '#c46f3b'], note: 'Gewächshaus mit Erdwärme, Lüftung und Pflanzenlicht im dunklen Winter.' },
+  { k: 'nyc', local: 'New York', de: 'Community Garden', era: '1970er', status: 'geplant', lat: 40.7, lon: -74.0, lx: 422, ly: 282, al: 'end', pal: ['#d8dee2', '#7d8a93', '#d9ccb8', '#4f463d', '#b85c3e'], note: 'Guerilla-Gärtnern in Kisten und Beeten auf einer Brachfläche.' },
+  { k: 'lev', local: 'بلاد الشام', de: 'Levante · Klostergarten', era: 'Mittelalter', status: 'geplant', lat: 34.7, lon: 36.7, lx: 1016, ly: 348, al: 'start', pal: ['#e3ebe4', '#8f9b78', '#ead7b4', '#6e5638', '#a85232'], note: 'Mauern, Zisterne, Heilkräuter und Obstbäume im syrisch-orthodoxen Kloster.' },
+  { k: 'ke', local: 'Kenya', de: 'Kenia · Shamba', era: 'offen', status: 'geplant', lat: -1.3, lon: 36.8, lx: 1016, ly: 526, al: 'start', pal: ['#e9e4d3', '#9e8c6b', '#d9bc8e', '#5a4332', '#b34c2e'], note: 'Trocken- und Regenzeit, Wassertanks und Sackgärten.' },
+  { k: 'kl', local: 'കേരളം', de: 'Südindien · Kerala', era: 'offen', status: 'geplant', lat: 10.0, lon: 76.3, lx: 1188, ly: 484, al: 'start', pal: ['#d4e6e4', '#5c9382', '#c8d6a8', '#4e3c28', '#c45b2c'], note: 'Mehrstöckiger Agroforst-Hausgarten mit Kokospalme, Banane und Pfeffer.' },
+  { k: 'cr', local: 'Costa Rica', de: 'Huerta casera', era: 'offen', status: 'geplant', lat: 9.9, lon: -84.1, lx: 376, ly: 484, al: 'end', pal: ['#d6e6e8', '#629c78', '#cbd9b3', '#493c2a', '#c97e2a'], note: 'Regen- und Trockenzeit, sehr rasches tropisches Wachstum.' }
 ];
+
+// Exakte Web-Mercator-Projektion (Breiten 75°N bis 56°S -> 1600×800 Einheiten)
+const WELT_W = 1600, WELT_H = 800, WELT_LMAX = 75, WELT_LMIN = -56;
+const weltMercRaw = (lat) => Math.log(Math.tan(Math.PI / 4 + Math.max(-84, Math.min(84, lat)) * Math.PI / 360));
+const WELT_YMAX = weltMercRaw(WELT_LMAX), WELT_YMIN = weltMercRaw(WELT_LMIN);
+const weltXY = (lat, lon) => [
+  Math.round(((lon + 180) / 360) * WELT_W),
+  Math.round(((WELT_YMAX - weltMercRaw(Math.max(WELT_LMIN, Math.min(WELT_LMAX, lat)))) / (WELT_YMAX - WELT_YMIN)) * WELT_H)
+];
+
+// 5 Farben der gewählten Regionspalette: [Meer, Linien/Tiefe, Land, Kontur/Schrift, Akzent]
+const weltPalette = (k) => {
+  const r = WELT_REG.find((x) => x.k === k);
+  const rd = typeof REGIONS !== 'undefined' && REGIONS[k] ? REGIONS[k] : null;
+  if (rd && rd.ground && rd.scene) {
+    const sea = (rd.scene.sky && rd.scene.sky[0]) || '#e4ecea';
+    const mid = (rd.scene.hill && rd.scene.hill[0]) || (rd.ground.lawn && rd.ground.lawn.side) || '#8fa970';
+    const land = rd.ground.path || '#e6d9bf';
+    const ink = (rd.ground.soil && rd.ground.soil[0]) || '#6e523a';
+    const acc = k === 'lig'
+      ? ((rd.shed && rd.shed.kit && rd.shed.kit.col && rd.shed.kit.col.roof) || '#b55d3a')
+      : ((rd.props && rd.props.barrel) || '#3d6597');
+    return [sea, mid, land, ink, acc];
+  }
+  if (r && Array.isArray(r.pal) && r.pal.length === 5) return r.pal;
+  return ['#e6ede0', '#8fa970', '#e8dcc3', '#7a5b42', '#3d6597'];
+};
+
+// Natural Earth 1:50m Küsten (inkl. Binnenmeere) & 1:110m Landesgrenzen (relative Pfade auf 1600×800)
+const WELT_LAND_D = 'M1600,576l-2,2 2,0 0,1 -4,0 -2,1 -1,-1ZM1436,557l3,11 3,-1 4,4 0,6 2,3 1,6 2,3 10,6 1,1 -1,0 2,3 2,6 2,1 0,-2 2,2 1,-1 0,5 5,3 6,9 0,6 2,7 -3,14 -2,5 -6,6 -2,8 -2,4 -2,9 -2,1 -7,1 -4,4 -3,1 1,0 0,2 -5,-3 1,-2 -3,1 -1,0 2,-2 -1,-1 -6,5 -5,-2 -4,0 -5,-3 -3,-3 0,-5 -3,-4 1,0 0,-2 -5,2 2,-3 -2,-5 -2,5 -4,1 1,-2 2,0 0,-4 2,-3 -1,-5 -2,5 -4,2 -2,4 0,1 -1,0 -2,-2 1,0 -1,-3 -2,-4 -2,0 0,-3 -3,-2 -6,-1 -5,-3 -10,1 -7,3 -6,0 -8,4 -3,5 -16,0 -2,2 -7,4 -6,-1 -7,-3 0,-4 2,0 1,-2 0,-8 -3,-5 -1,-8 -3,-5 0,-3 -4,-6 1,-1 1,3 1,-1 -2,-4 1,3 1,-1 1,2 1,-1 0,-2 -4,-7 3,-12 0,3 3,-3 9,-5 3,0 7,-3 9,-2 6,-7 -1,-3 1,-2 3,-3 2,5 0,-2 1,0 1,0 -2,-2 0,-2 6,1 -2,0 1,-2 -1,-1 0,-1 1,-1 2,1 -1,-1 2,-1 -1,-1 2,-2 0,1 2,0 0,-3 3,1 1,-2 2,2 4,3 -1,2 2,-2 3,0 0,2 1,-2 1,1 0,-1 1,0 -2,-2 2,-4 2,-1 0,-1 2,-3 1,1 2,-2 0,1 6,-1 0,-2 -3,-1 -1,-1 14,4 4,-1 -1,1 1,0 1,1 2,-2 2,2 -3,4 -2,0 0,3 -2,5 12,8 4,0 1,2 3,2 2,0 2,-1 2,-6 1,-5 0,-6 0,-3 2,-1 -1,-2 1,-1 1,-5 2,-1 1,5ZM1592,582l2,3 -3,1 -3,-1 1,-3ZM1530,595l4,2 8,6 0,1 -2,0 -7,-4 -3,-4 -1,-2ZM1368,501l2,-2 2,-1 0,2 -2,2 3,2 -4,-1 -1,1 3,5 -3,-3 -2,-6 1,-3 2,-2 0,4ZM1107,751l2,-1 0,2 4,-2 1,1 -1,2 -3,0 2,0 0,2 -5,-2 -1,2 0,-6 1,-1ZM687,61l0,3 -4,3 -1,-1 -7,0 2,-5 5,0 3,-2ZM1510,545l3,1 2,2 -5,0 -1,-1ZM1321,468l1,-1 8,-8 1,-4 1,4ZM1344,454l3,0 0,2 -1,2 -4,1 1,-5 -1,-1ZM1347,465l-3,-3 2,-1 1,-4 1,0 1,1 -2,4 1,2ZM1354,455l2,1 1,4 -1,0 0,1 -1,-1 -1,-3 -1,0 -1,-2ZM1357,450l1,2 1,5 -2,-1 -1,-3 -3,-2 -1,-1ZM1336,446l4,1 0,3 -1,1 -4,-5ZM1493,534l-1,1 -2,-1 -2,-3 0,-2ZM1480,526l-3,-6 -7,-3 0,-1 10,7ZM1416,541l-4,0 2,-3 3,-1 1,1ZM1377,517l3,2 1,3 -4,-3 -2,1 -2,-1 -2,1 -2,-1 -1,1 2,-3ZM1364,518l2,2 -2,1 -4,-1 0,-2ZM1346,542l-8,2 -6,-1 1,-1 3,-1 8,2 2,-3 1,1ZM1333,546l4,3 -2,1 -6,-3 1,-1ZM1326,541l3,0 0,2 -10,1 0,-2 2,-1 3,2 1,-1 -2,-2ZM1318,542l0,2 -3,-1 2,-2 2,0ZM1313,540l1,2 -2,2 -3,-3ZM1271,512l2,4 2,0 -1,2 -3,-1 -1,-3 -3,0 2,-2ZM901,189l3,1 -5,2 -1,2 1,-1 -2,-1 0,-2ZM1023,83l0,2 0,-1 -2,3 -4,1 -2,0 0,-6 2,-3 2,0ZM1069,74l0,2 -4,0 -1,-2 -2,0 -2,-5 2,-2ZM1114,30l-3,1 0,-5 1,-1 3,-1 3,5ZM1304,10l-3,5 -3,-1 -2,-3 1,-1 1,-3ZM1427,16l-3,2 -1,-2 0,-4 4,0ZM906,339l8,1 1,2 2,-1 -1,1 -6,1 -5,-2 0,-2ZM904,321l3,2 2,3 -7,-5ZM953,339l-2,2 0,1 -4,3 -3,-2 2,-3ZM885,195l-1,1 0,3 -3,4 0,-6 1,-2ZM856,211l-2,3 1,1 -1,1 -1,3 -4,-7 3,-2 1,2 0,-2 1,-1 2,0ZM847,213l1,3 -2,1 -2,-1 0,-2ZM814,316l1,1 -1,2 -3,-2 2,-2 1,0ZM0,52l4,0 3,1 4,3 0,2 -1,1 -7,2 -3,-1 0,2ZM538,765l2,1 0,1 1,0 0,-1 1,0 1,2 -4,2 0,1 -2,0 0,1 -1,1 -1,-2 0,-1 3,-2ZM635,785l4,2 2,4 -1,0 -4,-4 -5,-2ZM472,714l-3,0 2,-9 2,1 1,2 -1,1 -1,1 2,2ZM532,767l4,-1 0,1 -2,3 -4,2 -1,-1 3,-2 -1,-1 1,0 -1,-2ZM469,751l-1,6 -1,-2 1,-2 -1,2 -3,0 1,-2 0,-1 1,0 0,-1 1,-3 2,0ZM525,259l-5,-1 -7,-4 8,1 4,3ZM528,280l1,-1 0,2 1,0 2,-4 2,1 0,2 -4,2 -2,0 -1,-1 0,-3 2,-4 3,-1 -1,5ZM38,143l5,0 3,3 4,1 0,1 -3,0 -1,2 -1,-2 -4,-3 -4,1 0,-3ZM62,174l1,0 1,4 -2,1 -6,-4ZM73,218l2,2 -1,-1 -7,3 0,-2 2,-2 3,-1ZM457,423l4,3 -3,-1 -1,2 -3,-1 -2,-2ZM506,423l2,1 -1,1 -6,0 1,-2ZM120,195l3,0 0,2 0,1 -3,0 1,1 -4,3 -2,2 1,-2 -2,-1 0,2 -1,-5 2,-1 2,2 -1,-4 2,1 1,-2ZM123,191l2,0 -1,2 -1,-1 -3,2 -2,-1 3,-1 0,-2ZM218,214l-1,2 -1,-2 -2,2 1,-5 2,-1ZM206,207l2,0 5,7 -2,-1 0,1 2,2 0,4 -5,-5 1,-2 -3,-2 2,-1 -1,0 -1,0ZM207,202l2,0 0,2 -2,-1 1,3 -2,0 -1,-4ZM200,199l2,5 -1,4 -1,-2 1,-1 -2,-2 0,-1 -1,-2 -2,2 0,-2 2,-2ZM201,193l2,0 2,4 -2,-3 2,5 -3,3 0,-4 -2,-7ZM197,192l0,2 1,-1 2,1 0,1 -2,1 2,0 0,2 -3,-1 0,2 -1,-1 -3,-4 1,-2 1,1ZM229,233l-1,4 0,-3 -1,1 -1,-3 1,-2ZM210,224l3,1 -2,3 1,-1 1,-2 2,-1 -1,6 -2,1 -2,-1 1,0 -1,-1 -1,-3 0,-2ZM214,231l1,2 -2,0 3,1 -1,1 2,2 0,1 -4,-4 0,-2 -2,-1ZM516,276l8,1 -2,1 0,1 -2,0 0,-2 -1,1 -2,0 -3,-3 2,-2 -1,1ZM478,309l2,0 -3,1 -6,2 2,-2 6,-2ZM1475,524l2,0 0,2 -2,1 1,2 -3,0 -4,3 -4,0 -6,-2 1,-1 6,0 1,-2 0,2 3,0 4,-3 0,-3ZM1366,542l-9,3 -4,4 -4,1 1,-3 6,-4ZM1445,699l5,3 9,-2 0,8 0,-2 -1,2 0,5 -2,0 1,-1 -1,-1 -1,1 0,-1 -2,5 -4,0 1,-2 -2,0 -1,-2 -2,-4 2,1 0,-1 -4,-5 0,-4ZM1422,0l24,0 -14,0 4,1 -3,2 -2,-3 -8,3 -2,-2 -3,5 -4,-3 -2,-3 -3,0ZM1432,18l5,5 1,5 -9,-1 -4,-2 -4,1 0,-1 4,-2 2,-5ZM1452,0l18,0 -5,4 -6,-1 -3,-2 -6,-1ZM1570,667l1,0 4,2 1,3 -1,0 2,2 0,3 3,2 0,-4 3,7 5,2 3,-3 2,1 -2,9 -2,-1 -2,1 0,2 -1,3 -4,6 -3,2 -2,-1 0,-1 -1,0 2,-4 1,-2 -7,-5 4,-3 1,-5 -1,-4 1,0 -2,-1 -1,-3 1,1 0,-2 -2,-2 1,3 -3,-5 1,-1 -1,1 -2,-1 1,-1 -2,-3 1,-1ZM1569,702l4,-2 -1,2 1,-1 2,0 -1,1 1,-1 -1,2 1,2 -5,7 -3,2 0,1 2,1 0,2 -2,-1 -1,0 -1,-1 0,2 -4,2 -2,10 -6,4 -5,0 -3,-2 -4,0 1,-2 -1,1 0,-1 -1,0 2,-1 -1,-2 1,-1 1,1 0,-3 3,-2 0,-1 3,-3 3,0 8,-7 2,-6 2,-1 2,-5 3,-1 -1,1ZM1360,464l1,2 0,1 1,2 1,4 -2,2 0,2 -2,-4 -2,3 2,3 -2,2 0,-3 -2,1 -4,-2 0,-3 1,-1 -2,-2 -2,2 -3,-2 -2,4 -1,-1 1,-4 3,-1 3,-2 1,1 0,2 3,-3 1,1 1,-2 3,0 0,-4ZM1338,423l4,1 1,-1 0,4 2,2 -2,5 -3,1 0,2 1,6 2,1 0,-1 2,-1 2,3 1,-2 2,1 -1,1 1,2 2,1 -1,2 0,-2 -3,0 -3,-4 0,3 -4,-3 -2,1 -3,-1 2,-3 -2,-2 -1,2 -1,-1 -2,-7 3,1 1,-11ZM1393,508l3,1 0,6 2,2 0,-1 2,3 2,0 4,-4 3,-1 0,-1 4,-2 8,4 21,7 6,4 0,2 7,3 2,1 0,2 -4,1 1,2 4,3 2,4 3,0 0,2 4,1 -1,1 0,1 4,1 -1,0 1,1 -2,0 -2,-1 -9,-1 -8,-9 -7,-2 -1,1 -3,-2 2,3 -2,0 0,1 -6,0 5,2 -3,3 -7,-1 -5,-4 1,-2 -4,2 0,-1 -2,1 1,-3 -1,-2 2,0 -3,-1 1,0 -2,-2 -1,-3 1,0 -1,0 -4,-4 -9,-2 -2,-1 1,-1 -5,0 -1,-2 1,-2 -2,4 -2,1 -1,-4 -3,-2 3,0 2,-1 2,0 1,-2 -7,1 -2,-3 -4,-1 1,-2 6,-3ZM1355,501l-2,2 -3,1 -14,-1 -2,1 0,3 2,4 2,0 2,-2 2,0 5,-2 2,1 -1,1 -2,0 -3,3 -4,1 5,5 -1,3 3,2 0,1 -3,1 -1,1 -2,0 1,-3 -4,-3 1,-3 -2,0 -2,1 1,11 -4,0 -1,-1 2,-6 -1,-2 -2,0 -1,-3 2,-4 1,-4 1,-1 1,1 -1,-4 3,-4 1,0 2,-2 8,2 4,0 6,-3 1,0ZM1277,531l4,1 2,2 8,1 2,-2 7,2 2,3 6,1 1,4 -6,-2 -7,0 -10,-3 -5,1 -8,-2 0,-1 -5,-2 1,0 2,-3ZM1229,482l5,0 3,5 6,4 4,4 1,1 0,-1 1,0 6,6 3,1 0,1 -2,1 3,-1 2,1 0,1 -1,1 0,1 4,3 1,3 1,1 -1,2 3,-1 3,3 -1,12 -5,-1 0,2 -14,-12 -3,-4 -2,-7 -5,-5 -3,-6 -4,-2 0,-2 -3,-4 -7,-5 -1,-3ZM1319,476l2,-1 2,2 -1,2 2,0 0,1 2,0 4,2 -1,1 -3,0 1,3 -5,1 1,2 -3,0 5,6 -1,1 5,5 -2,0 -3,-1 -2,4 0,4 -2,2 -1,-1 0,2 -2,2 1,2 -3,6 -5,2 -2,-4 -3,1 -3,-2 -1,1 -4,1 -1,-3 -6,1 -1,-8 -3,-1 -1,-2 1,-2 -2,-4 1,-3 2,-2 7,3 0,-1 2,-5 6,-2 5,-6 4,-2 2,0 1,-1 -1,-1 2,-1 4,-5ZM1101,0l-33,0 1,2 -2,2 -1,0 -1,2 -2,-1 -1,3 -2,0 1,5 -4,3 0,4 -2,-1 1,3 -3,4 -2,1 -7,-2 -3,1 -2,-6 4,-3 3,-7 3,-2 -2,-2 4,-5 -3,-1ZM1046,27l5,2 -2,5 -1,1 -2,3 1,5 -1,4 5,11 5,5 -2,2 -3,-2 0,3 -4,-2 -2,0 -2,-1 0,1 -6,-3 1,0 1,-2 2,-1 -4,-3 0,-2 -6,0 -2,-2 0,-6 2,-1 1,0 2,-3 1,-5 -1,0 0,-1 1,-2 2,0 0,-4 7,-3ZM1434,222l3,11 -1,7 7,22 -3,-4 -4,1 -2,9 3,6 1,0 0,3 -1,2 0,-3 -3,-1 -3,5 -1,-4 2,-10 -1,-4 1,-6 0,-11 -2,-4 0,-4 0,-7 2,-1 1,0 1,-3 -1,-3ZM1439,291l4,1 3,-2 -1,4 1,2 2,-1 -4,3 -4,0 -3,5 -7,-3 -3,1 -3,-1 0,2 3,3 -2,-1 -3,2 0,-6 2,-2 0,-2 4,0 2,-7 0,-6 1,-1ZM1428,307l1,0 0,4 1,2 1,5 -2,6 -3,1 1,6 -2,5 1,2 -2,2 0,1 -3,2 2,-4 -1,0 -1,3 -3,-1 -1,3 0,-2 -3,2 -5,1 1,-1 -2,0 0,-2 -1,2 1,2 -2,1 -3,3 -2,-2 1,-4 -3,0 -7,2 -4,0 -1,2 -1,-1 -4,1 0,-2 2,-1 7,-5 10,-2 0,2 3,-1 1,-3 3,-3 0,-3 2,-1 -2,2 2,2 5,-3 5,-5 1,-4 2,-4 -2,-2 3,-7 1,0 1,2 1,0 1,-2 -2,0 0,-2ZM1397,346l1,0 1,3 -3,3 -2,-2 -4,4 -1,-1 -1,-2 -1,0 4,-4 1,1 3,-2ZM1383,350l2,0 0,1 1,1 1,1 -3,8 -1,0 -2,2 0,-4 -1,1 0,2 -2,-1 2,-7 -1,-2 0,2 -2,1 -1,-2 2,1 -2,-2 5,-4ZM1338,404l-1,3 -3,-5 0,-3 4,-7 2,-1 2,2 -2,8ZM1293,416l0,2 -4,5 -2,1 -4,-1 0,-4 3,-2 6,-1ZM1155,462l4,2 5,9 -1,4 -4,2 -3,-1 -1,-3 -1,-6 2,-6 1,1ZM1020,559l2,3 2,12 -1,1 -1,-2 -1,0 0,6 -1,2 -1,5 -9,30 -2,2 -7,2 -5,-3 -4,-12 1,-5 2,-1 2,-6 -2,-11 3,-6 7,-2 1,1 1,-2 2,-1 0,1 1,-3 1,1 2,-2 -1,-1 1,-3 1,0 3,-2 0,-3 2,-2ZM493,775l2,0 2,3 -1,0 0,1 1,1 3,4 5,4 5,2 0,1 -6,2 -7,-2 -4,1 -3,-2 -3,1 -7,-2 1,-1 4,-1 1,1 2,1 -3,-3 2,-4 0,3 -1,0 2,2 2,0 2,2 1,-1 -4,-2 -1,-2 4,-4 -4,1 -1,-2 1,-2 -1,-1 2,0 2,-2ZM436,401l9,2 3,2 8,2 2,3 5,1 0,2 4,0 3,2 -4,2 -11,0 2,-3 0,-1 -4,0 -3,-4 -3,0 -8,-3 -3,0 -1,-1 2,0 -1,-1 -4,0 -5,3 -4,1 2,-1 0,-2 1,-1ZM843,310l1,2 -1,8 -3,-1 0,2 -2,0 -1,-2 1,-3 -2,-6 3,0 2,-2ZM842,299l0,3 -1,5 -2,-1 -1,-5 3,-2 1,-2ZM869,325l-2,4 1,2 -1,2 -3,0 -9,-6 2,-2 4,1ZM566,73l3,2 0,3 -1,1 -6,3 -3,-2 3,-1 -1,0 -4,-1 -1,-2 1,-3 2,0 -3,-2 2,-2 5,1ZM235,249l7,2 3,5 4,2 3,6 -1,0 -6,-2 -1,-1 1,-2 0,1 -3,0 -1,-1 1,0 -2,-1 0,-1 -2,0 0,-1 1,-1 -4,-1 -1,-2 -2,0 0,-2 1,0 0,-1 -2,1 -1,-2 1,-1ZM480,417l5,0 4,1 1,1 2,1 -1,0 4,1 1,2 -1,1 -3,-1 -8,1 -1,3 -3,-3 -7,0 -1,1 -3,-1 0,-2 7,1 2,-1 -2,-2 1,-1 -3,-2 2,-1ZM579,506l6,0 -2,5 -4,2 -3,0 -2,-4 1,-3ZM786,190l-4,4 1,1 -1,2 3,-1 6,0 1,2 -4,7 -3,2 2,0 1,1 -3,2 -2,-1 3,1 2,0 5,3 2,7 5,4 1,4 -4,-1 2,0 2,3 1,1 -2,2 1,1 1,-1 3,0 2,1 0,5 -2,2 -2,0 1,1 -2,1 4,1 0,1 -5,3 -7,-1 -3,2 -4,-1 -2,1 -1,3 -3,-1 -4,2 -2,0 6,-8 5,0 3,-4 -4,3 -4,-2 1,0 -1,-1 -3,1 -1,-1 0,-1 4,-3 1,-1 0,-3 -3,1 2,-3 4,-1 1,0 0,-1 2,1 -2,-1 1,-5 -1,0 -2,-3 1,-2 2,-1 -9,1 -1,-1 2,-4 -1,-3 2,-1 -1,-1 -2,2 0,-3 -1,2 -1,5 2,-11 -2,2 -2,-2 2,-1 0,-3 -1,-2 1,0 -1,-1 1,-2 2,0 -1,-2 0,-1 2,0 0,-3 8,-1 0,1ZM768,217l5,-1 2,3 -1,1 1,0 1,1 -1,0 0,2 -3,2 1,8 -2,4 1,1 -3,0 -5,3 -1,-1 0,1 -2,1 -5,1 2,-1 -3,0 2,-2 -3,1 2,-2 -2,-1 3,0 -1,-1 1,-1 4,-1 -5,0 4,-4 -5,-2 0,-1 2,0 -1,-1 1,-1 -1,0 0,-2 -1,-1 7,0 0,-1 2,-2 -3,0 2,-4 3,0 0,2 2,-3 1,1ZM0,85l5,3 1,2 0,-1 0,2 2,1 1,2 1,-1 -2,-2 3,3 10,7 0,3 1,-1 1,1 0,9 1,0 1,3 1,-2 0,3 2,-2 -2,-3 0,-3 -2,-2 4,0 2,1 0,2 0,-2 3,1 -2,-1 5,1 6,7 0,1 1,-1 0,1 2,1 1,1 -3,1 -2,3 -3,-2 1,4 -3,0 -4,-2 3,2 -1,2 -1,0 1,1 1,1 -4,2 1,1 0,2 2,2 -2,0 0,-1 -2,2 -1,-1 1,-2 -2,2 -4,-3 -4,-1 -2,-2 -1,-5 -4,-2 -2,2 -4,0 -2,-6 1,0 1,-4 -2,2 -1,-2 -1,3 -2,-1 0,3 2,4 -3,5 0,5 0,-5 0,537ZM1025,273l-6,3 0,1 -3,2 1,1 -5,2 -1,-1 -3,8 2,2 1,3 1,-2 -1,5 1,2 8,11 4,3 -4,1 -1,5 0,1 -1,0 0,8 5,1 3,4 4,1 9,-2 1,1 -1,-12 0,-2 -3,0 1,-2 1,0 0,-2 -3,0 1,1 -2,-3 1,-4 4,2 3,0 1,-2 -3,-3 -1,-3 -4,1 0,4 -2,-4 1,-5 -6,-3 -2,-6 -3,-1 1,-1 5,0 -2,-2 2,-3 7,0 -1,-1 1,-7 -1,-2 -3,1 -5,-2ZM731,117l4,-2 -2,3 2,1 -1,3 2,0 0,2 1,-1 2,1 0,2 1,3 -2,1 0,2 -2,0 0,3 -2,2 -4,1 -4,3 -5,2 -1,1 -3,2 -7,-2 -1,-1 0,-1 -1,0 -2,-2 -7,2 0,-3 1,1 2,-1 3,-3 -3,1 0,-2 2,-1 -2,0 -2,-2 -6,0 -1,-1 6,-2 4,0 0,-1 -3,0 3,-3 -5,-1 -4,2 -3,-2 1,-1 2,1 -1,-2 2,1 2,-1 -3,-1 1,0 -1,-2 2,0 0,-2 2,2 1,0 0,2 1,-1 0,-1 -2,-2 2,-1 -3,0 1,-1 2,0 5,4 0,3 -1,0 2,5 2,-4 1,1 1,-6 3,4 1,-4 2,-1 3,5 0,-4 1,0 2,2 2,-3 1,1 2,-1 -1,-3 2,0 1,0ZM490,792l6,0 -1,2 2,0 1,3 -4,-1 0,-2 -2,0 0,1 1,1 -2,0 -2,-3 0,-2ZM469,747l-2,0 -1,-3 1,-2ZM476,781l3,2 -3,3 1,-2 -2,0 0,1 -1,-2 -2,-1 2,-1ZM502,793l-1,2 -1,-1 -3,0 -1,-2 5,0ZM483,785l1,1 0,2 -2,-1 -2,0 -1,-2 1,-1ZM472,721l-1,1 1,4 -1,1 -3,-5 3,-3ZM1381,555l2,-1 2,1 -3,2 -2,-1 -1,-2ZM1412,671l2,1 -3,1 -4,-1 3,-1ZM1036,56l0,4 -4,-5 2,-1ZM1132,33l-2,-1 0,-2 3,1ZM1145,42l-3,0 4,-5 2,2ZM1153,36l-2,-1 -2,-1 3,-4 2,3ZM1552,78l-4,-1 -2,-3 2,-1 5,1ZM1527,189l-1,0 2,-4 3,-1 1,2ZM1493,251l-3,2 0,-2 2,0 1,-3ZM1460,283l-4,3 -3,3 4,-6 2,1 2,-2 1,1ZM1413,217l1,0 -2,3 -1,-2 -1,1 1,-3ZM109,421l-2,-1 -1,-3 1,-2 5,3ZM53,230l-5,3 4,-4 2,0ZM59,226l2,-1 -1,2 1,0 -7,3 4,-3 1,1 -1,-3 1,0ZM772,191l-1,2 0,1 -2,2 1,-2 -1,-2 1,0 0,-1 2,-1ZM773,198l0,1 2,1 -1,2 -4,-4 2,-1ZM573,78l-1,1 0,-3 1,-2 2,1ZM555,35l-2,3 -3,-2 5,-2ZM529,461l-4,0 2,-1 -1,-2 3,0ZM204,203l2,2 -1,4 -1,0 0,-3 -1,-3 1,-1ZM213,209l-1,1 -2,-1 2,-3ZM394,505l2,3 -1,1 -2,0 2,-2 -2,-2ZM1518,86l-2,-2 0,-4 2,-3ZM415,60l7,-2 1,2 1,-9 -3,-1 -3,-4 3,-3 4,2 -2,-3 1,-1 -3,-1 -2,-4 2,-4 4,2 -5,-4 2,-3 3,-2 3,0 -1,-1 1,-1 7,-3 3,2 1,5 3,3 0,3 1,2 -4,7 3,-2 -2,3 1,2 -1,0 0,2 4,-4 1,1 -1,-3 1,-1 1,2 1,-2 2,2 0,3 2,3 -2,-3 1,-4 5,3 -3,-3 -1,-3 3,-2 4,0 3,2 3,0 2,3 0,2 -3,7 3,-5 4,1 0,2 -4,2 2,1 -1,6 2,-6 3,-2 0,1 -2,4 2,-2 3,4 -1,-4 2,-1 5,1 2,2 1,2 -1,2 -3,0 -3,4 2,0 2,-3 2,1 2,-2 1,1 0,4 -6,4 1,1 2,-2 0,5 2,-6 4,-3 3,1 4,2 0,2 -7,5 5,-2 -1,3 1,1 3,-3 0,-2 1,0 3,4 0,3 -3,0 -6,3 3,-1 3,2 3,0 2,1 1,2 -9,0 -2,1 3,-1 3,1 -1,4 -6,-1 4,1 2,3 5,1 -1,1 1,3 1,1 0,-2 2,-1 -1,5 2,-3 0,2 2,-1 0,4 0,-3 2,-1 0,2 2,0 3,3 -1,1 1,1 -4,0 4,1 1,-1 3,2 -3,4 3,-1 3,0 1,-1 4,4 -1,1 -2,-1 -1,0 2,3 -1,1 -3,-1 0,2 2,2 -2,0 1,2 -1,2 -3,0 -1,-2 0,1 -1,1 2,0 -1,4 -1,4 -1,-2 -1,0 -1,-1 0,-2 -1,3 0,-1 -4,-6 5,-6 -3,2 -4,1 1,-2 -2,1 -4,-5 0,1 -1,-1 0,3 -3,-2 3,5 0,1 -2,0 -3,-3 -2,0 3,1 0,3 1,1 0,2 2,-1 2,2 -1,1 3,6 0,-2 2,1 0,2 1,-2 2,2 1,1 -1,1 2,1 -1,1 -1,0 1,3 3,0 -1,1 2,2 -1,4 -3,-5 1,5 2,3 -3,0 1,3 -5,-4 0,1 -1,-1 -1,-2 -1,2 -5,-7 1,4 -3,-3 -2,0 3,5 2,1 0,1 8,7 -1,3 -1,0 -5,-2 -5,-1 -2,-2 -2,-3 -3,0 -3,-2 -1,0 1,-2 -2,1 -3,-3 3,-2 -4,-1 0,-2 -1,1 -4,-6 0,-2 -2,0 -1,2 0,-2 -2,-1 -1,-1 -1,0 1,3 -5,0 0,1 -5,1 -5,-2 0,-5 3,-2 0,-3 7,2 2,4 0,-1 -2,-3 3,0 5,-3 2,1 -4,-7 6,-7 2,-3 2,-2 -5,-13 -1,1 -1,-1 0,-4 -1,0 0,2 -1,0 -3,-4 1,-1 -1,0 1,-1 -8,4 0,-4 2,0 2,-2 -4,-4 0,-1 1,-1 -1,0 -1,1 -2,-1 1,-1 0,-1 -3,0 -1,-5 -2,0 -3,-5 -2,3 2,1 1,4 -3,1 -9,-3 2,4 0,1 -3,-3 -3,2 -4,-2 -3,0 -7,-2 -1,1 -3,-1 0,-4 -6,3 -5,-4 -3,-7 8,1 3,0 -4,-3 -5,-1 -3,-3 -1,-6 2,-3 -1,-4 2,-10 3,-5 4,-4 6,-2 6,1 0,1 -5,7 -2,7 1,4 1,8 5,8ZM381,49l2,1 0,1 4,5 0,6 3,3 1,4 1,0 1,1 -1,1 -2,-1 -1,1 2,1 -4,5 3,0 2,2 3,-2 -1,2 4,0 -2,3 -2,0 4,5 -1,4 2,3 4,-12 1,0 3,4 3,6 -1,2 -2,0 0,4 5,8 3,-3 3,-7 1,-7 1,-1 3,0 -1,-1 1,-3 -2,-2 -1,-7 5,0 3,2 6,0 -2,2 2,1 1,2 3,1 -2,4 2,0 1,1 -3,4 -3,0 2,3 1,4 3,4 -1,5 -9,7 -5,-6 -1,-1 -1,1 1,0 3,3 1,5 -2,-1 -1,1 -4,-4 -5,1 0,1 3,3 -7,8 -2,0 -8,-6 -1,1 -6,-1 1,1 1,-1 4,2 5,4 8,2 -5,10 -3,2 -1,-1 0,1 -2,0 -1,-2 -1,0 1,2 -2,0 0,3 -3,1 -7,-2 -5,-4 0,3 1,0 0,-1 5,3 -1,1 3,-1 5,4 0,3 -3,1 -4,0 1,2 -2,1 -1,2 1,1 -3,-1 1,1 -2,3 -1,0 1,1 -2,3 -4,9 -1,12 3,3 0,3 1,-3 4,0 3,11 -1,4 9,-3 8,3 6,7 8,3 2,2 0,2 1,-2 5,0 7,2 1,2 -1,4 1,3 -1,6 3,4 -1,2 2,0 4,3 0,3 -1,2 3,-2 3,4 -1,-4 2,-2 1,3 1,-2 -1,-2 2,-3 -3,-11 1,-2 -3,-5 8,-5 5,-5 1,-3 0,-7 -2,-4 -7,-8 3,-6 1,-2 1,1 0,-4 -1,-1 1,-4 -2,-1 1,-1 -2,0 2,-7 -2,-2 0,-5 3,-2 7,2 0,1 2,-1 3,2 0,-1 4,-2 5,3 0,2 1,0 1,1 1,1 -1,1 2,-1 1,1 -1,1 2,3 5,1 1,1 2,-1 -1,5 0,3 -4,1 4,1 0,5 2,0 -1,4 -1,-1 -2,2 2,0 2,-2 3,0 1,2 0,4 -3,3 3,-2 2,-3 -1,3 2,-2 0,3 1,-2 3,-2 2,-3 2,3 -1,-3 3,-2 -1,-1 1,-1 0,-1 2,0 -2,-1 0,-2 2,0 -1,-1 2,-4 1,1 1,0 -2,2 2,-1 1,3 0,-1 2,3 -1,1 2,2 -2,1 3,0 0,2 1,0 1,1 -3,3 4,-1 -1,2 -2,2 3,-1 3,2 0,2 -3,1 3,1 0,1 2,2 0,2 -5,0 4,2 -1,0 2,1 -1,1 1,0 0,2 1,1 2,-1 1,2 1,-1 0,3 -1,3 3,-2 2,1 -2,3 3,-3 2,3 3,-1 3,3 -6,4 -5,1 -1,2 -1,0 1,1 -1,1 7,-5 4,-1 -2,-1 4,1 1,2 -2,2 1,1 4,-2 2,2 1,6 -2,1 2,0 -1,1 2,1 -6,5 -7,1 -7,8 -7,1 -5,-2 -17,1 -2,1 -1,5 -4,1 -7,6 -6,-1 5,1 0,3 -6,6 -4,2 -3,2 -3,3 -3,1 1,1 -3,2 5,-2 2,-4 5,-3 7,-3 4,-6 6,-5 7,-3 5,-1 5,2 1,1 -2,0 1,1 0,2 -4,2 -3,-1 -3,1 3,1 1,2 3,-2 1,1 -2,4 2,1 1,5 3,0 -1,1 2,1 4,1 4,-1 2,2 0,1 2,1 -12,3 0,2 -1,-1 -2,0 0,1 -5,5 -3,-1 0,-2 1,-3 -1,0 8,-5 1,2 0,-1 3,-1 -6,0 2,-3 -1,0 -1,1 -5,3 0,-1 -2,2 -3,-1 0,2 -1,1 -3,2 -2,-1 -1,2 -1,-1 0,-1 -2,4 -4,1 -3,6 1,1 -2,1 3,4 2,-1 -1,-1 1,2 -3,1 0,-1 -2,1 0,-1 -1,0 -1,2 -6,1 -5,3 0,-3 0,2 -1,2 1,1 0,3 0,-1 -4,6 0,-1 -3,-2 2,-3 -1,1 -1,2 3,6 -4,7 1,-5 -1,0 0,-2 -2,0 1,-1 -1,-1 0,-3 2,-1 -3,1 0,5 -1,-1 2,3 -4,-2 1,-3 -2,3 5,3 -1,1 -3,-3 4,3 -1,2 -1,-1 2,2 -4,-1 2,1 1,1 2,0 2,6 -2,-5 1,3 -1,-1 -2,2 -1,-1 0,1 3,0 0,2 1,-2 0,1 -2,2 -3,0 2,1 -1,1 -2,0 1,0 2,1 -4,1 -2,4 0,-1 -1,1 -3,1 -5,6 -3,0 0,2 -1,-1 0,1 -2,2 -1,5 6,20 -1,7 -3,1 -1,-1 1,0 -3,-3 -2,-5 -1,1 -2,-3 2,-2 -2,0 1,-5 -7,-6 -5,2 -1,-3 -1,0 -3,-1 1,0 -5,0 1,-1 -4,2 1,0 -1,-2 -1,1 -3,0 -3,1 -3,-1 0,2 2,-1 1,2 1,-1 0,1 -2,1 3,2 -1,1 -4,-3 0,3 -1,-1 -1,0 -3,0 0,-2 -2,-1 -2,1 -7,-1 0,-1 0,2 -4,1 1,-1 -1,-1 -2,4 -5,3 1,-1 -3,0 1,1 -3,1 1,1 -2,1 0,2 -2,0 2,1 0,3 1,3 -2,8 -1,8 2,5 0,1 -1,-3 2,6 6,9 3,0 3,3 9,-3 4,1 1,-1 0,-1 3,-2 1,-8 9,-2 6,0 1,2 -4,7 1,0 -1,6 -1,-2 -2,2 2,0 -2,8 -2,3 3,1 2,-1 4,1 8,-2 4,1 2,3 1,0 1,4 -1,3 0,6 -1,-2 0,1 0,4 -1,1 3,5 5,6 2,0 -1,-1 2,1 2,0 6,-3 2,0 6,2 5,5 -1,-2 6,-4 0,-4 0,1 1,-2 2,-3 3,1 -1,1 1,-3 4,0 8,-5 2,2 -4,2 2,4 -3,4 3,3 1,0 1,-2 -2,-4 0,-2 8,-2 -2,-2 1,-1 2,3 5,1 1,3 9,-1 5,3 6,-2 -3,-1 11,0 -5,1 1,2 1,-1 1,2 1,-1 2,2 0,-1 4,2 -2,3 -2,0 2,1 5,-1 6,4 1,2 -1,4 1,-2 2,0 4,3 0,3 1,-2 5,1 0,-1 6,0 2,1 -1,2 2,-2 4,1 4,3 0,2 1,-1 0,2 1,-1 1,1 3,9 3,2 0,2 -6,5 -3,6 -3,1 3,0 5,-3 2,5 5,-2 -2,4 2,-3 4,-2 0,-1 1,-2 3,0 9,3 1,1 1,-1 2,1 0,2 -1,1 2,-1 0,1 -2,4 2,-3 1,1 3,-2 9,3 6,-1 7,4 6,5 7,1 3,9 0,4 -2,5 -9,9 -4,7 -1,1 -1,-2 -1,1 -1,4 1,10 -1,8 -2,3 -1,6 -5,7 0,4 -3,1 -2,3 -4,1 -1,-2 0,2 -6,0 0,1 -4,2 -2,0 -4,3 -6,5 -3,0 2,1 -2,3 1,5 -1,7 -4,4 -5,9 -5,4 0,-1 3,-2 3,-5 0,-1 -2,1 -1,-2 0,3 -3,4 -3,9 -7,8 -3,1 -3,-1 -3,1 -4,-2 -3,0 -3,-4 1,-3 1,-1 -1,-3 0,3 -1,3 0,5 5,3 0,5 3,2 0,2 -4,7 -3,2 -7,2 -8,1 -3,-1 0,3 1,0 -1,5 0,4 -6,2 -5,-3 -1,1 0,7 3,2 2,-2 1,3 -2,2 -2,-3 -2,1 3,2 -4,4 0,4 -2,2 0,2 -2,0 -4,2 -2,5 0,2 3,4 4,1 1,3 -2,1 2,1 -8,7 -2,6 -1,1 -2,-2 0,1 -2,1 3,1 -2,1 -2,5 0,-1 1,4 -2,0 2,1 3,5 -4,-1 -1,2 -6,2 -1,7 -1,1 -4,-2 -1,-2 2,-1 1,2 2,-5 -4,2 -1,3 -3,-2 2,-3 5,-1 -5,-1 -2,4 -2,-2 2,-2 -2,1 -2,0 -1,-4 2,1 1,-1 1,1 2,-2 1,2 0,1 1,-1 0,-4 -3,-1 2,2 -4,2 -3,-3 1,0 0,-3 -4,-1 -1,-3 2,0 0,-2 4,4 1,-3 -2,2 -1,-1 1,-1 -3,-2 2,-2 1,1 -1,-2 0,-1 2,0 -1,-1 0,-3 -1,3 -1,0 1,-6 1,-1 -2,0 0,-3 5,1 -2,-3 -2,2 -2,-2 3,0 -2,-1 1,-2 0,-2 -3,-1 0,-1 -3,1 1,1 -1,-1 3,-3 -1,-2 4,-1 1,-2 0,4 -2,1 2,0 1,-3 0,5 1,-4 -1,-3 2,0 2,0 -2,-1 0,-1 3,-3 0,-1 -3,-2 1,-5 2,-1 0,-5 1,1 0,-3 -2,0 3,-3 -1,2 -2,-1 -3,1 -1,0 1,-1 -2,-3 4,-10 -2,-11 2,-1 2,-8 2,-3 3,-13 -1,-10 2,-5 -1,-4 3,-6 2,-12 0,-8 -1,-1 3,-8 -1,-9 -1,-6 -4,-3 0,-1 -17,-9 -3,-4 -2,-3 0,-2 -6,-10 -5,-12 -6,-8 -5,-3 2,-2 -2,-5 6,-5 1,-3 -1,-2 0,2 -1,-1 -1,2 -3,-2 1,-2 -1,-3 3,-2 -1,-2 2,-2 0,-3 5,-1 0,-2 2,-1 0,-2 3,-2 3,-5 -2,-1 2,-3 -2,-3 2,-1 -1,-2 0,-2 -5,-6 2,-2 1,1 -6,-3 -6,3 2,3 -1,1 -2,0 -1,-3 -1,2 -4,-3 -3,0 0,1 -2,-3 -1,0 1,1 -2,0 0,-3 -4,-2 -2,-2 -1,-1 2,2 -1,1 -3,-2 -1,-1 1,-2 -1,-1 1,-1 -9,-8 2,0 -1,-2 -4,1 -9,-3 -4,-1 -11,-9 -5,-1 1,0 -7,3 -6,-1 -14,-6 -5,-3 -7,-2 -2,-2 -4,-3 -4,-5 2,-1 -1,-1 1,-3 -2,-2 0,-3 -9,-9 1,0 -2,-1 -1,-2 1,0 -5,-2 1,-1 -2,1 0,-2 1,-1 -1,-2 -5,-4 0,-2 -3,-1 -2,-2 -5,-8 -2,-4 1,-2 -4,-2 -1,0 -4,-2 2,9 7,9 1,3 4,6 1,0 -1,-1 1,0 4,9 0,3 1,1 1,-1 1,1 3,3 0,1 -3,2 -1,-4 -8,-6 0,-3 -1,-3 -3,-2 -1,-2 -2,1 -6,-5 3,0 1,1 -1,-2 1,-2 -4,-5 -3,-2 -7,-17 -4,-3 -1,0 -1,-1 -9,-3 0,-3 -6,-7 1,-3 -3,-2 0,-1 0,-2 1,2 -1,-3 4,0 -4,-1 -1,2 -2,-1 1,-1 -4,-4 0,-5 -3,-3 2,-6 -3,-8 2,-6 1,-15 3,0 -3,-1 0,-2 -1,-1 2,-1 -2,0 -2,-9 3,1 5,1 1,1 -2,4 2,-4 0,4 -1,0 -1,1 2,0 1,-1 1,-5 -2,-2 0,-3 -3,-2 2,-2 -2,1 0,-3 -1,2 -2,-1 0,-1 1,1 1,-1 -2,0 0,-3 -1,3 -2,-1 -2,-4 1,-3 -1,3 -2,0 0,-1 0,1 -2,0 -2,-1 2,-1 -2,1 0,-3 -3,1 -3,-2 2,-3 3,-1 -3,0 -1,2 -1,-1 0,-4 2,-1 3,2 -2,-3 1,-3 -1,2 -3,3 -1,3 -1,-3 1,-2 -1,1 1,-4 -2,1 0,-3 -3,-3 1,-1 0,1 4,2 -3,-2 0,-1 1,-1 -2,0 -3,4 -3,-3 1,-3 2,-1 -2,1 -2,-2 4,-8 -1,-1 -1,4 0,-6 0,4 -2,4 -2,0 0,-3 1,-1 -1,-6 -4,2 0,2 -1,0 -1,-1 2,-3 1,-1 -2,-1 -3,-6 -3,0 -1,-4 2,0 -1,-2 1,0 -2,0 -2,-2 1,-3 -1,2 -3,-2 -3,-8 0,2 2,8 -4,-1 -1,-4 1,-1 -1,1 0,-2 0,2 -4,-2 0,2 2,0 2,3 -2,2 -4,-3 -5,-5 -5,-3 1,-4 1,3 0,-1 1,-1 -2,-1 -4,2 -4,-1 0,-2 -2,1 -5,-1 -6,1 0,-1 -3,-2 1,-3 -3,3 -2,-1 1,-2 -4,0 0,-1 -1,-1 0,-1 2,-1 -7,2 0,-3 -2,2 0,1 -1,1 1,1 -2,2 3,-1 0,1 -2,4 -3,0 -1,-1 -1,3 0,-1 -3,3 -1,0 -2,2 -3,1 -1,-2 4,-3 -2,1 -2,-1 2,-4 0,-4 4,-3 6,1 -4,-2 3,-3 -1,0 -2,2 -2,-1 -5,3 -4,7 -2,-1 2,3 -3,1 1,1 -2,0 -3,3 0,3 4,1 -5,5 0,2 -3,1 -6,5 -1,3 -8,4 -1,1 2,1 -6,3 -1,2 0,-2 -7,4 -1,-1 2,-1 -2,0 -2,3 -2,1 -1,-1 0,2 -2,-1 -1,2 0,-2 7,-6 2,-1 2,0 0,2 1,-1 2,0 -2,-1 2,-3 6,-4 1,1 1,-4 2,-2 2,0 -1,-2 1,-3 1,-1 -1,0 0,-2 2,-2 1,-4 -1,3 -5,2 -1,-2 0,-1 1,0 -1,-1 -2,1 0,5 -4,-5 -1,1 -2,-2 -4,3 -4,1 2,-2 1,-2 -2,-1 1,-3 -3,-7 2,-3 -3,4 0,2 -4,2 -3,-1 -3,-5 -2,-1 3,-3 2,1 -1,2 2,-2 1,2 2,-2 -2,-1 1,0 -1,-1 -1,1 -5,0 1,-2 -2,0 0,-1 -1,1 -1,-4 -1,0 -1,-1 2,0 -1,-1 2,-1 0,-2 2,-3 2,-1 0,-2 0,1 0,-3 1,-1 0,-1 2,-1 2,1 -1,1 1,0 1,0 5,-5 1,1 4,-1 1,-2 -1,-5 -2,-1 3,-2 0,-2 -1,-1 -3,1 -5,4 -1,-3 0,3 -3,-2 -5,1 -5,-1 -2,-1 0,-2 -2,-3 4,-1 -6,-2 -3,-2 7,-5 4,0 -1,-2 6,-3 4,0 -1,0 -1,4 1,1 8,1 2,-3 2,1 0,-1 -4,-1 -2,-4 -1,-1 1,-1 4,5 6,1 -1,-2 -2,-1 -2,1 -2,-1 0,-4 -8,-1 -2,-5 -6,-5 -6,-4 2,-1 0,-5 9,-1 3,-3 3,-7 5,-7 -1,2 4,-2 4,-4 0,3 1,1 1,-3 2,0 -3,-1 1,-2 2,-2 0,2 6,-1 7,-8 0,2 4,2 -3,3 1,1 2,-1 1,-3 3,2 -1,1 3,1 4,-1 4,1 -1,2 1,1 2,1 0,1 12,-1 7,4 8,1 5,2 6,-2 9,6 9,2 9,7 5,1 4,2 -1,-2 -2,-1 1,-1 -1,-1 1,-3 2,0 0,-2 3,0 1,-2 2,2 -1,3 4,-2 1,-3 3,0 -1,-1 2,0 3,-2 1,0 2,-3 3,1 2,-1 0,2 -5,4 -5,2 -2,2 -2,1 -3,5 1,1 -1,-1 4,0 -1,-3 4,-2 0,-2 2,0 0,1 1,-1 1,3 4,-7 5,-3 -1,2 0,2 1,-1 3,-5 3,-2 -3,-2 1,-2 4,4 2,7 4,5 2,0 1,-1 -1,-3 2,-4 -1,-1 2,-1 1,5 1,1 -1,3 0,1 4,-1 2,-5 4,0 5,2 4,4 6,1 7,4 5,1 -1,-2 2,0 4,2 4,5 0,2 -3,0 -2,1 -1,3 1,1 12,2 7,-2 4,-2 2,3 2,1 1,3 1,-2 3,4 0,1 -2,0 5,8 -2,-6 3,1 -4,-11 1,-2 6,-2 3,-5 -1,0 -2,1 -1,2 -4,0 -1,2 -2,0 -2,-1 2,-4 9,-4 2,1 2,5 4,5 4,-1 4,3 5,2 5,-2 6,1 3,-1 -1,-3 3,4 2,1 1,-1 0,-1 -2,-2 -2,1 -2,-5 3,0 0,-2 2,0 2,3 2,-1 -1,4 3,-3 -1,9 1,2 2,0 -1,1 1,0 1,2 -5,0 3,5 -1,-4 3,0 1,-4 -2,-5 1,-3 3,-1 6,-6 -1,0 -1,-5 -1,3 -2,0 2,-4 -1,-3 3,-1 -1,2 2,-1 -1,-2 -3,1 -2,-3 0,1 -6,-3 -2,-6 1,-3 2,0 0,-2 -2,0 -1,-6 2,-4 2,1 1,-2 -2,-1 3,-5 3,-1ZM441,234l-6,-2 1,-1 3,0ZM473,100l-4,-1 -1,-3 5,1 1,2ZM454,145l1,2 -1,2 -3,-3ZM436,150l-1,2 -2,3 -2,2 -3,1 -1,-3 2,-4ZM446,155l2,2 -3,6 -2,-2 0,-3 2,-3ZM384,0l0,5 -4,1 -9,-6ZM332,33l-4,-6 -3,-3 1,-3 6,-1 3,2 0,5ZM356,17l3,3 7,-2 2,1 1,2 -3,3 2,2 -3,1 -2,5 3,-1 3,4 -1,2 3,-1 0,4 -1,1 1,2 -1,2 1,3 -5,3 -2,0 -1,-3 -1,1 2,5 -3,2 -2,-1 -6,-11 -3,-2 -2,0 -4,-7 0,-3 2,-2 1,1 3,5 3,-1 1,-3 1,1 -2,-4 1,-1 2,0 -2,-2 -2,1 -3,-3 2,-2 2,3 -2,-5 2,-1 3,0 -1,-1ZM423,127l1,-2 2,3 3,0 6,5 2,5 -1,2 5,-1 2,3 -3,3 -6,-2 -1,-2 -3,-3 -6,9 -4,1 -1,-5 -6,1 1,-3 3,-2 -1,-5 3,-13 1,-1 1,1 0,3ZM464,93l2,2 0,8 -3,2 -5,1 -2,-5 1,-3 3,-4ZM447,22l5,-1 5,3 4,6 0,4 -7,-1 -7,2 -2,-1 -1,-6 -3,-1 0,-6 2,-1ZM381,0l66,0 -4,0 4,0 0,1 -2,2 -2,-1 1,1 -1,4 -4,0 -3,2 -5,-2 0,-4 -2,-1 1,2 -2,3 -3,1 -3,-1 0,1 -2,-1 -1,1 -4,-1 0,1 -4,1 -4,-1 0,-5 -2,2 0,-1 -2,2 -2,1 -5,-2 0,-2 -1,3 -2,0 -2,-3 0,-3 -22,0ZM319,0l12,0 -5,0 -2,1 -3,-1 -3,1 -2,-1 -3,2 -4,1 -6,5 -5,2 -4,-2 -2,-1 0,-2 7,-5 8,0 -30,0ZM386,14l4,3 5,-1 3,2 0,1 -5,9 1,1 -3,6 -10,0 2,1 1,3 -2,7 -5,0 0,-7 -2,-6 0,-12 1,-1 3,2 -2,-4 1,-2ZM367,77l1,0 4,4 2,5 3,1 -5,5 -5,-1 -4,-4 -2,1 -1,-2 -1,1 -2,-2 5,-4 0,-3 2,2 -1,-3 1,-2 2,0ZM291,38l4,-1 1,-5 3,0 6,4 -2,5 1,1 1,-2 1,1 4,-4 -2,-6 3,1 6,6 2,12 2,1 2,-4 -2,-3 -2,-15 1,-1 0,-2 4,3 1,-2 2,2 4,6 5,17 -1,7 5,6 2,1 0,-2 5,5 1,0 1,2 2,0 0,6 -2,-2 -1,2 -2,-2 -2,1 0,2 -4,-1 2,2 0,4 3,-4 1,0 1,6 -4,2 -7,-1 -1,1 -2,-1 0,-2 -5,-1 -1,-3 -1,0 -4,5 -4,1 -5,3 -15,2 -3,-3 0,-5 -9,-1 -4,-2 -2,-5 -1,-4 12,-2 8,1 5,-1 -10,-5 -10,1 -7,0 -3,-5 2,-2 9,-3 0,-2 3,0 -2,-1 -10,2 -1,-1 2,-2 -5,-1 -1,-4 4,-4 -2,-2 2,-3 4,-4 11,-7 2,1 1,4ZM268,14l2,-1 1,3 2,-4 5,1 8,8 1,4 -16,11 -2,6 -3,1 -2,10 -4,1 -1,0 -2,2 -4,2 -4,-7 -6,-5 -2,0 3,-8 1,-4 1,-1 -1,-3 5,-10 -2,-2 -2,-7 14,-3 9,5ZM449,208l-1,3 0,-3 -1,3 -2,0 1,-2 -2,2 3,-5 0,2 1,-3ZM363,18l-3,1 -2,-1 7,-4 1,2ZM447,75l-1,2 -2,0 1,2 -4,-2 2,-2 1,1ZM448,87l-1,-1 1,-1 3,-4 1,0 -2,5ZM458,83l-1,0 -1,-1 1,-2 2,1ZM428,121l2,1 0,1 -4,-1 -1,-4 3,2ZM415,100l-1,-1 0,-3 1,-3 1,2ZM554,243l-3,1 1,2 -4,7 -1,3 3,-4 0,2 3,-1 -3,3 2,-1 -1,2 3,0 1,0 -1,2 4,-3 0,2 2,-1 2,1 0,1 -3,2 2,1 -2,2 5,-2 -3,4 1,0 -1,2 0,1 4,-3 -1,4 1,-2 1,1 -2,6 -2,0 0,-3 -3,2 2,-4 -2,-3 -1,3 0,-1 -2,1 -2,4 -2,0 -1,-1 6,-4 -3,0 -1,1 -2,0 1,-2 -4,1 -7,-1 -4,1 -1,-1 1,-1 4,-4 -4,0 1,-1 1,1 1,-4 2,1 -1,-3 2,0 0,-2 4,-9 4,-4ZM904,62l-3,4 -2,0 -1,-2ZM905,66l-2,3 -1,-2 3,-2ZM878,78l2,1 0,4 -2,0 -2,2 -1,-1 1,-3 1,-1 0,-1ZM886,72l1,1 -1,2 -3,3 -2,0 4,-6 0,-2ZM870,90l2,-3 1,3 -2,2 -2,1 -1,0 -3,2 -2,0 0,-1 2,-2 2,0 2,-2 0,-5 2,-4ZM868,86l0,2 0,2 -4,-1 1,-2 1,1 0,-2 1,0 0,-1ZM667,0l82,0 -49,0 14,0 -13,0 6,0 1,3 -1,2 0,1 2,-6 2,0 3,8 0,4 -4,0 0,1 -2,1 -2,1 -4,-3 1,-3 -1,-2 0,3 -1,1 1,5 7,3 0,5 -5,1 -3,3 -4,-2 -4,-6 -3,2 -3,-3 3,4 -4,4 -2,1 -5,-3 3,3 -1,1 -3,0 0,2 13,-6 3,1 8,7 -1,11 -8,-5 -2,-8 -9,5 1,0 7,-3 0,5 -2,3 3,-1 9,7 1,2 1,1 -2,3 0,2 0,1 1,-2 2,-1 1,13 -3,1 -1,-5 -1,5 -3,0 -3,-3 -2,-7 -6,-5 -6,0 1,1 5,0 1,4 -5,3 -7,0 2,1 -1,3 -4,3 11,0 0,1 -4,3 -1,1 1,1 2,-3 7,-2 8,3 6,0 0,1 -3,2 0,1 -4,1 0,2 -2,0 0,2 -4,2 0,1 -2,3 -4,3 -12,5 -3,-1 -1,2 -3,-1 1,2 -2,0 -6,-4 1,5 -4,4 -5,10 -2,4 -2,2 -3,-2 1,3 -4,3 0,-2 -1,3 -2,-1 -3,3 -1,-2 3,-6 -4,-1 2,1 -2,4 -1,-1 1,3 -9,2 3,3 -3,2 -4,0 1,2 1,0 2,4 -2,3 -4,-1 3,2 1,0 1,4 -2,2 -2,4 -3,-1 2,2 -1,2 -5,0 4,2 -1,4 1,2 -2,2 1,1 -2,7 -1,2 -4,0 3,2 0,2 -1,2 -2,-1 1,1 -1,1 -2,-1 0,-3 -1,2 -4,-2 0,-1 3,-3 -3,2 -3,-1 1,-6 -4,4 -3,-1 -2,2 -1,-1 2,-2 -3,0 0,-2 -2,0 -2,-3 0,-3 2,-2 -4,1 1,-2 -4,-2 0,-3 3,-3 -3,2 -5,-9 0,-2 6,-2 -1,0 0,-1 -5,2 -1,-1 2,-3 4,-2 2,2 -1,-2 -2,-1 -1,-4 0,4 -2,2 0,-2 -2,6 -1,-2 -1,-8 -1,-2 4,-4 2,0 -3,0 -3,3 -3,-1 0,-4 -1,-1 9,-9 -8,7 -2,1 1,-6 1,-2 3,0 -6,-1 0,-2 0,-3 6,-4 8,2 -2,-1 0,-2 -3,1 -3,-1 -6,3 3,-7 7,1 2,-3 -5,1 -5,0 1,-4 2,-1 5,2 3,-2 0,-2 -2,1 1,-4 3,-1 -1,-1 -2,1 1,-6 2,-2 0,-1 0,-1 -8,-1 -4,-3 -4,-2 -2,-3 1,-2 6,1 6,4 3,1 1,-1 -3,-2 0,-3 -2,-2 3,0 -1,-2 -8,-1 0,-1 1,-2 5,-3 -4,0 -2,1 -2,0 2,-3 -1,0 -2,-5 1,-3 -2,1 2,6 -2,3 0,3 -4,1 -2,-1 -1,-2 1,-8 2,-3 -3,3 0,-2 1,-1 -1,-1 3,-2 1,-5 -2,-2 -1,2 -1,-2 1,-4 0,-2 -2,1 -1,-3 1,-3 -2,-6 -1,-1 -3,1 2,-1 0,-4 2,-1 -4,-6 -3,-2 -67,0Z';
+const WELT_BORD_D = 'M951,509l17,9 0,3 6,4M979,550l-3,3 -9,3 -13,-1M954,555l-2,-6 -2,-3 -4,-1M946,545l-9,-4M937,541l-5,-8 -2,-9M930,524l2,0 5,-4 -2,-5M935,515l2,0 0,-3 -2,-2M935,510l16,-1M761,380l0,1M761,381l0,7 -14,0 0,12 -4,1 -1,2 1,7 -18,0 -1,2M724,410l10,-1 4,-10 6,-5 5,-10 12,-2 0,-2M220,219l2,-4 0,-5 -7,-5 -8,-15 -7,-7 -2,-4 -9,7 -7,-9 -4,-2 -5,-1 0,-98M502,285l-3,-4 0,-9 -2,-1 -3,1 -2,-2 -6,13 -3,1 -1,1 -15,0 -8,9 -9,0 -2,1 1,3 -17,7 -1,-2 4,-9 -2,-11 -5,-3 1,-1 -3,-3 -2,0 -1,-2 -16,-9 -4,1 -7,-1 -3,1 -12,-4 -2,-5 -2,0 0,3 -123,0M368,388l-8,-2 -2,-6 -7,-9 -3,-2 -3,0 -3,4 -4,-1 -2,-2 -3,-5 -6,-6 -8,0 0,2 -12,0 -17,-6 0,-1 -11,1M1188,258l-3,5 -4,1 0,6 -2,3 -9,-2 -4,11 -11,4 4,10 -3,2 1,3M1157,301l-5,-3 -16,0 -6,-2 -3,1 0,3 -8,-2 -3,1 -1,3M1115,302l-8,5 -2,4 -2,0 -1,-3 -5,0 -1,-5 -3,0 1,-5 -6,-5 -12,2 -5,-6 -11,-7 -11,3 0,22M1049,307l-3,1 -3,-5 -3,-1 -5,1 -2,2M1018,277l-2,-1 0,-4 -2,-4 -4,0 -3,-4 2,-5 -1,-1 3,-8 5,4 0,-5 10,-7 7,-1 15,8 4,-3 7,0 6,4 1,-3 7,1 1,-3 -7,-5 4,-4 -1,-2 4,-2 -3,-5 2,-2 17,-3 2,-2 11,-2 4,-3 8,1 1,8 5,-2 6,3 -1,4 5,-1 11,-7 -2,3 6,5 10,18 2,-3 6,4 7,-2 9,9 6,-1 2,4M1115,302l2,0 -4,4 3,2 3,-1 6,3 -6,4 -3,0M1116,314l-2,0 -1,-2 1,-3 -6,2 -3,7 -4,-1 -1,3 3,1 1,4 -3,6M1101,331l-3,-1 -2,0M1096,330l0,-4 -11,-5 -8,-6 -2,-6 -6,-1 -2,-1 0,-5 -6,-3 -8,5 1,3 -5,0M1427,545l0,-15 0,-14M1355,544l1,1 0,1M1287,496l1,3 3,3 6,-1 5,-3 4,2 3,-1 6,-13 9,1M502,792l-7,-1 0,-16M544,643l-4,19M495,773l-15,-3 -1,-4 0,-5 -3,1 -2,-3 0,-7 3,-3 2,-4 -1,-3 4,-14 0,-4 1,-1 0,-2 -2,-1 1,-3 -2,-2 -1,-7 2,-1 -1,-7 3,-11 2,-2 -1,-11 3,-3 0,-5 3,-5 0,-5 -3,-9 2,-6 0,-4 1,-5 6,-8 -1,-2 1,-9 5,-2 1,-7M502,606l3,-4 6,1 3,4 2,-4 5,1M521,604l9,8 13,6 1,2 -5,7 10,3 3,-1 5,-4 0,-4M557,621l2,-1 3,3 0,3 -7,5 -11,12M491,583l2,6 3,2 -2,4 5,12 3,-1M487,586l3,-1 1,-2M937,541l-8,1 -3,3 1,2 -1,10 4,2 2,-1 0,5 -3,0 -4,-4 -3,-1 -1,-2 -3,1 -4,-1 -1,-2 -5,0 0,-1 -2,0M906,553l-8,0 -1,-16 -6,0 1,-2 -3,0 -3,1 -1,4 -7,0 -5,-10 -18,1M854,530l4,-4M858,526l5,-1 2,2 6,-7 0,-3 2,-5 5,-5 4,-17M882,490l0,-3 5,-4 13,4 2,-3 2,1 4,-2 2,1 4,-2 8,0M922,482l2,4 8,-1 5,5M937,490l0,5 2,0 -6,7 -2,9M931,511l-2,6M929,517l1,2 0,5M985,512l-3,-3 0,-16 4,-5M986,488l8,-5 6,0 12,-13M1012,470l5,-6 1,-9M951,509l0,-5 5,-7 -5,-11M951,486l3,-2 3,-3M957,481l2,1 2,4 3,0 5,3 7,1 5,-4 5,2M909,469l-5,-3 1,-5 -3,-5M902,456l-3,-7 -2,1 3,-7 -1,-1 3,-6 4,0 0,-18M906,418l0,-2 5,0 0,-9M911,407l53,0M971,425l-7,5 -2,12M962,442l-3,8 -7,8 -1,9M951,467l-1,-7 -2,-2 0,-6 -2,-1 -3,1 1,4 -5,6 -2,1 -4,-3 -4,4 -10,0 -4,-5 -4,1 -2,6 -3,1 3,2M902,456l-5,3 -4,5 -4,2 -5,0 0,1 -4,3 -12,3M868,473l1,-2 -2,-4 -5,-4 1,-2 6,0 -3,-4 0,-6 -2,-2M864,449l1,-3 -3,0 0,-3 -2,-1 2,-6 6,-4 3,-18 -4,-4 -1,-7M866,403l4,-3 36,18M481,417l0,5 -1,1 1,2M901,223l-8,0 -6,-1M895,216l6,3 0,4M1381,302l0,-1M1381,301l0,-3 2,0 1,-7 -2,-5 4,-3 6,2 8,-22 -7,2 -4,3 -7,0 -2,-6 -5,-5 -8,-2 -7,-21 -11,-5 -11,1 -4,4 3,2 0,4 -7,9 0,3 -6,5 -5,-3M1319,254l-6,1 -5,-3 -6,4 -10,3 -10,-1 -7,-7 -4,-1 -10,3 -7,-3 0,-5 -10,-3 -5,-3 -4,7 2,4 -5,5 -11,-2 -3,-3 -4,0 -4,-2 -15,9 -5,1M1190,258l-2,0M1016,305l-3,3 -7,-4M1006,304l-4,-4 -4,-1 -3,1 -7,-4 -10,-1M970,272l0,-3 2,-1 5,-1 -1,-6 2,-5 -9,-2 -3,-3 -3,1 -6,-3 -1,-4 -4,0 1,-4 -3,-4 -9,2M941,239l-2,-7 5,-1 1,-1 -4,-4 -4,-7 0,-6 -4,-2 -2,1 -1,-2 -5,-2M925,208l-2,-8 -2,-2M921,198l2,-2 -1,-8 3,-5 -1,-2M925,173l13,-17 2,-5 -7,-7 2,-6 -4,-8 3,-9 -5,-12 4,-8 -7,-8 1,-9M927,84l4,-1 7,-5M949,279l1,-1 6,3M927,84l2,-8 -6,-5 -7,4 -2,9 -4,5 -5,-3 -6,1 -5,-6 -2,3M892,84l-3,0 -1,8 -8,-2 -1,7 -4,0 -15,35 2,3 -2,4 -4,0 -3,9 0,13 3,4 -1,11 -6,11M873,635l2,-3 2,4 5,1 6,-3 0,-18M888,616l4,5 1,5 3,0 8,-8 4,2 6,0 1,-4 3,-1 3,-5 10,-7M931,603l8,1M939,604l3,10 -1,7M941,621l-3,0 -2,5 3,2 3,0 1,-2M943,626l3,0M929,636l-2,-1 -2,1 -5,5 3,4 5,-3 2,-4 -1,-2M408,423l-4,3M404,426l-8,0 0,3 -2,0 4,4 0,1 -6,0 -2,4 0,3M544,643l3,-1 14,10 3,4 -2,2 1,3M557,621l2,-9 -5,0 -2,-7 -9,-2 0,-6 -2,-3M541,594l2,0 -1,-3 2,-6 -1,-3 -2,-1 0,-4 -8,0 -2,-6 1,0 -1,-6 -5,-1 -7,-4 -5,-1 -5,-3 1,-8 -6,0 -7,5 -6,0M491,553l-5,0 1,-7 -4,3 -4,0 -2,-3 -2,0 0,-2 -4,-6 1,-3 3,-1 1,-6 9,-5 4,1M489,524l2,-14 -2,-4 0,-3 3,-1 0,-1 -2,-1 0,-3 8,1 2,-2 2,4 1,-1M503,499l2,3 4,-1 6,-3 0,-1 3,-2 -4,-1 0,-6 -2,-1 8,2 9,-4 2,-1 -1,-2M530,482l3,1 0,2 2,3 -2,5 2,4 5,2 5,-3 4,1M549,497l2,0 0,-3 7,1M558,495l7,1 5,-9M541,594l0,-1 -4,-2 -12,1 -4,12M491,583l3,-5 -2,-4 0,-3 2,-3 1,-8 -4,-7M443,520l-1,4 4,0 2,2 2,-1 4,-7 5,-2 5,-4 2,-3 -1,-3M465,506l1,-1 7,5 2,5 10,0 4,2 -3,4 3,3M465,506l-4,-3 -5,0 -1,-2 -5,-2M454,473l0,-2 3,-1 -1,-3M483,453l-3,1 -4,5 -2,6 3,0 1,3 0,5 2,1 8,1 4,3 9,0 -2,7 2,5 -2,3 2,2 2,4M431,469l1,-3 -1,-2 2,-1M419,456l8,2 1,-1M412,448l3,-1 -1,-2 3,-2 2,1 4,-4 2,1 5,-2M410,446l0,-2 -3,0 -4,-2M403,442l1,-3 4,-3M400,445l3,-3M404,426l-1,9 2,0M534,468l-3,3 1,3 -4,2 -1,3 3,3M546,479l-1,4 -2,1 -1,3 2,3 1,0 4,7M560,480l-2,4 2,5 -2,6M827,257l3,2 6,1 -3,9M833,269l-3,0 0,2 -3,4 0,3 2,-1 1,2M830,279l2,4 -2,2 1,5 3,1 -1,2M813,301l-5,0 -5,-2 -2,1 -8,-3 -1,-2M811,245l1,3 2,0 5,6 2,-1 4,3M825,256l1,1 1,0M931,603l-6,-2 -2,-5 -7,-6 -4,-7M912,583l8,1 9,-8 6,-3M935,573l0,2 4,0 7,4 -1,16 -6,9M888,616l0,-14 5,0 0,-16 10,-2 2,2 6,-3M911,583l1,0M852,581l8,-1 2,2 19,-1 3,2 11,1 8,-2M903,582l4,-1 4,2M727,434l1,-2 7,0 5,2 6,7M746,441l3,9M749,450l-10,0M739,450l-13,1M725,447l13,-1 0,-2 -3,1 -2,-1 -7,1M746,441l2,-4 5,1 5,-1 17,0 1,-3 -5,-41 7,0M778,393l30,20 1,3 5,2 0,3 5,-1M819,420l0,11 -3,5 -14,3M802,439l-7,0 -9,6 -4,1 -5,8 -1,6M776,460l-3,1 -1,-2 -2,2 -6,-1M764,460l-1,-2 -1,0 1,-3 -4,-4 -4,2 -4,-2 -2,1 0,-2M761,381l17,12M808,478l-1,-13 -4,-6 1,-2M804,457l6,-4M810,453l3,-2 3,3M816,454l0,7 -4,7 0,10M864,449l-1,0 0,1M863,450l-5,-5 -3,3 -6,-2 -9,3 -5,-3 -5,1 -6,-3 -6,2 -2,8M810,453l0,-3 -5,-1 -3,-6 0,-4M819,420l6,-2 28,-18M853,400l7,2 3,3 3,-2M863,450l2,2 -1,2 -4,4 -8,16 -3,2 -4,-2 -4,3 -3,7M868,473l-3,5 -1,6 7,8 0,3M871,495l0,2 -13,-2M858,495l-8,0M850,495l-7,0M805,479l-2,-4 0,-6 -3,-12M800,457l4,0M787,483l-1,-5 3,-9 -2,-6M787,463l0,-6 13,0M776,460l5,3 3,-1 3,1M766,486l0,-6 -4,-3 0,-6M762,471l1,-2 2,-2 -2,-5 1,-2M762,471l-3,2 -2,-5 -2,0M755,468l-2,0 0,-4 -2,-3 -6,1 -4,4M733,457l2,-3 4,-1 0,-3M749,475l6,-7M882,490l-6,-1 -5,6M909,469l13,13M858,526l-2,-2 -3,3M849,522l4,-2 -2,-3 5,-2 0,-2 2,2 4,1 2,-2 0,-7 -2,-2 1,-5 -4,-1 -1,-4M842,501l8,-1 0,-5M946,545l3,6 -2,5 1,3 -3,6 3,1M948,566l-14,4 1,3M903,582l-6,-6 0,-15 10,0 -1,-8M954,555l-2,4 2,5 3,2 2,3 0,6 -2,1 -1,3 -3,-3 0,-7 -5,-3M943,626l-1,-3 -1,-2M929,517l3,1 1,-3 2,0M959,354l-1,2M958,356l-2,-1 -1,4 2,0 -2,2 2,0M957,361l0,2 -2,8M955,371l0,-2 -3,-7M956,352l3,-1M959,351l0,3M960,344l2,0 1,3 -4,4M958,356l0,3 -1,2M842,367l-2,-10 -6,-6 -1,-4 3,-3 1,-4 0,-8M851,352l0,4 -7,5 0,4 -2,2M761,380l0,-6 16,-6 1,-2 6,-2 0,-4 10,-3 1,-2 -5,-14M842,367l2,6 -1,12 -2,2 5,9 2,-1 5,5M959,354l5,2 8,-5M972,351l2,6M974,357l-10,3 5,6 -2,2 -4,1 -3,3 -5,-1M1049,388l1,1M1051,393l-3,0 1,4 -2,1 -2,6M1045,404l-1,1 -13,-3 -2,-6M1028,394l-1,1 -1,-1M1015,375l-3,0 -1,-2 -4,0M1007,373l3,-5 3,0M972,351l10,-6 2,-10 4,-5M988,330l7,0 2,2 2,-1M999,331l3,6 3,2 0,3 -2,2 -1,4 3,5 5,3 3,3 -1,4 1,0 0,3 3,2M1007,373l-8,-1 -13,-10 -12,-5M1036,431l-1,-3 -4,-7M1031,421l13,-5 3,-9 -2,-3M1256,452l-1,-6 3,-4 10,0M1268,442l3,2 2,-3 4,2M1277,443l1,8 -8,3 2,3 -8,2M1254,478l-1,2 -3,0 -1,-2 -3,-2 -1,1M1238,462l5,-9 -3,-9 -4,-6 4,-4 -7,-11 2,-1 2,-4 3,-1 5,-3M1245,414l2,2 0,2 3,1 -1,9 5,-3 4,1 1,-2 3,0 3,4 1,4 3,4 -1,6M1245,414l1,-1 4,-4M1250,409l2,2 0,-6 2,0M1254,405l5,8 5,0 2,4 -4,3 5,2 10,13 1,3 -1,5M1211,413l-1,-4 2,1 0,-3M1212,407l2,-1 1,-9 3,1 2,-4 3,-9 6,-3 3,1 1,-6M1233,377l2,-1 4,4 0,8 -5,4 0,6 4,-1 2,4 2,1 -1,4 5,3 4,-1 0,1M1254,405l10,-2 4,-3 6,3 0,3 2,2 4,1M1370,323l0,1 -5,1 -2,2 -2,0M1352,315l9,-6 3,-5 2,2 4,1 -1,-4 7,-2 2,-3 3,3M1319,254l-6,12 1,2 7,0 4,-2 7,7 0,2 -10,0 -7,6 -6,2 -5,4 -7,-2 -2,4 2,4 -6,5 -19,5 -5,3 -2,-2 -6,0 -11,-4 -6,0 -14,-1 -4,-9 -9,-4 -11,-2 -1,-3 1,-7 -3,-6 -6,-2 -4,-3 -1,-5M1212,407l-2,-8 -2,0 0,3 -3,-2 6,-7 -11,-2 -1,-3 -5,-2 -2,3 3,2 -4,4 3,1 -1,3 3,8M1103,399l3,-3 10,0 -4,-11 -3,-2 5,-5 5,0 12,-15 0,-3 3,-3 -3,-3 -3,-8 2,-2 7,1 5,-1 4,-4M1146,340l5,6 -1,4 2,3 0,2 -3,0 1,5 10,7M1160,367l-2,2 -2,5 14,7 6,1 3,2 12,2 1,-7M1192,379l2,-1 1,3M1195,381l4,3 10,0 0,-3 -1,-2M1208,379l3,0 9,-7 4,1 3,-2 2,3 -1,2 5,1M1195,381l5,-4 8,2M1160,367l2,-1 4,2 7,4 1,2 7,3 11,2M1073,392l2,-5 6,-3 0,-2 -2,-1 0,-4 -4,-2 -4,-6M1071,369l7,3 11,-1 6,-2 0,-5 2,-2 4,0 0,-2 5,0 2,-2 0,-3 2,-3 3,-1 -2,-3 4,0 1,-4 2,-2 -1,-5 2,-3 15,-3M1134,331l3,2 2,5 7,2M1101,331l2,0 3,-1 2,1 1,-3 3,0 3,-5 2,2 1,6 1,2 7,-4 7,0M1133,329l1,2M1071,369l4,-5 -1,-3 -3,-1 -2,-7 2,-3 -2,-1 3,-10M1072,339l5,2 3,-1 1,-2 6,-3 1,-4 3,-1 1,-2 4,2M1116,314l-2,1 -5,-1 0,4 5,-1 5,2 8,-1M1127,318l2,5 4,1 0,5M1157,301l-8,5 -2,2 -5,1 -2,3 -5,0 -3,1 -4,3 1,1 -2,1M1072,339l0,-5 -4,0 -5,-5 -8,-3 -8,0 -3,3 -4,2M999,331l-2,-5 0,-1 -1,-7 3,-1M999,317l3,4 3,1M1005,322l2,0M1007,322l7,-5 1,2 -2,3 4,2M961,338l2,-2 0,-3 2,1 5,-2 6,1 12,-3M1005,322l-2,-4 -4,-1M999,317l-5,-4 0,-4M994,309l6,-1M1000,308l4,6 -1,1 4,3 0,4M892,84l13,14 0,17 1,4M941,239l-4,0 -1,5 -23,-4 -8,2M905,242l-2,-6 3,-2 -2,-8M904,226l5,0 4,-3 2,-4 3,-3 0,-3M918,213l2,-2 5,-3M932,284l-7,-2M925,282l3,-6 4,1 1,0 0,-2 -6,-9 -5,-3 -4,2M918,265l-7,3 -3,-1 -5,-1 -2,1M901,267l0,-2 -3,-1M898,264l1,-3 1,-2M900,259l1,1 -1,-3 4,-6 2,-1 -1,-8M900,259l-4,-2 -8,1 -2,-2 -2,1M884,257l-2,-4 -4,0 0,-2 -3,-1 -1,2 -2,-2 0,-2 -3,0 -2,-2M867,246l-4,-14 1,-2 -1,-3M901,223l2,0 1,3M875,266l0,2 -2,0 0,2 -1,4M872,274l-7,3 -4,-1M861,276l-6,-2 -1,-2 -5,2 -3,0M846,274l-4,-2 1,-2M843,270l3,1 1,-2 7,-1 3,2 0,-5 3,-4M860,261l4,2 4,-3 7,3M875,263l0,3M901,267l-3,2 -5,8 -3,1M890,278l-3,0 -3,2M884,280l-2,1 -4,-1 -4,-4M874,276l-1,-2 -1,0M875,266l4,2 13,-6 6,2M925,282l0,-8 -7,-9M927,293l-6,-3 -7,3 -12,0 -1,-3M901,290l-1,-1 1,-1 -1,-1 -2,2 -2,-2 -1,-3 -2,-1 -3,-5M894,210l5,-3 11,0 8,6M908,196l4,-2 6,4 3,0M867,246l-3,0 -10,5 2,5 4,5M843,270l-5,-2 -1,1 -4,0M827,257l1,-3 -1,-2M827,252l0,-4M827,248l0,-8 2,0 1,-2 1,-9M838,218l3,1 3,-1M924,303l-3,0 -5,1M916,304l0,3 -4,1 -3,-2 -7,1M902,307l0,-4 -3,-1M899,302l3,-6 -2,-2 1,-4M916,304l2,2 -2,4M890,317l3,-7M893,310l9,-3M985,306l4,0 5,3M886,304l2,-5 0,1 1,0M889,300l3,4M892,304l0,5 1,1M884,280l2,4 -2,2M884,286l-8,-2 -3,1 -2,-1 -1,3 9,10 3,3M882,300l0,1M861,282l4,-1 3,2 2,-5 4,-2M846,274l0,2 -2,1 -3,-1 -1,3 -3,-1 -5,3 -2,-2M825,256l1,-3 1,-1M815,244l3,1 4,-2 5,5M760,304l3,-2 1,3 6,-1 2,3 -2,2 -1,8 -2,0 1,3 -1,4 2,2 -2,3 0,2M766,216l1,5 -1,4 6,1M861,276l0,3 1,3M1000,308l1,-1 6,2 -2,-4 1,-1M1308,485l2,2 1,-1 2,0 0,-5M875,263l9,-6M991,449l-1,1 -2,0M988,450l-6,-7 -4,-2 -4,-1 -3,1 -3,-2 -1,3 -5,0M990,433l2,-2 1,-4 2,1 13,1 1,1 2,-1 3,-4 4,-2 13,-2M951,342l-6,0M911,407l0,-35 -1,-4 0,-5 2,-3M957,481l-6,-8 -2,-2 -3,0 5,-4M988,450l-3,4 1,3 4,0M990,457l-1,2 5,6 15,5 3,0M992,455l-2,2M935,510l-2,1 -2,0M937,490l2,-2 3,1 6,-1 3,-2M884,286l2,0 -1,3 2,2 -2,3M885,294l-2,2 -1,4M892,304l4,-2M896,302l1,0 2,0M896,302l1,-3 -4,-3 -3,3M890,299l-5,-5M890,299l-1,1';
 
 const weltPlayable = (r) => {
   if (!r || r.status !== 'gebaut') return false;
@@ -13238,94 +13351,84 @@ const weltGardenMeta = (k) => {
   } catch (e) { return { saved: false, active: false }; }
 };
 
-// Hochwertige, geschichtete Papierschnitt-Weltkarte (Siebdruck-Atlas, ohne externe Bilder)
-const weltMapSVG = (selK) => {
-  const sea = '#dde6e4', seaDeep = '#d0dcda', grat = '#c2d0ce';
-  const landA = '#cfc8ae', landB = '#c3bc9f', landSh = '#adb4aa';
+const weltMapSVG = (selK, pal) => {
+  const [cSea, cMid, cLand, cInk, cAcc] = pal;
+  const activeK = typeof REGK !== 'undefined' ? REGK : 'sued';
 
-  // Vereinfachte, organische Weltküsten (Robinson-ähnliche Projektion, 720×350)
-  const paths = [
-    // Nord- & Mittelamerika
-    'M48,74 C64,52 96,42 134,42 C164,42 192,48 214,62 C228,72 238,84 226,96 C214,104 206,112 198,126 C188,140 176,144 166,142 C158,140 156,154 164,166 C172,178 180,188 174,196 C166,192 154,184 142,172 C132,160 124,148 112,138 C98,128 84,112 68,98 C56,88 42,84 48,74 Z',
-    // Grönland
-    'M252,26 C276,20 302,26 306,42 C308,56 292,70 274,72 C258,74 246,60 248,44 C248,34 246,28 252,26 Z',
-    // Südamerika
-    'M176,196 C198,192 222,202 238,220 C252,236 248,256 234,274 C222,292 208,312 196,322 C188,318 184,302 182,282 C180,260 174,242 168,226 C164,212 166,198 176,196 Z',
-    // Island
-    'M308,58 C316,55 326,57 328,63 C328,68 318,70 310,67 C305,65 304,60 308,58 Z',
-    // Britische Inseln
-    'M338,84 C344,78 350,82 349,92 C348,98 340,98 337,93 C335,89 335,86 338,84 Z',
-    // Kontinentaleuropa + Skandinavien + Italien
-    'M342,96 C348,88 358,82 362,68 C366,54 382,42 400,44 C414,46 420,58 414,70 C406,80 416,84 426,86 C428,96 426,112 418,122 C406,126 396,120 388,116 C384,122 380,128 376,126 C372,122 374,116 370,114 C362,118 352,120 342,118 C334,116 334,106 342,96 Z',
-    // Afrika
-    'M336,136 C356,128 386,126 410,136 C424,142 434,158 442,174 C448,186 458,192 454,204 C446,216 438,236 428,256 C418,274 406,292 392,294 C382,290 374,274 370,254 C364,234 358,216 344,204 C332,194 326,176 328,158 C330,146 330,138 336,136 Z',
-    // Madagaskar
-    'M452,248 C458,244 462,254 460,266 C458,276 452,278 449,268 C447,260 448,252 452,248 Z',
-    // Asien + Indien + SO-Asien
-    'M414,54 C456,40 526,38 592,48 C638,56 668,74 656,92 C642,102 628,108 614,114 C604,124 602,140 594,156 C582,168 566,174 556,184 C548,192 544,186 538,176 C530,186 526,198 520,198 C514,192 508,174 498,164 C484,158 470,164 456,160 C442,154 432,146 422,138 C416,132 412,124 416,116 C422,104 420,88 412,74 C406,66 406,58 414,54 Z',
-    // Japan-Inseln
-    'M612,104 C618,98 624,102 622,110 C620,118 616,124 610,128 C606,124 608,112 612,104 Z',
-    // Indonesien / Sumatra / Java / Borneo (dezent)
-    'M564,202 C576,204 588,210 598,212 C596,216 584,214 568,208 Z M602,196 C612,194 618,202 614,210 C606,212 598,204 602,196 Z',
-    // Australien
-    'M576,244 C598,236 626,238 644,252 C656,264 652,286 634,296 C614,302 588,296 574,284 C564,272 564,252 576,244 Z',
-    // Neuseeland
-    'M668,298 C674,294 678,302 674,312 C670,316 664,310 668,298 Z'
-  ];
+  // Feines Mercator-Gradnetz (Äquator, Wendekreise, ±30°, 60°N, Längengrade alle 30°)
+  const lats = [60, 30, 23.44, 0, -23.44, -30].map((lt) => {
+    const y = weltXY(lt, 0)[1], eq = lt === 0, trop = Math.abs(lt) === 23.44;
+    return '<line x1="0" y1="' + y + '" x2="' + WELT_W + '" y2="' + y + '" stroke="' + cMid + '"'
+      + ' stroke-width="' + (eq ? 2 : 1.1) + '"'
+      + (eq ? ' stroke-dasharray="10 8" opacity="0.72"' : trop ? ' stroke-dasharray="5 9" opacity="0.45"' : ' opacity="0.34"') + '/>';
+  }).join('');
+  const lons = [-150, -120, -90, -60, -30, 0, 30, 60, 90, 120, 150].map((ln) => {
+    const x = weltXY(0, ln)[0];
+    return '<line x1="' + x + '" y1="0" x2="' + x + '" y2="' + WELT_H + '" stroke="' + cMid + '" stroke-width="' + (ln === 0 ? 1.5 : 1) + '" opacity="' + (ln === 0 ? 0.5 : 0.25) + '"/>';
+  }).join('');
 
-  // Feines Gradnetz
-  const grid =
-    '<line x1="0" y1="194" x2="720" y2="194" stroke="' + grat + '" stroke-width="1" stroke-dasharray="4 4"/>'
-    + '<line x1="0" y1="138" x2="720" y2="138" stroke="' + grat + '" stroke-width="0.7" opacity="0.65"/>'
-    + '<line x1="0" y1="250" x2="720" y2="250" stroke="' + grat + '" stroke-width="0.7" opacity="0.65"/>'
-    + '<line x1="180" y1="0" x2="180" y2="350" stroke="' + grat + '" stroke-width="0.7" opacity="0.45"/>'
-    + '<line x1="360" y1="0" x2="360" y2="350" stroke="' + grat + '" stroke-width="0.7" opacity="0.45"/>'
-    + '<line x1="540" y1="0" x2="540" y2="350" stroke="' + grat + '" stroke-width="0.7" opacity="0.45"/>';
-
-  // Kleiner gestempelter Kompass im Südpazifik
-  const compass = '<g transform="translate(66,288)" opacity="0.7">'
-    + '<circle r="20" fill="#ebe7d8" stroke="#8f8978" stroke-width="1.2"/>'
-    + '<polygon points="0,-15 4,0 0,3 -4,0" fill="#b55d3a"/>'
-    + '<polygon points="0,15 4,0 0,-3 -4,0" fill="#6f6a5f"/>'
-    + '<text y="-23" text-anchor="middle" font-size="9" font-weight="800" fill="#5e594f">N</text>'
+  // Dezenter Atlas-Kompass unten links im Südpazifik (streng in den 5 Regionsfarben)
+  const compass = '<g transform="translate(132,676)">'
+    + '<circle r="46" fill="' + cLand + '" stroke="' + cInk + '" stroke-width="2.2" opacity="0.92"/>'
+    + '<circle r="38" fill="none" stroke="' + cMid + '" stroke-width="1.2" stroke-dasharray="4 4"/>'
+    + '<polygon points="0,-34 9,0 0,6 -9,0" fill="' + cAcc + '"/>'
+    + '<polygon points="0,34 9,0 0,-6 -9,0" fill="' + cInk + '" opacity="0.75"/>'
+    + '<polygon points="34,0 0,8 -6,0 0,-8" fill="' + cMid + '" opacity="0.7"/>'
+    + '<polygon points="-34,0 0,8 6,0 0,-8" fill="' + cMid + '" opacity="0.7"/>'
+    + '<circle r="4" fill="' + cSea + '"/>'
+    + '<text y="-54" text-anchor="middle" font-size="22" font-weight="800" fill="' + cInk + '" letter-spacing="1">N</text>'
     + '</g>';
 
-  // Zweischichtiger Papierschnitt: weicher Versatzschatten + Landfläche
-  const shadows = paths.map((d) => '<path d="' + d + '" transform="translate(2,3)" fill="' + landSh + '" opacity="0.45"/>').join('');
-  const lands = paths.map((d, i) => '<path d="' + d + '" fill="' + (i % 2 ? landB : landA) + '" stroke="#fbf7ec" stroke-width="1.1"/>').join('');
-
-  // Beschriftete Pins mit feinen Hilfslinien (damit Europa nie überlappt)
+  // Pins & saubere Hilfslinien (ohne Klassenname „act“, damit globale Button-Stile nicht stören)
   const pins = WELT_REG.map((r) => {
-    const active = r.k === (typeof REGK !== 'undefined' ? REGK : 'sued');
+    const [x, y] = weltXY(r.lat, r.lon);
+    const active = r.k === activeK;
     const play = weltPlayable(r);
     const sel = r.k === selK;
-    const fill = active ? '#2f6b3e' : play ? '#c46336' : r.status === 'wip' ? '#8c816c' : '#b2aa99';
-    const leader = '<line x1="' + r.x + '" y1="' + r.y + '" x2="' + r.lx + '" y2="' + (r.ly - 3) + '" stroke="' + (play ? '#5d5546' : '#8f8878') + '" stroke-width="' + (sel ? 1.5 : 1) + '" opacity="' + (play ? 0.8 : 0.45) + '"/>';
-    const ring = (active || sel) ? '<circle cx="' + r.x + '" cy="' + r.y + '" r="' + (sel ? 11 : 9) + '" fill="none" stroke="' + (active ? '#2f6b3e' : '#8b4e2f') + '" stroke-width="1.8" opacity="0.8"/>' : '';
-    const tx = r.al === 'start' ? r.lx + 3 : r.lx - 3;
-    return '<g class="wkPin' + (play ? ' ok' : ' dim') + (active ? ' act' : '') + (sel ? ' sel' : '') + '" data-wk="' + r.k + '" tabindex="0" role="button" aria-label="' + esc(r.local + ' (' + r.status + ')') + '">'
+    const fill = (active || sel) ? cAcc : play ? cInk : cMid;
+    const rad = sel ? 14 : active ? 12.5 : play ? 10.5 : 8.5;
+    const lineOp = (sel || active) ? 0.9 : play ? 0.72 : 0.45;
+    const leader = '<line x1="' + x + '" y1="' + y + '" x2="' + r.lx + '" y2="' + (r.ly - 6) + '" stroke="' + (sel ? cAcc : cInk) + '" stroke-width="' + (sel ? 3 : 1.8) + '" opacity="' + lineOp + '"/>';
+    const ring = (sel || active)
+      ? '<circle cx="' + x + '" cy="' + y + '" r="' + (sel ? 24 : 20) + '" fill="none" stroke="' + cAcc + '" stroke-width="' + (sel ? 3.5 : 2.5) + '" opacity="' + (sel ? 0.92 : 0.55) + '"/>'
+      : '';
+    const tx = r.al === 'start' ? r.lx + 6 : r.lx - 6;
+    const lblCol = sel ? cAcc : (active || play) ? cInk : cInk;
+    return '<g class="wkPin' + (play ? ' ok' : ' dim') + (active ? ' is-act' : '') + (sel ? ' sel' : '') + '" data-wk="' + r.k + '" tabindex="0" role="button" aria-label="' + esc(r.local + ' (' + r.status + ')') + '">'
       + leader + ring
-      + '<circle cx="' + r.x + '" cy="' + r.y + '" r="' + (active ? 6 : play ? 5.2 : 4) + '" fill="' + fill + '" stroke="#fbf7ec" stroke-width="1.8"/>'
-      + '<text x="' + tx + '" y="' + r.ly + '" text-anchor="' + r.al + '" class="wkLbl' + (active ? ' act' : '') + (play ? ' play' : '') + '">' + esc(r.local) + '</text>'
+      + '<circle cx="' + x + '" cy="' + y + '" r="' + rad + '" fill="' + fill + '" stroke="' + cSea + '" stroke-width="3.6"/>'
+      + (sel ? '<circle cx="' + x + '" cy="' + y + '" r="4.5" fill="' + cSea + '"/>' : '')
+      + '<text x="' + tx + '" y="' + r.ly + '" text-anchor="' + r.al + '" fill="' + lblCol + '" stroke="' + cSea + '" stroke-width="8" stroke-linejoin="round" paint-order="stroke" class="wkLbl' + (sel ? ' sel' : '') + (active ? ' is-act' : '') + (play ? ' play' : '') + '">' + esc(r.local) + '</text>'
       + '</g>';
   }).join('');
 
-  return '<svg class="wkMap" viewBox="0 0 720 350" role="img" aria-label="Weltkarte der Gartenregionen">'
-    + '<defs><radialGradient id="wkSea" cx="50%" cy="48%" r="65%"><stop offset="0%" stop-color="' + sea + '"/><stop offset="100%" stop-color="' + seaDeep + '"/></radialGradient></defs>'
-    + '<rect x="0" y="0" width="720" height="350" rx="12" fill="url(#wkSea)"/>'
-    + grid + shadows + lands + compass + pins + '</svg>';
+  return '<svg class="wkMap" viewBox="0 0 ' + WELT_W + ' ' + WELT_H + '" role="img" aria-label="Mercator-Weltkarte der Gartenregionen">'
+    + '<rect x="0" y="0" width="' + WELT_W + '" height="' + WELT_H + '" rx="20" fill="' + cSea + '"/>'
+    + lats + lons
+    + '<path d="' + WELT_LAND_D + '" transform="translate(4,5)" fill="' + cMid + '" fill-rule="evenodd" opacity="0.38"/>'
+    + '<path d="' + WELT_LAND_D + '" fill="' + cLand + '" fill-rule="evenodd" stroke="' + cInk + '" stroke-width="1.4" stroke-linejoin="round"/>'
+    + '<path d="' + WELT_BORD_D + '" fill="none" stroke="' + cInk + '" stroke-width="0.95" stroke-linejoin="round" opacity="0.28"/>'
+    + compass + pins
+    + '<rect x="1.5" y="1.5" width="' + (WELT_W - 3) + '" height="' + (WELT_H - 3) + '" rx="20" fill="none" stroke="' + cInk + '" stroke-width="3" opacity="0.45"/>'
+    + '</svg>';
 };
 
 const weltDialog = (selK) => {
   const curK = selK || (typeof REGK !== 'undefined' ? REGK : 'sued');
   const sel = WELT_REG.find((r) => r.k === curK) || WELT_REG[0];
+  const pal = weltPalette(sel.k);
   const selPlay = weltPlayable(sel);
   const selMeta = weltGardenMeta(sel.k);
   const badge = sel.status === 'gebaut' ? (selMeta.active ? 'Aktiver Garten' : 'Spielbar') : sel.status === 'wip' ? 'In Arbeit' : 'Geplant';
 
-  let h = '<div class="kicker">Weltatlas · Regionen & Reise</div><h2 id="dlgT">Weltkarte & Meine Gärten</h2>';
-  h += weltMapSVG(sel.k);
-  h += '<div class="wkLeg"><span><i class="d act"></i>Aktiv</span><span><i class="d play"></i>Spielbar</span><span><i class="d wip"></i>In Arbeit</span><span><i class="d plan"></i>Geplant</span></div>';
+  const pStyle = '--wp0:' + pal[0] + ';--wp1:' + pal[1] + ';--wp2:' + pal[2] + ';--wp3:' + pal[3] + ';--wp4:' + pal[4];
+  const swatches = '<span class="wkPal" title="5 Farben der Palette von ' + esc(sel.local) + '">'
+    + pal.map((c) => '<i style="background:' + c + '" title="' + c + '"></i>').join('') + '</span>';
+
+  let h = '<div class="wkWrap" style="' + pStyle + '">';
+  h += '<div class="kicker">Weltatlas · Mercator & Regionen</div><h2 id="dlgT">Weltkarte & Meine Gärten</h2>';
+  h += weltMapSVG(sel.k, pal);
+  h += '<div class="wkLegRow"><div class="wkLeg"><span><i class="d is-act"></i>Aktiv</span><span><i class="d is-play"></i>Spielbar</span><span><i class="d is-wip"></i>In Arbeit</span><span><i class="d is-plan"></i>Geplant</span></div>' + swatches + '</div>';
   h += '<div class="wkInfo"><div><b>' + esc(sel.local) + '</b> <span class="wkEra">' + esc(sel.de) + (sel.era && sel.era !== 'offen' ? ' · ' + esc(sel.era) : '') + '</span><p>' + esc(sel.note) + '</p></div>'
     + '<span class="wkBadge ' + sel.status + '">' + badge + '</span></div>';
   if (selPlay && !selMeta.active) {
@@ -13339,11 +13442,11 @@ const weltDialog = (selK) => {
       : m.saved ? 'Gespeichert · Jahr ' + m.year + (m.beds ? ' · ' + m.beds + ' Beete' : '')
       : r.status === 'wip' ? 'Gerüst vorhanden — kommt als Nächstes'
       : 'Noch nicht gestartet';
-    h += '<button class="wkCard' + (m.active ? ' act' : '') + (play ? '' : ' dim') + '" data-wk="' + r.k + '">'
+    h += '<button class="wkCard' + (m.active ? ' is-act' : '') + (r.k === sel.k ? ' sel' : '') + (play ? '' : ' dim') + '" data-wk="' + r.k + '">'
       + '<div><b>' + esc(r.local) + '</b><span>' + esc(sub) + '</span></div>'
       + '<em class="wkTag ' + r.status + '">' + (m.active ? 'Aktiv' : play ? 'Öffnen' : r.status === 'wip' ? 'In Arbeit' : 'Geplant') + '</em></button>';
   });
-  h += '</div>';
+  h += '</div></div>';
 
   modal(h, (el) => {
     dlg.classList.add('wide');
@@ -13729,7 +13832,7 @@ const feederTap = (d) => {
   if (feedFull(d)) return 'Das Futterhaus ist voll. Finken, Sperlinge und Meisen kommen gern, im Winter auch seltene Gäste.';
   if (!feedSeason(d)) return 'Das Futterhaus wartet auf den Winter. Gefüttert wird von November bis März, im Sommer finden Vögel genug.';
   CMD.feed();
-  if (isCozy()) { figDo({ x: FEED.x + 0.3, z: FEED.z + 0.3 }, 'basket', 'Frisches Futter für die Vögel.', heartSm); return ''; }
+  if (isCozy()) { figDo({ x: FEED.x + 0.3, z: FEED.z + 0.3 }, 'basket', sayV('feed'), heartSm); return ''; }
   return 'Futter nachgefüllt. Es reicht etwa eine Woche.';
 };
 // Bild einer Art; noch nie gesehen: nur der Umriss

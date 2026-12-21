@@ -26,7 +26,7 @@ const feederTap = (d) => {
   if (feedFull(d)) return 'Das Futterhaus ist voll. Finken, Sperlinge und Meisen kommen gern, im Winter auch seltene Gäste.';
   if (!feedSeason(d)) return 'Das Futterhaus wartet auf den Winter. Gefüttert wird von November bis März, im Sommer finden Vögel genug.';
   CMD.feed();
-  if (isCozy()) { figDo({ x: FEED.x + 0.3, z: FEED.z + 0.3 }, 'basket', 'Frisches Futter für die Vögel.', heartSm); return ''; }
+  if (isCozy()) { figDo({ x: FEED.x + 0.3, z: FEED.z + 0.3 }, 'basket', sayV('feed'), heartSm); return ''; }
   return 'Futter nachgefüllt. Es reicht etwa eine Woche.';
 };
 // Bild einer Art; noch nie gesehen: nur der Umriss

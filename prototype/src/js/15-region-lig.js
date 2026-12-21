@@ -115,8 +115,16 @@ REGDEF.lig = (S) => ({
     metalltisch: { n: 'Mosaiktisch', c: '#e0c094', c2: '#4b736c' },
     dusche: { n: 'Mauerdusche', c: '#d4a36e', c2: '#6d827a' }
   },
-  // Kleidung: Strohhut, Sonnenhut, Kappe, Regenkapuze (aus docs/regionen/ligurien.txt Abschnitt 10)
-  chr: { hats: ['stroh', 'sonne', 'kappe', 'kapuze'] },
+  // Kleidung: Strohhut, Sonnenhut, Kappe, Regenkapuze + eigenes Standard-Outfit (docs/regionen/ligurien.txt Abschnitt 10)
+  chr: {
+    hats: ['stroh', 'sonne', 'kappe', 'kapuze'],
+    def: {
+      top: 5, topArt: 'hemd', pattern: 'uni',
+      pants: 'hose', pantsC: 0,
+      boots: 2, bootArt: 'sandale',
+      hat: 'stroh', extra: 'halstuch'
+    }
+  },
   // Endliche Wasserknappheit: Zisterne (1200 l), 80 % Dachabfluss (Mönch-/Nonnenziegel), kein endloser Leitungswasser-Rückfall
   waterCap: 1200,
   roofCatch: 0.8,
@@ -167,23 +175,70 @@ REGDEF.lig = (S) => ({
   },
   // Möwen vom Meer, im Sommer Zikaden, Kirchenglocken
   amb: [{ k: 'moewe', von: 1, bis: 366, p: 1 }, { k: 'zikade', von: 150, bis: 260, p: 2 }, { k: 'glocke', von: 1, bis: 366, p: 0.3 }],
-  // Geprüfte italienische Sprechblasen (E7 / E9 — ohne Übersetzung, natürlicher Alltagston)
+  // Vollständige, geprüfte italienische Sprechblasen (E7 / E9 — alle 75 SAYS-Schlüssel, null Deutsch-Rückfälle!)
   say: {
-    cover: ['Una bella coperta per la terra.', 'Così la terra resta protetta.', 'Riposa bene, orto mio.'],
+    // Arbeit im Beet
+    cover: ['Una bella coperta di foglie per la terra.', 'Così la terra resta protetta.', 'Riposa bene, orto mio.'],
+    empty: ['Svuotiamo la cisterna prima del gelo.', 'Vuota non si spacca con la tramontana.', 'Arrivederci alla primavera, acqua.'],
+    mend: ['Crepa riparata, tiene di nuovo!', 'Una toppa e torna come nuova.', 'Così non si perde una goccia.'],
+    poop: ['Oh no, gatta! Non nell\'orto!', 'Guanti e via, ma non nel compost.', 'La lettiera è da un\'altra parte, eh!'],
+    net: ['Rete sopra, le fragole sono per noi.', 'Tesa bene, così nessun uccello si ferisce.', 'Oggi niente merende per i merli.'],
+    twigs: ['Qualche rametto e la gatta non scava più.', 'Qui dormono solo i semi, micio.', 'Rametti in fila, terra al sicuro.'],
+    nest: ['Una casetta per le cinciallegre!', 'Benvenute, piccole cacciatrici di bruchi.', 'Con vista sugli ulivi, naturalmente.'],
     water: ['Poca acqua, ma dritta alle radici.', 'Piano piano, che l\'acqua è preziosa.', 'Ecco da bere per le piante.', 'La cisterna scende, usiamola bene.'],
-    comp: ['Compost fresco, oro nero per le fasce.', 'Nutrimento naturale per la terra.'],
-    leaf: ['Via le foglie secche.', 'Così la pianta respira meglio.'],
-    slug: ['Via le lumache dall\'insalata!', 'Fuori dall\'orto, piccole!'],
-    tie: ['Legato bene contro il libeccio.', 'Così non si spezza col vento.'],
-    fleece: ['Un po\' di tessuto se arriva la tramontana.', 'Stanotte fa fresco, meglio coprire.'],
-    turn: ['Giriamo il compost, aria nuova!', 'Fatica fatta, la terra ringrazia.'],
-    roof: ['Un piccolo riparo per i pomodori.', 'Pronti anche per l\'acquazzone.'],
-    cut: ['Togliamo le femminelle ai pomodori.', 'Tutto il sole ai frutti.'],
+    spray: ['Via gli afidi, solo con acqua!', 'Una bella doccia fresca.', 'Le coccinelle faranno il resto.'],
+    comp: ['Compost fresco, oro nero per le fasce.', 'Nutrimento naturale per la terra.', 'Un po\' di forza per l\'orto.'],
+    leaf: ['Via le foglie secche.', 'Così la pianta respira meglio.', 'Niente foglie malate nel compost.'],
+    slug: ['Via le lumache dall\'insalata!', 'Fuori dall\'orto, piccole!', 'Non la mia lattuga, stasera.'],
+    tie: ['Legato bene contro il libeccio.', 'Così non si spezza col vento.', 'Un nodo saldo e via.'],
+    fleece: ['Un po\' di tessuto se arriva la tramontana.', 'Stanotte fa fresco, meglio coprire.', 'Al riparo fino a domani mattina.'],
+    turn: ['Giriamo il compost, aria nuova!', 'Fatica fatta, la terra ringrazia.', 'Sotto sopra, così matura prima.'],
+    roof: ['Un piccolo riparo per i pomodori.', 'Pronti anche per l\'acquazzone.', 'Foglie asciutte, pomodori sani.'],
+    cut: ['Togliamo le femminelle ai pomodori.', 'Tutto il sole ai frutti.', 'Che profumo di foglie di pomodoro!'],
     plant: ['Benvenuta nell\'orto!', 'Cresci bene, piccola pianta.', 'Dentro la terra rossa.'],
-    clear: ['Spazio libero per la prossima semina.', 'Grazie per il raccolto!'],
+    clear: ['Spazio libero per la prossima semina.', 'Grazie per il raccolto!', 'Un\'aiuola pulita è una promessa.'],
+    pile: ['Un rifugio per i ricci sotto il muretto.', 'Foglie e rami, la casa perfetta per la notte.'],
     done: ['Fatto!', 'Ecco qua, perfetto.', 'Tutto a posto.', 'Un passo alla volta.'],
+    pre: ['Sul davanzale è tutto pronto.', 'Al calduccio vicino alla finestra germinano prima.', 'Piccoli vasetti, grandi progetti.'],
+    // Arbeit am Baum
+    Tcut: ['Un po\' di luce nella chioma.', 'Forbici pulite e mano leggera.', 'Tagliamo i rami che vanno verso l\'interno.'],
+    Tthin: ['Meno frutti, ma più buoni.', 'Lasciamo respirare il ramo.', 'I più piccoli vanno tolti, a malincuore.'],
+    TwaterT: ['Un bel sorso alle radici profonde.', 'Piano, così l\'acqua entra bene nel terreno.', 'Anche gli alberi hanno sete d\'estate.'],
+    Tdisc: ['Via l\'erba sotto l\'albero, così beve da solo.', 'Cerchio pulito attorno al tronco.'],
+    TnetT: ['Rete tesa bene, ma qualcuno lo lasciamo agli uccelli.', 'Pronti per la raccolta!'],
+    TmulchT: ['Una coperta di pacciame per tenere l\'umidità.', 'Un palmo di spazio attorno al tronco.'],
+    TfleeceT: ['Copriamo i fiori se fa freddo stanotte.', 'Delicati, non spezziamo nulla.'],
+    Tband: ['Una fascia di cartone attorno al tronco.', 'Senza veleni, solo un trappolino furbo.'],
+    Tleim: ['Così le formiche non proteggono più gli afidi.', 'Anello pronto attorno al tronco.'],
+    Tfall: ['Raccogliamo i frutti caduti.', 'Sotto l\'albero deve restare pulito.'],
+    Trake: ['Rastrelliamo le foglie malate.', 'Un angolo però lo lasciamo al riccio.'],
+    Tmumien: ['Via i frutti secchi, niente funghi in primavera.', 'Pulizia fatta sulla scala!'],
+    Tmonilia: ['Tagliamo fino al legno sano.', 'Scusa albero, è per il tuo bene.'],
+    Tgraft: ['Innesto legato con pazienza.', 'Speriamo che attacchi bene!', 'Due varietà su un solo albero.'],
+    Treiser: ['Marze pronte per la primavera.', 'Etichettiamo bene per non confonderle.'],
+    // Werkzeuge holen
+    tool_leiter: ['Prendo la scala dal capanno.', 'Senza scala non ci arrivo.'],
+    tool_spaten: ['Vado a prendere la vanga.', 'Ci vuole la vanga per questo.'],
+    tool_gabel: ['Prendo la forca da giardino.', 'La forca rispetta i lombrichi.'],
+    tool_rechen: ['Prendo il rastrello.', 'Un attimo, prendo il rastrello.'],
+    tool_vlies: ['Prendo il tessuto non tessuto.', 'Copriamole bene per la notte.'],
+    tool_kasten: ['Prendo la cassetta dal capanno.', 'Fatta a mano, pronta per gli uccelli.'],
+    tool_schlauch: ['Srotolo il tubo.', 'Piano, non laviamo via la terra.'],
+    tool_kanne: ['Riempio l\'annaffiatoio alla cisterna.', 'Glug, glug… acqua preziosa!'],
+    tool_schirm: ['Meglio prendere l\'ombrello!', 'Acquazzone ligure, arrivo!'],
+    tool_maeher: ['Prendo il tosaerba.', 'Una passata e l\'erba profuma d\'estate.'],
+    // Ernten & Tiere
     pick: ['Che raccolto: {x}!', '{x} per la cucina!', 'Fresco dalle fasce: {x}!'],
     pet: ['Ciao bella, vieni qui.', 'Che fusa! Non scavare nei pomodori, eh?', 'Brava gatta del muretto.'],
+    feed: ['Semi freschi per gli uccellini.', 'Buon appetito tra gli ulivi!'],
+    scare: ['Ecco, fai la faccia buffa!', 'Tieni d\'occhio le fragole, mi raccomando.'],
+    deko: ['Che bello così!', 'Subito più accogliente sulla fascia.', 'Perfetto per la prossima moka.'],
+    pond: ['Una bella vasca! Vediamo chi arriva.', 'Un po\' di fresco sul terrazzo.'],
+    rinse: ['Subito un po\' d\'acqua.', 'Così l\'erba non si brucia.'],
+    dig_corner: ['Qui puoi scavare quanto vuoi!', 'Un angolino tutto tuo, Lucky.'],
+    bath: ['Acqua fresca per gli uccellini.', 'Un po\' di fresco sul terrazzo.'],
+    bath_move: ['Qui vedono arrivare il gatto.', 'Ottimo posto per la ciotola d\'acqua.'],
+    // Gedanken zwischendurch
     th_gen: ['Che vista sul mare oggi.', 'Profumo di basilico e rosmarino.', 'Qui il tempo scorre piano.', 'Le fasce sono la nostra casa.'],
     th_rain: ['Finalmente piove! La cisterna si riempie.', 'Che profumo di terra bagnata.', 'Pioggia d\'oro per l\'orto.'],
     th_hot: ['Che caldo! Meglio stare all\'ombra.', 'Senti le cicale? Estate piena.', 'Stasera si annaffia con calma.', 'Il sole brucia, il pacciame aiuta.'],
@@ -197,7 +252,10 @@ REGDEF.lig = (S) => ({
     th_bird: ['Senti il merlo tra gli ulivi.', 'I gabbiani volano alti oggi.'],
     th_mor: ['Buongiorno, orto!', 'Che aria fresca dal mare stamattina.'],
     th_eve: ['Che bella luce della sera sul mare.', 'Si rinfresca finalmente.'],
+    th_tall: ['L\'erba è cresciuta bene sulla fascia.', 'Presto toccherà tagliarla un po\'.'],
     th_wet: ['Acquazzone ligure! Meglio mettersi al riparo.', 'La cisterna ringrazia.'],
+    th_phone: ['Un\'occhiata veloce alle allerte meteo.', 'Una foto dei pomodori per il diario.', 'Basta schermo, torno tra le piante.'],
+    th_mowed: ['Che profumo d\'erba appena tagliata!', 'Tutto in ordine sul terrazzo.'],
     th_watch: ['Ci penso io all\'orto.', 'Rilassati e guarda il mare.', 'Tutto sotto controllo sulle fasce!'],
     rast_ende: ['Sta arrivando un temporale, rientriamo!']
   }
