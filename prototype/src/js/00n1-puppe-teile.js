@@ -6,11 +6,11 @@
 const PUP_KAT = (() => {
   const mk = (seed) => ({ items: Object.assign({}, seed), add(k, label, def) { this.items[k] = Object.assign({ n: label }, def || {}); return this; }, list() { return Object.keys(this.items); }, get(k) { return this.items[k]; } });
   const labels = {
-    kurz: 'kurz', zopf: 'Zopf', locken: 'Locken', glatze: 'ohne', dutt: 'Dutt', bob: 'Bob', lang: 'lang',
+    kurz: 'kurz', zopf: 'Zopf', locken: 'Locken', glatze: 'ohne', dutt: 'Dutt', bob: 'Bob', lang: 'lang', scheitel: 'Scheitel', pony: 'Pony', pferdeschwanz: 'Zopf hoch',
     keiner: 'keiner', stoppel: 'Stoppel', schnurrbart: 'Schnurrbart', spitzbart: 'Spitzbart', vollbart: 'Vollbart',
-    keine: 'keine', rund: 'rund', eckig: 'eckig',
-    stroh: 'Strohhut', muetze: 'Mütze', sonne: 'Sonnenhut', kranz: 'Kranz', kappe: 'Kappe', kapuze: 'Kapuze', sugegasa: 'Sugegasa',
-    tee: 'Shirt', hemd: 'Hemd', pulli: 'Pullover', regen: 'Regenjacke', winter: 'Wintermantel',
+    keine: 'keine', rund: 'rund', eckig: 'eckig', sonnenbrille: 'Sonne',
+    stroh: 'Strohhut', muetze: 'Mütze', sonne: 'Sonnenhut', kranz: 'Kranz', kappe: 'Kappe', kapuze: 'Kapuze', sugegasa: 'Sugegasa', basecap: 'Basecap', basken: 'Baskenmütze', fischer: 'Fischerhut',
+    tee: 'Shirt', hemd: 'Hemd', pulli: 'Pullover', jacke: 'Hemdjacke', regen: 'Regenjacke', winter: 'Wintermantel',
     uni: 'uni', streifen: 'Streifen', karo: 'Karo',
     hose: 'Hose', latz: 'Latzhose', shorts: 'Shorts', rock: 'Rock',
     stiefel: 'Stiefel', sandale: 'Sandalen', gummi: 'Gummistiefel',
@@ -18,9 +18,9 @@ const PUP_KAT = (() => {
   };
   return {
     labels,
-    hair: mk({ dutt: { n: 'Dutt', bun: true }, kurz: { n: 'kurz' }, bob: { n: 'Bob' }, lang: { n: 'lang' }, zopf: { n: 'Zopf' }, locken: { n: 'Locken' }, glatze: { n: 'ohne' } }),
+    hair: mk({ glatze: { n: 'ohne' }, kurz: { n: 'kurz' }, scheitel: { n: 'Scheitel' }, pony: { n: 'Pony' }, pferdeschwanz: { n: 'Zopf hoch' }, dutt: { n: 'Dutt', bun: true }, bob: { n: 'Bob' }, lang: { n: 'lang' }, zopf: { n: 'Zopf' }, locken: { n: 'Locken' } }),
     beard: mk({ keiner: { n: 'keiner' }, stoppel: { n: 'Stoppel' }, schnurrbart: { n: 'Schnurrbart' }, spitzbart: { n: 'Spitzbart' }, vollbart: { n: 'Vollbart' } }),
-    glasses: mk({ keine: { n: 'keine' }, rund: { n: 'rund' }, eckig: { n: 'eckig' } }),
+    glasses: mk({ keine: { n: 'keine' }, rund: { n: 'rund' }, eckig: { n: 'eckig' }, sonnenbrille: { n: 'Sonne' } }),
     hat: mk({
       keiner: { n: 'keiner', full: false, origin: 'Grundausstattung' },
       stroh: { n: 'Strohhut', full: true, origin: 'Süddeutschland' },
@@ -28,14 +28,17 @@ const PUP_KAT = (() => {
       sonne: { n: 'Sonnenhut', full: true, origin: 'Ziel / Sommer' },
       kranz: { n: 'Kranz', full: false, origin: 'Ziel / Blüte' },
       kappe: { n: 'Kappe', full: true, origin: 'Grundausstattung' },
+      basecap: { n: 'Basecap', full: true, origin: 'Grundausstattung' },
+      basken: { n: 'Baskenmütze', full: true, origin: 'Grundausstattung' },
+      fischer: { n: 'Fischerhut', full: true, origin: 'Grundausstattung' },
       kapuze: { n: 'Kapuze', full: true, origin: 'Regenwetter' },
       sugegasa: { n: 'Sugegasa', full: true, region: 'jp', origin: '東北 (Tōhoku)', unlock: 'hat:sugegasa' },
     }),
-    top: mk({ tee: { n: 'Shirt' }, hemd: { n: 'Hemd' }, pulli: { n: 'Pullover', long: true }, regen: { n: 'Regenjacke', long: true, coat: true }, winter: { n: 'Wintermantel', long: true, coat: true } }),
+    top: mk({ tee: { n: 'Shirt' }, hemd: { n: 'Hemd' }, pulli: { n: 'Pullover', long: true }, jacke: { n: 'Hemdjacke', long: true }, regen: { n: 'Regenjacke', long: true, coat: true }, winter: { n: 'Wintermantel', long: true, coat: true } }),
     pattern: mk({ uni: { n: 'uni' }, streifen: { n: 'Streifen' }, karo: { n: 'Karo' } }),
     bottom: mk({ hose: { n: 'Hose' }, latz: { n: 'Latzhose' }, shorts: { n: 'Shorts', bare: true }, rock: { n: 'Rock', bare: true } }),
     boots: mk({ stiefel: { n: 'Stiefel' }, sandale: { n: 'Sandalen' }, gummi: { n: 'Gummistiefel' } }),
-    extra: mk({ keins: { n: 'keins' }, sommersprossen: { n: 'Sprossen' }, brille: { n: 'Brille' }, halstuch: { n: 'Halstuch' }, guertel: { n: 'Werkzeuggürtel' } }),
+    extra: mk({ keins: { n: 'keins' }, sommersprossen: { n: 'Sprossen' }, halstuch: { n: 'Halstuch' }, guertel: { n: 'Werkzeuggürtel' } }),
     label: (k) => labels[k] || k,
     // Aktive Optionen einer Kategorie für eine Region (offen erweiterbar über REG.chr[k])
     forRegion(cat, reg) {

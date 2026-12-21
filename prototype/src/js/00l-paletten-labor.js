@@ -13,6 +13,58 @@
 //     flach: true  (.d und .l einer Rolle liefern dieselbe Farbe wie die Grundrolle: keine abgeleiteten Töne)
 //   wie:     (optional) Name einer anderen Palette, deren farben und stufen übernommen werden (nur die Effekte sind eigen).
 STYLE.labor = {
+  // Kanonische 20-Farben-Basispalette (Standard): alle Regionen & 3D-Bauten beziehen ihre Farben aus diesen 20 Tönen.
+  basis20: {
+    farben: [
+      { farbe: '#f5ebd2', info: 'Papier / Creme / Kalkstein hell: Wände, Wege, Weiß, Glas',
+        rollen: 'C Wand Weg Weiss BlueteWeiss Papierkante RasenRand Glas' },
+      { farbe: '#d9ccb0', info: 'Kalkstein / Sand / Putz hell: Mauern, Steine, Trittplatten',
+        rollen: 'Stein Putz Kiesel' },
+      { farbe: '#9a9690', info: 'Schiefer / Metall / Stein mittel: Werkzeuge, Dächer, Steinstufen',
+        rollen: 'Grau Metall Schiefer' },
+      { farbe: '#2b2422', info: 'Helle Kohle / Trockene Erde / Dunkler Stein',
+        rollen: 'ErdeTrocken SteinD MetallD' },
+      { farbe: '#1c1716', info: 'Tiefe Kohle-Tinte: Umrisse, nasse Erde, Nacht, Augen',
+        rollen: 'K Erde Erde2 ErdeNass Nacht' },
+      { farbe: '#fae0c8', info: 'Haut 1 (sehr hell)',
+        rollen: 'Haut1' },
+      { farbe: '#f0c49b', info: 'Haut 2 (hell, warm)',
+        rollen: 'S Haut2' },
+      { farbe: '#dba074', info: 'Haut 3 (mittelhell, golden)',
+        rollen: 'Sd Haut3' },
+      { farbe: '#b8784e', info: 'Haut 4 (mittel, bronze)',
+        rollen: 'Haut4' },
+      { farbe: '#8c5432', info: 'Haut 5 / Holz / Leder: Stämme, Beeteinfassung, Fell',
+        rollen: 'B Holz HolzD HolzL Bh Haut5' },
+      { farbe: '#543222', info: 'Haut 6 (dunkel, Espresso) / Dunkelholz',
+        rollen: 'Haut6 Dunkelholz' },
+      { farbe: '#d45c2a', info: 'Terrakotta / Dachziegel / Orange: Töpfe, Dächer, Möhren',
+        rollen: 'Or LaubHerbst2 FruchtOrange Terrakotta' },
+      { farbe: '#eb3626', info: 'Zinnoberrot: Dächer, Mohn, Früchte, Akzente',
+        rollen: 'R Dach DachZiegel FruchtRot BlueteRot Wein' },
+      { farbe: '#d98d96', info: 'Altrosa: Rasengrund, Wangen, zarte Blüten',
+        rollen: 'Rasen RasenSommer P BlueteRosa' },
+      { farbe: '#f4c030', info: 'Ockergelb: Sonne, Stroh, Herbstlaub, Zitronen',
+        rollen: 'Y FruchtGelb BlueteGelb LaubHerbst1 RasenHerbst RasenDuerr' },
+      { farbe: '#9ec466', info: 'Junges Laub / Frühjahrsrasen / Hellgrün',
+        rollen: 'RasenFruehling LaubJung Gf' },
+      { farbe: '#6bb340', info: 'Blattgrün / Gemüse / frische Kräuter',
+        rollen: 'LaubL FruchtGruen Teal' },
+      { farbe: '#3d862c', info: 'Waldgrün / Baumkronen / Hecken / Oliven',
+        rollen: 'G Laub LaubD Oliv' },
+      { farbe: '#3d6597', info: 'Schieferblau: Wasser, Arbeitskleidung, blaue Blüten',
+        rollen: 'Bu Wasser WasserL Li BlueteLila BlueteBlau FruchtViolett' },
+      { farbe: '#e8ecee', info: 'Schnee / Frost / Heller Himmel',
+        rollen: 'RasenWinter Himmel Schnee' },
+    ],
+    stufen: {
+      'Holz.l': '#d9ccb0', 'Holz.d': '#543222', 'Erde2': '#1c1716',
+      'SchattenTinte': '#1c1716', 'PflanzenSchatten': '#2b2422',
+    },
+    effekte: {
+      papierschnitt: { an: false, staerke: 0 },
+    },
+  },
   // 8 Farben für alle Rollen. Kopieren: den Block „acht“ unter neuem Namen einfügen, Farbwerte ändern, Rollen zwischen Gruppen verschieben.
   acht: {
     farben: [
@@ -52,7 +104,7 @@ STYLE.labor = {
       { farbe: '#f2e4c2', info: 'Warmes Creme: Papiergrund, Wände, Weg, Steine, Rasenrand, Schnee',
         rollen: 'C Wand Weg Himmel Weiss BlueteWeiss Papierkante RasenRand Stein Metall Glas' },
       { farbe: '#1c1716', info: 'Tiefe Kohle-Tinte: Erde (6,9:1 gegen Altrosa), Stämme, Umrisse, Nacht',
-        rollen: 'K Erde Erde2 ErdeNass Nacht Grau Haut6' },
+        rollen: 'K Erde Erde2 ErdeNass Nacht Grau' },
       { farbe: '#2b2422', info: 'Etwas hellere Kohle für trockene Erde (bleibt deutlich gegen Rasen)',
         rollen: 'ErdeTrocken SteinD MetallD' },
       { farbe: '#3d862c', info: 'Tiefes Waldgrün: Baumkronen, Hecken, Zaun, Laub',
@@ -67,7 +119,7 @@ STYLE.labor = {
         rollen: 'Or LaubHerbst2 FruchtOrange' },
       { farbe: '#8c5530', info: 'Warmes Holz / Fell / Leder (sparsam für Holzteile & Tiere)',
         rollen: 'B Holz HolzD HolzL Bh Haut5' },
-      { farbe: '#f3c594', info: 'Warme Haut',
+      { farbe: '#f0c49b', info: 'Warme Haut',
         rollen: 'S Haut4' },
       { farbe: '#3d6597', info: 'Schieferblau: Wasser, Arbeitskleidung, blaue/lila Akzente',
         rollen: 'Bu Wasser WasserL Li BlueteLila BlueteBlau FruchtViolett' },
@@ -76,7 +128,7 @@ STYLE.labor = {
       { farbe: '#4a2f52', info: '+1 Überdruck-Schattenfarbe (Pflaume): alle Schattenflächen',
         rollen: 'SchattenTinte PflanzenSchatten' },
     ],
-    stufen: { Sd: '#dc9670', Haut4: '#b8774c', Grau: '#9a9690', 'Erde2': '#231c1b', 'Holz.l': '#d8b58a', 'Holz.d': '#6e4226', 'RasenFruehling': '#a8c77f', 'RasenHerbst': '#d9a459' },
+    stufen: { Sd: '#dba074', Haut4: '#b8784e', Haut5: '#8c5432', Haut6: '#543222', Grau: '#9a9690', 'Erde2': '#231c1b', 'Holz.l': '#d8b58a', 'Holz.d': '#6e4226', 'RasenFruehling': '#a8c77f', 'RasenHerbst': '#d9a459' },
     effekte: {
       papierschnitt: { an: false, staerke: 0 },
       beet: {

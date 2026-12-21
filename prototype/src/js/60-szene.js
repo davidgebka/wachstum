@@ -12,22 +12,17 @@ if (NAC.an) STYLE.nachAn(R, NAC);
 const scene = new THREE.Scene();
 const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, -60, 60);
 const SCN = regF('scene'), GRD = regF('ground');
-// Himmel und Horizont aus dem Paket: der Himmel ist die Fläche hinter dem Garten; mit Hügeln und Dunst läuft ein Verlauf vom Horizont oben nach unten
-stageEl.style.setProperty('--scene', 'light-dark(' + (SCN.sky ? SCN.sky[0] : STYLE.c('himmelTag')) + ', ' + (SCN.sky ? SCN.sky[1] : STYLE.c('himmelNacht')) + ')');
-if (SCN.hill) stageEl.style.backgroundImage = 'linear-gradient(to bottom, light-dark(' + SCN.hill[0] + ', ' + SCN.hill[1] + ') 0%, ' + (SCN.haze || 'var(--scene)') + ' 14%, var(--scene) 40%)';
-const HILLS_DATA = (STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].hillsAn && Array.isArray(SCN.hills)) ? SCN.hills : null;
+// Minimaler, flacher Zwei-Farben-Horizont aus der Palette (Himmel oben, Erde unten — keine Landschaftssilhouette)
+const skyCol = SCN.sky ? SCN.sky[0] : STYLE.c('himmelTag'), skyN = SCN.sky ? SCN.sky[1] : STYLE.c('himmelNacht');
+const earthCol = (GRD && GRD.lawn && GRD.lawn.side) || STYLE.c('rasenRand');
+stageEl.style.setProperty('--scene', 'light-dark(' + skyCol + ', ' + skyN + ')');
+stageEl.style.backgroundImage = 'linear-gradient(to bottom, light-dark(' + skyCol + ', ' + skyN + ') 0%, light-dark(' + skyCol + ', ' + skyN + ') 52%, light-dark(' + earthCol + ', #1c1716) 52%, light-dark(' + earthCol + ', #1c1716) 100%)';
 let bgHills = null, bgHillPaths = [];
-if (HILLS_DATA && HILLS_DATA.length) {
-  bgHills = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  bgHills.id = 'bgHills'; bgHills.setAttribute('viewBox', '0 0 1000 300'); bgHills.setAttribute('preserveAspectRatio', 'none'); bgHills.setAttribute('aria-hidden', 'true');
-  bgHillPaths = HILLS_DATA.map((h) => { const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', h.d); p.setAttribute('fill', h.fill); bgHills.appendChild(p); return p; });
-  stageEl.insertBefore(bgHills, stageEl.firstChild);
-}
 const hemi = new THREE.HemisphereLight(SCN.hemi ? SCN.hemi[0] : STYLE.c('hemiOben'), SCN.hemi ? SCN.hemi[1] : STYLE.c('hemiUnten'), STYLE.c('hemiStaerke')); scene.add(hemi);
 const sunL = new THREE.DirectionalLight(SCN.sun || STYLE.c('sonneLicht'), STYLE.c('sonneStaerke')); scene.add(sunL); scene.add(sunL.target);
 if (LIC.schattenArt === 'karte') STYLE.karteAn(R, sunL, LIC, scene);
 let eveK = 0; // Abendstimmung 0–1 (85h-strom.js)
-const lam = (c, o) => new THREE.MeshLambertMaterial(Object.assign({ color: c }, o || {}));
+const lam = (c, o) => new THREE.MeshLambertMaterial(Object.assign({ color: typeof c === 'string' && c.startsWith('#') ? palSnap(c) : c }, o || {}));
 // Rasen, Wege, Kompass
 const groundG = new THREE.Group(); scene.add(groundG);
 const LAWN = { x: 0, z: -0.2, w: GARD.lawn.w, d: GARD.lawn.d, r: 0.7 };
@@ -56,7 +51,36 @@ const buildGround = () => {
   // eigene Wege stehen in Metern im Datensatz; die alten Standardwege wachsen mit dem Rasen mit
   const own = !!GARD.paths, fx = own ? 1 : LAWN.w / 7.8, fz = own ? 1 : LAWN.d / 5.6;
   PATHR.length = 0;
-  (GARD.paths || [[0.4, -0.13, 6.4, 0.55], [0, 1.15, 0.55, 2.55]]).forEach(([x, z, w, d, a]) => { PATHR.push({ x: x * fx, z: LAWN.z + (z - LAWN.z) * fz, w: w * (w > d ? fx : 1), d: d * (d > w ? fz : 1), a: a || 0 }); const m = new THREE.Mesh(new THREE.PlaneGeometry(w * (w > d ? fx : 1), d * (d > w ? fz : 1)), pathMat); m.rotation.x = -Math.PI / 2; if (a) m.rotation.z = -a * Math.PI / 180; m.position.set(x * fx, 0.003, LAWN.z + (z - LAWN.z) * fz); groundG.add(m); });
+  (GARD.paths || [[0.4, -0.13, 6.4, 0.55], [0, 1.15, 0.55, 2.55]]).forEach(([x, z, w, d, a]) => {
+    const px = x * fx, pz = LAWN.z + (z - LAWN.z) * fz, pw = w * (w > d ? fx : 1), pd = d * (d > w ? fz : 1);
+    PATHR.push({ x: px, z: pz, w: pw, d: pd, a: a || 0 });
+    if (GRD.noLawn) {
+      // Rustikale flache Naturstein-Trittplatten mit Zwischenraum auf karger Erde
+      const stones = (typeof REG !== 'undefined' && REG && REG.props && REG.props.wallStones) || ['#9a9690', '#9a9690', '#9a9690', '#9a9690'];
+      let q = Math.round(Math.abs(px * 97 + pz * 53)) + 17; const rr = () => { q = (q * 16807) % 2147483647; return q / 2147483647; };
+      const horiz = pw >= pd, step = horiz ? 0.56 : 0.44, n = Math.max(2, Math.floor((horiz ? pw : pd) / step));
+      for (let i = 0; i < n; i++) {
+        const t = (i + 0.5) / n - 0.5, sw = horiz ? step * (0.72 + rr() * 0.14) : pw * (0.68 + rr() * 0.18), sd = horiz ? pd * (0.68 + rr() * 0.18) : step * (0.72 + rr() * 0.14);
+        const sx = px + (horiz ? t * pw : (rr() - 0.5) * 0.08), sz = pz + (horiz ? (rr() - 0.5) * 0.08 : t * pd);
+        const m = new THREE.Mesh(new THREE.BoxGeometry(sw, 0.022, sd), lam(stones[Math.floor(rr() * stones.length)]));
+        m.position.set(sx, 0.011, sz); m.rotation.y = (rr() - 0.5) * 0.16; m.receiveShadow = true; groundG.add(m);
+      }
+    } else {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(pw, pd), pathMat); m.rotation.x = -Math.PI / 2; if (a) m.rotation.z = -a * Math.PI / 180; m.position.set(px, 0.003, pz); groundG.add(m);
+    }
+  });
+  if (GRD.noLawn) {
+    // Flache Steine & Geröll locker auf der kargen Terrasse verteilt
+    const rocks = ['#9a9690', '#9a9690', '#d9ccb0', '#9a9690'];
+    let qr = 313; const rrn = () => { qr = (qr * 16807) % 2147483647; return qr / 2147483647; };
+    for (let i = 0; i < 18; i++) {
+      const rx = LAWN.x + (rrn() - 0.5) * (LAWN.w - 0.8), rz = LAWN.z + (rrn() - 0.35) * (LAWN.d - 0.8);
+      if (BEDS.some((b) => Math.abs(rx - b.x) < b.w / 2 + 0.25 && Math.abs(rz - b.z) < b.d / 2 + 0.25)) continue;
+      if (rz < LAWN.z - LAWN.d / 2 + 1.8) continue;
+      const rm = new THREE.Mesh(new THREE.DodecahedronGeometry(0.055 + rrn() * 0.065, 0), lam(rocks[Math.floor(rrn() * rocks.length)]));
+      rm.scale.set(1.25, 0.42, 0.95); rm.position.set(rx, 0.016, rz); rm.rotation.set(0, rrn() * 6, 0); groundG.add(rm);
+    }
+  }
   const x0 = LAWN.x - LAWN.w / 2, x1 = LAWN.x + LAWN.w / 2, z0 = LAWN.z - LAWN.d / 2, z1 = LAWN.z + LAWN.d / 2;
   // Himmelsrichtungen am Rand, aber nicht unter Beeten, Kompost oder Schuppen: sonst die nächste freie Stelle
   const hid = (x, z) => BEDS.some((b) => Math.abs(x - b.x) < b.w / 2 + 0.2 && Math.abs(z - b.z) < b.d / 2 + 0.2) || [GARD.heap, GARD.heap2].some((h) => h && Math.abs(x - h.x) < 0.6 && Math.abs(z - h.z) < 0.6) || (Math.abs(x - GARD.shed.x) < 1.5 && Math.abs(z - GARD.shed.z) < 0.7);
@@ -174,15 +198,15 @@ const hotelM = new THREE.Group(); { const bx = new THREE.Mesh(new THREE.BoxGeome
 const BARC = (typeof REG !== 'undefined' && REG && REG.props) || {};
 const isCistern = typeof REG !== 'undefined' && REG && REG.waterVessel === 'cistern';
 const barrelGeo = isCistern ? new THREE.BoxGeometry(0.62, 0.72, 0.62) : new THREE.CylinderGeometry(0.27, 0.24, 0.8, 20);
-const barrelMat = isCistern ? lam(BARC.cistern || '#cfc3a8') : [lam(BARC.barrel || SZC.fassDaube), lam(BARC.barrelRim || SZC.fassReif), lam(BARC.barrel || SZC.fassDaube)];
+const barrelMat = isCistern ? lam(BARC.cistern || '#d9ccb0') : [lam(BARC.barrel || SZC.fassDaube), lam(BARC.barrelRim || SZC.fassReif), lam(BARC.barrel || SZC.fassDaube)];
 const barrel = new THREE.Mesh(barrelGeo, barrelMat); barrel.position.set(BARREL.x, isCistern ? 0.36 : 0.4, BARREL.z); propsG.add(barrel);
 const barrelTop = isCistern
-  ? new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.07, 0.68), lam(BARC.barrel || '#b55d3a'))
+  ? new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.07, 0.68), lam(BARC.barrel || '#d45c2a'))
   : new THREE.Mesh(new THREE.CircleGeometry(0.23, 20), lam(BARC.barrelTop || BARC.barrelRim || SZC.fassDeckel));
 if (isCistern) {
-  const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.2, 0.04, 16), lam(BARC.barrelTop || '#6e8c96'));
+  const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.2, 0.04, 16), lam(BARC.barrelTop || '#9a9690'));
   lid.position.set(0, 0.395, 0); barrel.add(lid);
-  const rim = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.08, 0.66), lam(BARC.wallBase || '#8f826a'));
+  const rim = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.08, 0.66), lam(BARC.wallBase || '#9a9690'));
   rim.position.set(0, -0.32, 0); barrel.add(rim);
 }
 // Riss in der Tonne (zwei Seiten, damit man ihn aus jeder Richtung sieht)
@@ -203,9 +227,37 @@ const bedObjs = [];
 const buildBedMeshes = () => {
   bedObjs.forEach((o) => { scene.remove(o); o.traverse((m) => { if (m.geometry) m.geometry.dispose(); }); }); bedObjs.length = 0;
   BEDS.forEach((b) => {
-    b.fadeMats = [lam(SZC.ohneTon, { map: woodT }), lam(b.type === 'hoch' ? SZC.hochbeetHolz : SZC.wandHolz)]; b.fade = 1;
+    const isStein = b.border === 'stein';
+    const stoneTop = (typeof REG !== 'undefined' && REG && REG.props && REG.props.wallStones && REG.props.wallStones[0]) || '#d9ccb0';
+    b.fadeMats = isStein ? [lam('#9a9690'), lam(stoneTop)] : [lam(SZC.ohneTon, { map: woodT }), lam(b.type === 'hoch' ? SZC.hochbeetHolz : SZC.wandHolz)]; b.fade = 1;
     b.box = new THREE.Mesh(new THREE.BoxGeometry(b.w + 0.08, b.h, b.d + 0.08), [0, 0, 1, 0, 0, 0].map((q) => b.fadeMats[q]));
     b.box.position.set(b.x, b.h / 2 - 0.002, b.z); b.box.userData.bed = b; scene.add(b.box);
+    if (isStein) {
+      const rockCols = (typeof REG !== 'undefined' && REG && REG.props && REG.props.wallStones) || ['#d9ccb0', '#dba074', '#d9ccb0', '#9a9690'];
+      const rimG = new THREE.Group();
+      const rh = b.type === 'hoch' ? b.h : Math.max(0.075, b.h + 0.02);
+      const rows = b.type === 'hoch' ? Math.max(2, Math.round(b.h / 0.14)) : 1;
+      let qb = Math.round(Math.abs(b.x * 131 + b.z * 71)) + 9;
+      const rrb = () => { qb = (qb * 16807) % 2147483647; return qb / 2147483647; };
+      const putRow = (x0, z0, x1, z1, y0, rH) => {
+        const horiz = Math.abs(x1 - x0) > Math.abs(z1 - z0), len = horiz ? Math.abs(x1 - x0) : Math.abs(z1 - z0);
+        const cnt = Math.max(2, Math.round(len / 0.28));
+        for (let i = 0; i < cnt; i++) {
+          const t = (i + 0.5) / cnt, stL = len / cnt * (0.86 + rrb() * 0.12);
+          const sx = x0 + (x1 - x0) * t, sz = z0 + (z1 - z0) * t;
+          const m = new THREE.Mesh(new THREE.BoxGeometry(horiz ? stL : 0.11, rH * (0.84 + rrb() * 0.24), horiz ? 0.11 : stL), lam(rockCols[Math.floor(rrb() * rockCols.length)]));
+          m.position.set(sx, y0 + rH * 0.48, sz); m.rotation.y = (rrb() - 0.5) * 0.1; rimG.add(m);
+        }
+      };
+      for (let ry = 0; ry < rows; ry++) {
+        const rH = rh / rows, y0 = ry * rH;
+        putRow(b.x - b.w / 2 - 0.04, b.z - b.d / 2 - 0.04, b.x + b.w / 2 + 0.04, b.z - b.d / 2 - 0.04, y0, rH);
+        putRow(b.x - b.w / 2 - 0.04, b.z + b.d / 2 + 0.04, b.x + b.w / 2 + 0.04, b.z + b.d / 2 + 0.04, y0, rH);
+        putRow(b.x - b.w / 2 - 0.04, b.z - b.d / 2, b.x - b.w / 2 - 0.04, b.z + b.d / 2, y0, rH);
+        putRow(b.x + b.w / 2 + 0.04, b.z - b.d / 2, b.x + b.w / 2 + 0.04, b.z + b.d / 2, y0, rH);
+      }
+      scene.add(rimG); bedObjs.push(rimG);
+    }
     b.soilCv = document.createElement('canvas'); b.soilCv.width = b.nx * 128; b.soilCv.height = b.nz * 128;
     b.soilT = new THREE.CanvasTexture(b.soilCv); b.soilT.anisotropy = 4;
     b.top = new THREE.Mesh(new THREE.PlaneGeometry(b.w, b.d), lam(SZC.ohneTon, { map: b.soilT })); b.fadeMats.push(b.top.material);

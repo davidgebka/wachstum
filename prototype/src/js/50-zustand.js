@@ -4,22 +4,22 @@ const CHRC = STYLE.g('figuren').chr; // Hauttöne, Haar-, Kleiderfarben im Stil-
 const CHR = {
   // neue Einträge nur hinten anhängen: gespeichert wird die Stelle in der Liste
   skin: CHRC.skin,
-  hair: ['kurz', 'zopf', 'locken', 'glatze', 'dutt', 'bob', 'lang'],
+  hair: ['kurz', 'zopf', 'locken', 'glatze', 'dutt', 'bob', 'lang', 'scheitel', 'pony', 'pferdeschwanz'],
   hairC: CHRC.hairC,
   beard: ['keiner', 'stoppel', 'schnurrbart', 'spitzbart', 'vollbart'],
-  glasses: ['keine', 'rund', 'eckig'],
+  glasses: ['keine', 'rund', 'eckig', 'sonnenbrille'],
   top: CHRC.top,
-  topArt: ['tee', 'hemd', 'pulli'],
+  topArt: ['tee', 'hemd', 'pulli', 'jacke'],
   pattern: ['uni', 'streifen', 'karo'],
   pants: ['hose', 'latz', 'shorts', 'rock'], pantsC: CHRC.pantsC,
   boots: CHRC.boots,
   bootArt: ['stiefel', 'sandale', 'gummi'],
-  hat: ['stroh', 'muetze', 'keiner', 'sonne', 'kranz', 'kappe'],
+  hat: ['keiner', 'stroh', 'muetze', 'sonne', 'kranz', 'kappe', 'basecap', 'basken', 'fischer'],
   extra: ['keins', 'sommersprossen', 'brille', 'halstuch', 'guertel']
 };
 // besondere Hüte: kommen mit erreichten Zielen, sonst ohne Wirkung
 const HATGOAL = { sonne: 'korbT', kranz: 'folge', kappe: 'fleiss' };
-const CHR0 = { name: 'Gärtnerin', skin: 1, hair: 1, hairC: 2, beard: 'keiner', glasses: 'keine', top: 1, topArt: 'tee', pattern: 'uni', pants: 'latz', pantsC: 0, boots: 0, bootArt: 'stiefel', hat: 'stroh', extra: 'guertel', wetter: true };
+const CHR0 = { name: 'Gärtnerin', skin: 1, hair: 3, hairC: 2, beard: 'keiner', glasses: 'keine', top: 1, topArt: 'tee', pattern: 'uni', pants: 'latz', pantsC: 0, boots: 0, bootArt: 'stiefel', hat: 'keiner', extra: 'keins', wetter: true };
 const chrHatsNow = () => {
   const base = CHR.hat.slice(), rH = typeof REG !== 'undefined' && REG && REG.chr && Array.isArray(REG.chr.hats) ? REG.chr.hats : [];
   rH.forEach((h) => { if (!base.includes(h)) base.push(h); });

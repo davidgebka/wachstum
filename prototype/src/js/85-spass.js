@@ -5,7 +5,7 @@ const MOEBS = STYLE.g('moebel'); // Farben im Stil-Paket (00e-stil-moebel.js)
 // ---------- Figur: zufällig zum Start, anpassen später ----------
 const chrRandom = (name, keepDef) => {
   const pick = (a) => a[Math.floor(Math.random() * a.length)], rnd = (k) => Math.floor(Math.random() * CHR[k].length);
-  const o = { name: name || CHR0.name, skin: rnd('skin'), hair: rnd('hair'), hairC: rnd('hairC'), top: rnd('top'), pattern: pick(['uni', 'uni', 'streifen', 'karo']), pants: pick(CHR.pants), pantsC: rnd('pantsC'), boots: rnd('boots'), hat: pick(CHR.hat.filter((x) => !hatLocked(x))), extra: pick(['keins', 'keins', 'sommersprossen', 'brille', 'halstuch']) };
+  const o = { name: name || CHR0.name, skin: rnd('skin'), hair: rnd('hair'), hairC: rnd('hairC'), beard: pick(['keiner', 'keiner', 'keiner', ...CHR.beard]), glasses: pick(['keine', 'keine', 'keine', ...CHR.glasses]), top: rnd('top'), topArt: pick(CHR.topArt), pattern: pick(['uni', 'uni', 'streifen', 'karo']), pants: pick(CHR.pants), pantsC: rnd('pantsC'), boots: rnd('boots'), hat: pick(CHR.hat.filter((x) => !hatLocked(x))), extra: pick(['keins', 'keins', 'sommersprossen', 'halstuch', 'guertel']) };
   if (keepDef && typeof REG !== 'undefined' && REG && REG.chr && REG.chr.def) Object.assign(o, REG.chr.def);
   return o;
 };

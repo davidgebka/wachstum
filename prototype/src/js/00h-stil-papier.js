@@ -3,7 +3,7 @@
 // nennen nur Rollen (@Rolle, siehe 00-stil.js). Andere Paletten können einzelne Rollen überschreiben (STYLE.palette.ueber). Gewählt über ?stil=papier.
 STYLE.stile.papier = {
   palette: 'papier',
-  defaultPalette: 'siebdruck', // flexibler Startentwurf (00l-paletten-labor.js); frei überschreibbar über ?palette= oder Menü Darstellung
+  defaultPalette: 'basis20', // kanonische 20-Farben-Basispalette (00l-paletten-labor.js); frei überschreibbar in Menü Darstellung
   tierAn: true, // Tiere in Papierschnitt: Kleintiere und Hund (65b-tiere-papier.js, Daten 00k-tier-daten.js, C3-4)
   puppeAn: false, // alte vtracer-Gliederpuppe (64b-puppe.js) abgelöst durch native Bezier-Figur
   puppeNativ: true, // P1 (20.12.): offener Katalog (00n-puppe-katalog.js) + scharfe native 2D-Vektorfigur im Garten & Editor

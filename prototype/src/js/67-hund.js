@@ -105,7 +105,7 @@ const animDog = (t, dt) => {
   if (!DOG.m.visible || DOG.day < 0) { const q = nearestFree(LAWN.x + 0.6, LAWN.z + LAWN.d * 0.3); [DOG.x, DOG.z] = q >= 0 ? gPos(q) : [LAWN.x, LAWN.z]; DOG.st = 'idle'; }
   if (DOG.day !== d) dogPlanDay(d);
   let pose = 'sit0';
-  if (fast) { DOG.path = []; DOG.st = 'idle'; pose = 'lie' + (REDUCE ? 0 : Math.floor(t / 1600) % 2); showFlat(DOG.m, DOG.x, 0.004, DOG.z, dogTexFor(pose)); return; }
+  if (fast) { DOG.path = []; DOG.st = 'idle'; pose = 'lie' + (REDUCE ? 0 : Math.floor(t / 1600) % 2); showFlat(DOG.m, DOG.x, (typeof terraceY === 'function' ? terraceY(DOG.x, DOG.z) : 0) + 0.004, DOG.z, dogTexFor(pose)); return; }
   // eine Katze im Garten: hinterher, bellen, sie läuft weg
   if (CAT.m.visible && !['out', 'gone', 'off', 'pet', 'wait'].includes(CAT.st) && DOG.st !== 'pet' && t > DOG.chaseT) {
     if (DOG.st !== 'chase') { DOG.st = 'chase'; dogGo(CAT.x, CAT.z); DOG.t0 = t; }
@@ -131,7 +131,7 @@ const animDog = (t, dt) => {
       else if (Math.hypot(FIG.x - DOG.x, FIG.z - DOG.z) > 1.6 || Math.random() < 0.4) { dogGo(FIG.x + (Math.random() - 0.5) * 1.6, FIG.z + 0.4 + Math.random() * 0.8); DOG.st = 'go'; DOG.act = Math.random() < 0.4 ? 'lie' : 'sit'; }
     }
   }
-  showFlat(DOG.m, DOG.x, 0.004, DOG.z, dogTexFor(pose));
+  showFlat(DOG.m, DOG.x, (typeof terraceY === 'function' ? terraceY(DOG.x, DOG.z) : 0) + 0.004, DOG.z, dogTexFor(pose));
 };
 const petDog = () => {
   if (isCozy() && chr.visible) { const dx = FIG.x - DOG.x, dz = FIG.z - DOG.z, L = Math.hypot(dx, dz) || 1; walkTo(DOG.x + dx / L * 0.4, DOG.z + dz / L * 0.4); FIG.look = { x: DOG.x, z: DOG.z }; FIG.queue = { pose: 'kneel', line: GARD.dog.n + ', guter Hund!', fx: heartSm }; }

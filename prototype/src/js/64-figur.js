@@ -9,7 +9,7 @@ const shade = (hex, k) => { const n = parseInt(hex.slice(1), 16), f = (v) => Mat
 // Farben der Wetterkleidung
 const COATC = FIGC.mantel, GLOVEC = FIGC.handschuh, SCARFC = FIGC.schal;
 // wie stark das Haar den Hut weitet
-const HATFIT = { kurz: 1, bob: 1.04, lang: 1.03, zopf: 1, locken: 1.12, dutt: 1, glatze: 0.96 };
+const HATFIT = { kurz: 1, bob: 1.04, lang: 1.03, zopf: 1, locken: 1.12, dutt: 1, glatze: 0.96, scheitel: 1.01, pony: 1.03, pferdeschwanz: 1.02 };
 
 // Ebenen: Haar hinten → Körper → Kopf → Pony → Hut. Jeder Hut schneidet das Haar oberhalb seiner Kante ab,
 // damit nichts durch ihn hindurchragt; die Hutgröße folgt dem Haarvolumen.
@@ -448,11 +448,33 @@ const camFollow = () => {
 };
 // ---------- Laufraster und Wegsuche (A*) ----------
 const GRID = { s: 0.1, nx: 0, nz: 0, x0: 0, z0: 0, free: null, key: '' };
+const ligTerrace = () => {
+  const h = typeof REG !== 'undefined' && REG && REG.house;
+  if (!h || h.kind !== 'lig') return null;
+  const z0 = -0.2 - GARD.lawn.d / 2, tD = h.terraceD || 1.70;
+  return { ty: h.terraceY || 0.34, zEdge: z0 + tD, stX: -0.15, stW: 0.86 };
+};
+const terraceY = (x, z) => {
+  const tr = ligTerrace(); if (!tr) return 0;
+  if (z <= tr.zEdge) return tr.ty;
+  if (Math.abs(x - tr.stX) <= tr.stW / 2 + 0.06 && z <= tr.zEdge + 0.72) {
+    return tr.ty * (1 - Math.max(0, Math.min(1, (z - tr.zEdge) / 0.72)));
+  }
+  return 0;
+};
 const blockers = () => {
   const out = [];
+  const cis = typeof REG !== 'undefined' && REG && REG.waterVessel === 'cistern';
+  const big = GARD.ups && GARD.ups.tank500;
   BEDS.forEach((b) => out.push(['r', b.x, b.z, b.w / 2 + 0.12, b.d / 2 + 0.12]));
   GARD.trees.forEach((t) => out.push(['c', t.x, t.z, 0.24])); // Stämme
-  out.push(['r', SHED.x, SHED.z, SHED.w / 2 + 0.1, SHED.d / 2 + 0.1], ...(GARD.ups && GARD.ups.bench ? [['r', SHED.x - SHED.w / 2 - 0.17, SHED.z - 0.02, 0.16, 0.3]] : []), ['c', BARREL.x, BARREL.z, GARD.ups && GARD.ups.tank500 ? 0.42 : 0.36], ...(GARD.tank2 ? [['c', BARREL2.x, BARREL2.z, 0.36]] : []), ['r', GARD.heap.x, GARD.heap.z, 0.52, 0.52]);
+  out.push(
+    ['r', SHED.x, SHED.z, SHED.w / 2 + 0.1, SHED.d / 2 + 0.1],
+    ...(GARD.ups && GARD.ups.bench ? [['r', SHED.x - SHED.w / 2 - 0.17, SHED.z - 0.02, 0.16, 0.3]] : []),
+    cis ? ['r', BARREL.x, BARREL.z, big ? 0.56 : 0.48, big ? 0.48 : 0.42] : ['c', BARREL.x, BARREL.z, big ? 0.42 : 0.36],
+    ...(GARD.tank2 ? [cis ? ['r', BARREL2.x, BARREL2.z, 0.48, 0.42] : ['c', BARREL2.x, BARREL2.z, 0.36]] : []),
+    ['r', GARD.heap.x, GARD.heap.z, 0.52, 0.52]
+  );
   if (GARD.heap2) out.push(['r', GARD.heap2.x, GARD.heap2.z, 0.52, 0.52]);
   if (GARD.pile) out.push(['c', GARD.heap.x + 0.75, GARD.heap.z + 0.05, 0.34]);
   if (GARD.pond) { const [w, d] = pondWD(); out.push(['r', GARD.pond.x, GARD.pond.z, w / 2 + 0.08, d / 2 + 0.08]); }
@@ -466,13 +488,14 @@ const blockers = () => {
   return out;
 };
 const buildGrid = () => {
-  const bl = blockers(), key = JSON.stringify([LAWN.w, LAWN.d, bl]); if (key === GRID.key) return; GRID.key = key;
+  const bl = blockers(), tr = ligTerrace(), key = JSON.stringify([LAWN.w, LAWN.d, bl, tr]); if (key === GRID.key) return; GRID.key = key;
   const s = GRID.s, m = 0.22; GRID.x0 = LAWN.x - LAWN.w / 2 + m; GRID.z0 = LAWN.z - LAWN.d / 2 + m;
   GRID.nx = Math.max(2, Math.floor((LAWN.w - 2 * m) / s) + 1); GRID.nz = Math.max(2, Math.floor((LAWN.d - 2 * m) / s) + 1);
   GRID.free = new Uint8Array(GRID.nx * GRID.nz);
   for (let j = 0; j < GRID.nz; j++) for (let i = 0; i < GRID.nx; i++) {
     const x = GRID.x0 + i * s, z = GRID.z0 + j * s;
-    GRID.free[j * GRID.nx + i] = bl.some(([t, bx, bz, a, b]) => (t === 'r' ? Math.abs(x - bx) < a && Math.abs(z - bz) < b : Math.hypot(x - bx, z - bz) < a)) ? 0 : 1;
+    const wallHit = tr && Math.abs(z - tr.zEdge) < 0.2 && Math.abs(x - tr.stX) > tr.stW / 2 - 0.04;
+    GRID.free[j * GRID.nx + i] = wallHit || bl.some(([t, bx, bz, a, b]) => (t === 'r' ? Math.abs(x - bx) < a && Math.abs(z - bz) < b : Math.hypot(x - bx, z - bz) < a)) ? 0 : 1;
   }
 };
 const gIdx = (x, z) => { const i = Math.round((x - GRID.x0) / GRID.s), j = Math.round((z - GRID.z0) / GRID.s); return i < 0 || j < 0 || i >= GRID.nx || j >= GRID.nz ? -1 : j * GRID.nx + i; };
@@ -608,12 +631,13 @@ const figTick = (t, dt) => {
   const breathe = pose === 'idle' && !REDUCE ? 1 + 0.012 * Math.sin(t / 650) : 1;
   chr.scale.set(FIG.face * sc * CW / CH, breathe * sc / Math.max(0.5, Math.cos(st.el * Math.PI / 180)), 1);
   const cd = camDir(st.az, st.el); chr.rotation.set(0, Math.atan2(cd.x, cd.z), 0);
-  if (lift && FIG.climb) { const [lx, lz] = onLadder(FIG.climb, lift); chr.position.set(lx + cd.x * 0.08, 0.004 + lift, lz + cd.z * 0.08); } else chr.position.set(FIG.x, 0.004, FIG.z);
+  const gy = terraceY(FIG.x, FIG.z);
+  if (lift && FIG.climb) { const [lx, lz] = onLadder(FIG.climb, lift); chr.position.set(lx + cd.x * 0.08, terraceY(lx, lz) + 0.004 + lift, lz + cd.z * 0.08); } else chr.position.set(FIG.x, gy + 0.004, FIG.z);
   if (puppe) { try { puppeStep(t, dt, { pose, moving, blink }); } catch (e) { PUPPE.fehler = true; PUPPE.aus(); chrM.visible = true; console.error(e); } }
   // getragenes oder abgestelltes Werkzeug: dieselbe Fläche wie die Figur, ein Hauch näher zur Kamera
   const tk = FIG.carry && !(act === 'water' && (FIG.carry === 'kanne' || FIG.carry === 'schlauch')) && act !== 'dig' && act !== 'rake' && !(act === 'climb' && FIG.climb) && !(puppe && !PUPPE.fehler && PUPPE.hand[FIG.carry]) ? FIG.carry : null; chrTool.visible = !!tk;
   ladderAt(act === 'climb' && FIG.climb ? FIG.climb : null);
-  if (tk) { const tt = texTool(tk, moving || !act && (tk !== 'maeher' || FIG.mow) ? 'carry' : 'lean'); if (toolM.map !== tt) { toolM.map = tt; toolM.needsUpdate = true; } chrTool.scale.copy(chr.scale); chrTool.position.set(FIG.x + cd.x * 0.03, 0.004, FIG.z + cd.z * 0.03); chrTool.rotation.copy(chr.rotation); }
+  if (tk) { const tt = texTool(tk, moving || !act && (tk !== 'maeher' || FIG.mow) ? 'carry' : 'lean'); if (toolM.map !== tt) { toolM.map = tt; toolM.needsUpdate = true; } chrTool.scale.copy(chr.scale); chrTool.position.set(FIG.x + cd.x * 0.03, gy + 0.004, FIG.z + cd.z * 0.03); chrTool.rotation.copy(chr.rotation); }
   // nach der gezeigten Arbeit zurück zur vorigen Ansicht
   if (camBack) { if (st.lvl !== 'garden') camBack = null; else if (!moving && !FIG.queue && !FIG.act && !anim) { if (!camBackT) camBackT = t + 900; else if (t > camBackT) { animTo(camBack, 700); camBack = null; camBackT = 0; } } else camBackT = 0; }
   // Kamera folgt sanft nur bei aktivem Folgen-Knopf (F1)

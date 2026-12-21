@@ -8,63 +8,72 @@ const DEKO_KAT = {
     n: 'Plastikstuhl', desc: 'Der treue Gartenklassiker für die kurze Pause in der Sonne.',
     unlock: 'deko:plastikstuhl', r: 0.32,
     var: {
-      sued: { n: 'Weißer Plastikstuhl', c: '#f2f0e8', c2: '#dcd7c9' },
-      lig: { n: 'Eisenstuhl', c: '#4b6658', c2: '#364a40' },
-      jp: { n: 'Holzhocker', c: '#b89463', c2: '#8a6b42' }
+      sued: { n: 'Weißer Plastikstuhl', c: '#e8ecee', c2: '#d9ccb0' },
+      lig: { n: 'Eisenstuhl', c: '#3d6597', c2: '#543222' },
+      jp: { n: 'Holzhocker', c: '#dba074', c2: '#8c5432' }
     }
   },
   holzbank: {
     n: 'Holzbank', desc: 'Zum Sitzen, Vespern und Schauen unter den Obstbäumen.',
     unlock: 'deko:holzbank', r: 0.58,
     var: {
-      sued: { n: 'Holzbank', c: '#9e7446', c2: '#6b4c2d' },
-      lig: { n: 'Steinbank', c: '#cfc7b4', c2: '#a89f8b' },
-      jp: { n: 'Engawa-Bank', c: '#a67d4f', c2: '#6e4f30' }
+      sued: { n: 'Holzbank', c: '#b8784e', c2: '#8c5432' },
+      lig: { n: 'Steinbank', c: '#d9ccb0', c2: '#9a9690' },
+      jp: { n: 'Engawa-Bank', c: '#b8784e', c2: '#8c5432' }
     }
   },
   metalltisch: {
     n: 'Metalltisch', desc: 'Runder Beistelltisch für Kanne, Tasse und Samentüten.',
     unlock: 'deko:metalltisch', r: 0.45,
     var: {
-      sued: { n: 'Metalltisch', c: '#6e7e78', c2: '#485450' },
-      lig: { n: 'Mosaiktisch', c: '#d8b58a', c2: '#4f736d' },
-      jp: { n: 'Gartentisch', c: '#8f6b44', c2: '#5c4228' }
+      sued: { n: 'Metalltisch', c: '#9a9690', c2: '#3d6597' },
+      lig: { n: 'Mosaiktisch', c: '#dba074', c2: '#3d6597' },
+      jp: { n: 'Gartentisch', c: '#8c5432', c2: '#543222' }
     }
   },
   dusche: {
     n: 'Außendusche', desc: 'Erfrischung nach heißer Gartenarbeit.',
     unlock: 'deko:dusche', r: 0.38,
     var: {
-      sued: { n: 'Außendusche', c: '#7a8a8e', c2: '#a67c52' },
-      lig: { n: 'Mauerdusche', c: '#d4a36e', c2: '#6d827a' },
-      jp: { n: 'Bambusdusche', c: '#8ea35a', c2: '#6b7d42' }
+      sued: { n: 'Außendusche', c: '#9a9690', c2: '#b8784e' },
+      lig: { n: 'Mauerdusche', c: '#dba074', c2: '#9a9690' },
+      jp: { n: 'Bambusdusche', c: '#9a9690', c2: '#3d862c' }
     }
   },
   monobloc: {
     n: 'Monobloc-Stuhl', desc: 'Der weltweite Gartenklassiker aus weißem Kunststoff — ab den 1970ern überall zu Hause.',
     unlock: 'deko:plastikstuhl', r: 0.32,
     var: {
-      sued: { n: 'Weißer Monobloc', c: '#f4f2ec', c2: '#dbd6c8' },
-      lig: { n: 'Sedia Monobloc', c: '#f4f2ec', c2: '#d8d2c4' },
-      jp: { n: 'Monobloc-Stuhl', c: '#f2f0ea', c2: '#d4d0c5' }
+      sued: { n: 'Weißer Monobloc', c: '#e8ecee', c2: '#d9ccb0' },
+      lig: { n: 'Sedia Monobloc', c: '#e8ecee', c2: '#d9ccb0' },
+      jp: { n: 'Monobloc-Stuhl', c: '#e8ecee', c2: '#d9ccb0' }
     }
   },
   regal: {
     n: 'Gartenregal', desc: 'Für Töpfe, Saatgut, Kellen und kleine Schätze.',
     unlock: 'deko:holzbank', r: 0.42,
     var: {
-      sued: { n: 'Stahl-Holz-Regal', c: '#7a8084', c2: '#a67c52' },
-      lig: { n: 'Terrakotta-Regal', c: '#4b6658', c2: '#c4744c' },
-      jp: { n: 'Zedern-Bambus-Regal', c: '#6e523a', c2: '#94a268' }
+      sued: { n: 'Stahl-Holz-Regal', c: '#9a9690', c2: '#b8784e' },
+      lig: { n: 'Terrakotta-Regal', c: '#3d6597', c2: '#b8784e' },
+      jp: { n: 'Zedern-Bambus-Regal', c: '#8c5432', c2: '#9a9690' }
     }
   },
   brunnen: {
-    n: 'Gartenbrunnen', desc: 'Traditionelle Wasserstelle für kühles Gießwasser.',
+    n: 'Gartenbrunnen', desc: 'Funktionale Wasserstelle — tippe ihn an, um frisches Gießwasser zu schöpfen.',
     unlock: 'deko:dusche', r: 0.48,
     var: {
-      sued: { n: 'Schwengelpumpe', c: '#3f5246', c2: '#8a857b' },
-      lig: { n: 'Steinbrunnen (Pozzo)', c: '#cfc3a8', c2: '#4b5652' },
-      jp: { n: 'Holzbrunnen (Ido)', c: '#5a4636', c2: '#3d3f42' }
+      sued: { n: 'Schwengelpumpe', c: '#543222', c2: '#9a9690' },
+      lig: { n: 'Steinbrunnen (Pozzo)', c: '#d9ccb0', c2: '#3d6597' },
+      jp: { n: 'Holzbrunnen (Ido)', c: '#543222', c2: '#543222' }
+    }
+  },
+  kuebel: {
+    n: 'Terrakotta-Kübel', desc: 'Funktionaler Pflanzkübel — setze ein kleines Obstbäumchen hinein.',
+    unlock: '', r: 0.30,
+    var: {
+      sued: { n: 'Tonkübel', c: '#b8784e', c2: '#8c5432' },
+      lig: { n: 'Terrakotta-Kübel', c: '#b8784e', c2: '#8c5432' },
+      jp: { n: 'Keramik-Kübel', c: '#8c5432', c2: '#543222' }
     }
   }
 };
@@ -83,6 +92,7 @@ const sanDeko = (arr) => {
     .map((o, i) => {
       const r = { id: typeof o.id === 'string' && o.id ? o.id : 'dk' + (i + 1), k: o.k, x: Math.round(o.x * 20) / 20, z: Math.round(o.z * 20) / 20, r: Number.isFinite(o.r) ? ((Math.round(o.r) % 4) + 4) % 4 : 0 };
       if (Number.isFinite(o.y) && o.y > 0) r.y = Math.round(o.y * 100) / 100;
+      if (typeof o.tree === 'string' && o.tree) r.tree = o.tree;
       return r;
     });
 };
@@ -92,7 +102,7 @@ if (typeof GARD !== 'undefined' && GARD.deko != null) { const dk = sanDeko(GARD.
 const dekoG = new THREE.Group(); scene.add(dekoG);
 const dekoMeshes = new Map();
 let dekoKey = '';
-const dkMat = (col) => new THREE.MeshLambertMaterial({ color: col });
+const dkMat = (col) => new THREE.MeshLambertMaterial({ color: typeof col === 'string' && col.startsWith('#') ? palSnap(col) : col });
 const dkBox = (g, w, h, d, m, x, y, z, rz) => {
   const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
   o.position.set(x, y, z); if (rz) o.rotation.z = rz;
@@ -137,7 +147,7 @@ const buildDekoMesh = (o) => {
     dkCyl(g, 0.045, 0.055, 0.5, 8, m2, 0, 0.26, 0);
     dkCyl(g, 0.24, 0.26, 0.035, 8, m2, 0, 0.02, 0);
     // kleine Tasse als Detail
-    dkCyl(g, 0.04, 0.035, 0.07, 8, dkMat('#f6f1e6'), 0.1, 0.58, 0.08);
+    dkCyl(g, 0.04, 0.035, 0.07, 8, dkMat('#f5ebd2'), 0.1, 0.58, 0.08);
   } else if (o.k === 'dusche') {
     dkBox(g, 0.54, 0.05, 0.54, m2, 0, 0.025, 0);
     dkCyl(g, 0.035, 0.04, 1.38, 8, m1, 0, 0.71, -0.18);
@@ -146,20 +156,20 @@ const buildDekoMesh = (o) => {
   } else if (o.k === 'regal') {
     [[-0.36, -0.14], [0.36, -0.14], [-0.36, 0.14], [0.36, 0.14]].forEach(([x, z]) => dkBox(g, 0.035, 0.92, 0.035, m1, x, 0.46, z));
     [0.14, 0.46, 0.78].forEach((y) => dkBox(g, 0.76, 0.035, 0.3, m2, 0, y, 0));
-    dkCyl(g, 0.055, 0.04, 0.1, 8, dkMat('#b86c43'), -0.18, 0.85, 0);
-    dkCyl(g, 0.045, 0.035, 0.08, 8, dkMat('#b86c43'), 0.05, 0.52, 0.02);
+    dkCyl(g, 0.055, 0.04, 0.1, 8, dkMat('#b8784e'), -0.18, 0.85, 0);
+    dkCyl(g, 0.045, 0.035, 0.08, 8, dkMat('#b8784e'), 0.05, 0.52, 0.02);
   } else if (o.k === 'brunnen') {
     if (rk === 'lig') {
       // Runder Trockensteinbrunnen (Pozzo) mit Eisenbogen
       dkCyl(g, 0.44, 0.46, 0.56, 12, m1, 0, 0.28, 0);
-      dkCyl(g, 0.33, 0.33, 0.04, 10, dkMat('#385763'), 0, 0.55, 0);
+      dkCyl(g, 0.33, 0.33, 0.04, 10, dkMat('#3d6597'), 0, 0.55, 0);
       dkBox(g, 0.04, 0.62, 0.04, m2, -0.36, 0.86, 0);
       dkBox(g, 0.04, 0.62, 0.04, m2, 0.36, 0.86, 0);
       dkBox(g, 0.78, 0.04, 0.04, m2, 0, 1.16, 0);
     } else if (rk === 'jp') {
       // Überdachter Zedern-Brunnen (Ido)
       dkBox(g, 0.72, 0.52, 0.72, m1, 0, 0.26, 0);
-      dkBox(g, 0.54, 0.04, 0.54, dkMat('#385763'), 0, 0.51, 0);
+      dkBox(g, 0.54, 0.04, 0.54, dkMat('#3d6597'), 0, 0.51, 0);
       dkBox(g, 0.05, 0.68, 0.05, m1, -0.31, 0.85, 0);
       dkBox(g, 0.05, 0.68, 0.05, m1, 0.31, 0.85, 0);
       dkBox(g, 0.96, 0.06, 0.84, m2, 0, 1.22, 0);
@@ -170,8 +180,27 @@ const buildDekoMesh = (o) => {
       dkBox(g, 0.045, 0.045, 0.26, m1, 0, 0.74, 0.14);
       dkBox(g, 0.035, 0.34, 0.035, m1, 0, 0.82, -0.14, 0.35);
     }
+  } else if (o.k === 'kuebel') {
+    // Terrakotta-Kübel mit Wulstrand, Erde & optionalem kleinem Obstbäumchen
+    dkCyl(g, 0.21, 0.14, 0.32, 12, m1, 0, 0.16, 0);
+    dkCyl(g, 0.23, 0.22, 0.055, 12, m2, 0, 0.31, 0);
+    dkCyl(g, 0.18, 0.18, 0.02, 10, dkMat('#543222'), 0, 0.315, 0);
+    if (o.tree && typeof OBST !== 'undefined' && OBST[o.tree]) {
+      const sp = OBST[o.tree];
+      dkCyl(g, 0.028, 0.04, 0.42, 7, dkMat('#8c5432'), 0, 0.5, 0);
+      const leafCol = sp.leafCol || '#3d862c';
+      const cr = new THREE.Mesh(new THREE.IcosahedronGeometry(0.24, 0), dkMat(leafCol));
+      cr.position.set(0, 0.76, 0); cr.scale.set(1.0, 0.94, 1.0); cr.castShadow = true; g.add(cr);
+      const fc = sp.col || '#f4c030';
+      for (let i = 0; i < 4; i++) {
+        const a = i * 1.57 + 0.4;
+        const fr = new THREE.Mesh(new THREE.IcosahedronGeometry(0.035, 0), dkMat(fc));
+        fr.position.set(Math.cos(a) * 0.17, 0.74 + (i % 2) * 0.08, Math.sin(a) * 0.17); g.add(fr);
+      }
+    }
   }
-  g.position.set(o.x, o.y || 0, o.z);
+  const gy = typeof terraceY === 'function' ? terraceY(o.x, o.z) : 0;
+  g.position.set(o.x, o.y != null && o.y > 0 ? Math.max(o.y, gy) : gy, o.z);
   g.rotation.y = (o.r || 0) * Math.PI / 2;
   g.userData.dekoId = o.id;
   return g;
@@ -201,16 +230,27 @@ const dekoSpotAt = (x, z, k) => {
   if (dekoList().some((o) => Math.hypot(x - o.x, z - o.z) < Math.max(0.55, def.r + (DEKO_KAT[o.k] ? DEKO_KAT[o.k].r : 0.3) - 0.1))) return null;
   return { x: Math.round(x * 20) / 20, z: Math.round(z * 20) / 20 };
 };
+const dekoFree = (v) => !v.unlock || isFrei(v.unlock);
+const dekoIcon = (k, c, c2) => {
+  const s = 'fill="' + esc(c) + '" stroke="' + esc(c2 || c) + '" stroke-width="1.6" stroke-linejoin="round"';
+  if (k === 'plastikstuhl' || k === 'monobloc') return '<svg viewBox="0 0 36 36" aria-hidden="true"><rect x="10" y="6" width="16" height="12" rx="3" ' + s + '/><rect x="8" y="18" width="20" height="4" rx="1.5" ' + s + '/><path d="M10 22l-1 9M26 22l1 9M12 18v-6M24 18v-6" fill="none" stroke="' + esc(c2 || c) + '" stroke-width="2" stroke-linecap="round"/></svg>';
+  if (k === 'holzbank') return '<svg viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="10" width="28" height="6" rx="2" ' + s + '/><rect x="3" y="19" width="30" height="4" rx="1.5" ' + s + '/><path d="M7 23v8M29 23v8M7 16v3M29 16v3" fill="none" stroke="' + esc(c2 || c) + '" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  if (k === 'metalltisch') return '<svg viewBox="0 0 36 36" aria-hidden="true"><ellipse cx="18" cy="12" rx="13" ry="5" ' + s + '/><path d="M18 17v12M11 29h14" fill="none" stroke="' + esc(c2 || c) + '" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  if (k === 'dusche') return '<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M12 31V9a5 5 0 0 1 10 0v2" fill="none" stroke="' + esc(c) + '" stroke-width="2.6" stroke-linecap="round"/><path d="M19 13h6l-1 3h-4z" ' + s + '/><path d="M19 19l-1 3M22 20v3M25 19l1 3" fill="none" stroke="#9a9690" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  if (k === 'regal') return '<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M8 6v25M28 6v25" fill="none" stroke="' + esc(c) + '" stroke-width="2.2"/><rect x="7" y="10" width="22" height="3" rx="1" ' + s + '/><rect x="7" y="19" width="22" height="3" rx="1" ' + s + '/><rect x="7" y="28" width="22" height="3" rx="1" ' + s + '/></svg>';
+  if (k === 'brunnen') return '<svg viewBox="0 0 36 36" aria-hidden="true"><rect x="7" y="19" width="22" height="12" rx="3" ' + s + '/><path d="M10 19V10h16v9" fill="none" stroke="' + esc(c2 || c) + '" stroke-width="2.2"/><path d="M18 11v7" fill="none" stroke="#9a9690" stroke-width="2"/></svg>';
+  return '<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M11 20h14l-2 11H13z" ' + s + '/><rect x="9" y="17" width="18" height="4" rx="1.5" ' + s + '/><circle cx="18" cy="11" r="6" fill="#3d862c" stroke="#3d862c" stroke-width="1.2"/></svg>';
+};
 const dekoPlaceStart = (k, moveId) => {
   const v = dekoVar(k); if (!v) return;
-  if (!moveId && !isFrei(v.unlock)) { toast(v.n + ' ist noch gesperrt: ' + unlockHint(v.unlock)); return; }
-  if (!moveId && dekoList().length >= DEKO_MAX) { toast('Es stehen schon ' + DEKO_MAX + ' Deko-Teile im Garten.'); return; }
+  if (!moveId && !dekoFree(v)) { toast(v.n + ' ist noch gesperrt: ' + unlockHint(v.unlock)); return; }
+  if (!moveId && dekoList().length >= DEKO_MAX) { toast('Es stehen schon ' + DEKO_MAX + ' Stücke im Garten.'); return; }
   if (st.lvl !== 'garden') goGarden();
   treePlace = {
     gen: {
       go: moveId ? 'Hierher setzen' : 'Hier aufstellen',
-      no: 'Dort geht es nicht: stell es auf den freien Rasen.',
-      text: (p) => (p ? v.n + ' hier aufstellen?' : v.n + ': Platz im Rasen antippen'),
+      no: 'Dort geht es nicht: stell es auf eine freie Stelle.',
+      text: (p) => (p ? v.n + ' hier aufstellen?' : v.n + ': freien Platz antippen'),
       spotAt: (x, z) => {
         if (moveId) {
           const keep = GARD.deko;
@@ -223,9 +263,10 @@ const dekoPlaceStart = (k, moveId) => {
       },
       draw: (g, p) => {
         if (!p) return;
+        const gy = typeof terraceY === 'function' ? terraceY(p.x, p.z) : 0;
         const f = new THREE.Mesh(TPG.circ, tpCrownM), r = new THREE.Mesh(TPG.ring, tpRingM);
-        [f, r].forEach((m, i) => { m.scale.set(v.r, v.r, 1); m.rotation.x = -Math.PI / 2; m.position.set(p.x, 0.026 + i * 0.002, p.z); g.add(m); });
-        const dt = new THREE.Mesh(TPG.dot, tpOkM); dt.rotation.x = -Math.PI / 2; dt.position.set(p.x, 0.03, p.z); dt.renderOrder = 4; g.add(dt);
+        [f, r].forEach((m, i) => { m.scale.set(v.r, v.r, 1); m.rotation.x = -Math.PI / 2; m.position.set(p.x, gy + 0.026 + i * 0.002, p.z); g.add(m); });
+        const dt = new THREE.Mesh(TPG.dot, tpOkM); dt.rotation.x = -Math.PI / 2; dt.position.set(p.x, gy + 0.03, p.z); dt.renderOrder = 4; g.add(dt);
       },
       done: (p) => {
         if (moveId) { CMD.dekoMove(moveId, p.x, p.z); toast(v.n + ' umgesetzt.'); }
@@ -238,7 +279,7 @@ const dekoPlaceStart = (k, moveId) => {
   holdTime(); tpBuild(); tpBar();
 };
 
-// Antippen eines Deko-Teils im Garten (OBJX)
+// Antippen eines Ausstattungs-Teils im Garten (OBJX)
 const dekoPickAt = (sx, sy) => {
   if (!dekoG.children.length) return null;
   const ndc = new THREE.Vector2(sx / vp.w * 2 - 1, -(sy / vp.h) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cam);
@@ -258,11 +299,36 @@ const openDekoObj = (id) => {
       k: key, mesh: () => dekoMeshes.get(id) || null,
       def: () => {
         const cur = dekoById(id), cv = cur && dekoVar(cur.k);
-        return cur && cv ? { t: cv.n, i: cv.desc, a: [['drot', 'Drehen (90°)', true], ['dmove', 'Umsetzen', true], ['ddel', 'Abbauen', true]] } : null;
+        if (!cur || !cv) return null;
+        const acts = [];
+        if (cur.k === 'brunnen') acts.push(['dpump', 'Wasser schöpfen', true]);
+        if (cur.k === 'kuebel') {
+          const ts = (typeof REG !== 'undefined' && REG && Array.isArray(REG.trees)) ? REG.trees : ['apfel', 'birne'];
+          ts.forEach((tk) => { const sp = typeof OBST !== 'undefined' && OBST[tk]; if (sp) acts.push(['dtree:' + tk, (cur.tree === tk ? '✓ ' : '') + sp.n + ' setzen', true]); });
+          if (cur.tree) acts.push(['dtree:', 'Bäumchen entfernen', true]);
+        }
+        acts.push(['drot', 'Drehen (90°)', true], ['dmove', 'Umsetzen', true], ['ddel', 'Abbauen', true]);
+        const curTree = cur.tree && typeof OBST !== 'undefined' && OBST[cur.tree] ? ' · Bepflanzt mit ' + OBST[cur.tree].n + '.' : '';
+        return { t: cv.n, i: cv.desc + curTree, a: acts };
       },
       run: (a) => {
+        const cur = dekoById(id); if (!cur) return;
+        if (a === 'dpump') {
+          objClose();
+          if (isCozy()) figDo({ x: cur.x, z: cur.z + 0.5 }, 'water', sayV('tool_kanne') || 'Frisches Wasser aus dem Brunnen!', drop);
+          toast('Frisches Gießwasser aus dem Brunnen geschöpft (+60 l).');
+          if (typeof st !== 'undefined') { st.wellL = (st.wellL || 0) + 60; save(); }
+          return;
+        }
+        if (a.startsWith('dtree:')) {
+          const tk = a.slice(6);
+          if (tk) cur.tree = tk; else delete cur.tree;
+          dekoKey = ''; updDeko(); save(); objClose();
+          toast(tk && typeof OBST !== 'undefined' && OBST[tk] ? OBST[tk].n + ' im Kübel gepflanzt.' : 'Kübel geleert.');
+          return;
+        }
         if (a === 'drot') { CMD.dekoRot(id); return; }
-        if (a === 'dmove') { objClose(); const cur = dekoById(id); if (cur) dekoPlaceStart(cur.k, id); return; }
+        if (a === 'dmove') { objClose(); dekoPlaceStart(cur.k, id); return; }
         if (a === 'ddel') { objClose(); pushUndo(); CMD.dekoDel(id); undoToast(v.n + ' abgebaut.'); }
       }
     });
@@ -271,15 +337,15 @@ const openDekoObj = (id) => {
   return true;
 };
 
-// Katalog-Dialog (R8 / A3)
+// Gartenausstattung (früher Deko-Katalog)
 const dekoDialog = () => {
   const list = dekoList();
-  let h = '<div class="kicker">' + (typeof REG !== 'undefined' ? REG.n : 'Garten') + ' · ' + list.length + ' von ' + DEKO_MAX + ' aufgestellt</div><h2 id="dlgT">Deko-Katalog</h2>';
-  h += '<div class="note">Stelle Stuhl, Bank, Tisch oder Außendusche frei im Rasen auf. Jede Region bringt eigene Varianten mit.</div>';
+  let h = '<div class="kicker">' + (typeof REG !== 'undefined' ? REG.n : 'Garten') + ' · ' + list.length + ' von ' + DEKO_MAX + ' aufgestellt</div><h2 id="dlgT">Gartenausstattung</h2>';
+  h += '<div class="note">Stelle Pflanzkübel, Brunnen, Sitzplätze oder Tische frei im Garten auf. Pflanzkübel nehmen kleine Obstbäume auf, und am Brunnen kannst du Wasser schöpfen.</div>';
   h += '<div class="dekoGrid">';
   Object.keys(DEKO_KAT).forEach((k) => {
-    const v = dekoVar(k), ok = isFrei(v.unlock), count = list.filter((o) => o.k === k).length;
-    h += '<div class="dekoCard' + (ok ? '' : ' lock') + '"><span class="dekoSw" style="background:' + esc(v.c) + ';border-color:' + esc(v.c2 || v.c) + '"></span><div><b>' + esc(v.n) + '</b><small>' + esc(v.desc) + (ok ? (count ? ' · ' + count + ' im Garten' : '') : ' · Gesperrt: ' + esc(unlockHint(v.unlock))) + '</small></div>'
+    const v = dekoVar(k), ok = dekoFree(v), count = list.filter((o) => o.k === k).length;
+    h += '<div class="dekoCard' + (ok ? '' : ' lock') + '"><span class="dekoIco">' + dekoIcon(k, v.c, v.c2) + '</span><div><b>' + esc(v.n) + '</b><small>' + esc(v.desc) + (ok ? (count ? ' · ' + count + ' im Garten' : '') : ' · Gesperrt: ' + esc(unlockHint(v.unlock))) + '</small></div>'
       + '<button class="btn' + (ok ? '' : ' ghost') + '" data-dk="' + k + '"' + (ok ? '' : ' disabled') + '>' + (ok ? 'Aufstellen' : 'Gesperrt') + '</button></div>';
   });
   h += '</div>';

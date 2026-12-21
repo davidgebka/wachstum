@@ -296,6 +296,10 @@ dialog#dlg.wide{max-width:min(720px,calc(100vw - 24px))}
 #bubble p{margin:0;font-weight:700;font-size:13.5px;line-height:1.3}
 #bubble button{height:38px;padding:0 14px;border-radius:19px;border:0;background:var(--ok);color:#fff;font-weight:800;flex:none}
 .dsMenu h3{margin:14px 0 6px;font-size:14px}.dsPalGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px;margin:4px 0 8px}.dsPalBtn{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:62px;padding:8px 10px;border-radius:12px;border:1.5px solid var(--frame);background:var(--panel);color:var(--ink);font-weight:800;font-size:12.5px;text-align:left;box-shadow:2px 2px 0 var(--sh)}.dsPalBtn[aria-pressed=true]{border:2.5px solid var(--acc);background:var(--soft);box-shadow:none}.dsSw{display:flex;gap:4px}.dsSw i{width:16px;height:16px;border-radius:50%;border:1px solid var(--frame);display:block}.dsHint{font-size:12.5px;color:var(--mute);font-weight:600;margin:6px 0}
+.dsEditGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px;margin:6px 0 10px}
+.dsEditSw{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px;border:1.5px solid var(--line);border-radius:10px;background:var(--soft);cursor:pointer;font-size:10.5px;font-weight:700;color:var(--mute)}
+.dsEditSw input[type=color]{width:100%;height:28px;border:0;border-radius:6px;padding:0;background:none;cursor:pointer}
+.dsActions{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .tourPick{display:flex;flex-direction:column;gap:8px;margin:4px 0 8px}
 #tourBox .tourPick button,#dlg .tourPick button{height:auto;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1.5px solid var(--line);border-radius:16px;background:var(--panel);padding:10px 14px}
 #tourBox .tourPick button b,#dlg .tourPick button b{font-size:16px;grid-column:auto}#tourBox .tourPick button span,#dlg .tourPick button span{font-size:13px;color:var(--mute);font-weight:600}
@@ -525,10 +529,11 @@ body.watch #czTools,body.watch #czKorb,body.watch #czVogel,body.watch #pausePill
 .wkList{display:grid;grid-template-columns:1fr;gap:6px;margin-top:8px}
 .wkCard{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);text-align:left;cursor:pointer;min-height:48px}
 .wkCard b{display:block;font-size:13.5px}.wkCard span{display:block;font-size:11.5px;color:var(--muted)}.wkCard.is-act{border-color:var(--wp4,#3f7a4d);background:color-mix(in srgb,var(--wp0,#edf5ee) 55%,var(--panel))}.wkCard.sel{box-shadow:0 0 0 1.5px var(--wp4,#3f7a4d)}.wkCard.dim{opacity:.78}
-.dekoGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:10px 0 14px}
-.dekoCard{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel)}.dekoCard.lock{opacity:.72}
-.dekoCard>div{flex:1;min-width:0}.dekoCard b{display:block;font-size:14px}.dekoCard small{display:block;font-size:12px;color:var(--muted)}
-.dekoSw{width:28px;height:28px;border-radius:6px;border:3px solid;flex-shrink:0}
+.dekoGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:12px 0 16px}
+.dekoCard{display:flex;align-items:center;gap:12px;padding:12px;border:1.5px solid var(--frame);border-radius:14px;background:var(--panel);box-shadow:2px 2px 0 var(--sh)}.dekoCard.lock{opacity:.6;box-shadow:none}
+.dekoCard>div{flex:1;min-width:0}.dekoCard b{display:block;font-size:14px;margin-bottom:2px}.dekoCard small{display:block;font-size:12px;line-height:1.35;color:var(--mute)}
+.dekoIco{width:46px;height:46px;border-radius:12px;background:var(--soft);border:1.5px solid var(--line);display:grid;place-items:center;flex-shrink:0}.dekoIco svg{width:32px;height:32px}
+.dekoCard .btn{flex-shrink:0;padding:0 12px;height:34px;font-size:12.5px}
 .dekoPlaced{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .nbTabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px;border-bottom:1.5px solid var(--line);padding-bottom:8px}
 .nbTabs button{min-height:38px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font-weight:600;font-size:13px;cursor:pointer}
@@ -592,16 +597,17 @@ body.cozy #czSndPop:not([hidden]){top:62px;right:148px;z-index:8}
   body:not(.cozy) aside[data-tab=zeit] .legend{display:flex;flex-direction:column;padding-right:0}
 }
 /* Ruhiger Zuschauen-Modus: Garten bekommt 100 % des Bildschirms */
-#watchPill{display:none;position:fixed;right:14px;top:12px;z-index:20;align-items:center;gap:6px;background:color-mix(in srgb,var(--panel) 94%,transparent);border:1.5px solid var(--frame);border-radius:24px;padding:4px 4px 4px 12px;box-shadow:3px 3px 0 var(--sh)}
-#watchPill span{font-size:12.5px;font-weight:800;color:var(--mute);margin-right:2px}
-#watchPill button{height:34px;border:0;border-radius:17px;background:var(--soft);color:var(--ink);font-weight:800;font-size:12.5px;padding:0 12px}
+#watchPill{display:none;position:fixed;right:12px;top:10px;z-index:20;align-items:center;gap:2px;background:color-mix(in srgb,var(--panel) 94%,transparent);border:1.5px solid var(--frame);border-radius:12px;padding:3px;box-shadow:3px 3px 0 var(--sh)}
+#watchPill span{font-size:12.5px;font-weight:800;color:var(--mute);padding:0 8px}
+#watchPill button{height:34px;border:0;border-radius:9px;background:transparent;color:var(--mute);font-weight:800;font-size:12.5px;padding:0 10px;white-space:nowrap}
 #watchPill button.pri{background:var(--ink);color:var(--bg)}
 body.watch #app{grid-template-columns:minmax(0,1fr)!important}
 body.watch aside{display:none!important}
-body.watch #czNav{display:none!important}
+body.watch #czNav{display:flex!important;position:fixed;right:12px;top:60px;z-index:19}
+body.watch #czNav #czViewTog{display:none!important}
 body.watch #czNav2{display:none!important}
 body.watch #watchPill{display:flex}
-@media (max-width:820px){body.watch #watchPill{top:auto;bottom:20px;right:50%;transform:translateX(50%)}body.watch #watchPill button{height:40px}}
+@media (max-width:820px){body.watch #watchPill{top:auto;bottom:20px;right:50%;transform:translateX(50%)}body.watch #watchPill button{height:40px}body.watch #czNav{top:10px;right:12px}}
 /* Bücher-Übersicht & Bauen-Einstieg */
 .bauBtn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--frame);background:light-dark(#eef6e4,#26301f);color:var(--ink);font-weight:800;font-size:14px;text-align:left;box-shadow:2px 2px 0 var(--sh)}
 .bauBtn small{display:block;font-size:12px;font-weight:600;color:var(--mute)}
@@ -820,7 +826,7 @@ Object.assign(STYLE.stile.klassisch, {
     // Schatten innerhalb der Formen
     formSchatten: 'rgba(20,40,20,0.13)',
     // Farbe je Kultur (Kurven, Legenden, Pflanzenkarten)
-    kultur: { T: '#e0603f', b: '#2f7d57', M: '#e8902c', B: '#4f9a6a', K: '#8b74c1', C: '#ec7f2f', Z: '#d4a23e', S: '#86b84e', P: '#a8875a', Q: '#d9761f', R: '#d8434f', L: '#4f9c8e', U: '#6fa83a', Y: '#3f8a4a', D: '#d8456a', N: '#2f6b3a', J: '#4f9a3e', X: '#b8c43a', A: '#c9503c', H: '#7cb342', V: '#8e1f45', I: '#d63c2a', c: '#9b6fc4', t: '#8f86a8', s: '#7f9e8a', m: '#2f9e6e', a: '#7b8c6b', f: '#9ec488', e: '#5e3568', r: '#5b7a6b', o: '#8a9a5b', d: '#e2dfd6', y: '#7ca84a', i: '#8e4570', n: '#5e9670', g: '#3d7c3f' },
+    kultur: { T: '#e0603f', b: '#2f7d57', M: '#e8902c', B: '#4f9a6a', K: '#8b74c1', C: '#ec7f2f', Z: '#d4a23e', S: '#86b84e', P: '#a8875a', Q: '#d9761f', R: '#d8434f', L: '#4f9c8e', U: '#6fa83a', Y: '#3f8a4a', D: '#d8456a', N: '#2f6b3a', J: '#4f9a3e', X: '#b8c43a', A: '#c9503c', H: '#7cb342', V: '#8e1f45', I: '#d63c2a', c: '#9b6fc4', t: '#8f86a8', s: '#7f9e8a', m: '#2f9e6e', a: '#7b8c6b', f: '#9ec488', e: '#5e3568', r: '#5b7a6b', o: '#8a9a5b', p: '#6f9458', d: '#e2dfd6', y: '#7ca84a', i: '#8e4570', n: '#5e9670', g: '#3d7c3f' },
     // Farbverläufe der Beetkarten: Stickstoff (nA bis nC), Wasser (wA bis wC), Gesundheit (hLeer, hA bis hC)
     nA: '#f3ead2', nB: '#8fbf8a', nC: '#2f6e5e', wA: '#efe1c6', wB: '#9cc4d8', wC: '#2d6d9c', hLeer: '#cfe0b8', hA: '#e8d58a', hB: '#d08a3c', hC: '#7a3b22',
   },
@@ -959,7 +965,7 @@ Object.assign(STYLE.stile.klassisch, {
   figuren: {
     // Hauttöne, Haar-, Oberteil-, Hosen- und Stiefelfarben der Figur (die Stelle in der Liste wird gespeichert: nur hinten anhängen)
     chr: {
-      skin: ['#f3d2b6', '#e2b48f', '#c98e64', '#9c6644', '#6e4630', '#4e3122'],
+      skin: ['#fae0c8', '#f0c49b', '#dba074', '#b8784e', '#8c5432', '#543222'],
       hairC: ['#2b1d14', '#5a3a22', '#a8642e', '#d9b45a', '#9a9a9a', '#b8483a'],
       top: ['#d9773a', '#5a8f4e', '#3f6fa8', '#c9a227', '#b0546e', '#ece4d4'],
       pantsC: ['#3b4f6b', '#6b5a3b', '#4f6b3b', '#7a3b3b'],
@@ -1373,7 +1379,7 @@ STYLE.karteTick = function (R, scene, sunL, hoch) {
 // nennen nur Rollen (@Rolle, siehe 00-stil.js). Andere Paletten können einzelne Rollen überschreiben (STYLE.palette.ueber). Gewählt über ?stil=papier.
 STYLE.stile.papier = {
   palette: 'papier',
-  defaultPalette: 'siebdruck', // flexibler Startentwurf (00l-paletten-labor.js); frei überschreibbar über ?palette= oder Menü Darstellung
+  defaultPalette: 'basis20', // kanonische 20-Farben-Basispalette (00l-paletten-labor.js); frei überschreibbar in Menü Darstellung
   tierAn: true, // Tiere in Papierschnitt: Kleintiere und Hund (65b-tiere-papier.js, Daten 00k-tier-daten.js, C3-4)
   puppeAn: false, // alte vtracer-Gliederpuppe (64b-puppe.js) abgelöst durch native Bezier-Figur
   puppeNativ: true, // P1 (20.12.): offener Katalog (00n-puppe-katalog.js) + scharfe native 2D-Vektorfigur im Garten & Editor
@@ -1443,7 +1449,7 @@ Object.assign(STYLE.stile.papier, {
     mangelUrin: { leaf3: '@Holz', leaf4: '@B.l' },
     faeule: { leaf: '@Oliv.d', leaf2: '@Oliv.d', leaf3: '@Oliv.l', leaf4: '@Oliv.d', stem: '@Oliv.d' },
     formSchatten: '@K/0.13',
-    kultur: { T: '@R.l', b: '@G.d', M: '@Y', B: '@G.l', K: '@Li', C: '@Or', Z: '@LaubHerbst1', S: '@Gf', P: '@B.l', Q: '@Or.d', R: '@R.d', L: '@Teal', U: '@LaubL', Y: '@Laub', D: '@Wein.l', N: '@Laub.d', J: '@G', X: '@Oliv', A: '@LaubHerbst2', H: '@LaubJung', V: '@Wein', I: '@R', c: '@Li.d', t: '@Li.l', s: '@Teal.l', m: '@Laub.l', a: '@Teal.l', f: '@Gf', e: '@Wein', r: '@Teal', o: '@Oliv', d: '@Stein.l', y: '@LaubL', i: '@Wein', n: '@Teal', g: '@G' },
+    kultur: { T: '@R.l', b: '@G.d', M: '@Y', B: '@G.l', K: '@Li', C: '@Or', Z: '@LaubHerbst1', S: '@Gf', P: '@B.l', Q: '@Or.d', R: '@R.d', L: '@Teal', U: '@LaubL', Y: '@Laub', D: '@Wein.l', N: '@Laub.d', J: '@G', X: '@Oliv', A: '@LaubHerbst2', H: '@LaubJung', V: '@Wein', I: '@R', c: '@Li.d', t: '@Li.l', s: '@Teal.l', m: '@Laub.l', a: '@Teal.l', f: '@Gf', e: '@Wein', r: '@Teal', o: '@Oliv', p: '@G.l', d: '@Stein.l', y: '@LaubL', i: '@Wein', n: '@Teal', g: '@G' },
     nA: '@C.l',
     nB: '@Laub.l',
     nC: '@Teal',
@@ -1593,7 +1599,7 @@ Object.assign(STYLE.stile.papier, {
     vorschauGras: '@Rasen',
   },
   figuren: {
-    chr: { skin: ['@S.l', '@S', '@Sd', '@Haut4', '@Haut5', '@Haut6'], hairC: ['@K', '@B.d', '@B', '@Y.l', '@Grau', '@Or.d'], top: ['@Or', '@G.l', '@Bu', '@LaubHerbst1', '@Wein.l', '@Stein.l'], pantsC: ['@Bu.d', '@K.l', '@Laub.d', '@B.d'], boots: ['@G.d', '@Y', '@B', '@K.d'] },
+    chr: { skin: ['#fae0c8', '#f0c49b', '#dba074', '#b8784e', '#8c5432', '#543222'], hairC: ['@K', '@B.d', '@B', '@Y.l', '@Grau', '@Or.d'], top: ['@Or', '@G.l', '@Bu', '@LaubHerbst1', '@Wein.l', '@Stein.l'], pantsC: ['@Bu.d', '@K.l', '@Laub.d', '@B.d'], boots: ['@G.d', '@Y', '@B', '@K.d'] },
     mantel: { regen: '@Y', kalt: '@K.l' },
     handschuh: '@R.d',
     schal: ['@Bu', '@LaubHerbst2', '@LaubHerbst2', '@Wein.l', '@Bu', '@G.l'],
@@ -2022,6 +2028,58 @@ STYLE.stile.papier.tierpapier = {"B":"@B","Bd":"@B.d","Bh":"@Bh","Bhd":"@Bh.d","
 //     flach: true  (.d und .l einer Rolle liefern dieselbe Farbe wie die Grundrolle: keine abgeleiteten Töne)
 //   wie:     (optional) Name einer anderen Palette, deren farben und stufen übernommen werden (nur die Effekte sind eigen).
 STYLE.labor = {
+  // Kanonische 20-Farben-Basispalette (Standard): alle Regionen & 3D-Bauten beziehen ihre Farben aus diesen 20 Tönen.
+  basis20: {
+    farben: [
+      { farbe: '#f5ebd2', info: 'Papier / Creme / Kalkstein hell: Wände, Wege, Weiß, Glas',
+        rollen: 'C Wand Weg Weiss BlueteWeiss Papierkante RasenRand Glas' },
+      { farbe: '#d9ccb0', info: 'Kalkstein / Sand / Putz hell: Mauern, Steine, Trittplatten',
+        rollen: 'Stein Putz Kiesel' },
+      { farbe: '#9a9690', info: 'Schiefer / Metall / Stein mittel: Werkzeuge, Dächer, Steinstufen',
+        rollen: 'Grau Metall Schiefer' },
+      { farbe: '#2b2422', info: 'Helle Kohle / Trockene Erde / Dunkler Stein',
+        rollen: 'ErdeTrocken SteinD MetallD' },
+      { farbe: '#1c1716', info: 'Tiefe Kohle-Tinte: Umrisse, nasse Erde, Nacht, Augen',
+        rollen: 'K Erde Erde2 ErdeNass Nacht' },
+      { farbe: '#fae0c8', info: 'Haut 1 (sehr hell)',
+        rollen: 'Haut1' },
+      { farbe: '#f0c49b', info: 'Haut 2 (hell, warm)',
+        rollen: 'S Haut2' },
+      { farbe: '#dba074', info: 'Haut 3 (mittelhell, golden)',
+        rollen: 'Sd Haut3' },
+      { farbe: '#b8784e', info: 'Haut 4 (mittel, bronze)',
+        rollen: 'Haut4' },
+      { farbe: '#8c5432', info: 'Haut 5 / Holz / Leder: Stämme, Beeteinfassung, Fell',
+        rollen: 'B Holz HolzD HolzL Bh Haut5' },
+      { farbe: '#543222', info: 'Haut 6 (dunkel, Espresso) / Dunkelholz',
+        rollen: 'Haut6 Dunkelholz' },
+      { farbe: '#d45c2a', info: 'Terrakotta / Dachziegel / Orange: Töpfe, Dächer, Möhren',
+        rollen: 'Or LaubHerbst2 FruchtOrange Terrakotta' },
+      { farbe: '#eb3626', info: 'Zinnoberrot: Dächer, Mohn, Früchte, Akzente',
+        rollen: 'R Dach DachZiegel FruchtRot BlueteRot Wein' },
+      { farbe: '#d98d96', info: 'Altrosa: Rasengrund, Wangen, zarte Blüten',
+        rollen: 'Rasen RasenSommer P BlueteRosa' },
+      { farbe: '#f4c030', info: 'Ockergelb: Sonne, Stroh, Herbstlaub, Zitronen',
+        rollen: 'Y FruchtGelb BlueteGelb LaubHerbst1 RasenHerbst RasenDuerr' },
+      { farbe: '#9ec466', info: 'Junges Laub / Frühjahrsrasen / Hellgrün',
+        rollen: 'RasenFruehling LaubJung Gf' },
+      { farbe: '#6bb340', info: 'Blattgrün / Gemüse / frische Kräuter',
+        rollen: 'LaubL FruchtGruen Teal' },
+      { farbe: '#3d862c', info: 'Waldgrün / Baumkronen / Hecken / Oliven',
+        rollen: 'G Laub LaubD Oliv' },
+      { farbe: '#3d6597', info: 'Schieferblau: Wasser, Arbeitskleidung, blaue Blüten',
+        rollen: 'Bu Wasser WasserL Li BlueteLila BlueteBlau FruchtViolett' },
+      { farbe: '#e8ecee', info: 'Schnee / Frost / Heller Himmel',
+        rollen: 'RasenWinter Himmel Schnee' },
+    ],
+    stufen: {
+      'Holz.l': '#d9ccb0', 'Holz.d': '#543222', 'Erde2': '#1c1716',
+      'SchattenTinte': '#1c1716', 'PflanzenSchatten': '#2b2422',
+    },
+    effekte: {
+      papierschnitt: { an: false, staerke: 0 },
+    },
+  },
   // 8 Farben für alle Rollen. Kopieren: den Block „acht“ unter neuem Namen einfügen, Farbwerte ändern, Rollen zwischen Gruppen verschieben.
   acht: {
     farben: [
@@ -2061,7 +2119,7 @@ STYLE.labor = {
       { farbe: '#f2e4c2', info: 'Warmes Creme: Papiergrund, Wände, Weg, Steine, Rasenrand, Schnee',
         rollen: 'C Wand Weg Himmel Weiss BlueteWeiss Papierkante RasenRand Stein Metall Glas' },
       { farbe: '#1c1716', info: 'Tiefe Kohle-Tinte: Erde (6,9:1 gegen Altrosa), Stämme, Umrisse, Nacht',
-        rollen: 'K Erde Erde2 ErdeNass Nacht Grau Haut6' },
+        rollen: 'K Erde Erde2 ErdeNass Nacht Grau' },
       { farbe: '#2b2422', info: 'Etwas hellere Kohle für trockene Erde (bleibt deutlich gegen Rasen)',
         rollen: 'ErdeTrocken SteinD MetallD' },
       { farbe: '#3d862c', info: 'Tiefes Waldgrün: Baumkronen, Hecken, Zaun, Laub',
@@ -2076,7 +2134,7 @@ STYLE.labor = {
         rollen: 'Or LaubHerbst2 FruchtOrange' },
       { farbe: '#8c5530', info: 'Warmes Holz / Fell / Leder (sparsam für Holzteile & Tiere)',
         rollen: 'B Holz HolzD HolzL Bh Haut5' },
-      { farbe: '#f3c594', info: 'Warme Haut',
+      { farbe: '#f0c49b', info: 'Warme Haut',
         rollen: 'S Haut4' },
       { farbe: '#3d6597', info: 'Schieferblau: Wasser, Arbeitskleidung, blaue/lila Akzente',
         rollen: 'Bu Wasser WasserL Li BlueteLila BlueteBlau FruchtViolett' },
@@ -2085,7 +2143,7 @@ STYLE.labor = {
       { farbe: '#4a2f52', info: '+1 Überdruck-Schattenfarbe (Pflaume): alle Schattenflächen',
         rollen: 'SchattenTinte PflanzenSchatten' },
     ],
-    stufen: { Sd: '#dc9670', Haut4: '#b8774c', Grau: '#9a9690', 'Erde2': '#231c1b', 'Holz.l': '#d8b58a', 'Holz.d': '#6e4226', 'RasenFruehling': '#a8c77f', 'RasenHerbst': '#d9a459' },
+    stufen: { Sd: '#dba074', Haut4: '#b8784e', Haut5: '#8c5432', Haut6: '#543222', Grau: '#9a9690', 'Erde2': '#231c1b', 'Holz.l': '#d8b58a', 'Holz.d': '#6e4226', 'RasenFruehling': '#a8c77f', 'RasenHerbst': '#d9a459' },
     effekte: {
       papierschnitt: { an: false, staerke: 0 },
       beet: {
@@ -2112,8 +2170,16 @@ STYLE.effekte = STYLE.effekte || {}; // Effektwerte je Palette (siehe 00l)
     STYLE.paletten[n] = Object.assign(t, B.stufen || {});
     STYLE.effekte[n] = Object.assign({}, B.effekte, L.effekte);
   }
-  const KEY = 'wachstum-palette'; let q = null, s = null, name = null;
-  try { q = new URLSearchParams(location.search).get('palette'); if (q === 'standard') localStorage.setItem(KEY, 'standard'); s = localStorage.getItem(KEY); } catch (e) {}
+  const KEY = 'wachstum-palette', KEY_N = 'wachstum-palette-n', KEY_C = 'wachstum-palette-custom';
+  let q = null, s = null, name = null, custom = {}, maxN = 0;
+  try {
+    q = new URLSearchParams(location.search).get('palette');
+    if (q === 'standard') localStorage.setItem(KEY, 'standard');
+    s = localStorage.getItem(KEY);
+    maxN = parseInt(localStorage.getItem(KEY_N) || '0', 10) || 0;
+    const rawC = localStorage.getItem(KEY_C);
+    if (rawC) custom = JSON.parse(rawC) || {};
+  } catch (e) {}
   const explicitStd = q === 'standard' || (!q && s === 'standard');
   name = explicitStd ? null : (q || s);
   const a = STYLE.stile[STYLE.akt];
@@ -2121,16 +2187,79 @@ STYLE.effekte = STYLE.effekte || {}; // Effektwerte je Palette (siehe 00l)
   if (useDefault) name = a.defaultPalette;
   if (name && !Object.prototype.hasOwnProperty.call(STYLE.paletten, name)) { console.warn('Palette „' + name + '“ ist unbekannt, es gilt der Standard. Bekannt: ' + Object.keys(STYLE.paletten).join(', ')); if (name === s) try { localStorage.removeItem(KEY); } catch (e) {} name = null; }
   else if (name && q && !useDefault) try { localStorage.setItem(KEY, name); } catch (e) {}
+
+  // Perzeptuelle Farbabstands-Hilfe für strikte Palettenbindung & Farbreduktion (z. B. 4/8/12/16/20 Farben)
+  const hexToRgb = (h) => {
+    if (!h || typeof h !== 'string') return null;
+    const m = h.trim().match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i); if (!m) return null;
+    let x = m[1]; if (x.length === 3) x = x[0] + x[0] + x[1] + x[1] + x[2] + x[2];
+    const n = parseInt(x, 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  };
+  const normHex = (h) => { const c = hexToRgb(h); return c ? '#' + c.map((v) => v.toString(16).padStart(2, '0')).join('') : h; };
+  const cDist = (a1, b1) => 0.3 * (a1[0] - b1[0]) ** 2 + 0.59 * (a1[1] - b1[1]) ** 2 + 0.11 * (a1[2] - b1[2]) ** 2;
+  const pickNearest = (hex, pool) => {
+    const rgb = hexToRgb(hex); if (!rgb || !pool || !pool.length) return hex;
+    let best = pool[0], bd = Infinity;
+    for (let i = 0; i < pool.length; i++) {
+      const pr = hexToRgb(pool[i]); if (!pr) continue;
+      const d = cDist(rgb, pr); if (d < bd) { bd = d; best = pool[i]; }
+    }
+    return best;
+  };
+  // Deterministische Teilmenge von N Farben (spreizt Helligkeit + Kontrast gleichmäßig über die Basisfarben)
+  const reducePool = (cols, n) => {
+    const uniq = [...new Set(cols.map(normHex).filter((x) => /^#[0-9a-f]{6}$/i.test(x)))];
+    if (!n || n <= 0 || uniq.length <= n) return uniq;
+    const luma = (h) => { const [r, g, b] = hexToRgb(h); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    const sorted = uniq.slice().sort((x, y) => luma(x) - luma(y));
+    const out = [];
+    for (let i = 0; i < n; i++) out.push(sorted[Math.round(i * (sorted.length - 1) / Math.max(1, n - 1))]);
+    return [...new Set(out)];
+  };
+
+  // Aktive Farbliste aus dem gewählten Preset + Benutzer-Überschreibungen + optionalem Farbenlimit
+  const lab = name && STYLE.labor && STYLE.labor[name];
+  const baseLab = lab ? (lab.wie ? STYLE.labor[lab.wie] : lab) : null;
+  const presetCols = baseLab && Array.isArray(baseLab.farben) ? baseLab.farben.map((f) => normHex(f.farbe)) : [];
+  const editedCols = presetCols.map((c, i) => (custom[i] && hexToRgb(custom[i])) ? normHex(custom[i]) : (custom[c] && hexToRgb(custom[c])) ? normHex(custom[c]) : c);
+  const activeColors = editedCols.length ? reducePool(editedCols, maxN) : [];
+
   if (name && a && a.palette) { // nur Stile mit Palette (papier); klassisch bleibt bei Literalen
+    // Benutzer-Änderungen & Farbanzahl-Limit in die aktive Palette einspielen
+    if (editedCols.length && STYLE.paletten[name]) {
+      const t = Object.assign({}, STYLE.paletten[name]);
+      if (baseLab && Array.isArray(baseLab.farben)) {
+        baseLab.farben.forEach((f, i) => {
+          const col = editedCols[i];
+          const finalCol = activeColors.length ? pickNearest(col, activeColors) : col;
+          f.rollen.split(/\s+/).filter(Boolean).forEach((r) => { t[r] = finalCol; });
+        });
+      }
+      Object.keys(t).forEach((k) => { if (activeColors.length && hexToRgb(t[k])) t[k] = pickNearest(t[k], activeColors); });
+      STYLE.paletten[name] = t;
+    }
     a.palette = [].concat(a.palette, name);
     const e = STYLE.effekte[name] || {};
     if (e.flach) STYLE.palette.flach = true;
     ['nach', 'papierschnitt', 'beet'].forEach((k) => { if (e[k]) a[k] = Object.assign({}, a[k], e[k]); });
     STYLE._leeren();
   } else name = null;
+
   STYLE.paletteName = name || 'standard';
   STYLE.paletteUser = !!(name && !useDefault);
+  STYLE.paletteMaxN = maxN;
+  STYLE.paletteCustom = custom;
+  STYLE.paletteBaseColors = presetCols;
+  STYLE.paletteActiveColors = activeColors;
+  STYLE.palSnap = (hex) => (activeColors.length && hexToRgb(hex)) ? pickNearest(hex, activeColors) : hex;
+  STYLE.palHex = (role, fallback) => {
+    try { const v = STYLE.palette && STYLE.palette.rolle(role); if (v && v !== '#ff00ff') return STYLE.palSnap(v); } catch (e) {}
+    return fallback ? STYLE.palSnap(fallback) : '#f5ebd2';
+  };
+  STYLE.palReduce = reducePool;
 })();
+const palSnap = (hex) => (typeof STYLE !== 'undefined' && STYLE.palSnap ? STYLE.palSnap(hex) : hex);
+const palHex = (role, fallback) => (typeof STYLE !== 'undefined' && STYLE.palHex ? STYLE.palHex(role, fallback) : fallback);
 // ---------- Glatte native Bézier-Formen für Kopf, Gesicht, Brille & Haar (aus der Papierpuppe) ----------
 // Koordinaten direkt im Figurenraum 200×240 (Mitte x = 100, Boden y = 231) für alle 5 Ansichten (f, q, s, qb, b).
 // Einzeln getaggte Gesichtsebenen (skin, brow, eye, nose, cheek, mouth, earS) erlauben freie Hauttöne,
@@ -2204,11 +2333,11 @@ const TIER_FORMEN = {
 const PUP_KAT = (() => {
   const mk = (seed) => ({ items: Object.assign({}, seed), add(k, label, def) { this.items[k] = Object.assign({ n: label }, def || {}); return this; }, list() { return Object.keys(this.items); }, get(k) { return this.items[k]; } });
   const labels = {
-    kurz: 'kurz', zopf: 'Zopf', locken: 'Locken', glatze: 'ohne', dutt: 'Dutt', bob: 'Bob', lang: 'lang',
+    kurz: 'kurz', zopf: 'Zopf', locken: 'Locken', glatze: 'ohne', dutt: 'Dutt', bob: 'Bob', lang: 'lang', scheitel: 'Scheitel', pony: 'Pony', pferdeschwanz: 'Zopf hoch',
     keiner: 'keiner', stoppel: 'Stoppel', schnurrbart: 'Schnurrbart', spitzbart: 'Spitzbart', vollbart: 'Vollbart',
-    keine: 'keine', rund: 'rund', eckig: 'eckig',
-    stroh: 'Strohhut', muetze: 'Mütze', sonne: 'Sonnenhut', kranz: 'Kranz', kappe: 'Kappe', kapuze: 'Kapuze', sugegasa: 'Sugegasa',
-    tee: 'Shirt', hemd: 'Hemd', pulli: 'Pullover', regen: 'Regenjacke', winter: 'Wintermantel',
+    keine: 'keine', rund: 'rund', eckig: 'eckig', sonnenbrille: 'Sonne',
+    stroh: 'Strohhut', muetze: 'Mütze', sonne: 'Sonnenhut', kranz: 'Kranz', kappe: 'Kappe', kapuze: 'Kapuze', sugegasa: 'Sugegasa', basecap: 'Basecap', basken: 'Baskenmütze', fischer: 'Fischerhut',
+    tee: 'Shirt', hemd: 'Hemd', pulli: 'Pullover', jacke: 'Hemdjacke', regen: 'Regenjacke', winter: 'Wintermantel',
     uni: 'uni', streifen: 'Streifen', karo: 'Karo',
     hose: 'Hose', latz: 'Latzhose', shorts: 'Shorts', rock: 'Rock',
     stiefel: 'Stiefel', sandale: 'Sandalen', gummi: 'Gummistiefel',
@@ -2216,9 +2345,9 @@ const PUP_KAT = (() => {
   };
   return {
     labels,
-    hair: mk({ dutt: { n: 'Dutt', bun: true }, kurz: { n: 'kurz' }, bob: { n: 'Bob' }, lang: { n: 'lang' }, zopf: { n: 'Zopf' }, locken: { n: 'Locken' }, glatze: { n: 'ohne' } }),
+    hair: mk({ glatze: { n: 'ohne' }, kurz: { n: 'kurz' }, scheitel: { n: 'Scheitel' }, pony: { n: 'Pony' }, pferdeschwanz: { n: 'Zopf hoch' }, dutt: { n: 'Dutt', bun: true }, bob: { n: 'Bob' }, lang: { n: 'lang' }, zopf: { n: 'Zopf' }, locken: { n: 'Locken' } }),
     beard: mk({ keiner: { n: 'keiner' }, stoppel: { n: 'Stoppel' }, schnurrbart: { n: 'Schnurrbart' }, spitzbart: { n: 'Spitzbart' }, vollbart: { n: 'Vollbart' } }),
-    glasses: mk({ keine: { n: 'keine' }, rund: { n: 'rund' }, eckig: { n: 'eckig' } }),
+    glasses: mk({ keine: { n: 'keine' }, rund: { n: 'rund' }, eckig: { n: 'eckig' }, sonnenbrille: { n: 'Sonne' } }),
     hat: mk({
       keiner: { n: 'keiner', full: false, origin: 'Grundausstattung' },
       stroh: { n: 'Strohhut', full: true, origin: 'Süddeutschland' },
@@ -2226,14 +2355,17 @@ const PUP_KAT = (() => {
       sonne: { n: 'Sonnenhut', full: true, origin: 'Ziel / Sommer' },
       kranz: { n: 'Kranz', full: false, origin: 'Ziel / Blüte' },
       kappe: { n: 'Kappe', full: true, origin: 'Grundausstattung' },
+      basecap: { n: 'Basecap', full: true, origin: 'Grundausstattung' },
+      basken: { n: 'Baskenmütze', full: true, origin: 'Grundausstattung' },
+      fischer: { n: 'Fischerhut', full: true, origin: 'Grundausstattung' },
       kapuze: { n: 'Kapuze', full: true, origin: 'Regenwetter' },
       sugegasa: { n: 'Sugegasa', full: true, region: 'jp', origin: '東北 (Tōhoku)', unlock: 'hat:sugegasa' },
     }),
-    top: mk({ tee: { n: 'Shirt' }, hemd: { n: 'Hemd' }, pulli: { n: 'Pullover', long: true }, regen: { n: 'Regenjacke', long: true, coat: true }, winter: { n: 'Wintermantel', long: true, coat: true } }),
+    top: mk({ tee: { n: 'Shirt' }, hemd: { n: 'Hemd' }, pulli: { n: 'Pullover', long: true }, jacke: { n: 'Hemdjacke', long: true }, regen: { n: 'Regenjacke', long: true, coat: true }, winter: { n: 'Wintermantel', long: true, coat: true } }),
     pattern: mk({ uni: { n: 'uni' }, streifen: { n: 'Streifen' }, karo: { n: 'Karo' } }),
     bottom: mk({ hose: { n: 'Hose' }, latz: { n: 'Latzhose' }, shorts: { n: 'Shorts', bare: true }, rock: { n: 'Rock', bare: true } }),
     boots: mk({ stiefel: { n: 'Stiefel' }, sandale: { n: 'Sandalen' }, gummi: { n: 'Gummistiefel' } }),
-    extra: mk({ keins: { n: 'keins' }, sommersprossen: { n: 'Sprossen' }, brille: { n: 'Brille' }, halstuch: { n: 'Halstuch' }, guertel: { n: 'Werkzeuggürtel' } }),
+    extra: mk({ keins: { n: 'keins' }, sommersprossen: { n: 'Sprossen' }, halstuch: { n: 'Halstuch' }, guertel: { n: 'Werkzeuggürtel' } }),
     label: (k) => labels[k] || k,
     // Aktive Optionen einer Kategorie für eine Region (offen erweiterbar über REG.chr[k])
     forRegion(cat, reg) {
@@ -2255,6 +2387,7 @@ const NATIV_PUP = (() => {
   };
   const dk = (hex, a = 0.2) => { const [r, g, b] = toRgb(hex); const f = (v) => Math.max(0, Math.min(255, Math.round(v * (1 - a)))); return `rgb(${f(r)},${f(g)},${f(b)})`; };
   const lt = (hex, a = 0.2) => { const [r, g, b] = toRgb(hex); const f = (v) => Math.max(0, Math.min(255, Math.round(v + (255 - v) * a))); return `rgb(${f(r)},${f(g)},${f(b)})`; };
+  const luma = (hex) => { const [r, g, b] = toRgb(hex); return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255; };
   const rrect = (g, x, y, w, h, r) => { r = Math.min(r, w / 2, h / 2); g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
 
   const roleCol = (r, fb) => {
@@ -2262,20 +2395,20 @@ const NATIV_PUP = (() => {
   };
   const inkPal = () => ({
     ink: roleCol('K', '#1c1716'),
-    cream: roleCol('C', '#f2e4c2'),
-    white: '#fffaf0',
+    cream: roleCol('C', '#fae0c8'),
+    white: '#f5ebd2',
     cheek: roleCol('P', '#d98d96'),
-    red: roleCol('R', '#e3261c'),
-    yellow: roleCol('Y', '#e8ad2e'),
-    straw: roleCol('Y', '#e8ad2e'),
-    green: roleCol('G', '#2e6b22'),
-    greenL: roleCol('LaubL', '#6d955b'),
+    red: roleCol('R', '#eb3626'),
+    yellow: roleCol('Y', '#f4c030'),
+    straw: roleCol('Y', '#f4c030'),
+    green: roleCol('G', '#3d862c'),
+    greenL: roleCol('LaubL', '#6bb340'),
     blue: roleCol('Bu', '#3d6597'),
     terracotta: roleCol('Or', '#d45c2a'),
-    leather: roleCol('B', '#8c5530'),
-    leatherD: '#663c20',
-    metal: '#a9b4b4',
-    brass: '#e8ad2e',
+    leather: roleCol('B', '#8c5432'),
+    leatherD: '#543222',
+    metal: '#9a9690',
+    brass: '#f4c030',
     water: 'rgba(110,180,225,0.82)',
   });
 
@@ -2283,9 +2416,9 @@ const NATIV_PUP = (() => {
   const resolveCfg = (ch, pose, f, back, blink, ex) => {
     const P = inkPal();
     const pickIdx = (arr, v, fb) => (typeof v === 'number' && arr[v] != null ? arr[v] : typeof v === 'string' && v.startsWith('#') ? v : fb);
-    const skin = pickIdx(CHR.skin, ch.skin, '#f3c594');
-    const hair = typeof ch.hair === 'number' ? (CHR.hair[ch.hair] || 'dutt') : (ch.hair || 'dutt');
-    const hairCol = pickIdx(CHR.hairC, ch.hairC, '#8c5530');
+    const skin = pickIdx(CHR.skin, ch.skin, '#f0c49b');
+    const hair = typeof ch.hair === 'number' ? (CHR.hair[ch.hair] || 'glatze') : (ch.hair || 'glatze');
+    const hairCol = pickIdx(CHR.hairC, ch.hairC, '#8c5432');
     const beard = ch.beard || 'keiner';
     const glasses = ch.glasses && ch.glasses !== 'keine' ? ch.glasses : (ch.extra === 'brille' ? 'rund' : 'keine');
     const freckles = ch.extra === 'sommersprossen' || !!ch.freckles;
@@ -2296,9 +2429,9 @@ const NATIV_PUP = (() => {
     const bottomCol = pickIdx(CHR.pantsC, ch.pantsC, P.green);
     let top = ch.topArt || 'tee';
     let topCol = pickIdx(CHR.top, ch.top, P.red);
-    let hat = ch.hat || 'stroh';
+    let hat = ch.hat || 'keiner';
     let boots = ch.bootArt || (ch.feet || 'sandale');
-    let bootCol = pickIdx(CHR.boots, ch.boots, '#2e6b22');
+    let bootCol = pickIdx(CHR.boots, ch.boots, '#3d862c');
 
     // Wetter-Überzüge (dressFor / ex.jacket)
     const w = ch.wear || '';
@@ -2419,13 +2552,88 @@ const NATIV_PUP = (() => {
         g.fillStyle = P.yellow; g.beginPath(); g.arc(fx, fy2, 1.6, 0, Math.PI * 2); g.fill();
       });
     } else if (hat === 'sugegasa') {
-      const col = '#dfc487', yb = hy - 13;
-      const bw = isSide ? 40 : 44;
-      g.fillStyle = dk(col, 0.16); g.beginPath(); g.moveTo(cx - bw + sx, yb + 1); g.quadraticCurveTo(cx + sx, yb - 18, cx + bw + sx, yb + 1); g.quadraticCurveTo(cx + sx, yb + 6, cx - bw + sx, yb + 1); g.closePath(); g.fill();
-      g.fillStyle = col; g.beginPath(); g.moveTo(cx - bw + 1 + sx, yb); g.lineTo(cx + sx, yb - 27); g.lineTo(cx + bw - 1 + sx, yb); g.quadraticCurveTo(cx + sx, yb + 5, cx - bw + 1 + sx, yb); g.closePath(); g.fill();
-      g.strokeStyle = dk(col, 0.25); g.lineWidth = 1.1;
-      for (let i = -3; i <= 3; i++) { g.beginPath(); g.moveTo(cx + sx, yb - 26); g.lineTo(cx + i * 11 + sx, yb + 0.5); g.stroke(); }
-      g.fillStyle = '#243554'; g.beginPath(); g.arc(cx + sx, yb - 26.5, 2.6, 0, Math.PI * 2); g.fill();
+      // Authentischer japanischer Sugegasa (菅笠): flach gewölbte, sanft geschwungene Binsen-Glocke statt spitzem Kegel,
+      // mit feiner Ring- & Radialflechtung, Gotoku-Innenring und dezentem Indigo-Kinnband (himo).
+      const col = '#f0c49b', colD = dk(col, 0.18), colL = lt(col, 0.16), yb = hy - 12.5;
+      const bw = isSide ? 39 : 43, domeH = isSide ? 18.5 : 19.5;
+      if (!isBack) {
+        g.strokeStyle = '#2b2422'; g.lineWidth = 1.35; g.lineCap = 'round';
+        if (isSide) {
+          g.beginPath(); g.moveTo(cx + 1, yb + 3); g.quadraticCurveTo(cx + 6, hy + 20, cx + 12, hy + 21); g.stroke();
+        } else {
+          const ox = isQ ? 3 : 0;
+          g.beginPath(); g.moveTo(cx - 17 + ox, yb + 3); g.quadraticCurveTo(cx - 9 + ox, hy + 22, cx + ox, hy + 23);
+          g.quadraticCurveTo(cx + 9 + ox, hy + 22, cx + 17 + ox, yb + 3); g.stroke();
+        }
+      }
+      // Unterseite / Schatten
+      g.fillStyle = dk(col, 0.28); g.beginPath(); g.ellipse(cx + sx, yb + 1.8, bw - 1, isSide ? 5.2 : 6.2, 0, 0, Math.PI * 2); g.fill();
+      // Sanft gewölbte Glocke (bezier curve, keine spitze Dreieckskante)
+      g.fillStyle = col; g.beginPath();
+      g.moveTo(cx - bw + sx, yb + 1.2);
+      g.bezierCurveTo(cx - bw * 0.62 + sx, yb - domeH * 0.65, cx - 14 + sx, yb - domeH, cx + sx, yb - domeH);
+      g.bezierCurveTo(cx + 14 + sx, yb - domeH, cx + bw * 0.62 + sx, yb - domeH * 0.65, cx + bw + sx, yb + 1.2);
+      g.quadraticCurveTo(cx + sx, yb + 5.6, cx - bw + sx, yb + 1.2); g.closePath(); g.fill();
+      // Weiches Licht oben + konzentrische Flechtringe
+      g.fillStyle = colL; g.beginPath(); g.ellipse(cx + sx, yb - domeH + 4.5, 13, 4.2, 0, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = colD; g.lineWidth = 0.9;
+      for (let i = -3; i <= 3; i++) {
+        g.beginPath(); g.moveTo(cx + i * 3 + sx, yb - domeH + 2.5); g.quadraticCurveTo(cx + i * 7 + sx, yb - domeH * 0.35, cx + i * 11.2 + sx, yb + 1.4); g.stroke();
+      }
+      g.strokeStyle = dk(col, 0.14); g.lineWidth = 0.85;
+      [0.32, 0.62, 0.86].forEach((t) => {
+        const ry = yb - domeH * (1 - t) + 1.8, rx = bw * (0.28 + t * 0.7);
+        g.beginPath(); g.moveTo(cx - rx + sx, ry); g.quadraticCurveTo(cx + sx, ry + 3.2 * t, cx + rx + sx, ry); g.stroke();
+      });
+      // Geflochtener Außenrand + kleiner dunkler Abschlussring oben
+      g.strokeStyle = colD; g.lineWidth = 1.4;
+      g.beginPath(); g.moveTo(cx - bw + sx, yb + 1.2); g.quadraticCurveTo(cx + sx, yb + 5.8, cx + bw + sx, yb + 1.2); g.stroke();
+      g.fillStyle = colD; g.beginPath(); g.ellipse(cx + sx, yb - domeH + 0.8, 5.2, 1.8, 0, 0, Math.PI * 2); g.fill();
+    } else if (hat === 'basecap') {
+      // Easter Egg: cremefarbene Baseballkappe mit rotem „M“ vorn
+      const col = '#f5ebd2', colD = dk(col, 0.14), y0 = hy - 11.5;
+      g.fillStyle = col; g.beginPath(); g.arc(cx + sx, y0, isSide ? 23.5 : 25, Math.PI, 0); g.closePath(); g.fill();
+      g.strokeStyle = colD; g.lineWidth = 1.0;
+      g.beginPath(); g.moveTo(cx + sx, y0 - 24.5); g.quadraticCurveTo(cx - 10 + sx, y0 - 12, cx - 12 + sx, y0); g.stroke();
+      if (!isSide) { g.beginPath(); g.moveTo(cx + sx, y0 - 24.5); g.quadraticCurveTo(cx + 10 + sx, y0 - 12, cx + 12 + sx, y0); g.stroke(); }
+      g.fillStyle = P.red; g.beginPath(); g.arc(cx + sx, y0 - 24.8, 2.7, 0, Math.PI * 2); g.fill();
+      // Rotes „M“ vorn auf der Kappe
+      if (!isBack) {
+        const mx = isSide ? cx + 14.5 : isQ ? cx + 9 : cx, my = y0 - 11;
+        g.save(); g.translate(mx, my); if (isSide) g.scale(0.55, 0.92);
+        g.strokeStyle = P.red; g.lineWidth = 2.5; g.lineCap = 'round'; g.lineJoin = 'round';
+        g.beginPath(); g.moveTo(-5.2, 4.5); g.lineTo(-5.2, -4.5); g.lineTo(0, 1.2); g.lineTo(5.2, -4.5); g.lineTo(5.2, 4.5); g.stroke();
+        g.restore();
+        const vx = isSide ? cx + 19.5 : isQ ? cx + 12 : cx + 2.5;
+        g.fillStyle = colD; g.beginPath(); g.ellipse(vx, y0 + 0.5, isSide ? 15.5 : 22.5, 4.4, isSide ? 0.08 : 0.03, 0, Math.PI * 2); g.fill();
+      } else {
+        // Kleiner Verstellriemen hinten
+        g.fillStyle = P.red; rrect(g, cx - 7 + sx, y0 - 4.5, 14, 4.2, 2); g.fill();
+        g.fillStyle = dk(col, 0.06); g.beginPath(); g.arc(cx + sx, y0 - 1, 5.2, Math.PI, 0); g.closePath(); g.fill();
+      }
+    } else if (hat === 'basken') {
+      // Gemütliche Baskenmütze (weiches Barett, leicht schräg)
+      const col = '#543222', colD = dk(col, 0.22), colL = lt(col, 0.14), y0 = hy - 14.5;
+      g.fillStyle = colD; rrect(g, cx - 22.5 + sx, y0 - 2, 45, 7, 3.2); g.fill();
+      g.save(); g.translate(cx + sx + (isSide ? -2 : -3), y0 - 8); g.rotate(isSide ? -0.14 : -0.18);
+      g.fillStyle = col; g.beginPath(); g.ellipse(0, 0, isSide ? 28 : 30.5, 12.5, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = colL; g.beginPath(); g.ellipse(-4, -3.5, 16, 4.8, 0, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = colD; g.lineWidth = 2.6; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(0, -11.5); g.quadraticCurveTo(1.5, -17, 4, -17.5); g.stroke();
+      g.restore();
+    } else if (hat === 'fischer') {
+      // Lockerer Fischerhut (Bucket Hat) mit sanft abfallender Krempe
+      const col = '#3d6597', colD = dk(col, 0.2), colL = lt(col, 0.14), yb = hy - 12.5;
+      const bw = isSide ? 31 : 34, cBot = isSide ? 21.5 : 23, cTop = isSide ? 16.5 : 18.5;
+      g.fillStyle = colD; g.beginPath(); g.ellipse(cx + sx, yb + 2.2, bw, isSide ? 6.5 : 7.5, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = col;
+      g.beginPath(); g.moveTo(cx - cBot + sx, yb + 0.5); g.lineTo(cx - cTop + sx, yb - 17.5);
+      g.quadraticCurveTo(cx + sx, yb - 21.5, cx + cTop + sx, yb - 17.5); g.lineTo(cx + cBot + sx, yb + 0.5); g.closePath(); g.fill();
+      g.fillStyle = colL; g.beginPath(); g.ellipse(cx + sx, yb - 17.5, cTop - 2, 2.6, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = colD; rrect(g, cx - cBot + sx, yb - 3.5, cBot * 2, 5.2, 2); g.fill();
+      // Abgesteppte Krempe vorn
+      g.strokeStyle = dk(col, 0.3); g.lineWidth = 1.0;
+      g.beginPath(); g.moveTo(cx - bw + 3 + sx, yb + 3.2); g.quadraticCurveTo(cx + sx, yb + 7.2, cx + bw - 3 + sx, yb + 3.2); g.stroke();
     }
   };
 
@@ -2445,14 +2653,21 @@ const NATIV_PUP = (() => {
       g.beginPath(); g.ellipse(4, 1, 11.5, 5.2, 0.06, 0, Math.PI * 2); g.fill();
       g.fillStyle = dk(bc, 0.28); g.beginPath(); g.ellipse(4, 4.2, 12, 2.5, 0.06, 0, Math.PI * 2); g.fill();
     } else {
-      // Papierpuppen-Kreuzriemen-Sandalen
-      g.fillStyle = isFar ? skinD : c.skin;
-      g.beginPath(); g.ellipse(4, -1, 11.5, 5.8, 0.1, 0, Math.PI * 2); g.fill();
-      g.fillStyle = P.leatherD;
-      g.beginPath(); g.ellipse(4.5, 3.2, 12.5, 3.3, 0.1, 0, Math.PI * 2); g.fill();
-      g.fillStyle = P.leather;
-      g.beginPath(); g.moveTo(-5.5, -4); g.quadraticCurveTo(1.5, -7.8, 9, -3); g.lineTo(7.5, 0); g.quadraticCurveTo(1, -4, -5.5, 0); g.closePath(); g.fill();
-      g.beginPath(); g.moveTo(0.5, -4.8); g.quadraticCurveTo(8, -5.2, 14.5, -0.5); g.lineTo(13, 2.4); g.quadraticCurveTo(6.5, -1.5, 0, -0.8); g.closePath(); g.fill();
+      // Sauber gezeichnete Riemensandalen mit Kork-Fußbett, Gummisohle & Messingschnalle
+      const sc = isFar ? skinD : c.skin, strap = isFar ? dk(P.leather, 0.18) : P.leather;
+      // Fußform (Knöchel bis Zehen)
+      g.fillStyle = sc;
+      g.beginPath(); g.moveTo(-6.5, -8.5); g.lineTo(3.5, -8.5); g.quadraticCurveTo(6.5, -3.5, 12.5, -1.8);
+      g.quadraticCurveTo(15.2, -0.5, 14.5, 2.2); g.lineTo(-6.5, 2.2); g.quadraticCurveTo(-8.2, 0, -6.5, -8.5); g.closePath(); g.fill();
+      // Zweilagige Sohle (Kork-Rand + dunkle Laufsohle)
+      g.fillStyle = isFar ? '#b8784e' : '#dba074'; rrect(g, -8.5, 1.5, 24.5, 3.0, 1.4); g.fill();
+      g.fillStyle = '#2b2422'; rrect(g, -8.8, 3.9, 25.0, 2.2, 1.0); g.fill();
+      // Fersenriemen + vorderer Querriemen + Spannriemen
+      g.fillStyle = strap;
+      rrect(g, -6.8, -6.2, 3.2, 8.2, 1.2); g.fill();
+      g.beginPath(); g.moveTo(-6.2, -5.8); g.lineTo(5.6, -4.6); g.lineTo(5.2, -1.8); g.lineTo(-6.4, -3.2); g.closePath(); g.fill();
+      g.beginPath(); g.moveTo(5.8, -4.2); g.lineTo(10.8, -1.5); g.lineTo(9.8, 1.8); g.lineTo(4.2, 1.8); g.closePath(); g.fill();
+      if (!isFar) { g.fillStyle = P.brass; rrect(g, -0.8, -5.6, 2.8, 2.8, 0.8); g.fill(); }
     }
     g.restore();
   };
@@ -2476,7 +2691,7 @@ const NATIV_PUP = (() => {
     g.fillStyle = P.brass; g.beginPath(); g.arc(1.5, -5.2, 2.4, 0, Math.PI * 2); g.fill();
     g.fillStyle = P.metal; g.beginPath(); g.moveTo(-3, -7.5); g.quadraticCurveTo(-5, -18, 2.5, -22); g.quadraticCurveTo(9, -17, 6, -7.5); g.closePath(); g.fill();
     g.restore();
-    g.fillStyle = '#c89e74'; rrect(g, cx + 8.5 + shift, by - 3, 9, 12.5, 2.5); g.fill();
+    g.fillStyle = '#dba074'; rrect(g, cx + 8.5 + shift, by - 3, 9, 12.5, 2.5); g.fill();
     g.strokeStyle = P.leather; g.lineWidth = 1.2;
     for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(cx + 8.5 + shift, by + k * 3); g.lineTo(cx + 17.5 + shift, by + 1.5 + k * 3); g.stroke(); }
     g.beginPath(); g.moveTo(cx + 14 + shift, by + 9.5); g.quadraticCurveTo(cx + 16.5 + shift, by + 15.5, cx + 12.5 + shift, by + 19.5); g.stroke();
@@ -2486,27 +2701,79 @@ const NATIV_PUP = (() => {
     g.fillStyle = P.metal; rrect(g, cx + 19.5 + shift, by + 1.5, 5.2, 13, 1.5); g.fill();
   };
 
+  // Kontrastreiche Augen für dunkle Hauttöne (damit Augen nie in der Haut verschwinden)
+  const drawDarkSkinEyes = (g, c, F) => {
+    if (!F || luma(c.skin) >= 0.25 || c.expr === 'blink' || c.expr === 'happy') return;
+    F.eyes.forEach(([ex, ey]) => {
+      g.fillStyle = '#f5ebd2'; g.beginPath(); g.ellipse(ex, ey, c.angle === 's' ? 2.4 : 3.4, 3.6, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#1c1716'; g.beginPath(); g.arc(ex + (c.angle === 's' ? 0.8 : c.angle === 'q' ? 0.5 : 0), ey + 0.1, c.angle === 's' ? 1.5 : 2.1, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#e8ecee'; g.beginPath(); g.arc(ex + (c.angle === 's' ? 1.1 : 0.7), ey - 1.1, 0.85, 0, Math.PI * 2); g.fill();
+    });
+  };
+
   // Gesichtsausdrücke über den glatten Papierpuppen-Kopf (ersetzen bei Bedarf nur Auge/Mund/Braue)
   const drawExprOverlay = (g, c, F) => {
     if (!F || c.expr === 'neutral') return;
-    const P = c.P, [mx, my] = F.mouth, mw = F.mw;
+    const P = c.P, [mx, my] = F.mouth, mw = F.mw, darkSkin = luma(c.skin) < 0.25;
+    const eyeLine = darkSkin ? '#f5ebd2' : P.ink;
     g.lineCap = 'round';
     if (c.expr === 'blink') {
-      g.strokeStyle = P.ink; g.lineWidth = 1.7;
+      g.strokeStyle = eyeLine; g.lineWidth = darkSkin ? 2.0 : 1.7;
       F.eyes.forEach(([ex, ey]) => { g.beginPath(); g.moveTo(ex - 3.6, ey); g.quadraticCurveTo(ex, ey + 3.0, ex + 3.6, ey); g.stroke(); });
     } else if (c.expr === 'happy') {
-      g.strokeStyle = P.ink; g.lineWidth = 1.8;
+      g.strokeStyle = eyeLine; g.lineWidth = darkSkin ? 2.1 : 1.8;
       F.eyes.forEach(([ex, ey]) => { g.beginPath(); g.moveTo(ex - 3.6, ey + 1.2); g.quadraticCurveTo(ex, ey - 3.6, ex + 3.6, ey + 1.2); g.stroke(); });
-      g.fillStyle = '#a83c3c'; g.strokeStyle = P.ink; g.lineWidth = 1.4;
+      g.fillStyle = '#8c5432'; g.strokeStyle = darkSkin ? '#f5ebd2' : P.ink; g.lineWidth = 1.4;
       g.beginPath(); g.moveTo(mx - 5.2 * mw, my - 1.2); g.quadraticCurveTo(mx, my + 6.4, mx + 5.2 * mw, my - 1.2); g.closePath(); g.fill(); g.stroke();
     } else if (c.expr === 'focused') {
-      g.strokeStyle = c.hairCol; g.lineWidth = 1.7;
+      g.strokeStyle = darkSkin ? lt(c.hairCol, 0.28) : c.hairCol; g.lineWidth = 1.7;
       F.eyes.forEach(([ex, ey], i) => {
         const s = F.eyes.length > 1 ? (i === 0 ? 1 : -1) : -1;
         g.beginPath(); g.moveTo(ex - 3.8, ey - 5.6 + s * 1.1); g.lineTo(ex + 3.8, ey - 5.6 - s * 1.1); g.stroke();
       });
-      g.strokeStyle = P.ink; g.lineWidth = 1.5;
+      g.strokeStyle = darkSkin ? '#fae0c8' : P.ink; g.lineWidth = 1.5;
       g.beginPath(); g.moveTo(mx - 3.6 * mw, my + 0.6); g.lineTo(mx + 3.6 * mw, my + 0.2); g.stroke();
+    }
+  };
+
+  // Sauber rotierte Locken-Positionen je Ansicht (f, q, s, qb, b)
+  const LOCKEN_BACK = {
+    f: [[-24, 1, 10.5], [-26, 13, 10], [-18, 22, 9.5], [-6, 25, 9], [6, 25, 9], [18, 22, 9.5], [26, 13, 10], [24, 1, 10.5]],
+    q: [[-25, 0, 10.5], [-28, 12, 10], [-21, 22, 9.5], [-9, 25, 9.2], [4, 24, 8.8], [16, 20, 8.5], [22, 10, 8.5]],
+    s: [[-10, -14, 10], [-20, -6, 11], [-26, 5, 11], [-27, 16, 10.5], [-20, 24, 10], [-8, 25, 9.5], [1, 18, 8.5]],
+    qb: [[-24, -1, 10.5], [-26, 11, 10.5], [-20, 21, 10], [-8, 25, 9.8], [5, 25, 9.8], [18, 21, 10], [25, 11, 10.2], [23, -1, 10]],
+    b: [[-24, -1, 10.5], [-26, 11, 10.5], [-20, 22, 10], [-8, 25, 10], [8, 25, 10], [20, 22, 10], [26, 11, 10.5], [24, -1, 10.5]],
+  };
+  const LOCKEN_FRONT = {
+    f: [[-19, -14, 9.5], [-10, -20, 10.5], [1, -22, 11], [12, -19, 10], [20, -13, 9.5], [-23, -4, 8.5], [23, -4, 8.5]],
+    q: [[-20, -12, 9.5], [-12, -20, 10.5], [-1, -22, 11], [10, -19, 9.8], [19, -13, 8.5], [-24, -2, 8.8]],
+    s: [[-19, -11, 10], [-11, -19, 10.5], [-1, -22, 10.8], [9, -19, 9.2], [-22, 0, 9.5], [-14, 6, 8.5]],
+    qb: [[-20, -14, 10.5], [-10, -21, 11], [2, -22, 11], [13, -19, 10.5], [21, -12, 10], [-14, -3, 10.5], [0, -5, 11.5], [14, -2, 10.5], [-10, 10, 10.5], [3, 11, 11], [15, 10, 10]],
+    b: [[-20, -13, 10.5], [-10, -21, 11.2], [0, -22, 11.5], [10, -21, 11.2], [20, -13, 10.5], [-15, -3, 11], [0, -5, 12], [15, -3, 11], [-12, 9, 10.8], [0, 11, 11.5], [12, 9, 10.8]],
+  };
+
+  // Hoher Pferdeschwanz (hinten/seitlich sichtbar mit Haargummi)
+  const drawHighPonytail = (g, cx, hy, c, hairD, isBack, isSide, isQ, isQb, fullHat) => {
+    const P = c.P;
+    if (isSide) {
+      g.fillStyle = P.red; g.beginPath(); g.ellipse(cx - 22, hy - 14, 3.8, 5.2, -0.35, 0, Math.PI * 2); g.fill();
+      g.fillStyle = c.hairCol;
+      g.beginPath(); g.moveTo(cx - 24, hy - 16); g.bezierCurveTo(cx - 42, hy - 15, cx - 44, hy + 14, cx - 32, hy + 30);
+      g.quadraticCurveTo(cx - 25, hy + 20, cx - 28, hy + 6); g.quadraticCurveTo(cx - 25, hy - 6, cx - 22, hy - 12); g.closePath(); g.fill();
+      g.fillStyle = hairD; g.beginPath(); g.moveTo(cx - 32, hy + 30); g.quadraticCurveTo(cx - 24, hy + 19, cx - 28, hy + 4); g.quadraticCurveTo(cx - 35, hy + 14, cx - 32, hy + 30); g.closePath(); g.fill();
+    } else if (isBack) {
+      const tx = cx + (isQb ? -5 : 0);
+      g.fillStyle = c.hairCol;
+      g.beginPath(); g.moveTo(tx - 6, hy - 13); g.bezierCurveTo(tx - 16, hy - 4, tx - 16, hy + 22, tx - 6, hy + 34);
+      g.quadraticCurveTo(tx, hy + 29, tx + 6, hy + 34); g.bezierCurveTo(tx + 16, hy + 22, tx + 16, hy - 4, tx + 6, hy - 13); g.closePath(); g.fill();
+      g.fillStyle = P.red; rrect(g, tx - 7, hy - 17, 14, 5.2, 2.5); g.fill();
+    } else if (!fullHat) {
+      // Von vorn/3/4: Zopfbogen lugt seitlich oben hervor
+      const ox = isQ ? -19 : 17;
+      g.fillStyle = hairD;
+      g.beginPath(); g.moveTo(cx + ox, hy - 22); g.bezierCurveTo(cx + ox + (isQ ? -18 : 18), hy - 18, cx + ox + (isQ ? -20 : 20), hy + 8, cx + ox + (isQ ? -10 : 12), hy + 22);
+      g.quadraticCurveTo(cx + ox + (isQ ? -6 : 6), hy + 10, cx + ox + (isQ ? -4 : 4), hy - 8); g.closePath(); g.fill();
+      g.fillStyle = P.red; g.beginPath(); g.ellipse(cx + ox, hy - 20, 4.2, 3.2, isQ ? -0.35 : 0.35, 0, Math.PI * 2); g.fill();
     }
   };
 
@@ -2580,8 +2847,8 @@ const NATIV_PUP = (() => {
       g.strokeStyle = P.leather; g.lineWidth = 3.4; g.beginPath(); g.arc(cx + (isSide ? 12 : 0), yb, 16, Math.PI, 0); g.stroke();
       g.fillStyle = P.red; g.beginPath(); g.arc(cx - 7 + (isSide ? 12 : 0), yb - 1, 5.5, 0, Math.PI * 2); g.fill();
       g.fillStyle = P.greenL; g.beginPath(); g.arc(cx + 5 + (isSide ? 12 : 0), yb - 3, 5.5, 0, Math.PI * 2); g.fill();
-      g.fillStyle = '#d9b174'; rrect(g, cx - 20 + (isSide ? 12 : 0), yb, 40, 20, 6); g.fill();
-      g.fillStyle = '#b98d4e'; g.fillRect(cx - 20 + (isSide ? 12 : 0), yb + 7, 40, 2.5); g.fillRect(cx - 20 + (isSide ? 12 : 0), yb + 13, 40, 2.5);
+      g.fillStyle = '#dba074'; rrect(g, cx - 20 + (isSide ? 12 : 0), yb, 40, 20, 6); g.fill();
+      g.fillStyle = '#b8784e'; g.fillRect(cx - 20 + (isSide ? 12 : 0), yb + 7, 40, 2.5); g.fillRect(cx - 20 + (isSide ? 12 : 0), yb + 13, 40, 2.5);
     } else if (c.pose === 'dig') {
       const sx = cx + 27, dy = [0, 8, 4, -12][Math.floor(Math.abs(c.f)) % 4];
       g.strokeStyle = P.leather; g.lineWidth = 4.5; g.lineCap = 'round';
@@ -2628,16 +2895,35 @@ const NATIV_PUP = (() => {
       if (fullHat) { g.beginPath(); g.rect(cx - 50, 83 - 14.5, 100, 120); g.clip(); }
       if (c.hair === 'locken') {
         g.fillStyle = hairD;
-        [[-24, 1, 10.5], [-26, 13, 10], [-18, 22, 9.5], [-6, 25, 9], [6, 25, 9], [18, 22, 9.5], [26, 13, 10], [24, 1, 10.5]].forEach(([ox, oy, rr]) => { g.beginPath(); g.arc(cx + ox - (isQ ? 2 : 0), 83 + oy, rr, 0, Math.PI * 2); g.fill(); });
+        (LOCKEN_BACK[ang] || LOCKEN_BACK.f).forEach(([ox, oy, rr]) => { g.beginPath(); g.arc(cx + ox, 83 + oy, rr, 0, Math.PI * 2); g.fill(); });
       } else if (c.hair === 'lang') {
         g.fillStyle = isBack ? c.hairCol : hairD;
-        g.beginPath(); g.moveTo(cx - 24, 75); g.bezierCurveTo(cx - 31, 99, cx - 30, 127, cx - 24, 141);
-        g.quadraticCurveTo(cx - 14, 134, cx - 9, 143); g.quadraticCurveTo(cx, 135, cx + 9, 143);
-        g.quadraticCurveTo(cx + 14, 134, cx + 24, 141); g.bezierCurveTo(cx + 30, 127, cx + 31, 99, cx + 24, 75); g.closePath(); g.fill();
-      } else if (c.hair !== 'kurz' && !isBack) {
+        if (isSide) {
+          g.beginPath(); g.moveTo(cx - 10, 68); g.bezierCurveTo(cx - 28, 72, cx - 32, 104, cx - 26, 140);
+          g.quadraticCurveTo(cx - 15, 134, cx - 5, 141); g.bezierCurveTo(cx + 1, 122, cx + 2, 96, cx - 6, 74); g.closePath(); g.fill();
+        } else {
+          const ox = isQ ? -2.5 : isQb ? 2.5 : 0;
+          g.beginPath(); g.moveTo(cx - 24 + ox, 75); g.bezierCurveTo(cx - 31 + ox, 99, cx - 30 + ox, 127, cx - 24 + ox, 141);
+          g.quadraticCurveTo(cx - 14 + ox, 134, cx - 9 + ox, 143); g.quadraticCurveTo(cx + ox, 135, cx + 9 + ox, 143);
+          g.quadraticCurveTo(cx + 14 + ox, 134, cx + 24 + ox, 141); g.bezierCurveTo(cx + 30 + ox, 127, cx + 31 + ox, 99, cx + 24 + ox, 75); g.closePath(); g.fill();
+        }
+      } else if (c.hair === 'pony') {
+        // Pagenkopf / Bob-Hinterteil
+        g.fillStyle = isBack ? c.hairCol : hairD;
+        if (isSide) {
+          g.beginPath(); g.moveTo(cx - 6, 66); g.bezierCurveTo(cx - 28, 72, cx - 29, 102, cx - 22, 114);
+          g.quadraticCurveTo(cx - 10, 116, cx + 2, 108); g.closePath(); g.fill();
+        } else {
+          const ox = isQ ? -2 : isQb ? 2 : 0;
+          g.beginPath(); g.moveTo(cx - 26 + ox, 74); g.bezierCurveTo(cx - 30 + ox, 96, cx - 28 + ox, 110, cx - 21 + ox, 113);
+          g.quadraticCurveTo(cx + ox, 117, cx + 21 + ox, 113); g.bezierCurveTo(cx + 28 + ox, 110, cx + 30 + ox, 96, cx + 26 + ox, 74); g.closePath(); g.fill();
+        }
+      } else if (c.hair === 'pferdeschwanz') {
+        if (!isBack) drawHighPonytail(g, cx, 83, c, hairD, false, isSide, isQ, isQb, fullHat);
+      } else if (c.hair !== 'kurz' && c.hair !== 'scheitel' && !isBack) {
         drawBezList(g, B.hairB, hairMap);
       }
-      if (c.hair === 'zopf' && !isBack) drawBraid(g, isSide ? cx - 16 : cx - 21, 98, c.hairCol, hairD, 4, 0.92, P.red);
+      if (c.hair === 'zopf' && !isBack) drawBraid(g, isSide ? cx - 18 : isQ ? cx - 23 : cx - 21, 98, c.hairCol, hairD, 4, 0.92, P.red);
       g.restore();
     }
     g.restore();
@@ -2695,10 +2981,16 @@ const NATIV_PUP = (() => {
       }
       g.closePath(); g.fillStyle = c.topCol; g.fill();
       g.save(); g.clip();
-      if (c.top === 'tee' && c.pattern === 'streifen') { g.fillStyle = P.yellow; for (let y = ty + 4; y < by + 3; y += 8.2) g.fillRect(cx - 26, y, 52, 3.5); }
-      else if (c.top === 'tee' && c.pattern === 'karo') { g.fillStyle = 'rgba(255,250,240,0.3)'; for (let x = cx - 22; x < cx + 22; x += 10) g.fillRect(x, ty, 3.5, 52); for (let y = ty + 4; y < by + 3; y += 10) g.fillRect(cx - 26, y, 52, 3.5); }
+      if ((c.top === 'tee' || c.top === 'hemd' || c.top === 'jacke') && c.pattern === 'streifen') { g.fillStyle = P.yellow; for (let y = ty + 4; y < by + 3; y += 8.2) g.fillRect(cx - 26, y, 52, 3.5); }
+      else if ((c.top === 'tee' || c.top === 'hemd' || c.top === 'jacke') && c.pattern === 'karo') { g.fillStyle = 'rgba(255,250,240,0.3)'; for (let x = cx - 22; x < cx + 22; x += 10) g.fillRect(x, ty, 3.5, 52); for (let y = ty + 4; y < by + 3; y += 10) g.fillRect(cx - 26, y, 52, 3.5); }
       g.restore();
       if (c.top === 'pulli') { g.fillStyle = topD; rrect(g, cx - 16, by - 5, 32, 8, 2.5); g.fill(); }
+      else if (c.top === 'jacke') {
+        // Hemdjacke: Kragen & kleine Hüfttasche im Seitenprofil
+        g.fillStyle = topL; g.beginPath(); g.moveTo(cx + 2, ty + 1); g.lineTo(cx + 12, ty + 4); g.lineTo(cx + 9, ty + 12); g.lineTo(cx - 1, ty + 8); g.closePath(); g.fill();
+        g.fillStyle = topD; rrect(g, cx - 15, by - 3, 30, 5.5, 2); g.fill();
+        g.fillStyle = topL; g.strokeStyle = topD; g.lineWidth = 1.0; rrect(g, cx + 1, by - 18, 11, 10, 2); g.fill(); g.stroke();
+      }
       else if (c.top === 'winter') { g.fillStyle = P.cheek; rrect(g, cx - 16, ty - 3, 34, 13, 6); g.fill(); g.fillStyle = dk(P.cheek, 0.14); rrect(g, cx + 5, ty + 7, 9, 26, 3); g.fill(); }
       if (c.neckScarf && c.top !== 'winter') { g.fillStyle = P.terracotta; rrect(g, cx - 15, ty - 2, 30, 9.5, 4.5); g.fill(); }
       g.restore();
@@ -2811,14 +3103,28 @@ const NATIV_PUP = (() => {
       }
       g.closePath(); g.fillStyle = c.topCol; g.fill();
       g.save(); g.clip();
-      if ((c.top === 'tee' || c.top === 'hemd') && c.pattern === 'streifen') { g.fillStyle = P.yellow; for (let y = ty + 4.5; y < by + 3; y += 8.0) g.fillRect(cx - 35, y, 70, 3.5); }
-      else if ((c.top === 'tee' || c.top === 'hemd') && c.pattern === 'karo') { g.fillStyle = 'rgba(255,250,240,0.32)'; for (let x = cx - 28; x < cx + 28; x += 10) g.fillRect(x, ty, 3.6, 52); for (let y = ty + 4; y < by + 3; y += 10) g.fillRect(cx - 35, y, 70, 3.6); }
+      if ((c.top === 'tee' || c.top === 'hemd' || c.top === 'jacke') && c.pattern === 'streifen') { g.fillStyle = P.yellow; for (let y = ty + 4.5; y < by + 3; y += 8.0) g.fillRect(cx - 35, y, 70, 3.5); }
+      else if ((c.top === 'tee' || c.top === 'hemd' || c.top === 'jacke') && c.pattern === 'karo') { g.fillStyle = 'rgba(255,250,240,0.32)'; for (let x = cx - 28; x < cx + 28; x += 10) g.fillRect(x, ty, 3.6, 52); for (let y = ty + 4; y < by + 3; y += 10) g.fillRect(cx - 35, y, 70, 3.6); }
       g.restore();
       if (c.top === 'hemd' && !isBack) {
         g.fillStyle = topD; g.fillRect(cx - 1.5, ty + 8, 3, by - ty - 6);
         for (let y = ty + 16; y < by - 4; y += 10) { g.fillStyle = P.leather; g.beginPath(); g.arc(cx, y, 1.7, 0, Math.PI * 2); g.fill(); }
         g.fillStyle = topL; g.beginPath(); g.moveTo(cx, ty + 8); g.lineTo(cx - 12, ty + 2); g.lineTo(cx - 8, ty + 13); g.closePath(); g.fill();
         g.beginPath(); g.moveTo(cx, ty + 8); g.lineTo(cx + 12, ty + 2); g.lineTo(cx + 8, ty + 13); g.closePath(); g.fill();
+      } else if (c.top === 'jacke') {
+        // Hemdjacke: leichter Saum, offener Reverskragen, Knopfleiste & Taschen
+        g.fillStyle = topD; rrect(g, cx - tw, by - 4, tw * 2, 6, 2); g.fill();
+        if (!isBack) {
+          g.fillStyle = P.cream; g.beginPath(); g.moveTo(cx - 4, ty); g.lineTo(cx + 4, ty); g.lineTo(cx + 2, ty + 16); g.lineTo(cx - 2, ty + 16); g.closePath(); g.fill();
+          g.fillStyle = topD; g.fillRect(cx - 2, ty + 10, 4, by - ty - 9);
+          for (let y = ty + 17; y < by - 4; y += 10) { g.fillStyle = P.leather; g.beginPath(); g.arc(cx, y, 1.85, 0, Math.PI * 2); g.fill(); }
+          g.fillStyle = topL; g.beginPath(); g.moveTo(cx - 2, ty + 10); g.lineTo(cx - 13, ty + 2); g.lineTo(cx - 10, ty + 15); g.closePath(); g.fill();
+          g.beginPath(); g.moveTo(cx + 2, ty + 10); g.lineTo(cx + 13, ty + 2); g.lineTo(cx + 10, ty + 15); g.closePath(); g.fill();
+          g.fillStyle = topL; g.strokeStyle = topD; g.lineWidth = 1.0;
+          rrect(g, cx - 17, ty + 18, 9, 8.5, 1.8); g.fill(); g.stroke();
+          rrect(g, cx - 17.5, by - 17, 11, 10, 2); g.fill(); g.stroke();
+          rrect(g, cx + 6.5, by - 17, 11, 10, 2); g.fill(); g.stroke();
+        }
       } else if (c.top === 'pulli') {
         g.fillStyle = topD; rrect(g, cx - tw, by - 6, tw * 2, 8.5, 2.5); g.fill();
       } else if (c.top === 'regen' && !isBack) {
@@ -2836,18 +3142,18 @@ const NATIV_PUP = (() => {
       }
       g.restore();
 
-      // Puffige Kurzärmel (Streifen/Karo folgen dem Ärmelwinkel!)
+      // Sauber sitzende Kurzärmel (schneiden nicht über den Körper; Muster folgt dem Armwinkel)
       if (!isLong) {
         [-1, 1].forEach((sd, idx) => {
-          const sx = armX[idx] + (sd < 0 ? 1.2 : -1.2), tilt = sd < 0 ? 0.44 : -0.44;
-          g.save(); g.translate(sx, ty + 12.5); g.rotate(tilt);
-          g.beginPath(); g.moveTo(-9, -10.5); g.quadraticCurveTo(0, -14, 10, -9.5);
-          g.quadraticCurveTo(14.5, 2, 11.5, 12.5); g.quadraticCurveTo(0, 15.5, -11.5, 12.5);
-          g.quadraticCurveTo(-14.5, 2, -9, -10.5); g.closePath();
+          const sx = armX[idx] + (sd < 0 ? -0.4 : 0.4), tilt = sd < 0 ? 0.2 : -0.2;
+          g.save(); g.translate(sx, ty + 13.5); g.rotate(tilt);
+          g.beginPath(); g.moveTo(-6.2, -9.2); g.quadraticCurveTo(0, -11.4, 6.4, -8.8);
+          g.quadraticCurveTo(8.4, 0.5, 7.6, 8.8); g.quadraticCurveTo(0, 10.6, -7.6, 8.8);
+          g.quadraticCurveTo(-8.4, 0.5, -6.2, -9.2); g.closePath();
           g.fillStyle = c.topCol; g.fill();
           g.save(); g.clip();
-          if (c.pattern === 'streifen') { g.fillStyle = P.yellow; for (let y = -9; y < 14; y += 7.2) g.fillRect(-18, y, 36, 3.1); }
-          else if (c.pattern === 'karo') { g.fillStyle = 'rgba(255,250,240,0.3)'; for (let y = -9; y < 14; y += 8) g.fillRect(-18, y, 36, 3); }
+          if (c.pattern === 'streifen') { g.fillStyle = P.yellow; for (let y = -6.5; y < 10; y += 7.2) g.fillRect(-12, y, 24, 3.0); }
+          else if (c.pattern === 'karo') { g.fillStyle = 'rgba(255,250,240,0.3)'; for (let y = -6.5; y < 10; y += 7.5) g.fillRect(-12, y, 24, 2.8); }
           g.restore(); g.restore();
         });
       }
@@ -2890,6 +3196,7 @@ const NATIV_PUP = (() => {
     drawBezList(g, B.head, headMap, { skipTags: skipFace });
 
     if (!isBack && F) {
+      drawDarkSkinEyes(g, c, F);
       if (c.freckles) {
         g.fillStyle = dk(c.skin, 0.34);
         const [mx, my] = F.mouth;
@@ -2906,12 +3213,49 @@ const NATIV_PUP = (() => {
       if (c.hair === 'locken') {
         drawBezList(g, B.hairF, hairMap, { onlyRoles: new Set(['S']) });
         g.fillStyle = c.hairCol;
-        [[-19, -14, 9.5], [-10, -20, 10.5], [1, -22, 11], [12, -19, 10], [20, -13, 9.5], [-23, -4, 8.5], [23, -4, 8.5]].forEach(([ox, oy, rr]) => { g.beginPath(); g.arc(cx + ox, 83 + oy, rr, 0, Math.PI * 2); g.fill(); });
+        (LOCKEN_FRONT[ang] || LOCKEN_FRONT.f).forEach(([ox, oy, rr]) => { g.beginPath(); g.arc(cx + ox, 83 + oy, rr, 0, Math.PI * 2); g.fill(); });
       } else if (c.hair === 'kurz') {
         g.save(); g.beginPath(); g.rect(cx - 50, 43, 100, 44); g.clip();
         drawBezList(g, B.hairF, hairMap);
         g.restore();
         drawBezList(g, B.hairF, hairMap, { onlyRoles: new Set(['S']) });
+      } else if (c.hair === 'scheitel') {
+        // Seitenscheitel mit weicher Welle (f, q, s, qb, b)
+        drawBezList(g, B.hairF, hairMap, { onlyRoles: new Set(['S']) });
+        g.fillStyle = c.hairCol;
+        if (isBack) {
+          g.beginPath(); g.arc(cx, 83, 25.5, Math.PI * 0.9, Math.PI * 2.1); g.quadraticCurveTo(cx + 22, 102, cx, 104); g.quadraticCurveTo(cx - 22, 102, cx - 25, 86); g.closePath(); g.fill();
+        } else if (isSide) {
+          g.beginPath(); g.moveTo(cx + 12, 65); g.bezierCurveTo(cx + 8, 54, cx - 18, 54, cx - 25, 76);
+          g.quadraticCurveTo(cx - 26, 94, cx - 18, 98); g.quadraticCurveTo(cx - 10, 92, cx - 6, 80); g.quadraticCurveTo(cx + 4, 72, cx + 12, 65); g.closePath(); g.fill();
+        } else {
+          const ox = isQ ? 1.5 : 0;
+          g.beginPath(); g.moveTo(cx - 25 + ox, 82); g.bezierCurveTo(cx - 28 + ox, 57, cx - 10 + ox, 53, cx + ox, 55);
+          g.bezierCurveTo(cx + 18 + ox, 53, cx + 29 + ox, 62, cx + 25 + ox, 83);
+          g.quadraticCurveTo(cx + 19 + ox, 69, cx + 6 + ox, 66); g.quadraticCurveTo(cx - 6 + ox, 67, cx - 10 + ox, 74);
+          g.quadraticCurveTo(cx - 18 + ox, 69, cx - 25 + ox, 82); g.closePath(); g.fill();
+          // Dezenter Scheitelstrich
+          g.strokeStyle = hairD; g.lineWidth = 1.4; g.beginPath(); g.moveTo(cx - 9 + ox, 57); g.quadraticCurveTo(cx - 10 + ox, 64, cx - 10 + ox, 70); g.stroke();
+        }
+      } else if (c.hair === 'pony') {
+        // Gerader Pony + glatte Kappe
+        drawBezList(g, B.hairF, hairMap, { onlyRoles: new Set(['S']) });
+        g.fillStyle = c.hairCol;
+        if (isBack) {
+          g.beginPath(); g.arc(cx, 83, 26, Math.PI * 0.9, Math.PI * 2.1); g.quadraticCurveTo(cx + 26, 108, cx + 19, 112); g.quadraticCurveTo(cx, 116, cx - 19, 112); g.quadraticCurveTo(cx - 26, 108, cx - 26, 86); g.closePath(); g.fill();
+        } else if (isSide) {
+          g.beginPath(); g.moveTo(cx + 16, 75); g.quadraticCurveTo(cx + 12, 57, cx - 8, 56);
+          g.bezierCurveTo(cx - 27, 58, cx - 28, 92, cx - 20, 108); g.quadraticCurveTo(cx - 11, 104, cx - 6, 86);
+          g.quadraticCurveTo(cx + 5, 79, cx + 16, 75); g.closePath(); g.fill();
+        } else {
+          const ox = isQ ? 2 : 0;
+          g.beginPath(); g.moveTo(cx - 26 + ox, 86); g.bezierCurveTo(cx - 27 + ox, 55, cx + ox, 53, cx + ox, 53);
+          g.bezierCurveTo(cx + ox, 53, cx + 27 + ox, 55, cx + 26 + ox, 86);
+          g.lineTo(cx + 21 + ox, 74); g.lineTo(cx - 21 + ox, 74); g.closePath(); g.fill();
+        }
+      } else if (c.hair === 'pferdeschwanz') {
+        drawBezList(g, B.hairF, hairMap);
+        if (isBack) drawHighPonytail(g, cx, 83, c, hairD, true, false, false, isQb, fullHat);
       } else {
         drawBezList(g, B.hairF, hairMap);
       }
@@ -2919,7 +3263,7 @@ const NATIV_PUP = (() => {
       g.restore();
     }
 
-    // Brille (rund = exakte glatte Papierpuppen-Bézier; eckig = feine gerundete Rechtecke auf Augen-Koordinaten)
+    // Brille (rund = glatte Bézier; eckig = gerundete Rechtecke; sonnenbrille = dunkle Gläser mit Glanz)
     if (!isBack && c.glasses !== 'keine') {
       if (c.glasses === 'rund') {
         if (isSide) {
@@ -2940,6 +3284,25 @@ const NATIV_PUP = (() => {
           rrect(g, x2 - w2 / 2 - (isQ ? 0.5 : 0), y2 - 5.4, w2, 10.6, 3); g.stroke();
           g.beginPath(); g.moveTo(x1 + w1 / 2 - (isQ ? 1 : 0), y1 - 0.6); g.lineTo(x2 - w2 / 2 - (isQ ? 0.5 : 0), y2 - 0.6); g.stroke();
         }
+      } else if (c.glasses === 'sonnenbrille' && F) {
+        const lens = 'rgba(26,23,28,0.92)';
+        g.strokeStyle = P.ink; g.lineWidth = 1.8;
+        if (isSide) {
+          const [ex, ey] = F.eyes[0];
+          g.fillStyle = lens; rrect(g, ex - 1.5, ey - 4.5, 5.2, 8.8, 2.0); g.fill(); g.stroke();
+          g.beginPath(); g.moveTo(ex - 1.5, ey - 1.2); g.lineTo(100.4, ey - 1.0); g.stroke();
+          g.strokeStyle = 'rgba(255,255,255,0.45)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(ex + 0.5, ey - 2.8); g.lineTo(ex + 2.2, ey + 0.6); g.stroke();
+        } else {
+          const [[x1, y1], [x2, y2]] = F.eyes, w1 = 13.6, w2 = isQ ? 11.4 : 13.6;
+          const lx1 = x1 - w1 / 2 - (isQ ? 1 : 0), lx2 = x2 - w2 / 2 - (isQ ? 0.5 : 0);
+          g.fillStyle = lens;
+          rrect(g, lx1, y1 - 5.4, w1, 10.4, 3.8); g.fill(); g.stroke();
+          rrect(g, lx2, y2 - 5.4, w2, 10.4, 3.8); g.fill(); g.stroke();
+          g.beginPath(); g.moveTo(lx1 + w1, y1 - 1.2); g.lineTo(lx2, y2 - 1.2); g.stroke();
+          // Feiner Lichtreflex auf den Gläsern
+          g.strokeStyle = 'rgba(255,255,255,0.48)'; g.lineWidth = 1.4; g.lineCap = 'round';
+          g.beginPath(); g.moveTo(lx1 + 2.8, y1 - 2.5); g.lineTo(lx1 + 5.8, y1 + 1.5); g.moveTo(lx2 + 2.6, y2 - 2.5); g.lineTo(lx2 + 5.2, y2 + 1.5); g.stroke();
+        }
       }
     }
 
@@ -2959,10 +3322,10 @@ const NATIV_PUP = (() => {
         g.fillStyle = c.skin;
         g.beginPath(); g.moveTo(-4.5, 13); g.lineTo(4.5, 13); g.lineTo(5.5, 45); g.quadraticCurveTo(5.5, 53, 1, 54); g.quadraticCurveTo(-4, 53, -5.5, 46); g.quadraticCurveTo(-8.5, 43, -6, 40); g.lineTo(-4.5, 13); g.closePath(); g.fill();
         g.save();
-        g.beginPath(); g.moveTo(-9, -3); g.quadraticCurveTo(1, -6, 10, -1); g.quadraticCurveTo(14, 9, 11.5, 20); g.quadraticCurveTo(1, 22.5, -9.5, 19.5); g.quadraticCurveTo(-12.5, 9, -9, -3); g.closePath();
+        g.beginPath(); g.moveTo(-6.2, -2); g.quadraticCurveTo(0.5, -4.5, 7.2, -0.5); g.quadraticCurveTo(9.0, 7.5, 7.6, 15.5); g.quadraticCurveTo(0.5, 17.5, -6.6, 15.0); g.quadraticCurveTo(-8.2, 7.5, -6.2, -2); g.closePath();
         g.fillStyle = c.topCol; g.fill(); g.clip();
-        if (c.pattern === 'streifen') { g.fillStyle = P.yellow; for (let y = 0; y < 22; y += 7.5) g.fillRect(-15, y, 30, 3.2); }
-        else if (c.pattern === 'karo') { g.fillStyle = 'rgba(255,250,240,0.3)'; for (let y = 0; y < 22; y += 8) g.fillRect(-15, y, 30, 3); }
+        if (c.pattern === 'streifen') { g.fillStyle = P.yellow; for (let y = 1; y < 16; y += 7.2) g.fillRect(-10, y, 20, 3.0); }
+        else if (c.pattern === 'karo') { g.fillStyle = 'rgba(255,250,240,0.3)'; for (let y = 1; y < 16; y += 7.5) g.fillRect(-10, y, 20, 2.8); }
         g.restore();
       }
       g.restore();
@@ -3793,7 +4156,7 @@ const REGIONS = {}, REGDEF = {};
 // dunkles Holz & Kawara-Ziegel, Bambuszaun, Yo-Pentatonik mit Koto & Furin, Uguisu & Mejiro,
 // Onigiri-Tee-Pause, 10 Tōhoku-Rezepte, 20 Ziele, 4 Kapitel und geprüfte japanische Sprechblasen (E7/E9).
 REGDEF.jp = (S) => ({
-  ...S, wip: false, ownLook: true, n: 'Japan', gardenName: '東北の畑', loc0: 'morioka',
+  ...S, wip: false, ownLook: true, n: 'Japan', gardenName: '東北の畑', loc0: 'komori',
   trees: ['kaki', 'yuzu', 'ume', 'apfel'],
   crops: ['T', 'b', 'd', 'y', 'i', 'n', 'g', 'U', 'Y', 'I', 'Q', 'P', 'C', 'Z', 'S', 'B', 'K', 'R', 'M', 'A', 'H', 'D', 'N', 'J', 'c', 'm'],
   waterVessel: 'barrel',
@@ -3809,14 +4172,14 @@ REGDEF.jp = (S) => ({
   g0: () => ({
     name: '東北の畑',
     lawn: { w: 9.4, d: 6.4 },
-    loc: 'morioka',
+    loc: 'komori',
     trees: [
       kaki0(),
       yuzu0()
     ],
     shed: {
       x: -3.45, z: -0.15,
-      kit: { size: 'mittel', wall: 'holz', roof: 'sattel', cover: 'kawara', door: 'einfach', win: 'klein', col: { wall: '#b58250', roof: '#5a6369', door: '#9c6d42', frame: '#ece7dc' }, solar: 0 }
+      kit: { size: 'mittel', wall: 'holz', roof: 'sattel', cover: 'kawara', door: 'einfach', win: 'klein', col: { wall: '#b8784e', roof: '#3d6597', door: '#b8784e', frame: '#f5ebd2' }, solar: 0 }
     },
     heap: { x: -3.85, z: 2.0 },
     paths: [
@@ -3891,40 +4254,40 @@ REGDEF.jp = (S) => ({
   shed: {
     wall: ['holz', 'blech'], roof: ['sattel', 'pult'], cover: ['kawara', 'holz', 'well', 'trapez'], door: ['einfach'], win: ['kein', 'klein'],
     col: {
-      wall: ['#b58250', '#9c6d42', '#4a3a2e', null],
-      roof: ['#5a6369', '#3d3f42', null],
-      door: ['#9c6d42', '#b58250', '#3b2f27'],
-      frame: ['#ece7dc', '#9c6d42']
+      wall: ['#b8784e', '#b8784e', '#543222', null],
+      roof: ['#3d6597', '#543222', null],
+      door: ['#b8784e', '#b8784e', '#2b2422'],
+      frame: ['#f5ebd2', '#b8784e']
     },
-    kit: { wall: 'holz', roof: 'sattel', cover: 'kawara', door: 'einfach', win: 'klein', col: { wall: '#b58250', roof: '#5a6369', door: '#9c6d42', frame: '#ece7dc' } }
+    kit: { wall: 'holz', roof: 'sattel', cover: 'kawara', door: 'einfach', win: 'klein', col: { wall: '#b8784e', roof: '#3d6597', door: '#b8784e', frame: '#f5ebd2' } }
   },
   edge: 'keine',
   house: {
     x: 0, w: 4.6, d: 1.55, porchD: 0.9, porchY: 0.24
   },
   style: 'papier',
-  ground: { soil: ['#5e4636', '#664d3b'], path: '#a89a86', lawn: { win: '#9aab84', spr: '#82b56e', sum: '#6ea35a', dry: '#a9b578', aut: '#99a86b', side: '#527844' } },
+  ground: { soil: ['#543222', '#8c5432'], path: '#9a9690', lawn: { win: '#9a9690', spr: '#9ec466', sum: '#6bb340', dry: '#9ec466', aut: '#9a9690', side: '#3d862c' } },
   scene: {
-    sky: ['#dfece8', '#22302c'], hemi: ['#f6fbff', '#8ea082'], sun: '#fff5e0', hill: ['#5b8058', '#273b2c'], haze: '#e2ebe6',
+    sky: ['#e8ecee', '#2b2422'], hemi: ['#e8ecee', '#9a9690'], sun: '#f5ebd2', hill: ['#3d862c', '#2b2422'], haze: '#e8ecee',
     hills: [
-      { d: 'M0 174 Q140 128 290 150 Q450 112 610 142 Q790 98 1000 138 L1000 300 L0 300 Z', fill: '#a9c2ad', eve: '#24303f', win: '#cad6da', rain: '#9cb0a6' },
-      { d: 'M0 202 Q180 156 370 182 Q570 138 760 170 Q890 148 1000 168 L1000 300 L0 300 Z', fill: '#7f9e7e', eve: '#1d2734', win: '#b2c2c6', rain: '#7d9286' },
-      { d: 'M0 232 Q210 198 440 218 Q680 188 1000 214 L1000 300 L0 300 Z', fill: '#5d7e5c', eve: '#161f29', win: '#96aab0', rain: '#617568' },
+      { d: 'M0 174 Q140 128 290 150 Q450 112 610 142 Q790 98 1000 138 L1000 300 L0 300 Z', fill: '#9ec466', eve: '#2b2422', win: '#d9ccb0', rain: '#9a9690' },
+      { d: 'M0 202 Q180 156 370 182 Q570 138 760 170 Q890 148 1000 168 L1000 300 L0 300 Z', fill: '#9a9690', eve: '#2b2422', win: '#d9ccb0', rain: '#9a9690' },
+      { d: 'M0 232 Q210 198 440 218 Q680 188 1000 214 L1000 300 L0 300 Z', fill: '#3d862c', eve: '#1c1716', win: '#9a9690', rain: '#3d6597' },
     ],
   },
-  props: { barrel: '#4c5e5a', barrelRim: '#2f3d3a', scareCoats: ['#243554', '#5c7066', '#a6653e'], scareHats: ['#dfc487', '#4c5e5a'] },
+  props: { barrel: '#3d6597', barrelRim: '#2b2422', scareCoats: ['#2b2422', '#3d6597', '#b8784e'], scareHats: ['#f0c49b', '#3d6597'] },
   era: '1980s',
   monobloc: true,
   hedges: ['kamelie', 'tee', 'azalee'],
   well: 'ido',
   deko: {
-    plastikstuhl: { n: 'Klappstuhl', c: '#5c6b5f', c2: '#3f4a41' },
-    monobloc: { n: 'Monobloc-Stuhl', c: '#f2f0ea', c2: '#d4d0c5' },
-    holzbank: { n: 'Holzbank (Engawa)', c: '#6e523a', c2: '#4d3826' },
-    metalltisch: { n: 'Teetisch', c: '#826b54', c2: '#5a4938' },
-    dusche: { n: 'Gartenbrause', c: '#7c8a84', c2: '#4e5a56' },
-    regal: { n: 'Zedern-Bambus-Regal', c: '#6e523a', c2: '#94a268' },
-    brunnen: { n: 'Holzbrunnen (Ido)', c: '#5a4636', c2: '#3d3f42' }
+    plastikstuhl: { n: 'Klappstuhl', c: '#3d6597', c2: '#543222' },
+    monobloc: { n: 'Monobloc-Stuhl', c: '#e8ecee', c2: '#d9ccb0' },
+    holzbank: { n: 'Holzbank (Engawa)', c: '#8c5432', c2: '#543222' },
+    metalltisch: { n: 'Teetisch', c: '#8c5432', c2: '#543222' },
+    dusche: { n: 'Gartenbrause', c: '#9a9690', c2: '#3d6597' },
+    regal: { n: 'Zedern-Bambus-Regal', c: '#8c5432', c2: '#9a9690' },
+    brunnen: { n: 'Holzbrunnen (Ido)', c: '#543222', c2: '#543222' }
   },
   // Regionale Kleidung: Indigo-Noragi / Monpe mit Sugegasa-Riedhut (docs/regionen/tohoku.txt Abschnitt 11)
   chr: {
@@ -4118,7 +4481,9 @@ REGDEF.jp = (S) => ({
     U: 'きゅうり', Y: 'ズッキーニ', I: 'ピーマン', Q: 'かぼちゃ', P: 'じゃがいも',
     C: 'にんじん', Z: 'たまねぎ', S: 'レタス', B: 'いんげん', K: 'キャベツ', R: 'いちご',
     M: '花', A: 'ふだん草', H: 'えんどう', D: 'ラディッシュ', N: 'ほうれん草', J: 'パセリ',
-    c: 'チャイブ', m: 'ミント'
+    c: 'チャイブ', m: 'ミント',
+    olive: 'オリーブ', feige: 'いちじく', zitrone: 'レモン', birne: 'なし', apfel: 'りんご',
+    kirsche: 'さくらんぼ', zwetschge: 'すもも', kaki: 'かき', yuzu: 'ゆず', ume: 'うめ'
   }
 });
 // ---------- Regionen-Paket Ligurien (Etappe 5 — voll lokalisiert nach docs/regionen/ligurien.txt) ----------
@@ -4126,11 +4491,11 @@ REGDEF.jp = (S) => ({
 // kein unbegrenzter Leitungswasser-Rückfall), Mokka-Pause, ligurischer Tier-/Namenswelt, Rezepten und
 // geprüften italienischen Sprechblasen (E7/E9). Menüs bleiben auf Deutsch.
 REGDEF.lig = (S) => ({
-  ...S, wip: false, ownLook: true, n: 'Ligurien', gardenName: 'Orto sulla fascia', loc0: 'genua',
+  ...S, wip: false, ownLook: true, n: 'Ligurien', gardenName: 'Orto sulla fascia', loc0: 'castellaro',
   trees: ['olive', 'feige', 'zitrone', 'birne'],
-  crops: ['T', 'b', 'a', 'f', 'e', 'r', 'o', 'Y', 'U', 'I', 'H', 'B', 'A', 'S', 'E', 'C', 'Z', 'L', 'D', 'N', 'J', 'M', 'R', 't', 's', 'm'],
+  crops: ['T', 'b', 'a', 'f', 'e', 'r', 'o', 'p', 'Y', 'U', 'I', 'H', 'B', 'A', 'S', 'E', 'C', 'Z', 'L', 'D', 'N', 'J', 'M', 'R', 't', 's', 'm'],
   waterVessel: 'cistern',
-  pergola: { x: 2.55, z: -1.95, y: 0.34, w: 2.9, d: 1.5, h: 1.85, wood: '#7d6245', leaf: '#637e4a', leaf2: '#7c9660' },
+  pergola: { x: 2.55, z: -1.95, y: 0.34, w: 2.9, d: 1.5, h: 1.85, wood: '#8c5432', leaf: '#3d862c', leaf2: '#9a9690' },
   labels: {
     tank: 'Zisterne (Cisterna)', tankPl: 'Zisternen',
     tankCrack: ' Die Zisterne hat einen Riss im Putz.',
@@ -4143,25 +4508,25 @@ REGDEF.lig = (S) => ({
   g0: () => ({
     name: 'Orto sulla fascia',
     lawn: { w: 10.2, d: 5.2 },
-    loc: 'genua',
+    loc: 'castellaro',
     trees: [
       Object.assign(olive0(), { x: -4.2, z: 0.45 }),
       Object.assign(lemon0(), { x: 3.75, z: -0.4 })
     ],
     shed: {
       x: -3.65, z: 1.5,
-      kit: { size: 'mittel', wall: 'stein', roof: 'sattel', cover: 'ziegel', door: 'einfach', win: 'gross', col: { wall: '#e4c28f', roof: '#b55d3a', door: '#3f6b52', frame: '#3f6b52' }, solar: 0 }
+      kit: { size: 'mittel', wall: 'stein', roof: 'sattel', cover: 'ziegel', door: 'einfach', win: 'gross', col: { wall: '#f0c49b', roof: '#d45c2a', door: '#3d6597', frame: '#3d6597' }, solar: 0 }
     },
     heap: { x: -3.95, z: -0.45 },
     // kein heap2 — schlanke Terrasse!
-    // Ardesia-Schieferweg: Hauptachse zwischen den Beeten + Stichweg zur dreistufigen Steintreppe
+    // Rustikale Schiefer-/Naturstein-Trittplatten: Hauptachse zwischen den Beeten + Stichweg zur Treppe
     paths: [
-      [-0.15, 0.45, 7.6, 0.52],
-      [-0.15, -0.45, 0.72, 1.35]
+      [-0.15, 0.45, 7.6, 0.56],
+      [-0.15, -0.45, 0.78, 1.35]
     ],
     beds: [
-      { id: 'I', name: 'Basilico & Pomodori', x: -1.85, z: -0.45, type: 'boden', h: 0.14, wc: 56, n0: 9, minr: 0.06, rows: ['TTT.TT', 'bTb.bT', 'eb..be'] },
-      { id: 'II', name: 'Carciofi, Zucchini & Erbe', x: 1.55, z: -0.45, type: 'boden', h: 0.12, wc: 58, n0: 8, minr: 0.06, rows: ['a.Y.YY', 'ZZ..rr', 'e.R.mm'] }
+      { id: 'I', name: 'Basilico & Pomodori', x: -1.85, z: -0.45, type: 'boden', border: 'stein', h: 0.05, wc: 56, n0: 9, minr: 0.06, rows: ['TTT.TT', 'bTb.bT', 'eb..be'] },
+      { id: 'II', name: 'Carciofi, Zucchini & Fico d\'India', x: 1.55, z: -0.45, type: 'boden', border: 'stein', h: 0.05, wc: 58, n0: 8, minr: 0.06, rows: ['a.Y.YY', 'ZZ..rr', 'e.p.mm'] }
     ],
     deko: [
       { id: 'dk_lig1', k: 'holzbank', x: 2.55, z: -2.35, y: 0.34, r: 0 },
@@ -4176,7 +4541,7 @@ REGDEF.lig = (S) => ({
     Q: [105, 165], R: [1, 1], L: [75, 190], U: [105, 175], Y: [100, 180], D: [35, 290],
     N: [25, 120], J: [50, 220], X: [65, 215], A: [60, 220], H: [40, 140], V: [75, 195],
     I: [110, 175], c: [60, 290], t: [60, 290], s: [60, 290], m: [60, 290],
-    a: [1, 1], f: [185, 260], e: [110, 170], r: [1, 1], o: [1, 1]
+    a: [1, 1], f: [185, 260], e: [110, 170], r: [1, 1], o: [1, 1], p: [1, 1]
   },
   // Nachbarschaftskatzen (aus docs/regionen/ligurien.txt)
   cats: [
@@ -4192,59 +4557,54 @@ REGDEF.lig = (S) => ({
     def: { hund: { n: 'Lucky', fur: 'braun', size: 'mittel', ears: 'steh' }, katze: { n: 'Nina', fur: 'weiss' } },
     names: { hund: ['Lucky', 'Luna', 'Argo', 'Leo', 'Kira', 'Jack'], katze: ['Nina', 'Coco', 'Oreste', 'Peppino', 'Tigra', 'Briciola'] }
   },
-  // Hütte: warmer Kalkputz / Ocker-Bruchstein, echtes Terrakotta-Dach (#b55d3a), grüne Fensterläden
+  // Hütte: warmer Kalkputz / Ocker-Bruchstein, echtes Terrakotta-Dach (#d45c2a), grüne Fensterläden
   shed: {
     wall: ['stein'], roof: ['sattel', 'pult'], cover: ['ziegel', 'ardesia'], door: ['einfach', 'doppel'], win: ['klein', 'gross'],
     col: {
-      wall: ['#e4c28f', '#d9a88c', '#ead7b0', '#cfbfa3'],
-      roof: ['#b55d3a', '#a35132', '#c4744c'],
-      door: ['#3f6b52', '#6e5239', '#4f5d52', '#3a576e'],
-      frame: ['#3f6b52', '#f1ead8', '#6e5239']
+      wall: ['#f0c49b', '#dba074', '#d9ccb0', '#d9ccb0'],
+      roof: ['#d45c2a', '#8c5432', '#b8784e'],
+      door: ['#3d6597', '#8c5432', '#3d6597', '#3d6597'],
+      frame: ['#3d6597', '#f5ebd2', '#8c5432']
     },
-    kit: { wall: 'stein', roof: 'sattel', cover: 'ziegel', door: 'einfach', win: 'gross', col: { wall: '#e4c28f', roof: '#b55d3a', door: '#3f6b52', frame: '#3f6b52' } }
+    kit: { wall: 'stein', roof: 'sattel', cover: 'ziegel', door: 'einfach', win: 'gross', col: { wall: '#f0c49b', roof: '#d45c2a', door: '#3d6597', frame: '#3d6597' } }
   },
   edge: 'keine',
   house: {
     kind: 'lig', terraceY: 0.34, terraceD: 1.70
   },
   style: 'papier',
-  // Rotbraune Mittelmeer-Erde, Levante-Schiefer (ardesia), warm-olivgrüner Rasen
-  ground: { soil: ['#7c4b32', '#87543a'], path: '#626b70', lawn: { win: '#adb58c', spr: '#b4c98b', sum: '#bfc990', dry: '#d8c98a', aut: '#beb682', side: '#9aa07a' } },
-  // Hintergrund: leuchtender Mittelmeer-Horizont (Mar Ligure) und gestaffelte Oliven-Terrassen (fasce)
+  // Kein Rasen in Ligurien: trockene Mittelmeer-Erde mit Kalkstein-Schotter und flachen Naturstein-Trittplatten
+  ground: { noLawn: true, soil: ['#8c5432', '#8c5432'], path: '#9a9690', lawn: { win: '#9a9690', spr: '#dba074', sum: '#dba074', dry: '#d9ccb0', aut: '#dba074', side: '#9a9690' } },
+  // Minimaler flacher Zwei-Farben-Horizont (Himmel & Erde)
   scene: {
-    sky: ['#d8e8ec', '#1e2c3e'], hemi: ['#fff5e4', '#b8a07e'], sun: '#ffebca', hill: ['#8ca894', '#2e3e38'], haze: '#e7ece2',
-    hills: [
-      { d: 'M0 162 L1000 162 L1000 300 L0 300 Z', fill: '#88b6cb', eve: '#1d2f48', win: '#a6c1d0', rain: '#8fa4ad' },
-      { d: 'M0 192 Q150 154 310 176 Q510 142 720 172 Q880 150 1000 170 L1000 300 L0 300 Z', fill: '#a4ba9e', eve: '#1f2b3a', win: '#b2c0c4', rain: '#97a6a2' },
-      { d: 'M0 226 L180 226 L180 234 L410 234 L410 226 L690 226 L690 234 L1000 230 L1000 300 L0 300 Z', fill: '#859c7c', eve: '#18212f', win: '#95a5aa', rain: '#7e8e89' },
-    ],
+    sky: ['#e8ecee', '#2b2422'], hemi: ['#f5ebd2', '#9a9690'], sun: '#f5ebd2'
   },
   // Harmonische ligurische Kalkstein-/Terrakotta-/Olivfarben (keine schwarzen Zebra-Blöcke!)
   props: {
-    wallStones: ['#d6ccb4', '#c7bb9f', '#ddd4be', '#b8ab8e', '#cfc0a2', '#beb39b'],
-    wallBase: '#8f826a',
-    slabBot: '#7c6b53',
-    treeLeaf: '#6f8756',
-    compostWall: '#a89a82',
-    compostTop: '#6d5c46',
-    barrel: '#b86c43',
-    barrelRim: '#8c4e2e',
-    barrelTop: '#6e8c96',
-    scareCoats: ['#d45c2a', '#f2e4c2', '#4c7a52', '#3d6597'],
-    scareHats: ['#ecd49a', '#a6653e', '#5b4636']
+    wallStones: ['#d9ccb0', '#d9ccb0', '#d9ccb0', '#dba074', '#d9ccb0', '#dba074'],
+    wallBase: '#9a9690',
+    slabBot: '#8c5432',
+    treeLeaf: '#3d862c',
+    compostWall: '#9a9690',
+    compostTop: '#8c5432',
+    barrel: '#b8784e',
+    barrelRim: '#8c5432',
+    barrelTop: '#9a9690',
+    scareCoats: ['#d45c2a', '#fae0c8', '#3d862c', '#3d6597'],
+    scareHats: ['#f0c49b', '#b8784e', '#543222']
   },
   era: '1990s',
   monobloc: true,
   hedges: ['rosmarin', 'oleander', 'zypresse'],
   well: 'pozzo',
   deko: {
-    plastikstuhl: { n: 'Eisenstuhl', c: '#4b6658', c2: '#364a40' },
-    monobloc: { n: 'Sedia Monobloc', c: '#f4f2ec', c2: '#d8d2c4' },
-    holzbank: { n: 'Steinbank', c: '#d8d0bc', c2: '#ada28c' },
-    metalltisch: { n: 'Mosaiktisch', c: '#e0c094', c2: '#4b736c' },
-    dusche: { n: 'Mauerdusche', c: '#d4a36e', c2: '#6d827a' },
-    regal: { n: 'Terrakotta-Regal', c: '#4b6658', c2: '#c4744c' },
-    brunnen: { n: 'Steinbrunnen (Pozzo)', c: '#cfc3a8', c2: '#4b5652' }
+    plastikstuhl: { n: 'Eisenstuhl', c: '#3d6597', c2: '#543222' },
+    monobloc: { n: 'Sedia Monobloc', c: '#e8ecee', c2: '#d9ccb0' },
+    holzbank: { n: 'Steinbank', c: '#d9ccb0', c2: '#9a9690' },
+    metalltisch: { n: 'Mosaiktisch', c: '#f0c49b', c2: '#3d6597' },
+    dusche: { n: 'Mauerdusche', c: '#dba074', c2: '#9a9690' },
+    regal: { n: 'Terrakotta-Regal', c: '#3d6597', c2: '#b8784e' },
+    brunnen: { n: 'Steinbrunnen (Pozzo)', c: '#d9ccb0', c2: '#3d6597' }
   },
   // Kleidung: Strohhut, Sonnenhut, Kappe, Regenkapuze + eigenes Standard-Outfit (docs/regionen/ligurien.txt Abschnitt 10)
   chr: {
@@ -4488,11 +4848,13 @@ REGDEF.lig = (S) => ({
   listSep: ' e ',
   cropNames: {
     T: 'pomodori', b: 'basilico', a: 'carciofi', f: 'finocchi', e: 'melanzane', r: 'rosmarino',
-    o: 'origano', Y: 'zucchine', U: 'cetrioli', I: 'peperoni', H: 'piselli', B: 'fagioli',
+    o: 'origano', p: 'fico d\'India', Y: 'zucchine', U: 'cetrioli', I: 'peperoni', H: 'piselli', B: 'fagioli',
     A: 'bietole', S: 'insalata', E: 'lattuga', C: 'carote', Z: 'cipolle', L: 'porri',
     D: 'ravanelli', N: 'spinaci', J: 'prezzemolo', M: 'fiori', R: 'fragole', t: 'timo',
     s: 'salvia', m: 'menta', P: 'patate', Q: 'zucca', K: 'cavolo', X: 'aneto', V: 'barbabietole',
-    c: 'erba cipollina', d: 'daikon', y: 'edamame', i: 'shiso', n: 'cipollotto', g: 'komatsuna', G: 'sovescio', F: 'fave'
+    c: 'erba cipollina', d: 'daikon', y: 'edamame', i: 'shiso', n: 'cipollotto', g: 'komatsuna', G: 'sovescio', F: 'fave',
+    olive: 'olive', feige: 'fichi', zitrone: 'limoni', birne: 'pere', apfel: 'mele',
+    kirsche: 'ciliegie', zwetschge: 'prugne', kaki: 'cachi', yuzu: 'yuzu', ume: 'ume'
   }
 });
 // ---------- Regionen-Paket Süddeutschland ----------
@@ -4510,7 +4872,7 @@ REGDEF.lig = (S) => ({
 // Rasen nach Würmern), beere (pickt Beeren und Kirschen; Mönchsgrasmücke und Gimpel auch an der Hecke), kohl (frisst Kohlblätter),
 // nektar (trinkt Nektar). In Süddeutschland haben kohl und nektar niemand. pl: Mehrzahl für Sätze („Nistkasten für Meisen“)
 REGIONS.sued = {
-  n: 'Süddeutschland', gardenName: 'Mein Stückle', loc0: 'ulm',
+  n: 'Süddeutschland', gardenName: 'Mein Stückle', loc0: 'buchbach',
   trees: ['apfel', 'birne', 'kirsche', 'zwetschge'],
   crops: ['T', 'b', 'M', 'B', 'K', 'C', 'Z', 'S', 'P', 'Q', 'R', 'L', 'E', 'F', 'G', 'U', 'Y', 'D', 'N', 'J', 'X', 'A', 'H', 'V', 'I', 'c', 't', 's', 'm'],
   waterVessel: 'barrel',
@@ -4549,10 +4911,10 @@ REGIONS.sued = {
   shed: {
     wall: ['holz', 'blech', 'stein'], roof: ['flach', 'pult', 'sattel'], cover: ['well', 'trapez', 'holz', 'bitumen', 'faser'], door: ['einfach', 'doppel'], win: ['kein', 'klein', 'gross'],
     col: {
-      wall: [null, '#7a9a6a', '#5d7f9a', '#a8423a', '#e9e1cf', '#4a4a48'],
-      roof: [null, '#9c5b45', '#4c5a48', '#3d3f42', '#8c8f8c', '#7a5a3e'],
-      door: ['#7d5a3c', '#3f6b52', '#2f4f6f', '#a8423a', '#e9e1cf', '#3d3f42'],
-      frame: ['#f1ead8', '#3d3f42', '#7d5a3c', '#3f6b52']
+      wall: [null, '#9a9690', '#3d6597', '#8c5432', '#fae0c8', '#543222'],
+      roof: [null, '#8c5432', '#3d6597', '#543222', '#9a9690', '#8c5432'],
+      door: ['#8c5432', '#3d6597', '#3d6597', '#8c5432', '#fae0c8', '#543222'],
+      frame: ['#f5ebd2', '#543222', '#8c5432', '#3d6597']
     }
   },
   // Einfassung am Gartenrand: klassischer Jägerzaun nur entlang der Nordseite vor der Streuobstwiese
@@ -4561,30 +4923,30 @@ REGIONS.sued = {
   house: { kind: 'sued' },
   // Boden, Wege, Rasen: Erde der Beete (zwei Töne im Wechsel), Wegbelag, Rasen je Jahreszeit (win, spr, sum, dry, aut) und seitlicher Rand
   style: 'papier',
-  ground: { soil: ['#7a5b42', '#83634a'], path: '#e8dcc3', lawn: { win: '#a7b597', spr: '#b3d98a', sum: '#b9d39a', dry: '#d2cc8c', aut: '#b5b886', side: '#8fa970' } },
+  ground: { soil: ['#8c5432', '#8c5432'], path: '#fae0c8', lawn: { win: '#9ec466', spr: '#9ec466', sum: '#d9ccb0', dry: '#d9ccb0', aut: '#9ec466', side: '#9a9690' } },
   // Hintergrund und Licht: weiche Alb-/Voralpen-Hügel in Grüntönen mit sanftem Horizontdunst
   scene: {
-    sky: ['#e6ede0', '#26302b'], hemi: ['#ffffff', '#a89878'], sun: '#fff3dc', hill: ['#73966d', '#29382b'], haze: '#e4ebe0',
+    sky: ['#e8ecee', '#2b2422'], hemi: ['#e8ecee', '#9a9690'], sun: '#f5ebd2', hill: ['#9a9690', '#2b2422'], haze: '#e8ecee',
     hills: [
-      { d: 'M0 172 Q170 120 350 148 T720 126 Q875 106 1000 142 L1000 300 L0 300 Z', fill: '#b9ceb2', eve: '#273147', win: '#d3dce2', rain: '#bcc5be' },
-      { d: 'M0 206 Q220 158 430 188 T830 164 Q920 154 1000 176 L1000 300 L0 300 Z', fill: '#93b28c', eve: '#1f2839', win: '#bec9d1', rain: '#a2aea6' },
-      { d: 'M0 238 Q190 210 400 228 T770 216 Q915 208 1000 226 L1000 300 L0 300 Z', fill: '#6e9168', eve: '#171f2d', win: '#a9b5be', rain: '#8a968e' },
+      { d: 'M0 172 Q170 120 350 148 T720 126 Q875 106 1000 142 L1000 300 L0 300 Z', fill: '#d9ccb0', eve: '#2b2422', win: '#e8ecee', rain: '#d9ccb0' },
+      { d: 'M0 206 Q220 158 430 188 T830 164 Q920 154 1000 176 L1000 300 L0 300 Z', fill: '#9ec466', eve: '#2b2422', win: '#d9ccb0', rain: '#9a9690' },
+      { d: 'M0 238 Q190 210 400 228 T770 216 Q915 208 1000 226 L1000 300 L0 300 Z', fill: '#9a9690', eve: '#2b2422', win: '#9a9690', rain: '#9a9690' },
     ],
   },
   // Regionale Requisitenfarben (A1, E18): jede Region wählt ihre Regentonnen-/Zisternenfarben selbst
-  props: { barrel: '#3d6597', barrelRim: '#2a476d', scareCoats: ['#3d6597', '#3d862c', '#d45c2a', '#8c5530'], scareHats: ['#ecd49a', '#6e4226', '#2e6b22'] },
+  props: { barrel: '#3d6597', barrelRim: '#3d6597', scareCoats: ['#3d6597', '#3d862c', '#d45c2a', '#8c5432'], scareHats: ['#fae0c8', '#543222', '#3d862c'] },
   era: 'contemporary',
   monobloc: true,
   hedges: ['wild', 'hainbuche', 'liguster'],
   well: 'pumpe',
   deko: {
-    plastikstuhl: { n: 'Gartenstuhl', c: '#f2eee6', c2: '#cfc8b8' },
-    monobloc: { n: 'Weißer Monobloc', c: '#f4f2ec', c2: '#dbd6c8' },
-    holzbank: { n: 'Holzbank', c: '#9e744c', c2: '#7a5636' },
-    metalltisch: { n: 'Metalltisch', c: '#6f7c78', c2: '#4e5955' },
-    dusche: { n: 'Außendusche', c: '#c8b28e', c2: '#5f7078' },
-    regal: { n: 'Stahl-Holz-Regal', c: '#7a8084', c2: '#a67c52' },
-    brunnen: { n: 'Schwengelpumpe', c: '#3f5246', c2: '#8a857b' }
+    plastikstuhl: { n: 'Gartenstuhl', c: '#e8ecee', c2: '#d9ccb0' },
+    monobloc: { n: 'Weißer Monobloc', c: '#e8ecee', c2: '#d9ccb0' },
+    holzbank: { n: 'Holzbank', c: '#b8784e', c2: '#8c5432' },
+    metalltisch: { n: 'Metalltisch', c: '#9a9690', c2: '#3d6597' },
+    dusche: { n: 'Außendusche', c: '#dba074', c2: '#3d6597' },
+    regal: { n: 'Stahl-Holz-Regal', c: '#9a9690', c2: '#b8784e' },
+    brunnen: { n: 'Schwengelpumpe', c: '#543222', c2: '#9a9690' }
   },
   chr: { hats: [] },
   // Umgebungsgeräusche (92-klang.js): ferne Dorfkirche und abends Grillen im Sommer
@@ -4806,6 +5168,7 @@ const PLAN = {
   e: [{ n: 'Aubergine ‚Violetta‘', a: 135, m: 215, e: 290, hw: [205, 290], s0: 0.5, s1: 1.45, root: [20, 75], bio: 'jungpflanze' }],
   r: [{ n: 'Rosmarin', a: 1, m: 100, e: 366, hw: [1, 366], s0: 0.75, s1: 1.2, root: [15, 55], bio: 'stauden' }],
   o: [{ n: 'Oregano', a: 1, m: 125, e: 366, hw: [110, 295], s0: 0.65, s1: 1.15, root: [10, 40], bio: 'stauden' }],
+  p: [{ n: 'Feigenkaktus (Fico d\'India)', a: 1, m: 215, e: 366, hw: [215, 305], s0: 0.75, s1: 1.3, root: [15, 45], bio: 'stauden' }],
   // Japanische Kulturen (Tōhoku; regional über REG.crops eingeblendet)
   d: [{ n: 'Daikon (Rettich)', a: 225, m: 300, e: 366, hw: [295, 366], s0: 0.35, s1: 1.35, root: [15, 70], bio: 'dikot' }],
   y: [{ n: 'Edamame (Sojabohne)', a: 138, m: 220, e: 255, hw: [212, 255], s0: 0.5, s1: 1.35, root: [15, 65], bio: 'dikot' }],
@@ -4814,10 +5177,10 @@ const PLAN = {
   g: [{ n: 'Komatsuna (Senfspinat)', a: 95, m: 138, e: 168, hw: [130, 168], s0: 0.35, s1: 1.15, root: [6, 30], bio: 'dikot' }],
   '.': []
 };
-const NM2 = Object.assign({}, NM, { P: 'Kartoffel', Q: 'Kürbis', R: 'Erdbeere', L: 'Lauch', U: 'Gurke', Y: 'Zucchini', D: 'Radieschen', N: 'Spinat', J: 'Petersilie', X: 'Dill', A: 'Mangold', H: 'Erbse', V: 'Rote Bete', I: 'Paprika', c: 'Schnittlauch', t: 'Thymian', s: 'Salbei', m: 'Pfefferminze', a: 'Artischocke', f: 'Fenchel', e: 'Aubergine', r: 'Rosmarin', o: 'Oregano', d: 'Daikon', y: 'Edamame', i: 'Shiso', n: 'Negi', g: 'Komatsuna', '.': 'Strohmulch' });
+const NM2 = Object.assign({}, NM, { P: 'Kartoffel', Q: 'Kürbis', R: 'Erdbeere', L: 'Lauch', U: 'Gurke', Y: 'Zucchini', D: 'Radieschen', N: 'Spinat', J: 'Petersilie', X: 'Dill', A: 'Mangold', H: 'Erbse', V: 'Rote Bete', I: 'Paprika', c: 'Schnittlauch', t: 'Thymian', s: 'Salbei', m: 'Pfefferminze', a: 'Artischocke', f: 'Fenchel', e: 'Aubergine', r: 'Rosmarin', o: 'Oregano', p: 'Feigenkaktus', d: 'Daikon', y: 'Edamame', i: 'Shiso', n: 'Negi', g: 'Komatsuna', '.': 'Strohmulch' });
 const COL = Object.assign({}, STYLE.g('pflanzen').kultur); // Farben je Kultur im Stil-Paket; Obstarten kommen in 25-obst.js dazu
 // Ernte in kg je Pflanze und Saison (Beispielwerte für Hausgärten)
-const YLD = { T: 4, b: 0.15, B: 0.25, K: 0.35, E: 0.4, C: 0.12, Z: 0.1, S: 0.35, F: 0.06, P: 0.65, Q: 3.5, R: 0.35, L: 0.3, U: 2.5, Y: 4, D: 0.12, N: 0.25, J: 0.15, X: 0.08, A: 0.9, H: 0.12, V: 0.25, I: 0.6, c: 0.3, t: 0.08, s: 0.15, m: 0.3, a: 0.6, f: 0.45, e: 1.6, r: 0.18, o: 0.12, d: 1.2, y: 0.35, i: 0.2, n: 0.35, g: 0.28 };
+const YLD = { T: 4, b: 0.15, B: 0.25, K: 0.35, E: 0.4, C: 0.12, Z: 0.1, S: 0.35, F: 0.06, P: 0.65, Q: 3.5, R: 0.35, L: 0.3, U: 2.5, Y: 4, D: 0.12, N: 0.25, J: 0.15, X: 0.08, A: 0.9, H: 0.12, V: 0.25, I: 0.6, c: 0.3, t: 0.08, s: 0.15, m: 0.3, a: 0.6, f: 0.45, e: 1.6, r: 0.18, o: 0.12, p: 0.9, d: 1.2, y: 0.35, i: 0.2, n: 0.35, g: 0.28 };
 const REL = {
   T: [['Kohlrabi dahinter im Schatten, ab Juli −12 %', 'belegt'], ['Basilikum gegen Weiße Fliege', 'Überlieferung'], ['nicht neben Kartoffeln: gleiche Kraut- und Braunfäule', 'belegt']],
   b: [['Basilikum gegen Weiße Fliege an Tomaten', 'Überlieferung'], ['steht im Halbschatten der Tomaten', 'Modell']],
@@ -4863,15 +5226,15 @@ const WIN = REG.win;
 const SOWN = { B: 1, C: 1, F: 1, G: 1, M: 1, D: 1, N: 1, J: 1, X: 1, A: 1, H: 1, V: 1, f: 1, d: 1, y: 1, i: 1, g: 1 };
 const VERB = { P: 'legen', Z: 'stecken' };
 // Lichtbedarf: 1 = volle Sonne nötig, 0,3 = verträgt Halbschatten
-const LD = { T: 1, Q: 0.9, b: 0.9, P: 0.8, B: 0.8, C: 0.7, Z: 0.7, R: 0.7, M: 0.6, K: 0.5, L: 0.5, E: 0.4, G: 0.4, S: 0.3, F: 0.3, U: 0.9, Y: 0.9, D: 0.6, N: 0.4, J: 0.5, X: 0.7, A: 0.5, H: 0.7, V: 0.6, I: 1, c: 0.5, t: 1, s: 0.9, m: 0.5, a: 0.9, f: 0.7, e: 1, r: 1, o: 0.9, d: 0.7, y: 0.9, i: 0.6, n: 0.7, g: 0.5 };
+const LD = { T: 1, Q: 0.9, b: 0.9, P: 0.8, B: 0.8, C: 0.7, Z: 0.7, R: 0.7, M: 0.6, K: 0.5, L: 0.5, E: 0.4, G: 0.4, S: 0.3, F: 0.3, U: 0.9, Y: 0.9, D: 0.6, N: 0.4, J: 0.5, X: 0.7, A: 0.5, H: 0.7, V: 0.6, I: 1, c: 0.5, t: 1, s: 0.9, m: 0.5, a: 0.9, f: 0.7, e: 1, r: 1, o: 0.9, p: 1, d: 0.7, y: 0.9, i: 0.6, n: 0.7, g: 0.5 };
 // Pflanzenfamilien und Anbaupause in Jahren (Fruchtfolge)
-const FAM = { T: 'Nachtschatten', P: 'Nachtschatten', K: 'Kohl', B: 'Hülsenfrüchte', Q: 'Kürbis', C: 'Doldenblütler', Z: 'Lauch', L: 'Lauch', S: 'Korbblütler', E: 'Korbblütler', M: 'Korbblütler', F: 'Baldrian', b: 'Lippenblütler', G: 'Phacelia', R: 'Rosen', U: 'Kürbis', Y: 'Kürbis', D: 'Kohl', N: 'Fuchsschwanz', J: 'Doldenblütler', X: 'Doldenblütler' , A: 'Fuchsschwanz', H: 'Hülsenfrüchte', V: 'Fuchsschwanz', I: 'Nachtschatten', c: 'Lauch', t: 'Lippenblütler', s: 'Lippenblütler', m: 'Lippenblütler', a: 'Korbblütler', f: 'Doldenblütler', e: 'Nachtschatten', r: 'Lippenblütler', o: 'Lippenblütler', d: 'Kohl', y: 'Hülsenfrüchte', i: 'Lippenblütler', n: 'Lauch', g: 'Kohl' };
+const FAM = { T: 'Nachtschatten', P: 'Nachtschatten', K: 'Kohl', B: 'Hülsenfrüchte', Q: 'Kürbis', C: 'Doldenblütler', Z: 'Lauch', L: 'Lauch', S: 'Korbblütler', E: 'Korbblütler', M: 'Korbblütler', F: 'Baldrian', b: 'Lippenblütler', G: 'Phacelia', R: 'Rosen', U: 'Kürbis', Y: 'Kürbis', D: 'Kohl', N: 'Fuchsschwanz', J: 'Doldenblütler', X: 'Doldenblütler' , A: 'Fuchsschwanz', H: 'Hülsenfrüchte', V: 'Fuchsschwanz', I: 'Nachtschatten', c: 'Lauch', t: 'Lippenblütler', s: 'Lippenblütler', m: 'Lippenblütler', a: 'Korbblütler', f: 'Doldenblütler', e: 'Nachtschatten', r: 'Lippenblütler', o: 'Lippenblütler', p: 'Kakteen', d: 'Kohl', y: 'Hülsenfrüchte', i: 'Lippenblütler', n: 'Lauch', g: 'Kohl' };
 const PAUSE = { Nachtschatten: [3, 0.8, 'Krautfäule und Nematoden'], Kohl: [4, 0.6, 'Kohlhernie'], 'Hülsenfrüchte': [3, 0.85, 'Bodenmüdigkeit'], Lauch: [3, 0.85, 'Lauchmotte und Fäulen'], Doldenblütler: [3, 0.85, 'Möhrenfliege'], Kürbis: [2, 0.9, 'Mehltau im Boden'], Korbblütler: [2, 0.93, 'Fäulen'], Fuchsschwanz: [3, 0.9, 'Fußkrankheiten'] };
-const PEREN = { R: 1, c: 1, t: 1, s: 1, m: 1, a: 1, r: 1, o: 1 }, isPerennial = (k) => !!PEREN[k];
+const PEREN = { R: 1, c: 1, t: 1, s: 1, m: 1, a: 1, r: 1, o: 1, p: 1 }, isPerennial = (k) => !!PEREN[k];
 // Kräuter kommen als Topfpflanze und tragen schon im ersten Jahr; junge Erdbeeren erst im nächsten
 const YOUNGNEXT = { R: 1 };
 // Blüte der mehrjährigen Kräuter (Tag im Jahr): Bienenweide und Nützlinge
-const PERBL = { c: [150, 182], t: [160, 205], s: [150, 182], m: [195, 245], a: [115, 165], r: [65, 150], o: [170, 235] };
+const PERBL = { c: [150, 182], t: [160, 205], s: [150, 182], m: [195, 245], a: [115, 165], r: [65, 150], o: [170, 235], p: [145, 190] };
 // Hülsenfrüchte binden Stickstoff selbst
 const LEGUM = { B: 1, H: 1, y: 1 };
 // Vorkultur: so viele Tage vor dem Auspflanzen wird auf der Fensterbank gesät (Mittelwerte aus Aussaatkalendern); Kartoffeln werden vorgekeimt
@@ -5542,7 +5905,11 @@ const LOCS = {
   imperia: { n: 'Imperia', lat: 43.88, lon: 8.02, reg: 'lig', clim: KLIMA.imperia, pvm: [2.05, 2.78, 3.72, 4.48, 5.02, 5.44, 5.58, 5.10, 4.14, 3.06, 2.16, 1.84] },
   morioka: { n: 'Morioka', lat: 39.70, lon: 141.17, reg: 'jp', clim: KLIMA.morioka, pvm: [2.35, 3.05, 3.95, 4.45, 4.55, 3.85, 3.55, 3.75, 3.15, 2.75, 2.2, 1.95] },
   sendai: { n: 'Sendai', lat: 38.26, lon: 140.89, reg: 'jp', clim: KLIMA.sendai, pvm: [2.85, 3.35, 4.05, 4.42, 4.4, 3.65, 3.45, 3.78, 3.18, 2.85, 2.48, 2.38] },
-  yamagata: { n: 'Yamagata', lat: 38.25, lon: 140.35, reg: 'jp', clim: KLIMA.yamagata, pvm: [2.1, 2.85, 3.9, 4.52, 4.68, 4.05, 3.8, 4.02, 3.22, 2.72, 2.05, 1.75] }
+  yamagata: { n: 'Yamagata', lat: 38.25, lon: 140.35, reg: 'jp', clim: KLIMA.yamagata, pvm: [2.1, 2.85, 3.9, 4.52, 4.68, 4.05, 3.8, 4.02, 3.22, 2.72, 2.05, 1.75] },
+  // Feste Einzelorte je Region (nur hinten angehängt, um bestehende RNG-Indizes nicht zu verschieben)
+  buchbach: { n: 'Buchbach', lat: 48.32, lon: 12.28, r: 1.08, t: 0.1, reg: 'sued', pvm: [1.18, 2.02, 2.97, 3.92, 4.15, 4.52, 4.44, 4.02, 3.31, 2.24, 1.32, 1.06] },
+  castellaro: { n: 'Castellaro', lat: 43.86, lon: 7.87, reg: 'lig', clim: KLIMA.sanremo, pvm: [2.08, 2.82, 3.76, 4.52, 5.06, 5.46, 5.6, 5.14, 4.17, 3.1, 2.2, 1.88] },
+  komori: { n: 'Komori (Ōshū)', lat: 39.14, lon: 141.15, reg: 'jp', clim: KLIMA.morioka, pvm: [2.42, 3.12, 4.0, 4.45, 4.52, 3.82, 3.52, 3.76, 3.16, 2.78, 2.26, 2.02] }
 };
 // Jeder Standort gehört zu einer Region (R2). Hamburg, Berlin, Köln und Leipzig ziehen um, sobald es Norddeutschland gibt.
 Object.values(LOCS).forEach((l) => { l.reg = l.reg || 'sued'; });
@@ -6730,22 +7097,22 @@ const CHRC = STYLE.g('figuren').chr; // Hauttöne, Haar-, Kleiderfarben im Stil-
 const CHR = {
   // neue Einträge nur hinten anhängen: gespeichert wird die Stelle in der Liste
   skin: CHRC.skin,
-  hair: ['kurz', 'zopf', 'locken', 'glatze', 'dutt', 'bob', 'lang'],
+  hair: ['kurz', 'zopf', 'locken', 'glatze', 'dutt', 'bob', 'lang', 'scheitel', 'pony', 'pferdeschwanz'],
   hairC: CHRC.hairC,
   beard: ['keiner', 'stoppel', 'schnurrbart', 'spitzbart', 'vollbart'],
-  glasses: ['keine', 'rund', 'eckig'],
+  glasses: ['keine', 'rund', 'eckig', 'sonnenbrille'],
   top: CHRC.top,
-  topArt: ['tee', 'hemd', 'pulli'],
+  topArt: ['tee', 'hemd', 'pulli', 'jacke'],
   pattern: ['uni', 'streifen', 'karo'],
   pants: ['hose', 'latz', 'shorts', 'rock'], pantsC: CHRC.pantsC,
   boots: CHRC.boots,
   bootArt: ['stiefel', 'sandale', 'gummi'],
-  hat: ['stroh', 'muetze', 'keiner', 'sonne', 'kranz', 'kappe'],
+  hat: ['keiner', 'stroh', 'muetze', 'sonne', 'kranz', 'kappe', 'basecap', 'basken', 'fischer'],
   extra: ['keins', 'sommersprossen', 'brille', 'halstuch', 'guertel']
 };
 // besondere Hüte: kommen mit erreichten Zielen, sonst ohne Wirkung
 const HATGOAL = { sonne: 'korbT', kranz: 'folge', kappe: 'fleiss' };
-const CHR0 = { name: 'Gärtnerin', skin: 1, hair: 1, hairC: 2, beard: 'keiner', glasses: 'keine', top: 1, topArt: 'tee', pattern: 'uni', pants: 'latz', pantsC: 0, boots: 0, bootArt: 'stiefel', hat: 'stroh', extra: 'guertel', wetter: true };
+const CHR0 = { name: 'Gärtnerin', skin: 1, hair: 3, hairC: 2, beard: 'keiner', glasses: 'keine', top: 1, topArt: 'tee', pattern: 'uni', pants: 'latz', pantsC: 0, boots: 0, bootArt: 'stiefel', hat: 'keiner', extra: 'keins', wetter: true };
 const chrHatsNow = () => {
   const base = CHR.hat.slice(), rH = typeof REG !== 'undefined' && REG && REG.chr && Array.isArray(REG.chr.hats) ? REG.chr.hats : [];
   rH.forEach((h) => { if (!base.includes(h)) base.push(h); });
@@ -7487,7 +7854,7 @@ const lookOf = (c, d) => {
   return lk;
 };
 // E19: vereinfachte, aber biologisch stimmige Keim- & Jugendstadien (Monokotyle, Dikotyle, Knolle, Jungpflanze, Staude; offen überschreibbar je Kultur via p.bio / CROP[k].bio, E18)
-const PFL_BIO = { Z: 'monokot', L: 'monokot', n: 'monokot', c: 'stauden', P: 'knolle', R: 'stauden', t: 'stauden', s: 'stauden', m: 'stauden', a: 'stauden', r: 'stauden', o: 'stauden', T: 'jungpflanze', I: 'jungpflanze', U: 'jungpflanze', Y: 'jungpflanze', b: 'jungpflanze', e: 'jungpflanze' };
+const PFL_BIO = { Z: 'monokot', L: 'monokot', n: 'monokot', c: 'stauden', P: 'knolle', R: 'stauden', t: 'stauden', s: 'stauden', m: 'stauden', a: 'stauden', r: 'stauden', o: 'stauden', p: 'stauden', T: 'jungpflanze', I: 'jungpflanze', U: 'jungpflanze', Y: 'jungpflanze', b: 'jungpflanze', e: 'jungpflanze' };
 const BIO_AN = !!(STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].moellardStil);
 const lookOf0 = (c, d) => {
   const p = phaseOf(c, d); if (!p) return null;
@@ -7639,6 +8006,7 @@ Object.assign(SHAPES, SH3, {
   e: () => { const m = mk(); m.S('stem', 'M0 0L0 -22', 2.4); [[-10, -14, -145], [10, -16, -35], [-6, -24, -125], [7, -25, -55]].forEach(([x, y, a], i) => m.L(i % 2 ? 'leaf4' : 'leaf2', 0, y + 4, a, 12, 6)); m.F('beet', ell(-7, -9, 4.2, 7.5)); m.F('beet', ell(6, -11, 4.2, 7.2)); m.F('leaf', ell(-7, -16, 3.2, 1.8)); m.F('leaf', ell(6, -18, 3.2, 1.8)); return m.s; },
   r: (o) => { const m = mk(); [-12, -5, 0, 6, 12].forEach((x, i) => { const h = -22 - (i === 2 ? 7 : i % 2 ? 4 : 0); m.S('thymeS', 'M' + P(x * 0.25, 0) + 'Q' + P(x * 0.65, h * 0.5) + ' ' + P(x, h), 1.6); [0.35, 0.55, 0.75, 0.92].forEach((f) => { const px = x * f, py = h * f; m.S(i % 2 ? 'sage' : 'thyme', 'M' + P(px, py) + 'l-4 -3M' + P(px, py) + 'l4 -3', 1.4); }); if (o && o.fl) m.F('flowerL', circ(x * 0.9, h + 3, 1.8)); }); return m.s; },
   o: (o) => { const m = mk(); for (let i = 0; i < 6; i++) { const x = -11 + i * 4.4, h = -10 - (i % 3) * 3; m.S('mintS', 'M' + P(x * 0.3, 0) + 'L' + P(x, h), 1.3); m.L(i % 2 ? 'mint' : 'leaf2', x * 0.8, h * 0.7, -90 + (i - 2.5) * 20, 5.5, 3.4); if (o && o.fl) m.F('mintF', petals(x, h - 1, 2.5, 5)); } return m.s; },
+  p: (o) => { const m = mk(); m.L('leaf', 0, -6, -90, 9.5, 6.2); m.L('leaf2', -6.8, -14.5, -122, 8.2, 5.2); m.L('leaf', 6.8, -14.5, -58, 8.2, 5.2); m.L('leaf2', 0, -19.5, -90, 7.6, 5.0); if (o && o.fl) { m.F('yellow', petals(-8.5, -21, 2.8, 5)); m.F('yellow', petals(0, -26, 3.0, 5)); m.F('yellow', petals(8.5, -21, 2.8, 5)); } else { m.F('tom', 'M-9.5,-22a2.4,3.1 0 1,0 4.8,0a2.4,3.1 0 1,0 -4.8,0'); m.F('tom', 'M-2.2,-26.5a2.4,3.1 0 1,0 4.8,0a2.4,3.1 0 1,0 -4.8,0'); m.F('tom', 'M5,-22a2.4,3.1 0 1,0 4.8,0a2.4,3.1 0 1,0 -4.8,0'); } return m.s; },
   d: () => { const m = mk(); m.F('leekW', ell(0, -4, 5.6, 8)); [[-138, 17, 5.5], [-112, 22, 5.2], [-68, 22, 5.2], [-42, 17, 5.5]].forEach(([a, l, w], i) => m.L(i % 2 ? 'leaf3' : 'leaf', 0, -9, a, l, w)); return m.s; },
   y: () => { const m = mk(); m.S('stem', 'M0 0L0 -18', 2.2); [[-140, 11, 5.2], [-108, 12, 5], [-72, 12, 5], [-40, 11, 5.2]].forEach(([a, l, w], i) => m.L(i % 2 ? 'leaf' : 'leaf2', 0, -10 - (i % 2) * 5, a, l, w)); [[-6, -9, -15], [6, -11, 15], [-4, -15, -10]].forEach(([x, y]) => m.S('pod', 'M' + P(x - 3, y) + 'Q' + P(x, y + 3) + ' ' + P(x + 3, y + 1), 2.8)); return m.s; },
   i: () => { const m = mk(); m.S('stem', 'M0 0L0 -22', 1.8); [[-9, -9, -145], [9, -10, -35], [-7, -17, -135], [7, -18, -45], [0, -23, -90]].forEach(([x, y, a], j) => m.L(j % 2 ? 'beetV' : 'beet', 0, y + 3, a, 10, 6)); return m.s; },
@@ -7721,22 +8089,17 @@ if (NAC.an) STYLE.nachAn(R, NAC);
 const scene = new THREE.Scene();
 const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, -60, 60);
 const SCN = regF('scene'), GRD = regF('ground');
-// Himmel und Horizont aus dem Paket: der Himmel ist die Fläche hinter dem Garten; mit Hügeln und Dunst läuft ein Verlauf vom Horizont oben nach unten
-stageEl.style.setProperty('--scene', 'light-dark(' + (SCN.sky ? SCN.sky[0] : STYLE.c('himmelTag')) + ', ' + (SCN.sky ? SCN.sky[1] : STYLE.c('himmelNacht')) + ')');
-if (SCN.hill) stageEl.style.backgroundImage = 'linear-gradient(to bottom, light-dark(' + SCN.hill[0] + ', ' + SCN.hill[1] + ') 0%, ' + (SCN.haze || 'var(--scene)') + ' 14%, var(--scene) 40%)';
-const HILLS_DATA = (STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].hillsAn && Array.isArray(SCN.hills)) ? SCN.hills : null;
+// Minimaler, flacher Zwei-Farben-Horizont aus der Palette (Himmel oben, Erde unten — keine Landschaftssilhouette)
+const skyCol = SCN.sky ? SCN.sky[0] : STYLE.c('himmelTag'), skyN = SCN.sky ? SCN.sky[1] : STYLE.c('himmelNacht');
+const earthCol = (GRD && GRD.lawn && GRD.lawn.side) || STYLE.c('rasenRand');
+stageEl.style.setProperty('--scene', 'light-dark(' + skyCol + ', ' + skyN + ')');
+stageEl.style.backgroundImage = 'linear-gradient(to bottom, light-dark(' + skyCol + ', ' + skyN + ') 0%, light-dark(' + skyCol + ', ' + skyN + ') 52%, light-dark(' + earthCol + ', #1c1716) 52%, light-dark(' + earthCol + ', #1c1716) 100%)';
 let bgHills = null, bgHillPaths = [];
-if (HILLS_DATA && HILLS_DATA.length) {
-  bgHills = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  bgHills.id = 'bgHills'; bgHills.setAttribute('viewBox', '0 0 1000 300'); bgHills.setAttribute('preserveAspectRatio', 'none'); bgHills.setAttribute('aria-hidden', 'true');
-  bgHillPaths = HILLS_DATA.map((h) => { const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', h.d); p.setAttribute('fill', h.fill); bgHills.appendChild(p); return p; });
-  stageEl.insertBefore(bgHills, stageEl.firstChild);
-}
 const hemi = new THREE.HemisphereLight(SCN.hemi ? SCN.hemi[0] : STYLE.c('hemiOben'), SCN.hemi ? SCN.hemi[1] : STYLE.c('hemiUnten'), STYLE.c('hemiStaerke')); scene.add(hemi);
 const sunL = new THREE.DirectionalLight(SCN.sun || STYLE.c('sonneLicht'), STYLE.c('sonneStaerke')); scene.add(sunL); scene.add(sunL.target);
 if (LIC.schattenArt === 'karte') STYLE.karteAn(R, sunL, LIC, scene);
 let eveK = 0; // Abendstimmung 0–1 (85h-strom.js)
-const lam = (c, o) => new THREE.MeshLambertMaterial(Object.assign({ color: c }, o || {}));
+const lam = (c, o) => new THREE.MeshLambertMaterial(Object.assign({ color: typeof c === 'string' && c.startsWith('#') ? palSnap(c) : c }, o || {}));
 // Rasen, Wege, Kompass
 const groundG = new THREE.Group(); scene.add(groundG);
 const LAWN = { x: 0, z: -0.2, w: GARD.lawn.w, d: GARD.lawn.d, r: 0.7 };
@@ -7765,7 +8128,36 @@ const buildGround = () => {
   // eigene Wege stehen in Metern im Datensatz; die alten Standardwege wachsen mit dem Rasen mit
   const own = !!GARD.paths, fx = own ? 1 : LAWN.w / 7.8, fz = own ? 1 : LAWN.d / 5.6;
   PATHR.length = 0;
-  (GARD.paths || [[0.4, -0.13, 6.4, 0.55], [0, 1.15, 0.55, 2.55]]).forEach(([x, z, w, d, a]) => { PATHR.push({ x: x * fx, z: LAWN.z + (z - LAWN.z) * fz, w: w * (w > d ? fx : 1), d: d * (d > w ? fz : 1), a: a || 0 }); const m = new THREE.Mesh(new THREE.PlaneGeometry(w * (w > d ? fx : 1), d * (d > w ? fz : 1)), pathMat); m.rotation.x = -Math.PI / 2; if (a) m.rotation.z = -a * Math.PI / 180; m.position.set(x * fx, 0.003, LAWN.z + (z - LAWN.z) * fz); groundG.add(m); });
+  (GARD.paths || [[0.4, -0.13, 6.4, 0.55], [0, 1.15, 0.55, 2.55]]).forEach(([x, z, w, d, a]) => {
+    const px = x * fx, pz = LAWN.z + (z - LAWN.z) * fz, pw = w * (w > d ? fx : 1), pd = d * (d > w ? fz : 1);
+    PATHR.push({ x: px, z: pz, w: pw, d: pd, a: a || 0 });
+    if (GRD.noLawn) {
+      // Rustikale flache Naturstein-Trittplatten mit Zwischenraum auf karger Erde
+      const stones = (typeof REG !== 'undefined' && REG && REG.props && REG.props.wallStones) || ['#9a9690', '#9a9690', '#9a9690', '#9a9690'];
+      let q = Math.round(Math.abs(px * 97 + pz * 53)) + 17; const rr = () => { q = (q * 16807) % 2147483647; return q / 2147483647; };
+      const horiz = pw >= pd, step = horiz ? 0.56 : 0.44, n = Math.max(2, Math.floor((horiz ? pw : pd) / step));
+      for (let i = 0; i < n; i++) {
+        const t = (i + 0.5) / n - 0.5, sw = horiz ? step * (0.72 + rr() * 0.14) : pw * (0.68 + rr() * 0.18), sd = horiz ? pd * (0.68 + rr() * 0.18) : step * (0.72 + rr() * 0.14);
+        const sx = px + (horiz ? t * pw : (rr() - 0.5) * 0.08), sz = pz + (horiz ? (rr() - 0.5) * 0.08 : t * pd);
+        const m = new THREE.Mesh(new THREE.BoxGeometry(sw, 0.022, sd), lam(stones[Math.floor(rr() * stones.length)]));
+        m.position.set(sx, 0.011, sz); m.rotation.y = (rr() - 0.5) * 0.16; m.receiveShadow = true; groundG.add(m);
+      }
+    } else {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(pw, pd), pathMat); m.rotation.x = -Math.PI / 2; if (a) m.rotation.z = -a * Math.PI / 180; m.position.set(px, 0.003, pz); groundG.add(m);
+    }
+  });
+  if (GRD.noLawn) {
+    // Flache Steine & Geröll locker auf der kargen Terrasse verteilt
+    const rocks = ['#9a9690', '#9a9690', '#d9ccb0', '#9a9690'];
+    let qr = 313; const rrn = () => { qr = (qr * 16807) % 2147483647; return qr / 2147483647; };
+    for (let i = 0; i < 18; i++) {
+      const rx = LAWN.x + (rrn() - 0.5) * (LAWN.w - 0.8), rz = LAWN.z + (rrn() - 0.35) * (LAWN.d - 0.8);
+      if (BEDS.some((b) => Math.abs(rx - b.x) < b.w / 2 + 0.25 && Math.abs(rz - b.z) < b.d / 2 + 0.25)) continue;
+      if (rz < LAWN.z - LAWN.d / 2 + 1.8) continue;
+      const rm = new THREE.Mesh(new THREE.DodecahedronGeometry(0.055 + rrn() * 0.065, 0), lam(rocks[Math.floor(rrn() * rocks.length)]));
+      rm.scale.set(1.25, 0.42, 0.95); rm.position.set(rx, 0.016, rz); rm.rotation.set(0, rrn() * 6, 0); groundG.add(rm);
+    }
+  }
   const x0 = LAWN.x - LAWN.w / 2, x1 = LAWN.x + LAWN.w / 2, z0 = LAWN.z - LAWN.d / 2, z1 = LAWN.z + LAWN.d / 2;
   // Himmelsrichtungen am Rand, aber nicht unter Beeten, Kompost oder Schuppen: sonst die nächste freie Stelle
   const hid = (x, z) => BEDS.some((b) => Math.abs(x - b.x) < b.w / 2 + 0.2 && Math.abs(z - b.z) < b.d / 2 + 0.2) || [GARD.heap, GARD.heap2].some((h) => h && Math.abs(x - h.x) < 0.6 && Math.abs(z - h.z) < 0.6) || (Math.abs(x - GARD.shed.x) < 1.5 && Math.abs(z - GARD.shed.z) < 0.7);
@@ -7883,15 +8275,15 @@ const hotelM = new THREE.Group(); { const bx = new THREE.Mesh(new THREE.BoxGeome
 const BARC = (typeof REG !== 'undefined' && REG && REG.props) || {};
 const isCistern = typeof REG !== 'undefined' && REG && REG.waterVessel === 'cistern';
 const barrelGeo = isCistern ? new THREE.BoxGeometry(0.62, 0.72, 0.62) : new THREE.CylinderGeometry(0.27, 0.24, 0.8, 20);
-const barrelMat = isCistern ? lam(BARC.cistern || '#cfc3a8') : [lam(BARC.barrel || SZC.fassDaube), lam(BARC.barrelRim || SZC.fassReif), lam(BARC.barrel || SZC.fassDaube)];
+const barrelMat = isCistern ? lam(BARC.cistern || '#d9ccb0') : [lam(BARC.barrel || SZC.fassDaube), lam(BARC.barrelRim || SZC.fassReif), lam(BARC.barrel || SZC.fassDaube)];
 const barrel = new THREE.Mesh(barrelGeo, barrelMat); barrel.position.set(BARREL.x, isCistern ? 0.36 : 0.4, BARREL.z); propsG.add(barrel);
 const barrelTop = isCistern
-  ? new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.07, 0.68), lam(BARC.barrel || '#b55d3a'))
+  ? new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.07, 0.68), lam(BARC.barrel || '#d45c2a'))
   : new THREE.Mesh(new THREE.CircleGeometry(0.23, 20), lam(BARC.barrelTop || BARC.barrelRim || SZC.fassDeckel));
 if (isCistern) {
-  const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.2, 0.04, 16), lam(BARC.barrelTop || '#6e8c96'));
+  const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.2, 0.04, 16), lam(BARC.barrelTop || '#9a9690'));
   lid.position.set(0, 0.395, 0); barrel.add(lid);
-  const rim = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.08, 0.66), lam(BARC.wallBase || '#8f826a'));
+  const rim = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.08, 0.66), lam(BARC.wallBase || '#9a9690'));
   rim.position.set(0, -0.32, 0); barrel.add(rim);
 }
 // Riss in der Tonne (zwei Seiten, damit man ihn aus jeder Richtung sieht)
@@ -7912,9 +8304,37 @@ const bedObjs = [];
 const buildBedMeshes = () => {
   bedObjs.forEach((o) => { scene.remove(o); o.traverse((m) => { if (m.geometry) m.geometry.dispose(); }); }); bedObjs.length = 0;
   BEDS.forEach((b) => {
-    b.fadeMats = [lam(SZC.ohneTon, { map: woodT }), lam(b.type === 'hoch' ? SZC.hochbeetHolz : SZC.wandHolz)]; b.fade = 1;
+    const isStein = b.border === 'stein';
+    const stoneTop = (typeof REG !== 'undefined' && REG && REG.props && REG.props.wallStones && REG.props.wallStones[0]) || '#d9ccb0';
+    b.fadeMats = isStein ? [lam('#9a9690'), lam(stoneTop)] : [lam(SZC.ohneTon, { map: woodT }), lam(b.type === 'hoch' ? SZC.hochbeetHolz : SZC.wandHolz)]; b.fade = 1;
     b.box = new THREE.Mesh(new THREE.BoxGeometry(b.w + 0.08, b.h, b.d + 0.08), [0, 0, 1, 0, 0, 0].map((q) => b.fadeMats[q]));
     b.box.position.set(b.x, b.h / 2 - 0.002, b.z); b.box.userData.bed = b; scene.add(b.box);
+    if (isStein) {
+      const rockCols = (typeof REG !== 'undefined' && REG && REG.props && REG.props.wallStones) || ['#d9ccb0', '#dba074', '#d9ccb0', '#9a9690'];
+      const rimG = new THREE.Group();
+      const rh = b.type === 'hoch' ? b.h : Math.max(0.075, b.h + 0.02);
+      const rows = b.type === 'hoch' ? Math.max(2, Math.round(b.h / 0.14)) : 1;
+      let qb = Math.round(Math.abs(b.x * 131 + b.z * 71)) + 9;
+      const rrb = () => { qb = (qb * 16807) % 2147483647; return qb / 2147483647; };
+      const putRow = (x0, z0, x1, z1, y0, rH) => {
+        const horiz = Math.abs(x1 - x0) > Math.abs(z1 - z0), len = horiz ? Math.abs(x1 - x0) : Math.abs(z1 - z0);
+        const cnt = Math.max(2, Math.round(len / 0.28));
+        for (let i = 0; i < cnt; i++) {
+          const t = (i + 0.5) / cnt, stL = len / cnt * (0.86 + rrb() * 0.12);
+          const sx = x0 + (x1 - x0) * t, sz = z0 + (z1 - z0) * t;
+          const m = new THREE.Mesh(new THREE.BoxGeometry(horiz ? stL : 0.11, rH * (0.84 + rrb() * 0.24), horiz ? 0.11 : stL), lam(rockCols[Math.floor(rrb() * rockCols.length)]));
+          m.position.set(sx, y0 + rH * 0.48, sz); m.rotation.y = (rrb() - 0.5) * 0.1; rimG.add(m);
+        }
+      };
+      for (let ry = 0; ry < rows; ry++) {
+        const rH = rh / rows, y0 = ry * rH;
+        putRow(b.x - b.w / 2 - 0.04, b.z - b.d / 2 - 0.04, b.x + b.w / 2 + 0.04, b.z - b.d / 2 - 0.04, y0, rH);
+        putRow(b.x - b.w / 2 - 0.04, b.z + b.d / 2 + 0.04, b.x + b.w / 2 + 0.04, b.z + b.d / 2 + 0.04, y0, rH);
+        putRow(b.x - b.w / 2 - 0.04, b.z - b.d / 2, b.x - b.w / 2 - 0.04, b.z + b.d / 2, y0, rH);
+        putRow(b.x + b.w / 2 + 0.04, b.z - b.d / 2, b.x + b.w / 2 + 0.04, b.z + b.d / 2, y0, rH);
+      }
+      scene.add(rimG); bedObjs.push(rimG);
+    }
     b.soilCv = document.createElement('canvas'); b.soilCv.width = b.nx * 128; b.soilCv.height = b.nz * 128;
     b.soilT = new THREE.CanvasTexture(b.soilCv); b.soilT.anisotropy = 4;
     b.top = new THREE.Mesh(new THREE.PlaneGeometry(b.w, b.d), lam(SZC.ohneTon, { map: b.soilT })); b.fadeMats.push(b.top.material);
@@ -8351,7 +8771,7 @@ const edgeSide = (kind, s, soilCol) => {
     for (let u = 0; u < L;) { const l0 = 0.36 + 0.28 * r(), l = Math.min(l0, L - u), h = 0.055; if (l > 0.08) put(edgeBox, Math.floor(r() * mats.length), u + l / 2, (r() - 0.5) * 0.015, y0 + h / 2 - 0.004, l - 0.006, h, EDGEW * 1.04, (r() - 0.5) * 0.03); u += l0; }
   } else if (kind === 'jaegerzaun') {
     // Klassischer deutscher Jägerzaun (Scherenzaun): Holzpfosten, zwei Querriegel und gekreuzte Diagonal-Latten
-    mats = [lam('#6b4c30'), lam('#7d5a3b'), lam('#8c6744'), lam('#755336')];
+    mats = [lam('#8c5432'), lam('#8c5432'), lam('#8c5432'), lam('#8c5432')];
     const h = 0.72, postSp = 1.6, nPosts = Math.max(2, Math.round(L / postSp));
     for (let i = 0; i <= nPosts; i++) {
       const u = (L / nPosts) * i;
@@ -8439,7 +8859,7 @@ const buildPergola = () => {
   const pg = typeof REG !== 'undefined' && REG && REG.pergola;
   if (!pg || st.roots) return;
   const w = pg.w || 2.1, d = pg.d || 1.6, h = pg.h || 1.85, y0 = pg.y || 0;
-  const woodM = lam(pg.wood || '#7d6245'), leafM = lam(pg.leaf || '#637e4a'), leafL = lam(pg.leaf2 || '#7c9660');
+  const woodM = lam(pg.wood || '#8c5432'), leafM = lam(pg.leaf || '#3d862c'), leafL = lam(pg.leaf2 || '#9a9690');
   [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
     const post = new THREE.Mesh(new THREE.BoxGeometry(0.08, h, 0.08), woodM);
     post.position.set(pg.x + sx * (w / 2 - 0.06), y0 + h / 2, pg.z + sz * (d / 2 - 0.06));
@@ -8505,10 +8925,10 @@ const buildHouse = () => {
     return m;
   };
   const col = Object.assign({
-    wall: '#5a493c', upper: '#b4bbb0', roof: '#96604d', porchRoof: '#5c706a',
-    porchWood: '#8c6f53', post: '#4a3a2e', frame: '#e3ddd0', glass: '#d1dbd8',
-    stone: '#878379', dirt: '#6f5946', bucket: '#d9be52', kaki: '#e06c28',
-    cedar: '#385239', cedarDark: '#2b402c', bush: '#476640', bushLight: '#5a7a4d'
+    wall: '#543222', upper: '#d9ccb0', roof: '#8c5432', porchRoof: '#3d6597',
+    porchWood: '#8c5432', post: '#543222', frame: '#fae0c8', glass: '#d9ccb0',
+    stone: '#9a9690', dirt: '#8c5432', bucket: '#f4c030', kaki: '#d45c2a',
+    cedar: '#543222', cedarDark: '#2b2422', bush: '#3d862c', bushLight: '#3d862c'
   }, h.col || {});
 
   // Festgestampfter Erdstreifen (Threshold) direkt vor der Engawa
@@ -8557,7 +8977,7 @@ const buildHouse = () => {
   [-1, 1].forEach((sz) => {
     addBox(houseG, rW, 0.065, slLen + 0.05, col.roof, hx + 0.04, rY + rPeak / 2 - 0.02, zBody - 0.06 + sz * (rHalfD / 2), sz * slAng, 0, 0);
   });
-  addBox(houseG, rW + 0.03, 0.08, 0.13, '#6e4538', hx + 0.04, rY + rPeak + 0.01, zBody - 0.06);
+  addBox(houseG, rW + 0.03, 0.08, 0.13, '#8c5432', hx + 0.04, rY + rPeak + 0.01, zBody - 0.06);
   // Giebelfüllung links/rechts
   [-1, 1].forEach((sx) => {
     const gs = new THREE.Shape([new THREE.Vector2(-d2 / 2, 0), new THREE.Vector2(d2 / 2, 0), new THREE.Vector2(0, rPeak - 0.05)]);
@@ -8591,19 +9011,19 @@ const buildHouse = () => {
   const b2 = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.095, 0.22, 10), lam(col.bucket));
   b2.position.set(hx - w / 2 - 0.16, 0.33, zWall + 0.38); houseG.add(b2);
   for (let row = 0; row < 3; row++) for (let c = 0; c < 4; c++) {
-    const log = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.055, 0.32, 6), lam(c % 2 ? '#6e5038' : '#573f2c'));
+    const log = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.055, 0.32, 6), lam(c % 2 ? '#8c5432' : '#543222'));
     log.rotation.x = Math.PI / 2;
     log.position.set(hx + w / 2 + 0.08 + c * 0.1, 0.055 + row * 0.09, zWall + 0.18);
     houseG.add(log);
   }
-  addBox(houseG, 0.44, 0.024, 0.28, '#b5966d', hx + 1.82, pY + 0.014, zWall + pD - 0.22);
-  addBox(houseG, 0.3, 0.028, 0.13, '#7d9e58', hx + 1.82, pY + 0.038, zWall + pD - 0.22);
+  addBox(houseG, 0.44, 0.024, 0.28, '#9a9690', hx + 1.82, pY + 0.014, zWall + pD - 0.22);
+  addBox(houseG, 0.3, 0.028, 0.13, '#6bb340', hx + 1.82, pY + 0.038, zWall + pD - 0.22);
 
   // Saisonale Hoshigaki (aufgehängte orange Kakis unter dem Vordach im Herbst)
   houseHoshi = new THREE.Group();
   for (let s = 0; s < 5; s++) {
     const sx = hx - 0.15 + s * 0.22;
-    addBox(houseHoshi, 0.01, 0.36, 0.01, '#cbbda3', sx, prY - 0.28, zWall + pD - 0.02);
+    addBox(houseHoshi, 0.01, 0.36, 0.01, '#d9ccb0', sx, prY - 0.28, zWall + pD - 0.02);
     for (let k = 0; k < 3; k++) {
       const fruit = new THREE.Mesh(new THREE.IcosahedronGeometry(0.038, 0), lam(col.kaki));
       fruit.position.set(sx, prY - 0.21 - k * 0.09, zWall + pD - 0.02);
@@ -8614,39 +9034,10 @@ const buildHouse = () => {
 
   // Schneehauben auf Haupt- und Vordach bei Schneedecke
   houseSnow = new THREE.Group();
-  addBox(houseSnow, rW + 0.03, 0.05, slLen + 0.05, '#eef2f0', hx + 0.04, rY + rPeak / 2 + 0.038, zBody - 0.06 + rHalfD / 2, slAng, 0, 0);
-  addBox(houseSnow, w + 0.44, 0.045, prD, '#edf1ef', hx, prY + 0.042, zWall + prD / 2 - 0.12, 0.15, 0, 0);
+  addBox(houseSnow, rW + 0.03, 0.05, slLen + 0.05, '#e8ecee', hx + 0.04, rY + rPeak / 2 + 0.038, zBody - 0.06 + rHalfD / 2, slAng, 0, 0);
+  addBox(houseSnow, w + 0.44, 0.045, prD, '#e8ecee', hx, prY + 0.042, zWall + prD / 2 - 0.12, 0.15, 0, 0);
   houseSnow.visible = false;
   houseG.add(houseSnow);
-
-  // Waldrand direkt hinter dem Haus (leichter & niedriger, damit die grünen Hügel sichtbar bleiben)
-  let q = 733; const rr = () => { q = (q * 16807) % 2147483647; return q / 2147483647; };
-  const addCedar = (cx, cz, scale) => {
-    const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.06 * scale, 0.09 * scale, 1.1 * scale, 6), lam('#46382c'));
-    tr.position.set(cx, 0.55 * scale, cz); houseG.add(tr);
-    for (let t = 0; t < 3; t++) {
-      const cone = new THREE.Mesh(new THREE.ConeGeometry((0.82 - t * 0.19) * scale, (1.35 - t * 0.14) * scale, 7), lam(t % 2 ? col.cedarDark : col.cedar));
-      cone.position.set(cx, (1.25 + t * 0.78) * scale, cz);
-      cone.rotation.y = rr() * 3;
-      houseG.add(cone);
-    }
-  };
-  const addBush = (bx, bz, rad, light) => {
-    const bm = new THREE.Mesh(new THREE.IcosahedronGeometry(rad, 0), lam(light ? col.bushLight : col.bush));
-    bm.scale.set(1.25, 0.78, 1.0);
-    bm.position.set(bx, rad * 0.52, bz);
-    bm.rotation.set(rr(), rr(), rr());
-    houseG.add(bm);
-  };
-  [-4.3, -3.2, -1.9, -0.4, 1.3, 2.7, 4.0].forEach((tx, i) => {
-    addCedar(hx + tx + (rr() - 0.5) * 0.3, zBody - 1.35 - (i % 2) * 0.55, 0.72 + rr() * 0.35);
-  });
-  [-4.6, -3.8, -3.0, -2.55, 2.65, 3.4, 4.2, 4.8].forEach((bx, i) => {
-    addBush(hx + bx, zWall - 0.55 - (i % 2) * 0.48, 0.42 + rr() * 0.22, i % 3 === 0);
-  });
-  [-4.1, -3.3, 3.2, 3.9].forEach((bx, i) => {
-    addBush(hx + bx, zWall + 0.15 + (i % 2) * 0.18, 0.3 + rr() * 0.14, i % 2 === 0);
-  });
 
   houseSeasonTick();
 };
@@ -8662,7 +9053,7 @@ const buildLigTerrace = (h) => {
     if (rx) m.rotation.x = rx; if (rz) m.rotation.z = rz; if (ry) m.rotation.y = ry;
     parent.add(m); return m;
   };
-  const stones = (typeof REG !== 'undefined' && REG && REG.props && REG.props.wallStones) || ['#d6ccb4', '#c7bb9f', '#ddd4be', '#b8ab8e', '#cfc0a2', '#beb39b'];
+  const stones = (typeof REG !== 'undefined' && REG && REG.props && REG.props.wallStones) || ['#d9ccb0', '#d9ccb0', '#d9ccb0', '#dba074', '#d9ccb0', '#dba074'];
   let q = 421; const rr = () => { q = (q * 16807) % 2147483647; return q / 2147483647; };
   const addStoneRow = (parent, xA, xB, zFace, yBot, rowH, depth) => {
     for (let x = xA; x < xB;) {
@@ -8682,25 +9073,25 @@ const buildLigTerrace = (h) => {
   };
   const addPot = (parent, x, y, z, s) => {
     const sc = s || 1;
-    const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.18 * sc, 0.12 * sc, 0.28 * sc, 10), lam('#c26842'));
+    const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.18 * sc, 0.12 * sc, 0.28 * sc, 10), lam('#b8784e'));
     pot.position.set(x, y + 0.14 * sc, z); parent.add(pot);
-    const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.20 * sc, 0.19 * sc, 0.05 * sc, 10), lam('#a85432'));
+    const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.20 * sc, 0.19 * sc, 0.05 * sc, 10), lam('#8c5432'));
     rim.position.set(x, y + 0.27 * sc, z); parent.add(rim);
-    const leaf = new THREE.Mesh(new THREE.IcosahedronGeometry(0.21 * sc, 0), lam('#4f6d3d'));
+    const leaf = new THREE.Mesh(new THREE.IcosahedronGeometry(0.21 * sc, 0), lam('#3d862c'));
     leaf.scale.set(1, 0.92, 1); leaf.position.set(x, y + 0.44 * sc, z); parent.add(leaf);
     // Winzige Zitronen im Laub
     for (let i = 0; i < 3; i++) {
       const a = i * 2.1 + rr() * 0.5;
-      const lm = new THREE.Mesh(new THREE.IcosahedronGeometry(0.036 * sc, 0), lam('#e5c842'));
+      const lm = new THREE.Mesh(new THREE.IcosahedronGeometry(0.036 * sc, 0), lam('#f4c030'));
       lm.position.set(x + Math.cos(a) * 0.15 * sc, y + 0.42 * sc + (i % 2) * 0.06, z + Math.sin(a) * 0.15 * sc);
       parent.add(lm);
     }
   };
 
   // 1. Obere Terrasse (fascia alta) auf y = +0.34 m mit warmem Schotter/Erde-Belag & Ardesia-Randplatten
-  addBox(houseG, lw, ty, tD, '#c7b89c', 0, ty / 2, z0 + tD / 2);
+  addBox(houseG, lw, ty, tD, '#d9ccb0', 0, ty / 2, z0 + tD / 2);
   // Schiefer-/Ardesia-Bodenplatten unter der Pergola-Sitzecke im Osten
-  addBox(houseG, 3.1, 0.025, 1.48, '#5f686e', 2.55, ty + 0.012, z0 + tD / 2 + 0.05);
+  addBox(houseG, 3.1, 0.025, 1.48, '#3d6597', 2.55, ty + 0.012, z0 + tD / 2 + 0.05);
   // Niedrige Trockenmauer-Stützkante vorn an der oberen Terrasse (mit Lücke für die Steintreppe bei x = -0.35)
   const stX = -0.15, stW = 0.86;
   addStoneRow(houseG, -lw / 2, stX - stW / 2, zEdge, 0, ty * 0.54, 0.24);
@@ -8708,18 +9099,22 @@ const buildLigTerrace = (h) => {
   addStoneRow(houseG, stX + stW / 2, lw / 2, zEdge, 0, ty * 0.54, 0.24);
   addStoneRow(houseG, stX + stW / 2, lw / 2, zEdge, ty * 0.52, ty * 0.5, 0.22);
   // Flache Stein-Deckplatten (Kopfsteine)
-  addBox(houseG, (stX - stW / 2) - (-lw / 2), 0.045, 0.28, '#d4cab4', (-lw / 2 + (stX - stW / 2)) / 2, ty + 0.02, zEdge);
-  addBox(houseG, (lw / 2) - (stX + stW / 2), 0.045, 0.28, '#d4cab4', (lw / 2 + (stX + stW / 2)) / 2, ty + 0.02, zEdge);
+  addBox(houseG, (stX - stW / 2) - (-lw / 2), 0.045, 0.28, '#d9ccb0', (-lw / 2 + (stX - stW / 2)) / 2, ty + 0.02, zEdge);
+  addBox(houseG, (lw / 2) - (stX + stW / 2), 0.045, 0.28, '#d9ccb0', (lw / 2 + (stX + stW / 2)) / 2, ty + 0.02, zEdge);
 
-  // 2. Dreistufige Steintreppe (scaletta) hinunter zur unteren Arbeits-Terrasse
+  // 2. Flache, rustikale Naturstein-Trittstufen (scaletta) hinunter zur unteren Arbeits-Terrasse
   for (let s = 0; s < 3; s++) {
-    const sh = ty * ((3 - s) / 3);
-    addBox(houseG, stW, sh, 0.24, s % 2 ? '#6b7378' : '#787e82', stX, sh / 2, zEdge + 0.08 + s * 0.23);
+    const sy = ty * ((3 - s) / 3);
+    const sz = zEdge + 0.1 + s * 0.28;
+    const sc = s % 2 ? '#9a9690' : '#9a9690';
+    // Unterbau (trocken verlegte Steinkante) + flache überstehende Trittplatte
+    addBox(houseG, stW - 0.04, sy - 0.03, 0.22, '#9a9690', stX, (sy - 0.03) / 2, sz);
+    addBox(houseG, stW + 0.06, 0.045, 0.30, sc, stX, sy - 0.015, sz, 0, 0, (s - 1) * 0.012);
   }
   // Rosmarin- & Kapernbüschel an der inneren Stützmauer
   [-3.8, -2.6, -1.2, 0.9, 2.2, 3.6].forEach((tx, i) => {
-    addTuft(houseG, tx, ty - 0.04, zEdge + 0.14, i % 2 ? '#5a7852' : '#6c8759', 0.85 + rr() * 0.35);
-    if (i % 2 === 0) addTuft(houseG, tx + 0.18, ty - 0.12, zEdge + 0.15, '#e8e2d0', 0.28); // kleine weiße Kapernblüte
+    addTuft(houseG, tx, ty - 0.04, zEdge + 0.14, i % 2 ? '#3d862c' : '#3d862c', 0.85 + rr() * 0.35);
+    if (i % 2 === 0) addTuft(houseG, tx + 0.18, ty - 0.12, zEdge + 0.15, '#f5ebd2', 0.28); // kleine weiße Kapernblüte
   });
 
   // 3. Hohe nördliche Trockenmauer (muro a secco) als Rückhalt für den Berghang
@@ -8727,24 +9122,24 @@ const buildLigTerrace = (h) => {
   for (let r = 0; r < 5; r++) {
     addStoneRow(houseG, -lw / 2 - 0.25, lw / 2 + 0.25, nwZ, ty + r * (nwH / 5), nwH / 5, 0.42 - r * 0.025);
   }
-  addBox(houseG, lw + 0.6, 0.07, 0.38, '#d4cab4', 0, ty + nwH + 0.03, nwZ);
+  addBox(houseG, lw + 0.6, 0.07, 0.38, '#d9ccb0', 0, ty + nwH + 0.03, nwZ);
   // Überhängender Rosmarin & Kapern oben auf der Nordmauer
   [-4.4, -3.5, -2.4, 1.8, 3.2, 4.3].forEach((tx, i) => {
-    addTuft(houseG, tx, ty + nwH + 0.06, nwZ + 0.15, i % 2 ? '#58754e' : '#6e8c58', 1.1 + rr() * 0.35);
+    addTuft(houseG, tx, ty + nwH + 0.06, nwZ + 0.15, i % 2 ? '#3d862c' : '#3d862c', 1.1 + rr() * 0.35);
   });
 
   // 4. Offen gehaltene obere Terrasse außerhalb des Dorfs (kein Wohnhaus/Rustico — nur Pergola, Vasca & Schuppen):
   // Zusätzliche überhängende Rosmarin- & Kapernpolster in der Mitte der Trockenmauer
   [-1.25, -0.35, 0.55].forEach((tx, i) => {
-    addTuft(houseG, tx, ty + nwH + 0.06, nwZ + 0.16, i % 2 ? '#58754e' : '#6e8c58', 1.05 + rr() * 0.3);
-    if (i === 1) addTuft(houseG, tx + 0.12, ty + nwH * 0.58, nwZ + 0.22, '#e8e2d0', 0.3);
+    addTuft(houseG, tx, ty + nwH + 0.06, nwZ + 0.16, i % 2 ? '#3d862c' : '#3d862c', 1.05 + rr() * 0.3);
+    if (i === 1) addTuft(houseG, tx + 0.12, ty + nwH * 0.58, nwZ + 0.22, '#f5ebd2', 0.3);
   });
 
   // 5. Eingebaute steinerne Vasca (Wasserbecken an der Nordmauer westlich der Treppe)
   const vx = -2.95, vz = nwZ + 0.55, vw = 1.48, vd = 0.78, vh = 0.52;
-  addBox(houseG, vw, vh, vd, '#c8bea7', vx, ty + vh / 2, vz);
-  addBox(houseG, vw + 0.06, 0.06, vd + 0.06, '#d9d0ba', vx, ty + vh + 0.02, vz);
-  const vascaW = addBox(houseG, vw - 0.18, 0.04, vd - 0.18, '#538a99', vx, ty + vh + 0.032, vz);
+  addBox(houseG, vw, vh, vd, '#d9ccb0', vx, ty + vh / 2, vz);
+  addBox(houseG, vw + 0.06, 0.06, vd + 0.06, '#d9ccb0', vx, ty + vh + 0.02, vz);
+  const vascaW = addBox(houseG, vw - 0.18, 0.04, vd - 0.18, '#3d6597', vx, ty + vh + 0.032, vz);
   vascaW.material.roughness = 0.25;
 
   // 6. Terrakotta-Zitronentöpfe (conche) an Vasca, Treppe & Pergola
@@ -8759,50 +9154,13 @@ const buildLigTerrace = (h) => {
     addStoneRow(houseG, -lw / 2, lw / 2, z1 + 0.04, -skH + r * (skH / 4), skH / 4, 0.28);
   }
   // Niedrige südliche Steinbrüstung (lässt freien Blick auf das Meer!)
-  addBox(houseG, lw + 0.06, 0.12, 0.26, '#d4cab4', 0, 0.06, z1 + 0.04);
+  addBox(houseG, lw + 0.06, 0.12, 0.26, '#d9ccb0', 0, 0.06, z1 + 0.04);
   [-4.2, -2.5, -0.6, 1.4, 3.3, 4.4].forEach((tx, i) => {
-    addTuft(houseG, tx, 0.02, z1 + 0.16, i % 2 ? '#607d52' : '#738e5f', 0.8 + rr() * 0.35);
+    addTuft(houseG, tx, 0.02, z1 + 0.16, i % 2 ? '#3d862c' : '#9a9690', 0.8 + rr() * 0.35);
   });
 
-  // 8. Zypressen & Olivenbaum-Silhouetten oben hinter der Nordmauer (mediterraner Horizont)
-  const addCypress = (cx, cz, hScale) => {
-    addBox(houseG, 0.14 * hScale, 0.7 * hScale, 0.14 * hScale, '#4a3a2d', cx, ty + nwH + 0.3 * hScale, cz);
-    const body = new THREE.Mesh(new THREE.ConeGeometry(0.42 * hScale, 3.2 * hScale, 7), lam('#2f4a32'));
-    body.position.set(cx, ty + nwH + 2.0 * hScale, cz);
-    houseG.add(body);
-  };
-  [-4.35, -3.55, 2.55, 3.45, 4.35].forEach((cx, i) => {
-    addCypress(cx + (rr() - 0.5) * 0.2, nwZ - 0.85 - (i % 2) * 0.55, 0.85 + rr() * 0.35);
-  });
-  [-2.5, 1.5, 3.9].forEach((ox, i) => {
-    const cr = new THREE.Mesh(new THREE.IcosahedronGeometry(0.85 + rr() * 0.25, 0), lam(i % 2 ? '#7d9269' : '#6c8258'));
-    cr.scale.set(1.25, 0.72, 0.95);
-    cr.position.set(ox, ty + nwH + 0.95, nwZ - 0.95);
-    houseG.add(cr);
-  });
 };
-const buildSuedBackdrop = () => {
-  const z0 = -0.2 - GARD.lawn.d / 2;
-  let q = 907; const rr = () => { q = (q * 16807) % 2147483647; return q / 2147483647; };
-  // Lockere Streuobstwiese hinter dem Jägerzaun im Norden
-  [-4.4, -2.5, -0.4, 2.2, 4.1].forEach((tx, i) => {
-    const tz = z0 - 1.55 - (i % 2) * 0.65, sc = 0.8 + rr() * 0.32;
-    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.065 * sc, 0.095 * sc, 0.95 * sc, 6), lam('#5c4636'));
-    trunk.position.set(tx, 0.48 * sc, tz); houseG.add(trunk);
-    const crown = new THREE.Mesh(new THREE.IcosahedronGeometry(0.72 * sc, 0), lam(i % 2 ? '#6f9458' : '#7ea163'));
-    crown.scale.set(1.18, 0.88, 1.0);
-    crown.position.set(tx, 1.28 * sc, tz);
-    crown.rotation.set(rr(), rr(), rr());
-    houseG.add(crown);
-  });
-  // Niedrige Wildstauden-Tupfen entlang der äußeren Nordseite
-  [-3.5, -1.5, 0.9, 3.2].forEach((bx, i) => {
-    const bush = new THREE.Mesh(new THREE.IcosahedronGeometry(0.32 + rr() * 0.14, 0), lam(i % 2 ? '#628550' : '#789c5f'));
-    bush.scale.set(1.3, 0.72, 0.9);
-    bush.position.set(bx, 0.2, z0 - 0.85);
-    houseG.add(bush);
-  });
-};
+const buildSuedBackdrop = () => {};
 buildHouse();
 
 // ---------- Tiere: Bienen an Blüten, Igel im Laubhaufen (weitere Tiere in 66-getier.js) ----------
@@ -8943,7 +9301,7 @@ const shade = (hex, k) => { const n = parseInt(hex.slice(1), 16), f = (v) => Mat
 // Farben der Wetterkleidung
 const COATC = FIGC.mantel, GLOVEC = FIGC.handschuh, SCARFC = FIGC.schal;
 // wie stark das Haar den Hut weitet
-const HATFIT = { kurz: 1, bob: 1.04, lang: 1.03, zopf: 1, locken: 1.12, dutt: 1, glatze: 0.96 };
+const HATFIT = { kurz: 1, bob: 1.04, lang: 1.03, zopf: 1, locken: 1.12, dutt: 1, glatze: 0.96, scheitel: 1.01, pony: 1.03, pferdeschwanz: 1.02 };
 
 // Ebenen: Haar hinten → Körper → Kopf → Pony → Hut. Jeder Hut schneidet das Haar oberhalb seiner Kante ab,
 // damit nichts durch ihn hindurchragt; die Hutgröße folgt dem Haarvolumen.
@@ -9382,11 +9740,33 @@ const camFollow = () => {
 };
 // ---------- Laufraster und Wegsuche (A*) ----------
 const GRID = { s: 0.1, nx: 0, nz: 0, x0: 0, z0: 0, free: null, key: '' };
+const ligTerrace = () => {
+  const h = typeof REG !== 'undefined' && REG && REG.house;
+  if (!h || h.kind !== 'lig') return null;
+  const z0 = -0.2 - GARD.lawn.d / 2, tD = h.terraceD || 1.70;
+  return { ty: h.terraceY || 0.34, zEdge: z0 + tD, stX: -0.15, stW: 0.86 };
+};
+const terraceY = (x, z) => {
+  const tr = ligTerrace(); if (!tr) return 0;
+  if (z <= tr.zEdge) return tr.ty;
+  if (Math.abs(x - tr.stX) <= tr.stW / 2 + 0.06 && z <= tr.zEdge + 0.72) {
+    return tr.ty * (1 - Math.max(0, Math.min(1, (z - tr.zEdge) / 0.72)));
+  }
+  return 0;
+};
 const blockers = () => {
   const out = [];
+  const cis = typeof REG !== 'undefined' && REG && REG.waterVessel === 'cistern';
+  const big = GARD.ups && GARD.ups.tank500;
   BEDS.forEach((b) => out.push(['r', b.x, b.z, b.w / 2 + 0.12, b.d / 2 + 0.12]));
   GARD.trees.forEach((t) => out.push(['c', t.x, t.z, 0.24])); // Stämme
-  out.push(['r', SHED.x, SHED.z, SHED.w / 2 + 0.1, SHED.d / 2 + 0.1], ...(GARD.ups && GARD.ups.bench ? [['r', SHED.x - SHED.w / 2 - 0.17, SHED.z - 0.02, 0.16, 0.3]] : []), ['c', BARREL.x, BARREL.z, GARD.ups && GARD.ups.tank500 ? 0.42 : 0.36], ...(GARD.tank2 ? [['c', BARREL2.x, BARREL2.z, 0.36]] : []), ['r', GARD.heap.x, GARD.heap.z, 0.52, 0.52]);
+  out.push(
+    ['r', SHED.x, SHED.z, SHED.w / 2 + 0.1, SHED.d / 2 + 0.1],
+    ...(GARD.ups && GARD.ups.bench ? [['r', SHED.x - SHED.w / 2 - 0.17, SHED.z - 0.02, 0.16, 0.3]] : []),
+    cis ? ['r', BARREL.x, BARREL.z, big ? 0.56 : 0.48, big ? 0.48 : 0.42] : ['c', BARREL.x, BARREL.z, big ? 0.42 : 0.36],
+    ...(GARD.tank2 ? [cis ? ['r', BARREL2.x, BARREL2.z, 0.48, 0.42] : ['c', BARREL2.x, BARREL2.z, 0.36]] : []),
+    ['r', GARD.heap.x, GARD.heap.z, 0.52, 0.52]
+  );
   if (GARD.heap2) out.push(['r', GARD.heap2.x, GARD.heap2.z, 0.52, 0.52]);
   if (GARD.pile) out.push(['c', GARD.heap.x + 0.75, GARD.heap.z + 0.05, 0.34]);
   if (GARD.pond) { const [w, d] = pondWD(); out.push(['r', GARD.pond.x, GARD.pond.z, w / 2 + 0.08, d / 2 + 0.08]); }
@@ -9400,13 +9780,14 @@ const blockers = () => {
   return out;
 };
 const buildGrid = () => {
-  const bl = blockers(), key = JSON.stringify([LAWN.w, LAWN.d, bl]); if (key === GRID.key) return; GRID.key = key;
+  const bl = blockers(), tr = ligTerrace(), key = JSON.stringify([LAWN.w, LAWN.d, bl, tr]); if (key === GRID.key) return; GRID.key = key;
   const s = GRID.s, m = 0.22; GRID.x0 = LAWN.x - LAWN.w / 2 + m; GRID.z0 = LAWN.z - LAWN.d / 2 + m;
   GRID.nx = Math.max(2, Math.floor((LAWN.w - 2 * m) / s) + 1); GRID.nz = Math.max(2, Math.floor((LAWN.d - 2 * m) / s) + 1);
   GRID.free = new Uint8Array(GRID.nx * GRID.nz);
   for (let j = 0; j < GRID.nz; j++) for (let i = 0; i < GRID.nx; i++) {
     const x = GRID.x0 + i * s, z = GRID.z0 + j * s;
-    GRID.free[j * GRID.nx + i] = bl.some(([t, bx, bz, a, b]) => (t === 'r' ? Math.abs(x - bx) < a && Math.abs(z - bz) < b : Math.hypot(x - bx, z - bz) < a)) ? 0 : 1;
+    const wallHit = tr && Math.abs(z - tr.zEdge) < 0.2 && Math.abs(x - tr.stX) > tr.stW / 2 - 0.04;
+    GRID.free[j * GRID.nx + i] = wallHit || bl.some(([t, bx, bz, a, b]) => (t === 'r' ? Math.abs(x - bx) < a && Math.abs(z - bz) < b : Math.hypot(x - bx, z - bz) < a)) ? 0 : 1;
   }
 };
 const gIdx = (x, z) => { const i = Math.round((x - GRID.x0) / GRID.s), j = Math.round((z - GRID.z0) / GRID.s); return i < 0 || j < 0 || i >= GRID.nx || j >= GRID.nz ? -1 : j * GRID.nx + i; };
@@ -9542,12 +9923,13 @@ const figTick = (t, dt) => {
   const breathe = pose === 'idle' && !REDUCE ? 1 + 0.012 * Math.sin(t / 650) : 1;
   chr.scale.set(FIG.face * sc * CW / CH, breathe * sc / Math.max(0.5, Math.cos(st.el * Math.PI / 180)), 1);
   const cd = camDir(st.az, st.el); chr.rotation.set(0, Math.atan2(cd.x, cd.z), 0);
-  if (lift && FIG.climb) { const [lx, lz] = onLadder(FIG.climb, lift); chr.position.set(lx + cd.x * 0.08, 0.004 + lift, lz + cd.z * 0.08); } else chr.position.set(FIG.x, 0.004, FIG.z);
+  const gy = terraceY(FIG.x, FIG.z);
+  if (lift && FIG.climb) { const [lx, lz] = onLadder(FIG.climb, lift); chr.position.set(lx + cd.x * 0.08, terraceY(lx, lz) + 0.004 + lift, lz + cd.z * 0.08); } else chr.position.set(FIG.x, gy + 0.004, FIG.z);
   if (puppe) { try { puppeStep(t, dt, { pose, moving, blink }); } catch (e) { PUPPE.fehler = true; PUPPE.aus(); chrM.visible = true; console.error(e); } }
   // getragenes oder abgestelltes Werkzeug: dieselbe Fläche wie die Figur, ein Hauch näher zur Kamera
   const tk = FIG.carry && !(act === 'water' && (FIG.carry === 'kanne' || FIG.carry === 'schlauch')) && act !== 'dig' && act !== 'rake' && !(act === 'climb' && FIG.climb) && !(puppe && !PUPPE.fehler && PUPPE.hand[FIG.carry]) ? FIG.carry : null; chrTool.visible = !!tk;
   ladderAt(act === 'climb' && FIG.climb ? FIG.climb : null);
-  if (tk) { const tt = texTool(tk, moving || !act && (tk !== 'maeher' || FIG.mow) ? 'carry' : 'lean'); if (toolM.map !== tt) { toolM.map = tt; toolM.needsUpdate = true; } chrTool.scale.copy(chr.scale); chrTool.position.set(FIG.x + cd.x * 0.03, 0.004, FIG.z + cd.z * 0.03); chrTool.rotation.copy(chr.rotation); }
+  if (tk) { const tt = texTool(tk, moving || !act && (tk !== 'maeher' || FIG.mow) ? 'carry' : 'lean'); if (toolM.map !== tt) { toolM.map = tt; toolM.needsUpdate = true; } chrTool.scale.copy(chr.scale); chrTool.position.set(FIG.x + cd.x * 0.03, gy + 0.004, FIG.z + cd.z * 0.03); chrTool.rotation.copy(chr.rotation); }
   // nach der gezeigten Arbeit zurück zur vorigen Ansicht
   if (camBack) { if (st.lvl !== 'garden') camBack = null; else if (!moving && !FIG.queue && !FIG.act && !anim) { if (!camBackT) camBackT = t + 900; else if (t > camBackT) { animTo(camBack, 700); camBack = null; camBackT = 0; } } else camBackT = 0; }
   // Kamera folgt sanft nur bei aktivem Folgen-Knopf (F1)
@@ -10175,7 +10557,7 @@ const poopM = []; for (let q = 0; q < 6; q++) { const m = mkFlat(0.1, 0.083); m.
 
 // ---------- Hilfen: Boden, freie Plätze, Blickrichtung ----------
 const bedAt = (x, z) => BEDS.find((b) => Math.abs(x - b.x) < b.w / 2 && Math.abs(z - b.z) < b.d / 2);
-const groundY = (x, z) => { const b = bedAt(x, z); return b ? b.h : 0; };
+const groundY = (x, z) => { const b = bedAt(x, z); return b ? b.h : (typeof terraceY === 'function' ? terraceY(x, z) : 0); };
 const camRight = new THREE.Vector3();
 const faceTo = (m, dx, dz) => { const s = dx * camRight.x + dz * camRight.z; if (Math.abs(s) > 0.002) m.userData.face = s > 0 ? 1 : -1; };
 const showFlat = (m, x, y, z, tex) => {
@@ -10930,7 +11312,7 @@ const animDog = (t, dt) => {
   if (!DOG.m.visible || DOG.day < 0) { const q = nearestFree(LAWN.x + 0.6, LAWN.z + LAWN.d * 0.3); [DOG.x, DOG.z] = q >= 0 ? gPos(q) : [LAWN.x, LAWN.z]; DOG.st = 'idle'; }
   if (DOG.day !== d) dogPlanDay(d);
   let pose = 'sit0';
-  if (fast) { DOG.path = []; DOG.st = 'idle'; pose = 'lie' + (REDUCE ? 0 : Math.floor(t / 1600) % 2); showFlat(DOG.m, DOG.x, 0.004, DOG.z, dogTexFor(pose)); return; }
+  if (fast) { DOG.path = []; DOG.st = 'idle'; pose = 'lie' + (REDUCE ? 0 : Math.floor(t / 1600) % 2); showFlat(DOG.m, DOG.x, (typeof terraceY === 'function' ? terraceY(DOG.x, DOG.z) : 0) + 0.004, DOG.z, dogTexFor(pose)); return; }
   // eine Katze im Garten: hinterher, bellen, sie läuft weg
   if (CAT.m.visible && !['out', 'gone', 'off', 'pet', 'wait'].includes(CAT.st) && DOG.st !== 'pet' && t > DOG.chaseT) {
     if (DOG.st !== 'chase') { DOG.st = 'chase'; dogGo(CAT.x, CAT.z); DOG.t0 = t; }
@@ -10956,7 +11338,7 @@ const animDog = (t, dt) => {
       else if (Math.hypot(FIG.x - DOG.x, FIG.z - DOG.z) > 1.6 || Math.random() < 0.4) { dogGo(FIG.x + (Math.random() - 0.5) * 1.6, FIG.z + 0.4 + Math.random() * 0.8); DOG.st = 'go'; DOG.act = Math.random() < 0.4 ? 'lie' : 'sit'; }
     }
   }
-  showFlat(DOG.m, DOG.x, 0.004, DOG.z, dogTexFor(pose));
+  showFlat(DOG.m, DOG.x, (typeof terraceY === 'function' ? terraceY(DOG.x, DOG.z) : 0) + 0.004, DOG.z, dogTexFor(pose));
 };
 const petDog = () => {
   if (isCozy() && chr.visible) { const dx = FIG.x - DOG.x, dz = FIG.z - DOG.z, L = Math.hypot(dx, dz) || 1; walkTo(DOG.x + dx / L * 0.4, DOG.z + dz / L * 0.4); FIG.look = { x: DOG.x, z: DOG.z }; FIG.queue = { pose: 'kneel', line: GARD.dog.n + ', guter Hund!', fx: heartSm }; }
@@ -12650,15 +13032,14 @@ document.querySelectorAll('#modeSeg button').forEach((b) => { b.onclick = () => 
 const updModeSeg = () => { const sf = stufeOf(); document.body.classList.toggle('watch', sf === 'watch'); document.querySelectorAll('#modeSeg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === sf)); };
 // ---------- Charakter-Editor ----------
 // Aussehen und Name: gespeichert, ohne jede Wirkung auf die Simulation; Kategorien & Stücke offen aus PUP_KAT / REG.chr (E18)
-const CHRL = { skin: 'Haut', hair: 'Frisur', hairC: 'Haarfarbe', beard: 'Bart', glasses: 'Brille', top: 'Farbe', topArt: 'Oberteil', pattern: 'Muster', pants: 'Beinkleid', pantsC: 'Farbe', boots: 'Schuhfarbe', bootArt: 'Schuhe', hat: 'Hut', extra: 'Extra' };
-const CHRN = Object.assign({ kurz: 'kurz', zopf: 'Zopf', locken: 'Locken', glatze: 'ohne', dutt: 'Dutt', bob: 'Bob', lang: 'lang', sonne: 'Sonnenhut', kranz: 'Kranz', kappe: 'Kappe', hose: 'Hose', latz: 'Latzhose', stroh: 'Strohhut', muetze: 'Mütze', keiner: 'keiner', uni: 'uni', streifen: 'Streifen', karo: 'Karo', keins: 'keins', sommersprossen: 'Sprossen', brille: 'Brille', halstuch: 'Halstuch' }, typeof PUP_KAT !== 'undefined' ? PUP_KAT.labels : {});
-// Ausschnitte für die kleinen Bilder: Kopf oder Körper
-const CHR_HEAD = [26, 4, 148, 118], CHR_BODY = [36, 112, 128, 122];
+const CHRL = { skin: 'Haut', hair: 'Frisur', hairC: 'Haarfarbe', beard: 'Bart', glasses: 'Brille', top: 'Farbe', topArt: 'Oberteil', pattern: 'Muster', pants: 'Beinkleid', pantsC: 'Farbe', boots: 'Schuhfarbe', bootArt: 'Schuhe', hat: 'Hut', extra: 'Accessoire' };
+const CHRN = Object.assign({ kurz: 'kurz', zopf: 'Zopf', locken: 'Locken', glatze: 'ohne', dutt: 'Dutt', bob: 'Bob', lang: 'lang', scheitel: 'Scheitel', pony: 'Pony', pferdeschwanz: 'Zopf hoch', sonne: 'Sonnenhut', sonnenbrille: 'Sonne', kranz: 'Kranz', kappe: 'Kappe', basecap: 'Basecap', basken: 'Baskenmütze', fischer: 'Fischerhut', hose: 'Hose', latz: 'Latzhose', stroh: 'Strohhut', muetze: 'Mütze', keiner: 'keiner', uni: 'uni', streifen: 'Streifen', karo: 'Karo', jacke: 'Hemdjacke', keins: 'keins', sommersprossen: 'Sprossen', brille: 'Brille', halstuch: 'Halstuch' }, typeof PUP_KAT !== 'undefined' ? PUP_KAT.labels : {});
+// Ausschnitte für die kleinen Bilder: Kopf, Körper oder Accessoire (Kopf bis Gürtel)
+const CHR_HEAD = [26, 4, 148, 118], CHR_BODY = [36, 112, 128, 122], CHR_ACC = [26, 56, 148, 126];
 // Reiter: [Eigenschaft, Farbfelder oder Bilder, Ausschnitt, Reihenfolge]
 const CHRTAB = [
-  ['kopf', 'Kopf', [['skin', 'sw'], ['hair', 'th', CHR_HEAD, [0, 5, 6, 1, 2, 4, 3]], ['hairC', 'sw'], ['beard', 'th', CHR_HEAD], ['glasses', 'th', CHR_HEAD], ['hat', 'th', CHR_HEAD]]],
-  ['kleid', 'Kleidung', [['topArt', 'th', CHR_BODY], ['top', 'sw'], ['pattern', 'th', CHR_BODY], ['pants', 'th', CHR_BODY], ['pantsC', 'sw'], ['bootArt', 'th', CHR_BODY], ['boots', 'sw']]],
-  ['extra', 'Extras', [['extra', 'th', CHR_HEAD]]],
+  ['kopf', 'Kopf', [['skin', 'sw'], ['hair', 'th', CHR_HEAD, [3, 0, 7, 8, 9, 4, 5, 6, 1, 2]], ['hairC', 'sw'], ['beard', 'th', CHR_HEAD], ['glasses', 'th', CHR_HEAD], ['hat', 'th', CHR_HEAD]]],
+  ['kleid', 'Kleidung', [['topArt', 'th', CHR_BODY], ['top', 'sw'], ['pattern', 'th', CHR_BODY], ['pants', 'th', CHR_BODY], ['pantsC', 'sw'], ['bootArt', 'th', CHR_BODY], ['boots', 'sw'], ['extra', 'th', CHR_ACC, [0, 1, 3, 4]]]],
   ['hund', 'Haustiere', []] // Schlüssel bleibt hund; Inhalt aus 67-haustiere.js
 ];
 const chrIdx = (k) => ['skin', 'hair', 'hairC', 'top', 'pantsC', 'boots'].includes(k);
@@ -12783,7 +13164,7 @@ const gardenEditor = () => {
   const L = GARD.lawn, gs = st.gsel;
   let h = '<div class="note">Beete, Baum, Schuppen und Kompost lassen sich im Bild mit dem Finger oder der Maus verschieben.</div>';
   h += '<label class="fld"><span>Name des Gartens</span><input id="gName" maxlength="40" value="' + esc(GARD.name || 'Unser Garten') + '"></label>';
-  if (!isCozy()) {h += '<label class="fld"><span>Standort (Sonnenbahn und Klima)</span><select id="gLoc">' + regLocs().map((k) => [k, LOCS[k]]).map(([k, l]) => '<option value="' + k + '"' + (k === GARD.loc ? ' selected' : '') + '>' + l.n + ' · ' + m1(l.lat) + '° N</option>').join('') + '</select></label>'; } // Region wechseln kommt mit der Weltkarte, nicht in Gärtnern
+  if (!isCozy()) { const L0 = locNow(); h += '<div class="fld"><span>Standort</span><div class="ro">' + esc(L0.n) + ' · ' + m1(L0.lat) + '° N</div></div>'; }
   h += '<div class="act" style="background:var(--soft)"><p><strong>Echtes Wetter</strong> · ' + (WX.real ? 'Messwerte für ' + locNow().n + ' ' + st.year + ' bis ' + fmt(WX.realTo) + (WX.fcTo > WX.realTo ? ', Wetterbericht bis ' + fmt(WX.fcTo) : '') + ' geladen, danach Klimamittel.' : 'lädt gemessene Tageswerte (Regen, Temperatur, Luftfeuchte, Verdunstung) und im laufenden Jahr den 7-Tage-Wetterbericht von Open-Meteo. Gesendet wird nur die Lage des Standorts.') + '<br><span id="wxMsg" class="jl"></span></p><button class="btn ghost" data-act="realwx">' + (WX.real ? 'Neu laden' : 'Laden') + '</button></div>';
   { const [ry, rd] = realNow(); h += '<button class="switch" data-act="realCal" aria-pressed="' + st.realCal + '"><span>Echter Kalender<br><span class="note">' + (st.realCal ? 'Heute ist der ' + fmt(rd) + ' ' + ry + '. Die Zeit läuft wie in echt, beim Wiederkommen zeigt der Rückblick, was passiert ist.' : 'Aus: Beispieljahr ab 21. Mai 2026. An: Heute ist der ' + fmt(rd) + ' ' + ry + '.') + '</span></span><i></i></button>'; }
   h += '<h3>Grundstück</h3>' + stepper('Breite', 'lawn', m1(L.w), 'm', 'w') + stepper('Länge', 'lawn', m1(L.d), 'm', 'd');
@@ -13026,7 +13407,7 @@ const MOEBS = STYLE.g('moebel'); // Farben im Stil-Paket (00e-stil-moebel.js)
 // ---------- Figur: zufällig zum Start, anpassen später ----------
 const chrRandom = (name, keepDef) => {
   const pick = (a) => a[Math.floor(Math.random() * a.length)], rnd = (k) => Math.floor(Math.random() * CHR[k].length);
-  const o = { name: name || CHR0.name, skin: rnd('skin'), hair: rnd('hair'), hairC: rnd('hairC'), top: rnd('top'), pattern: pick(['uni', 'uni', 'streifen', 'karo']), pants: pick(CHR.pants), pantsC: rnd('pantsC'), boots: rnd('boots'), hat: pick(CHR.hat.filter((x) => !hatLocked(x))), extra: pick(['keins', 'keins', 'sommersprossen', 'brille', 'halstuch']) };
+  const o = { name: name || CHR0.name, skin: rnd('skin'), hair: rnd('hair'), hairC: rnd('hairC'), beard: pick(['keiner', 'keiner', 'keiner', ...CHR.beard]), glasses: pick(['keine', 'keine', 'keine', ...CHR.glasses]), top: rnd('top'), topArt: pick(CHR.topArt), pattern: pick(['uni', 'uni', 'streifen', 'karo']), pants: pick(CHR.pants), pantsC: rnd('pantsC'), boots: rnd('boots'), hat: pick(CHR.hat.filter((x) => !hatLocked(x))), extra: pick(['keins', 'keins', 'sommersprossen', 'halstuch', 'guertel']) };
   if (keepDef && typeof REG !== 'undefined' && REG && REG.chr && REG.chr.def) Object.assign(o, REG.chr.def);
   return o;
 };
@@ -14487,7 +14868,7 @@ const bauenItems = () => {
       solarN() ? ['Abend ansehen', 'Licht am Schuppen bei Dämmerung zeigen', run(() => eveSet(true))] : null
     ].filter(Boolean)],
     ['Möbel & Deko', [
-      ['Deko-Katalog öffnen', 'Stuhl, Bank, Tisch und Außendusche aufstellen', run(() => dekoDialog())],
+      ['Gartenausstattung öffnen', 'Pflanzkübel, Brunnen, Sitzplätze & Tische aufstellen', run(() => dekoDialog())],
       cz && MEAD.mesh && !FIG.mow ? ['Rasen mähen', 'Frischer Schnitt für Wiese und Kompost', run(() => { startMow(); })] : null
     ].filter(Boolean)]
   ];
@@ -14562,17 +14943,64 @@ const darstTechnik = () => {
 };
 const darstHtml = () => {
   const pal = STYLE.paletteName || 'standard';
+  const maxN = STYLE.paletteMaxN || 0;
+  const custom = STYLE.paletteCustom || {};
+  const baseCols = STYLE.paletteBaseColors || [];
+  const lab = STYLE.labor && STYLE.labor[pal];
+  const baseLab = lab ? (lab.wie ? STYLE.labor[lab.wie] : lab) : null;
   const cards = darstPaletten().map((n) => {
     const sw = darstSwatches(n).map((c) => '<i style="background:' + esc(c) + '"></i>').join('');
     return '<button type="button" class="dsPalBtn" data-v="' + esc(n) + '" aria-pressed="' + (n === pal) + '"><span class="dsSw">' + sw + '</span><b>' + esc(darstLabel(n)) + '</b></button>';
   }).join('');
+  const countOpts = [[0, 'Alle'], [4, '4'], [8, '8'], [12, '12'], [16, '16'], [20, '20']];
+  const countBtns = countOpts.map(([n, t]) => '<button type="button" data-n="' + n + '" aria-pressed="' + (maxN === n) + '">' + t + '</button>').join('');
+  const swEdit = baseCols.map((c, i) => {
+    const cur = (custom[i] && /^#[0-9a-f]{6}$/i.test(custom[i])) ? custom[i] : c;
+    const tip = baseLab && baseLab.farben[i] ? baseLab.farben[i].info : 'Farbe ' + (i + 1);
+    return '<label class="dsEditSw" title="' + esc(tip) + '"><input type="color" data-i="' + i + '" value="' + esc(cur) + '"><span>' + esc(cur.toUpperCase()) + '</span></label>';
+  }).join('');
   return '<h2 id="dlgT">Darstellung</h2><div class="dsMenu">'
     + '<h3>Farbpalette</h3><div class="dsPalGrid" id="dsPal" role="group" aria-label="Farbpalette wählen">' + cards + '</div>'
-    + '<p class="dsHint">Die Gartenwelt läuft im Siebdruck-Stil ohne weiße Schnittkanten. Ein Palettenwechsel speichert den Garten und lädt die Seite neu.</p>'
+    + (baseCols.length ? '<h3>Farbanzahl (Reduktion)</h3><div class="cseg" id="dsCount" role="group" aria-label="Anzahl Farben">' + countBtns + '</div>'
+      + '<h3>Farbwerte bearbeiten (' + baseCols.length + ')</h3><div class="dsEditGrid" id="dsEdit">' + swEdit + '</div>'
+      + '<div class="dsActions"><button type="button" class="btn" id="dsApply">Übernehmen &amp; neu laden</button><button type="button" class="btn ghost" id="dsReset">Zurücksetzen</button><button type="button" class="btn ghost" id="dsCopy">JSON kopieren</button></div>' : '')
+    + '<p class="dsHint">Alle Regionen und 3D-Bauten nutzen die aktive Palette. Änderungen speichern den Garten und laden die Seite neu.</p>'
     + '<h3>Technik</h3><p class="dsHint" id="dsTechnik">' + esc(darstTechnik()) + '</p></div>';
 };
 ACT.darst = () => modal(darstHtml(), (el) => {
-  el.querySelectorAll('#dsPal button').forEach((b) => { b.onclick = () => { if (b.getAttribute('aria-pressed') === 'true') return; darstNeu(() => { localStorage.setItem('wachstum-palette', b.dataset.v); }); }; });
+  const draftCustom = Object.assign({}, STYLE.paletteCustom || {});
+  let draftN = STYLE.paletteMaxN || 0;
+  el.querySelectorAll('#dsPal button').forEach((b) => {
+    b.onclick = () => {
+      if (b.getAttribute('aria-pressed') === 'true') return;
+      darstNeu(() => { localStorage.setItem('wachstum-palette', b.dataset.v); localStorage.removeItem('wachstum-palette-custom'); localStorage.removeItem('wachstum-palette-n'); });
+    };
+  });
+  el.querySelectorAll('#dsCount button').forEach((b) => {
+    b.onclick = () => {
+      draftN = parseInt(b.dataset.n, 10) || 0;
+      el.querySelectorAll('#dsCount button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    };
+  });
+  el.querySelectorAll('#dsEdit input[type=color]').forEach((inp) => {
+    inp.oninput = () => {
+      draftCustom[inp.dataset.i] = inp.value;
+      const sp = inp.parentNode.querySelector('span'); if (sp) sp.textContent = inp.value.toUpperCase();
+    };
+  });
+  const ap = el.querySelector('#dsApply');
+  if (ap) ap.onclick = () => darstNeu(() => {
+    if (draftN > 0) localStorage.setItem('wachstum-palette-n', String(draftN)); else localStorage.removeItem('wachstum-palette-n');
+    if (Object.keys(draftCustom).length) localStorage.setItem('wachstum-palette-custom', JSON.stringify(draftCustom)); else localStorage.removeItem('wachstum-palette-custom');
+  });
+  const rs = el.querySelector('#dsReset');
+  if (rs) rs.onclick = () => darstNeu(() => { localStorage.removeItem('wachstum-palette-custom'); localStorage.removeItem('wachstum-palette-n'); });
+  const cp = el.querySelector('#dsCopy');
+  if (cp) cp.onclick = () => {
+    const base = (STYLE.paletteBaseColors || []).map((c, i) => draftCustom[i] || c);
+    const json = JSON.stringify({ palette: STYLE.paletteName, maxColors: draftN || base.length, colors: base }, null, 2);
+    try { navigator.clipboard.writeText(json); toast('Paletten-JSON kopiert.'); } catch (e) { console.log(json); toast('JSON in die Konsole ausgegeben.'); }
+  };
 });
 // ---------- A3 Gartenklischee-Deko & regionaler Deko-Katalog (docs/11-roadmap.md, A3/R8) ----------
 // Datengetriebener Katalog wie der Schuppen-Baukasten: jede Region kann Namen/Farben/Varianten überschreiben (REG.deko).
@@ -14584,63 +15012,72 @@ const DEKO_KAT = {
     n: 'Plastikstuhl', desc: 'Der treue Gartenklassiker für die kurze Pause in der Sonne.',
     unlock: 'deko:plastikstuhl', r: 0.32,
     var: {
-      sued: { n: 'Weißer Plastikstuhl', c: '#f2f0e8', c2: '#dcd7c9' },
-      lig: { n: 'Eisenstuhl', c: '#4b6658', c2: '#364a40' },
-      jp: { n: 'Holzhocker', c: '#b89463', c2: '#8a6b42' }
+      sued: { n: 'Weißer Plastikstuhl', c: '#e8ecee', c2: '#d9ccb0' },
+      lig: { n: 'Eisenstuhl', c: '#3d6597', c2: '#543222' },
+      jp: { n: 'Holzhocker', c: '#dba074', c2: '#8c5432' }
     }
   },
   holzbank: {
     n: 'Holzbank', desc: 'Zum Sitzen, Vespern und Schauen unter den Obstbäumen.',
     unlock: 'deko:holzbank', r: 0.58,
     var: {
-      sued: { n: 'Holzbank', c: '#9e7446', c2: '#6b4c2d' },
-      lig: { n: 'Steinbank', c: '#cfc7b4', c2: '#a89f8b' },
-      jp: { n: 'Engawa-Bank', c: '#a67d4f', c2: '#6e4f30' }
+      sued: { n: 'Holzbank', c: '#b8784e', c2: '#8c5432' },
+      lig: { n: 'Steinbank', c: '#d9ccb0', c2: '#9a9690' },
+      jp: { n: 'Engawa-Bank', c: '#b8784e', c2: '#8c5432' }
     }
   },
   metalltisch: {
     n: 'Metalltisch', desc: 'Runder Beistelltisch für Kanne, Tasse und Samentüten.',
     unlock: 'deko:metalltisch', r: 0.45,
     var: {
-      sued: { n: 'Metalltisch', c: '#6e7e78', c2: '#485450' },
-      lig: { n: 'Mosaiktisch', c: '#d8b58a', c2: '#4f736d' },
-      jp: { n: 'Gartentisch', c: '#8f6b44', c2: '#5c4228' }
+      sued: { n: 'Metalltisch', c: '#9a9690', c2: '#3d6597' },
+      lig: { n: 'Mosaiktisch', c: '#dba074', c2: '#3d6597' },
+      jp: { n: 'Gartentisch', c: '#8c5432', c2: '#543222' }
     }
   },
   dusche: {
     n: 'Außendusche', desc: 'Erfrischung nach heißer Gartenarbeit.',
     unlock: 'deko:dusche', r: 0.38,
     var: {
-      sued: { n: 'Außendusche', c: '#7a8a8e', c2: '#a67c52' },
-      lig: { n: 'Mauerdusche', c: '#d4a36e', c2: '#6d827a' },
-      jp: { n: 'Bambusdusche', c: '#8ea35a', c2: '#6b7d42' }
+      sued: { n: 'Außendusche', c: '#9a9690', c2: '#b8784e' },
+      lig: { n: 'Mauerdusche', c: '#dba074', c2: '#9a9690' },
+      jp: { n: 'Bambusdusche', c: '#9a9690', c2: '#3d862c' }
     }
   },
   monobloc: {
     n: 'Monobloc-Stuhl', desc: 'Der weltweite Gartenklassiker aus weißem Kunststoff — ab den 1970ern überall zu Hause.',
     unlock: 'deko:plastikstuhl', r: 0.32,
     var: {
-      sued: { n: 'Weißer Monobloc', c: '#f4f2ec', c2: '#dbd6c8' },
-      lig: { n: 'Sedia Monobloc', c: '#f4f2ec', c2: '#d8d2c4' },
-      jp: { n: 'Monobloc-Stuhl', c: '#f2f0ea', c2: '#d4d0c5' }
+      sued: { n: 'Weißer Monobloc', c: '#e8ecee', c2: '#d9ccb0' },
+      lig: { n: 'Sedia Monobloc', c: '#e8ecee', c2: '#d9ccb0' },
+      jp: { n: 'Monobloc-Stuhl', c: '#e8ecee', c2: '#d9ccb0' }
     }
   },
   regal: {
     n: 'Gartenregal', desc: 'Für Töpfe, Saatgut, Kellen und kleine Schätze.',
     unlock: 'deko:holzbank', r: 0.42,
     var: {
-      sued: { n: 'Stahl-Holz-Regal', c: '#7a8084', c2: '#a67c52' },
-      lig: { n: 'Terrakotta-Regal', c: '#4b6658', c2: '#c4744c' },
-      jp: { n: 'Zedern-Bambus-Regal', c: '#6e523a', c2: '#94a268' }
+      sued: { n: 'Stahl-Holz-Regal', c: '#9a9690', c2: '#b8784e' },
+      lig: { n: 'Terrakotta-Regal', c: '#3d6597', c2: '#b8784e' },
+      jp: { n: 'Zedern-Bambus-Regal', c: '#8c5432', c2: '#9a9690' }
     }
   },
   brunnen: {
-    n: 'Gartenbrunnen', desc: 'Traditionelle Wasserstelle für kühles Gießwasser.',
+    n: 'Gartenbrunnen', desc: 'Funktionale Wasserstelle — tippe ihn an, um frisches Gießwasser zu schöpfen.',
     unlock: 'deko:dusche', r: 0.48,
     var: {
-      sued: { n: 'Schwengelpumpe', c: '#3f5246', c2: '#8a857b' },
-      lig: { n: 'Steinbrunnen (Pozzo)', c: '#cfc3a8', c2: '#4b5652' },
-      jp: { n: 'Holzbrunnen (Ido)', c: '#5a4636', c2: '#3d3f42' }
+      sued: { n: 'Schwengelpumpe', c: '#543222', c2: '#9a9690' },
+      lig: { n: 'Steinbrunnen (Pozzo)', c: '#d9ccb0', c2: '#3d6597' },
+      jp: { n: 'Holzbrunnen (Ido)', c: '#543222', c2: '#543222' }
+    }
+  },
+  kuebel: {
+    n: 'Terrakotta-Kübel', desc: 'Funktionaler Pflanzkübel — setze ein kleines Obstbäumchen hinein.',
+    unlock: '', r: 0.30,
+    var: {
+      sued: { n: 'Tonkübel', c: '#b8784e', c2: '#8c5432' },
+      lig: { n: 'Terrakotta-Kübel', c: '#b8784e', c2: '#8c5432' },
+      jp: { n: 'Keramik-Kübel', c: '#8c5432', c2: '#543222' }
     }
   }
 };
@@ -14659,6 +15096,7 @@ const sanDeko = (arr) => {
     .map((o, i) => {
       const r = { id: typeof o.id === 'string' && o.id ? o.id : 'dk' + (i + 1), k: o.k, x: Math.round(o.x * 20) / 20, z: Math.round(o.z * 20) / 20, r: Number.isFinite(o.r) ? ((Math.round(o.r) % 4) + 4) % 4 : 0 };
       if (Number.isFinite(o.y) && o.y > 0) r.y = Math.round(o.y * 100) / 100;
+      if (typeof o.tree === 'string' && o.tree) r.tree = o.tree;
       return r;
     });
 };
@@ -14668,7 +15106,7 @@ if (typeof GARD !== 'undefined' && GARD.deko != null) { const dk = sanDeko(GARD.
 const dekoG = new THREE.Group(); scene.add(dekoG);
 const dekoMeshes = new Map();
 let dekoKey = '';
-const dkMat = (col) => new THREE.MeshLambertMaterial({ color: col });
+const dkMat = (col) => new THREE.MeshLambertMaterial({ color: typeof col === 'string' && col.startsWith('#') ? palSnap(col) : col });
 const dkBox = (g, w, h, d, m, x, y, z, rz) => {
   const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
   o.position.set(x, y, z); if (rz) o.rotation.z = rz;
@@ -14713,7 +15151,7 @@ const buildDekoMesh = (o) => {
     dkCyl(g, 0.045, 0.055, 0.5, 8, m2, 0, 0.26, 0);
     dkCyl(g, 0.24, 0.26, 0.035, 8, m2, 0, 0.02, 0);
     // kleine Tasse als Detail
-    dkCyl(g, 0.04, 0.035, 0.07, 8, dkMat('#f6f1e6'), 0.1, 0.58, 0.08);
+    dkCyl(g, 0.04, 0.035, 0.07, 8, dkMat('#f5ebd2'), 0.1, 0.58, 0.08);
   } else if (o.k === 'dusche') {
     dkBox(g, 0.54, 0.05, 0.54, m2, 0, 0.025, 0);
     dkCyl(g, 0.035, 0.04, 1.38, 8, m1, 0, 0.71, -0.18);
@@ -14722,20 +15160,20 @@ const buildDekoMesh = (o) => {
   } else if (o.k === 'regal') {
     [[-0.36, -0.14], [0.36, -0.14], [-0.36, 0.14], [0.36, 0.14]].forEach(([x, z]) => dkBox(g, 0.035, 0.92, 0.035, m1, x, 0.46, z));
     [0.14, 0.46, 0.78].forEach((y) => dkBox(g, 0.76, 0.035, 0.3, m2, 0, y, 0));
-    dkCyl(g, 0.055, 0.04, 0.1, 8, dkMat('#b86c43'), -0.18, 0.85, 0);
-    dkCyl(g, 0.045, 0.035, 0.08, 8, dkMat('#b86c43'), 0.05, 0.52, 0.02);
+    dkCyl(g, 0.055, 0.04, 0.1, 8, dkMat('#b8784e'), -0.18, 0.85, 0);
+    dkCyl(g, 0.045, 0.035, 0.08, 8, dkMat('#b8784e'), 0.05, 0.52, 0.02);
   } else if (o.k === 'brunnen') {
     if (rk === 'lig') {
       // Runder Trockensteinbrunnen (Pozzo) mit Eisenbogen
       dkCyl(g, 0.44, 0.46, 0.56, 12, m1, 0, 0.28, 0);
-      dkCyl(g, 0.33, 0.33, 0.04, 10, dkMat('#385763'), 0, 0.55, 0);
+      dkCyl(g, 0.33, 0.33, 0.04, 10, dkMat('#3d6597'), 0, 0.55, 0);
       dkBox(g, 0.04, 0.62, 0.04, m2, -0.36, 0.86, 0);
       dkBox(g, 0.04, 0.62, 0.04, m2, 0.36, 0.86, 0);
       dkBox(g, 0.78, 0.04, 0.04, m2, 0, 1.16, 0);
     } else if (rk === 'jp') {
       // Überdachter Zedern-Brunnen (Ido)
       dkBox(g, 0.72, 0.52, 0.72, m1, 0, 0.26, 0);
-      dkBox(g, 0.54, 0.04, 0.54, dkMat('#385763'), 0, 0.51, 0);
+      dkBox(g, 0.54, 0.04, 0.54, dkMat('#3d6597'), 0, 0.51, 0);
       dkBox(g, 0.05, 0.68, 0.05, m1, -0.31, 0.85, 0);
       dkBox(g, 0.05, 0.68, 0.05, m1, 0.31, 0.85, 0);
       dkBox(g, 0.96, 0.06, 0.84, m2, 0, 1.22, 0);
@@ -14746,8 +15184,27 @@ const buildDekoMesh = (o) => {
       dkBox(g, 0.045, 0.045, 0.26, m1, 0, 0.74, 0.14);
       dkBox(g, 0.035, 0.34, 0.035, m1, 0, 0.82, -0.14, 0.35);
     }
+  } else if (o.k === 'kuebel') {
+    // Terrakotta-Kübel mit Wulstrand, Erde & optionalem kleinem Obstbäumchen
+    dkCyl(g, 0.21, 0.14, 0.32, 12, m1, 0, 0.16, 0);
+    dkCyl(g, 0.23, 0.22, 0.055, 12, m2, 0, 0.31, 0);
+    dkCyl(g, 0.18, 0.18, 0.02, 10, dkMat('#543222'), 0, 0.315, 0);
+    if (o.tree && typeof OBST !== 'undefined' && OBST[o.tree]) {
+      const sp = OBST[o.tree];
+      dkCyl(g, 0.028, 0.04, 0.42, 7, dkMat('#8c5432'), 0, 0.5, 0);
+      const leafCol = sp.leafCol || '#3d862c';
+      const cr = new THREE.Mesh(new THREE.IcosahedronGeometry(0.24, 0), dkMat(leafCol));
+      cr.position.set(0, 0.76, 0); cr.scale.set(1.0, 0.94, 1.0); cr.castShadow = true; g.add(cr);
+      const fc = sp.col || '#f4c030';
+      for (let i = 0; i < 4; i++) {
+        const a = i * 1.57 + 0.4;
+        const fr = new THREE.Mesh(new THREE.IcosahedronGeometry(0.035, 0), dkMat(fc));
+        fr.position.set(Math.cos(a) * 0.17, 0.74 + (i % 2) * 0.08, Math.sin(a) * 0.17); g.add(fr);
+      }
+    }
   }
-  g.position.set(o.x, o.y || 0, o.z);
+  const gy = typeof terraceY === 'function' ? terraceY(o.x, o.z) : 0;
+  g.position.set(o.x, o.y != null && o.y > 0 ? Math.max(o.y, gy) : gy, o.z);
   g.rotation.y = (o.r || 0) * Math.PI / 2;
   g.userData.dekoId = o.id;
   return g;
@@ -14777,16 +15234,27 @@ const dekoSpotAt = (x, z, k) => {
   if (dekoList().some((o) => Math.hypot(x - o.x, z - o.z) < Math.max(0.55, def.r + (DEKO_KAT[o.k] ? DEKO_KAT[o.k].r : 0.3) - 0.1))) return null;
   return { x: Math.round(x * 20) / 20, z: Math.round(z * 20) / 20 };
 };
+const dekoFree = (v) => !v.unlock || isFrei(v.unlock);
+const dekoIcon = (k, c, c2) => {
+  const s = 'fill="' + esc(c) + '" stroke="' + esc(c2 || c) + '" stroke-width="1.6" stroke-linejoin="round"';
+  if (k === 'plastikstuhl' || k === 'monobloc') return '<svg viewBox="0 0 36 36" aria-hidden="true"><rect x="10" y="6" width="16" height="12" rx="3" ' + s + '/><rect x="8" y="18" width="20" height="4" rx="1.5" ' + s + '/><path d="M10 22l-1 9M26 22l1 9M12 18v-6M24 18v-6" fill="none" stroke="' + esc(c2 || c) + '" stroke-width="2" stroke-linecap="round"/></svg>';
+  if (k === 'holzbank') return '<svg viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="10" width="28" height="6" rx="2" ' + s + '/><rect x="3" y="19" width="30" height="4" rx="1.5" ' + s + '/><path d="M7 23v8M29 23v8M7 16v3M29 16v3" fill="none" stroke="' + esc(c2 || c) + '" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  if (k === 'metalltisch') return '<svg viewBox="0 0 36 36" aria-hidden="true"><ellipse cx="18" cy="12" rx="13" ry="5" ' + s + '/><path d="M18 17v12M11 29h14" fill="none" stroke="' + esc(c2 || c) + '" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  if (k === 'dusche') return '<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M12 31V9a5 5 0 0 1 10 0v2" fill="none" stroke="' + esc(c) + '" stroke-width="2.6" stroke-linecap="round"/><path d="M19 13h6l-1 3h-4z" ' + s + '/><path d="M19 19l-1 3M22 20v3M25 19l1 3" fill="none" stroke="#9a9690" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  if (k === 'regal') return '<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M8 6v25M28 6v25" fill="none" stroke="' + esc(c) + '" stroke-width="2.2"/><rect x="7" y="10" width="22" height="3" rx="1" ' + s + '/><rect x="7" y="19" width="22" height="3" rx="1" ' + s + '/><rect x="7" y="28" width="22" height="3" rx="1" ' + s + '/></svg>';
+  if (k === 'brunnen') return '<svg viewBox="0 0 36 36" aria-hidden="true"><rect x="7" y="19" width="22" height="12" rx="3" ' + s + '/><path d="M10 19V10h16v9" fill="none" stroke="' + esc(c2 || c) + '" stroke-width="2.2"/><path d="M18 11v7" fill="none" stroke="#9a9690" stroke-width="2"/></svg>';
+  return '<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M11 20h14l-2 11H13z" ' + s + '/><rect x="9" y="17" width="18" height="4" rx="1.5" ' + s + '/><circle cx="18" cy="11" r="6" fill="#3d862c" stroke="#3d862c" stroke-width="1.2"/></svg>';
+};
 const dekoPlaceStart = (k, moveId) => {
   const v = dekoVar(k); if (!v) return;
-  if (!moveId && !isFrei(v.unlock)) { toast(v.n + ' ist noch gesperrt: ' + unlockHint(v.unlock)); return; }
-  if (!moveId && dekoList().length >= DEKO_MAX) { toast('Es stehen schon ' + DEKO_MAX + ' Deko-Teile im Garten.'); return; }
+  if (!moveId && !dekoFree(v)) { toast(v.n + ' ist noch gesperrt: ' + unlockHint(v.unlock)); return; }
+  if (!moveId && dekoList().length >= DEKO_MAX) { toast('Es stehen schon ' + DEKO_MAX + ' Stücke im Garten.'); return; }
   if (st.lvl !== 'garden') goGarden();
   treePlace = {
     gen: {
       go: moveId ? 'Hierher setzen' : 'Hier aufstellen',
-      no: 'Dort geht es nicht: stell es auf den freien Rasen.',
-      text: (p) => (p ? v.n + ' hier aufstellen?' : v.n + ': Platz im Rasen antippen'),
+      no: 'Dort geht es nicht: stell es auf eine freie Stelle.',
+      text: (p) => (p ? v.n + ' hier aufstellen?' : v.n + ': freien Platz antippen'),
       spotAt: (x, z) => {
         if (moveId) {
           const keep = GARD.deko;
@@ -14799,9 +15267,10 @@ const dekoPlaceStart = (k, moveId) => {
       },
       draw: (g, p) => {
         if (!p) return;
+        const gy = typeof terraceY === 'function' ? terraceY(p.x, p.z) : 0;
         const f = new THREE.Mesh(TPG.circ, tpCrownM), r = new THREE.Mesh(TPG.ring, tpRingM);
-        [f, r].forEach((m, i) => { m.scale.set(v.r, v.r, 1); m.rotation.x = -Math.PI / 2; m.position.set(p.x, 0.026 + i * 0.002, p.z); g.add(m); });
-        const dt = new THREE.Mesh(TPG.dot, tpOkM); dt.rotation.x = -Math.PI / 2; dt.position.set(p.x, 0.03, p.z); dt.renderOrder = 4; g.add(dt);
+        [f, r].forEach((m, i) => { m.scale.set(v.r, v.r, 1); m.rotation.x = -Math.PI / 2; m.position.set(p.x, gy + 0.026 + i * 0.002, p.z); g.add(m); });
+        const dt = new THREE.Mesh(TPG.dot, tpOkM); dt.rotation.x = -Math.PI / 2; dt.position.set(p.x, gy + 0.03, p.z); dt.renderOrder = 4; g.add(dt);
       },
       done: (p) => {
         if (moveId) { CMD.dekoMove(moveId, p.x, p.z); toast(v.n + ' umgesetzt.'); }
@@ -14814,7 +15283,7 @@ const dekoPlaceStart = (k, moveId) => {
   holdTime(); tpBuild(); tpBar();
 };
 
-// Antippen eines Deko-Teils im Garten (OBJX)
+// Antippen eines Ausstattungs-Teils im Garten (OBJX)
 const dekoPickAt = (sx, sy) => {
   if (!dekoG.children.length) return null;
   const ndc = new THREE.Vector2(sx / vp.w * 2 - 1, -(sy / vp.h) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cam);
@@ -14834,11 +15303,36 @@ const openDekoObj = (id) => {
       k: key, mesh: () => dekoMeshes.get(id) || null,
       def: () => {
         const cur = dekoById(id), cv = cur && dekoVar(cur.k);
-        return cur && cv ? { t: cv.n, i: cv.desc, a: [['drot', 'Drehen (90°)', true], ['dmove', 'Umsetzen', true], ['ddel', 'Abbauen', true]] } : null;
+        if (!cur || !cv) return null;
+        const acts = [];
+        if (cur.k === 'brunnen') acts.push(['dpump', 'Wasser schöpfen', true]);
+        if (cur.k === 'kuebel') {
+          const ts = (typeof REG !== 'undefined' && REG && Array.isArray(REG.trees)) ? REG.trees : ['apfel', 'birne'];
+          ts.forEach((tk) => { const sp = typeof OBST !== 'undefined' && OBST[tk]; if (sp) acts.push(['dtree:' + tk, (cur.tree === tk ? '✓ ' : '') + sp.n + ' setzen', true]); });
+          if (cur.tree) acts.push(['dtree:', 'Bäumchen entfernen', true]);
+        }
+        acts.push(['drot', 'Drehen (90°)', true], ['dmove', 'Umsetzen', true], ['ddel', 'Abbauen', true]);
+        const curTree = cur.tree && typeof OBST !== 'undefined' && OBST[cur.tree] ? ' · Bepflanzt mit ' + OBST[cur.tree].n + '.' : '';
+        return { t: cv.n, i: cv.desc + curTree, a: acts };
       },
       run: (a) => {
+        const cur = dekoById(id); if (!cur) return;
+        if (a === 'dpump') {
+          objClose();
+          if (isCozy()) figDo({ x: cur.x, z: cur.z + 0.5 }, 'water', sayV('tool_kanne') || 'Frisches Wasser aus dem Brunnen!', drop);
+          toast('Frisches Gießwasser aus dem Brunnen geschöpft (+60 l).');
+          if (typeof st !== 'undefined') { st.wellL = (st.wellL || 0) + 60; save(); }
+          return;
+        }
+        if (a.startsWith('dtree:')) {
+          const tk = a.slice(6);
+          if (tk) cur.tree = tk; else delete cur.tree;
+          dekoKey = ''; updDeko(); save(); objClose();
+          toast(tk && typeof OBST !== 'undefined' && OBST[tk] ? OBST[tk].n + ' im Kübel gepflanzt.' : 'Kübel geleert.');
+          return;
+        }
         if (a === 'drot') { CMD.dekoRot(id); return; }
-        if (a === 'dmove') { objClose(); const cur = dekoById(id); if (cur) dekoPlaceStart(cur.k, id); return; }
+        if (a === 'dmove') { objClose(); dekoPlaceStart(cur.k, id); return; }
         if (a === 'ddel') { objClose(); pushUndo(); CMD.dekoDel(id); undoToast(v.n + ' abgebaut.'); }
       }
     });
@@ -14847,15 +15341,15 @@ const openDekoObj = (id) => {
   return true;
 };
 
-// Katalog-Dialog (R8 / A3)
+// Gartenausstattung (früher Deko-Katalog)
 const dekoDialog = () => {
   const list = dekoList();
-  let h = '<div class="kicker">' + (typeof REG !== 'undefined' ? REG.n : 'Garten') + ' · ' + list.length + ' von ' + DEKO_MAX + ' aufgestellt</div><h2 id="dlgT">Deko-Katalog</h2>';
-  h += '<div class="note">Stelle Stuhl, Bank, Tisch oder Außendusche frei im Rasen auf. Jede Region bringt eigene Varianten mit.</div>';
+  let h = '<div class="kicker">' + (typeof REG !== 'undefined' ? REG.n : 'Garten') + ' · ' + list.length + ' von ' + DEKO_MAX + ' aufgestellt</div><h2 id="dlgT">Gartenausstattung</h2>';
+  h += '<div class="note">Stelle Pflanzkübel, Brunnen, Sitzplätze oder Tische frei im Garten auf. Pflanzkübel nehmen kleine Obstbäume auf, und am Brunnen kannst du Wasser schöpfen.</div>';
   h += '<div class="dekoGrid">';
   Object.keys(DEKO_KAT).forEach((k) => {
-    const v = dekoVar(k), ok = isFrei(v.unlock), count = list.filter((o) => o.k === k).length;
-    h += '<div class="dekoCard' + (ok ? '' : ' lock') + '"><span class="dekoSw" style="background:' + esc(v.c) + ';border-color:' + esc(v.c2 || v.c) + '"></span><div><b>' + esc(v.n) + '</b><small>' + esc(v.desc) + (ok ? (count ? ' · ' + count + ' im Garten' : '') : ' · Gesperrt: ' + esc(unlockHint(v.unlock))) + '</small></div>'
+    const v = dekoVar(k), ok = dekoFree(v), count = list.filter((o) => o.k === k).length;
+    h += '<div class="dekoCard' + (ok ? '' : ' lock') + '"><span class="dekoIco">' + dekoIcon(k, v.c, v.c2) + '</span><div><b>' + esc(v.n) + '</b><small>' + esc(v.desc) + (ok ? (count ? ' · ' + count + ' im Garten' : '') : ' · Gesperrt: ' + esc(unlockHint(v.unlock))) + '</small></div>'
       + '<button class="btn' + (ok ? '' : ' ghost') + '" data-dk="' + k + '"' + (ok ? '' : ' disabled') + '>' + (ok ? 'Aufstellen' : 'Gesperrt') + '</button></div>';
   });
   h += '</div>';

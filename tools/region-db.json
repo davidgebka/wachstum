@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "0.28",
-    "generatedAt": "2026-12-21T18:08:33.628Z",
+    "generatedAt": "2026-12-21T22:23:44.062Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -13,7 +13,7 @@
     "sued": {
       "n": "Süddeutschland",
       "gardenName": "Mein Stückle",
-      "loc0": "ulm",
+      "loc0": "buchbach",
       "trees": [
         "apfel",
         "birne",
@@ -294,33 +294,33 @@
         "col": {
           "wall": [
             null,
-            "#7a9a6a",
-            "#5d7f9a",
-            "#a8423a",
-            "#e9e1cf",
-            "#4a4a48"
+            "#9a9690",
+            "#3d6597",
+            "#8c5432",
+            "#fae0c8",
+            "#543222"
           ],
           "roof": [
             null,
-            "#9c5b45",
-            "#4c5a48",
-            "#3d3f42",
-            "#8c8f8c",
-            "#7a5a3e"
+            "#8c5432",
+            "#3d6597",
+            "#543222",
+            "#9a9690",
+            "#8c5432"
           ],
           "door": [
-            "#7d5a3c",
-            "#3f6b52",
-            "#2f4f6f",
-            "#a8423a",
-            "#e9e1cf",
-            "#3d3f42"
+            "#8c5432",
+            "#3d6597",
+            "#3d6597",
+            "#8c5432",
+            "#fae0c8",
+            "#543222"
           ],
           "frame": [
-            "#f1ead8",
-            "#3d3f42",
-            "#7d5a3c",
-            "#3f6b52"
+            "#f5ebd2",
+            "#543222",
+            "#8c5432",
+            "#3d6597"
           ]
         }
       },
@@ -334,71 +334,71 @@
       "style": "papier",
       "ground": {
         "soil": [
-          "#7a5b42",
-          "#83634a"
+          "#8c5432",
+          "#8c5432"
         ],
-        "path": "#e8dcc3",
+        "path": "#fae0c8",
         "lawn": {
-          "win": "#a7b597",
-          "spr": "#b3d98a",
-          "sum": "#b9d39a",
-          "dry": "#d2cc8c",
-          "aut": "#b5b886",
-          "side": "#8fa970"
+          "win": "#9ec466",
+          "spr": "#9ec466",
+          "sum": "#d9ccb0",
+          "dry": "#d9ccb0",
+          "aut": "#9ec466",
+          "side": "#9a9690"
         }
       },
       "scene": {
         "sky": [
-          "#e6ede0",
-          "#26302b"
+          "#e8ecee",
+          "#2b2422"
         ],
         "hemi": [
-          "#ffffff",
-          "#a89878"
+          "#e8ecee",
+          "#9a9690"
         ],
-        "sun": "#fff3dc",
+        "sun": "#f5ebd2",
         "hill": [
-          "#73966d",
-          "#29382b"
+          "#9a9690",
+          "#2b2422"
         ],
-        "haze": "#e4ebe0",
+        "haze": "#e8ecee",
         "hills": [
           {
             "d": "M0 172 Q170 120 350 148 T720 126 Q875 106 1000 142 L1000 300 L0 300 Z",
-            "fill": "#b9ceb2",
-            "eve": "#273147",
-            "win": "#d3dce2",
-            "rain": "#bcc5be"
+            "fill": "#d9ccb0",
+            "eve": "#2b2422",
+            "win": "#e8ecee",
+            "rain": "#d9ccb0"
           },
           {
             "d": "M0 206 Q220 158 430 188 T830 164 Q920 154 1000 176 L1000 300 L0 300 Z",
-            "fill": "#93b28c",
-            "eve": "#1f2839",
-            "win": "#bec9d1",
-            "rain": "#a2aea6"
+            "fill": "#9ec466",
+            "eve": "#2b2422",
+            "win": "#d9ccb0",
+            "rain": "#9a9690"
           },
           {
             "d": "M0 238 Q190 210 400 228 T770 216 Q915 208 1000 226 L1000 300 L0 300 Z",
-            "fill": "#6e9168",
-            "eve": "#171f2d",
-            "win": "#a9b5be",
-            "rain": "#8a968e"
+            "fill": "#9a9690",
+            "eve": "#2b2422",
+            "win": "#9a9690",
+            "rain": "#9a9690"
           }
         ]
       },
       "props": {
         "barrel": "#3d6597",
-        "barrelRim": "#2a476d",
+        "barrelRim": "#3d6597",
         "scareCoats": [
           "#3d6597",
           "#3d862c",
           "#d45c2a",
-          "#8c5530"
+          "#8c5432"
         ],
         "scareHats": [
-          "#ecd49a",
-          "#6e4226",
-          "#2e6b22"
+          "#fae0c8",
+          "#543222",
+          "#3d862c"
         ]
       },
       "era": "contemporary",
@@ -412,38 +412,38 @@
       "deko": {
         "plastikstuhl": {
           "n": "Gartenstuhl",
-          "c": "#f2eee6",
-          "c2": "#cfc8b8"
+          "c": "#e8ecee",
+          "c2": "#d9ccb0"
         },
         "monobloc": {
           "n": "Weißer Monobloc",
-          "c": "#f4f2ec",
-          "c2": "#dbd6c8"
+          "c": "#e8ecee",
+          "c2": "#d9ccb0"
         },
         "holzbank": {
           "n": "Holzbank",
-          "c": "#9e744c",
-          "c2": "#7a5636"
+          "c": "#b8784e",
+          "c2": "#8c5432"
         },
         "metalltisch": {
           "n": "Metalltisch",
-          "c": "#6f7c78",
-          "c2": "#4e5955"
+          "c": "#9a9690",
+          "c2": "#3d6597"
         },
         "dusche": {
           "n": "Außendusche",
-          "c": "#c8b28e",
-          "c2": "#5f7078"
+          "c": "#dba074",
+          "c2": "#3d6597"
         },
         "regal": {
           "n": "Stahl-Holz-Regal",
-          "c": "#7a8084",
-          "c2": "#a67c52"
+          "c": "#9a9690",
+          "c2": "#b8784e"
         },
         "brunnen": {
           "n": "Schwengelpumpe",
-          "c": "#3f5246",
-          "c2": "#8a857b"
+          "c": "#543222",
+          "c2": "#9a9690"
         }
       },
       "chr": {
@@ -1202,7 +1202,7 @@
     "jp": {
       "n": "Japan",
       "gardenName": "東北の畑",
-      "loc0": "morioka",
+      "loc0": "komori",
       "trees": [
         "kaki",
         "yuzu",
@@ -1508,24 +1508,24 @@
         ],
         "col": {
           "wall": [
-            "#b58250",
-            "#9c6d42",
-            "#4a3a2e",
+            "#b8784e",
+            "#b8784e",
+            "#543222",
             null
           ],
           "roof": [
-            "#5a6369",
-            "#3d3f42",
+            "#3d6597",
+            "#543222",
             null
           ],
           "door": [
-            "#9c6d42",
-            "#b58250",
-            "#3b2f27"
+            "#b8784e",
+            "#b8784e",
+            "#2b2422"
           ],
           "frame": [
-            "#ece7dc",
-            "#9c6d42"
+            "#f5ebd2",
+            "#b8784e"
           ]
         },
         "kit": {
@@ -1535,10 +1535,10 @@
           "door": "einfach",
           "win": "klein",
           "col": {
-            "wall": "#b58250",
-            "roof": "#5a6369",
-            "door": "#9c6d42",
-            "frame": "#ece7dc"
+            "wall": "#b8784e",
+            "roof": "#3d6597",
+            "door": "#b8784e",
+            "frame": "#f5ebd2"
           }
         }
       },
@@ -1556,69 +1556,69 @@
       "style": "papier",
       "ground": {
         "soil": [
-          "#5e4636",
-          "#664d3b"
+          "#543222",
+          "#8c5432"
         ],
-        "path": "#a89a86",
+        "path": "#9a9690",
         "lawn": {
-          "win": "#9aab84",
-          "spr": "#82b56e",
-          "sum": "#6ea35a",
-          "dry": "#a9b578",
-          "aut": "#99a86b",
-          "side": "#527844"
+          "win": "#9a9690",
+          "spr": "#9ec466",
+          "sum": "#6bb340",
+          "dry": "#9ec466",
+          "aut": "#9a9690",
+          "side": "#3d862c"
         }
       },
       "scene": {
         "sky": [
-          "#dfece8",
-          "#22302c"
+          "#e8ecee",
+          "#2b2422"
         ],
         "hemi": [
-          "#f6fbff",
-          "#8ea082"
+          "#e8ecee",
+          "#9a9690"
         ],
-        "sun": "#fff5e0",
+        "sun": "#f5ebd2",
         "hill": [
-          "#5b8058",
-          "#273b2c"
+          "#3d862c",
+          "#2b2422"
         ],
-        "haze": "#e2ebe6",
+        "haze": "#e8ecee",
         "hills": [
           {
             "d": "M0 174 Q140 128 290 150 Q450 112 610 142 Q790 98 1000 138 L1000 300 L0 300 Z",
-            "fill": "#a9c2ad",
-            "eve": "#24303f",
-            "win": "#cad6da",
-            "rain": "#9cb0a6"
+            "fill": "#9ec466",
+            "eve": "#2b2422",
+            "win": "#d9ccb0",
+            "rain": "#9a9690"
           },
           {
             "d": "M0 202 Q180 156 370 182 Q570 138 760 170 Q890 148 1000 168 L1000 300 L0 300 Z",
-            "fill": "#7f9e7e",
-            "eve": "#1d2734",
-            "win": "#b2c2c6",
-            "rain": "#7d9286"
+            "fill": "#9a9690",
+            "eve": "#2b2422",
+            "win": "#d9ccb0",
+            "rain": "#9a9690"
           },
           {
             "d": "M0 232 Q210 198 440 218 Q680 188 1000 214 L1000 300 L0 300 Z",
-            "fill": "#5d7e5c",
-            "eve": "#161f29",
-            "win": "#96aab0",
-            "rain": "#617568"
+            "fill": "#3d862c",
+            "eve": "#1c1716",
+            "win": "#9a9690",
+            "rain": "#3d6597"
           }
         ]
       },
       "props": {
-        "barrel": "#4c5e5a",
-        "barrelRim": "#2f3d3a",
+        "barrel": "#3d6597",
+        "barrelRim": "#2b2422",
         "scareCoats": [
-          "#243554",
-          "#5c7066",
-          "#a6653e"
+          "#2b2422",
+          "#3d6597",
+          "#b8784e"
         ],
         "scareHats": [
-          "#dfc487",
-          "#4c5e5a"
+          "#f0c49b",
+          "#3d6597"
         ]
       },
       "era": "1980s",
@@ -1632,38 +1632,38 @@
       "deko": {
         "plastikstuhl": {
           "n": "Klappstuhl",
-          "c": "#5c6b5f",
-          "c2": "#3f4a41"
+          "c": "#3d6597",
+          "c2": "#543222"
         },
         "monobloc": {
           "n": "Monobloc-Stuhl",
-          "c": "#f2f0ea",
-          "c2": "#d4d0c5"
+          "c": "#e8ecee",
+          "c2": "#d9ccb0"
         },
         "holzbank": {
           "n": "Holzbank (Engawa)",
-          "c": "#6e523a",
-          "c2": "#4d3826"
+          "c": "#8c5432",
+          "c2": "#543222"
         },
         "metalltisch": {
           "n": "Teetisch",
-          "c": "#826b54",
-          "c2": "#5a4938"
+          "c": "#8c5432",
+          "c2": "#543222"
         },
         "dusche": {
           "n": "Gartenbrause",
-          "c": "#7c8a84",
-          "c2": "#4e5a56"
+          "c": "#9a9690",
+          "c2": "#3d6597"
         },
         "regal": {
           "n": "Zedern-Bambus-Regal",
-          "c": "#6e523a",
-          "c2": "#94a268"
+          "c": "#8c5432",
+          "c2": "#9a9690"
         },
         "brunnen": {
           "n": "Holzbrunnen (Ido)",
-          "c": "#5a4636",
-          "c2": "#3d3f42"
+          "c": "#543222",
+          "c2": "#543222"
         }
       },
       "chr": {
@@ -3113,7 +3113,17 @@
         "N": "ほうれん草",
         "J": "パセリ",
         "c": "チャイブ",
-        "m": "ミント"
+        "m": "ミント",
+        "olive": "オリーブ",
+        "feige": "いちじく",
+        "zitrone": "レモン",
+        "birne": "なし",
+        "apfel": "りんご",
+        "kirsche": "さくらんぼ",
+        "zwetschge": "すもも",
+        "kaki": "かき",
+        "yuzu": "ゆず",
+        "ume": "うめ"
       },
       "_g0": {
         "name": "東北の畑",
@@ -3121,7 +3131,7 @@
           "w": 9.4,
           "d": 6.4
         },
-        "loc": "morioka",
+        "loc": "komori",
         "trees": [
           {
             "id": "O1",
@@ -3155,10 +3165,10 @@
             "door": "einfach",
             "win": "klein",
             "col": {
-              "wall": "#b58250",
-              "roof": "#5a6369",
-              "door": "#9c6d42",
-              "frame": "#ece7dc"
+              "wall": "#b8784e",
+              "roof": "#3d6597",
+              "door": "#b8784e",
+              "frame": "#f5ebd2"
             },
             "solar": 0
           }
@@ -3239,7 +3249,7 @@
     "lig": {
       "n": "Ligurien",
       "gardenName": "Orto sulla fascia",
-      "loc0": "genua",
+      "loc0": "castellaro",
       "trees": [
         "olive",
         "feige",
@@ -3254,6 +3264,7 @@
         "e",
         "r",
         "o",
+        "p",
         "Y",
         "U",
         "I",
@@ -3418,6 +3429,10 @@
         "o": [
           1,
           1
+        ],
+        "p": [
+          1,
+          1
         ]
       },
       "cats": [
@@ -3551,26 +3566,26 @@
         ],
         "col": {
           "wall": [
-            "#e4c28f",
-            "#d9a88c",
-            "#ead7b0",
-            "#cfbfa3"
+            "#f0c49b",
+            "#dba074",
+            "#d9ccb0",
+            "#d9ccb0"
           ],
           "roof": [
-            "#b55d3a",
-            "#a35132",
-            "#c4744c"
+            "#d45c2a",
+            "#8c5432",
+            "#b8784e"
           ],
           "door": [
-            "#3f6b52",
-            "#6e5239",
-            "#4f5d52",
-            "#3a576e"
+            "#3d6597",
+            "#8c5432",
+            "#3d6597",
+            "#3d6597"
           ],
           "frame": [
-            "#3f6b52",
-            "#f1ead8",
-            "#6e5239"
+            "#3d6597",
+            "#f5ebd2",
+            "#8c5432"
           ]
         },
         "kit": {
@@ -3580,10 +3595,10 @@
           "door": "einfach",
           "win": "gross",
           "col": {
-            "wall": "#e4c28f",
-            "roof": "#b55d3a",
-            "door": "#3f6b52",
-            "frame": "#3f6b52"
+            "wall": "#f0c49b",
+            "roof": "#d45c2a",
+            "door": "#3d6597",
+            "frame": "#3d6597"
           }
         }
       },
@@ -3598,86 +3613,59 @@
       },
       "style": "papier",
       "ground": {
+        "noLawn": true,
         "soil": [
-          "#7c4b32",
-          "#87543a"
+          "#8c5432",
+          "#8c5432"
         ],
-        "path": "#626b70",
+        "path": "#9a9690",
         "lawn": {
-          "win": "#adb58c",
-          "spr": "#b4c98b",
-          "sum": "#bfc990",
-          "dry": "#d8c98a",
-          "aut": "#beb682",
-          "side": "#9aa07a"
+          "win": "#9a9690",
+          "spr": "#dba074",
+          "sum": "#dba074",
+          "dry": "#d9ccb0",
+          "aut": "#dba074",
+          "side": "#9a9690"
         }
       },
       "scene": {
         "sky": [
-          "#d8e8ec",
-          "#1e2c3e"
+          "#e8ecee",
+          "#2b2422"
         ],
         "hemi": [
-          "#fff5e4",
-          "#b8a07e"
+          "#f5ebd2",
+          "#9a9690"
         ],
-        "sun": "#ffebca",
-        "hill": [
-          "#8ca894",
-          "#2e3e38"
-        ],
-        "haze": "#e7ece2",
-        "hills": [
-          {
-            "d": "M0 162 L1000 162 L1000 300 L0 300 Z",
-            "fill": "#88b6cb",
-            "eve": "#1d2f48",
-            "win": "#a6c1d0",
-            "rain": "#8fa4ad"
-          },
-          {
-            "d": "M0 192 Q150 154 310 176 Q510 142 720 172 Q880 150 1000 170 L1000 300 L0 300 Z",
-            "fill": "#a4ba9e",
-            "eve": "#1f2b3a",
-            "win": "#b2c0c4",
-            "rain": "#97a6a2"
-          },
-          {
-            "d": "M0 226 L180 226 L180 234 L410 234 L410 226 L690 226 L690 234 L1000 230 L1000 300 L0 300 Z",
-            "fill": "#859c7c",
-            "eve": "#18212f",
-            "win": "#95a5aa",
-            "rain": "#7e8e89"
-          }
-        ]
+        "sun": "#f5ebd2"
       },
       "props": {
         "wallStones": [
-          "#d6ccb4",
-          "#c7bb9f",
-          "#ddd4be",
-          "#b8ab8e",
-          "#cfc0a2",
-          "#beb39b"
+          "#d9ccb0",
+          "#d9ccb0",
+          "#d9ccb0",
+          "#dba074",
+          "#d9ccb0",
+          "#dba074"
         ],
-        "wallBase": "#8f826a",
-        "slabBot": "#7c6b53",
-        "treeLeaf": "#6f8756",
-        "compostWall": "#a89a82",
-        "compostTop": "#6d5c46",
-        "barrel": "#b86c43",
-        "barrelRim": "#8c4e2e",
-        "barrelTop": "#6e8c96",
+        "wallBase": "#9a9690",
+        "slabBot": "#8c5432",
+        "treeLeaf": "#3d862c",
+        "compostWall": "#9a9690",
+        "compostTop": "#8c5432",
+        "barrel": "#b8784e",
+        "barrelRim": "#8c5432",
+        "barrelTop": "#9a9690",
         "scareCoats": [
           "#d45c2a",
-          "#f2e4c2",
-          "#4c7a52",
+          "#fae0c8",
+          "#3d862c",
           "#3d6597"
         ],
         "scareHats": [
-          "#ecd49a",
-          "#a6653e",
-          "#5b4636"
+          "#f0c49b",
+          "#b8784e",
+          "#543222"
         ]
       },
       "era": "1990s",
@@ -3691,38 +3679,38 @@
       "deko": {
         "plastikstuhl": {
           "n": "Eisenstuhl",
-          "c": "#4b6658",
-          "c2": "#364a40"
+          "c": "#3d6597",
+          "c2": "#543222"
         },
         "monobloc": {
           "n": "Sedia Monobloc",
-          "c": "#f4f2ec",
-          "c2": "#d8d2c4"
+          "c": "#e8ecee",
+          "c2": "#d9ccb0"
         },
         "holzbank": {
           "n": "Steinbank",
-          "c": "#d8d0bc",
-          "c2": "#ada28c"
+          "c": "#d9ccb0",
+          "c2": "#9a9690"
         },
         "metalltisch": {
           "n": "Mosaiktisch",
-          "c": "#e0c094",
-          "c2": "#4b736c"
+          "c": "#f0c49b",
+          "c2": "#3d6597"
         },
         "dusche": {
           "n": "Mauerdusche",
-          "c": "#d4a36e",
-          "c2": "#6d827a"
+          "c": "#dba074",
+          "c2": "#9a9690"
         },
         "regal": {
           "n": "Terrakotta-Regal",
-          "c": "#4b6658",
-          "c2": "#c4744c"
+          "c": "#3d6597",
+          "c2": "#b8784e"
         },
         "brunnen": {
           "n": "Steinbrunnen (Pozzo)",
-          "c": "#cfc3a8",
-          "c2": "#4b5652"
+          "c": "#d9ccb0",
+          "c2": "#3d6597"
         }
       },
       "chr": {
@@ -4862,9 +4850,9 @@
         "w": 2.9,
         "d": 1.5,
         "h": 1.85,
-        "wood": "#7d6245",
-        "leaf": "#637e4a",
-        "leaf2": "#7c9660"
+        "wood": "#8c5432",
+        "leaf": "#3d862c",
+        "leaf2": "#9a9690"
       },
       "waterCap": 1200,
       "roofCatch": 0.8,
@@ -5125,6 +5113,7 @@
         "e": "melanzane",
         "r": "rosmarino",
         "o": "origano",
+        "p": "fico d'India",
         "Y": "zucchine",
         "U": "cetrioli",
         "I": "peperoni",
@@ -5156,7 +5145,17 @@
         "n": "cipollotto",
         "g": "komatsuna",
         "G": "sovescio",
-        "F": "fave"
+        "F": "fave",
+        "olive": "olive",
+        "feige": "fichi",
+        "zitrone": "limoni",
+        "birne": "pere",
+        "apfel": "mele",
+        "kirsche": "ciliegie",
+        "zwetschge": "prugne",
+        "kaki": "cachi",
+        "yuzu": "yuzu",
+        "ume": "ume"
       },
       "_g0": {
         "name": "Orto sulla fascia",
@@ -5164,7 +5163,7 @@
           "w": 10.2,
           "d": 5.2
         },
-        "loc": "genua",
+        "loc": "castellaro",
         "trees": [
           {
             "id": "O1",
@@ -5202,10 +5201,10 @@
             "door": "einfach",
             "win": "gross",
             "col": {
-              "wall": "#e4c28f",
-              "roof": "#b55d3a",
-              "door": "#3f6b52",
-              "frame": "#3f6b52"
+              "wall": "#f0c49b",
+              "roof": "#d45c2a",
+              "door": "#3d6597",
+              "frame": "#3d6597"
             },
             "solar": 0
           }
@@ -5219,12 +5218,12 @@
             -0.15,
             0.45,
             7.6,
-            0.52
+            0.56
           ],
           [
             -0.15,
             -0.45,
-            0.72,
+            0.78,
             1.35
           ]
         ],
@@ -5235,7 +5234,8 @@
             "x": -1.85,
             "z": -0.45,
             "type": "boden",
-            "h": 0.14,
+            "border": "stein",
+            "h": 0.05,
             "wc": 56,
             "n0": 9,
             "minr": 0.06,
@@ -5247,18 +5247,19 @@
           },
           {
             "id": "II",
-            "name": "Carciofi, Zucchini & Erbe",
+            "name": "Carciofi, Zucchini & Fico d'India",
             "x": 1.55,
             "z": -0.45,
             "type": "boden",
-            "h": 0.12,
+            "border": "stein",
+            "h": 0.05,
             "wc": 58,
             "n0": 8,
             "minr": 0.06,
             "rows": [
               "a.Y.YY",
               "ZZ..rr",
-              "e.R.mm"
+              "e.p.mm"
             ]
           }
         ],
@@ -7864,6 +7865,43 @@
         "colors": {
           "classic": "#8a9a5b",
           "paper": "#8a9a40"
+        },
+        "regions": [
+          "lig"
+        ]
+      },
+      "p": {
+        "k": "p",
+        "name": "Feigenkaktus",
+        "family": "Kakteen",
+        "yieldKg": 0.9,
+        "perennial": true,
+        "preDays": null,
+        "pik": false,
+        "harden": false,
+        "plan": [
+          {
+            "n": "Feigenkaktus (Fico d'India)",
+            "a": 1,
+            "m": 215,
+            "e": 366,
+            "hw": [
+              215,
+              305
+            ],
+            "s0": 0.75,
+            "s1": 1.3,
+            "root": [
+              15,
+              45
+            ],
+            "bio": "stauden"
+          }
+        ],
+        "rel": [],
+        "colors": {
+          "classic": "#6f9458",
+          "paper": "#629059"
         },
         "regions": [
           "lig"
@@ -12347,7 +12385,7 @@
           "id": "crops",
           "label": "crops + win",
           "status": "ok",
-          "detail": "26 Kulturen"
+          "detail": "27 Kulturen"
         },
         {
           "id": "birds",

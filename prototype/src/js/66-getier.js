@@ -291,7 +291,7 @@ const poopM = []; for (let q = 0; q < 6; q++) { const m = mkFlat(0.1, 0.083); m.
 
 // ---------- Hilfen: Boden, freie Plätze, Blickrichtung ----------
 const bedAt = (x, z) => BEDS.find((b) => Math.abs(x - b.x) < b.w / 2 && Math.abs(z - b.z) < b.d / 2);
-const groundY = (x, z) => { const b = bedAt(x, z); return b ? b.h : 0; };
+const groundY = (x, z) => { const b = bedAt(x, z); return b ? b.h : (typeof terraceY === 'function' ? terraceY(x, z) : 0); };
 const camRight = new THREE.Vector3();
 const faceTo = (m, dx, dz) => { const s = dx * camRight.x + dz * camRight.z; if (Math.abs(s) > 0.002) m.userData.face = s > 0 ? 1 : -1; };
 const showFlat = (m, x, y, z, tex) => {

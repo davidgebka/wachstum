@@ -30,7 +30,7 @@ Object.assign(STYLE.stile.papier, {
     mangelUrin: { leaf3: '@Holz', leaf4: '@B.l' },
     faeule: { leaf: '@Oliv.d', leaf2: '@Oliv.d', leaf3: '@Oliv.l', leaf4: '@Oliv.d', stem: '@Oliv.d' },
     formSchatten: '@K/0.13',
-    kultur: { T: '@R.l', b: '@G.d', M: '@Y', B: '@G.l', K: '@Li', C: '@Or', Z: '@LaubHerbst1', S: '@Gf', P: '@B.l', Q: '@Or.d', R: '@R.d', L: '@Teal', U: '@LaubL', Y: '@Laub', D: '@Wein.l', N: '@Laub.d', J: '@G', X: '@Oliv', A: '@LaubHerbst2', H: '@LaubJung', V: '@Wein', I: '@R', c: '@Li.d', t: '@Li.l', s: '@Teal.l', m: '@Laub.l', a: '@Teal.l', f: '@Gf', e: '@Wein', r: '@Teal', o: '@Oliv', d: '@Stein.l', y: '@LaubL', i: '@Wein', n: '@Teal', g: '@G' },
+    kultur: { T: '@R.l', b: '@G.d', M: '@Y', B: '@G.l', K: '@Li', C: '@Or', Z: '@LaubHerbst1', S: '@Gf', P: '@B.l', Q: '@Or.d', R: '@R.d', L: '@Teal', U: '@LaubL', Y: '@Laub', D: '@Wein.l', N: '@Laub.d', J: '@G', X: '@Oliv', A: '@LaubHerbst2', H: '@LaubJung', V: '@Wein', I: '@R', c: '@Li.d', t: '@Li.l', s: '@Teal.l', m: '@Laub.l', a: '@Teal.l', f: '@Gf', e: '@Wein', r: '@Teal', o: '@Oliv', p: '@G.l', d: '@Stein.l', y: '@LaubL', i: '@Wein', n: '@Teal', g: '@G' },
     nA: '@C.l',
     nB: '@Laub.l',
     nC: '@Teal',
@@ -180,7 +180,7 @@ Object.assign(STYLE.stile.papier, {
     vorschauGras: '@Rasen',
   },
   figuren: {
-    chr: { skin: ['@S.l', '@S', '@Sd', '@Haut4', '@Haut5', '@Haut6'], hairC: ['@K', '@B.d', '@B', '@Y.l', '@Grau', '@Or.d'], top: ['@Or', '@G.l', '@Bu', '@LaubHerbst1', '@Wein.l', '@Stein.l'], pantsC: ['@Bu.d', '@K.l', '@Laub.d', '@B.d'], boots: ['@G.d', '@Y', '@B', '@K.d'] },
+    chr: { skin: ['#fae0c8', '#f0c49b', '#dba074', '#b8784e', '#8c5432', '#543222'], hairC: ['@K', '@B.d', '@B', '@Y.l', '@Grau', '@Or.d'], top: ['@Or', '@G.l', '@Bu', '@LaubHerbst1', '@Wein.l', '@Stein.l'], pantsC: ['@Bu.d', '@K.l', '@Laub.d', '@B.d'], boots: ['@G.d', '@Y', '@B', '@K.d'] },
     mantel: { regen: '@Y', kalt: '@K.l' },
     handschuh: '@R.d',
     schal: ['@Bu', '@LaubHerbst2', '@LaubHerbst2', '@Wein.l', '@Bu', '@G.l'],

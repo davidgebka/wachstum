@@ -19,15 +19,62 @@ const darstTechnik = () => {
 };
 const darstHtml = () => {
   const pal = STYLE.paletteName || 'standard';
+  const maxN = STYLE.paletteMaxN || 0;
+  const custom = STYLE.paletteCustom || {};
+  const baseCols = STYLE.paletteBaseColors || [];
+  const lab = STYLE.labor && STYLE.labor[pal];
+  const baseLab = lab ? (lab.wie ? STYLE.labor[lab.wie] : lab) : null;
   const cards = darstPaletten().map((n) => {
     const sw = darstSwatches(n).map((c) => '<i style="background:' + esc(c) + '"></i>').join('');
     return '<button type="button" class="dsPalBtn" data-v="' + esc(n) + '" aria-pressed="' + (n === pal) + '"><span class="dsSw">' + sw + '</span><b>' + esc(darstLabel(n)) + '</b></button>';
   }).join('');
+  const countOpts = [[0, 'Alle'], [4, '4'], [8, '8'], [12, '12'], [16, '16'], [20, '20']];
+  const countBtns = countOpts.map(([n, t]) => '<button type="button" data-n="' + n + '" aria-pressed="' + (maxN === n) + '">' + t + '</button>').join('');
+  const swEdit = baseCols.map((c, i) => {
+    const cur = (custom[i] && /^#[0-9a-f]{6}$/i.test(custom[i])) ? custom[i] : c;
+    const tip = baseLab && baseLab.farben[i] ? baseLab.farben[i].info : 'Farbe ' + (i + 1);
+    return '<label class="dsEditSw" title="' + esc(tip) + '"><input type="color" data-i="' + i + '" value="' + esc(cur) + '"><span>' + esc(cur.toUpperCase()) + '</span></label>';
+  }).join('');
   return '<h2 id="dlgT">Darstellung</h2><div class="dsMenu">'
     + '<h3>Farbpalette</h3><div class="dsPalGrid" id="dsPal" role="group" aria-label="Farbpalette wählen">' + cards + '</div>'
-    + '<p class="dsHint">Die Gartenwelt läuft im Siebdruck-Stil ohne weiße Schnittkanten. Ein Palettenwechsel speichert den Garten und lädt die Seite neu.</p>'
+    + (baseCols.length ? '<h3>Farbanzahl (Reduktion)</h3><div class="cseg" id="dsCount" role="group" aria-label="Anzahl Farben">' + countBtns + '</div>'
+      + '<h3>Farbwerte bearbeiten (' + baseCols.length + ')</h3><div class="dsEditGrid" id="dsEdit">' + swEdit + '</div>'
+      + '<div class="dsActions"><button type="button" class="btn" id="dsApply">Übernehmen &amp; neu laden</button><button type="button" class="btn ghost" id="dsReset">Zurücksetzen</button><button type="button" class="btn ghost" id="dsCopy">JSON kopieren</button></div>' : '')
+    + '<p class="dsHint">Alle Regionen und 3D-Bauten nutzen die aktive Palette. Änderungen speichern den Garten und laden die Seite neu.</p>'
     + '<h3>Technik</h3><p class="dsHint" id="dsTechnik">' + esc(darstTechnik()) + '</p></div>';
 };
 ACT.darst = () => modal(darstHtml(), (el) => {
-  el.querySelectorAll('#dsPal button').forEach((b) => { b.onclick = () => { if (b.getAttribute('aria-pressed') === 'true') return; darstNeu(() => { localStorage.setItem('wachstum-palette', b.dataset.v); }); }; });
+  const draftCustom = Object.assign({}, STYLE.paletteCustom || {});
+  let draftN = STYLE.paletteMaxN || 0;
+  el.querySelectorAll('#dsPal button').forEach((b) => {
+    b.onclick = () => {
+      if (b.getAttribute('aria-pressed') === 'true') return;
+      darstNeu(() => { localStorage.setItem('wachstum-palette', b.dataset.v); localStorage.removeItem('wachstum-palette-custom'); localStorage.removeItem('wachstum-palette-n'); });
+    };
+  });
+  el.querySelectorAll('#dsCount button').forEach((b) => {
+    b.onclick = () => {
+      draftN = parseInt(b.dataset.n, 10) || 0;
+      el.querySelectorAll('#dsCount button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    };
+  });
+  el.querySelectorAll('#dsEdit input[type=color]').forEach((inp) => {
+    inp.oninput = () => {
+      draftCustom[inp.dataset.i] = inp.value;
+      const sp = inp.parentNode.querySelector('span'); if (sp) sp.textContent = inp.value.toUpperCase();
+    };
+  });
+  const ap = el.querySelector('#dsApply');
+  if (ap) ap.onclick = () => darstNeu(() => {
+    if (draftN > 0) localStorage.setItem('wachstum-palette-n', String(draftN)); else localStorage.removeItem('wachstum-palette-n');
+    if (Object.keys(draftCustom).length) localStorage.setItem('wachstum-palette-custom', JSON.stringify(draftCustom)); else localStorage.removeItem('wachstum-palette-custom');
+  });
+  const rs = el.querySelector('#dsReset');
+  if (rs) rs.onclick = () => darstNeu(() => { localStorage.removeItem('wachstum-palette-custom'); localStorage.removeItem('wachstum-palette-n'); });
+  const cp = el.querySelector('#dsCopy');
+  if (cp) cp.onclick = () => {
+    const base = (STYLE.paletteBaseColors || []).map((c, i) => draftCustom[i] || c);
+    const json = JSON.stringify({ palette: STYLE.paletteName, maxColors: draftN || base.length, colors: base }, null, 2);
+    try { navigator.clipboard.writeText(json); toast('Paletten-JSON kopiert.'); } catch (e) { console.log(json); toast('JSON in die Konsole ausgegeben.'); }
+  };
 });

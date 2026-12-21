@@ -13,7 +13,7 @@
 // Rasen nach Würmern), beere (pickt Beeren und Kirschen; Mönchsgrasmücke und Gimpel auch an der Hecke), kohl (frisst Kohlblätter),
 // nektar (trinkt Nektar). In Süddeutschland haben kohl und nektar niemand. pl: Mehrzahl für Sätze („Nistkasten für Meisen“)
 REGIONS.sued = {
-  n: 'Süddeutschland', gardenName: 'Mein Stückle', loc0: 'ulm',
+  n: 'Süddeutschland', gardenName: 'Mein Stückle', loc0: 'buchbach',
   trees: ['apfel', 'birne', 'kirsche', 'zwetschge'],
   crops: ['T', 'b', 'M', 'B', 'K', 'C', 'Z', 'S', 'P', 'Q', 'R', 'L', 'E', 'F', 'G', 'U', 'Y', 'D', 'N', 'J', 'X', 'A', 'H', 'V', 'I', 'c', 't', 's', 'm'],
   waterVessel: 'barrel',
@@ -52,10 +52,10 @@ REGIONS.sued = {
   shed: {
     wall: ['holz', 'blech', 'stein'], roof: ['flach', 'pult', 'sattel'], cover: ['well', 'trapez', 'holz', 'bitumen', 'faser'], door: ['einfach', 'doppel'], win: ['kein', 'klein', 'gross'],
     col: {
-      wall: [null, '#7a9a6a', '#5d7f9a', '#a8423a', '#e9e1cf', '#4a4a48'],
-      roof: [null, '#9c5b45', '#4c5a48', '#3d3f42', '#8c8f8c', '#7a5a3e'],
-      door: ['#7d5a3c', '#3f6b52', '#2f4f6f', '#a8423a', '#e9e1cf', '#3d3f42'],
-      frame: ['#f1ead8', '#3d3f42', '#7d5a3c', '#3f6b52']
+      wall: [null, '#9a9690', '#3d6597', '#8c5432', '#fae0c8', '#543222'],
+      roof: [null, '#8c5432', '#3d6597', '#543222', '#9a9690', '#8c5432'],
+      door: ['#8c5432', '#3d6597', '#3d6597', '#8c5432', '#fae0c8', '#543222'],
+      frame: ['#f5ebd2', '#543222', '#8c5432', '#3d6597']
     }
   },
   // Einfassung am Gartenrand: klassischer Jägerzaun nur entlang der Nordseite vor der Streuobstwiese
@@ -64,30 +64,30 @@ REGIONS.sued = {
   house: { kind: 'sued' },
   // Boden, Wege, Rasen: Erde der Beete (zwei Töne im Wechsel), Wegbelag, Rasen je Jahreszeit (win, spr, sum, dry, aut) und seitlicher Rand
   style: 'papier',
-  ground: { soil: ['#7a5b42', '#83634a'], path: '#e8dcc3', lawn: { win: '#a7b597', spr: '#b3d98a', sum: '#b9d39a', dry: '#d2cc8c', aut: '#b5b886', side: '#8fa970' } },
+  ground: { soil: ['#8c5432', '#8c5432'], path: '#fae0c8', lawn: { win: '#9ec466', spr: '#9ec466', sum: '#d9ccb0', dry: '#d9ccb0', aut: '#9ec466', side: '#9a9690' } },
   // Hintergrund und Licht: weiche Alb-/Voralpen-Hügel in Grüntönen mit sanftem Horizontdunst
   scene: {
-    sky: ['#e6ede0', '#26302b'], hemi: ['#ffffff', '#a89878'], sun: '#fff3dc', hill: ['#73966d', '#29382b'], haze: '#e4ebe0',
+    sky: ['#e8ecee', '#2b2422'], hemi: ['#e8ecee', '#9a9690'], sun: '#f5ebd2', hill: ['#9a9690', '#2b2422'], haze: '#e8ecee',
     hills: [
-      { d: 'M0 172 Q170 120 350 148 T720 126 Q875 106 1000 142 L1000 300 L0 300 Z', fill: '#b9ceb2', eve: '#273147', win: '#d3dce2', rain: '#bcc5be' },
-      { d: 'M0 206 Q220 158 430 188 T830 164 Q920 154 1000 176 L1000 300 L0 300 Z', fill: '#93b28c', eve: '#1f2839', win: '#bec9d1', rain: '#a2aea6' },
-      { d: 'M0 238 Q190 210 400 228 T770 216 Q915 208 1000 226 L1000 300 L0 300 Z', fill: '#6e9168', eve: '#171f2d', win: '#a9b5be', rain: '#8a968e' },
+      { d: 'M0 172 Q170 120 350 148 T720 126 Q875 106 1000 142 L1000 300 L0 300 Z', fill: '#d9ccb0', eve: '#2b2422', win: '#e8ecee', rain: '#d9ccb0' },
+      { d: 'M0 206 Q220 158 430 188 T830 164 Q920 154 1000 176 L1000 300 L0 300 Z', fill: '#9ec466', eve: '#2b2422', win: '#d9ccb0', rain: '#9a9690' },
+      { d: 'M0 238 Q190 210 400 228 T770 216 Q915 208 1000 226 L1000 300 L0 300 Z', fill: '#9a9690', eve: '#2b2422', win: '#9a9690', rain: '#9a9690' },
     ],
   },
   // Regionale Requisitenfarben (A1, E18): jede Region wählt ihre Regentonnen-/Zisternenfarben selbst
-  props: { barrel: '#3d6597', barrelRim: '#2a476d', scareCoats: ['#3d6597', '#3d862c', '#d45c2a', '#8c5530'], scareHats: ['#ecd49a', '#6e4226', '#2e6b22'] },
+  props: { barrel: '#3d6597', barrelRim: '#3d6597', scareCoats: ['#3d6597', '#3d862c', '#d45c2a', '#8c5432'], scareHats: ['#fae0c8', '#543222', '#3d862c'] },
   era: 'contemporary',
   monobloc: true,
   hedges: ['wild', 'hainbuche', 'liguster'],
   well: 'pumpe',
   deko: {
-    plastikstuhl: { n: 'Gartenstuhl', c: '#f2eee6', c2: '#cfc8b8' },
-    monobloc: { n: 'Weißer Monobloc', c: '#f4f2ec', c2: '#dbd6c8' },
-    holzbank: { n: 'Holzbank', c: '#9e744c', c2: '#7a5636' },
-    metalltisch: { n: 'Metalltisch', c: '#6f7c78', c2: '#4e5955' },
-    dusche: { n: 'Außendusche', c: '#c8b28e', c2: '#5f7078' },
-    regal: { n: 'Stahl-Holz-Regal', c: '#7a8084', c2: '#a67c52' },
-    brunnen: { n: 'Schwengelpumpe', c: '#3f5246', c2: '#8a857b' }
+    plastikstuhl: { n: 'Gartenstuhl', c: '#e8ecee', c2: '#d9ccb0' },
+    monobloc: { n: 'Weißer Monobloc', c: '#e8ecee', c2: '#d9ccb0' },
+    holzbank: { n: 'Holzbank', c: '#b8784e', c2: '#8c5432' },
+    metalltisch: { n: 'Metalltisch', c: '#9a9690', c2: '#3d6597' },
+    dusche: { n: 'Außendusche', c: '#dba074', c2: '#3d6597' },
+    regal: { n: 'Stahl-Holz-Regal', c: '#9a9690', c2: '#b8784e' },
+    brunnen: { n: 'Schwengelpumpe', c: '#543222', c2: '#9a9690' }
   },
   chr: { hats: [] },
   // Umgebungsgeräusche (92-klang.js): ferne Dorfkirche und abends Grillen im Sommer

@@ -50,7 +50,7 @@ const bauenItems = () => {
       solarN() ? ['Abend ansehen', 'Licht am Schuppen bei Dämmerung zeigen', run(() => eveSet(true))] : null
     ].filter(Boolean)],
     ['Möbel & Deko', [
-      ['Deko-Katalog öffnen', 'Stuhl, Bank, Tisch und Außendusche aufstellen', run(() => dekoDialog())],
+      ['Gartenausstattung öffnen', 'Pflanzkübel, Brunnen, Sitzplätze & Tische aufstellen', run(() => dekoDialog())],
       cz && MEAD.mesh && !FIG.mow ? ['Rasen mähen', 'Frischer Schnitt für Wiese und Kompost', run(() => { startMow(); })] : null
     ].filter(Boolean)]
   ];

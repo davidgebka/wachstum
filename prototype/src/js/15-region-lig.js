@@ -3,11 +3,11 @@
 // kein unbegrenzter Leitungswasser-Rückfall), Mokka-Pause, ligurischer Tier-/Namenswelt, Rezepten und
 // geprüften italienischen Sprechblasen (E7/E9). Menüs bleiben auf Deutsch.
 REGDEF.lig = (S) => ({
-  ...S, wip: false, ownLook: true, n: 'Ligurien', gardenName: 'Orto sulla fascia', loc0: 'genua',
+  ...S, wip: false, ownLook: true, n: 'Ligurien', gardenName: 'Orto sulla fascia', loc0: 'castellaro',
   trees: ['olive', 'feige', 'zitrone', 'birne'],
-  crops: ['T', 'b', 'a', 'f', 'e', 'r', 'o', 'Y', 'U', 'I', 'H', 'B', 'A', 'S', 'E', 'C', 'Z', 'L', 'D', 'N', 'J', 'M', 'R', 't', 's', 'm'],
+  crops: ['T', 'b', 'a', 'f', 'e', 'r', 'o', 'p', 'Y', 'U', 'I', 'H', 'B', 'A', 'S', 'E', 'C', 'Z', 'L', 'D', 'N', 'J', 'M', 'R', 't', 's', 'm'],
   waterVessel: 'cistern',
-  pergola: { x: 2.55, z: -1.95, y: 0.34, w: 2.9, d: 1.5, h: 1.85, wood: '#7d6245', leaf: '#637e4a', leaf2: '#7c9660' },
+  pergola: { x: 2.55, z: -1.95, y: 0.34, w: 2.9, d: 1.5, h: 1.85, wood: '#8c5432', leaf: '#3d862c', leaf2: '#9a9690' },
   labels: {
     tank: 'Zisterne (Cisterna)', tankPl: 'Zisternen',
     tankCrack: ' Die Zisterne hat einen Riss im Putz.',
@@ -20,25 +20,25 @@ REGDEF.lig = (S) => ({
   g0: () => ({
     name: 'Orto sulla fascia',
     lawn: { w: 10.2, d: 5.2 },
-    loc: 'genua',
+    loc: 'castellaro',
     trees: [
       Object.assign(olive0(), { x: -4.2, z: 0.45 }),
       Object.assign(lemon0(), { x: 3.75, z: -0.4 })
     ],
     shed: {
       x: -3.65, z: 1.5,
-      kit: { size: 'mittel', wall: 'stein', roof: 'sattel', cover: 'ziegel', door: 'einfach', win: 'gross', col: { wall: '#e4c28f', roof: '#b55d3a', door: '#3f6b52', frame: '#3f6b52' }, solar: 0 }
+      kit: { size: 'mittel', wall: 'stein', roof: 'sattel', cover: 'ziegel', door: 'einfach', win: 'gross', col: { wall: '#f0c49b', roof: '#d45c2a', door: '#3d6597', frame: '#3d6597' }, solar: 0 }
     },
     heap: { x: -3.95, z: -0.45 },
     // kein heap2 — schlanke Terrasse!
-    // Ardesia-Schieferweg: Hauptachse zwischen den Beeten + Stichweg zur dreistufigen Steintreppe
+    // Rustikale Schiefer-/Naturstein-Trittplatten: Hauptachse zwischen den Beeten + Stichweg zur Treppe
     paths: [
-      [-0.15, 0.45, 7.6, 0.52],
-      [-0.15, -0.45, 0.72, 1.35]
+      [-0.15, 0.45, 7.6, 0.56],
+      [-0.15, -0.45, 0.78, 1.35]
     ],
     beds: [
-      { id: 'I', name: 'Basilico & Pomodori', x: -1.85, z: -0.45, type: 'boden', h: 0.14, wc: 56, n0: 9, minr: 0.06, rows: ['TTT.TT', 'bTb.bT', 'eb..be'] },
-      { id: 'II', name: 'Carciofi, Zucchini & Erbe', x: 1.55, z: -0.45, type: 'boden', h: 0.12, wc: 58, n0: 8, minr: 0.06, rows: ['a.Y.YY', 'ZZ..rr', 'e.R.mm'] }
+      { id: 'I', name: 'Basilico & Pomodori', x: -1.85, z: -0.45, type: 'boden', border: 'stein', h: 0.05, wc: 56, n0: 9, minr: 0.06, rows: ['TTT.TT', 'bTb.bT', 'eb..be'] },
+      { id: 'II', name: 'Carciofi, Zucchini & Fico d\'India', x: 1.55, z: -0.45, type: 'boden', border: 'stein', h: 0.05, wc: 58, n0: 8, minr: 0.06, rows: ['a.Y.YY', 'ZZ..rr', 'e.p.mm'] }
     ],
     deko: [
       { id: 'dk_lig1', k: 'holzbank', x: 2.55, z: -2.35, y: 0.34, r: 0 },
@@ -53,7 +53,7 @@ REGDEF.lig = (S) => ({
     Q: [105, 165], R: [1, 1], L: [75, 190], U: [105, 175], Y: [100, 180], D: [35, 290],
     N: [25, 120], J: [50, 220], X: [65, 215], A: [60, 220], H: [40, 140], V: [75, 195],
     I: [110, 175], c: [60, 290], t: [60, 290], s: [60, 290], m: [60, 290],
-    a: [1, 1], f: [185, 260], e: [110, 170], r: [1, 1], o: [1, 1]
+    a: [1, 1], f: [185, 260], e: [110, 170], r: [1, 1], o: [1, 1], p: [1, 1]
   },
   // Nachbarschaftskatzen (aus docs/regionen/ligurien.txt)
   cats: [
@@ -69,59 +69,54 @@ REGDEF.lig = (S) => ({
     def: { hund: { n: 'Lucky', fur: 'braun', size: 'mittel', ears: 'steh' }, katze: { n: 'Nina', fur: 'weiss' } },
     names: { hund: ['Lucky', 'Luna', 'Argo', 'Leo', 'Kira', 'Jack'], katze: ['Nina', 'Coco', 'Oreste', 'Peppino', 'Tigra', 'Briciola'] }
   },
-  // Hütte: warmer Kalkputz / Ocker-Bruchstein, echtes Terrakotta-Dach (#b55d3a), grüne Fensterläden
+  // Hütte: warmer Kalkputz / Ocker-Bruchstein, echtes Terrakotta-Dach (#d45c2a), grüne Fensterläden
   shed: {
     wall: ['stein'], roof: ['sattel', 'pult'], cover: ['ziegel', 'ardesia'], door: ['einfach', 'doppel'], win: ['klein', 'gross'],
     col: {
-      wall: ['#e4c28f', '#d9a88c', '#ead7b0', '#cfbfa3'],
-      roof: ['#b55d3a', '#a35132', '#c4744c'],
-      door: ['#3f6b52', '#6e5239', '#4f5d52', '#3a576e'],
-      frame: ['#3f6b52', '#f1ead8', '#6e5239']
+      wall: ['#f0c49b', '#dba074', '#d9ccb0', '#d9ccb0'],
+      roof: ['#d45c2a', '#8c5432', '#b8784e'],
+      door: ['#3d6597', '#8c5432', '#3d6597', '#3d6597'],
+      frame: ['#3d6597', '#f5ebd2', '#8c5432']
     },
-    kit: { wall: 'stein', roof: 'sattel', cover: 'ziegel', door: 'einfach', win: 'gross', col: { wall: '#e4c28f', roof: '#b55d3a', door: '#3f6b52', frame: '#3f6b52' } }
+    kit: { wall: 'stein', roof: 'sattel', cover: 'ziegel', door: 'einfach', win: 'gross', col: { wall: '#f0c49b', roof: '#d45c2a', door: '#3d6597', frame: '#3d6597' } }
   },
   edge: 'keine',
   house: {
     kind: 'lig', terraceY: 0.34, terraceD: 1.70
   },
   style: 'papier',
-  // Rotbraune Mittelmeer-Erde, Levante-Schiefer (ardesia), warm-olivgrüner Rasen
-  ground: { soil: ['#7c4b32', '#87543a'], path: '#626b70', lawn: { win: '#adb58c', spr: '#b4c98b', sum: '#bfc990', dry: '#d8c98a', aut: '#beb682', side: '#9aa07a' } },
-  // Hintergrund: leuchtender Mittelmeer-Horizont (Mar Ligure) und gestaffelte Oliven-Terrassen (fasce)
+  // Kein Rasen in Ligurien: trockene Mittelmeer-Erde mit Kalkstein-Schotter und flachen Naturstein-Trittplatten
+  ground: { noLawn: true, soil: ['#8c5432', '#8c5432'], path: '#9a9690', lawn: { win: '#9a9690', spr: '#dba074', sum: '#dba074', dry: '#d9ccb0', aut: '#dba074', side: '#9a9690' } },
+  // Minimaler flacher Zwei-Farben-Horizont (Himmel & Erde)
   scene: {
-    sky: ['#d8e8ec', '#1e2c3e'], hemi: ['#fff5e4', '#b8a07e'], sun: '#ffebca', hill: ['#8ca894', '#2e3e38'], haze: '#e7ece2',
-    hills: [
-      { d: 'M0 162 L1000 162 L1000 300 L0 300 Z', fill: '#88b6cb', eve: '#1d2f48', win: '#a6c1d0', rain: '#8fa4ad' },
-      { d: 'M0 192 Q150 154 310 176 Q510 142 720 172 Q880 150 1000 170 L1000 300 L0 300 Z', fill: '#a4ba9e', eve: '#1f2b3a', win: '#b2c0c4', rain: '#97a6a2' },
-      { d: 'M0 226 L180 226 L180 234 L410 234 L410 226 L690 226 L690 234 L1000 230 L1000 300 L0 300 Z', fill: '#859c7c', eve: '#18212f', win: '#95a5aa', rain: '#7e8e89' },
-    ],
+    sky: ['#e8ecee', '#2b2422'], hemi: ['#f5ebd2', '#9a9690'], sun: '#f5ebd2'
   },
   // Harmonische ligurische Kalkstein-/Terrakotta-/Olivfarben (keine schwarzen Zebra-Blöcke!)
   props: {
-    wallStones: ['#d6ccb4', '#c7bb9f', '#ddd4be', '#b8ab8e', '#cfc0a2', '#beb39b'],
-    wallBase: '#8f826a',
-    slabBot: '#7c6b53',
-    treeLeaf: '#6f8756',
-    compostWall: '#a89a82',
-    compostTop: '#6d5c46',
-    barrel: '#b86c43',
-    barrelRim: '#8c4e2e',
-    barrelTop: '#6e8c96',
-    scareCoats: ['#d45c2a', '#f2e4c2', '#4c7a52', '#3d6597'],
-    scareHats: ['#ecd49a', '#a6653e', '#5b4636']
+    wallStones: ['#d9ccb0', '#d9ccb0', '#d9ccb0', '#dba074', '#d9ccb0', '#dba074'],
+    wallBase: '#9a9690',
+    slabBot: '#8c5432',
+    treeLeaf: '#3d862c',
+    compostWall: '#9a9690',
+    compostTop: '#8c5432',
+    barrel: '#b8784e',
+    barrelRim: '#8c5432',
+    barrelTop: '#9a9690',
+    scareCoats: ['#d45c2a', '#fae0c8', '#3d862c', '#3d6597'],
+    scareHats: ['#f0c49b', '#b8784e', '#543222']
   },
   era: '1990s',
   monobloc: true,
   hedges: ['rosmarin', 'oleander', 'zypresse'],
   well: 'pozzo',
   deko: {
-    plastikstuhl: { n: 'Eisenstuhl', c: '#4b6658', c2: '#364a40' },
-    monobloc: { n: 'Sedia Monobloc', c: '#f4f2ec', c2: '#d8d2c4' },
-    holzbank: { n: 'Steinbank', c: '#d8d0bc', c2: '#ada28c' },
-    metalltisch: { n: 'Mosaiktisch', c: '#e0c094', c2: '#4b736c' },
-    dusche: { n: 'Mauerdusche', c: '#d4a36e', c2: '#6d827a' },
-    regal: { n: 'Terrakotta-Regal', c: '#4b6658', c2: '#c4744c' },
-    brunnen: { n: 'Steinbrunnen (Pozzo)', c: '#cfc3a8', c2: '#4b5652' }
+    plastikstuhl: { n: 'Eisenstuhl', c: '#3d6597', c2: '#543222' },
+    monobloc: { n: 'Sedia Monobloc', c: '#e8ecee', c2: '#d9ccb0' },
+    holzbank: { n: 'Steinbank', c: '#d9ccb0', c2: '#9a9690' },
+    metalltisch: { n: 'Mosaiktisch', c: '#f0c49b', c2: '#3d6597' },
+    dusche: { n: 'Mauerdusche', c: '#dba074', c2: '#9a9690' },
+    regal: { n: 'Terrakotta-Regal', c: '#3d6597', c2: '#b8784e' },
+    brunnen: { n: 'Steinbrunnen (Pozzo)', c: '#d9ccb0', c2: '#3d6597' }
   },
   // Kleidung: Strohhut, Sonnenhut, Kappe, Regenkapuze + eigenes Standard-Outfit (docs/regionen/ligurien.txt Abschnitt 10)
   chr: {
@@ -365,10 +360,12 @@ REGDEF.lig = (S) => ({
   listSep: ' e ',
   cropNames: {
     T: 'pomodori', b: 'basilico', a: 'carciofi', f: 'finocchi', e: 'melanzane', r: 'rosmarino',
-    o: 'origano', Y: 'zucchine', U: 'cetrioli', I: 'peperoni', H: 'piselli', B: 'fagioli',
+    o: 'origano', p: 'fico d\'India', Y: 'zucchine', U: 'cetrioli', I: 'peperoni', H: 'piselli', B: 'fagioli',
     A: 'bietole', S: 'insalata', E: 'lattuga', C: 'carote', Z: 'cipolle', L: 'porri',
     D: 'ravanelli', N: 'spinaci', J: 'prezzemolo', M: 'fiori', R: 'fragole', t: 'timo',
     s: 'salvia', m: 'menta', P: 'patate', Q: 'zucca', K: 'cavolo', X: 'aneto', V: 'barbabietole',
-    c: 'erba cipollina', d: 'daikon', y: 'edamame', i: 'shiso', n: 'cipollotto', g: 'komatsuna', G: 'sovescio', F: 'fave'
+    c: 'erba cipollina', d: 'daikon', y: 'edamame', i: 'shiso', n: 'cipollotto', g: 'komatsuna', G: 'sovescio', F: 'fave',
+    olive: 'olive', feige: 'fichi', zitrone: 'limoni', birne: 'pere', apfel: 'mele',
+    kirsche: 'ciliegie', zwetschge: 'prugne', kaki: 'cachi', yuzu: 'yuzu', ume: 'ume'
   }
 });

@@ -4,7 +4,7 @@
 // dunkles Holz & Kawara-Ziegel, Bambuszaun, Yo-Pentatonik mit Koto & Furin, Uguisu & Mejiro,
 // Onigiri-Tee-Pause, 10 Tōhoku-Rezepte, 20 Ziele, 4 Kapitel und geprüfte japanische Sprechblasen (E7/E9).
 REGDEF.jp = (S) => ({
-  ...S, wip: false, ownLook: true, n: 'Japan', gardenName: '東北の畑', loc0: 'morioka',
+  ...S, wip: false, ownLook: true, n: 'Japan', gardenName: '東北の畑', loc0: 'komori',
   trees: ['kaki', 'yuzu', 'ume', 'apfel'],
   crops: ['T', 'b', 'd', 'y', 'i', 'n', 'g', 'U', 'Y', 'I', 'Q', 'P', 'C', 'Z', 'S', 'B', 'K', 'R', 'M', 'A', 'H', 'D', 'N', 'J', 'c', 'm'],
   waterVessel: 'barrel',
@@ -20,14 +20,14 @@ REGDEF.jp = (S) => ({
   g0: () => ({
     name: '東北の畑',
     lawn: { w: 9.4, d: 6.4 },
-    loc: 'morioka',
+    loc: 'komori',
     trees: [
       kaki0(),
       yuzu0()
     ],
     shed: {
       x: -3.45, z: -0.15,
-      kit: { size: 'mittel', wall: 'holz', roof: 'sattel', cover: 'kawara', door: 'einfach', win: 'klein', col: { wall: '#b58250', roof: '#5a6369', door: '#9c6d42', frame: '#ece7dc' }, solar: 0 }
+      kit: { size: 'mittel', wall: 'holz', roof: 'sattel', cover: 'kawara', door: 'einfach', win: 'klein', col: { wall: '#b8784e', roof: '#3d6597', door: '#b8784e', frame: '#f5ebd2' }, solar: 0 }
     },
     heap: { x: -3.85, z: 2.0 },
     paths: [
@@ -102,40 +102,40 @@ REGDEF.jp = (S) => ({
   shed: {
     wall: ['holz', 'blech'], roof: ['sattel', 'pult'], cover: ['kawara', 'holz', 'well', 'trapez'], door: ['einfach'], win: ['kein', 'klein'],
     col: {
-      wall: ['#b58250', '#9c6d42', '#4a3a2e', null],
-      roof: ['#5a6369', '#3d3f42', null],
-      door: ['#9c6d42', '#b58250', '#3b2f27'],
-      frame: ['#ece7dc', '#9c6d42']
+      wall: ['#b8784e', '#b8784e', '#543222', null],
+      roof: ['#3d6597', '#543222', null],
+      door: ['#b8784e', '#b8784e', '#2b2422'],
+      frame: ['#f5ebd2', '#b8784e']
     },
-    kit: { wall: 'holz', roof: 'sattel', cover: 'kawara', door: 'einfach', win: 'klein', col: { wall: '#b58250', roof: '#5a6369', door: '#9c6d42', frame: '#ece7dc' } }
+    kit: { wall: 'holz', roof: 'sattel', cover: 'kawara', door: 'einfach', win: 'klein', col: { wall: '#b8784e', roof: '#3d6597', door: '#b8784e', frame: '#f5ebd2' } }
   },
   edge: 'keine',
   house: {
     x: 0, w: 4.6, d: 1.55, porchD: 0.9, porchY: 0.24
   },
   style: 'papier',
-  ground: { soil: ['#5e4636', '#664d3b'], path: '#a89a86', lawn: { win: '#9aab84', spr: '#82b56e', sum: '#6ea35a', dry: '#a9b578', aut: '#99a86b', side: '#527844' } },
+  ground: { soil: ['#543222', '#8c5432'], path: '#9a9690', lawn: { win: '#9a9690', spr: '#9ec466', sum: '#6bb340', dry: '#9ec466', aut: '#9a9690', side: '#3d862c' } },
   scene: {
-    sky: ['#dfece8', '#22302c'], hemi: ['#f6fbff', '#8ea082'], sun: '#fff5e0', hill: ['#5b8058', '#273b2c'], haze: '#e2ebe6',
+    sky: ['#e8ecee', '#2b2422'], hemi: ['#e8ecee', '#9a9690'], sun: '#f5ebd2', hill: ['#3d862c', '#2b2422'], haze: '#e8ecee',
     hills: [
-      { d: 'M0 174 Q140 128 290 150 Q450 112 610 142 Q790 98 1000 138 L1000 300 L0 300 Z', fill: '#a9c2ad', eve: '#24303f', win: '#cad6da', rain: '#9cb0a6' },
-      { d: 'M0 202 Q180 156 370 182 Q570 138 760 170 Q890 148 1000 168 L1000 300 L0 300 Z', fill: '#7f9e7e', eve: '#1d2734', win: '#b2c2c6', rain: '#7d9286' },
-      { d: 'M0 232 Q210 198 440 218 Q680 188 1000 214 L1000 300 L0 300 Z', fill: '#5d7e5c', eve: '#161f29', win: '#96aab0', rain: '#617568' },
+      { d: 'M0 174 Q140 128 290 150 Q450 112 610 142 Q790 98 1000 138 L1000 300 L0 300 Z', fill: '#9ec466', eve: '#2b2422', win: '#d9ccb0', rain: '#9a9690' },
+      { d: 'M0 202 Q180 156 370 182 Q570 138 760 170 Q890 148 1000 168 L1000 300 L0 300 Z', fill: '#9a9690', eve: '#2b2422', win: '#d9ccb0', rain: '#9a9690' },
+      { d: 'M0 232 Q210 198 440 218 Q680 188 1000 214 L1000 300 L0 300 Z', fill: '#3d862c', eve: '#1c1716', win: '#9a9690', rain: '#3d6597' },
     ],
   },
-  props: { barrel: '#4c5e5a', barrelRim: '#2f3d3a', scareCoats: ['#243554', '#5c7066', '#a6653e'], scareHats: ['#dfc487', '#4c5e5a'] },
+  props: { barrel: '#3d6597', barrelRim: '#2b2422', scareCoats: ['#2b2422', '#3d6597', '#b8784e'], scareHats: ['#f0c49b', '#3d6597'] },
   era: '1980s',
   monobloc: true,
   hedges: ['kamelie', 'tee', 'azalee'],
   well: 'ido',
   deko: {
-    plastikstuhl: { n: 'Klappstuhl', c: '#5c6b5f', c2: '#3f4a41' },
-    monobloc: { n: 'Monobloc-Stuhl', c: '#f2f0ea', c2: '#d4d0c5' },
-    holzbank: { n: 'Holzbank (Engawa)', c: '#6e523a', c2: '#4d3826' },
-    metalltisch: { n: 'Teetisch', c: '#826b54', c2: '#5a4938' },
-    dusche: { n: 'Gartenbrause', c: '#7c8a84', c2: '#4e5a56' },
-    regal: { n: 'Zedern-Bambus-Regal', c: '#6e523a', c2: '#94a268' },
-    brunnen: { n: 'Holzbrunnen (Ido)', c: '#5a4636', c2: '#3d3f42' }
+    plastikstuhl: { n: 'Klappstuhl', c: '#3d6597', c2: '#543222' },
+    monobloc: { n: 'Monobloc-Stuhl', c: '#e8ecee', c2: '#d9ccb0' },
+    holzbank: { n: 'Holzbank (Engawa)', c: '#8c5432', c2: '#543222' },
+    metalltisch: { n: 'Teetisch', c: '#8c5432', c2: '#543222' },
+    dusche: { n: 'Gartenbrause', c: '#9a9690', c2: '#3d6597' },
+    regal: { n: 'Zedern-Bambus-Regal', c: '#8c5432', c2: '#9a9690' },
+    brunnen: { n: 'Holzbrunnen (Ido)', c: '#543222', c2: '#543222' }
   },
   // Regionale Kleidung: Indigo-Noragi / Monpe mit Sugegasa-Riedhut (docs/regionen/tohoku.txt Abschnitt 11)
   chr: {
@@ -329,6 +329,8 @@ REGDEF.jp = (S) => ({
     U: 'きゅうり', Y: 'ズッキーニ', I: 'ピーマン', Q: 'かぼちゃ', P: 'じゃがいも',
     C: 'にんじん', Z: 'たまねぎ', S: 'レタス', B: 'いんげん', K: 'キャベツ', R: 'いちご',
     M: '花', A: 'ふだん草', H: 'えんどう', D: 'ラディッシュ', N: 'ほうれん草', J: 'パセリ',
-    c: 'チャイブ', m: 'ミント'
+    c: 'チャイブ', m: 'ミント',
+    olive: 'オリーブ', feige: 'いちじく', zitrone: 'レモン', birne: 'なし', apfel: 'りんご',
+    kirsche: 'さくらんぼ', zwetschge: 'すもも', kaki: 'かき', yuzu: 'ゆず', ume: 'うめ'
   }
 });
