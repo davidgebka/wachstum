@@ -55,6 +55,7 @@ const probe = (page, bild) => page.evaluate((bild) => window.__api.tx((o) => {
   Object.keys(TREES3).forEach((id) => { if (TREES3[id].fade > 0.5) setOwner(TREES3[id].g, 'tree:' + id); });
   o.objCands().forEach(([m, k]) => setOwner(m, 'obj:' + (k === 'fig' ? 'fig' : k)));
   o.tapList().forEach(([m]) => setOwner(m, 'tier'));
+  if (o.KT && o.KT.an && o.KT.E) o.KT.E.forEach((e) => { if (e.cur && e.ins[e.cur]) setOwner(e.ins[e.cur].g, 'tier'); });
   const names = ['none'], idOf = (k) => { let i = names.indexOf(k); if (i < 0) { names.push(k); i = names.length - 1; } return i; };
   const col = (i) => new T.Color((i * 53 % 251 + 1) / 255, (i * 97 % 241 + 1) / 255, (i * 29 % 239 + 1) / 255);
   const saved = [];

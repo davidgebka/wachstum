@@ -11,7 +11,7 @@ const KT = (() => {
   const TAU = Math.PI * 2, D = Math.PI / 180, ZS = 0.012;
   // Körperlänge im Spiel (Weltmaß). Die Mockup-Maße (echte Größe mal 1,5) wären hier winzig: die Spielfigur ist 0,6 hoch für 1,6 m, der höchste Zoom (2400 Pixel je Meter)
   // machte einen Marienkäfer nur 11 Pixel lang. Darum bleiben es die bisherigen Spielgrößen der Sprites (nicht größer als vorher), Verhältnisse wie im Mockup.
-  const GROESSE = { marienkaefer: 0.05, biene: 0.065, hummel: 0.07, schnecke: 0.1, wurm: 0.11, zitronenfalter: 0.085, pfau: 0.09, kohl: 0.085 };
+  const GROESSE = { marienkaefer: 0.068, biene: 0.088, hummel: 0.092, schnecke: 0.13, wurm: 0.145, zitronenfalter: 0.11, pfau: 0.115, kohl: 0.11 };
   const PX_PUNKT = 5, PX_EINFACH = 16, HYS = 1.15, PX_MIN = 2.5;
   const PC = STYLE.g('tierpapier'), SPEC = KLEIN_SPEC;
   let RM = null; // Farbmaterial des Tiers, das gerade gebaut wird
