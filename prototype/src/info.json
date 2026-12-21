@@ -1,15 +1,24 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.19",
-  "datum": "2026-12-20",
+  "version": "0.20",
+  "datum": "2026-12-21",
   "neu": [
-    "Hybrid-Welt im Siebdruck-Stil: matte 3D-Bäume und -Hecken, tiefdunkle Kohlebeete, eine kühle Überdruck-Schattenfarbe und eine geschichtete Diorama-Platte ohne weiße Schnittkanten.",
-    "Neue native 2D-Gärtnerin mit echtem Seitenprofil, Frisuren, Bärten, Brillen, Hüten (auch regional), Kleidung, Mustern, Schuhen und Werkzeuggürtel – sofort sichtbar in Vorschau und Spiel.",
-    "Kräftige Pflanzen nach biologischer Logik (Keimblätter, Monokot-Speere, Knollen-Austrieb, Jungpflanzen, Stauden), flache 2D-Vogelscheuche (0,9 m), scharfe Tiere und Randbüschel entlang Beeten und Wegen als Mähsignal.",
-    "Abend- und Nachtlicht mit Mond, Sternen, Glühwürmchen, leuchtendem Schuppenfenster und regionalen Hügelsilhouetten sowie ruhiger Papier-Oberfläche und Stempel-Kompasswürfel.",
-    "Aufgeräumte Bedienung: Der Folgen-Knopf steuert nur noch die Kamera, das doppelte „Zuschauen“ ist weg (jetzt nur noch oben rechts in der Stufenwahl)."
+    "Überarbeitete Gärtnerin im weichen Papierschnitt-Stil: rundere Gesichts- und Haarformen, klarer Hals und Kragen, lebendige 3/4-Ansichten im Garten sowie sauber sitzende Mäntel, Latzhosen-Träger auf dem Rücken und Werkzeuge.",
+    "Hund und Katzen passen jetzt im selben Papierschnitt-Stil direkt zur Gärtnerin – mit weichen Bewegungen beim Gehen, Sitzen, Schlafen, Graben und Bauch-Streicheln sowie wählbaren Ohren, Ruten und Fellmustern.",
+    "Auch in Hock- und Grabposen bleiben Figuren und Werkzeuge sauber zusammengesetzt; neue Katalog-Optionen lassen sich künftig nach demselben Stil ergänzen."
   ],
   "frueher": [
+    {
+      "version": "0.19",
+      "datum": "2026-12-20",
+      "neu": [
+        "Hybrid-Welt im Siebdruck-Stil: matte 3D-Bäume und -Hecken, tiefdunkle Kohlebeete, eine kühle Überdruck-Schattenfarbe und eine geschichtete Diorama-Platte ohne weiße Schnittkanten.",
+        "Neue native 2D-Gärtnerin mit echtem Seitenprofil, Frisuren, Bärten, Brillen, Hüten (auch regional), Kleidung, Mustern, Schuhen und Werkzeuggürtel – sofort sichtbar in Vorschau und Spiel.",
+        "Kräftige Pflanzen nach biologischer Logik (Keimblätter, Monokot-Speere, Knollen-Austrieb, Jungpflanzen, Stauden), flache 2D-Vogelscheuche (0,9 m), scharfe Tiere und Randbüschel entlang Beeten und Wegen als Mähsignal.",
+        "Abend- und Nachtlicht mit Mond, Sternen, Glühwürmchen, leuchtendem Schuppenfenster und regionalen Hügelsilhouetten sowie ruhiger Papier-Oberfläche und Stempel-Kompasswürfel.",
+        "Aufgeräumte Bedienung: Der Folgen-Knopf steuert nur noch die Kamera, das doppelte „Zuschauen“ ist weg (jetzt nur noch oben rechts in der Stufenwahl)."
+      ]
+    },
     {
       "version": "0.18",
       "datum": "2026-12-20",
@@ -88,7 +97,6 @@
     }
   ],
   "geplant": [
-    "Aufräumen nach dem neuen Look: Figur-Editor, Folgen-Knopf, Hecken, Schatten und eine einheitliche Bedienung.",
     "Eine Weltkarte mit allen Gärten, Kleidung, Zielen und einem Naturbuch.",
     "Neue Regionen, eine nach der anderen: Ligurien, Japan (Tōhoku) und Island mit einem Gewächshaus.",
     "Später: Hühner, Laufenten und vielleicht Ziege oder Schaf; Frühbeet und Gewächshaus; Samen, Jungpflanzen oder veredelte Pflanzen kaufen."
