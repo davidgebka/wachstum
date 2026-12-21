@@ -34,6 +34,12 @@ def audit_page(page, label, check_small=False):
             if (!el.closest('.chips') && !el.closest('#strip') && (r.right > vw + 2 || r.left < -2)) {
                 clipped.push({ id: el.id || el.className, l: Math.round(r.left), r: Math.round(r.right), vw });
             }
+            if (txt && el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 2 && getComputedStyle(el).overflow !== 'visible') {
+                clipped.push({ id: el.id || el.className, txt: txt.slice(0, 20), sw: el.scrollWidth, cw: el.clientWidth });
+            }
+            if (txt && el.closest('#modeSeg') && el.scrollWidth > el.clientWidth + 1) {
+                clipped.push({ id: 'modeSeg:' + txt, sw: el.scrollWidth, cw: el.clientWidth });
+            }
         });
         const rects = [];
         ['.bedLbl', '#czNav', '#czNav2', '#czTools', '#czKorb', '#czVogel', '#cubeBox', '#pausePill'].forEach(sel => {
@@ -45,7 +51,6 @@ def audit_page(page, label, check_small=False):
         });
         const overlaps = [];
         for (let i = 0; i < rects.length; i++) for (let j = i + 1; j < rects.length; j++) {
-            if (rects[i].sel.startsWith('.bedLbl') && rects[j].sel.startsWith('.bedLbl')) continue;
             const A = rects[i].r, B = rects[j].r;
             const ox = Math.min(A.r, B.r) - Math.max(A.l, B.l);
             const oy = Math.min(A.b, B.b) - Math.max(A.t, B.t);

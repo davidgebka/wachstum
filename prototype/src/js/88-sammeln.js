@@ -2,7 +2,12 @@
 const dlg = $('#dlg');
 let dlgClose = null;
 // eine Form für alle Dialoge: Titel oben, „×“ rechts oben, Inhalt, Handlung unten rechts; Esc und Tipp auf den Hintergrund schließen
-const dlgHead = (root) => { const h = root.querySelector('h2'), x = '<button class="dlgX" data-x="close" aria-label="Schließen">×</button>'; if (!h) { root.insertAdjacentHTML('afterbegin', '<div class="dlgHead">' + x + '</div>'); return; } const w = document.createElement('div'); w.className = 'dlgHead'; h.before(w); w.append(h); w.insertAdjacentHTML('beforeend', x); };
+const dlgHead = (root) => {
+  const h = root.querySelector('h2'), x = '<button class="dlgX" data-x="close" aria-label="Schließen">×</button>';
+  if (!h) { root.insertAdjacentHTML('afterbegin', '<div class="dlgHead">' + x + '</div>'); return; }
+  if (h.closest('.wkTop')) { root.insertAdjacentHTML('afterbegin', '<button class="dlgX" data-x="close" aria-label="Schließen" style="position:absolute;top:12px;right:12px;margin:0;z-index:5">×</button>'); return; }
+  const w = document.createElement('div'); w.className = 'dlgHead'; h.before(w); w.append(h); w.insertAdjacentHTML('beforeend', x);
+};
 const modal = (html, bind, onClose) => { dlg.classList.remove('wide'); $('#dlgIn').innerHTML = html; dlgHead($('#dlgIn')); dlgClose = onClose || null; if (bind) bind($('#dlgIn')); if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; $('#dlgIn').scrollTop = 0; };
 dlg.addEventListener('click', (e) => { if (e.target === dlg || (e.target.closest && e.target.closest('[data-x="close"]'))) dlg.close(); });
 dlg.addEventListener('close', () => { if (dlgClose) { const f = dlgClose; dlgClose = null; f(); } });

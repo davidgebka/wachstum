@@ -15,7 +15,7 @@ html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:15px/1.45 Manrope,system-ui,sans-serif;overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-#app{height:100%;display:grid;grid-template-columns:minmax(0,1fr) clamp(368px,28vw,420px)}
+#app{height:100%;display:grid;grid-template-columns:minmax(0,1fr) clamp(388px,29vw,436px)}
 #stage{position:relative;overflow:hidden;background:var(--scene);touch-action:none}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 .top{position:absolute;left:16px;top:10px;right:150px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;pointer-events:none}
@@ -87,19 +87,19 @@ aside{background:var(--panel);border-left:1.5px solid var(--frame);display:flex;
 .sec{padding:14px 18px;display:flex;flex-direction:column;gap:12px}
 #secPlant{overflow:auto;flex:1}
 #secTime{border-top:1.5px solid var(--line);flex:none;position:relative}
-#wheelTog{position:absolute;right:12px;top:8px;width:32px;height:32px;border-radius:9px;border:1.5px solid var(--frame);background:var(--panel);display:grid;place-items:center;padding:0;z-index:1}
+#wheelTog{position:absolute;right:10px;top:6px;width:30px;height:30px;border-radius:9px;border:1.5px solid var(--frame);background:var(--panel);display:grid;place-items:center;padding:0;z-index:2}
 #wheelTog svg{width:16px;height:16px;transition:transform .2s}#secTime.min #wheelTog svg{transform:rotate(180deg)}
-#secTime.min .wheelRow{display:none}#secTime.min{padding-top:46px}
+#secTime.min .wheelRow{display:none}#secTime.min{padding-top:42px}
 /* Moduswahl und Cozy-Modus */
-.asHead{padding:10px 18px 0;flex:none;display:flex;gap:8px;align-items:center}.asHead .modeSeg{flex:1}
+.asHead{padding:10px 14px 0;flex:none;display:flex;gap:6px;align-items:center}.asHead .modeSeg{flex:1}
 /* Info-Knopf (Punkt: neue Version noch nicht angesehen) und Griff der Handy-Leiste */
-#infoBtn,#weltBtn{flex:none;width:42px;height:42px;border-radius:12px;border:1.5px solid var(--frame);background:var(--panel);color:var(--ink);display:grid;place-items:center;padding:0;position:relative;box-shadow:2px 2px 0 var(--sh);cursor:pointer}
-#infoBtn svg,#weltBtn svg{width:21px;height:21px}#infoBtn.neu::after{content:"";position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 2px var(--panel)}
+#infoBtn,#weltBtn{flex:none;width:40px;height:40px;border-radius:12px;border:1.5px solid var(--frame);background:var(--panel);color:var(--ink);display:grid;place-items:center;padding:0;position:relative;box-shadow:2px 2px 0 var(--sh);cursor:pointer}
+#infoBtn svg,#weltBtn svg{width:20px;height:20px}#infoBtn.neu::after{content:"";position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 2px var(--panel)}
 #dlg .infoList{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.4}
 #dlg .infoOld summary{cursor:pointer;font-weight:800;font-size:14px}#dlg .infoOld h4{margin:12px 0 6px;font-size:13.5px;color:var(--mute)}
 #sheetTog{display:none}
-.modeSeg{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:var(--soft);border:1.5px solid var(--frame);border-radius:12px;padding:3px}
-.modeSeg button{height:34px;border:0;border-radius:9px;background:transparent;font-weight:800;font-size:13px;color:var(--mute);padding:0 4px;white-space:nowrap}
+.modeSeg{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1.02fr) minmax(0,.84fr);gap:2px;background:var(--soft);border:1.5px solid var(--frame);border-radius:12px;padding:3px}
+.modeSeg button{height:34px;border:0;border-radius:9px;background:transparent;font-weight:800;font-size:12.5px;color:var(--mute);padding:0 5px;white-space:nowrap}
 .modeSeg button[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
 /* Cozy: Erste Schritte, Werkzeuge, Korb, Rezepte */
 #coach{margin-top:6px;max-width:330px;background:var(--panel);border:2px solid var(--acc);border-radius:14px;padding:10px 12px;box-shadow:3px 3px 0 var(--sh);pointer-events:auto;text-shadow:none}
@@ -170,20 +170,20 @@ body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
 .czWx svg{width:38px;height:38px;display:block}
 .czLupe{width:44px;height:44px;border-radius:22px;border:1.5px solid var(--line);background:var(--panel);display:grid;place-items:center;padding:0;flex:none}
 .czLupe[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.czCards{display:flex;flex-direction:column;gap:8px}
-.czCard,.czCalm{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;background:light-dark(#fbf3e4,#2f2a22);border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;box-shadow:2px 2px 0 var(--sh)}
-.czRund{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 8px;padding:8px 12px;border-radius:14px;border:1.5px dashed var(--ok);background:light-dark(#eef6ee,#22302a);color:var(--ink);font-weight:800;font-size:14.5px;text-align:left;cursor:pointer}.czRund small{display:block;font-size:12px;font-weight:700;color:var(--mute)}.czRund:hover{background:light-dark(#e2f0e2,#29392f)}
+.czCards{display:flex;flex-direction:column;gap:7px}
+.czCard,.czCalm{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;background:light-dark(#fbf3e4,#2f2a22);border:1.5px solid var(--line);border-radius:14px;padding:8px 10px;box-shadow:2px 2px 0 var(--sh)}
+.czRund{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 6px;padding:7px 10px;border-radius:14px;border:1.5px dashed var(--ok);background:light-dark(#eef6ee,#22302a);color:var(--ink);font-weight:800;font-size:14px;text-align:left;cursor:pointer}.czRund small{display:block;font-size:12px;font-weight:700;color:var(--mute)}.czRund:hover{background:light-dark(#e2f0e2,#29392f)}
 .czCard.wish{background:light-dark(#eef6e4,#26301f)}.czWishL{margin-top:8px}.czAlt{margin-top:8px;white-space:normal;height:auto;min-height:38px;padding:6px 14px;text-align:left;line-height:1.3}
 .wishes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 12px}
 .wishB{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 10px 9px;border-radius:14px;border:2px solid var(--line);background:light-dark(#fbf3e4,#2f2a22);color:var(--ink);text-align:left;cursor:pointer;overflow:hidden}
 .wishB i{position:absolute;left:0;right:0;top:0;height:6px;background:var(--c)}.wishB b{font-size:14px}.wishB small{font-size:11.5px;color:var(--mute);font-weight:700}
 .wishB[aria-pressed=true]{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok) inset}.wishB[aria-pressed=true] b::after{content:" ✓";color:var(--ok)}
 @media (max-width:600px){.wishes{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.czCard p,.czCalm p{margin:0;flex:1 1 calc(100% - 54px);font-weight:700;font-size:14.5px;line-height:1.32;overflow-wrap:break-word;hyphens:auto}
+.czCard p,.czCalm p{margin:0;flex:1 1 110px;min-width:0;font-weight:700;font-size:13.5px;line-height:1.28;overflow-wrap:break-word;hyphens:auto}
 .czCard>button:first-of-type{margin-left:auto}
-.czCard small,.czPlant small,.pk small,.czPantry small{display:block;font-weight:600;font-size:12px;color:var(--mute);margin-top:2px}
+.czCard small,.czPlant small,.pk small,.czPantry small{display:block;font-weight:600;font-size:11.5px;color:var(--mute);margin-top:2px}
 .czIco{flex:none;display:flex}
-.czGo,.czBig{height:44px;padding:0 18px;border-radius:22px;border:1.5px solid var(--frame);background:var(--ok);color:#fff;font-weight:800;font-size:14.5px;flex:none;box-shadow:2px 2px 0 var(--sh)}
+.czGo,.czBig{height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--frame);background:var(--ok);color:#fff;font-weight:800;font-size:13.5px;flex:none;box-shadow:2px 2px 0 var(--sh)}
 .czGo.pickb,.czBig.pickb{background:#d9773a}.czBig.pickb{display:inline-flex;align-items:center;gap:8px;height:52px;font-size:15.5px;padding:0 20px 0 12px;max-width:100%}.czBig.pickb svg{flex:none}
 .czCard.year{background:light-dark(#f6e6d6,#3a2c22)}.czCard.year .czIco svg{width:34px;height:30px}
 .czTip{display:block;font-size:13px;font-weight:800;margin-top:2px}
@@ -221,7 +221,7 @@ body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
 .czAct.need{background:color-mix(in srgb,var(--c) 16%,var(--panel));box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent);animation:needP 1.6s ease-in-out infinite}
 .czAct:disabled{opacity:.5;border-style:dashed}
 @keyframes needP{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 12%,transparent)}}
-@media (max-width:420px){#pausePill{padding:0 5px}#pausePill span{display:none}}
+@media (max-width:420px){#pausePill{padding:0;background:transparent;border:0;box-shadow:none}#pausePill span{display:none}#pausePill b{height:44px;border-radius:22px;border:1.5px solid var(--frame);background:var(--ink);color:var(--bg);padding:0 14px;box-shadow:2px 2px 0 var(--sh)}}
 @media (prefers-reduced-motion:reduce){.czAct.need{animation:none}}
 .czRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .czPlan{display:flex;flex-wrap:wrap;gap:6px}.czPlan span{background:var(--soft);border-radius:12px;padding:2px 4px 2px 10px;font-weight:700;font-size:13px;display:inline-flex;align-items:center}
@@ -301,7 +301,7 @@ dialog#dlg.wide{max-width:min(720px,calc(100vw - 24px))}
 #tourBox .tourPick button b,#dlg .tourPick button b{font-size:16px;grid-column:auto}#tourBox .tourPick button span,#dlg .tourPick button span{font-size:13px;color:var(--mute);font-weight:600}
 #tourBox .tourPick button:first-child,#dlg .tourPick button:first-child{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--panel))}
 .grassMem{display:flex;gap:8px;align-items:center;font-weight:600;font-size:14px;margin:2px 0 10px}.grassMem input{width:18px;height:18px}
-@media (min-width:821px){.chip{padding:0 9px;gap:6px;font-size:13px}.chips{gap:5px}}
+@media (min-width:821px){.chip{padding:0 8px;gap:5px;font-size:12.5px}.chips{gap:4px}#wheel{width:194px;height:194px}}
 .kicker{font-size:13px;font-weight:700;color:var(--acc-ink)}
 h2{margin:0;font-size:22px;line-height:1.15;font-weight:800}
 h3{margin:4px 0 0;font-size:14px;font-weight:800}
@@ -352,8 +352,8 @@ h3{margin:4px 0 0;font-size:14px;font-weight:800}
 .tempo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--soft);border:1.5px solid var(--frame);border-radius:14px;padding:3px}
 .tempo button{height:38px;border-radius:10px;border:none;background:transparent;font-size:12.5px;font-weight:700;white-space:nowrap;padding:0 4px;display:flex;align-items:center;justify-content:center}
 .tempo button[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none;font-weight:800}
-.legend{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}
-.legend.many{gap:1px;font-size:12px}
+.legend{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;padding-right:28px}.legend>div{white-space:nowrap}
+.legend.many{gap:1px;font-size:11.5px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 #nogl{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:24px;text-align:center;font-weight:700}
 dialog#dlg{border:2px solid var(--frame);border-radius:18px;padding:0;max-width:min(520px,calc(100vw - 24px));width:100%;background:var(--panel);color:var(--ink);box-shadow:5px 5px 0 var(--sh)}
@@ -428,7 +428,9 @@ table.cmp td+td,table.cmp th+th{text-align:right;font-variant-numeric:tabular-nu
 #brushBar button{height:38px;border-radius:19px;border:0;background:var(--bg);color:var(--ink);font-weight:800;padding:0 14px;flex:none}
 body.cozy #brushBar{bottom:92px}
 #seedSheet{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:min(660px,calc(100% - 24px));max-height:min(56%,430px);overflow:auto;z-index:6;background:var(--panel);border:2px solid var(--frame);border-radius:16px;box-shadow:4px 4px 0 var(--sh);padding:4px 14px 14px;overscroll-behavior:contain}#seedSheet[hidden]{display:none}#seedSheet .pks{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.ssHead{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;background:var(--panel);z-index:1;padding-top:8px}.ssHead h3{margin:4px 0 8px}.ssHead h3 small{display:block;font-size:12px;font-weight:600;color:var(--mute);text-transform:none;letter-spacing:0}.ssX{width:36px;height:36px;border-radius:18px;border:1.5px solid var(--frame);background:var(--panel);font-size:20px;font-weight:700;flex:none}body.sheetOn #czTools,body.sheetOn #czKorb,body.sheetOn #czVogel{visibility:hidden}
-#objMenu{position:absolute;left:0;top:0;z-index:6;width:250px;background:var(--panel);border:1.5px solid var(--frame);border-radius:14px;padding:8px 10px 10px;box-shadow:3px 3px 0 var(--sh);display:flex;flex-direction:column;gap:6px}#objMenu[hidden]{display:none}#objMenu p{margin:0;font-size:12.5px;font-weight:600;color:var(--mute);line-height:1.35}.omHead{display:flex;align-items:center;justify-content:space-between}.omHead b{font-size:15px}.omX{width:30px;height:30px;border-radius:15px;border:1.5px solid var(--frame);background:var(--panel);font-size:17px;font-weight:700}.omB{min-height:38px;border-radius:19px;border:1.5px solid var(--frame);background:var(--panel);font-weight:800;font-size:13px;text-align:left;padding:4px 14px}.omB.need{background:var(--ok);border-color:var(--ok);color:#fff}.omB[disabled]{opacity:.45}
+#objMenu{position:absolute;left:0;top:0;z-index:6;width:min(268px,calc(100% - 16px));max-height:min(65vh,460px);overflow:auto;overscroll-behavior:contain;background:var(--panel);border:1.5px solid var(--frame);border-radius:14px;padding:0 10px 10px;box-shadow:3px 3px 0 var(--sh);display:flex;flex-direction:column;gap:6px}#objMenu[hidden]{display:none}#objMenu p{margin:0;font-size:12.5px;font-weight:600;color:var(--mute);line-height:1.35}.omHead{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--panel);padding:8px 0 4px;z-index:1}.omHead b{font-size:15px}.omSec{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:6px 0 -2px}.omX{width:30px;height:30px;border-radius:15px;border:1.5px solid var(--frame);background:var(--panel);font-size:17px;font-weight:700}.omB{min-height:38px;border-radius:19px;border:1.5px solid var(--frame);background:var(--panel);font-weight:800;font-size:13px;text-align:left;padding:4px 14px;flex:none}.omB.need{background:var(--ok);border-color:var(--ok);color:#fff}.omB[disabled]{opacity:.45}
+.mehrGrp{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:10px 0 2px}.mehrGrp:first-child{margin-top:0}
+body.watch #czTools,body.watch #czKorb,body.watch #czVogel,body.watch #pausePill,body.watch #objMenu,body.watch #seedSheet{display:none!important}
 #pausePill{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:4;height:30px;border-radius:15px;border:1.5px solid var(--frame);background:var(--ink);color:var(--bg);font-weight:800;font-size:12px;padding:0 4px 0 11px;display:flex;align-items:center;gap:6px;box-shadow:2px 2px 0 var(--sh);opacity:.96}#pausePill[hidden]{display:none}#pausePill b{background:var(--bg);color:var(--ink);border-radius:12px;height:22px;display:flex;align-items:center;padding:0 9px;font-size:12px}
 #print{display:none}
 @media print{
@@ -444,13 +446,13 @@ body.cozy #brushBar{bottom:92px}
 }
 @media (max-width:820px){
  #app{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
- aside{border-left:0;border-top:2px solid var(--frame);height:40vh;max-height:none;border-radius:18px 18px 0 0;margin-top:-18px;position:relative;z-index:3;box-shadow:0 -3px 0 var(--sh)}
- .tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:10px 14px 0}
- .asHead{padding:2px 14px 0}.pks{grid-template-columns:repeat(2,minmax(0,1fr))}
+ aside{border-left:0;border-top:2px solid var(--frame);height:44vh;max-height:none;border-radius:18px 18px 0 0;margin-top:-18px;position:relative;z-index:3;box-shadow:0 -3px 0 var(--sh)}
+ .tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px 12px 0}
+ .asHead{padding:0 12px 0}.pks{grid-template-columns:repeat(2,minmax(0,1fr))}
  #sheetTog{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:44px;padding:0;border:0;background:transparent;flex:none;touch-action:none;color:var(--mute);font-weight:800;font-size:13.5px}
  #sheetTog .grip{width:46px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--mute) 45%,transparent)}
  #sheetTog .sheetLbl{display:none;align-items:center;gap:6px}#sheetTog .sheetLbl svg{width:16px;height:16px}
- body:not(.sheetFull) .czHead{display:none}body.sheetFull aside{height:auto;max-height:48vh}body.sheetMin aside{height:auto}body.sheetMin aside>:not(#sheetTog){display:none!important}
+ body:not(.sheetFull) .czHead{display:none}body.sheetFull aside{height:auto;max-height:56vh}body.sheetMin aside{height:auto}body.sheetMin aside>:not(#sheetTog){display:none!important}
  #pausePill{height:44px;border-radius:22px;bottom:30px;padding:0 5px 0 12px;font-size:12.5px}#pausePill b{height:34px;border-radius:17px;padding:0 12px}
  body.sheetMin #sheetTog{height:46px;flex-direction:column;gap:4px;padding-bottom:env(safe-area-inset-bottom)}body.sheetMin #sheetTog .sheetLbl{display:flex}
  #bubble{max-width:190px;padding:6px 8px 6px 10px;border-radius:14px}#bubble p{font-size:12.5px}#bubble button{height:44px;padding:0 11px;font-size:13px}
@@ -458,16 +460,16 @@ body.cozy #brushBar{bottom:92px}
  body.cozy #czTools,body.cozy #czKorb{bottom:30px}body.cozy #czVogel{bottom:84px}#czTools button{width:48px;height:48px}#czTools button svg{width:30px;height:30px}body.cozy #czKorb{height:46px}
  #coach{max-width:none;width:calc(100vw - 32px);display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:center;padding:7px 10px;border-radius:14px}#coach span{grid-column:1;font-size:10px}#coach b{grid-column:1;font-size:14px;margin:0}#coach p{grid-column:1/3;font-size:12px;margin:3px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}#coach .coachB{grid-column:2;grid-row:1/3;flex-direction:column}#coach button{grid-column:2;grid-row:1/3;height:30px;padding:0 10px;font-size:12px}
  body.guiding .top{right:16px;top:64px;z-index:6}body.cozy.guiding .top{right:62px}body.cozy.guiding #coach{width:calc(100vw - 78px)}body.guiding #dateLine,body.guiding #crumbs,body.guiding #title{display:none}
- .tabs button{height:40px;border-radius:12px;border:none;background:transparent;font-weight:800;font-size:14px;color:var(--mute)}
+ .tabs button{height:44px;border-radius:12px;border:none;background:transparent;font-weight:800;font-size:14px;color:var(--mute)}
  .tabs button[aria-selected=true]{background:var(--soft);color:var(--ink)}
  aside[data-tab=plant] #secTime,aside[data-tab=time] #secPlant{display:none}
  #secTime{border-top:0;overflow:auto;flex:1;min-height:0}
  #secTime>*{flex-shrink:0}
- .sec{padding:12px 16px 16px}
+ .sec{padding:10px 14px 16px}
  .top{right:118px}.top h1{font-size:19px}.top .sub{font-size:13px}
  #cubeBox{width:100px}#cube{width:92px;height:92px}.cubeBtns{grid-template-columns:repeat(3,32px)}.cubeBtns button{height:32px}
- #wheel{width:180px;height:180px}
- #wheelTog{display:none}#secTime.min .wheelRow{display:flex}#secTime.min{padding-top:12px}
+ #wheel{width:168px;height:168px}
+ #wheelTog{display:none}#secTime.min .wheelRow{display:flex}#secTime.min{padding-top:10px}
  #mStrip{display:none}
  .seeds{grid-template-columns:repeat(2,minmax(0,1fr))}
  #brushBar{bottom:12px}
@@ -481,19 +483,20 @@ body.cozy #brushBar{bottom:92px}
  .bedLbl small{display:none}.bedLbl{height:44px;font-size:12.5px;min-width:44px}
  /* Tippziele mindestens 44 px (Interface-Review C7) */
  #cubeBox{width:140px}.cubeBtns{grid-template-columns:repeat(3,44px)}.cubeBtns button{height:44px}.top{right:154px}body.cozy .top{right:160px}
- .tempo button{height:44px}.czBack .btn{height:44px}
+ .tempo button{height:44px}.czBack .btn{height:44px}.czGo,.czBig{min-height:44px;height:44px}
  #backG{height:44px;border-radius:22px}.crumbs button{min-height:44px}.crumbs{margin-bottom:-8px}
- #infoBtn,#weltBtn{width:44px;height:44px}.modeSeg button{height:44px}.tabs button{height:44px}.chip{height:44px}.btn.sm{height:44px}.mini,.tcuts .mini,.tsug .mini{min-height:44px;height:44px;min-width:44px}
- #czNav2 button{height:44px}#czNav2 button{width:44px}body.cozy #czNav2{top:62px}body.cozy #czSndPop:not([hidden]){top:62px;right:62px}
+ #infoBtn,#weltBtn{width:44px;height:44px}.modeSeg button{height:44px;font-size:12px;padding:0 4px}.tabs button{height:44px}.chip{height:44px}.btn.sm{height:44px}.mini,.tcuts .mini,.tsug .mini{min-height:44px;height:44px;min-width:44px}
+ #czNav2{flex-direction:row!important;top:62px!important;right:12px!important}#czNav2 button{height:44px;width:44px;padding:0;justify-content:center}body.cozy #czSndPop:not([hidden]){top:114px;right:12px}
  #dlg summary,#away summary{min-height:44px;display:flex;align-items:center}.dlgX{width:44px;height:44px}
  .cseg button{height:44px;min-width:44px}.czWhy{width:44px;height:44px;border-radius:22px}.chrBtns .btn{height:44px}.chrRow input{height:44px}.omB{min-height:44px}.seg button{min-height:44px;min-width:44px}.chipb{min-height:44px;min-width:44px}.fld input,.fld select,.fld textarea,.bName{min-height:44px}.plan span button,.czPlan button{width:44px;height:44px}.omX{width:44px;height:44px}#dlg .in>*,#away .in>*{flex-shrink:0}
  .tick{width:44px;height:44px;margin:-11px;border:0;background:none!important}.tick::before{inset:11px;border:2px solid var(--line);border-radius:7px;background:var(--panel)}.tick[aria-pressed=true]::before{background:var(--ok);border-color:var(--ok)}.tick[aria-pressed=true]::after{left:19px;top:14px}
 }
-@media (max-width:600px){body:not(.cozy) .chips{position:absolute;left:0;top:212px;width:calc(100vw - 32px);max-width:none;margin:0;padding-right:24px}body:not(.cozy) #cube{width:80px;height:80px}}
-@media (max-width:380px){body.cozy #pausePill{bottom:84px}body.cozy #czVogel{bottom:136px}body.cozy #czKorb{padding:0 12px 0 8px;font-size:14px}}
+@media (max-width:600px){body:not(.cozy) .top{bottom:28px}body:not(.cozy) .chips{position:absolute;left:-4px;right:-142px;top:auto;bottom:0;width:auto;max-width:none;margin:0;padding:0 26px 2px 0;z-index:2}body:not(.cozy) #cube{width:76px;height:76px}body:not(.cozy) #cubeBox{width:136px}body:not(.cozy) #sunBar,body:not(.cozy) #legBar,body:not(.cozy) #brushBar{bottom:80px!important}}
+@media (max-width:420px){#pausePill{padding:0;background:transparent;border:0;box-shadow:none}#pausePill span{display:none}#pausePill b{height:44px;border-radius:22px;border:1.5px solid var(--frame);background:var(--ink);color:var(--bg);padding:0 14px;box-shadow:2px 2px 0 var(--sh)}}
+@media (max-width:380px){body.cozy #pausePill{bottom:30px}body.cozy #pausePill b{padding:0 10px;font-size:12px}body.cozy #czTools{gap:6px}body.cozy #czTools button{width:44px;height:44px}body.cozy #czVogel{bottom:84px}body.cozy #czKorb{padding:0 10px 0 8px;font-size:13px;gap:4px}}
 /* Etappe 4: D3 Weltkarte, A3 Deko-Katalog, R8 Naturbuch */
 .wkWrap{display:flex;flex-direction:column;gap:6px}
-.wkTop{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.wkTop{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-right:44px}
 .wkTop h2{margin:0}
 .wkMineBtn{white-space:nowrap;flex:none}
 .wkStage{position:relative;width:100%}
@@ -510,6 +513,7 @@ body.cozy #brushBar{bottom:92px}
 .wkLeg span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .wkLeg i.d{width:10px;height:10px;flex:0 0 10px;padding:0;border-radius:50%;display:inline-block;border:1.5px solid var(--wp0,#fbf7ec);box-shadow:0 0 0 1px rgba(0,0,0,.22)}
 .wkLeg i.is-act{background:var(--wp4,#2f6b3e)}.wkLeg i.is-play{background:var(--wp3,#7a5b42)}.wkLeg i.is-wip{background:var(--wp1,#8c816c)}.wkLeg i.is-plan{background:var(--wp2,#cfc8ae)}
+@media (max-width:700px){.wkInfoPop,.wkMinePop{position:static;width:auto;max-height:none;margin-top:8px}.wkTop{flex-wrap:wrap;align-items:center}.wkPopX{min-width:44px;min-height:44px;top:0;right:2px}}
 .wkPal{display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.4)}
 .wkPal i{width:11px;height:11px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.18)}
 .wkPin{cursor:pointer;outline:none}.wkPin .wkLbl{font-size:24px;font-weight:700}.wkPin.dim .wkLbl{opacity:.76;font-weight:600}.wkPin.play .wkLbl{font-weight:800}.wkPin.sel .wkLbl{font-size:27px;font-weight:800}
@@ -11524,8 +11528,8 @@ const fcStrip = (d) => {
   return h + '</div>' + (real ? '' : '<div class="note" style="margin-top:-4px">Echtes Wetter und Wetterbericht lädst du im Gartenbau unter „Echtes Wetter“.</div>');
 };
 const renderGarden = (d) => {
-  let h = '<div class="kicker">' + season(d) + ' ' + st.year + ' · ' + BEDS.length + ' Beete · ' + AREA.toFixed(1).replace('.', ',') + ' m²</div><h2>' + esc(GARD.name || 'Unser Garten') + '</h2>';
-  if (st.gedit) return h + gardenEditor();
+  let h = '<div class="kicker">' + season(d) + ' ' + st.year + ' · ' + BEDS.length + ' Beete · ' + AREA.toFixed(1).replace('.', ',') + ' m²</div>';
+  if (st.gedit) return h + '<h2>' + esc(GARD.name || 'Unser Garten') + '</h2>' + gardenEditor();
   const tasks = tasksAt(d);
   h += '<h3>Aufgaben diese Woche</h3>' + (tasks.length ? '<ul class="tasks">' + tasks.map((t) => '<li' + (t.done ? ' class="done"' : '') + '><button class="tick" data-act="taskDone" data-k="' + esc(t.key) + '" data-t="' + esc(t.t) + '" data-b="' + (t.bs ? t.bs.join(',') : t.b >= 0 && BEDS[t.b] ? BEDS[t.b].id : '') + '" data-a="' + (t.act || '') + '" data-tr="' + (t.tr || '') + '" aria-pressed="' + t.done + '" aria-label="' + (t.done ? 'Erledigt, zurücknehmen: ' : 'Als erledigt abhaken: ') + esc(t.t) + '"></button><span style="flex:1' + (t.n && !t.done ? ';color:var(--acc-ink);font-weight:700' : '') + '">' + t.t + '</span><em>' + (t.pre ? 'Fensterbank' : t.tr && treeById(t.tr) ? treeShort(treeById(t.tr)) : t.bs && t.bs.length > 1 ? 'Beet ' + t.bs.join(', ') : t.b < 0 ? 'Garten' : 'Beet ' + BEDS[t.b].id) + '</em></li>').join('') + '</ul>' : '<div class="note">Nichts Dringendes. Zeit für eine Tasse Tee im Garten.</div>');
   h += fcStrip(d);
@@ -11554,7 +11558,7 @@ const renderGarden = (d) => {
   if (SIM.heap) { const hp = SIM.heap, dd2 = dI(d); h += actRow('Komposthaufen', Math.round(hp.mat[dd2]) + ' l reifer Kompost, ' + Math.round(hp.raw[dd2]) + ' l rotten noch. Erntereste, Küchenabfälle und Herbstlaub kommen dazu; warm rottet es schneller.' + (hp.buy > 0 ? ' Für die Kompostgaben dieses Jahr fehlen ' + Math.round(hp.buy) + ' l, die zugekauft werden.' : '') + ok('plausibel'), 'turnheap', 'Umsetzen'); }
   { const sn = sillNow(d), soon = preGroups().filter((o) => o.s > d && o.s <= d + 14); if (sn.length || soon.length) h += actRow('Fensterbank', (sn.length ? sn.map((o) => o.n + ' × ' + nmK(o.k)).join(', ') + ' in Töpfen' : '') + (soon.length ? (sn.length ? '. Bald: ' : 'Bald säen: ') + soon.map((o) => nmK(o.k) + ' ab ' + fmt(o.s)).join(', ') : '') + '.', 'sill', 'Ansehen'); }
   if (d >= seas('jahrAbschlussVon')) h += actRow('Gartenjahr abschließen', 'Bilanz ziehen und das Jahr ' + (st.year + 1) + ' planen. Der Boden merkt sich Stickstoff und Fruchtfolge.', 'nextYear', 'Nächstes Jahr');
-  h += '<div class="btnrow"><button class="btn ghost" data-act="gedit">Garten bearbeiten</button><button class="btn ghost" data-act="jour">Tagebuch</button><button class="btn ghost" data-act="coll">Samentüten und Ziele</button><button class="btn ghost" data-act="rot">Fruchtfolge</button><button class="btn ghost" data-act="shop">Einkaufsliste</button><button class="btn ghost" data-act="export">Exportieren</button><button class="btn ghost" data-act="sound" aria-pressed="' + !!st.sound + '">Geräusche ' + (st.sound ? 'an' : 'aus') + '</button><button class="btn ghost" data-act="tour">Kurze Tour</button><button class="btn ghost" data-act="czWish">Wünsche</button><button class="btn ghost" data-act="czRund"' + (rgList(d).length ? '' : ' disabled') + '>Rundgang</button><button class="btn ghost" data-act="czMow">Rasen mähen</button></div>';
+  h += '<div class="btnrow"><button class="btn ghost" data-act="gedit">Garten bearbeiten</button><button class="btn ghost" data-act="coll">Samentüten und Ziele</button><button class="btn ghost" data-act="rot">Fruchtfolge</button><button class="btn ghost" data-act="sound" aria-pressed="' + !!st.sound + '">Geräusche ' + (st.sound ? 'an' : 'aus') + '</button><button class="btn ghost" data-act="czMehr">Mehr</button></div>';
   h += '<div class="note">Ziehen dreht und kippt, Mausrad oder zwei Finger zoomen. Ein Beet antippen geht hinein.</div>';
   h += '<button class="btn ghost" data-act="reset" style="align-self:flex-start">Beispielgarten zurücksetzen</button>';
   return h;
@@ -12516,7 +12520,7 @@ const cozyLeave = () => { layoutBars(); };
 $('#czL').onclick = () => cozyRot(-1); $('#czR').onclick = () => cozyRot(1);
 $('#czHome').onclick = () => goGarden();
 document.querySelectorAll('#modeSeg button').forEach((b) => { b.onclick = () => setStufe(b.dataset.m); });
-const updModeSeg = () => document.querySelectorAll('#modeSeg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === stufeOf()));
+const updModeSeg = () => { const sf = stufeOf(); document.body.classList.toggle('watch', sf === 'watch'); document.querySelectorAll('#modeSeg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === sf)); };
 // ---------- Charakter-Editor ----------
 // Aussehen und Name: gespeichert, ohne jede Wirkung auf die Simulation; Kategorien & Stücke offen aus PUP_KAT / REG.chr (E18)
 const CHRL = { skin: 'Haut', hair: 'Frisur', hairC: 'Haarfarbe', beard: 'Bart', glasses: 'Brille', top: 'Farbe', topArt: 'Oberteil', pattern: 'Muster', pants: 'Beinkleid', pantsC: 'Farbe', boots: 'Schuhfarbe', bootArt: 'Schuhe', hat: 'Hut', extra: 'Extra' };
@@ -13254,8 +13258,30 @@ const objDef = (k) => {
       a: [cz ? ['water', 'Gießkanne füllen', v > 5] : null, ['tank2', GARD.tank2 ? t2d : t2a, true]].filter(Boolean) };
   }
   if (k === 'shed') {
+    const grp = (lbl, items) => { const f = items.filter(Boolean); return f.length ? [['_h', lbl]].concat(f) : []; };
     return { t: 'Schuppen', i: GARD.build ? buildLine(GARD.build) : 'Hier liegen Gießkanne, Kompostgabel, Mäher, Leiter und Saatgut.',
-      a: [['shedKit', GARD.build ? 'Baustelle ansehen' : 'Schuppen gestalten', true], GARD.build ? ['buildStop', 'Baustelle abbrechen', true] : null, ['shedUps', 'Ausbauen', true], ['shedMove', 'Schuppen umsetzen', !GARD.build], ['power', solarN() ? 'Strom und Akku' : 'Strom vom Dach', true], solarN() ? ['eve', 'Abend ansehen', true] : null, cz && MEAD.mesh && !FIG.mow ? ['mow', 'Rasen mähen', true] : null, GARD.trees.length < 6 ? ['tree', 'Obstbaum pflanzen', true] : null, !GARD.scare ? (GARD.ups && GARD.ups.bench && !(GARD.made && GARD.made.scare) ? ['craftScare', GARD.build && GARD.build.k === 'craft' && GARD.build.item === 'scare' ? 'Vogelscheuche entsteht' : 'Vogelscheuche an der Werkbank bauen', !GARD.build] : ['scareNew', GARD.made && GARD.made.scare ? 'Fertige Vogelscheuche aufstellen' : 'Vogelscheuche aufstellen', true]) : null, GARD.ups && GARD.ups.bench && !GARD.nest ? ['craftNest', GARD.build && GARD.build.k === 'craft' && GARD.build.item === 'nest' ? 'Nistkasten entsteht' : 'Nistkasten an der Werkbank bauen', !GARD.build] : null, !GARD.pond ? ['pondNew', 'Teich anlegen', true] : null, (GARD.hedges || []).length < 4 ? ['hedgeNew', 'Hecke pflanzen', true] : null, !GARD.bath ? ['bathNew', 'Wasserschale aufstellen', true] : null, typeof dekoDialog === 'function' ? ['deko', 'Deko aufstellen', true] : null].concat(typeof shedActs === 'function' ? shedActs() : []).filter(Boolean) };
+      a: [].concat(
+        grp('Schuppen', [
+          ['shedKit', GARD.build ? 'Baustelle ansehen' : 'Schuppen gestalten', true],
+          GARD.build ? ['buildStop', 'Baustelle abbrechen', true] : null,
+          ['shedUps', 'Ausbauen', true],
+          ['shedMove', 'Schuppen umsetzen', !GARD.build],
+          ['power', solarN() ? 'Strom und Akku' : 'Strom vom Dach', true],
+          solarN() ? ['eve', 'Abend ansehen', true] : null
+        ]),
+        grp('Garten bauen', [
+          GARD.trees.length < 6 ? ['tree', 'Obstbaum pflanzen', true] : null,
+          !GARD.scare ? (GARD.ups && GARD.ups.bench && !(GARD.made && GARD.made.scare) ? ['craftScare', GARD.build && GARD.build.k === 'craft' && GARD.build.item === 'scare' ? 'Vogelscheuche entsteht' : 'Vogelscheuche an der Werkbank bauen', !GARD.build] : ['scareNew', GARD.made && GARD.made.scare ? 'Fertige Vogelscheuche aufstellen' : 'Vogelscheuche aufstellen', true]) : null,
+          GARD.ups && GARD.ups.bench && !GARD.nest ? ['craftNest', GARD.build && GARD.build.k === 'craft' && GARD.build.item === 'nest' ? 'Nistkasten entsteht' : 'Nistkasten an der Werkbank bauen', !GARD.build] : null,
+          !GARD.pond ? ['pondNew', 'Teich anlegen', true] : null,
+          (GARD.hedges || []).length < 4 ? ['hedgeNew', 'Hecke pflanzen', true] : null,
+          !GARD.bath ? ['bathNew', 'Wasserschale aufstellen', true] : null,
+          typeof dekoDialog === 'function' ? ['deko', 'Deko aufstellen', true] : null
+        ]),
+        grp('Pflege & Extras', [
+          cz && MEAD.mesh && !FIG.mow ? ['mow', 'Rasen mähen', true] : null
+        ].concat(typeof shedActs === 'function' ? shedActs() : []))
+      ) };
   }
   const x = OBJX.find((o) => o.k === k); return x ? x.def() : null;
 };
@@ -13265,7 +13291,7 @@ const objRender = () => {
   const d = Math.floor(st.day), ts = objTasks(objAt.k, d);
   objEl.innerHTML = '<div class="omHead"><b>' + esc(df.t) + '</b><button class="omX" data-o="x" aria-label="Schließen">×</button></div><p>' + esc(df.i) + '</p>'
     + ts.map((t) => '<button class="omB need" data-o="task" data-k="' + esc(t.key) + '">' + esc(t.line) + '</button>').join('')
-    + df.a.map(([a, txt, on]) => '<button class="omB" data-o="' + a + '"' + (on ? '' : ' disabled') + '>' + esc(txt) + '</button>').join('');
+    + df.a.map(([a, txt, on]) => a === '_h' ? '<div class="omSec">' + esc(txt) + '</div>' : '<button class="omB" data-o="' + a + '"' + (on ? '' : ' disabled') + '>' + esc(txt) + '</button>').join('');
   objEl.hidden = false; objPlace();
 };
 const objPlace = () => {
@@ -14293,17 +14319,25 @@ regIntroMaybe();
 // Die Stufen unterscheiden sich in Tiefe, nicht in Handgriffen: Tagebuch, Fruchtfolge, Garten bearbeiten und Vogelbuch
 // stehen in Gärtnern hinter „Mehr“ in der Gartenkarte. Die Dialoge sind dieselben wie in Planen.
 const MEHR = [
-  ['welt', 'Weltkarte & Gärten', 'Alle Regionen und deine gespeicherten Gärten'],
-  ['nbuch', 'Naturbuch', 'Vögel, Samentüten, Rezepte und Ziele'],
-  ['deko', 'Deko-Katalog', 'Stuhl, Bank, Tisch und Außendusche aufstellen'],
-  ['jour', 'Tagebuch', 'Ernte und Arbeit eintragen'],
-  ['rot', 'Fruchtfolge', 'Was nächstes Jahr in welches Beet kommt'],
-  ['gedit', 'Garten bearbeiten', 'Beete, Bäume, Schuppen und Teich ändern'],
-  ['vbook', 'Vogelbuch', 'Welche Vögel schon zu Gast waren'],
-  ['chrEdit', 'Figur anpassen', 'Aussehen, Kleidung und Name der Gärtnerin'],
-  ['darst', 'Darstellung', 'Stil, Palette und Papierschnitt']
+  ['Bauen & Garten', [
+    ['welt', 'Weltkarte & Gärten', 'Alle Regionen und deine gespeicherten Gärten'],
+    ['gedit', 'Garten bearbeiten', 'Beete, Bäume, Schuppen und Teich ändern'],
+    ['deko', 'Deko-Katalog', 'Stuhl, Bank, Tisch und Außendusche aufstellen']
+  ]],
+  ['Bücher & Planung', [
+    ['nbuch', 'Naturbuch', 'Vögel, Samentüten, Rezepte und Ziele'],
+    ['jour', 'Tagebuch', 'Ernte und Arbeit eintragen'],
+    ['rot', 'Fruchtfolge', 'Was nächstes Jahr in welches Beet kommt'],
+    ['shop', 'Einkaufsliste', 'Saatgut und Bedarf für die Saison'],
+    ['export', 'Exportieren', 'Druckansicht, CSV und Kalender']
+  ]],
+  ['Figur & System', [
+    ['chrEdit', 'Figur anpassen', 'Aussehen, Kleidung und Name der Gärtnerin'],
+    ['darst', 'Darstellung', 'Farbpalette und Technik'],
+    ['tour', 'Kurze Tour', 'Die wichtigsten Handgriffe noch einmal zeigen']
+  ]]
 ];
-ACT.czMehr = () => modal('<h2 id="dlgT">Mehr im Garten</h2><div class="tourPick mehr">' + MEHR.map(([a, t, s]) => '<button data-m="' + a + '"><b>' + t + '</b><span>' + s + '</span></button>').join('') + '</div>',
+ACT.czMehr = () => modal('<h2 id="dlgT">Mehr im Garten</h2>' + MEHR.map(([g, items]) => '<div class="mehrGrp">' + g + '</div><div class="tourPick mehr">' + items.map(([a, t, s]) => '<button data-m="' + a + '"><b>' + t + '</b><span>' + s + '</span></button>').join('') + '</div>').join(''),
   (el) => el.querySelectorAll('[data-m]').forEach((b) => { b.onclick = () => { const a = b.dataset.m; dlgClose = null; dlg.close(); ACT[a](); }; }));
 // Garten bearbeiten in Gärtnern: dasselbe Blatt wie in Planen, im Panel
 const czEdit = () => '<div class="kicker">' + season(Math.floor(st.day)) + ' ' + st.year + ' · ' + BEDS.length + ' Beete · ' + AREA.toFixed(1).replace('.', ',') + ' m²</div><h2>' + esc(GARD.name || 'Unser Garten') + '</h2>' + gardenEditor();
@@ -14998,7 +15032,12 @@ ACT.shop = () => {
 const dlg = $('#dlg');
 let dlgClose = null;
 // eine Form für alle Dialoge: Titel oben, „×“ rechts oben, Inhalt, Handlung unten rechts; Esc und Tipp auf den Hintergrund schließen
-const dlgHead = (root) => { const h = root.querySelector('h2'), x = '<button class="dlgX" data-x="close" aria-label="Schließen">×</button>'; if (!h) { root.insertAdjacentHTML('afterbegin', '<div class="dlgHead">' + x + '</div>'); return; } const w = document.createElement('div'); w.className = 'dlgHead'; h.before(w); w.append(h); w.insertAdjacentHTML('beforeend', x); };
+const dlgHead = (root) => {
+  const h = root.querySelector('h2'), x = '<button class="dlgX" data-x="close" aria-label="Schließen">×</button>';
+  if (!h) { root.insertAdjacentHTML('afterbegin', '<div class="dlgHead">' + x + '</div>'); return; }
+  if (h.closest('.wkTop')) { root.insertAdjacentHTML('afterbegin', '<button class="dlgX" data-x="close" aria-label="Schließen" style="position:absolute;top:12px;right:12px;margin:0;z-index:5">×</button>'); return; }
+  const w = document.createElement('div'); w.className = 'dlgHead'; h.before(w); w.append(h); w.insertAdjacentHTML('beforeend', x);
+};
 const modal = (html, bind, onClose) => { dlg.classList.remove('wide'); $('#dlgIn').innerHTML = html; dlgHead($('#dlgIn')); dlgClose = onClose || null; if (bind) bind($('#dlgIn')); if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; $('#dlgIn').scrollTop = 0; };
 dlg.addEventListener('click', (e) => { if (e.target === dlg || (e.target.closest && e.target.closest('[data-x="close"]'))) dlg.close(); });
 dlg.addEventListener('close', () => { if (dlgClose) { const f = dlgClose; dlgClose = null; f(); } });
@@ -15492,8 +15531,18 @@ const layoutBars = () => {
   const onStage = strip.parentElement === stageEl && st.strip && !isCozy();
   strip.style.display = isCozy() ? 'none' : st.strip || mq.matches ? 'flex' : 'none';
   $('#brushBar').style.bottom = $('#sunBar').style.bottom = $('#legBar').style.bottom = (onStage ? strip.offsetHeight + 24 : mq.matches ? 30 : 24) + 'px';
-  const tb = document.querySelector('.top').getBoundingClientRect(), sr = stageEl.getBoundingClientRect();
-  vp.t = Math.max(0, tb.bottom - sr.top + 6); vp.b = onStage ? strip.offsetHeight + 12 : mq.matches ? 18 : 0;
+  const topEl = document.querySelector('.top'), sr = stageEl.getBoundingClientRect();
+  const chipsBot = !isCozy() && window.innerWidth <= 600;
+  let tbBot = topEl.getBoundingClientRect().bottom;
+  if (chipsBot) {
+    tbBot = sr.top + 10;
+    [...topEl.children].forEach((ch) => {
+      if (ch.classList.contains('chips') || getComputedStyle(ch).display === 'none') return;
+      const r = ch.getBoundingClientRect();
+      if (r.height > 0) tbBot = Math.max(tbBot, r.bottom);
+    });
+  }
+  vp.t = Math.max(0, tbBot - sr.top + 6); vp.b = onStage ? strip.offsetHeight + 12 : chipsBot ? 74 : mq.matches ? 18 : 0;
   applyCam();
 };
 const placeStrip = () => { if (mq.matches) $('#secTime').insertBefore(strip, $('.tempo')); else stageEl.appendChild(strip); layoutBars(); scheduleThumbs(120); };
@@ -15522,6 +15571,7 @@ const placeOverlay = () => {
   const stR = stageEl.getBoundingClientRect();
   const avoid = ['.top', '#cubeBox', '#czNav', '#czNav2'].map((s) => { const e = document.querySelector(s); if (!e || getComputedStyle(e).display === 'none') return null; const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1 ? { l: r.left - stR.left - 6, t: r.top - stR.top - 4, r: r.right - stR.left + 6, b: r.bottom - stR.top + 6 } : null; }).filter(Boolean);
   { const ch = document.querySelector('.chips'); if (ch && getComputedStyle(ch).display !== 'none') { const r = ch.getBoundingClientRect(); if (r.width > 1 && r.height > 1) avoid.push({ l: r.left - stR.left - 6, t: r.top - stR.top - 4, r: r.right - stR.left + 6, b: r.bottom - stR.top + 6 }); } }
+  const placed = [];
   lbls.forEach((el, n) => {
     const b = BEDS[n]; if (!garden || !b) { el.style.display = 'none'; return; }
     let best = null; [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([sx, sz]) => { const q = proj(b.x + sx * b.w / 2, b.h, b.z + sz * b.d / 2); if (!best || q[1] < best[1]) best = q; });
@@ -15530,13 +15580,17 @@ const placeOverlay = () => {
     let cx = proj(b.x, b.h, b.z)[0], top = best[1] - 8;
     cx = Math.max(w / 2 + 8, Math.min(vp.w - w / 2 - 8, cx));
     top = Math.max(h + 8, Math.min(vp.h - 8, top));
-    for (const A of avoid) {
+    for (const A of avoid.concat(placed)) {
       const l = cx - w / 2, r = cx + w / 2, t = top - h, bt = top;
       if (l < A.r && r > A.l && t < A.b && bt > A.t) {
-        if (A.b + h + 4 < vp.h - 40) top = A.b + h + 4;
+        if (A.t - 4 >= h + 8 && !placed.includes(A)) top = A.b + h + 4;
+        else if (placed.includes(A) && A.t - 4 >= h + 8) top = A.t - 4;
+        else if (A.b + h + 4 < vp.h - 40) top = A.b + h + 4;
         else cx = Math.max(w / 2 + 8, A.l - w / 2 - 4);
       }
     }
+    top = Math.max(h + 8, Math.min(vp.h - 8, top));
+    placed.push({ l: cx - w / 2 - 2, t: top - h - 2, r: cx + w / 2 + 2, b: top + 2 });
     el.style.left = r1(cx) + 'px'; el.style.top = r1(top) + 'px';
   });
   const c = cells[st.sel], lk = c.look, tag = $('#tag'), p = curPPM();

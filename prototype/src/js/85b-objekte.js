@@ -46,8 +46,30 @@ const objDef = (k) => {
       a: [cz ? ['water', 'Gießkanne füllen', v > 5] : null, ['tank2', GARD.tank2 ? t2d : t2a, true]].filter(Boolean) };
   }
   if (k === 'shed') {
+    const grp = (lbl, items) => { const f = items.filter(Boolean); return f.length ? [['_h', lbl]].concat(f) : []; };
     return { t: 'Schuppen', i: GARD.build ? buildLine(GARD.build) : 'Hier liegen Gießkanne, Kompostgabel, Mäher, Leiter und Saatgut.',
-      a: [['shedKit', GARD.build ? 'Baustelle ansehen' : 'Schuppen gestalten', true], GARD.build ? ['buildStop', 'Baustelle abbrechen', true] : null, ['shedUps', 'Ausbauen', true], ['shedMove', 'Schuppen umsetzen', !GARD.build], ['power', solarN() ? 'Strom und Akku' : 'Strom vom Dach', true], solarN() ? ['eve', 'Abend ansehen', true] : null, cz && MEAD.mesh && !FIG.mow ? ['mow', 'Rasen mähen', true] : null, GARD.trees.length < 6 ? ['tree', 'Obstbaum pflanzen', true] : null, !GARD.scare ? (GARD.ups && GARD.ups.bench && !(GARD.made && GARD.made.scare) ? ['craftScare', GARD.build && GARD.build.k === 'craft' && GARD.build.item === 'scare' ? 'Vogelscheuche entsteht' : 'Vogelscheuche an der Werkbank bauen', !GARD.build] : ['scareNew', GARD.made && GARD.made.scare ? 'Fertige Vogelscheuche aufstellen' : 'Vogelscheuche aufstellen', true]) : null, GARD.ups && GARD.ups.bench && !GARD.nest ? ['craftNest', GARD.build && GARD.build.k === 'craft' && GARD.build.item === 'nest' ? 'Nistkasten entsteht' : 'Nistkasten an der Werkbank bauen', !GARD.build] : null, !GARD.pond ? ['pondNew', 'Teich anlegen', true] : null, (GARD.hedges || []).length < 4 ? ['hedgeNew', 'Hecke pflanzen', true] : null, !GARD.bath ? ['bathNew', 'Wasserschale aufstellen', true] : null, typeof dekoDialog === 'function' ? ['deko', 'Deko aufstellen', true] : null].concat(typeof shedActs === 'function' ? shedActs() : []).filter(Boolean) };
+      a: [].concat(
+        grp('Schuppen', [
+          ['shedKit', GARD.build ? 'Baustelle ansehen' : 'Schuppen gestalten', true],
+          GARD.build ? ['buildStop', 'Baustelle abbrechen', true] : null,
+          ['shedUps', 'Ausbauen', true],
+          ['shedMove', 'Schuppen umsetzen', !GARD.build],
+          ['power', solarN() ? 'Strom und Akku' : 'Strom vom Dach', true],
+          solarN() ? ['eve', 'Abend ansehen', true] : null
+        ]),
+        grp('Garten bauen', [
+          GARD.trees.length < 6 ? ['tree', 'Obstbaum pflanzen', true] : null,
+          !GARD.scare ? (GARD.ups && GARD.ups.bench && !(GARD.made && GARD.made.scare) ? ['craftScare', GARD.build && GARD.build.k === 'craft' && GARD.build.item === 'scare' ? 'Vogelscheuche entsteht' : 'Vogelscheuche an der Werkbank bauen', !GARD.build] : ['scareNew', GARD.made && GARD.made.scare ? 'Fertige Vogelscheuche aufstellen' : 'Vogelscheuche aufstellen', true]) : null,
+          GARD.ups && GARD.ups.bench && !GARD.nest ? ['craftNest', GARD.build && GARD.build.k === 'craft' && GARD.build.item === 'nest' ? 'Nistkasten entsteht' : 'Nistkasten an der Werkbank bauen', !GARD.build] : null,
+          !GARD.pond ? ['pondNew', 'Teich anlegen', true] : null,
+          (GARD.hedges || []).length < 4 ? ['hedgeNew', 'Hecke pflanzen', true] : null,
+          !GARD.bath ? ['bathNew', 'Wasserschale aufstellen', true] : null,
+          typeof dekoDialog === 'function' ? ['deko', 'Deko aufstellen', true] : null
+        ]),
+        grp('Pflege & Extras', [
+          cz && MEAD.mesh && !FIG.mow ? ['mow', 'Rasen mähen', true] : null
+        ].concat(typeof shedActs === 'function' ? shedActs() : []))
+      ) };
   }
   const x = OBJX.find((o) => o.k === k); return x ? x.def() : null;
 };
@@ -57,7 +79,7 @@ const objRender = () => {
   const d = Math.floor(st.day), ts = objTasks(objAt.k, d);
   objEl.innerHTML = '<div class="omHead"><b>' + esc(df.t) + '</b><button class="omX" data-o="x" aria-label="Schließen">×</button></div><p>' + esc(df.i) + '</p>'
     + ts.map((t) => '<button class="omB need" data-o="task" data-k="' + esc(t.key) + '">' + esc(t.line) + '</button>').join('')
-    + df.a.map(([a, txt, on]) => '<button class="omB" data-o="' + a + '"' + (on ? '' : ' disabled') + '>' + esc(txt) + '</button>').join('');
+    + df.a.map(([a, txt, on]) => a === '_h' ? '<div class="omSec">' + esc(txt) + '</div>' : '<button class="omB" data-o="' + a + '"' + (on ? '' : ' disabled') + '>' + esc(txt) + '</button>').join('');
   objEl.hidden = false; objPlace();
 };
 const objPlace = () => {
