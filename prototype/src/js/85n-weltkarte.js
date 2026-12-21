@@ -114,3 +114,4 @@ const weltDialog = (selK) => {
   }, () => dlg.classList.remove('wide'));
 };
 ACT.welt = () => weltDialog();
+{ const wb = typeof $ === 'function' ? $('#weltBtn') : null; if (wb) wb.onclick = () => weltDialog(); }

@@ -94,8 +94,8 @@ aside{background:var(--panel);border-left:1.5px solid var(--frame);display:flex;
 /* Moduswahl und Cozy-Modus */
 .asHead{padding:10px 18px 0;flex:none;display:flex;gap:8px;align-items:center}.asHead .modeSeg{flex:1}
 /* Info-Knopf (Punkt: neue Version noch nicht angesehen) und Griff der Handy-Leiste */
-#infoBtn{flex:none;width:42px;height:42px;border-radius:12px;border:1.5px solid var(--frame);background:var(--panel);color:var(--ink);display:grid;place-items:center;padding:0;position:relative;box-shadow:2px 2px 0 var(--sh)}
-#infoBtn svg{width:21px;height:21px}#infoBtn.neu::after{content:"";position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 2px var(--panel)}
+#infoBtn,#weltBtn{flex:none;width:42px;height:42px;border-radius:12px;border:1.5px solid var(--frame);background:var(--panel);color:var(--ink);display:grid;place-items:center;padding:0;position:relative;box-shadow:2px 2px 0 var(--sh);cursor:pointer}
+#infoBtn svg,#weltBtn svg{width:21px;height:21px}#infoBtn.neu::after{content:"";position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 2px var(--panel)}
 #dlg .infoList{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.4}
 #dlg .infoOld summary{cursor:pointer;font-weight:800;font-size:14px}#dlg .infoOld h4{margin:12px 0 6px;font-size:13.5px;color:var(--mute)}
 #sheetTog{display:none}
@@ -484,7 +484,7 @@ body.cozy #brushBar{bottom:92px}
  #cubeBox{width:140px}.cubeBtns{grid-template-columns:repeat(3,44px)}.cubeBtns button{height:44px}.top{right:154px}body.cozy .top{right:160px}
  .tempo button{height:44px}.czBack .btn{height:44px}
  #backG{height:44px;border-radius:22px}.crumbs button{min-height:44px}.crumbs{margin-bottom:-8px}
- #infoBtn{width:44px;height:44px}.modeSeg button{height:44px}.tabs button{height:44px}.chip{height:44px}.btn.sm{height:44px}.mini,.tcuts .mini,.tsug .mini{min-height:44px;height:44px;min-width:44px}
+ #infoBtn,#weltBtn{width:44px;height:44px}.modeSeg button{height:44px}.tabs button{height:44px}.chip{height:44px}.btn.sm{height:44px}.mini,.tcuts .mini,.tsug .mini{min-height:44px;height:44px;min-width:44px}
  #czNav2 button{height:44px}#czNav2 button{width:44px}body.cozy #czNav2{top:62px}body.cozy #czSndPop:not([hidden]){top:62px;right:62px}
  #dlg summary,#away summary{min-height:44px;display:flex;align-items:center}.dlgX{width:44px;height:44px}
  .cseg button{height:44px;min-width:44px}.czWhy{width:44px;height:44px;border-radius:22px}.chrBtns .btn{height:44px}.chrRow input{height:44px}.omB{min-height:44px}.seg button{min-height:44px;min-width:44px}.chipb{min-height:44px;min-width:44px}.fld input,.fld select,.fld textarea,.bName{min-height:44px}.plan span button,.czPlan button{width:44px;height:44px}.omX{width:44px;height:44px}#dlg .in>*,#away .in>*{flex-shrink:0}
@@ -574,7 +574,7 @@ body.cozy #brushBar{bottom:92px}
 </main>
 <aside data-tab="plant">
 <button id="sheetTog" aria-expanded="true" aria-label="Leiste einklappen"><span class="grip" aria-hidden="true"></span><span class="sheetLbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>Leiste zeigen</span></button>
-<div class="asHead"><div id="modeSeg" class="modeSeg" role="group" aria-label="Stufe: wie viel willst du steuern?"><button data-m="watch" data-kenn="zuschauen" aria-pressed="false">Zuschauen</button><button data-m="cozy" aria-pressed="false">Gärtnern</button><button data-m="plan" data-kenn="planen" aria-pressed="true">Planen</button></div><button id="infoBtn" aria-label="Info: Version, Neuerungen und Pläne"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></button></div>
+<div class="asHead"><div id="modeSeg" class="modeSeg" role="group" aria-label="Stufe: wie viel willst du steuern?"><button data-m="watch" data-kenn="zuschauen" aria-pressed="false">Zuschauen</button><button data-m="cozy" aria-pressed="false">Gärtnern</button><button data-m="plan" data-kenn="planen" aria-pressed="true">Planen</button></div><button id="weltBtn" aria-label="Weltkarte & Gärten" title="Weltkarte & Gärten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg></button><button id="infoBtn" aria-label="Info: Version, Neuerungen und Pläne"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></button></div>
 <div class="tabs" role="tablist"><button role="tab" id="tPlant" aria-selected="true">Auswahl</button><button role="tab" id="tTime" aria-selected="false">Zeit</button></div>
 <section class="sec" id="secPlant"></section>
 <section class="sec" id="secTime">
