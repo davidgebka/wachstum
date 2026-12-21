@@ -64,6 +64,7 @@ let eveOn = false;
 const eveSet = (on) => {
   eveOn = on; eveBtn.hidden = !on; stageEl.classList.toggle('eve', on);
   if (on) { holdTime(); st.follow = false; const [a, b] = lightsPath(pwrOf().lights.where); animTo({ tx: (a.x + b.x) / 2, tz: (a.z + b.z) / 2 + 0.3, ty: 0.7, ppm: Math.max(st.ppm, 110), az: 150, el: 22 }, 1); }
+  if (typeof navBtns === 'function') navBtns();
   refresh(true);
 };
 const hemi0 = hemi.color.clone(), hemiEve = new THREE.Color(STYLE.c('hemiAbend')), sunEve = new THREE.Color(STYLE.c('sonneAbend')), sun0 = sunL.color.clone();

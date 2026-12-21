@@ -1,53 +1,56 @@
-# 11 – Roadmap (Gesamtplan ab 17. Dezember)
+# 11 – Roadmap (Gesamtplan & aktueller Stand)
 
-Stand: 17. Dezember 2026, Nachtrag 20. Dezember (Etappe 3b als v0.19 abgeschlossen), Nachtrag 21. Dezember (**Etappe 3c als Version 0.20 abgeschlossen**: Bézier-Hybrid-Gärtnerin, Stil-Vertrag, `PUP_KAT`-Prüfnetz & Papier-Puppen-Tiere Hund/Katze; nächster Schritt: **Etappe 4 – Weltkarte**). Diese Roadmap löst `09-roadmap.md` als Arbeitsplan ab. Sie fasst zusammen:
-- die offenen Phasen aus `09-roadmap.md`: 8 Interface-Review, 9 Regionen, 10 Nutztiere, „Für später“, Daten prüfen;
-- den Regionen-Umbau aus `10-regionen-umbau.md` (R0–R9, Stand nach R7);
-- die neue Liste vom 17. Dezember: Bugs, Defaults, Modi, Tutorial, Weltkarte, neue Regionenauswahl;
-- das neue Vorhaben **visuelles Umstyling der Spielgrafik**.
+**Stand: 21. Dezember 2026** · **`v0.20`** (führt `v0.19.4`/`v0.19.5` + **Etappe 3c** zusammen).
 
-`09` und `10` bleiben als Nachschlagewerk für Details, Quellen und Entscheidungen.
+> **Kurzüberblick – wo stehen wir gerade?**
+> - **✅ Fertig (`v0.19`–`v0.19.5`):** Süddeutschland in der neuen Hybrid-Optik (3D-Siebdruck-Welt + native 2D-Figuren/Pflanzen/Tiere/Vogelscheuche), alle **Review-Wellen 1–4** (`docs/13-app-review-und-verbesserungen.md`) + CI-Zwischenschritt (`v0.19.5`), `klassisch` archiviert (`archive/klassisch`).
+> - **✅ Neu fertig (`v0.20`, Etappe 3c):** **Bézier-Hybrid-Gärtnerin** (`00m2-puppe-formen.js` + `00n1-puppe-teile.js` + `00n2-puppe-zeichnen.js`, 3/4-Ansichten im Garten), verbindlicher Stil-Vertrag (`docs/stil/papier-puppe-stil.md`), `PUP_KAT`-Prüfnetz (`tests/puppe-katalog.spec.js`) sowie **Papier-Puppen-Tiere** (`00m3-tier-formen.js` + `00o-tier-katalog.js`: Hund & Katze aktiv, regionale Presets für `dackel`, `shiba`, `fuchs`, `kaninchen`).
+> - **⏭️ Als Nächstes (`Etappe 4`):** **Weltkarte & „Meine Gärten“ (D3)**, gemeinsames Freischalten im Profil (**R8**: Kleidung, Ziele, Naturbuch, Rezepte) und **Deko-Katalog (A3)**.
+> - **⏳ Danach:** Eine Region nach der anderen → **Ligurien (Etappe 5)** → **Japan/Tōhoku (Etappe 6)** → **Island (Etappe 7)** → New York → Levante.
+
+Diese Roadmap löst `09-roadmap.md` als Arbeitsplan ab. `09`, `10`, `12` und `13` bleiben als Nachschlagewerk für Details, Quellen und Reviews.
+
+---
+
+## Etappen-Übersicht (was ist fertig, was kommt)
+
+Grundsatz (**E6**): **erst Fixes, dann Tutorial, dann Stil, dann Weltkarte, dann Regionen einzeln** (jede mit eigener Veröffentlichung).
+
+| Etappe | Status | Inhalt | Hinweis / Stand |
+|---|---|---|---|
+| **1** | ✅ Erledigt | A1 Bugs, A2 Standardwerte, A4 Wasser (Schlauch, Sprenkler), A5 Pause (Vesper) | Umgesetzt (`docs/auftraege/README.md`) |
+| **2** | ✅ Erledigt | D1 drei Spielstufen, D4 Tutorial (8 Schritte), Freischalt-Mechanismus im Profil | Umgesetzt (`docs/auftraege/README.md`) |
+| **2b** | ✅ Erledigt | D2 Interface-Review (A1–A6, B1–B7, C1–C8) | Veröffentlicht als **`v0.17`** (`docs/12-interface-review.md`) |
+| **3** | ✅ Erledigt | C1 Look-Studie, C2 Stil-Schicht, C3 Papier-Look (Schritte 1–6) | Veröffentlicht als **`v0.18`** (19./20.12.) |
+| **3b** | ✅ Erledigt | Visuelle Neuausrichtung: `klassisch` archiviert, 3D-Siebdruck + nativer 2D-Neubau (P1–P3, O3, E19), Wetter/Nacht (W1/W2), Randbüschel, Papier-UI (U1–U4), F1/F7/F9 | Veröffentlicht als **`v0.19`** (20.12.) |
+| **3b+** | ✅ Erledigt | Review-Wellen 1–4 (`docs/13`): Bugfixes, Paletten-Grid, 392 KB Altcode raus, `#czEve`-Abendknopf, E18 `REG`-Listen, E19 Schossen/Seneszenz, Barrierefreiheit, `tests/ui-audit.py` + CI-Zwischenschritt | Veröffentlicht in **`v0.19.4`–`v0.19.5`** (`b828277`) |
+| **3c** | ✅ Erledigt | **Stil-Kodifizierung & Papier-Puppen-Tiere**: Bézier-Hybrid-Gärtnerin (`00m2-puppe-formen.js` + `00n2-puppe-zeichnen.js`), Stil-Vertrag (`docs/stil/papier-puppe-stil.md`), `PUP_KAT`-Prüfnetz (`tests/puppe-katalog.spec.js`), `TIER_FORMEN` + `TIER_KAT` (Hund & Katze aktiv, regionale Presets) | Veröffentlicht als **`v0.20`** (21.12.) |
+| **4** | ⏭️ **Als Nächstes** | **D3 Weltkarte & „Meine Gärten“**, **R8** (Kleidung, Ziele, Naturbuch, Rezepte), **A3 Deko-Katalog** | Tor zu den neuen Regionen; nutzt `00n1-puppe-teile.js`, `REG.goals`/`REG.recipes` & Profil-Freischaltung |
+| **5** | ⏳ Offen | **Ligurien** als volles Paket → Veröffentlichung | Gerüst (`15-region-lig.js`) steht schon; braucht Klima/Kulturen/Deko/Texte (B1/B2) |
+| **6** | ⏳ Offen | **Japan (Tōhoku)** als volles Paket → Veröffentlichung | Gerüst (`15-region-jp.js`) steht schon; inspiriert von *Little Forest* |
+| **7** | ⏳ Offen | **Island** (Innenraum / Gewächshaus) → Veröffentlichung | Neue Technik: Klima unter Dach, Erdwärme, Kunstlicht |
+| **8** | ⏳ Offen | **New York, Community Garden** (1970er) | Form (Szenario vs. Region) vor Start klären |
+| **9** | ⏳ Offen | **Levante, Klostergarten** (Mittelalter) | Syrisch-orthodoxes Kloster; Dossier vorhanden (`docs/regionen/levante.txt`) |
+| **10 ff.** | ⏳ Später | Kenia; optional Kerala, Costa Rica; Nutztiere, Frühbeet/Gewächshaus, Saatgutformen | Kalender nach Regenzeit, Mehrschichtigkeit |
 
 ---
 
 ## Überblick: vier Spuren
 
-| Spur | Inhalt | Umfang | Wer arbeitet daran |
-|---|---|---|---|
-| **A – Pflege** | Bugs, Standardwerte, kleine Erweiterungen | klein | Sonnet (genaue Aufträge), Prüfung durch Opus |
-| **B – Regionen** | Regionen-Umbau zu Ende führen, dann Inhalte je Region und neue Szenarien | groß | Simulation: Sonnet; Architektur: Opus |
-| **C – Spielgrafik** | Stil-Schicht für die 3D-Szene, dann der neue Look | groß | Look-Studie und Architektur: Opus; Umbau Objekt für Objekt: Sonnet |
-| **D – Bedienung** | Modi und Komplexität, Interface-Review, Weltkarte, Tutorial | mittel bis groß | Opus (Konzept), Sonnet (Umsetzung) |
-
-Später kommen dazu: Nutztiere, Frühbeet und Gewächshaus, Saatgut in verschiedenen Formen.
-
-### Reihenfolge in Etappen (entschieden am 17.12.)
-
-Grundsatz: **erst Fixes, dann Tutorial, dann Stil, dann Regionen.** Die Regionen kommen **eine nach der anderen**, jede mit eigener Veröffentlichung. Die Weltkarte kommt mit der ersten neuen Region.
-
-| Etappe | Inhalt | Warum an dieser Stelle |
+| Spur | Inhalt | Status |
 |---|---|---|
-| **1** | A1 Bugs, A2 Standardwerte (als Teil des Süd-Pakets), A4 Wasser: erste Erweiterungen (Gartenschlauch, Sprenkler), A5 Pause mit dem Vesper für Süddeutschland | klein, sofort machbar. **Umgesetzt** (Stand in `docs/auftraege/README.md`) |
-| **2** | D1 Modi und Komplexität, D4 Tutorial, dazu das Freischalten im Profil (aus R8) | Das Tutorial ist kleiner als der Stil und braucht eine klare Modi-Struktur. Alle Spielenden beginnen in Süddeutschland. **Umgesetzt**: drei Stufen im Profil, Tutorial mit acht Schritten (Stand in `docs/auftraege/README.md`). |
-| **2b** | **D2 Interface-Review** (eingeschoben am 18.12.): Bestandsaufnahme, Doppelungen, Antippen, eine Stelle pro Handgriff, gleiche Wörter | Das Redesign soll auf einer aufgeräumten Bedienung aufbauen, nicht umgekehrt. **Umgesetzt** (A1–A6, B1–B7, C1–C8; Stand in `docs/12-interface-review.md`). Mit 0.16 vom Hauptbranch zusammengeführt als **Version 0.17** (19.12.). |
-| **3** | C1 Look-Studie mit Mockups aller drei Richtungen und Entscheidung, C2 Stil-Schicht, C3 neuer Look für Süddeutschland | Danach entstehen alle regionalen Teile gleich im neuen Look. |
-| **3b** | **Visuelle Neuausrichtung & Aufräumen** (überarbeitet am 20.12.): `klassisch` archiviert, **3D-Siebdruck-Welt**, flexible **8–12 Rollenfarben + 1 Schattenfarbe**, **nativer 2D-Neubau** (Figuren-Puppe, Pflanzen + E19, Tiere, Vogelscheuche, Randbüschel), F1/F7/F9 und Papier-UI (U1–U4). **Umgesetzt als Version 0.19** (20.12.); offene Feinpunkte in `docs/13-app-review-und-verbesserungen.md`. | Der bisherige Papier-Stil wirkte wie ein Kompromiss aus drei konkurrierenden Bildsprachen. Vor Weltkarte und Regionen ist die Gartenwelt jetzt aus einem Guss gebaut. Details im Abschnitt „Etappe 3b“. |
-| **3c** | **Stil-Kodifizierung & Papier-Puppen-Tiere** (eingeschoben am 21.12.): verbindlicher Stil-Vertrag für die Bézier-Hybrid-Gärtnerin (`docs/stil/papier-puppe-stil.md`), automatischer `PUP_KAT`-Kontaktbogen-Test (`tests/puppe-katalog.spec.js`), und datengetriebenes Papier-Puppen-Rig für größere Tiere (`TIER_FORMEN` + `TIER_KAT`: **Hund & Katze** aktiv, Presets für `dackel`, `shiba`, `fuchs`, `kaninchen`). **Umgesetzt als Version 0.20 (21.12.).** | Sichert den abgenommenen Gärtnerinnen-Stil gegen späteres Auseinanderlaufen im Editor ab und bringt Hund/Katze (sowie spätere Regionstiere) vor Weltkarte & Regionen in dieselbe Bildsprache. Details im Abschnitt „Etappe 3c“. |
-| **4** | D3 Weltkarte und „Meine Gärten“, R8 (Kleidung, Ziele, Naturbuch), A3 Deko-Katalog | Die Weltkarte braucht den neuen Look und ist das Tor zur ersten neuen Region. |
-| **5** | **Ligurien** als volles Paket → Veröffentlichung | Ligurien ist der Basis am ähnlichsten. |
-| **6** | **Japan (Tōhoku)** als volles Paket → Veröffentlichung | |
-| **7** | **Island** (Szenario drinnen) → Veröffentlichung | neue Technik: Klima unter Dach, Kunstlicht |
-| **8** | **New York, Community Garden** (Szenario, 1970er, Guerilla-Gärtnern) | kulturelle Referenz; Gärtnern ohne eigenes Land. Form noch offen (siehe Zeitebenen) |
-| **9** | **Levante, Klostergarten** (Mittelalter) | eigene Zeitebene; Mauern, Zisterne, Recherche steht noch aus |
-| **10 ff.** | **Später**: Kenia, dann Kerala, Costa Rica, Brasilien, Kanada (in Klammern) | neue Technik: Kalender nach Regen statt nach Temperatur; Schichten (Kerala) |
+| **A – Pflege** | A1 Bugs ✅ · A2 Standardwerte ✅ · **A3 Deko-Katalog ⏭️ (Etappe 4)** · A4 Wasser (Basis ✅, regional ab Etappe 5) · A5 Pause (Süd ✅, regional ab Etappe 5) | größtenteils fertig |
+| **B – Regionen** | Technisches Fundament R0–R7 ✅ · **R8 (Etappe 4) ⏭️** · B1/B2 Ligurien & Japan ⏳ · B3 Island ⏳ · B4 Tropen/Später ⏳ | Fundament steht |
+| **C – Spielgrafik** | C1 Look-Studie ✅ · C2 Stil-Schicht ✅ · C3/3b Hybrid-Siebdruck + 2D-Neubau ✅ · **3c Stil-Vertrag & Papier-Puppen-Tiere ✅** | abgeschlossen (regionaler Feinschliff je Region) |
+| **D – Bedienung** | D1 Stufen ✅ · D2 Interface-Review ✅ · D4 Tutorial ✅ · **D3 Weltkarte & „Meine Gärten“ ⏭️ (Etappe 4)** | nur D3 offen |
 
-Die Simulation einer Region (Klima, Kulturen, Tiere) hängt nicht am Stil. Sie kann deshalb schon während Etappe 3 oder 4 für die nächste Region vorbereitet werden (B1).
-
-Das Tutorial erklärt die Bedienung, das Interface-Review (Etappe 2b) ändert sie danach. Damit das Tutorial das übersteht, verweist es nur auf **Kennungen von Funktionen** („säen“, „gießen“), nicht auf feste Knöpfe. Wird ein Knopf verlegt, zeigt das Tutorial automatisch auf den neuen Ort.
+Die Simulation einer Region (Klima, Kulturen, Tiere) hängt nicht am Stil. Sie kann unabhängig davon vorbereitet werden (B1). Das Tutorial verweist nur auf **Kennungen von Funktionen** („säen“, „gießen“), nicht auf feste Knöpfe.
 
 ---
 
-## Etappe 3b – Visuelle Neuausrichtung & Aufräumen (überarbeitet am 20.12.)
+## Etappe 3b – Visuelle Neuausrichtung & Aufräumen (✅ abgeschlossen: `v0.19`–`v0.19.5`)
+
+> Dieser Abschnitt dokumentiert die umgesetzten Beschlüsse (**E14–E19**) von `v0.19` (20.12.) samt Review-Wellen 1–4 (`v0.19.4`) und CI-Zwischenschritt (`v0.19.5`, Details in `docs/13-app-review-und-verbesserungen.md`). **Offen ist hier nichts mehr** — als Nächstes folgt **Etappe 4 (D3, R8, A3)**.
 
 Am 20.12. wurden die offenen Stilfragen geklärt (**E14–E18**): Der bisherige Papier-Stil wirkte wie ein Kompromiss aus drei Bildsprachen (texturierte 3D-Körper, flache Baum-/Heckenkarten mit weißer `Papierkante`, SaaS-UI) und hatte die strenge Wirkung von `blatt-papierschnitt.jpg` durch 66 Rollen / 98 Farben und den kontrastarmen Tausch „Salbeirasen + Rosa Erde“ (1,7:1) verwässert. Statt einzelne Übergangs-Karten nachzubessern, richten wir Etappe 3b sauber auf ein stimmiges Gesamtbild aus:
 
@@ -376,7 +379,7 @@ Die Idee ist richtig: zuerst die Grafik so umbauen, dass der Stil wechselbar ist
    Wer die Schicht vorher baut, abstrahiert leicht das Falsche.
 2. **Region und Stil sind zwei getrennte Achsen.** Die Region sagt, *was* da steht: Trockenmauer, Kawara-Dach, Plastikstuhl. Der Stil sagt, *wie* es aussieht: Farbpalette, Materialien, Licht, Linien, Nachbearbeitung. So muss jedes regionale Teil nur einmal gebaut werden und erscheint in jedem Stil. Das ist auch der Grund, den neuen Look **vor** den regionalen Inhalten umzusetzen. Eine Region darf trotzdem ihren eigenen Stil als Standard haben (C2).
 
-### C1 Look-Studie (Etappe 3; braucht die Inspirationsbilder)
+### C1 Look-Studie (Etappe 3 — ✅ abgeschlossen & entschieden: E14–E19)
 - Bilder sammeln und einordnen: Was gefällt an jedem Bild (Farbe, Licht, Formen, Dichte, Kamera, Bewegung)?
 - Stand: Das **Stilblatt** liegt vor (`docs/regionen/stilblatt.txt`, Textfassung aus Google Docs, Paletten, Licht, Formen, Nachbearbeitung, drei Richtungen A, B, C). Die Entscheidung für eine Richtung fehlt noch.
 - **Mockups aller drei Richtungen vor der Entscheidung** (Entscheidung am 17.12.): Richtung A (Papier und Gouache, ohne Outlines), B (Comic mit sparsamen Kantenlinien) und C (Ebenen-Diorama mit Nebel und Abendlicht) werden jeweils an **derselben Testszene** gezeigt. Die Testszene: ein Beet, ein Baum, der Schuppen, ein Stück Wiese, dazu eine Tageszeit (Mittag und Abend). Jede Richtung als kleines Standbild, nebeneinander, auf dem Handy-Format und am Desktop.
@@ -396,11 +399,11 @@ Die Idee ist richtig: zuerst die Grafik so umbauen, dass der Stil wechselbar ist
 - **Der heutige Look wird der Stil „klassisch“** und muss nach dem Umbau gleich aussehen. Neu dazu kommt ein **Bildvergleich**: feste Szenen (Sommer, Winter, Nacht, Regen; Süd, Ligurien, Japan) als Screenshot. Abweichungen über einer Schwelle sind ein Fehler. Das ist das Gegenstück zum Vergleichsstand der Simulation.
 - **Wechsel zur Laufzeit** (entschieden am 17.12.): Zunächst nur intern zum Vergleichen (Entwicklerschalter für Vorher-Nachher), kein Knopf für Spielende. Der Kern ist aber so gebaut, dass ein Umschaltknopf später ohne Umbau möglich ist: Der Stil wird zur Laufzeit getauscht, Szene und Spielstand bleiben.
 - **Stil je Region** (Ausblick): Jede Region kann einen eigenen Stil als Standard mitbringen, etwa Holzschnitt in Japan oder Aquarell in Ligurien. Deshalb gilt: Das Paket nennt seinen Stil (`REG.style`), fehlt er, gilt der Grundstil. Die Geometrie wird nur einmal gebaut, jeder Stil zeichnet sie anders. Die Weltkarte kann dann jede Region in ihrem Stil zeigen.
-- **Schichtung Region ↔ Stil (`REG.scene` / `REG.ground` gegen `STYLE.paket`)**: Heute überstimmt `STYLE.stile.papier.paket` (`00h-stil-papier.js`) die Boden-, Himmel- und Hügelfarben der Region (`hill: null, haze: null`), während `15-region-lig.js` und `15-region-jp.js` noch `style: 'klassisch'` und feste Farbwerte setzen. Vor **W2** und **Etappe 5 (Ligurien)** wird festgelegt, wie regionale Farben als Palettenschicht (`STYLE.palette.ueber(...)`) über `papier` liegen, statt das ganze Paket zu ersetzen.
-- **`klassisch` archivieren (20.12., E15)**: `klassisch` wird per Git-Tag (`archive/klassisch`) archiviert und nicht mehr weitergepflegt. Der 0-Pixel-Vergleichsballast entfällt, damit 3D-Geometrie (Bäume, Hecken, Schuppen, Diorama-Platte) und native 2D-Puppen ohne Altlasten umgebaut werden können.
-- **Grenzen / Dateigröße**: Das Spiel ist bisher eine einzelne HTML-Datei (`prototype/index.html` liegt bei **1,9 MB**, rund 12.200 Zeilen unminimiertes JS aus ~100 Dateien plus 590 KB `three.min.js`; `papier` startet in Tests schon rund 3 s langsamer). Texturen bleiben also prozedural oder klein, und die Bildrate auf dem Handy muss halten. **Vor Etappe 5** einen kleinen Technik-Schritt einplanen: Minimierung, Auslagerung/Nachladen regionaler Daten und Vektordaten (`00i`–`00k`) oder Auflockern der Ein-Datei-Regel außerhalb von `artifact.html`.
+- **Schichtung Region ↔ Stil (`REG.scene` / `REG.ground` gegen `STYLE.paket`)**: **Erledigt (`v0.19.1`–`v0.19.4`):** Alle drei Regionspakete nutzen `style: 'papier'`; regionale Hügelsilhouetten (`hills`), Requisitenfarben (`props`), Hüte (`chr.hats`), Ziele (`goals`), Rezepte (`recipes`) und Blütenmeldungen (`bloomMsg`) sind offen überschreibbar (**E18**).
+- **`klassisch` archiviert (`v0.19`, E15)**: Per Git-Tag `archive/klassisch` bewahrt, im Spielermenü entfernt (`v0.19.2`), kein 0-Pixel-Vergleichsballast mehr.
+- **Grenzen / Dateigröße (geprüft `v0.19.5`)**: Nach Entfernen der ~392 KB toten vtracer-Puppe liegt `prototype/index.html` / `artifact.html` bei **1,6 MB** (JS gesamt `1.513,5 KB`, größter Block `00k-tier-daten.js` mit `218,4 KB`, `15-region-*.js` nur **`~3 KB`/Region**). Der Ein-Datei-Build trägt Ligurien und Japan problemlos ohne Umbau.
 
-### C3 Neuer Look (Etappe 3)
+### C3 Neuer Look (Etappe 3 & 3b — ✅ abgeschlossen)
 Schritt für Schritt nach dem Stilblatt, in dieser Reihenfolge:
 1. Licht, Himmel und Palette (größte Wirkung, kleinste Arbeit);
 2. Boden, Rasen, Wege;
@@ -409,9 +412,9 @@ Schritt für Schritt nach dem Stilblatt, in dieser Reihenfolge:
 5. Hütte und Objekte;
 6. Tiere und Figur;
 7. Wetter-Effekte;
-8. Hintergrund mit echten Hügeln, Meer und Bambushang (bisher nur Farbverlauf, siehe R7 offen).
+8. Hintergrund mit echten Hügeln, Meer und Bambushang (Süddeutschland, Ligurien- & Japan-Gerüste).
 
-**Stand 20.12.**: Schritte 1 bis 6 sind umgesetzt (C3-1 bis C3-8, Version 0.18). Schritt 7 (Wetter) und 8 (Hintergrund) sind nach Etappe 3b gewandert (W1, W2).
+**Stand 21.12.**: **Alle 8 Schritte umgesetzt** (C3-1–C3-8 in `v0.18`, W1/W2 & nativer 2D-Neubau in `v0.19`, Feinschliff in `v0.19.1–v0.19.5`).
 
 Jeder Schritt bringt Vorher-Nachher-Bilder.
 

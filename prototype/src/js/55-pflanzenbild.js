@@ -35,7 +35,9 @@ const lookOf0 = (c, d) => {
     const fruit = d < 165 ? 'none' : d < 206 ? 'green' : 'red', mask = [0, 1, 2].map((q) => shootState(c, d0, q, p.sh));
     return { key: 'T' + fruit + mask.join(''), k, p, sc, wx: 1 + (sc - 1) * 0.5, o: { fruit, mask, big: false }, mask };
   }
-  if (k === 'B') { const v = d < 160 ? 'B' : d < 186 ? 'B2' : 'B2p'; return { key: v, k: v, p, sc, wx: sc }; }
+  if (k === 'B') { const v = d < 160 ? 'B' : d < 186 ? 'B2' : 'B2p', sen = BIO_AN && d0 >= p.m + 24; return { key: v + (sen ? 's' : ''), k: v, p, sc, wx: sc, ov: sen ? OVER.Py : null }; }
+  if (BIO_AN && k === 'S' && d0 >= p.m + 12) return { key: 'Sb', k: 'Sb', p, sc, wx: sc };
+  if (BIO_AN && k === 'D' && d0 >= p.m + 8) return { key: 'Db', k: 'Db', p, sc, wx: sc };
   if (k === 'P') { const late = d > 198, fl = d >= 165 && d < 194; return { key: 'P' + (late ? 'y' : '') + (fl ? 'f' : ''), k, p, sc, wx: sc, o: { fl }, ov: late ? OVER.Py : null }; }
   if (k === 'Q') { const fl = d >= 185 && d < 238, fr = d < 212 ? '' : d < 242 ? 'g' : 'o'; return { key: 'Q' + (fl ? 'f' : '') + fr, k, p, sc, wx: sc, o: { fl, fr } }; }
   if (k === 'U' || k === 'Y') { const w = BLOOMW[k], fl = d >= w[0] && d < w[1], fr = d >= CROP[k].m - 8 ? 1 : 0; return { key: k + (fl ? 'f' : '') + fr, k, p, sc, wx: k === 'U' ? 1 + (sc - 1) * 0.5 : sc, o: { fl, fr } }; }
@@ -156,6 +158,9 @@ Object.assign(SHAPES, SH3, {
   keimM: () => { const m = mk(); m.S('shoot', 'M0 0C-2 -7 -4 -14 -7 -19', 2.2); m.S('leaf3', 'M1 0C2 -5 4 -10 6 -13', 1.8); return m.s; },
   jungM: () => { const m = mk(); m.S('leaf', 'M0 0C-3 -9 -8 -17 -13 -22', 2.4); m.S('leaf2', 'M0 0C-1 -10 -1 -19 -2 -26', 2.3); m.S('shoot', 'M1 0C4 -8 9 -15 13 -19', 2.2); return m.s; },
   jungK: () => { const m = mk(); m.S('stem', 'M0 0C-1 -7 -1 -13 0 -19', 2.8); m.L('leaf2', 0, -10, -145, 9, 5); m.L('leaf', 0, -12, -35, 9, 5); m.L('shoot', 0, -19, -115, 8.5, 4.6); m.L('leaf3', 0, -19, -65, 8.5, 4.6); return m.s; },
+  // E19: Schossen / Samenstände (Salat, Radieschen)
+  Sb: () => { const s = B.S().slice(); const m = mk(); m.S('stem', 'M0 -6C-1 -16 1 -24 0 -34', 1.6); m.L('leaf2', 0, -18, -145, 6.5, 2.8); m.L('leaf', 0, -22, -35, 6.5, 2.8); [[-3, -33], [3, -31], [0, -36]].forEach(([x, y]) => m.F('flower', petals(x, y, 2.2, 5))); return s.concat(m.s); },
+  Db: () => { const s = SH3.D().slice(); const m = mk(); m.S('stem', 'M0 -4C-2 -14 2 -24 0 -34', 1.2); m.S('stem', 'M0 -18l-6 -9M0 -22l6 -8', 0.8); [[-6, -27], [6, -30], [0, -35], [-2, -30]].forEach(([x, y]) => m.F('flowerW', petals(x, y, 2.0, 4))); return s.concat(m.s); },
 });
 // Draufsicht-Formen
 const TOPV = {
@@ -183,6 +188,8 @@ const TOPV = {
 };
 Object.assign(TOPV, TOP3, TOP4);
 TOPV.E = TOPV.S; TOPV.F = TOPV.S; TOPV.B2p = () => TOPV.B2({ pods: true });
+TOPV.Sb = () => { const s = TOPV.S().slice(); const m = mk(); [[-3, -2], [3, -1], [0, 3]].forEach(([x, y]) => m.F('flower', petals(x, y, 2.6, 5))); return s.concat(m.s); };
+TOPV.Db = () => { const s = TOP3.D().slice(); const m = mk(); [[-3, -3], [4, -1], [0, 4]].forEach(([x, y]) => m.F('flowerW', petals(x, y, 2.2, 4))); return s.concat(m.s); };
 // ---------- Texturen ----------
 const VBH = [-20, -64, 40, 68], VBU = [-24, -82, 48, 88], VBY = [-34, -32, 68, 36], VBX = [-16, -40, 32, 44], VBTOPX = { U: [-26, -16, 52, 32], Y: [-32, -32, 64, 64] }, VBT = [-34, -82, 68, 88], VBO = [-22, -40, 44, 44], VBQ = [-36, -34, 72, 38], VBTOP = [-28, -28, 56, 56], VBTOPQ = [-34, -34, 68, 68];
 const texCache = {};

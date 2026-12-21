@@ -17,7 +17,7 @@ REGDEF.lig = (S) => ({
   },
   edge: 'trockenmauer',
   // rotbraune Erde, heller Kies auf den Wegen, trockenerer Rasen
-  style: 'klassisch',
+  style: 'papier',
   ground: { soil: ['#8a4f33', '#935838'], path: '#dccaa6', lawn: { win: '#aeb28d', spr: '#b3d08a', sum: '#b9c98f', dry: '#d6c98a', aut: '#b9b585', side: '#8fa56e' } },
   // Hintergrund: Olivenhänge über dem Meer, warmes Licht, leichter Dunst
   scene: {

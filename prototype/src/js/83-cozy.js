@@ -88,8 +88,8 @@ const czTasks = (d) => czTasksAll(d).slice(0, czLimit());
 // am Anfang weniger auf einmal: während der Anleitung zwei, in den ersten zwei Wochen drei Aufgaben
 const czLimit = () => (st.tut != null ? 2 : st.t0 && st.t0[0] === st.year && st.day - st.t0[1] < 14 && st.day >= st.t0[1] ? 3 : 5);
 const czHead = (d) => {
-  const dd = dI(d), [dn, m] = dm(d), r = WX.rain[dd];
-  return '<div class="czHead"><div class="czDay"><span class="czWx">' + wxIcon(r, WX.tmax[dd]) + '</span><div><b>' + wdOf(st.year, d) + ', ' + dn + '. ' + MONL[m] + '</b><span>' + season(d) + ' · ' + Math.round(WX.tmax[dd]) + ' °C' + (r >= 0.5 ? ', Regen' : '') + '</span></div></div>'
+  const dd = dI(d), [dn, m] = dm(d), r = WX.rain[dd], tx = WX.tmax[dd];
+  return '<div class="czHead"><div class="czDay"><span class="czWx">' + wxIcon(r, tx) + '</span><div><b>' + wdOf(st.year, d) + ', ' + dn + '. ' + MONL[m] + '</b><span>' + season(d) + ' · ' + fmtDeg(tx) + ' °C' + (r >= 0.5 ? ', ' + wxWord(r, tx) : '') + '</span></div></div>'
     + '<button class="czLupe" data-act="czLupe" aria-pressed="' + !!st.lupe + '" aria-label="Lupe: Erklärungen zeigen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M20 20l-5-5"/></svg></button></div>';
 };
 // Vorräte des Gartens: Regentonne und reifer Kompost aus dem Modell

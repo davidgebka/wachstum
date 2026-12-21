@@ -10,28 +10,12 @@ test('Menü öffnet über „Mehr“ und schließt', async ({ page }) => {
   await page.locator('[data-act=czMehr]').first().click();
   await page.locator('#dlg [data-m=darst]').click();
   await expect(page.locator('#dlg .dsMenu')).toBeVisible();
-  await expect(page.locator('#dsSchnitt')).toHaveAttribute('aria-label', /Papierschnitt/);
-  expect((await page.locator('#dsSchnitt').boundingBox()).height).toBeGreaterThanOrEqual(44);
+  await expect(page.locator('#dsPal .dsPalBtn').first()).toBeVisible();
+  expect((await page.locator('#dsPal .dsPalBtn').first().boundingBox()).height).toBeGreaterThanOrEqual(44);
+  await expect(page.locator('#dsStil')).toHaveCount(0);
+  await expect(page.locator('#dsSchnitt')).toHaveCount(0);
   await page.click('#dlg [data-x=close]');
   await expect(page.locator('#dlg')).not.toHaveAttribute('open', '');
-  expect(errors).toEqual([]);
-});
-
-test('Stilwechsel lädt neu und hält den Stil; Palette ist in klassisch gesperrt', async ({ page }) => {
-  const errors = await gaertnern(page);
-  expect(await page.evaluate(() => window.__api.stil())).toBe('papier');
-  await darst(page);
-  await Promise.all([page.waitForNavigation(), page.click('#dsStil [data-v=klassisch]')]);
-  await neu(page);
-  expect(await page.evaluate(() => window.__api.stil())).toBe('klassisch');
-  await page.reload(); await neu(page);
-  expect(await page.evaluate(() => window.__api.stil())).toBe('klassisch');
-  await page.evaluate(() => window.__api.uiMode('cozy')); await darst(page);
-  await expect(page.locator('#dsPal [data-v=standard]')).toBeDisabled();
-  await expect(page.locator('#dsPalHint')).toBeVisible();
-  await Promise.all([page.waitForNavigation(), page.click('#dsStil [data-v=papier]')]);
-  await neu(page);
-  expect(await page.evaluate(() => window.__api.stil())).toBe('papier');
   expect(errors).toEqual([]);
 });
 
@@ -51,24 +35,11 @@ test('Palette wählen hält die Palette, Standard stellt zurück', async ({ page
   expect(errors).toEqual([]);
 });
 
-test('Papierschnitt-Regler wirkt sofort, wird gespeichert und gilt nach dem Neuladen; ?schnitt= geht vor', async ({ page }) => {
-  const errors = await gaertnern(page);
-  await darst(page);
-  await page.locator('#dsSchnitt').fill('1.75');
-  expect((await page.evaluate(() => window.__api.papierschnitt())).staerke).toBe(1.75);
-  await page.click('#dsAn');
-  expect((await page.evaluate(() => window.__api.papierschnitt())).an).toBe(false);
-  await page.click('#dsAn');
-  await page.reload(); await neu(page);
-  expect(await page.evaluate(() => window.__api.papierschnitt())).toMatchObject({ an: true, staerke: 1.75 });
-  await page.goto('index.html?schnitt=0.5'); await neu(page);
-  expect((await page.evaluate(() => window.__api.papierschnitt())).staerke).toBe(0.5);
-  expect(errors).toEqual([]);
-});
-
 test('Figur antippen öffnet das Objektmenü, „Aussehen ändern“ den Editor; „Figur anpassen“ in Mehr', async ({ page }) => {
   const errors = await gaertnern(page);
-  const xy = await page.evaluate(() => window.__api.tx((o) => { const [x, y] = o.proj(o.FIG.x, 0.9, o.FIG.z), r = document.querySelector('#stage').getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; }));
+  await page.evaluate(() => { window.__api.figAt(0, 1.8); window.__st.follow = false; });
+  await page.waitForTimeout(250);
+  const xy = await page.evaluate(() => window.__api.tx((o) => { const [x, y] = o.proj(o.FIG.x, 0.45, o.FIG.z), r = document.querySelector('#stage').getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; }));
   await page.mouse.click(xy.x, xy.y);
   await expect(page.locator('#objMenu')).toBeVisible();
   await expect(page.locator('#objMenu [data-o=chr]')).toHaveText('Aussehen ändern');

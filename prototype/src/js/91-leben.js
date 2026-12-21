@@ -84,11 +84,13 @@ const watchTick = (t) => {
   if (st.speed === 0) setSpeed(0.05);
 };
 const navBtns = () => {
-  const f = $('#czFollow'), s = $('#czSnd'); if (!f) return;
+  const f = $('#czFollow'), s = $('#czSnd'), ev = $('#czEve'); if (!f) return;
   f.setAttribute('aria-pressed', !!st.follow); s.setAttribute('aria-pressed', !!(st.music || st.sound));
+  if (ev) { const on = typeof eveOn !== 'undefined' && !!eveOn; ev.setAttribute('aria-pressed', on); ev.setAttribute('aria-label', on ? 'Zurück zum Tag' : 'Abend im Garten ansehen'); const sp = ev.querySelector('span'); if (sp) sp.textContent = on ? 'Tag' : 'Abend'; }
   $('#sndMusic').checked = !!st.music; $('#sndAmb').checked = !!st.sound; $('#volM').value = st.vol.m; $('#volS').value = st.vol.s;
 };
 $('#czFollow').onclick = () => { st.follow = !st.follow; if (st.follow) followZoom(); navBtns(); save(); };
+if ($('#czEve')) $('#czEve').onclick = () => { if (typeof eveSet === 'function') eveSet(!eveOn); };
 const watchSet = (on) => {
   st.watch = on; if (on) st.follow = true; navBtns(); updModeSeg(); save();
   if (st.watch) { if (st.lvl !== 'garden') goGarden(); followZoom(); if (st.speed === 0) setSpeed(0.05); say(sayV('th_watch'), 2600); watchT = performance.now() + 2600; toast('Zuschauen: ' + chrNow().name + ' kümmert sich allein um den Garten. Oben rechts auf „Gärtnern“ oder „Planen“ tippen, um selbst weiterzumachen.'); }
@@ -100,6 +102,7 @@ $('#volM').oninput = (e) => { st.vol.m = +e.target.value; if (!st.music && st.vo
 $('#volS').oninput = (e) => { st.vol.s = +e.target.value; if (!st.sound && st.vol.s > 0) setAmb(true); klVol(); navBtns(); };
 $('#volM').onchange = $('#volS').onchange = () => save();
 document.addEventListener('pointerdown', (e) => { const p = $('#czSndPop'); if (!p.hidden && !e.target.closest('#czSndPop,#czSnd')) { p.hidden = true; $('#czSnd').setAttribute('aria-expanded', 'false'); } });
+document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; const p = $('#czSndPop'); if (p && !p.hidden) { p.hidden = true; const b = $('#czSnd'); b.setAttribute('aria-expanded', 'false'); b.focus(); } });
 navBtns();
 // in jedem Bild (aus der Hauptschleife)
 const lifeTick = (t, dt) => { meadowTick(t); thinkTick(t); followTick(t, dt); watchTick(t); klangTick(t); };

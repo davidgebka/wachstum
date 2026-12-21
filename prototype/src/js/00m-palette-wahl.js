@@ -10,10 +10,11 @@ STYLE.effekte = STYLE.effekte || {}; // Effektwerte je Palette (siehe 00l)
     STYLE.effekte[n] = Object.assign({}, B.effekte, L.effekte);
   }
   const KEY = 'wachstum-palette'; let q = null, s = null, name = null;
-  try { q = new URLSearchParams(location.search).get('palette'); if (q === 'standard') localStorage.removeItem(KEY); s = localStorage.getItem(KEY); } catch (e) {}
-  name = q === 'standard' ? null : (q || s);
+  try { q = new URLSearchParams(location.search).get('palette'); if (q === 'standard') localStorage.setItem(KEY, 'standard'); s = localStorage.getItem(KEY); } catch (e) {}
+  const explicitStd = q === 'standard' || (!q && s === 'standard');
+  name = explicitStd ? null : (q || s);
   const a = STYLE.stile[STYLE.akt];
-  const useDefault = !name && q !== 'standard' && a && a.defaultPalette && Object.prototype.hasOwnProperty.call(STYLE.paletten, a.defaultPalette);
+  const useDefault = !name && !explicitStd && a && a.defaultPalette && Object.prototype.hasOwnProperty.call(STYLE.paletten, a.defaultPalette);
   if (useDefault) name = a.defaultPalette;
   if (name && !Object.prototype.hasOwnProperty.call(STYLE.paletten, name)) { console.warn('Palette „' + name + '“ ist unbekannt, es gilt der Standard. Bekannt: ' + Object.keys(STYLE.paletten).join(', ')); if (name === s) try { localStorage.removeItem(KEY); } catch (e) {} name = null; }
   else if (name && q && !useDefault) try { localStorage.setItem(KEY, name); } catch (e) {}

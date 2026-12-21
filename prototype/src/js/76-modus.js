@@ -17,6 +17,7 @@ const setUiMode = (m) => {
   if (treePlace) treePlaceEnd();
   st.mode = m === 'cozy' ? 'cozy' : 'plan';
   if (!isCozy() && typeof tutEnd === 'function') tutEnd(); // wer Planen wählt, bekommt alles frei
+  if (!isCozy() && typeof eveOn !== 'undefined' && eveOn && typeof eveSet === 'function') eveSet(false);
   document.body.classList.toggle('cozy', isCozy());
   updModeSeg(); if (isCozy()) cozyEnter(); else cozyLeave();
   refresh(true); save();
