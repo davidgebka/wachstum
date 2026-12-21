@@ -1,0 +1,39 @@
+# Agent Guide — Wachstum
+
+Short operational guide for coding agents working in this repository.
+
+## Build & Verify
+- **Rebuild bundle (required before every commit touching `prototype/src/`):**
+  ```bash
+  python3 prototype/build.py
+  ```
+  Compiles `prototype/src/` → `prototype/index.html`, `prototype/artifact.html`, and `prototype/sw.js`. CI enforces that these stay in sync with `prototype/src/`.
+- **Validate all region packs (syntax, flora/fauna sprites, roles, pause icons, ambience, `g0()`, recipes, goals/chapters, `chr.def`, 100% `SAYS`, no hardcoded German `figDo()`):**
+  ```bash
+  node tests/check-regions.js
+  ```
+- **E2E tests:** `cd tests && npm test` (Playwright).
+
+## Region & Asset Database Tool (`tools/`)
+Use this to inspect, compare, and edit regions **losslessly** without manually grepping dozens of JS files:
+- **`node tools/region-db.js`** — extracts live source tables (`REGIONS`, `OBST`/`OSORT`/`OUL`, `PLAN`/`NM2`/`FAM`/`YLD`, `BIRDX`, `GETC` classic & paper palettes, `RASTDRAW`, `AMBK`, `SAYS`) into `tools/region-db.json` and prints the parity matrix.
+- **`node tools/region-db.js --matrix`** — compact side-by-side region parity table.
+- **`node tools/region-db.js --json`** — full canonical JSON to stdout for querying/diffing.
+- **`node tools/region-db.js --check`** — exits non-zero if any live (`wip: false`) region fails checklist requirements.
+- **`node tools/region-db.js --embed tools/region-inspector.html`** — refreshes the standalone offline HTML inspector/editor after modifying any region or asset.
+
+**Workflow for adding or updating a region:**
+1. Run `node tools/region-db.js --matrix` to see current parity and missing fields.
+2. Consult `docs/regionen/CHECKLIST.md` and the region dossier in `docs/regionen/<name>.txt`.
+3. Apply edits to `prototype/src/js/15-region-<k>.js` (and any new global assets in `00a-`, `00b-`, `00i-`, `20-`, `25-`, `40-`, `45-`, `55-`, `62-`, `65b-`, `66-`, `90-`, `91b-`, `92-`). If the user hands you a `region-patch.json` exported from `tools/region-inspector.html`, apply only those changed keys directly.
+4. Rebuild (`python3 prototype/build.py`), validate (`node tests/check-regions.js`), and refresh the DB & inspector:
+   ```bash
+   node tools/region-db.js --embed tools/region-inspector.html
+   ```
+
+## Critical Invariants
+- **Never reorder `LOCS`** in `prototype/src/js/40-simulation.js` — array indices drive seeded RNG.
+- **Keep Süddeutschland simulation defaults intact** (`tests/vergleich-sued.json`).
+- **Localization (E7/E9):** Character speech bubbles (`REG.say` / `pause.sprueche`) are 100% localized in each live region; UI menus stay German.
+- **Regional palette:** Non-`sued` regions set `ownLook: true`; manual palette selection in „Darstellung“ (`STYLE.paletteUser`) still overrides it cleanly.
+- **Cozy chapters:** Any region with custom `REG.goals` should also define `REG.chapters` referencing valid goal IDs (checked by `tests/check-regions.js`).

@@ -2,6 +2,11 @@
 
 Jede spielbare Region (`wip: false`) durchläuft automatisch den Validator `node tests/check-regions.js`. Damit künftige Regionen (`jp`, `is`, `nyc`, `lev`, `ke`, `kl`, `cr`) genauso reichhaltig und eigenständig wie **Süddeutschland** und **Ligurien** werden, gehören zu jedem Paket:
 
+> **Datenbank- & Editor-Werkzeug (`tools/`):**
+> - `node tools/region-db.js --matrix` — kompakter Paritätsvergleich aller Regionen
+> - `node tools/region-db.js --json` — vollständiger kanonischer Snapshot (inkl. globaler Bäume, Kulturen, Vögel, Katzen, `RASTDRAW`, `AMBK`, `SAYS`)
+> - `node tools/region-db.js --embed tools/region-inspector.html` — aktualisiert den Offline-Inspektor/Editor (`tools/region-inspector.html`) und `tools/region-db.json` nach jeder Änderung
+
 ## Pflichtfelder im Regionspaket (`prototype/src/js/15-region-<k>.js`)
 - [ ] `wip: false` (erst schalten, wenn der Validator grün ist)
 - [ ] `ownLook: true` (eigene Standardpalette; manuelle Wahl unter „Darstellung“ überschreibt weiterhin sauber)
