@@ -482,7 +482,7 @@ body.watch #czTools,body.watch #czKorb,body.watch #czVogel,body.watch #pausePill
  .chips::-webkit-scrollbar{display:none}
  .bedLbl small{display:none}.bedLbl{height:44px;font-size:12.5px;min-width:44px}
  /* Tippziele mindestens 44 px (Interface-Review C7) */
- #cubeBox{width:140px}.cubeBtns{grid-template-columns:repeat(3,44px)}.cubeBtns button{height:44px}.top{right:154px}body.cozy .top{right:160px}
+ #cubeBox{width:140px}.cubeBtns{grid-template-columns:repeat(3,44px)}.cubeBtns button{height:44px}.top{right:154px}body.cozy .top{right:218px}
  .tempo button{height:44px}.czBack .btn{height:44px}.czGo,.czBig{min-height:44px;height:44px}
  #backG{height:44px;border-radius:22px}.crumbs button{min-height:44px}.crumbs{margin-bottom:-8px}
  #infoBtn,#weltBtn{width:44px;height:44px}.modeSeg button{height:44px;font-size:12px;padding:0 4px}.tabs button{height:44px}.chip{height:44px}.btn.sm{height:44px}.mini,.tcuts .mini,.tsug .mini{min-height:44px;height:44px;min-width:44px}
@@ -535,6 +535,84 @@ body.watch #czTools,body.watch #czKorb,body.watch #czVogel,body.watch #pausePill
 .nbTabs button[aria-selected=true]{background:#3f7a4d;color:#fff;border-color:#3f7a4d}
 .nbSub{display:block;font-size:12px;color:var(--muted);margin:-4px 0 6px}
 @media (max-width:820px){.nbTabs button{min-height:44px}.wkCard{min-height:56px}.dekoCard .btn{min-height:44px}}
+/* ---------- Reorganisation v2: 4-Tab-Seitenleiste, Bauen-Hub, aufgeräumte Bühne, ruhiger Zuschauen-Modus ---------- */
+.sideTabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:8px 14px 4px;flex:none;border-bottom:1.5px solid var(--line);background:var(--panel)}
+.sideTabs button{height:36px;border:0;border-radius:10px;background:transparent;font-weight:800;font-size:12.5px;color:var(--mute);display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 4px;white-space:nowrap}
+.sideTabs button[aria-selected=true]{background:var(--soft);color:var(--ink)}
+.sideTabs .tabN{font-size:10.5px;font-weight:800;background:var(--ink);color:var(--bg);border-radius:99px;padding:0 5px;line-height:1.45;min-width:16px;text-align:center}
+.sideTabs .tabN:empty{display:none}
+/* Kontextansicht (Beet, Pflanze, Baum, Gartenbau) nutzt #secPlant und versteckt die Übersichtstabs nicht */
+aside.ctx .sideTabs{opacity:.75}
+/* Zeit-Dock auf Desktop: auf Heute/Garten/Bücher kompakt (lineare Leiste + Tempo), auf Tab „Zeit“ volles Jahresrad */
+body:not(.cozy) aside:not([data-tab=zeit]) .wheelRow,body:not(.cozy) aside:not([data-tab=zeit]) #wheelTog,body:not(.cozy) aside:not([data-tab=zeit]) .timeFoot{display:none!important}
+body:not(.cozy) aside:not([data-tab=zeit]) #czTime{display:flex;flex-direction:column;gap:6px}
+body:not(.cozy) aside:not([data-tab=zeit]) #secTime{padding:10px 14px 12px}
+body:not(.cozy) aside[data-tab=zeit] #secPlant{display:none}
+body:not(.cozy) aside[data-tab=zeit] #secTime{flex:1;overflow:auto;border-top:0;padding-top:12px}
+body:not(.cozy) aside[data-tab=zeit] #czTime{display:none}
+body:not(.cozy) aside[data-tab=zeit] .wheelRow{display:flex;flex-direction:column;align-items:center;gap:12px}
+body:not(.cozy) aside[data-tab=zeit] #wheel{width:220px;height:220px}
+body:not(.cozy) aside[data-tab=zeit] .legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;width:100%;padding-right:0}
+body:not(.cozy) aside[data-tab=zeit] #wheelTog{display:none}
+body.cozy aside[data-tab=zeit] #secPlant{display:none}
+body.cozy aside[data-tab=zeit] #secTime{flex:1;overflow:auto;border-top:0}
+body.cozy #czTime .czBarWrap{margin-bottom:2px}
+body.cozy #secTime{padding:10px 14px 12px}
+/* Aufgeräumte Bühne im Spielmodus: Vogel- und Korb-Pillen wandern in den Tab „Bücher“ */
+body.cozy #czVogel,body.cozy #czKorb{display:none!important}
+/* Kompaktes Ansicht-Menü (#czNav2 hinter #czViewTog) */
+#czViewTog{display:none;width:42px;height:42px;border-radius:21px;border:1.5px solid var(--frame);background:var(--panel);place-items:center;padding:0;box-shadow:2px 2px 0 var(--sh)}
+body.cozy #czViewTog{display:grid}
+body.cozy #czNav2{display:none!important;position:absolute;right:12px;top:62px;flex-direction:column;align-items:stretch;gap:6px;padding:8px;background:var(--panel);border:1.5px solid var(--frame);border-radius:14px;box-shadow:3px 3px 0 var(--sh);z-index:7}
+body.cozy #czNav2.open{display:flex!important}
+body.cozy #czNav2 button{justify-content:flex-start;width:auto!important;padding:0 12px 0 10px!important;box-shadow:none}
+body.cozy #czNav2 span{display:inline!important}
+body.cozy #czNav{align-items:center}
+body.cozy #czSndPop:not([hidden]){top:62px;right:148px;z-index:8}
+/* Kompakter Kamera-Umschalter im Planmodus auf Handy (ViewCube einklappbar) */
+#cubeMobTog{display:none}
+@media (max-width:820px){
+  .sideTabs{padding:2px 10px 4px;gap:2px}
+  .sideTabs button{height:44px;font-size:12px}
+  body:not(.cozy) #cubeBox{width:auto;right:10px;top:10px;align-items:flex-end;gap:4px}
+  body:not(.cozy) #cubeMobTog{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 12px;border-radius:22px;border:1.5px solid var(--frame);background:var(--panel);font-weight:800;font-size:12.5px;box-shadow:2px 2px 0 var(--sh)}
+  body:not(.cozy) #cubeBox:not(.open) #cube,body:not(.cozy) #cubeBox:not(.open) .cubeBtns,body:not(.cozy) #cubeBox:not(.open) #angle{display:none}
+  body:not(.cozy) #cubeBox.open{background:color-mix(in srgb,var(--panel) 95%,transparent);padding:8px;border:1.5px solid var(--frame);border-radius:16px;box-shadow:3px 3px 0 var(--sh);align-items:center}
+  body:not(.cozy) .top{right:112px}
+  body.cozy #czViewTog{width:44px;height:44px;border-radius:22px}
+  body.cozy #czNav2{flex-direction:column!important;top:64px!important;right:12px!important}
+  body.cozy #czSndPop:not([hidden]){top:220px;right:12px}
+  /* Mobile Tab-Umschaltung */
+  aside:not([data-tab=zeit]) #secTime{display:none!important}
+  aside[data-tab=zeit] #secPlant{display:none!important}
+  aside[data-tab=zeit] #secTime{display:flex!important;flex:1;overflow:auto}
+  body:not(.cozy) aside[data-tab=zeit] #czTime{display:none}
+  body:not(.cozy) aside[data-tab=zeit] .wheelRow{display:flex;flex-direction:row;align-items:center}
+  body:not(.cozy) aside[data-tab=zeit] #wheel{width:154px;height:154px}
+  body:not(.cozy) aside[data-tab=zeit] .legend{display:flex;flex-direction:column;padding-right:0}
+}
+/* Ruhiger Zuschauen-Modus: Garten bekommt 100 % des Bildschirms */
+#watchPill{display:none;position:fixed;right:14px;top:12px;z-index:20;align-items:center;gap:6px;background:color-mix(in srgb,var(--panel) 94%,transparent);border:1.5px solid var(--frame);border-radius:24px;padding:4px 4px 4px 12px;box-shadow:3px 3px 0 var(--sh)}
+#watchPill span{font-size:12.5px;font-weight:800;color:var(--mute);margin-right:2px}
+#watchPill button{height:34px;border:0;border-radius:17px;background:var(--soft);color:var(--ink);font-weight:800;font-size:12.5px;padding:0 12px}
+#watchPill button.pri{background:var(--ink);color:var(--bg)}
+body.watch #app{grid-template-columns:minmax(0,1fr)!important}
+body.watch aside{display:none!important}
+body.watch #czNav{display:none!important}
+body.watch #czNav2{display:none!important}
+body.watch #watchPill{display:flex}
+@media (max-width:820px){body.watch #watchPill{top:auto;bottom:20px;right:50%;transform:translateX(50%)}body.watch #watchPill button{height:40px}}
+/* Bücher-Übersicht & Bauen-Einstieg */
+.bauBtn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--frame);background:light-dark(#eef6e4,#26301f);color:var(--ink);font-weight:800;font-size:14px;text-align:left;box-shadow:2px 2px 0 var(--sh)}
+.bauBtn small{display:block;font-size:12px;font-weight:600;color:var(--mute)}
+.bookGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.bookCard{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--panel);text-align:left;min-height:60px}
+.bookCard:hover{background:var(--soft)}
+.bookCard b{font-size:13.5px;font-weight:800}.bookCard span{font-size:11.5px;color:var(--mute);font-weight:600}
+.bookCard em{font-style:normal;font-size:11px;font-weight:800;color:var(--ok)}
+.sysRow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:12px;background:var(--soft);font-size:13.5px;font-weight:700}
+.sysRow input[type=checkbox]{width:20px;height:20px;accent-color:var(--ok)}
+.sysSliders{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:4px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -560,6 +638,7 @@ body.watch #czTools,body.watch #czKorb,body.watch #czVogel,body.watch #pausePill
 </div>
 </div>
 <div id="cubeBox">
+<button id="cubeMobTog" aria-expanded="false" aria-label="Kamera-Ansichten öffnen">Kamera</button>
 <canvas id="cube" aria-label="Ansichtswürfel: Seite, Kante oder Ecke anklicken, um dorthin zu drehen"></canvas>
 <div class="cubeBtns">
 <button id="rotL" aria-label="90 Grad nach links drehen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a8 8 0 1 1 1 7"/><path d="M4 4v5h5"/></svg></button>
@@ -571,9 +650,10 @@ body.watch #czTools,body.watch #czKorb,body.watch #czVogel,body.watch #pausePill
 </div>
 <div id="angle">45° · 30°</div>
 </div>
-<div id="czNav"><button id="czL" aria-label="Um 90 Grad nach links drehen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a8 8 0 1 1 1 7"/><path d="M4 4v5h5"/></svg></button><button id="czHome" aria-label="Ganzer Garten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M6 10v10h12V10"/></svg></button><button id="czR" aria-label="Um 90 Grad nach rechts drehen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 9a8 8 0 1 0-1 7"/><path d="M20 4v5h-5"/></svg></button></div>
+<div id="czNav"><button id="czL" aria-label="Um 90 Grad nach links drehen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a8 8 0 1 1 1 7"/><path d="M4 4v5h5"/></svg></button><button id="czHome" aria-label="Ganzer Garten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M6 10v10h12V10"/></svg></button><button id="czR" aria-label="Um 90 Grad nach rechts drehen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 9a8 8 0 1 0-1 7"/><path d="M20 4v5h-5"/></svg></button><button id="czViewTog" aria-expanded="false" aria-label="Ansicht, Folgen, Klang und Abend"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div>
 <div id="czNav2"><button id="czFollow" aria-pressed="false" aria-label="Kamera folgt der Figur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Folgen</span></button><button id="czSnd" aria-pressed="false" aria-expanded="false" aria-label="Musik und Geräusche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Klang</span></button><button id="czEve" aria-pressed="false" aria-label="Abend im Garten ansehen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span>Abend</span></button></div>
 <div id="czSndPop" hidden><label class="sndRow"><input type="checkbox" id="sndMusic"><b>Musik</b></label><input type="range" id="volM" min="0" max="1" step="0.05" aria-label="Lautstärke Musik"><label class="sndRow"><input type="checkbox" id="sndAmb"><b>Geräusche</b><small>Vögel, Katze, Hummeln, Arbeit</small></label><input type="range" id="volS" min="0" max="1" step="0.05" aria-label="Lautstärke Geräusche"></div>
+<div id="watchPill" role="group" aria-label="Zuschauen-Modus"><span>Zuschauen</span><button data-wm="cozy" class="pri">Gärtnern</button><button data-wm="plan">Planen</button></div>
 <div id="tag"></div>
 <div id="bubble" hidden aria-live="polite"></div>
 <div id="czTools" role="group" aria-label="Werkzeuge: auf ein Beet ziehen oder antippen und dann ein Beet wählen"><button data-tool="water" aria-pressed="false" aria-label="Gießkanne"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 13h14v11a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" fill="#5f8790"/><path d="M19.5 16.5l7.5-6.5 1.6 1.6-7.4 8.4z" fill="#4f7780"/><path d="M9 13a4 4 0 0 1 8 0" stroke="#3f5f68" stroke-width="2" fill="none"/><path d="M28.5 8.5l2.2-1.2M29 11.4l2.4.4M27 6.6l1-2.2" stroke="#3f7fae" stroke-width="1.6" stroke-linecap="round"/></svg></button><button data-tool="comp" aria-pressed="false" aria-label="Kompost"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 14h22l-2.4 13H7.4z" fill="#a5763a"/><path d="M5 14c2.2-3.2 5.6-4.4 11-4.4s8.8 1.2 11 4.4z" fill="#5a4026"/><path d="M8 19h16M8.6 23h14.8" stroke="#8a5f2c" stroke-width="1.3"/><path d="M16 10V5.5" stroke="#4f8a3e" stroke-width="2" stroke-linecap="round"/><path d="M16 7.5c-3 0-4.6-1.6-4.6-4.2 3 0 4.6 1.6 4.6 4.2zM16 7c0-2.6 1.6-4.2 4.6-4.2 0 2.6-1.6 4.2-4.6 4.2z" fill="#7fae6a"/></svg></button></div>
@@ -594,10 +674,10 @@ body.watch #czTools,body.watch #czKorb,body.watch #czVogel,body.watch #pausePill
 <div id="brushBar"><span id="brushT"></span><button id="brushRow">Ganze Reihe</button><button id="brushAll">Alle freien</button><button id="brushOff">Fertig</button></div>
 <div id="nogl">Dieser Browser zeigt kein WebGL. Der Prototyp braucht es für die 3D-Ansicht.</div>
 </main>
-<aside data-tab="plant">
+<aside data-tab="heute">
 <button id="sheetTog" aria-expanded="true" aria-label="Leiste einklappen"><span class="grip" aria-hidden="true"></span><span class="sheetLbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>Leiste zeigen</span></button>
-<div class="asHead"><div id="modeSeg" class="modeSeg" role="group" aria-label="Stufe: wie viel willst du steuern?"><button data-m="watch" data-kenn="zuschauen" aria-pressed="false">Zuschauen</button><button data-m="cozy" aria-pressed="false">Gärtnern</button><button data-m="plan" data-kenn="planen" aria-pressed="true">Planen</button></div><button id="weltBtn" aria-label="Weltkarte & Gärten" title="Weltkarte & Gärten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg></button><button id="infoBtn" aria-label="Info: Version, Neuerungen und Pläne"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></button></div>
-<div class="tabs" role="tablist"><button role="tab" id="tPlant" aria-selected="true">Auswahl</button><button role="tab" id="tTime" aria-selected="false">Zeit</button></div>
+<div class="asHead"><div id="modeSeg" class="modeSeg" role="group" aria-label="Stufe: wie viel willst du steuern?"><button data-m="watch" data-kenn="zuschauen" aria-pressed="false">Zuschauen</button><button data-m="cozy" aria-pressed="false">Gärtnern</button><button data-m="plan" data-kenn="planen" aria-pressed="true">Planen</button></div><button id="weltBtn" aria-label="Weltkarte & Gärten" title="Weltkarte & Gärten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg></button><button id="infoBtn" aria-label="Menü: Figur, Darstellung, Klang, Einstellungen und Info" title="Menü & Info"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div>
+<div class="sideTabs" role="tablist" aria-label="Bereiche"><button role="tab" id="tHeute" data-st="heute" aria-selected="true">Heute</button><button role="tab" id="tGarten" data-st="garten" aria-selected="false">Garten</button><button role="tab" id="tBuecher" data-st="buecher" aria-selected="false">Bücher<span class="tabN" id="tBuecherN"></span></button><button role="tab" id="tTime" data-st="zeit" aria-selected="false">Zeit</button></div>
 <section class="sec" id="secPlant"></section>
 <section class="sec" id="secTime">
 <div id="czTime"></div>
@@ -10993,7 +11073,7 @@ const infoOpen = () => {
     + '<div class="note">Ein Prototyp: Wachstum ist stark vereinfacht, die Werte sind Beispiele mit Quellen.</div>');
   if (st.infoSeen !== INFO.version) { st.infoSeen = INFO.version; save(); } infoDot();
 };
-infoBtn.onclick = () => infoOpen();
+infoBtn.onclick = () => (typeof ACT !== 'undefined' && ACT.sysMenu ? ACT.sysMenu() : infoOpen());
 // Erster Besuch: Die aktuelle Version gilt als gesehen, sonst leuchtet der Punkt schon beim Kennenlernen.
 // Wer schon einen Garten gespeichert hat, aber noch keine Version kennt, hat die vorige gesehen und bekommt den Punkt.
 if (!st.infoSeen) st.infoSeen = store && store.getItem(SKEY) ? ((INFO.frueher || [])[0] || {}).version || INFO.version : INFO.version;
@@ -11527,40 +11607,61 @@ const fcStrip = (d) => {
   for (let q = d + 1; q <= d + 7; q++) { const r = WX.rain[q], tx = Math.round(WX.tmax[q]), tn = Math.round(WX.tmin[q]); h += '<div role="listitem" aria-label="' + wdOf(st.year, q) + ' ' + fmt(q) + ': ' + fmtDeg(tx) + ' bis ' + fmtDeg(tn) + ' Grad, ' + r.toFixed(0) + ' mm ' + wxWord(r, tx) + '"><b>' + wdOf(st.year, q) + '</b>' + wxIcon(r, tx) + fmtDeg(tx) + '°<br><span class="' + (tn <= 0 ? 'fr' : 'rn') + '">' + fmtDeg(tn) + '°</span>' + (r >= 1 ? '<br><span class="rn">' + Math.round(r) + ' mm</span>' : '') + '</div>'; }
   return h + '</div>' + (real ? '' : '<div class="note" style="margin-top:-4px">Echtes Wetter und Wetterbericht lädst du im Gartenbau unter „Echtes Wetter“.</div>');
 };
+const planBooksHtml = (d) => {
+  const vn = typeof vbYear === 'function' ? vbYear(st.year).length : 0, vt = REG.birds ? REG.birds.length : 0;
+  const sn = Object.keys(st.seeds || {}).length, gn = Object.keys(st.goals || {}).length, gt = typeof GOALS !== 'undefined' ? GOALS.length : 0;
+  const rn = Object.keys(st.rcp || {}).length, rt = typeof RCP !== 'undefined' ? RCP.length : 0;
+  const jn = typeof JOUR !== 'undefined' ? JOUR.filter((j) => j.y === st.year).length : 0;
+  const sOpen = typeof sillNow === 'function' ? sillNow(d).length : 0;
+  return '<h3>Sammlung & Planung</h3><div class="bookGrid">'
+    + '<button class="bookCard" data-act="nbuch"><b>Naturbuch</b><span>' + vn + '/' + vt + ' Vögel · ' + sn + ' Samen</span><em>' + gn + '/' + gt + ' Ziele · ' + rn + '/' + rt + ' Rezepte</em></button>'
+    + '<button class="bookCard" data-act="jour"><b>Tagebuch</b><span>Ernte & Arbeit eintragen</span><em>' + jn + ' Einträge ' + st.year + '</em></button>'
+    + '<button class="bookCard" data-act="rot"><b>Fruchtfolge</b><span>Plan fürs nächste Jahr</span></button>'
+    + '<button class="bookCard" data-act="shop"><b>Einkaufsliste</b><span>Saatgut & Bedarf</span></button>'
+    + '<button class="bookCard" data-act="sill"><b>Fensterbank</b><span>Vorkultur in Töpfen</span><em>' + (sOpen ? sOpen + ' aktiv' : 'Ansehen') + '</em></button>'
+    + '<button class="bookCard" data-act="export"><b>Exportieren</b><span>Druck, CSV & Kalender</span></button>'
+    + '</div>'
+    + '<div class="btnrow"><button class="btn ghost" data-act="coll">Samentüten und Ziele</button></div>';
+};
 const renderGarden = (d) => {
+  const tb = st.sideTab || 'heute';
   let h = '<div class="kicker">' + season(d) + ' ' + st.year + ' · ' + BEDS.length + ' Beete · ' + AREA.toFixed(1).replace('.', ',') + ' m²</div>';
   if (st.gedit) return h + '<h2>' + esc(GARD.name || 'Unser Garten') + '</h2>' + gardenEditor();
+  if (tb === 'buecher') return h + planBooksHtml(d);
+  if (tb === 'garten') {
+    h += '<button class="bauBtn" data-act="bauen"><span>+ Bauen & Gestalten<small>Beete, Bäume, Teich, Hecke, Schuppen & Deko</small></span><span>›</span></button>';
+    h += '<div style="display:flex;flex-direction:column;gap:8px">';
+    h += treeRows(d);
+    if (GARD.trees.length < 6) h += '<button class="btn ghost" data-act="addTree">+ Obstbaum pflanzen' + (treePlantTime(d) ? ' (jetzt ist Pflanzzeit)' : '') + '</button>';
+    BEDS.forEach((b) => {
+      const cr = cropsIn(b.cells, d), lt = b.cells.reduce((s, c) => s + c.rl[dI(d)], 0) / b.cells.length;
+      h += '<button class="bedRow" data-act="bed" data-bed="' + b.n + '"><b>' + esc(b.name) + '</b><span class="crops">' + (cr.length ? cr.map(([n, col]) => '<span><i style="background:' + col + '"></i>' + n + '</span>').join('') : 'gerade leer') + '</span><span class="yl">' + (d === tod() ? 'Ernte bis heute ' : 'Ernte bis ' + fmt(d) + (isFut(d) ? ' (Prognose) ' : ' ')) + kg(bandAt(b.cells, d)[1]) + ' kg'
+        + (st.sun ? ' · Licht ' + pct(lt) + ' der freien Sonne' : '') + (st.soil ? ' · Boden Ø ' + (b.cells.reduce((s2, c) => s2 + nAt(c, d), 0) / b.cells.length).toFixed(1).replace('.', ',') + ' g N/m²' : '') + (st.water ? ' · Feuchte Ø ' + pct(b.cells.reduce((s2, c) => s2 + wAt(c, d), 0) / b.cells.length) : '') + '</span></button>';
+    });
+    h += '</div>';
+    { const dd = dI(d), tank = SIM.tank[dd], used = SIM.tap[dd] + SIM.from[dd], from = SIM.from[dd]; let rs = 0; for (let q = NSTART; q <= dd; q++) rs += WX.rain[q];
+      h += '<div class="water"><b>Wasser</b><div>Regentonne ' + Math.round(tank) + ' von ' + TANK + ' l' + (SIM.cap[dd] < TANK ? ', gerissen: hält nur ' + Math.round(SIM.cap[dd]) + ' l' : '') + '</div><div class="tankbar"><i style="width:' + Math.round(tank / TANK * 100) + '%"></i></div>'
+        + '<div class="note" style="margin:0">Seit März ' + Math.round(rs) + ' mm Regen. Gegossen ' + Math.round(used) + ' l: ' + Math.round(from) + ' l Regenwasser aus der Tonne, ' + Math.round(SIM.tap[dd]) + ' l Leitungswasser.' + (isFut(dd) ? (WX.real && dd <= WX.realTo ? ' (Wetterdaten)' : ' (Klimamittel)') : '') + '</div>'
+        + (dryDays(dd) && !GARD.tank2 ? '<div class="note" style="margin:0">Die Tonne war dieses Jahr an ' + dryDays(dd) + ' Tagen leer.</div>' : '')
+        + '<button class="switch" data-act="autoW" aria-pressed="' + autoWater + '"><span>Automatisch gießen, wenn ein Beet unter 40 % fällt</span><i></i></button>'
+        + '<button class="btn ghost" data-act="tank2">' + (GARD.tank2 ? 'Zweite Tonne wieder abbauen' : 'Zweite Regentonne anschließen (+' + TANK1 + ' l)') + '</button></div>'; }
+    h += healthCard(d);
+    h += faunaCard(d);
+    h += winterCard(d);
+    h += harvestCard(cells, 'Garten');
+    if (st.water) h += '<div class="note">Hochbeete trocknen am schnellsten aus: wenig Speicher, warme Seitenwände. Mulch bremst die Verdunstung.' + ok('plausibel') + '</div>';
+    if (st.soil) h += '<div class="note">Stickstoff ist knapp, wo Starkzehrer (Tomate, Kürbis, Kohl, Lauch) dicht stehen. Bohnen geben nach der Ernte Stickstoff ab, Phacelia hält ihn über den Winter im Beet.' + ok('belegt') + '</div>';
+    if (st.sun) h += '<div class="note">Licht zählt für den Ertrag: Unter etwa drei Viertel der freien Sonne verlieren Tomate und Kürbis deutlich, Salat und Feldsalat kaum (Rechnung für ' + locNow().n + ', ' + locNow().lat.toFixed(1).replace('.', ',') + '° N).' + ok('plausibel') + '</div>';
+    if (SIM.heap) { const hp = SIM.heap, dd2 = dI(d); h += actRow('Komposthaufen', Math.round(hp.mat[dd2]) + ' l reifer Kompost, ' + Math.round(hp.raw[dd2]) + ' l rotten noch. Erntereste, Küchenabfälle und Herbstlaub kommen dazu; warm rottet es schneller.' + (hp.buy > 0 ? ' Für die Kompostgaben dieses Jahr fehlen ' + Math.round(hp.buy) + ' l, die zugekauft werden.' : '') + ok('plausibel'), 'turnheap', 'Umsetzen'); }
+    { const sn = sillNow(d), soon = preGroups().filter((o) => o.s > d && o.s <= d + 14); if (sn.length || soon.length) h += actRow('Fensterbank', (sn.length ? sn.map((o) => o.n + ' × ' + nmK(o.k)).join(', ') + ' in Töpfen' : '') + (soon.length ? (sn.length ? '. Bald: ' : 'Bald säen: ') + soon.map((o) => nmK(o.k) + ' ab ' + fmt(o.s)).join(', ') : '') + '.', 'sill', 'Ansehen'); }
+    h += '<div class="note">Ziehen dreht und kippt, Mausrad oder zwei Finger zoomen. Ein Beet antippen geht hinein.</div>';
+    return h;
+  }
+  // Tab „Heute“ (Standard): Aufgaben + Wetterbericht + Jahresabschluss
   const tasks = tasksAt(d);
   h += '<h3>Aufgaben diese Woche</h3>' + (tasks.length ? '<ul class="tasks">' + tasks.map((t) => '<li' + (t.done ? ' class="done"' : '') + '><button class="tick" data-act="taskDone" data-k="' + esc(t.key) + '" data-t="' + esc(t.t) + '" data-b="' + (t.bs ? t.bs.join(',') : t.b >= 0 && BEDS[t.b] ? BEDS[t.b].id : '') + '" data-a="' + (t.act || '') + '" data-tr="' + (t.tr || '') + '" aria-pressed="' + t.done + '" aria-label="' + (t.done ? 'Erledigt, zurücknehmen: ' : 'Als erledigt abhaken: ') + esc(t.t) + '"></button><span style="flex:1' + (t.n && !t.done ? ';color:var(--acc-ink);font-weight:700' : '') + '">' + t.t + '</span><em>' + (t.pre ? 'Fensterbank' : t.tr && treeById(t.tr) ? treeShort(treeById(t.tr)) : t.bs && t.bs.length > 1 ? 'Beet ' + t.bs.join(', ') : t.b < 0 ? 'Garten' : 'Beet ' + BEDS[t.b].id) + '</em></li>').join('') + '</ul>' : '<div class="note">Nichts Dringendes. Zeit für eine Tasse Tee im Garten.</div>');
   h += fcStrip(d);
-  h += '<div style="display:flex;flex-direction:column;gap:8px">';
-  h += treeRows(d);
-  if (GARD.trees.length < 6) h += '<button class="btn ghost" data-act="addTree">+ Obstbaum pflanzen' + (treePlantTime(d) ? ' (jetzt ist Pflanzzeit)' : '') + '</button>';
-  BEDS.forEach((b) => {
-    const cr = cropsIn(b.cells, d), lt = b.cells.reduce((s, c) => s + c.rl[dI(d)], 0) / b.cells.length;
-    h += '<button class="bedRow" data-act="bed" data-bed="' + b.n + '"><b>' + esc(b.name) + '</b><span class="crops">' + (cr.length ? cr.map(([n, col]) => '<span><i style="background:' + col + '"></i>' + n + '</span>').join('') : 'gerade leer') + '</span><span class="yl">' + (d === tod() ? 'Ernte bis heute ' : 'Ernte bis ' + fmt(d) + (isFut(d) ? ' (Prognose) ' : ' ')) + kg(bandAt(b.cells, d)[1]) + ' kg'
-      + (st.sun ? ' · Licht ' + pct(lt) + ' der freien Sonne' : '') + (st.soil ? ' · Boden Ø ' + (b.cells.reduce((s2, c) => s2 + nAt(c, d), 0) / b.cells.length).toFixed(1).replace('.', ',') + ' g N/m²' : '') + (st.water ? ' · Feuchte Ø ' + pct(b.cells.reduce((s2, c) => s2 + wAt(c, d), 0) / b.cells.length) : '') + '</span></button>';
-  });
-  h += '</div>';
-  { const dd = dI(d), tank = SIM.tank[dd], used = SIM.tap[dd] + SIM.from[dd], from = SIM.from[dd]; let rs = 0; for (let q = NSTART; q <= dd; q++) rs += WX.rain[q];
-    h += '<div class="water"><b>Wasser</b><div>Regentonne ' + Math.round(tank) + ' von ' + TANK + ' l' + (SIM.cap[dd] < TANK ? ', gerissen: hält nur ' + Math.round(SIM.cap[dd]) + ' l' : '') + '</div><div class="tankbar"><i style="width:' + Math.round(tank / TANK * 100) + '%"></i></div>'
-      + '<div class="note" style="margin:0">Seit März ' + Math.round(rs) + ' mm Regen. Gegossen ' + Math.round(used) + ' l: ' + Math.round(from) + ' l Regenwasser aus der Tonne, ' + Math.round(SIM.tap[dd]) + ' l Leitungswasser.' + (isFut(dd) ? (WX.real && dd <= WX.realTo ? ' (Wetterdaten)' : ' (Klimamittel)') : '') + '</div>'
-      + (dryDays(dd) && !GARD.tank2 ? '<div class="note" style="margin:0">Die Tonne war dieses Jahr an ' + dryDays(dd) + ' Tagen leer.</div>' : '')
-      + '<button class="switch" data-act="autoW" aria-pressed="' + autoWater + '"><span>Automatisch gießen, wenn ein Beet unter 40 % fällt</span><i></i></button>'
-      + '<button class="btn ghost" data-act="tank2">' + (GARD.tank2 ? 'Zweite Tonne wieder abbauen' : 'Zweite Regentonne anschließen (+' + TANK1 + ' l)') + '</button></div>'; }
-  h += healthCard(d);
-  h += faunaCard(d);
-  h += winterCard(d);
-  h += harvestCard(cells, 'Garten');
-  if (st.water) h += '<div class="note">Hochbeete trocknen am schnellsten aus: wenig Speicher, warme Seitenwände. Mulch bremst die Verdunstung.' + ok('plausibel') + '</div>';
-  if (st.soil) h += '<div class="note">Stickstoff ist knapp, wo Starkzehrer (Tomate, Kürbis, Kohl, Lauch) dicht stehen. Bohnen geben nach der Ernte Stickstoff ab, Phacelia hält ihn über den Winter im Beet.' + ok('belegt') + '</div>';
-  if (st.sun) h += '<div class="note">Licht zählt für den Ertrag: Unter etwa drei Viertel der freien Sonne verlieren Tomate und Kürbis deutlich, Salat und Feldsalat kaum (Rechnung für ' + locNow().n + ', ' + locNow().lat.toFixed(1).replace('.', ',') + '° N).' + ok('plausibel') + '</div>';
-  if (SIM.heap) { const hp = SIM.heap, dd2 = dI(d); h += actRow('Komposthaufen', Math.round(hp.mat[dd2]) + ' l reifer Kompost, ' + Math.round(hp.raw[dd2]) + ' l rotten noch. Erntereste, Küchenabfälle und Herbstlaub kommen dazu; warm rottet es schneller.' + (hp.buy > 0 ? ' Für die Kompostgaben dieses Jahr fehlen ' + Math.round(hp.buy) + ' l, die zugekauft werden.' : '') + ok('plausibel'), 'turnheap', 'Umsetzen'); }
-  { const sn = sillNow(d), soon = preGroups().filter((o) => o.s > d && o.s <= d + 14); if (sn.length || soon.length) h += actRow('Fensterbank', (sn.length ? sn.map((o) => o.n + ' × ' + nmK(o.k)).join(', ') + ' in Töpfen' : '') + (soon.length ? (sn.length ? '. Bald: ' : 'Bald säen: ') + soon.map((o) => nmK(o.k) + ' ab ' + fmt(o.s)).join(', ') : '') + '.', 'sill', 'Ansehen'); }
   if (d >= seas('jahrAbschlussVon')) h += actRow('Gartenjahr abschließen', 'Bilanz ziehen und das Jahr ' + (st.year + 1) + ' planen. Der Boden merkt sich Stickstoff und Fruchtfolge.', 'nextYear', 'Nächstes Jahr');
-  h += '<div class="btnrow"><button class="btn ghost" data-act="gedit">Garten bearbeiten</button><button class="btn ghost" data-act="coll">Samentüten und Ziele</button><button class="btn ghost" data-act="rot">Fruchtfolge</button><button class="btn ghost" data-act="sound" aria-pressed="' + !!st.sound + '">Geräusche ' + (st.sound ? 'an' : 'aus') + '</button><button class="btn ghost" data-act="czMehr">Mehr</button></div>';
-  h += '<div class="note">Ziehen dreht und kippt, Mausrad oder zwei Finger zoomen. Ein Beet antippen geht hinein.</div>';
-  h += '<button class="btn ghost" data-act="reset" style="align-self:flex-start">Beispielgarten zurücksetzen</button>';
   return h;
 };
 // Gesundheit: Krautfäule-Wetter, Schnecken, Igel
@@ -11768,8 +11869,17 @@ document.addEventListener('pointerover', taskHover); document.addEventListener('
 const renderPanel = () => {
   const d = Math.floor(st.day), sec = $('#secPlant'), top = sec.scrollTop;
   const tr = st.lvl === 'garden' && !st.gedit ? treeSel() : null;
+  const inCtx = !!(tr || st.gedit || st.lvl !== 'garden');
+  if (typeof aside !== 'undefined') {
+    aside.classList.toggle('ctx', inCtx);
+    if (inCtx && aside.dataset.tab === 'zeit') {
+      aside.dataset.tab = 'heute';
+      document.querySelectorAll('.sideTabs [data-st]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.st === 'heute')));
+    }
+  }
   sec.innerHTML = tr ? (isCozy() ? czTree(tr, d) : renderTree(tr, d)) : isCozy() ? czPanel(d) : st.lvl === 'garden' ? renderGarden(d) : renderPlant(cells[st.sel], d);
   sec.scrollTop = top; seedSheet();
+  if (typeof updTabBadge === 'function') updTabBadge();
   if (st.tut != null) kennApply(); // neu gezeichnete Karten sind sofort gesperrt
   if (isCozy() || tr) { if (isCozy() && st.gedit && st.lvl === 'garden') bindGardenEditor(); return; }
   bindHarvest(); if (st.gedit) bindGardenEditor();
@@ -12274,7 +12384,35 @@ const heapWord = (d) => { const n = Math.floor(heapLeft(d) / (BEDS.reduce((s, b)
 const czStores = (d) => '<div class="czStores"><span><i class="ico tank"></i>Regentonne ' + tankWord(d) + (st.lupe ? ' (' + Math.round(SIM.tank[dI(d)]) + ' l)' : '') + '</span><span><i class="ico heap"></i>Kompost ' + heapWord(d) + (st.lupe ? ' (' + Math.round(heapLeft(d)) + ' l)' : '') + '</span></div>';
 const czGarden = (d) => {
   if (st.brush) { st.brush = null; updBrushBar(); } // zurück im Garten: die Samentüte kommt wieder in die Tasche
+  const tb = st.sideTab || 'heute';
   let h = czHead(d);
+  if (tb === 'buecher') {
+    h += czPantry(d);
+    const vn = typeof vbYear === 'function' ? vbYear(st.year).length : 0, vt = REG.birds ? REG.birds.length : 0;
+    const sn = Object.keys(st.seeds || {}).length, gn = Object.keys(st.goals || {}).length, gt = typeof GOALS !== 'undefined' ? GOALS.length : 0;
+    const rn = Object.keys(st.rcp || {}).length, rt = typeof RCP !== 'undefined' ? RCP.length : 0;
+    h += '<h3>Bücher & Planung</h3><div class="bookGrid">'
+      + '<button class="bookCard" data-act="nbuch"><b>Naturbuch</b><span>' + vn + '/' + vt + ' Vögel · ' + sn + ' Samen</span><em>' + gn + '/' + gt + ' Ziele · ' + rn + '/' + rt + ' Rezepte</em></button>'
+      + '<button class="bookCard" data-act="jour"><b>Tagebuch</b><span>Ernte & Arbeit eintragen</span></button>'
+      + '<button class="bookCard" data-act="rot"><b>Fruchtfolge</b><span>Nächstes Jahr planen</span></button>'
+      + '<button class="bookCard" data-act="shop"><b>Einkaufsliste</b><span>Saatgut & Bedarf</span></button>'
+      + '<button class="bookCard" data-act="export"><b>Exportieren</b><span>Druck, CSV & Kalender</span></button>'
+      + '</div><div class="btnrow"><button class="btn ghost" data-act="collAll">Samentüten und Ziele</button></div>';
+    return h;
+  }
+  const bedsH = '<h3>Beete</h3><div class="czBeds">' + BEDS.map((b) => {
+    const cnt = {}; b.cells.forEach((c) => { const k = moodOf(c, d).k; if (k !== 'free') cnt[k] = (cnt[k] || 0) + 1; });
+    const ks = Object.keys(cnt).sort((x, y) => (x === 'ok') - (y === 'ok') || cnt[y] - cnt[x]).slice(0, 4);
+    return '<button class="czBed' + (ks.some((k) => SADM.includes(k)) ? ' sad' : '') + '" data-act="bed" data-bed="' + b.n + '"><b>' + (b.title ? esc(b.title) : 'Beet ' + esc(b.id)) + '</b><i>' + (ks.length ? ks.map((k) => moodSVG(k, 22)).join('') : '<em>noch leer</em>') + '</i></button>';
+  }).join('') + '</div>';
+  if (tb === 'garten') {
+    h += '<button class="bauBtn" data-act="bauen"><span>+ Bauen & Gestalten<small>Beete, Bäume, Teich, Hecke, Schuppen & Deko</small></span><span>›</span></button>';
+    h += bedsH + czStores(d);
+    if (!GARD.tank2 && dryDays(dI(d)) >= 10) h += '<div class="czCard"><span class="czIco"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><rect x="6" y="5" width="12" height="16" rx="3" fill="' + UIC.tonneIcon + '"/><ellipse cx="12" cy="5.6" rx="6" ry="1.8" fill="' + UIC.tonneIconHell + '"/><path d="M6 10.5h12M6 16h12" stroke="' + UIC.tonneIconStrich + '" stroke-width="1.2"/></svg></span><p>Die Regentonne war ' + dryDays(dI(d)) + ' Tage leer.<small>Eine zweite Tonne daneben fängt doppelt so viel Regen auf</small></p><button class="czGo" data-act="tank2">Aufstellen</button></div>';
+    h += czTreeCards(d) + czTreePlantCard(d);
+    return h;
+  }
+  // Tab „Heute“ (Standard)
   const ts = czTasks(d);
   h += '<h3>Aufgaben heute</h3>';
   const rg = rgList(d).length;
@@ -12287,20 +12425,9 @@ const czGarden = (d) => {
   h += winterCard(d);
   h += wishCard(d) + mowCard() + wishLine();
   if (d >= seas('jahrAbschlussCozyVon')) h += '<div class="czCard year"><span class="czIco">' + basketSVG(UIC.akzent) + '</span><p>Das Gartenjahr geht zu Ende.<small>Bilanz ziehen und ins neue Jahr starten</small></p><button class="czGo" data-act="czYear">Jahr abschließen</button></div>';
-  const bedsH = '<h3>Beete</h3><div class="czBeds">' + BEDS.map((b) => {
-    const cnt = {}; b.cells.forEach((c) => { const k = moodOf(c, d).k; if (k !== 'free') cnt[k] = (cnt[k] || 0) + 1; });
-    const ks = Object.keys(cnt).sort((x, y) => (x === 'ok') - (y === 'ok') || cnt[y] - cnt[x]).slice(0, 4);
-    return '<button class="czBed' + (ks.some((k) => SADM.includes(k)) ? ' sad' : '') + '" data-act="bed" data-bed="' + b.n + '"><b>' + (b.title ? esc(b.title) : 'Beet ' + esc(b.id)) + '</b><i>' + (ks.length ? ks.map((k) => moodSVG(k, 22)).join('') : '<em>noch leer</em>') + '</i></button>';
-  }).join('') + '</div>';
   // Tutorial, erster Schritt: die Beete stehen oben, nicht unter den Aufgabenkarten
-  if (st.tut != null && st.tut.i === 0) h = h.replace('<h3>Aufgaben heute</h3>', bedsH + '<h3>Aufgaben heute</h3>'); else h += bedsH;
-  h += czStores(d);
-  if (!GARD.tank2 && dryDays(dI(d)) >= 10) h += '<div class="czCard"><span class="czIco"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><rect x="6" y="5" width="12" height="16" rx="3" fill="' + UIC.tonneIcon + '"/><ellipse cx="12" cy="5.6" rx="6" ry="1.8" fill="' + UIC.tonneIconHell + '"/><path d="M6 10.5h12M6 16h12" stroke="' + UIC.tonneIconStrich + '" stroke-width="1.2"/></svg></span><p>Die Regentonne war ' + dryDays(dI(d)) + ' Tage leer.<small>Eine zweite Tonne daneben fängt doppelt so viel Regen auf</small></p><button class="czGo" data-act="tank2">Aufstellen</button></div>';
-  h += czTreeCards(d) + czTreePlantCard(d);
-  h += czPantry(d);
+  if (st.tut != null && st.tut.i === 0) h = h.replace('<h3>Aufgaben heute</h3>', bedsH + '<h3>Aufgaben heute</h3>');
   h += czQuests();
-  h += '<div class="czFoot"><button class="switch" data-act="czWaterMode" aria-pressed="' + !autoWater + '"><span>Ich gieße selbst<small>' + (autoWater ? 'Jetzt gießt ein Regner, wenn es zu trocken wird' : 'Durstige Beete melden sich bei dir') + '</small></span><i></i></button>'
-    + '<button class="btn ghost" data-act="collAll">Samentüten und Ziele</button><button class="btn ghost" data-act="chrEdit">' + esc(chrNow().name) + ' anpassen</button><button class="btn ghost" data-act="czMehr">Mehr</button></div>';
   return h;
 };
 // Vorratskorb: nur, was selbst eingesammelt wurde
@@ -13259,27 +13386,19 @@ const objDef = (k) => {
   }
   if (k === 'shed') {
     const grp = (lbl, items) => { const f = items.filter(Boolean); return f.length ? [['_h', lbl]].concat(f) : []; };
-    return { t: 'Schuppen', i: GARD.build ? buildLine(GARD.build) : 'Hier liegen Gießkanne, Kompostgabel, Mäher, Leiter und Saatgut.',
+    return { t: 'Schuppen', i: GARD.build ? buildLine(GARD.build) : 'Werkbank, Saatgut und Strom vom Dach.',
       a: [].concat(
         grp('Schuppen', [
           ['shedKit', GARD.build ? 'Baustelle ansehen' : 'Schuppen gestalten', true],
           GARD.build ? ['buildStop', 'Baustelle abbrechen', true] : null,
           ['shedUps', 'Ausbauen', true],
-          ['shedMove', 'Schuppen umsetzen', !GARD.build],
+          !GARD.build ? ['shedMove', 'Schuppen umsetzen', true] : null,
           ['power', solarN() ? 'Strom und Akku' : 'Strom vom Dach', true],
           solarN() ? ['eve', 'Abend ansehen', true] : null
         ]),
-        grp('Garten bauen', [
-          GARD.trees.length < 6 ? ['tree', 'Obstbaum pflanzen', true] : null,
-          !GARD.scare ? (GARD.ups && GARD.ups.bench && !(GARD.made && GARD.made.scare) ? ['craftScare', GARD.build && GARD.build.k === 'craft' && GARD.build.item === 'scare' ? 'Vogelscheuche entsteht' : 'Vogelscheuche an der Werkbank bauen', !GARD.build] : ['scareNew', GARD.made && GARD.made.scare ? 'Fertige Vogelscheuche aufstellen' : 'Vogelscheuche aufstellen', true]) : null,
-          GARD.ups && GARD.ups.bench && !GARD.nest ? ['craftNest', GARD.build && GARD.build.k === 'craft' && GARD.build.item === 'nest' ? 'Nistkasten entsteht' : 'Nistkasten an der Werkbank bauen', !GARD.build] : null,
-          !GARD.pond ? ['pondNew', 'Teich anlegen', true] : null,
-          (GARD.hedges || []).length < 4 ? ['hedgeNew', 'Hecke pflanzen', true] : null,
-          !GARD.bath ? ['bathNew', 'Wasserschale aufstellen', true] : null,
-          typeof dekoDialog === 'function' ? ['deko', 'Deko aufstellen', true] : null
-        ]),
-        grp('Pflege & Extras', [
-          cz && MEAD.mesh && !FIG.mow ? ['mow', 'Rasen mähen', true] : null
+        grp('Garten', [
+          cz && MEAD.mesh && !FIG.mow ? ['mow', 'Rasen mähen', true] : null,
+          ['bauen', 'Alle Bau-Optionen …', true]
         ].concat(typeof shedActs === 'function' ? shedActs() : []))
       ) };
   }
@@ -13315,6 +13434,7 @@ objEl.addEventListener('click', (e) => {
   if (a === 'mow') { objClose(); if (startMow()) renderPanel(); return; }
   if (a === 'tree') { objClose(); treeChoose(); return; }
   if (a === 'scareNew') { objClose(); scarePlaceStart(); return; }
+  if (a === 'bauen') { objClose(); ACT.bauen(); return; }
   if (OBJRUN[a]) { objClose(); OBJRUN[a](k); renderPanel(); return; }
   const x = OBJX.find((o) => o.k === k); if (x && x.run) { x.run(a); objRender(); }
 });
@@ -14320,9 +14440,9 @@ regIntroMaybe();
 // stehen in Gärtnern hinter „Mehr“ in der Gartenkarte. Die Dialoge sind dieselben wie in Planen.
 const MEHR = [
   ['Bauen & Garten', [
+    ['bauen', 'Bauen & Gestalten', 'Beete, Bäume, Teich, Hecke, Schuppen und Deko'],
     ['welt', 'Weltkarte & Gärten', 'Alle Regionen und deine gespeicherten Gärten'],
-    ['gedit', 'Garten bearbeiten', 'Beete, Bäume, Schuppen und Teich ändern'],
-    ['deko', 'Deko-Katalog', 'Stuhl, Bank, Tisch und Außendusche aufstellen']
+    ['gedit', 'Garten bearbeiten', 'Beete, Bäume, Schuppen und Teich ändern']
   ]],
   ['Bücher & Planung', [
     ['nbuch', 'Naturbuch', 'Vögel, Samentüten, Rezepte und Ziele'],
@@ -14334,11 +14454,91 @@ const MEHR = [
   ['Figur & System', [
     ['chrEdit', 'Figur anpassen', 'Aussehen, Kleidung und Name der Gärtnerin'],
     ['darst', 'Darstellung', 'Farbpalette und Technik'],
-    ['tour', 'Kurze Tour', 'Die wichtigsten Handgriffe noch einmal zeigen']
+    ['sysMenu', 'Einstellungen & Info', 'Klang, Gießen, Wetter, Tour und Version']
   ]]
 ];
 ACT.czMehr = () => modal('<h2 id="dlgT">Mehr im Garten</h2>' + MEHR.map(([g, items]) => '<div class="mehrGrp">' + g + '</div><div class="tourPick mehr">' + items.map(([a, t, s]) => '<button data-m="' + a + '"><b>' + t + '</b><span>' + s + '</span></button>').join('') + '</div>').join(''),
   (el) => el.querySelectorAll('[data-m]').forEach((b) => { b.onclick = () => { const a = b.dataset.m; dlgClose = null; dlg.close(); ACT[a](); }; }));
+// Einheitlicher Bauen-Hub (Phase 2): alles, was man im Garten baut, pflanzt oder aufstellt, an einem Ort
+const bauenItems = () => {
+  const cz = isCozy(), d = Math.floor(st.day);
+  const run = (fn) => () => { dlgClose = null; dlg.close(); fn(); renderPanel(); };
+  return [
+    ['Beete & Boden', [
+      ['Beete & Gartengröße bearbeiten', 'Beete anlegen, Größe, Bodenart, Gartenmaß', run(() => ACT.gedit())],
+      [GARD.tank2 ? 'Zweite Regentonne abbauen' : 'Zweite Regentonne aufstellen', 'Fängt doppelt so viel Regenwasser auf', run(() => { CMD.tank2(); toast(GARD.tank2 ? 'Die zweite Tonne steht.' : 'Die zweite Tonne ist abgebaut.'); })]
+    ]],
+    ['Bäume & Natur', [
+      GARD.trees.length < 6 ? ['Obstbaum pflanzen', GARD.trees.length + ' von 6 Bäumen · ' + (treePlantTime(d) ? 'jetzt ist Pflanzzeit' : 'Standort frei wählen'), run(() => treeChoose())] : null,
+      (GARD.hedges || []).length < 4 ? ['Hecke pflanzen', 'Windschutz, Lebensraum und Laub für den Igel', run(() => hedgeDialog())] : null,
+      !GARD.pond ? ['Teich anlegen', 'Frösche, Libellen und kühles Mikroklima', run(() => pondDialog())] : null,
+      !GARD.bath ? ['Wasserschale aufstellen', 'Tränke für Vögel und Insekten', run(() => bathPlaceStart())] : null,
+      !GARD.pile ? ['Laubhaufen anlegen', 'Winterquartier für den Igel gegen Schnecken', run(() => CMD.pile())] : null,
+      !GARD.nest ? ['Nistkasten aufhängen', 'Für Meisen gegen Raupen und Blattläuse', run(() => (GARD.ups && GARD.ups.bench && OBJRUN.craftNest && !GARD.build ? OBJRUN.craftNest() : CMD.nest()))] : null,
+      !GARD.feeder ? ['Futterhaus aufhängen', 'Lockt im Winter mehr Vogelarten an', run(() => CMD.feeder())] : (feedSeason(d) && !feedFull(d) ? ['Futterhaus nachfüllen', 'Wintervögel freuen sich über Futter', run(() => CMD.feed())] : null),
+      !GARD.scare ? ['Vogelscheuche aufstellen', 'Schützt reife Erdbeeren vor Vögeln', run(() => (GARD.ups && GARD.ups.bench && !(GARD.made && GARD.made.scare) && OBJRUN.craftScare && !GARD.build ? OBJRUN.craftScare() : scarePlaceStart()))] : null
+    ].filter(Boolean)],
+    ['Schuppen & Strom', [
+      [GARD.build ? 'Baustelle ansehen' : 'Schuppen gestalten', GARD.build ? buildLine(GARD.build) : 'Dach, Farbe, Fenster und Stil anpassen', run(() => shedKitDialog())],
+      GARD.build ? ['Baustelle abbrechen', 'Laufendes Bauvorhaben beenden', run(() => CMD.buildStop())] : null,
+      ['Schuppen ausbauen', 'Werkbank, Dachrinne und Erweiterungen', run(() => shedKitDialog('ausbau'))],
+      !GARD.build ? ['Schuppen umsetzen', 'Einen neuen Platz im Garten wählen', run(() => shedPlaceStart())] : null,
+      [solarN() ? 'Strom und Akku' : 'Strom vom Dach', 'Solarmodule und Speicher verwalten', run(() => powerDialog())],
+      solarN() ? ['Abend ansehen', 'Licht am Schuppen bei Dämmerung zeigen', run(() => eveSet(true))] : null
+    ].filter(Boolean)],
+    ['Möbel & Deko', [
+      ['Deko-Katalog öffnen', 'Stuhl, Bank, Tisch und Außendusche aufstellen', run(() => dekoDialog())],
+      cz && MEAD.mesh && !FIG.mow ? ['Rasen mähen', 'Frischer Schnitt für Wiese und Kompost', run(() => { startMow(); })] : null
+    ].filter(Boolean)]
+  ];
+};
+ACT.bauen = () => {
+  const secs = bauenItems();
+  const h = '<h2 id="dlgT">Bauen & Gestalten</h2>'
+    + secs.map(([g, items], gi) => '<div class="mehrGrp">' + g + '</div><div class="tourPick">'
+      + items.map(([t, s], ii) => '<button data-bg="' + gi + '" data-bi="' + ii + '"><b>' + esc(t) + '</b><span>' + esc(s) + '</span></button>').join('') + '</div>').join('');
+  modal(h, (el) => el.querySelectorAll('[data-bg]').forEach((b) => { b.onclick = secs[+b.dataset.bg][1][+b.dataset.bi][2]; }));
+};
+// Einheitliches System-Menü „⋯“ neben der Weltkarte (Phase 2)
+ACT.sysMenu = () => {
+  const neu = !!st.infoSeen && st.infoSeen !== INFO.version;
+  const h = '<h2 id="dlgT">Menü & Einstellungen</h2>'
+    + '<div class="mehrGrp">Figur & Aussehen</div><div class="tourPick">'
+    + '<button data-sm="chrEdit"><b>Figur anpassen</b><span>Aussehen, Kleidung und Name von ' + esc(chrNow().name) + '</span></button>'
+    + '<button data-sm="darst"><b>Darstellung</b><span>Farbpalette und Technik</span></button>'
+    + '</div>'
+    + '<div class="mehrGrp">Klang & Musik</div>'
+    + '<label class="sysRow"><span>Musik</span><input type="checkbox" id="smMus"' + (st.music ? ' checked' : '') + '></label>'
+    + '<label class="sysRow"><span>Geräusche (Vögel, Arbeit, Wetter)</span><input type="checkbox" id="smAmb"' + (st.sound ? ' checked' : '') + '></label>'
+    + '<div class="sysSliders"><label class="fld"><span>Lautstärke Musik</span><input type="range" id="smVolM" min="0" max="1" step="0.05" value="' + (st.vol ? st.vol.m : 0.6) + '"></label>'
+    + '<label class="fld"><span>Lautstärke Geräusche</span><input type="range" id="smVolS" min="0" max="1" step="0.05" value="' + (st.vol ? st.vol.s : 0.6) + '"></label></div>'
+    + '<div class="mehrGrp">Einstellungen</div><div class="tourPick">'
+    + '<button data-sm="autoW"><b>' + (autoWater ? 'Regner gießt automatisch' : 'Ich gieße selbst') + '</b><span>Tippen zum Umschalten</span></button>'
+    + '<button data-sm="realwx"><b>Echtes Wetter laden</b><span>Wetterdaten und 7-Tage-Vorhersage für ' + esc(locNow().n) + '</span></button>'
+    + '<button data-sm="realCal"><b>Echter Kalender ' + (st.realCal ? '(an)' : '(aus)') + '</b><span>Das Gartenjahr folgt dem heutigen Datum</span></button>'
+    + '</div>'
+    + '<div class="mehrGrp">Hilfe & Info</div><div class="tourPick">'
+    + '<button data-sm="tour"><b>' + (isCozy() ? 'Tutorial öffnen' : 'Kurze Tour starten') + '</b><span>Die wichtigsten Handgriffe noch einmal zeigen</span></button>'
+    + '<button data-sm="info"><b>Version ' + esc(INFO.version) + (neu ? ' · Neu!' : '') + '</b><span>Neuerungen, frühere Versionen und Pläne</span></button>'
+    + '<button data-sm="reset"><b>Beispielgarten zurücksetzen</b><span>Setzt Beete und Pflanzen auf den Startzustand zurück</span></button>'
+    + '</div>';
+  modal(h, (el) => {
+    const smMus = el.querySelector('#smMus'), smAmb = el.querySelector('#smAmb'), vm = el.querySelector('#smVolM'), vs = el.querySelector('#smVolS');
+    if (smMus) smMus.onchange = (e) => { setMusic(e.target.checked); navBtns(); };
+    if (smAmb) smAmb.onchange = (e) => { setAmb(e.target.checked); navBtns(); };
+    if (vm) vm.oninput = (e) => { st.vol.m = +e.target.value; if (!st.music && st.vol.m > 0) setMusic(true); klVol(); navBtns(); };
+    if (vs) vs.oninput = (e) => { st.vol.s = +e.target.value; if (!st.sound && st.vol.s > 0) setAmb(true); klVol(); navBtns(); };
+    el.querySelectorAll('[data-sm]').forEach((b) => {
+      b.onclick = () => {
+        const a = b.dataset.sm;
+        if (a === 'autoW') { CMD.autoWater(!autoWater); st.wAsk = 1; ACT.sysMenu(); renderPanel(); return; }
+        dlgClose = null; dlg.close();
+        if (a === 'info') { infoOpen(); return; }
+        if (ACT[a]) ACT[a]();
+      };
+    });
+  });
+};
 // Garten bearbeiten in Gärtnern: dasselbe Blatt wie in Planen, im Panel
 const czEdit = () => '<div class="kicker">' + season(Math.floor(st.day)) + ' ' + st.year + ' · ' + BEDS.length + ' Beete · ' + AREA.toFixed(1).replace('.', ',') + ' m²</div><h2>' + esc(GARD.name || 'Unser Garten') + '</h2>' + gardenEditor();
 // ---------- Menü „Darstellung“ (C3-8, überarbeitet Welle 2 / P0-2): Palette als Farbkarten-Raster + Technik-Zeile ----------
@@ -15548,10 +15748,28 @@ const layoutBars = () => {
 const placeStrip = () => { if (mq.matches) $('#secTime').insertBefore(strip, $('.tempo')); else stageEl.appendChild(strip); layoutBars(); scheduleThumbs(120); };
 mq.addEventListener('change', placeStrip);
 $('#mStrip').onclick = (e) => { st.strip = !st.strip; e.currentTarget.setAttribute('aria-pressed', st.strip); layoutBars(); if (st.strip) scheduleThumbs(50); };
-// Tabs (Handy)
+// 4-Tab-Seitenleiste (Desktop & Handy): Heute · Garten · Bücher · Zeit
 const aside = document.querySelector('aside');
-const tab = (t) => { aside.dataset.tab = t; $('#tPlant').setAttribute('aria-selected', t === 'plant'); $('#tTime').setAttribute('aria-selected', t === 'time'); if (t === 'time') scheduleThumbs(60); };
-$('#tPlant').onclick = () => tab('plant'); $('#tTime').onclick = () => tab('time');
+const SIDE_TABS = ['heute', 'garten', 'buecher', 'zeit'];
+const updTabBadge = () => {
+  const el = $('#tBuecherN'); if (!el) return;
+  const n = typeof vbYear === 'function' ? vbYear(st.year).length : 0;
+  const pk = typeof pickedKg === 'function' ? Math.round(pickedKg()) : 0;
+  el.textContent = isCozy() ? (n || pk ? String(n + (pk ? 0 : 0) || '') : '') : (Object.keys(st.goals || {}).length ? String(Object.keys(st.goals).length) : '');
+};
+const tab = (t) => {
+  const k = t === 'plant' ? 'heute' : t === 'time' ? 'zeit' : SIDE_TABS.includes(t) ? t : 'heute';
+  st.sideTab = k;
+  aside.dataset.tab = k;
+  document.querySelectorAll('.sideTabs [data-st]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.st === k)));
+  if (k === 'zeit') { scheduleThumbs(60); if (typeof updWheel === 'function') updWheel(); }
+  else if (typeof renderPanel === 'function') renderPanel();
+  if (typeof updCzTime === 'function') updCzTime();
+  updTabBadge();
+};
+document.querySelectorAll('.sideTabs [data-st]').forEach((b) => { b.onclick = () => tab(b.dataset.st); });
+if (!SIDE_TABS.includes(st.sideTab)) st.sideTab = 'heute';
+aside.dataset.tab = st.sideTab;
 // ---------- Overlays ----------
 const hots = [...document.querySelectorAll('.hot')];
 hots.forEach((b) => { b.onclick = () => { const c = cells[st.sel]; c.cut[+b.dataset.i] = Math.floor(st.day); cutVer++; refresh(true); scheduleThumbs(); save(); goal('geiz'); }; });
@@ -16478,6 +16696,21 @@ $('#mStrip').setAttribute('aria-pressed', st.strip);
 if (st.roots) setMode('roots', true); if (st.sun) setMode('sun', true); if (st.soil) setMode('soil', true); if (st.water) setMode('water', true); if (st.health) setMode('health', true);
 const setWheelMin = (on) => { st.wheelMin = on; const s = $('#secTime'), b = $('#wheelTog'); s.classList.toggle('min', on); b.setAttribute('aria-expanded', !on); b.setAttribute('aria-label', on ? 'Jahresrad zeigen' : 'Jahresrad einklappen'); layoutBars(); };
 $('#wheelTog').onclick = () => { setWheelMin(!st.wheelMin); save(); }; if (st.wheelMin) setWheelMin(true);
+// v2 Reorganisation: #czViewTog (Folgen/Klang/Abend), #cubeMobTog (Handy-Kamera), #watchPill (Zuschauen verlassen)
+{
+  const vt = $('#czViewTog'), n2 = $('#czNav2');
+  if (vt && n2) {
+    vt.onclick = (e) => { e.stopPropagation(); const open = !n2.classList.toggle('open'); vt.setAttribute('aria-expanded', String(!open)); if (open && !$('#czSndPop').hidden) { $('#czSndPop').hidden = true; $('#czSnd').setAttribute('aria-expanded', 'false'); } };
+    document.addEventListener('pointerdown', (e) => { if (n2.classList.contains('open') && !e.target.closest('#czNav2,#czViewTog,#czSndPop')) { n2.classList.remove('open'); vt.setAttribute('aria-expanded', 'false'); } });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && n2.classList.contains('open')) { n2.classList.remove('open'); vt.setAttribute('aria-expanded', 'false'); } });
+  }
+  const cm = $('#cubeMobTog'), cb = $('#cubeBox');
+  if (cm && cb) {
+    cm.onclick = (e) => { e.stopPropagation(); const on = cb.classList.toggle('open'); cm.setAttribute('aria-expanded', String(on)); cm.textContent = on ? '×' : 'Kamera'; if (on && typeof cubeSize === 'function') cubeSize(); };
+  }
+  document.querySelectorAll('#watchPill [data-wm]').forEach((b) => { b.onclick = () => { setStufe(b.dataset.wm); resize(); }; });
+  if (typeof updTabBadge === 'function') updTabBadge();
+}
 $('#brushOff').onclick = () => { st.brush = null; updBrushBar(); renderPanel(); }; $('#placeGo').onclick = () => treePlaceGo(); $('#placeOff').onclick = () => treePlaceEnd(); $('#brushRow').onclick = () => czRow(); $('#brushAll').onclick = () => czBedAll(); $('#pausePill').onclick = () => setSpeed(st.realCal ? REALSPEED : 0.05); updBrushBar();
 czTempoMark();
 requestAnimationFrame(loop);

@@ -36,6 +36,21 @@ $('#mStrip').setAttribute('aria-pressed', st.strip);
 if (st.roots) setMode('roots', true); if (st.sun) setMode('sun', true); if (st.soil) setMode('soil', true); if (st.water) setMode('water', true); if (st.health) setMode('health', true);
 const setWheelMin = (on) => { st.wheelMin = on; const s = $('#secTime'), b = $('#wheelTog'); s.classList.toggle('min', on); b.setAttribute('aria-expanded', !on); b.setAttribute('aria-label', on ? 'Jahresrad zeigen' : 'Jahresrad einklappen'); layoutBars(); };
 $('#wheelTog').onclick = () => { setWheelMin(!st.wheelMin); save(); }; if (st.wheelMin) setWheelMin(true);
+// v2 Reorganisation: #czViewTog (Folgen/Klang/Abend), #cubeMobTog (Handy-Kamera), #watchPill (Zuschauen verlassen)
+{
+  const vt = $('#czViewTog'), n2 = $('#czNav2');
+  if (vt && n2) {
+    vt.onclick = (e) => { e.stopPropagation(); const open = !n2.classList.toggle('open'); vt.setAttribute('aria-expanded', String(!open)); if (open && !$('#czSndPop').hidden) { $('#czSndPop').hidden = true; $('#czSnd').setAttribute('aria-expanded', 'false'); } };
+    document.addEventListener('pointerdown', (e) => { if (n2.classList.contains('open') && !e.target.closest('#czNav2,#czViewTog,#czSndPop')) { n2.classList.remove('open'); vt.setAttribute('aria-expanded', 'false'); } });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && n2.classList.contains('open')) { n2.classList.remove('open'); vt.setAttribute('aria-expanded', 'false'); } });
+  }
+  const cm = $('#cubeMobTog'), cb = $('#cubeBox');
+  if (cm && cb) {
+    cm.onclick = (e) => { e.stopPropagation(); const on = cb.classList.toggle('open'); cm.setAttribute('aria-expanded', String(on)); cm.textContent = on ? '×' : 'Kamera'; if (on && typeof cubeSize === 'function') cubeSize(); };
+  }
+  document.querySelectorAll('#watchPill [data-wm]').forEach((b) => { b.onclick = () => { setStufe(b.dataset.wm); resize(); }; });
+  if (typeof updTabBadge === 'function') updTabBadge();
+}
 $('#brushOff').onclick = () => { st.brush = null; updBrushBar(); renderPanel(); }; $('#placeGo').onclick = () => treePlaceGo(); $('#placeOff').onclick = () => treePlaceEnd(); $('#brushRow').onclick = () => czRow(); $('#brushAll').onclick = () => czBedAll(); $('#pausePill').onclick = () => setSpeed(st.realCal ? REALSPEED : 0.05); updBrushBar();
 czTempoMark();
 requestAnimationFrame(loop);

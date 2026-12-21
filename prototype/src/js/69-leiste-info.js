@@ -40,7 +40,7 @@ const infoOpen = () => {
     + '<div class="note">Ein Prototyp: Wachstum ist stark vereinfacht, die Werte sind Beispiele mit Quellen.</div>');
   if (st.infoSeen !== INFO.version) { st.infoSeen = INFO.version; save(); } infoDot();
 };
-infoBtn.onclick = () => infoOpen();
+infoBtn.onclick = () => (typeof ACT !== 'undefined' && ACT.sysMenu ? ACT.sysMenu() : infoOpen());
 // Erster Besuch: Die aktuelle Version gilt als gesehen, sonst leuchtet der Punkt schon beim Kennenlernen.
 // Wer schon einen Garten gespeichert hat, aber noch keine Version kennt, hat die vorige gesehen und bekommt den Punkt.
 if (!st.infoSeen) st.infoSeen = store && store.getItem(SKEY) ? ((INFO.frueher || [])[0] || {}).version || INFO.version : INFO.version;

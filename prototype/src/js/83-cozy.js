@@ -100,7 +100,35 @@ const heapWord = (d) => { const n = Math.floor(heapLeft(d) / (BEDS.reduce((s, b)
 const czStores = (d) => '<div class="czStores"><span><i class="ico tank"></i>Regentonne ' + tankWord(d) + (st.lupe ? ' (' + Math.round(SIM.tank[dI(d)]) + ' l)' : '') + '</span><span><i class="ico heap"></i>Kompost ' + heapWord(d) + (st.lupe ? ' (' + Math.round(heapLeft(d)) + ' l)' : '') + '</span></div>';
 const czGarden = (d) => {
   if (st.brush) { st.brush = null; updBrushBar(); } // zurück im Garten: die Samentüte kommt wieder in die Tasche
+  const tb = st.sideTab || 'heute';
   let h = czHead(d);
+  if (tb === 'buecher') {
+    h += czPantry(d);
+    const vn = typeof vbYear === 'function' ? vbYear(st.year).length : 0, vt = REG.birds ? REG.birds.length : 0;
+    const sn = Object.keys(st.seeds || {}).length, gn = Object.keys(st.goals || {}).length, gt = typeof GOALS !== 'undefined' ? GOALS.length : 0;
+    const rn = Object.keys(st.rcp || {}).length, rt = typeof RCP !== 'undefined' ? RCP.length : 0;
+    h += '<h3>Bücher & Planung</h3><div class="bookGrid">'
+      + '<button class="bookCard" data-act="nbuch"><b>Naturbuch</b><span>' + vn + '/' + vt + ' Vögel · ' + sn + ' Samen</span><em>' + gn + '/' + gt + ' Ziele · ' + rn + '/' + rt + ' Rezepte</em></button>'
+      + '<button class="bookCard" data-act="jour"><b>Tagebuch</b><span>Ernte & Arbeit eintragen</span></button>'
+      + '<button class="bookCard" data-act="rot"><b>Fruchtfolge</b><span>Nächstes Jahr planen</span></button>'
+      + '<button class="bookCard" data-act="shop"><b>Einkaufsliste</b><span>Saatgut & Bedarf</span></button>'
+      + '<button class="bookCard" data-act="export"><b>Exportieren</b><span>Druck, CSV & Kalender</span></button>'
+      + '</div><div class="btnrow"><button class="btn ghost" data-act="collAll">Samentüten und Ziele</button></div>';
+    return h;
+  }
+  const bedsH = '<h3>Beete</h3><div class="czBeds">' + BEDS.map((b) => {
+    const cnt = {}; b.cells.forEach((c) => { const k = moodOf(c, d).k; if (k !== 'free') cnt[k] = (cnt[k] || 0) + 1; });
+    const ks = Object.keys(cnt).sort((x, y) => (x === 'ok') - (y === 'ok') || cnt[y] - cnt[x]).slice(0, 4);
+    return '<button class="czBed' + (ks.some((k) => SADM.includes(k)) ? ' sad' : '') + '" data-act="bed" data-bed="' + b.n + '"><b>' + (b.title ? esc(b.title) : 'Beet ' + esc(b.id)) + '</b><i>' + (ks.length ? ks.map((k) => moodSVG(k, 22)).join('') : '<em>noch leer</em>') + '</i></button>';
+  }).join('') + '</div>';
+  if (tb === 'garten') {
+    h += '<button class="bauBtn" data-act="bauen"><span>+ Bauen & Gestalten<small>Beete, Bäume, Teich, Hecke, Schuppen & Deko</small></span><span>›</span></button>';
+    h += bedsH + czStores(d);
+    if (!GARD.tank2 && dryDays(dI(d)) >= 10) h += '<div class="czCard"><span class="czIco"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><rect x="6" y="5" width="12" height="16" rx="3" fill="' + UIC.tonneIcon + '"/><ellipse cx="12" cy="5.6" rx="6" ry="1.8" fill="' + UIC.tonneIconHell + '"/><path d="M6 10.5h12M6 16h12" stroke="' + UIC.tonneIconStrich + '" stroke-width="1.2"/></svg></span><p>Die Regentonne war ' + dryDays(dI(d)) + ' Tage leer.<small>Eine zweite Tonne daneben fängt doppelt so viel Regen auf</small></p><button class="czGo" data-act="tank2">Aufstellen</button></div>';
+    h += czTreeCards(d) + czTreePlantCard(d);
+    return h;
+  }
+  // Tab „Heute“ (Standard)
   const ts = czTasks(d);
   h += '<h3>Aufgaben heute</h3>';
   const rg = rgList(d).length;
@@ -113,20 +141,9 @@ const czGarden = (d) => {
   h += winterCard(d);
   h += wishCard(d) + mowCard() + wishLine();
   if (d >= seas('jahrAbschlussCozyVon')) h += '<div class="czCard year"><span class="czIco">' + basketSVG(UIC.akzent) + '</span><p>Das Gartenjahr geht zu Ende.<small>Bilanz ziehen und ins neue Jahr starten</small></p><button class="czGo" data-act="czYear">Jahr abschließen</button></div>';
-  const bedsH = '<h3>Beete</h3><div class="czBeds">' + BEDS.map((b) => {
-    const cnt = {}; b.cells.forEach((c) => { const k = moodOf(c, d).k; if (k !== 'free') cnt[k] = (cnt[k] || 0) + 1; });
-    const ks = Object.keys(cnt).sort((x, y) => (x === 'ok') - (y === 'ok') || cnt[y] - cnt[x]).slice(0, 4);
-    return '<button class="czBed' + (ks.some((k) => SADM.includes(k)) ? ' sad' : '') + '" data-act="bed" data-bed="' + b.n + '"><b>' + (b.title ? esc(b.title) : 'Beet ' + esc(b.id)) + '</b><i>' + (ks.length ? ks.map((k) => moodSVG(k, 22)).join('') : '<em>noch leer</em>') + '</i></button>';
-  }).join('') + '</div>';
   // Tutorial, erster Schritt: die Beete stehen oben, nicht unter den Aufgabenkarten
-  if (st.tut != null && st.tut.i === 0) h = h.replace('<h3>Aufgaben heute</h3>', bedsH + '<h3>Aufgaben heute</h3>'); else h += bedsH;
-  h += czStores(d);
-  if (!GARD.tank2 && dryDays(dI(d)) >= 10) h += '<div class="czCard"><span class="czIco"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><rect x="6" y="5" width="12" height="16" rx="3" fill="' + UIC.tonneIcon + '"/><ellipse cx="12" cy="5.6" rx="6" ry="1.8" fill="' + UIC.tonneIconHell + '"/><path d="M6 10.5h12M6 16h12" stroke="' + UIC.tonneIconStrich + '" stroke-width="1.2"/></svg></span><p>Die Regentonne war ' + dryDays(dI(d)) + ' Tage leer.<small>Eine zweite Tonne daneben fängt doppelt so viel Regen auf</small></p><button class="czGo" data-act="tank2">Aufstellen</button></div>';
-  h += czTreeCards(d) + czTreePlantCard(d);
-  h += czPantry(d);
+  if (st.tut != null && st.tut.i === 0) h = h.replace('<h3>Aufgaben heute</h3>', bedsH + '<h3>Aufgaben heute</h3>');
   h += czQuests();
-  h += '<div class="czFoot"><button class="switch" data-act="czWaterMode" aria-pressed="' + !autoWater + '"><span>Ich gieße selbst<small>' + (autoWater ? 'Jetzt gießt ein Regner, wenn es zu trocken wird' : 'Durstige Beete melden sich bei dir') + '</small></span><i></i></button>'
-    + '<button class="btn ghost" data-act="collAll">Samentüten und Ziele</button><button class="btn ghost" data-act="chrEdit">' + esc(chrNow().name) + ' anpassen</button><button class="btn ghost" data-act="czMehr">Mehr</button></div>';
   return h;
 };
 // Vorratskorb: nur, was selbst eingesammelt wurde

@@ -139,10 +139,28 @@ const layoutBars = () => {
 const placeStrip = () => { if (mq.matches) $('#secTime').insertBefore(strip, $('.tempo')); else stageEl.appendChild(strip); layoutBars(); scheduleThumbs(120); };
 mq.addEventListener('change', placeStrip);
 $('#mStrip').onclick = (e) => { st.strip = !st.strip; e.currentTarget.setAttribute('aria-pressed', st.strip); layoutBars(); if (st.strip) scheduleThumbs(50); };
-// Tabs (Handy)
+// 4-Tab-Seitenleiste (Desktop & Handy): Heute · Garten · Bücher · Zeit
 const aside = document.querySelector('aside');
-const tab = (t) => { aside.dataset.tab = t; $('#tPlant').setAttribute('aria-selected', t === 'plant'); $('#tTime').setAttribute('aria-selected', t === 'time'); if (t === 'time') scheduleThumbs(60); };
-$('#tPlant').onclick = () => tab('plant'); $('#tTime').onclick = () => tab('time');
+const SIDE_TABS = ['heute', 'garten', 'buecher', 'zeit'];
+const updTabBadge = () => {
+  const el = $('#tBuecherN'); if (!el) return;
+  const n = typeof vbYear === 'function' ? vbYear(st.year).length : 0;
+  const pk = typeof pickedKg === 'function' ? Math.round(pickedKg()) : 0;
+  el.textContent = isCozy() ? (n || pk ? String(n + (pk ? 0 : 0) || '') : '') : (Object.keys(st.goals || {}).length ? String(Object.keys(st.goals).length) : '');
+};
+const tab = (t) => {
+  const k = t === 'plant' ? 'heute' : t === 'time' ? 'zeit' : SIDE_TABS.includes(t) ? t : 'heute';
+  st.sideTab = k;
+  aside.dataset.tab = k;
+  document.querySelectorAll('.sideTabs [data-st]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.st === k)));
+  if (k === 'zeit') { scheduleThumbs(60); if (typeof updWheel === 'function') updWheel(); }
+  else if (typeof renderPanel === 'function') renderPanel();
+  if (typeof updCzTime === 'function') updCzTime();
+  updTabBadge();
+};
+document.querySelectorAll('.sideTabs [data-st]').forEach((b) => { b.onclick = () => tab(b.dataset.st); });
+if (!SIDE_TABS.includes(st.sideTab)) st.sideTab = 'heute';
+aside.dataset.tab = st.sideTab;
 // ---------- Overlays ----------
 const hots = [...document.querySelectorAll('.hot')];
 hots.forEach((b) => { b.onclick = () => { const c = cells[st.sel]; c.cut[+b.dataset.i] = Math.floor(st.day); cutVer++; refresh(true); scheduleThumbs(); save(); goal('geiz'); }; });
