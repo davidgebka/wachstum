@@ -3732,8 +3732,7 @@ REGDEF.jp = (S) => ({
     loc: 'morioka',
     trees: [
       kaki0(),
-      yuzu0(),
-      ume0()
+      yuzu0()
     ],
     shed: {
       x: -3.45, z: -0.15,
@@ -3742,19 +3741,15 @@ REGDEF.jp = (S) => ({
     heap: { x: -3.85, z: 2.0 },
     paths: [
       [0.0, -0.05, 7.6, 0.52],
-      [-0.55, -1.35, 0.62, 2.35],
-      [2.65, 1.8, 2.1, 1.6]
+      [-0.55, -1.35, 0.62, 2.35]
     ],
     beds: [
-      { id: 'I', name: '大根 & 小松菜', x: 0.75, z: -1.55, type: 'boden', h: 0.14, wc: 60, n0: 9, minr: 0.06, rows: ['ddddd', 'ggggg', 'CCCCC', 'DDDDD'] },
-      { id: 'II', name: '枝豆 & 紫蘇', x: 2.45, z: -1.55, type: 'boden', h: 0.12, wc: 58, n0: 8, minr: 0.06, rows: ['yyyyy', 'iiiii', 'TTTTT', 'bbibb'] },
-      { id: 'III', name: '長ねぎ & きゅうり', x: -1.45, z: 1.55, type: 'boden', h: 0.14, wc: 60, n0: 8, minr: 0.06, rows: ['nnnnn', 'UUUUU', 'YYYYY', 'nUnUn'] },
-      { id: 'IV', name: 'かぼちゃ & いちご', x: 0.55, z: 1.55, type: 'boden', h: 0.12, wc: 56, n0: 7, minr: 0.065, rows: ['Q.Q.Q', 'RRRRR', 'HHHHH', 'MMMMM'] }
+      { id: 'I', name: '大根 & 小松菜', x: 0.95, z: -1.45, type: 'boden', h: 0.14, wc: 60, n0: 9, minr: 0.06, rows: ['ddddd', 'gg.gg', 'CC.DD'] },
+      { id: 'II', name: '枝豆 & 紫蘇', x: 2.75, z: -1.45, type: 'boden', h: 0.12, wc: 58, n0: 8, minr: 0.06, rows: ['yy.yy', 'ii.TT', 'bb.nn'] }
     ],
     deko: [
       { id: 'dk_jp1', k: 'holzbank', x: 0.95, z: -3.05, y: 0.24, r: 0 },
-      { id: 'dk_jp2', k: 'metalltisch', x: -0.25, z: -3.05, y: 0.24, r: 0 },
-      { id: 'dk_jp3', k: 'plastikstuhl', x: -1.1, z: -3.05, y: 0.24, r: 1 }
+      { id: 'dk_jp2', k: 'metalltisch', x: -0.25, z: -3.05, y: 0.24, r: 0 }
     ]
   }),
   // Tōhoku-Saatfenster: späte Schneeschmelze im April, feuchter Juni (Tsuyu), Daikon/Negi für den Herbst/Winter
@@ -4071,8 +4066,7 @@ REGDEF.lig = (S) => ({
     loc: 'genua',
     trees: [
       Object.assign(olive0(), { x: -4.2, z: 0.45 }),
-      Object.assign(lemon0(), { x: 3.75, z: -0.4 }),
-      Object.assign(fig0(), { x: 3.6, z: 1.45 })
+      Object.assign(lemon0(), { x: 3.75, z: -0.4 })
     ],
     shed: {
       x: -3.65, z: 1.5,
@@ -4086,15 +4080,12 @@ REGDEF.lig = (S) => ({
       [-0.15, -0.45, 0.72, 1.35]
     ],
     beds: [
-      { id: 'I', name: 'Basilico & Pomodori', x: -1.85, z: -0.45, type: 'boden', h: 0.14, wc: 56, n0: 9, minr: 0.06, rows: ['TTTTTT', 'bTbTbT', 'ebbbbe'] },
-      { id: 'II', name: 'Zucchini & Melanzane', x: 1.55, z: -0.45, type: 'boden', h: 0.12, wc: 58, n0: 8, minr: 0.06, rows: ['Y.Y.YY', 'ZZZZZZ', 'e.e.eo'] },
-      { id: 'III', name: 'Carciofi, Finocchi & Erbe', x: -1.85, z: 1.35, type: 'boden', h: 0.16, wc: 54, n0: 7, minr: 0.07, rows: ['a.a.a.', 'ffffff', 'rrssmm'] },
-      { id: 'IV', name: 'Fave & Fragole', x: 1.55, z: 1.35, type: 'boden', h: 0.12, wc: 56, n0: 7, minr: 0.065, rows: ['HHHHHH', 'RRRRRR', 'RMRRMR'] }
+      { id: 'I', name: 'Basilico & Pomodori', x: -1.85, z: -0.45, type: 'boden', h: 0.14, wc: 56, n0: 9, minr: 0.06, rows: ['TTT.TT', 'bTb.bT', 'eb..be'] },
+      { id: 'II', name: 'Carciofi, Zucchini & Erbe', x: 1.55, z: -0.45, type: 'boden', h: 0.12, wc: 58, n0: 8, minr: 0.06, rows: ['a.Y.YY', 'ZZ..rr', 'e.R.mm'] }
     ],
     deko: [
       { id: 'dk_lig1', k: 'holzbank', x: 2.55, z: -2.35, y: 0.34, r: 0 },
-      { id: 'dk_lig2', k: 'metalltisch', x: 2.55, z: -1.7, y: 0.34, r: 0 },
-      { id: 'dk_lig3', k: 'plastikstuhl', x: 3.35, z: -1.7, y: 0.34, r: 3 }
+      { id: 'dk_lig2', k: 'metalltisch', x: 2.55, z: -1.7, y: 0.34, r: 0 }
     ]
   }),
   // Früheres, milderes Saatfenster am Mittelmeer: Herbst-/Wintergemüse & langer Frühling
@@ -14173,8 +14164,8 @@ const TUT = [
   { k: 'rast', get t() { return (REG.pause && REG.pause.kopf) || 'Pause machen'; }, x: () => 'Tippe im Garten auf ' + chrNow().name + ' und dann auf „' + ((REG.pause && REG.pause.kopf) || 'Pause machen') + '“. Gärtnern darf gemütlich sein.', done: (b, n) => n.r },
   { k: 'ernten', t: 'Ernten', x: () => 'Reifes erntest du im Beet oder bei den Aufgaben. Noch nichts reif? „Vorspulen“ lässt die Zeit laufen.', done: (b, n) => n.h > b.h },
   { k: 'kompost', t: 'Kompost', x: () => 'Kompost macht den Boden satt. Tippe im Beet auf „Düngen“ oder setze den Haufen im Garten um. Ist der Haufen noch nicht reif, geht es mit „Weiter“.', done: (b, n) => n.c > b.c, alt: true },
-  { k: 'baeume', t: 'Bäume', x: () => 'Ein Obstbaum trägt jahrelang. Tippe auf „Obstbaum pflanzen“, such einen aus und wähle einen Platz.', done: (b, n) => n.t > b.t || n.t >= 6 },
-  { k: 'planen', t: 'Planen', x: () => 'Zum Schluss: Tippe oben auf „Planen“. Dort gibt es Beetplan, Prognose und alle Werkzeuge. Dann ist alles frei.' }
+  { k: 'baeume', t: 'Bäume', x: () => 'Ein Obstbaum trägt jahrelang. Such dir eine freie Ecke im Garten, tippe auf „Obstbaum pflanzen“ und gestalte deinen eigenen Platz.', done: (b, n) => n.t > b.t || n.t >= 6 },
+  { k: 'planen', t: 'Planen & Erweitern', x: () => 'Dein Garten lässt bewusst Platz frei. Tippe oben auf „Planen“, um eigene Beete, Wege oder Deko anzulegen — dann ist alles frei.' }
 ];
 // Stand bei Schritt i: alle Kennungen bis dahin sind frei
 const tutAt = (i, v) => (v === 'fresh' ? { i, fr: TUT.slice(0, i + 1).map((s) => s.k), v } : { i, fr: TUT.slice(0, i + 1).map((s) => s.k) });

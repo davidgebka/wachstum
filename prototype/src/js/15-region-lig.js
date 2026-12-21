@@ -23,8 +23,7 @@ REGDEF.lig = (S) => ({
     loc: 'genua',
     trees: [
       Object.assign(olive0(), { x: -4.2, z: 0.45 }),
-      Object.assign(lemon0(), { x: 3.75, z: -0.4 }),
-      Object.assign(fig0(), { x: 3.6, z: 1.45 })
+      Object.assign(lemon0(), { x: 3.75, z: -0.4 })
     ],
     shed: {
       x: -3.65, z: 1.5,
@@ -38,15 +37,12 @@ REGDEF.lig = (S) => ({
       [-0.15, -0.45, 0.72, 1.35]
     ],
     beds: [
-      { id: 'I', name: 'Basilico & Pomodori', x: -1.85, z: -0.45, type: 'boden', h: 0.14, wc: 56, n0: 9, minr: 0.06, rows: ['TTTTTT', 'bTbTbT', 'ebbbbe'] },
-      { id: 'II', name: 'Zucchini & Melanzane', x: 1.55, z: -0.45, type: 'boden', h: 0.12, wc: 58, n0: 8, minr: 0.06, rows: ['Y.Y.YY', 'ZZZZZZ', 'e.e.eo'] },
-      { id: 'III', name: 'Carciofi, Finocchi & Erbe', x: -1.85, z: 1.35, type: 'boden', h: 0.16, wc: 54, n0: 7, minr: 0.07, rows: ['a.a.a.', 'ffffff', 'rrssmm'] },
-      { id: 'IV', name: 'Fave & Fragole', x: 1.55, z: 1.35, type: 'boden', h: 0.12, wc: 56, n0: 7, minr: 0.065, rows: ['HHHHHH', 'RRRRRR', 'RMRRMR'] }
+      { id: 'I', name: 'Basilico & Pomodori', x: -1.85, z: -0.45, type: 'boden', h: 0.14, wc: 56, n0: 9, minr: 0.06, rows: ['TTT.TT', 'bTb.bT', 'eb..be'] },
+      { id: 'II', name: 'Carciofi, Zucchini & Erbe', x: 1.55, z: -0.45, type: 'boden', h: 0.12, wc: 58, n0: 8, minr: 0.06, rows: ['a.Y.YY', 'ZZ..rr', 'e.R.mm'] }
     ],
     deko: [
       { id: 'dk_lig1', k: 'holzbank', x: 2.55, z: -2.35, y: 0.34, r: 0 },
-      { id: 'dk_lig2', k: 'metalltisch', x: 2.55, z: -1.7, y: 0.34, r: 0 },
-      { id: 'dk_lig3', k: 'plastikstuhl', x: 3.35, z: -1.7, y: 0.34, r: 3 }
+      { id: 'dk_lig2', k: 'metalltisch', x: 2.55, z: -1.7, y: 0.34, r: 0 }
     ]
   }),
   // Früheres, milderes Saatfenster am Mittelmeer: Herbst-/Wintergemüse & langer Frühling

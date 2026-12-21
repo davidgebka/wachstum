@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "0.28",
-    "generatedAt": "2026-12-21T17:54:45.719Z",
+    "generatedAt": "2026-12-21T17:55:20.045Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -3130,16 +3130,6 @@
               "age": 8,
               "G": []
             }
-          },
-          {
-            "id": "O3",
-            "art": "ume",
-            "v": "nanko",
-            "ul": "ume_s",
-            "s": {
-              "age": 11,
-              "G": []
-            }
           }
         ],
         "shed": {
@@ -3177,20 +3167,14 @@
             -1.35,
             0.62,
             2.35
-          ],
-          [
-            2.65,
-            1.8,
-            2.1,
-            1.6
           ]
         ],
         "beds": [
           {
             "id": "I",
             "name": "大根 & 小松菜",
-            "x": 0.75,
-            "z": -1.55,
+            "x": 0.95,
+            "z": -1.45,
             "type": "boden",
             "h": 0.14,
             "wc": 60,
@@ -3198,60 +3182,24 @@
             "minr": 0.06,
             "rows": [
               "ddddd",
-              "ggggg",
-              "CCCCC",
-              "DDDDD"
+              "gg.gg",
+              "CC.DD"
             ]
           },
           {
             "id": "II",
             "name": "枝豆 & 紫蘇",
-            "x": 2.45,
-            "z": -1.55,
+            "x": 2.75,
+            "z": -1.45,
             "type": "boden",
             "h": 0.12,
             "wc": 58,
             "n0": 8,
             "minr": 0.06,
             "rows": [
-              "yyyyy",
-              "iiiii",
-              "TTTTT",
-              "bbibb"
-            ]
-          },
-          {
-            "id": "III",
-            "name": "長ねぎ & きゅうり",
-            "x": -1.45,
-            "z": 1.55,
-            "type": "boden",
-            "h": 0.14,
-            "wc": 60,
-            "n0": 8,
-            "minr": 0.06,
-            "rows": [
-              "nnnnn",
-              "UUUUU",
-              "YYYYY",
-              "nUnUn"
-            ]
-          },
-          {
-            "id": "IV",
-            "name": "かぼちゃ & いちご",
-            "x": 0.55,
-            "z": 1.55,
-            "type": "boden",
-            "h": 0.12,
-            "wc": 56,
-            "n0": 7,
-            "minr": 0.065,
-            "rows": [
-              "Q.Q.Q",
-              "RRRRR",
-              "HHHHH",
-              "MMMMM"
+              "yy.yy",
+              "ii.TT",
+              "bb.nn"
             ]
           }
         ],
@@ -3271,14 +3219,6 @@
             "z": -3.05,
             "y": 0.24,
             "r": 0
-          },
-          {
-            "id": "dk_jp3",
-            "k": "plastikstuhl",
-            "x": -1.1,
-            "z": -3.05,
-            "y": 0.24,
-            "r": 1
           }
         ]
       },
@@ -5234,18 +5174,6 @@
             },
             "x": 3.75,
             "z": -0.4
-          },
-          {
-            "id": "O3",
-            "art": "feige",
-            "v": "dottato",
-            "ul": "wurzel",
-            "s": {
-              "age": 10,
-              "G": []
-            },
-            "x": 3.6,
-            "z": 1.45
           }
         ],
         "shed": {
@@ -5297,14 +5225,14 @@
             "n0": 9,
             "minr": 0.06,
             "rows": [
-              "TTTTTT",
-              "bTbTbT",
-              "ebbbbe"
+              "TTT.TT",
+              "bTb.bT",
+              "eb..be"
             ]
           },
           {
             "id": "II",
-            "name": "Zucchini & Melanzane",
+            "name": "Carciofi, Zucchini & Erbe",
             "x": 1.55,
             "z": -0.45,
             "type": "boden",
@@ -5313,41 +5241,9 @@
             "n0": 8,
             "minr": 0.06,
             "rows": [
-              "Y.Y.YY",
-              "ZZZZZZ",
-              "e.e.eo"
-            ]
-          },
-          {
-            "id": "III",
-            "name": "Carciofi, Finocchi & Erbe",
-            "x": -1.85,
-            "z": 1.35,
-            "type": "boden",
-            "h": 0.16,
-            "wc": 54,
-            "n0": 7,
-            "minr": 0.07,
-            "rows": [
-              "a.a.a.",
-              "ffffff",
-              "rrssmm"
-            ]
-          },
-          {
-            "id": "IV",
-            "name": "Fave & Fragole",
-            "x": 1.55,
-            "z": 1.35,
-            "type": "boden",
-            "h": 0.12,
-            "wc": 56,
-            "n0": 7,
-            "minr": 0.065,
-            "rows": [
-              "HHHHHH",
-              "RRRRRR",
-              "RMRRMR"
+              "a.Y.YY",
+              "ZZ..rr",
+              "e.R.mm"
             ]
           }
         ],
@@ -5367,14 +5263,6 @@
             "z": -1.7,
             "y": 0.34,
             "r": 0
-          },
-          {
-            "id": "dk_lig3",
-            "k": "plastikstuhl",
-            "x": 3.35,
-            "z": -1.7,
-            "y": 0.34,
-            "r": 3
           }
         ]
       },
@@ -12388,7 +12276,7 @@
           "id": "g0",
           "label": "g0() Startgarten",
           "status": "ok",
-          "detail": "3 Bäume, 4 Beete, 3 Deko"
+          "detail": "2 Bäume, 2 Beete, 2 Deko"
         },
         {
           "id": "chrDef",
@@ -12510,7 +12398,7 @@
           "id": "g0",
           "label": "g0() Startgarten",
           "status": "ok",
-          "detail": "3 Bäume, 4 Beete, 3 Deko"
+          "detail": "2 Bäume, 2 Beete, 2 Deko"
         },
         {
           "id": "chrDef",

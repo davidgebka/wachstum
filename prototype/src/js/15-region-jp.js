@@ -23,8 +23,7 @@ REGDEF.jp = (S) => ({
     loc: 'morioka',
     trees: [
       kaki0(),
-      yuzu0(),
-      ume0()
+      yuzu0()
     ],
     shed: {
       x: -3.45, z: -0.15,
@@ -33,19 +32,15 @@ REGDEF.jp = (S) => ({
     heap: { x: -3.85, z: 2.0 },
     paths: [
       [0.0, -0.05, 7.6, 0.52],
-      [-0.55, -1.35, 0.62, 2.35],
-      [2.65, 1.8, 2.1, 1.6]
+      [-0.55, -1.35, 0.62, 2.35]
     ],
     beds: [
-      { id: 'I', name: '大根 & 小松菜', x: 0.75, z: -1.55, type: 'boden', h: 0.14, wc: 60, n0: 9, minr: 0.06, rows: ['ddddd', 'ggggg', 'CCCCC', 'DDDDD'] },
-      { id: 'II', name: '枝豆 & 紫蘇', x: 2.45, z: -1.55, type: 'boden', h: 0.12, wc: 58, n0: 8, minr: 0.06, rows: ['yyyyy', 'iiiii', 'TTTTT', 'bbibb'] },
-      { id: 'III', name: '長ねぎ & きゅうり', x: -1.45, z: 1.55, type: 'boden', h: 0.14, wc: 60, n0: 8, minr: 0.06, rows: ['nnnnn', 'UUUUU', 'YYYYY', 'nUnUn'] },
-      { id: 'IV', name: 'かぼちゃ & いちご', x: 0.55, z: 1.55, type: 'boden', h: 0.12, wc: 56, n0: 7, minr: 0.065, rows: ['Q.Q.Q', 'RRRRR', 'HHHHH', 'MMMMM'] }
+      { id: 'I', name: '大根 & 小松菜', x: 0.95, z: -1.45, type: 'boden', h: 0.14, wc: 60, n0: 9, minr: 0.06, rows: ['ddddd', 'gg.gg', 'CC.DD'] },
+      { id: 'II', name: '枝豆 & 紫蘇', x: 2.75, z: -1.45, type: 'boden', h: 0.12, wc: 58, n0: 8, minr: 0.06, rows: ['yy.yy', 'ii.TT', 'bb.nn'] }
     ],
     deko: [
       { id: 'dk_jp1', k: 'holzbank', x: 0.95, z: -3.05, y: 0.24, r: 0 },
-      { id: 'dk_jp2', k: 'metalltisch', x: -0.25, z: -3.05, y: 0.24, r: 0 },
-      { id: 'dk_jp3', k: 'plastikstuhl', x: -1.1, z: -3.05, y: 0.24, r: 1 }
+      { id: 'dk_jp2', k: 'metalltisch', x: -0.25, z: -3.05, y: 0.24, r: 0 }
     ]
   }),
   // Tōhoku-Saatfenster: späte Schneeschmelze im April, feuchter Juni (Tsuyu), Daikon/Negi für den Herbst/Winter

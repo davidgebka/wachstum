@@ -24,8 +24,8 @@ const TUT = [
   { k: 'rast', get t() { return (REG.pause && REG.pause.kopf) || 'Pause machen'; }, x: () => 'Tippe im Garten auf ' + chrNow().name + ' und dann auf „' + ((REG.pause && REG.pause.kopf) || 'Pause machen') + '“. Gärtnern darf gemütlich sein.', done: (b, n) => n.r },
   { k: 'ernten', t: 'Ernten', x: () => 'Reifes erntest du im Beet oder bei den Aufgaben. Noch nichts reif? „Vorspulen“ lässt die Zeit laufen.', done: (b, n) => n.h > b.h },
   { k: 'kompost', t: 'Kompost', x: () => 'Kompost macht den Boden satt. Tippe im Beet auf „Düngen“ oder setze den Haufen im Garten um. Ist der Haufen noch nicht reif, geht es mit „Weiter“.', done: (b, n) => n.c > b.c, alt: true },
-  { k: 'baeume', t: 'Bäume', x: () => 'Ein Obstbaum trägt jahrelang. Tippe auf „Obstbaum pflanzen“, such einen aus und wähle einen Platz.', done: (b, n) => n.t > b.t || n.t >= 6 },
-  { k: 'planen', t: 'Planen', x: () => 'Zum Schluss: Tippe oben auf „Planen“. Dort gibt es Beetplan, Prognose und alle Werkzeuge. Dann ist alles frei.' }
+  { k: 'baeume', t: 'Bäume', x: () => 'Ein Obstbaum trägt jahrelang. Such dir eine freie Ecke im Garten, tippe auf „Obstbaum pflanzen“ und gestalte deinen eigenen Platz.', done: (b, n) => n.t > b.t || n.t >= 6 },
+  { k: 'planen', t: 'Planen & Erweitern', x: () => 'Dein Garten lässt bewusst Platz frei. Tippe oben auf „Planen“, um eigene Beete, Wege oder Deko anzulegen — dann ist alles frei.' }
 ];
 // Stand bei Schritt i: alle Kennungen bis dahin sind frei
 const tutAt = (i, v) => (v === 'fresh' ? { i, fr: TUT.slice(0, i + 1).map((s) => s.k), v } : { i, fr: TUT.slice(0, i + 1).map((s) => s.k) });
