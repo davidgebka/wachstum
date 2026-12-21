@@ -28,7 +28,7 @@ REGDEF.jp = (S) => ({
     ],
     shed: {
       x: -3.45, z: -0.15,
-      kit: { size: 'mittel', wall: 'holz', roof: 'sattel', cover: 'kawara', door: 'einfach', win: 'klein', col: { wall: '#4a3a2e', roof: '#3d3f42', door: '#3b2f27', frame: '#e9e1cf' }, solar: 0 }
+      kit: { size: 'mittel', wall: 'holz', roof: 'sattel', cover: 'kawara', door: 'einfach', win: 'klein', col: { wall: '#b58250', roof: '#5a6369', door: '#9c6d42', frame: '#ece7dc' }, solar: 0 }
     },
     heap: { x: -3.85, z: 2.0 },
     paths: [
@@ -102,16 +102,17 @@ REGDEF.jp = (S) => ({
     { k: 'rauchschw', n: 'Rauchschwalbe (ツバメ)', p: regMon([4, 5, 6, 7, 8, 9], 0.55, 0), wo: 'luft', pt: 1, t: 'Nistet unter der Dachtraufe und bringt Glück ins Bauernhaus.' },
     { k: 'segler', n: 'Mauersegler (アマツバメ)', p: regMon([5, 6, 7, 8], 0.35, 0), wo: 'luft', pt: 2, t: 'Kreist im Hochsommer hoch über den Reisfeldern.' }
   ],
-  // Hütte: dunkles Holz, Ziegel mit glatten Kanten (Kawara)
+  // Hütte: warmes Zedernholz, weißer Shikkui-Putz & schiefergraue Kawara-Ziegel
+  shedStyle: 'jp',
   shed: {
     wall: ['holz', 'blech'], roof: ['sattel', 'pult'], cover: ['kawara', 'holz', 'well', 'trapez'], door: ['einfach'], win: ['kein', 'klein'],
     col: {
-      wall: ['#4a3a2e', '#5a4636', '#3b2f27', null],
-      roof: [null, '#3d3f42', '#5a5f66'],
-      door: ['#3b2f27', '#5a4636', '#e9e1cf'],
-      frame: ['#e9e1cf', '#3b2f27']
+      wall: ['#b58250', '#9c6d42', '#4a3a2e', null],
+      roof: ['#5a6369', '#3d3f42', null],
+      door: ['#9c6d42', '#b58250', '#3b2f27'],
+      frame: ['#ece7dc', '#9c6d42']
     },
-    kit: { wall: 'holz', roof: 'sattel', cover: 'kawara', door: 'einfach', win: 'klein', col: { wall: '#4a3a2e', roof: null, door: '#3b2f27', frame: '#e9e1cf' } }
+    kit: { wall: 'holz', roof: 'sattel', cover: 'kawara', door: 'einfach', win: 'klein', col: { wall: '#b58250', roof: '#5a6369', door: '#9c6d42', frame: '#ece7dc' } }
   },
   edge: 'keine',
   house: {

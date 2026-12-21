@@ -29,6 +29,91 @@ const shedBuild = (G, kit) => {
   const S = shedDim(kit), W = S.w, D = S.d, H = S.h, C = SHEDCOVER[kit.cover];
   const add = (geo, m, x, y, z) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.userData.own = 1; G.add(o); return o; };
   const box = (w, h, d, m, x, y, z) => add(new THREE.BoxGeometry(w, h, d), m, x, y, z);
+  if (typeof REG !== 'undefined' && REG && REG.shedStyle === 'jp' && kit.wall === 'holz' && kit.cover === 'kawara') {
+    const cedarM = lam(kit.col.wall || '#b58250'), cedarDarkM = lam('#8e6036'), plasterM = lam('#ece7dc');
+    const kawaraM = lam(kit.col.roof || '#5a6369'), kawaraDarkM = lam('#41484e'), ridgeM = lam('#6e767c');
+    const glassM = lam('#d6dfd9'), copperM = lam('#8f5f42'), pebbleM = lam('#3d4042'), stoneM = lam('#8e897f');
+    const deckH = 0.08, deckPad = 0.24, y0 = deckH;
+    // Schwebendes Zedern-Podest (Mini-Engawa) mit Punktfundamenten
+    box(W + deckPad * 2, 0.045, D + deckPad * 2, cedarDarkM, 0, deckH - 0.022, 0);
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
+      box(0.08, 0.045, 0.08, stoneM, sx * (W / 2 + deckPad - 0.08), 0.022, sz * (D / 2 + deckPad - 0.08));
+    });
+    // Unterer Sockel: vertikale Zedern-Schalung (52 % der Wandhöhe), oben: weißer Shikkui-Putz
+    const hLow = H * 0.46, hUp = H - hLow;
+    box(W, hLow, D, cedarM, 0, y0 + hLow / 2, 0);
+    box(W - 0.015, hUp, D - 0.015, plasterM, 0, y0 + hLow + hUp / 2, 0);
+    // Feine senkrechte Lattenfugen an der Zedern-Schalung (vorne/hinten & Seiten)
+    for (let i = -3; i <= 3; i++) {
+      const fx = i * (W / 7);
+      box(0.012, hLow - 0.04, 0.012, cedarDarkM, fx, y0 + hLow / 2, D / 2 + 0.004);
+      box(0.012, hLow - 0.04, 0.012, cedarDarkM, fx, y0 + hLow / 2, -D / 2 - 0.004);
+    }
+    // Sichtbares Fachwerk: Eckpfosten, Mittelpfosten & Riegel in warmem Zedernholz
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
+      box(0.068, H + 0.02, 0.068, cedarM, sx * (W / 2), y0 + H / 2, sz * (D / 2));
+    });
+    [0, hLow, hLow + hUp * 0.56, H].forEach((yy) => {
+      box(W + 0.04, 0.045, D + 0.04, cedarM, 0, y0 + yy, 0);
+    });
+    // Schiebetüren (Shoji-/Sprossenglastüren) an der Vorderseite (+z)
+    const dw = Math.min(0.68, W * 0.64), dh = Math.min(0.92, H - 0.14), fz = D / 2 + 0.016, dy = y0 + dh / 2;
+    box(dw + 0.05, dh + 0.04, 0.03, cedarDarkM, 0, dy, fz - 0.008);
+    [-1, 1].forEach((sx) => {
+      const px = sx * (dw / 4);
+      box(dw / 2 - 0.015, dh * 0.36, 0.024, cedarM, px, y0 + dh * 0.18, fz + 0.006);
+      const gl = box(dw / 2 - 0.04, dh * 0.58, 0.018, glassM, px, y0 + dh * 0.67, fz + 0.004);
+      gl.userData.winGlow = 1;
+      // Sprossen (Kumiko-Gitter)
+      box(0.016, dh * 0.58, 0.022, cedarM, px, y0 + dh * 0.67, fz + 0.012);
+      [0.52, 0.67, 0.82].forEach((f) => box(dw / 2 - 0.03, 0.016, 0.022, cedarM, px, y0 + dh * f, fz + 0.012));
+    });
+    // Seitliches Kōshi-Gitterfenster mit kleinem Mini-Vordach (Ostseite +x)
+    const wx = W / 2 + 0.015, wy = y0 + hLow + hUp * 0.32, wfW = Math.min(0.32, D * 0.42), wfH = 0.34;
+    if (kit.win !== 'kein') {
+      box(0.03, wfH, wfW, cedarDarkM, wx, wy, -D * 0.08);
+      for (let i = -2; i <= 2; i++) box(0.025, wfH - 0.03, 0.014, cedarM, wx + 0.012, wy, -D * 0.08 + i * (wfW / 6));
+      const hood = box(0.14, 0.026, wfW + 0.1, kawaraM, wx + 0.055, wy + wfH / 2 + 0.035, -D * 0.08);
+      hood.rotation.z = -0.34;
+    }
+    // Zweistufiges Kawara-Ziegeldach mit tiefem Überstand (wie auf dem zweiten Vorbildfoto)
+    const a = W / 2 + 0.24, r = 0.36 * W, sl = Math.hypot(a, r), ang = Math.atan2(r, a), ry = y0 + H;
+    const gs = new THREE.Shape([new THREE.Vector2(-a + 0.12, 0), new THREE.Vector2(a - 0.12, 0), new THREE.Vector2(0, r - 0.02)]);
+    const gg = new THREE.ExtrudeGeometry(gs, { depth: D, bevelEnabled: false }); gg.translate(0, ry, -D / 2); add(gg, plasterM, 0, 0, 0);
+    // Haupt-Satteldach in schiefergrauen Kawara-Ziegeln
+    [-1, 1].forEach((sx) => {
+      const p = box(sl + 0.08, 0.048, D + 0.34, kawaraM, sx * a / 2, ry + r / 2 + 0.02, 0);
+      p.rotation.z = -sx * ang;
+      // Sichtbare Ziegelrippen quer
+      for (let k = -2; k <= 2; k++) {
+        const rib = box(sl + 0.06, 0.022, 0.03, kawaraDarkM, sx * a / 2, ry + r / 2 + 0.045, k * (D / 5.2));
+        rib.rotation.z = -sx * ang;
+      }
+      // Traufbrett aus dunklem Zedernholz
+      box(0.05, 0.06, D + 0.36, cedarDarkM, sx * (a + 0.02), ry - 0.01, 0);
+    });
+    // Abgerundeter Firstbalken (Onigawara-Anmutung)
+    const ridge = add(new THREE.CylinderGeometry(0.045, 0.045, D + 0.4, 8), ridgeM, 0, ry + r + 0.04, 0);
+    ridge.rotation.x = Math.PI / 2;
+    // Unteres kleines Eingangs-Vordach (Hisashi) vorn über den Shoji-Schiebetüren
+    const hRoof = box(W + 0.32, 0.042, 0.46, kawaraM, 0, y0 + H - 0.05, D / 2 + 0.22);
+    hRoof.rotation.x = 0.28;
+    for (let k = -3; k <= 3; k++) {
+      const tile = box(0.032, 0.026, 0.44, kawaraDarkM, k * (W / 6.5), y0 + H - 0.028, D / 2 + 0.22);
+      tile.rotation.x = 0.28;
+    }
+    // Kupfer-Regenkette (Kusari-doi) vorn rechts am Vordach + kleiner Kiesfang
+    const cx = W / 2 + 0.08, cz = D / 2 + 0.38;
+    for (let i = 0; i < 9; i++) {
+      const cup = add(new THREE.CylinderGeometry(0.024, 0.01, 0.045, 7), copperM, cx, y0 + H - 0.14 - i * 0.105, cz);
+      cup.userData.own = 1;
+    }
+    const basin = add(new THREE.CylinderGeometry(0.09, 0.08, 0.04, 8), pebbleM, cx, 0.02, cz);
+    basin.userData.own = 1;
+    const top = ry + r + 0.08;
+    G.userData.top = top; G.userData.solar = [];
+    return { W, D, H: y0 + H, top };
+  }
   const trimM = lam(kit.wall === 'blech' ? SHBC.leisteBlech : SHBC.leisteSonst), darkM = lam(SHBC.holzDunkel), stoneM = lam(SHBC.stein), zincM = lam(SHBC.zink), glassM = lam(SHBC.glas), frameM = lam(kit.col.frame), doorM = lam(kit.col.door);
   // Wände (flach ohne verrauschte Texturen im Siebdruck-Stil)
   let wallM;

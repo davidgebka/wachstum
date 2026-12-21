@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "0.28",
-    "generatedAt": "2026-12-21T17:45:06.469Z",
+    "generatedAt": "2026-12-21T17:46:23.766Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -1499,24 +1499,24 @@
         ],
         "col": {
           "wall": [
+            "#b58250",
+            "#9c6d42",
             "#4a3a2e",
-            "#5a4636",
-            "#3b2f27",
             null
           ],
           "roof": [
-            null,
+            "#5a6369",
             "#3d3f42",
-            "#5a5f66"
+            null
           ],
           "door": [
-            "#3b2f27",
-            "#5a4636",
-            "#e9e1cf"
+            "#9c6d42",
+            "#b58250",
+            "#3b2f27"
           ],
           "frame": [
-            "#e9e1cf",
-            "#3b2f27"
+            "#ece7dc",
+            "#9c6d42"
           ]
         },
         "kit": {
@@ -1526,10 +1526,10 @@
           "door": "einfach",
           "win": "klein",
           "col": {
-            "wall": "#4a3a2e",
-            "roof": null,
-            "door": "#3b2f27",
-            "frame": "#e9e1cf"
+            "wall": "#b58250",
+            "roof": "#5a6369",
+            "door": "#9c6d42",
+            "frame": "#ece7dc"
           }
         }
       },
@@ -2789,6 +2789,7 @@
       ],
       "wip": false,
       "ownLook": true,
+      "shedStyle": "jp",
       "house": {
         "x": 0,
         "w": 4.6,
@@ -3108,10 +3109,10 @@
             "door": "einfach",
             "win": "klein",
             "col": {
-              "wall": "#4a3a2e",
-              "roof": "#3d3f42",
-              "door": "#3b2f27",
-              "frame": "#e9e1cf"
+              "wall": "#b58250",
+              "roof": "#5a6369",
+              "door": "#9c6d42",
+              "frame": "#ece7dc"
             },
             "solar": 0
           }
