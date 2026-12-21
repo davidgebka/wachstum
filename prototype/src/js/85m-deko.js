@@ -55,6 +55,7 @@ const sanDeko = (arr) => {
     .slice(0, DEKO_MAX)
     .map((o, i) => ({ id: typeof o.id === 'string' && o.id ? o.id : 'dk' + (i + 1), k: o.k, x: Math.round(o.x * 20) / 20, z: Math.round(o.z * 20) / 20, r: Number.isFinite(o.r) ? ((Math.round(o.r) % 4) + 4) % 4 : 0 }));
 };
+if (typeof GARD !== 'undefined' && GARD.deko != null) { const dk = sanDeko(GARD.deko); if (dk.length) GARD.deko = dk; else delete GARD.deko; }
 
 // Low-Poly Siebdruck 3D-Bauformen (Figurmaßstab ~0,7 m Gärtnerin)
 const dekoG = new THREE.Group(); scene.add(dekoG);

@@ -492,7 +492,7 @@ body.cozy #brushBar{bottom:92px}
 @media (max-width:600px){body:not(.cozy) .chips{position:absolute;left:0;top:212px;width:calc(100vw - 32px);max-width:none;margin:0;padding-right:24px}body:not(.cozy) #cube{width:80px;height:80px}}
 @media (max-width:380px){body.cozy #pausePill{bottom:84px}body.cozy #czVogel{bottom:136px}body.cozy #czKorb{padding:0 12px 0 8px;font-size:14px}}
 /* Etappe 4: D3 Weltkarte, A3 Deko-Katalog, R8 Naturbuch */
-.wkMap{width:100%;height:auto;border:1.5px solid var(--frame);border-radius:12px;display:block;margin:8px 0 6px;box-shadow:2px 2px 0 var(--sh)}
+.wkMap{width:100%;height:auto;aspect-ratio:720/350;flex:none;border:1.5px solid var(--frame);border-radius:12px;display:block;margin:8px 0 6px;box-shadow:2px 2px 0 var(--sh)}
 .wkLeg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mute);margin:2px 2px 10px}
 .wkLeg span{display:inline-flex;align-items:center;gap:5px}
 .wkLeg i.d{width:9px;height:9px;border-radius:50%;display:inline-block;border:1.5px solid #fbf7ec;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
@@ -6057,7 +6057,6 @@ const sanData = () => {
   st.heap0 = Array.isArray(st.heap0) && st.heap0.length === 3 ? [Math.round(fin(st.heap0[0], 2000, 2200, Y0)), fin(st.heap0[1], 0, 5000, 160), fin(st.heap0[2], 0, 5000, 90)] : null;
   Object.keys(st.vpick).forEach((k) => { if (!varOf(k, st.vpick[k])) delete st.vpick[k]; });
   Object.keys(st.done).forEach((k) => { const v = st.done[k]; if (k.length > 160 || !Number.isFinite(+v) || +k.slice(0, 4) < st.year - 1) delete st.done[k]; else st.done[k] = Math.round(fin(v, 1, 366, 1)); });
-  if (typeof GARD !== 'undefined' && GARD.deko != null && typeof sanDeko === 'function') { const dk = sanDeko(GARD.deko); if (dk.length) GARD.deko = dk; else delete GARD.deko; }
 };
 // Profil über den Garten legen: Figur und Einstellungen gelten in jedem Garten (nicht beim Neuladen im Editor)
 const applyProfile = () => { if (!store || HOT.st || !PROFILE.st) return; PROF.forEach((k) => { if (k in PROFILE.st) st[k] = PROFILE.st[k]; }); };
@@ -13032,6 +13031,7 @@ const sanDeko = (arr) => {
     .slice(0, DEKO_MAX)
     .map((o, i) => ({ id: typeof o.id === 'string' && o.id ? o.id : 'dk' + (i + 1), k: o.k, x: Math.round(o.x * 20) / 20, z: Math.round(o.z * 20) / 20, r: Number.isFinite(o.r) ? ((Math.round(o.r) % 4) + 4) % 4 : 0 }));
 };
+if (typeof GARD !== 'undefined' && GARD.deko != null) { const dk = sanDeko(GARD.deko); if (dk.length) GARD.deko = dk; else delete GARD.deko; }
 
 // Low-Poly Siebdruck 3D-Bauformen (Figurmaßstab ~0,7 m Gärtnerin)
 const dekoG = new THREE.Group(); scene.add(dekoG);
