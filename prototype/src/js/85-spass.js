@@ -60,7 +60,7 @@ const czTreeLine = (t) => {
 // ---------- Gießen fragen, wenn es zum ersten Mal trocken ist ----------
 const czNewDay = (d) => { czMoments(d); czWishDay(d); czWaterNew(d); };
 // ---------- Schöne Momente: gute Nachrichten aus dem Modell; Vorspulen hält dafür nicht an, sondern erzählt sie danach ----------
-const MOMBLOOM = { T: 'Die Tomaten blühen.', R: 'Die Erdbeeren blühen.', Q: 'Der Kürbis blüht.', U: 'Die Gurken blühen.', Y: 'Die Zucchini blühen.', X: 'Der Dill blüht gelb.', P: 'Die Kartoffeln blühen.', c: 'Der Schnittlauch blüht lila, die Hummeln kommen.', t: 'Der Thymian blüht.', s: 'Der Salbei blüht blau.', m: 'Die Minze blüht.' };
+const MOMBLOOM = Object.assign({ T: 'Die Tomaten blühen.', R: 'Die Erdbeeren blühen.', Q: 'Der Kürbis blüht.', U: 'Die Gurken blühen.', Y: 'Die Zucchini blühen.', X: 'Der Dill blüht gelb.', P: 'Die Kartoffeln blühen.', c: 'Der Schnittlauch blüht lila, die Hummeln kommen.', t: 'Der Thymian blüht.', s: 'Der Salbei blüht blau.', m: 'Die Minze blüht.' }, (typeof REG !== 'undefined' && REG.bloomMsg) || {});
 let momD = -1;
 const momentsOf = (d) => {
   const out = [], seen = new Set();
@@ -178,8 +178,8 @@ const czFrame = () => {
 };
 
 // ---------- Rezepte: Geerntetes schaltet Rezeptkarten frei ----------
-// [id, Name, Zutaten {Kultur: kg selbst geerntet in diesem Jahr}]
-const RCP = [
+// [id, Name, Zutaten {Kultur: kg selbst geerntet in diesem Jahr}] (regional offen überschreibbar über REG.recipes, E18)
+const RCP = (typeof REG !== 'undefined' && Array.isArray(REG.recipes) && REG.recipes.length) ? REG.recipes : [
   ['erdbeer', 'Erdbeeren mit Sahne', { R: 0.3 }],
   ['salat', 'Grüner Salat mit Kräutern', { S: 0.3, b: 0.03 }],
   ['tomsal', 'Tomatensalat mit Basilikum', { T: 0.5, b: 0.05 }],

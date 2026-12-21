@@ -490,7 +490,7 @@ body.cozy #brushBar{bottom:92px}
  .cseg button{height:44px}.czWhy{width:44px;height:44px;border-radius:22px}.chrBtns .btn{height:44px}.chrRow input{height:44px}.omB{min-height:44px}.seg button{min-height:44px}.chipb{min-height:44px}.fld input,.fld select,.fld textarea,.bName{min-height:44px}.plan span button,.czPlan button{width:44px;height:44px}.omX{width:44px;height:44px}#dlg .in>*,#away .in>*{flex-shrink:0}
  .tick{width:44px;height:44px;margin:-11px;border:0;background:none!important}.tick::before{inset:11px;border:2px solid var(--line);border-radius:7px;background:var(--panel)}.tick[aria-pressed=true]::before{background:var(--ok);border-color:var(--ok)}.tick[aria-pressed=true]::after{left:19px;top:14px}
 }
-@media (max-width:600px){body:not(.cozy) .chips{width:calc(100vw - 32px);max-width:none;margin-top:18px;padding-right:24px}body:not(.cozy) #cube{width:80px;height:80px}}
+@media (max-width:600px){body:not(.cozy) .chips{position:absolute;left:0;top:212px;width:calc(100vw - 32px);max-width:none;margin:0;padding-right:24px}body:not(.cozy) #cube{width:80px;height:80px}}
 @media (max-width:380px){body.cozy #pausePill{bottom:84px}body.cozy #czVogel{bottom:136px}body.cozy #czKorb{padding:0 12px 0 8px;font-size:14px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -555,7 +555,7 @@ body.cozy #brushBar{bottom:92px}
 <button id="sheetTog" aria-expanded="true" aria-label="Leiste einklappen"><span class="grip" aria-hidden="true"></span><span class="sheetLbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>Leiste zeigen</span></button>
 <div class="asHead"><div id="modeSeg" class="modeSeg" role="group" aria-label="Stufe: wie viel willst du steuern?"><button data-m="watch" data-kenn="zuschauen" aria-pressed="false">Zuschauen</button><button data-m="cozy" aria-pressed="false">Gärtnern</button><button data-m="plan" data-kenn="planen" aria-pressed="true">Planen</button></div><button id="infoBtn" aria-label="Info: Version, Neuerungen und Pläne"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></button></div>
 <div class="tabs" role="tablist"><button role="tab" id="tPlant" aria-selected="true">Auswahl</button><button role="tab" id="tTime" aria-selected="false">Zeit</button></div>
-<section class="sec" id="secPlant" aria-live="polite"></section>
+<section class="sec" id="secPlant"></section>
 <section class="sec" id="secTime">
 <div id="czTime"></div>
 <button id="wheelTog" aria-expanded="true" aria-controls="wheel" aria-label="Jahresrad einklappen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>

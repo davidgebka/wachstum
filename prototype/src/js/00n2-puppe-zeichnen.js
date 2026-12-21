@@ -1,50 +1,6 @@
-// ---------- Offener Charakter-Katalog & Native 2D-Vektorfigur (Etappe 3b, P1, E18) ----------
-// Alle Kategorien (Frisuren, Bärte, Brillen, Hüte, Oberteile, Muster, Hosen, Schuhe, Extras) liegen als offenes,
-// datengetriebenes Register (`PUP_KAT`) vor – keinerlei fest codierte Arten oder Regionen im Renderer.
-// Regionen (REG.chr) oder spätere Erweiterungen hängen Stücke einfach über `PUP_KAT.<kategorie>.add(...)` an.
+// ---------- Native 2D-Vektorfigur: Renderer (Etappe 3b, P1, P3-5) ----------
+// Nutzt das offene Datenregister `PUP_KAT` aus 00n1-puppe-teile.js.
 // Gerendert wird dieselbe scharfe Bezier-Vektorfigur im 3D-Garten, im Charakter-Editor (`#chrPrev`) und in allen Vorschauen.
-const PUP_KAT = (() => {
-  const mk = (seed) => ({ items: Object.assign({}, seed), add(k, label, def) { this.items[k] = Object.assign({ n: label }, def || {}); return this; }, list() { return Object.keys(this.items); }, get(k) { return this.items[k]; } });
-  const labels = {
-    kurz: 'kurz', zopf: 'Zopf', locken: 'Locken', glatze: 'ohne', dutt: 'Dutt', bob: 'Bob', lang: 'lang',
-    keiner: 'keiner', stoppel: 'Stoppel', schnurrbart: 'Schnurrbart', spitzbart: 'Spitzbart', vollbart: 'Vollbart',
-    keine: 'keine', rund: 'rund', eckig: 'eckig',
-    stroh: 'Strohhut', muetze: 'Mütze', sonne: 'Sonnenhut', kranz: 'Kranz', kappe: 'Kappe', kapuze: 'Kapuze', sugegasa: 'Sugegasa',
-    tee: 'Shirt', hemd: 'Hemd', pulli: 'Pullover', regen: 'Regenjacke', winter: 'Wintermantel',
-    uni: 'uni', streifen: 'Streifen', karo: 'Karo',
-    hose: 'Hose', latz: 'Latzhose', shorts: 'Shorts', rock: 'Rock',
-    stiefel: 'Stiefel', sandale: 'Sandalen', gummi: 'Gummistiefel',
-    keins: 'keins', sommersprossen: 'Sprossen', brille: 'Brille', halstuch: 'Halstuch', guertel: 'Werkzeuggürtel',
-  };
-  return {
-    labels,
-    hair: mk({ dutt: { n: 'Dutt', bun: true }, kurz: { n: 'kurz' }, bob: { n: 'Bob' }, lang: { n: 'lang' }, zopf: { n: 'Zopf' }, locken: { n: 'Locken' }, glatze: { n: 'ohne' } }),
-    beard: mk({ keiner: { n: 'keiner' }, stoppel: { n: 'Stoppel' }, schnurrbart: { n: 'Schnurrbart' }, spitzbart: { n: 'Spitzbart' }, vollbart: { n: 'Vollbart' } }),
-    glasses: mk({ keine: { n: 'keine' }, rund: { n: 'rund' }, eckig: { n: 'eckig' } }),
-    hat: mk({
-      keiner: { n: 'keiner', full: false },
-      stroh: { n: 'Strohhut', full: true },
-      muetze: { n: 'Mütze', full: true },
-      sonne: { n: 'Sonnenhut', full: true },
-      kranz: { n: 'Kranz', full: false },
-      kappe: { n: 'Kappe', full: true },
-      kapuze: { n: 'Kapuze', full: true },
-      sugegasa: { n: 'Sugegasa', full: true, region: 'jp' },
-    }),
-    top: mk({ tee: { n: 'Shirt' }, hemd: { n: 'Hemd' }, pulli: { n: 'Pullover', long: true }, regen: { n: 'Regenjacke', long: true, coat: true }, winter: { n: 'Wintermantel', long: true, coat: true } }),
-    pattern: mk({ uni: { n: 'uni' }, streifen: { n: 'Streifen' }, karo: { n: 'Karo' } }),
-    bottom: mk({ hose: { n: 'Hose' }, latz: { n: 'Latzhose' }, shorts: { n: 'Shorts', bare: true }, rock: { n: 'Rock', bare: true } }),
-    boots: mk({ stiefel: { n: 'Stiefel' }, sandale: { n: 'Sandalen' }, gummi: { n: 'Gummistiefel' } }),
-    extra: mk({ keins: { n: 'keins' }, sommersprossen: { n: 'Sprossen' }, brille: { n: 'Brille' }, halstuch: { n: 'Halstuch' }, guertel: { n: 'Werkzeuggürtel' } }),
-    label: (k) => labels[k] || k,
-    // Aktive Optionen einer Kategorie für eine Region (offen erweiterbar über REG.chr[k])
-    forRegion(cat, reg) {
-      const regCfg = reg && reg.chr;
-      if (regCfg && Array.isArray(regCfg[cat])) return regCfg[cat];
-      return this[cat] ? this[cat].list() : [];
-    },
-  };
-})();
 
 const NATIV_PUP = (() => {
   const toRgb = (hex) => {

@@ -493,7 +493,7 @@ body.cozy #brushBar{bottom:92px}
  .cseg button{height:44px}.czWhy{width:44px;height:44px;border-radius:22px}.chrBtns .btn{height:44px}.chrRow input{height:44px}.omB{min-height:44px}.seg button{min-height:44px}.chipb{min-height:44px}.fld input,.fld select,.fld textarea,.bName{min-height:44px}.plan span button,.czPlan button{width:44px;height:44px}.omX{width:44px;height:44px}#dlg .in>*,#away .in>*{flex-shrink:0}
  .tick{width:44px;height:44px;margin:-11px;border:0;background:none!important}.tick::before{inset:11px;border:2px solid var(--line);border-radius:7px;background:var(--panel)}.tick[aria-pressed=true]::before{background:var(--ok);border-color:var(--ok)}.tick[aria-pressed=true]::after{left:19px;top:14px}
 }
-@media (max-width:600px){body:not(.cozy) .chips{width:calc(100vw - 32px);max-width:none;margin-top:18px;padding-right:24px}body:not(.cozy) #cube{width:80px;height:80px}}
+@media (max-width:600px){body:not(.cozy) .chips{position:absolute;left:0;top:212px;width:calc(100vw - 32px);max-width:none;margin:0;padding-right:24px}body:not(.cozy) #cube{width:80px;height:80px}}
 @media (max-width:380px){body.cozy #pausePill{bottom:84px}body.cozy #czVogel{bottom:136px}body.cozy #czKorb{padding:0 12px 0 8px;font-size:14px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -558,7 +558,7 @@ body.cozy #brushBar{bottom:92px}
 <button id="sheetTog" aria-expanded="true" aria-label="Leiste einklappen"><span class="grip" aria-hidden="true"></span><span class="sheetLbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>Leiste zeigen</span></button>
 <div class="asHead"><div id="modeSeg" class="modeSeg" role="group" aria-label="Stufe: wie viel willst du steuern?"><button data-m="watch" data-kenn="zuschauen" aria-pressed="false">Zuschauen</button><button data-m="cozy" aria-pressed="false">Gärtnern</button><button data-m="plan" data-kenn="planen" aria-pressed="true">Planen</button></div><button id="infoBtn" aria-label="Info: Version, Neuerungen und Pläne"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></button></div>
 <div class="tabs" role="tablist"><button role="tab" id="tPlant" aria-selected="true">Auswahl</button><button role="tab" id="tTime" aria-selected="false">Zeit</button></div>
-<section class="sec" id="secPlant" aria-live="polite"></section>
+<section class="sec" id="secPlant"></section>
 <section class="sec" id="secTime">
 <div id="czTime"></div>
 <button id="wheelTog" aria-expanded="true" aria-controls="wheel" aria-label="Jahresrad einklappen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -586,7 +586,7 @@ body.cozy #brushBar{bottom:92px}
 <script>
 (() => {
 const $ = (s) => document.querySelector(s);
-const INFO = {"version": "0.19.3", "datum": "2026-12-21", "neu": ["Abend- und Nachtlicht jetzt mit einem Tipp erreichbar: Mond-Knopf rechts oben neben „Folgen“ und „Klang“ (wechselt beim Planen automatisch zurück zum Tag).", "Bienen, Hummeln, Marienkäfer, Schnecken, Würmer und Falter sind im Beet-Zoom etwas größer und damit klarer im Detail zu erkennen."], "frueher": [{"version": "0.19.2", "datum": "2026-12-21", "neu": ["Menü „Darstellung“ aufgeräumt: übersichtliches Farbkarten-Raster mit Farbpunkten statt langer Knopfreihe.", "Beet-Beschriftungen weichen dem Kompasswürfel und den Knöpfen sauber aus (Desktop und Handy).", "Kleineres und schnelleres Spiel (rund 390 KB Altcode der früheren Puppe entfernt) sowie bessere Lesbarkeit auf schmalen Handys."]}, {"version": "0.19.1", "datum": "2026-12-21", "neu": ["Aufgabenkarten in „Gärtnern“ sind jetzt zweizeilig und deutlich besser lesbar – auch bei langen Baumpflege-Texten.", "Wetterangaben zeigen bei Frost/Schneewetter „Schnee“ statt „Regen“ und nutzen echte Minuszeichen (−).", "Rückblick-Dialog, Sprechblasen, Tier-Tipps, Samentüten und Auswahlleisten sprechen jetzt dieselbe klare Papier-Optik.", "Auf dem Handy sind alle sichtbaren Knöpfe mindestens 44 × 44 px groß (inkl. „?“-Hilfeknopf an den Aufgabenkarten)."]}, {"version": "0.19", "datum": "2026-12-20", "neu": ["Hybrid-Welt im Siebdruck-Stil: matte 3D-Bäume und -Hecken, tiefdunkle Kohlebeete, eine kühle Überdruck-Schattenfarbe und eine geschichtete Diorama-Platte ohne weiße Schnittkanten.", "Neue native 2D-Gärtnerin mit echtem Seitenprofil, Frisuren, Bärten, Brillen, Hüten (auch regional), Kleidung, Mustern, Schuhen und Werkzeuggürtel – sofort sichtbar in Vorschau und Spiel.", "Kräftige Pflanzen nach biologischer Logik (Keimblätter, Monokot-Speere, Knollen-Austrieb, Jungpflanzen, Stauden), flache 2D-Vogelscheuche (0,9 m), scharfe Tiere und Randbüschel entlang Beeten und Wegen als Mähsignal.", "Abend- und Nachtlicht mit Mond, Sternen, Glühwürmchen, leuchtendem Schuppenfenster und regionalen Hügelsilhouetten sowie ruhiger Papier-Oberfläche und Stempel-Kompasswürfel.", "Aufgeräumte Bedienung: Der Folgen-Knopf steuert nur noch die Kamera, das doppelte „Zuschauen“ ist weg (jetzt nur noch oben rechts in der Stufenwahl)."]}, {"version": "0.18", "datum": "2026-12-20", "neu": ["Ein neuer Look: Der ganze Garten sieht jetzt aus wie aus Papier geschnitten, mit flachen Farben und weichem Licht.", "Die Gärtnerin ist eine Papierpuppe mit neuen Bewegungen: Sie geht, kniet, gräbt, gießt und macht Pause.", "Katzen, Hund und Vögel sind neu gezeichnet, ebenso Gemüse, Blumen, Bäume, Hecken und die Wiese.", "Auf dem Handy läuft der Garten flüssiger.", "Neu unter „Mehr“: „Darstellung“ mit Stil (Papier oder die alte Zeichnung), Farbpaletten und der Stärke des Papierschnitts. Das Aussehen der Figur änderst du jetzt auch, indem du sie antippst."]}, {"version": "0.17", "datum": "2026-12-19", "neu": ["Drei Stufen zum Spielen: Zuschauen, Gärtnern und Planen. Ein neues Tutorial führt Schritt für Schritt durch den Garten und schaltet jeden Handgriff erst frei, wenn er dran ist.", "Wasserhahn am Schuppen und Sprenkler, dazu eine Pause (Vesper) für die Figur mit Sitzplatz, Spuren und Tieren.", "Lichterkette und Leiter sitzen richtig, der Schuppen lässt sich drehen. Im Süden leben jetzt Wolle, Willy, Bo, Nala und Luna.", "Regionen mit eigener Pflanzenwahl, Klima, Tieren und Haustieren: Süddeutschland, Ligurien und Japan.", "Aufgeräumte Bedienung: ein Weg zum Schließen und Öffnen, eine Zeitleiste, einheitliche Wörter und größere Tippflächen auf dem Handy."]}, {"version": "0.16", "datum": "2026-12-14", "neu": ["Neue Kulturen: Mangold, Erbse, Rote Bete, Paprika und Kräuter. Die Minze wuchert, die Erbse bringt Stickstoff in den Boden.", "Blattläuse am Obstbaum, von Ameisen gehütet. Ein Leimring am Stamm hält die Ameisen unten, dann räumen Meisen und Marienkäfer auf.", "Der Hund markiert Pflanzen am Beetrand. Ohne Regen oder Abspülen bekommen sie braune Spitzen. Seine Schwanzform ist wählbar.", "Hecke und Schuppen werfen Schatten, in der Sonnenansicht als Fläche auf dem Rasen. Der Schuppen lässt sich umsetzen.", "An der Werkbank entstehen Vogelscheuche und Nistkasten. Die Pumpe mit Schlauch ist ein eigener Ausbau, die Figur gießt dann mit dem Schlauch.", "Licht am Abend lockt Nachtfalter an, die dann beim Bestäuben fehlen. Warmweiß mit Zeitschaltuhr schont sie.", "Der Igel überwintert auch unter einer gewachsenen Wildhecke.", "Strom vom Schuppendach rechnet jetzt für jeden Standort mit den PVGIS-Werten, so geneigt wie das Pultdach.", "Der Knopf „Zuschauen“ ist auch während der ersten Schritte da. Wer ihn antippt, beendet die Anleitung und schaut zu."]}, {"version": "0.15", "datum": "2026-12-14", "neu": ["Dieser Info-Knopf: Version, Neuerungen und was als Nächstes kommt.", "Auf dem Handy lässt sich die untere Leiste wegklappen. Dann sieht man nur den Garten und kann zuschauen.", "Strom vom Schuppendach rechnet mit den Werten des EU-Rechners PVGIS für Ulm: im Sommer etwas weniger, im Winter etwas mehr.", "Elstern, Grünfinken, Blaumeisen und Buntspechte kommen öfter in den Garten, Spatzen und Schwalben etwas seltener, so wie bei der Stunde der Gartenvögel.", "Der Kürbis braucht weniger Stickstoff, passend zur Düngeverordnung."]}, {"version": "0.14", "datum": "2026-12-14", "neu": ["Gartenteich als Natur- oder Fischteich, mit Fröschen, Molchen und Libellen.", "Hecke und Wasserschale für die Vögel.", "Den Schuppen selbst gestalten und mit Zeit und Wetter bauen, dazu Werkbank, Werkzeugwand und große Regentonne.", "Strom vom Schuppendach mit Akku, Tropfschlauch, Springbrunnen, Lichterkette und einem Abend im Garten."]}, {"version": "0.13", "datum": "2026-12-14", "neu": ["Die Figur arbeitet sichtbar mit Spaten, Rechen, Gießkanne und Leiter.", "Neue Baumkronen, im Frühling mit Blüten."]}, {"version": "0.12", "datum": "2026-12-13", "neu": ["Ganze Reihe säen, Samentüten unten im Bild, Bäume mit Platzwahl pflanzen.", "Kompost, Regentonne und Schuppen lassen sich antippen.", "Gurke, Zucchini, Radieschen, Spinat, Petersilie und Dill.", "Vier Nachbarskatzen mit Charakter, Hund Fiete, Vogelscheuche und Netze gegen Amseln und Stare."]}], "geplant": ["Aufräumen nach dem neuen Look: Figur-Editor, Folgen-Knopf, Hecken, Schatten und eine einheitliche Bedienung.", "Eine Weltkarte mit allen Gärten, Kleidung, Zielen und einem Naturbuch.", "Neue Regionen, eine nach der anderen: Ligurien, Japan (Tōhoku) und Island mit einem Gewächshaus.", "Später: Hühner, Laufenten und vielleicht Ziege oder Schaf; Frühbeet und Gewächshaus; Samen, Jungpflanzen oder veredelte Pflanzen kaufen."]};
+const INFO = {"version": "0.19.4", "datum": "2026-12-21", "neu": ["Reifer Salat und Radieschen zeigen jetzt spätes Schossen und Samenstände, späte Buschbohnen herbstliches Vergilben.", "Ziele, Rezepte, Blütenmeldungen und Pflanzen-Metadaten sind jetzt offen pro Region erweiterbar – bereit für Weltkarte, Ligurien und Japan.", "Bessere Bedienbarkeit: ruhigere Screenreader-Ausgabe, „Esc“ schließt das Klangmenü mit Fokus-Rückkehr und ein Hinweis erscheint, falls der Browserspeicher voll ist."], "frueher": [{"version": "0.19.3", "datum": "2026-12-21", "neu": ["Abend- und Nachtlicht jetzt mit einem Tipp erreichbar: Mond-Knopf rechts oben neben „Folgen“ und „Klang“ (wechselt beim Planen automatisch zurück zum Tag).", "Bienen, Hummeln, Marienkäfer, Schnecken, Würmer und Falter sind im Beet-Zoom etwas größer und damit klarer im Detail zu erkennen."]}, {"version": "0.19.2", "datum": "2026-12-21", "neu": ["Menü „Darstellung“ aufgeräumt: übersichtliches Farbkarten-Raster mit Farbpunkten statt langer Knopfreihe.", "Beet-Beschriftungen weichen dem Kompasswürfel und den Knöpfen sauber aus (Desktop und Handy).", "Kleineres und schnelleres Spiel (rund 390 KB Altcode der früheren Puppe entfernt) sowie bessere Lesbarkeit auf schmalen Handys."]}, {"version": "0.19.1", "datum": "2026-12-21", "neu": ["Aufgabenkarten in „Gärtnern“ sind jetzt zweizeilig und deutlich besser lesbar – auch bei langen Baumpflege-Texten.", "Wetterangaben zeigen bei Frost/Schneewetter „Schnee“ statt „Regen“ und nutzen echte Minuszeichen (−).", "Rückblick-Dialog, Sprechblasen, Tier-Tipps, Samentüten und Auswahlleisten sprechen jetzt dieselbe klare Papier-Optik.", "Auf dem Handy sind alle sichtbaren Knöpfe mindestens 44 × 44 px groß (inkl. „?“-Hilfeknopf an den Aufgabenkarten)."]}, {"version": "0.19", "datum": "2026-12-20", "neu": ["Hybrid-Welt im Siebdruck-Stil: matte 3D-Bäume und -Hecken, tiefdunkle Kohlebeete, eine kühle Überdruck-Schattenfarbe und eine geschichtete Diorama-Platte ohne weiße Schnittkanten.", "Neue native 2D-Gärtnerin mit echtem Seitenprofil, Frisuren, Bärten, Brillen, Hüten (auch regional), Kleidung, Mustern, Schuhen und Werkzeuggürtel – sofort sichtbar in Vorschau und Spiel.", "Kräftige Pflanzen nach biologischer Logik (Keimblätter, Monokot-Speere, Knollen-Austrieb, Jungpflanzen, Stauden), flache 2D-Vogelscheuche (0,9 m), scharfe Tiere und Randbüschel entlang Beeten und Wegen als Mähsignal.", "Abend- und Nachtlicht mit Mond, Sternen, Glühwürmchen, leuchtendem Schuppenfenster und regionalen Hügelsilhouetten sowie ruhiger Papier-Oberfläche und Stempel-Kompasswürfel.", "Aufgeräumte Bedienung: Der Folgen-Knopf steuert nur noch die Kamera, das doppelte „Zuschauen“ ist weg (jetzt nur noch oben rechts in der Stufenwahl)."]}, {"version": "0.18", "datum": "2026-12-20", "neu": ["Ein neuer Look: Der ganze Garten sieht jetzt aus wie aus Papier geschnitten, mit flachen Farben und weichem Licht.", "Die Gärtnerin ist eine Papierpuppe mit neuen Bewegungen: Sie geht, kniet, gräbt, gießt und macht Pause.", "Katzen, Hund und Vögel sind neu gezeichnet, ebenso Gemüse, Blumen, Bäume, Hecken und die Wiese.", "Auf dem Handy läuft der Garten flüssiger.", "Neu unter „Mehr“: „Darstellung“ mit Stil (Papier oder die alte Zeichnung), Farbpaletten und der Stärke des Papierschnitts. Das Aussehen der Figur änderst du jetzt auch, indem du sie antippst."]}, {"version": "0.17", "datum": "2026-12-19", "neu": ["Drei Stufen zum Spielen: Zuschauen, Gärtnern und Planen. Ein neues Tutorial führt Schritt für Schritt durch den Garten und schaltet jeden Handgriff erst frei, wenn er dran ist.", "Wasserhahn am Schuppen und Sprenkler, dazu eine Pause (Vesper) für die Figur mit Sitzplatz, Spuren und Tieren.", "Lichterkette und Leiter sitzen richtig, der Schuppen lässt sich drehen. Im Süden leben jetzt Wolle, Willy, Bo, Nala und Luna.", "Regionen mit eigener Pflanzenwahl, Klima, Tieren und Haustieren: Süddeutschland, Ligurien und Japan.", "Aufgeräumte Bedienung: ein Weg zum Schließen und Öffnen, eine Zeitleiste, einheitliche Wörter und größere Tippflächen auf dem Handy."]}, {"version": "0.16", "datum": "2026-12-14", "neu": ["Neue Kulturen: Mangold, Erbse, Rote Bete, Paprika und Kräuter. Die Minze wuchert, die Erbse bringt Stickstoff in den Boden.", "Blattläuse am Obstbaum, von Ameisen gehütet. Ein Leimring am Stamm hält die Ameisen unten, dann räumen Meisen und Marienkäfer auf.", "Der Hund markiert Pflanzen am Beetrand. Ohne Regen oder Abspülen bekommen sie braune Spitzen. Seine Schwanzform ist wählbar.", "Hecke und Schuppen werfen Schatten, in der Sonnenansicht als Fläche auf dem Rasen. Der Schuppen lässt sich umsetzen.", "An der Werkbank entstehen Vogelscheuche und Nistkasten. Die Pumpe mit Schlauch ist ein eigener Ausbau, die Figur gießt dann mit dem Schlauch.", "Licht am Abend lockt Nachtfalter an, die dann beim Bestäuben fehlen. Warmweiß mit Zeitschaltuhr schont sie.", "Der Igel überwintert auch unter einer gewachsenen Wildhecke.", "Strom vom Schuppendach rechnet jetzt für jeden Standort mit den PVGIS-Werten, so geneigt wie das Pultdach.", "Der Knopf „Zuschauen“ ist auch während der ersten Schritte da. Wer ihn antippt, beendet die Anleitung und schaut zu."]}, {"version": "0.15", "datum": "2026-12-14", "neu": ["Dieser Info-Knopf: Version, Neuerungen und was als Nächstes kommt.", "Auf dem Handy lässt sich die untere Leiste wegklappen. Dann sieht man nur den Garten und kann zuschauen.", "Strom vom Schuppendach rechnet mit den Werten des EU-Rechners PVGIS für Ulm: im Sommer etwas weniger, im Winter etwas mehr.", "Elstern, Grünfinken, Blaumeisen und Buntspechte kommen öfter in den Garten, Spatzen und Schwalben etwas seltener, so wie bei der Stunde der Gartenvögel.", "Der Kürbis braucht weniger Stickstoff, passend zur Düngeverordnung."]}, {"version": "0.14", "datum": "2026-12-14", "neu": ["Gartenteich als Natur- oder Fischteich, mit Fröschen, Molchen und Libellen.", "Hecke und Wasserschale für die Vögel.", "Den Schuppen selbst gestalten und mit Zeit und Wetter bauen, dazu Werkbank, Werkzeugwand und große Regentonne.", "Strom vom Schuppendach mit Akku, Tropfschlauch, Springbrunnen, Lichterkette und einem Abend im Garten."]}, {"version": "0.13", "datum": "2026-12-14", "neu": ["Die Figur arbeitet sichtbar mit Spaten, Rechen, Gießkanne und Leiter.", "Neue Baumkronen, im Frühling mit Blüten."]}, {"version": "0.12", "datum": "2026-12-13", "neu": ["Ganze Reihe säen, Samentüten unten im Bild, Bäume mit Platzwahl pflanzen.", "Kompost, Regentonne und Schuppen lassen sich antippen.", "Gurke, Zucchini, Radieschen, Spinat, Petersilie und Dill.", "Vier Nachbarskatzen mit Charakter, Hund Fiete, Vogelscheuche und Netze gegen Amseln und Stare."]}], "geplant": ["Aufräumen nach dem neuen Look: Figur-Editor, Folgen-Knopf, Hecken, Schatten und eine einheitliche Bedienung.", "Eine Weltkarte mit allen Gärten, Kleidung, Zielen und einem Naturbuch.", "Neue Regionen, eine nach der anderen: Ligurien, Japan (Tōhoku) und Island mit einem Gewächshaus.", "Später: Hühner, Laufenten und vielleicht Ziege oder Schaf; Frühbeet und Gewächshaus; Samen, Jungpflanzen oder veredelte Pflanzen kaufen."]};
 // ---------- Stil-Schicht (C2b): benannte Farben, Zahlen und Materialien je Stil ----------
 // Der heutige Look ist der Stil „klassisch“. Die Regionspakete tragen weiter ihre eigenen Boden- und Szenenfarben
 // (sie gewinnen); der Stil liefert die Rückfallwerte und alles, was fest im Code stand. Umschalten nur intern (REG.style).
@@ -2021,6 +2021,9 @@ const PUP_KAT = (() => {
     },
   };
 })();
+// ---------- Native 2D-Vektorfigur: Renderer (Etappe 3b, P1, P3-5) ----------
+// Nutzt das offene Datenregister `PUP_KAT` aus 00n1-puppe-teile.js.
+// Gerendert wird dieselbe scharfe Bezier-Vektorfigur im 3D-Garten, im Charakter-Editor (`#chrPrev`) und in allen Vorschauen.
 
 const NATIV_PUP = (() => {
   const toRgb = (hex) => {
@@ -3172,36 +3175,36 @@ const sanPetsGard = (g) => {
 // ---------- Anbauplan ----------
 // a: Pflanzung/Aussaat, m: erntereif, e: Ende, hw: Erntefenster (sonst m..e), root: Wurzeltiefe cm [jung, ausgewachsen]
 const PLAN = {
-  T: [{ n: 'Tomate ‚Ochsenherz‘', a: 135, m: 215, e: 282, hw: [200, 282], s0: 1.0, s1: 2.2, root: [35, 90] }],
-  b: [{ n: 'Basilikum', a: 140, m: 195, e: 272, s0: 0.6, s1: 1.3, root: [12, 30] }],
-  M: [{ n: 'Ringelblume', a: 112, m: 165, e: 290, s0: 0.35, s1: 1.25, root: [10, 40] }],
-  B: [{ n: 'Buschbohne', a: 136, m: 185, e: 226, s0: 0.8, s1: 1.3, root: [12, 60] }, { n: 'Phacelia', k: 'G', a: 232, m: 270, e: 310, s0: 0.4, s1: 1.4, root: [8, 70] }],
-  K: [{ n: 'Kohlrabi', a: 100, m: 150, e: 172, s0: 0.45, s1: 1.15, root: [8, 45] }, { n: 'Endivie', k: 'E', a: 182, m: 245, e: 290, s0: 0.4, s1: 1.2, root: [8, 40] }],
-  C: [{ n: 'Möhre', a: 110, m: 200, e: 286, s0: 0.3, s1: 1.45, root: [4, 60] }],
-  Z: [{ n: 'Zwiebel', a: 84, m: 195, e: 214, s0: 0.45, s1: 1.3, root: [6, 25] }],
-  S: [{ n: 'Salat', a: 105, m: 140, e: 162, s0: 0.4, s1: 1.25, root: [6, 30] }, { n: 'Salat, 2. Satz', a: 190, m: 228, e: 248, s0: 0.4, s1: 1.2, root: [6, 30] }, { n: 'Feldsalat', k: 'F', a: 262, m: 320, e: 345, s0: 0.3, s1: 0.7, root: [4, 15] }],
-  P: [{ n: 'Kartoffel ‚Linda‘', a: 108, m: 196, e: 225, hw: [198, 225], s0: 0.35, s1: 1.45, root: [10, 60] }, { n: 'Phacelia', k: 'G', a: 232, m: 270, e: 310, s0: 0.4, s1: 1.4, root: [8, 70] }],
-  Q: [{ n: 'Kürbis ‚Hokkaido‘', a: 142, m: 250, e: 285, hw: [255, 285], s0: 0.45, s1: 1.6, root: [20, 80] }],
-  R: [{ n: 'Erdbeere ‚Mieze Schindler‘', a: 1, m: 150, e: 366, hw: [152, 192], s0: 0.75, s1: 1.15, root: [15, 30] }],
-  L: [{ n: 'Lauch ‚Blaugrüner Winter‘', a: 150, m: 262, e: 366, hw: [275, 366], s0: 0.35, s1: 1.3, root: [10, 40] }],
+  T: [{ n: 'Tomate ‚Ochsenherz‘', a: 135, m: 215, e: 282, hw: [200, 282], s0: 1.0, s1: 2.2, root: [35, 90], bio: 'jungpflanze' }],
+  b: [{ n: 'Basilikum', a: 140, m: 195, e: 272, s0: 0.6, s1: 1.3, root: [12, 30], bio: 'jungpflanze' }],
+  M: [{ n: 'Ringelblume', a: 112, m: 165, e: 290, s0: 0.35, s1: 1.25, root: [10, 40], bio: 'dikot' }],
+  B: [{ n: 'Buschbohne', a: 136, m: 185, e: 226, s0: 0.8, s1: 1.3, root: [12, 60], bio: 'dikot' }, { n: 'Phacelia', k: 'G', a: 232, m: 270, e: 310, s0: 0.4, s1: 1.4, root: [8, 70], bio: 'dikot' }],
+  K: [{ n: 'Kohlrabi', a: 100, m: 150, e: 172, s0: 0.45, s1: 1.15, root: [8, 45], bio: 'dikot' }, { n: 'Endivie', k: 'E', a: 182, m: 245, e: 290, s0: 0.4, s1: 1.2, root: [8, 40], bio: 'dikot' }],
+  C: [{ n: 'Möhre', a: 110, m: 200, e: 286, s0: 0.3, s1: 1.45, root: [4, 60], bio: 'dikot' }],
+  Z: [{ n: 'Zwiebel', a: 84, m: 195, e: 214, s0: 0.45, s1: 1.3, root: [6, 25], bio: 'monokot' }],
+  S: [{ n: 'Salat', a: 105, m: 140, e: 162, s0: 0.4, s1: 1.25, root: [6, 30], bio: 'dikot' }, { n: 'Salat, 2. Satz', a: 190, m: 228, e: 248, s0: 0.4, s1: 1.2, root: [6, 30], bio: 'dikot' }, { n: 'Feldsalat', k: 'F', a: 262, m: 320, e: 345, s0: 0.3, s1: 0.7, root: [4, 15], bio: 'dikot' }],
+  P: [{ n: 'Kartoffel ‚Linda‘', a: 108, m: 196, e: 225, hw: [198, 225], s0: 0.35, s1: 1.45, root: [10, 60], bio: 'knolle' }, { n: 'Phacelia', k: 'G', a: 232, m: 270, e: 310, s0: 0.4, s1: 1.4, root: [8, 70], bio: 'dikot' }],
+  Q: [{ n: 'Kürbis ‚Hokkaido‘', a: 142, m: 250, e: 285, hw: [255, 285], s0: 0.45, s1: 1.6, root: [20, 80], bio: 'dikot' }],
+  R: [{ n: 'Erdbeere ‚Mieze Schindler‘', a: 1, m: 150, e: 366, hw: [152, 192], s0: 0.75, s1: 1.15, root: [15, 30], bio: 'stauden' }],
+  L: [{ n: 'Lauch ‚Blaugrüner Winter‘', a: 150, m: 262, e: 366, hw: [275, 366], s0: 0.35, s1: 1.3, root: [10, 40], bio: 'monokot' }],
   // neu (Runde 12): Gurke und Zucchini als Jungpflanzen nach den Eisheiligen, Radieschen, Spinat, Petersilie und Dill gesät.
   // Termine nach Aussaatkalendern (Mittelwerte), Ertrag je Feld bzw. Pflanze als Größenordnung für Hausgärten.
-  U: [{ n: 'Gurke ‚Einlegegurke‘', a: 140, m: 195, e: 258, hw: [192, 258], s0: 0.4, s1: 1.7, root: [12, 50] }],
-  Y: [{ n: 'Zucchini', a: 138, m: 185, e: 275, hw: [183, 275], s0: 0.45, s1: 1.5, root: [20, 70] }],
-  D: [{ n: 'Radieschen', a: 85, m: 117, e: 130, s0: 0.3, s1: 1.0, root: [4, 15] }],
-  N: [{ n: 'Spinat', a: 80, m: 130, e: 150, s0: 0.35, s1: 1.1, root: [6, 30] }],
-  J: [{ n: 'Petersilie', a: 100, m: 175, e: 320, s0: 0.3, s1: 1.1, root: [8, 40] }],
-  X: [{ n: 'Dill', a: 110, m: 160, e: 230, s0: 0.3, s1: 1.4, root: [6, 40] }],
+  U: [{ n: 'Gurke ‚Einlegegurke‘', a: 140, m: 195, e: 258, hw: [192, 258], s0: 0.4, s1: 1.7, root: [12, 50], bio: 'jungpflanze' }],
+  Y: [{ n: 'Zucchini', a: 138, m: 185, e: 275, hw: [183, 275], s0: 0.45, s1: 1.5, root: [20, 70], bio: 'jungpflanze' }],
+  D: [{ n: 'Radieschen', a: 85, m: 117, e: 130, s0: 0.3, s1: 1.0, root: [4, 15], bio: 'dikot' }],
+  N: [{ n: 'Spinat', a: 80, m: 130, e: 150, s0: 0.35, s1: 1.1, root: [6, 30], bio: 'dikot' }],
+  J: [{ n: 'Petersilie', a: 100, m: 175, e: 320, s0: 0.3, s1: 1.1, root: [8, 40], bio: 'dikot' }],
+  X: [{ n: 'Dill', a: 110, m: 160, e: 230, s0: 0.3, s1: 1.4, root: [6, 40], bio: 'dikot' }],
   // neu (Phase 3, Dezember 2026): Mangold, Erbse, Rote Bete gesät, Paprika als Jungpflanze nach den Eisheiligen;
   // Schnittlauch, Thymian, Salbei und Pfefferminze sind mehrjährig (stehen wie die Erdbeere das ganze Jahr).
-  A: [{ n: 'Mangold', a: 110, m: 170, e: 305, hw: [165, 305], s0: 0.4, s1: 1.4, root: [8, 60] }],
-  H: [{ n: 'Erbse ‚Markerbse‘', a: 95, m: 170, e: 196, hw: [166, 196], s0: 0.4, s1: 1.5, root: [10, 60] }],
-  V: [{ n: 'Rote Bete', a: 125, m: 200, e: 290, hw: [195, 290], s0: 0.35, s1: 1.2, root: [8, 50] }],
-  I: [{ n: 'Paprika', a: 145, m: 220, e: 282, hw: [215, 282], s0: 0.5, s1: 1.4, root: [15, 50] }],
-  c: [{ n: 'Schnittlauch', a: 1, m: 100, e: 366, hw: [100, 290], s0: 0.6, s1: 1.1, root: [10, 30] }],
-  t: [{ n: 'Thymian', a: 1, m: 130, e: 366, hw: [130, 280], s0: 0.7, s1: 1.1, root: [10, 40] }],
-  s: [{ n: 'Salbei', a: 1, m: 120, e: 366, hw: [120, 280], s0: 0.7, s1: 1.15, root: [12, 50] }],
-  m: [{ n: 'Pfefferminze', a: 1, m: 120, e: 366, hw: [120, 290], s0: 0.5, s1: 1.2, root: [8, 30] }],
+  A: [{ n: 'Mangold', a: 110, m: 170, e: 305, hw: [165, 305], s0: 0.4, s1: 1.4, root: [8, 60], bio: 'dikot' }],
+  H: [{ n: 'Erbse ‚Markerbse‘', a: 95, m: 170, e: 196, hw: [166, 196], s0: 0.4, s1: 1.5, root: [10, 60], bio: 'dikot' }],
+  V: [{ n: 'Rote Bete', a: 125, m: 200, e: 290, hw: [195, 290], s0: 0.35, s1: 1.2, root: [8, 50], bio: 'dikot' }],
+  I: [{ n: 'Paprika', a: 145, m: 220, e: 282, hw: [215, 282], s0: 0.5, s1: 1.4, root: [15, 50], bio: 'jungpflanze' }],
+  c: [{ n: 'Schnittlauch', a: 1, m: 100, e: 366, hw: [100, 290], s0: 0.6, s1: 1.1, root: [10, 30], bio: 'stauden' }],
+  t: [{ n: 'Thymian', a: 1, m: 130, e: 366, hw: [130, 280], s0: 0.7, s1: 1.1, root: [10, 40], bio: 'stauden' }],
+  s: [{ n: 'Salbei', a: 1, m: 120, e: 366, hw: [120, 280], s0: 0.7, s1: 1.15, root: [12, 50], bio: 'stauden' }],
+  m: [{ n: 'Pfefferminze', a: 1, m: 120, e: 366, hw: [120, 290], s0: 0.5, s1: 1.2, root: [8, 30], bio: 'stauden' }],
   '.': []
 };
 const NM2 = Object.assign({}, NM, { P: 'Kartoffel', Q: 'Kürbis', R: 'Erdbeere', L: 'Lauch', U: 'Gurke', Y: 'Zucchini', D: 'Radieschen', N: 'Spinat', J: 'Petersilie', X: 'Dill', A: 'Mangold', H: 'Erbse', V: 'Rote Bete', I: 'Paprika', c: 'Schnittlauch', t: 'Thymian', s: 'Salbei', m: 'Pfefferminze', '.': 'Strohmulch' });
@@ -5085,9 +5088,10 @@ let REGNEXT = null; // Region nach dem Neuladen: das Speichern beim Verlassen de
 const switchRegion = (k) => { if (!REGIONS[k] || k === REGK || !store) return false; save(); REGNEXT = k; let p = {}; try { p = JSON.parse(store.getItem(PKEY) || '{}') || {}; } catch (e) { p = {}; } p.v = 1; p.reg = k; store.setItem(PKEY, JSON.stringify(p)); location.reload(); return true; };
 LAT = locNow().lat * Math.PI / 180; WX = genWX(st.year, GARD.loc);
 const snapState = () => ({ st: Object.assign({}, st, { edit: false, gedit: false }), gard: packGarden(), acts: ACTS, tacts: TACTS, autoWater, carry: CARRY, hist: HIST, jour: JOUR, realwx: REALWX });
+let saveWarned = false;
 const save = () => {
   if (!store) return;
-  try { const s = snapState(); store.setItem(SKEY, JSON.stringify({ v: 2, gv: GV, t: Date.now(), day: st.day, speed: st.speed, seen: st.seen, autoWater, gard: s.gard, acts: ACTS, tacts: TACTS, carry: CARRY, hist: HIST, jour: JOUR, realwx: REALWX, st: { year: st.year, seenY: st.seenY, realCal: st.realCal, done: st.done, vpick: st.vpick, rotNext: st.rotNext, heap0: st.heap0, wheelMin: !!st.wheelMin, mode: st.mode, chr: st.chr, pick: st.pick, hedgehog: st.hedgehog, tour: st.tour, yrs: st.yrs, goals: st.goals, seeds: st.seeds, reiser: st.reiser, hour: st.hour, wAsk: st.wAsk, chrAuto: st.chrAuto, gloss: st.gloss, rcp: st.rcp, rec: st.rec, t0: st.t0, wish: st.wish, grass: st.grass, sound: !!st.sound, music: !!st.music, vol: st.vol, follow: !!st.follow, watch: !!st.watch, meadow: st.meadow, vb: st.vb, feed: st.feed, sheetMin: st.sheetMin, infoSeen: st.infoSeen, tut: st.tut } })); store.setItem(PKEY, JSON.stringify({ v: 1, reg: REGNEXT || REGK, st: Object.fromEntries(PROF.map((k) => [k, st[k]])) })); } catch (e) { /* voll oder gesperrt */ }
+  try { const s = snapState(); store.setItem(SKEY, JSON.stringify({ v: 2, gv: GV, t: Date.now(), day: st.day, speed: st.speed, seen: st.seen, autoWater, gard: s.gard, acts: ACTS, tacts: TACTS, carry: CARRY, hist: HIST, jour: JOUR, realwx: REALWX, st: { year: st.year, seenY: st.seenY, realCal: st.realCal, done: st.done, vpick: st.vpick, rotNext: st.rotNext, heap0: st.heap0, wheelMin: !!st.wheelMin, mode: st.mode, chr: st.chr, pick: st.pick, hedgehog: st.hedgehog, tour: st.tour, yrs: st.yrs, goals: st.goals, seeds: st.seeds, reiser: st.reiser, hour: st.hour, wAsk: st.wAsk, chrAuto: st.chrAuto, gloss: st.gloss, rcp: st.rcp, rec: st.rec, t0: st.t0, wish: st.wish, grass: st.grass, sound: !!st.sound, music: !!st.music, vol: st.vol, follow: !!st.follow, watch: !!st.watch, meadow: st.meadow, vb: st.vb, feed: st.feed, sheetMin: st.sheetMin, infoSeen: st.infoSeen, tut: st.tut } })); store.setItem(PKEY, JSON.stringify({ v: 1, reg: REGNEXT || REGK, st: Object.fromEntries(PROF.map((k) => [k, st[k]])) })); } catch (e) { if (!saveWarned && e && (e.name === 'QuotaExceededError' || e.code === 22) && typeof toast === 'function') { saveWarned = true; toast('Speicher im Browser ist voll – Änderungen können nicht dauerhaft gesichert werden.'); } }
 };
 window.claude?.hot?.snapshot?.(snapState);
 let cutVer = 0;
@@ -5722,7 +5726,9 @@ const lookOf0 = (c, d) => {
     const fruit = d < 165 ? 'none' : d < 206 ? 'green' : 'red', mask = [0, 1, 2].map((q) => shootState(c, d0, q, p.sh));
     return { key: 'T' + fruit + mask.join(''), k, p, sc, wx: 1 + (sc - 1) * 0.5, o: { fruit, mask, big: false }, mask };
   }
-  if (k === 'B') { const v = d < 160 ? 'B' : d < 186 ? 'B2' : 'B2p'; return { key: v, k: v, p, sc, wx: sc }; }
+  if (k === 'B') { const v = d < 160 ? 'B' : d < 186 ? 'B2' : 'B2p', sen = BIO_AN && d0 >= p.m + 24; return { key: v + (sen ? 's' : ''), k: v, p, sc, wx: sc, ov: sen ? OVER.Py : null }; }
+  if (BIO_AN && k === 'S' && d0 >= p.m + 12) return { key: 'Sb', k: 'Sb', p, sc, wx: sc };
+  if (BIO_AN && k === 'D' && d0 >= p.m + 8) return { key: 'Db', k: 'Db', p, sc, wx: sc };
   if (k === 'P') { const late = d > 198, fl = d >= 165 && d < 194; return { key: 'P' + (late ? 'y' : '') + (fl ? 'f' : ''), k, p, sc, wx: sc, o: { fl }, ov: late ? OVER.Py : null }; }
   if (k === 'Q') { const fl = d >= 185 && d < 238, fr = d < 212 ? '' : d < 242 ? 'g' : 'o'; return { key: 'Q' + (fl ? 'f' : '') + fr, k, p, sc, wx: sc, o: { fl, fr } }; }
   if (k === 'U' || k === 'Y') { const w = BLOOMW[k], fl = d >= w[0] && d < w[1], fr = d >= CROP[k].m - 8 ? 1 : 0; return { key: k + (fl ? 'f' : '') + fr, k, p, sc, wx: k === 'U' ? 1 + (sc - 1) * 0.5 : sc, o: { fl, fr } }; }
@@ -5843,6 +5849,9 @@ Object.assign(SHAPES, SH3, {
   keimM: () => { const m = mk(); m.S('shoot', 'M0 0C-2 -7 -4 -14 -7 -19', 2.2); m.S('leaf3', 'M1 0C2 -5 4 -10 6 -13', 1.8); return m.s; },
   jungM: () => { const m = mk(); m.S('leaf', 'M0 0C-3 -9 -8 -17 -13 -22', 2.4); m.S('leaf2', 'M0 0C-1 -10 -1 -19 -2 -26', 2.3); m.S('shoot', 'M1 0C4 -8 9 -15 13 -19', 2.2); return m.s; },
   jungK: () => { const m = mk(); m.S('stem', 'M0 0C-1 -7 -1 -13 0 -19', 2.8); m.L('leaf2', 0, -10, -145, 9, 5); m.L('leaf', 0, -12, -35, 9, 5); m.L('shoot', 0, -19, -115, 8.5, 4.6); m.L('leaf3', 0, -19, -65, 8.5, 4.6); return m.s; },
+  // E19: Schossen / Samenstände (Salat, Radieschen)
+  Sb: () => { const s = B.S().slice(); const m = mk(); m.S('stem', 'M0 -6C-1 -16 1 -24 0 -34', 1.6); m.L('leaf2', 0, -18, -145, 6.5, 2.8); m.L('leaf', 0, -22, -35, 6.5, 2.8); [[-3, -33], [3, -31], [0, -36]].forEach(([x, y]) => m.F('flower', petals(x, y, 2.2, 5))); return s.concat(m.s); },
+  Db: () => { const s = SH3.D().slice(); const m = mk(); m.S('stem', 'M0 -4C-2 -14 2 -24 0 -34', 1.2); m.S('stem', 'M0 -18l-6 -9M0 -22l6 -8', 0.8); [[-6, -27], [6, -30], [0, -35], [-2, -30]].forEach(([x, y]) => m.F('flowerW', petals(x, y, 2.0, 4))); return s.concat(m.s); },
 });
 // Draufsicht-Formen
 const TOPV = {
@@ -5870,6 +5879,8 @@ const TOPV = {
 };
 Object.assign(TOPV, TOP3, TOP4);
 TOPV.E = TOPV.S; TOPV.F = TOPV.S; TOPV.B2p = () => TOPV.B2({ pods: true });
+TOPV.Sb = () => { const s = TOPV.S().slice(); const m = mk(); [[-3, -2], [3, -1], [0, 3]].forEach(([x, y]) => m.F('flower', petals(x, y, 2.6, 5))); return s.concat(m.s); };
+TOPV.Db = () => { const s = TOP3.D().slice(); const m = mk(); [[-3, -3], [4, -1], [0, 4]].forEach(([x, y]) => m.F('flowerW', petals(x, y, 2.2, 4))); return s.concat(m.s); };
 // ---------- Texturen ----------
 const VBH = [-20, -64, 40, 68], VBU = [-24, -82, 48, 88], VBY = [-34, -32, 68, 36], VBX = [-16, -40, 32, 44], VBTOPX = { U: [-26, -16, 52, 32], Y: [-32, -32, 64, 64] }, VBT = [-34, -82, 68, 88], VBO = [-22, -40, 44, 44], VBQ = [-36, -34, 72, 38], VBTOP = [-28, -28, 56, 56], VBTOPQ = [-34, -34, 68, 68];
 const texCache = {};
@@ -10604,7 +10615,7 @@ const czTreeLine = (t) => {
 // ---------- Gießen fragen, wenn es zum ersten Mal trocken ist ----------
 const czNewDay = (d) => { czMoments(d); czWishDay(d); czWaterNew(d); };
 // ---------- Schöne Momente: gute Nachrichten aus dem Modell; Vorspulen hält dafür nicht an, sondern erzählt sie danach ----------
-const MOMBLOOM = { T: 'Die Tomaten blühen.', R: 'Die Erdbeeren blühen.', Q: 'Der Kürbis blüht.', U: 'Die Gurken blühen.', Y: 'Die Zucchini blühen.', X: 'Der Dill blüht gelb.', P: 'Die Kartoffeln blühen.', c: 'Der Schnittlauch blüht lila, die Hummeln kommen.', t: 'Der Thymian blüht.', s: 'Der Salbei blüht blau.', m: 'Die Minze blüht.' };
+const MOMBLOOM = Object.assign({ T: 'Die Tomaten blühen.', R: 'Die Erdbeeren blühen.', Q: 'Der Kürbis blüht.', U: 'Die Gurken blühen.', Y: 'Die Zucchini blühen.', X: 'Der Dill blüht gelb.', P: 'Die Kartoffeln blühen.', c: 'Der Schnittlauch blüht lila, die Hummeln kommen.', t: 'Der Thymian blüht.', s: 'Der Salbei blüht blau.', m: 'Die Minze blüht.' }, (typeof REG !== 'undefined' && REG.bloomMsg) || {});
 let momD = -1;
 const momentsOf = (d) => {
   const out = [], seen = new Set();
@@ -10722,8 +10733,8 @@ const czFrame = () => {
 };
 
 // ---------- Rezepte: Geerntetes schaltet Rezeptkarten frei ----------
-// [id, Name, Zutaten {Kultur: kg selbst geerntet in diesem Jahr}]
-const RCP = [
+// [id, Name, Zutaten {Kultur: kg selbst geerntet in diesem Jahr}] (regional offen überschreibbar über REG.recipes, E18)
+const RCP = (typeof REG !== 'undefined' && Array.isArray(REG.recipes) && REG.recipes.length) ? REG.recipes : [
   ['erdbeer', 'Erdbeeren mit Sahne', { R: 0.3 }],
   ['salat', 'Grüner Salat mit Kräutern', { S: 0.3, b: 0.03 }],
   ['tomsal', 'Tomatensalat mit Basilikum', { T: 0.5, b: 0.05 }],
@@ -12141,8 +12152,8 @@ const toast = (t, fn, label, ms, vorn) => { // vorn: sofort zeigen (Antwort auf 
   el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(toastEnd, ms || (fn ? 6000 : toastQ.length ? 2200 : 3600)); // wartet mehr, geht es schneller
 };
 const toastNext = () => { const t = toastQ.shift(); if (t) toast(t); };
-// Ziele
-const GOALS = [
+// Ziele (regional offen überschreibbar über REG.goals, E18)
+const GOALS = (typeof REG !== 'undefined' && Array.isArray(REG.goals) && REG.goals.length) ? REG.goals : [
   ['plan', 'Erste Pläne', 'Ein Feld neu belegt'], ['folge', 'Nachkultur', 'Eine Folgekultur angehängt'], ['pinsel', 'Großzügig', 'Mehrere Felder mit dem Pinsel bepflanzt'],
   ['geiz', 'Gut gegeizt', 'Tomaten ausgegeizt'], ['ernte1', 'Erste Ernte', 'Das erste Gemüse ist reif'], ['tomate', 'Rot und reif', 'Die erste Tomate geerntet'],
   ['kg10', 'Zehn Kilo', '10 kg in einer Saison'], ['kg40', 'Vorratskammer', '40 kg in einer Saison'], ['tonne', 'Regenwasser', 'Mehr als die Hälfte des Gießwassers aus der Tonne'], ['tonne2', 'Zweite Tonne', 'Eine zweite Regentonne angeschlossen'],
@@ -12571,7 +12582,8 @@ const placeOverlay = () => {
   lbls.forEach((el) => { const b = BEDS[+el.dataset.bed]; el.classList.toggle('dim', !!(b && b.sdim)); });
   const garden = st.lvl === 'garden' && !st.roots;
   const stR = stageEl.getBoundingClientRect();
-  const avoid = ['#cubeBox', '#czNav', '#czNav2'].map((s) => { const e = document.querySelector(s); if (!e || getComputedStyle(e).display === 'none') return null; const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1 ? { l: r.left - stR.left - 6, t: r.top - stR.top - 4, r: r.right - stR.left + 6, b: r.bottom - stR.top + 6 } : null; }).filter(Boolean);
+  const avoid = ['.top', '#cubeBox', '#czNav', '#czNav2'].map((s) => { const e = document.querySelector(s); if (!e || getComputedStyle(e).display === 'none') return null; const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1 ? { l: r.left - stR.left - 6, t: r.top - stR.top - 4, r: r.right - stR.left + 6, b: r.bottom - stR.top + 6 } : null; }).filter(Boolean);
+  { const ch = document.querySelector('.chips'); if (ch && getComputedStyle(ch).display !== 'none') { const r = ch.getBoundingClientRect(); if (r.width > 1 && r.height > 1) avoid.push({ l: r.left - stR.left - 6, t: r.top - stR.top - 4, r: r.right - stR.left + 6, b: r.bottom - stR.top + 6 }); } }
   lbls.forEach((el, n) => {
     const b = BEDS[n]; if (!garden || !b) { el.style.display = 'none'; return; }
     let best = null; [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([sx, sz]) => { const q = proj(b.x + sx * b.w / 2, b.h, b.z + sz * b.d / 2); if (!best || q[1] < best[1]) best = q; });
@@ -12705,6 +12717,7 @@ $('#volM').oninput = (e) => { st.vol.m = +e.target.value; if (!st.music && st.vo
 $('#volS').oninput = (e) => { st.vol.s = +e.target.value; if (!st.sound && st.vol.s > 0) setAmb(true); klVol(); navBtns(); };
 $('#volM').onchange = $('#volS').onchange = () => save();
 document.addEventListener('pointerdown', (e) => { const p = $('#czSndPop'); if (!p.hidden && !e.target.closest('#czSndPop,#czSnd')) { p.hidden = true; $('#czSnd').setAttribute('aria-expanded', 'false'); } });
+document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; const p = $('#czSndPop'); if (p && !p.hidden) { p.hidden = true; const b = $('#czSnd'); b.setAttribute('aria-expanded', 'false'); b.focus(); } });
 navBtns();
 // in jedem Bild (aus der Hauptschleife)
 const lifeTick = (t, dt) => { meadowTick(t); thinkTick(t); followTick(t, dt); watchTick(t); klangTick(t); };

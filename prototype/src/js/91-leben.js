@@ -102,6 +102,7 @@ $('#volM').oninput = (e) => { st.vol.m = +e.target.value; if (!st.music && st.vo
 $('#volS').oninput = (e) => { st.vol.s = +e.target.value; if (!st.sound && st.vol.s > 0) setAmb(true); klVol(); navBtns(); };
 $('#volM').onchange = $('#volS').onchange = () => save();
 document.addEventListener('pointerdown', (e) => { const p = $('#czSndPop'); if (!p.hidden && !e.target.closest('#czSndPop,#czSnd')) { p.hidden = true; $('#czSnd').setAttribute('aria-expanded', 'false'); } });
+document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; const p = $('#czSndPop'); if (p && !p.hidden) { p.hidden = true; const b = $('#czSnd'); b.setAttribute('aria-expanded', 'false'); b.focus(); } });
 navBtns();
 // in jedem Bild (aus der Hauptschleife)
 const lifeTick = (t, dt) => { meadowTick(t); thinkTick(t); followTick(t, dt); watchTick(t); klangTick(t); };
