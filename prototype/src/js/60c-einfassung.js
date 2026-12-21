@@ -61,7 +61,8 @@ const edgeSide = (kind, s, soilCol) => {
 };
 let edgeK = '';
 const edgeTick = () => {
-  const kind = REG.edge, hs = (GARD.hedges || []).map((H) => H.s).join(''), key = [kind, GARD.lawn.w, GARD.lawn.d, hs, st.roots, (typeof REGK !== 'undefined' ? REGK : 'sued')].join('|');
+    const kind = REG.edge, hs = (GARD.hedges || []).map((H) => H.s).join(''), key = [kind, GARD.lawn.w, GARD.lawn.d, hs, st.roots, (typeof REGK !== 'undefined' ? REGK : 'sued')].join('|');
+    if (typeof pergolaG !== 'undefined') pergolaG.visible = !st.roots;
   if (key !== edgeK) {
     edgeK = key;
     Object.keys(EDGE3).forEach((s) => { const G = EDGE3[s]; if (!G) return; scene.remove(G); G.traverse((o) => { if (o.geometry) o.geometry.dispose(); }); (G.userData.mats || []).forEach((m) => m.dispose()); EDGE3[s] = null; });
@@ -95,3 +96,31 @@ const edgeTick = () => {
     G.userData.op = op; G.userData.mats.forEach((m) => { m.transparent = op < 1; m.opacity = op; m.depthWrite = op >= 1; m.needsUpdate = true; });
   });
 };
+// Regionale Pergola (REG.pergola = { x, z, w, d, h }, z. B. Wein-/Olivenlaube über der Piazza in Ligurien)
+const pergolaG = new THREE.Group(); scene.add(pergolaG);
+const buildPergola = () => {
+  while (pergolaG.children.length) { const c = pergolaG.children.pop(); if (c.geometry) c.geometry.dispose(); }
+  const pg = typeof REG !== 'undefined' && REG && REG.pergola;
+  if (!pg || st.roots) return;
+  const w = pg.w || 2.1, d = pg.d || 1.6, h = pg.h || 1.85;
+  const woodM = lam(pg.wood || '#7d6245'), leafM = lam(pg.leaf || '#637e4a'), leafL = lam(pg.leaf2 || '#7c9660');
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
+    const post = new THREE.Mesh(new THREE.BoxGeometry(0.08, h, 0.08), woodM);
+    post.position.set(pg.x + sx * (w / 2 - 0.06), h / 2, pg.z + sz * (d / 2 - 0.06));
+    pergolaG.add(post);
+  });
+  [-1, 1].forEach((sz) => {
+    const beam = new THREE.Mesh(new THREE.BoxGeometry(w + 0.24, 0.08, 0.07), woodM);
+    beam.position.set(pg.x, h, pg.z + sz * (d / 2 - 0.06)); pergolaG.add(beam);
+  });
+  const n = 5;
+  for (let i = 0; i < n; i++) {
+    const rx = pg.x - w / 2 + (w / (n - 1)) * i;
+    const slat = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.055, d + 0.22), woodM);
+    slat.position.set(rx, h + 0.05, pg.z); pergolaG.add(slat);
+    const bush = new THREE.Mesh(new THREE.IcosahedronGeometry(0.24, 0), i % 2 ? leafM : leafL);
+    bush.scale.set(1.1, 0.34, 1.8); bush.position.set(rx, h + 0.11, pg.z + (i % 2 ? -0.25 : 0.25));
+    pergolaG.add(bush);
+  }
+};
+buildPergola();

@@ -294,12 +294,16 @@ const drawChr = (g, ch, pose, f, back, blink, ex) => {
   hatFront();
   // Pause: Tasse in der Hand (am Mund, im Schoß), zwischendurch ein Bissen; Getränk und Essen kommen aus dem Paketfeld pause
   if (sit && !back) {
-    const [hx, hy2] = hand, [dr, fo] = (ex.rast || '|').split('|'), glass = dr === 'apfelsaft';
+    const [hx, hy2] = hand, [dr, fo] = (ex.rast || '|').split('|'), glass = dr === 'apfelsaft', moka = dr === 'moka';
     if (f === 3 || f === 2 && fo === 'radi') {
       if (fo === 'brezel') { g.strokeStyle = FIGC.brezel; g.lineWidth = 4; g.beginPath(); g.ellipse(hx - 2, hy2 - 7, 8, 6, 0, 0, 7); g.stroke(); g.fillStyle = FIGC.brezelSalz; [[-6, -10], [1, -13], [4, -4]].forEach(([a, b]) => g.fillRect(hx + a, hy2 + b, 1.6, 1.6)); }
       else if (fo === 'radi') { circ(hx - 2, hy2 - 8, 6.5, FIGC.radi); ell(hx - 2, hy2 - 3, 2.4, 3.6, FIGC.radiWeiss); g.strokeStyle = FIGC.radiGruen; g.lineWidth = 2; g.beginPath(); g.moveTo(hx - 2, hy2 - 14); g.lineTo(hx + 1, hy2 - 20); g.stroke(); }
+      else if (fo === 'focaccia') { rr(hx - 11, hy2 - 12, 24, 10, 4, '#d9b372'); rr(hx - 10, hy2 - 12, 22, 4, 2, '#e8cb8e'); [[-5, -9], [2, -7], [7, -9]].forEach(([a, b]) => circ(hx + a, hy2 + b, 1.1, '#5e784c')); }
       else { rr(hx - 10, hy2 - 14, 22, 12, 5, FIGC.brot); rr(hx - 10, hy2 - 14, 22, 4, 3, FIGC.brotKruste); [[-4, -8], [3, -6], [7, -9]].forEach(([a, b]) => circ(hx + a, hy2 + b, 1, FIGC.brotKorn)); }
       circ(hx + 5, hy2 + 1, 5, skin);
+    } else if (moka) {
+      rr(hx - 6, hy2 - 10, 12, 11, 3, '#f4f0e8'); rr(hx - 5, hy2 - 9, 10, 3, 1.5, '#4a2f1e');
+      g.strokeStyle = '#d6cfc2'; g.lineWidth = 2; g.beginPath(); g.arc(hx + 7, hy2 - 5, 3.6, -1.2, 1.2); g.stroke(); circ(hx - 6, hy2 + 1, 4.6, skin);
     } else {
       rr(hx - 7, hy2 - 12, 14, 16, 3, glass ? FIGC.glas : FIGC.flaschenBecher); rr(hx - 6, hy2 - 9, 12, 10, 2, FIGC.saft); if (!glass) rr(hx - 7, hy2 - 14, 14, 4, 2, FIGC.schaum);
       g.strokeStyle = glass ? FIGC.glasRand : FIGC.becherRand; g.lineWidth = 2.4; g.beginPath(); g.arc(hx + 8, hy2 - 5, 4.5, -1.2, 1.2); g.stroke(); circ(hx - 6, hy2 + 1, 4.6, skin);

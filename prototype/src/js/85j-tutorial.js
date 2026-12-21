@@ -86,3 +86,16 @@ const tutBegin = (fresh) => {
   if (st.lvl !== 'garden') goGarden();
   updWheel(); refresh(true); tutShow(); save(); if (mq.matches) tab('plant');
 };
+// Einmalige Regionsbegrüßung (REG.intro), falls noch nicht gesehen
+const regIntroMaybe = () => {
+  if (!REG || !REG.intro || !store) return;
+  const key = 'wachstum-intro-' + (typeof REGK !== 'undefined' ? REGK : 'sued');
+  try { if (store.getItem(key)) return; store.setItem(key, '1'); } catch (e) { return; }
+  setTimeout(() => {
+    if (dlg.open) return;
+    modal('<div class="kicker">' + esc(REG.n || 'Neue Region') + '</div><h2 id="dlgT">' + esc(REG.gardenName || REG.n || 'Willkommen') + '</h2><p>' + esc(REG.intro) + '</p><div class="btnrow"><button class="btn" id="riOk">Los geht’s</button></div>', (el) => {
+      const ok = el.querySelector('#riOk'); if (ok) ok.onclick = () => dlg.close();
+    });
+  }, 450);
+};
+regIntroMaybe();

@@ -129,9 +129,12 @@ const sanData = () => {
 // Profil über den Garten legen: Figur und Einstellungen gelten in jedem Garten (nicht beim Neuladen im Editor)
 const applyProfile = () => { if (!store || HOT.st || !PROFILE.st) return; PROF.forEach((k) => { if (k in PROFILE.st) st[k] = PROFILE.st[k]; }); };
 loadSaved(); applyProfile(); sanData();
-// Ältere Ligurien-Spielstände vor v0.23 hatten noch das Süddeutschland-Startlayout (Gemüsebeet West)
+// Ältere Ligurien-Spielstände vor v0.25 hatten noch das Süddeutschland-Startlayout oder Apfel-/Birnen-/Zwetschgenbäume
 let ligMigrated = false;
-if (REGK === 'lig' && GARD.beds && GARD.beds[0] && GARD.beds[0].name === 'Gemüsebeet West' && (!GARD.deko || !GARD.deko.length)) {
+if (REGK === 'lig' && GARD.beds && GARD.beds[0] && (
+  (GARD.beds[0].name === 'Gemüsebeet West' && (!GARD.deko || !GARD.deko.length)) ||
+  (GARD.beds[2] && GARD.beds[2].name === 'Erbe & Orto Invernale' && GARD.trees && GARD.trees.some((t) => t.art === 'zwetschge'))
+)) {
   GARD = G0(); ACTS = []; TACTS = []; buildModel(); ligMigrated = true;
 }
 // Region wechseln (R2): Garten und Profil speichern, neue Region ins Profil, Seite neu laden. Jeder Garten behält seinen Stand.

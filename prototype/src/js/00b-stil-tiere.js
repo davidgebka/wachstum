@@ -16,7 +16,11 @@ Object.assign(STYLE.stile.klassisch, {
     katzenfelle: {
       luna: { fur: '#9a9fa6', dark: '#72777e', light: '#e2e4e6', pink: '#e0a2a0', eye: '#7aa04a', ink: '#3a3e44' },
       bo: { fur: '#3b3735', dark: '#2a2624', light: '#56504c', pink: '#9c6e6a', eye: '#d8bd3a', ink: '#111111', stripe: false },
-      nala: { fur: '#f5f0e7', dark: '#d8d0c2', light: '#ffffff', pink: '#ec9a92', eye: '#6b8a3a', ink: '#5a3418', patch: ['#e3913f', '#3b3735'] }
+      nala: { fur: '#f5f0e7', dark: '#d8d0c2', light: '#ffffff', pink: '#ec9a92', eye: '#6b8a3a', ink: '#5a3418', patch: ['#e3913f', '#3b3735'] },
+      pesto: { fur: '#c9884a', dark: '#9e602c', light: '#f4e4c8', pink: '#e89a90', eye: '#6e8c3a', ink: '#4e2f18' },
+      oliva: { fur: '#33312e', dark: '#22201d', light: '#545049', pink: '#9c6e6a', eye: '#d6be42', ink: '#141210', stripe: false },
+      moka: { fur: '#f3ede2', dark: '#c9bea9', light: '#ffffff', pink: '#ec9a92', eye: '#5d7c38', ink: '#4a311c', patch: ['#b86434', '#332e2a'] },
+      romeo: { fur: '#979ca2', dark: '#70757b', light: '#e5e7e9', pink: '#dca2a0', eye: '#78964e', ink: '#393d42' }
     },
     katzeGlanz: '#fff', katzeWange: 'rgba(236,120,120,.45)', katzeBart: 'rgba(90,52,24,.5)', katzeSchlaf: 'rgba(80,90,130,.75)', katzeKruemel: '#6b4a30',
     // Vögel: Farben je Art (Name, Größe und Formmerkmale stehen in BIRD in 66-getier.js), Auge, Beine, Flügelstrich
@@ -40,7 +44,14 @@ Object.assign(STYLE.stile.klassisch, {
       specht: { body: '#1a1a1a', back: '#1a1a1a', belly: '#efece6', head: '#f1eee8', cap: '#1a1a1a', nape: '#d42e2a', eye: '#1a1a1a', beak: '#2a2a2a', wing: '#1a1a1a', bar: '#f5f5f2', tail: '#1a1a1a', vent: '#d42e2a' },
       gimpel: { body: '#d8706e', back: '#8a8f98', belly: '#e07a6e', head: '#d8706e', cap: '#151515', beak: '#151515', wing: '#1c1c1c', bar: '#d8d8d8', tail: '#1c1c1c' },
       bergfink: { body: '#e89a4a', back: '#3a3028', belly: '#f3ece0', head: '#2a2420', beak: '#e8c46a', wing: '#2a2420', bar: '#e89a4a', tail: '#2a2420' },
-      zeisig: { body: '#b7c43a', back: '#8c9a3a', belly: '#e9eab8', head: '#b7c43a', cap: '#151515', beak: '#c9b48a', wing: '#2a2f1e', bar: '#f0dd30', tail: '#2a2f1e' }
+      zeisig: { body: '#b7c43a', back: '#8c9a3a', belly: '#e9eab8', head: '#b7c43a', cap: '#151515', beak: '#c9b48a', wing: '#2a2f1e', bar: '#f0dd30', tail: '#2a2f1e' },
+      gabbiano: { body: '#f2f2ee', back: '#b4bcc2', belly: '#ffffff', head: '#f5f5f2', beak: '#e8c436', wing: '#a8b2ba', bar: '#2b2e33', tail: '#f2f2ee', leg: '#d9b54a' },
+      occhiocotto: { body: '#6e7378', back: '#5f6469', belly: '#e5e3dc', head: '#1c1c20', cheek: '#f2f2ee', ring: '#d63e2e', beak: '#26262a', wing: '#585d63', tail: '#242528' },
+      upupa: { body: '#d48d56', back: '#c9804c', belly: '#efd7bc', head: '#d48d56', crest: '#df7b32', beak: '#362c26', wing: '#262321', bar: '#f5f2ea', bar2: '#f5f2ea', tail: '#262321', leg: '#826f60' },
+      gruccione: { body: '#3c9aa0', back: '#c96f32', belly: '#56b5b0', head: '#9e4e2a', cap: '#c9a632', cheek: '#f2d34a', eye: '#18181a', beak: '#1c1c20', wing: '#3f8a78', tail: '#337a6c' },
+      nebelkraehe: { body: '#9a9fa4', back: '#92979c', belly: '#a8adb2', head: '#1d1d21', beak: '#141418', wing: '#1e1f24', tail: '#191a1e', leg: '#1a1a1d' },
+      italspatz: { body: '#8f6e4e', back: '#7d5c3e', belly: '#d8d2c6', head: '#823f2a', cap: '#823f2a', cheek: '#f4f1ea', bib: '#22201e', beak: '#332f2b', wing: '#7a5636', bar: '#efe9dc', tail: '#6a4e34' },
+      scricciolo: { body: '#9c6844', back: '#8a5836', belly: '#c9ab88', head: '#966240', cheek: '#d8bf9e', eye: '#4a3020', beak: '#5c422c', wing: '#825232', bar: '#5c3c24', tail: '#7f4f30' }
     },
     vogelAuge: '#111', vogelBein: '#6a5240', fluegelStrich: 'rgba(0,0,0,.18)',
     // Schwalben und Segler im Flug

@@ -95,7 +95,9 @@ const RASTDRAW = {
   speck: (g, x, y) => { fE(g, x, y, 6.5, 2.8, SZRC.speck); fL(g, SZRC.speckRand, 1.5, [[x - 5, y - 0.6], [x + 5, y + 0.6]]); fL(g, SZRC.speckFett, 1, [[x - 5, y + 1.4], [x + 5, y + 1.4]]); },
   kaese: (g, x, y) => { fP(g, SZRC.kaese, [[x - 6, y + 3], [x + 6, y + 3], [x + 5, y - 3], [x - 4, y - 3]]); fE(g, x - 2, y, 0.9, 0.9, SZRC.kaeseLoch); fE(g, x + 2, y - 0.4, 0.7, 0.7, SZRC.kaeseLoch); },
   most: (g, x, y) => { fP(g, SZRC.becher, [[x - 5, y - 9], [x + 5, y - 9], [x + 5.5, y], [x - 5.5, y]]); fE(g, x, y - 9, 5, 1.6, SZRC.becherSchaum); fL(g, SZRC.becherRand, 1.8, [[x + 5.5, y - 7], [x + 9, y - 5], [x + 5.5, y - 2]]); },
-  apfelsaft: (g, x, y) => { fP(g, SZRC.glas, [[x - 4.6, y - 10], [x + 4.6, y - 10], [x + 4, y], [x - 4, y]]); fP(g, SZRC.saft, [[x - 4.2, y - 7], [x + 4.2, y - 7], [x + 3.8, y - 0.4], [x - 3.8, y - 0.4]]); }
+  apfelsaft: (g, x, y) => { fP(g, SZRC.glas, [[x - 4.6, y - 10], [x + 4.6, y - 10], [x + 4, y], [x - 4, y]]); fP(g, SZRC.saft, [[x - 4.2, y - 7], [x + 4.2, y - 7], [x + 3.8, y - 0.4], [x - 3.8, y - 0.4]]); },
+  focaccia: (g, x, y) => { fE(g, x, y, 8, 4.2, '#d9b372'); fE(g, x, y - 1.2, 7.6, 2.4, '#e8cb8e'); [[-3.5, -1.6], [0, -0.8], [3.5, -1.5], [-1.6, 0.8], [2.4, 0.7]].forEach(([a, b]) => fE(g, x + a, y + b, 1.0, 0.55, '#b88f4c')); fL(g, '#5e784c', 1.1, [[x - 2, y - 1.8], [x - 0.2, y - 2.6]]); fL(g, '#5e784c', 1.1, [[x + 2.2, y - 1.1], [x + 4, y - 2]]); },
+  moka: (g, x, y) => { fE(g, x, y + 0.5, 6.2, 1.8, '#e8e2d6'); fP(g, '#f4f0e8', [[x - 4.2, y - 7.5], [x + 4.2, y - 7.5], [x + 3.1, y], [x - 3.1, y]]); fE(g, x, y - 7.2, 3.8, 1.1, '#4a2f1e'); fL(g, '#d6cfc2', 1.6, [[x + 4.1, y - 6], [x + 6.8, y - 4.2], [x + 3.6, y - 1.6]]); }
 };
 const rastTraceTex = {};
 const rastTex = (kit) => rastTraceTex[kit] || (rastTraceTex[kit] = hiTex(56, 34, (g) => {

@@ -1,14 +1,24 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.24",
+  "version": "0.25",
   "datum": "2026-12-21",
   "neu": [
-    "Weltkarte komplett neu als echte Mercator-Projektion mit feinen Küstenlinien (Natural Earth 1:50m) und dezenten Landesgrenzen. Die Karte nutzt exakt 5 Farben aus der Palette der gewählten Region und färbt sich beim Anklicken anderer Regionen sofort um.",
-    "Alle Sprechblasen in Ligurien sind jetzt durchgängig auf Italienisch — fehlende Arbeitssprüche sowie direkte Meldungen (Schnecken, Vogelfutter, Vogelscheuche, Deko, Vasca, Wasserschale, Abspülen, Buddelecke) wurden über das Regionspaket ergänzt.",
-    "Eigene Standardkleidung für Ligurien: cremefarbenes Leinenhemd, hochgekrempelte Hose, Ledersandalen, Strohhut und Halstuch. Wer sein Outfit anpasst, behält die eigene Wahl dauerhaft gespeichert.",
-    "Legendenpunkt „Aktiv“ auf der Weltkarte wieder rund statt gestreckt."
+    "Ligurien bekommt vollständige regionale Flora & Fauna: Olivenbaum (Taggiasca, immergrün), Zitronenbaum (Sfusato/Chinotto, frostempfindlich), Feigenbaum (Dottato) sowie fünf neue Mittelmeer-Kulturen mit eigener Zeichnung (Artischocke, Fenchel, Aubergine, Rosmarin, Oregano).",
+    "23 charakteristische Vogelarten für Ligurien (u. a. Mittelmeermöwe, Samtkopfgrasmücke, Wiedehopf mit Federhaube, Bienenfresser, Italiensperling, Nebelkrähe, Zaunkönig), passende Fellfarben für Pesto/Oliva/Moka/Romeo und eine sonnende Mauereidechse (Lucertola) auf der Trockenmauer.",
+    "Ligurien-Architektur & Pause abgerundet: echte quadratische Kalkstein-Zisterne statt Regentonne (inkl. passender Beschriftung), schattige Holz-Pergola über der Kies-Piazza, eigene Mokka- und Focaccia-Bilder in der Pause, eigene regionale Ziele und eine einmalige Begrüßungskarte (REG.intro).",
+    "Süddeutschland auf demselben Niveau: dezentes Dorfkirchen-Geläut und Grillenzirpen am Sommerabend, eine Start-Holzbank im Garten sowie klare regionale Kultur- und Baumlisten. Eigene Farbpaletten unter „Darstellung“ überschreiben jetzt auch Regionen mit eigenem Look (inkl. Japan)."
   ],
   "frueher": [
+    {
+      "version": "0.24",
+      "datum": "2026-12-21",
+      "neu": [
+        "Weltkarte komplett neu als echte Mercator-Projektion mit feinen Küstenlinien (Natural Earth 1:50m) und dezenten Landesgrenzen. Die Karte nutzt exakt 5 Farben aus der Palette der gewählten Region und färbt sich beim Anklicken anderer Regionen sofort um.",
+        "Alle Sprechblasen in Ligurien sind jetzt durchgängig auf Italienisch — fehlende Arbeitssprüche sowie direkte Meldungen (Schnecken, Vogelfutter, Vogelscheuche, Deko, Vasca, Wasserschale, Abspülen, Buddelecke) wurden über das Regionspaket ergänzt.",
+        "Eigene Standardkleidung für Ligurien: cremefarbenes Leinenhemd, hochgekrempelte Hose, Ledersandalen, Strohhut und Halstuch. Wer sein Outfit anpasst, behält die eigene Wahl dauerhaft gespeichert.",
+        "Legendenpunkt „Aktiv“ auf der Weltkarte wieder rund statt gestreckt."
+      ]
+    },
     {
       "version": "0.23",
       "datum": "2026-12-21",

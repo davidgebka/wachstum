@@ -46,4 +46,27 @@ const animCritters = (t) => {
     hog.position.set(x, 0.01 + Math.abs(Math.sin(t * 0.012)) * 0.008 * (u < 0.85 ? 1 : 0), z);
     hog.material.rotation = 0; hog.scale.x = (Math.sin(aa) > 0 ? -1 : 1) * 0.34 * (st.lvl === 'garden' ? 1 : 0.8);
   }
+  const hasMauer = typeof REG !== 'undefined' && REG && REG.fauna && REG.fauna.mauer && REG.edge === 'trockenmauer';
+  const lizOn = !!(hasMauer && !st.roots && WX.tmax[dI(st.day)] >= 13 && WX.rain[dI(st.day)] < 2 && st.hour >= 9 && st.hour <= 18);
+  lizard.visible = lizOn;
+  if (lizOn) {
+    const mz = -LAWN.d / 2 - 0.14, scare = chr.visible && Math.hypot(lizard.position.x - FIG.x, lizard.position.z - FIG.z) < 1.3;
+    if (scare) lizX += lizDir * 0.018; else if (Math.sin(t * 0.00055) > 0.35) lizX += lizDir * 0.0028;
+    if (lizX > LAWN.w * 0.38) { lizX = LAWN.w * 0.38; lizDir = -1; } if (lizX < -LAWN.w * 0.38) { lizX = -LAWN.w * 0.38; lizDir = 1; }
+    lizard.position.set(lizX, 0.46 + (scare ? Math.abs(Math.sin(t * 0.025)) * 0.025 : 0), mz);
+    lizard.scale.set(lizDir > 0 ? 0.24 : -0.24, 0.1, 1);
+  }
 };
+// Regionale Mauereidechse (fauna.mauer, z. B. Podarcis muralis an der ligurischen Trockenmauer)
+const lizT = spriteTex(128, 56, (g) => {
+  g.scale(2, 2);
+  g.strokeStyle = '#5c6b42'; g.lineWidth = 3.2; g.lineCap = 'round'; g.beginPath(); g.moveTo(22, 15); g.quadraticCurveTo(10, 12, 3, 18); g.stroke();
+  g.fillStyle = '#6f824e'; g.beginPath(); g.ellipse(32, 15, 11, 4.5, 0, 0, 7); g.fill();
+  g.fillStyle = '#8fa064'; g.beginPath(); g.ellipse(32, 13.5, 8, 2.2, 0, 0, 7); g.fill();
+  g.fillStyle = '#5c6b42'; g.beginPath(); g.ellipse(44, 14, 5.2, 3.6, 0.05, 0, 7); g.fill();
+  g.fillStyle = '#1f2419'; g.beginPath(); g.arc(46, 12.8, 1.1, 0, 7); g.fill();
+  g.strokeStyle = '#58663f'; g.lineWidth = 2; [[26, 18, 23, 24], [38, 18, 41, 24], [27, 12, 25, 8], [38, 12, 40, 8]].forEach(([a, b, c, d]) => { g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke(); });
+});
+const lizard = new THREE.Sprite(new THREE.SpriteMaterial({ map: lizT, transparent: true, depthWrite: false }));
+lizard.scale.set(0.24, 0.1, 1); lizard.visible = false; critG.add(lizard); STYLE.brett(lizard, { art: 'sprite' });
+let lizX = 0.8, lizDir = 1;

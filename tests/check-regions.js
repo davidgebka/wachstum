@@ -1,0 +1,180 @@
+#!/usr/bin/env node
+// Validator für Regionspakete (docs/regionen/CHECKLIST.md)
+// Prüft für jede spielbare Region (`wip: false`), dass Flora, Fauna, Klima, Pause, Klang,
+// Rezepte, Ziele, Labels, Einführung und Sprechblasen vollständig und fehlerfrei verdrahtet sind.
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+
+const ROOT = path.resolve(__dirname, '..');
+const JS_DIR = path.join(ROOT, 'prototype', 'src', 'js');
+const read = (f) => fs.readFileSync(path.join(JS_DIR, f), 'utf8');
+
+const fail = [];
+const ok = (msg) => console.log('  OK ', msg);
+const bad = (msg) => { fail.push(msg); console.error('  ERR', msg); };
+
+// 1. Kompilierte index.html Syntax prüfen
+const html = fs.readFileSync(path.join(ROOT, 'prototype', 'index.html'), 'utf8');
+const scripts = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+const mainJs = scripts.reduce((a, b) => (b.length > a.length ? b : a), '');
+try {
+  new vm.Script(mainJs, { filename: 'prototype/index.html' });
+  ok(`Compiled JS syntax valid (${mainJs.length} bytes)`);
+} catch (e) {
+  bad(`Compiled JS syntax error: ${e.message}`);
+}
+
+// 2. Kern-Tabellen laden
+const SAYS = eval('({' + read('64-sprueche.js').match(/const SAYS = \{([\s\S]*?)\n\};/)[1] + '})');
+const sayKeys = Object.keys(SAYS).filter((k) => k !== 'rast');
+
+const ambBlock = read('92-klang.js').match(/const AMBK = \{([\s\S]*?)\n\};/)[1];
+const ambKeys = new Set([...ambBlock.matchAll(/^\s*([a-z]+):/gm)].map((m) => m[1]));
+
+const rastBlock = read('91b-rast.js').match(/const RASTDRAW = \{([\s\S]*?)\n\};/)[1];
+const rastKeys = new Set([...rastBlock.matchAll(/^\s*([a-z]+):/gm)].map((m) => m[1]));
+
+const birdBlock = read('66-getier.js').match(/const BIRDX = \{([\s\S]*?)\n\};/)[1];
+const birdDrawKeys = new Set([...birdBlock.matchAll(/^\s*([a-z]+):/gm)].map((m) => m[1]));
+const airKeys = new Set(['rauchschw', 'mehlschw', 'segler']);
+const voegelClassic = new Set([...read('00b-stil-tiere.js').match(/voegel: \{([\s\S]*?)\n\s*\},/)[1].matchAll(/^\s*([a-z]+):/gm)].map((m) => m[1]));
+const voegelPaper = new Set([...read('00i-papier-gruppen.js').match(/voegel: \{([^\n]+)\},/)[1].matchAll(/([a-z]+): \{/g)].map((m) => m[1]));
+const catClassic = new Set([...read('00b-stil-tiere.js').match(/katzenfelle: \{([\s\S]*?)\n\s*\},/)[1].matchAll(/^\s*([a-z]+):/gm)].map((m) => m[1]));
+const catPaper = new Set([...read('00i-papier-gruppen.js').match(/katzenfelle: \{([\s\S]*?)\n/)[1].matchAll(/([a-z]+): \{/g)].map((m) => m[1]));
+catClassic.add('willy'); catPaper.add('willy');
+
+const obstBlock = read('25-obst.js').match(/const OBST = \{([\s\S]*?)\n\};/)[1];
+const obstKeys = new Set([...obstBlock.matchAll(/^\s*([a-z]+):/gm)].map((m) => m[1]));
+
+const planBlock = read('20-kulturen.js').match(/const PLAN = \{([\s\S]*?)\n\};/)[1];
+const cropKeys = new Set([...planBlock.matchAll(/^\s*([A-Za-z]):/gm)].map((m) => m[1]));
+cropKeys.add('G'); cropKeys.add('E'); cropKeys.add('F');
+
+// 3. Regionen aufbauen (wie im Spiel)
+const ctx = {
+  regYr: (a, b) => [b, b, b, a, a, a, a, a, a, a, b, b],
+  regMon: (ms, v, o) => Array.from({ length: 12 }, (_, i) => (ms.includes(i + 1) ? v : o)),
+  tree0: () => ({ id: 'O1', art: 'apfel', v: 'boskoop', ul: 'mm106', s: { age: 12, G: [] } }),
+  plum0: () => ({ id: 'O2', art: 'zwetschge', v: 'hauszwetschge', ul: 'wavit', s: { age: 7, G: [] } }),
+  olive0: () => ({ id: 'O1', art: 'olive', v: 'taggiasca', ul: 'terra', s: { age: 18, G: [] } }),
+  lemon0: () => ({ id: 'O2', art: 'zitrone', v: 'sfusato', ul: 'volk', s: { age: 7, G: [] } }),
+  fig0: () => ({ id: 'O3', art: 'feige', v: 'dottato', ul: 'wurzel', s: { age: 10, G: [] } }),
+  ROWS: ['TTTTT'],
+  REG: { loc0: 'ulm' }
+};
+vm.runInNewContext(
+  read('14-regionen.js') + '\n' + read('15-region-sued.js') + '\n' + read('15-region-lig.js') + '\n' + read('15-region-jp.js') +
+  '\nObject.keys(REGDEF).forEach((k) => { REGIONS[k] = REGDEF[k](REGIONS.sued); });\nthis.__R = REGIONS;',
+  ctx
+);
+
+const REGIONS = ctx.__R || {};
+if (Object.keys(REGIONS).length < 2) bad('Validator failed to load REGIONS');
+console.log(`\nChecking regions: ${Object.keys(REGIONS).join(', ')}`);
+
+for (const [k, R] of Object.entries(REGIONS)) {
+  console.log(`\n[${k}] ${R.n} (wip=${!!R.wip})`);
+  // Für alle Regionen (auch wip): eigene Palette darf nicht überschrieben werden
+  if (k !== 'sued' && !R.ownLook) bad(`${k}: missing ownLook: true`);
+  else ok(`${k}: ownLook=${!!R.ownLook}`);
+
+  if (R.wip) continue; // Strenge Vollständigkeitsprüfung nur für spielbare Regionen
+
+  if (!R.gardenName) bad(`${k}: missing gardenName`);
+  if (!Array.isArray(R.trees) || R.trees.length < 2) bad(`${k}: missing/too few trees`);
+  else R.trees.forEach((t) => { if (!obstKeys.has(t)) bad(`${k}: unknown tree '${t}'`); });
+
+  if (!Array.isArray(R.crops) || R.crops.length < 10) bad(`${k}: missing/too few crops`);
+  else R.crops.forEach((c) => {
+    if (!cropKeys.has(c)) bad(`${k}: unknown crop '${c}'`);
+    if (!R.win || !R.win[c]) bad(`${k}: missing win window for crop '${c}'`);
+  });
+
+  if (!Array.isArray(R.birds) || R.birds.length < 15) bad(`${k}: birds list too small (${R.birds ? R.birds.length : 0})`);
+  else {
+    R.birds.forEach((b) => {
+      if (!airKeys.has(b.k)) {
+        if (!birdDrawKeys.has(b.k)) bad(`${k}: bird '${b.k}' missing in BIRDX`);
+        if (!voegelClassic.has(b.k)) bad(`${k}: bird '${b.k}' missing in classic voegel`);
+        if (!voegelPaper.has(b.k)) bad(`${k}: bird '${b.k}' missing in paper voegel`);
+      }
+    });
+    if (!R.birds.some((b) => (b.ro || []).includes('laus'))) bad(`${k}: no bird with role 'laus'`);
+    if (!R.birds.some((b) => (b.ro || []).includes('wurm'))) bad(`${k}: no bird with role 'wurm'`);
+    ok(`${k}: ${R.birds.length} valid birds with sprites & roles`);
+  }
+
+  if (!R.fauna || !R.fauna.schnecke) bad(`${k}: missing fauna.schnecke`);
+  (R.cats || []).forEach((c) => {
+    if (!catClassic.has(c.id)) bad(`${k}: cat '${c.id}' missing classic coat`);
+    if (!catPaper.has(c.id)) bad(`${k}: cat '${c.id}' missing paper coat`);
+  });
+  ok(`${k}: ${(R.cats || []).length} cats with classic & paper coats`);
+
+  // Pause & RASTDRAW
+  if (!R.pause || !R.pause.essen || !R.pause.trinken) bad(`${k}: incomplete pause config`);
+  else {
+    [...R.pause.essen, ...R.pause.trinken].forEach((ic) => {
+      if (!rastKeys.has(ic)) bad(`${k}: pause icon '${ic}' missing in RASTDRAW`);
+    });
+    ok(`${k}: pause icons valid (${[...R.pause.essen, ...R.pause.trinken].join(', ')})`);
+  }
+
+  // Ambience & AMBK
+  if (!Array.isArray(R.amb) || !R.amb.length) bad(`${k}: empty amb array`);
+  else {
+    R.amb.forEach((a) => { if (!ambKeys.has(a.k)) bad(`${k}: unknown amb synth '${a.k}'`); });
+    ok(`${k}: amb valid (${R.amb.map((a) => a.k).join(', ')})`);
+  }
+
+  // Labels & Water vessel
+  if (!R.labels || !R.labels.tank) bad(`${k}: missing REG.labels.tank`);
+  if (!['barrel', 'cistern'].includes(R.waterVessel)) bad(`${k}: invalid waterVessel '${R.waterVessel}'`);
+
+  // Non-sued regions: full localization checks
+  if (k !== 'sued') {
+    if (!R.intro) bad(`${k}: missing REG.intro`);
+    if (typeof R.g0 !== 'function') bad(`${k}: missing g0()`);
+    else {
+      const g0 = R.g0();
+      if (!g0.deko || !g0.deko.length) bad(`${k}: g0() has no starting deko`);
+      g0.trees.forEach((t) => { if (!obstKeys.has(t.art)) bad(`${k}: g0 tree unknown art '${t.art}'`); });
+      g0.beds.forEach((b) => b.rows.forEach((row) => [...row].forEach((ch) => {
+        if (ch !== '.' && !cropKeys.has(ch)) bad(`${k}: g0 bed '${b.id}' unknown crop '${ch}'`);
+      })));
+      ok(`${k}: g0() layout, trees (${g0.trees.map((t) => t.art).join(', ')}), and ${g0.beds.length} beds valid`);
+    }
+    if (!Array.isArray(R.recipes) || R.recipes.length < 6) bad(`${k}: fewer than 6 regional recipes`);
+    else {
+      R.recipes.forEach(([id, , ing]) => Object.keys(ing).forEach((ck) => {
+        if (!cropKeys.has(ck)) bad(`${k}: recipe '${id}' uses unknown crop '${ck}'`);
+      }));
+      ok(`${k}: ${R.recipes.length} recipes valid`);
+    }
+    if (!Array.isArray(R.goals) || R.goals.length < 10) bad(`${k}: fewer than 10 regional goals`);
+    else {
+      const gids = new Set(R.goals.map((g) => g[0]));
+      ['korbT', 'folge', 'fleiss'].forEach((req) => { if (!gids.has(req)) bad(`${k}: goals missing HATGOAL id '${req}'`); });
+      if (Array.isArray(R.chapters)) R.chapters.forEach(([nm, ids]) => ids.forEach((id) => { if (!gids.has(id)) bad(`${k}: chapter '${nm}' references missing goal '${id}'`); }));
+      ok(`${k}: ${R.goals.length} regional goals valid`);
+    }
+    if (!R.chr || !R.chr.def) bad(`${k}: missing chr.def standard regional outfit`);
+    const missingSay = sayKeys.filter((sk) => !R.say || !R.say[sk]);
+    if (missingSay.length) bad(`${k}: missing say keys: ${missingSay.join(', ')}`);
+    else ok(`${k}: 100% SAYS coverage (${sayKeys.length}/${sayKeys.length} + rast from pause)`);
+  }
+}
+
+// 4. Keine hartkodierten deutschen figDo()-Strings
+for (const f of fs.readdirSync(JS_DIR).filter((x) => x.endsWith('.js'))) {
+  read(f).split('\n').forEach((ln, i) => {
+    if (/\bfigDo\([^)]*['"][A-ZÄÖÜ]/.test(ln)) bad(`Hardcoded German figDo in ${f}:${i + 1}: ${ln.trim()}`);
+  });
+}
+
+if (fail.length) {
+  console.error(`\nFAILED (${fail.length} issue(s))`);
+  process.exit(1);
+}
+console.log('\nALL REGION CHECKS PASSED!');

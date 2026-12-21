@@ -39,8 +39,11 @@ const objDef = (k) => {
   }
   if (k === 'tonne') {
     const v = Math.round(SIM.tank[q]), cap = Math.round(SIM.cap ? SIM.cap[q] : TANK);
-    return { t: GARD.tank2 ? 'Regentonnen' : 'Regentonne', i: tankWord(d)[0].toUpperCase() + tankWord(d).slice(1) + ': ' + v + ' von ' + cap + ' l.' + (GARD.crack ? ' Die Tonne hat einen Frostriss.' : ''),
-      a: [cz ? ['water', 'Gießkanne füllen', v > 5] : null, ['tank2', GARD.tank2 ? 'Zweite Tonne abbauen' : 'Zweite Tonne aufstellen', true]].filter(Boolean) };
+    const nm1 = regLbl('tank', 'Regentonne'), nm2 = regLbl('tankPl', 'Regentonnen');
+    const crk = regLbl('tankCrack', ' Die Tonne hat einen Frostriss.');
+    const t2a = regLbl('tank2Add', 'Zweite Tonne aufstellen'), t2d = regLbl('tank2Del', 'Zweite Tonne abbauen');
+    return { t: GARD.tank2 ? nm2 : nm1, i: tankWord(d)[0].toUpperCase() + tankWord(d).slice(1) + ': ' + v + ' von ' + cap + ' l.' + (GARD.crack ? crk : ''),
+      a: [cz ? ['water', 'Gießkanne füllen', v > 5] : null, ['tank2', GARD.tank2 ? t2d : t2a, true]].filter(Boolean) };
   }
   if (k === 'shed') {
     return { t: 'Schuppen', i: GARD.build ? buildLine(GARD.build) : 'Hier liegen Gießkanne, Kompostgabel, Mäher, Leiter und Saatgut.',

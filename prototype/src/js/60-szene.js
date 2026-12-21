@@ -121,7 +121,7 @@ const buildTree3 = (t, G) => {
   });
   if (age < 3 || ul.pfahl) { const p = stick(lam(OBSTK.pfahl), new THREE.Vector3(0.09, 0, 0.04), UP, stem + 0.45, 0.018); T.g.add(p); T.segs.push([0.09, 0, 0.04, 0.09, stem + 0.45, 0.04, 0.018, 0.018, 'p']); }
   // Früchte auf der Unterseite der Laubballen
-  const sp = OBST[t.art], fr = t.art === 'kirsche' ? 0.026 : t.art === 'zwetschge' ? 0.036 : 0.052;
+  const sp = OBST[t.art], fr = sp.fruitS || (t.art === 'kirsche' ? 0.026 : t.art === 'zwetschge' ? 0.036 : 0.052);
   for (let q = 0; q < 36 && T.balls.length; q++) { const b = T.balls[(q * 7) % T.balls.length], th = rnd() * Math.PI * 2, ph = 1.2 + rnd() * 1.4, v = new THREE.Vector3(Math.cos(th) * Math.sin(ph), Math.cos(ph), Math.sin(th) * Math.sin(ph)).multiplyScalar(b.userData.s * 0.95); const m = new THREE.Mesh(unitFruit, T.fruitM); m.position.copy(b.position).add(v); m.visible = false; T.g.add(m); T.fruits.push({ p: m.position.clone(), s: fr, m }); }
   // Früchte: solange der Baum voll sichtbar ist, zeichnet eine InstancedMesh alle in einem Aufruf (statt bis zu 36). Ist der Baum durchscheinend
   // (Figur oder Beet davor), kommen die Einzelkugeln zum Zug: halbdurchsichtige Teile müssen einzeln nach Tiefe sortiert werden, sonst ändert sich das Bild.
@@ -136,18 +136,22 @@ const fruitMode = (T) => { const tr = T.fruitM.transparent; T.fruitI.visible = !
 const treeLook3 = (t, d) => {
   const T = TREES3[t.id], r = TSIM[t.id]; if (!T || !r) return null;
   const q = Math.max(1, Math.min(366, Math.floor(d))), lf = r.leaf[q], sp = OBST[t.art];
-  const tLeafBase = (typeof REG !== 'undefined' && REG && REG.props && REG.props.treeLeaf) || OBSTK.laub;
+  const tLeafBase = sp.leafCol || (typeof REG !== 'undefined' && REG && REG.props && REG.props.treeLeaf) || OBSTK.laub;
   let col = tLeafBase, sc = 0;
   const bl = q >= r.bloom - 3 && q <= r.bloom + 7 && r.grp.some((g) => g.surv > 0.05);
   if (bl) sc = Math.max(0.7, lf);
-  else if (lf > 0.01) { col = q < seas('laubJungBis') ? lerpC(OBSTK.laubJung, tLeafBase, SS(r.bloom, r.bloom + 30, q)) : q > seas('laubHerbstVon') ? lerpC(OBSTK.laubHerbst1, OBSTK.laubHerbst2, 1 - lf) : tLeafBase; if (r.scab[q] > 0.12 && q > seas('schorfFleckVon')) col = lerpC(col, OBSTK.schorf, Math.min(0.6, r.scab[q])); sc = 0.55 + 0.45 * lf; }
+  else if (lf > 0.01) {
+    if (sp.evergreen) { col = tLeafBase; sc = 0.86 + 0.14 * lf; }
+    else { col = q < seas('laubJungBis') ? lerpC(OBSTK.laubJung, tLeafBase, SS(r.bloom, r.bloom + 30, q)) : q > seas('laubHerbstVon') ? lerpC(OBSTK.laubHerbst1, OBSTK.laubHerbst2, 1 - lf) : tLeafBase; sc = 0.55 + 0.45 * lf; }
+    if (r.scab[q] > 0.12 && q > seas('schorfFleckVon')) col = lerpC(col, OBSTK.schorf, Math.min(0.6, r.scab[q]));
+  }
   T.crownM.color.set(col); T.lightM.color.set(col).multiplyScalar(1.18); T.balls.forEach((b) => { b.visible = sc > 0.01; b.scale.setScalar(b.userData.s * sc); });
   T.blosI.visible = bl; if (bl) { const k = SS(r.bloom - 6, r.bloom - 1, q) * (1 - SS(r.bloom + 4, r.bloom + 8, q)); T.crownM.color.set(lerpC(OBSTK.blueteKrone, sp.blos, k * 0.2)); T.lightM.color.set(lerpC(OBSTK.blueteKroneHell, sp.blos, k * 0.3)); T.blosM.color.set(sp.blos); placeBlos(T); }
   // Früchte
   let n = 0, ripe = 0; r.grp.forEach((g) => { if (q < r.bloom + 25 || q > g.hw[1]) return; const left = 1 - cl01((q - g.hw[0]) / Math.max(1, g.hw[1] - g.hw[0])); n += g.n * left; ripe = Math.max(ripe, SS(g.hw[0] - 30, g.hw[0], q)); });
   const show = n > 0 ? Math.min(36, Math.max(1, Math.round(n > 36 ? 12 + Math.sqrt(n) : n))) : 0, grow = SS(r.bloom + 25, r.bloom + 25 + 0.7 * (r.grp[0].hw[0] - r.bloom - 25), q);
   T.fruitM.color.set(lerpC(sp.unripe, sp.col, ripe));
-  { const nf = Math.min(show, T.fruits.length); bQ.identity(); for (let i = 0; i < nf; i++) { const f = T.fruits[i], s2 = f.s * (0.35 + 0.65 * grow), s3 = s2 * (t.art === 'birne' ? 1.3 : 1); bS.set(s2, s3, s2); T.fruitI.setMatrixAt(i, bM.compose(f.p, bQ, bS)); f.m.scale.set(s2, s3, s2); } T.fruitI.count = nf; T.fruitI.instanceMatrix.needsUpdate = true; T.fruitN = nf; fruitMode(T); }
+  { const nf = Math.min(show, T.fruits.length), fsy = sp.fruitSy || (t.art === 'birne' ? 1.3 : 1); bQ.identity(); for (let i = 0; i < nf; i++) { const f = T.fruits[i], s2 = f.s * (0.35 + 0.65 * grow), s3 = s2 * fsy; bS.set(s2, s3, s2); T.fruitI.setMatrixAt(i, bM.compose(f.p, bQ, bS)); f.m.scale.set(s2, s3, s2); } T.fruitI.count = nf; T.fruitI.instanceMatrix.needsUpdate = true; T.fruitN = nf; fruitMode(T); }
   T.ws.forEach((w) => { w.visible = true; });
   const g = treeGeoAt(t, q); return { x: t.x, z: t.z, cy: g.cy, r: g.r * (lf > 0.02 ? 0.75 + 0.25 * lf : 0), H: g.H, T };
 };
@@ -168,15 +172,26 @@ const potG = new THREE.Group(); { const pot = new THREE.Mesh(new THREE.CylinderG
 // Nisthilfe für Mauerbienen am Schuppen: Kasten mit hohlen Stängeln
 const hotelM = new THREE.Group(); { const bx = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.2, 0.08), lam(SZC.hotelKasten)); hotelM.add(bx); const tube = lam(SZC.hotelRoehre); for (let q = 0; q < 9; q++) { const c = new THREE.Mesh(new THREE.CircleGeometry(0.022, 10), tube); c.position.set(-0.08 + (q % 3) * 0.08, -0.06 + Math.floor(q / 3) * 0.06, 0.041); hotelM.add(c); } } hotelM.visible = false; propsG.add(hotelM);
 const BARC = (typeof REG !== 'undefined' && REG && REG.props) || {};
-const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.24, 0.8, 20), [lam(BARC.barrel || SZC.fassDaube), lam(BARC.barrelRim || SZC.fassReif), lam(BARC.barrel || SZC.fassDaube)]); barrel.position.set(BARREL.x, 0.4, BARREL.z); propsG.add(barrel);
-const barrelTop = new THREE.Mesh(new THREE.CircleGeometry(0.23, 20), lam(BARC.barrelTop || BARC.barrelRim || SZC.fassDeckel));
+const isCistern = typeof REG !== 'undefined' && REG && REG.waterVessel === 'cistern';
+const barrelGeo = isCistern ? new THREE.BoxGeometry(0.62, 0.72, 0.62) : new THREE.CylinderGeometry(0.27, 0.24, 0.8, 20);
+const barrelMat = isCistern ? lam(BARC.cistern || '#cfc3a8') : [lam(BARC.barrel || SZC.fassDaube), lam(BARC.barrelRim || SZC.fassReif), lam(BARC.barrel || SZC.fassDaube)];
+const barrel = new THREE.Mesh(barrelGeo, barrelMat); barrel.position.set(BARREL.x, isCistern ? 0.36 : 0.4, BARREL.z); propsG.add(barrel);
+const barrelTop = isCistern
+  ? new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.07, 0.68), lam(BARC.barrel || '#b55d3a'))
+  : new THREE.Mesh(new THREE.CircleGeometry(0.23, 20), lam(BARC.barrelTop || BARC.barrelRim || SZC.fassDeckel));
+if (isCistern) {
+  const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.2, 0.04, 16), lam(BARC.barrelTop || '#6e8c96'));
+  lid.position.set(0, 0.395, 0); barrel.add(lid);
+  const rim = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.08, 0.66), lam(BARC.wallBase || '#8f826a'));
+  rim.position.set(0, -0.32, 0); barrel.add(rim);
+}
 // Riss in der Tonne (zwei Seiten, damit man ihn aus jeder Richtung sieht)
 const crackM = new THREE.Group(); { const m = new THREE.LineBasicMaterial({ color: SZC.fassRing }); [0, Math.PI / 2, Math.PI, -Math.PI / 2].forEach((a) => { const pts = [[0, 0.32], [0.03, 0.22], [-0.01, 0.12], [0.025, 0.02], [-0.005, -0.08]].map(([u, v]) => new THREE.Vector3(Math.sin(a) * 0.268 + Math.cos(a) * u, v, Math.cos(a) * 0.268 - Math.sin(a) * u)); crackM.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), m)); }); }
 crackM.visible = false; barrel.add(crackM);
-barrelTop.rotation.x = -Math.PI / 2; barrelTop.position.set(BARREL.x, 0.79, BARREL.z); propsG.add(barrelTop);
+if (isCistern) { barrelTop.position.set(BARREL.x, 0.72, BARREL.z); } else { barrelTop.rotation.x = -Math.PI / 2; barrelTop.position.set(BARREL.x, 0.79, BARREL.z); } propsG.add(barrelTop);
 // zweite Regentonne (Ausbau): steht hinter der ersten an der Schuppenwand, unten mit einem Schlauch verbunden
 const barrel2 = new THREE.Mesh(barrel.geometry, barrel.material), barrelTop2 = new THREE.Mesh(barrelTop.geometry, barrelTop.material);
-barrelTop2.rotation.x = -Math.PI / 2; propsG.add(barrel2); propsG.add(barrelTop2);
+if (!isCistern) barrelTop2.rotation.x = -Math.PI / 2; propsG.add(barrel2); propsG.add(barrelTop2);
 const hose2 = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.3, 8), lam(SZC.fassSchlauch)); hose2.rotation.x = Math.PI / 2; propsG.add(hose2);
 const BARREL2 = { x: 0, z: 0 };
 // ---------- Beete ----------

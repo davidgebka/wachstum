@@ -2,7 +2,7 @@
 // Nur Bild und Klang von R7 sind Japan; alles andere (Saatfenster, Vögel, Katzen, Haustiere, Wildtiere) kommt vorläufig von
 // Süddeutschland. wip: in keinem Menü wählbar, nur über __api.switchRegion('jp'). Das Paket entsteht in REGDEF (siehe 14-regionen.js).
 REGDEF.jp = (S) => ({
-  ...S, wip: true, n: 'Japan', loc0: 'tokio',
+  ...S, wip: true, ownLook: true, n: 'Japan', gardenName: '東北の畑', loc0: 'tokio',
   // Hütte: dunkles Holz, Ziegel mit glatten Kanten (Kawara); Schiebetür und Veranda gibt es im Baukasten noch nicht
   shed: {
     wall: ['holz'], roof: ['sattel', 'pult'], cover: ['kawara', 'holz'], door: ['einfach'], win: ['kein', 'klein'],

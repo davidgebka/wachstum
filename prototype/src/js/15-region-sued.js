@@ -13,7 +13,15 @@
 // Rasen nach Würmern), beere (pickt Beeren und Kirschen; Mönchsgrasmücke und Gimpel auch an der Hecke), kohl (frisst Kohlblätter),
 // nektar (trinkt Nektar). In Süddeutschland haben kohl und nektar niemand. pl: Mehrzahl für Sätze („Nistkasten für Meisen“)
 REGIONS.sued = {
-  n: 'Süddeutschland', loc0: 'ulm',
+  n: 'Süddeutschland', gardenName: 'Mein Stückle', loc0: 'ulm',
+  trees: ['apfel', 'birne', 'kirsche', 'zwetschge'],
+  crops: ['T', 'b', 'M', 'B', 'K', 'C', 'Z', 'S', 'P', 'Q', 'R', 'L', 'E', 'F', 'G', 'U', 'Y', 'D', 'N', 'J', 'X', 'A', 'H', 'V', 'I', 'c', 't', 's', 'm'],
+  waterVessel: 'barrel',
+  labels: {
+    tank: 'Regentonne', tankPl: 'Regentonnen',
+    tankCrack: ' Die Tonne hat einen Frostriss.',
+    tank2Add: 'Zweite Tonne aufstellen', tank2Del: 'Zweite Tonne abbauen'
+  },
   // Pflanz- bzw. Saatfenster (Tag im Jahr), Mittelwerte aus Aussaatkalendern
   win: { T: [130, 165], b: [135, 175], M: [90, 165], B: [125, 190], G: [90, 250], K: [85, 210], E: [160, 205], C: [80, 165], Z: [70, 110], S: [75, 235], F: [215, 270], P: [95, 135], Q: [130, 160], R: [1, 1], L: [110, 170], U: [135, 165], Y: [130, 165], D: [70, 245], N: [70, 110], J: [80, 190], X: [95, 200], A: [100, 175], H: [75, 130], V: [110, 170], I: [140, 165], c: [90, 260], t: [100, 250], s: [100, 250], m: [90, 260] },
   // Katzen aus der Nachbarschaft: wer an einem Besuchstag kommt, hängt fest an Tag und Jahr. p = Gewicht in Prozent (Summe 100),
@@ -66,9 +74,15 @@ REGIONS.sued = {
   },
   // Regionale Requisitenfarben (A1, E18): jede Region wählt ihre Regentonnen-/Zisternenfarben selbst
   props: { barrel: '#3d6597', barrelRim: '#2a476d', scareCoats: ['#3d6597', '#3d862c', '#d45c2a', '#8c5530'], scareHats: ['#ecd49a', '#6e4226', '#2e6b22'] },
+  deko: {
+    plastikstuhl: { n: 'Gartenstuhl', c: '#f2eee6', c2: '#cfc8b8' },
+    holzbank: { n: 'Holzbank', c: '#9e744c', c2: '#7a5636' },
+    metalltisch: { n: 'Metalltisch', c: '#6f7c78', c2: '#4e5955' },
+    dusche: { n: 'Außendusche', c: '#c8b28e', c2: '#5f7078' }
+  },
   chr: { hats: [] },
-  // Umgebungsgeräusche (92-klang.js): heute klingen nur Vögel, Regen und Arbeit; die Kirchenglocken kommen später
-  amb: [],
+  // Umgebungsgeräusche (92-klang.js): ferne Dorfkirche und abends Grillen im Sommer
+  amb: [{ k: 'glocke', von: 1, bis: 366, p: 0.45 }, { k: 'grille', von: 155, bis: 260, p: 1.4 }],
   // Sprüche nach Schlüssel (64-sprueche.js): keine Änderungen
   say: {},
   // ---- Wasserquellen (A4, Etappe 1b): Liste mit Eigenschaften, gelesen von 46-strom.js und 40-simulation.js ----

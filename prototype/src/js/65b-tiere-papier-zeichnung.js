@@ -84,6 +84,7 @@ const drawBirdP = (g, C, G, pose, f) => {
   const beak = (hx, hy, peck) => { const b = peck ? (C.bk === 'lang' ? [[hx + 4, hy + 1], [hx + 10, hy + 10], [hx + 2, hy + 4]] : [[hx + 4, hy + 1], [hx + 8, hy + 7], [hx + 2, hy + 4]])
       : C.bk === 'dick' ? [[hx + 4.5, hy - 2.8], [hx + 10, hy + 0.4], [hx + 4.5, hy + 3]] : C.bk === 'lang' ? [[hx + 5, hy - 1.4], [hx + 14, hy + 0.6], [hx + 5, hy + 1.8]] : [[hx + 5, hy - 1.5], [hx + 11, hy + 0.5], [hx + 5, hy + 1.8]]; poly(g, C.beak, b); };
   const kopf = (hx, hy, r) => {
+    if (C.crest) poly(g, C.crest, [[hx - 6, hy - 3], [hx - 10, hy - 12], [hx - 4, hy - 10], [hx - 1, hy - 13], [hx + 3, hy - 9], [hx + 2, hy - 3]]);
     ell(g, hx, hy, 6.9 * r, 6.4 * r, C.head);
     if (C.cap) { g.save(); g.beginPath(); g.ellipse(hx, hy, 6.9 * r, 6.4 * r, 0, 0, 7); g.clip(); g.fillStyle = C.cap; g.fillRect(hx - 8, hy - 8, 16, 7.2); g.restore(); }
     if (C.nape) ell(g, hx - 5, hy - 1.5, 2.4, 2.2, C.nape);

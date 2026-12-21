@@ -4,25 +4,28 @@
 // geprüften italienischen Sprechblasen (E7/E9). Menüs bleiben auf Deutsch.
 REGDEF.lig = (S) => ({
   ...S, wip: false, ownLook: true, n: 'Ligurien', gardenName: 'Orto sulla fascia', loc0: 'genua',
+  trees: ['olive', 'feige', 'zitrone', 'birne'],
+  crops: ['T', 'b', 'a', 'f', 'e', 'r', 'o', 'Y', 'U', 'I', 'H', 'B', 'A', 'S', 'E', 'C', 'Z', 'L', 'D', 'N', 'J', 'M', 'R', 't', 's', 'm'],
+  waterVessel: 'cistern',
+  pergola: { x: 2.95, z: 1.15, w: 2.3, d: 1.8, h: 1.82, wood: '#7d6245', leaf: '#637e4a', leaf2: '#7c9660' },
+  labels: {
+    tank: 'Zisterne (Cisterna)', tankPl: 'Zisternen',
+    tankCrack: ' Die Zisterne hat einen Riss im Putz.',
+    tank2Add: 'Zweite Zisterne anlegen', tank2Del: 'Zweite Zisterne schließen'
+  },
   // Eigener ligurischer Startgarten (vollständig verschieden von Süddeutschland!):
-  // Lange, schmale Küstenterrasse (10,2 × 5,2 m), Steinschuppen im Nordwesten, ein dezenter Kompost im Schatten,
-  // Kiespromenade als Ost-West-Achse, kleiner Sitzplatz im Osten mit Steinbank, Mosaiktisch & Eisenstuhl,
-  // vier mediterrane Beete (Basilico & Pomodori, Zucchini & Cipolle, Erbe & Orto Invernale, Fave & Fragole).
+  // Lange, schmale Küstenterrasse (10,2 × 5,2 m), Taggiasca-Olive, Sfusato-Zitrone & Dottato-Feige,
+  // Steinschuppen im Nordwesten, Kalkstein-Zisterne, ein dezenter Kompost im Schatten,
+  // Kiespromenade als Ost-West-Achse, schattige Pergola-Piazza im Osten mit Steinbank, Mosaiktisch & Eisenstuhl,
+  // vier mediterrane Beete inkl. Artischocke, Fenchel, Aubergine, Rosmarin & Oregano.
   g0: () => ({
     name: 'Orto sulla fascia',
     lawn: { w: 10.2, d: 5.2 },
     loc: 'genua',
     trees: [
-      Object.assign(plum0(), { id: 'O1', x: -3.8, z: -1.45 }),
-      Object.assign(tree0(), {
-        id: 'O2', art: 'birne', v: 'williams', ul: 'saem', x: 3.95, z: -1.25, py: 2016,
-        s: { age: 9, stim: 0, inoc: 0.4, pop: 0.5, mon: 0.3, G: [
-          { az: 0, a: 8, L: 1.8, d: 0.8, ws: 1, fw: 4, v: 'williams', bud: 1.0 },
-          { az: 75, a: 45, L: 1.15, d: 0.9, ws: 1, fw: 4, v: 'williams', bud: 1.0 },
-          { az: 195, a: 48, L: 1.2, d: 0.85, ws: 0, fw: 4, v: 'williams', bud: 1.0 },
-          { az: 300, a: 42, L: 1.1, d: 0.85, ws: 1, fw: 4, v: 'williams', bud: 1.0 }
-        ] }
-      })
+      olive0(),
+      lemon0(),
+      fig0()
     ],
     shed: {
       x: -2.25, z: -1.55,
@@ -30,16 +33,16 @@ REGDEF.lig = (S) => ({
     },
     heap: { x: -4.25, z: 1.45 },
     // kein heap2 — schlanke Terrasse!
-    // Langer Terrassen-Kiesweg (Ost-West-Achse) mit kleiner Piazza im Osten für die Mokka-Pause
+    // Langer Terrassen-Kiesweg (Ost-West-Achse) mit kleiner Pergola-Piazza im Osten für die Mokka-Pause
     paths: [
       [-0.3, 0.05, 8.4, 0.55],
       [-2.25, -0.55, 0.65, 1.2],
       [2.95, 1.15, 2.4, 1.9]
     ],
     beds: [
-      { id: 'I', name: 'Basilico & Pomodori', x: 0.25, z: -1.45, type: 'boden', h: 0.14, wc: 56, n0: 9, minr: 0.06, rows: ['TTTTT', 'bTbTb', 'bbbbb', 'TTTTT'] },
-      { id: 'II', name: 'Zucchini & Cipolle', x: 2.15, z: -1.45, type: 'boden', h: 0.12, wc: 58, n0: 8, minr: 0.06, rows: ['Y.Y.Y', 'ZZZZZ', 'Y.Y.Y', 'ZZmZZ'] },
-      { id: 'III', name: 'Erbe & Orto Invernale', x: -2.25, z: 1.45, type: 'boden', h: 0.16, wc: 54, n0: 7, minr: 0.07, rows: ['AAAAAA', 'SSSSSS', 'NNccss', 'ttmmmm'] },
+      { id: 'I', name: 'Basilico & Pomodori', x: 0.25, z: -1.45, type: 'boden', h: 0.14, wc: 56, n0: 9, minr: 0.06, rows: ['TTTTT', 'bTbTb', 'bbbbb', 'eTeTe'] },
+      { id: 'II', name: 'Zucchini & Melanzane', x: 2.15, z: -1.45, type: 'boden', h: 0.12, wc: 58, n0: 8, minr: 0.06, rows: ['Y.Y.Y', 'ZZZZZ', 'e.e.e', 'ZZoZZ'] },
+      { id: 'III', name: 'Carciofi, Finocchi & Erbe', x: -2.25, z: 1.45, type: 'boden', h: 0.16, wc: 54, n0: 7, minr: 0.07, rows: ['a.a.a.', 'ffffff', 'rrssmm', 'ooAAtt'] },
       { id: 'IV', name: 'Fave & Fragole', x: 0.25, z: 1.45, type: 'boden', h: 0.12, wc: 56, n0: 7, minr: 0.065, rows: ['HHHHHH', 'RRRRRR', 'BBBBBB', 'RMRRMR'] }
     ],
     deko: [
@@ -55,7 +58,8 @@ REGDEF.lig = (S) => ({
     E: [180, 250], C: [50, 190], Z: [35, 120], S: [30, 290], F: [230, 310], P: [65, 130],
     Q: [105, 165], R: [1, 1], L: [75, 190], U: [105, 175], Y: [100, 180], D: [35, 290],
     N: [25, 120], J: [50, 220], X: [65, 215], A: [60, 220], H: [40, 140], V: [75, 195],
-    I: [110, 175], c: [60, 290], t: [60, 290], s: [60, 290], m: [60, 290]
+    I: [110, 175], c: [60, 290], t: [60, 290], s: [60, 290], m: [60, 290],
+    a: [1, 1], f: [185, 260], e: [110, 170], r: [1, 1], o: [1, 1]
   },
   // Nachbarschaftskatzen (aus docs/regionen/ligurien.txt)
   cats: [
@@ -141,10 +145,42 @@ REGDEF.lig = (S) => ({
     ]
   },
   intro: 'Benvenuto in Ligurien! Dein Orto liegt auf einer Steinterrasse (fascia) über dem Meer. Im Sommer ist das Wasser der Zisterne knapp — mulche gut und gieße sparsam.',
-  // Regionale Pause (A5): Mokka & Focaccia im Schatten der Oliven
+  // Wildtiere der ligurischen Terrassen (Mauereidechse an der Trockenmauer, Riccio/Igel, Sommer-Zikaden)
+  fauna: {
+    schnecke: { k: 'igel', n: 'Riccio (Igel)', pl: 'Igel', a: 'Ein', d: 'Der', t: 'Der Igel (riccio) streift nachts unter der Trockenmauer und den Oliven herum und frisst Schnecken.' },
+    mauer: { k: 'lucertola', n: 'Mauereidechse (Lucertola)', pl: 'Mauereidechsen', a: 'Eine', d: 'Die', t: 'Die Mauereidechse (Podarcis muralis) sonnt sich tagsüber auf den warmen Kalksteinen der Trockenmauer.' },
+    laut: { k: 'cicala', n: 'Zikade (Cicala)', pl: 'Zikaden', a: 'Eine', d: 'Die', t: 'Von Juni bis September singen die Zikaden in den Olivenbäumen.' }
+  },
+  // 23 charakteristische Vogelarten Liguriens (Küste, Olivenhain, Macchia & Zugvögel; docs/regionen/ligurien.txt)
+  birds: [
+    { k: 'gabbiano', n: 'Mittelmeermöwe (Gabbiano)', p: regYr(0.85, 0.85), wo: 'luft', pt: 1, t: 'Die Mittelmeermöwe kreist das ganze Jahr über dem Küstenbogen und den Oliven-Terrassen.' },
+    { k: 'amsel', n: 'Amsel (Merlo)', ro: ['wurm', 'beere'], pl: 'Amseln', p: regYr(0.95, 0.92), wo: 'boden', pt: 1, t: 'Die Amsel (merlo) sucht im milden Winter und Frühjahr nach Würmern und im Herbst nach Feigen und Oliven.' },
+    { k: 'meise', n: 'Kohlmeise (Cinciallegra)', ro: ['laus'], pl: 'Meisen', p: regYr(0.85, 0.9), wo: 'sitz', fh: 1, pt: 1, t: 'Die Kohlmeise brütet gern in Höhlen alter Olivenbäume und räumt Blattläuse ab.' },
+    { k: 'blaumeise', n: 'Blaumeise (Cinciarella)', p: regYr(0.75, 0.85), wo: 'sitz', fh: 1, pt: 1, t: 'Die Blaumeise turnt kopfüber in Zitronen- und Olivenkronen auf der Jagd nach Insekten.' },
+    { k: 'italspatz', n: 'Italiensperling (Passera)', p: regYr(0.82, 0.82), wo: 'boden', fh: 1, pt: 1, t: 'Der Italiensperling mit kastanienbrauner Kappe ersetzt in Ligurien den Haussperling.' },
+    { k: 'occhiocotto', n: 'Samtkopfgrasmücke (Occhiocotto)', ro: ['beere'], p: regYr(0.72, 0.72), wo: 'sitz', pt: 2, t: 'Charaktervogel der mediterranen Macchia mit schwarzer Kappe und rotem Augenring.' },
+    { k: 'rotk', n: 'Rotkehlchen (Pettirosso)', p: regYr(0.35, 0.9), wo: 'boden', fh: 1, pt: 1, wg: 1, t: 'Das Rotkehlchen ist im milden ligurischen Winter fast überall an den Terrassen zu sehen.' },
+    { k: 'moench', n: 'Mönchsgrasmücke (Capinera)', ro: ['beere'], p: regYr(0.7, 0.55), wo: 'sitz', pt: 2, t: 'Die Mönchsgrasmücke bleibt an der Riviera häufig den Winter über und nascht gern Feigen.' },
+    { k: 'upupa', n: 'Wiedehopf (Upupa)', p: regMon([4, 5, 6, 7, 8], 0.36, 0), wo: 'boden', pt: 3, t: 'Mit Federhaube und langem Schnabel sucht der Wiedehopf in trockenen Terrassen nach Grillen.' },
+    { k: 'gruccione', n: 'Bienenfresser (Gruccione)', p: regMon([5, 6, 7, 8], 0.25, 0), wo: 'luft', pt: 3, t: 'Leuchtend türkis und kupferrot zieht er im warmen Küstensommer über die Hänge.' },
+    { k: 'stieglitz', n: 'Stieglitz (Cardellino)', p: regYr(0.6, 0.55), wo: 'sitz', fh: 1, pt: 2, t: 'Der Stieglitz pickt Samen aus verblühten Kräutern und Disteln entlang der Mauern.' },
+    { k: 'gruenfink', n: 'Grünfink (Verdone)', p: regYr(0.55, 0.55), wo: 'sitz', fh: 1, pt: 2, t: 'Lebt in Zypressen und Olivenhainen und singt ausdauernd im sonnigen Frühjahr.' },
+    { k: 'rotschw', n: 'Hausrotschwanz (Codirosso)', p: regYr(0.45, 0.65), wo: 'sitz', pt: 2, t: 'Nutzt Ritzen in Trockenmauern und Schuppendächern als Warte und Brutplatz.' },
+    { k: 'star', n: 'Star (Storno)', ro: ['beere'], pl: 'Stare', p: regYr(0.55, 0.72), wo: 'boden', pt: 1, t: 'Im Herbst fallen große Schwärme in die reifen Taggiasca-Oliven ein.' },
+    { k: 'elster', n: 'Elster (Gazza)', p: regYr(0.68, 0.68), wo: 'boden', pt: 1, t: 'Aufmerksam und schlau beobachtet sie den Orto von der Mauerkrone aus.' },
+    { k: 'nebelkraehe', n: 'Nebelkrähe (Cornacchia grigia)', p: regYr(0.55, 0.55), wo: 'boden', pt: 2, t: 'Grau-schwarze Krähe Italiens; sucht im trockenen Boden nach Larven und Olivenresten.' },
+    { k: 'scricciolo', n: 'Zaunkönig (Scricciolo)', p: regYr(0.35, 0.55), wo: 'sitz', pt: 2, t: 'Winziger, lauter Sänger, der durch die Spalten der Trockenmauer schlüpft.' },
+    { k: 'kleiber', n: 'Kleiber (Picchio muratore)', p: regYr(0.3, 0.35), wo: 'stamm', fh: 1, pt: 2, t: 'Klettert kopfüber an alten Oliven- und Feigenstämmen.' },
+    { k: 'specht', n: 'Buntspecht (Picchio rosso)', p: regYr(0.28, 0.32), wo: 'stamm', fh: 1, pt: 2, t: 'Im Frühjahr hämmert er an alten Olivenstämmen in den Hangwäldern.' },
+    { k: 'taube', n: 'Ringeltaube (Colombaccio)', p: regYr(0.5, 0.45), wo: 'boden', pt: 1, t: 'Besucht den Winter-Orto gern, wenn junger Kohl oder Fenchel wächst.' },
+    { k: 'segler', n: 'Mauersegler (Rondone)', p: regMon([4, 5, 6, 7, 8], 0.45, 0), wo: 'luft', pt: 1, t: 'Jagt ab April in schnellen Bögen über den Dächern und Zisternen.' },
+    { k: 'rauchschw', n: 'Rauchschwalbe (Rondine)', p: regMon([3, 4, 5, 6, 7, 8, 9], 0.32, 0), wo: 'luft', pt: 2, t: 'Kehrt schon im März aus dem Süden zurück und segelt tief vor dem Libeccio.' },
+    { k: 'mehlschw', n: 'Mehlschwalbe (Balestruccio)', p: regMon([4, 5, 6, 7, 8, 9], 0.3, 0), wo: 'luft', pt: 2, t: 'Klebt Lehmnester unter Vorsprünge der Steinhäuser und jagt über der Küste.' }
+  ],
+  // Regionale Pause (A5): Mokka & Focaccia im Schatten der Pergola & Oliven
   pause: {
-    n: 'Mokka-Pause', kopf: 'Mokka trinken', ort: ['mauer', 'bank', 'stuhl', 'werkbank', 'schwelle', 'rasenrand'], heiss: ['baum', 'mauer', 'schwelle'], regen: ['werkbank', 'schwelle'], schatten: 24, dauer: [24, 46],
-    essen: ['brot', 'kaese'], trinken: ['apfelsaft'],
+    n: 'Mokka-Pause', kopf: 'Mokka trinken', ort: ['bank', 'stuhl', 'mauer', 'werkbank', 'schwelle', 'rasenrand'], heiss: ['baum', 'mauer', 'schwelle'], regen: ['werkbank', 'schwelle'], schatten: 24, dauer: [24, 46],
+    essen: ['focaccia', 'kaese'], trinken: ['moka'],
     sprueche: [
       'Un bel caffè dalla moka, ci vuole proprio.',
       'All\'ombra degli ulivi si sta benissimo.',
@@ -154,14 +190,15 @@ REGDEF.lig = (S) => ({
       'Acqua preziosa, caffè forte, orto tranquillo.'
     ]
   },
-  // Ligurische Küche (9 Rezepte aus docs/regionen/ligurien.txt Abschnitt 9, an vorhandene Kulturen gebunden)
+  // Ligurische Küche (10 Rezepte, inkl. Artischocke a, Fenchel f, Aubergine e, Rosmarin r, Oregano o)
   recipes: [
     ['pesto', 'Pesto alla genovese', { b: 0.06 }],
-    ['minestrone', 'Minestrone alla genovese', { B: 0.3, Y: 0.5, T: 0.3, P: 0.3 }],
-    ['pasqualina', 'Torta pasqualina', { A: 0.5, s: 0.02 }],
-    ['farinata', 'Farinata di ceci', { Z: 0.05 }],
-    ['sardenaira', 'Sardenaira', { T: 0.5, b: 0.04, Z: 0.05 }],
-    ['preboggion', 'Preboggion-Kräuter', { S: 0.3, A: 0.3, N: 0.3 }],
+    ['minestrone', 'Minestrone alla genovese', { B: 0.3, Y: 0.5, T: 0.3, A: 0.25 }],
+    ['pasqualina', 'Torta pasqualina', { A: 0.4, a: 0.3 }],
+    ['finocchi', 'Finocchi al forno', { f: 0.45, r: 0.02 }],
+    ['melanzane', 'Melanzane alla ligure', { e: 0.8, T: 0.4, o: 0.02 }],
+    ['focaccia_r', 'Focaccia al rosmarino', { r: 0.04 }],
+    ['sardenaira', 'Sardenaira', { T: 0.5, b: 0.04, o: 0.02 }],
     ['fave', 'Fave e pecorino', { H: 0.35 }],
     ['zucchine', 'Zucchine ripiene', { Y: 1.0, b: 0.03 }],
     ['fragole', 'Fragole al limone', { R: 0.3 }]
@@ -171,8 +208,41 @@ REGDEF.lig = (S) => ({
     T: 'I pomodori sono in fiore.',
     R: 'Le fragole fioriscono sul terrazzo.',
     Y: 'Le zucchine hanno grandi fiori gialli.',
-    H: 'Le fave sono in fiore — inverno mite.'
+    H: 'Le fave sono in fiore — inverno mite.',
+    a: 'I carciofi di Perinaldo mostrano i loro boccioli!',
+    e: 'Le melanzane fioriscono al sole.',
+    r: 'Il rosmarino è pieno di api!',
+    o: 'L\'origano profuma tutta la fascia.'
   },
+  // Regionale Ziele (ersetzt Süddeutschland-Ziele; behält HATGOAL-IDs korbT, folge, fleiss)
+  goals: [
+    ['plan', 'Erste Terrassenpläne', 'Ein Beet auf der fascia neu belegt'],
+    ['folge', 'Nachkultur', 'Eine Folgekultur nach der Ernte angehängt'],
+    ['ernte1', 'Erste Ernte', 'Das erste Gemüse vom Orto ist reif'],
+    ['korbT', 'Pomodori-Korb', 'Tomaten selbst geerntet'],
+    ['tomate', 'Rot und reif', 'Die erste Tomate geerntet'],
+    ['kg10', 'Zehn Kilo', '10 kg in einer Saison geerntet'],
+    ['tonne', 'Zisternen-Haushalt', 'Das Beet aus der Zisterne versorgt'],
+    ['tonne2', 'Zweite Zisterne', 'Eine zweite Zisterne angelegt'],
+    ['bienen', 'Macchia-Blüte', 'Sechs Felder blühen gleichzeitig'],
+    ['igel0', 'Riccio-Versteck', 'Laubhaufen unter der Trockenmauer angelegt'],
+    ['katze', 'Mauer-Katze', 'Eine Nachbarskatze gestreichelt'],
+    ['fleiss', 'Fleißig', 'Vierzig Arbeiten auf der Terrasse erledigt'],
+    ['rezept1', 'Ligurische Küche', 'Genug für ein regionales Rezept geerntet'],
+    ['rezepte', 'Cucina ligure', 'Fünf ligurische Rezepte freigeschaltet'],
+    ['baum', 'Terrassenbaum', 'Einen Oliven-, Feigen- oder Zitronenbaum gepflanzt'],
+    ['obst1', 'Eigene Ernte', 'Die ersten Oliven, Feigen oder Zitronen geerntet'],
+    ['vogel5', 'Küstenvögel', 'Fünf ligurische Vogelarten in einem Jahr gesehen'],
+    ['vogel12', 'Ornithologe', 'Zwölf Vogelarten in einem Jahr gesehen'],
+    ['samen', 'Saatgut-Archiv', 'Acht Samentüten gesammelt'],
+    ['jahr2', 'Zweites Jahr', 'Ein ganzes Mittelmeerjahr abgeschlossen']
+  ],
+  chapters: [
+    ['Frühling', ['plan', 'ernte1', 'katze', 'baum', 'bienen']],
+    ['Sommer', ['korbT', 'tomate', 'tonne', 'rezept1', 'fleiss']],
+    ['Herbst', ['folge', 'igel0', 'rezepte', 'obst1', 'kg10']],
+    ['Winter', ['tonne2', 'vogel5', 'vogel12', 'samen', 'jahr2']]
+  ],
   // Möwen vom Meer, im Sommer Zikaden, Kirchenglocken
   amb: [{ k: 'moewe', von: 1, bis: 366, p: 1 }, { k: 'zikade', von: 150, bis: 260, p: 2 }, { k: 'glocke', von: 1, bis: 366, p: 0.3 }],
   // Vollständige, geprüfte italienische Sprechblasen (E7 / E9 — alle 75 SAYS-Schlüssel, null Deutsch-Rückfälle!)

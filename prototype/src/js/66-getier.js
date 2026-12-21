@@ -118,7 +118,14 @@ const BIRDX = {
   specht: { bk: 'lang', w: 0.2 },
   gimpel: { bk: 'dick', w: 0.16, round: 1 },
   bergfink: { bk: 'dick', w: 0.15 },
-  zeisig: { w: 0.12 }
+  zeisig: { w: 0.12 },
+  gabbiano: { bk: 'lang', tl: 1.0, w: 0.44 },
+  occhiocotto: { w: 0.13, tl: 1.25 },
+  upupa: { bk: 'lang', w: 0.24, crest: 1 },
+  gruccione: { bk: 'lang', tl: 1.35, w: 0.2 },
+  nebelkraehe: { bk: 'lang', w: 0.36 },
+  italspatz: { bk: 'dick', w: 0.15 },
+  scricciolo: { w: 0.11, round: 1, tl: 0.7 }
 };
 // Farben je Art aus dem Stil-Paket, dazu Name, Größe und Formmerkmale
 const BIRD = Object.fromEntries(Object.keys(BIRDX).map((k) => [k, Object.assign({}, GETC.voegel[k], BIRDX[k])]));
@@ -130,6 +137,7 @@ const beakPts = (C, hx, hy, peck) => {
 };
 // Kopf mit Kappe, Gesicht, Wange und Auge (für Stand und Flug)
 const birdHead = (g, C, hx, hy, r) => {
+  if (C.crest) { fP(g, C.crest, [[hx - 6, hy - 3], [hx - 10, hy - 12], [hx - 4, hy - 10], [hx - 1, hy - 13], [hx + 3, hy - 9], [hx + 2, hy - 3]]); }
   fE(g, hx, hy, 6.8 * r, 6.2 * r, C.head);
   if (C.cap) { g.save(); g.beginPath(); g.ellipse(hx, hy, 6.8 * r, 6.2 * r, 0, 0, 7); g.clip(); g.fillStyle = C.cap; g.fillRect(hx - 8, hy - 8, 16, 7.2); g.restore(); }
   if (C.nape) fE(g, hx - 5, hy - 1.5, 2.4, 2.2, C.nape);

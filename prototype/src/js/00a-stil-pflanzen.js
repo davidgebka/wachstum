@@ -17,7 +17,7 @@ Object.assign(STYLE.stile.klassisch, {
     // Schatten innerhalb der Formen
     formSchatten: 'rgba(20,40,20,0.13)',
     // Farbe je Kultur (Kurven, Legenden, Pflanzenkarten)
-    kultur: { T: '#e0603f', b: '#2f7d57', M: '#e8902c', B: '#4f9a6a', K: '#8b74c1', C: '#ec7f2f', Z: '#d4a23e', S: '#86b84e', P: '#a8875a', Q: '#d9761f', R: '#d8434f', L: '#4f9c8e', U: '#6fa83a', Y: '#3f8a4a', D: '#d8456a', N: '#2f6b3a', J: '#4f9a3e', X: '#b8c43a', A: '#c9503c', H: '#7cb342', V: '#8e1f45', I: '#d63c2a', c: '#9b6fc4', t: '#8f86a8', s: '#7f9e8a', m: '#2f9e6e' },
+    kultur: { T: '#e0603f', b: '#2f7d57', M: '#e8902c', B: '#4f9a6a', K: '#8b74c1', C: '#ec7f2f', Z: '#d4a23e', S: '#86b84e', P: '#a8875a', Q: '#d9761f', R: '#d8434f', L: '#4f9c8e', U: '#6fa83a', Y: '#3f8a4a', D: '#d8456a', N: '#2f6b3a', J: '#4f9a3e', X: '#b8c43a', A: '#c9503c', H: '#7cb342', V: '#8e1f45', I: '#d63c2a', c: '#9b6fc4', t: '#8f86a8', s: '#7f9e8a', m: '#2f9e6e', a: '#7b8c6b', f: '#9ec488', e: '#5e3568', r: '#5b7a6b', o: '#8a9a5b' },
     // Farbverläufe der Beetkarten: Stickstoff (nA bis nC), Wasser (wA bis wC), Gesundheit (hLeer, hA bis hC)
     nA: '#f3ead2', nB: '#8fbf8a', nC: '#2f6e5e', wA: '#efe1c6', wB: '#9cc4d8', wC: '#2d6d9c', hLeer: '#cfe0b8', hA: '#e8d58a', hB: '#d08a3c', hC: '#7a3b22',
   },
@@ -27,6 +27,9 @@ Object.assign(STYLE.stile.klassisch, {
     birne: { col: '#c9b84a', unripe: '#a8c25a', blos: '#ffffff' },
     kirsche: { col: '#9e1f2c', unripe: '#b8c46a', blos: '#ffffff' },
     zwetschge: { col: '#4f3a78', unripe: '#9ab25a', blos: '#ffffff' },
+    olive: { col: '#3d3448', unripe: '#8b9960', blos: '#eef0dc' },
+    feige: { col: '#5a3958', unripe: '#7ea252', blos: '#dce4c8' },
+    zitrone: { col: '#e8c436', unripe: '#6ea246', blos: '#ffffff' },
     // Laub: Normalton, junges Laub, Herbstverlauf, Schorfflecken; Blütenanflug auf Krone (innen, außen)
     laub: '#6e9e58', laubJung: '#a9cf7a', laubHerbst1: '#cf9f45', laubHerbst2: '#bd7238', schorf: '#7f7a3c', blueteKrone: '#9cbf6a', blueteKroneHell: '#b2d488',
     // Körper: Rinde, Wasserschosse, helles Laub, Bluetenkörper (Anfangsfarbe), Frucht (Anfangsfarbe), Pfahl

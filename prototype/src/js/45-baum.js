@@ -9,7 +9,7 @@ const TACT_T = ['cut', 'thin', 'waterT', 'fleeceT', 'band', 'fall', 'rake', 'mum
 // Blattläuse an den Trieben im Frühjahr (Mehlige Apfelblattlaus, Schwarze Kirschenlaus, Pflaumenläuse). Ameisen melken sie und
 // vertreiben Marienkäfer und Florfliegen; ein Leimring am Stamm hält die Ameisen unten. Danach fressen Meisen, Marienkäfer und
 // Schwebfliegenlarven die Kolonien ab, im Juli wandern die Läuse ab. Anteil befallener Triebspitzen 0–1.
-const LAUSK = { apfel: 1, kirsche: 1, zwetschge: 0.8, birne: 0.6 };
+const LAUSK = { apfel: 1, kirsche: 1, zwetschge: 0.8, birne: 0.6, olive: 0.3, feige: 0.2, zitrone: 0.6 };
 const leimOnEv = (ev, pev, d) => ev.some((e) => e.t === 'leim' && e.d <= d) || (pev || []).some((e) => e.t === 'leim' && e.d >= 270);
 // Vogelfraß an Kirschen (41-schaeden.js): Netz über die Krone ab dem Färben der Früchte, Vogelscheuche in der Nähe
 const netTOn = (ev, d) => ev.some((e) => e.t === 'netT' && e.d <= d);

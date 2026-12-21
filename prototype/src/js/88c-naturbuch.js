@@ -19,7 +19,7 @@ const nbBody = (tab) => {
       }).join('') + '</div>';
   }
   if (tab === 'samen') {
-    const ks = ORDALL.filter((k) => CROP[k]), got = ks.filter((k) => st.seeds[k]);
+    const ks = ORDALL.filter((k) => CROP[k] && (!Array.isArray(REG.crops) || !REG.crops.length || REG.crops.includes(k))), got = ks.filter((k) => st.seeds[k]);
     return '<div class="note"><b>' + got.length + ' von ' + ks.length + '</b> Samentüten gesammelt.</div><div class="seeds">'
       + ks.map((k) => {
         const has = st.seeds[k], c = CROP[k], w = WIN[k];

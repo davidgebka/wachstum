@@ -26,4 +26,5 @@ STYLE.effekte = STYLE.effekte || {}; // Effektwerte je Palette (siehe 00l)
     STYLE._leeren();
   } else name = null;
   STYLE.paletteName = name || 'standard';
+  STYLE.paletteUser = !!(name && !useDefault);
 })();

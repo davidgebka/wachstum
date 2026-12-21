@@ -8,7 +8,10 @@ const OBST = {
   apfel: { n: 'Apfel', baum: 'Apfelbaum', pl: 'Äpfel', k: 'Ap', col: OBSTC.apfel.col, unripe: OBSTC.apfel.unripe, blos: OBSTC.apfel.blos, bloom: 120, chill: 1000, ykg: 4, sizeK: 0.35, scab: 'Apfelschorf', mon: 'frucht', wick: 'Apfelwickler', wf: 1, neigh: 0.5, cut: 'winter', kc: 0.95 },
   birne: { n: 'Birne', baum: 'Birnbaum', pl: 'Birnen', k: 'Bi', col: OBSTC.birne.col, unripe: OBSTC.birne.unripe, blos: OBSTC.birne.blos, bloom: 112, chill: 900, ykg: 3.5, sizeK: 0.3, scab: 'Birnenschorf', mon: 'frucht', wick: 'Apfelwickler', wf: 0.5, neigh: 0.35, cut: 'winter', kc: 0.95 },
   kirsche: { n: 'Sauerkirsche', baum: 'Sauerkirsche', pl: 'Sauerkirschen', k: 'Ki', col: OBSTC.kirsche.col, unripe: OBSTC.kirsche.unripe, blos: OBSTC.kirsche.blos, bloom: 114, chill: 900, ykg: 2.2, sizeK: 0.12, scab: null, mon: 'bluete', wick: null, wf: 0, neigh: 0.5, cut: 'ernte', kc: 0.9 },
-  zwetschge: { n: 'Zwetschge', baum: 'Zwetschgenbaum', pl: 'Zwetschgen', k: 'Zw', col: OBSTC.zwetschge.col, unripe: OBSTC.zwetschge.unripe, blos: OBSTC.zwetschge.blos, bloom: 108, chill: 850, ykg: 3, sizeK: 0.22, scab: null, mon: 'frucht', wick: 'Pflaumenwickler', wf: 0.8, neigh: 0.4, cut: 'winter', kc: 0.9 }
+  zwetschge: { n: 'Zwetschge', baum: 'Zwetschgenbaum', pl: 'Zwetschgen', k: 'Zw', col: OBSTC.zwetschge.col, unripe: OBSTC.zwetschge.unripe, blos: OBSTC.zwetschge.blos, bloom: 108, chill: 850, ykg: 3, sizeK: 0.22, scab: null, mon: 'frucht', wick: 'Pflaumenwickler', wf: 0.8, neigh: 0.4, cut: 'winter', kc: 0.9 },
+  olive: { n: 'Olive', baum: 'Olivenbaum', pl: 'Oliven', k: 'Ol', col: OBSTC.olive.col, unripe: OBSTC.olive.unripe, blos: OBSTC.olive.blos, bloom: 148, chill: 200, chillMin: 120, frostMin: -6, evergreen: true, leafCol: '#7f9370', fruitS: 0.022, fruitSy: 1.25, ykg: 1.8, sizeK: 0.1, scab: null, mon: null, wick: 'Olivenfliege', wf: 0.6, neigh: 0.45, cut: 'winter', kc: 0.65 },
+  feige: { n: 'Feige', baum: 'Feigenbaum', pl: 'Feigen', k: 'Fi', col: OBSTC.feige.col, unripe: OBSTC.feige.unripe, blos: OBSTC.feige.blos, bloom: 132, chill: 150, chillMin: 80, frostMin: -10, leafCol: '#698a4c', fruitS: 0.044, fruitSy: 1.18, ykg: 2.8, sizeK: 0.2, scab: null, mon: null, wick: null, wf: 0, neigh: 0.9, cut: 'winter', kc: 0.8 },
+  zitrone: { n: 'Zitrone', baum: 'Zitronenbaum', pl: 'Zitronen', k: 'Zi', col: OBSTC.zitrone.col, unripe: OBSTC.zitrone.unripe, blos: OBSTC.zitrone.blos, bloom: 118, chill: 0, frostMin: 0, evergreen: true, leafCol: '#4c7b45', fruitS: 0.048, fruitSy: 1.28, ykg: 2.4, sizeK: 0.18, scab: null, mon: null, wick: null, wf: 0, neigh: 0.9, cut: 'ernte', kc: 0.7 }
 };
 // Sorten: bl Blüte in Tagen gegenüber der Art, pl Chromosomensatz (triploide Sorten geben keinen brauchbaren Pollen),
 // sf Selbstfruchtbarkeit, sc Anfälligkeit (Schorf bei Kernobst, Monilia bei Steinobst), alt Neigung zur Alternanz,
@@ -35,6 +38,19 @@ const OSORT = {
   zwetschge: [
     { id: 'hauszwetschge', n: 'Hauszwetschge', bl: 0, pl: 2, sf: 1, sc: 0.6, alt: 1.1, m: 0.03, h: 148, hl: 18, lager: 'zum Backen und Trocknen', note: 'selbstfruchtbar, die klassische Kuchenzwetschge' },
     { id: 'ortenauer', n: 'Ortenauer', bl: -1, pl: 2, sf: 1, sc: 0.4, alt: 1.0, m: 0.035, h: 138, hl: 14, lager: 'zum Backen', note: 'selbstfruchtbar, robust, steinlösend' }
+  ],
+  olive: [
+    { id: 'taggiasca', n: 'Taggiasca', bl: 0, pl: 2, sf: 0.5, sc: 0.25, alt: 1.15, m: 0.003, h: 165, hl: 42, lager: 'eingelegt oder gepresst', note: 'die ligurische Hausolive: mildes Öl, kleine aromatische Früchte, liebt Steinterrassen' },
+    { id: 'maurino', n: 'Maurino', bl: -2, pl: 2, sf: 0.4, sc: 0.2, alt: 0.9, m: 0.003, h: 155, hl: 35, lager: 'eingelegt oder gepresst', note: 'robuster Bestäuber für Taggiasca, etwas kältetoleranter' },
+    { id: 'pendolino', n: 'Pendolino', bl: 1, pl: 2, sf: 0.4, sc: 0.2, alt: 0.95, m: 0.0025, h: 160, hl: 35, lager: 'eingelegt oder gepresst', note: 'überhängender Wuchs, klassischer Pollenspender im Olivenhain' }
+  ],
+  feige: [
+    { id: 'dottato', n: 'Dottato', bl: 0, pl: 2, sf: 1, sc: 0.15, alt: 0.7, m: 0.05, h: 112, hl: 30, lager: 'frisch oder getrocknet', note: 'honigsüß, hellgrüne Schale, verträgt Trockenheit auf der Terrasse' },
+    { id: 'brogiotto', n: 'Brogiotto Nero', bl: 2, pl: 2, sf: 1, sc: 0.2, alt: 0.75, m: 0.055, h: 122, hl: 28, lager: 'frisch genießen', note: 'dunkelviolette, sehr aromatische Herbstfeige aus Ligurien' }
+  ],
+  zitrone: [
+    { id: 'sfusato', n: 'Sfusato (Limone)', bl: 0, pl: 2, sf: 1, sc: 0.25, alt: 0.5, m: 0.14, h: 185, hl: 55, lager: 'lange am Baum', note: 'längliche, dicke, duftende Schale — frostempfindlich ab 0 °C' },
+    { id: 'chinotto', n: 'Chinotto di Savona', bl: 3, pl: 2, sf: 1, sc: 0.2, alt: 0.5, m: 0.055, h: 195, hl: 60, lager: 'kandiert oder eingelegt', note: 'ligurische Spezialität: kleine herb-aromatische Bitterorange' }
   ]
 };
 // Unterlagen: H Endhöhe, R Kronenradius ausgewachsen (m), vig Wuchskraft, cap Wasserspeicher im Wurzelraum (mm),
@@ -57,6 +73,17 @@ const OUL = {
   zwetschge: [
     { id: 'wavit', n: 'Wavit', w: 'schwach', H: 3, R: 1.2, vig: 0.65, cap: 90, ff: 3, stem: 0.6, root: 0.7, form: 'Buschbaum', note: 'bleibt klein, wenig Wurzelausläufer' },
     { id: 'julien', n: 'St. Julien A', w: 'mittelstark', H: 4.5, R: 1.8, vig: 0.95, cap: 130, ff: 4, stem: 1.1, root: 1.0, form: 'Halbstamm', note: 'bewährt, verträgt schwere Böden' }
+  ],
+  olive: [
+    { id: 'terra', n: 'Terrassen-Olive (Wurzelecht)', w: 'mittelstark', H: 4.0, R: 1.9, vig: 0.7, cap: 165, ff: 4, stem: 1.0, root: 1.3, form: 'Olivenbaum', note: 'tiefwurzelnd und extrem trockenheitsfest auf Steinterrassen' },
+    { id: 'topf', n: 'Kompakt (Sämling)', w: 'schwach', H: 2.8, R: 1.2, vig: 0.55, cap: 110, ff: 3, stem: 0.7, root: 0.9, form: 'Kleinbaum', note: 'handliche Größe für schmale fasce' }
+  ],
+  feige: [
+    { id: 'wurzel', n: 'Wurzelecht', w: 'mittelstark', H: 3.8, R: 1.8, vig: 0.85, cap: 140, ff: 3, stem: 0.85, root: 1.2, form: 'Feigenbaum', note: 'robust, treibt bei Frost wieder aus der Basis aus' }
+  ],
+  zitrone: [
+    { id: 'volk', n: 'Volkameriana', w: 'schwach', H: 2.6, R: 1.1, vig: 0.6, cap: 95, ff: 2, stem: 0.6, root: 0.8, form: 'Zitrusbäumchen', note: 'kompakt, sonnige geschützte Mauer empfohlen' },
+    { id: 'macro', n: 'Citrus macrophylla', w: 'mittelstark', H: 3.2, R: 1.35, vig: 0.75, cap: 120, ff: 2, stem: 0.75, root: 0.95, form: 'Halbstamm', note: 'trägt reichlich in milden Küstenlagen' }
   ]
 };
 const sortOf = (art, v) => (OSORT[art] || []).find((x) => x.id === v) || (OSORT[art] || [])[0];
@@ -94,6 +121,37 @@ const plum0 = () => ({
     { az: 180, a: 45, L: 1.0, d: 0.65, ws: 1, fw: 3, v: 'hauszwetschge', bud: 1.0 },
     { az: 300, a: 40, L: 0.95, d: 0.7, ws: 0, fw: 3, v: 'hauszwetschge', bud: 1.0 },
     { az: 200, a: 14, L: 0, d: 0, ws: 0, fw: 0, v: 'hauszwetschge', bud: 0 }
+  ] }
+});
+// Ligurien: Olive (Taggiasca), Zitrone (Sfusato) und Feige (Dottato)
+const olive0 = () => ({
+  id: 'O1', art: 'olive', v: 'taggiasca', ul: 'terra', x: -3.8, z: -1.45, py: 2008,
+  s: { age: 18, stim: 0, inoc: 0.3, pop: 0.4, mon: 0.1, G: [
+    { az: 0, a: 12, L: 1.65, d: 0.85, ws: 1, fw: 4, v: 'taggiasca', bud: 1.0 },
+    { az: 85, a: 48, L: 1.25, d: 0.9, ws: 0, fw: 5, v: 'taggiasca', bud: 1.0 },
+    { az: 200, a: 52, L: 1.3, d: 0.85, ws: 1, fw: 4, v: 'taggiasca', bud: 0.95 },
+    { az: 310, a: 46, L: 1.2, d: 0.9, ws: 0, fw: 4, v: 'taggiasca', bud: 1.0 },
+    { az: 140, a: 18, L: 0, d: 0, ws: 0, fw: 0, v: 'taggiasca', bud: 0 }
+  ] }
+});
+const lemon0 = () => ({
+  id: 'O2', art: 'zitrone', v: 'sfusato', ul: 'volk', x: 3.95, z: -1.25, py: 2019,
+  s: { age: 7, stim: 0, inoc: 0.2, pop: 0.3, mon: 0.1, G: [
+    { az: 0, a: 8, L: 1.2, d: 0.8, ws: 0, fw: 3, v: 'sfusato', bud: 1.0 },
+    { az: 70, a: 42, L: 0.85, d: 0.8, ws: 0, fw: 3, v: 'sfusato', bud: 1.0 },
+    { az: 195, a: 44, L: 0.9, d: 0.75, ws: 0, fw: 3, v: 'sfusato', bud: 1.0 },
+    { az: 300, a: 40, L: 0.85, d: 0.8, ws: 0, fw: 3, v: 'sfusato', bud: 1.0 },
+    { az: 150, a: 14, L: 0, d: 0, ws: 0, fw: 0, v: 'sfusato', bud: 0 }
+  ] }
+});
+const fig0 = () => ({
+  id: 'O3', art: 'feige', v: 'dottato', ul: 'wurzel', x: 4.1, z: -0.35, py: 2016,
+  s: { age: 10, stim: 0, inoc: 0.2, pop: 0.3, mon: 0.1, G: [
+    { az: 0, a: 10, L: 1.35, d: 0.8, ws: 0, fw: 3, v: 'dottato', bud: 1.0 },
+    { az: 80, a: 44, L: 1.05, d: 0.8, ws: 0, fw: 3, v: 'dottato', bud: 1.0 },
+    { az: 205, a: 48, L: 1.0, d: 0.75, ws: 0, fw: 3, v: 'dottato', bud: 1.0 },
+    { az: 310, a: 42, L: 0.95, d: 0.8, ws: 0, fw: 3, v: 'dottato', bud: 1.0 },
+    { az: 120, a: 14, L: 0, d: 0, ws: 0, fw: 0, v: 'dottato', bud: 0 }
   ] }
 });
 // geladene Bäume prüfen: bekannte Art, Sorte und Unterlage, Zahlen begrenzt, höchstens 6 Bäume
