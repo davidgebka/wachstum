@@ -58,8 +58,9 @@ REGIONS.sued = {
       frame: ['#f1ead8', '#3d3f42', '#7d5a3c', '#3f6b52']
     }
   },
-  // Einfassung am Gartenrand: klassischer Jägerzaun (Hecken pflanzt man nach Wunsch selbst dazu)
+  // Einfassung am Gartenrand: klassischer Jägerzaun nur entlang der Nordseite vor der Streuobstwiese
   edge: 'jaegerzaun',
+  edgeSides: ['N'],
   house: { kind: 'sued' },
   // Boden, Wege, Rasen: Erde der Beete (zwei Töne im Wechsel), Wegbelag, Rasen je Jahreszeit (win, spr, sum, dry, aut) und seitlicher Rand
   style: 'papier',

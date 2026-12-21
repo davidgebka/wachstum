@@ -4475,8 +4475,9 @@ REGIONS.sued = {
       frame: ['#f1ead8', '#3d3f42', '#7d5a3c', '#3f6b52']
     }
   },
-  // Einfassung am Gartenrand: klassischer Jägerzaun (Hecken pflanzt man nach Wunsch selbst dazu)
+  // Einfassung am Gartenrand: klassischer Jägerzaun nur entlang der Nordseite vor der Streuobstwiese
   edge: 'jaegerzaun',
+  edgeSides: ['N'],
   house: { kind: 'sued' },
   // Boden, Wege, Rasen: Erde der Beete (zwei Töne im Wechsel), Wegbelag, Rasen je Jahreszeit (win, spr, sum, dry, aut) und seitlicher Rand
   style: 'papier',
@@ -8319,16 +8320,22 @@ const edgeTick = () => {
     if (st.roots || (kind !== 'trockenmauer' && kind !== 'bambus' && kind !== 'jaegerzaun')) return;
     const rp = (typeof REG !== 'undefined' && REG && REG.props) || {};
     const baseCol = rp.wallBase || (EINC.kantenSockel != null ? EINC.kantenSockel : GRD.soil[0]);
-    const sides = ['N', 'W', 'O', 'S'].filter((s) => !hs.includes(s)), soilM = lam(baseCol);
+    const baseSides = Array.isArray(REG.edgeSides) ? REG.edgeSides : ['N', 'W', 'O', 'S'];
+    const sides = baseSides.filter((s) => !hs.includes(s)), soilM = lam(baseCol);
     sides.forEach((s) => {
       const G = edgeSide(kind, s); scene.add(G); EDGE3[s] = G;
       // Erd-/Steinstreifen unter der Einfassung (knapp unter dem Rasen), damit sie sauber aufsitzt
       const g = edgeSeg(s), w = g.dir === 'x' ? Math.abs(g.bx - g.ax) : EDGEW + 0.3, d = g.dir === 'x' ? EDGEW + 0.3 : Math.abs(g.bz - g.az);
       const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.14, d), soilM); m.position.set((g.ax + g.bx) / 2, -0.09, (g.az + g.bz) / 2); EDGESOIL.add(m);
     });
-    // die Ecken des Rasens sind rund: Sockel dahinter füllen
-    const e = GARD.lawn, cx = e.w / 2, cz = e.d / 2;
-    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.14, 0.8), soilM); m.position.set(sx * (cx - 0.3), -0.09, -0.2 + sz * (cz - 0.3)); EDGESOIL.add(m); });
+    // die Ecken des Rasens sind rund: Sockel dahinter nur an belegten Seiten füllen
+    if (sides.length) {
+      const e = GARD.lawn, cx = e.w / 2, cz = e.d / 2;
+      [[-1, -1, 'N', 'W'], [1, -1, 'N', 'O'], [-1, 1, 'S', 'W'], [1, 1, 'S', 'O']].forEach(([sx, sz, s1, s2]) => {
+        if (!sides.includes(s1) && !sides.includes(s2)) return;
+        const m = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.14, 0.8), soilM); m.position.set(sx * (cx - 0.3), -0.09, -0.2 + sz * (cz - 0.3)); EDGESOIL.add(m);
+      });
+    }
   }
   // Seiten zwischen Kamera und Garten werden als saubere niedrige Terrassenkante abgesenkt (keine durchscheinende Klötzchen-Suppe)
   const cd = camDir(st.az, st.el), L = Math.hypot(cd.x, cd.z) || 1;
@@ -8715,13 +8722,6 @@ const buildSuedBackdrop = () => {
     bush.position.set(bx, 0.2, z0 - 0.85);
     houseG.add(bush);
   });
-  // Ferner, dezenter Dorfkirchturm (Süddeutschland-Silhouetten-Akzent passend zur Glocke)
-  const kx = 1.45, kz = z0 - 3.6;
-  const tower = new THREE.Mesh(new THREE.BoxGeometry(0.62, 1.85, 0.62), lam('#e9e2d2'));
-  tower.position.set(kx, 0.92, kz); houseG.add(tower);
-  const spire = new THREE.Mesh(new THREE.ConeGeometry(0.46, 1.15, 4), lam('#8d4f3d'));
-  spire.rotation.y = Math.PI / 4;
-  spire.position.set(kx, 2.4, kz); houseG.add(spire);
 };
 buildHouse();
 

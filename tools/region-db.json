@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "0.28",
-    "generatedAt": "2026-12-21T17:59:36.278Z",
+    "generatedAt": "2026-12-21T18:08:33.628Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -325,6 +325,9 @@
         }
       },
       "edge": "jaegerzaun",
+      "edgeSides": [
+        "N"
+      ],
       "house": {
         "kind": "sued"
       },
@@ -1540,6 +1543,9 @@
         }
       },
       "edge": "keine",
+      "edgeSides": [
+        "N"
+      ],
       "house": {
         "x": 0,
         "w": 4.6,
@@ -3582,6 +3588,9 @@
         }
       },
       "edge": "keine",
+      "edgeSides": [
+        "N"
+      ],
       "house": {
         "kind": "lig",
         "terraceY": 0.34,
