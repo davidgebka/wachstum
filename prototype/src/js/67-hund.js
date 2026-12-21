@@ -138,4 +138,4 @@ const petDog = () => {
   DOG.path = []; DOG.st = 'pet'; DOG.t0 = performance.now(); DOG.heartT = 0;
 };
 const callDog = () => { dogGo(FIG.x + 0.4, FIG.z + 0.2); DOG.st = 'go'; DOG.act = 'sit'; popAt(DOG.x, 0.4, DOG.z, '<b class="wuff">Wuff!</b>'); };
-PETSP.hund.draw = (g, p) => { if (!(HUND.an && HUND.vorschau(g, p))) drawDog(g, p, 'sit', 0); };
+PETSP.hund.draw = (g, p) => { if (!(!(typeof NATIV_TIER_AN !== 'undefined' && NATIV_TIER_AN) && HUND.an && HUND.vorschau(g, p))) drawDog(g, p, 'sit', 0); };

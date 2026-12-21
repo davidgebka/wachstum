@@ -97,7 +97,7 @@ const toolUse = (t, b) => {
   const d = today();
   if (!b) { say(t === 'water' ? 'Zieh die Gießkanne auf ein Beet.' : 'Zieh den Kompost auf ein Beet.'); return false; }
   if (hasAct(t, b.id, d)) { say(t === 'water' ? 'Beet ' + b.id + ' ist heute schon gegossen.' : 'In Beet ' + b.id + ' liegt schon frischer Kompost.'); return false; }
-  if (t === 'comp' && heapLeft(d) < compNeed(b)) { say('Der Komposthaufen ist leer. Im Herbst gibt es neuen.'); return false; }
+  if (t === 'comp' && heapLeft(d) < compNeed(b)) { say(sayV('comp_empty') || 'Der Komposthaufen ist leer. Im Herbst gibt es neuen.'); return false; }
   CMD.act(t, b.id); figDo(bedSpot(b), POSE[t], LINE[t], FX[t], t); return true;
 };
 const toolBedAt = (cx, cy) => { const r = stageEl.getBoundingClientRect(), c = pick(cx - r.left, cy - r.top); return c ? c.b : null; };
@@ -302,7 +302,7 @@ ACT.czWish = () => {
 // ein freies Feld ohne Fruchtfolge-Konflikt suchen, sonst irgendein freies
 const rotFree = (x, d, not) => { let any = null; for (const b of BEDS) { if (b === not) continue; for (const c of b.cells) { if (!czFree(c, d)) continue; if (!rotOf(c, x, st.year)[1]) return c; if (!any) any = c; } } return not ? null : any; };
 let czWant = null;
-ACT.czWishGo = (el) => { const d = Math.floor(st.day), k = el.dataset.ch, c = rotFree(k, d); if (!c) { say('Gerade ist kein Feld frei. Räum ein Beet ab oder warte auf die nächste Ernte.'); return; } czWant = k; czPick = true; czAll = true; focusBed(c.b.n, c.k); renderPanel(); };
+ACT.czWishGo = (el) => { const d = Math.floor(st.day), k = el.dataset.ch, c = rotFree(k, d); if (!c) { say(sayV('no_free_bed') || 'Gerade ist kein Feld frei. Räum ein Beet ab oder warte auf die nächste Ernte.'); return; } czWant = k; czPick = true; czAll = true; focusBed(c.b.n, c.k); renderPanel(); };
 ACT.czGoAlt = (el) => { st.brush = null; updBrushBar(); czWant = el.dataset.ch; czPick = true; czAll = true; focusBed(+el.dataset.b, +el.dataset.k); renderPanel(); };
 const czWishDay = (d) => {
   const w = wishOn(); if (!w) return;

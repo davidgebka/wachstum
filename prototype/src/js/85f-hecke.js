@@ -105,7 +105,7 @@ const hedgeDialog = (side0) => {
     el.querySelectorAll('[data-hs]').forEach((b) => { b.onclick = () => { side = b.dataset.hs; draw(el); }; });
   };
   modal('<div class="kicker">Hecke pflanzen</div><h2 id="dlgT">Welche Hecke, an welcher Seite?</h2><div id="hedgeOpts"></div><div class="note">Gepflanzt wird auf einem Streifen außen am Rasen, als junge Pflanzen von 60 bis 80 cm. Sie wachsen jedes Jahr 40 bis 50 cm, vor allem im Mai und Juni.</div><div class="btnrow"><button class="btn" data-x="hedgeGo">Pflanzen</button></div>',
-    (el) => { draw(el); el.querySelector('[data-x=hedgeGo]').onclick = () => { dlgClose = null; dlg.close(); CMD.hedge(side, kind); hedgeK = ''; toast(HEDGE[kind].n + ' im ' + HSIDE[side] + ' gepflanzt.' + (side !== 'N' ? ' ' + hedgeSideTxt(side, kind) : '')); const g = hedgeSeg(side); if (isCozy()) figDo({ x: Math.max(-GARD.lawn.w / 2 + 0.4, Math.min(GARD.lawn.w / 2 - 0.4, (g.ax + g.bx) / 2)), z: Math.max(-0.2 - GARD.lawn.d / 2 + 0.4, Math.min(-0.2 + GARD.lawn.d / 2 - 0.4, (g.az + g.bz) / 2)) }, 'dig', 'Eine Hecke für die Vögel.', heart, 'hedge'); }; });
+    (el) => { draw(el); el.querySelector('[data-x=hedgeGo]').onclick = () => { dlgClose = null; dlg.close(); CMD.hedge(side, kind); hedgeK = ''; toast(HEDGE[kind].n + ' im ' + HSIDE[side] + ' gepflanzt.' + (side !== 'N' ? ' ' + hedgeSideTxt(side, kind) : '')); const g = hedgeSeg(side); if (isCozy()) figDo({ x: Math.max(-GARD.lawn.w / 2 + 0.4, Math.min(GARD.lawn.w / 2 - 0.4, (g.ax + g.bx) / 2)), z: Math.max(-0.2 - GARD.lawn.d / 2 + 0.4, Math.min(-0.2 + GARD.lawn.d / 2 - 0.4, (g.az + g.bz) / 2)) }, 'dig', sayV('hedge_plant') || 'Eine Hecke für die Vögel.', heart, 'hedge'); }; });
 };
 ACT.hedgeNew = () => hedgeDialog();
 OBJRUN.hedgeNew = () => hedgeDialog();
@@ -129,7 +129,7 @@ const hedgeWord = (H, d) => {
   },
   run: (a) => {
     const H = hedgeOf(s); if (!H) return;
-    if (a === 'hcut') { CMD.act('hedgecut', 'h' + s); hedgeK = ''; const g = hedgeSeg(s); toast(H.k === 'wild' ? 'Ausgelichtet: Die ältesten Triebe sind raus, die Hecke bleibt dicht.' : 'Formschnitt: Die Hecke ist wieder auf ' + m1(HEDGE[H.k].cut) + ' m.'); if (isCozy()) figDo({ x: Math.max(-GARD.lawn.w / 2 + 0.4, Math.min(GARD.lawn.w / 2 - 0.4, (g.ax + g.bx) / 2)), z: Math.max(-0.2 - GARD.lawn.d / 2 + 0.4, Math.min(-0.2 + GARD.lawn.d / 2 - 0.4, (g.az + g.bz) / 2)) }, 'reach', 'Schön gerade.', heartSm); return; }
+    if (a === 'hcut') { CMD.act('hedgecut', 'h' + s); hedgeK = ''; const g = hedgeSeg(s); toast(H.k === 'wild' ? 'Ausgelichtet: Die ältesten Triebe sind raus, die Hecke bleibt dicht.' : 'Formschnitt: Die Hecke ist wieder auf ' + m1(HEDGE[H.k].cut) + ' m.'); if (isCozy()) figDo({ x: Math.max(-GARD.lawn.w / 2 + 0.4, Math.min(GARD.lawn.w / 2 - 0.4, (g.ax + g.bx) / 2)), z: Math.max(-0.2 - GARD.lawn.d / 2 + 0.4, Math.min(-0.2 + GARD.lawn.d / 2 - 0.4, (g.az + g.bz) / 2)) }, 'reach', sayV('hedge_cut') || 'Schön gerade.', heartSm); return; }
     if (a === 'hdel') { objClose(); pushUndo(); CMD.hedge(s, null); hedgeK = ''; undoToast('Die Hecke ist gerodet.'); }
   }
 }));

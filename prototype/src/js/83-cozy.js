@@ -256,7 +256,7 @@ ACT.czPick = () => { czPick = !czPick; czAll = false; if (czPick) holdTime(); re
 ACT.czAll = () => { czAll = !czAll; renderPanel(); };
 // nach dem ersten Feld bleibt die Samentüte in der Hand: weitere Felder wischen oder die ganze Reihe
 ACT.czPlant = (el) => { if (CMD.plant(st.sel, el.dataset.ch, 'now')) { czPick = false; czWant = null; st.brush = el.dataset.ch; updBrushBar(); figDo(cells[st.sel], 'kneel', LINE.plant, FX.plant, 'plant'); renderPanel(); } };
-ACT.czFollow = (el) => { if (CMD.follow(st.sel, el.dataset.ch)) { czPick = false; say('Danach kommt ' + nmK(el.dataset.ch) + '.'); renderPanel(); } };
+ACT.czFollow = (el) => { if (CMD.follow(st.sel, el.dataset.ch)) { czPick = false; say(sayV('follow_next', nmSay(el.dataset.ch)) || ('Danach kommt ' + nmK(el.dataset.ch) + '.')); renderPanel(); } };
 // Streichen und Abräumen lassen sich zurücknehmen
 const undoToast = (t) => toast(t, () => { undo(); renderPanel(); });
 ACT.czUn = (el) => { const c = cells[st.sel], p = c.plan[+el.dataset.i]; if (!p) return; CMD.unplant(st.sel, +el.dataset.i); undoToast(nmK(p.k) + ' gestrichen'); };
@@ -459,8 +459,8 @@ const bubbleTick = (t) => {
     if (trS) { const m = treeMood(trS, d); if (TMOODLINE[m.k]) bubTxt = treeShort(trS) + ' ' + TMOODLINE[m.k]; }
     else if (st.lvl === 'garden') { const tk = czTasks(d)[0]; if (tk) bubTxt = tk.line; }
     else { const c = cells[st.sel], p = phaseOf(c, d), m = moodOf(c, d);
-      if (p && MOODLINE[m.k]) bubTxt = nmK(p.k) + ' ' + MOODLINE[m.k];
-      else if (!p && !czPick && !c.plan.some((q) => q.a > d)) bubTxt = 'Hier ist noch Platz.'; } }
+      if (p && MOODLINE[m.k]) bubTxt = nmSay(p.k) + ' ' + ((REG.moodLine && REG.moodLine[m.k]) || MOODLINE[m.k]);
+      else if (!p && !czPick && !c.plan.some((q) => q.a > d)) bubTxt = sayV('free_spot') || 'Hier ist noch Platz.'; } }
   const talk = t < sayUntil, txt = talk ? sayTxt : FIG.path.length || FIG.act ? '' : bubTxt;
   if (!txt) { bubble.hidden = true; return; }
   const html = '<p>' + esc(txt) + '</p>';

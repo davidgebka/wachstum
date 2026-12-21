@@ -352,8 +352,20 @@ REGDEF.lig = (S) => ({
     rast_ende: ['Sta arrivando un temporale, rientriamo!'],
     jacke_an: ['Metto la giacca impermeabile.', 'Cappuccio su, andiamo.', 'Con la giacca la pioggia non fa paura.'],
     jacke_kalt: ['Brr, vado a prendere la giacca.', 'Fa freschino, meglio coprirsi.', 'Giacca pesante oggi.'],
-    jacke_aus: ['La giacca può tornare nel capanno.', 'Ah, si sta bene di nuovo.', 'È tornato il sole!']
+    jacke_aus: ['La giacca può tornare nel capanno.', 'Ah, si sta bene di nuovo.', 'È tornato il sole!'],
+    rast_durst: ['Qualcuno ha sete, devo andare!'],
+    follow_next: ['Poi arrivano {x}.'],
+    free_spot: ['Qui c\'è ancora posto.'],
+    comp_empty: ['Il compost è finito. Torna in autunno.'],
+    no_free_bed: ['Non c\'è posto libero adesso.'],
+    poop_clean: ['Bleah, via subito — niente compost!'],
+    hedge_plant: ['Una siepe per gli uccellini.'],
+    hedge_cut: ['Bella dritta adesso.'],
+    craft_scare: ['Una croce di legno e vestiti vecchi.'],
+    craft_nest: ['Foro da 28 mm, perfetto per le cince.'],
+    fish_feed: ['Basta un pizzico.']
   },
+  moodLine: { dry: 'ha sete.', hungry: 'ha fame.', sick: 'sembra malata.', aphid: 'ha gli afidi.', cold: 'ha freddo.', hurt: 'rosicchiata dalle lumache.', pee: 'sa di cane.', ripe: 'è matura!' },
   listSep: ' e ',
   cropNames: {
     T: 'pomodori', b: 'basilico', a: 'carciofi', f: 'finocchi', e: 'melanzane', r: 'rosmarino',

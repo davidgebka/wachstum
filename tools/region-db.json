@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "0.28",
-    "generatedAt": "2026-12-21T17:47:25.780Z",
+    "generatedAt": "2026-12-21T17:54:45.719Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -2139,6 +2139,40 @@
           "上着は小屋にしまおう。",
           "あぁ、暖かくなってきた。",
           "晴れて気持ちいい！"
+        ],
+        "rast_durst": [
+          "あっ、水をあげなきゃ！",
+          "お水が待ってる、行ってくるね。"
+        ],
+        "follow_next": [
+          "次は{x}を植えよう。"
+        ],
+        "free_spot": [
+          "ここはまだ空いているよ。"
+        ],
+        "comp_empty": [
+          "堆肥が空っぽだ。秋にまたできるよ。"
+        ],
+        "no_free_bed": [
+          "今は空いた場所がないなぁ。"
+        ],
+        "poop_clean": [
+          "うっ、片付けなきゃ。堆肥には入れないでね。"
+        ],
+        "hedge_plant": [
+          "鳥さんたちのための生垣だね。"
+        ],
+        "hedge_cut": [
+          "きれいにそろった！"
+        ],
+        "craft_scare": [
+          "竹を組んで、古い服を着せよう。"
+        ],
+        "craft_nest": [
+          "シジュウカラにぴったりの大きさだね。"
+        ],
+        "fish_feed": [
+          "ごはんは少しだけでいいよ。"
         ]
       },
       "water": {
@@ -3030,6 +3064,16 @@
           ]
         ]
       ],
+      "moodLine": {
+        "dry": "お水がほしいみたい。",
+        "hungry": "お腹がすいてるかも。",
+        "sick": "元気がなさそう。",
+        "aphid": "アブラムシがいるよ。",
+        "cold": "寒そうにしてる。",
+        "hurt": "ナメクジにかじられてる。",
+        "pee": "わんちゃんのにおいがする。",
+        "ripe": "食べごろだよ！"
+      },
       "listSep": "と",
       "cropNames": {
         "T": "トマト",
@@ -4206,6 +4250,39 @@
           "La giacca può tornare nel capanno.",
           "Ah, si sta bene di nuovo.",
           "È tornato il sole!"
+        ],
+        "rast_durst": [
+          "Qualcuno ha sete, devo andare!"
+        ],
+        "follow_next": [
+          "Poi arrivano {x}."
+        ],
+        "free_spot": [
+          "Qui c'è ancora posto."
+        ],
+        "comp_empty": [
+          "Il compost è finito. Torna in autunno."
+        ],
+        "no_free_bed": [
+          "Non c'è posto libero adesso."
+        ],
+        "poop_clean": [
+          "Bleah, via subito — niente compost!"
+        ],
+        "hedge_plant": [
+          "Una siepe per gli uccellini."
+        ],
+        "hedge_cut": [
+          "Bella dritta adesso."
+        ],
+        "craft_scare": [
+          "Una croce di legno e vestiti vecchi."
+        ],
+        "craft_nest": [
+          "Foro da 28 mm, perfetto per le cince."
+        ],
+        "fish_feed": [
+          "Basta un pizzico."
         ]
       },
       "water": {
@@ -5074,6 +5151,16 @@
           ]
         ]
       ],
+      "moodLine": {
+        "dry": "ha sete.",
+        "hungry": "ha fame.",
+        "sick": "sembra malata.",
+        "aphid": "ha gli afidi.",
+        "cold": "ha freddo.",
+        "hurt": "rosicchiata dalle lumache.",
+        "pee": "sa di cane.",
+        "ripe": "è matura!"
+      },
       "listSep": " e ",
       "cropNames": {
         "T": "pomodori",

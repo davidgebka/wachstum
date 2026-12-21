@@ -133,7 +133,7 @@ OBJX.push({
   },
   run: (a) => {
     const p = GARD.pond;
-    if (a === 'pfeed') { CMD.act('fishfeed', 'pond'); const fx = p.x + 0.1, fz = p.z + pondWD()[1] * 0.25; POND3.feedAt = [fx - p.x, fz - p.z]; POND3.feedT = performance.now() + 6000; for (let k = 0; k < 3; k++) setTimeout(() => GARD.pond && pondRipple(fx + (Math.random() - 0.5) * 0.15, fz + (Math.random() - 0.5) * 0.1), 300 * k); if (isCozy()) figDo({ x: fx, z: p.z + pondWD()[1] / 2 + 0.35 }, 'kneel', 'Eine kleine Prise reicht.', heartSm); return; }
+    if (a === 'pfeed') { CMD.act('fishfeed', 'pond'); const fx = p.x + 0.1, fz = p.z + pondWD()[1] * 0.25; POND3.feedAt = [fx - p.x, fz - p.z]; POND3.feedT = performance.now() + 6000; for (let k = 0; k < 3; k++) setTimeout(() => GARD.pond && pondRipple(fx + (Math.random() - 0.5) * 0.15, fz + (Math.random() - 0.5) * 0.1), 300 * k); if (isCozy()) figDo({ x: fx, z: p.z + pondWD()[1] / 2 + 0.35 }, 'kneel', sayV('fish_feed') || 'Eine kleine Prise reicht.', heartSm); return; }
     if (a === 'pkind') { objClose(); const k = p.kind === 'fisch' ? 'natur' : 'fisch'; CMD.pondKind(k); toast(k === 'natur' ? 'Die Fische sind umgesiedelt. Im nächsten Frühjahr kommen Frösche und Molche.' : 'Fünf Goldfische sind eingesetzt. Frösche laichen hier jetzt kaum noch.'); return; }
     if (a === 'pmove') { objClose(); pondPlaceStart(p.size, p.kind); return; }
     if (a === 'pdel') { objClose(); pushUndo(); CMD.pond(null); undoToast('Der Teich ist zugeschüttet.'); }

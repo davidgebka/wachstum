@@ -458,6 +458,11 @@ const blockers = () => {
   if (GARD.pond) { const [w, d] = pondWD(); out.push(['r', GARD.pond.x, GARD.pond.z, w / 2 + 0.08, d / 2 + 0.08]); }
   if (GARD.scare) out.push(['c', GARD.scare.x, GARD.scare.z, 0.2]);
   if (GARD.bath) out.push(['c', GARD.bath.x, GARD.bath.z, 0.2]);
+  if (Array.isArray(GARD.deko) && typeof DEKO_KAT !== 'undefined') GARD.deko.forEach((dk) => {
+    const def = DEKO_KAT[dk.k]; if (!def) return;
+    const rad = dk.k === 'holzbank' ? 0.36 : dk.k === 'metalltisch' ? 0.42 : (def.r || 0.35);
+    out.push(['c', dk.x, dk.z, rad]);
+  });
   return out;
 };
 const buildGrid = () => {

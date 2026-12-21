@@ -4019,8 +4019,20 @@ REGDEF.jp = (S) => ({
     th_watch: ['風が気持ちいいな。', 'ゆっくり眺めていよう。', '静かな時間だね。'],
     jacke_an: ['カッパを着ていこう。', 'フードをかぶって、よし！', '雨具があれば平気だね。'],
     jacke_kalt: ['さむっ、上着を取ってこよう。', '今日は冷えるなぁ。', 'あったかい上着にしよう。'],
-    jacke_aus: ['上着は小屋にしまおう。', 'あぁ、暖かくなってきた。', '晴れて気持ちいい！']
+    jacke_aus: ['上着は小屋にしまおう。', 'あぁ、暖かくなってきた。', '晴れて気持ちいい！'],
+    rast_durst: ['あっ、水をあげなきゃ！', 'お水が待ってる、行ってくるね。'],
+    follow_next: ['次は{x}を植えよう。'],
+    free_spot: ['ここはまだ空いているよ。'],
+    comp_empty: ['堆肥が空っぽだ。秋にまたできるよ。'],
+    no_free_bed: ['今は空いた場所がないなぁ。'],
+    poop_clean: ['うっ、片付けなきゃ。堆肥には入れないでね。'],
+    hedge_plant: ['鳥さんたちのための生垣だね。'],
+    hedge_cut: ['きれいにそろった！'],
+    craft_scare: ['竹を組んで、古い服を着せよう。'],
+    craft_nest: ['シジュウカラにぴったりの大きさだね。'],
+    fish_feed: ['ごはんは少しだけでいいよ。']
   },
+  moodLine: { dry: 'お水がほしいみたい。', hungry: 'お腹がすいてるかも。', sick: '元気がなさそう。', aphid: 'アブラムシがいるよ。', cold: '寒そうにしてる。', hurt: 'ナメクジにかじられてる。', pee: 'わんちゃんのにおいがする。', ripe: '食べごろだよ！' },
   listSep: 'と',
   cropNames: {
     T: 'トマト', b: 'バジル', d: '大根', y: '枝豆', i: 'しそ', n: 'ねぎ', g: '小松菜',
@@ -4384,8 +4396,20 @@ REGDEF.lig = (S) => ({
     rast_ende: ['Sta arrivando un temporale, rientriamo!'],
     jacke_an: ['Metto la giacca impermeabile.', 'Cappuccio su, andiamo.', 'Con la giacca la pioggia non fa paura.'],
     jacke_kalt: ['Brr, vado a prendere la giacca.', 'Fa freschino, meglio coprirsi.', 'Giacca pesante oggi.'],
-    jacke_aus: ['La giacca può tornare nel capanno.', 'Ah, si sta bene di nuovo.', 'È tornato il sole!']
+    jacke_aus: ['La giacca può tornare nel capanno.', 'Ah, si sta bene di nuovo.', 'È tornato il sole!'],
+    rast_durst: ['Qualcuno ha sete, devo andare!'],
+    follow_next: ['Poi arrivano {x}.'],
+    free_spot: ['Qui c\'è ancora posto.'],
+    comp_empty: ['Il compost è finito. Torna in autunno.'],
+    no_free_bed: ['Non c\'è posto libero adesso.'],
+    poop_clean: ['Bleah, via subito — niente compost!'],
+    hedge_plant: ['Una siepe per gli uccellini.'],
+    hedge_cut: ['Bella dritta adesso.'],
+    craft_scare: ['Una croce di legno e vestiti vecchi.'],
+    craft_nest: ['Foro da 28 mm, perfetto per le cince.'],
+    fish_feed: ['Basta un pizzico.']
   },
+  moodLine: { dry: 'ha sete.', hungry: 'ha fame.', sick: 'sembra malata.', aphid: 'ha gli afidi.', cold: 'ha freddo.', hurt: 'rosicchiata dalle lumache.', pee: 'sa di cane.', ripe: 'è matura!' },
   listSep: ' e ',
   cropNames: {
     T: 'pomodori', b: 'basilico', a: 'carciofi', f: 'finocchi', e: 'melanzane', r: 'rosmarino',
@@ -9239,6 +9263,11 @@ const blockers = () => {
   if (GARD.pond) { const [w, d] = pondWD(); out.push(['r', GARD.pond.x, GARD.pond.z, w / 2 + 0.08, d / 2 + 0.08]); }
   if (GARD.scare) out.push(['c', GARD.scare.x, GARD.scare.z, 0.2]);
   if (GARD.bath) out.push(['c', GARD.bath.x, GARD.bath.z, 0.2]);
+  if (Array.isArray(GARD.deko) && typeof DEKO_KAT !== 'undefined') GARD.deko.forEach((dk) => {
+    const def = DEKO_KAT[dk.k]; if (!def) return;
+    const rad = dk.k === 'holzbank' ? 0.36 : dk.k === 'metalltisch' ? 0.42 : (def.r || 0.35);
+    out.push(['c', dk.x, dk.z, rad]);
+  });
   return out;
 };
 const buildGrid = () => {
@@ -10360,7 +10389,7 @@ const tapList = () => {
   LADY.forEach((m) => { if (m.visible) o.push([m, 0.0, 0.05, () => 'Ein Marienkäfer. Er und seine Larven fressen Blattläuse, Dutzende am Tag.']); });
   SLUGM.forEach((m) => { if (m.visible) o.push([m, 0.02, 0.08, () => collectSlug(m.userData.cell)]); });
   WORMM.forEach((m) => { if (m.visible) o.push([m, 0.01, 0.06, () => 'Ein Regenwurm. Er zieht Laub und Kompost in die Erde und lockert den Boden.']); });
-  poopM.forEach((m) => { if (m.visible) o.push([m, 0.03, 0.07, () => { const b = m.userData.cell.b; CMD.act('poop', b.id); if (isCozy()) { figDo(bedSpot(b), 'kneel', 'Igitt. Weg damit, aber nicht auf den Kompost.', heartSm); return ''; } return 'Katzenhaufen weggeräumt.'; }]); });
+  poopM.forEach((m) => { if (m.visible) o.push([m, 0.03, 0.07, () => { const b = m.userData.cell.b; CMD.act('poop', b.id); if (isCozy()) { figDo(bedSpot(b), 'kneel', sayV('poop_clean') || 'Igitt. Weg damit, aber nicht auf den Kompost.', heartSm); return ''; } return 'Katzenhaufen weggeräumt.'; }]); });
   return o;
 };
 // Schnecken antippen: derselbe Eingriff wie „Schnecken sammeln“ im Beet
@@ -10805,7 +10834,7 @@ const petDog = () => {
   DOG.path = []; DOG.st = 'pet'; DOG.t0 = performance.now(); DOG.heartT = 0;
 };
 const callDog = () => { dogGo(FIG.x + 0.4, FIG.z + 0.2); DOG.st = 'go'; DOG.act = 'sit'; popAt(DOG.x, 0.4, DOG.z, '<b class="wuff">Wuff!</b>'); };
-PETSP.hund.draw = (g, p) => { if (!(HUND.an && HUND.vorschau(g, p))) drawDog(g, p, 'sit', 0); };
+PETSP.hund.draw = (g, p) => { if (!(!(typeof NATIV_TIER_AN !== 'undefined' && NATIV_TIER_AN) && HUND.an && HUND.vorschau(g, p))) drawDog(g, p, 'sit', 0); };
 // ---------- Zustände sichtbar machen: was das Modell rechnet, soll man auch im Bild sehen ----------
 // Vlies über Beeten (5 Tage ab dem Auflegen), Vlies über der Baumkrone in der Blüte, Raupen- und Leimring am Stamm,
 // frischer Kompost auf dem Beet. Nasser und trockener Boden färbt drawSoil (60-szene.js) über soilMood.
@@ -12352,7 +12381,7 @@ ACT.czPick = () => { czPick = !czPick; czAll = false; if (czPick) holdTime(); re
 ACT.czAll = () => { czAll = !czAll; renderPanel(); };
 // nach dem ersten Feld bleibt die Samentüte in der Hand: weitere Felder wischen oder die ganze Reihe
 ACT.czPlant = (el) => { if (CMD.plant(st.sel, el.dataset.ch, 'now')) { czPick = false; czWant = null; st.brush = el.dataset.ch; updBrushBar(); figDo(cells[st.sel], 'kneel', LINE.plant, FX.plant, 'plant'); renderPanel(); } };
-ACT.czFollow = (el) => { if (CMD.follow(st.sel, el.dataset.ch)) { czPick = false; say('Danach kommt ' + nmK(el.dataset.ch) + '.'); renderPanel(); } };
+ACT.czFollow = (el) => { if (CMD.follow(st.sel, el.dataset.ch)) { czPick = false; say(sayV('follow_next', nmSay(el.dataset.ch)) || ('Danach kommt ' + nmK(el.dataset.ch) + '.')); renderPanel(); } };
 // Streichen und Abräumen lassen sich zurücknehmen
 const undoToast = (t) => toast(t, () => { undo(); renderPanel(); });
 ACT.czUn = (el) => { const c = cells[st.sel], p = c.plan[+el.dataset.i]; if (!p) return; CMD.unplant(st.sel, +el.dataset.i); undoToast(nmK(p.k) + ' gestrichen'); };
@@ -12555,8 +12584,8 @@ const bubbleTick = (t) => {
     if (trS) { const m = treeMood(trS, d); if (TMOODLINE[m.k]) bubTxt = treeShort(trS) + ' ' + TMOODLINE[m.k]; }
     else if (st.lvl === 'garden') { const tk = czTasks(d)[0]; if (tk) bubTxt = tk.line; }
     else { const c = cells[st.sel], p = phaseOf(c, d), m = moodOf(c, d);
-      if (p && MOODLINE[m.k]) bubTxt = nmK(p.k) + ' ' + MOODLINE[m.k];
-      else if (!p && !czPick && !c.plan.some((q) => q.a > d)) bubTxt = 'Hier ist noch Platz.'; } }
+      if (p && MOODLINE[m.k]) bubTxt = nmSay(p.k) + ' ' + ((REG.moodLine && REG.moodLine[m.k]) || MOODLINE[m.k]);
+      else if (!p && !czPick && !c.plan.some((q) => q.a > d)) bubTxt = sayV('free_spot') || 'Hier ist noch Platz.'; } }
   const talk = t < sayUntil, txt = talk ? sayTxt : FIG.path.length || FIG.act ? '' : bubTxt;
   if (!txt) { bubble.hidden = true; return; }
   const html = '<p>' + esc(txt) + '</p>';
@@ -12913,7 +12942,7 @@ const toolUse = (t, b) => {
   const d = today();
   if (!b) { say(t === 'water' ? 'Zieh die Gießkanne auf ein Beet.' : 'Zieh den Kompost auf ein Beet.'); return false; }
   if (hasAct(t, b.id, d)) { say(t === 'water' ? 'Beet ' + b.id + ' ist heute schon gegossen.' : 'In Beet ' + b.id + ' liegt schon frischer Kompost.'); return false; }
-  if (t === 'comp' && heapLeft(d) < compNeed(b)) { say('Der Komposthaufen ist leer. Im Herbst gibt es neuen.'); return false; }
+  if (t === 'comp' && heapLeft(d) < compNeed(b)) { say(sayV('comp_empty') || 'Der Komposthaufen ist leer. Im Herbst gibt es neuen.'); return false; }
   CMD.act(t, b.id); figDo(bedSpot(b), POSE[t], LINE[t], FX[t], t); return true;
 };
 const toolBedAt = (cx, cy) => { const r = stageEl.getBoundingClientRect(), c = pick(cx - r.left, cy - r.top); return c ? c.b : null; };
@@ -13118,7 +13147,7 @@ ACT.czWish = () => {
 // ein freies Feld ohne Fruchtfolge-Konflikt suchen, sonst irgendein freies
 const rotFree = (x, d, not) => { let any = null; for (const b of BEDS) { if (b === not) continue; for (const c of b.cells) { if (!czFree(c, d)) continue; if (!rotOf(c, x, st.year)[1]) return c; if (!any) any = c; } } return not ? null : any; };
 let czWant = null;
-ACT.czWishGo = (el) => { const d = Math.floor(st.day), k = el.dataset.ch, c = rotFree(k, d); if (!c) { say('Gerade ist kein Feld frei. Räum ein Beet ab oder warte auf die nächste Ernte.'); return; } czWant = k; czPick = true; czAll = true; focusBed(c.b.n, c.k); renderPanel(); };
+ACT.czWishGo = (el) => { const d = Math.floor(st.day), k = el.dataset.ch, c = rotFree(k, d); if (!c) { say(sayV('no_free_bed') || 'Gerade ist kein Feld frei. Räum ein Beet ab oder warte auf die nächste Ernte.'); return; } czWant = k; czPick = true; czAll = true; focusBed(c.b.n, c.k); renderPanel(); };
 ACT.czGoAlt = (el) => { st.brush = null; updBrushBar(); czWant = el.dataset.ch; czPick = true; czAll = true; focusBed(+el.dataset.b, +el.dataset.k); renderPanel(); };
 const czWishDay = (d) => {
   const w = wishOn(); if (!w) return;
@@ -13544,7 +13573,7 @@ OBJX.push({
   },
   run: (a) => {
     const p = GARD.pond;
-    if (a === 'pfeed') { CMD.act('fishfeed', 'pond'); const fx = p.x + 0.1, fz = p.z + pondWD()[1] * 0.25; POND3.feedAt = [fx - p.x, fz - p.z]; POND3.feedT = performance.now() + 6000; for (let k = 0; k < 3; k++) setTimeout(() => GARD.pond && pondRipple(fx + (Math.random() - 0.5) * 0.15, fz + (Math.random() - 0.5) * 0.1), 300 * k); if (isCozy()) figDo({ x: fx, z: p.z + pondWD()[1] / 2 + 0.35 }, 'kneel', 'Eine kleine Prise reicht.', heartSm); return; }
+    if (a === 'pfeed') { CMD.act('fishfeed', 'pond'); const fx = p.x + 0.1, fz = p.z + pondWD()[1] * 0.25; POND3.feedAt = [fx - p.x, fz - p.z]; POND3.feedT = performance.now() + 6000; for (let k = 0; k < 3; k++) setTimeout(() => GARD.pond && pondRipple(fx + (Math.random() - 0.5) * 0.15, fz + (Math.random() - 0.5) * 0.1), 300 * k); if (isCozy()) figDo({ x: fx, z: p.z + pondWD()[1] / 2 + 0.35 }, 'kneel', sayV('fish_feed') || 'Eine kleine Prise reicht.', heartSm); return; }
     if (a === 'pkind') { objClose(); const k = p.kind === 'fisch' ? 'natur' : 'fisch'; CMD.pondKind(k); toast(k === 'natur' ? 'Die Fische sind umgesiedelt. Im nächsten Frühjahr kommen Frösche und Molche.' : 'Fünf Goldfische sind eingesetzt. Frösche laichen hier jetzt kaum noch.'); return; }
     if (a === 'pmove') { objClose(); pondPlaceStart(p.size, p.kind); return; }
     if (a === 'pdel') { objClose(); pushUndo(); CMD.pond(null); undoToast('Der Teich ist zugeschüttet.'); }
@@ -13657,7 +13686,7 @@ const hedgeDialog = (side0) => {
     el.querySelectorAll('[data-hs]').forEach((b) => { b.onclick = () => { side = b.dataset.hs; draw(el); }; });
   };
   modal('<div class="kicker">Hecke pflanzen</div><h2 id="dlgT">Welche Hecke, an welcher Seite?</h2><div id="hedgeOpts"></div><div class="note">Gepflanzt wird auf einem Streifen außen am Rasen, als junge Pflanzen von 60 bis 80 cm. Sie wachsen jedes Jahr 40 bis 50 cm, vor allem im Mai und Juni.</div><div class="btnrow"><button class="btn" data-x="hedgeGo">Pflanzen</button></div>',
-    (el) => { draw(el); el.querySelector('[data-x=hedgeGo]').onclick = () => { dlgClose = null; dlg.close(); CMD.hedge(side, kind); hedgeK = ''; toast(HEDGE[kind].n + ' im ' + HSIDE[side] + ' gepflanzt.' + (side !== 'N' ? ' ' + hedgeSideTxt(side, kind) : '')); const g = hedgeSeg(side); if (isCozy()) figDo({ x: Math.max(-GARD.lawn.w / 2 + 0.4, Math.min(GARD.lawn.w / 2 - 0.4, (g.ax + g.bx) / 2)), z: Math.max(-0.2 - GARD.lawn.d / 2 + 0.4, Math.min(-0.2 + GARD.lawn.d / 2 - 0.4, (g.az + g.bz) / 2)) }, 'dig', 'Eine Hecke für die Vögel.', heart, 'hedge'); }; });
+    (el) => { draw(el); el.querySelector('[data-x=hedgeGo]').onclick = () => { dlgClose = null; dlg.close(); CMD.hedge(side, kind); hedgeK = ''; toast(HEDGE[kind].n + ' im ' + HSIDE[side] + ' gepflanzt.' + (side !== 'N' ? ' ' + hedgeSideTxt(side, kind) : '')); const g = hedgeSeg(side); if (isCozy()) figDo({ x: Math.max(-GARD.lawn.w / 2 + 0.4, Math.min(GARD.lawn.w / 2 - 0.4, (g.ax + g.bx) / 2)), z: Math.max(-0.2 - GARD.lawn.d / 2 + 0.4, Math.min(-0.2 + GARD.lawn.d / 2 - 0.4, (g.az + g.bz) / 2)) }, 'dig', sayV('hedge_plant') || 'Eine Hecke für die Vögel.', heart, 'hedge'); }; });
 };
 ACT.hedgeNew = () => hedgeDialog();
 OBJRUN.hedgeNew = () => hedgeDialog();
@@ -13681,7 +13710,7 @@ const hedgeWord = (H, d) => {
   },
   run: (a) => {
     const H = hedgeOf(s); if (!H) return;
-    if (a === 'hcut') { CMD.act('hedgecut', 'h' + s); hedgeK = ''; const g = hedgeSeg(s); toast(H.k === 'wild' ? 'Ausgelichtet: Die ältesten Triebe sind raus, die Hecke bleibt dicht.' : 'Formschnitt: Die Hecke ist wieder auf ' + m1(HEDGE[H.k].cut) + ' m.'); if (isCozy()) figDo({ x: Math.max(-GARD.lawn.w / 2 + 0.4, Math.min(GARD.lawn.w / 2 - 0.4, (g.ax + g.bx) / 2)), z: Math.max(-0.2 - GARD.lawn.d / 2 + 0.4, Math.min(-0.2 + GARD.lawn.d / 2 - 0.4, (g.az + g.bz) / 2)) }, 'reach', 'Schön gerade.', heartSm); return; }
+    if (a === 'hcut') { CMD.act('hedgecut', 'h' + s); hedgeK = ''; const g = hedgeSeg(s); toast(H.k === 'wild' ? 'Ausgelichtet: Die ältesten Triebe sind raus, die Hecke bleibt dicht.' : 'Formschnitt: Die Hecke ist wieder auf ' + m1(HEDGE[H.k].cut) + ' m.'); if (isCozy()) figDo({ x: Math.max(-GARD.lawn.w / 2 + 0.4, Math.min(GARD.lawn.w / 2 - 0.4, (g.ax + g.bx) / 2)), z: Math.max(-0.2 - GARD.lawn.d / 2 + 0.4, Math.min(-0.2 + GARD.lawn.d / 2 - 0.4, (g.az + g.bz) / 2)) }, 'reach', sayV('hedge_cut') || 'Schön gerade.', heartSm); return; }
     if (a === 'hdel') { objClose(); pushUndo(); CMD.hedge(s, null); hedgeK = ''; undoToast('Die Hecke ist gerodet.'); }
   }
 }));
@@ -14112,8 +14141,8 @@ const shedPlaceStart = () => {
   holdTime(); tpBuild(); tpBar();
 };
 OBJRUN.shedMove = () => shedPlaceStart();
-OBJRUN.craftScare = () => { CMD.craft('scare'); toast('An der Werkbank entsteht eine Vogelscheuche: zwei Tage, unter dem Dachüberstand bei jedem Wetter.'); if (isCozy()) figDo(shedSpot(), 'kneel', 'Ein Kreuz aus Latten, dann alte Kleider drüber.'); };
-OBJRUN.craftNest = () => { CMD.craft('nest'); toast('An der Werkbank entsteht ein Nistkasten für Meisen: zwei Tage. Fertig hängt er am Obstbaum.'); if (isCozy()) figDo(shedSpot(), 'kneel', 'Flugloch 28 mm, dann passt keine Spatzenfamilie rein.'); };
+OBJRUN.craftScare = () => { CMD.craft('scare'); toast('An der Werkbank entsteht eine Vogelscheuche: zwei Tage, unter dem Dachüberstand bei jedem Wetter.'); if (isCozy()) figDo(shedSpot(), 'kneel', sayV('craft_scare') || 'Ein Kreuz aus Latten, dann alte Kleider drüber.'); };
+OBJRUN.craftNest = () => { CMD.craft('nest'); toast('An der Werkbank entsteht ein Nistkasten für Meisen: zwei Tage. Fertig hängt er am Obstbaum.'); if (isCozy()) figDo(shedSpot(), 'kneel', sayV('craft_nest') || 'Flugloch 28 mm, dann passt keine Spatzenfamilie rein.'); };
 // ---------- Tutorial mit Freischalten (docs/11-roadmap.md, D4) ----------
 // Der einzige Einstieg (B4): „Garten übernehmen“ (bepflanzt, Mitte Mai) und „Selbst anlegen“ (leer, Ende März) sind zwei Startpunkte desselben Tutorials.
 // Stufe Gärtnern, neues Spiel: jeder Schritt erklärt kurz, schaltet eine Kennung frei (12b-kennung.js) und wartet,
@@ -15620,7 +15649,7 @@ const RASTSPOT = {
     });
     if (!best) return null;
     const nearTree = GARD.trees.some((T) => Math.hypot(T.x - best.x, T.z - best.z) < 1.8);
-    return { k: 'bank', x: best.x, z: best.z + 0.12, tx: bestTbl ? bestTbl.x : best.x + 0.28, tz: bestTbl ? bestTbl.z : best.z + 0.16, ty: bestTbl ? 0.44 : 0.34, roof: 0, shade: nearTree ? 1 : 0, hasTable: !!bestTbl };
+    return { k: 'bank', x: best.x, z: best.z + 0.42, tx: bestTbl ? bestTbl.x : best.x + 0.28, tz: bestTbl ? bestTbl.z : best.z + 0.16, ty: bestTbl ? 0.545 : 0.385, roof: 0, shade: nearTree ? 1 : 0, hasTable: !!bestTbl };
   },
   stuhl: () => {
     const ds = GARD.deko || [];
@@ -15628,7 +15657,7 @@ const RASTSPOT = {
     if (!ch) return null;
     const tbl = ds.find((d) => d.k === 'metalltisch' && Math.hypot(d.x - ch.x, d.z - ch.z) < 2.2);
     const nearTree = GARD.trees.some((T) => Math.hypot(T.x - ch.x, T.z - ch.z) < 1.8);
-    return { k: 'stuhl', x: ch.x, z: ch.z + 0.08, tx: tbl ? tbl.x : ch.x + 0.3, tz: tbl ? tbl.z : ch.z + 0.12, ty: tbl ? 0.44 : 0, roof: 0, shade: nearTree ? 1 : 0, hasTable: !!tbl };
+    return { k: 'stuhl', x: ch.x, z: ch.z + 0.38, tx: tbl ? tbl.x : ch.x + 0.3, tz: tbl ? tbl.z : ch.z + 0.12, ty: tbl ? 0.545 : 0, roof: 0, shade: nearTree ? 1 : 0, hasTable: !!tbl };
   }
 };
 const rastSpot = (d) => {
@@ -15693,7 +15722,7 @@ const rastGuard = (t) => {
   if (t > RAST.chk2) {
     RAST.chk2 = t + 1500; const d = Math.floor(st.day);
     if (rastStorm(d)) { rastEnd(t, sayV('rast_ende') || 'Gewitter! Ab ins Trockene.'); return; }
-    const nu = rastUrgent().find((k) => !RAST.ign.has(k)); if (nu) { rastEnd(t, 'Da hat jemand Durst, ich muss los.'); return; }
+    const nu = rastUrgent().find((k) => !RAST.ign.has(k)); if (nu) { rastEnd(t, sayV('rast_durst') || 'Da hat jemand Durst, ich muss los.'); return; }
     if (!RAST.said2 && t - RAST.t0 > (RAST.until - RAST.t0) * 0.5 && t > sayUntil + 1500) { RAST.said2 = 1; say(sayV('rast'), 3000); }
   }
 };

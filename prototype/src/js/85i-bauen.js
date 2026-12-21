@@ -162,5 +162,5 @@ const shedPlaceStart = () => {
   holdTime(); tpBuild(); tpBar();
 };
 OBJRUN.shedMove = () => shedPlaceStart();
-OBJRUN.craftScare = () => { CMD.craft('scare'); toast('An der Werkbank entsteht eine Vogelscheuche: zwei Tage, unter dem Dachüberstand bei jedem Wetter.'); if (isCozy()) figDo(shedSpot(), 'kneel', 'Ein Kreuz aus Latten, dann alte Kleider drüber.'); };
-OBJRUN.craftNest = () => { CMD.craft('nest'); toast('An der Werkbank entsteht ein Nistkasten für Meisen: zwei Tage. Fertig hängt er am Obstbaum.'); if (isCozy()) figDo(shedSpot(), 'kneel', 'Flugloch 28 mm, dann passt keine Spatzenfamilie rein.'); };
+OBJRUN.craftScare = () => { CMD.craft('scare'); toast('An der Werkbank entsteht eine Vogelscheuche: zwei Tage, unter dem Dachüberstand bei jedem Wetter.'); if (isCozy()) figDo(shedSpot(), 'kneel', sayV('craft_scare') || 'Ein Kreuz aus Latten, dann alte Kleider drüber.'); };
+OBJRUN.craftNest = () => { CMD.craft('nest'); toast('An der Werkbank entsteht ein Nistkasten für Meisen: zwei Tage. Fertig hängt er am Obstbaum.'); if (isCozy()) figDo(shedSpot(), 'kneel', sayV('craft_nest') || 'Flugloch 28 mm, dann passt keine Spatzenfamilie rein.'); };

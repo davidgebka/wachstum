@@ -33,7 +33,7 @@ const RASTSPOT = {
     });
     if (!best) return null;
     const nearTree = GARD.trees.some((T) => Math.hypot(T.x - best.x, T.z - best.z) < 1.8);
-    return { k: 'bank', x: best.x, z: best.z + 0.12, tx: bestTbl ? bestTbl.x : best.x + 0.28, tz: bestTbl ? bestTbl.z : best.z + 0.16, ty: bestTbl ? 0.44 : 0.34, roof: 0, shade: nearTree ? 1 : 0, hasTable: !!bestTbl };
+    return { k: 'bank', x: best.x, z: best.z + 0.42, tx: bestTbl ? bestTbl.x : best.x + 0.28, tz: bestTbl ? bestTbl.z : best.z + 0.16, ty: bestTbl ? 0.545 : 0.385, roof: 0, shade: nearTree ? 1 : 0, hasTable: !!bestTbl };
   },
   stuhl: () => {
     const ds = GARD.deko || [];
@@ -41,7 +41,7 @@ const RASTSPOT = {
     if (!ch) return null;
     const tbl = ds.find((d) => d.k === 'metalltisch' && Math.hypot(d.x - ch.x, d.z - ch.z) < 2.2);
     const nearTree = GARD.trees.some((T) => Math.hypot(T.x - ch.x, T.z - ch.z) < 1.8);
-    return { k: 'stuhl', x: ch.x, z: ch.z + 0.08, tx: tbl ? tbl.x : ch.x + 0.3, tz: tbl ? tbl.z : ch.z + 0.12, ty: tbl ? 0.44 : 0, roof: 0, shade: nearTree ? 1 : 0, hasTable: !!tbl };
+    return { k: 'stuhl', x: ch.x, z: ch.z + 0.38, tx: tbl ? tbl.x : ch.x + 0.3, tz: tbl ? tbl.z : ch.z + 0.12, ty: tbl ? 0.545 : 0, roof: 0, shade: nearTree ? 1 : 0, hasTable: !!tbl };
   }
 };
 const rastSpot = (d) => {
@@ -106,7 +106,7 @@ const rastGuard = (t) => {
   if (t > RAST.chk2) {
     RAST.chk2 = t + 1500; const d = Math.floor(st.day);
     if (rastStorm(d)) { rastEnd(t, sayV('rast_ende') || 'Gewitter! Ab ins Trockene.'); return; }
-    const nu = rastUrgent().find((k) => !RAST.ign.has(k)); if (nu) { rastEnd(t, 'Da hat jemand Durst, ich muss los.'); return; }
+    const nu = rastUrgent().find((k) => !RAST.ign.has(k)); if (nu) { rastEnd(t, sayV('rast_durst') || 'Da hat jemand Durst, ich muss los.'); return; }
     if (!RAST.said2 && t - RAST.t0 > (RAST.until - RAST.t0) * 0.5 && t > sayUntil + 1500) { RAST.said2 = 1; say(sayV('rast'), 3000); }
   }
 };
