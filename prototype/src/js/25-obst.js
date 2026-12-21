@@ -11,7 +11,10 @@ const OBST = {
   zwetschge: { n: 'Zwetschge', baum: 'Zwetschgenbaum', pl: 'Zwetschgen', k: 'Zw', col: OBSTC.zwetschge.col, unripe: OBSTC.zwetschge.unripe, blos: OBSTC.zwetschge.blos, bloom: 108, chill: 850, ykg: 3, sizeK: 0.22, scab: null, mon: 'frucht', wick: 'Pflaumenwickler', wf: 0.8, neigh: 0.4, cut: 'winter', kc: 0.9 },
   olive: { n: 'Olive', baum: 'Olivenbaum', pl: 'Oliven', k: 'Ol', col: OBSTC.olive.col, unripe: OBSTC.olive.unripe, blos: OBSTC.olive.blos, bloom: 148, chill: 200, chillMin: 120, frostMin: -6, evergreen: true, leafCol: '#7f9370', fruitS: 0.022, fruitSy: 1.25, ykg: 1.8, sizeK: 0.1, scab: null, mon: null, wick: 'Olivenfliege', wf: 0.6, neigh: 0.45, cut: 'winter', kc: 0.65 },
   feige: { n: 'Feige', baum: 'Feigenbaum', pl: 'Feigen', k: 'Fi', col: OBSTC.feige.col, unripe: OBSTC.feige.unripe, blos: OBSTC.feige.blos, bloom: 132, chill: 150, chillMin: 80, frostMin: -10, leafCol: '#698a4c', fruitS: 0.044, fruitSy: 1.18, ykg: 2.8, sizeK: 0.2, scab: null, mon: null, wick: null, wf: 0, neigh: 0.9, cut: 'winter', kc: 0.8 },
-  zitrone: { n: 'Zitrone', baum: 'Zitronenbaum', pl: 'Zitronen', k: 'Zi', col: OBSTC.zitrone.col, unripe: OBSTC.zitrone.unripe, blos: OBSTC.zitrone.blos, bloom: 118, chill: 0, frostMin: 0, evergreen: true, leafCol: '#4c7b45', fruitS: 0.048, fruitSy: 1.28, ykg: 2.4, sizeK: 0.18, scab: null, mon: null, wick: null, wf: 0, neigh: 0.9, cut: 'ernte', kc: 0.7 }
+  zitrone: { n: 'Zitrone', baum: 'Zitronenbaum', pl: 'Zitronen', k: 'Zi', col: OBSTC.zitrone.col, unripe: OBSTC.zitrone.unripe, blos: OBSTC.zitrone.blos, bloom: 118, chill: 0, frostMin: 0, evergreen: true, leafCol: '#4c7b45', fruitS: 0.048, fruitSy: 1.28, ykg: 2.4, sizeK: 0.18, scab: null, mon: null, wick: null, wf: 0, neigh: 0.9, cut: 'ernte', kc: 0.7 },
+  kaki: { n: 'Kaki', baum: 'Kakibaum', pl: 'Kakis', k: 'Ka', col: OBSTC.kaki.col, unripe: OBSTC.kaki.unripe, blos: OBSTC.kaki.blos, bloom: 150, chill: 350, chillMin: 200, frostMin: -12, leafCol: '#5d8444', fruitS: 0.048, fruitSy: 0.92, ykg: 3.1, sizeK: 0.25, scab: null, mon: null, wick: null, wf: 0, neigh: 0.85, cut: 'winter', kc: 0.85 },
+  yuzu: { n: 'Yuzu', baum: 'Yuzubaum', pl: 'Yuzus', k: 'Yz', col: OBSTC.yuzu.col, unripe: OBSTC.yuzu.unripe, blos: OBSTC.yuzu.blos, bloom: 138, chill: 150, frostMin: -7, evergreen: true, leafCol: '#3f6e3f', fruitS: 0.044, fruitSy: 0.95, ykg: 2.0, sizeK: 0.18, scab: null, mon: null, wick: null, wf: 0, neigh: 0.9, cut: 'ernte', kc: 0.72 },
+  ume: { n: 'Ume', baum: 'Umebaum', pl: 'Ume-Früchte', k: 'Um', col: OBSTC.ume.col, unripe: OBSTC.ume.unripe, blos: OBSTC.ume.blos, bloom: 78, chill: 500, frostMin: -15, leafCol: '#5a824a', fruitS: 0.032, fruitSy: 1.0, ykg: 2.5, sizeK: 0.2, scab: null, mon: 'bluete', wick: null, wf: 0, neigh: 0.65, cut: 'winter', kc: 0.85 }
 };
 // Sorten: bl Blüte in Tagen gegenüber der Art, pl Chromosomensatz (triploide Sorten geben keinen brauchbaren Pollen),
 // sf Selbstfruchtbarkeit, sc Anfälligkeit (Schorf bei Kernobst, Monilia bei Steinobst), alt Neigung zur Alternanz,
@@ -51,6 +54,18 @@ const OSORT = {
   zitrone: [
     { id: 'sfusato', n: 'Sfusato (Limone)', bl: 0, pl: 2, sf: 1, sc: 0.25, alt: 0.5, m: 0.14, h: 185, hl: 55, lager: 'lange am Baum', note: 'längliche, dicke, duftende Schale — frostempfindlich ab 0 °C' },
     { id: 'chinotto', n: 'Chinotto di Savona', bl: 3, pl: 2, sf: 1, sc: 0.2, alt: 0.5, m: 0.055, h: 195, hl: 60, lager: 'kandiert oder eingelegt', note: 'ligurische Spezialität: kleine herb-aromatische Bitterorange' }
+  ],
+  kaki: [
+    { id: 'hiratanenashi', n: 'Hiratanenashi (渋柿)', bl: 0, pl: 2, sf: 1, sc: 0.15, alt: 0.85, m: 0.16, h: 162, hl: 28, lager: 'getrocknet als Hoshigaki', note: 'klassische herbe Kaki für Hoshigaki unterm Dachüberstand' },
+    { id: 'fuyu', n: 'Fuyū (富有柿)', bl: 2, pl: 2, sf: 0.8, sc: 0.15, alt: 0.8, m: 0.21, h: 168, hl: 26, lager: 'frisch oder kühl gelagert', note: 'süße, knackige Kaki zum Direktessen' }
+  ],
+  yuzu: [
+    { id: 'kitou', n: 'Kitō-Yuzu (木頭柚子)', bl: 0, pl: 2, sf: 1, sc: 0.15, alt: 0.65, m: 0.11, h: 180, hl: 48, lager: 'lange am Baum', note: 'aromatische, kältetolerante japanische Zitrusfrucht' },
+    { id: 'hanayu', n: 'Hanayu (花柚子)', bl: -2, pl: 2, sf: 1, sc: 0.12, alt: 0.55, m: 0.055, h: 160, hl: 42, lager: 'Schale und Saft', note: 'kompakter Busch, trägt früh und reichlich' }
+  ],
+  ume: [
+    { id: 'nanko', n: 'Nankō-Ume (南高梅)', bl: 0, pl: 2, sf: 0.5, sc: 0.25, alt: 0.8, m: 0.032, h: 98, hl: 22, lager: 'eingelegt als Umeboshi', note: 'weiche, fruchtige Ume für klassische Umeboshi' },
+    { id: 'shirokaga', n: 'Shirokaga (白加賀)', bl: -4, pl: 2, sf: 0.6, sc: 0.2, alt: 0.75, m: 0.03, h: 94, hl: 20, lager: 'Umeboshi oder Sirup', note: 'robuste Sorte aus Ostjapan, duftende weiße Vorfrühlingsblüte' }
   ]
 };
 // Unterlagen: H Endhöhe, R Kronenradius ausgewachsen (m), vig Wuchskraft, cap Wasserspeicher im Wurzelraum (mm),
@@ -84,6 +99,15 @@ const OUL = {
   zitrone: [
     { id: 'volk', n: 'Volkameriana', w: 'schwach', H: 2.6, R: 1.1, vig: 0.6, cap: 95, ff: 2, stem: 0.6, root: 0.8, form: 'Zitrusbäumchen', note: 'kompakt, sonnige geschützte Mauer empfohlen' },
     { id: 'macro', n: 'Citrus macrophylla', w: 'mittelstark', H: 3.2, R: 1.35, vig: 0.75, cap: 120, ff: 2, stem: 0.75, root: 0.95, form: 'Halbstamm', note: 'trägt reichlich in milden Küstenlagen' }
+  ],
+  kaki: [
+    { id: 'kaki_s', n: 'Kaki-Sämling (D. kaki)', w: 'mittelstark', H: 4.5, R: 1.9, vig: 0.9, cap: 135, ff: 4, stem: 1.1, root: 1.15, form: 'Halbstamm', note: 'robust, bildet im Herbst leuchtendes Laub und Hoshigaki-Früchte' }
+  ],
+  yuzu: [
+    { id: 'karatachi', n: 'Karatachi (P. trifoliata)', w: 'schwach', H: 2.7, R: 1.1, vig: 0.62, cap: 100, ff: 3, stem: 0.65, root: 0.85, form: 'Kompaktbaum', note: 'winterharte Zitrus-Unterlage für kühle Regionen wie Tōhoku' }
+  ],
+  ume: [
+    { id: 'ume_s', n: 'Ume-Sämling', w: 'mittelstark', H: 3.6, R: 1.55, vig: 0.82, cap: 120, ff: 3, stem: 0.95, root: 1.05, form: 'Hausbaum', note: 'blüht oft noch vor dem letzten Schnee' }
   ]
 };
 const sortOf = (art, v) => (OSORT[art] || []).find((x) => x.id === v) || (OSORT[art] || [])[0];
@@ -152,6 +176,37 @@ const fig0 = () => ({
     { az: 205, a: 48, L: 1.0, d: 0.75, ws: 0, fw: 3, v: 'dottato', bud: 1.0 },
     { az: 310, a: 42, L: 0.95, d: 0.8, ws: 0, fw: 3, v: 'dottato', bud: 1.0 },
     { az: 120, a: 14, L: 0, d: 0, ws: 0, fw: 0, v: 'dottato', bud: 0 }
+  ] }
+});
+// Japan / Tōhoku: Kaki (Hiratanenashi), Yuzu (Kitō) und Ume (Nankō)
+const kaki0 = () => ({
+  id: 'O1', art: 'kaki', v: 'hiratanenashi', ul: 'kaki_s', x: -3.55, z: -1.5, py: 2012,
+  s: { age: 14, stim: 0, inoc: 0.25, pop: 0.35, mon: 0.1, G: [
+    { az: 0, a: 10, L: 1.75, d: 0.8, ws: 1, fw: 4, v: 'hiratanenashi', bud: 1.0 },
+    { az: 75, a: 45, L: 1.25, d: 0.85, ws: 0, fw: 4, v: 'hiratanenashi', bud: 1.0 },
+    { az: 195, a: 48, L: 1.3, d: 0.8, ws: 0, fw: 4, v: 'hiratanenashi', bud: 0.95 },
+    { az: 305, a: 42, L: 1.2, d: 0.85, ws: 1, fw: 4, v: 'hiratanenashi', bud: 1.0 },
+    { az: 145, a: 16, L: 0, d: 0, ws: 0, fw: 0, v: 'hiratanenashi', bud: 0 }
+  ] }
+});
+const yuzu0 = () => ({
+  id: 'O2', art: 'yuzu', v: 'kitou', ul: 'karatachi', x: 3.6, z: -1.45, py: 2018,
+  s: { age: 8, stim: 0, inoc: 0.2, pop: 0.25, mon: 0.1, G: [
+    { az: 0, a: 8, L: 1.15, d: 0.8, ws: 0, fw: 3, v: 'kitou', bud: 1.0 },
+    { az: 65, a: 42, L: 0.82, d: 0.8, ws: 0, fw: 3, v: 'kitou', bud: 1.0 },
+    { az: 185, a: 44, L: 0.85, d: 0.75, ws: 0, fw: 3, v: 'kitou', bud: 1.0 },
+    { az: 295, a: 40, L: 0.82, d: 0.8, ws: 0, fw: 3, v: 'kitou', bud: 1.0 },
+    { az: 140, a: 14, L: 0, d: 0, ws: 0, fw: 0, v: 'kitou', bud: 0 }
+  ] }
+});
+const ume0 = () => ({
+  id: 'O3', art: 'ume', v: 'nanko', ul: 'ume_s', x: 3.7, z: 0.75, py: 2015,
+  s: { age: 11, stim: 0, inoc: 0.25, pop: 0.3, mon: 0.2, G: [
+    { az: 0, a: 9, L: 1.4, d: 0.8, ws: 0, fw: 3, v: 'nanko', bud: 1.0 },
+    { az: 80, a: 44, L: 1.0, d: 0.8, ws: 0, fw: 3, v: 'nanko', bud: 1.0 },
+    { az: 200, a: 46, L: 1.05, d: 0.75, ws: 0, fw: 3, v: 'nanko', bud: 1.0 },
+    { az: 315, a: 42, L: 0.95, d: 0.8, ws: 0, fw: 3, v: 'nanko', bud: 1.0 },
+    { az: 120, a: 14, L: 0, d: 0, ws: 0, fw: 0, v: 'nanko', bud: 0 }
   ] }
 });
 // geladene Bäume prüfen: bekannte Art, Sorte und Unterlage, Zahlen begrenzt, höchstens 6 Bäume

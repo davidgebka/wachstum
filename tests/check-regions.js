@@ -64,6 +64,9 @@ const ctx = {
   olive0: () => ({ id: 'O1', art: 'olive', v: 'taggiasca', ul: 'terra', s: { age: 18, G: [] } }),
   lemon0: () => ({ id: 'O2', art: 'zitrone', v: 'sfusato', ul: 'volk', s: { age: 7, G: [] } }),
   fig0: () => ({ id: 'O3', art: 'feige', v: 'dottato', ul: 'wurzel', s: { age: 10, G: [] } }),
+  kaki0: () => ({ id: 'O1', art: 'kaki', v: 'hiratanenashi', ul: 'kaki_s', s: { age: 14, G: [] } }),
+  yuzu0: () => ({ id: 'O2', art: 'yuzu', v: 'kitou', ul: 'karatachi', s: { age: 8, G: [] } }),
+  ume0: () => ({ id: 'O3', art: 'ume', v: 'nanko', ul: 'ume_s', s: { age: 11, G: [] } }),
   ROWS: ['TTTTT'],
   REG: { loc0: 'ulm' }
 };

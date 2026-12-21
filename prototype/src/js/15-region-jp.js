@@ -1,9 +1,108 @@
-// ---------- Regionen-Paket Japan (Gerüst, R7) ----------
-// Nur Bild und Klang von R7 sind Japan; alles andere (Saatfenster, Vögel, Katzen, Haustiere, Wildtiere) kommt vorläufig von
-// Süddeutschland. wip: in keinem Menü wählbar, nur über __api.switchRegion('jp'). Das Paket entsteht in REGDEF (siehe 14-regionen.js).
+// ---------- Regionen-Paket Japan / Tōhoku (Etappe 6 — voll lokalisiert nach docs/regionen/tohoku.txt) ----------
+// Katei saien (家庭菜園, inspiriert von Little Forest) in den Bergen von Tōhoku (Morioka/Sendai/Yamagata):
+// schneereicher Winter, Regenzeit (Tsuyu), Kaki/Yuzu/Ume, Daikon/Edamame/Shiso/Negi/Komatsuna,
+// dunkles Holz & Kawara-Ziegel, Bambuszaun, Yo-Pentatonik mit Koto & Furin, Uguisu & Mejiro,
+// Onigiri-Tee-Pause, 10 Tōhoku-Rezepte, 20 Ziele, 4 Kapitel und geprüfte japanische Sprechblasen (E7/E9).
 REGDEF.jp = (S) => ({
-  ...S, wip: true, ownLook: true, n: 'Japan', gardenName: '東北の畑', loc0: 'tokio',
-  // Hütte: dunkles Holz, Ziegel mit glatten Kanten (Kawara); Schiebetür und Veranda gibt es im Baukasten noch nicht
+  ...S, wip: false, ownLook: true, n: 'Japan', gardenName: '東北の畑', loc0: 'morioka',
+  trees: ['kaki', 'yuzu', 'ume', 'apfel'],
+  crops: ['T', 'b', 'd', 'y', 'i', 'n', 'g', 'U', 'Y', 'I', 'Q', 'P', 'C', 'Z', 'S', 'B', 'K', 'R', 'M', 'A', 'H', 'D', 'N', 'J', 'c', 'm'],
+  waterVessel: 'barrel',
+  labels: {
+    tank: 'Regenfass (Oke)', tankPl: 'Regenfässer',
+    tankCrack: ' Das Fass hat einen Frostriss.',
+    tank2Add: 'Zweites Fass aufstellen', tank2Del: 'Zweites Fass abbauen'
+  },
+  // Eigener Tōhoku-Startgarten (kompaktes Bergdorf-Grundstück, 9,4 × 6,4 m):
+  // Kaki-Baum im Nordwesten, Yuzu im Nordosten, Ume im Südosten,
+  // dunkler Holzschuppen mit Kawara-Dach, Trittstein-Wege, Bambuszaun,
+  // Tee-Ecke im Westen und vier japanische Beete mit Daikon, Komatsuna, Edamame, Shiso & Negi.
+  g0: () => ({
+    name: '東北の畑',
+    lawn: { w: 9.4, d: 6.4 },
+    loc: 'morioka',
+    trees: [
+      kaki0(),
+      yuzu0(),
+      ume0()
+    ],
+    shed: {
+      x: -1.75, z: -1.95,
+      kit: { size: 'mittel', wall: 'holz', roof: 'sattel', cover: 'kawara', door: 'einfach', win: 'klein', col: { wall: '#4a3a2e', roof: '#3d3f42', door: '#3b2f27', frame: '#e9e1cf' }, solar: 0 }
+    },
+    heap: { x: -3.85, z: 2.0 },
+    paths: [
+      [0.0, -0.05, 7.6, 0.52],
+      [-1.75, -0.95, 0.6, 1.5],
+      [2.65, 1.8, 2.1, 1.6]
+    ],
+    beds: [
+      { id: 'I', name: '大根 & 小松菜', x: 0.75, z: -1.55, type: 'boden', h: 0.14, wc: 60, n0: 9, minr: 0.06, rows: ['ddddd', 'ggggg', 'CCCCC', 'DDDDD'] },
+      { id: 'II', name: '枝豆 & 紫蘇', x: 2.45, z: -1.55, type: 'boden', h: 0.12, wc: 58, n0: 8, minr: 0.06, rows: ['yyyyy', 'iiiii', 'TTTTT', 'bbibb'] },
+      { id: 'III', name: '長ねぎ & きゅうり', x: -1.45, z: 1.55, type: 'boden', h: 0.14, wc: 60, n0: 8, minr: 0.06, rows: ['nnnnn', 'UUUUU', 'YYYYY', 'nUnUn'] },
+      { id: 'IV', name: 'かぼちゃ & いちご', x: 0.55, z: 1.55, type: 'boden', h: 0.12, wc: 56, n0: 7, minr: 0.065, rows: ['Q.Q.Q', 'RRRRR', 'HHHHH', 'MMMMM'] }
+    ],
+    deko: [
+      { id: 'dk_jp1', k: 'holzbank', x: 2.55, z: 1.25, r: 0 },
+      { id: 'dk_jp2', k: 'metalltisch', x: 2.55, z: 1.9, r: 0 },
+      { id: 'dk_jp3', k: 'plastikstuhl', x: 3.3, z: 1.9, r: 3 }
+    ]
+  }),
+  // Tōhoku-Saatfenster: späte Schneeschmelze im April, feuchter Juni (Tsuyu), Daikon/Negi für den Herbst/Winter
+  win: {
+    ...S.win,
+    T: [135, 168], b: [138, 175], M: [105, 175], B: [130, 195], K: [105, 220], C: [100, 190],
+    Z: [90, 130], S: [95, 240], P: [110, 150], Q: [138, 170], R: [1, 1], U: [138, 172],
+    Y: [138, 172], D: [95, 250], N: [95, 255], J: [110, 210], A: [115, 210], H: [95, 145],
+    I: [142, 170], c: [100, 260], m: [105, 260],
+    d: [215, 260], y: [130, 175], i: [125, 175], n: [110, 165], g: [88, 265]
+  },
+  // Nachbarschaftskatzen (docs/regionen/tohoku.txt Abschnitt 7.4/7.5)
+  cats: [
+    { id: 'chachamaru', n: 'Chachamaru (茶々丸)', fell: 'getigert', ch: 'verschmust', dig: 0.9, p: 35, t: 'Chachamaru rollt sich gern auf den warmen Trittsteinen zusammen.' },
+    { id: 'kinako', n: 'Kinako (きなこ)', fell: 'grau', ch: 'neugierig', dig: 1.1, p: 25, t: 'Kinako schnuppert neugierig an frisch gehackter Daikon-Erde.' },
+    { id: 'kuro', n: 'Kuro (クロ)', fell: 'schwarz', ch: 'Jägerin', dig: 0.7, p: 25, t: 'Kuro sitzt still auf dem Bambuszaun und beobachtet die Spatzen.' },
+    { id: 'momo', n: 'Momo (モモ)', fell: 'dreifarbig', ch: 'scheu', dig: 0.6, p: 15, t: 'Momo kommt nur leise vorbei, wenn der Garten ganz ruhig ist.' }
+  ],
+  // Haustiere: Shiba Inu Mugi (ムギ) & Katze Kinako (きなこ)
+  pets: {
+    arten: ['hund', 'katze'],
+    start: [{ sp: 'hund', n: 'Mugi', fur: 'braun', size: 'mittel', ears: 'steh' }],
+    def: { hund: { n: 'Mugi', fur: 'braun', size: 'mittel', ears: 'steh' }, katze: { n: 'Kinako', fur: 'hell' } },
+    names: { hund: ['Mugi', 'Koko', 'Moka', 'Sora', 'Momo', 'Komugi'], katze: ['Kinako', 'Reo', 'Runa', 'Sora', 'Moka', 'Ruru'] }
+  },
+  // Wildtiere (Tōhoku: Kröten/Igel-Helfer gegen Schnecken in der Tsuyu, Sommer-Zikaden)
+  fauna: {
+    schnecke: { k: 'igel', n: 'Kröte & Igel (ガマガエル)', pl: 'Gartenhelfer', a: 'Ein', d: 'Der', t: 'In der feuchten Tsuyu-Zeit fressen Kröten und Igel nachts Schnecken zwischen den Beeten.' },
+    laut: { k: 'semi', n: 'Zikade (蝉)', pl: 'Zikaden', a: 'Eine', d: 'Die', t: 'Im Hochsommer singen die Zikaden in den Zedern und Kakibäumen.' }
+  },
+  // 23 charakteristische Vogelarten aus Tōhoku (docs/regionen/tohoku.txt Abschnitt 7.1)
+  birds: [
+    { k: 'uguisu', n: 'Japanseidensänger (ウグイス)', ro: ['laus'], p: regMon([3, 4, 5, 6, 7, 8, 9], 0.72, 0.25), wo: 'sitz', pt: 2, t: 'Sein klares „hō-hokekyo“ kündigt in Tōhoku das Ende des Schnees an.' },
+    { k: 'mejiro', n: 'Brillenvogel (メジロ)', ro: ['nektar'], p: regYr(0.75, 0.6), wo: 'sitz', fh: 1, pt: 1, t: 'Mit weißem Augenring nascht er gern an Ume-Blüten und reifen Kakis.' },
+    { k: 'hiyodori', n: 'Orpheusbulbul (ヒヨドリ)', ro: ['beere'], pl: 'Bulbuls', p: regYr(0.88, 0.85), wo: 'sitz', pt: 1, t: 'Lebhafter Gartenvogel, der im Winter Kaki und Kohlblätter sehr mag.' },
+    { k: 'feldsp', n: 'Feldsperling (スズメ)', p: regYr(0.95, 0.92), wo: 'boden', fh: 1, pt: 1, t: 'In Japan ist der Feldsperling der vertraute Haus- und Dorfspatz.' },
+    { k: 'meise', n: 'Kohlmeise (シジュウカラ)', ro: ['laus'], pl: 'Meisen', p: regYr(0.85, 0.9), wo: 'sitz', fh: 1, pt: 1, t: 'Brütet gern in Baumhöhlen und räumt Blattläuse an Apfel und Ume ab.' },
+    { k: 'hashibuto', n: 'Dickschnabelkrähe (ハシブトガラス)', p: regYr(0.8, 0.82), wo: 'boden', pt: 1, t: 'Kluge schwarze Krähe in den Bergdörfern Tōhokus.' },
+    { k: 'mukudori', n: 'Graustar (ムクドリ)', ro: ['beere'], pl: 'Graustare', p: regYr(0.72, 0.55), wo: 'boden', pt: 1, t: 'Zieht in Schwärmen über Obstgärten und frisch gemähte Wiesen.' },
+    { k: 'oruri', n: 'Blauschnäpper (オオルリ)', p: regMon([4, 5, 6, 7, 8, 9], 0.32, 0), wo: 'sitz', pt: 3, t: 'Leuchtend blauer Sommergast aus den kühlen Bergbachtälern.' },
+    { k: 'kibitaki', n: 'Narzissenschnäpper (キビタキ)', p: regMon([4, 5, 6, 7, 8, 9], 0.38, 0), wo: 'sitz', pt: 3, t: 'Schwarz-goldener Insektenjäger im lichten Sommerwald.' },
+    { k: 'kisekirei', n: 'Gebirgsstelze (キセキレイ)', ro: ['wurm'], p: regYr(0.62, 0.35), wo: 'boden', pt: 2, t: 'Trippelt mit gelbem Bauch und wippendem Schwanz entlang der Kieswege.' },
+    { k: 'amsel', n: 'Drossel (ツグミ)', ro: ['wurm', 'beere'], p: regYr(0.45, 0.78), wo: 'boden', pt: 1, wg: 1, t: 'Im Spätherbst und Winter sucht sie auf freien Beeten nach Würmern.' },
+    { k: 'rotk', n: 'Japannachtigall (コマドリ)', p: regMon([4, 5, 6, 7, 8], 0.3, 0), wo: 'boden', pt: 2, t: 'Singt am frühen Morgen aus feuchten Hecken und Farnen.' },
+    { k: 'blaumeise', n: 'Buntmeise (ヤマガラ)', p: regYr(0.55, 0.68), wo: 'sitz', fh: 1, pt: 2, t: 'Neugieriger Besucher am Futterhaus in verschneiten Tōhoku-Wintern.' },
+    { k: 'elster', n: 'Blauelster (オナガ)', p: regYr(0.42, 0.45), wo: 'boden', pt: 2, t: 'Kommt in kleinen Gruppen und liebt reife Kaki-Früchte.' },
+    { k: 'taube', n: 'Orientturteltaube (キジバト)', p: regYr(0.7, 0.65), wo: 'boden', pt: 1, t: 'Ihr sanftes Gurren gehört zu warmen Nachmittagen in Tōhoku.' },
+    { k: 'gruenfink', n: 'Grünfink (カワラヒワ)', p: regYr(0.62, 0.58), wo: 'sitz', fh: 1, pt: 2, t: 'Sammelt Samen an Beeträndern und in der Wildhecke.' },
+    { k: 'kleiber', n: 'Kleiber (ゴジュウカラ)', p: regYr(0.35, 0.48), wo: 'stamm', fh: 1, pt: 2, t: 'Klettert kopfüber an alten Kaki- und Apfelstämmen.' },
+    { k: 'specht', n: 'Buntspecht (アカゲラ)', p: regYr(0.32, 0.42), wo: 'stamm', fh: 1, pt: 2, t: 'Trommelt im Vorfrühling an alten Bäumen am Dorfrand.' },
+    { k: 'gimpel', n: 'Gimpel (ウソ)', ro: ['beere'], p: regYr(0.25, 0.52), wo: 'sitz', fh: 1, pt: 2, wg: 1, t: 'Kommt im tiefen Winter gern bis in die Bergdörfer.' },
+    { k: 'bergfink', n: 'Bergfink (アトリ)', p: regMon([10, 11, 12, 1, 2, 3], 0.48, 0), wo: 'boden', fh: 1, pt: 2, wg: 1, t: 'Großer Wintergast an der Futterstelle.' },
+    { k: 'scricciolo', n: 'Zaunkönig (ミソサザイ)', p: regYr(0.38, 0.55), wo: 'sitz', pt: 2, t: 'Schlüpft leise durch den Bambuszaun und das Holzgestell.' },
+    { k: 'rauchschw', n: 'Rauchschwalbe (ツバメ)', p: regMon([4, 5, 6, 7, 8, 9], 0.55, 0), wo: 'luft', pt: 1, t: 'Nistet unter der Dachtraufe und bringt Glück ins Bauernhaus.' },
+    { k: 'segler', n: 'Mauersegler (アマツバメ)', p: regMon([5, 6, 7, 8], 0.35, 0), wo: 'luft', pt: 2, t: 'Kreist im Hochsommer hoch über den Reisfeldern.' }
+  ],
+  // Hütte: dunkles Holz, Ziegel mit glatten Kanten (Kawara)
   shed: {
     wall: ['holz'], roof: ['sattel', 'pult'], cover: ['kawara', 'holz'], door: ['einfach'], win: ['kein', 'klein'],
     col: {
@@ -15,10 +114,8 @@ REGDEF.jp = (S) => ({
     kit: { wall: 'holz', roof: 'sattel', cover: 'kawara', door: 'einfach', win: 'klein', col: { wall: '#4a3a2e', roof: null, door: '#3b2f27', frame: '#e9e1cf' } }
   },
   edge: 'bambus',
-  // dunkle Erde, grauer Kies, Rasen eher Moos und Bodendecker
   style: 'papier',
   ground: { soil: ['#5e4636', '#664d3b'], path: '#c9c6bb', lawn: { win: '#9aab84', spr: '#8fc27a', sum: '#7fb06a', dry: '#b6bd84', aut: '#9fae78', side: '#5f8a4e' } },
-  // Hintergrund: bewaldete Hügel mit Bambus, feuchtwarmer Dunst
   scene: {
     sky: ['#e5ece8', '#25302d'], hemi: ['#f6fbff', '#9aa088'], sun: '#fff6e6', hill: ['#7c9a74', '#2f4332'], haze: '#e8eee9',
     hills: [
@@ -27,9 +124,89 @@ REGDEF.jp = (S) => ({
       { d: 'M0 242 Q200 214 430 232 T1000 222 L1000 300 L0 300 Z', fill: '#adbca9', eve: '#171c2e', win: '#b2bdc4', rain: '#a7b0ae' },
     ],
   },
-  // Regionale Requisitenfarben & Kopfbedeckungen (A1, P1, E18)
   props: { barrel: '#4c5e5a', barrelRim: '#2f3d3a', scareCoats: ['#243554', '#5c7066', '#a6653e'], scareHats: ['#dfc487', '#4c5e5a'] },
-  chr: { hats: ['sugegasa'] },
+  deko: {
+    plastikstuhl: { n: 'Klappstuhl', c: '#5c6b5f', c2: '#3f4a41' },
+    holzbank: { n: 'Holzbank (Engawa)', c: '#6e523a', c2: '#4d3826' },
+    metalltisch: { n: 'Teetisch', c: '#826b54', c2: '#5a4938' },
+    dusche: { n: 'Gartenbrause', c: '#7c8a84', c2: '#4e5a56' }
+  },
+  // Regionale Kleidung: Indigo-Noragi / Monpe mit Sugegasa-Riedhut (docs/regionen/tohoku.txt Abschnitt 11)
+  chr: {
+    hats: ['sugegasa', 'stroh', 'kappe', 'kapuze'],
+    def: {
+      top: 0, topArt: 'hemd', pattern: 'uni',
+      pants: 'hose', pantsC: 2,
+      boots: 1, bootArt: 'stiefel',
+      hat: 'sugegasa', extra: 'halstuch'
+    }
+  },
+  intro: 'ようこそ！ Willkommen in Tōhoku (東北). Dein kleiner Garten (katei saien) liegt zwischen Bambus und Zedernbergen — mit schneereichen Wintern, Tsuyu-Regenzeit, Kaki, Yuzu, Ume und einer warmen Tee-Pause.',
+  // Regionale Pause (A5): Onigiri, getrocknete Kaki (Hoshigaki) und grüner Tee
+  pause: {
+    n: 'Tee-Pause', kopf: 'Tee trinken', ort: ['bank', 'stuhl', 'werkbank', 'schwelle', 'rasenrand'], heiss: ['baum', 'schwelle'], regen: ['werkbank', 'schwelle'], schatten: 25, dauer: [24, 46],
+    essen: ['onigiri', 'hoshigaki'], trinken: ['ocha'],
+    sprueche: [
+      'お茶を飲んでひと休み。',
+      'おにぎりがいちばんおいしいね。',
+      '干し柿、甘くてほっとする。',
+      '風鈴の音、涼しいな。',
+      'ちょっと一息つくべ。',
+      '縁側でのんびりしよう。'
+    ]
+  },
+  // Tōhoku-Küche (10 Rezepte, inkl. d Daikon, y Edamame, i Shiso, n Negi, g Komatsuna)
+  recipes: [
+    ['imoni', 'Imoni (芋煮)', { P: 0.45, n: 0.25, C: 0.2 }],
+    ['yukishita', 'Yukishita-Daikon-Suppe', { d: 0.8, C: 0.25 }],
+    ['edamame', 'Salz-Edamame', { y: 0.35 }],
+    ['shiso_s', 'Shiso-Sirup (赤紫蘇)', { i: 0.25 }],
+    ['komatsuna', 'Komatsuna-Ohitashi', { g: 0.35 }],
+    ['negi_miso', 'Gegrillter Negi mit Miso', { n: 0.35 }],
+    ['minden', 'Eingelegte Aubergine / Gurke', { U: 0.6, i: 0.05 }],
+    ['kabocha', 'Süßer Kürbis (煮物)', { Q: 0.9 }],
+    ['misoshiru', 'Bauern-Misosuppe', { d: 0.35, n: 0.15, g: 0.15 }],
+    ['daikon_p', 'Daikon-Pickles (たくあん)', { d: 0.6, y: 0.1 }]
+  ],
+  bloomMsg: {
+    d: '大根の葉が元気いっぱい！',
+    y: '枝豆の花が咲いたよ。',
+    i: '紫蘇のいい香り！',
+    n: '長ねぎがぐんぐん伸びてる。',
+    g: '小松菜が食べごろだね。',
+    T: 'トマトの花が咲いたよ。',
+    Q: 'かぼちゃの黄色い花！',
+    R: 'いちごの白い花だ。'
+  },
+  // Regionale Ziele (behält HATGOAL-IDs korbT, folge, fleiss)
+  goals: [
+    ['plan', 'Erste Beete', 'Ein Beet in Tōhoku neu belegt'],
+    ['folge', 'Nachkultur', 'Eine Folgekultur nach der Ernte angehängt'],
+    ['ernte1', 'Erste Ernte', 'Das erste Gemüse ist erntereif'],
+    ['korbT', 'Tomaten-Korb', 'Tomaten selbst geerntet'],
+    ['tomate', 'Rot und reif', 'Die erste Tomate geerntet'],
+    ['kg10', 'Zehn Kilo', '10 kg in einer Saison geerntet'],
+    ['tonne', 'Regenfass-Pflege', 'Das Beet mit Regenwasser versorgt'],
+    ['tonne2', 'Zweites Fass', 'Ein zweites Regenfass aufgestellt'],
+    ['bienen', 'Bergdorf-Blüte', 'Sechs Felder blühen gleichzeitig'],
+    ['igel0', 'Gartenhelfer-Ecke', 'Laubhaufen für Kröten und Igel angelegt'],
+    ['katze', 'Dorfschmuser', 'Eine Nachbarskatze gestreichelt'],
+    ['fleiss', 'Fleißig', 'Vierzig Arbeiten im Garten erledigt'],
+    ['rezept1', 'Tōhoku-Küche', 'Genug für ein regionales Rezept geerntet'],
+    ['rezepte', 'Little Forest', 'Fünf Tōhoku-Rezepte freigeschaltet'],
+    ['baum', 'Hausbaum', 'Einen Kaki-, Yuzu- oder Umebaum gepflanzt'],
+    ['obst1', 'Herbstsegen', 'Die ersten Kakis, Yuzus oder Ume geerntet'],
+    ['vogel5', 'Bergvögel', 'Fünf Tōhoku-Vogelarten gesehen'],
+    ['vogel12', 'Vogelkundler', 'Zwölf Vogelarten in einem Jahr gesehen'],
+    ['samen', 'Saatgut-Kiste', 'Acht Samentüten gesammelt'],
+    ['jahr2', 'Zweites Jahr', 'Ein ganzes Tōhoku-Jahr abgeschlossen']
+  ],
+  chapters: [
+    ['Frühling', ['plan', 'ernte1', 'katze', 'baum', 'bienen']],
+    ['Sommer', ['korbT', 'tomate', 'tonne', 'rezept1', 'fleiss']],
+    ['Herbst', ['folge', 'igel0', 'rezepte', 'obst1', 'kg10']],
+    ['Winter', ['tonne2', 'vogel5', 'vogel12', 'samen', 'jahr2']]
+  ],
   // Zikaden und Frösche im Sommer, ein Windspiel
   amb: [{ k: 'zikade', von: 180, bis: 250, p: 2 }, { k: 'frosch', von: 130, bis: 230, p: 1 }, { k: 'windspiel', von: 160, bis: 260, p: 1 }],
   // Regionale Musik: japanische Yo-Pentatonik, Quarten-/Quintenflächen, Koto-Zupf und Furin-Glocken
@@ -46,6 +223,83 @@ REGDEF.jp = (S) => ({
     { k: 'trill', p: 0.8 }, { k: 'uguisu', von: 65, bis: 210, p: 1.3 },
     { k: 'kuckuck', von: 'kuckuckVon', bis: 'kuckuckBis', p: 0.5 }
   ],
-  // kein Spätfrost-Spruch mit Eisheiligen, dafür der Pflaumenregen
-  say: { th_spr: { del: ['Nach den Eisheiligen dürfen die Tomaten raus.'], add: ['Bald kommt der Pflaumenregen.', 'Nach dem Pflaumenregen geht es erst richtig los.'] } }
+  // Vollständige japanische Sprechblasen (E7 / E9 — alle 76 SAYS-Schlüssel, mit Iwate-ben-Akzenten)
+  say: {
+    cover: ['落ち葉のお布団、あったかそう。', '冬の間、土を守ってね。', 'おやすみ、畑さん。'],
+    empty: ['凍る前に水を抜いておこう。', 'これで割れずに春を待てる。', 'また春にお願いね。'],
+    mend: ['ひびを直したよ。これで安心！', 'もう水は漏れないね。', 'よし、ちゃんと直った。'],
+    poop: ['こら、畑はトイレじゃないよ！', '手袋をして片付けよう。', 'コンポストには入れないよ。'],
+    net: ['ネットを張って鳥さんガード。', 'いちごは私たちのお楽しみ。', '絡まらないようにピンと張ろう。'],
+    twigs: ['いい隠れ家ができたね。', '虫もカエルも喜ぶかな。', '庭のすみっこ、大切にしよう。'],
+    nest: ['シジュウカラさん、入るかな？', 'いい巣箱ができた。', '春が楽しみだなぁ。'],
+    water: ['たっぷり飲んでね。', '水やり完了！', '根っこまで届け〜。'],
+    spray: ['木酢液でやさしく守ろう。', '葉っぱの裏まで丁寧に。', '元気に育つんだよ。'],
+    comp: ['いい土になりそう！', '黒い宝石だね。', '栄養たっぷり、よろしくね。'],
+    leaf: ['傷んだ葉は取っておこう。', '風通しをよくしようね。', 'すっきりした！'],
+    slug: ['朝のうちに捕まえよう。', 'ナメクジ発見！', '梅雨は油断できないね。'],
+    tie: ['支柱にそっと結んでおこう。', 'これで台風でも大丈夫。', 'まっすぐ伸びるんだよ。'],
+    fleece: ['霜よけをかけておこう。', '今夜はしばれるからね。', 'あったかくしてね。'],
+    turn: ['よいしょ、切り返し！', '空気を入れて発酵させよう。', 'ほっかほかの湯気だ。'],
+    roof: ['よし、雨が入りすぎないね。', 'トマトの雨よけ、完了。', '梅雨明けまで我慢だよ。'],
+    cut: ['すっきり剪定できた。', '日当たりがよくなったね。', 'いい形に整った。'],
+    plant: ['種まき完了！', '元気に芽を出してね。', '大きくなるんだよ。'],
+    clear: ['ありがとう、おいしかったよ。', 'きれいにして次に備えよう。', 'お疲れさま、畑。'],
+    pile: ['落ち葉の山、完成！', '冬越しのお宿だよ。', 'ここでゆっくり休んでね。'],
+    done: ['よし、今日の分はおしまい！', 'いい汗かいた〜。', '見事だごど！'],
+    pre: ['窓辺で大切に育てよう。', '早く芽が出ないかな。', '春の準備、はじめよう。'],
+    Tcut: ['光が奥まで届くように。', '風通しよく整えよう。', 'すっきりしたね、木さん。'],
+    Tthin: ['実を少し間引いてあげよう。', 'これで甘くて大きくなるよ。', 'ごめんね、でも大事な仕事。'],
+    TwaterT: ['木の根元にたっぷりお水。', '暑い日は喉が渇くよね。', 'ゆっくり染み込んでね。'],
+    Tdisc: ['株元をきれいにしておこう。', '草を取って風通しよく。', '根元もすっきり。'],
+    TnetT: ['鳥よけネット、よし！', 'ヒヨドリさんに譲れないもん。', '大切に守ろうね。'],
+    TmulchT: ['わらでマルチしよう。', '乾燥からも寒さからも守るよ。', '土もふかふかになるね。'],
+    TfleeceT: ['冷える夜は布を巻いておこう。', 'つぼみを守らなくちゃ。', '霜に気をつけてね。'],
+    Tband: ['段ボールの帯を巻こう。', 'これで虫対策はばっちり。', 'ひと手間が大事だね。'],
+    Tleim: ['のりの輪をつけておこう。', 'アリの通り道をガード。', 'これで安心かな。'],
+    Tfall: ['落ちた実も片付けよう。', '病気のもとを残さないよ。', 'きれいになったね。'],
+    Trake: ['落ち葉をさっと掃き集めよう。', 'カサカサ、いい音だね。', '次の季節への準備。'],
+    Tmumien: ['古い実も取ってしまおう。', 'これで来年も元気になるよ。', '丁寧に、丁寧に。'],
+    Tmonilia: ['傷んだ枝は早めに切ろう。', '広がらないうちにね。', 'お大事に、木さん。'],
+    Tgraft: ['うまくつながりますように！', '楽しみだなぁ。', 'そっと巻いておこう。'],
+    Treiser: ['いい穂木が取れた！', '春に接ぎ木しようね。', '大事に保管しておこう。'],
+    tool_leiter: ['はしごを出してこよう。'],
+    tool_spaten: ['スコップを持ってくるね。'],
+    tool_gabel: ['フォークを取ってくるよ。'],
+    tool_rechen: ['くま手を持ってこよう。'],
+    tool_vlies: ['不織布を持ってくるね。'],
+    tool_kasten: ['巣箱の準備をしよう。'],
+    tool_schlauch: ['ホースを引いてこよう。'],
+    tool_kanne: ['じょうろに水をくもう。'],
+    tool_schirm: ['傘を持っていこう。'],
+    tool_maeher: ['草刈り機を出そうかな。'],
+    pick: ['うわぁ、見事だごど！', 'とれたてが一番おいしい！', '今日の夕飯が楽しみ。'],
+    pet: ['よしよし、いい子だね。', 'もふもふで温かい〜。', 'また遊びにおいでね。'],
+    th_gen: ['畑にいると落ち着くね。', '今日もいい一日になりそう。', 'ゆっくりいこうべ。'],
+    th_rain: ['今日も雨かぁ。', '恵みの雨だね。', '梅雨明けまだかな。'],
+    th_hot: ['暑くて溶けそう。', '木陰で休もうかな。', '水分補給、忘れずにね。'],
+    th_cold: ['今日はしばれるね。', '手がしゃっこい！', 'んだんだ、寒いべ。'],
+    th_spr: ['春が来たみたい！', '梅の香りがするよ。', 'あべ、種まきするべ！'],
+    th_sum: ['セミが鳴いてるね。', '夏真っ盛りだぁ。', '風鈴がいい音。'],
+    th_aut: ['紅葉がきれいになってきた。', 'そろそろ干し柿の季節。', '芋煮が恋しいな。'],
+    th_win: ['雪が静かに降ってるね。', '雪の下で野菜が甘くなるよ。', '温かいお茶が飲みたいな。'],
+    th_cat: ['あ、猫さんこんにちは。', '日なたぼっこ気持ちよさそう。', 'そーっと見ていよう。'],
+    th_bee: ['ハチさん、お仕事ごくろうさま。', 'いい花がいっぱいだね。', 'ぷんぷん、にぎやかだ。'],
+    th_bird: ['あ、ウグイスかな？', 'いい声で鳴いてるね。', '今日も鳥さんが来たよ。'],
+    th_mor: ['おはよう、畑さん！', '朝の空気、気持ちいい〜。', '露がきらきら光ってる。'],
+    th_eve: ['夕焼けきれい！', '明日は晴れるかな。', 'そろそろお家に帰ろう。'],
+    th_tall: ['わぁ、ずいぶん伸びたね！', '毎日成長してるなぁ。', 'もうすぐ収穫できそう。'],
+    th_wet: ['ちょっと濡れちゃった。', '雨上がりは気持ちいいね。', '長靴をはいてよかった。'],
+    th_phone: ['おっと、ちょっと連絡確認。', '記録をつけておこう。', '天気予報も見ておこうね。'],
+    th_mowed: ['さっぱりきれいになった！', 'いい草の匂いだぁ。', '歩きやすくなったね。'],
+    rast_ende: ['よし、続きをやるべ！', 'お茶、おいしかった。', '元気が出たよ！'],
+    feed: ['鳥さん、ごはんの時間だよ。', '冬は大変だよね。', 'たくさん食べてね。'],
+    scare: ['案山子さん、見張りよろしくね！', 'なかなかいい感じ。', '帽子がよく似合うね。'],
+    deko: ['わぁ、素敵になった！', 'ぐっと居心地がよくなったね。', 'ここで飲むお茶は最高かも。'],
+    pond: ['水辺があると涼しいね。', 'カエルさんも来るかな？', '空が映ってきれい。'],
+    rinse: ['土をさっと洗い流そう。', 'ぴかぴかになった！', '手もさっぱり。'],
+    dig_corner: ['よし、ここで好きなだけ掘っていいよ！', '楽しそうだなぁ。', '畑の方はダメだよ〜。'],
+    bath: ['鳥さんの水浴び場、完成！', 'みんな喜んでくれるかな。', 'お水をきれいにしておこう。'],
+    bath_move: ['ここならもっと落ち着けるかな。', 'いい場所が見つかった。', '木陰で涼しいね。'],
+    th_watch: ['風が気持ちいいな。', 'ゆっくり眺めていよう。', '静かな時間だね。']
+  }
 });

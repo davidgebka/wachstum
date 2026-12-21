@@ -20,7 +20,11 @@ Object.assign(STYLE.stile.klassisch, {
       pesto: { fur: '#c9884a', dark: '#9e602c', light: '#f4e4c8', pink: '#e89a90', eye: '#6e8c3a', ink: '#4e2f18' },
       oliva: { fur: '#33312e', dark: '#22201d', light: '#545049', pink: '#9c6e6a', eye: '#d6be42', ink: '#141210', stripe: false },
       moka: { fur: '#f3ede2', dark: '#c9bea9', light: '#ffffff', pink: '#ec9a92', eye: '#5d7c38', ink: '#4a311c', patch: ['#b86434', '#332e2a'] },
-      romeo: { fur: '#979ca2', dark: '#70757b', light: '#e5e7e9', pink: '#dca2a0', eye: '#78964e', ink: '#393d42' }
+      romeo: { fur: '#979ca2', dark: '#70757b', light: '#e5e7e9', pink: '#dca2a0', eye: '#78964e', ink: '#393d42' },
+      chachamaru: { fur: '#cf7d3e', dark: '#9e5422', light: '#f6e4cb', pink: '#ec9a92', eye: '#6a8238', ink: '#4e2c14' },
+      kinako: { fur: '#dfbe8f', dark: '#ba9462', light: '#faf1df', pink: '#e8a29c', eye: '#6f7e3c', ink: '#5a4326' },
+      kuro: { fur: '#2e2d2c', dark: '#1e1d1c', light: '#4e4b48', pink: '#8e6460', eye: '#dfc242', ink: '#121110', stripe: false },
+      momo: { fur: '#f6efe4', dark: '#d6c8b4', light: '#ffffff', pink: '#ec9a92', eye: '#6a853a', ink: '#543822', patch: ['#cf7d3e', '#2e2b29'] }
     },
     katzeGlanz: '#fff', katzeWange: 'rgba(236,120,120,.45)', katzeBart: 'rgba(90,52,24,.5)', katzeSchlaf: 'rgba(80,90,130,.75)', katzeKruemel: '#6b4a30',
     // Vögel: Farben je Art (Name, Größe und Formmerkmale stehen in BIRD in 66-getier.js), Auge, Beine, Flügelstrich
@@ -51,7 +55,15 @@ Object.assign(STYLE.stile.klassisch, {
       gruccione: { body: '#3c9aa0', back: '#c96f32', belly: '#56b5b0', head: '#9e4e2a', cap: '#c9a632', cheek: '#f2d34a', eye: '#18181a', beak: '#1c1c20', wing: '#3f8a78', tail: '#337a6c' },
       nebelkraehe: { body: '#9a9fa4', back: '#92979c', belly: '#a8adb2', head: '#1d1d21', beak: '#141418', wing: '#1e1f24', tail: '#191a1e', leg: '#1a1a1d' },
       italspatz: { body: '#8f6e4e', back: '#7d5c3e', belly: '#d8d2c6', head: '#823f2a', cap: '#823f2a', cheek: '#f4f1ea', bib: '#22201e', beak: '#332f2b', wing: '#7a5636', bar: '#efe9dc', tail: '#6a4e34' },
-      scricciolo: { body: '#9c6844', back: '#8a5836', belly: '#c9ab88', head: '#966240', cheek: '#d8bf9e', eye: '#4a3020', beak: '#5c422c', wing: '#825232', bar: '#5c3c24', tail: '#7f4f30' }
+      scricciolo: { body: '#9c6844', back: '#8a5836', belly: '#c9ab88', head: '#966240', cheek: '#d8bf9e', eye: '#4a3020', beak: '#5c422c', wing: '#825232', bar: '#5c3c24', tail: '#7f4f30' },
+      uguisu: { body: '#8e8a5c', back: '#7c784c', belly: '#d9d4b4', head: '#8e8a5c', cheek: '#c8c3a0', eye: '#1e1c18', beak: '#463d2c', wing: '#767248', tail: '#6e6a42' },
+      mejiro: { body: '#7ea446', back: '#6e943a', belly: '#e8e4cc', head: '#7ea446', ring: '#f8f8f4', breast: '#e8e080', eye: '#1a1a16', beak: '#2d2d28', wing: '#5f8034', tail: '#5a7a30' },
+      hiyodori: { body: '#7f848c', back: '#6f747c', belly: '#b9bcc2', head: '#8e929a', cheek: '#9c5c42', eye: '#1d1c1a', beak: '#262422', wing: '#656970', tail: '#585c62' },
+      oruri: { body: '#2f65b5', back: '#245299', belly: '#f4f4f0', head: '#285ca8', face: '#1a1c22', beak: '#1c1d20', wing: '#245096', tail: '#1f4682' },
+      kibitaki: { body: '#232428', back: '#1d1e22', belly: '#f0b832', head: '#202124', breast: '#eb9624', bar: '#f5f2e6', eye: '#111', beak: '#1a1a1d', wing: '#1e1f22', tail: '#1a1a1d' },
+      mukudori: { body: '#5a5a5e', back: '#4d4d52', belly: '#c4c2ba', head: '#2d2c2e', cheek: '#efeee6', beak: '#e38832', leg: '#e38832', wing: '#4a4a4e', bar: '#f2f0e8', tail: '#3d3d42' },
+      kisekirei: { body: '#7a848e', back: '#6e7882', belly: '#f0c832', head: '#7a848e', cheek: '#f2f0e8', beak: '#232426', wing: '#44464c', bar: '#f4f4f0', tail: '#282a2e' },
+      hashibuto: { body: '#1a1a1e', back: '#151518', belly: '#202026', head: '#18181c', beak: '#0f0f12', wing: '#22222a', tail: '#141418', leg: '#17171a' }
     },
     vogelAuge: '#111', vogelBein: '#6a5240', fluegelStrich: 'rgba(0,0,0,.18)',
     // Schwalben und Segler im Flug

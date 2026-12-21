@@ -125,7 +125,15 @@ const BIRDX = {
   gruccione: { bk: 'lang', tl: 1.35, w: 0.2 },
   nebelkraehe: { bk: 'lang', w: 0.36 },
   italspatz: { bk: 'dick', w: 0.15 },
-  scricciolo: { w: 0.11, round: 1, tl: 0.7 }
+  scricciolo: { w: 0.11, round: 1, tl: 0.7 },
+  uguisu: { w: 0.13, tl: 1.15 },
+  mejiro: { w: 0.12, round: 1 },
+  hiyodori: { w: 0.22, tl: 1.25 },
+  oruri: { w: 0.14 },
+  kibitaki: { w: 0.13, round: 1 },
+  mukudori: { bk: 'lang', w: 0.21 },
+  kisekirei: { w: 0.15, tl: 1.35 },
+  hashibuto: { bk: 'lang', w: 0.38 }
 };
 // Farben je Art aus dem Stil-Paket, dazu Name, Größe und Formmerkmale
 const BIRD = Object.fromEntries(Object.keys(BIRDX).map((k) => [k, Object.assign({}, GETC.voegel[k], BIRDX[k])]));

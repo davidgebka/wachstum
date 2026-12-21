@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.27",
-    "generatedAt": "2026-12-21T16:17:58.470Z",
+    "version": "0.28",
+    "generatedAt": "2026-12-21T16:27:52.907Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -1170,104 +1170,101 @@
     "jp": {
       "n": "Japan",
       "gardenName": "東北の畑",
-      "loc0": "tokio",
+      "loc0": "morioka",
       "trees": [
-        "apfel",
-        "birne",
-        "kirsche",
-        "zwetschge"
+        "kaki",
+        "yuzu",
+        "ume",
+        "apfel"
       ],
       "crops": [
         "T",
         "b",
-        "M",
-        "B",
-        "K",
+        "d",
+        "y",
+        "i",
+        "n",
+        "g",
+        "U",
+        "Y",
+        "I",
+        "Q",
+        "P",
         "C",
         "Z",
         "S",
-        "P",
-        "Q",
+        "B",
+        "K",
         "R",
-        "L",
-        "E",
-        "F",
-        "G",
-        "U",
-        "Y",
+        "M",
+        "A",
+        "H",
         "D",
         "N",
         "J",
-        "X",
-        "A",
-        "H",
-        "V",
-        "I",
         "c",
-        "t",
-        "s",
         "m"
       ],
       "waterVessel": "barrel",
       "labels": {
-        "tank": "Regentonne",
-        "tankPl": "Regentonnen",
-        "tankCrack": " Die Tonne hat einen Frostriss.",
-        "tank2Add": "Zweite Tonne aufstellen",
-        "tank2Del": "Zweite Tonne abbauen"
+        "tank": "Regenfass (Oke)",
+        "tankPl": "Regenfässer",
+        "tankCrack": " Das Fass hat einen Frostriss.",
+        "tank2Add": "Zweites Fass aufstellen",
+        "tank2Del": "Zweites Fass abbauen"
       },
       "win": {
         "T": [
-          130,
-          165
+          135,
+          168
         ],
         "b": [
-          135,
+          138,
           175
         ],
         "M": [
-          90,
-          165
+          105,
+          175
         ],
         "B": [
-          125,
-          190
+          130,
+          195
         ],
         "G": [
           90,
           250
         ],
         "K": [
-          85,
-          210
+          105,
+          220
         ],
         "E": [
           160,
           205
         ],
         "C": [
-          80,
-          165
+          100,
+          190
         ],
         "Z": [
-          70,
-          110
+          90,
+          130
         ],
         "S": [
-          75,
-          235
+          95,
+          240
         ],
         "F": [
           215,
           270
         ],
         "P": [
-          95,
-          135
+          110,
+          150
         ],
         "Q": [
-          130,
-          160
+          138,
+          170
         ],
         "R": [
           1,
@@ -1278,47 +1275,47 @@
           170
         ],
         "U": [
-          135,
-          165
+          138,
+          172
         ],
         "Y": [
-          130,
-          165
+          138,
+          172
         ],
         "D": [
-          70,
-          245
+          95,
+          250
         ],
         "N": [
-          70,
-          110
+          95,
+          255
         ],
         "J": [
-          80,
-          190
+          110,
+          210
         ],
         "X": [
           95,
           200
         ],
         "A": [
-          100,
-          175
+          115,
+          210
         ],
         "H": [
-          75,
-          130
+          95,
+          145
         ],
         "V": [
           110,
           170
         ],
         "I": [
-          140,
-          165
+          142,
+          170
         ],
         "c": [
-          90,
+          100,
           260
         ],
         "t": [
@@ -1330,46 +1327,66 @@
           250
         ],
         "m": [
-          90,
+          105,
           260
+        ],
+        "d": [
+          215,
+          260
+        ],
+        "y": [
+          130,
+          175
+        ],
+        "i": [
+          125,
+          175
+        ],
+        "n": [
+          110,
+          165
+        ],
+        "g": [
+          88,
+          265
         ]
       },
       "cats": [
         {
-          "id": "willy",
-          "n": "Willy",
+          "id": "chachamaru",
+          "n": "Chachamaru (茶々丸)",
           "fell": "getigert",
           "ch": "verschmust",
-          "dig": 1,
-          "p": 40,
-          "t": "Willy ist verschmust. Er lässt sich gern kraulen und kommt, wenn man ihn ruft."
+          "dig": 0.9,
+          "p": 35,
+          "t": "Chachamaru rollt sich gern auf den warmen Trittsteinen zusammen."
         },
         {
-          "id": "luna",
-          "n": "Luna",
+          "id": "kinako",
+          "n": "Kinako (きなこ)",
           "fell": "grau",
-          "ch": "Jägerin",
-          "dig": 0.8,
+          "ch": "neugierig",
+          "dig": 1.1,
           "p": 25,
-          "t": "Luna ist eine Jägerin. Sie lauert den Vögeln auf, die fliegen aber rechtzeitig weg. Streicheln mag sie nur kurz."
+          "t": "Kinako schnuppert neugierig an frisch gehackter Daikon-Erde."
         },
         {
-          "id": "bo",
-          "n": "Bo",
+          "id": "kuro",
+          "n": "Kuro (クロ)",
           "fell": "schwarz",
+          "ch": "Jägerin",
+          "dig": 0.7,
+          "p": 25,
+          "t": "Kuro sitzt still auf dem Bambuszaun und beobachtet die Spatzen."
+        },
+        {
+          "id": "momo",
+          "n": "Momo (モモ)",
+          "fell": "dreifarbig",
           "ch": "scheu",
           "dig": 0.6,
-          "p": 20,
-          "t": "Bo ist scheu. Kommt die Figur zu nah, verschwindet er unter der Hecke."
-        },
-        {
-          "id": "nala",
-          "n": "Nala",
-          "fell": "dreifarbig",
-          "ch": "neugierig",
-          "dig": 1.3,
           "p": 15,
-          "t": "Nala ist neugierig und verspielt. Frisch gesäte Erde findet sie besonders spannend."
+          "t": "Momo kommt nur leise vorbei, wenn der Garten ganz ruhig ist."
         }
       ],
       "pets": {
@@ -1380,45 +1397,59 @@
         "start": [
           {
             "sp": "hund",
-            "n": "Wolle",
-            "fur": "schwarzweiss",
+            "n": "Mugi",
+            "fur": "braun",
             "size": "mittel",
-            "ears": "schlapp"
+            "ears": "steh"
           }
         ],
         "def": {
           "hund": {
-            "n": "Wolle",
-            "fur": "schwarzweiss",
+            "n": "Mugi",
+            "fur": "braun",
             "size": "mittel",
-            "ears": "schlapp"
+            "ears": "steh"
           },
           "katze": {
-            "n": "Minka",
-            "fur": "weiss"
+            "n": "Kinako",
+            "fur": "hell"
           }
         },
         "names": {
           "hund": [
-            "Wolle",
-            "Fiete",
-            "Bello"
+            "Mugi",
+            "Koko",
+            "Moka",
+            "Sora",
+            "Momo",
+            "Komugi"
           ],
           "katze": [
-            "Minka",
-            "Findus",
-            "Mohrle"
+            "Kinako",
+            "Reo",
+            "Runa",
+            "Sora",
+            "Moka",
+            "Ruru"
           ]
         }
       },
       "fauna": {
         "schnecke": {
           "k": "igel",
-          "n": "Igel",
-          "pl": "Igel",
+          "n": "Kröte & Igel (ガマガエル)",
+          "pl": "Gartenhelfer",
           "a": "Ein",
           "d": "Der",
-          "t": "Der Igel rollt sich ein. Nachts frisst er Schnecken; im Laubhaufen überwintert er."
+          "t": "In der feuchten Tsuyu-Zeit fressen Kröten und Igel nachts Schnecken zwischen den Beeten."
+        },
+        "laut": {
+          "k": "semi",
+          "n": "Zikade (蝉)",
+          "pl": "Zikaden",
+          "a": "Eine",
+          "d": "Die",
+          "t": "Im Hochsommer singen die Zikaden in den Zedern und Kakibäumen."
         }
       },
       "shed": {
@@ -1547,30 +1578,44 @@
       },
       "deko": {
         "plastikstuhl": {
-          "n": "Gartenstuhl",
-          "c": "#f2eee6",
-          "c2": "#cfc8b8"
+          "n": "Klappstuhl",
+          "c": "#5c6b5f",
+          "c2": "#3f4a41"
         },
         "holzbank": {
-          "n": "Holzbank",
-          "c": "#9e744c",
-          "c2": "#7a5636"
+          "n": "Holzbank (Engawa)",
+          "c": "#6e523a",
+          "c2": "#4d3826"
         },
         "metalltisch": {
-          "n": "Metalltisch",
-          "c": "#6f7c78",
-          "c2": "#4e5955"
+          "n": "Teetisch",
+          "c": "#826b54",
+          "c2": "#5a4938"
         },
         "dusche": {
-          "n": "Außendusche",
-          "c": "#c8b28e",
-          "c2": "#5f7078"
+          "n": "Gartenbrause",
+          "c": "#7c8a84",
+          "c2": "#4e5a56"
         }
       },
       "chr": {
         "hats": [
-          "sugegasa"
-        ]
+          "sugegasa",
+          "stroh",
+          "kappe",
+          "kapuze"
+        ],
+        "def": {
+          "top": 0,
+          "topArt": "hemd",
+          "pattern": "uni",
+          "pants": "hose",
+          "pantsC": 2,
+          "boots": 1,
+          "bootArt": "stiefel",
+          "hat": "sugegasa",
+          "extra": "halstuch"
+        }
       },
       "amb": [
         {
@@ -1671,15 +1716,366 @@
         }
       ],
       "say": {
-        "th_spr": {
-          "del": [
-            "Nach den Eisheiligen dürfen die Tomaten raus."
-          ],
-          "add": [
-            "Bald kommt der Pflaumenregen.",
-            "Nach dem Pflaumenregen geht es erst richtig los."
-          ]
-        }
+        "cover": [
+          "落ち葉のお布団、あったかそう。",
+          "冬の間、土を守ってね。",
+          "おやすみ、畑さん。"
+        ],
+        "empty": [
+          "凍る前に水を抜いておこう。",
+          "これで割れずに春を待てる。",
+          "また春にお願いね。"
+        ],
+        "mend": [
+          "ひびを直したよ。これで安心！",
+          "もう水は漏れないね。",
+          "よし、ちゃんと直った。"
+        ],
+        "poop": [
+          "こら、畑はトイレじゃないよ！",
+          "手袋をして片付けよう。",
+          "コンポストには入れないよ。"
+        ],
+        "net": [
+          "ネットを張って鳥さんガード。",
+          "いちごは私たちのお楽しみ。",
+          "絡まらないようにピンと張ろう。"
+        ],
+        "twigs": [
+          "いい隠れ家ができたね。",
+          "虫もカエルも喜ぶかな。",
+          "庭のすみっこ、大切にしよう。"
+        ],
+        "nest": [
+          "シジュウカラさん、入るかな？",
+          "いい巣箱ができた。",
+          "春が楽しみだなぁ。"
+        ],
+        "water": [
+          "たっぷり飲んでね。",
+          "水やり完了！",
+          "根っこまで届け〜。"
+        ],
+        "spray": [
+          "木酢液でやさしく守ろう。",
+          "葉っぱの裏まで丁寧に。",
+          "元気に育つんだよ。"
+        ],
+        "comp": [
+          "いい土になりそう！",
+          "黒い宝石だね。",
+          "栄養たっぷり、よろしくね。"
+        ],
+        "leaf": [
+          "傷んだ葉は取っておこう。",
+          "風通しをよくしようね。",
+          "すっきりした！"
+        ],
+        "slug": [
+          "朝のうちに捕まえよう。",
+          "ナメクジ発見！",
+          "梅雨は油断できないね。"
+        ],
+        "tie": [
+          "支柱にそっと結んでおこう。",
+          "これで台風でも大丈夫。",
+          "まっすぐ伸びるんだよ。"
+        ],
+        "fleece": [
+          "霜よけをかけておこう。",
+          "今夜はしばれるからね。",
+          "あったかくしてね。"
+        ],
+        "turn": [
+          "よいしょ、切り返し！",
+          "空気を入れて発酵させよう。",
+          "ほっかほかの湯気だ。"
+        ],
+        "roof": [
+          "よし、雨が入りすぎないね。",
+          "トマトの雨よけ、完了。",
+          "梅雨明けまで我慢だよ。"
+        ],
+        "cut": [
+          "すっきり剪定できた。",
+          "日当たりがよくなったね。",
+          "いい形に整った。"
+        ],
+        "plant": [
+          "種まき完了！",
+          "元気に芽を出してね。",
+          "大きくなるんだよ。"
+        ],
+        "clear": [
+          "ありがとう、おいしかったよ。",
+          "きれいにして次に備えよう。",
+          "お疲れさま、畑。"
+        ],
+        "pile": [
+          "落ち葉の山、完成！",
+          "冬越しのお宿だよ。",
+          "ここでゆっくり休んでね。"
+        ],
+        "done": [
+          "よし、今日の分はおしまい！",
+          "いい汗かいた〜。",
+          "見事だごど！"
+        ],
+        "pre": [
+          "窓辺で大切に育てよう。",
+          "早く芽が出ないかな。",
+          "春の準備、はじめよう。"
+        ],
+        "Tcut": [
+          "光が奥まで届くように。",
+          "風通しよく整えよう。",
+          "すっきりしたね、木さん。"
+        ],
+        "Tthin": [
+          "実を少し間引いてあげよう。",
+          "これで甘くて大きくなるよ。",
+          "ごめんね、でも大事な仕事。"
+        ],
+        "TwaterT": [
+          "木の根元にたっぷりお水。",
+          "暑い日は喉が渇くよね。",
+          "ゆっくり染み込んでね。"
+        ],
+        "Tdisc": [
+          "株元をきれいにしておこう。",
+          "草を取って風通しよく。",
+          "根元もすっきり。"
+        ],
+        "TnetT": [
+          "鳥よけネット、よし！",
+          "ヒヨドリさんに譲れないもん。",
+          "大切に守ろうね。"
+        ],
+        "TmulchT": [
+          "わらでマルチしよう。",
+          "乾燥からも寒さからも守るよ。",
+          "土もふかふかになるね。"
+        ],
+        "TfleeceT": [
+          "冷える夜は布を巻いておこう。",
+          "つぼみを守らなくちゃ。",
+          "霜に気をつけてね。"
+        ],
+        "Tband": [
+          "段ボールの帯を巻こう。",
+          "これで虫対策はばっちり。",
+          "ひと手間が大事だね。"
+        ],
+        "Tleim": [
+          "のりの輪をつけておこう。",
+          "アリの通り道をガード。",
+          "これで安心かな。"
+        ],
+        "Tfall": [
+          "落ちた実も片付けよう。",
+          "病気のもとを残さないよ。",
+          "きれいになったね。"
+        ],
+        "Trake": [
+          "落ち葉をさっと掃き集めよう。",
+          "カサカサ、いい音だね。",
+          "次の季節への準備。"
+        ],
+        "Tmumien": [
+          "古い実も取ってしまおう。",
+          "これで来年も元気になるよ。",
+          "丁寧に、丁寧に。"
+        ],
+        "Tmonilia": [
+          "傷んだ枝は早めに切ろう。",
+          "広がらないうちにね。",
+          "お大事に、木さん。"
+        ],
+        "Tgraft": [
+          "うまくつながりますように！",
+          "楽しみだなぁ。",
+          "そっと巻いておこう。"
+        ],
+        "Treiser": [
+          "いい穂木が取れた！",
+          "春に接ぎ木しようね。",
+          "大事に保管しておこう。"
+        ],
+        "tool_leiter": [
+          "はしごを出してこよう。"
+        ],
+        "tool_spaten": [
+          "スコップを持ってくるね。"
+        ],
+        "tool_gabel": [
+          "フォークを取ってくるよ。"
+        ],
+        "tool_rechen": [
+          "くま手を持ってこよう。"
+        ],
+        "tool_vlies": [
+          "不織布を持ってくるね。"
+        ],
+        "tool_kasten": [
+          "巣箱の準備をしよう。"
+        ],
+        "tool_schlauch": [
+          "ホースを引いてこよう。"
+        ],
+        "tool_kanne": [
+          "じょうろに水をくもう。"
+        ],
+        "tool_schirm": [
+          "傘を持っていこう。"
+        ],
+        "tool_maeher": [
+          "草刈り機を出そうかな。"
+        ],
+        "pick": [
+          "うわぁ、見事だごど！",
+          "とれたてが一番おいしい！",
+          "今日の夕飯が楽しみ。"
+        ],
+        "pet": [
+          "よしよし、いい子だね。",
+          "もふもふで温かい〜。",
+          "また遊びにおいでね。"
+        ],
+        "th_gen": [
+          "畑にいると落ち着くね。",
+          "今日もいい一日になりそう。",
+          "ゆっくりいこうべ。"
+        ],
+        "th_rain": [
+          "今日も雨かぁ。",
+          "恵みの雨だね。",
+          "梅雨明けまだかな。"
+        ],
+        "th_hot": [
+          "暑くて溶けそう。",
+          "木陰で休もうかな。",
+          "水分補給、忘れずにね。"
+        ],
+        "th_cold": [
+          "今日はしばれるね。",
+          "手がしゃっこい！",
+          "んだんだ、寒いべ。"
+        ],
+        "th_spr": [
+          "春が来たみたい！",
+          "梅の香りがするよ。",
+          "あべ、種まきするべ！"
+        ],
+        "th_sum": [
+          "セミが鳴いてるね。",
+          "夏真っ盛りだぁ。",
+          "風鈴がいい音。"
+        ],
+        "th_aut": [
+          "紅葉がきれいになってきた。",
+          "そろそろ干し柿の季節。",
+          "芋煮が恋しいな。"
+        ],
+        "th_win": [
+          "雪が静かに降ってるね。",
+          "雪の下で野菜が甘くなるよ。",
+          "温かいお茶が飲みたいな。"
+        ],
+        "th_cat": [
+          "あ、猫さんこんにちは。",
+          "日なたぼっこ気持ちよさそう。",
+          "そーっと見ていよう。"
+        ],
+        "th_bee": [
+          "ハチさん、お仕事ごくろうさま。",
+          "いい花がいっぱいだね。",
+          "ぷんぷん、にぎやかだ。"
+        ],
+        "th_bird": [
+          "あ、ウグイスかな？",
+          "いい声で鳴いてるね。",
+          "今日も鳥さんが来たよ。"
+        ],
+        "th_mor": [
+          "おはよう、畑さん！",
+          "朝の空気、気持ちいい〜。",
+          "露がきらきら光ってる。"
+        ],
+        "th_eve": [
+          "夕焼けきれい！",
+          "明日は晴れるかな。",
+          "そろそろお家に帰ろう。"
+        ],
+        "th_tall": [
+          "わぁ、ずいぶん伸びたね！",
+          "毎日成長してるなぁ。",
+          "もうすぐ収穫できそう。"
+        ],
+        "th_wet": [
+          "ちょっと濡れちゃった。",
+          "雨上がりは気持ちいいね。",
+          "長靴をはいてよかった。"
+        ],
+        "th_phone": [
+          "おっと、ちょっと連絡確認。",
+          "記録をつけておこう。",
+          "天気予報も見ておこうね。"
+        ],
+        "th_mowed": [
+          "さっぱりきれいになった！",
+          "いい草の匂いだぁ。",
+          "歩きやすくなったね。"
+        ],
+        "rast_ende": [
+          "よし、続きをやるべ！",
+          "お茶、おいしかった。",
+          "元気が出たよ！"
+        ],
+        "feed": [
+          "鳥さん、ごはんの時間だよ。",
+          "冬は大変だよね。",
+          "たくさん食べてね。"
+        ],
+        "scare": [
+          "案山子さん、見張りよろしくね！",
+          "なかなかいい感じ。",
+          "帽子がよく似合うね。"
+        ],
+        "deko": [
+          "わぁ、素敵になった！",
+          "ぐっと居心地がよくなったね。",
+          "ここで飲むお茶は最高かも。"
+        ],
+        "pond": [
+          "水辺があると涼しいね。",
+          "カエルさんも来るかな？",
+          "空が映ってきれい。"
+        ],
+        "rinse": [
+          "土をさっと洗い流そう。",
+          "ぴかぴかになった！",
+          "手もさっぱり。"
+        ],
+        "dig_corner": [
+          "よし、ここで好きなだけ掘っていいよ！",
+          "楽しそうだなぁ。",
+          "畑の方はダメだよ〜。"
+        ],
+        "bath": [
+          "鳥さんの水浴び場、完成！",
+          "みんな喜んでくれるかな。",
+          "お水をきれいにしておこう。"
+        ],
+        "bath_move": [
+          "ここならもっと落ち着けるかな。",
+          "いい場所が見つかった。",
+          "木陰で涼しいね。"
+        ],
+        "th_watch": [
+          "風が気持ちいいな。",
+          "ゆっくり眺めていよう。",
+          "静かな時間だね。"
+        ]
       },
       "water": {
         "quellen": [
@@ -1762,21 +2158,19 @@
           }
         ]
       },
-      "intro": "",
+      "intro": "ようこそ！ Willkommen in Tōhoku (東北). Dein kleiner Garten (katei saien) liegt zwischen Bambus und Zedernbergen — mit schneereichen Wintern, Tsuyu-Regenzeit, Kaki, Yuzu, Ume und einer warmen Tee-Pause.",
       "pause": {
-        "n": "Vesper",
-        "kopf": "Vesper machen",
+        "n": "Tee-Pause",
+        "kopf": "Tee trinken",
         "ort": [
+          "bank",
+          "stuhl",
           "werkbank",
           "schwelle",
-          "rasenrand",
-          "mauer",
-          "bank",
-          "stuhl"
+          "rasenrand"
         ],
         "heiss": [
           "baum",
-          "werkbank",
           "schwelle"
         ],
         "regen": [
@@ -1785,93 +2179,133 @@
         ],
         "schatten": 25,
         "dauer": [
-          26,
-          48
+          24,
+          46
         ],
         "essen": [
-          "brot",
-          "radi",
-          "brezel",
-          "speck",
-          "kaese"
+          "onigiri",
+          "hoshigaki"
         ],
         "trinken": [
-          "most",
-          "apfelsaft"
+          "ocha"
         ],
         "sprueche": [
-          "Zeit für ein Vesper, ha jo.",
-          "Brot, Käs und Most, mehr brauchts nicht.",
-          "Ein Radi, ein Stück Speck, so lässt sich's leben.",
-          "Ich setz mich kurz hin und schau den Pflanzen beim Wachsen zu.",
-          "Die Brezel ist noch warm. Das passt.",
-          "Erst hocke, dann schaffe.",
-          "Ein Schluck Apfelsaft, dann geht's weiter.",
-          "So ein Vesper schmeckt im Garten am besten.",
-          "Pause muss sein, die Beete laufen nicht davon.",
-          "Mei, ist das schön hier. Jetzt erst mal Brotzeit."
+          "お茶を飲んでひと休み。",
+          "おにぎりがいちばんおいしいね。",
+          "干し柿、甘くてほっとする。",
+          "風鈴の音、涼しいな。",
+          "ちょっと一息つくべ。",
+          "縁側でのんびりしよう。"
         ]
       },
       "birds": [
         {
-          "k": "spatz",
-          "n": "Haussperling",
+          "k": "uguisu",
+          "n": "Japanseidensänger (ウグイス)",
+          "ro": [
+            "laus"
+          ],
           "p": [
-            0.8,
-            0.8,
-            0.8,
-            0.7,
-            0.7,
-            0.7,
-            0.7,
-            0.7,
-            0.7,
-            0.7,
-            0.8,
-            0.8
+            0.25,
+            0.25,
+            0.72,
+            0.72,
+            0.72,
+            0.72,
+            0.72,
+            0.72,
+            0.72,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "wo": "sitz",
+          "pt": 2,
+          "t": "Sein klares „hō-hokekyo“ kündigt in Tōhoku das Ende des Schnees an."
+        },
+        {
+          "k": "mejiro",
+          "n": "Brillenvogel (メジロ)",
+          "ro": [
+            "nektar"
+          ],
+          "p": [
+            0.6,
+            0.6,
+            0.6,
+            0.75,
+            0.75,
+            0.75,
+            0.75,
+            0.75,
+            0.75,
+            0.75,
+            0.6,
+            0.6
+          ],
+          "wo": "sitz",
+          "fh": 1,
+          "pt": 1,
+          "t": "Mit weißem Augenring nascht er gern an Ume-Blüten und reifen Kakis."
+        },
+        {
+          "k": "hiyodori",
+          "n": "Orpheusbulbul (ヒヨドリ)",
+          "ro": [
+            "beere"
+          ],
+          "pl": "Bulbuls",
+          "p": [
+            0.85,
+            0.85,
+            0.85,
+            0.88,
+            0.88,
+            0.88,
+            0.88,
+            0.88,
+            0.88,
+            0.88,
+            0.85,
+            0.85
+          ],
+          "wo": "sitz",
+          "pt": 1,
+          "t": "Lebhafter Gartenvogel, der im Winter Kaki und Kohlblätter sehr mag."
+        },
+        {
+          "k": "feldsp",
+          "n": "Feldsperling (スズメ)",
+          "p": [
+            0.92,
+            0.92,
+            0.92,
+            0.95,
+            0.95,
+            0.95,
+            0.95,
+            0.95,
+            0.95,
+            0.95,
+            0.92,
+            0.92
           ],
           "wo": "boden",
           "fh": 1,
           "pt": 1,
-          "t": "Der Haussperling lebt gesellig in Gruppen und nistet unter Dachziegeln. Er badet gern im Staub."
-        },
-        {
-          "k": "amsel",
-          "n": "Amsel",
-          "ro": [
-            "wurm",
-            "beere"
-          ],
-          "pl": "Amseln",
-          "p": [
-            0.9,
-            0.9,
-            0.9,
-            0.95,
-            0.95,
-            0.95,
-            0.95,
-            0.95,
-            0.95,
-            0.95,
-            0.9,
-            0.9
-          ],
-          "wo": "boden",
-          "pt": 1,
-          "t": "Die Amsel sucht im Rasen nach Würmern und Larven. Nach Regen kommen die Regenwürmer hoch, da lohnt sich das Suchen."
+          "t": "In Japan ist der Feldsperling der vertraute Haus- und Dorfspatz."
         },
         {
           "k": "meise",
-          "n": "Kohlmeise",
+          "n": "Kohlmeise (シジュウカラ)",
           "ro": [
             "laus"
           ],
           "pl": "Meisen",
           "p": [
-            0.95,
-            0.95,
-            0.95,
+            0.9,
+            0.9,
+            0.9,
             0.85,
             0.85,
             0.85,
@@ -1879,461 +2313,827 @@
             0.85,
             0.85,
             0.85,
-            0.95,
-            0.95
+            0.9,
+            0.9
           ],
           "wo": "sitz",
           "fh": 1,
           "pt": 1,
-          "t": "Die Kohlmeise frisst Raupen und Blattläuse. Mit einem Nistkasten bleibt sie zum Brüten und füttert ihre Jungen viele hundert Mal am Tag."
+          "t": "Brütet gern in Baumhöhlen und räumt Blattläuse an Apfel und Ume ab."
         },
         {
-          "k": "star",
-          "n": "Star",
+          "k": "hashibuto",
+          "n": "Dickschnabelkrähe (ハシブトガラス)",
+          "p": [
+            0.82,
+            0.82,
+            0.82,
+            0.8,
+            0.8,
+            0.8,
+            0.8,
+            0.8,
+            0.8,
+            0.8,
+            0.82,
+            0.82
+          ],
+          "wo": "boden",
+          "pt": 1,
+          "t": "Kluge schwarze Krähe in den Bergdörfern Tōhokus."
+        },
+        {
+          "k": "mukudori",
+          "n": "Graustar (ムクドリ)",
           "ro": [
             "beere"
           ],
-          "pl": "Stare",
+          "pl": "Graustare",
           "p": [
-            0.12,
-            0.12,
-            0.6,
-            0.6,
-            0.6,
-            0.6,
-            0.6,
-            0.6,
-            0.6,
-            0.6,
-            0.12,
-            0.12
+            0.55,
+            0.55,
+            0.55,
+            0.72,
+            0.72,
+            0.72,
+            0.72,
+            0.72,
+            0.72,
+            0.72,
+            0.55,
+            0.55
           ],
           "wo": "boden",
           "pt": 1,
-          "t": "Der Star glänzt grün und violett und ahmt andere Vögel nach, sogar Handyklingeln. Im Spätsommer mag er Kirschen und Trauben."
+          "t": "Zieht in Schwärmen über Obstgärten und frisch gemähte Wiesen."
         },
         {
-          "k": "blaumeise",
-          "n": "Blaumeise",
-          "p": [
-            0.85,
-            0.85,
-            0.85,
-            0.8,
-            0.8,
-            0.8,
-            0.8,
-            0.8,
-            0.8,
-            0.8,
-            0.85,
-            0.85
-          ],
-          "wo": "sitz",
-          "fh": 1,
-          "pt": 1,
-          "t": "Die Blaumeise ist kleiner als die Kohlmeise und turnt kopfüber an dünnen Zweigen nach Läusen."
-        },
-        {
-          "k": "feldsp",
-          "n": "Feldsperling",
-          "p": [
-            0.45,
-            0.45,
-            0.45,
-            0.45,
-            0.45,
-            0.45,
-            0.45,
-            0.45,
-            0.45,
-            0.45,
-            0.45,
-            0.45
-          ],
-          "wo": "boden",
-          "fh": 1,
-          "pt": 1,
-          "t": "Der Feldsperling hat eine braune Kappe und einen schwarzen Fleck auf der Wange. Er brütet gern in Nistkästen."
-        },
-        {
-          "k": "elster",
-          "n": "Elster",
-          "p": [
-            0.72,
-            0.72,
-            0.72,
-            0.72,
-            0.72,
-            0.72,
-            0.72,
-            0.72,
-            0.72,
-            0.72,
-            0.72,
-            0.72
-          ],
-          "wo": "boden",
-          "pt": 1,
-          "t": "Die Elster baut hoch im Baum ein überdachtes Nest aus Zweigen. Sie ist schlau und neugierig."
-        },
-        {
-          "k": "segler",
-          "n": "Mauersegler",
+          "k": "oruri",
+          "n": "Blauschnäpper (オオルリ)",
           "p": [
             0,
             0,
             0,
-            0,
-            0.35,
-            0.35,
-            0.35,
-            0.15,
-            0,
+            0.32,
+            0.32,
+            0.32,
+            0.32,
+            0.32,
+            0.32,
             0,
             0,
             0
           ],
-          "wo": "luft",
-          "pt": 1,
-          "t": "Der Mauersegler verbringt fast sein ganzes Leben in der Luft, er frisst und schläft sogar im Flug. Er ist nur von Mai bis Anfang August hier."
+          "wo": "sitz",
+          "pt": 3,
+          "t": "Leuchtend blauer Sommergast aus den kühlen Bergbachtälern."
         },
         {
-          "k": "taube",
-          "n": "Ringeltaube",
+          "k": "kibitaki",
+          "n": "Narzissenschnäpper (キビタキ)",
+          "p": [
+            0,
+            0,
+            0,
+            0.38,
+            0.38,
+            0.38,
+            0.38,
+            0.38,
+            0.38,
+            0,
+            0,
+            0
+          ],
+          "wo": "sitz",
+          "pt": 3,
+          "t": "Schwarz-goldener Insektenjäger im lichten Sommerwald."
+        },
+        {
+          "k": "kisekirei",
+          "n": "Gebirgsstelze (キセキレイ)",
+          "ro": [
+            "wurm"
+          ],
           "p": [
             0.35,
             0.35,
             0.35,
-            0.55,
-            0.55,
-            0.55,
-            0.55,
-            0.55,
-            0.55,
-            0.55,
+            0.62,
+            0.62,
+            0.62,
+            0.62,
+            0.62,
+            0.62,
+            0.62,
             0.35,
             0.35
           ],
           "wo": "boden",
-          "pt": 1,
-          "t": "Die Ringeltaube ist die größte Taube bei uns, mit weißem Fleck am Hals. Junge Kohlblätter frisst sie besonders gern."
+          "pt": 2,
+          "t": "Trippelt mit gelbem Bauch und wippendem Schwanz entlang der Kieswege."
         },
         {
-          "k": "kraehe",
-          "n": "Rabenkrähe",
+          "k": "amsel",
+          "n": "Drossel (ツグミ)",
+          "ro": [
+            "wurm",
+            "beere"
+          ],
           "p": [
-            0.4,
-            0.4,
-            0.4,
-            0.4,
-            0.4,
-            0.4,
-            0.4,
-            0.4,
-            0.4,
-            0.4,
-            0.4,
-            0.4
+            0.78,
+            0.78,
+            0.78,
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.78,
+            0.78
           ],
           "wo": "boden",
-          "pt": 2,
-          "t": "Die Rabenkrähe ist ganz schwarz und sehr klug. Sie sucht im Rasen nach Larven und Würmern."
-        },
-        {
-          "k": "buchfink",
-          "n": "Buchfink",
-          "p": [
-            0.35,
-            0.35,
-            0.35,
-            0.5,
-            0.5,
-            0.5,
-            0.5,
-            0.5,
-            0.5,
-            0.5,
-            0.35,
-            0.35
-          ],
-          "wo": "boden",
-          "fh": 1,
           "pt": 1,
-          "t": "Der Buchfink hat zwei weiße Flügelbinden, das Männchen eine rötliche Brust. Sein Lied endet mit einem Schnörkel."
-        },
-        {
-          "k": "gruenfink",
-          "n": "Grünfink",
-          "p": [
-            0.45,
-            0.45,
-            0.45,
-            0.45,
-            0.45,
-            0.45,
-            0.45,
-            0.45,
-            0.45,
-            0.45,
-            0.45,
-            0.45
-          ],
-          "wo": "sitz",
-          "fh": 1,
-          "pt": 2,
-          "t": "Der Grünfink knackt mit seinem kräftigen Schnabel gern Sonnenblumenkerne am Futterhaus."
-        },
-        {
-          "k": "rotschw",
-          "n": "Hausrotschwanz",
-          "p": [
-            0,
-            0,
-            0.12,
-            0.3,
-            0.3,
-            0.3,
-            0.3,
-            0.3,
-            0.3,
-            0.12,
-            0,
-            0
-          ],
-          "wo": "sitz",
-          "pt": 2,
-          "t": "Der Hausrotschwanz zittert mit dem roten Schwanz und singt schon in der Morgendämmerung. Im Winter zieht er in den Süden."
-        },
-        {
-          "k": "mehlschw",
-          "n": "Mehlschwalbe",
-          "p": [
-            0,
-            0,
-            0,
-            0,
-            0.25,
-            0.25,
-            0.25,
-            0.25,
-            0.15,
-            0,
-            0,
-            0
-          ],
-          "wo": "luft",
-          "pt": 2,
-          "t": "Die Mehlschwalbe hat einen weißen Bürzel und klebt ihr Nest aus Lehm außen unter den Dachvorsprung."
+          "wg": 1,
+          "t": "Im Spätherbst und Winter sucht sie auf freien Beeten nach Würmern."
         },
         {
           "k": "rotk",
-          "n": "Rotkehlchen",
+          "n": "Japannachtigall (コマドリ)",
           "p": [
-            0.6,
-            0.6,
-            0.6,
-            0.56,
-            0.56,
-            0.56,
-            0.56,
-            0.56,
-            0.56,
-            0.56,
-            0.6,
-            0.6
+            0,
+            0,
+            0,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "wo": "boden",
+          "pt": 2,
+          "t": "Singt am frühen Morgen aus feuchten Hecken und Farnen."
+        },
+        {
+          "k": "blaumeise",
+          "n": "Buntmeise (ヤマガラ)",
+          "p": [
+            0.68,
+            0.68,
+            0.68,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.68,
+            0.68
+          ],
+          "wo": "sitz",
+          "fh": 1,
+          "pt": 2,
+          "t": "Neugieriger Besucher am Futterhaus in verschneiten Tōhoku-Wintern."
+        },
+        {
+          "k": "elster",
+          "n": "Blauelster (オナガ)",
+          "p": [
+            0.45,
+            0.45,
+            0.45,
+            0.42,
+            0.42,
+            0.42,
+            0.42,
+            0.42,
+            0.42,
+            0.42,
+            0.45,
+            0.45
+          ],
+          "wo": "boden",
+          "pt": 2,
+          "t": "Kommt in kleinen Gruppen und liebt reife Kaki-Früchte."
+        },
+        {
+          "k": "taube",
+          "n": "Orientturteltaube (キジバト)",
+          "p": [
+            0.65,
+            0.65,
+            0.65,
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.65,
+            0.65
+          ],
+          "wo": "boden",
+          "pt": 1,
+          "t": "Ihr sanftes Gurren gehört zu warmen Nachmittagen in Tōhoku."
+        },
+        {
+          "k": "gruenfink",
+          "n": "Grünfink (カワラヒワ)",
+          "p": [
+            0.58,
+            0.58,
+            0.58,
+            0.62,
+            0.62,
+            0.62,
+            0.62,
+            0.62,
+            0.62,
+            0.62,
+            0.58,
+            0.58
+          ],
+          "wo": "sitz",
+          "fh": 1,
+          "pt": 2,
+          "t": "Sammelt Samen an Beeträndern und in der Wildhecke."
+        },
+        {
+          "k": "kleiber",
+          "n": "Kleiber (ゴジュウカラ)",
+          "p": [
+            0.48,
+            0.48,
+            0.48,
+            0.35,
+            0.35,
+            0.35,
+            0.35,
+            0.35,
+            0.35,
+            0.35,
+            0.48,
+            0.48
+          ],
+          "wo": "stamm",
+          "fh": 1,
+          "pt": 2,
+          "t": "Klettert kopfüber an alten Kaki- und Apfelstämmen."
+        },
+        {
+          "k": "specht",
+          "n": "Buntspecht (アカゲラ)",
+          "p": [
+            0.42,
+            0.42,
+            0.42,
+            0.32,
+            0.32,
+            0.32,
+            0.32,
+            0.32,
+            0.32,
+            0.32,
+            0.42,
+            0.42
+          ],
+          "wo": "stamm",
+          "fh": 1,
+          "pt": 2,
+          "t": "Trommelt im Vorfrühling an alten Bäumen am Dorfrand."
+        },
+        {
+          "k": "gimpel",
+          "n": "Gimpel (ウソ)",
+          "ro": [
+            "beere"
+          ],
+          "p": [
+            0.52,
+            0.52,
+            0.52,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.52,
+            0.52
+          ],
+          "wo": "sitz",
+          "fh": 1,
+          "pt": 2,
+          "wg": 1,
+          "t": "Kommt im tiefen Winter gern bis in die Bergdörfer."
+        },
+        {
+          "k": "bergfink",
+          "n": "Bergfink (アトリ)",
+          "p": [
+            0.48,
+            0.48,
+            0.48,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.48,
+            0.48,
+            0.48
           ],
           "wo": "boden",
           "fh": 1,
-          "pt": 1,
-          "t": "Das Rotkehlchen kommt gern, wenn jemand gräbt: Dann springen Würmer und Käfer heraus."
+          "pt": 2,
+          "wg": 1,
+          "t": "Großer Wintergast an der Futterstelle."
+        },
+        {
+          "k": "scricciolo",
+          "n": "Zaunkönig (ミソサザイ)",
+          "p": [
+            0.55,
+            0.55,
+            0.55,
+            0.38,
+            0.38,
+            0.38,
+            0.38,
+            0.38,
+            0.38,
+            0.38,
+            0.55,
+            0.55
+          ],
+          "wo": "sitz",
+          "pt": 2,
+          "t": "Schlüpft leise durch den Bambuszaun und das Holzgestell."
         },
         {
           "k": "rauchschw",
-          "n": "Rauchschwalbe",
+          "n": "Rauchschwalbe (ツバメ)",
           "p": [
             0,
             0,
             0,
-            0.12,
-            0.15,
-            0.15,
-            0.15,
-            0.15,
-            0.12,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0,
+            0,
+            0
+          ],
+          "wo": "luft",
+          "pt": 1,
+          "t": "Nistet unter der Dachtraufe und bringt Glück ins Bauernhaus."
+        },
+        {
+          "k": "segler",
+          "n": "Mauersegler (アマツバメ)",
+          "p": [
+            0,
+            0,
+            0,
+            0,
+            0.35,
+            0.35,
+            0.35,
+            0.35,
+            0,
             0,
             0,
             0
           ],
           "wo": "luft",
           "pt": 2,
-          "t": "Die Rauchschwalbe hat eine rote Kehle und lange Schwanzspieße. Vor Regen jagt sie tief, weil die Insekten dann niedrig fliegen."
-        },
-        {
-          "k": "stieglitz",
-          "n": "Stieglitz",
-          "p": [
-            0.25,
-            0.25,
-            0.25,
-            0.3,
-            0.3,
-            0.3,
-            0.3,
-            0.3,
-            0.3,
-            0.3,
-            0.25,
-            0.25
-          ],
-          "wo": "sitz",
-          "fh": 1,
-          "pt": 2,
-          "t": "Der Stieglitz oder Distelfink hat ein rotes Gesicht und gelbe Flügelbinden. Er pickt Samen aus Disteln und verblühten Sonnenblumen."
-        },
-        {
-          "k": "moench",
-          "n": "Mönchsgrasmücke",
-          "ro": [
-            "beere"
-          ],
-          "p": [
-            0,
-            0,
-            0,
-            0.3,
-            0.3,
-            0.3,
-            0.3,
-            0.3,
-            0.3,
-            0.1,
-            0,
-            0
-          ],
-          "wo": "sitz",
-          "pt": 2,
-          "t": "Die Mönchsgrasmücke trägt eine Kappe, schwarz beim Männchen, braun beim Weibchen. Im Spätsommer frisst sie Holunder und andere Beeren."
-        },
-        {
-          "k": "kleiber",
-          "n": "Kleiber",
-          "p": [
-            0.4,
-            0.4,
-            0.4,
-            0.25,
-            0.25,
-            0.25,
-            0.25,
-            0.25,
-            0.25,
-            0.25,
-            0.4,
-            0.4
-          ],
-          "wo": "stamm",
-          "fh": 1,
-          "pt": 2,
-          "t": "Der Kleiber klettert als einziger Vogel bei uns auch kopfüber den Stamm hinunter."
-        },
-        {
-          "k": "specht",
-          "n": "Buntspecht",
-          "p": [
-            0.35,
-            0.35,
-            0.35,
-            0.3,
-            0.3,
-            0.3,
-            0.3,
-            0.3,
-            0.3,
-            0.3,
-            0.35,
-            0.35
-          ],
-          "wo": "stamm",
-          "fh": 1,
-          "pt": 2,
-          "t": "Der Buntspecht trommelt im Frühjahr auf Äste, um sein Revier zu zeigen. Am Futterhaus mag er Meisenknödel und Nüsse."
-        },
-        {
-          "k": "gimpel",
-          "n": "Gimpel",
-          "ro": [
-            "beere"
-          ],
-          "p": [
-            0.2,
-            0.2,
-            0.2,
-            0.05,
-            0.05,
-            0.05,
-            0.05,
-            0.05,
-            0.05,
-            0.05,
-            0.2,
-            0.2
-          ],
-          "wo": "sitz",
-          "fh": 1,
-          "pt": 3,
-          "wg": 1,
-          "t": "Der Gimpel oder Dompfaff ist rund, mit schwarzer Kappe und rosaroter Brust. Im Winter kommt er öfter in die Gärten."
-        },
-        {
-          "k": "bergfink",
-          "n": "Bergfink",
-          "p": [
-            0.12,
-            0.12,
-            0.12,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0.12,
-            0.12
-          ],
-          "wo": "boden",
-          "fh": 1,
-          "pt": 3,
-          "wg": 1,
-          "t": "Der Bergfink brütet in Skandinavien und kommt nur im Winter zu uns, manchmal in großen Schwärmen."
-        },
-        {
-          "k": "zeisig",
-          "n": "Erlenzeisig",
-          "p": [
-            0.12,
-            0.12,
-            0.12,
-            0.02,
-            0.02,
-            0.02,
-            0.02,
-            0.02,
-            0.02,
-            0.12,
-            0.12,
-            0.12
-          ],
-          "wo": "sitz",
-          "fh": 1,
-          "pt": 3,
-          "wg": 1,
-          "t": "Der Erlenzeisig ist ein kleiner gelbgrüner Fink. Im Winter turnt er an Erlen und Birken nach Samen."
+          "t": "Kreist im Hochsommer hoch über den Reisfeldern."
         }
       ],
-      "wip": true,
+      "wip": false,
       "ownLook": true,
+      "recipes": [
+        [
+          "imoni",
+          "Imoni (芋煮)",
+          {
+            "P": 0.45,
+            "n": 0.25,
+            "C": 0.2
+          }
+        ],
+        [
+          "yukishita",
+          "Yukishita-Daikon-Suppe",
+          {
+            "d": 0.8,
+            "C": 0.25
+          }
+        ],
+        [
+          "edamame",
+          "Salz-Edamame",
+          {
+            "y": 0.35
+          }
+        ],
+        [
+          "shiso_s",
+          "Shiso-Sirup (赤紫蘇)",
+          {
+            "i": 0.25
+          }
+        ],
+        [
+          "komatsuna",
+          "Komatsuna-Ohitashi",
+          {
+            "g": 0.35
+          }
+        ],
+        [
+          "negi_miso",
+          "Gegrillter Negi mit Miso",
+          {
+            "n": 0.35
+          }
+        ],
+        [
+          "minden",
+          "Eingelegte Aubergine / Gurke",
+          {
+            "U": 0.6,
+            "i": 0.05
+          }
+        ],
+        [
+          "kabocha",
+          "Süßer Kürbis (煮物)",
+          {
+            "Q": 0.9
+          }
+        ],
+        [
+          "misoshiru",
+          "Bauern-Misosuppe",
+          {
+            "d": 0.35,
+            "n": 0.15,
+            "g": 0.15
+          }
+        ],
+        [
+          "daikon_p",
+          "Daikon-Pickles (たくあん)",
+          {
+            "d": 0.6,
+            "y": 0.1
+          }
+        ]
+      ],
+      "bloomMsg": {
+        "d": "大根の葉が元気いっぱい！",
+        "y": "枝豆の花が咲いたよ。",
+        "i": "紫蘇のいい香り！",
+        "n": "長ねぎがぐんぐん伸びてる。",
+        "g": "小松菜が食べごろだね。",
+        "T": "トマトの花が咲いたよ。",
+        "Q": "かぼちゃの黄色い花！",
+        "R": "いちごの白い花だ。"
+      },
+      "goals": [
+        [
+          "plan",
+          "Erste Beete",
+          "Ein Beet in Tōhoku neu belegt"
+        ],
+        [
+          "folge",
+          "Nachkultur",
+          "Eine Folgekultur nach der Ernte angehängt"
+        ],
+        [
+          "ernte1",
+          "Erste Ernte",
+          "Das erste Gemüse ist erntereif"
+        ],
+        [
+          "korbT",
+          "Tomaten-Korb",
+          "Tomaten selbst geerntet"
+        ],
+        [
+          "tomate",
+          "Rot und reif",
+          "Die erste Tomate geerntet"
+        ],
+        [
+          "kg10",
+          "Zehn Kilo",
+          "10 kg in einer Saison geerntet"
+        ],
+        [
+          "tonne",
+          "Regenfass-Pflege",
+          "Das Beet mit Regenwasser versorgt"
+        ],
+        [
+          "tonne2",
+          "Zweites Fass",
+          "Ein zweites Regenfass aufgestellt"
+        ],
+        [
+          "bienen",
+          "Bergdorf-Blüte",
+          "Sechs Felder blühen gleichzeitig"
+        ],
+        [
+          "igel0",
+          "Gartenhelfer-Ecke",
+          "Laubhaufen für Kröten und Igel angelegt"
+        ],
+        [
+          "katze",
+          "Dorfschmuser",
+          "Eine Nachbarskatze gestreichelt"
+        ],
+        [
+          "fleiss",
+          "Fleißig",
+          "Vierzig Arbeiten im Garten erledigt"
+        ],
+        [
+          "rezept1",
+          "Tōhoku-Küche",
+          "Genug für ein regionales Rezept geerntet"
+        ],
+        [
+          "rezepte",
+          "Little Forest",
+          "Fünf Tōhoku-Rezepte freigeschaltet"
+        ],
+        [
+          "baum",
+          "Hausbaum",
+          "Einen Kaki-, Yuzu- oder Umebaum gepflanzt"
+        ],
+        [
+          "obst1",
+          "Herbstsegen",
+          "Die ersten Kakis, Yuzus oder Ume geerntet"
+        ],
+        [
+          "vogel5",
+          "Bergvögel",
+          "Fünf Tōhoku-Vogelarten gesehen"
+        ],
+        [
+          "vogel12",
+          "Vogelkundler",
+          "Zwölf Vogelarten in einem Jahr gesehen"
+        ],
+        [
+          "samen",
+          "Saatgut-Kiste",
+          "Acht Samentüten gesammelt"
+        ],
+        [
+          "jahr2",
+          "Zweites Jahr",
+          "Ein ganzes Tōhoku-Jahr abgeschlossen"
+        ]
+      ],
+      "chapters": [
+        [
+          "Frühling",
+          [
+            "plan",
+            "ernte1",
+            "katze",
+            "baum",
+            "bienen"
+          ]
+        ],
+        [
+          "Sommer",
+          [
+            "korbT",
+            "tomate",
+            "tonne",
+            "rezept1",
+            "fleiss"
+          ]
+        ],
+        [
+          "Herbst",
+          [
+            "folge",
+            "igel0",
+            "rezepte",
+            "obst1",
+            "kg10"
+          ]
+        ],
+        [
+          "Winter",
+          [
+            "tonne2",
+            "vogel5",
+            "vogel12",
+            "samen",
+            "jahr2"
+          ]
+        ]
+      ],
+      "_g0": {
+        "name": "東北の畑",
+        "lawn": {
+          "w": 9.4,
+          "d": 6.4
+        },
+        "loc": "morioka",
+        "trees": [
+          {
+            "id": "O1",
+            "art": "kaki",
+            "v": "hiratanenashi",
+            "ul": "kaki_s",
+            "s": {
+              "age": 14,
+              "G": []
+            }
+          },
+          {
+            "id": "O2",
+            "art": "yuzu",
+            "v": "kitou",
+            "ul": "karatachi",
+            "s": {
+              "age": 8,
+              "G": []
+            }
+          },
+          {
+            "id": "O3",
+            "art": "ume",
+            "v": "nanko",
+            "ul": "ume_s",
+            "s": {
+              "age": 11,
+              "G": []
+            }
+          }
+        ],
+        "shed": {
+          "x": -1.75,
+          "z": -1.95,
+          "kit": {
+            "size": "mittel",
+            "wall": "holz",
+            "roof": "sattel",
+            "cover": "kawara",
+            "door": "einfach",
+            "win": "klein",
+            "col": {
+              "wall": "#4a3a2e",
+              "roof": "#3d3f42",
+              "door": "#3b2f27",
+              "frame": "#e9e1cf"
+            },
+            "solar": 0
+          }
+        },
+        "heap": {
+          "x": -3.85,
+          "z": 2
+        },
+        "paths": [
+          [
+            0,
+            -0.05,
+            7.6,
+            0.52
+          ],
+          [
+            -1.75,
+            -0.95,
+            0.6,
+            1.5
+          ],
+          [
+            2.65,
+            1.8,
+            2.1,
+            1.6
+          ]
+        ],
+        "beds": [
+          {
+            "id": "I",
+            "name": "大根 & 小松菜",
+            "x": 0.75,
+            "z": -1.55,
+            "type": "boden",
+            "h": 0.14,
+            "wc": 60,
+            "n0": 9,
+            "minr": 0.06,
+            "rows": [
+              "ddddd",
+              "ggggg",
+              "CCCCC",
+              "DDDDD"
+            ]
+          },
+          {
+            "id": "II",
+            "name": "枝豆 & 紫蘇",
+            "x": 2.45,
+            "z": -1.55,
+            "type": "boden",
+            "h": 0.12,
+            "wc": 58,
+            "n0": 8,
+            "minr": 0.06,
+            "rows": [
+              "yyyyy",
+              "iiiii",
+              "TTTTT",
+              "bbibb"
+            ]
+          },
+          {
+            "id": "III",
+            "name": "長ねぎ & きゅうり",
+            "x": -1.45,
+            "z": 1.55,
+            "type": "boden",
+            "h": 0.14,
+            "wc": 60,
+            "n0": 8,
+            "minr": 0.06,
+            "rows": [
+              "nnnnn",
+              "UUUUU",
+              "YYYYY",
+              "nUnUn"
+            ]
+          },
+          {
+            "id": "IV",
+            "name": "かぼちゃ & いちご",
+            "x": 0.55,
+            "z": 1.55,
+            "type": "boden",
+            "h": 0.12,
+            "wc": 56,
+            "n0": 7,
+            "minr": 0.065,
+            "rows": [
+              "Q.Q.Q",
+              "RRRRR",
+              "HHHHH",
+              "MMMMM"
+            ]
+          }
+        ],
+        "deko": [
+          {
+            "id": "dk_jp1",
+            "k": "holzbank",
+            "x": 2.55,
+            "z": 1.25,
+            "r": 0
+          },
+          {
+            "id": "dk_jp2",
+            "k": "metalltisch",
+            "x": 2.55,
+            "z": 1.9,
+            "r": 0
+          },
+          {
+            "id": "dk_jp3",
+            "k": "plastikstuhl",
+            "x": 3.3,
+            "z": 1.9,
+            "r": 3
+          }
+        ]
+      },
       "_file": "prototype/src/js/15-region-jp.js"
     },
     "lig": {
@@ -4612,7 +5412,6 @@
         },
         "regions": [
           "sued",
-          "jp",
           "lig"
         ]
       },
@@ -4708,8 +5507,7 @@
           }
         },
         "regions": [
-          "sued",
-          "jp"
+          "sued"
         ]
       },
       "zwetschge": {
@@ -4804,8 +5602,7 @@
           }
         },
         "regions": [
-          "sued",
-          "jp"
+          "sued"
         ]
       },
       "olive": {
@@ -5107,6 +5904,263 @@
         },
         "regions": [
           "lig"
+        ]
+      },
+      "kaki": {
+        "n": "Kaki",
+        "baum": "Kakibaum",
+        "pl": "Kakis",
+        "k": "Ka",
+        "col": "#e06e28",
+        "unripe": "#8fb24c",
+        "blos": "#f6f2dc",
+        "bloom": 150,
+        "chill": 350,
+        "chillMin": 200,
+        "frostMin": -12,
+        "leafCol": "#5d8444",
+        "fruitS": 0.048,
+        "fruitSy": 0.92,
+        "ykg": 3.1,
+        "sizeK": 0.25,
+        "scab": null,
+        "mon": null,
+        "wick": null,
+        "wf": 0,
+        "neigh": 0.85,
+        "cut": "winter",
+        "kc": 0.85,
+        "sorten": [
+          {
+            "id": "hiratanenashi",
+            "n": "Hiratanenashi (渋柿)",
+            "bl": 0,
+            "pl": 2,
+            "sf": 1,
+            "sc": 0.15,
+            "alt": 0.85,
+            "m": 0.16,
+            "h": 162,
+            "hl": 28,
+            "lager": "getrocknet als Hoshigaki",
+            "note": "klassische herbe Kaki für Hoshigaki unterm Dachüberstand"
+          },
+          {
+            "id": "fuyu",
+            "n": "Fuyū (富有柿)",
+            "bl": 2,
+            "pl": 2,
+            "sf": 0.8,
+            "sc": 0.15,
+            "alt": 0.8,
+            "m": 0.21,
+            "h": 168,
+            "hl": 26,
+            "lager": "frisch oder kühl gelagert",
+            "note": "süße, knackige Kaki zum Direktessen"
+          }
+        ],
+        "unterlagen": [
+          {
+            "id": "kaki_s",
+            "n": "Kaki-Sämling (D. kaki)",
+            "w": "mittelstark",
+            "H": 4.5,
+            "R": 1.9,
+            "vig": 0.9,
+            "cap": 135,
+            "ff": 4,
+            "stem": 1.1,
+            "root": 1.15,
+            "form": "Halbstamm",
+            "note": "robust, bildet im Herbst leuchtendes Laub und Hoshigaki-Früchte"
+          }
+        ],
+        "colors": {
+          "classic": {
+            "col": "#e06e28",
+            "unripe": "#8fb24c",
+            "blos": "#f6f2dc"
+          },
+          "paper": {
+            "col": "#e8802c",
+            "unripe": "#a7b370",
+            "blos": "#f5ebd1"
+          }
+        },
+        "regions": [
+          "jp"
+        ]
+      },
+      "yuzu": {
+        "n": "Yuzu",
+        "baum": "Yuzubaum",
+        "pl": "Yuzus",
+        "k": "Yz",
+        "col": "#e8b92e",
+        "unripe": "#5c8f42",
+        "blos": "#ffffff",
+        "bloom": 138,
+        "chill": 150,
+        "frostMin": -7,
+        "evergreen": true,
+        "leafCol": "#3f6e3f",
+        "fruitS": 0.044,
+        "fruitSy": 0.95,
+        "ykg": 2,
+        "sizeK": 0.18,
+        "scab": null,
+        "mon": null,
+        "wick": null,
+        "wf": 0,
+        "neigh": 0.9,
+        "cut": "ernte",
+        "kc": 0.72,
+        "sorten": [
+          {
+            "id": "kitou",
+            "n": "Kitō-Yuzu (木頭柚子)",
+            "bl": 0,
+            "pl": 2,
+            "sf": 1,
+            "sc": 0.15,
+            "alt": 0.65,
+            "m": 0.11,
+            "h": 180,
+            "hl": 48,
+            "lager": "lange am Baum",
+            "note": "aromatische, kältetolerante japanische Zitrusfrucht"
+          },
+          {
+            "id": "hanayu",
+            "n": "Hanayu (花柚子)",
+            "bl": -2,
+            "pl": 2,
+            "sf": 1,
+            "sc": 0.12,
+            "alt": 0.55,
+            "m": 0.055,
+            "h": 160,
+            "hl": 42,
+            "lager": "Schale und Saft",
+            "note": "kompakter Busch, trägt früh und reichlich"
+          }
+        ],
+        "unterlagen": [
+          {
+            "id": "karatachi",
+            "n": "Karatachi (P. trifoliata)",
+            "w": "schwach",
+            "H": 2.7,
+            "R": 1.1,
+            "vig": 0.62,
+            "cap": 100,
+            "ff": 3,
+            "stem": 0.65,
+            "root": 0.85,
+            "form": "Kompaktbaum",
+            "note": "winterharte Zitrus-Unterlage für kühle Regionen wie Tōhoku"
+          }
+        ],
+        "colors": {
+          "classic": {
+            "col": "#e8b92e",
+            "unripe": "#5c8f42",
+            "blos": "#ffffff"
+          },
+          "paper": {
+            "col": "#e8ad2e",
+            "unripe": "#629059",
+            "blos": "#ffffff"
+          }
+        },
+        "regions": [
+          "jp"
+        ]
+      },
+      "ume": {
+        "n": "Ume",
+        "baum": "Umebaum",
+        "pl": "Ume-Früchte",
+        "k": "Um",
+        "col": "#d47c8e",
+        "unripe": "#7ca856",
+        "blos": "#f9d8e2",
+        "bloom": 78,
+        "chill": 500,
+        "frostMin": -15,
+        "leafCol": "#5a824a",
+        "fruitS": 0.032,
+        "fruitSy": 1,
+        "ykg": 2.5,
+        "sizeK": 0.2,
+        "scab": null,
+        "mon": "bluete",
+        "wick": null,
+        "wf": 0,
+        "neigh": 0.65,
+        "cut": "winter",
+        "kc": 0.85,
+        "sorten": [
+          {
+            "id": "nanko",
+            "n": "Nankō-Ume (南高梅)",
+            "bl": 0,
+            "pl": 2,
+            "sf": 0.5,
+            "sc": 0.25,
+            "alt": 0.8,
+            "m": 0.032,
+            "h": 98,
+            "hl": 22,
+            "lager": "eingelegt als Umeboshi",
+            "note": "weiche, fruchtige Ume für klassische Umeboshi"
+          },
+          {
+            "id": "shirokaga",
+            "n": "Shirokaga (白加賀)",
+            "bl": -4,
+            "pl": 2,
+            "sf": 0.6,
+            "sc": 0.2,
+            "alt": 0.75,
+            "m": 0.03,
+            "h": 94,
+            "hl": 20,
+            "lager": "Umeboshi oder Sirup",
+            "note": "robuste Sorte aus Ostjapan, duftende weiße Vorfrühlingsblüte"
+          }
+        ],
+        "unterlagen": [
+          {
+            "id": "ume_s",
+            "n": "Ume-Sämling",
+            "w": "mittelstark",
+            "H": 3.6,
+            "R": 1.55,
+            "vig": 0.82,
+            "cap": 120,
+            "ff": 3,
+            "stem": 0.95,
+            "root": 1.05,
+            "form": "Hausbaum",
+            "note": "blüht oft noch vor dem letzten Schnee"
+          }
+        ],
+        "colors": {
+          "classic": {
+            "col": "#d47c8e",
+            "unripe": "#7ca856",
+            "blos": "#f9d8e2"
+          },
+          "paper": {
+            "col": "#d98d96",
+            "unripe": "#6aa443",
+            "blos": "#e8a6b0"
+          }
+        },
+        "regions": [
+          "jp"
         ]
       }
     },
@@ -5721,7 +6775,6 @@
         },
         "regions": [
           "sued",
-          "jp",
           "lig"
         ]
       },
@@ -6004,8 +7057,7 @@
           "paper": "#8a9a40"
         },
         "regions": [
-          "sued",
-          "jp"
+          "sued"
         ]
       },
       "A": {
@@ -6155,8 +7207,7 @@
           "paper": "#8e1f45"
         },
         "regions": [
-          "sued",
-          "jp"
+          "sued"
         ]
       },
       "I": {
@@ -6306,7 +7357,6 @@
         },
         "regions": [
           "sued",
-          "jp",
           "lig"
         ]
       },
@@ -6354,7 +7404,6 @@
         },
         "regions": [
           "sued",
-          "jp",
           "lig"
         ]
       },
@@ -6640,6 +7689,191 @@
           "lig"
         ]
       },
+      "d": {
+        "k": "d",
+        "name": "Daikon",
+        "family": "Kohl",
+        "yieldKg": 1.2,
+        "perennial": false,
+        "preDays": null,
+        "pik": false,
+        "harden": false,
+        "plan": [
+          {
+            "n": "Daikon (Rettich)",
+            "a": 225,
+            "m": 300,
+            "e": 366,
+            "hw": [
+              295,
+              366
+            ],
+            "s0": 0.35,
+            "s1": 1.35,
+            "root": [
+              15,
+              70
+            ],
+            "bio": "dikot"
+          }
+        ],
+        "rel": [],
+        "colors": {
+          "classic": "#e2dfd6",
+          "paper": "#dbd4c7"
+        },
+        "regions": [
+          "jp"
+        ]
+      },
+      "y": {
+        "k": "y",
+        "name": "Edamame",
+        "family": "Hülsenfrüchte",
+        "yieldKg": 0.35,
+        "perennial": false,
+        "preDays": null,
+        "pik": false,
+        "harden": false,
+        "plan": [
+          {
+            "n": "Edamame (Sojabohne)",
+            "a": 138,
+            "m": 220,
+            "e": 255,
+            "hw": [
+              212,
+              255
+            ],
+            "s0": 0.5,
+            "s1": 1.35,
+            "root": [
+              15,
+              65
+            ],
+            "bio": "dikot"
+          }
+        ],
+        "rel": [],
+        "colors": {
+          "classic": "#7ca84a",
+          "paper": "#6aa443"
+        },
+        "regions": [
+          "jp"
+        ]
+      },
+      "i": {
+        "k": "i",
+        "name": "Shiso",
+        "family": "Lippenblütler",
+        "yieldKg": 0.2,
+        "perennial": false,
+        "preDays": null,
+        "pik": false,
+        "harden": false,
+        "plan": [
+          {
+            "n": "Shiso (Perilla)",
+            "a": 135,
+            "m": 185,
+            "e": 275,
+            "hw": [
+              175,
+              275
+            ],
+            "s0": 0.45,
+            "s1": 1.25,
+            "root": [
+              10,
+              40
+            ],
+            "bio": "dikot"
+          }
+        ],
+        "rel": [],
+        "colors": {
+          "classic": "#8e4570",
+          "paper": "#8e1f45"
+        },
+        "regions": [
+          "jp"
+        ]
+      },
+      "n": {
+        "k": "n",
+        "name": "Negi",
+        "family": "Lauch",
+        "yieldKg": 0.35,
+        "perennial": false,
+        "preDays": 55,
+        "pik": false,
+        "harden": false,
+        "plan": [
+          {
+            "n": "Negi (Japanischer Lauch)",
+            "a": 125,
+            "m": 275,
+            "e": 366,
+            "hw": [
+              270,
+              366
+            ],
+            "s0": 0.4,
+            "s1": 1.35,
+            "root": [
+              12,
+              45
+            ],
+            "bio": "monokot"
+          }
+        ],
+        "rel": [],
+        "colors": {
+          "classic": "#5e9670",
+          "paper": "#4a8f87"
+        },
+        "regions": [
+          "jp"
+        ]
+      },
+      "g": {
+        "k": "g",
+        "name": "Komatsuna",
+        "family": "Kohl",
+        "yieldKg": 0.28,
+        "perennial": false,
+        "preDays": null,
+        "pik": false,
+        "harden": false,
+        "plan": [
+          {
+            "n": "Komatsuna (Senfspinat)",
+            "a": 95,
+            "m": 138,
+            "e": 168,
+            "hw": [
+              130,
+              168
+            ],
+            "s0": 0.35,
+            "s1": 1.15,
+            "root": [
+              6,
+              30
+            ],
+            "bio": "dikot"
+          }
+        ],
+        "rel": [],
+        "colors": {
+          "classic": "#3d7c3f",
+          "paper": "#2e6b22"
+        },
+        "regions": [
+          "jp"
+        ]
+      },
       "G": {
         "k": "G",
         "name": "Phacelia",
@@ -6656,8 +7890,7 @@
           "paper": null
         },
         "regions": [
-          "sued",
-          "jp"
+          "sued"
         ]
       },
       "E": {
@@ -6677,7 +7910,6 @@
         },
         "regions": [
           "sued",
-          "jp",
           "lig"
         ]
       },
@@ -6697,8 +7929,7 @@
           "paper": null
         },
         "regions": [
-          "sued",
-          "jp"
+          "sued"
         ]
       }
     },
@@ -6756,18 +7987,18 @@
           },
           "jp": {
             "p": [
-              0.9,
-              0.9,
-              0.9,
-              0.95,
-              0.95,
-              0.95,
-              0.95,
-              0.95,
-              0.95,
-              0.95,
-              0.9,
-              0.9
+              0.78,
+              0.78,
+              0.78,
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.78,
+              0.78
             ],
             "ro": [
               "wurm",
@@ -6775,7 +8006,7 @@
             ],
             "pt": 1,
             "fh": false,
-            "wg": false,
+            "wg": true,
             "wo": "boden"
           },
           "lig": {
@@ -6856,21 +8087,21 @@
           },
           "jp": {
             "p": [
-              0.12,
-              0.12,
-              0.12,
+              0.48,
+              0.48,
+              0.48,
               0,
               0,
               0,
               0,
               0,
               0,
-              0,
-              0.12,
-              0.12
+              0.48,
+              0.48,
+              0.48
             ],
             "ro": [],
-            "pt": 3,
+            "pt": 2,
             "fh": true,
             "wg": true,
             "wo": "boden"
@@ -6933,21 +8164,21 @@
           },
           "jp": {
             "p": [
-              0.85,
-              0.85,
-              0.85,
-              0.8,
-              0.8,
-              0.8,
-              0.8,
-              0.8,
-              0.8,
-              0.8,
-              0.85,
-              0.85
+              0.68,
+              0.68,
+              0.68,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.68,
+              0.68
             ],
             "ro": [],
-            "pt": 1,
+            "pt": 2,
             "fh": true,
             "wg": false,
             "wo": "sitz"
@@ -7028,27 +8259,6 @@
             "fh": true,
             "wg": false,
             "wo": "boden"
-          },
-          "jp": {
-            "p": [
-              0.35,
-              0.35,
-              0.35,
-              0.5,
-              0.5,
-              0.5,
-              0.5,
-              0.5,
-              0.5,
-              0.5,
-              0.35,
-              0.35
-            ],
-            "ro": [],
-            "pt": 1,
-            "fh": true,
-            "wg": false,
-            "wo": "boden"
           }
         }
       },
@@ -7104,21 +8314,21 @@
           },
           "jp": {
             "p": [
-              0.72,
-              0.72,
-              0.72,
-              0.72,
-              0.72,
-              0.72,
-              0.72,
-              0.72,
-              0.72,
-              0.72,
-              0.72,
-              0.72
+              0.45,
+              0.45,
+              0.45,
+              0.42,
+              0.42,
+              0.42,
+              0.42,
+              0.42,
+              0.42,
+              0.42,
+              0.45,
+              0.45
             ],
             "ro": [],
-            "pt": 1,
+            "pt": 2,
             "fh": false,
             "wg": false,
             "wo": "boden"
@@ -7206,18 +8416,18 @@
           },
           "jp": {
             "p": [
-              0.45,
-              0.45,
-              0.45,
-              0.45,
-              0.45,
-              0.45,
-              0.45,
-              0.45,
-              0.45,
-              0.45,
-              0.45,
-              0.45
+              0.92,
+              0.92,
+              0.92,
+              0.95,
+              0.95,
+              0.95,
+              0.95,
+              0.95,
+              0.95,
+              0.95,
+              0.92,
+              0.92
             ],
             "ro": [],
             "pt": 1,
@@ -7337,23 +8547,23 @@
           },
           "jp": {
             "p": [
-              0.2,
-              0.2,
-              0.2,
-              0.05,
-              0.05,
-              0.05,
-              0.05,
-              0.05,
-              0.05,
-              0.05,
-              0.2,
-              0.2
+              0.52,
+              0.52,
+              0.52,
+              0.25,
+              0.25,
+              0.25,
+              0.25,
+              0.25,
+              0.25,
+              0.25,
+              0.52,
+              0.52
             ],
             "ro": [
               "beere"
             ],
-            "pt": 3,
+            "pt": 2,
             "fh": true,
             "wg": true,
             "wo": "sitz"
@@ -7468,18 +8678,18 @@
           },
           "jp": {
             "p": [
-              0.45,
-              0.45,
-              0.45,
-              0.45,
-              0.45,
-              0.45,
-              0.45,
-              0.45,
-              0.45,
-              0.45,
-              0.45,
-              0.45
+              0.58,
+              0.58,
+              0.58,
+              0.62,
+              0.62,
+              0.62,
+              0.62,
+              0.62,
+              0.62,
+              0.62,
+              0.58,
+              0.58
             ],
             "ro": [],
             "pt": 2,
@@ -7505,6 +8715,114 @@
             "ro": [],
             "pt": 2,
             "fh": true,
+            "wg": false,
+            "wo": "sitz"
+          }
+        }
+      },
+      "hashibuto": {
+        "k": "hashibuto",
+        "name": "hashibuto",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "#1a1a1e",
+            "back": "#151518",
+            "belly": "#202026",
+            "head": "#18181c",
+            "beak": "#0f0f12",
+            "wing": "#22222a",
+            "tail": "#141418",
+            "leg": "#17171a"
+          },
+          "paper": {
+            "body": "#1c1716",
+            "back": "#1c1716",
+            "belly": "#161211",
+            "head": "#1c1716",
+            "beak": "#1c1716",
+            "wing": "#161211",
+            "tail": "#1c1716",
+            "leg": "#1c1716"
+          }
+        },
+        "inRegions": {
+          "jp": {
+            "p": [
+              0.82,
+              0.82,
+              0.82,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.82,
+              0.82
+            ],
+            "ro": [],
+            "pt": 1,
+            "fh": false,
+            "wg": false,
+            "wo": "boden"
+          }
+        }
+      },
+      "hiyodori": {
+        "k": "hiyodori",
+        "name": "hiyodori",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "#7f848c",
+            "back": "#6f747c",
+            "belly": "#b9bcc2",
+            "head": "#8e929a",
+            "cheek": "#9c5c42",
+            "eye": "#1d1c1a",
+            "beak": "#262422",
+            "wing": "#656970",
+            "tail": "#585c62"
+          },
+          "paper": {
+            "body": "#9a9690",
+            "back": "#6f7a7c",
+            "belly": "#bfc7c7",
+            "head": "#b3b0ac",
+            "cheek": "#8c5530",
+            "eye": "#1c1716",
+            "beak": "#1c1716",
+            "wing": "#6f7a7c",
+            "tail": "#6f7a7c"
+          }
+        },
+        "inRegions": {
+          "jp": {
+            "p": [
+              0.85,
+              0.85,
+              0.85,
+              0.88,
+              0.88,
+              0.88,
+              0.88,
+              0.88,
+              0.88,
+              0.88,
+              0.85,
+              0.85
+            ],
+            "ro": [
+              "beere"
+            ],
+            "pt": 1,
+            "fh": false,
             "wg": false,
             "wo": "sitz"
           }
@@ -7568,6 +8886,118 @@
           }
         }
       },
+      "kibitaki": {
+        "k": "kibitaki",
+        "name": "kibitaki",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "#232428",
+            "back": "#1d1e22",
+            "belly": "#f0b832",
+            "head": "#202124",
+            "breast": "#eb9624",
+            "bar": "#f5f2e6",
+            "eye": "#111",
+            "beak": "#1a1a1d",
+            "wing": "#1e1f22",
+            "tail": "#1a1a1d"
+          },
+          "paper": {
+            "body": "#1c1716",
+            "back": "#1c1716",
+            "belly": "#e8ad2e",
+            "head": "#1c1716",
+            "breast": "#e8802c",
+            "bar": "#ffffff",
+            "eye": "#1c1716",
+            "beak": "#1c1716",
+            "wing": "#1c1716",
+            "tail": "#1c1716"
+          }
+        },
+        "inRegions": {
+          "jp": {
+            "p": [
+              0,
+              0,
+              0,
+              0.38,
+              0.38,
+              0.38,
+              0.38,
+              0.38,
+              0.38,
+              0,
+              0,
+              0
+            ],
+            "ro": [],
+            "pt": 3,
+            "fh": false,
+            "wg": false,
+            "wo": "sitz"
+          }
+        }
+      },
+      "kisekirei": {
+        "k": "kisekirei",
+        "name": "kisekirei",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "#7a848e",
+            "back": "#6e7882",
+            "belly": "#f0c832",
+            "head": "#7a848e",
+            "cheek": "#f2f0e8",
+            "beak": "#232426",
+            "wing": "#44464c",
+            "bar": "#f4f4f0",
+            "tail": "#282a2e"
+          },
+          "paper": {
+            "body": "#9a9690",
+            "back": "#6f7a7c",
+            "belly": "#e8ad2e",
+            "head": "#9a9690",
+            "cheek": "#ffffff",
+            "beak": "#1c1716",
+            "wing": "#555150",
+            "bar": "#ffffff",
+            "tail": "#1c1716"
+          }
+        },
+        "inRegions": {
+          "jp": {
+            "p": [
+              0.35,
+              0.35,
+              0.35,
+              0.62,
+              0.62,
+              0.62,
+              0.62,
+              0.62,
+              0.62,
+              0.62,
+              0.35,
+              0.35
+            ],
+            "ro": [
+              "wurm"
+            ],
+            "pt": 2,
+            "fh": false,
+            "wg": false,
+            "wo": "boden"
+          }
+        }
+      },
       "kleiber": {
         "k": "kleiber",
         "name": "kleiber",
@@ -7622,18 +9052,18 @@
           },
           "jp": {
             "p": [
-              0.4,
-              0.4,
-              0.4,
-              0.25,
-              0.25,
-              0.25,
-              0.25,
-              0.25,
-              0.25,
-              0.25,
-              0.4,
-              0.4
+              0.48,
+              0.48,
+              0.48,
+              0.35,
+              0.35,
+              0.35,
+              0.35,
+              0.35,
+              0.35,
+              0.35,
+              0.48,
+              0.48
             ],
             "ro": [],
             "pt": 2,
@@ -7713,27 +9143,6 @@
             "fh": false,
             "wg": false,
             "wo": "boden"
-          },
-          "jp": {
-            "p": [
-              0.4,
-              0.4,
-              0.4,
-              0.4,
-              0.4,
-              0.4,
-              0.4,
-              0.4,
-              0.4,
-              0.4,
-              0.4,
-              0.4
-            ],
-            "ro": [],
-            "pt": 2,
-            "fh": false,
-            "wg": false,
-            "wo": "boden"
           }
         }
       },
@@ -7749,27 +9158,6 @@
         },
         "inRegions": {
           "sued": {
-            "p": [
-              0,
-              0,
-              0,
-              0,
-              0.25,
-              0.25,
-              0.25,
-              0.25,
-              0.15,
-              0,
-              0,
-              0
-            ],
-            "ro": [],
-            "pt": 2,
-            "fh": false,
-            "wg": false,
-            "wo": "luft"
-          },
-          "jp": {
             "p": [
               0,
               0,
@@ -7869,9 +9257,9 @@
           },
           "jp": {
             "p": [
-              0.95,
-              0.95,
-              0.95,
+              0.9,
+              0.9,
+              0.9,
               0.85,
               0.85,
               0.85,
@@ -7879,8 +9267,8 @@
               0.85,
               0.85,
               0.85,
-              0.95,
-              0.95
+              0.9,
+              0.9
             ],
             "ro": [
               "laus"
@@ -7907,6 +9295,64 @@
             ],
             "ro": [
               "laus"
+            ],
+            "pt": 1,
+            "fh": true,
+            "wg": false,
+            "wo": "sitz"
+          }
+        }
+      },
+      "mejiro": {
+        "k": "mejiro",
+        "name": "mejiro",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "#7ea446",
+            "back": "#6e943a",
+            "belly": "#e8e4cc",
+            "head": "#7ea446",
+            "ring": "#f8f8f4",
+            "breast": "#e8e080",
+            "eye": "#1a1a16",
+            "beak": "#2d2d28",
+            "wing": "#5f8034",
+            "tail": "#5a7a30"
+          },
+          "paper": {
+            "body": "#8fc255",
+            "back": "#3d7f2e",
+            "belly": "#f5ebd1",
+            "head": "#8fc255",
+            "ring": "#ffffff",
+            "breast": "#eec262",
+            "eye": "#1c1716",
+            "beak": "#1c1716",
+            "wing": "#306324",
+            "tail": "#306324"
+          }
+        },
+        "inRegions": {
+          "jp": {
+            "p": [
+              0.6,
+              0.6,
+              0.6,
+              0.75,
+              0.75,
+              0.75,
+              0.75,
+              0.75,
+              0.75,
+              0.75,
+              0.6,
+              0.6
+            ],
+            "ro": [
+              "nektar"
             ],
             "pt": 1,
             "fh": true,
@@ -7967,29 +9413,6 @@
             "wg": false,
             "wo": "sitz"
           },
-          "jp": {
-            "p": [
-              0,
-              0,
-              0,
-              0.3,
-              0.3,
-              0.3,
-              0.3,
-              0.3,
-              0.3,
-              0.1,
-              0,
-              0
-            ],
-            "ro": [
-              "beere"
-            ],
-            "pt": 2,
-            "fh": false,
-            "wg": false,
-            "wo": "sitz"
-          },
           "lig": {
             "p": [
               0.55,
@@ -8012,6 +9435,64 @@
             "fh": false,
             "wg": false,
             "wo": "sitz"
+          }
+        }
+      },
+      "mukudori": {
+        "k": "mukudori",
+        "name": "mukudori",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "#5a5a5e",
+            "back": "#4d4d52",
+            "belly": "#c4c2ba",
+            "head": "#2d2c2e",
+            "cheek": "#efeee6",
+            "beak": "#e38832",
+            "leg": "#e38832",
+            "wing": "#4a4a4e",
+            "bar": "#f2f0e8",
+            "tail": "#3d3d42"
+          },
+          "paper": {
+            "body": "#6f7a7c",
+            "back": "#6f7a7c",
+            "belly": "#cfc6b4",
+            "head": "#1c1716",
+            "cheek": "#ffffff",
+            "beak": "#e8802c",
+            "leg": "#e8802c",
+            "wing": "#6f7a7c",
+            "bar": "#ffffff",
+            "tail": "#1c1716"
+          }
+        },
+        "inRegions": {
+          "jp": {
+            "p": [
+              0.55,
+              0.55,
+              0.55,
+              0.72,
+              0.72,
+              0.72,
+              0.72,
+              0.72,
+              0.72,
+              0.72,
+              0.55,
+              0.55
+            ],
+            "ro": [
+              "beere"
+            ],
+            "pt": 1,
+            "fh": false,
+            "wg": false,
+            "wo": "boden"
           }
         }
       },
@@ -8123,6 +9604,58 @@
           }
         }
       },
+      "oruri": {
+        "k": "oruri",
+        "name": "oruri",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "#2f65b5",
+            "back": "#245299",
+            "belly": "#f4f4f0",
+            "head": "#285ca8",
+            "face": "#1a1c22",
+            "beak": "#1c1d20",
+            "wing": "#245096",
+            "tail": "#1f4682"
+          },
+          "paper": {
+            "body": "#3d6597",
+            "back": "#304f76",
+            "belly": "#ffffff",
+            "head": "#3d6597",
+            "face": "#1c1716",
+            "beak": "#1c1716",
+            "wing": "#304f76",
+            "tail": "#304f76"
+          }
+        },
+        "inRegions": {
+          "jp": {
+            "p": [
+              0,
+              0,
+              0,
+              0.32,
+              0.32,
+              0.32,
+              0.32,
+              0.32,
+              0.32,
+              0,
+              0,
+              0
+            ],
+            "ro": [],
+            "pt": 3,
+            "fh": false,
+            "wg": false,
+            "wo": "sitz"
+          }
+        }
+      },
       "rauchschw": {
         "k": "rauchschw",
         "name": "Rauchschwalbe",
@@ -8160,18 +9693,18 @@
               0,
               0,
               0,
-              0.12,
-              0.15,
-              0.15,
-              0.15,
-              0.15,
-              0.12,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
               0,
               0,
               0
             ],
             "ro": [],
-            "pt": 2,
+            "pt": 1,
             "fh": false,
             "wg": false,
             "wo": "luft"
@@ -8251,22 +9784,22 @@
           },
           "jp": {
             "p": [
-              0.6,
-              0.6,
-              0.6,
-              0.56,
-              0.56,
-              0.56,
-              0.56,
-              0.56,
-              0.56,
-              0.56,
-              0.6,
-              0.6
+              0,
+              0,
+              0,
+              0.3,
+              0.3,
+              0.3,
+              0.3,
+              0.3,
+              0,
+              0,
+              0,
+              0
             ],
             "ro": [],
-            "pt": 1,
-            "fh": true,
+            "pt": 2,
+            "fh": false,
             "wg": false,
             "wo": "boden"
           },
@@ -8347,27 +9880,6 @@
             "wg": false,
             "wo": "sitz"
           },
-          "jp": {
-            "p": [
-              0,
-              0,
-              0.12,
-              0.3,
-              0.3,
-              0.3,
-              0.3,
-              0.3,
-              0.3,
-              0.12,
-              0,
-              0
-            ],
-            "ro": [],
-            "pt": 2,
-            "fh": false,
-            "wg": false,
-            "wo": "sitz"
-          },
           "lig": {
             "p": [
               0.65,
@@ -8424,6 +9936,27 @@
           }
         },
         "inRegions": {
+          "jp": {
+            "p": [
+              0.55,
+              0.55,
+              0.55,
+              0.38,
+              0.38,
+              0.38,
+              0.38,
+              0.38,
+              0.38,
+              0.38,
+              0.55,
+              0.55
+            ],
+            "ro": [],
+            "pt": 2,
+            "fh": false,
+            "wg": false,
+            "wo": "sitz"
+          },
           "lig": {
             "p": [
               0.55,
@@ -8488,14 +10021,14 @@
               0.35,
               0.35,
               0.35,
-              0.15,
+              0.35,
               0,
               0,
               0,
               0
             ],
             "ro": [],
-            "pt": 1,
+            "pt": 2,
             "fh": false,
             "wg": false,
             "wo": "luft"
@@ -8578,27 +10111,6 @@
             "fh": true,
             "wg": false,
             "wo": "boden"
-          },
-          "jp": {
-            "p": [
-              0.8,
-              0.8,
-              0.8,
-              0.7,
-              0.7,
-              0.7,
-              0.7,
-              0.7,
-              0.7,
-              0.7,
-              0.8,
-              0.8
-            ],
-            "ro": [],
-            "pt": 1,
-            "fh": true,
-            "wg": false,
-            "wo": "boden"
           }
         }
       },
@@ -8662,18 +10174,18 @@
           },
           "jp": {
             "p": [
-              0.35,
-              0.35,
-              0.35,
-              0.3,
-              0.3,
-              0.3,
-              0.3,
-              0.3,
-              0.3,
-              0.3,
-              0.35,
-              0.35
+              0.42,
+              0.42,
+              0.42,
+              0.32,
+              0.32,
+              0.32,
+              0.32,
+              0.32,
+              0.32,
+              0.32,
+              0.42,
+              0.42
             ],
             "ro": [],
             "pt": 2,
@@ -8734,29 +10246,6 @@
         },
         "inRegions": {
           "sued": {
-            "p": [
-              0.12,
-              0.12,
-              0.6,
-              0.6,
-              0.6,
-              0.6,
-              0.6,
-              0.6,
-              0.6,
-              0.6,
-              0.12,
-              0.12
-            ],
-            "ro": [
-              "beere"
-            ],
-            "pt": 1,
-            "fh": false,
-            "wg": false,
-            "wo": "boden"
-          },
-          "jp": {
             "p": [
               0.12,
               0.12,
@@ -8858,27 +10347,6 @@
             "wg": false,
             "wo": "sitz"
           },
-          "jp": {
-            "p": [
-              0.25,
-              0.25,
-              0.25,
-              0.3,
-              0.3,
-              0.3,
-              0.3,
-              0.3,
-              0.3,
-              0.3,
-              0.25,
-              0.25
-            ],
-            "ro": [],
-            "pt": 2,
-            "fh": true,
-            "wg": false,
-            "wo": "sitz"
-          },
           "lig": {
             "p": [
               0.55,
@@ -8958,18 +10426,18 @@
           },
           "jp": {
             "p": [
-              0.35,
-              0.35,
-              0.35,
-              0.55,
-              0.55,
-              0.55,
-              0.55,
-              0.55,
-              0.55,
-              0.55,
-              0.35,
-              0.35
+              0.65,
+              0.65,
+              0.65,
+              0.7,
+              0.7,
+              0.7,
+              0.7,
+              0.7,
+              0.7,
+              0.7,
+              0.65,
+              0.65
             ],
             "ro": [],
             "pt": 1,
@@ -8997,6 +10465,62 @@
             "fh": false,
             "wg": false,
             "wo": "boden"
+          }
+        }
+      },
+      "uguisu": {
+        "k": "uguisu",
+        "name": "uguisu",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "#8e8a5c",
+            "back": "#7c784c",
+            "belly": "#d9d4b4",
+            "head": "#8e8a5c",
+            "cheek": "#c8c3a0",
+            "eye": "#1e1c18",
+            "beak": "#463d2c",
+            "wing": "#767248",
+            "tail": "#6e6a42"
+          },
+          "paper": {
+            "body": "#8a9a40",
+            "back": "#6c7832",
+            "belly": "#f2e4c2",
+            "head": "#8a9a40",
+            "cheek": "#bdb297",
+            "eye": "#1c1716",
+            "beak": "#6d4225",
+            "wing": "#6c7832",
+            "tail": "#6c7832"
+          }
+        },
+        "inRegions": {
+          "jp": {
+            "p": [
+              0.25,
+              0.25,
+              0.72,
+              0.72,
+              0.72,
+              0.72,
+              0.72,
+              0.72,
+              0.72,
+              0.25,
+              0.25,
+              0.25
+            ],
+            "ro": [
+              "laus"
+            ],
+            "pt": 2,
+            "fh": false,
+            "wg": false,
+            "wo": "sitz"
           }
         }
       },
@@ -9109,27 +10633,6 @@
             "fh": true,
             "wg": true,
             "wo": "sitz"
-          },
-          "jp": {
-            "p": [
-              0.12,
-              0.12,
-              0.12,
-              0.02,
-              0.02,
-              0.02,
-              0.02,
-              0.02,
-              0.02,
-              0.12,
-              0.12,
-              0.12
-            ],
-            "ro": [],
-            "pt": 3,
-            "fh": true,
-            "wg": true,
-            "wo": "sitz"
           }
         }
       }
@@ -9158,7 +10661,80 @@
           }
         },
         "regions": [
-          "sued",
+          "sued"
+        ]
+      },
+      "chachamaru": {
+        "id": "chachamaru",
+        "colors": {
+          "classic": {
+            "fur": "#cf7d3e",
+            "dark": "#9e5422",
+            "light": "#f6e4cb",
+            "pink": "#ec9a92",
+            "eye": "#6a8238",
+            "ink": "#4e2c14"
+          },
+          "paper": {
+            "fur": "#e8802c",
+            "dark": "#8c5530",
+            "light": "#f2e4c2",
+            "pink": "#d98d96",
+            "eye": "#8a9a40",
+            "ink": "#6d4225"
+          }
+        },
+        "regions": [
+          "jp"
+        ]
+      },
+      "kinako": {
+        "id": "kinako",
+        "colors": {
+          "classic": {
+            "fur": "#dfbe8f",
+            "dark": "#ba9462",
+            "light": "#faf1df",
+            "pink": "#e8a29c",
+            "eye": "#6f7e3c",
+            "ink": "#5a4326"
+          },
+          "paper": {
+            "fur": "#e3bd8a",
+            "dark": "#c99560",
+            "light": "#f5ebd1",
+            "pink": "#d98d96",
+            "eye": "#8a9a40",
+            "ink": "#6d4225"
+          }
+        },
+        "regions": [
+          "jp"
+        ]
+      },
+      "kuro": {
+        "id": "kuro",
+        "colors": {
+          "classic": {
+            "fur": "#2e2d2c",
+            "dark": "#1e1d1c",
+            "light": "#4e4b48",
+            "pink": "#8e6460",
+            "eye": "#dfc242",
+            "ink": "#121110",
+            "stripe": false
+          },
+          "paper": {
+            "fur": "#161211",
+            "dark": "#1c1716",
+            "light": "#555150",
+            "pink": "#9d744b",
+            "eye": "#e8ad2e",
+            "ink": "#1c1716",
+            "stripe": false
+          }
+        },
+        "regions": [
           "jp"
         ]
       },
@@ -9183,8 +10759,7 @@
           }
         },
         "regions": [
-          "sued",
-          "jp"
+          "sued"
         ]
       },
       "moka": {
@@ -9219,6 +10794,38 @@
           "lig"
         ]
       },
+      "momo": {
+        "id": "momo",
+        "colors": {
+          "classic": {
+            "fur": "#f6efe4",
+            "dark": "#d6c8b4",
+            "light": "#ffffff",
+            "pink": "#ec9a92",
+            "eye": "#6a853a",
+            "ink": "#543822",
+            "patch": [
+              "#cf7d3e",
+              "#2e2b29"
+            ]
+          },
+          "paper": {
+            "fur": "#f5ebd1",
+            "dark": "#bdb297",
+            "light": "#ffffff",
+            "pink": "#d98d96",
+            "eye": "#8a9a40",
+            "ink": "#6d4225",
+            "patch": [
+              "#e8802c",
+              "#161211"
+            ]
+          }
+        },
+        "regions": [
+          "jp"
+        ]
+      },
       "nala": {
         "id": "nala",
         "colors": {
@@ -9248,8 +10855,7 @@
           }
         },
         "regions": [
-          "sued",
-          "jp"
+          "sued"
         ]
       },
       "oliva": {
@@ -9347,8 +10953,7 @@
           }
         },
         "regions": [
-          "sued",
-          "jp"
+          "sued"
         ]
       }
     },
@@ -9361,7 +10966,10 @@
       "most",
       "apfelsaft",
       "focaccia",
-      "moka"
+      "moka",
+      "onigiri",
+      "hoshigaki",
+      "ocha"
     ],
     "ambSynths": [
       "glocke",
@@ -10410,10 +12018,10 @@
       ]
     },
     "jp": {
-      "okCount": 13,
+      "okCount": 19,
       "errCount": 0,
       "total": 19,
-      "pct": 68,
+      "pct": 100,
       "items": [
         {
           "id": "ownLook",
@@ -10431,13 +12039,13 @@
           "id": "trees",
           "label": "trees",
           "status": "ok",
-          "detail": "apfel, birne, kirsche, zwetschge"
+          "detail": "kaki, yuzu, ume, apfel"
         },
         {
           "id": "crops",
           "label": "crops + win",
           "status": "ok",
-          "detail": "29 Kulturen"
+          "detail": "26 Kulturen"
         },
         {
           "id": "birds",
@@ -10455,13 +12063,13 @@
           "id": "fauna",
           "label": "fauna.schnecke",
           "status": "ok",
-          "detail": "schnecke"
+          "detail": "schnecke, laut"
         },
         {
           "id": "pause",
           "label": "pause (RASTDRAW)",
           "status": "ok",
-          "detail": "brot, radi, brezel, speck, kaese, most, apfelsaft"
+          "detail": "onigiri, hoshigaki, ocha"
         },
         {
           "id": "amb",
@@ -10485,7 +12093,7 @@
           "id": "waterVessel",
           "label": "waterVessel + labels",
           "status": "ok",
-          "detail": "barrel / Regentonne"
+          "detail": "barrel / Regenfass (Oke)"
         },
         {
           "id": "edge",
@@ -10496,38 +12104,38 @@
         {
           "id": "intro",
           "label": "intro",
-          "status": "warn",
-          "detail": "fehlt"
+          "status": "ok",
+          "detail": "vorhanden"
         },
         {
           "id": "g0",
           "label": "g0() Startgarten",
-          "status": "warn",
-          "detail": "nutzt sued-Default"
+          "status": "ok",
+          "detail": "3 Bäume, 4 Beete, 3 Deko"
         },
         {
           "id": "chrDef",
           "label": "chr.def Outfit",
-          "status": "warn",
-          "detail": "fehlt"
+          "status": "ok",
+          "detail": "top, topArt, pattern, pants, pantsC, boots, bootArt, hat, extra"
         },
         {
           "id": "recipes",
           "label": "recipes (≥6)",
-          "status": "warn",
-          "detail": "0 Rezepte"
+          "status": "ok",
+          "detail": "10 Rezepte"
         },
         {
           "id": "goals",
           "label": "goals + chapters",
-          "status": "warn",
-          "detail": "0 Ziele, 0 Kapitel (fehlt: korbT,folge,fleiss)"
+          "status": "ok",
+          "detail": "20 Ziele, 4 Kapitel"
         },
         {
           "id": "say",
           "label": "SAYS 100%",
-          "status": "warn",
-          "detail": "1/76 (fehlt: cover,empty,mend,poop,net,twigs…)"
+          "status": "ok",
+          "detail": "76/76"
         }
       ]
     },
