@@ -13,14 +13,17 @@ const SCHEUCHE_NATIV = !!(STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].scheu
 const hexCss = (v) => (typeof v === 'number' ? '#' + v.toString(16).padStart(6, '0') : v);
 const drawScare2D = (g, coatCol, hatCol) => {
   const cC = hexCss(coatCol), hC = hexCss(hatCol);
-  const dk = (hex, a = 0.2) => { const n = parseInt(hex.replace('#', ''), 16), f = (v) => Math.max(0, Math.min(255, Math.round(v * (1 - a)))); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; };
+  const rp = (typeof REG !== 'undefined' && REG && REG.props) || {};
+  const pal = (r, fb) => (rp[r] != null ? hexCss(rp[r]) : (typeof STYLE !== 'undefined' && STYLE.palette && STYLE.aufl && STYLE.palette.rollen && STYLE.palette.rollen[r] ? STYLE.aufl('@' + r) : fb));
+  const dk = (hex, a = 0.2) => { const s = String(hex).replace('#', ''), n = parseInt(s.length === 3 ? s.replace(/(.)/g, '$1$1') : s, 16), f = (v) => Math.max(0, Math.min(255, Math.round(v * (1 - a)))); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; };
   const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+  const poleC = pal('Holz', '#7a4a2a'), poleD = dk(poleC, 0.24), strawC = pal('Y', '#e8ad2e'), patchC = pal('C', '#ecd49a'), scarfC = pal('R', '#d93829'), scarfD = dk(scarfC, 0.2), headC = pal('C', '#e5cf9f'), cheekC = pal('P', '#d98d96'), inkC = pal('K', '#1c1716');
   const cx = 100;
   // Holzpfahl + Querlatte
-  g.fillStyle = '#7a4a2a'; rr(g, cx - 5, 62, 10, 174, 4); g.fill();
-  g.fillStyle = '#5b351d'; rr(g, cx - 64, 104, 128, 10, 4); g.fill();
+  g.fillStyle = poleC; rr(g, cx - 5, 62, 10, 174, 4); g.fill();
+  g.fillStyle = poleD; rr(g, cx - 64, 104, 128, 10, 4); g.fill();
   // Strohbüschel an Ärmeln & Saum
-  g.fillStyle = '#e8ad2e';
+  g.fillStyle = strawC;
   [[-64, 109, -1], [64, 109, 1]].forEach(([bx, by, s]) => { for (let i = -2; i <= 2; i++) { g.beginPath(); g.moveTo(bx, by + i * 3.5); g.lineTo(bx + s * (16 + Math.abs(i) * 2), by + i * 6); g.lineTo(bx, by + i * 3.5 + 4); g.closePath(); g.fill(); } });
   for (let i = -4; i <= 4; i++) { g.beginPath(); g.moveTo(cx + i * 6, 176); g.lineTo(cx + i * 7.5, 198 + (i % 2) * 5); g.lineTo(cx + i * 6 + 4, 176); g.closePath(); g.fill(); }
   // Mantel + Ärmel (flache Siebdruckfläche mit Flicken!)
@@ -28,24 +31,24 @@ const drawScare2D = (g, coatCol, hatCol) => {
   g.beginPath(); g.moveTo(cx - 28, 98); g.lineTo(cx + 28, 98); g.lineTo(cx + 38, 180); g.quadraticCurveTo(cx, 188, cx - 38, 180); g.closePath(); g.fill();
   rr(g, cx - 62, 98, 124, 24, 9); g.fill();
   // Flicken + Knopfnaht
-  g.fillStyle = '#ecd49a'; g.save(); g.translate(cx + 12, 148); g.rotate(0.14); rr(g, -10, -10, 20, 20, 3); g.fill();
-  g.strokeStyle = '#5b351d'; g.lineWidth = 1.6; g.setLineDash([3, 3]); g.stroke(); g.restore();
+  g.fillStyle = patchC; g.save(); g.translate(cx + 12, 148); g.rotate(0.14); rr(g, -10, -10, 20, 20, 3); g.fill();
+  g.strokeStyle = poleD; g.lineWidth = 1.6; g.setLineDash([3, 3]); g.stroke(); g.restore();
   g.fillStyle = dk(cC, 0.25); [118, 138, 158].forEach((y) => { g.beginPath(); g.arc(cx - 2, y, 3.2, 0, Math.PI * 2); g.fill(); });
-  // Roter Schal
-  g.fillStyle = '#d93829'; rr(g, cx - 24, 88, 48, 15, 7); g.fill();
-  g.fillStyle = '#b0291e'; rr(g, cx + 6, 98, 13, 28, 4); g.fill();
+  // Schal
+  g.fillStyle = scarfC; rr(g, cx - 24, 88, 48, 15, 7); g.fill();
+  g.fillStyle = scarfD; rr(g, cx + 6, 98, 13, 28, 4); g.fill();
   // Jute-Kopf + Knopfaugen + genähtes Lächeln
-  g.fillStyle = '#e5cf9f'; g.beginPath(); g.ellipse(cx, 66, 25, 27, 0, 0, Math.PI * 2); g.fill();
-  g.fillStyle = '#d98d96'; g.globalAlpha = 0.45; g.beginPath(); g.ellipse(cx - 12, 74, 5.5, 3.5, 0, 0, Math.PI * 2); g.ellipse(cx + 12, 74, 5.5, 3.5, 0, 0, Math.PI * 2); g.fill(); g.globalAlpha = 1;
-  g.fillStyle = '#1c1716'; g.beginPath(); g.arc(cx - 9, 64, 3.6, 0, Math.PI * 2); g.arc(cx + 9, 64, 3.6, 0, Math.PI * 2); g.fill();
-  g.strokeStyle = '#1c1716'; g.lineWidth = 2.4; g.lineCap = 'round';
+  g.fillStyle = headC; g.beginPath(); g.ellipse(cx, 66, 25, 27, 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = cheekC; g.globalAlpha = 0.45; g.beginPath(); g.ellipse(cx - 12, 74, 5.5, 3.5, 0, 0, Math.PI * 2); g.ellipse(cx + 12, 74, 5.5, 3.5, 0, 0, Math.PI * 2); g.fill(); g.globalAlpha = 1;
+  g.fillStyle = inkC; g.beginPath(); g.arc(cx - 9, 64, 3.6, 0, Math.PI * 2); g.arc(cx + 9, 64, 3.6, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = inkC; g.lineWidth = 2.4; g.lineCap = 'round';
   g.beginPath(); g.moveTo(cx - 9, 76); g.quadraticCurveTo(cx, 83, cx + 9, 76); g.stroke();
   // Schiefer Stroh-/Filzhut
   g.save(); g.translate(cx, 45); g.rotate(-0.11);
   g.fillStyle = dk(hC, 0.14); g.beginPath(); g.ellipse(0, 3, 44, 10, 0, 0, Math.PI * 2); g.fill();
   g.fillStyle = hC; g.beginPath(); g.ellipse(0, 0, 43, 8.5, 0, 0, Math.PI * 2); g.fill();
   g.beginPath(); g.moveTo(-22, 0); g.lineTo(-16, -32); g.quadraticCurveTo(0, -37, 16, -32); g.lineTo(22, 0); g.closePath(); g.fill();
-  g.fillStyle = '#d93829'; rr(g, -21, -10, 42, 7, 2); g.fill();
+  g.fillStyle = scarfC; rr(g, -21, -10, 42, 7, 2); g.fill();
   g.restore();
 };
 let scareTex2D = null, scareKey2D = '';

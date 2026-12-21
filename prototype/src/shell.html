@@ -295,7 +295,7 @@ dialog#dlg.wide{max-width:min(720px,calc(100vw - 24px))}
 @media (prefers-reduced-motion:reduce){.fx{animation-duration:.01s}}
 #bubble p{margin:0;font-weight:700;font-size:13.5px;line-height:1.3}
 #bubble button{height:38px;padding:0 14px;border-radius:19px;border:0;background:var(--ok);color:#fff;font-weight:800;flex:none}
-.dsMenu h3{margin:14px 0 6px;font-size:14px}.dsMenu .cseg button{height:44px}.dsMenu .cseg button:disabled,.dsMenu input:disabled,.dsMenu .switch:disabled{opacity:.45}.dsRow{display:flex;flex-direction:column;gap:2px;font-weight:700}.dsRow input{min-height:44px;width:100%}.dsMenu .switch{min-height:44px;width:100%}.dsHint{font-size:12.5px;color:var(--mute);font-weight:600;margin:6px 0}
+.dsMenu h3{margin:14px 0 6px;font-size:14px}.dsPalGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px;margin:4px 0 8px}.dsPalBtn{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:62px;padding:8px 10px;border-radius:12px;border:1.5px solid var(--frame);background:var(--panel);color:var(--ink);font-weight:800;font-size:12.5px;text-align:left;box-shadow:2px 2px 0 var(--sh)}.dsPalBtn[aria-pressed=true]{border:2.5px solid var(--acc);background:var(--soft);box-shadow:none}.dsSw{display:flex;gap:4px}.dsSw i{width:16px;height:16px;border-radius:50%;border:1px solid var(--frame);display:block}.dsHint{font-size:12.5px;color:var(--mute);font-weight:600;margin:6px 0}
 .tourPick{display:flex;flex-direction:column;gap:8px;margin:4px 0 8px}
 #tourBox .tourPick button,#dlg .tourPick button{height:auto;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1.5px solid var(--line);border-radius:16px;background:var(--panel);padding:10px 14px}
 #tourBox .tourPick button b,#dlg .tourPick button b{font-size:16px;grid-column:auto}#tourBox .tourPick button span,#dlg .tourPick button span{font-size:13px;color:var(--mute);font-weight:600}
@@ -489,6 +489,8 @@ body.cozy #brushBar{bottom:92px}
  .cseg button{height:44px}.czWhy{width:44px;height:44px;border-radius:22px}.chrBtns .btn{height:44px}.chrRow input{height:44px}.omB{min-height:44px}.seg button{min-height:44px}.chipb{min-height:44px}.fld input,.fld select,.fld textarea,.bName{min-height:44px}.plan span button,.czPlan button{width:44px;height:44px}.omX{width:44px;height:44px}#dlg .in>*,#away .in>*{flex-shrink:0}
  .tick{width:44px;height:44px;margin:-11px;border:0;background:none!important}.tick::before{inset:11px;border:2px solid var(--line);border-radius:7px;background:var(--panel)}.tick[aria-pressed=true]::before{background:var(--ok);border-color:var(--ok)}.tick[aria-pressed=true]::after{left:19px;top:14px}
 }
+@media (max-width:600px){body:not(.cozy) .chips{width:calc(100vw - 32px);max-width:none;margin-top:18px;padding-right:24px}body:not(.cozy) #cube{width:80px;height:80px}}
+@media (max-width:380px){body.cozy #pausePill{bottom:84px}body.cozy #czVogel{bottom:136px}body.cozy #czKorb{padding:0 12px 0 8px;font-size:14px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>

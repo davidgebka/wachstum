@@ -1,7 +1,8 @@
 // ---------- Figur im Cozy-Modus ----------
 // Flach gezeichnet wie die Pflanzen. Reine Darstellung: die Figur ändert nie Modelldaten.
 const FIGC = STYLE.g('figuren'); // Farben der Figur im Stil-Paket (00c-stil-figuren.js)
-const PUP_AN = !!(STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].puppeAn); // Stil mit Vektorpuppe (C3-3): die Gärtnerin ist dann PUPPE (64b-puppe.js), das Sprite nur Rückfall und Trefferfläche
+const PUP_AN = !!(STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].puppeAn); // Stil mit Vektorpuppe (abgelöst durch native 2D-Figur in 00n-puppe-katalog.js)
+const PUPPE = { an: false, fehler: false, aus() {} }; // P3-1: ersetzt 64b-puppe.js + 00j-puppe-daten.js (~392 KB eingespart)
 const NATIV_PUP_AN = !!(STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].puppeNativ && typeof NATIV_PUP !== 'undefined'); // P1: offener Katalog + scharfe native 2D-Figur (00n-puppe-katalog.js)
 const CW = 200, CH = 240; // etwas breiter als die Figur, damit Krempe und Gießkanne Platz haben
 const shade = (hex, k) => { const n = parseInt(hex.slice(1), 16), f = (v) => Math.max(0, Math.min(255, Math.round(v * k))); return 'rgb(' + f(n >> 16) + ',' + f((n >> 8) & 255) + ',' + f(n & 255) + ')'; };
@@ -583,6 +584,6 @@ const figTick = (t, dt) => {
   if (tk) { const tt = texTool(tk, moving || !act && (tk !== 'maeher' || FIG.mow) ? 'carry' : 'lean'); if (toolM.map !== tt) { toolM.map = tt; toolM.needsUpdate = true; } chrTool.scale.copy(chr.scale); chrTool.position.set(FIG.x + cd.x * 0.03, 0.004, FIG.z + cd.z * 0.03); chrTool.rotation.copy(chr.rotation); }
   // nach der gezeigten Arbeit zurück zur vorigen Ansicht
   if (camBack) { if (st.lvl !== 'garden') camBack = null; else if (!moving && !FIG.queue && !FIG.act && !anim) { if (!camBackT) camBackT = t + 900; else if (t > camBackT) { animTo(camBack, 700); camBack = null; camBackT = 0; } } else camBackT = 0; }
-  // Kamera folgt sanft, wenn im Garten nah herangezoomt
-  if (moving && !eveOn && st.lvl === 'garden' && !anim && curPPM() > fitGarden() * 1.25) { const k = Math.min(1, dt * 1.8); st.tx += (FIG.x - st.tx) * k; st.tz += (FIG.z - st.tz) * k; applyCam(); }
+  // Kamera folgt sanft nur bei aktivem Folgen-Knopf (F1)
+  if (moving && following() && st.lvl === 'garden' && !anim && curPPM() > fitGarden() * 1.25) { const k = Math.min(1, dt * 1.8); st.tx += (FIG.x - st.tx) * k; st.tz += (FIG.z - st.tz) * k; applyCam(); }
 };

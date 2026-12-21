@@ -149,7 +149,25 @@ const proj = (x, y, z) => { const v = new THREE.Vector3(x, y, z).project(cam); r
 const placeOverlay = () => {
   lbls.forEach((el) => { const b = BEDS[+el.dataset.bed]; el.classList.toggle('dim', !!(b && b.sdim)); });
   const garden = st.lvl === 'garden' && !st.roots;
-  lbls.forEach((el, n) => { const b = BEDS[n]; if (!garden || !b) { el.style.display = 'none'; return; } let best = null; [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([sx, sz]) => { const q = proj(b.x + sx * b.w / 2, b.h, b.z + sz * b.d / 2); if (!best || q[1] < best[1]) best = q; }); const cx = proj(b.x, b.h, b.z)[0]; el.style.display = 'block'; el.style.left = r1(cx) + 'px'; el.style.top = r1(best[1] - 8) + 'px'; });
+  const stR = stageEl.getBoundingClientRect();
+  const avoid = ['#cubeBox', '#czNav', '#czNav2'].map((s) => { const e = document.querySelector(s); if (!e || getComputedStyle(e).display === 'none') return null; const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1 ? { l: r.left - stR.left - 6, t: r.top - stR.top - 4, r: r.right - stR.left + 6, b: r.bottom - stR.top + 6 } : null; }).filter(Boolean);
+  lbls.forEach((el, n) => {
+    const b = BEDS[n]; if (!garden || !b) { el.style.display = 'none'; return; }
+    let best = null; [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([sx, sz]) => { const q = proj(b.x + sx * b.w / 2, b.h, b.z + sz * b.d / 2); if (!best || q[1] < best[1]) best = q; });
+    el.style.display = 'block';
+    const w = el.offsetWidth || 84, h = el.offsetHeight || 30;
+    let cx = proj(b.x, b.h, b.z)[0], top = best[1] - 8;
+    cx = Math.max(w / 2 + 8, Math.min(vp.w - w / 2 - 8, cx));
+    top = Math.max(h + 8, Math.min(vp.h - 8, top));
+    for (const A of avoid) {
+      const l = cx - w / 2, r = cx + w / 2, t = top - h, bt = top;
+      if (l < A.r && r > A.l && t < A.b && bt > A.t) {
+        if (A.b + h + 4 < vp.h - 40) top = A.b + h + 4;
+        else cx = Math.max(w / 2 + 8, A.l - w / 2 - 4);
+      }
+    }
+    el.style.left = r1(cx) + 'px'; el.style.top = r1(top) + 'px';
+  });
   const c = cells[st.sel], lk = c.look, tag = $('#tag'), p = curPPM();
   if (garden || !lk || !c.spr.visible) { tag.style.display = 'none'; hots.forEach((b) => { b.style.display = 'none'; }); return; }
   const [sx, sy] = proj(c.x, c.b.h, c.z), hpx = c.spr.scale.y * p;
