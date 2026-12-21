@@ -43,9 +43,9 @@ REGDEF.jp = (S) => ({
       { id: 'IV', name: 'かぼちゃ & いちご', x: 0.55, z: 1.55, type: 'boden', h: 0.12, wc: 56, n0: 7, minr: 0.065, rows: ['Q.Q.Q', 'RRRRR', 'HHHHH', 'MMMMM'] }
     ],
     deko: [
-      { id: 'dk_jp1', k: 'holzbank', x: 1.05, z: -3.05, y: 0.24, r: 0 },
+      { id: 'dk_jp1', k: 'holzbank', x: 0.95, z: -3.05, y: 0.24, r: 0 },
       { id: 'dk_jp2', k: 'metalltisch', x: -0.25, z: -3.05, y: 0.24, r: 0 },
-      { id: 'dk_jp3', k: 'plastikstuhl', x: -1.15, z: -3.05, y: 0.24, r: 1 }
+      { id: 'dk_jp3', k: 'plastikstuhl', x: -1.1, z: -3.05, y: 0.24, r: 1 }
     ]
   }),
   // Tōhoku-Saatfenster: späte Schneeschmelze im April, feuchter Juni (Tsuyu), Daikon/Negi für den Herbst/Winter
@@ -115,7 +115,7 @@ REGDEF.jp = (S) => ({
   },
   edge: 'keine',
   house: {
-    x: 0, w: 5.4, d: 2.0, porchD: 0.9, porchY: 0.24
+    x: 0, w: 4.6, d: 1.55, porchD: 0.9, porchY: 0.24
   },
   style: 'papier',
   ground: { soil: ['#5e4636', '#664d3b'], path: '#a89a86', lawn: { win: '#9aab84', spr: '#82b56e', sum: '#6ea35a', dry: '#a9b578', aut: '#99a86b', side: '#527844' } },
