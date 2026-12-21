@@ -104,7 +104,7 @@ REGDEF.jp = (S) => ({
   ],
   // Hütte: dunkles Holz, Ziegel mit glatten Kanten (Kawara)
   shed: {
-    wall: ['holz'], roof: ['sattel', 'pult'], cover: ['kawara', 'holz'], door: ['einfach'], win: ['kein', 'klein'],
+    wall: ['holz', 'blech'], roof: ['sattel', 'pult'], cover: ['kawara', 'holz', 'well', 'trapez'], door: ['einfach'], win: ['kein', 'klein'],
     col: {
       wall: ['#4a3a2e', '#5a4636', '#3b2f27', null],
       roof: [null, '#3d3f42', '#5a5f66'],
@@ -125,11 +125,18 @@ REGDEF.jp = (S) => ({
     ],
   },
   props: { barrel: '#4c5e5a', barrelRim: '#2f3d3a', scareCoats: ['#243554', '#5c7066', '#a6653e'], scareHats: ['#dfc487', '#4c5e5a'] },
+  era: '1980s',
+  monobloc: true,
+  hedges: ['kamelie', 'tee', 'azalee'],
+  well: 'ido',
   deko: {
     plastikstuhl: { n: 'Klappstuhl', c: '#5c6b5f', c2: '#3f4a41' },
+    monobloc: { n: 'Monobloc-Stuhl', c: '#f2f0ea', c2: '#d4d0c5' },
     holzbank: { n: 'Holzbank (Engawa)', c: '#6e523a', c2: '#4d3826' },
     metalltisch: { n: 'Teetisch', c: '#826b54', c2: '#5a4938' },
-    dusche: { n: 'Gartenbrause', c: '#7c8a84', c2: '#4e5a56' }
+    dusche: { n: 'Gartenbrause', c: '#7c8a84', c2: '#4e5a56' },
+    regal: { n: 'Zedern-Bambus-Regal', c: '#6e523a', c2: '#94a268' },
+    brunnen: { n: 'Holzbrunnen (Ido)', c: '#5a4636', c2: '#3d3f42' }
   },
   // Regionale Kleidung: Indigo-Noragi / Monpe mit Sugegasa-Riedhut (docs/regionen/tohoku.txt Abschnitt 11)
   chr: {
@@ -300,6 +307,17 @@ REGDEF.jp = (S) => ({
     dig_corner: ['よし、ここで好きなだけ掘っていいよ！', '楽しそうだなぁ。', '畑の方はダメだよ〜。'],
     bath: ['鳥さんの水浴び場、完成！', 'みんな喜んでくれるかな。', 'お水をきれいにしておこう。'],
     bath_move: ['ここならもっと落ち着けるかな。', 'いい場所が見つかった。', '木陰で涼しいね。'],
-    th_watch: ['風が気持ちいいな。', 'ゆっくり眺めていよう。', '静かな時間だね。']
+    th_watch: ['風が気持ちいいな。', 'ゆっくり眺めていよう。', '静かな時間だね。'],
+    jacke_an: ['カッパを着ていこう。', 'フードをかぶって、よし！', '雨具があれば平気だね。'],
+    jacke_kalt: ['さむっ、上着を取ってこよう。', '今日は冷えるなぁ。', 'あったかい上着にしよう。'],
+    jacke_aus: ['上着は小屋にしまおう。', 'あぁ、暖かくなってきた。', '晴れて気持ちいい！']
+  },
+  listSep: 'と',
+  cropNames: {
+    T: 'トマト', b: 'バジル', d: '大根', y: '枝豆', i: 'しそ', n: 'ねぎ', g: '小松菜',
+    U: 'きゅうり', Y: 'ズッキーニ', I: 'ピーマン', Q: 'かぼちゃ', P: 'じゃがいも',
+    C: 'にんじん', Z: 'たまねぎ', S: 'レタス', B: 'いんげん', K: 'キャベツ', R: 'いちご',
+    M: '花', A: 'ふだん草', H: 'えんどう', D: 'ラディッシュ', N: 'ほうれん草', J: 'パセリ',
+    c: 'チャイブ', m: 'ミント'
   }
 });

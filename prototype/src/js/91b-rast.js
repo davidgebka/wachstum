@@ -20,15 +20,45 @@ const RASTSPOT = {
   rasenrand: () => ({ k: 'rasenrand', x: LAWN.x + LAWN.w * 0.12, z: LAWN.z + LAWN.d / 2 - 0.45, tx: LAWN.x + LAWN.w * 0.12 + 0.32, tz: LAWN.z + LAWN.d / 2 - 0.4, ty: 0, roof: 0, shade: 0 }),
   mauer: () => (REG.edge === 'trockenmauer' ? { k: 'mauer', x: LAWN.x - LAWN.w / 2 + 0.6, z: LAWN.z + LAWN.d / 2 - 0.5, tx: LAWN.x - LAWN.w / 2 + 0.9, tz: LAWN.z + LAWN.d / 2 - 0.45, ty: 0, roof: 0, shade: 0 } : null),
   baum: () => { const T = GARD.trees.slice().sort((a, b) => Math.hypot(a.x - SHED.x, a.z - SHED.z) - Math.hypot(b.x - SHED.x, b.z - SHED.z))[0]; return T ? { k: 'baum', x: T.x + 0.1, z: T.z + 0.55, tx: T.x + 0.45, tz: T.z + 0.6, ty: 0, roof: 0, shade: 1 } : null; },
-  bank: () => null, stuhl: () => null // Platzhalter: Bank und Stuhl kommen mit dem Deko-Katalog (A3)
+  bank: () => {
+    const ds = GARD.deko || [];
+    const benches = ds.filter((d) => d.k === 'holzbank');
+    if (!benches.length) return null;
+    const tables = ds.filter((d) => d.k === 'metalltisch');
+    let best = null, bestDist = Infinity, bestTbl = null;
+    benches.forEach((b) => {
+      const t = tables.slice().sort((u, v) => Math.hypot(u.x - b.x, u.z - b.z) - Math.hypot(v.x - b.x, v.z - b.z))[0];
+      const td = t ? Math.hypot(t.x - b.x, t.z - b.z) : Infinity;
+      if (td < bestDist) { bestDist = td; best = b; bestTbl = td < 2.2 ? t : null; }
+    });
+    if (!best) return null;
+    const nearTree = GARD.trees.some((T) => Math.hypot(T.x - best.x, T.z - best.z) < 1.8);
+    return { k: 'bank', x: best.x, z: best.z + 0.12, tx: bestTbl ? bestTbl.x : best.x + 0.28, tz: bestTbl ? bestTbl.z : best.z + 0.16, ty: bestTbl ? 0.44 : 0.34, roof: 0, shade: nearTree ? 1 : 0, hasTable: !!bestTbl };
+  },
+  stuhl: () => {
+    const ds = GARD.deko || [];
+    const ch = ds.find((d) => d.k === 'plastikstuhl' || d.k === 'monobloc');
+    if (!ch) return null;
+    const tbl = ds.find((d) => d.k === 'metalltisch' && Math.hypot(d.x - ch.x, d.z - ch.z) < 2.2);
+    const nearTree = GARD.trees.some((T) => Math.hypot(T.x - ch.x, T.z - ch.z) < 1.8);
+    return { k: 'stuhl', x: ch.x, z: ch.z + 0.08, tx: tbl ? tbl.x : ch.x + 0.3, tz: tbl ? tbl.z : ch.z + 0.12, ty: tbl ? 0.44 : 0, roof: 0, shade: nearTree ? 1 : 0, hasTable: !!tbl };
+  }
 };
 const rastSpot = (d) => {
   const P = REG.pause, q = dI(d), hot = WX.tmax[q] >= P.schatten, rain = wxNow.rain > 0 || wxNow.snow > 0;
+  const sunny = !rain && (WX.sun ? WX.sun[q] >= 4 : WX.rain[q] < 1);
   const get = (list) => list.map((k) => RASTSPOT[k] && RASTSPOT[k]()).filter(Boolean);
-  let c = get(rain ? P.regen || ['werkbank', 'schwelle'] : hot ? (P.heiss || []).concat(P.ort) : P.ort);
-  if (rain) c = c.filter((x) => x.roof); // bei Regen nur unter dem Dach
-  if (hot && !rain) { const sh = c.filter((x) => x.shade); if (sh.length) c = sh; } // bei Hitze lieber im Schatten (Baum, Dachüberstand)
-  return c[0] || get(P.ort).filter((x) => !rain || x.roof)[0] || null;
+  const bank = RASTSPOT.bank(), baum = RASTSPOT.baum(), stuhl = RASTSPOT.stuhl();
+  // Bei Regen: lieber unter einen Baum stellen/setzen; sonst Dachüberstand/Werkbank
+  if (rain) return baum || get(P.regen || ['werkbank', 'schwelle']).filter((x) => x.roof)[0] || get(P.ort)[0] || null;
+  // Bei Bank + Tisch hat die Bank immer Vorrang (außer es ist heiß/sonnig und die Bank steht in der prallen Sonne)
+  if (bank && bank.hasTable && (!hot || bank.shade)) return bank;
+  // Sonnig oder heiß: Schatten suchen (schattige Bank, schattiger Stuhl, Baum, Werkbank/Schwelle)
+  if (sunny || hot) {
+    const sh = get(['bank', 'stuhl', 'baum', 'werkbank', 'schwelle']).filter((x) => x.shade);
+    if (sh.length) return sh[0];
+  }
+  return bank || stuhl || baum || get(P.ort)[0] || null;
 };
 // Dauer in Millisekunden: am Wochenende oder bei Regen unter dem Dach die lange (zweite) Zahl
 const rastMs = (d, sp) => { const P = REG.pause, wd = wdOf(st.year, d), long = wd === 'Sa' || wd === 'So' || (wxNow.rain > 0 && sp.roof); return P.dauer[long ? 1 : 0] * 1000 * (0.85 + 0.3 * Math.random()); };
@@ -37,7 +67,7 @@ const rastKitOf = (d) => { const P = REG.pause, e = P.essen, dr = P.trinken; ret
 // Sitzplatz auf ein freies Rasterfeld legen; Tasse und Brotzeit auf ein freies Feld daneben (nicht hinter Haufen, Tonne oder Beet)
 const rastFit = (sp) => {
   buildGrid(); const free = (x, z) => { const q = gIdx(x, z); return q >= 0 && !!GRID.free[q]; }, q = nearestFree(sp.x, sp.z); if (q >= 0) [sp.x, sp.z] = gPos(q);
-  if (sp.k === 'werkbank') return;
+  if (sp.k === 'werkbank' || sp.hasTable) return;
   const bl = blockers(), clear = (x, z) => Math.min(0.6, ...bl.map(([t, bx, bz, a, b2]) => (t === 'r' ? Math.hypot(Math.max(0, Math.abs(x - bx) - a), Math.max(0, Math.abs(z - bz) - b2)) : Math.max(0, Math.hypot(x - bx, z - bz) - a))));
   const c = [[0.32, 0.04], [-0.32, 0.04], [0.04, 0.32], [0.04, -0.32], [0.3, 0.3], [-0.3, 0.3], [0.3, -0.3], [-0.3, -0.3]].filter(([a, b]) => free(sp.x + a, sp.z + b) && free(sp.x + a * 0.5, sp.z + b * 0.5)).sort((u, v) => clear(sp.x + v[0], sp.z + v[1]) - clear(sp.x + u[0], sp.z + u[1]));
   const o = c[0] || [0.32, 0.04];

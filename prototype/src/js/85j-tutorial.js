@@ -81,7 +81,7 @@ let kennQ = 0;
 new MutationObserver(() => { if (kennQ || (st.tut == null && !document.querySelector('.gesperrt,.kennZeig'))) return; kennQ = requestAnimationFrame(() => { kennQ = 0; kennApply(); }); }).observe(document.body, { childList: true, subtree: true });
 // Start: neues Spiel oder „Kurze Tour“ in Gärtnern. fresh: leere Beete Ende März, sonst der bepflanzte Garten wie er ist.
 const tutBegin = (fresh) => {
-  if (fresh) { CMD.fresh(); st.day = 80; st.seen = 80; lastDay = 80; lbls.forEach((el, n) => { const b = BEDS[n]; if (b) el.innerHTML = 'Beet ' + b.id + '<small>' + esc(b.title) + '</small>'; }); }
+  if (fresh) { CMD.fresh(); st.day = 80; st.seen = 80; lastDay = 80; lbls.forEach((el, n) => { const b = BEDS[n]; if (b) el.innerHTML = b.title ? esc(b.title) : 'Beet ' + esc(b.id); }); }
   st.tut = tutAt(0, fresh ? 'fresh' : undefined); st.t0 = [st.year, Math.floor(st.day)]; tutB = null; tutTxt = ''; czSkip = null; setSpeed(0);
   if (st.lvl !== 'garden') goGarden();
   updWheel(); refresh(true); tutShow(); save(); if (mq.matches) tab('plant');

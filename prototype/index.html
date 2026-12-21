@@ -496,9 +496,20 @@ body.cozy #brushBar{bottom:92px}
 @media (max-width:600px){body:not(.cozy) .chips{position:absolute;left:0;top:212px;width:calc(100vw - 32px);max-width:none;margin:0;padding-right:24px}body:not(.cozy) #cube{width:80px;height:80px}}
 @media (max-width:380px){body.cozy #pausePill{bottom:84px}body.cozy #czVogel{bottom:136px}body.cozy #czKorb{padding:0 12px 0 8px;font-size:14px}}
 /* Etappe 4: D3 Weltkarte, A3 Deko-Katalog, R8 Naturbuch */
-.wkWrap{display:block}
-.wkMap{width:100%;height:auto;aspect-ratio:2/1;flex:none;border:0;border-radius:12px;display:block;margin:8px 0 6px;box-shadow:2px 2px 0 var(--sh)}
-.wkLegRow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:2px 2px 10px}
+.wkWrap{display:flex;flex-direction:column;gap:6px}
+.wkTop{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.wkTop h2{margin:0}
+.wkMineBtn{white-space:nowrap;flex:none}
+.wkStage{position:relative;width:100%}
+.wkMap{width:100%;height:auto;max-height:58vh;aspect-ratio:2/1;flex:none;border:0;border-radius:12px;display:block;box-shadow:2px 2px 0 var(--sh)}
+.wkPop{position:absolute;z-index:4;padding:10px 12px;border:1.5px solid var(--wp1,var(--line));border-radius:12px;background:color-mix(in srgb,var(--wp0,#ffffff) 90%,var(--panel));box-shadow:3px 3px 0 var(--sh);backdrop-filter:blur(4px)}
+.wkInfoPop{left:12px;bottom:12px;width:min(320px,calc(100% - 24px))}
+.wkMinePop{right:12px;top:12px;width:min(340px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto}
+.wkPopHead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-right:22px}
+.wkPopX{position:absolute;top:6px;right:8px;border:0;background:transparent;color:var(--ink);font-size:18px;line-height:1;cursor:pointer;padding:2px 4px}
+.wkInfoPop p{margin:6px 0 8px;font-size:12.5px;color:var(--muted)}
+.wkGoBtn{margin-top:2px;width:100%}
+.wkLegRow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:2px 2px 0}
 .wkLeg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mute)}
 .wkLeg span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .wkLeg i.d{width:10px;height:10px;flex:0 0 10px;padding:0;border-radius:50%;display:inline-block;border:1.5px solid var(--wp0,#fbf7ec);box-shadow:0 0 0 1px rgba(0,0,0,.22)}
@@ -508,12 +519,12 @@ body.cozy #brushBar{bottom:92px}
 .wkPin{cursor:pointer;outline:none}.wkPin .wkLbl{font-size:24px;font-weight:700}.wkPin.dim .wkLbl{opacity:.76;font-weight:600}.wkPin.play .wkLbl{font-weight:800}.wkPin.sel .wkLbl{font-size:27px;font-weight:800}
 .wkPin:focus-visible circle:last-of-type{stroke-width:6px}
 .wkInfo{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 12px;border:1.5px solid var(--wp1,var(--line));border-radius:10px;background:color-mix(in srgb,var(--wp0,#ffffff) 55%,var(--panel));margin-bottom:10px}
-.wkInfo p{margin:4px 0 0;font-size:13px;color:var(--muted)}.wkEra{font-size:12px;color:var(--muted);margin-left:6px}
+.wkInfo p{margin:4px 0 0;font-size:13px;color:var(--muted)}.wkEra{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--muted);margin-top:3px}
 .wkBadge,.wkTag{font-style:normal;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap;border:1px solid var(--line)}
 .wkBadge.gebaut,.wkTag.gebaut{background:color-mix(in srgb,var(--wp4,#2f6b3e) 16%,#ffffff);color:var(--wp4,#265432);border-color:color-mix(in srgb,var(--wp4,#2f6b3e) 42%,transparent)}.wkBadge.wip,.wkTag.wip{background:#f5efe0;color:#6e5d3a}.wkBadge.geplant,.wkTag.geplant{background:#efece4;color:#6f6a5f}
-.wkList{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:8px}
-.wkCard{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);text-align:left;cursor:pointer;min-height:52px}
-.wkCard b{display:block;font-size:14px}.wkCard span{display:block;font-size:12px;color:var(--muted)}.wkCard.is-act{border-color:var(--wp4,#3f7a4d);background:color-mix(in srgb,var(--wp0,#edf5ee) 55%,var(--panel))}.wkCard.sel{box-shadow:0 0 0 1.5px var(--wp4,#3f7a4d)}.wkCard.dim{opacity:.78}
+.wkList{display:grid;grid-template-columns:1fr;gap:6px;margin-top:8px}
+.wkCard{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);text-align:left;cursor:pointer;min-height:48px}
+.wkCard b{display:block;font-size:13.5px}.wkCard span{display:block;font-size:11.5px;color:var(--muted)}.wkCard.is-act{border-color:var(--wp4,#3f7a4d);background:color-mix(in srgb,var(--wp0,#edf5ee) 55%,var(--panel))}.wkCard.sel{box-shadow:0 0 0 1.5px var(--wp4,#3f7a4d)}.wkCard.dim{opacity:.78}
 .dekoGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:10px 0 14px}
 .dekoCard{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel)}.dekoCard.lock{opacity:.72}
 .dekoCard>div{flex:1;min-width:0}.dekoCard b{display:block;font-size:14px}.dekoCard small{display:block;font-size:12px;color:var(--muted)}
@@ -3802,7 +3813,7 @@ REGDEF.jp = (S) => ({
   ],
   // Hütte: dunkles Holz, Ziegel mit glatten Kanten (Kawara)
   shed: {
-    wall: ['holz'], roof: ['sattel', 'pult'], cover: ['kawara', 'holz'], door: ['einfach'], win: ['kein', 'klein'],
+    wall: ['holz', 'blech'], roof: ['sattel', 'pult'], cover: ['kawara', 'holz', 'well', 'trapez'], door: ['einfach'], win: ['kein', 'klein'],
     col: {
       wall: ['#4a3a2e', '#5a4636', '#3b2f27', null],
       roof: [null, '#3d3f42', '#5a5f66'],
@@ -3823,11 +3834,18 @@ REGDEF.jp = (S) => ({
     ],
   },
   props: { barrel: '#4c5e5a', barrelRim: '#2f3d3a', scareCoats: ['#243554', '#5c7066', '#a6653e'], scareHats: ['#dfc487', '#4c5e5a'] },
+  era: '1980s',
+  monobloc: true,
+  hedges: ['kamelie', 'tee', 'azalee'],
+  well: 'ido',
   deko: {
     plastikstuhl: { n: 'Klappstuhl', c: '#5c6b5f', c2: '#3f4a41' },
+    monobloc: { n: 'Monobloc-Stuhl', c: '#f2f0ea', c2: '#d4d0c5' },
     holzbank: { n: 'Holzbank (Engawa)', c: '#6e523a', c2: '#4d3826' },
     metalltisch: { n: 'Teetisch', c: '#826b54', c2: '#5a4938' },
-    dusche: { n: 'Gartenbrause', c: '#7c8a84', c2: '#4e5a56' }
+    dusche: { n: 'Gartenbrause', c: '#7c8a84', c2: '#4e5a56' },
+    regal: { n: 'Zedern-Bambus-Regal', c: '#6e523a', c2: '#94a268' },
+    brunnen: { n: 'Holzbrunnen (Ido)', c: '#5a4636', c2: '#3d3f42' }
   },
   // Regionale Kleidung: Indigo-Noragi / Monpe mit Sugegasa-Riedhut (docs/regionen/tohoku.txt Abschnitt 11)
   chr: {
@@ -3998,7 +4016,18 @@ REGDEF.jp = (S) => ({
     dig_corner: ['よし、ここで好きなだけ掘っていいよ！', '楽しそうだなぁ。', '畑の方はダメだよ〜。'],
     bath: ['鳥さんの水浴び場、完成！', 'みんな喜んでくれるかな。', 'お水をきれいにしておこう。'],
     bath_move: ['ここならもっと落ち着けるかな。', 'いい場所が見つかった。', '木陰で涼しいね。'],
-    th_watch: ['風が気持ちいいな。', 'ゆっくり眺めていよう。', '静かな時間だね。']
+    th_watch: ['風が気持ちいいな。', 'ゆっくり眺めていよう。', '静かな時間だね。'],
+    jacke_an: ['カッパを着ていこう。', 'フードをかぶって、よし！', '雨具があれば平気だね。'],
+    jacke_kalt: ['さむっ、上着を取ってこよう。', '今日は冷えるなぁ。', 'あったかい上着にしよう。'],
+    jacke_aus: ['上着は小屋にしまおう。', 'あぁ、暖かくなってきた。', '晴れて気持ちいい！']
+  },
+  listSep: 'と',
+  cropNames: {
+    T: 'トマト', b: 'バジル', d: '大根', y: '枝豆', i: 'しそ', n: 'ねぎ', g: '小松菜',
+    U: 'きゅうり', Y: 'ズッキーニ', I: 'ピーマン', Q: 'かぼちゃ', P: 'じゃがいも',
+    C: 'にんじん', Z: 'たまねぎ', S: 'レタス', B: 'いんげん', K: 'キャベツ', R: 'いちご',
+    M: '花', A: 'ふだん草', H: 'えんどう', D: 'ラディッシュ', N: 'ほうれん草', J: 'パセリ',
+    c: 'チャイブ', m: 'ミント'
   }
 });
 // ---------- Regionen-Paket Ligurien (Etappe 5 — voll lokalisiert nach docs/regionen/ligurien.txt) ----------
@@ -4080,7 +4109,7 @@ REGDEF.lig = (S) => ({
   },
   // Hütte: warmer Kalkputz / Ocker-Bruchstein, echtes Terrakotta-Dach (#b55d3a), grüne Fensterläden
   shed: {
-    wall: ['stein'], roof: ['sattel', 'pult'], cover: ['ziegel'], door: ['einfach', 'doppel'], win: ['klein', 'gross'],
+    wall: ['stein'], roof: ['sattel', 'pult'], cover: ['ziegel', 'ardesia'], door: ['einfach', 'doppel'], win: ['klein', 'gross'],
     col: {
       wall: ['#e4c28f', '#d9a88c', '#ead7b0', '#cfbfa3'],
       roof: ['#b55d3a', '#a35132', '#c4744c'],
@@ -4116,11 +4145,18 @@ REGDEF.lig = (S) => ({
     scareCoats: ['#d45c2a', '#f2e4c2', '#4c7a52', '#3d6597'],
     scareHats: ['#ecd49a', '#a6653e', '#5b4636']
   },
+  era: '1990s',
+  monobloc: true,
+  hedges: ['rosmarin', 'oleander', 'zypresse'],
+  well: 'pozzo',
   deko: {
     plastikstuhl: { n: 'Eisenstuhl', c: '#4b6658', c2: '#364a40' },
+    monobloc: { n: 'Sedia Monobloc', c: '#f4f2ec', c2: '#d8d2c4' },
     holzbank: { n: 'Steinbank', c: '#d8d0bc', c2: '#ada28c' },
     metalltisch: { n: 'Mosaiktisch', c: '#e0c094', c2: '#4b736c' },
-    dusche: { n: 'Mauerdusche', c: '#d4a36e', c2: '#6d827a' }
+    dusche: { n: 'Mauerdusche', c: '#d4a36e', c2: '#6d827a' },
+    regal: { n: 'Terrakotta-Regal', c: '#4b6658', c2: '#c4744c' },
+    brunnen: { n: 'Steinbrunnen (Pozzo)', c: '#cfc3a8', c2: '#4b5652' }
   },
   // Kleidung: Strohhut, Sonnenhut, Kappe, Regenkapuze + eigenes Standard-Outfit (docs/regionen/ligurien.txt Abschnitt 10)
   chr: {
@@ -4344,7 +4380,19 @@ REGDEF.lig = (S) => ({
     th_phone: ['Un\'occhiata veloce alle allerte meteo.', 'Una foto dei pomodori per il diario.', 'Basta schermo, torno tra le piante.'],
     th_mowed: ['Che profumo d\'erba appena tagliata!', 'Tutto in ordine sul terrazzo.'],
     th_watch: ['Ci penso io all\'orto.', 'Rilassati e guarda il mare.', 'Tutto sotto controllo sulle fasce!'],
-    rast_ende: ['Sta arrivando un temporale, rientriamo!']
+    rast_ende: ['Sta arrivando un temporale, rientriamo!'],
+    jacke_an: ['Metto la giacca impermeabile.', 'Cappuccio su, andiamo.', 'Con la giacca la pioggia non fa paura.'],
+    jacke_kalt: ['Brr, vado a prendere la giacca.', 'Fa freschino, meglio coprirsi.', 'Giacca pesante oggi.'],
+    jacke_aus: ['La giacca può tornare nel capanno.', 'Ah, si sta bene di nuovo.', 'È tornato il sole!']
+  },
+  listSep: ' e ',
+  cropNames: {
+    T: 'pomodori', b: 'basilico', a: 'carciofi', f: 'finocchi', e: 'melanzane', r: 'rosmarino',
+    o: 'origano', Y: 'zucchine', U: 'cetrioli', I: 'peperoni', H: 'piselli', B: 'fagioli',
+    A: 'bietole', S: 'insalata', E: 'lattuga', C: 'carote', Z: 'cipolle', L: 'porri',
+    D: 'ravanelli', N: 'spinaci', J: 'prezzemolo', M: 'fiori', R: 'fragole', t: 'timo',
+    s: 'salvia', m: 'menta', P: 'patate', Q: 'zucca', K: 'cavolo', X: 'aneto', V: 'barbabietole',
+    c: 'erba cipollina', d: 'daikon', y: 'edamame', i: 'shiso', n: 'cipollotto', g: 'komatsuna', G: 'sovescio', F: 'fave'
   }
 });
 // ---------- Regionen-Paket Süddeutschland ----------
@@ -4423,11 +4471,18 @@ REGIONS.sued = {
   },
   // Regionale Requisitenfarben (A1, E18): jede Region wählt ihre Regentonnen-/Zisternenfarben selbst
   props: { barrel: '#3d6597', barrelRim: '#2a476d', scareCoats: ['#3d6597', '#3d862c', '#d45c2a', '#8c5530'], scareHats: ['#ecd49a', '#6e4226', '#2e6b22'] },
+  era: 'contemporary',
+  monobloc: true,
+  hedges: ['wild', 'hainbuche', 'liguster'],
+  well: 'pumpe',
   deko: {
     plastikstuhl: { n: 'Gartenstuhl', c: '#f2eee6', c2: '#cfc8b8' },
+    monobloc: { n: 'Weißer Monobloc', c: '#f4f2ec', c2: '#dbd6c8' },
     holzbank: { n: 'Holzbank', c: '#9e744c', c2: '#7a5636' },
     metalltisch: { n: 'Metalltisch', c: '#6f7c78', c2: '#4e5955' },
-    dusche: { n: 'Außendusche', c: '#c8b28e', c2: '#5f7078' }
+    dusche: { n: 'Außendusche', c: '#c8b28e', c2: '#5f7078' },
+    regal: { n: 'Stahl-Holz-Regal', c: '#7a8084', c2: '#a67c52' },
+    brunnen: { n: 'Schwengelpumpe', c: '#3f5246', c2: '#8a857b' }
   },
   chr: { hats: [] },
   // Umgebungsgeräusche (92-klang.js): ferne Dorfkirche und abends Grillen im Sommer
@@ -5017,6 +5072,7 @@ const SHEDCOVER = {
   bitumen: { n: 'Bitumenschindeln', c: SHDC.dachBitumen, run: 0.9 },
   faser: { n: 'Faserzementplatten', c: SHDC.dachFaser, run: 0.9 },
   ziegel: { n: 'Mönch- und Nonnenziegel', c: SHDC.dachZiegel, run: 0.9 },
+  ardesia: { n: 'Schiefer (Ardesia)', c: '#5c6266', run: 0.92 },
   kawara: { n: 'Kawara-Ziegel', c: SHDC.dachKawara, run: 0.9 }
 };
 // Erlaubte Teile und Farben stehen im Paket der Region (REG.shed, R7); die Kataloge oben kennen alle Teile
@@ -5936,7 +5992,19 @@ const HEDGE = {
   hainbuche: { n: 'Hainbuchenhecke', h0: 0.8, rate: 0.45, max: 3.5, cut: 1.8, leaf: [110, 295], winter: 0.7,
     t: 'Dicht und schnittverträglich. Das braune Laub bleibt bis zum Frühjahr hängen, so ist die Hecke auch im Winter Sichtschutz und Unterschlupf.' },
   liguster: { n: 'Ligusterhecke', h0: 0.6, rate: 0.4, max: 3.0, cut: 1.6, leaf: [100, 330], bloom: [165, 195], berry: [260, 350], winter: 0.5,
-    t: 'Wintergrün, im Juni duftende weiße Blüten für Bienen, im Herbst schwarze Beeren für Vögel (für Menschen giftig).' }
+    t: 'Wintergrün, im Juni duftende weiße Blüten für Bienen, im Herbst schwarze Beeren für Vögel (für Menschen giftig).' },
+  kamelie: { n: 'Kamelienhecke (Tsubaki)', h0: 0.7, rate: 0.35, max: 3.2, cut: 1.8, leaf: [1, 365], bloom: [60, 120], winter: 1,
+    t: 'Immergrüne japanische Kamelie (Tsubaki) mit leuchtenden Blüten im zeitigen Frühjahr. Dichter Windschutz für Tohoku.' },
+  tee: { n: 'Teehecke (Cha)', h0: 0.6, rate: 0.3, max: 1.8, cut: 1.2, leaf: [1, 365], bloom: [285, 325], winter: 1,
+    t: 'Kompakter Teestrauch, traditionell in niedrigen runden Hecken geschnitten. Blüht weiß im Spätherbst.' },
+  azalee: { n: 'Azaleenhecke (Tsutsuji)', h0: 0.55, rate: 0.32, max: 1.6, cut: 1.0, leaf: [1, 365], bloom: [120, 165], winter: 0.9,
+    t: 'Formgeschnittene japanische Garten-Azalee mit dichter rosa-roter Mai-Blüte.' },
+  rosmarin: { n: 'Rosmarinhecke', h0: 0.55, rate: 0.35, max: 1.5, cut: 1.1, leaf: [1, 365], bloom: [80, 150], winter: 1,
+    t: 'Trockenheitsfeste, duftende Hecke entlang der ligurischen Trockenmauer. Beliebt bei Wildbienen.' },
+  oleander: { n: 'Oleanderhecke', h0: 0.75, rate: 0.45, max: 2.8, cut: 1.8, leaf: [1, 365], bloom: [155, 255], winter: 1,
+    t: 'Mediterraner Dauerblüher für sonnige Terrassenkanten (alle Pflanzenteile giftig).' },
+  zypresse: { n: 'Zypressenhecke', h0: 1.0, rate: 0.5, max: 4.0, cut: 2.4, leaf: [1, 365], winter: 1,
+    t: 'Hoher, schlanker Windschutz gegen die Tramontana, typisch für ligurische Hänge.' }
 };
 const HSIDE = { N: 'Norden', W: 'Westen', O: 'Osten', S: 'Süden' }, HNORM = { N: [0, -1], S: [0, 1], W: [-1, 0], O: [1, 0] };
 // Strecke einer Hecke: Mitte des Pflanzstreifens 0,3 m außerhalb des Rasens; Rasen ist um (0, −0,2) zentriert
@@ -7890,12 +7958,13 @@ const placeProps = () => {
   heap.position.set(GARD.heap.x, 0.28, GARD.heap.z);
   heap2.visible = !!GARD.heap2; if (GARD.heap2) heap2.position.set(GARD.heap2.x, 0.28, GARD.heap2.z);
   const big = !!(GARD.ups && GARD.ups.tank500), bs = big ? 1.22 : 1, bh = big ? 1.18 : 1; // große Tonne: 500 statt 300 l
-  SHED.x = GARD.shed.x; SHED.z = GARD.shed.z; BARREL.x = SHED.x + SHED.w / 2 + 0.32 + (big ? 0.06 : 0); BARREL.z = SHED.z + 0.1;
-  barrel.scale.set(bs, bh, bs); barrelTop.scale.set(bs, bs, 1);
-  shedG.position.set(SHED.x, 0, SHED.z); shedG.rotation.y = shedAngle(); barrel.position.set(BARREL.x, 0.4 * bh, BARREL.z); barrelTop.position.set(BARREL.x, 0.79 * bh, BARREL.z);
-  BARREL2.x = BARREL.x; BARREL2.z = SHED.z - 0.46; [barrel2, barrelTop2, hose2].forEach((o) => { o.visible = !!GARD.tank2; });
-  barrel2.position.set(BARREL2.x, 0.4, BARREL2.z); barrelTop2.position.set(BARREL2.x, 0.79, BARREL2.z); hose2.position.set(BARREL.x + 0.2, 0.12, (BARREL.z + BARREL2.z) / 2);
-  FADERS[2].c.set(BARREL.x, 0.4, BARREL.z); FADERS[3].c.set(SHED.x, 1.0, SHED.z); hotelM.visible = !!GARD.hotel; hotelM.position.set(SHED.x - 0.3 * SHED.w, SHED.h - 0.2, SHED.z + SHED.d / 2 + 0.02);
+  const bY = isCistern ? 0.36 : 0.4, tY = isCistern ? 0.72 : 0.79;
+  SHED.x = GARD.shed.x; SHED.z = GARD.shed.z; BARREL.x = SHED.x + SHED.w / 2 + (isCistern ? 0.42 : 0.32) + (big ? 0.07 : 0); BARREL.z = SHED.z + (isCistern ? 0.14 : 0.1);
+  barrel.scale.set(bs, bh, bs); if (isCistern) barrelTop.scale.set(bs, 1, bs); else barrelTop.scale.set(bs, bs, 1);
+  shedG.position.set(SHED.x, 0, SHED.z); shedG.rotation.y = shedAngle(); barrel.position.set(BARREL.x, bY * bh, BARREL.z); barrelTop.position.set(BARREL.x, tY * bh, BARREL.z);
+  BARREL2.x = BARREL.x; BARREL2.z = BARREL.z - (isCistern ? 0.82 + (big ? 0.08 : 0) : 0.56); [barrel2, barrelTop2, hose2].forEach((o) => { o.visible = !!GARD.tank2; });
+  barrel2.position.set(BARREL2.x, bY, BARREL2.z); barrelTop2.position.set(BARREL2.x, tY, BARREL2.z); hose2.position.set(BARREL.x + (isCistern ? 0.18 : 0.2), 0.12, (BARREL.z + BARREL2.z) / 2);
+  FADERS[2].c.set(BARREL.x, bY, BARREL.z); FADERS[3].c.set(SHED.x, 1.0, SHED.z); hotelM.visible = !!GARD.hotel; hotelM.position.set(SHED.x - 0.3 * SHED.w, SHED.h - 0.2, SHED.z + SHED.d / 2 + 0.02);
 };
 // Garten neu aufbauen (nach Bearbeiten, Laden, Zurücksetzen)
 const rebuildScene = () => { buildGround(); placeProps(); buildBedMeshes(); buildCellMeshes(); };
@@ -7953,6 +8022,7 @@ const SHEDTEX = {
   faser: shedCv(128, 128, (g, w, h) => { g.fillStyle = SHBC.texFaserGrund; g.fillRect(0, 0, w, h); g.fillStyle = SHBC.texFaserFuge; for (let r = 0; r < 4; r++) g.fillRect(0, r * 32 + 30, w, 2); for (let x = 0; x < w; x += 64) g.fillRect(x, 0, 2, h); }),
   ziegel: shedCv(128, 128, (g, w, h) => { g.fillStyle = SHBC.texZiegelGrund; g.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 16) { g.fillStyle = SHBC.texZiegelRille; g.fillRect(x, 0, 2, h); g.fillStyle = SHBC.texZiegelLicht; g.fillRect(x + 8, 0, 6, h); } for (let r = 1; r < 6; r++) { g.fillStyle = SHBC.texZiegelFuge; g.fillRect(0, r * 21, w, 1.5); } }),
   kawara: shedCv(128, 128, (g, w, h) => { g.fillStyle = SHBC.texKawaraGrund; g.fillRect(0, 0, w, h); for (let r = 0; r < 8; r++) { g.fillStyle = SHBC.texKawaraFuge; g.fillRect(0, r * 16 + 14, w, 2); for (let x = (r % 2) * 8; x < w; x += 16) g.fillRect(x, r * 16, 1.5, 16); } }),
+  ardesia: shedCv(128, 128, (g, w, h) => { g.fillStyle = '#5c6266'; g.fillRect(0, 0, w, h); for (let r = 0; r < 8; r++) { g.fillStyle = '#3f4448'; g.fillRect(0, r * 16 + 14, w, 2); for (let x = (r % 2) * 16; x < w; x += 32) g.fillRect(x, r * 16, 1.5, 16); } }),
   solar: shedCv(96, 64, (g, w, h) => { g.fillStyle = SHBC.texSolarGrund; g.fillRect(0, 0, w, h); g.strokeStyle = SHBC.texSolarGitter; g.lineWidth = 1.2; for (let x = 0; x <= w; x += 16) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); } for (let y = 0; y <= h; y += 16) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); } })
 };
 // Gruppe leeren: Geometrien, Materialien und kopierte Texturen freigeben (die Vorlagen in SHEDTEX und woodT bleiben)
@@ -7985,7 +8055,7 @@ const shedBuild = (G, kit) => {
   if (kit.door === 'doppel') { box(0.015, dh - 0.02, 0.025, darkM, dx, dh / 2 + 0.01, fz + 0.01); [-1, 1].forEach((s) => add(new THREE.SphereGeometry(0.02, 8, 6), lam(SHBC.knauf), dx + s * 0.05, dh * 0.53, fz + 0.03)); }
   else { [0.2, 0.68].forEach((y) => box(dw - 0.04, 0.06, 0.015, darkM, dx, y * dh / 0.85, fz + 0.015)); const br = box(0.05, dh * 0.66, 0.015, darkM, dx, dh * 0.52, fz + 0.015); br.rotation.z = -0.62; add(new THREE.SphereGeometry(0.022, 8, 6), lam(SHBC.knauf), dx + dw * 0.37, dh * 0.53, fz + 0.03); }
   // Fenster an der Tonnenseite (Osten) – leuchtet am Abend/Nacht warm
-  if (kit.win !== 'kein') { const big = kit.win === 'gross', fh = big ? 0.3 : 0.19, fw = big ? Math.min(0.44, D - 0.2) : 0.27, wy = H - 0.1 - fh / 2, wz = -D * 0.25, ex = W / 2;
+  if (kit.win !== 'kein') { const big = kit.win === 'gross', fh = big ? 0.3 : 0.19, fw = Math.min(big ? 0.44 : 0.27, D - 0.18), wy = H - 0.1 - fh / 2, maxOff = Math.max(0, D / 2 - (fw + 0.09) / 2 - 0.02), wz = Math.max(-maxOff, Math.min(maxOff, -D * 0.25)), ex = W / 2;
     box(0.02, fh + 0.05, fw + 0.05, frameM, ex + 0.005, wy, wz);
     const wm = box(0.02, fh, fw, glassM, ex + 0.012, wy, wz); wm.userData.winGlow = 1;
     box(0.015, fh, 0.02, frameM, ex + 0.02, wy, wz); box(0.015, 0.02, fw, frameM, ex + 0.02, wy, wz); box(0.06, 0.03, fw + 0.09, frameM, ex + 0.02, wy - fh / 2 - 0.03, wz); }
@@ -8664,7 +8734,10 @@ const drawTool = (g, k, m) => {
   g.save(); g.translate((CW - 160) / 2, 0); const cx = 80, lean = m === 'lean';
   const line = (x0, y0, x1, y1, w, col) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); };
   const rr = (x, y, w, h, r, col) => { g.fillStyle = col; g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.fill(); };
-  const wood = FIGC.holz, woodD = FIGC.holzD, steel = FIGC.stahl;
+  const rk = typeof REGK !== 'undefined' ? REGK : 'sued';
+  const wood = rk === 'jp' ? '#9c8a54' : rk === 'lig' ? '#8c6a48' : FIGC.holz;
+  const woodD = rk === 'jp' ? '#6b5e36' : rk === 'lig' ? '#634930' : FIGC.holzD;
+  const steel = rk === 'jp' ? '#4a5458' : rk === 'lig' ? '#6e706c' : FIGC.stahl;
   if (k === 'leiter') {
     const [a, b] = lean ? [[cx + 50, 40], [cx + 54, 230]] : [[cx - 64, 62], [cx + 60, 150]], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy), nx = -dy / L * 14, ny = dx / L * 14;
     for (let q = 14; q < L - 6; q += 20) { const x = a[0] + dx * q / L, y = a[1] + dy * q / L; line(x, y, x + nx, y + ny, 4, woodD); }
@@ -8672,18 +8745,22 @@ const drawTool = (g, k, m) => {
   } else if (k === 'spaten' || k === 'gabel') {
     const x = lean ? cx + 58 : cx + 36, y0 = lean ? 96 : 62;
     line(x, y0 + 8, x, y0 + 128, 5, wood); line(x - 7, y0, x + 7, y0, 4, woodD); line(x - 7, y0, x - 5, y0 + 9, 3, woodD); line(x + 7, y0, x + 5, y0 + 9, 3, woodD);
-    if (k === 'spaten') rr(x - 9, y0 + 124, 18, 30, 4, steel); else { rr(x - 10, y0 + 124, 20, 6, 2, steel); [-8, -3, 3, 8].forEach((o) => line(x + o, y0 + 128, x + o, y0 + 152, 2.6, steel)); }
+    if (k === 'spaten') rr(x - 9, y0 + 124, 18, rk === 'jp' ? 26 : 30, 4, steel); else { rr(x - 10, y0 + 124, 20, 6, 2, steel); [-8, -3, 3, 8].forEach((o) => line(x + o, y0 + 128, x + o, y0 + 152, 2.6, steel)); }
   } else if (k === 'rechen') {
     const [a, b] = lean ? [[cx + 60, 70], [cx + 60, 216]] : [[cx + 14, 60], [cx + 48, 214]];
-    line(a[0], a[1], b[0], b[1], 4.5, wood); line(b[0] - 17, b[1], b[0] + 17, b[1], 5, steel); for (let o = -15; o <= 15; o += 6) line(b[0] + o, b[1], b[0] + o, b[1] + 10, 2.2, steel);
+    const toothC = rk === 'jp' ? '#b09a58' : steel;
+    line(a[0], a[1], b[0], b[1], 4.5, wood); line(b[0] - 17, b[1], b[0] + 17, b[1], 5, toothC); for (let o = -15; o <= 15; o += 6) line(b[0] + o, b[1], b[0] + o, b[1] + (rk === 'jp' ? 14 : 10), 2.2, toothC);
   } else if (k === 'vlies') {
-    if (lean) { rr(cx + 22, 212, 56, 17, 8, FIGC.kissen); g.fillStyle = FIGC.kissenD; g.beginPath(); g.ellipse(cx + 30, 220, 5, 8, 0, 0, 7); g.fill(); }
-    else { rr(cx - 38, 126, 76, 18, 9, FIGC.kissenOben); g.fillStyle = FIGC.kissenD; g.beginPath(); g.ellipse(cx - 30, 135, 5, 9, 0, 0, 7); g.fill(); line(cx - 20, 128, cx - 20, 142, 1.5, FIGC.kissenNaht); line(cx + 10, 128, cx + 10, 142, 1.5, FIGC.kissenNaht); }
+    const vc = rk === 'jp' ? '#dfe6df' : rk === 'lig' ? '#f2ece0' : FIGC.kissen;
+    if (lean) { rr(cx + 22, 212, 56, 17, 8, vc); g.fillStyle = FIGC.kissenD; g.beginPath(); g.ellipse(cx + 30, 220, 5, 8, 0, 0, 7); g.fill(); }
+    else { rr(cx - 38, 126, 76, 18, 9, rk === 'sued' ? FIGC.kissenOben : vc); g.fillStyle = FIGC.kissenD; g.beginPath(); g.ellipse(cx - 30, 135, 5, 9, 0, 0, 7); g.fill(); line(cx - 20, 128, cx - 20, 142, 1.5, FIGC.kissenNaht); line(cx + 10, 128, cx + 10, 142, 1.5, FIGC.kissenNaht); }
   } else if (k === 'kasten') {
     const x = lean ? cx + 40 : cx - 16, y = lean ? 198 : 126;
-    rr(x, y, 32, 32, 4, FIGC.kiste); g.fillStyle = FIGC.kisteDeckel; g.beginPath(); g.moveTo(x - 4, y + 2); g.lineTo(x + 16, y - 12); g.lineTo(x + 36, y + 2); g.closePath(); g.fill(); g.fillStyle = FIGC.kisteLoch; g.beginPath(); g.arc(x + 16, y + 14, 5, 0, 7); g.fill();
+    rr(x, y, 32, 32, 4, rk === 'jp' ? '#5e4636' : rk === 'lig' ? '#d8c29e' : FIGC.kiste); g.fillStyle = rk === 'jp' ? '#3b2f27' : rk === 'lig' ? '#b55d3a' : FIGC.kisteDeckel; g.beginPath(); g.moveTo(x - 4, y + 2); g.lineTo(x + 16, y - 12); g.lineTo(x + 36, y + 2); g.closePath(); g.fill(); g.fillStyle = FIGC.kisteLoch; g.beginPath(); g.arc(x + 16, y + 14, 5, 0, 7); g.fill();
   } else if (k === 'schirm') { // offen über dem Kopf, beim Arbeiten zugeklappt angelehnt
-    const red = FIGC.decke, redL = FIGC.deckeHell, cream = FIGC.deckeCreme;
+    const red = rk === 'jp' ? '#3f5a78' : rk === 'lig' ? '#3f6b52' : FIGC.decke;
+    const redL = rk === 'jp' ? '#6a86a4' : rk === 'lig' ? '#638f74' : FIGC.deckeHell;
+    const cream = FIGC.deckeCreme;
     if (lean) { line(cx + 62, 108, cx + 58, 228, 3, FIGC.stock); g.fillStyle = red; g.beginPath(); g.moveTo(cx + 61, 116); g.quadraticCurveTo(cx + 72, 160, cx + 60, 206); g.quadraticCurveTo(cx + 52, 160, cx + 61, 116); g.fill(); g.strokeStyle = FIGC.stock; g.lineWidth = 3; g.beginPath(); g.arc(cx + 66, 108, 5, Math.PI, Math.PI * 2.1); g.stroke(); }
     else {
       line(cx + 47, 86, cx + 38, 16, 3, FIGC.stock);
@@ -8695,22 +8772,24 @@ const drawTool = (g, k, m) => {
   } else if (k === 'maeher') { // Spindelmäher: vor der Figur geschoben oder abgestellt
     const x = lean ? cx + 70 : cx + 96, y = 214;
     line(lean ? cx + 56 : cx + 62, lean ? 128 : 136, x, y, 4.5, FIGC.brillenBein); line(lean ? cx + 50 : cx + 56, lean ? 130 : 138, lean ? cx + 62 : cx + 68, lean ? 126 : 134, 6, FIGC.brillenGriff);
-    rr(x - 22, y - 6, 44, 14, 6, FIGC.rucksack); for (let o = -16; o <= 16; o += 8) line(x + o, y - 4, x + o + 4, y + 6, 1.6, FIGC.rucksackStreifen);
+    rr(x - 22, y - 6, 44, 14, 6, rk === 'jp' ? '#4c5e5a' : rk === 'lig' ? '#b86c43' : FIGC.rucksack); for (let o = -16; o <= 16; o += 8) line(x + o, y - 4, x + o + 4, y + 6, 1.6, FIGC.rucksackStreifen);
     g.fillStyle = FIGC.rad; g.beginPath(); g.arc(x - 18, y + 8, 10, 0, 7); g.fill(); g.fillStyle = FIGC.radNabe; g.beginPath(); g.arc(x - 18, y + 8, 3.5, 0, 7); g.fill();
   } else if (k === 'schlauch') { // Schlauch aufgerollt über der Schulter oder am Boden
-    const x = lean ? cx + 52 : cx + 20, y = lean ? 214 : 132; g.strokeStyle = FIGC.schlauch; g.lineWidth = 5;
+    const x = lean ? cx + 52 : cx + 20, y = lean ? 214 : 132; g.strokeStyle = rk === 'jp' ? '#4f7a8c' : rk === 'lig' ? '#4c6e52' : FIGC.schlauch; g.lineWidth = 5;
     [0, 1, 2].forEach((q) => { g.beginPath(); g.ellipse(x + q * 3, y + (lean ? 0 : q * 2), lean ? 20 : 16, lean ? 9 : 22, 0, 0, Math.PI * 2); g.stroke(); });
     line(x + 18, y + 6, x + 30, y + 16, 4, FIGC.duese);
   } else if (k === 'kanne') {
     const x = lean ? cx + 40 : cx + 22, y = lean ? 206 : 150;
-    rr(x, y, 30, 24, 6, FIGC.kanne); rr(x, y, 30, 6, 3, FIGC.kanneRand); line(x + 26, y + 12, x + 42, y - 2, 5, FIGC.kanne); g.strokeStyle = FIGC.kanneHenkel; g.lineWidth = 3.5; g.beginPath(); g.arc(x + 15, y + 2, 10, Math.PI, 0); g.stroke();
+    const kc = rk === 'jp' ? '#4b7fa3' : rk === 'lig' ? '#b86c43' : FIGC.kanne;
+    const kr = rk === 'jp' ? '#365f7a' : rk === 'lig' ? '#8c4e2e' : FIGC.kanneRand;
+    rr(x, y, 30, 24, 6, kc); rr(x, y, 30, 6, 3, kr); line(x + 26, y + 12, x + 42, y - 2, 5, kc); g.strokeStyle = FIGC.kanneHenkel; g.lineWidth = 3.5; g.beginPath(); g.arc(x + 15, y + 2, 10, Math.PI, 0); g.stroke();
   }
   g.restore();
 };
 const toolM = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.35, side: THREE.DoubleSide });
 const chrTool = new THREE.Mesh(chrGeo, toolM); chrTool.visible = false; scene.add(chrTool); STYLE.brett(chrTool);
 const toolTx = {};
-const texTool = (k, m) => toolTx[k + m] || (toolTx[k + m] = spriteTex(CW, CH, (g) => drawTool(g, k, m)));
+const texTool = (k, m) => { const tk = (typeof REGK !== 'undefined' ? REGK : 'sued') + '|' + k + m; return toolTx[tk] || (toolTx[tk] = spriteTex(CW, CH, (g) => drawTool(g, k, m))); };
 const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CHRH = 0.7; // Höhe in Metern: klein und rund, passend zu den Beeten
 const FIG = { x: 0, z: 0, path: [], face: 1, back: false, pose: 'idle', t: 0, goal: '', look: null, act: null, queue: null, ripeT: 0, idle: 0, slow: false, blink: 0, carry: null, jacket: false, ia: null, mow: null, iaT: 0, walked: 0 };
@@ -11718,7 +11797,7 @@ const czGarden = (d) => {
   const bedsH = '<h3>Beete</h3><div class="czBeds">' + BEDS.map((b) => {
     const cnt = {}; b.cells.forEach((c) => { const k = moodOf(c, d).k; if (k !== 'free') cnt[k] = (cnt[k] || 0) + 1; });
     const ks = Object.keys(cnt).sort((x, y) => (x === 'ok') - (y === 'ok') || cnt[y] - cnt[x]).slice(0, 4);
-    return '<button class="czBed' + (ks.some((k) => SADM.includes(k)) ? ' sad' : '') + '" data-act="bed" data-bed="' + b.n + '"><b>Beet ' + b.id + '</b><span>' + esc(b.title || '') + '</span><i>' + (ks.length ? ks.map((k) => moodSVG(k, 22)).join('') : '<em>noch leer</em>') + '</i></button>';
+    return '<button class="czBed' + (ks.some((k) => SADM.includes(k)) ? ' sad' : '') + '" data-act="bed" data-bed="' + b.n + '"><b>' + (b.title ? esc(b.title) : 'Beet ' + esc(b.id)) + '</b><i>' + (ks.length ? ks.map((k) => moodSVG(k, 22)).join('') : '<em>noch leer</em>') + '</i></button>';
   }).join('') + '</div>';
   // Tutorial, erster Schritt: die Beete stehen oben, nicht unter den Aufgabenkarten
   if (st.tut != null && st.tut.i === 0) h = h.replace('<h3>Aufgaben heute</h3>', bedsH + '<h3>Aufgaben heute</h3>'); else h += bedsH;
@@ -11743,7 +11822,7 @@ const czPantry = (d) => {
 const czBed = (c, d) => {
   const b = c.b, m = moodOf(c, d), p = phaseOf(c, d), dd = dI(d), fd = Math.floor(d);
   let h = czHead(d);
-  h += '<div class="czBack"><button class="btn ghost" data-act="garden">‹ Garten</button><b>Beet ' + b.id + ' · ' + esc(b.title || '') + '</b></div>';
+  h += '<div class="czBack"><button class="btn ghost" data-act="garden">‹ Garten</button><b>' + (b.title ? esc(b.title) : 'Beet ' + esc(b.id)) + '</b></div>';
   // die ausgewählte Pflanze
   const pi = p ? c.plan.indexOf(p) : -1;
   h += '<div class="czPlant">' + moodSVG(m.k, 54) + '<div><b>' + (p ? nmK(p.k) : c.mulch ? 'Freies Feld mit Mulch' : 'Freies Feld') + '</b>' + (p ? '<span class="czMood" style="color:' + MOODS[m.k][1] + '">' + MOODS[m.k][0] + '</span>' : '') + (p && YLD[p.k] ? starSVG(starsN(c.yf[pi])) : '') + '<span class="czSt">' + esc(czStage(c, d)) + '</span>' + (TIP[m.k] ? '<span class="czTip">' + TIP[m.k] + '</span>' : '') + (st.lupe ? '<small>' + esc(m.why) + '</small>' : '') + '</div></div>';
@@ -11830,7 +11909,9 @@ const heapSpot = () => ({ x: GARD.heap.x, z: GARD.heap.z });
 const shedSpot = () => ({ x: SHED.x - 0.18 * SHED.w, z: SHED.z + SHED.d / 2 + 0.5 });
 const pileSpot = () => ({ x: GARD.heap.x + 0.75, z: GARD.heap.z + 0.05 });
 const nestSpot = () => { const t = nestTree(); return t ? { x: t.x + 0.3, z: t.z + 0.3 } : shedSpot(); };
-const pickSay = (kg0, ks) => sayV('pick', (st.lupe ? kg(kg0) + ' kg ' : '') + listK(ks.map(nmK)));
+const nmSay = (k) => (REG.cropNames && REG.cropNames[k]) || nmK(k);
+const listKSay = (a) => { const sep = REG.listSep || ' und '; return a.length <= 1 ? (a[0] || '') : a.slice(0, -1).join(', ') + sep + a[a.length - 1]; };
+const pickSay = (kg0, ks) => sayV('pick', (st.lupe ? kg(kg0) + ' kg ' : '') + listKSay(ks.map(nmSay)));
 // ernten: was reif ist, kommt in den Korb
 const czHarvestBed = (b) => czPickShow(b);
 const czRun = (t) => {
@@ -12733,19 +12814,45 @@ const scareMs = { pole: new THREE.MeshLambertMaterial({ color: MOEBC.pfahl }), h
 const scareRingM = new THREE.MeshBasicMaterial({ color: MOEBC.scheuchRing, transparent: true, opacity: 0.75, depthWrite: false, side: THREE.DoubleSide });
 const scareFillM = new THREE.MeshBasicMaterial({ color: MOEBC.scheuchFlaeche, transparent: true, opacity: 0.16, depthWrite: false });
 let scareMesh = null, scareKey = '';
-const SCHEUCHE_NATIV = !!(STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].scheucheNativ);
+const SCHEUCHE_NATIV = true;
 const hexCss = (v) => (typeof v === 'number' ? '#' + v.toString(16).padStart(6, '0') : v);
 const drawScare2D = (g, coatCol, hatCol) => {
+  const rk = typeof REGK !== 'undefined' ? REGK : 'sued';
   const cC = hexCss(coatCol), hC = hexCss(hatCol);
   const rp = (typeof REG !== 'undefined' && REG && REG.props) || {};
   const pal = (r, fb) => (rp[r] != null ? hexCss(rp[r]) : (typeof STYLE !== 'undefined' && STYLE.palette && STYLE.aufl && STYLE.palette.rollen && STYLE.palette.rollen[r] ? STYLE.aufl('@' + r) : fb));
   const dk = (hex, a = 0.2) => { const s = String(hex).replace('#', ''), n = parseInt(s.length === 3 ? s.replace(/(.)/g, '$1$1') : s, 16), f = (v) => Math.max(0, Math.min(255, Math.round(v * (1 - a)))); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; };
   const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
-  const poleC = pal('Holz', '#7a4a2a'), poleD = dk(poleC, 0.24), strawC = pal('Y', '#e8ad2e'), patchC = pal('C', '#ecd49a'), scarfC = pal('R', '#d93829'), scarfD = dk(scarfC, 0.2), headC = pal('C', '#e5cf9f'), cheekC = pal('P', '#d98d96'), inkC = pal('K', '#1c1716');
+  const poleC = rk === 'jp' ? '#9c9258' : pal('Holz', '#7a4a2a'), poleD = dk(poleC, 0.24), strawC = pal('Y', '#e8ad2e'), patchC = pal('C', '#ecd49a');
+  const scarfC = rk === 'jp' ? '#3b4a62' : rk === 'lig' ? '#3f6b52' : pal('R', '#d93829'), scarfD = dk(scarfC, 0.2), headC = rk === 'jp' ? '#f0e7d2' : pal('C', '#e5cf9f'), cheekC = pal('P', '#d98d96'), inkC = pal('K', '#1c1716');
   const cx = 100;
-  // Holzpfahl + Querlatte
+  // Pfahl + Querlatte (Bambus für jp, Holz sonst)
   g.fillStyle = poleC; rr(g, cx - 5, 62, 10, 174, 4); g.fill();
   g.fillStyle = poleD; rr(g, cx - 64, 104, 128, 10, 4); g.fill();
+  if (rk === 'jp') {
+    // Bambusknoten
+    g.fillStyle = dk(poleC, 0.35); [120, 156, 192, 224].forEach((y) => g.fillRect(cx - 5, y, 10, 2.5));
+    // Noragi/Kimono-Mantel mit breitem Obi-Gürtel
+    g.fillStyle = cC;
+    g.beginPath(); g.moveTo(cx - 26, 98); g.lineTo(cx + 26, 98); g.lineTo(cx + 34, 184); g.lineTo(cx - 34, 184); g.closePath(); g.fill();
+    rr(g, cx - 60, 98, 120, 26, 6); g.fill();
+    g.strokeStyle = scarfD; g.lineWidth = 5; g.beginPath(); g.moveTo(cx - 20, 98); g.lineTo(cx + 12, 134); g.moveTo(cx + 20, 98); g.lineTo(cx - 6, 124); g.stroke();
+    g.fillStyle = scarfC; rr(g, cx - 31, 138, 62, 16, 4); g.fill();
+    // Rundes Stoffgesicht mit schlichter Tusche-Zeichnung (Henohenomoheji)
+    g.fillStyle = headC; g.beginPath(); g.ellipse(cx, 68, 24, 26, 0, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = inkC; g.lineWidth = 2.2; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(cx - 12, 60); g.lineTo(cx - 5, 58); g.moveTo(cx + 5, 58); g.lineTo(cx + 12, 60); g.stroke();
+    g.fillStyle = inkC; g.beginPath(); g.arc(cx - 8, 66, 2.8, 0, Math.PI * 2); g.arc(cx + 8, 66, 2.8, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.moveTo(cx - 7, 78); g.quadraticCurveTo(cx, 82, cx + 7, 78); g.stroke();
+    // Konischer Sugegasa-Riedhut
+    g.save(); g.translate(cx, 50); g.rotate(-0.06);
+    g.fillStyle = dk(hC, 0.16); g.beginPath(); g.moveTo(-50, 4); g.lineTo(0, -34); g.lineTo(50, 4); g.quadraticCurveTo(0, 12, -50, 4); g.closePath(); g.fill();
+    g.fillStyle = hC; g.beginPath(); g.moveTo(-48, 2); g.lineTo(0, -34); g.lineTo(48, 2); g.quadraticCurveTo(0, 9, -48, 2); g.closePath(); g.fill();
+    g.strokeStyle = dk(hC, 0.28); g.lineWidth = 1.4;
+    [-30, -15, 0, 15, 30].forEach((ox) => { g.beginPath(); g.moveTo(0, -32); g.lineTo(ox, 4); g.stroke(); });
+    g.restore();
+    return;
+  }
   // Strohbüschel an Ärmeln & Saum
   g.fillStyle = strawC;
   [[-64, 109, -1], [64, 109, 1]].forEach(([bx, by, s]) => { for (let i = -2; i <= 2; i++) { g.beginPath(); g.moveTo(bx, by + i * 3.5); g.lineTo(bx + s * (16 + Math.abs(i) * 2), by + i * 6); g.lineTo(bx, by + i * 3.5 + 4); g.closePath(); g.fill(); } });
@@ -12767,34 +12874,22 @@ const drawScare2D = (g, coatCol, hatCol) => {
   g.fillStyle = inkC; g.beginPath(); g.arc(cx - 9, 64, 3.6, 0, Math.PI * 2); g.arc(cx + 9, 64, 3.6, 0, Math.PI * 2); g.fill();
   g.strokeStyle = inkC; g.lineWidth = 2.4; g.lineCap = 'round';
   g.beginPath(); g.moveTo(cx - 9, 76); g.quadraticCurveTo(cx, 83, cx + 9, 76); g.stroke();
-  // Schiefer Stroh-/Filzhut
+  // Schiefer Stroh-/Filzhut (in Ligurien breiterer Sonnenhut)
+  const brim = rk === 'lig' ? 50 : 44;
   g.save(); g.translate(cx, 45); g.rotate(-0.11);
-  g.fillStyle = dk(hC, 0.14); g.beginPath(); g.ellipse(0, 3, 44, 10, 0, 0, Math.PI * 2); g.fill();
-  g.fillStyle = hC; g.beginPath(); g.ellipse(0, 0, 43, 8.5, 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = dk(hC, 0.14); g.beginPath(); g.ellipse(0, 3, brim, 10, 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = hC; g.beginPath(); g.ellipse(0, 0, brim - 1, 8.5, 0, 0, Math.PI * 2); g.fill();
   g.beginPath(); g.moveTo(-22, 0); g.lineTo(-16, -32); g.quadraticCurveTo(0, -37, 16, -32); g.lineTo(22, 0); g.closePath(); g.fill();
   g.fillStyle = scarfC; rr(g, -21, -10, 42, 7, 2); g.fill();
   g.restore();
 };
 let scareTex2D = null, scareKey2D = '';
 const buildScare = () => {
-  if (SCHEUCHE_NATIV) {
-    const geo = new THREE.PlaneGeometry(0.76, 0.90); geo.translate(0, 0.45, 0); // O3: dezente 0,90 m Höhe neben der 0,60 m Figur
-    const mat = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.25, side: THREE.DoubleSide });
-    const m = new THREE.Mesh(geo, mat); m.userData.scare = 1; m.userData.nativ = 1;
-    STYLE.brett(m, { schatten: true });
-    return m;
-  }
-  const g = new THREE.Group(), add = (geo, m, x, y, z, rz) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); if (rz) o.rotation.z = rz; g.add(o); return o; };
-  add(new THREE.BoxGeometry(0.05, 1.5, 0.05), scareMs.pole, 0, 0.75, 0);
-  add(new THREE.BoxGeometry(0.9, 0.05, 0.05), scareMs.pole, 0, 1.12, 0);
-  add(new THREE.BoxGeometry(0.42, 0.5, 0.2), scareMs.coat, 0, 0.98, 0);
-  add(new THREE.BoxGeometry(0.2, 0.14, 0.16), scareMs.coat, -0.3, 1.1, 0); add(new THREE.BoxGeometry(0.2, 0.14, 0.16), scareMs.coat, 0.3, 1.1, 0);
-  [[-0.43, 1.1], [0.43, 1.1], [-0.08, 0.7], [0.08, 0.7]].forEach(([x, y]) => add(new THREE.ConeGeometry(0.05, 0.12, 6), scareMs.straw, x, y, 0, x < -0.3 ? Math.PI / 2 : x > 0.3 ? -Math.PI / 2 : Math.PI));
-  add(new THREE.SphereGeometry(0.14, 12, 10), scareMs.head, 0, 1.38, 0);
-  [-0.05, 0.05].forEach((x) => add(new THREE.SphereGeometry(0.018, 6, 6), scareMs.eye, x, 1.4, 0.13));
-  add(new THREE.CylinderGeometry(0.24, 0.24, 0.02, 16), scareMs.hat, 0, 1.5, 0); add(new THREE.CylinderGeometry(0.12, 0.14, 0.14, 12), scareMs.hat, 0, 1.57, 0);
-  g.traverse((o) => { o.userData.scare = 1; });
-  return g;
+  const geo = new THREE.PlaneGeometry(0.76, 0.90); geo.translate(0, 0.45, 0); // flaches Brett wie Figuren & Tiere
+  const mat = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.25, side: THREE.DoubleSide });
+  const m = new THREE.Mesh(geo, mat); m.userData.scare = 1; m.userData.nativ = 1;
+  STYLE.brett(m, { schatten: true });
+  return m;
 };
 // Schutzkreis: beim Aufstellen und wenn das Menü offen ist; heller, je besser sie noch wirkt
 const scareRing = (x, z, eff) => { const f = new THREE.Mesh(TPG.circ, scareFillM), r = new THREE.Mesh(TPG.ring, scareRingM); [f, r].forEach((m, i) => { m.scale.set(SCARER, SCARER, 1); m.rotation.x = -Math.PI / 2; m.position.set(x, 0.026 + i * 0.002, z); m.renderOrder = 3; m.userData.ring = 1; scareG.add(m); }); scareFillM.opacity = 0.08 + 0.2 * eff; };
@@ -12806,11 +12901,11 @@ const updScare = () => {
     if (!s || st.roots) { if (scareMesh) scareMesh.visible = false; return; }
     if (!scareMesh) { scareMesh = buildScare(); scareG.add(scareMesh); }
     scareMesh.visible = true; scareMesh.position.set(s.x, 0, s.z);
-    if (SCHEUCHE_NATIV && scareMesh.userData.nativ) {
+    if (scareMesh.userData.nativ) {
       const rp = (typeof REG !== 'undefined' && REG && REG.props) || {};
       const cList = rp.scareCoats || SCOAT, hList = rp.scareHats || SHAT;
       const cCol = cList[(s.coat || 0) % cList.length], hCol = hList[(s.hat || 0) % hList.length];
-      const sk = cCol + '|' + hCol;
+      const sk = (typeof REGK !== 'undefined' ? REGK : 'sued') + '|' + cCol + '|' + hCol;
       if (sk !== scareKey2D) {
         scareKey2D = sk; if (scareTex2D) scareTex2D.dispose();
         const cv = document.createElement('canvas'); cv.width = 400; cv.height = 480;
@@ -12818,10 +12913,10 @@ const updScare = () => {
         scareTex2D = new THREE.CanvasTexture(cv); scareTex2D.minFilter = THREE.LinearFilter; scareTex2D.magFilter = THREE.LinearFilter; scareTex2D.generateMipmaps = false;
         scareMesh.material.map = scareTex2D; scareMesh.material.needsUpdate = true;
       }
-    } else { scareMs.coat.color.setHex(SCOAT[s.coat || 0]); scareMs.hat.color.setHex(SHAT[s.hat || 0]); }
+    }
     if (menu) scareRing(s.x, s.z, scareEff(s.x, s.z, d) / 0.6);
   }
-  if (SCHEUCHE_NATIV && scareMesh && scareMesh.visible && typeof camDir === 'function') {
+  if (scareMesh && scareMesh.visible && typeof camDir === 'function') {
     const cd = camDir(st.az, st.el); scareMesh.rotation.set(0, Math.atan2(cd.x, cd.z), 0);
   }
 };
@@ -13138,7 +13233,9 @@ const hedgeDialog = (side0) => {
   let kind = 'wild', side = side0 && free.includes(side0) ? side0 : free[0];
   if (!side) { toast('An allen Seiten wächst schon eine Hecke.'); return; }
   const draw = (el) => {
-    el.querySelector('#hedgeOpts').innerHTML = '<div class="pondKinds">' + Object.entries(HEDGE).map(([k, K]) => '<button data-hk="' + k + '" aria-pressed="' + (kind === k) + '"><b>' + K.n + '</b><span>' + K.t + '</span></button>').join('') + '</div>'
+    const hOk = (REG && Array.isArray(REG.hedges) && REG.hedges.length) ? REG.hedges : Object.keys(HEDGE);
+    if (!hOk.includes(kind)) kind = hOk[0];
+    el.querySelector('#hedgeOpts').innerHTML = '<div class="pondKinds">' + Object.entries(HEDGE).filter(([k]) => hOk.includes(k)).map(([k, K]) => '<button data-hk="' + k + '" aria-pressed="' + (kind === k) + '"><b>' + K.n + '</b><span>' + K.t + '</span></button>').join('') + '</div>'
       + '<div class="chrRow"><span>Seite</span><div class="chrOpts">' + free.map((s) => '<button class="chipb" data-hs="' + s + '" aria-pressed="' + (side === s) + '">' + HSIDE[s] + '</button>').join('') + '</div></div>'
       + '<div class="note" id="hedgeShade">' + esc(hedgeSideTxt(side, kind)) + '</div>';
     el.querySelectorAll('[data-hk]').forEach((b) => { b.onclick = () => { kind = b.dataset.hk; draw(el); }; });
@@ -13224,10 +13321,14 @@ const KITTAB = [['form', 'Form'], ['dach', 'Dach'], ['tuer', 'Tür und Fenster']
 const shedKitDialog = (tab0) => { // tab0: Reiter zum Öffnen, z. B. 'ausbau' (Schuppenmenü „Ausbauen“)
   const B0 = GARD.build; let kit = JSON.parse(JSON.stringify(B0 && B0.k === 'kit' ? B0.kit : kitOf())), tab = KITTAB.some((q) => q[0] === tab0) ? tab0 : 'form', R2 = null, raf = 0;
   const G = new THREE.Group(), sc = new THREE.Scene(), cam2 = new THREE.PerspectiveCamera(30, 250 / 220, 0.1, 30);
-  sc.add(new THREE.HemisphereLight(STYLE.c('hemiOben'), STYLE.c('hemiUnten'), LIC.vorschauHemi)); const dl = new THREE.DirectionalLight(STYLE.c('sonneLicht'), LIC.vorschauSonne); dl.position.set(...LIC.vorschauSonnePos); sc.add(dl); sc.add(G);
-  const ground = new THREE.Mesh(new THREE.CircleGeometry(1.6, 32), lam(GRD.lawn.sum)); ground.rotation.x = -Math.PI / 2; sc.add(ground);
-  const tank = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.24, 0.8, 20), lam(BKC.vorschauTonne)); sc.add(tank);
-  const redraw = () => { const r = shedBuild(G, kit); tank.position.set(r.W / 2 + 0.32, 0.4, 0.1); };
+  const scn = regF('scene') || {}, prp = regF('props') || {}, grdNow = regF('ground') || GRD;
+  const hO = (scn.hemi && scn.hemi[0]) || STYLE.c('hemiOben'), hU = (scn.hemi && scn.hemi[1]) || STYLE.c('hemiUnten'), sL = scn.sun || STYLE.c('sonneLicht');
+  sc.add(new THREE.HemisphereLight(hO, hU, LIC.vorschauHemi)); const dl = new THREE.DirectionalLight(sL, LIC.vorschauSonne); dl.position.set(...LIC.vorschauSonnePos); sc.add(dl); sc.add(G);
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(1.6, 32), lam((grdNow.lawn && grdNow.lawn.sum) || GRD.lawn.sum)); ground.rotation.x = -Math.PI / 2; sc.add(ground);
+  const tankGeo = (typeof isCistern !== 'undefined' && isCistern) ? new THREE.BoxGeometry(0.62, 0.72, 0.62) : new THREE.CylinderGeometry(0.27, 0.24, 0.8, 20);
+  const tankCol = (typeof isCistern !== 'undefined' && isCistern) ? (prp.cistern || '#cfc3a8') : (prp.barrel || BKC.vorschauTonne);
+  const tank = new THREE.Mesh(tankGeo, lam(tankCol)); sc.add(tank);
+  const redraw = () => { const r = shedBuild(G, kit); tank.position.set(r.W / 2 + 0.36, (typeof isCistern !== 'undefined' && isCistern) ? 0.36 : 0.4, 0.1); };
   const seg = (id, items, cur) => '<div class="cseg" id="' + id + '" role="group">' + items.map(([v, t]) => '<button data-v="' + v + '" aria-pressed="' + (v === cur) + '">' + t + '</button>').join('') + '</div>';
   const row = (lab, k, items) => '<div class="chrRow"><span>' + lab + '</span><div class="chrOpts">' + items.map(([v, t, off]) => '<button class="chipb" data-k="' + k + '" data-v="' + v + '" aria-pressed="' + (kit[k] === v) + '"' + (off ? ' disabled title="' + esc(off) + '"' : '') + '>' + t + '</button>').join('') + '</div></div>';
   const cols = (lab, k) => '<div class="chrRow"><span>' + lab + '</span><div class="chrOpts">' + SHEDCOL[k].map((c, i) => { const v = c || ''; const show = c || (k === 'wall' ? (kit.wall === 'holz' ? BKC.vorschauHolz : kit.wall === 'blech' ? BKC.vorschauBlech : BKC.vorschauPutz) : SHEDCOVER[kit.cover].c); return '<button class="sw" data-c="' + k + '" data-v="' + v + '" aria-pressed="' + ((kit.col[k] || '') === v) + '" aria-label="' + lab + ' ' + (c ? i : 'natur') + '" style="--c:' + show + '"></button>'; }).join('') + '</div></div>';
@@ -13274,7 +13375,7 @@ const shedKitDialog = (tab0) => { // tab0: Reiter zum Öffnen, z. B. 'ausbau' (S
     + '<div class="chrSet">' + seg('kitTabs', KITTAB, tab) + '<div id="kitOpts"></div></div></div>'
     + '<div class="note" id="kitInfo"></div><div id="kitPlan"></div><div class="note">Für die Tonne zählt die Grundfläche des Daches, nicht seine Neigung. Blech lässt fast alles ablaufen, Holzschindeln saugen etwas auf. Fundament und Mauern brauchen frostfreie Tage, Dach, Module und Farbe trockene; die Figur schafft einen Schritt-Tag am Tag, mit Werkzeugwand und Werkbank mehr.</div>',
     (el) => {
-      try { R2 = new THREE.WebGLRenderer({ canvas: el.querySelector('#shedPrev'), antialias: true, alpha: true }); R2.setPixelRatio(1); R2.setSize(250, 220, false); } catch (e) { R2 = null; }
+      try { R2 = new THREE.WebGLRenderer({ canvas: el.querySelector('#shedPrev'), antialias: true, alpha: true }); R2.setPixelRatio(1); R2.setSize(250, 220, false); if (LIC.toneMapping) R2.toneMapping = LIC.toneMapping; if (LIC.ausgabe !== 3000) R2.outputEncoding = LIC.ausgabe; } catch (e) { R2 = null; }
       redraw(); opts(el); raf = requestAnimationFrame(loop);
       el.querySelectorAll('#kitTabs [data-v]').forEach((b) => { b.onclick = () => { tab = b.dataset.v; el.querySelectorAll('#kitTabs [data-v]').forEach((q) => q.setAttribute('aria-pressed', q === b)); opts(el); }; });
     },
@@ -13681,7 +13782,7 @@ let kennQ = 0;
 new MutationObserver(() => { if (kennQ || (st.tut == null && !document.querySelector('.gesperrt,.kennZeig'))) return; kennQ = requestAnimationFrame(() => { kennQ = 0; kennApply(); }); }).observe(document.body, { childList: true, subtree: true });
 // Start: neues Spiel oder „Kurze Tour“ in Gärtnern. fresh: leere Beete Ende März, sonst der bepflanzte Garten wie er ist.
 const tutBegin = (fresh) => {
-  if (fresh) { CMD.fresh(); st.day = 80; st.seen = 80; lastDay = 80; lbls.forEach((el, n) => { const b = BEDS[n]; if (b) el.innerHTML = 'Beet ' + b.id + '<small>' + esc(b.title) + '</small>'; }); }
+  if (fresh) { CMD.fresh(); st.day = 80; st.seen = 80; lastDay = 80; lbls.forEach((el, n) => { const b = BEDS[n]; if (b) el.innerHTML = b.title ? esc(b.title) : 'Beet ' + esc(b.id); }); }
   st.tut = tutAt(0, fresh ? 'fresh' : undefined); st.t0 = [st.year, Math.floor(st.day)]; tutB = null; tutTxt = ''; czSkip = null; setSpeed(0);
   if (st.lvl !== 'garden') goGarden();
   updWheel(); refresh(true); tutShow(); save(); if (mq.matches) tab('plant');
@@ -13791,6 +13892,33 @@ const DEKO_KAT = {
       lig: { n: 'Mauerdusche', c: '#d4a36e', c2: '#6d827a' },
       jp: { n: 'Bambusdusche', c: '#8ea35a', c2: '#6b7d42' }
     }
+  },
+  monobloc: {
+    n: 'Monobloc-Stuhl', desc: 'Der weltweite Gartenklassiker aus weißem Kunststoff — ab den 1970ern überall zu Hause.',
+    unlock: 'deko:plastikstuhl', r: 0.32,
+    var: {
+      sued: { n: 'Weißer Monobloc', c: '#f4f2ec', c2: '#dbd6c8' },
+      lig: { n: 'Sedia Monobloc', c: '#f4f2ec', c2: '#d8d2c4' },
+      jp: { n: 'Monobloc-Stuhl', c: '#f2f0ea', c2: '#d4d0c5' }
+    }
+  },
+  regal: {
+    n: 'Gartenregal', desc: 'Für Töpfe, Saatgut, Kellen und kleine Schätze.',
+    unlock: 'deko:holzbank', r: 0.42,
+    var: {
+      sued: { n: 'Stahl-Holz-Regal', c: '#7a8084', c2: '#a67c52' },
+      lig: { n: 'Terrakotta-Regal', c: '#4b6658', c2: '#c4744c' },
+      jp: { n: 'Zedern-Bambus-Regal', c: '#6e523a', c2: '#94a268' }
+    }
+  },
+  brunnen: {
+    n: 'Gartenbrunnen', desc: 'Traditionelle Wasserstelle für kühles Gießwasser.',
+    unlock: 'deko:dusche', r: 0.48,
+    var: {
+      sued: { n: 'Schwengelpumpe', c: '#3f5246', c2: '#8a857b' },
+      lig: { n: 'Steinbrunnen (Pozzo)', c: '#cfc3a8', c2: '#4b5652' },
+      jp: { n: 'Holzbrunnen (Ido)', c: '#5a4636', c2: '#3d3f42' }
+    }
   }
 };
 const dekoVar = (k) => {
@@ -13825,20 +13953,34 @@ const dkCyl = (g, rt, rb, h, seg, m, x, y, z) => {
 };
 const buildDekoMesh = (o) => {
   const v = dekoVar(o.k); if (!v) return null;
+  const rk = typeof REGK !== 'undefined' ? REGK : 'sued';
   const g = new THREE.Group(), m1 = dkMat(v.c), m2 = dkMat(v.c2 || v.c);
-  if (o.k === 'plastikstuhl') {
+  if (o.k === 'plastikstuhl' || o.k === 'monobloc') {
     dkBox(g, 0.36, 0.04, 0.34, m1, 0, 0.32, 0);
     dkBox(g, 0.36, 0.34, 0.04, m1, 0, 0.49, -0.15);
     dkBox(g, 0.04, 0.03, 0.32, m2, -0.16, 0.45, 0);
     dkBox(g, 0.04, 0.03, 0.32, m2, 0.16, 0.45, 0);
     [[-0.14, -0.13], [0.14, -0.13], [-0.14, 0.13], [0.14, 0.13]].forEach(([x, z]) => dkBox(g, 0.035, 0.32, 0.035, m2, x, 0.16, z));
   } else if (o.k === 'holzbank') {
-    dkBox(g, 1.06, 0.06, 0.34, m1, 0, 0.34, 0);
-    dkBox(g, 1.04, 0.18, 0.04, m1, 0, 0.56, -0.15);
-    dkBox(g, 0.06, 0.34, 0.28, m2, -0.44, 0.17, 0);
-    dkBox(g, 0.06, 0.34, 0.28, m2, 0.44, 0.17, 0);
-    dkBox(g, 0.05, 0.26, 0.04, m2, -0.44, 0.46, -0.15);
-    dkBox(g, 0.05, 0.26, 0.04, m2, 0.44, 0.46, -0.15);
+    if (rk === 'jp') {
+      // Niedrige Engawa-Bank ohne Lehne
+      dkBox(g, 1.12, 0.055, 0.38, m1, 0, 0.28, 0);
+      [-0.44, 0.44].forEach((x) => { dkBox(g, 0.07, 0.28, 0.3, m2, x, 0.14, 0); });
+      dkBox(g, 0.86, 0.04, 0.06, m2, 0, 0.12, 0);
+    } else if (rk === 'lig') {
+      // Ligurische Steinbank mit massiven Sockeln
+      dkBox(g, 1.12, 0.09, 0.38, m1, 0, 0.34, 0);
+      dkBox(g, 0.16, 0.30, 0.30, m2, -0.38, 0.15, 0);
+      dkBox(g, 0.16, 0.30, 0.30, m2, 0.38, 0.15, 0);
+    } else {
+      // Moderne Lärchenholz-Stahl-Bank
+      dkBox(g, 1.06, 0.06, 0.34, m1, 0, 0.34, 0);
+      dkBox(g, 1.04, 0.18, 0.04, m1, 0, 0.56, -0.15);
+      dkBox(g, 0.06, 0.34, 0.28, m2, -0.44, 0.17, 0);
+      dkBox(g, 0.06, 0.34, 0.28, m2, 0.44, 0.17, 0);
+      dkBox(g, 0.05, 0.26, 0.04, m2, -0.44, 0.46, -0.15);
+      dkBox(g, 0.05, 0.26, 0.04, m2, 0.44, 0.46, -0.15);
+    }
   } else if (o.k === 'metalltisch') {
     dkCyl(g, 0.38, 0.38, 0.045, 10, m1, 0, 0.52, 0);
     dkCyl(g, 0.045, 0.055, 0.5, 8, m2, 0, 0.26, 0);
@@ -13850,6 +13992,33 @@ const buildDekoMesh = (o) => {
     dkCyl(g, 0.035, 0.04, 1.38, 8, m1, 0, 0.71, -0.18);
     dkBox(g, 0.04, 0.04, 0.28, m1, 0, 1.38, -0.05);
     dkCyl(g, 0.09, 0.04, 0.06, 8, m2, 0, 1.33, 0.08);
+  } else if (o.k === 'regal') {
+    [[-0.36, -0.14], [0.36, -0.14], [-0.36, 0.14], [0.36, 0.14]].forEach(([x, z]) => dkBox(g, 0.035, 0.92, 0.035, m1, x, 0.46, z));
+    [0.14, 0.46, 0.78].forEach((y) => dkBox(g, 0.76, 0.035, 0.3, m2, 0, y, 0));
+    dkCyl(g, 0.055, 0.04, 0.1, 8, dkMat('#b86c43'), -0.18, 0.85, 0);
+    dkCyl(g, 0.045, 0.035, 0.08, 8, dkMat('#b86c43'), 0.05, 0.52, 0.02);
+  } else if (o.k === 'brunnen') {
+    if (rk === 'lig') {
+      // Runder Trockensteinbrunnen (Pozzo) mit Eisenbogen
+      dkCyl(g, 0.44, 0.46, 0.56, 12, m1, 0, 0.28, 0);
+      dkCyl(g, 0.33, 0.33, 0.04, 10, dkMat('#385763'), 0, 0.55, 0);
+      dkBox(g, 0.04, 0.62, 0.04, m2, -0.36, 0.86, 0);
+      dkBox(g, 0.04, 0.62, 0.04, m2, 0.36, 0.86, 0);
+      dkBox(g, 0.78, 0.04, 0.04, m2, 0, 1.16, 0);
+    } else if (rk === 'jp') {
+      // Überdachter Zedern-Brunnen (Ido)
+      dkBox(g, 0.72, 0.52, 0.72, m1, 0, 0.26, 0);
+      dkBox(g, 0.54, 0.04, 0.54, dkMat('#385763'), 0, 0.51, 0);
+      dkBox(g, 0.05, 0.68, 0.05, m1, -0.31, 0.85, 0);
+      dkBox(g, 0.05, 0.68, 0.05, m1, 0.31, 0.85, 0);
+      dkBox(g, 0.96, 0.06, 0.84, m2, 0, 1.22, 0);
+    } else {
+      // Gusseiserne Schwengelpumpe auf Steinplatte
+      dkBox(g, 0.56, 0.08, 0.56, m2, 0, 0.04, 0);
+      dkCyl(g, 0.065, 0.085, 0.92, 8, m1, 0, 0.52, 0);
+      dkBox(g, 0.045, 0.045, 0.26, m1, 0, 0.74, 0.14);
+      dkBox(g, 0.035, 0.34, 0.035, m1, 0, 0.82, -0.14, 0.35);
+    }
   }
   g.position.set(o.x, 0, o.z);
   g.rotation.y = (o.r || 0) * Math.PI / 2;
@@ -14104,48 +14273,63 @@ const weltMapSVG = (selK, pal) => {
     + '</svg>';
 };
 
-const weltDialog = (selK) => {
+const weltDialog = (selK, showMine, showInfo) => {
   const curK = selK || (typeof REGK !== 'undefined' ? REGK : 'sued');
   const sel = WELT_REG.find((r) => r.k === curK) || WELT_REG[0];
   const pal = weltPalette(sel.k);
   const selPlay = weltPlayable(sel);
   const selMeta = weltGardenMeta(sel.k);
   const badge = sel.status === 'gebaut' ? (selMeta.active ? 'Aktiver Garten' : 'Spielbar') : sel.status === 'wip' ? 'In Arbeit' : 'Geplant';
+  const infoOn = showInfo !== undefined ? showInfo : !showMine;
 
   const pStyle = '--wp0:' + pal[0] + ';--wp1:' + pal[1] + ';--wp2:' + pal[2] + ';--wp3:' + pal[3] + ';--wp4:' + pal[4];
   const swatches = '<span class="wkPal" title="5 Farben der Palette von ' + esc(sel.local) + '">'
     + pal.map((c) => '<i style="background:' + c + '" title="' + c + '"></i>').join('') + '</span>';
 
-  let h = '<div class="wkWrap" style="' + pStyle + '">';
-  h += '<div class="kicker">Weltatlas · Mercator & Regionen</div><h2 id="dlgT">Weltkarte & Meine Gärten</h2>';
-  h += weltMapSVG(sel.k, pal);
-  h += '<div class="wkLegRow"><div class="wkLeg"><span><i class="d is-act"></i>Aktiv</span><span><i class="d is-play"></i>Spielbar</span><span><i class="d is-wip"></i>In Arbeit</span><span><i class="d is-plan"></i>Geplant</span></div>' + swatches + '</div>';
-  h += '<div class="wkInfo"><div><b>' + esc(sel.local) + '</b> <span class="wkEra">' + esc(sel.de) + (sel.era && sel.era !== 'offen' ? ' · ' + esc(sel.era) : '') + '</span><p>' + esc(sel.note) + '</p></div>'
-    + '<span class="wkBadge ' + sel.status + '">' + badge + '</span></div>';
-  if (selPlay && !selMeta.active) {
-    h += '<div class="btnrow"><button class="btn" id="wkGo" data-k="' + sel.k + '">Zu ' + esc(sel.local) + ' wechseln</button></div>';
-  }
-
-  h += '<h3>Meine Gärten</h3><div class="wkList">';
+  let mineCards = '';
   WELT_REG.filter((r) => r.status !== 'geplant' || weltGardenMeta(r.k).saved).forEach((r) => {
     const m = weltGardenMeta(r.k), play = weltPlayable(r);
     const sub = m.active ? 'Jahr ' + m.year + ' · ' + season(m.day) + ' · ' + m.beds + ' Beete'
       : m.saved ? 'Gespeichert · Jahr ' + m.year + (m.beds ? ' · ' + m.beds + ' Beete' : '')
       : r.status === 'wip' ? 'Gerüst vorhanden — kommt als Nächstes'
       : 'Noch nicht gestartet';
-    h += '<button class="wkCard' + (m.active ? ' is-act' : '') + (r.k === sel.k ? ' sel' : '') + (play ? '' : ' dim') + '" data-wk="' + r.k + '">'
+    mineCards += '<button class="wkCard' + (m.active ? ' is-act' : '') + (r.k === sel.k ? ' sel' : '') + (play ? '' : ' dim') + '" data-wk="' + r.k + '">'
       + '<div><b>' + esc(r.local) + '</b><span>' + esc(sub) + '</span></div>'
       + '<em class="wkTag ' + r.status + '">' + (m.active ? 'Aktiv' : play ? 'Öffnen' : r.status === 'wip' ? 'In Arbeit' : 'Geplant') + '</em></button>';
   });
-  h += '</div></div>';
+
+  let h = '<div class="wkWrap" style="' + pStyle + '">';
+  h += '<div class="wkTop"><div><div class="kicker">Weltatlas · Mercator</div><h2 id="dlgT">Weltkarte</h2></div>'
+    + '<button class="btn ghost wkMineBtn" id="wkMineBtn" aria-expanded="' + (!!showMine) + '">' + (showMine ? 'Karte' : 'Meine Gärten') + '</button></div>';
+  h += '<div class="wkStage">' + weltMapSVG(sel.k, pal);
+  if (infoOn && !showMine) {
+    h += '<div class="wkPop wkInfoPop" role="region" aria-label="Regionsdetails">'
+      + '<button class="wkPopX" id="wkInfoX" aria-label="Details schließen">×</button>'
+      + '<div class="wkPopHead"><b>' + esc(sel.local) + '</b><span class="wkBadge ' + sel.status + '">' + badge + '</span></div>'
+      + '<div class="wkEra">' + esc(sel.de) + (sel.era && sel.era !== 'offen' ? ' · ' + esc(sel.era) : '') + ' ' + swatches + '</div>'
+      + '<p>' + esc(sel.note) + '</p>'
+      + (selPlay && !selMeta.active ? '<button class="btn wkGoBtn" id="wkGo" data-k="' + sel.k + '">Zu ' + esc(sel.local) + ' wechseln</button>' : '')
+      + '</div>';
+  }
+  if (showMine) {
+    h += '<div class="wkPop wkMinePop" role="region" aria-label="Meine Gärten">'
+      + '<div class="wkPopHead"><b>Meine Gärten</b><button class="wkPopX" id="wkMineX" aria-label="Meine Gärten schließen">×</button></div>'
+      + '<div class="wkList">' + mineCards + '</div></div>';
+  }
+  h += '</div>';
+  h += '<div class="wkLegRow"><div class="wkLeg"><span><i class="d is-act"></i>Aktiv</span><span><i class="d is-play"></i>Spielbar</span><span><i class="d is-wip"></i>In Arbeit</span><span><i class="d is-plan"></i>Geplant</span></div></div>';
+  h += '</div>';
 
   modal(h, (el) => {
     dlg.classList.add('wide');
     el.querySelectorAll('[data-wk]').forEach((node) => {
-      const pick = () => weltDialog(node.dataset.wk);
+      const pick = () => weltDialog(node.dataset.wk, false, true);
       node.onclick = pick;
       node.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } };
     });
+    const mb = el.querySelector('#wkMineBtn'); if (mb) mb.onclick = () => weltDialog(sel.k, !showMine, showMine);
+    const mx = el.querySelector('#wkMineX'); if (mx) mx.onclick = () => weltDialog(sel.k, false, true);
+    const ix = el.querySelector('#wkInfoX'); if (ix) ix.onclick = () => weltDialog(sel.k, false, false);
     const go = el.querySelector('#wkGo');
     if (go) go.onclick = () => switchRegion(go.dataset.k);
   }, () => dlg.classList.remove('wide'));
@@ -14833,7 +15017,7 @@ const lblBox = $('#bedLbls');
 // Beschriftungen neu, sobald sich die Beete ändern (Löschen, Hinzufügen, Umbenennen)
 let lbls = [];
 const buildLbls = () => {
-  lblBox.innerHTML = BEDS.map((b) => '<button class="bedLbl" data-bed="' + b.n + '">Beet ' + esc(b.id) + '<small>' + esc(b.title) + '</small></button>').join('');
+  lblBox.innerHTML = BEDS.map((b) => '<button class="bedLbl" data-bed="' + b.n + '">' + (b.title ? esc(b.title) : 'Beet ' + esc(b.id)) + '</button>').join('');
   lbls = [...lblBox.children]; lbls.forEach((el) => { el.onclick = () => focusBed(+el.dataset.bed); });
 };
 buildLbls();
@@ -15004,15 +15188,45 @@ const RASTSPOT = {
   rasenrand: () => ({ k: 'rasenrand', x: LAWN.x + LAWN.w * 0.12, z: LAWN.z + LAWN.d / 2 - 0.45, tx: LAWN.x + LAWN.w * 0.12 + 0.32, tz: LAWN.z + LAWN.d / 2 - 0.4, ty: 0, roof: 0, shade: 0 }),
   mauer: () => (REG.edge === 'trockenmauer' ? { k: 'mauer', x: LAWN.x - LAWN.w / 2 + 0.6, z: LAWN.z + LAWN.d / 2 - 0.5, tx: LAWN.x - LAWN.w / 2 + 0.9, tz: LAWN.z + LAWN.d / 2 - 0.45, ty: 0, roof: 0, shade: 0 } : null),
   baum: () => { const T = GARD.trees.slice().sort((a, b) => Math.hypot(a.x - SHED.x, a.z - SHED.z) - Math.hypot(b.x - SHED.x, b.z - SHED.z))[0]; return T ? { k: 'baum', x: T.x + 0.1, z: T.z + 0.55, tx: T.x + 0.45, tz: T.z + 0.6, ty: 0, roof: 0, shade: 1 } : null; },
-  bank: () => null, stuhl: () => null // Platzhalter: Bank und Stuhl kommen mit dem Deko-Katalog (A3)
+  bank: () => {
+    const ds = GARD.deko || [];
+    const benches = ds.filter((d) => d.k === 'holzbank');
+    if (!benches.length) return null;
+    const tables = ds.filter((d) => d.k === 'metalltisch');
+    let best = null, bestDist = Infinity, bestTbl = null;
+    benches.forEach((b) => {
+      const t = tables.slice().sort((u, v) => Math.hypot(u.x - b.x, u.z - b.z) - Math.hypot(v.x - b.x, v.z - b.z))[0];
+      const td = t ? Math.hypot(t.x - b.x, t.z - b.z) : Infinity;
+      if (td < bestDist) { bestDist = td; best = b; bestTbl = td < 2.2 ? t : null; }
+    });
+    if (!best) return null;
+    const nearTree = GARD.trees.some((T) => Math.hypot(T.x - best.x, T.z - best.z) < 1.8);
+    return { k: 'bank', x: best.x, z: best.z + 0.12, tx: bestTbl ? bestTbl.x : best.x + 0.28, tz: bestTbl ? bestTbl.z : best.z + 0.16, ty: bestTbl ? 0.44 : 0.34, roof: 0, shade: nearTree ? 1 : 0, hasTable: !!bestTbl };
+  },
+  stuhl: () => {
+    const ds = GARD.deko || [];
+    const ch = ds.find((d) => d.k === 'plastikstuhl' || d.k === 'monobloc');
+    if (!ch) return null;
+    const tbl = ds.find((d) => d.k === 'metalltisch' && Math.hypot(d.x - ch.x, d.z - ch.z) < 2.2);
+    const nearTree = GARD.trees.some((T) => Math.hypot(T.x - ch.x, T.z - ch.z) < 1.8);
+    return { k: 'stuhl', x: ch.x, z: ch.z + 0.08, tx: tbl ? tbl.x : ch.x + 0.3, tz: tbl ? tbl.z : ch.z + 0.12, ty: tbl ? 0.44 : 0, roof: 0, shade: nearTree ? 1 : 0, hasTable: !!tbl };
+  }
 };
 const rastSpot = (d) => {
   const P = REG.pause, q = dI(d), hot = WX.tmax[q] >= P.schatten, rain = wxNow.rain > 0 || wxNow.snow > 0;
+  const sunny = !rain && (WX.sun ? WX.sun[q] >= 4 : WX.rain[q] < 1);
   const get = (list) => list.map((k) => RASTSPOT[k] && RASTSPOT[k]()).filter(Boolean);
-  let c = get(rain ? P.regen || ['werkbank', 'schwelle'] : hot ? (P.heiss || []).concat(P.ort) : P.ort);
-  if (rain) c = c.filter((x) => x.roof); // bei Regen nur unter dem Dach
-  if (hot && !rain) { const sh = c.filter((x) => x.shade); if (sh.length) c = sh; } // bei Hitze lieber im Schatten (Baum, Dachüberstand)
-  return c[0] || get(P.ort).filter((x) => !rain || x.roof)[0] || null;
+  const bank = RASTSPOT.bank(), baum = RASTSPOT.baum(), stuhl = RASTSPOT.stuhl();
+  // Bei Regen: lieber unter einen Baum stellen/setzen; sonst Dachüberstand/Werkbank
+  if (rain) return baum || get(P.regen || ['werkbank', 'schwelle']).filter((x) => x.roof)[0] || get(P.ort)[0] || null;
+  // Bei Bank + Tisch hat die Bank immer Vorrang (außer es ist heiß/sonnig und die Bank steht in der prallen Sonne)
+  if (bank && bank.hasTable && (!hot || bank.shade)) return bank;
+  // Sonnig oder heiß: Schatten suchen (schattige Bank, schattiger Stuhl, Baum, Werkbank/Schwelle)
+  if (sunny || hot) {
+    const sh = get(['bank', 'stuhl', 'baum', 'werkbank', 'schwelle']).filter((x) => x.shade);
+    if (sh.length) return sh[0];
+  }
+  return bank || stuhl || baum || get(P.ort)[0] || null;
 };
 // Dauer in Millisekunden: am Wochenende oder bei Regen unter dem Dach die lange (zweite) Zahl
 const rastMs = (d, sp) => { const P = REG.pause, wd = wdOf(st.year, d), long = wd === 'Sa' || wd === 'So' || (wxNow.rain > 0 && sp.roof); return P.dauer[long ? 1 : 0] * 1000 * (0.85 + 0.3 * Math.random()); };
@@ -15021,7 +15235,7 @@ const rastKitOf = (d) => { const P = REG.pause, e = P.essen, dr = P.trinken; ret
 // Sitzplatz auf ein freies Rasterfeld legen; Tasse und Brotzeit auf ein freies Feld daneben (nicht hinter Haufen, Tonne oder Beet)
 const rastFit = (sp) => {
   buildGrid(); const free = (x, z) => { const q = gIdx(x, z); return q >= 0 && !!GRID.free[q]; }, q = nearestFree(sp.x, sp.z); if (q >= 0) [sp.x, sp.z] = gPos(q);
-  if (sp.k === 'werkbank') return;
+  if (sp.k === 'werkbank' || sp.hasTable) return;
   const bl = blockers(), clear = (x, z) => Math.min(0.6, ...bl.map(([t, bx, bz, a, b2]) => (t === 'r' ? Math.hypot(Math.max(0, Math.abs(x - bx) - a), Math.max(0, Math.abs(z - bz) - b2)) : Math.max(0, Math.hypot(x - bx, z - bz) - a))));
   const c = [[0.32, 0.04], [-0.32, 0.04], [0.04, 0.32], [0.04, -0.32], [0.3, 0.3], [-0.3, 0.3], [0.3, -0.3], [-0.3, -0.3]].filter(([a, b]) => free(sp.x + a, sp.z + b) && free(sp.x + a * 0.5, sp.z + b * 0.5)).sort((u, v) => clear(sp.x + v[0], sp.z + v[1]) - clear(sp.x + u[0], sp.z + u[1]));
   const o = c[0] || [0.32, 0.04];

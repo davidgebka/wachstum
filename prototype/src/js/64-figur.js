@@ -368,7 +368,10 @@ const drawTool = (g, k, m) => {
   g.save(); g.translate((CW - 160) / 2, 0); const cx = 80, lean = m === 'lean';
   const line = (x0, y0, x1, y1, w, col) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); };
   const rr = (x, y, w, h, r, col) => { g.fillStyle = col; g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.fill(); };
-  const wood = FIGC.holz, woodD = FIGC.holzD, steel = FIGC.stahl;
+  const rk = typeof REGK !== 'undefined' ? REGK : 'sued';
+  const wood = rk === 'jp' ? '#9c8a54' : rk === 'lig' ? '#8c6a48' : FIGC.holz;
+  const woodD = rk === 'jp' ? '#6b5e36' : rk === 'lig' ? '#634930' : FIGC.holzD;
+  const steel = rk === 'jp' ? '#4a5458' : rk === 'lig' ? '#6e706c' : FIGC.stahl;
   if (k === 'leiter') {
     const [a, b] = lean ? [[cx + 50, 40], [cx + 54, 230]] : [[cx - 64, 62], [cx + 60, 150]], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy), nx = -dy / L * 14, ny = dx / L * 14;
     for (let q = 14; q < L - 6; q += 20) { const x = a[0] + dx * q / L, y = a[1] + dy * q / L; line(x, y, x + nx, y + ny, 4, woodD); }
@@ -376,18 +379,22 @@ const drawTool = (g, k, m) => {
   } else if (k === 'spaten' || k === 'gabel') {
     const x = lean ? cx + 58 : cx + 36, y0 = lean ? 96 : 62;
     line(x, y0 + 8, x, y0 + 128, 5, wood); line(x - 7, y0, x + 7, y0, 4, woodD); line(x - 7, y0, x - 5, y0 + 9, 3, woodD); line(x + 7, y0, x + 5, y0 + 9, 3, woodD);
-    if (k === 'spaten') rr(x - 9, y0 + 124, 18, 30, 4, steel); else { rr(x - 10, y0 + 124, 20, 6, 2, steel); [-8, -3, 3, 8].forEach((o) => line(x + o, y0 + 128, x + o, y0 + 152, 2.6, steel)); }
+    if (k === 'spaten') rr(x - 9, y0 + 124, 18, rk === 'jp' ? 26 : 30, 4, steel); else { rr(x - 10, y0 + 124, 20, 6, 2, steel); [-8, -3, 3, 8].forEach((o) => line(x + o, y0 + 128, x + o, y0 + 152, 2.6, steel)); }
   } else if (k === 'rechen') {
     const [a, b] = lean ? [[cx + 60, 70], [cx + 60, 216]] : [[cx + 14, 60], [cx + 48, 214]];
-    line(a[0], a[1], b[0], b[1], 4.5, wood); line(b[0] - 17, b[1], b[0] + 17, b[1], 5, steel); for (let o = -15; o <= 15; o += 6) line(b[0] + o, b[1], b[0] + o, b[1] + 10, 2.2, steel);
+    const toothC = rk === 'jp' ? '#b09a58' : steel;
+    line(a[0], a[1], b[0], b[1], 4.5, wood); line(b[0] - 17, b[1], b[0] + 17, b[1], 5, toothC); for (let o = -15; o <= 15; o += 6) line(b[0] + o, b[1], b[0] + o, b[1] + (rk === 'jp' ? 14 : 10), 2.2, toothC);
   } else if (k === 'vlies') {
-    if (lean) { rr(cx + 22, 212, 56, 17, 8, FIGC.kissen); g.fillStyle = FIGC.kissenD; g.beginPath(); g.ellipse(cx + 30, 220, 5, 8, 0, 0, 7); g.fill(); }
-    else { rr(cx - 38, 126, 76, 18, 9, FIGC.kissenOben); g.fillStyle = FIGC.kissenD; g.beginPath(); g.ellipse(cx - 30, 135, 5, 9, 0, 0, 7); g.fill(); line(cx - 20, 128, cx - 20, 142, 1.5, FIGC.kissenNaht); line(cx + 10, 128, cx + 10, 142, 1.5, FIGC.kissenNaht); }
+    const vc = rk === 'jp' ? '#dfe6df' : rk === 'lig' ? '#f2ece0' : FIGC.kissen;
+    if (lean) { rr(cx + 22, 212, 56, 17, 8, vc); g.fillStyle = FIGC.kissenD; g.beginPath(); g.ellipse(cx + 30, 220, 5, 8, 0, 0, 7); g.fill(); }
+    else { rr(cx - 38, 126, 76, 18, 9, rk === 'sued' ? FIGC.kissenOben : vc); g.fillStyle = FIGC.kissenD; g.beginPath(); g.ellipse(cx - 30, 135, 5, 9, 0, 0, 7); g.fill(); line(cx - 20, 128, cx - 20, 142, 1.5, FIGC.kissenNaht); line(cx + 10, 128, cx + 10, 142, 1.5, FIGC.kissenNaht); }
   } else if (k === 'kasten') {
     const x = lean ? cx + 40 : cx - 16, y = lean ? 198 : 126;
-    rr(x, y, 32, 32, 4, FIGC.kiste); g.fillStyle = FIGC.kisteDeckel; g.beginPath(); g.moveTo(x - 4, y + 2); g.lineTo(x + 16, y - 12); g.lineTo(x + 36, y + 2); g.closePath(); g.fill(); g.fillStyle = FIGC.kisteLoch; g.beginPath(); g.arc(x + 16, y + 14, 5, 0, 7); g.fill();
+    rr(x, y, 32, 32, 4, rk === 'jp' ? '#5e4636' : rk === 'lig' ? '#d8c29e' : FIGC.kiste); g.fillStyle = rk === 'jp' ? '#3b2f27' : rk === 'lig' ? '#b55d3a' : FIGC.kisteDeckel; g.beginPath(); g.moveTo(x - 4, y + 2); g.lineTo(x + 16, y - 12); g.lineTo(x + 36, y + 2); g.closePath(); g.fill(); g.fillStyle = FIGC.kisteLoch; g.beginPath(); g.arc(x + 16, y + 14, 5, 0, 7); g.fill();
   } else if (k === 'schirm') { // offen über dem Kopf, beim Arbeiten zugeklappt angelehnt
-    const red = FIGC.decke, redL = FIGC.deckeHell, cream = FIGC.deckeCreme;
+    const red = rk === 'jp' ? '#3f5a78' : rk === 'lig' ? '#3f6b52' : FIGC.decke;
+    const redL = rk === 'jp' ? '#6a86a4' : rk === 'lig' ? '#638f74' : FIGC.deckeHell;
+    const cream = FIGC.deckeCreme;
     if (lean) { line(cx + 62, 108, cx + 58, 228, 3, FIGC.stock); g.fillStyle = red; g.beginPath(); g.moveTo(cx + 61, 116); g.quadraticCurveTo(cx + 72, 160, cx + 60, 206); g.quadraticCurveTo(cx + 52, 160, cx + 61, 116); g.fill(); g.strokeStyle = FIGC.stock; g.lineWidth = 3; g.beginPath(); g.arc(cx + 66, 108, 5, Math.PI, Math.PI * 2.1); g.stroke(); }
     else {
       line(cx + 47, 86, cx + 38, 16, 3, FIGC.stock);
@@ -399,22 +406,24 @@ const drawTool = (g, k, m) => {
   } else if (k === 'maeher') { // Spindelmäher: vor der Figur geschoben oder abgestellt
     const x = lean ? cx + 70 : cx + 96, y = 214;
     line(lean ? cx + 56 : cx + 62, lean ? 128 : 136, x, y, 4.5, FIGC.brillenBein); line(lean ? cx + 50 : cx + 56, lean ? 130 : 138, lean ? cx + 62 : cx + 68, lean ? 126 : 134, 6, FIGC.brillenGriff);
-    rr(x - 22, y - 6, 44, 14, 6, FIGC.rucksack); for (let o = -16; o <= 16; o += 8) line(x + o, y - 4, x + o + 4, y + 6, 1.6, FIGC.rucksackStreifen);
+    rr(x - 22, y - 6, 44, 14, 6, rk === 'jp' ? '#4c5e5a' : rk === 'lig' ? '#b86c43' : FIGC.rucksack); for (let o = -16; o <= 16; o += 8) line(x + o, y - 4, x + o + 4, y + 6, 1.6, FIGC.rucksackStreifen);
     g.fillStyle = FIGC.rad; g.beginPath(); g.arc(x - 18, y + 8, 10, 0, 7); g.fill(); g.fillStyle = FIGC.radNabe; g.beginPath(); g.arc(x - 18, y + 8, 3.5, 0, 7); g.fill();
   } else if (k === 'schlauch') { // Schlauch aufgerollt über der Schulter oder am Boden
-    const x = lean ? cx + 52 : cx + 20, y = lean ? 214 : 132; g.strokeStyle = FIGC.schlauch; g.lineWidth = 5;
+    const x = lean ? cx + 52 : cx + 20, y = lean ? 214 : 132; g.strokeStyle = rk === 'jp' ? '#4f7a8c' : rk === 'lig' ? '#4c6e52' : FIGC.schlauch; g.lineWidth = 5;
     [0, 1, 2].forEach((q) => { g.beginPath(); g.ellipse(x + q * 3, y + (lean ? 0 : q * 2), lean ? 20 : 16, lean ? 9 : 22, 0, 0, Math.PI * 2); g.stroke(); });
     line(x + 18, y + 6, x + 30, y + 16, 4, FIGC.duese);
   } else if (k === 'kanne') {
     const x = lean ? cx + 40 : cx + 22, y = lean ? 206 : 150;
-    rr(x, y, 30, 24, 6, FIGC.kanne); rr(x, y, 30, 6, 3, FIGC.kanneRand); line(x + 26, y + 12, x + 42, y - 2, 5, FIGC.kanne); g.strokeStyle = FIGC.kanneHenkel; g.lineWidth = 3.5; g.beginPath(); g.arc(x + 15, y + 2, 10, Math.PI, 0); g.stroke();
+    const kc = rk === 'jp' ? '#4b7fa3' : rk === 'lig' ? '#b86c43' : FIGC.kanne;
+    const kr = rk === 'jp' ? '#365f7a' : rk === 'lig' ? '#8c4e2e' : FIGC.kanneRand;
+    rr(x, y, 30, 24, 6, kc); rr(x, y, 30, 6, 3, kr); line(x + 26, y + 12, x + 42, y - 2, 5, kc); g.strokeStyle = FIGC.kanneHenkel; g.lineWidth = 3.5; g.beginPath(); g.arc(x + 15, y + 2, 10, Math.PI, 0); g.stroke();
   }
   g.restore();
 };
 const toolM = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.35, side: THREE.DoubleSide });
 const chrTool = new THREE.Mesh(chrGeo, toolM); chrTool.visible = false; scene.add(chrTool); STYLE.brett(chrTool);
 const toolTx = {};
-const texTool = (k, m) => toolTx[k + m] || (toolTx[k + m] = spriteTex(CW, CH, (g) => drawTool(g, k, m)));
+const texTool = (k, m) => { const tk = (typeof REGK !== 'undefined' ? REGK : 'sued') + '|' + k + m; return toolTx[tk] || (toolTx[tk] = spriteTex(CW, CH, (g) => drawTool(g, k, m))); };
 const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CHRH = 0.7; // Höhe in Metern: klein und rund, passend zu den Beeten
 const FIG = { x: 0, z: 0, path: [], face: 1, back: false, pose: 'idle', t: 0, goal: '', look: null, act: null, queue: null, ripeT: 0, idle: 0, slow: false, blink: 0, carry: null, jacket: false, ia: null, mow: null, iaT: 0, walked: 0 };

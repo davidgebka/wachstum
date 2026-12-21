@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "0.28",
-    "generatedAt": "2026-12-21T16:27:52.907Z",
+    "generatedAt": "2026-12-21T17:23:09.832Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -392,11 +392,24 @@
           "#2e6b22"
         ]
       },
+      "era": "contemporary",
+      "monobloc": true,
+      "hedges": [
+        "wild",
+        "hainbuche",
+        "liguster"
+      ],
+      "well": "pumpe",
       "deko": {
         "plastikstuhl": {
           "n": "Gartenstuhl",
           "c": "#f2eee6",
           "c2": "#cfc8b8"
+        },
+        "monobloc": {
+          "n": "Weißer Monobloc",
+          "c": "#f4f2ec",
+          "c2": "#dbd6c8"
         },
         "holzbank": {
           "n": "Holzbank",
@@ -412,6 +425,16 @@
           "n": "Außendusche",
           "c": "#c8b28e",
           "c2": "#5f7078"
+        },
+        "regal": {
+          "n": "Stahl-Holz-Regal",
+          "c": "#7a8084",
+          "c2": "#a67c52"
+        },
+        "brunnen": {
+          "n": "Schwengelpumpe",
+          "c": "#3f5246",
+          "c2": "#8a857b"
         }
       },
       "chr": {
@@ -1454,7 +1477,8 @@
       },
       "shed": {
         "wall": [
-          "holz"
+          "holz",
+          "blech"
         ],
         "roof": [
           "sattel",
@@ -1462,7 +1486,9 @@
         ],
         "cover": [
           "kawara",
-          "holz"
+          "holz",
+          "well",
+          "trapez"
         ],
         "door": [
           "einfach"
@@ -1576,11 +1602,24 @@
           "#4c5e5a"
         ]
       },
+      "era": "1980s",
+      "monobloc": true,
+      "hedges": [
+        "kamelie",
+        "tee",
+        "azalee"
+      ],
+      "well": "ido",
       "deko": {
         "plastikstuhl": {
           "n": "Klappstuhl",
           "c": "#5c6b5f",
           "c2": "#3f4a41"
+        },
+        "monobloc": {
+          "n": "Monobloc-Stuhl",
+          "c": "#f2f0ea",
+          "c2": "#d4d0c5"
         },
         "holzbank": {
           "n": "Holzbank (Engawa)",
@@ -1596,6 +1635,16 @@
           "n": "Gartenbrause",
           "c": "#7c8a84",
           "c2": "#4e5a56"
+        },
+        "regal": {
+          "n": "Zedern-Bambus-Regal",
+          "c": "#6e523a",
+          "c2": "#94a268"
+        },
+        "brunnen": {
+          "n": "Holzbrunnen (Ido)",
+          "c": "#5a4636",
+          "c2": "#3d3f42"
         }
       },
       "chr": {
@@ -2075,6 +2124,21 @@
           "風が気持ちいいな。",
           "ゆっくり眺めていよう。",
           "静かな時間だね。"
+        ],
+        "jacke_an": [
+          "カッパを着ていこう。",
+          "フードをかぶって、よし！",
+          "雨具があれば平気だね。"
+        ],
+        "jacke_kalt": [
+          "さむっ、上着を取ってこよう。",
+          "今日は冷えるなぁ。",
+          "あったかい上着にしよう。"
+        ],
+        "jacke_aus": [
+          "上着は小屋にしまおう。",
+          "あぁ、暖かくなってきた。",
+          "晴れて気持ちいい！"
         ]
       },
       "water": {
@@ -2958,6 +3022,35 @@
           ]
         ]
       ],
+      "listSep": "と",
+      "cropNames": {
+        "T": "トマト",
+        "b": "バジル",
+        "d": "大根",
+        "y": "枝豆",
+        "i": "しそ",
+        "n": "ねぎ",
+        "g": "小松菜",
+        "U": "きゅうり",
+        "Y": "ズッキーニ",
+        "I": "ピーマン",
+        "Q": "かぼちゃ",
+        "P": "じゃがいも",
+        "C": "にんじん",
+        "Z": "たまねぎ",
+        "S": "レタス",
+        "B": "いんげん",
+        "K": "キャベツ",
+        "R": "いちご",
+        "M": "花",
+        "A": "ふだん草",
+        "H": "えんどう",
+        "D": "ラディッシュ",
+        "N": "ほうれん草",
+        "J": "パセリ",
+        "c": "チャイブ",
+        "m": "ミント"
+      },
       "_g0": {
         "name": "東北の畑",
         "lawn": {
@@ -3438,7 +3531,8 @@
           "pult"
         ],
         "cover": [
-          "ziegel"
+          "ziegel",
+          "ardesia"
         ],
         "door": [
           "einfach",
@@ -3571,11 +3665,24 @@
           "#5b4636"
         ]
       },
+      "era": "1990s",
+      "monobloc": true,
+      "hedges": [
+        "rosmarin",
+        "oleander",
+        "zypresse"
+      ],
+      "well": "pozzo",
       "deko": {
         "plastikstuhl": {
           "n": "Eisenstuhl",
           "c": "#4b6658",
           "c2": "#364a40"
+        },
+        "monobloc": {
+          "n": "Sedia Monobloc",
+          "c": "#f4f2ec",
+          "c2": "#d8d2c4"
         },
         "holzbank": {
           "n": "Steinbank",
@@ -3591,6 +3698,16 @@
           "n": "Mauerdusche",
           "c": "#d4a36e",
           "c2": "#6d827a"
+        },
+        "regal": {
+          "n": "Terrakotta-Regal",
+          "c": "#4b6658",
+          "c2": "#c4744c"
+        },
+        "brunnen": {
+          "n": "Steinbrunnen (Pozzo)",
+          "c": "#cfc3a8",
+          "c2": "#4b5652"
         }
       },
       "chr": {
@@ -4063,6 +4180,21 @@
         ],
         "rast_ende": [
           "Sta arrivando un temporale, rientriamo!"
+        ],
+        "jacke_an": [
+          "Metto la giacca impermeabile.",
+          "Cappuccio su, andiamo.",
+          "Con la giacca la pioggia non fa paura."
+        ],
+        "jacke_kalt": [
+          "Brr, vado a prendere la giacca.",
+          "Fa freschino, meglio coprirsi.",
+          "Giacca pesante oggi."
+        ],
+        "jacke_aus": [
+          "La giacca può tornare nel capanno.",
+          "Ah, si sta bene di nuovo.",
+          "È tornato il sole!"
         ]
       },
       "water": {
@@ -4925,6 +5057,48 @@
           ]
         ]
       ],
+      "listSep": " e ",
+      "cropNames": {
+        "T": "pomodori",
+        "b": "basilico",
+        "a": "carciofi",
+        "f": "finocchi",
+        "e": "melanzane",
+        "r": "rosmarino",
+        "o": "origano",
+        "Y": "zucchine",
+        "U": "cetrioli",
+        "I": "peperoni",
+        "H": "piselli",
+        "B": "fagioli",
+        "A": "bietole",
+        "S": "insalata",
+        "E": "lattuga",
+        "C": "carote",
+        "Z": "cipolle",
+        "L": "porri",
+        "D": "ravanelli",
+        "N": "spinaci",
+        "J": "prezzemolo",
+        "M": "fiori",
+        "R": "fragole",
+        "t": "timo",
+        "s": "salvia",
+        "m": "menta",
+        "P": "patate",
+        "Q": "zucca",
+        "K": "cavolo",
+        "X": "aneto",
+        "V": "barbabietole",
+        "c": "erba cipollina",
+        "d": "daikon",
+        "y": "edamame",
+        "i": "shiso",
+        "n": "cipollotto",
+        "g": "komatsuna",
+        "G": "sovescio",
+        "F": "fave"
+      },
       "_g0": {
         "name": "Orto sulla fascia",
         "lawn": {

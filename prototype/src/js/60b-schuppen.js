@@ -14,6 +14,7 @@ const SHEDTEX = {
   faser: shedCv(128, 128, (g, w, h) => { g.fillStyle = SHBC.texFaserGrund; g.fillRect(0, 0, w, h); g.fillStyle = SHBC.texFaserFuge; for (let r = 0; r < 4; r++) g.fillRect(0, r * 32 + 30, w, 2); for (let x = 0; x < w; x += 64) g.fillRect(x, 0, 2, h); }),
   ziegel: shedCv(128, 128, (g, w, h) => { g.fillStyle = SHBC.texZiegelGrund; g.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 16) { g.fillStyle = SHBC.texZiegelRille; g.fillRect(x, 0, 2, h); g.fillStyle = SHBC.texZiegelLicht; g.fillRect(x + 8, 0, 6, h); } for (let r = 1; r < 6; r++) { g.fillStyle = SHBC.texZiegelFuge; g.fillRect(0, r * 21, w, 1.5); } }),
   kawara: shedCv(128, 128, (g, w, h) => { g.fillStyle = SHBC.texKawaraGrund; g.fillRect(0, 0, w, h); for (let r = 0; r < 8; r++) { g.fillStyle = SHBC.texKawaraFuge; g.fillRect(0, r * 16 + 14, w, 2); for (let x = (r % 2) * 8; x < w; x += 16) g.fillRect(x, r * 16, 1.5, 16); } }),
+  ardesia: shedCv(128, 128, (g, w, h) => { g.fillStyle = '#5c6266'; g.fillRect(0, 0, w, h); for (let r = 0; r < 8; r++) { g.fillStyle = '#3f4448'; g.fillRect(0, r * 16 + 14, w, 2); for (let x = (r % 2) * 16; x < w; x += 32) g.fillRect(x, r * 16, 1.5, 16); } }),
   solar: shedCv(96, 64, (g, w, h) => { g.fillStyle = SHBC.texSolarGrund; g.fillRect(0, 0, w, h); g.strokeStyle = SHBC.texSolarGitter; g.lineWidth = 1.2; for (let x = 0; x <= w; x += 16) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); } for (let y = 0; y <= h; y += 16) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); } })
 };
 // Gruppe leeren: Geometrien, Materialien und kopierte Texturen freigeben (die Vorlagen in SHEDTEX und woodT bleiben)
@@ -46,7 +47,7 @@ const shedBuild = (G, kit) => {
   if (kit.door === 'doppel') { box(0.015, dh - 0.02, 0.025, darkM, dx, dh / 2 + 0.01, fz + 0.01); [-1, 1].forEach((s) => add(new THREE.SphereGeometry(0.02, 8, 6), lam(SHBC.knauf), dx + s * 0.05, dh * 0.53, fz + 0.03)); }
   else { [0.2, 0.68].forEach((y) => box(dw - 0.04, 0.06, 0.015, darkM, dx, y * dh / 0.85, fz + 0.015)); const br = box(0.05, dh * 0.66, 0.015, darkM, dx, dh * 0.52, fz + 0.015); br.rotation.z = -0.62; add(new THREE.SphereGeometry(0.022, 8, 6), lam(SHBC.knauf), dx + dw * 0.37, dh * 0.53, fz + 0.03); }
   // Fenster an der Tonnenseite (Osten) – leuchtet am Abend/Nacht warm
-  if (kit.win !== 'kein') { const big = kit.win === 'gross', fh = big ? 0.3 : 0.19, fw = big ? Math.min(0.44, D - 0.2) : 0.27, wy = H - 0.1 - fh / 2, wz = -D * 0.25, ex = W / 2;
+  if (kit.win !== 'kein') { const big = kit.win === 'gross', fh = big ? 0.3 : 0.19, fw = Math.min(big ? 0.44 : 0.27, D - 0.18), wy = H - 0.1 - fh / 2, maxOff = Math.max(0, D / 2 - (fw + 0.09) / 2 - 0.02), wz = Math.max(-maxOff, Math.min(maxOff, -D * 0.25)), ex = W / 2;
     box(0.02, fh + 0.05, fw + 0.05, frameM, ex + 0.005, wy, wz);
     const wm = box(0.02, fh, fw, glassM, ex + 0.012, wy, wz); wm.userData.winGlow = 1;
     box(0.015, fh, 0.02, frameM, ex + 0.02, wy, wz); box(0.015, 0.02, fw, frameM, ex + 0.02, wy, wz); box(0.06, 0.03, fw + 0.09, frameM, ex + 0.02, wy - fh / 2 - 0.03, wz); }

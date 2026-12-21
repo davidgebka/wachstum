@@ -39,6 +39,33 @@ const DEKO_KAT = {
       lig: { n: 'Mauerdusche', c: '#d4a36e', c2: '#6d827a' },
       jp: { n: 'Bambusdusche', c: '#8ea35a', c2: '#6b7d42' }
     }
+  },
+  monobloc: {
+    n: 'Monobloc-Stuhl', desc: 'Der weltweite Gartenklassiker aus weißem Kunststoff — ab den 1970ern überall zu Hause.',
+    unlock: 'deko:plastikstuhl', r: 0.32,
+    var: {
+      sued: { n: 'Weißer Monobloc', c: '#f4f2ec', c2: '#dbd6c8' },
+      lig: { n: 'Sedia Monobloc', c: '#f4f2ec', c2: '#d8d2c4' },
+      jp: { n: 'Monobloc-Stuhl', c: '#f2f0ea', c2: '#d4d0c5' }
+    }
+  },
+  regal: {
+    n: 'Gartenregal', desc: 'Für Töpfe, Saatgut, Kellen und kleine Schätze.',
+    unlock: 'deko:holzbank', r: 0.42,
+    var: {
+      sued: { n: 'Stahl-Holz-Regal', c: '#7a8084', c2: '#a67c52' },
+      lig: { n: 'Terrakotta-Regal', c: '#4b6658', c2: '#c4744c' },
+      jp: { n: 'Zedern-Bambus-Regal', c: '#6e523a', c2: '#94a268' }
+    }
+  },
+  brunnen: {
+    n: 'Gartenbrunnen', desc: 'Traditionelle Wasserstelle für kühles Gießwasser.',
+    unlock: 'deko:dusche', r: 0.48,
+    var: {
+      sued: { n: 'Schwengelpumpe', c: '#3f5246', c2: '#8a857b' },
+      lig: { n: 'Steinbrunnen (Pozzo)', c: '#cfc3a8', c2: '#4b5652' },
+      jp: { n: 'Holzbrunnen (Ido)', c: '#5a4636', c2: '#3d3f42' }
+    }
   }
 };
 const dekoVar = (k) => {
@@ -73,20 +100,34 @@ const dkCyl = (g, rt, rb, h, seg, m, x, y, z) => {
 };
 const buildDekoMesh = (o) => {
   const v = dekoVar(o.k); if (!v) return null;
+  const rk = typeof REGK !== 'undefined' ? REGK : 'sued';
   const g = new THREE.Group(), m1 = dkMat(v.c), m2 = dkMat(v.c2 || v.c);
-  if (o.k === 'plastikstuhl') {
+  if (o.k === 'plastikstuhl' || o.k === 'monobloc') {
     dkBox(g, 0.36, 0.04, 0.34, m1, 0, 0.32, 0);
     dkBox(g, 0.36, 0.34, 0.04, m1, 0, 0.49, -0.15);
     dkBox(g, 0.04, 0.03, 0.32, m2, -0.16, 0.45, 0);
     dkBox(g, 0.04, 0.03, 0.32, m2, 0.16, 0.45, 0);
     [[-0.14, -0.13], [0.14, -0.13], [-0.14, 0.13], [0.14, 0.13]].forEach(([x, z]) => dkBox(g, 0.035, 0.32, 0.035, m2, x, 0.16, z));
   } else if (o.k === 'holzbank') {
-    dkBox(g, 1.06, 0.06, 0.34, m1, 0, 0.34, 0);
-    dkBox(g, 1.04, 0.18, 0.04, m1, 0, 0.56, -0.15);
-    dkBox(g, 0.06, 0.34, 0.28, m2, -0.44, 0.17, 0);
-    dkBox(g, 0.06, 0.34, 0.28, m2, 0.44, 0.17, 0);
-    dkBox(g, 0.05, 0.26, 0.04, m2, -0.44, 0.46, -0.15);
-    dkBox(g, 0.05, 0.26, 0.04, m2, 0.44, 0.46, -0.15);
+    if (rk === 'jp') {
+      // Niedrige Engawa-Bank ohne Lehne
+      dkBox(g, 1.12, 0.055, 0.38, m1, 0, 0.28, 0);
+      [-0.44, 0.44].forEach((x) => { dkBox(g, 0.07, 0.28, 0.3, m2, x, 0.14, 0); });
+      dkBox(g, 0.86, 0.04, 0.06, m2, 0, 0.12, 0);
+    } else if (rk === 'lig') {
+      // Ligurische Steinbank mit massiven Sockeln
+      dkBox(g, 1.12, 0.09, 0.38, m1, 0, 0.34, 0);
+      dkBox(g, 0.16, 0.30, 0.30, m2, -0.38, 0.15, 0);
+      dkBox(g, 0.16, 0.30, 0.30, m2, 0.38, 0.15, 0);
+    } else {
+      // Moderne Lärchenholz-Stahl-Bank
+      dkBox(g, 1.06, 0.06, 0.34, m1, 0, 0.34, 0);
+      dkBox(g, 1.04, 0.18, 0.04, m1, 0, 0.56, -0.15);
+      dkBox(g, 0.06, 0.34, 0.28, m2, -0.44, 0.17, 0);
+      dkBox(g, 0.06, 0.34, 0.28, m2, 0.44, 0.17, 0);
+      dkBox(g, 0.05, 0.26, 0.04, m2, -0.44, 0.46, -0.15);
+      dkBox(g, 0.05, 0.26, 0.04, m2, 0.44, 0.46, -0.15);
+    }
   } else if (o.k === 'metalltisch') {
     dkCyl(g, 0.38, 0.38, 0.045, 10, m1, 0, 0.52, 0);
     dkCyl(g, 0.045, 0.055, 0.5, 8, m2, 0, 0.26, 0);
@@ -98,6 +139,33 @@ const buildDekoMesh = (o) => {
     dkCyl(g, 0.035, 0.04, 1.38, 8, m1, 0, 0.71, -0.18);
     dkBox(g, 0.04, 0.04, 0.28, m1, 0, 1.38, -0.05);
     dkCyl(g, 0.09, 0.04, 0.06, 8, m2, 0, 1.33, 0.08);
+  } else if (o.k === 'regal') {
+    [[-0.36, -0.14], [0.36, -0.14], [-0.36, 0.14], [0.36, 0.14]].forEach(([x, z]) => dkBox(g, 0.035, 0.92, 0.035, m1, x, 0.46, z));
+    [0.14, 0.46, 0.78].forEach((y) => dkBox(g, 0.76, 0.035, 0.3, m2, 0, y, 0));
+    dkCyl(g, 0.055, 0.04, 0.1, 8, dkMat('#b86c43'), -0.18, 0.85, 0);
+    dkCyl(g, 0.045, 0.035, 0.08, 8, dkMat('#b86c43'), 0.05, 0.52, 0.02);
+  } else if (o.k === 'brunnen') {
+    if (rk === 'lig') {
+      // Runder Trockensteinbrunnen (Pozzo) mit Eisenbogen
+      dkCyl(g, 0.44, 0.46, 0.56, 12, m1, 0, 0.28, 0);
+      dkCyl(g, 0.33, 0.33, 0.04, 10, dkMat('#385763'), 0, 0.55, 0);
+      dkBox(g, 0.04, 0.62, 0.04, m2, -0.36, 0.86, 0);
+      dkBox(g, 0.04, 0.62, 0.04, m2, 0.36, 0.86, 0);
+      dkBox(g, 0.78, 0.04, 0.04, m2, 0, 1.16, 0);
+    } else if (rk === 'jp') {
+      // Überdachter Zedern-Brunnen (Ido)
+      dkBox(g, 0.72, 0.52, 0.72, m1, 0, 0.26, 0);
+      dkBox(g, 0.54, 0.04, 0.54, dkMat('#385763'), 0, 0.51, 0);
+      dkBox(g, 0.05, 0.68, 0.05, m1, -0.31, 0.85, 0);
+      dkBox(g, 0.05, 0.68, 0.05, m1, 0.31, 0.85, 0);
+      dkBox(g, 0.96, 0.06, 0.84, m2, 0, 1.22, 0);
+    } else {
+      // Gusseiserne Schwengelpumpe auf Steinplatte
+      dkBox(g, 0.56, 0.08, 0.56, m2, 0, 0.04, 0);
+      dkCyl(g, 0.065, 0.085, 0.92, 8, m1, 0, 0.52, 0);
+      dkBox(g, 0.045, 0.045, 0.26, m1, 0, 0.74, 0.14);
+      dkBox(g, 0.035, 0.34, 0.035, m1, 0, 0.82, -0.14, 0.35);
+    }
   }
   g.position.set(o.x, 0, o.z);
   g.rotation.y = (o.r || 0) * Math.PI / 2;

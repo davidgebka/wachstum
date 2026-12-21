@@ -96,7 +96,9 @@ const hedgeDialog = (side0) => {
   let kind = 'wild', side = side0 && free.includes(side0) ? side0 : free[0];
   if (!side) { toast('An allen Seiten wächst schon eine Hecke.'); return; }
   const draw = (el) => {
-    el.querySelector('#hedgeOpts').innerHTML = '<div class="pondKinds">' + Object.entries(HEDGE).map(([k, K]) => '<button data-hk="' + k + '" aria-pressed="' + (kind === k) + '"><b>' + K.n + '</b><span>' + K.t + '</span></button>').join('') + '</div>'
+    const hOk = (REG && Array.isArray(REG.hedges) && REG.hedges.length) ? REG.hedges : Object.keys(HEDGE);
+    if (!hOk.includes(kind)) kind = hOk[0];
+    el.querySelector('#hedgeOpts').innerHTML = '<div class="pondKinds">' + Object.entries(HEDGE).filter(([k]) => hOk.includes(k)).map(([k, K]) => '<button data-hk="' + k + '" aria-pressed="' + (kind === k) + '"><b>' + K.n + '</b><span>' + K.t + '</span></button>').join('') + '</div>'
       + '<div class="chrRow"><span>Seite</span><div class="chrOpts">' + free.map((s) => '<button class="chipb" data-hs="' + s + '" aria-pressed="' + (side === s) + '">' + HSIDE[s] + '</button>').join('') + '</div></div>'
       + '<div class="note" id="hedgeShade">' + esc(hedgeSideTxt(side, kind)) + '</div>';
     el.querySelectorAll('[data-hk]').forEach((b) => { b.onclick = () => { kind = b.dataset.hk; draw(el); }; });

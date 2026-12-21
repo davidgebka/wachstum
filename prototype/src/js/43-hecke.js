@@ -11,7 +11,19 @@ const HEDGE = {
   hainbuche: { n: 'Hainbuchenhecke', h0: 0.8, rate: 0.45, max: 3.5, cut: 1.8, leaf: [110, 295], winter: 0.7,
     t: 'Dicht und schnittverträglich. Das braune Laub bleibt bis zum Frühjahr hängen, so ist die Hecke auch im Winter Sichtschutz und Unterschlupf.' },
   liguster: { n: 'Ligusterhecke', h0: 0.6, rate: 0.4, max: 3.0, cut: 1.6, leaf: [100, 330], bloom: [165, 195], berry: [260, 350], winter: 0.5,
-    t: 'Wintergrün, im Juni duftende weiße Blüten für Bienen, im Herbst schwarze Beeren für Vögel (für Menschen giftig).' }
+    t: 'Wintergrün, im Juni duftende weiße Blüten für Bienen, im Herbst schwarze Beeren für Vögel (für Menschen giftig).' },
+  kamelie: { n: 'Kamelienhecke (Tsubaki)', h0: 0.7, rate: 0.35, max: 3.2, cut: 1.8, leaf: [1, 365], bloom: [60, 120], winter: 1,
+    t: 'Immergrüne japanische Kamelie (Tsubaki) mit leuchtenden Blüten im zeitigen Frühjahr. Dichter Windschutz für Tohoku.' },
+  tee: { n: 'Teehecke (Cha)', h0: 0.6, rate: 0.3, max: 1.8, cut: 1.2, leaf: [1, 365], bloom: [285, 325], winter: 1,
+    t: 'Kompakter Teestrauch, traditionell in niedrigen runden Hecken geschnitten. Blüht weiß im Spätherbst.' },
+  azalee: { n: 'Azaleenhecke (Tsutsuji)', h0: 0.55, rate: 0.32, max: 1.6, cut: 1.0, leaf: [1, 365], bloom: [120, 165], winter: 0.9,
+    t: 'Formgeschnittene japanische Garten-Azalee mit dichter rosa-roter Mai-Blüte.' },
+  rosmarin: { n: 'Rosmarinhecke', h0: 0.55, rate: 0.35, max: 1.5, cut: 1.1, leaf: [1, 365], bloom: [80, 150], winter: 1,
+    t: 'Trockenheitsfeste, duftende Hecke entlang der ligurischen Trockenmauer. Beliebt bei Wildbienen.' },
+  oleander: { n: 'Oleanderhecke', h0: 0.75, rate: 0.45, max: 2.8, cut: 1.8, leaf: [1, 365], bloom: [155, 255], winter: 1,
+    t: 'Mediterraner Dauerblüher für sonnige Terrassenkanten (alle Pflanzenteile giftig).' },
+  zypresse: { n: 'Zypressenhecke', h0: 1.0, rate: 0.5, max: 4.0, cut: 2.4, leaf: [1, 365], winter: 1,
+    t: 'Hoher, schlanker Windschutz gegen die Tramontana, typisch für ligurische Hänge.' }
 };
 const HSIDE = { N: 'Norden', W: 'Westen', O: 'Osten', S: 'Süden' }, HNORM = { N: [0, -1], S: [0, 1], W: [-1, 0], O: [1, 0] };
 // Strecke einer Hecke: Mitte des Pflanzstreifens 0,3 m außerhalb des Rasens; Rasen ist um (0, −0,2) zentriert

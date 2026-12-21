@@ -140,7 +140,7 @@ const lblBox = $('#bedLbls');
 // Beschriftungen neu, sobald sich die Beete ändern (Löschen, Hinzufügen, Umbenennen)
 let lbls = [];
 const buildLbls = () => {
-  lblBox.innerHTML = BEDS.map((b) => '<button class="bedLbl" data-bed="' + b.n + '">Beet ' + esc(b.id) + '<small>' + esc(b.title) + '</small></button>').join('');
+  lblBox.innerHTML = BEDS.map((b) => '<button class="bedLbl" data-bed="' + b.n + '">' + (b.title ? esc(b.title) : 'Beet ' + esc(b.id)) + '</button>').join('');
   lbls = [...lblBox.children]; lbls.forEach((el) => { el.onclick = () => focusBed(+el.dataset.bed); });
 };
 buildLbls();

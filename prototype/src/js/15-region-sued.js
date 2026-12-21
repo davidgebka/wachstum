@@ -74,11 +74,18 @@ REGIONS.sued = {
   },
   // Regionale Requisitenfarben (A1, E18): jede Region wählt ihre Regentonnen-/Zisternenfarben selbst
   props: { barrel: '#3d6597', barrelRim: '#2a476d', scareCoats: ['#3d6597', '#3d862c', '#d45c2a', '#8c5530'], scareHats: ['#ecd49a', '#6e4226', '#2e6b22'] },
+  era: 'contemporary',
+  monobloc: true,
+  hedges: ['wild', 'hainbuche', 'liguster'],
+  well: 'pumpe',
   deko: {
     plastikstuhl: { n: 'Gartenstuhl', c: '#f2eee6', c2: '#cfc8b8' },
+    monobloc: { n: 'Weißer Monobloc', c: '#f4f2ec', c2: '#dbd6c8' },
     holzbank: { n: 'Holzbank', c: '#9e744c', c2: '#7a5636' },
     metalltisch: { n: 'Metalltisch', c: '#6f7c78', c2: '#4e5955' },
-    dusche: { n: 'Außendusche', c: '#c8b28e', c2: '#5f7078' }
+    dusche: { n: 'Außendusche', c: '#c8b28e', c2: '#5f7078' },
+    regal: { n: 'Stahl-Holz-Regal', c: '#7a8084', c2: '#a67c52' },
+    brunnen: { n: 'Schwengelpumpe', c: '#3f5246', c2: '#8a857b' }
   },
   chr: { hats: [] },
   // Umgebungsgeräusche (92-klang.js): ferne Dorfkirche und abends Grillen im Sommer

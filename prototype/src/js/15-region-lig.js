@@ -77,7 +77,7 @@ REGDEF.lig = (S) => ({
   },
   // Hütte: warmer Kalkputz / Ocker-Bruchstein, echtes Terrakotta-Dach (#b55d3a), grüne Fensterläden
   shed: {
-    wall: ['stein'], roof: ['sattel', 'pult'], cover: ['ziegel'], door: ['einfach', 'doppel'], win: ['klein', 'gross'],
+    wall: ['stein'], roof: ['sattel', 'pult'], cover: ['ziegel', 'ardesia'], door: ['einfach', 'doppel'], win: ['klein', 'gross'],
     col: {
       wall: ['#e4c28f', '#d9a88c', '#ead7b0', '#cfbfa3'],
       roof: ['#b55d3a', '#a35132', '#c4744c'],
@@ -113,11 +113,18 @@ REGDEF.lig = (S) => ({
     scareCoats: ['#d45c2a', '#f2e4c2', '#4c7a52', '#3d6597'],
     scareHats: ['#ecd49a', '#a6653e', '#5b4636']
   },
+  era: '1990s',
+  monobloc: true,
+  hedges: ['rosmarin', 'oleander', 'zypresse'],
+  well: 'pozzo',
   deko: {
     plastikstuhl: { n: 'Eisenstuhl', c: '#4b6658', c2: '#364a40' },
+    monobloc: { n: 'Sedia Monobloc', c: '#f4f2ec', c2: '#d8d2c4' },
     holzbank: { n: 'Steinbank', c: '#d8d0bc', c2: '#ada28c' },
     metalltisch: { n: 'Mosaiktisch', c: '#e0c094', c2: '#4b736c' },
-    dusche: { n: 'Mauerdusche', c: '#d4a36e', c2: '#6d827a' }
+    dusche: { n: 'Mauerdusche', c: '#d4a36e', c2: '#6d827a' },
+    regal: { n: 'Terrakotta-Regal', c: '#4b6658', c2: '#c4744c' },
+    brunnen: { n: 'Steinbrunnen (Pozzo)', c: '#cfc3a8', c2: '#4b5652' }
   },
   // Kleidung: Strohhut, Sonnenhut, Kappe, Regenkapuze + eigenes Standard-Outfit (docs/regionen/ligurien.txt Abschnitt 10)
   chr: {
@@ -341,6 +348,18 @@ REGDEF.lig = (S) => ({
     th_phone: ['Un\'occhiata veloce alle allerte meteo.', 'Una foto dei pomodori per il diario.', 'Basta schermo, torno tra le piante.'],
     th_mowed: ['Che profumo d\'erba appena tagliata!', 'Tutto in ordine sul terrazzo.'],
     th_watch: ['Ci penso io all\'orto.', 'Rilassati e guarda il mare.', 'Tutto sotto controllo sulle fasce!'],
-    rast_ende: ['Sta arrivando un temporale, rientriamo!']
+    rast_ende: ['Sta arrivando un temporale, rientriamo!'],
+    jacke_an: ['Metto la giacca impermeabile.', 'Cappuccio su, andiamo.', 'Con la giacca la pioggia non fa paura.'],
+    jacke_kalt: ['Brr, vado a prendere la giacca.', 'Fa freschino, meglio coprirsi.', 'Giacca pesante oggi.'],
+    jacke_aus: ['La giacca può tornare nel capanno.', 'Ah, si sta bene di nuovo.', 'È tornato il sole!']
+  },
+  listSep: ' e ',
+  cropNames: {
+    T: 'pomodori', b: 'basilico', a: 'carciofi', f: 'finocchi', e: 'melanzane', r: 'rosmarino',
+    o: 'origano', Y: 'zucchine', U: 'cetrioli', I: 'peperoni', H: 'piselli', B: 'fagioli',
+    A: 'bietole', S: 'insalata', E: 'lattuga', C: 'carote', Z: 'cipolle', L: 'porri',
+    D: 'ravanelli', N: 'spinaci', J: 'prezzemolo', M: 'fiori', R: 'fragole', t: 'timo',
+    s: 'salvia', m: 'menta', P: 'patate', Q: 'zucca', K: 'cavolo', X: 'aneto', V: 'barbabietole',
+    c: 'erba cipollina', d: 'daikon', y: 'edamame', i: 'shiso', n: 'cipollotto', g: 'komatsuna', G: 'sovescio', F: 'fave'
   }
 });

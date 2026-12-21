@@ -126,48 +126,63 @@ const weltMapSVG = (selK, pal) => {
     + '</svg>';
 };
 
-const weltDialog = (selK) => {
+const weltDialog = (selK, showMine, showInfo) => {
   const curK = selK || (typeof REGK !== 'undefined' ? REGK : 'sued');
   const sel = WELT_REG.find((r) => r.k === curK) || WELT_REG[0];
   const pal = weltPalette(sel.k);
   const selPlay = weltPlayable(sel);
   const selMeta = weltGardenMeta(sel.k);
   const badge = sel.status === 'gebaut' ? (selMeta.active ? 'Aktiver Garten' : 'Spielbar') : sel.status === 'wip' ? 'In Arbeit' : 'Geplant';
+  const infoOn = showInfo !== undefined ? showInfo : !showMine;
 
   const pStyle = '--wp0:' + pal[0] + ';--wp1:' + pal[1] + ';--wp2:' + pal[2] + ';--wp3:' + pal[3] + ';--wp4:' + pal[4];
   const swatches = '<span class="wkPal" title="5 Farben der Palette von ' + esc(sel.local) + '">'
     + pal.map((c) => '<i style="background:' + c + '" title="' + c + '"></i>').join('') + '</span>';
 
-  let h = '<div class="wkWrap" style="' + pStyle + '">';
-  h += '<div class="kicker">Weltatlas · Mercator & Regionen</div><h2 id="dlgT">Weltkarte & Meine Gärten</h2>';
-  h += weltMapSVG(sel.k, pal);
-  h += '<div class="wkLegRow"><div class="wkLeg"><span><i class="d is-act"></i>Aktiv</span><span><i class="d is-play"></i>Spielbar</span><span><i class="d is-wip"></i>In Arbeit</span><span><i class="d is-plan"></i>Geplant</span></div>' + swatches + '</div>';
-  h += '<div class="wkInfo"><div><b>' + esc(sel.local) + '</b> <span class="wkEra">' + esc(sel.de) + (sel.era && sel.era !== 'offen' ? ' · ' + esc(sel.era) : '') + '</span><p>' + esc(sel.note) + '</p></div>'
-    + '<span class="wkBadge ' + sel.status + '">' + badge + '</span></div>';
-  if (selPlay && !selMeta.active) {
-    h += '<div class="btnrow"><button class="btn" id="wkGo" data-k="' + sel.k + '">Zu ' + esc(sel.local) + ' wechseln</button></div>';
-  }
-
-  h += '<h3>Meine Gärten</h3><div class="wkList">';
+  let mineCards = '';
   WELT_REG.filter((r) => r.status !== 'geplant' || weltGardenMeta(r.k).saved).forEach((r) => {
     const m = weltGardenMeta(r.k), play = weltPlayable(r);
     const sub = m.active ? 'Jahr ' + m.year + ' · ' + season(m.day) + ' · ' + m.beds + ' Beete'
       : m.saved ? 'Gespeichert · Jahr ' + m.year + (m.beds ? ' · ' + m.beds + ' Beete' : '')
       : r.status === 'wip' ? 'Gerüst vorhanden — kommt als Nächstes'
       : 'Noch nicht gestartet';
-    h += '<button class="wkCard' + (m.active ? ' is-act' : '') + (r.k === sel.k ? ' sel' : '') + (play ? '' : ' dim') + '" data-wk="' + r.k + '">'
+    mineCards += '<button class="wkCard' + (m.active ? ' is-act' : '') + (r.k === sel.k ? ' sel' : '') + (play ? '' : ' dim') + '" data-wk="' + r.k + '">'
       + '<div><b>' + esc(r.local) + '</b><span>' + esc(sub) + '</span></div>'
       + '<em class="wkTag ' + r.status + '">' + (m.active ? 'Aktiv' : play ? 'Öffnen' : r.status === 'wip' ? 'In Arbeit' : 'Geplant') + '</em></button>';
   });
-  h += '</div></div>';
+
+  let h = '<div class="wkWrap" style="' + pStyle + '">';
+  h += '<div class="wkTop"><div><div class="kicker">Weltatlas · Mercator</div><h2 id="dlgT">Weltkarte</h2></div>'
+    + '<button class="btn ghost wkMineBtn" id="wkMineBtn" aria-expanded="' + (!!showMine) + '">' + (showMine ? 'Karte' : 'Meine Gärten') + '</button></div>';
+  h += '<div class="wkStage">' + weltMapSVG(sel.k, pal);
+  if (infoOn && !showMine) {
+    h += '<div class="wkPop wkInfoPop" role="region" aria-label="Regionsdetails">'
+      + '<button class="wkPopX" id="wkInfoX" aria-label="Details schließen">×</button>'
+      + '<div class="wkPopHead"><b>' + esc(sel.local) + '</b><span class="wkBadge ' + sel.status + '">' + badge + '</span></div>'
+      + '<div class="wkEra">' + esc(sel.de) + (sel.era && sel.era !== 'offen' ? ' · ' + esc(sel.era) : '') + ' ' + swatches + '</div>'
+      + '<p>' + esc(sel.note) + '</p>'
+      + (selPlay && !selMeta.active ? '<button class="btn wkGoBtn" id="wkGo" data-k="' + sel.k + '">Zu ' + esc(sel.local) + ' wechseln</button>' : '')
+      + '</div>';
+  }
+  if (showMine) {
+    h += '<div class="wkPop wkMinePop" role="region" aria-label="Meine Gärten">'
+      + '<div class="wkPopHead"><b>Meine Gärten</b><button class="wkPopX" id="wkMineX" aria-label="Meine Gärten schließen">×</button></div>'
+      + '<div class="wkList">' + mineCards + '</div></div>';
+  }
+  h += '</div>';
+  h += '<div class="wkLegRow"><div class="wkLeg"><span><i class="d is-act"></i>Aktiv</span><span><i class="d is-play"></i>Spielbar</span><span><i class="d is-wip"></i>In Arbeit</span><span><i class="d is-plan"></i>Geplant</span></div></div>';
+  h += '</div>';
 
   modal(h, (el) => {
     dlg.classList.add('wide');
     el.querySelectorAll('[data-wk]').forEach((node) => {
-      const pick = () => weltDialog(node.dataset.wk);
+      const pick = () => weltDialog(node.dataset.wk, false, true);
       node.onclick = pick;
       node.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } };
     });
+    const mb = el.querySelector('#wkMineBtn'); if (mb) mb.onclick = () => weltDialog(sel.k, !showMine, showMine);
+    const mx = el.querySelector('#wkMineX'); if (mx) mx.onclick = () => weltDialog(sel.k, false, true);
+    const ix = el.querySelector('#wkInfoX'); if (ix) ix.onclick = () => weltDialog(sel.k, false, false);
     const go = el.querySelector('#wkGo');
     if (go) go.onclick = () => switchRegion(go.dataset.k);
   }, () => dlg.classList.remove('wide'));
