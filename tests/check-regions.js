@@ -188,7 +188,18 @@ for (const [k, R] of Object.entries(REGIONS)) {
   }
 }
 
-// 4. Keine hartkodierten deutschen figDo()-Strings
+// 4. Weltkarten-Status (WELT_REG) muss zu REGIONS[k].wip passen
+const weltSrc = read('85n-weltkarte.js');
+const weltStatuses = Object.fromEntries(
+  [...weltSrc.matchAll(/\{\s*k:\s*'([a-z]+)'[^\n]*?status:\s*'([a-z]+)'/g)].map((m) => [m[1], m[2]])
+);
+for (const [k, R] of Object.entries(REGIONS)) {
+  if (!R.wip && weltStatuses[k] !== 'gebaut') {
+    bad(`${k}: live region has WELT_REG status '${weltStatuses[k] || 'missing'}' (expected 'gebaut')`);
+  }
+}
+
+// 5. Keine hartkodierten deutschen figDo()-Strings
 for (const f of fs.readdirSync(JS_DIR).filter((x) => x.endsWith('.js'))) {
   read(f).split('\n').forEach((ln, i) => {
     if (/\bfigDo\([^)]*['"][A-ZÄÖÜ]/.test(ln)) bad(`Hardcoded German figDo in ${f}:${i + 1}: ${ln.trim()}`);
