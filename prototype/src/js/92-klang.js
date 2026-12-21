@@ -2,14 +2,14 @@
 // Musik und Geräusche lassen sich getrennt schalten und regeln. Im Hintergrund-Tab ist alles still,
 // beim schnellen Vorspulen schweigen die Arbeitsgeräusche.
 const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
-let MUSB = null, MUSF = null, MUSIN = null; // Musik: Eingang → (trocken + Hall) → Filter → Lautstärke
+let MUSB = null, MUSF = null, MUSIN = null, MUSRV = null; // Musik: Eingang → (trocken + Hall) → Filter → Lautstärke
 const impulse = (sec) => { const n = Math.floor(AC.sampleRate * sec), b = AC.createBuffer(2, n, AC.sampleRate); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2.6); } return b; };
 const klInit = () => {
   sndInit(); if (!AC || MUSB) return;
   const comp = AC.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3; comp.connect(AC.destination);
   MUSB = AC.createGain(); MUSB.gain.value = 0; MUSB.connect(comp);
   MUSF = AC.createBiquadFilter(); MUSF.type = 'lowpass'; MUSF.frequency.value = 2600; MUSF.connect(MUSB);
-  MUSIN = AC.createGain(); MUSIN.connect(MUSF); const rv = AC.createConvolver(); rv.buffer = impulse(3.2); const rg = AC.createGain(); rg.gain.value = 0.42; MUSIN.connect(rv); rv.connect(rg); rg.connect(MUSF);
+  MUSIN = AC.createGain(); MUSIN.connect(MUSF); const rv = AC.createConvolver(); rv.buffer = impulse(3.2); const rg = AC.createGain(); rg.gain.value = 0.42; MUSRV = rg; MUSIN.connect(rv); rv.connect(rg); rg.connect(MUSF);
   NOISE = AC.createBuffer(1, AC.sampleRate, AC.sampleRate); const nd = NOISE.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
   klLoops();
 };
@@ -89,40 +89,78 @@ const MUSV = {
   med: { pad: padWarm, pluck: pluckMed, bell: bellMed, chord: 'triad' },
   jp: { pad: padWarm, pluck: pluckKoto, bell: bellFurin, chord: 'quartal' }
 };
+// Wetter- & Tageszeit-Einfluss auf die Musik (Regen, Schnee, Wind/Sturm, Hitze, Frost, Abend/Nacht)
+const musEnv = () => {
+  const rain = Math.max(0, Math.min(1, (typeof wxNow !== 'undefined' && wxNow.rain) || 0));
+  const snow = Math.max(0, Math.min(1, (typeof wxNow !== 'undefined' && wxNow.snow) || 0));
+  const cover = Math.max(0, Math.min(1, (typeof wxNow !== 'undefined' && wxNow.cover) || 0));
+  const eve = Math.max(0, Math.min(1, typeof eveK !== 'undefined' ? eveK : 0));
+  const q = typeof dI === 'function' ? dI(Math.floor(st.day)) : 0;
+  const tmax = typeof WX !== 'undefined' && WX && WX.tmax ? (WX.tmax[q] ?? 18) : 18;
+  const storm = !!(typeof WX !== 'undefined' && WX && WX.storm && WX.storm[q]);
+  const hot = !rain && !snow && tmax >= 29;
+  const frost = !rain && !snow && tmax <= 3;
+  const snowAmt = Math.max(snow, cover * 0.7);
+  // Filterfrequenz (dunkler bei Regen/Nacht, weich-kristallin bei Schnee, heller bei Frost/Hitze)
+  let cutoff = 2600;
+  if (rain > 0) cutoff -= 1450 * rain;
+  else if (snow > 0) cutoff -= 650 * snow;
+  if (eve > 0) cutoff = Math.min(cutoff, 2600 - 950 * eve) - 180 * eve;
+  if (hot) cutoff += 280;
+  if (frost) cutoff += 200;
+  if (storm) cutoff += Math.sin((AC ? AC.currentTime : 0) * 0.35) * 220;
+  cutoff = Math.max(950, Math.min(3100, cutoff));
+  // Hallanteil: dichter bei Regen, Schnee und Nacht
+  const reverb = Math.min(0.62, 0.42 + rain * 0.14 + snowAmt * 0.1 + eve * 0.1);
+  // Tempo, Dichte, Lautstärke
+  const bpmK = (1 - 0.1 * snowAmt) * (1 - 0.14 * eve) * (storm ? 1.08 : 1) * (hot ? 0.94 : 1);
+  const densK = (1 - 0.42 * rain) * (1 - 0.28 * snow) * (1 - 0.35 * eve);
+  const volK = 1 - 0.18 * eve;
+  const padK = (storm ? 1.18 : 1) * (eve > 0.2 ? 0.92 : 1);
+  const bassK = (hot ? 0.85 : 1) * (storm ? 1.12 : 1);
+  const bellP = rain > 0.25 ? 0 : 0.025 + snowAmt * 0.032 + (frost ? 0.018 : 0) + (eve > 0.4 ? 0.01 : 0);
+  const maxMel = eve > 0.45 ? 7 : snowAmt > 0.4 ? 10 : 11;
+  return { rain, snow, cover, snowAmt, eve, storm, hot, frost, cutoff, reverb, bpmK, densK, volK, padK, bassK, bellP, maxMel };
+};
 const musStep = (t) => {
-  const rm = regMusic(), V = MUSV[rm.voice] || MUSV.classic, sc = rm.scale, pn = rm.penta;
-  const M = musMood(), s = MUS.step, rain = !!wxNow.rain, beat = 60 / M.bpm;
+  const rm = regMusic(), V = MUSV[rm.voice] || MUSV.classic, sc = rm.scale, pn = rm.penta, E = musEnv();
+  const M = musMood(), s = MUS.step, beat = 60 / Math.max(36, M.bpm * E.bpmK);
   if (s % 16 === 0) { // neuer Akkord alle zwei Takte
     if (s % 64 === 0) MUS.prog = Math.floor(Math.random() * rm.progs.length);
     const pr = rm.progs[MUS.prog % rm.progs.length];
     MUS.ci = pr[(s / 16) % pr.length]; MUS.bar = s / 16;
     const deg = MUS.ci, iv = V.chord === 'quartal' ? [0, 4, 8] : [0, 2, 4];
     const chNotes = iv.map((k) => M.root - 12 + sc[(deg + k) % 7] + 12 * Math.floor((deg + k) / 7));
-    chNotes.forEach((m, i) => V.pad(m, t, beat * 8, i === 2 && V.chord === 'quartal' ? 0.012 : 0.022));
-    if (Math.random() < 0.5) V.pad(chNotes[0] + 14, t + beat * 2, beat * 6, 0.01);
-    V.pluck(chNotes[0] - 12, t, 0.09, 2.6);
-  } else if (s % 16 === 8 && Math.random() < 0.6) V.pluck(M.root - 24 + sc[MUS.ci % 7], t, 0.06, 2.2);
-  // Melodie: Zufallsweg über regionale Pentatonik, auf schweren Zählzeiten lieber Akkordtöne, jede vierte Phrase fast still
-  const quiet = MUS.bar % 8 === 7, p = (quiet ? 0.05 : M.p) * (rain ? 0.6 : 1) * (s % 2 ? 0.7 : 1.2);
+    chNotes.forEach((m, i) => V.pad(m, t, beat * 8, (i === 2 && V.chord === 'quartal' ? 0.012 : 0.022) * E.padK * E.volK));
+    if (Math.random() < (E.eve > 0.4 ? 0.3 : 0.5)) V.pad(chNotes[0] + 14, t + beat * 2, beat * 6, 0.01 * E.padK * E.volK);
+    V.pluck(chNotes[0] - 12, t, 0.09 * E.bassK * E.volK, 2.6);
+  } else if (s % 16 === 8 && Math.random() < (E.storm ? 0.8 : 0.6)) V.pluck(M.root - 24 + sc[MUS.ci % 7], t, 0.06 * E.bassK * E.volK, 2.2);
+  // Melodie: Zufallsweg über regionale Pentatonik, angepasst an Jahreszeit, Wetter & Tageszeit
+  const quiet = MUS.bar % 8 === 7, p = (quiet ? 0.05 : M.p) * E.densK * (s % 2 ? 0.7 : 1.2);
   if (Math.random() < p) {
-    MUS.mel = Math.max(0, Math.min(11, MUS.mel + [-2, -1, -1, 1, 1, 2, 0][Math.floor(Math.random() * 7)]));
+    MUS.mel = Math.max(0, Math.min(E.maxMel, MUS.mel + [-2, -1, -1, 1, 1, 2, 0][Math.floor(Math.random() * 7)]));
     let m = M.root + pn[MUS.mel % pn.length] + 12 * Math.floor(MUS.mel / pn.length);
+    if (E.eve > 0.55 && m > M.root + 12) m -= 12; // Nachts ruhigeres, tieferes Register
     if (s % 4 === 0) {
       const iv = V.chord === 'quartal' ? [0, 4] : [0, 2, 4];
       const ch = iv.map((k) => sc[(MUS.ci + k) % 7]);
       const pc = ((m - M.root) % 12 + 12) % 12;
       if (!ch.includes(pc)) m += 2 * (Math.random() < 0.5 ? 1 : -1);
     }
-    V.pluck(m, t + (Math.random() - 0.5) * 0.02, 0.05 + Math.random() * 0.035);
+    V.pluck(m, t + (Math.random() - 0.5) * 0.02, (0.05 + Math.random() * 0.035) * E.volK);
   }
-  if (Math.random() < 0.025 && !rain) V.bell(M.root + 24 + pn[Math.floor(Math.random() * pn.length)], t, 0.025);
+  if (Math.random() < E.bellP) {
+    const oct = E.snowAmt > 0.45 && Math.random() < 0.45 ? 36 : 24;
+    V.bell(M.root + oct + pn[Math.floor(Math.random() * pn.length)], t, (E.snowAmt > 0.35 ? 0.021 : 0.025) * E.volK);
+  }
   MUS.step++;
   return beat / 2;
 };
 const musTick = () => {
   if (!st.music || !MUSB || document.hidden || AC.state !== 'running') return;
-  const now = AC.currentTime; if (MUS.next < now - 0.2) MUS.next = now + 0.1;
-  MUSF.frequency.setTargetAtTime(wxNow.rain ? 1400 : 2600, now, 2);
+  const now = AC.currentTime, E = musEnv(); if (MUS.next < now - 0.2) MUS.next = now + 0.1;
+  MUSF.frequency.setTargetAtTime(E.cutoff, now, 1.5);
+  if (MUSRV) MUSRV.gain.setTargetAtTime(E.reverb, now, 2);
   while (MUS.next < now + 0.3) MUS.next += musStep(MUS.next);
 };
 
