@@ -3708,8 +3708,16 @@ REGDEF.lig = (S) => ({
     lawn: { w: 10.2, d: 5.2 },
     loc: 'genua',
     trees: [
-      Object.assign(tree0(), { id: 't1', x: -3.8, z: -1.45, art: 'zwetschge' }),
-      Object.assign(plum0(), { id: 't2', x: 3.95, z: -1.25, art: 'birne' })
+      Object.assign(plum0(), { id: 'O1', x: -3.8, z: -1.45 }),
+      Object.assign(tree0(), {
+        id: 'O2', art: 'birne', v: 'williams', ul: 'saem', x: 3.95, z: -1.25, py: 2016,
+        s: { age: 9, stim: 0, inoc: 0.4, pop: 0.5, mon: 0.3, G: [
+          { az: 0, a: 8, L: 1.8, d: 0.8, ws: 1, fw: 4, v: 'williams', bud: 1.0 },
+          { az: 75, a: 45, L: 1.15, d: 0.9, ws: 1, fw: 4, v: 'williams', bud: 1.0 },
+          { az: 195, a: 48, L: 1.2, d: 0.85, ws: 0, fw: 4, v: 'williams', bud: 1.0 },
+          { az: 300, a: 42, L: 1.1, d: 0.85, ws: 1, fw: 4, v: 'williams', bud: 1.0 }
+        ] }
+      })
     ],
     shed: {
       x: -2.25, z: -1.55,
