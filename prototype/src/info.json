@@ -1,13 +1,31 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.20",
+  "version": "0.22",
   "datum": "2026-12-21",
   "neu": [
-    "Überarbeitete Gärtnerin im weichen Papierschnitt-Stil: rundere Gesichts- und Haarformen, klarer Hals und Kragen, lebendige 3/4-Ansichten im Garten sowie sauber sitzende Mäntel, Latzhosen-Träger auf dem Rücken und Werkzeuge.",
-    "Hund und Katzen passen jetzt im selben Papierschnitt-Stil direkt zur Gärtnerin – mit weichen Bewegungen beim Gehen, Sitzen, Schlafen, Graben und Bauch-Streicheln sowie wählbaren Ohren, Ruten und Fellmustern.",
-    "Auch in Hock- und Grabposen bleiben Figuren und Werkzeuge sauber zusammengesetzt; neue Katalog-Optionen lassen sich künftig nach demselben Stil ergänzen."
+    "Neue spielbare Region: Ligurien (Liguria) ist auf der Weltkarte freigeschaltet! Dein Orto liegt auf einer Steinterrasse (fascia) mit Trockenmauer, ockerfarbenem Steinschuppen, Terrakotta-Dach und Meerhorizont.",
+    "Echte Mittelmeer-Mechanik: Zisterne (1.200 l) mit 80 % Dachabfluss und ohne unbegrenztes Leitungswasser — im trockenen Sommer wird Mulchen und sparsames Gießen wichtig. Klima jetzt auch für Imperia (neben Genua, Sanremo und La Spezia).",
+    "Voll lokalisiert: italienische Sprechblasen, Mokka-Pause mit Focaccia, Hund Lucky, Nachbarskatzen (Pesto, Oliva, Moka, Romeo), 9 ligurische Rezepte (u. a. Pesto alla genovese, Torta pasqualina, Farinata) und regionale Deko (Eisenstuhl, Steinbank, Mosaiktisch, Mauerdusche)."
   ],
   "frueher": [
+    {
+      "version": "0.21",
+      "datum": "2026-12-21",
+      "neu": [
+        "Weltkarte & „Meine Gärten“: Alle geplanten Regionen stehen jetzt in ihrer Landessprache auf der Papier-Weltkarte. Süddeutschland ist spielbar, Ligurien und 東北 (Tōhoku) sind als „In Arbeit“ vorgemerkt.",
+        "Neues Naturbuch mit vier Reitern: Vögel, Samentüten & Reiser, Rezepte und Ziele (gegliedert nach Können, Garten und Region).",
+        "Deko-Katalog im Garten: Weißer Plastikstuhl, Holzbank, Metalltisch und Außendusche lassen sich frei im Rasen aufstellen, drehen, umsetzen und abbauen — mit regionalen Varianten und gemeinsamer Freischaltung im Profil."
+      ]
+    },
+    {
+      "version": "0.20",
+      "datum": "2026-12-21",
+      "neu": [
+        "Überarbeitete Gärtnerin im weichen Papierschnitt-Stil: rundere Gesichts- und Haarformen, klarer Hals und Kragen, lebendige 3/4-Ansichten im Garten sowie sauber sitzende Mäntel, Latzhosen-Träger auf dem Rücken und Werkzeuge.",
+        "Hund und Katzen passen jetzt im selben Papierschnitt-Stil direkt zur Gärtnerin – mit weichen Bewegungen beim Gehen, Sitzen, Schlafen, Graben und Bauch-Streicheln sowie wählbaren Ohren, Ruten und Fellmustern.",
+        "Auch in Hock- und Grabposen bleiben Figuren und Werkzeuge sauber zusammengesetzt; neue Katalog-Optionen lassen sich künftig nach demselben Stil ergänzen."
+      ]
+    },
     {
       "version": "0.19.5",
       "datum": "2026-12-21",

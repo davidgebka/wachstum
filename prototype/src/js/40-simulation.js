@@ -39,7 +39,8 @@ const LOCS = {
   genua: { n: 'Genua', lat: 44.41, lon: 8.93, reg: 'lig', clim: KLIMA.genua, pvm: [1.82, 2.5, 3.47, 4.25, 4.75, 5.22, 5.46, 4.88, 3.99, 2.74, 1.87, 1.57] }, sanremo: { n: 'Sanremo', lat: 43.82, lon: 7.78, reg: 'lig', clim: KLIMA.sanremo, pvm: [2.08, 2.82, 3.76, 4.52, 5.06, 5.46, 5.6, 5.14, 4.17, 3.1, 2.2, 1.88] },
   laspezia: { n: 'La Spezia', lat: 44.1, lon: 9.82, reg: 'lig', clim: KLIMA.laspezia, pvm: [1.68, 2.41, 3.42, 4.34, 4.87, 5.32, 5.52, 4.94, 4.0, 2.71, 1.77, 1.5] },
   tokio: { n: 'Tokio', lat: 35.68, lon: 139.69, reg: 'jp', clim: KLIMA.tokio, pvm: [2.99, 3.31, 3.68, 4.04, 4.11, 3.49, 3.56, 3.85, 3.12, 2.65, 2.52, 2.61] }, kyoto: { n: 'Kyōto', lat: 35.01, lon: 135.77, reg: 'jp', clim: KLIMA.kyoto, pvm: [2.6, 3.17, 3.83, 4.2, 4.25, 3.78, 3.57, 3.95, 3.37, 3.11, 2.69, 2.42] },
-  kanazawa: { n: 'Kanazawa', lat: 36.56, lon: 136.65, reg: 'jp', clim: KLIMA.kanazawa, pvm: [2.56, 3.3, 4.03, 4.42, 4.54, 4.17, 3.71, 3.88, 3.4, 3.12, 2.5, 2.13] }
+  kanazawa: { n: 'Kanazawa', lat: 36.56, lon: 136.65, reg: 'jp', clim: KLIMA.kanazawa, pvm: [2.56, 3.3, 4.03, 4.42, 4.54, 4.17, 3.71, 3.88, 3.4, 3.12, 2.5, 2.13] },
+  imperia: { n: 'Imperia', lat: 43.88, lon: 8.02, reg: 'lig', clim: KLIMA.imperia, pvm: [2.05, 2.78, 3.72, 4.48, 5.02, 5.44, 5.58, 5.10, 4.14, 3.06, 2.16, 1.84] }
 };
 // Jeder Standort gehört zu einer Region (R2). Hamburg, Berlin, Köln und Leipzig ziehen um, sobald es Norddeutschland gibt.
 Object.values(LOCS).forEach((l) => { l.reg = l.reg || 'sued'; });
@@ -244,7 +245,8 @@ const heapSim = () => {
 };
 const runSim = (o) => {
   o = o || {};
-  TANK = (GARD.ups && GARD.ups.tank500 ? 500 : TANK1) + (GARD.tank2 ? TANK1 : 0);
+  const regCap = typeof REG !== 'undefined' && REG && Number.isFinite(REG.waterCap) ? REG.waterCap : null;
+  TANK = (regCap != null ? regCap : (GARD.ups && GARD.ups.tank500 ? 500 : TANK1)) + (GARD.tank2 ? (regCap != null ? Math.round(regCap * 0.5) : TANK1) : 0);
   treesRun();
   POWER = powerSim();
   (o.bed != null ? BEDS[o.bed].cells : cells).forEach(pheno);
@@ -273,8 +275,19 @@ const runSim = (o) => {
   let crackD = GARD.crack != null && GARD.crack < y ? 0 : 999, crackNew = null;
   const capAt = (d) => (crackD <= d && !mends.some((m) => m >= crackD && m <= d) ? TANK - 0.6 * TANK1 : TANK); // gerissen hält eine Tonne nur noch 40 %
   let tank = Math.min(160, capAt(NSTART)), tapSum = 0, fromSum = 0, kp = 0, sp = 0;
-  const useTank = !hoseTap(), sprK = waterEff('sprenkler'), dripK = waterEff('tropf'); // mit Wasserhahn nimmt der Schlauch Leitungswasser (46-strom.js)
-  const give = (b, mm) => { let add = 0; b.cells.forEach((c) => { const q = idx.get(c); if (q == null) return; W[q] += mm; add += mm * CELLA; }); const ft = useTank ? Math.min(tank, add) : 0; tank -= ft; fromSum += ft; tapSum += add - ft; };
+  const noTap = !!(typeof REG !== 'undefined' && REG && REG.noTap);
+  const regRoof = typeof REG !== 'undefined' && REG && Number.isFinite(REG.roofCatch) ? REG.roofCatch : null;
+  const useTank = noTap || !hoseTap(), sprK = waterEff('sprenkler'), dripK = waterEff('tropf'); // mit Wasserhahn nimmt der Schlauch Leitungswasser (46-strom.js)
+  const give = (b, mm) => {
+    let need = 0; b.cells.forEach((c) => { if (idx.get(c) != null) need += mm * CELLA; });
+    if (noTap) {
+      const ft = Math.min(tank, need), f = need > 0 ? ft / need : 0;
+      tank -= ft; fromSum += ft;
+      b.cells.forEach((c) => { const q = idx.get(c); if (q != null) W[q] += mm * f; });
+      return;
+    }
+    let add = 0; b.cells.forEach((c) => { const q = idx.get(c); if (q == null) return; W[q] += mm; add += mm * CELLA; }); const ft = useTank ? Math.min(tank, add) : 0; tank -= ft; fromSum += ft; tapSum += add - ft;
+  };
   const hosts = beds.map((b) => [b.cells.some((c) => c.plan.some((p) => p.k === 'T')), b.cells.some((c) => c.plan.some((p) => p.k === 'P'))]);
   const slugOff = {}, digs = catDigs(), dug = new Set(digs.map((e) => e.k + '|' + e.d)), ddigs = dogDigs(), ddug = new Set(ddigs.map((e) => e.k + '|' + e.d)), tits = titsOn();
   const dmarks = dogMarks(), dmark = new Map(dmarks.map((e) => [e.k + '|' + e.d, e]));
@@ -288,7 +301,7 @@ const runSim = (o) => {
     // Krautfäule nach Hutton: Nacht ≥ 10 °C und ≥ 6 Stunden mit rF ≥ 90 %; zwei solche Tage hintereinander = Infektionsgefahr
     const tn = WX.tmin[d], hutton = tn >= 10 && WX.hum[d] >= 6, wet = WX.hum[d] >= 6 && tn >= 8 && tx <= 30;
     kp = kp * 0.5 + (hutton && d >= SE.huttonVon ? 1 : 0); sp = sp * 0.85 + (rain >= 2 && tx < 27 && d >= SE.schneckenNassVon && d <= SE.schneckenNassBis ? 1 : 0);
-    if (d >= tEmpty) tank = 0; else tank = Math.min(capAt(d), tank + rain * roofCatch());
+    if (d >= tEmpty) tank = 0; else tank = Math.min(capAt(d), tank + rain * (regRoof != null ? roofCatch() * regRoof : roofCatch()));
     if (crackD === 999 && d >= SE.frostTonneVon && d < tEmpty && tn <= -7 && tank > 0.5 * TANK) { crackD = crackNew = d; tank = Math.min(tank, capAt(d)); }
     (cmp[d] || []).forEach((e) => { const b = BEDS.find((x) => x.id === e.b); if (b) b.cells.forEach((c) => { const q = idx.get(c); if (q != null) pool[q] += 6; }); });
     // Grasschnitt als Mulch: frisch etwa 0,5 % N; eine dünne Schicht (2–3 cm) hält etwa vier Wochen, bremst die Verdunstung wie Stroh
@@ -313,7 +326,7 @@ const runSim = (o) => {
       if (drip && tank > 0) { const L = mm * b.cells.length * CELLA * dripK, ft = Math.min(tank, L), f = ft / L; tank -= ft; fromSum += ft; b.cells.forEach((c) => { const q = idx.get(c); if (q != null) W[q] += mm * f; }); mm *= 1 - f; }
       // Sprenkler: gießt von oben, nimmt erst Tonnenwasser (mit Pumpe), dann Leitungswasser; mehr Verlust, nasse Blätter (b._spr)
       if (spr && mm > 0.01) {
-        const L = mm * b.cells.length * CELLA * sprK, tk = useTank && pumpOk ? Math.min(tank, L) : 0, lt = hahnOn() ? L - tk : 0, f = (tk + lt) / L;
+        const L = mm * b.cells.length * CELLA * sprK, tk = useTank && pumpOk ? Math.min(tank, L) : 0, lt = !noTap && hahnOn() ? L - tk : 0, f = (tk + lt) / L;
         tank -= tk; fromSum += tk; tapSum += lt; if (f > 0) { b._spr = 1; if (!dry) sprB[bix.get(b)][d] = 1; b.cells.forEach((c) => { const q = idx.get(c); if (q != null) W[q] += mm * f; }); mm *= 1 - f; }
       }
       if (autoWater && mm > 0.01) give(b, mm);

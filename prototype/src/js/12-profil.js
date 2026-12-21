@@ -6,6 +6,9 @@ const PKEY = 'wachstum-profil';
 const PROF = ['mode', 'chr', 'chrAuto', 'tour', 'sound', 'music', 'vol', 'follow', 'watch', 'sheetMin', 'wheelMin', 'infoSeen', 'wAsk', 'gloss', 'tut'];
 const PROFILE = (() => {
   let p = null; try { p = JSON.parse(window.localStorage.getItem(PKEY) || 'null'); } catch (e) { p = null; }
-  return { reg: p && typeof p.reg === 'string' && /^[a-z]{2,8}$/.test(p.reg) ? p.reg : 'sued', st: p && p.st && typeof p.st === 'object' && !Array.isArray(p.st) ? p.st : null };
+  const u = p && p.unlocks && typeof p.unlocks === 'object' && !Array.isArray(p.unlocks)
+    ? { allFree: !!p.unlocks.allFree, items: p.unlocks.items && typeof p.unlocks.items === 'object' && !Array.isArray(p.unlocks.items) ? p.unlocks.items : {} }
+    : { allFree: !!(p && p.st && (p.st.tut === null || p.st.year > 1)), items: {} };
+  return { reg: p && typeof p.reg === 'string' && /^[a-z]{2,8}$/.test(p.reg) ? p.reg : 'sued', st: p && p.st && typeof p.st === 'object' && !Array.isArray(p.st) ? p.st : null, unlocks: u };
 })();
 const gardKey = (r) => (r === 'sued' ? 'wachstum-prototyp-v1' : 'wachstum-garten-' + r);

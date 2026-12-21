@@ -491,6 +491,27 @@ body.cozy #brushBar{bottom:92px}
 }
 @media (max-width:600px){body:not(.cozy) .chips{position:absolute;left:0;top:212px;width:calc(100vw - 32px);max-width:none;margin:0;padding-right:24px}body:not(.cozy) #cube{width:80px;height:80px}}
 @media (max-width:380px){body.cozy #pausePill{bottom:84px}body.cozy #czVogel{bottom:136px}body.cozy #czKorb{padding:0 12px 0 8px;font-size:14px}}
+/* Etappe 4: D3 Weltkarte, A3 Deko-Katalog, R8 Naturbuch */
+.wkMap{width:100%;height:auto;border:1.5px solid var(--line);border-radius:10px;display:block;margin:8px 0 12px}
+.wkPin{cursor:pointer;outline:none}.wkPin .wkLbl{font-size:10.5px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#ebe6d6;stroke-width:3px;stroke-linejoin:round}.wkPin.dim .wkLbl{opacity:.65;font-weight:600}.wkPin.act .wkLbl{fill:#265432}
+.wkPin:focus-visible circle:last-of-type{stroke:#265432;stroke-width:3px}
+.wkInfo{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:rgba(255,255,255,.45);margin-bottom:10px}
+.wkInfo p{margin:4px 0 0;font-size:13px;color:var(--muted)}.wkEra{font-size:12px;color:var(--muted);margin-left:6px}
+.wkBadge,.wkTag{font-style:normal;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap;border:1px solid var(--line)}
+.wkBadge.gebaut,.wkTag.gebaut{background:#e1f0e3;color:#265432;border-color:#9cc2a2}.wkBadge.wip,.wkTag.wip{background:#f5efe0;color:#6e5d3a}.wkBadge.geplant,.wkTag.geplant{background:#efece4;color:#6f6a5f}
+.wkList{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:8px}
+.wkCard{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);text-align:left;cursor:pointer;min-height:52px}
+.wkCard b{display:block;font-size:14px}.wkCard span{display:block;font-size:12px;color:var(--muted)}.wkCard.act{border-color:#3f7a4d;background:#edf5ee}.wkCard.dim{opacity:.78}
+.dekoGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:10px 0 14px}
+.dekoCard{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel)}.dekoCard.lock{opacity:.72}
+.dekoCard>div{flex:1;min-width:0}.dekoCard b{display:block;font-size:14px}.dekoCard small{display:block;font-size:12px;color:var(--muted)}
+.dekoSw{width:28px;height:28px;border-radius:6px;border:3px solid;flex-shrink:0}
+.dekoPlaced{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.nbTabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px;border-bottom:1.5px solid var(--line);padding-bottom:8px}
+.nbTabs button{min-height:38px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font-weight:600;font-size:13px;cursor:pointer}
+.nbTabs button[aria-selected=true]{background:#3f7a4d;color:#fff;border-color:#3f7a4d}
+.nbSub{display:block;font-size:12px;color:var(--muted);margin:-4px 0 6px}
+@media (max-width:820px){.nbTabs button{min-height:44px}.wkCard{min-height:56px}.dekoCard .btn{min-height:44px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -582,7 +603,7 @@ body.cozy #brushBar{bottom:92px}
 <script>
 (() => {
 const $ = (s) => document.querySelector(s);
-const INFO = {"version": "0.20", "datum": "2026-12-21", "neu": ["Überarbeitete Gärtnerin im weichen Papierschnitt-Stil: rundere Gesichts- und Haarformen, klarer Hals und Kragen, lebendige 3/4-Ansichten im Garten sowie sauber sitzende Mäntel, Latzhosen-Träger auf dem Rücken und Werkzeuge.", "Hund und Katzen passen jetzt im selben Papierschnitt-Stil direkt zur Gärtnerin – mit weichen Bewegungen beim Gehen, Sitzen, Schlafen, Graben und Bauch-Streicheln sowie wählbaren Ohren, Ruten und Fellmustern.", "Auch in Hock- und Grabposen bleiben Figuren und Werkzeuge sauber zusammengesetzt; neue Katalog-Optionen lassen sich künftig nach demselben Stil ergänzen."], "frueher": [{"version": "0.19.5", "datum": "2026-12-21", "neu": ["Farbpalette „Standard“ bleibt nach dem Neuladen dauerhaft gespeichert statt auf „Siebdruck“ zurückzuspringen.", "Hinweise (Toasts) sitzen jetzt sauber über der Pinsel-/Platzierleiste, damit weder „Rückgängig“ noch „Ganze Reihe“ verdeckt werden; Meldungen nach dem Rundgang bleiben länger lesbar.", "Vesper-Pause der Gärtnerin hat wieder vier animierte Bilder; alle Knöpfe im Figuren-Editor sind auf schmalen Handys mindestens 44 × 44 px groß."]}, {"version": "0.19.4", "datum": "2026-12-21", "neu": ["Reifer Salat und Radieschen zeigen jetzt spätes Schossen und Samenstände, späte Buschbohnen herbstliches Vergilben.", "Ziele, Rezepte, Blütenmeldungen und Pflanzen-Metadaten sind jetzt offen pro Region erweiterbar – bereit für Weltkarte, Ligurien und Japan.", "Bessere Bedienbarkeit: ruhigere Screenreader-Ausgabe, „Esc“ schließt das Klangmenü mit Fokus-Rückkehr und ein Hinweis erscheint, falls der Browserspeicher voll ist."]}, {"version": "0.19.3", "datum": "2026-12-21", "neu": ["Abend- und Nachtlicht jetzt mit einem Tipp erreichbar: Mond-Knopf rechts oben neben „Folgen“ und „Klang“ (wechselt beim Planen automatisch zurück zum Tag).", "Bienen, Hummeln, Marienkäfer, Schnecken, Würmer und Falter sind im Beet-Zoom etwas größer und damit klarer im Detail zu erkennen."]}, {"version": "0.19.2", "datum": "2026-12-21", "neu": ["Menü „Darstellung“ aufgeräumt: übersichtliches Farbkarten-Raster mit Farbpunkten statt langer Knopfreihe.", "Beet-Beschriftungen weichen dem Kompasswürfel und den Knöpfen sauber aus (Desktop und Handy).", "Kleineres und schnelleres Spiel (rund 390 KB Altcode der früheren Puppe entfernt) sowie bessere Lesbarkeit auf schmalen Handys."]}, {"version": "0.19.1", "datum": "2026-12-21", "neu": ["Aufgabenkarten in „Gärtnern“ sind jetzt zweizeilig und deutlich besser lesbar – auch bei langen Baumpflege-Texten.", "Wetterangaben zeigen bei Frost/Schneewetter „Schnee“ statt „Regen“ und nutzen echte Minuszeichen (−).", "Rückblick-Dialog, Sprechblasen, Tier-Tipps, Samentüten und Auswahlleisten sprechen jetzt dieselbe klare Papier-Optik.", "Auf dem Handy sind alle sichtbaren Knöpfe mindestens 44 × 44 px groß (inkl. „?“-Hilfeknopf an den Aufgabenkarten)."]}, {"version": "0.19", "datum": "2026-12-20", "neu": ["Hybrid-Welt im Siebdruck-Stil: matte 3D-Bäume und -Hecken, tiefdunkle Kohlebeete, eine kühle Überdruck-Schattenfarbe und eine geschichtete Diorama-Platte ohne weiße Schnittkanten.", "Neue native 2D-Gärtnerin mit echtem Seitenprofil, Frisuren, Bärten, Brillen, Hüten (auch regional), Kleidung, Mustern, Schuhen und Werkzeuggürtel – sofort sichtbar in Vorschau und Spiel.", "Kräftige Pflanzen nach biologischer Logik (Keimblätter, Monokot-Speere, Knollen-Austrieb, Jungpflanzen, Stauden), flache 2D-Vogelscheuche (0,9 m), scharfe Tiere und Randbüschel entlang Beeten und Wegen als Mähsignal.", "Abend- und Nachtlicht mit Mond, Sternen, Glühwürmchen, leuchtendem Schuppenfenster und regionalen Hügelsilhouetten sowie ruhiger Papier-Oberfläche und Stempel-Kompasswürfel.", "Aufgeräumte Bedienung: Der Folgen-Knopf steuert nur noch die Kamera, das doppelte „Zuschauen“ ist weg (jetzt nur noch oben rechts in der Stufenwahl)."]}, {"version": "0.18", "datum": "2026-12-20", "neu": ["Ein neuer Look: Der ganze Garten sieht jetzt aus wie aus Papier geschnitten, mit flachen Farben und weichem Licht.", "Die Gärtnerin ist eine Papierpuppe mit neuen Bewegungen: Sie geht, kniet, gräbt, gießt und macht Pause.", "Katzen, Hund und Vögel sind neu gezeichnet, ebenso Gemüse, Blumen, Bäume, Hecken und die Wiese.", "Auf dem Handy läuft der Garten flüssiger.", "Neu unter „Mehr“: „Darstellung“ mit Stil (Papier oder die alte Zeichnung), Farbpaletten und der Stärke des Papierschnitts. Das Aussehen der Figur änderst du jetzt auch, indem du sie antippst."]}, {"version": "0.17", "datum": "2026-12-19", "neu": ["Drei Stufen zum Spielen: Zuschauen, Gärtnern und Planen. Ein neues Tutorial führt Schritt für Schritt durch den Garten und schaltet jeden Handgriff erst frei, wenn er dran ist.", "Wasserhahn am Schuppen und Sprenkler, dazu eine Pause (Vesper) für die Figur mit Sitzplatz, Spuren und Tieren.", "Lichterkette und Leiter sitzen richtig, der Schuppen lässt sich drehen. Im Süden leben jetzt Wolle, Willy, Bo, Nala und Luna.", "Regionen mit eigener Pflanzenwahl, Klima, Tieren und Haustieren: Süddeutschland, Ligurien und Japan.", "Aufgeräumte Bedienung: ein Weg zum Schließen und Öffnen, eine Zeitleiste, einheitliche Wörter und größere Tippflächen auf dem Handy."]}, {"version": "0.16", "datum": "2026-12-14", "neu": ["Neue Kulturen: Mangold, Erbse, Rote Bete, Paprika und Kräuter. Die Minze wuchert, die Erbse bringt Stickstoff in den Boden.", "Blattläuse am Obstbaum, von Ameisen gehütet. Ein Leimring am Stamm hält die Ameisen unten, dann räumen Meisen und Marienkäfer auf.", "Der Hund markiert Pflanzen am Beetrand. Ohne Regen oder Abspülen bekommen sie braune Spitzen. Seine Schwanzform ist wählbar.", "Hecke und Schuppen werfen Schatten, in der Sonnenansicht als Fläche auf dem Rasen. Der Schuppen lässt sich umsetzen.", "An der Werkbank entstehen Vogelscheuche und Nistkasten. Die Pumpe mit Schlauch ist ein eigener Ausbau, die Figur gießt dann mit dem Schlauch.", "Licht am Abend lockt Nachtfalter an, die dann beim Bestäuben fehlen. Warmweiß mit Zeitschaltuhr schont sie.", "Der Igel überwintert auch unter einer gewachsenen Wildhecke.", "Strom vom Schuppendach rechnet jetzt für jeden Standort mit den PVGIS-Werten, so geneigt wie das Pultdach.", "Der Knopf „Zuschauen“ ist auch während der ersten Schritte da. Wer ihn antippt, beendet die Anleitung und schaut zu."]}, {"version": "0.15", "datum": "2026-12-14", "neu": ["Dieser Info-Knopf: Version, Neuerungen und was als Nächstes kommt.", "Auf dem Handy lässt sich die untere Leiste wegklappen. Dann sieht man nur den Garten und kann zuschauen.", "Strom vom Schuppendach rechnet mit den Werten des EU-Rechners PVGIS für Ulm: im Sommer etwas weniger, im Winter etwas mehr.", "Elstern, Grünfinken, Blaumeisen und Buntspechte kommen öfter in den Garten, Spatzen und Schwalben etwas seltener, so wie bei der Stunde der Gartenvögel.", "Der Kürbis braucht weniger Stickstoff, passend zur Düngeverordnung."]}, {"version": "0.14", "datum": "2026-12-14", "neu": ["Gartenteich als Natur- oder Fischteich, mit Fröschen, Molchen und Libellen.", "Hecke und Wasserschale für die Vögel.", "Den Schuppen selbst gestalten und mit Zeit und Wetter bauen, dazu Werkbank, Werkzeugwand und große Regentonne.", "Strom vom Schuppendach mit Akku, Tropfschlauch, Springbrunnen, Lichterkette und einem Abend im Garten."]}, {"version": "0.13", "datum": "2026-12-14", "neu": ["Die Figur arbeitet sichtbar mit Spaten, Rechen, Gießkanne und Leiter.", "Neue Baumkronen, im Frühling mit Blüten."]}, {"version": "0.12", "datum": "2026-12-13", "neu": ["Ganze Reihe säen, Samentüten unten im Bild, Bäume mit Platzwahl pflanzen.", "Kompost, Regentonne und Schuppen lassen sich antippen.", "Gurke, Zucchini, Radieschen, Spinat, Petersilie und Dill.", "Vier Nachbarskatzen mit Charakter, Hund Fiete, Vogelscheuche und Netze gegen Amseln und Stare."]}], "geplant": ["Eine Weltkarte mit allen Gärten, Kleidung, Zielen und einem Naturbuch.", "Neue Regionen, eine nach der anderen: Ligurien, Japan (Tōhoku) und Island mit einem Gewächshaus.", "Später: Hühner, Laufenten und vielleicht Ziege oder Schaf; Frühbeet und Gewächshaus; Samen, Jungpflanzen oder veredelte Pflanzen kaufen."]};
+const INFO = {"version": "0.22", "datum": "2026-12-21", "neu": ["Neue spielbare Region: Ligurien (Liguria) ist auf der Weltkarte freigeschaltet! Dein Orto liegt auf einer Steinterrasse (fascia) mit Trockenmauer, ockerfarbenem Steinschuppen, Terrakotta-Dach und Meerhorizont.", "Echte Mittelmeer-Mechanik: Zisterne (1.200 l) mit 80 % Dachabfluss und ohne unbegrenztes Leitungswasser — im trockenen Sommer wird Mulchen und sparsames Gießen wichtig. Klima jetzt auch für Imperia (neben Genua, Sanremo und La Spezia).", "Voll lokalisiert: italienische Sprechblasen, Mokka-Pause mit Focaccia, Hund Lucky, Nachbarskatzen (Pesto, Oliva, Moka, Romeo), 9 ligurische Rezepte (u. a. Pesto alla genovese, Torta pasqualina, Farinata) und regionale Deko (Eisenstuhl, Steinbank, Mosaiktisch, Mauerdusche)."], "frueher": [{"version": "0.21", "datum": "2026-12-21", "neu": ["Weltkarte & „Meine Gärten“: Alle geplanten Regionen stehen jetzt in ihrer Landessprache auf der Papier-Weltkarte. Süddeutschland ist spielbar, Ligurien und 東北 (Tōhoku) sind als „In Arbeit“ vorgemerkt.", "Neues Naturbuch mit vier Reitern: Vögel, Samentüten & Reiser, Rezepte und Ziele (gegliedert nach Können, Garten und Region).", "Deko-Katalog im Garten: Weißer Plastikstuhl, Holzbank, Metalltisch und Außendusche lassen sich frei im Rasen aufstellen, drehen, umsetzen und abbauen — mit regionalen Varianten und gemeinsamer Freischaltung im Profil."]}, {"version": "0.20", "datum": "2026-12-21", "neu": ["Überarbeitete Gärtnerin im weichen Papierschnitt-Stil: rundere Gesichts- und Haarformen, klarer Hals und Kragen, lebendige 3/4-Ansichten im Garten sowie sauber sitzende Mäntel, Latzhosen-Träger auf dem Rücken und Werkzeuge.", "Hund und Katzen passen jetzt im selben Papierschnitt-Stil direkt zur Gärtnerin – mit weichen Bewegungen beim Gehen, Sitzen, Schlafen, Graben und Bauch-Streicheln sowie wählbaren Ohren, Ruten und Fellmustern.", "Auch in Hock- und Grabposen bleiben Figuren und Werkzeuge sauber zusammengesetzt; neue Katalog-Optionen lassen sich künftig nach demselben Stil ergänzen."]}, {"version": "0.19.5", "datum": "2026-12-21", "neu": ["Farbpalette „Standard“ bleibt nach dem Neuladen dauerhaft gespeichert statt auf „Siebdruck“ zurückzuspringen.", "Hinweise (Toasts) sitzen jetzt sauber über der Pinsel-/Platzierleiste, damit weder „Rückgängig“ noch „Ganze Reihe“ verdeckt werden; Meldungen nach dem Rundgang bleiben länger lesbar.", "Vesper-Pause der Gärtnerin hat wieder vier animierte Bilder; alle Knöpfe im Figuren-Editor sind auf schmalen Handys mindestens 44 × 44 px groß."]}, {"version": "0.19.4", "datum": "2026-12-21", "neu": ["Reifer Salat und Radieschen zeigen jetzt spätes Schossen und Samenstände, späte Buschbohnen herbstliches Vergilben.", "Ziele, Rezepte, Blütenmeldungen und Pflanzen-Metadaten sind jetzt offen pro Region erweiterbar – bereit für Weltkarte, Ligurien und Japan.", "Bessere Bedienbarkeit: ruhigere Screenreader-Ausgabe, „Esc“ schließt das Klangmenü mit Fokus-Rückkehr und ein Hinweis erscheint, falls der Browserspeicher voll ist."]}, {"version": "0.19.3", "datum": "2026-12-21", "neu": ["Abend- und Nachtlicht jetzt mit einem Tipp erreichbar: Mond-Knopf rechts oben neben „Folgen“ und „Klang“ (wechselt beim Planen automatisch zurück zum Tag).", "Bienen, Hummeln, Marienkäfer, Schnecken, Würmer und Falter sind im Beet-Zoom etwas größer und damit klarer im Detail zu erkennen."]}, {"version": "0.19.2", "datum": "2026-12-21", "neu": ["Menü „Darstellung“ aufgeräumt: übersichtliches Farbkarten-Raster mit Farbpunkten statt langer Knopfreihe.", "Beet-Beschriftungen weichen dem Kompasswürfel und den Knöpfen sauber aus (Desktop und Handy).", "Kleineres und schnelleres Spiel (rund 390 KB Altcode der früheren Puppe entfernt) sowie bessere Lesbarkeit auf schmalen Handys."]}, {"version": "0.19.1", "datum": "2026-12-21", "neu": ["Aufgabenkarten in „Gärtnern“ sind jetzt zweizeilig und deutlich besser lesbar – auch bei langen Baumpflege-Texten.", "Wetterangaben zeigen bei Frost/Schneewetter „Schnee“ statt „Regen“ und nutzen echte Minuszeichen (−).", "Rückblick-Dialog, Sprechblasen, Tier-Tipps, Samentüten und Auswahlleisten sprechen jetzt dieselbe klare Papier-Optik.", "Auf dem Handy sind alle sichtbaren Knöpfe mindestens 44 × 44 px groß (inkl. „?“-Hilfeknopf an den Aufgabenkarten)."]}, {"version": "0.19", "datum": "2026-12-20", "neu": ["Hybrid-Welt im Siebdruck-Stil: matte 3D-Bäume und -Hecken, tiefdunkle Kohlebeete, eine kühle Überdruck-Schattenfarbe und eine geschichtete Diorama-Platte ohne weiße Schnittkanten.", "Neue native 2D-Gärtnerin mit echtem Seitenprofil, Frisuren, Bärten, Brillen, Hüten (auch regional), Kleidung, Mustern, Schuhen und Werkzeuggürtel – sofort sichtbar in Vorschau und Spiel.", "Kräftige Pflanzen nach biologischer Logik (Keimblätter, Monokot-Speere, Knollen-Austrieb, Jungpflanzen, Stauden), flache 2D-Vogelscheuche (0,9 m), scharfe Tiere und Randbüschel entlang Beeten und Wegen als Mähsignal.", "Abend- und Nachtlicht mit Mond, Sternen, Glühwürmchen, leuchtendem Schuppenfenster und regionalen Hügelsilhouetten sowie ruhiger Papier-Oberfläche und Stempel-Kompasswürfel.", "Aufgeräumte Bedienung: Der Folgen-Knopf steuert nur noch die Kamera, das doppelte „Zuschauen“ ist weg (jetzt nur noch oben rechts in der Stufenwahl)."]}, {"version": "0.18", "datum": "2026-12-20", "neu": ["Ein neuer Look: Der ganze Garten sieht jetzt aus wie aus Papier geschnitten, mit flachen Farben und weichem Licht.", "Die Gärtnerin ist eine Papierpuppe mit neuen Bewegungen: Sie geht, kniet, gräbt, gießt und macht Pause.", "Katzen, Hund und Vögel sind neu gezeichnet, ebenso Gemüse, Blumen, Bäume, Hecken und die Wiese.", "Auf dem Handy läuft der Garten flüssiger.", "Neu unter „Mehr“: „Darstellung“ mit Stil (Papier oder die alte Zeichnung), Farbpaletten und der Stärke des Papierschnitts. Das Aussehen der Figur änderst du jetzt auch, indem du sie antippst."]}, {"version": "0.17", "datum": "2026-12-19", "neu": ["Drei Stufen zum Spielen: Zuschauen, Gärtnern und Planen. Ein neues Tutorial führt Schritt für Schritt durch den Garten und schaltet jeden Handgriff erst frei, wenn er dran ist.", "Wasserhahn am Schuppen und Sprenkler, dazu eine Pause (Vesper) für die Figur mit Sitzplatz, Spuren und Tieren.", "Lichterkette und Leiter sitzen richtig, der Schuppen lässt sich drehen. Im Süden leben jetzt Wolle, Willy, Bo, Nala und Luna.", "Regionen mit eigener Pflanzenwahl, Klima, Tieren und Haustieren: Süddeutschland, Ligurien und Japan.", "Aufgeräumte Bedienung: ein Weg zum Schließen und Öffnen, eine Zeitleiste, einheitliche Wörter und größere Tippflächen auf dem Handy."]}, {"version": "0.16", "datum": "2026-12-14", "neu": ["Neue Kulturen: Mangold, Erbse, Rote Bete, Paprika und Kräuter. Die Minze wuchert, die Erbse bringt Stickstoff in den Boden.", "Blattläuse am Obstbaum, von Ameisen gehütet. Ein Leimring am Stamm hält die Ameisen unten, dann räumen Meisen und Marienkäfer auf.", "Der Hund markiert Pflanzen am Beetrand. Ohne Regen oder Abspülen bekommen sie braune Spitzen. Seine Schwanzform ist wählbar.", "Hecke und Schuppen werfen Schatten, in der Sonnenansicht als Fläche auf dem Rasen. Der Schuppen lässt sich umsetzen.", "An der Werkbank entstehen Vogelscheuche und Nistkasten. Die Pumpe mit Schlauch ist ein eigener Ausbau, die Figur gießt dann mit dem Schlauch.", "Licht am Abend lockt Nachtfalter an, die dann beim Bestäuben fehlen. Warmweiß mit Zeitschaltuhr schont sie.", "Der Igel überwintert auch unter einer gewachsenen Wildhecke.", "Strom vom Schuppendach rechnet jetzt für jeden Standort mit den PVGIS-Werten, so geneigt wie das Pultdach.", "Der Knopf „Zuschauen“ ist auch während der ersten Schritte da. Wer ihn antippt, beendet die Anleitung und schaut zu."]}, {"version": "0.15", "datum": "2026-12-14", "neu": ["Dieser Info-Knopf: Version, Neuerungen und was als Nächstes kommt.", "Auf dem Handy lässt sich die untere Leiste wegklappen. Dann sieht man nur den Garten und kann zuschauen.", "Strom vom Schuppendach rechnet mit den Werten des EU-Rechners PVGIS für Ulm: im Sommer etwas weniger, im Winter etwas mehr.", "Elstern, Grünfinken, Blaumeisen und Buntspechte kommen öfter in den Garten, Spatzen und Schwalben etwas seltener, so wie bei der Stunde der Gartenvögel.", "Der Kürbis braucht weniger Stickstoff, passend zur Düngeverordnung."]}, {"version": "0.14", "datum": "2026-12-14", "neu": ["Gartenteich als Natur- oder Fischteich, mit Fröschen, Molchen und Libellen.", "Hecke und Wasserschale für die Vögel.", "Den Schuppen selbst gestalten und mit Zeit und Wetter bauen, dazu Werkbank, Werkzeugwand und große Regentonne.", "Strom vom Schuppendach mit Akku, Tropfschlauch, Springbrunnen, Lichterkette und einem Abend im Garten."]}, {"version": "0.13", "datum": "2026-12-14", "neu": ["Die Figur arbeitet sichtbar mit Spaten, Rechen, Gießkanne und Leiter.", "Neue Baumkronen, im Frühling mit Blüten."]}, {"version": "0.12", "datum": "2026-12-13", "neu": ["Ganze Reihe säen, Samentüten unten im Bild, Bäume mit Platzwahl pflanzen.", "Kompost, Regentonne und Schuppen lassen sich antippen.", "Gurke, Zucchini, Radieschen, Spinat, Petersilie und Dill.", "Vier Nachbarskatzen mit Charakter, Hund Fiete, Vogelscheuche und Netze gegen Amseln und Stare."]}], "geplant": ["Eine Weltkarte mit allen Gärten, Kleidung, Zielen und einem Naturbuch.", "Neue Regionen, eine nach der anderen: Ligurien, Japan (Tōhoku) und Island mit einem Gewächshaus.", "Später: Hühner, Laufenten und vielleicht Ziege oder Schaf; Frühbeet und Gewächshaus; Samen, Jungpflanzen oder veredelte Pflanzen kaufen."]};
 // ---------- Stil-Schicht (C2b): benannte Farben, Zahlen und Materialien je Stil ----------
 // Der heutige Look ist der Stil „klassisch“. Die Regionspakete tragen weiter ihre eigenen Boden- und Szenenfarben
 // (sie gewinnen); der Stil liefert die Rückfallwerte und alles, was fest im Code stand. Umschalten nur intern (REG.style).
@@ -2060,14 +2081,14 @@ const PUP_KAT = (() => {
     beard: mk({ keiner: { n: 'keiner' }, stoppel: { n: 'Stoppel' }, schnurrbart: { n: 'Schnurrbart' }, spitzbart: { n: 'Spitzbart' }, vollbart: { n: 'Vollbart' } }),
     glasses: mk({ keine: { n: 'keine' }, rund: { n: 'rund' }, eckig: { n: 'eckig' } }),
     hat: mk({
-      keiner: { n: 'keiner', full: false },
-      stroh: { n: 'Strohhut', full: true },
-      muetze: { n: 'Mütze', full: true },
-      sonne: { n: 'Sonnenhut', full: true },
-      kranz: { n: 'Kranz', full: false },
-      kappe: { n: 'Kappe', full: true },
-      kapuze: { n: 'Kapuze', full: true },
-      sugegasa: { n: 'Sugegasa', full: true, region: 'jp' },
+      keiner: { n: 'keiner', full: false, origin: 'Grundausstattung' },
+      stroh: { n: 'Strohhut', full: true, origin: 'Süddeutschland' },
+      muetze: { n: 'Mütze', full: true, origin: 'Grundausstattung' },
+      sonne: { n: 'Sonnenhut', full: true, origin: 'Ziel / Sommer' },
+      kranz: { n: 'Kranz', full: false, origin: 'Ziel / Blüte' },
+      kappe: { n: 'Kappe', full: true, origin: 'Grundausstattung' },
+      kapuze: { n: 'Kapuze', full: true, origin: 'Regenwetter' },
+      sugegasa: { n: 'Sugegasa', full: true, region: 'jp', origin: '東北 (Tōhoku)', unlock: 'hat:sugegasa' },
     }),
     top: mk({ tee: { n: 'Shirt' }, hemd: { n: 'Hemd' }, pulli: { n: 'Pullover', long: true }, regen: { n: 'Regenjacke', long: true, coat: true }, winter: { n: 'Wintermantel', long: true, coat: true } }),
     pattern: mk({ uni: { n: 'uni' }, streifen: { n: 'Streifen' }, karo: { n: 'Karo' } }),
@@ -3486,7 +3507,10 @@ const PKEY = 'wachstum-profil';
 const PROF = ['mode', 'chr', 'chrAuto', 'tour', 'sound', 'music', 'vol', 'follow', 'watch', 'sheetMin', 'wheelMin', 'infoSeen', 'wAsk', 'gloss', 'tut'];
 const PROFILE = (() => {
   let p = null; try { p = JSON.parse(window.localStorage.getItem(PKEY) || 'null'); } catch (e) { p = null; }
-  return { reg: p && typeof p.reg === 'string' && /^[a-z]{2,8}$/.test(p.reg) ? p.reg : 'sued', st: p && p.st && typeof p.st === 'object' && !Array.isArray(p.st) ? p.st : null };
+  const u = p && p.unlocks && typeof p.unlocks === 'object' && !Array.isArray(p.unlocks)
+    ? { allFree: !!p.unlocks.allFree, items: p.unlocks.items && typeof p.unlocks.items === 'object' && !Array.isArray(p.unlocks.items) ? p.unlocks.items : {} }
+    : { allFree: !!(p && p.st && (p.st.tut === null || p.st.year > 1)), items: {} };
+  return { reg: p && typeof p.reg === 'string' && /^[a-z]{2,8}$/.test(p.reg) ? p.reg : 'sued', st: p && p.st && typeof p.st === 'object' && !Array.isArray(p.st) ? p.st : null, unlocks: u };
 })();
 const gardKey = (r) => (r === 'sued' ? 'wachstum-prototyp-v1' : 'wachstum-garten-' + r);
 // ---------- Kennungen: jede Funktion, die das Tutorial einführt, hat eine Kennung (docs/11-roadmap.md, D4) ----------
@@ -3523,6 +3547,83 @@ const kennEls = (k, ziel) => (KENN[k] ? KENN[k][ziel ? 'ziel' : 'el'].flatMap((s
 const kennZiel = (k) => { const K = KENN[k]; if (!K) return null; for (const s of K.ziel) { const e = [...document.querySelectorAll(s)].find((x) => x.getClientRects().length); if (e) return e; } return null; };
 // Tutorialfeld aus Speicher oder Datei prüfen: sonst null = alles frei
 const sanTut = (t) => (t && typeof t === 'object' && Number.isInteger(t.i) && t.i >= 0 && t.i < 8 && Array.isArray(t.fr) ? Object.assign({ i: t.i, fr: t.fr.filter((k) => KENN[k]) }, t.v === 'fresh' ? { v: 'fresh' } : {}) : null);
+// ---------- R8 Gemeinsames Freischalt-System im Profil (docs/11-roadmap.md, D3/R8/A3) ----------
+// Ein einziger Mechanismus für Kleidung (PUP_KAT), Deko (DEKO_KAT) und Regionen.
+// Bestehende Standard-Einträge bleiben frei; neue Spezial-Stücke schalten sich über Ziele, Jahre oder Regionen frei.
+// Alte Spielstände erhalten automatisch `PROFILE.unlocks.allFree = true`.
+const UNLOCKS = {};
+const unlockReg = (id, def) => {
+  UNLOCKS[id] = Object.assign({ id, cat: 'deko', label: id, hint: '', defaultFree: true }, def || {});
+  return UNLOCKS[id];
+};
+// Kleidung & Deko-Sonderstücke (offen erweiterbar durch Regionen über unlockReg)
+unlockReg('hat:sugegasa', { cat: 'kleid', label: 'Sugegasa (Reishut)', hint: 'Tōhoku oder Jahr 2', defaultFree: false, year: 2, region: 'jp' });
+unlockReg('deko:dusche', { cat: 'deko', label: 'Außendusche', hint: 'Ab Jahr 2 oder nach „Zehn Kilo“', defaultFree: false, year: 2, goal: 'kg10' });
+unlockReg('deko:metalltisch', { cat: 'deko', label: 'Metalltisch', hint: 'Nach der ersten Ernte', defaultFree: false, goal: 'ernte1' });
+unlockReg('deko:holzbank', { cat: 'deko', label: 'Holzbank', hint: 'Standard im Garten', defaultFree: true });
+unlockReg('deko:plastikstuhl', { cat: 'deko', label: 'Plastikstuhl', hint: 'Standard im Garten', defaultFree: true });
+
+const unlockMet = (rule) => {
+  if (!rule || rule.defaultFree) return true;
+  if (PROFILE && PROFILE.unlocks && PROFILE.unlocks.allFree) return true;
+  if (PROFILE && PROFILE.unlocks && PROFILE.unlocks.items && PROFILE.unlocks.items[rule.id]) return true;
+  const g = typeof st !== 'undefined' && st && st.goals ? st.goals : {};
+  if (rule.goal && g[rule.goal]) return true;
+  if (rule.year && typeof st !== 'undefined' && st && st.year >= rule.year) return true;
+  if (rule.region && typeof REGK !== 'undefined' && REGK === rule.region) return true;
+  return false;
+};
+const isFrei = (id) => {
+  const rule = UNLOCKS[id];
+  if (!rule) return true;
+  return unlockMet(rule);
+};
+const unlockHint = (id) => {
+  const rule = UNLOCKS[id];
+  return rule && rule.hint ? rule.hint : '';
+};
+const unlockGrant = (id, quiet) => {
+  if (!PROFILE || !PROFILE.unlocks) return false;
+  if (PROFILE.unlocks.items[id]) return false;
+  const y = typeof st !== 'undefined' && st ? st.year : 1;
+  const d = typeof st !== 'undefined' && st ? Math.floor(st.day) : 1;
+  PROFILE.unlocks.items[id] = [y, d];
+  if (!quiet && UNLOCKS[id] && typeof toast === 'function') toast('Freigeschaltet: ' + UNLOCKS[id].label);
+  if (typeof save === 'function') save();
+  return true;
+};
+const unlockCheckAll = () => {
+  let n = 0;
+  Object.values(UNLOCKS).forEach((rule) => {
+    if (!rule.defaultFree && !PROFILE.unlocks.items[rule.id] && unlockMet(rule) && !PROFILE.unlocks.allFree) {
+      if (unlockGrant(rule.id, true)) n++;
+    }
+  });
+  return n;
+};
+
+// Ziel-Kategorien (R8): Können, Garten, Region
+const GOAL_CATS = [
+  ['koennen', 'Können', 'Handgriffe, Planung, Sorten & Beobachtung'],
+  ['garten', 'Garten', 'Ausbau, Tiere, Vorrat & Ökosystem'],
+  ['region', 'Region', 'Jahreszeiten, Wetter & Besonderheiten']
+];
+const GOAL_CAT_MAP = {
+  plan: 'koennen', folge: 'koennen', pinsel: 'koennen', geiz: 'koennen', tagebuch: 'koennen',
+  folgefrei: 'koennen', samen: 'koennen', abhaken: 'koennen', schnitt: 'koennen', duenn: 'koennen',
+  veredelt: 'koennen', familie: 'koennen', fleiss: 'koennen', rezept1: 'koennen', rezepte: 'koennen',
+  vogel5: 'koennen', vogel12: 'koennen', vogel25: 'koennen',
+  ernte1: 'garten', tomate: 'garten', kg10: 'garten', kg40: 'garten', tonne: 'garten', tonne2: 'garten',
+  bienen: 'garten', igel0: 'garten', igel: 'garten', dach: 'garten', bauen: 'garten', katze: 'garten',
+  nest: 'garten', meisen: 'garten', korb: 'garten', korbT: 'garten', vorrat: 'garten', wunsch: 'garten',
+  baum: 'garten', obst1: 'garten', mauerbiene: 'garten', futterhaus: 'garten',
+  wetter: 'region', jahr2: 'region', winterfest: 'region', wintergast: 'region'
+};
+const goalCat = (g) => {
+  if (Array.isArray(g) && g[3]) return g[3];
+  const id = Array.isArray(g) ? g[0] : g;
+  return GOAL_CAT_MAP[id] || 'garten';
+};
 // ---------- Regionen: Rahmen (docs/10-regionen-umbau.md, R2) ----------
 // Alles, was an einer Gegend hängt, steht in einem Datenpaket je Region (15-region-<schlüssel>.js). Kulturen und Tiere lesen
 // nur vom aktiven Paket (REG, 15-region.js). Welche Region aktiv ist, steht im Profil (12-profil.js); jeder Standort in LOCS
@@ -3584,13 +3685,36 @@ REGDEF.jp = (S) => ({
   // kein Spätfrost-Spruch mit Eisheiligen, dafür der Pflaumenregen
   say: { th_spr: { del: ['Nach den Eisheiligen dürfen die Tomaten raus.'], add: ['Bald kommt der Pflaumenregen.', 'Nach dem Pflaumenregen geht es erst richtig los.'] } }
 });
-// ---------- Regionen-Paket Ligurien (Gerüst, R7) ----------
-// Nur Bild und Klang von R7 sind Ligurien; alles andere (Saatfenster, Vögel, Katzen, Haustiere, Wildtiere) kommt vorläufig von
-// Süddeutschland. wip: in keinem Menü wählbar, nur über __api.switchRegion('lig'). Das Paket entsteht in REGDEF, weil diese Datei
-// alphabetisch vor 15-region-sued.js geladen wird (siehe 14-regionen.js). Ligurien ist flach, mit einer Trockenmauer am Rand.
+// ---------- Regionen-Paket Ligurien (Etappe 5 — voll lokalisiert nach docs/regionen/ligurien.txt) ----------
+// Orto auf Steinterrassen (fasce) mit Trockenmauer (muro a secco), endlicher Zisterne (1200 l, 80 % Dachabfluss,
+// kein unbegrenzter Leitungswasser-Rückfall), Mokka-Pause, ligurischer Tier-/Namenswelt, Rezepten und
+// geprüften italienischen Sprechblasen (E7/E9). Menüs bleiben auf Deutsch.
 REGDEF.lig = (S) => ({
-  ...S, wip: true, n: 'Ligurien', loc0: 'genua',
-  // Hütte: Bruchstein in Ocker und Rosa, Dach aus Mönch- und Nonnenziegeln, grüne Fensterläden (hier als grüner Fensterrahmen)
+  ...S, wip: false, n: 'Ligurien', loc0: 'genua',
+  // Früheres, milderes Saatfenster am Mittelmeer: Herbst-/Wintergemüse & langer Frühling
+  win: {
+    ...S.win,
+    T: [95, 165], b: [100, 195], M: [55, 175], B: [90, 200], G: [60, 280], K: [50, 230],
+    E: [180, 250], C: [50, 190], Z: [35, 120], S: [30, 290], F: [230, 310], P: [65, 130],
+    Q: [105, 165], R: [1, 1], L: [75, 190], U: [105, 175], Y: [100, 180], D: [35, 290],
+    N: [25, 120], J: [50, 220], X: [65, 215], A: [60, 220], H: [40, 140], V: [75, 195],
+    I: [110, 175], c: [60, 290], t: [60, 290], s: [60, 290], m: [60, 290]
+  },
+  // Nachbarschaftskatzen (aus docs/regionen/ligurien.txt)
+  cats: [
+    { id: 'pesto', n: 'Pesto', fell: 'getigert', ch: 'verschmust', dig: 0.9, p: 35, t: 'Pesto sonnt sich auf der Trockenmauer und liebt es, gekrault zu werden.' },
+    { id: 'oliva', n: 'Oliva', fell: 'schwarz', ch: 'Jägerin', dig: 0.7, p: 25, t: 'Oliva wacht zwischen den Oliven über die Terrassen und jagt Mauereidechsen.' },
+    { id: 'moka', n: 'Moka', fell: 'dreifarbig', ch: 'neugierig', dig: 1.2, p: 25, t: 'Moka schaut bei jeder Mokka-Pause vorbei und schnuppert an frischer Erde.' },
+    { id: 'romeo', n: 'Romeo', fell: 'grau', ch: 'scheu', dig: 0.6, p: 15, t: 'Romeo bleibt lieber im Schatten des Feigenbaums und beobachtet aus der Ferne.' }
+  ],
+  // Haustiere (Liguriens Spitzenreiter-Name Lucky, Katzen-Auswahl Moka/Nina/Coco)
+  pets: {
+    arten: ['hund', 'katze'],
+    start: [{ sp: 'hund', n: 'Lucky', fur: 'braun', size: 'mittel', ears: 'steh' }],
+    def: { hund: { n: 'Lucky', fur: 'braun', size: 'mittel', ears: 'steh' }, katze: { n: 'Nina', fur: 'weiss' } },
+    names: { hund: ['Lucky', 'Luna', 'Argo', 'Leo', 'Kira', 'Jack'], katze: ['Nina', 'Coco', 'Oreste', 'Peppino', 'Tigra', 'Briciola'] }
+  },
+  // Hütte: Bruchstein in Ocker und Rosa, Mönch- und Nonnenziegel, grüne Fensterläden
   shed: {
     wall: ['stein'], roof: ['sattel', 'pult'], cover: ['ziegel'], door: ['einfach', 'doppel'], win: ['klein', 'gross'],
     col: {
@@ -3602,24 +3726,112 @@ REGDEF.lig = (S) => ({
     kit: { wall: 'stein', roof: 'sattel', cover: 'ziegel', door: 'einfach', win: 'gross', col: { wall: '#d9a35c', roof: null, door: '#3f6b52', frame: '#3f6b52' } }
   },
   edge: 'trockenmauer',
-  // rotbraune Erde, heller Kies auf den Wegen, trockenerer Rasen
   style: 'papier',
+  // Rotbraune Erde, heller Kalkkies, trockenerer Mittelmeer-Rasen
   ground: { soil: ['#8a4f33', '#935838'], path: '#dccaa6', lawn: { win: '#aeb28d', spr: '#b3d08a', sum: '#b9c98f', dry: '#d6c98a', aut: '#b9b585', side: '#8fa56e' } },
-  // Hintergrund: Olivenhänge über dem Meer, warmes Licht, leichter Dunst
+  // Hintergrund: Steinterrassen (fasce), Olivenhänge und Meerhorizont
   scene: {
     sky: ['#e3ece9', '#25302f'], hemi: ['#fff6e6', '#b09878'], sun: '#ffe9c4', hill: ['#a6b48e', '#3a4636'], haze: '#eef0e0',
     hills: [
-      { d: 'M0 176 Q140 128 290 158 T620 126 Q810 100 1000 154 L1000 300 L0 300 Z', fill: '#dde4d8', eve: '#2b3954', win: '#d2dce0', rain: '#c9d1d1' },
-      { d: 'M0 212 Q180 170 390 198 T760 176 Q900 162 1000 186 L1000 300 L0 300 Z', fill: '#c8d1ba', eve: '#222c44', win: '#c2cdd2', rain: '#b8c1c0' },
-      { d: 'M0 242 Q260 226 520 238 T1000 230 L1000 300 L0 300 Z', fill: '#b3c2aa', eve: '#1b2236', win: '#b2c0c7', rain: '#aab3b3' },
+      { d: 'M0 176 Q140 128 290 158 T620 126 Q810 100 1000 154 L1000 300 L0 300 Z', fill: '#cfdce0', eve: '#263452', win: '#cad5dc', rain: '#c2ccce' },
+      { d: 'M0 212 Q180 170 390 198 T760 176 Q900 162 1000 186 L1000 300 L0 300 Z', fill: '#c4cfba', eve: '#222c44', win: '#bdc8cd', rain: '#b4bebd' },
+      { d: 'M0 242 L180 242 L180 250 L410 250 L410 242 L700 242 L700 250 L1000 246 L1000 300 L0 300 Z', fill: '#aab99e', eve: '#1b2236', win: '#aebbc2', rain: '#a4aeae' },
     ],
   },
-  // Regionale Requisitenfarben (A1, E18)
-  props: { barrel: '#a6653e', barrelRim: '#784426', scareCoats: ['#d45c2a', '#f2e4c2', '#4c7a52'], scareHats: ['#ecd49a', '#a6653e'] },
-  chr: { hats: ['sonne'] },
-  // Möwen vom Meer, im Sommer Zikaden
+  // Terrakotta-Requisitenfarben & mediterraner Deko-Override (A3/E18)
+  props: { barrel: '#a6653e', barrelRim: '#784426', scareCoats: ['#d45c2a', '#f2e4c2', '#4c7a52', '#3d6597'], scareHats: ['#ecd49a', '#a6653e', '#5b4636'] },
+  deko: {
+    plastikstuhl: { n: 'Eisenstuhl', c: '#4b6658', c2: '#364a40' },
+    holzbank: { n: 'Steinbank', c: '#cfc7b4', c2: '#a89f8b' },
+    metalltisch: { n: 'Mosaiktisch', c: '#d8b58a', c2: '#4f736d' },
+    dusche: { n: 'Mauerdusche', c: '#d4a36e', c2: '#6d827a' }
+  },
+  // Kleidung: Strohhut, Sonnenhut, Kappe, Regenkapuze (aus docs/regionen/ligurien.txt Abschnitt 10)
+  chr: { hats: ['stroh', 'sonne', 'kappe', 'kapuze'] },
+  // Endliche Wasserknappheit: Zisterne (1200 l), 80 % Dachabfluss (Mönch-/Nonnenziegel), kein endloser Leitungswasser-Rückfall
+  waterCap: 1200,
+  roofCatch: 0.8,
+  noTap: true,
+  water: {
+    quellen: [
+      { k: 'tonne', n: 'Zisterne (Cisterna)', art: 'regen', kap: [1200, 1800], foerder: 'selbst', t: 'Unterirdische Steinterrassen-Zisterne. Sammelt 80 % des Regens vom Ziegeldach; im trockenen Sommer begrenzt.' },
+      { k: 'teich', n: 'Vasca (Offenes Becken)', art: 'regen', kap: null, foerder: 'keine', t: 'Offenes Wasserbecken an der Trockenmauer; verdunstet in der Hitze stark.' }
+    ],
+    geraete: [
+      { k: 'kanne', n: 'Gießkanne', foerder: 'hand', eff: 1, quellen: ['tonne'] },
+      { k: 'tropf', n: 'Tropfschlauch', foerder: 'strom', eff: 0.78, quellen: ['tonne'] },
+      { k: 'sprenkler', n: 'Sprenkler', foerder: 'strom', eff: 1.17, quellen: ['tonne'], blatt: true }
+    ]
+  },
+  intro: 'Benvenuto in Ligurien! Dein Orto liegt auf einer Steinterrasse (fascia) über dem Meer. Im Sommer ist das Wasser der Zisterne knapp — mulche gut und gieße sparsam.',
+  // Regionale Pause (A5): Mokka & Focaccia im Schatten der Oliven
+  pause: {
+    n: 'Mokka-Pause', kopf: 'Mokka trinken', ort: ['mauer', 'bank', 'stuhl', 'werkbank', 'schwelle', 'rasenrand'], heiss: ['baum', 'mauer', 'schwelle'], regen: ['werkbank', 'schwelle'], schatten: 24, dauer: [24, 46],
+    essen: ['brot', 'kaese'], trinken: ['apfelsaft'],
+    sprueche: [
+      'Un bel caffè dalla moka, ci vuole proprio.',
+      'All\'ombra degli ulivi si sta benissimo.',
+      'Due minuti di pausa e un pezzo di focaccia.',
+      'Che caldo oggi… meglio riposare all\'ombra.',
+      'Senti le cicale? Questa è la Liguria.',
+      'Acqua preziosa, caffè forte, orto tranquillo.'
+    ]
+  },
+  // Ligurische Küche (9 Rezepte aus docs/regionen/ligurien.txt Abschnitt 9, an vorhandene Kulturen gebunden)
+  recipes: [
+    ['pesto', 'Pesto alla genovese', { b: 0.06 }],
+    ['minestrone', 'Minestrone alla genovese', { B: 0.3, Y: 0.5, T: 0.3, P: 0.3 }],
+    ['pasqualina', 'Torta pasqualina', { A: 0.5, s: 0.02 }],
+    ['farinata', 'Farinata di ceci', { Z: 0.05 }],
+    ['sardenaira', 'Sardenaira', { T: 0.5, b: 0.04, Z: 0.05 }],
+    ['preboggion', 'Preboggion-Kräuter', { S: 0.3, A: 0.3, N: 0.3 }],
+    ['fave', 'Fave e pecorino', { H: 0.35 }],
+    ['zucchine', 'Zucchine ripiene', { Y: 1.0, b: 0.03 }],
+    ['fragole', 'Fragole al limone', { R: 0.3 }]
+  ],
+  bloomMsg: {
+    b: 'Il basilico è pronto per il pesto!',
+    T: 'I pomodori sono in fiore.',
+    R: 'Le fragole fioriscono sul terrazzo.',
+    Y: 'Le zucchine hanno grandi fiori gialli.',
+    H: 'Le fave sono in fiore — inverno mite.'
+  },
+  // Möwen vom Meer, im Sommer Zikaden, Kirchenglocken
   amb: [{ k: 'moewe', von: 1, bis: 366, p: 1 }, { k: 'zikade', von: 150, bis: 260, p: 2 }, { k: 'glocke', von: 1, bis: 366, p: 0.3 }],
-  say: {}
+  // Geprüfte italienische Sprechblasen (E7 / E9 — ohne Übersetzung, natürlicher Alltagston)
+  say: {
+    cover: ['Una bella coperta per la terra.', 'Così la terra resta protetta.', 'Riposa bene, orto mio.'],
+    water: ['Poca acqua, ma dritta alle radici.', 'Piano piano, che l\'acqua è preziosa.', 'Ecco da bere per le piante.', 'La cisterna scende, usiamola bene.'],
+    comp: ['Compost fresco, oro nero per le fasce.', 'Nutrimento naturale per la terra.'],
+    leaf: ['Via le foglie secche.', 'Così la pianta respira meglio.'],
+    slug: ['Via le lumache dall\'insalata!', 'Fuori dall\'orto, piccole!'],
+    tie: ['Legato bene contro il libeccio.', 'Così non si spezza col vento.'],
+    fleece: ['Un po\' di tessuto se arriva la tramontana.', 'Stanotte fa fresco, meglio coprire.'],
+    turn: ['Giriamo il compost, aria nuova!', 'Fatica fatta, la terra ringrazia.'],
+    roof: ['Un piccolo riparo per i pomodori.', 'Pronti anche per l\'acquazzone.'],
+    cut: ['Togliamo le femminelle ai pomodori.', 'Tutto il sole ai frutti.'],
+    plant: ['Benvenuta nell\'orto!', 'Cresci bene, piccola pianta.', 'Dentro la terra rossa.'],
+    clear: ['Spazio libero per la prossima semina.', 'Grazie per il raccolto!'],
+    done: ['Fatto!', 'Ecco qua, perfetto.', 'Tutto a posto.', 'Un passo alla volta.'],
+    pick: ['Che raccolto: {x}!', '{x} per la cucina!', 'Fresco dalle fasce: {x}!'],
+    pet: ['Ciao bella, vieni qui.', 'Che fusa! Non scavare nei pomodori, eh?', 'Brava gatta del muretto.'],
+    th_gen: ['Che vista sul mare oggi.', 'Profumo di basilico e rosmarino.', 'Qui il tempo scorre piano.', 'Le fasce sono la nostra casa.'],
+    th_rain: ['Finalmente piove! La cisterna si riempie.', 'Che profumo di terra bagnata.', 'Pioggia d\'oro per l\'orto.'],
+    th_hot: ['Che caldo! Meglio stare all\'ombra.', 'Senti le cicale? Estate piena.', 'Stasera si annaffia con calma.', 'Il sole brucia, il pacciame aiuta.'],
+    th_cold: ['Soffia la tramontana oggi.', 'Febbraio corto e amaro.', 'Un po\' di fresco, ma si lavora bene.'],
+    th_spr: ['Primavera sulle terrazze!', 'Tutto fiorisce tra gli ulivi.', 'Marzo asciutto, aprile bagnato.'],
+    th_sum: ['Attenti all\'acqua della cisterna.', 'Pomodori e basilico, che profumo!', 'Zucchine ovunque!'],
+    th_aut: ['Arriva l\'autunno, si preparano le reti.', 'Profumo di olive e mare.', 'Tempo di piogge forti, occhio ai muri.'],
+    th_win: ['Inverno mite, l\'orto non dorme mai.', 'Si raccolgono finocchi e cavoli.', 'Che luce limpida sul mare.'],
+    th_cat: ['Ecco la gatta sul muro a secco.', 'Guarda chi è tornato a trovarci.'],
+    th_bee: ['Quante api sul rosmarino!', 'Buon lavoro, piccole api.'],
+    th_bird: ['Senti il merlo tra gli ulivi.', 'I gabbiani volano alti oggi.'],
+    th_mor: ['Buongiorno, orto!', 'Che aria fresca dal mare stamattina.'],
+    th_eve: ['Che bella luce della sera sul mare.', 'Si rinfresca finalmente.'],
+    th_wet: ['Acquazzone ligure! Meglio mettersi al riparo.', 'La cisterna ringrazia.'],
+    th_watch: ['Ci penso io all\'orto.', 'Rilassati e guarda il mare.', 'Tutto sotto controllo sulle fasce!'],
+    rast_ende: ['Sta arrivando un temporale, rientriamo!']
+  }
 });
 // ---------- Regionen-Paket Süddeutschland ----------
 // Saatfenster und Vögel. Das Klima kommt weiter aus dem Standort (LOCS), bis R3 Monatswerte ins Paket bringt.
@@ -4394,6 +4606,8 @@ const KLIMA = {
   ulm: { tx: [3.7, 4.9, 9.9, 14.6, 17.6, 21.5, 23.7, 23.8, 19.3, 14.1, 8.2, 5.1], tn: [-2.2, -3.1, 0.2, 4.0, 7.9, 12.1, 13.9, 14.0, 10.1, 6.2, 1.8, -0.7], pr: [74, 49, 46, 53, 87, 92, 86, 85, 65, 65, 56, 63], rd: [14.1, 9.4, 9.6, 9.9, 14.6, 14.7, 13.2, 12.8, 11.6, 11.4, 10.2, 13.2], et: [0.55, 0.93, 1.72, 2.72, 3.22, 3.77, 4.04, 3.49, 2.35, 1.3, 0.66, 0.51], rh: [84, 79, 74, 70, 72, 73, 69, 72, 77, 83, 87, 86] },
   // Wetterdienst (Hong Kong Observatory nach italienischen Messungen, über de.wikipedia „Genua“); ET0 und Feuchte ERA5
   genua: { tx: [10.9, 11.8, 14.2, 16.8, 20.5, 23.9, 27.2, 27.2, 24.3, 20.3, 15.1, 12.0], tn: [5.0, 5.7, 7.9, 10.6, 14.1, 17.5, 20.6, 20.5, 17.7, 14.0, 9.3, 6.1], pr: [106, 95, 106, 85, 76, 53, 27, 81, 99, 153, 110, 81], rd: [7.3, 6.9, 8.1, 7.5, 7.0, 4.9, 2.8, 5.6, 5.9, 7.6, 8.0, 6.1], et: [1.04, 1.35, 2.18, 2.98, 3.53, 4.23, 4.59, 4.26, 3.08, 1.86, 1.14, 0.92], rh: [77, 76, 74, 74, 76, 78, 75, 72, 75, 79, 81, 79] },
+  // Stazione meteorologica di Imperia (Porto Maurizio), 1961–1990 (docs/regionen/ligurien.txt); ET0/rF geschätzt nahe Sanremo
+  imperia: { tx: [12.8, 13.1, 15.1, 17.8, 20.9, 24.5, 27.4, 27.3, 24.6, 20.8, 16.3, 13.8], tn: [6.9, 7.1, 8.8, 11.1, 14.1, 17.5, 20.2, 20.3, 17.9, 14.3, 10.3, 7.7], pr: [81, 76, 72, 47, 49, 33, 12, 33, 49, 80, 98, 62], rd: [6, 5, 6, 5, 6, 4, 2, 3, 4, 6, 8, 5], et: [1.28, 1.62, 2.39, 3.11, 3.72, 4.39, 4.7, 4.35, 3.31, 2.21, 1.53, 1.13], rh: [72, 72, 72, 74, 77, 79, 78, 76, 75, 76, 75, 74] },
   // ERA5, ungeprüft
   sanremo: { tx: [11.4, 11.4, 14.0, 16.8, 19.5, 23.7, 26.3, 26.9, 23.8, 19.7, 15.5, 12.7], tn: [5.8, 5.3, 7.6, 10.7, 13.7, 17.8, 20.7, 21.0, 18.0, 14.3, 10.3, 7.1], pr: [68, 72, 88, 60, 58, 37, 23, 16, 42, 111, 164, 78], rd: [6.8, 8.3, 7.8, 8.5, 9.8, 7.0, 6.3, 4.5, 6.5, 8.6, 10.5, 6.2], et: [1.28, 1.62, 2.39, 3.11, 3.72, 4.39, 4.7, 4.35, 3.31, 2.21, 1.53, 1.13], rh: [72, 72, 72, 74, 77, 79, 78, 76, 75, 76, 75, 74] },
   // ERA5; Jahresregen passt zu ENEA (1343 mm)
@@ -4486,7 +4700,8 @@ const LOCS = {
   genua: { n: 'Genua', lat: 44.41, lon: 8.93, reg: 'lig', clim: KLIMA.genua, pvm: [1.82, 2.5, 3.47, 4.25, 4.75, 5.22, 5.46, 4.88, 3.99, 2.74, 1.87, 1.57] }, sanremo: { n: 'Sanremo', lat: 43.82, lon: 7.78, reg: 'lig', clim: KLIMA.sanremo, pvm: [2.08, 2.82, 3.76, 4.52, 5.06, 5.46, 5.6, 5.14, 4.17, 3.1, 2.2, 1.88] },
   laspezia: { n: 'La Spezia', lat: 44.1, lon: 9.82, reg: 'lig', clim: KLIMA.laspezia, pvm: [1.68, 2.41, 3.42, 4.34, 4.87, 5.32, 5.52, 4.94, 4.0, 2.71, 1.77, 1.5] },
   tokio: { n: 'Tokio', lat: 35.68, lon: 139.69, reg: 'jp', clim: KLIMA.tokio, pvm: [2.99, 3.31, 3.68, 4.04, 4.11, 3.49, 3.56, 3.85, 3.12, 2.65, 2.52, 2.61] }, kyoto: { n: 'Kyōto', lat: 35.01, lon: 135.77, reg: 'jp', clim: KLIMA.kyoto, pvm: [2.6, 3.17, 3.83, 4.2, 4.25, 3.78, 3.57, 3.95, 3.37, 3.11, 2.69, 2.42] },
-  kanazawa: { n: 'Kanazawa', lat: 36.56, lon: 136.65, reg: 'jp', clim: KLIMA.kanazawa, pvm: [2.56, 3.3, 4.03, 4.42, 4.54, 4.17, 3.71, 3.88, 3.4, 3.12, 2.5, 2.13] }
+  kanazawa: { n: 'Kanazawa', lat: 36.56, lon: 136.65, reg: 'jp', clim: KLIMA.kanazawa, pvm: [2.56, 3.3, 4.03, 4.42, 4.54, 4.17, 3.71, 3.88, 3.4, 3.12, 2.5, 2.13] },
+  imperia: { n: 'Imperia', lat: 43.88, lon: 8.02, reg: 'lig', clim: KLIMA.imperia, pvm: [2.05, 2.78, 3.72, 4.48, 5.02, 5.44, 5.58, 5.10, 4.14, 3.06, 2.16, 1.84] }
 };
 // Jeder Standort gehört zu einer Region (R2). Hamburg, Berlin, Köln und Leipzig ziehen um, sobald es Norddeutschland gibt.
 Object.values(LOCS).forEach((l) => { l.reg = l.reg || 'sued'; });
@@ -4691,7 +4906,8 @@ const heapSim = () => {
 };
 const runSim = (o) => {
   o = o || {};
-  TANK = (GARD.ups && GARD.ups.tank500 ? 500 : TANK1) + (GARD.tank2 ? TANK1 : 0);
+  const regCap = typeof REG !== 'undefined' && REG && Number.isFinite(REG.waterCap) ? REG.waterCap : null;
+  TANK = (regCap != null ? regCap : (GARD.ups && GARD.ups.tank500 ? 500 : TANK1)) + (GARD.tank2 ? (regCap != null ? Math.round(regCap * 0.5) : TANK1) : 0);
   treesRun();
   POWER = powerSim();
   (o.bed != null ? BEDS[o.bed].cells : cells).forEach(pheno);
@@ -4720,8 +4936,19 @@ const runSim = (o) => {
   let crackD = GARD.crack != null && GARD.crack < y ? 0 : 999, crackNew = null;
   const capAt = (d) => (crackD <= d && !mends.some((m) => m >= crackD && m <= d) ? TANK - 0.6 * TANK1 : TANK); // gerissen hält eine Tonne nur noch 40 %
   let tank = Math.min(160, capAt(NSTART)), tapSum = 0, fromSum = 0, kp = 0, sp = 0;
-  const useTank = !hoseTap(), sprK = waterEff('sprenkler'), dripK = waterEff('tropf'); // mit Wasserhahn nimmt der Schlauch Leitungswasser (46-strom.js)
-  const give = (b, mm) => { let add = 0; b.cells.forEach((c) => { const q = idx.get(c); if (q == null) return; W[q] += mm; add += mm * CELLA; }); const ft = useTank ? Math.min(tank, add) : 0; tank -= ft; fromSum += ft; tapSum += add - ft; };
+  const noTap = !!(typeof REG !== 'undefined' && REG && REG.noTap);
+  const regRoof = typeof REG !== 'undefined' && REG && Number.isFinite(REG.roofCatch) ? REG.roofCatch : null;
+  const useTank = noTap || !hoseTap(), sprK = waterEff('sprenkler'), dripK = waterEff('tropf'); // mit Wasserhahn nimmt der Schlauch Leitungswasser (46-strom.js)
+  const give = (b, mm) => {
+    let need = 0; b.cells.forEach((c) => { if (idx.get(c) != null) need += mm * CELLA; });
+    if (noTap) {
+      const ft = Math.min(tank, need), f = need > 0 ? ft / need : 0;
+      tank -= ft; fromSum += ft;
+      b.cells.forEach((c) => { const q = idx.get(c); if (q != null) W[q] += mm * f; });
+      return;
+    }
+    let add = 0; b.cells.forEach((c) => { const q = idx.get(c); if (q == null) return; W[q] += mm; add += mm * CELLA; }); const ft = useTank ? Math.min(tank, add) : 0; tank -= ft; fromSum += ft; tapSum += add - ft;
+  };
   const hosts = beds.map((b) => [b.cells.some((c) => c.plan.some((p) => p.k === 'T')), b.cells.some((c) => c.plan.some((p) => p.k === 'P'))]);
   const slugOff = {}, digs = catDigs(), dug = new Set(digs.map((e) => e.k + '|' + e.d)), ddigs = dogDigs(), ddug = new Set(ddigs.map((e) => e.k + '|' + e.d)), tits = titsOn();
   const dmarks = dogMarks(), dmark = new Map(dmarks.map((e) => [e.k + '|' + e.d, e]));
@@ -4735,7 +4962,7 @@ const runSim = (o) => {
     // Krautfäule nach Hutton: Nacht ≥ 10 °C und ≥ 6 Stunden mit rF ≥ 90 %; zwei solche Tage hintereinander = Infektionsgefahr
     const tn = WX.tmin[d], hutton = tn >= 10 && WX.hum[d] >= 6, wet = WX.hum[d] >= 6 && tn >= 8 && tx <= 30;
     kp = kp * 0.5 + (hutton && d >= SE.huttonVon ? 1 : 0); sp = sp * 0.85 + (rain >= 2 && tx < 27 && d >= SE.schneckenNassVon && d <= SE.schneckenNassBis ? 1 : 0);
-    if (d >= tEmpty) tank = 0; else tank = Math.min(capAt(d), tank + rain * roofCatch());
+    if (d >= tEmpty) tank = 0; else tank = Math.min(capAt(d), tank + rain * (regRoof != null ? roofCatch() * regRoof : roofCatch()));
     if (crackD === 999 && d >= SE.frostTonneVon && d < tEmpty && tn <= -7 && tank > 0.5 * TANK) { crackD = crackNew = d; tank = Math.min(tank, capAt(d)); }
     (cmp[d] || []).forEach((e) => { const b = BEDS.find((x) => x.id === e.b); if (b) b.cells.forEach((c) => { const q = idx.get(c); if (q != null) pool[q] += 6; }); });
     // Grasschnitt als Mulch: frisch etwa 0,5 % N; eine dünne Schicht (2–3 cm) hält etwa vier Wochen, bremst die Verdunstung wie Stroh
@@ -4760,7 +4987,7 @@ const runSim = (o) => {
       if (drip && tank > 0) { const L = mm * b.cells.length * CELLA * dripK, ft = Math.min(tank, L), f = ft / L; tank -= ft; fromSum += ft; b.cells.forEach((c) => { const q = idx.get(c); if (q != null) W[q] += mm * f; }); mm *= 1 - f; }
       // Sprenkler: gießt von oben, nimmt erst Tonnenwasser (mit Pumpe), dann Leitungswasser; mehr Verlust, nasse Blätter (b._spr)
       if (spr && mm > 0.01) {
-        const L = mm * b.cells.length * CELLA * sprK, tk = useTank && pumpOk ? Math.min(tank, L) : 0, lt = hahnOn() ? L - tk : 0, f = (tk + lt) / L;
+        const L = mm * b.cells.length * CELLA * sprK, tk = useTank && pumpOk ? Math.min(tank, L) : 0, lt = !noTap && hahnOn() ? L - tk : 0, f = (tk + lt) / L;
         tank -= tk; fromSum += tk; tapSum += lt; if (f > 0) { b._spr = 1; if (!dry) sprB[bix.get(b)][d] = 1; b.cells.forEach((c) => { const q = idx.get(c); if (q != null) W[q] += mm * f; }); mm *= 1 - f; }
       }
       if (autoWater && mm > 0.01) give(b, mm);
@@ -5175,7 +5402,8 @@ const treeYear = (t, o) => {
   const B = sorts.map((v) => bloomOf(sp.bloom + v.bl)), bMain = bloomOf(sp.bloom + sortOf(t.art, t.v).bl);
   let bb = 1; while (bb < 200 && stageOf(bb, sp.bloom + sortOf(t.art, t.v).bl) < 0.35) bb++;
   R.bb = bb; R.bloom = bMain; R.B = B;
-  const chillPen = 1 - 0.3 * cl01((chillDay - 45) / 40); // nach milden Wintern treiben Knospen unregelmäßig aus
+  const chillBase = 1 - 0.3 * cl01((chillDay - 45) / 40); // nach milden Wintern treiben Knospen unregelmäßig aus
+  const chillPen = sp.chillMin != null && ch < sp.chillMin ? Math.max(0.35, chillBase * (0.5 + 0.5 * ch / Math.max(1, sp.chillMin))) : chillBase;
   const stem = ul.stem, evOn = (d) => ev.filter((e) => e.d === d);
   // Startwerte
   const geo0 = crownOf(G, stem), capKg = sp.ykg * Math.PI * Math.pow(geo0.R, 2) * comp;
@@ -5232,8 +5460,16 @@ const treeYear = (t, o) => {
     const s = stageOf(d, sp.bloom + sortOf(t.art, t.v).bl);
     // Laub
     const S0 = S.reduce((a, v, i) => a + v * grpW(G[i], i), 0) / Math.max(0.01, G.reduce((a, g, i) => a + grpW(g, i), 0));
-    const lf0 = 292 - Math.round(40 * cl01((S0 - 0.25) / 0.4)), leaf = d < bb ? 0 : d < 260 ? SS(bb, bMain + 18, d) : 1 - SS(lf0, 322, d);
+    const lf0 = 292 - Math.round(40 * cl01((S0 - 0.25) / 0.4));
+    const leaf = sp.evergreen ? 0.88 + 0.12 * (d < bb ? 0 : d < 260 ? SS(bb, bMain + 18, d) : 1 - SS(lf0, 322, d))
+      : (d < bb ? 0 : d < 260 ? SS(bb, bMain + 18, d) : 1 - SS(lf0, 322, d));
     R.leaf[d] = leaf; R.scab[d] = S0;
+    // Frostgrenze für immergrüne Arten (z. B. Zitrone, Olive; R4c)
+    if (sp.frostMin != null && tn < sp.frostMin) {
+      const k = Math.min(0.45, (sp.frostMin - tn) * 0.08);
+      surv.forEach((_, i) => { surv[i] *= 1 - k; });
+      if (!R.frost.some((f) => f[0] === d)) R.frost.push([d, tn, k]);
+    }
     // Frost in Knospe und Blüte, je Sorte nach ihrem Stadium
     if (s >= 0.3 && d <= bMain + 20) {
       const fl = ev.some((e) => e.t === 'fleeceT' && d >= e.d && d - e.d < 5), H = crownOf(G, stem).H, tEff = tn + (fl ? (H <= 2.8 ? 2.5 : 0.6) : 0);
@@ -5761,19 +5997,21 @@ const sanData = () => {
   st.heap0 = Array.isArray(st.heap0) && st.heap0.length === 3 ? [Math.round(fin(st.heap0[0], 2000, 2200, Y0)), fin(st.heap0[1], 0, 5000, 160), fin(st.heap0[2], 0, 5000, 90)] : null;
   Object.keys(st.vpick).forEach((k) => { if (!varOf(k, st.vpick[k])) delete st.vpick[k]; });
   Object.keys(st.done).forEach((k) => { const v = st.done[k]; if (k.length > 160 || !Number.isFinite(+v) || +k.slice(0, 4) < st.year - 1) delete st.done[k]; else st.done[k] = Math.round(fin(v, 1, 366, 1)); });
+  if (typeof GARD !== 'undefined' && GARD.deko != null && typeof sanDeko === 'function') { const dk = sanDeko(GARD.deko); if (dk.length) GARD.deko = dk; else delete GARD.deko; }
 };
 // Profil über den Garten legen: Figur und Einstellungen gelten in jedem Garten (nicht beim Neuladen im Editor)
 const applyProfile = () => { if (!store || HOT.st || !PROFILE.st) return; PROF.forEach((k) => { if (k in PROFILE.st) st[k] = PROFILE.st[k]; }); };
 loadSaved(); applyProfile(); sanData();
 // Region wechseln (R2): Garten und Profil speichern, neue Region ins Profil, Seite neu laden. Jeder Garten behält seinen Stand.
 let REGNEXT = null; // Region nach dem Neuladen: das Speichern beim Verlassen der Seite (pagehide) darf sie nicht zurücksetzen
-const switchRegion = (k) => { if (!REGIONS[k] || k === REGK || !store) return false; save(); REGNEXT = k; let p = {}; try { p = JSON.parse(store.getItem(PKEY) || '{}') || {}; } catch (e) { p = {}; } p.v = 1; p.reg = k; store.setItem(PKEY, JSON.stringify(p)); location.reload(); return true; };
+const switchRegion = (k) => { if (!REGIONS[k] || k === REGK || !store) return false; save(); REGNEXT = k; let p = {}; try { p = JSON.parse(store.getItem(PKEY) || '{}') || {}; } catch (e) { p = {}; } p.v = 1; p.reg = k; p.unlocks = PROFILE.unlocks; store.setItem(PKEY, JSON.stringify(p)); location.reload(); return true; };
 LAT = locNow().lat * Math.PI / 180; WX = genWX(st.year, GARD.loc);
 const snapState = () => ({ st: Object.assign({}, st, { edit: false, gedit: false }), gard: packGarden(), acts: ACTS, tacts: TACTS, autoWater, carry: CARRY, hist: HIST, jour: JOUR, realwx: REALWX });
 let saveWarned = false;
 const save = () => {
   if (!store) return;
-  try { const s = snapState(); store.setItem(SKEY, JSON.stringify({ v: 2, gv: GV, t: Date.now(), day: st.day, speed: st.speed, seen: st.seen, autoWater, gard: s.gard, acts: ACTS, tacts: TACTS, carry: CARRY, hist: HIST, jour: JOUR, realwx: REALWX, st: { year: st.year, seenY: st.seenY, realCal: st.realCal, done: st.done, vpick: st.vpick, rotNext: st.rotNext, heap0: st.heap0, wheelMin: !!st.wheelMin, mode: st.mode, chr: st.chr, pick: st.pick, hedgehog: st.hedgehog, tour: st.tour, yrs: st.yrs, goals: st.goals, seeds: st.seeds, reiser: st.reiser, hour: st.hour, wAsk: st.wAsk, chrAuto: st.chrAuto, gloss: st.gloss, rcp: st.rcp, rec: st.rec, t0: st.t0, wish: st.wish, grass: st.grass, sound: !!st.sound, music: !!st.music, vol: st.vol, follow: !!st.follow, watch: !!st.watch, meadow: st.meadow, vb: st.vb, feed: st.feed, sheetMin: st.sheetMin, infoSeen: st.infoSeen, tut: st.tut } })); store.setItem(PKEY, JSON.stringify({ v: 1, reg: REGNEXT || REGK, st: Object.fromEntries(PROF.map((k) => [k, st[k]])) })); } catch (e) { if (!saveWarned && e && (e.name === 'QuotaExceededError' || e.code === 22) && typeof toast === 'function') { saveWarned = true; toast('Speicher im Browser ist voll – Änderungen können nicht dauerhaft gesichert werden.'); } }
+  if (typeof unlockCheckAll === 'function') unlockCheckAll();
+  try { const s = snapState(); store.setItem(SKEY, JSON.stringify({ v: 2, gv: GV, t: Date.now(), day: st.day, speed: st.speed, seen: st.seen, autoWater, gard: s.gard, acts: ACTS, tacts: TACTS, carry: CARRY, hist: HIST, jour: JOUR, realwx: REALWX, st: { year: st.year, seenY: st.seenY, realCal: st.realCal, done: st.done, vpick: st.vpick, rotNext: st.rotNext, heap0: st.heap0, wheelMin: !!st.wheelMin, mode: st.mode, chr: st.chr, pick: st.pick, hedgehog: st.hedgehog, tour: st.tour, yrs: st.yrs, goals: st.goals, seeds: st.seeds, reiser: st.reiser, hour: st.hour, wAsk: st.wAsk, chrAuto: st.chrAuto, gloss: st.gloss, rcp: st.rcp, rec: st.rec, t0: st.t0, wish: st.wish, grass: st.grass, sound: !!st.sound, music: !!st.music, vol: st.vol, follow: !!st.follow, watch: !!st.watch, meadow: st.meadow, vb: st.vb, feed: st.feed, sheetMin: st.sheetMin, infoSeen: st.infoSeen, tut: st.tut } })); store.setItem(PKEY, JSON.stringify({ v: 1, reg: REGNEXT || REGK, unlocks: PROFILE.unlocks, st: Object.fromEntries(PROF.map((k) => [k, st[k]])) })); } catch (e) { if (!saveWarned && e && (e.name === 'QuotaExceededError' || e.code === 22) && typeof toast === 'function') { saveWarned = true; toast('Speicher im Browser ist voll – Änderungen können nicht dauerhaft gesichert werden.'); } }
 };
 window.claude?.hot?.snapshot?.(snapState);
 let cutVer = 0;
@@ -9607,6 +9845,10 @@ const CMD = {
   pondKind(kind) { const p = GARD.pond; if (!p || p.kind === kind) return; p.kind = kind; p.ky = st.year; p.kd = today(); resim(); },
   scare(x, z) { if (x == null) GARD.scare = null; else GARD.scare = { x, z, y: st.year, d: today(), hat: GARD.scare ? GARD.scare.hat : 0, coat: GARD.scare ? GARD.scare.coat : 0 }; resim(); },
   scareDress(coat, hat) { if (!GARD.scare) return; GARD.scare.coat = coat; GARD.scare.hat = hat; save(); },
+  dekoAdd(k, x, z) { if (typeof DEKO_KAT === 'undefined' || !DEKO_KAT[k]) return null; const list = Array.isArray(GARD.deko) ? GARD.deko.slice() : []; const id = 'dk' + Date.now().toString(36).slice(-4) + Math.floor(Math.random() * 99); list.push({ id, k, x, z, r: 0 }); GARD.deko = list; if (typeof updDeko === 'function') updDeko(); save(); return id; },
+  dekoMove(id, x, z) { if (!Array.isArray(GARD.deko)) return; const o = GARD.deko.find((d) => d.id === id); if (!o) return; o.x = x; o.z = z; if (typeof updDeko === 'function') updDeko(); save(); },
+  dekoRot(id) { if (!Array.isArray(GARD.deko)) return; const o = GARD.deko.find((d) => d.id === id); if (!o) return; o.r = ((o.r || 0) + 1) % 4; if (typeof updDeko === 'function') updDeko(); save(); },
+  dekoDel(id) { if (!Array.isArray(GARD.deko)) return; GARD.deko = GARD.deko.filter((d) => d.id !== id); if (!GARD.deko.length) delete GARD.deko; if (typeof updDeko === 'function') updDeko(); save(); },
   // Vogelnetz über das Beet (Erdbeeren): hält Amseln ab
   net(bedN) { const b = BEDS[bedN]; b.spec.net = b.net = !b.net; resim(); },
   // Nistkasten: bis Mitte April aufgehängt, ziehen Meisen noch dieses Jahr ein, sonst im nächsten
@@ -11599,7 +11841,7 @@ const objDef = (k) => {
   }
   if (k === 'shed') {
     return { t: 'Schuppen', i: GARD.build ? buildLine(GARD.build) : 'Hier liegen Gießkanne, Kompostgabel, Mäher, Leiter und Saatgut.',
-      a: [['shedKit', GARD.build ? 'Baustelle ansehen' : 'Schuppen gestalten', true], GARD.build ? ['buildStop', 'Baustelle abbrechen', true] : null, ['shedUps', 'Ausbauen', true], ['shedMove', 'Schuppen umsetzen', !GARD.build], ['power', solarN() ? 'Strom und Akku' : 'Strom vom Dach', true], solarN() ? ['eve', 'Abend ansehen', true] : null, cz && MEAD.mesh && !FIG.mow ? ['mow', 'Rasen mähen', true] : null, GARD.trees.length < 6 ? ['tree', 'Obstbaum pflanzen', true] : null, !GARD.scare ? (GARD.ups && GARD.ups.bench && !(GARD.made && GARD.made.scare) ? ['craftScare', GARD.build && GARD.build.k === 'craft' && GARD.build.item === 'scare' ? 'Vogelscheuche entsteht' : 'Vogelscheuche an der Werkbank bauen', !GARD.build] : ['scareNew', GARD.made && GARD.made.scare ? 'Fertige Vogelscheuche aufstellen' : 'Vogelscheuche aufstellen', true]) : null, GARD.ups && GARD.ups.bench && !GARD.nest ? ['craftNest', GARD.build && GARD.build.k === 'craft' && GARD.build.item === 'nest' ? 'Nistkasten entsteht' : 'Nistkasten an der Werkbank bauen', !GARD.build] : null, !GARD.pond ? ['pondNew', 'Teich anlegen', true] : null, (GARD.hedges || []).length < 4 ? ['hedgeNew', 'Hecke pflanzen', true] : null, !GARD.bath ? ['bathNew', 'Wasserschale aufstellen', true] : null].concat(typeof shedActs === 'function' ? shedActs() : []).filter(Boolean) };
+      a: [['shedKit', GARD.build ? 'Baustelle ansehen' : 'Schuppen gestalten', true], GARD.build ? ['buildStop', 'Baustelle abbrechen', true] : null, ['shedUps', 'Ausbauen', true], ['shedMove', 'Schuppen umsetzen', !GARD.build], ['power', solarN() ? 'Strom und Akku' : 'Strom vom Dach', true], solarN() ? ['eve', 'Abend ansehen', true] : null, cz && MEAD.mesh && !FIG.mow ? ['mow', 'Rasen mähen', true] : null, GARD.trees.length < 6 ? ['tree', 'Obstbaum pflanzen', true] : null, !GARD.scare ? (GARD.ups && GARD.ups.bench && !(GARD.made && GARD.made.scare) ? ['craftScare', GARD.build && GARD.build.k === 'craft' && GARD.build.item === 'scare' ? 'Vogelscheuche entsteht' : 'Vogelscheuche an der Werkbank bauen', !GARD.build] : ['scareNew', GARD.made && GARD.made.scare ? 'Fertige Vogelscheuche aufstellen' : 'Vogelscheuche aufstellen', true]) : null, GARD.ups && GARD.ups.bench && !GARD.nest ? ['craftNest', GARD.build && GARD.build.k === 'craft' && GARD.build.item === 'nest' ? 'Nistkasten entsteht' : 'Nistkasten an der Werkbank bauen', !GARD.build] : null, !GARD.pond ? ['pondNew', 'Teich anlegen', true] : null, (GARD.hedges || []).length < 4 ? ['hedgeNew', 'Hecke pflanzen', true] : null, !GARD.bath ? ['bathNew', 'Wasserschale aufstellen', true] : null, typeof dekoDialog === 'function' ? ['deko', 'Deko aufstellen', true] : null].concat(typeof shedActs === 'function' ? shedActs() : []).filter(Boolean) };
   }
   const x = OBJX.find((o) => o.k === k); return x ? x.def() : null;
 };
@@ -11622,7 +11864,7 @@ const objOpen = (k, o) => { objAt = { k, o }; objRender(); };
 const objClose = () => { objAt = null; objEl.hidden = true; };
 // Tipp in den Garten: ein Objekt getroffen?
 const objShow = (hit) => objOpen(hit.k, hit.k === 'tonne' ? barrel : hit.o === heap2 ? heap2 : hit.o);
-const objTap = (sx, sy) => { if (st.lvl !== 'garden' || st.brush || st.gedit) return false; const hit = objPick(sx, sy); if (!hit) { if (objAt) { objClose(); return true; } return false; } objShow(hit); return true; };
+const objTap = (sx, sy) => { if (st.lvl !== 'garden' || st.brush || st.gedit) return false; const hit = objPick(sx, sy); if (hit) { objShow(hit); return true; } const dh = typeof dekoPickAt === 'function' ? dekoPickAt(sx, sy) : null; if (dh) { openDekoObj(dh.k.slice(5)); return true; } if (objAt) { objClose(); return true; } return false; };
 objEl.addEventListener('click', (e) => {
   const b = e.target.closest('[data-o]'); if (!b || b.disabled || !objAt) return; const a = b.dataset.o, k = objAt.k, d = Math.floor(st.day);
   if (a === 'x') { objClose(); return; }
@@ -12604,6 +12846,9 @@ const tutBegin = (fresh) => {
 // Die Stufen unterscheiden sich in Tiefe, nicht in Handgriffen: Tagebuch, Fruchtfolge, Garten bearbeiten und Vogelbuch
 // stehen in Gärtnern hinter „Mehr“ in der Gartenkarte. Die Dialoge sind dieselben wie in Planen.
 const MEHR = [
+  ['welt', 'Weltkarte & Gärten', 'Alle Regionen und deine gespeicherten Gärten'],
+  ['nbuch', 'Naturbuch', 'Vögel, Samentüten, Rezepte und Ziele'],
+  ['deko', 'Deko-Katalog', 'Stuhl, Bank, Tisch und Außendusche aufstellen'],
   ['jour', 'Tagebuch', 'Ernte und Arbeit eintragen'],
   ['rot', 'Fruchtfolge', 'Was nächstes Jahr in welches Beet kommt'],
   ['gedit', 'Garten bearbeiten', 'Beete, Bäume, Schuppen und Teich ändern'],
@@ -12648,6 +12893,347 @@ const darstHtml = () => {
 ACT.darst = () => modal(darstHtml(), (el) => {
   el.querySelectorAll('#dsPal button').forEach((b) => { b.onclick = () => { if (b.getAttribute('aria-pressed') === 'true') return; darstNeu(() => { localStorage.setItem('wachstum-palette', b.dataset.v); }); }; });
 });
+// ---------- A3 Gartenklischee-Deko & regionaler Deko-Katalog (docs/11-roadmap.md, A3/R8) ----------
+// Datengetriebener Katalog wie der Schuppen-Baukasten: jede Region kann Namen/Farben/Varianten überschreiben (REG.deko).
+// Freigeschaltet über das gemeinsame Profil-System (12c-frei.js, isFrei('deko:<k>')).
+// Alle Objekte sind mattes Low-Poly-3D im Siebdruck-Stil und liegen in GARD.deko = [{ id, k, x, z, r }].
+const DEKO_MAX = 12;
+const DEKO_KAT = {
+  plastikstuhl: {
+    n: 'Plastikstuhl', desc: 'Der treue Gartenklassiker für die kurze Pause in der Sonne.',
+    unlock: 'deko:plastikstuhl', r: 0.32,
+    var: {
+      sued: { n: 'Weißer Plastikstuhl', c: '#f2f0e8', c2: '#dcd7c9' },
+      lig: { n: 'Eisenstuhl', c: '#4b6658', c2: '#364a40' },
+      jp: { n: 'Holzhocker', c: '#b89463', c2: '#8a6b42' }
+    }
+  },
+  holzbank: {
+    n: 'Holzbank', desc: 'Zum Sitzen, Vespern und Schauen unter den Obstbäumen.',
+    unlock: 'deko:holzbank', r: 0.58,
+    var: {
+      sued: { n: 'Holzbank', c: '#9e7446', c2: '#6b4c2d' },
+      lig: { n: 'Steinbank', c: '#cfc7b4', c2: '#a89f8b' },
+      jp: { n: 'Engawa-Bank', c: '#a67d4f', c2: '#6e4f30' }
+    }
+  },
+  metalltisch: {
+    n: 'Metalltisch', desc: 'Runder Beistelltisch für Kanne, Tasse und Samentüten.',
+    unlock: 'deko:metalltisch', r: 0.45,
+    var: {
+      sued: { n: 'Metalltisch', c: '#6e7e78', c2: '#485450' },
+      lig: { n: 'Mosaiktisch', c: '#d8b58a', c2: '#4f736d' },
+      jp: { n: 'Gartentisch', c: '#8f6b44', c2: '#5c4228' }
+    }
+  },
+  dusche: {
+    n: 'Außendusche', desc: 'Erfrischung nach heißer Gartenarbeit.',
+    unlock: 'deko:dusche', r: 0.38,
+    var: {
+      sued: { n: 'Außendusche', c: '#7a8a8e', c2: '#a67c52' },
+      lig: { n: 'Mauerdusche', c: '#d4a36e', c2: '#6d827a' },
+      jp: { n: 'Bambusdusche', c: '#8ea35a', c2: '#6b7d42' }
+    }
+  }
+};
+const dekoVar = (k) => {
+  const def = DEKO_KAT[k]; if (!def) return null;
+  const regOverride = typeof REG !== 'undefined' && REG && REG.deko && REG.deko[k];
+  const v = regOverride || def.var[typeof REGK !== 'undefined' ? REGK : 'sued'] || def.var.sued;
+  return Object.assign({ k, desc: def.desc, unlock: def.unlock, r: def.r }, v);
+};
+const dekoList = () => (Array.isArray(GARD.deko) ? GARD.deko : []);
+const dekoById = (id) => dekoList().find((o) => o.id === id) || null;
+const sanDeko = (arr) => {
+  if (!Array.isArray(arr)) return [];
+  return arr.filter((o) => o && typeof o === 'object' && DEKO_KAT[o.k] && Number.isFinite(o.x) && Number.isFinite(o.z))
+    .slice(0, DEKO_MAX)
+    .map((o, i) => ({ id: typeof o.id === 'string' && o.id ? o.id : 'dk' + (i + 1), k: o.k, x: Math.round(o.x * 20) / 20, z: Math.round(o.z * 20) / 20, r: Number.isFinite(o.r) ? ((Math.round(o.r) % 4) + 4) % 4 : 0 }));
+};
+
+// Low-Poly Siebdruck 3D-Bauformen (Figurmaßstab ~0,7 m Gärtnerin)
+const dekoG = new THREE.Group(); scene.add(dekoG);
+const dekoMeshes = new Map();
+let dekoKey = '';
+const dkMat = (col) => new THREE.MeshLambertMaterial({ color: col });
+const dkBox = (g, w, h, d, m, x, y, z, rz) => {
+  const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+  o.position.set(x, y, z); if (rz) o.rotation.z = rz;
+  o.castShadow = true; o.receiveShadow = true; g.add(o); return o;
+};
+const dkCyl = (g, rt, rb, h, seg, m, x, y, z) => {
+  const o = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), m);
+  o.position.set(x, y, z); o.castShadow = true; o.receiveShadow = true; g.add(o); return o;
+};
+const buildDekoMesh = (o) => {
+  const v = dekoVar(o.k); if (!v) return null;
+  const g = new THREE.Group(), m1 = dkMat(v.c), m2 = dkMat(v.c2 || v.c);
+  if (o.k === 'plastikstuhl') {
+    dkBox(g, 0.36, 0.04, 0.34, m1, 0, 0.32, 0);
+    dkBox(g, 0.36, 0.34, 0.04, m1, 0, 0.49, -0.15);
+    dkBox(g, 0.04, 0.03, 0.32, m2, -0.16, 0.45, 0);
+    dkBox(g, 0.04, 0.03, 0.32, m2, 0.16, 0.45, 0);
+    [[-0.14, -0.13], [0.14, -0.13], [-0.14, 0.13], [0.14, 0.13]].forEach(([x, z]) => dkBox(g, 0.035, 0.32, 0.035, m2, x, 0.16, z));
+  } else if (o.k === 'holzbank') {
+    dkBox(g, 1.06, 0.06, 0.34, m1, 0, 0.34, 0);
+    dkBox(g, 1.04, 0.18, 0.04, m1, 0, 0.56, -0.15);
+    dkBox(g, 0.06, 0.34, 0.28, m2, -0.44, 0.17, 0);
+    dkBox(g, 0.06, 0.34, 0.28, m2, 0.44, 0.17, 0);
+    dkBox(g, 0.05, 0.26, 0.04, m2, -0.44, 0.46, -0.15);
+    dkBox(g, 0.05, 0.26, 0.04, m2, 0.44, 0.46, -0.15);
+  } else if (o.k === 'metalltisch') {
+    dkCyl(g, 0.38, 0.38, 0.045, 10, m1, 0, 0.52, 0);
+    dkCyl(g, 0.045, 0.055, 0.5, 8, m2, 0, 0.26, 0);
+    dkCyl(g, 0.24, 0.26, 0.035, 8, m2, 0, 0.02, 0);
+    // kleine Tasse als Detail
+    dkCyl(g, 0.04, 0.035, 0.07, 8, dkMat('#f6f1e6'), 0.1, 0.58, 0.08);
+  } else if (o.k === 'dusche') {
+    dkBox(g, 0.54, 0.05, 0.54, m2, 0, 0.025, 0);
+    dkCyl(g, 0.035, 0.04, 1.38, 8, m1, 0, 0.71, -0.18);
+    dkBox(g, 0.04, 0.04, 0.28, m1, 0, 1.38, -0.05);
+    dkCyl(g, 0.09, 0.04, 0.06, 8, m2, 0, 1.33, 0.08);
+  }
+  g.position.set(o.x, 0, o.z);
+  g.rotation.y = (o.r || 0) * Math.PI / 2;
+  g.userData.dekoId = o.id;
+  return g;
+};
+const updDeko = () => {
+  const list = dekoList();
+  const key = JSON.stringify(list) + '|' + (typeof REGK !== 'undefined' ? REGK : 'sued') + '|' + (typeof st !== 'undefined' ? st.roots : 0);
+  if (key === dekoKey) return;
+  dekoKey = key;
+  dekoG.children.slice().forEach((c) => dekoG.remove(c));
+  dekoMeshes.clear();
+  if (typeof st !== 'undefined' && st.roots) return;
+  list.forEach((o) => {
+    const m = buildDekoMesh(o);
+    if (m) { dekoG.add(m); dekoMeshes.set(o.id, m); }
+  });
+};
+
+// Platzwahl über treePlace.gen (84b-baumplatz.js)
+const dekoSpotAt = (x, z, k) => {
+  const def = DEKO_KAT[k]; if (!def) return null;
+  buildGrid();
+  const q = gIdx(x, z);
+  if (q < 0 || !GRID.free[q] || !inLawn(x, z, 0.35)) return null;
+  if (Math.hypot(x - GARD.shed.x, z - GARD.shed.z) < 0.95) return null;
+  if (GARD.trees.some((t) => Math.hypot(x - t.x, z - t.z) < 0.55)) return null;
+  if (dekoList().some((o) => Math.hypot(x - o.x, z - o.z) < Math.max(0.55, def.r + (DEKO_KAT[o.k] ? DEKO_KAT[o.k].r : 0.3) - 0.1))) return null;
+  return { x: Math.round(x * 20) / 20, z: Math.round(z * 20) / 20 };
+};
+const dekoPlaceStart = (k, moveId) => {
+  const v = dekoVar(k); if (!v) return;
+  if (!moveId && !isFrei(v.unlock)) { toast(v.n + ' ist noch gesperrt: ' + unlockHint(v.unlock)); return; }
+  if (!moveId && dekoList().length >= DEKO_MAX) { toast('Es stehen schon ' + DEKO_MAX + ' Deko-Teile im Garten.'); return; }
+  if (st.lvl !== 'garden') goGarden();
+  treePlace = {
+    gen: {
+      go: moveId ? 'Hierher setzen' : 'Hier aufstellen',
+      no: 'Dort geht es nicht: stell es auf den freien Rasen.',
+      text: (p) => (p ? v.n + ' hier aufstellen?' : v.n + ': Platz im Rasen antippen'),
+      spotAt: (x, z) => {
+        if (moveId) {
+          const keep = GARD.deko;
+          GARD.deko = dekoList().filter((o) => o.id !== moveId);
+          const s = dekoSpotAt(x, z, k);
+          GARD.deko = keep;
+          return s;
+        }
+        return dekoSpotAt(x, z, k);
+      },
+      draw: (g, p) => {
+        if (!p) return;
+        const f = new THREE.Mesh(TPG.circ, tpCrownM), r = new THREE.Mesh(TPG.ring, tpRingM);
+        [f, r].forEach((m, i) => { m.scale.set(v.r, v.r, 1); m.rotation.x = -Math.PI / 2; m.position.set(p.x, 0.026 + i * 0.002, p.z); g.add(m); });
+        const dt = new THREE.Mesh(TPG.dot, tpOkM); dt.rotation.x = -Math.PI / 2; dt.position.set(p.x, 0.03, p.z); dt.renderOrder = 4; g.add(dt);
+      },
+      done: (p) => {
+        if (moveId) { CMD.dekoMove(moveId, p.x, p.z); toast(v.n + ' umgesetzt.'); }
+        else { CMD.dekoAdd(k, p.x, p.z); toast(v.n + ' steht im Garten.'); }
+        if (isCozy()) figDo({ x: p.x, z: p.z + 0.45 }, 'kneel', 'So gefällt es mir.', heart);
+      }
+    },
+    pick: null
+  };
+  holdTime(); tpBuild(); tpBar();
+};
+
+// Antippen eines Deko-Teils im Garten (OBJX)
+const dekoPickAt = (sx, sy) => {
+  if (!dekoG.children.length) return null;
+  const ndc = new THREE.Vector2(sx / vp.w * 2 - 1, -(sy / vp.h) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cam);
+  let best = null;
+  dekoMeshes.forEach((m, id) => {
+    const h = rayHit(rc, m);
+    if (h && (!best || h.distance < best.d)) best = { d: h.distance, k: 'deko:' + id, o: m };
+  });
+  return best;
+};
+const openDekoObj = (id) => {
+  const o = dekoById(id), v = o && dekoVar(o.k), m = dekoMeshes.get(id);
+  if (!o || !v || !m) return false;
+  const key = 'deko:' + id;
+  if (!OBJX.some((x) => x.k === key)) {
+    OBJX.push({
+      k: key, mesh: () => dekoMeshes.get(id) || null,
+      def: () => {
+        const cur = dekoById(id), cv = cur && dekoVar(cur.k);
+        return cur && cv ? { t: cv.n, i: cv.desc, a: [['drot', 'Drehen (90°)', true], ['dmove', 'Umsetzen', true], ['ddel', 'Abbauen', true]] } : null;
+      },
+      run: (a) => {
+        if (a === 'drot') { CMD.dekoRot(id); return; }
+        if (a === 'dmove') { objClose(); const cur = dekoById(id); if (cur) dekoPlaceStart(cur.k, id); return; }
+        if (a === 'ddel') { objClose(); pushUndo(); CMD.dekoDel(id); undoToast(v.n + ' abgebaut.'); }
+      }
+    });
+  }
+  objOpen(key, m);
+  return true;
+};
+
+// Katalog-Dialog (R8 / A3)
+const dekoDialog = () => {
+  const list = dekoList();
+  let h = '<div class="kicker">' + (typeof REG !== 'undefined' ? REG.n : 'Garten') + ' · ' + list.length + ' von ' + DEKO_MAX + ' aufgestellt</div><h2 id="dlgT">Deko-Katalog</h2>';
+  h += '<div class="note">Stelle Stuhl, Bank, Tisch oder Außendusche frei im Rasen auf. Jede Region bringt eigene Varianten mit.</div>';
+  h += '<div class="dekoGrid">';
+  Object.keys(DEKO_KAT).forEach((k) => {
+    const v = dekoVar(k), ok = isFrei(v.unlock), count = list.filter((o) => o.k === k).length;
+    h += '<div class="dekoCard' + (ok ? '' : ' lock') + '"><span class="dekoSw" style="background:' + esc(v.c) + ';border-color:' + esc(v.c2 || v.c) + '"></span><div><b>' + esc(v.n) + '</b><small>' + esc(v.desc) + (ok ? (count ? ' · ' + count + ' im Garten' : '') : ' · Gesperrt: ' + esc(unlockHint(v.unlock))) + '</small></div>'
+      + '<button class="btn' + (ok ? '' : ' ghost') + '" data-dk="' + k + '"' + (ok ? '' : ' disabled') + '>' + (ok ? 'Aufstellen' : 'Gesperrt') + '</button></div>';
+  });
+  h += '</div>';
+  if (list.length) {
+    h += '<h3>Im Garten</h3><div class="dekoPlaced">' + list.map((o) => {
+      const v = dekoVar(o.k);
+      return '<button class="chip" data-dkdel="' + esc(o.id) + '" title="Abbauen">' + esc(v ? v.n : o.k) + ' ×</button>';
+    }).join('') + '</div>';
+  }
+  modal(h, (el) => {
+    el.querySelectorAll('[data-dk]').forEach((b) => { b.onclick = () => { dlgClose = null; dlg.close(); dekoPlaceStart(b.dataset.dk); }; });
+    el.querySelectorAll('[data-dkdel]').forEach((b) => { b.onclick = () => { CMD.dekoDel(b.dataset.dkdel); dekoDialog(); }; });
+  });
+};
+ACT.deko = () => dekoDialog();
+OBJRUN.deko = () => dekoDialog();
+// ---------- D3 Weltkarte & „Meine Gärten“ (docs/11-roadmap.md, D3 / E8) ----------
+// Alle geplanten Regionen stehen von Anfang an in ihrer Landessprache auf der Karte.
+// Anklickbar / spielbar ist eine Region erst, wenn sie gebaut (nicht wip) und im Profil freigeschaltet ist.
+const WELT_REG = [
+  { k: 'sued', local: 'Süddeutschland', de: 'Stückle / Gütle', era: '2020', status: 'gebaut', x: 325, y: 100, note: 'Gemäßigte vier Jahreszeiten — dein Ausgangsgarten.' },
+  { k: 'lig', local: 'Liguria', de: 'Ligurien · Orto', era: '1990er', status: 'gebaut', x: 320, y: 118, note: 'Steinterrassen (fasce), Trockenmauern, Mokka-Pause und knapper Sommerregen.' },
+  { k: 'jp', local: '東北', de: 'Japan · Tōhoku', era: '1980er', status: 'wip', x: 545, y: 116, note: 'Regenzeit, langer Schneewinter und Einmachen für die kalten Monate.' },
+  { k: 'is', local: 'Ísland', de: 'Island · Gróðurhús', era: '2030', status: 'geplant', x: 266, y: 66, note: 'Gewächshaus mit Erdwärme und Kunstlicht.' },
+  { k: 'nyc', local: 'New York', de: 'Community Garden', era: '1970er', status: 'geplant', x: 162, y: 114, note: 'Brachland-Garten in der Stadt.' },
+  { k: 'lev', local: 'بلاد الشام', de: 'Levante · Klostergarten', era: 'Mittelalter', status: 'geplant', x: 382, y: 132, note: 'Mauern, Zisterne, Kräuter und Obstbäume.' },
+  { k: 'ke', local: 'Kenya', de: 'Kenia · Shamba', era: 'offen', status: 'geplant', x: 380, y: 196, note: 'Trockenzeit, Wassertanks und Sackgärten.' },
+  { k: 'kl', local: 'കേരളം', de: 'Südindien · Kerala', era: 'offen', status: 'geplant', x: 458, y: 172, note: 'Mehrstöckiger Agroforst-Hausgarten.' },
+  { k: 'cr', local: 'Costa Rica', de: 'Huerta casera', era: 'offen', status: 'geplant', x: 138, y: 178, note: 'Regen- und Trockenzeit, rasches Wachstum.' }
+];
+
+const weltPlayable = (r) => {
+  if (!r || r.status !== 'gebaut') return false;
+  if (typeof REGIONS !== 'undefined' && (!REGIONS[r.k] || REGIONS[r.k].wip)) return false;
+  if (typeof isFrei === 'function' && !isFrei('region:' + r.k)) return false;
+  return true;
+};
+
+const weltGardenMeta = (k) => {
+  if (k === (typeof REGK !== 'undefined' ? REGK : 'sued')) {
+    return { saved: true, active: true, year: st.year, day: Math.floor(st.day), beds: BEDS.length, name: GARD.name || 'Unser Garten' };
+  }
+  if (!store) return { saved: false, active: false };
+  try {
+    const raw = JSON.parse(store.getItem(gardKey(k)) || 'null');
+    if (!raw || !raw.st) return { saved: false, active: false };
+    return { saved: true, active: false, year: raw.st.year || Y0, day: Math.floor(raw.day || 1), beds: raw.gard && Array.isArray(raw.gard.beds) ? raw.gard.beds.length : 0, name: (raw.gard && raw.gard.name) || '' };
+  } catch (e) { return { saved: false, active: false }; }
+};
+
+// Schlichte, kantenlose Papierschnitt-Weltkarte (Siebdruck-Optik, keine externen Bilder)
+const weltMapSVG = (selK) => {
+  const land = '#c9c4a8', landD = '#b8b293', sea = '#ebe6d6';
+  const continents =
+    // Nord- & Mittelamerika
+    '<path d="M52,58 L128,46 L192,66 L196,94 L172,118 L156,142 L134,162 L144,186 L124,182 L106,154 L86,128 L66,98 Z" fill="' + land + '"/>'
+    // Grönland
+    + '<path d="M214,32 L252,26 L262,52 L236,64 L216,52 Z" fill="' + landD + '"/>'
+    // Südamerika
+    + '<path d="M144,186 L186,192 L212,220 L196,264 L168,296 L154,284 L148,236 L136,204 Z" fill="' + land + '"/>'
+    // Europa + Island
+    + '<path d="M262,62 L276,60 L274,72 L258,72 Z" fill="' + landD + '"/>'
+    + '<path d="M286,78 L334,54 L364,62 L372,96 L354,118 L322,124 L292,114 Z" fill="' + land + '"/>'
+    // Afrika
+    + '<path d="M292,130 L348,128 L388,154 L394,196 L368,256 L334,262 L316,216 L290,172 Z" fill="' + landD + '"/>'
+    // Asien + Indien + Japan
+    + '<path d="M364,62 L462,48 L560,64 L574,98 L534,126 L496,154 L464,184 L444,162 L416,144 L372,136 L368,96 Z" fill="' + land + '"/>'
+    + '<path d="M540,104 L554,96 L556,122 L542,128 Z" fill="' + landD + '"/>'
+    // Australien
+    + '<path d="M500,226 L554,220 L570,254 L538,272 L498,258 Z" fill="' + landD + '"/>';
+
+  const pins = WELT_REG.map((r) => {
+    const active = r.k === (typeof REGK !== 'undefined' ? REGK : 'sued');
+    const play = weltPlayable(r);
+    const sel = r.k === selK;
+    const fill = active ? '#3f7a4d' : play ? '#b8683a' : r.status === 'wip' ? '#9c927d' : '#c0b8a6';
+    const ring = (active || sel) ? '<circle cx="' + r.x + '" cy="' + r.y + '" r="' + (sel ? 14 : 11) + '" fill="none" stroke="' + (active ? '#3f7a4d' : '#5e5546') + '" stroke-width="2" opacity="0.65"/>' : '';
+    const align = r.x > 490 ? 'end' : r.x < 180 ? 'start' : 'middle';
+    const tx = r.x > 490 ? r.x - 10 : r.x < 180 ? r.x + 10 : r.x;
+    const ty = r.y < 80 ? r.y + 20 : r.y - 11;
+    return '<g class="wkPin' + (play ? ' ok' : ' dim') + (active ? ' act' : '') + '" data-wk="' + r.k + '" tabindex="0" role="button" aria-label="' + esc(r.local + ' (' + r.status + ')') + '">'
+      + ring
+      + '<circle cx="' + r.x + '" cy="' + r.y + '" r="' + (active ? 7 : play ? 6 : 4.5) + '" fill="' + fill + '" stroke="#fbf8f0" stroke-width="1.8"/>'
+      + '<text x="' + tx + '" y="' + ty + '" text-anchor="' + align + '" class="wkLbl' + (active ? ' act' : '') + '">' + esc(r.local) + '</text>'
+      + '</g>';
+  }).join('');
+
+  return '<svg class="wkMap" viewBox="0 0 640 310" role="img" aria-label="Weltkarte der Gartenregionen">'
+    + '<rect x="0" y="0" width="640" height="310" rx="10" fill="' + sea + '"/>'
+    + continents + pins + '</svg>';
+};
+
+const weltDialog = (selK) => {
+  const curK = selK || (typeof REGK !== 'undefined' ? REGK : 'sued');
+  const sel = WELT_REG.find((r) => r.k === curK) || WELT_REG[0];
+  const selPlay = weltPlayable(sel);
+  const selMeta = weltGardenMeta(sel.k);
+  const badge = sel.status === 'gebaut' ? (selMeta.active ? 'Aktiver Garten' : 'Bereit') : sel.status === 'wip' ? 'In Arbeit' : 'Geplant';
+
+  let h = '<div class="kicker">Etappe 4 · Regionen & Reise</div><h2 id="dlgT">Weltkarte & Meine Gärten</h2>';
+  h += weltMapSVG(sel.k);
+  h += '<div class="wkInfo"><div><b>' + esc(sel.local) + '</b> <span class="wkEra">' + esc(sel.de) + (sel.era && sel.era !== 'offen' ? ' · ' + esc(sel.era) : '') + '</span><p>' + esc(sel.note) + '</p></div>'
+    + '<span class="wkBadge ' + sel.status + '">' + badge + '</span></div>';
+  if (selPlay && !selMeta.active) {
+    h += '<div class="btnrow"><button class="btn" id="wkGo" data-k="' + sel.k + '">Zu diesem Garten wechseln</button></div>';
+  }
+
+  h += '<h3>Meine Gärten</h3><div class="wkList">';
+  WELT_REG.filter((r) => r.status !== 'geplant' || weltGardenMeta(r.k).saved).forEach((r) => {
+    const m = weltGardenMeta(r.k), play = weltPlayable(r);
+    const sub = m.active ? 'Jahr ' + m.year + ' · ' + season(m.day) + ' · ' + m.beds + ' Beete'
+      : m.saved ? 'Gespeichert · Jahr ' + m.year + (m.beds ? ' · ' + m.beds + ' Beete' : '')
+      : r.status === 'wip' ? 'Gerüst vorhanden — kommt als Nächstes'
+      : 'Noch nicht gestartet';
+    h += '<button class="wkCard' + (m.active ? ' act' : '') + (play ? '' : ' dim') + '" data-wk="' + r.k + '">'
+      + '<div><b>' + esc(r.local) + '</b><span>' + esc(sub) + '</span></div>'
+      + '<em class="wkTag ' + r.status + '">' + (m.active ? 'Aktiv' : play ? 'Öffnen' : r.status === 'wip' ? 'In Arbeit' : 'Geplant') + '</em></button>';
+  });
+  h += '</div>';
+
+  modal(h, (el) => {
+    dlg.classList.add('wide');
+    el.querySelectorAll('[data-wk]').forEach((node) => {
+      const pick = () => weltDialog(node.dataset.wk);
+      node.onclick = pick;
+      node.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } };
+    });
+    const go = el.querySelector('#wkGo');
+    if (go) go.onclick = () => switchRegion(go.dataset.k);
+  }, () => dlg.classList.remove('wide'));
+};
+ACT.welt = () => weltDialog();
 // ---------- Gartentagebuch und Export ----------
 const JT = { harvest: 'Ernte', work: 'Arbeit', note: 'Notiz' };
 const jCrops = (bid) => [...new Set(cells.filter((c) => !bid || c.b.id === bid).flatMap((c) => c.plan.filter((p) => YLD[p.k]).map((p) => p.k)))];
@@ -12921,7 +13507,10 @@ const newYear = (quiet) => {
     c.cut = [null, null, null]; // Geiztriebe wachsen im neuen Jahr neu
     // junge Erdbeeren und Kräuter stehen ab jetzt das ganze Jahr: was vor ihnen im Feld stand, fällt weg
     const yR = c.plan.find((p) => isPerennial(p.k) && p.a > 1 && p.stop == null);
-    c.plan = yR ? [mkPhase(yR.k, 1)] : fixOverlap(c.plan.map((p) => (isPerennial(p.k) ? mkPhase(p.k, 1) : mkPhase(p.k, p.a, Object.assign(p.n !== CROP[p.k].n && !/nächstes/.test(p.n) ? { n: p.n } : {}, p.stop != null ? { stop: p.stop } : {}, p.v ? { v: p.v } : {})))));
+    const ow = !yR ? c.plan.find((p) => !isPerennial(p.k) && p.stop == null && (p.winter || (CROP[p.k] && CROP[p.k].winter)) && p.a > 240 && endOf(p) > 350) : null;
+    if (yR) c.plan = [mkPhase(yR.k, 1)];
+    else if (ow) c.plan = [mkPhase(ow.k, 1, Object.assign({ winter: true, owFrom: ow.a }, ow.v ? { v: ow.v } : {}))];
+    else c.plan = fixOverlap(c.plan.map((p) => (isPerennial(p.k) ? mkPhase(p.k, 1) : mkPhase(p.k, p.a, Object.assign(p.n !== CROP[p.k].n && !/nächstes/.test(p.n) ? { n: p.n } : {}, p.stop != null ? { stop: p.stop } : {}, p.v ? { v: p.v } : {})))));
   });
   mintSpread(y);
   if (st.rotNext) { const m = st.rotNext; st.rotNext = null; if (Object.entries(m).every(([a, b]) => BEDS.some((x) => x.id === a) && BEDS.some((x) => x.id === b))) { applyRot(m); packGarden(); } }
@@ -13049,6 +13638,73 @@ ACT.feeder = () => CMD.feeder();
 ACT.feed = () => CMD.feed();
 $('#czVogel').onclick = () => birdBook();
 updVogel();
+// ---------- R8 Einheitliches Naturbuch (Vögel · Samentüten & Reiser · Rezepte · Ziele) ----------
+// Führt Vogelbuch (88b), Samentüten/Reiser (88), Rezepte (85) und nach Art gegliederte Ziele (12c)
+// in einem Dialog mit Reitern zusammen. Bestehende Aufrufe (ACT.vbook, ACT.coll, ACT.collAll) bleiben unberührt.
+const nbTabs = [
+  ['voegel', 'Vögel'],
+  ['samen', 'Samen & Reiser'],
+  ['rezepte', 'Rezepte'],
+  ['ziele', 'Ziele']
+];
+const nbBody = (tab) => {
+  const y = st.year;
+  if (tab === 'voegel') {
+    const list = REG.birds, seen = vbYear(y);
+    return '<div class="note">' + esc(REG.n) + ': <b>' + seen.length + ' von ' + list.length + '</b> Arten in ' + y + ' · ' + vbPts(y) + ' Punkte. Tippe Vögel im Garten an, um sie einzutragen.</div>'
+      + '<div class="vbGrid">' + list.map((b) => {
+        const e = st.vb[b.k] || [], ey = e.find((q) => q[0] === y), ever = e.length > 0;
+        return '<div class="vb' + (ey ? ' yes' : '') + '"><canvas width="96" height="80" data-k="' + b.k + '" data-s="' + (ever ? 1 : 0) + '" aria-hidden="true"></canvas><b>' + (ever ? b.n : '?') + '</b><small>'
+          + (ey ? 'gesehen am ' + fmt(ey[1]) : ever ? 'zuletzt ' + e[e.length - 1][0] : birdMonths(b)) + ' · ' + b.pt + ' P.' + (b.wg ? ' · Wintergast' : '') + '</small></div>';
+      }).join('') + '</div>';
+  }
+  if (tab === 'samen') {
+    const ks = ORDALL.filter((k) => CROP[k]), got = ks.filter((k) => st.seeds[k]);
+    return '<div class="note"><b>' + got.length + ' von ' + ks.length + '</b> Samentüten gesammelt.</div><div class="seeds">'
+      + ks.map((k) => {
+        const has = st.seeds[k], c = CROP[k], w = WIN[k];
+        return '<div class="seed' + (has ? '' : ' no') + '" style="--c:' + (COL[k] || UIC.kulturStandard) + '"><b>' + (has ? c.n : '???') + '</b>'
+          + (has ? '<span>' + FAM[k] + ' · ' + (isPerennial(k) ? 'mehrjährig' : (SOWN[k] ? 'Aussaat ' : 'Pflanzung ') + fmt(w[0]) + '–' + fmt(w[1])) + '</span><span>' + (SEEDNOTE[k] || '') + '</span><em>seit ' + has + '</em>'
+            : '<span>noch nicht geerntet</span>') + '</div>';
+      }).join('') + '</div>' + (typeof reiserBank === 'function' ? reiserBank() : '');
+  }
+  if (tab === 'rezepte') {
+    const own = typeof yearPick === 'function' ? yearPick(true) : {};
+    const nr = Object.keys(st.rcp).length;
+    return '<div class="note">' + esc(REG.n) + ': <b>' + nr + ' von ' + RCP.length + '</b> Rezepten freigeschaltet. Rezepte entstehen durch deine eigene Ernte eines Jahres.</div>'
+      + '<div class="rcps">' + RCP.map(([id, nm, z]) => {
+        const ok = !!st.rcp[id];
+        return '<div class="rcp' + (ok ? ' yes' : '') + '"><b>' + (ok ? nm : '???') + '</b><span>'
+          + Object.entries(z).map(([k, q]) => '<em class="' + ((own[k] || 0) >= q || ok ? 'ok' : '') + '" style="--c:' + (COL[k] || UIC.kulturStandard) + '">' + nmK(k) + '</em>').join('')
+          + '</span></div>';
+      }).join('') + '</div>';
+  }
+  // Ziele nach Art gegliedert (R8): Können / Garten / Region
+  const doneTot = Object.keys(st.goals).length;
+  let h = '<div class="note"><b>' + doneTot + ' von ' + GOALS.length + '</b> Zielen erreicht — gegliedert nach Können, Garten und Region.</div>';
+  GOAL_CATS.forEach(([ck, label, sub]) => {
+    const list = GOALS.filter((g) => goalCat(g) === ck);
+    if (!list.length) return;
+    const done = list.filter((g) => !!st.goals[g[0]]).length;
+    h += '<h3>' + esc(label) + ' · ' + done + ' von ' + list.length + '</h3><small class="nbSub">' + esc(sub) + '</small><ul class="goals">'
+      + list.map(([id, t, ds]) => '<li class="' + (st.goals[id] ? 'yes' : '') + '"><i>' + (st.goals[id] ? '✓' : '') + '</i><div><b>' + esc(t) + '</b><span>' + esc(ds) + (st.goals[id] ? ' · ' + fmt(st.goals[id][1]) + ' ' + st.goals[id][0] : '') + '</span></div></li>').join('')
+      + '</ul>';
+  });
+  return h;
+};
+const naturBuch = (tab) => {
+  const t = nbTabs.some(([k]) => k === tab) ? tab : 'voegel';
+  const nav = '<div class="nbTabs" role="tablist" aria-label="Naturbuch">'
+    + nbTabs.map(([k, lbl]) => '<button role="tab" data-nbt="' + k + '" aria-selected="' + (k === t) + '">' + lbl + '</button>').join('')
+    + '</div>';
+  const h = '<div class="kicker">' + esc(REG.n) + ' · Jahr ' + st.year + '</div><h2 id="dlgT">Naturbuch</h2>' + nav + '<div class="nbPane">' + nbBody(t) + '</div>';
+  modal(h, (el) => {
+    dlg.classList.add('wide');
+    el.querySelectorAll('[data-nbt]').forEach((b) => { b.onclick = () => naturBuch(b.dataset.nbt); });
+    if (t === 'voegel') el.querySelectorAll('canvas[data-k]').forEach((cv) => drawVb(cv, cv.dataset.k, cv.dataset.s === '1'));
+  }, () => dlg.classList.remove('wide'));
+};
+ACT.nbuch = (tab) => naturBuch(typeof tab === 'string' ? tab : 'voegel');
 // ---------- Fruchtfolge-Assistent ----------
 // Nährstoffbedarf: 3 Starkzehrer, 2 Mittelzehrer, 1 Schwachzehrer (Einteilung wie in Anbauratgebern), 0 Gründüngung
 const ZEHR = { T: 3, Q: 3, P: 3, L: 3, K: 2, C: 2, Z: 2, S: 2, E: 2, b: 2, B: 1, F: 1, M: 1, G: 0, U: 3, Y: 3, D: 1, N: 2, J: 2, X: 1, A: 2, H: 1, V: 2, I: 3, c: 1, t: 0, s: 1, m: 1 };
@@ -13976,7 +14632,7 @@ const loop = (now) => {
   if (anim) { const t = Math.min(1, (now - anim.t0) / anim.dur), e = 1 - Math.pow(1 - t, 3); ['az', 'el', 'ppm', 'tx', 'ty', 'tz'].forEach((k) => { st[k] = anim.from[k] + (anim.to[k] - anim.from[k]) * e; }); if (t >= 1) anim = null; applyCam(); }
   if (st.speed > 0 && !wDrag) { st.day += st.speed * dt; if (st.day >= 366) { st.day = 1; holdTime(); newYear(); } }
   if (Math.floor(st.day) !== lastDay && !wDrag) { const first = lastDay < 0; lastDay = Math.floor(st.day); updWheel(); if (st.speed > 0 && !first && tourI < 0) { checkDaily(lastDay); if (isCozy()) czDay(lastDay); else if (czSkip) czSkipDay(lastDay); } }
-  if (holdSp != null) holdCheck(); pauseTick(); updScare(); if (objAt) { if (st.lvl !== 'garden' || st.gedit) objClose(); else objPlace(); }
+  if (holdSp != null) holdCheck(); pauseTick(); updScare(); if (typeof updDeko === 'function') updDeko(); if (objAt) { if (st.lvl !== 'garden' || st.gedit) objClose(); else objPlace(); }
   refresh(); try { czFrame(); } catch (e) { if (!czErr++) console.error(e); }
   if (now - lastSave > 5000) { lastSave = now; save(); }
   if (st.realCal && now - lastCal > 30000) { lastCal = now; syncCal(false); }

@@ -2,6 +2,9 @@
 // Die Stufen unterscheiden sich in Tiefe, nicht in Handgriffen: Tagebuch, Fruchtfolge, Garten bearbeiten und Vogelbuch
 // stehen in Gärtnern hinter „Mehr“ in der Gartenkarte. Die Dialoge sind dieselben wie in Planen.
 const MEHR = [
+  ['welt', 'Weltkarte & Gärten', 'Alle Regionen und deine gespeicherten Gärten'],
+  ['nbuch', 'Naturbuch', 'Vögel, Samentüten, Rezepte und Ziele'],
+  ['deko', 'Deko-Katalog', 'Stuhl, Bank, Tisch und Außendusche aufstellen'],
   ['jour', 'Tagebuch', 'Ernte und Arbeit eintragen'],
   ['rot', 'Fruchtfolge', 'Was nächstes Jahr in welches Beet kommt'],
   ['gedit', 'Garten bearbeiten', 'Beete, Bäume, Schuppen und Teich ändern'],

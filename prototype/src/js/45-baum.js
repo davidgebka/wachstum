@@ -76,7 +76,8 @@ const treeYear = (t, o) => {
   const B = sorts.map((v) => bloomOf(sp.bloom + v.bl)), bMain = bloomOf(sp.bloom + sortOf(t.art, t.v).bl);
   let bb = 1; while (bb < 200 && stageOf(bb, sp.bloom + sortOf(t.art, t.v).bl) < 0.35) bb++;
   R.bb = bb; R.bloom = bMain; R.B = B;
-  const chillPen = 1 - 0.3 * cl01((chillDay - 45) / 40); // nach milden Wintern treiben Knospen unregelmäßig aus
+  const chillBase = 1 - 0.3 * cl01((chillDay - 45) / 40); // nach milden Wintern treiben Knospen unregelmäßig aus
+  const chillPen = sp.chillMin != null && ch < sp.chillMin ? Math.max(0.35, chillBase * (0.5 + 0.5 * ch / Math.max(1, sp.chillMin))) : chillBase;
   const stem = ul.stem, evOn = (d) => ev.filter((e) => e.d === d);
   // Startwerte
   const geo0 = crownOf(G, stem), capKg = sp.ykg * Math.PI * Math.pow(geo0.R, 2) * comp;
@@ -133,8 +134,16 @@ const treeYear = (t, o) => {
     const s = stageOf(d, sp.bloom + sortOf(t.art, t.v).bl);
     // Laub
     const S0 = S.reduce((a, v, i) => a + v * grpW(G[i], i), 0) / Math.max(0.01, G.reduce((a, g, i) => a + grpW(g, i), 0));
-    const lf0 = 292 - Math.round(40 * cl01((S0 - 0.25) / 0.4)), leaf = d < bb ? 0 : d < 260 ? SS(bb, bMain + 18, d) : 1 - SS(lf0, 322, d);
+    const lf0 = 292 - Math.round(40 * cl01((S0 - 0.25) / 0.4));
+    const leaf = sp.evergreen ? 0.88 + 0.12 * (d < bb ? 0 : d < 260 ? SS(bb, bMain + 18, d) : 1 - SS(lf0, 322, d))
+      : (d < bb ? 0 : d < 260 ? SS(bb, bMain + 18, d) : 1 - SS(lf0, 322, d));
     R.leaf[d] = leaf; R.scab[d] = S0;
+    // Frostgrenze für immergrüne Arten (z. B. Zitrone, Olive; R4c)
+    if (sp.frostMin != null && tn < sp.frostMin) {
+      const k = Math.min(0.45, (sp.frostMin - tn) * 0.08);
+      surv.forEach((_, i) => { surv[i] *= 1 - k; });
+      if (!R.frost.some((f) => f[0] === d)) R.frost.push([d, tn, k]);
+    }
     // Frost in Knospe und Blüte, je Sorte nach ihrem Stadium
     if (s >= 0.3 && d <= bMain + 20) {
       const fl = ev.some((e) => e.t === 'fleeceT' && d >= e.d && d - e.d < 5), H = crownOf(G, stem).H, tEff = tn + (fl ? (H <= 2.8 ? 2.5 : 0.6) : 0);

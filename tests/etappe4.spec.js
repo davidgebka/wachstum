@@ -1,0 +1,43 @@
+// Etappe 4: D3 Weltkarte & Meine Gärten, R8 Freischaltung & Naturbuch, A3 Deko-Katalog
+const { test, expect } = require('@playwright/test');
+const { openFresh } = require('./helpers');
+
+test('D3 Weltkarte zeigt alle geplanten Regionen in Landessprache und markiert WIP', async ({ page }) => {
+  await openFresh(page, { mode: 'cozy' });
+  await page.evaluate(() => window.__api.open('welt'));
+  await expect(page.locator('#dlg')).toBeVisible();
+  await expect(page.locator('.wkMap')).toBeVisible();
+  // Alle geplanten Regionen (E8) stehen auf der Karte
+  const labels = await page.locator('.wkPin .wkLbl').allTextContents();
+  for (const name of ['Süddeutschland', 'Liguria', '東北', 'Ísland', 'New York', 'بلاد الشام', 'Kenya', 'കേരളം', 'Costa Rica']) {
+    expect(labels).toContain(name);
+  }
+  // Ligurien (Etappe 5) ist spielbar, Japan (Etappe 6) noch „In Arbeit“
+  await page.locator('.wkCard[data-wk="lig"]').click();
+  await expect(page.locator('#wkGo')).toBeVisible();
+  await page.locator('.wkCard[data-wk="jp"]').click();
+  await expect(page.locator('.wkBadge.wip')).toContainText('In Arbeit');
+  await expect(page.locator('#wkGo')).toHaveCount(0);
+});
+
+test('R8 Naturbuch hat 4 Reiter und gliedert Ziele in Können / Garten / Region', async ({ page }) => {
+  await openFresh(page, { mode: 'cozy' });
+  await page.evaluate(() => window.__api.open('nbuch'));
+  await expect(page.locator('#dlgT')).toContainText('Naturbuch');
+  await expect(page.locator('.nbTabs [role="tab"]')).toHaveCount(4);
+  await page.locator('.nbTabs [data-nbt="ziele"]').click();
+  const headings = await page.locator('.nbPane h3').allTextContents();
+  expect(headings.some((h) => h.startsWith('Können'))).toBe(true);
+  expect(headings.some((h) => h.startsWith('Garten'))).toBe(true);
+  expect(headings.some((h) => h.startsWith('Region'))).toBe(true);
+});
+
+test('A3 Deko-Katalog zeigt alle 4 Einträge und respektiert R8-Freischaltung', async ({ page }) => {
+  await openFresh(page, { mode: 'cozy' });
+  await page.evaluate(() => window.__api.open('deko'));
+  await expect(page.locator('#dlgT')).toContainText('Deko-Katalog');
+  await expect(page.locator('.dekoCard')).toHaveCount(4);
+  // Standardteile frei
+  await expect(page.locator('[data-dk="plastikstuhl"]')).toBeEnabled();
+  await expect(page.locator('[data-dk="holzbank"]')).toBeEnabled();
+});

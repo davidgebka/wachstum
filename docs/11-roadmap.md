@@ -1,12 +1,12 @@
 # 11 – Roadmap (Gesamtplan & aktueller Stand)
 
-**Stand: 21. Dezember 2026** · **`v0.20`** (führt `v0.19.4`/`v0.19.5` + **Etappe 3c** zusammen).
+**Stand: 21. Dezember 2026** · **`v0.22`** (**Etappe 5 – Ligurien** voll lokalisiert und auf der Weltkarte spielbar!).
 
 > **Kurzüberblick – wo stehen wir gerade?**
-> - **✅ Fertig (`v0.19`–`v0.19.5`):** Süddeutschland in der neuen Hybrid-Optik (3D-Siebdruck-Welt + native 2D-Figuren/Pflanzen/Tiere/Vogelscheuche), alle **Review-Wellen 1–4** (`docs/13-app-review-und-verbesserungen.md`) + CI-Zwischenschritt (`v0.19.5`), `klassisch` archiviert (`archive/klassisch`).
-> - **✅ Neu fertig (`v0.20`, Etappe 3c):** **Bézier-Hybrid-Gärtnerin** (`00m2-puppe-formen.js` + `00n1-puppe-teile.js` + `00n2-puppe-zeichnen.js`, 3/4-Ansichten im Garten), verbindlicher Stil-Vertrag (`docs/stil/papier-puppe-stil.md`), `PUP_KAT`-Prüfnetz (`tests/puppe-katalog.spec.js`) sowie **Papier-Puppen-Tiere** (`00m3-tier-formen.js` + `00o-tier-katalog.js`: Hund & Katze aktiv, regionale Presets für `dackel`, `shiba`, `fuchs`, `kaninchen`).
-> - **⏭️ Als Nächstes (`Etappe 4`):** **Weltkarte & „Meine Gärten“ (D3)**, gemeinsames Freischalten im Profil (**R8**: Kleidung, Ziele, Naturbuch, Rezepte) und **Deko-Katalog (A3)**.
-> - **⏳ Danach:** Eine Region nach der anderen → **Ligurien (Etappe 5)** → **Japan/Tōhoku (Etappe 6)** → **Island (Etappe 7)** → New York → Levante.
+> - **✅ Fertig (`v0.19`–`v0.21`):** Süddeutschland in der Hybrid-Optik, Review-Wellen 1–4, Etappe 3c (Bézier-Gärtnerin & Papier-Puppen-Tiere), **Etappe 4** (D3 Weltkarte & „Meine Gärten“, R8 Freischaltung & Naturbuch, A3 Deko-Katalog) und **B1-Grundlagen** (R4b, R4c, endliche Zisterne).
+> - **✅ Neu fertig (`v0.22`, Etappe 5):** **Ligurien (`Liguria`)** voll lokalisiert und freigeschaltet (`wip: false` in `15-region-lig.js`, Imperia-Klimadaten in `39-klima.js`/`40-simulation.js`, endliche Zisterne 1.200 l / 80 % Dachabfluss / `noTap`, Steinterrassen-Horizont, Mokka-Pause, Lucky & Pesto/Oliva/Moka/Romeo, 9 ligurische Rezepte, regionale Deko & geprüfte italienische Sprechblasen).
+> - **⏭️ Als Nächstes (`Etappe 6`):** **Japan / Tōhoku (`東北`)** als volles Paket (inkl. Tōhoku-Klimadaten Morioka/Sendai/Yamagata & Schneedecken-Zustand).
+> - **⏳ Danach:** **Island (Etappe 7)** → New York → Levante.
 
 Diese Roadmap löst `09-roadmap.md` als Arbeitsplan ab. `09`, `10`, `12` und `13` bleiben als Nachschlagewerk für Details, Quellen und Reviews.
 
@@ -25,9 +25,9 @@ Grundsatz (**E6**): **erst Fixes, dann Tutorial, dann Stil, dann Weltkarte, dann
 | **3b** | ✅ Erledigt | Visuelle Neuausrichtung: `klassisch` archiviert, 3D-Siebdruck + nativer 2D-Neubau (P1–P3, O3, E19), Wetter/Nacht (W1/W2), Randbüschel, Papier-UI (U1–U4), F1/F7/F9 | Veröffentlicht als **`v0.19`** (20.12.) |
 | **3b+** | ✅ Erledigt | Review-Wellen 1–4 (`docs/13`): Bugfixes, Paletten-Grid, 392 KB Altcode raus, `#czEve`-Abendknopf, E18 `REG`-Listen, E19 Schossen/Seneszenz, Barrierefreiheit, `tests/ui-audit.py` + CI-Zwischenschritt | Veröffentlicht in **`v0.19.4`–`v0.19.5`** (`b828277`) |
 | **3c** | ✅ Erledigt | **Stil-Kodifizierung & Papier-Puppen-Tiere**: Bézier-Hybrid-Gärtnerin (`00m2-puppe-formen.js` + `00n2-puppe-zeichnen.js`), Stil-Vertrag (`docs/stil/papier-puppe-stil.md`), `PUP_KAT`-Prüfnetz (`tests/puppe-katalog.spec.js`), `TIER_FORMEN` + `TIER_KAT` (Hund & Katze aktiv, regionale Presets) | Veröffentlicht als **`v0.20`** (21.12.) |
-| **4** | ⏭️ **Als Nächstes** | **D3 Weltkarte & „Meine Gärten“**, **R8** (Kleidung, Ziele, Naturbuch, Rezepte), **A3 Deko-Katalog** | Tor zu den neuen Regionen; nutzt `00n1-puppe-teile.js`, `REG.goals`/`REG.recipes` & Profil-Freischaltung |
-| **5** | ⏳ Offen | **Ligurien** als volles Paket → Veröffentlichung | Gerüst (`15-region-lig.js`) steht schon; braucht Klima/Kulturen/Deko/Texte (B1/B2) |
-| **6** | ⏳ Offen | **Japan (Tōhoku)** als volles Paket → Veröffentlichung | Gerüst (`15-region-jp.js`) steht schon; inspiriert von *Little Forest* |
+| **4** | ✅ Erledigt | **D3 Weltkarte & „Meine Gärten“**, **R8** (Freischaltung, Herkunft, Ziel-Arten, Naturbuch), **A3 Deko-Katalog** | Umgesetzt als **`v0.21`** (21.12., `12c-frei.js`, `85m-deko.js`, `85n-weltkarte.js`, `88c-naturbuch.js`) |
+| **5** | ✅ Erledigt | **Ligurien** als volles Paket (inkl. B1 R4b/R4c/Zisterne, Imperia, italienische Sprechblasen, Mokka-Pause, 9 Rezepte, Deko) | Umgesetzt als **`v0.22`** (21.12., auf Weltkarte spielbar) |
+| **6** | ⏭️ **Als Nächstes** | **Japan (Tōhoku)** als volles Paket → Veröffentlichung | Gerüst (`15-region-jp.js`) steht schon; inspiriert von *Little Forest* |
 | **7** | ⏳ Offen | **Island** (Innenraum / Gewächshaus) → Veröffentlichung | Neue Technik: Klima unter Dach, Erdwärme, Kunstlicht |
 | **8** | ⏳ Offen | **New York, Community Garden** (1970er) | Form (Szenario vs. Region) vor Start klären |
 | **9** | ⏳ Offen | **Levante, Klostergarten** (Mittelalter) | Syrisch-orthodoxes Kloster; Dossier vorhanden (`docs/regionen/levante.txt`) |
@@ -326,9 +326,9 @@ Tübingen als zusätzlicher Standort in Süddeutschland ist aus der Timeline gen
 ### B1 Regionen-Simulation (vorbereitend ab Etappe 3, unabhängig vom Stil)
 - **Tōhoku-Klima** (Japan ist stark von *Little Forest* inspiriert: kleines Dorf in den Bergen, Jahreszeiten sehr deutlich, Kochen und Einmachen aus der eigenen Ernte, langer Schneewinter): Monatswerte für zwei oder drei Standorte, etwa Morioka (Iwate, nahe am Schauplatz von *Little Forest*), Sendai und Yamagata. Dazu Taifun-Wahrscheinlichkeiten (in Tōhoku seltener als in Tokio). Die vorhandenen Daten für Tokio, Kyōto und Kanazawa bleiben als Reserve.
 - **Schneedecke**: Prüfen, ob das Modell Schnee als Zustand kennt (Boden gefroren, Beete ruhen, Schnee schützt vor Kahlfrost). Wenn nicht: einbauen. Süddeutschland darf sich dadurch nicht ändern, oder nur bewusst und mit Begründung (Vergleichsstand).
-- **R4b**: Pflanzungen über den Jahreswechsel (Knoblauch, Saubohne, Winterzwiebel, Wintersalat). Wichtig für Ligurien, dort ist der Winter die Hauptsaison.
-- **R4c**: immergrüne Obstbäume (Zitrone, Olive) mit Frostgrenze; dazu, dass zu wenig Kälte die Blüte schwächt (bisher treibt der Baum nach mildem Winter nur später aus).
-- **Wasserknappheit** (Ligurien): Regentonne und Zisterne mit begrenztem Vorrat, Gießen kostet Wasser, Mulch und Schatten sparen es. Der Wasserhaushalt im Modell ist vorhanden; neu ist der Vorrat als Grenze.
+- **✅ R4b** (Grundlage erledigt, 21.12.): Pflanzungen über den Jahreswechsel (`winter: true` in `88-sammeln.js` `newYear()`). Wichtig für Ligurien, dort ist der Winter die Hauptsaison.
+- **✅ R4c** (Grundlage erledigt, 21.12.): immergrüne Obstbäume (`evergreen`, `frostMin`, `chillMin` in `45-baum.js`). Zitrone/Olive-Sorten folgen im Ligurien-Paket.
+- **✅ Wasserknappheit** (Grundlage erledigt, 21.12.): `REG.waterCap`, `REG.roofCatch` und `REG.noTap` in `40-simulation.js` — bei leerer Zisterne gibt es keinen endlosen Leitungswasser-Rückfall.
 
 ### B2 Ligurien und Japan als volle Pakete (Etappen 5 und 6, nacheinander)
 **Ligurien**: Trockenmauer am Rand **und Steinterrassen (Fasce)**. Die Terrassen sind eine Frage der Darstellung, keine neue Spielmechanik. Der Garten bleibt eine Spielfläche: Er liegt auf einer Terrasse, die Trockenmauer ist ihre Kante. Weitere Terrassen ober- und unterhalb mit Oliven, Zitronen und Gemüse bilden die Kulisse bis zum Meer. Wasserlauf, Raster und Platzierung bleiben wie heute.
