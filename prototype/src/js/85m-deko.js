@@ -80,7 +80,11 @@ const sanDeko = (arr) => {
   if (!Array.isArray(arr)) return [];
   return arr.filter((o) => o && typeof o === 'object' && DEKO_KAT[o.k] && Number.isFinite(o.x) && Number.isFinite(o.z))
     .slice(0, DEKO_MAX)
-    .map((o, i) => ({ id: typeof o.id === 'string' && o.id ? o.id : 'dk' + (i + 1), k: o.k, x: Math.round(o.x * 20) / 20, z: Math.round(o.z * 20) / 20, r: Number.isFinite(o.r) ? ((Math.round(o.r) % 4) + 4) % 4 : 0 }));
+    .map((o, i) => {
+      const r = { id: typeof o.id === 'string' && o.id ? o.id : 'dk' + (i + 1), k: o.k, x: Math.round(o.x * 20) / 20, z: Math.round(o.z * 20) / 20, r: Number.isFinite(o.r) ? ((Math.round(o.r) % 4) + 4) % 4 : 0 };
+      if (Number.isFinite(o.y) && o.y > 0) r.y = Math.round(o.y * 100) / 100;
+      return r;
+    });
 };
 if (typeof GARD !== 'undefined' && GARD.deko != null) { const dk = sanDeko(GARD.deko); if (dk.length) GARD.deko = dk; else delete GARD.deko; }
 
@@ -167,7 +171,7 @@ const buildDekoMesh = (o) => {
       dkBox(g, 0.035, 0.34, 0.035, m1, 0, 0.82, -0.14, 0.35);
     }
   }
-  g.position.set(o.x, 0, o.z);
+  g.position.set(o.x, o.y || 0, o.z);
   g.rotation.y = (o.r || 0) * Math.PI / 2;
   g.userData.dekoId = o.id;
   return g;

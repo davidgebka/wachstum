@@ -63,6 +63,7 @@ let edgeK = '';
 const edgeTick = () => {
     const kind = REG.edge, hs = (GARD.hedges || []).map((H) => H.s).join(''), key = [kind, GARD.lawn.w, GARD.lawn.d, hs, st.roots, (typeof REGK !== 'undefined' ? REGK : 'sued')].join('|');
     if (typeof pergolaG !== 'undefined') pergolaG.visible = !st.roots;
+    if (typeof houseG !== 'undefined') { houseG.visible = !st.roots; if (!st.roots && typeof houseSeasonTick === 'function') houseSeasonTick(); }
   if (key !== edgeK) {
     edgeK = key;
     Object.keys(EDGE3).forEach((s) => { const G = EDGE3[s]; if (!G) return; scene.remove(G); G.traverse((o) => { if (o.geometry) o.geometry.dispose(); }); (G.userData.mats || []).forEach((m) => m.dispose()); EDGE3[s] = null; });
@@ -124,3 +125,202 @@ const buildPergola = () => {
   }
 };
 buildPergola();
+
+// Regionales Wohnhaus mit überdachter Veranda/Engawa am Nordrand (REG.house)
+// Ermöglicht z. B. das Tōhoku-Bauernhaus (Little Forest) mit Engawa, Schuppen-Holz, Wellblech-Vordach,
+// festgestampfter Erde davor, Feuerholz, Eimern, saisonalen Hoshigaki (Kaki) und Waldrand im Rücken,
+// während West-, Ost- und Südrand offen zu den Hügeln bleiben.
+const houseG = new THREE.Group(); scene.add(houseG);
+let houseHoshi = null, houseSnow = null, houseKey = '';
+const houseSeasonTick = () => {
+  if (!houseG.children.length) return;
+  const d = typeof st !== 'undefined' ? st.day : 150;
+  if (houseHoshi) houseHoshi.visible = (d >= 265 && d <= 345);
+  if (houseSnow) {
+    const cov = (typeof wxNow !== 'undefined' && wxNow) ? wxNow.cover : 0;
+    houseSnow.visible = cov > 0.12;
+  }
+};
+const buildHouse = () => {
+  const h = typeof REG !== 'undefined' && REG && REG.house;
+  const key = [h ? 1 : 0, GARD.lawn.w, GARD.lawn.d, (typeof REGK !== 'undefined' ? REGK : 'sued'), st.roots].join('|');
+  if (key === houseKey) return;
+  houseKey = key;
+  while (houseG.children.length) {
+    const c = houseG.children.pop();
+    c.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) { (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => m && m.dispose()); } });
+  }
+  houseHoshi = null; houseSnow = null;
+  if (!h || st.roots) return;
+  const z0 = -0.2 - GARD.lawn.d / 2;
+  const hx = h.x || 0;
+  const w = h.w || 5.4, d = h.d || 2.0, pD = h.porchD || 0.9, pY = h.porchY || 0.24;
+  const zWall = z0 - 0.15; // Südfassade sitzt direkt am Nordrand des Gartens
+  const zBody = zWall - d / 2;
+  const addBox = (parent, bw, bh, bd, col, x, y, z, rx, rz, ry, extra) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, bd), lam(col, extra));
+    m.position.set(x, y, z);
+    if (rx) m.rotation.x = rx;
+    if (rz) m.rotation.z = rz;
+    if (ry) m.rotation.y = ry;
+    parent.add(m);
+    return m;
+  };
+  const col = Object.assign({
+    wall: '#4a3a2e', upper: '#98a193', roof: '#8c4a38', porchRoof: '#4d615c',
+    porchWood: '#7a5c42', post: '#3e3026', frame: '#dfd9c8', glass: '#c9d4d1',
+    stone: '#7b786e', dirt: '#6f5946', bucket: '#d9be52', kaki: '#e06c28',
+    cedar: '#2f4530', cedarDark: '#233524', bush: '#3e5c38', bushLight: '#527345'
+  }, h.col || {});
+
+  // Festgestampfter Erdstreifen (Threshold) direkt vor der Engawa
+  addBox(houseG, w + 1.2, 0.016, 0.85, col.dirt, hx, 0.004, zWall + pD + 0.3, 0, 0, 0);
+  // Trittstein (Kutsunugi-ishi) vor dem linken/mittleren Aufgang
+  addBox(houseG, 0.72, 0.09, 0.42, col.stone, hx - 0.55, 0.045, zWall + pD + 0.22, 0, 0.01, -0.02);
+
+  // Hauptkörper Erdgeschoss (dunkles Zedernholz) + Sockel
+  const h1 = 1.65, h2 = 1.05;
+  addBox(houseG, w + 0.14, 0.22, d + 0.14, col.stone, hx, 0.11, zBody);
+  addBox(houseG, w, h1, d, col.wall, hx, 0.22 + h1 / 2, zBody);
+  // Obergeschoss (helleres Grau-Salbei wie im Vorbild)
+  const w2 = w * 0.84, d2 = d * 0.86;
+  addBox(houseG, w2, h2, d2, col.upper, hx + 0.05, 0.22 + h1 + h2 / 2, zBody - 0.08);
+  // Dunkle Eckpfosten
+  [-1, 1].forEach((sx) => {
+    addBox(houseG, 0.1, h1 + 0.06, 0.1, col.post, hx + sx * (w / 2), 0.22 + h1 / 2, zWall - 0.02);
+  });
+
+  // Schiebetüren / Shoji-Fenster an der Südfassade (leuchten abends warm)
+  const doorW = w * 0.62, doorH = 1.32, doorY = pY + doorH / 2 + 0.02, doorZ = zWall + 0.02;
+  addBox(houseG, doorW + 0.12, doorH + 0.08, 0.06, col.post, hx + 0.1, doorY, doorZ - 0.01);
+  const panels = 4, pw = doorW / panels;
+  for (let i = 0; i < panels; i++) {
+    const px = hx + 0.1 - doorW / 2 + pw * (i + 0.5);
+    const gl = addBox(houseG, pw - 0.05, doorH - 0.08, 0.03, col.glass, px, doorY, doorZ + 0.015);
+    gl.userData.winGlow = 1;
+    addBox(houseG, 0.035, doorH, 0.05, col.frame, px - pw / 2 + 0.015, doorY, doorZ + 0.025);
+    addBox(houseG, pw - 0.02, 0.035, 0.05, col.frame, px, doorY - 0.16, doorZ + 0.025);
+    addBox(houseG, pw - 0.02, 0.035, 0.05, col.frame, px, doorY + 0.24, doorZ + 0.025);
+  }
+  addBox(houseG, 0.035, doorH, 0.05, col.frame, hx + 0.1 + doorW / 2, doorY, doorZ + 0.025);
+  // Linke Holztür (Genkan / Nebeneingang)
+  addBox(houseG, 0.72, 1.32, 0.05, col.post, hx - w / 2 + 0.62, doorY, doorZ + 0.01);
+  addBox(houseG, 0.58, 0.52, 0.04, col.glass, hx - w / 2 + 0.62, doorY + 0.28, doorZ + 0.022).userData.winGlow = 1;
+
+  // Oberes Fensterband
+  const uWinW = w2 * 0.52, uWinY = 0.22 + h1 + 0.48, uWinZ = zBody - 0.08 + d2 / 2 + 0.02;
+  addBox(houseG, uWinW + 0.08, 0.58, 0.05, col.frame, hx + 0.05, uWinY, uWinZ);
+  addBox(houseG, uWinW, 0.46, 0.03, col.glass, hx + 0.05, uWinY, uWinZ + 0.015).userData.winGlow = 1;
+  [-uWinW * 0.17, uWinW * 0.17].forEach((ox) => addBox(houseG, 0.03, 0.48, 0.05, col.frame, hx + 0.05 + ox, uWinY, uWinZ + 0.025));
+
+  // Steiles Hauptdach (rostbraunes Blech/Ziegel wie im Vorbild)
+  const rY = 0.22 + h1 + h2, rPeak = 1.12, rHalfD = d2 / 2 + 0.52, slLen = Math.hypot(rHalfD, rPeak), slAng = Math.atan2(rPeak, rHalfD);
+  const rW = w2 + 0.65;
+  [-1, 1].forEach((sz) => {
+    addBox(houseG, rW, 0.08, slLen + 0.06, col.roof, hx + 0.05, rY + rPeak / 2 - 0.02, zBody - 0.08 + sz * (rHalfD / 2), sz * slAng, 0, 0);
+  });
+  addBox(houseG, rW + 0.04, 0.1, 0.16, '#5c3125', hx + 0.05, rY + rPeak + 0.02, zBody - 0.08);
+  // Giebelfüllung links/rechts (einfache schräge Holzkeile)
+  [-1, 1].forEach((sx) => {
+    const gs = new THREE.Shape([new THREE.Vector2(-d2 / 2, 0), new THREE.Vector2(d2 / 2, 0), new THREE.Vector2(0, rPeak - 0.06)]);
+    const gg = new THREE.ExtrudeGeometry(gs, { depth: 0.08, bevelEnabled: false });
+    gg.rotateY(Math.PI / 2);
+    const gm = new THREE.Mesh(gg, lam(col.upper));
+    gm.position.set(hx + 0.05 + sx * (w2 / 2 - 0.04) - 0.04, rY, zBody - 0.08);
+    houseG.add(gm);
+  });
+
+  // Überdachte Engawa-Veranda (Südseite zum Garten hin)
+  const pZ = zWall + pD / 2;
+  // Holzdeck auf Pfosten & Punktfundamenten
+  addBox(houseG, w, 0.08, pD, col.porchWood, hx, pY - 0.04, pZ);
+  // Einzelne Dielenfugen für subtile Handwerklichkeit
+  for (let i = 1; i < 4; i++) addBox(houseG, w - 0.04, 0.006, 0.02, col.post, hx, pY + 0.002, zWall + (pD / 4) * i);
+  // Unterbau-Pfosten & Steine
+  const postXs = [-w / 2 + 0.14, -w / 6, w / 6, w / 2 - 0.14];
+  postXs.forEach((ox) => {
+    addBox(houseG, 0.11, pY - 0.08, 0.11, col.post, hx + ox, (pY - 0.08) / 2, zWall + pD - 0.12);
+    addBox(houseG, 0.18, 0.06, 0.18, col.stone, hx + ox, 0.03, zWall + pD - 0.12);
+  });
+  // Dünne Vordach-Stützen
+  [-w / 2 + 0.12, w / 2 - 0.12, -w / 4].forEach((ox) => {
+    addBox(houseG, 0.075, h1 - pY + 0.02, 0.075, col.post, hx + ox, pY + (h1 - pY) / 2, zWall + pD - 0.06);
+  });
+  // Tief gezogenes Wellblech-Vordach (grünlich-grau wie auf dem Foto)
+  const prD = pD + 0.42, prY = 0.22 + h1 - 0.06;
+  addBox(houseG, w + 0.56, 0.055, prD, col.porchRoof, hx, prY, zWall + prD / 2 - 0.14, 0.16, 0, 0);
+  // Stirnbrett / Regenrinne vorn
+  addBox(houseG, w + 0.56, 0.06, 0.04, col.post, hx, prY - Math.sin(0.16) * (prD / 2), zWall + prD - 0.14);
+
+  // Arbeits-Details unter dem Vordach (wie Little Forest):
+  // Gestapelte gelbe Eimer links am Veranda-Eck
+  const b1 = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.11, 0.26, 10), lam(col.bucket));
+  b1.position.set(hx - w / 2 - 0.18, 0.13, zWall + 0.42); houseG.add(b1);
+  const b2 = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.10, 0.24, 10), lam(col.bucket));
+  b2.position.set(hx - w / 2 - 0.16, 0.36, zWall + 0.4); houseG.add(b2);
+  // Feuerholzstapel rechts unter dem Vordach
+  for (let row = 0; row < 3; row++) for (let c = 0; c < 4; c++) {
+    const log = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.06, 0.36, 6), lam(c % 2 ? '#6e5038' : '#573f2c'));
+    log.rotation.x = Math.PI / 2;
+    log.position.set(hx + w / 2 + 0.08 + c * 0.11, 0.06 + row * 0.1, zWall + 0.18);
+    houseG.add(log);
+  }
+  // Trockenbrett mit Kräutern/Rettich auf der Engawa-Kante
+  addBox(houseG, 0.46, 0.025, 0.3, '#b5966d', hx + 1.95, pY + 0.015, zWall + pD - 0.22);
+  addBox(houseG, 0.32, 0.03, 0.14, '#7d9e58', hx + 1.95, pY + 0.04, zWall + pD - 0.22);
+
+  // Saisonale Hoshigaki (aufgehängte orange Kakis unter dem Vordach im Herbst)
+  houseHoshi = new THREE.Group();
+  for (let s = 0; s < 5; s++) {
+    const sx = hx - 0.15 + s * 0.24;
+    addBox(houseHoshi, 0.012, 0.42, 0.012, '#cbbda3', sx, prY - 0.32, zWall + pD - 0.02);
+    for (let k = 0; k < 3; k++) {
+      const fruit = new THREE.Mesh(new THREE.IcosahedronGeometry(0.042, 0), lam(col.kaki));
+      fruit.position.set(sx, prY - 0.24 - k * 0.1, zWall + pD - 0.02);
+      houseHoshi.add(fruit);
+    }
+  }
+  houseG.add(houseHoshi);
+
+  // Schneehauben auf Haupt- und Vordach bei Schneedecke
+  houseSnow = new THREE.Group();
+  addBox(houseSnow, rW + 0.04, 0.06, slLen + 0.06, '#eef2f0', hx + 0.05, rY + rPeak / 2 + 0.045, zBody - 0.08 + rHalfD / 2, slAng, 0, 0);
+  addBox(houseSnow, w + 0.56, 0.05, prD, '#edf1ef', hx, prY + 0.05, zWall + prD / 2 - 0.14, 0.16, 0, 0);
+  houseSnow.visible = false;
+  houseG.add(houseSnow);
+
+  // Waldrand direkt hinter dem Haus (nur an der Nordseite — West, Ost und Süd bleiben offen zu den Hügeln!)
+  let q = 733; const rr = () => { q = (q * 16807) % 2147483647; return q / 2147483647; };
+  const addCedar = (cx, cz, scale) => {
+    const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.07 * scale, 0.11 * scale, 1.3 * scale, 6), lam('#3d2f24'));
+    tr.position.set(cx, 0.65 * scale, cz); houseG.add(tr);
+    for (let t = 0; t < 3; t++) {
+      const cone = new THREE.Mesh(new THREE.ConeGeometry((0.95 - t * 0.22) * scale, (1.55 - t * 0.15) * scale, 7), lam(t % 2 ? col.cedarDark : col.cedar));
+      cone.position.set(cx, (1.45 + t * 0.92) * scale, cz);
+      cone.rotation.y = rr() * 3;
+      houseG.add(cone);
+    }
+  };
+  const addBush = (bx, bz, rad, light) => {
+    const bm = new THREE.Mesh(new THREE.IcosahedronGeometry(rad, 0), lam(light ? col.bushLight : col.bush));
+    bm.scale.set(1.25, 0.82, 1.05);
+    bm.position.set(bx, rad * 0.55, bz);
+    bm.rotation.set(rr(), rr(), rr());
+    houseG.add(bm);
+  };
+  // Zedern im Rücken des Hauses
+  [-4.6, -3.5, -2.1, -0.5, 1.4, 2.9, 4.3].forEach((tx, i) => {
+    addCedar(hx + tx + (rr() - 0.5) * 0.35, zBody - 1.55 - (i % 2) * 0.65, 0.95 + rr() * 0.55);
+  });
+  // Dichtes Unterholz / Stauden am Fuß des Waldrands hinter & seitlich neben dem Haus
+  [-4.9, -4.1, -3.3, -2.9, 3.0, 3.7, 4.5, 5.1].forEach((bx, i) => {
+    addBush(hx + bx, zWall - 0.65 - (i % 2) * 0.55, 0.52 + rr() * 0.28, i % 3 === 0);
+  });
+  [-4.4, -3.6, 3.5, 4.2].forEach((bx, i) => {
+    addBush(hx + bx, zWall + 0.15 + (i % 2) * 0.2, 0.36 + rr() * 0.18, i % 2 === 0);
+  });
+
+  houseSeasonTick();
+};
+buildHouse();
+

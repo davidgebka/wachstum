@@ -336,15 +336,15 @@ test('R7: in Ligurien steht eine Trockenmauer, der Baukasten zeigt nur erlaubte 
   expect(errors).toEqual([]);
 });
 
-test('R7: in Japan steht ein Bambuszaun, Hecken ersetzen die Einfassung auf ihrer Seite', async ({ page }) => {
+test('R7: in Japan öffnet sich der Garten ohne Bambuszaun zu Hügeln, im Norden steht das Haus mit Engawa', async ({ page }) => {
   await inRegion(page, 'jp');
   const errors = await open(page);
   expect((await page.evaluate(() => window.__api.pkg())).kit).toMatchObject({ wall: 'holz', cover: 'kawara' });
   await page.waitForTimeout(600);
   const e = await page.evaluate(() => window.__api.edge());
-  expect(e.k).toBe('bambus'); expect(e.sides.length).toBe(4); expect(e.meshes).toBeGreaterThan(8); expect(e.vis).toBe(true);
-  await page.evaluate(() => window.__api.cmd('hedge', 'N', 'wild')); await page.waitForTimeout(600);
-  expect((await page.evaluate(() => window.__api.edge())).sides.sort()).toEqual(['O', 'S', 'W']);
+  expect(e.k).toBe('keine'); expect(e.sides.length).toBe(0);
+  const hasHouse = await page.evaluate(() => window.__api.tx((o) => !!o.REG.house && o.houseG.children.length > 0 && o.houseG.visible));
+  expect(hasHouse).toBe(true);
   for (let y = 0; y < 3; y++) { await page.evaluate(() => window.__api.newYear()); await page.waitForTimeout(200); }
   expect(errors).toEqual([]);
 });

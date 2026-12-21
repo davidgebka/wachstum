@@ -27,13 +27,13 @@ REGDEF.jp = (S) => ({
       ume0()
     ],
     shed: {
-      x: -1.75, z: -1.95,
+      x: -3.45, z: -0.15,
       kit: { size: 'mittel', wall: 'holz', roof: 'sattel', cover: 'kawara', door: 'einfach', win: 'klein', col: { wall: '#4a3a2e', roof: '#3d3f42', door: '#3b2f27', frame: '#e9e1cf' }, solar: 0 }
     },
     heap: { x: -3.85, z: 2.0 },
     paths: [
       [0.0, -0.05, 7.6, 0.52],
-      [-1.75, -0.95, 0.6, 1.5],
+      [-0.55, -1.35, 0.62, 2.35],
       [2.65, 1.8, 2.1, 1.6]
     ],
     beds: [
@@ -43,9 +43,9 @@ REGDEF.jp = (S) => ({
       { id: 'IV', name: 'かぼちゃ & いちご', x: 0.55, z: 1.55, type: 'boden', h: 0.12, wc: 56, n0: 7, minr: 0.065, rows: ['Q.Q.Q', 'RRRRR', 'HHHHH', 'MMMMM'] }
     ],
     deko: [
-      { id: 'dk_jp1', k: 'holzbank', x: 2.55, z: 1.25, r: 0 },
-      { id: 'dk_jp2', k: 'metalltisch', x: 2.55, z: 1.9, r: 0 },
-      { id: 'dk_jp3', k: 'plastikstuhl', x: 3.3, z: 1.9, r: 3 }
+      { id: 'dk_jp1', k: 'holzbank', x: 1.05, z: -3.05, y: 0.24, r: 0 },
+      { id: 'dk_jp2', k: 'metalltisch', x: -0.25, z: -3.05, y: 0.24, r: 0 },
+      { id: 'dk_jp3', k: 'plastikstuhl', x: -1.15, z: -3.05, y: 0.24, r: 1 }
     ]
   }),
   // Tōhoku-Saatfenster: späte Schneeschmelze im April, feuchter Juni (Tsuyu), Daikon/Negi für den Herbst/Winter
@@ -113,15 +113,18 @@ REGDEF.jp = (S) => ({
     },
     kit: { wall: 'holz', roof: 'sattel', cover: 'kawara', door: 'einfach', win: 'klein', col: { wall: '#4a3a2e', roof: null, door: '#3b2f27', frame: '#e9e1cf' } }
   },
-  edge: 'bambus',
+  edge: 'keine',
+  house: {
+    x: 0, w: 5.4, d: 2.0, porchD: 0.9, porchY: 0.24
+  },
   style: 'papier',
-  ground: { soil: ['#5e4636', '#664d3b'], path: '#c9c6bb', lawn: { win: '#9aab84', spr: '#8fc27a', sum: '#7fb06a', dry: '#b6bd84', aut: '#9fae78', side: '#5f8a4e' } },
+  ground: { soil: ['#5e4636', '#664d3b'], path: '#a89a86', lawn: { win: '#9aab84', spr: '#82b56e', sum: '#6ea35a', dry: '#a9b578', aut: '#99a86b', side: '#527844' } },
   scene: {
-    sky: ['#e5ece8', '#25302d'], hemi: ['#f6fbff', '#9aa088'], sun: '#fff6e6', hill: ['#7c9a74', '#2f4332'], haze: '#e8eee9',
+    sky: ['#dfece8', '#22302c'], hemi: ['#f6fbff', '#8ea082'], sun: '#fff5e0', hill: ['#5b8058', '#273b2c'], haze: '#e2ebe6',
     hills: [
-      { d: 'M0 184 Q190 120 340 156 L510 108 L690 162 Q860 124 1000 168 L1000 300 L0 300 Z', fill: '#dce3e2', eve: '#262d48', win: '#d5dde2', rain: '#c8cfd1' },
-      { d: 'M0 214 Q230 162 470 198 T880 172 L1000 194 L1000 300 L0 300 Z', fill: '#c4cfc4', eve: '#1e243a', win: '#c2ccd3', rain: '#b7c0be' },
-      { d: 'M0 242 Q200 214 430 232 T1000 222 L1000 300 L0 300 Z', fill: '#adbca9', eve: '#171c2e', win: '#b2bdc4', rain: '#a7b0ae' },
+      { d: 'M0 174 Q140 128 290 150 Q450 112 610 142 Q790 98 1000 138 L1000 300 L0 300 Z', fill: '#a9c2ad', eve: '#24303f', win: '#cad6da', rain: '#9cb0a6' },
+      { d: 'M0 202 Q180 156 370 182 Q570 138 760 170 Q890 148 1000 168 L1000 300 L0 300 Z', fill: '#7f9e7e', eve: '#1d2734', win: '#b2c2c6', rain: '#7d9286' },
+      { d: 'M0 232 Q210 198 440 218 Q680 188 1000 214 L1000 300 L0 300 Z', fill: '#5d7e5c', eve: '#161f29', win: '#96aab0', rain: '#617568' },
     ],
   },
   props: { barrel: '#4c5e5a', barrelRim: '#2f3d3a', scareCoats: ['#243554', '#5c7066', '#a6653e'], scareHats: ['#dfc487', '#4c5e5a'] },
