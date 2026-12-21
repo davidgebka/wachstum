@@ -58,18 +58,19 @@ REGIONS.sued = {
       frame: ['#f1ead8', '#3d3f42', '#7d5a3c', '#3f6b52']
     }
   },
-  // Einfassung am Gartenrand: in Süddeutschland steht heute keine (die Hecken pflanzt man selbst)
-  edge: 'keine',
+  // Einfassung am Gartenrand: klassischer Jägerzaun (Hecken pflanzt man nach Wunsch selbst dazu)
+  edge: 'jaegerzaun',
+  house: { kind: 'sued' },
   // Boden, Wege, Rasen: Erde der Beete (zwei Töne im Wechsel), Wegbelag, Rasen je Jahreszeit (win, spr, sum, dry, aut) und seitlicher Rand
   style: 'papier',
   ground: { soil: ['#7a5b42', '#83634a'], path: '#e8dcc3', lawn: { win: '#a7b597', spr: '#b3d98a', sum: '#b9d39a', dry: '#d2cc8c', aut: '#b5b886', side: '#8fa970' } },
-  // Hintergrund und Licht: Himmel (hell, dunkel), Himmels- und Bodenlicht, Sonne; hills = optionale geschichtete Horizont-Silhouetten (E18)
+  // Hintergrund und Licht: weiche Alb-/Voralpen-Hügel in Grüntönen mit sanftem Horizontdunst
   scene: {
-    sky: ['#e6ede0', '#26302b'], hemi: ['#ffffff', '#a89878'], sun: '#fff3dc', hill: null, haze: null,
+    sky: ['#e6ede0', '#26302b'], hemi: ['#ffffff', '#a89878'], sun: '#fff3dc', hill: ['#73966d', '#29382b'], haze: '#e4ebe0',
     hills: [
-      { d: 'M0 170 Q160 112 340 142 T710 120 Q870 96 1000 138 L1000 300 L0 300 Z', fill: '#e8d9bc', eve: '#2f3258', win: '#dde3e8', rain: '#d9d8cf' },
-      { d: 'M0 202 Q210 148 420 182 T820 156 Q920 146 1000 168 L1000 300 L0 300 Z', fill: '#dfc9b3', eve: '#252646', win: '#cfd7df', rain: '#cbc9c0' },
-      { d: 'M0 236 Q180 206 390 226 T760 212 Q910 204 1000 224 L1000 300 L0 300 Z', fill: '#d6b6aa', eve: '#1d1d36', win: '#c2cbd4', rain: '#bebcb3' },
+      { d: 'M0 172 Q170 120 350 148 T720 126 Q875 106 1000 142 L1000 300 L0 300 Z', fill: '#b9ceb2', eve: '#273147', win: '#d3dce2', rain: '#bcc5be' },
+      { d: 'M0 206 Q220 158 430 188 T830 164 Q920 154 1000 176 L1000 300 L0 300 Z', fill: '#93b28c', eve: '#1f2839', win: '#bec9d1', rain: '#a2aea6' },
+      { d: 'M0 238 Q190 210 400 228 T770 216 Q915 208 1000 226 L1000 300 L0 300 Z', fill: '#6e9168', eve: '#171f2d', win: '#a9b5be', rain: '#8a968e' },
     ],
   },
   // Regionale Requisitenfarben (A1, E18): jede Region wählt ihre Regentonnen-/Zisternenfarben selbst

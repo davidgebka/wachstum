@@ -296,7 +296,7 @@ test('R7: das Paket Süddeutschland hat die Bildfelder mit den Werten von vorher
   const p = await page.evaluate(() => window.__api.pkg());
   expect(p.k).toBe('sued'); expect(p.wip).toBe(false);
   expect(p.shed).toEqual(expect.arrayContaining(['wall', 'roof', 'cover', 'door', 'win', 'col']));
-  expect(p.edge).toBe('keine');
+  expect(p.edge).toBe('jaegerzaun');
   expect(p.ground).toEqual(['soil', 'path', 'lawn']);
   expect(p.scene).toEqual(expect.arrayContaining(['sky', 'hemi', 'sun']));
   expect(p.amb).toEqual([]); expect(p.say).toEqual([]);

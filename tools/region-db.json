@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "0.28",
-    "generatedAt": "2026-12-21T17:55:20.045Z",
+    "generatedAt": "2026-12-21T17:59:36.278Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -324,7 +324,10 @@
           ]
         }
       },
-      "edge": "keine",
+      "edge": "jaegerzaun",
+      "house": {
+        "kind": "sued"
+      },
       "style": "papier",
       "ground": {
         "soil": [
@@ -351,29 +354,32 @@
           "#a89878"
         ],
         "sun": "#fff3dc",
-        "hill": null,
-        "haze": null,
+        "hill": [
+          "#73966d",
+          "#29382b"
+        ],
+        "haze": "#e4ebe0",
         "hills": [
           {
-            "d": "M0 170 Q160 112 340 142 T710 120 Q870 96 1000 138 L1000 300 L0 300 Z",
-            "fill": "#e8d9bc",
-            "eve": "#2f3258",
-            "win": "#dde3e8",
-            "rain": "#d9d8cf"
+            "d": "M0 172 Q170 120 350 148 T720 126 Q875 106 1000 142 L1000 300 L0 300 Z",
+            "fill": "#b9ceb2",
+            "eve": "#273147",
+            "win": "#d3dce2",
+            "rain": "#bcc5be"
           },
           {
-            "d": "M0 202 Q210 148 420 182 T820 156 Q920 146 1000 168 L1000 300 L0 300 Z",
-            "fill": "#dfc9b3",
-            "eve": "#252646",
-            "win": "#cfd7df",
-            "rain": "#cbc9c0"
+            "d": "M0 206 Q220 158 430 188 T830 164 Q920 154 1000 176 L1000 300 L0 300 Z",
+            "fill": "#93b28c",
+            "eve": "#1f2839",
+            "win": "#bec9d1",
+            "rain": "#a2aea6"
           },
           {
-            "d": "M0 236 Q180 206 390 226 T760 212 Q910 204 1000 224 L1000 300 L0 300 Z",
-            "fill": "#d6b6aa",
-            "eve": "#1d1d36",
-            "win": "#c2cbd4",
-            "rain": "#bebcb3"
+            "d": "M0 238 Q190 210 400 228 T770 216 Q915 208 1000 226 L1000 300 L0 300 Z",
+            "fill": "#6e9168",
+            "eve": "#171f2d",
+            "win": "#a9b5be",
+            "rain": "#8a968e"
           }
         ]
       },
@@ -1534,6 +1540,13 @@
         }
       },
       "edge": "keine",
+      "house": {
+        "x": 0,
+        "w": 4.6,
+        "d": 1.55,
+        "porchD": 0.9,
+        "porchY": 0.24
+      },
       "style": "papier",
       "ground": {
         "soil": [
@@ -2824,13 +2837,6 @@
       "wip": false,
       "ownLook": true,
       "shedStyle": "jp",
-      "house": {
-        "x": 0,
-        "w": 4.6,
-        "d": 1.55,
-        "porchD": 0.9,
-        "porchY": 0.24
-      },
       "recipes": [
         [
           "imoni",
@@ -3576,6 +3582,11 @@
         }
       },
       "edge": "keine",
+      "house": {
+        "kind": "lig",
+        "terraceY": 0.34,
+        "terraceD": 1.7
+      },
       "style": "papier",
       "ground": {
         "soil": [
@@ -4845,11 +4856,6 @@
         "wood": "#7d6245",
         "leaf": "#637e4a",
         "leaf2": "#7c9660"
-      },
-      "house": {
-        "kind": "lig",
-        "terraceY": 0.34,
-        "terraceD": 1.7
       },
       "waterCap": 1200,
       "roofCatch": 0.8,
@@ -12166,7 +12172,7 @@
           "id": "edge",
           "label": "edge / pergola",
           "status": "ok",
-          "detail": "keine"
+          "detail": "jaegerzaun"
         },
         {
           "id": "intro",

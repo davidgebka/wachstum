@@ -44,6 +44,30 @@ const edgeSide = (kind, s, soilCol) => {
       y0 += hc;
     }
     for (let u = 0; u < L;) { const l0 = 0.36 + 0.28 * r(), l = Math.min(l0, L - u), h = 0.055; if (l > 0.08) put(edgeBox, Math.floor(r() * mats.length), u + l / 2, (r() - 0.5) * 0.015, y0 + h / 2 - 0.004, l - 0.006, h, EDGEW * 1.04, (r() - 0.5) * 0.03); u += l0; }
+  } else if (kind === 'jaegerzaun') {
+    // Klassischer deutscher Jägerzaun (Scherenzaun): Holzpfosten, zwei Querriegel und gekreuzte Diagonal-Latten
+    mats = [lam('#6b4c30'), lam('#7d5a3b'), lam('#8c6744'), lam('#755336')];
+    const h = 0.72, postSp = 1.6, nPosts = Math.max(2, Math.round(L / postSp));
+    for (let i = 0; i <= nPosts; i++) {
+      const u = (L / nPosts) * i;
+      put(edgeBox, 0, u, 0, h / 2 + 0.04, 0.075, h + 0.08, 0.075, 0, 0);
+      put(edgeBox, 3, u, 0, h + 0.095, 0.095, 0.03, 0.095, 0, 0);
+    }
+    // Zwei waagerechte Riegel
+    [0.2, 0.56].forEach((y) => put(edgeBox, 1, L / 2, -0.02, y, L, 0.05, 0.035, 0, 0));
+    // Gekreuzte Diagonal-Latten (Scherenzaun-Muster in der Zaunebene)
+    const pSp = 0.24, nP = Math.floor(L / pSp);
+    for (let i = 0; i <= nP; i++) {
+      const u = i * pSp + (L - nP * pSp) / 2;
+      if (u > 0.08 && u < L - 0.08) {
+        [0.48, -0.48].forEach((angZ, k) => {
+          P.set(g.ax + ux * u + nx * (k ? 0.034 : 0.016), h * 0.5, g.az + uz * u + nz * (k ? 0.034 : 0.016));
+          Q.setFromEuler(E.set(0, ang, angZ, 'YXZ'));
+          S.set(0.042, h * 1.06, 0.02);
+          items.push([edgeBox, M.clone().compose(P, Q, S), k ? 3 : 2]);
+        });
+      }
+    }
   } else {
     // Bambuszaun: dicht gestellte Stangen verschiedener Länge, außen und innen zwei Querstangen mit dunklen Bindungen
     mats = EDGEBAMBOO.map((c) => lam(c)); mats.push(lam(EINC.bambusBand), lam(EINC.bambusLaub));
@@ -68,7 +92,7 @@ const edgeTick = () => {
     edgeK = key;
     Object.keys(EDGE3).forEach((s) => { const G = EDGE3[s]; if (!G) return; scene.remove(G); G.traverse((o) => { if (o.geometry) o.geometry.dispose(); }); (G.userData.mats || []).forEach((m) => m.dispose()); EDGE3[s] = null; });
     while (EDGESOIL.children.length) { const o = EDGESOIL.children.pop(); o.geometry.dispose(); o.material.dispose(); }
-    if (st.roots || (kind !== 'trockenmauer' && kind !== 'bambus')) return;
+    if (st.roots || (kind !== 'trockenmauer' && kind !== 'bambus' && kind !== 'jaegerzaun')) return;
     const rp = (typeof REG !== 'undefined' && REG && REG.props) || {};
     const baseCol = rp.wallBase || (EINC.kantenSockel != null ? EINC.kantenSockel : GRD.soil[0]);
     const sides = ['N', 'W', 'O', 'S'].filter((s) => !hs.includes(s)), soilM = lam(baseCol);
@@ -154,6 +178,7 @@ const buildHouse = () => {
   houseHoshi = null; houseSnow = null;
   if (!h || st.roots) return;
   if (h.kind === 'lig') { buildLigTerrace(h); return; }
+  if (h.kind === 'sued') { buildSuedBackdrop(); return; }
   const z0 = -0.2 - GARD.lawn.d / 2;
   const hx = h.x || 0;
   const w = h.w || 4.6, d = h.d || 1.55, pD = h.porchD || 0.9, pY = h.porchY || 0.24;
@@ -444,6 +469,35 @@ const buildLigTerrace = (h) => {
     cr.position.set(ox, ty + nwH + 0.95, nwZ - 0.95);
     houseG.add(cr);
   });
+};
+const buildSuedBackdrop = () => {
+  const z0 = -0.2 - GARD.lawn.d / 2;
+  let q = 907; const rr = () => { q = (q * 16807) % 2147483647; return q / 2147483647; };
+  // Lockere Streuobstwiese hinter dem Jägerzaun im Norden
+  [-4.4, -2.5, -0.4, 2.2, 4.1].forEach((tx, i) => {
+    const tz = z0 - 1.55 - (i % 2) * 0.65, sc = 0.8 + rr() * 0.32;
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.065 * sc, 0.095 * sc, 0.95 * sc, 6), lam('#5c4636'));
+    trunk.position.set(tx, 0.48 * sc, tz); houseG.add(trunk);
+    const crown = new THREE.Mesh(new THREE.IcosahedronGeometry(0.72 * sc, 0), lam(i % 2 ? '#6f9458' : '#7ea163'));
+    crown.scale.set(1.18, 0.88, 1.0);
+    crown.position.set(tx, 1.28 * sc, tz);
+    crown.rotation.set(rr(), rr(), rr());
+    houseG.add(crown);
+  });
+  // Niedrige Wildstauden-Tupfen entlang der äußeren Nordseite
+  [-3.5, -1.5, 0.9, 3.2].forEach((bx, i) => {
+    const bush = new THREE.Mesh(new THREE.IcosahedronGeometry(0.32 + rr() * 0.14, 0), lam(i % 2 ? '#628550' : '#789c5f'));
+    bush.scale.set(1.3, 0.72, 0.9);
+    bush.position.set(bx, 0.2, z0 - 0.85);
+    houseG.add(bush);
+  });
+  // Ferner, dezenter Dorfkirchturm (Süddeutschland-Silhouetten-Akzent passend zur Glocke)
+  const kx = 1.45, kz = z0 - 3.6;
+  const tower = new THREE.Mesh(new THREE.BoxGeometry(0.62, 1.85, 0.62), lam('#e9e2d2'));
+  tower.position.set(kx, 0.92, kz); houseG.add(tower);
+  const spire = new THREE.Mesh(new THREE.ConeGeometry(0.46, 1.15, 4), lam('#8d4f3d'));
+  spire.rotation.y = Math.PI / 4;
+  spire.position.set(kx, 2.4, kz); houseG.add(spire);
 };
 buildHouse();
 

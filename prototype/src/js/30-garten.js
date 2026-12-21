@@ -13,15 +13,14 @@ const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'
 // Der Standardgarten kommt aus dem Paket der Region (REG.g0); fehlt es, gilt dieser hier.
 const G00 = () => ({
   lawn: { w: 9.6, d: 6 }, loc: REG.loc0,
-  trees: [Object.assign(tree0(), { x: 3, z: -1.7 }), plum0()], shed: { x: 2.1, z: 0.35 }, heap: { x: -4.05, z: 2.05 }, heap2: { x: -2.4, z: 2.05 },
-  paths: [[-3.1, -0.225, 0.5, 3.15], [-1.725, -1.55, 3.25, 0.5], [0.725, 1.1, 8.15, 0.5], [0.7, -0.225, 3.4, 0.5, 58.9]],
+  trees: [Object.assign(tree0(), { x: 2.95, z: -1.45 })], shed: { x: 2.1, z: 0.55 }, heap: { x: -4.05, z: 1.95 },
+  paths: [[-0.95, -0.55, 0.55, 3.25], [0.55, 0.85, 3.55, 0.52]],
   beds: [
-    { id: 'I', name: 'Gemüsebeet West', x: -4.05, z: -0.8, type: 'boden', h: 0.15, rows: ['SSMS', 'SMSS', 'ZCZC', 'CZCZ', 'BBBB', 'BBBB', 'KKKK'].concat(ROWS[0].split('').map((_, i) => ROWS.map((r) => r[i]).join(''))) },
-    { id: 'II', name: 'Erdbeeren & Lauch', x: -2.35, z: -2.45, type: 'boden', h: 0.15, wc: 55, n0: 7, minr: 0.07, rows: ['RRRRRR', 'LLLLLL', 'RMRRMR', 'RRRRRR'] },
-    { id: 'III', name: 'Kartoffeln & Kürbis', x: -0.05, z: -2.45, type: 'boden', h: 0.1, wc: 60, n0: 8, minr: 0.06, rows: ['...MPPPP', '.Q..PPPP', '....PPPP', '..M.PPPP'] }
+    { id: 'I', name: 'Gemüsebeet', x: -2.45, z: -1.65, type: 'boden', h: 0.14, rows: ['SS.ZC', 'BB.KK', 'TT.bb'] },
+    { id: 'II', name: 'Erdbeeren & Lauch', x: -2.45, z: 0.45, type: 'boden', h: 0.14, wc: 55, n0: 7, minr: 0.07, rows: ['RR.RR', 'LL.MM', 'PP..Q'] }
   ],
   deko: [
-    { id: 'dk_sued1', k: 'holzbank', x: 3.3, z: 1.85, r: 0 }
+    { id: 'dk_sued1', k: 'holzbank', x: 3.15, z: 1.85, r: 0 }
   ]
 });
 const G0 = () => (REG.g0 ? REG.g0(G00) : G00());
