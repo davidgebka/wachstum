@@ -21,42 +21,101 @@ const setAmb = (on) => { st.sound = on; if (on) { klInit(); klResume(); } sndUpd
 addEventListener('pointerdown', () => { if (st.sound || st.music) { klInit(); klResume(); klVol(); sndUpd(); } }, { capture: true });
 document.addEventListener('visibilitychange', () => { if (!AC) return; if (document.hidden) AC.suspend(); else if (st.sound || st.music) { AC.resume(); MUS.next = 0; } });
 
-// ---- Musik: Akkordfolge mit weichen Flächen, gezupfte Pentatonik-Melodie, ab und zu ein Glöckchen ----
+// ---- Musik: regionale Tonarten, Akkordfolgen & Instrumentenklänge (REG.music), sonst Süddeutschland-Standard ----
 const MUS = { next: 0, step: 0, ci: 0, prog: 0, mel: 7, bar: 0 };
 const MAJ = [0, 2, 4, 5, 7, 9, 11], PENTA = [0, 2, 4, 7, 9];
 const PROGS = [[0, 4, 5, 3], [0, 5, 3, 4], [5, 3, 0, 4], [0, 3, 0, 4], [3, 0, 4, 5]];
-// Stimmung nach Jahreszeit: Grundton, Tempo, Dichte
-const musMood = () => { const z = seasonAt(Math.floor(st.day)); if (z === 'win') return { root: 53, bpm: 58, p: 0.16 }; if (z === 'spr') return { root: 62, bpm: 74, p: 0.3 }; if (z === 'sum') return { root: 55, bpm: 70, p: 0.32 }; return { root: 57, bpm: 64, p: 0.22 }; };
+const MUS_DEF = { scale: MAJ, penta: PENTA, progs: PROGS, rootOff: 0, bpmScale: 1, densScale: 1, voice: 'classic' };
+const regMusic = () => {
+  const m = (typeof REG !== 'undefined' && REG && REG.music) || null;
+  if (!m) return MUS_DEF;
+  return {
+    scale: Array.isArray(m.scale) && m.scale.length === 7 ? m.scale : MAJ,
+    penta: Array.isArray(m.penta) && m.penta.length >= 4 ? m.penta : PENTA,
+    progs: Array.isArray(m.progs) && m.progs.length ? m.progs : PROGS,
+    rootOff: Number.isFinite(m.rootOff) ? m.rootOff : 0,
+    bpmScale: Number.isFinite(m.bpmScale) && m.bpmScale > 0 ? m.bpmScale : 1,
+    densScale: Number.isFinite(m.densScale) && m.densScale > 0 ? m.densScale : 1,
+    voice: MUSV[m.voice] ? m.voice : 'classic'
+  };
+};
+// Stimmung nach Jahreszeit und Region: Grundton, Tempo, Dichte
+const musMood = () => {
+  const z = seasonAt(Math.floor(st.day)), rm = regMusic();
+  const base = z === 'win' ? { root: 53, bpm: 58, p: 0.16 } : z === 'spr' ? { root: 62, bpm: 74, p: 0.3 } : z === 'sum' ? { root: 55, bpm: 70, p: 0.32 } : { root: 57, bpm: 64, p: 0.22 };
+  return { root: base.root + rm.rootOff, bpm: Math.round(base.bpm * rm.bpmScale), p: base.p * rm.densScale };
+};
 const env = (g, t, a, peak, dec) => { g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + dec); };
-const pad = (m, t, dur, v) => { // weiche Fläche: zwei leicht verstimmte Dreiecke
+const padTri = (m, t, dur, v) => { // weiche Fläche: zwei leicht verstimmte Dreiecke
   [-5, 5].forEach((cents) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'triangle'; o.frequency.value = mtof(m); o.detune.value = cents;
     g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + 2.2); g.gain.setValueAtTime(v, t + Math.max(2.3, dur - 1)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 2.5);
     o.connect(g); g.connect(MUSIN); o.start(t); o.stop(t + dur + 2.6); });
 };
-const pluck = (m, t, v, dec) => { // gezupft: Grundton und Oktave, schnell abklingend, Filter schließt sich
+const padWarm = (m, t, dur, v) => { // mediterrane Fläche: weicher Sinus + leichte Terz-/Quintwärme
+  [0, 3].forEach((cents, i) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = i ? 'triangle' : 'sine'; o.frequency.value = mtof(m); o.detune.value = cents;
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v * (i ? 0.55 : 0.9), t + 1.8); g.gain.setValueAtTime(v * (i ? 0.55 : 0.9), t + Math.max(2.0, dur - 0.9)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 2.1);
+    o.connect(g); g.connect(MUSIN); o.start(t); o.stop(t + dur + 2.2); });
+};
+const pluckClassic = (m, t, v, dec) => { // gezupft: Grundton und Oktave, schnell abklingend, Filter schließt sich
   t = Math.max(t, AC.currentTime); const o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain(), f = AC.createBiquadFilter(); o.type = 'triangle'; o2.type = 'sine'; o.frequency.value = mtof(m); o2.frequency.value = mtof(m + 12);
   f.type = 'lowpass'; f.frequency.setValueAtTime(3800, t); f.frequency.exponentialRampToValueAtTime(700, t + 0.6); const g2 = AC.createGain(); g2.gain.value = 0.25;
   env(g, t, 0.006, v, dec || 1.7); o.connect(f); o2.connect(g2); g2.connect(f); f.connect(g); g.connect(MUSIN); o.start(t); o2.start(t); o.stop(t + (dec || 1.7) + 0.1); o2.stop(t + (dec || 1.7) + 0.1);
 };
-const bell = (m, t, v) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.value = mtof(m); env(g, t, 0.01, v, 2.8); o.connect(g); g.connect(MUSIN); o.start(t); o.stop(t + 3); };
+const pluckMed = (m, t, v, dec) => { // Nylon/Mandoline: warmer Korpus mit leichtem Doppelanschlag
+  const one = (u, vol, d) => {
+    u = Math.max(u, AC.currentTime); const o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain(), f = AC.createBiquadFilter();
+    o.type = 'triangle'; o2.type = 'sine'; o.frequency.value = mtof(m); o2.frequency.value = mtof(m + 12);
+    f.type = 'lowpass'; f.frequency.setValueAtTime(4200, u); f.frequency.exponentialRampToValueAtTime(880, u + 0.45);
+    const g2 = AC.createGain(); g2.gain.value = 0.34;
+    env(g, u, 0.004, vol, d); o.connect(f); o2.connect(g2); g2.connect(f); f.connect(g); g.connect(MUSIN);
+    o.start(u); o2.start(u); o.stop(u + d + 0.08); o2.stop(u + d + 0.08);
+  };
+  one(t, v, dec || 1.45);
+  if (!dec && Math.random() < 0.28) one(t + 0.115, v * 0.52, 0.9);
+};
+const pluckKoto = (m, t, v, dec) => { // Koto-Anklang: heller Zupf mit minimalem Einschwing-Bend
+  t = Math.max(t, AC.currentTime); const o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain(), f = AC.createBiquadFilter(), f0 = mtof(m);
+  o.type = 'triangle'; o2.type = 'sine'; o.frequency.setValueAtTime(f0 * 1.011, t); o.frequency.exponentialRampToValueAtTime(f0, t + 0.06); o2.frequency.value = f0 * 2;
+  f.type = 'lowpass'; f.frequency.setValueAtTime(4800, t); f.frequency.exponentialRampToValueAtTime(620, t + 0.55);
+  const g2 = AC.createGain(); g2.gain.value = 0.2;
+  env(g, t, 0.003, v * 0.92, dec || 1.35); o.connect(f); o2.connect(g2); g2.connect(f); f.connect(g); g.connect(MUSIN);
+  o.start(t); o2.start(t); o.stop(t + (dec || 1.35) + 0.08); o2.stop(t + (dec || 1.35) + 0.08);
+};
+const bellClassic = (m, t, v) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.value = mtof(m); env(g, t, 0.01, v, 2.8); o.connect(g); g.connect(MUSIN); o.start(t); o.stop(t + 3); };
+const bellMed = (m, t, v) => { const f = mtof(m); [1, 2].forEach((r, i) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.value = f * r; env(g, t, 0.008, v * (i ? 0.3 : 1), i ? 1.5 : 2.6); o.connect(g); g.connect(MUSIN); o.start(t); o.stop(t + 2.8); }); };
+const bellFurin = (m, t, v) => { const f = mtof(m); [1, 2.76].forEach((r, i) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.value = f * r; env(g, t, 0.004, v * (i ? 0.24 : 0.9), i ? 1.1 : 2.7); o.connect(g); g.connect(MUSIN); o.start(t); o.stop(t + 2.9); }); };
+const MUSV = {
+  classic: { pad: padTri, pluck: pluckClassic, bell: bellClassic, chord: 'triad' },
+  med: { pad: padWarm, pluck: pluckMed, bell: bellMed, chord: 'triad' },
+  jp: { pad: padWarm, pluck: pluckKoto, bell: bellFurin, chord: 'quartal' }
+};
 const musStep = (t) => {
+  const rm = regMusic(), V = MUSV[rm.voice] || MUSV.classic, sc = rm.scale, pn = rm.penta;
   const M = musMood(), s = MUS.step, rain = !!wxNow.rain, beat = 60 / M.bpm;
   if (s % 16 === 0) { // neuer Akkord alle zwei Takte
-    if (s % 64 === 0) MUS.prog = Math.floor(Math.random() * PROGS.length);
-    MUS.ci = PROGS[MUS.prog][(s / 16) % 4]; MUS.bar = s / 16;
-    const deg = MUS.ci, tri = [0, 2, 4].map((k) => M.root - 12 + MAJ[(deg + k) % 7] + 12 * Math.floor((deg + k) / 7));
-    tri.forEach((m) => pad(m, t, beat * 8, 0.022)); if (Math.random() < 0.5) pad(tri[0] + 14, t + beat * 2, beat * 6, 0.01);
-    pluck(tri[0] - 12, t, 0.09, 2.6);
-  } else if (s % 16 === 8 && Math.random() < 0.6) pluck(M.root - 24 + MAJ[MUS.ci], t, 0.06, 2.2);
-  // Melodie: Zufallsweg über die Pentatonik, auf schweren Zählzeiten lieber Akkordtöne, jede vierte Phrase fast still
+    if (s % 64 === 0) MUS.prog = Math.floor(Math.random() * rm.progs.length);
+    const pr = rm.progs[MUS.prog % rm.progs.length];
+    MUS.ci = pr[(s / 16) % pr.length]; MUS.bar = s / 16;
+    const deg = MUS.ci, iv = V.chord === 'quartal' ? [0, 4, 8] : [0, 2, 4];
+    const chNotes = iv.map((k) => M.root - 12 + sc[(deg + k) % 7] + 12 * Math.floor((deg + k) / 7));
+    chNotes.forEach((m, i) => V.pad(m, t, beat * 8, i === 2 && V.chord === 'quartal' ? 0.012 : 0.022));
+    if (Math.random() < 0.5) V.pad(chNotes[0] + 14, t + beat * 2, beat * 6, 0.01);
+    V.pluck(chNotes[0] - 12, t, 0.09, 2.6);
+  } else if (s % 16 === 8 && Math.random() < 0.6) V.pluck(M.root - 24 + sc[MUS.ci % 7], t, 0.06, 2.2);
+  // Melodie: Zufallsweg über regionale Pentatonik, auf schweren Zählzeiten lieber Akkordtöne, jede vierte Phrase fast still
   const quiet = MUS.bar % 8 === 7, p = (quiet ? 0.05 : M.p) * (rain ? 0.6 : 1) * (s % 2 ? 0.7 : 1.2);
   if (Math.random() < p) {
     MUS.mel = Math.max(0, Math.min(11, MUS.mel + [-2, -1, -1, 1, 1, 2, 0][Math.floor(Math.random() * 7)]));
-    let m = M.root + PENTA[MUS.mel % 5] + 12 * Math.floor(MUS.mel / 5);
-    if (s % 4 === 0) { const ch = [0, 2, 4].map((k) => MAJ[(MUS.ci + k) % 7]); const pc = ((m - M.root) % 12 + 12) % 12; if (!ch.includes(pc)) m += 2 * (Math.random() < 0.5 ? 1 : -1); }
-    pluck(m, t + (Math.random() - 0.5) * 0.02, 0.05 + Math.random() * 0.035);
+    let m = M.root + pn[MUS.mel % pn.length] + 12 * Math.floor(MUS.mel / pn.length);
+    if (s % 4 === 0) {
+      const iv = V.chord === 'quartal' ? [0, 4] : [0, 2, 4];
+      const ch = iv.map((k) => sc[(MUS.ci + k) % 7]);
+      const pc = ((m - M.root) % 12 + 12) % 12;
+      if (!ch.includes(pc)) m += 2 * (Math.random() < 0.5 ? 1 : -1);
+    }
+    V.pluck(m, t + (Math.random() - 0.5) * 0.02, 0.05 + Math.random() * 0.035);
   }
-  if (Math.random() < 0.025 && !rain) bell(M.root + 24 + PENTA[Math.floor(Math.random() * 5)], t, 0.025);
+  if (Math.random() < 0.025 && !rain) V.bell(M.root + 24 + pn[Math.floor(Math.random() * pn.length)], t, 0.025);
   MUS.step++;
   return beat / 2;
 };
@@ -74,16 +133,52 @@ const noise = (t, dur, type, freq, q, v, a, out) => { // gefiltertes Rauschen mi
   env(g, t, a || 0.005, v, dur); s.connect(f); f.connect(g); g.connect(out || AMB); s.start(t, Math.random() * 0.5); s.stop(t + dur + (a || 0.005) + 0.05); return f;
 };
 const tone = (t, f0, f1, dur, v, type, a) => { t = Math.max(t, AC.currentTime); const o = AC.createOscillator(), g = AC.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f0, t); if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + dur * 0.8); env(g, t, a || 0.01, v, dur); o.connect(g); g.connect(AMB); o.start(t); o.stop(t + dur + 0.05); };
+// Regionale Vogelstimmen-Bibliothek (CALLK); Regionen wählen gewichtete Einträge in REG.birdCalls
+const CALLK = {
+  chirp: () => chirp(),
+  trill: (t) => { const r = Math.random, f = 3600 + r() * 1200, n = 6 + Math.floor(r() * 8); for (let q = 0; q < n; q++) tone(t + q * 0.055, f, f * 1.08, 0.045, 0.02); },
+  amsel: (t) => { const r = Math.random; let f = 1500 + r() * 500; for (let q = 0; q < 5 + Math.floor(r() * 4); q++) { const f2 = f * (0.85 + r() * 0.35); tone(t + q * 0.16, f, f2, 0.14, 0.025); f = Math.max(1200, Math.min(2800, f2 * (0.9 + r() * 0.25))); } },
+  meise: (t) => { const f = 5200 + Math.random() * 600; [0, 0.2].forEach((o) => tone(t + o, f, f * 0.96, 0.09, 0.018)); tone(t + 0.42, f * 0.62, f * 0.58, 0.16, 0.02); },
+  rotk: (t) => { const r = Math.random; for (let q = 0; q < 6; q++) tone(t + q * 0.11 + r() * 0.03, 3000 + r() * 3500, 2500 + r() * 4000, 0.09, 0.016); },
+  kuckuck: (t) => { [0, 0.48].forEach((o, i) => tone(t + o, i ? 560 : 680, i ? 540 : 660, 0.32, 0.03, 'sine', 0.03)); },
+  // Mediterrane Arten (Ligurien)
+  moewe: (t) => { [0, 0.52].forEach((o, i) => tone(t + o, 1850 - i * 140, 1080 - i * 80, 0.36, 0.016, 'triangle', 0.04)); },
+  upupa: (t) => { const f = 490 + Math.random() * 35; [0, 0.28, 0.56].forEach((o) => tone(t + o, f, f * 0.95, 0.18, 0.028, 'sine', 0.02)); },
+  occhiocotto: (t) => { const r = Math.random; for (let q = 0; q < 7; q++) noise(t + q * 0.065, 0.038, 'bandpass', 2800 + r() * 1400, 5, 0.018, 0.005); },
+  gruccione: (t) => { const r = Math.random; [0, 0.32].forEach((o) => { const f = 1950 + r() * 250; for (let q = 0; q < 3; q++) tone(t + o + q * 0.045, f, f * 1.16, 0.055, 0.02, 'sine', 0.008); }); },
+  italspatz: (t) => { const r = Math.random, f = 3300 + r() * 500; [0, 0.19].forEach((o) => tone(t + o, f, f * 0.86, 0.075, 0.02, 'triangle', 0.008)); },
+  scricciolo: (t) => { const r = Math.random; for (let q = 0; q < 10; q++) tone(t + q * 0.048, 4200 + r() * 1800, 3600 + r() * 2200, 0.04, 0.015, 'sine', 0.004); },
+  nebelkraehe: (t) => { [0, 0.42].forEach((o) => { noise(t + o, 0.26, 'bandpass', 720, 4, 0.018, 0.02); tone(t + o, 420, 360, 0.22, 0.012, 'sawtooth', 0.02); }); },
+  // Ostasiatische Arten (Japan / Tōhoku)
+  uguisu: (t) => { const f = 2750 + Math.random() * 200; tone(t, f, f * 1.02, 0.52, 0.02, 'sine', 0.08); tone(t + 0.62, f * 0.92, f * 1.18, 0.09, 0.02, 'sine', 0.01); tone(t + 0.74, f * 1.15, f * 1.48, 0.11, 0.022, 'sine', 0.01); tone(t + 0.88, f * 1.45, f * 1.12, 0.14, 0.018, 'sine', 0.01); },
+  mejiro: (t) => { const r = Math.random; for (let q = 0; q < 5; q++) tone(t + q * 0.09, 4400 + r() * 900, 5200 + r() * 800, 0.07, 0.014, 'sine', 0.008); }
+};
 const BIRDK = ['chirp', 'chirp', 'trill', 'amsel', 'meise', 'meise', 'rotk'];
+const pickBirdCall = (d) => {
+  const list = typeof REG !== 'undefined' && REG && Array.isArray(REG.birdCalls) && REG.birdCalls.length ? REG.birdCalls : null;
+  if (!list) return d > seas('kuckuckVon') && d < seas('kuckuckBis') && Math.random() < 0.08 ? 'kuckuck' : BIRDK[Math.floor(Math.random() * BIRDK.length)];
+  const act = list.filter((e) => {
+    const k = typeof e === 'string' ? e : e.k;
+    if (!CALLK[k]) return false;
+    if (typeof e === 'string') return true;
+    const von = e.von === 'kuckuckVon' ? seas('kuckuckVon') : (e.von || 1);
+    const bis = e.bis === 'kuckuckBis' ? seas('kuckuckBis') : (e.bis || 366);
+    return d >= von && d <= bis;
+  });
+  if (!act.length) return 'chirp';
+  const sum = act.reduce((s, e) => s + (typeof e === 'string' ? 1 : (e.p || 1)), 0);
+  let x = Math.random() * sum;
+  for (const e of act) {
+    x -= typeof e === 'string' ? 1 : (e.p || 1);
+    if (x <= 0) return typeof e === 'string' ? e : e.k;
+  }
+  const last = act[act.length - 1];
+  return typeof last === 'string' ? last : last.k;
+};
 const birdCall = (d) => {
   if (!AC || !NOISE) { if (AC) chirp(); return; }
-  const t = AC.currentTime + 0.02, k = d > seas('kuckuckVon') && d < seas('kuckuckBis') && Math.random() < 0.08 ? 'kuckuck' : BIRDK[Math.floor(Math.random() * BIRDK.length)], r = Math.random;
-  if (k === 'chirp') chirp();
-  else if (k === 'trill') { const f = 3600 + r() * 1200, n = 6 + Math.floor(r() * 8); for (let q = 0; q < n; q++) tone(t + q * 0.055, f, f * 1.08, 0.045, 0.02); }
-  else if (k === 'amsel') { let f = 1500 + r() * 500; for (let q = 0; q < 5 + Math.floor(r() * 4); q++) { const f2 = f * (0.85 + r() * 0.35); tone(t + q * 0.16, f, f2, 0.14, 0.025); f = Math.max(1200, Math.min(2800, f2 * (0.9 + r() * 0.25))); } }
-  else if (k === 'meise') { const f = 5200 + r() * 600; [0, 0.2].forEach((o) => tone(t + o, f, f * 0.96, 0.09, 0.018)); tone(t + 0.42, f * 0.62, f * 0.58, 0.16, 0.02); }
-  else if (k === 'rotk') { for (let q = 0; q < 6; q++) tone(t + q * 0.11 + r() * 0.03, 3000 + r() * 3500, 2500 + r() * 4000, 0.09, 0.016); }
-  else if (k === 'kuckuck') { [0, 0.48].forEach((o, i) => tone(t + o, i ? 560 : 680, i ? 540 : 660, 0.32, 0.03, 'sine', 0.03)); }
+  const t = AC.currentTime + 0.02, k = pickBirdCall(d);
+  (CALLK[k] || CALLK.chirp)(t);
 };
 const meow = () => { // Miau: Sägezahn durch zwei Formantfilter, die sich von „i“ nach „au“ bewegen
   const t = AC.currentTime + 0.02, dur = 0.55 + Math.random() * 0.35, f0 = 520 + Math.random() * 160, o = AC.createOscillator(), g = AC.createGain(), a = AC.createBiquadFilter(), b = AC.createBiquadFilter(), mix = AC.createGain();
@@ -108,7 +203,7 @@ const AMBK = {
   zikade: () => { const t = AC.currentTime + 0.05, f = 4700 + Math.random() * 600; for (let q = 0; q < 26; q++) noise(t + q * 0.09, 0.07, 'bandpass', f, 7, 0.016 * Math.min(1, q / 4, (26 - q) / 4), 0.01); },
   frosch: () => { const t = AC.currentTime + 0.05, n = 3 + Math.floor(Math.random() * 3); for (let q = 0; q < n; q++) tone(t + q * 0.16, 240, 190, 0.1, 0.035, 'square', 0.005); },
   grille: () => { const t = AC.currentTime + 0.05, f = 3800 + Math.random() * 400; for (let q = 0; q < 6; q++) { const u = t + q * 0.24; tone(u, f, f, 0.05, 0.012, 'sine', 0.008); tone(u + 0.06, f, f, 0.05, 0.012, 'sine', 0.008); } },
-  windspiel: () => { const t = AC.currentTime + 0.05, n = 2 + Math.floor(Math.random() * 3); for (let q = 0; q < n; q++) { const f = mtof(84 + PENTA[Math.floor(Math.random() * 5)]), u = t + q * (0.3 + Math.random() * 0.5); tone(u, f, f, 2.2, 0.012, 'sine', 0.004); tone(u, f * 2.76, f * 2.76, 0.8, 0.004, 'sine', 0.004); } }
+  windspiel: () => { const pn = regMusic().penta, t = AC.currentTime + 0.05, n = 2 + Math.floor(Math.random() * 3); for (let q = 0; q < n; q++) { const f = mtof(84 + pn[Math.floor(Math.random() * pn.length)]), u = t + q * (0.3 + Math.random() * 0.5); tone(u, f, f, 2.2, 0.012, 'sine', 0.004); tone(u, f * 2.76, f * 2.76, 0.8, 0.004, 'sine', 0.004); } }
 };
 let ambT = 0;
 const ambTick = (t, on) => {

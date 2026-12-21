@@ -32,6 +32,20 @@ REGDEF.jp = (S) => ({
   chr: { hats: ['sugegasa'] },
   // Zikaden und Frösche im Sommer, ein Windspiel
   amb: [{ k: 'zikade', von: 180, bis: 250, p: 2 }, { k: 'frosch', von: 130, bis: 230, p: 1 }, { k: 'windspiel', von: 160, bis: 260, p: 1 }],
+  // Regionale Musik: japanische Yo-Pentatonik, Quarten-/Quintenflächen, Koto-Zupf und Furin-Glocken
+  music: {
+    voice: 'jp',
+    scale: [0, 2, 4, 5, 7, 9, 10],
+    penta: [0, 2, 5, 7, 9],
+    progs: [[0, 3, 4, 0], [0, 5, 3, 0], [3, 0, 5, 4], [0, 4, 3, 0]],
+    rootOff: -2, bpmScale: 0.88, densScale: 0.78
+  },
+  // Regionale Vogelstimmen (CALLK): Uguisu (Japanischer Seidensänger im Frühling/Frühsommer) & Mejiro
+  birdCalls: [
+    { k: 'mejiro', p: 2 }, { k: 'chirp', p: 1.2 }, { k: 'scricciolo', p: 1 },
+    { k: 'trill', p: 0.8 }, { k: 'uguisu', von: 65, bis: 210, p: 1.3 },
+    { k: 'kuckuck', von: 'kuckuckVon', bis: 'kuckuckBis', p: 0.5 }
+  ],
   // kein Spätfrost-Spruch mit Eisheiligen, dafür der Pflaumenregen
   say: { th_spr: { del: ['Nach den Eisheiligen dürfen die Tomaten raus.'], add: ['Bald kommt der Pflaumenregen.', 'Nach dem Pflaumenregen geht es erst richtig los.'] } }
 });

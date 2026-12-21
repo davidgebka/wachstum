@@ -137,6 +137,10 @@ function extractDatabase() {
   const pauseIcons = [...rastBlock.matchAll(/^\s*([a-z]+):/gm)].map((m) => m[1]);
   const ambBlock = read('92-klang.js').match(/const AMBK = \{[\s\S]*?\n\};/)[0];
   const ambSynths = [...ambBlock.matchAll(/^\s*([a-z]+):/gm)].map((m) => m[1]);
+  const musvBlock = read('92-klang.js').match(/const MUSV = \{([\s\S]*?)\n\};/)[0];
+  const musVoices = [...musvBlock.matchAll(/^\s*([a-z]+):/gm)].map((m) => m[1]);
+  const callkBlock = read('92-klang.js').match(/const CALLK = \{([\s\S]*?)\n\};/)[0];
+  const birdCallSynths = [...callkBlock.matchAll(/^\s*([a-z]+):/gm)].map((m) => m[1]);
   const SAYS = eval('({' + read('64-sprueche.js').match(/const SAYS = \{([\s\S]*?)\n\};/)[1] + '})');
   const sayKeys = Object.keys(SAYS).filter((k) => k !== 'rast');
 
@@ -288,6 +292,11 @@ function extractDatabase() {
     add('pause', 'pause (RASTDRAW)', pIcons.length > 0 && !badPause.length ? 'ok' : 'err', pIcons.join(', ') || 'fehlt');
     const badAmb = (R.amb || []).filter((a) => !ambSynths.includes(a.k));
     add('amb', 'amb (AMBK)', (R.amb || []).length > 0 && !badAmb.length ? 'ok' : 'err', (R.amb || []).map((a) => a.k).join(', ') || 'fehlt');
+    const musOk = R.music && musVoices.includes(R.music.voice) && Array.isArray(R.music.scale) && R.music.scale.length === 7 && Array.isArray(R.music.penta) && R.music.penta.length >= 4 && Array.isArray(R.music.progs) && R.music.progs.length > 0;
+    add('music', 'music (MUSV)', musOk ? 'ok' : 'err', musOk ? `${R.music.voice} (${R.music.penta.join(',')})` : 'fehlt');
+    const badCalls = (R.birdCalls || []).filter((c) => !birdCallSynths.includes(typeof c === 'string' ? c : c.k));
+    add('birdCalls', 'birdCalls (CALLK)', (R.birdCalls || []).length >= 4 && !badCalls.length ? 'ok' : 'err',
+      `${(R.birdCalls || []).length} Rufe` + (badCalls.length ? ` (unbekannt: ${badCalls.map((c) => typeof c === 'string' ? c : c.k).join(',')})` : ''));
     add('waterVessel', 'waterVessel + labels', ['barrel', 'cistern'].includes(R.waterVessel) && R.labels && R.labels.tank ? 'ok' : 'err',
       `${R.waterVessel || '?'} / ${(R.labels && R.labels.tank) || '?'}`);
     add('edge', 'edge / pergola', R.edge ? 'ok' : 'warn', `${R.edge || 'keine'}${R.pergola ? ' + pergola' : ''}`);
@@ -336,6 +345,8 @@ function extractDatabase() {
       cats,
       pauseIcons,
       ambSynths,
+      musVoices,
+      birdCallSynths,
       sayKeys,
       saysDefault: SAYS,
       paperPalette: STYLE.paletten.papier
@@ -347,7 +358,7 @@ function extractDatabase() {
 function printMatrix(db) {
   const keys = db.meta.regionKeys;
   console.log(`Wachstum Region & Asset DB — v${db.meta.version} (${keys.length} regions)`);
-  console.log(`Catalog: ${Object.keys(db.assets.obst).length} trees, ${Object.keys(db.assets.crops).length} crops, ${Object.keys(db.assets.birds).length} birds, ${Object.keys(db.assets.cats).length} cat coats, ${db.assets.pauseIcons.length} pause icons, ${db.assets.ambSynths.length} amb synths, ${db.assets.sayKeys.length} SAYS keys\n`);
+  console.log(`Catalog: ${Object.keys(db.assets.obst).length} trees, ${Object.keys(db.assets.crops).length} crops, ${Object.keys(db.assets.birds).length} birds, ${Object.keys(db.assets.cats).length} cat coats, ${db.assets.pauseIcons.length} pause icons, ${db.assets.ambSynths.length} amb synths, ${db.assets.musVoices.length} music voices, ${db.assets.birdCallSynths.length} bird calls, ${db.assets.sayKeys.length} SAYS keys\n`);
   const rows = [
     ['Status', ...keys.map((k) => db.regions[k].wip ? 'WIP' : 'LIVE')],
     ['Garden', ...keys.map((k) => db.regions[k].gardenName || '-')],
@@ -360,6 +371,8 @@ function printMatrix(db) {
     ['Cats', ...keys.map((k) => (db.regions[k].cats || []).length)],
     ['Fauna', ...keys.map((k) => Object.keys(db.regions[k].fauna || {}).join(','))],
     ['Amb', ...keys.map((k) => (db.regions[k].amb || []).map((a) => a.k).join(','))],
+    ['Music', ...keys.map((k) => db.regions[k].music ? `${db.regions[k].music.voice}` : '-')],
+    ['Calls', ...keys.map((k) => (db.regions[k].birdCalls || []).length)],
     ['Recipes', ...keys.map((k) => (db.regions[k].recipes || []).length || '(base)')],
     ['Goals', ...keys.map((k) => (db.regions[k].goals || []).length || '(base)')],
     ['SAYS', ...keys.map((k) => {

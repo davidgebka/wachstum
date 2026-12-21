@@ -23,6 +23,8 @@ Jede spielbare Region (`wip: false`) durchläuft automatisch den Validator `node
 - [ ] `chr` (`hats`, optional `def` für regionale Standardkleidung)
 - [ ] `pause` (`n`, `kopf`, `ort`, `heiss`, `regen`, `essen` & `trinken` mit gültigen `RASTDRAW`-Bildern, `sprueche`)
 - [ ] `amb` (Umgebungsgeräusche mit gültigen `AMBK`-Synthesizern in `92-klang.js`)
+- [ ] `music` (regionale Tonart `scale` (7), Melodie-Skala `penta`, Akkordfolgen `progs`, `rootOff`, `bpmScale`, `densScale`, Klangfarbe `voice` aus `MUSV` in `92-klang.js`)
+- [ ] `birdCalls` (gewichtete regionale Vogelstimmen aus `CALLK` in `92-klang.js`, optional mit saisonalen Fenstern `von`/`bis`)
 - [ ] `recipes` (mind. 6–10 regionale Rezepte mit gültigen Kulturkürzeln)
 - [ ] `bloomMsg` & `goals` (inkl. `HATGOAL`-IDs `korbT`, `folge`, `fleiss`)
 - [ ] `intro` (einmalige Begrüßungskarte beim ersten Besuch der Region)

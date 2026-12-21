@@ -83,6 +83,20 @@ REGIONS.sued = {
   chr: { hats: [] },
   // Umgebungsgeräusche (92-klang.js): ferne Dorfkirche und abends Grillen im Sommer
   amb: [{ k: 'glocke', von: 1, bis: 366, p: 0.45 }, { k: 'grille', von: 155, bis: 260, p: 1.4 }],
+  // Regionale Musik (92-klang.js): ruhiges Dur / Pentatonik, klassischer weicher Zupf- und Flächenklang
+  music: {
+    voice: 'classic',
+    scale: [0, 2, 4, 5, 7, 9, 11],
+    penta: [0, 2, 4, 7, 9],
+    progs: [[0, 4, 5, 3], [0, 5, 3, 4], [5, 3, 0, 4], [0, 3, 0, 4], [3, 0, 4, 5]],
+    rootOff: 0, bpmScale: 1, densScale: 1
+  },
+  // Regionale Vogelstimmen (92-klang.js, CALLK): klassischer mitteleuropäischer Gartenchor + Kuckuck im Frühjahr
+  birdCalls: [
+    { k: 'chirp', p: 2 }, { k: 'trill', p: 1 }, { k: 'amsel', p: 1 },
+    { k: 'meise', p: 2 }, { k: 'rotk', p: 1 },
+    { k: 'kuckuck', von: 'kuckuckVon', bis: 'kuckuckBis', p: 0.6 }
+  ],
   // Sprüche nach Schlüssel (64-sprueche.js): keine Änderungen
   say: {},
   // ---- Wasserquellen (A4, Etappe 1b): Liste mit Eigenschaften, gelesen von 46-strom.js und 40-simulation.js ----

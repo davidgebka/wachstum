@@ -31,6 +31,10 @@ const sayKeys = Object.keys(SAYS).filter((k) => k !== 'rast');
 
 const ambBlock = read('92-klang.js').match(/const AMBK = \{([\s\S]*?)\n\};/)[1];
 const ambKeys = new Set([...ambBlock.matchAll(/^\s*([a-z]+):/gm)].map((m) => m[1]));
+const musvBlock = read('92-klang.js').match(/const MUSV = \{([\s\S]*?)\n\};/)[1];
+const musvKeys = new Set([...musvBlock.matchAll(/^\s*([a-z]+):/gm)].map((m) => m[1]));
+const callkBlock = read('92-klang.js').match(/const CALLK = \{([\s\S]*?)\n\};/)[1];
+const callkKeys = new Set([...callkBlock.matchAll(/^\s*([a-z]+):/gm)].map((m) => m[1]));
 
 const rastBlock = read('91b-rast.js').match(/const RASTDRAW = \{([\s\S]*?)\n\};/)[1];
 const rastKeys = new Set([...rastBlock.matchAll(/^\s*([a-z]+):/gm)].map((m) => m[1]));
@@ -126,6 +130,21 @@ for (const [k, R] of Object.entries(REGIONS)) {
   else {
     R.amb.forEach((a) => { if (!ambKeys.has(a.k)) bad(`${k}: unknown amb synth '${a.k}'`); });
     ok(`${k}: amb valid (${R.amb.map((a) => a.k).join(', ')})`);
+  }
+
+  // Regional music (MUSV) & birdCalls (CALLK)
+  if (!R.music || !musvKeys.has(R.music.voice) || !Array.isArray(R.music.scale) || R.music.scale.length !== 7 || !Array.isArray(R.music.penta) || R.music.penta.length < 4 || !Array.isArray(R.music.progs) || !R.music.progs.length) {
+    bad(`${k}: missing or invalid REG.music`);
+  } else {
+    ok(`${k}: music valid (voice=${R.music.voice}, scale=${R.music.scale.join(',')}, penta=${R.music.penta.join(',')})`);
+  }
+  if (!Array.isArray(R.birdCalls) || R.birdCalls.length < 4) bad(`${k}: missing/too few birdCalls`);
+  else {
+    R.birdCalls.forEach((c) => {
+      const ck = typeof c === 'string' ? c : c.k;
+      if (!callkKeys.has(ck)) bad(`${k}: unknown birdCall synth '${ck}'`);
+    });
+    ok(`${k}: birdCalls valid (${R.birdCalls.map((c) => (typeof c === 'string' ? c : c.k)).join(', ')})`);
   }
 
   // Labels & Water vessel

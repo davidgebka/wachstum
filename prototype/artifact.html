@@ -611,7 +611,7 @@ body.cozy #brushBar{bottom:92px}
 <script>
 (() => {
 const $ = (s) => document.querySelector(s);
-const INFO = {"version": "0.25", "datum": "2026-12-21", "neu": ["Ligurien bekommt vollständige regionale Flora & Fauna: Olivenbaum (Taggiasca, immergrün), Zitronenbaum (Sfusato/Chinotto, frostempfindlich), Feigenbaum (Dottato) sowie fünf neue Mittelmeer-Kulturen mit eigener Zeichnung (Artischocke, Fenchel, Aubergine, Rosmarin, Oregano).", "23 charakteristische Vogelarten für Ligurien (u. a. Mittelmeermöwe, Samtkopfgrasmücke, Wiedehopf mit Federhaube, Bienenfresser, Italiensperling, Nebelkrähe, Zaunkönig), passende Fellfarben für Pesto/Oliva/Moka/Romeo und eine sonnende Mauereidechse (Lucertola) auf der Trockenmauer.", "Ligurien-Architektur & Pause abgerundet: echte quadratische Kalkstein-Zisterne statt Regentonne (inkl. passender Beschriftung), schattige Holz-Pergola über der Kies-Piazza, eigene Mokka- und Focaccia-Bilder in der Pause, eigene regionale Ziele und eine einmalige Begrüßungskarte (REG.intro).", "Süddeutschland auf demselben Niveau: dezentes Dorfkirchen-Geläut und Grillenzirpen am Sommerabend, eine Start-Holzbank im Garten sowie klare regionale Kultur- und Baumlisten. Eigene Farbpaletten unter „Darstellung“ überschreiben jetzt auch Regionen mit eigenem Look (inkl. Japan)."], "frueher": [{"version": "0.24", "datum": "2026-12-21", "neu": ["Weltkarte komplett neu als echte Mercator-Projektion mit feinen Küstenlinien (Natural Earth 1:50m) und dezenten Landesgrenzen. Die Karte nutzt exakt 5 Farben aus der Palette der gewählten Region und färbt sich beim Anklicken anderer Regionen sofort um.", "Alle Sprechblasen in Ligurien sind jetzt durchgängig auf Italienisch — fehlende Arbeitssprüche sowie direkte Meldungen (Schnecken, Vogelfutter, Vogelscheuche, Deko, Vasca, Wasserschale, Abspülen, Buddelecke) wurden über das Regionspaket ergänzt.", "Eigene Standardkleidung für Ligurien: cremefarbenes Leinenhemd, hochgekrempelte Hose, Ledersandalen, Strohhut und Halstuch. Wer sein Outfit anpasst, behält die eigene Wahl dauerhaft gespeichert.", "Legendenpunkt „Aktiv“ auf der Weltkarte wieder rund statt gestreckt."]}, {"version": "0.23", "datum": "2026-12-21", "neu": ["Ligurien (Orto sulla fascia) komplett überarbeitet: eigene schmale Küstenterrasse (10,2 × 5,2 m), warmer Kalkputz-Schuppen mit echtem Terrakotta-Dach, harmonische Kalkstein-Trockenmauer ohne harte Kontraste, abgesenkte vordere Terrassenkante, olivgrünes Baumlaub, dezenter Kompost und eine kleine Kies-Piazza mit Steinbank, Mosaiktisch und Eisenstuhl.", "Vier eigene mediterrane Startbeete in Ligurien: Basilico & Pomodori, Zucchini & Cipolle, Erbe & Orto Invernale sowie Fave & Fragole.", "Weltkarte als geschichteter Papierschnitt-Atlas neu gestaltet: organische Küstenlinien, feines Gradnetz, kleiner Kompass, Legende und saubere Hilfslinien für Süddeutschland und Ligurien."]}, {"version": "0.22", "datum": "2026-12-21", "neu": ["Neue spielbare Region: Ligurien (Liguria) ist auf der Weltkarte freigeschaltet! Dein Orto liegt auf einer Steinterrasse (fascia) mit Trockenmauer, ockerfarbenem Steinschuppen, Terrakotta-Dach und Meerhorizont.", "Echte Mittelmeer-Mechanik: Zisterne (1.200 l) mit 80 % Dachabfluss und ohne unbegrenztes Leitungswasser — im trockenen Sommer wird Mulchen und sparsames Gießen wichtig. Klima jetzt auch für Imperia (neben Genua, Sanremo und La Spezia).", "Voll lokalisiert: italienische Sprechblasen, Mokka-Pause mit Focaccia, Hund Lucky, Nachbarskatzen (Pesto, Oliva, Moka, Romeo), 9 ligurische Rezepte (u. a. Pesto alla genovese, Torta pasqualina, Farinata) und regionale Deko (Eisenstuhl, Steinbank, Mosaiktisch, Mauerdusche)."]}, {"version": "0.21", "datum": "2026-12-21", "neu": ["Weltkarte & „Meine Gärten“: Alle geplanten Regionen stehen jetzt in ihrer Landessprache auf der Papier-Weltkarte. Süddeutschland ist spielbar, Ligurien und 東北 (Tōhoku) sind als „In Arbeit“ vorgemerkt.", "Neues Naturbuch mit vier Reitern: Vögel, Samentüten & Reiser, Rezepte und Ziele (gegliedert nach Können, Garten und Region).", "Deko-Katalog im Garten: Weißer Plastikstuhl, Holzbank, Metalltisch und Außendusche lassen sich frei im Rasen aufstellen, drehen, umsetzen und abbauen — mit regionalen Varianten und gemeinsamer Freischaltung im Profil."]}, {"version": "0.20", "datum": "2026-12-21", "neu": ["Überarbeitete Gärtnerin im weichen Papierschnitt-Stil: rundere Gesichts- und Haarformen, klarer Hals und Kragen, lebendige 3/4-Ansichten im Garten sowie sauber sitzende Mäntel, Latzhosen-Träger auf dem Rücken und Werkzeuge.", "Hund und Katzen passen jetzt im selben Papierschnitt-Stil direkt zur Gärtnerin – mit weichen Bewegungen beim Gehen, Sitzen, Schlafen, Graben und Bauch-Streicheln sowie wählbaren Ohren, Ruten und Fellmustern.", "Auch in Hock- und Grabposen bleiben Figuren und Werkzeuge sauber zusammengesetzt; neue Katalog-Optionen lassen sich künftig nach demselben Stil ergänzen."]}, {"version": "0.19.5", "datum": "2026-12-21", "neu": ["Farbpalette „Standard“ bleibt nach dem Neuladen dauerhaft gespeichert statt auf „Siebdruck“ zurückzuspringen.", "Hinweise (Toasts) sitzen jetzt sauber über der Pinsel-/Platzierleiste, damit weder „Rückgängig“ noch „Ganze Reihe“ verdeckt werden; Meldungen nach dem Rundgang bleiben länger lesbar.", "Vesper-Pause der Gärtnerin hat wieder vier animierte Bilder; alle Knöpfe im Figuren-Editor sind auf schmalen Handys mindestens 44 × 44 px groß."]}, {"version": "0.19.4", "datum": "2026-12-21", "neu": ["Reifer Salat und Radieschen zeigen jetzt spätes Schossen und Samenstände, späte Buschbohnen herbstliches Vergilben.", "Ziele, Rezepte, Blütenmeldungen und Pflanzen-Metadaten sind jetzt offen pro Region erweiterbar – bereit für Weltkarte, Ligurien und Japan.", "Bessere Bedienbarkeit: ruhigere Screenreader-Ausgabe, „Esc“ schließt das Klangmenü mit Fokus-Rückkehr und ein Hinweis erscheint, falls der Browserspeicher voll ist."]}, {"version": "0.19.3", "datum": "2026-12-21", "neu": ["Abend- und Nachtlicht jetzt mit einem Tipp erreichbar: Mond-Knopf rechts oben neben „Folgen“ und „Klang“ (wechselt beim Planen automatisch zurück zum Tag).", "Bienen, Hummeln, Marienkäfer, Schnecken, Würmer und Falter sind im Beet-Zoom etwas größer und damit klarer im Detail zu erkennen."]}, {"version": "0.19.2", "datum": "2026-12-21", "neu": ["Menü „Darstellung“ aufgeräumt: übersichtliches Farbkarten-Raster mit Farbpunkten statt langer Knopfreihe.", "Beet-Beschriftungen weichen dem Kompasswürfel und den Knöpfen sauber aus (Desktop und Handy).", "Kleineres und schnelleres Spiel (rund 390 KB Altcode der früheren Puppe entfernt) sowie bessere Lesbarkeit auf schmalen Handys."]}, {"version": "0.19.1", "datum": "2026-12-21", "neu": ["Aufgabenkarten in „Gärtnern“ sind jetzt zweizeilig und deutlich besser lesbar – auch bei langen Baumpflege-Texten.", "Wetterangaben zeigen bei Frost/Schneewetter „Schnee“ statt „Regen“ und nutzen echte Minuszeichen (−).", "Rückblick-Dialog, Sprechblasen, Tier-Tipps, Samentüten und Auswahlleisten sprechen jetzt dieselbe klare Papier-Optik.", "Auf dem Handy sind alle sichtbaren Knöpfe mindestens 44 × 44 px groß (inkl. „?“-Hilfeknopf an den Aufgabenkarten)."]}, {"version": "0.19", "datum": "2026-12-20", "neu": ["Hybrid-Welt im Siebdruck-Stil: matte 3D-Bäume und -Hecken, tiefdunkle Kohlebeete, eine kühle Überdruck-Schattenfarbe und eine geschichtete Diorama-Platte ohne weiße Schnittkanten.", "Neue native 2D-Gärtnerin mit echtem Seitenprofil, Frisuren, Bärten, Brillen, Hüten (auch regional), Kleidung, Mustern, Schuhen und Werkzeuggürtel – sofort sichtbar in Vorschau und Spiel.", "Kräftige Pflanzen nach biologischer Logik (Keimblätter, Monokot-Speere, Knollen-Austrieb, Jungpflanzen, Stauden), flache 2D-Vogelscheuche (0,9 m), scharfe Tiere und Randbüschel entlang Beeten und Wegen als Mähsignal.", "Abend- und Nachtlicht mit Mond, Sternen, Glühwürmchen, leuchtendem Schuppenfenster und regionalen Hügelsilhouetten sowie ruhiger Papier-Oberfläche und Stempel-Kompasswürfel.", "Aufgeräumte Bedienung: Der Folgen-Knopf steuert nur noch die Kamera, das doppelte „Zuschauen“ ist weg (jetzt nur noch oben rechts in der Stufenwahl)."]}, {"version": "0.18", "datum": "2026-12-20", "neu": ["Ein neuer Look: Der ganze Garten sieht jetzt aus wie aus Papier geschnitten, mit flachen Farben und weichem Licht.", "Die Gärtnerin ist eine Papierpuppe mit neuen Bewegungen: Sie geht, kniet, gräbt, gießt und macht Pause.", "Katzen, Hund und Vögel sind neu gezeichnet, ebenso Gemüse, Blumen, Bäume, Hecken und die Wiese.", "Auf dem Handy läuft der Garten flüssiger.", "Neu unter „Mehr“: „Darstellung“ mit Stil (Papier oder die alte Zeichnung), Farbpaletten und der Stärke des Papierschnitts. Das Aussehen der Figur änderst du jetzt auch, indem du sie antippst."]}, {"version": "0.17", "datum": "2026-12-19", "neu": ["Drei Stufen zum Spielen: Zuschauen, Gärtnern und Planen. Ein neues Tutorial führt Schritt für Schritt durch den Garten und schaltet jeden Handgriff erst frei, wenn er dran ist.", "Wasserhahn am Schuppen und Sprenkler, dazu eine Pause (Vesper) für die Figur mit Sitzplatz, Spuren und Tieren.", "Lichterkette und Leiter sitzen richtig, der Schuppen lässt sich drehen. Im Süden leben jetzt Wolle, Willy, Bo, Nala und Luna.", "Regionen mit eigener Pflanzenwahl, Klima, Tieren und Haustieren: Süddeutschland, Ligurien und Japan.", "Aufgeräumte Bedienung: ein Weg zum Schließen und Öffnen, eine Zeitleiste, einheitliche Wörter und größere Tippflächen auf dem Handy."]}, {"version": "0.16", "datum": "2026-12-14", "neu": ["Neue Kulturen: Mangold, Erbse, Rote Bete, Paprika und Kräuter. Die Minze wuchert, die Erbse bringt Stickstoff in den Boden.", "Blattläuse am Obstbaum, von Ameisen gehütet. Ein Leimring am Stamm hält die Ameisen unten, dann räumen Meisen und Marienkäfer auf.", "Der Hund markiert Pflanzen am Beetrand. Ohne Regen oder Abspülen bekommen sie braune Spitzen. Seine Schwanzform ist wählbar.", "Hecke und Schuppen werfen Schatten, in der Sonnenansicht als Fläche auf dem Rasen. Der Schuppen lässt sich umsetzen.", "An der Werkbank entstehen Vogelscheuche und Nistkasten. Die Pumpe mit Schlauch ist ein eigener Ausbau, die Figur gießt dann mit dem Schlauch.", "Licht am Abend lockt Nachtfalter an, die dann beim Bestäuben fehlen. Warmweiß mit Zeitschaltuhr schont sie.", "Der Igel überwintert auch unter einer gewachsenen Wildhecke.", "Strom vom Schuppendach rechnet jetzt für jeden Standort mit den PVGIS-Werten, so geneigt wie das Pultdach.", "Der Knopf „Zuschauen“ ist auch während der ersten Schritte da. Wer ihn antippt, beendet die Anleitung und schaut zu."]}, {"version": "0.15", "datum": "2026-12-14", "neu": ["Dieser Info-Knopf: Version, Neuerungen und was als Nächstes kommt.", "Auf dem Handy lässt sich die untere Leiste wegklappen. Dann sieht man nur den Garten und kann zuschauen.", "Strom vom Schuppendach rechnet mit den Werten des EU-Rechners PVGIS für Ulm: im Sommer etwas weniger, im Winter etwas mehr.", "Elstern, Grünfinken, Blaumeisen und Buntspechte kommen öfter in den Garten, Spatzen und Schwalben etwas seltener, so wie bei der Stunde der Gartenvögel.", "Der Kürbis braucht weniger Stickstoff, passend zur Düngeverordnung."]}, {"version": "0.14", "datum": "2026-12-14", "neu": ["Gartenteich als Natur- oder Fischteich, mit Fröschen, Molchen und Libellen.", "Hecke und Wasserschale für die Vögel.", "Den Schuppen selbst gestalten und mit Zeit und Wetter bauen, dazu Werkbank, Werkzeugwand und große Regentonne.", "Strom vom Schuppendach mit Akku, Tropfschlauch, Springbrunnen, Lichterkette und einem Abend im Garten."]}, {"version": "0.13", "datum": "2026-12-14", "neu": ["Die Figur arbeitet sichtbar mit Spaten, Rechen, Gießkanne und Leiter.", "Neue Baumkronen, im Frühling mit Blüten."]}, {"version": "0.12", "datum": "2026-12-13", "neu": ["Ganze Reihe säen, Samentüten unten im Bild, Bäume mit Platzwahl pflanzen.", "Kompost, Regentonne und Schuppen lassen sich antippen.", "Gurke, Zucchini, Radieschen, Spinat, Petersilie und Dill.", "Vier Nachbarskatzen mit Charakter, Hund Fiete, Vogelscheuche und Netze gegen Amseln und Stare."]}], "geplant": ["Neue Regionen, eine nach der anderen: Japan (Tōhoku), Island mit Erdwärme-Gewächshaus, New York, Levante, Kenia, Kerala und Costa Rica.", "Später: Hühner, Laufenten und vielleicht Ziege oder Schaf; Frühbeet und Gewächshaus; Samen, Jungpflanzen oder veredelte Pflanzen kaufen."]};
+const INFO = {"version": "0.26", "datum": "2026-12-21", "neu": ["Hintergrundmusik ist jetzt regional geprägt: Süddeutschland behält seinen ruhigen Dur-/Pentatonik-Klang; Ligurien spielt sonniges Mixolydisch mit warmen Flächen, leichtem Mandolinen-/Nylon-Zupf und eigenem Glöckchen; Japan nutzt die japanische Yo-Pentatonik mit offenen Quartenflächen, Koto-Zupf und feinem Windspiel-Klang.", "Vogelstimmen sind jetzt ebenfalls regional (REG.birdCalls): Ligurien ruft mit Italiensperling, Samtkopfgrasmücke, Zaunkönig, Mittelmeermöwe, Nebelkrähe sowie saisonal Wiedehopf (hup-hup-hup) und Bienenfresser; Japan mit Mejiro (Japanbrillenvogel) und saisonal Uguisu (hō-hokekyo). Süddeutschland behält seinen vertrauten Gartenchor inkl. Kuckuck."], "frueher": [{"version": "0.25", "datum": "2026-12-21", "neu": ["Ligurien bekommt vollständige regionale Flora & Fauna: Olivenbaum (Taggiasca, immergrün), Zitronenbaum (Sfusato/Chinotto, frostempfindlich), Feigenbaum (Dottato) sowie fünf neue Mittelmeer-Kulturen mit eigener Zeichnung (Artischocke, Fenchel, Aubergine, Rosmarin, Oregano).", "23 charakteristische Vogelarten für Ligurien (u. a. Mittelmeermöwe, Samtkopfgrasmücke, Wiedehopf mit Federhaube, Bienenfresser, Italiensperling, Nebelkrähe, Zaunkönig), passende Fellfarben für Pesto/Oliva/Moka/Romeo und eine sonnende Mauereidechse (Lucertola) auf der Trockenmauer.", "Ligurien-Architektur & Pause abgerundet: echte quadratische Kalkstein-Zisterne statt Regentonne (inkl. passender Beschriftung), schattige Holz-Pergola über der Kies-Piazza, eigene Mokka- und Focaccia-Bilder in der Pause, eigene regionale Ziele und eine einmalige Begrüßungskarte (REG.intro).", "Süddeutschland auf demselben Niveau: dezentes Dorfkirchen-Geläut und Grillenzirpen am Sommerabend, eine Start-Holzbank im Garten sowie klare regionale Kultur- und Baumlisten. Eigene Farbpaletten unter „Darstellung“ überschreiben jetzt auch Regionen mit eigenem Look (inkl. Japan)."]}, {"version": "0.24", "datum": "2026-12-21", "neu": ["Weltkarte komplett neu als echte Mercator-Projektion mit feinen Küstenlinien (Natural Earth 1:50m) und dezenten Landesgrenzen. Die Karte nutzt exakt 5 Farben aus der Palette der gewählten Region und färbt sich beim Anklicken anderer Regionen sofort um.", "Alle Sprechblasen in Ligurien sind jetzt durchgängig auf Italienisch — fehlende Arbeitssprüche sowie direkte Meldungen (Schnecken, Vogelfutter, Vogelscheuche, Deko, Vasca, Wasserschale, Abspülen, Buddelecke) wurden über das Regionspaket ergänzt.", "Eigene Standardkleidung für Ligurien: cremefarbenes Leinenhemd, hochgekrempelte Hose, Ledersandalen, Strohhut und Halstuch. Wer sein Outfit anpasst, behält die eigene Wahl dauerhaft gespeichert.", "Legendenpunkt „Aktiv“ auf der Weltkarte wieder rund statt gestreckt."]}, {"version": "0.23", "datum": "2026-12-21", "neu": ["Ligurien (Orto sulla fascia) komplett überarbeitet: eigene schmale Küstenterrasse (10,2 × 5,2 m), warmer Kalkputz-Schuppen mit echtem Terrakotta-Dach, harmonische Kalkstein-Trockenmauer ohne harte Kontraste, abgesenkte vordere Terrassenkante, olivgrünes Baumlaub, dezenter Kompost und eine kleine Kies-Piazza mit Steinbank, Mosaiktisch und Eisenstuhl.", "Vier eigene mediterrane Startbeete in Ligurien: Basilico & Pomodori, Zucchini & Cipolle, Erbe & Orto Invernale sowie Fave & Fragole.", "Weltkarte als geschichteter Papierschnitt-Atlas neu gestaltet: organische Küstenlinien, feines Gradnetz, kleiner Kompass, Legende und saubere Hilfslinien für Süddeutschland und Ligurien."]}, {"version": "0.22", "datum": "2026-12-21", "neu": ["Neue spielbare Region: Ligurien (Liguria) ist auf der Weltkarte freigeschaltet! Dein Orto liegt auf einer Steinterrasse (fascia) mit Trockenmauer, ockerfarbenem Steinschuppen, Terrakotta-Dach und Meerhorizont.", "Echte Mittelmeer-Mechanik: Zisterne (1.200 l) mit 80 % Dachabfluss und ohne unbegrenztes Leitungswasser — im trockenen Sommer wird Mulchen und sparsames Gießen wichtig. Klima jetzt auch für Imperia (neben Genua, Sanremo und La Spezia).", "Voll lokalisiert: italienische Sprechblasen, Mokka-Pause mit Focaccia, Hund Lucky, Nachbarskatzen (Pesto, Oliva, Moka, Romeo), 9 ligurische Rezepte (u. a. Pesto alla genovese, Torta pasqualina, Farinata) und regionale Deko (Eisenstuhl, Steinbank, Mosaiktisch, Mauerdusche)."]}, {"version": "0.21", "datum": "2026-12-21", "neu": ["Weltkarte & „Meine Gärten“: Alle geplanten Regionen stehen jetzt in ihrer Landessprache auf der Papier-Weltkarte. Süddeutschland ist spielbar, Ligurien und 東北 (Tōhoku) sind als „In Arbeit“ vorgemerkt.", "Neues Naturbuch mit vier Reitern: Vögel, Samentüten & Reiser, Rezepte und Ziele (gegliedert nach Können, Garten und Region).", "Deko-Katalog im Garten: Weißer Plastikstuhl, Holzbank, Metalltisch und Außendusche lassen sich frei im Rasen aufstellen, drehen, umsetzen und abbauen — mit regionalen Varianten und gemeinsamer Freischaltung im Profil."]}, {"version": "0.20", "datum": "2026-12-21", "neu": ["Überarbeitete Gärtnerin im weichen Papierschnitt-Stil: rundere Gesichts- und Haarformen, klarer Hals und Kragen, lebendige 3/4-Ansichten im Garten sowie sauber sitzende Mäntel, Latzhosen-Träger auf dem Rücken und Werkzeuge.", "Hund und Katzen passen jetzt im selben Papierschnitt-Stil direkt zur Gärtnerin – mit weichen Bewegungen beim Gehen, Sitzen, Schlafen, Graben und Bauch-Streicheln sowie wählbaren Ohren, Ruten und Fellmustern.", "Auch in Hock- und Grabposen bleiben Figuren und Werkzeuge sauber zusammengesetzt; neue Katalog-Optionen lassen sich künftig nach demselben Stil ergänzen."]}, {"version": "0.19.5", "datum": "2026-12-21", "neu": ["Farbpalette „Standard“ bleibt nach dem Neuladen dauerhaft gespeichert statt auf „Siebdruck“ zurückzuspringen.", "Hinweise (Toasts) sitzen jetzt sauber über der Pinsel-/Platzierleiste, damit weder „Rückgängig“ noch „Ganze Reihe“ verdeckt werden; Meldungen nach dem Rundgang bleiben länger lesbar.", "Vesper-Pause der Gärtnerin hat wieder vier animierte Bilder; alle Knöpfe im Figuren-Editor sind auf schmalen Handys mindestens 44 × 44 px groß."]}, {"version": "0.19.4", "datum": "2026-12-21", "neu": ["Reifer Salat und Radieschen zeigen jetzt spätes Schossen und Samenstände, späte Buschbohnen herbstliches Vergilben.", "Ziele, Rezepte, Blütenmeldungen und Pflanzen-Metadaten sind jetzt offen pro Region erweiterbar – bereit für Weltkarte, Ligurien und Japan.", "Bessere Bedienbarkeit: ruhigere Screenreader-Ausgabe, „Esc“ schließt das Klangmenü mit Fokus-Rückkehr und ein Hinweis erscheint, falls der Browserspeicher voll ist."]}, {"version": "0.19.3", "datum": "2026-12-21", "neu": ["Abend- und Nachtlicht jetzt mit einem Tipp erreichbar: Mond-Knopf rechts oben neben „Folgen“ und „Klang“ (wechselt beim Planen automatisch zurück zum Tag).", "Bienen, Hummeln, Marienkäfer, Schnecken, Würmer und Falter sind im Beet-Zoom etwas größer und damit klarer im Detail zu erkennen."]}, {"version": "0.19.2", "datum": "2026-12-21", "neu": ["Menü „Darstellung“ aufgeräumt: übersichtliches Farbkarten-Raster mit Farbpunkten statt langer Knopfreihe.", "Beet-Beschriftungen weichen dem Kompasswürfel und den Knöpfen sauber aus (Desktop und Handy).", "Kleineres und schnelleres Spiel (rund 390 KB Altcode der früheren Puppe entfernt) sowie bessere Lesbarkeit auf schmalen Handys."]}, {"version": "0.19.1", "datum": "2026-12-21", "neu": ["Aufgabenkarten in „Gärtnern“ sind jetzt zweizeilig und deutlich besser lesbar – auch bei langen Baumpflege-Texten.", "Wetterangaben zeigen bei Frost/Schneewetter „Schnee“ statt „Regen“ und nutzen echte Minuszeichen (−).", "Rückblick-Dialog, Sprechblasen, Tier-Tipps, Samentüten und Auswahlleisten sprechen jetzt dieselbe klare Papier-Optik.", "Auf dem Handy sind alle sichtbaren Knöpfe mindestens 44 × 44 px groß (inkl. „?“-Hilfeknopf an den Aufgabenkarten)."]}, {"version": "0.19", "datum": "2026-12-20", "neu": ["Hybrid-Welt im Siebdruck-Stil: matte 3D-Bäume und -Hecken, tiefdunkle Kohlebeete, eine kühle Überdruck-Schattenfarbe und eine geschichtete Diorama-Platte ohne weiße Schnittkanten.", "Neue native 2D-Gärtnerin mit echtem Seitenprofil, Frisuren, Bärten, Brillen, Hüten (auch regional), Kleidung, Mustern, Schuhen und Werkzeuggürtel – sofort sichtbar in Vorschau und Spiel.", "Kräftige Pflanzen nach biologischer Logik (Keimblätter, Monokot-Speere, Knollen-Austrieb, Jungpflanzen, Stauden), flache 2D-Vogelscheuche (0,9 m), scharfe Tiere und Randbüschel entlang Beeten und Wegen als Mähsignal.", "Abend- und Nachtlicht mit Mond, Sternen, Glühwürmchen, leuchtendem Schuppenfenster und regionalen Hügelsilhouetten sowie ruhiger Papier-Oberfläche und Stempel-Kompasswürfel.", "Aufgeräumte Bedienung: Der Folgen-Knopf steuert nur noch die Kamera, das doppelte „Zuschauen“ ist weg (jetzt nur noch oben rechts in der Stufenwahl)."]}, {"version": "0.18", "datum": "2026-12-20", "neu": ["Ein neuer Look: Der ganze Garten sieht jetzt aus wie aus Papier geschnitten, mit flachen Farben und weichem Licht.", "Die Gärtnerin ist eine Papierpuppe mit neuen Bewegungen: Sie geht, kniet, gräbt, gießt und macht Pause.", "Katzen, Hund und Vögel sind neu gezeichnet, ebenso Gemüse, Blumen, Bäume, Hecken und die Wiese.", "Auf dem Handy läuft der Garten flüssiger.", "Neu unter „Mehr“: „Darstellung“ mit Stil (Papier oder die alte Zeichnung), Farbpaletten und der Stärke des Papierschnitts. Das Aussehen der Figur änderst du jetzt auch, indem du sie antippst."]}, {"version": "0.17", "datum": "2026-12-19", "neu": ["Drei Stufen zum Spielen: Zuschauen, Gärtnern und Planen. Ein neues Tutorial führt Schritt für Schritt durch den Garten und schaltet jeden Handgriff erst frei, wenn er dran ist.", "Wasserhahn am Schuppen und Sprenkler, dazu eine Pause (Vesper) für die Figur mit Sitzplatz, Spuren und Tieren.", "Lichterkette und Leiter sitzen richtig, der Schuppen lässt sich drehen. Im Süden leben jetzt Wolle, Willy, Bo, Nala und Luna.", "Regionen mit eigener Pflanzenwahl, Klima, Tieren und Haustieren: Süddeutschland, Ligurien und Japan.", "Aufgeräumte Bedienung: ein Weg zum Schließen und Öffnen, eine Zeitleiste, einheitliche Wörter und größere Tippflächen auf dem Handy."]}, {"version": "0.16", "datum": "2026-12-14", "neu": ["Neue Kulturen: Mangold, Erbse, Rote Bete, Paprika und Kräuter. Die Minze wuchert, die Erbse bringt Stickstoff in den Boden.", "Blattläuse am Obstbaum, von Ameisen gehütet. Ein Leimring am Stamm hält die Ameisen unten, dann räumen Meisen und Marienkäfer auf.", "Der Hund markiert Pflanzen am Beetrand. Ohne Regen oder Abspülen bekommen sie braune Spitzen. Seine Schwanzform ist wählbar.", "Hecke und Schuppen werfen Schatten, in der Sonnenansicht als Fläche auf dem Rasen. Der Schuppen lässt sich umsetzen.", "An der Werkbank entstehen Vogelscheuche und Nistkasten. Die Pumpe mit Schlauch ist ein eigener Ausbau, die Figur gießt dann mit dem Schlauch.", "Licht am Abend lockt Nachtfalter an, die dann beim Bestäuben fehlen. Warmweiß mit Zeitschaltuhr schont sie.", "Der Igel überwintert auch unter einer gewachsenen Wildhecke.", "Strom vom Schuppendach rechnet jetzt für jeden Standort mit den PVGIS-Werten, so geneigt wie das Pultdach.", "Der Knopf „Zuschauen“ ist auch während der ersten Schritte da. Wer ihn antippt, beendet die Anleitung und schaut zu."]}, {"version": "0.15", "datum": "2026-12-14", "neu": ["Dieser Info-Knopf: Version, Neuerungen und was als Nächstes kommt.", "Auf dem Handy lässt sich die untere Leiste wegklappen. Dann sieht man nur den Garten und kann zuschauen.", "Strom vom Schuppendach rechnet mit den Werten des EU-Rechners PVGIS für Ulm: im Sommer etwas weniger, im Winter etwas mehr.", "Elstern, Grünfinken, Blaumeisen und Buntspechte kommen öfter in den Garten, Spatzen und Schwalben etwas seltener, so wie bei der Stunde der Gartenvögel.", "Der Kürbis braucht weniger Stickstoff, passend zur Düngeverordnung."]}, {"version": "0.14", "datum": "2026-12-14", "neu": ["Gartenteich als Natur- oder Fischteich, mit Fröschen, Molchen und Libellen.", "Hecke und Wasserschale für die Vögel.", "Den Schuppen selbst gestalten und mit Zeit und Wetter bauen, dazu Werkbank, Werkzeugwand und große Regentonne.", "Strom vom Schuppendach mit Akku, Tropfschlauch, Springbrunnen, Lichterkette und einem Abend im Garten."]}, {"version": "0.13", "datum": "2026-12-14", "neu": ["Die Figur arbeitet sichtbar mit Spaten, Rechen, Gießkanne und Leiter.", "Neue Baumkronen, im Frühling mit Blüten."]}, {"version": "0.12", "datum": "2026-12-13", "neu": ["Ganze Reihe säen, Samentüten unten im Bild, Bäume mit Platzwahl pflanzen.", "Kompost, Regentonne und Schuppen lassen sich antippen.", "Gurke, Zucchini, Radieschen, Spinat, Petersilie und Dill.", "Vier Nachbarskatzen mit Charakter, Hund Fiete, Vogelscheuche und Netze gegen Amseln und Stare."]}], "geplant": ["Neue Regionen, eine nach der anderen: Japan (Tōhoku), Island mit Erdwärme-Gewächshaus, New York, Levante, Kenia, Kerala und Costa Rica.", "Später: Hühner, Laufenten und vielleicht Ziege oder Schaf; Frühbeet und Gewächshaus; Samen, Jungpflanzen oder veredelte Pflanzen kaufen."]};
 // ---------- Stil-Schicht (C2b): benannte Farben, Zahlen und Materialien je Stil ----------
 // Der heutige Look ist der Stil „klassisch“. Die Regionspakete tragen weiter ihre eigenen Boden- und Szenenfarben
 // (sie gewinnen); der Stil liefert die Rückfallwerte und alles, was fest im Code stand. Umschalten nur intern (REG.style).
@@ -3708,6 +3708,20 @@ REGDEF.jp = (S) => ({
   chr: { hats: ['sugegasa'] },
   // Zikaden und Frösche im Sommer, ein Windspiel
   amb: [{ k: 'zikade', von: 180, bis: 250, p: 2 }, { k: 'frosch', von: 130, bis: 230, p: 1 }, { k: 'windspiel', von: 160, bis: 260, p: 1 }],
+  // Regionale Musik: japanische Yo-Pentatonik, Quarten-/Quintenflächen, Koto-Zupf und Furin-Glocken
+  music: {
+    voice: 'jp',
+    scale: [0, 2, 4, 5, 7, 9, 10],
+    penta: [0, 2, 5, 7, 9],
+    progs: [[0, 3, 4, 0], [0, 5, 3, 0], [3, 0, 5, 4], [0, 4, 3, 0]],
+    rootOff: -2, bpmScale: 0.88, densScale: 0.78
+  },
+  // Regionale Vogelstimmen (CALLK): Uguisu (Japanischer Seidensänger im Frühling/Frühsommer) & Mejiro
+  birdCalls: [
+    { k: 'mejiro', p: 2 }, { k: 'chirp', p: 1.2 }, { k: 'scricciolo', p: 1 },
+    { k: 'trill', p: 0.8 }, { k: 'uguisu', von: 65, bis: 210, p: 1.3 },
+    { k: 'kuckuck', von: 'kuckuckVon', bis: 'kuckuckBis', p: 0.5 }
+  ],
   // kein Spätfrost-Spruch mit Eisheiligen, dafür der Pflaumenregen
   say: { th_spr: { del: ['Nach den Eisheiligen dürfen die Tomaten raus.'], add: ['Bald kommt der Pflaumenregen.', 'Nach dem Pflaumenregen geht es erst richtig los.'] } }
 });
@@ -3958,6 +3972,20 @@ REGDEF.lig = (S) => ({
   ],
   // Möwen vom Meer, im Sommer Zikaden, Kirchenglocken
   amb: [{ k: 'moewe', von: 1, bis: 366, p: 1 }, { k: 'zikade', von: 150, bis: 260, p: 2 }, { k: 'glocke', von: 1, bis: 366, p: 0.3 }],
+  // Regionale Musik: sonniges Mixolydisch, Mandolinen-/Nylonzupf, warme mediterrane Flächen
+  music: {
+    voice: 'med',
+    scale: [0, 2, 4, 5, 7, 9, 10],
+    penta: [0, 2, 4, 7, 10],
+    progs: [[0, 6, 3, 0], [0, 4, 3, 0], [0, 6, 4, 3], [0, 3, 6, 0]],
+    rootOff: 2, bpmScale: 1.06, densScale: 1.12
+  },
+  // Regionale Vogelstimmen (CALLK): Mittelmeerküste & Macchia (Wiedehopf & Bienenfresser saisonal im warmen Halbjahr)
+  birdCalls: [
+    { k: 'italspatz', p: 2 }, { k: 'occhiocotto', p: 1.6 }, { k: 'amsel', p: 1.2 },
+    { k: 'scricciolo', p: 1 }, { k: 'moewe', p: 0.9 }, { k: 'nebelkraehe', p: 0.5 },
+    { k: 'upupa', von: 90, bis: 260, p: 0.8 }, { k: 'gruccione', von: 120, bis: 245, p: 0.7 }
+  ],
   // Vollständige, geprüfte italienische Sprechblasen (E7 / E9 — alle 75 SAYS-Schlüssel, null Deutsch-Rückfälle!)
   say: {
     // Arbeit im Beet
@@ -4128,6 +4156,20 @@ REGIONS.sued = {
   chr: { hats: [] },
   // Umgebungsgeräusche (92-klang.js): ferne Dorfkirche und abends Grillen im Sommer
   amb: [{ k: 'glocke', von: 1, bis: 366, p: 0.45 }, { k: 'grille', von: 155, bis: 260, p: 1.4 }],
+  // Regionale Musik (92-klang.js): ruhiges Dur / Pentatonik, klassischer weicher Zupf- und Flächenklang
+  music: {
+    voice: 'classic',
+    scale: [0, 2, 4, 5, 7, 9, 11],
+    penta: [0, 2, 4, 7, 9],
+    progs: [[0, 4, 5, 3], [0, 5, 3, 4], [5, 3, 0, 4], [0, 3, 0, 4], [3, 0, 4, 5]],
+    rootOff: 0, bpmScale: 1, densScale: 1
+  },
+  // Regionale Vogelstimmen (92-klang.js, CALLK): klassischer mitteleuropäischer Gartenchor + Kuckuck im Frühjahr
+  birdCalls: [
+    { k: 'chirp', p: 2 }, { k: 'trill', p: 1 }, { k: 'amsel', p: 1 },
+    { k: 'meise', p: 2 }, { k: 'rotk', p: 1 },
+    { k: 'kuckuck', von: 'kuckuckVon', bis: 'kuckuckBis', p: 0.6 }
+  ],
   // Sprüche nach Schlüssel (64-sprueche.js): keine Änderungen
   say: {},
   // ---- Wasserquellen (A4, Etappe 1b): Liste mit Eigenschaften, gelesen von 46-strom.js und 40-simulation.js ----
@@ -14732,42 +14774,101 @@ const setAmb = (on) => { st.sound = on; if (on) { klInit(); klResume(); } sndUpd
 addEventListener('pointerdown', () => { if (st.sound || st.music) { klInit(); klResume(); klVol(); sndUpd(); } }, { capture: true });
 document.addEventListener('visibilitychange', () => { if (!AC) return; if (document.hidden) AC.suspend(); else if (st.sound || st.music) { AC.resume(); MUS.next = 0; } });
 
-// ---- Musik: Akkordfolge mit weichen Flächen, gezupfte Pentatonik-Melodie, ab und zu ein Glöckchen ----
+// ---- Musik: regionale Tonarten, Akkordfolgen & Instrumentenklänge (REG.music), sonst Süddeutschland-Standard ----
 const MUS = { next: 0, step: 0, ci: 0, prog: 0, mel: 7, bar: 0 };
 const MAJ = [0, 2, 4, 5, 7, 9, 11], PENTA = [0, 2, 4, 7, 9];
 const PROGS = [[0, 4, 5, 3], [0, 5, 3, 4], [5, 3, 0, 4], [0, 3, 0, 4], [3, 0, 4, 5]];
-// Stimmung nach Jahreszeit: Grundton, Tempo, Dichte
-const musMood = () => { const z = seasonAt(Math.floor(st.day)); if (z === 'win') return { root: 53, bpm: 58, p: 0.16 }; if (z === 'spr') return { root: 62, bpm: 74, p: 0.3 }; if (z === 'sum') return { root: 55, bpm: 70, p: 0.32 }; return { root: 57, bpm: 64, p: 0.22 }; };
+const MUS_DEF = { scale: MAJ, penta: PENTA, progs: PROGS, rootOff: 0, bpmScale: 1, densScale: 1, voice: 'classic' };
+const regMusic = () => {
+  const m = (typeof REG !== 'undefined' && REG && REG.music) || null;
+  if (!m) return MUS_DEF;
+  return {
+    scale: Array.isArray(m.scale) && m.scale.length === 7 ? m.scale : MAJ,
+    penta: Array.isArray(m.penta) && m.penta.length >= 4 ? m.penta : PENTA,
+    progs: Array.isArray(m.progs) && m.progs.length ? m.progs : PROGS,
+    rootOff: Number.isFinite(m.rootOff) ? m.rootOff : 0,
+    bpmScale: Number.isFinite(m.bpmScale) && m.bpmScale > 0 ? m.bpmScale : 1,
+    densScale: Number.isFinite(m.densScale) && m.densScale > 0 ? m.densScale : 1,
+    voice: MUSV[m.voice] ? m.voice : 'classic'
+  };
+};
+// Stimmung nach Jahreszeit und Region: Grundton, Tempo, Dichte
+const musMood = () => {
+  const z = seasonAt(Math.floor(st.day)), rm = regMusic();
+  const base = z === 'win' ? { root: 53, bpm: 58, p: 0.16 } : z === 'spr' ? { root: 62, bpm: 74, p: 0.3 } : z === 'sum' ? { root: 55, bpm: 70, p: 0.32 } : { root: 57, bpm: 64, p: 0.22 };
+  return { root: base.root + rm.rootOff, bpm: Math.round(base.bpm * rm.bpmScale), p: base.p * rm.densScale };
+};
 const env = (g, t, a, peak, dec) => { g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + dec); };
-const pad = (m, t, dur, v) => { // weiche Fläche: zwei leicht verstimmte Dreiecke
+const padTri = (m, t, dur, v) => { // weiche Fläche: zwei leicht verstimmte Dreiecke
   [-5, 5].forEach((cents) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'triangle'; o.frequency.value = mtof(m); o.detune.value = cents;
     g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + 2.2); g.gain.setValueAtTime(v, t + Math.max(2.3, dur - 1)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 2.5);
     o.connect(g); g.connect(MUSIN); o.start(t); o.stop(t + dur + 2.6); });
 };
-const pluck = (m, t, v, dec) => { // gezupft: Grundton und Oktave, schnell abklingend, Filter schließt sich
+const padWarm = (m, t, dur, v) => { // mediterrane Fläche: weicher Sinus + leichte Terz-/Quintwärme
+  [0, 3].forEach((cents, i) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = i ? 'triangle' : 'sine'; o.frequency.value = mtof(m); o.detune.value = cents;
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v * (i ? 0.55 : 0.9), t + 1.8); g.gain.setValueAtTime(v * (i ? 0.55 : 0.9), t + Math.max(2.0, dur - 0.9)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 2.1);
+    o.connect(g); g.connect(MUSIN); o.start(t); o.stop(t + dur + 2.2); });
+};
+const pluckClassic = (m, t, v, dec) => { // gezupft: Grundton und Oktave, schnell abklingend, Filter schließt sich
   t = Math.max(t, AC.currentTime); const o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain(), f = AC.createBiquadFilter(); o.type = 'triangle'; o2.type = 'sine'; o.frequency.value = mtof(m); o2.frequency.value = mtof(m + 12);
   f.type = 'lowpass'; f.frequency.setValueAtTime(3800, t); f.frequency.exponentialRampToValueAtTime(700, t + 0.6); const g2 = AC.createGain(); g2.gain.value = 0.25;
   env(g, t, 0.006, v, dec || 1.7); o.connect(f); o2.connect(g2); g2.connect(f); f.connect(g); g.connect(MUSIN); o.start(t); o2.start(t); o.stop(t + (dec || 1.7) + 0.1); o2.stop(t + (dec || 1.7) + 0.1);
 };
-const bell = (m, t, v) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.value = mtof(m); env(g, t, 0.01, v, 2.8); o.connect(g); g.connect(MUSIN); o.start(t); o.stop(t + 3); };
+const pluckMed = (m, t, v, dec) => { // Nylon/Mandoline: warmer Korpus mit leichtem Doppelanschlag
+  const one = (u, vol, d) => {
+    u = Math.max(u, AC.currentTime); const o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain(), f = AC.createBiquadFilter();
+    o.type = 'triangle'; o2.type = 'sine'; o.frequency.value = mtof(m); o2.frequency.value = mtof(m + 12);
+    f.type = 'lowpass'; f.frequency.setValueAtTime(4200, u); f.frequency.exponentialRampToValueAtTime(880, u + 0.45);
+    const g2 = AC.createGain(); g2.gain.value = 0.34;
+    env(g, u, 0.004, vol, d); o.connect(f); o2.connect(g2); g2.connect(f); f.connect(g); g.connect(MUSIN);
+    o.start(u); o2.start(u); o.stop(u + d + 0.08); o2.stop(u + d + 0.08);
+  };
+  one(t, v, dec || 1.45);
+  if (!dec && Math.random() < 0.28) one(t + 0.115, v * 0.52, 0.9);
+};
+const pluckKoto = (m, t, v, dec) => { // Koto-Anklang: heller Zupf mit minimalem Einschwing-Bend
+  t = Math.max(t, AC.currentTime); const o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain(), f = AC.createBiquadFilter(), f0 = mtof(m);
+  o.type = 'triangle'; o2.type = 'sine'; o.frequency.setValueAtTime(f0 * 1.011, t); o.frequency.exponentialRampToValueAtTime(f0, t + 0.06); o2.frequency.value = f0 * 2;
+  f.type = 'lowpass'; f.frequency.setValueAtTime(4800, t); f.frequency.exponentialRampToValueAtTime(620, t + 0.55);
+  const g2 = AC.createGain(); g2.gain.value = 0.2;
+  env(g, t, 0.003, v * 0.92, dec || 1.35); o.connect(f); o2.connect(g2); g2.connect(f); f.connect(g); g.connect(MUSIN);
+  o.start(t); o2.start(t); o.stop(t + (dec || 1.35) + 0.08); o2.stop(t + (dec || 1.35) + 0.08);
+};
+const bellClassic = (m, t, v) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.value = mtof(m); env(g, t, 0.01, v, 2.8); o.connect(g); g.connect(MUSIN); o.start(t); o.stop(t + 3); };
+const bellMed = (m, t, v) => { const f = mtof(m); [1, 2].forEach((r, i) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.value = f * r; env(g, t, 0.008, v * (i ? 0.3 : 1), i ? 1.5 : 2.6); o.connect(g); g.connect(MUSIN); o.start(t); o.stop(t + 2.8); }); };
+const bellFurin = (m, t, v) => { const f = mtof(m); [1, 2.76].forEach((r, i) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.value = f * r; env(g, t, 0.004, v * (i ? 0.24 : 0.9), i ? 1.1 : 2.7); o.connect(g); g.connect(MUSIN); o.start(t); o.stop(t + 2.9); }); };
+const MUSV = {
+  classic: { pad: padTri, pluck: pluckClassic, bell: bellClassic, chord: 'triad' },
+  med: { pad: padWarm, pluck: pluckMed, bell: bellMed, chord: 'triad' },
+  jp: { pad: padWarm, pluck: pluckKoto, bell: bellFurin, chord: 'quartal' }
+};
 const musStep = (t) => {
+  const rm = regMusic(), V = MUSV[rm.voice] || MUSV.classic, sc = rm.scale, pn = rm.penta;
   const M = musMood(), s = MUS.step, rain = !!wxNow.rain, beat = 60 / M.bpm;
   if (s % 16 === 0) { // neuer Akkord alle zwei Takte
-    if (s % 64 === 0) MUS.prog = Math.floor(Math.random() * PROGS.length);
-    MUS.ci = PROGS[MUS.prog][(s / 16) % 4]; MUS.bar = s / 16;
-    const deg = MUS.ci, tri = [0, 2, 4].map((k) => M.root - 12 + MAJ[(deg + k) % 7] + 12 * Math.floor((deg + k) / 7));
-    tri.forEach((m) => pad(m, t, beat * 8, 0.022)); if (Math.random() < 0.5) pad(tri[0] + 14, t + beat * 2, beat * 6, 0.01);
-    pluck(tri[0] - 12, t, 0.09, 2.6);
-  } else if (s % 16 === 8 && Math.random() < 0.6) pluck(M.root - 24 + MAJ[MUS.ci], t, 0.06, 2.2);
-  // Melodie: Zufallsweg über die Pentatonik, auf schweren Zählzeiten lieber Akkordtöne, jede vierte Phrase fast still
+    if (s % 64 === 0) MUS.prog = Math.floor(Math.random() * rm.progs.length);
+    const pr = rm.progs[MUS.prog % rm.progs.length];
+    MUS.ci = pr[(s / 16) % pr.length]; MUS.bar = s / 16;
+    const deg = MUS.ci, iv = V.chord === 'quartal' ? [0, 4, 8] : [0, 2, 4];
+    const chNotes = iv.map((k) => M.root - 12 + sc[(deg + k) % 7] + 12 * Math.floor((deg + k) / 7));
+    chNotes.forEach((m, i) => V.pad(m, t, beat * 8, i === 2 && V.chord === 'quartal' ? 0.012 : 0.022));
+    if (Math.random() < 0.5) V.pad(chNotes[0] + 14, t + beat * 2, beat * 6, 0.01);
+    V.pluck(chNotes[0] - 12, t, 0.09, 2.6);
+  } else if (s % 16 === 8 && Math.random() < 0.6) V.pluck(M.root - 24 + sc[MUS.ci % 7], t, 0.06, 2.2);
+  // Melodie: Zufallsweg über regionale Pentatonik, auf schweren Zählzeiten lieber Akkordtöne, jede vierte Phrase fast still
   const quiet = MUS.bar % 8 === 7, p = (quiet ? 0.05 : M.p) * (rain ? 0.6 : 1) * (s % 2 ? 0.7 : 1.2);
   if (Math.random() < p) {
     MUS.mel = Math.max(0, Math.min(11, MUS.mel + [-2, -1, -1, 1, 1, 2, 0][Math.floor(Math.random() * 7)]));
-    let m = M.root + PENTA[MUS.mel % 5] + 12 * Math.floor(MUS.mel / 5);
-    if (s % 4 === 0) { const ch = [0, 2, 4].map((k) => MAJ[(MUS.ci + k) % 7]); const pc = ((m - M.root) % 12 + 12) % 12; if (!ch.includes(pc)) m += 2 * (Math.random() < 0.5 ? 1 : -1); }
-    pluck(m, t + (Math.random() - 0.5) * 0.02, 0.05 + Math.random() * 0.035);
+    let m = M.root + pn[MUS.mel % pn.length] + 12 * Math.floor(MUS.mel / pn.length);
+    if (s % 4 === 0) {
+      const iv = V.chord === 'quartal' ? [0, 4] : [0, 2, 4];
+      const ch = iv.map((k) => sc[(MUS.ci + k) % 7]);
+      const pc = ((m - M.root) % 12 + 12) % 12;
+      if (!ch.includes(pc)) m += 2 * (Math.random() < 0.5 ? 1 : -1);
+    }
+    V.pluck(m, t + (Math.random() - 0.5) * 0.02, 0.05 + Math.random() * 0.035);
   }
-  if (Math.random() < 0.025 && !rain) bell(M.root + 24 + PENTA[Math.floor(Math.random() * 5)], t, 0.025);
+  if (Math.random() < 0.025 && !rain) V.bell(M.root + 24 + pn[Math.floor(Math.random() * pn.length)], t, 0.025);
   MUS.step++;
   return beat / 2;
 };
@@ -14785,16 +14886,52 @@ const noise = (t, dur, type, freq, q, v, a, out) => { // gefiltertes Rauschen mi
   env(g, t, a || 0.005, v, dur); s.connect(f); f.connect(g); g.connect(out || AMB); s.start(t, Math.random() * 0.5); s.stop(t + dur + (a || 0.005) + 0.05); return f;
 };
 const tone = (t, f0, f1, dur, v, type, a) => { t = Math.max(t, AC.currentTime); const o = AC.createOscillator(), g = AC.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f0, t); if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + dur * 0.8); env(g, t, a || 0.01, v, dur); o.connect(g); g.connect(AMB); o.start(t); o.stop(t + dur + 0.05); };
+// Regionale Vogelstimmen-Bibliothek (CALLK); Regionen wählen gewichtete Einträge in REG.birdCalls
+const CALLK = {
+  chirp: () => chirp(),
+  trill: (t) => { const r = Math.random, f = 3600 + r() * 1200, n = 6 + Math.floor(r() * 8); for (let q = 0; q < n; q++) tone(t + q * 0.055, f, f * 1.08, 0.045, 0.02); },
+  amsel: (t) => { const r = Math.random; let f = 1500 + r() * 500; for (let q = 0; q < 5 + Math.floor(r() * 4); q++) { const f2 = f * (0.85 + r() * 0.35); tone(t + q * 0.16, f, f2, 0.14, 0.025); f = Math.max(1200, Math.min(2800, f2 * (0.9 + r() * 0.25))); } },
+  meise: (t) => { const f = 5200 + Math.random() * 600; [0, 0.2].forEach((o) => tone(t + o, f, f * 0.96, 0.09, 0.018)); tone(t + 0.42, f * 0.62, f * 0.58, 0.16, 0.02); },
+  rotk: (t) => { const r = Math.random; for (let q = 0; q < 6; q++) tone(t + q * 0.11 + r() * 0.03, 3000 + r() * 3500, 2500 + r() * 4000, 0.09, 0.016); },
+  kuckuck: (t) => { [0, 0.48].forEach((o, i) => tone(t + o, i ? 560 : 680, i ? 540 : 660, 0.32, 0.03, 'sine', 0.03)); },
+  // Mediterrane Arten (Ligurien)
+  moewe: (t) => { [0, 0.52].forEach((o, i) => tone(t + o, 1850 - i * 140, 1080 - i * 80, 0.36, 0.016, 'triangle', 0.04)); },
+  upupa: (t) => { const f = 490 + Math.random() * 35; [0, 0.28, 0.56].forEach((o) => tone(t + o, f, f * 0.95, 0.18, 0.028, 'sine', 0.02)); },
+  occhiocotto: (t) => { const r = Math.random; for (let q = 0; q < 7; q++) noise(t + q * 0.065, 0.038, 'bandpass', 2800 + r() * 1400, 5, 0.018, 0.005); },
+  gruccione: (t) => { const r = Math.random; [0, 0.32].forEach((o) => { const f = 1950 + r() * 250; for (let q = 0; q < 3; q++) tone(t + o + q * 0.045, f, f * 1.16, 0.055, 0.02, 'sine', 0.008); }); },
+  italspatz: (t) => { const r = Math.random, f = 3300 + r() * 500; [0, 0.19].forEach((o) => tone(t + o, f, f * 0.86, 0.075, 0.02, 'triangle', 0.008)); },
+  scricciolo: (t) => { const r = Math.random; for (let q = 0; q < 10; q++) tone(t + q * 0.048, 4200 + r() * 1800, 3600 + r() * 2200, 0.04, 0.015, 'sine', 0.004); },
+  nebelkraehe: (t) => { [0, 0.42].forEach((o) => { noise(t + o, 0.26, 'bandpass', 720, 4, 0.018, 0.02); tone(t + o, 420, 360, 0.22, 0.012, 'sawtooth', 0.02); }); },
+  // Ostasiatische Arten (Japan / Tōhoku)
+  uguisu: (t) => { const f = 2750 + Math.random() * 200; tone(t, f, f * 1.02, 0.52, 0.02, 'sine', 0.08); tone(t + 0.62, f * 0.92, f * 1.18, 0.09, 0.02, 'sine', 0.01); tone(t + 0.74, f * 1.15, f * 1.48, 0.11, 0.022, 'sine', 0.01); tone(t + 0.88, f * 1.45, f * 1.12, 0.14, 0.018, 'sine', 0.01); },
+  mejiro: (t) => { const r = Math.random; for (let q = 0; q < 5; q++) tone(t + q * 0.09, 4400 + r() * 900, 5200 + r() * 800, 0.07, 0.014, 'sine', 0.008); }
+};
 const BIRDK = ['chirp', 'chirp', 'trill', 'amsel', 'meise', 'meise', 'rotk'];
+const pickBirdCall = (d) => {
+  const list = typeof REG !== 'undefined' && REG && Array.isArray(REG.birdCalls) && REG.birdCalls.length ? REG.birdCalls : null;
+  if (!list) return d > seas('kuckuckVon') && d < seas('kuckuckBis') && Math.random() < 0.08 ? 'kuckuck' : BIRDK[Math.floor(Math.random() * BIRDK.length)];
+  const act = list.filter((e) => {
+    const k = typeof e === 'string' ? e : e.k;
+    if (!CALLK[k]) return false;
+    if (typeof e === 'string') return true;
+    const von = e.von === 'kuckuckVon' ? seas('kuckuckVon') : (e.von || 1);
+    const bis = e.bis === 'kuckuckBis' ? seas('kuckuckBis') : (e.bis || 366);
+    return d >= von && d <= bis;
+  });
+  if (!act.length) return 'chirp';
+  const sum = act.reduce((s, e) => s + (typeof e === 'string' ? 1 : (e.p || 1)), 0);
+  let x = Math.random() * sum;
+  for (const e of act) {
+    x -= typeof e === 'string' ? 1 : (e.p || 1);
+    if (x <= 0) return typeof e === 'string' ? e : e.k;
+  }
+  const last = act[act.length - 1];
+  return typeof last === 'string' ? last : last.k;
+};
 const birdCall = (d) => {
   if (!AC || !NOISE) { if (AC) chirp(); return; }
-  const t = AC.currentTime + 0.02, k = d > seas('kuckuckVon') && d < seas('kuckuckBis') && Math.random() < 0.08 ? 'kuckuck' : BIRDK[Math.floor(Math.random() * BIRDK.length)], r = Math.random;
-  if (k === 'chirp') chirp();
-  else if (k === 'trill') { const f = 3600 + r() * 1200, n = 6 + Math.floor(r() * 8); for (let q = 0; q < n; q++) tone(t + q * 0.055, f, f * 1.08, 0.045, 0.02); }
-  else if (k === 'amsel') { let f = 1500 + r() * 500; for (let q = 0; q < 5 + Math.floor(r() * 4); q++) { const f2 = f * (0.85 + r() * 0.35); tone(t + q * 0.16, f, f2, 0.14, 0.025); f = Math.max(1200, Math.min(2800, f2 * (0.9 + r() * 0.25))); } }
-  else if (k === 'meise') { const f = 5200 + r() * 600; [0, 0.2].forEach((o) => tone(t + o, f, f * 0.96, 0.09, 0.018)); tone(t + 0.42, f * 0.62, f * 0.58, 0.16, 0.02); }
-  else if (k === 'rotk') { for (let q = 0; q < 6; q++) tone(t + q * 0.11 + r() * 0.03, 3000 + r() * 3500, 2500 + r() * 4000, 0.09, 0.016); }
-  else if (k === 'kuckuck') { [0, 0.48].forEach((o, i) => tone(t + o, i ? 560 : 680, i ? 540 : 660, 0.32, 0.03, 'sine', 0.03)); }
+  const t = AC.currentTime + 0.02, k = pickBirdCall(d);
+  (CALLK[k] || CALLK.chirp)(t);
 };
 const meow = () => { // Miau: Sägezahn durch zwei Formantfilter, die sich von „i“ nach „au“ bewegen
   const t = AC.currentTime + 0.02, dur = 0.55 + Math.random() * 0.35, f0 = 520 + Math.random() * 160, o = AC.createOscillator(), g = AC.createGain(), a = AC.createBiquadFilter(), b = AC.createBiquadFilter(), mix = AC.createGain();
@@ -14819,7 +14956,7 @@ const AMBK = {
   zikade: () => { const t = AC.currentTime + 0.05, f = 4700 + Math.random() * 600; for (let q = 0; q < 26; q++) noise(t + q * 0.09, 0.07, 'bandpass', f, 7, 0.016 * Math.min(1, q / 4, (26 - q) / 4), 0.01); },
   frosch: () => { const t = AC.currentTime + 0.05, n = 3 + Math.floor(Math.random() * 3); for (let q = 0; q < n; q++) tone(t + q * 0.16, 240, 190, 0.1, 0.035, 'square', 0.005); },
   grille: () => { const t = AC.currentTime + 0.05, f = 3800 + Math.random() * 400; for (let q = 0; q < 6; q++) { const u = t + q * 0.24; tone(u, f, f, 0.05, 0.012, 'sine', 0.008); tone(u + 0.06, f, f, 0.05, 0.012, 'sine', 0.008); } },
-  windspiel: () => { const t = AC.currentTime + 0.05, n = 2 + Math.floor(Math.random() * 3); for (let q = 0; q < n; q++) { const f = mtof(84 + PENTA[Math.floor(Math.random() * 5)]), u = t + q * (0.3 + Math.random() * 0.5); tone(u, f, f, 2.2, 0.012, 'sine', 0.004); tone(u, f * 2.76, f * 2.76, 0.8, 0.004, 'sine', 0.004); } }
+  windspiel: () => { const pn = regMusic().penta, t = AC.currentTime + 0.05, n = 2 + Math.floor(Math.random() * 3); for (let q = 0; q < n; q++) { const f = mtof(84 + pn[Math.floor(Math.random() * pn.length)]), u = t + q * (0.3 + Math.random() * 0.5); tone(u, f, f, 2.2, 0.012, 'sine', 0.004); tone(u, f * 2.76, f * 2.76, 0.8, 0.004, 'sine', 0.004); } }
 };
 let ambT = 0;
 const ambTick = (t, on) => {
