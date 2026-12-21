@@ -137,7 +137,8 @@ const houseSeasonTick = () => {
   const d = typeof st !== 'undefined' ? st.day : 150;
   if (houseHoshi) houseHoshi.visible = (d >= 265 && d <= 345);
   if (houseSnow) {
-    const cov = (typeof wxNow !== 'undefined' && wxNow) ? wxNow.cover : 0;
+    let cov = 0;
+    try { cov = (typeof wxNow !== 'undefined' && wxNow) ? wxNow.cover : 0; } catch (e) { cov = 0; }
     houseSnow.visible = cov > 0.12;
   }
 };
