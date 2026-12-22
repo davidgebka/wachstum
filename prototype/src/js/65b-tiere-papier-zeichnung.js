@@ -79,7 +79,7 @@ const drawCatP = (g, C, G, pose, f) => {
 
 // ---------- Vogel (48 × 40) ----------
 const drawBirdP = (g, C, G, pose, f) => {
-  const { ell, poly, blob, band, curve, dk, lt } = PZ, rnd = C.round ? 1.15 : 1, tl = C.tl || 1, long = tl > 1.3, leg = C.leg || G.vogelBein;
+  const { ell, poly, blob, band, curve, dk, lt } = PZ, rnd = C.round ? 1.15 : 1, sl = C.slim ? 0.8 : 1, kr = C.slim ? 0.84 : 1, tl = C.tl || 1, long = tl > 1.3, leg = C.leg || G.vogelBein;
   const tailP = (pts) => pts.map(([x, y], i) => (i === 1 || i === 2 ? [pts[0][0] + (x - pts[0][0]) * tl, pts[0][1] + (y - pts[0][1]) * tl] : [x, y]));
   const beak = (hx, hy, peck) => { const b = peck ? (C.bk === 'lang' ? [[hx + 4, hy + 1], [hx + 10, hy + 10], [hx + 2, hy + 4]] : [[hx + 4, hy + 1], [hx + 8, hy + 7], [hx + 2, hy + 4]])
       : C.bk === 'dick' ? [[hx + 4.5, hy - 2.8], [hx + 10, hy + 0.4], [hx + 4.5, hy + 3]] : C.bk === 'lang' ? [[hx + 5, hy - 1.4], [hx + 14, hy + 0.6], [hx + 5, hy + 1.8]] : [[hx + 5, hy - 1.5], [hx + 11, hy + 0.5], [hx + 5, hy + 1.8]]; poly(g, C.beak, b); };
@@ -102,10 +102,10 @@ const drawBirdP = (g, C, G, pose, f) => {
     const fl = (up) => blob(g, C.wing || C.back, up ? [[17, 20], [11, 5], [15, 2.5], [21, 4.5], [29, 19]] : [[17, 22], [11, 36], [15, 38], [21, 36], [29, 23]]);
     const fern = (up) => blob(g, dk(C.wing || C.back), up ? [[18, 20], [13, 7], [19, 6], [27, 19]] : [[18, 22], [13, 34], [19, 34], [27, 23]]);
     fern(!!f); if (!f) fl(true);
-    ell(g, 24, 22, 11.5 * rnd, 6.8 * rnd, C.body); ell(g, 26, 25, 8.4, 3.6, C.belly); if (C.breast) ell(g, 30, 22, 5, 4.6, C.breast);
+    ell(g, 24, 22, 11.5 * rnd, 6.8 * rnd * sl, C.body); ell(g, 26, 22 + 3 * sl, 8.4, 3.6 * sl, C.belly); if (C.breast) ell(g, 30, 22, 5, 4.6, C.breast);
     if (f) fl(false);
     if (C.bar) bar(C.bar, f ? [[19, 27], [26, 26]] : [[18, 15.5], [26, 15.5]], 1.9);
-    kopf(35, 19, 0.86); beak(35, 19.5, false); auge(37.5, 17.5);
+    kopf(35, 19, 0.86 * kr); beak(35, 19.5, false); auge(37.5, 17.5);
     g.restore(); return;
   }
   const peck = pose === 'peck', tilt = peck ? 0.55 : -0.22;
@@ -114,14 +114,15 @@ const drawBirdP = (g, C, G, pose, f) => {
   poly(g, dk(C.tail), tailP(peck ? [[15, 21], [3, 9], [7, 7], [18, 17]] : long ? [[15, 25], [3, 30], [7, 33], [18, 27]] : [[15, 25], [3, 33], [7, 36], [18, 27]]));
   if (C.vent) ell(g, peck ? 15 : 16, peck ? 22 : 28, 3.5, 2.6, C.vent);
   g.save(); g.translate(23, peck ? 25 : 23); g.rotate(tilt);
-  ell(g, 0, 0, 12.4 * rnd, 8.6 * rnd, C.body); ell(g, 3, 3.6, 8.8, 5.2, C.belly); if (C.breast) ell(g, 6, 0, 6.8, 6.8, C.breast);
+  ell(g, 0, 0, 12.4 * rnd, 8.6 * rnd * sl, C.body); ell(g, 3, 3.6 * sl, 8.8, 5.2 * sl, C.belly); if (C.breast) ell(g, 6, 0, 6.8, 6.8, C.breast);
   if (C.spots) [[-5, -3], [-1, -5], [3, -2], [6, 2], [1, 3], [-4, 1], [8, -2], [-8, -1]].forEach(([x, y]) => ell(g, x, y, 1, 1, C.spots));
   blob(g, C.wing || C.back, [[-10, 0], [-6, -5], [1, -5.2], [4, -1], [-1, 3.4], [-8, 3]]);
   band(g, dk(C.wing || C.back), [[-9, 1.2], [2, -1.2]], 1.4, 1.1);
   if (C.bar) bar(C.bar, [[-7, -2.5], [1, -3.6]], 1.8); if (C.bar2) bar(C.bar2, [[-8, 0.4], [-1, -0.6]], 1.6);
   g.restore();
   const hx = peck ? 34 : 32, hy = peck ? 31 + f * 1.5 : 14 - f;
-  kopf(hx, hy, 1);
+  if (C.slim && !peck) poly(g, C.head, [[25, 19], [hx - 4, hy], [hx + 4, hy + 2], [32, 24]]); // schlanker Hals
+  kopf(hx, hy, kr);
   if (C.bib && !peck) ell(g, hx + 2.5, hy + 6.5, 2.8, 3.6, C.bib);
   if (C.stripe && !peck) band(g, C.stripe, [[29, 21], [30, 31]], 2.4, 2);
   beak(hx, hy, peck); auge(hx + 2.6, hy - 1.6);

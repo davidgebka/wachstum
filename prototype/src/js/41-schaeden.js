@@ -15,14 +15,14 @@ const dogOn = () => !!GARD.dog;
 const DOGCAT = 0.4; // Anteil der Katzen-Scharrtage, die mit Hund bleiben (Größenordnung, plausibel)
 const dogDays = () => {
   if (!dogOn()) return { dig: [], pee: [], mark: [] };
-  if (WX._dog && WX._dog.k === GARD.dog.size + '|' + (GARD.dogCorner ? 1 : 0)) return WX._dog;
+  if (WX._dog && WX._dog.k === (GARD.dogCorner ? 1 : 0)) return WX._dog;
   let s = (st.year * 53 + 17) % 2147483646 + 1; const r = () => { s = (s * 48271) % 2147483647; return s / 2147483647; };
-  const dig = [], pee = [], big = { klein: 0.6, mittel: 1, gross: 1.4 }[GARD.dog.size] || 1;
+  const dig = [], pee = [];
   for (let d = seas('hundGrabVon') + Math.floor(r() * 14); d <= seas('hundGrabBis'); d += 16 + Math.floor(r() * 12)) dig.push({ d, pick: r() });
-  for (let d = seas('hundMarkVon') + Math.floor(r() * 6); d <= seas('hundMarkBis'); d += 5 + Math.floor(r() * 6)) pee.push({ d, x: r(), z: r(), s: big * (0.7 + 0.6 * r()) });
+  for (let d = seas('hundMarkVon') + Math.floor(r() * 6); d <= seas('hundMarkBis'); d += 5 + Math.floor(r() * 6)) pee.push({ d, x: r(), z: r(), s: (0.7 + 0.6 * r()) });
   // ab und zu markiert er eine Pflanze am Beetrand (nach den Flecken gezogen, damit Graben und Flecken gleich bleiben)
   const mark = []; for (let d = seas('hundBeetVon') + Math.floor(r() * 10); d <= seas('hundBeetBis'); d += 20 + Math.floor(r() * 14)) mark.push({ d, pick: r() });
-  return (WX._dog = { k: GARD.dog.size + '|' + (GARD.dogCorner ? 1 : 0), dig, pee, mark });
+  return (WX._dog = { k: (GARD.dogCorner ? 1 : 0), dig, pee, mark });
 };
 // Braune Spitzen: Hundeurin enthält viel Harnstoff und Salz, auf Blättern und im Wurzelraum verbrennt er die Spitzen
 // (Größenordnung: ein Teil der Blattmasse, keine ganze Pflanze). Gleich mit der Gießkanne abspülen oder kräftiger Regen

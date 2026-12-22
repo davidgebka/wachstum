@@ -1,14 +1,14 @@
 // ---------- Schuppen-Baukasten (Roadmap Phase 6.3): Modell ----------
 // GARD.shed = { x, z, kit: { size, wall, roof, cover, door, win, col: { wall, roof, door, frame }, solar } }
-// Der Schuppen ist im Bild etwa auf ein Drittel verkleinert. „mittel“ steht für ein Gartenhaus von 3 × 2,4 m,
+// Maße in echten Metern (Etappe F2): w, d = Grundfläche, h = Wandhöhe. „mittel“ ist ein Gartenhaus von 3 × 2,4 m,
 // mit Dachüberstand fängt sein Dach 9 m² Regen auf, wie das Modell schon immer rechnete.
 // Für die Regentonne zählt die Grundfläche des Daches; die Dachform ändert sie nicht, nur wohin das Wasser läuft.
 // Der Abflussbeiwert hängt von der Eindeckung ab: Blech lässt fast alles ablaufen, Holzschindeln saugen etwas auf.
 const SHDC = STYLE.g('bauten'); // Farben der Schuppen im Stil-Paket (00d-stil-bauten.js)
 const SHEDSIZE = {
-  klein: { n: 'klein', w: 0.8, d: 0.65, h: 1.0, real: '2,4 × 1,9 m', area: 6 },
-  mittel: { n: 'mittel', w: 1.0, d: 0.8, h: 1.15, real: '3 × 2,4 m', area: 9 },
-  gross: { n: 'groß', w: 1.3, d: 1.0, h: 1.25, real: '3,9 × 3 m', area: 14 }
+  klein: { n: 'klein', w: 2.4, d: 1.95, h: 1.9, real: '2,4 × 1,9 m', area: 6 },
+  mittel: { n: 'mittel', w: 3.0, d: 2.4, h: 2.07, real: '3 × 2,4 m', area: 9 },
+  gross: { n: 'groß', w: 3.9, d: 3.0, h: 2.25, real: '3,9 × 3 m', area: 14 }
 };
 const SHEDWALL = { holz: 'Holz', blech: 'Blech', stein: 'Mauerwerk' };
 const SHEDROOF = { flach: 'Flachdach', pult: 'Pultdach', sattel: 'Satteldach' };
@@ -38,6 +38,8 @@ const sanKit = (k) => {
     solar: Math.round(Math.max(0, Math.min(solarMax(k), +k.solar || 0))) };
 };
 const kitOf = () => (GARD.shed && GARD.shed.kit) || KIT0();
+// Liegt der Punkt höchstens m Meter neben der Grundfläche des Schuppens?
+const nearShed = (x, z, m) => { const S = shedDim(); return Math.abs(x - GARD.shed.x) < S.w / 2 + m && Math.abs(z - GARD.shed.z) < S.d / 2 + m; };
 const shedDim = (k) => SHEDSIZE[(k || kitOf()).size] || SHEDSIZE.mittel;
 // Auffangfläche × Abflussbeiwert in m²: so viele Liter je Millimeter Regen laufen in die Tonne
 const roofCatch = (k) => { k = k || kitOf(); return shedDim(k).area * SHEDCOVER[k.cover].run; };

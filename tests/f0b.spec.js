@@ -28,14 +28,14 @@ test('R2-2.4 Hund steht erst auf, bevor er losläuft', async ({ page }) => {
 test('R2-2.6 Vögel fliegen um den Schuppen herum oder darüber, nie hindurch', async () => {
   const page = rechner();
   const r = await page.evaluate(() => window.__api.tx((o) => {
-    const B = Object.assign({}, o.BIRDS[0]), S = o.SHED, out = { n: 0, gerade: 0, jetzt: 0 };
+    const B = Object.assign({}, o.BIRDS[0]), S = o.SHED, out = { n: 0, gerade: 0, jetzt: 0 }, R = Math.hypot(S.w, S.d) / 2 + 0.7; // außerhalb der Wände, bei jeder Schuppengröße
     for (let i = 0; i < 24; i++) for (const y1 of [0, 0.6]) {
-      const a = i / 24 * Math.PI * 2, b = a + 2.2 + (i % 5) * 0.35; Object.assign(B, { x: S.x + Math.cos(a) * 1.7, y: 0, z: S.z + Math.sin(a) * 1.7 });
-      o.flyTo(B, 0, S.x + Math.cos(b) * 1.7, y1, S.z + Math.sin(b) * 1.7);
+      const a = i / 24 * Math.PI * 2, b = a + 2.2 + (i % 5) * 0.35; Object.assign(B, { x: S.x + Math.cos(a) * R, y: 0, z: S.z + Math.sin(a) * R });
+      o.flyTo(B, 0, S.x + Math.cos(b) * R, y1, S.z + Math.sin(b) * R);
       out.n++; if (o.flyHits(B.fl)) out.jetzt++; if (o.flyHits(Object.assign({}, B.fl, { h: 0.4, s: 0 }))) out.gerade++;
     }
     // Landung auf dem First bleibt möglich
-    Object.assign(B, { x: S.x + 1.5, y: 0, z: S.z }); o.flyTo(B, 0, S.x, S.top, S.z + 0.15); out.first = o.flyHits(B.fl);
+    Object.assign(B, { x: S.x + R, y: 0, z: S.z }); o.flyTo(B, 0, S.x, S.top, S.z + 0.15); out.first = o.flyHits(B.fl);
     return out;
   }));
   expect(r.gerade).toBeGreaterThan(10); // ohne Ausweichen ginge es oft durch die Wand

@@ -122,7 +122,8 @@ const bedById = (id) => BEDS.find((b) => b.id === id);
 const yieldWhy = (c, pi) => {
   const y = c.ys && c.ys[pi]; if (!y) return '';
   const parts = [['Stickstoff', 0.5 + 0.5 * y.n], ['Wasser', 0.5 + 0.5 * y.w], ['Licht', y.l], ['Krautfäule', y.h], ['Schäden durch Schnecken, Frost und Tiere', y.s], ['Fruchtfolge', y.r], ['Platz', y.p == null ? 1 : y.p], ['Blattläuse', y.a == null ? 1 : y.a], ['Bestäubung', y.po == null ? 1 : y.po], ['Vögel', y.bi == null ? 1 : y.bi]].filter(([, v]) => v < 0.985);
-  return parts.length ? parts.map(([n, v]) => n + ' −' + Math.round((1 - v) * 100) + ' %').join(', ') : 'nichts bremst';
+  const ab = c.plan[pi] && c.plan[pi].ab, av = ab ? Math.round((ABST[ab].y - 1) * 100) : 0;
+  return (parts.length ? parts.map(([n, v]) => n + ' −' + Math.round((1 - v) * 100) + ' %').join(', ') : 'nichts bremst') + (ab ? ', ' + ab + ' gepflanzt ' + (av > 0 ? '+' : '−') + Math.abs(av) + ' %' : '');
 };
 // Wetter der nächsten 7 Tage: Wetterbericht, wenn geladen, sonst die Witterung des Modells
 const wxIcon = (r, tx) => { const sun = '<circle cx="12" cy="11" r="4.2" fill="' + UIC.sonneIcon + '"/>', cloud = '<path d="M7 17h10a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.6 1.2A3 3 0 0 0 7 17z" fill="' + UIC.wolkeIcon + '"/>', drops = '<path d="M9 19l-1 2.5M13 19l-1 2.5M17 19l-1 2.5" stroke="' + UIC.regenIcon + '" stroke-width="1.8" stroke-linecap="round"/>'; return '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">' + (r >= 1 ? cloud + drops : r >= 0.2 || tx < 8 ? sun + cloud : sun) + '</svg>'; };

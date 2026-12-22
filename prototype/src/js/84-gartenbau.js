@@ -38,9 +38,10 @@ const resizeBed = (id, nx, nz) => {
 };
 const clampBed = (s) => { const w = s.nx * CELL, d = s.nz * CELL, L = GARD.lawn; s.x = Math.max(-L.w / 2 + w / 2 + 0.12, Math.min(L.w / 2 - w / 2 - 0.12, s.x)); s.z = Math.max(-0.2 - L.d / 2 + d / 2 + 0.12, Math.min(-0.2 + L.d / 2 - d / 2 - 0.12, s.z)); };
 const clampPt = (o, m) => { const L = GARD.lawn; o.x = Math.max(-L.w / 2 + m, Math.min(L.w / 2 - m, o.x)); o.z = Math.max(-0.2 - L.d / 2 + m, Math.min(-0.2 + L.d / 2 - m, o.z)); };
+const clampShed = (o) => { const L = GARD.lawn, S = shedDim(); o.x = Math.max(-L.w / 2 + S.w / 2 + 0.2, Math.min(L.w / 2 - S.w / 2 - 1.05, o.x)); o.z = Math.max(-0.2 - L.d / 2 + S.d / 2 + 0.2, Math.min(-0.2 + L.d / 2 - S.d / 2 - 0.5, o.z)); };
 const gchange = (f) => { pushUndo(); f(); applyGarden(false); goal('bauen'); };
 ACT.gedit = () => { st.gedit = !st.gedit; st.gsel = null; st.tsel = null; if (st.gedit) { if (st.lvl !== 'garden') goGarden(); animTo({ el: Math.max(st.el, 50) }, 500); } refresh(true); };
-ACT.lawn = (el) => gchange(() => { const k = el.dataset.id; GARD.lawn[k] = Math.max(4, Math.min(16, GARD.lawn[k] + 0.5 * +el.dataset.dl)); packGarden(); GARD.beds.forEach(clampBed); GARD.trees.forEach((t) => clampPt(t, 0.6)); clampPt(GARD.shed, 0.7); clampPt(GARD.heap, 0.5); if (GARD.heap2) clampPt(GARD.heap2, 0.5); LAWN.w = GARD.lawn.w; LAWN.d = GARD.lawn.d; });
+ACT.lawn = (el) => gchange(() => { const k = el.dataset.id; GARD.lawn[k] = Math.max(6, Math.min(LAWNMAX, GARD.lawn[k] + 0.5 * +el.dataset.dl)); packGarden(); GARD.beds.forEach(clampBed); GARD.trees.forEach((t) => clampPt(t, 0.6)); clampShed(GARD.shed); clampPt(GARD.heap, 0.5); if (GARD.heap2) clampPt(GARD.heap2, 0.5); LAWN.w = GARD.lawn.w; LAWN.d = GARD.lawn.d; });
 const REALSPEED = 0.0000115741; // ein Tag je Tag
 ACT.realCal = () => {
   st.realCal = !st.realCal; setCalendar(st.realCal);
@@ -74,7 +75,7 @@ ACT.addBed = () => { if (GARD.beds.length >= MAXBEDS) return; gchange(() => {
   const s = { id, name: 'Neues Beet', x: 0, z: -0.2, type: 'boden', h: 0.1, nx: 4, nz: 2, cells: Array.from({ length: 8 }, () => ['.', 1, []]) };
   // freien Platz suchen
   let best = null; for (let z = -0.2 - L.d / 2 + 0.6; z <= -0.2 + L.d / 2 - 0.6; z += 0.3) for (let x = -L.w / 2 + 0.9; x <= L.w / 2 - 0.9; x += 0.3) {
-    const free = !BEDS.some((b) => Math.abs(b.x - x) < b.w / 2 + 0.75 && Math.abs(b.z - z) < b.d / 2 + 0.45) && GARD.trees.every((t) => Math.hypot(x - t.x, z - t.z) > 0.8) && Math.hypot(x - GARD.shed.x, z - GARD.shed.z) > 1.1 && [GARD.heap, GARD.heap2].every((h) => !h || Math.hypot(x - h.x, z - h.z) > 0.9);
+    const free = !BEDS.some((b) => Math.abs(b.x - x) < b.w / 2 + 0.75 && Math.abs(b.z - z) < b.d / 2 + 0.45) && GARD.trees.every((t) => Math.hypot(x - t.x, z - t.z) > 0.8) && !nearShed(x, z, 0.9) && [GARD.heap, GARD.heap2].every((h) => !h || Math.hypot(x - h.x, z - h.z) > 0.9);
     if (free && (!best || Math.abs(x) + Math.abs(z) < Math.abs(best[0]) + Math.abs(best[1]))) best = [x, z];
   }
   if (best) { s.x = best[0]; s.z = best[1]; }
@@ -112,13 +113,13 @@ const bedBlocked = (s, self) => {
   const w = s.nx * CELL / 2, d = s.nz * CELL / 2;
   if (GARD.beds.some((o) => o !== self && o.id !== s.id && Math.abs(o.x - s.x) < w + (o.nx || 4) * CELL / 2 + 0.15 && Math.abs(o.z - s.z) < d + (o.nz || 3) * CELL / 2 + 0.15)) return true;
   if (GARD.trees.some((t) => Math.abs(t.x - s.x) < w + 0.3 && Math.abs(t.z - s.z) < d + 0.3)) return true;
-  if (Math.abs(GARD.shed.x - s.x) < w + 0.75 && Math.abs(GARD.shed.z - s.z) < d + 0.65) return true;
+  if (Math.abs(GARD.shed.x - s.x) < w + shedDim().w / 2 + 0.25 && Math.abs(GARD.shed.z - s.z) < d + shedDim().d / 2 + 0.25) return true;
   return false;
 };
 const moveThing = (dr, x, z) => {
   x = Math.round(x * 20) / 20; z = Math.round(z * 20) / 20;
   if (dr.w.tree) { const t = dr.w.tree, ox = t.x, oz = t.z; t.x = x; t.z = z; clampPt(t, 0.5); if (GARD.beds.some((b) => Math.abs(b.x - t.x) < (b.nx || 4) * CELL / 2 + 0.3 && Math.abs(b.z - t.z) < (b.nz || 3) * CELL / 2 + 0.3) || GARD.trees.some((o) => o !== t && Math.hypot(o.x - t.x, o.z - t.z) < 0.7)) { t.x = ox; t.z = oz; } if (TREES3[t.id]) TREES3[t.id].g.position.set(t.x, 0, t.z); return; }
-  if (typeof dr.w === 'string') { const o = GARD[dr.w]; o.x = x; o.z = z; clampPt(o, dr.w === 'shed' ? 0.7 : 0.5); placeProps(); return; }
+  if (typeof dr.w === 'string') { const o = GARD[dr.w]; o.x = x; o.z = z; if (dr.w === 'shed') clampShed(o); else clampPt(o, 0.5); placeProps(); return; }
   const b = dr.w, s = b.spec, ox = s.x, oz = s.z; s.x = x; s.z = z; s.nx = b.nx; s.nz = b.nz; clampBed(s);
   if (bedBlocked(s, s)) { s.x = ox; s.z = oz; return; }
   const dx = s.x - ox, dz = s.z - oz; if (!dx && !dz) return;

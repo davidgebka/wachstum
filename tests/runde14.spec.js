@@ -103,15 +103,15 @@ test('Hecke: Art und Seite wählen, Schatten im Lichtmodell, Formschnitt erst na
   expect(r.h).toBeGreaterThan(1.5);
   expect(r.withH).toBeLessThan(r.without * 0.97);
   // im Mai brüten Vögel: Schneiden ist gesperrt; im Juli geht der Formschnitt und hält die Höhe
-  await page.evaluate(() => { window.__api.uiMode('plan'); window.__anim({ tx: -5.1, tz: -0.2, ty: 0, el: 85 }); });
+  await page.evaluate(() => { window.__api.uiMode('plan'); window.__anim({ tx: -(window.__api.tx((o) => o.GARD.lawn.w)) / 2 - 0.3, tz: -0.2, ty: 0, el: 85 }); });
   await page.waitForTimeout(1500);
-  await tapFor(page, -5.1, -0.2, 1.6, 'Hainbuchenhecke');
+  await tapFor(page, -(await page.evaluate(() => window.__api.tx((o) => o.GARD.lawn.w))) / 2 - 0.3, -0.2, 1.6, 'Hainbuchenhecke');
   await expect(page.locator('#objMenu')).toContainText('Brutzeit');
   await expect(page.locator('#objMenu [data-o=hcut]')).toBeDisabled();
   await page.evaluate(() => { window.__st.day = 200; });
   await page.click('#objMenu .omX');
   await page.waitForTimeout(400);
-  await tapFor(page, -5.1, -0.2, 1.8, 'Hainbuchenhecke');
+  await tapFor(page, -(await page.evaluate(() => window.__api.tx((o) => o.GARD.lawn.w))) / 2 - 0.3, -0.2, 1.8, 'Hainbuchenhecke');
   await expect(page.locator('#objMenu [data-o=hcut]')).toBeEnabled();
   await page.click('#objMenu [data-o=hcut]');
   const h2 = await page.evaluate(() => window.__api.tx((o) => o.hedgeH(o.GARD.hedges[0], o.st.year, 260)));
@@ -244,8 +244,8 @@ test('Strom vom Schuppendach: Ertrag nach Monat und Ausrichtung, Baumschatten, T
     const jun = mean(o.POWER.gen, 152, 181), dec = mean(o.POWER.gen, 335, 365);
     A.cmd('shedKit', { roof: 'sattel', solar: 2 }); const junS = mean(o.POWER.gen, 152, 181);
     A.cmd('shedKit', { roof: 'pult', solar: 2 });
-    // ein Baum direkt südlich vor dem Schuppen beschattet das Dach
-    const sh = o.GARD.shed; o.GARD.trees.push(Object.assign(JSON.parse(JSON.stringify(o.GARD.trees[0])), { id: 'tz', x: sh.x, z: sh.z + 1.6 })); o.resim();
+    // ein hoher Baum direkt südlich vor dem Schuppen beschattet das Dach (2,5 m hoch, ein kleiner Apfelbaum bleibt darunter)
+    const sh = o.GARD.shed; o.GARD.trees.push(Object.assign(JSON.parse(JSON.stringify(o.GARD.trees[0])), { id: 'tz', x: sh.x, z: sh.z + 2.2 })); { const T = o.GARD.trees[o.GARD.trees.length - 1]; T.ul = 'saem'; T.s.G.forEach((g) => { g.L *= 2; }); } o.resim();
     const shade = o.roofShade(250), junT = mean(o.POWER.gen, 152, 181); o.GARD.trees.pop(); o.resim();
     // Tropfschlauch: weniger Leitungswasser
     const tap = () => o.SIM.tap.reduce((a, b) => a + b, 0) || Math.max(...o.SIM.tap);

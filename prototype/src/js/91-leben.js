@@ -70,7 +70,7 @@ const followTick = (t, dt) => {
   const k = Math.min(1, dt * 2.2), dx = FIG.x - st.tx, dz = FIG.z - st.tz; if (Math.abs(dx) + Math.abs(dz) < 0.004) return;
   st.tx += dx * k; st.tz += dz * k; applyCam();
 };
-const followZoom = () => { if (st.lvl === 'garden') animTo({ tx: FIG.x, ty: 0.15, tz: FIG.z, ppm: Math.max(curPPM(), fitGarden() * 1.6) }, 700); };
+const followZoom = () => { if (st.lvl === 'garden') animTo({ tx: FIG.x, ty: 0.15, tz: FIG.z, ppm: Math.max(curPPM(), fitGarden() * 2.4) }, 700); };
 // Zuschauen: die Figur erledigt, was ansteht, mäht die Wiese, wenn sie hoch ist, und die Zeit läuft weiter
 let watchT = 0, watchD = -1; const wTried = new Set();
 const watchTick = (t) => {

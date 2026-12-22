@@ -4,7 +4,8 @@ const { open, reiter, stufe } = require('./helpers');
 const inRegion = (page, k) => page.addInitScript((r) => { if (!localStorage.getItem('wachstum-profil')) localStorage.setItem('wachstum-profil', JSON.stringify({ v: 1, reg: r, st: {} })); localStorage.setItem('wachstum-intro-' + r, '1'); }, k);
 const gaertnern = async (page, day) => { await page.evaluate((d) => { if (d) window.__st.day = d; window.__st.chrAuto = 0; window.__api.uiMode('cozy'); }, day); await page.waitForTimeout(400); };
 // Bildschirmpunkt auf der Figur (Körpermitte)
-const figPunkt = (page) => page.evaluate(() => window.__api.tx((o) => { const r = document.querySelector('#gl').getBoundingClientRect(); for (let y = r.top + 40; y < r.bottom - 40; y += 6) for (let x = r.left + 20; x < r.right - 20; x += 6) { if (document.elementFromPoint(x, y) !== document.querySelector('#gl')) continue; const h = o.hitAt(x, y); if (h && h.k === 'figur') return [x + 3, y + 4]; } return null; }));
+// ein Punkt mitten auf der Figur (der Rand bewegt sich beim Atmen)
+const figPunkt = (page) => page.evaluate(() => window.__api.tx((o) => { const r = document.querySelector('#gl').getBoundingClientRect(), P = []; for (let y = r.top + 40; y < r.bottom - 40; y += 6) for (let x = r.left + 20; x < r.right - 20; x += 6) { if (document.elementFromPoint(x, y) !== document.querySelector('#gl')) continue; const h = o.hitAt(x, y); if (h && h.k === 'figur') P.push([x, y]); } if (!P.length) return null; const my = P[P.length >> 1][1], Z = P.filter((p) => p[1] === my); return Z[Z.length >> 1]; }));
 
 test('#25 Zuschauen: hervorgehoben ist nur „Zuschauen“, die anderen Stufen sind schlichte Knöpfe', async ({ page }) => {
   const errors = await open(page);
@@ -97,7 +98,7 @@ test('#37 Bank und Stuhl: die Figur sitzt auf dem Möbel, schaut nach vorn und s
   for (const [k, q, s] of r) {
     const n = k + ' r' + q; expect(s, n).not.toBeNull();
     expect(s.sitzVor, n).toBeGreaterThan(0); expect(s.sitzVor, n).toBeLessThan(0.2); expect(s.sitzQuer, n).toBeLessThan(0.01); // auf der Sitzfläche, nicht in der Lehne
-    expect(s.y, n).toBeGreaterThan(0.15); expect(s.zugangVor, n).toBeGreaterThan(0.25); expect(s.blick, n).toBeCloseTo(1, 5);
+    expect(s.y, n).toBeGreaterThanOrEqual(0); expect(s.y, n).toBeLessThan(0.12); expect(s.zugangVor, n).toBeGreaterThan(0.25); expect(s.blick, n).toBeCloseTo(1, 5);
   }
   // im Spiel: hingehen, sitzen, aufstehen
   const vor = await page.evaluate(() => window.__api.tx((o) => { const d = Math.floor(o.st.day); o.WX.rain[d] = 0; o.WX.tmax[d] = 16; o.GARD.deko = [{ id: 'b1', k: 'holzbank', x: 0.8, z: 1.6, r: 1 }, { id: 't1', k: 'metalltisch', x: 0.8, z: 0.65, r: 0 }]; o.GARD.trees = []; const s = o.RASTSPOT.bank(); o.FIG.x = s.x; o.FIG.z = s.z; o.FIG.path = []; o.FIG.carry = null; o.st.speed = 0; return [o.rastSpot(d).k, o.rastStart(performance.now(), true)]; }));

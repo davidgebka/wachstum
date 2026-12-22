@@ -6,7 +6,7 @@ const DEKO_MAX = 12;
 const DEKO_KAT = {
   plastikstuhl: {
     n: 'Plastikstuhl', desc: 'Der treue Gartenklassiker für die kurze Pause in der Sonne.',
-    unlock: 'deko:plastikstuhl', r: 0.32,
+    unlock: 'deko:plastikstuhl', r: 0.42, s: 1.35,
     var: {
       sued: { n: 'Weißer Plastikstuhl', c: '#e8ecee', c2: '#d9ccb0' },
       lig: { n: 'Eisenstuhl', c: '#3d6597', c2: '#543222' },
@@ -15,7 +15,7 @@ const DEKO_KAT = {
   },
   holzbank: {
     n: 'Holzbank', desc: 'Zum Sitzen, Vespern und Schauen unter den Obstbäumen.',
-    unlock: 'deko:holzbank', r: 0.58,
+    unlock: 'deko:holzbank', r: 0.75, s: 1.3,
     var: {
       sued: { n: 'Holzbank', c: '#b8784e', c2: '#8c5432' },
       lig: { n: 'Steinbank', c: '#d9ccb0', c2: '#9a9690' },
@@ -24,7 +24,7 @@ const DEKO_KAT = {
   },
   metalltisch: {
     n: 'Metalltisch', desc: 'Runder Beistelltisch für Kanne, Tasse und Samentüten.',
-    unlock: 'deko:metalltisch', r: 0.45,
+    unlock: 'deko:metalltisch', r: 0.55, s: 1.36,
     var: {
       sued: { n: 'Metalltisch', c: '#9a9690', c2: '#3d6597' },
       lig: { n: 'Mosaiktisch', c: '#dba074', c2: '#3d6597' },
@@ -33,7 +33,7 @@ const DEKO_KAT = {
   },
   dusche: {
     n: 'Außendusche', desc: 'Erfrischung nach heißer Gartenarbeit.',
-    unlock: 'deko:dusche', r: 0.38,
+    unlock: 'deko:dusche', r: 0.5, s: 1.55,
     var: {
       sued: { n: 'Außendusche', c: '#9a9690', c2: '#b8784e' },
       lig: { n: 'Mauerdusche', c: '#dba074', c2: '#9a9690' },
@@ -42,7 +42,7 @@ const DEKO_KAT = {
   },
   monobloc: {
     n: 'Monobloc-Stuhl', desc: 'Der weltweite Gartenklassiker aus weißem Kunststoff — ab den 1970ern überall zu Hause.',
-    unlock: 'deko:plastikstuhl', r: 0.32,
+    unlock: 'deko:plastikstuhl', r: 0.42, s: 1.35,
     var: {
       sued: { n: 'Weißer Monobloc', c: '#e8ecee', c2: '#d9ccb0' },
       lig: { n: 'Sedia Monobloc', c: '#e8ecee', c2: '#d9ccb0' },
@@ -51,7 +51,7 @@ const DEKO_KAT = {
   },
   regal: {
     n: 'Gartenregal', desc: 'Für Töpfe, Saatgut, Kellen und kleine Schätze.',
-    unlock: 'deko:holzbank', r: 0.42,
+    unlock: 'deko:holzbank', r: 0.62, s: 1.6,
     var: {
       sued: { n: 'Stahl-Holz-Regal', c: '#9a9690', c2: '#b8784e' },
       lig: { n: 'Terrakotta-Regal', c: '#3d6597', c2: '#b8784e' },
@@ -60,7 +60,7 @@ const DEKO_KAT = {
   },
   brunnen: {
     n: 'Gartenbrunnen', desc: 'Funktionale Wasserstelle — tippe ihn an, um frisches Gießwasser zu schöpfen.',
-    unlock: 'deko:dusche', r: 0.48,
+    unlock: 'deko:dusche', r: 0.58, s: 1.25,
     var: {
       sued: { n: 'Schwengelpumpe', c: '#543222', c2: '#9a9690' },
       lig: { n: 'Steinbrunnen (Pozzo)', c: '#d9ccb0', c2: '#3d6597' },
@@ -69,7 +69,7 @@ const DEKO_KAT = {
   },
   kuebel: {
     n: 'Terrakotta-Kübel', desc: 'Funktionaler Pflanzkübel — setze ein kleines Obstbäumchen hinein.',
-    unlock: '', r: 0.30,
+    unlock: '', r: 0.4, s: 1.35,
     var: {
       sued: { n: 'Tonkübel', c: '#b8784e', c2: '#8c5432' },
       lig: { n: 'Terrakotta-Kübel', c: '#b8784e', c2: '#8c5432' },
@@ -98,7 +98,8 @@ const sanDeko = (arr) => {
 };
 if (typeof GARD !== 'undefined' && GARD.deko != null) { const dk = sanDeko(GARD.deko); if (dk.length) GARD.deko = dk; else delete GARD.deko; }
 
-// Low-Poly Siebdruck 3D-Bauformen (Figurmaßstab ~0,7 m Gärtnerin)
+// Low-Poly Siebdruck 3D-Bauformen. DEKO_KAT.s streckt sie auf echte Maße (Sitzhöhe etwa 45 cm, Tisch 72 cm, Dusche 2,1 m);
+// DEKO_KAT.r ist der echte Radius am Boden.
 const dekoG = new THREE.Group(); scene.add(dekoG);
 const dekoMeshes = new Map();
 let dekoKey = '';
@@ -201,7 +202,7 @@ const buildDekoMesh = (o) => {
   }
   const gy = typeof terraceY === 'function' ? terraceY(o.x, o.z) : 0;
   g.position.set(o.x, o.y != null && o.y > 0 ? Math.max(o.y, gy) : gy, o.z);
-  g.rotation.y = (o.r || 0) * Math.PI / 2;
+  g.rotation.y = (o.r || 0) * Math.PI / 2; g.scale.setScalar(DEKO_KAT[o.k].s || 1);
   g.userData.dekoId = o.id;
   return g;
 };
@@ -225,7 +226,7 @@ const dekoSpotAt = (x, z, k) => {
   buildGrid();
   const q = gIdx(x, z);
   if (q < 0 || !GRID.free[q] || !inLawn(x, z, 0.35)) return null;
-  if (Math.hypot(x - GARD.shed.x, z - GARD.shed.z) < 0.95) return null;
+  if (nearShed(x, z, def.r + 0.1)) return null;
   if (GARD.trees.some((t) => Math.hypot(x - t.x, z - t.z) < 0.55)) return null;
   if (dekoList().some((o) => Math.hypot(x - o.x, z - o.z) < Math.max(0.55, def.r + (DEKO_KAT[o.k] ? DEKO_KAT[o.k].r : 0.3) - 0.1))) return null;
   return { x: Math.round(x * 20) / 20, z: Math.round(z * 20) / 20 };
@@ -274,7 +275,7 @@ const dekoPlaceStart = (k, moveId) => {
       done: (p) => {
         if (moveId) { CMD.dekoMove(moveId, p.x, p.z); toast(v.n + ' umgesetzt.'); }
         else { CMD.dekoAdd(k, p.x, p.z); toast(v.n + ' steht im Garten.'); }
-        if (isCozy()) figDo({ x: p.x, z: p.z + 0.45 }, 'kneel', sayV('deko'), heart);
+        if (isCozy()) figDo({ x: p.x, z: p.z + v.r + 0.35 }, 'kneel', sayV('deko'), heart);
       }
     },
     pick: null

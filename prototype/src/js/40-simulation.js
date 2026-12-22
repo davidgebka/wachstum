@@ -358,9 +358,9 @@ const runSim = (o) => {
       if (pi < 0) { const ev = et0 * (mu ? 0.15 : 0.35) * Math.min(1, W[q] / (0.5 * cap)); W[q] = Math.max(0, W[q] - ev); sev[q] = 0; return; }
       const p = c.plan[pi], k = p.k, g = SS(p.a, p.m, d);
       if (d === p.a) { dmg[q] = 0; sev[q] = 0; vs[q] = 0; vw[q] = 0; }
-      const sw = Math.min(1, W[q] / (0.45 * cap)), kc = (k === 'R' ? 0.2 : 0.3) + ((KC[k] || 0.9) - 0.3) * g;
+      const sw = Math.min(1, W[q] / (0.45 * cap)), kc = (k === 'R' ? 0.2 : 0.3) + ((KC[k] || 0.9) * abOf(p, 'w') - 0.3) * g;
       W[q] = Math.max(0, W[q] - et0 * kc * Math.max(0.2, sw) * (mu ? 0.85 : 1));
-      const tot = (NUP[k] || 80) / 10 * (1 - (NFIX[k] || 0)), gr = SS(p.a, p.m, d + 1) - g, dd = tot * gr + (d >= p.m ? tot * 0.002 : 0);
+      const tot = (NUP[k] || 80) / 10 * (1 - (NFIX[k] || 0)) * abOf(p, 'n'), gr = SS(p.a, p.m, d + 1) - g, dd = tot * gr + (d >= p.m ? tot * 0.002 : 0);
       let sN = 1;
       if (dd > 0) {
         const spr = SPREAD[k] != null ? SPREAD[k] : 0.12; let capN = N[q]; const nbq = NB[q]; for (let t = 0; t < nbq.length; t++) capN += spr / nbq[t][1] * N[nbq[t][0]];
@@ -384,7 +384,7 @@ const runSim = (o) => {
       if (WX.storm && WX.storm[d] && !WX.storm[d - 1] && STORMK[k] && age0(p, d) >= 14) dmg[q] = Math.min(1, dmg[q] + (0.15 + 0.2 * Math.min(1, age0(p, d) / 70)) * (tieOn[b.id] != null && d - tieOn[b.id] < 5 ? 0.2 : 1));
       // Schnecken an Jungpflanzen
       const age = d - p.a;
-      if (age >= 0 && age < 28 && SLUG[k]) { const prot = Math.max(b.collar ? 0.8 : 0, slugOff[b.id] != null && d - slugOff[b.id] < 6 ? 0.65 : 0, st.hedgehog ? 0.3 : 0); dmg[q] = Math.min(1, dmg[q] + 0.012 * sp * SLUG[k] * (1 - prot) * (1 - pondSlug(d)) * (VK.has(p) ? 0.7 : 1) * (gmUntil[b.id] >= d ? 1.3 : 1)); } // unter Grasmulch verstecken sich Schnecken
+      if (age >= 0 && age < 28 && SLUG[k]) { const prot = Math.max(b.collar ? 0.8 : 0, slugOff[b.id] != null && d - slugOff[b.id] < 6 ? 0.65 : 0, st.hedgehog ? 0.3 : 0); dmg[q] = Math.min(1, dmg[q] + 0.012 * sp * SLUG[k] * abOf(p, 'kr') * (1 - prot) * (1 - pondSlug(d)) * (VK.has(p) ? 0.7 : 1) * (gmUntil[b.id] >= d ? 1.3 : 1)); } // unter Grasmulch verstecken sich Schnecken
       // die Katze hat die frische Saat aufgescharrt
       if (SOWN[k] && age < CATSEED && dug.has(c.k + '|' + d)) dmg[q] = Math.min(1, dmg[q] + 0.3);
       if (ddug.has(c.k + '|' + d)) dmg[q] = Math.min(1, dmg[q] + 0.4); // der Hund gräbt die Pflanze halb aus
@@ -408,7 +408,7 @@ const runSim = (o) => {
   const yf = pa.map((arr, q) => arr.map((A, i) => {
     if (!(A.w > 0)) return 0; // nie gewachsen (z. B. von einer anderen Pflanzung verdeckt)
     A.room = roomOf(list[q], list[q].plan[i]); A.sp = Math.pow(Math.min(1, A.room), 0.6); // enger gepflanzt: weniger je Pflanze, etwas mehr je m²
-    return (0.15 + 0.85 * A.s / A.w) * (A.l / A.lw) * (A.hw ? A.h / A.hw : 1) * (A.est != null ? A.est : 1) * A.rot * A.sp * (list[q].plan[i].vy || 1) * (A.af = 1 - 0.45 * Math.min(1, (A.ap || 0) / A.w)) * (A.pf = POLL[list[q].plan[i].k] && A.pw ? 1 - POLL[list[q].plan[i].k] * (1 - A.po / A.pw) : 1) * (A.bf = 1 - birdBed(list[q], list[q].plan[i]));
+    return (0.15 + 0.85 * A.s / A.w) * (A.l / A.lw) * (A.hw ? A.h / A.hw : 1) * (A.est != null ? A.est : 1) * A.rot * A.sp * abOf(list[q].plan[i], 'y') * (list[q].plan[i].vy || 1) * (A.af = 1 - 0.45 * Math.min(1, (A.ap || 0) / A.w)) * (A.pf = POLL[list[q].plan[i].k] && A.pw ? 1 - POLL[list[q].plan[i].k] * (1 - A.po / A.pw) : 1) * (A.bf = 1 - birdBed(list[q], list[q].plan[i]));
   }));
   if (dry) return yf;
   list.forEach((c, q) => {

@@ -1,12 +1,24 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.31",
+  "version": "0.32",
   "datum": "2026-12-22",
   "neu": [
-    "Unter der Haube: Für alle Regionen gilt jetzt ein gemeinsames Regelwerk. Es legt fest, was überall gleich ist und was jede Region selbst mitbringt. Neue Regionen werden damit automatisch auf Vollständigkeit geprüft.",
-    "Rasen, Strom und Wasserhahn sind je Region ein- und ausschaltbar. An den bestehenden Gärten ändert sich dadurch nichts."
+    "Alles in echter Größe: Die Figur ist jetzt etwa 1,70 m groß, und Schuppen, Regentonne, Bank, Tisch, Werkbank und Terrasse passen dazu.",
+    "Mehr Platz: Die Gärten sind auf etwa 14 × 9 m gewachsen. Dein gespeicherter Garten wächst beim ersten Laden mit, alles rückt auseinander. Beete, Bäume und Pflanzen bleiben, wie sie sind.",
+    "Pflanzabstand: Für jede Pflanzung kannst du weit, normal oder eng wählen. Eng bringt mehr, wenn Kompost, Wasser und Schneckenschutz mithalten. Weit ist genügsamer.",
+    "Hinsetzen sieht jetzt nach Sitzen aus: mit Knien, auf der Bank, dem Stuhl und auf dem Boden.",
+    "Große Vögel wie Krähe, Elster und Möwe sind schlanker und haben echte Maße. Hunde gibt es nur noch in einer Größe.",
+    "Die Startansicht schaut näher auf Beete und Schuppen."
   ],
   "frueher": [
+    {
+      "version": "0.31",
+      "datum": "2026-12-22",
+      "neu": [
+        "Unter der Haube: Für alle Regionen gilt jetzt ein gemeinsames Regelwerk. Es legt fest, was überall gleich ist und was jede Region selbst mitbringt. Neue Regionen werden damit automatisch auf Vollständigkeit geprüft.",
+        "Rasen, Strom und Wasserhahn sind je Region ein- und ausschaltbar. An den bestehenden Gärten ändert sich dadurch nichts."
+      ]
+    },
     {
       "version": "0.30",
       "datum": "2026-12-22",

@@ -4,7 +4,17 @@ const vp = { w: 1, h: 1, t: 0, b: 0 };
 const hEff = () => Math.max(120, vp.h - 0.6 * (vp.t + vp.b));
 const fitBed = (b) => Math.min(vp.w / (b.w + 0.9), hEff() / (b.d + 1.1));
 const fitGarden = () => Math.min(vp.w / (LAWN.w + 0.8), hEff() / (LAWN.d + 0.7));
-const fitPPM = () => (st.lvl === 'garden' ? fitGarden() : fitBed(BEDS[st.bed]));
+// Startansicht: Beete und Schuppen füllen das Bild, der freie Rasen darf über den Rand laufen (höchstens doppelt so nah wie der ganze Garten).
+// Gerechnet wird in Bildrichtung: u nach rechts, v nach oben, für die Blickrichtung (az, el).
+const homeView = (az, el) => {
+  const a = (az != null ? az : st.az) * Math.PI / 180, e = Math.max(12, Math.min(89, el != null ? el : st.el)) * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a), se = Math.sin(e), ce = Math.cos(e);
+  const uv = (x, y, z) => [-ca * x - sa * z, y * ce + (ca * z - sa * x) * se];
+  const P = BEDS.flatMap((b) => [-1, 1].flatMap((i) => [-1, 1].flatMap((j) => [uv(b.x + i * b.w / 2, 0, b.z + j * b.d / 2), uv(b.x + i * b.w / 2, 1, b.z + j * b.d / 2)]))).concat([uv(SHED.x, 0, SHED.z), uv(SHED.x, SHED.top, SHED.z)]);
+  const us = P.map((p) => p[0]), vs = P.map((p) => p[1]), u0 = Math.min(...us), u1 = Math.max(...us), v0 = Math.min(...vs), v1 = Math.max(...vs);
+  const f = fitGarden(), ppm = Math.max(f, Math.min(f * 2, vp.w / (u1 - u0 + 2.2), hEff() / (v1 - v0 + 2.2)));
+  const u = (u0 + u1) / 2, w = ((v0 + v1) / 2 - 0.3 * ce) / se; return { tx: -ca * u - sa * w, tz: -sa * u + ca * w, ppm };
+};
+const fitPPM = () => (st.lvl === 'garden' ? homeView().ppm : fitBed(BEDS[st.bed]));
 const curPPM = () => st.ppm || fitPPM();
 const camDir = (az, el) => { const a = az * Math.PI / 180, e = Math.min(el, 89.95) * Math.PI / 180; return new THREE.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e)); };
 const setOrtho = (c, w, h, p, t, az, el, oy) => { oy = oy || 0; c.left = -w / 2 / p; c.right = w / 2 / p; c.top = (h / 2 + oy) / p; c.bottom = -(h / 2 - oy) / p; c.position.copy(t).add(camDir(az, el).multiplyScalar(25)); c.up.set(0, 1, 0); c.lookAt(t); c.updateProjectionMatrix(); };
@@ -44,7 +54,7 @@ const goGarden = () => {
   st.tsel = null;
   if (st.roots) setMode('roots', false);
   st.lvl = 'garden'; setClose(false);
-  animTo({ tx: 0, ty: 0.3, tz: LAWN.z + 0.1, ppm: fitGarden(), el: st.el > 75 ? st.el : 30 }, 650);
+  { const el = st.el > 75 ? st.el : 30; animTo(Object.assign({ ty: 0.3, el }, homeView(st.az, el)), 650); }
   drawWheel(); updWheel(); scheduleThumbs(); refresh(true);
 };
 const focusCell = (k) => {
@@ -60,7 +70,7 @@ const autoLevel = () => {
   const p = curPPM();
   if (st.lvl === 'plant' && p < fitBed(BEDS[st.bed]) * 1.5) { st.lvl = 'bed'; setClose(false); refresh(true); }
   else if (st.lvl === 'bed' && p < fitBed(BEDS[st.bed]) * 0.5) { st.lvl = 'garden'; drawWheel(); updWheel(); scheduleThumbs(); refresh(true); }
-  else if (st.lvl === 'garden' && !st.tsel && p > fitGarden() * 2.3) { let best = 0, bd = 1e9; BEDS.forEach((b, n) => { const dd = Math.hypot(b.x - st.tx, b.z - st.tz); if (dd < bd) { bd = dd; best = n; } }); st.bed = best; st.lvl = 'bed'; if (cells[st.sel].b !== BEDS[best]) st.sel = firstPlant(BEDS[best]); drawWheel(); updWheel(); scheduleThumbs(); refresh(true); }
+  else if (st.lvl === 'garden' && !st.tsel && p > fitGarden() * 3.2) { let best = 0, bd = 1e9; BEDS.forEach((b, n) => { const dd = Math.hypot(b.x - st.tx, b.z - st.tz); if (dd < bd) { bd = dd; best = n; } }); st.bed = best; st.lvl = 'bed'; if (cells[st.sel].b !== BEDS[best]) st.sel = firstPlant(BEDS[best]); drawWheel(); updWheel(); scheduleThumbs(); refresh(true); }
 };
 // Eingabe
 const ptrs = new Map(); let gest = null, moved = 0, lastTap = 0;

@@ -153,7 +153,7 @@ const pbNetz = (s, blob, capQ) => {
 // Alpha-to-Coverage ist seit Etappe 3b generell aus (behebt auch das PowerVR-Problem auf Davids Handy: unsichtbare Bäume durch Treiberfehler).
 const pbInit = () => {
   PB.an = false; if (!PPAP || PB.fall || !STYLE.nachU || !R || !STYLE.brettAn) return false;
-  PB.a2c = false; PB.cap = Math.max(64, cells.length * 2); PB.uR = { value: new THREE.Vector3(1, 0, 0) }; PB.uU = { value: new THREE.Vector3(0, 1, 0) };
+  PB.a2c = false; PB.cap = Math.max(64, cells.length * 8); PB.uR = { value: new THREE.Vector3(1, 0, 0) }; PB.uU = { value: new THREE.Vector3(0, 1, 0) };
   if (PB.gruppe) { scene.remove(PB.gruppe); PB.gruppe.children.forEach((m) => m.geometry.dispose()); }
   kReset(); PB.gruppe = new THREE.Group(); scene.add(PB.gruppe); PB.netze = []; PB.blob = pbNetz(null, true); PB.an = true; return true;
 };
@@ -201,7 +201,15 @@ const pbTick = () => {
         const e = texFor(lk, top), f = pp * o.scale.x / e.vb[2];
         const key = top ? 'pq' : 'pt', i = pflStufe(c[key] == null ? -1 : c[key], f); c[key] = i; stufen[i]++;
         const r = pflRect(e, i), q = slot(r.s);
-        if (q.n * 4 + 4 > PB.cap * 4) return;
+        if (q.n * 4 + 16 > PB.cap * 4) return;
+        // Pflanzabstand (Etappe F2): eng = vier schmale Büschel im Feld, weit = eines mit Luft darum
+        const ab = lk.p && lk.p.ab, bs = ab === 'eng' ? 0.62 : ab === 'weit' ? 0.76 : 1;
+        if (ab) {
+          (ab === 'eng' ? [[-1, -1], [1, -1], [-1, 1], [1, 1]] : [[0, 0]]).forEach(([ax, az]) => {
+            const X = o.position.x + ax * CELL * 0.23, Z = o.position.z + az * CELL * 0.23, sx = o.scale.x * bs, sy = o.scale.y * (top ? bs : ab === 'eng' ? 0.9 : 1), cy = top ? 0.5 : o.center.y;
+            pbSchreiben(q.nm, q.n, X, o.position.y, Z, -sx / 2, -cy * sy, sx / 2, (1 - cy) * sy, r, op, top ? 1 : 0); q.n++;
+          }); return;
+        }
         if (top) { const hw = o.scale.x / 2, hh = o.scale.y / 2; pbSchreiben(q.nm, q.n, o.position.x, o.position.y, o.position.z, -hw, -hh, hw, hh, r, op, 1); }
         else { const sy = o.scale.y, cy = o.center.y; pbSchreiben(q.nm, q.n, o.position.x, o.position.y, o.position.z, -o.scale.x / 2, -cy * sy, o.scale.x / 2, (1 - cy) * sy, r, op, 0); }
         q.n++;

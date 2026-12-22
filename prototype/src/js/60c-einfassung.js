@@ -133,24 +133,24 @@ const buildPergola = () => {
   while (pergolaG.children.length) { const c = pergolaG.children.pop(); if (c.geometry) c.geometry.dispose(); }
   const pg = typeof REG !== 'undefined' && REG && REG.pergola;
   if (!pg || st.roots) return;
-  const w = pg.w || 2.1, d = pg.d || 1.6, h = pg.h || 1.85, y0 = pg.y || 0;
+  const w = pg.w || 2.1, d = pg.d || 1.6, h = pg.h || 2.3, y0 = pg.y || 0, pz = -0.2 - GARD.lawn.d / 2 + pg.zN; // zN: Abstand der Mitte vom Nordrand
   const woodM = lam(pg.wood || '#8c5432'), leafM = lam(pg.leaf || '#3d862c'), leafL = lam(pg.leaf2 || '#9a9690');
   [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
     const post = new THREE.Mesh(new THREE.BoxGeometry(0.08, h, 0.08), woodM);
-    post.position.set(pg.x + sx * (w / 2 - 0.06), y0 + h / 2, pg.z + sz * (d / 2 - 0.06));
+    post.position.set(pg.x + sx * (w / 2 - 0.06), y0 + h / 2, pz + sz * (d / 2 - 0.06));
     pergolaG.add(post);
   });
   [-1, 1].forEach((sz) => {
     const beam = new THREE.Mesh(new THREE.BoxGeometry(w + 0.24, 0.08, 0.07), woodM);
-    beam.position.set(pg.x, y0 + h, pg.z + sz * (d / 2 - 0.06)); pergolaG.add(beam);
+    beam.position.set(pg.x, y0 + h, pz + sz * (d / 2 - 0.06)); pergolaG.add(beam);
   });
   const n = Math.max(5, Math.round(w / 0.52));
   for (let i = 0; i < n; i++) {
     const rx = pg.x - w / 2 + (w / (n - 1)) * i;
     const slat = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.055, d + 0.22), woodM);
-    slat.position.set(rx, y0 + h + 0.05, pg.z); pergolaG.add(slat);
+    slat.position.set(rx, y0 + h + 0.05, pz); pergolaG.add(slat);
     const bush = new THREE.Mesh(new THREE.IcosahedronGeometry(0.24, 0), i % 2 ? leafM : leafL);
-    bush.scale.set(1.1, 0.34, 1.8); bush.position.set(rx, y0 + h + 0.11, pg.z + (i % 2 ? -0.25 : 0.25));
+    bush.scale.set(1.1, 0.34, 1.8); bush.position.set(rx, y0 + h + 0.11, pz + (i % 2 ? -0.25 : 0.25));
     pergolaG.add(bush);
   }
 };
@@ -161,6 +161,7 @@ buildPergola();
 // festgestampfter Erde davor, Feuerholz, Eimern, saisonalen Hoshigaki (Kaki) und Waldrand im Rücken,
 // während West-, Ost- und Südrand offen zu den Hügeln bleiben.
 const houseG = new THREE.Group(); scene.add(houseG);
+const HOUSEM = 1.75;
 let houseHoshi = null, houseSnow = null, houseKey = '';
 const houseSeasonTick = () => {
   if (!houseG.children.length) return;
@@ -183,10 +184,12 @@ const buildHouse = () => {
   }
   houseHoshi = null; houseSnow = null;
   if (!h || st.roots) return;
+  houseG.position.set(0, 0, 0); houseG.scale.setScalar(1);
   if (h.kind === 'lig') { buildLigTerrace(h); return; }
   if (h.kind === 'sued') { buildSuedBackdrop(); return; }
-  const z0 = -0.2 - GARD.lawn.d / 2;
-  const hx = h.x || 0;
+  // Das Haus ist in Bastelgröße gezeichnet (Tür 1,04 m); die Gruppe streckt es auf echte Maße, der Ursprung liegt am Nordrand
+  const z0 = 0, hx = 0;
+  houseG.position.set(h.x || 0, 0, -0.2 - GARD.lawn.d / 2); houseG.scale.setScalar(HOUSEM);
   const w = h.w || 4.6, d = h.d || 1.55, pD = h.porchD || 0.9, pY = h.porchY || 0.24;
   const zWall = z0 - 0.15; // Südfassade sitzt direkt am Nordrand des Gartens
   const zBody = zWall - d / 2;
@@ -320,8 +323,8 @@ const buildLigTerrace = (h) => {
   const lw = GARD.lawn.w, ld = GARD.lawn.d;
   const z0 = -0.2 - ld / 2, z1 = -0.2 + ld / 2;
   const ty = h.terraceY || 0.34;
-  const tD = h.terraceD || 1.70;
-  const zEdge = z0 + tD; // Front edge of upper fascia (z = -1.10)
+  const tD = h.terraceD || 2.4, kx = lw / 10.2; // kx: Büschel und Becken wandern mit der Breite des Gartens
+  const zEdge = z0 + tD; // Front edge of upper fascia
   const addBox = (parent, bw, bh, bd, col, x, y, z, rx, rz, ry) => {
     const m = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, bd), lam(col));
     m.position.set(x, y, z);
@@ -366,9 +369,9 @@ const buildLigTerrace = (h) => {
   // 1. Obere Terrasse (fascia alta) auf y = +0.34 m mit warmem Schotter/Erde-Belag & Ardesia-Randplatten
   addBox(houseG, lw, ty, tD, '#d9ccb0', 0, ty / 2, z0 + tD / 2);
   // Schiefer-/Ardesia-Bodenplatten unter der Pergola-Sitzecke im Osten
-  addBox(houseG, 3.1, 0.025, 1.48, '#3d6597', 2.55, ty + 0.012, z0 + tD / 2 + 0.05);
+  { const pg = REG.pergola || { x: 2.55 * kx, w: 2.9, d: 1.5 }; addBox(houseG, pg.w + 0.2, 0.025, Math.min(tD - 0.3, pg.d + 0.1), '#3d6597', pg.x, ty + 0.012, z0 + tD / 2 + 0.05); }
   // Niedrige Trockenmauer-Stützkante vorn an der oberen Terrasse (mit Lücke für die Steintreppe bei x = -0.35)
-  const stX = -0.15, stW = 0.86;
+  const stX = -0.15, stW = 1.1;
   addStoneRow(houseG, -lw / 2, stX - stW / 2, zEdge, 0, ty * 0.54, 0.24);
   addStoneRow(houseG, -lw / 2, stX - stW / 2, zEdge, ty * 0.52, ty * 0.5, 0.22);
   addStoneRow(houseG, stX + stW / 2, lw / 2, zEdge, 0, ty * 0.54, 0.24);
@@ -388,7 +391,7 @@ const buildLigTerrace = (h) => {
   }
   // Rosmarin- & Kapernbüschel an der inneren Stützmauer
   [-3.8, -2.6, -1.2, 0.9, 2.2, 3.6].forEach((tx, i) => {
-    addTuft(houseG, tx, ty - 0.04, zEdge + 0.14, i % 2 ? '#3d862c' : '#3d862c', 0.85 + rr() * 0.35);
+    tx *= kx; addTuft(houseG, tx, ty - 0.04, zEdge + 0.14, i % 2 ? '#3d862c' : '#3d862c', 0.85 + rr() * 0.35);
     if (i % 2 === 0) addTuft(houseG, tx + 0.18, ty - 0.12, zEdge + 0.15, '#f5ebd2', 0.28); // kleine weiße Kapernblüte
   });
 
@@ -400,7 +403,7 @@ const buildLigTerrace = (h) => {
   addBox(houseG, lw + 0.6, 0.07, 0.38, '#d9ccb0', 0, ty + nwH + 0.03, nwZ);
   // Überhängender Rosmarin & Kapern oben auf der Nordmauer
   [-4.4, -3.5, -2.4, 1.8, 3.2, 4.3].forEach((tx, i) => {
-    addTuft(houseG, tx, ty + nwH + 0.06, nwZ + 0.15, i % 2 ? '#3d862c' : '#3d862c', 1.1 + rr() * 0.35);
+    tx *= kx; addTuft(houseG, tx, ty + nwH + 0.06, nwZ + 0.15, i % 2 ? '#3d862c' : '#3d862c', 1.1 + rr() * 0.35);
   });
 
   // 4. Offen gehaltene obere Terrasse außerhalb des Dorfs (kein Wohnhaus/Rustico — nur Pergola, Vasca & Schuppen):
@@ -411,14 +414,14 @@ const buildLigTerrace = (h) => {
   });
 
   // 5. Eingebaute steinerne Vasca (Wasserbecken an der Nordmauer westlich der Treppe)
-  const vx = -2.95, vz = nwZ + 0.55, vw = 1.48, vd = 0.78, vh = 0.52;
+  const vx = -2.95 * kx, vz = nwZ + 0.55, vw = 1.48, vd = 0.78, vh = 0.52;
   addBox(houseG, vw, vh, vd, '#d9ccb0', vx, ty + vh / 2, vz);
   addBox(houseG, vw + 0.06, 0.06, vd + 0.06, '#d9ccb0', vx, ty + vh + 0.02, vz);
   const vascaW = addBox(houseG, vw - 0.18, 0.04, vd - 0.18, '#3d6597', vx, ty + vh + 0.032, vz);
   vascaW.material.roughness = 0.25;
 
   // 6. Terrakotta-Zitronentöpfe (conche) an Vasca, Treppe & Pergola
-  addPot(houseG, -1.75, ty, nwZ + 0.45, 0.98);
+  addPot(houseG, -1.75 * kx, ty, nwZ + 0.45, 0.98);
   addPot(houseG, 0.72, ty, nwZ + 0.45, 0.92);
   addPot(houseG, stX - stW / 2 - 0.26, ty, zEdge - 0.16, 0.85);
   addPot(houseG, stX + stW / 2 + 0.26, ty, zEdge - 0.16, 0.85);
@@ -431,7 +434,7 @@ const buildLigTerrace = (h) => {
   // Niedrige südliche Steinbrüstung (lässt freien Blick auf das Meer!)
   addBox(houseG, lw + 0.06, 0.12, 0.26, '#d9ccb0', 0, 0.06, z1 + 0.04);
   [-4.2, -2.5, -0.6, 1.4, 3.3, 4.4].forEach((tx, i) => {
-    addTuft(houseG, tx, 0.02, z1 + 0.16, i % 2 ? '#3d862c' : '#9a9690', 0.8 + rr() * 0.35);
+    tx *= kx; addTuft(houseG, tx, 0.02, z1 + 0.16, i % 2 ? '#3d862c' : '#9a9690', 0.8 + rr() * 0.35);
   });
 
 };

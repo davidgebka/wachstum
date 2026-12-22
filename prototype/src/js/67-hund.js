@@ -100,7 +100,7 @@ const DOGUP = 550; // so lange (ms) dauert das Aufstehen aus dem Liegen, erst da
 const animDog = (t, dt) => {
   const on = dogOn() && isCozy() && !st.roots && !!SIM;
   if (!on) { DOG.m.visible = false; return; }
-  const s = DOGSZ[GARD.dog.size] || 1; if (DOG.test) { DOG.m.userData.w = (HUND.an ? HUND.W : 0.42) * s; DOG.m.userData.h = DOG.m.userData.w * (HUND.an ? HUND.ASP : 0.75); showFlat(DOG.m, DOG.test.x, 0.004, DOG.test.z, dogTexFor(DOG.test.pose)); return; } // Prüfhaken __api.hund
+  const s = DOGM; if (DOG.test) { DOG.m.userData.w = (HUND.an ? HUND.W : 0.42) * s; DOG.m.userData.h = DOG.m.userData.w * (HUND.an ? HUND.ASP : 0.75); showFlat(DOG.m, DOG.test.x, 0.004, DOG.test.z, dogTexFor(DOG.test.pose)); return; } // Prüfhaken __api.hund
   DOG.m.userData.w = (HUND.an ? HUND.W : 0.42) * s; DOG.m.userData.h = DOG.m.userData.w * (HUND.an ? HUND.ASP : 0.75);
   const d = Math.floor(st.day), fast = st.speed >= 0.9 || !!czSkip;
   if (!DOG.m.visible || DOG.day < 0) { const q = nearestFree(LAWN.x + 0.6, LAWN.z + LAWN.d * 0.3); [DOG.x, DOG.z] = q >= 0 ? gPos(q) : [LAWN.x, LAWN.z]; DOG.st = 'idle'; }

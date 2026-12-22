@@ -195,7 +195,7 @@ test('Komposthaufen, Regentonne und Schuppen öffnen ein Menü mit Handgriffen',
   // die Kamera bleibt stehen (sonst folgt sie der Figur zur Arbeit)
   await page.evaluate(() => { window.__st.day = 110; window.__st.follow = false; });
   await page.waitForTimeout(300);
-  const g = await page.evaluate(() => window.__api.tx((o) => ({ heap: o.GARD.heap, shed: o.GARD.shed })));
+  const g = await page.evaluate(() => window.__api.tx((o) => ({ heap: o.GARD.heap, shed: o.GARD.shed, w: o.SHED.w })));
   await tapFor(page, g.heap.x, g.heap.z, 0.5, 'Komposthaufen');
   await expect(page.locator('#objMenu')).toContainText('Komposthaufen');
   await expect(page.locator('#objMenu')).toContainText('Reifer Kompost');
@@ -205,7 +205,7 @@ test('Komposthaufen, Regentonne und Schuppen öffnen ein Menü mit Handgriffen',
   await expect(page.locator('#objMenu')).toBeHidden();
   // Regentonne: Füllstand und zweite Tonne. Sie steht hinter dem Schuppen, also den Garten erst drehen
   await page.click('#czR'); await page.waitForTimeout(800); await page.click('#czR'); await page.waitForTimeout(800);
-  await tapFor(page, g.shed.x + 0.82, g.shed.z + 0.1, 0.6, 'Regentonne');
+  await tapFor(page, g.shed.x + g.w / 2 + 0.65, g.shed.z + 0.3, 0.6, 'Regentonne');
   await expect(page.locator('#objMenu')).toContainText(/Regentonne/);
   await expect(page.locator('#objMenu')).toContainText(/von \d+ l/);
   await page.click('#objMenu [data-o=tank2]');

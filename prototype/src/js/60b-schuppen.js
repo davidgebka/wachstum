@@ -23,10 +23,12 @@ const shedFree = (G) => {
   G.traverse((o) => { if (!o.userData.own) return; if (o.geometry) o.geometry.dispose(); (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => { if (!m) return; if (m.map && !keep.includes(m.map)) m.map.dispose(); m.dispose(); }); });
   while (G.children.length) G.remove(G.children[0]);
 };
-// Gruppe neu befüllen; gibt Maße und die Plätze der Solarmodule zurück
-const shedBuild = (G, kit) => {
-  shedFree(G);
-  const S = shedDim(kit), W = S.w, D = S.d, H = S.h, C = SHEDCOVER[kit.cover];
+// Die Einzelteile (Leisten, Beschläge, Rinnen) sind für ein Modell in Bastelgröße bemaßt; SHBM streckt es auf die echten Meter aus
+// 28-schuppen.js. Gruppe neu befüllen; gibt die echten Maße zurück. fein: so viel kleiner für die Vorschau im Baukasten.
+const SHBM = { xz: 3, y: 1.8 };
+const shedBuild = (G, kit, fein) => {
+  shedFree(G); G.scale.set(SHBM.xz, SHBM.y, SHBM.xz).multiplyScalar(fein || 1);
+  const S = shedDim(kit), W = S.w / SHBM.xz, D = S.d / SHBM.xz, H = S.h / SHBM.y, C = SHEDCOVER[kit.cover];
   const add = (geo, m, x, y, z) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.userData.own = 1; G.add(o); return o; };
   const box = (w, h, d, m, x, y, z) => add(new THREE.BoxGeometry(w, h, d), m, x, y, z);
   if (typeof REG !== 'undefined' && REG && REG.shedStyle === 'jp' && kit.wall === 'holz' && kit.cover === 'kawara' && kit.roof === 'sattel') {
@@ -116,9 +118,9 @@ const shedBuild = (G, kit) => {
     }
     const basin = add(new THREE.CylinderGeometry(0.09, 0.08, 0.04, 8), pebbleM, cx, 0.02, cz);
     basin.userData.own = 1;
-    const top = ry + r + 0.08;
+    const top = (ry + r + 0.08) * SHBM.y;
     G.userData.top = top; G.userData.solar = solar;
-    return { W, D, H: y0 + H, top };
+    return { W: S.w, D: S.d, H: y0 * SHBM.y + S.h, top };
   }
   const trimM = lam(kit.wall === 'blech' ? SHBC.leisteBlech : SHBC.leisteSonst), darkM = lam(SHBC.holzDunkel), stoneM = lam(SHBC.stein), zincM = lam(SHBC.zink), glassM = lam(SHBC.glas), frameM = lam(kit.col.frame), doorM = lam(kit.col.door);
   // Wände (flach ohne verrauschte Texturen im Siebdruck-Stil)
@@ -132,7 +134,7 @@ const shedBuild = (G, kit) => {
   box(W, H, D, wallM, 0, H / 2, 0);
   if (kit.wall !== 'stein') [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => box(0.06, H - 0.03, 0.06, trimM, sx * W / 2, H / 2 + 0.03, sz * D / 2));
   // Tür: einfach links, doppelt mittig; Rahmen in Fensterrahmenfarbe
-  const dw = kit.door === 'doppel' ? Math.min(0.62, W - 0.2) : 0.4, dx = kit.door === 'doppel' ? -W * 0.06 : -W * 0.18, dh = Math.min(0.85, H - 0.25), fz = D / 2 + 0.01;
+  const dw = kit.door === 'doppel' ? Math.min(0.62, W - 0.2) : 0.4, dx = kit.door === 'doppel' ? -W * 0.06 : -W * 0.18, dh = Math.min(0.98, H - 0.1), fz = D / 2 + 0.01;
   box(dw, dh, 0.02, doorM, dx, dh / 2 + 0.01, fz);
   box(dw + 0.08, 0.05, 0.03, frameM, dx, dh + 0.035, fz); box(0.04, dh, 0.03, frameM, dx - dw / 2 - 0.02, dh / 2 + 0.01, fz); box(0.04, dh, 0.03, frameM, dx + dw / 2 + 0.02, dh / 2 + 0.01, fz);
   if (kit.door === 'doppel') { box(0.015, dh - 0.02, 0.025, darkM, dx, dh / 2 + 0.01, fz + 0.01); [-1, 1].forEach((s) => add(new THREE.SphereGeometry(0.02, 8, 6), lam(SHBC.knauf), dx + s * 0.05, dh * 0.53, fz + 0.03)); }
@@ -167,7 +169,7 @@ const shedBuild = (G, kit) => {
     const g = add(gut(W + 0.2), gutM, 0, H + lo - 0.03, D / 2 + 0.11); g.rotation.z = -Math.PI / 2;
     top = H + rp + 0.03;
     for (let q = 0; q < kit.solar; q++) { const x = (q - (kit.solar - 1) / 2) * 0.28, u = 0.45; panel(Math.max(-W / 2 + 0.1, Math.min(W / 2 - 0.1, x)), H + lo + (rp - lo) * u + 0.045, D / 2 + 0.08 - (D + 0.16) * u, ang); }
-    pipe(W / 2 + 0.08, H + lo - 0.03, D / 2 + 0.11, W / 2 + 0.08, 0.98, D / 2 + 0.11); pipe(W / 2 + 0.08, 0.98, D / 2 + 0.11, W / 2 + 0.3, 0.84, 0.12);
+    pipe(W / 2 + 0.08, H + lo - 0.03, D / 2 + 0.11, W / 2 + 0.08, 0.74, D / 2 + 0.11); pipe(W / 2 + 0.08, 0.74, D / 2 + 0.11, W / 2 + 0.215, 0.57, 0.12);
   } else {
     const p = box(W + 0.16, 0.05, D + 0.16, roofM, 0, H + 0.05, 0); p.rotation.z = -0.03; t.repeat.set(1, 1);
     box(W + 0.18, 0.06, 0.03, trimM, 0, H + 0.07, D / 2 + 0.09); box(W + 0.18, 0.06, 0.03, trimM, 0, H + 0.07, -D / 2 - 0.09);
@@ -175,21 +177,21 @@ const shedBuild = (G, kit) => {
     top = H + 0.1;
     for (let q = 0; q < kit.solar; q++) { const x = (q - (kit.solar - 1) / 2) * 0.27; panel(Math.max(-W / 2 + 0.12, Math.min(W / 2 - 0.12, x)), H + 0.13, 0, 0.45); }
   }
-  if (kit.roof !== 'pult') { pipe(gx - 0.035, H - 0.02, 0.1, gx - 0.035, 0.86, 0.1); pipe(gx - 0.035, 0.86, 0.1, gx + 0.06, 0.78, 0.1); }
-  G.userData.top = top; G.userData.solar = solar;
-  return { W, D, H, top };
+  if (kit.roof !== 'pult') { pipe(gx - 0.035, H - 0.02, 0.1, gx - 0.035, 0.68, 0.1); pipe(gx - 0.035, 0.68, 0.1, gx + 0.06, 0.57, 0.1); }
+  top *= SHBM.y; G.userData.top = top; G.userData.solar = solar;
+  return { W: S.w, D: S.d, H: S.h, top };
 };
 const shedBody = new THREE.Group(); shedG.add(shedBody);
 const shedApply = () => {
   const k = kitOf(), r = shedBuild(shedBody, k); Object.assign(SHED, { w: r.W, d: r.D, h: r.H, top: r.top });
-  potG.position.set(-r.W / 2 + 0.02, 0, r.D / 2 + 0.1);
+  potG.position.set(-r.W / 2 + 0.12, 0, r.D / 2 + 0.28);
   FADERS[3].mats = fadeMats(shedG); FADERS[3].fade = 1;
   return r;
 };
 // Befestigungspunkte (Sockel) im Koordinatensystem des Schuppens: Ursprung in der Mitte am Boden, x nach rechts, z zur Tür.
 // shedPt rechnet sie mit Position (GARD.shed.x, z) und Drehung (GARD.shed.rot in Grad, Standard 0) in die Welt um. Die Lichterkette
 // (85h-strom.js) und der Wasserhahn (85i-bauen.js) fragen bei jedem Aufbau neu, damit sie dem Schuppen folgen, wenn er versetzt wird.
-const shedSock = (k) => ({ kl: [-SHED.w / 2 - 0.04, SHED.h - 0.02, SHED.d / 2 + 0.13], kr: [SHED.w / 2 + 0.04, SHED.h - 0.02, SHED.d / 2 + 0.13], kb: [-SHED.w / 2, SHED.h, SHED.d / 2 + 0.13], hn: [SHED.w / 2 - 0.3, 0.3, SHED.d / 2] })[k]; // hn: Wasserhahn an der Vorderwand rechts, unter der Werkzeugwand
+const shedSock = (k) => ({ kl: [-SHED.w / 2 - 0.12, SHED.h - 0.04, SHED.d / 2 + 0.34], kr: [SHED.w / 2 + 0.12, SHED.h - 0.04, SHED.d / 2 + 0.34], kb: [-SHED.w / 2, SHED.h, SHED.d / 2 + 0.34], hn: [SHED.w / 2 - 0.8, 0.55, SHED.d / 2] })[k]; // hn: Wasserhahn an der Vorderwand rechts, unter der Werkzeugwand
 const shedPt = (k) => { const [lx, ly, lz] = shedSock(k); return new THREE.Vector3(lx, ly, lz).applyAxisAngle(new THREE.Vector3(0, 1, 0), shedAngle()).add(new THREE.Vector3(SHED.x, 0, SHED.z)); };
 let shedKey = '';
 const shedTick = () => { const key = JSON.stringify(kitOf()); if (key === shedKey) return; shedKey = key; shedApply(); if (typeof placeProps === 'function') placeProps(); };

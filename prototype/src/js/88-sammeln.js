@@ -114,7 +114,7 @@ const newYear = (quiet) => {
     const ow = !yR ? c.plan.find((p) => !isPerennial(p.k) && p.stop == null && (p.winter || (CROP[p.k] && CROP[p.k].winter)) && p.a > 240 && endOf(p) > 350) : null;
     if (yR) c.plan = [mkPhase(yR.k, 1)];
     else if (ow) c.plan = [mkPhase(ow.k, 1, Object.assign({ winter: true, owFrom: ow.a }, ow.v ? { v: ow.v } : {}))];
-    else c.plan = fixOverlap(c.plan.map((p) => (isPerennial(p.k) ? mkPhase(p.k, 1) : mkPhase(p.k, p.a, Object.assign(p.n !== CROP[p.k].n && !/nächstes/.test(p.n) ? { n: p.n } : {}, p.stop != null ? { stop: p.stop } : {}, p.v ? { v: p.v } : {})))));
+    else c.plan = fixOverlap(c.plan.map((p) => (isPerennial(p.k) ? mkPhase(p.k, 1) : mkPhase(p.k, p.a, Object.assign(p.n !== CROP[p.k].n && !/nächstes/.test(p.n) ? { n: p.n } : {}, p.stop != null ? { stop: p.stop } : {}, p.v ? { v: p.v } : {}, p.ab ? { ab: p.ab } : {})))));
   });
   mintSpread(y);
   if (st.rotNext) { const m = st.rotNext; st.rotNext = null; if (Object.entries(m).every(([a, b]) => BEDS.some((x) => x.id === a) && BEDS.some((x) => x.id === b))) { applyRot(m); packGarden(); } }

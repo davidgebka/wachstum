@@ -19,7 +19,7 @@ const treeSpotAt = (x, z, art, ul) => {
   const L = GARD.lawn;
   if (Math.abs(x) > L.w / 2 - 0.8 || Math.abs(z + 0.2) > L.d / 2 - 0.8) return null;
   if (GARD.beds.some((b) => { const nx = b.nx || b.rows[0].length, nz = b.nz || b.rows.length; return Math.abs(b.x - x) < nx * CELL / 2 + 0.5 && Math.abs(b.z - z) < nz * CELL / 2 + 0.5; })) return null;
-  if (Math.hypot(x - GARD.shed.x, z - GARD.shed.z) < 1.4 || [GARD.heap, GARD.heap2].some((h) => h && Math.hypot(x - h.x, z - h.z) < 1)) return null;
+  if (nearShed(x, z, 0.9) || [GARD.heap, GARD.heap2].some((h) => h && Math.hypot(x - h.x, z - h.z) < 1)) return null;
   // Pflanzabstand: die ausgewachsenen Kronen dürfen sich nur wenig überlappen
   const u = ulOf(art, ul);
   if (GARD.trees.some((t) => Math.hypot(x - t.x, z - t.z) < Math.max(1.2, 0.8 * (ulOf(t.art, t.ul).R + u.R)))) return null;

@@ -37,8 +37,8 @@ REGIONS.sued = {
   // names = Namensvorschläge je Art (ohne Namen aus dem Besuchspool cats; die eigene Katze heißt Minka).
   pets: {
     arten: ['hund', 'katze'],
-    start: [{ sp: 'hund', n: 'Wolle', fur: 'schwarzweiss', size: 'mittel', ears: 'schlapp' }],
-    def: { hund: { n: 'Wolle', fur: 'schwarzweiss', size: 'mittel', ears: 'schlapp' }, katze: { n: 'Minka', fur: 'weiss' } },
+    start: [{ sp: 'hund', n: 'Wolle', fur: 'schwarzweiss', ears: 'schlapp' }],
+    def: { hund: { n: 'Wolle', fur: 'schwarzweiss', ears: 'schlapp' }, katze: { n: 'Minka', fur: 'weiss' } },
     names: { hund: ['Wolle', 'Fiete', 'Bello'], katze: ['Minka', 'Findus', 'Mohrle'] }
   },
   // Wildtiere nach Rolle (R6). schnecke: frisst nachts Schnecken, überwintert im Laubhaufen (−30 % Schneckenschaden). k = Zeichnung

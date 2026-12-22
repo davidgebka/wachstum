@@ -66,7 +66,7 @@ const hedgeHit = (HS, px, py, pz, ex, ey, ez) => {
   return false;
 };
 // Der Schuppen wirft auch Schatten: im Lichtmodell als vier Wände in Traufhöhe plus halbe Dachhöhe (Maße wie im Bild)
-const shedWalls = (px, pz) => { const s = GARD.shed; if (!s) return []; const S = shedDim(), cx = px != null ? px : s.x, cz = pz != null ? pz : s.z, x0 = cx - S.w / 2, x1 = cx + S.w / 2, z0 = cz - S.d / 2, z1 = cz + S.d / 2, h = S.h + 0.2; return [[x0, z0, x1, z0, h], [x0, z1, x1, z1, h], [x0, z0, x0, z1, h], [x1, z0, x1, z1, h]]; };
+const shedWalls = (px, pz) => { const s = GARD.shed; if (!s) return []; const S = shedDim(), cx = px != null ? px : s.x, cz = pz != null ? pz : s.z, x0 = cx - S.w / 2, x1 = cx + S.w / 2, z0 = cz - S.d / 2, z1 = cz + S.d / 2, h = S.h + 0.45; return [[x0, z0, x1, z0, h], [x0, z1, x1, z1, h], [x0, z0, x0, z1, h], [x1, z0, x1, z1, h]]; };
 const shadeAt = (y, d) => hedgeAt(y, d).concat(shedWalls());
 // Igel: überwintert im Laubhaufen oder im Laub unter einer Wildhecke, die mindestens ein Jahr steht und 1 m hoch ist (Laub am Boden)
 const hogHedge = () => (GARD.hedges || []).find((H) => H.k === 'wild' && st.year > H.y && hedgeH(H, st.year, 180) >= 1) || null;

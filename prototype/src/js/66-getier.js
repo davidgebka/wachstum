@@ -97,43 +97,44 @@ const ballT = KPAR ? kTex(80, 60, (g) => kIgelBall(g, TIERC)) : hiTex(80, 60, (g
 // ---------- Vögel (48 × 40, Boden unten, Blick nach rechts) ----------
 // Aussehen je Art (wo und wann sie vorkommt, steht im Regionen-Paket). w: Breite in Metern.
 // Merkmale: cap Kappe, bib Kehlfleck, dot Wangenfleck, mask Gesicht um den Schnabel, bar/bar2 Flügelbinden, spots Sprenkel,
-// eye Augenstreif, neck Halsfleck, nape Nackenfleck, vent Unterschwanz, bk Schnabelform (dick, lang), tl Schwanzlänge, leg Beinfarbe
+// eye Augenstreif, neck Halsfleck, nape Nackenfleck, vent Unterschwanz, bk Schnabelform (dick, lang), tl Schwanzlänge, leg Beinfarbe,
+// slim: große Arten mit schlankem Rumpf und kleinerem Kopf (sonst wirken sie wie aufgeblasene Singvögel)
 const BIRDX = {
-  amsel: { n: 'Amsel', w: 0.2 },
+  amsel: { n: 'Amsel', w: 0.24 },
   rotk: { n: 'Rotkehlchen', w: 0.15, round: 1 },
   meise: { n: 'Kohlmeise', w: 0.14 },
   spatz: { bk: 'dick', w: 0.15 },
   feldsp: { bk: 'dick', w: 0.14 },
-  star: { bk: 'lang', tl: 0.75, w: 0.19 },
+  star: { bk: 'lang', tl: 0.75, w: 0.21 },
   blaumeise: { w: 0.12, round: 1 },
-  elster: { bk: 'lang', tl: 1.9, w: 0.4 },
-  taube: { w: 0.3, round: 1 },
-  kraehe: { bk: 'lang', w: 0.38 },
+  elster: { bk: 'lang', tl: 1.9, w: 0.44, slim: 1 },
+  taube: { w: 0.32, round: 1 },
+  kraehe: { bk: 'lang', w: 0.44, slim: 1 },
   buchfink: { bk: 'dick', w: 0.15 },
   gruenfink: { bk: 'dick', w: 0.15 },
   rotschw: { w: 0.14 },
   stieglitz: { w: 0.13 },
   moench: { w: 0.14 },
   kleiber: { bk: 'lang', tl: 0.6, w: 0.14 },
-  specht: { bk: 'lang', w: 0.2 },
+  specht: { bk: 'lang', w: 0.22 },
   gimpel: { bk: 'dick', w: 0.16, round: 1 },
   bergfink: { bk: 'dick', w: 0.15 },
   zeisig: { w: 0.12 },
-  gabbiano: { bk: 'lang', tl: 1.0, w: 0.44 },
+  gabbiano: { bk: 'lang', tl: 1.0, w: 0.5, slim: 1 },
   occhiocotto: { w: 0.13, tl: 1.25 },
-  upupa: { bk: 'lang', w: 0.24, crest: 1 },
+  upupa: { bk: 'lang', w: 0.27, crest: 1 },
   gruccione: { bk: 'lang', tl: 1.35, w: 0.2 },
-  nebelkraehe: { bk: 'lang', w: 0.36 },
+  nebelkraehe: { bk: 'lang', w: 0.44, slim: 1 },
   italspatz: { bk: 'dick', w: 0.15 },
   scricciolo: { w: 0.11, round: 1, tl: 0.7 },
   uguisu: { w: 0.13, tl: 1.15 },
   mejiro: { w: 0.12, round: 1 },
-  hiyodori: { w: 0.22, tl: 1.25 },
+  hiyodori: { w: 0.26, tl: 1.25 },
   oruri: { w: 0.14 },
   kibitaki: { w: 0.13, round: 1 },
-  mukudori: { bk: 'lang', w: 0.21 },
+  mukudori: { bk: 'lang', w: 0.23 },
   kisekirei: { w: 0.15, tl: 1.35 },
-  hashibuto: { bk: 'lang', w: 0.38 }
+  hashibuto: { bk: 'lang', w: 0.46, slim: 1 }
 };
 // Farben je Art aus dem Stil-Paket, dazu Name, Größe und Formmerkmale
 const BIRD = Object.fromEntries(Object.keys(BIRDX).map((k) => [k, Object.assign({}, GETC.voegel[k], BIRDX[k])]));
@@ -250,7 +251,7 @@ const placeNest = () => {
   nestBox.visible = !!GARD.nest;
   const t = nestTree();
   if (t) { const a = Math.atan2(1, -1), r = Math.min(0.16, 0.035 + 0.009 * t.s.age) + 0.05, y = Math.max(0.6, ulOf(t.art, t.ul).stem * 0.8); nestBox.position.set(t.x + Math.sin(a) * r, y, t.z + Math.cos(a) * r); nestBox.rotation.set(0, a, 0); }
-  else { nestBox.position.set(SHED.x + 0.26 * SHED.w, 0.72, SHED.z + SHED.d / 2 + 0.07); nestBox.rotation.set(0, 0, 0); }
+  else { nestBox.position.set(SHED.x + 0.26 * SHED.w, 1.65, SHED.z + SHED.d / 2 + 0.12); nestBox.rotation.set(0, 0, 0); }
   const r = nestBox.rotation.y; NEST.nx = Math.sin(r); NEST.nz = Math.cos(r); NEST.x = nestBox.position.x + NEST.nx * 0.09; NEST.y = nestBox.position.y + 0.12; NEST.z = nestBox.position.z + NEST.nz * 0.09;
 };
 // ---------- Futterhaus ----------
@@ -263,20 +264,20 @@ const feedSeason = (d) => d >= seas('futterVon') || d <= seas('futterBis');
 const feedFull = (d) => !!GARD.feeder && feedSeason(d) && st.feed != null && absDay(d) - st.feed >= 0 && absDay(d) - st.feed < FEEDT;
 const feeder = new THREE.Group(); propsG.add(feeder); feeder.visible = false;
 const feedSeed = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.022, 0.17), lam(GETC.futterKorn));
-const feedPole = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.025, 1.1, 8), lam(GETC.futterPfahl));
+const feedPole = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.025, 1.5, 8), lam(GETC.futterPfahl));
 const feedRope = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.42, 4), lam(GETC.futterSeil));
 { const wood = lam(GETC.futterHolz), dark = lam(GETC.futterDunkel);
   feeder.add(new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.025, 0.24), wood));
   [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => { const q = new THREE.Mesh(new THREE.BoxGeometry(0.015, 0.13, 0.015), dark); q.position.set(a * 0.1, 0.075, b * 0.1); feeder.add(q); });
   [-1, 1].forEach((sg) => { const r = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.018, 0.18), dark); r.position.set(0, 0.175, sg * 0.068); r.rotation.x = sg * 0.6; feeder.add(r); });
-  feedSeed.position.y = 0.022; feeder.add(feedSeed); feedPole.position.y = -0.55; feeder.add(feedPole); feedRope.position.y = 0.4; feeder.add(feedRope); }
+  feedSeed.position.y = 0.022; feeder.add(feedSeed); feedPole.position.y = -0.75; feeder.add(feedPole); feedRope.position.y = 0.4; feeder.add(feedRope); }
 const FEED = { x: 0, y: 0, z: 0 }; // Mitte der Futterfläche
 const feedTree = () => { const nt = nestTree(); return GARD.trees.find((q) => q !== nt) || nt; };
 const placeFeeder = (d) => {
   feeder.visible = !!GARD.feeder; feedSeed.visible = feedFull(d);
   const t = feedTree();
   if (t) { const a = t === nestTree() ? Math.atan2(-1, 1) : Math.atan2(1, 1), y = Math.max(1.0, ulOf(t.art, t.ul).stem * 0.95); feeder.position.set(t.x + Math.sin(a) * 0.42, y, t.z + Math.cos(a) * 0.42); feedPole.visible = false; feedRope.visible = true; }
-  else { feeder.position.set(SHED.x - SHED.w / 2 - 0.1, 1.1, SHED.z + SHED.d / 2 + 0.35); feedPole.visible = true; feedRope.visible = false; }
+  else { feeder.position.set(SHED.x - SHED.w / 2 - 0.3, 1.5, SHED.z + SHED.d / 2 + 0.6); feedPole.visible = true; feedRope.visible = false; }
   FEED.x = feeder.position.x; FEED.y = feeder.position.y + 0.035; FEED.z = feeder.position.z;
 };
 const twigG = new THREE.Group(); propsG.add(twigG); let twigKey = '';
@@ -433,7 +434,7 @@ const perchPick = (B) => {
 };
 const perchGo = (B, t, wait) => { const q = perchFor(B); flyTo(B, t, q[0], q[1], q[2], (tt) => { B.st = 'perch'; B.at = q[3]; B.next = tt + wait(); }); };
 const perches = () => {
-  const o = [[BARREL.x + 0.12, GARD.ups && GARD.ups.tank500 ? 0.94 : 0.8, BARREL.z], [SHED.x, SHED.top, SHED.z + 0.15], [GARD.heap.x - 0.3, 0.655, GARD.heap.z + 0.41], [GARD.heap.x + 0.3, 0.655, GARD.heap.z + 0.41]];
+  const o = [[BARREL.x + 0.12, GARD.ups && GARD.ups.tank500 ? 1.13 : 0.96, BARREL.z], [SHED.x, SHED.top, SHED.z + 0.15], [GARD.heap.x - 0.3, 0.655, GARD.heap.z + 0.41], [GARD.heap.x + 0.3, 0.655, GARD.heap.z + 0.41]];
   BEDS.forEach((b) => o.push([b.x + b.w * 0.3, b.h + 0.02, b.z + b.d / 2 + 0.035], [b.x - b.w * 0.35, b.h + 0.02, b.z - b.d / 2 - 0.035]));
   if (GARD.nest) o.push([nestBox.position.x, nestBox.position.y + 0.25, nestBox.position.z]);
   if (GARD.bath) { const d = Math.floor(st.day); if (bathFull(d)) o.push([GARD.bath.x + 0.17, 0.47, GARD.bath.z, 'bath'], [GARD.bath.x - 0.12, 0.47, GARD.bath.z + 0.12, 'bath']); }

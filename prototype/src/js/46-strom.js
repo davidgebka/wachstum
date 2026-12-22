@@ -33,7 +33,7 @@ const consNeed = (k, d, wat) => {
 };
 // Anteil der Sonne, der das Dach erreicht (Bäume und Hecken werfen Schatten), je Lichttag gewichtet nach Sonnenhöhe
 const roofShade = (d) => {
-  const k = kitOf(), S = shedDim(k), px = GARD.shed.x, pz = GARD.shed.z, py = S.h + 0.25, sun = sunSamples(d), TL = treeAt(d), HS = hedgeAt(st.year, d);
+  const k = kitOf(), S = shedDim(k), px = GARD.shed.x, pz = GARD.shed.z, py = S.h + 0.45, sun = sunSamples(d), TL = treeAt(d), HS = hedgeAt(st.year, d);
   let all = 0, lit = 0;
   sun.forEach(([, , sx, sy, sz]) => { all += sy; for (let u = 0; u < TL.length; u++) { const tr = TL[u], rr = tr[3]; if (rr <= 0) continue; const cx = tr[0] - px, cy = tr[2] - py, cz = tr[1] - pz, t = cx * sx + cy * sy + cz * sz; if (t > 0 && cx * cx + cy * cy + cz * cz - t * t < rr * rr) return; } if (HS.length && hedgeHit(HS, px, py, pz, sx, sy, sz)) return; lit += sy; });
   return all ? lit / all : 1;

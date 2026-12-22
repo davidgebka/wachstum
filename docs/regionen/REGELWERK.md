@@ -97,7 +97,7 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Das Schema dazu ste
 | `shed` | ja, eigener Wert | Baukasten der Hütte: erlaubte Teile, Farben, Startbau `kit` |
 | `shedStyle` | freiwillig | Eigenes Hüttenmodell |
 | `house` | ja, eigener Wert | Wohnhaus und Gelände am Rand (`terraceY`/`terraceD` Terrasse, `porchY`/`porchD` Veranda) |
-| `pergola` | freiwillig | Pergola |
+| `pergola` | freiwillig | Pergola; `zN` = Abstand der Mitte vom Nordrand in m |
 | `anker` | ab F4 | Woran Lichterketten hängen dürfen, `max` = größte Länge in m |
 | `edge` | ja, darf erben | Einfassung am Gartenrand |
 | `edgeSides` | freiwillig | Seiten mit Einfassung |

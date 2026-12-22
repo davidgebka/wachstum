@@ -217,7 +217,7 @@ test('Große Werkzeuge holt die Figur aus dem Schuppen, Kleinzeug trägt sie am 
   await page.evaluate(() => window.__api.cmd('act', 'comp', 'III'));
   await page.click('#czTools [data-tool=comp]');
   const to = await page.evaluate(() => window.__api.bedXY(0)); await page.mouse.click(to.x, to.y);
-  const shed = await page.evaluate(() => window.__api.tx((o) => ({ x: o.GARD.shed.x - 0.18, z: o.GARD.shed.z + 0.9 })));
+  const shed = await page.evaluate(() => window.__api.tx((o) => ({ x: o.GARD.shed.x - 0.18 * o.SHED.w, z: o.GARD.shed.z + o.SHED.d / 2 + 0.6 })));
   const end = await page.evaluate(() => window.__fig().end);
   expect(Math.hypot(end[0] - shed.x, end[1] - shed.z)).toBeLessThan(0.4);
   expect(await page.evaluate(() => window.__api.carry())).toBeNull();

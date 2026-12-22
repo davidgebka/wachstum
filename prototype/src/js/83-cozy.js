@@ -209,6 +209,7 @@ const czSeeds = (c, d) => {
   const p = phaseOf(c, d), fut = c.plan.filter((q) => q.a > d), fd = Math.floor(d);
   let h = '';
   if (fut.length) h += '<div class="czPlan">' + fut.map((q) => '<span>' + nmK(q.k) + ' ab ' + fmt(q.a) + '<button data-act="czUn" data-i="' + c.plan.indexOf(q) + '" aria-label="' + nmK(q.k) + ' streichen">×</button></span>').join('') + '</div>';
+  if (p && !czPick) { const r = abstRow(c, c.plan.indexOf(p), true); if (r) h += '<div class="czAbst"><span>Abstand im Beet</span>' + r + '</div>'; }
   if (!czPick) return h + '<div class="czRow"><button class="czBig" data-act="czPick">' + (p ? 'Was danach?' : 'Säen und pflanzen') + '</button>' + (p && !isPerennial(p.k) ? '<button class="btn ghost" data-act="czClear">Abräumen</button>' : '') + '</div>';
   // die Tüten liegen unten im Garten (seedSheet), das Feld bleibt dabei im Bild
   return h + '<div class="note czSeedHint">Die Samentüten liegen unten im Garten.</div>';
@@ -242,16 +243,16 @@ const heart = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true
 const FX = { net: heart, cover: heart, empty: heart, mend: heart, poop: heart, twigs: heart, nest: heart, water: drop, spray: drop, comp: heart, leaf: heart, slug: heart, fleece: heart, tie: heart, cut: heart, plant: sprout, pile: heart, turn: heart };
 const bedSpot = (b) => ({ x: b.x, z: b.z });
 const heapSpot = () => ({ x: GARD.heap.x, z: GARD.heap.z });
-const shedSpot = () => ({ x: SHED.x - 0.18 * SHED.w, z: SHED.z + SHED.d / 2 + 0.5 });
+const shedSpot = () => ({ x: SHED.x - 0.18 * SHED.w, z: SHED.z + SHED.d / 2 + 0.6 });
 const pileSpot = () => ({ x: GARD.heap.x + 0.75, z: GARD.heap.z + 0.05 });
-const nestSpot = () => { const t = nestTree(); return t ? { x: t.x + 0.3, z: t.z + 0.3 } : shedSpot(); };
+const nestSpot = () => { const t = nestTree(); return t ? { x: t.x + 0.4, z: t.z + 0.4 } : shedSpot(); };
 const nmSay = (k) => (REG.cropNames && REG.cropNames[k]) || nmK(k);
 const listKSay = (a) => { const sep = REG.listSep || ' und '; return a.length <= 1 ? (a[0] || '') : a.slice(0, -1).join(', ') + sep + a[a.length - 1]; };
 const pickSay = (kg0, ks) => sayV('pick', (st.lupe ? kg(kg0) + ' kg ' : '') + listKSay(ks.map(nmSay)));
 // ernten: was reif ist, kommt in den Korb
 const czHarvestBed = (b) => czPickShow(b);
 const czRun = (t) => {
-  const b = t.b >= 0 ? BEDS[t.b] : t.bs ? bedById(t.bs[0]) : null, bid = t.bs ? t.bs.join(',') : b ? b.id : '', spot = b ? bedSpot(b) : t.act === 'empty' || t.act === 'mend' ? { x: BARREL.x - 0.3, z: BARREL.z + 0.5 } : t.act === 'turn' ? heapSpot() : t.act === 'pile' ? pileSpot() : t.act === 'nest' ? nestSpot() : t.pre ? shedSpot() : null;
+  const b = t.b >= 0 ? BEDS[t.b] : t.bs ? bedById(t.bs[0]) : null, bid = t.bs ? t.bs.join(',') : b ? b.id : '', spot = b ? bedSpot(b) : t.act === 'empty' || t.act === 'mend' ? { x: BARREL.x - 0.2, z: BARREL.z + 0.8 } : t.act === 'turn' ? heapSpot() : t.act === 'pile' ? pileSpot() : t.act === 'nest' ? nestSpot() : t.pre ? shedSpot() : null;
   if (t.act === 'harvest') { czHarvestBed(b); return; }
   if (t.act === 'harvestT') { const tt = treeById(t.tr); if (tt) czPickShow(tt); return; }
   if (treeTask(t)) { const was = st.done[t.key] != null, tt = treeById(t.tr), ta = t.act.split(':')[1]; CMD.task(t.key, t.t, '', t.act, t.tr); if (!was) figDo(tt ? treeSpot(tt) : null, ta === 'waterT' ? 'water' : 'kneel', TLINE[ta] || sayV('done'), heart, 'T' + ta); return; }

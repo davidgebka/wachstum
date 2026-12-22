@@ -4,7 +4,7 @@
 // Die Größe muss zum Platz passen (Beete, Bäume, Teich, Weg daneben).
 const BKC = STYLE.g('bauten'); // Farben der Vorschau im Stil-Paket (00d-stil-bauten.js)
 const shedFits = (size) => {
-  const S = SHEDSIZE[size], x0 = GARD.shed.x - S.w / 2 - 0.05, x1 = GARD.shed.x + S.w / 2 + 0.62, z0 = GARD.shed.z - S.d / 2 - 0.05, z1 = GARD.shed.z + S.d / 2 + 0.05;
+  const S = SHEDSIZE[size], x0 = GARD.shed.x - S.w / 2 - 0.15, x1 = GARD.shed.x + S.w / 2 + 1.05, z0 = GARD.shed.z - S.d / 2 - 0.15, z1 = GARD.shed.z + S.d / 2 + 0.15;
   const hit = (cx, cz, hw, hd) => cx + hw > x0 && cx - hw < x1 && cz + hd > z0 && cz - hd < z1;
   if (BEDS.some((b) => hit(b.x, b.z, b.w / 2 + 0.04, b.d / 2 + 0.04))) return false;
   if (GARD.trees.some((t) => hit(t.x, t.z, 0.15, 0.15))) return false;
@@ -23,7 +23,7 @@ const shedKitDialog = (tab0) => { // tab0: Reiter zum Öffnen, z. B. 'ausbau' (S
   const tankCol = (typeof isCistern !== 'undefined' && isCistern) ? (prp.cistern || '#cfc3a8') : (prp.barrel || BKC.vorschauTonne);
   const tank = new THREE.Mesh(tankGeo, lam(tankCol)); sc.add(tank);
   const gebaut = () => { dlg.close(); if (GARD.build) toast(buildLine(GARD.build)); }; // Auftrag erteilt: Fenster zu, der Stand steht in der Meldung
-  const redraw = () => { const r = shedBuild(G, kit); tank.position.set(r.W / 2 + 0.36, (typeof isCistern !== 'undefined' && isCistern) ? 0.36 : 0.4, 0.1); };
+  const redraw = () => { const r = shedBuild(G, kit, 1 / 3); tank.scale.setScalar(TONK / 3); tank.position.set((r.W / 2 + 0.65) / 3, ((typeof isCistern !== 'undefined' && isCistern) ? 0.36 : 0.4) * TONK / 3, 0.1); };
   const seg = (id, items, cur) => '<div class="cseg" id="' + id + '" role="group">' + items.map(([v, t]) => '<button data-v="' + v + '" aria-pressed="' + (v === cur) + '">' + t + '</button>').join('') + '</div>';
   const row = (lab, k, items) => '<div class="chrRow"><span>' + lab + '</span><div class="chrOpts">' + items.map(([v, t, off]) => '<button class="chipb" data-k="' + k + '" data-v="' + v + '" aria-pressed="' + (kit[k] === v) + '"' + (off ? ' disabled title="' + esc(off) + '"' : '') + '>' + t + '</button>').join('') + '</div></div>';
   // Farben je Teil ohne Doppelte: verglichen wird, was zu sehen ist (nach der Palette), nicht der Eintrag im Paket

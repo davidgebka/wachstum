@@ -7,7 +7,7 @@ REGDEF.lig = (S) => ({
   trees: ['olive', 'feige', 'zitrone', 'birne'],
   crops: ['T', 'b', 'a', 'f', 'e', 'r', 'o', 'p', 'Y', 'U', 'I', 'H', 'B', 'A', 'S', 'E', 'C', 'Z', 'L', 'D', 'N', 'J', 'M', 'R', 't', 's', 'm'],
   waterVessel: 'cistern',
-  pergola: { x: 2.55, z: -1.95, y: 0.34, w: 2.9, d: 1.5, h: 1.85, wood: '#8c5432', leaf: '#3d862c', leaf2: '#9a9690' },
+  pergola: { x: 3.9, zN: 1.15, y: 0.34, w: 4.2, d: 2, h: 2.3, wood: '#8c5432', leaf: '#3d862c', leaf2: '#9a9690' },
   labels: {
     tank: 'Zisterne (Cisterna)', tankPl: 'Zisternen',
     tankCrack: ' Die Zisterne hat einen Riss im Putz.',
@@ -19,30 +19,30 @@ REGDEF.lig = (S) => ({
   // auf die untere Arbeits-Terrasse mit 4 schmalen Parallelbeeten, Schieferweg, Olive, Zitrone & Feige.
   g0: () => ({
     name: 'Orto sulla fascia',
-    lawn: { w: 10.2, d: 5.2 },
+    lawn: { w: 14, d: 8 },
     loc: 'castellaro',
     trees: [
-      Object.assign(olive0(), { x: -4.2, z: 0.45 }),
-      Object.assign(lemon0(), { x: 3.75, z: -0.4 })
+      Object.assign(olive0(), { x: 5.6, z: 1.6 }),
+      Object.assign(lemon0(), { x: 5.2, z: -0.7 })
     ],
     shed: {
-      x: -3.65, z: 1.5,
+      x: -5.1, z: 0,
       kit: { size: 'mittel', wall: 'stein', roof: 'sattel', cover: 'ziegel', door: 'einfach', win: 'gross', col: { wall: '#f0c49b', roof: '#d45c2a', door: '#3d6597', frame: '#3d6597' }, solar: 0 }
     },
-    heap: { x: -3.95, z: -0.45 },
+    heap: { x: -6.2, z: 3.1 },
     // kein heap2 — schlanke Terrasse!
     // Rustikale Schiefer-/Naturstein-Trittplatten: Hauptachse zwischen den Beeten + Stichweg zur Treppe
     paths: [
-      [-0.15, 0.45, 7.6, 0.56],
-      [-0.15, -0.45, 0.78, 1.35]
+      [-0.6, 1.85, 11, 0.7],
+      [-0.15, 0.35, 0.95, 2.5]
     ],
     beds: [
-      { id: 'I', name: 'Basilico & Pomodori', x: -1.85, z: -0.45, type: 'boden', border: 'stein', h: 0.05, wc: 56, n0: 9, minr: 0.06, rows: ['TTT.TT', 'bTb.bT', 'eb..be'] },
-      { id: 'II', name: 'Carciofi, Zucchini & Fico d\'India', x: 1.55, z: -0.45, type: 'boden', border: 'stein', h: 0.05, wc: 58, n0: 8, minr: 0.06, rows: ['a.Y.YY', 'ZZ..rr', 'e.p.mm'] }
+      { id: 'I', name: 'Basilico & Pomodori', x: -1.75, z: 0.35, type: 'boden', border: 'stein', h: 0.05, wc: 56, n0: 9, minr: 0.06, rows: ['TTT.TT', 'bTb.bT', 'eb..be'] },
+      { id: 'II', name: 'Carciofi, Zucchini & Fico d\'India', x: 1.75, z: 0.35, type: 'boden', border: 'stein', h: 0.05, wc: 58, n0: 8, minr: 0.06, rows: ['a.Y.YY', 'ZZ..rr', 'e.p.mm'] }
     ],
     deko: [
-      { id: 'dk_lig1', k: 'holzbank', x: 2.55, z: -2.35, y: 0.34, r: 0 },
-      { id: 'dk_lig2', k: 'metalltisch', x: 2.55, z: -1.7, y: 0.34, r: 0 }
+      { id: 'dk_lig1', k: 'holzbank', x: 3.9, z: -3.6, y: 0.34, r: 0 },
+      { id: 'dk_lig2', k: 'metalltisch', x: 3.9, z: -2.7, y: 0.34, r: 0 }
     ]
   }),
   // Früheres, milderes Saatfenster am Mittelmeer: Herbst-/Wintergemüse & langer Frühling
@@ -65,8 +65,8 @@ REGDEF.lig = (S) => ({
   // Haustiere (Liguriens Spitzenreiter-Name Lucky, Katzen-Auswahl Moka/Nina/Coco)
   pets: {
     arten: ['hund', 'katze'],
-    start: [{ sp: 'hund', n: 'Lucky', fur: 'braun', size: 'mittel', ears: 'steh' }],
-    def: { hund: { n: 'Lucky', fur: 'braun', size: 'mittel', ears: 'steh' }, katze: { n: 'Nina', fur: 'weiss' } },
+    start: [{ sp: 'hund', n: 'Lucky', fur: 'braun', ears: 'steh' }],
+    def: { hund: { n: 'Lucky', fur: 'braun', ears: 'steh' }, katze: { n: 'Nina', fur: 'weiss' } },
     names: { hund: ['Lucky', 'Luna', 'Argo', 'Leo', 'Kira', 'Jack'], katze: ['Nina', 'Coco', 'Oreste', 'Peppino', 'Tigra', 'Briciola'] }
   },
   // Hütte: warmer Kalkputz / Ocker-Bruchstein, echtes Terrakotta-Dach (#d45c2a), grüne Fensterläden
@@ -83,7 +83,7 @@ REGDEF.lig = (S) => ({
   view: { az: 135 }, // Startkamera: Blickrichtung mit freier Sicht auf die Beete
   edge: 'keine',
   house: {
-    kind: 'lig', terraceY: 0.34, terraceD: 1.70
+    kind: 'lig', terraceY: 0.34, terraceD: 2.4
   },
   style: 'papier',
   // Kein Rasen in Ligurien: trockene Mittelmeer-Erde mit Kalkstein-Schotter und flachen Naturstein-Trittplatten

@@ -115,7 +115,7 @@ test('Alter Spielstand bekommt einmalig den neuen Standardgarten', async ({ page
     acts: [{ t: 'comp', b: 'I', d: 120, y: 2026 }], jour: [{ t: 'note', d: 100, y: 2026, txt: 'bleibt' }], st: { year: 2026, goals: { korb: 1 }, mode: 'cozy' } };
   const errors = await open(page, { before: (p) => p.addInitScript((v) => { if (!sessionStorage.getItem('x')) { localStorage.setItem('wachstum-prototyp-v1', v); sessionStorage.setItem('x', '1'); } }, JSON.stringify(old)) });
   const r = await page.evaluate(() => window.__api.tx((o) => ({ lawn: o.GARD.lawn, beds: o.GARD.beds.map((b) => b.name), heap2: !!o.GARD.heap2, trees: o.GARD.trees.length })));
-  expect(r.lawn).toEqual({ w: 9.6, d: 6 });
+  expect(r.lawn).toEqual({ w: 14, d: 9 }); // der Testgarten (9,6 × 6 m) wächst beim Laden mit (Etappe F2)
   expect(r.beds).toContain('Gemüsebeet West');
   expect(r.heap2).toBe(true); expect(r.trees).toBe(2);
   await expect(page.locator('#toast')).toContainText('Neuer Standardgarten');

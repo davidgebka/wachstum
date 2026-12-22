@@ -12,7 +12,7 @@ Object.assign(STYLE.stile.klassisch, {
     sonneAbstand: 8, vorschauHemi: 0.62, vorschauSonne: 0.5, vorschauSonnePos: [2, 4, 3],
     // Schatten: 'blob' = gemalte Flecken (heutiger Look), 'karte' = echte, weiche Schattenkarte der Sonne (mit r128-Korrektur).
     // Karte: Größe in Pixeln, Weichheit (PCF-Radius), Bias, Normalbias, halbe Kantenlänge des Bereichs in m, nah/fern, Neuzeichnen jedes n-te Bild
-    schattenArt: 'blob', karteGroesse: 2048, karteRadius: 1.25, karteBias: -0.00025, karteNormalBias: 0.04, karteFeld: 8, karteNah: 1, karteFern: 40, karteAlle: 1,
+    schattenArt: 'blob', karteGroesse: 2048, karteRadius: 1.25, karteBias: -0.00025, karteNormalBias: 0.04, karteFeld: 11, karteNah: 1, karteFern: 40, karteAlle: 1,
     // Karte nur bei Änderung neu zeichnen (C3-2): Sonne um mehr als karteSonne (Bogenmaß) bewegt, Körper bewegt, Bildtafeln geändert; sonst höchstens alle karteAlle Bilder.
     // Bewegte Tafeln (Figur, Tiere) lösen höchstens alle karteWeich Bilder aus. karteAlle = 1 zeichnet jedes Bild (heutiges Verhalten).
     karteSonne: 0.003, karteWeich: 4,

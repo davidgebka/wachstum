@@ -12,19 +12,59 @@ const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'
 // Wege: [x, z, Länge in x, Länge in z, Drehung in Grad von +x nach +z]
 // Der Standardgarten kommt aus dem Paket der Region (REG.g0); fehlt es, gilt dieser hier.
 const G00 = () => ({
-  lawn: { w: 9.6, d: 6 }, loc: REG.loc0,
-  trees: [Object.assign(tree0(), { x: 2.95, z: -1.45 })], shed: { x: 2.1, z: 0.55 }, heap: { x: -4.05, z: 1.95 },
-  paths: [[-0.95, -0.55, 0.55, 3.25], [0.55, 0.85, 3.55, 0.52]],
+  lawn: { w: 14, d: 9 }, loc: REG.loc0,
+  trees: [Object.assign(tree0(), { x: 0.6, z: -2.7 })], shed: { x: 4.4, z: -2.2 }, heap: { x: -6.1, z: 3.3 },
+  paths: [[-1.9, 0.1, 0.7, 4.6], [1.45, 0.1, 6.1, 0.7]],
   beds: [
-    { id: 'I', name: 'Gemüsebeet', x: -2.45, z: -1.65, type: 'boden', h: 0.14, rows: ['SS.ZC', 'BB.KK', 'TT.bb'] },
-    { id: 'II', name: 'Erdbeeren & Lauch', x: -2.45, z: 0.45, type: 'boden', h: 0.14, wc: 55, n0: 7, minr: 0.07, rows: ['RR.RR', 'LL.MM', 'PP..Q'] }
+    { id: 'I', name: 'Gemüsebeet', x: -3.6, z: -1.6, type: 'boden', h: 0.14, rows: ['SS.ZC', 'BB.KK', 'TT.bb'] },
+    { id: 'II', name: 'Erdbeeren & Lauch', x: -3.6, z: 0.9, type: 'boden', h: 0.14, wc: 55, n0: 7, minr: 0.07, rows: ['RR.RR', 'LL.MM', 'PP..Q'] }
   ],
   deko: [
-    { id: 'dk_sued1', k: 'holzbank', x: 3.15, z: 1.85, r: 0 }
+    { id: 'dk_sued1', k: 'holzbank', x: 3.2, z: 1.9, r: 0 }
   ]
 });
+// ---------- Maßstab (Etappe F2) ----------
+// GARD.mass sagt, nach welchem Maßstab ein Garten angelegt ist. Bis v0.31 (ohne mass) waren Figur, Schuppen und Möbel auf ein Drittel
+// verkleinert. Solche Gärten wachsen beim Laden einmal mit: Das Grundstück wird etwa anderthalbmal so lang und breit, alles rückt im
+// gleichen Verhältnis auseinander, Beete, Bäume und Pflanzen selbst bleiben, wie sie sind. Was mit dem großen Schuppen kollidiert, weicht aus.
+const MASS = 2, LAWNMAX = 20;
+const growGard = (g) => {
+  const W0 = g.lawn.w, D0 = g.lawn.d, h5 = (v) => Math.round(v * 2) / 2, r2 = (v) => Math.round(v * 20) / 20;
+  const W = Math.max(W0, Math.min(LAWNMAX, h5(Math.max(7, W0 * 1.46)))), D = Math.max(D0, Math.min(LAWNMAX, h5(Math.max(6, D0 * 1.5))));
+  const lig = REG.house && REG.house.kind === 'lig', n0 = -0.2 - D0 / 2, n1 = -0.2 - D / 2, t0 = lig ? 1.7 : 0, t1 = lig ? REG.house.terraceD || 2.4 : 0;
+  // Nord-Süd: in Ligurien wird die Terrasse am Nordrand für sich gestreckt, damit oben oben bleibt
+  const mz = (z) => { const u = z - n0; return r2(t0 && u <= t0 ? n1 + u * t1 / t0 : n1 + t1 + (u - t0) * (D - t1) / (D0 - t0)); }, mx = (x) => r2(x * W / W0);
+  const mv = (o) => { if (o) { o.x = mx(o.x); o.z = mz(o.z); } };
+  g.beds.concat(g.trees, [g.shed, g.heap, g.heap2, g.pond, g.bath, g.dogCorner, g.scare]).forEach(mv);
+  const deko = Array.isArray(g.deko) ? g.deko.filter((o) => o && Number.isFinite(o.x) && Number.isFinite(o.z)) : [];
+  deko.forEach((o) => { if (!lig && o.y > 0) { o.x = mx(o.x); o.z = r2(n1 + (o.z - n0) * 1.75); o.y = r2(o.y * 1.75); } else mv(o); }); // auf der Veranda (Japan)
+  if (g.paths) g.paths = g.paths.map((p) => { const lang = p[2] >= p[3], q = [mx(p[0]), mz(p[1]), r2(p[2] * (lang ? W / W0 : 1.25)), r2(p[3] * (lang ? 1.25 : D / D0))]; if (p[4]) q.push(p[4]); return q; });
+  g.lawn = { w: W, d: D };
+  // Platz schaffen: Schuppen zuerst, dann der Rest. Jedes Stück nimmt den freien Platz, der seinem alten am nächsten liegt.
+  const POND0 = { klein: [1.4, 1.0], mittel: [2.0, 1.4], gross: [2.6, 1.8] }, DR = { holzbank: 0.8, brunnen: 0.6, metalltisch: 0.55 }, S = SHEDSIZE[(g.shed.kit || {}).size] || SHEDSIZE.mittel;
+  const box = (o, hw, hd) => [o.x - hw, o.x + hw, o.z - hd, o.z + hd], at = (b, x, z) => [x + b[0], x + b[1], z + b[2], z + b[3]];
+  const hit = (a, b, m) => a[0] < b[1] + m && a[1] > b[0] - m && a[2] < b[3] + m && a[3] > b[2] - m;
+  const fest = g.beds.map((b) => box(b, (b.nx || (b.rows ? b.rows[0].length : 4)) * CELL / 2, (b.nz || (b.rows ? b.rows.length : 3)) * CELL / 2)).concat(g.trees.map((t) => box(t, 0.3, 0.3)));
+  const wege = (g.paths || []).filter((p) => !p[4]).map((p) => [p[0] - p[2] / 2, p[0] + p[2] / 2, p[1] - p[3] / 2, p[1] + p[3] / 2]);
+  const setzen = (o, b, m, frei) => { // b: Umriss um den Mittelpunkt, m: Mindestabstand, frei: Wege freihalten
+    if (!o) return; let best = null, bv = Infinity;
+    const wert = (x, z) => { const q = at(b, x, z), oben = t1 ? n1 + t1 : -Infinity;
+      if (q[0] < -W / 2 + 0.1 || q[1] > W / 2 - 0.1 || q[2] < n1 + 0.1 || q[3] > n1 + D - 0.1) return Infinity;
+      if (t1 && q[2] < oben + 0.3 && q[3] > oben - 0.2) return Infinity; // nicht auf der Mauerkante
+      return fest.some((f) => hit(q, f, m)) ? Infinity : Math.hypot(x - o.x, z - o.z) + (frei && wege.some((w) => hit(q, w, 0)) ? 2.5 : 0); };
+    if (wert(o.x, o.z) > 0) { for (let x = -W / 2; x <= W / 2; x += 0.25) for (let z = n1; z <= n1 + D; z += 0.25) { const v = wert(x, z); if (v < bv) { bv = v; best = [x, z]; } } if (best) { o.x = r2(best[0]); o.z = r2(best[1]); } }
+    fest.push(at(b, o.x, o.z));
+  };
+  const ub = g.ups || {};
+  setzen(g.shed, [-S.w / 2 - (ub.bench ? 0.75 : 0.15), S.w / 2 + (ub.tank500 ? 1.15 : 1.05), -S.d / 2 - 0.15, S.d / 2 + 0.7], 0.3, true); // vor der Tür bleibt Platz
+  const rund = (r, r1) => [-r, r, -(r1 || r), r1 || r];
+  if (g.pond) setzen(g.pond, rund(POND0[g.pond.size][0] / 2, POND0[g.pond.size][1] / 2), 0.2, true);
+  setzen(g.heap, g.pile ? [-0.45, 1.1, -0.45, 0.45] : rund(0.45), 0.2, true); setzen(g.heap2, rund(0.45), 0.2, true);
+  [g.scare, g.bath].forEach((o) => setzen(o, rund(0.25), 0.15, true)); setzen(g.dogCorner, rund(0.42), 0.1, true);
+  deko.forEach((o) => { if (!(o.y > 0)) setzen(o, rund(DR[o.k] || 0.42, o.k === 'holzbank' && !(o.r % 2) ? 0.4 : 0), 0.05, true); });
+};
 // Tests können für Süddeutschland einen festen Garten vorgeben (tests/helpers.js), damit ein neuer Startgarten keine Rechenwerte verschiebt.
-const G0 = () => (window.__testGarten && REGK === 'sued' ? JSON.parse(JSON.stringify(window.__testGarten)) : REG.g0 ? REG.g0(G00) : G00());
+const G0 = () => (window.__testGarten && REGK === 'sued' ? JSON.parse(JSON.stringify(window.__testGarten)) : Object.assign(REG.g0 ? REG.g0(G00) : G00(), { mass: MASS }));
 const HOT = window.claude?.hot?.data || {};
 let GARD = HOT.gard ? JSON.parse(JSON.stringify(HOT.gard)) : G0();
 const BEDS = [], cells = [];
@@ -73,7 +113,8 @@ const sanGard = () => {
     if (!o.rows && !o.cells) { o.nx = 4; o.nz = 3; o.cells = []; }
     return o;
   });
-  if (!g.beds.length) g.beds = d.beds;
+  if (!g.beds.length) { g.beds = d.beds; if (d.mass) g.mass = d.mass; }
+  if (g.mass !== MASS) { growGard(g); g.mass = MASS; }
   GARD = g;
 };
 const buildModel = () => {

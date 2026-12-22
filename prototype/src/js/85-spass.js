@@ -175,7 +175,7 @@ let crateCoz = null, czErr = 0;
 const czFrame = () => {
   const cz = isCozy(); if (cz !== crateCoz) { crateCoz = cz; crate.visible = cz; tutShow(); }
   if (!cz) return;
-  const [kx, kz] = rastShed(0.32 * SHED.w, SHED.d / 2 + 0.26); crate.position.set(kx, 0, kz); crate.rotation.y = shedAngle(); // wandert mit dem Schuppen
+  const [kx, kz] = rastShed(0.36 * SHED.w, SHED.d / 2 + 0.36); crate.position.set(kx, 0, kz); crate.rotation.y = shedAngle(); // wandert mit dem Schuppen
   updKorb(); rgTick(); tutTick();
 };
 

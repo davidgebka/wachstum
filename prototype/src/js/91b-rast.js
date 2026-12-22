@@ -15,27 +15,27 @@ const rastStorm = (d) => { const q = dI(d); return !!(WX.storm && WX.storm[q]) |
 const rastShed = (lx, lz) => { const a = shedAngle(), c = Math.cos(a), s = Math.sin(a); return [SHED.x + lx * c + lz * s, SHED.z - lx * s + lz * c]; };
 // Sitzmöbel: Sitzpunkt auf der Vorderkante, gedreht wie das Möbel (dk.r in Vierteldrehungen, vorn ist +z), Sitzhöhe je Möbel und Region.
 // Die Figur geht zu einem freien Feld davor und setzt sich erst dort hin. Ist davor kein Platz (Bank dicht am Beet), gilt der Sitz als unerreichbar.
-const SEATH = { holzbank: { sued: 0.37, lig: 0.385, jp: 0.31 }, stuhl: 0.34 }, SEATHIP = 0.11; // Oberkante der Sitzfläche; Gesäß über den Füßen im Bild „sit“
+const SEATH = { holzbank: { sued: 0.48, lig: 0.5, jp: 0.4 }, stuhl: 0.46 }, SEATHIP = 0.42; // Oberkante der Sitzfläche; Gesäß über den Füßen im Bild „sit“
 const seatDir = (dk) => { const a = (dk.r || 0) * Math.PI / 2; return [Math.sin(a), Math.cos(a)]; };
 const seatOf = (dk) => {
   const [fx, fz] = seatDir(dk), sh = dk.k === 'holzbank' ? SEATH.holzbank[REGK] || SEATH.holzbank.sued : SEATH.stuhl;
-  buildGrid(); const q = nearestFree(dk.x + fx * 0.55, dk.z + fz * 0.55); if (q < 0) return null;
-  const [ax, az] = gPos(q); if ((ax - dk.x) * fx + (az - dk.z) * fz < 0.15 || Math.hypot(ax - dk.x, az - dk.z) > 0.95) return null;
-  return { x: dk.x + fx * 0.16, z: dk.z + fz * 0.16, y: Math.max(0, sh - SEATHIP), h: sh, fx, fz, ax, az };
+  buildGrid(); const q = nearestFree(dk.x + fx * 0.7, dk.z + fz * 0.7); if (q < 0) return null;
+  const [ax, az] = gPos(q); if ((ax - dk.x) * fx + (az - dk.z) * fz < 0.15 || Math.hypot(ax - dk.x, az - dk.z) > 1.25) return null;
+  return { x: dk.x + fx * 0.16, z: dk.z + fz * 0.16, y: Math.max(0, sh - SEATHIP) + Math.max(0, (dk.y || 0) - terraceY(dk.x, dk.z)), h: sh, fx, fz, ax, az };
 };
 const tableAt = (tables, dk) => { const t = tables.slice().sort((u, v) => Math.hypot(u.x - dk.x, u.z - dk.z) - Math.hypot(v.x - dk.x, v.z - dk.z))[0]; return t && Math.hypot(t.x - dk.x, t.z - dk.z) < 2.2 ? t : null; };
 // Tasse und Brotzeit: auf dem Tisch, sonst neben der Figur auf der Bank, beim Stuhl auf dem Boden daneben
 const seatSpot = (k, dk, s, t) => {
-  const bank = k === 'bank', side = bank ? 0.34 : 0.36, near = GARD.trees.some((T) => Math.hypot(T.x - dk.x, T.z - dk.z) < 1.8);
-  return { k, x: s.ax, z: s.az, seat: s, tx: t ? t.x : dk.x + s.fz * side, tz: t ? t.z : dk.z - s.fx * side, ty: t ? 0.545 : bank ? s.h : 0, roof: 0, shade: near ? 1 : 0, hasTable: !!t };
+  const bank = k === 'bank', side = bank ? 0.48 : 0.5, near = GARD.trees.some((T) => Math.hypot(T.x - dk.x, T.z - dk.z) < 1.8);
+  return { k, x: s.ax, z: s.az, seat: s, tx: t ? t.x : dk.x + s.fz * side, tz: t ? t.z : dk.z - s.fx * side, ty: t ? 0.74 : bank ? s.h : 0, roof: 0, shade: near ? 1 : 0, hasTable: !!t };
 };
 // Pausenplätze: x, z = wo die Figur sitzt; tx, tz, ty = wo Tasse und Brotzeit stehen; roof = unter dem Dach; shade = im Schatten
 const RASTSPOT = {
-  werkbank: () => (GARD.ups && GARD.ups.bench ? { k: 'werkbank', x: SHED.x - SHED.w / 2 - 0.5, z: SHED.z + 0.04, tx: SHED.x - SHED.w / 2 - 0.17, tz: SHED.z - 0.02, ty: 0.36, roof: 1, shade: 1 } : null),
-  schwelle: () => { const [x, z] = rastShed(-0.18 * SHED.w, SHED.d / 2 + 0.25), [tx, tz] = rastShed(-0.18 * SHED.w + 0.3, SHED.d / 2 + 0.3); return { k: 'schwelle', x, z, tx, tz, ty: 0, roof: 1, shade: 1 }; },
+  werkbank: () => (GARD.ups && GARD.ups.bench ? { k: 'werkbank', x: SHED.x - SHED.w / 2 - 1.1, z: SHED.z + 0.04, tx: SHED.x - SHED.w / 2 - WERKB.x, tz: SHED.z, ty: 0.92, roof: 1, shade: 1 } : null),
+  schwelle: () => { const [x, z] = rastShed(-0.18 * SHED.w, SHED.d / 2 + 0.4), [tx, tz] = rastShed(-0.18 * SHED.w + 0.5, SHED.d / 2 + 0.45); return { k: 'schwelle', x, z, tx, tz, ty: 0, roof: 1, shade: 1 }; },
   rasenrand: () => ({ k: 'rasenrand', x: LAWN.x + LAWN.w * 0.12, z: LAWN.z + LAWN.d / 2 - 0.45, tx: LAWN.x + LAWN.w * 0.12 + 0.32, tz: LAWN.z + LAWN.d / 2 - 0.4, ty: 0, roof: 0, shade: 0 }),
   mauer: () => (REG.edge === 'trockenmauer' ? { k: 'mauer', x: LAWN.x - LAWN.w / 2 + 0.6, z: LAWN.z + LAWN.d / 2 - 0.5, tx: LAWN.x - LAWN.w / 2 + 0.9, tz: LAWN.z + LAWN.d / 2 - 0.45, ty: 0, roof: 0, shade: 0 } : null),
-  baum: () => { const T = GARD.trees.slice().sort((a, b) => Math.hypot(a.x - SHED.x, a.z - SHED.z) - Math.hypot(b.x - SHED.x, b.z - SHED.z))[0]; return T ? { k: 'baum', x: T.x + 0.1, z: T.z + 0.55, tx: T.x + 0.45, tz: T.z + 0.6, ty: 0, roof: 0, shade: 1 } : null; },
+  baum: () => { const T = GARD.trees.slice().sort((a, b) => Math.hypot(a.x - SHED.x, a.z - SHED.z) - Math.hypot(b.x - SHED.x, b.z - SHED.z))[0]; return T ? { k: 'baum', x: T.x + 0.1, z: T.z + 0.6, tx: T.x + 0.6, tz: T.z + 0.65, ty: 0, roof: 0, shade: 1 } : null; },
   bank: () => {
     const ds = GARD.deko || [], tables = ds.filter((d) => d.k === 'metalltisch');
     let best = null, bd = Infinity;
@@ -168,7 +168,7 @@ const animRast = (t, dt) => {
   });
 };
 // Wohin Hund und eigene Katze zur Pause kommen (null: keine Pause oder noch nicht gesessen)
-const rastPetAt = (who) => { if (!RAST.on || RAST.phase !== 'sit' || !RAST.spot) return null; const s = RAST.spot; return who === 'dog' ? [s.x + 0.38, s.z + 0.28] : [s.x - 0.34, s.z + 0.3]; };
+const rastPetAt = (who) => { if (!RAST.on || RAST.phase !== 'sit' || !RAST.spot) return null; const s = RAST.spot; return who === 'dog' ? [s.x + 0.75, s.z + 0.55] : [s.x - 0.7, s.z + 0.55]; };
 // ---------- Befehl und Menü ----------
 CMD.rast = () => { if (st.speed >= 1) setSpeed(0.05); if (st.lvl !== 'garden') goGarden(); return rastStart(performance.now(), true); }; // im Zeitraffer erst langsam, sonst ginge der Befehl ins Leere; aus dem Beet zurück in den Garten, dort sitzt die Figur
 CMD.rastEnd = () => rastEnd(performance.now());

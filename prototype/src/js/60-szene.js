@@ -188,13 +188,14 @@ const heap2 = new THREE.Mesh(heap.geometry, heap.material.map((m) => m.clone()))
 const heapMound2 = new THREE.Mesh(heapMound.geometry, new THREE.MeshLambertMaterial({ color: STYLE.c('kompostReif') })); heapMound2.position.set(0, 0.28, 0); heap2.add(heapMound2);
 // Drehung des Schuppens in Grad um die Hochachse (GARD.shed.rot, Standard 0); Befestigungspunkte: shedPt in 60b-schuppen.js
 const shedAngle = () => ((GARD.shed && GARD.shed.rot) || 0) * Math.PI / 180;
-const SHED = { x: GARD.shed.x, z: GARD.shed.z, w: 1, d: 0.8, h: 1.15, top: 1.6 }, BARREL = { x: GARD.shed.x + 0.82, z: GARD.shed.z + 0.1 };
+const SHED = { x: GARD.shed.x, z: GARD.shed.z, w: 3, d: 2.4, h: 2.07, top: 2.9 }, BARREL = { x: GARD.shed.x + 2.15, z: GARD.shed.z + 0.3 };
+const TONK = 1.2; // Tonne und Zisterne: 0,65 m breit und 0,95 m hoch, das sind die 300 Liter aus dem Wasserhaushalt
 const shedG = new THREE.Group(); shedG.position.set(SHED.x, 0, SHED.z); propsG.add(shedG);
 // Der Schuppen selbst entsteht in 60b-schuppen.js aus dem Baukasten (GARD.shed.kit)
 // Topf mit Pflanze neben der Tür
-const potG = new THREE.Group(); { const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.055, 0.12, 12), lam(SZC.topf)); pot.position.y = 0.06; potG.add(pot); const bush = new THREE.Mesh(new THREE.IcosahedronGeometry(0.1, 0), new THREE.MeshPhongMaterial({ color: SZC.topfPflanze, flatShading: true, shininess: 0 })); bush.position.y = 0.19; potG.add(bush); potG.position.set(-0.48, 0, 0.5); shedG.add(potG); }
+const potG = new THREE.Group(); { const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.055, 0.12, 12), lam(SZC.topf)); pot.position.y = 0.06; potG.add(pot); const bush = new THREE.Mesh(new THREE.IcosahedronGeometry(0.1, 0), new THREE.MeshPhongMaterial({ color: SZC.topfPflanze, flatShading: true, shininess: 0 })); bush.position.y = 0.19; potG.add(bush); potG.scale.setScalar(2); shedG.add(potG); }
 // Nisthilfe für Mauerbienen am Schuppen: Kasten mit hohlen Stängeln
-const hotelM = new THREE.Group(); { const bx = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.2, 0.08), lam(SZC.hotelKasten)); hotelM.add(bx); const tube = lam(SZC.hotelRoehre); for (let q = 0; q < 9; q++) { const c = new THREE.Mesh(new THREE.CircleGeometry(0.022, 10), tube); c.position.set(-0.08 + (q % 3) * 0.08, -0.06 + Math.floor(q / 3) * 0.06, 0.041); hotelM.add(c); } } hotelM.visible = false; propsG.add(hotelM);
+const hotelM = new THREE.Group(); { const bx = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.2, 0.08), lam(SZC.hotelKasten)); hotelM.add(bx); const tube = lam(SZC.hotelRoehre); for (let q = 0; q < 9; q++) { const c = new THREE.Mesh(new THREE.CircleGeometry(0.022, 10), tube); c.position.set(-0.08 + (q % 3) * 0.08, -0.06 + Math.floor(q / 3) * 0.06, 0.041); hotelM.add(c); } } hotelM.scale.setScalar(1.6); hotelM.visible = false; propsG.add(hotelM);
 const BARC = (typeof REG !== 'undefined' && REG && REG.props) || {};
 const isCistern = typeof REG !== 'undefined' && REG && REG.waterVessel === 'cistern';
 const barrelGeo = isCistern ? new THREE.BoxGeometry(0.62, 0.72, 0.62) : new THREE.CylinderGeometry(0.27, 0.24, 0.8, 20);
@@ -394,21 +395,21 @@ const fadeMats = (obj) => { const out = []; obj.traverse((o) => { if (o.material
 const FADERS = [
   { k: 'heap', c: heap.position, r: 0.6, mats: fadeMats(heap), fade: 1 },
   { k: 'heap2', c: heap2.position, r: 0.6, mats: fadeMats(heap2), fade: 1 },
-  { k: 'tonne', c: new THREE.Vector3(), r: 0.45, mats: fadeMats(barrel).concat(fadeMats(barrelTop), fadeMats(hose2)), fade: 1 },
-  { k: 'shed', c: new THREE.Vector3(), r: 1.0, mats: fadeMats(shedG), fade: 1 }
+  { k: 'tonne', c: new THREE.Vector3(), r: 0.55, mats: fadeMats(barrel).concat(fadeMats(barrelTop), fadeMats(hose2)), fade: 1 },
+  { k: 'shed', c: new THREE.Vector3(), r: 1.9, mats: fadeMats(shedG), fade: 1 }
 ];
 const placeProps = () => {
   dropTrees3(); GARD.trees.forEach((t) => buildTree3(t, groupsAt(t, st.day)));
   heap.position.set(GARD.heap.x, 0.28, GARD.heap.z);
   heap2.visible = !!GARD.heap2; if (GARD.heap2) heap2.position.set(GARD.heap2.x, 0.28, GARD.heap2.z);
   const big = !!(GARD.ups && GARD.ups.tank500), bs = big ? 1.22 : 1, bh = big ? 1.18 : 1; // große Tonne: 500 statt 300 l
-  const bY = isCistern ? 0.36 : 0.4, tY = isCistern ? 0.72 : 0.79;
-  SHED.x = GARD.shed.x; SHED.z = GARD.shed.z; BARREL.x = SHED.x + SHED.w / 2 + (isCistern ? 0.42 : 0.32) + (big ? 0.07 : 0); BARREL.z = SHED.z + (isCistern ? 0.14 : 0.1);
-  barrel.scale.set(bs, bh, bs); if (isCistern) barrelTop.scale.set(bs, 1, bs); else barrelTop.scale.set(bs, bs, 1);
+  const bY = (isCistern ? 0.36 : 0.4) * TONK, tY = (isCistern ? 0.72 : 0.79) * TONK;
+  SHED.x = GARD.shed.x; SHED.z = GARD.shed.z; BARREL.x = SHED.x + SHED.w / 2 + (isCistern ? 0.75 : 0.65) + (big ? 0.07 : 0); BARREL.z = SHED.z + 0.3;
+  barrel.scale.set(bs, bh, bs).multiplyScalar(TONK); if (isCistern) barrelTop.scale.set(bs, 1, bs).multiplyScalar(TONK); else barrelTop.scale.set(bs, bs, 1).multiplyScalar(TONK); [barrel2, barrelTop2].forEach((o) => o.scale.setScalar(TONK));
   shedG.position.set(SHED.x, 0, SHED.z); shedG.rotation.y = shedAngle(); barrel.position.set(BARREL.x, bY * bh, BARREL.z); barrelTop.position.set(BARREL.x, tY * bh, BARREL.z);
-  BARREL2.x = BARREL.x; BARREL2.z = BARREL.z - (isCistern ? 0.82 + (big ? 0.08 : 0) : 0.56); [barrel2, barrelTop2, hose2].forEach((o) => { o.visible = !!GARD.tank2; });
+  BARREL2.x = BARREL.x; BARREL2.z = BARREL.z - TONK * (isCistern ? 0.82 + (big ? 0.08 : 0) : 0.58); [barrel2, barrelTop2, hose2].forEach((o) => { o.visible = !!GARD.tank2; });
   barrel2.position.set(BARREL2.x, bY, BARREL2.z); barrelTop2.position.set(BARREL2.x, tY, BARREL2.z); hose2.position.set(BARREL.x + (isCistern ? 0.18 : 0.2), 0.12, (BARREL.z + BARREL2.z) / 2);
-  FADERS[2].c.set(BARREL.x, bY, BARREL.z); FADERS[3].c.set(SHED.x, 1.0, SHED.z); hotelM.visible = !!GARD.hotel; hotelM.position.set(SHED.x - 0.3 * SHED.w, SHED.h - 0.2, SHED.z + SHED.d / 2 + 0.02);
+  FADERS[2].c.set(BARREL.x, bY, BARREL.z); FADERS[3].c.set(SHED.x, 1.3, SHED.z); hotelM.visible = !!GARD.hotel; hotelM.position.set(SHED.x + 0.18 * SHED.w, SHED.h - 0.5, SHED.z + SHED.d / 2 + 0.08);
 };
 // Garten neu aufbauen (nach Bearbeiten, Laden, Zurücksetzen)
 const rebuildScene = () => { buildGround(); placeProps(); buildBedMeshes(); buildCellMeshes(); };
@@ -438,7 +439,7 @@ let fwT = 0, fadeErr = 0;
 const fadeTick = (t, dt) => {
   if (t > fwT) {
     fwT = t + 120;
-    const dir = camDir(st.az, st.el), ps = (isCozy() ? threats() : []).map(([x, z, k]) => (k === 'fig' ? [new THREE.Vector3(x, CHRH * 0.55, z), 0.16] : [new THREE.Vector3(x, 0.12, z), 0.12]));
+    const dir = camDir(st.az, st.el), ps = (isCozy() ? threats() : []).map(([x, z, k]) => (k === 'fig' ? [new THREE.Vector3(x, CHRH * 0.5, z), 0.3] : [new THREE.Vector3(x, 0.12, z), 0.12]));
     const want = (c, r) => (ps.some(([p, m]) => hides(c, r, p, dir, m)) ? FADEW : 1);
     const up = isCozy() && FIG.climb ? nearTree(FIG.climb.x, FIG.climb.z) : null; // auf der Leiter: die Figur steckt in der Krone
     Object.values(TREES3).forEach((T) => { const g = treeGeoAt(T.t, st.day), stem = Math.max(0.25, (g.cy - g.r) / 2);

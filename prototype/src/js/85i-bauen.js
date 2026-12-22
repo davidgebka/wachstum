@@ -46,8 +46,10 @@ const buildG = new THREE.Group(); propsG.add(buildG);
 const upsG = new THREE.Group(); propsG.add(upsG);
 const woodM = lam(BAUC.holz), woodD = lam(BAUC.holzD), metM = lam(BAUC.metall), tarpM = lam(BAUC.plane);
 let buildVis = '';
-const GERUEST = 0.16; // Abstand der Stangen zur Wand: weiter außen als der Dachüberstand
+const GERUEST = 0.55; // Abstand der Stangen zur Wand: weiter außen als der Dachüberstand
 const gAdd = (G, geo, m, x, y, z, ry) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); if (ry) o.rotation.y = ry; G.add(o); return o; };
+const gGrp = (G, x, z, s) => { const o = new THREE.Group(); o.position.set(x, 0, z); o.scale.set(...s); G.add(o); return o; };
+const WERKB = { x: 0.42, s: [2.4, 2.55, 2.5] }; // Werkbank: 1,3 m lang, 0,9 m hoch; Mitte 0,42 m neben der linken Wand
 const gClear = (G) => { G.children.slice().forEach((o) => { G.remove(o); o.traverse((q) => { if (q.geometry) q.geometry.dispose(); }); }); };
 // Platz des Sprenklers: am Beetrand auf der Seite zum Schuppen (der Schlauch muss nicht über das Beet), Strahl zeigt zur Beetmitte
 const sprSpot = (b) => {
@@ -59,44 +61,44 @@ const visTick = () => {
   if (k === buildVis) return; buildVis = k; gClear(buildG); gClear(upsG);
   const x = SHED.x, z = SHED.z, W = SHED.w, D = SHED.d, H = SHED.h;
   if (B && B.k === 'craft') { // auf der Werkbank: Latten im Kreuz oder ein halber Kasten
-    const bx = x - W / 2 - 0.17, bz = z - 0.02, by = 0.37;
-    if (B.item === 'nest') { gAdd(buildG, new THREE.BoxGeometry(0.09, 0.11, 0.08), woodM, bx, by + 0.055, bz + 0.05); gAdd(buildG, new THREE.BoxGeometry(0.1, 0.012, 0.1), woodD, bx, by + 0.006, bz - 0.12); }
-    else { gAdd(buildG, new THREE.BoxGeometry(0.03, 0.02, 0.46), woodM, bx, by + 0.01, bz); gAdd(buildG, new THREE.BoxGeometry(0.22, 0.02, 0.03), woodM, bx, by + 0.03, bz + 0.12); gAdd(buildG, new THREE.BoxGeometry(0.1, 0.04, 0.1), lam(BAUC.nistBrett), bx, by + 0.02, bz - 0.18); }
+    const wb = gGrp(buildG, x - W / 2 - WERKB.x, z, WERKB.s), bx = 0, bz = 0, by = 0.37;
+    if (B.item === 'nest') { gAdd(wb, new THREE.BoxGeometry(0.09, 0.11, 0.08), woodM, bx, by + 0.055, bz + 0.05); gAdd(wb, new THREE.BoxGeometry(0.1, 0.012, 0.1), woodD, bx, by + 0.006, bz - 0.12); }
+    else { gAdd(wb, new THREE.BoxGeometry(0.03, 0.02, 0.46), woodM, bx, by + 0.01, bz); gAdd(wb, new THREE.BoxGeometry(0.22, 0.02, 0.03), woodM, bx, by + 0.03, bz + 0.12); gAdd(wb, new THREE.BoxGeometry(0.1, 0.04, 0.1), lam(BAUC.nistBrett), bx, by + 0.02, bz - 0.18); }
   } else if (B) {
     // Bretter und Ziegel vor der linken Ecke
-    const px = x - W / 2 - 0.18, pz = z + D / 2 + 0.25;
-    for (let i = 0; i < 4; i++) gAdd(buildG, new THREE.BoxGeometry(0.5, 0.03, 0.09), i % 2 ? woodD : woodM, px, 0.02 + i * 0.032, pz + (i % 2) * 0.01, 0.12 * (i % 3 - 1));
-    gAdd(buildG, new THREE.BoxGeometry(0.16, 0.12, 0.12), lam(BAUC.ziegel), px + 0.12, 0.06, pz - 0.16);
+    const st0 = gGrp(buildG, x - W / 2 - 0.3, z + D / 2 + 0.75, [2.4, 2, 2.4]), px = 0, pz = 0;
+    for (let i = 0; i < 4; i++) gAdd(st0, new THREE.BoxGeometry(0.5, 0.03, 0.09), i % 2 ? woodD : woodM, px, 0.02 + i * 0.032, pz + (i % 2) * 0.01, 0.12 * (i % 3 - 1));
+    gAdd(st0, new THREE.BoxGeometry(0.16, 0.12, 0.12), lam(BAUC.ziegel), px + 0.12, 0.06, pz - 0.16);
     if (B.k === 'kit') {
       // Gerüst um Wand und Dachüberstand, so groß wie der größere von altem und geplantem Schuppen, gedreht wie er
-      const P = shedDim(B.kit), gw = Math.max(W, P.w), gd = Math.max(D, P.d), gh = Math.max(H, P.h), ox = gw / 2 + GERUEST, oz = gd / 2 + GERUEST, top = Math.max(SHED.top + gh - H, gh + 0.45) + 0.12;
+      const P = shedDim(B.kit), gw = Math.max(W, P.w), gd = Math.max(D, P.d), gh = Math.max(H, P.h), ox = gw / 2 + GERUEST, oz = gd / 2 + GERUEST, top = Math.max(SHED.top + gh - H, gh + 0.85) + 0.2;
       const Q = new THREE.Group(); Q.position.set(x, 0, z); Q.rotation.y = shedAngle(); Q.userData.geruest = 1; buildG.add(Q);
-      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => gAdd(Q, new THREE.CylinderGeometry(0.012, 0.012, top, 6), metM, a * ox, top / 2, b * oz));
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => gAdd(Q, new THREE.CylinderGeometry(0.025, 0.025, top, 6), metM, a * ox, top / 2, b * oz));
       [gh * 0.5, gh + 0.08].forEach((y) => {
-        gAdd(Q, new THREE.BoxGeometry(2 * ox, 0.02, 0.08), woodM, 0, y, oz);
-        gAdd(Q, new THREE.BoxGeometry(0.08, 0.02, 2 * oz), woodM, ox, y, 0);
-        gAdd(Q, new THREE.BoxGeometry(2 * ox, 0.012, 0.012), metM, 0, y + 0.2, oz);
+        gAdd(Q, new THREE.BoxGeometry(2 * ox, 0.04, 0.3), woodM, 0, y, oz);
+        gAdd(Q, new THREE.BoxGeometry(0.3, 0.04, 2 * oz), woodM, ox, y, 0);
+        gAdd(Q, new THREE.BoxGeometry(2 * ox, 0.025, 0.025), metM, 0, y + 0.5, oz);
       });
       const tp = gAdd(Q, new THREE.BoxGeometry(2 * ox, 0.01, 2 * oz), tarpM, 0, top, 0); tp.rotation.z = 0.04;
     }
   }
   const U = GARD.ups || {};
   if (U.bench) { // Werkbank an der linken Wand, mit Schraubstock und Kiste
-    const bx = x - W / 2 - 0.17, bz = z - 0.02, bh = 0.34;
-    gAdd(upsG, new THREE.BoxGeometry(0.24, 0.04, 0.52), woodM, bx, bh, bz);
-    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => gAdd(upsG, new THREE.BoxGeometry(0.03, bh, 0.03), woodD, bx + a * 0.09, bh / 2, bz + b * 0.22));
-    gAdd(upsG, new THREE.BoxGeometry(0.2, 0.02, 0.46), woodD, bx, 0.08, bz);
-    gAdd(upsG, new THREE.BoxGeometry(0.06, 0.06, 0.07), lam(BAUC.nutzBlau), bx + 0.05, bh + 0.05, bz + 0.18);
-    gAdd(upsG, new THREE.BoxGeometry(0.12, 0.07, 0.1), lam(BAUC.rot), bx - 0.02, bh + 0.055, bz - 0.15);
+    const wb = gGrp(upsG, x - W / 2 - WERKB.x, z, WERKB.s), bx = 0, bz = 0, bh = 0.34;
+    gAdd(wb, new THREE.BoxGeometry(0.24, 0.04, 0.52), woodM, bx, bh, bz);
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => gAdd(wb, new THREE.BoxGeometry(0.03, bh, 0.03), woodD, bx + a * 0.09, bh / 2, bz + b * 0.22));
+    gAdd(wb, new THREE.BoxGeometry(0.2, 0.02, 0.46), woodD, bx, 0.08, bz);
+    gAdd(wb, new THREE.BoxGeometry(0.06, 0.06, 0.07), lam(BAUC.nutzBlau), bx + 0.05, bh + 0.05, bz + 0.18);
+    gAdd(wb, new THREE.BoxGeometry(0.12, 0.07, 0.1), lam(BAUC.rot), bx - 0.02, bh + 0.055, bz - 0.15);
   }
   if (U.hahn) { // Wasserhahn an der Vorderwand (Befestigungspunkt hn, wandert mit dem Schuppen), Schlauch zum nächsten Sprenkler
-    const G = new THREE.Group(), p = shedPt('hn'); G.position.copy(p); G.rotation.y = shedAngle(); upsG.add(G);
+    const G = new THREE.Group(), p = shedPt('hn'); G.position.copy(p); G.rotation.y = shedAngle(); G.scale.setScalar(1.8); upsG.add(G);
     const brass = lam(BAUC.messing), red = lam(BAUC.rot), hoseM = lam(BAUC.schlauch);
     gAdd(G, new THREE.BoxGeometry(0.08, 0.1, 0.012), metM, 0, 0, 0.006);
     const body = gAdd(G, new THREE.CylinderGeometry(0.013, 0.013, 0.08, 10), brass, 0, 0, 0.05); body.rotation.x = Math.PI / 2;
     gAdd(G, new THREE.CylinderGeometry(0.011, 0.011, 0.045, 10), brass, 0, -0.022, 0.083);
     gAdd(G, new THREE.CylinderGeometry(0.004, 0.004, 0.03, 6), brass, 0, 0.025, 0.04); gAdd(G, new THREE.BoxGeometry(0.06, 0.01, 0.016), red, 0, 0.042, 0.04);
-    gAdd(G, new THREE.CylinderGeometry(0.05, 0.05, 0.002, 14), lam(BAUC.hahnFleck), 0, -p.y + 0.003, 0.14);
+    gAdd(G, new THREE.CylinderGeometry(0.05, 0.05, 0.002, 14), lam(BAUC.hahnFleck), 0, -p.y / 1.8 + 0.003, 0.14);
     if (!U.sprinkler) { const c = gAdd(G, new THREE.TorusGeometry(0.055, 0.011, 6, 16), hoseM, -0.17, 0.1, 0.03); c.scale.set(1, 1, 1); gAdd(G, new THREE.BoxGeometry(0.02, 0.02, 0.03), metM, -0.17, 0.165, 0.015); }
     else if (BEDS.length) { // Schlauch über den Rasen zum nächsten Sprenkler
       const nb = BEDS.slice().sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z))[0], [tx, tz] = sprSpot(nb);
@@ -111,15 +113,15 @@ const visTick = () => {
     G.userData.spr = b;
   });
   if (U.pump) { // Schlauchtrommel neben der Tonne, Schlauch hängt über den Rand
-    const big = !!U.tank500, rx = BARREL.x + (big ? 0.42 : 0.36), rz = BARREL.z + 0.28, hoseM = lam(BAUC.schlauchTonne);
+    const big = !!U.tank500, rx = BARREL.x + (big ? 0.55 : 0.48), rz = BARREL.z + 0.34, hoseM = lam(BAUC.schlauchTonne);
     const reel = gAdd(upsG, new THREE.TorusGeometry(0.1, 0.035, 8, 18), hoseM, rx, 0.16, rz); reel.rotation.y = Math.PI / 2;
     gAdd(upsG, new THREE.BoxGeometry(0.03, 0.26, 0.03), metM, rx, 0.13, rz - 0.13); gAdd(upsG, new THREE.BoxGeometry(0.03, 0.26, 0.03), metM, rx, 0.13, rz + 0.13);
-    const arc = gAdd(upsG, new THREE.TorusGeometry(0.16, 0.012, 6, 14, Math.PI), hoseM, (BARREL.x + rx) / 2, 0.62 * (big ? 1.18 : 1), BARREL.z + 0.14); arc.rotation.y = 0.5;
+    const arc = gAdd(upsG, new THREE.TorusGeometry(0.16, 0.012, 6, 14, Math.PI), hoseM, (BARREL.x + rx) / 2, 0.82 * (big ? 1.18 : 1), BARREL.z + 0.17); arc.rotation.y = 0.5;
   }
   if (U.tools) { // Werkzeugwand vorn rechts neben der Tür
-    const tx = x + W / 2 - 0.1, tz = z + D / 2 + 0.025;
-    gAdd(upsG, new THREE.BoxGeometry(0.15, 0.32, 0.015), lam(BAUC.werkzeugBrett), tx, 0.62, tz);
-    [[-0.045, BAUC.werkzeugGrau, 0.2], [0, BAUC.werkzeugBraun, 0.24], [0.045, BAUC.werkzeugGruen, 0.16]].forEach(([dx, c, l]) => gAdd(upsG, new THREE.BoxGeometry(0.014, l, 0.014), lam(c), tx + dx, 0.62 - (0.24 - l) / 2, tz + 0.015));
+    const wz = gGrp(upsG, x + W / 2 - 0.35, z + D / 2 + 0.05, [2.2, 2.1, 2.2]), tx = 0, tz = 0;
+    gAdd(wz, new THREE.BoxGeometry(0.15, 0.32, 0.015), lam(BAUC.werkzeugBrett), tx, 0.62, tz);
+    [[-0.045, BAUC.werkzeugGrau, 0.2], [0, BAUC.werkzeugBraun, 0.24], [0.045, BAUC.werkzeugGruen, 0.16]].forEach(([dx, c, l]) => gAdd(wz, new THREE.BoxGeometry(0.014, l, 0.014), lam(c), tx + dx, 0.62 - (0.24 - l) / 2, tz + 0.015));
   }
 };
 OBJRUN.buildStop = () => CMD.buildStop();
@@ -139,13 +141,13 @@ const sprTick = (t) => {
   });
 };
 // ---------- Schuppen umsetzen (Cozy, Objektmenü) ----------
-// Der Schuppen mit Tonnen und Werkbank braucht Rasen, nicht auf dem Weg, mit Abstand zu Beeten, Bäumen, Kompost und Teich.
+// Der Schuppen mit Tonnen und Werkbank braucht Rasen, mit Abstand zu Beeten, Bäumen, Kompost und Teich.
 // Die Vorschau sagt, wie viele Felder dort im Juni eine Stunde Sonne oder mehr verlieren (dasselbe Lichtmodell wie die Hecke).
-const shedFoot = (x, z) => { const big = !!(GARD.ups && GARD.ups.tank500); return { x0: x - SHED.w / 2 - (GARD.ups && GARD.ups.bench ? 0.36 : 0.12), x1: x + SHED.w / 2 + (big ? 0.85 : 0.72), z0: z - SHED.d / 2 - (GARD.tank2 ? 0.45 : 0.12), z1: z + SHED.d / 2 + 0.25 }; };
+const shedFoot = (x, z) => { const big = !!(GARD.ups && GARD.ups.tank500); return { x0: x - SHED.w / 2 - (GARD.ups && GARD.ups.bench ? 0.75 : 0.15), x1: x + SHED.w / 2 + (big ? 1.15 : 1.05), z0: z - SHED.d / 2 - 0.15, z1: z + SHED.d / 2 + 0.4 }; };
 const shedSpotAt = (x, z) => {
   x = Math.round(x * 20) / 20; z = Math.round(z * 20) / 20; const f = shedFoot(x, z);
   for (const [px, pz] of [[f.x0, f.z0], [f.x1, f.z0], [f.x0, f.z1], [f.x1, f.z1]]) if (!inLawn(px, pz, -0.1)) return null;
-  for (let i = 0; i <= 4; i++) for (let j = 0; j <= 3; j++) if (onPath(x - SHED.w / 2 + SHED.w * i / 4, z - SHED.d / 2 + SHED.d * j / 3)) return null;
+  // Ein Weg darf unter dem Schuppen enden: mit den echten Maßen bliebe zwischen den Wegen sonst kaum ein Platz (Etappe F2)
   const S0 = shedFoot(SHED.x, SHED.z), mine = ([t, bx, bz]) => bx >= S0.x0 - 0.05 && bx <= S0.x1 + 0.05 && bz >= S0.z0 - 0.05 && bz <= S0.z1 + 0.05 && !GARD.trees.some((q) => q.x === bx && q.z === bz) && !BEDS.some((b) => b.x === bx && b.z === bz);
   if (blockers().filter((b) => !mine(b)).some(([t, bx, bz, a, b]) => { const hw = a, hd = t === 'r' ? b : a; return bx + hw > f.x0 - 0.15 && bx - hw < f.x1 + 0.15 && bz + hd > f.z0 - 0.15 && bz - hd < f.z1 + 0.15; })) return null;
   return { x, z };
@@ -158,8 +160,8 @@ const shedPlaceStart = () => {
     spotAt: (x, z) => shedSpotAt(x, z),
     draw: (G, p) => { if (!p) return; const f = shedFoot(p.x, p.z), m = new THREE.Mesh(shedPrevG, pondPrevM); m.scale.set(f.x1 - f.x0, f.z1 - f.z0, 1); m.rotation.x = -Math.PI / 2; m.position.set((f.x0 + f.x1) / 2, 0.03, (f.z0 + f.z1) / 2); m.renderOrder = 3; G.add(m); },
     text: (p) => { if (!p) return 'Schuppen: neuen Platz im Rasen antippen'; const h = shedShadeEst(p.x, p.z), b = [...new Set(h.map((c) => c.b.id))]; return h.length ? 'Hier nimmt er ' + h.length + ' Feldern (Beet ' + b.join(', ') + ') im Juni eine Stunde Sonne oder mehr' : 'Hier wirft er keinen Schatten auf die Beete'; },
-    go: 'Hierher umsetzen', no: 'Dort ist kein Platz: Der Schuppen mit Tonne braucht Rasen, nicht auf dem Weg, und Abstand zu Beeten, Bäumen, Kompost und Teich.',
-    done: (p) => { CMD.shedMove({ x: p.x, z: p.z }); toast('Der Schuppen steht jetzt an seinem neuen Platz, Tonne und Werkzeug sind mit umgezogen.'); if (isCozy()) figDo({ x: p.x, z: p.z + SHED.d / 2 + 0.4 }, 'kneel', sayV('done'), heart, 'clear'); }
+    go: 'Hierher umsetzen', no: 'Dort ist kein Platz: Der Schuppen mit Tonne braucht Rasen und Abstand zu Beeten, Bäumen, Kompost und Teich.',
+    done: (p) => { CMD.shedMove({ x: p.x, z: p.z }); toast('Der Schuppen steht jetzt an seinem neuen Platz, Tonne und Werkzeug sind mit umgezogen.'); if (isCozy()) figDo({ x: p.x, z: p.z + SHED.d / 2 + 0.6 }, 'kneel', sayV('done'), heart, 'clear'); }
   } };
   holdTime(); tpBuild(); tpBar();
 };

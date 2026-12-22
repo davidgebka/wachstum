@@ -76,7 +76,7 @@ const SCHEMA = {
   shed: { g: 'Bauten', pf: 'live', eigen: 1, f: obj({ wall: liste(P.text, 1), roof: liste(P.text, 1), cover: liste(P.text, 1), door: liste(P.text, 1), win: liste(P.text, 1), col: werte(liste((c) => (c === null ? '' : P.farbe(c)), 1)), 'kit?': (v) => P.text(v.wall) }), t: 'Baukasten der Hütte: erlaubte Teile, Farben, Startbau `kit`' },
   shedStyle: { g: 'Bauten', pf: 'frei', f: P.text, t: 'Eigenes Hüttenmodell' },
   house: { g: 'Bauten', pf: 'live', eigen: 1, f: werte((v) => (typeof v === 'string' || Number.isFinite(v) ? '' : 'Text oder Zahl erwartet')), t: 'Wohnhaus und Gelände am Rand (`terraceY`/`terraceD` Terrasse, `porchY`/`porchD` Veranda)' },
-  pergola: { g: 'Bauten', pf: 'frei', f: obj({ x: zahl(-10, 10), z: zahl(-10, 10), y: zahl(0, 3), w: zahl(0.5, 8), d: zahl(0.5, 8), h: zahl(1, 4), wood: P.farbe, leaf: P.farbe, leaf2: P.farbe }), t: 'Pergola' },
+  pergola: { g: 'Bauten', pf: 'frei', f: obj({ x: zahl(-10, 10), zN: zahl(0, 10), y: zahl(0, 3), w: zahl(0.5, 8), d: zahl(0.5, 8), h: zahl(1, 4), wood: P.farbe, leaf: P.farbe, leaf2: P.farbe }), t: "Pergola; `zN` = Abstand der Mitte vom Nordrand in m" },
   anker: { g: 'Bauten', pf: 'live', ab: 'F4', f: liste(obj({ k: eins('dach', 'baum', 'pergola', 'mauer', 'pfosten'), 'max?': zahl(0.5, 12) }), 2), t: 'Woran Lichterketten hängen dürfen, `max` = größte Länge in m' },
   edge: { g: 'Bauten', pf: 'live', f: P.text, t: 'Einfassung am Gartenrand' },
   edgeSides: { g: 'Bauten', pf: 'frei', f: eindeutig(liste(eins('N', 'O', 'S', 'W', 'E'))), t: 'Seiten mit Einfassung' },

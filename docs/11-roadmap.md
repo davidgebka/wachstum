@@ -6,7 +6,7 @@
 > - **✅ Fertig (`v0.19`–`v0.21`):** Süddeutschland in der Hybrid-Optik, Review-Wellen 1–4, Etappe 3c (Bézier-Gärtnerin & Papier-Puppen-Tiere), **Etappe 4** (D3 Weltkarte & „Meine Gärten“, R8 Freischaltung & Naturbuch, A3 Deko-Katalog) und **B1-Grundlagen** (R4b, R4c, endliche Zisterne).
 > - **✅ Fertig (`v0.22`–`v0.25`, Etappe 5):** **Ligurien (`Liguria`)** voll lokalisiert, eigener Startgarten, Flora/Fauna, Zisterne, Pergola, Mokka-Pause.
 > - **✅ Fertig (`v0.26`–`v0.28`, Etappe 6):** regionale Musik & Vogelrufe, **Japan/Tōhoku (`東北`)** live (Morioka/Sendai/Yamagata, Kaki/Yuzu/Ume, 100 % japanische Sprechblasen); danach UI-Reorganisation v2, Bug-Batch 1 & 2, basis20-Palette.
-> - **⏭️ Als Nächstes: Etappe F – Fundament & Sammlung (22.12.)**, siehe eigener Abschnitt unten (**E20–E25**). F0 und F0b sind erledigt, F1 ebenfalls (`v0.31`), es folgt **F2**. **Neue Regionen ruhen, bis F abgeschlossen ist.**
+> - **⏭️ Als Nächstes: Etappe F – Fundament & Sammlung (22.12.)**, siehe eigener Abschnitt unten (**E20–E25**). F0 und F0b sind erledigt, F1 (`v0.31`) und F2 (`v0.32`) ebenfalls, es folgt **F3**. **Neue Regionen ruhen, bis F abgeschlossen ist.**
 > - **⏳ Danach:** **Island (Etappe 7)** → New York → Levante.
 
 Diese Roadmap löst `09-roadmap.md` als Arbeitsplan ab. `09`, `10`, `12` und `13` bleiben als Nachschlagewerk für Details, Quellen und Reviews.
@@ -29,7 +29,7 @@ Grundsatz (**E6**): **erst Fixes, dann Tutorial, dann Stil, dann Weltkarte, dann
 | **4** | ✅ Erledigt | **D3 Weltkarte & „Meine Gärten“**, **R8** (Freischaltung, Herkunft, Ziel-Arten, Naturbuch), **A3 Deko-Katalog** | Umgesetzt als **`v0.21`** (21.12., `12c-frei.js`, `85m-deko.js`, `85n-weltkarte.js`, `88c-naturbuch.js`) |
 | **5** | ✅ Erledigt | **Ligurien** als volles Paket (inkl. B1 R4b/R4c/Zisterne, Imperia, italienische Sprechblasen, Mokka-Pause, 9 Rezepte, Deko) | Umgesetzt als **`v0.22`–`v0.25`** (21.12., auf Weltkarte spielbar) |
 | **6** | ✅ Erledigt | **Japan (Tōhoku)** als volles Paket, dazu regionale Musik/Vogelrufe, UI v2, Bug-Batch 1 & 2, basis20-Palette | Umgesetzt als **`v0.26`–`v0.28`** (21.12.) |
-| **F** | ⏭️ **Als Nächstes: F2** | **Fundament & Sammlung** (37 Punkte vom 22.12. und Runde 2): F0 Bugs ✅ (`v0.29`) → F0b Bugs Runde 2 ✅ (`v0.30`) → F1 Regelwerk ✅ (`v0.31`) → F2 Maßstab/Raster → F3 Palette → F4 Kataloge → F5 Ligurien/Japan nachschärfen ∥ F6 Mechanik-Tiefe → F7 UI-Runde | Abschnitt „Etappe F“ unten, Entscheidungen **E20–E25** |
+| **F** | ⏭️ **Als Nächstes: F3** | **Fundament & Sammlung** (37 Punkte vom 22.12. und Runde 2): F0 Bugs ✅ (`v0.29`) → F0b Bugs Runde 2 ✅ (`v0.30`) → F1 Regelwerk ✅ (`v0.31`) → F2 Maßstab/Raster ✅ (`v0.32`) → F3 Palette → F4 Kataloge → F5 Ligurien/Japan nachschärfen ∥ F6 Mechanik-Tiefe → F7 UI-Runde | Abschnitt „Etappe F“ unten, Entscheidungen **E20–E25** |
 | **7** | ⏳ Offen (nach F) | **Island** (Innenraum / Gewächshaus) → Veröffentlichung | Neue Technik: Klima unter Dach, Erdwärme, Kunstlicht |
 | **8** | ⏳ Offen | **New York, Community Garden** (1970er) | Form (Szenario vs. Region) vor Start klären |
 | **9** | ⏳ Offen | **Levante, Klostergarten** (Mittelalter) | Syrisch-orthodoxes Kloster; Dossier vorhanden (`docs/regionen/levante.txt`) |
@@ -43,7 +43,7 @@ Grundsatz (**E6**): **erst Fixes, dann Tutorial, dann Stil, dann Weltkarte, dann
 |---|---|---|
 | **A – Pflege** | A1 Bugs ✅ · A2 Standardwerte ✅ · A3 Deko-Katalog ✅ · A4 Wasser (Basis ✅, Ligurien/Japan ✅, Tiefe → **F6**) · A5 Pause (Süd/Ligurien/Japan ✅) · **neue Bugs → F0 ✅, F0b ✅** | Rest in Etappe F |
 | **B – Regionen** | R0–R8 ✅ · B1/B2 Ligurien & Japan ✅ (Nachschärfen → **F5**) · F1 Regelwerk ✅ · B3 Island ⏳ (nach F) · B4 Tropen/Später ⏳ | ruht bis F fertig |
-| **C – Spielgrafik** | C1–C3/3b/3c ✅ · **F2 Maßstab** · **F3 Palettensystem neu (inkl. abstraktem Modus)** · **F4 Kataloge** ⏭️ | Neubau des Farbsystems |
+| **C – Spielgrafik** | C1–C3/3b/3c ✅ · F2 Maßstab ✅ · **F3 Palettensystem neu (inkl. abstraktem Modus)** · **F4 Kataloge** ⏭️ | Neubau des Farbsystems |
 | **D – Bedienung** | D1–D4 ✅ · **F7 UI-Runde (D5: Gartenbuch, Planen neu, Icons, Benachrichtigungen, Autonomie-Regler)** ⏳ | nach F3/F4 (E17) |
 
 Die Simulation einer Region (Klima, Kulturen, Tiere) hängt nicht am Stil. Sie kann unabhängig davon vorbereitet werden (B1). Das Tutorial verweist nur auf **Kennungen von Funktionen** („säen“, „gießen“), nicht auf feste Knöpfe.
@@ -100,7 +100,8 @@ Dokument: `docs/regionen/REGELWERK.md` (ersetzt `CHECKLIST.md`), Schema: `tools/
 - `tests/check-regions.js` und `tools/region-db.js` prüfen das Schema, damit Agents Regionen selbstständig und vollständig anlegen können.
 - Wird mit `docs/regionen/CHECKLIST.md` zusammengeführt.
 
-### F2 – Maßstab und Raster im Modell (#21, #22, Größenanteil von #37) – E22
+### F2 – Maßstab und Raster im Modell (#21, #22, Größenanteil von #37) – E22 ✅ erledigt als `v0.32` (22.12.)
+**So umgesetzt:** 1 Einheit = 1 m für alles. Figur 1,70 m (`CHRH` 1,95 mit Rand der Tafel), Schuppen 3,0 × 2,4 × 2,1 m (`SHEDSIZE`), Möbel, Tonne, Werkbank, Terrasse und Veranda in echten Maßen. Startgärten etwa 14 × 9 m (Davids Entscheidung vom 22.12.: Grundstücke wachsen mit). Alte Gärten wachsen beim Laden einmal mit (`growGard` in `30-garten.js`, Kennzeichen `GARD.mass`), Beete und Pflanzen behalten ihre Größe. **Raster:** Boden, Wasser und Licht rechnen weiter je Feld von 30 × 30 cm; feiner wird der Bestand im Feld, über den Pflanzabstand weit, normal oder eng (`ABST` in `20-kulturen.js`). Vergleichsstand neu erzeugt: Wetter, Reife, Obst und Vogelgäste gleich, Erträge zusammen +0,9 %, Leitungswasser −0,8 %, Tonnenwasser −1,4 % (Ursache: neue Abstände, damit andere Schatten von Baum, Hecke und Schuppen auf den Beeten).
 - **Das Modell wird umgestellt, nicht nur die Darstellung:** Die Einheiten werden neu definiert, die Figur misst etwa 1,70 m, Möbel, Bank, Hütten, Beete und Bäume werden real bemaßt.
 - Feineres Beet-Raster für engere und variablere Pflanzabstände.
 - **Pflicht:** Migration alter Spielstände. `LOCS` wird nicht umsortiert. Der Vergleichsstand `tests/vergleich-sued.json` wird **bewusst neu erzeugt und begründet** (die Abweichung wird im Commit dokumentiert); vorher und nachher wird verglichen, ob Erträge und Wasserhaushalt plausibel bleiben.

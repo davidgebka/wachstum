@@ -72,7 +72,7 @@ const NATIV_PUP = (() => {
 
     const wk = pose === 'walk' ? [0.75, 0, -0.75, 0][f % 4] : 0;
     const bob = pose === 'walk' ? (f % 2 ? -2.2 : 0.8) : (pose === 'idle' && f % 2 ? -1.0 : 0);
-    const kneel = pose === 'kneel' ? 24 : (pose === 'sit' ? 22 : 0);
+    const kneel = pose === 'kneel' ? 24 : (pose === 'sit' ? (ex && ex.boden ? 58 : 22) : 0);
     const scrape = pose === 'scrape' ? [0, 1, 0.3, -0.8][f % 4] : 0; // ein Fuß scharrt vor und zurück
     return { P, angle, scrape, expr, skin, hair, hairCol, beard, glasses, freckles, belt, neckScarf, hat, top, topCol, pattern, bottom, bottomCol, boots, bootCol, stride: wk, armSwing: wk * 0.42, bob, kneel, pose, f, hold: (ex && ex.hold) || '', tool: (ex && ex.tool) || '', rast: (ex && ex.rast) || '' };
   };
@@ -551,6 +551,17 @@ const NATIV_PUP = (() => {
     rastHand(g, hx, hy2, c.rast, f, c.skin); // Tasse und Essen: dieselbe Zeichnung wie bei der Pixel-Figur (64-figur.js)
   };
 
+  // Bein im Sitzen: Hüfte -> Knie -> Knöchel. Hosenbein, Shorts (bis kurz vors Knie) und Rock (deckt nur den Schenkel) unterscheiden sich im Stoff.
+  const sitzBein = (g, c, hx, hy, kx, ky, ax, fy, far, dir) => {
+    const kurz = c.bottom === 'shorts' || c.bottom === 'rock', stoff = far ? dk(c.bottomCol, 0.25) : c.bottomCol, haut = far ? dk(c.skin, 0.15) : c.skin;
+    const zug = (pts, w, col) => { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(...pts[0]); pts.slice(1).forEach((q) => g.lineTo(...q)); g.stroke(); };
+    g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+    zug([[hx, hy], [kx, ky], [ax, fy - 10]], 13, kurz ? haut : stoff);
+    if (kurz) zug([[hx, hy], [hx + (kx - hx) * 0.8, hy + (ky - hy) * 0.8]], 18, stoff); else zug([[hx, hy], [kx, ky + 1]], 17.5, stoff);
+    if (!kurz) { g.fillStyle = far ? dk(c.bottomCol, 0.14) : lt(c.bottomCol, 0.26); rrect(g, ax - 8, fy - 15, 16, 5.2, 2); g.fill(); }
+    g.restore(); drawFoot(g, ax, fy, dir || 1, far, c);
+  };
+
   // ---------- Hauptzeichner im 200×240-Raum (alle 5 Ansichten f, q, s, qb, b) ----------
   const drawFigure = (g, c) => {
     const P = c.P, ang = c.angle, isSide = ang === 's', isQ = ang === 'q', isQb = ang === 'qb', isBack = ang === 'b' || isQb;
@@ -633,9 +644,11 @@ const NATIV_PUP = (() => {
           drawFoot(g, lx, fy + (far ? -1 : 1), 1, far, c);
         }
       };
-      drawSideLeg(fx0, true); drawSideLeg(fx1, false);
+      if (c.pose === 'sit') { const kn = c.kneel > 40 ? -24 : 0; sitzBein(g, c, cx - 6, by + 8, cx + 25, by + 11 + kn, cx + (kn ? 38 : 25), fy - 1, true); sitzBein(g, c, cx - 4, by + 9, cx + 31, by + 13 + kn, cx + (kn ? 45 : 31), fy + 1, false); }
+      else { drawSideLeg(fx0, true); drawSideLeg(fx1, false); }
       // Hose/Rock Seitenblock
-      if (c.bottom === 'shorts') {
+      if (c.pose === 'sit') { g.fillStyle = c.bottomCol; rrect(g, cx - 16, by - 2, 30, 20, 8); g.fill(); }
+      else if (c.bottom === 'shorts') {
         g.fillStyle = c.bottomCol; rrect(g, cx - 14.5, by, 29, 36, 5); g.fill();
         g.fillStyle = botL; rrect(g, cx - 15, syBot - 7, 30, 7, 2.5); g.fill();
       } else if (c.bottom === 'rock') {
@@ -649,7 +662,7 @@ const NATIV_PUP = (() => {
       // Oberkörper Profil
       g.save(); g.beginPath();
       if (c.top === 'regen' || c.top === 'winter') {
-        const h = c.top === 'winter' ? 72 : 68;
+        const h = c.pose === 'sit' ? 57 : c.top === 'winter' ? 72 : 68; // im Sitzen liegt der Saum auf den Schenkeln
         g.moveTo(cx - 11, ty); g.lineTo(cx + 12, ty); g.bezierCurveTo(cx + 21, ty + 18, cx + 26, ty + 44, cx + 27, ty + h);
         g.quadraticCurveTo(cx + 1, ty + h + 5, cx - 23, ty + h); g.bezierCurveTo(cx - 23, ty + 42, cx - 19, ty + 16, cx - 11, ty);
       } else {
@@ -711,7 +724,14 @@ const NATIV_PUP = (() => {
 
       // Beine & Füße (natürliche 3/4-Stellung in q/qb, angewinkelte Hocke/Sitz bei kneel/sit)
       const legPos = isQ ? [[-11, 2, 1], [12, -2.5, 1]] : isQb ? [[-12, -2.5, -1], [11, 2, -1]] : [[-12, 0, -1], [12, 0, 1]];
-      if (c.pose === 'kneel' || c.pose === 'sit') {
+      if (c.pose === 'sit') {
+        // Oberschenkel nach vorn (perspektivisch verkürzt), Knie, senkrechte Unterschenkel, Füße auf dem Boden
+        // auf dem Boden: Gesäß unten, Knie angezogen
+        const vx = isQ ? 11 : isQb ? 9 : 0, kn = c.kneel > 40 ? (isBack ? 4 : -15) : isBack ? 9 : 15;
+        [[1, true], [-1, false]].forEach(([sd, fern]) => sitzBein(g, c, cx + sd * 10, by + 6, cx + sd * 13 + vx, by + kn - (fern && !isBack ? 2 : 0), cx + sd * 13 + vx, fy + (fern ? -2 : 1), fern && (isQ || isQb), isBack ? -1 : isQ ? 1 : sd));
+        g.fillStyle = c.bottomCol; rrect(g, cx - 22, by - 3, 44, 18, 8); g.fill();
+        if (c.bottom === 'rock') { g.beginPath(); g.moveTo(cx - 21, by); g.lineTo(cx + 21, by); g.lineTo(cx + 25 + vx, by + 21); g.quadraticCurveTo(cx + vx, by + 27, cx - 25 + vx, by + 21); g.closePath(); g.fill(); }
+      } else if (c.pose === 'kneel') {
         g.fillStyle = c.bottomCol;
         rrect(g, cx - 22, by - 2, 44, 34, 7); g.fill();
         g.fillStyle = c.bottom === 'shorts' || c.bottom === 'rock' ? c.skin : botD;
@@ -731,7 +751,7 @@ const NATIV_PUP = (() => {
       }
 
       // Hose / Shorts / Rock / Latzhose
-      if (c.bottom === 'shorts') {
+      if (c.pose === 'sit') { /* Beine sind schon gezeichnet */ } else if (c.bottom === 'shorts') {
         g.fillStyle = c.bottomCol; rrect(g, cx - 24, by, 48, 19, 5); g.fill();
         [-12.5, 12.5].forEach((ox, i) => {
           const lx = cx + ox, far = (isQ && i === 1) || (isQb && i === 0);
@@ -762,17 +782,17 @@ const NATIV_PUP = (() => {
       }
 
       // Oberteil (weich gerundete Raglan-Schultern wie Papierpuppe)
-      const tw = isQ || isQb ? 21.5 : 22.5;
+      const tw = isQ || isQb ? 21.5 : 22.5, saum = c.pose === 'sit' ? 13 : 0; // im Sitzen liegt der Mantel auf den Schenkeln
       g.save(); g.beginPath();
       if (c.top === 'regen') {
         g.moveTo(cx - tw + 4, ty); g.lineTo(cx + tw - 4, ty);
-        g.quadraticCurveTo(cx + tw + 11, ty + 38, cx + tw + 13, ty + 68);
-        g.quadraticCurveTo(cx, ty + 74, cx - tw - 13, ty + 68);
+        g.quadraticCurveTo(cx + tw + 11, ty + 38, cx + tw + 13, ty + 68 - saum);
+        g.quadraticCurveTo(cx, ty + 74 - saum, cx - tw - 13, ty + 68 - saum);
         g.quadraticCurveTo(cx - tw - 11, ty + 38, cx - tw + 4, ty);
       } else if (c.top === 'winter') {
         g.moveTo(cx - tw + 3, ty); g.lineTo(cx + tw - 3, ty);
-        g.quadraticCurveTo(cx + tw + 11, ty + 40, cx + tw + 11, ty + 72);
-        g.quadraticCurveTo(cx, ty + 78, cx - tw - 11, ty + 72);
+        g.quadraticCurveTo(cx + tw + 11, ty + 40, cx + tw + 11, ty + 72 - saum);
+        g.quadraticCurveTo(cx, ty + 78 - saum, cx - tw - 11, ty + 72 - saum);
         g.quadraticCurveTo(cx - tw - 11, ty + 40, cx - tw + 3, ty);
       } else {
         g.moveTo(cx - tw + 9, ty); g.lineTo(cx + tw - 9, ty);

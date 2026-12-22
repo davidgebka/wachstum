@@ -195,13 +195,13 @@ test('Haustiere: alter Spielstand mit GARD.dog bringt seinen Hund mit, dog=false
   await altStand(page, { n: 'Bello', fur: 'schwarz', size: 'gross', ears: 'steh' }); await neuLaden(page);
   let g = await page.evaluate(() => { const G = window.__api.tx((o) => o.GARD); return { pets: G.pets, dog: G.dog }; });
   // Schwanzform (Version 0.16) ist ein neues Feld des Hundes: ältere Stände bekommen 'rute'
-  expect(g.pets).toEqual([{ sp: 'hund', n: 'Bello', fur: 'schwarz', size: 'gross', ears: 'steh', tail: 'rute' }]);
-  expect(g.dog).toEqual({ n: 'Bello', fur: 'schwarz', size: 'gross', ears: 'steh', tail: 'rute' });
+  expect(g.pets).toEqual([{ sp: 'hund', n: 'Bello', fur: 'schwarz', ears: 'steh', tail: 'rute' }]);
+  expect(g.dog).toEqual({ n: 'Bello', fur: 'schwarz', ears: 'steh', tail: 'rute' });
   await altStand(page, false); await neuLaden(page);
   g = await page.evaluate(() => { const G = window.__api.tx((o) => o.GARD); return { pets: G.pets, dog: G.dog, corner: G.dogCorner }; });
   expect(g.pets).toEqual([]); expect(g.dog).toBe(false); expect(g.corner).toBeNull();
   await altStand(page, undefined); await neuLaden(page);
-  expect(await page.evaluate(() => window.__api.tx((o) => o.GARD.pets))).toEqual([{ sp: 'hund', n: 'Wolle', fur: 'schwarzweiss', size: 'mittel', ears: 'schlapp', tail: 'rute' }]);
+  expect(await page.evaluate(() => window.__api.tx((o) => o.GARD.pets))).toEqual([{ sp: 'hund', n: 'Wolle', fur: 'schwarzweiss', ears: 'schlapp', tail: 'rute' }]);
   // gespeichert wird die Liste und weiter der Spiegel GARD.dog für ältere Versionen
   await page.evaluate(() => window.__api.save());
   const s = await page.evaluate(() => JSON.parse(localStorage.getItem('wachstum-prototyp-v1')).gard);

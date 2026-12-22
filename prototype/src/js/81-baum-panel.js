@@ -9,7 +9,7 @@ const selectTree = (id) => {
   if (st.tsel !== id) { tGrp = 1; tCut = null; tDel = false; tShowProj = false; }
   st.tsel = id; if (st.roots) setMode('roots', false); st.lvl = 'garden'; setClose(false);
   const g = treeGeoAt(t, st.day);
-  animTo({ tx: t.x, ty: Math.max(0.6, g.H * 0.5), tz: t.z, ppm: Math.min(vp.h * 0.5 / (g.H + 0.8), fitGarden() * 2.1), el: Math.max(14, Math.min(st.el, 38)) }, 650);
+  animTo({ tx: t.x, ty: Math.max(0.6, g.H * 0.5), tz: t.z, ppm: Math.min(vp.h * 0.5 / (g.H + 0.8), fitGarden() * 3), el: Math.max(14, Math.min(st.el, 38)) }, 650);
   if (isCozy()) walkTo(treeSpot(t).x, treeSpot(t).z, { x: t.x, z: t.z });
   drawWheel(); updWheel(); refresh(true);
 };
@@ -208,7 +208,7 @@ const freeTreeSpot = () => {
   const L = GARD.lawn; let best = null, bs = -1;
   for (let x = -L.w / 2 + 0.8; x <= L.w / 2 - 0.8; x += 0.25) for (let z = -0.2 - L.d / 2 + 0.8; z <= -0.2 + L.d / 2 - 0.8; z += 0.25) {
     if (GARD.beds.some((b) => Math.abs(b.x - x) < b.nx * CELL / 2 + 0.5 && Math.abs(b.z - z) < b.nz * CELL / 2 + 0.5)) continue;
-    if (Math.hypot(x - GARD.shed.x, z - GARD.shed.z) < 1.4 || [GARD.heap, GARD.heap2].some((h) => h && Math.hypot(x - h.x, z - h.z) < 1)) continue;
+    if (nearShed(x, z, 0.9) || [GARD.heap, GARD.heap2].some((h) => h && Math.hypot(x - h.x, z - h.z) < 1)) continue;
     const dt = Math.min(4, ...GARD.trees.map((t) => Math.hypot(x - t.x, z - t.z))), sc = dt - 0.15 * Math.abs(z + L.d / 2); // lieber im Norden, dann beschattet er weniger
     if (dt >= 1.2 && sc > bs) { bs = sc; best = { x: Math.round(x * 20) / 20, z: Math.round(z * 20) / 20 }; }
   }

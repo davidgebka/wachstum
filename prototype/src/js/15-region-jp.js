@@ -19,28 +19,28 @@ REGDEF.jp = (S) => ({
   // Tee-Ecke im Westen und vier japanische Beete mit Daikon, Komatsuna, Edamame, Shiso & Negi.
   g0: () => ({
     name: '東北の畑',
-    lawn: { w: 9.4, d: 6.4 },
+    lawn: { w: 14, d: 9 },
     loc: 'komori',
     trees: [
-      kaki0(),
-      yuzu0()
+      Object.assign(kaki0(), { x: -1.4, z: -2.2 }),
+      Object.assign(yuzu0(), { x: 5.9, z: -1.6 })
     ],
     shed: {
-      x: -3.45, z: -0.15,
+      x: -4.9, z: -0.6,
       kit: { size: 'mittel', wall: 'holz', roof: 'sattel', cover: 'kawara', door: 'einfach', win: 'klein', col: { wall: '#b8784e', roof: '#3d6597', door: '#b8784e', frame: '#f5ebd2' }, solar: 0 }
     },
-    heap: { x: -3.85, z: 2.0 },
+    heap: { x: -6.1, z: 3.3 },
     paths: [
-      [0.0, -0.05, 7.6, 0.52],
-      [-0.55, -1.35, 0.62, 2.35]
+      [-0.4, 1.3, 10.6, 0.7],
+      [-0.1, -1.0, 0.8, 4.3]
     ],
     beds: [
-      { id: 'I', name: '大根 & 小松菜', x: 0.95, z: -1.45, type: 'boden', h: 0.14, wc: 60, n0: 9, minr: 0.06, rows: ['ddddd', 'gg.gg', 'CC.DD'] },
-      { id: 'II', name: '枝豆 & 紫蘇', x: 2.75, z: -1.45, type: 'boden', h: 0.12, wc: 58, n0: 8, minr: 0.06, rows: ['yy.yy', 'ii.TT', 'bb.nn'] }
+      { id: 'I', name: '大根 & 小松菜', x: 1.6, z: -0.3, type: 'boden', h: 0.14, wc: 60, n0: 9, minr: 0.06, rows: ['ddddd', 'gg.gg', 'CC.DD'] },
+      { id: 'II', name: '枝豆 & 紫蘇', x: 3.9, z: -0.3, type: 'boden', h: 0.12, wc: 58, n0: 8, minr: 0.06, rows: ['yy.yy', 'ii.TT', 'bb.nn'] }
     ],
     deko: [
-      { id: 'dk_jp1', k: 'holzbank', x: 0.95, z: -3.05, y: 0.24, r: 0 },
-      { id: 'dk_jp2', k: 'metalltisch', x: -0.25, z: -3.05, y: 0.24, r: 0 }
+      { id: 'dk_jp1', k: 'holzbank', x: 1.7, z: -3.75, y: 0.42, r: 0 },
+      { id: 'dk_jp2', k: 'metalltisch', x: 0.2, z: -3.75, y: 0.42, r: 0 }
     ]
   }),
   // Tōhoku-Saatfenster: späte Schneeschmelze im April, feuchter Juni (Tsuyu), Daikon/Negi für den Herbst/Winter
@@ -62,8 +62,8 @@ REGDEF.jp = (S) => ({
   // Haustiere: Shiba Inu Mugi (ムギ) & Katze Kinako (きなこ)
   pets: {
     arten: ['hund', 'katze'],
-    start: [{ sp: 'hund', n: 'Mugi', fur: 'braun', size: 'mittel', ears: 'steh' }],
-    def: { hund: { n: 'Mugi', fur: 'braun', size: 'mittel', ears: 'steh' }, katze: { n: 'Kinako', fur: 'hell' } },
+    start: [{ sp: 'hund', n: 'Mugi', fur: 'braun', ears: 'steh' }],
+    def: { hund: { n: 'Mugi', fur: 'braun', ears: 'steh' }, katze: { n: 'Kinako', fur: 'hell' } },
     names: { hund: ['Mugi', 'Koko', 'Moka', 'Sora', 'Momo', 'Komugi'], katze: ['Kinako', 'Reo', 'Runa', 'Sora', 'Moka', 'Ruru'] }
   },
   // Wildtiere (Tōhoku: Kröten/Igel-Helfer gegen Schnecken in der Tsuyu, Sommer-Zikaden)

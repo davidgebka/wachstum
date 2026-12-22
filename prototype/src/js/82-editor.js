@@ -59,6 +59,8 @@ const candBtn = (x, e, act, extra) => {
   const gb = (e.rot ? ['<span class="bad">' + e.rot + '</span>'] : []).concat(e.good.map((g) => '<span class="good">gut neben ' + g[0] + '</span>'), e.bad.map((g) => '<span class="bad">nicht neben ' + g[0] + (g[2] ? ': ' + g[2] : '') + '</span>')).slice(0, 2).join('');
   return '<button class="cand" data-act="' + act + '" data-ch="' + x + '" aria-pressed="' + (act === 'brush' ? st.brush === x : false) + '"><b><i style="background:' + (COL[x] || UIC.kulturHell) + '"></i>' + nm + '</b><span>' + line + '</span>' + gb + '</button>';
 };
+// Auswahl des Pflanzabstands (weit, normal, eng) für die Pflanzung i des Felds
+const abstRow = (c, i, all) => { const p = c.plan[i]; if (!p || SPC[p.k]) return ''; return '<div class="seg abst" role="group" aria-label="Pflanzabstand">' + [['weit', 'weit'], ['', 'normal'], ['eng', 'eng']].map(([v, n]) => '<button data-act="abstand" data-i="' + i + '" data-v="' + v + '"' + (all ? ' data-all="1"' : '') + ' aria-pressed="' + ((p.ab || '') === v) + '">' + n + '</button>').join('') + '</div>' + (p.ab ? '<div class="note">' + p.ab[0].toUpperCase() + p.ab.slice(1) + ' gepflanzt: ' + ABST[p.ab].t + '.</div>' : ''); };
 const editorBox = (c, d) => {
   const mode = edMode(), ev = evalCands(c, d, mode);
   let h = '<div class="edit"><h3>Pflanzplan dieses Felds</h3>' + planSVG(c, d);
@@ -71,6 +73,7 @@ const editorBox = (c, d) => {
       + '<button class="mini" data-act="shift" data-i="' + i + '" data-dl="-7" aria-label="Eine Woche früher"' + (can(-7) ? '' : ' disabled') + '>−7</button><button class="mini" data-act="shift" data-i="' + i + '" data-dl="7" aria-label="Eine Woche später"' + (can(7) ? '' : ' disabled') + '>+7</button>'
       + '<button class="mini" data-act="unplant" data-i="' + i + '" aria-label="' + (run ? 'Jetzt abräumen' : 'Entfernen') + '"' + (done ? ' disabled' : '') + '>' + (run ? 'ab' : '×') + '</button></div>';
   }).join('') : '<div class="note">Noch nichts geplant.</div>') + '</div>';
+  { const p = phaseOf(c, d) || c.plan.find((q) => q.a > d), i = c.plan.indexOf(p), r = p ? abstRow(c, i) : ''; if (r) h += '<h4>Abstand: ' + nmK(p.k) + '</h4>' + r; }
   const fk = Object.keys(ev.fol);
   if (fk.length) h += '<h4>Danach noch säen oder pflanzen</h4><div class="cands">' + fk.map((x) => candBtn(x, ev.fol[x], 'follow', 'ab ' + fmt(ev.fol[x].a))).join('') + '</div>';
   h += '<h4>Feld neu belegen</h4><div class="seg" role="group" aria-label="Wie neu belegen"><button data-act="edmode" data-m="now" aria-pressed="' + (mode === 'now') + '">Ab ' + (d === tod() ? 'heute' : fmt(d)) + '</button><button data-act="edmode" data-m="season" aria-pressed="' + (mode === 'season') + '">Ganze Saison planen</button></div>';
@@ -86,6 +89,7 @@ ACT.plant = (el) => CMD.plant(st.sel, el.dataset.ch);
 ACT.follow = (el) => CMD.follow(st.sel, el.dataset.ch);
 ACT.shift = (el) => CMD.shift(st.sel, +el.dataset.i, +el.dataset.dl);
 ACT.unplant = (el) => CMD.unplant(st.sel, +el.dataset.i);
+ACT.abstand = (el) => CMD.abstand(st.sel, +el.dataset.i, el.dataset.v, !!el.dataset.all);
 ACT.variety = (el) => CMD.variety(st.sel, +el.dataset.i, el.value || undefined);
 ACT.edmode = (el) => { st.edMode = el.dataset.m; refresh(true); };
 ACT.brush = (el) => { st.brush = st.brush === el.dataset.ch ? null : el.dataset.ch; refresh(true); updBrushBar(); };
