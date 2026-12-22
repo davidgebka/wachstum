@@ -165,7 +165,7 @@
     const ROWS = ['TbTbTbTM', 'BBBBKKKK', 'CZCZCZCZ', 'SSMSSMSS'];
     const PAL = STYLE.g('pflanzen').pal; // Farbrollen im Stil-Paket (00a-stil-pflanzen.js)
     const sunShade = (x, y) => { if (y < 1) return 0; let s = 0; [0, 2, 4, 6].forEach((tx) => { s += Math.max(0, 1 - Math.abs(x - tx) / 2.2) * Math.max(0, 1 - (y - 1) / 2.2) * 1.4; }); return s; };
-    const NM = { T: 'Tomate', b: 'Basilikum', M: 'Ringelblume', B: 'Buschbohne', K: 'Kohlrabi', C: 'Möhre', Z: 'Zwiebel', S: 'Salat' };
+    const NM = { T: 'Tomate', b: 'Basilikum', M: 'Ringelblume', B: 'Bohne', K: 'Kohlrabi', C: 'Möhre', Z: 'Zwiebel', S: 'Salat' };
 
 let seed = 11; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
 const arcP = (cx, cy, r0, rr, a0, a1) => { const p = (r, a) => [cx + r * Math.cos(a * Math.PI / 180), cy + r * Math.sin(a * Math.PI / 180)]; const lg = (a1 - a0) > 180 ? 1 : 0; const q = (v) => P(v[0], v[1]); return 'M' + q(p(rr, a0)) + 'A' + rr + ' ' + rr + ' 0 ' + lg + ' 1 ' + q(p(rr, a1)) + 'L' + q(p(r0, a1)) + 'A' + r0 + ' ' + r0 + ' 0 ' + lg + ' 0 ' + q(p(r0, a0)) + 'Z'; };

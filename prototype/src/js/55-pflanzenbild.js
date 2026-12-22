@@ -14,7 +14,7 @@ const lookOf = (c, d) => {
   return lk;
 };
 // E19: vereinfachte, aber biologisch stimmige Keim- & Jugendstadien (Monokotyle, Dikotyle, Knolle, Jungpflanze, Staude; offen überschreibbar je Kultur via p.bio / CROP[k].bio, E18)
-const PFL_BIO = { Z: 'monokot', L: 'monokot', n: 'monokot', c: 'stauden', P: 'knolle', R: 'stauden', t: 'stauden', s: 'stauden', m: 'stauden', a: 'stauden', r: 'stauden', o: 'stauden', p: 'stauden', T: 'jungpflanze', I: 'jungpflanze', U: 'jungpflanze', Y: 'jungpflanze', b: 'jungpflanze', e: 'jungpflanze' };
+const PFL_BIO = { Z: 'monokot', L: 'monokot', n: 'monokot', c: 'stauden', P: 'knolle', R: 'stauden', t: 'stauden', s: 'stauden', m: 'stauden', a: 'stauden', r: 'stauden', o: 'stauden', p: 'stauden', T: 'jungpflanze', I: 'jungpflanze', U: 'jungpflanze', W: 'jungpflanze', Y: 'jungpflanze', b: 'jungpflanze', e: 'jungpflanze' };
 const BIO_AN = !!(STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].moellardStil);
 const lookOf0 = (c, d) => {
   const p = phaseOf(c, d); if (!p) return null;
@@ -35,12 +35,13 @@ const lookOf0 = (c, d) => {
     const fruit = d < 165 ? 'none' : d < 206 ? 'green' : 'red', mask = [0, 1, 2].map((q) => shootState(c, d0, q, p.sh));
     return { key: 'T' + fruit + mask.join(''), k, p, sc, wx: 1 + (sc - 1) * 0.5, o: { fruit, mask, big: false }, mask };
   }
+  if (ranktHoch(c.b, p) && k !== 'H') { const w = BLOOMW[k], fl = w ? d >= w[0] && d < w[1] : d >= 158 && d < 200, fr = d >= CROP[k].m - 8 ? 1 : 0; return { key: k + 'k' + (fl ? 'f' : '') + fr, k: k + 'k', p, sc, wx: 1 + (sc - 1) * 0.5, o: { fl, fr } }; }
   if (k === 'B') { const v = d < 160 ? 'B' : d < 186 ? 'B2' : 'B2p', sen = BIO_AN && d0 >= p.m + 24; return { key: v + (sen ? 's' : ''), k: v, p, sc, wx: sc, ov: sen ? OVER.Py : null }; }
   if (BIO_AN && k === 'S' && d0 >= p.m + 12) return { key: 'Sb', k: 'Sb', p, sc, wx: sc };
   if (BIO_AN && k === 'D' && d0 >= p.m + 8) return { key: 'Db', k: 'Db', p, sc, wx: sc };
   if (k === 'P') { const late = d > 198, fl = d >= 165 && d < 194; return { key: 'P' + (late ? 'y' : '') + (fl ? 'f' : ''), k, p, sc, wx: sc, o: { fl }, ov: late ? OVER.Py : null }; }
   if (k === 'Q') { const fl = d >= 185 && d < 238, fr = d < 212 ? '' : d < 242 ? 'g' : 'o'; return { key: 'Q' + (fl ? 'f' : '') + fr, k, p, sc, wx: sc, o: { fl, fr } }; }
-  if (k === 'U' || k === 'Y') { const w = BLOOMW[k], fl = d >= w[0] && d < w[1], fr = d >= CROP[k].m - 8 ? 1 : 0; return { key: k + (fl ? 'f' : '') + fr, k, p, sc, wx: k === 'U' ? 1 + (sc - 1) * 0.5 : sc, o: { fl, fr } }; }
+  if (k === 'U' || k === 'Y' || k === 'W') { const w = BLOOMW[k], fl = d >= w[0] && d < w[1], fr = d >= CROP[k].m - 8 ? 1 : 0; return { key: k + (fl ? 'f' : '') + fr, k, p, sc, wx: k === 'U' ? 1 + (sc - 1) * 0.5 : sc, o: { fl, fr } }; }
   if (k === 'X') { const w = BLOOMW.X, fl = d >= w[0] - 6, sd = d >= w[1]; return { key: 'X' + (fl ? 'f' : '') + (sd ? 's' : ''), k, p, sc, wx: sc, o: { fl, sd } }; }
   if (PERBL[k]) { const w = PERBL[k], fl = d0 >= w[0] && d0 < w[1], dorm = d0 < 80 || d0 > 315; return { key: k + (fl ? 'f' : '') + (dorm ? 'd' : ''), k, p, sc: dorm ? sc * 0.55 : sc, wx: dorm ? sc * 0.55 : sc, o: { fl, dorm } }; }
   if (k === 'H') { const fl = d >= 150 && d < 172, pd = d >= 160; return { key: 'H' + (fl ? 'f' : '') + (pd ? 'p' : ''), k, p, sc, wx: 1 + (sc - 1) * 0.5, o: { fl, pd } }; }
@@ -212,8 +213,25 @@ TOPV.y = () => { const m = mk(); for (let q = 0; q < 6; q++) m.L(q % 2 ? 'leaf' 
 TOPV.i = () => { const m = mk(); for (let q = 0; q < 6; q++) m.L(q % 2 ? 'beetV' : 'beet', 0, 0, q * 60, 11, 6.2); return m.s; };
 TOPV.n = () => { const m = mk(); [[15, 18, 'leek'], [195, 17, 'leek2'], [-18, 15, 'leek2'], [165, 16, 'leek']].forEach(([a, l, r]) => { const e = pol(a, l); m.S(r, 'M0 0L' + P(e[0], e[1]), 3.2); }); m.F('leekW', circ(0, 0, 3)); return m.s; };
 TOPV.g = () => { const m = mk(); for (let q = 0; q < 6; q++) m.L(q % 2 ? 'spin' : 'spin2', 0, 0, q * 60 + 12, 13, 6.2); return m.s; };
-// ---------- Texturen ----------
 const VBH = [-20, -64, 40, 68], VBU = [-24, -82, 48, 88], VBY = [-34, -32, 68, 36], VBX = [-16, -40, 32, 44], VBTOPX = { U: [-26, -16, 52, 32], Y: [-32, -32, 64, 64] }, VBT = [-34, -82, 68, 88], VBO = [-22, -40, 44, 44], VBQ = [-36, -34, 72, 38], VBTOP = [-28, -28, 56, 56], VBTOPQ = [-34, -34, 68, 68];
+// Melone am Boden: Ranken und Blätter wie der Kürbis, kleinere, helle Früchte
+SHAPES.W = (o) => { const m = mk(); m.s = SHAPES.Q({ fl: false, fr: '' }).slice(); if (o.fl) [[-6, -12], [15, -9]].forEach(([x, y]) => m.F('flower', petals(x, y, 3, 5))); if (o.fr) [[-13, 0], [12, 1]].forEach(([x, y]) => { m.F('melone', ell(x, y - 1, 5.4, 4.8)); m.S('leaf3', 'M' + P(x - 2, y - 5) + 'q-1.6 4 0 8M' + P(x + 2, y - 5) + 'q1.6 4 0 8', 0.6); }); return m.s; };
+TOPV.W = (o) => { const m = mk(); m.s = TOPV.Q({ fl: false, fr: '' }).slice(); if (o.fr) [[-10, 7], [9, -8]].forEach(([x, y]) => m.F('melone', circ(x, y, 5))); return m.s; };
+// Kletternd an der Rankhilfe des Beets (28e-ranken.js): die Ranke der Gurke ohne ihr eigenes Netz, mit den Früchten der Kultur
+const KFRUCHT = {
+  U: null,
+  B: (m) => [[6, -20], [-7, -33], [5, -45], [-5, -57], [7, -64]].forEach(([x, y]) => { m.S('pod', 'M' + P(x, y) + 'q1.5 6 0 11', 2); m.S('pod', 'M' + P(x + 2.5, y + 1) + 'q1 5 0.5 9', 1.8); }),
+  Y: (m) => [[6, -26], [-7, -44], [5, -58]].forEach(([x, y]) => { m.S('zucc', 'M' + P(x, y) + 'q3 9 -1 17', 2.6); m.F('zucc', ell(x - 0.6, y + 18, 2.6, 3.2)); }),
+  W: (m) => [[6, -20], [-7, -38], [5, -53]].forEach(([x, y]) => { m.S('stem', 'M' + P(x, y - 6) + 'v3', 0.9); m.F('melone', ell(x, y, 4.4, 4.6)); m.S('net', 'M' + P(x - 4, y - 2) + 'q4 9 8 0', 0.6); })
+};
+Object.entries(KFRUCHT).forEach(([k, f]) => {
+  const ohneNetz = (l) => l.filter((q) => q.r !== 'net');
+  SHAPES[k + 'k'] = (o) => { const m = mk(); m.s = ohneNetz(SHAPES.U({ fl: o.fl && k !== 'B', fr: f ? 0 : o.fr })); if (f && o.fl && k === 'B') [[-6, -30], [6, -46], [-5, -64]].forEach(([x, y]) => m.F('flowerW', petals(x, y, 2, 4))); if (f && o.fr) f(m); return m.s; };
+  TOPV[k + 'k'] = (o) => ohneNetz(TOPV.U({ fl: o.fl && k !== 'B', fr: f ? 0 : o.fr }));
+  HF[k + 'k'] = 0.68; VBTOPX[k + 'k'] = VBTOPX.U;
+});
+const istKletter = (k) => /^[UBYW]k$/.test(k);
+// ---------- Texturen ----------
 const texCache = {};
 const drawShapes = (shapes, vb, px) => {
   const c = document.createElement('canvas'); c.width = Math.round(vb[2] * px); c.height = Math.round(vb[3] * px);
@@ -228,7 +246,7 @@ const texFor = (look, top) => {
   const k = look.k;
   const raw = top ? TOPV[k](look.o || {}) : SHAPES[k](look.o || {});
   const shapes = paint(raw, { pal: PAL2, shade: PFLC.formSchatten, over: Object.assign({ stake: 'none' }, look.ov || OVER[k] || {}) });
-  const vb = top ? (k === 'Q' ? VBTOPQ : VBTOPX[k] || VBTOP) : (k === 'T' ? VBT : k === 'U' ? VBU : k === 'Q' ? VBQ : k === 'Y' ? VBY : k === 'X' ? VBX : k === 'H' ? VBH : VBO);
+  const vb = top ? (k === 'Q' || k === 'W' ? VBTOPQ : VBTOPX[k] || VBTOP) : (k === 'T' ? VBT : k === 'U' || istKletter(k) ? VBU : k === 'Q' || k === 'W' ? VBQ : k === 'Y' ? VBY : k === 'X' ? VBX : k === 'H' ? VBH : VBO);
   const cv = drawShapes(shapes, vb, top ? 6 : 8);
   const t = new THREE.CanvasTexture(cv); t.anisotropy = 4;
   const alpha = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data;

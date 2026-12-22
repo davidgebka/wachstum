@@ -157,6 +157,7 @@ const czPantry = (d) => {
   let h = '<h3>Vorratskorb</h3>';
   if (!ks.length) return h + '<div class="note">Noch leer. Reifes Gemüse sammelst du mit „Ernten“ ein.</div>';
   return h + '<div class="czPantry">' + ks.map((k) => { const n = Math.max(1, Math.round(hk[k] / 2)); return '<div><span>' + basketSVG(COL[k] || UIC.kulturStandard) + (n > 1 ? '<em>×' + n + '</em>' : '') + '</span><b>' + nmK(k) + '</b>' + (st.lupe ? '<small>' + kg(hk[k]) + ' kg</small>' : '') + '</div>'; }).join('') + '</div>'
+    + glasZeile() + haltHinweis()
     + (st.lupe ? '<div class="note">Selbst geerntet: ' + kg(pickedKg()) + ' kg. Der Garten hat bis heute ' + kg(Object.values(harvestByK(cells, NSTART, d)).reduce((s, v) => s + v, 0)) + ' kg getragen.</div>' : '');
 };
 const czBed = (c, d) => {
@@ -186,6 +187,7 @@ const czBed = (c, d) => {
   { const catHere = SIM.cat && SIM.cat.some((e) => e.b === b.id && e.d <= fd && fd - e.d < 30), seed = b.cells.some((q) => { const pp = phaseOf(q, d); return pp && SOWN[pp.k] && fd - pp.a < CATSEED; });
     if (b.twigs || catHere || seed) { if (catHere && !b.twigs) need.add('twigs'); acts += btn('twigs', 'Zweige stecken', UIC.zweige, b.twigs, false, b.twigs ? '' : 'gegen die Katze'); } }
   if (b.net || b.cells.some((q) => q.plan.some((pp) => BIRDL[pp.k] && fd >= pp.m - 30 && fd <= endOf(pp)))) acts += btn('net', b.net ? 'Netz liegt' : 'Vogelnetz', UIC.netz, b.net, false, b.net ? '' : 'gegen Amseln');
+  if (rankPasst(b, d)) { if (rankFehlt(b, d)) need.add('rank'); acts += btn('rank', b.rank ? 'Rankhilfe steht' : 'Rankhilfe', UIC.erde, false, false, b.rank ? rankStand(b) : 'mehr Ertrag'); }
   if (SIM.sp[dd] > 1.2) acts += btn('slug', 'Schnecken sammeln', UIC.schnecke);
   if (hasT) acts += btn('roof', b.roof ? 'Dach steht' : 'Regendach', UIC.dach, b.roof);
   if (p && p.k === 'T' && c.look && c.look.mask && c.look.mask.some((x) => x > 0)) acts += btn('cut', 'Ausgeizen', UIC.ertragMit);
@@ -272,7 +274,7 @@ const czRun = (t) => {
   if (!was) figDo(spot, POSE[t.act] || 'kneel', LINE[t.act] || (t.pre ? sayV('pre') : /säen|pflanzen|legen|stecken/.test(t.t) ? sayV('plant') : sayV('done')), FX[t.act] || heart, t.act || (/säen|pflanzen|legen|stecken/.test(t.t || '') ? 'plant' : undefined));
 };
 ACT.czDo = (el) => { const t = czTasks(Math.floor(st.day)).find((x) => x.key === el.dataset.k); if (t) czRun(t); };
-const czCare = (t) => { const c = cells[st.sel], on = hasAct(t, c.b.id, Math.floor(st.day)); if (t === 'harvest') { czHarvestBed(c.b); return; } if (t === 'roof') CMD.roof(c.b.n); else if (t === 'twigs') CMD.twigs(c.b.n); else if (t === 'net') CMD.net(c.b.n); else if (t === 'cut') CMD.cut(c.k); else if (!on) CMD.act(t, c.b.id); else return; if ((t !== 'roof' || c.b.roof) && (t !== 'twigs' || c.b.twigs) && (t !== 'net' || c.b.net)) figDo(c, POSE[t], LINE[t], FX[t], t); };
+const czCare = (t) => { const c = cells[st.sel], on = hasAct(t, c.b.id, Math.floor(st.day)); if (t === 'harvest') { czHarvestBed(c.b); return; } if (t === 'rank') { rankDialog(c.b); return; } if (t === 'roof') CMD.roof(c.b.n); else if (t === 'twigs') CMD.twigs(c.b.n); else if (t === 'net') CMD.net(c.b.n); else if (t === 'cut') CMD.cut(c.k); else if (!on) CMD.act(t, c.b.id); else return; if ((t !== 'roof' || c.b.roof) && (t !== 'twigs' || c.b.twigs) && (t !== 'net' || c.b.net)) figDo(c, POSE[t], LINE[t], FX[t], t); };
 ACT.czAct = (el) => czCare(el.dataset.t);
 ACT.czHarvest = () => czHarvestBed(cells[st.sel].b);
 ACT.czSel = (el) => { st.sel = +el.dataset.k; czPick = false; refresh(true); };

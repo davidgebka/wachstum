@@ -115,3 +115,27 @@ test('F6 Dritte Terrasse: Beete stehen oben auf eigener Höhe, Überschuss sicke
   }));
   expect(r.y).toEqual(r.ty); expect(r.zu).toEqual([['II'], ['III'], []]); expect(r.ok).toEqual([true, true, true]); expect(r.kante).toBe(false);
 });
+
+for (const region of ['sued', 'lig', 'jp']) test('F6 Rankhilfen ' + region + ': Klettersorten brauchen sie, sie schadet nie, zu spät aufgestellt hilft sie weniger', async () => {
+  const r = await rechner({ region }).evaluate(() => window.__api.tx((o) => {
+    const y = o.st ? o.st.year : 2026, G0 = JSON.stringify(o.GARD), sorte = { T: '', U: '', H: '', W: '', B: 'k', Y: 't' }, out = {};
+    Object.keys(sorte).forEach((k) => {
+      const lauf = (rank) => { const g = JSON.parse(G0), gross = 'WYT'.includes(k); g.beds = [{ id: 'I', name: 'x', x: 0, z: 0, type: 'hoch', h: 0.3, nx: 4, nz: 3, cells: Array.from({ length: 12 }, (_, i) => (i === 5 || !gross ? [k, 0, [sorte[k] ? [k, 150, null, sorte[k]] : [k, 150]]] : ['.', 0, []])) }]; if (rank) g.beds[0].rank = rank; o.gardSet(g); o.neuRechnen(); return o.cells.reduce((s, c) => s + (c.yf[0] || 0), 0); };
+      const ohne = lauf(null); out[k] = Object.fromEntries(Object.keys(o.RANKART).map((a) => [a, [lauf({ k: a, y, d: 100 }) / ohne, lauf({ k: a, y, d: 190 }) / ohne]]));
+    });
+    o.gardSet(JSON.parse(G0)); return { out, wirk: o.RANKART }; }));
+  Object.entries(r.out).forEach(([k, A]) => Object.entries(A).forEach(([a, [frueh, spaet]]) => { const w = r.wirk[a].wirk[k] || 0, wo = region + ' ' + k + ' ' + a + ' ' + frueh.toFixed(2) + ' ' + spaet.toFixed(2);
+    expect(spaet, wo).toBeGreaterThan(0.99); expect(frueh, wo).toBeGreaterThanOrEqual(spaet - 0.001); if (w >= 0.7) expect(frueh, wo).toBeGreaterThan('BY'.includes(k) ? 1.25 : 1.05); if (!w) expect(frueh, wo).toBeCloseTo(1, 5); }));
+});
+
+test('F6 Haltbar machen: Ligurien trocknet in der Sonne, Japan unter dem Vordach, Süddeutschland noch nicht; Verbrauch, Regen, Jahreswechsel und Rezepte stimmen', async () => {
+  const lauf = (region, id, k, d, regen) => rechner({ region }).evaluate(([id, k, d, regen]) => window.__api.tx((o) => {
+    const st = window.__st, D = o.haltDef(id); if (!D) return null; for (let q = 1; q <= 366; q++) { o.WX.rain[q] = regen; o.WX.tmax[q] = D.kalt ? 8 : 28; }
+    st.day = d; st.pick = [{ y: st.year, d: d - 1, b: 'I', k, kg: D.kg * 1.5 }]; const A = window.__api, eins = A.cmd('trocknen', id), zwei = A.cmd('trocknen', id); let n = 0;
+    while (st.darre.length && n < 60) { n++; st.day++; if (st.day > 366) { st.year++; st.day = 1; } o.haltTick(); }
+    return { eins, zwei, n, tage: D.tage, glas: st.glas[id] || 0, rcp: Object.keys(st.rcp) }; }), [id, k, d, regen]);
+  const [sonne, nass, kaki, rettich, sued] = await Promise.all([lauf('lig', 'pomodori', 'T', 200, 0), lauf('lig', 'pomodori', 'T', 200, 6), lauf('jp', 'hoshigaki', 'Ka', 300, 0), lauf('jp', 'kiriboshi', 'd', 362, 6), lauf('sued', 'pomodori', 'T', 200, 0)]);
+  expect(sonne).toMatchObject({ eins: true, zwei: false, glas: 1 }); expect(Math.abs(sonne.n - sonne.tage)).toBeLessThan(2); expect(sonne.rcp).toContain('pasta_secchi');
+  expect(nass).toMatchObject({ glas: 0 }); expect(nass.n).toBeLessThan(6); // Dauerregen verdirbt die Ladung
+  expect(kaki).toMatchObject({ glas: 1, n: 28 }); expect(rettich.glas).toBe(1); expect(rettich.n).toBeGreaterThan(rettich.tage); expect(sued).toBeNull();
+});

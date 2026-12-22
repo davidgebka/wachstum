@@ -5,9 +5,10 @@
 REGDEF.lig = (S) => ({
   ...S, wip: false, ownLook: true, n: 'Ligurien', gardenName: 'Orto sulla fascia', loc0: 'castellaro',
   trees: ['olive', 'feige', 'zitrone', 'birne'],
-  crops: ['T', 'b', 'a', 'f', 'e', 'r', 'o', 'p', 'Y', 'U', 'I', 'H', 'B', 'A', 'S', 'E', 'C', 'Z', 'L', 'D', 'N', 'J', 'M', 'R', 't', 's', 'm'],
+  crops: ['T', 'b', 'a', 'f', 'e', 'r', 'o', 'p', 'Y', 'W', 'U', 'I', 'H', 'B', 'A', 'S', 'E', 'C', 'Z', 'L', 'D', 'N', 'J', 'M', 'R', 't', 's', 'm'],
   tanks: ['zisterne', 'ring', 'ibc'], // Regenspeicher von Anfang an, der erste steht im Startgarten (TANKART)
   komposte: ['draht', 'latten'], // Kompost-Bauarten (KOMPART)
+  rankhilfen: ['canne', 'spalier'], // Rankhilfen von Anfang an (RANKART in 28e-ranken.js), alle anderen ab Jahr 2
   pergola: { x: 3.9, zN: 1.15, y: 0.34, w: 4.2, d: 2, h: 2.3, wood: '#8c5432', leaf: '#3d862c', leaf2: '#9a9690' },
   labels: {
     tank: 'Zisterne (Cisterna)', tankPl: 'Zisternen',
@@ -49,7 +50,7 @@ REGDEF.lig = (S) => ({
     ]
   }),
   // Früheres, milderes Saatfenster am Mittelmeer: Herbst-/Wintergemüse & langer Frühling
-  win: {
+  win: { W: [110, 170],
     ...S.win,
     T: [95, 165], b: [100, 195], M: [55, 175], B: [90, 200], G: [60, 280], K: [50, 230],
     E: [180, 250], C: [50, 190], Z: [35, 120], S: [30, 290], F: [230, 310], P: [65, 130],
@@ -226,6 +227,13 @@ REGDEF.lig = (S) => ({
       'Acqua preziosa, caffè forte, orto tranquillo.'
     ]
   },
+  // Haltbar machen (28f-haltbar.js): Sonnentrocknen auf dem Rost vor der Hütte. Regen wirft zurück. Mengen und Tage geschätzt.
+  haltbar: { ort: 'sonne', n: 'In der Sonne trocknen', t: 'Auf dem Holzrost vor der Hütte. Heiße, trockene Tage bringen es voran, Regen wirft es zurück.', sachen: [
+    { id: 'pomodori', n: 'Pomodori secchi', t: 'Halbierte Tomaten mit Salz.', k: 'T', kg: 1, tage: 6, von: 175, bis: 265, c: 'zinnober', form: 'scheibe', say: 'Al sole, pomodori miei!' },
+    { id: 'melanzane', n: 'Melanzane secche', t: 'Auberginen in dünnen Scheiben.', k: 'e', kg: 0.8, tage: 4, von: 175, bis: 265, c: 'altrosa', form: 'scheibe', say: 'A fettine sottili, così seccano bene.' },
+    { id: 'fichi', n: 'Fichi secchi', t: 'Reife Feigen, täglich gewendet.', k: 'Fi', kg: 1, tage: 7, von: 180, bis: 280, c: 'bronze', form: 'scheibe', say: 'Fichi al sole, dolci d’inverno.' },
+    { id: 'origano', n: 'Origano in mazzi', t: 'Kleine Bündel, kurz vor der Blüte geschnitten.', k: 'o', kg: 0.03, tage: 5, von: 130, bis: 285, c: 'oliv', form: 'bund', say: 'Che profumo, l’origano!' }
+  ] },
   // Ligurische Küche (10 Rezepte, inkl. Artischocke a, Fenchel f, Aubergine e, Rosmarin r, Oregano o)
   recipes: [
     ['pesto', 'Pesto alla genovese', { b: 0.06 }],
@@ -237,7 +245,10 @@ REGDEF.lig = (S) => ({
     ['sardenaira', 'Sardenaira', { T: 0.5, b: 0.04, o: 0.02 }],
     ['fave', 'Fave e pecorino', { H: 0.35 }],
     ['zucchine', 'Zucchine ripiene', { Y: 1.0, b: 0.03 }],
-    ['fragole', 'Fragole al limone', { R: 0.3 }]
+    ['fragole', 'Fragole al limone', { R: 0.3 }],
+    ['pasta_secchi', 'Pasta coi pomodori secchi', { 'h:pomodori': 1 }],
+    ['focaccia_s', 'Focaccia con pomodori secchi e origano', { 'h:pomodori': 1, 'h:origano': 1 }],
+    ['fichi_noci', 'Fichi secchi e noci', { 'h:fichi': 1 }]
   ],
   bloomMsg: {
     b: 'Il basilico è pronto per il pesto!',
@@ -410,7 +421,7 @@ REGDEF.lig = (S) => ({
   listSep: ' e ',
   cropNames: {
     T: 'pomodori', b: 'basilico', a: 'carciofi', f: 'finocchi', e: 'melanzane', r: 'rosmarino',
-    o: 'origano', p: 'fico d\'India', Y: 'zucchine', U: 'cetrioli', I: 'peperoni', H: 'piselli', B: 'fagioli',
+    o: 'origano', p: 'fico d\'India', Y: 'zucchine', W: 'meloni', U: 'cetrioli', I: 'peperoni', H: 'piselli', B: 'fagioli',
     A: 'bietole', S: 'insalata', E: 'lattuga', C: 'carote', Z: 'cipolle', L: 'porri',
     D: 'ravanelli', N: 'spinaci', J: 'prezzemolo', M: 'fiori', R: 'fragole', t: 'timo',
     s: 'salvia', m: 'menta', P: 'patate', Q: 'zucca', K: 'cavolo', X: 'aneto', V: 'barbabietole',

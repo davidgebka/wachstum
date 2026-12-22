@@ -63,7 +63,7 @@ const czTreeLine = (t) => {
 // ---------- Gießen fragen, wenn es zum ersten Mal trocken ist ----------
 const czNewDay = (d) => { czMoments(d); czWishDay(d); czWaterNew(d); };
 // ---------- Schöne Momente: gute Nachrichten aus dem Modell; Vorspulen hält dafür nicht an, sondern erzählt sie danach ----------
-const MOMBLOOM = Object.assign({ T: 'Die Tomaten blühen.', R: 'Die Erdbeeren blühen.', Q: 'Der Kürbis blüht.', U: 'Die Gurken blühen.', Y: 'Die Zucchini blühen.', X: 'Der Dill blüht gelb.', P: 'Die Kartoffeln blühen.', c: 'Der Schnittlauch blüht lila, die Hummeln kommen.', t: 'Der Thymian blüht.', s: 'Der Salbei blüht blau.', m: 'Die Minze blüht.' }, (typeof REG !== 'undefined' && REG.bloomMsg) || {});
+const MOMBLOOM = Object.assign({ T: 'Die Tomaten blühen.', R: 'Die Erdbeeren blühen.', Q: 'Der Kürbis blüht.', U: 'Die Gurken blühen.', Y: 'Die Zucchini blühen.', W: 'Die Melone blüht.', X: 'Der Dill blüht gelb.', P: 'Die Kartoffeln blühen.', c: 'Der Schnittlauch blüht lila, die Hummeln kommen.', t: 'Der Thymian blüht.', s: 'Der Salbei blüht blau.', m: 'Die Minze blüht.' }, (typeof REG !== 'undefined' && REG.bloomMsg) || {});
 let momD = -1;
 const momentsOf = (d) => {
   const out = [], seen = new Set();
@@ -212,9 +212,11 @@ const RCP = (typeof REG !== 'undefined' && Array.isArray(REG.recipes) && REG.rec
   ['birne', 'Birnenkompott', { Bi: 0.8 }]
 ];
 const yearPick = (own) => { const o = {}; (own ? ownPicks() : st.pick).forEach((p) => { if (p.y === st.year) o[p.k] = (o[p.k] || 0) + p.kg; }); return o; };
+// Zutat vorhanden? „h:id“ meint etwas Getrocknetes aus dem Vorrat (28f-haltbar.js)
+const zutatDa = (hk, k, q) => (k.slice(0, 2) === 'h:' ? (st.glas && st.glas[k.slice(2)]) || 0 : hk[k] || 0) >= q;
 const rcpCheck = () => {
   const hk = yearPick(true); let n = 0;
-  RCP.forEach(([id, nm, z]) => { if (st.rcp[id]) return; if (Object.entries(z).every(([k, q]) => (hk[k] || 0) >= q)) { st.rcp[id] = st.year; n++; toast('Neues Rezept: ' + nm); } });
+  RCP.forEach(([id, nm, z]) => { if (st.rcp[id]) return; if (Object.entries(z).every(([k, q]) => zutatDa(hk, k, q))) { st.rcp[id] = st.year; n++; toast('Neues Rezept: ' + nm); } });
   if (n) { goal('rezept1'); if (Object.keys(st.rcp).length >= 5) goal('rezepte'); }
 };
 // Hinweis an der Samentüte: diese Kultur fehlt noch für ein Rezept, für das schon etwas im Korb liegt oder wächst
@@ -242,7 +244,8 @@ const czColl = () => {
   const hk = yearPick(), own = yearPick(true), ks = Object.keys(hk).filter((k) => hk[k] > 0.01).sort((a, b) => hk[b] - hk[a]), nr = Object.keys(st.rcp).length;
   let h = '<div class="kicker">' + kg(pickedKg()) + ' kg im Korb · ' + nr + ' von ' + RCP.length + ' Rezepten</div><h2 id="dlgT">Vorratskorb und Rezepte</h2>';
   h += ks.length ? '<div class="czPantry big">' + ks.map((k) => '<div><span>' + basketSVG(COL[k] || UIC.kulturStandard) + '</span><b>' + nmK(k) + '</b><small>' + kg(hk[k]) + ' kg' + (st.rec[k] ? ' · Rekord ' + kg(st.rec[k]) + ' kg' : '') + '</small></div>').join('') + '</div>' : '<div class="note">Noch leer. Tippe im Garten auf eine reife Pflanze oder nimm „Ernten“.</div>';
-  h += '<h3>Rezepte</h3><div class="rcps">' + RCP.map(([id, nm, z]) => { const ok = !!st.rcp[id]; return '<div class="rcp' + (ok ? ' yes' : '') + '"><b>' + (ok ? nm : '???') + '</b><span>' + Object.entries(z).map(([k, q]) => '<em class="' + ((own[k] || 0) >= q || ok ? 'ok' : '') + '" style="--c:' + (COL[k] || UIC.kulturStandard) + '">' + nmK(k) + '</em>').join('') + '</span></div>'; }).join('') + '</div>';
+  h += glasZeile() + haltHinweis();
+  h += '<h3>Rezepte</h3><div class="rcps">' + RCP.map(([id, nm, z]) => { const ok = !!st.rcp[id]; return '<div class="rcp' + (ok ? ' yes' : '') + '"><b>' + (ok ? nm : '???') + '</b><span>' + Object.entries(z).map(([k, q]) => '<em class="' + (zutatDa(own, k, q) || ok ? 'ok' : '') + '" style="--c:' + (COL[k] || UIC.kulturStandard) + '">' + nmK(k) + '</em>').join('') + '</span></div>'; }).join('') + '</div>';
   h += '<div class="note">Rezepte kommen mit der eigenen Ernte eines Jahres. Fehlt eine Zutat, steht das an der Samentüte.</div>';
   CZCH.forEach(([nm, rawIds]) => { const ids = rawIds.filter((id) => !!czGoal(id)); if (ids.length) h += '<h3>' + nm + '</h3><ul class="czQ ch">' + ids.map(czGoalLi).join('') + '</ul>'; });
   h += '<div class="btnrow"><button class="btn ghost" id="collAll">Samentüten und alle Ziele</button></div>';

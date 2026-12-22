@@ -177,7 +177,7 @@ for (const [k, R] of Object.entries(REGIONS)) {
     if (!Array.isArray(R.recipes) || R.recipes.length < 6) bad(`${k}: fewer than 6 regional recipes`);
     else {
       R.recipes.forEach(([id, , ing]) => Object.keys(ing).forEach((ck) => {
-        if (!cropKeys.has(ck)) bad(`${k}: recipe '${id}' uses unknown crop '${ck}'`);
+        if (!cropKeys.has(ck) && !(R.haltbar && R.haltbar.sachen.some((s) => 'h:' + s.id === ck))) bad(`${k}: recipe '${id}' uses unknown crop '${ck}'`);
       }));
       ok(`${k}: ${R.recipes.length} recipes valid`);
     }

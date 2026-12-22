@@ -35,7 +35,7 @@ const nbBody = (tab) => {
       + '<div class="rcps">' + RCP.map(([id, nm, z]) => {
         const ok = !!st.rcp[id];
         return '<div class="rcp' + (ok ? ' yes' : '') + '"><b>' + (ok ? nm : '???') + '</b><span>'
-          + Object.entries(z).map(([k, q]) => '<em class="' + ((own[k] || 0) >= q || ok ? 'ok' : '') + '" style="--c:' + (COL[k] || UIC.kulturStandard) + '">' + nmK(k) + '</em>').join('')
+          + Object.entries(z).map(([k, q]) => '<em class="' + (zutatDa(own, k, q) || ok ? 'ok' : '') + '" style="--c:' + (COL[k] || UIC.kulturStandard) + '">' + nmK(k) + '</em>').join('')
           + '</span></div>';
       }).join('') + '</div>';
   }

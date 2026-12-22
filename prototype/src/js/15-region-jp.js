@@ -6,9 +6,10 @@
 REGDEF.jp = (S) => ({
   ...S, wip: false, ownLook: true, n: 'Japan', gardenName: '東北の畑', loc0: 'komori',
   trees: ['kaki', 'yuzu', 'ume', 'apfel'],
-  crops: ['T', 'b', 'd', 'y', 'i', 'n', 'g', 'U', 'Y', 'I', 'Q', 'P', 'C', 'Z', 'S', 'B', 'K', 'R', 'M', 'A', 'H', 'D', 'N', 'J', 'c', 'm'],
+  crops: ['T', 'b', 'd', 'y', 'i', 'n', 'g', 'U', 'Y', 'W', 'I', 'Q', 'P', 'C', 'Z', 'S', 'B', 'K', 'R', 'M', 'A', 'H', 'D', 'N', 'J', 'c', 'm'],
   tanks: ['fass', 'amamizu'], // Regenspeicher von Anfang an, der erste steht im Startgarten (TANKART)
   komposte: ['miete', 'bokashi', 'latten'], // Kompost-Bauarten (KOMPART)
+  rankhilfen: ['bambus'], // Rankhilfen von Anfang an (RANKART in 28e-ranken.js), alle anderen ab Jahr 2
   labels: {
     tank: 'Regenfass (Oke)', tankPl: 'Regenfässer',
     tankCrack: ' Das Fass hat einen Frostriss.',
@@ -46,7 +47,7 @@ REGDEF.jp = (S) => ({
     ]
   }),
   // Tōhoku-Saatfenster: späte Schneeschmelze im April, feuchter Juni (Tsuyu), Daikon/Negi für den Herbst/Winter
-  win: {
+  win: { W: [142, 168],
     ...S.win,
     T: [135, 168], b: [138, 175], M: [105, 175], B: [130, 195], K: [105, 220], C: [100, 190],
     Z: [90, 130], S: [95, 240], P: [110, 150], Q: [138, 170], R: [1, 1], U: [138, 172],
@@ -213,6 +214,13 @@ REGDEF.jp = (S) => ({
     ]
   },
   // Tōhoku-Küche (10 Rezepte, inkl. d Daikon, y Edamame, i Shiso, n Negi, g Komatsuna)
+  // Haltbar machen (28f-haltbar.js): Trocknen an Schnüren unter dem Verandadach (docs/regionen/tohoku.txt). Mengen und Tage geschätzt.
+  haltbar: { ort: 'dach', n: 'Auf der Veranda trocknen', t: 'An Schnüren unter dem Vordach. Der Regen kommt nicht heran, feuchte Luft bremst.', sachen: [
+    { id: 'umeboshi', n: 'Umeboshi (梅干し)', t: 'Gesalzene Ume, ein paar Tage an der Luft.', k: 'Um', kg: 0.8, tage: 5, von: 165, bis: 240, c: 'altrosa', form: 'kugel', say: '梅干し、すっぱいぞ！' },
+    { id: 'yukari', n: 'Shiso-Blätter (ゆかり)', t: 'Rote Blätter für Yukari-Streuwürze.', k: 'i', kg: 0.08, tage: 5, von: 170, bis: 280, c: 'indigo', form: 'bund', say: 'しそのいい香り。' },
+    { id: 'hoshigaki', n: 'Hoshigaki (干し柿)', t: 'Geschälte Kaki, bis der Zucker weiß ausblüht. Braucht kühle Luft.', k: 'Ka', kg: 1.5, tage: 28, von: 285, bis: 350, kalt: 1, c: 'terrakotta', form: 'kugel', say: '柿の皮をむいて、軒先へ。' },
+    { id: 'kiriboshi', n: 'Kiriboshi-Daikon (切り干し大根)', t: 'Rettich in Streifen, getrocknet im Winterwind.', k: 'd', kg: 0.8, tage: 9, von: 295, bis: 60, kalt: 1, c: 'papier', form: 'streifen', say: '大根は細く切って、風にまかせる。' }
+  ] },
   recipes: [
     ['imoni', 'Imoni (芋煮)', { P: 0.45, n: 0.25, C: 0.2 }],
     ['yukishita', 'Yukishita-Daikon-Suppe', { d: 0.8, C: 0.25 }],
@@ -223,7 +231,10 @@ REGDEF.jp = (S) => ({
     ['minden', 'Eingelegte Aubergine / Gurke', { U: 0.6, i: 0.05 }],
     ['kabocha', 'Süßer Kürbis (煮物)', { Q: 0.9 }],
     ['misoshiru', 'Bauern-Misosuppe', { d: 0.35, n: 0.15, g: 0.15 }],
-    ['daikon_p', 'Daikon-Pickles (たくあん)', { d: 0.6, y: 0.1 }]
+    ['daikon_p', 'Daikon-Pickles (たくあん)', { d: 0.6, y: 0.1 }],
+    ['kiriboshi_n', 'Geschmorter Kiriboshi-Daikon (煮物)', { 'h:kiriboshi': 1 }],
+    ['ume_onigiri', 'Onigiri mit Umeboshi', { 'h:umeboshi': 1 }],
+    ['kaki_cha', 'Hoshigaki zum Grüntee', { 'h:hoshigaki': 1 }]
   ],
   bloomMsg: {
     d: '大根の葉が元気いっぱい！',
@@ -390,7 +401,7 @@ REGDEF.jp = (S) => ({
   listSep: 'と',
   cropNames: {
     T: 'トマト', b: 'バジル', d: '大根', y: '枝豆', i: 'しそ', n: 'ねぎ', g: '小松菜',
-    U: 'きゅうり', Y: 'ズッキーニ', I: 'ピーマン', Q: 'かぼちゃ', P: 'じゃがいも',
+    U: 'きゅうり', Y: 'ズッキーニ', W: 'メロン', I: 'ピーマン', Q: 'かぼちゃ', P: 'じゃがいも',
     C: 'にんじん', Z: 'たまねぎ', S: 'レタス', B: 'いんげん', K: 'キャベツ', R: 'いちご',
     M: '花', A: 'ふだん草', H: 'えんどう', D: 'ラディッシュ', N: 'ほうれん草', J: 'パセリ',
     c: 'チャイブ', m: 'ミント',

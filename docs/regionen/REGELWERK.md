@@ -66,6 +66,7 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Das Schema dazu ste
 ### Bauten
 | Feld | Pflicht | Bedeutung |
 |---|---|---|
+| `rankhilfen` | ja, darf erben | Rankhilfen von Anfang an (Katalog `RANKART`); alle anderen ab Jahr 2 |
 | `komposte` | ja, darf erben | Kompost-Bauarten von Anfang an (Katalog `KOMPART`), die erste steht im Startgarten; alle anderen ab Jahr 2 |
 
 ### Schalter
@@ -155,6 +156,7 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Das Schema dazu ste
 | `bedSay` | außer Süd | Beet als Satzanfang |
 | `listSep` | außer Süd | Wort für „und“ in Aufzählungen |
 | `bloomMsg` | außer Süd | Meldungen zur ersten Blüte |
+| `haltbar` | freiwillig | Ernte trocknen (`28f-haltbar.js`): `ort` offen in der Sonne oder unter dem Dach, `sachen` mit Kultur, Menge, Trockentagen und Jahreszeit. Fehlt das Feld, gibt es keine Verarbeitung. In Rezepten heißt Getrocknetes `h:id` |
 | `recipes` | außer Süd | Regionale Rezepte |
 | `goals` | außer Süd | Ziele, mit den Hut-Zielen `korbT`, `folge`, `fleiss` |
 | `chapters` | außer Süd | Kapitel aus gültigen Ziel-Kennungen; Pflicht, sobald es `goals` gibt |

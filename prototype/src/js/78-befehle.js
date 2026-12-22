@@ -19,6 +19,7 @@ const CMD = {
   tank2() { if (tankMass().frei) return; pushUndo(); if (GARD.tank2) delete GARD.tank2; else { GARD.tank2 = true; goal('tonne2'); } placeProps(); buildGrid(); resim(); },
   pile() { GARD.pile = true; placeProps(); resim(); goal('igel0'); },
   // Zweige zwischen die Reihen stecken: die Katze scharrt hier nicht mehr
+  rank(bedN, k) { const b = BEDS[bedN]; if (!b || (k && (!RANKART[k] || !rankFrei(k)))) return false; pushUndo(); if (k) b.spec.rank = b.rank = { k, y: st.year, d: today() }; else { delete b.spec.rank; b.rank = null; } resim(); return true; },
   twigs(bedN) { const b = BEDS[bedN]; b.spec.twigs = b.twigs = !b.twigs; resim(); },
   // Hund: Aussehen und Name (null = kein Hund), Buddelecke in der Rasenecke
   // Haustiere (16-haustiere.js): GARD.pets setzen, prüfen, GARD.dog nachführen. dog ist der Weg für den Hund wie vor R6b.
@@ -73,6 +74,8 @@ const CMD = {
     (all ? c.b.cells : [c]).forEach((q) => q.plan.forEach((x) => { if (x.k !== p.k || (all && Math.abs(x.a - p.a) > 14)) return; if (!all && x !== p) return; if (ab) x.ab = ab; else delete x.ab; })); afterPlan(!!all);
   },
   variety(k, i, v) { const c = cells[k], p = c.plan[i]; if (!p || (v && !st.seeds[p.k])) return; pushUndo(); c.plan[i] = mkPhase(p.k, p.a, { v, ab: p.ab, stop: p.stop != null ? p.stop : undefined }); if (v) st.vpick[p.k] = v; else delete st.vpick[p.k]; fixOverlap(c.plan); afterPlan(); },
+  // Klettersorte für alle jungen oder geplanten Pflanzungen einer Kultur im Beet (85r-ranken.js)
+  sorteBeet(bedN, k, v) { const d = today(); if (v && !varOf(k, v)) return; pushUndo(); BEDS[bedN].cells.forEach((c) => { c.plan.forEach((p, i) => { if (p.k === k && p.a > d - 21 && endOf(p) > d) c.plan[i] = mkPhase(k, p.a, { v: v || undefined, ab: p.ab, stop: p.stop != null ? p.stop : undefined }); }); fixOverlap(c.plan); }); afterPlan(true); },
   // Obstbäume: Schnitt, Ausdünnen, Gießen, Vlies, Wellpappe, Fallobst, Laub, Mumien, Monilia, Reiser, Veredeln (o: g Astgruppe, k Art, v Sorte)
   tact(t, tr, o) {
     const d = today(); o = Object.assign({}, o || {}); ['g', 'k', 'v'].forEach((q) => { if (o[q] == null || o[q] === '') delete o[q]; }); if (o.g != null) o.g = +o.g;

@@ -59,7 +59,7 @@ const objDef = (k) => {
         grp('Garten', [
           cz && MEAD.mesh && !FIG.mow ? ['mow', WTXT().tun, true] : null,
           ['bauen', 'Alle Bau-Optionen …', true]
-        ].concat(typeof shedActs === 'function' ? shedActs() : []))
+        ].concat(haltActs(), typeof shedActs === 'function' ? shedActs() : []))
       ) };
   }
   const x = OBJX.find((o) => o.k === k); return x ? x.def() : null;
