@@ -59,7 +59,8 @@ const SCHEMA = {
   era: { g: 'Rahmen', pf: 'live', f: P.text, t: 'Zeit, in der der Garten spielt (E10); steuert Geräte und Gesten' },
   intro: { g: 'Rahmen', pf: 'live', eigen: 1, f: (v) => (typeof v === 'string' ? '' : 'Text erwartet'), t: 'Begrüßungskarte beim ersten Besuch' },
   // Schalter und Profile
-  can: { g: 'Schalter', pf: 'live', f: obj({ lawn: P.ja, power: P.ja, tap: P.ja }), t: 'Schalter: `lawn` Rasen und Mähen, `power` Strom und Solar, `tap` Wasserhahn als Rückfall. Abfrage nur über `regCan(…)`' },
+  can: { g: 'Schalter', pf: 'live', f: obj({ lawn: P.ja, power: P.ja, tap: P.ja }), t: 'Schalter: `lawn` Rasen und Mähen, `power` Strom (woher: `strom`), `tap` Wasserhahn als Rückfall. Abfrage nur über `regCan(…)`' },
+  strom: { g: 'Schalter', pf: 'frei', f: eins('solar', 'netz'), t: 'Woher der Strom kommt: `solar` Module auf dem Dach mit Akku (Standard), `netz` fester Anschluss am Haus. Gar keinen Strom gibt es mit `can.power: false`. Abfrage nur über `stromArt()`' },
   water: { g: 'Schalter', pf: 'live', f: obj({ quellen: liste(obj({ k: P.text, n: P.text, art: eins('regen', 'leitung', 'bach'), foerder: eins('selbst', 'keine'), t: P.text }, true), 1), geraete: liste(obj({ k: P.text, n: P.text, foerder: eins('hand', 'strom', 'selbst'), eff: zahl(0.3, 2), quellen: liste(P.text, 1) }, true), 1) }), t: 'Wasserquellen und Gießgeräte mit Wirkungsgrad; `art: bach` ersetzt das Leitungswasser als zweite Quelle, `becken` (Liter, offene m²) ist ein Überlaufbecken oberhalb des Speichers' },
   tanks: { g: 'Schalter', pf: 'live', f: eindeutig(liste(eins(...schluessel('28b-speicher.js', 'TANKART')), 1)), t: 'Regenspeicher von Anfang an (Katalog `TANKART`), der erste steht im Startgarten; alle anderen ab Jahr 2' },
   komposte: { g: 'Bauten', pf: 'live', f: eindeutig(liste(eins(...schluessel('28b-speicher.js', 'KOMPART')), 1)), t: 'Kompost-Bauarten von Anfang an (Katalog `KOMPART`), die erste steht im Startgarten; alle anderen ab Jahr 2' },

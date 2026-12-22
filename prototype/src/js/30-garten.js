@@ -103,7 +103,7 @@ const sanGard = () => {
   { const seen = {}; g.hedges = (Array.isArray(g.hedges) ? g.hedges : []).filter((H) => H && ['N', 'W', 'O', 'S'].includes(H.s) && !seen[H.s] && (seen[H.s] = 1)).map((H) => ({ s: H.s, k: ['wild', 'hainbuche', 'liguster'].includes(H.k) ? H.k : 'wild', y: Math.round(fin(H.y, 2000, 2200, 2026)), d: Math.round(fin(H.d, 1, 366, 1)) })); if (!g.hedges.length) delete g.hedges; }
   if (jpHof() && g.ost != null) g.ost = fin(g.ost, 1.1, Math.max(1.1, g.lawn.w - 8), OST0); else delete g.ost; // Abstand des Bachs vom Ostrand (29-gelaende.js)
   if (g.zaun && typeof g.zaun === 'object') g.zaun = { y: Math.round(fin(g.zaun.y, 2000, 2200, 2026)), d: Math.round(fin(g.zaun.d, 1, 366, 1)) }; else delete g.zaun; // Wildschweinzaun (67b-wildschwein.js)
-  if (g.power) g.power = sanPower(g.power);
+  if (g.power) g.power = sanPower(g.power); umbauStrom(g, kit0);
   g.bath = g.bath && typeof g.bath === 'object' ? { x: fin(g.bath.x, -12, 12, 0), z: fin(g.bath.z, -12, 12, 0) } : null;
   g.dogCorner = g.dog && g.dogCorner && typeof g.dogCorner === 'object' ? { x: fin(g.dogCorner.x, -12, 12, 0), z: fin(g.dogCorner.z, -12, 12, 0) } : null;
   g.scare = g.scare && typeof g.scare === 'object' ? { x: fin(g.scare.x, -12, 12, 0), z: fin(g.scare.z, -12, 12, 0), y: Math.round(fin(g.scare.y, 2000, 2200, 2026)), d: Math.round(fin(g.scare.d, 1, 366, 100)), hat: Math.round(fin(g.scare.hat, 0, 3, 0)), coat: Math.round(fin(g.scare.coat, 0, 3, 0)) } : null;

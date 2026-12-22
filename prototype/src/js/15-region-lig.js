@@ -152,7 +152,7 @@ REGDEF.lig = (S) => ({
   // Endliche Wasserknappheit: Zisterne (1200 l), 80 % Dachabfluss (Mönch-/Nonnenziegel), kein endloser Leitungswasser-Rückfall
   waterCap: 1200,
   roofCatch: 0.8,
-  can: { lawn: false, power: true, tap: false }, // kein Rasen, kein Wasserhahn als Rückfall
+  can: { lawn: false, power: false, tap: false }, // kein Rasen, kein Wasserhahn; die Terrasse liegt außerhalb des Dorfs, in den 1990ern ohne Strom
   water: {
     quellen: [
       { k: 'tonne', n: 'Zisterne (Cisterna)', art: 'regen', kap: [1200, 1800], foerder: 'selbst', t: 'Unterirdische Steinterrassen-Zisterne. Sammelt 80 % des Regens vom Ziegeldach; im trockenen Sommer begrenzt.' },
@@ -160,8 +160,7 @@ REGDEF.lig = (S) => ({
     ],
     geraete: [
       { k: 'kanne', n: 'Gießkanne', foerder: 'hand', eff: 1, quellen: ['tonne'] },
-      { k: 'tropf', n: 'Tropfschlauch', foerder: 'strom', eff: 0.78, quellen: ['tonne'] },
-      { k: 'sprenkler', n: 'Sprenkler', foerder: 'strom', eff: 1.17, quellen: ['tonne'], blatt: true }
+      { k: 'tropf', n: 'Tropfschlauch mit Gefälle', foerder: 'selbst', eff: 0.78, quellen: ['tonne'] }
     ]
   },
   // Bodenbewuchs statt Rasen: Wildkräuter und trockene Wiese (93-wiese.js)

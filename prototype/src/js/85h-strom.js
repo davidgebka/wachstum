@@ -12,35 +12,50 @@ const pwrChart = () => {
   gen.forEach((g, i) => { const h = g / mx * H, h2 = need[i] / mx * H; s += '<rect x="' + (i * bw + 3) + '" y="' + (H - h) + '" width="' + (bw * 0.5 - 2) + '" height="' + h + '" rx="2" fill="' + UIC.stromErzeugt + '"/><rect x="' + (i * bw + bw * 0.5 + 1) + '" y="' + (H - h2) + '" width="' + (bw * 0.5 - 4) + '" height="' + h2 + '" rx="2" fill="' + UIC.stromGebraucht + '"/><text x="' + (i * bw + bw / 2) + '" y="' + (H + 13) + '" text-anchor="middle" font-size="10" fill="currentColor">' + 'JFMAMJJASOND'[i] + '</text>'; });
   return s + '</svg><div class="pwrLeg"><i style="background:' + UIC.stromErzeugt + '"></i>erzeugt <i style="background:' + UIC.stromGebraucht + '"></i>gebraucht</div>';
 };
+// Zeilen, die Dach und Hausanschluss gemeinsam haben
+const lichtZeilen = (pw) => '<h3>Lichterkette</h3><div class="chrRow"><span>Ort</span><div class="chrOpts"><span style="align-self:center">' + (() => { const [a, b] = lightsAnker(pw.lights); return a.n + ' bis ' + b.n + ', ' + a.p.distanceTo(b.p).toFixed(1).replace('.', ',') + ' m'; })() + '</span><button class="chipb" data-pw="ort">Umhängen</button></div></div>'
+  + '<div class="chrRow"><span>Licht</span><div class="chrOpts">' + [['warm', 'warmweiß'], ['kalt', 'kaltweiß'], ['bunt', 'bunt']].map(([v, t]) => '<button class="chipb" data-lc="' + v + '" aria-pressed="' + (pw.lights.col === v) + '">' + t + '</button>').join('') + '</div></div>'
+  + '<label class="chrRow chrWet"><input type="checkbox" id="pwrTimer"' + (pw.lights.timer ? ' checked' : '') + '><span>Zeitschaltuhr: aus um 22 Uhr. Ohne sie leuchtet die Kette ' + (netz() ? 'die ganze Nacht' : ', bis der Akku leer ist,') + ' und lockt Nachtfalter weg von den Blüten.</span></label>'
+  + (() => { let s = 0; for (let d = 150; d <= 250; d++) s += mothLoss(d); const ml = s / 101; return '<div class="note">' + (pw.on.lights && ml > 0.01 ? 'Nachtfalter fliegen zum Licht statt zu den Blüten: Kürbis, Gurken und Erdbeeren werden im Sommer um etwa ' + Math.max(1, Math.round(NIGHTP * ml * 100)) + ' % schlechter bestäubt.' : 'Die Nachtfalter bleiben bei den Blüten.') + '</div>'; })()
+  + '<div class="btnrow"><button class="btn" data-pw="eve">Abend im Garten ansehen</button></div>';
+const pwrKnoepfe = (box, neu) => {
+  const set = (f) => { const o = JSON.parse(JSON.stringify(pwrOf())); f(o); CMD.power(o); neu(); };
+  box.querySelectorAll('[data-on]').forEach((b) => { b.onclick = () => set((o) => { o.on[b.dataset.on] = !o.on[b.dataset.on]; }); });
+  box.querySelector('[data-pw=ort]').onclick = () => { dlgClose = null; dlg.close(); lightsPlaceStart(); };
+  box.querySelectorAll('[data-lc]').forEach((b) => { b.onclick = () => set((o) => { o.lights.col = b.dataset.lc; }); });
+  box.querySelector('#pwrTimer').onchange = (e) => set((o) => { o.lights.timer = e.target.checked; });
+  box.querySelector('[data-pw=eve]').onclick = () => { dlgClose = null; dlg.close(); setTimeout(() => eveSet(true), 60); };
+  return set;
+};
+// Hausanschluss (Japan): Strom ist immer da, hier wird nur ein- und ausgeschaltet
+const netzBox = (box, neu) => {
+  const q = dI(today()), pw = pwrOf(), P = POWER, jahr = (k) => { let s = 0; for (let d = 1; d <= 365; d++) s += P.need[k][d]; return s; }, heute = pw.order.reduce((s, k) => s + P.need[k][q], 0);
+  box.innerHTML = '<div class="pwrTop"><div><b>' + kwh(heute) + '</b><span>heute im Garten</span></div><div><b>' + Math.round(pw.order.reduce((s, k) => s + jahr(k), 0)) + ' kWh</b><span>im ganzen Jahr</span></div></div><div class="note">Der Strom kommt über eine Steckdose an der Veranda aus dem Haus.</div><h3>Verbraucher</h3><div class="pwrList">'
+    + pw.order.map((k) => { const C = CONS[k], on = pw.on[k], need = P.need[k][q], s = k === 'pump' && !(GARD.ups && GARD.ups.pump) ? 'noch nicht eingebaut (Ausbau ' + SHN().am + ')' : k === 'fountain' && !GARD.pond ? 'kein Teich im Garten' : !on ? 'aus' : need > 0 ? 'heute ' + kwh(need) : 'heute nicht gebraucht';
+      return '<div class="pwrRow"><div class="pwrTx"><b>' + C.n + '</b><small>' + esc(s) + '</small><span>' + C.t + '</span></div><button class="switch" data-on="' + k + '" aria-pressed="' + on + '" aria-label="' + C.n + ' an oder aus"><i></i></button></div>'; }).join('') + '</div>' + lichtZeilen(pw);
+  pwrKnoepfe(box, neu);
+};
 const powerDialog = () => {
   const draw = (el) => {
     const P = POWER, d = today(), q = dI(d), pw = pwrOf(), n = solarN(), box = el.querySelector('#pwrBox');
+    if (netz()) { netzBox(box, () => draw(el)); return; }
     if (!n) { box.innerHTML = '<div class="note">Ohne Solarmodule gibt es keinen Strom. Module kommen im ' + SHN().n + '-Baukasten aufs Dach (Bereich Dach).</div><div class="btnrow"><button class="btn" data-pw="kit">' + SHN().n + ' gestalten</button></div>'; box.querySelector('[data-pw=kit]').onclick = () => { dlgClose = null; shedKitDialog(); }; return; }
-    const dir = pvDir(), sh = P.shade[q];
+    const sh = P.shade[q];
     let h = '<div class="pwrTop"><div><b>' + kwh(P.gen[q]) + '</b><span>heute erzeugt</span></div><div><b>' + Math.round(P.soc[q] / BATT * 100) + ' %</b><span>Akku am Abend</span></div><div><b>' + kwh(P.spill[q]) + '</b><span>übrig, verfällt</span></div></div>'
-      + '<div class="note">' + n + (n === 1 ? ' Modul' : ' Module') + ' mit je 400 W, ' + dir[1] + (sh < 0.97 ? '. Bäume oder die Hecke beschatten das Dach: ' + Math.round((1 - sh) * 100) + ' % weniger Sonne' : '') + '. Akku 1 kWh.</div>' + pwrChart()
+      + '<div class="note">' + n + (n === 1 ? ' Modul' : ' Module') + ' mit je 400 W, ' + pvLage().t + (sh < 0.97 ? '. Bäume oder die Hecke beschatten das Dach: ' + Math.round((1 - sh) * 100) + ' % weniger Sonne' : '') + '. Akku 1 kWh.</div>' + pwrChart()
       + '<h3>Verbraucher, in dieser Reihenfolge versorgt</h3><div class="pwrList">';
     pw.order.forEach((k, i) => {
       const C = CONS[k], on = pw.on[k], need = P.need[k][q], got = P.got[k][q], st2 = k === 'pump' && !(GARD.ups && GARD.ups.pump) ? 'noch nicht eingebaut (Ausbau ' + SHN().am + ')' : !on ? 'aus' : need <= 0 ? 'heute nicht gebraucht' : got >= 0.95 ? kwh(need) + ', versorgt' : got > 0.05 ? kwh(need) + ', nur ' + Math.round(got * 100) + ' %' : kwh(need) + ', kein Strom';
       h += '<div class="pwrRow' + (on && need > 0 && got < 0.95 ? ' short' : '') + '"><div class="pwrOrd"><button data-up="' + k + '" aria-label="' + C.n + ' nach oben"' + (i ? '' : ' disabled') + '>▲</button><button data-dn="' + k + '" aria-label="' + C.n + ' nach unten"' + (i < pw.order.length - 1 ? '' : ' disabled') + '>▼</button></div>'
         + '<div class="pwrTx"><b>' + C.n + '</b><small>' + esc(st2) + '</small><span>' + C.t + '</span></div><button class="switch" data-on="' + k + '" aria-pressed="' + on + '" aria-label="' + C.n + ' an oder aus"><i></i></button></div>';
     });
-    h += '</div><h3>Lichterkette</h3><div class="chrRow"><span>Ort</span><div class="chrOpts"><span style="align-self:center">' + (() => { const [a, b] = lightsAnker(pw.lights); return a.n + ' bis ' + b.n + ', ' + a.p.distanceTo(b.p).toFixed(1).replace('.', ',') + ' m'; })() + '</span><button class="chipb" data-pw="ort">Umhängen</button></div></div>'
-      + '<div class="chrRow"><span>Licht</span><div class="chrOpts">' + [['warm', 'warmweiß'], ['kalt', 'kaltweiß'], ['bunt', 'bunt']].map(([v, t]) => '<button class="chipb" data-lc="' + v + '" aria-pressed="' + (pw.lights.col === v) + '">' + t + '</button>').join('') + '</div></div>'
-      + '<label class="chrRow chrWet"><input type="checkbox" id="pwrTimer"' + (pw.lights.timer ? ' checked' : '') + '><span>Zeitschaltuhr: aus um 22 Uhr. Ohne sie leuchtet die Kette, bis der Akku leer ist, und lockt die ganze Nacht Nachtfalter weg von den Blüten.</span></label>'
-      + (() => { let s = 0; for (let d = 150; d <= 250; d++) s += mothLoss(d); const ml = s / 101; return '<div class="note">' + (pw.on.lights && ml > 0.01 ? 'Nachtfalter fliegen zum Licht statt zu den Blüten: Kürbis, Gurken und Erdbeeren werden im Sommer um etwa ' + Math.max(1, Math.round(NIGHTP * ml * 100)) + ' % schlechter bestäubt.' : 'Die Nachtfalter bleiben bei den Blüten.') + '</div>'; })()
-      + '<div class="btnrow"><button class="btn" data-pw="eve">Abend im Garten ansehen</button></div>';
+    h += '</div>' + lichtZeilen(pw);
     box.innerHTML = h;
-    const set = (f) => { const o = JSON.parse(JSON.stringify(pwrOf())); f(o); CMD.power(o); draw(el); };
+    const set = pwrKnoepfe(box, () => draw(el));
     box.querySelectorAll('[data-up]').forEach((b) => { b.onclick = () => set((o) => { const i = o.order.indexOf(b.dataset.up); [o.order[i - 1], o.order[i]] = [o.order[i], o.order[i - 1]]; }); });
     box.querySelectorAll('[data-dn]').forEach((b) => { b.onclick = () => set((o) => { const i = o.order.indexOf(b.dataset.dn); [o.order[i + 1], o.order[i]] = [o.order[i], o.order[i + 1]]; }); });
-    box.querySelectorAll('[data-on]').forEach((b) => { b.onclick = () => set((o) => { o.on[b.dataset.on] = !o.on[b.dataset.on]; }); });
-    box.querySelector('[data-pw=ort]').onclick = () => { dlgClose = null; dlg.close(); lightsPlaceStart(); };
-    box.querySelectorAll('[data-lc]').forEach((b) => { b.onclick = () => set((o) => { o.lights.col = b.dataset.lc; }); });
-    box.querySelector('#pwrTimer').onchange = (e) => set((o) => { o.lights.timer = e.target.checked; });
-    box.querySelector('[data-pw=eve]').onclick = () => { dlgClose = null; dlg.close(); setTimeout(() => eveSet(true), 60); };
   };
-  modal('<div class="kicker">Strom vom ' + SHN().dach + '</div><h2 id="dlgT">Stromkarte</h2><div id="pwrBox"></div><div class="note">Ertrag nach Monatswerten in der Größenordnung des PVGIS-Rechners der EU für ' + esc(locNow().n) + ', dazu Wetter, Ausrichtung und Schatten.</div>', (el) => draw(el));
+  modal('<div class="kicker">' + (netz() ? 'Strom aus dem Haus' : 'Strom vom ' + SHN().dach) + '</div><h2 id="dlgT">Stromkarte</h2><div id="pwrBox"></div>' + (netz() ? '' : '<div class="note">Ertrag nach Monatswerten in der Größenordnung des PVGIS-Rechners der EU für ' + esc(locNow().n) + ', dazu Wetter, Neigung, Ausrichtung und Schatten.</div>'), (el) => draw(el));
 };
 ACT.power = () => powerDialog();
 OBJRUN.power = () => powerDialog();
@@ -141,7 +156,7 @@ const lightsPlaceStart = () => {
 };
 const buildLights = () => {
   lightsG.children.slice().forEach((o) => { lightsG.remove(o); if (o.geometry && o.geometry !== blosGeo) o.geometry.dispose(); if (o.material) o.material.dispose(); });
-  if (!solarN() || !pwrOf().on.lights) return;
+  if (!stromDa() || !pwrOf().on.lights) return;
   const L = pwrOf().lights, [a, b, sag] = lightsPath(L), pts = lightsPts(a, b, sag);
   lightsAnker(L).forEach((q) => { if (q.k === 'pfosten') lightsG.add(lightPole(q.p)); });
   lightsG.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: MOESC.draht })));
@@ -177,7 +192,7 @@ const eveTick = (t, dt) => {
   let winWorld = null;
   if (typeof shedBody !== 'undefined') shedBody.traverse((o) => { if (o.userData.winGlow && o.material) { if (!o.userData.w0) o.userData.w0 = o.material.color.clone(); o.material.color.copy(o.userData.w0).lerp(new THREE.Color(MOESC.lichtWarm), eveK * 0.95); if (o.material.emissive) { o.material.emissive.set(MOESC.lichtWarm); o.material.emissiveIntensity = eveK * 0.9; } if (!winWorld) { winWorld = new THREE.Vector3(); o.getWorldPosition(winWorld); } } });
   if (ABEND_DEKO && winWorld && eveK > 0.04) { winGlowSp.visible = true; winGlowSp.position.copy(winWorld); winGlowSp.material.opacity = eveK * (0.55 + 0.08 * Math.sin(t / 420)); } else winGlowSp.visible = false;
-  const d = Math.floor(st.day), q = dI(d), key = JSON.stringify([pwrOf(), solarN(), SHED.x, SHED.z, SHED.w, SHED.h, SHED.d, GARD.shed.rot || 0, GARD.trees.map((x) => [x.x, x.z, x.id]), GARD.lawn, BEDS.length]);
+  const d = Math.floor(st.day), q = dI(d), key = JSON.stringify([pwrOf(), stromDa(), SHED.x, SHED.z, SHED.w, SHED.h, SHED.d, GARD.shed.rot || 0, GARD.trees.map((x) => [x.x, x.z, x.id]), GARD.lawn, BEDS.length]);
   if (key !== lightsKey) { lightsKey = key; buildLights(); }
   const lit = eveK > 0.05 && powOk('lights', q), gk = lit ? eveK : 0;
   lightsG.children.forEach((o) => { if (o.userData.glow) o.material.opacity = 0.9 * gk * (0.85 + 0.15 * Math.sin(t / 300 + o.position.x * 9)); else if (o.userData.col != null) o.material.color.set(gk > 0.1 ? o.userData.col : MOESC.lampeAus); });

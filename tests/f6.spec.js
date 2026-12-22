@@ -63,3 +63,28 @@ test('F6 Unkraut meldet sich nur, solange es wächst: im Winter keine Aufgabe', 
   const r = await rechner({ region: 'sued' }).evaluate(() => window.__api.tx((o) => { o.GARD.unkraut = { y: o.st.year, d: 80 }; o.st.day = 365; o.runSim(); const n = (d) => o.BEDS.filter((b) => o.ukTask(b, d)).length; return [n(230), n(345), o.ukBeet(o.BEDS[0], 345)]; }));
   expect(r[0]).toBeGreaterThan(0); expect(r[1]).toBe(0); expect(r[2]).toBeGreaterThan(0.35);
 });
+
+test('F6 Strom: Süden Solar nach Neigung und Ausrichtung, Ligurien ohne, Japan am Hausanschluss', async () => {
+  const lies = (region) => rechner({ region }).evaluate(() => window.__api.tx((o) => {
+    const A = window.__api, da = o.stromDa(), jahr = (solar, roof, rot) => { o.GARD.shed.rot = rot; A.cmd('shedKit', { roof, solar }); return o.pvFaktor().reduce((s, f, m) => s + f * o.pvmOf()[m] * [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m], 0); };
+    const j = [jahr(2, 'pult', 0), jahr(2, 'pult', 90), jahr(2, 'flach', 0)], solar = o.solarN();
+    A.cmd('ups', { pump: true, gefaelle: true }); A.cmd('power', Object.assign({ netz: 1 }, o.PWR0(), { on: { drip: true, pump: true, lights: true } }));
+    return { art: o.stromArt(), da, j, solar, drip: o.dripOn(200), pump: o.pumpOn(200), licht: o.powOk('lights', 200), ups: Object.keys(o.UPS).filter(o.upFrei) };
+  }));
+  const s = await lies('sued'), l = await lies('lig'), j = await lies('jp');
+  expect([s.art, l.art, j.art]).toEqual(['solar', 'ohne', 'netz']); expect([s.da, l.da, j.da]).toEqual([false, false, true]); expect([s.solar, l.solar, j.solar]).toEqual([2, 0, 0]);
+  expect(Math.abs(s.j[2] - 1027)).toBeLessThan(15); // PVGIS für Ulm, 10° nach Süden
+  expect(s.j[1]).toBeLessThan(s.j[0] * 0.92); // nach Osten gedreht weniger
+  expect([l.drip, l.pump, l.licht]).toEqual([true, false, false]); expect([j.drip, j.pump, j.licht]).toEqual([true, true, true]);
+  expect(l.ups).not.toContain('pump'); expect(l.ups).toContain('gefaelle'); expect(s.ups).not.toContain('gefaelle');
+});
+
+test('F6 Strom: alte Gärten behalten ihr Verhalten (Japan ohne Module bleibt aus, Ligurien wechselt auf Gefälle)', async () => {
+  const alt = (region, solar) => rechner({ region }).evaluate((n) => window.__api.tx((o) => {
+    const g = JSON.parse(JSON.stringify(o.GARD)); g.shed.kit = Object.assign({}, o.kitOf(), { solar: n }); g.ups = { pump: true, bench: true }; g.power = Object.assign(o.PWR0(), { on: { vork: true, drip: true, pump: true, fountain: true, lights: true, lamp: false } });
+    const r = JSON.parse(JSON.stringify(o.gardSet(g))), z = o.gardSet(JSON.parse(JSON.stringify(r))); return { on: r.power && r.power.on, ups: r.ups, solar: r.shed.kit.solar, fest: JSON.stringify(r) === JSON.stringify(z) };
+  }), solar);
+  const a = await alt('jp', 0), b = await alt('jp', 2), c = await alt('lig', 2);
+  expect(a.on.lights).toBe(false); expect(b.on.lights).toBe(true); expect(b.solar).toBe(0);
+  expect(c.on).toBeUndefined(); expect(c.ups).toEqual({ bench: true, gefaelle: true }); expect([a.fest, b.fest, c.fest]).toEqual([true, true, true]);
+});

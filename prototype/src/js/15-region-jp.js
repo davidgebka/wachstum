@@ -73,6 +73,7 @@ REGDEF.jp = (S) => ({
   // Leerlauf-Gesten: kein Handy; Gartenbuch führen, Werkzeug pflegen, zu den Bergen schauen
   gesten: [{ k: 'notiz', p: 1, ort: 'beet' }, { k: 'notiz', p: 0.4 }, { k: 'werkzeug', p: 0.9 }, { k: 'look', p: 0.8 }, { k: 'ferne', p: 0.7, wetter: 'trocken' }, { k: 'stretch', p: 0.5 }, { k: 'buch', p: 0.5, von: 15, bis: 24 }],
   // Wildtiere (Tōhoku: Kröten/Igel-Helfer gegen Schnecken in der Tsuyu, Sommer-Zikaden)
+  strom: 'netz', // Hausanschluss (1980er): Strom ist immer da, Solarmodule gibt es noch nicht
   // Wasser: Regentank am Haus, danach der Bach am Ostrand (46-strom.js). Wasserhahn und Geräte wie überall
   water: {
     quellen: [

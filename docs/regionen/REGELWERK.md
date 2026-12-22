@@ -57,7 +57,8 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Das Schema dazu ste
 ### Schalter
 | Feld | Pflicht | Bedeutung |
 |---|---|---|
-| `can` | ja, darf erben | Schalter: `lawn` Rasen und Mähen, `power` Strom und Solar, `tap` Wasserhahn als Rückfall. Abfrage nur über `regCan(…)` |
+| `can` | ja, darf erben | Schalter: `lawn` Rasen und Mähen, `power` Strom (woher: `strom`), `tap` Wasserhahn als Rückfall. Abfrage nur über `regCan(…)` |
+| `strom` | freiwillig | Woher der Strom kommt: `solar` Module auf dem Dach mit Akku (Standard), `netz` fester Anschluss am Haus. Gar keinen Strom gibt es mit `can.power: false`. Abfrage nur über `stromArt()` |
 | `water` | ja, darf erben | Wasserquellen und Gießgeräte mit Wirkungsgrad; `art: bach` ersetzt das Leitungswasser als zweite Quelle, `becken` (Liter, offene m²) ist ein Überlaufbecken oberhalb des Speichers |
 | `tanks` | ja, darf erben | Regenspeicher von Anfang an (Katalog `TANKART`), der erste steht im Startgarten; alle anderen ab Jahr 2 |
 

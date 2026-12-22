@@ -116,7 +116,7 @@ const shedBuild = (G, kit, fein) => {
       else { T.kasten(0.2, 0.15, fb + 0.1, FT.holz, ex + 0.13, wy - fh / 2 - 0.13, wz); for (let i = 0; i < 7; i++) { const z = wz - fb / 2 + (i + 0.5) * fb / 7; T.geo(new THREE.IcosahedronGeometry(0.075, 0), i % 2 ? FT.waldgruen : FT.blattgruen, ex + 0.13 + (i % 2) * 0.03, wy - fh / 2 - 0.03, z, i, i * 2, 0); if (i % 2 === 0) T.geo(new THREE.IcosahedronGeometry(0.042, 0), i % 4 ? FT.altrosa : FT.zinnober, ex + 0.16, wy - fh / 2 + 0.035, z); } } // Blumenkasten
     } }
   // ---- Dach ---- ue, uz = Überstand seitlich und vorn; steig = Firsthöhe je Meter Breite
-  const F = rust ? { ue: 0.2, uz: 0.16, steig: 0.17 } : naya ? { ue: 0.62, uz: 0.5, steig: 0.2 } : { ue: 0.32, uz: 0.3, steig: 0.252 }, oy = y0 + H, Mx = (x, y, z, ry, rz) => new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, rz, 'YXZ')), new THREE.Vector3(1, 1, 1));
+  const F = rust ? { ue: 0.2, uz: 0.16, steig: STEIG.rustico } : naya ? { ue: 0.62, uz: 0.5, steig: STEIG.naya } : { ue: 0.32, uz: 0.3, steig: STEIG.gartenhaus }, oy = y0 + H, Mx = (x, y, z, ry, rz) => new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, rz, 'YXZ')), new THREE.Vector3(1, 1, 1));
   const modul = (M, x, z, kipp) => { const al = matFarbe(hx(SHBC.alu)), m = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.04, 0.62), [al, al, new THREE.MeshLambertMaterial({ color: SHBC.solarPlatte, map: solarTex }), al, al, al]); m.applyMatrix4(M.clone().multiply(Mx(x, kipp ? 0.24 : 0.12, z, 0, kipp || 0))); m.userData.own = 1; G.add(m); solar.push(m); };
   const rinne = rust || naya ? FT.holz : FT.schiefer; let top, trx, tr_y, trz = 0.3; // Traufe, an der das Wasser abläuft
   if (kit.roof === 'sattel') {
@@ -128,14 +128,14 @@ const shedBuild = (G, kit, fein) => {
     if (naya) { T.kasten(0.2, 0.12, B + 0.04, dach + '|0.8', 0, yF + 0.07, 0); T.rund(0.07, 0.07, B + 0.1, 8, dach + '|0.65', 0, yF + 0.15, 0, Math.PI / 2); [-1, 1].forEach((q) => T.kasten(0.26, 0.24, 0.06, dach + '|0.6', 0, yF + 0.12, q * (B / 2 + 0.05))); [-1, 1].forEach((q) => T.kasten(0.12, yF - oy - 0.05, 0.05, balken, 0, oy + (yF - oy) / 2, q * (D / 2 + 0.02))); }
     else if (rust) for (let z = -B / 2 + 0.2; z < B / 2; z += 0.38) T.rund(0.095, 0.11, 0.42, 7, dach + '|0.94', 0, yF + 0.03, z, Math.PI / 2);
     else { T.kasten(0.16, 0.07, B + 0.02, dach + '|0.78', 0, yF + 0.05, 0); [-1, 1].forEach((q) => T.rund(0.11, 0.11, 0.05, 12, rahmen, 0, oy + (yF - oy) * 0.4, q * (D / 2 + 0.012), Math.PI / 2)); } // Giebelauge
-    for (let q = 0; q < kit.solar; q++) { const s = q % 2 ? -1 : 1, k = Math.floor(q / 2), n = s > 0 ? Math.ceil(kit.solar / 2) : Math.floor(kit.solar / 2); modul(Mx(0, yF, 0, s > 0 ? 0 : Math.PI, -ang), L * 0.5, (k - (n - 1) / 2) * 0.72); }
+    for (let q = 0; q < kit.solar; q++) { const s = (q % 2 ? -1 : 1) * (GARD.shed.rot === 90 ? -1 : 1), k = Math.floor(q / 2), n = q % 2 ? Math.floor(kit.solar / 2) : Math.ceil(kit.solar / 2); modul(Mx(0, yF, 0, s > 0 ? 0 : Math.PI, -ang), L * 0.5, (k - (n - 1) / 2) * 0.72); }
     top = yF + (naya ? 0.2 : 0.09); trx = a + 0.05; tr_y = yE - 0.02;
   } else {
     const flach = kit.roof === 'flach', hi = flach ? 0.09 : 0.3 * D * (rust ? 0.75 : 1) + 0.05, uz = flach ? 0.12 : F.uz, ux = flach ? 0.12 : Math.min(F.ue, 0.4), lauf = D + 2 * uz, stg = hi / D, ang = Math.atan(stg), yF = oy + hi + uz * stg, L = Math.hypot(lauf, lauf * stg), M = Mx(0, yF + 0.02, -D / 2 - uz, -Math.PI / 2, -ang), B = W + 2 * ux;
     const g = new THREE.ExtrudeGeometry(new THREE.Shape([new THREE.Vector2(-D / 2, 0), new THREE.Vector2(D / 2, 0), new THREE.Vector2(D / 2, hi), new THREE.Vector2(-D / 2, 0.005)]), { depth: W, bevelEnabled: false }); g.rotateY(Math.PI / 2); T.geo(g, naya && kit.wall === 'holz' ? rahmen : wand, -W / 2, oy, 0);
     dachDecke(T, M, L, B, kit.cover, dach); dachSchnee(G, M, L, B); [-1, 1].forEach((s) => { T.vor = M; T.kasten(L, 0.12, 0.035, naya ? balken : rust ? FT.sand : rahmen, L / 2, -0.01, s * B / 2); T.vor = null; });
     const yT = yF - lauf * stg; T.rund(0.055, 0.055, B, 8, rinne, 0, yT - 0.02, D / 2 + uz + 0.05, 0, 0, Math.PI / 2);
-    for (let q = 0; q < kit.solar; q++) modul(M.clone().multiply(Mx(L * 0.5, 0, 0, Math.PI / 2, 0)), Math.max(-W / 2 + 0.4, Math.min(W / 2 - 0.4, (q - (kit.solar - 1) / 2) * 0.86)), 0, 0);
+    for (let q = 0; q < kit.solar; q++) modul(M.clone().multiply(Mx(L * 0.5, 0, 0, 0, flach ? ang - PVFLACH : 0)).multiply(Mx(0, 0, 0, Math.PI / 2, 0)), Math.max(-W / 2 + 0.4, Math.min(W / 2 - 0.4, (q - (kit.solar - 1) / 2) * 0.86)), 0, 0);
     top = yF + 0.08; trx = W / 2 + 0.06; tr_y = yT - 0.02; trz = D / 2 + uz + 0.05;
   }
   // ---- Fallrohr zum Speicher (Japan: Regenkette aus Kupferkelchen); steht der Speicher frei, geht es in die Erde ----

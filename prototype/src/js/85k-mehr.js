@@ -41,13 +41,13 @@ const bauenItems = () => {
       !GARD.feeder ? ['Futterhaus aufhängen', 'Lockt im Winter mehr Vogelarten an', run(() => CMD.feeder())] : (feedSeason(d) && !feedFull(d) ? ['Futterhaus nachfüllen', 'Wintervögel freuen sich über Futter', run(() => CMD.feed())] : null),
       !GARD.scare ? ['Vogelscheuche aufstellen', 'Schützt reife Erdbeeren vor Vögeln', run(() => (GARD.ups && GARD.ups.bench && !(GARD.made && GARD.made.scare) && OBJRUN.craftScare && !GARD.build ? OBJRUN.craftScare() : scarePlaceStart()))] : null
     ].filter(Boolean)],
-    [SHN().n + ' & Strom', [
+    [SHN().n + (regCan('power') ? ' & Strom' : ''), [
       [GARD.build ? 'Baustelle ansehen' : SHN().n + ' gestalten', GARD.build ? buildLine(GARD.build) : 'Dach, Farbe, Fenster und Stil anpassen', run(() => shedKitDialog())],
       GARD.build ? ['Baustelle abbrechen', 'Laufendes Bauvorhaben beenden', run(() => CMD.buildStop())] : null,
       [SHN().n + ' ausbauen', 'Werkbank, Dachrinne und Erweiterungen', run(() => shedKitDialog('ausbau'))],
       !GARD.build && !amHaus() ? ['Schuppen umsetzen', 'Einen neuen Platz im Garten wählen', run(() => shedPlaceStart())] : null,
-      regCan('power') && [solarN() ? 'Strom und Akku' : 'Strom vom Dach', 'Solarmodule und Speicher verwalten', run(() => powerDialog())],
-      solarN() ? ['Abend ansehen', 'Licht ' + SHN().am + ' bei Dämmerung zeigen', run(() => eveSet(true))] : null
+      regCan('power') && [netz() ? 'Hausstrom' : solarN() ? 'Strom und Akku' : 'Strom vom Dach', netz() ? 'Verbraucher ein- und ausschalten' : 'Solarmodule und Speicher verwalten', run(() => powerDialog())],
+      ['Abend ansehen', stromDa() ? 'Licht ' + SHN().am + ' bei Dämmerung zeigen' : 'Den Garten in der Dämmerung zeigen', run(() => eveSet(true))]
     ].filter(Boolean)],
     ['Möbel & Deko', [
       ['Gartenausstattung öffnen', 'Pflanzkübel, Brunnen, Sitzplätze & Tische aufstellen', run(() => dekoDialog())],

@@ -47,6 +47,8 @@ const ENGAWA = {
   gross: { n: 'lang', w: 8, d: 2.2, h: 2.25, real: '8 × 2,2 m', area: 20 }
 };
 Object.entries(SHEDSTIL).filter(([, A]) => !A.haus).forEach(([k, A]) => unlockReg('stil:' + k, { cat: 'bau', label: A.n, hint: 'Ab Jahr 2', defaultFree: false, year: 2 }));
+// Firsthöhe je Meter Breite der Satteldächer (60b-schuppen.js) und die Neigung aufgeständerter Module auf dem Flachdach
+const STEIG = { gartenhaus: 0.252, rustico: 0.17, naya: 0.2 }, PVFLACH = 10 * Math.PI / 180;
 const stilOf = (k) => (k && SHEDSTIL[k.stil] && !SHEDSTIL[k.stil].haus && !SHEDSTIL[regF('shedStyle')].haus ? k.stil : regF('shedStyle'));
 const stilFrei = (k) => k === regF('shedStyle') || isFrei('stil:' + k);
 const kitOf = () => (GARD.shed && GARD.shed.kit) || KIT0();
@@ -56,7 +58,9 @@ const shedDim = (k) => { k = k || kitOf(); if (stilOf(k) !== 'engawa') return SH
 // Auffangfläche × Abflussbeiwert in m²: so viele Liter je Millimeter Regen laufen in die Tonne
 const roofCatch = (k) => { k = k || kitOf(); return shedDim(k).area * SHEDCOVER[k.cover].run; };
 // Solarmodule: je nach Dachgröße 2 bis 4 Plätze; beim Satteldach nach Osten und Westen
-const solarMax = (k) => (!regCan('power') ? 0 : ({ klein: 2, mittel: 3, gross: 4 })[(k && k.size) || 'mittel'] || 3);
+// Strom je Region (F6): 'solar' vom Dach mit Akku, 'netz' fester Anschluss am Haus, 'ohne' gar kein Strom
+const stromArt = () => (!regCan('power') ? 'ohne' : regF('strom') || 'solar');
+const solarMax = (k) => (stromArt() !== 'solar' ? 0 : ({ klein: 2, mittel: 3, gross: 4 })[(k && k.size) || 'mittel'] || 3);
 
 // ---------- Strom (Roadmap Phase 6.5): Verbraucher und Einstellungen, das Modell steht in 46-strom.js ----------
 // Verbraucher: Bedarf in kWh am Tag, aufgeteilt in Tag und Abend
@@ -75,8 +79,18 @@ const sanPower = (o) => {
   const d = PWR0(); if (!o || typeof o !== 'object') return d;
   const ord = Array.isArray(o.order) ? o.order.filter((k, i, a) => CONS[k] && a.indexOf(k) === i) : []; Object.keys(CONS).forEach((k) => { if (!ord.includes(k)) ord.push(k); });
   const on = {}; Object.keys(CONS).forEach((k) => { on[k] = o.on && o.on[k] != null ? !!o.on[k] : d.on[k]; });
-  const L = o.lights || {};
-  return { order: ord, on, lights: { ...lightEnds(L), col: ['warm', 'kalt', 'bunt'].includes(L.col) ? L.col : 'warm', timer: L.timer !== false } };
+  const L = o.lights || {}, r = { order: ord, on, lights: { ...lightEnds(L), col: ['warm', 'kalt', 'bunt'].includes(L.col) ? L.col : 'warm', timer: L.timer !== false } };
+  if (o.netz) r.netz = 1;
+  return r;
+};
+// Gärten bis v0.38 (F6): Japan hängt am Hausstrom. Was dort ohne Module bisher stillstand, bleibt aus, bis man es einschaltet. In Ligurien gibt
+// es keinen Strom mehr: aus Pumpe, Sprenkler und Tropfschlauch mit Modulen wird der Tropfschlauch mit Gefälle.
+const umbauStrom = (g, kit0) => {
+  const art = stromArt(), hatte = !!(kit0 && +kit0.solar > 0);
+  if (art === 'netz' && !(g.power && g.power.netz)) { g.power = hatte ? sanPower(g.power) : Object.assign(sanPower(g.power), { on: { vork: false, drip: false, pump: true, fountain: false, lights: false, lamp: false } }); g.power.netz = 1; }
+  if (art !== 'ohne') return;
+  const u = g.ups || {}; if (u.pump || u.sprinkler || (hatte && g.power && g.power.on && g.power.on.drip)) { u.gefaelle = true; g.ups = u; }
+  delete u.pump; delete u.sprinkler; delete g.power; if (g.build && ['pump', 'sprinkler'].includes(g.build.up)) delete g.build;
 };
 
 // ---------- Ausbau und Bauen (Roadmap Phase 6.4) ----------
@@ -90,15 +104,20 @@ const sanPower = (o) => {
 const UPS = {
   bench: { n: 'Werkbank', t: 'Eine Werkbank unter dem Dachüberstand. Hier entstehen Vogelscheuche und Nistkasten; mit Licht im Schuppen geht es abends weiter (Bauen schneller).', steps: [['any', 2, 'Werkbank']] },
   tools: { n: 'Werkzeugwand', t: 'Jedes Werkzeug hat seinen Platz: Die Figur arbeitet beim Bauen ein Viertel schneller.', steps: [['any', 1, 'Werkzeugwand']] },
-  pump: { n: 'Pumpe mit Schlauch', t: 'Eine kleine Tauchpumpe in der Regentonne, der Schlauch auf einer Trommel daneben. Gießen ohne zu laufen, mit demselben Wasser aus der Tonne. Läuft mit Strom vom Dach (Verbraucher „Pumpe“), ohne Strom bleibt es bei der Kanne.', steps: [['any', 1, 'Pumpe und Schlauch anschließen']] },
+  pump: { n: 'Pumpe mit Schlauch', t: 'Eine kleine Tauchpumpe in der Regentonne, der Schlauch auf einer Trommel daneben. Gießen ohne zu laufen, mit demselben Wasser aus der Tonne. Läuft mit Strom (Verbraucher „Pumpe“), ohne Strom bleibt es bei der Kanne.', steps: [['any', 1, 'Pumpe und Schlauch anschließen']] },
   hahn: { n: 'Wasserhahn (Wasseranschluss)', t: 'Ein Hahn an der Schuppenwand mit Leitungswasser ohne Ende. Der Gartenschlauch hängt daran: Gießen ist nicht mehr an die Tonne gebunden. Leitungswasser wird getrennt vom Regenwasser gezählt.', steps: [['frost', 1, 'Leitung legen'], ['any', 1, 'Hahn anschließen']] },
   sprinkler: { n: 'Sprenkler', t: 'Gießt durstige Beete von selbst von oben, am Wasserhahn oder aus der Tonne (mit Pumpe und Strom). Er verliert durch Verdunstung und Wind mehr Wasser als die Kanne und der Tropfschlauch und macht die Blätter nass: Die Krautfäule bei Tomate und Kartoffel kommt an Sprenklertagen etwas leichter.', steps: [['any', 1, 'Sprenkler aufstellen']] },
+  gefaelle: { n: 'Tropfschlauch mit Gefälle', t: 'Gießt durstige Beete von selbst, ganz ohne Strom: Das Wasser läuft bergab, von der oberen Terrasse durch dünne Schläuche an die Wurzeln. Es verdunstet weniger, deshalb reicht etwa ein Fünftel weniger Wasser als von oben gegossen.', steps: [['any', 2, 'Schläuche verlegen']] },
   tank500: { n: 'Große Regentonne (500 l)', t: 'Mehr Vorrat für trockene Wochen. Sie füllt sich aber nur so schnell, wie das Dach Regen liefert.', steps: [['any', 1, 'Tonne tauschen']] }
 };
 const CRAFT = {
   scare: { n: 'Vogelscheuche', steps: [['any', 1, 'Kreuz aus Latten'], ['any', 1, 'Alte Kleider und Hut']] },
   nest: { n: 'Nistkasten', steps: [['any', 1, 'Bretter zuschneiden'], ['any', 1, 'Zusammenbauen, Flugloch 28 mm']] }
 };
+// Welche Ausbauten es in der Region gibt: ohne Strom keine Pumpe und kein Sprenkler, dafür der Tropfschlauch mit Gefälle; der Hahn braucht eine Leitung
+const upFrei = (k) => (k === 'gefaelle' ? stromArt() === 'ohne' : k === 'pump' || k === 'sprinkler' ? stromArt() !== 'ohne' : k === 'hahn' ? regCan('tap') : true);
+// Licht an der Werkbank: ohne Strom brennt die Petroleumlampe
+const werkLicht = (d) => stromArt() === 'ohne' || powOk('lamp', d);
 const BRULE = { frost: 'nicht bei Frost', dry: 'nicht bei Regen', any: '' };
 const sanUps = (u) => { const o = {}; if (u && typeof u === 'object') Object.keys(UPS).forEach((k) => { if (u[k]) o[k] = true; }); return o; };
 const sanBuild = (b) => {
@@ -135,7 +154,7 @@ const buildAt = (B, d) => {
     if (i >= B.steps.length) break;
     const [rule, days] = B.steps[i];
     if (!buildOk(rule, dd)) { if (dd === d) out.wait = rule === 'frost' ? 'Frost: Fundament und Mauern müssen warten.' : 'Regen: Dach, Module und Farbe müssen warten.'; continue; }
-    part += 1 * (ups.tools ? 1.25 : 1) + (ups.bench && powOk('lamp', dd) ? 0.5 : 0);
+    part += 1 * (ups.tools ? 1.25 : 1) + (ups.bench && werkLicht(dd) ? 0.5 : 0);
     while (i < B.steps.length && part >= B.steps[i][1] - 1e-6) { part -= B.steps[i][1]; i++; if (i >= B.steps.length) { out.done = true; out.doneDay = dd; break; } }
   }
   out.step = i; out.part = part;

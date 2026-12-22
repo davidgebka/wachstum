@@ -242,7 +242,7 @@ test('Strom vom Schuppendach: Ertrag nach Monat und Ausrichtung, Baumschatten, T
     const A = window.__api, mean = (a, d0, d1) => { let s = 0; for (let d = d0; d <= d1; d++) s += a[d]; return s / (d1 - d0 + 1); };
     A.cmd('shedKit', { roof: 'pult', solar: 2 });
     const jun = mean(o.POWER.gen, 152, 181), dec = mean(o.POWER.gen, 335, 365);
-    A.cmd('shedKit', { roof: 'sattel', solar: 2 }); const junS = mean(o.POWER.gen, 152, 181);
+    A.cmd('shedKit', { roof: 'sattel', solar: 2 }); const junS = mean(o.POWER.gen, 152, 181), decS = mean(o.POWER.gen, 335, 365);
     A.cmd('shedKit', { roof: 'pult', solar: 2 });
     // ein hoher Baum direkt südlich vor dem Schuppen beschattet das Dach (2,5 m hoch, ein kleiner Apfelbaum bleibt darunter)
     const sh = o.GARD.shed; o.GARD.trees.push(Object.assign(JSON.parse(JSON.stringify(o.GARD.trees[0])), { id: 'tz', x: sh.x, z: sh.z + 2.2 })); { const T = o.GARD.trees[o.GARD.trees.length - 1]; T.ul = 'saem'; T.s.G.forEach((g) => { g.L *= 2; }); } o.resim();
@@ -253,12 +253,13 @@ test('Strom vom Schuppendach: Ertrag nach Monat und Ausrichtung, Baumschatten, T
     A.cmd('power', Object.assign({}, p0, { on: Object.assign({}, (o.GARD.power || {}).on, { drip: true }) })); const on = tap(), dripDay = o.powOk('drip', 200);
     // ohne Module läuft nichts
     A.cmd('shedKit', { roof: 'pult', solar: 0 }); const none = o.powOk('drip', 200);
-    return { jun, dec, junS, shade, junT, off, on, dripDay, none };
+    return { jun, dec, junS, decS, shade, junT, off, on, dripDay, none };
   }));
   // PVGIS für Ulm, zwei Module: Juni gut 3,5 kWh am Tag, Dezember knapp 1 kWh (gut ein Viertel vom Juni)
   expect(r.jun).toBeGreaterThan(3); expect(r.jun).toBeLessThan(4.5);
   expect(r.dec).toBeLessThan(r.jun * 0.4);
-  expect(r.junS).toBeLessThan(r.jun * 0.9); // Ost-West bringt weniger
+  // Ost-West bringt weniger: im Juni bei hoher Sonne wenig, im Dezember fast ein Drittel (Neigung und Ausrichtung je Monat, F6)
+  expect(r.junS).toBeLessThan(r.jun * 0.96); expect(r.decS).toBeLessThan(r.dec * 0.8);
   expect(r.shade).toBeLessThan(0.95); expect(r.junT).toBeLessThan(r.jun);
   expect(r.dripDay).toBe(true); expect(r.on).toBeLessThan(r.off);
   expect(r.none).toBe(false);

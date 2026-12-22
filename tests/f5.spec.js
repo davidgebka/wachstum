@@ -33,7 +33,10 @@ for (const reg of ['lig', 'jp']) test('F5 Umbau ' + reg + ': Startgarten und Gä
   expect(r.neu).toEqual([]); expect(r.mass).toBe(3);
   for (const n of ['std', 'voll']) {
     expect(r[n].x, n).toEqual([]); expect(r[n].gleich, n).toBe(true); expect(kern(r[n].a)).toEqual(kern(ALT[reg][n]));
-    expect(r[n].a.ups || {}).toEqual(ALT[reg][n].ups || {}); expect(r[n].a.shed.kit.solar).toBe(ALT[reg][n].shed.kit.solar || 0);
+    // Ausbauten bleiben; seit F6 (Strom) gibt es in beiden Regionen keine Module, und in Ligurien wird die Pumpe zum Tropfschlauch mit Gefälle
+    const ups = Object.assign({}, ALT[reg][n].ups); if (reg === 'lig' && (ups.pump || ups.sprinkler)) { delete ups.pump; delete ups.sprinkler; ups.gefaelle = true; }
+    if (reg === 'lig' && ALT[reg][n].shed.kit.solar && ALT[reg][n].power && ALT[reg][n].power.on && ALT[reg][n].power.on.drip) ups.gefaelle = true;
+    expect(r[n].a.ups || {}).toEqual(ups); expect(r[n].a.shed.kit.solar).toBe(0);
   }
   expect(r.voll.l.find((b) => b[0] === 'IV')).toEqual(['IV', 6, 3, 'boden']);
 });

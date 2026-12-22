@@ -4492,6 +4492,7 @@ REGDEF.jp = (S) => ({
   // Leerlauf-Gesten: kein Handy; Gartenbuch führen, Werkzeug pflegen, zu den Bergen schauen
   gesten: [{ k: 'notiz', p: 1, ort: 'beet' }, { k: 'notiz', p: 0.4 }, { k: 'werkzeug', p: 0.9 }, { k: 'look', p: 0.8 }, { k: 'ferne', p: 0.7, wetter: 'trocken' }, { k: 'stretch', p: 0.5 }, { k: 'buch', p: 0.5, von: 15, bis: 24 }],
   // Wildtiere (Tōhoku: Kröten/Igel-Helfer gegen Schnecken in der Tsuyu, Sommer-Zikaden)
+  strom: 'netz', // Hausanschluss (1980er): Strom ist immer da, Solarmodule gibt es noch nicht
   // Wasser: Regentank am Haus, danach der Bach am Ostrand (46-strom.js). Wasserhahn und Geräte wie überall
   water: {
     quellen: [
@@ -4964,7 +4965,7 @@ REGDEF.lig = (S) => ({
   // Endliche Wasserknappheit: Zisterne (1200 l), 80 % Dachabfluss (Mönch-/Nonnenziegel), kein endloser Leitungswasser-Rückfall
   waterCap: 1200,
   roofCatch: 0.8,
-  can: { lawn: false, power: true, tap: false }, // kein Rasen, kein Wasserhahn als Rückfall
+  can: { lawn: false, power: false, tap: false }, // kein Rasen, kein Wasserhahn; die Terrasse liegt außerhalb des Dorfs, in den 1990ern ohne Strom
   water: {
     quellen: [
       { k: 'tonne', n: 'Zisterne (Cisterna)', art: 'regen', kap: [1200, 1800], foerder: 'selbst', t: 'Unterirdische Steinterrassen-Zisterne. Sammelt 80 % des Regens vom Ziegeldach; im trockenen Sommer begrenzt.' },
@@ -4972,8 +4973,7 @@ REGDEF.lig = (S) => ({
     ],
     geraete: [
       { k: 'kanne', n: 'Gießkanne', foerder: 'hand', eff: 1, quellen: ['tonne'] },
-      { k: 'tropf', n: 'Tropfschlauch', foerder: 'strom', eff: 0.78, quellen: ['tonne'] },
-      { k: 'sprenkler', n: 'Sprenkler', foerder: 'strom', eff: 1.17, quellen: ['tonne'], blatt: true }
+      { k: 'tropf', n: 'Tropfschlauch mit Gefälle', foerder: 'selbst', eff: 0.78, quellen: ['tonne'] }
     ]
   },
   // Bodenbewuchs statt Rasen: Wildkräuter und trockene Wiese (93-wiese.js)
@@ -6061,6 +6061,8 @@ const ENGAWA = {
   gross: { n: 'lang', w: 8, d: 2.2, h: 2.25, real: '8 × 2,2 m', area: 20 }
 };
 Object.entries(SHEDSTIL).filter(([, A]) => !A.haus).forEach(([k, A]) => unlockReg('stil:' + k, { cat: 'bau', label: A.n, hint: 'Ab Jahr 2', defaultFree: false, year: 2 }));
+// Firsthöhe je Meter Breite der Satteldächer (60b-schuppen.js) und die Neigung aufgeständerter Module auf dem Flachdach
+const STEIG = { gartenhaus: 0.252, rustico: 0.17, naya: 0.2 }, PVFLACH = 10 * Math.PI / 180;
 const stilOf = (k) => (k && SHEDSTIL[k.stil] && !SHEDSTIL[k.stil].haus && !SHEDSTIL[regF('shedStyle')].haus ? k.stil : regF('shedStyle'));
 const stilFrei = (k) => k === regF('shedStyle') || isFrei('stil:' + k);
 const kitOf = () => (GARD.shed && GARD.shed.kit) || KIT0();
@@ -6070,7 +6072,9 @@ const shedDim = (k) => { k = k || kitOf(); if (stilOf(k) !== 'engawa') return SH
 // Auffangfläche × Abflussbeiwert in m²: so viele Liter je Millimeter Regen laufen in die Tonne
 const roofCatch = (k) => { k = k || kitOf(); return shedDim(k).area * SHEDCOVER[k.cover].run; };
 // Solarmodule: je nach Dachgröße 2 bis 4 Plätze; beim Satteldach nach Osten und Westen
-const solarMax = (k) => (!regCan('power') ? 0 : ({ klein: 2, mittel: 3, gross: 4 })[(k && k.size) || 'mittel'] || 3);
+// Strom je Region (F6): 'solar' vom Dach mit Akku, 'netz' fester Anschluss am Haus, 'ohne' gar kein Strom
+const stromArt = () => (!regCan('power') ? 'ohne' : regF('strom') || 'solar');
+const solarMax = (k) => (stromArt() !== 'solar' ? 0 : ({ klein: 2, mittel: 3, gross: 4 })[(k && k.size) || 'mittel'] || 3);
 
 // ---------- Strom (Roadmap Phase 6.5): Verbraucher und Einstellungen, das Modell steht in 46-strom.js ----------
 // Verbraucher: Bedarf in kWh am Tag, aufgeteilt in Tag und Abend
@@ -6089,8 +6093,18 @@ const sanPower = (o) => {
   const d = PWR0(); if (!o || typeof o !== 'object') return d;
   const ord = Array.isArray(o.order) ? o.order.filter((k, i, a) => CONS[k] && a.indexOf(k) === i) : []; Object.keys(CONS).forEach((k) => { if (!ord.includes(k)) ord.push(k); });
   const on = {}; Object.keys(CONS).forEach((k) => { on[k] = o.on && o.on[k] != null ? !!o.on[k] : d.on[k]; });
-  const L = o.lights || {};
-  return { order: ord, on, lights: { ...lightEnds(L), col: ['warm', 'kalt', 'bunt'].includes(L.col) ? L.col : 'warm', timer: L.timer !== false } };
+  const L = o.lights || {}, r = { order: ord, on, lights: { ...lightEnds(L), col: ['warm', 'kalt', 'bunt'].includes(L.col) ? L.col : 'warm', timer: L.timer !== false } };
+  if (o.netz) r.netz = 1;
+  return r;
+};
+// Gärten bis v0.38 (F6): Japan hängt am Hausstrom. Was dort ohne Module bisher stillstand, bleibt aus, bis man es einschaltet. In Ligurien gibt
+// es keinen Strom mehr: aus Pumpe, Sprenkler und Tropfschlauch mit Modulen wird der Tropfschlauch mit Gefälle.
+const umbauStrom = (g, kit0) => {
+  const art = stromArt(), hatte = !!(kit0 && +kit0.solar > 0);
+  if (art === 'netz' && !(g.power && g.power.netz)) { g.power = hatte ? sanPower(g.power) : Object.assign(sanPower(g.power), { on: { vork: false, drip: false, pump: true, fountain: false, lights: false, lamp: false } }); g.power.netz = 1; }
+  if (art !== 'ohne') return;
+  const u = g.ups || {}; if (u.pump || u.sprinkler || (hatte && g.power && g.power.on && g.power.on.drip)) { u.gefaelle = true; g.ups = u; }
+  delete u.pump; delete u.sprinkler; delete g.power; if (g.build && ['pump', 'sprinkler'].includes(g.build.up)) delete g.build;
 };
 
 // ---------- Ausbau und Bauen (Roadmap Phase 6.4) ----------
@@ -6104,15 +6118,20 @@ const sanPower = (o) => {
 const UPS = {
   bench: { n: 'Werkbank', t: 'Eine Werkbank unter dem Dachüberstand. Hier entstehen Vogelscheuche und Nistkasten; mit Licht im Schuppen geht es abends weiter (Bauen schneller).', steps: [['any', 2, 'Werkbank']] },
   tools: { n: 'Werkzeugwand', t: 'Jedes Werkzeug hat seinen Platz: Die Figur arbeitet beim Bauen ein Viertel schneller.', steps: [['any', 1, 'Werkzeugwand']] },
-  pump: { n: 'Pumpe mit Schlauch', t: 'Eine kleine Tauchpumpe in der Regentonne, der Schlauch auf einer Trommel daneben. Gießen ohne zu laufen, mit demselben Wasser aus der Tonne. Läuft mit Strom vom Dach (Verbraucher „Pumpe“), ohne Strom bleibt es bei der Kanne.', steps: [['any', 1, 'Pumpe und Schlauch anschließen']] },
+  pump: { n: 'Pumpe mit Schlauch', t: 'Eine kleine Tauchpumpe in der Regentonne, der Schlauch auf einer Trommel daneben. Gießen ohne zu laufen, mit demselben Wasser aus der Tonne. Läuft mit Strom (Verbraucher „Pumpe“), ohne Strom bleibt es bei der Kanne.', steps: [['any', 1, 'Pumpe und Schlauch anschließen']] },
   hahn: { n: 'Wasserhahn (Wasseranschluss)', t: 'Ein Hahn an der Schuppenwand mit Leitungswasser ohne Ende. Der Gartenschlauch hängt daran: Gießen ist nicht mehr an die Tonne gebunden. Leitungswasser wird getrennt vom Regenwasser gezählt.', steps: [['frost', 1, 'Leitung legen'], ['any', 1, 'Hahn anschließen']] },
   sprinkler: { n: 'Sprenkler', t: 'Gießt durstige Beete von selbst von oben, am Wasserhahn oder aus der Tonne (mit Pumpe und Strom). Er verliert durch Verdunstung und Wind mehr Wasser als die Kanne und der Tropfschlauch und macht die Blätter nass: Die Krautfäule bei Tomate und Kartoffel kommt an Sprenklertagen etwas leichter.', steps: [['any', 1, 'Sprenkler aufstellen']] },
+  gefaelle: { n: 'Tropfschlauch mit Gefälle', t: 'Gießt durstige Beete von selbst, ganz ohne Strom: Das Wasser läuft bergab, von der oberen Terrasse durch dünne Schläuche an die Wurzeln. Es verdunstet weniger, deshalb reicht etwa ein Fünftel weniger Wasser als von oben gegossen.', steps: [['any', 2, 'Schläuche verlegen']] },
   tank500: { n: 'Große Regentonne (500 l)', t: 'Mehr Vorrat für trockene Wochen. Sie füllt sich aber nur so schnell, wie das Dach Regen liefert.', steps: [['any', 1, 'Tonne tauschen']] }
 };
 const CRAFT = {
   scare: { n: 'Vogelscheuche', steps: [['any', 1, 'Kreuz aus Latten'], ['any', 1, 'Alte Kleider und Hut']] },
   nest: { n: 'Nistkasten', steps: [['any', 1, 'Bretter zuschneiden'], ['any', 1, 'Zusammenbauen, Flugloch 28 mm']] }
 };
+// Welche Ausbauten es in der Region gibt: ohne Strom keine Pumpe und kein Sprenkler, dafür der Tropfschlauch mit Gefälle; der Hahn braucht eine Leitung
+const upFrei = (k) => (k === 'gefaelle' ? stromArt() === 'ohne' : k === 'pump' || k === 'sprinkler' ? stromArt() !== 'ohne' : k === 'hahn' ? regCan('tap') : true);
+// Licht an der Werkbank: ohne Strom brennt die Petroleumlampe
+const werkLicht = (d) => stromArt() === 'ohne' || powOk('lamp', d);
 const BRULE = { frost: 'nicht bei Frost', dry: 'nicht bei Regen', any: '' };
 const sanUps = (u) => { const o = {}; if (u && typeof u === 'object') Object.keys(UPS).forEach((k) => { if (u[k]) o[k] = true; }); return o; };
 const sanBuild = (b) => {
@@ -6149,7 +6168,7 @@ const buildAt = (B, d) => {
     if (i >= B.steps.length) break;
     const [rule, days] = B.steps[i];
     if (!buildOk(rule, dd)) { if (dd === d) out.wait = rule === 'frost' ? 'Frost: Fundament und Mauern müssen warten.' : 'Regen: Dach, Module und Farbe müssen warten.'; continue; }
-    part += 1 * (ups.tools ? 1.25 : 1) + (ups.bench && powOk('lamp', dd) ? 0.5 : 0);
+    part += 1 * (ups.tools ? 1.25 : 1) + (ups.bench && werkLicht(dd) ? 0.5 : 0);
     while (i < B.steps.length && part >= B.steps[i][1] - 1e-6) { part -= B.steps[i][1]; i++; if (i >= B.steps.length) { out.done = true; out.doneDay = dd; break; } }
   }
   out.step = i; out.part = part;
@@ -6560,7 +6579,7 @@ const sanGard = () => {
   { const seen = {}; g.hedges = (Array.isArray(g.hedges) ? g.hedges : []).filter((H) => H && ['N', 'W', 'O', 'S'].includes(H.s) && !seen[H.s] && (seen[H.s] = 1)).map((H) => ({ s: H.s, k: ['wild', 'hainbuche', 'liguster'].includes(H.k) ? H.k : 'wild', y: Math.round(fin(H.y, 2000, 2200, 2026)), d: Math.round(fin(H.d, 1, 366, 1)) })); if (!g.hedges.length) delete g.hedges; }
   if (jpHof() && g.ost != null) g.ost = fin(g.ost, 1.1, Math.max(1.1, g.lawn.w - 8), OST0); else delete g.ost; // Abstand des Bachs vom Ostrand (29-gelaende.js)
   if (g.zaun && typeof g.zaun === 'object') g.zaun = { y: Math.round(fin(g.zaun.y, 2000, 2200, 2026)), d: Math.round(fin(g.zaun.d, 1, 366, 1)) }; else delete g.zaun; // Wildschweinzaun (67b-wildschwein.js)
-  if (g.power) g.power = sanPower(g.power);
+  if (g.power) g.power = sanPower(g.power); umbauStrom(g, kit0);
   g.bath = g.bath && typeof g.bath === 'object' ? { x: fin(g.bath.x, -12, 12, 0), z: fin(g.bath.z, -12, 12, 0) } : null;
   g.dogCorner = g.dog && g.dogCorner && typeof g.dogCorner === 'object' ? { x: fin(g.dogCorner.x, -12, 12, 0), z: fin(g.dogCorner.z, -12, 12, 0) } : null;
   g.scare = g.scare && typeof g.scare === 'object' ? { x: fin(g.scare.x, -12, 12, 0), z: fin(g.scare.z, -12, 12, 0), y: Math.round(fin(g.scare.y, 2000, 2200, 2026)), d: Math.round(fin(g.scare.d, 1, 366, 100)), hat: Math.round(fin(g.scare.hat, 0, 3, 0)), coat: Math.round(fin(g.scare.coat, 0, 3, 0)) } : null;
@@ -7809,17 +7828,40 @@ const treeCan = (t, tr, o, d) => {
 // Monatsertrag je Standort aus dem PVGIS-Rechner der EU (PVGIS 5.3, abgerufen Dezember 2026): 1 kWp, 14 % Systemverluste,
 // 15° nach Süden geneigt wie ein Pultdach; im Mittel der Jahre, also schon mit dem üblichen Wetter (Ulm 1 056 kWh im Jahr).
 // Die Werte je Standort stehen in LOCS[k].pvm (40-simulation.js, dort mit Quelle); ein Standort ohne eigene Werte nimmt die von Ulm.
-// Ausrichtung gegen dieses Pultdach, ebenfalls nach PVGIS für Ulm: flach aufgeständert (10° Süd) 1 027 kWh = 0,97;
-// Satteldach mit je halber Fläche nach Osten und Westen (30°) 908 kWh = 0,86.
+// Neigung und Ausrichtung (F6): Aus dem Monatswert wird die Globalstrahlung zurückgerechnet, in direkte und diffuse Strahlung geteilt
+// (Erbs u. a. 1982) und auf die wirkliche Dachfläche umgelegt (Liu und Jordan 1963, Bodenreflexion 0,2). Geprüft an PVGIS für Ulm:
+// 10° Süd 1 032 statt 1 027 kWh im Jahr, Satteldach 30° je zur Hälfte Ost und West 907 statt 908 kWh.
 // Ein Modul hat 400 Wp. Zwei Module bringen in Ulm im Juni rund 3,7 kWh am Tag, im Dezember etwa 0,7 kWh.
 // Akku 1 kWh (Lade- und Entladeverluste zusammen 10 %). Tagsüber versorgt das Dach die Tagverbraucher in der
 // gewählten Reihenfolge, der Überschuss lädt den Akku, der Rest verfällt. Abends kommt alles aus dem Akku.
 const pvmOf = () => (LOCS[GARD.loc] && LOCS[GARD.loc].pvm) || LOCS.ulm.pvm; // kWh je kWp und Tag, Januar bis Dezember
 const PVKWP = 0.4, BATT = 1.0;
-const PVDIR = { pult: [1.0, 'nach Süden geneigt'], flach: [0.97, 'flach aufgeständert'], sattel: [0.86, 'nach Osten und Westen'], ost: [0.85, 'nach Osten geneigt'] };
-const pvDir = () => PVDIR[amHaus() ? 'ost' : kitOf().roof] || PVDIR.sattel;
+// Lage der Module: [Neigung, Abweichung von Süden (Ost negativ), Anteil] im Bogenmaß, dazu der Text. Ein gedrehter Schuppen (rot 90) schaut nach Osten.
+const pvLage = (k) => {
+  k = k || kitOf(); const D = shedDim(k).d, stil = stilOf(k), ost = GARD.shed.rot === 90, r = Math.PI / 180, n = Math.max(1, k.solar || 0), a = Math.ceil(n / 2) / n;
+  if (k.roof === 'sattel') { const b = Math.atan(2 * (STEIG[stil] || STEIG.gartenhaus)); return { f: ost ? [[b, 0, a], [b, 180 * r, 1 - a]] : [[b, -90 * r, a], [b, 90 * r, 1 - a]], t: Math.round(b / r) + '° geneigt nach ' + (ost ? 'Süden und Norden' : 'Osten und Westen') }; }
+  if (k.roof === 'flach') return { f: [[PVFLACH, ost ? -90 * r : 0, 1]], t: 'mit 10° nach ' + (ost ? 'Osten' : 'Süden') + ' aufgeständert' };
+  const b = Math.atan(0.3 * (stil === 'rustico' ? 0.75 : 1) + 0.05 / D); return { f: [[b, ost ? -90 * r : 0, 1]], t: Math.round(b / r) + '° geneigt nach ' + (ost ? 'Osten' : 'Süden') };
+};
+// Tagessummen in Monatsmitte: Strahlung außerhalb der Lufthülle (kWh/m²) und direkte Strahlung auf der Fläche im Verhältnis zur Ebene
+const pvGeo = (m, b, az) => {
+  const n = [17, 47, 75, 105, 135, 162, 198, 228, 258, 288, 318, 344][m], de = 23.45 * Math.PI / 180 * Math.sin(2 * Math.PI * (284 + n) / 365), sL = Math.sin(LAT), cL = Math.cos(LAT), sd = Math.sin(de), cd = Math.cos(de); let h0 = 0, eb = 0, fl = 0;
+  for (let i = -48; i <= 48; i++) { const w = i * 2.5 * Math.PI / 180, sh = sL * sd + cL * cd * Math.cos(w); if (sh <= 0.02) continue;
+    const tr = Math.pow(0.7, Math.pow(1 / sh, 0.678)), sued = cd * Math.cos(w) * sL - sd * cL, west = cd * Math.sin(w);
+    h0 += 1.367 * (1 + 0.033 * Math.cos(2 * Math.PI * n / 365)) * sh / 6; eb += tr * sh; fl += tr * Math.max(0, sh * Math.cos(b) + Math.sin(b) * (sued * Math.cos(az) + west * Math.sin(az))); }
+  return [h0, fl / eb];
+};
+const pvRatio = (kt, rb, b) => { const fd = Math.max(0.15, Math.min(0.95, 1.311 - 3.022 * kt + 3.427 * kt * kt - 1.821 * kt * kt * kt)); return (1 - fd) * rb + fd * (1 + Math.cos(b)) / 2 + 0.2 * (1 - Math.cos(b)) / 2; };
+// Faktor je Monat gegen das Pultdach mit 15° nach Süden, für das die Monatswerte gelten
+const pvFaktor = (() => { let key = '', f = null; return (lage) => {
+  const L = lage || pvLage(), k = JSON.stringify([GARD.loc, LAT, L.f]); if (k === key) return f; key = k; const B15 = 15 * Math.PI / 180;
+  return (f = pvmOf().map((v, m) => { const h = v / 0.8, [h0, r15] = pvGeo(m, B15, 0); let kt = 0.45; for (let i = 0; i < 25; i++) kt = Math.min(0.8, h / pvRatio(kt, r15, B15) / h0);
+    return L.f.reduce((s, [b, az, w]) => s + w * pvRatio(kt, pvGeo(m, b, az)[1], b), 0) / pvRatio(kt, r15, B15); }));
+}; })();
 const pwrOf = () => GARD.power || PWR0();
 const solarN = () => ((GARD.shed && GARD.shed.kit) ? GARD.shed.kit.solar || 0 : 0);
+const netz = () => stromArt() === 'netz';
+const stromDa = () => netz() || (stromArt() === 'solar' && solarN() > 0);
 // Sonnenuntergang (Stunde, Ortszeit) am Tag d
 const sunsetH = (d) => { for (let h = 23; h > 12; h -= 0.25) if (sunAt(d, h).el > 0) return h; return 16; };
 const sunriseH = (d) => { for (let h = 2; h < 12; h += 0.25) if (sunAt(d, h).el > 0) return h; return 8; };
@@ -7858,15 +7900,16 @@ const powerSim = () => {
   const N = solarN(), y = st.year, P = pwrOf(), keys = P.order;
   const out = { n: N, gen: new Float32Array(367), soc: new Float32Array(367), spill: new Float32Array(367), shade: new Float32Array(367), need: {}, got: {} };
   keys.forEach((k) => { out.need[k] = new Float32Array(367); out.got[k] = new Float32Array(367).fill(1); });
-  if (!N) { keys.forEach((k) => out.got[k].fill(0)); return out; }
+  if (!stromDa()) { out.n = 0; keys.forEach((k) => out.got[k].fill(0)); return out; }
   SILL = sillDays();
   const wat = {}; ACTS.forEach((e) => { if (e.t === 'water' && (e.y || Y0) === y) wat[e.d] = (wat[e.d] || 0) + 1; });
-  const PVM = pvmOf(), w = pvWeather(), dir = pvDir()[0], kwp = N * PVKWP;
+  if (netz()) { out.n = 1; for (let d = 1; d <= 366; d++) keys.forEach((k) => { const q = consNeed(k, d, wat); out.need[k][d] = q[0] + q[1]; }); return out; } // Netz: jeder Bedarf ist gedeckt
+  const PVM = pvmOf(), w = pvWeather(), dir = pvFaktor(), kwp = N * PVKWP;
   const shL = {}; LDAYS.forEach((d) => { shL[d] = roofShade(d); });
   const shAt = (d) => { const f = (d - LDAYS[0]) / 10, i = Math.max(0, Math.min(LDAYS.length - 2, Math.floor(f))), t = Math.max(0, Math.min(1, f - i)); return shL[LDAYS[i]] * (1 - t) + shL[LDAYS[i + 1]] * t; };
   let soc = BATT * 0.5;
   for (let d = 1; d <= 366; d++) {
-    const sh = shAt(d), g = kwp * PVM[monthOf(d)] * w[d] * dir * sh; out.gen[d] = g; out.shade[d] = sh;
+    const sh = shAt(d), g = kwp * PVM[monthOf(d)] * w[d] * dir[monthOf(d)] * sh; out.gen[d] = g; out.shade[d] = sh;
     let pool = g; const need = {}; keys.forEach((k) => { need[k] = consNeed(k, d, wat); out.need[k][d] = need[k][0] + need[k][1]; });
     const take = (k, amt, fromPool) => { if (amt <= 0) return 1; let a = amt; if (fromPool) { const u = Math.min(pool, a); pool -= u; a -= u; } const b = Math.min(soc, a); soc -= b; a -= b; return 1 - a / amt; };
     const gotD = {}; keys.forEach((k) => { gotD[k] = take(k, need[k][0], true); });
@@ -7879,9 +7922,9 @@ const powerSim = () => {
 // Läuft der Verbraucher heute (eingeschaltet, Module da, Bedarf gedeckt)?
 const powOk = (k, d) => !!(POWER && POWER.n && pwrOf().on[k] && POWER.got[k] && POWER.got[k][Math.max(1, Math.min(366, d))] >= 0.95);
 const fountainOn = (d) => !!GARD.pond && d >= seas('brunnenVon') && d <= seas('brunnenBis') && powOk('fountain', d);
-const dripOn = (d) => d >= seas('tropfVon') && d <= seas('tropfBis') && powOk('drip', d);
+const dripOn = (d) => d >= seas('tropfVon') && d <= seas('tropfBis') && (stromArt() === 'ohne' ? !!(GARD.ups && GARD.ups.gefaelle) : powOk('drip', d));
 // Pumpe als Ausbau eingebaut, Module da und heute mit Strom versorgt: Die Tonne liefert Wasser an Schlauch und Sprenkler
-const pumpOn = (d) => !!(GARD.ups && GARD.ups.pump) && solarN() > 0 && powOk('pump', d);
+const pumpOn = (d) => !!(GARD.ups && GARD.ups.pump) && powOk('pump', d);
 // Nachtfalter am Licht bestäuben nicht: In beleuchteten Wiesen kamen nachts rund 60 % weniger Bestäuber an die Blüten,
 // der Fruchtansatz sank um etwa 13 % (Knop et al. 2017, Nature). Hier: Anteil der nächtlichen Bestäubung, der dem Garten fehlt,
 // je Nacht 0–1, nach Lichtfarbe (Anlockung wie die Falterzahl am Bild: warmweiß 2, bunt 5, kaltweiß 6) und Zeitschaltuhr
@@ -9726,7 +9769,7 @@ const shedBuild = (G, kit, fein) => {
       else { T.kasten(0.2, 0.15, fb + 0.1, FT.holz, ex + 0.13, wy - fh / 2 - 0.13, wz); for (let i = 0; i < 7; i++) { const z = wz - fb / 2 + (i + 0.5) * fb / 7; T.geo(new THREE.IcosahedronGeometry(0.075, 0), i % 2 ? FT.waldgruen : FT.blattgruen, ex + 0.13 + (i % 2) * 0.03, wy - fh / 2 - 0.03, z, i, i * 2, 0); if (i % 2 === 0) T.geo(new THREE.IcosahedronGeometry(0.042, 0), i % 4 ? FT.altrosa : FT.zinnober, ex + 0.16, wy - fh / 2 + 0.035, z); } } // Blumenkasten
     } }
   // ---- Dach ---- ue, uz = Überstand seitlich und vorn; steig = Firsthöhe je Meter Breite
-  const F = rust ? { ue: 0.2, uz: 0.16, steig: 0.17 } : naya ? { ue: 0.62, uz: 0.5, steig: 0.2 } : { ue: 0.32, uz: 0.3, steig: 0.252 }, oy = y0 + H, Mx = (x, y, z, ry, rz) => new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, rz, 'YXZ')), new THREE.Vector3(1, 1, 1));
+  const F = rust ? { ue: 0.2, uz: 0.16, steig: STEIG.rustico } : naya ? { ue: 0.62, uz: 0.5, steig: STEIG.naya } : { ue: 0.32, uz: 0.3, steig: STEIG.gartenhaus }, oy = y0 + H, Mx = (x, y, z, ry, rz) => new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, rz, 'YXZ')), new THREE.Vector3(1, 1, 1));
   const modul = (M, x, z, kipp) => { const al = matFarbe(hx(SHBC.alu)), m = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.04, 0.62), [al, al, new THREE.MeshLambertMaterial({ color: SHBC.solarPlatte, map: solarTex }), al, al, al]); m.applyMatrix4(M.clone().multiply(Mx(x, kipp ? 0.24 : 0.12, z, 0, kipp || 0))); m.userData.own = 1; G.add(m); solar.push(m); };
   const rinne = rust || naya ? FT.holz : FT.schiefer; let top, trx, tr_y, trz = 0.3; // Traufe, an der das Wasser abläuft
   if (kit.roof === 'sattel') {
@@ -9738,14 +9781,14 @@ const shedBuild = (G, kit, fein) => {
     if (naya) { T.kasten(0.2, 0.12, B + 0.04, dach + '|0.8', 0, yF + 0.07, 0); T.rund(0.07, 0.07, B + 0.1, 8, dach + '|0.65', 0, yF + 0.15, 0, Math.PI / 2); [-1, 1].forEach((q) => T.kasten(0.26, 0.24, 0.06, dach + '|0.6', 0, yF + 0.12, q * (B / 2 + 0.05))); [-1, 1].forEach((q) => T.kasten(0.12, yF - oy - 0.05, 0.05, balken, 0, oy + (yF - oy) / 2, q * (D / 2 + 0.02))); }
     else if (rust) for (let z = -B / 2 + 0.2; z < B / 2; z += 0.38) T.rund(0.095, 0.11, 0.42, 7, dach + '|0.94', 0, yF + 0.03, z, Math.PI / 2);
     else { T.kasten(0.16, 0.07, B + 0.02, dach + '|0.78', 0, yF + 0.05, 0); [-1, 1].forEach((q) => T.rund(0.11, 0.11, 0.05, 12, rahmen, 0, oy + (yF - oy) * 0.4, q * (D / 2 + 0.012), Math.PI / 2)); } // Giebelauge
-    for (let q = 0; q < kit.solar; q++) { const s = q % 2 ? -1 : 1, k = Math.floor(q / 2), n = s > 0 ? Math.ceil(kit.solar / 2) : Math.floor(kit.solar / 2); modul(Mx(0, yF, 0, s > 0 ? 0 : Math.PI, -ang), L * 0.5, (k - (n - 1) / 2) * 0.72); }
+    for (let q = 0; q < kit.solar; q++) { const s = (q % 2 ? -1 : 1) * (GARD.shed.rot === 90 ? -1 : 1), k = Math.floor(q / 2), n = q % 2 ? Math.floor(kit.solar / 2) : Math.ceil(kit.solar / 2); modul(Mx(0, yF, 0, s > 0 ? 0 : Math.PI, -ang), L * 0.5, (k - (n - 1) / 2) * 0.72); }
     top = yF + (naya ? 0.2 : 0.09); trx = a + 0.05; tr_y = yE - 0.02;
   } else {
     const flach = kit.roof === 'flach', hi = flach ? 0.09 : 0.3 * D * (rust ? 0.75 : 1) + 0.05, uz = flach ? 0.12 : F.uz, ux = flach ? 0.12 : Math.min(F.ue, 0.4), lauf = D + 2 * uz, stg = hi / D, ang = Math.atan(stg), yF = oy + hi + uz * stg, L = Math.hypot(lauf, lauf * stg), M = Mx(0, yF + 0.02, -D / 2 - uz, -Math.PI / 2, -ang), B = W + 2 * ux;
     const g = new THREE.ExtrudeGeometry(new THREE.Shape([new THREE.Vector2(-D / 2, 0), new THREE.Vector2(D / 2, 0), new THREE.Vector2(D / 2, hi), new THREE.Vector2(-D / 2, 0.005)]), { depth: W, bevelEnabled: false }); g.rotateY(Math.PI / 2); T.geo(g, naya && kit.wall === 'holz' ? rahmen : wand, -W / 2, oy, 0);
     dachDecke(T, M, L, B, kit.cover, dach); dachSchnee(G, M, L, B); [-1, 1].forEach((s) => { T.vor = M; T.kasten(L, 0.12, 0.035, naya ? balken : rust ? FT.sand : rahmen, L / 2, -0.01, s * B / 2); T.vor = null; });
     const yT = yF - lauf * stg; T.rund(0.055, 0.055, B, 8, rinne, 0, yT - 0.02, D / 2 + uz + 0.05, 0, 0, Math.PI / 2);
-    for (let q = 0; q < kit.solar; q++) modul(M.clone().multiply(Mx(L * 0.5, 0, 0, Math.PI / 2, 0)), Math.max(-W / 2 + 0.4, Math.min(W / 2 - 0.4, (q - (kit.solar - 1) / 2) * 0.86)), 0, 0);
+    for (let q = 0; q < kit.solar; q++) modul(M.clone().multiply(Mx(L * 0.5, 0, 0, 0, flach ? ang - PVFLACH : 0)).multiply(Mx(0, 0, 0, Math.PI / 2, 0)), Math.max(-W / 2 + 0.4, Math.min(W / 2 - 0.4, (q - (kit.solar - 1) / 2) * 0.86)), 0, 0);
     top = yF + 0.08; trx = W / 2 + 0.06; tr_y = yT - 0.02; trz = D / 2 + uz + 0.05;
   }
   // ---- Fallrohr zum Speicher (Japan: Regenkette aus Kupferkelchen); steht der Speicher frei, geht es in die Erde ----
@@ -14442,7 +14485,7 @@ const gardenEditor = () => {
   { const [ry, rd] = realNow(); h += '<button class="switch" data-act="realCal" aria-pressed="' + st.realCal + '"><span>Echter Kalender<br><span class="note">' + (st.realCal ? 'Heute ist der ' + fmt(rd) + ' ' + ry + '. Die Zeit läuft wie in echt, beim Wiederkommen zeigt der Rückblick, was passiert ist.' : 'Aus: Beispieljahr ab 21. Mai 2026. An: Heute ist der ' + fmt(rd) + ' ' + ry + '.') + '</span></span><i></i></button>'; }
   h += '<h3>Grundstück</h3>' + stepper('Breite', 'lawn', m1(L.w), 'm', 'w') + stepper('Länge', 'lawn', m1(L.d), 'm', 'd');
   h += treeEditor();
-  { const k = kitOf(), S = shedDim(k); h += '<h3>' + SHN().n + '</h3><div class="note">' + (amHaus() ? 'Vordach mit ' + SHEDCOVER[k.cover].n + ' am Haus, ' : SHEDROOF[k.roof] + ' mit ' + SHEDCOVER[k.cover].n + ', Wand aus ' + SHEDWALL[k.wall] + ', ') + S.real + '. Das Dach füllt die Tonne mit ' + roofCatch(k).toFixed(1).replace('.', ',') + ' l je mm Regen' + (k.solar ? '; ' + k.solar + ' Solarmodule' : '') + '.' + (Object.keys(GARD.ups || {}).length ? ' Ausbau: ' + Object.keys(GARD.ups).map((u) => UPS[u].n).join(', ') + '.' : '') + '</div>' + (GARD.build ? '<div class="note bNow">' + esc(buildLine(GARD.build)) + '</div>' : '') + '<div class="btnrow"><button class="btn ghost" data-act="shedKit">' + SHN().n + ' gestalten</button><button class="btn ghost" data-act="power">Stromkarte</button></div>'; }
+  { const k = kitOf(), S = shedDim(k); h += '<h3>' + SHN().n + '</h3><div class="note">' + (amHaus() ? 'Vordach mit ' + SHEDCOVER[k.cover].n + ' am Haus, ' : SHEDROOF[k.roof] + ' mit ' + SHEDCOVER[k.cover].n + ', Wand aus ' + SHEDWALL[k.wall] + ', ') + S.real + '. Das Dach füllt die Tonne mit ' + roofCatch(k).toFixed(1).replace('.', ',') + ' l je mm Regen' + (k.solar ? '; ' + k.solar + ' Solarmodule' : '') + '.' + (Object.keys(GARD.ups || {}).length ? ' Ausbau: ' + Object.keys(GARD.ups).map((u) => UPS[u].n).join(', ') + '.' : '') + '</div>' + (GARD.build ? '<div class="note bNow">' + esc(buildLine(GARD.build)) + '</div>' : '') + '<div class="btnrow"><button class="btn ghost" data-act="shedKit">' + SHN().n + ' gestalten</button>' + (regCan('power') ? '<button class="btn ghost" data-act="power">Stromkarte</button>' : '') + '</div>'; }
   h += '<h3>Teich</h3><div class="note">' + (GARD.pond ? (GARD.pond.kind === 'fisch' ? 'Fischteich' : 'Naturteich') + ', ' + GARD.pond.size + '. Antippen im Garten zeigt, wer darin lebt.' : 'Ein Naturteich holt Frösche und Molche in den Garten, die Schnecken fressen. Ein Fischteich hat Goldfische zum Füttern.') + '</div><div class="btnrow"><button class="btn ghost" data-act="pondNew">' + (GARD.pond ? 'Teich ändern oder umsetzen' : 'Teich anlegen') + '</button>' + (GARD.pond ? '<button class="btn ghost" data-act="pondDel">Zuschütten</button>' : '') + '</div>';
   { const hs = GARD.hedges || []; h += '<h3>Hecke und Wasserschale</h3><div class="note">' + (hs.length ? hs.map((H) => HEDGE[H.k].n + ' im ' + HSIDE[H.s] + ', ' + m1(hedgeH(H, st.year, Math.floor(st.day))) + ' m').join('; ') + '. ' : 'Eine Hecke am Rand gibt Vögeln Nistplätze und Beeren. Im Westen oder Osten nimmt sie den Beeten etwas Sonne. ') + (GARD.bath ? 'Die Wasserschale steht.' : 'Eine Wasserschale lockt im Sommer badende Vögel an.') + '</div><div class="btnrow">' + (hs.length < 4 ? '<button class="btn ghost" data-act="hedgeNew">Hecke pflanzen</button>' : '') + '<button class="btn ghost" data-act="bathNew">' + (GARD.bath ? 'Wasserschale umsetzen' : 'Wasserschale aufstellen') + '</button></div>'; }
   h += zaunHtml() + '<h3>Beete</h3>';
@@ -15048,14 +15091,14 @@ const objDef = (k) => {
   }
   if (k === 'shed') {
     const grp = (lbl, items) => { const f = items.filter(Boolean); return f.length ? [['_h', lbl]].concat(f) : []; };
-    return { t: amHaus() ? 'Veranda (Engawa)' : 'Schuppen', i: GARD.build ? buildLine(GARD.build) : 'Werkbank, Saatgut und Strom vom Dach.',
+    return { t: amHaus() ? 'Veranda (Engawa)' : 'Schuppen', i: GARD.build ? buildLine(GARD.build) : ({ solar: 'Werkbank, Saatgut und Strom vom Dach.', netz: 'Werkbank, Saatgut und Strom aus dem Haus.', ohne: 'Werkbank und Saatgut. Strom gibt es hier oben nicht.' })[stromArt()],
       a: [].concat(
         grp(SHN().n, [
           ['shedKit', GARD.build ? 'Baustelle ansehen' : SHN().n + ' gestalten', true],
           GARD.build ? ['buildStop', 'Baustelle abbrechen', true] : null,
           ['shedUps', 'Ausbauen', true],
           !GARD.build && !amHaus() ? ['shedMove', 'Schuppen umsetzen', true] : null,
-          regCan('power') && ['power', solarN() ? 'Strom und Akku' : 'Strom vom Dach', true]
+          regCan('power') && ['power', netz() ? 'Hausstrom' : solarN() ? 'Strom und Akku' : 'Strom vom Dach', true]
         ]),
         grp('Garten', [
           cz && MEAD.mesh && !FIG.mow ? ['mow', WTXT().tun, true] : null,
@@ -15640,12 +15683,12 @@ const shedKitDialog = (tab0) => { // tab0: Reiter zum Öffnen, z. B. 'ausbau' (S
   const cols = (lab, k) => '<div class="chrRow"><span>' + lab + '</span><div class="chrOpts">' + farben(k).map(([c, show], i) => { const v = c || ''; return '<button class="sw" data-c="' + k + '" data-v="' + v + '" aria-pressed="' + (palSnap(show) === palSnap(zeig(k, kit.col[k]))) + '" aria-label="' + lab + ' ' + (c ? i : 'natur') + '" style="--c:' + show + '"></button>'; }).join('') + '</div></div>';
   const info = () => { const S = shedDim(kit), C = SHEDCOVER[kit.cover];
     return SHEDSTIL[stilOf(kit)].n + ' ' + S.real + (amHaus() ? '. Haus- und Verandadach laufen über eine Regenkette in den Speicher (Amamizu). Zusammen fangen sie ' : '. Das Dach fängt ') + S.area + ' m² Regen auf, bei ' + C.n + ' laufen ' + Math.round(C.run * 100) + ' % davon ab: ' + (S.area * C.run).toFixed(1).replace('.', ',') + ' Liter je Millimeter Regen für die Tonne.'
-      + (kit.solar ? ' ' + kit.solar + (kit.solar === 1 ? ' Solarmodul' : ' Solarmodule') + (amHaus() ? ' nach Osten.' : kit.roof === 'sattel' ? ' nach Osten und Westen.' : kit.roof === 'pult' ? ' nach Süden geneigt.' : ' aufgeständert nach Süden.') : ''); };
+      + (kit.solar ? ' ' + kit.solar + (kit.solar === 1 ? ' Solarmodul' : ' Solarmodule') + ', ' + pvLage(kit).t + '.' : ''); };
   const opts = (el) => {
     const box = el.querySelector('#kitOpts'); let h = '';
     if (tab === 'form' && amHaus()) h = row('Länge', 'size', Object.entries(ENGAWA).map(([k, S]) => [k, S.n + ' · ' + S.real, !shedFits(k) && k !== kit.size ? 'Dafür ist das Grundstück zu kurz' : '']));
     else if (tab === 'form') h = row('Bauart', 'stil', Object.entries(SHEDSTIL).filter(([, A]) => !A.haus).map(([k, A]) => [k, A.n, stilFrei(k) ? '' : 'Gesperrt: Ab Jahr 2'])) + row('Größe', 'size', Object.entries(SHEDSIZE).map(([k, S]) => [k, S.n + ' · ' + S.real, !shedFits(k) && k !== kit.size ? 'Dafür ist neben dem Schuppen kein Platz' : ''])) + row('Wand', 'wall', Object.entries(SHEDWALL).filter(([k]) => shedOk('wall').includes(k))) + row('Dachform', 'roof', Object.entries(SHEDROOF).filter(([k]) => shedOk('roof').includes(k)));
-    if (tab === 'dach') h = row('Eindeckung', 'cover', Object.entries(SHEDCOVER).filter(([k]) => shedOk('cover').includes(k)).map(([k, C]) => [k, C.n])) + (!regCan('power') ? '' : row('Solarmodule', 'solar', Array.from({ length: solarMax(kit) + 1 }, (_, i) => [i, i ? String(i) : 'keine'])));
+    if (tab === 'dach') h = row('Eindeckung', 'cover', Object.entries(SHEDCOVER).filter(([k]) => shedOk('cover').includes(k)).map(([k, C]) => [k, C.n])) + (stromArt() !== 'solar' ? '' : row('Solarmodule', 'solar', Array.from({ length: solarMax(kit) + 1 }, (_, i) => [i, i ? String(i) : 'keine'])));
     if (tab === 'tuer') h = row('Tür', 'door', (amHaus() ? [['einfach', 'Papiertüren (Shōji)'], ['doppel', 'Holzläden (Amado)']] : [['einfach', 'Einfache Tür'], ['doppel', 'Doppeltür']]).filter(([k]) => shedOk('door').includes(k))) + row(amHaus() ? 'Geländer' : 'Fenster', 'win', (amHaus() ? [['kein', 'Kein Geländer'], ['klein', 'An den Seiten'], ['gross', 'Rundum']] : [['kein', 'Kein Fenster'], ['klein', 'Klein'], ['gross', 'Groß']]).filter(([k]) => shedOk('win').includes(k)));
     if (tab === 'farbe') h = cols(amHaus() ? 'Holz' : 'Wand', 'wall') + cols('Dach', 'roof') + cols('Tür', 'door') + cols(amHaus() ? 'Pfosten' : 'Fensterrahmen', 'frame');
     if (tab === 'ausbau') h = upsHtml();
@@ -15658,7 +15701,7 @@ const shedKitDialog = (tab0) => { // tab0: Reiter zum Öffnen, z. B. 'ausbau' (S
   const apply = (el) => { redraw(); opts(el); };
   // Ausbau: je Stufe ein Knopf; es läuft immer nur eine Baustelle
   const upsHtml = () => { const U = GARD.ups || {}, B = GARD.build;
-    return Object.entries(UPS).map(([k, X]) => { const busy = B && B.k === 'up' && B.up === k, n = buildDays(X.steps);
+    return Object.entries(UPS).filter(([k]) => U[k] || upFrei(k)).map(([k, X]) => { const busy = B && B.k === 'up' && B.up === k, n = buildDays(X.steps);
       return '<div class="upRow"><div><b>' + X.n + '</b>' + (U[k] ? ' <small>vorhanden</small>' : '') + '<span>' + X.t + '</span></div><button class="btn" data-up="' + k + '"' + (B ? ' disabled' : '') + '>' + (busy ? 'im Bau' : U[k] ? 'Abbauen' : 'Bauen, ' + n + (n === 1 ? ' Tag' : ' Tage')) + '</button></div>'
         + (k === 'hahn' && U.hahn ? '<div class="upRow"><div><b>Schlauch am Wasserhahn</b><span>' + (hoseTap() ? 'Gießen mit dem Schlauch nimmt Leitungswasser; die Tonne bleibt voll für trockene Wochen.' : 'Erst die Tonne leeren, dann Leitungswasser.') + '</span></div><button class="btn ghost" data-hose="' + (hoseTap() ? 'tonne' : 'hahn') + '">' + (hoseTap() ? 'Erst Tonne' : 'Nur Leitung') + '</button></div>' : ''); }).join(''); };
   // Plan und Baustelle: was zu tun ist, wann es fertig wäre
@@ -15706,35 +15749,50 @@ const pwrChart = () => {
   gen.forEach((g, i) => { const h = g / mx * H, h2 = need[i] / mx * H; s += '<rect x="' + (i * bw + 3) + '" y="' + (H - h) + '" width="' + (bw * 0.5 - 2) + '" height="' + h + '" rx="2" fill="' + UIC.stromErzeugt + '"/><rect x="' + (i * bw + bw * 0.5 + 1) + '" y="' + (H - h2) + '" width="' + (bw * 0.5 - 4) + '" height="' + h2 + '" rx="2" fill="' + UIC.stromGebraucht + '"/><text x="' + (i * bw + bw / 2) + '" y="' + (H + 13) + '" text-anchor="middle" font-size="10" fill="currentColor">' + 'JFMAMJJASOND'[i] + '</text>'; });
   return s + '</svg><div class="pwrLeg"><i style="background:' + UIC.stromErzeugt + '"></i>erzeugt <i style="background:' + UIC.stromGebraucht + '"></i>gebraucht</div>';
 };
+// Zeilen, die Dach und Hausanschluss gemeinsam haben
+const lichtZeilen = (pw) => '<h3>Lichterkette</h3><div class="chrRow"><span>Ort</span><div class="chrOpts"><span style="align-self:center">' + (() => { const [a, b] = lightsAnker(pw.lights); return a.n + ' bis ' + b.n + ', ' + a.p.distanceTo(b.p).toFixed(1).replace('.', ',') + ' m'; })() + '</span><button class="chipb" data-pw="ort">Umhängen</button></div></div>'
+  + '<div class="chrRow"><span>Licht</span><div class="chrOpts">' + [['warm', 'warmweiß'], ['kalt', 'kaltweiß'], ['bunt', 'bunt']].map(([v, t]) => '<button class="chipb" data-lc="' + v + '" aria-pressed="' + (pw.lights.col === v) + '">' + t + '</button>').join('') + '</div></div>'
+  + '<label class="chrRow chrWet"><input type="checkbox" id="pwrTimer"' + (pw.lights.timer ? ' checked' : '') + '><span>Zeitschaltuhr: aus um 22 Uhr. Ohne sie leuchtet die Kette ' + (netz() ? 'die ganze Nacht' : ', bis der Akku leer ist,') + ' und lockt Nachtfalter weg von den Blüten.</span></label>'
+  + (() => { let s = 0; for (let d = 150; d <= 250; d++) s += mothLoss(d); const ml = s / 101; return '<div class="note">' + (pw.on.lights && ml > 0.01 ? 'Nachtfalter fliegen zum Licht statt zu den Blüten: Kürbis, Gurken und Erdbeeren werden im Sommer um etwa ' + Math.max(1, Math.round(NIGHTP * ml * 100)) + ' % schlechter bestäubt.' : 'Die Nachtfalter bleiben bei den Blüten.') + '</div>'; })()
+  + '<div class="btnrow"><button class="btn" data-pw="eve">Abend im Garten ansehen</button></div>';
+const pwrKnoepfe = (box, neu) => {
+  const set = (f) => { const o = JSON.parse(JSON.stringify(pwrOf())); f(o); CMD.power(o); neu(); };
+  box.querySelectorAll('[data-on]').forEach((b) => { b.onclick = () => set((o) => { o.on[b.dataset.on] = !o.on[b.dataset.on]; }); });
+  box.querySelector('[data-pw=ort]').onclick = () => { dlgClose = null; dlg.close(); lightsPlaceStart(); };
+  box.querySelectorAll('[data-lc]').forEach((b) => { b.onclick = () => set((o) => { o.lights.col = b.dataset.lc; }); });
+  box.querySelector('#pwrTimer').onchange = (e) => set((o) => { o.lights.timer = e.target.checked; });
+  box.querySelector('[data-pw=eve]').onclick = () => { dlgClose = null; dlg.close(); setTimeout(() => eveSet(true), 60); };
+  return set;
+};
+// Hausanschluss (Japan): Strom ist immer da, hier wird nur ein- und ausgeschaltet
+const netzBox = (box, neu) => {
+  const q = dI(today()), pw = pwrOf(), P = POWER, jahr = (k) => { let s = 0; for (let d = 1; d <= 365; d++) s += P.need[k][d]; return s; }, heute = pw.order.reduce((s, k) => s + P.need[k][q], 0);
+  box.innerHTML = '<div class="pwrTop"><div><b>' + kwh(heute) + '</b><span>heute im Garten</span></div><div><b>' + Math.round(pw.order.reduce((s, k) => s + jahr(k), 0)) + ' kWh</b><span>im ganzen Jahr</span></div></div><div class="note">Der Strom kommt über eine Steckdose an der Veranda aus dem Haus.</div><h3>Verbraucher</h3><div class="pwrList">'
+    + pw.order.map((k) => { const C = CONS[k], on = pw.on[k], need = P.need[k][q], s = k === 'pump' && !(GARD.ups && GARD.ups.pump) ? 'noch nicht eingebaut (Ausbau ' + SHN().am + ')' : k === 'fountain' && !GARD.pond ? 'kein Teich im Garten' : !on ? 'aus' : need > 0 ? 'heute ' + kwh(need) : 'heute nicht gebraucht';
+      return '<div class="pwrRow"><div class="pwrTx"><b>' + C.n + '</b><small>' + esc(s) + '</small><span>' + C.t + '</span></div><button class="switch" data-on="' + k + '" aria-pressed="' + on + '" aria-label="' + C.n + ' an oder aus"><i></i></button></div>'; }).join('') + '</div>' + lichtZeilen(pw);
+  pwrKnoepfe(box, neu);
+};
 const powerDialog = () => {
   const draw = (el) => {
     const P = POWER, d = today(), q = dI(d), pw = pwrOf(), n = solarN(), box = el.querySelector('#pwrBox');
+    if (netz()) { netzBox(box, () => draw(el)); return; }
     if (!n) { box.innerHTML = '<div class="note">Ohne Solarmodule gibt es keinen Strom. Module kommen im ' + SHN().n + '-Baukasten aufs Dach (Bereich Dach).</div><div class="btnrow"><button class="btn" data-pw="kit">' + SHN().n + ' gestalten</button></div>'; box.querySelector('[data-pw=kit]').onclick = () => { dlgClose = null; shedKitDialog(); }; return; }
-    const dir = pvDir(), sh = P.shade[q];
+    const sh = P.shade[q];
     let h = '<div class="pwrTop"><div><b>' + kwh(P.gen[q]) + '</b><span>heute erzeugt</span></div><div><b>' + Math.round(P.soc[q] / BATT * 100) + ' %</b><span>Akku am Abend</span></div><div><b>' + kwh(P.spill[q]) + '</b><span>übrig, verfällt</span></div></div>'
-      + '<div class="note">' + n + (n === 1 ? ' Modul' : ' Module') + ' mit je 400 W, ' + dir[1] + (sh < 0.97 ? '. Bäume oder die Hecke beschatten das Dach: ' + Math.round((1 - sh) * 100) + ' % weniger Sonne' : '') + '. Akku 1 kWh.</div>' + pwrChart()
+      + '<div class="note">' + n + (n === 1 ? ' Modul' : ' Module') + ' mit je 400 W, ' + pvLage().t + (sh < 0.97 ? '. Bäume oder die Hecke beschatten das Dach: ' + Math.round((1 - sh) * 100) + ' % weniger Sonne' : '') + '. Akku 1 kWh.</div>' + pwrChart()
       + '<h3>Verbraucher, in dieser Reihenfolge versorgt</h3><div class="pwrList">';
     pw.order.forEach((k, i) => {
       const C = CONS[k], on = pw.on[k], need = P.need[k][q], got = P.got[k][q], st2 = k === 'pump' && !(GARD.ups && GARD.ups.pump) ? 'noch nicht eingebaut (Ausbau ' + SHN().am + ')' : !on ? 'aus' : need <= 0 ? 'heute nicht gebraucht' : got >= 0.95 ? kwh(need) + ', versorgt' : got > 0.05 ? kwh(need) + ', nur ' + Math.round(got * 100) + ' %' : kwh(need) + ', kein Strom';
       h += '<div class="pwrRow' + (on && need > 0 && got < 0.95 ? ' short' : '') + '"><div class="pwrOrd"><button data-up="' + k + '" aria-label="' + C.n + ' nach oben"' + (i ? '' : ' disabled') + '>▲</button><button data-dn="' + k + '" aria-label="' + C.n + ' nach unten"' + (i < pw.order.length - 1 ? '' : ' disabled') + '>▼</button></div>'
         + '<div class="pwrTx"><b>' + C.n + '</b><small>' + esc(st2) + '</small><span>' + C.t + '</span></div><button class="switch" data-on="' + k + '" aria-pressed="' + on + '" aria-label="' + C.n + ' an oder aus"><i></i></button></div>';
     });
-    h += '</div><h3>Lichterkette</h3><div class="chrRow"><span>Ort</span><div class="chrOpts"><span style="align-self:center">' + (() => { const [a, b] = lightsAnker(pw.lights); return a.n + ' bis ' + b.n + ', ' + a.p.distanceTo(b.p).toFixed(1).replace('.', ',') + ' m'; })() + '</span><button class="chipb" data-pw="ort">Umhängen</button></div></div>'
-      + '<div class="chrRow"><span>Licht</span><div class="chrOpts">' + [['warm', 'warmweiß'], ['kalt', 'kaltweiß'], ['bunt', 'bunt']].map(([v, t]) => '<button class="chipb" data-lc="' + v + '" aria-pressed="' + (pw.lights.col === v) + '">' + t + '</button>').join('') + '</div></div>'
-      + '<label class="chrRow chrWet"><input type="checkbox" id="pwrTimer"' + (pw.lights.timer ? ' checked' : '') + '><span>Zeitschaltuhr: aus um 22 Uhr. Ohne sie leuchtet die Kette, bis der Akku leer ist, und lockt die ganze Nacht Nachtfalter weg von den Blüten.</span></label>'
-      + (() => { let s = 0; for (let d = 150; d <= 250; d++) s += mothLoss(d); const ml = s / 101; return '<div class="note">' + (pw.on.lights && ml > 0.01 ? 'Nachtfalter fliegen zum Licht statt zu den Blüten: Kürbis, Gurken und Erdbeeren werden im Sommer um etwa ' + Math.max(1, Math.round(NIGHTP * ml * 100)) + ' % schlechter bestäubt.' : 'Die Nachtfalter bleiben bei den Blüten.') + '</div>'; })()
-      + '<div class="btnrow"><button class="btn" data-pw="eve">Abend im Garten ansehen</button></div>';
+    h += '</div>' + lichtZeilen(pw);
     box.innerHTML = h;
-    const set = (f) => { const o = JSON.parse(JSON.stringify(pwrOf())); f(o); CMD.power(o); draw(el); };
+    const set = pwrKnoepfe(box, () => draw(el));
     box.querySelectorAll('[data-up]').forEach((b) => { b.onclick = () => set((o) => { const i = o.order.indexOf(b.dataset.up); [o.order[i - 1], o.order[i]] = [o.order[i], o.order[i - 1]]; }); });
     box.querySelectorAll('[data-dn]').forEach((b) => { b.onclick = () => set((o) => { const i = o.order.indexOf(b.dataset.dn); [o.order[i + 1], o.order[i]] = [o.order[i], o.order[i + 1]]; }); });
-    box.querySelectorAll('[data-on]').forEach((b) => { b.onclick = () => set((o) => { o.on[b.dataset.on] = !o.on[b.dataset.on]; }); });
-    box.querySelector('[data-pw=ort]').onclick = () => { dlgClose = null; dlg.close(); lightsPlaceStart(); };
-    box.querySelectorAll('[data-lc]').forEach((b) => { b.onclick = () => set((o) => { o.lights.col = b.dataset.lc; }); });
-    box.querySelector('#pwrTimer').onchange = (e) => set((o) => { o.lights.timer = e.target.checked; });
-    box.querySelector('[data-pw=eve]').onclick = () => { dlgClose = null; dlg.close(); setTimeout(() => eveSet(true), 60); };
   };
-  modal('<div class="kicker">Strom vom ' + SHN().dach + '</div><h2 id="dlgT">Stromkarte</h2><div id="pwrBox"></div><div class="note">Ertrag nach Monatswerten in der Größenordnung des PVGIS-Rechners der EU für ' + esc(locNow().n) + ', dazu Wetter, Ausrichtung und Schatten.</div>', (el) => draw(el));
+  modal('<div class="kicker">' + (netz() ? 'Strom aus dem Haus' : 'Strom vom ' + SHN().dach) + '</div><h2 id="dlgT">Stromkarte</h2><div id="pwrBox"></div>' + (netz() ? '' : '<div class="note">Ertrag nach Monatswerten in der Größenordnung des PVGIS-Rechners der EU für ' + esc(locNow().n) + ', dazu Wetter, Neigung, Ausrichtung und Schatten.</div>'), (el) => draw(el));
 };
 ACT.power = () => powerDialog();
 OBJRUN.power = () => powerDialog();
@@ -15835,7 +15893,7 @@ const lightsPlaceStart = () => {
 };
 const buildLights = () => {
   lightsG.children.slice().forEach((o) => { lightsG.remove(o); if (o.geometry && o.geometry !== blosGeo) o.geometry.dispose(); if (o.material) o.material.dispose(); });
-  if (!solarN() || !pwrOf().on.lights) return;
+  if (!stromDa() || !pwrOf().on.lights) return;
   const L = pwrOf().lights, [a, b, sag] = lightsPath(L), pts = lightsPts(a, b, sag);
   lightsAnker(L).forEach((q) => { if (q.k === 'pfosten') lightsG.add(lightPole(q.p)); });
   lightsG.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: MOESC.draht })));
@@ -15871,7 +15929,7 @@ const eveTick = (t, dt) => {
   let winWorld = null;
   if (typeof shedBody !== 'undefined') shedBody.traverse((o) => { if (o.userData.winGlow && o.material) { if (!o.userData.w0) o.userData.w0 = o.material.color.clone(); o.material.color.copy(o.userData.w0).lerp(new THREE.Color(MOESC.lichtWarm), eveK * 0.95); if (o.material.emissive) { o.material.emissive.set(MOESC.lichtWarm); o.material.emissiveIntensity = eveK * 0.9; } if (!winWorld) { winWorld = new THREE.Vector3(); o.getWorldPosition(winWorld); } } });
   if (ABEND_DEKO && winWorld && eveK > 0.04) { winGlowSp.visible = true; winGlowSp.position.copy(winWorld); winGlowSp.material.opacity = eveK * (0.55 + 0.08 * Math.sin(t / 420)); } else winGlowSp.visible = false;
-  const d = Math.floor(st.day), q = dI(d), key = JSON.stringify([pwrOf(), solarN(), SHED.x, SHED.z, SHED.w, SHED.h, SHED.d, GARD.shed.rot || 0, GARD.trees.map((x) => [x.x, x.z, x.id]), GARD.lawn, BEDS.length]);
+  const d = Math.floor(st.day), q = dI(d), key = JSON.stringify([pwrOf(), stromDa(), SHED.x, SHED.z, SHED.w, SHED.h, SHED.d, GARD.shed.rot || 0, GARD.trees.map((x) => [x.x, x.z, x.id]), GARD.lawn, BEDS.length]);
   if (key !== lightsKey) { lightsKey = key; buildLights(); }
   const lit = eveK > 0.05 && powOk('lights', q), gk = lit ? eveK : 0;
   lightsG.children.forEach((o) => { if (o.userData.glow) o.material.opacity = 0.9 * gk * (0.85 + 0.15 * Math.sin(t / 300 + o.position.x * 9)); else if (o.userData.col != null) o.material.color.set(gk > 0.1 ? o.userData.col : MOESC.lampeAus); });
@@ -16208,13 +16266,13 @@ const bauenItems = () => {
       !GARD.feeder ? ['Futterhaus aufhängen', 'Lockt im Winter mehr Vogelarten an', run(() => CMD.feeder())] : (feedSeason(d) && !feedFull(d) ? ['Futterhaus nachfüllen', 'Wintervögel freuen sich über Futter', run(() => CMD.feed())] : null),
       !GARD.scare ? ['Vogelscheuche aufstellen', 'Schützt reife Erdbeeren vor Vögeln', run(() => (GARD.ups && GARD.ups.bench && !(GARD.made && GARD.made.scare) && OBJRUN.craftScare && !GARD.build ? OBJRUN.craftScare() : scarePlaceStart()))] : null
     ].filter(Boolean)],
-    [SHN().n + ' & Strom', [
+    [SHN().n + (regCan('power') ? ' & Strom' : ''), [
       [GARD.build ? 'Baustelle ansehen' : SHN().n + ' gestalten', GARD.build ? buildLine(GARD.build) : 'Dach, Farbe, Fenster und Stil anpassen', run(() => shedKitDialog())],
       GARD.build ? ['Baustelle abbrechen', 'Laufendes Bauvorhaben beenden', run(() => CMD.buildStop())] : null,
       [SHN().n + ' ausbauen', 'Werkbank, Dachrinne und Erweiterungen', run(() => shedKitDialog('ausbau'))],
       !GARD.build && !amHaus() ? ['Schuppen umsetzen', 'Einen neuen Platz im Garten wählen', run(() => shedPlaceStart())] : null,
-      regCan('power') && [solarN() ? 'Strom und Akku' : 'Strom vom Dach', 'Solarmodule und Speicher verwalten', run(() => powerDialog())],
-      solarN() ? ['Abend ansehen', 'Licht ' + SHN().am + ' bei Dämmerung zeigen', run(() => eveSet(true))] : null
+      regCan('power') && [netz() ? 'Hausstrom' : solarN() ? 'Strom und Akku' : 'Strom vom Dach', netz() ? 'Verbraucher ein- und ausschalten' : 'Solarmodule und Speicher verwalten', run(() => powerDialog())],
+      ['Abend ansehen', stromDa() ? 'Licht ' + SHN().am + ' bei Dämmerung zeigen' : 'Den Garten in der Dämmerung zeigen', run(() => eveSet(true))]
     ].filter(Boolean)],
     ['Möbel & Deko', [
       ['Gartenausstattung öffnen', 'Pflanzkübel, Brunnen, Sitzplätze & Tische aufstellen', run(() => dekoDialog())],
@@ -18798,7 +18856,7 @@ window.__api = {
   lightsEnds: () => { eveTick(0, 0); const l = lightsG.children.find((o) => o.isLine), p = l && l.geometry.getAttribute('position'); return p ? [[p.getX(0), p.getY(0), p.getZ(0)], [p.getX(p.count - 1), p.getY(p.count - 1), p.getZ(p.count - 1)]] : null; },
   catTexOk: (id) => !!catTex(id, 'sit0'),
   ladderAt: (i) => { const t = GARD.trees[i]; FIG.carry = 'leiter'; FIG.x = t.x + 0.4; FIG.z = t.z + 2; FIG.climb = null; startWork({ what: 'Tcut', pose: 'reach' }, 0); const C = FIG.climb; if (!C) return null; FIG.x = C.x; FIG.z = C.z; return { axis: [t.x, t.z], top: C.top, base: [C.x, C.z], rTop: Math.hypot(C.top[0] - t.x, C.top[2] - t.z), rStem: trunkR(t, C.top[1]), dBase: Math.hypot(C.x - t.x, C.z - t.z) }; },
-  tx: (f) => f({ zweitW, beckenQ, bachQ, KP, KPART, heapStand, heapTask, heapNeu, heapWerte, UK, ukBeet, ukAt, ukTask, ukNamen, ukBank, ukJahr, ukNeuerTag, ukMeshes: () => ukG.children, ligTerrace, veranda, jpHof, bachX, wegZ, bachMitte, BACHZ, ACT, gelBeet, mauerWarm, sickerZiel, boarDays, boarVisits, BOAR, kraut, wieseOk, shedW, shedVorn, shedHalb, schneeG, bachG, schneeTick, astar, gIdx, buildGrid, nearestFree, engawaOk: () => stilFrei("engawa"), artBilder, TANKART, KOMPART, tankMass, tankKap, tankArtK, kompArtK, tankSpotAt, tankPasst, tankDialog, kompostDialog, SHEDSTIL, stilOf, KRONE, TREES3, MOEBEL, tankModell, kompostModell, bauTeile, teileWeg, shedBuild, shedBody, petArten, barrel, heap, seatOf, dekoMeshes, CAT, TORT, ankerListe, ankerOk, lightsAnker, lightsSag, sanPower, chrOverNow, chrRandom, PUP_KAT, gestenJetzt, IA, dekoSitz, chrNameNeu, drawTort, CHR, CHR0, sanChr, UIVARS, FARBEN, kontrast, palSnap, halsband, jahrTick, horizontFarbe, regCan, sanGard, gardSet: (g) => { GARD = JSON.parse(JSON.stringify(g)); sanGard(); buildModel(); return GARD; }, packPlan, unpackPlan, ABST, abOf, CHRH, BIRD, homeView, fitGarden, shedDim, SHED, shedG, buildG, crate, placeProps, flyTo, flyHits, animBird, PCAT, updDeko, dekoMeshes, dekoSpotAt, dekoPlaceStart, openDekoObj, treePlace: () => treePlace, treePlaceGo, tpBuild, tpG, terraceY, sayV, taskSay, showAway, houseG, TOOLC, MEAD, seatOf, RASTSPOT, hitAt, hasLawn, CAT, KT, mkFlat, STYLE, hog, pile, nestBox, feeder, K, kAn, pflBild, PB, PLAN, INFO, infoDot, get TSIM() { return TSIM; }, get ACTS() { return ACTS; }, get GARD() { return GARD; }, get TACTS() { return TACTS; }, get WX() { return WX; }, set WX(w) { WX = w; }, st, treeYear, treesRun, treePreview, treeProject, pruneSuggest, treeTasks, treeCan, wxYear, genWX, runSim, sortOf, ulOf, OBST, OSORT, OUL, selectTree, renderPanel, bedLight, BEDS, cells, get SIM() { return SIM; }, fruitTo, treeStage, treeMood, phaseOf, mkPhase, resim, harvestByK, WIN, CROP, lookOf, grassDone, grassApply, grassLitres, get MEAD() { return MEAD; }, startMow, heapSim, scene, R, cam, vp, pick, pickTree, objPick, proj, curPPM, hitAt, showFlat, catTex, dogTexFor, slugT, BIRDT, SLUGM, BIRDS, LADY, dogOn, catHere, tapList, objCands, chr, faunaG, drawChr, chrWorn, figDo, treeSpot, bedSpot, FIG, TREES3, pondAmph, pondSpotAt, pondPlaceStart, POND3, gridFree: (x, z) => { buildGrid(); const q = gIdx(x, z); return q >= 0 && !!GRID.free[q]; }, chrY: () => chr.position.y, DOG, CAT, PCAT, ownCats, catWho, dogDays, birdLoss, scareEff, CATS, dogSpots, dogFresh, birdBed, treeYear, get POWER() { return POWER; }, powOk, powerDialog, eveSet, shedKitDialog, get eveK() { return eveK; }, fountainOn, vorkOk, kitOf, LOCS, pvmOf, yieldWhy, mintSpread, LEGUM, PEREN, shedSpotAt, shedShadeEst, shedWalls, shadeAt, shedPlaceStart, CRAFT, pumpOn, mothLoss, hogHome, stG, wallShadow, moodOf, get JOUR() { return JOUR; }, dogMarks, LAUSK, sanDog, buildAt, buildNow, buildEta, kitSteps, UPS, get TANK() { return TANK; }, shedKitDialog, roofShade, hedgeH, hedgeAt, hedgeShadeEst, HEDGE3, bathFull, bathSpotAt, guestsOf, perches, hedgeDialog, waterEff, hahnOn, hoseTap, sprOn, REG, REGIONS, sprSpot, RAST, rastSpot, rastStart, rastEnd, rastGuard, rastAuto, animRast, rastTraceM, rastBird, rastMs, OBJX, wxNow, wdOf, drawDog, DOGFUR, drawCat, CATC, petCatTex, beeT, hogT, ladyT, texFor, SHAPES, TOPV, BLIGHT, PEEPAL, DRYPAL, NPALE, hiTex, CATFUR, shedBuild, sanKit, KIT0, SHEDSIZE, SHEDCOVER, regF }),
+  tx: (f) => f({ PWR0, solarN, stromArt, stromDa, pvLage, pvFaktor, upFrei, dripOn, werkLicht, zweitW, beckenQ, bachQ, KP, KPART, heapStand, heapTask, heapNeu, heapWerte, UK, ukBeet, ukAt, ukTask, ukNamen, ukBank, ukJahr, ukNeuerTag, ukMeshes: () => ukG.children, ligTerrace, veranda, jpHof, bachX, wegZ, bachMitte, BACHZ, ACT, gelBeet, mauerWarm, sickerZiel, boarDays, boarVisits, BOAR, kraut, wieseOk, shedW, shedVorn, shedHalb, schneeG, bachG, schneeTick, astar, gIdx, buildGrid, nearestFree, engawaOk: () => stilFrei("engawa"), artBilder, TANKART, KOMPART, tankMass, tankKap, tankArtK, kompArtK, tankSpotAt, tankPasst, tankDialog, kompostDialog, SHEDSTIL, stilOf, KRONE, TREES3, MOEBEL, tankModell, kompostModell, bauTeile, teileWeg, shedBuild, shedBody, petArten, barrel, heap, seatOf, dekoMeshes, CAT, TORT, ankerListe, ankerOk, lightsAnker, lightsSag, sanPower, chrOverNow, chrRandom, PUP_KAT, gestenJetzt, IA, dekoSitz, chrNameNeu, drawTort, CHR, CHR0, sanChr, UIVARS, FARBEN, kontrast, palSnap, halsband, jahrTick, horizontFarbe, regCan, sanGard, gardSet: (g) => { GARD = JSON.parse(JSON.stringify(g)); sanGard(); buildModel(); return GARD; }, packPlan, unpackPlan, ABST, abOf, CHRH, BIRD, homeView, fitGarden, shedDim, SHED, shedG, buildG, crate, placeProps, flyTo, flyHits, animBird, PCAT, updDeko, dekoMeshes, dekoSpotAt, dekoPlaceStart, openDekoObj, treePlace: () => treePlace, treePlaceGo, tpBuild, tpG, terraceY, sayV, taskSay, showAway, houseG, TOOLC, MEAD, seatOf, RASTSPOT, hitAt, hasLawn, CAT, KT, mkFlat, STYLE, hog, pile, nestBox, feeder, K, kAn, pflBild, PB, PLAN, INFO, infoDot, get TSIM() { return TSIM; }, get ACTS() { return ACTS; }, get GARD() { return GARD; }, get TACTS() { return TACTS; }, get WX() { return WX; }, set WX(w) { WX = w; }, st, treeYear, treesRun, treePreview, treeProject, pruneSuggest, treeTasks, treeCan, wxYear, genWX, runSim, sortOf, ulOf, OBST, OSORT, OUL, selectTree, renderPanel, bedLight, BEDS, cells, get SIM() { return SIM; }, fruitTo, treeStage, treeMood, phaseOf, mkPhase, resim, harvestByK, WIN, CROP, lookOf, grassDone, grassApply, grassLitres, get MEAD() { return MEAD; }, startMow, heapSim, scene, R, cam, vp, pick, pickTree, objPick, proj, curPPM, hitAt, showFlat, catTex, dogTexFor, slugT, BIRDT, SLUGM, BIRDS, LADY, dogOn, catHere, tapList, objCands, chr, faunaG, drawChr, chrWorn, figDo, treeSpot, bedSpot, FIG, TREES3, pondAmph, pondSpotAt, pondPlaceStart, POND3, gridFree: (x, z) => { buildGrid(); const q = gIdx(x, z); return q >= 0 && !!GRID.free[q]; }, chrY: () => chr.position.y, DOG, CAT, PCAT, ownCats, catWho, dogDays, birdLoss, scareEff, CATS, dogSpots, dogFresh, birdBed, treeYear, get POWER() { return POWER; }, powOk, powerDialog, eveSet, shedKitDialog, get eveK() { return eveK; }, fountainOn, vorkOk, kitOf, LOCS, pvmOf, yieldWhy, mintSpread, LEGUM, PEREN, shedSpotAt, shedShadeEst, shedWalls, shadeAt, shedPlaceStart, CRAFT, pumpOn, mothLoss, hogHome, stG, wallShadow, moodOf, get JOUR() { return JOUR; }, dogMarks, LAUSK, sanDog, buildAt, buildNow, buildEta, kitSteps, UPS, get TANK() { return TANK; }, shedKitDialog, roofShade, hedgeH, hedgeAt, hedgeShadeEst, HEDGE3, bathFull, bathSpotAt, guestsOf, perches, hedgeDialog, waterEff, hahnOn, hoseTap, sprOn, REG, REGIONS, sprSpot, RAST, rastSpot, rastStart, rastEnd, rastGuard, rastAuto, animRast, rastTraceM, rastBird, rastMs, OBJX, wxNow, wdOf, drawDog, DOGFUR, drawCat, CATC, petCatTex, beeT, hogT, ladyT, texFor, SHAPES, TOPV, BLIGHT, PEEPAL, DRYPAL, NPALE, hiTex, CATFUR, shedBuild, sanKit, KIT0, SHEDSIZE, SHEDCOVER, regF }),
   // Cozy-Einstieg und Spielspaß: Bildschirmpunkte von Beeten und Feldern, Stimmung, neuer Tag (für Tests)
   bedXY: (n) => { const b = BEDS[n], [x, y] = proj(b.x, b.h, b.z), r = stageEl.getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; },
   cellXY: (k) => { const c = cells[k], [x, y] = proj(c.x, c.b.h + 0.08, c.z), r = stageEl.getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; },

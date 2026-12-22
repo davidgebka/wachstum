@@ -33,6 +33,6 @@ test('Schalter der Region: Rasen, Strom und Wasserhahn', async () => {
     return { vor, mit, ohne };
   }));
   const s = await lies(), l = await lies('lig');
-  expect(s.vor).toEqual([true, true, true]); expect(l.vor).toEqual([false, true, false]);
+  expect(s.vor).toEqual([true, true, true]); expect(l.vor).toEqual([false, false, false]); expect(l.mit).toBe(0); // Ligurien: seit F6 ohne Strom
   expect(s.mit).toBeGreaterThan(0); expect(s.ohne).toBe(0);
 });
