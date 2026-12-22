@@ -128,6 +128,11 @@ const pickMovable = (x, y) => {
   let best = null; cand.forEach(([o, w]) => { const h = rc.intersectObject(o, true)[0]; if (h && (!best || h.distance < best.d)) best = { d: h.distance, w }; });
   return best ? best.w : null;
 };
+// Ein Tipp, der im Garten beginnt, gehört dem Garten: Öffnet er beim Loslassen ein Menü unter dem Finger, schickt der Browser den Klick
+// noch an den Knopf, der jetzt dort liegt (so war eine Bank sofort wieder abgebaut). Dieser eine Klick wird verworfen.
+let tippStart = null;
+document.addEventListener('pointerdown', (e) => { tippStart = e.target; }, true);
+document.addEventListener('click', (e) => { if (e.detail > 0 && tippStart === canvas && e.target !== canvas) { e.stopImmediatePropagation(); e.preventDefault(); } tippStart = null; }, true);
 canvas.addEventListener('pointerdown', (e) => {
   if (st.brush && st.lvl !== 'garden' && ptrs.size === 0) { const c = pick(e.offsetX, e.offsetY); if (c && c.b.n === st.bed && (!isCozy() || czFree(c, Math.floor(st.day)))) { canvas.setPointerCapture(e.pointerId); paintS = { id: e.pointerId, done: new Set() }; paintCell(c, paintS); e.preventDefault(); return; } }
   if (st.gedit && st.lvl === 'garden' && ptrs.size === 0) { const w = pickMovable(e.offsetX, e.offsetY), g = groundAt(e.offsetX, e.offsetY); if (w && g) { canvas.setPointerCapture(e.pointerId); const o = typeof w === 'string' ? GARD[w] : w.spec; drag = { id: e.pointerId, w, o, x0: o.x, z0: o.z, gx: g.x, gz: g.z }; gselect(w); return; } }

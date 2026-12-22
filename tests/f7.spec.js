@@ -100,3 +100,27 @@ test.describe('Handy', () => {
     await page.waitForTimeout(500); await expect(page.locator('#dlg')).toBeHidden(); await page.touchscreen.tap(x, y); await expect(page.locator('#dlgT')).toHaveText('Gartenbuch'); expect(errors).toEqual([]);
   });
 });
+
+test('Vorschau im Baukasten: geht die Grafik verloren, kommt sie von selbst wieder', async ({ page }) => {
+  await open(page); await page.evaluate(() => { window.__api.uiMode('cozy'); window.__api.open('shedKit'); });
+  const cv = page.locator('#shedPrev'); await expect(cv).toBeVisible(); await cv.evaluate((c) => { window.__alt = c; const g = c.getContext('webgl2') || c.getContext('webgl'); g.getExtension('WEBGL_lose_context').loseContext(); });
+  await expect.poll(() => cv.evaluate((c) => c !== window.__alt)).toBe(true); await expect(cv).toBeVisible();
+  await expect.poll(() => cv.evaluate((c) => { const g = c.getContext('webgl2') || c.getContext('webgl'); return !!g && !g.isContextLost(); })).toBe(true);
+});
+
+test('Tiererklärung in Ligurien: sieht aus wie ein Hinweis, die Figur spricht dabei nicht Deutsch', async ({ page }) => {
+  await open(page); const s = await page.evaluate(() => { const t = document.querySelector('#critTip'), b = document.querySelector('#bubble'); t.hidden = false; const a = [getComputedStyle(t).backgroundColor, getComputedStyle(b).backgroundColor, getComputedStyle(t, '::after').content]; t.hidden = true; return a; });
+  expect(s[0]).not.toBe(s[1]); expect(s[2]).toBe('none');
+});
+
+test('Antippen im Garten drückt keinen Knopf in dem Menü, das sich darunter öffnet', async ({ browser }) => {
+  const c = await browser.newContext({ viewport: { width: 393, height: 727 }, hasTouch: true, isMobile: true }), page = await c.newPage();
+  await open(page); await page.evaluate(() => window.__api.uiMode('cozy'));
+  // Wie beim Objektmenü: beim Loslassen erscheint unter dem Finger ein Knopf. Ohne echte Bank, weil sonst manchmal ein Tier davor sitzt und zu Recht den Tipp bekommt.
+  await page.evaluate(() => { window.__klick = 0; const b = document.createElement('button'); b.style.cssText = 'position:fixed;inset:0;z-index:99999'; b.hidden = true; b.id = 'probe'; b.onclick = () => { window.__klick++; }; document.body.append(b);
+    const st = document.createElement('style'); st.textContent = '#probe[hidden]{display:none}#bedLbls,#bubble,#czTools,#schnell{display:none!important}'; document.head.append(st);
+    document.querySelector('#gl').addEventListener('pointerup', () => { b.hidden = false; }); });
+  await page.touchscreen.tap(200, 200); await expect(page.locator('#probe')).toBeVisible(); await page.waitForTimeout(400); expect(await page.evaluate(() => window.__klick)).toBe(0);
+  await page.touchscreen.tap(200, 200); await expect.poll(() => page.evaluate(() => window.__klick)).toBe(1); // ein neuer Tipp auf den Knopf wirkt
+  await c.close();
+});

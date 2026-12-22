@@ -143,9 +143,21 @@ const NATIV_PUP = (() => {
     if (!isBack && !isSide) { g.strokeStyle = c.P.cream; g.lineWidth = 1.7; [-5, 5].forEach((o) => { g.beginPath(); g.moveTo(cx + o + (q ? 2 : 0), hy + 28); g.lineTo(cx + o * 1.3 + (q ? 2 : 0), hy + 39); g.stroke(); }); }
     g.restore();
   };
+  // Kappe: Kuppel mit Rand, der hinten tief in den Nacken reicht (tl, tr: wie weit links und rechts unter die Stirnlinie y0)
+  const kuppel = (g, x, y0, r, tl, tr) => { g.beginPath(); g.moveTo(x - r + tl * 0.12, y0 + tl); g.lineTo(x - r, y0); g.arc(x, y0, r, Math.PI, 0); g.lineTo(x + r - tr * 0.12, y0 + tr); g.quadraticCurveTo(x, y0 + (tl + tr) / 2 + (tl && tr ? 4 : 0), x - r + tl * 0.12, y0 + tl); g.closePath(); g.fill(); };
+  // Um wie viel ein Hut tiefer sitzt als seine Zeichnung; das Haar wird auf derselben Höhe abgeschnitten
+  const hutTief = (c) => { const h = c.hat, a = c.angle, hinten = a === 'b' || a === 'qb'; return h === 'kapuze' || h === 'kranz' ? 0 : h === 'kappe' || h === 'basecap' ? 1.5 : h === 'muetze' || h === 'basken' ? (hinten ? 7 : a === 's' ? 3 : 1) : hinten ? 4 : 0; };
   const drawHat = (g, cx, hy, c) => {
-    const P = c.P, hat = c.hat; if (!hat || hat === 'keiner') return;
-    const isSide = c.angle === 's', isQ = c.angle === 'q', isQb = c.angle === 'qb', isBack = c.angle === 'b' || isQb;
+    const hat = c.hat; if (!hat || hat === 'keiner') return;
+    const kahl = c.hair === 'glatze', eng = hat === 'kappe' || hat === 'basecap' || hat === 'muetze' || hat === 'basken', a = c.angle;
+    // Sitz: von hinten verdeckt ein Hut mehr vom Kopf als von vorn; ohne Haare darunter sitzt er enger. Kapuze und Kranz haben ihre eigene Lage.
+    if (hat === 'kapuze' || hat === 'kranz') { hatForm(g, cx, hy, c); return; }
+    const tief = hutTief(c);
+    g.save(); g.translate(cx + (kahl && a === 'qb' ? 2 : 0), hy + tief); if (kahl && eng) g.scale(0.93, 0.96); hatForm(g, 0, 0, c); g.restore();
+  };
+  const hatForm = (g, cx, hy, c) => {
+    const P = c.P, hat = c.hat;
+    const isSide = c.angle === 's', isQ = c.angle === 'q', isQb = c.angle === 'qb', isBack = c.angle === 'b' || isQb, tl = isBack ? 9 : isSide ? 9 : isQ ? 4 : 1.5, tr = isBack ? 9 : isSide || isQ ? 0 : 1.5;
     const sx = isSide ? -1 : (isQ ? 0.5 : isQb ? -0.5 : 0);
     if (hat === 'stroh') {
       const col = P.straw, colTop = lt(col, 0.14), yb = hy - 14.2;
@@ -174,7 +186,7 @@ const NATIV_PUP = (() => {
       }
     } else if (hat === 'kappe') {
       const col = P.green, y0 = hy - 11.5;
-      g.fillStyle = col; g.beginPath(); g.arc(cx + sx, y0, isSide ? 23 : 24.5, Math.PI, 0); g.closePath(); g.fill();
+      g.fillStyle = col; kuppel(g, cx + sx, y0, isSide ? 23 : 24.5, tl, tr);
       g.fillStyle = dk(col, 0.22); g.beginPath(); g.arc(cx + sx, y0 - 24.5, 2.8, 0, Math.PI * 2); g.fill();
       if (!isBack) {
         const vx = isSide ? cx + 19 : isQ ? cx + 12 : cx + 3;
@@ -208,14 +220,19 @@ const NATIV_PUP = (() => {
       const col = TOPF.stroh, colD = dk(col, 0.18), colL = lt(col, 0.16), yb = hy - 12.5;
       const bw = isSide ? 39 : 43, domeH = isSide ? 18.5 : 19.5;
       if (!isBack) {
-        g.strokeStyle = TOPF.kohle; g.lineWidth = 1.35; g.lineCap = 'round';
-        if (isSide) {
-          g.beginPath(); g.moveTo(cx + 1, yb + 3); g.quadraticCurveTo(cx + 6, hy + 20, cx + 12, hy + 21); g.stroke();
-        } else {
-          const ox = isQ ? 3 : 0;
-          g.beginPath(); g.moveTo(cx - 17 + ox, yb + 3); g.quadraticCurveTo(cx - 9 + ox, hy + 22, cx + ox, hy + 23);
-          g.quadraticCurveTo(cx + 9 + ox, hy + 22, cx + 17 + ox, yb + 3); g.stroke();
+        // Kinnband (himo): läuft vor den Ohren am Kiefer entlang, das Gesicht bleibt frei; unter dem Kinn eine kleine Schleife
+        g.strokeStyle = TOPF.kohle; g.lineWidth = 1.3; g.lineCap = 'round'; g.lineJoin = 'round';
+        const kx = cx + (isSide ? 8 : isQ ? 3 : 0), ky = hy + (isSide ? 22 : 23.5);
+        g.beginPath();
+        if (isSide) { g.moveTo(cx - 3, yb + 3); g.bezierCurveTo(cx - 3.5, hy + 4, cx - 1, hy + 15, kx, ky); }
+        else {
+          const l = isQ ? -17.5 : -20.8, r = isQ ? 19.5 : 20.8;
+          g.moveTo(cx + l, yb + 3); g.bezierCurveTo(cx + l - 0.4, hy + 9, cx + l + 5, hy + 20, kx, ky);
+          g.bezierCurveTo(cx + r - 5, hy + 20, cx + r + 0.4, hy + 9, cx + r, yb + 3);
         }
+        g.stroke();
+        g.beginPath(); g.moveTo(kx, ky); g.lineTo(kx - 3, ky + 5); g.moveTo(kx, ky); g.lineTo(kx + 2.6, ky + 5.6); g.stroke();
+        g.fillStyle = TOPF.kohle; g.beginPath(); g.ellipse(kx - 2.3, ky + 0.4, 2.3, 1.4, 0.3, 0, Math.PI * 2); g.ellipse(kx + 2.3, ky + 0.4, 2.3, 1.4, -0.3, 0, Math.PI * 2); g.fill();
       }
       // Unterseite / Schatten
       g.fillStyle = dk(col, 0.28); g.beginPath(); g.ellipse(cx + sx, yb + 1.8, bw - 1, isSide ? 5.2 : 6.2, 0, 0, Math.PI * 2); g.fill();
@@ -243,10 +260,10 @@ const NATIV_PUP = (() => {
     } else if (hat === 'basecap') {
       // Easter Egg: cremefarbene Baseballkappe mit rotem „M“ vorn
       const col = TOPF.papier, colD = dk(col, 0.14), y0 = hy - 11.5;
-      g.fillStyle = col; g.beginPath(); g.arc(cx + sx, y0, isSide ? 23.5 : 25, Math.PI, 0); g.closePath(); g.fill();
+      g.fillStyle = col; kuppel(g, cx + sx, y0, isSide ? 23.5 : 25, tl, tr);
       g.strokeStyle = colD; g.lineWidth = 1.0;
-      g.beginPath(); g.moveTo(cx + sx, y0 - 24.5); g.quadraticCurveTo(cx - 10 + sx, y0 - 12, cx - 12 + sx, y0); g.stroke();
-      if (!isSide) { g.beginPath(); g.moveTo(cx + sx, y0 - 24.5); g.quadraticCurveTo(cx + 10 + sx, y0 - 12, cx + 12 + sx, y0); g.stroke(); }
+      g.beginPath(); g.moveTo(cx + sx, y0 - 24.5); g.quadraticCurveTo(cx - 10 + sx, y0 - 12, cx - 12 + sx, y0 + (isBack ? 9 : 0)); g.stroke();
+      if (!isSide) { g.beginPath(); g.moveTo(cx + sx, y0 - 24.5); g.quadraticCurveTo(cx + 10 + sx, y0 - 12, cx + 12 + sx, y0 + (isBack ? 9 : 0)); g.stroke(); }
       g.fillStyle = P.red; g.beginPath(); g.arc(cx + sx, y0 - 24.8, 2.7, 0, Math.PI * 2); g.fill();
       // Rotes „M“ vorn auf der Kappe
       if (!isBack) {
@@ -259,8 +276,9 @@ const NATIV_PUP = (() => {
         g.fillStyle = colD; g.beginPath(); g.ellipse(vx, y0 + 0.5, isSide ? 15.5 : 22.5, 4.4, isSide ? 0.08 : 0.03, 0, Math.PI * 2); g.fill();
       } else {
         // Kleiner Verstellriemen hinten
-        g.fillStyle = P.red; rrect(g, cx - 7 + sx, y0 - 4.5, 14, 4.2, 2); g.fill();
-        g.fillStyle = dk(col, 0.06); g.beginPath(); g.arc(cx + sx, y0 - 1, 5.2, Math.PI, 0); g.closePath(); g.fill();
+        const yr = y0 + 11; // Öffnung über dem Riemen: darin sieht man Haar oder Kopf
+        g.fillStyle = c.hair === 'glatze' ? dk(c.skin, 0.1) : dk(c.hairCol, 0.12); g.beginPath(); g.arc(cx + sx, yr - 2, 6, Math.PI, 0); g.closePath(); g.fill();
+        g.fillStyle = P.red; rrect(g, cx - 8 + sx, yr - 3, 16, 3.6, 1.6); g.fill();
       }
     } else if (hat === 'basken') {
       // Gemütliche Baskenmütze (weiches Barett, leicht schräg)
@@ -696,7 +714,7 @@ const NATIV_PUP = (() => {
     if (c.hair === 'dutt' && !fullHat) drawBezList(g, B.bun, hairMap);
     if (c.hair !== 'glatze' && !hood) { // unter der Kapuze steckt das hintere Haar in der Jacke
       g.save();
-      if (fullHat) { g.beginPath(); g.rect(cx - 50, 83 - 14.5, 100, 120); g.clip(); }
+      if (fullHat) { g.beginPath(); g.rect(cx - 50, 83 - 14.5 + hutTief(c), 100, 120); g.clip(); }
       if (c.hair === 'locken') {
         g.fillStyle = hairD;
         (LOCKEN_BACK[ang] || LOCKEN_BACK.f).forEach(([ox, oy, rr]) => { g.beginPath(); g.arc(cx + ox, 83 + oy, rr, 0, Math.PI * 2); g.fill(); });
@@ -1033,7 +1051,7 @@ const NATIV_PUP = (() => {
     if (c.hair !== 'glatze' && !(hood && isBack)) {
       g.save();
       if (hood) { g.beginPath(); hoodFace(g, cx, 83, ang); g.clip(); }
-      else if (fullHat) { g.beginPath(); g.rect(cx - 50, 83 - 14.5, 100, 120); g.clip(); }
+      else if (fullHat) { g.beginPath(); g.rect(cx - 50, 83 - 14.5 + hutTief(c), 100, 120); g.clip(); }
       if (c.hair === 'locken') {
         drawBezList(g, B.hairF, hairMap, { onlyRoles: new Set(['S']) });
         g.fillStyle = c.hairCol;

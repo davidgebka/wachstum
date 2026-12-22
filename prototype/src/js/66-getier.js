@@ -622,7 +622,7 @@ const animFauna = (t, dt) => {
 };
 
 // ---------- Antippen ----------
-// Kurzer Text am Tier; bei Katze und Schnecken auch eine Handlung
+// Kurzer Text am Tier, als Erklärung in der Menüsprache: dunkel wie die Hinweise (93-tooltip.js), damit er nicht nach Sprechblase der Figur aussieht; bei Katze und Schnecken auch eine Handlung
 const tipEl = $('#critTip'); let tipObj = null, tipUntil = 0;
 const showTip = (obj, txt) => { tipObj = { o: obj }; tipEl.textContent = txt; tipEl.hidden = false; tipUntil = performance.now() + 4200; };
 const updTip = (t) => {
@@ -630,7 +630,7 @@ const updTip = (t) => {
   if (t > tipUntil || !o.visible || !faunaG.visible) { tipEl.hidden = true; tipObj = null; return; }
   const p = o.position, [sx, sy] = proj(p.x, p.y + (o.userData.h || 0.1) * 1.15, p.z);
   if (sx < 0 || sx > vp.w || sy < 0 || sy > vp.h) { tipEl.hidden = true; return; }
-  tipEl.hidden = false; tipEl.style.left = Math.max(110, Math.min(vp.w - 110, sx)) + 'px'; tipEl.style.top = sy + 'px';
+  tipEl.hidden = false; tipEl.style.left = Math.max(138, Math.min(vp.w - 138, sx)) + 'px'; tipEl.style.top = sy + 'px';
 };
 const birdLine = (B) => (!REGULAR.includes(B.k) ? (birdOf(B.k) || {}).t || '' : B.k === KW ? (wormAt.length ? 'Eine ' + roleName('wurm') + '. Nach Regen kommen die Regenwürmer hoch, da lohnt sich das Suchen.' : 'Eine ' + roleName('wurm') + ' sucht im Rasen nach Würmern und Larven.')
   : B.k === 'rotk' ? 'Ein Rotkehlchen. Es kommt gern, wenn jemand gräbt: Dann springen Würmer und Käfer heraus.'

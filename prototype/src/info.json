@@ -1,9 +1,12 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.40.1",
+  "version": "0.40.2",
   "datum": "2026-12-22",
   "neu": [
     "Behoben: Japanische Gärten aus älteren Versionen (vor 0.37) blieben beim Start leer. Sie laden wieder, mit allem, was drin war.",
+    "Behoben: Ein Tipp auf eine Bank, den Kompost oder den Schuppen konnte gleich einen Knopf im Menü darunter mitdrücken und die Bank wieder abbauen.",
+    "Behoben: Kappen, Mützen und Hüte sitzen tiefer am Hinterkopf, auch ohne Haare. Das Kinnband am Sugegasa läuft am Kiefer entlang statt über das Gesicht.",
+    "Erklärungen zu Tieren sehen jetzt wie Hinweise aus und nicht mehr wie Sprechblasen der Figur. Fällt die Vorschau im Baukasten aus, kommt sie von selbst wieder.",
     "Aus dem Naturbuch wird das Gartenbuch: Steckbriefe zu allen Gemüsen, Kräutern und Obstbäumen mit Herkunft, Pflege, Licht, Wasser und Nachbarn, dazu Tiere, Rezepte, Ziele und die Weltkarte.",
     "Der Kalender im Gartenbuch zeigt je Beet, was wann wächst und reif wird, und für jeden Monat, was du säen und ernten kannst.",
     "Das Freundschaftsbuch merkt sich alle deine Figuren mit Bild. Mit „Weiterspielen“ übernimmt eine frühere Figur wieder den Garten.",

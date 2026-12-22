@@ -73,11 +73,16 @@ const shedKitDialog = (tab0) => { // tab0: Reiter zum Öffnen, z. B. 'ausbau' (S
     + '<div class="chrSet">' + seg('kitTabs', KT, tab) + '<div id="kitOpts"></div></div></div>'
     + '<div class="note" id="kitInfo"></div><div id="kitPlan"></div><div class="note">Für die Tonne zählt die Grundfläche des Daches, nicht seine Neigung. Blech lässt fast alles ablaufen, Holzschindeln saugen etwas auf. Fundament und Mauern brauchen frostfreie Tage, Dach, Module und Farbe trockene; die Figur schafft einen Schritt-Tag am Tag, mit Werkzeugwand und Werkbank mehr.</div>',
     (el) => {
-      try { R2 = new THREE.WebGLRenderer({ canvas: el.querySelector('#shedPrev'), antialias: true, alpha: true }); R2.setPixelRatio(1); R2.setSize(250, 220, false); if (LIC.toneMapping) R2.toneMapping = LIC.toneMapping; if (LIC.ausgabe !== 3000) R2.outputEncoding = LIC.ausgabe; } catch (e) { R2 = null; }
+      // Nimmt das Handy der Vorschau die Grafik weg (zu wenig Speicher), zeigt der Browser ein kaputtes Bild: ausblenden, neue Leinwand, neu zeichnen
+      let neu = 0; const start = () => { const cv = el.querySelector('#shedPrev');
+      cv.addEventListener('webglcontextlost', () => { if (!R2 || R2.domElement !== cv) return; cancelAnimationFrame(raf); cv.style.visibility = 'hidden'; const alt = R2; R2 = null; alt.dispose();
+        if (neu++ < 5) setTimeout(() => { if (!cv.isConnected) return; const n = cv.cloneNode(); n.style.visibility = ''; cv.replaceWith(n); start(); redraw(); raf = requestAnimationFrame(loop); }, 250 * neu); });
+      try { R2 = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); R2.setPixelRatio(1); R2.setSize(250, 220, false); if (LIC.toneMapping) R2.toneMapping = LIC.toneMapping; if (LIC.ausgabe !== 3000) R2.outputEncoding = LIC.ausgabe; } catch (e) { R2 = null; cv.style.visibility = 'hidden'; } };
+      start();
       redraw(); opts(el); raf = requestAnimationFrame(loop);
       el.querySelectorAll('#kitTabs [data-v]').forEach((b) => { b.onclick = () => { tab = b.dataset.v; el.querySelectorAll('#kitTabs [data-v]').forEach((q) => q.setAttribute('aria-pressed', q === b)); opts(el); }; });
     },
-    () => { cancelAnimationFrame(raf); teileWeg(G); ground.geometry.dispose(); teileWeg(tank); if (R2) { R2.dispose(); R2.forceContextLoss(); } R2 = null; });
+    () => { cancelAnimationFrame(raf); teileWeg(G); ground.geometry.dispose(); teileWeg(tank); const alt = R2; R2 = null; if (alt) { alt.dispose(); alt.forceContextLoss(); } });
   dlg.classList.add('wide');
 };
 ACT.shedKit = () => shedKitDialog();
