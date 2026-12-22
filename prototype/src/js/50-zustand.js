@@ -42,7 +42,7 @@ const sanChr = (o) => {
   if (o.own) r.own = true;
   return r;
 };
-const S0 = { lvl: 'garden', bed: 0, close: false, day: TODAY, year: Y0, speed: 0.05, az: 45, el: 30, ppm: 0, tx: 0, ty: 0.3, tz: -0.1, sel: 2, roots: false, sun: false, soil: false, water: false, health: false, edit: false, gedit: false, seen: TODAY, seenY: Y0, hour: 17, snap: true, strip: true, hedgehog: false, realCal: false, vpick: {}, done: {}, reiser: {}, tour: 0, yrs: {}, goals: {}, seeds: {}, brush: null, mode: 'plan', chr: null, pick: [],  wish: null, wAsk: null, chrAuto: 0, gloss: {}, rcp: {}, rec: {}, t0: null, sound: false, music: false, vol: null, follow: false, watch: false, meadow: null, vb: {}, feed: null, tut: null };
+const S0 = { lvl: 'garden', figs: [], figId: 0, bed: 0, close: false, day: TODAY, year: Y0, speed: 0.05, az: 45, el: 30, ppm: 0, tx: 0, ty: 0.3, tz: -0.1, sel: 2, roots: false, sun: false, soil: false, water: false, health: false, edit: false, gedit: false, seen: TODAY, seenY: Y0, hour: 17, snap: true, strip: true, hedgehog: false, realCal: false, vpick: {}, done: {}, reiser: {}, tour: 0, yrs: {}, goals: {}, seeds: {}, brush: null, mode: 'plan', chr: null, pick: [],  wish: null, wAsk: null, chrAuto: 0, gloss: {}, rcp: {}, rec: {}, t0: null, sound: false, music: false, vol: null, follow: false, watch: false, meadow: null, vb: {}, feed: null, tut: null };
 // Cozy: so viele Tage läuft die Zeit höchstens weiter, während niemand zuschaut (Planung: 120)
 const AWAYCZ = 7;
 S0.az = (REG.view && REG.view.az) || 45; // Startkamera je Region (REG.view): freie Sicht auf den Garten, nicht über Haus oder Schuppen
@@ -111,6 +111,7 @@ const sanData = () => {
   // selbst Geerntetes im Cozy-Modus: nur Darstellung und Ziele, keine Wirkung auf die Rechnung
   st.pick = (Array.isArray(st.pick) ? st.pick : []).filter((p) => p && (CROP[p.k] || Object.values(OBST).some((o) => o.k === p.k)) && typeof p.b === 'string' && /^[A-Za-z0-9]{1,5}$/.test(p.b)).slice(-600).map((p) => ({ y: Math.round(fin(p.y, 2000, 2200, Y0)), d: Math.round(fin(p.d, 1, 366, 1)), b: p.b, k: p.k, kg: fin(p.kg, 0, 200, 0), nb: p.nb ? 1 : undefined }));
   // Einstieg und Sammeln im Cozy-Modus: nur Darstellung
+  sanFigs(st); // Freundschaftsbuch (28h-figuren.js)
   sanMit(st); // Mitgebrachtes aus anderen Gärten (28g-gaeste.js)
   sanHalt(st); // Getrocknetes (28f-haltbar.js)
   delete st.guide; // alter Vier-Schritte-Einstieg: ersetzt durch das Tutorial, das Feld wird ignoriert
@@ -155,6 +156,7 @@ let saveWarned = false;
 const save = () => {
   if (!store) return;
   if (typeof unlockCheckAll === 'function') unlockCheckAll();
+  figSync();
   try { const s = snapState(); store.setItem(SKEY, JSON.stringify({ v: 2, gv: GV, t: Date.now(), day: st.day, speed: st.speed, seen: st.seen, autoWater, gard: s.gard, acts: ACTS, tacts: TACTS, carry: CARRY, hist: HIST, jour: JOUR, realwx: REALWX, st: { year: st.year, seenY: st.seenY, realCal: st.realCal, done: st.done, vpick: st.vpick, rotNext: st.rotNext, heap0: st.heap0, wheelMin: !!st.wheelMin, mode: st.mode, chr: st.chr, pick: st.pick, hedgehog: st.hedgehog, tour: st.tour, yrs: st.yrs, goals: st.goals, seeds: st.seeds, reiser: st.reiser, hour: st.hour, wAsk: st.wAsk, chrAuto: st.chrAuto, gloss: st.gloss, rcp: st.rcp, rec: st.rec, t0: st.t0, wish: st.wish, grass: st.grass, sound: !!st.sound, music: !!st.music, vol: st.vol, follow: !!st.follow, watch: !!st.watch, meadow: st.meadow, vb: st.vb, feed: st.feed, sheetMin: st.sheetMin, infoSeen: st.infoSeen, tut: st.tut, darre: st.darre, glas: st.glas, verbr: st.verbr, mit: st.mit } })); store.setItem(PKEY, JSON.stringify({ v: 1, reg: REGNEXT || REGK, unlocks: PROFILE.unlocks, st: Object.fromEntries(PROF.map((k) => [k, st[k]])) })); } catch (e) { if (!saveWarned && e && (e.name === 'QuotaExceededError' || e.code === 22) && typeof toast === 'function') { saveWarned = true; toast('Speicher im Browser ist voll – Änderungen können nicht dauerhaft gesichert werden.'); } }
 };
 if (ligMigrated) save();

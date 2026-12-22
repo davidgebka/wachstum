@@ -8,7 +8,7 @@ const MEHR = [
     ['gedit', 'Garten bearbeiten', amHaus() ? 'Beete, Bäume und Teich ändern' : 'Beete, Bäume, Schuppen und Teich ändern']
   ]],
   ['Bücher & Planung', [
-    ['nbuch', 'Naturbuch', 'Vögel, Samentüten, Rezepte und Ziele'],
+    ['nbuch', 'Gartenbuch', 'Pflanzen, Tiere, Rezepte, Kalender, Karte und Freunde'],
     ['jour', 'Tagebuch', 'Ernte und Arbeit eintragen'],
     ['rot', 'Fruchtfolge', 'Was nächstes Jahr in welches Beet kommt'],
     ['shop', 'Einkaufsliste', 'Saatgut und Bedarf für die Saison'],

@@ -141,7 +141,7 @@ const planBooksHtml = (d) => {
   const jn = typeof JOUR !== 'undefined' ? JOUR.filter((j) => j.y === st.year).length : 0;
   const sOpen = typeof sillNow === 'function' ? sillNow(d).length : 0;
   return '<h3>Sammlung & Planung</h3><div class="bookGrid">'
-    + '<button class="bookCard" data-act="nbuch"><b>Naturbuch</b><span>' + vn + '/' + vt + ' Vögel · ' + sn + ' Samen</span><em>' + gn + '/' + gt + ' Ziele · ' + rn + '/' + rt + ' Rezepte</em></button>'
+    + '<button class="bookCard" data-act="nbuch"><b>Gartenbuch</b><span>' + vn + '/' + vt + ' Vögel · ' + sn + ' Samen</span><em>' + gn + '/' + gt + ' Ziele · ' + rn + '/' + rt + ' Rezepte</em></button>'
     + '<button class="bookCard" data-act="jour"><b>Tagebuch</b><span>Ernte & Arbeit eintragen</span><em>' + jn + ' Einträge ' + st.year + '</em></button>'
     + '<button class="bookCard" data-act="rot"><b>Fruchtfolge</b><span>Plan fürs nächste Jahr</span></button>'
     + '<button class="bookCard" data-act="shop"><b>Einkaufsliste</b><span>Saatgut & Bedarf</span></button>'

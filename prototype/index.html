@@ -544,6 +544,10 @@ body.watch #czTools,body.watch #czKorb,body.watch #czVogel,body.watch #pausePill
 .dekoIco{width:46px;height:46px;border-radius:12px;background:var(--soft);border:1.5px solid var(--line);display:grid;place-items:center;flex-shrink:0}.dekoIco svg{width:32px;height:32px}
 .artCard img{border-radius:10px;background:var(--soft);flex-shrink:0}.dekoCard .btn{flex-shrink:0;padding:0 12px;height:34px;font-size:12.5px}
 .dekoPlaced{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.nbKopf{border-left:8px solid var(--c);padding:4px 0 4px 12px;margin:12px 0 8px;display:grid;gap:2px}.nbKopf h3{margin:0;font-size:20px}.nbKopf span{color:var(--mute);font-size:13px}.nbText{font-size:15px;line-height:1.5;margin:0 0 12px;max-width:62ch}.nbDl{display:grid;grid-template-columns:minmax(110px,auto) 1fr;gap:6px 14px;margin:0 0 12px;font-size:13.5px}.nbDl dt{font-weight:700;color:var(--mute)}.nbDl dd{margin:0}.nbChips{display:flex;flex-wrap:wrap;gap:6px}
+.nbListe{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:8px 0 12px}.nbListe>*{background:var(--soft);color:var(--ink);border:0;border-radius:12px;padding:10px 12px;display:grid;gap:3px;align-content:start;text-align:left;font-size:13px;line-height:1.4}.nbListe button{cursor:pointer}button.seed{border:0;color:var(--ink);text-align:left;cursor:pointer}.vb p{margin:4px 0 0;font-size:11.5px;line-height:1.35;color:var(--mute)}
+.nbKal{overflow-x:auto;background:var(--soft);border-radius:12px;padding:6px}.nbKal svg{display:block;width:100%;min-width:560px;height:auto}.nbKal text{fill:var(--ink);font-size:10.5px}.nbKal .nbBeet{font-weight:700}.nbKal .nbLeer,.nbKal .nbMon{fill:var(--mute)}.nbKal .nbLin{stroke:var(--line);stroke-width:.7}.nbKal .nbHeute{stroke:var(--acc);stroke-width:2}.nbMonW{display:flex;align-items:center;gap:10px;margin:10px 0 4px}.nbMonW h3{margin:0;min-width:110px;text-align:center}
+.nbWelt svg{width:100%;height:auto;display:block;border-radius:14px}.nbWelt [data-wk]{cursor:pointer}.nbFig{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0 12px}.nbFr{background:var(--soft);border-radius:14px;padding:10px;display:grid;gap:5px;justify-items:center;align-content:start;text-align:center}.nbFr.yes{outline:2px solid var(--ok)}.nbFr canvas{height:150px;width:auto}.nbFr .btn{width:100%}
 .nbTabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px;border-bottom:1.5px solid var(--line);padding-bottom:8px}
 .nbTabs button{min-height:38px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font-weight:600;font-size:13px;cursor:pointer}
 .nbTabs button[aria-selected=true]{background:var(--ok);color:var(--on-ok);border-color:var(--ok)}
@@ -4301,7 +4305,7 @@ const kg = (v) => (v < 10 ? v.toFixed(1) : Math.round(v).toString()).replace('.'
 // Der Garten von Süddeutschland bleibt unter dem alten Schlüssel, alte Spielstände laden also ohne Umweg.
 // Profilfelder stehen weiter auch im Garten; so bleibt ein Spielstand mit älteren Versionen lesbar.
 const PKEY = 'wachstum-profil';
-const PROF = ['mode', 'chr', 'chrAuto', 'tour', 'sound', 'music', 'vol', 'follow', 'watch', 'sheetMin', 'wheelMin', 'infoSeen', 'wAsk', 'gloss', 'tut'];
+const PROF = ['mode', 'chr', 'chrAuto', 'tour', 'sound', 'music', 'vol', 'follow', 'watch', 'sheetMin', 'wheelMin', 'infoSeen', 'wAsk', 'gloss', 'tut', 'figs', 'figId'];
 const PROFILE = (() => {
   let p = null; try { p = JSON.parse(window.localStorage.getItem(PKEY) || 'null'); } catch (e) { p = null; }
   const u = p && p.unlocks && typeof p.unlocks === 'object' && !Array.isArray(p.unlocks)
@@ -6488,6 +6492,21 @@ const sanMit = (s) => {
 };
 const kultListe = () => REG.crops.concat(Object.keys(st.mit || {}).filter((k) => CROP[k] && !REG.crops.includes(k)));
 const baumArten = () => REG.trees.concat(Object.keys(st.mit || {}).filter((k) => OBST[k] && !REG.trees.includes(k)));
+// ---------- Freundschaftsbuch: alle bisherigen Figuren (Etappe F7, R2-3.2) ----------
+// Liegt im Profil (gilt für alle Gärten): st.figs = [{ id, c: Aussehen und Name, r: Region, y: Gartenjahr }], st.figId = wer gerade gärtnert.
+// Aussehen ändern ändert die Figur im Buch; eine neue Figur kommt nur über „Neue Figur“ dazu.
+const FIGMAX = 24;
+const figSync = () => {
+  if (!st.chr) return; const c = Object.assign({}, st.chr); let e = st.figs.find((f) => f.id === st.figId);
+  if (!e) { if (st.figs.length >= FIGMAX) return; e = { id: 1 + Math.max(0, ...st.figs.map((f) => f.id)), r: REGK, y: st.year }; st.figs.push(e); st.figId = e.id; }
+  e.c = c;
+};
+const sanFigs = (s) => {
+  const ids = new Set();
+  s.figs = (Array.isArray(s.figs) ? s.figs : []).filter((f) => f && Number.isInteger(f.id) && f.id > 0 && !ids.has(f.id) && ids.add(f.id) && f.c && typeof f.c === 'object' && !Array.isArray(f.c)).slice(0, FIGMAX)
+    .map((f) => ({ id: f.id, c: Object.assign(sanChr(f.c), typeof f.c.hat === 'string' && /^[a-z0-9_-]{1,24}$/i.test(f.c.hat) ? { hat: f.c.hat } : {}), r: REGIONS[f.r] ? f.r : 'sued', y: Number.isFinite(+f.y) ? Math.max(2000, Math.min(2300, Math.round(+f.y))) : s.year }));
+  s.figId = s.figs.some((f) => f.id === s.figId) ? s.figId : 0;
+};
 // ---------- Gelände (Etappe F5): Terrassen in Ligurien, Veranda und Bach in Japan ----------
 // REG.house beschreibt das Gelände der Region. Hier steht, wie hoch der Boden an einer Stelle liegt (terraceY), was die Figur nicht betreten
 // kann (gelSperre), wo Beete stehen dürfen (gRect, gelBeet) und wie Gärten aus älteren Versionen umgebaut werden (umbauF5).
@@ -8302,7 +8321,7 @@ const sanChr = (o) => {
   if (o.own) r.own = true;
   return r;
 };
-const S0 = { lvl: 'garden', bed: 0, close: false, day: TODAY, year: Y0, speed: 0.05, az: 45, el: 30, ppm: 0, tx: 0, ty: 0.3, tz: -0.1, sel: 2, roots: false, sun: false, soil: false, water: false, health: false, edit: false, gedit: false, seen: TODAY, seenY: Y0, hour: 17, snap: true, strip: true, hedgehog: false, realCal: false, vpick: {}, done: {}, reiser: {}, tour: 0, yrs: {}, goals: {}, seeds: {}, brush: null, mode: 'plan', chr: null, pick: [],  wish: null, wAsk: null, chrAuto: 0, gloss: {}, rcp: {}, rec: {}, t0: null, sound: false, music: false, vol: null, follow: false, watch: false, meadow: null, vb: {}, feed: null, tut: null };
+const S0 = { lvl: 'garden', figs: [], figId: 0, bed: 0, close: false, day: TODAY, year: Y0, speed: 0.05, az: 45, el: 30, ppm: 0, tx: 0, ty: 0.3, tz: -0.1, sel: 2, roots: false, sun: false, soil: false, water: false, health: false, edit: false, gedit: false, seen: TODAY, seenY: Y0, hour: 17, snap: true, strip: true, hedgehog: false, realCal: false, vpick: {}, done: {}, reiser: {}, tour: 0, yrs: {}, goals: {}, seeds: {}, brush: null, mode: 'plan', chr: null, pick: [],  wish: null, wAsk: null, chrAuto: 0, gloss: {}, rcp: {}, rec: {}, t0: null, sound: false, music: false, vol: null, follow: false, watch: false, meadow: null, vb: {}, feed: null, tut: null };
 // Cozy: so viele Tage läuft die Zeit höchstens weiter, während niemand zuschaut (Planung: 120)
 const AWAYCZ = 7;
 S0.az = (REG.view && REG.view.az) || 45; // Startkamera je Region (REG.view): freie Sicht auf den Garten, nicht über Haus oder Schuppen
@@ -8371,6 +8390,7 @@ const sanData = () => {
   // selbst Geerntetes im Cozy-Modus: nur Darstellung und Ziele, keine Wirkung auf die Rechnung
   st.pick = (Array.isArray(st.pick) ? st.pick : []).filter((p) => p && (CROP[p.k] || Object.values(OBST).some((o) => o.k === p.k)) && typeof p.b === 'string' && /^[A-Za-z0-9]{1,5}$/.test(p.b)).slice(-600).map((p) => ({ y: Math.round(fin(p.y, 2000, 2200, Y0)), d: Math.round(fin(p.d, 1, 366, 1)), b: p.b, k: p.k, kg: fin(p.kg, 0, 200, 0), nb: p.nb ? 1 : undefined }));
   // Einstieg und Sammeln im Cozy-Modus: nur Darstellung
+  sanFigs(st); // Freundschaftsbuch (28h-figuren.js)
   sanMit(st); // Mitgebrachtes aus anderen Gärten (28g-gaeste.js)
   sanHalt(st); // Getrocknetes (28f-haltbar.js)
   delete st.guide; // alter Vier-Schritte-Einstieg: ersetzt durch das Tutorial, das Feld wird ignoriert
@@ -8415,6 +8435,7 @@ let saveWarned = false;
 const save = () => {
   if (!store) return;
   if (typeof unlockCheckAll === 'function') unlockCheckAll();
+  figSync();
   try { const s = snapState(); store.setItem(SKEY, JSON.stringify({ v: 2, gv: GV, t: Date.now(), day: st.day, speed: st.speed, seen: st.seen, autoWater, gard: s.gard, acts: ACTS, tacts: TACTS, carry: CARRY, hist: HIST, jour: JOUR, realwx: REALWX, st: { year: st.year, seenY: st.seenY, realCal: st.realCal, done: st.done, vpick: st.vpick, rotNext: st.rotNext, heap0: st.heap0, wheelMin: !!st.wheelMin, mode: st.mode, chr: st.chr, pick: st.pick, hedgehog: st.hedgehog, tour: st.tour, yrs: st.yrs, goals: st.goals, seeds: st.seeds, reiser: st.reiser, hour: st.hour, wAsk: st.wAsk, chrAuto: st.chrAuto, gloss: st.gloss, rcp: st.rcp, rec: st.rec, t0: st.t0, wish: st.wish, grass: st.grass, sound: !!st.sound, music: !!st.music, vol: st.vol, follow: !!st.follow, watch: !!st.watch, meadow: st.meadow, vb: st.vb, feed: st.feed, sheetMin: st.sheetMin, infoSeen: st.infoSeen, tut: st.tut, darre: st.darre, glas: st.glas, verbr: st.verbr, mit: st.mit } })); store.setItem(PKEY, JSON.stringify({ v: 1, reg: REGNEXT || REGK, unlocks: PROFILE.unlocks, st: Object.fromEntries(PROF.map((k) => [k, st[k]])) })); } catch (e) { if (!saveWarned && e && (e.name === 'QuotaExceededError' || e.code === 22) && typeof toast === 'function') { saveWarned = true; toast('Speicher im Browser ist voll – Änderungen können nicht dauerhaft gesichert werden.'); } }
 };
 if (ligMigrated) save();
@@ -13623,7 +13644,7 @@ const planBooksHtml = (d) => {
   const jn = typeof JOUR !== 'undefined' ? JOUR.filter((j) => j.y === st.year).length : 0;
   const sOpen = typeof sillNow === 'function' ? sillNow(d).length : 0;
   return '<h3>Sammlung & Planung</h3><div class="bookGrid">'
-    + '<button class="bookCard" data-act="nbuch"><b>Naturbuch</b><span>' + vn + '/' + vt + ' Vögel · ' + sn + ' Samen</span><em>' + gn + '/' + gt + ' Ziele · ' + rn + '/' + rt + ' Rezepte</em></button>'
+    + '<button class="bookCard" data-act="nbuch"><b>Gartenbuch</b><span>' + vn + '/' + vt + ' Vögel · ' + sn + ' Samen</span><em>' + gn + '/' + gt + ' Ziele · ' + rn + '/' + rt + ' Rezepte</em></button>'
     + '<button class="bookCard" data-act="jour"><b>Tagebuch</b><span>Ernte & Arbeit eintragen</span><em>' + jn + ' Einträge ' + st.year + '</em></button>'
     + '<button class="bookCard" data-act="rot"><b>Fruchtfolge</b><span>Plan fürs nächste Jahr</span></button>'
     + '<button class="bookCard" data-act="shop"><b>Einkaufsliste</b><span>Saatgut & Bedarf</span></button>'
@@ -14483,7 +14504,7 @@ const czGarden = (d) => {
     const sn = Object.keys(st.seeds || {}).length, gn = Object.keys(st.goals || {}).length, gt = typeof GOALS !== 'undefined' ? GOALS.length : 0;
     const rn = Object.keys(st.rcp || {}).length, rt = typeof RCP !== 'undefined' ? RCP.length : 0;
     h += '<h3>Bücher & Planung</h3><div class="bookGrid">'
-      + '<button class="bookCard" data-act="nbuch"><b>Naturbuch</b><span>' + vn + '/' + vt + ' Vögel · ' + sn + ' Samen</span><em>' + gn + '/' + gt + ' Ziele · ' + rn + '/' + rt + ' Rezepte</em></button>'
+      + '<button class="bookCard" data-act="nbuch"><b>Gartenbuch</b><span>' + vn + '/' + vt + ' Vögel · ' + sn + ' Samen</span><em>' + gn + '/' + gt + ' Ziele · ' + rn + '/' + rt + ' Rezepte</em></button>'
       + '<button class="bookCard" data-act="jour"><b>Tagebuch</b><span>Ernte & Arbeit eintragen</span></button>'
       + '<button class="bookCard" data-act="rot"><b>Fruchtfolge</b><span>Nächstes Jahr planen</span></button>'
       + '<button class="bookCard" data-act="shop"><b>Einkaufsliste</b><span>Saatgut & Bedarf</span></button>'
@@ -16654,7 +16675,7 @@ const MEHR = [
     ['gedit', 'Garten bearbeiten', amHaus() ? 'Beete, Bäume und Teich ändern' : 'Beete, Bäume, Schuppen und Teich ändern']
   ]],
   ['Bücher & Planung', [
-    ['nbuch', 'Naturbuch', 'Vögel, Samentüten, Rezepte und Ziele'],
+    ['nbuch', 'Gartenbuch', 'Pflanzen, Tiere, Rezepte, Kalender, Karte und Freunde'],
     ['jour', 'Tagebuch', 'Ernte und Arbeit eintragen'],
     ['rot', 'Fruchtfolge', 'Was nächstes Jahr in welches Beet kommt'],
     ['shop', 'Einkaufsliste', 'Saatgut und Bedarf für die Saison'],
@@ -18043,36 +18064,141 @@ ACT.feeder = () => CMD.feeder();
 ACT.feed = () => CMD.feed();
 $('#czVogel').onclick = () => birdBook();
 updVogel();
-// ---------- R8 Einheitliches Naturbuch (Vögel · Samentüten & Reiser · Rezepte · Ziele) ----------
-// Führt Vogelbuch (88b), Samentüten/Reiser (88), Rezepte (85) und nach Art gegliederte Ziele (12c)
-// in einem Dialog mit Reitern zusammen. Bestehende Aufrufe (ACT.vbook, ACT.coll, ACT.collAll) bleiben unberührt.
-const nbTabs = [
-  ['voegel', 'Vögel'],
-  ['samen', 'Samen & Reiser'],
-  ['rezepte', 'Rezepte'],
-  ['ziele', 'Ziele']
+// ---------- Gartenbuch: Steckbriefe (Etappe F7, R2-3.1) ----------
+// l = botanischer Name, h = Herkunft, t = Wissenswertes. Namen und Herkunft nach den Artikeln der deutschen Wikipedia (22.12.2026), Pflegehinweise aus der Gartenpraxis.
+// Zahlen, die im Spiel rechnen (Saatfenster, Licht, Wasser), kommen nicht von hier, sondern aus dem Modell.
+const PFLBUCH = {
+  T: { l: 'Solanum lycopersicum', h: 'Mittel- und Südamerika', t: 'Kam im 16. Jahrhundert nach Europa und galt lange als Zierpflanze. Die Blüten bestäuben sich selbst, Hummeln helfen durch Rütteln nach. Blätter und Stängel sind giftig.' },
+  b: { l: 'Ocimum basilicum', h: 'Tropen Asiens und Afrikas', t: 'Keimt nur im Licht: Samen andrücken, nicht mit Erde bedecken. In kühlen Nächten stockt es. Wer die Triebspitzen erntet, bekommt eine buschige Pflanze.' },
+  M: { l: 'Calendula officinalis', h: 'vermutlich Mittelmeerraum', t: 'Blüht bis zum Frost und sät sich selbst aus. Die Blütenblätter sind essbar und färben Reis und Butter gelb.' },
+  B: { l: 'Phaseolus vulgaris', h: 'Mittel- und Südamerika', t: 'Bakterien an den Wurzeln holen Stickstoff aus der Luft. Roh ist sie giftig, erst gekocht wird sie bekömmlich.' },
+  G: { l: 'Phacelia tanacetifolia', h: 'Südwesten Nordamerikas', t: 'Heißt auch Bienenfreund. Mit keinem Gemüse im Beet verwandt, passt sie in jede Fruchtfolge. Im Winter friert sie ab und bleibt als Decke liegen.' },
+  K: { l: 'Brassica oleracea var. gongylodes', h: 'Zuchtform aus Europa', t: 'Die Knolle ist ein verdickter Stängel und wächst über der Erde. Kommt nach Trockenheit plötzlich viel Wasser, platzt sie.' },
+  E: { l: 'Cichorium endivia', h: 'Mittelmeerraum', t: 'Verwandt mit dem Chicorée. Bindet man die Blätter vor der Ernte zusammen, wird das Herz hell und mild. Leichten Frost hält sie aus.' },
+  C: { l: 'Daucus carota subsp. sativus', h: 'Vorderasien und Europa', t: 'Keimt langsam, oft erst nach zwei bis drei Wochen. Im ersten Jahr legt sie Vorrat in der Wurzel an, im zweiten würde sie blühen.' },
+  Z: { l: 'Allium cepa', h: 'West- und Mittelasien', t: 'Eine der ältesten Kulturpflanzen. Lange Tage lösen das Zwiebelwachstum aus. Reif ist sie, wenn das Laub von selbst umknickt.' },
+  S: { l: 'Lactuca sativa', h: 'Mittelmeerraum und Vorderasien', t: 'Bei Hitze keimt er schlecht. An langen, warmen Tagen schosst er, blüht und schmeckt bitter.' },
+  F: { l: 'Valerianella locusta', h: 'Europa', t: 'Wuchs früher wild auf Äckern, in Schwaben heißt er deshalb Ackersalat. Keimt erst, wenn der Boden im Spätsommer kühler wird, und übersteht strengen Frost.' },
+  P: { l: 'Solanum tuberosum', h: 'Anden in Südamerika', t: 'Die Knollen sind verdickte Triebe, keine Wurzeln. Anhäufeln hält sie im Dunkeln: Grüne Stellen enthalten giftiges Solanin.' },
+  Q: { l: 'Cucurbita maxima', h: 'Südamerika', t: 'Beim Hokkaido wird die Schale beim Kochen weich, sie kommt mit in den Topf. Männliche und weibliche Blüten sind getrennt, ohne Bienen gibt es keine Früchte.' },
+  R: { l: 'Fragaria × ananassa', h: 'Kreuzung zweier Arten aus Amerika', t: 'Die gelben Körnchen sind die eigentlichen Früchte. ‚Mieze Schindler‘ hat nur weibliche Blüten und braucht eine andere Sorte in der Nähe.' },
+  L: { l: 'Allium ampeloprasum', h: 'Mittelmeerraum', t: 'Tief gesetzt oder angehäufelt bekommt er einen langen weißen Schaft. Winterlauch bleibt bei Frost im Beet und wird frisch geholt.' },
+  U: { l: 'Cucumis sativus', h: 'Indien, am Fuß des Himalaya', t: 'Wurzelt flach und verträgt keine Trockenheit. Am Rankgitter bleiben Blätter und Früchte sauber und trocken.' },
+  Y: { l: 'Cucurbita pepo', h: 'Amerika, gezüchtet in Italien', t: 'Je öfter man junge Früchte erntet, desto mehr kommen nach. Schmeckt eine Frucht bitter, wegwerfen: Der Bitterstoff ist giftig.' },
+  W: { l: 'Cucumis melo', h: 'Tropen und Subtropen', t: 'Näher mit der Gurke verwandt als mit der Wassermelone. Reif duftet sie am Stielansatz süß.' },
+  D: { l: 'Raphanus sativus var. sativus', h: 'vermutlich Vorderasien', t: 'In vier bis sechs Wochen fertig. Bei Trockenheit wird es scharf, bleibt es zu lange stehen, wird es pelzig.' },
+  N: { l: 'Spinacia oleracea', h: 'vermutlich Südwestasien', t: 'Lange Tage bringen ihn zum Schossen. Deshalb sät man ihn zeitig im Frühjahr oder wieder im Spätsommer.' },
+  J: { l: 'Petroselinum crispum', h: 'Mittelmeerraum', t: 'Braucht drei bis vier Wochen zum Keimen. Sie verträgt sich selbst nicht: jedes Jahr an einen anderen Platz säen.' },
+  X: { l: 'Anethum graveolens', h: 'Vorderasien', t: 'Seine flachen Blüten ziehen Schwebfliegen an, deren Larven Blattläuse fressen. Sät sich gern selbst aus.' },
+  A: { l: 'Beta vulgaris, Cicla-Gruppe', h: 'Küsten Europas', t: 'Dieselbe Art wie Rote Bete, geerntet werden die Blätter. Von außen pflücken und das Herz stehen lassen, dann wächst er bis in den Herbst nach.' },
+  H: { l: 'Pisum sativum', h: 'Kleinasien', t: 'Verträgt leichten Frost und will früh in die Erde. Sammelt Stickstoff für sich selbst. An ihr fand Gregor Mendel die Regeln der Vererbung.' },
+  V: { l: 'Beta vulgaris, Conditiva-Gruppe', h: 'Küsten Europas', t: 'Aus einem Samenknäuel keimen mehrere Pflanzen, deshalb vereinzelt man sie. Der rote Farbstoff färbt auch Hände und Brettchen.' },
+  I: { l: 'Capsicum annuum', h: 'Mittel- und Südamerika', t: 'Grüne Schoten sind unreife rote oder gelbe. Braucht viel Wärme und eine lange Anzucht auf der Fensterbank.' },
+  c: { l: 'Allium schoenoprasum', h: 'Europa, Asien und Nordamerika', t: 'Zwei Fingerbreit über dem Boden schneiden, dann treibt er nach. Auch die lila Blüten sind essbar.' },
+  t: { l: 'Thymus vulgaris', h: 'westlicher Mittelmeerraum', t: 'Mag es mager, sonnig und trocken. Das Aroma ist kurz vor der Blüte am stärksten.' },
+  s: { l: 'Salvia officinalis', h: 'Mittelmeerraum', t: 'Immergrüner Halbstrauch. Im Frühjahr einkürzen, aber nicht bis ins alte Holz. Seine Blüten sind bei Hummeln beliebt.' },
+  m: { l: 'Mentha × piperita', h: 'Kreuzung aus Bachminze und Grüner Minze', t: 'Wahrscheinlich zufällig entstanden. Sie bildet kaum Samen und breitet sich mit Ausläufern aus; im Topf bleibt sie, wo sie soll.' },
+  a: { l: 'Cynara cardunculus subsp. scolymus', h: 'Mittelmeerraum', t: 'Eine Distel, von der man die geschlossene Blütenknospe isst. Lässt man sie stehen, öffnet sie sich violett.' },
+  f: { l: 'Foeniculum vulgare', h: 'Mittelmeerraum', t: 'Die Knolle besteht aus verdickten Blattscheiden. Vor der Sommersonnenwende gesät, schosst er leicht.' },
+  e: { l: 'Solanum melongena', h: 'tropisches Asien', t: 'Braucht noch mehr Wärme als die Tomate. Reif ist sie, solange die Schale glänzt; stumpfe Früchte haben braune Kerne.' },
+  r: { l: 'Salvia rosmarinus', h: 'Mittelmeerraum', t: 'Gehört botanisch inzwischen zu den Salbeiarten. Nasse Füße im Winter schaden ihm oft mehr als die Kälte.' },
+  o: { l: 'Origanum vulgare', h: 'Europa und Asien', t: 'Eines der wenigen Kräuter, die getrocknet kräftiger schmecken als frisch. Heißt auch Echter Dost.' },
+  p: { l: 'Opuntia ficus-indica', h: 'Mexiko', t: 'Was wie Blätter aussieht, sind flache Sprosse. Die Früchte tragen feine Borsten: nur mit Zange oder dicken Handschuhen ernten.' },
+  d: { l: 'Raphanus sativus', h: 'Ostasien', t: 'Die weißen Wurzeln werden oft länger als ein Unterarm. Im Winter wird er eingelegt oder in Streifen getrocknet.' },
+  y: { l: 'Glycine max', h: 'Ostasien', t: 'Der Name bedeutet „Bohnen am Zweig“: Es sind unreif geerntete Sojabohnen. Man isst sie gekocht, oft direkt aus der Hülse.' },
+  i: { l: 'Perilla frutescens', h: 'Ostasien', t: 'Die rote Form färbt Umeboshi, die grüne begleitet rohen Fisch. Sät sich im nächsten Jahr gern selbst aus.' },
+  n: { l: 'Allium fistulosum', h: 'Ostasien', t: 'Bildet keine dicke Zwiebel. Mehrmals angehäufelt bekommt er den langen weißen Schaft, den man in Japan schätzt.' },
+  g: { l: 'Brassica rapa var. perviridis', h: 'Japan', t: 'Benannt nach Komatsugawa, heute ein Teil von Tokio. Sehr kältefest, nach dem ersten Frost schmeckt es milder.' },
+  apfel: { l: 'Malus domestica', h: 'Zentralasien', t: 'Stammt vor allem vom Wildapfel im Tian-Shan-Gebirge ab. Fast jede Sorte braucht eine andere, die gleichzeitig blüht.' },
+  birne: { l: 'Pyrus communis', h: 'Vorderasien und Europa', t: 'Blüht vor dem Apfel, ist also stärker von Spätfrost bedroht. Viele Sorten pflückt man hart und lässt sie im Haus reifen.' },
+  kirsche: { l: 'Prunus avium', h: 'Europa und Westasien', t: 'Stammt von der Vogel-Kirsche ab, und Vögel mögen sie noch immer. Geschnitten wird sie am besten im Sommer nach der Ernte.' },
+  zwetschge: { l: 'Prunus domestica', h: 'Vorderasien', t: 'Eine Unterart der Pflaume. Viele Sorten befruchten sich selbst, ein einzelner Baum trägt dann auch allein.' },
+  olive: { l: 'Olea europaea', h: 'Mittelmeerraum', t: 'Wird mehrere hundert Jahre alt. Der Wind trägt den Blütenstaub. Frisch vom Baum sind Oliven ungenießbar bitter.' },
+  feige: { l: 'Ficus carica', h: 'Vorderasien und Mittelmeerraum', t: 'Die Blüten sitzen innen in der Frucht und sind von außen nicht zu sehen. Sorten für den Garten tragen ohne Bestäubung.' },
+  zitrone: { l: 'Citrus × limon', h: 'Asien', t: 'Trägt oft Blüten und Früchte gleichzeitig. Schon wenige Grad Frost schaden ihr.' },
+  kaki: { l: 'Diospyros kaki', h: 'Ostasien', t: 'Herbe Sorten ziehen den Mund zusammen, bis sie ganz weich oder getrocknet sind. Die Früchte hängen noch, wenn das Laub gefallen ist.' },
+  yuzu: { l: 'Citrus × junos', h: 'China', t: 'Verträgt mehr Kälte als die meisten Zitrusarten. Verwendet werden vor allem Schale und Saft. In Japan badet man zur Wintersonnenwende mit den Früchten.' },
+  ume: { l: 'Prunus mume', h: 'China', t: 'Blüht schon im Spätwinter, oft bei Schnee. Die Früchte isst man nicht roh, sondern eingelegt oder als Sirup.' }
+};
+const TIERBUCH = [
+  ['Regenwurm', 'Zieht Laub in den Boden und verwandelt es in Krümel, die Wasser und Nährstoffe halten. Seine Gänge lüften die Erde. Unter Mulch fühlt er sich am wohlsten.'],
+  ['Marienkäfer', 'Käfer und Larven fressen Blattläuse. Die graublauen Larven sehen ganz anders aus als die Käfer: nicht absammeln.'],
+  ['Schwebfliege', 'Sieht aus wie eine Wespe, sticht aber nicht. Sie steht in der Luft still. Bei vielen Arten fressen die Larven Blattläuse.'],
+  ['Hummel', 'Fliegt schon bei etwa 8 °C, wenn Honigbienen noch im Stock bleiben. Rüttelt durch Brummen den Blütenstaub aus Tomatenblüten.'],
+  ['Mauerbiene', 'Lebt allein, ohne Volk und ohne Honig, und fliegt zur Obstblüte. In Nordjapan bestäubt eine verwandte Art ganze Apfelgärten.'],
+  ['Blattlaus', 'Saugt Pflanzensaft und vermehrt sich im Frühjahr ohne Männchen. Ameisen schützen sie, weil sie den süßen Honigtau ernten.'],
+  ['Nacktschnecke', 'Frisst nachts und bei Regen, am liebsten junge Pflanzen. Abends gießen lockt sie an, morgens gießen weniger.'],
+  ['Frosch', 'Frisst Schnecken, Fliegen und Würmer. Zum Laichen braucht er Wasser, danach lebt er meist im hohen Gras.']
 ];
-const nbBody = (tab) => {
-  const y = st.year;
-  if (tab === 'voegel') {
-    const list = REG.birds, seen = vbYear(y);
-    return '<div class="note">' + esc(REG.n) + ': <b>' + seen.length + ' von ' + list.length + '</b> Arten in ' + y + ' · ' + vbPts(y) + ' Punkte. Tippe Vögel im Garten an, um sie einzutragen.</div>'
-      + '<div class="vbGrid">' + list.map((b) => {
-        const e = st.vb[b.k] || [], ey = e.find((q) => q[0] === y), ever = e.length > 0;
-        return '<div class="vb' + (ey ? ' yes' : '') + '"><canvas width="96" height="80" data-k="' + b.k + '" data-s="' + (ever ? 1 : 0) + '" aria-hidden="true"></canvas><b>' + (ever ? b.n : '?') + '</b><small>'
-          + (ey ? 'gesehen am ' + fmt(ey[1]) : ever ? 'zuletzt ' + e[e.length - 1][0] : birdMonths(b)) + ' · ' + b.pt + ' P.' + (b.wg ? ' · Wintergast' : '') + '</small></div>';
-      }).join('') + '</div>';
+// ---------- Gartenbuch (Etappe F7, R2-3.1; vorher Naturbuch) ----------
+// Das eine Buch für alles, was man nachschlägt: Pflanzen, Tiere, Rezepte, Kalender, Karte, Freunde und Ziele.
+// Steckbriefe stehen in 88b2-gartenbuch-texte.js, Figuren in 28h-figuren.js. ACT.nbuch(Reiter) öffnet es.
+const nbTabs = [
+  ['pflanzen', 'Pflanzen'], ['tiere', 'Tiere'], ['rezepte', 'Rezepte'], ['kalender', 'Kalender'], ['karte', 'Karte'], ['freunde', 'Freunde'], ['ziele', 'Ziele']
+];
+const NBALT = { voegel: 'tiere', samen: 'pflanzen' }; // frühere Namen der Reiter
+const nbName = (k) => (CROP[k] ? nmK(k) : OBST[k].baum);
+const nbWasser = (k) => (KC[k] >= 1.05 ? 'viel' : KC[k] >= 0.85 ? 'mittel' : 'wenig');
+const nbLicht = (k) => (LD[k] >= 0.8 ? 'volle Sonne' : LD[k] >= 0.5 ? 'sonnig bis halbschattig' : 'verträgt Halbschatten');
+const nbSteck = (k) => {
+  const b = PFLBUCH[k], baum = !CROP[k], w = WIN[k], da = !baum && st.seeds[k], z = [];
+  if (baum) { const steht = GARD.trees.filter((t) => t.art === k).length; z.push(['Im Garten', steht ? steht + (steht > 1 ? ' Bäume' : ' Baum') : 'noch keiner'], ['Sorten', OSORT[k].map((s) => s.n).join(', ')]); }
+  else {
+    const nb = COMPAT.filter((e) => e[0] !== e[1] && e.includes(k) && kultListe().includes(e[0] === k ? e[1] : e[0])), nn = (v) => nb.filter((e) => e[2] === v).map((e) => nmK(e[0] === k ? e[1] : e[0]) + ' (' + e[3] + ')').join(', ');
+    z.push(['Familie', FAM[k]], [isPerennial(k) ? 'Anbau' : SOWN[k] ? 'Aussaat' : 'Pflanzung', isPerennial(k) ? 'mehrjährig' : fmt(w[0]) + ' bis ' + fmt(w[1])], ['Licht', nbLicht(k)], ['Wasser', nbWasser(k)]);
+    if (nn(1)) z.push(['Gute Nachbarn', nn(1)]); if (nn(-1)) z.push(['Schlechte Nachbarn', nn(-1)]); if (SEEDNOTE[k]) z.push(['Samen', SEEDNOTE[k]]); z.push(['Samentüte', da ? 'seit ' + da : 'kommt mit der ersten Ernte']);
   }
-  if (tab === 'samen') {
-    const ks = ORDALL.filter((k) => CROP[k] && kultListe().includes(k)), got = ks.filter((k) => st.seeds[k]);
-    return '<div class="note"><b>' + got.length + ' von ' + ks.length + '</b> Samentüten gesammelt.</div><div class="seeds">'
-      + ks.map((k) => {
-        const has = st.seeds[k], c = CROP[k], w = WIN[k];
-        return '<div class="seed' + (has ? '' : ' no') + '" style="--c:' + (COL[k] || UIC.kulturStandard) + '"><b>' + (has ? c.n : '???') + '</b>'
-          + (has ? '<span>' + FAM[k] + ' · ' + (isPerennial(k) ? 'mehrjährig' : (SOWN[k] ? 'Aussaat ' : 'Pflanzung ') + fmt(w[0]) + '–' + fmt(w[1])) + '</span><span>' + (SEEDNOTE[k] || '') + '</span><em>seit ' + has + '</em>'
-            : '<span>noch nicht geerntet</span>') + '</div>';
-      }).join('') + '</div><div class="btnrow"><button class="btn ghost" data-act="gaeste">Aus deinen anderen Gärten</button></div>' + (typeof reiserBank === 'function' ? reiserBank() : '');
-  }
+  return '<button class="btn ghost" data-nbk="">‹ Alle Pflanzen</button><div class="nbKopf" style="--c:' + (baum ? OBST[k].col : COL[k] || UIC.kulturStandard) + '"><h3>' + esc(nbName(k)) + '</h3><i>' + esc(b.l) + '</i><span>Heimat: ' + esc(b.h) + '</span></div><p class="nbText">' + esc(b.t) + '</p><dl class="nbDl">' + z.map(([a, t]) => '<dt>' + a + '</dt><dd>' + esc(t) + '</dd>').join('') + '</dl>';
+};
+const nbKarten = (ks) => '<div class="seeds">' + ks.map((k) => { const da = CROP[k] ? st.seeds[k] : GARD.trees.some((t) => t.art === k); return '<button class="seed" data-nbk="' + k + '" style="--c:' + (CROP[k] ? COL[k] || UIC.kulturStandard : OBST[k].col) + '"><b>' + esc(nbName(k)) + '</b><span>' + (CROP[k] ? FAM[k] : 'Obstbaum') + '</span>' + (da ? '<em>' + (CROP[k] ? 'Samentüte seit ' + da : 'steht im Garten') + '</em>' : '') + '</button>'; }).join('') + '</div>';
+const nbPflanzen = (k) => {
+  if (k && PFLBUCH[k] && (CROP[k] || OBST[k])) return nbSteck(k);
+  const ks = ORDALL.filter((q) => CROP[q] && kultListe().includes(q)), got = ks.filter((q) => st.seeds[q]);
+  return '<div class="note"><b>' + got.length + ' von ' + ks.length + '</b> Samentüten gesammelt. Tippe eine Pflanze an, um über sie zu lesen.</div>' + nbKarten(ks) + '<h3>Obstbäume</h3>' + nbKarten(baumArten())
+    + (REG.unkraut ? '<h3>Wildkräuter im Beet</h3><div class="nbListe">' + REG.unkraut.arten.map((a) => '<div><b>' + esc(a.n) + '</b><span>' + esc(a.t) + '</span></div>').join('') + '</div>' : '')
+    + '<div class="btnrow"><button class="btn ghost" data-act="gaeste">Aus deinen anderen Gärten</button></div>' + reiserBank();
+};
+const nbTiere = () => {
+  const y = st.year, list = REG.birds, seen = vbYear(y);
+  return '<h3>Vögel</h3><div class="note"><b>' + seen.length + ' von ' + list.length + '</b> Arten in ' + y + ' · ' + vbPts(y) + (vbPts(y) === 1 ? ' Punkt' : ' Punkte') + '. Tippe Vögel im Garten an, um sie einzutragen.</div><div class="vbGrid">' + list.map((b) => {
+    const e = st.vb[b.k] || [], ey = e.find((q) => q[0] === y), ever = e.length > 0;
+    return '<div class="vb' + (ey ? ' yes' : '') + '"><canvas width="96" height="80" data-k="' + b.k + '" data-s="' + (ever ? 1 : 0) + '" aria-hidden="true"></canvas><b>' + (ever ? b.n : '?') + '</b><small>' + (ey ? 'gesehen am ' + fmt(ey[1]) : ever ? 'zuletzt ' + e[e.length - 1][0] : birdMonths(b)) + ' · ' + b.pt + ' P.' + (b.wg ? ' · Wintergast' : '') + '</small>' + (ever && b.t ? '<p>' + esc(b.t) + '</p>' : '') + '</div>';
+  }).join('') + '</div><h3>Kleine Tiere</h3><div class="nbListe">' + (REG.wild ? [[REG.wild.n, REG.wild.t]] : []).concat(TIERBUCH).map(([n, t]) => '<div><b>' + esc(n) + '</b><span>' + esc(t) + '</span></div>').join('') + '</div>';
+};
+// Kalender: je Beet eine Zeile mit allem, was gepflanzt oder geplant ist, darunter was in diesem Monat gesät werden kann
+const nbPlan = () => BEDS.map((b) => { const L = {}; b.cells.forEach((c) => c.plan.forEach((p) => { const q = L[p.k + p.a] || (L[p.k + p.a] = { k: p.k, a: p.a, e: endOf(p), hw: p.hw, n: 0 }); q.n++; q.e = Math.max(q.e, endOf(p)); })); return { b, L: Object.values(L).sort((x, y) => x.a - y.a || y.n - x.n) }; });
+const nbKalender = (mon) => {
+  const d = Math.floor(st.day), X = (q) => 84 + (q - 1) / 365 * 536, B = nbPlan(); let y = 22, g = '';
+  const v = [1, 32, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335, 366];
+  B.forEach(({ b, L }) => {
+    const y0 = y; g += '<text x="6" y="' + (y + 13) + '" class="nbBeet">' + esc('Beet ' + b.id) + '</text>'; if (!L.length) { g += '<text x="' + X(4) + '" y="' + (y + 13) + '" class="nbLeer">noch leer</text>'; y += 20; }
+    L.forEach((q) => { const x = X(q.a), w = Math.max(3, X(Math.min(366, q.e)) - x), c = COL[q.k] || UIC.kulturStandard; g += '<g><title>' + esc(nmK(q.k)) + ': ' + fmt(q.a) + ' bis ' + fmt(Math.min(366, q.e)) + '</title><rect x="' + x.toFixed(1) + '" y="' + (y + 2) + '" width="' + w.toFixed(1) + '" height="15" rx="4" fill="' + c + '" opacity=".45"/>' + (q.hw ? '<rect x="' + X(Math.max(q.a, q.hw[0])).toFixed(1) + '" y="' + (y + 2) + '" width="' + Math.max(0, X(Math.min(q.e, q.hw[1])) - X(Math.max(q.a, q.hw[0]))).toFixed(1) + '" height="15" rx="4" fill="' + c + '"/>' : '') + '<text x="' + (x > 480 ? x - 4 : x + 5).toFixed(1) + '" y="' + (y + 13) + '"' + (x > 480 ? ' text-anchor="end"' : '') + ' class="nbKult">' + esc(nmK(q.k)) + '</text></g>'; y += 19; });
+    y += 5; g += '<line x1="0" x2="620" y1="' + (y - 2) + '" y2="' + (y - 2) + '" class="nbLin"/>';
+  });
+  const kopf = MONL.map((m, i) => '<text x="' + ((X(v[i]) + X(v[i + 1])) / 2).toFixed(1) + '" y="13" text-anchor="middle" class="nbMon">' + m.slice(0, 3) + '</text><line x1="' + X(v[i]).toFixed(1) + '" x2="' + X(v[i]).toFixed(1) + '" y1="18" y2="' + (y - 2) + '" class="nbLin"/>').join('');
+  const m = mon == null ? v.findIndex((q, i) => d >= q && d < (v[i + 1] || 999)) : mon, a = v[m], e = v[m + 1] - 1, saat = kultListe().filter((k) => !isPerennial(k) && WIN[k] && WIN[k][0] <= e && WIN[k][1] >= a), ernte = [...new Set(B.flatMap(({ L }) => L.filter((q) => q.hw && q.hw[0] <= e && Math.min(q.e, q.hw[1]) >= a).map((q) => q.k)))], nam = (K) => K.map((k) => '<button class="mini" data-nbz="' + k + '">' + esc(nmK(k)) + '</button>').join('') || '<span>nichts</span>';
+  return '<div class="nbKal"><svg viewBox="0 0 620 ' + y + '" role="img" aria-label="Jahresplan der Beete">' + kopf + g + '<line x1="' + X(d).toFixed(1) + '" x2="' + X(d).toFixed(1) + '" y1="18" y2="' + (y - 2) + '" class="nbHeute"/></svg></div><small class="nbSub">Hell: wächst. Kräftig: Erntezeit. Rote Linie: heute. Was du planst, steht sofort hier.</small>'
+    + '<div class="nbMonW"><button class="btn ghost" data-nbm="' + ((m + 11) % 12) + '" aria-label="Monat zurück">‹</button><h3>' + MONL[m] + '</h3><button class="btn ghost" data-nbm="' + ((m + 1) % 12) + '" aria-label="Monat vor">›</button></div><dl class="nbDl"><dt>Säen und pflanzen</dt><dd class="nbChips">' + nam(saat) + '</dd><dt>Ernten</dt><dd class="nbChips">' + nam(ernte) + '</dd></dl>'
+    + '<div class="btnrow"><button class="btn ghost" data-act="jour">Tagebuch</button><button class="btn ghost" data-act="rot">Fruchtfolge</button><button class="btn ghost" data-act="shop">Einkaufsliste</button></div>';
+};
+const nbKarte = () => {
+  const m = WELT_REG.filter((r) => weltPlayable(r) || weltGardenMeta(r.k).saved);
+  return '<div class="nbWelt">' + weltMapSVG(REGK, weltPalette(REGK)) + '</div><h3>Deine Gärten</h3><div class="nbListe">' + m.map((r) => { const g = weltGardenMeta(r.k); return '<button data-nbw="' + r.k + '"><b>' + esc(r.local) + '</b><span>' + (g.active ? 'Hier bist du gerade, Jahr ' + g.year : g.saved ? 'Jahr ' + g.year + (g.beds ? ', ' + g.beds + ' Beete' : '') : 'Noch nicht begonnen') + '</span></button>'; }).join('') + '</div>';
+};
+const nbFreunde = () => {
+  figSync(); return '<div class="note">Alle Figuren, die hier schon gegärtnert haben. Mit „Weiterspielen“ übernimmt sie den Garten.</div><div class="nbFig">' + st.figs.map((f) => { const da = f.id === st.figId; return '<div class="nbFr' + (da ? ' yes' : '') + '"><canvas width="' + CW + '" height="' + CH + '" data-fig="' + f.id + '" aria-hidden="true"></canvas><b>' + esc(f.c.name) + '</b><small>' + esc(REGIONS[f.r].n) + ', seit ' + f.y + '</small>' + (da ? '<button class="btn ghost" data-act="chrEdit">Aussehen</button>' : '<button class="btn" data-nbf="' + f.id + '">Weiterspielen</button><button class="btn ghost" data-nbx="' + f.id + '">Entfernen</button>') + '</div>'; }).join('') + '</div>'
+    + (st.figs.length < FIGMAX ? '<div class="btnrow"><button class="btn" data-nbneu>Neue Figur</button></div>' : '<div class="note">Das Buch ist voll.</div>');
+};
+const figWechsel = (id) => { figSync(); const f = st.figs.find((x) => x.id === id); if (!f || id === st.figId) return false; st.figId = id; st.chr = sanChr(f.c); st.chrAuto = 0; save(); return true; };
+const figNeu = () => { figSync(); if (st.figs.length >= FIGMAX) return false; st.figId = 0; st.chr = sanChr(chrRandom(chrNameNeu(chrNow().name), true)); st.chrAuto = 1; figSync(); save(); return true; };
+const figWeg = (id) => { const i = st.figs.findIndex((f) => f.id === id); if (i < 0 || id === st.figId) return null; const f = st.figs.splice(i, 1)[0]; save(); return () => { st.figs.splice(i, 0, f); save(); }; };
+CMD.figWechsel = figWechsel; CMD.figNeu = figNeu; CMD.figWeg = (id) => !!figWeg(id);
+const nbBody = (tab, x) => {
+  if (tab === 'pflanzen') return nbPflanzen(x);
+  if (tab === 'tiere') return nbTiere();
+  if (tab === 'kalender') return nbKalender(x);
+  if (tab === 'karte') return nbKarte();
+  if (tab === 'freunde') return nbFreunde();
   if (tab === 'rezepte') {
     const own = typeof yearPick === 'function' ? yearPick(true) : {};
     const nr = Object.keys(st.rcp).length;
@@ -18097,19 +18223,22 @@ const nbBody = (tab) => {
   });
   return h;
 };
-const naturBuch = (tab) => {
-  const t = nbTabs.some(([k]) => k === tab) ? tab : 'voegel';
-  const nav = '<div class="nbTabs" role="tablist" aria-label="Naturbuch">'
-    + nbTabs.map(([k, lbl]) => '<button role="tab" data-nbt="' + k + '" aria-selected="' + (k === t) + '">' + lbl + '</button>').join('')
-    + '</div>';
-  const h = '<div class="kicker">' + esc(REG.n) + ' · Jahr ' + st.year + '</div><h2 id="dlgT">Naturbuch</h2>' + nav + '<div class="nbPane">' + nbBody(t) + '</div>';
+const naturBuch = (tab, x) => {
+  const q = NBALT[tab] || tab, t = nbTabs.some(([k]) => k === q) ? q : 'pflanzen';
+  const nav = '<div class="nbTabs" role="tablist" aria-label="Gartenbuch">' + nbTabs.map(([k, lbl]) => '<button role="tab" data-nbt="' + k + '" aria-selected="' + (k === t) + '">' + lbl + '</button>').join('') + '</div>';
+  const h = '<div class="kicker">' + esc(REG.n) + ' · Jahr ' + st.year + '</div><h2 id="dlgT">Gartenbuch</h2>' + nav + '<div class="nbPane">' + nbBody(t, x) + '</div>';
   modal(h, (el) => {
-    dlg.classList.add('wide');
-    el.querySelectorAll('[data-nbt]').forEach((b) => { b.onclick = () => naturBuch(b.dataset.nbt); });
-    if (t === 'voegel') el.querySelectorAll('canvas[data-k]').forEach((cv) => drawVb(cv, cv.dataset.k, cv.dataset.s === '1'));
+    dlg.classList.add('wide'); const auf = (s, fn) => el.querySelectorAll('[' + s + ']').forEach((b) => { b.onclick = () => fn(b.getAttribute(s)); });
+    auf('data-nbt', (k) => naturBuch(k)); auf('data-nbk', (k) => naturBuch('pflanzen', k)); auf('data-nbz', (k) => naturBuch('pflanzen', k)); auf('data-nbm', (m) => naturBuch('kalender', +m));
+    auf('data-nbw', (k) => weltDialog(k)); el.querySelectorAll('.nbWelt [data-wk]').forEach((b) => { b.onclick = () => weltDialog(b.dataset.wk); });
+    auf('data-nbf', (id) => { if (figWechsel(+id)) { toast(chrNow().name + ' gärtnert jetzt weiter.'); naturBuch('freunde'); } });
+    auf('data-nbx', (id) => { const zu = figWeg(+id); if (zu) { toast('Aus dem Freundschaftsbuch entfernt', () => { zu(); if (dlg.open) naturBuch('freunde'); }); naturBuch('freunde'); } });
+    auf('data-nbneu', () => { if (figNeu()) chrEdit(false); });
+    el.querySelectorAll('canvas[data-k]').forEach((cv) => drawVb(cv, cv.dataset.k, cv.dataset.s === '1'));
+    el.querySelectorAll('canvas[data-fig]').forEach((cv) => { const f = st.figs.find((q) => q.id === +cv.dataset.fig); if (f) drawChr(cv.getContext('2d'), f.id === st.figId ? chrNow() : Object.assign({}, chrBase(), f.c, f.c.own ? null : (REGIONS[f.r].chr || {}).def), 'idle', 0, false); });
   }, () => dlg.classList.remove('wide'));
 };
-ACT.nbuch = (tab) => naturBuch(typeof tab === 'string' ? tab : 'voegel');
+ACT.nbuch = (tab) => naturBuch(typeof tab === 'string' ? tab : 'pflanzen');
 // ---------- Fruchtfolge-Assistent ----------
 // Nährstoffbedarf: 3 Starkzehrer, 2 Mittelzehrer, 1 Schwachzehrer (Einteilung wie in Anbauratgebern), 0 Gründüngung
 const ZEHR = { W: 3, T: 3, Q: 3, P: 3, L: 3, K: 2, C: 2, Z: 2, S: 2, E: 2, b: 2, B: 1, F: 1, M: 1, G: 0, U: 3, Y: 3, D: 1, N: 2, J: 2, X: 1, A: 2, H: 1, V: 2, I: 3, c: 1, t: 0, s: 1, m: 1 };
@@ -19455,7 +19584,7 @@ window.__api = {
   lightsEnds: () => { eveTick(0, 0); const l = lightsG.children.find((o) => o.isLine), p = l && l.geometry.getAttribute('position'); return p ? [[p.getX(0), p.getY(0), p.getZ(0)], [p.getX(p.count - 1), p.getY(p.count - 1), p.getZ(p.count - 1)]] : null; },
   catTexOk: (id) => !!catTex(id, 'sit0'),
   ladderAt: (i) => { const t = GARD.trees[i]; FIG.carry = 'leiter'; FIG.x = t.x + 0.4; FIG.z = t.z + 2; FIG.climb = null; startWork({ what: 'Tcut', pose: 'reach' }, 0); const C = FIG.climb; if (!C) return null; FIG.x = C.x; FIG.z = C.z; return { axis: [t.x, t.z], top: C.top, base: [C.x, C.z], rTop: Math.hypot(C.top[0] - t.x, C.top[2] - t.z), rStem: trunkR(t, C.top[1]), dBase: Math.hypot(C.x - t.x, C.z - t.z) }; },
-  tx: (f) => f({ TOPF, TOPF_FRUEHER, HAUT, topfHeute, blockers, OSORT, OUL, TSIM, gastListe, gastPasst, gastDialog, kultListe, baumArten, REGIONS, REG, CROP, CANDS, WIN, astwerk, schnittstellen, schnittDialog, groupsAt, treeCan, TREES3, buildTree3, haltTick, haltDef, haltG, haltDialog, haltTickBild, haltTag, applyGarden, placeProps, neuRechnen: () => runSim(), RANKART, rankErtrag, rankW, rankG, rankDialog, rankFehlt, roomOf, wuerfeln, wurfPlan, landDef, landStand, landOffen, landG, landTick, landDialog, buildFinish, PWR0, solarN, stromArt, stromDa, pvLage, pvFaktor, upFrei, dripOn, werkLicht, zweitW, beckenQ, bachQ, KP, KPART, heapStand, heapTask, heapNeu, heapWerte, UK, ukBeet, ukAt, ukTask, ukNamen, ukBank, ukJahr, ukNeuerTag, ukMeshes: () => ukG.children, ligTerrace, veranda, jpHof, bachX, wegZ, bachMitte, BACHZ, ACT, gelBeet, mauerWarm, sickerZiel, boarDays, boarVisits, BOAR, kraut, wieseOk, shedW, shedVorn, shedHalb, schneeG, bachG, schneeTick, astar, gIdx, buildGrid, nearestFree, engawaOk: () => stilFrei("engawa"), artBilder, TANKART, KOMPART, tankMass, tankKap, tankArtK, kompArtK, tankSpotAt, tankPasst, tankDialog, kompostDialog, SHEDSTIL, stilOf, KRONE, TREES3, MOEBEL, tankModell, kompostModell, bauTeile, teileWeg, shedBuild, shedBody, petArten, barrel, heap, seatOf, dekoMeshes, CAT, TORT, ankerListe, ankerOk, lightsAnker, lightsSag, sanPower, chrOverNow, chrRandom, PUP_KAT, gestenJetzt, IA, dekoSitz, chrNameNeu, drawTort, CHR, CHR0, sanChr, UIVARS, FARBEN, kontrast, palSnap, halsband, jahrTick, horizontFarbe, regCan, sanGard, gardSet: (g) => { GARD = JSON.parse(JSON.stringify(g)); sanGard(); buildModel(); return GARD; }, packPlan, unpackPlan, ABST, abOf, CHRH, BIRD, homeView, fitGarden, shedDim, SHED, shedG, buildG, crate, placeProps, flyTo, flyHits, animBird, PCAT, updDeko, dekoMeshes, dekoSpotAt, dekoPlaceStart, openDekoObj, treePlace: () => treePlace, treePlaceGo, tpBuild, tpG, terraceY, sayV, taskSay, showAway, houseG, TOOLC, MEAD, seatOf, RASTSPOT, hitAt, hasLawn, CAT, KT, mkFlat, STYLE, hog, pile, nestBox, feeder, K, kAn, pflBild, PB, PLAN, INFO, infoDot, get TSIM() { return TSIM; }, get ACTS() { return ACTS; }, get GARD() { return GARD; }, get TACTS() { return TACTS; }, get WX() { return WX; }, set WX(w) { WX = w; }, st, treeYear, treesRun, treePreview, treeProject, pruneSuggest, treeTasks, treeCan, wxYear, genWX, runSim, sortOf, ulOf, OBST, OSORT, OUL, selectTree, renderPanel, bedLight, BEDS, cells, get SIM() { return SIM; }, fruitTo, treeStage, treeMood, phaseOf, mkPhase, resim, harvestByK, WIN, CROP, lookOf, grassDone, grassApply, grassLitres, get MEAD() { return MEAD; }, startMow, heapSim, scene, R, cam, vp, pick, pickTree, objPick, proj, curPPM, hitAt, showFlat, catTex, dogTexFor, slugT, BIRDT, SLUGM, BIRDS, LADY, dogOn, catHere, tapList, objCands, chr, faunaG, drawChr, chrWorn, figDo, treeSpot, bedSpot, FIG, TREES3, pondAmph, pondSpotAt, pondPlaceStart, POND3, gridFree: (x, z) => { buildGrid(); const q = gIdx(x, z); return q >= 0 && !!GRID.free[q]; }, chrY: () => chr.position.y, DOG, CAT, PCAT, ownCats, catWho, dogDays, birdLoss, scareEff, CATS, dogSpots, dogFresh, birdBed, treeYear, get POWER() { return POWER; }, powOk, powerDialog, eveSet, shedKitDialog, get eveK() { return eveK; }, fountainOn, vorkOk, kitOf, LOCS, pvmOf, yieldWhy, mintSpread, LEGUM, PEREN, shedSpotAt, shedShadeEst, shedWalls, shadeAt, shedPlaceStart, CRAFT, pumpOn, mothLoss, hogHome, stG, wallShadow, moodOf, get JOUR() { return JOUR; }, dogMarks, LAUSK, sanDog, buildAt, buildNow, buildEta, kitSteps, UPS, get TANK() { return TANK; }, shedKitDialog, roofShade, hedgeH, hedgeAt, hedgeShadeEst, HEDGE3, bathFull, bathSpotAt, guestsOf, perches, hedgeDialog, waterEff, hahnOn, hoseTap, sprOn, REG, REGIONS, sprSpot, RAST, rastSpot, rastStart, rastEnd, rastGuard, rastAuto, animRast, rastTraceM, rastBird, rastMs, OBJX, wxNow, wdOf, drawDog, DOGFUR, drawCat, CATC, petCatTex, beeT, hogT, ladyT, texFor, SHAPES, TOPV, BLIGHT, PEEPAL, DRYPAL, NPALE, hiTex, CATFUR, shedBuild, sanKit, KIT0, SHEDSIZE, SHEDCOVER, regF }),
+  tx: (f) => f({ PFLBUCH, naturBuch, figSync, chrNow, TOPF, TOPF_FRUEHER, HAUT, topfHeute, blockers, OSORT, OUL, TSIM, gastListe, gastPasst, gastDialog, kultListe, baumArten, REGIONS, REG, CROP, CANDS, WIN, astwerk, schnittstellen, schnittDialog, groupsAt, treeCan, TREES3, buildTree3, haltTick, haltDef, haltG, haltDialog, haltTickBild, haltTag, applyGarden, placeProps, neuRechnen: () => runSim(), RANKART, rankErtrag, rankW, rankG, rankDialog, rankFehlt, roomOf, wuerfeln, wurfPlan, landDef, landStand, landOffen, landG, landTick, landDialog, buildFinish, PWR0, solarN, stromArt, stromDa, pvLage, pvFaktor, upFrei, dripOn, werkLicht, zweitW, beckenQ, bachQ, KP, KPART, heapStand, heapTask, heapNeu, heapWerte, UK, ukBeet, ukAt, ukTask, ukNamen, ukBank, ukJahr, ukNeuerTag, ukMeshes: () => ukG.children, ligTerrace, veranda, jpHof, bachX, wegZ, bachMitte, BACHZ, ACT, gelBeet, mauerWarm, sickerZiel, boarDays, boarVisits, BOAR, kraut, wieseOk, shedW, shedVorn, shedHalb, schneeG, bachG, schneeTick, astar, gIdx, buildGrid, nearestFree, engawaOk: () => stilFrei("engawa"), artBilder, TANKART, KOMPART, tankMass, tankKap, tankArtK, kompArtK, tankSpotAt, tankPasst, tankDialog, kompostDialog, SHEDSTIL, stilOf, KRONE, TREES3, MOEBEL, tankModell, kompostModell, bauTeile, teileWeg, shedBuild, shedBody, petArten, barrel, heap, seatOf, dekoMeshes, CAT, TORT, ankerListe, ankerOk, lightsAnker, lightsSag, sanPower, chrOverNow, chrRandom, PUP_KAT, gestenJetzt, IA, dekoSitz, chrNameNeu, drawTort, CHR, CHR0, sanChr, UIVARS, FARBEN, kontrast, palSnap, halsband, jahrTick, horizontFarbe, regCan, sanGard, gardSet: (g) => { GARD = JSON.parse(JSON.stringify(g)); sanGard(); buildModel(); return GARD; }, packPlan, unpackPlan, ABST, abOf, CHRH, BIRD, homeView, fitGarden, shedDim, SHED, shedG, buildG, crate, placeProps, flyTo, flyHits, animBird, PCAT, updDeko, dekoMeshes, dekoSpotAt, dekoPlaceStart, openDekoObj, treePlace: () => treePlace, treePlaceGo, tpBuild, tpG, terraceY, sayV, taskSay, showAway, houseG, TOOLC, MEAD, seatOf, RASTSPOT, hitAt, hasLawn, CAT, KT, mkFlat, STYLE, hog, pile, nestBox, feeder, K, kAn, pflBild, PB, PLAN, INFO, infoDot, get TSIM() { return TSIM; }, get ACTS() { return ACTS; }, get GARD() { return GARD; }, get TACTS() { return TACTS; }, get WX() { return WX; }, set WX(w) { WX = w; }, st, treeYear, treesRun, treePreview, treeProject, pruneSuggest, treeTasks, treeCan, wxYear, genWX, runSim, sortOf, ulOf, OBST, OSORT, OUL, selectTree, renderPanel, bedLight, BEDS, cells, get SIM() { return SIM; }, fruitTo, treeStage, treeMood, phaseOf, mkPhase, resim, harvestByK, WIN, CROP, lookOf, grassDone, grassApply, grassLitres, get MEAD() { return MEAD; }, startMow, heapSim, scene, R, cam, vp, pick, pickTree, objPick, proj, curPPM, hitAt, showFlat, catTex, dogTexFor, slugT, BIRDT, SLUGM, BIRDS, LADY, dogOn, catHere, tapList, objCands, chr, faunaG, drawChr, chrWorn, figDo, treeSpot, bedSpot, FIG, TREES3, pondAmph, pondSpotAt, pondPlaceStart, POND3, gridFree: (x, z) => { buildGrid(); const q = gIdx(x, z); return q >= 0 && !!GRID.free[q]; }, chrY: () => chr.position.y, DOG, CAT, PCAT, ownCats, catWho, dogDays, birdLoss, scareEff, CATS, dogSpots, dogFresh, birdBed, treeYear, get POWER() { return POWER; }, powOk, powerDialog, eveSet, shedKitDialog, get eveK() { return eveK; }, fountainOn, vorkOk, kitOf, LOCS, pvmOf, yieldWhy, mintSpread, LEGUM, PEREN, shedSpotAt, shedShadeEst, shedWalls, shadeAt, shedPlaceStart, CRAFT, pumpOn, mothLoss, hogHome, stG, wallShadow, moodOf, get JOUR() { return JOUR; }, dogMarks, LAUSK, sanDog, buildAt, buildNow, buildEta, kitSteps, UPS, get TANK() { return TANK; }, shedKitDialog, roofShade, hedgeH, hedgeAt, hedgeShadeEst, HEDGE3, bathFull, bathSpotAt, guestsOf, perches, hedgeDialog, waterEff, hahnOn, hoseTap, sprOn, REG, REGIONS, sprSpot, RAST, rastSpot, rastStart, rastEnd, rastGuard, rastAuto, animRast, rastTraceM, rastBird, rastMs, OBJX, wxNow, wdOf, drawDog, DOGFUR, drawCat, CATC, petCatTex, beeT, hogT, ladyT, texFor, SHAPES, TOPV, BLIGHT, PEEPAL, DRYPAL, NPALE, hiTex, CATFUR, shedBuild, sanKit, KIT0, SHEDSIZE, SHEDCOVER, regF }),
   // Cozy-Einstieg und Spielspaß: Bildschirmpunkte von Beeten und Feldern, Stimmung, neuer Tag (für Tests)
   bedXY: (n) => { const b = BEDS[n], [x, y] = proj(b.x, b.h, b.z), r = stageEl.getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; },
   cellXY: (k) => { const c = cells[k], [x, y] = proj(c.x, c.b.h + 0.08, c.z), r = stageEl.getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; },

@@ -23,11 +23,11 @@ test('D3 Weltkarte zeigt alle geplanten Regionen in Landessprache und markiert W
   await expect(page.locator('#wkGo')).toHaveCount(0);
 });
 
-test('R8 Naturbuch hat 4 Reiter und gliedert Ziele in Können / Garten / Region', async ({ page }) => {
+test('R8/F7 Gartenbuch hat 7 Reiter und gliedert Ziele in Können / Garten / Region', async ({ page }) => {
   await gaertnern(page);
   await page.evaluate(() => window.__api.open('nbuch'));
-  await expect(page.locator('#dlgT')).toContainText('Naturbuch');
-  await expect(page.locator('.nbTabs [role="tab"]')).toHaveCount(4);
+  await expect(page.locator('#dlgT')).toContainText('Gartenbuch');
+  await expect(page.locator('.nbTabs [role="tab"]')).toHaveCount(7);
   await page.locator('.nbTabs [data-nbt="ziele"]').click();
   const headings = await page.locator('.nbPane h3').allTextContents();
   expect(headings.some((h) => h.startsWith('Können'))).toBe(true);
