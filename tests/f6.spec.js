@@ -139,3 +139,25 @@ test('F6 Haltbar machen: Ligurien trocknet in der Sonne, Japan unter dem Vordach
   expect(nass).toMatchObject({ glas: 0 }); expect(nass.n).toBeLessThan(6); // Dauerregen verdirbt die Ladung
   expect(kaki).toMatchObject({ glas: 1, n: 28 }); expect(rettich.glas).toBe(1); expect(rettich.n).toBeGreaterThan(rettich.tage); expect(sued).toBeNull();
 });
+
+test('F6 Baumschnitt: das Astwerk zeigt, was weg soll; jeder Schnitt nimmt genau das heraus und hinterlässt eine Wunde am Baum', async () => {
+  const r = await rechner({}).evaluate(() => window.__api.tx((o) => {
+    const st = window.__st, t = o.GARD.trees[0], out = {}; st.day = 30; o.neuRechnen();
+    t.s.G.forEach((g, i) => { if (i < 4) { g.L = Math.max(g.L, 1.2); g.d = 1.3; g.ws = 2; g.fw = 7; } else { g.L = 0.9; g.d = 0.4; } }); o.neuRechnen();
+    const zahl = (art, g) => o.astwerk(t, o.groupsAt(t, 30), 30).filter((q) => q.art === art && (g == null || q.g === g)).length, alles = () => ({ innen: zahl('innen', 1), schoss: zahl('schoss', 1), alt: zahl('alt', 1), konkurrenz: zahl('konkurrenz'), seite: zahl('seite', 1), wunden: o.schnittstellen(t, o.groupsAt(t, 30), 30).length });
+    const lang = () => o.groupsAt(t, 30)[1].L; out.vor = alles(); const l0 = lang(); [['inw', 1], ['ws', 1], ['verj', 1], ['comp', 4], ['ableit', 1]].forEach(([k, g]) => { const ok = window.__api.cmd('tact', 'cut', t.id, { k, g }); out[k] = ok ? alles() : 'ging nicht: ' + o.treeCan('cut', t.id, { k, g }, 30); }); out.kurz = lang() / l0; return out; }));
+  expect(r.vor).toMatchObject({ konkurrenz: 1, seite: 3, wunden: 0, schoss: 2 }); expect(r.vor.innen).toBeGreaterThan(0); expect(r.vor.alt).toBeGreaterThan(0);
+  expect(r.inw).toMatchObject({ innen: 0, schoss: 2 }); expect(r.ws).toMatchObject({ schoss: 0, konkurrenz: 1 }); expect(r.verj).toMatchObject({ alt: 0, seite: 3 }); expect(r.comp).toMatchObject({ konkurrenz: 0, seite: 3 });
+  expect(r.kurz).toBeCloseTo(0.78, 2); const w = ['inw', 'ws', 'verj', 'comp', 'ableit'].map((k) => r[k].wunden); w.forEach((n, i) => expect(n).toBeGreaterThan(i ? w[i - 1] : 0));
+});
+
+test('F6 Baumschnitt mit der Maus: zeigen erklärt, klicken schneidet, zurücknehmen geht, der Baum im Garten zeigt die Wunde', async ({ page }) => {
+  const errors = await open(page);
+  await page.evaluate(() => window.__api.tx((o) => { const t = o.GARD.trees[0]; window.__st.day = 30; t.s.G[1].ws = 3; t.s.G[1].L = 1.3; o.neuRechnen(); o.schnittDialog(t); }));
+  const ast = page.locator('.snAst[data-sn="ws|1"]').first(), info = page.locator('.snI'), n = () => page.evaluate(() => window.__api.tx((o) => { const t = o.GARD.trees[0]; o.buildTree3(t, o.groupsAt(t, 30)); const w = o.TREES3[t.id].wunden; return [document.querySelectorAll('.snAst[data-sn="ws|1"]').length, w ? w.count : 0]; }));
+  const punkt = async () => ast.evaluate((g) => { const l = g.querySelectorAll('line'), q = l[l.length - 1], m = q.ownerSVGElement.getScreenCTM(), x = (+q.getAttribute('x1') + 3 * +q.getAttribute('x2')) / 4, y = (+q.getAttribute('y1') + 3 * +q.getAttribute('y2')) / 4; return [m.a * x + m.e, m.d * y + m.f]; });
+  const vor = await n(), p = await punkt(); expect(vor[0]).toBeGreaterThan(0);
+  await page.mouse.move(p[0], p[1]); await expect(info).toContainText('Wasserschosse'); expect((await n())[0]).toBe(vor[0]);
+  await page.mouse.click(p[0], p[1]); await expect.poll(async () => (await n())[0]).toBe(0); expect((await n())[1]).toBeGreaterThan(vor[1]);
+  await page.click('[data-snr]'); await expect.poll(async () => (await n())[0]).toBe(vor[0]); expect(errors).toEqual([]);
+});

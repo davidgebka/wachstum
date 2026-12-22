@@ -123,7 +123,7 @@ const renderTree = (t, d) => {
   if (g) h += '<div class="note"><b>' + grpName(g, tGrp) + '</b>: ' + m1t(g.L) + ' m lang, ' + Math.round(g.a) + '° aus der Senkrechten, Fruchtholz ' + Math.round(g.fw) + ' Jahre, ' + (g.d > 1.05 ? 'dicht' : g.d > 0.7 ? 'locker' : 'licht') + (Math.round(g.ws) ? ', ' + Math.round(g.ws) + ' Wasserschoss' + (Math.round(g.ws) > 1 ? 'e' : '') : '') + ', Sorte ‚' + esc(sortOf(t.art, g.v).n) + '‘. Blütenknospen: ' + budWord(g.bud) + '.</div>';
   // Schnitt
   const sug = pruneSuggest(t, d);
-  h += '<h3>Schnitt</h3>';
+  h += '<h3>Schnitt</h3><div class="btnrow"><button class="btn" data-act="schnitt">Baum schneiden</button></div>';
   if (sug.length) h += '<ul class="tasks tsug">' + sug.slice(0, 5).map(([k, gi, why]) => '<li><span style="flex:1">' + esc(why) + '</span><button class="mini" data-act="tCut" data-k="' + k + '" data-g="' + gi + '">' + CUTK[k][0] + '</button></li>').join('') + '</ul>';
   else h += '<div class="note">Der Baum braucht gerade keinen Schnitt.</div>';
   if (tCut) h += cutPreview(t, tCut.k, tCut.g, d);
@@ -255,7 +255,7 @@ const czTree = (t, d) => {
   h += '<div class="czPlant">' + moodSVG(m.k, 54) + '<div><b>' + esc(treeShort(t)) + '</b><span class="czMood" style="color:' + MOODS[m.k][1] + '">' + MOODS[m.k][0] + '</span>' + (t.s.age + 1 >= ulOf(t.art, t.ul).ff ? starSVG(stars) : '') + '<span class="czSt">' + esc(treeStage(t, d)) + '</span>' + (st.lupe ? '<small>' + esc(m.why) + (r ? ' · Ernte ' + kg(r.kg) + ' kg' : '') + '</small>' : '') + '</div></div>';
   // Pflege: dieselben Prüfungen wie im Planungsmodus, nur was heute geht
   const btn = (act, txt, col, on, data) => '<button class="czAct" data-act="' + act + '"' + (data || '') + (on ? ' aria-pressed="true"' : '') + ' style="--c:' + col + '">' + txt + '</button>';
-  let acts = '';
+  let acts = pruneSuggest(t, q).some(([k, g]) => k !== 'bind' && !treeCan('cut', t.id, { k, g }, q)) ? btn('schnitt', 'Selbst schneiden', UIC.ertragMit, false) : '';
   pruneSuggest(t, q).filter(([k, g]) => !treeCan('cut', t.id, { k, g }, q)).filter(([k], i, a) => a.findIndex((x) => x[0] === k) === i).slice(0, 3).forEach(([k, g]) => { acts += btn('czTCut', CUTK[k][0], UIC.ertragMit, false, ' data-k="' + k + '" data-g="' + g + '"'); });
   TCARE.forEach(([k, n, col]) => { const on = hasTact(k, t.id, q); if (on || !treeCan(k, t.id, {}, q)) acts += btn('tAct', on ? '✓ ' + n : n, col, on, ' data-t="' + k + '"'); });
   const sc = scionsFor(st.year, q), sv = Object.keys(sc).find((v) => sc[v] === 'winter' && sortArt(v) === t.art && !t.s.G.some((g) => g.v === v));

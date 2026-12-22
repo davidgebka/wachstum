@@ -148,7 +148,7 @@ const OBSTK = STYLE.g('obst'); // Farben des Baums im Stil-Paket (00a-stil-pflan
 const buildTree3 = (t, G) => {
   let T = TREES3[t.id];
   if (!T) { T = TREES3[t.id] = { g: new THREE.Group(), barkM: lam(OBSTK.rinde), wsM: lam(OBSTK.wasserschoss), crownM: new THREE.MeshPhongMaterial({ color: OBSTK.laub, flatShading: true, shininess: 0, specular: SZC.ohneGlanz }), lightM: new THREE.MeshPhongMaterial({ color: OBSTK.kroneHell, flatShading: true, shininess: 0, specular: SZC.ohneGlanz }), blosM: lam(OBSTK.blueteStart), fruitM: lam(OBSTK.fruchtStart), shadow: new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: SZC.schattenBaum, transparent: true, opacity: 0.22, depthWrite: false })), key: '' }; T.shadow.rotation.x = -Math.PI / 2; T.shadow.position.y = 0.005; T.shadow.visible = false; scene.add(T.shadow); T.g.userData.tree = t.id; treesG.add(T.g); T.fade = 1; }
-  const ul = ulOf(t.art, t.ul), stem = ul.stem, key = JSON.stringify([G.map((g) => [Math.round(g.L * 20), Math.round(g.a / 3), Math.round(g.d * 10), Math.round(g.ws), g.az]), stem, t.s.age, ul.pfahl]);
+  const ul = ulOf(t.art, t.ul), stem = ul.stem, tag = Math.floor(st.day), W = schnittstellen(t, G, tag), key = JSON.stringify([G.map((g) => [Math.round(g.L * 20), Math.round(g.a / 3), Math.round(g.d * 10), Math.round(g.ws), g.az, altZahl(g)]), stem, t.s.age, ul.pfahl, W.map((q) => q.k + q.g + (q.d === tag ? 'h' : ''))]);
   T.g.position.set(t.x, 0, t.z); T.t = t;
   if (key === T.key) return T; T.key = key;
   while (T.g.children.length) T.g.remove(T.g.children[0]);
@@ -162,6 +162,10 @@ const buildTree3 = (t, G) => {
     T.g.add(stick(T.barkM, base, dir, g.L, r)); T.segs.push([base.x, base.y, base.z, base.x + dir.x * g.L, base.y + dir.y * g.L, base.z + dir.z * g.L, r, r * 0.45, 'b']);
     for (let k = 0; k < Math.min(Math.round(g.ws), 4); k++) { const p = base.clone().add(dir.clone().multiplyScalar(g.L * (0.35 + 0.15 * k))); const wd = new THREE.Vector3((rnd() - 0.5) * 0.15, 1, (rnd() - 0.5) * 0.15), wl = 0.32 + 0.1 * (k % 2) + 0.04 * g.ws, w = stick(T.wsM, p, wd, wl, 0.012); T.g.add(w); T.ws.push(w); wd.normalize(); T.segs.push([p.x, p.y, p.z, p.x + wd.x * wl, p.y + wd.y * wl, p.z + wd.z * wl, 0.012, 0.006, 'w']); }
   });
+  // Seitenäste, Fruchtholz, Triebe nach innen und die Wunden der Schnitte (58-astwerk.js), je ein Netz
+  { const S = astwerk(t, G, tag).filter((q) => ['seite', 'innen', 'alt', 'spiess'].includes(q.art)), von = new THREE.Vector3(), rw = new THREE.Vector3();
+    if (S.length) { const m = new THREE.InstancedMesh(unitCyl, T.barkM, S.length); S.forEach((q, i) => { von.set(...q.a); rw.set(...q.b).sub(von); const l = rw.length(); m.setMatrixAt(i, bM.compose(von, bQ.setFromUnitVectors(UP, rw.normalize()), bS.set(q.r, l, q.r))); T.segs.push([...q.a, ...q.b, q.r, q.r * 0.6, 's']); }); m.frustumCulled = false; m.userData.zweige = S.length; T.g.add(m); }
+    if (W.length) { const m = new THREE.InstancedMesh(unitFruit, lam(STYLE.topf.stroh), W.length); bQ.identity(); W.forEach((q, i) => m.setMatrixAt(i, bM.compose(von.set(...q.p), bQ, bS.setScalar(q.r * 1.5)))); m.frustumCulled = false; m.userData.wunden = W.length; T.g.add(m); T.wunden = m; } else T.wunden = null; }
   kroneBauen(T, t, G, stem);
   if (age < 3 || ul.pfahl) { const p = stick(lam(OBSTK.pfahl), new THREE.Vector3(0.09, 0, 0.04), UP, stem + 0.45, 0.018); T.g.add(p); T.segs.push([0.09, 0, 0.04, 0.09, stem + 0.45, 0.04, 0.018, 0.018, 'p']); }
   // Früchte auf der unteren Hälfte der Krone
