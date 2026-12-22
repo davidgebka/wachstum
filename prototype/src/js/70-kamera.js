@@ -138,7 +138,7 @@ const endPtr = (e) => {
   if (!ptrs.has(e.pointerId)) return; const wasTwo = typeof gest === 'object'; ptrs.delete(e.pointerId);
   if (ptrs.size === 0) {
     if (moved < 6) {
-      const now = performance.now();
+      const now = e.timeStamp || performance.now(); // Zeitpunkt des Tippens, nicht der Verarbeitung: sonst geht der Doppeltipp verloren, wenn das Bild stockt
       // Baum pflanzen: der Tipp wählt den Platz
       if (tpTap(e.offsetX, e.offsetY)) { lastTap = now; return; }
       // Cozy: ein gewähltes Werkzeug geht vor, sonst fängt ein vorbeifliegendes Tier den Tipp ab

@@ -1,12 +1,13 @@
 // Obstbäume: Ertrag, Blüte, Bestäubung, Alternanz, Schnitt, Schorf, Veredeln, Bedienung in beiden Modi
 const { test, expect } = require('@playwright/test');
 const { open, panelText, reiter } = require('./helpers');
+const { rechner } = require('./rechnen');
 
 // Modell im Browser rechnen: tx gibt Zugriff auf Baummodell und Befehle (ohne Modusschalter)
 const tx = (page, fn, arg) => page.evaluate(([src, a]) => window.__api.tx((o) => (0, eval)('(' + src + ')')(o, a)), [fn.toString(), arg]);
 
-test('Apfelbaum im Beispielgarten: Ertrag plausibel, Blüte im Südwesten früher', async ({ page }) => {
-  const errors = await open(page);
+test('Apfelbaum im Beispielgarten: Ertrag plausibel, Blüte im Südwesten früher', async () => {
+  const page = rechner();
   const r = await tx(page, (o) => {
     const t = o.GARD.trees[0], out = {};
     ['ulm', 'hamburg', 'freiburg', 'berlin'].forEach((loc) => {
@@ -20,11 +21,10 @@ test('Apfelbaum im Beispielgarten: Ertrag plausibel, Blüte im Südwesten frühe
   // 12-jähriger Boskoop auf MM106, ohne Pollenspender im Garten: 4–14 kg im mittleren Jahr
   for (const loc of Object.keys(r)) { expect(r[loc].med, loc).toBeGreaterThan(4); expect(r[loc].med, loc).toBeLessThan(14); }
   expect(r.freiburg.bloom).toBeLessThan(r.hamburg.bloom - 5);
-  expect(errors).toEqual([]);
 });
 
-test('Pollenspender, Ausdünnen und Alternanz', async ({ page }) => {
-  await open(page);
+test('Pollenspender, Ausdünnen und Alternanz', async () => {
+  const page = rechner();
   const r = await tx(page, (o) => {
     const A = window.__api, kg0 = o.TSIM.O1.kg;
     // zwei diploide Sorten in der Nähe: der triploide Boskoop setzt besser an
@@ -43,8 +43,8 @@ test('Pollenspender, Ausdünnen und Alternanz', async ({ page }) => {
   expect(r.bud[1]).toBeGreaterThan(r.bud[0] * 1.5);
 });
 
-test('Schnitt: Winter treibt, Sommer beruhigt, Konkurrenztrieb raus bringt Licht', async ({ page }) => {
-  await open(page);
+test('Schnitt: Winter treibt, Sommer beruhigt, Konkurrenztrieb raus bringt Licht', async () => {
+  const page = rechner();
   const r = await tx(page, (o) => {
     const t = o.GARD.trees[0], P = (e) => o.treePreview(t, e);
     return { comp: P({ t: 'cut', k: 'comp', g: 4, d: 50 }).li, wsW: P({ t: 'cut', k: 'ws', g: -1, d: 50 }).ws, wsS: P({ t: 'cut', k: 'ws', g: -1, d: 185 }).ws, kopf: P({ t: 'cut', k: 'kopf', g: 1, d: 50 }).ws,
@@ -57,8 +57,8 @@ test('Schnitt: Winter treibt, Sommer beruhigt, Konkurrenztrieb raus bringt Licht
   expect(r.sugg).toContain('comp'); expect(r.sugg).toContain('ws');
 });
 
-test('Schorf: resistente Sorte und Laubrechen helfen', async ({ page }) => {
-  await open(page);
+test('Schorf: resistente Sorte und Laubrechen helfen', async () => {
+  const page = rechner();
   const r = await tx(page, (o) => {
     const t0 = o.GARD.trees[0], run = (v) => { const t = JSON.parse(JSON.stringify(t0)); t.v = v; t.s.G.forEach((g) => { g.v = v; }); let s = 0; for (let y = 2018; y <= 2025; y++) s += o.treeYear(t, { y, wx: o.wxYear(y, 'freiburg'), wxp: o.wxYear(y - 1, 'freiburg'), ev: [], donors: [] }).Sleaf; return s / 8; };
     const rk = o.treePreview(t0, { t: 'rake', d: 310 });
@@ -70,8 +70,8 @@ test('Schorf: resistente Sorte und Laubrechen helfen', async ({ page }) => {
   expect(r.inoc[1]).toBeLessThan(r.inoc[0] * 0.6);
 });
 
-test('Veredeln: Reiser im Winter, Rindenpfropfen im Frühjahr, neue Sorte am Ast', async ({ page }) => {
-  await open(page);
+test('Veredeln: Reiser im Winter, Rindenpfropfen im Frühjahr, neue Sorte am Ast', async () => {
+  const page = rechner();
   const r = await tx(page, (o) => {
     const A = window.__api, out = {};
     o.st.day = 120; out.noScion = o.treeCan('graft', 'O1', { g: 2, v: 'topaz', k: 'rind' }, 120);
@@ -90,8 +90,8 @@ test('Veredeln: Reiser im Winter, Rindenpfropfen im Frühjahr, neue Sorte am Ast
   expect(r.bank).toEqual(expect.arrayContaining(['topaz', 'rewena']));
 });
 
-test('Kirsche, Birne und Zwetschge tragen nach einigen Jahren', async ({ page }) => {
-  await open(page);
+test('Kirsche, Birne und Zwetschge tragen nach einigen Jahren', async () => {
+  const page = rechner();
   const r = await tx(page, (o) => {
     const A = window.__api, out = {};
     [['kirsche', 'morellenfeuer', 'gisela'], ['birne', 'conference', 'quitte'], ['zwetschge', 'hauszwetschge', 'wavit']].forEach(([art, v, ul]) => {

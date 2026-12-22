@@ -66,26 +66,6 @@ test('Zwei Schnitte am selben Baum stehen unterscheidbar in der Liste', async ({
   expect(errors).toEqual([]);
 });
 
-test('Jahresrückblick nennt, was am meisten geholfen hat', async ({ page }) => {
-  const errors = await open(page);
-  await cozy(page, { day: 140 });
-  await page.evaluate(() => { ['I', 'II', 'III'].forEach((b) => window.__api.cmd('act', 'comp', b)); window.__st.day = 160; ['I', 'III'].forEach((b) => window.__api.cmd('act', 'water', b)); });
-  const y = await page.evaluate(() => window.__st.year);
-  const h0 = await page.evaluate(() => window.__api.simHash());
-  await page.evaluate(() => window.__api.newYear());
-  await page.waitForSelector('#dlg[open]');
-  const r = await page.evaluate((y) => window.__st.yrs[y], y);
-  expect(Object.keys(r.eff).sort()).toEqual(['comp', 'water']);
-  const txt = await page.locator('#dlg .czEff').innerText();
-  expect(txt).not.toContain('hätte der Garten');
-  if (r.kg - r.kg0 >= 0.1) expect(txt).toMatch(/Am meisten geholfen hat (der Kompost|das Gießen)/);
-  // die Rechnung danach ist dieselbe wie ohne den Vergleich
-  const h1 = await page.evaluate(() => { const a = window.__api.simHash(); window.__api.sim(); return [a, window.__api.simHash()]; });
-  expect(h1[0]).toBe(h1[1]);
-  expect(h0).toBeTruthy();
-  expect(errors).toEqual([]);
-});
-
 test('Samentüte bleibt in der Hand: ganze Reihe säen wie mit dem Pinsel der Planung', async ({ page }) => {
   const errors = await startCozy(page, 'fresh');
   const to = await page.evaluate(() => window.__api.bedXY(0)); await page.mouse.click(to.x, to.y);

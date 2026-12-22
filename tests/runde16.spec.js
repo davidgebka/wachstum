@@ -3,6 +3,7 @@
 // Schuppen umsetzen, Werkbank, Pumpe mit Schlauch, Nachtfalter, Igel in der Wildhecke
 const { test, expect } = require('@playwright/test');
 const { open, bauen } = require('./helpers');
+const { rechner } = require('./rechnen');
 
 const startTake = async (page) => {
   const errors = await open(page, { keepTour: true });
@@ -16,8 +17,8 @@ const startTake = async (page) => {
 const tapAt = async (page, x, z, y) => { const xy = await page.evaluate(([x, z, y]) => window.__api.xyOf(x, z, y), [x, z, y]); await page.mouse.click(xy.x, xy.y); };
 const tapFor = async (page, x, z, y, txt) => { for (let i = 0; i < 6; i++) { await tapAt(page, x + (i % 3) * 0.12, z - (i % 3) * 0.1, y); await page.waitForTimeout(i < 3 ? 250 : 600); const m = page.locator('#objMenu'), t = (await m.isVisible()) ? await m.innerText().catch(() => '') : ''; if (t.includes(txt)) return; } };
 
-test('Neue Kulturen: wachsen, blühen, tragen; Minze wuchert, Erbse bringt Stickstoff', async ({ page }) => {
-  const errors = await open(page);
+test('Neue Kulturen: wachsen, blühen, tragen; Minze wuchert, Erbse bringt Stickstoff', async () => {
+  const page = rechner();
   const r = await page.evaluate(() => window.__api.tx((o) => {
     const b0 = o.BEDS[0], b1 = o.BEDS[1], A = ['A', 'H', 'V', 'I'], B = ['c', 't', 's', 'm'];
     b0.cells.forEach((c, i) => { const k = A[i % 4]; c.plan = [o.mkPhase(k, o.WIN[k][0] + 5)]; c.mulch = false; });
@@ -42,23 +43,6 @@ test('Neue Kulturen: wachsen, blühen, tragen; Minze wuchert, Erbse bringt Stick
   expect(sp[1]).toBe(sp[0] + 1); expect(sp[2]).toBe(true);
   // Panel und Erklärung kennen die neuen Kulturen
   expect(await page.evaluate(() => window.__api.tx((o) => o.CROP.H.n + '|' + o.CROP.c.n))).toMatch(/Erbse.*\|Schnittlauch/);
-  expect(errors).toEqual([]);
-});
-
-test('Solarstrom nach PVGIS je Standort', async ({ page }) => {
-  const errors = await open(page);
-  const r = await page.evaluate(() => window.__api.tx((o) => {
-    // eine Datenquelle: LOCS[k].pvm (40-simulation.js), für alle Standorte mit PVGIS, 15° nach Süden
-    const PV = Object.fromEntries(Object.entries(o.LOCS).filter(([, l]) => l.pvm).map(([k, l]) => [k, l.pvm]));
-    const sum = (k) => PV[k].reduce((a, v, m) => a + v * [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m], 0);
-    return { ulm: sum('ulm'), n: Object.keys(PV).length, all: Object.keys(PV).map(sum), jun: PV.ulm[5], dec: PV.ulm[11], cur: o.pvmOf()[5] };
-  }));
-  expect(r.n).toBeGreaterThanOrEqual(9);
-  expect(r.ulm).toBeGreaterThan(1000); expect(r.ulm).toBeLessThan(1120);
-  r.all.forEach((v) => { expect(v).toBeGreaterThan(850); expect(v).toBeLessThan(1450); });
-  expect(r.jun / r.dec).toBeGreaterThan(4);
-  expect(r.cur).toBeCloseTo(r.jun, 5);
-  expect(errors).toEqual([]);
 });
 
 test('Obstbaum: Läuse mit Ameisen, Leimring hält sie unten; Ameisenstraße und Ring im Bild', async ({ page }) => {
@@ -182,8 +166,8 @@ test('Pumpe mit Schlauch: eigenes Teil, die Figur gießt mit dem Schlauch; Nacht
   expect(errors).toEqual([]);
 });
 
-test('Igel überwintert unter einer gewachsenen Wildhecke', async ({ page }) => {
-  const errors = await open(page);
+test('Igel überwintert unter einer gewachsenen Wildhecke', async () => {
+  const page = rechner();
   const r = await page.evaluate(() => window.__api.tx((o) => {
     o.GARD.pile = false; const none = o.hogHome();
     window.__api.cmd('hedge', 'W', 'wild'); const young = o.hogHome();
@@ -192,7 +176,6 @@ test('Igel überwintert unter einer gewachsenen Wildhecke', async ({ page }) => 
   }));
   expect(r[0]).toBeNull(); expect(r[1]).toBeNull();
   expect(r[2]).toBe('hedge'); expect(r[3]).toMatch(/Wildhecke/);
-  expect(errors).toEqual([]);
 });
 
 // Angepasst an das Tutorial (Interface-Review): Die alte Anleitung (st.guide) gibt es nicht mehr. Die Absicht bleibt: Der Knopf

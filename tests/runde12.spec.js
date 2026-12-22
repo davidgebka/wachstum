@@ -1,6 +1,7 @@
 // Runde 12 (Roadmap Phase 0–4): Reihe säen, Zeit läuft nach Dialogen weiter, leiseres Summen, …
 const { test, expect } = require('@playwright/test');
 const { open, bauen, reiter, menue } = require('./helpers');
+const { rechner } = require('./rechnen');
 
 // Cozy mit dem übernommenen Garten (Mitte Mai, Beete bepflanzt, einiges erst geplant)
 const startTake = async (page) => {
@@ -17,7 +18,7 @@ const speed = (page) => page.evaluate(() => window.__st.speed);
 // ein Feld wählen, auf dem nichts wächst, aber später etwas geplant ist
 const plannedFree = (page) => page.evaluate(() => window.__api.tx((o) => { const d = Math.floor(window.__st.day); const c = o.cells.find((c) => !o.phaseOf(c, d) && c.plan.some((p) => p.a > d)); return c ? { k: c.k, b: c.b.n } : null; }));
 
-test('Ganze Reihe sät auch dort, wo nur etwas geplant war, und meldet, was passiert ist', async ({ page }) => {
+test('Ganze Reihe sät auch dort, wo nur etwas geplant war, und meldet, was passiert ist; dann alle freien Felder im Beet', async ({ page }) => {
   const errors = await startTake(page);
   const f = await plannedFree(page);
   expect(f).toBeTruthy();
@@ -34,25 +35,16 @@ test('Ganze Reihe sät auch dort, wo nur etwas geplant war, und meldet, was pass
   expect(row.filter((k) => k === ch).length).toBeGreaterThan(2);
   await expect(page.locator('#toast')).toContainText('in der Reihe');
   await expect(page.locator('#toast')).toContainText('Rückgängig');
-  // noch einmal: nichts mehr frei, und das wird gesagt
   await page.click('#toast button');
   await page.waitForTimeout(300);
-  await page.click('#brushRow'); await page.waitForTimeout(100); await page.click('#brushRow');
-  await expect(page.locator('#toast')).toContainText('kein Feld mehr frei');
-  expect(errors).toEqual([]);
-});
-
-test('Alle freien Felder im Beet auf einmal', async ({ page }) => {
-  const errors = await startTake(page);
-  const f = await plannedFree(page);
-  await page.evaluate((f) => window.__api.focus(f.b, f.k), f);
-  await page.waitForTimeout(500);
-  await page.click('[data-act=czPick]');
-  await page.locator('.pk[data-ch]').first().click();
+  // alle freien Felder im Beet auf einmal
   await page.click('#brushAll');
   const free = await page.evaluate((b) => window.__api.tx((o) => { const d = Math.floor(window.__st.day); return o.BEDS[b].cells.filter((c) => !o.phaseOf(c, d)).length; }), f.b);
   expect(free).toBe(0);
   await expect(page.locator('#toast')).toContainText('im Beet');
+  // noch einmal: nichts mehr frei, und das wird gesagt
+  await page.click('#brushRow');
+  await expect(page.locator('#toast')).toContainText('kein Feld mehr frei');
   expect(errors).toEqual([]);
 });
 
@@ -342,8 +334,8 @@ test('Grasschnitt nach dem Mähen: Kompost, Mulch fürs Beet, Merken', async ({ 
 });
 
 // ---------- Phase 4: Katzen mit Charakter, Hund, Schäden mit Gegenmaßnahme, Vogelscheuche ----------
-test('Katzen haben Charakter, Verscheuchen verhindert das Scharren an diesem Tag, der Hund hält sie fern', async ({ page }) => {
-  const errors = await open(page);
+test('Katzen haben Charakter, Verscheuchen verhindert das Scharren an diesem Tag, der Hund hält sie fern', async () => {
+  const page = rechner();
   const r = await page.evaluate(() => {
     const A = window.__api, who = new Set(), cats = A.tx((o) => o.CATS.map((c) => c.ch));
     const dog0 = A.tx((o) => o.GARD.dog && o.GARD.dog.n); A.cmd('dog', null); // der Hund ist von Anfang an da; zum Vergleich erst ohne
@@ -362,7 +354,6 @@ test('Katzen haben Charakter, Verscheuchen verhindert das Scharren an diesem Tag
   expect(r.after.some((x) => parseInt(x, 10) === r.d0)).toBeFalsy();
   expect(r.after.length).toBe(r.digs.length - 1);
   expect(r.withDog.length).toBeLessThan(r.digs.length);
-  expect(errors).toEqual([]);
 });
 
 test('Hund: gräbt im Beet, mit Buddelecke nicht mehr; nachgießen verhindert den gelben Fleck; Hund-Reiter im Charaktermenü', async ({ page }) => {
@@ -412,8 +403,8 @@ test('Vögel an Erdbeeren: Netz und Vogelscheuche helfen, die Scheuche wirkt nac
   expect(errors).toEqual([]);
 });
 
-test('Kirschbaum: Stare holen einen Teil, das Netz über der Krone rettet ihn', async ({ page }) => {
-  const errors = await open(page);
+test('Kirschbaum: Stare holen einen Teil, das Netz über der Krone rettet ihn', async () => {
+  const page = rechner();
   const r = await page.evaluate(() => {
     const A = window.__api, id = A.cmd('plantTree', 'kirsche', null, null, 3, 3);
     const g = () => A.tx((o) => o.TSIM[id].grp.map((x) => x.bird));
@@ -426,5 +417,4 @@ test('Kirschbaum: Stare holen einen Teil, das Netz über der Krone rettet ihn', 
   expect(r.n).toBe(1);
   expect(Math.max(...r.b0)).toBeGreaterThan(0.1);
   expect(Math.max(...r.b1)).toBeLessThan(Math.max(...r.b0) / 3);
-  expect(errors).toEqual([]);
 });

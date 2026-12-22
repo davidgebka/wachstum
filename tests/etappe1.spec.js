@@ -1,9 +1,10 @@
 // Etappe 1a: Lichterkette folgt dem Schuppen, Leiter am Stamm, Standardtiere Süddeutschland (Wolle, Willy/Bo/Nala/Luna)
 const { test, expect } = require('@playwright/test');
 const { open } = require('./helpers');
+const { rechner } = require('./rechnen');
 
-test('Lichterkette: der Schuppen wird versetzt und gedreht, das Kettenende hängt am neuen Befestigungspunkt', async ({ page }) => {
-  const errors = await open(page);
+test('Lichterkette: der Schuppen wird versetzt und gedreht, das Kettenende hängt am neuen Befestigungspunkt', async () => {
+  const page = rechner();
   const r = await page.evaluate(() => {
     const A = window.__api; A.cmd('power', undefined);
     A.tx((o) => { const k = JSON.parse(JSON.stringify(o.kitOf())); k.solar = 2; o.GARD.shed.kit = k; });
@@ -23,11 +24,10 @@ test('Lichterkette: der Schuppen wird versetzt und gedreht, das Kettenende häng
   // gedreht um 90 Grad: die Kette läuft nun entlang z statt entlang x
   expect(Math.abs(r.e1[1][0] - r.e1[0][0])).toBeGreaterThan(0.5);
   expect(Math.abs(r.e2[1][2] - r.e2[0][2])).toBeGreaterThan(0.5); expect(Math.abs(r.e2[1][0] - r.e2[0][0])).toBeLessThan(0.1);
-  expect(errors).toEqual([]);
 });
 
-test('Leiter: die Spitze liegt am Stamm (Abstand zur Achse gleich Stammradius), bei jungem und altem Baum', async ({ page }) => {
-  const errors = await open(page);
+test('Leiter: die Spitze liegt am Stamm (Abstand zur Achse gleich Stammradius), bei jungem und altem Baum', async () => {
+  const page = rechner();
   const out = [];
   for (const [age, ul] of [[1, 'm9'], [25, 'saem']]) {
     const r = await page.evaluate(([age, ul]) => {
@@ -42,11 +42,12 @@ test('Leiter: die Spitze liegt am Stamm (Abstand zur Achse gleich Stammradius), 
     expect(r.dBase).toBeGreaterThan(r.rStem + 0.3); expect(r.dBase).toBeLessThan(r.rStem + 1.0); // Fuß nah davor, nicht an der Krone
   }
   expect(out[1].rStem).toBeGreaterThan(out[0].rStem); // alter Stamm dicker
-  expect(errors).toEqual([]);
 });
 
-test('Standardwerte Süd: Hund Wolle schwarz-weiß, Besuchskatzen Willy, Bo, Nala, Luna, eigene Katze Minka', async ({ page }) => {
-  const errors = await open(page, { before: (p) => p.addInitScript(() => { try { localStorage.clear(); } catch (e) { /* egal */ } }) });
+test('Standardwerte Süd: neuer Garten mit Hund Wolle schwarz-weiß, Besuchskatzen Willy, Bo, Nala, Luna, eigene Katze Minka', async () => {
+  const page = rechner();
+  expect(await page.evaluate(() => window.__api.tx((o) => o.GARD.pets.filter((p) => p.sp === 'hund').map((p) => p.n + ':' + p.fur)))).toEqual(['Wolle:schwarzweiss']);
+  expect(await page.evaluate(() => window.__api.tx((o) => o.GARD.dog.fur))).toBe('schwarzweiss');
   const r = await page.evaluate(() => {
     const A = window.__api; A.cmd('pets', []); const leer = A.tx((o) => o.GARD.pets.length);
     return { cats: A.tx((o) => o.CATS.map((c) => c.n)), leer, texte: A.tx((o) => o.CATS.map((c) => c.t).join(' ')) };
@@ -55,14 +56,6 @@ test('Standardwerte Süd: Hund Wolle schwarz-weiß, Besuchskatzen Willy, Bo, Nal
   expect(r.texte).not.toMatch(/Mimi|Karlo|Paula/);
   const n = await page.evaluate(() => { const A = window.__api; A.cmd('petAdd', 'hund'); A.cmd('petAdd', 'katze'); return A.tx((o) => o.GARD.pets.map((p) => p.sp + ':' + p.n + ':' + p.fur)); });
   expect(n).toEqual(['hund:Wolle:schwarzweiss', 'katze:Minka:weiss']);
-  expect(errors).toEqual([]);
-});
-
-test('Standardgarten: ein neuer Garten hat den Hund Wolle, schwarz-weiß', async ({ page }) => {
-  const errors = await open(page);
-  expect(await page.evaluate(() => window.__api.tx((o) => o.GARD.pets.filter((p) => p.sp === 'hund').map((p) => p.n + ':' + p.fur)))).toEqual(['Wolle:schwarzweiss']);
-  expect(await page.evaluate(() => window.__api.tx((o) => o.GARD.dog.fur))).toBe('schwarzweiss');
-  expect(errors).toEqual([]);
 });
 
 test('alter Spielstand mit Hund Fiete und Katzen-ID mimi lädt ohne Fehler und behält Fiete', async ({ page }) => {
@@ -83,8 +76,8 @@ test('alter Spielstand mit Hund Fiete und Katzen-ID mimi lädt ohne Fehler und b
 // ---------------------------------------------------------------------------------------------------------------------
 // Etappe 1b: Wasserquellen (Paketfeld water, Wasserhahn, Sprenkler) und Pause (Vesper, Paketfeld pause, Figur rast)
 // ---------------------------------------------------------------------------------------------------------------------
-test('Etappe 1b: Süd-Paket hat water und pause, Ligurien und Japan haben eigene', async ({ page }) => {
-  const errors = await open(page);
+test('Etappe 1b: Süd-Paket hat water und pause, Ligurien und Japan haben eigene', async () => {
+  const page = rechner();
   const r = await page.evaluate(() => {
     const A = window.__api, S = A.tx((o) => o.REG);
     return { w: S.water.quellen.map((q) => q.k), g: S.water.geraete.map((q) => q.k + ':' + q.eff), p: S.pause.n, sp: S.pause.sprueche.length, ort: S.pause.ort, eff: A.tx((o) => [o.waterEff('kanne'), o.waterEff('tropf'), o.waterEff('sprenkler')]) };
@@ -97,11 +90,10 @@ test('Etappe 1b: Süd-Paket hat water und pause, Ligurien und Japan haben eigene
   // Ligurien und Japan sind spielbar und haben eigene, vollständige Pakete
   const alle = await page.evaluate(() => window.__api.tx((o) => ['lig', 'jp'].map((k) => { const R = o.REGIONS[k], S = o.REGIONS.sued; return { k, eigen: R.pause !== S.pause && R.pause.n !== S.pause.n, w: R.water.quellen.length, g: R.water.geraete.length, sp: R.pause.sprueche.length, ort: R.pause.ort.includes('bank') }; })));
   for (const a of alle) { expect(a.eigen, a.k).toBe(true); expect(a.w, a.k).toBeGreaterThan(0); expect(a.g, a.k).toBeGreaterThan(0); expect(a.sp, a.k).toBeGreaterThanOrEqual(6); expect(a.ort, a.k).toBe(true); }
-  expect(errors).toEqual([]);
 });
 
-test('Etappe 1b: Wasserhahn gebaut, Gießen ohne Tonnenwasser, Leitungswasser getrennt gezählt', async ({ page }) => {
-  const errors = await open(page);
+test('Etappe 1b: Wasserhahn gebaut, Gießen ohne Tonnenwasser, Leitungswasser getrennt gezählt', async () => {
+  const page = rechner();
   const r = await page.evaluate(() => {
     const A = window.__api, stat = () => A.tx((o) => { o.runSim(); return { from: o.SIM.from[366], tap: o.SIM.tap[366] }; });
     const a = stat(); A.cmd('ups', { hahn: true }); const b = stat(); A.cmd('hose', 'tonne'); const c = stat(); A.cmd('hose', 'hahn');
@@ -115,11 +107,10 @@ test('Etappe 1b: Wasserhahn gebaut, Gießen ohne Tonnenwasser, Leitungswasser ge
   expect(r.c.from).toBeCloseTo(r.a.from, 3); expect(r.c.tap).toBeCloseTo(r.a.tap, 3); // Schalter „erst Tonne“ gibt das alte Verhalten
   expect(r.s).toEqual({ hahn: true, hose: true });
   expect(r.d.from).toBe(r.a.from); expect(r.d.tap).toBe(r.a.tap); // Hahn abgebaut: wie vorher
-  expect(errors).toEqual([]);
 });
 
-test('Etappe 1b: Sprenkler braucht mehr Wasser als Gießen von Hand und als der Tropfschlauch, Krautfäule etwas stärker', async ({ page }) => {
-  const errors = await open(page);
+test('Etappe 1b: Sprenkler braucht mehr Wasser als Gießen von Hand und als der Tropfschlauch, Krautfäule etwas stärker', async () => {
+  const page = rechner();
   const r = await page.evaluate(() => {
     const A = window.__api, tot = () => A.tx((o) => { o.runSim(); return o.SIM.from[366] + o.SIM.tap[366]; }), tom = () => A.harvest().T || 0;
     const hand = tot(), tomHand = tom();
@@ -137,11 +128,10 @@ test('Etappe 1b: Sprenkler braucht mehr Wasser als Gießen von Hand und als der 
   expect(r.spr).toBeGreaterThan(r.drip);
   expect(r.tage.some((n) => n > 0)).toBe(true);
   expect(r.tomSpr).toBeLessThan(r.tomHahn); expect(r.tomSpr).toBeGreaterThan(r.tomHahn * 0.9); // leicht, nicht dramatisch
-  expect(errors).toEqual([]);
 });
 
-test('Etappe 1b: ohne Hahn und Sprenkler bleibt die Rechnung genau wie vorher (Vergleichsstand, Schalter ändern nichts)', async ({ page }) => {
-  const errors = await open(page);
+test('Etappe 1b: ohne Hahn und Sprenkler bleibt die Rechnung genau wie vorher (Vergleichsstand, Schalter ändern nichts)', async () => {
+  const page = rechner();
   const r = await page.evaluate(() => {
     const A = window.__api, h0 = A.simHash();
     A.cmd('ups', { hahn: true, sprinkler: true }); const h1 = A.simHash();
@@ -150,7 +140,6 @@ test('Etappe 1b: ohne Hahn und Sprenkler bleibt die Rechnung genau wie vorher (V
     return { h0, h1, h2, h3 };
   });
   expect(r.h1).not.toBe(r.h0); expect(r.h2).toBe(r.h0); expect(r.h3).toBe(r.h0);
-  expect(errors).toEqual([]);
 });
 
 // Cozy-Modus mit ruhigem Tag: kein dringender Handgriff offen (sonst macht die Figur keine Pause)

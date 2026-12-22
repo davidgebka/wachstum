@@ -96,7 +96,8 @@ const rastStart = (t, manual) => {
 // Platz erreicht: Tasse und Brotzeit stellen, etwas sagen
 const rastSat = (t) => {
   if (!RAST.on) return; const sp = RAST.spot; RAST.phase = 'sit';
-  if (sp.seat) { const s = sp.seat; FIG.seat = s; FIG.x = s.x; FIG.z = s.z; FIG.look = { x: s.x + s.fx, z: s.z + s.fz }; } // auf das Möbel, Blick nach vorn RAST.t0 = t; RAST.until = FIG.act.until;
+  if (sp.seat) { const s = sp.seat; FIG.seat = s; FIG.x = s.x; FIG.z = s.z; FIG.look = { x: s.x + s.fx, z: s.z + s.fz }; } // auf das Möbel, Blick nach vorn
+  RAST.t0 = t; RAST.until = FIG.act.until;
   RAST.trace = { y: st.year, d: Math.floor(st.day), x: sp.tx, z: sp.tz, h: sp.ty, kit: RAST.kit };
   say(sayV('rast'), 3400); RAST.said = 1; RAST.birdsUntil = t + (RAST.until - t) + 14000;
 };
@@ -122,7 +123,7 @@ const rastGuard = (t) => {
 // Von selbst: wenn nichts zu tun ist, ab und zu, nicht gleich nach der letzten Arbeit und nie zu oft
 const rastAuto = (t) => {
   if (RAST.on || t < RAST.chk) return false; RAST.chk = t + 3500;
-  if (!rastOk(t) || FIG.carry || t < RAST.next || t - FIG.idle < 7000 || Math.random() > RAST.p) return false;
+  if (!rastOk(t) || st.tut != null || FIG.carry || t < RAST.next || t - FIG.idle < 7000 || Math.random() > RAST.p) return false; // im Tutorial macht sie nicht von selbst Pause: „Vesper machen“ ist ein eigener Schritt
   if (rastUrgent().length || rastStorm(Math.floor(st.day))) return false;
   return rastStart(t, false);
 };

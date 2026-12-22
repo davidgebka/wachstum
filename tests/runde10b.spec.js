@@ -1,6 +1,7 @@
 // Runde 10b (Ökosystem): Transparenz hinter Bäumen und Schuppen, Kleidung nach Wetter
 const { test, expect } = require('@playwright/test');
 const { open, menue, reiter, bauen } = require('./helpers');
+const { rechner } = require('./rechnen');
 
 const startCozy = async (page) => {
   const errors = await open(page, { keepTour: true });
@@ -64,8 +65,8 @@ test('Kleidung nach Wetter: Regenjacke, Winterjacke, Sommersachen; abschaltbar',
   expect(errors).toEqual([]);
 });
 
-test('Regionen-Paket: Saatfenster und Vögel kommen aus Süddeutschland', async ({ page }) => {
-  const errors = await open(page);
+test('Regionen-Paket: Saatfenster und Vögel kommen aus Süddeutschland', async () => {
+  const page = rechner();
   expect(await page.evaluate(() => window.__api.region())).toMatchObject({ k: 'sued', n: 'Süddeutschland', win: true, birds: 23 });
   // Zugvögel nur im Sommer, Wintergäste nur im Winter
   const r = await page.evaluate(() => {
@@ -77,7 +78,6 @@ test('Regionen-Paket: Saatfenster und Vögel kommen aus Süddeutschland', async 
   expect(r.win).not.toContain('rotschw');
   expect(r.win).not.toContain('moench');
   expect(r.sum.length).toBeGreaterThan(5);
-  expect(errors).toEqual([]);
 });
 
 test('Futterhaus: aufhängen, füllen, mehr Gäste im Winter; Vogelbuch zählt Arten und Punkte', async ({ page }) => {

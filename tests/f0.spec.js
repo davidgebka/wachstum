@@ -49,15 +49,15 @@ test('#36 Tutorial „Vesper machen“: Schritt zeigt den Garten, Tipp auf die F
   await page.evaluate(() => window.__api.focus(0)); await page.waitForTimeout(900);
   expect(await page.evaluate(() => window.__st.lvl)).toBe('bed');
   const p = await figPunkt(page); expect(p).not.toBeNull(); // die Figur ist auch im Beet antippbar
+  await expect(page.locator('#coach')).toContainText('3 von 8');
   await page.click('#coachOk');
   await expect(page.locator('#coach')).toContainText('4 von 8');
   await expect(page.locator('#coachOk')).toHaveText('Weiter');
   expect(await page.evaluate(() => window.__st.lvl)).toBe('garden');
   await page.waitForTimeout(1200);
-  const q = await figPunkt(page); expect(q).not.toBeNull();
-  await page.mouse.click(q[0], q[1]);
   const vesper = page.locator('#objMenu button', { hasText: 'Vesper machen' });
-  await expect(vesper).toBeVisible();
+  // die Figur kann zwischen Zielen und Tippen weitergehen: dann neu zielen
+  await expect(async () => { const q = await figPunkt(page); expect(q).not.toBeNull(); await page.mouse.click(q[0], q[1]); await expect(vesper).toBeVisible({ timeout: 1500 }); }).toPass({ timeout: 20000 });
   // auch im Zeitraffer: der Befehl stellt auf langsam und die Figur macht Pause, das Tutorial geht weiter
   await page.evaluate(() => { window.__st.speed = 1; });
   await vesper.click({ force: true }); // Knopf pulsiert im Tutorial
@@ -103,6 +103,8 @@ test('#37 Bank und Stuhl: die Figur sitzt auf dem Möbel, schaut nach vorn und s
   const vor = await page.evaluate(() => window.__api.tx((o) => { const d = Math.floor(o.st.day); o.WX.rain[d] = 0; o.WX.tmax[d] = 16; o.GARD.deko = [{ id: 'b1', k: 'holzbank', x: 0.8, z: 1.6, r: 1 }, { id: 't1', k: 'metalltisch', x: 0.8, z: 0.65, r: 0 }]; o.GARD.trees = []; const s = o.RASTSPOT.bank(); o.FIG.x = s.x; o.FIG.z = s.z; o.FIG.path = []; o.FIG.carry = null; o.st.speed = 0; return [o.rastSpot(d).k, o.rastStart(performance.now(), true)]; }));
   expect(vor).toEqual(['bank', true]);
   await page.waitForFunction(() => window.__api.tx((o) => o.RAST.phase === 'sit' && !!o.FIG.seat), null, { timeout: 30000 });
+  // die Pause hat eine Dauer: davon hängen der zweite Spruch und die Vögel an den Krümeln ab
+  expect(await page.evaluate(() => window.__api.tx((o) => o.RAST.until - o.RAST.t0))).toBeGreaterThan(5000);
   const sitz = await page.evaluate(() => window.__api.tx((o) => [o.FIG.x - 0.8, o.FIG.z - 1.6]));
   expect(sitz[0]).toBeGreaterThan(0); expect(sitz[0]).toBeLessThan(0.2); expect(Math.abs(sitz[1])).toBeLessThan(0.05);
   await page.evaluate(() => window.__api.tx((o) => o.rastEnd(performance.now())));

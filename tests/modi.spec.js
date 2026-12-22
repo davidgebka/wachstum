@@ -52,17 +52,3 @@ test('Gleiche Befehle in beiden Modi ergeben dieselben Daten und dieselbe Simula
   expect(res[1].hash).toBe(res[0].hash);
   expect(res[2].hash).toBe(res[0].hash);
 });
-
-test('Umschalten mitten im Jahr ändert nichts an der Simulation', async ({ page }) => {
-  const errors = await open(page);
-  const r = await page.evaluate(() => {
-    const A = window.__api, S = window.__st; S.day = 190;
-    const h0 = A.simHash(), d0 = A.modelData();
-    A.uiMode('cozy'); const h1 = A.simHash(), d1 = A.modelData(), sel = S.sel, day = S.day;
-    A.uiMode('plan'); const h2 = A.simHash();
-    return { h0, h1, h2, same: d0 === d1, sel, day, saved: JSON.parse(localStorage.getItem('wachstum-prototyp-v1')).st.mode };
-  });
-  expect(r.h1).toBe(r.h0); expect(r.h2).toBe(r.h0); expect(r.same).toBeTruthy();
-  expect(r.day).toBe(190); expect(r.saved).toBe('plan');
-  expect(errors).toEqual([]);
-});

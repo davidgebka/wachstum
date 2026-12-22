@@ -1,6 +1,7 @@
 // Runde 14 (Roadmap Phase 6): Gartenelemente – Teich, Hecke, Wasserschale, Schuppen-Baukasten, Strom
 const { test, expect } = require('@playwright/test');
 const { open } = require('./helpers');
+const { rechner } = require('./rechnen');
 
 const startTake = async (page) => {
   const errors = await open(page, { keepTour: true });
@@ -51,8 +52,8 @@ test('Teich anlegen über den Schuppen: Art und Größe wählen, Platz antippen,
   expect(errors).toEqual([]);
 });
 
-test('Naturteich: Frösche ziehen zur Laichzeit ein und fressen Schnecken; Fischteich: zu viel Futter macht grünes Wasser', async ({ page }) => {
-  const errors = await open(page);
+test('Naturteich: Frösche ziehen zur Laichzeit ein und fressen Schnecken; Fischteich: zu viel Futter macht grünes Wasser', async () => {
+  const page = rechner();
   const r = await page.evaluate(() => {
     const A = window.__api, y0 = window.__st.year; window.__st.day = 140;
     A.cmd('pond', { x: -0.3, z: 1.8, size: 'mittel', kind: 'natur' });
@@ -73,7 +74,6 @@ test('Naturteich: Frösche ziehen zur Laichzeit ein und fressen Schnecken; Fisch
   expect(r.alg[1]).toBeGreaterThan(0.5);
   expect(r.alg[2]).toBeLessThan(r.alg[1] / 2);
   expect(r.alg[0]).toBeLessThan(0.3);
-  expect(errors).toEqual([]);
 });
 
 test('Hecke: Art und Seite wählen, Schatten im Lichtmodell, Formschnitt erst nach der Brutzeit', async ({ page }) => {
@@ -232,8 +232,8 @@ test('Bauen braucht Zeit und Wetter: kein Fundament bei Frost, Werkzeugwand und 
   expect(errors).toEqual([]);
 });
 
-test('Strom vom Schuppendach: Ertrag nach Monat und Ausrichtung, Baumschatten, Tropfschlauch spart Leitungswasser, Reihenfolge', async ({ page }) => {
-  const errors = await open(page);
+test('Strom vom Schuppendach: Ertrag nach Monat und Ausrichtung, Baumschatten, Tropfschlauch spart Leitungswasser, Reihenfolge', async () => {
+  const page = rechner();
   const r = await page.evaluate(() => window.__api.tx((o) => {
     const A = window.__api, mean = (a, d0, d1) => { let s = 0; for (let d = d0; d <= d1; d++) s += a[d]; return s / (d1 - d0 + 1); };
     A.cmd('shedKit', { roof: 'pult', solar: 2 });
@@ -258,7 +258,6 @@ test('Strom vom Schuppendach: Ertrag nach Monat und Ausrichtung, Baumschatten, T
   expect(r.shade).toBeLessThan(0.95); expect(r.junT).toBeLessThan(r.jun);
   expect(r.dripDay).toBe(true); expect(r.on).toBeLessThan(r.off);
   expect(r.none).toBe(false);
-  expect(errors).toEqual([]);
 });
 
 test('Stromkarte: Verbraucher umstellen, Lichterkette und Abend im Garten', async ({ page }) => {

@@ -154,6 +154,11 @@ test('Jahresrückblick zeigt, was die eigenen Handgriffe gebracht haben', async 
   const r = await page.evaluate((y) => window.__st.yrs[y], y);
   expect(r.kg0).toBeGreaterThan(0); expect(r.n).toBe(5);
   await expect(page.locator('#dlg .czEff')).toBeVisible();
+  // und nennt, was am meisten geholfen hat
+  expect(Object.keys(r.eff).sort()).toEqual(['comp', 'water']);
+  const txt = await page.locator('#dlg .czEff').innerText();
+  expect(txt).not.toContain('hätte der Garten');
+  if (r.kg - r.kg0 >= 0.1) expect(txt).toMatch(/Am meisten geholfen hat (der Kompost|das Gießen)/);
   // die Rechnung danach ist dieselbe wie ohne den Vergleich
   const h1 = await page.evaluate(() => { const a = window.__api.simHash(); window.__api.sim(); return [a, window.__api.simHash()]; });
   expect(h1[0]).toBe(h1[1]);

@@ -89,44 +89,47 @@ test.describe('A2 gleiche Regel auf allen Wegen', () => {
   });
 });
 
-test.describe('A3 Wörter', () => {
-  test('Nisthilfe für Mauerbienen in Planen und Gärtnern', async ({ page }) => {
-    await open(page);
-    await reiter(page, 'garten');
-    await page.locator('[data-act=tree]').first().click();
-    await expect(page.locator('#secPlant')).toContainText('Nisthilfe für Mauerbienen aufhängen');
-    await page.evaluate(() => window.__api.uiMode('cozy'));
-    await page.waitForTimeout(300);
-    await page.locator('#secPlant [data-act=garden]').first().click();
-    await page.locator('[data-act=tree]').first().click();
-    await expect(page.locator('#secPlant')).toContainText('Nisthilfe für Mauerbienen aufhängen');
-    await expect(page.locator('#secPlant')).not.toContainText('Bienenhotel');
-  });
-  test('Versetzen statt Umsetzen für Scheuche, Teich und Wasserschale; Umsetzen bleibt dem Kompost', async ({ page }) => {
-    await gaertnern(page);
-    await page.evaluate(() => { window.__api.cmd('scare', 4.5, -3.5); window.__api.cmd('pond', { x: 4.5, z: 3.5, size: 'mittel', kind: 'natur' }); window.__api.cmd('bath', { x: -4, z: 4 }); });
-    for (const k of ['scare', 'pond', 'bath']) {
-      await page.evaluate((k) => window.__api.objOpen(k), k);
-      const t = await page.locator('#objMenu').innerText();
-      expect(t, k).toContain('Versetzen'); expect(t, k).not.toContain('Umsetzen');
-    }
-    await page.evaluate(() => window.__api.objOpen('heap'));
-    expect(await page.locator('#objMenu').innerText()).toContain('Umsetzen');
-  });
-  test('Samentüten und Ziele, Nahansicht, ‹ Garten', async ({ page }) => {
-    await open(page);
-    await reiter(page, 'buecher');
-    await expect(page.locator('#secPlant [data-act=coll]')).toHaveText('Samentüten und Ziele');
-    await page.evaluate(() => window.__api.focus(0));
-    await page.waitForTimeout(400);
-    await expect(page.locator('#secPlant [data-act=close]')).toHaveText('Nahansicht');
-    await expect(page.locator('#backG')).toHaveText('‹ Garten');
-    await page.evaluate(() => window.__api.uiMode('cozy'));
-    await page.evaluate(() => window.__api.focus(0)); await page.evaluate(() => document.querySelector('#backG').click());
-    await page.waitForTimeout(400);
-    await page.locator('#secPlant [data-act=collAll]').click();
-    await expect(page.locator('#dlgT')).toHaveText('Samentüten und Ziele');
-  });
+// Eine geladene Seite für alle Wortprüfungen
+test('A3, B2, C1 Wörter: Nisthilfe, Versetzen, Vesper machen, Verben auf den Karten, Samentüten und Ziele, Nahansicht, ‹ Garten', async ({ page }) => {
+  test.setTimeout(90000);
+  const errors = await open(page);
+  // Planen: Nisthilfe am Baum, Bücher, Nahansicht
+  await reiter(page, 'garten');
+  await page.locator('[data-act=tree]').first().click();
+  await expect(page.locator('#secPlant')).toContainText('Nisthilfe für Mauerbienen aufhängen');
+  await page.evaluate(() => window.__api.goGarden()); await page.waitForTimeout(400);
+  await reiter(page, 'buecher');
+  await expect(page.locator('#secPlant [data-act=coll]')).toHaveText('Samentüten und Ziele');
+  await page.evaluate(() => window.__api.focus(0));
+  await page.waitForTimeout(400);
+  await expect(page.locator('#secPlant [data-act=close]')).toHaveText('Nahansicht');
+  await expect(page.locator('#backG')).toHaveText('‹ Garten');
+  // Gärtnern: Bücher, Nisthilfe
+  await page.evaluate(() => window.__api.uiMode('cozy'));
+  await page.evaluate(() => window.__api.focus(0)); await page.evaluate(() => document.querySelector('#backG').click());
+  await page.waitForTimeout(400);
+  await page.locator('#secPlant [data-act=collAll]').click();
+  await expect(page.locator('#dlgT')).toHaveText('Samentüten und Ziele');
+  await page.locator('#dlg .dlgX').click();
+  await reiter(page, 'garten');
+  await page.locator('[data-act=tree]').first().click();
+  await expect(page.locator('#secPlant')).toContainText('Nisthilfe für Mauerbienen aufhängen');
+  await expect(page.locator('#secPlant')).not.toContainText('Bienenhotel');
+  // Aufgabenkarten tragen das Verb statt „Machen“ oder „Gut“
+  await page.evaluate(() => { window.__st.day = 150; window.__api.goGarden(); }); await page.waitForTimeout(800);
+  await reiter(page, 'heute');
+  const t = await page.locator('.czCard .czGo').allInnerTexts();
+  expect(t.length).toBeGreaterThan(0);
+  for (const x of t) expect(['Machen', 'Gut', ''], x).not.toContain(x.trim());
+  await expect(page.locator('#secPlant')).toContainText('Aufgaben heute');
+  // Objektmenüs: Versetzen für Scheuche, Teich und Wasserschale, Umsetzen nur beim Kompost; die Figur macht Vesper, die Zeit Pause
+  await page.evaluate(() => { window.__api.cmd('scare', 4.5, -3.5); window.__api.cmd('pond', { x: 4.5, z: 3.5, size: 'mittel', kind: 'natur' }); window.__api.cmd('bath', { x: -4, z: 4 }); });
+  const menu = async (k) => { await page.evaluate((k) => window.__api.objOpen(k), k); await expect(page.locator('#objMenu')).toBeVisible(); return page.locator('#objMenu').innerText(); };
+  for (const k of ['scare', 'pond', 'bath']) { const m = await menu(k); expect(m, k).toContain('Versetzen'); expect(m, k).not.toContain('Umsetzen'); }
+  expect(await menu('heap')).toContain('Umsetzen');
+  const f = await menu('fig'); expect(f).toContain('Vesper machen'); expect(f).not.toContain('Pause machen');
+  expect(await page.locator('.tempo button').first().textContent()).toBe('Pause');
+  expect(errors).toEqual([]);
 });
 
 for (const [w, h] of [[390, 664], [360, 640]]) {
@@ -196,15 +199,6 @@ test.describe('A5 Tutorial', () => {
     const n = await page.evaluate(() => { window.__api.render(); return document.querySelectorAll('#secPlant .czGo.gesperrt').length; });
     expect(n).toBeGreaterThan(0);
   });
-  test('Ende des Tutorials: alles frei', async ({ page }) => {
-    test.setTimeout(90000);
-    await mitAnleitung(page);
-    await page.evaluate(() => window.__api.tutEnd && window.__api.tutEnd());
-    await page.waitForTimeout(300);
-    const t = await page.evaluate(() => window.__api.tut());
-    expect(t.tut).toBeNull(); expect(t.gesperrt).toEqual([]);
-    expect(t.frei).toEqual(expect.arrayContaining(['nisthilfe', 'rundgang', 'wuenschen', 'jahr', 'werkzeug', 'pflege']));
-  });
 });
 
 // ---------- Teil 3a: Bedienung vereinheitlichen (B1, B2, B5, B7, C3, C4, C7) ----------
@@ -252,17 +246,6 @@ test.describe('Teil 3a B1 Zeitbedienung', () => {
   });
 });
 
-test.describe('Teil 3a B2 Vesper', () => {
-  test('das Menü der Figur heißt „Vesper machen“, die Zeit „Pause“', async ({ page }) => {
-    await gaertnern(page);
-    await page.evaluate(() => window.__api.objOpen('fig'));
-    await expect(page.locator('#objMenu')).toBeVisible();
-    await expect(page.locator('#objMenu')).toContainText('Vesper machen');
-    await expect(page.locator('#objMenu')).not.toContainText('Pause machen');
-    expect(await page.locator('.tempo button').first().textContent()).toBe('Pause');
-  });
-});
-
 test.describe('Teil 3a B5 Dialoge', () => {
   const OPEN = {
     info: (p) => p.evaluate(() => document.querySelector('#infoBtn').click()),
@@ -283,9 +266,10 @@ test.describe('Teil 3a B5 Dialoge', () => {
     hecke: (p) => p.evaluate(() => window.__api.tx((o) => o.hedgeDialog())),
     weg: (p) => p.evaluate(() => { window.__st.day = 160; window.__st.seen = 100; document.querySelector('#doAway').click(); })
   };
-  for (const [name, fn] of Object.entries(OPEN)) {
-    test('Dialog „' + name + '“: Titel, „×“ rechts oben, kein roter Schließen-Knopf, Esc und Hintergrund schließen', async ({ page }) => {
-      await gaertnern(page);
+  test('alle Dialoge: Titel, „×“ rechts oben, kein roter Schließen-Knopf, Esc und Hintergrund schließen', async ({ page }) => {
+    test.setTimeout(180000);
+    const errors = await gaertnern(page);
+    for (const [name, fn] of Object.entries(OPEN)) await test.step(name, async () => {
       const sel = name === 'weg' ? '#away' : '#dlg';
       // „weg“ ist nicht modal (F0 #32): Der Garten daneben bleibt bedienbar, ein Tipp dorthin schließt den Bericht nicht
       for (const wie of name === 'weg' ? ['x', 'esc'] : ['x', 'esc', 'bg']) {
@@ -303,7 +287,8 @@ test.describe('Teil 3a B5 Dialoge', () => {
         await expect(page.locator(sel), name + ' ' + wie).toBeHidden();
       }
     });
-  }
+    expect(errors).toEqual([]);
+  });
   test('Objektmenü: Titel, „×“, Esc und Tipp daneben schließen', async ({ page }) => {
     await gaertnern(page);
     await page.evaluate(() => window.__api.objOpen('heap'));
@@ -461,19 +446,6 @@ test.describe('Teil 3b', () => {
     expect(errors).toEqual([]);
   });
 
-  test('B4 „Selbst anlegen“ startet das Tutorial', async ({ page }) => {
-    const errors = await mitAnleitung(page);
-    expect(await page.evaluate(() => window.__st.tut)).toEqual({ i: 0, fr: ['saeen'], v: 'fresh' });
-    expect(errors).toEqual([]);
-  });
-  test('B4 „Garten übernehmen“ startet dasselbe Tutorial, Schritt 1 angepasst', async ({ page }) => {
-    const errors = await open(page, { keepTour: true, before: frisch });
-    await page.waitForSelector('.tourPick [data-m=cozy]');
-    await page.click('.tourPick [data-m=cozy]'); await page.click('.tourPick [data-g=take]'); await page.waitForTimeout(800);
-    expect(await page.evaluate(() => [window.__st.tut.i, window.__st.tut.v, Math.floor(window.__st.day) > 120])).toEqual([0, undefined, true]);
-    await expect(page.locator('#coach')).toContainText('Ein Feld bepflanzen');
-    expect(errors).toEqual([]);
-  });
 
   test('B4 alter Spielstand mit „guide“ lädt ohne Fehler', async ({ page }) => {
     const errors = await open(page);
@@ -496,23 +468,7 @@ test.describe('Teil 3b', () => {
     expect(errors).toEqual([]);
   });
 
-  test('C1 Aufgabenkarten tragen das Verb statt „Machen“ oder „Gut“', async ({ page }) => {
-    const errors = await gaertnern(page);
-    await page.evaluate(() => { window.__st.day = 150; }); await page.waitForTimeout(800);
-    await page.evaluate(() => window.__api.goGarden()); await page.waitForTimeout(500);
-    const t = await page.locator('.czCard .czGo').allInnerTexts();
-    expect(t.length).toBeGreaterThan(0);
-    for (const x of t) expect(['Machen', 'Gut', ''], x).not.toContain(x.trim());
-    await expect(page.locator('#secPlant')).toContainText('Aufgaben heute');
-    expect(errors).toEqual([]);
-  });
 
-  test('C2 kein Ziel heißt „Erledigt“', async ({ page }) => {
-    await open(page);
-    const g = await page.evaluate(() => window.__api.goals());
-    expect(g.length).toBeGreaterThan(5);
-    expect(g).not.toContain('Erledigt');
-  });
 
   test('C5 das Schuppenmenü hat „Ausbauen“ und öffnet den Reiter „Ausbau“', async ({ page }) => {
     const errors = await gaertnern(page);

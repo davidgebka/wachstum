@@ -4,7 +4,7 @@ const ro = new ResizeObserver(resize); ro.observe(stageEl);
 let lifeErr = 0, last = performance.now(), lastSave = performance.now(), lastCal = performance.now();
 let pondErr = 0;
 const loop = (now) => {
-  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  const dt = Math.max(0, Math.min(0.1, (now - last) / 1000)); last = now; // das erste Bild kann einen Zeitstempel von vor dem Start tragen: nie rückwärts, sonst springt der Tag
   if (anim) { const t = Math.min(1, (now - anim.t0) / anim.dur), e = 1 - Math.pow(1 - t, 3); ['az', 'el', 'ppm', 'tx', 'ty', 'tz'].forEach((k) => { st[k] = anim.from[k] + (anim.to[k] - anim.from[k]) * e; }); if (t >= 1) anim = null; applyCam(); }
   if (st.speed > 0 && !wDrag) { st.day += st.speed * dt; if (st.day >= 366) { st.day = 1; holdTime(); newYear(); } }
   if (Math.floor(st.day) !== lastDay && !wDrag) { const first = lastDay < 0; lastDay = Math.floor(st.day); updWheel(); if (st.speed > 0 && !first && tourI < 0) { checkDaily(lastDay); if (isCozy()) czDay(lastDay); else if (czSkip) czSkipDay(lastDay); } }

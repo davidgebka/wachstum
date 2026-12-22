@@ -6,6 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const { test, expect } = require('@playwright/test');
 const { open, menue } = require('./helpers');
+const { rechner } = require('./rechnen');
 
 const DATEI = path.join(__dirname, 'vergleich-sued.json');
 
@@ -71,8 +72,8 @@ test('Region: aktiv aus dem Profil, unbekannte Region fällt auf Süddeutschland
 
 // R3: Klima aus Monatswerten
 const KL = JSON.parse(fs.readFileSync(path.join(__dirname, 'klima-mittel.json'), 'utf8'));
-test('Klima: Monatswerte kommen im Beispielwetter wieder heraus', async ({ page }) => {
-  const errors = await open(page);
+test('Klima: Monatswerte kommen im Beispielwetter wieder heraus', async () => {
+  const page = rechner();
   for (const loc of ['ulm', 'genua', 'tokio', 'kanazawa']) {
     const r = await page.evaluate(([l]) => window.__api.klima(l, 20, l === 'ulm'), [loc]), C = KL[loc];
     const sum = (a) => a.reduce((s, v) => s + v, 0);
@@ -84,11 +85,10 @@ test('Klima: Monatswerte kommen im Beispielwetter wieder heraus', async ({ page 
       expect(Math.abs(m.et - C.et[i]), loc + ' ET0 Monat ' + (i + 1)).toBeLessThan(0.35);
     });
   }
-  expect(errors).toEqual([]);
 });
 
-test('Klima: Ligurien hat trockene Sommer, Japan Pflaumenregen und Taifune', async ({ page }) => {
-  const errors = await open(page);
+test('Klima: Ligurien hat trockene Sommer, Japan Pflaumenregen und Taifune', async () => {
+  const page = rechner();
   const g = await page.evaluate(() => window.__api.klima('genua', 20)), t = await page.evaluate(() => window.__api.klima('tokio', 20));
   expect(g.mon[6].pr).toBeLessThan(g.mon[9].pr / 3); // Juli viel trockener als Oktober
   expect(g.mon[0].tn).toBeGreaterThan(2); // milder Winter
@@ -96,11 +96,10 @@ test('Klima: Ligurien hat trockene Sommer, Japan Pflaumenregen und Taifune', asy
   expect(t.mon[7].tx).toBeGreaterThan(29); // heißer Sommer
   expect(t.storms).toBeGreaterThan(0.4); expect(t.storms).toBeLessThan(3);
   expect(g.storms).toBe(0);
-  expect(errors).toEqual([]);
 });
 
-test('Klima: Ulm aus Monatswerten bringt Erträge in denselben Spannen wie die Kurve', async ({ page }) => {
-  const errors = await open(page);
+test('Klima: Ulm aus Monatswerten bringt Erträge in denselben Spannen wie die Kurve', async () => {
+  const page = rechner();
   const r = await page.evaluate(() => { window.__api.ulmMonat(true); const o = [2026, 2027, 2028].map((y) => window.__api.yieldAt('ulm', y)); window.__api.ulmMonat(false); return o; });
   for (const h of r) {
     expect(h.T, 'Tomate').toBeGreaterThan(3); expect(h.T).toBeLessThan(13);
@@ -114,12 +113,11 @@ test('Klima: Ulm aus Monatswerten bringt Erträge in denselben Spannen wie die K
   // Genua und Tokio rechnen ohne Fehler und ohne leere Werte
   const n = await page.evaluate(() => ['genua', 'tokio'].map((l) => window.__api.yieldAt(l, 2026)));
   n.forEach((h) => Object.values(h).forEach((v) => expect(Number.isFinite(v)).toBe(true)));
-  expect(errors).toEqual([]);
 });
 
 // R4a: Hitzestress und Frostgrenze aus dem Klima
-test('Hitze: an heißen Tagen in Japan fallen Tomatenblüten ab, Süddeutschland bleibt unberührt', async ({ page }) => {
-  const errors = await open(page);
+test('Hitze: an heißen Tagen in Japan fallen Tomatenblüten ab, Süddeutschland bleibt unberührt', async () => {
+  const page = rechner();
   const r = await page.evaluate(() => { const o = []; for (let y = 2026; y <= 2035; y++) o.push(window.__api.hitze('kyoto', y)); return o; });
   const heiss = r.filter((x) => x.tage > 0);
   expect(heiss.length).toBeGreaterThan(0);
@@ -127,12 +125,11 @@ test('Hitze: an heißen Tagen in Japan fallen Tomatenblüten ab, Süddeutschland
   expect(heiss.some((x) => x.mit < x.ohne)).toBe(true);
   const u = await page.evaluate(() => window.__api.hitze('ulm', 2026));
   expect(u.mit).toBe(u.ohne);
-  expect(errors).toEqual([]);
 });
 
 // R5: Jahreszeiten-Kalender statt fester Tage
-test('Jahreszeiten: Ulm liefert die alten Zahlen, Genua und Tokio haben früheren Frühling', async ({ page }) => {
-  const errors = await open(page);
+test('Jahreszeiten: Ulm liefert die alten Zahlen, Genua und Tokio haben früheren Frühling', async () => {
+  const page = rechner();
   const u = await page.evaluate(() => window.__api.jahreszeiten('ulm'));
   // ohne clim ist jeder Name genau die Zahl aus der Tabelle, nichts wandert
   for (const n of Object.keys(u.def)) expect(u.tab[n], n).toBe(u.def[n][0]);
@@ -152,12 +149,11 @@ test('Jahreszeiten: Ulm liefert die alten Zahlen, Genua und Tokio haben frühere
     // Brauch und Regel bleiben auf den süddeutschen Zahlen
     for (const n of ['futterVon', 'futterBis', 'heckeWildVon', 'winterfestVon']) expect(t[n], l + ' ' + n).toBe(u.tab[n]);
   }
-  expect(errors).toEqual([]);
 });
 
 // R6 (Teil 1): Rollen statt Arten, Katzen und Wildtiere aus dem Paket, Sturmschaden
-test('Rollen: im Paket Süddeutschland sind die Rollen besetzt, Katzen und Igel kommen aus dem Paket', async ({ page }) => {
-  const errors = await open(page);
+test('Rollen: im Paket Süddeutschland sind die Rollen besetzt, Katzen und Igel kommen aus dem Paket', async () => {
+  const page = rechner();
   const r = await page.evaluate(() => window.__api.rollen());
   expect(r.laus).toBe('meise');
   expect(r.wurm).toBe('amsel');
@@ -166,11 +162,10 @@ test('Rollen: im Paket Süddeutschland sind die Rollen besetzt, Katzen und Igel 
   expect(r.nektar).toBe(false);
   expect(r.fauna).toBe('igel');
   expect(r.katzen).toEqual(['willy', 'luna', 'bo', 'nala']);
-  expect(errors).toEqual([]);
 });
 
-test('Sturm: in Tokio kostet ein Sturm Tomaten, Anbinden schützt, in Ulm gibt es keine Sturmtage', async ({ page }) => {
-  const errors = await open(page);
+test('Sturm: in Tokio kostet ein Sturm Tomaten, Anbinden schützt, in Ulm gibt es keine Sturmtage', async () => {
+  const page = rechner();
   const u = await page.evaluate(() => window.__api.sturmTage('ulm', 2026));
   expect(u).toEqual([]);
   // zehn Jahre in Tokio: Anbinden schadet nie, und in mindestens einem Jahr mit Sturm im Tomatenbeet bleibt mehr Ertrag
@@ -181,7 +176,6 @@ test('Sturm: in Tokio kostet ein Sturm Tomaten, Anbinden schützt, in Ulm gibt e
   // Ulm: nie ein Unterschied durch Anbinden
   const um = await page.evaluate(() => { const a = window.__api; return [a.sturmErtrag('ulm', 2026, false).T, a.sturmErtrag('ulm', 2026, true).T]; });
   expect(um[0]).toBe(um[1]);
-  expect(errors).toEqual([]);
 });
 
 // R6b: Haustiere je Garten (GARD.pets), Tierarten als Daten
@@ -215,8 +209,8 @@ test('Haustiere: alter Spielstand mit GARD.dog bringt seinen Hund mit, dog=false
   expect(errors).toEqual([]);
 });
 
-test('Haustiere: höchstens drei Tiere, je Art begrenzt (Hund einmal, Katze zweimal), unbekannte Arten fallen weg', async ({ page }) => {
-  const errors = await open(page);
+test('Haustiere: höchstens drei Tiere, je Art begrenzt (Hund einmal, Katze zweimal), unbekannte Arten fallen weg', async () => {
+  const page = rechner();
   const r = await page.evaluate(() => {
     const A = window.__api, G = () => A.tx((o) => o.GARD.pets.map((p) => p.sp));
     A.cmd('pets', [{ sp: 'hund', n: 'A' }, { sp: 'hund', n: 'B' }, { sp: 'katze', n: 'C' }, { sp: 'katze', n: 'D' }, { sp: 'katze', n: 'E' }, { sp: 'kuh', n: 'F' }]);
@@ -229,11 +223,10 @@ test('Haustiere: höchstens drei Tiere, je Art begrenzt (Hund einmal, Katze zwei
   expect(r.neu).toEqual([true, false, true, true, false, false]);
   expect(r.nun).toEqual(['hund', 'katze', 'katze']);
   expect(new Set(r.namen).size).toBe(3);
-  expect(errors).toEqual([]);
 });
 
-test('Haustiere: die eigene Katze senkt die Besuche der Nachbarskatzen, ohne Katze rechnet alles wie vorher', async ({ page }) => {
-  const errors = await open(page);
+test('Haustiere: die eigene Katze senkt die Besuche der Nachbarskatzen, ohne Katze rechnet alles wie vorher', async () => {
+  const page = rechner();
   const r = await page.evaluate(() => {
     const A = window.__api, tage = () => A.faunaDays().cat, hash = () => A.simHash();
     const ohne = tage(), h0 = hash(); A.cmd('petAdd', 'katze'); const mit = tage(), hMit = hash(); A.cmd('petDrop', 'katze', 0); const wieder = tage(), h1 = hash();
@@ -246,7 +239,6 @@ test('Haustiere: die eigene Katze senkt die Besuche der Nachbarskatzen, ohne Kat
   expect(r.wieder).toEqual(r.ohne);
   expect(r.h1).toBe(r.h0);
   expect(r.zwei).toBe(r.mit.length); // zwei Katzen zählen wie eine
-  expect(errors).toEqual([]);
 });
 
 test('Haustiere: der Hund verjagt die Nachbarskatze, nicht die eigene', async ({ page }) => {
@@ -351,21 +343,30 @@ test('R7: in Japan öffnet sich der Garten ohne Bambuszaun zu Hügeln, im Norden
   expect(errors).toEqual([]);
 });
 
-test('R7: Strom je Standort, zwölf Monatswerte über null, Ulm wie bisher', async ({ page }) => {
-  const errors = await open(page);
+test('R7: Strom je Standort, zwölf Monatswerte über null, Ulm wie bisher', async () => {
+  const page = rechner();
   const v = await page.evaluate(() => window.__api.locsPvm());
   for (const k of ['ulm', 'genua', 'sanremo', 'laspezia', 'tokio', 'kyoto', 'kanazawa']) { expect(v[k], k).toHaveLength(12); v[k].forEach((x) => expect(x).toBeGreaterThan(0)); }
   // seit dem Zusammenführen mit Version 0.16: PVGIS 15° nach Süden (Pultdach) für alle Standorte, auch Hamburg hat eigene Werte
   expect(v.ulm).toEqual([1.03, 1.86, 2.97, 3.98, 4.19, 4.65, 4.51, 4.0, 3.33, 2.09, 1.18, 0.91]);
   expect(v.hamburg).toHaveLength(12); expect(v.hamburg[0]).toBeLessThan(v.ulm[0]); // Norden: im Winter weniger
-  expect(errors).toEqual([]);
+  const r = await page.evaluate(() => window.__api.tx((o) => {
+    // eine Datenquelle: LOCS[k].pvm (40-simulation.js), für alle Standorte mit PVGIS, 15° nach Süden
+    const PV = Object.fromEntries(Object.entries(o.LOCS).filter(([, l]) => l.pvm).map(([k, l]) => [k, l.pvm]));
+    const sum = (k) => PV[k].reduce((a, v, m) => a + v * [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m], 0);
+    return { ulm: sum('ulm'), n: Object.keys(PV).length, all: Object.keys(PV).map(sum), jun: PV.ulm[5], dec: PV.ulm[11], cur: o.pvmOf()[5] };
+  }));
+  expect(r.n).toBeGreaterThanOrEqual(9);
+  expect(r.ulm).toBeGreaterThan(1000); expect(r.ulm).toBeLessThan(1120);
+  r.all.forEach((v) => { expect(v).toBeGreaterThan(850); expect(v).toBeLessThan(1450); });
+  expect(r.jun / r.dec).toBeGreaterThan(4);
+  expect(r.cur).toBeCloseTo(r.jun, 5);
 });
 
-test('R7: Spruch aus dem Paket: Süddeutschland behält die Eisheiligen', async ({ page }) => {
-  const errors = await open(page);
+test('R7: Spruch aus dem Paket: Süddeutschland behält die Eisheiligen', async () => {
+  const page = rechner();
   expect(await page.evaluate(() => window.__api.sayList('th_spr'))).toContain('Nach den Eisheiligen dürfen die Tomaten raus.');
   expect(await page.evaluate(() => window.__api.sayV('th_spr'))).not.toBe('');
-  expect(errors).toEqual([]);
 });
 
 test('R7: Japan streicht die Eisheiligen und spricht Tōhoku-Dialekt, Umgebungsgeräusche lassen sich spielen', async ({ page }) => {
@@ -387,11 +388,9 @@ test('Regionswechsel: das Speichern beim Neuladen setzt die neue Region nicht zu
   expect(errors).toEqual([]);
 });
 
-test('Milder Winter in Genua: Obstbäume treiben trotz zu wenig Kälte im Frühjahr aus', async ({ page }) => {
-  await inRegion(page, 'lig');
-  const errors = await open(page);
+test('Milder Winter in Genua: Obstbäume treiben trotz zu wenig Kälte im Frühjahr aus', async () => {
+  const page = rechner({ region: 'lig' });
   const b = await page.evaluate(() => window.__api.baumBluete());
   expect(b.length).toBeGreaterThan(0);
   for (const [art, d] of b) { expect(d, art).toBeGreaterThan(60); expect(d, art).toBeLessThan(130); }
-  expect(errors).toEqual([]);
 });

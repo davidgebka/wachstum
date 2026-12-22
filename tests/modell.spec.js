@@ -1,9 +1,9 @@
 // Plausibilität des Modells: Erträge und Krankheiten in Spannen, die zu Hausgarten-Erfahrungen passen
 const { test, expect } = require('@playwright/test');
-const { open } = require('./helpers');
+const { rechner } = require('./rechnen');
 
-test('Beispielgarten: Erträge je Kultur in plausiblen Spannen', async ({ page }) => {
-  await open(page);
+test('Beispielgarten: Erträge je Kultur in plausiblen Spannen', async () => {
+  const page = rechner();
   for (const loc of ['ulm', 'hamburg', 'freiburg', 'berlin']) {
     const h = await page.evaluate((l) => window.__api.yieldAt(l, 2026), loc);
     // 4 Tomaten 1–3 kg je Pflanze (nach Krautfäule), 16 Kartoffeln 0,2–0,6 kg, 1 Kürbis 1–4 kg
@@ -13,8 +13,8 @@ test('Beispielgarten: Erträge je Kultur in plausiblen Spannen', async ({ page }
   }
 });
 
-test('Krautfäule: tolerante Sorte und Regendach helfen', async ({ page }) => {
-  await open(page);
+test('Krautfäule: tolerante Sorte und Regendach helfen', async () => {
+  const page = rechner();
   const r = await page.evaluate(() => {
     const base = window.__api.yieldAt('freiburg', 2026).T;
     window.__api.roof(true); const roof = window.__api.yieldAt('freiburg', 2026).T; window.__api.roof(false);
@@ -25,8 +25,8 @@ test('Krautfäule: tolerante Sorte und Regendach helfen', async ({ page }) => {
   expect(r.phan).toBeGreaterThan(r.base);
 });
 
-test('Simulation bleibt schnell', async ({ page }) => {
-  await open(page);
+test('Simulation bleibt schnell', async () => {
+  const page = rechner();
   const ms = await page.evaluate(() => { let s = 0; for (let i = 0; i < 3; i++) s += window.__api.sim(); return s / 3; });
   expect(ms).toBeLessThan(400);
 });

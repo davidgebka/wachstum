@@ -4,7 +4,9 @@ const { defineConfig, devices } = require('@playwright/test');
 const PORT = process.env.PW_PORT || 4173; // Parallelbetrieb: eigener Port je Arbeitskopie
 module.exports = defineConfig({
   testDir: '.',
-  timeout: 60000,
+  // GitHub-Rechner sind langsam (WebGL ohne Grafikkarte): dort ein Test zur Zeit und mehr Geduld, verteilt auf vier Rechner (tests.yml)
+  timeout: process.env.CI ? 150000 : 60000,
+  workers: process.env.CI ? 1 : undefined,
   fullyParallel: true,
   reporter: [['list']],
   use: {

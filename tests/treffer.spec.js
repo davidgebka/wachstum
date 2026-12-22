@@ -195,8 +195,7 @@ test.describe('Handy', () => {
     const xy = await page.evaluate(() => window.__api.cellXY(30));
     await page.evaluate(() => { window.__st.sel = 0; });
     const lvl0 = await page.evaluate(() => window.__st.lvl);
-    await page.touchscreen.tap(xy.x, xy.y);
-    await page.touchscreen.tap(xy.x, xy.y);
+    await Promise.all([page.touchscreen.tap(xy.x, xy.y), page.touchscreen.tap(xy.x, xy.y)]); // dicht hintereinander, auch wenn der Rechner ausgelastet ist
     await page.waitForTimeout(300);
     const r = await page.evaluate(() => ({ lvl: window.__st.lvl, sel: window.__st.sel, scale: window.visualViewport.scale }));
     expect(lvl0).toBe('bed');

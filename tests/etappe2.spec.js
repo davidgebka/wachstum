@@ -182,26 +182,3 @@ test('Tutorial: findet ein Element über seine Kennung, auch wenn es im DOM vers
   await expect(page.locator('#umzug [data-m=plan]')).not.toHaveClass(/gesperrt/);
   expect(errors).toEqual([]);
 });
-
-test('Schnappschüsse: Umschalter und Tutorial (Desktop)', async ({ page }) => {
-  test.setTimeout(90000);
-  const sp = '/tmp/claude-0/s/558714341856/scratchpad/';
-  await page.setViewportSize({ width: 1280, height: 800 });
-  const errors = await mitAnleitung(page);
-  await page.waitForTimeout(800);
-  await page.screenshot({ path: sp + 'e2-tutorial-1-saeen.png' });
-  await page.locator('.czBed').first().click();
-  await page.click('#modeSeg [data-m=plan]', { force: true });
-  await page.waitForTimeout(500);
-  await page.screenshot({ path: sp + 'e2-gesperrt-hinweis.png' });
-  await page.evaluate(() => { window.__st.tut = { i: 3, fr: ['saeen', 'giessen', 'wetter', 'rast'] }; window.__api.goGarden && 0; });
-  await page.evaluate(() => window.__api.goGarden()); await page.waitForTimeout(600);
-  await page.screenshot({ path: sp + 'e2-tutorial-4-rast.png' });
-  await page.evaluate(() => { window.__st.tut = { i: 7, fr: ['saeen', 'giessen', 'wetter', 'rast', 'ernten', 'kompost', 'baeume', 'planen'] }; document.body.appendChild(document.createElement('i')); });
-  await page.waitForTimeout(600);
-  await page.screenshot({ path: sp + 'e2-tutorial-8-planen.png' });
-  await page.evaluate(() => window.__api.tutEnd());
-  await page.waitForTimeout(300);
-  await page.screenshot({ path: sp + 'e2-umschalter-desktop.png', clip: { x: 900, y: 0, width: 380, height: 120 } });
-  expect(errors).toEqual([]);
-});

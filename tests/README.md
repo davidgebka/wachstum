@@ -9,6 +9,10 @@ npx playwright install chromium # nur beim ersten Mal, falls kein Chromium vorha
 npm test
 ```
 
+**Zwei Arten von Tests.** Reine Rechentests (Erträge, Klima, Obst, Tiere im Modell) laufen ohne Browser: `rechner()` aus `rechnen.js` startet das ganze Spiel-Skript in Node, jeder Test bekommt eine eigene frische Kopie (rund 0,5 s statt 4,5 s). Die Seite ist dort nur eine Attrappe; Klicks, Bilder, Speichern und Zeitablauf gehören in den Browser (`open()` aus `helpers.js`). `rechnen.spec.js` prüft, dass beide Wege dasselbe rechnen. Beide lesen die gebaute `index.html`, also vorher bauen.
+
+Vor einem neuen Test: Gibt es schon einen, der dieselbe Seite lädt und dasselbe Gebiet prüft? Dann dort ergänzen.
+
 - `garten.spec.js`: Bedienung (Feld belegen, Rückgängig, Aufgaben abhaken, Sorten, Fensterbank, Einkaufsliste, Fruchtfolge, Wetterbericht mit nachgestellter Open-Meteo-Antwort, bereinigter Spielstand, offline nach dem ersten Besuch)
 - `modell.spec.js`: Plausibilität der Simulation (Erträge je Kultur an vier Standorten, Rechenzeit)
 - `tiere.spec.js`: Katze (Scharren, Zweige, Haufen wegräumen, gleich in beiden Modi, Streicheln über das Katzenmenü), Meisen und Nistkasten, Bestäubung, Schnecke antippen

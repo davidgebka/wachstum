@@ -11661,7 +11661,7 @@ const endPtr = (e) => {
   if (!ptrs.has(e.pointerId)) return; const wasTwo = typeof gest === 'object'; ptrs.delete(e.pointerId);
   if (ptrs.size === 0) {
     if (moved < 6) {
-      const now = performance.now();
+      const now = e.timeStamp || performance.now(); // Zeitpunkt des Tippens, nicht der Verarbeitung: sonst geht der Doppeltipp verloren, wenn das Bild stockt
       // Baum pflanzen: der Tipp wählt den Platz
       if (tpTap(e.offsetX, e.offsetY)) { lastTap = now; return; }
       // Cozy: ein gewähltes Werkzeug geht vor, sonst fängt ein vorbeifliegendes Tier den Tipp ab
@@ -16591,7 +16591,8 @@ const rastStart = (t, manual) => {
 // Platz erreicht: Tasse und Brotzeit stellen, etwas sagen
 const rastSat = (t) => {
   if (!RAST.on) return; const sp = RAST.spot; RAST.phase = 'sit';
-  if (sp.seat) { const s = sp.seat; FIG.seat = s; FIG.x = s.x; FIG.z = s.z; FIG.look = { x: s.x + s.fx, z: s.z + s.fz }; } // auf das Möbel, Blick nach vorn RAST.t0 = t; RAST.until = FIG.act.until;
+  if (sp.seat) { const s = sp.seat; FIG.seat = s; FIG.x = s.x; FIG.z = s.z; FIG.look = { x: s.x + s.fx, z: s.z + s.fz }; } // auf das Möbel, Blick nach vorn
+  RAST.t0 = t; RAST.until = FIG.act.until;
   RAST.trace = { y: st.year, d: Math.floor(st.day), x: sp.tx, z: sp.tz, h: sp.ty, kit: RAST.kit };
   say(sayV('rast'), 3400); RAST.said = 1; RAST.birdsUntil = t + (RAST.until - t) + 14000;
 };
@@ -16617,7 +16618,7 @@ const rastGuard = (t) => {
 // Von selbst: wenn nichts zu tun ist, ab und zu, nicht gleich nach der letzten Arbeit und nie zu oft
 const rastAuto = (t) => {
   if (RAST.on || t < RAST.chk) return false; RAST.chk = t + 3500;
-  if (!rastOk(t) || FIG.carry || t < RAST.next || t - FIG.idle < 7000 || Math.random() > RAST.p) return false;
+  if (!rastOk(t) || st.tut != null || FIG.carry || t < RAST.next || t - FIG.idle < 7000 || Math.random() > RAST.p) return false; // im Tutorial macht sie nicht von selbst Pause: „Vesper machen“ ist ein eigener Schritt
   if (rastUrgent().length || rastStorm(Math.floor(st.day))) return false;
   return rastStart(t, false);
 };
@@ -17249,7 +17250,7 @@ const ro = new ResizeObserver(resize); ro.observe(stageEl);
 let lifeErr = 0, last = performance.now(), lastSave = performance.now(), lastCal = performance.now();
 let pondErr = 0;
 const loop = (now) => {
-  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  const dt = Math.max(0, Math.min(0.1, (now - last) / 1000)); last = now; // das erste Bild kann einen Zeitstempel von vor dem Start tragen: nie rückwärts, sonst springt der Tag
   if (anim) { const t = Math.min(1, (now - anim.t0) / anim.dur), e = 1 - Math.pow(1 - t, 3); ['az', 'el', 'ppm', 'tx', 'ty', 'tz'].forEach((k) => { st[k] = anim.from[k] + (anim.to[k] - anim.from[k]) * e; }); if (t >= 1) anim = null; applyCam(); }
   if (st.speed > 0 && !wDrag) { st.day += st.speed * dt; if (st.day >= 366) { st.day = 1; holdTime(); newYear(); } }
   if (Math.floor(st.day) !== lastDay && !wDrag) { const first = lastDay < 0; lastDay = Math.floor(st.day); updWheel(); if (st.speed > 0 && !first && tourI < 0) { checkDaily(lastDay); if (isCozy()) czDay(lastDay); else if (czSkip) czSkipDay(lastDay); } }

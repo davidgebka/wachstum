@@ -5,6 +5,11 @@ on:
 jobs:
   e2e:
     runs-on: ubuntu-latest
+    # vier Rechner teilen sich die Tests; ein Fehler auf einem bricht die anderen nicht ab
+    strategy:
+      fail-fast: false
+      matrix:
+        teil: [1, 2, 3, 4]
     defaults:
       run:
         working-directory: tests
@@ -18,4 +23,4 @@ jobs:
         run: python3 prototype/build.py && git diff --exit-code -- prototype/index.html prototype/artifact.html prototype/sw.js
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npm test
+      - run: npm test -- --shard=${{ matrix.teil }}/4
