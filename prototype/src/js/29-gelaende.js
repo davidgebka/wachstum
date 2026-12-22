@@ -10,7 +10,8 @@ const BACHZ = 0.8; // so weit bleibt links und rechts der Bachmitte alles frei
 const jpHof = () => (REG.house && REG.house.kind === 'jp' ? REG.house : null);
 const ligTerrace = () => {
   const h = REG.house; if (!h || h.kind !== 'lig') return null;
-  return { ty: h.terraceY || 0.34, z0: -0.2 - GARD.lawn.d / 2, zEdge: -0.2 - GARD.lawn.d / 2 + h.terraceD, stX: -0.15, stW: TERR.st };
+  // t3: Tiefe der dritten Terrasse, die nach der Erweiterung im Norden dazukommt (29b-land.js), sonst 0. Dann ist z0 die Kante zur dritten Terrasse.
+  const t3 = t3Tiefe(), zN = -0.2 - GARD.lawn.d / 2, ty = h.terraceY || 0.34; return { ty, t3, ty3: ty + T3H, zN, z0: zN + t3, zEdge: zN + t3 + h.terraceD, stX: -0.15, stW: TERR.st };
 };
 // Hauptweg von West nach Ost: an ihm liegen der Trittstein der Veranda und die Brücke
 const wegZ = () => { const p = (GARD.paths || []).filter((q) => q[2] >= q[3] && !q[4]).sort((a, b) => b[2] - a[2])[0]; return p ? p[1] : 1.3; };
@@ -26,6 +27,8 @@ const imBach = (x, z, m) => !!jpHof() && Math.abs(x - bachX(z)) < BACHB + (m || 
 const terraceY = (x, z) => {
   const tr = ligTerrace();
   if (tr) {
+    if (tr.t3 && z <= tr.z0) return tr.ty3;
+    if (tr.t3 && z <= tr.z0 + T3TIEF && Math.abs(x - tr.stX) <= tr.stW / 2 + 0.06) return tr.ty3 - T3H * (z - tr.z0) / T3TIEF;
     if (z <= tr.zEdge) return tr.ty;
     return Math.abs(x - tr.stX) <= tr.stW / 2 + 0.06 && z <= tr.zEdge + TERR.tief ? tr.ty * (1 - (z - tr.zEdge) / TERR.tief) : 0;
   }
@@ -34,7 +37,7 @@ const terraceY = (x, z) => {
   if (x <= v.x1 + 0.45 && v.stufen.some((s) => Math.abs(z - s) < 0.45)) return v.y / 2;
   return aufBruecke(x, z) ? 0.14 * Math.max(0, 1 - Math.pow((x - bachX(z)) / (BACHB + 0.45), 2)) : 0;
 };
-const aufTreppe = (x, z) => { const tr = ligTerrace(); return !!tr && Math.abs(x - tr.stX) < tr.stW / 2 + 0.12 && z > tr.zEdge - 0.35 && z < tr.zEdge + TERR.tief + 0.1; };
+const aufTreppe = (x, z) => { const tr = ligTerrace(); return !!tr && Math.abs(x - tr.stX) < tr.stW / 2 + 0.12 && ((z > tr.zEdge - 0.35 && z < tr.zEdge + TERR.tief + 0.1) || (tr.t3 > 0 && z > tr.z0 - 0.35 && z < tr.z0 + T3TIEF + 0.1)); };
 // feste Dinge des Geländes, um die herum gelaufen wird: [Art, x, z, halbe Breite oder Radius, halbe Tiefe]
 const gelFest = () => {
   const tr = ligTerrace(); if (!tr) return [];
@@ -44,7 +47,7 @@ const gelFest = () => {
 // Kanten, über die niemand läuft: Mauer neben der Treppe, Rand der Veranda neben den Trittsteinen, der Bach neben der Brücke
 const gelSperre = (() => { let k = null, tr, v, b; return (x, z, key) => {
   if (key !== k) { k = key; tr = ligTerrace(); v = veranda(); b = v && wegZ(); }
-  if (tr) return Math.abs(z - tr.zEdge) < 0.2 && Math.abs(x - tr.stX) > tr.stW / 2 - 0.04;
+  if (tr) return (Math.abs(z - tr.zEdge) < 0.2 || (tr.t3 > 0 && Math.abs(z - tr.z0) < 0.2)) && Math.abs(x - tr.stX) > tr.stW / 2 - 0.04;
   if (!v) return false;
   if (Math.abs(x - v.x1) < 0.12 && z > v.z0 - 0.12 && z < v.z1 + 0.12 && !v.stufen.some((s) => Math.abs(z - s) < 0.38)) return true;
   if (x < v.x1 + 0.12 && (Math.abs(z - v.z0) < 0.12 || Math.abs(z - v.z1) < 0.12)) return true;
@@ -60,7 +63,8 @@ const nurUnten = (x, z, m) => { const r = gRect(), tr = ligTerrace(); return x -
 const vonMauer = (o, hw, hd) => {
   if (jpHof()) { const m = bachMitte(), r = BACHZ + hw; if (Math.abs(o.x - m) < r) o.x = o.x > m && m + r + hw <= GARD.lawn.w / 2 ? m + r : m - r; return o; }
   const tr = ligTerrace(); if (!tr) return o; const oben = o.z < tr.zEdge, stufe = Math.abs(o.x - tr.stX) < tr.stW / 2 + 0.08 + hw;
-  if (oben) o.z = Math.min(o.z, tr.zEdge - hd - (stufe ? 0.55 : 0.2)); else o.z = Math.max(o.z, tr.zEdge + hd + (stufe ? 0.95 : 0.2));
+  if (tr.t3 && o.z < tr.z0) o.z = Math.min(o.z, tr.z0 - hd - (stufe ? 0.55 : 0.2));
+  else if (oben) { o.z = Math.min(o.z, tr.zEdge - hd - (stufe ? 0.55 : 0.2)); if (tr.t3) o.z = Math.max(o.z, tr.z0 + hd + 0.2); } else o.z = Math.max(o.z, tr.zEdge + hd + (stufe ? 0.95 : 0.2));
   return o;
 };
 const gelBeet = (x, z, hw, hd) => { const r = gRect(), o = vonMauer({ x, z }, hw, hd); return o.z === z && o.x === x && x - hw >= r.x0 && x + hw <= r.x1 && !gelFest().some(([t, fx, fz, a, b]) => Math.abs(x - fx) < hw + a && Math.abs(z - fz) < hd + (t === 'r' ? b : a)); };
@@ -70,8 +74,8 @@ const gelBeet = (x, z, hw, hd) => { const r = gRect(), o = vonMauer({ x, z }, hw
 // Trockenmauer: gut die Hälfte (SICKER) kommt bei den Beeten am Mauerfuß an. Die Steine speichern Tageswärme und Kaltluft fließt nach unten ab,
 // deshalb ist es in Frostnächten oben 1 bis 1,5 Grad milder und am Mauerfuß ein halbes. Alles Größenordnungen, geschätzt.
 const HANGET = 1.1, SICKER = 0.55, SICKERWEIT = 2;
-const mauerWarm = (b) => { const tr = ligTerrace(); if (!tr) return 0; if (b.y0 > 0) return b.z - b.d / 2 - tr.z0 < 1.5 ? 1.5 : 1; return b.z - b.d / 2 - tr.zEdge < 0.8 ? 0.5 : 0; };
-const sickerZiel = (b) => { const tr = ligTerrace(); return !tr || !(b.y0 > 0) ? [] : BEDS.filter((o) => !(o.y0 > 0) && o.z - o.d / 2 - tr.zEdge < SICKERWEIT && Math.abs(o.x - b.x) < (o.w + b.w) / 2 + 0.3); };
+const mauerWarm = (b) => { const tr = ligTerrace(); if (!tr) return 0; if (b.y0 > 0) return b.z - b.d / 2 - (b.y0 > tr.ty ? tr.zN : tr.z0) < 1.5 ? 1.5 : 1; return b.z - b.d / 2 - tr.zEdge < 0.8 ? 0.5 : 0; };
+const sickerZiel = (b) => { const tr = ligTerrace(); if (!tr || !(b.y0 > 0)) return []; const k = b.y0 > tr.ty ? tr.z0 : tr.zEdge; return BEDS.filter((o) => (o.y0 || 0) < b.y0 && o.z - o.d / 2 >= k - 0.01 && o.z - o.d / 2 - k < SICKERWEIT && Math.abs(o.x - b.x) < (o.w + b.w) / 2 + 0.3); };
 const hangText = (b) => { const w = mauerWarm(b); return b.y0 > 0 ? 'Obere Terrasse: in Frostnächten etwa ' + String(w).replace('.', ',') + ' Grad milder, trocknet aber schneller aus.' + (sickerZiel(b).length ? ' Überschüssiges Wasser sickert zu Beet ' + sickerZiel(b).map((o) => o.id).join(', ') + '.' : '') : w ? 'Am Mauerfuß: Die Steine geben nachts Wärme ab' + (BEDS.some((o) => sickerZiel(o).includes(b)) ? ', und Wasser von der oberen Terrasse sickert hierher.' : '.') : ''; };
 
 // ---- Umbau von Gärten bis v0.36 (GARD.mass 2 → 3) ----
@@ -109,8 +113,8 @@ const SITZE = ['gelbebank', 'plastikstuhl', 'monobloc'];
 // Grundstück vergrößern oder verkleinern: Haus, Terrasse und Beete behalten ihren Abstand zum Nord- und Westrand, gewachsen wird im Süden und Osten
 const landRuecken = (dw, dd) => {
   if (!REG.house || (!ligTerrace() && !jpHof())) return; if (jpHof()) GARD.ost = Math.max(1.1, (GARD.ost || OST0) + dw); const dx = jpHof() ? -dw / 2 : 0, dz = ligTerrace() ? -dd / 2 : 0; if (!dx && !dz) return;
-  GARD.beds.concat(GARD.trees, GARD.deko || [], [GARD.heap, GARD.heap2, GARD.pond, GARD.bath, GARD.dogCorner, GARD.scare, GARD.tankAt, jpHof() ? null : GARD.shed]).filter(Boolean).forEach((o) => { o.x += dx; o.z += dz; });
-  if (GARD.paths) GARD.paths = GARD.paths.map((p) => (jpHof() && p[2] >= p[3] && !p[4] && p[1] === wegZ() ? [-(HAUSREST.w - jpHof().porchD) / 2, p[1], GARD.lawn.w - jpHof().porchD - HAUSREST.w, p[3]] : [p[0] + dx, p[1] + dz].concat(p.slice(2))));
+  const zw = wegZ();
+  schieben(dx, dz, (p) => (jpHof() && p[2] >= p[3] && !p[4] && p[1] === zw ? [-(HAUSREST.w - jpHof().porchD) / 2, p[1], GARD.lawn.w - jpHof().porchD - HAUSREST.w, p[3]] : [p[0] + dx, p[1] + dz].concat(p.slice(2))));
 };
 
 // ---- Schuppen am Haus (Japan) und Lage gedrehter Schuppen ----

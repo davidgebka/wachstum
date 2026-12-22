@@ -60,7 +60,7 @@ const meadowBuild = () => {
   if (MEAD.ov) { scene.remove(MEAD.ov); MEAD.ov.geometry.dispose(); }
   MEAD.ov = new THREE.Mesh(new THREE.PlaneGeometry(MEAD.nx * s, MEAD.nz * s, 1, ligTerrace() ? MEAD.nz : 1), new THREE.MeshLambertMaterial({ map: MEAD.ovT, transparent: true, depthWrite: false }));
   MEAD.ov.rotation.x = -Math.PI / 2; MEAD.ov.position.set(MEAD.x0 - s / 2 + MEAD.nx * s / 2, 0.0015, MEAD.z0 - s / 2 + MEAD.nz * s / 2); scene.add(MEAD.ov);
-  { const tr = ligTerrace(); if (tr) { const P = MEAD.ov.geometry.attributes.position; for (let i = 0; i < P.count; i++) if (MEAD.ov.position.z - P.getY(i) <= tr.zEdge + 0.01) P.setZ(i, tr.ty + 0.002); } } // obere Terrasse liegt höher
+  { const tr = ligTerrace(); if (tr) { const P = MEAD.ov.geometry.attributes.position; for (let i = 0; i < P.count; i++) { const zw = MEAD.ov.position.z - P.getY(i); if (tr.t3 && zw <= tr.z0 + 0.01) P.setZ(i, tr.ty3 + 0.002); else if (zw <= tr.zEdge + 0.01) P.setZ(i, tr.ty + 0.002); } } } // obere Terrasse liegt höher
   MEAD.dirty = true; MEAD.ovDirty = true;
 };
 const mObj = new THREE.Object3D(), mCol = new THREE.Color(), mGreen = new THREE.Color(SZWC.wieseGruen), mTall = new THREE.Color(SZWC.wieseHoch), mDry = new THREE.Color(SZWC.wieseDuerr);

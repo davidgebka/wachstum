@@ -41,10 +41,10 @@ const animBoar = (t, dt) => {
 // Zaun: Kastanienpfosten mit drei Drähten an den offenen Seiten, der unterste dicht am Boden. Im Norden steht die Mauer.
 const zaunG = new THREE.Group(); scene.add(zaunG); let zaunK = '';
 const zaunTick = () => {
-  const key = GARD.zaun ? [LAWN.w, LAWN.d, st.roots].join() : ''; if (key === zaunK) return; zaunK = key; zaunG.children.slice().forEach((m) => { zaunG.remove(m); m.geometry.dispose(); }); if (!key || st.roots) return;
+  const key = GARD.zaun ? [LAWN.w, LAWN.d, st.roots, t3Tiefe()].join() : ''; if (key === zaunK) return; zaunK = key; zaunG.children.slice().forEach((m) => { zaunG.remove(m); m.geometry.dispose(); }); if (!key || st.roots) return;
   const tr = ligTerrace(), x0 = LAWN.x - LAWN.w / 2 - 0.12, x1 = LAWN.x + LAWN.w / 2 + 0.12, z0 = LAWN.z - LAWN.d / 2, z1 = LAWN.z + LAWN.d / 2 + 0.12, H = 0.95, holz = lam(STYLE.topf.holz), draht = lam(STYLE.topf.schiefer);
   const strecke = (ax, az, bx, bz, y) => { const L = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.round(L / 1.6)), a = Math.atan2(bx - ax, bz - az);
     for (let i = 0; i <= n; i++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.034, H + 0.1, 6), holz); m.position.set(ax + (bx - ax) * i / n, y + H / 2 - 0.05, az + (bz - az) * i / n); m.castShadow = true; zaunG.add(m); }
     [0.12, 0.42, 0.78].forEach((h) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.012, L), draht); m.position.set((ax + bx) / 2, y + h, (az + bz) / 2); m.rotation.y = a; zaunG.add(m); }); };
-  [x0, x1].forEach((x) => { if (tr) { strecke(x, z0, x, tr.zEdge, tr.ty); strecke(x, tr.zEdge, x, z1, 0); } else strecke(x, z0, x, z1, 0); }); strecke(x0, z1, x1, z1, 0);
+  [x0, x1].forEach((x) => { if (tr) { if (tr.t3) strecke(x, z0, x, tr.z0, tr.ty3); strecke(x, tr.z0, x, tr.zEdge, tr.ty); strecke(x, tr.zEdge, x, z1, 0); } else strecke(x, z0, x, z1, 0); }); strecke(x0, z1, x1, z1, 0);
 };

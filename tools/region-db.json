@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "0.38",
-    "generatedAt": "2026-12-22T20:34:26.358Z",
+    "generatedAt": "2026-12-22T21:21:17.141Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -375,6 +375,56 @@
           "d": "Der",
           "t": "Der Igel rollt sich ein. Nachts frisst er Schnecken; im Laubhaufen überwintert er."
         }
+      },
+      "start": {
+        "w": [
+          12,
+          15
+        ],
+        "d": [
+          8.5,
+          10
+        ],
+        "beete": [
+          2,
+          3
+        ],
+        "baeume": [
+          1,
+          1
+        ],
+        "abstand": 0.6,
+        "weg": 0.7,
+        "suedfrei": true
+      },
+      "erweiterung": {
+        "n": "Nachbarstreifen",
+        "t": "Der Streifen im Osten liegt seit Jahren brach. Die Nachbarn geben ihn gern her, aber die Brombeeren haben ihn fest im Griff.",
+        "seite": "O",
+        "m": 6,
+        "bild": "brombeeren",
+        "schritte": [
+          [
+            "any",
+            3,
+            "Brombeeren roden"
+          ],
+          [
+            "frost",
+            4,
+            "Wurzeln ausgraben"
+          ],
+          [
+            "frost",
+            3,
+            "Boden lockern und ebnen"
+          ],
+          [
+            "frost",
+            2,
+            "Rasen ansäen"
+          ]
+        ]
       },
       "shedStyle": "gartenhaus",
       "shed": {
@@ -1785,6 +1835,56 @@
           "d": "Die",
           "t": "Im Hochsommer singen die Zikaden in den Zedern und Kakibäumen."
         }
+      },
+      "start": {
+        "w": [
+          20,
+          23
+        ],
+        "d": [
+          9,
+          10
+        ],
+        "beete": [
+          2,
+          3
+        ],
+        "baeume": [
+          1,
+          2
+        ],
+        "abstand": 0.6,
+        "weg": 0.7,
+        "suedfrei": true
+      },
+      "erweiterung": {
+        "n": "Land jenseits des Bachs",
+        "t": "Hinter dem Ufer beginnt dichtes Bambusgras (Sasa). Die Brücke steht schon. Wer die Wurzeln gründlich ausgräbt, gewinnt dort Platz für Beete und Bäume.",
+        "seite": "O",
+        "m": 7,
+        "bild": "bambusgras",
+        "schritte": [
+          [
+            "any",
+            3,
+            "Bambusgras mähen"
+          ],
+          [
+            "frost",
+            5,
+            "Wurzelgeflecht ausgraben"
+          ],
+          [
+            "frost",
+            3,
+            "Boden lockern und ebnen"
+          ],
+          [
+            "any",
+            2,
+            "Zaun versetzen"
+          ]
+        ]
       },
       "shedStyle": "engawa",
       "shed": {
@@ -3285,6 +3385,7 @@
       ],
       "wip": false,
       "ownLook": true,
+      "strom": "netz",
       "recipes": [
         [
           "imoni",
@@ -4115,6 +4216,56 @@
           "t": "Von Juni bis September singen die Zikaden in den Olivenbäumen."
         }
       },
+      "start": {
+        "w": [
+          13.5,
+          16
+        ],
+        "d": [
+          9,
+          10
+        ],
+        "beete": [
+          2,
+          3
+        ],
+        "baeume": [
+          1,
+          2
+        ],
+        "abstand": 0.6,
+        "weg": 0.7,
+        "suedfrei": true
+      },
+      "erweiterung": {
+        "n": "Dritte Terrasse",
+        "t": "Über der Nordmauer lag früher noch eine Fascia. Die Macchia hat sie überwachsen, die Mauer ist längst eingestürzt. Stein für Stein lässt sie sich zurückholen.",
+        "seite": "N",
+        "m": 4,
+        "bild": "macchia",
+        "schritte": [
+          [
+            "any",
+            3,
+            "Macchia roden"
+          ],
+          [
+            "any",
+            3,
+            "Steine sammeln"
+          ],
+          [
+            "frost",
+            7,
+            "Trockenmauer aufsetzen"
+          ],
+          [
+            "dry",
+            3,
+            "Hang abtragen, Erde füllen"
+          ]
+        ]
+      },
       "shedStyle": "rustico",
       "shed": {
         "wall": [
@@ -4176,7 +4327,7 @@
       },
       "can": {
         "lawn": false,
-        "power": true,
+        "power": false,
         "tap": false
       },
       "view": {
@@ -4989,22 +5140,12 @@
           },
           {
             "k": "tropf",
-            "n": "Tropfschlauch",
-            "foerder": "strom",
+            "n": "Tropfschlauch mit Gefälle",
+            "foerder": "selbst",
             "eff": 0.78,
             "quellen": [
               "tonne"
             ]
-          },
-          {
-            "k": "sprenkler",
-            "n": "Sprenkler",
-            "foerder": "strom",
-            "eff": 1.17,
-            "quellen": [
-              "tonne"
-            ],
-            "blatt": true
           }
         ]
       },
@@ -5990,7 +6131,7 @@
           },
           {
             "id": "II",
-            "name": "Carciofi, Zucchini & Fico d'India",
+            "name": "Carciofi, Zucchini & Fico d’India",
             "x": 1.75,
             "z": 0.85,
             "type": "boden",
@@ -12992,7 +13133,7 @@
           "id": "schema",
           "label": "Schema (REGELWERK.md)",
           "status": "ok",
-          "detail": "offen: start (F6)"
+          "detail": "vollständig"
         },
         {
           "id": "ownLook",
@@ -13096,7 +13237,7 @@
           "id": "schema",
           "label": "Schema (REGELWERK.md)",
           "status": "ok",
-          "detail": "offen: start (F6)"
+          "detail": "vollständig"
         },
         {
           "id": "ownLook",
@@ -13224,7 +13365,7 @@
           "id": "schema",
           "label": "Schema (REGELWERK.md)",
           "status": "ok",
-          "detail": "offen: start (F6)"
+          "detail": "vollständig"
         },
         {
           "id": "ownLook",

@@ -121,11 +121,11 @@ const werkLicht = (d) => stromArt() === 'ohne' || powOk('lamp', d);
 const BRULE = { frost: 'nicht bei Frost', dry: 'nicht bei Regen', any: '' };
 const sanUps = (u) => { const o = {}; if (u && typeof u === 'object') Object.keys(UPS).forEach((k) => { if (u[k]) o[k] = true; }); return o; };
 const sanBuild = (b) => {
-  if (!b || typeof b !== 'object' || !['kit', 'up', 'craft'].includes(b.k)) return null;
+  if (!b || typeof b !== 'object' || !['kit', 'up', 'craft', 'land'].includes(b.k)) return null;
   const steps = (Array.isArray(b.steps) ? b.steps : []).slice(0, 8).filter((s) => Array.isArray(s) && BRULE[s[0]] != null).map((s) => [s[0], Math.max(1, Math.min(10, Math.round(+s[1] || 1))), String(s[2] || '').replace(/[<>"'`]/g, '').slice(0, 30)]);
   if (!steps.length) return null;
   const o = { k: b.k, y: Math.round(fin(b.y, 2000, 2200, 2026)), d: Math.round(fin(b.d, 1, 366, 1)), steps };
-  if (b.k === 'kit') o.kit = sanKit(b.kit); else if (b.k === 'craft') { if (!CRAFT[b.item]) return null; o.item = b.item; } else { if (!UPS[b.up]) return null; o.up = b.up; o.on = !!b.on; }
+  if (b.k === 'land') { if (!REG.erweiterung) return null; } else if (b.k === 'kit') o.kit = sanKit(b.kit); else if (b.k === 'craft') { if (!CRAFT[b.item]) return null; o.item = b.item; } else { if (!UPS[b.up]) return null; o.up = b.up; o.on = !!b.on; }
   return o;
 };
 // Arbeitsschritte, um vom alten zum neuen Schuppen zu kommen
@@ -153,7 +153,7 @@ const buildAt = (B, d) => {
   for (let dd = B.d + 1; dd <= Math.min(366, d); dd++) { // angefangen wird am Tag nach dem Plan
     if (i >= B.steps.length) break;
     const [rule, days] = B.steps[i];
-    if (!buildOk(rule, dd)) { if (dd === d) out.wait = rule === 'frost' ? 'Frost: Fundament und Mauern müssen warten.' : 'Regen: Dach, Module und Farbe müssen warten.'; continue; }
+    if (!buildOk(rule, dd)) { if (dd === d) out.wait = B.k === 'land' ? (rule === 'frost' ? 'Frost: Der Boden ist zu hart.' : 'Regen: Der Boden ist zu nass.') : rule === 'frost' ? 'Frost: Fundament und Mauern müssen warten.' : 'Regen: Dach, Module und Farbe müssen warten.'; continue; }
     part += 1 * (ups.tools ? 1.25 : 1) + (ups.bench && werkLicht(dd) ? 0.5 : 0);
     while (i < B.steps.length && part >= B.steps[i][1] - 1e-6) { part -= B.steps[i][1]; i++; if (i >= B.steps.length) { out.done = true; out.doneDay = dd; break; } }
   }

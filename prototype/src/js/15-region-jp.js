@@ -127,6 +127,12 @@ REGDEF.jp = (S) => ({
   ],
   // Hütte: warmes Zedernholz, weißer Shikkui-Putz & schiefergraue Kawara-Ziegel
   // Seit Etappe F5 gibt es keinen freistehenden Schuppen: die Veranda am Haus übernimmt seine Aufgaben (wall: Holz der Dielen, frame: Pfosten, win: Geländer)
+  start: { w: [20, 23], d: [9, 10], beete: [2, 3], baeume: [1, 2], abstand: 0.6, weg: 0.7, suedfrei: true }, // Startgarten würfeln (29c-wuerfeln.js)
+  // Neues Land (29b-land.js): Regel, Arbeitstage und Name je Abschnitt
+  erweiterung: {
+    n: 'Land jenseits des Bachs', t: 'Hinter dem Ufer beginnt dichtes Bambusgras (Sasa). Die Brücke steht schon. Wer die Wurzeln gründlich ausgräbt, gewinnt dort Platz für Beete und Bäume.', seite: 'O', m: 7, bild: 'bambusgras',
+    schritte: [['any', 3, 'Bambusgras mähen'], ['frost', 5, 'Wurzelgeflecht ausgraben'], ['frost', 3, 'Boden lockern und ebnen'], ['any', 2, 'Zaun versetzen']]
+  },
   shedStyle: 'engawa', // Bauart (SHEDSTIL)
   shed: {
     wall: ['holz'], roof: ['pult'], cover: ['kawara', 'holz', 'well', 'trapez'], door: ['einfach', 'doppel'], win: ['kein', 'klein', 'gross'],

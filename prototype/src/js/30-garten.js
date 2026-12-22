@@ -71,7 +71,7 @@ const growGard = (g) => {
 // Tests können für Süddeutschland einen festen Garten vorgeben (tests/helpers.js), damit ein neuer Startgarten keine Rechenwerte verschiebt.
 const G0 = () => (window.__testGarten && REGK === 'sued' ? JSON.parse(JSON.stringify(window.__testGarten)) : Object.assign(REG.g0 ? REG.g0(G00) : G00(), { mass: MASS }));
 const HOT = window.claude?.hot?.data || {};
-let GARD = HOT.gard ? JSON.parse(JSON.stringify(HOT.gard)) : G0();
+let GARD = HOT.gard ? JSON.parse(JSON.stringify(HOT.gard)) : neuerGarten();
 const BEDS = [], cells = [];
 let AREA = 0, planVer = 0;
 const nmK = (k) => (CROP[k] ? CROP[k].n.split(' ‚')[0] : NM2[k] || k);
@@ -82,9 +82,9 @@ const sanGard = () => {
   const g = GARD && typeof GARD === 'object' ? GARD : G0(), d = G0();
   g.name = g.name != null ? cleanTxt(g.name, 40) : (typeof REG !== 'undefined' && REG.gardenName ? REG.gardenName : undefined);
   g.loc = typeof g.loc === 'string' && /^[a-z]{2,12}$/.test(g.loc) ? g.loc : REG.loc0 || 'ulm';
-  g.lawn = { w: fin(g.lawn && g.lawn.w, 3, landMax(), d.lawn.w), d: fin(g.lawn && g.lawn.d, 3, 20, d.lawn.d) };
+  g.lawn = { w: fin(g.lawn && g.lawn.w, 3, LANDW, d.lawn.w), d: fin(g.lawn && g.lawn.d, 3, LANDD, d.lawn.d) }; // größer als landMax() und LAWNMAX nur nach einer Erweiterung
   const kit0 = g.shed && g.shed.kit;
-  ['shed', 'heap'].forEach((k) => { const o = g[k] || d[k]; g[k] = { x: fin(o.x, -12, 12, d[k].x), z: fin(o.z, -12, 12, d[k].z) }; });
+  ['shed', 'heap'].forEach((k) => { const o = g[k] || d[k]; g[k] = { x: fin(o.x, -16, 16, d[k].x), z: fin(o.z, -16, 16, d[k].z) }; });
   if (kit0) g.shed.kit = sanKit(kit0);
   { const u = sanUps(g.ups); if (Object.keys(u).length) g.ups = u; else delete g.ups; g.build = sanBuild(g.build); if (!g.build) delete g.build; } if (g.hose !== 'tonne' || !(g.ups && g.ups.hahn)) delete g.hose;
   if (g.heap2 && typeof g.heap2 === 'object') { const h2 = d.heap2 || d.heap || { x: 0, z: 0 }; g.heap2 = { x: fin(g.heap2.x, -12, 12, h2.x), z: fin(g.heap2.z, -12, 12, h2.z) }; } else delete g.heap2; // zweite Kompostkiste
@@ -99,22 +99,22 @@ const sanGard = () => {
   // Haustiere: GARD.pets; ein alter Stand mit GARD.dog bringt seinen Hund als erstes Tier mit, „kein Hund“ (false) wird zur leeren Liste
   sanPetsGard(g);
   // Teich (42-teich.js): Lage, Größe, Art und seit wann
-  { const p = g.pond; g.pond = p && typeof p === 'object' ? { x: fin(p.x, -12, 12, 0), z: fin(p.z, -12, 12, 0), size: ['klein', 'mittel', 'gross'].includes(p.size) ? p.size : 'mittel', kind: p.kind === 'fisch' ? 'fisch' : 'natur', y: Math.round(fin(p.y, 2000, 2200, 2026)), d: Math.round(fin(p.d, 1, 366, 1)), ky: Math.round(fin(p.ky, 2000, 2200, fin(p.y, 2000, 2200, 2026))), kd: Math.round(fin(p.kd, 1, 366, fin(p.d, 1, 366, 1))), fountain: !!p.fountain } : null; }
+  { const p = g.pond; g.pond = p && typeof p === 'object' ? { x: fin(p.x, -16, 16, 0), z: fin(p.z, -16, 16, 0), size: ['klein', 'mittel', 'gross'].includes(p.size) ? p.size : 'mittel', kind: p.kind === 'fisch' ? 'fisch' : 'natur', y: Math.round(fin(p.y, 2000, 2200, 2026)), d: Math.round(fin(p.d, 1, 366, 1)), ky: Math.round(fin(p.ky, 2000, 2200, fin(p.y, 2000, 2200, 2026))), kd: Math.round(fin(p.kd, 1, 366, fin(p.d, 1, 366, 1))), fountain: !!p.fountain } : null; }
   { const seen = {}; g.hedges = (Array.isArray(g.hedges) ? g.hedges : []).filter((H) => H && ['N', 'W', 'O', 'S'].includes(H.s) && !seen[H.s] && (seen[H.s] = 1)).map((H) => ({ s: H.s, k: ['wild', 'hainbuche', 'liguster'].includes(H.k) ? H.k : 'wild', y: Math.round(fin(H.y, 2000, 2200, 2026)), d: Math.round(fin(H.d, 1, 366, 1)) })); if (!g.hedges.length) delete g.hedges; }
   if (jpHof() && g.ost != null) g.ost = fin(g.ost, 1.1, Math.max(1.1, g.lawn.w - 8), OST0); else delete g.ost; // Abstand des Bachs vom Ostrand (29-gelaende.js)
   if (g.zaun && typeof g.zaun === 'object') g.zaun = { y: Math.round(fin(g.zaun.y, 2000, 2200, 2026)), d: Math.round(fin(g.zaun.d, 1, 366, 1)) }; else delete g.zaun; // Wildschweinzaun (67b-wildschwein.js)
   if (g.power) g.power = sanPower(g.power); umbauStrom(g, kit0);
-  g.bath = g.bath && typeof g.bath === 'object' ? { x: fin(g.bath.x, -12, 12, 0), z: fin(g.bath.z, -12, 12, 0) } : null;
-  g.dogCorner = g.dog && g.dogCorner && typeof g.dogCorner === 'object' ? { x: fin(g.dogCorner.x, -12, 12, 0), z: fin(g.dogCorner.z, -12, 12, 0) } : null;
-  g.scare = g.scare && typeof g.scare === 'object' ? { x: fin(g.scare.x, -12, 12, 0), z: fin(g.scare.z, -12, 12, 0), y: Math.round(fin(g.scare.y, 2000, 2200, 2026)), d: Math.round(fin(g.scare.d, 1, 366, 100)), hat: Math.round(fin(g.scare.hat, 0, 3, 0)), coat: Math.round(fin(g.scare.coat, 0, 3, 0)) } : null;
+  g.bath = g.bath && typeof g.bath === 'object' ? { x: fin(g.bath.x, -16, 16, 0), z: fin(g.bath.z, -16, 16, 0) } : null;
+  g.dogCorner = g.dog && g.dogCorner && typeof g.dogCorner === 'object' ? { x: fin(g.dogCorner.x, -16, 16, 0), z: fin(g.dogCorner.z, -16, 16, 0) } : null;
+  g.scare = g.scare && typeof g.scare === 'object' ? { x: fin(g.scare.x, -16, 16, 0), z: fin(g.scare.z, -16, 16, 0), y: Math.round(fin(g.scare.y, 2000, 2200, 2026)), d: Math.round(fin(g.scare.d, 1, 366, 100)), hat: Math.round(fin(g.scare.hat, 0, 3, 0)), coat: Math.round(fin(g.scare.coat, 0, 3, 0)) } : null;
   if (g.made && g.made.scare) g.made = { scare: true }; else delete g.made; // an der Werkbank gebaut, noch nicht aufgestellt
   if (g.nest) g.nest = Math.round(fin(g.nest, 2000, 2200, 0)) || undefined; else delete g.nest; // Nistkasten: ab diesem Jahr wohnen Meisen darin
-  if (g.paths) g.paths = Array.isArray(g.paths) ? g.paths.slice(0, 8).filter((q) => Array.isArray(q) && (q.length === 4 || q.length === 5)).map((q) => q.map((v, i) => fin(v, i === 4 ? -180 : -20, i === 4 ? 180 : 20, 0))) : undefined;
+  if (g.paths) g.paths = Array.isArray(g.paths) ? g.paths.slice(0, 8).filter((q) => Array.isArray(q) && (q.length === 4 || q.length === 5)).map((q) => q.map((v, i) => fin(v, i === 4 ? -180 : -LANDW, i === 4 ? 180 : LANDW, 0))) : undefined;
   const seen = {};
   g.beds = (Array.isArray(g.beds) ? g.beds : d.beds).slice(0, 12).filter((b) => b && typeof b === 'object').map((b, n) => {
     let id = typeof b.id === 'string' && /^[A-Za-z0-9]{1,5}$/.test(b.id) ? b.id : ROMAN[n];
     if (seen[id]) id = ROMAN.find((r) => !seen[r]); seen[id] = 1;
-    const o = { id, name: cleanTxt(b.name, 30) || 'Beet', x: fin(b.x, -12, 12, 0), z: fin(b.z, -12, 12, 0), type: SOIL[b.type] ? b.type : 'boden', h: fin(b.h, 0.05, 0.9, 0.15) };
+    const o = { id, name: cleanTxt(b.name, 30) || 'Beet', x: fin(b.x, -16, 16, 0), z: fin(b.z, -16, 16, 0), type: SOIL[b.type] ? b.type : 'boden', h: fin(b.h, 0.05, 0.9, 0.15) };
     ['wc', 'n0', 'minr'].forEach((k) => { if (b[k] != null) o[k] = fin(b[k], 0.01, 100, undefined); });
     if (b.roof) o.roof = true; if (b.collar) o.collar = true; if (b.twigs) o.twigs = true; if (b.net) o.net = true;
     if (Array.isArray(b.rows) && b.rows.length && b.rows.every((r) => typeof r === 'string' && r.length)) o.rows = b.rows.slice(0, 24).map((r) => r.slice(0, 24));
@@ -123,7 +123,7 @@ const sanGard = () => {
     return o;
   });
   if (!g.beds.length) { g.beds = d.beds; if (d.mass) g.mass = d.mass; }
-  if (!(g.mass >= 2)) growGard(g); if (!(g.mass >= 3)) umbauF5(g); g.mass = MASS;
+  if (!(g.mass >= 2)) growGard(g); if (!(g.mass >= 3)) umbauF5(g); g.mass = MASS; sanLand(g, d);
   GARD = g; if (jpHof()) schuppenAnsHaus();
 };
 const buildModel = () => {

@@ -91,7 +91,7 @@ test('F5 Veranda: ersetzt in Japan den Schuppen, sitzt fest am Haus, sammelt Reg
 test('F5 Bach: am Ufer dahinter ist Platz für Beete und Bäume; ein größeres Grundstück wächst dort, der Bach bleibt an seiner Stelle', async () => {
   const r = await rechner({ region: 'jp' }).evaluate(() => window.__api.tx((o) => {
     const L = o.GARD.lawn, m = o.bachMitte(), frei = (x) => o.gelBeet(x, -0.3, 0.6, 0.45), haus = -L.w / 2, d0 = m - haus, b0 = o.GARD.beds[0].x - haus, u0 = L.w / 2 - m;
-    const a = { diesseits: frei(m - 2), bach: frei(m), jenseits: frei(m + 2.2), breit: u0 - o.BACHZ }; for (let i = 0; i < 4; i++) o.ACT.lawn({ dataset: { id: 'w', dl: 1 } });
+    const a = { diesseits: frei(m - 2), bach: frei(m), jenseits: frei(m + 2.2), breit: u0 - o.BACHZ }; o.GARD.land.w = L.w + 2; for (let i = 0; i < 4; i++) o.ACT.lawn({ dataset: { id: 'w', dl: 1 } });
     const h1 = -o.GARD.lawn.w / 2; return Object.assign(a, { dw: o.GARD.lawn.w + 2 * haus, d0, d1: o.bachMitte() - h1, b0, b1: o.GARD.beds[0].x - h1, u: o.GARD.lawn.w / 2 - o.bachMitte() - u0 }); }));
   expect(r).toMatchObject({ diesseits: true, bach: false, jenseits: true }); expect(r.breit).toBeGreaterThan(3);
   expect(r.dw).toBe(2); expect(r.d1).toBeCloseTo(r.d0, 5); expect(r.b1).toBeCloseTo(r.b0, 5); expect(r.u).toBeCloseTo(2, 5);
@@ -108,4 +108,14 @@ test('F5 Japan im Browser: Figur steigt auf die Veranda, Menü und Baukasten pas
   const lies = () => page.evaluate(() => window.__api.tx((o) => [o.wxNow.cover > 0.9, o.schneeG.visible && o.schneeG.children.length >= 4, o.shedBody.children.filter((m) => m.userData.schnee && m.visible).length].join()));
   await setze(30); await expect.poll(lies, { timeout: 15000 }).toBe('true,true,1');
   await setze(180); await expect.poll(lies, { timeout: 15000 }).toBe('false,false,0'); expect(errors).toEqual([]);
+});
+
+for (const reg of ['sued', 'lig', 'jp']) test('F6 Startgärten würfeln ' + reg + ': jeder Grundriss passt zu den Regeln der Region, nichts überlappt, alles ist erreichbar', async () => {
+  const r = await rechner({ region: reg }).evaluate(new Function('return window.__api.tx((o) => { const f = ' + PRUEFE + `, k = JSON.stringify, S = o.REG.start, out = [], n = new Set(); let fehl = 0;
+    if (k(o.wuerfeln(7)) !== k(o.wuerfeln(7))) out.push('gleiche Zahl, anderer Garten');
+    for (let i = 0; i < 40; i++) { const g = o.wuerfeln(i * 31 + 5); if (!g) { fehl++; continue; } n.add(k(g.beds.map((b) => [b.x, b.z]))); const in2 = (v, s) => v >= s[0] && v <= s[1];
+      if (!in2(g.lawn.w, S.w) || !in2(g.lawn.d, S.d) || !in2(g.beds.length, S.beete) || !in2(g.trees.length, S.baeume)) out.push('Spanne ' + i);
+      o.gardSet(g); o.shedTick(); f(o).forEach((x) => out.push(i + ': ' + x)); if (o.BEDS.some((b) => o.GARD.trees.some((t) => t.z > b.z && Math.abs(t.x - b.x) < b.w / 2 + 1))) out.push(i + ': Baum südlich vor einem Beet'); if (o.BEDS.some((b) => !o.gelBeet(b.x, b.z, b.w / 2, b.d / 2))) out.push(i + ': Beet am falschen Platz'); }
+    return { out, fehl, n: n.size }; });`));
+  expect(r.out).toEqual([]); expect(r.fehl).toBe(0); expect(r.n).toBeGreaterThan(35);
 });

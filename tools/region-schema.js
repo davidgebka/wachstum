@@ -60,6 +60,7 @@ const SCHEMA = {
   intro: { g: 'Rahmen', pf: 'live', eigen: 1, f: (v) => (typeof v === 'string' ? '' : 'Text erwartet'), t: 'Begrüßungskarte beim ersten Besuch' },
   // Schalter und Profile
   can: { g: 'Schalter', pf: 'live', f: obj({ lawn: P.ja, power: P.ja, tap: P.ja }), t: 'Schalter: `lawn` Rasen und Mähen, `power` Strom (woher: `strom`), `tap` Wasserhahn als Rückfall. Abfrage nur über `regCan(…)`' },
+  erweiterung: { g: 'Schalter', pf: 'live', eigen: 1, f: obj({ n: P.text, t: P.text, seite: eins('O', 'N'), m: zahl(2, 10), bild: eins('brombeeren', 'macchia', 'bambusgras'), schritte: (v) => (Array.isArray(v) && v.length === 4 && v.every((s) => Array.isArray(s) && ['any', 'frost', 'dry'].includes(s[0]) && s[1] >= 1 && s[1] <= 10 && typeof s[2] === 'string' && s[2].length <= 30) ? '' : 'vier Abschnitte [Regel, Tage, Name] erwartet') }), t: 'Neues Land ab dem zweiten Gartenjahr: Seite, Breite in Metern und vier Arbeitsabschnitte (`29b-land.js`)' },
   strom: { g: 'Schalter', pf: 'frei', f: eins('solar', 'netz'), t: 'Woher der Strom kommt: `solar` Module auf dem Dach mit Akku (Standard), `netz` fester Anschluss am Haus. Gar keinen Strom gibt es mit `can.power: false`. Abfrage nur über `stromArt()`' },
   water: { g: 'Schalter', pf: 'live', f: obj({ quellen: liste(obj({ k: P.text, n: P.text, art: eins('regen', 'leitung', 'bach'), foerder: eins('selbst', 'keine'), t: P.text }, true), 1), geraete: liste(obj({ k: P.text, n: P.text, foerder: eins('hand', 'strom', 'selbst'), eff: zahl(0.3, 2), quellen: liste(P.text, 1) }, true), 1) }), t: 'Wasserquellen und Gießgeräte mit Wirkungsgrad; `art: bach` ersetzt das Leitungswasser als zweite Quelle, `becken` (Liter, offene m²) ist ein Überlaufbecken oberhalb des Speichers' },
   tanks: { g: 'Schalter', pf: 'live', f: eindeutig(liste(eins(...schluessel('28b-speicher.js', 'TANKART')), 1)), t: 'Regenspeicher von Anfang an (Katalog `TANKART`), der erste steht im Startgarten; alle anderen ab Jahr 2' },
@@ -68,7 +69,7 @@ const SCHEMA = {
   roofCatch: { g: 'Schalter', pf: 'frei', f: zahl(0, 1), t: 'Anteil des Dachregens, der im Speicher ankommt' },
   view: { g: 'Schalter', pf: 'live', eigen: 1, f: obj({ az: zahl(0, 360) }), t: 'Startkamera: Blickrichtung mit freier Sicht auf die Beete' },
   g0: { g: 'Schalter', pf: 'live', eigen: 1, f: P.fn, t: 'Startgarten: Grundstücksgröße (`lawn.w/d`), Wege, Beete, Bäume, Kompost, Schuppen, `deko`' },
-  start: { g: 'Schalter', pf: 'live', ab: 'F6', f: obj({ w: spanne(4, 20), d: spanne(4, 20), beete: spanne(1, 8), baeume: spanne(0, 6), abstand: zahl(0.2, 2), weg: zahl(0.3, 1.5), suedfrei: P.ja }), t: 'Regeln für erzeugte Startgärten: Spannen für Breite, Tiefe, Zahl der Beete und Bäume, Mindestabstand, Wegbreite, `suedfrei` = nichts Hohes südlich der Beete' },
+  start: { g: 'Schalter', pf: 'live', f: obj({ w: spanne(4, 24), d: spanne(4, 20), beete: spanne(1, 8), baeume: spanne(0, 6), abstand: zahl(0.2, 2), weg: zahl(0.3, 1.5), suedfrei: P.ja }), t: 'Regeln für erzeugte Startgärten: Spannen für Breite, Tiefe, Zahl der Beete und Bäume, Mindestabstand, Wegbreite, `suedfrei` = nichts Hohes südlich der Beete' },
   // Pflanzen
   trees: { g: 'Pflanzen', pf: 'live', eigen: 1, f: eindeutig(liste(P.text, 2)), t: 'Obstarten aus `OBST`' },
   crops: { g: 'Pflanzen', pf: 'live', eigen: 1, f: eindeutig(liste(P.text, 10)), t: 'Kulturen aus `PLAN`' },

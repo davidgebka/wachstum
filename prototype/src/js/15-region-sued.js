@@ -61,6 +61,12 @@ REGIONS.sued = {
   },
   // ---- Bild und Klang (R7): die Werte von vor R7, nur hierher gezogen ----
   // Schuppen-Baukasten: was das Paket erlaubt (Teile und Farben; null = Standardfarbe des Teils). Süddeutschland hat alles und den Standardschuppen.
+  start: { w: [12, 15], d: [8.5, 10], beete: [2, 3], baeume: [1, 1], abstand: 0.6, weg: 0.7, suedfrei: true }, // Startgarten würfeln (29c-wuerfeln.js)
+  // Neues Land (29b-land.js): Regel, Arbeitstage und Name je Abschnitt
+  erweiterung: {
+    n: 'Nachbarstreifen', t: 'Der Streifen im Osten liegt seit Jahren brach. Die Nachbarn geben ihn gern her, aber die Brombeeren haben ihn fest im Griff.', seite: 'O', m: 6, bild: 'brombeeren',
+    schritte: [['any', 3, 'Brombeeren roden'], ['frost', 4, 'Wurzeln ausgraben'], ['frost', 3, 'Boden lockern und ebnen'], ['frost', 2, 'Rasen ansäen']]
+  },
   shedStyle: 'gartenhaus', // Bauart (SHEDSTIL)
   shed: {
     wall: ['holz', 'blech', 'stein'], roof: ['flach', 'pult', 'sattel'], cover: ['well', 'trapez', 'holz', 'bitumen', 'faser'], door: ['einfach', 'doppel'], win: ['kein', 'klein', 'gross'],

@@ -58,6 +58,7 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Das Schema dazu ste
 | Feld | Pflicht | Bedeutung |
 |---|---|---|
 | `can` | ja, darf erben | Schalter: `lawn` Rasen und Mähen, `power` Strom (woher: `strom`), `tap` Wasserhahn als Rückfall. Abfrage nur über `regCan(…)` |
+| `erweiterung` | ja, eigener Wert | Neues Land ab dem zweiten Gartenjahr: Seite, Breite in Metern und vier Arbeitsabschnitte (`29b-land.js`) |
 | `strom` | freiwillig | Woher der Strom kommt: `solar` Module auf dem Dach mit Akku (Standard), `netz` fester Anschluss am Haus. Gar keinen Strom gibt es mit `can.power: false`. Abfrage nur über `stromArt()` |
 | `water` | ja, darf erben | Wasserquellen und Gießgeräte mit Wirkungsgrad; `art: bach` ersetzt das Leitungswasser als zweite Quelle, `becken` (Liter, offene m²) ist ein Überlaufbecken oberhalb des Speichers |
 | `tanks` | ja, darf erben | Regenspeicher von Anfang an (Katalog `TANKART`), der erste steht im Startgarten; alle anderen ab Jahr 2 |
@@ -74,7 +75,7 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Das Schema dazu ste
 | `roofCatch` | freiwillig | Anteil des Dachregens, der im Speicher ankommt |
 | `view` | ja, eigener Wert | Startkamera: Blickrichtung mit freier Sicht auf die Beete |
 | `g0` | ja, eigener Wert | Startgarten: Grundstücksgröße (`lawn.w/d`), Wege, Beete, Bäume, Kompost, Schuppen, `deko` |
-| `start` | ab F6 | Regeln für erzeugte Startgärten: Spannen für Breite, Tiefe, Zahl der Beete und Bäume, Mindestabstand, Wegbreite, `suedfrei` = nichts Hohes südlich der Beete |
+| `start` | ja, darf erben | Regeln für erzeugte Startgärten: Spannen für Breite, Tiefe, Zahl der Beete und Bäume, Mindestabstand, Wegbreite, `suedfrei` = nichts Hohes südlich der Beete |
 
 ### Pflanzen
 | Feld | Pflicht | Bedeutung |

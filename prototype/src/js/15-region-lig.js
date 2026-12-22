@@ -39,7 +39,7 @@ REGDEF.lig = (S) => ({
     ],
     beds: [
       { id: 'I', name: 'Basilico & Pomodori', x: -1.75, z: 0.85, type: 'boden', border: 'stein', h: 0.05, wc: 56, n0: 9, minr: 0.06, rows: ['TTT.TT', 'bTb.bT', 'eb..be'] },
-      { id: 'II', name: 'Carciofi, Zucchini & Fico d\'India', x: 1.75, z: 0.85, type: 'boden', border: 'stein', h: 0.05, wc: 58, n0: 8, minr: 0.06, rows: ['a.Y.YY', 'ZZ..rr', 'e.p.mm'] },
+      { id: 'II', name: 'Carciofi, Zucchini & Fico d’India', x: 1.75, z: 0.85, type: 'boden', border: 'stein', h: 0.05, wc: 58, n0: 8, minr: 0.06, rows: ['a.Y.YY', 'ZZ..rr', 'e.p.mm'] },
       // obere Terrasse: durchlässiger, warmer Boden unter der Nordmauer, gut für Kräuter und Artischocken
       { id: 'III', name: 'Erbe & Carciofi', x: -3.6, z: -2.7, type: 'boden', border: 'stein', h: 0.05, wc: 48, n0: 7, minr: 0.06, rows: ['a..r.tss', '....M...', 'a..r.too'] }
     ],
@@ -77,6 +77,12 @@ REGDEF.lig = (S) => ({
   // Leerlauf-Gesten: kein Handy, dafür der Blick aufs Meer und das Buch im Schatten
   gesten: [{ k: 'ferne', p: 1, wetter: 'trocken' }, { k: 'look', p: 0.8 }, { k: 'stretch', p: 0.5 }, { k: 'scrape', p: 0.3 }, { k: 'buch', p: 0.8, wetter: 'heiss' }, { k: 'buch', p: 0.4, von: 16, bis: 24 }, { k: 'werkzeug', p: 0.6 }],
   // Hütte: warmer Kalkputz / Ocker-Bruchstein, echtes Terrakotta-Dach (#d45c2a), grüne Fensterläden
+  start: { w: [13.5, 16], d: [9, 10], beete: [2, 3], baeume: [1, 2], abstand: 0.6, weg: 0.7, suedfrei: true }, // Startgarten würfeln (29c-wuerfeln.js)
+  // Neues Land (29b-land.js): Regel, Arbeitstage und Name je Abschnitt
+  erweiterung: {
+    n: 'Dritte Terrasse', t: 'Über der Nordmauer lag früher noch eine Fascia. Die Macchia hat sie überwachsen, die Mauer ist längst eingestürzt. Stein für Stein lässt sie sich zurückholen.', seite: 'N', m: 4, bild: 'macchia',
+    schritte: [['any', 3, 'Macchia roden'], ['any', 3, 'Steine sammeln'], ['frost', 7, 'Trockenmauer aufsetzen'], ['dry', 3, 'Hang abtragen, Erde füllen']]
+  },
   shedStyle: 'rustico', // Bauart (SHEDSTIL)
   shed: {
     wall: ['stein'], roof: ['sattel', 'pult'], cover: ['ziegel', 'ardesia'], door: ['einfach', 'doppel'], win: ['klein', 'gross'],

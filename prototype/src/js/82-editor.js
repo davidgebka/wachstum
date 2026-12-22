@@ -128,7 +128,7 @@ const czBedAll = () => { const c0 = cells[st.sel]; if (!c0) return 0; return czF
 const applyGarden = (cam) => {
   buildModel(); LAT = locNow().lat * Math.PI / 180; WX = genWX(st.year, GARD.loc);
   if (st.bed >= BEDS.length) st.bed = 0; if (st.sel >= cells.length) st.sel = 0;
-  rebuildScene(); buildLbls(); runSim(); lastKey = ''; drawWheel(); updWheel();
+  rebuildScene(); buildPergola(); buildHouse(); buildLbls(); runSim(); lastKey = ''; drawWheel(); updWheel();
   if (cam) goGarden(); else refresh(true);
   scheduleThumbs(); save(); updBrushBar();
 };

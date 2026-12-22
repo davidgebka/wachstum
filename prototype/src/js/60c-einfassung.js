@@ -133,7 +133,7 @@ const buildPergola = () => {
   while (pergolaG.children.length) { const c = pergolaG.children.pop(); if (c.geometry) c.geometry.dispose(); }
   const pg = typeof REG !== 'undefined' && REG && REG.pergola;
   if (!pg || st.roots) return;
-  const w = pg.w || 2.1, d = pg.d || 1.6, h = pg.h || 2.3, y0 = pg.y || 0, pz = -0.2 - GARD.lawn.d / 2 + pg.zN; // zN: Abstand der Mitte vom Nordrand
+  const w = pg.w || 2.1, d = pg.d || 1.6, h = pg.h || 2.3, y0 = pg.y || 0, pz = -0.2 - GARD.lawn.d / 2 + t3Tiefe() + pg.zN; // zN: Abstand der Mitte vom Nordrand
   const woodM = lam(pg.wood || '#8c5432'), leafM = lam(pg.leaf || '#3d862c'), leafL = lam(pg.leaf2 || '#9a9690');
   [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
     const post = new THREE.Mesh(new THREE.BoxGeometry(0.08, h, 0.08), woodM);
@@ -175,7 +175,7 @@ const houseSeasonTick = () => {
 };
 const buildHouse = () => {
   const h = typeof REG !== 'undefined' && REG && REG.house;
-  const key = [h ? 1 : 0, GARD.lawn.w, GARD.lawn.d, (typeof REGK !== 'undefined' ? REGK : 'sued'), st.roots].join('|');
+  const key = [h ? 1 : 0, GARD.lawn.w, GARD.lawn.d, t3Tiefe(), (typeof REGK !== 'undefined' ? REGK : 'sued'), st.roots].join('|');
   if (key === houseKey) return;
   houseKey = key;
   while (houseG.children.length) {
@@ -272,7 +272,7 @@ const buildHouse = () => {
 };
 const buildLigTerrace = (h) => {
   const lw = GARD.lawn.w, ld = GARD.lawn.d;
-  const z0 = -0.2 - ld / 2, z1 = -0.2 + ld / 2;
+  const t3 = t3Tiefe(), zN = -0.2 - ld / 2, z0 = zN + t3, z1 = -0.2 + ld / 2; // z0: Nordkante der zweiten Terrasse; dahinter liegt nach der Erweiterung die dritte
   const ty = h.terraceY || 0.34;
   const tD = h.terraceD || 2.4, kx = lw / 10.2; // kx: Büschel und Becken wandern mit der Breite des Gartens
   const zEdge = z0 + tD; // Front edge of upper fascia
@@ -347,21 +347,27 @@ const buildLigTerrace = (h) => {
   });
 
   // 3. Hohe nördliche Trockenmauer (muro a secco) als Rückhalt für den Berghang
-  const nwZ = z0 - 0.18, nwH = 1.25;
+  const nwZ = z0 - 0.18, nwH = 1.25, by = t3 ? ty + T3H : ty, bz = zN - 0.18; // by, bz: Fuß und Lage der hohen Mauer am Hang
   for (let r = 0; r < 5; r++) {
-    addStoneRow(houseG, -lw / 2 - 0.25, lw / 2 + 0.25, nwZ, ty + r * (nwH / 5), nwH / 5, 0.42 - r * 0.025);
+    addStoneRow(houseG, -lw / 2 - 0.25, lw / 2 + 0.25, bz, by + r * (nwH / 5), nwH / 5, 0.42 - r * 0.025);
   }
-  addBox(houseG, lw + 0.6, 0.07, 0.38, '#d9ccb0', 0, ty + nwH + 0.03, nwZ);
+  addBox(houseG, lw + 0.6, 0.07, 0.38, '#d9ccb0', 0, by + nwH + 0.03, bz);
+  if (t3) { // dritte Terrasse: Boden, Stützmauer mit Lücke und Treppe
+    addBox(houseG, lw, by, t3, '#d9ccb0', 0, by / 2, zN + t3 / 2);
+    [[-lw / 2, stX - stW / 2], [stX + stW / 2, lw / 2]].forEach(([a, b]) => { for (let r = 0; r < 3; r++) addStoneRow(houseG, a, b, z0, ty + r * T3H / 3, T3H / 3, 0.24 - r * 0.01); addBox(houseG, b - a, 0.045, 0.28, '#d9ccb0', (a + b) / 2, by + 0.02, z0); });
+    for (let s = 0; s < 4; s++) { const sy = T3H * (4 - s) / 4, sz = z0 + 0.12 + s * 0.26; addBox(houseG, stW - 0.04, sy - 0.03, 0.24, '#9a9690', stX, ty + (sy - 0.03) / 2, sz); addBox(houseG, stW + 0.06, 0.045, 0.3, '#9a9690', stX, ty + sy - 0.015, sz, 0, 0, (s % 2 - 0.5) * 0.02); }
+    [-4.1, -1.9, 1.5, 3.9].forEach((tx, i) => addTuft(houseG, tx * kx, by - 0.05, z0 + 0.15, '#3d862c', 0.8 + (i % 2) * 0.3));
+  }
   // Überhängender Rosmarin & Kapern oben auf der Nordmauer
   [-4.4, -3.5, -2.4, 1.8, 3.2, 4.3].forEach((tx, i) => {
-    tx *= kx; addTuft(houseG, tx, ty + nwH + 0.06, nwZ + 0.15, i % 2 ? '#3d862c' : '#3d862c', 1.1 + rr() * 0.35);
+    tx *= kx; addTuft(houseG, tx, by + nwH + 0.06, bz + 0.15, i % 2 ? '#3d862c' : '#3d862c', 1.1 + rr() * 0.35);
   });
 
   // 4. Offen gehaltene obere Terrasse außerhalb des Dorfs (kein Wohnhaus/Rustico — nur Pergola, Vasca & Schuppen):
   // Zusätzliche überhängende Rosmarin- & Kapernpolster in der Mitte der Trockenmauer
   [-1.25, -0.35, 0.55].forEach((tx, i) => {
-    addTuft(houseG, tx, ty + nwH + 0.06, nwZ + 0.16, i % 2 ? '#3d862c' : '#3d862c', 1.05 + rr() * 0.3);
-    if (i === 1) addTuft(houseG, tx + 0.12, ty + nwH * 0.58, nwZ + 0.22, '#f5ebd2', 0.3);
+    addTuft(houseG, tx, by + nwH + 0.06, bz + 0.16, i % 2 ? '#3d862c' : '#3d862c', 1.05 + rr() * 0.3);
+    if (i === 1) addTuft(houseG, tx + 0.12, by + nwH * 0.58, bz + 0.22, '#f5ebd2', 0.3);
   });
 
   // 5. Eingebaute steinerne Vasca (Wasserbecken an der Nordmauer westlich der Treppe)
