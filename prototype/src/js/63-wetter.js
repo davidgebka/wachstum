@@ -20,6 +20,7 @@ const updWeather = (d) => {
   const solo = st.roots; rainL.visible = !!wxNow.rain && !solo; snowP.visible = !!wxNow.snow && !solo;
   wxNow.n = Math.round(NDROP * Math.max(wxNow.rain, wxNow.snow * 0.8) + (wxNow.rain || wxNow.snow ? 60 : 0)); wxNow.n = Math.min(NDROP, wxNow.n);
   rainGeo.setDrawRange(0, wxNow.n * 2); snowGeo.setDrawRange(0, wxNow.n);
+  if (SIM && SIM.beck && houseG) houseG.traverse((m) => { if (m.userData.vasca) m.visible = SIM.beck[dd] > 15; });
   sndUpd(); schneeTick();
   if (SIM && SIM.heap && GARD.heap2) { const r = SIM.heap.raw[dd], m = SIM.heap.mat[dd]; heapMound.visible = r > 10; heapMound.scale.set(1, Math.max(0.05, Math.min(0.55, r / 500)), 1); heapMound.material.color.set(STYLE.c('kompostRohNeu')); heapMound2.visible = m > 10; heapMound2.scale.set(1, Math.max(0.05, Math.min(0.55, m / 500)), 1); }
   else if (SIM && SIM.heap) { const r = SIM.heap.raw[dd], m = SIM.heap.mat[dd], v = r + m; heapMound.visible = v > 20; heapMound.scale.set(1, Math.max(0.05, Math.min(0.55, v / 900)), 1); heapMound.material.color.set(STYLE.c('kompostRohNeu')).lerp(tmpC.set(STYLE.c('kompostReif')), cl01(m / Math.max(1, v) * 1.6)); }

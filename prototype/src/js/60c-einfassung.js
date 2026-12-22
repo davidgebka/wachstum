@@ -369,7 +369,7 @@ const buildLigTerrace = (h) => {
   addBox(houseG, vw, vh, vd, '#d9ccb0', vx, ty + vh / 2, vz);
   addBox(houseG, vw + 0.06, 0.06, vd + 0.06, '#d9ccb0', vx, ty + vh + 0.02, vz);
   const vascaW = addBox(houseG, vw - 0.18, 0.04, vd - 0.18, '#3d6597', vx, ty + vh + 0.032, vz);
-  vascaW.material.roughness = 0.25;
+  vascaW.material.roughness = 0.25; vascaW.userData.vasca = 1; // leer ist es ohne Wasserspiegel (63-wetter.js)
 
   // 6. Terrakotta-Zitronentöpfe (conche) an Vasca, Treppe & Pergola
   addPot(houseG, -1.75 * kx, ty, nwZ + 0.45, 0.98);

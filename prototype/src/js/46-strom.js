@@ -86,6 +86,11 @@ const NIGHTP = 0.1; // Anteil nachtaktiver Insekten an der Bestäubung von Kürb
 // Rückfallwerte, wenn ein Paket kein water hat; Begründung der Werte (FAO) steht in 15-region-sued.js.
 const WEFF0 = { kanne: 1, tropf: 0.78, sprenkler: 1.17 };
 const waterEff = (k) => { const g = REG.water && REG.water.geraete && REG.water.geraete.find((x) => x.k === k); return g && g.eff != null ? g.eff : WEFF0[k]; };
+// Zweite Quelle, wenn der Speicher leer ist: Leitungswasser, in Japan der Bach (gleiche Menge, aus der Kanne geschöpft)
+const bachQ = () => ((REG.water || {}).quellen || []).some((q) => q.art === 'bach');
+const zweitW = () => (bachQ() && !hoseTap() ? 'Bachwasser' : 'Leitungswasser');
+// Offenes Becken (Ligurien, die Vasca an der oberen Mauer): nimmt den Überlauf der Zisterne und Regen auf und läuft bergab in sie zurück, sobald dort Platz ist
+const beckenQ = () => ((REG.water || {}).quellen || []).find((q) => q.becken) || null;
 const hahnOn = () => !!(GARD.ups && GARD.ups.hahn);
 // Der Schlauch am Wasserhahn nimmt Leitungswasser und lässt die Tonne in Ruhe; GARD.hose = 'tonne' dreht das um (erst die Tonne leeren)
 const hoseTap = () => hahnOn() && GARD.hose !== 'tonne';

@@ -28,14 +28,14 @@ const objPick = (sx, sy, ohneTiere) => {
   return best;
 };
 // Aufgaben, die gerade zu diesem Objekt gehören (Umsetzen, Tonne leeren, Riss flicken)
-const OBJTASK = { heap: ['turn'], heap2: ['turn'], tonne: ['empty', 'mend'] };
+const OBJTASK = { heap: HEAPACT, heap2: HEAPACT, tonne: ['empty', 'mend'] };
 const objTasks = (k, d) => (OBJTASK[k] ? czTasksAll(d).filter((t) => OBJTASK[k].includes(t.act)) : []);
 const objDef = (k) => {
-  const d = Math.floor(st.day), q = dI(d), cz = isCozy(), turned = ACTS.some((e) => e.t === 'turn' && (e.y || Y0) === st.year);
+  const d = Math.floor(st.day), q = dI(d), cz = isCozy();
   if (k === 'heap' || k === 'heap2') {
     const raw = SIM.heap ? Math.round(SIM.heap.raw[q]) : 0, mat = Math.round(heapLeft(d));
-    return { t: 'Komposthaufen', i: 'Reifer Kompost: ' + heapWord(d) + ' (' + mat + ' l). Noch in der Rotte: ' + raw + ' l.' + (turned ? ' In diesem Jahr schon umgesetzt.' : ''),
-      a: [cz ? ['comp', 'Kompost auf ein Beet', mat > 0] : null, !turned ? ['turn', 'Umsetzen (die Rotte geht schneller)', true] : null].concat(typeof grassActs === 'function' ? grassActs(k) : []).concat([['kompArt', 'Kompost gestalten', true]]).filter(Boolean) };
+    return { t: 'Komposthaufen', i: 'Reifer Kompost: ' + heapWord(d) + ' (' + mat + ' l). Noch in der Rotte: ' + raw + ' l. ' + heapStand(d)[1] + (cz && !st.lupe ? '' : ' ' + heapWerte(d) + '.'),
+      a: [cz ? ['comp', 'Kompost auf ein Beet', mat > 0] : null, ].concat(HEAPACT.map((t) => (heapNeu(t, d) && !objTasks(k, d).some((x) => x.act === t) ? [t, HEAPTXT[t][0] + (heapStand(d)[2] === t ? ' (hilft jetzt)' : ''), true] : null))).concat(typeof grassActs === 'function' ? grassActs(k) : []).concat([['kompArt', 'Kompost gestalten', true]]).filter(Boolean) };
   }
   if (k === 'tonne') {
     const v = Math.round(SIM.tank[q]), cap = Math.round(SIM.cap ? SIM.cap[q] : TANK);
@@ -89,7 +89,7 @@ objEl.addEventListener('click', (e) => {
   const b = e.target.closest('[data-o]'); if (!b || b.disabled || !objAt) return; const a = b.dataset.o, k = objAt.k, d = Math.floor(st.day);
   if (a === 'x') { objClose(); return; }
   if (a === 'task') { const t = czTasksAll(d).find((x) => x.key === b.dataset.k); objClose(); if (!t) return; if (isCozy()) czRun(t); else CMD.task(t.key, t.t || t.line, t.b >= 0 ? BEDS[t.b].id : '', t.act); renderPanel(); return; }
-  if (a === 'turn') { objClose(); CMD.turnHeap(); if (isCozy()) figDo(heapSpot(), 'kneel', LINE.turn || sayV('done'), heart, 'turn'); toast('Umgesetzt: Der Haufen bekommt Luft, die Rotte geht schneller.'); renderPanel(); return; }
+  if (HEAPACT.includes(a)) { objClose(); heapTun(a); return; }
   if (a === 'comp' || a === 'water') { objClose(); toolArm = a; toolMark(); toast(a === 'water' ? 'Welches Beet soll Wasser bekommen? Tippe darauf.' : 'Welches Beet bekommt Kompost? Tippe darauf.'); return; }
   if (a === 'tank2') { objClose(); CMD.tank2(); toast(GARD.tank2 ? 'Die zweite Tonne steht. Sie fängt doppelt so viel Regen auf.' : 'Die zweite Tonne ist abgebaut.'); renderPanel(); return; }
   if (a === 'mow') { objClose(); if (startMow()) renderPanel(); return; }

@@ -32,7 +32,9 @@ const ukArten = (d) => ((REG.unkraut || {}).arten || []).filter((a) => d >= a.vo
 const ukNamen = (d) => { const a = ukArten(Math.floor(d)).map((x) => x.n); return a.length ? listK(a) : 'Unkraut'; };
 // Junge Pflanzen im Beet? Dann drängt es: sie werden überwachsen
 const ukJung = (b, d) => b.cells.some((c) => { const p = phaseOf(c, d); return p && !isPerennial(p.k) && SS(p.a, p.m, d) < 0.5; });
-const ukTask = (b, d) => { const u = ukBeet(b, d); return u > UK.aufgabe && !recent('weed', b, Math.floor(d), 3) ? { n: u > UK.dringend || ukJung(b, d), u } : null; };
+// Bei Kälte wächst kaum etwas, und der Bewuchs schützt den nackten Boden vor dem Auswaschen: Dann meldet sich keine Aufgabe (Wochenmittel unter 8 °C)
+const ukZeit = (d) => { let s = 0; const q = dI(d); for (let i = 0; i < 7; i++) { const e = Math.max(1, q - i); s += (WX.tmax[e] + WX.tmin[e]) / 14; } return s >= 8; };
+const ukTask = (b, d) => { const u = ukBeet(b, d); return ukZeit(d) && u > UK.aufgabe && !recent('weed', b, Math.floor(d), 3) ? { n: u > UK.dringend || ukJung(b, d), u } : null; };
 const ukSatz = (b, d) => {
   const u = ukBeet(b, d), bk = ukBank(b);
   return 'Bewuchs ' + pct(u) + ': ' + ukNamen(d) + '. ' + (grassMulchOn(b, d) ? 'Der Mulch hält das meiste klein. ' : 'Mulch würde das meiste davon abhalten. ') + (bk > 1.25 ? 'Im Boden liegen noch viele Samen vom letzten Jahr. ' : bk < 0.8 ? 'Weil du letztes Jahr fleißig warst, keimt hier weniger. ' : '');

@@ -27,7 +27,7 @@ const tankDialog = () => {
 };
 const kompostDialog = () => {
   const b = artBilder(Object.keys(KOMPART), (G, k) => kompostModell(G, k));
-  modal('<div class="kicker">Kompost</div><h2 id="dlgT">Kompost gestalten</h2><div class="note">Die Bauart ändert das Aussehen. Menge und Reife rechnen bei allen gleich.</div>' + artKarten(KOMPART, kompArtK(), kompFrei, b, () => '', () => true),
+  modal('<div class="kicker">Kompost</div><h2 id="dlgT">Kompost gestalten</h2><div class="note">Jede Bauart hält Luft, Regen und Wärme anders.</div>' + artKarten(KOMPART, kompArtK(), kompFrei, b, (k) => ' ' + KPART[k].t, () => true),
     (el) => el.querySelectorAll('[data-art]').forEach((q) => { q.onclick = () => { const k = q.dataset.art; dlgClose = null; dlg.close(); CMD.kompArt(k); undoToast(KOMPART[k].n + ' steht im Garten.'); }; }));
 };
 // Freier Speicher: Platz antippen. Der ganze Kreis muss begehbarer Rasen auf der unteren Ebene sein.

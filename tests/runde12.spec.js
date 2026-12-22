@@ -308,8 +308,9 @@ test('Grasschnitt nach dem Mähen: Kompost, Mulch fürs Beet, Merken', async ({ 
   // Mulch aufs Beet: hält Feuchte im Boden (gleiche Rechnung einmal ohne)
   const wet = await page.evaluate(() => window.__api.tx((o) => {
     const b = o.BEDS[0], w = () => b.cells.reduce((s, c) => s + c.ws[200], 0);
+    window.__api.cmd('autoWater', false); // sonst entscheidet am Tag 200 nur, welches Beet zuletzt automatisch gegossen wurde
     const before = w(); o.ACTS.push({ t: 'gmulch', b: b.id, d: 182, y: o.st.year, l: 20 }); o.runSim(); const after = w();
-    o.ACTS.splice(o.ACTS.length - 1, 1); o.runSim(); return { before, after };
+    o.ACTS.splice(o.ACTS.length - 1, 1); window.__api.cmd('autoWater', true); return { before, after };
   }));
   expect(wet.after).toBeGreaterThan(wet.before);
   // Merken: beim nächsten Mähen keine Frage, gleich auf den Kompost; im Schuppenmenü steht die Wahl

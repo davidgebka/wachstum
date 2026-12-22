@@ -73,6 +73,21 @@ REGDEF.jp = (S) => ({
   // Leerlauf-Gesten: kein Handy; Gartenbuch führen, Werkzeug pflegen, zu den Bergen schauen
   gesten: [{ k: 'notiz', p: 1, ort: 'beet' }, { k: 'notiz', p: 0.4 }, { k: 'werkzeug', p: 0.9 }, { k: 'look', p: 0.8 }, { k: 'ferne', p: 0.7, wetter: 'trocken' }, { k: 'stretch', p: 0.5 }, { k: 'buch', p: 0.5, von: 15, bis: 24 }],
   // Wildtiere (Tōhoku: Kröten/Igel-Helfer gegen Schnecken in der Tsuyu, Sommer-Zikaden)
+  // Wasser: Regentank am Haus, danach der Bach am Ostrand (46-strom.js). Wasserhahn und Geräte wie überall
+  water: {
+    quellen: [
+      { k: 'tonne', n: 'Regentank am Haus', art: 'regen', kap: [300, 500], foerder: 'selbst', t: 'Sammelt den Regen vom Hausdach.' },
+      { k: 'bach', n: 'Bach', art: 'bach', kap: null, foerder: 'keine', t: 'Fließt das ganze Jahr, gespeist vom Schnee der Berge. Ist der Tank leer, wird mit der Kanne geschöpft.' },
+      { k: 'hahn', n: 'Wasserhahn (Wasseranschluss)', art: 'leitung', kap: null, foerder: 'selbst', up: 'hahn', t: 'Leitungswasser für den Gartenschlauch.' }
+    ],
+    geraete: [
+      { k: 'kanne', n: 'Gießkanne', foerder: 'hand', eff: 1, quellen: ['tonne', 'bach'] },
+      { k: 'pumpe', n: 'Pumpe am Regentank', foerder: 'strom', eff: 1, quellen: ['tonne'] },
+      { k: 'schlauch', n: 'Gartenschlauch am Wasserhahn', foerder: 'selbst', eff: 1, quellen: ['hahn'] },
+      { k: 'tropf', n: 'Tropfschlauch', foerder: 'strom', eff: 0.78, quellen: ['tonne'] },
+      { k: 'sprenkler', n: 'Sprenkler', foerder: 'strom', eff: 1.17, quellen: ['tonne', 'hahn'], blatt: true }
+    ]
+  },
   // Unkraut in den Beeten (28c-unkraut.js): feuchtwarme Regenzeit, deshalb wächst es hier am schnellsten
   unkraut: { stark: 1.2, arten: [
     { n: 'Ackerschachtelhalm (Sugina)', form: 'schaft', c: 'waldgruen', von: 95, bis: 300, t: 'Die Wurzeln reichen tief, er kommt immer wieder. Seine Sporentriebe (Tsukushi) isst man im Frühling.' },
@@ -271,6 +286,8 @@ REGDEF.jp = (S) => ({
     spray: ['木酢液でやさしく守ろう。', '葉っぱの裏まで丁寧に。', '元気に育つんだよ。'],
     comp: ['いい土になりそう！', '黒い宝石だね。', '栄養たっぷり、よろしくね。'],
     leaf: ['傷んだ葉は取っておこう。', '風通しをよくしようね。', 'すっきりした！'],
+    braun: ['稲わらを混ぜておこう。', '落ち葉がいい仕事をするんだ。', 'これで匂いもおさまるね。'],
+    kwasser: ['ちょっと乾きすぎだね。', '握ってしっとりがちょうどいい。', 'お水をどうぞ。'],
     weed: ['根っこから抜かないとね。', 'スギナは手ごわいなあ。', 'これで苗に日が当たるね。'],
     slug: ['朝のうちに捕まえよう。', 'ナメクジ発見！', '梅雨は油断できないね。'],
     tie: ['支柱にそっと結んでおこう。', 'これで台風でも大丈夫。', 'まっすぐ伸びるんだよ。'],

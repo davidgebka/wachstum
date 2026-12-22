@@ -29,7 +29,7 @@ Grundsatz (**E6**): **erst Fixes, dann Tutorial, dann Stil, dann Weltkarte, dann
 | **4** | ✅ Erledigt | **D3 Weltkarte & „Meine Gärten“**, **R8** (Freischaltung, Herkunft, Ziel-Arten, Naturbuch), **A3 Deko-Katalog** | Umgesetzt als **`v0.21`** (21.12., `12c-frei.js`, `85m-deko.js`, `85n-weltkarte.js`, `88c-naturbuch.js`) |
 | **5** | ✅ Erledigt | **Ligurien** als volles Paket (inkl. B1 R4b/R4c/Zisterne, Imperia, italienische Sprechblasen, Mokka-Pause, 9 Rezepte, Deko) | Umgesetzt als **`v0.22`–`v0.25`** (21.12., auf Weltkarte spielbar) |
 | **6** | ✅ Erledigt | **Japan (Tōhoku)** als volles Paket, dazu regionale Musik/Vogelrufe, UI v2, Bug-Batch 1 & 2, basis20-Palette | Umgesetzt als **`v0.26`–`v0.28`** (21.12.) |
-| **F** | ⏭️ **Als Nächstes: F6** (F5 ✅ `v0.37`) | **Fundament & Sammlung** (37 Punkte vom 22.12. und Runde 2): F0 Bugs ✅ (`v0.29`) → F0b Bugs Runde 2 ✅ (`v0.30`) → F1 Regelwerk ✅ (`v0.31`) → F2 Maßstab/Raster ✅ (`v0.32`) → F3 Palette ✅ (`v0.33`) → F4 Kataloge ✅ (`v0.36`) → F5 Ligurien/Japan ✅ (`v0.37`) → F6 Mechanik-Tiefe → F7 UI-Runde | Abschnitt „Etappe F“ unten, Entscheidungen **E20–E25** |
+| **F** | ⏭️ **Als Nächstes: F6, Punkte 1–3 ✅ `v0.38`** (F5 ✅ `v0.37`) | **Fundament & Sammlung** (37 Punkte vom 22.12. und Runde 2): F0 Bugs ✅ (`v0.29`) → F0b Bugs Runde 2 ✅ (`v0.30`) → F1 Regelwerk ✅ (`v0.31`) → F2 Maßstab/Raster ✅ (`v0.32`) → F3 Palette ✅ (`v0.33`) → F4 Kataloge ✅ (`v0.36`) → F5 Ligurien/Japan ✅ (`v0.37`) → F6 Mechanik-Tiefe → F7 UI-Runde | Abschnitt „Etappe F“ unten, Entscheidungen **E20–E25** |
 | **N1** | ⏳ Offen (nach F, vor Island) | **Nutztiere, Teil 1:** Hühner und Imkerei in Süddeutschland, Ligurien und Japan | Abschnitt „Nutztiere und Imkerei“; Reihenfolge am 22.12. entschieden |
 | **7** | ⏳ Offen (nach F) | **Island** (Innenraum / Gewächshaus) → Veröffentlichung | Neue Technik: Klima unter Dach, Erdwärme, Kunstlicht |
 | **8** | ⏳ Offen | **New York, Community Garden** (1970er) | Form (Szenario vs. Region) vor Start klären |
@@ -163,9 +163,9 @@ Gärten aus älteren Versionen werden beim Laden einmal umgebaut (`GARD.mass` 3,
 ### F6 – Mechanik-Tiefe (braucht F1)
 | Reihenfolge | # | Thema | Bezug |
 |---|---|---|---|
-| 1 | 30 | **Unkraut als neue Mechanik** (Mulch, Jäten, Region, Boden). Bisher gibt es Unkraut im Code nicht | 09: 2.3, 3.2 |
-| 2 | 34b | **Kompost-System tiefer:** grün/braun, Feuchte, Wärme, Wenden, Reife, Fehler, Wurmkiste | `heapSim` |
-| 3 | 18 | **Wasser regional:** Bach in Japan, Teich in Süd, Becken/Zisterne in Ligurien als Basis für spätere Wassermechaniken | A4 |
+| ✅ v0.38 | 30 | **Unkraut als Mechanik**: Wuchs je Feld nach Wärme, Feuchte, Mulch, Boden und Beschattung (`28c-unkraut.js`), Arten je Region (`REG.unkraut`), Jäten, Samenvorrat fürs nächste Jahr. Zählt nie rückwirkend; Vorschau und Vergleichsstand rechnen mit gepflegten Beeten. Wuchsraten und Verluste sind geschätzt | 09: 2.3, 3.2 |
+| ✅ v0.38 | 34b | **Kompost-System tiefer:** grün/braun, Feuchte, Luft, Wärme, Fehler, sechs Bauarten mit Wirkung (`28d-kompost.js`). Offen: Wurmhumus als eigener, stärkerer Dünger | `heapSim` |
+| ✅ v0.38 | 18 | **Wasser regional:** Japan schöpft aus dem Bach statt aus der Leitung, Ligurien hat ein Überlaufbecken (`becken` in `REG.water`), Süd bleibt bei Tonne und Leitung. Der Teich in Süd bleibt ein Ort für Tiere, keine Gießquelle | A4 |
 | 4 | 19, 20 | **Strom:** Zweck und Tiefe klären, regionale Profile (ohne Startstrom mit Nachrüstung, ohne Solar, mit festem Anschluss); **Solarertrag** wissenschaftlich aus Neigung und Ausrichtung je Dachtyp (PVGIS) | 09: 6.5 |
 | 5 | 23 | **Rankhilfen** (Bambus, Spalier, Pyramide, Spiralstab) und **Ranken als Mechanik** (mehr Ertrag beim Hochwachsen; Melone, Trompetenzucchini, Bohne, Tomate; regionale Techniken) | 09: 9.1 |
 | 6 | 16 | **Ernteverarbeitung und Kochen**, regional gestaffelt (Süd noch nicht, Ligurien Sonnentrocknen, Japan Trocknen auf dem Porch) | B2 Vorräte |

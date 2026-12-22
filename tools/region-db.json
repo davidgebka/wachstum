@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.37",
-    "generatedAt": "2026-12-22T19:56:33.913Z",
+    "version": "0.38",
+    "generatedAt": "2026-12-22T20:34:26.358Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -329,6 +329,43 @@
           "wetter": "trocken"
         }
       ],
+      "unkraut": {
+        "stark": 1,
+        "arten": [
+          {
+            "n": "Vogelmiere",
+            "form": "teppich",
+            "c": "blattgruen",
+            "von": 1,
+            "bis": 170,
+            "t": "Keimt schon bei Kälte und deckt den Boden schnell. Essbar, schmeckt nach jungem Mais."
+          },
+          {
+            "n": "Giersch",
+            "form": "kraut",
+            "c": "waldgruen",
+            "von": 95,
+            "bis": 300,
+            "t": "Kommt aus kleinen Wurzelstücken wieder. Junge Blätter schmecken wie Petersilie."
+          },
+          {
+            "n": "Franzosenkraut",
+            "form": "kraut",
+            "c": "blattgruen",
+            "von": 150,
+            "bis": 295,
+            "t": "Mag lockeren, gut gedüngten Gemüseboden und stirbt beim ersten Frost."
+          },
+          {
+            "n": "Vogelmiere",
+            "form": "teppich",
+            "c": "blattgruen",
+            "von": 296,
+            "bis": 366,
+            "t": "Keimt im Herbst noch einmal."
+          }
+        ]
+      },
       "fauna": {
         "schnecke": {
           "k": "igel",
@@ -1702,6 +1739,35 @@
           "bis": 24
         }
       ],
+      "unkraut": {
+        "stark": 1.2,
+        "arten": [
+          {
+            "n": "Ackerschachtelhalm (Sugina)",
+            "form": "schaft",
+            "c": "waldgruen",
+            "von": 95,
+            "bis": 300,
+            "t": "Die Wurzeln reichen tief, er kommt immer wieder. Seine Sporentriebe (Tsukushi) isst man im Frühling."
+          },
+          {
+            "n": "Fingerhirse (Mehishiba)",
+            "form": "gras",
+            "c": "blattgruen",
+            "von": 145,
+            "bis": 290,
+            "t": "Breitet sich in der Regenzeit schnell aus und wurzelt an jedem Knoten."
+          },
+          {
+            "n": "Portulak (Suberihiyu)",
+            "form": "teppich",
+            "c": "waldgruen",
+            "von": 160,
+            "bis": 280,
+            "t": "Wächst auch auf heißem, trockenem Boden. In Tōhoku wird er getrocknet und gekocht."
+          }
+        ]
+      },
       "fauna": {
         "schnecke": {
           "k": "igel",
@@ -2163,6 +2229,21 @@
           "風通しをよくしようね。",
           "すっきりした！"
         ],
+        "braun": [
+          "稲わらを混ぜておこう。",
+          "落ち葉がいい仕事をするんだ。",
+          "これで匂いもおさまるね。"
+        ],
+        "kwasser": [
+          "ちょっと乾きすぎだね。",
+          "握ってしっとりがちょうどいい。",
+          "お水をどうぞ。"
+        ],
+        "weed": [
+          "根っこから抜かないとね。",
+          "スギナは手ごわいなあ。",
+          "これで苗に日が当たるね。"
+        ],
         "slug": [
           "朝のうちに捕まえよう。",
           "ナメクジ発見！",
@@ -2559,22 +2640,22 @@
         "quellen": [
           {
             "k": "tonne",
-            "n": "Regentonne am Schuppendach",
+            "n": "Regentank am Haus",
             "art": "regen",
             "kap": [
               300,
               500
             ],
             "foerder": "selbst",
-            "t": "Füllt sich über die Dachrinne; Platz für eine zweite Tonne und die große Tonne mit 500 l."
+            "t": "Sammelt den Regen vom Hausdach."
           },
           {
-            "k": "teich",
-            "n": "Teich",
-            "art": "regen",
+            "k": "bach",
+            "n": "Bach",
+            "art": "bach",
             "kap": null,
             "foerder": "keine",
-            "t": "Wasserfläche für Tiere; zum Gießen wird er nicht genutzt."
+            "t": "Fließt das ganze Jahr, gespeist vom Schnee der Berge. Ist der Tank leer, wird mit der Kanne geschöpft."
           },
           {
             "k": "hahn",
@@ -2583,7 +2664,7 @@
             "kap": null,
             "foerder": "selbst",
             "up": "hahn",
-            "t": "Leitungswasser ohne Ende. Der Gartenschlauch hängt daran; Gießen ist nicht mehr an die Tonne gebunden."
+            "t": "Leitungswasser für den Gartenschlauch."
           }
         ],
         "geraete": [
@@ -2593,12 +2674,13 @@
             "foerder": "hand",
             "eff": 1,
             "quellen": [
-              "tonne"
+              "tonne",
+              "bach"
             ]
           },
           {
             "k": "pumpe",
-            "n": "Pumpe an der Regentonne",
+            "n": "Pumpe am Regentank",
             "foerder": "strom",
             "eff": 1,
             "quellen": [
@@ -3970,6 +4052,43 @@
           "p": 0.6
         }
       ],
+      "unkraut": {
+        "stark": 0.95,
+        "arten": [
+          {
+            "n": "Glaskraut (Parietaria)",
+            "form": "kraut",
+            "c": "waldgruen",
+            "von": 1,
+            "bis": 160,
+            "t": "Wächst aus jeder Mauerfuge. Der Blütenstaub ist am Mittelmeer ein häufiger Auslöser für Heuschnupfen."
+          },
+          {
+            "n": "Hundszahngras (Gramigna)",
+            "form": "gras",
+            "c": "blattgruen",
+            "von": 100,
+            "bis": 310,
+            "t": "Treibt aus kriechenden Ausläufern. Abreißen genügt nicht, die Wurzel muss mit."
+          },
+          {
+            "n": "Portulak (Portulaca)",
+            "form": "teppich",
+            "c": "waldgruen",
+            "von": 140,
+            "bis": 300,
+            "t": "Verträgt Hitze und Trockenheit. Essbar: kommt in Ligurien in den Salat."
+          },
+          {
+            "n": "Vogelmiere (Centocchio)",
+            "form": "teppich",
+            "c": "blattgruen",
+            "von": 290,
+            "bis": 366,
+            "t": "Keimt mit dem Herbstregen."
+          }
+        ]
+      },
       "fauna": {
         "schnecke": {
           "k": "igel",
@@ -4442,6 +4561,21 @@
           "Così la pianta respira meglio.",
           "Niente foglie malate nel compost."
         ],
+        "braun": [
+          "Paglia e cartone, adesso respira.",
+          "Uno strato verde, uno marrone.",
+          "Così non puzza più."
+        ],
+        "kwasser": [
+          "Era secco come la fascia ad agosto.",
+          "Umido come una spugna strizzata.",
+          "Un po' d'acqua e riparte."
+        ],
+        "weed": [
+          "Via la gramigna, con tutta la radice!",
+          "La portulaca la tengo per l'insalata.",
+          "Così le piantine respirano."
+        ],
         "slug": [
           "Via le lumache dall'insalata!",
           "Fuori dall'orto, piccole!",
@@ -4836,7 +4970,11 @@
             "art": "regen",
             "kap": null,
             "foerder": "keine",
-            "t": "Offenes Wasserbecken an der Trockenmauer; verdunstet in der Hitze stark."
+            "becken": {
+              "kap": 350,
+              "offen": 0.8
+            },
+            "t": "Offenes Wasserbecken an der oberen Trockenmauer. Nimmt den Überlauf der Zisterne und Regen auf und läuft bergab nach; verdunstet in der Hitze."
           }
         ],
         "geraete": [
@@ -11864,6 +12002,9 @@
       "spray",
       "comp",
       "leaf",
+      "braun",
+      "kwasser",
+      "weed",
       "slug",
       "tie",
       "fleece",
@@ -12045,6 +12186,32 @@
         "Vorsichtig, nur die gelben.",
         "Das hilft mehr als jedes Mittel.",
         "So, jetzt sieht es wieder gesund aus."
+      ],
+      "braun": [
+        "Häcksel und Karton, das mag er.",
+        "Eine Schicht Grünes, eine Schicht Braunes.",
+        "So riecht er morgen wieder nach Wald.",
+        "Laub vom Herbst, gut aufgehoben.",
+        "Das saugt die Nässe auf.",
+        "Locker muss er sein."
+      ],
+      "kwasser": [
+        "Feucht wie ein ausgedrückter Schwamm.",
+        "Na, Durst gehabt?",
+        "Staubtrocken, da arbeitet keiner.",
+        "Jetzt kommen die Würmer zurück.",
+        "Zwei Kannen, das reicht.",
+        "Nicht ersäufen, nur anfeuchten."
+      ],
+      "weed": [
+        "Raus mit der Wurzel, sonst kommt es wieder.",
+        "So, jetzt haben die Kleinen wieder Licht.",
+        "Vogelmiere? Die kommt in den Salat.",
+        "Lieber jede Woche ein bisschen.",
+        "Ein Jahr Samen, sieben Jahre Jäten.",
+        "Mit Mulch hätte ich weniger zu tun.",
+        "Meine Knie merken das morgen.",
+        "Der Boden ist schön locker geworden."
       ],
       "slug": [
         "Ab mit euch, Schnecken.",
@@ -12915,7 +13082,7 @@
           "id": "say",
           "label": "SAYS (Basis)",
           "status": "ok",
-          "detail": "84/84 (Quelle: 64-sprueche.js)"
+          "detail": "87/87 (Quelle: 64-sprueche.js)"
         }
       ]
     },
@@ -13043,7 +13210,7 @@
           "id": "say",
           "label": "SAYS 100%",
           "status": "ok",
-          "detail": "84/84"
+          "detail": "87/87"
         }
       ]
     },
@@ -13171,7 +13338,7 @@
           "id": "say",
           "label": "SAYS 100%",
           "status": "ok",
-          "detail": "84/84"
+          "detail": "87/87"
         }
       ]
     }

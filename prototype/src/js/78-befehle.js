@@ -8,7 +8,8 @@ const CMD = {
   // Eingriff an einem Beet: comp, water, leaf, slug, fleece, spray, poop (Katzenhaufen wegräumen)
   act(t, bedId, extra) { const d = today(); if (!hasAct(t, bedId, d)) ACTS.push(Object.assign({ t, b: bedId, d, y: st.year }, t === 'water' ? { mm: 10 } : {}, extra || {})); resim(); workGoal(); },
   unact(t, bedId, d) { ACTS = ACTS.filter((e) => !(e.b === bedId && e.t === t && e.d === d && (e.y || Y0) === st.year)); resim(); },
-  turnHeap() { if (!ACTS.some((e) => e.t === 'turn' && e.y === st.year)) ACTS.push({ t: 'turn', b: 'heap', d: today(), y: st.year }); resim(); },
+  turnHeap() { CMD.heapAct('turn'); },
+  heapAct(t) { if (HEAPACT.includes(t) && heapNeu(t, today())) ACTS.push({ t, b: 'heap', d: today(), y: st.year }); resim(); }, // 28d-kompost.js
   roof(bedN) { const b = BEDS[bedN]; b.spec.roof = b.roof = !b.roof; resim(); },
   collar(bedN) { const b = BEDS[bedN]; b.spec.collar = b.collar = !b.collar; resim(); },
   // zweite Regentonne anschließen oder wieder abbauen: doppelt so viel Regenwasser für trockene Wochen
@@ -95,7 +96,7 @@ const CMD = {
   task(key, text, bedId, a, tr) {
     // Beete abdecken kann mehrere Beete auf einmal betreffen: bedId ist dann eine Liste wie 'I,III'
     const ids = a === 'cover' && bedId && bedId.includes(',') ? bedId.split(',') : null;
-    const d = today(), txt = 'Erledigt: ' + text, b = ids ? undefined : bedId || undefined, bb = b || (a === 'turn' ? 'heap' : a === 'empty' || a === 'mend' ? 'tonne' : null);
+    const d = today(), txt = 'Erledigt: ' + text, b = ids ? undefined : bedId || undefined, bb = b || (HEAPACT.includes(a) ? 'heap' : a === 'empty' || a === 'mend' ? 'tonne' : null);
     const tp = a && a.slice(0, 2) === 'T:' ? (() => { const [, t, g, x, k] = a.split(':'); return { t, x, o: t === 'cut' ? { g: +g, k: x } : t === 'graft' ? { g: +g, v: x, k } : t === 'reiser' ? { v: x } : {} }; })() : null;
     if (st.done[key] != null) {
       const d0 = st.done[key]; delete st.done[key]; const i = JOUR.findIndex((j) => j.t === 'work' && j.y === st.year && j.d === d0 && j.txt === txt); if (i >= 0) JOUR.splice(i, 1);

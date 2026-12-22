@@ -58,7 +58,7 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Das Schema dazu ste
 | Feld | Pflicht | Bedeutung |
 |---|---|---|
 | `can` | ja, darf erben | Schalter: `lawn` Rasen und Mähen, `power` Strom und Solar, `tap` Wasserhahn als Rückfall. Abfrage nur über `regCan(…)` |
-| `water` | ja, darf erben | Wasserquellen und Gießgeräte mit Wirkungsgrad |
+| `water` | ja, darf erben | Wasserquellen und Gießgeräte mit Wirkungsgrad; `art: bach` ersetzt das Leitungswasser als zweite Quelle, `becken` (Liter, offene m²) ist ein Überlaufbecken oberhalb des Speichers |
 | `tanks` | ja, darf erben | Regenspeicher von Anfang an (Katalog `TANKART`), der erste steht im Startgarten; alle anderen ab Jahr 2 |
 
 ### Bauten

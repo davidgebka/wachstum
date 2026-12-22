@@ -1,17 +1,28 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.37",
+  "version": "0.38",
   "datum": "2026-12-22",
   "neu": [
-    "Ligurien hat zwei Ebenen: Die obere Terrasse ist jetzt richtiges Gartenland mit eigenem Beet, eine Steintreppe führt hinauf. Oben ist es in Frostnächten milder, der Boden trocknet aber schneller aus, und überschüssiges Wasser sickert zu den Beeten unterhalb der Mauer.",
-    "Statt Rasen wächst in Ligurien eine Trockenwiese mit Wildkräutern. Sie blüht im Frühjahr, wird im Sommer strohig und braucht nur einen Schnitt mit der Sense, nach der Blüte.",
-    "Wildschweine: In manchen Nächten, vor allem im Herbst, bricht eines in Ligurien Beete auf. Ein Zaun mit tiefem Draht hält es ab, ein Hund verscheucht es oft. Den Zaun findest du unter „Garten bearbeiten“.",
-    "Japan hat ein Haus mit Veranda (Engawa) statt eines Schuppens. Du kannst sie betreten; Werkzeugschrank, Werkbank, Tisch und Bank stehen darauf, Solarmodule liegen auf dem Vordach. Länge, Dach, Schiebetüren, Geländer und Farben wählst du im Baukasten.",
-    "Der Regen vom Hausdach läuft in Japan über eine Regenkette in den Speicher. Im Osten fließt ein kleiner Bach, eine Holzbrücke führt hinüber. Auch am anderen Ufer ist Platz für Beete und Bäume.",
-    "Wenn genug Schnee fällt, bleibt er liegen: auf Wiese, Wegen, Beeten und Dächern.",
-    "Gärten in Ligurien und Japan werden beim Laden einmal umgebaut und dabei größer. Beete, Bäume, Möbel und Ausbauten bleiben erhalten. Einzelnes kann ein Stück verrückt stehen."
+    "Unkraut: In den Beeten keimt jetzt, was keiner gesät hat, je Region andere Arten: Vogelmiere und Giersch, Portulak und Hundszahngras, Ackerschachtelhalm und Fingerhirse. Es nimmt Wasser und Nährstoffe und überwächst vor allem junge Pflanzen.",
+    "Jäten räumt ein Beet frei, Mulch aus Grasschnitt beugt vor. Wer ein Jahr lang sauber hält, hat im nächsten weniger zu tun; was aussamt, kommt wieder. In deinem Garten beginnt das Unkraut erst ab heute, nichts wird rückwirkend abgezogen.",
+    "Der Kompost ist ein richtiger Haufen geworden: Er will halb Grünes, halb Braunes, Feuchte und Luft. Zu viel Rasenschnitt auf einmal riecht und fault, zu trocken steht die Rotte. Umsetzen geht jetzt mehrmals im Jahr, dazu kannst du Braunes untermischen oder den Haufen gießen.",
+    "Die Kompost-Bauarten unterscheiden sich jetzt: Der Thermokomposter hält Wärme, das Drahtgitter viel Luft, Bokashi gärt ohne Umsetzen, die Wurmkiste ist im Sommer schnell und ruht im Winter.",
+    "Wasser je Region: In Japan schöpfst du aus dem Bach, wenn der Tank leer ist. In Ligurien fängt das Steinbecken oben den Überlauf der Zisterne auf und füllt sie wieder nach; in der Hitze verdunstet ein Teil."
   ],
   "frueher": [
+    {
+      "version": "0.37",
+      "datum": "2026-12-22",
+      "neu": [
+        "Ligurien hat zwei Ebenen: Die obere Terrasse ist jetzt richtiges Gartenland mit eigenem Beet, eine Steintreppe führt hinauf. Oben ist es in Frostnächten milder, der Boden trocknet aber schneller aus, und überschüssiges Wasser sickert zu den Beeten unterhalb der Mauer.",
+        "Statt Rasen wächst in Ligurien eine Trockenwiese mit Wildkräutern. Sie blüht im Frühjahr, wird im Sommer strohig und braucht nur einen Schnitt mit der Sense, nach der Blüte.",
+        "Wildschweine: In manchen Nächten, vor allem im Herbst, bricht eines in Ligurien Beete auf. Ein Zaun mit tiefem Draht hält es ab, ein Hund verscheucht es oft. Den Zaun findest du unter „Garten bearbeiten“.",
+        "Japan hat ein Haus mit Veranda (Engawa) statt eines Schuppens. Du kannst sie betreten; Werkzeugschrank, Werkbank, Tisch und Bank stehen darauf, Solarmodule liegen auf dem Vordach. Länge, Dach, Schiebetüren, Geländer und Farben wählst du im Baukasten.",
+        "Der Regen vom Hausdach läuft in Japan über eine Regenkette in den Speicher. Im Osten fließt ein kleiner Bach, eine Holzbrücke führt hinüber. Auch am anderen Ufer ist Platz für Beete und Bäume.",
+        "Wenn genug Schnee fällt, bleibt er liegen: auf Wiese, Wegen, Beeten und Dächern.",
+        "Gärten in Ligurien und Japan werden beim Laden einmal umgebaut und dabei größer. Beete, Bäume, Möbel und Ausbauten bleiben erhalten. Einzelnes kann ein Stück verrückt stehen."
+      ]
+    },
     {
       "version": "0.36",
       "datum": "2026-12-22",

@@ -31,3 +31,35 @@ test('F6 Unkraut im Spiel: Büschel stehen im Beet, die Aufgabe meldet sich, „
   const nach = await page.evaluate(() => window.__api.tx((o) => [o.ukBeet(o.BEDS.find((b) => b.id === window.__b), 200), o.ACTS.filter((e) => e.t === 'weed').length]));
   expect(nach[0]).toBeLessThan(0.05); expect(nach[1]).toBe(1); expect(errs).toEqual([]);
 });
+
+test('F6 Kompost: Umsetzen und die richtige Mischung bringen mehr, zu viel Gras fault, Trockenheit bremst, Wasser hilft, alte Stände laufen weiter', async () => {
+  const r = await rechner({ region: 'sued' }).evaluate(() => window.__api.tx((o) => {
+    const y = o.st.year, n = o.ACTS.length, lauf = (f) => { o.ACTS.length = n; f((t, d, x) => o.ACTS.push(Object.assign({ t, b: 'heap', d, y }, x))); o.runSim(); return o.SIM.heap; }, reif = (H) => H.mat[300], tage = (a, b, s, f) => { for (let d = a; d < b; d += s) f(d); }, out = {};
+    out.ohne = reif(lauf(() => {})); out.um = reif(lauf((p) => tage(75, 300, 45, (d) => p('turn', d))));
+    const gras = (p) => tage(100, 280, 14, (d) => p('grass', d, { l: 40 })); let H = lauf(gras); out.gras = [H.mat[300] / (H.mat[300] + H.raw[300]), o.heapStand(200)[0], (o.heapTask(200) || {}).act];
+    H = lauf((p) => { gras(p); tage(100, 280, 14, (d) => p('braun', d)); tage(110, 290, 45, (d) => p('turn', d)); }); out.misch = [H.mat[300] / (H.mat[300] + H.raw[300]), o.heapStand(200)[0]];
+    H = lauf(() => {}); const f0 = H.feucht[202]; H = lauf((p) => p('kwasser', 200)); out.nass = [f0, H.feucht[202]];
+    o.st.heap0 = [y, 200, 50]; H = lauf(() => {}); out.alt = [H.raw[1], H.mat[1], Number.isFinite(H.mat[366])]; o.st.heap0 = null;
+    out.arten = Object.keys(o.KPART).map((k) => { o.GARD.kompArt = k; return reif(lauf(() => {})); }); return out;
+  }));
+  expect(r.um).toBeGreaterThan(r.ohne * 1.05);
+  expect(r.gras[1]).toBe('faul'); expect(r.gras[2]).toBe('braun'); expect(r.misch[1]).not.toBe('faul'); expect(r.misch[0]).toBeGreaterThan(r.gras[0]);
+  expect(r.nass[1]).toBeGreaterThan(r.nass[0] + 0.05); expect(Math.round(r.alt[0] / 10)).toBe(20); expect(Math.round(r.alt[1] / 10)).toBe(5); expect(r.alt[2]).toBe(true);
+  expect(new Set(r.arten.map((v) => Math.round(v))).size).toBeGreaterThan(3);
+});
+
+test('F6 Wasser je Region: Ligurien fängt den Überlauf im Becken auf, Japan schöpft aus dem Bach, Süd bleibt bei Tonne und Leitung', async () => {
+  const f = () => window.__api.tx((o) => {
+    o.runSim(); const S = o.SIM, a = (x) => Array.from(x).slice(80, 366), out = { zweit: o.zweitW(), beck: S.beck ? [Math.max(...a(S.beck)), Math.min(...a(S.beck))] : null, tap: S.tap[366], von: S.from[366] };
+    const q = o.beckenQ(); if (q) { const k = q.becken; q.becken = { kap: 0, offen: 0 }; o.runSim(); out.ohne = o.SIM.from[366]; q.becken = k; o.runSim(); } return out;
+  });
+  const [s, l, j] = await Promise.all(['sued', 'lig', 'jp'].map((region) => rechner({ region }).evaluate(f)));
+  expect(s.beck).toBeNull(); expect(s.zweit).toBe('Leitungswasser');
+  expect(j.beck).toBeNull(); expect(j.zweit).toBe('Bachwasser');
+  expect(l.tap).toBe(0); expect(l.beck[0]).toBeLessThanOrEqual(350); expect(l.beck[0]).toBeGreaterThan(100); expect(l.beck[1]).toBeLessThan(60); expect(l.von).toBeGreaterThanOrEqual(l.ohne);
+});
+
+test('F6 Unkraut meldet sich nur, solange es wächst: im Winter keine Aufgabe', async () => {
+  const r = await rechner({ region: 'sued' }).evaluate(() => window.__api.tx((o) => { o.GARD.unkraut = { y: o.st.year, d: 80 }; o.st.day = 365; o.runSim(); const n = (d) => o.BEDS.filter((b) => o.ukTask(b, d)).length; return [n(230), n(345), o.ukBeet(o.BEDS[0], 345)]; }));
+  expect(r[0]).toBeGreaterThan(0); expect(r[1]).toBe(0); expect(r[2]).toBeGreaterThan(0.35);
+});

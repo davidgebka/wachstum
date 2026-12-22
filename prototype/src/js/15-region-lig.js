@@ -156,7 +156,7 @@ REGDEF.lig = (S) => ({
   water: {
     quellen: [
       { k: 'tonne', n: 'Zisterne (Cisterna)', art: 'regen', kap: [1200, 1800], foerder: 'selbst', t: 'Unterirdische Steinterrassen-Zisterne. Sammelt 80 % des Regens vom Ziegeldach; im trockenen Sommer begrenzt.' },
-      { k: 'teich', n: 'Vasca (Offenes Becken)', art: 'regen', kap: null, foerder: 'keine', t: 'Offenes Wasserbecken an der Trockenmauer; verdunstet in der Hitze stark.' }
+      { k: 'teich', n: 'Vasca (Offenes Becken)', art: 'regen', kap: null, foerder: 'keine', becken: { kap: 350, offen: 0.8 }, t: 'Offenes Wasserbecken an der oberen Trockenmauer. Nimmt den Überlauf der Zisterne und Regen auf und läuft bergab nach; verdunstet in der Hitze.' }
     ],
     geraete: [
       { k: 'kanne', n: 'Gießkanne', foerder: 'hand', eff: 1, quellen: ['tonne'] },
@@ -304,6 +304,8 @@ REGDEF.lig = (S) => ({
     spray: ['Via gli afidi, solo con acqua!', 'Una bella doccia fresca.', 'Le coccinelle faranno il resto.'],
     comp: ['Compost fresco, oro nero per le fasce.', 'Nutrimento naturale per la terra.', 'Un po\' di forza per l\'orto.'],
     leaf: ['Via le foglie secche.', 'Così la pianta respira meglio.', 'Niente foglie malate nel compost.'],
+    braun: ['Paglia e cartone, adesso respira.', 'Uno strato verde, uno marrone.', 'Così non puzza più.'],
+    kwasser: ['Era secco come la fascia ad agosto.', 'Umido come una spugna strizzata.', 'Un po\' d\'acqua e riparte.'],
     weed: ['Via la gramigna, con tutta la radice!', 'La portulaca la tengo per l\'insalata.', 'Così le piantine respirano.'],
     slug: ['Via le lumache dall\'insalata!', 'Fuori dall\'orto, piccole!', 'Non la mia lattuga, stasera.'],
     tie: ['Legato bene contro il libeccio.', 'Così non si spezza col vento.', 'Un nodo saldo e via.'],
