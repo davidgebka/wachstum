@@ -155,7 +155,7 @@ const renderGarden = (d) => {
   if (st.gedit) return h + '<h2>' + esc(GARD.name || 'Unser Garten') + '</h2>' + gardenEditor();
   if (tb === 'buecher') return h + planBooksHtml(d);
   if (tb === 'garten') {
-    h += '<button class="bauBtn" data-act="bauen"><span>+ Bauen & Gestalten<small>Beete, Bäume, Teich, Hecke, Schuppen & Deko</small></span><span>›</span></button>';
+    h += '<button class="bauBtn" data-act="bauen"><span>+ Bauen & Gestalten<small>Beete, Bäume, Teich, Hecke, ' + SHN().n + ' & Deko</small></span><span>›</span></button>';
     h += '<div style="display:flex;flex-direction:column;gap:8px">';
     h += treeRows(d);
     if (GARD.trees.length < 6) h += '<button class="btn ghost" data-act="addTree">+ Obstbaum pflanzen' + (treePlantTime(d) ? ' (jetzt ist Pflanzzeit)' : '') + '</button>';
@@ -187,7 +187,7 @@ const renderGarden = (d) => {
   const tasks = tasksAt(d);
   h += '<h3>Aufgaben diese Woche</h3>' + (tasks.length ? '<ul class="tasks">' + tasks.map((t) => '<li' + (t.done ? ' class="done"' : '') + '><button class="tick" data-act="taskDone" data-k="' + esc(t.key) + '" data-t="' + esc(t.t) + '" data-b="' + (t.bs ? t.bs.join(',') : t.b >= 0 && BEDS[t.b] ? BEDS[t.b].id : '') + '" data-a="' + (t.act || '') + '" data-tr="' + (t.tr || '') + '" aria-pressed="' + t.done + '" aria-label="' + (t.done ? 'Erledigt, zurücknehmen: ' : 'Als erledigt abhaken: ') + esc(t.t) + '"></button><span style="flex:1' + (t.n && !t.done ? ';color:var(--acc-ink);font-weight:700' : '') + '">' + t.t + '</span><em>' + (t.pre ? 'Fensterbank' : t.tr && treeById(t.tr) ? treeShort(treeById(t.tr)) : t.bs && t.bs.length > 1 ? 'Beet ' + t.bs.join(', ') : t.b < 0 ? 'Garten' : 'Beet ' + BEDS[t.b].id) + '</em></li>').join('') + '</ul>' : '<div class="note">Nichts Dringendes. Zeit für eine Tasse Tee im Garten.</div>');
   // Dieselben Handgriffe wie in Gärtnern (B3): die Stufen unterscheiden sich in der Tiefe, nicht darin, was geht
-  h += '<div class="btnrow"><button class="btn ghost" data-act="czRund"' + (rgList(d).length ? '' : ' disabled') + '>Rundgang</button><button class="btn ghost" data-act="czWish">Wünsche</button>' + (hasLawn() ? '<button class="btn ghost" data-act="czMow">Rasen mähen</button>' : '') + '</div>';
+  h += '<div class="btnrow"><button class="btn ghost" data-act="czRund"' + (rgList(d).length ? '' : ' disabled') + '>Rundgang</button><button class="btn ghost" data-act="czWish">Wünsche</button>' + (hasLawn() ? '<button class="btn ghost" data-act="czMow">' + WTXT().tun + '</button>' : '') + '</div>';
   h += fcStrip(d);
   if (d >= seas('jahrAbschlussVon')) h += actRow('Gartenjahr abschließen', 'Bilanz ziehen und das Jahr ' + (st.year + 1) + ' planen. Der Boden merkt sich Stickstoff und Fruchtfolge.', 'nextYear', 'Nächstes Jahr');
   return h;
@@ -228,6 +228,7 @@ const faunaCard = (d) => {
   let h = '<div class="water"><b>Tiere im Garten</b>';
   h += '<div class="note" style="margin:0"><strong>Nachbarskatze</strong> · ' + (cv ? 'ist heute zu Besuch. ' : '') + (digs.length ? 'Hat dieses Jahr ' + digs.length + '-mal in offener Erde gescharrt' + (poo.length ? (poo.length > 1 ? ', ' + poo.length + ' Haufen liegen noch' : ', ein Haufen liegt noch') : '') + '. ' : '') + 'Frische Saat und abgeerntete Felder ohne Mulch sind ihr Katzenklo; Zweige zwischen den Reihen halten sie fern. Katzenkot gehört nicht ans Gemüse (Toxoplasmose).' + ok('plausibel') + '</div>';
   h += '<div class="note" style="margin:0"><strong>' + rolePl('laus') + '</strong> · ' + (titsOn() ? (d >= seas('brutVon') && d <= seas('brutBis') ? 'Ein Paar füttert gerade Junge im Nistkasten, auch mit Blattläusen und Raupen.' : 'Wohnen im Nistkasten, im Frühjahr brüten sie.') : GARD.nest ? 'Der Nistkasten hängt. ' + rolePl('laus') + ' suchen im März und April nach Höhlen, im nächsten Frühjahr ziehen sie ein.' : 'Ein Nistkasten am Baum lädt ' + rolePl('laus') + ' ein. Ihre Jungen fressen viele Raupen und Blattläuse.') + ok('plausibel') + '</div>';
+  if (REG.wild) { const v = (SIM.boar || []).filter((e) => e.d <= d).pop(); h += '<div class="note" style="margin:0"><strong>' + REG.wild.n + '</strong> · ' + (GARD.zaun ? 'Der Zaun hält es draußen.' : v ? (v.ab ? 'War am ' + fmt(v.d) + ' da, der Hund hat es verscheucht.' : 'Hat am ' + fmt(v.d) + ' in Beet ' + v.dig[0].b + ' gewühlt.') + ' Ein Zaun hält es sicher ab.' : REG.wild.t) + ok('plausibel') + '</div>'; }
   h += '<div class="note" style="margin:0"><strong>Bienen und Hummeln</strong> · bestäuben Kürbis und Erdbeeren. Hummeln fliegen schon ab etwa 8 °C, Honigbienen ab gut 12 °C.' + ok('belegt') + '</div>';
   { const n = vbYear(st.year).length, gs = guestsOf(Math.floor(d)).map((k) => birdOf(k).n);
     h += '<div class="note" style="margin:0"><strong>Vögel</strong> · ' + n + ' von ' + REG.birds.length + ' Arten dieses Jahr im Vogelbuch, ' + vbPts(st.year) + ' Punkte. ' + (gs.length ? 'Heute zu Gast: ' + gs.join(', ') + '. ' : '')
@@ -260,7 +261,7 @@ const treeShades = (c, d) => { const sun = sunSamples(Math.round(d / 10) * 10 ||
 const actRow = (title, txt, act, btn, col, pressed) => '<div class="act" style="background:var(--soft)"><p><strong>' + title + '</strong> · ' + txt + '</p><button class="btn' + (pressed != null ? ' tog' : '') + '" data-act="' + act + '"' + (col ? ' style="background:' + col + '"' : '') + (pressed != null ? ' aria-pressed="' + pressed + '"' : '') + '>' + btn + '</button></div>';
 // Frost in den nächsten Nächten, wenn junge empfindliche Pflanzen im Beet stehen (mit echtem Wetter nur so weit, wie der Wetterbericht reicht)
 const frostHorizon = (d) => (WX.real ? Math.max(0, Math.min(10, (WX.fcTo || WX.realTo) - d)) : 10);
-const frostAhead = (b, d) => { const h = frostHorizon(d); for (let q = Math.max(1, d); q <= Math.min(365, d + h); q++) { if (WX.tmin[q] >= 0.5 || q > frostSplit()) continue; if (b.cells.some((c) => { const p = phaseOf(c, q); return p && (FROSTK[p.k] || 0) >= 0.5; })) return [q, WX.tmin[q]]; } return null; };
+const frostAhead = (b, d) => { const h = frostHorizon(d); for (let q = Math.max(1, d); q <= Math.min(365, d + h); q++) { if (WX.tmin[q] + mauerWarm(b) >= 0.5 || q > frostSplit()) continue; if (b.cells.some((c) => { const p = phaseOf(c, q); return p && (FROSTK[p.k] || 0) >= 0.5; })) return [q, WX.tmin[q]]; } return null; };
 const fleeceOnAt = (b, d) => actsOf('fleece', b.id, st.year).some((e) => d >= e.d && d - e.d < 5);
 // Sturm angesagt (WX.storm, nur an Standorten mit Taifunen): erster Sturmtag in den nächsten Tagen, wenn hohe Kulturen im Beet stehen
 const stormAhead = (b, d) => { if (!WX.storm) return 0; const h = frostHorizon(d); for (let q = Math.max(1, d); q <= Math.min(365, d + h); q++) { if (WX.storm[q] && b.cells.some((c) => { const p = phaseOf(c, q); return p && STORMK[p.k]; })) return q; } return 0; };
@@ -322,6 +323,7 @@ const nTasks = (d) => {
   if (GARD.feeder && feedSeason(d) && !feedFull(d)) out.push({ b: -1, t: 'Futterhaus: Futter nachfüllen, es reicht etwa eine Woche', n: false, act: 'feed' });
   else if (!GARD.feeder && d >= seas('futterAufhaengenVon') && d <= seas('futterAufhaengenBis')) out.push({ b: -1, t: 'Futterhaus aufhängen: im Winter kommen dann mehr Vögel in den Garten', n: false, act: 'feeder' });
   if (!GARD.nest && d >= seas('nistVon') && d <= seas('nistBis')) out.push({ b: -1, t: 'Nistkasten für ' + rolePl('laus') + ' aufhängen: sie suchen jetzt nach Höhlen', n: false });
+  if (!GARD.zaun) { const e = boarDays().find((q) => q.d > d && q.d - d <= BOARWARN); if (e) out.push({ b: -1, t: 'Wühlspuren vor dem Garten: Zaun gegen das Wildschwein bauen', n: true, act: 'zaun' }); }
   [...new Set(catPoops(d).map((e) => e.b))].forEach((id) => { const b = BEDS.find((x) => x.id === id); if (b) out.push({ b: b.n, t: 'Die Katze hat ins Beet gemacht: Haufen wegräumen', n: false, act: 'poop' }); });
   return out;
 };

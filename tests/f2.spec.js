@@ -4,10 +4,10 @@ const { rechner } = require('./rechnen');
 
 // Überlappungen im Grundriss: Beete, Bäume, Schuppen, Kompost, Teich und Möbel (Möbel auf der Terrasse zählen nur untereinander)
 const PRUEFE = `(o) => {
-  const G = o.GARD, S = o.shedDim(), B = [];
+  const G = o.GARD, [sw, sd] = o.shedHalb(), B = [];
   o.BEDS.forEach((b) => B.push(['Beet ' + b.id, b.x, b.z, b.w / 2, b.d / 2]));
   G.trees.forEach((t, i) => B.push(['Baum ' + i, t.x, t.z, 0.2, 0.2]));
-  B.push(['Schuppen', G.shed.x, G.shed.z, S.w / 2, S.d / 2], ['Kompost', G.heap.x, G.heap.z, 0.4, 0.4]);
+  B.push(['Schuppen', G.shed.x, G.shed.z, sw, sd], ['Kompost', G.heap.x, G.heap.z, 0.4, 0.4]);
   if (G.heap2) B.push(['Kompost 2', G.heap2.x, G.heap2.z, 0.4, 0.4]);
   if (G.pond) { const [w, d] = { klein: [1.4, 1], mittel: [2, 1.4], gross: [2.6, 1.8] }[G.pond.size]; B.push(['Teich', G.pond.x, G.pond.z, w / 2, d / 2]); }
   const out = [], L = G.lawn;
@@ -28,7 +28,7 @@ test('Echter Maßstab: Figur etwa 1,70 m, Schuppen und Krähe in echten Größen
 for (const reg of ['sued', 'lig', 'jp']) {
   test('Startgarten ' + reg + ': größer, nichts überlappt', async () => {
     const r = await rechner({ region: reg }).evaluate(new Function('return window.__api.tx((o) => { if (o.REG === o.REGIONS.sued) { delete window.__testGarten; o.gardSet({ mass: 0, beds: [] }); } return { lawn: o.GARD.lawn, mass: o.GARD.mass, x: (' + PRUEFE + ')(o) }; });'));
-    expect(r.x).toEqual([]); expect(r.mass).toBe(2); expect(r.lawn.w).toBeGreaterThanOrEqual(13); expect(r.lawn.d).toBeGreaterThanOrEqual(8);
+    expect(r.x).toEqual([]); expect(r.mass).toBe(3); expect(r.lawn.w).toBeGreaterThanOrEqual(13); expect(r.lawn.d).toBeGreaterThanOrEqual(8);
   });
 }
 
@@ -40,7 +40,7 @@ test('Alter Garten wächst einmal mit: Beete bleiben gleich groß, nichts überl
     const zahl = (B) => (B.rows ? [B.id, B.rows[0].length, B.rows.length] : [B.id, B.nx, B.nz]);
     return { x, lawn: a.lawn, mass: a.mass, alt: alt.beds.map(zahl), n, a, b, deko: a.deko.length };
   });`));
-  expect(r.x).toEqual([]); expect(r.lawn).toEqual({ w: 14, d: 9 }); expect(r.mass).toBe(2);
+  expect(r.x).toEqual([]); expect(r.lawn).toEqual({ w: 14, d: 9 }); expect(r.mass).toBe(3);
   expect(r.n).toEqual(r.alt); expect(r.deko).toBe(1);
   expect(r.b.beds.map((b) => [b.x, b.z])).toEqual(r.a.beds.map((b) => [b.x, b.z])); expect(r.b.lawn).toEqual(r.a.lawn);
 });

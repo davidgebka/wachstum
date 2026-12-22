@@ -4,6 +4,7 @@
 // Die Größe muss zum Platz passen (Beete, Bäume, Teich, Weg daneben).
 const BKC = STYLE.g('bauten'); // Farben der Vorschau im Stil-Paket (00d-stil-bauten.js)
 const shedFits = (size) => {
+  if (amHaus()) return ENGAWA[size].w <= GARD.lawn.d - 1.6;
   const S = SHEDSIZE[size], x0 = GARD.shed.x - S.w / 2 - 0.15, x1 = GARD.shed.x + S.w / 2 + tankRaum(), z0 = GARD.shed.z - S.d / 2 - 0.15, z1 = GARD.shed.z + S.d / 2 + 0.15;
   const hit = (cx, cz, hw, hd) => cx + hw > x0 && cx - hw < x1 && cz + hd > z0 && cz - hd < z1;
   if (BEDS.some((b) => hit(b.x, b.z, b.w / 2 + 0.04, b.d / 2 + 0.04))) return false;
@@ -22,21 +23,22 @@ const shedKitDialog = (tab0) => { // tab0: Reiter zum Öffnen, z. B. 'ausbau' (S
   const tank = new THREE.Group(); if (!tankMass().frei) { tankModell(tank, tankArtK()); tank.scale.setScalar(1 / 3); sc.add(tank); }
   const gebaut = () => { dlg.close(); if (GARD.build) toast(buildLine(GARD.build)); }; // Auftrag erteilt: Fenster zu, der Stand steht in der Meldung
   const redraw = () => { const r = shedBuild(G, kit, 1 / 3); tank.position.set((r.W / 2 + tankMass().off) / 3, 0, 0.1); };
-  const seg = (id, items, cur) => '<div class="cseg" id="' + id + '" role="group">' + items.map(([v, t]) => '<button data-v="' + v + '" aria-pressed="' + (v === cur) + '">' + t + '</button>').join('') + '</div>';
+  const KT = KITTAB.map(([k, t]) => [k, k === 'tuer' && amHaus() ? 'Tür und Geländer' : t]), seg = (id, items, cur) => '<div class="cseg" id="' + id + '" role="group">' + items.map(([v, t]) => '<button data-v="' + v + '" aria-pressed="' + (v === cur) + '">' + t + '</button>').join('') + '</div>';
   const row = (lab, k, items) => '<div class="chrRow"><span>' + lab + '</span><div class="chrOpts">' + items.map(([v, t, off]) => '<button class="chipb" data-k="' + k + '" data-v="' + v + '" aria-pressed="' + ((k === 'stil' ? stilOf(kit) : kit[k]) === v) + '"' + (off ? ' disabled title="' + esc(off) + '"' : '') + '>' + t + '</button>').join('') + '</div></div>';
   // Farben je Teil ohne Doppelte: verglichen wird, was zu sehen ist (nach der Palette), nicht der Eintrag im Paket
   const zeig = (k, c) => c || (k === 'wall' ? (kit.wall === 'holz' ? BKC.vorschauHolz : kit.wall === 'blech' ? BKC.vorschauBlech : BKC.vorschauPutz) : SHEDCOVER[kit.cover].c);
   const farben = (k) => { const seen = new Set(); return SHEDCOL[k].map((c) => [c, zeig(k, c)]).filter(([, s]) => { const q = String(palSnap(s)); if (seen.has(q)) return false; seen.add(q); return true; }); };
   const cols = (lab, k) => '<div class="chrRow"><span>' + lab + '</span><div class="chrOpts">' + farben(k).map(([c, show], i) => { const v = c || ''; return '<button class="sw" data-c="' + k + '" data-v="' + v + '" aria-pressed="' + (palSnap(show) === palSnap(zeig(k, kit.col[k]))) + '" aria-label="' + lab + ' ' + (c ? i : 'natur') + '" style="--c:' + show + '"></button>'; }).join('') + '</div></div>';
   const info = () => { const S = shedDim(kit), C = SHEDCOVER[kit.cover];
-    return SHEDSTIL[stilOf(kit)].n + ' ' + S.real + '. Das Dach fängt ' + S.area + ' m² Regen auf, bei ' + C.n + ' laufen ' + Math.round(C.run * 100) + ' % davon ab: ' + (S.area * C.run).toFixed(1).replace('.', ',') + ' Liter je Millimeter Regen für die Tonne.'
-      + (kit.solar ? ' ' + kit.solar + (kit.solar === 1 ? ' Solarmodul' : ' Solarmodule') + (kit.roof === 'sattel' ? ' nach Osten und Westen.' : kit.roof === 'pult' ? ' nach Süden geneigt.' : ' aufgeständert nach Süden.') : ''); };
+    return SHEDSTIL[stilOf(kit)].n + ' ' + S.real + (amHaus() ? '. Haus- und Verandadach laufen über eine Regenkette in den Speicher (Amamizu). Zusammen fangen sie ' : '. Das Dach fängt ') + S.area + ' m² Regen auf, bei ' + C.n + ' laufen ' + Math.round(C.run * 100) + ' % davon ab: ' + (S.area * C.run).toFixed(1).replace('.', ',') + ' Liter je Millimeter Regen für die Tonne.'
+      + (kit.solar ? ' ' + kit.solar + (kit.solar === 1 ? ' Solarmodul' : ' Solarmodule') + (amHaus() ? ' nach Osten.' : kit.roof === 'sattel' ? ' nach Osten und Westen.' : kit.roof === 'pult' ? ' nach Süden geneigt.' : ' aufgeständert nach Süden.') : ''); };
   const opts = (el) => {
     const box = el.querySelector('#kitOpts'); let h = '';
-    if (tab === 'form') h = row('Bauart', 'stil', Object.entries(SHEDSTIL).map(([k, A]) => [k, A.n, stilFrei(k) ? '' : 'Gesperrt: Ab Jahr 2'])) + row('Größe', 'size', Object.entries(SHEDSIZE).map(([k, S]) => [k, S.n + ' · ' + S.real, !shedFits(k) && k !== kit.size ? 'Dafür ist neben dem Schuppen kein Platz' : ''])) + row('Wand', 'wall', Object.entries(SHEDWALL).filter(([k]) => shedOk('wall').includes(k))) + row('Dachform', 'roof', Object.entries(SHEDROOF).filter(([k]) => shedOk('roof').includes(k)));
+    if (tab === 'form' && amHaus()) h = row('Länge', 'size', Object.entries(ENGAWA).map(([k, S]) => [k, S.n + ' · ' + S.real, !shedFits(k) && k !== kit.size ? 'Dafür ist das Grundstück zu kurz' : '']));
+    else if (tab === 'form') h = row('Bauart', 'stil', Object.entries(SHEDSTIL).filter(([, A]) => !A.haus).map(([k, A]) => [k, A.n, stilFrei(k) ? '' : 'Gesperrt: Ab Jahr 2'])) + row('Größe', 'size', Object.entries(SHEDSIZE).map(([k, S]) => [k, S.n + ' · ' + S.real, !shedFits(k) && k !== kit.size ? 'Dafür ist neben dem Schuppen kein Platz' : ''])) + row('Wand', 'wall', Object.entries(SHEDWALL).filter(([k]) => shedOk('wall').includes(k))) + row('Dachform', 'roof', Object.entries(SHEDROOF).filter(([k]) => shedOk('roof').includes(k)));
     if (tab === 'dach') h = row('Eindeckung', 'cover', Object.entries(SHEDCOVER).filter(([k]) => shedOk('cover').includes(k)).map(([k, C]) => [k, C.n])) + (!regCan('power') ? '' : row('Solarmodule', 'solar', Array.from({ length: solarMax(kit) + 1 }, (_, i) => [i, i ? String(i) : 'keine'])));
-    if (tab === 'tuer') h = row('Tür', 'door', [['einfach', 'Einfache Tür'], ['doppel', 'Doppeltür']].filter(([k]) => shedOk('door').includes(k))) + row('Fenster', 'win', [['kein', 'Kein Fenster'], ['klein', 'Klein'], ['gross', 'Groß']].filter(([k]) => shedOk('win').includes(k)));
-    if (tab === 'farbe') h = cols('Wand', 'wall') + cols('Dach', 'roof') + cols('Tür', 'door') + cols('Fensterrahmen', 'frame');
+    if (tab === 'tuer') h = row('Tür', 'door', (amHaus() ? [['einfach', 'Papiertüren (Shōji)'], ['doppel', 'Holzläden (Amado)']] : [['einfach', 'Einfache Tür'], ['doppel', 'Doppeltür']]).filter(([k]) => shedOk('door').includes(k))) + row(amHaus() ? 'Geländer' : 'Fenster', 'win', (amHaus() ? [['kein', 'Kein Geländer'], ['klein', 'An den Seiten'], ['gross', 'Rundum']] : [['kein', 'Kein Fenster'], ['klein', 'Klein'], ['gross', 'Groß']]).filter(([k]) => shedOk('win').includes(k)));
+    if (tab === 'farbe') h = cols(amHaus() ? 'Holz' : 'Wand', 'wall') + cols('Dach', 'roof') + cols('Tür', 'door') + cols(amHaus() ? 'Pfosten' : 'Fensterrahmen', 'frame');
     if (tab === 'ausbau') h = upsHtml();
     box.innerHTML = h; el.querySelector('#kitInfo').textContent = info(); plan(el);
     box.querySelectorAll('[data-up]').forEach((b) => { b.onclick = () => { const k = b.dataset.up, on = !(GARD.ups || {})[k]; CMD.build({ k: 'up', up: k, on, steps: on ? UPS[k].steps : [['any', 1, 'Abbauen']] }); gebaut(); }; });
@@ -56,7 +58,7 @@ const shedKitDialog = (tab0) => { // tab0: Reiter zum Öffnen, z. B. 'ausbau' (S
     let h = '';
     if (B) h += '<div class="note bNow">' + esc(buildLine(B)) + '</div>';
     if (tab !== 'ausbau') {
-      if (!steps.length) h += '<div class="note">So steht der Schuppen schon da.' + (B && B.k === 'kit' ? ' Mit „Abbrechen“ bleibt er so.' : '') + '</div>';
+      if (!steps.length) h += '<div class="note">' + (amHaus() ? 'So sieht die Veranda' : 'So steht der Schuppen') + ' schon ' + (amHaus() ? 'aus' : 'da') + '.' + (B && B.k === 'kit' ? ' Mit „Abbrechen“ bleibt er so.' : '') + '</div>';
       else if (!same) { const eta = planEta({ k: 'kit', kit, steps });
         h += '<div class="note">Für diesen Plan: ' + buildDays(steps) + ' Arbeitstage. ' + (eta ? 'Fertig voraussichtlich am ' + fmt(eta) + '.' : 'Dieses Jahr wird es nicht mehr fertig.') + '</div>' + stepsHtml(steps); }
     }
@@ -65,10 +67,10 @@ const shedKitDialog = (tab0) => { // tab0: Reiter zum Öffnen, z. B. 'ausbau' (S
     const go = box.querySelector('[data-b=go]'); if (go) go.onclick = () => { CMD.build({ k: 'kit', kit, steps }); gebaut(); };
     const stp = box.querySelector('[data-b=stop]'); if (stp) stp.onclick = () => { CMD.buildStop(); kit = JSON.parse(JSON.stringify(kitOf())); redraw(); opts(el); };
   };
-  const loop = (t) => { if (!R2) return; const a = t / 6000; cam2.position.set(0.2 + Math.sin(a + 0.6) * 4.8, 2.4, Math.cos(a + 0.6) * 4.8); cam2.lookAt(0.2, 0.7, 0); R2.render(sc, cam2); raf = requestAnimationFrame(loop); };
-  modal('<div class="kicker">Schuppen-Baukasten</div><h2 id="dlgT">Schuppen gestalten</h2>'
-    + '<div class="chrEd"><div class="chrStage"><canvas id="shedPrev" width="500" height="440" aria-label="Vorschau des Schuppens"></canvas></div>'
-    + '<div class="chrSet">' + seg('kitTabs', KITTAB, tab) + '<div id="kitOpts"></div></div></div>'
+  const loop = (t) => { if (!R2) return; const a = amHaus() ? 0.5 * Math.sin(t / 4000) - 0.6 : t / 6000; /* die Veranda hat keine Rückseite */ cam2.position.set(0.2 + Math.sin(a + 0.6) * 4.8, 2.4, Math.cos(a + 0.6) * 4.8); cam2.lookAt(0.2, 0.7, 0); R2.render(sc, cam2); raf = requestAnimationFrame(loop); };
+  modal('<div class="kicker">' + SHN().n + '-Baukasten</div><h2 id="dlgT">' + SHN().n + ' gestalten</h2>'
+    + '<div class="chrEd"><div class="chrStage"><canvas id="shedPrev" width="500" height="440" aria-label="Vorschau: ' + SHN().n + '"></canvas></div>'
+    + '<div class="chrSet">' + seg('kitTabs', KT, tab) + '<div id="kitOpts"></div></div></div>'
     + '<div class="note" id="kitInfo"></div><div id="kitPlan"></div><div class="note">Für die Tonne zählt die Grundfläche des Daches, nicht seine Neigung. Blech lässt fast alles ablaufen, Holzschindeln saugen etwas auf. Fundament und Mauern brauchen frostfreie Tage, Dach, Module und Farbe trockene; die Figur schafft einen Schritt-Tag am Tag, mit Werkzeugwand und Werkbank mehr.</div>',
     (el) => {
       try { R2 = new THREE.WebGLRenderer({ canvas: el.querySelector('#shedPrev'), antialias: true, alpha: true }); R2.setPixelRatio(1); R2.setSize(250, 220, false); if (LIC.toneMapping) R2.toneMapping = LIC.toneMapping; if (LIC.ausgabe !== 3000) R2.outputEncoding = LIC.ausgabe; } catch (e) { R2 = null; }

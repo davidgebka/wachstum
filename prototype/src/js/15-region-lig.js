@@ -20,30 +20,32 @@ REGDEF.lig = (S) => ({
   // auf die untere Arbeits-Terrasse mit 4 schmalen Parallelbeeten, Schieferweg, Olive, Zitrone & Feige.
   g0: () => ({
     name: 'Orto sulla fascia',
-    lawn: { w: 14, d: 8 },
+    lawn: { w: 14, d: 9 },
     loc: 'castellaro',
     trees: [
-      Object.assign(olive0(), { x: 5.6, z: 1.6 }),
-      Object.assign(lemon0(), { x: 5.2, z: -0.7 })
+      Object.assign(olive0(), { x: 5.6, z: 2.1 }),
+      Object.assign(lemon0(), { x: 5.2, z: -0.2 })
     ],
     shed: {
-      x: -5.1, z: 0,
+      x: -5.1, z: 0.5,
       kit: { size: 'mittel', wall: 'stein', roof: 'sattel', cover: 'ziegel', door: 'einfach', win: 'gross', col: { wall: '#f0c49b', roof: '#d45c2a', door: '#3d6597', frame: '#3d6597' }, solar: 0 }
     },
-    heap: { x: -6.2, z: 3.1 },
+    heap: { x: -6.2, z: 3.6 },
     // kein heap2 — schlanke Terrasse!
     // Rustikale Schiefer-/Naturstein-Trittplatten: Hauptachse zwischen den Beeten + Stichweg zur Treppe
     paths: [
-      [-0.6, 1.85, 11, 0.7],
-      [-0.15, 0.35, 0.95, 2.5]
+      [-0.6, 2.35, 11, 0.7],
+      [-0.15, 0.85, 0.95, 2.5]
     ],
     beds: [
-      { id: 'I', name: 'Basilico & Pomodori', x: -1.75, z: 0.35, type: 'boden', border: 'stein', h: 0.05, wc: 56, n0: 9, minr: 0.06, rows: ['TTT.TT', 'bTb.bT', 'eb..be'] },
-      { id: 'II', name: 'Carciofi, Zucchini & Fico d\'India', x: 1.75, z: 0.35, type: 'boden', border: 'stein', h: 0.05, wc: 58, n0: 8, minr: 0.06, rows: ['a.Y.YY', 'ZZ..rr', 'e.p.mm'] }
+      { id: 'I', name: 'Basilico & Pomodori', x: -1.75, z: 0.85, type: 'boden', border: 'stein', h: 0.05, wc: 56, n0: 9, minr: 0.06, rows: ['TTT.TT', 'bTb.bT', 'eb..be'] },
+      { id: 'II', name: 'Carciofi, Zucchini & Fico d\'India', x: 1.75, z: 0.85, type: 'boden', border: 'stein', h: 0.05, wc: 58, n0: 8, minr: 0.06, rows: ['a.Y.YY', 'ZZ..rr', 'e.p.mm'] },
+      // obere Terrasse: durchlässiger, warmer Boden unter der Nordmauer, gut für Kräuter und Artischocken
+      { id: 'III', name: 'Erbe & Carciofi', x: -3.6, z: -2.7, type: 'boden', border: 'stein', h: 0.05, wc: 48, n0: 7, minr: 0.06, rows: ['a..r.tss', '....M...', 'a..r.too'] }
     ],
     deko: [
-      { id: 'dk_lig1', k: 'holzbank', x: 3.9, z: -3.6, y: 0.34, r: 0 },
-      { id: 'dk_lig2', k: 'metalltisch', x: 3.9, z: -2.7, y: 0.34, r: 0 }
+      { id: 'dk_lig1', k: 'holzbank', x: 3.9, z: -4.1, y: 0.34, r: 0 },
+      { id: 'dk_lig2', k: 'metalltisch', x: 3.9, z: -3.2, y: 0.34, r: 0 }
     ]
   }),
   // Früheres, milderes Saatfenster am Mittelmeer: Herbst-/Wintergemüse & langer Frühling
@@ -89,7 +91,7 @@ REGDEF.lig = (S) => ({
   view: { az: 135 }, // Startkamera: Blickrichtung mit freier Sicht auf die Beete
   edge: 'keine',
   house: {
-    kind: 'lig', terraceY: 0.34, terraceD: 2.4
+    kind: 'lig', terraceY: 0.34, terraceD: 3.4 // Etappe F5: tief genug für Beete auf der oberen Terrasse
   },
   style: 'papier',
   // Kein Rasen in Ligurien: trockene Mittelmeer-Erde mit Kalkstein-Schotter und flachen Naturstein-Trittplatten
@@ -162,6 +164,10 @@ REGDEF.lig = (S) => ({
       { k: 'sprenkler', n: 'Sprenkler', foerder: 'strom', eff: 1.17, quellen: ['tonne'], blatt: true }
     ]
   },
+  // Bodenbewuchs statt Rasen: Wildkräuter und trockene Wiese (93-wiese.js)
+  wiese: 'kraeuter',
+  // Seltener Besuch, der Beete umgräbt (41-schaeden.js, 67b-wildschwein.js)
+  wild: { k: 'cinghiale', n: 'Wildschwein (Cinghiale)', t: 'Kommt in manchen Nächten aus der Macchia, vor allem im Herbst, und bricht Beete nach Wurzeln und Larven auf.' },
   intro: 'Benvenuto in Ligurien! Dein Orto liegt auf einer Steinterrasse (fascia) über dem Meer. Im Sommer ist das Wasser der Zisterne knapp — mulche gut und gieße sparsam.',
   // Wildtiere der ligurischen Terrassen (Mauereidechse an der Trockenmauer, Riccio/Igel, Sommer-Zikaden)
   fauna: {
@@ -328,7 +334,7 @@ REGDEF.lig = (S) => ({
     tool_schlauch: ['Srotolo il tubo.', 'Piano, non laviamo via la terra.'],
     tool_kanne: ['Riempio l\'annaffiatoio alla cisterna.', 'Glug, glug… acqua preziosa!'],
     tool_schirm: ['Meglio prendere l\'ombrello!', 'Acquazzone ligure, arrivo!'],
-    tool_maeher: ['Prendo il tosaerba.', 'Una passata e l\'erba profuma d\'estate.'],
+    tool_maeher: ['Prendo la falce.', 'Due colpi di falce e le erbe profumano.'],
     // Ernten & Tiere
     pick: ['Che raccolto: {x}!', '{x} per la cucina!', 'Fresco dalle fasce: {x}!'],
     pet_own: ['{x}, tesoro mio!', 'Ciao {x}, hai dormito bene?', '{x}, che belle fusa!'],
@@ -342,6 +348,9 @@ REGDEF.lig = (S) => ({
     deko: ['Che bello così!', 'Subito più accogliente sulla fascia.', 'Perfetto per la prossima moka.'],
     pond: ['Una bella vasca! Vediamo chi arriva.', 'Un po\' di fresco sul terrazzo.'],
     rinse: ['Subito un po\' d\'acqua.', 'Così l\'erba non si brucia.'],
+    boar_schaden: ['Oh no, un cinghiale nell\'orto!', 'Via di lì, è la mia verdura!'],
+    boar_weg: ['C\'era un cinghiale, ma se n\'è andato.', 'Di qui non si passa!'],
+    boar_zaun: ['Ecco, di qui il cinghiale non passa più.', 'Il filo deve stare raso terra.'],
     dig_corner: ['Qui puoi scavare quanto vuoi!', 'Un angolino tutto tuo, Lucky.'],
     bath: ['Acqua fresca per gli uccellini.', 'Un po\' di fresco sul terrazzo.'],
     bath_move: ['Qui vedono arrivare il gatto.', 'Ottimo posto per la ciotola d\'acqua.'],

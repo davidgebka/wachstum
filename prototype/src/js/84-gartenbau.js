@@ -4,22 +4,22 @@ const m1 = (v) => v.toFixed(1).replace('.', ',');
 const stepper = (lbl, act, val, unit, id) => '<div class="stp"><span>' + lbl + '</span><button class="mini" data-act="' + act + '" data-id="' + id + '" data-dl="-1" aria-label="' + lbl + ' kleiner">−</button><b>' + val + (unit ? ' ' + unit : '') + '</b><button class="mini" data-act="' + act + '" data-id="' + id + '" data-dl="1" aria-label="' + lbl + ' größer">+</button></div>';
 const gardenEditor = () => {
   const L = GARD.lawn, gs = st.gsel;
-  let h = '<div class="note">Beete, Baum, Schuppen und Kompost lassen sich im Bild mit dem Finger oder der Maus verschieben.</div>';
+  let h = '<div class="note">' + (amHaus() ? 'Beete, Baum' : 'Beete, Baum, Schuppen') + ' und Kompost lassen sich im Bild mit dem Finger oder der Maus verschieben.</div>';
   h += '<label class="fld"><span>Name des Gartens</span><input id="gName" maxlength="40" value="' + esc(GARD.name || 'Unser Garten') + '"></label>';
   if (!isCozy()) { const L0 = locNow(); h += '<div class="fld"><span>Standort</span><div class="ro">' + esc(L0.n) + ' · ' + m1(L0.lat) + '° N</div></div>'; }
   h += '<div class="act" style="background:var(--soft)"><p><strong>Echtes Wetter</strong> · ' + (WX.real ? 'Messwerte für ' + locNow().n + ' ' + st.year + ' bis ' + fmt(WX.realTo) + (WX.fcTo > WX.realTo ? ', Wetterbericht bis ' + fmt(WX.fcTo) : '') + ' geladen, danach Klimamittel.' : 'lädt gemessene Tageswerte (Regen, Temperatur, Luftfeuchte, Verdunstung) und im laufenden Jahr den 7-Tage-Wetterbericht von Open-Meteo. Gesendet wird nur die Lage des Standorts.') + '<br><span id="wxMsg" class="jl"></span></p><button class="btn ghost" data-act="realwx">' + (WX.real ? 'Neu laden' : 'Laden') + '</button></div>';
   { const [ry, rd] = realNow(); h += '<button class="switch" data-act="realCal" aria-pressed="' + st.realCal + '"><span>Echter Kalender<br><span class="note">' + (st.realCal ? 'Heute ist der ' + fmt(rd) + ' ' + ry + '. Die Zeit läuft wie in echt, beim Wiederkommen zeigt der Rückblick, was passiert ist.' : 'Aus: Beispieljahr ab 21. Mai 2026. An: Heute ist der ' + fmt(rd) + ' ' + ry + '.') + '</span></span><i></i></button>'; }
   h += '<h3>Grundstück</h3>' + stepper('Breite', 'lawn', m1(L.w), 'm', 'w') + stepper('Länge', 'lawn', m1(L.d), 'm', 'd');
   h += treeEditor();
-  { const k = kitOf(), S = shedDim(k); h += '<h3>Schuppen</h3><div class="note">' + SHEDROOF[k.roof] + ' mit ' + SHEDCOVER[k.cover].n + ', Wand aus ' + SHEDWALL[k.wall] + ', ' + S.real + '. Das Dach füllt die Tonne mit ' + roofCatch(k).toFixed(1).replace('.', ',') + ' l je mm Regen' + (k.solar ? '; ' + k.solar + ' Solarmodule' : '') + '.' + (Object.keys(GARD.ups || {}).length ? ' Ausbau: ' + Object.keys(GARD.ups).map((u) => UPS[u].n).join(', ') + '.' : '') + '</div>' + (GARD.build ? '<div class="note bNow">' + esc(buildLine(GARD.build)) + '</div>' : '') + '<div class="btnrow"><button class="btn ghost" data-act="shedKit">Schuppen gestalten</button><button class="btn ghost" data-act="power">Stromkarte</button></div>'; }
+  { const k = kitOf(), S = shedDim(k); h += '<h3>' + SHN().n + '</h3><div class="note">' + (amHaus() ? 'Vordach mit ' + SHEDCOVER[k.cover].n + ' am Haus, ' : SHEDROOF[k.roof] + ' mit ' + SHEDCOVER[k.cover].n + ', Wand aus ' + SHEDWALL[k.wall] + ', ') + S.real + '. Das Dach füllt die Tonne mit ' + roofCatch(k).toFixed(1).replace('.', ',') + ' l je mm Regen' + (k.solar ? '; ' + k.solar + ' Solarmodule' : '') + '.' + (Object.keys(GARD.ups || {}).length ? ' Ausbau: ' + Object.keys(GARD.ups).map((u) => UPS[u].n).join(', ') + '.' : '') + '</div>' + (GARD.build ? '<div class="note bNow">' + esc(buildLine(GARD.build)) + '</div>' : '') + '<div class="btnrow"><button class="btn ghost" data-act="shedKit">' + SHN().n + ' gestalten</button><button class="btn ghost" data-act="power">Stromkarte</button></div>'; }
   h += '<h3>Teich</h3><div class="note">' + (GARD.pond ? (GARD.pond.kind === 'fisch' ? 'Fischteich' : 'Naturteich') + ', ' + GARD.pond.size + '. Antippen im Garten zeigt, wer darin lebt.' : 'Ein Naturteich holt Frösche und Molche in den Garten, die Schnecken fressen. Ein Fischteich hat Goldfische zum Füttern.') + '</div><div class="btnrow"><button class="btn ghost" data-act="pondNew">' + (GARD.pond ? 'Teich ändern oder umsetzen' : 'Teich anlegen') + '</button>' + (GARD.pond ? '<button class="btn ghost" data-act="pondDel">Zuschütten</button>' : '') + '</div>';
   { const hs = GARD.hedges || []; h += '<h3>Hecke und Wasserschale</h3><div class="note">' + (hs.length ? hs.map((H) => HEDGE[H.k].n + ' im ' + HSIDE[H.s] + ', ' + m1(hedgeH(H, st.year, Math.floor(st.day))) + ' m').join('; ') + '. ' : 'Eine Hecke am Rand gibt Vögeln Nistplätze und Beeren. Im Westen oder Osten nimmt sie den Beeten etwas Sonne. ') + (GARD.bath ? 'Die Wasserschale steht.' : 'Eine Wasserschale lockt im Sommer badende Vögel an.') + '</div><div class="btnrow">' + (hs.length < 4 ? '<button class="btn ghost" data-act="hedgeNew">Hecke pflanzen</button>' : '') + '<button class="btn ghost" data-act="bathNew">' + (GARD.bath ? 'Wasserschale umsetzen' : 'Wasserschale aufstellen') + '</button></div>'; }
-  h += '<h3>Beete</h3>';
+  h += zaunHtml() + '<h3>Beete</h3>';
   BEDS.forEach((b) => {
     h += '<div class="bedEd' + (gs === b.id ? ' sel' : '') + '"><div class="bh"><b>Beet ' + b.id + '</b><input data-bid="' + b.id + '" class="bName" maxlength="30" value="' + esc(b.title) + '" aria-label="Name von Beet ' + b.id + '"><button class="mini" data-act="delBed" data-id="' + b.id + '" aria-label="Beet ' + b.id + ' entfernen">×</button></div>';
     h += '<div class="seg" role="group" aria-label="Art"><button data-act="bedType" data-id="' + b.id + '" data-v="hoch" aria-pressed="' + (b.type === 'hoch') + '">Hochbeet</button><button data-act="bedType" data-id="' + b.id + '" data-v="boden" aria-pressed="' + (b.type === 'boden') + '">Bodenbeet</button></div>';
-    h += stepper('Breite', 'bedW', m1(b.w), 'm', b.id) + stepper('Tiefe', 'bedD', m1(b.d), 'm', b.id) + (b.type === 'hoch' ? stepper('Höhe', 'bedH', Math.round(b.h * 100), 'cm', b.id) : '');
-    h += '<div class="note" style="margin:0">' + SOIL[b.type].note + '.</div></div>';
+    h += stepper('Breite', 'bedW', m1(b.w), 'm', b.id) + stepper('Tiefe', 'bedD', m1(b.d), 'm', b.id) + (b.type === 'hoch' ? stepper('Höhe', 'bedH', Math.round(b.hh * 100), 'cm', b.id) : '');
+    h += '<div class="note" style="margin:0">' + SOIL[b.type].note + '.' + (hangText(b) ? ' ' + hangText(b) : '') + '</div></div>';
   });
   h += '<div class="btnrow"><button class="btn ghost" data-act="addBed"' + (GARD.beds.length >= MAXBEDS ? ' disabled' : '') + '>' + (GARD.beds.length >= MAXBEDS ? 'Höchstens ' + MAXBEDS + ' Beete' : 'Beet hinzufügen') + '</button><button class="btn ghost" data-act="undo"' + (undoStack.length ? '' : ' disabled') + '>Rückgängig</button><button class="btn" data-act="gedit">Fertig</button></div>';
   return h;
@@ -36,12 +36,12 @@ const resizeBed = (id, nx, nz) => {
   for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) cellsN.push(i < ox && j < s.nz ? old[j * ox + i] : ['.', 1, []]);
   s.nx = nx; s.nz = nz; s.cells = cellsN; clampBed(s);
 };
-const clampBed = (s) => { const w = s.nx * CELL, d = s.nz * CELL, L = GARD.lawn; s.x = Math.max(-L.w / 2 + w / 2 + 0.12, Math.min(L.w / 2 - w / 2 - 0.12, s.x)); s.z = Math.max(-0.2 - L.d / 2 + d / 2 + 0.12, Math.min(-0.2 + L.d / 2 - d / 2 - 0.12, s.z)); };
-const clampPt = (o, m) => { const L = GARD.lawn; o.x = Math.max(-L.w / 2 + m, Math.min(L.w / 2 - m, o.x)); o.z = Math.max(-0.2 - L.d / 2 + m, Math.min(-0.2 + L.d / 2 - m, o.z)); };
-const clampShed = (o) => { const L = GARD.lawn, S = shedDim(); o.x = Math.max(-L.w / 2 + S.w / 2 + 0.2, Math.min(L.w / 2 - S.w / 2 - 1.05, o.x)); o.z = Math.max(-0.2 - L.d / 2 + S.d / 2 + 0.2, Math.min(-0.2 + L.d / 2 - S.d / 2 - 0.5, o.z)); };
+const clampBed = (s) => { const w = s.nx * CELL, d = s.nz * CELL, L = GARD.lawn, r = gRect(); s.x = Math.max(r.x0 + w / 2 + 0.12, Math.min(r.x1 - w / 2 - 0.12, s.x)); s.z = Math.max(-0.2 - L.d / 2 + d / 2 + 0.12, Math.min(-0.2 + L.d / 2 - d / 2 - 0.12, s.z)); vonMauer(s, w / 2, d / 2); };
+const clampPt = (o, m) => { const r = gRect(), tr = ligTerrace(); o.x = Math.max(r.x0 + m, Math.min(r.x1 - m, o.x)); o.z = Math.max(tr ? tr.zEdge + 0.15 + m : r.z0 + m, Math.min(r.z1 - m, o.z)); if (tr && !nurUnten(o.x, o.z, m)) o.z = tr.zEdge + 0.95 + m; if (jpHof()) vonMauer(o, m, m); };
+const clampShed = (o) => { if (jpHof()) { schuppenAnsHaus(); return; } const L = GARD.lawn, tr = ligTerrace(), S = shedDim(); o.x = Math.max(-L.w / 2 + S.w / 2 + 0.2, Math.min(L.w / 2 - S.w / 2 - 1.05, o.x)); o.z = Math.max((tr ? tr.zEdge : -0.2 - L.d / 2) + S.d / 2 + 0.2, Math.min(-0.2 + L.d / 2 - S.d / 2 - 0.5, o.z)); };
 const gchange = (f) => { pushUndo(); f(); applyGarden(false); goal('bauen'); };
 ACT.gedit = () => { st.gedit = !st.gedit; st.gsel = null; st.tsel = null; if (st.gedit) { if (st.lvl !== 'garden') goGarden(); animTo({ el: Math.max(st.el, 50) }, 500); } refresh(true); };
-ACT.lawn = (el) => gchange(() => { const k = el.dataset.id; GARD.lawn[k] = Math.max(6, Math.min(LAWNMAX, GARD.lawn[k] + 0.5 * +el.dataset.dl)); packGarden(); GARD.beds.forEach(clampBed); GARD.trees.forEach((t) => clampPt(t, 0.6)); clampShed(GARD.shed); clampPt(GARD.heap, 0.5); if (GARD.heap2) clampPt(GARD.heap2, 0.5); LAWN.w = GARD.lawn.w; LAWN.d = GARD.lawn.d; });
+ACT.lawn = (el) => gchange(() => { const k = el.dataset.id, alt = GARD.lawn[k]; GARD.lawn[k] = Math.max(jpHof() ? 11 : ligTerrace() ? 8 : 6, Math.min(k === 'w' ? landMax() : LAWNMAX, alt + 0.5 * +el.dataset.dl)); packGarden(); landRuecken(k === 'w' ? GARD.lawn.w - alt : 0, k === 'd' ? GARD.lawn.d - alt : 0); GARD.beds.forEach(clampBed); GARD.trees.forEach((t) => clampPt(t, 0.6)); clampShed(GARD.shed); clampPt(GARD.heap, 0.5); if (GARD.heap2) clampPt(GARD.heap2, 0.5); LAWN.w = GARD.lawn.w; LAWN.d = GARD.lawn.d; });
 const REALSPEED = 0.0000115741; // ein Tag je Tag
 ACT.realCal = () => {
   st.realCal = !st.realCal; setCalendar(st.realCal);
@@ -75,7 +75,7 @@ ACT.addBed = () => { if (GARD.beds.length >= MAXBEDS) return; gchange(() => {
   const s = { id, name: 'Neues Beet', x: 0, z: -0.2, type: 'boden', h: 0.1, nx: 4, nz: 2, cells: Array.from({ length: 8 }, () => ['.', 1, []]) };
   // freien Platz suchen
   let best = null; for (let z = -0.2 - L.d / 2 + 0.6; z <= -0.2 + L.d / 2 - 0.6; z += 0.3) for (let x = -L.w / 2 + 0.9; x <= L.w / 2 - 0.9; x += 0.3) {
-    const free = !BEDS.some((b) => Math.abs(b.x - x) < b.w / 2 + 0.75 && Math.abs(b.z - z) < b.d / 2 + 0.45) && GARD.trees.every((t) => Math.hypot(x - t.x, z - t.z) > 0.8) && !(nearShed(x, z, 0.9) || tankNah(x, z, 0.5)) && [GARD.heap, GARD.heap2].every((h) => !h || Math.hypot(x - h.x, z - h.z) > 0.9);
+    const free = gelBeet(x, z, 0.72, 0.42) && !BEDS.some((b) => Math.abs(b.x - x) < b.w / 2 + 0.75 && Math.abs(b.z - z) < b.d / 2 + 0.45) && GARD.trees.every((t) => Math.hypot(x - t.x, z - t.z) > 0.8) && !(nearShed(x, z, 0.9) || tankNah(x, z, 0.5)) && [GARD.heap, GARD.heap2].every((h) => !h || Math.hypot(x - h.x, z - h.z) > 0.9);
     if (free && (!best || Math.abs(x) + Math.abs(z) < Math.abs(best[0]) + Math.abs(best[1]))) best = [x, z];
   }
   if (best) { s.x = best[0]; s.z = best[1]; }
@@ -113,7 +113,8 @@ const bedBlocked = (s, self) => {
   const w = s.nx * CELL / 2, d = s.nz * CELL / 2;
   if (GARD.beds.some((o) => o !== self && o.id !== s.id && Math.abs(o.x - s.x) < w + (o.nx || 4) * CELL / 2 + 0.15 && Math.abs(o.z - s.z) < d + (o.nz || 3) * CELL / 2 + 0.15)) return true;
   if (GARD.trees.some((t) => Math.abs(t.x - s.x) < w + 0.3 && Math.abs(t.z - s.z) < d + 0.3)) return true;
-  if (Math.abs(GARD.shed.x - s.x) < w + shedDim().w / 2 + 0.25 && Math.abs(GARD.shed.z - s.z) < d + shedDim().d / 2 + 0.25) return true;
+  if (!jpHof() && Math.abs(GARD.shed.x - s.x) < w + shedDim().w / 2 + 0.25 && Math.abs(GARD.shed.z - s.z) < d + shedDim().d / 2 + 0.25) return true;
+  if (!gelBeet(s.x, s.z, w, d)) return true;
   return false;
 };
 const moveThing = (dr, x, z) => {
@@ -122,9 +123,14 @@ const moveThing = (dr, x, z) => {
   if (typeof dr.w === 'string') { const o = GARD[dr.w]; o.x = x; o.z = z; if (dr.w === 'shed') clampShed(o); else clampPt(o, 0.5); placeProps(); return; }
   const b = dr.w, s = b.spec, ox = s.x, oz = s.z; s.x = x; s.z = z; s.nx = b.nx; s.nz = b.nz; clampBed(s);
   if (bedBlocked(s, s)) { s.x = ox; s.z = oz; return; }
-  const dx = s.x - ox, dz = s.z - oz; if (!dx && !dz) return;
-  [b.box, b.top, b.rootBox, b.collarRing, b.roofM].forEach((o) => { o.position.x += dx; o.position.z += dz; });
-  b.cells.forEach((c) => [c.spr, c.topm, c.blob, c.stake].forEach((o) => { o.position.x += dx; o.position.z += dz; }));
+  const dx = s.x - ox, dz = s.z - oz; if (!dx && !dz) return; const dy = terraceY(s.x, s.z) - b.y0; b.y0 += dy; b.h += dy; // über die Terrassenkante hinweg
+  [b.box, b.top, b.rootBox, b.collarRing, b.roofM].forEach((o) => { o.position.x += dx; o.position.y += dy; o.position.z += dz; });
+  b.cells.forEach((c) => [c.spr, c.topm, c.blob, c.stake].forEach((o) => { o.position.x += dx; o.position.y += dy; o.position.z += dz; }));
   b.x = s.x; b.z = s.z;
 };
 const moveDone = (dr) => { const o = typeof dr.w === 'string' ? GARD[dr.w] : dr.w.spec; const nx = o.x, nz = o.z; if (nx === dr.x0 && nz === dr.z0) return; /* nur angetippt */ o.x = dr.x0; o.z = dr.z0; pushUndo(); o.x = nx; o.z = nz; applyGarden(false); goal('bauen'); };
+
+// ---- Wildschweinzaun (Ligurien): bauen und abbauen; Bild in 67b-wildschwein.js ----
+CMD.zaun = (an) => { pushUndo(); if (an) GARD.zaun = { y: st.year, d: today() }; else delete GARD.zaun; resim(); };
+ACT.zaun = () => { const an = !GARD.zaun; CMD.zaun(an); toast(an ? 'Der Zaun steht. Wildschweine kommen nicht mehr in den Garten.' : 'Der Zaun ist abgebaut.'); if (an && isCozy()) figDo({ x: 0, z: LAWN.z + LAWN.d / 2 - 0.5 }, 'kneel', sayV('boar_zaun'), heart); renderPanel(); };
+const zaunHtml = () => (REG.wild ? '<h3>Wildschweinzaun</h3><div class="note">' + (GARD.zaun ? 'Der Zaun steht: Wildschweine kommen nicht in die Beete.' : REG.wild.n + ': ' + REG.wild.t + ' Ein Zaun mit einem Draht dicht am Boden hält es sicher ab, ein Hund verscheucht es in gut der Hälfte der Nächte.') + '</div><div class="btnrow"><button class="btn ghost" data-act="zaun">' + (GARD.zaun ? 'Zaun abbauen' : 'Zaun bauen') + '</button></div>' : '');

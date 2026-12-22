@@ -14,34 +14,35 @@ REGDEF.jp = (S) => ({
     tankCrack: ' Das Fass hat einen Frostriss.',
     tank2Add: 'Zweites Fass aufstellen', tank2Del: 'Zweites Fass abbauen'
   },
-  // Eigener Tōhoku-Startgarten (kompaktes Bergdorf-Grundstück, 9,4 × 6,4 m):
+  // Eigener Tōhoku-Startgarten: Bauernhaus mit Veranda im Westen, im Osten ein Bach mit Brücke
+  // und dahinter ein Ufer mit Yuzubaum und Platz für mehr.
   // Kaki-Baum im Nordwesten, Yuzu im Nordosten, Ume im Südosten,
-  // dunkler Holzschuppen mit Kawara-Dach, Trittstein-Wege, Bambuszaun,
-  // Tee-Ecke im Westen und vier japanische Beete mit Daikon, Komatsuna, Edamame, Shiso & Negi.
+  // Vordach mit Kawara-Ziegeln, Trittstein-Wege,
+  // Tee-Ecke auf der Veranda und japanische Beete mit Daikon, Komatsuna, Edamame, Shiso & Negi.
   g0: () => ({
     name: '東北の畑',
-    lawn: { w: 14, d: 9 },
+    lawn: { w: 21.5, d: 9 },
     loc: 'komori',
     trees: [
-      Object.assign(kaki0(), { x: -1.4, z: -2.2 }),
-      Object.assign(yuzu0(), { x: 5.9, z: -1.6 })
+      Object.assign(kaki0(), { x: -2.65, z: -2.2 }),
+      Object.assign(yuzu0(), { x: 9.3, z: -2.2 })
     ],
     shed: {
-      x: -4.9, z: -0.6,
-      kit: { size: 'mittel', wall: 'holz', roof: 'sattel', cover: 'kawara', door: 'einfach', win: 'klein', col: { wall: '#b8784e', roof: '#3d6597', door: '#b8784e', frame: '#f5ebd2' }, solar: 0 }
+      x: -9.65, z: -0.2, // fest am Haus (schuppenAnsHaus)
+      kit: { size: 'mittel', wall: 'holz', roof: 'pult', cover: 'kawara', door: 'einfach', win: 'kein', col: { wall: '#d9ccb0', roof: '#3d6597', door: '#543222', frame: '#543222' }, solar: 0 }
     },
-    heap: { x: -6.1, z: 3.3 },
+    heap: { x: -7.35, z: 3.3 },
     paths: [
-      [-0.4, 1.3, 10.6, 0.7],
-      [-0.1, -1.0, 0.8, 4.3]
+      [0.95, 1.3, 19, 0.7], // von der Veranda über die Brücke
+      [-1.35, -1.0, 0.8, 4.3]
     ],
     beds: [
-      { id: 'I', name: '大根 & 小松菜', x: 1.6, z: -0.3, type: 'boden', h: 0.14, wc: 60, n0: 9, minr: 0.06, rows: ['ddddd', 'gg.gg', 'CC.DD'] },
-      { id: 'II', name: '枝豆 & 紫蘇', x: 3.9, z: -0.3, type: 'boden', h: 0.12, wc: 58, n0: 8, minr: 0.06, rows: ['yy.yy', 'ii.TT', 'bb.nn'] }
+      { id: 'I', name: '大根 & 小松菜', x: 0.35, z: -0.3, type: 'boden', h: 0.14, wc: 60, n0: 9, minr: 0.06, rows: ['ddddd', 'gg.gg', 'CC.DD'] },
+      { id: 'II', name: '枝豆 & 紫蘇', x: 2.65, z: -0.3, type: 'boden', h: 0.12, wc: 58, n0: 8, minr: 0.06, rows: ['yy.yy', 'ii.TT', 'bb.nn'] }
     ],
     deko: [
-      { id: 'dk_jp1', k: 'holzbank', x: 1.7, z: -3.75, y: 0.42, r: 0 },
-      { id: 'dk_jp2', k: 'metalltisch', x: 0.2, z: -3.75, y: 0.42, r: 0 }
+      { id: 'dk_jp1', k: 'holzbank', x: -9.8, z: -0.1, y: 0.32, r: 1 },
+      { id: 'dk_jp2', k: 'metalltisch', x: -9.75, z: -1.3, y: 0.32, r: 0 }
     ]
   }),
   // Tōhoku-Saatfenster: späte Schneeschmelze im April, feuchter Juni (Tsuyu), Daikon/Negi für den Herbst/Winter
@@ -103,21 +104,22 @@ REGDEF.jp = (S) => ({
     { k: 'segler', n: 'Mauersegler (アマツバメ)', p: regMon([5, 6, 7, 8], 0.35, 0), wo: 'luft', pt: 2, t: 'Kreist im Hochsommer hoch über den Reisfeldern.' }
   ],
   // Hütte: warmes Zedernholz, weißer Shikkui-Putz & schiefergraue Kawara-Ziegel
-  shedStyle: 'naya', // Bauart (SHEDSTIL)
+  // Seit Etappe F5 gibt es keinen freistehenden Schuppen: die Veranda am Haus übernimmt seine Aufgaben (wall: Holz der Dielen, frame: Pfosten, win: Geländer)
+  shedStyle: 'engawa', // Bauart (SHEDSTIL)
   shed: {
-    wall: ['holz', 'blech'], roof: ['sattel', 'pult'], cover: ['kawara', 'holz', 'well', 'trapez'], door: ['einfach'], win: ['kein', 'klein'],
+    wall: ['holz'], roof: ['pult'], cover: ['kawara', 'holz', 'well', 'trapez'], door: ['einfach', 'doppel'], win: ['kein', 'klein', 'gross'],
     col: {
-      wall: ['#b8784e', '#b8784e', '#543222', null],
+      wall: ['#d9ccb0', '#b8784e', '#543222', null],
       roof: ['#3d6597', '#543222', null],
-      door: ['#b8784e', '#b8784e', '#2b2422'],
-      frame: ['#f5ebd2', '#b8784e']
+      door: ['#543222', '#b8784e', '#2b2422'],
+      frame: ['#543222', '#b8784e', '#2b2422']
     },
-    kit: { wall: 'holz', roof: 'sattel', cover: 'kawara', door: 'einfach', win: 'klein', col: { wall: '#b8784e', roof: '#3d6597', door: '#b8784e', frame: '#f5ebd2' } }
+    kit: { wall: 'holz', roof: 'pult', cover: 'kawara', door: 'einfach', win: 'kein', col: { wall: '#d9ccb0', roof: '#3d6597', door: '#543222', frame: '#543222' } }
   },
-  view: { az: 225 }, // Startkamera: Blickrichtung mit freier Sicht auf die Beete
+  view: { az: 135 }, // Startkamera: Blickrichtung mit freier Sicht auf die Beete
   edge: 'keine',
   house: {
-    x: 0, w: 4.6, d: 1.55, porchD: 0.9, porchY: 0.24
+    kind: 'jp', w: 4.8, d: 1.7, porchD: 2.2, porchY: 0.32 // w, d: Haus in Bastelgröße (HOUSEM); porchD, porchY: Veranda in Metern
   },
   style: 'papier',
   // Farben (Etappe F3): Indigo, Kirschblüte, Zinnober und Holz
@@ -302,7 +304,7 @@ REGDEF.jp = (S) => ({
     pick: ['うわぁ、見事だごど！', 'とれたてが一番おいしい！', '今日の夕飯が楽しみ。'],
     pet_own: ['{x}、いい子だね〜。', '{x}、よく寝た？', '{x}、ゴロゴロ言ってるね。'],
     pet_dog: ['{x}、えらいね！', '{x}、おいで、よしよし。', '{x}、どこがかゆいの？'],
-    build_go: ['小屋づくりの続きをやろう。', '一歩ずつ進めよう。', 'トンカチと釘、よし始めよう。'],
+    build_go: ['縁側づくりの続きをやろう。', '一歩ずつ進めよう。', 'トンカチと釘、よし始めよう。'],
     build_wait: ['この天気じゃ待とうかな。', '今日は作業お休み。', '天気が良くなったら続けよう。'],
     build_done: ['できた！いい感じだね。', 'よし、完成。', 'しっかり建ったね。'],
     pet: ['よしよし、いい子だね。', 'もふもふで温かい〜。', 'また遊びにおいでね。'],
@@ -329,13 +331,16 @@ REGDEF.jp = (S) => ({
     deko: ['わぁ、素敵になった！', 'ぐっと居心地がよくなったね。', 'ここで飲むお茶は最高かも。'],
     pond: ['水辺があると涼しいね。', 'カエルさんも来るかな？', '空が映ってきれい。'],
     rinse: ['土をさっと洗い流そう。', 'ぴかぴかになった！', '手もさっぱり。'],
+    boar_schaden: ['わっ、イノシシが畑に！', 'こら、それはうちの野菜だよ！'],
+    boar_weg: ['イノシシが来たけど、帰っていったね。', 'ここには入れないよ。'],
+    boar_zaun: ['これでイノシシも入れないね。', '柵は地面すれすれに張らないとね。'],
     dig_corner: ['よし、ここで好きなだけ掘っていいよ！', '楽しそうだなぁ。', '畑の方はダメだよ〜。'],
     bath: ['鳥さんの水浴び場、完成！', 'みんな喜んでくれるかな。', 'お水をきれいにしておこう。'],
     bath_move: ['ここならもっと落ち着けるかな。', 'いい場所が見つかった。', '木陰で涼しいね。'],
     th_watch: ['風が気持ちいいな。', 'ゆっくり眺めていよう。', '静かな時間だね。'],
     jacke_an: ['カッパを着ていこう。', 'フードをかぶって、よし！', '雨具があれば平気だね。'],
     jacke_kalt: ['さむっ、上着を取ってこよう。', '今日は冷えるなぁ。', 'あったかい上着にしよう。'],
-    jacke_aus: ['上着は小屋にしまおう。', 'あぁ、暖かくなってきた。', '晴れて気持ちいい！'],
+    jacke_aus: ['上着は納戸にしまおう。', 'あぁ、暖かくなってきた。', '晴れて気持ちいい！'],
     rast_durst: ['あっ、水をあげなきゃ！', 'お水が待ってる、行ってくるね。'],
     follow_next: ['次は{x}を植えよう。'],
     free_spot: ['ここはまだ空いているよ。'],

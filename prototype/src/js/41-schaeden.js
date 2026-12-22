@@ -57,6 +57,21 @@ const ownCatDigs = () => {
   return out;
 };
 
+// Wildschwein (Regionsfeld wild): kommt in manchen Nächten im Herbst (Eicheln, weiche Erde) und seltener im Frühjahr und bricht den Boden nach
+// Wurzeln und Larven auf. Je Besuch ein Feld ganz, die Nachbarn zum Teil. Tage davor liegen Wühlspuren vor dem Garten. Ein Zaun hält es ab
+// (belegt: bodennaher Draht), ein Hund verscheucht es in etwa sechs von zehn Nächten (Größenordnung, geschätzt).
+const BOARWARN = 12, BOARHUND = 0.6;
+const boarDays = () => {
+  if (!REG.wild) return []; if (WX._boar) return WX._boar;
+  let s = (st.year * 53 + Object.keys(LOCS).indexOf(GARD.loc) * 19 + 5) % 2147483646 + 1; const r = () => { s = (s * 48271) % 2147483647; return s / 2147483647; }; r();
+  return (WX._boar = [[60, 130, 0.35], [240, 330, 0.75]].map(([a, b, p]) => ({ on: r() < p, d: a + Math.floor(r() * (b - a)), pick: r(), hund: r() })).filter((e) => e.on));
+};
+const boarVisits = () => boarDays().map((e) => {
+  const z = GARD.zaun, ab = z && (z.y < st.year || (z.y === st.year && z.d <= e.d)) ? 'zaun' : dogOn() && e.hund < BOARHUND ? 'hund' : '', cand = ab ? [] : cells.filter((c) => phaseOf(c, e.d)); if (!cand.length) return { d: e.d, ab, dig: [] };
+  const c = cand[Math.floor(e.pick * cand.length)], neb = c.nb.filter(([o, w]) => w < 1.2 && phaseOf(o, e.d)).map(([o]) => o);
+  return { d: e.d, ab, dig: [{ d: e.d, k: c.k, b: c.b.id, s: 0.6 }].concat(neb.map((o) => ({ d: e.d, k: o.k, b: o.b.id, s: 0.25 }))) };
+}).filter((v) => v.ab || v.dig.length);
+
 // Vogelfraß (Rolle beere): Amseln an reifen Erdbeeren, Stare an Kirschen. Ohne Schutz holen sie im Hausgarten grob ein Viertel
 // der Erdbeeren und ein Drittel der Kirschen (Größenordnung aus Gartenratgebern, noch zu prüfen).
 // Ein Netz hält bis auf wenige Prozent ab. Eine Vogelscheuche wirkt anfangs deutlich, aber Vögel gewöhnen sich:

@@ -281,10 +281,8 @@ test('Stromkarte: Verbraucher umstellen, Lichterkette und Abend im Garten', asyn
   expect(pw.order.indexOf('lights')).toBeLessThan(4);
   await page.click('#pwrBox [data-pw=eve]');
   await expect(page.locator('#eveBtn')).toBeVisible();
-  await page.waitForTimeout(1500);
-  expect(await page.evaluate(() => window.__api.tx((o) => o.eveK))).toBeGreaterThan(0.8);
+  await expect.poll(() => page.evaluate(() => window.__api.tx((o) => o.eveK)), { timeout: 15000 }).toBeGreaterThan(0.8);
   await page.click('#eveBtn');
-  await page.waitForTimeout(1500);
-  expect(await page.evaluate(() => window.__api.tx((o) => o.eveK))).toBeLessThan(0.2);
+  await expect.poll(() => page.evaluate(() => window.__api.tx((o) => o.eveK)), { timeout: 15000 }).toBeLessThan(0.2);
   expect(errors).toEqual([]);
 });

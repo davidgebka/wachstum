@@ -12,17 +12,18 @@ const artBilder = (arten, bau) => {
 };
 // Passt der Speicher an die Ostwand? Geprüft wird nur der Platz, den die neue Art zusätzlich braucht.
 const tankPasst = (k) => {
-  const M = tankMass(k); if (M.frei) return true; const cx = SHED.x + SHED.w / 2 + M.off, cz = SHED.z + 0.3, hw = M.hw + 0.05, hd = M.hd + 0.05, z0 = cz - hd - (GARD.tank2 ? 2 * M.hd + 0.1 : 0), z1 = cz + hd, x0 = cx - hw, x1 = cx + hw;
+  const M = tankMass(k); if (M.frei) return true; if (amHaus()) return SHED.w / 2 + M.off + M.hw - SHED.z - 0.2 < LAWN.d / 2 + 0.05;
+  const cx = SHED.x + SHED.w / 2 + M.off, cz = SHED.z + 0.3, hw = M.hw + 0.05, hd = M.hd + 0.05, z0 = cz - hd - (GARD.tank2 ? 2 * M.hd + 0.1 : 0), z1 = cz + hd, x0 = cx - hw, x1 = cx + hw;
   const hit = (x, z, a, b) => x + a > x0 && x - a < x1 && z + b > z0 && z - b < z1;
   return x1 < LAWN.x + LAWN.w / 2 && z0 > LAWN.z - LAWN.d / 2 && !BEDS.some((b) => hit(b.x, b.z, b.w / 2, b.d / 2)) && !GARD.trees.some((t) => hit(t.x, t.z, 0.15, 0.15)) && ![GARD.heap, GARD.heap2].some((h) => h && hit(h.x, h.z, 0.45, 0.45)) && !(GARD.pond && hit(GARD.pond.x, GARD.pond.z, pondWD()[0] / 2, pondWD()[1] / 2)) && !dekoList().some((o) => hit(o.x, o.z, 0.3, 0.3));
 };
 const artKarten = (kat, akt, frei, bilder, zusatz, geht) => '<div class="dekoGrid">' + Object.entries(kat).map(([k, A]) => { const ok = frei(k), da = k === akt, platz = geht(k);
-  return '<div class="dekoCard artCard' + (ok ? '' : ' lock') + '">' + (bilder[k] ? '<img src="' + bilder[k] + '" width="84" height="66" alt="">' : '') + '<div><b>' + esc(A.n) + '</b><small>' + esc(A.t) + zusatz(k, A) + (ok ? (platz ? '' : ' · Neben dem Schuppen ist dafür kein Platz.') : ' · Gesperrt: Ab Jahr 2') + '</small></div><button class="btn' + (da ? ' ghost' : '') + '" data-art="' + k + '"' + (da || !ok || !platz ? ' disabled' : '') + '>' + (da ? 'Steht da' : ok ? 'Aufstellen' : 'Gesperrt') + '</button></div>'; }).join('') + '</div>';
+  return '<div class="dekoCard artCard' + (ok ? '' : ' lock') + '">' + (bilder[k] ? '<img src="' + bilder[k] + '" width="84" height="66" alt="">' : '') + '<div><b>' + esc(A.n) + '</b><small>' + esc(A.t) + zusatz(k, A) + (ok ? (platz ? '' : ' · Daneben ist dafür kein Platz.') : ' · Gesperrt: Ab Jahr 2') + '</small></div><button class="btn' + (da ? ' ghost' : '') + '" data-art="' + k + '"' + (da || !ok || !platz ? ' disabled' : '') + '>' + (da ? 'Steht da' : ok ? 'Aufstellen' : 'Gesperrt') + '</button></div>'; }).join('') + '</div>';
 const artKap = (k) => { const A = TANKART[k]; return A.kap || (REG.waterCap || (GARD.ups && GARD.ups.tank500 ? 500 : TANK1)); };
 const tankDialog = () => {
   const b = artBilder(Object.keys(TANKART), (G, k) => tankModell(G, k));
   modal('<div class="kicker">Regenwasser</div><h2 id="dlgT">Regenspeicher wählen</h2><div class="note">Was drin ist, zieht mit um, soweit es passt. Größer heißt mehr Vorrat, aber es füllt sich nur so schnell, wie das Dach Regen liefert.</div>' + artKarten(TANKART, tankArtK(), tankFrei, b, (k) => ' · ' + artKap(k) + ' l', tankPasst),
-    (el) => el.querySelectorAll('[data-art]').forEach((q) => { q.onclick = () => { const k = q.dataset.art; dlgClose = null; dlg.close(); if (TANKART[k].frei) { tankPlaceStart(k); return; } CMD.tankArt(k); undoToast(TANKART[k].n + ' steht am Schuppen.'); }; }));
+    (el) => el.querySelectorAll('[data-art]').forEach((q) => { q.onclick = () => { const k = q.dataset.art; dlgClose = null; dlg.close(); if (TANKART[k].frei) { tankPlaceStart(k); return; } CMD.tankArt(k); undoToast(TANKART[k].n + ' steht ' + SHN().am + '.'); }; }));
 };
 const kompostDialog = () => {
   const b = artBilder(Object.keys(KOMPART), (G, k) => kompostModell(G, k));

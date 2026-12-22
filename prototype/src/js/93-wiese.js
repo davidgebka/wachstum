@@ -5,7 +5,11 @@ const SZWC = STYLE.g('szene'); // Farben der Szene im Stil-Paket (00d-stil-baute
 const MEAD = { s: 0.2, nx: 0, nz: 0, x0: 0, z0: 0, ok: null, cut: null, wear: null, key: '', n: 0, mesh: null, fl: null, ov: null, ovC: null, ovT: null, dirty: true, ovDirty: true, lastD: -1, chk: 0, jit: null };
 // Wachstum je Tag: im Winter nichts, im Mai und Juni am meisten
 const GROWC = {}; // je Standort und Kalender gemerkt
-const growCurve = () => { const S = SEAS(); if (GROWC.S === S) return GROWC.c; const c = new Float32Array(368), v0 = S.rasenWachsVon, v1 = S.rasenWachsEnde; for (let d = 1; d <= 367; d++) { const u = (d - v0) / (v1 - v0), r = u > 0 && u < 1 ? Math.pow(Math.sin(Math.PI * u), 1.2) * (d < S.rasenWachsMitte ? 1.15 : 0.9) : 0; c[d] = c[d - 1] + r; } GROWC.S = S; GROWC.c = c; return c; };
+// Wildkräuter am Mittelmeer (Regionsfeld wiese): treiben von Februar bis Anfang Juni, vertrocknen im Sommer und kommen mit dem Herbstregen etwas nach
+const kraut = () => REG.wiese === 'kraeuter';
+const KRAUT = { bluete: [75, 165], stroh: [165, 285], dicht: 0.5 }; // Blüte, dürre Zeit (Tag im Jahr), Anteil der bewachsenen Stellen
+const krautKurve = (() => { let c = null; return () => { if (c) return c; c = new Float32Array(368); const b = (d, a, e) => (d > a && d < e ? Math.pow(Math.sin(Math.PI * (d - a) / (e - a)), 1.2) : 0); for (let d = 1; d <= 367; d++) c[d] = c[d - 1] + b(d, 30, 160) + 0.35 * b(d, 270, 345); return c; }; })();
+const growCurve = () => { if (kraut()) return krautKurve(); const S = SEAS(); if (GROWC.S === S) return GROWC.c; const c = new Float32Array(368), v0 = S.rasenWachsVon, v1 = S.rasenWachsEnde; for (let d = 1; d <= 367; d++) { const u = (d - v0) / (v1 - v0), r = u > 0 && u < 1 ? Math.pow(Math.sin(Math.PI * u), 1.2) * (d < S.rasenWachsMitte ? 1.15 : 0.9) : 0; c[d] = c[d - 1] + r; } GROWC.S = S; GROWC.c = c; return c; };
 const growSince = (a, b) => { // Wachstum zwischen zwei fortlaufenden Tagen
   if (b <= a) return 0; const ya = Math.floor(a / 366), yb = Math.floor(b / 366), da = Math.min(366, a - ya * 366), db = Math.min(366, b - yb * 366);
   const GROW = growCurve(), at = (d) => { const i = Math.floor(d); return GROW[i] + (GROW[i + 1] - GROW[i]) * (d - i); };
@@ -22,52 +26,65 @@ const tuftGeo = (() => { // fünf schmale Halme, nach außen geneigt; Normalen n
 const tuftMat = new THREE.MeshLambertMaterial({ vertexColors: true });
 const flowGeo = new THREE.OctahedronGeometry(0.018, 0), flowMat = new THREE.MeshLambertMaterial({});
 const FLC = [SZWC.blumeWeiss, SZWC.blumeGelb, SZWC.blumeLila, SZWC.blumeRosa, SZWC.blumeWeiss];
-// Regionen ohne Rasen (REG.can.lawn: false, z. B. Ligurien): keine Wiese, kein Mähen, kein Grasschnitt
-const hasLawn = () => regCan('lawn');
+const KFLC = ['papier', 'ocker', 'terrakotta', 'meer', 'ocker'].map((n) => STYLE.topf[n]); // Kamille, Wucherblume, Mohn, Natternkopf
+// Regionen ohne Rasen und ohne Wildkräuter (REG.can.lawn: false, kein Feld wiese): keine Wiese, kein Mähen, kein Schnittgut
+const hasLawn = () => regCan('lawn') || kraut();
+const WTXT = () => (kraut() ? { tun: 'Wildkräuter sicheln', kurz: 'Sicheln', info: 'Nach der Blüte: Mulch für Beete und Kompost', fertig: 'Wildkräuter gesichelt.', hoch: 'Die Kräuter sind verblüht.', wahl: 'Sicheln oder als Samen für nächstes Jahr stehen lassen', gut: 'Kräuterschnitt', wo: 'im Boden', nach: 'Gesichelt' } : { tun: 'Rasen mähen', kurz: 'Mähen', info: 'Frischer Schnitt für Wiese und Kompost', fertig: 'Rasen gemäht.', hoch: 'Die Wiese ist hoch.', wahl: 'Mähen oder als Blumenwiese stehen lassen', gut: 'Grasschnitt', wo: 'im Rasen', nach: 'Gemäht' });
+// wächst hier etwas? Kräuter stehen lückig in Flecken; in Japan bleiben Veranda, Trittsteine, Bach und Brücke frei
+const wieseOk = (x, z, j) => (kraut() ? 0.5 + 0.28 * Math.sin(x * 1.9 + 0.7) * Math.sin(z * 2.3) + (j - 0.5) * 0.7 > 1 - KRAUT.dicht && !aufTreppe(x, z) && !gelSperre(x, z, gelKey()) : !jpHof() || (!(terraceY(x, z) > 0) && !imBach(x, z, 0.1)));
 const meadowBuild = () => {
   if (!hasLawn()) return;
-  buildGrid(); const bl = blockers(), bd = bareDiscs(Math.floor(st.day)), key = JSON.stringify([LAWN.w, LAWN.d, LAWN.z, bl, PATHR, bd]); if (key === MEAD.key && MEAD.mesh) return; MEAD.key = key;
+  buildGrid(); const bl = blockers(), bd = bareDiscs(Math.floor(st.day)), key = JSON.stringify([LAWN.w, LAWN.d, LAWN.z, bl, PATHR, bd, gelKey()]); if (key === MEAD.key && MEAD.mesh) return; MEAD.key = key;
   const s = MEAD.s; MEAD.x0 = LAWN.x - LAWN.w / 2 + s / 2; MEAD.z0 = LAWN.z - LAWN.d / 2 + s / 2; MEAD.nx = Math.max(1, Math.floor(LAWN.w / s)); MEAD.nz = Math.max(1, Math.floor(LAWN.d / s));
-  const N = MEAD.nx * MEAD.nz; MEAD.ok = new Uint8Array(N); MEAD.cut = new Float64Array(N); MEAD.wear = new Float32Array(N); MEAD.jit = new Float32Array(N * 4);
+  const N = MEAD.nx * MEAD.nz; MEAD.ok = new Uint8Array(N); MEAD.cut = new Float64Array(N); MEAD.wear = new Float32Array(N); MEAD.jit = new Float32Array(N * 4); MEAD.y = new Float32Array(N);
   let r = 11; const rnd = () => { r = (r * 16807) % 2147483647; return r / 2147483647; };
   for (let j = 0; j < MEAD.nz; j++) for (let i = 0; i < MEAD.nx; i++) {
     const q = j * MEAD.nx + i, x = MEAD.x0 + i * s, z = MEAD.z0 + j * s; for (let k = 0; k < 4; k++) MEAD.jit[q * 4 + k] = rnd();
-    MEAD.ok[q] = inLawn(x, z, 0.08) && !onPath(x, z) && !bl.some(([t, bx, bz, a, b]) => (t === 'r' ? Math.abs(x - bx) < a - 0.06 && Math.abs(z - bz) < b - 0.06 : Math.hypot(x - bx, z - bz) < a)) && !bd.some(([bx, bz, r]) => Math.hypot(x - bx, z - bz) < r) ? 1 : 0;
+    MEAD.y[q] = terraceY(x, z);
+    MEAD.ok[q] = inLawn(x, z, 0.08) && wieseOk(x, z, MEAD.jit[q * 4]) && !onPath(x, z) && !bl.some(([t, bx, bz, a, b]) => (t === 'r' ? Math.abs(x - bx) < a - 0.06 && Math.abs(z - bz) < b - 0.06 : Math.hypot(x - bx, z - bz) < a)) && !bd.some(([bx, bz, r]) => Math.hypot(x - bx, z - bz) < r) ? 1 : 0;
   }
   // gespeicherten Stand übernehmen, sonst: vor gut einer Woche zuletzt gemäht, mit etwas Streuung
   const now = absDay(), sv = st.meadow; let got = false;
   if (sv && sv.n === N) { const c = sv.c.split('.'), w = sv.w; if (c.length === N && w.length === N) { for (let q = 0; q < N; q++) { const v = parseInt(c[q], 36), u = parseInt(w[q], 36); MEAD.cut[q] = Number.isFinite(v) ? Math.min(now, sv.a + v / 10) : now - 9; MEAD.wear[q] = Number.isFinite(u) ? Math.min(1, u / 35) : 0; } got = true; } }
-  if (!got) for (let q = 0; q < N; q++) MEAD.cut[q] = now - 6 - MEAD.jit[q * 4] * 6;
+  if (!got) for (let q = 0; q < N; q++) MEAD.cut[q] = now - (kraut() ? 150 : 6) - MEAD.jit[q * 4] * 6;
   MEAD.n = 0; for (let q = 0; q < N; q++) MEAD.n += MEAD.ok[q]; MEAD.reach = null;
   if (MEAD.mesh) { scene.remove(MEAD.mesh); MEAD.mesh.dispose(); } if (MEAD.fl) { scene.remove(MEAD.fl); MEAD.fl.dispose(); }
   MEAD.mesh = new THREE.InstancedMesh(tuftGeo, tuftMat, MEAD.n * 2); MEAD.mesh.frustumCulled = false; scene.add(MEAD.mesh);
   MEAD.fl = new THREE.InstancedMesh(flowGeo, flowMat, MEAD.n); MEAD.fl.frustumCulled = false; scene.add(MEAD.fl);
   // Farbpuffer gleich anlegen: Das Material wurde mit Instanzfarben übersetzt, ohne Puffer bricht der erste Frame nach dem Neubau ab
   { const c = new Float32Array(Math.max(1, MEAD.n * 2) * 3); for (let i = 0; i < c.length; i += 3) { c[i] = 0.5; c[i + 1] = 0.66; c[i + 2] = 0.38; } MEAD.mesh.instanceColor = new THREE.InstancedBufferAttribute(c, 3); MEAD.fl.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(Math.max(1, MEAD.n) * 3).fill(1), 3); }
-  for (let q = 0, k = 0; q < N; q++) if (MEAD.ok[q]) { MEAD.fl.setColorAt(k, new THREE.Color(FLC[Math.floor(MEAD.jit[q * 4 + 3] * FLC.length)])); k++; }
+  for (let q = 0, k = 0; q < N; q++) if (MEAD.ok[q]) { MEAD.fl.setColorAt(k, new THREE.Color(wFlor()[Math.floor(MEAD.jit[q * 4 + 3] * FLC.length)])); k++; }
   // Trampelpfade: weiche, erdige Flecken unter dem Gras
   if (!MEAD.ovC) { MEAD.ovC = document.createElement('canvas'); MEAD.ovT = new THREE.CanvasTexture(MEAD.ovC); MEAD.ovT.magFilter = THREE.LinearFilter; MEAD.ovT.minFilter = THREE.LinearFilter; }
   MEAD.ovC.width = MEAD.nx; MEAD.ovC.height = MEAD.nz; MEAD.ovT.needsUpdate = true;
   if (MEAD.ov) { scene.remove(MEAD.ov); MEAD.ov.geometry.dispose(); }
-  MEAD.ov = new THREE.Mesh(new THREE.PlaneGeometry(MEAD.nx * s, MEAD.nz * s), new THREE.MeshLambertMaterial({ map: MEAD.ovT, transparent: true, depthWrite: false }));
+  MEAD.ov = new THREE.Mesh(new THREE.PlaneGeometry(MEAD.nx * s, MEAD.nz * s, 1, ligTerrace() ? MEAD.nz : 1), new THREE.MeshLambertMaterial({ map: MEAD.ovT, transparent: true, depthWrite: false }));
   MEAD.ov.rotation.x = -Math.PI / 2; MEAD.ov.position.set(MEAD.x0 - s / 2 + MEAD.nx * s / 2, 0.0015, MEAD.z0 - s / 2 + MEAD.nz * s / 2); scene.add(MEAD.ov);
+  { const tr = ligTerrace(); if (tr) { const P = MEAD.ov.geometry.attributes.position; for (let i = 0; i < P.count; i++) if (MEAD.ov.position.z - P.getY(i) <= tr.zEdge + 0.01) P.setZ(i, tr.ty + 0.002); } } // obere Terrasse liegt höher
   MEAD.dirty = true; MEAD.ovDirty = true;
 };
 const mObj = new THREE.Object3D(), mCol = new THREE.Color(), mGreen = new THREE.Color(SZWC.wieseGruen), mTall = new THREE.Color(SZWC.wieseHoch), mDry = new THREE.Color(SZWC.wieseDuerr);
+const mKraut = new THREE.Color(STYLE.topf.oliv), mKrautD = new THREE.Color(STYLE.topf.waldgruen), mStroh = new THREE.Color(STYLE.topf.sand), mStroh2 = new THREE.Color(STYLE.topf.lehm);
+const wFlor = () => (kraut() ? KFLC : FLC), wBluete = (dd) => (kraut() ? dd > KRAUT.bluete[0] && dd < KRAUT.bluete[1] : dd > seas('wieseBlueteVon') && dd < seas('wieseBlueteBis'));
+// Farbe eines Büschels: Gras hebt sich sanft vom Rasen ab; Kräuter sind im Frühjahr oliv bis dunkelgrün und im Sommer strohig
+const wFarbe = (c, base, H, w, j, dd) => {
+  if (kraut()) { const u = Math.min(1, Math.max(0, (dd - KRAUT.stroh[0] + 25) / 30)) * (dd < KRAUT.stroh[1] ? 1 : Math.max(0, 1 - (dd - KRAUT.stroh[1]) / 30)); c.copy(j < 0.35 ? mKrautD : mKraut).lerp(j < 0.5 ? mStroh : mStroh2, 0.9 * u); return c; }
+  c.copy(base).lerp(mGreen, 0.3 + 0.15 * H).multiplyScalar(0.98 + 0.12 * j); if (H > 0.55) c.lerp(mTall, (H - 0.55) * 0.9); if (w > 0.3) c.lerp(mDry, (w - 0.3) * 0.5); return c;
+};
 // Größe, Neigung und Farbe aller Büschel neu setzen (nur wenn sich etwas geändert hat)
 const meadowDraw = () => {
-  const now = absDay(), dd = Math.floor(st.day), s = MEAD.s, base = lawnMats[0].color, bloom = dd > seas('wieseBlueteVon') && dd < seas('wieseBlueteBis'), snow = wxNow.cover > 0.3;
-  const ruhig = !!(STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].wieseRuhig);
+  const now = absDay(), dd = Math.floor(st.day), s = MEAD.s, base = lawnMats[0].color, bloom = wBluete(dd), snow = wxNow.cover > 0.3, kr = kraut();
+  const ruhig = !kr && !!(STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].wieseRuhig);
   let k = 0, f = 0;
   for (let q = 0; q < MEAD.ok.length; q++) {
     if (!MEAD.ok[q]) continue;
-    const i = q % MEAD.nx, j = (q - i) / MEAD.nx, x = MEAD.x0 + i * s, z = MEAD.z0 + j * s, J = MEAD.jit, w = MEAD.wear[q], H = grassH(q, now), h = (0.014 + 0.12 * H) * (1 - 0.8 * w) * (snow ? 0.4 : 1);
+    const i = q % MEAD.nx, j = (q - i) / MEAD.nx, x = MEAD.x0 + i * s, z = MEAD.z0 + j * s, J = MEAD.jit, w = MEAD.wear[q], H = grassH(q, now), h = (0.014 + (kr ? 0.2 : 0.12) * H) * (1 - 0.8 * w) * (snow ? 0.4 : 1), y0 = MEAD.y[q];
     const edge = i <= 1 || j <= 1 || i >= MEAD.nx - 2 || j >= MEAD.nz - 2 || !MEAD.ok[q - 1] || !MEAD.ok[q + 1] || !MEAD.ok[q - MEAD.nx] || !MEAD.ok[q + MEAD.nx];
     const edgeFade = Math.max(0, Math.min(1, (H - 0.46) / 0.14));
     const keepTuft = !ruhig || (w < 0.25 && ((edge && H > 0.46) || (H > 0.56 && J[q * 4 + 3] < 0.14)));
     for (let t = 0; t < 2; t++) {
       const jx = (J[q * 4 + t] - 0.5) * s * 0.9, jz = (J[q * 4 + 1 + t] - 0.5) * s * 0.9;
-      mObj.position.set(x + jx, 0, z + jz); mObj.rotation.set(w * 0.9 * (J[q * 4 + 2] - 0.5), J[q * 4 + 2] * 6.28 + t, w * 0.9 * (J[q * 4 + 3] - 0.5));
+      mObj.position.set(x + jx, y0, z + jz); mObj.rotation.set(w * 0.9 * (J[q * 4 + 2] - 0.5), J[q * 4 + 2] * 6.28 + t, w * 0.9 * (J[q * 4 + 3] - 0.5));
       const useT = !ruhig || t === 0 || (edge && H > MOWH);
       if (keepTuft && useT) {
         const edgeBoost = ruhig && edge ? 1.28 * edgeFade : 1;
@@ -75,10 +92,10 @@ const meadowDraw = () => {
         mObj.scale.set(wSc, h * (0.8 + 0.4 * J[q * 4 + t]) * edgeBoost, wSc);
       } else mObj.scale.setScalar(0.0001);
       mObj.updateMatrix(); MEAD.mesh.setMatrixAt(k, mObj.matrix);
-      mCol.copy(base).lerp(mGreen, 0.3 + 0.15 * H).multiplyScalar(0.98 + 0.12 * J[q * 4 + 3 - t]); if (H > 0.55) mCol.lerp(mTall, (H - 0.55) * 0.9); if (w > 0.3) mCol.lerp(mDry, (w - 0.3) * 0.5); MEAD.mesh.setColorAt(k, mCol); k++;
+      wFarbe(mCol, base, H, w, J[q * 4 + 3 - t], dd); MEAD.mesh.setColorAt(k, mCol); k++;
     }
     const on = bloom && H > 0.5 && w < 0.3 && J[q * 4 + 2] < (ruhig ? (edge ? 0.16 : 0.08) : 0.2) + (H - 0.5) * (ruhig ? 0.22 : 0.5);
-    mObj.position.set(x + (J[q * 4] - 0.5) * s * 0.9, h * 0.95, z + (J[q * 4 + 1] - 0.5) * s * 0.9); mObj.rotation.set(0, 0, 0); mObj.scale.setScalar(on ? 0.8 + 0.5 * J[q * 4 + 1] : 0.0001); mObj.updateMatrix(); MEAD.fl.setMatrixAt(f++, mObj.matrix);
+    mObj.position.set(x + (J[q * 4] - 0.5) * s * 0.9, y0 + h * 0.95, z + (J[q * 4 + 1] - 0.5) * s * 0.9); mObj.rotation.set(0, 0, 0); mObj.scale.setScalar(on ? 0.8 + 0.5 * J[q * 4 + 1] : 0.0001); mObj.updateMatrix(); MEAD.fl.setMatrixAt(f++, mObj.matrix);
   }
   MEAD.mesh.instanceMatrix.needsUpdate = true; if (MEAD.mesh.instanceColor) MEAD.mesh.instanceColor.needsUpdate = true; MEAD.fl.instanceMatrix.needsUpdate = true; if (MEAD.fl.instanceColor) MEAD.fl.instanceColor.needsUpdate = true;
   MEAD.dirty = false; MEAD.kDirty = true;
@@ -156,11 +173,11 @@ const startMow = () => {
   if (!isCozy()) { if (!MEAD.mesh) meadowBuild(); }
   if (!MEAD.mesh) return false;
   const h0 = meadowAvg();
-  if (!isCozy() || st.speed >= 1) { mowAll(); renderPanel(); if (!isCozy()) toast('Rasen gemäht.'); grassDone(h0); return true; }
+  if (!isCozy() || st.speed >= 1) { mowAll(); renderPanel(); if (!isCozy()) toast(WTXT().fertig); grassDone(h0); return true; }
   FIG.ia = null; FIG.mow = mowLanes(); FIG.mowH0 = h0; FIG.mowFix = 0; FIG.mowSkip = new Set(); if (MEAD.reach) MEAD.reach.fill(-2); if (st.lvl !== 'garden') goGarden();
   return true;
 };
 const MOWH = 0.55; // ab dieser mittleren Höhe schlägt die Figur das Mähen vor
-const mowCard = () => (isCozy() && MEAD.mesh && !FIG.mow && meadowAvg() > MOWH ? '<div class="czCard mow"><span class="czIco">' + mowIco + '</span><p>Die Wiese ist hoch.<small>Mähen oder als Blumenwiese stehen lassen</small></p><button class="czGo" data-act="czMow">Mähen</button></div>' : '');
+const mowCard = () => (isCozy() && MEAD.mesh && !FIG.mow && meadowAvg() > MOWH && (!kraut() || (st.day > KRAUT.bluete[1] && st.day < 300)) ? '<div class="czCard mow"><span class="czIco">' + mowIco + '</span><p>' + WTXT().hoch + '<small>' + WTXT().wahl + '</small></p><button class="czGo" data-act="czMow">' + WTXT().kurz + '</button></div>' : '');
 const mowIco = '<svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path d="M4 26c2-6 3-12 3-16M9 26c1-5 3-9 6-12M14 26c0-4 1-8 1-13M19 26c1-5 3-8 6-10M24 26c0-3 1-6 3-8" stroke="' + UIC.iconGras + '" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="15" cy="12" r="2.4" fill="' + UIC.iconBluete + '"/><circle cx="25" cy="15" r="2" fill="' + UIC.iconWeiss + '"/></svg>';
 ACT.czMow = () => { if (startMow()) renderPanel(); };

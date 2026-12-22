@@ -15,8 +15,51 @@ const dachDecke = (T, M, L, B, cover, c) => {
   else if (cover === 'faser') reihen(0.55, 0.9); else if (cover === 'ardesia') reihen(0.26, 0.34); else if (cover === 'holz') reihen(0.2, 0.17); else reihen(0.21, 0.33); // Platten, Schiefer, Holz- und Bitumenschindeln
   T.vor = null;
 };
+// Regenkette (Kusari-doi) aus Kupferkelchen: vom Rinnenende tr zum Speicher; steht der Speicher frei, endet sie über einem Stein
+const regenkette = (T, W, tr, rinne) => {
+  const Tk = tankMass(), zz = 0.3, kx = Tk.frei ? tr[0] : W / 2 + Tk.off, zy = Tk.frei ? 0.02 : Tk.h + 0.03;
+  if (Math.abs(tr[0] - kx) + Math.abs(tr[2] - zz) > 0.02) T.stab(tr, [kx, tr[1] - 0.04, zz], 0.035, rinne); for (let y = tr[1] - 0.14; y > zy; y -= 0.13) T.rund(0.05, 0.022, 0.08, 8, y % 0.26 > 0.13 ? FT.lehm : FT.bronze, kx, y, zz);
+  T.stab([kx, tr[1], zz], [kx, zy, zz], 0.007, FT.dunkelholz, 4); if (Tk.frei) T.rund(0.2, 0.17, 0.08, 10, FT.schiefer, kx, 0.04, zz);
+};
+// Schneelage auf einer Dachfläche: unsichtbar, bis Schnee liegt (schneeTick, 63-wetter.js)
+const dachSchnee = (G, M, L, B) => { const m = new THREE.Mesh(new THREE.BoxGeometry(L * 0.98, 0.07, B * 0.98), new THREE.MeshLambertMaterial({ color: FT.schnee })); m.applyMatrix4(M.clone().multiply(new THREE.Matrix4().makeTranslation(L / 2, 0.1, 0))); m.userData.own = 1; m.userData.schnee = 1; m.visible = false; G.add(m); };
+// Veranda (Engawa) am Haus: Dielen auf Steinen, Pfosten, Vordach, Schiebetüren an der Hauswand, Schrank für das Werkzeug. Hinten (-z) steht das Haus.
+const engawaBuild = (G, kit, S) => {
+  const W = S.w, D = S.d, T = bauTeile(G), solar = [], hx = (c) => (typeof c === 'number' ? '#' + c.toString(16).padStart(6, '0') : c), pY = 0.32, fz = D / 2, yE = S.h, yW = yE + 0.42;
+  const holz = kit.col.wall || FT.bronze, dach = kit.col.roof || SHEDCOVER[kit.cover].c, tuer = kit.col.door, pf = kit.col.frame || FT.holz, stein = FT.schiefer, uz = 0.42, ue = 0.25;
+  const glas = (w, h, d, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), matFarbe(FT.papier)); m.position.set(x, y, z); m.userData.own = 1; m.userData.winGlow = 1; G.add(m); };
+  const n = Math.max(2, Math.round(W / 2)), px = (i) => -W / 2 + 0.08 + i * (W - 0.16) / n, V = veranda(), stufe = V ? V.stufen.map((z) => (V.z0 + V.z1) / 2 - z) : [0], frei = (x) => stufe.some((s) => Math.abs(s - x) < 0.62);
+  // Dielen, Rahmen, Fundamentsteine, Trittsteine
+  const nd = 9, b = D / nd; for (let i = 0; i < nd; i++) T.kasten(W, 0.05, b - 0.014, i % 3 === 1 ? holz + '|0.92' : holz, 0, pY - 0.025, -fz + (i + 0.5) * b);
+  T.kasten(W, 0.1, 0.09, pf, 0, pY - 0.1, fz - 0.06); T.kasten(W - 0.1, 0.02, D - 0.1, FT.tinte, 0, 0.01, 0);
+  for (let i = 0; i <= n; i++) { T.rund(0.12, 0.14, 0.1, 8, stein, px(i), 0.05, fz - 0.08); T.kasten(0.1, pY - 0.12, 0.1, pf, px(i), pY / 2, fz - 0.08); }
+  stufe.forEach((x) => { T.geo(new THREE.DodecahedronGeometry(0.36, 0).scale(1.05, 0.25, 0.62), stein, x, pY / 2 - 0.08, fz + 0.24); T.kasten(0.62, 0.05, 0.36, stein + '|1.08', x, pY / 2 - 0.015, fz + 0.24); });
+  // Pfosten, Balken, Sparren
+  for (let i = 0; i <= n; i++) { if (i === 0 || i === n || !frei(px(i))) T.kasten(0.11, yE - pY, 0.11, pf, px(i), pY + (yE - pY) / 2, fz - 0.08); }
+  T.kasten(W + 0.1, 0.13, 0.1, pf, 0, yE - 0.03, fz - 0.08); T.kasten(W, 0.1, 0.08, pf, 0, yW - 0.1, -fz + 0.05);
+  // Vordach mit Rinne und Regenkette zum Speicher
+  const lauf = D + uz, ang = Math.atan2(yW - yE, D), L = lauf / Math.cos(ang), B = W + 2 * ue, M = new THREE.Matrix4().compose(new THREE.Vector3(0, yW + 0.04, -fz), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, -Math.PI / 2, -ang, 'YXZ')), new THREE.Vector3(1, 1, 1));
+  T.vor = M; for (let i = 0; i <= n * 2; i++) T.kasten(L, 0.07, 0.06, pf, L / 2, -0.06, -W / 2 + 0.05 + i * (W - 0.1) / (n * 2)); T.vor = null; dachDecke(T, M, L, B, kit.cover, dach); dachSchnee(G, M, L, B);
+  T.vor = M; [-1, 1].forEach((s) => T.kasten(L, 0.12, 0.035, pf, L / 2, -0.01, s * B / 2)); T.vor = null;
+  const yT = yW + 0.04 - lauf * Math.tan(ang), rz = fz + uz + 0.04; T.rund(0.055, 0.055, B + 0.1, 8, FT.holz, 0, yT - 0.03, rz, 0, 0, Math.PI / 2); regenkette(T, W, [B / 2 + 0.05, yT - 0.03, rz], FT.holz);
+  for (let q = 0; q < kit.solar; q++) { const al = matFarbe(hx(SHBC.alu)), m = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.04, 0.78), [al, al, new THREE.MeshLambertMaterial({ color: SHBC.solarPlatte, map: solarTex }), al, al, al]); m.applyMatrix4(M.clone().multiply(new THREE.Matrix4().makeTranslation(L * 0.52, 0.12, (q - (kit.solar - 1) / 2) * 0.92))); m.userData.own = 1; G.add(m); solar.push(m); }
+  // Schiebetüren an der Hauswand: Papier (Shoji) oder Holzläden (Amado), einer steht offen
+  const tb = Math.min(W - 2.3, 5.2), th = 1.78, np = Math.max(2, Math.round(tb / 0.9)), tw = tb / np, tx = Math.min(0.45, (W - tb) / 2 - 0.2), zt = -fz + 0.05;
+  T.kasten(tb + 0.14, 0.09, 0.12, pf, tx, pY + th + 0.05, zt); T.kasten(tb + 0.14, 0.04, 0.12, pf, tx, pY + 0.02, zt); T.kasten(tb, th, 0.02, FT.tinte, tx, pY + th / 2, zt - 0.05);
+  for (let i = 0; i < np; i++) { const offen = i === 1, x = tx - tb / 2 + (i + 0.5 - (offen ? 0.72 : 0)) * tw, z = zt + (i % 2 ? 0.03 : 0), y = pY + 0.04;
+    if (kit.door === 'doppel') { if (offen) glas(tw, th, 0.014, tx - tb / 2 + 1.5 * tw, y + th / 2, zt - 0.03); /* hinter dem offenen Laden das Papierfenster */ T.kasten(tw, th, 0.03, tuer, x, y + th / 2, z); [0.15, 0.5, 0.85].forEach((f) => T.kasten(tw, 0.06, 0.04, tuer + '|0.78', x, y + th * f, z)); for (let q = 1; q < 5; q++) T.kasten(0.012, th, 0.034, tuer + '|0.7', x - tw / 2 + q * tw / 5, y + th / 2, z); continue; }
+    T.kasten(tw, th * 0.24, 0.03, tuer, x, y + th * 0.12, z); glas(tw - 0.04, th * 0.76, 0.014, x, y + th * 0.62, z);
+    [-1, 1].forEach((s) => T.kasten(0.045, th, 0.036, tuer, x + s * (tw / 2 - 0.022), y + th / 2, z)); [-1 / 6, 1 / 6].forEach((s) => T.kasten(0.014, th * 0.76, 0.03, tuer, x + s * tw, y + th * 0.62, z)); [0.24, 0.43, 0.62, 0.81, 0.985].forEach((f) => T.kasten(tw, f > 0.9 || f < 0.3 ? 0.045 : 0.014, 0.03, tuer, x, y + th * f, z)); }
+  // Werkzeugschrank am linken Ende
+  { const cx = -W / 2 + 0.45, cz = -fz + 0.35, ch = 1.62; T.kasten(0.8, ch, 0.55, holz + '|0.86', cx, pY + ch / 2, cz); T.kasten(0.88, 0.05, 0.63, pf, cx, pY + ch + 0.02, cz); [-1, 1].forEach((s) => { T.kasten(0.37, ch - 0.12, 0.03, tuer, cx + s * 0.19, pY + ch / 2, cz + 0.285); T.kasten(0.03, 0.12, 0.03, FT.tinte, cx + s * 0.05, pY + ch * 0.52, cz + 0.31); }); }
+  // Geländer: an den Seiten oder rundum, mit Lücken an den Trittsteinen
+  const gel = (ax, az, bx, bz) => { const l = Math.hypot(bx - ax, bz - az), m = Math.max(1, Math.round(l / 0.3)); T.stab([ax, pY + 0.68, az], [bx, pY + 0.68, bz], 0.035, pf); T.stab([ax, pY + 0.16, az], [bx, pY + 0.16, bz], 0.022, pf); for (let i = 0; i <= m; i++) T.kasten(0.03, 0.66, 0.03, pf, ax + (bx - ax) * i / m, pY + 0.34, az + (bz - az) * i / m); };
+  if (kit.win !== 'kein') [-1, 1].forEach((s) => gel(s * (W / 2 - 0.05), s < 0 ? -fz + 0.7 : -fz + 0.1, s * (W / 2 - 0.05), fz - 0.08));
+  if (kit.win === 'gross') { const gr = [-W / 2 + 0.05].concat(stufe.slice().sort((a, c) => a - c).flatMap((s) => [s - 0.55, s + 0.55]), [W / 2 - 0.05]); for (let i = 0; i < gr.length; i += 2) if (gr[i + 1] - gr[i] > 0.25) gel(gr[i], fz - 0.08, gr[i + 1], fz - 0.08); }
+  T.fertig(); G.userData.top = yW + 0.1; G.userData.solar = solar; return { W, D, H: yE, top: yW + 0.1 };
+};
 const shedBuild = (G, kit, fein) => {
-  teileWeg(G); G.scale.setScalar(fein || 1);
+  teileWeg(G); G.scale.setScalar(fein || 1); if (stilOf(kit) === 'engawa') return engawaBuild(G, kit, shedDim(kit));
   const S = shedDim(kit), W = S.w, D = S.d, H = S.h, stil = stilOf(kit), T = bauTeile(G), solar = [], fz = D / 2;
   const rust = stil === 'rustico', naya = stil === 'naya', holzTon = FT.bronze;
   const hx = (c) => (typeof c === 'number' ? '#' + c.toString(16).padStart(6, '0') : c), wand = kit.col.wall || hx({ holz: SHBC.wandHolz, blech: SHBC.wandBlech, stein: SHBC.wandPutz }[kit.wall]), dach = kit.col.roof || SHEDCOVER[kit.cover].c, rahmen = kit.col.frame, tuer = kit.col.door;
@@ -79,7 +122,7 @@ const shedBuild = (G, kit, fein) => {
   if (kit.roof === 'sattel') {
     const a = W / 2 + F.ue, r = F.steig * W * a / (W / 2), L = Math.hypot(a, r) + 0.03, ang = Math.atan2(r, a), B = D + 2 * F.uz, yE = oy - F.ue * Math.tan(ang), yF = yE + r;
     const g = new THREE.ExtrudeGeometry(new THREE.Shape([new THREE.Vector2(-W / 2, 0), new THREE.Vector2(W / 2, 0), new THREE.Vector2(0, yF - oy)]), { depth: D, bevelEnabled: false }); T.geo(g, naya && kit.wall === 'holz' ? rahmen : wand, 0, oy, -D / 2);
-    [1, -1].forEach((s) => { dachDecke(T, Mx(0, yF, 0, s > 0 ? 0 : Math.PI, -ang), L, B, kit.cover, dach);
+    [1, -1].forEach((s) => { dachDecke(T, Mx(0, yF, 0, s > 0 ? 0 : Math.PI, -ang), L, B, kit.cover, dach); dachSchnee(G, Mx(0, yF, 0, s > 0 ? 0 : Math.PI, -ang), L, B);
       if (!rust) [-1, 1].forEach((q) => T.kasten(L, 0.13, 0.035, naya ? balken : rahmen, s * a / 2, (yE + yF) / 2 - 0.02, q * B / 2, 0, 0, -s * ang)); // Ortgang
       T.rund(0.055, 0.055, B, 8, rinne, s * (a + 0.05), yE - 0.02, 0, Math.PI / 2); });
     if (naya) { T.kasten(0.2, 0.12, B + 0.04, dach + '|0.8', 0, yF + 0.07, 0); T.rund(0.07, 0.07, B + 0.1, 8, dach + '|0.65', 0, yF + 0.15, 0, Math.PI / 2); [-1, 1].forEach((q) => T.kasten(0.26, 0.24, 0.06, dach + '|0.6', 0, yF + 0.12, q * (B / 2 + 0.05))); [-1, 1].forEach((q) => T.kasten(0.12, yF - oy - 0.05, 0.05, balken, 0, oy + (yF - oy) / 2, q * (D / 2 + 0.02))); }
@@ -90,14 +133,14 @@ const shedBuild = (G, kit, fein) => {
   } else {
     const flach = kit.roof === 'flach', hi = flach ? 0.09 : 0.3 * D * (rust ? 0.75 : 1) + 0.05, uz = flach ? 0.12 : F.uz, ux = flach ? 0.12 : Math.min(F.ue, 0.4), lauf = D + 2 * uz, stg = hi / D, ang = Math.atan(stg), yF = oy + hi + uz * stg, L = Math.hypot(lauf, lauf * stg), M = Mx(0, yF + 0.02, -D / 2 - uz, -Math.PI / 2, -ang), B = W + 2 * ux;
     const g = new THREE.ExtrudeGeometry(new THREE.Shape([new THREE.Vector2(-D / 2, 0), new THREE.Vector2(D / 2, 0), new THREE.Vector2(D / 2, hi), new THREE.Vector2(-D / 2, 0.005)]), { depth: W, bevelEnabled: false }); g.rotateY(Math.PI / 2); T.geo(g, naya && kit.wall === 'holz' ? rahmen : wand, -W / 2, oy, 0);
-    dachDecke(T, M, L, B, kit.cover, dach); [-1, 1].forEach((s) => { T.vor = M; T.kasten(L, 0.12, 0.035, naya ? balken : rust ? FT.sand : rahmen, L / 2, -0.01, s * B / 2); T.vor = null; });
+    dachDecke(T, M, L, B, kit.cover, dach); dachSchnee(G, M, L, B); [-1, 1].forEach((s) => { T.vor = M; T.kasten(L, 0.12, 0.035, naya ? balken : rust ? FT.sand : rahmen, L / 2, -0.01, s * B / 2); T.vor = null; });
     const yT = yF - lauf * stg; T.rund(0.055, 0.055, B, 8, rinne, 0, yT - 0.02, D / 2 + uz + 0.05, 0, 0, Math.PI / 2);
     for (let q = 0; q < kit.solar; q++) modul(M.clone().multiply(Mx(L * 0.5, 0, 0, Math.PI / 2, 0)), Math.max(-W / 2 + 0.4, Math.min(W / 2 - 0.4, (q - (kit.solar - 1) / 2) * 0.86)), 0, 0);
     top = yF + 0.08; trx = W / 2 + 0.06; tr_y = yT - 0.02; trz = D / 2 + uz + 0.05;
   }
   // ---- Fallrohr zum Speicher (Japan: Regenkette aus Kupferkelchen); steht der Speicher frei, geht es in die Erde ----
   const Tk = tankMass(), zx = Tk.frei ? W / 2 + 0.3 : W / 2 + Tk.off, zy = Tk.frei ? 0.02 : Tk.h + 0.03, zz = 0.3;
-  if (naya) { const kx = Tk.frei ? trx : zx; if (Math.abs(trx - kx) + Math.abs(trz - zz) > 0.02) T.stab([trx, tr_y, trz], [kx, tr_y - 0.04, zz], 0.035, rinne); for (let y = tr_y - 0.14; y > zy; y -= 0.13) T.rund(0.05, 0.022, 0.08, 8, y % 0.26 > 0.13 ? FT.lehm : FT.bronze, kx, y, zz); T.stab([kx, tr_y, zz], [kx, zy, zz], 0.007, FT.dunkelholz, 4); if (Tk.frei) T.rund(0.2, 0.17, 0.08, 10, FT.schiefer, kx, 0.04, zz); }
+  if (naya) regenkette(T, W, [trx, tr_y, trz], rinne);
   else { const px = W / 2 + 0.07, c = FT.schiefer, ym = tr_y - 0.32; T.stab([trx, tr_y, trz], [px, ym, trz], 0.036, c); if (trz !== zz) T.stab([px, ym, trz], [px, ym - 0.05, zz], 0.036, c); const yk = Math.min(ym - 0.08, zy + 0.22); T.stab([px, ym, zz], [px, Tk.frei ? 0 : yk, zz], 0.036, c); if (!Tk.frei) T.stab([px, yk, zz], [zx - Math.max(0, Tk.hw - 0.24), zy - 0.02, zz], 0.036, c); }
   T.fertig(); G.userData.top = top; G.userData.solar = solar;
   return { W, D, H: y0 + H, top };
@@ -105,7 +148,7 @@ const shedBuild = (G, kit, fein) => {
 const shedBody = new THREE.Group(); shedG.add(shedBody);
 const shedApply = () => {
   const k = kitOf(), r = shedBuild(shedBody, k); Object.assign(SHED, { w: r.W, d: r.D, h: r.H, top: r.top });
-  potG.position.set(-r.W / 2 + 0.12, 0, r.D / 2 + (stilOf(k) === 'naya' ? 0.75 : 0.28));
+  if (amHaus()) potG.position.set(-r.W / 2 + 0.2, 0, r.D / 2 + 0.3); else potG.position.set(-r.W / 2 + 0.12, 0, r.D / 2 + (stilOf(k) === 'naya' ? 0.75 : 0.28));
   FADERS[3].mats = fadeMats(shedG); FADERS[3].fade = 1; FADERS[3].shown = null;
   return r;
 };
@@ -115,5 +158,5 @@ const shedApply = () => {
 const shedSock = (k) => ({ kl: [-SHED.w / 2 - 0.12, SHED.h - 0.04, SHED.d / 2 + 0.34], kr: [SHED.w / 2 + 0.12, SHED.h - 0.04, SHED.d / 2 + 0.34], kb: [-SHED.w / 2, SHED.h, SHED.d / 2 + 0.34], hl: [-SHED.w / 2, SHED.h, -SHED.d / 2 - 0.1], hr: [SHED.w / 2, SHED.h, -SHED.d / 2 - 0.1], hn: [SHED.w / 2 - 0.8, 0.55, SHED.d / 2] })[k]; // hn: Wasserhahn an der Vorderwand rechts, unter der Werkzeugwand
 const shedPt = (k) => { const [lx, ly, lz] = shedSock(k); return new THREE.Vector3(lx, ly, lz).applyAxisAngle(new THREE.Vector3(0, 1, 0), shedAngle()).add(new THREE.Vector3(SHED.x, 0, SHED.z)); };
 let shedKey = '';
-const shedTick = () => { const key = JSON.stringify([kitOf(), tankArtK(), !!(GARD.ups && GARD.ups.tank500)]); if (key === shedKey) return; shedKey = key; shedApply(); if (typeof placeProps === 'function') placeProps(); };
+const shedTick = () => { const key = JSON.stringify([kitOf(), shedDim(), amHaus() && veranda().stufen, tankArtK(), !!(GARD.ups && GARD.ups.tank500)]); if (key === shedKey) return; shedKey = key; shedApply(); if (typeof placeProps === 'function') placeProps(); };
 shedTick();

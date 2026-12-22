@@ -78,6 +78,7 @@ const SCHEMA = {
   birds: { g: 'Tiere', pf: 'alle', f: liste(obj({ k: P.text, n: P.text, p: liste(zahl(0, 1), 12), wo: eins('boden', 'sitz', 'stamm', 'luft'), pt: zahl(1, 3), t: P.text }, true), 15), t: 'Mindestens 15 Vogelarten mit Monatskurve und Rollen `wurm`, `laus`, `beere`' },
   birdCalls: { g: 'Tiere', pf: 'live', eigen: 1, f: liste((c) => P.text(typeof c === 'string' ? c : c.k), 4), t: 'Vogelstimmen aus `CALLK`' },
   fauna: { g: 'Tiere', pf: 'live', eigen: 1, f: werte(obj({ k: P.text, n: P.text, t: P.text }, true)), t: 'Wildtiere nach Rolle (`schnecke`, `mauer`, `laut` …)' },
+  wild: { g: 'Tiere', pf: 'frei', eigen: 1, f: obj({ k: P.text, n: P.text, t: P.text }), t: 'Seltener Besuch, der Beete umgräbt (`41-schaeden.js`, `67b-wildschwein.js`); fehlt das Feld, kommt keiner' },
   cats: { g: 'Tiere', pf: 'live', eigen: 1, f: liste(obj({ id: P.text, n: P.text, fell: P.text, ch: P.text, dig: zahl(0, 3), p: zahl(1, 100), t: P.text }), 1), t: 'Nachbarskatzen, die zu Besuch kommen' },
   pets: { g: 'Tiere', pf: 'live', eigen: 1, f: obj({ arten: eindeutig(liste(eins(...TIERE), 1)), start: liste(tier), def: werte((v) => (v && P.text(v.n) === '' ? '' : 'n fehlt')), names: werte(NAMEN), 'besuch?': eindeutig(liste(eins(...TIERE))) }), t: 'Haustiere: erlaubte `arten`, Startliste, Voreinstellung, Namenslisten je Art, `besuch` = erlaubte Besuchstiere' },
   // Figur
@@ -87,8 +88,9 @@ const SCHEMA = {
   pause: { g: 'Figur', pf: 'live', eigen: 1, f: obj({ n: P.text, kopf: P.text, ort: liste(P.text, 1), heiss: liste(P.text, 1), regen: liste(P.text, 1), schatten: zahl(10, 45), dauer: spanne(5, 300), essen: liste(P.text, 1), trinken: liste(P.text, 1), sprueche: liste(P.text, 3) }), t: 'Pause: Orte, Essen und Trinken (`RASTDRAW`), Dauer, Sprüche' },
   // Bauten und Ausstattung
   shed: { g: 'Bauten', pf: 'live', eigen: 1, f: obj({ wall: liste(P.text, 1), roof: liste(P.text, 1), cover: liste(P.text, 1), door: liste(P.text, 1), win: liste(P.text, 1), col: werte(liste((c) => (c === null ? '' : P.farbe(c)), 1)), 'kit?': (v) => P.text(v.wall) }), t: 'Baukasten der Hütte: erlaubte Teile, Farben, Startbau `kit`' },
-  shedStyle: { g: 'Bauten', pf: 'live', eigen: 1, f: eins(...schluessel('28-schuppen.js', 'SHEDSTIL')), t: 'Bauart der Hütte (Katalog `SHEDSTIL`), je Region eine eigene' },
-  house: { g: 'Bauten', pf: 'live', eigen: 1, f: werte((v) => (typeof v === 'string' || Number.isFinite(v) ? '' : 'Text oder Zahl erwartet')), t: 'Wohnhaus und Gelände am Rand (`terraceY`/`terraceD` Terrasse, `porchY`/`porchD` Veranda)' },
+  shedStyle: { g: 'Bauten', pf: 'live', eigen: 1, f: eins(...schluessel('28-schuppen.js', 'SHEDSTIL')), t: 'Bauart der Hütte (Katalog `SHEDSTIL`), je Region eine eigene; `engawa` ist die Veranda am Haus und ersetzt den Schuppen' },
+  wiese: { g: 'Bauten', pf: 'frei', eigen: 1, f: eins('kraeuter'), t: '`kraeuter` = Trockenwiese mit Wildkräutern statt Rasen (`93-wiese.js`), wird einmal im Jahr mit der Sense gemäht' },
+  house: { g: 'Bauten', pf: 'live', eigen: 1, f: werte((v) => (typeof v === 'string' || Number.isFinite(v) ? '' : 'Text oder Zahl erwartet')), t: 'Wohnhaus und Gelände am Rand (`terraceY`/`terraceD` obere Ebene mit Treppe; `kind: jp` mit `porchY`/`porchD` Haus im Westen, Veranda und Bach). Die Folgen für Wege, Beete und Modell stehen in `29-gelaende.js`' },
   pergola: { g: 'Bauten', pf: 'frei', f: obj({ x: zahl(-10, 10), zN: zahl(0, 10), y: zahl(0, 3), w: zahl(0.5, 8), d: zahl(0.5, 8), h: zahl(1, 4), wood: P.farbe, leaf: P.farbe, leaf2: P.farbe }), t: "Pergola; `zN` = Abstand der Mitte vom Nordrand in m" },
   anker: { g: 'Bauten', pf: 'live', f: liste(obj({ k: eins('dach', 'baum', 'pergola', 'mauer', 'pfosten'), 'max?': zahl(0.5, 12) }), 2), t: 'Woran Lichterketten hängen dürfen, `max` = größte Länge in m' },
   edge: { g: 'Bauten', pf: 'live', f: P.text, t: 'Einfassung am Gartenrand' },

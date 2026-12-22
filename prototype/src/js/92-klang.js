@@ -282,5 +282,5 @@ const klangTick = (t) => {
     BUZO.forEach((o, i) => { o.frequency.cancelScheduledValues(now); o.frequency.setValueAtTime(152 + i * 5, now); o.frequency.linearRampToValueAtTime(140 + i * 5, now + 3.2); });
   }
   ambTick(t, on);
-  MOW.g.gain.setTargetAtTime(on && FIG.carry === 'maeher' && FIG.mow && FIG.path.length ? 0.05 : 0, now, 0.15);
+  MOW.g.gain.setTargetAtTime(on && FIG.carry === 'maeher' && FIG.mow && FIG.path.length && !kraut() ? 0.05 : 0, now, 0.15);
 };

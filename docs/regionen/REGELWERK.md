@@ -26,6 +26,7 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Das Schema dazu ste
 ### Startgärten (`g0`, ab F6 `start`)
 - Alle Beete sind vom Weg aus erreichbar, und nichts Hohes steht südlich der Beete.
 - Schuppen, Kompost, Bäume und Beete überschneiden sich nicht; der Kompost steht im Halbschatten oder am Rand.
+- Gelände (`house`): kein Beet, Baum oder Kompost liegt auf einer Terrassenkante, auf der Veranda oder im Bach; Treppe, Trittsteine und Brücke bleiben frei (`gelBeet`, `gelSperre` in `29-gelaende.js`).
 - Mindestens ein Sitzplatz, mindestens zwei Beete, mindestens ein Baum.
 - Der Startgarten zeigt in den ersten Wochen etwas zum Ernten oder Tun.
 - Die Tests behalten ihren festen Garten, auch wenn Startgärten später erzeugt werden.
@@ -89,6 +90,7 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Das Schema dazu ste
 | `birds` | immer | Mindestens 15 Vogelarten mit Monatskurve und Rollen `wurm`, `laus`, `beere` |
 | `birdCalls` | ja, eigener Wert | Vogelstimmen aus `CALLK` |
 | `fauna` | ja, eigener Wert | Wildtiere nach Rolle (`schnecke`, `mauer`, `laut` …) |
+| `wild` | freiwillig | Seltener Besuch, der Beete umgräbt (`41-schaeden.js`, `67b-wildschwein.js`); fehlt das Feld, kommt keiner |
 | `cats` | ja, eigener Wert | Nachbarskatzen, die zu Besuch kommen |
 | `pets` | ja, eigener Wert | Haustiere: erlaubte `arten`, Startliste, Voreinstellung, Namenslisten je Art, `besuch` = erlaubte Besuchstiere |
 
@@ -104,8 +106,9 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Das Schema dazu ste
 | Feld | Pflicht | Bedeutung |
 |---|---|---|
 | `shed` | ja, eigener Wert | Baukasten der Hütte: erlaubte Teile, Farben, Startbau `kit` |
-| `shedStyle` | ja, eigener Wert | Bauart der Hütte (Katalog `SHEDSTIL`), je Region eine eigene |
-| `house` | ja, eigener Wert | Wohnhaus und Gelände am Rand (`terraceY`/`terraceD` Terrasse, `porchY`/`porchD` Veranda) |
+| `shedStyle` | ja, eigener Wert | Bauart der Hütte (Katalog `SHEDSTIL`), je Region eine eigene; `engawa` ist die Veranda am Haus und ersetzt den Schuppen |
+| `wiese` | freiwillig | `kraeuter` = Trockenwiese mit Wildkräutern statt Rasen (`93-wiese.js`), wird einmal im Jahr mit der Sense gemäht |
+| `house` | ja, eigener Wert | Wohnhaus und Gelände am Rand (`terraceY`/`terraceD` obere Ebene mit Treppe; `kind: jp` mit `porchY`/`porchD` Haus im Westen, Veranda und Bach). Die Folgen für Wege, Beete und Modell stehen in `29-gelaende.js` |
 | `pergola` | freiwillig | Pergola; `zN` = Abstand der Mitte vom Nordrand in m |
 | `anker` | ja, darf erben | Woran Lichterketten hängen dürfen, `max` = größte Länge in m |
 | `edge` | ja, darf erben | Einfassung am Gartenrand |

@@ -117,7 +117,7 @@ const treeAt = (d) => GARD.trees.map((t) => { const g = treeGeoAt(t, d); return 
 const lightCache = {};
 // part: { base, near } rechnet nur die Felder in near neu (Editor-Vorschau), der Rest kommt aus base
 const bedLight = (b, part) => {
-  const TLs = treeLights(), sig = (part ? 'p' + [...part.near].map((c) => c.k).join('.') + '|' : '') + b.id + '|' + b.x + ',' + b.z + '|' + TLs.sig + '|' + hedgeSig() + '|' + LAT + '|' + b.cells.map((c) => c.plan.map((p) => p.k + p.a + (p.stop || '') + '/' + p.m + '/' + p.e).join(',')).join(';');
+  const TLs = treeLights(), sig = (b.y0 ? 'y' + b.y0 : '') + (part ? 'p' + [...part.near].map((c) => c.k).join('.') + '|' : '') + b.id + '|' + b.x + ',' + b.z + '|' + TLs.sig + '|' + hedgeSig() + '|' + LAT + '|' + b.cells.map((c) => c.plan.map((p) => p.k + p.a + (p.stop || '') + '/' + p.m + '/' + p.e).join(',')).join(';');
   if (lightCache[sig]) return lightCache[sig];
   const n = b.cells.length, samp = LDAYS.map((d) => {
     const sz = b.cells.map((c) => sizeAt(c, d)), sun = sunSamples(d), TL = TLs.by[d], HS = shadeAt(st.year, d);
@@ -249,6 +249,8 @@ const heapSim = () => {
   }
   return { raw: R, mat: M, buy };
 };
+// Sickerwasser der oberen Terrasse, je Zielbeet gesammelt (Millimeter mal Feld), am Ende des Tages verteilt
+const sickB = new Map(); let sickN = 0; const sickern = (zu, ex) => { const s = ex * SICKER / zu.length; zu.forEach((b) => sickB.set(b, (sickB.get(b) || 0) + s)); sickN++; };
 const runSim = (o) => {
   o = o || {};
   TANK = tankKap();
@@ -296,6 +298,8 @@ const runSim = (o) => {
   };
   const hosts = beds.map((b) => [b.cells.some((c) => c.plan.some((p) => p.k === 'T')), b.cells.some((c) => c.plan.some((p) => p.k === 'P'))]);
   const slugOff = {}, digs = catDigs(), dug = new Set(digs.map((e) => e.k + '|' + e.d)), ddigs = dogDigs(), ddug = new Set(ddigs.map((e) => e.k + '|' + e.d)), tits = titsOn();
+  const boars = boarVisits(), bdug = new Map(boars.flatMap((v) => v.dig.map((e) => [e.k + '|' + e.d, e.s])));
+  const warm = new Map(BEDS.map((b) => [b, mauerWarm(b)])), sickZu = new Map(beds.map((b) => [b, sickerZiel(b)])); // Terrassen (29-gelaende.js)
   const dmarks = dogMarks(), dmark = new Map(dmarks.map((e) => [e.k + '|' + e.d, e]));
   const bix = new Map(beds.map((b, i) => [b, i])), apN = beds.map(() => 0), ldN = beds.map(() => 0.02), apS = beds.map(() => new Float32Array(368)), ldS = beds.map(() => new Float32Array(368));
   const sprB = beds.map(() => new Uint8Array(368)); // Tage, an denen der Sprenkler im Beet gelaufen ist (Bild: sprTick in 85i-bauen.js)
@@ -303,7 +307,7 @@ const runSim = (o) => {
   let polA = 0;
   for (let d = NSTART; d <= 366; d++) {
     if (d < SE.insektVon || d > SE.insektBis) polA = 0.6 * flyDay(d);
-    const tf = Math.max(0, Math.sin(2 * Math.PI * (d - 100) / 365)), rain = WX.rain[d], et0 = WX.et0[d], tx = WX.tmax[d];
+    const tf = Math.max(0, Math.sin(2 * Math.PI * (d - 100) / 365)), rain = WX.rain[d], et0 = WX.et0[d], etTag = et0, tx = WX.tmax[d];
     // Krautfäule nach Hutton: Nacht ≥ 10 °C und ≥ 6 Stunden mit rF ≥ 90 %; zwei solche Tage hintereinander = Infektionsgefahr
     const tn = WX.tmin[d], hutton = tn >= 10 && WX.hum[d] >= 6, wet = WX.hum[d] >= 6 && tn >= 8 && tx <= 30;
     kp = kp * 0.5 + (hutton && d >= SE.huttonVon ? 1 : 0); sp = sp * 0.85 + (rain >= 2 && tx < 27 && d >= SE.schneckenNassVon && d <= SE.schneckenNassBis ? 1 : 0);
@@ -354,7 +358,7 @@ const runSim = (o) => {
     }
     beds.forEach((b, bi) => { const lf = leaf[d] && leaf[d].some((e) => e.b === b.id); b._kp = kp * (hosts[bi][0] && hosts[bi][1] ? 1.35 : 1) + (b._spr ? SPRKP : 0); b._lf = lf; });
     list.forEach((c, q) => {
-      const b = c.b, cap = b.wc, pi = phaseIdx(c, d);
+      const b = c.b, cap = b.wc, pi = phaseIdx(c, d), et0 = b.y0 > 0 ? etTag * HANGET : etTag;
       const mu = c.mulch || gmUntil[b.id] >= d;
       if (pi < 0) { const ev = et0 * (mu ? 0.15 : 0.35) * Math.min(1, W[q] / (0.5 * cap)); W[q] = Math.max(0, W[q] - ev); sev[q] = 0; return; }
       const p = c.plan[pi], k = p.k, g = SS(p.a, p.m, d);
@@ -378,7 +382,7 @@ const runSim = (o) => {
         if (sev[q] > 0) { sev[q] = Math.min(0.9, sev[q] * (1 + vb * (wet ? (k === 'T' && b.roof ? 0.025 : 0.07) : b._spr && !(k === 'T' && b.roof) ? SPRSEV : 0.004))); if (b._lf && k === 'T') sev[q] *= 0.5; }
       }
       // Spätfrost: empfindliche Kulturen im Frühjahr, Vlies hält etwa 2,5 Grad ab (5 Nächte)
-      if (FROSTK[k] && d < frostSplit() && age0(p, d) >= (EMERGE[k] || 0)) { const tn = WX.tmin[d] + (fleeceOn[b.id] != null && d - fleeceOn[b.id] < 5 ? 2.5 : 0); if (tn < 0) dmg[q] = Math.min(1, dmg[q] + FROSTK[k] * Math.min(1, -tn / 2.5) * (age0(p, d) < 45 ? 1 : 0.4)); }
+      if (FROSTK[k] && d < frostSplit() && age0(p, d) >= (EMERGE[k] || 0)) { const tn = WX.tmin[d] + warm.get(b) + (fleeceOn[b.id] != null && d - fleeceOn[b.id] < 5 ? 2.5 : 0); if (tn < 0) dmg[q] = Math.min(1, dmg[q] + FROSTK[k] * Math.min(1, -tn / 2.5) * (age0(p, d) < 45 ? 1 : 0.4)); }
       dmg[q] = Math.min(1, dmg[q] + heatDmg(k, p, d));
       // Sturm (Taifun, WX.storm): hohe Kulturen knicken, größere und ältere Pflanzen mehr (0,15 bis 0,35 je Sturm am ersten Sturmtag, Größenordnung,
       // noch zu prüfen). Wer das Beet in den fünf Tagen davor angebunden hat, verliert nur ein Fünftel davon.
@@ -389,6 +393,7 @@ const runSim = (o) => {
       // die Katze hat die frische Saat aufgescharrt
       if (SOWN[k] && age < CATSEED && dug.has(c.k + '|' + d)) dmg[q] = Math.min(1, dmg[q] + 0.3);
       if (ddug.has(c.k + '|' + d)) dmg[q] = Math.min(1, dmg[q] + 0.4); // der Hund gräbt die Pflanze halb aus
+      if (bdug.size) dmg[q] = Math.min(1, dmg[q] + (bdug.get(c.k + '|' + d) || 0));
       const mk1 = dmark.get(c.k + '|' + d); if (mk1) { const rin = (WX.rain[d] >= 5 || WX.rain[Math.min(366, d + 1)] >= 5) ? 'Regen' : (wat[d] || []).concat(wat[d + 1] || []).some((e) => e.b === b.id) ? 'abgespült' : ''; mk1.rin = rin; if (!rin) dmg[q] = Math.min(1, dmg[q] + 0.12); }
       if (!dry) { nst[q][d] = sN; wst[q][d] = sw; ls[q][d] = sL; hs[q][d] = sev[q]; sd[q][d] = dmg[q]; }
       const A = pa[q][pi];
@@ -398,7 +403,8 @@ const runSim = (o) => {
       A.est = 1 - 0.9 * dmg[q];
       if (!dry) vig[q][d] = vw[q] > 0 ? (vs[q] / vw[q]) * (1 - 0.6 * dmg[q]) : 1;
     });
-    for (let q = 0; q < n; q++) { const cap = list[q].b.wc; if (W[q] > cap) { const ex = W[q] - cap; W[q] = cap; N[q] -= N[q] * Math.min(0.6, ex * 0.01); } }
+    for (let q = 0; q < n; q++) { const cap = list[q].b.wc; if (W[q] > cap) { const ex = W[q] - cap; W[q] = cap; N[q] -= N[q] * Math.min(0.6, ex * 0.01); const zu = sickZu.get(list[q].b); if (zu.length) sickern(zu, ex); } }
+    if (sickN) { sickB.forEach((l, b) => { const mm = l / b.cells.length; b.cells.forEach((c) => { const q = idx.get(c); if (q != null) W[q] = Math.min(b.wc, W[q] + mm); }); }); sickB.clear(); sickN = 0; }
     list.forEach((c) => c.plan.forEach((p) => {
       if (d !== endOf(p)) return; const q = idx.get(c);
       if (LEGUM[p.k]) { N[q] += p.k === 'H' ? 2 : 2.5; NB[q].forEach((r) => { N[r[0]] += 0.5; }); }
@@ -421,7 +427,7 @@ const runSim = (o) => {
   });
   if (o.bed == null) {
     for (let d = 0; d < NSTART; d++) { tankA[d] = Math.min(160, capAt(NSTART)); capA[d] = capAt(NSTART); }
-    SIM = { spr: sprB, tank: tankA, cap: capA, crack: crackNew, tap: tapA, from: fromA, kp: kpA, sp: spA, nEnd: list.map((c, q) => N[q]), heap: heapSim(), cat: digs, dog: ddigs, mark: dmarks, pond: pondSim() };
+    SIM = { spr: sprB, tank: tankA, cap: capA, crack: crackNew, tap: tapA, from: fromA, kp: kpA, sp: spA, nEnd: list.map((c, q) => N[q]), heap: heapSim(), cat: digs, boar: boars, dog: ddigs, mark: dmarks, pond: pondSim() };
   }
   simVer++;
   return yf;

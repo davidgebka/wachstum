@@ -156,7 +156,7 @@ const buildPergola = () => {
 };
 buildPergola();
 
-// Regionales Wohnhaus mit überdachter Veranda/Engawa am Nordrand (REG.house)
+// Regionales Wohnhaus (REG.house), in Japan am Westrand mit der Veranda davor
 // Ermöglicht z. B. das Tōhoku-Bauernhaus (Little Forest) mit Engawa, Schuppen-Holz, Wellblech-Vordach,
 // festgestampfter Erde davor, Feuerholz, Eimern, saisonalen Hoshigaki (Kaki) und Waldrand im Rücken,
 // während West-, Ost- und Südrand offen zu den Hügeln bleiben.
@@ -184,14 +184,15 @@ const buildHouse = () => {
   }
   houseHoshi = null; houseSnow = null;
   if (!h || st.roots) return;
-  houseG.position.set(0, 0, 0); houseG.scale.setScalar(1);
+  houseG.position.set(0, 0, 0); houseG.rotation.y = 0; houseG.scale.setScalar(1);
   if (h.kind === 'lig') { buildLigTerrace(h); return; }
   if (h.kind === 'sued') { buildSuedBackdrop(); return; }
-  // Das Haus ist in Bastelgröße gezeichnet (Tür 1,04 m); die Gruppe streckt es auf echte Maße, der Ursprung liegt am Nordrand
-  const z0 = 0, hx = 0;
-  houseG.position.set(h.x || 0, 0, -0.2 - GARD.lawn.d / 2); houseG.scale.setScalar(HOUSEM);
-  const w = h.w || 4.6, d = h.d || 1.55, pD = h.porchD || 0.9, pY = h.porchY || 0.24;
-  const zWall = z0 - 0.15; // Südfassade sitzt direkt am Nordrand des Gartens
+  // Das Haus steht am Westrand, die Längsseite zum Garten (Etappe F5). Es ist in Bastelgröße gezeichnet; die Gruppe streckt es auf echte Maße.
+  // Die Veranda davor ist der Schuppen der Region und entsteht in 60b-schuppen.js (engawaBuild).
+  const hx = 0;
+  houseG.position.set(-GARD.lawn.w / 2, 0, -0.2); houseG.rotation.y = Math.PI / 2; houseG.scale.setScalar(HOUSEM);
+  const w = h.w || 4.6, d = h.d || 1.55, pD = 0.6, pY = 0.18;
+  const zWall = -0.03; // Fassade direkt am Rand des Gartens
   const zBody = zWall - d / 2;
   const addBox = (parent, bw, bh, bd, col, x, y, z, rx, rz, ry, extra) => {
     const m = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, bd), lam(col, extra));
@@ -209,10 +210,6 @@ const buildHouse = () => {
     cedar: '#543222', cedarDark: '#2b2422', bush: '#3d862c', bushLight: '#3d862c'
   }, h.col || {});
 
-  // Festgestampfter Erdstreifen (Threshold) direkt vor der Engawa
-  addBox(houseG, w + 1.0, 0.016, 0.8, col.dirt, hx, 0.004, zWall + pD + 0.28, 0, 0, 0);
-  // Trittstein (Kutsunugi-ishi) vor dem linken/mittleren Aufgang
-  addBox(houseG, 0.68, 0.08, 0.4, col.stone, hx - 0.55, 0.04, zWall + pD + 0.22, 0, 0.01, -0.02);
 
   // Hauptkörper Erdgeschoss (schlankeres, leichteres Bauernhaus) + Sockel
   const h1 = 1.25, h2 = 0.52;
@@ -226,22 +223,6 @@ const buildHouse = () => {
     addBox(houseG, 0.085, h1 + 0.04, 0.085, col.post, hx + sx * (w / 2), 0.18 + h1 / 2, zWall - 0.02);
   });
 
-  // Schiebetüren / Shoji-Fenster an der Südfassade (leuchten abends warm)
-  const doorW = w * 0.62, doorH = 1.04, doorY = pY + doorH / 2 + 0.01, doorZ = zWall + 0.02;
-  addBox(houseG, doorW + 0.1, 0.06 + doorH, 0.05, col.post, hx + 0.08, doorY, doorZ - 0.01);
-  const panels = 4, pw = doorW / panels;
-  for (let i = 0; i < panels; i++) {
-    const px = hx + 0.08 - doorW / 2 + pw * (i + 0.5);
-    const gl = addBox(houseG, pw - 0.045, doorH - 0.06, 0.028, col.glass, px, doorY, doorZ + 0.014);
-    gl.userData.winGlow = 1;
-    addBox(houseG, 0.03, doorH, 0.045, col.frame, px - pw / 2 + 0.015, doorY, doorZ + 0.024);
-    addBox(houseG, pw - 0.02, 0.03, 0.045, col.frame, px, doorY - 0.14, doorZ + 0.024);
-    addBox(houseG, pw - 0.02, 0.03, 0.045, col.frame, px, doorY + 0.18, doorZ + 0.024);
-  }
-  addBox(houseG, 0.03, doorH, 0.045, col.frame, hx + 0.08 + doorW / 2, doorY, doorZ + 0.024);
-  // Linke Holztür (Genkan / Nebeneingang)
-  addBox(houseG, 0.62, 1.04, 0.045, col.post, hx - w / 2 + 0.52, doorY, doorZ + 0.01);
-  addBox(houseG, 0.48, 0.4, 0.035, col.glass, hx - w / 2 + 0.52, doorY + 0.22, doorZ + 0.02).userData.winGlow = 1;
 
   // Schmales oberes Fensterband
   const uWinW = w2 * 0.48, uWinY = 0.18 + h1 + 0.26, uWinZ = zBody - 0.06 + d2 / 2 + 0.02;
@@ -266,55 +247,25 @@ const buildHouse = () => {
     houseG.add(gm);
   });
 
-  // Überdachte Engawa-Veranda (Südseite zum Garten hin)
-  const pZ = zWall + pD / 2;
-  addBox(houseG, w, 0.075, pD, col.porchWood, hx, pY - 0.038, pZ);
-  for (let i = 1; i < 4; i++) addBox(houseG, w - 0.04, 0.006, 0.02, col.post, hx, pY + 0.002, zWall + (pD / 4) * i);
-  const postXs = [-w / 2 + 0.14, -w / 6, w / 6, w / 2 - 0.14];
-  postXs.forEach((ox) => {
-    addBox(houseG, 0.1, pY - 0.075, 0.1, col.post, hx + ox, (pY - 0.075) / 2, zWall + pD - 0.12);
-    addBox(houseG, 0.16, 0.055, 0.16, col.stone, hx + ox, 0.028, zWall + pD - 0.12);
-  });
-  [-w / 2 + 0.12, w / 2 - 0.12, -w / 4].forEach((ox) => {
-    addBox(houseG, 0.065, h1 - pY + 0.02, 0.065, col.post, hx + ox, pY + (h1 - pY) / 2, zWall + pD - 0.06);
-  });
-  // Leichtes Wellblech-Vordach
-  const prD = pD + 0.36, prY = 0.18 + h1 - 0.04;
-  addBox(houseG, w + 0.44, 0.045, prD, col.porchRoof, hx, prY, zWall + prD / 2 - 0.12, 0.15, 0, 0);
-  addBox(houseG, w + 0.44, 0.05, 0.035, col.post, hx, prY - Math.sin(0.15) * (prD / 2), zWall + prD - 0.12);
-
-  // Arbeits-Details unter dem Vordach:
-  const b1 = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.1, 0.24, 10), lam(col.bucket));
-  b1.position.set(hx - w / 2 - 0.18, 0.12, zWall + 0.4); houseG.add(b1);
-  const b2 = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.095, 0.22, 10), lam(col.bucket));
-  b2.position.set(hx - w / 2 - 0.16, 0.33, zWall + 0.38); houseG.add(b2);
-  for (let row = 0; row < 3; row++) for (let c = 0; c < 4; c++) {
-    const log = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.055, 0.32, 6), lam(c % 2 ? '#8c5432' : '#543222'));
-    log.rotation.x = Math.PI / 2;
-    log.position.set(hx + w / 2 + 0.08 + c * 0.1, 0.055 + row * 0.09, zWall + 0.18);
-    houseG.add(log);
-  }
-  addBox(houseG, 0.44, 0.024, 0.28, '#9a9690', hx + 1.82, pY + 0.014, zWall + pD - 0.22);
-  addBox(houseG, 0.3, 0.028, 0.13, '#6bb340', hx + 1.82, pY + 0.038, zWall + pD - 0.22);
-
+  const prY = 0.18 + h1 - 0.1; // unter dem Vordach der Veranda
   // Saisonale Hoshigaki (aufgehängte orange Kakis unter dem Vordach im Herbst)
   houseHoshi = new THREE.Group();
   for (let s = 0; s < 5; s++) {
-    const sx = hx - 0.15 + s * 0.22;
-    addBox(houseHoshi, 0.01, 0.36, 0.01, '#d9ccb0', sx, prY - 0.28, zWall + pD - 0.02);
+    const sx = hx - 0.6 + s * 0.3;
+    addBox(houseHoshi, 0.01, 0.36, 0.01, '#d9ccb0', sx, prY - 0.28, zWall + pD);
     for (let k = 0; k < 3; k++) {
       const fruit = new THREE.Mesh(new THREE.IcosahedronGeometry(0.038, 0), lam(col.kaki));
-      fruit.position.set(sx, prY - 0.21 - k * 0.09, zWall + pD - 0.02);
+      fruit.position.set(sx, prY - 0.21 - k * 0.09, zWall + pD);
       houseHoshi.add(fruit);
     }
   }
   houseG.add(houseHoshi);
 
-  // Schneehauben auf Haupt- und Vordach bei Schneedecke
+  // Schnee auf beiden Seiten des Hausdachs (Vordach: dachSchnee in 60b-schuppen.js)
   houseSnow = new THREE.Group();
-  addBox(houseSnow, rW + 0.03, 0.05, slLen + 0.05, '#e8ecee', hx + 0.04, rY + rPeak / 2 + 0.038, zBody - 0.06 + rHalfD / 2, slAng, 0, 0);
-  addBox(houseSnow, w + 0.44, 0.045, prD, '#e8ecee', hx, prY + 0.042, zWall + prD / 2 - 0.12, 0.15, 0, 0);
-  houseSnow.visible = false;
+  [-1, 1].forEach((sz) => addBox(houseSnow, rW + 0.03, 0.05, slLen + 0.05, '#e8ecee', hx + 0.04, rY + rPeak / 2 + 0.038, zBody - 0.06 + sz * rHalfD / 2, sz * slAng, 0, 0));
+  addBox(houseSnow, rW + 0.05, 0.05, 0.16, '#e8ecee', hx + 0.04, rY + rPeak + 0.07, zBody - 0.06);
+  houseSnow.children.forEach((m) => m.material.color.set(STYLE.topf.schnee)); houseSnow.visible = false;
   houseG.add(houseSnow);
 
   houseSeasonTick();
@@ -369,7 +320,7 @@ const buildLigTerrace = (h) => {
   // 1. Obere Terrasse (fascia alta) auf y = +0.34 m mit warmem Schotter/Erde-Belag & Ardesia-Randplatten
   addBox(houseG, lw, ty, tD, '#d9ccb0', 0, ty / 2, z0 + tD / 2);
   // Schiefer-/Ardesia-Bodenplatten unter der Pergola-Sitzecke im Osten
-  { const pg = REG.pergola || { x: 2.55 * kx, w: 2.9, d: 1.5 }; addBox(houseG, pg.w + 0.2, 0.025, Math.min(tD - 0.3, pg.d + 0.1), '#3d6597', pg.x, ty + 0.012, z0 + tD / 2 + 0.05); }
+  { const pg = REG.pergola || { x: 2.55 * kx, w: 2.9, d: 1.5 }; addBox(houseG, pg.w + 0.2, 0.025, Math.min(tD - 0.3, pg.d + 0.1), '#dba074', pg.x, ty + 0.012, z0 + tD / 2 + 0.05); }
   // Niedrige Trockenmauer-Stützkante vorn an der oberen Terrasse (mit Lücke für die Steintreppe bei x = -0.35)
   const stX = -0.15, stW = 1.1;
   addStoneRow(houseG, -lw / 2, stX - stW / 2, zEdge, 0, ty * 0.54, 0.24);

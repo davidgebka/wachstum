@@ -47,17 +47,17 @@ const objDef = (k) => {
   }
   if (k === 'shed') {
     const grp = (lbl, items) => { const f = items.filter(Boolean); return f.length ? [['_h', lbl]].concat(f) : []; };
-    return { t: 'Schuppen', i: GARD.build ? buildLine(GARD.build) : 'Werkbank, Saatgut und Strom vom Dach.',
+    return { t: amHaus() ? 'Veranda (Engawa)' : 'Schuppen', i: GARD.build ? buildLine(GARD.build) : 'Werkbank, Saatgut und Strom vom Dach.',
       a: [].concat(
-        grp('Schuppen', [
-          ['shedKit', GARD.build ? 'Baustelle ansehen' : 'Schuppen gestalten', true],
+        grp(SHN().n, [
+          ['shedKit', GARD.build ? 'Baustelle ansehen' : SHN().n + ' gestalten', true],
           GARD.build ? ['buildStop', 'Baustelle abbrechen', true] : null,
           ['shedUps', 'Ausbauen', true],
-          !GARD.build ? ['shedMove', 'Schuppen umsetzen', true] : null,
+          !GARD.build && !amHaus() ? ['shedMove', 'Schuppen umsetzen', true] : null,
           regCan('power') && ['power', solarN() ? 'Strom und Akku' : 'Strom vom Dach', true]
         ]),
         grp('Garten', [
-          cz && MEAD.mesh && !FIG.mow ? ['mow', 'Rasen mähen', true] : null,
+          cz && MEAD.mesh && !FIG.mow ? ['mow', WTXT().tun, true] : null,
           ['bauen', 'Alle Bau-Optionen …', true]
         ].concat(typeof shedActs === 'function' ? shedActs() : []))
       ) };

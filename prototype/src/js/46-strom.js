@@ -10,7 +10,8 @@
 // gewählten Reihenfolge, der Überschuss lädt den Akku, der Rest verfällt. Abends kommt alles aus dem Akku.
 const pvmOf = () => (LOCS[GARD.loc] && LOCS[GARD.loc].pvm) || LOCS.ulm.pvm; // kWh je kWp und Tag, Januar bis Dezember
 const PVKWP = 0.4, BATT = 1.0;
-const PVDIR = { pult: [1.0, 'nach Süden geneigt'], flach: [0.97, 'flach aufgeständert'], sattel: [0.86, 'nach Osten und Westen'] };
+const PVDIR = { pult: [1.0, 'nach Süden geneigt'], flach: [0.97, 'flach aufgeständert'], sattel: [0.86, 'nach Osten und Westen'], ost: [0.85, 'nach Osten geneigt'] };
+const pvDir = () => PVDIR[amHaus() ? 'ost' : kitOf().roof] || PVDIR.sattel;
 const pwrOf = () => GARD.power || PWR0();
 const solarN = () => ((GARD.shed && GARD.shed.kit) ? GARD.shed.kit.solar || 0 : 0);
 // Sonnenuntergang (Stunde, Ortszeit) am Tag d
@@ -54,7 +55,7 @@ const powerSim = () => {
   if (!N) { keys.forEach((k) => out.got[k].fill(0)); return out; }
   SILL = sillDays();
   const wat = {}; ACTS.forEach((e) => { if (e.t === 'water' && (e.y || Y0) === y) wat[e.d] = (wat[e.d] || 0) + 1; });
-  const PVM = pvmOf(), w = pvWeather(), dir = (PVDIR[kitOf().roof] || PVDIR.sattel)[0], kwp = N * PVKWP;
+  const PVM = pvmOf(), w = pvWeather(), dir = pvDir()[0], kwp = N * PVKWP;
   const shL = {}; LDAYS.forEach((d) => { shL[d] = roofShade(d); });
   const shAt = (d) => { const f = (d - LDAYS[0]) / 10, i = Math.max(0, Math.min(LDAYS.length - 2, Math.floor(f))), t = Math.max(0, Math.min(1, f - i)); return shL[LDAYS[i]] * (1 - t) + shL[LDAYS[i + 1]] * t; };
   let soc = BATT * 0.5;

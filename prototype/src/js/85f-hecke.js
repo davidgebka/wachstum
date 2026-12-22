@@ -68,7 +68,7 @@ const bathDrops = [0, 1, 2, 3, 4].map(() => { const m = new THREE.Mesh(blosGeo, 
 const animBath = (t) => {
   const b = GARD.bath; bathG.visible = !!b && !st.roots; if (!bathG.visible) return;
   const d = Math.floor(st.day), q = dI(d), full = bathFull(q), ice = bathFrozen(q);
-  bathG.position.set(b.x, 0, b.z);
+  bathG.position.set(b.x, terraceY(b.x, b.z), b.z);
   const w = bathG.children.find((o) => o.userData.water); w.visible = full || ice; bathMs.water.color.set(ice ? MOEHC.badEis : MOEHC.badWasserStr);
   const bather = !REDUCE && full && typeof BIRDS !== 'undefined' && BIRDS.some((B) => B.st === 'perch' && B.at === 'bath' && B.m.visible);
   bathDrops.forEach((m, i) => { if (!bather) { m.visible = false; return; } const k = ((t / 600 + i * 0.37) % 1), a = i * 1.3 + Math.floor(t / 600 + i * 0.37); m.visible = true; m.position.set(Math.cos(a) * (0.08 + 0.12 * k), 0.46 + Math.sin(k * Math.PI) * 0.1, Math.sin(a) * (0.08 + 0.12 * k)); });

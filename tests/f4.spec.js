@@ -113,13 +113,13 @@ test('F4 Regenspeicher: Inhalt je Art, fremde erst ab Jahr 2, freier Ring verdun
 test('F4 Hütte und Kompost: jede Region eigene Bauart, jede Kombination baubar, Kompost ändert nur das Aussehen', async () => {
   const lies = (region) => rechner({ region }).evaluate(() => window.__api.tx((o) => {
     const k0 = o.kitOf(), feh = []; let n = 0; const T = THREE;
-    Object.keys(o.SHEDSTIL).forEach((stil) => ['klein', 'gross'].forEach((size) => ['holz', 'blech', 'stein'].forEach((wall) => ['sattel', 'pult', 'flach'].forEach((roof) => [['einzel', 'klein', 0], ['doppel', 'gross', 2]].forEach(([door, win, solar]) => {
+    Object.keys(o.SHEDSTIL).filter((k) => !o.SHEDSTIL[k].haus).forEach((stil) => ['klein', 'gross'].forEach((size) => ['holz', 'blech', 'stein'].forEach((wall) => ['sattel', 'pult', 'flach'].forEach((roof) => [['einzel', 'klein', 0], ['doppel', 'gross', 2]].forEach(([door, win, solar]) => {
       const G = new T.Group(), r = o.shedBuild(G, Object.assign({}, k0, { stil, size, wall, roof, door, win, solar })), b = new T.Box3().setFromObject(G), w = [b.min.x, b.max.x, b.min.y, b.max.y, b.min.z, b.max.z]; n++;
       if (!w.every(Number.isFinite) || b.min.y < -0.2 || b.max.y > 4 || G.userData.solar.length !== solar || !G.children.some((m) => m.userData.winGlow) || !(r.top > r.H - 0.2)) feh.push([stil, size, wall, roof, door, w.map((x) => +x.toFixed(2)), r.top, r.H].join()); o.teileWeg(G); })))));
     const vor = JSON.stringify([...o.SIM.tank]); window.__api.cmd('kompArt', Object.keys(o.KOMPART).find((k) => k !== o.kompArtK())); return { stil: o.stilOf(k0), komp: o.kompArtK(), gleich: vor === JSON.stringify([...o.SIM.tank]), n, feh };
   }));
   const R = await Promise.all(['sued', 'lig', 'jp'].map(lies));
-  expect(R.map((r) => r.stil)).toEqual(['gartenhaus', 'rustico', 'naya']);
+  expect(R.map((r) => r.stil)).toEqual(['gartenhaus', 'rustico', 'engawa']);
   for (const r of R) { expect(r.feh).toEqual([]); expect(r.n).toBe(108); expect(r.gleich).toBe(true); }
 });
 

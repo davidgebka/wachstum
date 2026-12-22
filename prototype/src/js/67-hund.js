@@ -71,7 +71,7 @@ const dogStep = (dt, sp) => {
   return true;
 };
 // Buddelecke: Sandfleck in der Rasenecke beim Komposthaufen
-const dogCornerSpot = () => { buildGrid(); const L = LAWN, q = nearestFree(L.x - L.w / 2 + 0.7, L.z + L.d / 2 - 0.7); return q >= 0 ? gPos(q) : [L.x - L.w / 2 + 0.7, L.z + L.d / 2 - 0.9]; };
+const dogCornerSpot = () => { buildGrid(); const L = LAWN, x0 = gRect().x0 + 0.7, q = nearestFree(x0, L.z + L.d / 2 - 0.7); return q >= 0 ? gPos(q) : [x0, L.z + L.d / 2 - 0.9]; };
 const dogG = new THREE.Group(); scene.add(dogG);
 const sandM = new THREE.MeshLambertMaterial({ color: HAUSC.sand }), holeM = new THREE.MeshBasicMaterial({ color: HAUSC.loch, transparent: true, opacity: 0.85, depthWrite: false });
 let dogKey = '';
@@ -82,10 +82,11 @@ const updDog = (d) => {
   holes.forEach((e) => { const c = cells[e.k]; if (!c) return; const m = new THREE.Mesh(STG.disc, holeM); m.scale.set(0.09, 0.07, 1); m.rotation.x = -Math.PI / 2; m.position.set(c.x + 0.04, c.b.h + 0.006, c.z); m.userData.hole = e.k; dogG.add(m); });
   if (GARD.dogCorner) { const m = new THREE.Mesh(STG.disc, sandM); m.scale.set(0.42, 0.42, 1); m.rotation.x = -Math.PI / 2; m.position.set(GARD.dogCorner.x, 0.01, GARD.dogCorner.z); m.userData.corner = 1; dogG.add(m); }
 };
+const peeX = (e) => { const r = gRect(); return r.x0 + 0.6 + e.x * ((amHaus() ? bachMitte() - BACHZ : r.x1) - r.x0 - 1.2); };
 // gelbe Flecken: drei Wochen, außer es wurde am selben oder nächsten Tag nachgegossen (Eingriff „rinse“ am Rasen)
 const dogSpots = (d) => {
   if (!dogOn()) return []; const L = LAWN, rn = actsOf('rinse', 'lawn', st.year).map((e) => e.d);
-  return dogDays().pee.filter((e) => e.d <= d && d - e.d < 21 && !rn.some((r) => r >= e.d && r <= e.d + 1)).map((e) => [L.x - L.w / 2 + 0.6 + e.x * (L.w - 1.2), L.z - L.d / 2 + 0.6 + e.z * (L.d - 1.2), 0.12 * e.s, 1 - (d - e.d) / 24]);
+  return dogDays().pee.filter((e) => e.d <= d && d - e.d < 21 && !rn.some((r) => r >= e.d && r <= e.d + 1)).map((e) => [peeX(e), L.z - L.d / 2 + 0.6 + e.z * (L.d - 1.2), 0.12 * e.s, 1 - (d - e.d) / 24]);
 };
 const dogFresh = (d) => dogOn() && dogDays().pee.some((e) => e.d <= d && d - e.d <= 1) && !actsOf('rinse', 'lawn', st.year).some((r) => r.d >= d - 1);
 // Tagesplan: graben (Beet oder Buddelecke), pinkeln, sonst in der Nähe der Figur herumlaufen
@@ -94,7 +95,7 @@ const dogPlanDay = (d) => {
   const dg = dogDays().dig.find((e) => e.d === d);
   if (dg) { if (GARD.dogCorner) DOG.todo.push(['dig', GARD.dogCorner.x, GARD.dogCorner.z]); else { const e = SIM.dog.find((x) => x.d === d), c = e && cells[e.k]; if (c) DOG.todo.push(['dig', c.x, c.z + c.b.d / 2 + 0.1]); } }
   const mk = (SIM.mark || []).find((e) => e.d === d), mc = mk && cells[mk.k]; if (mc) DOG.todo.push(['pee', mc.x + (mc.x > mc.b.x ? 0.22 : -0.22), mc.z + (mc.z > mc.b.z ? 0.22 : -0.22)]);
-  const pe = dogDays().pee.find((e) => e.d === d); if (pe) { const L = LAWN; DOG.todo.push(['pee', L.x - L.w / 2 + 0.6 + pe.x * (L.w - 1.2), L.z - L.d / 2 + 0.6 + pe.z * (L.d - 1.2)]); }
+  const pe = dogDays().pee.find((e) => e.d === d); if (pe) { const L = LAWN; DOG.todo.push(['pee', peeX(pe), L.z - L.d / 2 + 0.6 + pe.z * (L.d - 1.2)]); }
 };
 const DOGUP = 550; // so lange (ms) dauert das Aufstehen aus dem Liegen, erst danach läuft er los
 const animDog = (t, dt) => {

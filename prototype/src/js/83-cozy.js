@@ -20,13 +20,14 @@ const moodOf = (c, d) => {
   const mk = SIM.mark && SIM.mark.find((e) => e.k === c.k && fd >= e.d && fd - e.d < 24);
   if (mk && fd - mk.d <= 1 && !recent('water', b, fd + 1, 2)) return { k: 'pee', why: (GARD.dog ? GARD.dog.n : 'Der Hund') + ' hat hier markiert. Gleich abspülen, dann bleiben die Spitzen grün' };
   if (mk && !mk.rin) return { k: 'heal', why: 'braune Blattspitzen: ' + (GARD.dog ? GARD.dog.n : 'der Hund') + ' hat hier markiert. Wächst sich aus' };
+  if (SIM.boar && SIM.boar.some((v) => fd >= v.d && fd - v.d < 24 && v.d >= p.a && v.dig.some((e) => e.k === c.k))) return { k: 'heal', why: 'vom Wildschwein halb ausgegraben, ' + pct(c.sd[dd]) + ' geschädigt' };
   if (c.sd[dd] > 0.2 && age < 35) {
     if (SIM.sp[dd] > 1.6 && !b.collar && SLUG[p.k] && !recent('slug', b, fd, 3)) return { k: 'hurt', why: 'Schnecken fressen, ' + pct(c.sd[dd]) + ' geschädigt' };
     const cat = SIM.cat && SIM.cat.some((e) => e.k === c.k && e.d <= fd && e.d >= p.a);
     return { k: 'heal', why: pct(c.sd[dd]) + (cat ? ' von der Katze aufgescharrt' : ' durch Schnecken oder Frost geschädigt') };
   }
   // friert nur, was die Rechnung auch schädigt: frostempfindliche Kulturen, sobald sie aufgelaufen sind
-  if (WX.tmin[dd] < 0.5 && age < 40 && FROSTK[p.k] && age0(p, d) >= (EMERGE[p.k] || 0) && !fleeceOnAt(b, d) && !isPerennial(p.k)) return { k: 'cold', why: 'Nachtfrost ' + Math.round(WX.tmin[dd]).toString().replace('-', '−') + ' °C' };
+  if (WX.tmin[dd] + mauerWarm(b) < 0.5 && age < 40 && FROSTK[p.k] && age0(p, d) >= (EMERGE[p.k] || 0) && !fleeceOnAt(b, d) && !isPerennial(p.k)) return { k: 'cold', why: 'Nachtfrost ' + Math.round(WX.tmin[dd]).toString().replace('-', '−') + ' °C' };
   if (b._ap && b._ap[dd] > 0.3 && APH[p.k] >= 0.5 && !recent('spray', b, fd, 4)) return { k: 'aphid', why: 'Blattläuse im Beet, ' + (b._ld[dd] > 0.2 ? 'Marienkäfer helfen schon' : 'noch kaum Marienkäfer') };
   const sw = wstressAt(c, d, 3); if (sw < 0.6 && !recent('water', b, fd, 2)) return { k: 'dry', why: 'bekommt ' + pct(sw) + ' des Wassers, das sie braucht' };
   // Hunger: dieselbe Regel wie die Aufgabe „Kompost geben“ (jetzt oder in den nächsten vier Wochen knapp, kein Kompost seit 30 Tagen)
@@ -60,13 +61,14 @@ const treeTask = (t) => t.act && t.act.slice(0, 2) === 'T:';
 const MODEL_ACTS = ['comp', 'water', 'leaf', 'slug', 'fleece', 'tie', 'spray', 'turn', 'poop', 'cover', 'empty', 'mend'];
 // Knopf der Aufgabenkarte: das Verb des Handgriffs (C1)
 const TVERB = { cut: 'Schneiden', thin: 'Ausdünnen', waterT: 'Gießen', fleeceT: 'Auflegen', netT: 'Auflegen', band: 'Anlegen', fall: 'Aufsammeln', rake: 'Rechen', mumien: 'Abnehmen', monilia: 'Schneiden', graft: 'Veredeln', reiser: 'Holen', hotel: 'Aufhängen', nest: 'Aufhängen', disc: 'Freihalten', mulchT: 'Mulchen' };
-const AVERB = { comp: 'Düngen', water: 'Gießen', leaf: 'Abzupfen', slug: 'Sammeln', fleece: 'Auflegen', tie: 'Anbinden', spray: 'Abspritzen', turn: 'Umsetzen', poop: 'Wegräumen', cover: 'Abdecken', empty: 'Leeren', mend: 'Flicken', cut: 'Ausgeizen', pile: 'Anlegen', nest: 'Aufhängen', feed: 'Nachfüllen', feeder: 'Aufhängen', follow: 'Säen', harvest: 'Ernten' };
+const AVERB = { comp: 'Düngen', water: 'Gießen', leaf: 'Abzupfen', slug: 'Sammeln', fleece: 'Auflegen', tie: 'Anbinden', spray: 'Abspritzen', turn: 'Umsetzen', poop: 'Wegräumen', cover: 'Abdecken', empty: 'Leeren', mend: 'Flicken', cut: 'Ausgeizen', pile: 'Anlegen', nest: 'Aufhängen', feed: 'Nachfüllen', feeder: 'Aufhängen', zaun: 'Bauen', follow: 'Säen', harvest: 'Ernten' };
 const czVerb = (t, o) => (o.act ? AVERB[o.act] || 'Erledigen' : o.gut ? 'Verstanden' : /säen/.test(t.t || '') ? 'Säen' : /pflanzen/.test(t.t || '') ? 'Pflanzen' : /stecken|legen/.test(t.t || '') ? 'Stecken' : 'Verstanden');
 const czTaskOf = (t) => {
   const o = Object.assign({}, t), bn = t.b >= 0 && BEDS[t.b] ? 'Beet ' + BEDS[t.b].id : '';
   if (treeTask(t)) return Object.assign(o, { line: czTreeLine(t), icon: TMOODK[t.act.split(':')[1]] || 'ok', btn: TVERB[t.act.split(':')[1]] || 'Pflegen', sig: 'T|' + t.tr + '|' + t.act, w: 3 });
   if (t.shoots) o.act = 'cut'; else if (/^Nach (den|dem) .*Platz/.test(t.t)) o.act = 'follow'; else if (/^Laub nicht wegräumen/.test(t.t)) o.act = 'pile'; else if (/^Nistkasten/.test(t.t)) o.act = 'nest';
   if (o.act === 'feed' || o.act === 'feeder') o.line = o.act === 'feed' ? 'Futterhaus nachfüllen' : 'Futterhaus für den Winter aufhängen';
+  if (o.act === 'zaun') o.line = 'Wühlspuren am Rand: Zaun gegen das Wildschwein bauen';
   if (o.act === 'cover' && t.bs && t.bs.length > 1) o.line = 'Beet ' + t.bs.join(', ') + ' für den Winter mit Laub abdecken';
   if (o.act === 'empty') o.line = 'Regentonne vor dem Frost leeren'; if (o.act === 'mend') o.line = 'Regentonne hat einen Riss: flicken';
   if (!o.line) o.line = o.act === 'turn' ? 'Komposthaufen umsetzen' : CZT[o.act] ? bn + ' ' + CZT[o.act] : o.act === 'follow' ? bn + ': Platz frei, etwas Neues säen' : o.act === 'pile' ? 'Laubhaufen für den Igel anlegen' : o.act === 'nest' ? 'Nistkasten für Meisen aufhängen' : (bn ? bn + ': ' : t.pre ? 'Fensterbank: ' : '') + t.t.replace(/: .*$/, '');
@@ -122,7 +124,7 @@ const czGarden = (d) => {
     return '<button class="czBed' + (ks.some((k) => SADM.includes(k)) ? ' sad' : '') + '" data-act="bed" data-bed="' + b.n + '"><b>' + (b.title ? esc(b.title) : 'Beet ' + esc(b.id)) + '</b><i>' + (ks.length ? ks.map((k) => moodSVG(k, 22)).join('') : '<em>noch leer</em>') + '</i></button>';
   }).join('') + '</div>';
   if (tb === 'garten') {
-    h += '<button class="bauBtn" data-act="bauen"><span>+ Bauen & Gestalten<small>Beete, Bäume, Teich, Hecke, Schuppen & Deko</small></span><span>›</span></button>';
+    h += '<button class="bauBtn" data-act="bauen"><span>+ Bauen & Gestalten<small>Beete, Bäume, Teich, Hecke, ' + SHN().n + ' & Deko</small></span><span>›</span></button>';
     h += bedsH + czStores(d);
     if (!GARD.tank2 && dryDays(dI(d)) >= 10) h += '<div class="czCard"><span class="czIco"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><rect x="6" y="5" width="12" height="16" rx="3" fill="' + UIC.tonneIcon + '"/><ellipse cx="12" cy="5.6" rx="6" ry="1.8" fill="' + UIC.tonneIconHell + '"/><path d="M6 10.5h12M6 16h12" stroke="' + UIC.tonneIconStrich + '" stroke-width="1.2"/></svg></span><p>Die Regentonne war ' + dryDays(dI(d)) + ' Tage leer.<small>Eine zweite Tonne daneben fängt doppelt so viel Regen auf</small></p><button class="czGo" data-act="tank2">Aufstellen</button></div>';
     h += czTreeCards(d) + czTreePlantCard(d);
@@ -243,7 +245,7 @@ const heart = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true
 const FX = { net: heart, cover: heart, empty: heart, mend: heart, poop: heart, twigs: heart, nest: heart, water: drop, spray: drop, comp: heart, leaf: heart, slug: heart, fleece: heart, tie: heart, cut: heart, plant: sprout, pile: heart, turn: heart };
 const bedSpot = (b) => ({ x: b.x, z: b.z });
 const heapSpot = () => ({ x: GARD.heap.x, z: GARD.heap.z });
-const shedSpot = () => ({ x: SHED.x - 0.18 * SHED.w, z: SHED.z + SHED.d / 2 + 0.6 });
+const shedSpot = () => shedVorn();
 const pileSpot = () => ({ x: GARD.heap.x + 0.75, z: GARD.heap.z + 0.05 });
 const nestSpot = () => { const t = nestTree(); return t ? { x: t.x + 0.4, z: t.z + 0.4 } : shedSpot(); };
 const nmSay = (k) => (REG.cropNames && REG.cropNames[k]) || nmK(k);
@@ -260,6 +262,7 @@ const czRun = (t) => {
   if (t.act === 'cut') b.cells.forEach((c) => { const p = phaseOf(c, st.day); if (p && p.k === 'T' && c.look && c.look.mask && c.look.mask.some((x) => x > 0)) CMD.cut(c.k); });
   if (t.act === 'pile') CMD.pile();
   if (t.act === 'nest') CMD.nest();
+  if (t.act === 'zaun') { const was = st.done[t.key] != null; CMD.task(t.key, t.t, '', t.act); if (!was) figDo({ x: 0, z: LAWN.z + LAWN.d / 2 - 0.5 }, 'kneel', sayV('boar_zaun'), heart); return; }
   if (t.act === 'feed' || t.act === 'feeder') { const was = st.done[t.key] != null; CMD.task(t.key, t.t, '', t.act); if (!was) figDo({ x: FEED.x + 0.3, z: FEED.z + 0.3 }, 'basket', sayV('feed'), heart); return; }
   const was = st.done[t.key] != null;
   CMD.task(t.key, t.t, bid, MODEL_ACTS.includes(t.act) ? t.act : undefined);

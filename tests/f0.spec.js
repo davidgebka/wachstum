@@ -159,14 +159,15 @@ test('#32 „Während du weg warst“ sperrt nichts: Garten und Leiste bleiben b
   expect(errors).toEqual([]);
 });
 
-test('#29a Ligurien hat keinen Rasen: kein Mähen, keine Karte, kein Grasschnitt', async ({ page }) => {
+test('#29a Ligurien hat keinen Rasen, sondern eine Trockenwiese (F5): kein Mäher, nirgends „Rasen mähen“', async ({ page }) => {
   await inRegion(page, 'lig');
   const errors = await open(page);
   await gaertnern(page, 182); await page.waitForTimeout(2000);
-  const r = await page.evaluate(() => window.__api.tx((o) => { o.st.speed = 1; const a = o.startMow(); o.st.speed = 0; return { rasen: o.hasLawn(), wiese: !!o.MEAD.mesh, start: a, geht: o.FIG.mow }; }));
-  expect(r).toEqual({ rasen: false, wiese: false, start: false, geht: null });
-  await expect(page.locator('#dlg')).toBeHidden();
-  await expect(page.locator('.czCard.mow')).toHaveCount(0);
+  const r = await page.evaluate(() => window.__api.tx((o) => { o.st.speed = 1; const a = o.startMow(); o.st.speed = 0; o.FIG.mow = null; return { rasen: o.regCan('lawn'), kraut: o.kraut(), wiese: !!o.MEAD.mesh, start: a !== false }; }));
+  expect(r).toEqual({ rasen: false, kraut: true, wiese: true, start: true });
+  // gemähte Kräuter lassen sich wie Grasschnitt verwenden; auch dieser Dialog spricht nicht von Rasen
+  await expect(page.locator('#dlg')).toBeVisible(); expect(await page.locator('#dlg').innerText()).not.toMatch(/Rasen/); await page.keyboard.press('Escape'); await expect(page.locator('#dlg')).toBeHidden();
+  await expect(page.locator('.czCard.mow', { hasText: 'Rasen' })).toHaveCount(0);
   await reiter(page, 'garten'); await page.click('#secPlant [data-act=bauen]');
   await expect(page.locator('#dlg .tourPick button').first()).toBeVisible();
   await expect(page.locator('#dlg', { hasText: 'Rasen mähen' })).toHaveCount(0);
@@ -174,7 +175,7 @@ test('#29a Ligurien hat keinen Rasen: kein Mähen, keine Karte, kein Grasschnitt
   expect(errors).toEqual([]);
 });
 
-for (const [reg, az] of [['sued', 225], ['lig', 135], ['jp', 225]]) {
+for (const [reg, az] of [['sued', 225], ['lig', 135], ['jp', 135]]) {
   test('#3 Startkamera mit freier Sicht auf den Garten: ' + reg, async ({ page }) => {
     await inRegion(page, reg);
     const errors = await open(page, { startgarten: true });

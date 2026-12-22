@@ -32,20 +32,27 @@ const sanKit = (k) => {
   const c = k.col && typeof k.col === 'object' ? k.col : {};
   // Teile, die das Paket der Region nicht erlaubt, fallen auf den Startschuppen des Pakets zurück
   const ok = (key, cat, v) => (cat[v] && shedOk(key).includes(v) ? v : d[key]);
-  return { ...(SHEDSTIL[k.stil] && k.stil !== regF('shedStyle') ? { stil: k.stil } : {}), size: SHEDSIZE[k.size] ? k.size : d.size, wall: ok('wall', SHEDWALL, k.wall), roof: ok('roof', SHEDROOF, k.roof), cover: ok('cover', SHEDCOVER, k.cover),
+  return { ...(SHEDSTIL[k.stil] && k.stil !== regF('shedStyle') && stilOf(k) === k.stil ? { stil: k.stil } : {}), size: SHEDSIZE[k.size] ? k.size : d.size, wall: ok('wall', SHEDWALL, k.wall), roof: ok('roof', SHEDROOF, k.roof), cover: ok('cover', SHEDCOVER, k.cover),
     door: shedOk('door').includes(k.door) ? k.door : d.door, win: shedOk('win').includes(k.win) ? k.win : d.win,
     col: { wall: okCol(c.wall, SHEDCOL.wall), roof: okCol(c.roof, SHEDCOL.roof), door: okCol(c.door, SHEDCOL.door) || d.col.door, frame: okCol(c.frame, SHEDCOL.frame) || d.col.frame },
     solar: Math.round(Math.max(0, Math.min(solarMax(k), +k.solar || 0))) };
 };
 // Bauarten (Etappe F4): jede Region hat ihre eigene (REG.shedStyle), die anderen gibt es ab dem zweiten Gartenjahr. kit.stil steht nur im Garten, wenn er abweicht.
-const SHEDSTIL = { gartenhaus: { n: 'Gartenhaus' }, rustico: { n: 'Rustico' }, naya: { n: 'Naya (Bauernschuppen)' } };
-Object.entries(SHEDSTIL).forEach(([k, A]) => unlockReg('stil:' + k, { cat: 'bau', label: A.n, hint: 'Ab Jahr 2', defaultFree: false, year: 2 }));
-const stilOf = (k) => (k && SHEDSTIL[k.stil] ? k.stil : regF('shedStyle'));
+// haus: gehört fest zum Haus der Region (Japan, Etappe F5) und lässt sich weder tauschen noch in andere Regionen mitnehmen.
+const SHEDSTIL = { gartenhaus: { n: 'Gartenhaus' }, rustico: { n: 'Rustico' }, naya: { n: 'Naya (Bauernschuppen)' }, engawa: { n: 'Veranda (Engawa)', haus: true } };
+// Veranda: Länge, Tiefe, Höhe der Dachkante; area: Veranda- und Hausdach, die am selben Fallrohr hängen (Amamizu)
+const ENGAWA = {
+  klein: { n: 'kurz', w: 4, d: 2.2, h: 2.25, real: '4 × 2,2 m', area: 10 },
+  mittel: { n: 'mittel', w: 6, d: 2.2, h: 2.25, real: '6 × 2,2 m', area: 15 },
+  gross: { n: 'lang', w: 8, d: 2.2, h: 2.25, real: '8 × 2,2 m', area: 20 }
+};
+Object.entries(SHEDSTIL).filter(([, A]) => !A.haus).forEach(([k, A]) => unlockReg('stil:' + k, { cat: 'bau', label: A.n, hint: 'Ab Jahr 2', defaultFree: false, year: 2 }));
+const stilOf = (k) => (k && SHEDSTIL[k.stil] && !SHEDSTIL[k.stil].haus && !SHEDSTIL[regF('shedStyle')].haus ? k.stil : regF('shedStyle'));
 const stilFrei = (k) => k === regF('shedStyle') || isFrei('stil:' + k);
 const kitOf = () => (GARD.shed && GARD.shed.kit) || KIT0();
 // Liegt der Punkt höchstens m Meter neben der Grundfläche des Schuppens?
-const nearShed = (x, z, m) => { const S = shedDim(); return Math.abs(x - GARD.shed.x) < S.w / 2 + m && Math.abs(z - GARD.shed.z) < S.d / 2 + m; };
-const shedDim = (k) => SHEDSIZE[(k || kitOf()).size] || SHEDSIZE.mittel;
+const nearShed = (x, z, m) => { const [hw, hd] = shedHalb(); return Math.abs(x - GARD.shed.x) < hw + m && Math.abs(z - GARD.shed.z) < hd + m; };
+const shedDim = (k) => { k = k || kitOf(); if (stilOf(k) !== 'engawa') return SHEDSIZE[k.size] || SHEDSIZE.mittel; const E = ENGAWA[k.size] || ENGAWA.mittel, max = GARD.lawn.d - 1.6; return E.w <= max ? E : { ...E, w: max }; };
 // Auffangfläche × Abflussbeiwert in m²: so viele Liter je Millimeter Regen laufen in die Tonne
 const roofCatch = (k) => { k = k || kitOf(); return shedDim(k).area * SHEDCOVER[k.cover].run; };
 // Solarmodule: je nach Dachgröße 2 bis 4 Plätze; beim Satteldach nach Osten und Westen

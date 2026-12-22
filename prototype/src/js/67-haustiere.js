@@ -69,7 +69,7 @@ const animPetCats = (t, dt) => {
         else { P.st = 'sleep'; P.t0 = t; }
       }
     }
-    showFlat(P.m, P.x, 0.004, P.z, petCatTex(pet.fur, pose));
+    showFlat(P.m, P.x, terraceY(P.x, P.z) + 0.004, P.z, petCatTex(pet.fur, pose));
   });
 };
 const petOwnCat = (i) => {

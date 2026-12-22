@@ -46,6 +46,7 @@ const probe = (page, bild) => page.evaluate((bild) => window.__api.tx((o) => {
   [[0, -2.2, 1.7, 0.0, 'stand0'], [3, -4.0, 2.4, 0.0, 'peck0'], [5, BEDS[1].x + 0.2, BEDS[1].z + 0.15, BEDS[1].h, 'stand0'], [6, BEDS[2].x - 0.6, BEDS[2].z + 0.2, BEDS[2].h, 'peck0'], [2, 0.5, 1.4, 0.0, 'stand0']].forEach(([i, x, z, y, tex]) => { const B = o.BIRDS[i]; o.showFlat(B.m, x, y + 0.003, z, o.BIRDT[B.k + tex]); ruhe.add(B.m); });
   [[0, 0, 4], [1, 1, 10], [2, 2, 14], [3, 0, 40]].forEach(([n, b, i]) => { const c = BEDS[b].cells[i], m = o.LADY[n]; m.position.set(c.x + 0.03, c.b.h + 0.12, c.z + 0.02); m.visible = true; ruhe.add(m); });
   o.tapList().forEach(([m]) => { if (!ruhe.has(m)) m.visible = false; });
+  if (o.KT && o.KT.an) o.KT.tick(0); // Papierkarten an die festen Orte nachziehen, sonst stehen Falter und Bienen dort, wo das Bild angehalten hat
   scene.updateMatrixWorld(true);
   const proj = (x, y, z) => o.proj(x, y, z);
   // ---------- Farb-ID-Bild ----------

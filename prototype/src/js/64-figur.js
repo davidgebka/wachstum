@@ -381,7 +381,7 @@ const chr = new THREE.Mesh(chrGeo, chrM); chr.visible = false; scene.add(chr); i
 // ---------- Große Werkzeuge: holt die Figur aus dem Schuppen (die Gießkanne an der Regentonne) ----------
 // Reine Darstellung: die Arbeit ist über CMD schon erledigt, der Gang zum Schuppen ändert nichts an der Rechnung.
 const BIGT = { pond: 'spaten', cover: 'rechen', comp: 'spaten', turn: 'gabel', clear: 'gabel', pile: 'rechen', fleece: 'vlies', roof: 'vlies', nest: 'kasten', water: 'kanne', Tcut: 'leiter', Tpick: 'leiter', Tthin: 'leiter', Tmumien: 'leiter', Tmonilia: 'leiter', Trake: 'rechen', TfleeceT: 'vlies', TwaterT: 'kanne', Thotel: 'kasten', Tnest: 'kasten' };
-const toolSpot = (k) => (k === 'kanne' || k === 'schlauch' ? { x: BARREL.x - 0.05, z: BARREL.z + tankMass().hd + 0.47 } : { x: SHED.x - 0.18 * SHED.w, z: SHED.z + SHED.d / 2 + 0.6 });
+const toolSpot = (k) => (k === 'kanne' || k === 'schlauch' ? { x: BARREL.x - 0.05, z: BARREL.z + tankMass().hd + 0.47 } : shedVorn());
 const drawTool = (g, k, m) => {
   g.save(); g.translate((CW - 160) / 2, 0); const cx = 80, lean = m === 'lean';
   const line = (x0, y0, x1, y1, w, col) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); };
@@ -418,6 +418,9 @@ const drawTool = (g, k, m) => {
       g.fillStyle = redL; g.beginPath(); g.moveTo(ox, oy - ry); g.quadraticCurveTo(ox - 18, oy - 10, ox - rx * 0.4, oy - 3); g.quadraticCurveTo(ox - rx * 0.2, oy - 8, ox, oy - 5); g.quadraticCurveTo(ox + rx * 0.2, oy - 8, ox + rx * 0.4, oy - 3); g.quadraticCurveTo(ox + 18, oy - 10, ox, oy - ry); g.fill();
       g.fillStyle = cream; g.beginPath(); g.arc(ox, oy - ry - 2, 4, 0, 7); g.fill();
     }
+  } else if (k === 'maeher' && kraut()) { // Sense statt Mäher: Stiel mit Griff, Blatt flach über dem Boden
+    line(cx + 60, lean ? 78 : 92, cx + 40, 214, 5, STYLE.topf.holz); line(cx + 52, 146, cx + 40, 141, 4.5, STYLE.topf.holz);
+    g.fillStyle = STYLE.topf.schiefer; g.beginPath(); g.moveTo(cx + 37, 209); g.quadraticCurveTo(cx + 74, 202, cx + 98, 222); g.quadraticCurveTo(cx + 70, 212, cx + 39, 219); g.closePath(); g.fill();
   } else if (k === 'maeher') { // Spindelmäher: vor der Figur geschoben oder abgestellt
     const x = lean ? cx + 70 : cx + 72, y = 214;
     line(lean ? cx + 56 : cx + 38, lean ? 128 : 136, x, y, 4.5, FIGC.brillenBein); line(lean ? cx + 50 : cx + 32, lean ? 130 : 138, lean ? cx + 62 : cx + 44, lean ? 126 : 134, 6, FIGC.brillenGriff);
@@ -461,29 +464,15 @@ const camFollow = () => {
 };
 // ---------- Laufraster und Wegsuche (A*) ----------
 const GRID = { s: 0.1, nx: 0, nz: 0, x0: 0, z0: 0, free: null, key: '' };
-const TERR = { d: 2.4, st: 1.1 }; // Terrasse in Ligurien: Tiefe und Breite der Treppe in Metern
-const ligTerrace = () => {
-  const h = typeof REG !== 'undefined' && REG && REG.house;
-  if (!h || h.kind !== 'lig') return null;
-  const z0 = -0.2 - GARD.lawn.d / 2, tD = h.terraceD || TERR.d;
-  return { ty: h.terraceY || 0.34, zEdge: z0 + tD, stX: -0.15, stW: TERR.st };
-};
-const terraceY = (x, z) => {
-  const tr = ligTerrace(); if (!tr) return 0;
-  if (z <= tr.zEdge) return tr.ty;
-  if (Math.abs(x - tr.stX) <= tr.stW / 2 + 0.06 && z <= tr.zEdge + 0.72) {
-    return tr.ty * (1 - Math.max(0, Math.min(1, (z - tr.zEdge) / 0.72)));
-  }
-  return 0;
-};
+
 const blockers = () => {
   const out = [];
   const TM = tankMass(), tk = (B) => (TM.rund ? ['c', B.x, B.z, TM.hw + 0.16] : ['r', B.x, B.z, TM.hw + 0.17, TM.hd + 0.11]);
   BEDS.forEach((b) => out.push(['r', b.x, b.z, b.w / 2 + 0.18, b.d / 2 + 0.18]));
   GARD.trees.forEach((t) => out.push(['c', t.x, t.z, 0.32])); // Stämme
   out.push(
-    ['r', SHED.x, SHED.z, SHED.w / 2 + 0.2, SHED.d / 2 + 0.2],
-    ...(GARD.ups && GARD.ups.bench ? [['r', SHED.x - SHED.w / 2 - WERKB.x, SHED.z, 0.45, 0.8]] : []),
+    ...(amHaus() ? [['r', ...shedW(-SHED.w / 2 + 0.45, -SHED.d / 2 + 0.35), 0.4, 0.45]] : [['r', SHED.x, SHED.z, SHED.w / 2 + 0.2, SHED.d / 2 + 0.2]]), // Veranda: nur der Schrank versperrt den Weg
+    ...(GARD.ups && GARD.ups.bench ? [['r', ...shedW(...werkbankLok()), 0.45, 0.8]] : []),
     tk(BARREL), ...(GARD.tank2 ? [tk(BARREL2)] : []),
     ['r', GARD.heap.x, GARD.heap.z, 0.58, 0.58]
   );
@@ -492,6 +481,7 @@ const blockers = () => {
   if (GARD.pond) { const [w, d] = pondWD(); out.push(['r', GARD.pond.x, GARD.pond.z, w / 2 + 0.08, d / 2 + 0.08]); }
   if (GARD.scare) out.push(['c', GARD.scare.x, GARD.scare.z, 0.2]);
   if (GARD.bath) out.push(['c', GARD.bath.x, GARD.bath.z, 0.2]);
+  out.push(...gelFest());
   if (Array.isArray(GARD.deko) && typeof DEKO_KAT !== 'undefined') GARD.deko.forEach((dk) => {
     const def = DEKO_KAT[dk.k]; if (!def) return;
     if (dk.k === 'holzbank') { const q = (dk.r || 0) % 2; out.push(['r', dk.x, dk.z, q ? 0.34 : 0.8, q ? 0.8 : 0.34]); return; } // Bank ist lang: niemand läuft durch die Enden
@@ -501,14 +491,13 @@ const blockers = () => {
   return out;
 };
 const buildGrid = () => {
-  const bl = blockers(), tr = ligTerrace(), key = JSON.stringify([LAWN.w, LAWN.d, bl, tr]); if (key === GRID.key) return; GRID.key = key;
+  const bl = blockers(), gk = gelKey(), key = JSON.stringify([LAWN.w, LAWN.d, bl]) + gk; if (key === GRID.key) return; GRID.key = key;
   const s = GRID.s, m = 0.25; GRID.x0 = LAWN.x - LAWN.w / 2 + m; GRID.z0 = LAWN.z - LAWN.d / 2 + m;
   GRID.nx = Math.max(2, Math.floor((LAWN.w - 2 * m) / s) + 1); GRID.nz = Math.max(2, Math.floor((LAWN.d - 2 * m) / s) + 1);
   GRID.free = new Uint8Array(GRID.nx * GRID.nz);
   for (let j = 0; j < GRID.nz; j++) for (let i = 0; i < GRID.nx; i++) {
     const x = GRID.x0 + i * s, z = GRID.z0 + j * s;
-    const wallHit = tr && Math.abs(z - tr.zEdge) < 0.2 && Math.abs(x - tr.stX) > tr.stW / 2 - 0.04;
-    GRID.free[j * GRID.nx + i] = wallHit || bl.some(([t, bx, bz, a, b]) => (t === 'r' ? Math.abs(x - bx) < a && Math.abs(z - bz) < b : Math.hypot(x - bx, z - bz) < a)) ? 0 : 1;
+    GRID.free[j * GRID.nx + i] = gelSperre(x, z, gk) || bl.some(([t, bx, bz, a, b]) => (t === 'r' ? Math.abs(x - bx) < a && Math.abs(z - bz) < b : Math.hypot(x - bx, z - bz) < a)) ? 0 : 1;
   }
 };
 const gIdx = (x, z) => { const i = Math.round((x - GRID.x0) / GRID.s), j = Math.round((z - GRID.z0) / GRID.s); return i < 0 || j < 0 || i >= GRID.nx || j >= GRID.nz ? -1 : j * GRID.nx + i; };
@@ -542,13 +531,13 @@ const walkTo = (x, z, look) => {
   buildGrid(); FIG.slow = false;
   let a = gIdx(FIG.x, FIG.z); if (a < 0 || !GRID.free[a]) { a = nearestFree(FIG.x, FIG.z); if (a >= 0) [FIG.x, FIG.z] = gPos(a); }
   // an Beeten lieber auf der Seite zur Kamera stehen, damit die Figur nicht hinter den Pflanzen verschwindet
-  const cd = camDir(st.az, st.el), front = look ? 1.6 : 0;
+  const cd = camDir(st.az, st.el), front = look && !(amHaus() && terraceY(x, z) > 0) ? 1.6 : 0; // auf der Veranda genau dorthin
   const b = nearestFree(x, z, (px, pz) => 0.12 * Math.hypot(px - FIG.x, pz - FIG.z) - front * Math.max(-0.9, Math.min(0.9, (px - x) * cd.x + (pz - z) * cd.z)));
   const p = astar(a, b); FIG.path = p ? p.slice(1) : []; FIG.look = look || null;
   return !!p;
 };
 const figToCell = (c) => walkTo(c.x, c.z, c);
-const figPlace = (c) => { buildGrid(); const q = nearestFree(c ? c.x : SHED.x - 0.18 * SHED.w, c ? c.z : SHED.z + SHED.d / 2 + 0.6); if (q >= 0) [FIG.x, FIG.z] = gPos(q); FIG.path = []; FIG.look = c || null; };
+const figPlace = (c) => { buildGrid(); const q = nearestFree(c ? c.x : shedVorn().x, c ? c.z : shedVorn().z); if (q >= 0) [FIG.x, FIG.z] = gPos(q); FIG.path = []; FIG.look = c || null; };
 // ---------- Arbeit sichtbar: Spaten, Rechen, Gießkanne, Leiter (Roadmap Phase 5.1) ----------
 // Mit großem Werkzeug in der Hand wird aus der allgemeinen Haltung die passende Bewegung; die Rechnung lief vorher über CMD.
 const WORKF = { dig: 260, rake: 200, water: 170, sit: 1500 }; // ms je Bild (sit: Pause, Bild 0 Schoß, 1 Trinken, 2 Schoß, 3 Bissen)
@@ -635,7 +624,7 @@ const figTick = (t, dt) => {
   if (act && WORKF[act]) f = REDUCE ? 0 : Math.floor((t - FIG.act.t0) / WORKF[act]) % 4;
   if (act === 'climb' && FIG.climb) [pose, f, lift] = climbAt(t - FIG.act.t0, FIG.climb), back = true;
   const blink = (pose === 'idle' || pose === 'sit') && !FIG.back && !REDUCE && t % 3900 < 140;
-  const hold = FIG.carry === 'schirm' ? 'schirm' : FIG.carry === 'maeher' && (moving || FIG.mow) ? 'push' : '';
+  const hold = FIG.carry === 'schirm' ? 'schirm' : FIG.carry === 'maeher' && (moving || FIG.mow) && !kraut() ? 'push' : '';
   const tool = pose === 'dig' ? FIG.carry : pose === 'water' && FIG.carry === 'schlauch' ? 'hose' : pose === 'reach' && FIG.climb && FIG.climb.pick ? 'pick' : '';
   const puppe = PUPPE.an && !PUPPE.fehler; // Vektorpuppe statt Sprite (nur Stil mit puppeAn)
   const angLive = NATIV_PUP_AN ? (back ? (moving && Math.abs(Math.sin(FIG.dir)) < 0.85 ? 'qb' : 'b') : (moving && Math.abs(Math.sin(FIG.dir)) < 0.62 ? 's' : 'q')) : '';

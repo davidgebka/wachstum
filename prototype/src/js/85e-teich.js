@@ -83,7 +83,7 @@ const animPond = (t, dt) => {
 // ---------- Anlegen ----------
 const pondSpotAt = (x, z, size) => {
   const [w, d] = POND[size], self = GARD.pond;
-  for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2, px = x + Math.cos(a) * (w / 2 + 0.15), pz = z + Math.sin(a) * (d / 2 + 0.15); if (!inLawn(px, pz, 0.1)) return null; if (k % 2 === 0 && onPath(x + Math.cos(a) * w * 0.3, z + Math.sin(a) * d * 0.3)) return null; }
+  for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2, px = x + Math.cos(a) * (w / 2 + 0.15), pz = z + Math.sin(a) * (d / 2 + 0.15); if (!inLawn(px, pz, 0.1) || !nurUnten(px, pz, 0.1)) return null; if (k % 2 === 0 && onPath(x + Math.cos(a) * w * 0.3, z + Math.sin(a) * d * 0.3)) return null; }
   if (onPath(x, z)) return null;
   const bl = blockers().filter((b) => !(self && b[0] === 'r' && Math.abs(b[1] - self.x) < 1e-6 && Math.abs(b[2] - self.z) < 1e-6));
   if (bl.some(([t, bx, bz, a, b]) => { const hw = a, hd = t === 'r' ? b : a; return Math.abs(x - bx) < hw + w / 2 + 0.04 && Math.abs(z - bz) < hd + d / 2 + 0.04; })) return null;

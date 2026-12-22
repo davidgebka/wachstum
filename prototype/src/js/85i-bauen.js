@@ -9,14 +9,14 @@ CMD.buildStop = () => { delete GARD.build; buildKey = ''; resim(); };
 CMD.ups = (u) => { const o = sanUps(u); if (Object.keys(o).length) GARD.ups = o; else delete GARD.ups; placeProps(); resim(); };
 // Schlauch am Wasserhahn: 'hahn' (Standard, Leitungswasser) oder 'tonne' (erst die Tonne leeren)
 CMD.hose = (v) => { if (v === 'tonne' && hahnOn()) GARD.hose = 'tonne'; else delete GARD.hose; resim(); };
-const buildName = (B) => (B.k === 'kit' ? 'Umbau am Schuppen' : B.k === 'craft' ? CRAFT[B.item].n + ' an der Werkbank' : (B.on ? '' : 'Abbau: ') + UPS[B.up].n);
+const buildName = (B) => (B.k === 'kit' ? 'Umbau ' + SHN().am : B.k === 'craft' ? CRAFT[B.item].n + ' an der Werkbank' : (B.on ? '' : 'Abbau: ') + UPS[B.up].n);
 const buildFinish = () => {
   const B = GARD.build; if (!B) return; delete GARD.build;
   if (B.k === 'craft') { const t = B.item === 'nest' ? 'Der Nistkasten ist fertig und hängt am Baum.' : 'Die Vogelscheuche ist fertig. Unter „Bauen“ kannst du sie aufstellen.'; if (B.item === 'nest') CMD.nest(); else { GARD.made = { scare: true }; resim(); } toast(t); if (isCozy()) say(sayV('build_done'), 3200); buildKey = ''; return; }
   if (B.k === 'kit') GARD.shed.kit = B.kit;
   else { const u = Object.assign({}, GARD.ups || {}); if (B.on) u[B.up] = true; else delete u[B.up]; if (Object.keys(u).length) GARD.ups = u; else delete GARD.ups; }
   shedTick(); placeProps(); buildGrid(); resim();
-  const t = B.k === 'kit' ? 'Der Umbau am Schuppen ist fertig.' : B.on ? UPS[B.up].n + ' ist fertig.' : UPS[B.up].n + ' ist abgebaut.';
+  const t = B.k === 'kit' ? 'Der Umbau ' + SHN().am + ' ist fertig.' : B.on ? UPS[B.up].n + ' ist fertig.' : UPS[B.up].n + ' ist abgebaut.';
   toast(t); if (isCozy()) say(sayV('build_done'), 3200);
 };
 // einmal am Tag nachsehen, ob die Baustelle fertig ist; in Cozy arbeitet die Figur dann am Schuppen
@@ -57,16 +57,17 @@ const sprSpot = (b) => {
   return Math.abs(dx) / (b.w / 2) > Math.abs(dz) / (b.d / 2) ? [b.x + Math.sign(dx) * (b.w / 2 + 0.16), b.z + cl(dz, b.d / 4)] : [b.x + cl(dx, b.w / 4), b.z + Math.sign(dz) * (b.d / 2 + 0.16)];
 };
 const visTick = () => {
-  const B = GARD.build, k = JSON.stringify([B ? [B.k, B.steps.length, B.kit && B.kit.size, B.kit && B.kit.roof] : 0, GARD.ups || 0, SHED.x, SHED.z, SHED.w, SHED.d, SHED.h, (GARD.shed && GARD.shed.rot) || 0, GARD.ups && GARD.ups.sprinkler ? BEDS.map((b) => [b.x, b.z, b.d, b.h]) : 0]);
+  const B = GARD.build, k = JSON.stringify([B ? [B.k, B.steps.length, B.kit && B.kit.size, B.kit && B.kit.roof] : 0, GARD.ups || 0, SHED.x, SHED.z, SHED.w, SHED.d, SHED.h, (GARD.shed && GARD.shed.rot) || 0, GARD.ups && GARD.ups.sprinkler ? BEDS.map((b) => [b.x, b.z, b.d, b.h]) : 0, gelKey()]);
   if (k === buildVis) return; buildVis = k; gClear(buildG); gClear(upsG);
-  const x = SHED.x, z = SHED.z, W = SHED.w, D = SHED.d, H = SHED.h;
+  const x = SHED.x, z = SHED.z, W = SHED.w, D = SHED.d, H = SHED.h, wbl = werkbankLok();
+  const an = (G, lx, lz, s, ry) => { const [px, pz] = shedW(lx, lz), o = gGrp(G, px, pz, s); o.rotation.y = shedAngle() + (ry || 0); return o; }, bankAn = (G) => { const o = an(G, wbl[0], wbl[1], WERKB.s, amHaus() ? -Math.PI / 2 : 0); o.position.y = bodenY(); return o; };
   if (B && B.k === 'craft') { // auf der Werkbank: Latten im Kreuz oder ein halber Kasten
-    const wb = gGrp(buildG, x - W / 2 - WERKB.x, z, WERKB.s), bx = 0, bz = 0, by = 0.37;
+    const wb = bankAn(buildG), bx = 0, bz = 0, by = 0.37;
     if (B.item === 'nest') { gAdd(wb, new THREE.BoxGeometry(0.09, 0.11, 0.08), woodM, bx, by + 0.055, bz + 0.05); gAdd(wb, new THREE.BoxGeometry(0.1, 0.012, 0.1), woodD, bx, by + 0.006, bz - 0.12); }
     else { gAdd(wb, new THREE.BoxGeometry(0.03, 0.02, 0.46), woodM, bx, by + 0.01, bz); gAdd(wb, new THREE.BoxGeometry(0.22, 0.02, 0.03), woodM, bx, by + 0.03, bz + 0.12); gAdd(wb, new THREE.BoxGeometry(0.1, 0.04, 0.1), lam(BAUC.nistBrett), bx, by + 0.02, bz - 0.18); }
   } else if (B) {
     // Bretter und Ziegel vor der linken Ecke
-    const st0 = gGrp(buildG, x - W / 2 - 0.3, z + D / 2 + 0.75, [2.4, 2, 2.4]), px = 0, pz = 0;
+    const st0 = an(buildG, -W / 2 - 0.3, D / 2 + 0.75, [2.4, 2, 2.4]), px = 0, pz = 0;
     for (let i = 0; i < 4; i++) gAdd(st0, new THREE.BoxGeometry(0.5, 0.03, 0.09), i % 2 ? woodD : woodM, px, 0.02 + i * 0.032, pz + (i % 2) * 0.01, 0.12 * (i % 3 - 1));
     gAdd(st0, new THREE.BoxGeometry(0.16, 0.12, 0.12), lam(BAUC.ziegel), px + 0.12, 0.06, pz - 0.16);
     if (B.k === 'kit') {
@@ -84,7 +85,7 @@ const visTick = () => {
   }
   const U = GARD.ups || {};
   if (U.bench) { // Werkbank an der linken Wand, mit Schraubstock und Kiste
-    const wb = gGrp(upsG, x - W / 2 - WERKB.x, z, WERKB.s), bx = 0, bz = 0, bh = 0.34;
+    const wb = bankAn(upsG), bx = 0, bz = 0, bh = 0.34;
     gAdd(wb, new THREE.BoxGeometry(0.24, 0.04, 0.52), woodM, bx, bh, bz);
     [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => gAdd(wb, new THREE.BoxGeometry(0.03, bh, 0.03), woodD, bx + a * 0.09, bh / 2, bz + b * 0.22));
     gAdd(wb, new THREE.BoxGeometry(0.2, 0.02, 0.46), woodD, bx, 0.08, bz);
@@ -107,7 +108,7 @@ const visTick = () => {
     }
   }
   if (U.sprinkler) BEDS.forEach((b) => { // Sprenkler vorn am Beetrand: Fuß, Rohr, drehender Kopf
-    const [sx, sz] = sprSpot(b), G = new THREE.Group(); G.position.set(sx, 0, sz); upsG.add(G); G.userData.dir = Math.atan2(b.x - sx, -(b.z - sz));
+    const [sx, sz] = sprSpot(b), G = new THREE.Group(); G.position.set(sx, b.y0, sz); upsG.add(G); G.userData.dir = Math.atan2(b.x - sx, -(b.z - sz));
     gAdd(G, new THREE.CylinderGeometry(0.05, 0.065, 0.02, 12), lam(BAUC.schlauch), 0, 0.01, 0); gAdd(G, new THREE.CylinderGeometry(0.011, 0.011, 0.11, 8), metM, 0, 0.075, 0);
     const hd = gAdd(G, new THREE.BoxGeometry(0.09, 0.022, 0.022), lam(BAUC.sprenkler), 0, 0.14, 0); hd.userData.head = 1;
     G.userData.spr = b;
@@ -119,7 +120,7 @@ const visTick = () => {
     const arc = gAdd(upsG, new THREE.TorusGeometry(0.16, 0.012, 6, 14, Math.PI), hoseM, rx - 0.24, TM.h * 0.86, BARREL.z + 0.17); arc.rotation.y = 0.5;
   }
   if (U.tools) { // Werkzeugwand vorn rechts neben der Tür
-    const wz = gGrp(upsG, x + W / 2 - 0.35, z + D / 2 + 0.05, [2.2, 2.1, 2.2]), tx = 0, tz = 0;
+    const wz = amHaus() ? an(upsG, -W / 2 + 1.75, -D / 2 + 0.1, [2.2, 2.1, 2.2]) : an(upsG, W / 2 - 0.35, D / 2 + 0.05, [2.2, 2.1, 2.2]), tx = 0, tz = 0; wz.position.y = bodenY();
     gAdd(wz, new THREE.BoxGeometry(0.15, 0.32, 0.015), lam(BAUC.werkzeugBrett), tx, 0.62, tz);
     [[-0.045, BAUC.werkzeugGrau, 0.2], [0, BAUC.werkzeugBraun, 0.24], [0.045, BAUC.werkzeugGruen, 0.16]].forEach(([dx, c, l]) => gAdd(wz, new THREE.BoxGeometry(0.014, l, 0.014), lam(c), tx + dx, 0.62 - (0.24 - l) / 2, tz + 0.015));
   }
@@ -137,7 +138,7 @@ const sprTick = (t) => {
   sprDrops.forEach((m, i) => {
     const G = run[Math.floor(i / 18)]; if (!G || REDUCE) { m.visible = false; return; }
     const u = ((t / 700) + (i % 18) / 18) % 1, a = G.userData.dir + Math.sin(t / 1300 + i % 3 * 0.1) * 0.9 + ((i % 18) - 8.5) * 0.03, r = 0.08 + 0.55 * u;
-    m.visible = true; m.position.set(G.position.x + Math.sin(a) * r, 0.14 + 0.3 * 4 * u * (1 - u), G.position.z - Math.cos(a) * r);
+    m.visible = true; m.position.set(G.position.x + Math.sin(a) * r, G.position.y + 0.14 + 0.3 * 4 * u * (1 - u), G.position.z - Math.cos(a) * r);
   });
 };
 // ---------- Schuppen umsetzen (Cozy, Objektmenü) ----------

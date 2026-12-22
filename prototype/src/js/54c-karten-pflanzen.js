@@ -94,19 +94,19 @@ const wieseKarten = () => {
   kSicht(gr, true);
 };
 const wieseBauen = (gr, KW) => {
-  const S = MEAD.kS, now = absDay(), dd = Math.floor(st.day), s = MEAD.s, base = lawnMats[0].color, bloom = dd > seas('wieseBlueteVon') && dd < seas('wieseBlueteBis'), snow = wxNow.cover > 0.3, px1 = 1 / kPxM(), L = [];
+  const S = MEAD.kS, now = absDay(), dd = Math.floor(st.day), s = MEAD.s, base = lawnMats[0].color, bloom = wBluete(dd), kr = kraut(), snow = wxNow.cover > 0.3, px1 = 1 / kPxM(), L = [];
   const rImg = [kImgBuschel(0), kImgBuschel(1), kImgBuschel(2)], rb = kImgBluete(), cc = new THREE.Color(), J = MEAD.jit, cd = kCamPush(0.02);
   for (let q = 0; q < MEAD.ok.length; q++) {
     if (!MEAD.ok[q]) continue;
-    const i = q % MEAD.nx, j = (q - i) / MEAD.nx, x = MEAD.x0 + i * s, z = MEAD.z0 + j * s, w = MEAD.wear[q], H = grassH(q, now), h = (0.014 + 0.12 * H) * (1 - 0.8 * w) * (snow ? 0.4 : 1);
+    const i = q % MEAD.nx, j = (q - i) / MEAD.nx, x = MEAD.x0 + i * s, z = MEAD.z0 + j * s, w = MEAD.wear[q], H = grassH(q, now), h = (0.014 + (kr ? 0.2 : 0.12) * H) * (1 - 0.8 * w) * (snow ? 0.4 : 1), y0 = MEAD.y[q];
     if (S === 0 && H < 0.38) continue; // fern: nur hohes Gras
     const nT = S === 2 ? 2 : 1;
     for (let t = 0; t < nT; t++) {
       const jx = (J[q * 4 + t] - 0.5) * s * 0.9, jz = (J[q * 4 + 1 + t] - 0.5) * s * 0.9, hh = Math.max(h * (0.8 + 0.4 * J[q * 4 + t]) * KW.hoehe, 2.2 * px1), ww = Math.max((0.1 + 0.04 * H) * KW.breite * (S === 0 ? 1.6 : 1), 2.6 * px1);
-      cc.copy(base).lerp(mGreen, 0.3 + 0.15 * H).multiplyScalar(0.98 + 0.12 * J[q * 4 + 3 - t]); if (H > 0.55) cc.lerp(mTall, (H - 0.55) * 0.9); if (w > 0.3) cc.lerp(mDry, (w - 0.3) * 0.5);
-      L.push({ r: rImg[(q + t) % 3], p: [x + jx + cd[0], 0 + cd[1], z + jz + cd[2]], b: [-ww / 2, 0, ww / 2, hh * (S === 0 ? 1.15 : 1.1)], tint: kTint(cc), lit: 1 });
+      wFarbe(cc, base, H, w, J[q * 4 + 3 - t], dd);
+      L.push({ r: rImg[(q + t) % 3], p: [x + jx + cd[0], y0 + cd[1], z + jz + cd[2]], b: [-ww / 2, 0, ww / 2, hh * (S === 0 ? 1.15 : 1.1)], tint: kTint(cc), lit: 1 });
     }
-    if (S >= 1) { const on = bloom && H > 0.5 && w < 0.3 && J[q * 4 + 2] < 0.2 + (H - 0.5) * 0.5; if (on) { const fw = Math.max(0.05 * (0.8 + 0.5 * J[q * 4 + 1]), 3.2 * px1); cc.set(FLC[Math.floor(J[q * 4 + 3] * FLC.length)]); L.push({ r: rb, p: [x + (J[q * 4] - 0.5) * s * 0.9 + cd[0] * 2, h * 0.95 + cd[1] * 2, z + (J[q * 4 + 1] - 0.5) * s * 0.9 + cd[2] * 2], b: [-fw / 2, -fw / 2, fw / 2, fw / 2], tint: kTint(cc), lit: 1 }); } }
+    if (S >= 1) { const on = bloom && H > 0.5 && w < 0.3 && J[q * 4 + 2] < 0.2 + (H - 0.5) * 0.5; if (on) { const fw = Math.max(0.05 * (0.8 + 0.5 * J[q * 4 + 1]), 3.2 * px1); cc.set(wFlor()[Math.floor(J[q * 4 + 3] * FLC.length)]); L.push({ r: rb, p: [x + (J[q * 4] - 0.5) * s * 0.9 + cd[0] * 2, y0 + h * 0.95 + cd[1] * 2, z + (J[q * 4 + 1] - 0.5) * s * 0.9 + cd[2] * 2], b: [-fw / 2, -fw / 2, fw / 2, fw / 2], tint: kTint(cc), lit: 1 }); } }
   }
   kSetze(gr, L);
 };

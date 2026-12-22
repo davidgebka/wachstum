@@ -3,9 +3,9 @@
 // stehen in Gärtnern hinter „Mehr“ in der Gartenkarte. Die Dialoge sind dieselben wie in Planen.
 const MEHR = [
   ['Bauen & Garten', [
-    ['bauen', 'Bauen & Gestalten', 'Beete, Bäume, Teich, Hecke, Schuppen und Deko'],
+    ['bauen', 'Bauen & Gestalten', 'Beete, Bäume, Teich, Hecke, ' + SHN().n + ' und Deko'],
     ['welt', 'Weltkarte & Gärten', 'Alle Regionen und deine gespeicherten Gärten'],
-    ['gedit', 'Garten bearbeiten', 'Beete, Bäume, Schuppen und Teich ändern']
+    ['gedit', 'Garten bearbeiten', amHaus() ? 'Beete, Bäume und Teich ändern' : 'Beete, Bäume, Schuppen und Teich ändern']
   ]],
   ['Bücher & Planung', [
     ['nbuch', 'Naturbuch', 'Vögel, Samentüten, Rezepte und Ziele'],
@@ -41,17 +41,17 @@ const bauenItems = () => {
       !GARD.feeder ? ['Futterhaus aufhängen', 'Lockt im Winter mehr Vogelarten an', run(() => CMD.feeder())] : (feedSeason(d) && !feedFull(d) ? ['Futterhaus nachfüllen', 'Wintervögel freuen sich über Futter', run(() => CMD.feed())] : null),
       !GARD.scare ? ['Vogelscheuche aufstellen', 'Schützt reife Erdbeeren vor Vögeln', run(() => (GARD.ups && GARD.ups.bench && !(GARD.made && GARD.made.scare) && OBJRUN.craftScare && !GARD.build ? OBJRUN.craftScare() : scarePlaceStart()))] : null
     ].filter(Boolean)],
-    ['Schuppen & Strom', [
-      [GARD.build ? 'Baustelle ansehen' : 'Schuppen gestalten', GARD.build ? buildLine(GARD.build) : 'Dach, Farbe, Fenster und Stil anpassen', run(() => shedKitDialog())],
+    [SHN().n + ' & Strom', [
+      [GARD.build ? 'Baustelle ansehen' : SHN().n + ' gestalten', GARD.build ? buildLine(GARD.build) : 'Dach, Farbe, Fenster und Stil anpassen', run(() => shedKitDialog())],
       GARD.build ? ['Baustelle abbrechen', 'Laufendes Bauvorhaben beenden', run(() => CMD.buildStop())] : null,
-      ['Schuppen ausbauen', 'Werkbank, Dachrinne und Erweiterungen', run(() => shedKitDialog('ausbau'))],
-      !GARD.build ? ['Schuppen umsetzen', 'Einen neuen Platz im Garten wählen', run(() => shedPlaceStart())] : null,
+      [SHN().n + ' ausbauen', 'Werkbank, Dachrinne und Erweiterungen', run(() => shedKitDialog('ausbau'))],
+      !GARD.build && !amHaus() ? ['Schuppen umsetzen', 'Einen neuen Platz im Garten wählen', run(() => shedPlaceStart())] : null,
       regCan('power') && [solarN() ? 'Strom und Akku' : 'Strom vom Dach', 'Solarmodule und Speicher verwalten', run(() => powerDialog())],
-      solarN() ? ['Abend ansehen', 'Licht am Schuppen bei Dämmerung zeigen', run(() => eveSet(true))] : null
+      solarN() ? ['Abend ansehen', 'Licht ' + SHN().am + ' bei Dämmerung zeigen', run(() => eveSet(true))] : null
     ].filter(Boolean)],
     ['Möbel & Deko', [
       ['Gartenausstattung öffnen', 'Pflanzkübel, Brunnen, Sitzplätze & Tische aufstellen', run(() => dekoDialog())],
-      hasLawn() && !FIG.mow ? ['Rasen mähen', 'Frischer Schnitt für Wiese und Kompost', run(() => { startMow(); })] : null
+      hasLawn() && !FIG.mow ? [WTXT().tun, WTXT().info, run(() => { startMow(); })] : null
     ].filter(Boolean)]
   ];
 };

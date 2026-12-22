@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.36",
-    "generatedAt": "2026-12-22T19:10:38.054Z",
+    "version": "0.37",
+    "generatedAt": "2026-12-22T19:56:33.913Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -1720,14 +1720,12 @@
           "t": "Im Hochsommer singen die Zikaden in den Zedern und Kakibäumen."
         }
       },
-      "shedStyle": "naya",
+      "shedStyle": "engawa",
       "shed": {
         "wall": [
-          "holz",
-          "blech"
+          "holz"
         ],
         "roof": [
-          "sattel",
           "pult"
         ],
         "cover": [
@@ -1737,15 +1735,17 @@
           "trapez"
         ],
         "door": [
-          "einfach"
+          "einfach",
+          "doppel"
         ],
         "win": [
           "kein",
-          "klein"
+          "klein",
+          "gross"
         ],
         "col": {
           "wall": [
-            "#b8784e",
+            "#d9ccb0",
             "#b8784e",
             "#543222",
             null
@@ -1756,26 +1756,27 @@
             null
           ],
           "door": [
-            "#b8784e",
+            "#543222",
             "#b8784e",
             "#2b2422"
           ],
           "frame": [
-            "#f5ebd2",
-            "#b8784e"
+            "#543222",
+            "#b8784e",
+            "#2b2422"
           ]
         },
         "kit": {
           "wall": "holz",
-          "roof": "sattel",
+          "roof": "pult",
           "cover": "kawara",
           "door": "einfach",
-          "win": "klein",
+          "win": "kein",
           "col": {
-            "wall": "#b8784e",
+            "wall": "#d9ccb0",
             "roof": "#3d6597",
-            "door": "#b8784e",
-            "frame": "#f5ebd2"
+            "door": "#543222",
+            "frame": "#543222"
           }
         }
       },
@@ -1785,18 +1786,18 @@
         "tap": true
       },
       "view": {
-        "az": 225
+        "az": 135
       },
       "edge": "keine",
       "edgeSides": [
         "N"
       ],
       "house": {
-        "x": 0,
-        "w": 4.6,
-        "d": 1.55,
-        "porchD": 0.9,
-        "porchY": 0.24
+        "kind": "jp",
+        "w": 4.8,
+        "d": 1.7,
+        "porchD": 2.2,
+        "porchY": 0.32
       },
       "style": "papier",
       "farben": {
@@ -2338,7 +2339,7 @@
           "{x}、どこがかゆいの？"
         ],
         "build_go": [
-          "小屋づくりの続きをやろう。",
+          "縁側づくりの続きをやろう。",
           "一歩ずつ進めよう。",
           "トンカチと釘、よし始めよう。"
         ],
@@ -2472,6 +2473,18 @@
           "ぴかぴかになった！",
           "手もさっぱり。"
         ],
+        "boar_schaden": [
+          "わっ、イノシシが畑に！",
+          "こら、それはうちの野菜だよ！"
+        ],
+        "boar_weg": [
+          "イノシシが来たけど、帰っていったね。",
+          "ここには入れないよ。"
+        ],
+        "boar_zaun": [
+          "これでイノシシも入れないね。",
+          "柵は地面すれすれに張らないとね。"
+        ],
         "dig_corner": [
           "よし、ここで好きなだけ掘っていいよ！",
           "楽しそうだなぁ。",
@@ -2503,7 +2516,7 @@
           "あったかい上着にしよう。"
         ],
         "jacke_aus": [
-          "上着は小屋にしまおう。",
+          "上着は納戸にしまおう。",
           "あぁ、暖かくなってきた。",
           "晴れて気持ちいい！"
         ],
@@ -3491,7 +3504,7 @@
       "_g0": {
         "name": "東北の畑",
         "lawn": {
-          "w": 14,
+          "w": 21.5,
           "d": 9
         },
         "loc": "komori",
@@ -3505,7 +3518,7 @@
               "age": 14,
               "G": []
             },
-            "x": -1.4,
+            "x": -2.65,
             "z": -2.2
           },
           {
@@ -3517,42 +3530,42 @@
               "age": 8,
               "G": []
             },
-            "x": 5.9,
-            "z": -1.6
+            "x": 9.3,
+            "z": -2.2
           }
         ],
         "shed": {
-          "x": -4.9,
-          "z": -0.6,
+          "x": -9.65,
+          "z": -0.2,
           "kit": {
             "size": "mittel",
             "wall": "holz",
-            "roof": "sattel",
+            "roof": "pult",
             "cover": "kawara",
             "door": "einfach",
-            "win": "klein",
+            "win": "kein",
             "col": {
-              "wall": "#b8784e",
+              "wall": "#d9ccb0",
               "roof": "#3d6597",
-              "door": "#b8784e",
-              "frame": "#f5ebd2"
+              "door": "#543222",
+              "frame": "#543222"
             },
             "solar": 0
           }
         },
         "heap": {
-          "x": -6.1,
+          "x": -7.35,
           "z": 3.3
         },
         "paths": [
           [
-            -0.4,
+            0.95,
             1.3,
-            10.6,
+            19,
             0.7
           ],
           [
-            -0.1,
+            -1.35,
             -1,
             0.8,
             4.3
@@ -3562,7 +3575,7 @@
           {
             "id": "I",
             "name": "大根 & 小松菜",
-            "x": 1.6,
+            "x": 0.35,
             "z": -0.3,
             "type": "boden",
             "h": 0.14,
@@ -3578,7 +3591,7 @@
           {
             "id": "II",
             "name": "枝豆 & 紫蘇",
-            "x": 3.9,
+            "x": 2.65,
             "z": -0.3,
             "type": "boden",
             "h": 0.12,
@@ -3596,17 +3609,17 @@
           {
             "id": "dk_jp1",
             "k": "holzbank",
-            "x": 1.7,
-            "z": -3.75,
-            "y": 0.42,
-            "r": 0
+            "x": -9.8,
+            "z": -0.1,
+            "y": 0.32,
+            "r": 1
           },
           {
             "id": "dk_jp2",
             "k": "metalltisch",
-            "x": 0.2,
-            "z": -3.75,
-            "y": 0.42,
+            "x": -9.75,
+            "z": -1.3,
+            "y": 0.32,
             "r": 0
           }
         ]
@@ -4057,7 +4070,7 @@
       "house": {
         "kind": "lig",
         "terraceY": 0.34,
-        "terraceD": 2.4
+        "terraceD": 3.4
       },
       "style": "papier",
       "farben": {
@@ -4585,8 +4598,8 @@
           "Acquazzone ligure, arrivo!"
         ],
         "tool_maeher": [
-          "Prendo il tosaerba.",
-          "Una passata e l'erba profuma d'estate."
+          "Prendo la falce.",
+          "Due colpi di falce e le erbe profumano."
         ],
         "pick": [
           "Che raccolto: {x}!",
@@ -4643,6 +4656,18 @@
         "rinse": [
           "Subito un po' d'acqua.",
           "Così l'erba non si brucia."
+        ],
+        "boar_schaden": [
+          "Oh no, un cinghiale nell'orto!",
+          "Via di lì, è la mia verdura!"
+        ],
+        "boar_weg": [
+          "C'era un cinghiale, ma se n'è andato.",
+          "Di qui non si passa!"
+        ],
+        "boar_zaun": [
+          "Ecco, di qui il cinghiale non passa più.",
+          "Il filo deve stare raso terra."
         ],
         "dig_corner": [
           "Qui puoi scavare quanto vuoi!",
@@ -5415,6 +5440,12 @@
       },
       "waterCap": 1200,
       "roofCatch": 0.8,
+      "wiese": "kraeuter",
+      "wild": {
+        "k": "cinghiale",
+        "n": "Wildschwein (Cinghiale)",
+        "t": "Kommt in manchen Nächten aus der Macchia, vor allem im Herbst, und bricht Beete nach Wurzeln und Larven auf."
+      },
       "recipes": [
         [
           "pesto",
@@ -5735,7 +5766,7 @@
         "name": "Orto sulla fascia",
         "lawn": {
           "w": 14,
-          "d": 8
+          "d": 9
         },
         "loc": "castellaro",
         "trees": [
@@ -5749,7 +5780,7 @@
               "G": []
             },
             "x": 5.6,
-            "z": 1.6
+            "z": 2.1
           },
           {
             "id": "O2",
@@ -5761,12 +5792,12 @@
               "G": []
             },
             "x": 5.2,
-            "z": -0.7
+            "z": -0.2
           }
         ],
         "shed": {
           "x": -5.1,
-          "z": 0,
+          "z": 0.5,
           "kit": {
             "size": "mittel",
             "wall": "stein",
@@ -5785,18 +5816,18 @@
         },
         "heap": {
           "x": -6.2,
-          "z": 3.1
+          "z": 3.6
         },
         "paths": [
           [
             -0.6,
-            1.85,
+            2.35,
             11,
             0.7
           ],
           [
             -0.15,
-            0.35,
+            0.85,
             0.95,
             2.5
           ]
@@ -5806,7 +5837,7 @@
             "id": "I",
             "name": "Basilico & Pomodori",
             "x": -1.75,
-            "z": 0.35,
+            "z": 0.85,
             "type": "boden",
             "border": "stein",
             "h": 0.05,
@@ -5823,7 +5854,7 @@
             "id": "II",
             "name": "Carciofi, Zucchini & Fico d'India",
             "x": 1.75,
-            "z": 0.35,
+            "z": 0.85,
             "type": "boden",
             "border": "stein",
             "h": 0.05,
@@ -5835,6 +5866,23 @@
               "ZZ..rr",
               "e.p.mm"
             ]
+          },
+          {
+            "id": "III",
+            "name": "Erbe & Carciofi",
+            "x": -3.6,
+            "z": -2.7,
+            "type": "boden",
+            "border": "stein",
+            "h": 0.05,
+            "wc": 48,
+            "n0": 7,
+            "minr": 0.06,
+            "rows": [
+              "a..r.tss",
+              "....M...",
+              "a..r.too"
+            ]
           }
         ],
         "deko": [
@@ -5842,7 +5890,7 @@
             "id": "dk_lig1",
             "k": "holzbank",
             "x": 3.9,
-            "z": -3.6,
+            "z": -4.1,
             "y": 0.34,
             "r": 0
           },
@@ -5850,7 +5898,7 @@
             "id": "dk_lig2",
             "k": "metalltisch",
             "x": 3.9,
-            "z": -2.7,
+            "z": -3.2,
             "y": 0.34,
             "r": 0
           }
@@ -11882,6 +11930,9 @@
       "deko",
       "pond",
       "rinse",
+      "boar_schaden",
+      "boar_weg",
+      "boar_zaun",
       "dig_corner",
       "bath",
       "bath_move",
@@ -12660,6 +12711,18 @@
         "Schnell Wasser drauf.",
         "Gut verdünnen, dann bleibt alles grün."
       ],
+      "boar_schaden": [
+        "Oh nein, ein Wildschwein in den Beeten!",
+        "Weg da, das ist mein Gemüse!"
+      ],
+      "boar_weg": [
+        "Da war ein Wildschwein. Es ist wieder weg.",
+        "Hier kommst du nicht rein!"
+      ],
+      "boar_zaun": [
+        "So, da kommt kein Wildschwein mehr durch.",
+        "Der Draht muss dicht am Boden sitzen."
+      ],
       "dig_corner": [
         "Hier darfst du buddeln.",
         "Eine eigene Ecke für dich!"
@@ -12852,7 +12915,7 @@
           "id": "say",
           "label": "SAYS (Basis)",
           "status": "ok",
-          "detail": "81/81 (Quelle: 64-sprueche.js)"
+          "detail": "84/84 (Quelle: 64-sprueche.js)"
         }
       ]
     },
@@ -12980,7 +13043,7 @@
           "id": "say",
           "label": "SAYS 100%",
           "status": "ok",
-          "detail": "81/81"
+          "detail": "84/84"
         }
       ]
     },
@@ -13084,7 +13147,7 @@
           "id": "g0",
           "label": "g0() Startgarten",
           "status": "ok",
-          "detail": "2 Bäume, 2 Beete, 2 Deko"
+          "detail": "2 Bäume, 3 Beete, 2 Deko"
         },
         {
           "id": "chrDef",
@@ -13108,7 +13171,7 @@
           "id": "say",
           "label": "SAYS 100%",
           "status": "ok",
-          "detail": "81/81"
+          "detail": "84/84"
         }
       ]
     }

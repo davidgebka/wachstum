@@ -251,7 +251,7 @@ const placeNest = () => {
   nestBox.visible = !!GARD.nest;
   const t = nestTree();
   if (t) { const a = Math.atan2(1, -1), r = Math.min(0.16, 0.035 + 0.009 * t.s.age) + 0.05, y = Math.max(0.6, ulOf(t.art, t.ul).stem * 0.8); nestBox.position.set(t.x + Math.sin(a) * r, y, t.z + Math.cos(a) * r); nestBox.rotation.set(0, a, 0); }
-  else { nestBox.position.set(SHED.x + 0.26 * SHED.w, 1.65, SHED.z + SHED.d / 2 + 0.12); nestBox.rotation.set(0, 0, 0); }
+  else { const [nx, nz] = shedW(0.26 * SHED.w, SHED.d / 2 + 0.12); nestBox.position.set(nx, 1.65, nz); nestBox.rotation.set(0, shedAngle(), 0); }
   const r = nestBox.rotation.y; NEST.nx = Math.sin(r); NEST.nz = Math.cos(r); NEST.x = nestBox.position.x + NEST.nx * 0.09; NEST.y = nestBox.position.y + 0.12; NEST.z = nestBox.position.z + NEST.nz * 0.09;
 };
 // ---------- Futterhaus ----------
@@ -277,7 +277,7 @@ const placeFeeder = (d) => {
   feeder.visible = !!GARD.feeder; feedSeed.visible = feedFull(d);
   const t = feedTree();
   if (t) { const a = t === nestTree() ? Math.atan2(-1, 1) : Math.atan2(1, 1), y = Math.max(1.0, ulOf(t.art, t.ul).stem * 0.95); feeder.position.set(t.x + Math.sin(a) * 0.42, y, t.z + Math.cos(a) * 0.42); feedPole.visible = false; feedRope.visible = true; }
-  else { feeder.position.set(SHED.x - SHED.w / 2 - 0.3, 1.5, SHED.z + SHED.d / 2 + 0.6); feedPole.visible = true; feedRope.visible = false; }
+  else { const [fx, fz] = shedW(-SHED.w / 2 - 0.3, SHED.d / 2 + 0.6); feeder.position.set(fx, 1.5, fz); feedPole.visible = true; feedRope.visible = false; }
   FEED.x = feeder.position.x; FEED.y = feeder.position.y + 0.035; FEED.z = feeder.position.z;
 };
 const twigG = new THREE.Group(); propsG.add(twigG); let twigKey = '';
@@ -359,13 +359,13 @@ const animCat = (t, dt) => {
     moving = catStep(dt, CAT.st === 'out' && CAT.flee ? 1.1 : 0.42); pose = 'walk' + (Math.floor(CAT.walk / 0.06) % 4);
     if (!moving) {
       if (CAT.st === 'out') { CAT.st = 'gone'; CAT.m.visible = false; return; }
-      if (CAT.st === 'toDig' && CAT.dig) { const c = CAT.dig, b = c.b; CAT.hop = { t0: t, x0: CAT.x, z0: CAT.z, y0: 0, x1: c.x, z1: c.z, y1: b.h, next: () => { CAT.st = 'dig'; CAT.t0 = t; } }; }
+      if (CAT.st === 'toDig' && CAT.dig) { const c = CAT.dig, b = c.b; CAT.hop = { t0: t, x0: CAT.x, z0: CAT.z, y0: terraceY(CAT.x, CAT.z), x1: c.x, z1: c.z, y1: b.h, next: () => { CAT.st = 'dig'; CAT.t0 = t; } }; }
       else { CAT.st = 'sit'; CAT.t0 = t; }
     }
   } else if (CAT.st === 'dig') {
     pose = 'dig' + (Math.floor((t - CAT.t0) / 230) % 2);
     if (t - CAT.t0 > 3200) { CAT.dug = d; const c = CAT.dig; CAT.dig = null; buildGrid(); const q = nearestFree(c.x, c.z), [ox, oz] = q >= 0 ? gPos(q) : [c.x, c.z + 0.6];
-      CAT.hop = { t0: t, x0: CAT.x, z0: CAT.z, y0: CAT.y, x1: ox, z1: oz, y1: 0, next: () => { catGo(CAT.rest[0], CAT.rest[1]); CAT.st = 'toRest'; } }; }
+      CAT.hop = { t0: t, x0: CAT.x, z0: CAT.z, y0: CAT.y, x1: ox, z1: oz, y1: terraceY(ox, oz), next: () => { catGo(CAT.rest[0], CAT.rest[1]); CAT.st = 'toRest'; } }; }
   } else if (CAT.st === 'wait') { // wartet auf die Figur, die sie streicheln will
     pose = 'sit0'; faceTo(CAT.m, FIG.x - CAT.x, FIG.z - CAT.z);
     if ((!FIG.path.length && Math.hypot(FIG.x - CAT.x, FIG.z - CAT.z) < 0.7) || t - CAT.t0 > 6000) { CAT.st = 'pet'; CAT.t0 = t; purr(3); }
@@ -376,7 +376,7 @@ const animCat = (t, dt) => {
   } else if (CAT.st === 'sit') { pose = (t % 4200) < 160 ? 'blink0' : 'sit0'; if (t - CAT.t0 > 7000) { CAT.st = 'sleep'; CAT.t0 = t; } }
   else if (CAT.st === 'sleep') pose = 'sleep' + (REDUCE ? 0 : Math.floor(t / 1300) % 2);
   if (!CAT.hop && CAT.st !== 'dig') CAT.y = 0;
-  showFlat(CAT.m, CAT.x, CAT.y + 0.004, CAT.z, catTex(CAT.who || 'willy', pose));
+  showFlat(CAT.m, CAT.x, (CAT.hop || CAT.st === 'dig' ? CAT.y : terraceY(CAT.x, CAT.z)) + 0.004, CAT.z, catTex(CAT.who || 'willy', pose));
 };
 // für heute weg: läuft (schnell, wenn verscheucht) zum Gartenrand
 const catAway = (flee) => { CAT.away = st.year * 400 + Math.floor(st.day); CAT.flee = !!flee; if (CAT.hop || CAT.st === 'off' || CAT.st === 'gone') return; CAT.dig = null; const [ex, ez] = catEntry(); catGo(ex, ez); CAT.st = 'out'; };
@@ -603,7 +603,7 @@ const updFauna = (d) => {
   crackM.visible = SIM.cap[dI(d)] < TANK; tankStand(Math.min(1, SIM.tank[dI(d)] / TANK)); // Tonne: gerissen, leer
   const ps = st.roots ? [] : catPoops(d);
   poopM.forEach((m, i) => { const e = ps[i]; if (!e) { m.visible = false; m.userData.e = null; return; } const c = cells[e.k]; m.userData.e = e; m.userData.cell = c; m.userData.face = e.d % 2 ? 1 : -1; m.userData.x = c.x + ((e.d * 7) % 5 - 2) * 0.025; m.userData.z = c.z + ((e.d * 3) % 5 - 2) * 0.02; });
-  twigG.visible = !st.roots; updDog(d);
+  twigG.visible = !st.roots; updDog(d); updBoar(d); zaunTick(); schneeTick();
 };
 let faunaErr = 0;
 const animFauna = (t, dt) => {
@@ -612,7 +612,7 @@ const animFauna = (t, dt) => {
   faunaG.visible = !st.roots;
   const d = Math.floor(st.day), dd = dI(d);
   if (isCozy() && FIG.act && FIG.act.pose === 'kneel') robinT = t + 7000; // das Rotkehlchen kommt, wenn jemand in der Erde arbeitet
-  animCat(t, dt); animDog(t, dt); animPetCats(t, dt); animTort(t, dt); animRast(t, dt);
+  animCat(t, dt); animDog(t, dt); animPetCats(t, dt); animTort(t, dt); animBoar(t, dt); bachTick(t); animRast(t, dt);
   BIRDS.forEach((B) => animBird(B, t, dt, d, dd));
   animSwal(t, d, dd); animInsects(t, d, dd); animGround(t);
   // Katzenhaufen: der von heute erst, wenn die Katze fertig gescharrt hat

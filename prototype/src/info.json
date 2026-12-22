@@ -1,16 +1,29 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.36",
+  "version": "0.37",
   "datum": "2026-12-22",
   "neu": [
-    "Jede Region hat ihre eigene Hütte: Gartenhaus mit Blumenkasten in Süddeutschland, verputztes Rustico mit Klappläden in Ligurien, Naya mit Holzsteg, Gittertüren und Regenkette in Japan. Größe, Dach, Wand und Farben wählst du weiter im Baukasten, andere Bauarten ab dem zweiten Jahr.",
-    "Regenspeicher zum Aussuchen: Regentonne, Holzfass, Zisterne, IBC-Container mit 1000 Litern, schmaler Wandtank oder ein offener Betonring mit 1800 Litern, den du frei in den Garten stellst. In den Ring regnet es hinein, bei Hitze verdunstet aber auch Wasser. Überall siehst du, wie voll er ist.",
-    "Sechs Kompost-Bauarten: Lattensilo, Drahtgitter, Thermokomposter, Erdmiete, Bokashi und Wurmkiste. Sie ändern nur das Aussehen.",
-    "Obstbäume erkennst du an der Krone: die Birne schmal und spitz, die Kirsche hängend, die Olive in Wolken, die Ume in Etagen.",
-    "Neu zum Hinstellen: die Gelbe Bank, eine schmale Bank aus Brettern mit ausgestellten Beinen. Der weiße Plastikstuhl und der Klappstuhl sind neu gebaut.",
-    "Die Landschildkröte zieht ab dem zweiten Jahr auch in Süddeutschland und Japan ein."
+    "Ligurien hat zwei Ebenen: Die obere Terrasse ist jetzt richtiges Gartenland mit eigenem Beet, eine Steintreppe führt hinauf. Oben ist es in Frostnächten milder, der Boden trocknet aber schneller aus, und überschüssiges Wasser sickert zu den Beeten unterhalb der Mauer.",
+    "Statt Rasen wächst in Ligurien eine Trockenwiese mit Wildkräutern. Sie blüht im Frühjahr, wird im Sommer strohig und braucht nur einen Schnitt mit der Sense, nach der Blüte.",
+    "Wildschweine: In manchen Nächten, vor allem im Herbst, bricht eines in Ligurien Beete auf. Ein Zaun mit tiefem Draht hält es ab, ein Hund verscheucht es oft. Den Zaun findest du unter „Garten bearbeiten“.",
+    "Japan hat ein Haus mit Veranda (Engawa) statt eines Schuppens. Du kannst sie betreten; Werkzeugschrank, Werkbank, Tisch und Bank stehen darauf, Solarmodule liegen auf dem Vordach. Länge, Dach, Schiebetüren, Geländer und Farben wählst du im Baukasten.",
+    "Der Regen vom Hausdach läuft in Japan über eine Regenkette in den Speicher. Im Osten fließt ein kleiner Bach, eine Holzbrücke führt hinüber. Auch am anderen Ufer ist Platz für Beete und Bäume.",
+    "Wenn genug Schnee fällt, bleibt er liegen: auf Wiese, Wegen, Beeten und Dächern.",
+    "Gärten in Ligurien und Japan werden beim Laden einmal umgebaut und dabei größer. Beete, Bäume, Möbel und Ausbauten bleiben erhalten. Einzelnes kann ein Stück verrückt stehen."
   ],
   "frueher": [
+    {
+      "version": "0.36",
+      "datum": "2026-12-22",
+      "neu": [
+        "Jede Region hat ihre eigene Hütte: Gartenhaus mit Blumenkasten in Süddeutschland, verputztes Rustico mit Klappläden in Ligurien, Naya mit Holzsteg, Gittertüren und Regenkette in Japan. Größe, Dach, Wand und Farben wählst du weiter im Baukasten, andere Bauarten ab dem zweiten Jahr.",
+        "Regenspeicher zum Aussuchen: Regentonne, Holzfass, Zisterne, IBC-Container mit 1000 Litern, schmaler Wandtank oder ein offener Betonring mit 1800 Litern, den du frei in den Garten stellst. In den Ring regnet es hinein, bei Hitze verdunstet aber auch Wasser. Überall siehst du, wie voll er ist.",
+        "Sechs Kompost-Bauarten: Lattensilo, Drahtgitter, Thermokomposter, Erdmiete, Bokashi und Wurmkiste. Sie ändern nur das Aussehen.",
+        "Obstbäume erkennst du an der Krone: die Birne schmal und spitz, die Kirsche hängend, die Olive in Wolken, die Ume in Etagen.",
+        "Neu zum Hinstellen: die Gelbe Bank, eine schmale Bank aus Brettern mit ausgestellten Beinen. Der weiße Plastikstuhl und der Klappstuhl sind neu gebaut.",
+        "Die Landschildkröte zieht ab dem zweiten Jahr auch in Süddeutschland und Japan ein."
+      ]
+    },
     {
       "version": "0.35",
       "datum": "2026-12-22",
@@ -307,6 +320,6 @@
   ],
   "geplant": [
     "Neue Regionen, eine nach der anderen: Island mit Erdwärme-Gewächshaus, New York, Levante, Kenia, Kerala, Xochimilco (Chinampas) und Aotearoa (Māra Kai).",
-    "Später: Hühner, Laufenten und vielleicht Ziege oder Schaf; Frühbeet und Gewächshaus; Samen, Jungpflanzen oder veredelte Pflanzen kaufen."
+    "Bienen und Hühner als Nächstes nach dieser Runde, später Laufenten und vielleicht Ziege oder Schaf; Frühbeet und Gewächshaus; Samen, Jungpflanzen oder veredelte Pflanzen kaufen."
   ]
 }
