@@ -28,7 +28,7 @@ Am 14. Dezember kamen neue Wünsche dazu: ein Info-Knopf mit Version und Neuerun
 | 7 | Nächste Veröffentlichung: Info-Knopf, Leiste einklappen | klein | umgesetzt (Version 0.15) |
 | 8 | Großes Interface-Review | groß | offen |
 | 9 | Weitere Regionen: Umbau (`10-regionen-umbau.md`), dann Ligurien und Japan, mit den beliebtesten Pflanzen je Region; Sprache passend zur Region (?) | groß | Umbau läuft: R0–R3, R4a, R5, R6 Teil 1, R6b und R7 umgesetzt |
-| 10 | Nutztiere: Hühner, Laufenten, Ziege, Schaf | groß | offen, nach den Regionen |
+| 10 | Nutztiere: Hühner, Bienen, Laufenten, Ziege, Schaf (Stand und Reihenfolge in `11`) | groß | offen, nach den Regionen |
 | später | Frühbeet und Gewächshaus; Samen, Jungpflanzen oder veredelte Pflanzen | groß | Idee, noch ohne Phase |
 | laufend | Daten prüfen (NABU, DüV, PVGIS) | klein | am 14.12. geprüft; offen: Stickstoff der neuen Kulturen, Vögel je Bundesland und im Winter |
 
