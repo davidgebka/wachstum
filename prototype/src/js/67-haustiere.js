@@ -74,7 +74,7 @@ const animPetCats = (t, dt) => {
 };
 const petOwnCat = (i) => {
   const P = pcatOf(i), pet = ownCats()[i]; if (!pet) return;
-  if (isCozy() && chr.visible) { const dx = FIG.x - P.x, dz = FIG.z - P.z, L = Math.hypot(dx, dz) || 1; walkTo(P.x + dx / L * 0.36, P.z + dz / L * 0.36); FIG.look = { x: P.x, z: P.z }; FIG.queue = { pose: 'kneel', line: pet.n + ', du Liebe!', fx: heartSm }; }
+  if (isCozy() && chr.visible) { const dx = FIG.x - P.x, dz = FIG.z - P.z, L = Math.hypot(dx, dz) || 1; walkTo(P.x + dx / L * 0.36, P.z + dz / L * 0.36); FIG.look = { x: P.x, z: P.z }; FIG.queue = { pose: 'kneel', line: sayV('pet_own', pet.n), fx: heartSm }; }
   P.path = []; P.st = 'pet'; P.t0 = performance.now(); P.heartT = 0; purr(3);
 };
 const callOwnCat = (i) => { const P = pcatOf(i); pcatGo(P, FIG.x + 0.35, FIG.z + 0.1); P.st = 'go'; P.act = 'sit'; };

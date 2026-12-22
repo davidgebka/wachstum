@@ -43,7 +43,7 @@ const CMD = {
   scare(x, z) { if (x == null) GARD.scare = null; else GARD.scare = { x, z, y: st.year, d: today(), hat: GARD.scare ? GARD.scare.hat : 0, coat: GARD.scare ? GARD.scare.coat : 0 }; resim(); },
   scareDress(coat, hat) { if (!GARD.scare) return; GARD.scare.coat = coat; GARD.scare.hat = hat; save(); },
   dekoAdd(k, x, z) { if (typeof DEKO_KAT === 'undefined' || !DEKO_KAT[k]) return null; const list = Array.isArray(GARD.deko) ? GARD.deko.slice() : []; const id = 'dk' + Date.now().toString(36).slice(-4) + Math.floor(Math.random() * 99); list.push({ id, k, x, z, r: 0 }); GARD.deko = list; if (typeof updDeko === 'function') updDeko(); save(); return id; },
-  dekoMove(id, x, z) { if (!Array.isArray(GARD.deko)) return; const o = GARD.deko.find((d) => d.id === id); if (!o) return; o.x = x; o.z = z; if (typeof updDeko === 'function') updDeko(); save(); },
+  dekoMove(id, x, z) { if (!Array.isArray(GARD.deko)) return; const o = GARD.deko.find((d) => d.id === id); if (!o) return; o.x = x; o.z = z; delete o.y; /* Höhe vom Startgarten gilt nur am alten Platz, sonst schwebt das Stück */ if (typeof updDeko === 'function') updDeko(); save(); },
   dekoRot(id) { if (!Array.isArray(GARD.deko)) return; const o = GARD.deko.find((d) => d.id === id); if (!o) return; o.r = ((o.r || 0) + 1) % 4; if (typeof updDeko === 'function') updDeko(); save(); },
   dekoDel(id) { if (!Array.isArray(GARD.deko)) return; GARD.deko = GARD.deko.filter((d) => d.id !== id); if (!GARD.deko.length) delete GARD.deko; if (typeof updDeko === 'function') updDeko(); save(); },
   // Vogelnetz über das Beet (Erdbeeren): hält Amseln ab

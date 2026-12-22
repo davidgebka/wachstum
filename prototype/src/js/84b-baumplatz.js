@@ -62,7 +62,7 @@ const treePlaceStart = (art, v, ul) => {
   if (st.lvl !== 'garden' || treeSel()) goGarden();
   holdTime(); tpBuild(); tpBar();
 };
-const treePlaceEnd = () => { treePlace = null; tpBuild(); tpBar(); };
+const treePlaceEnd = () => { treePlace = null; tpBuild(); tpBar(); dekoPlaceEnd(); };
 // Tipp in den Garten: nächsten freien Platz wählen (höchstens 0,45 m daneben)
 const tpTap = (x, y) => {
   if (!treePlace) return false; const g = groundAt(x, y); if (!g) return true;

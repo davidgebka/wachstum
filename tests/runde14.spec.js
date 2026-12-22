@@ -167,6 +167,8 @@ test('Schuppen-Baukasten: erst planen, dann bauen; Dachgröße und Eindeckung f�
   await expect(page.locator('#kitPlan')).toContainText('Arbeitstage');
   await expect(page.locator('#kitPlan')).toContainText('nicht bei Regen');
   await page.click('#kitPlan [data-b=go]');
+  await expect(page.locator('#dlg')).toBeHidden(); // Auftrag erteilt: Fenster zu (R2-4.3); der Stand steht beim nächsten Öffnen da
+  await page.evaluate(() => window.__api.tx((o) => o.shedKitDialog()));
   await expect(page.locator('#kitPlan')).toContainText('Schritt 1 von');
   const eta = await page.evaluate(() => window.__api.tx((o) => o.buildEta(o.GARD.build)));
   expect(eta).toBeGreaterThan(150); expect(eta).toBeLessThan(200);
@@ -218,6 +220,8 @@ test('Bauen braucht Zeit und Wetter: kein Fundament bei Frost, Werkzeugwand und 
   await page.evaluate(() => window.__api.tx((o) => o.shedKitDialog()));
   await page.click('#kitTabs [data-v=ausbau]');
   await page.click('#kitOpts [data-up=tank500]');
+  await expect(page.locator('#dlg')).toBeHidden(); // Fenster zu nach dem Auftrag (R2-4.3)
+  await page.evaluate(() => window.__api.tx((o) => o.shedKitDialog('ausbau')));
   await expect(page.locator('#kitOpts [data-up=bench]')).toBeDisabled();
   await expect(page.locator('#kitOpts [data-up=tank500]')).toHaveText('im Bau');
   await page.click('#dlg [data-x=close]');

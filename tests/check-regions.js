@@ -197,6 +197,10 @@ for (const [k, R] of Object.entries(REGIONS)) {
       ok(`${k}: ${R.goals.length} regional goals valid`);
     }
     if (!R.chr || !R.chr.def) bad(`${k}: missing chr.def standard regional outfit`);
+    if (k !== 'sued') {
+      const noMood = ['dry', 'cold', 'bloom', 'heavy', 'sick', 'ripe', 'dense'].filter((m) => !R.treeMoodLine || !R.treeMoodLine[m]), noTree = (R.trees || []).filter((a) => !R.treeSay || !R.treeSay[a]);
+      if (noMood.length || noTree.length || !R.bedSay) bad(`${k}: speech for trees/beds incomplete (treeMoodLine: ${noMood}, treeSay: ${noTree}, bedSay: ${!!R.bedSay})`);
+    }
     const missingSay = sayKeys.filter((sk) => !R.say || !R.say[sk]);
     if (missingSay.length) bad(`${k}: missing say keys: ${missingSay.join(', ')}`);
     else ok(`${k}: 100% SAYS coverage (${sayKeys.length}/${sayKeys.length} + rast from pause)`);
@@ -218,6 +222,9 @@ for (const [k, R] of Object.entries(REGIONS)) {
 for (const f of fs.readdirSync(JS_DIR).filter((x) => x.endsWith('.js'))) {
   read(f).split('\n').forEach((ln, i) => {
     if (/\bfigDo\([^)]*['"][A-ZÄÖÜ]/.test(ln)) bad(`Hardcoded German figDo in ${f}:${i + 1}: ${ln.trim()}`);
+    // Sprechblasen nur aus dem Paket: kein fester Satz in say(…) oder in line: … (sayV('…') || 'Satz' bleibt als Rückfall erlaubt)
+    if (f !== '86-tagebuch.js' && /(^|[^.\w])say\((?!sayV)[^)]*['"`][A-ZÄÖÜ][a-zäöü]+ /.test(ln)) bad(`Hardcoded speech in ${f}:${i + 1}: ${ln.trim().slice(0, 160)}`);
+    if (/FIG\.queue = \{[^}]*line: (?!sayV)[^}]*' ?,/.test(ln)) bad(`Hardcoded FIG line in ${f}:${i + 1}: ${ln.trim().slice(0, 160)}`);
   });
 }
 

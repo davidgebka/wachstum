@@ -95,8 +95,8 @@ const toolsEl = $('#czTools'), ghost = $('#toolGhost');
 const toolMark = () => toolsEl.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.tool === toolArm));
 const toolUse = (t, b) => {
   const d = today();
-  if (!b) { say(t === 'water' ? 'Zieh die Gießkanne auf ein Beet.' : 'Zieh den Kompost auf ein Beet.'); return false; }
-  if (hasAct(t, b.id, d)) { say(t === 'water' ? 'Beet ' + b.id + ' ist heute schon gegossen.' : 'In Beet ' + b.id + ' liegt schon frischer Kompost.'); return false; }
+  if (!b) { toast(t === 'water' ? 'Zieh die Gießkanne auf ein Beet.' : 'Zieh den Kompost auf ein Beet.'); return false; }
+  if (hasAct(t, b.id, d)) { toast(t === 'water' ? 'Beet ' + b.id + ' ist heute schon gegossen.' : 'In Beet ' + b.id + ' liegt schon frischer Kompost.'); return false; }
   if (t === 'comp' && heapLeft(d) < compNeed(b)) { say(sayV('comp_empty') || 'Der Komposthaufen ist leer. Im Herbst gibt es neuen.'); return false; }
   CMD.act(t, b.id); figDo(bedSpot(b), POSE[t], LINE[t], FX[t], t); return true;
 };
@@ -112,7 +112,7 @@ toolsEl.querySelectorAll('button').forEach((bt) => {
   const end = (e) => {
     if (!toolDrag || e.pointerId !== toolDrag.id) return; const td = toolDrag; toolDrag = null; ghost.hidden = true; toolHL(null);
     if (td.moved) { if (e.type === 'pointerup') toolUse(td.t, toolBedAt(e.clientX, e.clientY)); return; }
-    toolArm = toolArm === td.t ? null : td.t; toolMark(); if (toolArm) say(toolArm === 'water' ? 'Welches Beet soll Wasser bekommen? Tippe darauf.' : 'Welches Beet bekommt Kompost? Tippe darauf.');
+    toolArm = toolArm === td.t ? null : td.t; toolMark(); if (toolArm) toast(toolArm === 'water' ? 'Welches Beet soll Wasser bekommen? Tippe darauf.' : 'Welches Beet bekommt Kompost? Tippe darauf.');
   };
   bt.addEventListener('pointerup', end); bt.addEventListener('pointercancel', end);
   bt.addEventListener('keydown', (e) => { if (e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); const b = st.lvl !== 'garden' ? BEDS[st.bed] : null; if (b) toolUse(bt.dataset.tool, b); else { toolArm = bt.dataset.tool; toolMark(); } });
@@ -168,7 +168,6 @@ const crateFruit = []; { const g = new THREE.SphereGeometry(0.055, 10, 8); for (
 const updCrate = () => {
   const hk = {}; st.pick.forEach((p) => { if (p.y === st.year) hk[p.k] = (hk[p.k] || 0) + p.kg; });
   const tot = Object.values(hk).reduce((s, v) => s + v, 0), n = tot > 0.01 ? Math.min(12, Math.max(1, Math.round(tot * 1.2))) : 0, ks = Object.keys(hk).sort((a, b) => hk[b] - hk[a]);
-  crate.position.set(SHED.x + 0.32 * SHED.w, 0, SHED.z + SHED.d / 2 + 0.26);
   crateFruit.forEach((m, i) => { m.visible = i < n; if (i < n) m.material.color.set(COL[ks[i % ks.length]] || MOEBS.ballStandard); });
 };
 let crateCoz = null, czErr = 0;
@@ -176,6 +175,7 @@ let crateCoz = null, czErr = 0;
 const czFrame = () => {
   const cz = isCozy(); if (cz !== crateCoz) { crateCoz = cz; crate.visible = cz; tutShow(); }
   if (!cz) return;
+  const [kx, kz] = rastShed(0.32 * SHED.w, SHED.d / 2 + 0.26); crate.position.set(kx, 0, kz); crate.rotation.y = shedAngle(); // wandert mit dem Schuppen
   updKorb(); rgTick(); tutTick();
 };
 

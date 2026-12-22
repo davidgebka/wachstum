@@ -419,8 +419,8 @@ const drawTool = (g, k, m) => {
       g.fillStyle = cream; g.beginPath(); g.arc(ox, oy - ry - 2, 4, 0, 7); g.fill();
     }
   } else if (k === 'maeher') { // Spindelmäher: vor der Figur geschoben oder abgestellt
-    const x = lean ? cx + 70 : cx + 96, y = 214;
-    line(lean ? cx + 56 : cx + 62, lean ? 128 : 136, x, y, 4.5, FIGC.brillenBein); line(lean ? cx + 50 : cx + 56, lean ? 130 : 138, lean ? cx + 62 : cx + 68, lean ? 126 : 134, 6, FIGC.brillenGriff);
+    const x = lean ? cx + 70 : cx + 72, y = 214;
+    line(lean ? cx + 56 : cx + 38, lean ? 128 : 136, x, y, 4.5, FIGC.brillenBein); line(lean ? cx + 50 : cx + 32, lean ? 130 : 138, lean ? cx + 62 : cx + 44, lean ? 126 : 134, 6, FIGC.brillenGriff);
     rr(x - 22, y - 6, 44, 14, 6, rk === 'jp' ? '#4c5e5a' : rk === 'lig' ? '#b86c43' : FIGC.rucksack); for (let o = -16; o <= 16; o += 8) line(x + o, y - 4, x + o + 4, y + 6, 1.6, FIGC.rucksackStreifen);
     g.fillStyle = FIGC.rad; g.beginPath(); g.arc(x - 18, y + 8, 10, 0, 7); g.fill(); g.fillStyle = FIGC.radNabe; g.beginPath(); g.arc(x - 18, y + 8, 3.5, 0, 7); g.fill();
   } else if (k === 'schlauch') { // Schlauch aufgerollt über der Schulter oder am Boden

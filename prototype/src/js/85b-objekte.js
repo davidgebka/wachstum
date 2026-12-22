@@ -91,7 +91,7 @@ objEl.addEventListener('click', (e) => {
   if (a === 'x') { objClose(); return; }
   if (a === 'task') { const t = czTasksAll(d).find((x) => x.key === b.dataset.k); objClose(); if (!t) return; if (isCozy()) czRun(t); else CMD.task(t.key, t.t || t.line, t.b >= 0 ? BEDS[t.b].id : '', t.act); renderPanel(); return; }
   if (a === 'turn') { objClose(); CMD.turnHeap(); if (isCozy()) figDo(heapSpot(), 'kneel', LINE.turn || sayV('done'), heart, 'turn'); toast('Umgesetzt: Der Haufen bekommt Luft, die Rotte geht schneller.'); renderPanel(); return; }
-  if (a === 'comp' || a === 'water') { objClose(); toolArm = a; toolMark(); say(a === 'water' ? 'Welches Beet soll Wasser bekommen? Tippe darauf.' : 'Welches Beet bekommt Kompost? Tippe darauf.'); return; }
+  if (a === 'comp' || a === 'water') { objClose(); toolArm = a; toolMark(); toast(a === 'water' ? 'Welches Beet soll Wasser bekommen? Tippe darauf.' : 'Welches Beet bekommt Kompost? Tippe darauf.'); return; }
   if (a === 'tank2') { objClose(); CMD.tank2(); toast(GARD.tank2 ? 'Die zweite Tonne steht. Sie fängt doppelt so viel Regen auf.' : 'Die zweite Tonne ist abgebaut.'); renderPanel(); return; }
   if (a === 'mow') { objClose(); if (startMow()) renderPanel(); return; }
   if (a === 'tree') { objClose(); treeChoose(); return; }

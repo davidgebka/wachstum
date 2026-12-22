@@ -22,10 +22,14 @@ const shedKitDialog = (tab0) => { // tab0: Reiter zum Öffnen, z. B. 'ausbau' (S
   const tankGeo = (typeof isCistern !== 'undefined' && isCistern) ? new THREE.BoxGeometry(0.62, 0.72, 0.62) : new THREE.CylinderGeometry(0.27, 0.24, 0.8, 20);
   const tankCol = (typeof isCistern !== 'undefined' && isCistern) ? (prp.cistern || '#cfc3a8') : (prp.barrel || BKC.vorschauTonne);
   const tank = new THREE.Mesh(tankGeo, lam(tankCol)); sc.add(tank);
+  const gebaut = () => { dlg.close(); if (GARD.build) toast(buildLine(GARD.build)); }; // Auftrag erteilt: Fenster zu, der Stand steht in der Meldung
   const redraw = () => { const r = shedBuild(G, kit); tank.position.set(r.W / 2 + 0.36, (typeof isCistern !== 'undefined' && isCistern) ? 0.36 : 0.4, 0.1); };
   const seg = (id, items, cur) => '<div class="cseg" id="' + id + '" role="group">' + items.map(([v, t]) => '<button data-v="' + v + '" aria-pressed="' + (v === cur) + '">' + t + '</button>').join('') + '</div>';
   const row = (lab, k, items) => '<div class="chrRow"><span>' + lab + '</span><div class="chrOpts">' + items.map(([v, t, off]) => '<button class="chipb" data-k="' + k + '" data-v="' + v + '" aria-pressed="' + (kit[k] === v) + '"' + (off ? ' disabled title="' + esc(off) + '"' : '') + '>' + t + '</button>').join('') + '</div></div>';
-  const cols = (lab, k) => '<div class="chrRow"><span>' + lab + '</span><div class="chrOpts">' + SHEDCOL[k].map((c, i) => { const v = c || ''; const show = c || (k === 'wall' ? (kit.wall === 'holz' ? BKC.vorschauHolz : kit.wall === 'blech' ? BKC.vorschauBlech : BKC.vorschauPutz) : SHEDCOVER[kit.cover].c); return '<button class="sw" data-c="' + k + '" data-v="' + v + '" aria-pressed="' + ((kit.col[k] || '') === v) + '" aria-label="' + lab + ' ' + (c ? i : 'natur') + '" style="--c:' + show + '"></button>'; }).join('') + '</div></div>';
+  // Farben je Teil ohne Doppelte: verglichen wird, was zu sehen ist (nach der Palette), nicht der Eintrag im Paket
+  const zeig = (k, c) => c || (k === 'wall' ? (kit.wall === 'holz' ? BKC.vorschauHolz : kit.wall === 'blech' ? BKC.vorschauBlech : BKC.vorschauPutz) : SHEDCOVER[kit.cover].c);
+  const farben = (k) => { const seen = new Set(); return SHEDCOL[k].map((c) => [c, zeig(k, c)]).filter(([, s]) => { const q = String(palSnap(s)); if (seen.has(q)) return false; seen.add(q); return true; }); };
+  const cols = (lab, k) => '<div class="chrRow"><span>' + lab + '</span><div class="chrOpts">' + farben(k).map(([c, show], i) => { const v = c || ''; return '<button class="sw" data-c="' + k + '" data-v="' + v + '" aria-pressed="' + (palSnap(show) === palSnap(zeig(k, kit.col[k]))) + '" aria-label="' + lab + ' ' + (c ? i : 'natur') + '" style="--c:' + show + '"></button>'; }).join('') + '</div></div>';
   const info = () => { const S = shedDim(kit), C = SHEDCOVER[kit.cover];
     return 'Gartenhaus ' + S.real + '. Das Dach fängt ' + S.area + ' m² Regen auf, bei ' + C.n + ' laufen ' + Math.round(C.run * 100) + ' % davon ab: ' + (S.area * C.run).toFixed(1).replace('.', ',') + ' Liter je Millimeter Regen für die Tonne.'
       + (kit.solar ? ' ' + kit.solar + (kit.solar === 1 ? ' Solarmodul' : ' Solarmodule') + (kit.roof === 'sattel' ? ' nach Osten und Westen.' : kit.roof === 'pult' ? ' nach Süden geneigt.' : ' aufgeständert nach Süden.') : ''); };
@@ -37,7 +41,7 @@ const shedKitDialog = (tab0) => { // tab0: Reiter zum Öffnen, z. B. 'ausbau' (S
     if (tab === 'farbe') h = cols('Wand', 'wall') + cols('Dach', 'roof') + cols('Tür', 'door') + cols('Fensterrahmen', 'frame');
     if (tab === 'ausbau') h = upsHtml();
     box.innerHTML = h; el.querySelector('#kitInfo').textContent = info(); plan(el);
-    box.querySelectorAll('[data-up]').forEach((b) => { b.onclick = () => { const k = b.dataset.up, on = !(GARD.ups || {})[k]; CMD.build({ k: 'up', up: k, on, steps: on ? UPS[k].steps : [['any', 1, 'Abbauen']] }); opts(el); }; });
+    box.querySelectorAll('[data-up]').forEach((b) => { b.onclick = () => { const k = b.dataset.up, on = !(GARD.ups || {})[k]; CMD.build({ k: 'up', up: k, on, steps: on ? UPS[k].steps : [['any', 1, 'Abbauen']] }); gebaut(); }; });
     box.querySelectorAll('[data-hose]').forEach((b) => { b.onclick = () => { CMD.hose(b.dataset.hose); opts(el); }; });
     box.querySelectorAll('[data-k]').forEach((b) => { b.onclick = () => { const k = b.dataset.k; kit[k] = k === 'solar' ? +b.dataset.v : b.dataset.v; kit = sanKit(kit); apply(el); }; });
     box.querySelectorAll('[data-c]').forEach((b) => { b.onclick = () => { kit.col[b.dataset.c] = b.dataset.v || null; kit = sanKit(kit); apply(el); }; });
@@ -60,7 +64,7 @@ const shedKitDialog = (tab0) => { // tab0: Reiter zum Öffnen, z. B. 'ausbau' (S
     }
     h += '<div class="btnrow">' + (tab !== 'ausbau' && steps.length && !same ? '<button class="btn" data-b="go"' + (B && B.k !== 'kit' ? ' disabled title="Erst die laufende Baustelle fertig machen"' : '') + '>' + (B && B.k === 'kit' ? 'Plan ändern' : 'Bauen') + '</button>' : '') + (B ? '<button class="btn ghost" data-b="stop">Baustelle abbrechen</button>' : '') + '</div>';
     box.innerHTML = h;
-    const go = box.querySelector('[data-b=go]'); if (go) go.onclick = () => { CMD.build({ k: 'kit', kit, steps }); opts(el); };
+    const go = box.querySelector('[data-b=go]'); if (go) go.onclick = () => { CMD.build({ k: 'kit', kit, steps }); gebaut(); };
     const stp = box.querySelector('[data-b=stop]'); if (stp) stp.onclick = () => { CMD.buildStop(); kit = JSON.parse(JSON.stringify(kitOf())); redraw(); opts(el); };
   };
   const loop = (t) => { if (!R2) return; const a = t / 6000; cam2.position.set(0.2 + Math.sin(a + 0.6) * 4.8, 2.4, Math.cos(a + 0.6) * 4.8); cam2.lookAt(0.2, 0.7, 0); R2.render(sc, cam2); raf = requestAnimationFrame(loop); };

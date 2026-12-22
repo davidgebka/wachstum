@@ -238,6 +238,16 @@ const treeMood = (t, d) => {
   return { k: 'ok', why: treeStage(t, d) };
 };
 const czTreeCards = (d) => (GARD.trees.length ? '<h3>Obstbäume</h3><div class="czBeds">' + GARD.trees.map((t) => { const m = treeMood(t, d); return '<button class="czBed" data-act="tree" data-tr="' + t.id + '"><b>' + esc(treeShort(t)) + '</b><span>' + esc(sortOf(t.art, t.v).n) + '</span><i>' + moodSVG(m.k, 22) + '<em>' + MOODS[m.k][0] + '</em></i></button>'; }).join('') + '</div>' : '');
+// Schorf: was es ist, was heute geht und was erst später hilft (die Handgriffe selbst stehen darunter als Knöpfe)
+const scabNote = (t, d, geht) => {
+  const r = TSIM[t.id], sp = OBST[t.art], best = OSORT[t.art].filter((s) => s.sc <= 0.2 && s.id !== t.v)[0], hark = seas('harkeVon');
+  return '<div class="note scabNote"><b>' + sp.scab + ' auf ' + pct(r.scab[Math.floor(d)]) + ' der Blätter.</b> Der Pilz schwächt den Baum, bringt ihn aber nicht um. Befallene Blätter werden nicht mehr gesund. '
+    + (geht ? 'Was heute geht, steht unter diesem Hinweis. ' : 'Heute kannst du nichts dagegen tun. ')
+    + (d < hark ? 'Ab dem ' + fmt(hark) + ' das Laub zusammenrechen: Darin überwintern die Sporen. Die Aufgabe kommt dann von selbst. ' : '')
+    + 'Eine lichte Krone trocknet nach Regen schneller ab, deshalb hilft der Schnitt im Winter.'
+    + (best ? ' Auf Dauer hilft eine widerstandsfähige Sorte wie ‚' + esc(best.n) + '‘.</div><div class="btnrow"><button class="btn ghost" data-act="czResist" data-art="' + t.art + '" data-v="' + best.id + '">Widerstandsfähige Sorte pflanzen</button></div>' : '</div>');
+};
+ACT.czResist = (el) => { pArt = el.dataset.art; pV = el.dataset.v; pUl = ''; treeChoose(); };
 const czTree = (t, d) => {
   const r = TSIM[t.id], m = treeMood(t, d), q = Math.floor(d), sp = OBST[t.art];
   let h = czHead(d) + '<div class="czBack"><button class="btn ghost" data-act="garden">‹ Garten</button><b>' + esc(treeName(t)) + '</b></div>';
@@ -251,7 +261,8 @@ const czTree = (t, d) => {
   const sc = scionsFor(st.year, q), sv = Object.keys(sc).find((v) => sc[v] === 'winter' && sortArt(v) === t.art && !t.s.G.some((g) => g.v === v));
   if (sv) { const G3 = groupsAt(t, q), gi = [1, 2, 3].filter((i) => G3[i].L >= 0.2).sort((a, b) => G3[b].fw - G3[a].fw)[0]; if (gi != null && !treeCan('graft', t.id, { g: gi, v: sv, k: 'rind' }, q)) acts += btn('czTGraft', '‚' + sortOf(t.art, sv).n + '‘ aufpfropfen', UIC.astRuhe, false, ' data-g="' + gi + '" data-v="' + sv + '"'); }
   if (!GARD.hotel && sp.neigh < 1) acts += btn('tStruct', 'Nisthilfe für Mauerbienen aufhängen', UIC.hotel, false, ' data-k="hotel"');
-  h += acts ? '<div class="czActs">' + acts + '</div>' : '<div class="czCalm">' + moodSVG('ok', 34) + '<p>Der Baum braucht gerade nichts.</p></div>';
+  if (m.k === 'sick') h += scabNote(t, q, !!acts);
+  h += acts ? '<div class="czActs">' + acts + '</div>' : m.k === 'sick' ? '' : '<div class="czCalm">' + moodSVG('ok', 34) + '<p>Der Baum braucht gerade nichts.</p></div>';
   h += treeSVG(t, d, -1);
   if (r && r.graft.length) h += r.graft.map((x) => '<div class="note">' + esc(sortOf(t.art, x.v).n) + ': ' + (q < x.show ? 'wartet, ob das Reis anwächst' : x.ok ? 'angewachsen!' : 'leider nicht angewachsen') + '</div>').join('');
   if (st.lupe && r) { const loss = treeLoss(t); if (loss.length) h += '<div class="note">Was den Ertrag bremst: ' + loss.slice(0, 3).map(([n, x]) => n + ' −' + Math.round(x * 100) + ' %').join(', ') + '</div>'; }

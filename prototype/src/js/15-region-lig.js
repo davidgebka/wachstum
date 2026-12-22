@@ -313,6 +313,11 @@ REGDEF.lig = (S) => ({
     tool_maeher: ['Prendo il tosaerba.', 'Una passata e l\'erba profuma d\'estate.'],
     // Ernten & Tiere
     pick: ['Che raccolto: {x}!', '{x} per la cucina!', 'Fresco dalle fasce: {x}!'],
+    pet_own: ['{x}, tesoro mio!', 'Ciao {x}, hai dormito bene?', '{x}, che belle fusa!'],
+    pet_dog: ['Bravo, {x}!', 'Vieni qui, {x}, bello!', '{x}, dove ti gratto?'],
+    build_go: ['Avanti con il casotto.', 'Un passo alla volta.', 'Martello, chiodi e via.'],
+    build_wait: ['Con questo tempo aspetto.', 'Oggi il cantiere riposa.', 'Aspettiamo il tempo giusto.'],
+    build_done: ['Finito! Che bel lavoro.', 'Ecco, sta in piedi.', 'Fatto a regola d\'arte.'],
     pet: ['Ciao bella, vieni qui.', 'Che fusa! Non scavare nei pomodori, eh?', 'Brava gatta del muretto.'],
     feed: ['Semi freschi per gli uccellini.', 'Buon appetito tra gli ulivi!'],
     scare: ['Ecco, fai la faccia buffa!', 'Tieni d\'occhio le fragole, mi raccomando.'],
@@ -357,6 +362,8 @@ REGDEF.lig = (S) => ({
     craft_nest: ['Foro da 28 mm, perfetto per le cince.'],
     fish_feed: ['Basta un pizzico.']
   },
+  treeSay: { olive: 'L\'ulivo', feige: 'Il fico', zitrone: 'Il limone', birne: 'Il pero' }, bedSay: 'L\'aiuola {x}', // Baum und Beet in Sprechblasen
+  treeMoodLine: { dry: 'ha sete.', cold: 'ha freddo in fiore.', bloom: 'è in fiore!', heavy: 'è troppo carico.', sick: 'ha la ticchiolatura.', ripe: 'è pieno di frutti maturi!', dense: 'ha la chioma troppo fitta.' },
   moodLine: { dry: 'ha sete.', hungry: 'ha fame.', sick: 'sembra malata.', aphid: 'ha gli afidi.', cold: 'ha freddo.', hurt: 'rosicchiata dalle lumache.', pee: 'sa di cane.', ripe: 'è matura!' },
   listSep: ' e ',
   cropNames: {

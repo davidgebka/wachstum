@@ -309,7 +309,8 @@ const freeSpot = (avoid, minD, near) => {
   }
   return best;
 };
-const threats = () => { const o = []; if (chr.visible) o.push([FIG.x, FIG.z, 'fig']); if (CAT.m.visible) o.push([CAT.x, CAT.z, 'cat']); return o; };
+const threats = () => { const o = []; if (chr.visible) o.push([FIG.x, FIG.z, 'fig']); if (CAT.m.visible) o.push([CAT.x, CAT.z, 'cat']); PCAT.forEach((P) => { if (P.m.visible) o.push([P.x, P.z, 'cat']); }); return o; };
+const catNear = (x, z, r) => threats().some(([tx, tz, w]) => w === 'cat' && Math.hypot(x - tx, z - tz) < r);
 const inSnow = () => wxNow.cover > 0.4;
 
 // ---------- Katze ----------
@@ -422,7 +423,9 @@ const guestsOf = (d) => {
 const wantsFeed = (k) => { const b = birdOf(k); return !!(b && b.fh); };
 const birdWo = (k) => (birdOf(k) || {}).wo || 'boden';
 // Sitzplatz: am vollen Futterhaus, am Stamm (Specht, Kleiber) oder auf Tonne, Schuppen, Kompost und Beetrand
-const perchFor = (B) => {
+// nie neben eine Katze: ein paar Versuche, bis der Platz sicher ist
+const perchFor = (B) => { let q = perchPick(B); for (let i = 0; i < 6 && q[1] < 1 && catNear(q[0], q[2], 0.8); i++) q = perchPick(B); return q; };
+const perchPick = (B) => {
   const d = Math.floor(st.day), wo = birdWo(B.k);
   if (wantsFeed(B.k) && feedFull(d) && frnd() < 0.75) { const a = frnd() * Math.PI * 2; return [FEED.x + Math.cos(a) * 0.09, FEED.y, FEED.z + Math.sin(a) * 0.09, 'feed']; }
   if (wo === 'stamm' && GARD.trees.length) { const t = GARD.trees[Math.floor(frnd() * GARD.trees.length)], cd = camDir(st.az, st.el), L = Math.hypot(cd.x, cd.z) || 1, top = ulOf(t.art, t.ul).stem; return [t.x + cd.x / L * 0.07, 0.35 + frnd() * Math.max(0.2, top * 0.9 - 0.35), t.z + cd.z / L * 0.07, 'stamm']; }
@@ -437,7 +440,18 @@ const perches = () => {
   (GARD.hedges || []).forEach((H) => { const h = hedgeH(H, st.year, Math.floor(st.day)); if (h < 0.7) return; const g = hedgeSeg(H.s); [0.25, 0.6, 0.8].forEach((u) => o.push([g.ax + (g.bx - g.ax) * u, h + 0.02, g.az + (g.bz - g.az) * u])); });
   return o;
 };
-const flyTo = (B, t, x, y, z, then) => { const dist = Math.hypot(x - B.x, y - B.y, z - B.z); B.fl = { t0: t, dur: Math.max(500, dist / 1.9 * 1000), x0: B.x, y0: B.y, z0: B.z, x1: x, y1: y, z1: z, then }; B.st = 'fly'; };
+// Flugweg um den Schuppen herum: Ort zur Zeit u ist die Gerade, dazu ein Bogen nach oben (h) und zur Seite (s).
+// Geprüft wird der Weg an 24 Stellen; genommen wird der erste freie, niedrige Bögen zuerst.
+const flyAt = (F, u) => { const e = u * u * (3 - 2 * u), b = Math.sin(u * Math.PI), dx = F.x1 - F.x0, dz = F.z1 - F.z0, L = Math.hypot(dx, dz) || 1; return [F.x0 + dx * e - dz / L * F.s * b, F.y0 + (F.y1 - F.y0) * e + b * F.h, F.z0 + dz * e + dx / L * F.s * b]; };
+const FLYR = 0.1; // halbe Spannweite als Abstand zur Wand
+const inShed = (x, y, z) => { const a = shedAngle(), dx = x - SHED.x, dz = z - SHED.z, lx = Math.cos(a) * dx - Math.sin(a) * dz, lz = Math.sin(a) * dx + Math.cos(a) * dz; return y < SHED.top - 0.01 && Math.abs(lx) < SHED.w / 2 + FLYR && Math.abs(lz) < SHED.d / 2 + FLYR; };
+const flyHits = (F) => { let n = 0; for (let i = 1; i < 24; i++) if (inShed(...flyAt(F, i / 24))) n++; return n; };
+const FLYWEG = [[0.4, 0]].concat([0.6, 1, 1.5, 2].flatMap((s) => [[0.4, s], [0.4, -s]]), [[1, 0], [1.6, 0], [2.4, 0]], [1, 1.8].flatMap((s) => [[1.6, s], [1.6, -s], [2.4, s], [2.4, -s]]));
+const flyTo = (B, t, x, y, z, then) => {
+  const F = { t0: t, x0: B.x, y0: B.y, z0: B.z, x1: x, y1: y, z1: z, h: 0.4, s: 0, then }; let best = [Infinity, 0.4, 0];
+  for (const [h, s] of FLYWEG) { F.h = h; F.s = s; const n = flyHits(F); if (n < best[0]) best = [n, h, s]; if (!n) break; }
+  [, F.h, F.s] = best; F.dur = Math.max(500, (Math.hypot(x - B.x, y - B.y, z - B.z) + F.h - 0.4 + Math.abs(F.s) * 0.6) / 1.9 * 1000); B.fl = F; B.st = 'fly';
+};
 const landSpot = (B, near) => { const s = freeSpot(threats().map(([x, z]) => [x, z]), B.k === 'rotk' ? 0.3 : 1.1, near); return s; };
 const birdActive = (B, d, dd) => {
   if (st.roots || eveOn) return false; // abends schlafen die Vögel
@@ -458,22 +472,23 @@ const animBird = (B, t, dt, d, dd) => {
   let tex = 'stand0';
   const lure = B.k === 'rotk' && t < robinT && chr.visible, th = threats(), near = (r) => th.some(([x, z, w]) => (B.k !== 'rotk' || w === 'cat' || r < 0.3) && Math.hypot(B.x - x, B.z - z) < r);
   if (B.st === 'fly') {
-    const u = Math.min(1, (t - B.fl.t0) / B.fl.dur), e = u * u * (3 - 2 * u);
-    const nx = B.fl.x0 + (B.fl.x1 - B.fl.x0) * e, nz = B.fl.z0 + (B.fl.z1 - B.fl.z0) * e; faceTo(B.m, nx - B.x, nz - B.z);
-    B.x = nx; B.z = nz; B.y = B.fl.y0 + (B.fl.y1 - B.fl.y0) * e + Math.sin(u * Math.PI) * 0.4;
+    const u = Math.min(1, (t - B.fl.t0) / B.fl.dur), [nx, ny, nz] = flyAt(B.fl, u); faceTo(B.m, nx - B.x, nz - B.z);
+    B.x = nx; B.z = nz; B.y = ny;
     tex = 'fly' + (Math.floor(t / 85) % 2);
-    if (u >= 1) { const f = B.fl.then; B.fl = null; B.st = 'ground'; B.t0 = t; B.next = t + 400; if (f) f(t); }
+    // Katze unter dem Landeplatz: abdrehen und woanders hinsetzen
+    if (u > 0.3 && u < 0.9 && B.fl.y1 < 0.7 && !B.fl.weg && catNear(B.fl.x1, B.fl.z1, 0.7)) { perchGo(B, t, () => 4000 + frnd() * 6000); B.fl.weg = true; }
+    else if (u >= 1) { const f = B.fl.then; B.fl = null; B.st = 'ground'; B.t0 = t; B.next = t + 400; if (f) f(t); }
   } else if (B.k === KL && titsOn() && d >= seas('brutVon') && d <= seas('brutBis')) {
     // Brutzeit: Nistkasten → Pflanze → Nistkasten, im Kasten kurz verschwinden
     if (B.st === 'inbox') { B.m.visible = false; if (t > B.next) { [B.x, B.y, B.z] = [NEST.x, NEST.y, NEST.z]; const gc = cells.filter((c) => c.show && c.look && heightOf(c.look) > 0.1); const c = gc.length ? gc[Math.floor(frnd() * gc.length)] : null; if (c) flyTo(B, t, c.x + (frnd() - 0.5) * 0.1, c.b.h + heightOf(c.look) * 0.85, c.z + (frnd() - 0.5) * 0.1, (tt) => { B.st = 'forage'; B.t0 = tt; B.next = tt + 1800 + frnd() * 1800; }); } return; }
-    if (B.st === 'forage') { tex = 'peck' + (Math.floor(t / 260) % 2); if (t > B.next) flyTo(B, t, NEST.x, NEST.y, NEST.z, (tt) => { B.st = 'inbox'; B.next = tt + 1200 + frnd() * 1500; }); }
+    if (B.st === 'forage') { tex = 'peck' + (Math.floor(t / 260) % 2); if (t > B.next || catNear(B.x, B.z, 0.7)) flyTo(B, t, NEST.x, NEST.y, NEST.z, (tt) => { B.st = 'inbox'; B.next = tt + 1200 + frnd() * 1500; }); }
     else if (B.st !== 'fly') { B.st = 'inbox'; B.next = t + frnd() * 2500; }
   } else if (B.st === 'perch') {
     const wo = birdWo(B.k);
     tex = B.at === 'feed' || B.at === 'stamm' || B.at === 'bath' ? (Math.floor(t / 400) % 3 ? 'stand0' : 'peck0') : 'stand' + (Math.floor(t / 900) % 2);
     if (B.at === 'feed' && !feedFull(d)) B.next = Math.min(B.next, t);
     if (lure) { const s = landSpot(B, [FIG.x, FIG.z, 0.65]); if (s) flyTo(B, t, s[0], 0, s[1]); }
-    else if (B.at && near(0.35)) perchGo(B, t, () => 4000 + frnd() * 6000);
+    else if ((B.at && near(0.35)) || (B.y < 1 && catNear(B.x, B.z, 0.7))) perchGo(B, t, () => 4000 + frnd() * 6000);
     else if (t > B.next) {
       // Stammkletterer bleiben am Baum, Sitzvögel meist oben, Bodenvögel landen im Rasen
       if (wo === 'stamm' || (wo === 'sitz' && frnd() < 0.7)) perchGo(B, t, () => 3000 + frnd() * 7000);

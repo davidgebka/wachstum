@@ -54,6 +54,12 @@ const SAYS = {
   // Ernten: {x} wird durch das Geerntete ersetzt
   pick: ['Ein voller Korb: {x}!', '{x} für die Küche!', 'Schau mal: {x}!', 'Frisch geerntet: {x}.', 'Mmh, {x}. Das duftet!', 'Ab in den Korb: {x}.', 'Heute gibt es {x}.', 'Das hat sich gelohnt: {x}.', 'Selbst gezogen: {x}.', 'So schön reif: {x}.'],
   // Katze streicheln
+  // {x} = Name: eigene Katze und Hund streicheln
+  pet_own: ['{x}, du Liebe!', 'Na, {x}, gut geschlafen?', '{x}, du schnurrst ja wie ein Traktor.'],
+  pet_dog: ['{x}, guter Hund!', 'Ja, {x}, fein!', 'Na, {x}, wo juckt es denn?'],
+  build_go: ['Weiter geht’s am Schuppen.', 'Schritt für Schritt wird das was.', 'Hammer, Nägel, los geht’s.'],
+  build_wait: ['Bei dem Wetter warte ich lieber.', 'Heute ruht die Baustelle.', 'Erst muss das Wetter passen.'],
+  build_done: ['Fertig! Das kann sich sehen lassen.', 'So, das steht.', 'Geschafft, sauber gebaut.'],
   pet: ['Na du? Wer ist hier so flauschig?', 'Hallo Mieze, komm her.', 'Na, du Schmusetiger?', 'Wer ist denn so weich?', 'Hast du heute schon gebuddelt?', 'Komm, ein bisschen kraulen.', 'Na, Besuch von nebenan?', 'Du bist mir eine.', 'Schön, dass du da bist.', 'Nicht ins Beet, versprochen?'],
   // Gedanken zwischendurch
   th_gen: ['Was für ein schöner Garten.', 'Ich könnte hier den ganzen Tag sein.', 'Mal sehen, was heute wächst.', 'Gärtnern macht glücklich.', 'Erde unter den Fingernägeln, das gehört dazu.', 'Hmm, wo hab ich die Schere hingelegt?', 'Ein Garten ist nie fertig. Zum Glück.', 'Nächstes Jahr probier ich was Neues.', 'Hier riecht es nach Erde und Kräutern.', 'Ich sollte mal wieder Tee kochen.', 'Wie still es ist.', 'Langsam ist auch eine Geschwindigkeit.'],

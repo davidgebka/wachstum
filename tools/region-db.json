@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.29",
-    "generatedAt": "2026-12-22T14:00:35.418Z",
+    "version": "0.30",
+    "generatedAt": "2026-12-22T15:21:35.461Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -2010,6 +2010,31 @@
           "とれたてが一番おいしい！",
           "今日の夕飯が楽しみ。"
         ],
+        "pet_own": [
+          "{x}、いい子だね〜。",
+          "{x}、よく寝た？",
+          "{x}、ゴロゴロ言ってるね。"
+        ],
+        "pet_dog": [
+          "{x}、えらいね！",
+          "{x}、おいで、よしよし。",
+          "{x}、どこがかゆいの？"
+        ],
+        "build_go": [
+          "小屋づくりの続きをやろう。",
+          "一歩ずつ進めよう。",
+          "トンカチと釘、よし始めよう。"
+        ],
+        "build_wait": [
+          "この天気じゃ待とうかな。",
+          "今日は作業お休み。",
+          "天気が良くなったら続けよう。"
+        ],
+        "build_done": [
+          "できた！いい感じだね。",
+          "よし、完成。",
+          "しっかり建ったね。"
+        ],
         "pet": [
           "よしよし、いい子だね。",
           "もふもふで温かい〜。",
@@ -3082,6 +3107,22 @@
           ]
         ]
       ],
+      "treeSay": {
+        "kaki": "柿の木、",
+        "yuzu": "柚子の木、",
+        "ume": "梅の木、",
+        "apfel": "りんごの木、"
+      },
+      "bedSay": "{x}の畑、",
+      "treeMoodLine": {
+        "dry": "のどがかわいてる。",
+        "cold": "花が寒そう。",
+        "bloom": "花が咲いてるよ！",
+        "heavy": "実が多すぎて重そう。",
+        "sick": "黒星病みたい。",
+        "ripe": "実が食べごろだよ！",
+        "dense": "枝が混みすぎてるね。"
+      },
       "moodLine": {
         "dry": "お水がほしいみたい。",
         "hungry": "お腹がすいてるかも。",
@@ -4067,6 +4108,31 @@
           "Che raccolto: {x}!",
           "{x} per la cucina!",
           "Fresco dalle fasce: {x}!"
+        ],
+        "pet_own": [
+          "{x}, tesoro mio!",
+          "Ciao {x}, hai dormito bene?",
+          "{x}, che belle fusa!"
+        ],
+        "pet_dog": [
+          "Bravo, {x}!",
+          "Vieni qui, {x}, bello!",
+          "{x}, dove ti gratto?"
+        ],
+        "build_go": [
+          "Avanti con il casotto.",
+          "Un passo alla volta.",
+          "Martello, chiodi e via."
+        ],
+        "build_wait": [
+          "Con questo tempo aspetto.",
+          "Oggi il cantiere riposa.",
+          "Aspettiamo il tempo giusto."
+        ],
+        "build_done": [
+          "Finito! Che bel lavoro.",
+          "Ecco, sta in piedi.",
+          "Fatto a regola d'arte."
         ],
         "pet": [
           "Ciao bella, vieni qui.",
@@ -5103,6 +5169,22 @@
           ]
         ]
       ],
+      "treeSay": {
+        "olive": "L'ulivo",
+        "feige": "Il fico",
+        "zitrone": "Il limone",
+        "birne": "Il pero"
+      },
+      "bedSay": "L'aiuola {x}",
+      "treeMoodLine": {
+        "dry": "ha sete.",
+        "cold": "ha freddo in fiore.",
+        "bloom": "è in fiore!",
+        "heavy": "è troppo carico.",
+        "sick": "ha la ticchiolatura.",
+        "ripe": "è pieno di frutti maturi!",
+        "dense": "ha la chioma troppo fitta."
+      },
       "moodLine": {
         "dry": "ha sete.",
         "hungry": "ha fame.",
@@ -11278,6 +11360,11 @@
       "tool_schirm",
       "tool_maeher",
       "pick",
+      "pet_own",
+      "pet_dog",
+      "build_go",
+      "build_wait",
+      "build_done",
       "pet",
       "th_gen",
       "th_rain",
@@ -11836,6 +11923,31 @@
         "Selbst gezogen: {x}.",
         "So schön reif: {x}."
       ],
+      "pet_own": [
+        "{x}, du Liebe!",
+        "Na, {x}, gut geschlafen?",
+        "{x}, du schnurrst ja wie ein Traktor."
+      ],
+      "pet_dog": [
+        "{x}, guter Hund!",
+        "Ja, {x}, fein!",
+        "Na, {x}, wo juckt es denn?"
+      ],
+      "build_go": [
+        "Weiter geht’s am Schuppen.",
+        "Schritt für Schritt wird das was.",
+        "Hammer, Nägel, los geht’s."
+      ],
+      "build_wait": [
+        "Bei dem Wetter warte ich lieber.",
+        "Heute ruht die Baustelle.",
+        "Erst muss das Wetter passen."
+      ],
+      "build_done": [
+        "Fertig! Das kann sich sehen lassen.",
+        "So, das steht.",
+        "Geschafft, sauber gebaut."
+      ],
       "pet": [
         "Na du? Wer ist hier so flauschig?",
         "Hallo Mieze, komm her.",
@@ -12241,7 +12353,7 @@
           "id": "say",
           "label": "SAYS (Basis)",
           "status": "ok",
-          "detail": "76/76 (Quelle: 64-sprueche.js)"
+          "detail": "81/81 (Quelle: 64-sprueche.js)"
         }
       ]
     },
@@ -12363,7 +12475,7 @@
           "id": "say",
           "label": "SAYS 100%",
           "status": "ok",
-          "detail": "76/76"
+          "detail": "81/81"
         }
       ]
     },
@@ -12485,7 +12597,7 @@
           "id": "say",
           "label": "SAYS 100%",
           "status": "ok",
-          "detail": "76/76"
+          "detail": "81/81"
         }
       ]
     }

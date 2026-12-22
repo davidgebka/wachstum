@@ -62,16 +62,19 @@ const NATIV_PUP = (() => {
     else if (w === 'kalt' || w === 'schnee') { top = 'winter'; topCol = P.green; }
     if (ch.feet === 'gummi') { boots = 'gummi'; bootCol = P.yellow; }
     else if (ch.feet === 'sandale') { boots = 'sandale'; }
-    if (w === 'regen' && !(ex && ex.angle === 's')) hat = 'kapuze';
+    if (w === 'regen') hat = 'kapuze';
 
     let angle = (ex && ex.angle) || (back ? 'b' : (ex && ex.side ? 's' : 'f'));
     if (!PUP_FORMEN || !PUP_FORMEN.V[angle]) angle = back ? 'b' : 'f';
-    const expr = (ex && ex.expr) || (blink ? 'blink' : pose === 'basket' || pose === 'reach' ? 'happy' : pose === 'dig' || pose === 'rake' || pose === 'water' ? 'focused' : 'neutral');
+    // Umschauen: der ganze Kopf samt Körper dreht sich über die vorhandenen Ansichten
+    if (pose === 'look' && (angle === 'q' || angle === 'f')) angle = ['q', 's', 'f', 'q'][f % 4]; else if (pose === 'look' && angle === 'b') angle = f % 2 ? 'qb' : 'b';
+    const expr = (ex && ex.expr) || (blink ? 'blink' : pose === 'basket' || pose === 'reach' ? 'happy' : pose === 'stretch' ? 'blink' : pose === 'dig' || pose === 'rake' || pose === 'water' ? 'focused' : 'neutral');
 
     const wk = pose === 'walk' ? [0.75, 0, -0.75, 0][f % 4] : 0;
     const bob = pose === 'walk' ? (f % 2 ? -2.2 : 0.8) : (pose === 'idle' && f % 2 ? -1.0 : 0);
     const kneel = pose === 'kneel' ? 24 : (pose === 'sit' ? 22 : 0);
-    return { P, angle, expr, skin, hair, hairCol, beard, glasses, freckles, belt, neckScarf, hat, top, topCol, pattern, bottom, bottomCol, boots, bootCol, stride: wk, armSwing: wk * 0.42, bob, kneel, pose, f, hold: (ex && ex.hold) || '', tool: (ex && ex.tool) || '', rast: (ex && ex.rast) || '' };
+    const scrape = pose === 'scrape' ? [0, 1, 0.3, -0.8][f % 4] : 0; // ein Fuß scharrt vor und zurück
+    return { P, angle, scrape, expr, skin, hair, hairCol, beard, glasses, freckles, belt, neckScarf, hat, top, topCol, pattern, bottom, bottomCol, boots, bootCol, stride: wk, armSwing: wk * 0.42, bob, kneel, pose, f, hold: (ex && ex.hold) || '', tool: (ex && ex.tool) || '', rast: (ex && ex.rast) || '' };
   };
 
   const drawBezList = (g, list, roleMap, opts) => {
@@ -104,6 +107,35 @@ const NATIV_PUP = (() => {
   };
 
   // Hüte im Papierpuppen-Stil (sitzen satt auf hy - 14.2 über den fransigen Pony-Strähnen)
+  // Kapuze der Regenjacke: umschließt den ganzen Kopf und läuft am Kragen in die Jacke; offen ist nur das Gesicht.
+  // Haare stecken darunter (hoodFace begrenzt sie auf die Öffnung).
+  const hoodFace = (g, cx, hy, angle) => {
+    if (angle === 's') { g.moveTo(cx + 40, hy - 17); g.lineTo(cx + 9, hy - 17); g.bezierCurveTo(cx + 1, hy - 6, cx + 1, hy + 12, cx + 8, hy + 24); g.lineTo(cx + 40, hy + 24); g.closePath(); }
+    else { const ox = angle === 'q' ? 3 : 0; g.ellipse(cx + ox, hy + 3, 20.5, 21.5, 0, 0, Math.PI * 2); }
+  };
+  const drawHood = (g, cx, hy, c, isSide, isBack) => {
+    const col = c.top === 'regen' ? c.topCol : c.P.yellow, D = dk(col, 0.12), rim = dk(col, 0.24), q = c.angle === 'q';
+    g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
+    g.beginPath();
+    if (isSide) {
+      g.moveTo(cx + 11, hy + 29); g.bezierCurveTo(cx - 2, hy + 33, cx - 14, hy + 31, cx - 19, hy + 26);
+      g.bezierCurveTo(cx - 31, hy + 12, cx - 33, hy - 16, cx - 21, hy - 27); g.bezierCurveTo(cx - 10, hy - 35, cx + 9, hy - 32, cx + 15, hy - 20);
+      g.bezierCurveTo(cx + 4, hy - 8, cx + 4, hy + 13, cx + 11, hy + 29);
+    } else {
+      g.moveTo(cx - 19, hy + 28); g.bezierCurveTo(cx - 33, hy + 14, cx - 33, hy - 18, cx - 15, hy - 28); g.bezierCurveTo(cx - 5, hy - 34, cx + 5, hy - 34, cx + 15, hy - 28);
+      g.bezierCurveTo(cx + 33, hy - 18, cx + 33, hy + 14, cx + 19, hy + 28); g.quadraticCurveTo(cx, hy + 35, cx - 19, hy + 28);
+    }
+    g.closePath();
+    if (!isSide && !isBack) { g.moveTo(cx + (q ? 3 : 0) + 20.5, hy + 3); hoodFace(g, cx, hy, c.angle); }
+    g.fillStyle = D; g.fill('evenodd');
+    g.strokeStyle = rim; g.lineWidth = 2.2; g.beginPath();
+    if (isBack) { const o = c.angle === 'qb' ? -6 : 0; g.moveTo(cx + o, hy - 31); g.quadraticCurveTo(cx + o * 1.8, hy, cx + o, hy + 30); }
+    else if (isSide) { g.moveTo(cx + 15, hy - 20); g.bezierCurveTo(cx + 4, hy - 8, cx + 4, hy + 13, cx + 11, hy + 29); }
+    else hoodFace(g, cx, hy, c.angle);
+    g.stroke();
+    if (!isBack && !isSide) { g.strokeStyle = c.P.cream; g.lineWidth = 1.7; [-5, 5].forEach((o) => { g.beginPath(); g.moveTo(cx + o + (q ? 2 : 0), hy + 28); g.lineTo(cx + o * 1.3 + (q ? 2 : 0), hy + 39); g.stroke(); }); }
+    g.restore();
+  };
   const drawHat = (g, cx, hy, c) => {
     const P = c.P, hat = c.hat; if (!hat || hat === 'keiner') return;
     const isSide = c.angle === 's', isQ = c.angle === 'q', isQb = c.angle === 'qb', isBack = c.angle === 'b' || isQb;
@@ -149,18 +181,7 @@ const NATIV_PUP = (() => {
       g.strokeStyle = dk(col, 0.28); g.lineWidth = 1.2;
       for (let x = -r + 4; x <= r - 4; x += 6) { g.beginPath(); g.moveTo(cx + x + sx, y0 - 4.2); g.lineTo(cx + x + sx, y0 + 4.8); g.stroke(); }
     } else if (hat === 'kapuze') {
-      const col = c.top === 'regen' ? c.topCol : P.yellow;
-      g.fillStyle = dk(col, 0.1);
-      if (isSide) {
-        g.beginPath(); g.arc(cx - 2, hy - 1, 27, Math.PI * 0.45, Math.PI * 1.92, false); g.quadraticCurveTo(cx + 21, hy - 22, cx + 6, hy - 12); g.closePath(); g.fill();
-      } else if (isBack) {
-        g.beginPath(); g.arc(cx, hy, 27.5, Math.PI * 0.85, Math.PI * 2.15); g.quadraticCurveTo(cx + 26, hy + 24, cx, hy + 26); g.quadraticCurveTo(cx - 26, hy + 24, cx - 26, hy + 10); g.closePath(); g.fill();
-      } else {
-        g.beginPath(); g.arc(cx, hy + 1, 28, Math.PI * 0.9, Math.PI * 2.1);
-        g.quadraticCurveTo(cx + 28, hy + 20, cx + 22, hy + 26); g.lineTo(cx + 20, hy + 11);
-        g.arc(cx, hy + 1, 22.5, 0, Math.PI, true);
-        g.lineTo(cx - 22, hy + 26); g.quadraticCurveTo(cx - 28, hy + 20, cx - 28, hy + 1); g.closePath(); g.fill();
-      }
+      drawHood(g, cx, hy, c, isSide, isBack);
     } else if (hat === 'kranz') {
       const yk = hy - 13.5;
       for (let i = -3; i <= 3; i++) {
@@ -324,13 +345,13 @@ const NATIV_PUP = (() => {
     g.fillStyle = P.metal; rrect(g, cx + 19.5 + shift, by + 1.5, 5.2, 13, 1.5); g.fill();
   };
 
-  // Kontrastreiche Augen für dunkle Hauttöne (damit Augen nie in der Haut verschwinden)
+  // Augen für dunkle Hauttöne: Augenweiß und Linien sind aufgehellte Hautfarbe statt Cremeweiß, sonst stechen sie heraus
   const drawDarkSkinEyes = (g, c, F) => {
     if (!F || luma(c.skin) >= 0.25 || c.expr === 'blink' || c.expr === 'happy') return;
     F.eyes.forEach(([ex, ey]) => {
-      g.fillStyle = '#f5ebd2'; g.beginPath(); g.ellipse(ex, ey, c.angle === 's' ? 2.4 : 3.4, 3.6, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = lt(c.skin, 0.5); g.beginPath(); g.ellipse(ex, ey, c.angle === 's' ? 2.1 : 3.1, 3.2, 0, 0, Math.PI * 2); g.fill();
       g.fillStyle = '#1c1716'; g.beginPath(); g.arc(ex + (c.angle === 's' ? 0.8 : c.angle === 'q' ? 0.5 : 0), ey + 0.1, c.angle === 's' ? 1.5 : 2.1, 0, Math.PI * 2); g.fill();
-      g.fillStyle = '#e8ecee'; g.beginPath(); g.arc(ex + (c.angle === 's' ? 1.1 : 0.7), ey - 1.1, 0.85, 0, Math.PI * 2); g.fill();
+      g.fillStyle = lt(c.skin, 0.8); g.beginPath(); g.arc(ex + (c.angle === 's' ? 1.1 : 0.7), ey - 1.0, 0.65, 0, Math.PI * 2); g.fill();
     });
   };
 
@@ -338,7 +359,7 @@ const NATIV_PUP = (() => {
   const drawExprOverlay = (g, c, F) => {
     if (!F || c.expr === 'neutral') return;
     const P = c.P, [mx, my] = F.mouth, mw = F.mw, darkSkin = luma(c.skin) < 0.25;
-    const eyeLine = darkSkin ? '#f5ebd2' : P.ink;
+    const eyeLine = darkSkin ? lt(c.skin, 0.5) : P.ink;
     g.lineCap = 'round';
     if (c.expr === 'blink') {
       g.strokeStyle = eyeLine; g.lineWidth = darkSkin ? 2.0 : 1.7;
@@ -346,7 +367,7 @@ const NATIV_PUP = (() => {
     } else if (c.expr === 'happy') {
       g.strokeStyle = eyeLine; g.lineWidth = darkSkin ? 2.1 : 1.8;
       F.eyes.forEach(([ex, ey]) => { g.beginPath(); g.moveTo(ex - 3.6, ey + 1.2); g.quadraticCurveTo(ex, ey - 3.6, ex + 3.6, ey + 1.2); g.stroke(); });
-      g.fillStyle = '#8c5432'; g.strokeStyle = darkSkin ? '#f5ebd2' : P.ink; g.lineWidth = 1.4;
+      g.fillStyle = '#8c5432'; g.strokeStyle = darkSkin ? lt(c.skin, 0.4) : P.ink; g.lineWidth = 1.4;
       g.beginPath(); g.moveTo(mx - 5.2 * mw, my - 1.2); g.quadraticCurveTo(mx, my + 6.4, mx + 5.2 * mw, my - 1.2); g.closePath(); g.fill(); g.stroke();
     } else if (c.expr === 'focused') {
       g.strokeStyle = darkSkin ? lt(c.hairCol, 0.28) : c.hairCol; g.lineWidth = 1.7;
@@ -354,7 +375,7 @@ const NATIV_PUP = (() => {
         const s = F.eyes.length > 1 ? (i === 0 ? 1 : -1) : -1;
         g.beginPath(); g.moveTo(ex - 3.8, ey - 5.6 + s * 1.1); g.lineTo(ex + 3.8, ey - 5.6 - s * 1.1); g.stroke();
       });
-      g.strokeStyle = darkSkin ? '#fae0c8' : P.ink; g.lineWidth = 1.5;
+      g.strokeStyle = darkSkin ? lt(c.skin, 0.45) : P.ink; g.lineWidth = 1.5;
       g.beginPath(); g.moveTo(mx - 3.6 * mw, my + 0.6); g.lineTo(mx + 3.6 * mw, my + 0.2); g.stroke();
     }
   };
@@ -493,6 +514,31 @@ const NATIV_PUP = (() => {
     }
   };
 
+  // Arm von der Schulter über den Ellbogen zu einem festen Punkt (Schirmgriff, Mähergriff, Handy)
+  const armTo = (g, c, sx, sy, hx, hy2, bend, far) => {
+    const def = PUP_KAT.top.get(c.top), long = !!(def && def.long), dx = hx - sx, dy = hy2 - sy, L = Math.hypot(dx, dy) || 1;
+    const ex = sx + dx / 2 - dy / L * bend, ey = sy + dy / 2 + dx / L * bend, sl = far ? dk(c.topCol, 0.18) : c.topCol, sk = far ? dk(c.skin, 0.15) : c.skin;
+    g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+    const zug = (pts, w, col) => { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(...pts[0]); pts.slice(1).forEach((q) => g.lineTo(...q)); g.stroke(); };
+    zug([[sx, sy], [ex, ey], [hx, hy2]], long ? 12 : 9.5, long ? sl : sk);
+    if (!long) zug([[sx, sy], [sx + (ex - sx) * 0.6, sy + (ey - sy) * 0.6]], 13.5, sl);
+    g.fillStyle = c.top === 'winter' ? c.P.leather : sk; g.beginPath(); g.arc(hx, hy2, 5.6, 0, Math.PI * 2); g.fill();
+    g.restore();
+  };
+  // Welche Haltung nimmt den rechten Arm für einen Griff? Punkte passen zu drawTool (64-figur.js): Schirmstock und Mähergriff
+  const GRIFF = { schirm: [46.5, 90], push: [38, 136] };
+  const griffArt = (c) => (['walk', 'idle', 'look', 'scrape'].includes(c.pose) ? (c.hold === 'schirm' || c.hold === 'push' ? c.hold : '') : c.pose === 'phone' && c.angle !== 'b' && c.angle !== 'qb' ? 'phone' : '');
+  const drawGriff = (g, c, cx, ty) => {
+    const k = griffArt(c); if (!k) return;
+    const side = c.angle === 's', sx = side ? cx - 1 : cx + 21, sy = ty + 13;
+    if (k === 'phone') {
+      const hx = cx + (side ? 23 : 13), hy2 = ty + 29 + (c.f % 2);
+      g.fillStyle = c.P.ink; rrect(g, hx - 4, hy2 - 16, 9.5, 17, 2); g.fill(); g.fillStyle = '#6e8fae'; g.fillRect(hx - 2.6, hy2 - 14, 6.7, 12);
+      armTo(g, c, sx, sy, hx, hy2, side ? 9 : -13); return;
+    }
+    const [hx, hy2] = GRIFF[k];
+    armTo(g, c, sx, sy, cx + hx, hy2 + (k === 'push' ? 0 : 0), k === 'push' ? 4 : 7);
+  };
   // Pause: der rechte Arm führt Tasse oder Bissen vom Schoß zum Mund und zurück (Bild 0 Schoß, 1 Trinken, 2 Schoß, 3 Bissen)
   const rastArm = (c) => c.pose === 'sit' && c.angle !== 's' && c.angle !== 'b' && c.angle !== 'qb';
   const drawRast = (g, c, cx, hy, ty, by) => {
@@ -521,8 +567,9 @@ const NATIV_PUP = (() => {
 
     // 1. Haar hinten (inkl. Dutt, glatte Bézier-Formen mit sauberem Hut-Clip)
     g.save(); g.translate(0, dy);
+    const hood = c.hat === 'kapuze';
     if (c.hair === 'dutt' && !fullHat) drawBezList(g, B.bun, hairMap);
-    if (c.hair !== 'glatze') {
+    if (c.hair !== 'glatze' && !hood) { // unter der Kapuze steckt das hintere Haar in der Jacke
       g.save();
       if (fullHat) { g.beginPath(); g.rect(cx - 50, 83 - 14.5, 100, 120); g.clip(); }
       if (c.hair === 'locken') {
@@ -640,9 +687,10 @@ const NATIV_PUP = (() => {
       const coatPad = (c.top === 'regen' || c.top === 'winter') ? 3.5 : 0;
       const armX = isQ ? [cx - 21 - coatPad, cx + 20 + coatPad] : isQb ? [cx - 20 - coatPad, cx + 21 + coatPad] : [cx - 22 - coatPad, cx + 22 + coatPad];
       [-1, 1].forEach((sd, idx) => {
-        if (sd > 0 && rastArm(c)) return; // Pause: dieser Arm kommt nach dem Kopf (drawRast)
+        if (sd > 0 && (rastArm(c) || griffArt(c))) return; // Pause: dieser Arm kommt nach dem Kopf (drawRast)
         const ax = armX[idx];
-        const liftR = (c.pose === 'reach' || c.pose === 'climb') ? -2.35 * sd : (c.pose === 'water' && sd > 0 ? -0.9 : (c.pose === 'basket' ? -0.45 * sd : (c.pose === 'dig' && sd > 0 ? -0.18 : c.pose === 'rake' ? -0.42 * sd : 0)));
+        if (sd < 0 && griffArt(c) === 'push') { armTo(g, c, ax, ty + 14, cx + 33, 138, 6, true); return; }
+        const liftR = (c.pose === 'reach' || c.pose === 'climb') ? -2.35 * sd : c.pose === 'stretch' ? (c.f % 2 ? -2.45 : -2.75) * sd : (c.pose === 'water' && sd > 0 ? -0.9 : (c.pose === 'basket' ? -0.45 * sd : (c.pose === 'dig' && sd > 0 ? -0.18 : c.pose === 'rake' ? -0.42 * sd : 0)));
         const swing = c.pose === 'walk' ? sd * c.stride * 0.35 : 0;
         const rot = (sd < 0 ? 0.14 : -0.14) + liftR + swing;
         g.save(); g.translate(ax, ty + 14); g.rotate(rot);
@@ -672,7 +720,7 @@ const NATIV_PUP = (() => {
         drawFoot(g, cx + 18, fy, 1, true, c);
       } else {
         legPos.forEach(([ox, dyFoot, fdir], i) => {
-          const lx = cx + ox, wLift = c.pose === 'walk' ? (i ? -c.stride * 4.5 : c.stride * 4.5) : 0;
+          const lx = cx + ox + (i ? c.scrape * 5 : 0), wLift = c.pose === 'walk' ? (i ? -c.stride * 4.5 : c.stride * 4.5) : i && c.scrape ? -2 : 0;
           const far = (isQ && i === 1) || (isQb && i === 0);
           if (c.bottom === 'shorts' || c.bottom === 'rock') {
             g.fillStyle = far ? skinD : c.skin;
@@ -698,8 +746,8 @@ const NATIV_PUP = (() => {
         g.strokeStyle = botD; g.lineWidth = 1.3; g.beginPath(); g.moveTo(cx - 9, by + 9); g.lineTo(cx - 13, by + 37); g.moveTo(cx + 9, by + 9); g.lineTo(cx + 13, by + 37); g.stroke();
       } else if (c.pose !== 'kneel' && c.pose !== 'sit') {
         [-11.5, 11.5].forEach((ox, i) => {
-          const lx = cx + ox, far = (isQ && i === 1) || (isQb && i === 0);
-          const wLift = c.pose === 'walk' ? (i ? -c.stride * 4.5 : c.stride * 4.5) : 0;
+          const lx = cx + ox + (i ? c.scrape * 2.5 : 0), far = (isQ && i === 1) || (isQb && i === 0);
+          const wLift = c.pose === 'walk' ? (i ? -c.stride * 4.5 : c.stride * 4.5) : i && c.scrape ? -2 : 0;
           g.fillStyle = far ? botD : c.bottomCol;
           if (c.bottom === 'latz') {
             g.beginPath(); g.moveTo(lx - 11, by + 2); g.lineTo(lx + 11, by + 2); g.lineTo(lx + 11.5, by + 42);
@@ -816,6 +864,7 @@ const NATIV_PUP = (() => {
       g.quadraticCurveTo(nxNeck - 7, ty + 1, nxNeck - 6.5, hy + 16); g.closePath(); g.fill();
     }
 
+    if (isBack) drawGriff(g, c, cx, ty);
     // 3. Requisiten (Korb, Gießkanne/Schlauch, Spaten/Gabel, Rechen)
     drawPoseProp(g, cx, ty, by, c);
 
@@ -840,9 +889,10 @@ const NATIV_PUP = (() => {
     }
 
     // Haar vorn (oder Hinten-Kappe bei b/qb)
-    if (c.hair !== 'glatze') {
+    if (c.hair !== 'glatze' && !(hood && isBack)) {
       g.save();
-      if (fullHat) { g.beginPath(); g.rect(cx - 50, 83 - 14.5, 100, 120); g.clip(); }
+      if (hood) { g.beginPath(); hoodFace(g, cx, 83, ang); g.clip(); }
+      else if (fullHat) { g.beginPath(); g.rect(cx - 50, 83 - 14.5, 100, 120); g.clip(); }
       if (c.hair === 'locken') {
         drawBezList(g, B.hairF, hairMap, { onlyRoles: new Set(['S']) });
         g.fillStyle = c.hairCol;
@@ -943,10 +993,11 @@ const NATIV_PUP = (() => {
     g.restore();
 
     if (rastArm(c)) drawRast(g, c, cx, hy, ty, by);
+    if (!isBack) drawGriff(g, c, cx, ty); // hinten verdeckt der Rücken den Ansatz: dann schon vor dem Kopf gezeichnet
 
     // 5. Vorderer Arm im Seitenprofil (über Körper und Haar-Spitzen)
-    if (isSide) {
-      const armRot = c.pose === 'water' ? -0.92 : c.pose === 'basket' ? -0.6 : c.pose === 'dig' || c.pose === 'rake' ? -0.48 : c.armSwing + 0.06;
+    if (isSide && !griffArt(c)) {
+      const armRot = c.pose === 'stretch' ? -2.8 : c.pose === 'water' ? -0.92 : c.pose === 'basket' ? -0.6 : c.pose === 'dig' || c.pose === 'rake' ? -0.48 : c.armSwing + 0.06;
       g.save(); g.translate(cx - 1, ty + 9); g.rotate(armRot);
       if (isLong) {
         g.fillStyle = c.topCol; rrect(g, -6.5, -2, 13, 38, 6); g.fill();

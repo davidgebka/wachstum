@@ -12,12 +12,12 @@ CMD.hose = (v) => { if (v === 'tonne' && hahnOn()) GARD.hose = 'tonne'; else del
 const buildName = (B) => (B.k === 'kit' ? 'Umbau am Schuppen' : B.k === 'craft' ? CRAFT[B.item].n + ' an der Werkbank' : (B.on ? '' : 'Abbau: ') + UPS[B.up].n);
 const buildFinish = () => {
   const B = GARD.build; if (!B) return; delete GARD.build;
-  if (B.k === 'craft') { const t = B.item === 'nest' ? 'Der Nistkasten ist fertig und hängt am Baum.' : 'Die Vogelscheuche ist fertig. Unter „Bauen“ kannst du sie aufstellen.'; if (B.item === 'nest') CMD.nest(); else { GARD.made = { scare: true }; resim(); } if (isCozy()) say(t, 4200); else toast(t); buildKey = ''; return; }
+  if (B.k === 'craft') { const t = B.item === 'nest' ? 'Der Nistkasten ist fertig und hängt am Baum.' : 'Die Vogelscheuche ist fertig. Unter „Bauen“ kannst du sie aufstellen.'; if (B.item === 'nest') CMD.nest(); else { GARD.made = { scare: true }; resim(); } toast(t); if (isCozy()) say(sayV('build_done'), 3200); buildKey = ''; return; }
   if (B.k === 'kit') GARD.shed.kit = B.kit;
   else { const u = Object.assign({}, GARD.ups || {}); if (B.on) u[B.up] = true; else delete u[B.up]; if (Object.keys(u).length) GARD.ups = u; else delete GARD.ups; }
   shedTick(); placeProps(); buildGrid(); resim();
   const t = B.k === 'kit' ? 'Der Umbau am Schuppen ist fertig.' : B.on ? UPS[B.up].n + ' ist fertig.' : UPS[B.up].n + ' ist abgebaut.';
-  if (isCozy()) say(t, 4200); else toast(t);
+  toast(t); if (isCozy()) say(sayV('build_done'), 3200);
 };
 // einmal am Tag nachsehen, ob die Baustelle fertig ist; in Cozy arbeitet die Figur dann am Schuppen
 let buildKey = '', buildSt = null;
@@ -28,8 +28,8 @@ const buildTick = () => {
   if (r.done) { buildFinish(); return; }
   const d = today();
   if (isCozy() && st.speed > 0 && st.speed < 1 && d !== buildWorkD && d > GARD.build.d && !FIG.queue && !FIG.act && !FIG.path.length) {
-    buildWorkD = d; const s = GARD.build.steps[r.step];
-    figDo(shedSpot(), 'kneel', r.wait ? r.wait : s ? s[2] + ': weiter geht’s.' : 'Weiter geht’s am Schuppen.');
+    buildWorkD = d;
+    figDo(shedSpot(), 'kneel', sayV(r.wait ? 'build_wait' : 'build_go'));
   }
 };
 // Text für Menü und Baukasten
@@ -46,6 +46,7 @@ const buildG = new THREE.Group(); propsG.add(buildG);
 const upsG = new THREE.Group(); propsG.add(upsG);
 const woodM = lam(BAUC.holz), woodD = lam(BAUC.holzD), metM = lam(BAUC.metall), tarpM = lam(BAUC.plane);
 let buildVis = '';
+const GERUEST = 0.16; // Abstand der Stangen zur Wand: weiter außen als der Dachüberstand
 const gAdd = (G, geo, m, x, y, z, ry) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); if (ry) o.rotation.y = ry; G.add(o); return o; };
 const gClear = (G) => { G.children.slice().forEach((o) => { G.remove(o); o.traverse((q) => { if (q.geometry) q.geometry.dispose(); }); }); };
 // Platz des Sprenklers: am Beetrand auf der Seite zum Schuppen (der Schlauch muss nicht über das Beet), Strahl zeigt zur Beetmitte
@@ -54,7 +55,7 @@ const sprSpot = (b) => {
   return Math.abs(dx) / (b.w / 2) > Math.abs(dz) / (b.d / 2) ? [b.x + Math.sign(dx) * (b.w / 2 + 0.16), b.z + cl(dz, b.d / 4)] : [b.x + cl(dx, b.w / 4), b.z + Math.sign(dz) * (b.d / 2 + 0.16)];
 };
 const visTick = () => {
-  const B = GARD.build, k = JSON.stringify([B ? [B.k, B.steps.length] : 0, GARD.ups || 0, SHED.x, SHED.z, SHED.w, SHED.d, SHED.h, (GARD.shed && GARD.shed.rot) || 0, GARD.ups && GARD.ups.sprinkler ? BEDS.map((b) => [b.x, b.z, b.d, b.h]) : 0]);
+  const B = GARD.build, k = JSON.stringify([B ? [B.k, B.steps.length, B.kit && B.kit.size, B.kit && B.kit.roof] : 0, GARD.ups || 0, SHED.x, SHED.z, SHED.w, SHED.d, SHED.h, (GARD.shed && GARD.shed.rot) || 0, GARD.ups && GARD.ups.sprinkler ? BEDS.map((b) => [b.x, b.z, b.d, b.h]) : 0]);
   if (k === buildVis) return; buildVis = k; gClear(buildG); gClear(upsG);
   const x = SHED.x, z = SHED.z, W = SHED.w, D = SHED.d, H = SHED.h;
   if (B && B.k === 'craft') { // auf der Werkbank: Latten im Kreuz oder ein halber Kasten
@@ -67,15 +68,16 @@ const visTick = () => {
     for (let i = 0; i < 4; i++) gAdd(buildG, new THREE.BoxGeometry(0.5, 0.03, 0.09), i % 2 ? woodD : woodM, px, 0.02 + i * 0.032, pz + (i % 2) * 0.01, 0.12 * (i % 3 - 1));
     gAdd(buildG, new THREE.BoxGeometry(0.16, 0.12, 0.12), lam(BAUC.ziegel), px + 0.12, 0.06, pz - 0.16);
     if (B.k === 'kit') {
-      // Gerüst: vier Stangen an den Ecken, Bretter rundum, eine Plane über dem Dach
-      const ox = W / 2 + 0.07, oz = D / 2 + 0.07, top = Math.max(H + 0.45, SHED.top + 0.12);
-      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => gAdd(buildG, new THREE.CylinderGeometry(0.012, 0.012, top, 6), metM, x + a * ox, top / 2, z + b * oz));
-      [H * 0.5, H + 0.08].forEach((y) => {
-        gAdd(buildG, new THREE.BoxGeometry(2 * ox, 0.02, 0.08), woodM, x, y, z + oz);
-        gAdd(buildG, new THREE.BoxGeometry(0.08, 0.02, 2 * oz), woodM, x + ox, y, z);
-        gAdd(buildG, new THREE.BoxGeometry(2 * ox, 0.012, 0.012), metM, x, y + 0.2, z + oz);
+      // Gerüst um Wand und Dachüberstand, so groß wie der größere von altem und geplantem Schuppen, gedreht wie er
+      const P = shedDim(B.kit), gw = Math.max(W, P.w), gd = Math.max(D, P.d), gh = Math.max(H, P.h), ox = gw / 2 + GERUEST, oz = gd / 2 + GERUEST, top = Math.max(SHED.top + gh - H, gh + 0.45) + 0.12;
+      const Q = new THREE.Group(); Q.position.set(x, 0, z); Q.rotation.y = shedAngle(); Q.userData.geruest = 1; buildG.add(Q);
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => gAdd(Q, new THREE.CylinderGeometry(0.012, 0.012, top, 6), metM, a * ox, top / 2, b * oz));
+      [gh * 0.5, gh + 0.08].forEach((y) => {
+        gAdd(Q, new THREE.BoxGeometry(2 * ox, 0.02, 0.08), woodM, 0, y, oz);
+        gAdd(Q, new THREE.BoxGeometry(0.08, 0.02, 2 * oz), woodM, ox, y, 0);
+        gAdd(Q, new THREE.BoxGeometry(2 * ox, 0.012, 0.012), metM, 0, y + 0.2, oz);
       });
-      const tp = gAdd(buildG, new THREE.BoxGeometry(2 * ox - 0.1, 0.01, 2 * oz - 0.1), tarpM, x, top - 0.02, z); tp.rotation.z = 0.04;
+      const tp = gAdd(Q, new THREE.BoxGeometry(2 * ox, 0.01, 2 * oz), tarpM, 0, top, 0); tp.rotation.z = 0.04;
     }
   }
   const U = GARD.ups || {};

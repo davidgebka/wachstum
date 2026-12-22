@@ -241,6 +241,8 @@ const dekoIcon = (k, c, c2) => {
   if (k === 'brunnen') return '<svg viewBox="0 0 36 36" aria-hidden="true"><rect x="7" y="19" width="22" height="12" rx="3" ' + s + '/><path d="M10 19V10h16v9" fill="none" stroke="' + esc(c2 || c) + '" stroke-width="2.2"/><path d="M18 11v7" fill="none" stroke="#9a9690" stroke-width="2"/></svg>';
   return '<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M11 20h14l-2 11H13z" ' + s + '/><rect x="9" y="17" width="18" height="4" rx="1.5" ' + s + '/><circle cx="18" cy="11" r="6" fill="#3d862c" stroke="#3d862c" stroke-width="1.2"/></svg>';
 };
+// Platzwahl beendet oder abgebrochen: das Stück am alten Platz wieder zeigen
+const dekoPlaceEnd = () => dekoMeshes.forEach((m) => { m.visible = true; });
 const dekoPlaceStart = (k, moveId) => {
   const v = dekoVar(k); if (!v) return;
   if (!moveId && !dekoFree(v)) { toast(v.n + ' ist noch gesperrt: ' + unlockHint(v.unlock)); return; }
@@ -264,9 +266,10 @@ const dekoPlaceStart = (k, moveId) => {
       draw: (g, p) => {
         if (!p) return;
         const gy = typeof terraceY === 'function' ? terraceY(p.x, p.z) : 0;
-        const f = new THREE.Mesh(TPG.circ, tpCrownM), r = new THREE.Mesh(TPG.ring, tpRingM);
-        [f, r].forEach((m, i) => { m.scale.set(v.r, v.r, 1); m.rotation.x = -Math.PI / 2; m.position.set(p.x, gy + 0.026 + i * 0.002, p.z); g.add(m); });
-        const dt = new THREE.Mesh(TPG.dot, tpOkM); dt.rotation.x = -Math.PI / 2; dt.position.set(p.x, gy + 0.03, p.z); dt.renderOrder = 4; g.add(dt);
+        // das Stück selbst am gewählten Platz und nur ein dünner Ring, keine Fläche
+        const cur = moveId && dekoById(moveId), m = buildDekoMesh(Object.assign({}, cur || { k, r: 0 }, { x: p.x, z: p.z, y: 0 })); if (m) g.add(m);
+        const r = new THREE.Mesh(TPG.ring, tpRingM); r.scale.set(v.r, v.r, 1); r.rotation.x = -Math.PI / 2; r.position.set(p.x, gy + 0.026, p.z); g.add(r);
+        const alt = moveId && dekoMeshes.get(moveId); if (alt) alt.visible = false;
       },
       done: (p) => {
         if (moveId) { CMD.dekoMove(moveId, p.x, p.z); toast(v.n + ' umgesetzt.'); }

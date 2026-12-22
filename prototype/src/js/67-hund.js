@@ -57,7 +57,7 @@ const drawDog = (g, o, pose, f) => {
   }
 };
 const DOGPOSES = [['walk', 4], ['pee', 1], ['sit', 2], ['bark', 1], ['lie', 2], ['belly', 1], ['dig', 2]];
-const DOG = { m: mkFlat(0.42, 0.315), x: 0, z: 0, st: 'idle', path: [], walk: 0, t0: 0, next: 0, key: '', tex: {}, day: -1, done: {}, chaseT: 0, barkT: 0 };
+const DOG = { m: mkFlat(0.42, 0.315), x: 0, z: 0, st: 'idle', path: [], walk: 0, t0: 0, next: 0, key: '', tex: {}, day: -1, done: {}, chaseT: 0, barkT: 0, upT: 0, low: false };
 const dogTexFor = (pose) => {
   const o = DOG.test && DOG.test.fur ? Object.assign({}, GARD.dog, { fur: DOG.test.fur }) : GARD.dog, key = o.fur + o.ears + o.tail; if (DOG.key !== key) { DOG.key = key; DOG.tex = {}; }
   if (!DOG.tex[pose]) { const p = pose.replace(/\d+$/, ''), f = +(pose.match(/\d+$/) || [0])[0]; DOG.tex[pose] = (!(typeof NATIV_TIER_AN !== 'undefined' && NATIV_TIER_AN) && HUND.an && HUND.tex(pose, o)) || hiTex(128, 96, (g) => drawDog(g, o, p, f)); }
@@ -65,7 +65,7 @@ const dogTexFor = (pose) => {
 };
 const dogGo = (x, z) => { buildGrid(); let a = gIdx(DOG.x, DOG.z); if (a < 0 || !GRID.free[a]) a = nearestFree(DOG.x, DOG.z); const b = nearestFree(x, z), p = astar(a, b); DOG.path = p ? p.slice(1) : []; return !!p; };
 const dogStep = (dt, sp) => {
-  if (!DOG.path.length) return false; const [tx, tz] = DOG.path[0], dx = tx - DOG.x, dz = tz - DOG.z, dist = Math.hypot(dx, dz), step = sp * dt;
+  if (!DOG.path.length) return false; if (performance.now() < DOG.upT) return true; const [tx, tz] = DOG.path[0], dx = tx - DOG.x, dz = tz - DOG.z, dist = Math.hypot(dx, dz), step = sp * dt;
   faceTo(DOG.m, dx, dz); DOG.walk += Math.min(step, dist);
   if (dist <= step) { DOG.x = tx; DOG.z = tz; DOG.path.shift(); } else { DOG.x += dx / dist * step; DOG.z += dz / dist * step; }
   return true;
@@ -96,6 +96,7 @@ const dogPlanDay = (d) => {
   const mk = (SIM.mark || []).find((e) => e.d === d), mc = mk && cells[mk.k]; if (mc) DOG.todo.push(['pee', mc.x + (mc.x > mc.b.x ? 0.22 : -0.22), mc.z + (mc.z > mc.b.z ? 0.22 : -0.22)]);
   const pe = dogDays().pee.find((e) => e.d === d); if (pe) { const L = LAWN; DOG.todo.push(['pee', L.x - L.w / 2 + 0.6 + pe.x * (L.w - 1.2), L.z - L.d / 2 + 0.6 + pe.z * (L.d - 1.2)]); }
 };
+const DOGUP = 550; // so lange (ms) dauert das Aufstehen aus dem Liegen, erst danach läuft er los
 const animDog = (t, dt) => {
   const on = dogOn() && isCozy() && !st.roots && !!SIM;
   if (!on) { DOG.m.visible = false; return; }
@@ -111,6 +112,8 @@ const animDog = (t, dt) => {
     if (DOG.st !== 'chase') { DOG.st = 'chase'; dogGo(CAT.x, CAT.z); DOG.t0 = t; }
     if (Math.hypot(CAT.x - DOG.x, CAT.z - DOG.z) < 0.9 || t - DOG.t0 > 9000) { catAway(true); DOG.st = 'bark'; DOG.t0 = t; DOG.chaseT = t + 20000; popAt(DOG.x, 0.45 * s, DOG.z, '<b class="wuff">Wuff!</b>'); }
   }
+  // Lag er eben noch (auf dem Rücken oder auf dem Bauch), setzt er sich erst auf; dogStep wartet so lange
+  if (DOG.low && !['pet', 'lie'].includes(DOG.st)) { DOG.low = false; DOG.upT = t + DOGUP; }
   if (DOG.st === 'chase') { if (t - DOG.t0 > 600 && !DOG.path.length) dogGo(CAT.x, CAT.z); dogStep(dt, 1.3); pose = (HUND.an ? 'run' : 'walk') + (Math.floor(DOG.walk / 0.07) % 4); }
   else if (DOG.st === 'go') { if (!dogStep(dt, 0.75)) { const a = DOG.act; DOG.st = a || 'sit'; DOG.t0 = t; DOG.act = null; } pose = 'walk' + (Math.floor(DOG.walk / 0.07) % 4); }
   else if (DOG.st === 'dig') { pose = 'dig' + (Math.floor((t - DOG.t0) / 200) % 2); if (t - DOG.t0 > 3500) { DOG.st = 'sit'; DOG.t0 = t; } }
@@ -131,10 +134,11 @@ const animDog = (t, dt) => {
       else if (Math.hypot(FIG.x - DOG.x, FIG.z - DOG.z) > 1.6 || Math.random() < 0.4) { dogGo(FIG.x + (Math.random() - 0.5) * 1.6, FIG.z + 0.4 + Math.random() * 0.8); DOG.st = 'go'; DOG.act = Math.random() < 0.4 ? 'lie' : 'sit'; }
     }
   }
+  if (pose === 'belly0' || pose.startsWith('lie')) DOG.low = true; else if (t < DOG.upT) pose = 'sit0';
   showFlat(DOG.m, DOG.x, (typeof terraceY === 'function' ? terraceY(DOG.x, DOG.z) : 0) + 0.004, DOG.z, dogTexFor(pose));
 };
 const petDog = () => {
-  if (isCozy() && chr.visible) { const dx = FIG.x - DOG.x, dz = FIG.z - DOG.z, L = Math.hypot(dx, dz) || 1; walkTo(DOG.x + dx / L * 0.4, DOG.z + dz / L * 0.4); FIG.look = { x: DOG.x, z: DOG.z }; FIG.queue = { pose: 'kneel', line: GARD.dog.n + ', guter Hund!', fx: heartSm }; }
+  if (isCozy() && chr.visible) { const dx = FIG.x - DOG.x, dz = FIG.z - DOG.z, L = Math.hypot(dx, dz) || 1; walkTo(DOG.x + dx / L * 0.4, DOG.z + dz / L * 0.4); FIG.look = { x: DOG.x, z: DOG.z }; FIG.queue = { pose: 'kneel', line: sayV('pet_dog', GARD.dog.n), fx: heartSm }; }
   DOG.path = []; DOG.st = 'pet'; DOG.t0 = performance.now(); DOG.heartT = 0;
 };
 const callDog = () => { dogGo(FIG.x + 0.4, FIG.z + 0.2); DOG.st = 'go'; DOG.act = 'sit'; popAt(DOG.x, 0.4, DOG.z, '<b class="wuff">Wuff!</b>'); };

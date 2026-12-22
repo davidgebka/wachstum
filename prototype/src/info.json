@@ -1,17 +1,29 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.29",
+  "version": "0.30",
   "datum": "2026-12-22",
   "neu": [
-    "Pause mit Platz: Die Figur setzt sich jetzt wirklich auf Bank und Stuhl, schaut nach vorn und isst und trinkt wieder. Niemand läuft mehr durch die Bank.",
-    "Werkzeuge behalten ihre Farbe: Gießkanne, Schlauch, Spaten, Gabel und Rechen sehen beim Tragen und beim Arbeiten gleich aus, in jeder Region.",
-    "Der Garten zeigt sich beim Start von seiner besten Seite: freie Sicht auf die Beete statt über Haus und Schuppen. Drehen geht wie immer.",
-    "Weniger Unterbrechungen: Der Bericht „Während du weg warst“ sperrt nichts mehr, und beim Grasschnitt wählt die Figur nach zwölf Sekunden selbst, wenn du nicht antwortest.",
-    "Ligurien: Neue Gärten starten wieder. Gemäht wird dort nicht mehr, denn es gibt keinen Rasen, und die Zitrone blüht im April statt im Januar.",
-    "Im Tutorial klappt „Vesper machen“ auch aus dem Beet heraus, und beim Zuschauen ist der richtige Knopf hervorgehoben.",
-    "Planen: Rundgang, Wünsche und Rasen mähen sind wieder da."
+    "Tiere in Bewegung: Der Hund steht erst auf, bevor er losläuft. Vögel fliegen um den Schuppen herum statt hindurch, und sie fliegen auf, wenn eine Katze nah kommt.",
+    "Regen und Arbeit: neue Kapuze, die den ganzen Kopf umschließt. Schirm und Mäher liegen jetzt wirklich in der Hand, und die Figur schaut sich um, streckt sich, scharrt mit dem Fuß oder schaut aufs Handy.",
+    "Schuppen: Das Baufenster schließt nach „Bauen“, das Gerüst passt zum geplanten Schuppen, die Erntekiste wandert beim Umsetzen mit, und keine Farbe steht mehr doppelt zur Wahl.",
+    "Bänke und andere Ausstattung stehen nach dem Umsetzen fest auf dem Boden. Beim Aussuchen des Platzes siehst du das Stück selbst.",
+    "Apfelschorf: Der Baum erklärt jetzt, was los ist, was heute hilft und was erst im Herbst oder Winter dran ist.",
+    "Augen passen bei dunkler Haut zum Gesicht, und die Figur spricht in Ligurien und Japan auch bei Aufgaben, Bäumen und Haustieren die Landessprache."
   ],
   "frueher": [
+    {
+      "version": "0.29",
+      "datum": "2026-12-22",
+      "neu": [
+        "Pause mit Platz: Die Figur setzt sich jetzt wirklich auf Bank und Stuhl, schaut nach vorn und isst und trinkt wieder. Niemand läuft mehr durch die Bank.",
+        "Werkzeuge behalten ihre Farbe: Gießkanne, Schlauch, Spaten, Gabel und Rechen sehen beim Tragen und beim Arbeiten gleich aus, in jeder Region.",
+        "Der Garten zeigt sich beim Start von seiner besten Seite: freie Sicht auf die Beete statt über Haus und Schuppen. Drehen geht wie immer.",
+        "Weniger Unterbrechungen: Der Bericht „Während du weg warst“ sperrt nichts mehr, und beim Grasschnitt wählt die Figur nach zwölf Sekunden selbst, wenn du nicht antwortest.",
+        "Ligurien: Neue Gärten starten wieder. Gemäht wird dort nicht mehr, denn es gibt keinen Rasen, und die Zitrone blüht im April statt im Januar.",
+        "Im Tutorial klappt „Vesper machen“ auch aus dem Beet heraus, und beim Zuschauen ist der richtige Knopf hervorgehoben.",
+        "Planen: Rundgang, Wünsche und Rasen mähen sind wieder da."
+      ]
+    },
     {
       "version": "0.28",
       "datum": "2026-12-21",

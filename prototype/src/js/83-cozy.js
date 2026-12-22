@@ -300,7 +300,7 @@ const czRepeat = (t) => { const b = BEDS[t.b], d = Math.floor(st.day); return !!
 const czUrgent = (t) => (t.act === 'harvest' || t.act === 'harvestT' ? harvFirst(t) || harvLast(t, Math.floor(st.day)) : (URGENT.includes(t.act) && !czRepeat(t)) || (treeTask(t) && /^T:(fleeceT|waterT)/.test(t.act)));
 const czSkipStart = (week) => { const d = Math.floor(st.day); czSkip = { seen: czSigs(d), from: d, y: st.year, pend: null, until: week ? d + 7 : 0, sp0: czSkip ? czSkip.sp0 : st.speed }; setSpeed(6); };
 // nach dem Vorspulen weiter im Tempo von vorher (war es Pause, bleibt es Pause)
-const czSkipStop = (t) => { const m = czSkip && czSkip.mom, s0 = czSkip ? czSkip.sp0 : 0; czSkip = null; setSpeed(s0 > 0 && s0 < 6 ? s0 : 0); if (t) { if (isCozy()) say(t, 4200); else toast(t); } momTell(m); };
+const czSkipStop = (t) => { const m = czSkip && czSkip.mom, s0 = czSkip ? czSkip.sp0 : 0; czSkip = null; setSpeed(s0 > 0 && s0 < 6 ? s0 : 0); if (t) toast(t); momTell(m); };
 // jeden neuen Tag: beim Vorspulen anhalten, wenn etwas Dringendes ansteht; Kleinigkeiten höchstens einmal pro Woche
 const czDay = (d) => { czNewDay(d); czSkipDay(d); };
 const czSkipDay = (d) => {
@@ -465,6 +465,13 @@ const bubble = $('#bubble'); let sayTxt = '', sayUntil = 0, bubKey = '', bubTxt 
 const say = (t, ms) => { sayTxt = t; sayUntil = performance.now() + (ms || 2800); };
 const MOODLINE = { dry: 'hat Durst.', hungry: 'hat Hunger.', sick: 'sieht krank aus.', aphid: 'hat Läuse.', cold: 'friert.', hurt: 'wird von Schnecken angeknabbert.', pee: 'riecht nach Hund.', ripe: 'ist reif!' };
 const TMOODLINE = { dry: 'hat Durst.', cold: 'friert in der Blüte.', bloom: 'blüht!', heavy: 'trägt schwer.', sick: 'hat Schorf.', ripe: 'hängt voller reifer Früchte!', dense: 'ist ganz schön dicht.' };
+// Aufgabe als Satz der Figur: deutsch steht sie im Merkzettel, in anderen Regionen baut sie das Paket aus Beet oder Baum und Zustand
+const taskSay = (tk) => {
+  if (!REG.bedSay) return tk.line;
+  const tr = tk.tr != null ? GARD.trees.find((x) => x.id === tk.tr) : null;
+  if (tr) return (REG.treeMoodLine || {})[tk.icon] && (REG.treeSay || {})[tr.art] ? REG.treeSay[tr.art] + ' ' + REG.treeMoodLine[tk.icon] : '';
+  return tk.b >= 0 && BEDS[tk.b] && (REG.moodLine || {})[tk.icon] ? REG.bedSay.replace('{x}', BEDS[tk.b].id) + ' ' + REG.moodLine[tk.icon] : '';
+};
 const bubbleTick = (t) => {
   if (!isCozy() || tourI >= 0 || st.tut != null || dlg.open || !chr.visible) { bubble.hidden = true; return; }
   const d = Math.floor(st.day);
@@ -472,8 +479,8 @@ const bubbleTick = (t) => {
   const key = d + '|' + simVer + '|' + planVer + '|' + st.lvl + '|' + st.sel + '|' + st.tsel + '|' + Object.keys(st.done).length + '|' + st.pick.length + '|' + czPick;
   if (key !== bubKey) { bubKey = key; bubTxt = '';
     const trS = st.lvl === 'garden' ? treeSel() : null;
-    if (trS) { const m = treeMood(trS, d); if (TMOODLINE[m.k]) bubTxt = treeShort(trS) + ' ' + TMOODLINE[m.k]; }
-    else if (st.lvl === 'garden') { const tk = czTasks(d)[0]; if (tk) bubTxt = tk.line; }
+    if (trS) { const m = treeMood(trS, d); const tl = (REG.treeMoodLine && REG.treeMoodLine[m.k]) || TMOODLINE[m.k]; if (tl) bubTxt = ((REG.treeSay && REG.treeSay[trS.art]) || treeShort(trS)) + ' ' + tl; }
+    else if (st.lvl === 'garden') { const tk = czTasks(d)[0]; if (tk) bubTxt = taskSay(tk); }
     else { const c = cells[st.sel], p = phaseOf(c, d), m = moodOf(c, d);
       if (p && MOODLINE[m.k]) bubTxt = nmSay(p.k) + ' ' + ((REG.moodLine && REG.moodLine[m.k]) || MOODLINE[m.k]);
       else if (!p && !czPick && !c.plan.some((q) => q.a > d)) bubTxt = sayV('free_spot') || 'Hier ist noch Platz.'; } }
