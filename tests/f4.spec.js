@@ -44,3 +44,56 @@ test('R2-5.2/1.7 Bank antippen: „Hier hinsetzen“; Editor: Namen würfeln und
   await expect(page.locator('#chrUndo')).toBeDisabled();
   expect(errors).toEqual([]);
 });
+
+test('R2-4.6 Lichterkette: Anker je Region, Länge und Durchhang begrenzt, alte Spielstände und gefällter Baum', async () => {
+  const lies = (region) => rechner({ region }).evaluate(() => window.__api.tx((o) => {
+    const L = o.ankerListe(), paare = L.flatMap((a) => L.filter((b) => o.ankerOk(a, b)).map((b) => [a.p.distanceTo(b.p), o.lightsSag(a, b)]));
+    const ende = (l) => o.lightsAnker(l).map((x) => x.k);
+    return { orte: [...new Set(L.map((x) => x.k))].sort(), n: paare.length, lang: Math.max(...paare.map((p) => p[0])), kurz: Math.min(...paare.map((p) => p[0])), sag: Math.max(...paare.map((p) => p[1])),
+      altS: o.sanPower({ lights: { where: 'schuppen' } }).lights, altB: ende(o.sanPower({ lights: { where: 'baum' } }).lights), neu: o.sanPower({ lights: { a: 'pfosten:0', b: 'pfosten:1' } }).lights, weg: ende({ a: 'dach:kl', b: 'baum:gibtsnicht' }), quatsch: o.sanPower({ lights: { a: '<b>', b: 'x' } }).lights.a };
+  }));
+  const [sued, lig, jp] = await Promise.all(['sued', 'lig', 'jp'].map(lies));
+  expect(sued.orte).toEqual(['baum', 'dach', 'pfosten']); expect(jp.orte).toEqual(['baum', 'dach', 'pfosten']);
+  expect(lig.orte).toEqual(['baum', 'dach', 'mauer', 'pergola', 'pfosten']);
+  for (const r of [sued, lig, jp]) {
+    expect(r.n).toBeGreaterThan(4); expect(r.lang).toBeLessThanOrEqual(9); expect(r.kurz).toBeGreaterThanOrEqual(1.2); expect(r.sag).toBeLessThanOrEqual(0.45);
+    expect(r.altS).toMatchObject({ a: 'dach:kl', b: 'dach:kr' }); expect(r.altB).toEqual(['dach', 'baum']); expect(r.neu).toMatchObject({ a: 'pfosten:0', b: 'pfosten:1' });
+    expect(r.weg).toEqual(['dach', 'dach']); expect(r.quatsch).toBe('dach:kl');
+  }
+});
+
+test('R2-1.1/1.2 Figur: Regionsstück frei, andere erst später; alte Figuren ohne neue Felder laden', async () => {
+  const lies = (region) => rechner({ speicher: { 'wachstum-profil': JSON.stringify({ v: 1, reg: region, st: {}, unlocks: { allFree: false, items: {} } }) } }).evaluate(() => window.__api.tx((o) => ({ over: o.chrOverNow(), spaeter: (() => { const y = window.__st.year; window.__st.year = y + 1; const l = o.chrOverNow(); window.__st.year = y; return l; })(), alt: o.sanChr({ name: 'Alt', topArt: 'hemd', top: 3 }), falsch: o.sanChr({ over: 'toga', face: 'x', overC: 99 }) })));
+  const [sued, jp] = await Promise.all([lies('sued'), lies('jp')]);
+  expect(sued.over).toContain('walk'); expect(sued.over).not.toContain('hanten');
+  expect(jp.over).toContain('hanten'); expect(jp.over).not.toContain('leinen');
+  expect(sued.spaeter).toEqual(expect.arrayContaining(['walk', 'leinen', 'hanten'])); // ab dem zweiten Gartenjahr
+  expect(sued.alt).toMatchObject({ name: 'Alt', topArt: 'hemd', top: 3, over: 'keins', face: 'normal' });
+  expect(sued.falsch.overC).toBeLessThan(6);
+  expect(sued.falsch).toMatchObject({ over: 'keins', face: 'normal' });
+});
+
+test('R2-1.1/1.2/4.6 Editor zeigt Gesichter und zweite Schicht, jedes Stück sieht anders aus; Lichterkette umhängen mit Vorschau', async ({ page }) => {
+  const errors = await open(page);
+  const gleich = await page.evaluate(() => {
+    const D = window.__api.chrDraw, bild = (ch, angle) => { const c = document.createElement('canvas'); c.width = D.CW; c.height = D.CH; const g = c.getContext('2d'); D.draw(g, Object.assign({}, D.CHR0, { hat: 'keiner' }, ch), 'idle', 0, false, false, { angle }); return c.toDataURL(); };
+    return ['f', 'q', 's'].flatMap((a) => [['face', D.CHR.face], ['over', D.CHR.over]].filter(([k, l]) => new Set(l.map((v) => bild({ [k]: v }, a))).size !== l.length).map(([k]) => a + k));
+  });
+  expect(gleich).toEqual([]);
+  await page.evaluate(() => { window.__st.day = 170; window.__api.uiMode('cozy'); const k = window.__api.tx((o) => JSON.parse(JSON.stringify(o.kitOf()))); k.solar = 2; window.__api.cmd('shedKit', k); window.__api.open('chrEdit'); });
+  await page.click('[data-k=face][data-v=reif]');
+  await page.click('#chrTabs [data-v=kleid]');
+  await page.click('[data-k=over][data-v=weste]');
+  expect(await page.evaluate(() => [window.__st.chr.face, window.__st.chr.over])).toEqual(['reif', 'weste']);
+  await page.click('#dlg [data-x=close]');
+  await page.evaluate(() => window.__api.open('power'));
+  await page.click('[data-pw=ort]');
+  await expect(page.locator('#placeT')).toHaveText('Lichterkette: ersten Punkt antippen');
+  const tipp = async (id) => { const wo = () => page.evaluate((i) => { const a = window.__api.tx((o) => o.ankerListe().find((x) => x.id === i)); return window.__api.xyOf(a.p.x, a.p.z, a.p.y); }, id); let v = await wo(); await expect.poll(async () => { const n = await wo(), d = Math.hypot(n.x - v.x, n.y - v.y); v = n; return d; }, { intervals: [250] }).toBeLessThan(0.5); await page.mouse.click(v.x, v.y); };
+  await tipp('pfosten:0'); await expect(page.locator('#placeT')).toHaveText('Zweiten Punkt antippen'); await expect(page.locator('#placeGo')).toBeHidden();
+  await tipp('pfosten:1'); await expect(page.locator('#placeT')).toHaveText(/^Pfosten bis Pfosten, \d,\d m$/);
+  expect(await page.evaluate(() => window.__api.tx((o) => o.GARD.power && o.GARD.power.lights && o.GARD.power.lights.a) || 'dach:kl')).toBe('dach:kl'); // erst die Vorschau
+  await page.click('#placeGo');
+  expect(await page.evaluate(() => window.__api.tx((o) => { const l = o.GARD.power.lights; return [l.a, l.b]; }))).toEqual(['pfosten:0', 'pfosten:1']);
+  expect(errors).toEqual([]);
+});

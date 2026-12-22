@@ -109,7 +109,9 @@ REGIONS.sued = {
     regal: { n: 'Stahl-Holz-Regal', c: '#9a9690', c2: '#b8784e' },
     brunnen: { n: 'Schwengelpumpe', c: '#543222', c2: '#9a9690' }
   },
-  chr: { hats: [] },
+  chr: { hats: [], regen: { farbe: 'ocker', schnitt: 'knebel', stiefel: 'ocker' } }, // gelber Friesennerz
+  // Woran Lichterketten hängen dürfen (85h-strom.js)
+  anker: [{ k: 'dach' }, { k: 'baum', max: 7 }, { k: 'pfosten', max: 7 }],
   // Umgebungsgeräusche (92-klang.js): ferne Dorfkirche und abends Grillen im Sommer
   amb: [{ k: 'glocke', von: 1, bis: 366, p: 0.45 }, { k: 'grille', von: 155, bis: 260, p: 1.4 }],
   // Regionale Musik (92-klang.js): ruhiges Dur / Pentatonik, klassischer weicher Zupf- und Flächenklang

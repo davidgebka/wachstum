@@ -10,6 +10,8 @@ const CHR = {
   glasses: ['keine', 'rund', 'eckig', 'sonnenbrille'],
   top: kleidFarben('top', CHRC.top),
   topArt: ['tee', 'hemd', 'pulli', 'jacke'],
+  over: PUP_KAT.over.list(), overC: kleidFarben('top', CHRC.top), // zweite Schicht über dem Oberteil
+  face: PUP_KAT.face.list(),
   pattern: ['uni', 'streifen', 'karo'],
   pants: ['hose', 'latz', 'shorts', 'rock'], pantsC: kleidFarben('pantsC', CHRC.pantsC),
   boots: kleidFarben('boots', CHRC.boots),
@@ -19,18 +21,22 @@ const CHR = {
 };
 // besondere Hüte: kommen mit erreichten Zielen, sonst ohne Wirkung
 const HATGOAL = { sonne: 'korbT', kranz: 'folge', kappe: 'fleiss' };
-const CHR0 = { name: 'Gärtnerin', skin: 1, hair: 3, hairC: 2, beard: 'keiner', glasses: 'keine', top: 1, topArt: 'tee', pattern: 'uni', pants: 'latz', pantsC: 0, boots: 0, bootArt: 'stiefel', hat: 'keiner', extra: 'keins', wetter: true };
+const CHR0 = { name: 'Gärtnerin', skin: 1, hair: 3, hairC: 2, beard: 'keiner', glasses: 'keine', top: 1, topArt: 'tee', over: 'keins', overC: 2, face: 'normal', pattern: 'uni', pants: 'latz', pantsC: 0, boots: 0, bootArt: 'stiefel', hat: 'keiner', extra: 'keins', wetter: true };
 const chrHatsNow = () => {
   const base = CHR.hat.slice(), rH = typeof REG !== 'undefined' && REG && REG.chr && Array.isArray(REG.chr.hats) ? REG.chr.hats : [];
   rH.forEach((h) => { if (!base.includes(h)) base.push(h); });
   return base;
 };
+// Überzieher zur Auswahl: alle allgemeinen und die freigeschalteten Stücke der Regionen
+const chrOverNow = () => CHR.over.filter((k) => { const u = PUP_KAT.over.get(k).unlock; return !u || isFrei(u); });
+// Überzieher und Oberteil in derselben Farbe sähe man nicht auseinander: dann eine andere Farbe
+const overKontrast = (c) => { if (c.over !== 'keins' && CHR.overC[c.overC] === CHR.top[c.top]) c.overC = (c.top + 2) % CHR.overC.length; return c; };
 const sanChr = (o) => {
   if (!o || typeof o !== 'object') return null;
   const r = {}, idx = (k, v) => Math.round(fin(v, 0, CHR[k].length - 1, CHR0[k]));
   r.name = typeof o.name === 'string' ? cleanTxt(o.name, 18).trim() || CHR0.name : CHR0.name;
-  ['skin', 'hair', 'hairC', 'top', 'pantsC', 'boots'].forEach((k) => { r[k] = idx(k, o[k]); });
-  ['pants', 'pattern', 'extra', 'beard', 'glasses', 'topArt', 'bootArt'].forEach((k) => { r[k] = CHR[k].includes(o[k]) ? o[k] : CHR0[k]; });
+  ['skin', 'hair', 'hairC', 'top', 'overC', 'pantsC', 'boots'].forEach((k) => { r[k] = idx(k, o[k]); });
+  ['pants', 'pattern', 'extra', 'beard', 'glasses', 'topArt', 'bootArt', 'over', 'face'].forEach((k) => { r[k] = CHR[k].includes(o[k]) ? o[k] : CHR0[k]; });
   r.hat = chrHatsNow().includes(o.hat) ? o.hat : CHR0.hat;
   r.wetter = o.wetter !== false; // Kleidung nach Wetter
   if (o.own) r.own = true;

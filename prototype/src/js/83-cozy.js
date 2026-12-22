@@ -367,19 +367,19 @@ document.querySelectorAll('#modeSeg button').forEach((b) => { b.onclick = () => 
 const updModeSeg = () => { const sf = stufeOf(); document.body.classList.toggle('watch', sf === 'watch'); document.querySelectorAll('#modeSeg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === sf)); };
 // ---------- Charakter-Editor ----------
 // Aussehen und Name: gespeichert, ohne jede Wirkung auf die Simulation; Kategorien & Stücke offen aus PUP_KAT / REG.chr (E18)
-const CHRL = { skin: 'Haut', hair: 'Frisur', hairC: 'Haarfarbe', beard: 'Bart', glasses: 'Brille', top: 'Farbe', topArt: 'Oberteil', pattern: 'Muster', pants: 'Beinkleid', pantsC: 'Farbe', boots: 'Schuhfarbe', bootArt: 'Schuhe', hat: 'Hut', extra: 'Accessoire' };
+const CHRL = { skin: 'Haut', hair: 'Frisur', hairC: 'Haarfarbe', beard: 'Bart', glasses: 'Brille', top: 'Farbe', topArt: 'Oberteil', over: 'Darüber', overC: 'Farbe darüber', face: 'Gesicht', pattern: 'Muster', pants: 'Beinkleid', pantsC: 'Farbe', boots: 'Schuhfarbe', bootArt: 'Schuhe', hat: 'Hut', extra: 'Accessoire' };
 const CHRN = Object.assign({ kurz: 'kurz', zopf: 'Zopf', locken: 'Locken', glatze: 'ohne', dutt: 'Dutt', bob: 'Bob', lang: 'lang', scheitel: 'Scheitel', pony: 'Pony', pferdeschwanz: 'Zopf hoch', sonne: 'Sonnenhut', sonnenbrille: 'Sonne', kranz: 'Kranz', kappe: 'Kappe', basecap: 'Basecap', basken: 'Baskenmütze', fischer: 'Fischerhut', hose: 'Hose', latz: 'Latzhose', stroh: 'Strohhut', muetze: 'Mütze', keiner: 'keiner', uni: 'uni', streifen: 'Streifen', karo: 'Karo', jacke: 'Hemdjacke', keins: 'keins', sommersprossen: 'Sprossen', brille: 'Brille', halstuch: 'Halstuch' }, typeof PUP_KAT !== 'undefined' ? PUP_KAT.labels : {});
 // Ausschnitte für die kleinen Bilder: Kopf, Körper oder Accessoire (Kopf bis Gürtel)
 // Ausschnitte der Auswahlbilder (Figur 200 × 240): Kopf, Oberteil, Beine, Schuhe
-const CHR_TOP = [58, 92, 84, 68], CHR_LEG = [45, 124, 110, 89], CHR_FEET = [66, 184, 68, 55];
+const CHR_TOP = [58, 92, 84, 68], CHR_LEG = [45, 124, 110, 89], CHR_FEET = [66, 184, 68, 55], CHR_OVER = [46, 92, 108, 88], CHR_FACE = [76, 69, 48, 39];
 const CHR_HEAD = [55, 42, 90, 73], CHR_BODY = [36, 112, 128, 122], CHR_ACC = [26, 56, 148, 126];
 // Reiter: [Eigenschaft, Farbfelder oder Bilder, Ausschnitt, Reihenfolge]
 const CHRTAB = [
-  ['kopf', 'Kopf', [['skin', 'sw'], ['hair', 'th', CHR_HEAD, [3, 0, 7, 8, 9, 4, 5, 6, 1, 2]], ['hairC', 'sw'], ['beard', 'th', CHR_HEAD], ['glasses', 'th', CHR_HEAD], ['hat', 'th', CHR_HEAD]]],
-  ['kleid', 'Kleidung', [['topArt', 'th', CHR_TOP], ['top', 'sw'], ['pattern', 'th', CHR_TOP], ['pants', 'th', CHR_LEG], ['pantsC', 'sw'], ['bootArt', 'th', CHR_FEET], ['boots', 'sw'], ['extra', 'th', CHR_ACC, [0, 1, 3, 4]]]],
+  ['kopf', 'Kopf', [['skin', 'sw'], ['face', 'th', CHR_FACE], ['hair', 'th', CHR_HEAD, [3, 0, 7, 8, 9, 4, 5, 6, 1, 2]], ['hairC', 'sw'], ['beard', 'th', CHR_HEAD], ['glasses', 'th', CHR_HEAD], ['hat', 'th', CHR_HEAD]]],
+  ['kleid', 'Kleidung', [['topArt', 'th', CHR_TOP], ['top', 'sw'], ['pattern', 'th', CHR_TOP], ['over', 'th', CHR_OVER], ['overC', 'sw'], ['pants', 'th', CHR_LEG], ['pantsC', 'sw'], ['bootArt', 'th', CHR_FEET], ['boots', 'sw'], ['extra', 'th', CHR_ACC, [0, 1, 3, 4]]]],
   ['hund', 'Haustiere', []] // Schlüssel bleibt hund; Inhalt aus 67-haustiere.js
 ];
-const chrIdx = (k) => ['skin', 'hair', 'hairC', 'top', 'pantsC', 'boots'].includes(k);
+const chrIdx = (k) => ['skin', 'hair', 'hairC', 'top', 'overC', 'pantsC', 'boots'].includes(k);
 const hatLocked = (v) => !!(HATGOAL[v] && !st.goals[HATGOAL[v]]);
 const chrCrop = (cv, fn, sx, sy, sw, sh) => { const g = cv.getContext('2d'), s = Math.min(cv.width / sw, cv.height / sh); g.clearRect(0, 0, cv.width, cv.height); g.save(); g.translate((cv.width - sw * s) / 2 - sx * s, (cv.height - sh * s) / 2 - sy * s); g.scale(s, s); g.beginPath(); g.rect(sx, sy, sw, sh); g.clip(); fn(g); g.restore(); };
 const chrWxNote = (ch) => {
@@ -418,7 +418,7 @@ const chrEdit = (first) => {
     const box = $('#chrOptsBox'); if (!box) return;
     if (tab === 'hund') { box.innerHTML = petOpts(); petBind(box, opts); $('#chrHint').textContent = ''; return; }
     const rows = CHRTAB.find((x) => x[0] === tab)[2];
-    const itemsOf = (k) => (k === 'hat' && typeof chrHatsNow === 'function' ? chrHatsNow() : CHR[k]);
+    const itemsOf = (k) => (k === 'hat' && typeof chrHatsNow === 'function' ? chrHatsNow() : k === 'over' ? chrOverNow() : CHR[k]);
     box.innerHTML = rows.map(([k, kind, crop, ord]) => {
       const list = itemsOf(k);
       return '<div class="chrRow"><span>' + CHRL[k] + '</span><div class="chrOpts">' + (ord || list.map((v, i) => i)).map((i) => {
@@ -432,9 +432,10 @@ const chrEdit = (first) => {
     box.querySelectorAll('.th').forEach((b) => { const k = b.dataset.k, row = rows.find((r) => r[0] === k), v = chrIdx(k) ? +b.dataset.v : b.dataset.v;
       // Körperbilder ohne Haar/Extras, Kopf-Kategorien ohne Hut, damit Frisur, Bart und Brille frei sichtbar sind
       const clearHead = (k === 'hair' || k === 'beard' || k === 'glasses') ? { hat: 'keiner' } : {};
-      const c2 = Object.assign({}, ch, { [k]: v }, clearHead, [CHR_TOP, CHR_LEG, CHR_FEET].includes(row[2]) ? { hair: 3, extra: 'keins', beard: 'keiner' } : {});
+      const c2 = Object.assign({}, ch, { [k]: v }, clearHead, k === 'face' ? { hair: 3, hat: 'keiner', beard: 'keiner', glasses: 'keine' } : [CHR_TOP, CHR_LEG, CHR_FEET, CHR_OVER].includes(row[2]) ? { hair: 3, extra: 'keins', beard: 'keiner' } : {});
+      if (k === 'over') overKontrast(c2);
       chrCrop(b.querySelector('canvas'), (g) => drawChr(g, c2, 'idle', 0, false), ...row[2]); });
-    box.querySelectorAll('[data-k]').forEach((b) => { b.onclick = () => { const k = b.dataset.k; hist.push(Object.assign({}, ch)); ch[k] = chrIdx(k) ? +b.dataset.v : b.dataset.v; keep(); opts(); const n = box.querySelector('[data-k="' + k + '"][data-v="' + b.dataset.v + '"]'); if (n) n.focus(); }; });
+    box.querySelectorAll('[data-k]').forEach((b) => { b.onclick = () => { const k = b.dataset.k; hist.push(Object.assign({}, ch)); ch[k] = chrIdx(k) ? +b.dataset.v : b.dataset.v; if (k === 'over') overKontrast(ch); keep(); opts(); const n = box.querySelector('[data-k="' + k + '"][data-v="' + b.dataset.v + '"]'); if (n) n.focus(); }; });
     const gl = hatLocked(ch.hat) ? GOALS.find((x) => x[0] === HATGOAL[ch.hat]) : null;
     const wn = chrWxNote(ch);
     $('#chrHint').textContent = (gl ? CHRN[ch.hat] + ' kommt mit dem Ziel „' + gl[1] + '“. Zum Anprobieren; gespeichert bleibt ' + CHRN[keepHat] + '. ' : '') + wn;

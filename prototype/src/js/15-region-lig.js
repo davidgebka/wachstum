@@ -137,8 +137,11 @@ REGDEF.lig = (S) => ({
     brunnen: { n: 'Steinbrunnen (Pozzo)', c: '#d9ccb0', c2: '#3d6597' }
   },
   // Kleidung: Strohhut, Sonnenhut, Kappe, Regenkapuze + eigenes Standard-Outfit (docs/regionen/ligurien.txt Abschnitt 10)
+  // Woran Lichterketten hängen dürfen (85h-strom.js)
+  anker: [{ k: 'dach' }, { k: 'pergola', max: 8 }, { k: 'mauer', max: 8 }, { k: 'baum', max: 7 }, { k: 'pfosten', max: 7 }],
   chr: {
     hats: ['stroh', 'sonne', 'kappe', 'kapuze'],
+    regen: { farbe: 'oliv', schnitt: 'wachs', stiefel: 'waldgruen' }, // gewachste Jacke mit Kordkragen
     def: {
       top: 5, topArt: 'hemd', pattern: 'uni',
       pants: 'hose', pantsC: 0,

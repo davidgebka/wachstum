@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.34",
-    "generatedAt": "2026-12-22T18:23:12.482Z",
+    "version": "0.35",
+    "generatedAt": "2026-12-22T18:32:45.441Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -575,8 +575,26 @@
         }
       },
       "chr": {
-        "hats": []
+        "hats": [],
+        "regen": {
+          "farbe": "ocker",
+          "schnitt": "knebel",
+          "stiefel": "ocker"
+        }
       },
+      "anker": [
+        {
+          "k": "dach"
+        },
+        {
+          "k": "baum",
+          "max": 7
+        },
+        {
+          "k": "pfosten",
+          "max": 7
+        }
+      ],
       "amb": [
         {
           "k": "glocke",
@@ -1922,6 +1940,11 @@
           "kappe",
           "kapuze"
         ],
+        "regen": {
+          "farbe": "indigo",
+          "schnitt": "anzug",
+          "stiefel": "tinte"
+        },
         "def": {
           "top": 0,
           "topArt": "hemd",
@@ -1934,6 +1957,19 @@
           "extra": "halstuch"
         }
       },
+      "anker": [
+        {
+          "k": "dach"
+        },
+        {
+          "k": "baum",
+          "max": 7
+        },
+        {
+          "k": "pfosten",
+          "max": 7
+        }
+      ],
       "amb": [
         {
           "k": "zikade",
@@ -4150,6 +4186,11 @@
           "kappe",
           "kapuze"
         ],
+        "regen": {
+          "farbe": "oliv",
+          "schnitt": "wachs",
+          "stiefel": "waldgruen"
+        },
         "def": {
           "top": 5,
           "topArt": "hemd",
@@ -4162,6 +4203,27 @@
           "extra": "halstuch"
         }
       },
+      "anker": [
+        {
+          "k": "dach"
+        },
+        {
+          "k": "pergola",
+          "max": 8
+        },
+        {
+          "k": "mauer",
+          "max": 8
+        },
+        {
+          "k": "baum",
+          "max": 7
+        },
+        {
+          "k": "pfosten",
+          "max": 7
+        }
+      ],
       "amb": [
         {
           "k": "moewe",
@@ -12648,7 +12710,7 @@
           "id": "schema",
           "label": "Schema (REGELWERK.md)",
           "status": "ok",
-          "detail": "offen: start (F6), anker (F4)"
+          "detail": "offen: start (F6)"
         },
         {
           "id": "ownLook",
@@ -12752,7 +12814,7 @@
           "id": "schema",
           "label": "Schema (REGELWERK.md)",
           "status": "ok",
-          "detail": "offen: start (F6), anker (F4)"
+          "detail": "offen: start (F6)"
         },
         {
           "id": "ownLook",
@@ -12880,7 +12942,7 @@
           "id": "schema",
           "label": "Schema (REGELWERK.md)",
           "status": "ok",
-          "detail": "offen: start (F6), anker (F4)"
+          "detail": "offen: start (F6)"
         },
         {
           "id": "ownLook",

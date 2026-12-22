@@ -1,16 +1,28 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.34",
+  "version": "0.35",
   "datum": "2026-12-22",
   "neu": [
-    "Hinsetzen, wo du willst: Tippe auf eine Bank oder einen Stuhl und wähle „Hier hinsetzen“.",
-    "Neue Gesten: Die Figur liest, schreibt ins Gartenbuch, prüft ihre Schere oder schaut in die Ferne, je nach Region, Wetter und Uhrzeit. Aufs Handy schaut sie nur noch in Süddeutschland.",
-    "In Ligurien kann eine Landschildkröte einziehen. Sie wandert über die Wiese und frisst Salatblätter; im Winter schläft sie eingegraben.",
-    "Pro Garten gibt es jetzt eine eigene Katze. Hast du schon zwei, bleiben beide. In Japan heißen die Tiere neu, zum Beispiel Jiji, Muta oder Yakul.",
-    "Figur anpassen: Würfel für Namen, die zur Region passen, deutlichere Knöpfe für Würfeln und Rückgängig, größere Bilder für Kopf, Oberteil, Hose und Schuhe.",
-    "Schnecken lassen sich leichter antippen, und die Jahreszeitenleiste verdeckt den Garten nicht mehr."
+    "Zwei Schichten: Über dem Oberteil trägt die Figur Weste, Strickjacke, Arbeitsjacke oder Mantel, in eigener Farbe. Dazu kommt je Region ein eigenes Stück: Walkjacke, Leinenhemd oder Hanten. In den anderen Regionen gibt es sie ab dem zweiten Jahr.",
+    "Fünf neue Gesichter: wach, sanft, markant, mit Lachfalten und mit vollen Lippen.",
+    "Regenkleidung je Region: gelbe Jacke mit Knebeln in Süddeutschland, gewachste Jacke in Ligurien, Regenanzug in Japan.",
+    "Lichterketten hängst du jetzt selbst auf: in der Stromkarte „Umhängen“ wählen und zwei Punkte im Garten antippen, am Schuppendach, an Bäumen, Pfosten, Pergola oder Mauer. Vor dem Bestätigen siehst du Verlauf und Länge.",
+    "„Abend ansehen“ steht nur noch unter „Mehr“ und in der Stromkarte.",
+    "Ausstattung „ab Jahr 2“, zum Beispiel die Außendusche, kommt nun wirklich erst im zweiten Gartenjahr. Was du schon freigeschaltet hast, bleibt."
   ],
   "frueher": [
+    {
+      "version": "0.34",
+      "datum": "2026-12-22",
+      "neu": [
+        "Hinsetzen, wo du willst: Tippe auf eine Bank oder einen Stuhl und wähle „Hier hinsetzen“.",
+        "Neue Gesten: Die Figur liest, schreibt ins Gartenbuch, prüft ihre Schere oder schaut in die Ferne, je nach Region, Wetter und Uhrzeit. Aufs Handy schaut sie nur noch in Süddeutschland.",
+        "In Ligurien kann eine Landschildkröte einziehen. Sie wandert über die Wiese und frisst Salatblätter; im Winter schläft sie eingegraben.",
+        "Pro Garten gibt es jetzt eine eigene Katze. Hast du schon zwei, bleiben beide. In Japan heißen die Tiere neu, zum Beispiel Jiji, Muta oder Yakul.",
+        "Figur anpassen: Würfel für Namen, die zur Region passen, deutlichere Knöpfe für Würfeln und Rückgängig, größere Bilder für Kopf, Oberteil, Hose und Schuhe.",
+        "Schnecken lassen sich leichter antippen, und die Jahreszeitenleiste verdeckt den Garten nicht mehr."
+      ]
+    },
     {
       "version": "0.33",
       "datum": "2026-12-22",

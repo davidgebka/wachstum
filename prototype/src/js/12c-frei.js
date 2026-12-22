@@ -9,18 +9,21 @@ const unlockReg = (id, def) => {
 };
 // Kleidung & Deko-Sonderstücke (offen erweiterbar durch Regionen über unlockReg)
 unlockReg('hat:sugegasa', { cat: 'kleid', label: 'Sugegasa (Reishut)', hint: 'Tōhoku oder Jahr 2', defaultFree: false, year: 2, region: 'jp' });
+[['walk', 'Walkjacke', 'sued', 'Süddeutschland'], ['leinen', 'Leinenhemd', 'lig', 'Ligurien'], ['hanten', 'Hanten (Steppjacke)', 'jp', 'Tōhoku']].forEach(([k, label, region, n]) => unlockReg('over:' + k, { cat: 'kleid', label, hint: n + ' oder Jahr 2', defaultFree: false, year: 2, region }));
 unlockReg('deko:dusche', { cat: 'deko', label: 'Außendusche', hint: 'Ab Jahr 2 oder nach „Zehn Kilo“', defaultFree: false, year: 2, goal: 'kg10' });
 unlockReg('deko:metalltisch', { cat: 'deko', label: 'Metalltisch', hint: 'Nach der ersten Ernte', defaultFree: false, goal: 'ernte1' });
 unlockReg('deko:holzbank', { cat: 'deko', label: 'Holzbank', hint: 'Standard im Garten', defaultFree: true });
 unlockReg('deko:plastikstuhl', { cat: 'deko', label: 'Plastikstuhl', hint: 'Standard im Garten', defaultFree: true });
 
+// Das wievielte Gartenjahr läuft: st.year ist eine Jahreszahl (2026 …), der Beginn steht in st.t0
+const gartenJahr = () => st.year - (Array.isArray(st.t0) ? st.t0[0] : Y0) + 1;
 const unlockMet = (rule) => {
   if (!rule || rule.defaultFree) return true;
   if (PROFILE && PROFILE.unlocks && PROFILE.unlocks.allFree) return true;
   if (PROFILE && PROFILE.unlocks && PROFILE.unlocks.items && PROFILE.unlocks.items[rule.id]) return true;
   const g = typeof st !== 'undefined' && st && st.goals ? st.goals : {};
   if (rule.goal && g[rule.goal]) return true;
-  if (rule.year && typeof st !== 'undefined' && st && st.year >= rule.year) return true;
+  if (rule.year && typeof st !== 'undefined' && st && gartenJahr() >= rule.year) return true;
   if (rule.region && typeof REGK !== 'undefined' && REGK === rule.region) return true;
   return false;
 };

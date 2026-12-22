@@ -56,13 +56,15 @@ const CONS = {
   lights: { n: 'Lichterkette', t: 'Leuchtet in der Dämmerung. Licht lockt Nachtfalter an, Fledermäuse jagen dann am Licht. Warmweiß lockt deutlich weniger Insekten an als kaltweiß oder bunt; eine Zeitschaltuhr schont die Nachtfalter.' },
   lamp: { n: 'Lampe im Schuppen', t: 'Abends an der Werkbank arbeiten.' }
 };
-const PWR0 = () => ({ order: ['vork', 'drip', 'pump', 'fountain', 'lights', 'lamp'], on: { vork: true, drip: false, pump: true, fountain: true, lights: true, lamp: false }, lights: { where: 'schuppen', col: 'warm', timer: true } });
+const PWR0 = () => ({ order: ['vork', 'drip', 'pump', 'fountain', 'lights', 'lamp'], on: { vork: true, drip: false, pump: true, fountain: true, lights: true, lamp: false }, lights: { a: 'dach:kl', b: 'dach:kr', col: 'warm', timer: true } });
+// Enden der Lichterkette: 'dach:kl', 'pergola:0', 'mauer:2', 'pfosten:1', 'baum:<id>' oder 'baum' (der nächste). Alte Stände kannten nur where = schuppen | baum.
+const lightEnds = (L) => { const ok = (x) => typeof x === 'string' && /^(dach|pergola|mauer|pfosten|baum)(:[\w-]{1,24})?$/.test(x); return ok(L.a) && ok(L.b) && L.a !== L.b ? { a: L.a, b: L.b } : L.where === 'baum' ? { a: 'dach:kb', b: 'baum' } : { a: 'dach:kl', b: 'dach:kr' }; };
 const sanPower = (o) => {
   const d = PWR0(); if (!o || typeof o !== 'object') return d;
   const ord = Array.isArray(o.order) ? o.order.filter((k, i, a) => CONS[k] && a.indexOf(k) === i) : []; Object.keys(CONS).forEach((k) => { if (!ord.includes(k)) ord.push(k); });
   const on = {}; Object.keys(CONS).forEach((k) => { on[k] = o.on && o.on[k] != null ? !!o.on[k] : d.on[k]; });
   const L = o.lights || {};
-  return { order: ord, on, lights: { where: ['schuppen', 'baum'].includes(L.where) ? L.where : 'schuppen', col: ['warm', 'kalt', 'bunt'].includes(L.col) ? L.col : 'warm', timer: L.timer !== false } };
+  return { order: ord, on, lights: { ...lightEnds(L), col: ['warm', 'kalt', 'bunt'].includes(L.col) ? L.col : 'warm', timer: L.timer !== false } };
 };
 
 // ---------- Ausbau und Bauen (Roadmap Phase 6.4) ----------

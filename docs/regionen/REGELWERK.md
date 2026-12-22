@@ -86,7 +86,7 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Das Schema dazu ste
 ### Figur
 | Feld | Pflicht | Bedeutung |
 |---|---|---|
-| `chr` | ja, eigener Wert | Kopfbedeckungen und Standardkleidung `def` |
+| `chr` | ja, eigener Wert | Kopfbedeckungen, Regenkleidung `regen` (Farbe, Schnitt, Stiefel) und Standardkleidung `def` |
 | `names` | ja, eigener Wert | Namensliste der Figur für den Namenswürfel, passend zu Region und Zeit |
 | `gesten` | ja, darf erben | Leerlauf-Gesten mit Gewicht `p`, Uhrzeit `von`/`bis`, Wetter und Ort. Handy (`phone`) nur in der Gegenwart (E10) |
 | `pause` | ja, eigener Wert | Pause: Orte, Essen und Trinken (`RASTDRAW`), Dauer, Sprüche |
@@ -98,7 +98,7 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Das Schema dazu ste
 | `shedStyle` | freiwillig | Eigenes Hüttenmodell |
 | `house` | ja, eigener Wert | Wohnhaus und Gelände am Rand (`terraceY`/`terraceD` Terrasse, `porchY`/`porchD` Veranda) |
 | `pergola` | freiwillig | Pergola; `zN` = Abstand der Mitte vom Nordrand in m |
-| `anker` | ab F4 | Woran Lichterketten hängen dürfen, `max` = größte Länge in m |
+| `anker` | ja, darf erben | Woran Lichterketten hängen dürfen, `max` = größte Länge in m |
 | `edge` | ja, darf erben | Einfassung am Gartenrand |
 | `edgeSides` | freiwillig | Seiten mit Einfassung |
 | `labels` | ja, eigener Wert | Bezeichnungen des Regenspeichers in der Oberfläche (deutsch) |

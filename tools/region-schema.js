@@ -78,7 +78,7 @@ const SCHEMA = {
   cats: { g: 'Tiere', pf: 'live', eigen: 1, f: liste(obj({ id: P.text, n: P.text, fell: P.text, ch: P.text, dig: zahl(0, 3), p: zahl(1, 100), t: P.text }), 1), t: 'Nachbarskatzen, die zu Besuch kommen' },
   pets: { g: 'Tiere', pf: 'live', eigen: 1, f: obj({ arten: eindeutig(liste(eins(...TIERE), 1)), start: liste(tier), def: werte((v) => (v && P.text(v.n) === '' ? '' : 'n fehlt')), names: werte(NAMEN), 'besuch?': eindeutig(liste(eins(...TIERE))) }), t: 'Haustiere: erlaubte `arten`, Startliste, Voreinstellung, Namenslisten je Art, `besuch` = erlaubte Besuchstiere' },
   // Figur
-  chr: { g: 'Figur', pf: 'live', eigen: 1, f: obj({ hats: liste(P.text), 'def?': werte(() => '') }), t: 'Kopfbedeckungen und Standardkleidung `def`' },
+  chr: { g: 'Figur', pf: 'live', eigen: 1, f: obj({ hats: liste(P.text), regen: obj({ farbe: topf, schnitt: eins('knebel', 'wachs', 'anzug'), stiefel: topf }), 'def?': werte(() => '') }), t: 'Kopfbedeckungen, Regenkleidung `regen` (Farbe, Schnitt, Stiefel) und Standardkleidung `def`' },
   names: { g: 'Figur', pf: 'live', eigen: 1, f: obj({ figur: NAMEN }), t: 'Namensliste der Figur für den Namenswürfel, passend zu Region und Zeit' },
   gesten: { g: 'Figur', pf: 'live', f: liste(obj({ k: eins(...GESTEN), 'p?': zahl(0, 1), 'von?': zahl(0, 24), 'bis?': zahl(0, 24), 'wetter?': eins('trocken', 'regen', 'heiss', 'kalt'), 'ort?': eins('beet', 'baum', 'schuppen', 'sitz') }), 2), t: 'Leerlauf-Gesten mit Gewicht `p`, Uhrzeit `von`/`bis`, Wetter und Ort. Handy (`phone`) nur in der Gegenwart (E10)' },
   pause: { g: 'Figur', pf: 'live', eigen: 1, f: obj({ n: P.text, kopf: P.text, ort: liste(P.text, 1), heiss: liste(P.text, 1), regen: liste(P.text, 1), schatten: zahl(10, 45), dauer: spanne(5, 300), essen: liste(P.text, 1), trinken: liste(P.text, 1), sprueche: liste(P.text, 3) }), t: 'Pause: Orte, Essen und Trinken (`RASTDRAW`), Dauer, Sprüche' },
@@ -87,7 +87,7 @@ const SCHEMA = {
   shedStyle: { g: 'Bauten', pf: 'frei', f: P.text, t: 'Eigenes Hüttenmodell' },
   house: { g: 'Bauten', pf: 'live', eigen: 1, f: werte((v) => (typeof v === 'string' || Number.isFinite(v) ? '' : 'Text oder Zahl erwartet')), t: 'Wohnhaus und Gelände am Rand (`terraceY`/`terraceD` Terrasse, `porchY`/`porchD` Veranda)' },
   pergola: { g: 'Bauten', pf: 'frei', f: obj({ x: zahl(-10, 10), zN: zahl(0, 10), y: zahl(0, 3), w: zahl(0.5, 8), d: zahl(0.5, 8), h: zahl(1, 4), wood: P.farbe, leaf: P.farbe, leaf2: P.farbe }), t: "Pergola; `zN` = Abstand der Mitte vom Nordrand in m" },
-  anker: { g: 'Bauten', pf: 'live', ab: 'F4', f: liste(obj({ k: eins('dach', 'baum', 'pergola', 'mauer', 'pfosten'), 'max?': zahl(0.5, 12) }), 2), t: 'Woran Lichterketten hängen dürfen, `max` = größte Länge in m' },
+  anker: { g: 'Bauten', pf: 'live', f: liste(obj({ k: eins('dach', 'baum', 'pergola', 'mauer', 'pfosten'), 'max?': zahl(0.5, 12) }), 2), t: 'Woran Lichterketten hängen dürfen, `max` = größte Länge in m' },
   edge: { g: 'Bauten', pf: 'live', f: P.text, t: 'Einfassung am Gartenrand' },
   edgeSides: { g: 'Bauten', pf: 'frei', f: eindeutig(liste(eins('N', 'O', 'S', 'W', 'E'))), t: 'Seiten mit Einfassung' },
   labels: { g: 'Bauten', pf: 'live', eigen: 1, f: obj({ tank: P.text, tankPl: P.text, tankCrack: P.text, tank2Add: P.text, tank2Del: P.text }), t: 'Bezeichnungen des Regenspeichers in der Oberfläche (deutsch)' },

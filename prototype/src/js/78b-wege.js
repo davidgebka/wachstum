@@ -21,7 +21,7 @@ const WEGE = {
   gartenbau: { g: [['liste', 'Mehr: Garten bearbeiten']], p: [['liste', 'Panelknopf „Garten bearbeiten“']] },
   vogelbuch: { g: [['ort', 'Vogelzähler in der Szene'], ['liste', 'Mehr: Vogelbuch']], p: [['liste', 'Karte „Tiere im Garten“']] },
   ausbauen: { g: [['ort', 'Schuppenmenü „Ausbauen“']], p: [['ort', 'Schuppenmenü „Ausbauen“']] },
-  abend: { g: [['ort', 'Schuppenmenü „Abend ansehen“'], ['liste', 'Stromkarte']], p: [['ort', 'Schuppenmenü „Abend ansehen“'], ['liste', 'Stromkarte']] },
+  abend: { g: [['liste', 'Mehr: Abend ansehen'], ['liste', 'Stromkarte']], p: [['liste', 'Mehr: Abend ansehen'], ['liste', 'Stromkarte']] },
   fensterbank: { g: [['liste', 'Aufgabenkarte']], p: [['liste', 'Karte „Fensterbank“'], ['liste', 'Aufgabe in der Liste']] },
   futterhaus: { g: [['liste', 'Aufgabenkarte'], ['ort', 'Vogelbuch']], p: [['liste', 'Karte „Tiere im Garten“'], ['liste', 'Aufgabe in der Liste'], ['ort', 'Vogelbuch']] }
 };

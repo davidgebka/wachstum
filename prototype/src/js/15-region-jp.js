@@ -155,8 +155,11 @@ REGDEF.jp = (S) => ({
     brunnen: { n: 'Holzbrunnen (Ido)', c: '#543222', c2: '#543222' }
   },
   // Regionale Kleidung: Indigo-Noragi / Monpe mit Sugegasa-Riedhut (docs/regionen/tohoku.txt Abschnitt 11)
+  // Woran Lichterketten hängen dürfen (85h-strom.js)
+  anker: [{ k: 'dach' }, { k: 'baum', max: 7 }, { k: 'pfosten', max: 7 }],
   chr: {
     hats: ['sugegasa', 'stroh', 'kappe', 'kapuze'],
+    regen: { farbe: 'indigo', schnitt: 'anzug', stiefel: 'tinte' }, // zweiteiliger Regenanzug (合羽)
     def: {
       top: 0, topArt: 'hemd', pattern: 'uni',
       pants: 'hose', pantsC: 2,

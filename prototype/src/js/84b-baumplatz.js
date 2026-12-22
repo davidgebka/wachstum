@@ -65,7 +65,7 @@ const treePlaceStart = (art, v, ul) => {
 const treePlaceEnd = () => { treePlace = null; tpBuild(); tpBar(); dekoPlaceEnd(); };
 // Tipp in den Garten: nächsten freien Platz wählen (höchstens 0,45 m daneben)
 const tpTap = (x, y) => {
-  if (!treePlace) return false; const g = groundAt(x, y); if (!g) return true;
+  if (!treePlace) return false; if (treePlace.gen && treePlace.gen.tap) { treePlace.gen.tap(x, y); return true; } const g = groundAt(x, y); if (!g) return true;
   if (treePlace.gen) { const s = treePlace.gen.spotAt(g.x, g.z); if (!s) { toast(treePlace.gen.no); return true; } treePlace.pick = s; tpBuild(); tpBar(); return true; }
   if (treePlace.scare) { const s = scareSpotAt(g.x, g.z); if (!s) { toast('Dort geht es nicht: Die Vogelscheuche steht im Rasen, nicht auf dem Weg oder am Schuppen.'); return true; } treePlace.pick = s; tpBuild(); tpBar(); return true; }
   let s = treeSpotAt(g.x, g.z, treePlace.art, treePlace.ul);

@@ -25,7 +25,7 @@ const powerDialog = () => {
       h += '<div class="pwrRow' + (on && need > 0 && got < 0.95 ? ' short' : '') + '"><div class="pwrOrd"><button data-up="' + k + '" aria-label="' + C.n + ' nach oben"' + (i ? '' : ' disabled') + '>▲</button><button data-dn="' + k + '" aria-label="' + C.n + ' nach unten"' + (i < pw.order.length - 1 ? '' : ' disabled') + '>▼</button></div>'
         + '<div class="pwrTx"><b>' + C.n + '</b><small>' + esc(st2) + '</small><span>' + C.t + '</span></div><button class="switch" data-on="' + k + '" aria-pressed="' + on + '" aria-label="' + C.n + ' an oder aus"><i></i></button></div>';
     });
-    h += '</div><h3>Lichterkette</h3><div class="chrRow"><span>Ort</span><div class="chrOpts">' + [['schuppen', 'am Schuppen'], ['baum', 'im Baum']].map(([v, t]) => '<button class="chipb" data-lw="' + v + '" aria-pressed="' + (pw.lights.where === v) + '"' + (v === 'baum' && !GARD.trees.length ? ' disabled' : '') + '>' + t + '</button>').join('') + '</div></div>'
+    h += '</div><h3>Lichterkette</h3><div class="chrRow"><span>Ort</span><div class="chrOpts"><span style="align-self:center">' + (() => { const [a, b] = lightsAnker(pw.lights); return a.n + ' bis ' + b.n + ', ' + a.p.distanceTo(b.p).toFixed(1).replace('.', ',') + ' m'; })() + '</span><button class="chipb" data-pw="ort">Umhängen</button></div></div>'
       + '<div class="chrRow"><span>Licht</span><div class="chrOpts">' + [['warm', 'warmweiß'], ['kalt', 'kaltweiß'], ['bunt', 'bunt']].map(([v, t]) => '<button class="chipb" data-lc="' + v + '" aria-pressed="' + (pw.lights.col === v) + '">' + t + '</button>').join('') + '</div></div>'
       + '<label class="chrRow chrWet"><input type="checkbox" id="pwrTimer"' + (pw.lights.timer ? ' checked' : '') + '><span>Zeitschaltuhr: aus um 22 Uhr. Ohne sie leuchtet die Kette, bis der Akku leer ist, und lockt die ganze Nacht Nachtfalter weg von den Blüten.</span></label>'
       + (() => { let s = 0; for (let d = 150; d <= 250; d++) s += mothLoss(d); const ml = s / 101; return '<div class="note">' + (pw.on.lights && ml > 0.01 ? 'Nachtfalter fliegen zum Licht statt zu den Blüten: Kürbis, Gurken und Erdbeeren werden im Sommer um etwa ' + Math.max(1, Math.round(NIGHTP * ml * 100)) + ' % schlechter bestäubt.' : 'Die Nachtfalter bleiben bei den Blüten.') + '</div>'; })()
@@ -35,7 +35,7 @@ const powerDialog = () => {
     box.querySelectorAll('[data-up]').forEach((b) => { b.onclick = () => set((o) => { const i = o.order.indexOf(b.dataset.up); [o.order[i - 1], o.order[i]] = [o.order[i], o.order[i - 1]]; }); });
     box.querySelectorAll('[data-dn]').forEach((b) => { b.onclick = () => set((o) => { const i = o.order.indexOf(b.dataset.dn); [o.order[i + 1], o.order[i]] = [o.order[i], o.order[i + 1]]; }); });
     box.querySelectorAll('[data-on]').forEach((b) => { b.onclick = () => set((o) => { o.on[b.dataset.on] = !o.on[b.dataset.on]; }); });
-    box.querySelectorAll('[data-lw]').forEach((b) => { b.onclick = () => set((o) => { o.lights.where = b.dataset.lw; }); });
+    box.querySelector('[data-pw=ort]').onclick = () => { dlgClose = null; dlg.close(); lightsPlaceStart(); };
     box.querySelectorAll('[data-lc]').forEach((b) => { b.onclick = () => set((o) => { o.lights.col = b.dataset.lc; }); });
     box.querySelector('#pwrTimer').onchange = (e) => set((o) => { o.lights.timer = e.target.checked; });
     box.querySelector('[data-pw=eve]').onclick = () => { dlgClose = null; dlg.close(); setTimeout(() => eveSet(true), 60); };
@@ -44,7 +44,6 @@ const powerDialog = () => {
 };
 ACT.power = () => powerDialog();
 OBJRUN.power = () => powerDialog();
-OBJRUN.eve = () => eveSet(true); // „Abend ansehen“ im Schuppenmenü, wie in der Stromkarte
 // ---------- Abendstimmung ----------
 const ABEND_DEKO = !!(STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].abendHimmel);
 const REGEN_SCHLEIER = !!(STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].regenSchleier);
@@ -63,7 +62,7 @@ eveBtn.onclick = () => eveSet(false);
 let eveOn = false;
 const eveSet = (on) => {
   eveOn = on; eveBtn.hidden = !on; stageEl.classList.toggle('eve', on);
-  if (on) { holdTime(); st.follow = false; const [a, b] = lightsPath(pwrOf().lights.where); animTo({ tx: (a.x + b.x) / 2, tz: (a.z + b.z) / 2 + 0.3, ty: 0.7, ppm: Math.max(st.ppm, 110), az: 150, el: 22 }, 1); }
+  if (on) { holdTime(); st.follow = false; const [a, b] = lightsPath(pwrOf().lights); animTo({ tx: (a.x + b.x) / 2, tz: (a.z + b.z) / 2 + 0.3, ty: 0.7, ppm: Math.max(st.ppm, 110), az: 150, el: 22 }, 1); }
   if (typeof navBtns === 'function') navBtns();
   refresh(true);
 };
@@ -84,15 +83,67 @@ const fireflies = ABEND_DEKO ? Array.from({ length: 14 }, (_, i) => {
 const lightsG = new THREE.Group(); scene.add(lightsG);
 const LCOL = { warm: [MOESC.lichtWarm], kalt: [MOESC.lichtKalt], bunt: [MOESC.lichtRot, MOESC.lichtGelb, MOESC.lichtGruen, MOESC.lichtBlau, MOESC.lichtLila] };
 let lightsKey = '';
-const lightsPath = (where) => {
-  if (where === 'baum' && GARD.trees.length) { const a = shedPt('kb'), t = GARD.trees.slice().sort((p, q) => Math.hypot(p.x - a.x, p.z - a.z) - Math.hypot(q.x - a.x, q.z - a.z))[0], b = new THREE.Vector3(t.x, Math.max(1.2, ulOf(t.art, t.ul).stem + 0.2), t.z); return [a, b, 0.35]; }
-  return [shedPt('kl'), shedPt('kr'), 0.12];
+// Ankerpunkte aus REG.anker (Etappe F4b, R2-4.6): Schuppendach, Bäume, Pergola, Mauer und Pfosten am Rasenrand. id wie in sanPower (28-schuppen.js).
+// Eine Kette ist 1,2 m bis LMAX lang, je Ort höchstens so lang wie im Paket; der Durchhang folgt der Länge und bleibt unter 45 cm.
+const LMAX = 9, LMIN = 1.2, PFOSTENH = 2.3;
+const ankerListe = () => {
+  const out = [], add = (k, id, n, p, max) => out.push({ k, id: k + ':' + id, n, p, max: max || LMAX }), L = GARD.lawn, V = (x, y, z) => new THREE.Vector3(x, y, z);
+  (REG.anker || [{ k: 'dach' }]).forEach(({ k, max }) => {
+    if (k === 'dach') ['kl', 'kr', 'hl', 'hr'].forEach((q) => add(k, q, 'Schuppendach', shedPt(q), max));
+    if (k === 'baum') GARD.trees.forEach((t) => add(k, t.id, OBST[t.art].baum || OBST[t.art].n, V(t.x, Math.max(1.2, ulOf(t.art, t.ul).stem + 0.2), t.z), max));
+    if (k === 'pergola' && REG.pergola) { const g = REG.pergola, z = -0.2 - L.d / 2 + g.zN; [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b], i) => add(k, i, 'Pergola', V(g.x + a * (g.w / 2 - 0.06), (g.y || 0) + g.h, z + b * (g.d / 2 - 0.06)), max)); }
+    if (k === 'mauer' && REG.house && REG.house.terraceY) [-0.4, -0.2, 0, 0.2].forEach((f, i) => add(k, i, 'Mauer', V(f * L.w, REG.house.terraceY + 1.22, -0.2 - L.d / 2 + 0.08), max));
+    if (k === 'pfosten') [[-1, 1], [0, 1], [1, 1], [1, 0], [-1, 0], [0, -1]].slice(0, REG.house ? 5 : 6).forEach(([a, b], i) => {
+      const x = a * (L.w / 2 - 0.45), z = -0.2 + b * (L.d / 2 - 0.45), nah = (o, r) => Math.hypot(o.x - x, o.z - z) < r;
+      if (nearShed(x, z, 0.3) || BEDS.some((q) => Math.abs(q.x - x) < q.w / 2 + 0.2 && Math.abs(q.z - z) < q.d / 2 + 0.2) || GARD.trees.some((t) => nah(t, 0.7)) || extraBlocked(x, z, 0.2)) return;
+      const y = terraceY(x, z); add(k, i, 'Pfosten', V(x, y + PFOSTENH, z), max);
+    });
+  });
+  return out;
+};
+const ankerWeit = (a, b) => a.p.distanceTo(b.p), ankerOk = (a, b) => a.id !== b.id && ankerWeit(a, b) >= LMIN && ankerWeit(a, b) <= Math.min(a.max, b.max);
+// Enden der Kette; fehlt eins (Baum gefällt, Pfosten verbaut), hängt sie wieder vorn am Schuppendach
+const lightsAnker = (L) => {
+  const E = lightEnds(L), all = ankerListe(), kb = { k: 'dach', id: 'dach:kb', n: 'Schuppendach', p: shedPt('kb') }, find = (id) => (id === 'dach:kb' ? kb : all.find((x) => x.id === id));
+  let a = find(E.a), b = E.b === 'baum' && a ? all.filter((x) => x.k === 'baum').sort((p, q) => ankerWeit(a, p) - ankerWeit(a, q))[0] : find(E.b);
+  if (!a || !b || a === b) { a = { k: 'dach', n: 'Schuppendach', p: shedPt('kl') }; b = { k: 'dach', n: 'Schuppendach', p: shedPt('kr') }; }
+  return [a, b];
+};
+const lightsSag = (a, b) => Math.min(0.45, 0.04 + 0.05 * a.p.distanceTo(b.p));
+const lightsPath = (L) => { const [a, b] = lightsAnker(L); return [a.p, b.p, lightsSag(a, b)]; };
+const lightsPts = (a, b, sag) => { const n = Math.max(8, Math.round(a.distanceTo(b) / 0.09)), pts = []; for (let i = 0; i <= n; i++) { const u = i / n, p = a.clone().lerp(b, u); p.y -= sag * 4 * u * (1 - u); pts.push(p); } return pts; };
+const lightPole = (p) => { const y = terraceY(p.x, p.z), h = p.y - y, m = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.045, h, 7), lam(STYLE.topf.holz)); m.position.set(p.x, y + h / 2, p.z); m.castShadow = true; return m; };
+// Aufhängen: beide Enden im Garten antippen, die Vorschau zeigt Verlauf und Länge, erst „Hier aufhängen“ übernimmt sie. Nutzt die Platzwahl aus 84b-baumplatz.js.
+const ankM = { frei: new THREE.MeshBasicMaterial({ color: SZPC.platzOk, depthTest: false }), wahl: new THREE.MeshBasicMaterial({ color: SZPC.platzRot, depthTest: false }), rand: new THREE.MeshBasicMaterial({ color: SZPC.platzRand, depthTest: false }) };
+const ankG = new THREE.SphereGeometry(1, 14, 10);
+const lightsPlaceStart = () => {
+  const all = ankerListe(); let von = null;
+  goGarden(); animTo({ tx: 0, tz: LAWN.z, ty: 0.6, el: 38, ppm: fitGarden() * 0.9 }, 650); // ganzer Garten im Bild, damit alle Punkte zu sehen sind
+  const waehlbar = () => (von ? all.filter((x) => x === von || ankerOk(von, x)) : all.filter((x) => all.some((y) => ankerOk(x, y))));
+  treePlace = { pick: null, gen: {
+    go: 'Hier aufhängen',
+    text: (p) => (p ? p.a.n + ' bis ' + p.b.n + ', ' + ankerWeit(p.a, p.b).toFixed(1).replace('.', ',') + ' m' : von ? 'Zweiten Punkt antippen' : 'Lichterkette: ersten Punkt antippen'),
+    tap: (x, y) => {
+      const best = waehlbar().map((q) => { const s = proj(q.p.x, q.p.y, q.p.z); return { q, d: Math.hypot(s[0] - x, s[1] - y) }; }).sort((a, b) => a.d - b.d)[0];
+      if (!best || best.d > 36) { toast(von ? 'Tippe einen der grünen Punkte an. Weiter weg reicht die Kette nicht.' : 'Tippe einen der grünen Punkte an.'); return; }
+      if (best.q === von) { von = null; treePlace.pick = null; } else if (!von) von = best.q; else treePlace.pick = { a: von, b: best.q };
+      tpBuild(); tpBar();
+    },
+    draw: (g, p) => {
+      waehlbar().forEach((q) => { const an = q === von || (p && q === p.b); [[ankM.rand, 0.1, 5], [an ? ankM.wahl : ankM.frei, 0.07, 6]].forEach(([mt, r, o]) => { const m = new THREE.Mesh(ankG, mt); m.scale.setScalar(r * (an ? 1.3 : 1)); m.position.copy(q.p); m.renderOrder = o; g.add(m); }); if (q.k === 'pfosten') g.add(lightPole(q.p)); });
+      if (!p) return;
+      const pts = lightsPts(p.a.p, p.b.p, lightsSag(p.a, p.b)); g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: MOESC.draht })));
+      const cols = LCOL[pwrOf().lights.col]; pts.forEach((q, i) => { if (i % 2) return; const m = new THREE.Mesh(blosGeo, new THREE.MeshBasicMaterial({ color: cols[(i / 2) % cols.length] })); m.scale.setScalar(0.028); m.position.copy(q); g.add(m); });
+    },
+    done: (p) => { const o = JSON.parse(JSON.stringify(pwrOf())); Object.assign(o.lights, { a: p.a.id, b: p.b.id }); o.on.lights = true; CMD.power(o); toast('Die Lichterkette hängt: ' + p.a.n + ' bis ' + p.b.n + '.'); }
+  } };
+  holdTime(); tpBuild(); tpBar();
 };
 const buildLights = () => {
   lightsG.children.slice().forEach((o) => { lightsG.remove(o); if (o.geometry && o.geometry !== blosGeo) o.geometry.dispose(); if (o.material) o.material.dispose(); });
   if (!solarN() || !pwrOf().on.lights) return;
-  const L = pwrOf().lights, [a, b, sag] = lightsPath(L.where), n = Math.max(8, Math.round(a.distanceTo(b) / 0.09)), pts = [];
-  for (let i = 0; i <= n; i++) { const u = i / n, p = a.clone().lerp(b, u); p.y -= sag * 4 * u * (1 - u); pts.push(p); }
+  const L = pwrOf().lights, [a, b, sag] = lightsPath(L), pts = lightsPts(a, b, sag);
+  lightsAnker(L).forEach((q) => { if (q.k === 'pfosten') lightsG.add(lightPole(q.p)); });
   lightsG.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: MOESC.draht })));
   const cols = LCOL[L.col];
   pts.forEach((p, i) => { if (i % 2) return; const col = cols[(i / 2) % cols.length];
@@ -126,7 +177,7 @@ const eveTick = (t, dt) => {
   let winWorld = null;
   if (typeof shedBody !== 'undefined') shedBody.traverse((o) => { if (o.userData.winGlow && o.material) { if (!o.userData.w0) o.userData.w0 = o.material.color.clone(); o.material.color.copy(o.userData.w0).lerp(new THREE.Color(MOESC.lichtWarm), eveK * 0.95); if (o.material.emissive) { o.material.emissive.set(MOESC.lichtWarm); o.material.emissiveIntensity = eveK * 0.9; } if (!winWorld) { winWorld = new THREE.Vector3(); o.getWorldPosition(winWorld); } } });
   if (ABEND_DEKO && winWorld && eveK > 0.04) { winGlowSp.visible = true; winGlowSp.position.copy(winWorld); winGlowSp.material.opacity = eveK * (0.55 + 0.08 * Math.sin(t / 420)); } else winGlowSp.visible = false;
-  const d = Math.floor(st.day), q = dI(d), key = JSON.stringify([pwrOf(), solarN(), SHED.x, SHED.z, SHED.w, SHED.h, SHED.d, GARD.shed.rot || 0, GARD.trees.map((x) => [x.x, x.z])]);
+  const d = Math.floor(st.day), q = dI(d), key = JSON.stringify([pwrOf(), solarN(), SHED.x, SHED.z, SHED.w, SHED.h, SHED.d, GARD.shed.rot || 0, GARD.trees.map((x) => [x.x, x.z, x.id]), GARD.lawn, BEDS.length]);
   if (key !== lightsKey) { lightsKey = key; buildLights(); }
   const lit = eveK > 0.05 && powOk('lights', q), gk = lit ? eveK : 0;
   lightsG.children.forEach((o) => { if (o.userData.glow) o.material.opacity = 0.9 * gk * (0.85 + 0.15 * Math.sin(t / 300 + o.position.x * 9)); else if (o.userData.col != null) o.material.color.set(gk > 0.1 ? o.userData.col : MOESC.lampeAus); });
