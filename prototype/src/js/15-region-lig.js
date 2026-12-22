@@ -64,11 +64,15 @@ REGDEF.lig = (S) => ({
   ],
   // Haustiere (Liguriens Spitzenreiter-Name Lucky, Katzen-Auswahl Moka/Nina/Coco)
   pets: {
-    arten: ['hund', 'katze'],
+    arten: ['hund', 'katze', 'schildkroete'],
     start: [{ sp: 'hund', n: 'Lucky', fur: 'braun', ears: 'steh' }],
-    def: { hund: { n: 'Lucky', fur: 'braun', ears: 'steh' }, katze: { n: 'Nina', fur: 'weiss' } },
-    names: { hund: ['Lucky', 'Luna', 'Argo', 'Leo', 'Kira', 'Jack'], katze: ['Nina', 'Coco', 'Oreste', 'Peppino', 'Tigra', 'Briciola'] }
+    def: { hund: { n: 'Lucky', fur: 'braun', ears: 'steh' }, katze: { n: 'Nina', fur: 'weiss' }, schildkroete: { n: 'Tartuca', panzer: 'oliv' } },
+    names: { hund: ['Lucky', 'Luna', 'Argo', 'Leo', 'Kira', 'Jack'], katze: ['Nina', 'Coco', 'Oreste', 'Peppino', 'Tigra', 'Briciola'], schildkroete: ['Tartuca', 'Ugo', 'Pina', 'Gina', 'Achille'] }
   },
+  // Namensliste der Figur: Ligurien der 1990er (Etappe F4)
+  names: { figur: ['Rosa', 'Teresa', 'Caterina', 'Franca', 'Giulia', 'Chiara', 'Nives', 'Ines', 'Gianni', 'Bacci', 'Giobatta', 'Luigi', 'Matteo', 'Andrea', 'Piero', 'Elio'] },
+  // Leerlauf-Gesten: kein Handy, dafür der Blick aufs Meer und das Buch im Schatten
+  gesten: [{ k: 'ferne', p: 1, wetter: 'trocken' }, { k: 'look', p: 0.8 }, { k: 'stretch', p: 0.5 }, { k: 'scrape', p: 0.3 }, { k: 'buch', p: 0.8, wetter: 'heiss' }, { k: 'buch', p: 0.4, von: 16, bis: 24 }, { k: 'werkzeug', p: 0.6 }],
   // Hütte: warmer Kalkputz / Ocker-Bruchstein, echtes Terrakotta-Dach (#d45c2a), grüne Fensterläden
   shed: {
     wall: ['stein'], roof: ['sattel', 'pult'], cover: ['ziegel', 'ardesia'], door: ['einfach', 'doppel'], win: ['klein', 'gross'],

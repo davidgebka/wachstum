@@ -611,7 +611,7 @@ const animFauna = (t, dt) => {
   faunaG.visible = !st.roots;
   const d = Math.floor(st.day), dd = dI(d);
   if (isCozy() && FIG.act && FIG.act.pose === 'kneel') robinT = t + 7000; // das Rotkehlchen kommt, wenn jemand in der Erde arbeitet
-  animCat(t, dt); animDog(t, dt); animPetCats(t, dt); animRast(t, dt);
+  animCat(t, dt); animDog(t, dt); animPetCats(t, dt); animTort(t, dt); animRast(t, dt);
   BIRDS.forEach((B) => animBird(B, t, dt, d, dd));
   animSwal(t, d, dd); animInsects(t, d, dd); animGround(t);
   // Katzenhaufen: der von heute erst, wenn die Katze fertig gescharrt hat
@@ -639,6 +639,7 @@ const tapList = () => {
   const gl = st.lvl === 'garden'; // Tiermenüs nur in der Gartenansicht (sonst schließt sie das nächste Bild wieder)
   if (gl && CAT.m.visible) o.push([CAT.m, 0.2, 0.28, () => { objOpen('cat', CAT.m); return ''; }]);
   if (gl && DOG.m.visible) o.push([DOG.m, 0.18, 0.32, () => { objOpen('dog', DOG.m); return ''; }]);
+  if (gl && TORT.m.visible) o.push([TORT.m, 0.1, 0.24, () => { objOpen('tort', TORT.m); return ''; }]);
   PCAT.forEach((P, i) => { if (gl && P.m.visible) o.push([P.m, 0.18, 0.28, () => { objOpen('pcat' + i, P.m); return ''; }]); });
   if (hog.visible) o.push([hog, 0.08, 0.22, () => { hogBall = performance.now() + 3500; return fauna('schnecke').t; }]);
   BIRDS.forEach((B) => { if (B.m.visible) o.push([B.m, 0.06, Math.max(0.12, BIRD[B.k].w * 0.6), () => sawBird(B.k, birdLine(B))]); });

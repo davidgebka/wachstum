@@ -527,7 +527,7 @@ const NATIV_PUP = (() => {
   };
   // Welche Haltung nimmt den rechten Arm für einen Griff? Punkte passen zu drawTool (64-figur.js): Schirmstock und Mähergriff
   const GRIFF = { schirm: [46.5, 90], push: [38, 136] };
-  const griffArt = (c) => (['walk', 'idle', 'look', 'scrape'].includes(c.pose) ? (c.hold === 'schirm' || c.hold === 'push' ? c.hold : '') : c.pose === 'phone' && c.angle !== 'b' && c.angle !== 'qb' ? 'phone' : '');
+  const griffArt = (c) => (['walk', 'idle', 'look', 'scrape'].includes(c.pose) ? (c.hold === 'schirm' || c.hold === 'push' ? c.hold : '') : ['phone', 'buch', 'notiz', 'werkzeug', 'ferne'].includes(c.pose) && c.angle !== 'b' && c.angle !== 'qb' ? c.pose : '');
   const drawGriff = (g, c, cx, ty) => {
     const k = griffArt(c); if (!k) return;
     const side = c.angle === 's', sx = side ? cx - 1 : cx + 21, sy = ty + 13;
@@ -535,6 +535,35 @@ const NATIV_PUP = (() => {
       const hx = cx + (side ? 23 : 13), hy2 = ty + 29 + (c.f % 2);
       g.fillStyle = c.P.ink; rrect(g, hx - 4, hy2 - 16, 9.5, 17, 2); g.fill(); g.fillStyle = '#6e8fae'; g.fillRect(hx - 2.6, hy2 - 14, 6.7, 12);
       armTo(g, c, sx, sy, hx, hy2, side ? 9 : -13); return;
+    }
+    // Gesten aus REG.gesten (Etappe F4): Buch, Notizblock, Handschere prüfen, Hand über den Augen
+    if (k === 'buch' || k === 'notiz') {
+      const mx = cx + (side ? 20 : 3), my = ty + 27, w = k === 'buch' ? 15 : 9, h = 15;
+      g.save(); g.translate(mx, my); g.lineJoin = 'round';
+      if (k === 'buch') { // aufgeschlagen, der Einband zu uns; Bild 1 blättert um
+        g.fillStyle = '#c85a46'; g.beginPath(); g.moveTo(-w, -h + 2); g.lineTo(0, -h + 5); g.lineTo(w, -h + 2); g.lineTo(w, 1); g.lineTo(0, 4); g.lineTo(-w, 1); g.closePath(); g.fill();
+        g.fillStyle = '#f2ead8'; g.beginPath(); g.moveTo(-w + 1.5, -h); g.lineTo(0, -h + 3); g.lineTo(w - 1.5, -h); g.lineTo(w - 1.5, -h + 2.2); g.lineTo(0, -h + 5.2); g.lineTo(-w + 1.5, -h + 2.2); g.closePath(); g.fill();
+        if (c.f % 2) { g.beginPath(); g.moveTo(0, -h + 4); g.lineTo(6, -h - 5); g.lineTo(9, -h - 2); g.lineTo(3, -h + 4); g.closePath(); g.fill(); }
+        g.strokeStyle = c.P.ink; g.lineWidth = 1; g.globalAlpha = 0.5; g.beginPath(); g.moveTo(0, -h + 5); g.lineTo(0, 4); g.stroke();
+      } else {
+        g.rotate(-0.12); g.fillStyle = '#9a7a4e'; rrect(g, -w, -h + 2, w * 2, h + 2, 2); g.fill(); g.fillStyle = '#f2ead8'; rrect(g, -w + 1.5, -h + 4, w * 2 - 3, h - 2, 1); g.fill();
+        g.strokeStyle = c.P.ink; g.globalAlpha = 0.45; g.lineWidth = 1; [0, 1, 2].forEach((i) => { g.beginPath(); g.moveTo(-w + 4, -h + 7 + i * 3.4); g.lineTo(w - 5 - i * 2, -h + 7 + i * 3.4); g.stroke(); });
+      }
+      g.restore();
+      if (k === 'buch') { armTo(g, c, sx, sy, mx + w - 1, my - 2, side ? 8 : -9); return; }
+      const px = mx + 5 + (c.f % 2) * 3, py = my - 5; g.strokeStyle = '#e0a83c'; g.lineWidth = 2.4; g.lineCap = 'round'; g.beginPath(); g.moveTo(px - 3, py - 2); g.lineTo(px + 5, py - 10); g.stroke();
+      armTo(g, c, sx, sy, px + 3, py - 1, side ? 8 : -10); return;
+    }
+    if (k === 'werkzeug') { // Handschere vor den Augen drehen
+      const hx = cx + (side ? 25 : 17), hy2 = ty + 17, a = c.f % 2 ? 0.5 : -0.1;
+      g.save(); g.translate(hx, hy2); g.rotate(a); g.lineCap = 'round'; g.strokeStyle = '#c85a46'; g.lineWidth = 3.4; g.beginPath(); g.moveTo(-3, 7); g.lineTo(0, -3); g.moveTo(4, 7); g.lineTo(0, -3); g.stroke();
+      g.strokeStyle = '#8b98a0'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, -4); g.lineTo(-3, -15); g.moveTo(0, -4); g.lineTo(4, -14); g.stroke(); g.restore();
+      armTo(g, c, sx, sy, hx, hy2 + 3, side ? 9 : -12); return;
+    }
+    if (k === 'ferne') { // flache Hand als Schirm an der Stirn, Ellbogen außen
+      const hx = cx + (side ? 21 : 25), hy2 = ty - 27 + (c.f % 2) * 0.6;
+      armTo(g, c, sx, sy, hx, hy2 + 2, side ? 12 : 13);
+      g.save(); g.translate(hx - (side ? -4 : 5), hy2 - 2); g.rotate(side ? 0.08 : -0.12); g.fillStyle = dk(c.skin, 0.13); g.beginPath(); g.ellipse(0, 0, 11, 3.6, 0, 0, Math.PI * 2); g.fill(); g.restore(); return;
     }
     const [hx, hy2] = GRIFF[k];
     armTo(g, c, sx, sy, cx + hx, hy2 + (k === 'push' ? 0 : 0), k === 'push' ? 4 : 7);
@@ -703,6 +732,7 @@ const NATIV_PUP = (() => {
         if (sd > 0 && (rastArm(c) || griffArt(c))) return; // Pause: dieser Arm kommt nach dem Kopf (drawRast)
         const ax = armX[idx];
         if (sd < 0 && griffArt(c) === 'push') { armTo(g, c, ax, ty + 14, cx + 33, 138, 6, true); return; }
+        if (sd < 0 && ['buch', 'notiz'].includes(griffArt(c))) { armTo(g, c, ax, ty + 14, cx + (c.pose === 'buch' ? -11 : -6), ty + 26, 8, true); return; }
         const liftR = (c.pose === 'reach' || c.pose === 'climb') ? -2.35 * sd : c.pose === 'stretch' ? (c.f % 2 ? -2.45 : -2.75) * sd : (c.pose === 'water' && sd > 0 ? -0.9 : (c.pose === 'basket' ? -0.45 * sd : (c.pose === 'dig' && sd > 0 ? -0.18 : c.pose === 'rake' ? -0.42 * sd : 0)));
         const swing = c.pose === 'walk' ? sd * c.stride * 0.35 : 0;
         const rot = (sd < 0 ? 0.14 : -0.14) + liftR + swing;

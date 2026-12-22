@@ -92,6 +92,7 @@ Object.assign(STYLE.stile.klassisch, {
     schwarzweiss: ['#2b2725', '#1c1917', '#f6f3ec', ['#f6f3ec', '#f6f3ec'], 'linear-gradient(135deg,#2b2725 50%,#f6f3ec 50%)'] },
     katzeFell: { weiss: '#f2eee6', getigert: '#e3913f', grau: '#9a9fa6', schwarz: '#3b3735', dreifarbig: '#e9a85a' },
     katzeWeiss: { fur: '#f2eee6', dark: '#d6cfc2', light: '#ffffff', pink: '#ec9a92', eye: '#6b8a3a', ink: '#5a4a40', stripe: false },
+    schildPanzer: { oliv: ['#8a8a4a', '#4f5230', '#c9b86a'], braun: ['#8c5f3c', '#54361f', '#d2a560'], dunkel: ['#54483a', '#2f2820', '#a88f5a'] }, schildHaut: '#a89a5e', schildHautDunkel: '#7d7142',
     hundTinte: '#2a211c', hundGlanz: '#fff', hundZunge: '#c0504a', hundZungeFroh: '#e88a8a', hundKruemel: '#6b4a2e', sand: 0xd9c08a, loch: 0x4a3524, vorschauGras: '#b9d69c',
   },
 });

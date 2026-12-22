@@ -121,7 +121,7 @@ test('R2-1.3/1.5 Figur: kein grelles Augenweiß bei dunkler Haut, Kapuze verdeck
     const bild = (p, f, ex) => { let h = 0; const d = px({}, p, f, Object.assign({ angle: 'q' }, ex)).data; for (let i = 0; i < d.length; i += 7) h = (h * 31 + d[i]) | 0; return h; };
     const leer = bild('idle', 0);
     return { grell, haar, schirm: ['q', 's', 'b', 'qb'].map((angle) => [hand({ angle, hold: 'schirm' }, 146, 90), hand({ angle }, 146, 90)]), push: ['q', 's', 'b', 'qb'].map((angle) => [hand({ angle, hold: 'push' }, 138, 136), hand({ angle }, 138, 136)]),
-      gesten: [['look', 1], ['look', 2], ['scrape', 1], ['stretch', 0], ['phone', 0]].filter(([p, f]) => bild(p, f) === leer) };
+      gesten: [['look', 1], ['look', 2], ['scrape', 1], ['stretch', 0], ['phone', 0], ['buch', 0], ['notiz', 0], ['werkzeug', 0], ['ferne', 0]].filter(([p, f]) => bild(p, f) === leer) };
   });
   expect(r.grell[5]).toBe(0);
   for (const [k, n] of Object.entries(r.haar)) expect(n, k).toBe(0);

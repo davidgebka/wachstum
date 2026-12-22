@@ -192,7 +192,7 @@ test('Haustiere: alter Spielstand mit GARD.dog bringt seinen Hund mit, dog=false
   expect(s.pets.length).toBe(1); expect(s.dog.n).toBe('Wolle');
 });
 
-test('Haustiere: höchstens drei Tiere, je Art begrenzt (Hund einmal, Katze zweimal), unbekannte Arten fallen weg', async () => {
+test('Haustiere: höchstens drei Tiere, je Art begrenzt (neu: Hund und Katze einmal; alte Spielstände behalten zwei Katzen), unbekannte Arten fallen weg', async () => {
   const page = rechner();
   const r = await page.evaluate(() => {
     const A = window.__api, G = () => A.tx((o) => o.GARD.pets.map((p) => p.sp));
@@ -203,9 +203,9 @@ test('Haustiere: höchstens drei Tiere, je Art begrenzt (Hund einmal, Katze zwei
     return { roh, neu, nun: G(), namen: A.tx((o) => o.GARD.pets.map((p) => p.n)) };
   });
   expect(r.roh).toEqual(['hund', 'katze', 'katze']);
-  expect(r.neu).toEqual([true, false, true, true, false, false]);
-  expect(r.nun).toEqual(['hund', 'katze', 'katze']);
-  expect(new Set(r.namen).size).toBe(3);
+  expect(r.neu).toEqual([true, false, true, false, false, false]);
+  expect(r.nun).toEqual(['hund', 'katze']);
+  expect(new Set(r.namen).size).toBe(2);
 });
 
 test('Haustiere: die eigene Katze senkt die Besuche der Nachbarskatzen, ohne Katze rechnet alles wie vorher', async () => {
@@ -213,7 +213,7 @@ test('Haustiere: die eigene Katze senkt die Besuche der Nachbarskatzen, ohne Kat
   const r = await page.evaluate(() => {
     const A = window.__api, tage = () => A.faunaDays().cat, hash = () => A.simHash();
     const ohne = tage(), h0 = hash(); A.cmd('petAdd', 'katze'); const mit = tage(), hMit = hash(); A.cmd('petDrop', 'katze', 0); const wieder = tage(), h1 = hash();
-    A.cmd('petAdd', 'katze'); A.cmd('petAdd', 'katze'); const zwei = tage().length;
+    A.cmd('pets', [{ sp: 'katze', n: 'A' }, { sp: 'katze', n: 'B' }]); const zwei = tage().length;
     return { ohne, mit, wieder, h0, h1, hMit, zwei };
   });
   expect(r.mit.length).toBeLessThan(r.ohne.length);
@@ -253,7 +253,7 @@ test('Haustiere: Reiter „Haustiere“ fügt eine Katze hinzu, das bleibt nach 
   await expect(page.locator('#catName')).toHaveCount(0);
   await page.click('[data-ck=on][data-cv="1"]');
   await expect(page.locator('#catName')).toHaveValue('Minka');
-  await expect(page.locator('[data-ck=on][data-cv="1"]')).toBeVisible(); // eine zweite Katze ist erlaubt (Hund + 2 Katzen = 3)
+  await expect(page.locator('[data-ck=on][data-cv="1"]')).toHaveCount(0); // seit F4 nur eine eigene Katze
   await page.fill('#catName', 'Mohrle'); await page.locator('#catName').blur();
   await page.click('[data-ck=fur][data-cv=grau]');
   expect(await page.evaluate(() => window.__api.tx((o) => o.GARD.pets.map((p) => p.sp + ':' + p.n + ':' + (p.fur))))).toEqual(['hund:Wolle:schwarzweiss', 'katze:Mohrle:grau']);

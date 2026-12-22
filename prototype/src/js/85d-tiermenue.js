@@ -43,6 +43,12 @@ OBJX.push({
     if (a === 'dcorner') { CMD.dogCorner(); toast('Die Buddelecke ist angelegt: Sand in der Rasenecke. Dort darf ' + GARD.dog.n + ' graben, die Beete bleiben heil.'); if (isCozy()) figDo({ x: GARD.dogCorner.x, z: GARD.dogCorner.z + 0.3 }, 'kneel', sayV('dig_corner'), heart, 'clear'); }
   }
 });
+// Landschildkröte (67-schildkroete.js)
+OBJX.push({
+  k: 'tort', mesh: () => TORT.m,
+  def: () => { const o = ownTort(); return o && { t: o.n + ' · Landschildkröte', i: o.n + ' lässt sich Zeit. Sie mag Sonne, Löwenzahn und Salatblätter; im Winter schläft sie eingegraben.', a: [['tsalat', 'Salatblatt geben', true], ['tpet', 'Panzer kraulen', true]] }; },
+  run: (a) => { objClose(); petTort(a === 'tsalat'); }
+});
 // eigene Katzen (67-haustiere.js): je Katze ein Eintrag pcat0, pcat1
 [0, 1].forEach((i) => OBJX.push({
   k: 'pcat' + i, mesh: () => (PCAT[i] ? PCAT[i].m : null),

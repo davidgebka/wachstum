@@ -27,7 +27,7 @@ test('Gesten im Stand und Gedanken zwischendurch', async ({ page }) => {
   const errors = await open(page);
   await cozy(page, { day: 160 });
   const ia = await until(page, () => window.__api.life().ia, 80000); // C3-6: in papier startet das Spiel rund 3 s später und die Gärtnerin läuft vorher eine Runde: mehr Zeit
-  expect(['look', 'scrape', 'stretch', 'phone']).toContain(ia);
+  expect(['look', 'scrape', 'stretch', 'phone', 'buch', 'notiz', 'werkzeug', 'ferne']).toContain(ia);
   const th = await until(page, () => { window.__api.think(); return window.__api.life().thought; }, 40000);
   expect(th.length).toBeGreaterThan(3);
   expect(errors).toEqual([]);

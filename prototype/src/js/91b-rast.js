@@ -80,10 +80,12 @@ const rastFit = (sp) => {
   const o = c[0] || [0.32, 0.04];
   sp.tx = sp.x + o[0]; sp.tz = sp.z + o[1];
 };
-const rastStart = (t, manual) => {
+// wahl: ein bestimmter Platz („Hier hinsetzen“ an Bank und Stuhl), sonst sucht sie selbst
+const rastStart = (t, manual, wahl) => {
+  if (wahl && RAST.on) rastEnd(t);
   if (RAST.on || !REG.pause) return false;
   if (!isCozy() || !chr.visible || tourI >= 0 || st.speed >= 1) return false;
-  const d = Math.floor(st.day), sp = rastSpot(d); if (!sp) return false;
+  const d = Math.floor(st.day), sp = wahl || rastSpot(d); if (!sp) return false;
   FIG.ia = null; FIG.mow = null; FIG.carry = null; FIG.slow = false;
   rastFit(sp);
   if (!walkTo(sp.x, sp.z)) return false;
@@ -171,6 +173,9 @@ const animRast = (t, dt) => {
 const rastPetAt = (who) => { if (!RAST.on || RAST.phase !== 'sit' || !RAST.spot) return null; const s = RAST.spot; return who === 'dog' ? [s.x + 0.75, s.z + 0.55] : [s.x - 0.7, s.z + 0.55]; };
 // ---------- Befehl und Menü ----------
 CMD.rast = () => { if (st.speed >= 1) setSpeed(0.05); if (st.lvl !== 'garden') goGarden(); return rastStart(performance.now(), true); }; // im Zeitraffer erst langsam, sonst ginge der Befehl ins Leere; aus dem Beet zurück in den Garten, dort sitzt die Figur
+// Sitzmöbel antippen: „Hier hinsetzen“ (R2-5.2); null, wenn davor kein Platz ist
+const dekoSitz = (dk) => { const s = ['holzbank', 'plastikstuhl', 'monobloc'].includes(dk.k) ? seatOf(dk) : null; return s && seatSpot(dk.k === 'holzbank' ? 'bank' : 'stuhl', dk, s, tableAt((GARD.deko || []).filter((d) => d.k === 'metalltisch'), dk)); };
+CMD.sitz = (id) => { const dk = dekoById(id), sp = dk && dekoSitz(dk); if (!sp) return false; if (st.speed >= 1) setSpeed(0.05); return rastStart(performance.now(), true, sp); };
 CMD.rastEnd = () => rastEnd(performance.now());
 OBJX.push({
   k: 'fig', mesh: () => (isCozy() && chr.visible ? (PUPPE.an && !PUPPE.fehler ? PUPPE.grp : chr) : null),

@@ -8,7 +8,6 @@
 //
 // Vorgesehene weitere Arten (noch nicht gezeichnet, kommen mit den Paketen):
 //  - kaninchen: lebt im Gehege, frisst Grasschnitt und Möhrenkraut, sein Mist geht in den Kompost (Wirkung: Grasschnitt weg, Dünger)
-//  - schildkroete: Landschildkröte, frisst Salat und Löwenzahn, überwintert eingegraben (Ligurien)
 //  - kaefer: Nashornkäfer im Terrarium, ein Sommertier der Kinder in Japan (keine Wirkung im Beet)
 //  - goldfisch: Goldfische im Teich (Wirkung auf Mücken und Algen, braucht den Teich aus 42-teich.js)
 //  - rassen: Volpino und Lagotto (Ligurien), Shiba (Japan) als Voreinstellungen der Art hund
@@ -28,7 +27,8 @@ const CAT0 = { n: 'Minka', fur: 'weiss' };
 const sanCat = (o) => (o && typeof o === 'object' ? { n: cleanTxt(o.n, 18) || petDef('katze').n, fur: CATFUR[o.fur] ? o.fur : petDef('katze').fur } : null);
 // id: Namensteil für Bedienelemente (dogName, catName …), pre: Buchstabe der data-Attribute im Charaktermenü (data-dk, data-ck)
 // opts: [Schlüssel, Beschriftung, 'sw' (Farbknopf) oder 'chip' (Textknopf), Auswahl]
-// Hund: nur einer je Garten, denn seine Wirkung (Katzen, Löcher, Flecken) ist je Garten einmal gerechnet. Katze: bis zu zwei.
+// Hund: nur einer je Garten, denn seine Wirkung (Katzen, Löcher, Flecken) ist je Garten einmal gerechnet. Katze: eine (Etappe F4);
+// alte Spielstände mit zwei Katzen behalten beide (lade = so viele bleiben beim Laden).
 const PETSP = {
   hund: {
     n: 'Hund', max: 1, id: 'dog', pre: 'd', def: DOG0, san: sanDog, names: ['Fiete', 'Bello'],
@@ -36,15 +36,22 @@ const PETSP = {
     note: 'Der Hund verjagt Katzen, dann scharren sie seltener in der Saat. Er gräbt aber auch mal ein Loch ins Beet (eine Buddelecke hilft), und gelbe Flecken im Rasen verschwinden, wenn man gleich nachgießt.'
   },
   katze: {
-    n: 'Katze', max: 2, id: 'cat', pre: 'c', def: CAT0, san: sanCat, names: ['Minka', 'Findus', 'Mohrle'],
+    n: 'Katze', max: 1, lade: 2, id: 'cat', pre: 'c', def: CAT0, san: sanCat, names: ['Minka', 'Findus', 'Mohrle'],
     opts: [['fur', 'Fell', 'sw', Object.keys(CATFUR).map((k) => [k, k, CATFUR[k]])]],
     note: 'Die eigene Katze hält ihr Revier: Nachbarskatzen kommen etwas seltener. Sie streift herum, sonnt sich und lässt sich streicheln; in frischer Saat scharrt sie nur selten. Minuspunkte gibt es keine.'
+  },
+  // Landschildkröte (Etappe F4, Ligurien): Zeichnung und Bewegung in 67-schildkroete.js. Nur Bild: Sie frisst Löwenzahn und Salatreste aus der Hand.
+  schildkroete: {
+    n: 'Landschildkröte', max: 1, id: 'tort', pre: 'sk', def: { n: 'Tartuca', panzer: 'oliv' }, names: ['Tartuca', 'Ugo', 'Pina'],
+    san: (o) => ({ n: cleanTxt(o.n, 18) || petDef('schildkroete').n, panzer: HAUSC.schildPanzer[o.panzer] ? o.panzer : petDef('schildkroete').panzer }),
+    opts: [['panzer', 'Panzer', 'sw', Object.keys(HAUSC.schildPanzer).map((k) => [k, k, HAUSC.schildPanzer[k][0]])]],
+    note: 'Die Landschildkröte wandert gemächlich über die Wiese und frisst Löwenzahn. Von November bis März schläft sie eingegraben unter Laub. Im Beet richtet sie nichts an.'
   }
 };
 // ein Tier prüfen: bekannte Art, Name und Aussehen der Art; sonst null
 const sanPet = (o) => { const sp = o && typeof o === 'object' && PETSP[o.sp] ? o.sp : null; return sp ? Object.assign({ sp }, PETSP[sp].san(o)) : null; };
 // Liste prüfen: höchstens PETMAX Tiere, je Art höchstens max. Hier zählt nur der Katalog; was ein Paket anbietet, gilt nur beim Hinzufügen.
-const sanPets = (list) => { const n = {}; return (Array.isArray(list) ? list : []).map(sanPet).filter((p) => p && (n[p.sp] = (n[p.sp] || 0) + 1) <= PETSP[p.sp].max).slice(0, PETMAX); };
+const sanPets = (list) => { const n = {}; return (Array.isArray(list) ? list : []).map(sanPet).filter((p) => p && (n[p.sp] = (n[p.sp] || 0) + 1) <= (PETSP[p.sp].lade || PETSP[p.sp].max)).slice(0, PETMAX); };
 // Arten, die das Paket anbietet (ohne Angabe nur der Hund, wie vor R6b)
 const petArten = () => ((REG.pets && REG.pets.arten) || ['hund']).filter((k) => PETSP[k]);
 const petStart = () => (REG.pets && Array.isArray(REG.pets.start) ? REG.pets.start : [Object.assign({ sp: 'hund' }, petDef('hund'))]);

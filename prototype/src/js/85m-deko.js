@@ -305,6 +305,7 @@ const openDekoObj = (id) => {
         const cur = dekoById(id), cv = cur && dekoVar(cur.k);
         if (!cur || !cv) return null;
         const acts = [];
+        if (isCozy() && dekoSitz(cur)) acts.push(['dsit', 'Hier hinsetzen', true]);
         if (cur.k === 'brunnen') acts.push(['dpump', 'Wasser schöpfen', true]);
         if (cur.k === 'kuebel') {
           const ts = (typeof REG !== 'undefined' && REG && Array.isArray(REG.trees)) ? REG.trees : ['apfel', 'birne'];
@@ -317,6 +318,7 @@ const openDekoObj = (id) => {
       },
       run: (a) => {
         const cur = dekoById(id); if (!cur) return;
+        if (a === 'dsit') { objClose(); if (!CMD.sitz(id)) toast('Gerade kommt die Figur dort nicht hin.'); return; }
         if (a === 'dpump') {
           objClose();
           if (isCozy()) figDo({ x: cur.x, z: cur.z + 0.5 }, 'water', sayV('tool_kanne') || 'Frisches Wasser aus dem Brunnen!', drop);

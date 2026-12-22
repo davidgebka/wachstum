@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.33",
-    "generatedAt": "2026-12-22T18:09:11.940Z",
+    "version": "0.34",
+    "generatedAt": "2026-12-22T18:23:12.482Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -243,15 +243,73 @@
           "hund": [
             "Wolle",
             "Fiete",
-            "Bello"
+            "Bello",
+            "Emma",
+            "Balu",
+            "Rudi"
           ],
           "katze": [
             "Minka",
             "Findus",
-            "Mohrle"
+            "Mohrle",
+            "Mimi",
+            "Peterle",
+            "Socke"
           ]
         }
       },
+      "names": {
+        "figur": [
+          "Gertrud",
+          "Hannelore",
+          "Rosi",
+          "Erika",
+          "Lena",
+          "Mira",
+          "Aylin",
+          "Paula",
+          "Karl",
+          "Eugen",
+          "Jonas",
+          "Emre",
+          "Matthis",
+          "Toni",
+          "Kim",
+          "Luca"
+        ]
+      },
+      "gesten": [
+        {
+          "k": "look",
+          "p": 1
+        },
+        {
+          "k": "scrape",
+          "p": 0.6
+        },
+        {
+          "k": "stretch",
+          "p": 0.4
+        },
+        {
+          "k": "phone",
+          "p": 0.35
+        },
+        {
+          "k": "werkzeug",
+          "p": 0.6
+        },
+        {
+          "k": "notiz",
+          "p": 0.5,
+          "ort": "beet"
+        },
+        {
+          "k": "ferne",
+          "p": 0.5,
+          "wetter": "trocken"
+        }
+      ],
       "fauna": {
         "schnecke": {
           "k": "igel",
@@ -1511,29 +1569,83 @@
             "ears": "steh"
           },
           "katze": {
-            "n": "Kinako",
-            "fur": "hell"
+            "n": "Jiji",
+            "fur": "schwarz"
           }
         },
         "names": {
           "hund": [
             "Mugi",
-            "Koko",
-            "Moka",
+            "Heen",
+            "Yakul",
+            "Komugi",
             "Sora",
-            "Momo",
-            "Komugi"
+            "Teto"
           ],
           "katze": [
-            "Kinako",
-            "Reo",
+            "Jiji",
+            "Muta",
+            "Baron",
             "Runa",
-            "Sora",
-            "Moka",
-            "Ruru"
+            "Reo",
+            "Yuki"
           ]
         }
       },
+      "names": {
+        "figur": [
+          "Hanako",
+          "Yoshiko",
+          "Kazuko",
+          "Fumi",
+          "Sachiko",
+          "Keiko",
+          "Naoko",
+          "Chie",
+          "Kenji",
+          "Shigeru",
+          "Takeshi",
+          "Isamu",
+          "Minoru",
+          "Satoshi",
+          "Makoto",
+          "Haru"
+        ]
+      },
+      "gesten": [
+        {
+          "k": "notiz",
+          "p": 1,
+          "ort": "beet"
+        },
+        {
+          "k": "notiz",
+          "p": 0.4
+        },
+        {
+          "k": "werkzeug",
+          "p": 0.9
+        },
+        {
+          "k": "look",
+          "p": 0.8
+        },
+        {
+          "k": "ferne",
+          "p": 0.7,
+          "wetter": "trocken"
+        },
+        {
+          "k": "stretch",
+          "p": 0.5
+        },
+        {
+          "k": "buch",
+          "p": 0.5,
+          "von": 15,
+          "bis": 24
+        }
+      ],
       "fauna": {
         "schnecke": {
           "k": "igel",
@@ -3658,7 +3770,8 @@
       "pets": {
         "arten": [
           "hund",
-          "katze"
+          "katze",
+          "schildkroete"
         ],
         "start": [
           {
@@ -3677,6 +3790,10 @@
           "katze": {
             "n": "Nina",
             "fur": "weiss"
+          },
+          "schildkroete": {
+            "n": "Tartuca",
+            "panzer": "oliv"
           }
         },
         "names": {
@@ -3695,9 +3812,70 @@
             "Peppino",
             "Tigra",
             "Briciola"
+          ],
+          "schildkroete": [
+            "Tartuca",
+            "Ugo",
+            "Pina",
+            "Gina",
+            "Achille"
           ]
         }
       },
+      "names": {
+        "figur": [
+          "Rosa",
+          "Teresa",
+          "Caterina",
+          "Franca",
+          "Giulia",
+          "Chiara",
+          "Nives",
+          "Ines",
+          "Gianni",
+          "Bacci",
+          "Giobatta",
+          "Luigi",
+          "Matteo",
+          "Andrea",
+          "Piero",
+          "Elio"
+        ]
+      },
+      "gesten": [
+        {
+          "k": "ferne",
+          "p": 1,
+          "wetter": "trocken"
+        },
+        {
+          "k": "look",
+          "p": 0.8
+        },
+        {
+          "k": "stretch",
+          "p": 0.5
+        },
+        {
+          "k": "scrape",
+          "p": 0.3
+        },
+        {
+          "k": "buch",
+          "p": 0.8,
+          "wetter": "heiss"
+        },
+        {
+          "k": "buch",
+          "p": 0.4,
+          "von": 16,
+          "bis": 24
+        },
+        {
+          "k": "werkzeug",
+          "p": 0.6
+        }
+      ],
       "fauna": {
         "schnecke": {
           "k": "igel",
@@ -12470,7 +12648,7 @@
           "id": "schema",
           "label": "Schema (REGELWERK.md)",
           "status": "ok",
-          "detail": "offen: start (F6), names (F4), gesten (F4), anker (F4)"
+          "detail": "offen: start (F6), anker (F4)"
         },
         {
           "id": "ownLook",
@@ -12574,7 +12752,7 @@
           "id": "schema",
           "label": "Schema (REGELWERK.md)",
           "status": "ok",
-          "detail": "offen: start (F6), names (F4), gesten (F4), anker (F4)"
+          "detail": "offen: start (F6), anker (F4)"
         },
         {
           "id": "ownLook",
@@ -12702,7 +12880,7 @@
           "id": "schema",
           "label": "Schema (REGELWERK.md)",
           "status": "ok",
-          "detail": "offen: start (F6), names (F4), gesten (F4), anker (F4)"
+          "detail": "offen: start (F6), anker (F4)"
         },
         {
           "id": "ownLook",

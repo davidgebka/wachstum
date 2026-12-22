@@ -87,8 +87,8 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Das Schema dazu ste
 | Feld | Pflicht | Bedeutung |
 |---|---|---|
 | `chr` | ja, eigener Wert | Kopfbedeckungen und Standardkleidung `def` |
-| `names` | ab F4 | Namensliste der Figur für den Namenswürfel, passend zu Region und Zeit |
-| `gesten` | ab F4 | Leerlauf-Gesten mit Gewicht `p`, Uhrzeit `von`/`bis`, Wetter und Ort. Handy (`phone`) nur in der Gegenwart (E10) |
+| `names` | ja, eigener Wert | Namensliste der Figur für den Namenswürfel, passend zu Region und Zeit |
+| `gesten` | ja, darf erben | Leerlauf-Gesten mit Gewicht `p`, Uhrzeit `von`/`bis`, Wetter und Ort. Handy (`phone`) nur in der Gegenwart (E10) |
 | `pause` | ja, eigener Wert | Pause: Orte, Essen und Trinken (`RASTDRAW`), Dauer, Sprüche |
 
 ### Bauten

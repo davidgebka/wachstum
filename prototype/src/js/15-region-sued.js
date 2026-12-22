@@ -39,8 +39,12 @@ REGIONS.sued = {
     arten: ['hund', 'katze'],
     start: [{ sp: 'hund', n: 'Wolle', fur: 'schwarzweiss', ears: 'schlapp' }],
     def: { hund: { n: 'Wolle', fur: 'schwarzweiss', ears: 'schlapp' }, katze: { n: 'Minka', fur: 'weiss' } },
-    names: { hund: ['Wolle', 'Fiete', 'Bello'], katze: ['Minka', 'Findus', 'Mohrle'] }
+    names: { hund: ['Wolle', 'Fiete', 'Bello', 'Emma', 'Balu', 'Rudi'], katze: ['Minka', 'Findus', 'Mohrle', 'Mimi', 'Peterle', 'Socke'] }
   },
+  // Namensliste der Figur für den Namenswürfel (Etappe F4)
+  names: { figur: ['Gertrud', 'Hannelore', 'Rosi', 'Erika', 'Lena', 'Mira', 'Aylin', 'Paula', 'Karl', 'Eugen', 'Jonas', 'Emre', 'Matthis', 'Toni', 'Kim', 'Luca'] },
+  // Leerlauf-Gesten (91-leben.js): Gewicht p, Uhrzeit, Wetter und Ort. Handy nur hier, in der Gegenwart (E10)
+  gesten: [{ k: 'look', p: 1 }, { k: 'scrape', p: 0.6 }, { k: 'stretch', p: 0.4 }, { k: 'phone', p: 0.35 }, { k: 'werkzeug', p: 0.6 }, { k: 'notiz', p: 0.5, ort: 'beet' }, { k: 'ferne', p: 0.5, wetter: 'trocken' }],
   // Wildtiere nach Rolle (R6). schnecke: frisst nachts Schnecken, überwintert im Laubhaufen (−30 % Schneckenschaden). k = Zeichnung
   // (der Igel; eine Kröte zeichnet später das Japan-Paket), a/d = Artikel, n/pl = Name. Weitere Rollen kommen mit den Paketen:
   // bestaeuber, nachtlicht (Glühwürmchen), mauer (Eidechse, Gecko), laut (Zikaden).

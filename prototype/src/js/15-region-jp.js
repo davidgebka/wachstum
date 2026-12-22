@@ -63,9 +63,13 @@ REGDEF.jp = (S) => ({
   pets: {
     arten: ['hund', 'katze'],
     start: [{ sp: 'hund', n: 'Mugi', fur: 'braun', ears: 'steh' }],
-    def: { hund: { n: 'Mugi', fur: 'braun', ears: 'steh' }, katze: { n: 'Kinako', fur: 'hell' } },
-    names: { hund: ['Mugi', 'Koko', 'Moka', 'Sora', 'Momo', 'Komugi'], katze: ['Kinako', 'Reo', 'Runa', 'Sora', 'Moka', 'Ruru'] }
+    def: { hund: { n: 'Mugi', fur: 'braun', ears: 'steh' }, katze: { n: 'Jiji', fur: 'schwarz' } },
+    names: { hund: ['Mugi', 'Heen', 'Yakul', 'Komugi', 'Sora', 'Teto'], katze: ['Jiji', 'Muta', 'Baron', 'Runa', 'Reo', 'Yuki'] }
   },
+  // Namensliste der Figur: Tōhoku der 1980er (Etappe F4)
+  names: { figur: ['Hanako', 'Yoshiko', 'Kazuko', 'Fumi', 'Sachiko', 'Keiko', 'Naoko', 'Chie', 'Kenji', 'Shigeru', 'Takeshi', 'Isamu', 'Minoru', 'Satoshi', 'Makoto', 'Haru'] },
+  // Leerlauf-Gesten: kein Handy; Gartenbuch führen, Werkzeug pflegen, zu den Bergen schauen
+  gesten: [{ k: 'notiz', p: 1, ort: 'beet' }, { k: 'notiz', p: 0.4 }, { k: 'werkzeug', p: 0.9 }, { k: 'look', p: 0.8 }, { k: 'ferne', p: 0.7, wetter: 'trocken' }, { k: 'stretch', p: 0.5 }, { k: 'buch', p: 0.5, von: 15, bis: 24 }],
   // Wildtiere (Tōhoku: Kröten/Igel-Helfer gegen Schnecken in der Tsuyu, Sommer-Zikaden)
   fauna: {
     schnecke: { k: 'igel', n: 'Kröte & Igel (ガマガエル)', pl: 'Gartenhelfer', a: 'Ein', d: 'Der', t: 'In der feuchten Tsuyu-Zeit fressen Kröten und Igel nachts Schnecken zwischen den Beeten.' },

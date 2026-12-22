@@ -7,13 +7,22 @@ SAYS.jacke_kalt = ['Brr, ich hol mir die Jacke.', 'Ohne Jacke ist es zu frisch.'
 SAYS.jacke_aus = ['Die Jacke kann wieder in den Schuppen.', 'Ah, es ist wieder angenehm.', 'Jacke aus, Ärmel hoch.', 'So, das war genug Regen.', 'Wieder trocken, schön.', 'Die Sonne kommt raus.'];
 const wpick = (c) => { const sum = c.reduce((s, x) => s + x[1], 0); let r = Math.random() * sum; for (const x of c) { r -= x[1]; if (r <= 0) return x[0]; } return c[0][0]; };
 // Gesten im Stand: umschauen, mit dem Fuß scharren, strecken und gähnen, kurz aufs Handy schauen
-const IA = { look: 2600, scrape: 1500, stretch: 2000, phone: 3600 };
+// Buch, Notizblock, Werkzeug prüfen und Blick in die Ferne seit Etappe F4; was wann vorkommt, sagt REG.gesten
+const IA = { look: 2600, scrape: 1500, stretch: 2000, phone: 3600, buch: 6400, notiz: 4200, werkzeug: 3200, ferne: 3400 };
+const GESTE0 = [{ k: 'look', p: 1 }, { k: 'scrape', p: 0.6 }, { k: 'stretch', p: 0.4 }];
+// Wetter und Ort der Figur, danach die passenden Gesten [Art, Gewicht]; was getragen wird, sperrt Gesten mit den Händen
+const gesteWo = () => (FIG.look && FIG.look.plan ? 'beet' : GARD.trees.some((T) => Math.hypot(T.x - FIG.x, T.z - FIG.z) < 1.6) ? 'baum' : Math.hypot(SHED.x - FIG.x, SHED.z - FIG.z) < SHED.w ? 'schuppen' : '');
+const gestenJetzt = (std = new Date().getHours()) => {
+  const tx = WX.tmax[dI(Math.floor(st.day))], nass = wxNow.rain > 0 || wxNow.snow > 0, wo = gesteWo(), wt = { regen: nass, trocken: !nass, heiss: !nass && tx > 26, kalt: tx < 5 };
+  const frei = (g) => (!g.wetter || wt[g.wetter]) && (!g.ort || g.ort === wo) && (g.von == null || std >= g.von) && (g.bis == null || std < g.bis) && !(nass && (g.k === 'buch' || g.k === 'notiz')) && !(FIG.carry && !['look', 'scrape'].includes(g.k));
+  const c = (REG.gesten || GESTE0).filter(frei).map((g) => [g.k, g.p != null ? g.p : 1]); return c.length ? c : [['look', 1]];
+};
 const idleFrame = (t) => {
   const a = FIG.ia, el = t - a.t0; if (el > IA[a.k]) { FIG.ia = null; return null; }
   if (a.k === 'look') return ['look', el < 800 ? 0 : el < 1500 ? 2 : el < 2300 ? 1 : 3];
   if (a.k === 'scrape') return ['scrape', Math.floor(el / 125) % 4];
   if (a.k === 'stretch') return ['stretch', el < 1100 ? 0 : 1];
-  return ['phone', Math.floor(el / 700) % 2];
+  return [a.k, Math.floor(el / (a.k === 'buch' ? 1600 : a.k === 'notiz' ? 260 : 700)) % 2];
 };
 const toShed = (t, q, line) => { if (st.lvl !== 'garden') return false; // in der Beet-Ansicht nicht aus dem Bild laufen: gleich umziehen
   const at = toolSpot('x'); FIG.ia = null; if (walkTo(at.x, at.z)) { FIG.queue = q; if (line) say(line, 2600); return true; } return false; };
@@ -42,8 +51,7 @@ const lifeFig = (t) => {
   if (!FIG.iaT) FIG.iaT = t + 3500;
   if (!FIG.ia && !REDUCE && t > FIG.iaT && t - FIG.idle > 2500) {
     FIG.iaT = t + 6000 + Math.random() * 8000;
-    const c = [['look', 3], ['scrape', 2]]; if (!FIG.carry) c.push(['stretch', 1.2], ['phone', 1]);
-    const k = wpick(c); FIG.ia = { k, t0: t };
+    const k = wpick(gestenJetzt()); FIG.ia = { k, t0: t };
     if (k === 'phone' && t > sayUntil && !dlg.open) say(sayV('th_phone'), 3200);
   }
 };

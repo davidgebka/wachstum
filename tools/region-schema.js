@@ -30,9 +30,9 @@ const obj = (felder, offen) => (v) => {
   for (const [k0, f] of Object.entries(felder)) { const k = k0.replace('?', ''); if (v[k] == null) { if (!k0.endsWith('?')) return `${k} fehlt`; continue; } const e = f(v[k]); if (e) return `${k}: ${e}`; }
   const fremd = offen ? [] : Object.keys(v).filter((k) => !(k in felder) && !(k + '?' in felder)); return fremd.length ? `unbekanntes Feld ${fremd.join(', ')}` : '';
 };
-const TIERE = ['hund', 'katze'];           // Haustierarten mit Zeichnung (PETSP, 16-haustiere.js); F4 ergänzt weitere
+const TIERE = ['hund', 'katze', 'schildkroete']; // Haustierarten mit Zeichnung (PETSP, 16-haustiere.js)
 const NAMEN = eindeutig(liste(P.text, 3));
-const GESTEN = ['look', 'scrape', 'stretch', 'phone']; // Leerlauf-Gesten mit Zeichnung (00n2-puppe-zeichnen.js); F4 ergänzt Buch, Notizblock, Werkzeug
+const GESTEN = ['look', 'scrape', 'stretch', 'phone', 'buch', 'notiz', 'werkzeug', 'ferne']; // Leerlauf-Gesten mit Zeichnung (00n2-puppe-zeichnen.js)
 // Farbtopf (STYLE.topf, 00l-paletten-labor.js): Pakete nennen Farben beim Namen
 const TOPF = ((read('00l-paletten-labor.js').match(/STYLE\.topf = \{([\s\S]*?)\};/) || [])[1] || '').match(/\w+(?=: '#)/g) || [];
 const topf = eins(...TOPF);
@@ -79,8 +79,8 @@ const SCHEMA = {
   pets: { g: 'Tiere', pf: 'live', eigen: 1, f: obj({ arten: eindeutig(liste(eins(...TIERE), 1)), start: liste(tier), def: werte((v) => (v && P.text(v.n) === '' ? '' : 'n fehlt')), names: werte(NAMEN), 'besuch?': eindeutig(liste(eins(...TIERE))) }), t: 'Haustiere: erlaubte `arten`, Startliste, Voreinstellung, Namenslisten je Art, `besuch` = erlaubte Besuchstiere' },
   // Figur
   chr: { g: 'Figur', pf: 'live', eigen: 1, f: obj({ hats: liste(P.text), 'def?': werte(() => '') }), t: 'Kopfbedeckungen und Standardkleidung `def`' },
-  names: { g: 'Figur', pf: 'live', ab: 'F4', eigen: 1, f: obj({ figur: NAMEN }), t: 'Namensliste der Figur für den Namenswürfel, passend zu Region und Zeit' },
-  gesten: { g: 'Figur', pf: 'live', ab: 'F4', f: liste(obj({ k: eins(...GESTEN), 'p?': zahl(0, 1), 'von?': zahl(0, 24), 'bis?': zahl(0, 24), 'wetter?': eins('trocken', 'regen', 'heiss', 'kalt'), 'ort?': eins('beet', 'baum', 'schuppen', 'sitz') }), 2), t: 'Leerlauf-Gesten mit Gewicht `p`, Uhrzeit `von`/`bis`, Wetter und Ort. Handy (`phone`) nur in der Gegenwart (E10)' },
+  names: { g: 'Figur', pf: 'live', eigen: 1, f: obj({ figur: NAMEN }), t: 'Namensliste der Figur für den Namenswürfel, passend zu Region und Zeit' },
+  gesten: { g: 'Figur', pf: 'live', f: liste(obj({ k: eins(...GESTEN), 'p?': zahl(0, 1), 'von?': zahl(0, 24), 'bis?': zahl(0, 24), 'wetter?': eins('trocken', 'regen', 'heiss', 'kalt'), 'ort?': eins('beet', 'baum', 'schuppen', 'sitz') }), 2), t: 'Leerlauf-Gesten mit Gewicht `p`, Uhrzeit `von`/`bis`, Wetter und Ort. Handy (`phone`) nur in der Gegenwart (E10)' },
   pause: { g: 'Figur', pf: 'live', eigen: 1, f: obj({ n: P.text, kopf: P.text, ort: liste(P.text, 1), heiss: liste(P.text, 1), regen: liste(P.text, 1), schatten: zahl(10, 45), dauer: spanne(5, 300), essen: liste(P.text, 1), trinken: liste(P.text, 1), sprueche: liste(P.text, 3) }), t: 'Pause: Orte, Essen und Trinken (`RASTDRAW`), Dauer, Sprüche' },
   // Bauten und Ausstattung
   shed: { g: 'Bauten', pf: 'live', eigen: 1, f: obj({ wall: liste(P.text, 1), roof: liste(P.text, 1), cover: liste(P.text, 1), door: liste(P.text, 1), win: liste(P.text, 1), col: werte(liste((c) => (c === null ? '' : P.farbe(c)), 1)), 'kit?': (v) => P.text(v.wall) }), t: 'Baukasten der Hütte: erlaubte Teile, Farben, Startbau `kit`' },
