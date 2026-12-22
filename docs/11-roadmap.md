@@ -1,12 +1,12 @@
 # 11 – Roadmap (Gesamtplan & aktueller Stand)
 
-**Stand: 22. Dezember 2026** · **`v0.28`** (**Etappe 6 – Japan/Tōhoku** live; danach UI v2, Bug-Batch 1 & 2, basis20-Palette).
+**Stand: 22. Dezember 2026** · **`v0.29`** (**Etappe F0** live: acht Fehler aus der Sammlung vom 22.12.; davor Etappe 6 – Japan/Tōhoku).
 
 > **Kurzüberblick – wo stehen wir gerade?**
 > - **✅ Fertig (`v0.19`–`v0.21`):** Süddeutschland in der Hybrid-Optik, Review-Wellen 1–4, Etappe 3c (Bézier-Gärtnerin & Papier-Puppen-Tiere), **Etappe 4** (D3 Weltkarte & „Meine Gärten“, R8 Freischaltung & Naturbuch, A3 Deko-Katalog) und **B1-Grundlagen** (R4b, R4c, endliche Zisterne).
 > - **✅ Fertig (`v0.22`–`v0.25`, Etappe 5):** **Ligurien (`Liguria`)** voll lokalisiert, eigener Startgarten, Flora/Fauna, Zisterne, Pergola, Mokka-Pause.
 > - **✅ Fertig (`v0.26`–`v0.28`, Etappe 6):** regionale Musik & Vogelrufe, **Japan/Tōhoku (`東北`)** live (Morioka/Sendai/Yamagata, Kaki/Yuzu/Ume, 100 % japanische Sprechblasen); danach UI-Reorganisation v2, Bug-Batch 1 & 2, basis20-Palette.
-> - **⏭️ Als Nächstes: Etappe F – Fundament & Sammlung (22.12.)**, siehe eigener Abschnitt unten (**E20–E24**). **Neue Regionen ruhen, bis F abgeschlossen ist.**
+> - **⏭️ Als Nächstes: Etappe F – Fundament & Sammlung (22.12.)**, siehe eigener Abschnitt unten (**E20–E25**). F0 ist erledigt, es folgt **F0b (Bugs aus Runde 2)**. **Neue Regionen ruhen, bis F abgeschlossen ist.**
 > - **⏳ Danach:** **Island (Etappe 7)** → New York → Levante.
 
 Diese Roadmap löst `09-roadmap.md` als Arbeitsplan ab. `09`, `10`, `12` und `13` bleiben als Nachschlagewerk für Details, Quellen und Reviews.
@@ -29,7 +29,7 @@ Grundsatz (**E6**): **erst Fixes, dann Tutorial, dann Stil, dann Weltkarte, dann
 | **4** | ✅ Erledigt | **D3 Weltkarte & „Meine Gärten“**, **R8** (Freischaltung, Herkunft, Ziel-Arten, Naturbuch), **A3 Deko-Katalog** | Umgesetzt als **`v0.21`** (21.12., `12c-frei.js`, `85m-deko.js`, `85n-weltkarte.js`, `88c-naturbuch.js`) |
 | **5** | ✅ Erledigt | **Ligurien** als volles Paket (inkl. B1 R4b/R4c/Zisterne, Imperia, italienische Sprechblasen, Mokka-Pause, 9 Rezepte, Deko) | Umgesetzt als **`v0.22`–`v0.25`** (21.12., auf Weltkarte spielbar) |
 | **6** | ✅ Erledigt | **Japan (Tōhoku)** als volles Paket, dazu regionale Musik/Vogelrufe, UI v2, Bug-Batch 1 & 2, basis20-Palette | Umgesetzt als **`v0.26`–`v0.28`** (21.12.) |
-| **F** | ⏭️ **Als Nächstes: F1** | **Fundament & Sammlung** (37 Punkte vom 22.12.): F0 Bugs ✅ (`v0.29`) → F1 Regelwerk → F2 Maßstab/Raster → F3 Palette → F4 Kataloge → F5 Ligurien/Japan nachschärfen ∥ F6 Mechanik-Tiefe → F7 UI-Runde | Abschnitt „Etappe F“ unten, Entscheidungen **E20–E24** |
+| **F** | ⏭️ **Als Nächstes: F0b** | **Fundament & Sammlung** (37 Punkte vom 22.12. und Runde 2): F0 Bugs ✅ (`v0.29`) → **F0b Bugs Runde 2** → F1 Regelwerk → F2 Maßstab/Raster → F3 Palette → F4 Kataloge → F5 Ligurien/Japan nachschärfen ∥ F6 Mechanik-Tiefe → F7 UI-Runde | Abschnitt „Etappe F“ unten, Entscheidungen **E20–E25** |
 | **7** | ⏳ Offen (nach F) | **Island** (Innenraum / Gewächshaus) → Veröffentlichung | Neue Technik: Klima unter Dach, Erdwärme, Kunstlicht |
 | **8** | ⏳ Offen | **New York, Community Garden** (1970er) | Form (Szenario vs. Region) vor Start klären |
 | **9** | ⏳ Offen | **Levante, Klostergarten** (Mittelalter) | Syrisch-orthodoxes Kloster; Dossier vorhanden (`docs/regionen/levante.txt`) |
@@ -41,10 +41,10 @@ Grundsatz (**E6**): **erst Fixes, dann Tutorial, dann Stil, dann Weltkarte, dann
 
 | Spur | Inhalt | Status |
 |---|---|---|
-| **A – Pflege** | A1 Bugs ✅ · A2 Standardwerte ✅ · A3 Deko-Katalog ✅ · A4 Wasser (Basis ✅, Ligurien/Japan ✅, Tiefe → **F6**) · A5 Pause (Süd/Ligurien/Japan ✅) · **neue Bugs → F0** | Rest in Etappe F |
+| **A – Pflege** | A1 Bugs ✅ · A2 Standardwerte ✅ · A3 Deko-Katalog ✅ · A4 Wasser (Basis ✅, Ligurien/Japan ✅, Tiefe → **F6**) · A5 Pause (Süd/Ligurien/Japan ✅) · **neue Bugs → F0 ✅, F0b** | Rest in Etappe F |
 | **B – Regionen** | R0–R8 ✅ · B1/B2 Ligurien & Japan ✅ (Nachschärfen → **F5**) · **F1 Regelwerk** ⏭️ · B3 Island ⏳ (nach F) · B4 Tropen/Später ⏳ | ruht bis F fertig |
 | **C – Spielgrafik** | C1–C3/3b/3c ✅ · **F2 Maßstab** · **F3 Palettensystem neu (inkl. abstraktem Modus)** · **F4 Kataloge** ⏭️ | Neubau des Farbsystems |
-| **D – Bedienung** | D1–D4 ✅ · **F7 UI-Runde (D5: Icons, Benachrichtigungen, Autonomie-Regler)** ⏳ | nach F3/F4 (E17) |
+| **D – Bedienung** | D1–D4 ✅ · **F7 UI-Runde (D5: Gartenbuch, Planen neu, Icons, Benachrichtigungen, Autonomie-Regler)** ⏳ | nach F3/F4 (E17) |
 
 Die Simulation einer Region (Klima, Kulturen, Tiere) hängt nicht am Stil. Sie kann unabhängig davon vorbereitet werden (B1). Das Tutorial verweist nur auf **Kennungen von Funktionen** („säen“, „gießen“), nicht auf feste Knöpfe.
 
@@ -52,11 +52,12 @@ Die Simulation einer Region (Klima, Kulturen, Tiere) hängt nicht am Stil. Sie k
 
 ## Etappe F – Fundament & Sammlung (⏭️ als Nächstes, beschlossen 22.12.)
 
-> Grundlage: Sammlung von 37 Bugs und Verbesserungen vom 22.12. Viele zeigen, dass Maßstab, Palette, die Grenze zwischen global und regional sowie die Kataloge noch nicht für viele Regionen tragen. Deshalb gilt **E20: erst das Fundament, dann neue Regionen**. Island, New York und Levante entstehen danach direkt auf dem neuen Fundament. Die Nummern `#n` verweisen auf die Sammlung.
+> Grundlage: Sammlung von 37 Bugs und Verbesserungen vom 22.12. Viele zeigen, dass Maßstab, Palette, die Grenze zwischen global und regional sowie die Kataloge noch nicht für viele Regionen tragen. Deshalb gilt **E20: erst das Fundament, dann neue Regionen**. Island, New York und Levante entstehen danach direkt auf dem neuen Fundament. Die Nummern `#n` verweisen auf die Sammlung, `R2-x.y` auf die **Runde 2** (`docs/auftraege/runde-2-spezifikation.txt`). Doppeltes ist zusammengelegt, jeder Punkt steht an genau einer Stelle (Tabelle am Ende des Abschnitts).
 
 ```mermaid
 flowchart LR
-  F0["F0 Bugs ✅"] --> F1["F1 Regelwerk"]
+  F0["F0 Bugs ✅"] --> F0b["F0b Bugs Runde 2"]
+  F0b --> F1["F1 Regelwerk"]
   F1 --> F2["F2 Maßstab & Raster"]
   F2 --> F3["F3 Palettensystem"]
   F3 --> F4["F4 Kataloge"]
@@ -80,8 +81,20 @@ Je Punkt ein Test in `tests/f0.spec.js`. Regionsfelder neu: `REG.view.az` (Start
 | 29a | In Ligurien wird gemäht, obwohl es keinen Rasen gibt | Sofort: Mähen und Schnittgut nur, wenn die Region Rasen hat (Regionsflag) |
 | 3 | Startkamera blickt von hinten über das Haus | Startposition je Region mit bester Sicht auf den Garten; freies Wechseln bleibt |
 
+### F0b – Bugs aus Runde 2 (klein, ⏭️ als Nächstes)
+Nur Fehler, die F1–F4 nicht ohnehin neu bauen. Gebündelt nach Codestelle, je Punkt ein Test.
+| Paket | Punkte | Lösungsrichtung |
+|---|---|---|
+| **Tiere in Bewegung** | R2-2.4 Hund gleitet in Rückenlage weg · R2-2.6 Vögel fliegen durch den Schuppen · R2-2.7 Vögel ignorieren die Katze | Losgehen erst nach dem Aufstehen; Flugwege um Gebäude und große Objekte herum; Auffliegen, wenn die Katze nah kommt. 2.6 und 2.7 teilen sich die Vogel-Bewegung |
+| **Bauen und Versetzen** | R2-4.2 schwebende Bank, Reste der Platzmarkierung · R2-4.3 Umbau-Fenster schließt nach „Bauen“, Baugerüst in richtiger Größe, Kiste wandert mit dem Schuppen · R2-4.4 doppelte Farben im Schuppen-Menü | Höhe beim Absetzen aus dem Boden; Erntekiste (`85-spass.js`) an den Schuppen koppeln; Farben beim Anzeigen zusammenfassen, dann hält es auch mit der Palette aus F3. Rückgängig nach dem Abbauen (R2-4.5) gibt es für Deko schon: hier nur prüfen, dass Höhe und Platz stimmen |
+| **Figur bei Regen und Arbeit** | R2-1.5 Kapuze · aus F0 offen: Arm hält Schirm und Mäher nicht, kleine Gesten (Handy, Strecken) fehlen an der neuen Figur | Kapuze an Kopf, Haar und Kragen anpassen; die neue Figur wertet `ex.hold` und die Gesten noch nicht aus. Voraussetzung für R2-5.1 in F4 |
+| **Augen bei dunkler Haut** | R2-1.3 | Augenweiß und Linien auf den Hautton abstimmen, über alle Hauttöne prüfen |
+| **Kranker Apfelbaum** | R2-3.5 | Die Meldung führt zu den Handgriffen, die es schon gibt (Laub rechen, Schnitt, resistente Sorte), oder sagt klar, warum gerade nichts geht. Neue Heilmechanik nicht hier, sondern in F6 (#5) |
+| **Texte** | R2-6.3 | Deutscher Satz beim Streicheln der eigenen Katze steht fest im Code (`67-haustiere.js`): ins Regionspaket, dazu alle Sprechblasen auf feste Texte prüfen und in `check-regions.js` absichern. Der Tippfehler „Schirm“ ließ sich im Code nicht finden, im Spiel nachsehen |
+
 ### F1 – Regelwerk global ↔ regional (#28)
 - Ein verbindliches Dokument plus Schema: **globale Mechanik** (Wasserhaushalt, Kompost, Unkraut, Rasen, Strom, Ranken), **regionaler Inhalt** (Palette, Hütte, Tank, Kompost-Variante, Pause, Pflanzen, Kleidung) und **regionale Schalter/Profile** (`lawn`, `power`, `water`, Gelände, Startkamera, Grundstücksgröße).
+- Neue Felder für Runde 2, damit F4 sie nur noch füllt: **Namenslisten** für Figur und Tiere (R2-1.7, R2-2.3), **erlaubte Haus- und Besuchstiere** (R2-2.2), **Leerlauf-Gesten je Region und Zeit** (R2-5.1), **Ankerpunkte** für Lichterketten an Bauten (R2-4.6), **Regeln für Startgärten** (R2-4.1).
 - `tests/check-regions.js` und `tools/region-db.js` prüfen das Schema, damit Agents Regionen selbstständig und vollständig anlegen können.
 - Wird mit `docs/regionen/CHECKLIST.md` zusammengeführt.
 
@@ -89,6 +102,8 @@ Je Punkt ein Test in `tests/f0.spec.js`. Regionsfelder neu: `REG.view.az` (Start
 - **Das Modell wird umgestellt, nicht nur die Darstellung:** Die Einheiten werden neu definiert, die Figur misst etwa 1,70 m, Möbel, Bank, Hütten, Beete und Bäume werden real bemaßt.
 - Feineres Beet-Raster für engere und variablere Pflanzabstände.
 - **Pflicht:** Migration alter Spielstände. `LOCS` wird nicht umsortiert. Der Vergleichsstand `tests/vergleich-sued.json` wird **bewusst neu erzeugt und begründet** (die Abweichung wird im Commit dokumentiert); vorher und nachher wird verglichen, ob Erträge und Wasserhaushalt plausibel bleiben.
+- **Eigene Sitzhaltung** (R2-5.3, Rest von #37): Beinwinkel und Sitzhöhe passend zu Bank und Stuhl, saubere Übergänge. Erst mit den neuen Maßen, sonst wird sie zweimal gebaut.
+- **Vögel nach echten Maßen** (R2-2.5): Rumpf, Flügel und Schnabel getrennt, große Arten schlanker und in der Größe begrenzt (Krähe in Japan). **Hunde nur noch in einer Größe** (Teil von R2-2.2).
 - Vor F4, damit Assets nicht zweimal gebaut werden.
 
 ### F3 – Palettensystem neu (#1, #2, #33, Farbteil von #35) – E23
@@ -97,6 +112,7 @@ Je Punkt ein Test in `tests/f0.spec.js`. Regionsfelder neu: `REG.view.az` (Start
 - **Horizont:** eine passende Farbe aus der Regionspalette statt des zweifarbigen Fake-Horizonts (#2).
 - **Die Oberfläche erbt die Palette** (#33) mit Kontrastprüfung. Das löst E17 ein.
 - **Abstrakter Modus wird eingebaut** (neben dem darstellenden), wählbar in „Darstellung“.
+- Kleidung bekommt je Kategorie **etwa 6 Farben** aus der Regionspalette (Farbteil von R2-1.2); Halsbänder folgen der Oberteilfarbe (R2-2.1). Doppelte Farben schließt das System aus (R2-4.4).
 - `ownLook` und `STYLE.paletteUser` bleiben bestehen, genauso `00l-paletten-labor.js` und basis20 als Werkzeug.
 
 ### F4 – Asset-Kataloge (E18 weitergeführt)
@@ -107,7 +123,10 @@ Jede Region hat einen Standardeintrag, alle Einträge sind in anderen Regionen f
 | 15, 10 | **Regenwassertanks:** IBC-Container (Süd, optional Ligurien), offene Betonring-Zisterne ~2 m (Ligurien, vorher recherchieren), schmale Amamizu-Tanks am Fallrohr (Japan) – verknüpft mit A4 |
 | 34a | **Kompost-Optik:** regionale Varianten (Lattensilo, Drahtgitter, Thermo, Erdmiete, Bokashi, Wurmkiste) |
 | 6 | **Monobloc-Stuhl** detailtreu als klare Referenz |
-| 7 | **Accessoires & Kleidung** regional ohne Klischees, z. B. Regenkleidung (`PUP_KAT`, R8) |
+| 7, R2-1.1, 1.2, 1.4, 1.6, 1.7 | **Figur und Editor in einem Zug** (`PUP_KAT`, R8): Kleidung regional ohne Klischees, z. B. Regenkleidung; Oberteile in zwei Schichten (Hemd plus Jacke, Mantel oder Weste); fünf neue Gesichter. Im Editor: „Zurück“ und „Würfeln“ klar unterscheidbar, richtige Ausschnitte für Oberteile und Schuhe, mehr Zoom am Kopf, Würfel für Zufallsnamen passend zu Region und Zeit |
+| R2-2.1, 2.2, 2.3 | **Haus- und Besuchstiere:** regionale Arten (z. B. Landschildkröte in Ligurien), Halsbänder, nur noch **eine eigene Katze**; Namen in Japan mit leisen Ghibli-Anspielungen (Jiji, Muta, Baron, Yakul, Heen …). Alte Spielstände mit zwei Katzen oder Hundegröße müssen weiter laden |
+| R2-5.1, 5.2 | **Gesten und Sitzplätze:** Leerlauf passend zu Ort, Wetter, Region und Zeit (E10: Handy nur in Süddeutschland 2020; sonst Buch, Notizblock, Werkzeug prüfen, Blick in die Ferne). Bank und Stuhl antippen: „Hier hinsetzen“ |
+| R2-4.6 | **Lichterketten:** Ankerpunkte an Pergola, Mauer, Pfosten und Dach statt nur Schuppen und nächstem Baum; Ziel wählen mit Vorschau vor dem Bestätigen; Länge und Durchhang begrenzen, doppelte Menüwege weg |
 | 4 | **Baumkronen** je Art mit klarer Kontur (Marone, Zitrone, Nadelbäume …), keine Blobs, keine Einzelblätter |
 
 ### F5 – Ligurien und Japan nachschärfen
@@ -132,26 +151,33 @@ Jede Region hat einen Standardeintrag, alle Einträge sind in anderen Regionen f
 | 4 | 19, 20 | **Strom:** Zweck und Tiefe klären, regionale Profile (ohne Startstrom mit Nachrüstung, ohne Solar, mit festem Anschluss); **Solarertrag** wissenschaftlich aus Neigung und Ausrichtung je Dachtyp (PVGIS) | 09: 6.5 |
 | 5 | 23 | **Rankhilfen** (Bambus, Spalier, Pyramide, Spiralstab) und **Ranken als Mechanik** (mehr Ertrag beim Hochwachsen; Melone, Trompetenzucchini, Bohne, Tomate; regionale Techniken) | 09: 9.1 |
 | 6 | 16 | **Ernteverarbeitung und Kochen**, regional gestaffelt (Süd noch nicht, Ligurien Sonnentrocknen, Japan Trocknen auf dem Porch) | B2 Vorräte |
-| 7 | 17 | **Grundstückserweiterung** nach einer Saison (etwa +50 %) | neu |
+| 7 | 17, R2-4.1 | **Grundstück:** Startgärten nach Regeln erzeugt statt fest gebaut, mit „Neu würfeln“ beim Zurücksetzen; Erweiterung nach einer Saison (etwa +50 %). Beides nutzt dieselben Platzregeln (F1, Raster aus F2). Die Tests behalten ihren festen Garten | neu |
 | 8 | 24 | **Pflanzen-Transfer** zwischen klimatisch passenden Regionen | R8 |
 | 9 | 5 | **Baumschnitt:** abstrahierte, fachlich korrekte Aststruktur, Schnitt per Maus, der sichtbar am Baum bleibt | 07 |
 
 ### F7 – UI-Runde (D5, nach F3/F4 gemäß E17)
-- #26 Weniger Text, eindeutige Icons mit Tooltips, eine Lösung für Mobile ohne Hover (Long-Press oder Legende).
-- #32 Ein **einheitliches Benachrichtigungskonzept**: Toast, Seitenkarte, Auto-Schließen; standardmäßig nicht modal; Popups allgemein zurückhaltender.
-- #25 Moduswechsel vereinfachen.
-- #27 **Autonomie-Regler mit 4 Stufen** (volle Autonomie bzw. Bildschirmschoner, Instandhaltung, selbst gärtnern, selbst planen). Klärt, ob die Figur im Zuschauen-Modus selbst baut und entscheidet; erweitert D1.
-- Abnahme der UI-Farben aus F3 (#33).
+In dieser Reihenfolge, weil Gartenbuch und Meldungen den Rahmen für den Rest setzen:
+1. **Gartenbuch** (R2-3.1, 3.2, 1.8): Das Naturbuch wird zum zentralen Buch mit recherchierten Inhalten zu Pflanzen, Tieren und Rezepten, Weltkarte (D3) und Kalender. Dazu ein **Freundschaftsbuch** mit allen bisherigen Figuren zum Weiterspielen (neu: das Profil muss mehrere Figuren speichern).
+2. **Schnellzugriff und Tooltips** (#26, R2-1.8, 6.1): weniger Text, eindeutige Icons, eine feste Leiste mit Gartenbuch und „Figur ändern“; Icons unten links auf Verständlichkeit prüfen. Einheitliche Tooltips am Rechner, eine Lösung für das Handy ohne Hover (langes Drücken oder Legende). Menütexte bleiben Deutsch (E7).
+3. **Meldungen und Fenster** (#32, R2-6.2): ein Konzept für Toast, Seitenkarte und Auto-Schließen, standardmäßig nicht modal. Alle Fenster durchgehen: nur ein Knopf zum Schließen, Abbrechen klar von Bestätigen getrennt; „Während du weg warst“ verliert den doppelten Knopf.
+4. **Aufgabenkarten** (R2-3.3): die ganze Karte ist der Knopf, „?“ öffnet eine kurze Erklärung; eigene Knöpfe nur, wo es wirklich mehrere Ziele gibt.
+5. **Planen neu ordnen** (R2-3.4): Fläche → Kultur oder Maßnahme → Zeitpunkt. Fruchtfolge, Licht, Wasser, Boden und Abstände bleiben als kompakte Anzeigen; Pläne erscheinen im Kalender des Gartenbuchs. Vorher als Entwurf vorlegen (E12).
+6. **Bau-Katalog flacher** (R2-4.5): Direktzugriff, Suche oder Filter statt Schuppen → Bauoptionen → Gartenausstattung.
+7. **Modi und Kamera** (#25, #27, R2-5.4): Moduswechsel vereinfachen; **Autonomie-Regler mit 4 Stufen** (volle Autonomie bzw. Bildschirmschoner, Instandhaltung, selbst gärtnern, selbst planen), klärt auch, ob die Figur im Zuschauen-Modus selbst baut und entscheidet (erweitert D1). Klare Regel für die Kamera: Schwenken oder Zoomen pausiert das Folgen, Laufbefehl oder „Zentrieren“ nimmt es wieder auf.
+8. Abnahme der UI-Farben aus F3 (#33).
 
-### Zuordnung aller 37 Punkte
-| Welle | Punkte |
-|---|---|
-| F0 | 3, 25, 29a, 31, 32 (vorläufig), 35, 36, 37 |
-| F1–F3 | 1, 2, 21, 22, 28, 33 |
-| F4 | 4, 6, 7, 10, 14, 15, 34a |
-| F5 | 8, 9, 11, 12, 13, 29b |
-| F6 | 5, 16, 17, 18, 19, 20, 23, 24, 30, 34b |
-| F7 | 25 (UX), 26, 27, 32 (Konzept) |
+### Zuordnung aller Punkte
+| Welle | Sammlung (#) | Runde 2 (R2-) |
+|---|---|---|
+| F0 ✅ | 3, 25, 29a, 31, 32 (vorläufig), 35, 36, 37 | – |
+| F0b | – | 1.3, 1.5, 2.4, 2.6, 2.7, 3.5, 4.2, 4.3, 4.4, 6.3 |
+| F1–F3 | 1, 2, 21, 22, 28, 33 | 2.5, 5.3, dazu 1.2 (Farben), 2.2 (Hundegröße) |
+| F4 | 4, 6, 7, 10, 14, 15, 34a | 1.1, 1.2, 1.4, 1.6, 1.7, 2.1, 2.2, 2.3, 4.6, 5.1, 5.2 |
+| F5 | 8, 9, 11, 12, 13, 29b | – |
+| F6 | 5, 16, 17, 18, 19, 20, 23, 24, 30, 34b | 4.1 |
+| F7 | 25 (UX), 26, 27, 32 (Konzept) | 1.8, 3.1, 3.2, 3.3, 3.4, 4.5, 5.4, 6.1, 6.2 |
+
+Zusammengelegt, weil doppelt: R2-6.1 mit #26 · R2-6.2 mit #32 · R2-1.2 und 1.5 mit #7 · R2-5.3 mit #37 · R2-4.1 mit #17 · R2-1.8 mit 3.2.
 
 Jede Welle wird einzeln veröffentlicht (Build, `check-regions.js`, Playwright grün; `region-db.js --embed` aktualisiert).
 
@@ -588,6 +614,7 @@ Schrittweise Einführung, die Funktionen nach und nach erklärt **und freischalt
 | **E22** | Maßstab (22.12.) | **Das Modell wird umgestellt**, nicht nur die Darstellung (Figur ~1,70 m, reale Maße, feineres Raster). Spielstände werden migriert; `tests/vergleich-sued.json` wird bewusst neu erzeugt und begründet. `LOCS` bleibt unverändert. |
 | **E23** | Abstrakter Modus (22.12.) | **Wird eingebaut** als Teil des neuen Palettensystems (F3), wählbar neben dem darstellenden Modus. |
 | **E24** | Roadmap-Pflege (22.12.) | Stand auf `v0.28` korrigiert (Etappen 5 und 6 erledigt); die Sammlung vom 22.12. ist als Etappe F eingeplant. |
+| **E25** | Runde 2 (22.12.) | In Etappe F eingearbeitet, keine eigene Etappe: Fehler als **F0b** vor F1, der Rest bei den Wellen, die dieselben Stellen ohnehin umbauen. |
 
 ---
 
@@ -596,4 +623,4 @@ Schrittweise Einführung, die Funktionen nach und nach erklärt **und freischalt
 - Simulation: **Vergleichsstand Süddeutschland** muss gleich bleiben (`tests/vergleich-sued.json`).
 - Grafik: `klassisch` wird per Tag `archive/klassisch` archiviert (**E15**); geprüft wird über Vorher-Nachher-Screenshots der aktiven Hybrid-Welt (Sonne, Abend, Nacht, Regen, Winter; Desktop & Handy) und die Testreihe.
 - Gut beschriebene Pakete gehen an Sonnet. Opus schreibt die Aufträge, prüft (Build, Vergleich, volle Testreihe, Screenshots) und pusht.
-- Nie zwei Testläufe gleichzeitig (gemeinsamer Port 4173).
+- Zwei Testläufe gleichzeitig nur mit eigenem Port (`PW_PORT`) und eigener Arbeitskopie. Rechentests laufen ohne Browser (`tests/README.md`).
