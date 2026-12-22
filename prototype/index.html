@@ -10082,7 +10082,7 @@ const figTick = (t, dt) => {
   const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), fwd = new THREE.Vector3(-camDir(st.az, st.el).x, 0, -camDir(st.az, st.el).z).normalize();
   let moving = false;
   if (FIG.path.length) {
-    const [tx, tz] = FIG.path[0], dx = tx - FIG.x, dz = tz - FIG.z, dist = Math.hypot(dx, dz), step = (FIG.slow ? 0.75 : FIG.mow && FIG.carry === 'maeher' ? 1.8 : 1.6) * dt;
+    const [tx, tz] = FIG.path[0], dx = tx - FIG.x, dz = tz - FIG.z, dist = Math.hypot(dx, dz), step = (FIG.slow ? 1.1 : FIG.mow && FIG.carry === 'maeher' ? 2.6 : 2.3) * dt;
     if (dist <= step) { FIG.x = tx; FIG.z = tz; FIG.path.shift(); } else { FIG.x += dx / dist * step; FIG.z += dz / dist * step; }
     const sx = dx * right.x + dz * right.z, sz = dx * fwd.x + dz * fwd.z;
     if (Math.abs(sx) > 0.02) FIG.face = sx > 0 ? 1 : -1; FIG.back = sz > Math.abs(sx) * 0.6; moving = true; FIG.dir = Math.atan2(dz, dx);

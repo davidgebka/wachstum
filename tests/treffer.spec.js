@@ -161,6 +161,7 @@ test('Tier: großer Radius nur als Rückfall, genauer Treffer vorne', async ({ p
   const r = await page.evaluate(() => window.__api.tx((o) => {
     const B = o.BIRDS[0], b = o.BEDS[2], c = b.cells[8], ppm = o.curPPM();
     o.tapList().forEach(([m]) => { m.visible = false; });
+    o.scene.updateMatrixWorld(true); // die Bildschleife steht: Lage aller Körper vor der Suche selbst nachziehen
     // Amsel auf freiem Rasen (Stelle gesucht: ringsum nichts), knapp neben ihrer Fläche: Rückfall, weil dort nichts anderes ist
     let sp = null;
     for (let x = -4; x <= 4 && !sp; x += 0.25) for (let z = -1.5; z <= 2.6 && !sp; z += 0.25) { const [px, py] = o.proj(x, 0.1, z); let frei = true; for (let dx = -20; dx <= 80; dx += 10) for (let dy = -25; dy <= 10; dy += 10) if (o.hitAt(px + dx, py + dy)) frei = false; if (frei) sp = [x, z]; }
