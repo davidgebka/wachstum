@@ -30,7 +30,7 @@ REGDEF.jp = (S) => ({
     ],
     shed: {
       x: -9.65, z: -0.2, // fest am Haus (schuppenAnsHaus)
-      kit: { size: 'mittel', wall: 'holz', roof: 'pult', cover: 'kawara', door: 'einfach', win: 'kein', col: { wall: '#d9ccb0', roof: '#3d6597', door: '#543222', frame: '#543222' }, solar: 0 }
+      kit: { size: 'mittel', wall: 'holz', roof: 'pult', cover: 'kawara', door: 'einfach', win: 'kein', col: { wall: TOPF.sand, roof: TOPF.schieferblau, door: TOPF.dunkelholz, frame: TOPF.dunkelholz }, solar: 0 }
     },
     heap: { x: -7.35, z: 3.3 },
     paths: [
@@ -144,12 +144,12 @@ REGDEF.jp = (S) => ({
   shed: {
     wall: ['holz'], roof: ['pult'], cover: ['kawara', 'holz', 'well', 'trapez'], door: ['einfach', 'doppel'], win: ['kein', 'klein', 'gross'],
     col: {
-      wall: ['#d9ccb0', '#b8784e', '#543222', null],
-      roof: ['#3d6597', '#543222', null],
-      door: ['#543222', '#b8784e', '#2b2422'],
-      frame: ['#543222', '#b8784e', '#2b2422']
+      wall: [TOPF.sand, TOPF.bronze, TOPF.dunkelholz, null],
+      roof: [TOPF.schieferblau, TOPF.dunkelholz, null],
+      door: [TOPF.dunkelholz, TOPF.bronze, TOPF.kohle],
+      frame: [TOPF.dunkelholz, TOPF.bronze, TOPF.kohle]
     },
-    kit: { wall: 'holz', roof: 'pult', cover: 'kawara', door: 'einfach', win: 'kein', col: { wall: '#d9ccb0', roof: '#3d6597', door: '#543222', frame: '#543222' } }
+    kit: { wall: 'holz', roof: 'pult', cover: 'kawara', door: 'einfach', win: 'kein', col: { wall: TOPF.sand, roof: TOPF.schieferblau, door: TOPF.dunkelholz, frame: TOPF.dunkelholz } }
   },
   view: { az: 135 }, // Startkamera: Blickrichtung mit freier Sicht auf die Beete
   edge: 'keine',
@@ -169,28 +169,28 @@ REGDEF.jp = (S) => ({
       boots: ['waldgruen', 'ocker', 'holz', 'tinte', 'zinnober', 'indigo'],
     },
   },
-  ground: { soil: ['#543222', '#8c5432'], path: '#9a9690', lawn: { win: '#9a9690', spr: '#9ec466', sum: '#6bb340', dry: '#9ec466', aut: '#9a9690', side: '#3d862c' } },
+  ground: { soil: [TOPF.dunkelholz, TOPF.holz], path: TOPF.schiefer, lawn: { win: TOPF.schiefer, spr: TOPF.maigruen, sum: TOPF.blattgruen, dry: TOPF.maigruen, aut: TOPF.schiefer, side: TOPF.waldgruen } },
   scene: {
-    sky: ['#e8ecee', '#2b2422'], hemi: ['#e8ecee', '#9a9690'], sun: '#f5ebd2', hill: ['#3d862c', '#2b2422'], haze: '#e8ecee',
+    sky: [TOPF.schnee, TOPF.kohle], hemi: [TOPF.schnee, TOPF.schiefer], sun: TOPF.papier, hill: [TOPF.waldgruen, TOPF.kohle], haze: TOPF.schnee,
     hills: [
-      { d: 'M0 174 Q140 128 290 150 Q450 112 610 142 Q790 98 1000 138 L1000 300 L0 300 Z', fill: '#9ec466', eve: '#2b2422', win: '#d9ccb0', rain: '#9a9690' },
-      { d: 'M0 202 Q180 156 370 182 Q570 138 760 170 Q890 148 1000 168 L1000 300 L0 300 Z', fill: '#9a9690', eve: '#2b2422', win: '#d9ccb0', rain: '#9a9690' },
-      { d: 'M0 232 Q210 198 440 218 Q680 188 1000 214 L1000 300 L0 300 Z', fill: '#3d862c', eve: '#1c1716', win: '#9a9690', rain: '#3d6597' },
+      { d: 'M0 174 Q140 128 290 150 Q450 112 610 142 Q790 98 1000 138 L1000 300 L0 300 Z', fill: TOPF.maigruen, eve: TOPF.kohle, win: TOPF.sand, rain: TOPF.schiefer },
+      { d: 'M0 202 Q180 156 370 182 Q570 138 760 170 Q890 148 1000 168 L1000 300 L0 300 Z', fill: TOPF.schiefer, eve: TOPF.kohle, win: TOPF.sand, rain: TOPF.schiefer },
+      { d: 'M0 232 Q210 198 440 218 Q680 188 1000 214 L1000 300 L0 300 Z', fill: TOPF.waldgruen, eve: TOPF.tinte, win: TOPF.schiefer, rain: TOPF.schieferblau },
     ],
   },
-  props: { barrel: '#3d6597', scareCoats: ['#2b2422', '#3d6597', '#b8784e'], scareHats: ['#f0c49b', '#3d6597'] },
+  props: { barrel: TOPF.schieferblau, scareCoats: [TOPF.kohle, TOPF.schieferblau, TOPF.bronze], scareHats: [TOPF.stroh, TOPF.schieferblau] },
   era: '1980s',
   monobloc: true,
   hedges: ['kamelie', 'tee', 'azalee'],
   well: 'ido',
   deko: {
-    plastikstuhl: { n: 'Klappstuhl', c: '#3d6597', c2: '#543222' },
-    monobloc: { n: 'Monobloc-Stuhl', c: '#e8ecee', c2: '#d9ccb0' },
-    holzbank: { n: 'Holzbank (Engawa)', c: '#8c5432', c2: '#543222' },
-    metalltisch: { n: 'Teetisch', c: '#8c5432', c2: '#543222' },
-    dusche: { n: 'Gartenbrause', c: '#9a9690', c2: '#3d6597' },
-    regal: { n: 'Zedern-Bambus-Regal', c: '#8c5432', c2: '#9a9690' },
-    brunnen: { n: 'Holzbrunnen (Ido)', c: '#543222', c2: '#543222' }
+    plastikstuhl: { n: 'Klappstuhl', c: TOPF.schieferblau, c2: TOPF.dunkelholz },
+    monobloc: { n: 'Monobloc-Stuhl', c: TOPF.schnee, c2: TOPF.sand },
+    holzbank: { n: 'Holzbank (Engawa)', c: TOPF.holz, c2: TOPF.dunkelholz },
+    metalltisch: { n: 'Teetisch', c: TOPF.holz, c2: TOPF.dunkelholz },
+    dusche: { n: 'Gartenbrause', c: TOPF.schiefer, c2: TOPF.schieferblau },
+    regal: { n: 'Zedern-Bambus-Regal', c: TOPF.holz, c2: TOPF.schiefer },
+    brunnen: { n: 'Holzbrunnen (Ido)', c: TOPF.dunkelholz, c2: TOPF.dunkelholz }
   },
   // Regionale Kleidung: Indigo-Noragi / Monpe mit Sugegasa-Riedhut (docs/regionen/tohoku.txt Abschnitt 11)
   // Woran Lichterketten hängen dürfen (85h-strom.js)

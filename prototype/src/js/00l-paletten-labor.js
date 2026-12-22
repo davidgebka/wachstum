@@ -16,50 +16,52 @@ STYLE.labor = {
   // Kanonische 20-Farben-Basispalette (Standard): alle Regionen & 3D-Bauten beziehen ihre Farben aus diesen 20 Tönen.
   basis20: {
     farben: [
-      { farbe: '#f5ebd2', info: 'Papier / Creme / Kalkstein hell: Wände, Wege, Weiß, Glas',
+      { farbe: TOPF.papier, info: 'Papier / Creme / Kalkstein hell: Wände, Wege, Weiß, Glas',
         rollen: 'C Wand Weg Weiss BlueteWeiss Papierkante RasenRand Glas' },
-      { farbe: '#d9ccb0', info: 'Kalkstein / Sand / Putz hell: Mauern, Steine, Trittplatten',
+      { farbe: TOPF.sand, info: 'Kalkstein / Sand / Putz hell: Mauern, Steine, Trittplatten',
         rollen: 'Stein Putz Kiesel' },
-      { farbe: '#9a9690', info: 'Schiefer / Metall / Stein mittel: Werkzeuge, Dächer, Steinstufen',
+      { farbe: TOPF.schiefer, info: 'Schiefer / Metall / Stein mittel: Werkzeuge, Dächer, Steinstufen',
         rollen: 'Grau Metall Schiefer' },
-      { farbe: '#2b2422', info: 'Helle Kohle / Trockene Erde / Dunkler Stein',
+      { farbe: TOPF.kohle, info: 'Helle Kohle / Trockene Erde / Dunkler Stein',
         rollen: 'ErdeTrocken SteinD MetallD' },
-      { farbe: '#1c1716', info: 'Tiefe Kohle-Tinte: Umrisse, nasse Erde, Nacht, Augen',
+      { farbe: TOPF.tinte, info: 'Tiefe Kohle-Tinte: Umrisse, nasse Erde, Nacht, Augen',
         rollen: 'K Erde Erde2 ErdeNass Nacht' },
-      { farbe: '#fae0c8', info: 'Haut 1 (sehr hell)',
+      { farbe: TOPF.creme, info: 'Haut 1 (sehr hell)',
         rollen: 'Haut1' },
-      { farbe: '#f0c49b', info: 'Haut 2 (hell, warm)',
+      { farbe: TOPF.stroh, info: 'Haut 2 (hell, warm)',
         rollen: 'S Haut2' },
-      { farbe: '#dba074', info: 'Haut 3 (mittelhell, golden)',
+      { farbe: TOPF.lehm, info: 'Haut 3 (mittelhell, golden)',
         rollen: 'Sd Haut3' },
-      { farbe: '#b8784e', info: 'Haut 4 (mittel, bronze)',
+      { farbe: TOPF.bronze, info: 'Haut 4 (mittel, bronze)',
         rollen: 'Haut4' },
-      { farbe: '#8c5432', info: 'Haut 5 / Holz / Leder: Stämme, Beeteinfassung, Fell',
+      { farbe: TOPF.holz, info: 'Haut 5 / Holz / Leder: Stämme, Beeteinfassung, Fell',
         rollen: 'B Holz HolzD HolzL Bh Haut5' },
-      { farbe: '#543222', info: 'Haut 6 (dunkel, Espresso) / Dunkelholz',
+      { farbe: TOPF.dunkelholz, info: 'Haut 6 (dunkel, Espresso) / Dunkelholz',
         rollen: 'Haut6 Dunkelholz' },
-      { farbe: '#d45c2a', info: 'Terrakotta / Dachziegel / Orange: Töpfe, Dächer, Möhren',
+      { farbe: TOPF.terrakotta, info: 'Terrakotta / Dachziegel / Orange: Töpfe, Dächer, Möhren',
         rollen: 'Or LaubHerbst2 FruchtOrange Terrakotta' },
-      { farbe: '#eb3626', info: 'Zinnoberrot: Dächer, Mohn, Früchte, Akzente',
+      { farbe: TOPF.zinnober, info: 'Zinnoberrot: Dächer, Mohn, Früchte, Akzente',
         rollen: 'R Dach DachZiegel FruchtRot BlueteRot Wein' },
-      { farbe: '#d98d96', info: 'Altrosa: Rasengrund, Wangen, zarte Blüten',
+      { farbe: TOPF.altrosa, info: 'Altrosa: Rasengrund, Wangen, zarte Blüten',
         rollen: 'Rasen RasenSommer P BlueteRosa' },
-      { farbe: '#f4c030', info: 'Ockergelb: Sonne, Stroh, Herbstlaub, Zitronen',
+      { farbe: TOPF.ocker, info: 'Ockergelb: Sonne, Stroh, Herbstlaub, Zitronen',
         rollen: 'Y FruchtGelb BlueteGelb LaubHerbst1 RasenHerbst RasenDuerr' },
-      { farbe: '#9ec466', info: 'Junges Laub / Frühjahrsrasen / Hellgrün',
+      { farbe: TOPF.maigruen, info: 'Junges Laub / Frühjahrsrasen / Hellgrün',
         rollen: 'RasenFruehling LaubJung Gf' },
-      { farbe: '#6bb340', info: 'Blattgrün / Gemüse / frische Kräuter',
+      { farbe: TOPF.blattgruen, info: 'Blattgrün / Gemüse / frische Kräuter',
         rollen: 'LaubL FruchtGruen Teal' },
-      { farbe: '#3d862c', info: 'Waldgrün / Baumkronen / Hecken / Oliven',
+      { farbe: TOPF.waldgruen, info: 'Waldgrün / Baumkronen / Hecken / Oliven',
         rollen: 'G Laub LaubD Oliv' },
-      { farbe: '#3d6597', info: 'Schieferblau: Wasser, Arbeitskleidung, blaue Blüten',
+      { farbe: TOPF.schieferblau, info: 'Schieferblau: Wasser, Arbeitskleidung, blaue Blüten',
         rollen: 'Bu Wasser WasserL Li BlueteLila BlueteBlau FruchtViolett' },
-      { farbe: '#e8ecee', info: 'Schnee / Frost / Heller Himmel',
+      { farbe: TOPF.schnee, info: 'Schnee / Frost / Heller Himmel',
         rollen: 'RasenWinter Himmel Schnee' },
     ],
+    // Haut kommt aus HAUT, nicht aus dem Topf (Rolle S = Haut 2, Sd = Haut 3)
     stufen: {
-      'Holz.l': '#d9ccb0', 'Holz.d': '#543222', 'Erde2': '#1c1716',
-      'SchattenTinte': '#1c1716', 'PflanzenSchatten': '#2b2422',
+      S: HAUT[1], Sd: HAUT[2], Haut1: HAUT[0], Haut2: HAUT[1], Haut3: HAUT[2], Haut4: HAUT[3], Haut5: HAUT[4], Haut6: HAUT[5],
+      'Holz.l': TOPF.sand, 'Holz.d': TOPF.dunkelholz, 'Erde2': TOPF.tinte,
+      'SchattenTinte': TOPF.tinte, 'PflanzenSchatten': TOPF.kohle,
     },
     effekte: {
       papierschnitt: { an: false, staerke: 0 },
@@ -145,25 +147,5 @@ STYLE.labor = {
   },
 };
 
-// ---------- Farbtopf (Etappe F3) ----------
-// Der eine globale, begrenzte Topf: die 20 Töne von basis20 und vier weitere. Jede Region zieht daraus etwa 10 Farben (Feld „farben“ im Paket, 15b-regionspalette.js).
-STYLE.topf = {
-  papier: '#f5ebd2', sand: '#d9ccb0', schiefer: '#9a9690', kohle: '#2b2422', tinte: '#1c1716',
-  creme: '#fae0c8', stroh: '#f0c49b', lehm: '#dba074', bronze: '#b8784e', holz: '#8c5432', dunkelholz: '#543222',
-  terrakotta: '#d45c2a', zinnober: '#eb3626', altrosa: '#d98d96', ocker: '#f4c030',
-  maigruen: '#9ec466', blattgruen: '#6bb340', waldgruen: '#3d862c', schieferblau: '#3d6597', schnee: '#e8ecee',
-  oliv: '#8b9440', meer: '#6fb0b5', indigo: '#2a4468', kirschbluete: '#f0c9c6',
-};
-// Fehlt eine Topffarbe in der Region, springt die erste vorhandene aus dieser Reihe ein; sonst die nächstliegende.
-STYLE.topfErsatz = {
-  sand: 'papier', schiefer: 'sand papier', kohle: 'tinte', creme: 'papier', stroh: 'sand lehm papier', schnee: 'papier',
-  lehm: 'bronze holz dunkelholz terrakotta', bronze: 'holz dunkelholz lehm terrakotta tinte', holz: 'dunkelholz tinte', dunkelholz: 'holz tinte',
-  terrakotta: 'zinnober', zinnober: 'terrakotta', altrosa: 'kirschbluete lehm terrakotta', kirschbluete: 'altrosa lehm papier', ocker: 'lehm kirschbluete',
-  maigruen: 'oliv blattgruen waldgruen', blattgruen: 'maigruen oliv waldgruen', waldgruen: 'blattgruen oliv', oliv: 'waldgruen maigruen',
-  schieferblau: 'indigo meer', indigo: 'schieferblau meer tinte', meer: 'schieferblau indigo',
-};
-// Überdruck über alles (Etappe F3): Farbe und Deckkraft je Jahreszeit (Tag im Jahr, dazwischen fließend); Tageszeit wird addiert
-STYLE.ueberdruck = {
-  jahr: [[15, '#d5d8d8', 0.17], [115, '#cfe8a4', 0.12], [200, '#fbe88c', 0.12], [300, '#a39f98', 0.15]],
-  tief: [0.07, 0.03, 0], abend: [0, 0.008, 0.035],
-};
+// Farbtopf, Ersatzreihen und Überdruck: Werte in 00-farbtopf.js
+STYLE.topf = TOPF; STYLE.topfErsatz = TOPF_ERSATZ; STYLE.ueberdruck = UEBERDRUCK;

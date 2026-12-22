@@ -78,10 +78,10 @@ REGIONS.sued = {
   shed: {
     wall: ['holz', 'blech', 'stein'], roof: ['flach', 'pult', 'sattel'], cover: ['well', 'trapez', 'holz', 'bitumen', 'faser'], door: ['einfach', 'doppel'], win: ['kein', 'klein', 'gross'],
     col: {
-      wall: [null, '#9a9690', '#3d6597', '#8c5432', '#fae0c8', '#543222'],
-      roof: [null, '#8c5432', '#3d6597', '#543222', '#9a9690', '#8c5432'],
-      door: ['#8c5432', '#3d6597', '#3d6597', '#8c5432', '#fae0c8', '#543222'],
-      frame: ['#f5ebd2', '#543222', '#8c5432', '#3d6597']
+      wall: [null, TOPF.schiefer, TOPF.schieferblau, TOPF.holz, TOPF.creme, TOPF.dunkelholz],
+      roof: [null, TOPF.holz, TOPF.schieferblau, TOPF.dunkelholz, TOPF.schiefer, TOPF.holz],
+      door: [TOPF.holz, TOPF.schieferblau, TOPF.schieferblau, TOPF.holz, TOPF.creme, TOPF.dunkelholz],
+      frame: [TOPF.papier, TOPF.dunkelholz, TOPF.holz, TOPF.schieferblau]
     }
   },
   // Schalter (docs/regionen/REGELWERK.md): Rasen und Mähen, Strom und Solar, Wasserhahn als Rückfall. Abfrage nur über regCan(…)
@@ -106,30 +106,30 @@ REGIONS.sued = {
       boots: ['waldgruen', 'ocker', 'holz', 'tinte', 'zinnober', 'schieferblau'],
     },
   },
-  ground: { soil: ['#8c5432', '#8c5432'], path: '#fae0c8', lawn: { win: '#9ec466', spr: '#9ec466', sum: '#d9ccb0', dry: '#d9ccb0', aut: '#9ec466', side: '#9a9690' } },
+  ground: { soil: [TOPF.holz, TOPF.holz], path: TOPF.creme, lawn: { win: TOPF.maigruen, spr: TOPF.maigruen, sum: TOPF.sand, dry: TOPF.sand, aut: TOPF.maigruen, side: TOPF.schiefer } },
   // Hintergrund und Licht: weiche Alb-/Voralpen-Hügel in Grüntönen mit sanftem Horizontdunst
   scene: {
-    sky: ['#e8ecee', '#2b2422'], hemi: ['#e8ecee', '#9a9690'], sun: '#f5ebd2', hill: ['#9a9690', '#2b2422'], haze: '#e8ecee',
+    sky: [TOPF.schnee, TOPF.kohle], hemi: [TOPF.schnee, TOPF.schiefer], sun: TOPF.papier, hill: [TOPF.schiefer, TOPF.kohle], haze: TOPF.schnee,
     hills: [
-      { d: 'M0 172 Q170 120 350 148 T720 126 Q875 106 1000 142 L1000 300 L0 300 Z', fill: '#d9ccb0', eve: '#2b2422', win: '#e8ecee', rain: '#d9ccb0' },
-      { d: 'M0 206 Q220 158 430 188 T830 164 Q920 154 1000 176 L1000 300 L0 300 Z', fill: '#9ec466', eve: '#2b2422', win: '#d9ccb0', rain: '#9a9690' },
-      { d: 'M0 238 Q190 210 400 228 T770 216 Q915 208 1000 226 L1000 300 L0 300 Z', fill: '#9a9690', eve: '#2b2422', win: '#9a9690', rain: '#9a9690' },
+      { d: 'M0 172 Q170 120 350 148 T720 126 Q875 106 1000 142 L1000 300 L0 300 Z', fill: TOPF.sand, eve: TOPF.kohle, win: TOPF.schnee, rain: TOPF.sand },
+      { d: 'M0 206 Q220 158 430 188 T830 164 Q920 154 1000 176 L1000 300 L0 300 Z', fill: TOPF.maigruen, eve: TOPF.kohle, win: TOPF.sand, rain: TOPF.schiefer },
+      { d: 'M0 238 Q190 210 400 228 T770 216 Q915 208 1000 226 L1000 300 L0 300 Z', fill: TOPF.schiefer, eve: TOPF.kohle, win: TOPF.schiefer, rain: TOPF.schiefer },
     ],
   },
   // Regionale Requisitenfarben (A1, E18): jede Region wählt ihre Regentonnen-/Zisternenfarben selbst
-  props: { barrel: '#3d6597', scareCoats: ['#3d6597', '#3d862c', '#d45c2a', '#8c5432'], scareHats: ['#fae0c8', '#543222', '#3d862c'] },
+  props: { barrel: TOPF.schieferblau, scareCoats: [TOPF.schieferblau, TOPF.waldgruen, TOPF.terrakotta, TOPF.holz], scareHats: [TOPF.creme, TOPF.dunkelholz, TOPF.waldgruen] },
   era: 'contemporary',
   monobloc: true,
   hedges: ['wild', 'hainbuche', 'liguster'],
   well: 'pumpe',
   deko: {
-    plastikstuhl: { n: 'Gartenstuhl', c: '#e8ecee', c2: '#d9ccb0' },
-    monobloc: { n: 'Weißer Monobloc', c: '#e8ecee', c2: '#d9ccb0' },
-    holzbank: { n: 'Holzbank', c: '#b8784e', c2: '#8c5432' },
-    metalltisch: { n: 'Metalltisch', c: '#9a9690', c2: '#3d6597' },
-    dusche: { n: 'Außendusche', c: '#dba074', c2: '#3d6597' },
-    regal: { n: 'Stahl-Holz-Regal', c: '#9a9690', c2: '#b8784e' },
-    brunnen: { n: 'Schwengelpumpe', c: '#543222', c2: '#9a9690' }
+    plastikstuhl: { n: 'Gartenstuhl', c: TOPF.schnee, c2: TOPF.sand },
+    monobloc: { n: 'Weißer Monobloc', c: TOPF.schnee, c2: TOPF.sand },
+    holzbank: { n: 'Holzbank', c: TOPF.bronze, c2: TOPF.holz },
+    metalltisch: { n: 'Metalltisch', c: TOPF.schiefer, c2: TOPF.schieferblau },
+    dusche: { n: 'Außendusche', c: TOPF.lehm, c2: TOPF.schieferblau },
+    regal: { n: 'Stahl-Holz-Regal', c: TOPF.schiefer, c2: TOPF.bronze },
+    brunnen: { n: 'Schwengelpumpe', c: TOPF.dunkelholz, c2: TOPF.schiefer }
   },
   chr: { hats: [], regen: { farbe: 'ocker', schnitt: 'knebel', stiefel: 'ocker' } }, // gelber Friesennerz
   // Woran Lichterketten hängen dürfen (85h-strom.js)

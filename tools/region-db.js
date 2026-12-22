@@ -35,7 +35,7 @@ function extractDatabase() {
   styleCtx.window = styleCtx;
   styleCtx.globalThis = styleCtx;
   vm.runInNewContext(
-    read('00-stil.js') + '\n' +
+    read('00-farbtopf.js') + '\n' + read('00-stil.js') + '\n' +
     read('00a-stil-pflanzen.js') + '\n' +
     read('00b-stil-tiere.js') + '\n' +
     read('00h-stil-papier.js') + '\n' +

@@ -82,3 +82,11 @@ test('Menü „Darstellung“ schaltet den abstrakten Modus und zurück; die Sei
   await bild(''); expect((await lage()).abs).toBe(false);
   expect(errors).toEqual([]);
 });
+
+test('Farbtopf: ein gespeicherter Garten übernimmt geänderte Farbwerte, Hauttöne hängen nicht am Topf', async () => {
+  const r = await rechner({}).evaluate(() => window.__api.tx((o) => {
+    o.TOPF_FRUEHER['#123456'] = 'holz'; const g = o.topfHeute({ shed: { col: { wall: '#123456', roof: '#abcdef' } }, deko: [{ c: '#123456' }], n: 3 });
+    return { g, holz: o.TOPF.holz, haut: o.CHR.skin, HAUT: o.HAUT };
+  }));
+  expect(r.g).toEqual({ shed: { col: { wall: r.holz, roof: '#abcdef' } }, deko: [{ c: r.holz }], n: 3 }); expect(r.haut).toEqual(r.HAUT);
+});

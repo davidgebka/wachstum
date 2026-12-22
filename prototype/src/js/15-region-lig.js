@@ -9,7 +9,7 @@ REGDEF.lig = (S) => ({
   tanks: ['zisterne', 'ring', 'ibc'], // Regenspeicher von Anfang an, der erste steht im Startgarten (TANKART)
   komposte: ['draht', 'latten'], // Kompost-Bauarten (KOMPART)
   rankhilfen: ['canne', 'spalier'], // Rankhilfen von Anfang an (RANKART in 28e-ranken.js), alle anderen ab Jahr 2
-  pergola: { x: 3.9, zN: 1.15, y: 0.34, w: 4.2, d: 2, h: 2.3, wood: '#8c5432', leaf: '#3d862c', leaf2: '#9a9690' },
+  pergola: { x: 3.9, zN: 1.15, y: 0.34, w: 4.2, d: 2, h: 2.3, wood: TOPF.holz, leaf: TOPF.waldgruen, leaf2: TOPF.schiefer },
   labels: {
     tank: 'Zisterne (Cisterna)', tankPl: 'Zisternen',
     tankCrack: ' Die Zisterne hat einen Riss im Putz.',
@@ -29,7 +29,7 @@ REGDEF.lig = (S) => ({
     ],
     shed: {
       x: -5.1, z: 0.5,
-      kit: { size: 'mittel', wall: 'stein', roof: 'sattel', cover: 'ziegel', door: 'einfach', win: 'gross', col: { wall: '#f0c49b', roof: '#d45c2a', door: '#3d6597', frame: '#3d6597' }, solar: 0 }
+      kit: { size: 'mittel', wall: 'stein', roof: 'sattel', cover: 'ziegel', door: 'einfach', win: 'gross', col: { wall: TOPF.stroh, roof: TOPF.terrakotta, door: TOPF.schieferblau, frame: TOPF.schieferblau }, solar: 0 }
     },
     heap: { x: -6.2, z: 3.6 },
     // kein heap2 — schlanke Terrasse!
@@ -94,12 +94,12 @@ REGDEF.lig = (S) => ({
   shed: {
     wall: ['stein'], roof: ['sattel', 'pult'], cover: ['ziegel', 'ardesia'], door: ['einfach', 'doppel'], win: ['klein', 'gross'],
     col: {
-      wall: ['#f0c49b', '#dba074', '#d9ccb0', '#d9ccb0'],
-      roof: ['#d45c2a', '#8c5432', '#b8784e'],
-      door: ['#3d6597', '#8c5432', '#3d6597', '#3d6597'],
-      frame: ['#3d6597', '#f5ebd2', '#8c5432']
+      wall: [TOPF.stroh, TOPF.lehm, TOPF.sand, TOPF.sand],
+      roof: [TOPF.terrakotta, TOPF.holz, TOPF.bronze],
+      door: [TOPF.schieferblau, TOPF.holz, TOPF.schieferblau, TOPF.schieferblau],
+      frame: [TOPF.schieferblau, TOPF.papier, TOPF.holz]
     },
-    kit: { wall: 'stein', roof: 'sattel', cover: 'ziegel', door: 'einfach', win: 'gross', col: { wall: '#f0c49b', roof: '#d45c2a', door: '#3d6597', frame: '#3d6597' } }
+    kit: { wall: 'stein', roof: 'sattel', cover: 'ziegel', door: 'einfach', win: 'gross', col: { wall: TOPF.stroh, roof: TOPF.terrakotta, door: TOPF.schieferblau, frame: TOPF.schieferblau } }
   },
   view: { az: 135 }, // Startkamera: Blickrichtung mit freier Sicht auf die Beete
   edge: 'keine',
@@ -121,33 +121,33 @@ REGDEF.lig = (S) => ({
       boots: ['oliv', 'ocker', 'holz', 'tinte', 'terrakotta', 'sand'],
     },
   },
-  ground: { soil: ['#8c5432', '#8c5432'], path: '#9a9690', lawn: { win: '#9a9690', spr: '#dba074', sum: '#dba074', dry: '#d9ccb0', aut: '#dba074', side: '#9a9690' } },
+  ground: { soil: [TOPF.holz, TOPF.holz], path: TOPF.schiefer, lawn: { win: TOPF.schiefer, spr: TOPF.lehm, sum: TOPF.lehm, dry: TOPF.sand, aut: TOPF.lehm, side: TOPF.schiefer } },
   // Minimaler flacher Zwei-Farben-Horizont (Himmel & Erde)
   scene: {
-    sky: ['#e8ecee', '#2b2422'], hemi: ['#f5ebd2', '#9a9690'], sun: '#f5ebd2'
+    sky: [TOPF.schnee, TOPF.kohle], hemi: [TOPF.papier, TOPF.schiefer], sun: TOPF.papier
   },
   // Harmonische ligurische Kalkstein-/Terrakotta-/Olivfarben (keine schwarzen Zebra-Blöcke!)
   props: {
-    wallStones: ['#d9ccb0', '#d9ccb0', '#d9ccb0', '#dba074', '#d9ccb0', '#dba074'],
-    wallBase: '#9a9690',
-    slabBot: '#8c5432',
-    treeLeaf: '#8b9440',
-    barrel: '#b8784e',
-    scareCoats: ['#d45c2a', '#fae0c8', '#3d862c', '#3d6597'],
-    scareHats: ['#f0c49b', '#b8784e', '#543222']
+    wallStones: [TOPF.sand, TOPF.sand, TOPF.sand, TOPF.lehm, TOPF.sand, TOPF.lehm],
+    wallBase: TOPF.schiefer,
+    slabBot: TOPF.holz,
+    treeLeaf: TOPF.oliv,
+    barrel: TOPF.bronze,
+    scareCoats: [TOPF.terrakotta, TOPF.creme, TOPF.waldgruen, TOPF.schieferblau],
+    scareHats: [TOPF.stroh, TOPF.bronze, TOPF.dunkelholz]
   },
   era: '1990s',
   monobloc: true,
   hedges: ['rosmarin', 'oleander', 'zypresse'],
   well: 'pozzo',
   deko: {
-    plastikstuhl: { n: 'Eisenstuhl', c: '#3d6597', c2: '#543222' },
-    monobloc: { n: 'Sedia Monobloc', c: '#e8ecee', c2: '#d9ccb0' },
-    holzbank: { n: 'Steinbank', c: '#d9ccb0', c2: '#9a9690' },
-    metalltisch: { n: 'Mosaiktisch', c: '#f0c49b', c2: '#3d6597' },
-    dusche: { n: 'Mauerdusche', c: '#dba074', c2: '#9a9690' },
-    regal: { n: 'Terrakotta-Regal', c: '#3d6597', c2: '#b8784e' },
-    brunnen: { n: 'Steinbrunnen (Pozzo)', c: '#d9ccb0', c2: '#3d6597' }
+    plastikstuhl: { n: 'Eisenstuhl', c: TOPF.schieferblau, c2: TOPF.dunkelholz },
+    monobloc: { n: 'Sedia Monobloc', c: TOPF.schnee, c2: TOPF.sand },
+    holzbank: { n: 'Steinbank', c: TOPF.sand, c2: TOPF.schiefer },
+    metalltisch: { n: 'Mosaiktisch', c: TOPF.stroh, c2: TOPF.schieferblau },
+    dusche: { n: 'Mauerdusche', c: TOPF.lehm, c2: TOPF.schiefer },
+    regal: { n: 'Terrakotta-Regal', c: TOPF.schieferblau, c2: TOPF.bronze },
+    brunnen: { n: 'Steinbrunnen (Pozzo)', c: TOPF.sand, c2: TOPF.schieferblau }
   },
   // Kleidung: Strohhut, Sonnenhut, Kappe, Regenkapuze + eigenes Standard-Outfit (docs/regionen/ligurien.txt Abschnitt 10)
   // Woran Lichterketten hängen dürfen (85h-strom.js)

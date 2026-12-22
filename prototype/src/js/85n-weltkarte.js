@@ -34,11 +34,11 @@ const weltPalette = (k) => {
     const ink = (rd.ground.soil && rd.ground.soil[0]) || '#6e523a';
     const acc = k === 'lig'
       ? ((rd.shed && rd.shed.kit && rd.shed.kit.col && rd.shed.kit.col.roof) || '#b55d3a')
-      : ((rd.props && rd.props.barrel) || '#3d6597');
+      : ((rd.props && rd.props.barrel) || TOPF.schieferblau);
     return [sea, mid, land, ink, acc];
   }
   if (r && Array.isArray(r.pal) && r.pal.length === 5) return r.pal;
-  return ['#e6ede0', '#8fa970', '#e8dcc3', '#7a5b42', '#3d6597'];
+  return ['#e6ede0', '#8fa970', '#e8dcc3', '#7a5b42', TOPF.schieferblau];
 };
 
 // Natural Earth 1:50m Küsten (inkl. Binnenmeere) & 1:110m Landesgrenzen (relative Pfade auf 1600×800)

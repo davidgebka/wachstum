@@ -225,30 +225,10 @@ for (const f of fs.readdirSync(JS_DIR).filter((x) => x.endsWith('.js'))) {
   });
 }
 
-// Alle festen Farben der Pakete stammen aus dem globalen Farbtopf (STYLE.topf: basis20 und vier weitere), damit neue Regionen nicht abdriften
+// Farbwerte stehen nur im Farbtopf (00-farbtopf.js); Pakete und Kataloge nennen sie beim Namen (tools/palette.js)
 {
-  const palSrc = fs.readFileSync(path.join(JS_DIR, '00l-paletten-labor.js'), 'utf8');
-  const m = palSrc.match(/basis20:\s*\{([\s\S]*?)^\s{2}\},/m);
-  const basis20 = new Set(m ? (m[1].match(/#[0-9a-fA-F]{6}\b/g) || []).map((c) => c.toLowerCase()) : []);
-  const mt = palSrc.match(/STYLE\.topf = \{([\s\S]*?)\};/), topf = new Set(mt ? mt[1].match(/#[0-9a-f]{6}/g) || [] : []);
-  if (topf.size !== 24 || [...basis20].some((h) => !topf.has(h))) fail.push(`Farbtopf: 24 verschiedene Farben samt basis20 erwartet, gefunden ${topf.size}`);
-  if (basis20.size !== 20) {
-    fail.push(`basis20 palette expected 20 unique colors, found ${basis20.size}`);
-    console.error(`  ERR basis20 palette expected 20 colors, found ${basis20.size}`);
-  } else {
-    const regFiles = fs.readdirSync(JS_DIR).filter((f) => /^15-region-.+\.js$/.test(f));
-    for (const rf of regFiles) {
-      const rSrc = fs.readFileSync(path.join(JS_DIR, rf), 'utf8');
-      const hexes = [...new Set((rSrc.match(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g) || []).map((h) => (h.length === 4 ? `#${h[1]}${h[1]}${h[2]}${h[2]}${h[3]}${h[3]}` : h).toLowerCase()))];
-      const off = hexes.filter((h) => !topf.has(h));
-      if (off.length) {
-        fail.push(`${rf}: ${off.length} off-palette hex code(s): ${off.slice(0, 6).join(', ')}`);
-        console.error(`  ERR ${rf}: off-palette hex codes: ${off.slice(0, 6).join(', ')}`);
-      } else {
-        console.log(`  OK  ${rf}: 100% aus dem Farbtopf (${hexes.length} unique hex)`);
-      }
-    }
-  }
+  const P = require('../tools/palette.js').pruefe(); P.fehler.forEach((f) => { fail.push(f); console.error('  ERR ' + f); });
+  if (!P.fehler.length) console.log(`  OK  Farbtopf: ${P.anzahl} Farben, keine festen Topffarben außerhalb`);
 }
 
 if (fail.length) {

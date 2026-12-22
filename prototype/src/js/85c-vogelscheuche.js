@@ -19,7 +19,7 @@ const drawScare2D = (g, coatCol, hatCol) => {
   const dk = (hex, a = 0.2) => { const s = String(hex).replace('#', ''), n = parseInt(s.length === 3 ? s.replace(/(.)/g, '$1$1') : s, 16), f = (v) => Math.max(0, Math.min(255, Math.round(v * (1 - a)))); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; };
   const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
   const poleC = rk === 'jp' ? '#9c9258' : pal('Holz', '#7a4a2a'), poleD = dk(poleC, 0.24), strawC = pal('Y', '#e8ad2e'), patchC = pal('C', '#ecd49a');
-  const scarfC = rk === 'jp' ? '#3b4a62' : rk === 'lig' ? '#3f6b52' : pal('R', '#d93829'), scarfD = dk(scarfC, 0.2), headC = rk === 'jp' ? '#f0e7d2' : pal('C', '#e5cf9f'), cheekC = pal('P', '#d98d96'), inkC = pal('K', '#1c1716');
+  const scarfC = rk === 'jp' ? '#3b4a62' : rk === 'lig' ? '#3f6b52' : pal('R', '#d93829'), scarfD = dk(scarfC, 0.2), headC = rk === 'jp' ? '#f0e7d2' : pal('C', '#e5cf9f'), cheekC = pal('P', TOPF.altrosa), inkC = pal('K', TOPF.tinte);
   const cx = 100;
   // Pfahl + Querlatte (Bambus für jp, Holz sonst)
   g.fillStyle = poleC; rr(g, cx - 5, 62, 10, 174, 4); g.fill();

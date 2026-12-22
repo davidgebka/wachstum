@@ -69,7 +69,7 @@ const buildGround = () => {
     PATHR.push({ x: px, z: pz, w: pw, d: pd, a: a || 0 });
     if (!regCan('lawn')) {
       // Rustikale flache Naturstein-Trittplatten mit Zwischenraum auf karger Erde
-      const stones = (typeof REG !== 'undefined' && REG && REG.props && REG.props.wallStones) || ['#9a9690', '#9a9690', '#9a9690', '#9a9690'];
+      const stones = (typeof REG !== 'undefined' && REG && REG.props && REG.props.wallStones) || [TOPF.schiefer, TOPF.schiefer, TOPF.schiefer, TOPF.schiefer];
       let q = Math.round(Math.abs(px * 97 + pz * 53)) + 17; const rr = () => { q = (q * 16807) % 2147483647; return q / 2147483647; };
       const horiz = pw >= pd, step = horiz ? 0.56 : 0.44, n = Math.max(2, Math.floor((horiz ? pw : pd) / step));
       for (let i = 0; i < n; i++) {
@@ -84,7 +84,7 @@ const buildGround = () => {
   });
   if (!regCan('lawn')) {
     // Flache Steine & Geröll locker auf der kargen Terrasse verteilt
-    const rocks = ['#9a9690', '#9a9690', '#d9ccb0', '#9a9690'];
+    const rocks = [TOPF.schiefer, TOPF.schiefer, TOPF.sand, TOPF.schiefer];
     let qr = 313; const rrn = () => { qr = (qr * 16807) % 2147483647; return qr / 2147483647; };
     for (let i = 0; i < 18; i++) {
       const rx = LAWN.x + (rrn() - 0.5) * (LAWN.w - 0.8), rz = LAWN.z + (rrn() - 0.35) * (LAWN.d - 0.8);
@@ -238,12 +238,12 @@ const buildBedMeshes = () => {
   bedObjs.forEach((o) => { scene.remove(o); o.traverse((m) => { if (m.geometry) m.geometry.dispose(); }); }); bedObjs.length = 0;
   BEDS.forEach((b) => {
     const isStein = b.border === 'stein';
-    const stoneTop = (typeof REG !== 'undefined' && REG && REG.props && REG.props.wallStones && REG.props.wallStones[0]) || '#d9ccb0';
-    b.fadeMats = isStein ? [lam('#9a9690'), lam(stoneTop)] : [lam(SZC.ohneTon, { map: woodT }), lam(b.type === 'hoch' ? SZC.hochbeetHolz : SZC.wandHolz)]; b.fade = 1;
+    const stoneTop = (typeof REG !== 'undefined' && REG && REG.props && REG.props.wallStones && REG.props.wallStones[0]) || TOPF.sand;
+    b.fadeMats = isStein ? [lam(TOPF.schiefer), lam(stoneTop)] : [lam(SZC.ohneTon, { map: woodT }), lam(b.type === 'hoch' ? SZC.hochbeetHolz : SZC.wandHolz)]; b.fade = 1;
     b.box = new THREE.Mesh(new THREE.BoxGeometry(b.w + 0.08, b.hh, b.d + 0.08), [0, 0, 1, 0, 0, 0].map((q) => b.fadeMats[q]));
     b.box.position.set(b.x, b.y0 + b.hh / 2 - 0.002, b.z); b.box.userData.bed = b; scene.add(b.box);
     if (isStein) {
-      const rockCols = (typeof REG !== 'undefined' && REG && REG.props && REG.props.wallStones) || ['#d9ccb0', '#dba074', '#d9ccb0', '#9a9690'];
+      const rockCols = (typeof REG !== 'undefined' && REG && REG.props && REG.props.wallStones) || [TOPF.sand, TOPF.lehm, TOPF.sand, TOPF.schiefer];
       const rimG = new THREE.Group();
       const rh = b.type === 'hoch' ? b.hh : Math.max(0.075, b.hh + 0.02);
       const rows = b.type === 'hoch' ? Math.max(2, Math.round(b.hh / 0.14)) : 1;

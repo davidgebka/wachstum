@@ -35,8 +35,8 @@ const schluessel = (datei, name) => { const m = read(datei).match(new RegExp('co
 const TIERE = ['hund', 'katze', 'schildkroete']; // Haustierarten mit Zeichnung (PETSP, 16-haustiere.js)
 const NAMEN = eindeutig(liste(P.text, 3));
 const GESTEN = ['look', 'scrape', 'stretch', 'phone', 'buch', 'notiz', 'werkzeug', 'ferne']; // Leerlauf-Gesten mit Zeichnung (00n2-puppe-zeichnen.js)
-// Farbtopf (STYLE.topf, 00l-paletten-labor.js): Pakete nennen Farben beim Namen
-const TOPF = ((read('00l-paletten-labor.js').match(/STYLE\.topf = \{([\s\S]*?)\};/) || [])[1] || '').match(/\w+(?=: '#)/g) || [];
+// Farbtopf (00-farbtopf.js): Pakete nennen Farben beim Namen
+const TOPF = Object.keys(vm.runInNewContext(read('00-farbtopf.js') + '\nTOPF'));
 const topf = eins(...TOPF);
 const farben = (v) => {
   const e = obj({ liste: eindeutig(liste(topf, 8)), 'rollen?': werte(topf), horizont: topf, ui: obj({ ton: topf, akzent: topf, gut: topf, gold: topf, wasser: topf }),
@@ -136,7 +136,7 @@ const loadRegions = () => {
     const f = (k) => (m[2].match(new RegExp('\\b' + k + ": '(\\w+)'")) || [])[1];
     if (f('art')) ctx[m[1]] = () => ({ id: f('id'), art: f('art'), v: f('v'), ul: f('ul'), s: { age: +(m[2].match(/age: (\d+)/) || [0, 5])[1], G: [] } });
   }
-  vm.runInNewContext([read('14-regionen.js'), ...regionFiles().map(read)].join('\n') + '\nObject.keys(REGDEF).forEach((k) => { REGIONS[k] = REGDEF[k](REGIONS.sued); });\nthis.__R = REGIONS;', ctx);
+  vm.runInNewContext([read('00-farbtopf.js'), read('14-regionen.js'), ...regionFiles().map(read)].join('\n') + '\nObject.keys(REGDEF).forEach((k) => { REGIONS[k] = REGDEF[k](REGIONS.sued); });\nthis.__R = REGIONS;', ctx);
   return ctx.__R;
 };
 

@@ -61,7 +61,7 @@ const GV = 2;
 let gardReset = false;
 const loadSaved = () => {
   if (!store || HOT.st) return;
-  let sv = null; try { sv = JSON.parse(store.getItem(SKEY) || 'null'); } catch (e) { sv = null; }
+  let sv = null; try { sv = JSON.parse(store.getItem(SKEY) || 'null'); if (sv && sv.gard) topfHeute(sv.gard); } catch (e) { sv = null; }
   if (!sv || (sv.v !== 1 && sv.v !== 2)) return;
   gardReset = (sv.gv || 1) < GV;
   if (gardReset) { // alter Grundriss: neuen Standardgarten nehmen (GARD ist hier schon G0)

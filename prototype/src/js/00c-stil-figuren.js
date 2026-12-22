@@ -6,7 +6,7 @@ Object.assign(STYLE.stile.klassisch, {
   figuren: {
     // Hauttöne, Haar-, Oberteil-, Hosen- und Stiefelfarben der Figur (die Stelle in der Liste wird gespeichert: nur hinten anhängen)
     chr: {
-      skin: ['#fae0c8', '#f0c49b', '#dba074', '#b8784e', '#8c5432', '#543222'],
+      skin: HAUT,
       hairC: ['#2b1d14', '#5a3a22', '#a8642e', '#d9b45a', '#9a9a9a', '#b8483a'],
       top: ['#d9773a', '#5a8f4e', '#3f6fa8', '#c9a227', '#b0546e', '#ece4d4'],
       pantsC: ['#3b4f6b', '#6b5a3b', '#4f6b3b', '#7a3b3b'],

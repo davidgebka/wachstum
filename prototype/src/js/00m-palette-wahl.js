@@ -99,7 +99,7 @@ STYLE.effekte = STYLE.effekte || {}; // Effektwerte je Palette (siehe 00l)
   STYLE.paletteKeys = { n: KEY_N, c: KEY_C };
   STYLE.palHex = (role, fallback) => {
     try { const v = STYLE.palette && STYLE.palette.rolle(role); if (v && v !== '#ff00ff') return STYLE.palSnap(v); } catch (e) {}
-    return fallback ? STYLE.palSnap(fallback) : '#f5ebd2';
+    return fallback ? STYLE.palSnap(fallback) : TOPF.papier;
   };
   STYLE.palReduce = reducePool;
 })();

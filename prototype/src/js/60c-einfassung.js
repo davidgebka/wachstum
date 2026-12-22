@@ -46,7 +46,7 @@ const edgeSide = (kind, s, soilCol) => {
     for (let u = 0; u < L;) { const l0 = 0.36 + 0.28 * r(), l = Math.min(l0, L - u), h = 0.055; if (l > 0.08) put(edgeBox, Math.floor(r() * mats.length), u + l / 2, (r() - 0.5) * 0.015, y0 + h / 2 - 0.004, l - 0.006, h, EDGEW * 1.04, (r() - 0.5) * 0.03); u += l0; }
   } else if (kind === 'jaegerzaun') {
     // Klassischer deutscher Jägerzaun (Scherenzaun): Holzpfosten, zwei Querriegel und gekreuzte Diagonal-Latten
-    mats = [lam('#8c5432'), lam('#8c5432'), lam('#8c5432'), lam('#8c5432')];
+    mats = [lam(TOPF.holz), lam(TOPF.holz), lam(TOPF.holz), lam(TOPF.holz)];
     const h = 0.72, postSp = 1.6, nPosts = Math.max(2, Math.round(L / postSp));
     for (let i = 0; i <= nPosts; i++) {
       const u = (L / nPosts) * i;
@@ -134,7 +134,7 @@ const buildPergola = () => {
   const pg = typeof REG !== 'undefined' && REG && REG.pergola;
   if (!pg || st.roots) return;
   const w = pg.w || 2.1, d = pg.d || 1.6, h = pg.h || 2.3, y0 = pg.y || 0, pz = -0.2 - GARD.lawn.d / 2 + t3Tiefe() + pg.zN; // zN: Abstand der Mitte vom Nordrand
-  const woodM = lam(pg.wood || '#8c5432'), leafM = lam(pg.leaf || '#3d862c'), leafL = lam(pg.leaf2 || '#9a9690');
+  const woodM = lam(pg.wood || TOPF.holz), leafM = lam(pg.leaf || TOPF.waldgruen), leafL = lam(pg.leaf2 || TOPF.schiefer);
   [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
     const post = new THREE.Mesh(new THREE.BoxGeometry(0.08, h, 0.08), woodM);
     post.position.set(pg.x + sx * (w / 2 - 0.06), y0 + h / 2, pz + sz * (d / 2 - 0.06));
@@ -204,10 +204,10 @@ const buildHouse = () => {
     return m;
   };
   const col = Object.assign({
-    wall: '#543222', upper: '#d9ccb0', roof: '#8c5432', porchRoof: '#3d6597',
-    porchWood: '#8c5432', post: '#543222', frame: '#fae0c8', glass: '#d9ccb0',
-    stone: '#9a9690', dirt: '#8c5432', bucket: '#f4c030', kaki: '#d45c2a',
-    cedar: '#543222', cedarDark: '#2b2422', bush: '#3d862c', bushLight: '#3d862c'
+    wall: TOPF.dunkelholz, upper: TOPF.sand, roof: TOPF.holz, porchRoof: TOPF.schieferblau,
+    porchWood: TOPF.holz, post: TOPF.dunkelholz, frame: TOPF.creme, glass: TOPF.sand,
+    stone: TOPF.schiefer, dirt: TOPF.holz, bucket: TOPF.ocker, kaki: TOPF.terrakotta,
+    cedar: TOPF.dunkelholz, cedarDark: TOPF.kohle, bush: TOPF.waldgruen, bushLight: TOPF.waldgruen
   }, h.col || {});
 
 
@@ -236,7 +236,7 @@ const buildHouse = () => {
   [-1, 1].forEach((sz) => {
     addBox(houseG, rW, 0.065, slLen + 0.05, col.roof, hx + 0.04, rY + rPeak / 2 - 0.02, zBody - 0.06 + sz * (rHalfD / 2), sz * slAng, 0, 0);
   });
-  addBox(houseG, rW + 0.03, 0.08, 0.13, '#8c5432', hx + 0.04, rY + rPeak + 0.01, zBody - 0.06);
+  addBox(houseG, rW + 0.03, 0.08, 0.13, TOPF.holz, hx + 0.04, rY + rPeak + 0.01, zBody - 0.06);
   // Giebelfüllung links/rechts
   [-1, 1].forEach((sx) => {
     const gs = new THREE.Shape([new THREE.Vector2(-d2 / 2, 0), new THREE.Vector2(d2 / 2, 0), new THREE.Vector2(0, rPeak - 0.05)]);
@@ -252,7 +252,7 @@ const buildHouse = () => {
   houseHoshi = new THREE.Group();
   for (let s = 0; s < 5; s++) {
     const sx = hx - 0.6 + s * 0.3;
-    addBox(houseHoshi, 0.01, 0.36, 0.01, '#d9ccb0', sx, prY - 0.28, zWall + pD);
+    addBox(houseHoshi, 0.01, 0.36, 0.01, TOPF.sand, sx, prY - 0.28, zWall + pD);
     for (let k = 0; k < 3; k++) {
       const fruit = new THREE.Mesh(new THREE.IcosahedronGeometry(0.038, 0), lam(col.kaki));
       fruit.position.set(sx, prY - 0.21 - k * 0.09, zWall + pD);
@@ -263,8 +263,8 @@ const buildHouse = () => {
 
   // Schnee auf beiden Seiten des Hausdachs (Vordach: dachSchnee in 60b-schuppen.js)
   houseSnow = new THREE.Group();
-  [-1, 1].forEach((sz) => addBox(houseSnow, rW + 0.03, 0.05, slLen + 0.05, '#e8ecee', hx + 0.04, rY + rPeak / 2 + 0.038, zBody - 0.06 + sz * rHalfD / 2, sz * slAng, 0, 0));
-  addBox(houseSnow, rW + 0.05, 0.05, 0.16, '#e8ecee', hx + 0.04, rY + rPeak + 0.07, zBody - 0.06);
+  [-1, 1].forEach((sz) => addBox(houseSnow, rW + 0.03, 0.05, slLen + 0.05, TOPF.schnee, hx + 0.04, rY + rPeak / 2 + 0.038, zBody - 0.06 + sz * rHalfD / 2, sz * slAng, 0, 0));
+  addBox(houseSnow, rW + 0.05, 0.05, 0.16, TOPF.schnee, hx + 0.04, rY + rPeak + 0.07, zBody - 0.06);
   houseSnow.children.forEach((m) => m.material.color.set(STYLE.topf.schnee)); houseSnow.visible = false;
   houseG.add(houseSnow);
 
@@ -282,7 +282,7 @@ const buildLigTerrace = (h) => {
     if (rx) m.rotation.x = rx; if (rz) m.rotation.z = rz; if (ry) m.rotation.y = ry;
     parent.add(m); return m;
   };
-  const stones = (typeof REG !== 'undefined' && REG && REG.props && REG.props.wallStones) || ['#d9ccb0', '#d9ccb0', '#d9ccb0', '#dba074', '#d9ccb0', '#dba074'];
+  const stones = (typeof REG !== 'undefined' && REG && REG.props && REG.props.wallStones) || [TOPF.sand, TOPF.sand, TOPF.sand, TOPF.lehm, TOPF.sand, TOPF.lehm];
   let q = 421; const rr = () => { q = (q * 16807) % 2147483647; return q / 2147483647; };
   const addStoneRow = (parent, xA, xB, zFace, yBot, rowH, depth) => {
     for (let x = xA; x < xB;) {
@@ -302,25 +302,25 @@ const buildLigTerrace = (h) => {
   };
   const addPot = (parent, x, y, z, s) => {
     const sc = s || 1;
-    const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.18 * sc, 0.12 * sc, 0.28 * sc, 10), lam('#b8784e'));
+    const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.18 * sc, 0.12 * sc, 0.28 * sc, 10), lam(TOPF.bronze));
     pot.position.set(x, y + 0.14 * sc, z); parent.add(pot);
-    const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.20 * sc, 0.19 * sc, 0.05 * sc, 10), lam('#8c5432'));
+    const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.20 * sc, 0.19 * sc, 0.05 * sc, 10), lam(TOPF.holz));
     rim.position.set(x, y + 0.27 * sc, z); parent.add(rim);
-    const leaf = new THREE.Mesh(new THREE.IcosahedronGeometry(0.21 * sc, 0), lam('#3d862c'));
+    const leaf = new THREE.Mesh(new THREE.IcosahedronGeometry(0.21 * sc, 0), lam(TOPF.waldgruen));
     leaf.scale.set(1, 0.92, 1); leaf.position.set(x, y + 0.44 * sc, z); parent.add(leaf);
     // Winzige Zitronen im Laub
     for (let i = 0; i < 3; i++) {
       const a = i * 2.1 + rr() * 0.5;
-      const lm = new THREE.Mesh(new THREE.IcosahedronGeometry(0.036 * sc, 0), lam('#f4c030'));
+      const lm = new THREE.Mesh(new THREE.IcosahedronGeometry(0.036 * sc, 0), lam(TOPF.ocker));
       lm.position.set(x + Math.cos(a) * 0.15 * sc, y + 0.42 * sc + (i % 2) * 0.06, z + Math.sin(a) * 0.15 * sc);
       parent.add(lm);
     }
   };
 
   // 1. Obere Terrasse (fascia alta) auf y = +0.34 m mit warmem Schotter/Erde-Belag & Ardesia-Randplatten
-  addBox(houseG, lw, ty, tD, '#d9ccb0', 0, ty / 2, z0 + tD / 2);
+  addBox(houseG, lw, ty, tD, TOPF.sand, 0, ty / 2, z0 + tD / 2);
   // Schiefer-/Ardesia-Bodenplatten unter der Pergola-Sitzecke im Osten
-  { const pg = REG.pergola || { x: 2.55 * kx, w: 2.9, d: 1.5 }; addBox(houseG, pg.w + 0.2, 0.025, Math.min(tD - 0.3, pg.d + 0.1), '#dba074', pg.x, ty + 0.012, z0 + tD / 2 + 0.05); }
+  { const pg = REG.pergola || { x: 2.55 * kx, w: 2.9, d: 1.5 }; addBox(houseG, pg.w + 0.2, 0.025, Math.min(tD - 0.3, pg.d + 0.1), TOPF.lehm, pg.x, ty + 0.012, z0 + tD / 2 + 0.05); }
   // Niedrige Trockenmauer-Stützkante vorn an der oberen Terrasse (mit Lücke für die Steintreppe bei x = -0.35)
   const stX = -0.15, stW = 1.1;
   addStoneRow(houseG, -lw / 2, stX - stW / 2, zEdge, 0, ty * 0.54, 0.24);
@@ -328,22 +328,22 @@ const buildLigTerrace = (h) => {
   addStoneRow(houseG, stX + stW / 2, lw / 2, zEdge, 0, ty * 0.54, 0.24);
   addStoneRow(houseG, stX + stW / 2, lw / 2, zEdge, ty * 0.52, ty * 0.5, 0.22);
   // Flache Stein-Deckplatten (Kopfsteine)
-  addBox(houseG, (stX - stW / 2) - (-lw / 2), 0.045, 0.28, '#d9ccb0', (-lw / 2 + (stX - stW / 2)) / 2, ty + 0.02, zEdge);
-  addBox(houseG, (lw / 2) - (stX + stW / 2), 0.045, 0.28, '#d9ccb0', (lw / 2 + (stX + stW / 2)) / 2, ty + 0.02, zEdge);
+  addBox(houseG, (stX - stW / 2) - (-lw / 2), 0.045, 0.28, TOPF.sand, (-lw / 2 + (stX - stW / 2)) / 2, ty + 0.02, zEdge);
+  addBox(houseG, (lw / 2) - (stX + stW / 2), 0.045, 0.28, TOPF.sand, (lw / 2 + (stX + stW / 2)) / 2, ty + 0.02, zEdge);
 
   // 2. Flache, rustikale Naturstein-Trittstufen (scaletta) hinunter zur unteren Arbeits-Terrasse
   for (let s = 0; s < 3; s++) {
     const sy = ty * ((3 - s) / 3);
     const sz = zEdge + 0.1 + s * 0.28;
-    const sc = s % 2 ? '#9a9690' : '#9a9690';
+    const sc = s % 2 ? TOPF.schiefer : TOPF.schiefer;
     // Unterbau (trocken verlegte Steinkante) + flache überstehende Trittplatte
-    addBox(houseG, stW - 0.04, sy - 0.03, 0.22, '#9a9690', stX, (sy - 0.03) / 2, sz);
+    addBox(houseG, stW - 0.04, sy - 0.03, 0.22, TOPF.schiefer, stX, (sy - 0.03) / 2, sz);
     addBox(houseG, stW + 0.06, 0.045, 0.30, sc, stX, sy - 0.015, sz, 0, 0, (s - 1) * 0.012);
   }
   // Rosmarin- & Kapernbüschel an der inneren Stützmauer
   [-3.8, -2.6, -1.2, 0.9, 2.2, 3.6].forEach((tx, i) => {
-    tx *= kx; addTuft(houseG, tx, ty - 0.04, zEdge + 0.14, i % 2 ? '#3d862c' : '#3d862c', 0.85 + rr() * 0.35);
-    if (i % 2 === 0) addTuft(houseG, tx + 0.18, ty - 0.12, zEdge + 0.15, '#f5ebd2', 0.28); // kleine weiße Kapernblüte
+    tx *= kx; addTuft(houseG, tx, ty - 0.04, zEdge + 0.14, i % 2 ? TOPF.waldgruen : TOPF.waldgruen, 0.85 + rr() * 0.35);
+    if (i % 2 === 0) addTuft(houseG, tx + 0.18, ty - 0.12, zEdge + 0.15, TOPF.papier, 0.28); // kleine weiße Kapernblüte
   });
 
   // 3. Hohe nördliche Trockenmauer (muro a secco) als Rückhalt für den Berghang
@@ -351,30 +351,30 @@ const buildLigTerrace = (h) => {
   for (let r = 0; r < 5; r++) {
     addStoneRow(houseG, -lw / 2 - 0.25, lw / 2 + 0.25, bz, by + r * (nwH / 5), nwH / 5, 0.42 - r * 0.025);
   }
-  addBox(houseG, lw + 0.6, 0.07, 0.38, '#d9ccb0', 0, by + nwH + 0.03, bz);
+  addBox(houseG, lw + 0.6, 0.07, 0.38, TOPF.sand, 0, by + nwH + 0.03, bz);
   if (t3) { // dritte Terrasse: Boden, Stützmauer mit Lücke und Treppe
-    addBox(houseG, lw, by, t3, '#d9ccb0', 0, by / 2, zN + t3 / 2);
-    [[-lw / 2, stX - stW / 2], [stX + stW / 2, lw / 2]].forEach(([a, b]) => { for (let r = 0; r < 3; r++) addStoneRow(houseG, a, b, z0, ty + r * T3H / 3, T3H / 3, 0.24 - r * 0.01); addBox(houseG, b - a, 0.045, 0.28, '#d9ccb0', (a + b) / 2, by + 0.02, z0); });
-    for (let s = 0; s < 4; s++) { const sy = T3H * (4 - s) / 4, sz = z0 + 0.12 + s * 0.26; addBox(houseG, stW - 0.04, sy - 0.03, 0.24, '#9a9690', stX, ty + (sy - 0.03) / 2, sz); addBox(houseG, stW + 0.06, 0.045, 0.3, '#9a9690', stX, ty + sy - 0.015, sz, 0, 0, (s % 2 - 0.5) * 0.02); }
-    [-4.1, -1.9, 1.5, 3.9].forEach((tx, i) => addTuft(houseG, tx * kx, by - 0.05, z0 + 0.15, '#3d862c', 0.8 + (i % 2) * 0.3));
+    addBox(houseG, lw, by, t3, TOPF.sand, 0, by / 2, zN + t3 / 2);
+    [[-lw / 2, stX - stW / 2], [stX + stW / 2, lw / 2]].forEach(([a, b]) => { for (let r = 0; r < 3; r++) addStoneRow(houseG, a, b, z0, ty + r * T3H / 3, T3H / 3, 0.24 - r * 0.01); addBox(houseG, b - a, 0.045, 0.28, TOPF.sand, (a + b) / 2, by + 0.02, z0); });
+    for (let s = 0; s < 4; s++) { const sy = T3H * (4 - s) / 4, sz = z0 + 0.12 + s * 0.26; addBox(houseG, stW - 0.04, sy - 0.03, 0.24, TOPF.schiefer, stX, ty + (sy - 0.03) / 2, sz); addBox(houseG, stW + 0.06, 0.045, 0.3, TOPF.schiefer, stX, ty + sy - 0.015, sz, 0, 0, (s % 2 - 0.5) * 0.02); }
+    [-4.1, -1.9, 1.5, 3.9].forEach((tx, i) => addTuft(houseG, tx * kx, by - 0.05, z0 + 0.15, TOPF.waldgruen, 0.8 + (i % 2) * 0.3));
   }
   // Überhängender Rosmarin & Kapern oben auf der Nordmauer
   [-4.4, -3.5, -2.4, 1.8, 3.2, 4.3].forEach((tx, i) => {
-    tx *= kx; addTuft(houseG, tx, by + nwH + 0.06, bz + 0.15, i % 2 ? '#3d862c' : '#3d862c', 1.1 + rr() * 0.35);
+    tx *= kx; addTuft(houseG, tx, by + nwH + 0.06, bz + 0.15, i % 2 ? TOPF.waldgruen : TOPF.waldgruen, 1.1 + rr() * 0.35);
   });
 
   // 4. Offen gehaltene obere Terrasse außerhalb des Dorfs (kein Wohnhaus/Rustico — nur Pergola, Vasca & Schuppen):
   // Zusätzliche überhängende Rosmarin- & Kapernpolster in der Mitte der Trockenmauer
   [-1.25, -0.35, 0.55].forEach((tx, i) => {
-    addTuft(houseG, tx, by + nwH + 0.06, bz + 0.16, i % 2 ? '#3d862c' : '#3d862c', 1.05 + rr() * 0.3);
-    if (i === 1) addTuft(houseG, tx + 0.12, by + nwH * 0.58, bz + 0.22, '#f5ebd2', 0.3);
+    addTuft(houseG, tx, by + nwH + 0.06, bz + 0.16, i % 2 ? TOPF.waldgruen : TOPF.waldgruen, 1.05 + rr() * 0.3);
+    if (i === 1) addTuft(houseG, tx + 0.12, by + nwH * 0.58, bz + 0.22, TOPF.papier, 0.3);
   });
 
   // 5. Eingebaute steinerne Vasca (Wasserbecken an der Nordmauer westlich der Treppe)
   const vx = -2.95 * kx, vz = nwZ + 0.55, vw = 1.48, vd = 0.78, vh = 0.52;
-  addBox(houseG, vw, vh, vd, '#d9ccb0', vx, ty + vh / 2, vz);
-  addBox(houseG, vw + 0.06, 0.06, vd + 0.06, '#d9ccb0', vx, ty + vh + 0.02, vz);
-  const vascaW = addBox(houseG, vw - 0.18, 0.04, vd - 0.18, '#3d6597', vx, ty + vh + 0.032, vz);
+  addBox(houseG, vw, vh, vd, TOPF.sand, vx, ty + vh / 2, vz);
+  addBox(houseG, vw + 0.06, 0.06, vd + 0.06, TOPF.sand, vx, ty + vh + 0.02, vz);
+  const vascaW = addBox(houseG, vw - 0.18, 0.04, vd - 0.18, TOPF.schieferblau, vx, ty + vh + 0.032, vz);
   vascaW.material.roughness = 0.25; vascaW.userData.vasca = 1; // leer ist es ohne Wasserspiegel (63-wetter.js)
 
   // 6. Terrakotta-Zitronentöpfe (conche) an Vasca, Treppe & Pergola
@@ -389,9 +389,9 @@ const buildLigTerrace = (h) => {
     addStoneRow(houseG, -lw / 2, lw / 2, z1 + 0.04, -skH + r * (skH / 4), skH / 4, 0.28);
   }
   // Niedrige südliche Steinbrüstung (lässt freien Blick auf das Meer!)
-  addBox(houseG, lw + 0.06, 0.12, 0.26, '#d9ccb0', 0, 0.06, z1 + 0.04);
+  addBox(houseG, lw + 0.06, 0.12, 0.26, TOPF.sand, 0, 0.06, z1 + 0.04);
   [-4.2, -2.5, -0.6, 1.4, 3.3, 4.4].forEach((tx, i) => {
-    tx *= kx; addTuft(houseG, tx, 0.02, z1 + 0.16, i % 2 ? '#3d862c' : '#9a9690', 0.8 + rr() * 0.35);
+    tx *= kx; addTuft(houseG, tx, 0.02, z1 + 0.16, i % 2 ? TOPF.waldgruen : TOPF.schiefer, 0.8 + rr() * 0.35);
   });
 
 };

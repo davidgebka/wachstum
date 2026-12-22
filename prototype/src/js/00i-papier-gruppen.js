@@ -180,7 +180,7 @@ Object.assign(STYLE.stile.papier, {
     vorschauGras: '@Rasen',
   },
   figuren: {
-    chr: { skin: ['#fae0c8', '#f0c49b', '#dba074', '#b8784e', '#8c5432', '#543222'], hairC: ['@K', '@B.d', '@B', '@Y.l', '@Grau', '@Or.d'], top: ['@Or', '@G.l', '@Bu', '@LaubHerbst1', '@Wein.l', '@Stein.l'], pantsC: ['@Bu.d', '@K.l', '@Laub.d', '@B.d'], boots: ['@G.d', '@Y', '@B', '@K.d'] },
+    chr: { skin: HAUT, hairC: ['@K', '@B.d', '@B', '@Y.l', '@Grau', '@Or.d'], top: ['@Or', '@G.l', '@Bu', '@LaubHerbst1', '@Wein.l', '@Stein.l'], pantsC: ['@Bu.d', '@K.l', '@Laub.d', '@B.d'], boots: ['@G.d', '@Y', '@B', '@K.d'] },
     mantel: { regen: '@Y', kalt: '@K.l' },
     handschuh: '@R.d',
     schal: ['@Bu', '@LaubHerbst2', '@LaubHerbst2', '@Wein.l', '@Bu', '@G.l'],
