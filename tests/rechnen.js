@@ -65,7 +65,7 @@ const rechner = (opt = {}) => {
   // evaluate wie bei Playwright: Funktion im Spiel ausführen, Argument und Ergebnis als Kopie
   // neuLaden(ändern): wie Speichern und Neuladen im Browser; ändern(garten, profil) darf den gespeicherten Stand vorher umbauen, false löscht das Profil
   const neuLaden = (aendern) => {
-    const sp = w.localStorage.alle(), G = 'wachstum-prototyp-v1', P = 'wachstum-profil', g = JSON.parse(sp[G]), p = JSON.parse(sp[P] || 'null');
+    const sp = w.localStorage.alle(), P = 'wachstum-profil', reg = JSON.parse(sp[P] || '{}').reg, eigen = 'wachstum-garten-' + reg, G = sp[eigen] ? eigen : 'wachstum-prototyp-v1', g = JSON.parse(sp[G]), p = JSON.parse(sp[P] || 'null');
     const r = aendern && aendern(g, p); sp[G] = JSON.stringify(g); if (r === false) delete sp[P]; else if (p) sp[P] = JSON.stringify(p);
     return rechner({ speicher: sp });
   };

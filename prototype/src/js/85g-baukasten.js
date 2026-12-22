@@ -4,7 +4,7 @@
 // Die Größe muss zum Platz passen (Beete, Bäume, Teich, Weg daneben).
 const BKC = STYLE.g('bauten'); // Farben der Vorschau im Stil-Paket (00d-stil-bauten.js)
 const shedFits = (size) => {
-  const S = SHEDSIZE[size], x0 = GARD.shed.x - S.w / 2 - 0.15, x1 = GARD.shed.x + S.w / 2 + 1.05, z0 = GARD.shed.z - S.d / 2 - 0.15, z1 = GARD.shed.z + S.d / 2 + 0.15;
+  const S = SHEDSIZE[size], x0 = GARD.shed.x - S.w / 2 - 0.15, x1 = GARD.shed.x + S.w / 2 + tankRaum(), z0 = GARD.shed.z - S.d / 2 - 0.15, z1 = GARD.shed.z + S.d / 2 + 0.15;
   const hit = (cx, cz, hw, hd) => cx + hw > x0 && cx - hw < x1 && cz + hd > z0 && cz - hd < z1;
   if (BEDS.some((b) => hit(b.x, b.z, b.w / 2 + 0.04, b.d / 2 + 0.04))) return false;
   if (GARD.trees.some((t) => hit(t.x, t.z, 0.15, 0.15))) return false;
@@ -19,23 +19,21 @@ const shedKitDialog = (tab0) => { // tab0: Reiter zum Öffnen, z. B. 'ausbau' (S
   const hO = (scn.hemi && scn.hemi[0]) || STYLE.c('hemiOben'), hU = (scn.hemi && scn.hemi[1]) || STYLE.c('hemiUnten'), sL = scn.sun || STYLE.c('sonneLicht');
   sc.add(new THREE.HemisphereLight(hO, hU, LIC.vorschauHemi)); const dl = new THREE.DirectionalLight(sL, LIC.vorschauSonne); dl.position.set(...LIC.vorschauSonnePos); sc.add(dl); sc.add(G);
   const ground = new THREE.Mesh(new THREE.CircleGeometry(1.6, 32), lam((grdNow.lawn && grdNow.lawn.sum) || GRD.lawn.sum)); ground.rotation.x = -Math.PI / 2; sc.add(ground);
-  const tankGeo = (typeof isCistern !== 'undefined' && isCistern) ? new THREE.BoxGeometry(0.62, 0.72, 0.62) : new THREE.CylinderGeometry(0.27, 0.24, 0.8, 20);
-  const tankCol = (typeof isCistern !== 'undefined' && isCistern) ? (prp.cistern || '#cfc3a8') : (prp.barrel || BKC.vorschauTonne);
-  const tank = new THREE.Mesh(tankGeo, lam(tankCol)); sc.add(tank);
+  const tank = new THREE.Group(); if (!tankMass().frei) { tankModell(tank, tankArtK()); tank.scale.setScalar(1 / 3); sc.add(tank); }
   const gebaut = () => { dlg.close(); if (GARD.build) toast(buildLine(GARD.build)); }; // Auftrag erteilt: Fenster zu, der Stand steht in der Meldung
-  const redraw = () => { const r = shedBuild(G, kit, 1 / 3); tank.scale.setScalar(TONK / 3); tank.position.set((r.W / 2 + 0.65) / 3, ((typeof isCistern !== 'undefined' && isCistern) ? 0.36 : 0.4) * TONK / 3, 0.1); };
+  const redraw = () => { const r = shedBuild(G, kit, 1 / 3); tank.position.set((r.W / 2 + tankMass().off) / 3, 0, 0.1); };
   const seg = (id, items, cur) => '<div class="cseg" id="' + id + '" role="group">' + items.map(([v, t]) => '<button data-v="' + v + '" aria-pressed="' + (v === cur) + '">' + t + '</button>').join('') + '</div>';
-  const row = (lab, k, items) => '<div class="chrRow"><span>' + lab + '</span><div class="chrOpts">' + items.map(([v, t, off]) => '<button class="chipb" data-k="' + k + '" data-v="' + v + '" aria-pressed="' + (kit[k] === v) + '"' + (off ? ' disabled title="' + esc(off) + '"' : '') + '>' + t + '</button>').join('') + '</div></div>';
+  const row = (lab, k, items) => '<div class="chrRow"><span>' + lab + '</span><div class="chrOpts">' + items.map(([v, t, off]) => '<button class="chipb" data-k="' + k + '" data-v="' + v + '" aria-pressed="' + ((k === 'stil' ? stilOf(kit) : kit[k]) === v) + '"' + (off ? ' disabled title="' + esc(off) + '"' : '') + '>' + t + '</button>').join('') + '</div></div>';
   // Farben je Teil ohne Doppelte: verglichen wird, was zu sehen ist (nach der Palette), nicht der Eintrag im Paket
   const zeig = (k, c) => c || (k === 'wall' ? (kit.wall === 'holz' ? BKC.vorschauHolz : kit.wall === 'blech' ? BKC.vorschauBlech : BKC.vorschauPutz) : SHEDCOVER[kit.cover].c);
   const farben = (k) => { const seen = new Set(); return SHEDCOL[k].map((c) => [c, zeig(k, c)]).filter(([, s]) => { const q = String(palSnap(s)); if (seen.has(q)) return false; seen.add(q); return true; }); };
   const cols = (lab, k) => '<div class="chrRow"><span>' + lab + '</span><div class="chrOpts">' + farben(k).map(([c, show], i) => { const v = c || ''; return '<button class="sw" data-c="' + k + '" data-v="' + v + '" aria-pressed="' + (palSnap(show) === palSnap(zeig(k, kit.col[k]))) + '" aria-label="' + lab + ' ' + (c ? i : 'natur') + '" style="--c:' + show + '"></button>'; }).join('') + '</div></div>';
   const info = () => { const S = shedDim(kit), C = SHEDCOVER[kit.cover];
-    return 'Gartenhaus ' + S.real + '. Das Dach fängt ' + S.area + ' m² Regen auf, bei ' + C.n + ' laufen ' + Math.round(C.run * 100) + ' % davon ab: ' + (S.area * C.run).toFixed(1).replace('.', ',') + ' Liter je Millimeter Regen für die Tonne.'
+    return SHEDSTIL[stilOf(kit)].n + ' ' + S.real + '. Das Dach fängt ' + S.area + ' m² Regen auf, bei ' + C.n + ' laufen ' + Math.round(C.run * 100) + ' % davon ab: ' + (S.area * C.run).toFixed(1).replace('.', ',') + ' Liter je Millimeter Regen für die Tonne.'
       + (kit.solar ? ' ' + kit.solar + (kit.solar === 1 ? ' Solarmodul' : ' Solarmodule') + (kit.roof === 'sattel' ? ' nach Osten und Westen.' : kit.roof === 'pult' ? ' nach Süden geneigt.' : ' aufgeständert nach Süden.') : ''); };
   const opts = (el) => {
     const box = el.querySelector('#kitOpts'); let h = '';
-    if (tab === 'form') h = row('Größe', 'size', Object.entries(SHEDSIZE).map(([k, S]) => [k, S.n + ' · ' + S.real, !shedFits(k) && k !== kit.size ? 'Dafür ist neben dem Schuppen kein Platz' : ''])) + row('Wand', 'wall', Object.entries(SHEDWALL).filter(([k]) => shedOk('wall').includes(k))) + row('Dachform', 'roof', Object.entries(SHEDROOF).filter(([k]) => shedOk('roof').includes(k)));
+    if (tab === 'form') h = row('Bauart', 'stil', Object.entries(SHEDSTIL).map(([k, A]) => [k, A.n, stilFrei(k) ? '' : 'Gesperrt: Ab Jahr 2'])) + row('Größe', 'size', Object.entries(SHEDSIZE).map(([k, S]) => [k, S.n + ' · ' + S.real, !shedFits(k) && k !== kit.size ? 'Dafür ist neben dem Schuppen kein Platz' : ''])) + row('Wand', 'wall', Object.entries(SHEDWALL).filter(([k]) => shedOk('wall').includes(k))) + row('Dachform', 'roof', Object.entries(SHEDROOF).filter(([k]) => shedOk('roof').includes(k)));
     if (tab === 'dach') h = row('Eindeckung', 'cover', Object.entries(SHEDCOVER).filter(([k]) => shedOk('cover').includes(k)).map(([k, C]) => [k, C.n])) + (!regCan('power') ? '' : row('Solarmodule', 'solar', Array.from({ length: solarMax(kit) + 1 }, (_, i) => [i, i ? String(i) : 'keine'])));
     if (tab === 'tuer') h = row('Tür', 'door', [['einfach', 'Einfache Tür'], ['doppel', 'Doppeltür']].filter(([k]) => shedOk('door').includes(k))) + row('Fenster', 'win', [['kein', 'Kein Fenster'], ['klein', 'Klein'], ['gross', 'Groß']].filter(([k]) => shedOk('win').includes(k)));
     if (tab === 'farbe') h = cols('Wand', 'wall') + cols('Dach', 'roof') + cols('Tür', 'door') + cols('Fensterrahmen', 'frame');
@@ -77,7 +75,7 @@ const shedKitDialog = (tab0) => { // tab0: Reiter zum Öffnen, z. B. 'ausbau' (S
       redraw(); opts(el); raf = requestAnimationFrame(loop);
       el.querySelectorAll('#kitTabs [data-v]').forEach((b) => { b.onclick = () => { tab = b.dataset.v; el.querySelectorAll('#kitTabs [data-v]').forEach((q) => q.setAttribute('aria-pressed', q === b)); opts(el); }; });
     },
-    () => { cancelAnimationFrame(raf); shedFree(G); ground.geometry.dispose(); tank.geometry.dispose(); if (R2) { R2.dispose(); R2.forceContextLoss(); } R2 = null; });
+    () => { cancelAnimationFrame(raf); teileWeg(G); ground.geometry.dispose(); teileWeg(tank); if (R2) { R2.dispose(); R2.forceContextLoss(); } R2 = null; });
   dlg.classList.add('wide');
 };
 ACT.shedKit = () => shedKitDialog();

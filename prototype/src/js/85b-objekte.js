@@ -5,8 +5,8 @@ const objEl = $('#objMenu');
 let objAt = null; // { k, o: Object3D, y }
 const OBJRUN = {}; // weitere Knöpfe in den festen Menüs: Aktion → Funktion(k)
 const OBJX = []; // weitere antippbare Objekte: { k, mesh: () => Object3D|null, title, info, acts }
-const objCands = () => [[heap, 'heap'], [barrel, 'tonne'], [barrelTop, 'tonne'], [shedG, 'shed']]
-  .concat(GARD.heap2 ? [[heap2, 'heap2']] : []).concat(GARD.tank2 ? [[barrel2, 'tonne'], [barrelTop2, 'tonne']] : [])
+const objCands = () => [[heap, 'heap'], [barrel, 'tonne'], [shedG, 'shed']]
+  .concat(GARD.heap2 ? [[heap2, 'heap2']] : []).concat(GARD.tank2 ? [[barrel2, 'tonne']] : [])
   .concat(OBJX.map((x) => [x.mesh(), x.k]).filter((r) => r[0] && r[0].visible));
 // Deckkraft an einer Trefferstelle: Texturen mit Ausschnitt (Sprites, Tiere, Figur) zählen nur, wo sie etwas zeigen
 const alphaAt = (m, uv) => {
@@ -35,15 +35,15 @@ const objDef = (k) => {
   if (k === 'heap' || k === 'heap2') {
     const raw = SIM.heap ? Math.round(SIM.heap.raw[q]) : 0, mat = Math.round(heapLeft(d));
     return { t: 'Komposthaufen', i: 'Reifer Kompost: ' + heapWord(d) + ' (' + mat + ' l). Noch in der Rotte: ' + raw + ' l.' + (turned ? ' In diesem Jahr schon umgesetzt.' : ''),
-      a: [cz ? ['comp', 'Kompost auf ein Beet', mat > 0] : null, !turned ? ['turn', 'Umsetzen (die Rotte geht schneller)', true] : null].concat(typeof grassActs === 'function' ? grassActs(k) : []).filter(Boolean) };
+      a: [cz ? ['comp', 'Kompost auf ein Beet', mat > 0] : null, !turned ? ['turn', 'Umsetzen (die Rotte geht schneller)', true] : null].concat(typeof grassActs === 'function' ? grassActs(k) : []).concat([['kompArt', 'Kompost gestalten', true]]).filter(Boolean) };
   }
   if (k === 'tonne') {
     const v = Math.round(SIM.tank[q]), cap = Math.round(SIM.cap ? SIM.cap[q] : TANK);
-    const nm1 = regLbl('tank', 'Regentonne'), nm2 = regLbl('tankPl', 'Regentonnen');
+    const AT = tankMass(), eig = AT.k === regF('tanks')[0], nm1 = eig ? regLbl('tank', 'Regentonne') : AT.n, nm2 = eig ? regLbl('tankPl', 'Regentonnen') : 'Zwei Speicher: ' + AT.n;
     const crk = regLbl('tankCrack', ' Die Tonne hat einen Frostriss.');
-    const t2a = regLbl('tank2Add', 'Zweite Tonne aufstellen'), t2d = regLbl('tank2Del', 'Zweite Tonne abbauen');
+    const t2a = eig ? regLbl('tank2Add', 'Zweite Tonne aufstellen') : 'Zweiten Speicher aufstellen', t2d = eig ? regLbl('tank2Del', 'Zweite Tonne abbauen') : 'Zweiten Speicher abbauen';
     return { t: GARD.tank2 ? nm2 : nm1, i: tankWord(d)[0].toUpperCase() + tankWord(d).slice(1) + ': ' + v + ' von ' + cap + ' l.' + (GARD.crack ? crk : ''),
-      a: [cz ? ['water', 'Gießkanne füllen', v > 5] : null, ['tank2', GARD.tank2 ? t2d : t2a, true]].filter(Boolean) };
+      a: [cz ? ['water', 'Gießkanne füllen', v > 5] : null, AT.frei ? ['tankWeg', 'Umsetzen', true] : ['tank2', GARD.tank2 ? t2d : t2a, true], ['tankArt', 'Anderer Regenspeicher', true]].filter(Boolean) };
   }
   if (k === 'shed') {
     const grp = (lbl, items) => { const f = items.filter(Boolean); return f.length ? [['_h', lbl]].concat(f) : []; };

@@ -251,8 +251,7 @@ const heapSim = () => {
 };
 const runSim = (o) => {
   o = o || {};
-  const regCap = typeof REG !== 'undefined' && REG && Number.isFinite(REG.waterCap) ? REG.waterCap : null;
-  TANK = (regCap != null ? regCap : (GARD.ups && GARD.ups.tank500 ? 500 : TANK1)) + (GARD.tank2 ? (regCap != null ? Math.round(regCap * 0.5) : TANK1) : 0);
+  TANK = tankKap();
   treesRun();
   POWER = powerSim();
   (o.bed != null ? BEDS[o.bed].cells : cells).forEach(pheno);
@@ -280,6 +279,7 @@ const runSim = (o) => {
   const tEmpty = Math.min(999, ...actsOf('empty', 'tonne', y).map((e) => e.d)), mends = actsOf('mend', 'tonne', y).map((e) => e.d);
   let crackD = GARD.crack != null && GARD.crack < y ? 0 : 999, crackNew = null;
   const capAt = (d) => (crackD <= d && !mends.some((m) => m >= crackD && m <= d) ? TANK - 0.6 * TANK1 : TANK); // gerissen hält eine Tonne nur noch 40 %
+  const offenM = TANKART[tankArtK()].offen || 0; // offener Speicher: Regen fällt direkt hinein, die Wasserfläche verdunstet mit der Referenzverdunstung
   let tank = Math.min(160, capAt(NSTART)), tapSum = 0, fromSum = 0, kp = 0, sp = 0;
   const noTap = typeof regCan !== 'undefined' && !regCan('tap');
   const regRoof = typeof REG !== 'undefined' && REG && Number.isFinite(REG.roofCatch) ? REG.roofCatch : null;
@@ -307,6 +307,7 @@ const runSim = (o) => {
     // Krautfäule nach Hutton: Nacht ≥ 10 °C und ≥ 6 Stunden mit rF ≥ 90 %; zwei solche Tage hintereinander = Infektionsgefahr
     const tn = WX.tmin[d], hutton = tn >= 10 && WX.hum[d] >= 6, wet = WX.hum[d] >= 6 && tn >= 8 && tx <= 30;
     kp = kp * 0.5 + (hutton && d >= SE.huttonVon ? 1 : 0); sp = sp * 0.85 + (rain >= 2 && tx < 27 && d >= SE.schneckenNassVon && d <= SE.schneckenNassBis ? 1 : 0);
+    if (offenM && d < tEmpty) tank = Math.max(0, tank + (rain - et0) * offenM);
     if (d >= tEmpty) tank = 0; else tank = Math.min(capAt(d), tank + rain * (regRoof != null ? roofCatch() * regRoof : roofCatch()));
     if (crackD === 999 && d >= SE.frostTonneVon && d < tEmpty && tn <= -7 && tank > 0.5 * TANK) { crackD = crackNew = d; tank = Math.min(tank, capAt(d)); }
     (cmp[d] || []).forEach((e) => { const b = BEDS.find((x) => x.id === e.b); if (b) b.cells.forEach((c) => { const q = idx.get(c); if (q != null) pool[q] += 6; }); });

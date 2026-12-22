@@ -16,7 +16,8 @@ REGIONS.sued = {
   n: 'Süddeutschland', gardenName: 'Mein Stückle', loc0: 'buchbach',
   trees: ['apfel', 'birne', 'kirsche', 'zwetschge'],
   crops: ['T', 'b', 'M', 'B', 'K', 'C', 'Z', 'S', 'P', 'Q', 'R', 'L', 'E', 'F', 'G', 'U', 'Y', 'D', 'N', 'J', 'X', 'A', 'H', 'V', 'I', 'c', 't', 's', 'm'],
-  waterVessel: 'barrel',
+  tanks: ['tonne', 'ibc'], // Regenspeicher von Anfang an, der erste steht im Startgarten (TANKART)
+  komposte: ['latten', 'thermo', 'wurm'], // Kompost-Bauarten (KOMPART)
   labels: {
     tank: 'Regentonne', tankPl: 'Regentonnen',
     tankCrack: ' Die Tonne hat einen Frostriss.',
@@ -38,8 +39,8 @@ REGIONS.sued = {
   pets: {
     arten: ['hund', 'katze'],
     start: [{ sp: 'hund', n: 'Wolle', fur: 'schwarzweiss', ears: 'schlapp' }],
-    def: { hund: { n: 'Wolle', fur: 'schwarzweiss', ears: 'schlapp' }, katze: { n: 'Minka', fur: 'weiss' } },
-    names: { hund: ['Wolle', 'Fiete', 'Bello', 'Emma', 'Balu', 'Rudi'], katze: ['Minka', 'Findus', 'Mohrle', 'Mimi', 'Peterle', 'Socke'] }
+    def: { hund: { n: 'Wolle', fur: 'schwarzweiss', ears: 'schlapp' }, katze: { n: 'Minka', fur: 'weiss' }, schildkroete: { n: 'Schorsch', panzer: 'oliv' } },
+    names: { hund: ['Wolle', 'Fiete', 'Bello', 'Emma', 'Balu', 'Rudi'], katze: ['Minka', 'Findus', 'Mohrle', 'Mimi', 'Peterle', 'Socke'], schildkroete: ['Schorsch', 'Frieda', 'Gustl', 'Trudi', 'Anton'] }
   },
   // Namensliste der Figur für den Namenswürfel (Etappe F4)
   names: { figur: ['Gertrud', 'Hannelore', 'Rosi', 'Erika', 'Lena', 'Mira', 'Aylin', 'Paula', 'Karl', 'Eugen', 'Jonas', 'Emre', 'Matthis', 'Toni', 'Kim', 'Luca'] },
@@ -53,6 +54,7 @@ REGIONS.sued = {
   },
   // ---- Bild und Klang (R7): die Werte von vor R7, nur hierher gezogen ----
   // Schuppen-Baukasten: was das Paket erlaubt (Teile und Farben; null = Standardfarbe des Teils). Süddeutschland hat alles und den Standardschuppen.
+  shedStyle: 'gartenhaus', // Bauart (SHEDSTIL)
   shed: {
     wall: ['holz', 'blech', 'stein'], roof: ['flach', 'pult', 'sattel'], cover: ['well', 'trapez', 'holz', 'bitumen', 'faser'], door: ['einfach', 'doppel'], win: ['kein', 'klein', 'gross'],
     col: {
@@ -95,7 +97,7 @@ REGIONS.sued = {
     ],
   },
   // Regionale Requisitenfarben (A1, E18): jede Region wählt ihre Regentonnen-/Zisternenfarben selbst
-  props: { barrel: '#3d6597', barrelRim: '#3d6597', scareCoats: ['#3d6597', '#3d862c', '#d45c2a', '#8c5432'], scareHats: ['#fae0c8', '#543222', '#3d862c'] },
+  props: { barrel: '#3d6597', scareCoats: ['#3d6597', '#3d862c', '#d45c2a', '#8c5432'], scareHats: ['#fae0c8', '#543222', '#3d862c'] },
   era: 'contemporary',
   monobloc: true,
   hedges: ['wild', 'hainbuche', 'liguster'],

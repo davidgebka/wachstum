@@ -158,9 +158,8 @@ for (const [k, R] of Object.entries(REGIONS)) {
     ok(`${k}: birdCalls valid (${R.birdCalls.map((c) => (typeof c === 'string' ? c : c.k)).join(', ')})`);
   }
 
-  // Labels & Water vessel
+  // Labels (Regenspeicher und Kompost prüft das Schema)
   if (!R.labels || !R.labels.tank) bad(`${k}: missing REG.labels.tank`);
-  if (!['barrel', 'cistern'].includes(R.waterVessel)) bad(`${k}: invalid waterVessel '${R.waterVessel}'`);
 
   // Non-sued regions: full localization checks
   if (k !== 'sued') {

@@ -7,7 +7,8 @@ REGDEF.jp = (S) => ({
   ...S, wip: false, ownLook: true, n: 'Japan', gardenName: '東北の畑', loc0: 'komori',
   trees: ['kaki', 'yuzu', 'ume', 'apfel'],
   crops: ['T', 'b', 'd', 'y', 'i', 'n', 'g', 'U', 'Y', 'I', 'Q', 'P', 'C', 'Z', 'S', 'B', 'K', 'R', 'M', 'A', 'H', 'D', 'N', 'J', 'c', 'm'],
-  waterVessel: 'barrel',
+  tanks: ['fass', 'amamizu'], // Regenspeicher von Anfang an, der erste steht im Startgarten (TANKART)
+  komposte: ['miete', 'bokashi', 'latten'], // Kompost-Bauarten (KOMPART)
   labels: {
     tank: 'Regenfass (Oke)', tankPl: 'Regenfässer',
     tankCrack: ' Das Fass hat einen Frostriss.',
@@ -63,8 +64,8 @@ REGDEF.jp = (S) => ({
   pets: {
     arten: ['hund', 'katze'],
     start: [{ sp: 'hund', n: 'Mugi', fur: 'braun', ears: 'steh' }],
-    def: { hund: { n: 'Mugi', fur: 'braun', ears: 'steh' }, katze: { n: 'Jiji', fur: 'schwarz' } },
-    names: { hund: ['Mugi', 'Heen', 'Yakul', 'Komugi', 'Sora', 'Teto'], katze: ['Jiji', 'Muta', 'Baron', 'Runa', 'Reo', 'Yuki'] }
+    def: { hund: { n: 'Mugi', fur: 'braun', ears: 'steh' }, katze: { n: 'Jiji', fur: 'schwarz' }, schildkroete: { n: 'Kame', panzer: 'oliv' } },
+    names: { hund: ['Mugi', 'Heen', 'Yakul', 'Komugi', 'Sora', 'Teto'], katze: ['Jiji', 'Muta', 'Baron', 'Runa', 'Reo', 'Yuki'], schildkroete: ['Kame', 'Genbu', 'Momo', 'Tetsu', 'Kinoko'] }
   },
   // Namensliste der Figur: Tōhoku der 1980er (Etappe F4)
   names: { figur: ['Hanako', 'Yoshiko', 'Kazuko', 'Fumi', 'Sachiko', 'Keiko', 'Naoko', 'Chie', 'Kenji', 'Shigeru', 'Takeshi', 'Isamu', 'Minoru', 'Satoshi', 'Makoto', 'Haru'] },
@@ -102,7 +103,7 @@ REGDEF.jp = (S) => ({
     { k: 'segler', n: 'Mauersegler (アマツバメ)', p: regMon([5, 6, 7, 8], 0.35, 0), wo: 'luft', pt: 2, t: 'Kreist im Hochsommer hoch über den Reisfeldern.' }
   ],
   // Hütte: warmes Zedernholz, weißer Shikkui-Putz & schiefergraue Kawara-Ziegel
-  shedStyle: 'jp',
+  shedStyle: 'naya', // Bauart (SHEDSTIL)
   shed: {
     wall: ['holz', 'blech'], roof: ['sattel', 'pult'], cover: ['kawara', 'holz', 'well', 'trapez'], door: ['einfach'], win: ['kein', 'klein'],
     col: {
@@ -140,7 +141,7 @@ REGDEF.jp = (S) => ({
       { d: 'M0 232 Q210 198 440 218 Q680 188 1000 214 L1000 300 L0 300 Z', fill: '#3d862c', eve: '#1c1716', win: '#9a9690', rain: '#3d6597' },
     ],
   },
-  props: { barrel: '#3d6597', barrelRim: '#2b2422', scareCoats: ['#2b2422', '#3d6597', '#b8784e'], scareHats: ['#f0c49b', '#3d6597'] },
+  props: { barrel: '#3d6597', scareCoats: ['#2b2422', '#3d6597', '#b8784e'], scareHats: ['#f0c49b', '#3d6597'] },
   era: '1980s',
   monobloc: true,
   hedges: ['kamelie', 'tee', 'azalee'],

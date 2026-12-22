@@ -15,13 +15,13 @@ const rastStorm = (d) => { const q = dI(d); return !!(WX.storm && WX.storm[q]) |
 const rastShed = (lx, lz) => { const a = shedAngle(), c = Math.cos(a), s = Math.sin(a); return [SHED.x + lx * c + lz * s, SHED.z - lx * s + lz * c]; };
 // Sitzmöbel: Sitzpunkt auf der Vorderkante, gedreht wie das Möbel (dk.r in Vierteldrehungen, vorn ist +z), Sitzhöhe je Möbel und Region.
 // Die Figur geht zu einem freien Feld davor und setzt sich erst dort hin. Ist davor kein Platz (Bank dicht am Beet), gilt der Sitz als unerreichbar.
-const SEATH = { holzbank: { sued: 0.48, lig: 0.5, jp: 0.4 }, stuhl: 0.46 }, SEATHIP = 0.42; // Oberkante der Sitzfläche; Gesäß über den Füßen im Bild „sit“
+const SITZBANK = ['holzbank', 'gelbebank'], SEATH = { holzbank: { sued: 0.48, lig: 0.5, jp: 0.4 }, gelbebank: { sued: 0.48 }, stuhl: 0.46 }, SEATHIP = 0.42; // Oberkante der Sitzfläche; Gesäß über den Füßen im Bild „sit“
 const seatDir = (dk) => { const a = (dk.r || 0) * Math.PI / 2; return [Math.sin(a), Math.cos(a)]; };
 const seatOf = (dk) => {
-  const [fx, fz] = seatDir(dk), sh = dk.k === 'holzbank' ? SEATH.holzbank[REGK] || SEATH.holzbank.sued : SEATH.stuhl;
+  const [fx, fz] = seatDir(dk), bk = SITZBANK.includes(dk.k), sh = bk ? SEATH[dk.k][REGK] || SEATH[dk.k].sued : SEATH.stuhl, vor = dk.k === 'gelbebank' ? 0.05 : 0.16; // schmales Brett: weiter hinten sitzen
   buildGrid(); const q = nearestFree(dk.x + fx * 0.7, dk.z + fz * 0.7); if (q < 0) return null;
   const [ax, az] = gPos(q); if ((ax - dk.x) * fx + (az - dk.z) * fz < 0.15 || Math.hypot(ax - dk.x, az - dk.z) > 1.25) return null;
-  return { x: dk.x + fx * 0.16, z: dk.z + fz * 0.16, y: Math.max(0, sh - SEATHIP) + Math.max(0, (dk.y || 0) - terraceY(dk.x, dk.z)), h: sh, fx, fz, ax, az };
+  return { x: dk.x + fx * vor, z: dk.z + fz * vor, y: Math.max(0, sh - SEATHIP) + Math.max(0, (dk.y || 0) - terraceY(dk.x, dk.z)), h: sh, fx, fz, ax, az };
 };
 const tableAt = (tables, dk) => { const t = tables.slice().sort((u, v) => Math.hypot(u.x - dk.x, u.z - dk.z) - Math.hypot(v.x - dk.x, v.z - dk.z))[0]; return t && Math.hypot(t.x - dk.x, t.z - dk.z) < 2.2 ? t : null; };
 // Tasse und Brotzeit: auf dem Tisch, sonst neben der Figur auf der Bank, beim Stuhl auf dem Boden daneben
@@ -174,7 +174,7 @@ const rastPetAt = (who) => { if (!RAST.on || RAST.phase !== 'sit' || !RAST.spot)
 // ---------- Befehl und Menü ----------
 CMD.rast = () => { if (st.speed >= 1) setSpeed(0.05); if (st.lvl !== 'garden') goGarden(); return rastStart(performance.now(), true); }; // im Zeitraffer erst langsam, sonst ginge der Befehl ins Leere; aus dem Beet zurück in den Garten, dort sitzt die Figur
 // Sitzmöbel antippen: „Hier hinsetzen“ (R2-5.2); null, wenn davor kein Platz ist
-const dekoSitz = (dk) => { const s = ['holzbank', 'plastikstuhl', 'monobloc'].includes(dk.k) ? seatOf(dk) : null; return s && seatSpot(dk.k === 'holzbank' ? 'bank' : 'stuhl', dk, s, tableAt((GARD.deko || []).filter((d) => d.k === 'metalltisch'), dk)); };
+const dekoSitz = (dk) => { const s = ['holzbank', 'gelbebank', 'plastikstuhl', 'monobloc'].includes(dk.k) ? seatOf(dk) : null; return s && seatSpot(SITZBANK.includes(dk.k) ? 'bank' : 'stuhl', dk, s, tableAt((GARD.deko || []).filter((d) => d.k === 'metalltisch'), dk)); };
 CMD.sitz = (id) => { const dk = dekoById(id), sp = dk && dekoSitz(dk); if (!sp) return false; if (st.speed >= 1) setSpeed(0.05); return rastStart(performance.now(), true, sp); };
 CMD.rastEnd = () => rastEnd(performance.now());
 OBJX.push({

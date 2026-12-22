@@ -58,7 +58,16 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Das Schema dazu ste
 |---|---|---|
 | `can` | ja, darf erben | Schalter: `lawn` Rasen und Mähen, `power` Strom und Solar, `tap` Wasserhahn als Rückfall. Abfrage nur über `regCan(…)` |
 | `water` | ja, darf erben | Wasserquellen und Gießgeräte mit Wirkungsgrad |
-| `waterVessel` | ja, darf erben | Bild des Regenspeichers |
+| `tanks` | ja, darf erben | Regenspeicher von Anfang an (Katalog `TANKART`), der erste steht im Startgarten; alle anderen ab Jahr 2 |
+
+### Bauten
+| Feld | Pflicht | Bedeutung |
+|---|---|---|
+| `komposte` | ja, darf erben | Kompost-Bauarten von Anfang an (Katalog `KOMPART`), die erste steht im Startgarten; alle anderen ab Jahr 2 |
+
+### Schalter
+| Feld | Pflicht | Bedeutung |
+|---|---|---|
 | `waterCap` | freiwillig | Fassungsvermögen des Speichers in Litern, sonst nach Ausbau |
 | `roofCatch` | freiwillig | Anteil des Dachregens, der im Speicher ankommt |
 | `view` | ja, eigener Wert | Startkamera: Blickrichtung mit freier Sicht auf die Beete |
@@ -95,7 +104,7 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Das Schema dazu ste
 | Feld | Pflicht | Bedeutung |
 |---|---|---|
 | `shed` | ja, eigener Wert | Baukasten der Hütte: erlaubte Teile, Farben, Startbau `kit` |
-| `shedStyle` | freiwillig | Eigenes Hüttenmodell |
+| `shedStyle` | ja, eigener Wert | Bauart der Hütte (Katalog `SHEDSTIL`), je Region eine eigene |
 | `house` | ja, eigener Wert | Wohnhaus und Gelände am Rand (`terraceY`/`terraceD` Terrasse, `porchY`/`porchD` Veranda) |
 | `pergola` | freiwillig | Pergola; `zN` = Abstand der Mitte vom Nordrand in m |
 | `anker` | ja, darf erben | Woran Lichterketten hängen dürfen, `max` = größte Länge in m |

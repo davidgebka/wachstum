@@ -27,6 +27,8 @@ for (const reg of ['sued', 'lig', 'jp']) {
     await inRegion(page, reg);
     const errors = await open(page);
     const r = await page.evaluate(async () => {
+      // feste Figur: die ausgewürfelte könnte eine Jacke in der Farbe des Werkzeugs tragen, die der Arm dann verdeckt
+      Object.assign(window.__st.chr, { top: 0, topArt: 'hemd', over: 'keins', overC: 0, pants: 'lang', pantsC: 0, boots: 0, hat: 'stroh', hairC: 1, glasses: 'keine', extra: 'keins', pattern: 'uni' });
       const A = window.__api, T = A.tx((o) => o.TOOLC), hex = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16));
       const zahl = async (url, col) => { const i = new Image(); i.src = url; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const D = g.getImageData(0, 0, c.width, c.height).data, q = hex(col); let n = 0; for (let k = 0; k < D.length; k += 4) if (D[k + 3] > 200 && Math.abs(D[k] - q[0]) + Math.abs(D[k + 1] - q[1]) + Math.abs(D[k + 2] - q[2]) < 10) n++; return n; };
       const out = {};

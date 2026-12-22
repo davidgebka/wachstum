@@ -6,7 +6,8 @@ REGDEF.lig = (S) => ({
   ...S, wip: false, ownLook: true, n: 'Ligurien', gardenName: 'Orto sulla fascia', loc0: 'castellaro',
   trees: ['olive', 'feige', 'zitrone', 'birne'],
   crops: ['T', 'b', 'a', 'f', 'e', 'r', 'o', 'p', 'Y', 'U', 'I', 'H', 'B', 'A', 'S', 'E', 'C', 'Z', 'L', 'D', 'N', 'J', 'M', 'R', 't', 's', 'm'],
-  waterVessel: 'cistern',
+  tanks: ['zisterne', 'ring', 'ibc'], // Regenspeicher von Anfang an, der erste steht im Startgarten (TANKART)
+  komposte: ['draht', 'latten'], // Kompost-Bauarten (KOMPART)
   pergola: { x: 3.9, zN: 1.15, y: 0.34, w: 4.2, d: 2, h: 2.3, wood: '#8c5432', leaf: '#3d862c', leaf2: '#9a9690' },
   labels: {
     tank: 'Zisterne (Cisterna)', tankPl: 'Zisternen',
@@ -74,6 +75,7 @@ REGDEF.lig = (S) => ({
   // Leerlauf-Gesten: kein Handy, dafür der Blick aufs Meer und das Buch im Schatten
   gesten: [{ k: 'ferne', p: 1, wetter: 'trocken' }, { k: 'look', p: 0.8 }, { k: 'stretch', p: 0.5 }, { k: 'scrape', p: 0.3 }, { k: 'buch', p: 0.8, wetter: 'heiss' }, { k: 'buch', p: 0.4, von: 16, bis: 24 }, { k: 'werkzeug', p: 0.6 }],
   // Hütte: warmer Kalkputz / Ocker-Bruchstein, echtes Terrakotta-Dach (#d45c2a), grüne Fensterläden
+  shedStyle: 'rustico', // Bauart (SHEDSTIL)
   shed: {
     wall: ['stein'], roof: ['sattel', 'pult'], cover: ['ziegel', 'ardesia'], door: ['einfach', 'doppel'], win: ['klein', 'gross'],
     col: {
@@ -115,11 +117,7 @@ REGDEF.lig = (S) => ({
     wallBase: '#9a9690',
     slabBot: '#8c5432',
     treeLeaf: '#8b9440',
-    compostWall: '#9a9690',
-    compostTop: '#8c5432',
     barrel: '#b8784e',
-    barrelRim: '#8c5432',
-    barrelTop: '#9a9690',
     scareCoats: ['#d45c2a', '#fae0c8', '#3d862c', '#3d6597'],
     scareHats: ['#f0c49b', '#b8784e', '#543222']
   },

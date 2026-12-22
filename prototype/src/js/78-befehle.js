@@ -12,7 +12,10 @@ const CMD = {
   roof(bedN) { const b = BEDS[bedN]; b.spec.roof = b.roof = !b.roof; resim(); },
   collar(bedN) { const b = BEDS[bedN]; b.spec.collar = b.collar = !b.collar; resim(); },
   // zweite Regentonne anschließen oder wieder abbauen: doppelt so viel Regenwasser für trockene Wochen
-  tank2() { pushUndo(); if (GARD.tank2) delete GARD.tank2; else { GARD.tank2 = true; goal('tonne2'); } placeProps(); buildGrid(); resim(); },
+  // Bauart von Regenspeicher und Kompost (28b-speicher.js); p = Platz für einen frei stehenden Speicher
+  tankArt(k, p) { if (!TANKART[k] || !tankFrei(k) || (TANKART[k].frei && !p)) return false; pushUndo(); GARD.tankArt = k; if (p) GARD.tankAt = { x: p.x, z: p.z }; else delete GARD.tankAt; sanSpeicher(GARD); shedTick(); placeProps(); buildGrid(); resim(); return true; },
+  kompArt(k) { if (!KOMPART[k] || !kompFrei(k)) return false; pushUndo(); GARD.kompArt = k; sanSpeicher(GARD); placeProps(); resim(); return true; },
+  tank2() { if (tankMass().frei) return; pushUndo(); if (GARD.tank2) delete GARD.tank2; else { GARD.tank2 = true; goal('tonne2'); } placeProps(); buildGrid(); resim(); },
   pile() { GARD.pile = true; placeProps(); resim(); goal('igel0'); },
   // Zweige zwischen die Reihen stecken: die Katze scharrt hier nicht mehr
   twigs(bedN) { const b = BEDS[bedN]; b.spec.twigs = b.twigs = !b.twigs; resim(); },

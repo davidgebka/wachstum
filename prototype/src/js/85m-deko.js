@@ -6,7 +6,7 @@ const DEKO_MAX = 12;
 const DEKO_KAT = {
   plastikstuhl: {
     n: 'Plastikstuhl', desc: 'Der treue Gartenklassiker für die kurze Pause in der Sonne.',
-    unlock: 'deko:plastikstuhl', r: 0.42, s: 1.35,
+    unlock: 'deko:plastikstuhl', r: 0.42, s: 1, bau: 'klappstuhl',
     var: {
       sued: { n: 'Weißer Plastikstuhl', c: '#e8ecee', c2: '#d9ccb0' },
       lig: { n: 'Eisenstuhl', c: '#3d6597', c2: '#543222' },
@@ -21,6 +21,11 @@ const DEKO_KAT = {
       lig: { n: 'Steinbank', c: '#d9ccb0', c2: '#9a9690' },
       jp: { n: 'Engawa-Bank', c: '#b8784e', c2: '#8c5432' }
     }
+  },
+  gelbebank: {
+    n: 'Gelbe Bank', desc: 'Schmale Bank aus drei Brettern mit ausgestellten Beinen. Zum Sitzen von beiden Seiten.',
+    unlock: '', r: 0.8, s: 1, bau: 'gelbebank',
+    var: { sued: { n: 'Gelbe Bank', c: '#f4c030', c2: '#f0c49b' } }
   },
   metalltisch: {
     n: 'Metalltisch', desc: 'Runder Beistelltisch für Kanne, Tasse und Samentüten.',
@@ -42,7 +47,7 @@ const DEKO_KAT = {
   },
   monobloc: {
     n: 'Monobloc-Stuhl', desc: 'Der weltweite Gartenklassiker aus weißem Kunststoff — ab den 1970ern überall zu Hause.',
-    unlock: 'deko:plastikstuhl', r: 0.42, s: 1.35,
+    unlock: 'deko:plastikstuhl', r: 0.42, s: 1, bau: 'monobloc',
     var: {
       sued: { n: 'Weißer Monobloc', c: '#e8ecee', c2: '#d9ccb0' },
       lig: { n: 'Sedia Monobloc', c: '#e8ecee', c2: '#d9ccb0' },
@@ -117,12 +122,8 @@ const buildDekoMesh = (o) => {
   const v = dekoVar(o.k); if (!v) return null;
   const rk = typeof REGK !== 'undefined' ? REGK : 'sued';
   const g = new THREE.Group(), m1 = dkMat(v.c), m2 = dkMat(v.c2 || v.c);
-  if (o.k === 'plastikstuhl' || o.k === 'monobloc') {
-    dkBox(g, 0.36, 0.04, 0.34, m1, 0, 0.32, 0);
-    dkBox(g, 0.36, 0.34, 0.04, m1, 0, 0.49, -0.15);
-    dkBox(g, 0.04, 0.03, 0.32, m2, -0.16, 0.45, 0);
-    dkBox(g, 0.04, 0.03, 0.32, m2, 0.16, 0.45, 0);
-    [[-0.14, -0.13], [0.14, -0.13], [-0.14, 0.13], [0.14, 0.13]].forEach(([x, z]) => dkBox(g, 0.035, 0.32, 0.035, m2, x, 0.16, z));
+  if (DEKO_KAT[o.k].bau) {
+    const T = bauTeile(g); MOEBEL[DEKO_KAT[o.k].bau](T, v.c, v.c2 || v.c); T.fertig(); g.children.forEach((m) => { m.castShadow = m.receiveShadow = true; });
   } else if (o.k === 'holzbank') {
     if (rk === 'jp') {
       // Niedrige Engawa-Bank ohne Lehne
@@ -235,6 +236,7 @@ const dekoFree = (v) => !v.unlock || isFrei(v.unlock);
 const dekoIcon = (k, c, c2) => {
   const s = 'fill="' + esc(c) + '" stroke="' + esc(c2 || c) + '" stroke-width="1.6" stroke-linejoin="round"';
   if (k === 'plastikstuhl' || k === 'monobloc') return '<svg viewBox="0 0 36 36" aria-hidden="true"><rect x="10" y="6" width="16" height="12" rx="3" ' + s + '/><rect x="8" y="18" width="20" height="4" rx="1.5" ' + s + '/><path d="M10 22l-1 9M26 22l1 9M12 18v-6M24 18v-6" fill="none" stroke="' + esc(c2 || c) + '" stroke-width="2" stroke-linecap="round"/></svg>';
+  if (k === 'gelbebank') return '<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 12l5-3h25v6l-4 3H3z" ' + s + '/><path d="M3 12h26l4-3M29 12v6" fill="none" stroke="' + esc(c2 || c) + '" stroke-width="1.2"/><path d="M6 18h4L7 29H3zM23 18h4l3 11h-4z" ' + s + '/></svg>';
   if (k === 'holzbank') return '<svg viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="10" width="28" height="6" rx="2" ' + s + '/><rect x="3" y="19" width="30" height="4" rx="1.5" ' + s + '/><path d="M7 23v8M29 23v8M7 16v3M29 16v3" fill="none" stroke="' + esc(c2 || c) + '" stroke-width="2.4" stroke-linecap="round"/></svg>';
   if (k === 'metalltisch') return '<svg viewBox="0 0 36 36" aria-hidden="true"><ellipse cx="18" cy="12" rx="13" ry="5" ' + s + '/><path d="M18 17v12M11 29h14" fill="none" stroke="' + esc(c2 || c) + '" stroke-width="2.4" stroke-linecap="round"/></svg>';
   if (k === 'dusche') return '<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M12 31V9a5 5 0 0 1 10 0v2" fill="none" stroke="' + esc(c) + '" stroke-width="2.6" stroke-linecap="round"/><path d="M19 13h6l-1 3h-4z" ' + s + '/><path d="M19 19l-1 3M22 20v3M25 19l1 3" fill="none" stroke="#9a9690" stroke-width="1.6" stroke-linecap="round"/></svg>';

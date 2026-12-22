@@ -283,8 +283,8 @@ function extractDatabase() {
     const badCalls = (R.birdCalls || []).filter((c) => !birdCallSynths.includes(typeof c === 'string' ? c : c.k));
     add('birdCalls', 'birdCalls (CALLK)', (R.birdCalls || []).length >= 4 && !badCalls.length ? 'ok' : 'err',
       `${(R.birdCalls || []).length} Rufe` + (badCalls.length ? ` (unbekannt: ${badCalls.map((c) => typeof c === 'string' ? c : c.k).join(',')})` : ''));
-    add('waterVessel', 'waterVessel + labels', ['barrel', 'cistern'].includes(R.waterVessel) && R.labels && R.labels.tank ? 'ok' : 'err',
-      `${R.waterVessel || '?'} / ${(R.labels && R.labels.tank) || '?'}`);
+    add('tanks', 'tanks + labels', Array.isArray(R.tanks) && R.tanks.length && R.labels && R.labels.tank ? 'ok' : 'err',
+      `${(R.tanks || ['?']).join(', ')} / ${(R.labels && R.labels.tank) || '?'}`);
     add('edge', 'edge / pergola', R.edge ? 'ok' : 'warn', `${R.edge || 'keine'}${R.pergola ? ' + pergola' : ''}`);
     if (k !== 'sued') {
       add('intro', 'intro', R.intro ? 'ok' : (R.wip ? 'warn' : 'err'), R.intro ? 'vorhanden' : 'fehlt');
@@ -350,7 +350,7 @@ function printMatrix(db) {
     ['Garden', ...keys.map((k) => db.regions[k].gardenName || '-')],
     ['ownLook', ...keys.map((k) => db.regions[k].ownLook ? 'yes' : 'no')],
     ['Edge', ...keys.map((k) => (db.regions[k].edge || 'keine') + (db.regions[k].pergola ? '+perg' : ''))],
-    ['Water', ...keys.map((k) => db.regions[k].waterVessel || '-')],
+    ['Water', ...keys.map((k) => (db.regions[k].tanks || ['-']).join(', '))],
     ['Trees', ...keys.map((k) => (db.regions[k].trees || []).length)],
     ['Crops', ...keys.map((k) => (db.regions[k].crops || []).length)],
     ['Birds', ...keys.map((k) => (db.regions[k].birds || []).length)],

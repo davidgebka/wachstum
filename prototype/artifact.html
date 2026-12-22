@@ -537,7 +537,7 @@ body.watch #czTools,body.watch #czKorb,body.watch #czVogel,body.watch #pausePill
 .dekoCard{display:flex;align-items:center;gap:12px;padding:12px;border:1.5px solid var(--frame);border-radius:14px;background:var(--panel);box-shadow:2px 2px 0 var(--sh)}.dekoCard.lock{opacity:.6;box-shadow:none}
 .dekoCard>div{flex:1;min-width:0}.dekoCard b{display:block;font-size:14px;margin-bottom:2px}.dekoCard small{display:block;font-size:12px;line-height:1.35;color:var(--mute)}
 .dekoIco{width:46px;height:46px;border-radius:12px;background:var(--soft);border:1.5px solid var(--line);display:grid;place-items:center;flex-shrink:0}.dekoIco svg{width:32px;height:32px}
-.dekoCard .btn{flex-shrink:0;padding:0 12px;height:34px;font-size:12.5px}
+.artCard img{border-radius:10px;background:var(--soft);flex-shrink:0}.dekoCard .btn{flex-shrink:0;padding:0 12px;height:34px;font-size:12.5px}
 .dekoPlaced{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .nbTabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px;border-bottom:1.5px solid var(--line);padding-bottom:8px}
 .nbTabs button{min-height:38px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font-weight:600;font-size:13px;cursor:pointer}
@@ -733,7 +733,7 @@ window.addEventListener('error', function (e) {
 <script>
 (() => {
 const $ = (s) => document.querySelector(s);
-const INFO = {"version": "0.35", "datum": "2026-12-22", "neu": ["Zwei Schichten: Über dem Oberteil trägt die Figur Weste, Strickjacke, Arbeitsjacke oder Mantel, in eigener Farbe. Dazu kommt je Region ein eigenes Stück: Walkjacke, Leinenhemd oder Hanten. In den anderen Regionen gibt es sie ab dem zweiten Jahr.", "Fünf neue Gesichter: wach, sanft, markant, mit Lachfalten und mit vollen Lippen.", "Regenkleidung je Region: gelbe Jacke mit Knebeln in Süddeutschland, gewachste Jacke in Ligurien, Regenanzug in Japan.", "Lichterketten hängst du jetzt selbst auf: in der Stromkarte „Umhängen“ wählen und zwei Punkte im Garten antippen, am Schuppendach, an Bäumen, Pfosten, Pergola oder Mauer. Vor dem Bestätigen siehst du Verlauf und Länge.", "„Abend ansehen“ steht nur noch unter „Mehr“ und in der Stromkarte.", "Ausstattung „ab Jahr 2“, zum Beispiel die Außendusche, kommt nun wirklich erst im zweiten Gartenjahr. Was du schon freigeschaltet hast, bleibt."], "frueher": [{"version": "0.34", "datum": "2026-12-22", "neu": ["Hinsetzen, wo du willst: Tippe auf eine Bank oder einen Stuhl und wähle „Hier hinsetzen“.", "Neue Gesten: Die Figur liest, schreibt ins Gartenbuch, prüft ihre Schere oder schaut in die Ferne, je nach Region, Wetter und Uhrzeit. Aufs Handy schaut sie nur noch in Süddeutschland.", "In Ligurien kann eine Landschildkröte einziehen. Sie wandert über die Wiese und frisst Salatblätter; im Winter schläft sie eingegraben.", "Pro Garten gibt es jetzt eine eigene Katze. Hast du schon zwei, bleiben beide. In Japan heißen die Tiere neu, zum Beispiel Jiji, Muta oder Yakul.", "Figur anpassen: Würfel für Namen, die zur Region passen, deutlichere Knöpfe für Würfeln und Rückgängig, größere Bilder für Kopf, Oberteil, Hose und Schuhe.", "Schnecken lassen sich leichter antippen, und die Jahreszeitenleiste verdeckt den Garten nicht mehr."]}, {"version": "0.33", "datum": "2026-12-22", "neu": ["Jede Region hat ihre eigenen Farben: Altrosa, Rot und Waldgrün in Süddeutschland, Terrakotta, Olive und Meer in Ligurien, Indigo und Kirschblüte in Japan. Alle stammen aus einem gemeinsamen Farbtopf.", "Der Hintergrund ist eine ruhige Farbe der Region. Jede Jahreszeit legt einen zarten Farbton über den Garten, tiefe Sonne wärmt ihn.", "Neu unter „Darstellung“: das Bild „Abstrakt“. Es zeigt deinen Garten wie ein Plakat in sechs Farben.", "Knöpfe, Karten und Menüs tragen die Farben der Region und sind besser lesbar, auch im dunklen Modus.", "Für Oberteil, Hose und Schuhe gibt es je sechs Farben, passend zur Region. Hund und eigene Katze tragen ein Halsband in der Farbe des Oberteils.", "Die Figur geht zügiger, passend zu den größeren Gärten."]}, {"version": "0.32", "datum": "2026-12-22", "neu": ["Alles in echter Größe: Die Figur ist jetzt etwa 1,70 m groß, und Schuppen, Regentonne, Bank, Tisch, Werkbank und Terrasse passen dazu.", "Mehr Platz: Die Gärten sind auf etwa 14 × 9 m gewachsen. Dein gespeicherter Garten wächst beim ersten Laden mit, alles rückt auseinander. Beete, Bäume und Pflanzen bleiben, wie sie sind.", "Pflanzabstand: Für jede Pflanzung kannst du weit, normal oder eng wählen. Eng bringt mehr, wenn Kompost, Wasser und Schneckenschutz mithalten. Weit ist genügsamer.", "Hinsetzen sieht jetzt nach Sitzen aus: mit Knien, auf der Bank, dem Stuhl und auf dem Boden.", "Große Vögel wie Krähe, Elster und Möwe sind schlanker und haben echte Maße. Hunde gibt es nur noch in einer Größe.", "Die Startansicht schaut näher auf Beete und Schuppen."]}, {"version": "0.31", "datum": "2026-12-22", "neu": ["Unter der Haube: Für alle Regionen gilt jetzt ein gemeinsames Regelwerk. Es legt fest, was überall gleich ist und was jede Region selbst mitbringt. Neue Regionen werden damit automatisch auf Vollständigkeit geprüft.", "Rasen, Strom und Wasserhahn sind je Region ein- und ausschaltbar. An den bestehenden Gärten ändert sich dadurch nichts."]}, {"version": "0.30", "datum": "2026-12-22", "neu": ["Tiere in Bewegung: Der Hund steht erst auf, bevor er losläuft. Vögel fliegen um den Schuppen herum statt hindurch, und sie fliegen auf, wenn eine Katze nah kommt.", "Regen und Arbeit: neue Kapuze, die den ganzen Kopf umschließt. Schirm und Mäher liegen jetzt wirklich in der Hand, und die Figur schaut sich um, streckt sich, scharrt mit dem Fuß oder schaut aufs Handy.", "Schuppen: Das Baufenster schließt nach „Bauen“, das Gerüst passt zum geplanten Schuppen, die Erntekiste wandert beim Umsetzen mit, und keine Farbe steht mehr doppelt zur Wahl.", "Bänke und andere Ausstattung stehen nach dem Umsetzen fest auf dem Boden. Beim Aussuchen des Platzes siehst du das Stück selbst.", "Apfelschorf: Der Baum erklärt jetzt, was los ist, was heute hilft und was erst im Herbst oder Winter dran ist.", "Augen passen bei dunkler Haut zum Gesicht, und die Figur spricht in Ligurien und Japan auch bei Aufgaben, Bäumen und Haustieren die Landessprache."]}, {"version": "0.29", "datum": "2026-12-22", "neu": ["Pause mit Platz: Die Figur setzt sich jetzt wirklich auf Bank und Stuhl, schaut nach vorn und isst und trinkt wieder. Niemand läuft mehr durch die Bank.", "Werkzeuge behalten ihre Farbe: Gießkanne, Schlauch, Spaten, Gabel und Rechen sehen beim Tragen und beim Arbeiten gleich aus, in jeder Region.", "Der Garten zeigt sich beim Start von seiner besten Seite: freie Sicht auf die Beete statt über Haus und Schuppen. Drehen geht wie immer.", "Weniger Unterbrechungen: Der Bericht „Während du weg warst“ sperrt nichts mehr, und beim Grasschnitt wählt die Figur nach zwölf Sekunden selbst, wenn du nicht antwortest.", "Ligurien: Neue Gärten starten wieder. Gemäht wird dort nicht mehr, denn es gibt keinen Rasen, und die Zitrone blüht im April statt im Januar.", "Im Tutorial klappt „Vesper machen“ auch aus dem Beet heraus, und beim Zuschauen ist der richtige Knopf hervorgehoben.", "Planen: Rundgang, Wünsche und Rasen mähen sind wieder da."]}, {"version": "0.28", "datum": "2026-12-21", "neu": ["Neue spielbare Region — Etappe 6: Japan / Tōhoku (東北の畑)! Auf der Weltkarte spielbar mit eigenen Klimadaten (Morioka, Sendai, Yamagata), schneereichen Wintern, Tsuyu-Regenzeit und eigenem kompaktem Bergdorf-Startgarten mit Bambuszaun, Trittsteinen und Kawara-Holzschuppen.", "Vollständig regionale Flora & Fauna: Kaki (Hiratanenashi/Fuyū), Yuzu (Kitō, frosthart), Ume (Nankō/Shirokaga) und fünf japanische Kulturen mit eigener Zeichnung (Daikon, Edamame, Shiso, Negi, Komatsuna) sowie 23 Tōhoku-Vogelarten (u. a. Uguisu, Mejiro, Hiyodori, Ōruri, Kibitaki, Mukudori, Kisekirei, Dickschnabelkrähe) und neue Katzenfelle (Chachamaru, Kinako, Kuro, Momo).", "Eigene Onigiri-, Hoshigaki- & Grüntee-Pause (Ocha), Indigo-Arbeitskleidung mit Sugegasa-Hut, 10 Tōhoku-Rezepte, 20 regionale Ziele, 4 Kapitel, Begrüßungskarte und 100 % japanische Sprechblasen (mit sanften Iwate-ben-Akzenten) — passend zur bereits regionalen Yo-Pentatonik mit Koto-Zupf und Uguisu/Mejiro-Rufen."]}, {"version": "0.27", "datum": "2026-12-21", "neu": ["Musik reagiert jetzt feinfühlig auf Wetter und Tageszeit: Regen schließt den Filter stufenlos und gibt mehr Hall; Schnee verlangsamt das Tempo und mischt hohe, kristalline Glöckchen ein; Wind/Sturm lässt Flächen sanft atmen und hebt den Puls; Sommerhitze macht die Musik entspannt-flirrend, Frost klarer; abends und nachts wechselt sie in ein ruhiges, tieferes Schlaflied-Register."]}, {"version": "0.26", "datum": "2026-12-21", "neu": ["Hintergrundmusik ist jetzt regional geprägt: Süddeutschland behält seinen ruhigen Dur-/Pentatonik-Klang; Ligurien spielt sonniges Mixolydisch mit warmen Flächen, leichtem Mandolinen-/Nylon-Zupf und eigenem Glöckchen; Japan nutzt die japanische Yo-Pentatonik mit offenen Quartenflächen, Koto-Zupf und feinem Windspiel-Klang.", "Vogelstimmen sind jetzt ebenfalls regional (REG.birdCalls): Ligurien ruft mit Italiensperling, Samtkopfgrasmücke, Zaunkönig, Mittelmeermöwe, Nebelkrähe sowie saisonal Wiedehopf (hup-hup-hup) und Bienenfresser; Japan mit Mejiro (Japanbrillenvogel) und saisonal Uguisu (hō-hokekyo). Süddeutschland behält seinen vertrauten Gartenchor inkl. Kuckuck."]}, {"version": "0.25", "datum": "2026-12-21", "neu": ["Ligurien bekommt vollständige regionale Flora & Fauna: Olivenbaum (Taggiasca, immergrün), Zitronenbaum (Sfusato/Chinotto, frostempfindlich), Feigenbaum (Dottato) sowie fünf neue Mittelmeer-Kulturen mit eigener Zeichnung (Artischocke, Fenchel, Aubergine, Rosmarin, Oregano).", "23 charakteristische Vogelarten für Ligurien (u. a. Mittelmeermöwe, Samtkopfgrasmücke, Wiedehopf mit Federhaube, Bienenfresser, Italiensperling, Nebelkrähe, Zaunkönig), passende Fellfarben für Pesto/Oliva/Moka/Romeo und eine sonnende Mauereidechse (Lucertola) auf der Trockenmauer.", "Ligurien-Architektur & Pause abgerundet: echte quadratische Kalkstein-Zisterne statt Regentonne (inkl. passender Beschriftung), schattige Holz-Pergola über der Kies-Piazza, eigene Mokka- und Focaccia-Bilder in der Pause, eigene regionale Ziele und eine einmalige Begrüßungskarte (REG.intro).", "Süddeutschland auf demselben Niveau: dezentes Dorfkirchen-Geläut und Grillenzirpen am Sommerabend, eine Start-Holzbank im Garten sowie klare regionale Kultur- und Baumlisten. Eigene Farbpaletten unter „Darstellung“ überschreiben jetzt auch Regionen mit eigenem Look (inkl. Japan)."]}, {"version": "0.24", "datum": "2026-12-21", "neu": ["Weltkarte komplett neu als echte Mercator-Projektion mit feinen Küstenlinien (Natural Earth 1:50m) und dezenten Landesgrenzen. Die Karte nutzt exakt 5 Farben aus der Palette der gewählten Region und färbt sich beim Anklicken anderer Regionen sofort um.", "Alle Sprechblasen in Ligurien sind jetzt durchgängig auf Italienisch — fehlende Arbeitssprüche sowie direkte Meldungen (Schnecken, Vogelfutter, Vogelscheuche, Deko, Vasca, Wasserschale, Abspülen, Buddelecke) wurden über das Regionspaket ergänzt.", "Eigene Standardkleidung für Ligurien: cremefarbenes Leinenhemd, hochgekrempelte Hose, Ledersandalen, Strohhut und Halstuch. Wer sein Outfit anpasst, behält die eigene Wahl dauerhaft gespeichert.", "Legendenpunkt „Aktiv“ auf der Weltkarte wieder rund statt gestreckt."]}, {"version": "0.23", "datum": "2026-12-21", "neu": ["Ligurien (Orto sulla fascia) komplett überarbeitet: eigene schmale Küstenterrasse (10,2 × 5,2 m), warmer Kalkputz-Schuppen mit echtem Terrakotta-Dach, harmonische Kalkstein-Trockenmauer ohne harte Kontraste, abgesenkte vordere Terrassenkante, olivgrünes Baumlaub, dezenter Kompost und eine kleine Kies-Piazza mit Steinbank, Mosaiktisch und Eisenstuhl.", "Vier eigene mediterrane Startbeete in Ligurien: Basilico & Pomodori, Zucchini & Cipolle, Erbe & Orto Invernale sowie Fave & Fragole.", "Weltkarte als geschichteter Papierschnitt-Atlas neu gestaltet: organische Küstenlinien, feines Gradnetz, kleiner Kompass, Legende und saubere Hilfslinien für Süddeutschland und Ligurien."]}, {"version": "0.22", "datum": "2026-12-21", "neu": ["Neue spielbare Region: Ligurien (Liguria) ist auf der Weltkarte freigeschaltet! Dein Orto liegt auf einer Steinterrasse (fascia) mit Trockenmauer, ockerfarbenem Steinschuppen, Terrakotta-Dach und Meerhorizont.", "Echte Mittelmeer-Mechanik: Zisterne (1.200 l) mit 80 % Dachabfluss und ohne unbegrenztes Leitungswasser — im trockenen Sommer wird Mulchen und sparsames Gießen wichtig. Klima jetzt auch für Imperia (neben Genua, Sanremo und La Spezia).", "Voll lokalisiert: italienische Sprechblasen, Mokka-Pause mit Focaccia, Hund Lucky, Nachbarskatzen (Pesto, Oliva, Moka, Romeo), 9 ligurische Rezepte (u. a. Pesto alla genovese, Torta pasqualina, Farinata) und regionale Deko (Eisenstuhl, Steinbank, Mosaiktisch, Mauerdusche)."]}, {"version": "0.21", "datum": "2026-12-21", "neu": ["Weltkarte & „Meine Gärten“: Alle geplanten Regionen stehen jetzt in ihrer Landessprache auf der Papier-Weltkarte. Süddeutschland ist spielbar, Ligurien und 東北 (Tōhoku) sind als „In Arbeit“ vorgemerkt.", "Neues Naturbuch mit vier Reitern: Vögel, Samentüten & Reiser, Rezepte und Ziele (gegliedert nach Können, Garten und Region).", "Deko-Katalog im Garten: Weißer Plastikstuhl, Holzbank, Metalltisch und Außendusche lassen sich frei im Rasen aufstellen, drehen, umsetzen und abbauen — mit regionalen Varianten und gemeinsamer Freischaltung im Profil."]}, {"version": "0.20", "datum": "2026-12-21", "neu": ["Überarbeitete Gärtnerin im weichen Papierschnitt-Stil: rundere Gesichts- und Haarformen, klarer Hals und Kragen, lebendige 3/4-Ansichten im Garten sowie sauber sitzende Mäntel, Latzhosen-Träger auf dem Rücken und Werkzeuge.", "Hund und Katzen passen jetzt im selben Papierschnitt-Stil direkt zur Gärtnerin – mit weichen Bewegungen beim Gehen, Sitzen, Schlafen, Graben und Bauch-Streicheln sowie wählbaren Ohren, Ruten und Fellmustern.", "Auch in Hock- und Grabposen bleiben Figuren und Werkzeuge sauber zusammengesetzt; neue Katalog-Optionen lassen sich künftig nach demselben Stil ergänzen."]}, {"version": "0.19.5", "datum": "2026-12-21", "neu": ["Farbpalette „Standard“ bleibt nach dem Neuladen dauerhaft gespeichert statt auf „Siebdruck“ zurückzuspringen.", "Hinweise (Toasts) sitzen jetzt sauber über der Pinsel-/Platzierleiste, damit weder „Rückgängig“ noch „Ganze Reihe“ verdeckt werden; Meldungen nach dem Rundgang bleiben länger lesbar.", "Vesper-Pause der Gärtnerin hat wieder vier animierte Bilder; alle Knöpfe im Figuren-Editor sind auf schmalen Handys mindestens 44 × 44 px groß."]}, {"version": "0.19.4", "datum": "2026-12-21", "neu": ["Reifer Salat und Radieschen zeigen jetzt spätes Schossen und Samenstände, späte Buschbohnen herbstliches Vergilben.", "Ziele, Rezepte, Blütenmeldungen und Pflanzen-Metadaten sind jetzt offen pro Region erweiterbar – bereit für Weltkarte, Ligurien und Japan.", "Bessere Bedienbarkeit: ruhigere Screenreader-Ausgabe, „Esc“ schließt das Klangmenü mit Fokus-Rückkehr und ein Hinweis erscheint, falls der Browserspeicher voll ist."]}, {"version": "0.19.3", "datum": "2026-12-21", "neu": ["Abend- und Nachtlicht jetzt mit einem Tipp erreichbar: Mond-Knopf rechts oben neben „Folgen“ und „Klang“ (wechselt beim Planen automatisch zurück zum Tag).", "Bienen, Hummeln, Marienkäfer, Schnecken, Würmer und Falter sind im Beet-Zoom etwas größer und damit klarer im Detail zu erkennen."]}, {"version": "0.19.2", "datum": "2026-12-21", "neu": ["Menü „Darstellung“ aufgeräumt: übersichtliches Farbkarten-Raster mit Farbpunkten statt langer Knopfreihe.", "Beet-Beschriftungen weichen dem Kompasswürfel und den Knöpfen sauber aus (Desktop und Handy).", "Kleineres und schnelleres Spiel (rund 390 KB Altcode der früheren Puppe entfernt) sowie bessere Lesbarkeit auf schmalen Handys."]}, {"version": "0.19.1", "datum": "2026-12-21", "neu": ["Aufgabenkarten in „Gärtnern“ sind jetzt zweizeilig und deutlich besser lesbar – auch bei langen Baumpflege-Texten.", "Wetterangaben zeigen bei Frost/Schneewetter „Schnee“ statt „Regen“ und nutzen echte Minuszeichen (−).", "Rückblick-Dialog, Sprechblasen, Tier-Tipps, Samentüten und Auswahlleisten sprechen jetzt dieselbe klare Papier-Optik.", "Auf dem Handy sind alle sichtbaren Knöpfe mindestens 44 × 44 px groß (inkl. „?“-Hilfeknopf an den Aufgabenkarten)."]}, {"version": "0.19", "datum": "2026-12-20", "neu": ["Hybrid-Welt im Siebdruck-Stil: matte 3D-Bäume und -Hecken, tiefdunkle Kohlebeete, eine kühle Überdruck-Schattenfarbe und eine geschichtete Diorama-Platte ohne weiße Schnittkanten.", "Neue native 2D-Gärtnerin mit echtem Seitenprofil, Frisuren, Bärten, Brillen, Hüten (auch regional), Kleidung, Mustern, Schuhen und Werkzeuggürtel – sofort sichtbar in Vorschau und Spiel.", "Kräftige Pflanzen nach biologischer Logik (Keimblätter, Monokot-Speere, Knollen-Austrieb, Jungpflanzen, Stauden), flache 2D-Vogelscheuche (0,9 m), scharfe Tiere und Randbüschel entlang Beeten und Wegen als Mähsignal.", "Abend- und Nachtlicht mit Mond, Sternen, Glühwürmchen, leuchtendem Schuppenfenster und regionalen Hügelsilhouetten sowie ruhiger Papier-Oberfläche und Stempel-Kompasswürfel.", "Aufgeräumte Bedienung: Der Folgen-Knopf steuert nur noch die Kamera, das doppelte „Zuschauen“ ist weg (jetzt nur noch oben rechts in der Stufenwahl)."]}, {"version": "0.18", "datum": "2026-12-20", "neu": ["Ein neuer Look: Der ganze Garten sieht jetzt aus wie aus Papier geschnitten, mit flachen Farben und weichem Licht.", "Die Gärtnerin ist eine Papierpuppe mit neuen Bewegungen: Sie geht, kniet, gräbt, gießt und macht Pause.", "Katzen, Hund und Vögel sind neu gezeichnet, ebenso Gemüse, Blumen, Bäume, Hecken und die Wiese.", "Auf dem Handy läuft der Garten flüssiger.", "Neu unter „Mehr“: „Darstellung“ mit Stil (Papier oder die alte Zeichnung), Farbpaletten und der Stärke des Papierschnitts. Das Aussehen der Figur änderst du jetzt auch, indem du sie antippst."]}, {"version": "0.17", "datum": "2026-12-19", "neu": ["Drei Stufen zum Spielen: Zuschauen, Gärtnern und Planen. Ein neues Tutorial führt Schritt für Schritt durch den Garten und schaltet jeden Handgriff erst frei, wenn er dran ist.", "Wasserhahn am Schuppen und Sprenkler, dazu eine Pause (Vesper) für die Figur mit Sitzplatz, Spuren und Tieren.", "Lichterkette und Leiter sitzen richtig, der Schuppen lässt sich drehen. Im Süden leben jetzt Wolle, Willy, Bo, Nala und Luna.", "Regionen mit eigener Pflanzenwahl, Klima, Tieren und Haustieren: Süddeutschland, Ligurien und Japan.", "Aufgeräumte Bedienung: ein Weg zum Schließen und Öffnen, eine Zeitleiste, einheitliche Wörter und größere Tippflächen auf dem Handy."]}, {"version": "0.16", "datum": "2026-12-14", "neu": ["Neue Kulturen: Mangold, Erbse, Rote Bete, Paprika und Kräuter. Die Minze wuchert, die Erbse bringt Stickstoff in den Boden.", "Blattläuse am Obstbaum, von Ameisen gehütet. Ein Leimring am Stamm hält die Ameisen unten, dann räumen Meisen und Marienkäfer auf.", "Der Hund markiert Pflanzen am Beetrand. Ohne Regen oder Abspülen bekommen sie braune Spitzen. Seine Schwanzform ist wählbar.", "Hecke und Schuppen werfen Schatten, in der Sonnenansicht als Fläche auf dem Rasen. Der Schuppen lässt sich umsetzen.", "An der Werkbank entstehen Vogelscheuche und Nistkasten. Die Pumpe mit Schlauch ist ein eigener Ausbau, die Figur gießt dann mit dem Schlauch.", "Licht am Abend lockt Nachtfalter an, die dann beim Bestäuben fehlen. Warmweiß mit Zeitschaltuhr schont sie.", "Der Igel überwintert auch unter einer gewachsenen Wildhecke.", "Strom vom Schuppendach rechnet jetzt für jeden Standort mit den PVGIS-Werten, so geneigt wie das Pultdach.", "Der Knopf „Zuschauen“ ist auch während der ersten Schritte da. Wer ihn antippt, beendet die Anleitung und schaut zu."]}, {"version": "0.15", "datum": "2026-12-14", "neu": ["Dieser Info-Knopf: Version, Neuerungen und was als Nächstes kommt.", "Auf dem Handy lässt sich die untere Leiste wegklappen. Dann sieht man nur den Garten und kann zuschauen.", "Strom vom Schuppendach rechnet mit den Werten des EU-Rechners PVGIS für Ulm: im Sommer etwas weniger, im Winter etwas mehr.", "Elstern, Grünfinken, Blaumeisen und Buntspechte kommen öfter in den Garten, Spatzen und Schwalben etwas seltener, so wie bei der Stunde der Gartenvögel.", "Der Kürbis braucht weniger Stickstoff, passend zur Düngeverordnung."]}, {"version": "0.14", "datum": "2026-12-14", "neu": ["Gartenteich als Natur- oder Fischteich, mit Fröschen, Molchen und Libellen.", "Hecke und Wasserschale für die Vögel.", "Den Schuppen selbst gestalten und mit Zeit und Wetter bauen, dazu Werkbank, Werkzeugwand und große Regentonne.", "Strom vom Schuppendach mit Akku, Tropfschlauch, Springbrunnen, Lichterkette und einem Abend im Garten."]}, {"version": "0.13", "datum": "2026-12-14", "neu": ["Die Figur arbeitet sichtbar mit Spaten, Rechen, Gießkanne und Leiter.", "Neue Baumkronen, im Frühling mit Blüten."]}, {"version": "0.12", "datum": "2026-12-13", "neu": ["Ganze Reihe säen, Samentüten unten im Bild, Bäume mit Platzwahl pflanzen.", "Kompost, Regentonne und Schuppen lassen sich antippen.", "Gurke, Zucchini, Radieschen, Spinat, Petersilie und Dill.", "Vier Nachbarskatzen mit Charakter, Hund Fiete, Vogelscheuche und Netze gegen Amseln und Stare."]}], "geplant": ["Neue Regionen, eine nach der anderen: Island mit Erdwärme-Gewächshaus, New York, Levante, Kenia, Kerala, Xochimilco (Chinampas) und Aotearoa (Māra Kai).", "Später: Hühner, Laufenten und vielleicht Ziege oder Schaf; Frühbeet und Gewächshaus; Samen, Jungpflanzen oder veredelte Pflanzen kaufen."]};
+const INFO = {"version": "0.36", "datum": "2026-12-22", "neu": ["Jede Region hat ihre eigene Hütte: Gartenhaus mit Blumenkasten in Süddeutschland, verputztes Rustico mit Klappläden in Ligurien, Naya mit Holzsteg, Gittertüren und Regenkette in Japan. Größe, Dach, Wand und Farben wählst du weiter im Baukasten, andere Bauarten ab dem zweiten Jahr.", "Regenspeicher zum Aussuchen: Regentonne, Holzfass, Zisterne, IBC-Container mit 1000 Litern, schmaler Wandtank oder ein offener Betonring mit 1800 Litern, den du frei in den Garten stellst. In den Ring regnet es hinein, bei Hitze verdunstet aber auch Wasser. Überall siehst du, wie voll er ist.", "Sechs Kompost-Bauarten: Lattensilo, Drahtgitter, Thermokomposter, Erdmiete, Bokashi und Wurmkiste. Sie ändern nur das Aussehen.", "Obstbäume erkennst du an der Krone: die Birne schmal und spitz, die Kirsche hängend, die Olive in Wolken, die Ume in Etagen.", "Neu zum Hinstellen: die Gelbe Bank, eine schmale Bank aus Brettern mit ausgestellten Beinen. Der weiße Plastikstuhl und der Klappstuhl sind neu gebaut.", "Die Landschildkröte zieht ab dem zweiten Jahr auch in Süddeutschland und Japan ein."], "frueher": [{"version": "0.35", "datum": "2026-12-22", "neu": ["Zwei Schichten: Über dem Oberteil trägt die Figur Weste, Strickjacke, Arbeitsjacke oder Mantel, in eigener Farbe. Dazu kommt je Region ein eigenes Stück: Walkjacke, Leinenhemd oder Hanten. In den anderen Regionen gibt es sie ab dem zweiten Jahr.", "Fünf neue Gesichter: wach, sanft, markant, mit Lachfalten und mit vollen Lippen.", "Regenkleidung je Region: gelbe Jacke mit Knebeln in Süddeutschland, gewachste Jacke in Ligurien, Regenanzug in Japan.", "Lichterketten hängst du jetzt selbst auf: in der Stromkarte „Umhängen“ wählen und zwei Punkte im Garten antippen, am Schuppendach, an Bäumen, Pfosten, Pergola oder Mauer. Vor dem Bestätigen siehst du Verlauf und Länge.", "„Abend ansehen“ steht nur noch unter „Mehr“ und in der Stromkarte.", "Ausstattung „ab Jahr 2“, zum Beispiel die Außendusche, kommt nun wirklich erst im zweiten Gartenjahr. Was du schon freigeschaltet hast, bleibt."]}, {"version": "0.34", "datum": "2026-12-22", "neu": ["Hinsetzen, wo du willst: Tippe auf eine Bank oder einen Stuhl und wähle „Hier hinsetzen“.", "Neue Gesten: Die Figur liest, schreibt ins Gartenbuch, prüft ihre Schere oder schaut in die Ferne, je nach Region, Wetter und Uhrzeit. Aufs Handy schaut sie nur noch in Süddeutschland.", "In Ligurien kann eine Landschildkröte einziehen. Sie wandert über die Wiese und frisst Salatblätter; im Winter schläft sie eingegraben.", "Pro Garten gibt es jetzt eine eigene Katze. Hast du schon zwei, bleiben beide. In Japan heißen die Tiere neu, zum Beispiel Jiji, Muta oder Yakul.", "Figur anpassen: Würfel für Namen, die zur Region passen, deutlichere Knöpfe für Würfeln und Rückgängig, größere Bilder für Kopf, Oberteil, Hose und Schuhe.", "Schnecken lassen sich leichter antippen, und die Jahreszeitenleiste verdeckt den Garten nicht mehr."]}, {"version": "0.33", "datum": "2026-12-22", "neu": ["Jede Region hat ihre eigenen Farben: Altrosa, Rot und Waldgrün in Süddeutschland, Terrakotta, Olive und Meer in Ligurien, Indigo und Kirschblüte in Japan. Alle stammen aus einem gemeinsamen Farbtopf.", "Der Hintergrund ist eine ruhige Farbe der Region. Jede Jahreszeit legt einen zarten Farbton über den Garten, tiefe Sonne wärmt ihn.", "Neu unter „Darstellung“: das Bild „Abstrakt“. Es zeigt deinen Garten wie ein Plakat in sechs Farben.", "Knöpfe, Karten und Menüs tragen die Farben der Region und sind besser lesbar, auch im dunklen Modus.", "Für Oberteil, Hose und Schuhe gibt es je sechs Farben, passend zur Region. Hund und eigene Katze tragen ein Halsband in der Farbe des Oberteils.", "Die Figur geht zügiger, passend zu den größeren Gärten."]}, {"version": "0.32", "datum": "2026-12-22", "neu": ["Alles in echter Größe: Die Figur ist jetzt etwa 1,70 m groß, und Schuppen, Regentonne, Bank, Tisch, Werkbank und Terrasse passen dazu.", "Mehr Platz: Die Gärten sind auf etwa 14 × 9 m gewachsen. Dein gespeicherter Garten wächst beim ersten Laden mit, alles rückt auseinander. Beete, Bäume und Pflanzen bleiben, wie sie sind.", "Pflanzabstand: Für jede Pflanzung kannst du weit, normal oder eng wählen. Eng bringt mehr, wenn Kompost, Wasser und Schneckenschutz mithalten. Weit ist genügsamer.", "Hinsetzen sieht jetzt nach Sitzen aus: mit Knien, auf der Bank, dem Stuhl und auf dem Boden.", "Große Vögel wie Krähe, Elster und Möwe sind schlanker und haben echte Maße. Hunde gibt es nur noch in einer Größe.", "Die Startansicht schaut näher auf Beete und Schuppen."]}, {"version": "0.31", "datum": "2026-12-22", "neu": ["Unter der Haube: Für alle Regionen gilt jetzt ein gemeinsames Regelwerk. Es legt fest, was überall gleich ist und was jede Region selbst mitbringt. Neue Regionen werden damit automatisch auf Vollständigkeit geprüft.", "Rasen, Strom und Wasserhahn sind je Region ein- und ausschaltbar. An den bestehenden Gärten ändert sich dadurch nichts."]}, {"version": "0.30", "datum": "2026-12-22", "neu": ["Tiere in Bewegung: Der Hund steht erst auf, bevor er losläuft. Vögel fliegen um den Schuppen herum statt hindurch, und sie fliegen auf, wenn eine Katze nah kommt.", "Regen und Arbeit: neue Kapuze, die den ganzen Kopf umschließt. Schirm und Mäher liegen jetzt wirklich in der Hand, und die Figur schaut sich um, streckt sich, scharrt mit dem Fuß oder schaut aufs Handy.", "Schuppen: Das Baufenster schließt nach „Bauen“, das Gerüst passt zum geplanten Schuppen, die Erntekiste wandert beim Umsetzen mit, und keine Farbe steht mehr doppelt zur Wahl.", "Bänke und andere Ausstattung stehen nach dem Umsetzen fest auf dem Boden. Beim Aussuchen des Platzes siehst du das Stück selbst.", "Apfelschorf: Der Baum erklärt jetzt, was los ist, was heute hilft und was erst im Herbst oder Winter dran ist.", "Augen passen bei dunkler Haut zum Gesicht, und die Figur spricht in Ligurien und Japan auch bei Aufgaben, Bäumen und Haustieren die Landessprache."]}, {"version": "0.29", "datum": "2026-12-22", "neu": ["Pause mit Platz: Die Figur setzt sich jetzt wirklich auf Bank und Stuhl, schaut nach vorn und isst und trinkt wieder. Niemand läuft mehr durch die Bank.", "Werkzeuge behalten ihre Farbe: Gießkanne, Schlauch, Spaten, Gabel und Rechen sehen beim Tragen und beim Arbeiten gleich aus, in jeder Region.", "Der Garten zeigt sich beim Start von seiner besten Seite: freie Sicht auf die Beete statt über Haus und Schuppen. Drehen geht wie immer.", "Weniger Unterbrechungen: Der Bericht „Während du weg warst“ sperrt nichts mehr, und beim Grasschnitt wählt die Figur nach zwölf Sekunden selbst, wenn du nicht antwortest.", "Ligurien: Neue Gärten starten wieder. Gemäht wird dort nicht mehr, denn es gibt keinen Rasen, und die Zitrone blüht im April statt im Januar.", "Im Tutorial klappt „Vesper machen“ auch aus dem Beet heraus, und beim Zuschauen ist der richtige Knopf hervorgehoben.", "Planen: Rundgang, Wünsche und Rasen mähen sind wieder da."]}, {"version": "0.28", "datum": "2026-12-21", "neu": ["Neue spielbare Region — Etappe 6: Japan / Tōhoku (東北の畑)! Auf der Weltkarte spielbar mit eigenen Klimadaten (Morioka, Sendai, Yamagata), schneereichen Wintern, Tsuyu-Regenzeit und eigenem kompaktem Bergdorf-Startgarten mit Bambuszaun, Trittsteinen und Kawara-Holzschuppen.", "Vollständig regionale Flora & Fauna: Kaki (Hiratanenashi/Fuyū), Yuzu (Kitō, frosthart), Ume (Nankō/Shirokaga) und fünf japanische Kulturen mit eigener Zeichnung (Daikon, Edamame, Shiso, Negi, Komatsuna) sowie 23 Tōhoku-Vogelarten (u. a. Uguisu, Mejiro, Hiyodori, Ōruri, Kibitaki, Mukudori, Kisekirei, Dickschnabelkrähe) und neue Katzenfelle (Chachamaru, Kinako, Kuro, Momo).", "Eigene Onigiri-, Hoshigaki- & Grüntee-Pause (Ocha), Indigo-Arbeitskleidung mit Sugegasa-Hut, 10 Tōhoku-Rezepte, 20 regionale Ziele, 4 Kapitel, Begrüßungskarte und 100 % japanische Sprechblasen (mit sanften Iwate-ben-Akzenten) — passend zur bereits regionalen Yo-Pentatonik mit Koto-Zupf und Uguisu/Mejiro-Rufen."]}, {"version": "0.27", "datum": "2026-12-21", "neu": ["Musik reagiert jetzt feinfühlig auf Wetter und Tageszeit: Regen schließt den Filter stufenlos und gibt mehr Hall; Schnee verlangsamt das Tempo und mischt hohe, kristalline Glöckchen ein; Wind/Sturm lässt Flächen sanft atmen und hebt den Puls; Sommerhitze macht die Musik entspannt-flirrend, Frost klarer; abends und nachts wechselt sie in ein ruhiges, tieferes Schlaflied-Register."]}, {"version": "0.26", "datum": "2026-12-21", "neu": ["Hintergrundmusik ist jetzt regional geprägt: Süddeutschland behält seinen ruhigen Dur-/Pentatonik-Klang; Ligurien spielt sonniges Mixolydisch mit warmen Flächen, leichtem Mandolinen-/Nylon-Zupf und eigenem Glöckchen; Japan nutzt die japanische Yo-Pentatonik mit offenen Quartenflächen, Koto-Zupf und feinem Windspiel-Klang.", "Vogelstimmen sind jetzt ebenfalls regional (REG.birdCalls): Ligurien ruft mit Italiensperling, Samtkopfgrasmücke, Zaunkönig, Mittelmeermöwe, Nebelkrähe sowie saisonal Wiedehopf (hup-hup-hup) und Bienenfresser; Japan mit Mejiro (Japanbrillenvogel) und saisonal Uguisu (hō-hokekyo). Süddeutschland behält seinen vertrauten Gartenchor inkl. Kuckuck."]}, {"version": "0.25", "datum": "2026-12-21", "neu": ["Ligurien bekommt vollständige regionale Flora & Fauna: Olivenbaum (Taggiasca, immergrün), Zitronenbaum (Sfusato/Chinotto, frostempfindlich), Feigenbaum (Dottato) sowie fünf neue Mittelmeer-Kulturen mit eigener Zeichnung (Artischocke, Fenchel, Aubergine, Rosmarin, Oregano).", "23 charakteristische Vogelarten für Ligurien (u. a. Mittelmeermöwe, Samtkopfgrasmücke, Wiedehopf mit Federhaube, Bienenfresser, Italiensperling, Nebelkrähe, Zaunkönig), passende Fellfarben für Pesto/Oliva/Moka/Romeo und eine sonnende Mauereidechse (Lucertola) auf der Trockenmauer.", "Ligurien-Architektur & Pause abgerundet: echte quadratische Kalkstein-Zisterne statt Regentonne (inkl. passender Beschriftung), schattige Holz-Pergola über der Kies-Piazza, eigene Mokka- und Focaccia-Bilder in der Pause, eigene regionale Ziele und eine einmalige Begrüßungskarte (REG.intro).", "Süddeutschland auf demselben Niveau: dezentes Dorfkirchen-Geläut und Grillenzirpen am Sommerabend, eine Start-Holzbank im Garten sowie klare regionale Kultur- und Baumlisten. Eigene Farbpaletten unter „Darstellung“ überschreiben jetzt auch Regionen mit eigenem Look (inkl. Japan)."]}, {"version": "0.24", "datum": "2026-12-21", "neu": ["Weltkarte komplett neu als echte Mercator-Projektion mit feinen Küstenlinien (Natural Earth 1:50m) und dezenten Landesgrenzen. Die Karte nutzt exakt 5 Farben aus der Palette der gewählten Region und färbt sich beim Anklicken anderer Regionen sofort um.", "Alle Sprechblasen in Ligurien sind jetzt durchgängig auf Italienisch — fehlende Arbeitssprüche sowie direkte Meldungen (Schnecken, Vogelfutter, Vogelscheuche, Deko, Vasca, Wasserschale, Abspülen, Buddelecke) wurden über das Regionspaket ergänzt.", "Eigene Standardkleidung für Ligurien: cremefarbenes Leinenhemd, hochgekrempelte Hose, Ledersandalen, Strohhut und Halstuch. Wer sein Outfit anpasst, behält die eigene Wahl dauerhaft gespeichert.", "Legendenpunkt „Aktiv“ auf der Weltkarte wieder rund statt gestreckt."]}, {"version": "0.23", "datum": "2026-12-21", "neu": ["Ligurien (Orto sulla fascia) komplett überarbeitet: eigene schmale Küstenterrasse (10,2 × 5,2 m), warmer Kalkputz-Schuppen mit echtem Terrakotta-Dach, harmonische Kalkstein-Trockenmauer ohne harte Kontraste, abgesenkte vordere Terrassenkante, olivgrünes Baumlaub, dezenter Kompost und eine kleine Kies-Piazza mit Steinbank, Mosaiktisch und Eisenstuhl.", "Vier eigene mediterrane Startbeete in Ligurien: Basilico & Pomodori, Zucchini & Cipolle, Erbe & Orto Invernale sowie Fave & Fragole.", "Weltkarte als geschichteter Papierschnitt-Atlas neu gestaltet: organische Küstenlinien, feines Gradnetz, kleiner Kompass, Legende und saubere Hilfslinien für Süddeutschland und Ligurien."]}, {"version": "0.22", "datum": "2026-12-21", "neu": ["Neue spielbare Region: Ligurien (Liguria) ist auf der Weltkarte freigeschaltet! Dein Orto liegt auf einer Steinterrasse (fascia) mit Trockenmauer, ockerfarbenem Steinschuppen, Terrakotta-Dach und Meerhorizont.", "Echte Mittelmeer-Mechanik: Zisterne (1.200 l) mit 80 % Dachabfluss und ohne unbegrenztes Leitungswasser — im trockenen Sommer wird Mulchen und sparsames Gießen wichtig. Klima jetzt auch für Imperia (neben Genua, Sanremo und La Spezia).", "Voll lokalisiert: italienische Sprechblasen, Mokka-Pause mit Focaccia, Hund Lucky, Nachbarskatzen (Pesto, Oliva, Moka, Romeo), 9 ligurische Rezepte (u. a. Pesto alla genovese, Torta pasqualina, Farinata) und regionale Deko (Eisenstuhl, Steinbank, Mosaiktisch, Mauerdusche)."]}, {"version": "0.21", "datum": "2026-12-21", "neu": ["Weltkarte & „Meine Gärten“: Alle geplanten Regionen stehen jetzt in ihrer Landessprache auf der Papier-Weltkarte. Süddeutschland ist spielbar, Ligurien und 東北 (Tōhoku) sind als „In Arbeit“ vorgemerkt.", "Neues Naturbuch mit vier Reitern: Vögel, Samentüten & Reiser, Rezepte und Ziele (gegliedert nach Können, Garten und Region).", "Deko-Katalog im Garten: Weißer Plastikstuhl, Holzbank, Metalltisch und Außendusche lassen sich frei im Rasen aufstellen, drehen, umsetzen und abbauen — mit regionalen Varianten und gemeinsamer Freischaltung im Profil."]}, {"version": "0.20", "datum": "2026-12-21", "neu": ["Überarbeitete Gärtnerin im weichen Papierschnitt-Stil: rundere Gesichts- und Haarformen, klarer Hals und Kragen, lebendige 3/4-Ansichten im Garten sowie sauber sitzende Mäntel, Latzhosen-Träger auf dem Rücken und Werkzeuge.", "Hund und Katzen passen jetzt im selben Papierschnitt-Stil direkt zur Gärtnerin – mit weichen Bewegungen beim Gehen, Sitzen, Schlafen, Graben und Bauch-Streicheln sowie wählbaren Ohren, Ruten und Fellmustern.", "Auch in Hock- und Grabposen bleiben Figuren und Werkzeuge sauber zusammengesetzt; neue Katalog-Optionen lassen sich künftig nach demselben Stil ergänzen."]}, {"version": "0.19.5", "datum": "2026-12-21", "neu": ["Farbpalette „Standard“ bleibt nach dem Neuladen dauerhaft gespeichert statt auf „Siebdruck“ zurückzuspringen.", "Hinweise (Toasts) sitzen jetzt sauber über der Pinsel-/Platzierleiste, damit weder „Rückgängig“ noch „Ganze Reihe“ verdeckt werden; Meldungen nach dem Rundgang bleiben länger lesbar.", "Vesper-Pause der Gärtnerin hat wieder vier animierte Bilder; alle Knöpfe im Figuren-Editor sind auf schmalen Handys mindestens 44 × 44 px groß."]}, {"version": "0.19.4", "datum": "2026-12-21", "neu": ["Reifer Salat und Radieschen zeigen jetzt spätes Schossen und Samenstände, späte Buschbohnen herbstliches Vergilben.", "Ziele, Rezepte, Blütenmeldungen und Pflanzen-Metadaten sind jetzt offen pro Region erweiterbar – bereit für Weltkarte, Ligurien und Japan.", "Bessere Bedienbarkeit: ruhigere Screenreader-Ausgabe, „Esc“ schließt das Klangmenü mit Fokus-Rückkehr und ein Hinweis erscheint, falls der Browserspeicher voll ist."]}, {"version": "0.19.3", "datum": "2026-12-21", "neu": ["Abend- und Nachtlicht jetzt mit einem Tipp erreichbar: Mond-Knopf rechts oben neben „Folgen“ und „Klang“ (wechselt beim Planen automatisch zurück zum Tag).", "Bienen, Hummeln, Marienkäfer, Schnecken, Würmer und Falter sind im Beet-Zoom etwas größer und damit klarer im Detail zu erkennen."]}, {"version": "0.19.2", "datum": "2026-12-21", "neu": ["Menü „Darstellung“ aufgeräumt: übersichtliches Farbkarten-Raster mit Farbpunkten statt langer Knopfreihe.", "Beet-Beschriftungen weichen dem Kompasswürfel und den Knöpfen sauber aus (Desktop und Handy).", "Kleineres und schnelleres Spiel (rund 390 KB Altcode der früheren Puppe entfernt) sowie bessere Lesbarkeit auf schmalen Handys."]}, {"version": "0.19.1", "datum": "2026-12-21", "neu": ["Aufgabenkarten in „Gärtnern“ sind jetzt zweizeilig und deutlich besser lesbar – auch bei langen Baumpflege-Texten.", "Wetterangaben zeigen bei Frost/Schneewetter „Schnee“ statt „Regen“ und nutzen echte Minuszeichen (−).", "Rückblick-Dialog, Sprechblasen, Tier-Tipps, Samentüten und Auswahlleisten sprechen jetzt dieselbe klare Papier-Optik.", "Auf dem Handy sind alle sichtbaren Knöpfe mindestens 44 × 44 px groß (inkl. „?“-Hilfeknopf an den Aufgabenkarten)."]}, {"version": "0.19", "datum": "2026-12-20", "neu": ["Hybrid-Welt im Siebdruck-Stil: matte 3D-Bäume und -Hecken, tiefdunkle Kohlebeete, eine kühle Überdruck-Schattenfarbe und eine geschichtete Diorama-Platte ohne weiße Schnittkanten.", "Neue native 2D-Gärtnerin mit echtem Seitenprofil, Frisuren, Bärten, Brillen, Hüten (auch regional), Kleidung, Mustern, Schuhen und Werkzeuggürtel – sofort sichtbar in Vorschau und Spiel.", "Kräftige Pflanzen nach biologischer Logik (Keimblätter, Monokot-Speere, Knollen-Austrieb, Jungpflanzen, Stauden), flache 2D-Vogelscheuche (0,9 m), scharfe Tiere und Randbüschel entlang Beeten und Wegen als Mähsignal.", "Abend- und Nachtlicht mit Mond, Sternen, Glühwürmchen, leuchtendem Schuppenfenster und regionalen Hügelsilhouetten sowie ruhiger Papier-Oberfläche und Stempel-Kompasswürfel.", "Aufgeräumte Bedienung: Der Folgen-Knopf steuert nur noch die Kamera, das doppelte „Zuschauen“ ist weg (jetzt nur noch oben rechts in der Stufenwahl)."]}, {"version": "0.18", "datum": "2026-12-20", "neu": ["Ein neuer Look: Der ganze Garten sieht jetzt aus wie aus Papier geschnitten, mit flachen Farben und weichem Licht.", "Die Gärtnerin ist eine Papierpuppe mit neuen Bewegungen: Sie geht, kniet, gräbt, gießt und macht Pause.", "Katzen, Hund und Vögel sind neu gezeichnet, ebenso Gemüse, Blumen, Bäume, Hecken und die Wiese.", "Auf dem Handy läuft der Garten flüssiger.", "Neu unter „Mehr“: „Darstellung“ mit Stil (Papier oder die alte Zeichnung), Farbpaletten und der Stärke des Papierschnitts. Das Aussehen der Figur änderst du jetzt auch, indem du sie antippst."]}, {"version": "0.17", "datum": "2026-12-19", "neu": ["Drei Stufen zum Spielen: Zuschauen, Gärtnern und Planen. Ein neues Tutorial führt Schritt für Schritt durch den Garten und schaltet jeden Handgriff erst frei, wenn er dran ist.", "Wasserhahn am Schuppen und Sprenkler, dazu eine Pause (Vesper) für die Figur mit Sitzplatz, Spuren und Tieren.", "Lichterkette und Leiter sitzen richtig, der Schuppen lässt sich drehen. Im Süden leben jetzt Wolle, Willy, Bo, Nala und Luna.", "Regionen mit eigener Pflanzenwahl, Klima, Tieren und Haustieren: Süddeutschland, Ligurien und Japan.", "Aufgeräumte Bedienung: ein Weg zum Schließen und Öffnen, eine Zeitleiste, einheitliche Wörter und größere Tippflächen auf dem Handy."]}, {"version": "0.16", "datum": "2026-12-14", "neu": ["Neue Kulturen: Mangold, Erbse, Rote Bete, Paprika und Kräuter. Die Minze wuchert, die Erbse bringt Stickstoff in den Boden.", "Blattläuse am Obstbaum, von Ameisen gehütet. Ein Leimring am Stamm hält die Ameisen unten, dann räumen Meisen und Marienkäfer auf.", "Der Hund markiert Pflanzen am Beetrand. Ohne Regen oder Abspülen bekommen sie braune Spitzen. Seine Schwanzform ist wählbar.", "Hecke und Schuppen werfen Schatten, in der Sonnenansicht als Fläche auf dem Rasen. Der Schuppen lässt sich umsetzen.", "An der Werkbank entstehen Vogelscheuche und Nistkasten. Die Pumpe mit Schlauch ist ein eigener Ausbau, die Figur gießt dann mit dem Schlauch.", "Licht am Abend lockt Nachtfalter an, die dann beim Bestäuben fehlen. Warmweiß mit Zeitschaltuhr schont sie.", "Der Igel überwintert auch unter einer gewachsenen Wildhecke.", "Strom vom Schuppendach rechnet jetzt für jeden Standort mit den PVGIS-Werten, so geneigt wie das Pultdach.", "Der Knopf „Zuschauen“ ist auch während der ersten Schritte da. Wer ihn antippt, beendet die Anleitung und schaut zu."]}, {"version": "0.15", "datum": "2026-12-14", "neu": ["Dieser Info-Knopf: Version, Neuerungen und was als Nächstes kommt.", "Auf dem Handy lässt sich die untere Leiste wegklappen. Dann sieht man nur den Garten und kann zuschauen.", "Strom vom Schuppendach rechnet mit den Werten des EU-Rechners PVGIS für Ulm: im Sommer etwas weniger, im Winter etwas mehr.", "Elstern, Grünfinken, Blaumeisen und Buntspechte kommen öfter in den Garten, Spatzen und Schwalben etwas seltener, so wie bei der Stunde der Gartenvögel.", "Der Kürbis braucht weniger Stickstoff, passend zur Düngeverordnung."]}, {"version": "0.14", "datum": "2026-12-14", "neu": ["Gartenteich als Natur- oder Fischteich, mit Fröschen, Molchen und Libellen.", "Hecke und Wasserschale für die Vögel.", "Den Schuppen selbst gestalten und mit Zeit und Wetter bauen, dazu Werkbank, Werkzeugwand und große Regentonne.", "Strom vom Schuppendach mit Akku, Tropfschlauch, Springbrunnen, Lichterkette und einem Abend im Garten."]}, {"version": "0.13", "datum": "2026-12-14", "neu": ["Die Figur arbeitet sichtbar mit Spaten, Rechen, Gießkanne und Leiter.", "Neue Baumkronen, im Frühling mit Blüten."]}, {"version": "0.12", "datum": "2026-12-13", "neu": ["Ganze Reihe säen, Samentüten unten im Bild, Bäume mit Platzwahl pflanzen.", "Kompost, Regentonne und Schuppen lassen sich antippen.", "Gurke, Zucchini, Radieschen, Spinat, Petersilie und Dill.", "Vier Nachbarskatzen mit Charakter, Hund Fiete, Vogelscheuche und Netze gegen Amseln und Stare."]}], "geplant": ["Neue Regionen, eine nach der anderen: Island mit Erdwärme-Gewächshaus, New York, Levante, Kenia, Kerala, Xochimilco (Chinampas) und Aotearoa (Māra Kai).", "Später: Hühner, Laufenten und vielleicht Ziege oder Schaf; Frühbeet und Gewächshaus; Samen, Jungpflanzen oder veredelte Pflanzen kaufen."]};
 // ---------- Stil-Schicht (C2b): benannte Farben, Zahlen und Materialien je Stil ----------
 // Der heutige Look ist der Stil „klassisch“. Die Regionspakete tragen weiter ihre eigenen Boden- und Szenenfarben
 // (sie gewinnen); der Stil liefert die Rückfallwerte und alles, was fest im Code stand. Umschalten nur intern (REG.style).
@@ -4335,6 +4335,7 @@ const unlockReg = (id, def) => {
 // Kleidung & Deko-Sonderstücke (offen erweiterbar durch Regionen über unlockReg)
 unlockReg('hat:sugegasa', { cat: 'kleid', label: 'Sugegasa (Reishut)', hint: 'Tōhoku oder Jahr 2', defaultFree: false, year: 2, region: 'jp' });
 [['walk', 'Walkjacke', 'sued', 'Süddeutschland'], ['leinen', 'Leinenhemd', 'lig', 'Ligurien'], ['hanten', 'Hanten (Steppjacke)', 'jp', 'Tōhoku']].forEach(([k, label, region, n]) => unlockReg('over:' + k, { cat: 'kleid', label, hint: n + ' oder Jahr 2', defaultFree: false, year: 2, region }));
+unlockReg('pet:schildkroete', { cat: 'tier', label: 'Landschildkröte', hint: 'Ligurien oder Jahr 2', defaultFree: false, year: 2, region: 'lig' });
 unlockReg('deko:dusche', { cat: 'deko', label: 'Außendusche', hint: 'Ab Jahr 2 oder nach „Zehn Kilo“', defaultFree: false, year: 2, goal: 'kg10' });
 unlockReg('deko:metalltisch', { cat: 'deko', label: 'Metalltisch', hint: 'Nach der ersten Ernte', defaultFree: false, goal: 'ernte1' });
 unlockReg('deko:holzbank', { cat: 'deko', label: 'Holzbank', hint: 'Standard im Garten', defaultFree: true });
@@ -4425,7 +4426,8 @@ REGDEF.jp = (S) => ({
   ...S, wip: false, ownLook: true, n: 'Japan', gardenName: '東北の畑', loc0: 'komori',
   trees: ['kaki', 'yuzu', 'ume', 'apfel'],
   crops: ['T', 'b', 'd', 'y', 'i', 'n', 'g', 'U', 'Y', 'I', 'Q', 'P', 'C', 'Z', 'S', 'B', 'K', 'R', 'M', 'A', 'H', 'D', 'N', 'J', 'c', 'm'],
-  waterVessel: 'barrel',
+  tanks: ['fass', 'amamizu'], // Regenspeicher von Anfang an, der erste steht im Startgarten (TANKART)
+  komposte: ['miete', 'bokashi', 'latten'], // Kompost-Bauarten (KOMPART)
   labels: {
     tank: 'Regenfass (Oke)', tankPl: 'Regenfässer',
     tankCrack: ' Das Fass hat einen Frostriss.',
@@ -4481,8 +4483,8 @@ REGDEF.jp = (S) => ({
   pets: {
     arten: ['hund', 'katze'],
     start: [{ sp: 'hund', n: 'Mugi', fur: 'braun', ears: 'steh' }],
-    def: { hund: { n: 'Mugi', fur: 'braun', ears: 'steh' }, katze: { n: 'Jiji', fur: 'schwarz' } },
-    names: { hund: ['Mugi', 'Heen', 'Yakul', 'Komugi', 'Sora', 'Teto'], katze: ['Jiji', 'Muta', 'Baron', 'Runa', 'Reo', 'Yuki'] }
+    def: { hund: { n: 'Mugi', fur: 'braun', ears: 'steh' }, katze: { n: 'Jiji', fur: 'schwarz' }, schildkroete: { n: 'Kame', panzer: 'oliv' } },
+    names: { hund: ['Mugi', 'Heen', 'Yakul', 'Komugi', 'Sora', 'Teto'], katze: ['Jiji', 'Muta', 'Baron', 'Runa', 'Reo', 'Yuki'], schildkroete: ['Kame', 'Genbu', 'Momo', 'Tetsu', 'Kinoko'] }
   },
   // Namensliste der Figur: Tōhoku der 1980er (Etappe F4)
   names: { figur: ['Hanako', 'Yoshiko', 'Kazuko', 'Fumi', 'Sachiko', 'Keiko', 'Naoko', 'Chie', 'Kenji', 'Shigeru', 'Takeshi', 'Isamu', 'Minoru', 'Satoshi', 'Makoto', 'Haru'] },
@@ -4520,7 +4522,7 @@ REGDEF.jp = (S) => ({
     { k: 'segler', n: 'Mauersegler (アマツバメ)', p: regMon([5, 6, 7, 8], 0.35, 0), wo: 'luft', pt: 2, t: 'Kreist im Hochsommer hoch über den Reisfeldern.' }
   ],
   // Hütte: warmes Zedernholz, weißer Shikkui-Putz & schiefergraue Kawara-Ziegel
-  shedStyle: 'jp',
+  shedStyle: 'naya', // Bauart (SHEDSTIL)
   shed: {
     wall: ['holz', 'blech'], roof: ['sattel', 'pult'], cover: ['kawara', 'holz', 'well', 'trapez'], door: ['einfach'], win: ['kein', 'klein'],
     col: {
@@ -4558,7 +4560,7 @@ REGDEF.jp = (S) => ({
       { d: 'M0 232 Q210 198 440 218 Q680 188 1000 214 L1000 300 L0 300 Z', fill: '#3d862c', eve: '#1c1716', win: '#9a9690', rain: '#3d6597' },
     ],
   },
-  props: { barrel: '#3d6597', barrelRim: '#2b2422', scareCoats: ['#2b2422', '#3d6597', '#b8784e'], scareHats: ['#f0c49b', '#3d6597'] },
+  props: { barrel: '#3d6597', scareCoats: ['#2b2422', '#3d6597', '#b8784e'], scareHats: ['#f0c49b', '#3d6597'] },
   era: '1980s',
   monobloc: true,
   hedges: ['kamelie', 'tee', 'azalee'],
@@ -4787,7 +4789,8 @@ REGDEF.lig = (S) => ({
   ...S, wip: false, ownLook: true, n: 'Ligurien', gardenName: 'Orto sulla fascia', loc0: 'castellaro',
   trees: ['olive', 'feige', 'zitrone', 'birne'],
   crops: ['T', 'b', 'a', 'f', 'e', 'r', 'o', 'p', 'Y', 'U', 'I', 'H', 'B', 'A', 'S', 'E', 'C', 'Z', 'L', 'D', 'N', 'J', 'M', 'R', 't', 's', 'm'],
-  waterVessel: 'cistern',
+  tanks: ['zisterne', 'ring', 'ibc'], // Regenspeicher von Anfang an, der erste steht im Startgarten (TANKART)
+  komposte: ['draht', 'latten'], // Kompost-Bauarten (KOMPART)
   pergola: { x: 3.9, zN: 1.15, y: 0.34, w: 4.2, d: 2, h: 2.3, wood: '#8c5432', leaf: '#3d862c', leaf2: '#9a9690' },
   labels: {
     tank: 'Zisterne (Cisterna)', tankPl: 'Zisternen',
@@ -4855,6 +4858,7 @@ REGDEF.lig = (S) => ({
   // Leerlauf-Gesten: kein Handy, dafür der Blick aufs Meer und das Buch im Schatten
   gesten: [{ k: 'ferne', p: 1, wetter: 'trocken' }, { k: 'look', p: 0.8 }, { k: 'stretch', p: 0.5 }, { k: 'scrape', p: 0.3 }, { k: 'buch', p: 0.8, wetter: 'heiss' }, { k: 'buch', p: 0.4, von: 16, bis: 24 }, { k: 'werkzeug', p: 0.6 }],
   // Hütte: warmer Kalkputz / Ocker-Bruchstein, echtes Terrakotta-Dach (#d45c2a), grüne Fensterläden
+  shedStyle: 'rustico', // Bauart (SHEDSTIL)
   shed: {
     wall: ['stein'], roof: ['sattel', 'pult'], cover: ['ziegel', 'ardesia'], door: ['einfach', 'doppel'], win: ['klein', 'gross'],
     col: {
@@ -4896,11 +4900,7 @@ REGDEF.lig = (S) => ({
     wallBase: '#9a9690',
     slabBot: '#8c5432',
     treeLeaf: '#8b9440',
-    compostWall: '#9a9690',
-    compostTop: '#8c5432',
     barrel: '#b8784e',
-    barrelRim: '#8c5432',
-    barrelTop: '#9a9690',
     scareCoats: ['#d45c2a', '#fae0c8', '#3d862c', '#3d6597'],
     scareHats: ['#f0c49b', '#b8784e', '#543222']
   },
@@ -5196,7 +5196,8 @@ REGIONS.sued = {
   n: 'Süddeutschland', gardenName: 'Mein Stückle', loc0: 'buchbach',
   trees: ['apfel', 'birne', 'kirsche', 'zwetschge'],
   crops: ['T', 'b', 'M', 'B', 'K', 'C', 'Z', 'S', 'P', 'Q', 'R', 'L', 'E', 'F', 'G', 'U', 'Y', 'D', 'N', 'J', 'X', 'A', 'H', 'V', 'I', 'c', 't', 's', 'm'],
-  waterVessel: 'barrel',
+  tanks: ['tonne', 'ibc'], // Regenspeicher von Anfang an, der erste steht im Startgarten (TANKART)
+  komposte: ['latten', 'thermo', 'wurm'], // Kompost-Bauarten (KOMPART)
   labels: {
     tank: 'Regentonne', tankPl: 'Regentonnen',
     tankCrack: ' Die Tonne hat einen Frostriss.',
@@ -5218,8 +5219,8 @@ REGIONS.sued = {
   pets: {
     arten: ['hund', 'katze'],
     start: [{ sp: 'hund', n: 'Wolle', fur: 'schwarzweiss', ears: 'schlapp' }],
-    def: { hund: { n: 'Wolle', fur: 'schwarzweiss', ears: 'schlapp' }, katze: { n: 'Minka', fur: 'weiss' } },
-    names: { hund: ['Wolle', 'Fiete', 'Bello', 'Emma', 'Balu', 'Rudi'], katze: ['Minka', 'Findus', 'Mohrle', 'Mimi', 'Peterle', 'Socke'] }
+    def: { hund: { n: 'Wolle', fur: 'schwarzweiss', ears: 'schlapp' }, katze: { n: 'Minka', fur: 'weiss' }, schildkroete: { n: 'Schorsch', panzer: 'oliv' } },
+    names: { hund: ['Wolle', 'Fiete', 'Bello', 'Emma', 'Balu', 'Rudi'], katze: ['Minka', 'Findus', 'Mohrle', 'Mimi', 'Peterle', 'Socke'], schildkroete: ['Schorsch', 'Frieda', 'Gustl', 'Trudi', 'Anton'] }
   },
   // Namensliste der Figur für den Namenswürfel (Etappe F4)
   names: { figur: ['Gertrud', 'Hannelore', 'Rosi', 'Erika', 'Lena', 'Mira', 'Aylin', 'Paula', 'Karl', 'Eugen', 'Jonas', 'Emre', 'Matthis', 'Toni', 'Kim', 'Luca'] },
@@ -5233,6 +5234,7 @@ REGIONS.sued = {
   },
   // ---- Bild und Klang (R7): die Werte von vor R7, nur hierher gezogen ----
   // Schuppen-Baukasten: was das Paket erlaubt (Teile und Farben; null = Standardfarbe des Teils). Süddeutschland hat alles und den Standardschuppen.
+  shedStyle: 'gartenhaus', // Bauart (SHEDSTIL)
   shed: {
     wall: ['holz', 'blech', 'stein'], roof: ['flach', 'pult', 'sattel'], cover: ['well', 'trapez', 'holz', 'bitumen', 'faser'], door: ['einfach', 'doppel'], win: ['kein', 'klein', 'gross'],
     col: {
@@ -5275,7 +5277,7 @@ REGIONS.sued = {
     ],
   },
   // Regionale Requisitenfarben (A1, E18): jede Region wählt ihre Regentonnen-/Zisternenfarben selbst
-  props: { barrel: '#3d6597', barrelRim: '#3d6597', scareCoats: ['#3d6597', '#3d862c', '#d45c2a', '#8c5432'], scareHats: ['#fae0c8', '#543222', '#3d862c'] },
+  props: { barrel: '#3d6597', scareCoats: ['#3d6597', '#3d862c', '#d45c2a', '#8c5432'], scareHats: ['#fae0c8', '#543222', '#3d862c'] },
   era: 'contemporary',
   monobloc: true,
   hedges: ['wild', 'hainbuche', 'liguster'],
@@ -5549,7 +5551,8 @@ const sanPet = (o) => { const sp = o && typeof o === 'object' && PETSP[o.sp] ? o
 // Liste prüfen: höchstens PETMAX Tiere, je Art höchstens max. Hier zählt nur der Katalog; was ein Paket anbietet, gilt nur beim Hinzufügen.
 const sanPets = (list) => { const n = {}; return (Array.isArray(list) ? list : []).map(sanPet).filter((p) => p && (n[p.sp] = (n[p.sp] || 0) + 1) <= (PETSP[p.sp].lade || PETSP[p.sp].max)).slice(0, PETMAX); };
 // Arten, die das Paket anbietet (ohne Angabe nur der Hund, wie vor R6b)
-const petArten = () => ((REG.pets && REG.pets.arten) || ['hund']).filter((k) => PETSP[k]);
+// dazu Arten aus anderen Regionen, sobald sie freigeschaltet sind (12c-frei.js)
+const petArten = () => { const a = ((REG.pets && REG.pets.arten) || ['hund']).filter((k) => PETSP[k]); return a.concat(Object.keys(PETSP).filter((k) => !a.includes(k) && UNLOCKS['pet:' + k] && isFrei('pet:' + k))); };
 const petStart = () => (REG.pets && Array.isArray(REG.pets.start) ? REG.pets.start : [Object.assign({ sp: 'hund' }, petDef('hund'))]);
 // GARD.dog als Spiegel des ersten Hundes (ohne sp, wie früher) oder false; ohne Hund keine Buddelecke
 const petsMirror = (g) => { const h = g.pets.find((p) => p.sp === 'hund'); g.dog = h ? sanDog(h) : false; if (!h) g.dogCorner = null; };
@@ -5732,16 +5735,16 @@ const NOHARV = { M: 1, G: 1 };
 // neigh: Pollen aus der Nachbarschaft (Bäume in Nachbargärten), cut: Hauptschnittzeit.
 const OBSTC = STYLE.g('obst'); // Fruchtfarben je Art im Stil-Paket
 const OBST = {
-  apfel: { n: 'Apfel', baum: 'Apfelbaum', pl: 'Äpfel', k: 'Ap', col: OBSTC.apfel.col, unripe: OBSTC.apfel.unripe, blos: OBSTC.apfel.blos, bloom: 120, chill: 1000, ykg: 4, sizeK: 0.35, scab: 'Apfelschorf', mon: 'frucht', wick: 'Apfelwickler', wf: 1, neigh: 0.5, cut: 'winter', kc: 0.95 },
-  birne: { n: 'Birne', baum: 'Birnbaum', pl: 'Birnen', k: 'Bi', col: OBSTC.birne.col, unripe: OBSTC.birne.unripe, blos: OBSTC.birne.blos, bloom: 112, chill: 900, ykg: 3.5, sizeK: 0.3, scab: 'Birnenschorf', mon: 'frucht', wick: 'Apfelwickler', wf: 0.5, neigh: 0.35, cut: 'winter', kc: 0.95 },
-  kirsche: { n: 'Sauerkirsche', baum: 'Sauerkirsche', pl: 'Sauerkirschen', k: 'Ki', col: OBSTC.kirsche.col, unripe: OBSTC.kirsche.unripe, blos: OBSTC.kirsche.blos, bloom: 114, chill: 900, ykg: 2.2, sizeK: 0.12, scab: null, mon: 'bluete', wick: null, wf: 0, neigh: 0.5, cut: 'ernte', kc: 0.9 },
-  zwetschge: { n: 'Zwetschge', baum: 'Zwetschgenbaum', pl: 'Zwetschgen', k: 'Zw', col: OBSTC.zwetschge.col, unripe: OBSTC.zwetschge.unripe, blos: OBSTC.zwetschge.blos, bloom: 108, chill: 850, ykg: 3, sizeK: 0.22, scab: null, mon: 'frucht', wick: 'Pflaumenwickler', wf: 0.8, neigh: 0.4, cut: 'winter', kc: 0.9 },
-  olive: { n: 'Olive', baum: 'Olivenbaum', pl: 'Oliven', k: 'Ol', col: OBSTC.olive.col, unripe: OBSTC.olive.unripe, blos: OBSTC.olive.blos, bloom: 148, chill: 200, chillMin: 120, frostMin: -6, evergreen: true, leafCol: '#7f9370', fruitS: 0.022, fruitSy: 1.25, ykg: 1.8, sizeK: 0.1, scab: null, mon: null, wick: 'Olivenfliege', wf: 0.6, neigh: 0.45, cut: 'winter', kc: 0.65 },
-  feige: { n: 'Feige', baum: 'Feigenbaum', pl: 'Feigen', k: 'Fi', col: OBSTC.feige.col, unripe: OBSTC.feige.unripe, blos: OBSTC.feige.blos, bloom: 132, chill: 150, chillMin: 80, frostMin: -10, leafCol: '#698a4c', fruitS: 0.044, fruitSy: 1.18, ykg: 2.8, sizeK: 0.2, scab: null, mon: null, wick: null, wf: 0, neigh: 0.9, cut: 'winter', kc: 0.8 },
-  zitrone: { n: 'Zitrone', baum: 'Zitronenbaum', pl: 'Zitronen', k: 'Zi', col: OBSTC.zitrone.col, unripe: OBSTC.zitrone.unripe, blos: OBSTC.zitrone.blos, bloom: 118, chill: 0, triebAb: 90, frostMin: 0, evergreen: true, leafCol: '#4c7b45', fruitS: 0.048, fruitSy: 1.28, ykg: 2.4, sizeK: 0.18, scab: null, mon: null, wick: null, wf: 0, neigh: 0.9, cut: 'ernte', kc: 0.7 },
-  kaki: { n: 'Kaki', baum: 'Kakibaum', pl: 'Kakis', k: 'Ka', col: OBSTC.kaki.col, unripe: OBSTC.kaki.unripe, blos: OBSTC.kaki.blos, bloom: 150, chill: 350, chillMin: 200, frostMin: -12, leafCol: '#5d8444', fruitS: 0.048, fruitSy: 0.92, ykg: 3.1, sizeK: 0.25, scab: null, mon: null, wick: null, wf: 0, neigh: 0.85, cut: 'winter', kc: 0.85 },
-  yuzu: { n: 'Yuzu', baum: 'Yuzubaum', pl: 'Yuzus', k: 'Yz', col: OBSTC.yuzu.col, unripe: OBSTC.yuzu.unripe, blos: OBSTC.yuzu.blos, bloom: 138, chill: 150, frostMin: -7, evergreen: true, leafCol: '#3f6e3f', fruitS: 0.044, fruitSy: 0.95, ykg: 2.0, sizeK: 0.18, scab: null, mon: null, wick: null, wf: 0, neigh: 0.9, cut: 'ernte', kc: 0.72 },
-  ume: { n: 'Ume', baum: 'Umebaum', pl: 'Ume-Früchte', k: 'Um', col: OBSTC.ume.col, unripe: OBSTC.ume.unripe, blos: OBSTC.ume.blos, bloom: 78, chill: 500, frostMin: -15, leafCol: '#5a824a', fruitS: 0.032, fruitSy: 1.0, ykg: 2.5, sizeK: 0.2, scab: null, mon: 'bluete', wick: null, wf: 0, neigh: 0.65, cut: 'winter', kc: 0.85 }
+  apfel: { krone: 'rund', n: 'Apfel', baum: 'Apfelbaum', pl: 'Äpfel', k: 'Ap', col: OBSTC.apfel.col, unripe: OBSTC.apfel.unripe, blos: OBSTC.apfel.blos, bloom: 120, chill: 1000, ykg: 4, sizeK: 0.35, scab: 'Apfelschorf', mon: 'frucht', wick: 'Apfelwickler', wf: 1, neigh: 0.5, cut: 'winter', kc: 0.95 },
+  birne: { krone: 'kegel', n: 'Birne', baum: 'Birnbaum', pl: 'Birnen', k: 'Bi', col: OBSTC.birne.col, unripe: OBSTC.birne.unripe, blos: OBSTC.birne.blos, bloom: 112, chill: 900, ykg: 3.5, sizeK: 0.3, scab: 'Birnenschorf', mon: 'frucht', wick: 'Apfelwickler', wf: 0.5, neigh: 0.35, cut: 'winter', kc: 0.95 },
+  kirsche: { krone: 'haenge', n: 'Sauerkirsche', baum: 'Sauerkirsche', pl: 'Sauerkirschen', k: 'Ki', col: OBSTC.kirsche.col, unripe: OBSTC.kirsche.unripe, blos: OBSTC.kirsche.blos, bloom: 114, chill: 900, ykg: 2.2, sizeK: 0.12, scab: null, mon: 'bluete', wick: null, wf: 0, neigh: 0.5, cut: 'ernte', kc: 0.9 },
+  zwetschge: { krone: 'oval', n: 'Zwetschge', baum: 'Zwetschgenbaum', pl: 'Zwetschgen', k: 'Zw', col: OBSTC.zwetschge.col, unripe: OBSTC.zwetschge.unripe, blos: OBSTC.zwetschge.blos, bloom: 108, chill: 850, ykg: 3, sizeK: 0.22, scab: null, mon: 'frucht', wick: 'Pflaumenwickler', wf: 0.8, neigh: 0.4, cut: 'winter', kc: 0.9 },
+  olive: { krone: 'wolken', n: 'Olive', baum: 'Olivenbaum', pl: 'Oliven', k: 'Ol', col: OBSTC.olive.col, unripe: OBSTC.olive.unripe, blos: OBSTC.olive.blos, bloom: 148, chill: 200, chillMin: 120, frostMin: -6, evergreen: true, leafCol: '#7f9370', fruitS: 0.022, fruitSy: 1.25, ykg: 1.8, sizeK: 0.1, scab: null, mon: null, wick: 'Olivenfliege', wf: 0.6, neigh: 0.45, cut: 'winter', kc: 0.65 },
+  feige: { krone: 'schalen', n: 'Feige', baum: 'Feigenbaum', pl: 'Feigen', k: 'Fi', col: OBSTC.feige.col, unripe: OBSTC.feige.unripe, blos: OBSTC.feige.blos, bloom: 132, chill: 150, chillMin: 80, frostMin: -10, leafCol: '#698a4c', fruitS: 0.044, fruitSy: 1.18, ykg: 2.8, sizeK: 0.2, scab: null, mon: null, wick: null, wf: 0, neigh: 0.9, cut: 'winter', kc: 0.8 },
+  zitrone: { krone: 'kugel', n: 'Zitrone', baum: 'Zitronenbaum', pl: 'Zitronen', k: 'Zi', col: OBSTC.zitrone.col, unripe: OBSTC.zitrone.unripe, blos: OBSTC.zitrone.blos, bloom: 118, chill: 0, triebAb: 90, frostMin: 0, evergreen: true, leafCol: '#4c7b45', fruitS: 0.048, fruitSy: 1.28, ykg: 2.4, sizeK: 0.18, scab: null, mon: null, wick: null, wf: 0, neigh: 0.9, cut: 'ernte', kc: 0.7 },
+  kaki: { krone: 'schirm', n: 'Kaki', baum: 'Kakibaum', pl: 'Kakis', k: 'Ka', col: OBSTC.kaki.col, unripe: OBSTC.kaki.unripe, blos: OBSTC.kaki.blos, bloom: 150, chill: 350, chillMin: 200, frostMin: -12, leafCol: '#5d8444', fruitS: 0.048, fruitSy: 0.92, ykg: 3.1, sizeK: 0.25, scab: null, mon: null, wick: null, wf: 0, neigh: 0.85, cut: 'winter', kc: 0.85 },
+  yuzu: { krone: 'busch', n: 'Yuzu', baum: 'Yuzubaum', pl: 'Yuzus', k: 'Yz', col: OBSTC.yuzu.col, unripe: OBSTC.yuzu.unripe, blos: OBSTC.yuzu.blos, bloom: 138, chill: 150, frostMin: -7, evergreen: true, leafCol: '#3f6e3f', fruitS: 0.044, fruitSy: 0.95, ykg: 2.0, sizeK: 0.18, scab: null, mon: null, wick: null, wf: 0, neigh: 0.9, cut: 'ernte', kc: 0.72 },
+  ume: { krone: 'etagen', n: 'Ume', baum: 'Umebaum', pl: 'Ume-Früchte', k: 'Um', col: OBSTC.ume.col, unripe: OBSTC.ume.unripe, blos: OBSTC.ume.blos, bloom: 78, chill: 500, frostMin: -15, leafCol: '#5a824a', fruitS: 0.032, fruitSy: 1.0, ykg: 2.5, sizeK: 0.2, scab: null, mon: 'bluete', wick: null, wf: 0, neigh: 0.65, cut: 'winter', kc: 0.85 }
 };
 // Sorten: bl Blüte in Tagen gegenüber der Art, pl Chromosomensatz (triploide Sorten geben keinen brauchbaren Pollen),
 // sf Selbstfruchtbarkeit, sc Anfälligkeit (Schorf bei Kernobst, Monilia bei Steinobst), alt Neigung zur Alternanz,
@@ -5988,11 +5991,16 @@ const sanKit = (k) => {
   const c = k.col && typeof k.col === 'object' ? k.col : {};
   // Teile, die das Paket der Region nicht erlaubt, fallen auf den Startschuppen des Pakets zurück
   const ok = (key, cat, v) => (cat[v] && shedOk(key).includes(v) ? v : d[key]);
-  return { size: SHEDSIZE[k.size] ? k.size : d.size, wall: ok('wall', SHEDWALL, k.wall), roof: ok('roof', SHEDROOF, k.roof), cover: ok('cover', SHEDCOVER, k.cover),
+  return { ...(SHEDSTIL[k.stil] && k.stil !== regF('shedStyle') ? { stil: k.stil } : {}), size: SHEDSIZE[k.size] ? k.size : d.size, wall: ok('wall', SHEDWALL, k.wall), roof: ok('roof', SHEDROOF, k.roof), cover: ok('cover', SHEDCOVER, k.cover),
     door: shedOk('door').includes(k.door) ? k.door : d.door, win: shedOk('win').includes(k.win) ? k.win : d.win,
     col: { wall: okCol(c.wall, SHEDCOL.wall), roof: okCol(c.roof, SHEDCOL.roof), door: okCol(c.door, SHEDCOL.door) || d.col.door, frame: okCol(c.frame, SHEDCOL.frame) || d.col.frame },
     solar: Math.round(Math.max(0, Math.min(solarMax(k), +k.solar || 0))) };
 };
+// Bauarten (Etappe F4): jede Region hat ihre eigene (REG.shedStyle), die anderen gibt es ab dem zweiten Gartenjahr. kit.stil steht nur im Garten, wenn er abweicht.
+const SHEDSTIL = { gartenhaus: { n: 'Gartenhaus' }, rustico: { n: 'Rustico' }, naya: { n: 'Naya (Bauernschuppen)' } };
+Object.entries(SHEDSTIL).forEach(([k, A]) => unlockReg('stil:' + k, { cat: 'bau', label: A.n, hint: 'Ab Jahr 2', defaultFree: false, year: 2 }));
+const stilOf = (k) => (k && SHEDSTIL[k.stil] ? k.stil : regF('shedStyle'));
+const stilFrei = (k) => k === regF('shedStyle') || isFrei('stil:' + k);
 const kitOf = () => (GARD.shed && GARD.shed.kit) || KIT0();
 // Liegt der Punkt höchstens m Meter neben der Grundfläche des Schuppens?
 const nearShed = (x, z, m) => { const S = shedDim(); return Math.abs(x - GARD.shed.x) < S.w / 2 + m && Math.abs(z - GARD.shed.z) < S.d / 2 + m; };
@@ -6056,7 +6064,7 @@ const sanBuild = (b) => {
 // Arbeitsschritte, um vom alten zum neuen Schuppen zu kommen
 const kitSteps = (a, b) => {
   const s = [], st2 = b.wall === 'stein';
-  if (a.size !== b.size) s.push(['frost', 3, 'Fundament'], [st2 ? 'frost' : 'any', st2 ? 4 : 2, 'Wände'], ['dry', 2, 'Dachstuhl'], ['dry', 1, 'Eindeckung']);
+  if (a.size !== b.size || stilOf(a) !== stilOf(b)) s.push(['frost', 3, 'Fundament'], [st2 ? 'frost' : 'any', st2 ? 4 : 2, 'Wände'], ['dry', 2, 'Dachstuhl'], ['dry', 1, 'Eindeckung']);
   else {
     if (a.wall !== b.wall) s.push([st2 ? 'frost' : 'any', st2 ? 4 : 2, 'Wände']);
     if (a.roof !== b.roof) s.push(['dry', 2, 'Dachstuhl']);
@@ -6088,6 +6096,57 @@ const buildAt = (B, d) => {
 // voraussichtlicher Fertigtag nach dem Modellwetter (bis Jahresende)
 const buildEta = (B) => { const r = buildAt(B, 366); return r.done ? r.doneDay : 0; };
 const buildDays = (steps) => steps.reduce((s, x) => s + x[1], 0);
+// ---------- Regenspeicher und Kompost als Kataloge (Etappe F4): Modell ----------
+// Die Region nennt in REG.tanks und REG.komposte, was es dort von Anfang an gibt (der erste Eintrag steht im Startgarten).
+// Alles andere kommt ab dem zweiten Gartenjahr dazu (12c-frei.js). Gewählt wird im Menü des Speichers bzw. Komposts (85o-auswahl.js);
+// GARD.tankArt und GARD.kompArt stehen nur im Garten, wenn sie vom Standard der Region abweichen.
+// hw, hd = halbe Breite (Ost–West) und Tiefe in Metern, h = Höhe, rund = runder Grundriss.
+// kap = Liter; ohne kap gilt, was die Region und der Ausbau vorgeben (300 oder 500 l, Zisterne in Ligurien 1200 l).
+// offen = offene Wasserfläche in m²: Dort fällt Regen direkt hinein, und an heißen Tagen verdunstet Wasser.
+// frei = steht nicht am Schuppen, sondern wo man will; das Fallrohr läuft unter der Erde hin.
+const TANKART = {
+  tonne: { n: 'Regentonne', t: 'Rund, mit Deckel. Als große Tonne auch mit 500 l.', hw: 0.325, hd: 0.325, h: 0.95, rund: 1 },
+  fass: { n: 'Holzfass (Oke)', t: 'Aus Zedernholz, mit Reifen gespannt. Auch mit 500 l.', hw: 0.325, hd: 0.325, h: 0.95, rund: 1 },
+  zisterne: { n: 'Gemauerte Zisterne', t: 'Der Schacht reicht tief in die Terrasse, oben ist nur der gemauerte Kopf mit Deckel zu sehen.', hw: 0.41, hd: 0.41, h: 0.91 },
+  ibc: { n: 'IBC-Container', t: 'Kunststofftank im Gitterkorb, gebraucht vom Hof. Du siehst, wie voll er ist.', hw: 0.6, hd: 0.5, h: 1.16, kap: 1000 },
+  amamizu: { n: 'Schmaler Wandtank (Amamizu)', t: 'Flach an der Wand, direkt am Fallrohr. Passt in enge Ecken.', hw: 0.2, hd: 0.36, h: 1.25, kap: 200 },
+  ring: { n: 'Betonring-Zisterne', t: 'Offener Ring, zwei Meter breit, steht frei im Garten. Im Hochsommer verdunstet ein Teil.', hw: 1, hd: 1, h: 0.85, rund: 1, kap: 1800, offen: 2.5, frei: 1 }
+};
+const KOMPART = {
+  latten: { n: 'Lattensilo', t: 'Vier Pfosten und Holzlatten mit Luft dazwischen.', h: 0.8 },
+  draht: { n: 'Drahtgitter', t: 'Ein Ring aus Draht: billig, luftig, schnell versetzt.', h: 0.8 },
+  thermo: { n: 'Thermokomposter', t: 'Geschlossen und gedämmt, mit Deckel und Klappe unten.', h: 0.95, zu: 1 },
+  miete: { n: 'Erdmiete', t: 'Ein flacher Haufen, abgedeckt mit einer Strohmatte.', h: 0.5 },
+  bokashi: { n: 'Bokashi-Eimer', t: 'Küchenreste gären luftdicht im Eimer und reifen dann in der Erde daneben.', h: 0.5, zu: 1 },
+  wurm: { n: 'Wurmkiste', t: 'Drei Etagen, in denen Kompostwürmer arbeiten.', h: 0.8, zu: 1 }
+};
+Object.entries(TANKART).forEach(([k, A]) => unlockReg('tank:' + k, { cat: 'bau', label: A.n, hint: 'Ab Jahr 2', defaultFree: false, year: 2 }));
+Object.entries(KOMPART).forEach(([k, A]) => unlockReg('komp:' + k, { cat: 'bau', label: A.n, hint: 'Ab Jahr 2', defaultFree: false, year: 2 }));
+const tankFrei = (k) => regF('tanks').includes(k) || isFrei('tank:' + k), kompFrei = (k) => regF('komposte').includes(k) || isFrei('komp:' + k);
+const tankArtK = () => (TANKART[GARD.tankArt] ? GARD.tankArt : regF('tanks')[0]);
+const kompArtK = () => (KOMPART[GARD.kompArt] ? GARD.kompArt : regF('komposte')[0]);
+// Maße des Speichers, der gerade steht; off = Abstand der Mitte von der Schuppenwand. Nur Tonne, Fass und Zisterne wachsen mit dem Ausbau „500 l“.
+const tankMass = (art) => {
+  const k = art || tankArtK(), A = TANKART[k], big = !A.kap && !!(GARD.ups && GARD.ups.tank500), f = big ? 1.22 : 1;
+  return Object.assign({}, A, { k, hw: A.hw * f, hd: A.hd * f, h: A.h * (big ? 1.18 : 1), off: A.kap ? A.hw + 0.35 : (k === 'zisterne' ? 0.75 : 0.65) + (big ? 0.07 : 0) });
+};
+// So weit reicht der Speicher an der Ostwand über den Schuppen hinaus (für Platzprüfungen)
+const tankRaum = (art) => { const M = tankMass(art); return Math.max(GARD.ups && GARD.ups.tank500 ? 1.15 : 1.05, M.kap && !M.frei ? M.off + M.hw + 0.1 : 0); };
+// Fassungsvermögen: zwei verbundene Speicher zählen zusammen
+const tankKap = () => {
+  const A = TANKART[tankArtK()], reg = REG && Number.isFinite(REG.waterCap) ? REG.waterCap : null;
+  if (A.kap) return A.kap * (GARD.tank2 && !A.frei ? 2 : 1);
+  return (reg != null ? reg : GARD.ups && GARD.ups.tank500 ? 500 : TANK1) + (GARD.tank2 ? (reg != null ? Math.round(reg * 0.5) : TANK1) : 0);
+};
+// Beim Laden: unbekannte Arten fallen weg, ein freier Speicher braucht einen Platz
+const sanSpeicher = (g) => {
+  if (!TANKART[g.tankArt] || g.tankArt === regF('tanks')[0]) delete g.tankArt;
+  if (!KOMPART[g.kompArt] || g.kompArt === regF('komposte')[0]) delete g.kompArt;
+  const A = TANKART[g.tankArt || regF('tanks')[0]], p = g.tankAt;
+  if (A.frei && p && Number.isFinite(p.x) && Number.isFinite(p.z)) { g.tankAt = { x: Math.max(-10, Math.min(10, p.x)), z: Math.max(-10, Math.min(10, p.z)) }; delete g.tank2; } else { delete g.tankAt; if (A.frei) delete g.tankArt; }
+};
+// Steht der freie Speicher näher als m Meter an diesem Punkt? (Pflanzplätze, neue Beete)
+const tankNah = (x, z, m) => !!GARD.tankAt && Math.hypot(x - GARD.tankAt.x, z - GARD.tankAt.z) < TANKART[tankArtK()].hw + m;
 // ---------- Garten und Beete ----------
 // Der Garten ist ein Datensatz (GARD): Rasenfläche, Standort, Obstbäume, Schuppen, Kompost und Beete mit ihren Feldern.
 // Daraus entstehen BEDS und cells; Bearbeiten ändert GARD und baut neu.
@@ -6176,7 +6235,8 @@ const sanGard = () => {
   sanTrees(g);
   g.pile = !!g.pile;
   if (g.feeder) g.feeder = true; else delete g.feeder;
-  if (g.tank2) g.tank2 = true; else delete g.tank2; // Futterhaus
+  if (g.tank2) g.tank2 = true; else delete g.tank2;
+  sanSpeicher(g); // Bauart von Regenspeicher und Kompost
   if (g.crack) g.crack = Math.round(fin(g.crack, 2000, 2200, 0)) || undefined; else delete g.crack; // Regentonne im Frost gerissen (Jahr)
   // Haustiere (16-haustiere.js, 67-hund.js, 67-haustiere.js), Buddelecke, Vogelscheuche (85c-vogelscheuche.js): Ort, Jahr und Tag des Aufstellens oder Umsetzens, Kleidung
   // Haustiere: GARD.pets; ein alter Stand mit GARD.dog bringt seinen Hund als erstes Tier mit, „kein Hund“ (false) wird zur leeren Liste
@@ -6597,8 +6657,7 @@ const heapSim = () => {
 };
 const runSim = (o) => {
   o = o || {};
-  const regCap = typeof REG !== 'undefined' && REG && Number.isFinite(REG.waterCap) ? REG.waterCap : null;
-  TANK = (regCap != null ? regCap : (GARD.ups && GARD.ups.tank500 ? 500 : TANK1)) + (GARD.tank2 ? (regCap != null ? Math.round(regCap * 0.5) : TANK1) : 0);
+  TANK = tankKap();
   treesRun();
   POWER = powerSim();
   (o.bed != null ? BEDS[o.bed].cells : cells).forEach(pheno);
@@ -6626,6 +6685,7 @@ const runSim = (o) => {
   const tEmpty = Math.min(999, ...actsOf('empty', 'tonne', y).map((e) => e.d)), mends = actsOf('mend', 'tonne', y).map((e) => e.d);
   let crackD = GARD.crack != null && GARD.crack < y ? 0 : 999, crackNew = null;
   const capAt = (d) => (crackD <= d && !mends.some((m) => m >= crackD && m <= d) ? TANK - 0.6 * TANK1 : TANK); // gerissen hält eine Tonne nur noch 40 %
+  const offenM = TANKART[tankArtK()].offen || 0; // offener Speicher: Regen fällt direkt hinein, die Wasserfläche verdunstet mit der Referenzverdunstung
   let tank = Math.min(160, capAt(NSTART)), tapSum = 0, fromSum = 0, kp = 0, sp = 0;
   const noTap = typeof regCan !== 'undefined' && !regCan('tap');
   const regRoof = typeof REG !== 'undefined' && REG && Number.isFinite(REG.roofCatch) ? REG.roofCatch : null;
@@ -6653,6 +6713,7 @@ const runSim = (o) => {
     // Krautfäule nach Hutton: Nacht ≥ 10 °C und ≥ 6 Stunden mit rF ≥ 90 %; zwei solche Tage hintereinander = Infektionsgefahr
     const tn = WX.tmin[d], hutton = tn >= 10 && WX.hum[d] >= 6, wet = WX.hum[d] >= 6 && tn >= 8 && tx <= 30;
     kp = kp * 0.5 + (hutton && d >= SE.huttonVon ? 1 : 0); sp = sp * 0.85 + (rain >= 2 && tx < 27 && d >= SE.schneckenNassVon && d <= SE.schneckenNassBis ? 1 : 0);
+    if (offenM && d < tEmpty) tank = Math.max(0, tank + (rain - et0) * offenM);
     if (d >= tEmpty) tank = 0; else tank = Math.min(capAt(d), tank + rain * (regRoof != null ? roofCatch() * regRoof : roofCatch()));
     if (crackD === 999 && d >= SE.frostTonneVon && d < tEmpty && tn <= -7 && tank > 0.5 * TANK) { crackD = crackNew = d; tank = Math.min(tank, capAt(d)); }
     (cmp[d] || []).forEach((e) => { const b = BEDS.find((x) => x.id === e.b); if (b) b.cells.forEach((c) => { const q = idx.get(c); if (q != null) pool[q] += 6; }); });
@@ -8577,6 +8638,175 @@ const texFor = (look, top) => {
   return texCache[key];
 };
 runSim();
+// ---------- Baukasten für Modelle (Etappe F4): Hütten, Speicher, Kompost, Möbel, Baumkronen ----------
+// Alle Maße in echten Metern. Teile gleicher Farbe werden zu einem Mesh zusammengefasst: viele Latten, wenige Zeichenaufrufe.
+// Farbe: Hex aus dem Farbtopf, wahlweise mit Helligkeit dahinter („#8c5432|0.8“), für Fugen und Schattenkanten.
+const FT = STYLE.topf;
+const matFarbe = (c) => { const [hex, f] = String(c).split('|'), m = lam(/^#/.test(hex) ? hex : +hex); if (f) m.color.multiplyScalar(+f); return m; };
+const bauTeile = (G, vor) => {
+  const by = new Map(), P = new THREE.Vector3(), Q = new THREE.Quaternion(), E = new THREE.Euler(), S1 = new THREE.Vector3(1, 1, 1), UPV = new THREE.Vector3(0, 1, 0);
+  const T = {
+    vor: vor || null, // Matrix vor allen Teilen, z. B. die Lage einer Dachfläche
+    geo(geo, c, x, y, z, rx, ry, rz) { const M = new THREE.Matrix4().compose(P.set(x || 0, y || 0, z || 0), Q.setFromEuler(E.set(rx || 0, ry || 0, rz || 0)), S1); if (T.vor) M.premultiply(T.vor); if (!by.has(c)) by.set(c, []); by.get(c).push([geo, M]); },
+    kasten(w, h, d, c, x, y, z, rx, ry, rz) { T.geo(new THREE.BoxGeometry(w, h, d), c, x, y, z, rx, ry, rz); },
+    rund(r1, r2, h, n, c, x, y, z, rx, ry, rz) { T.geo(new THREE.CylinderGeometry(r1, r2, h, n), c, x, y, z, rx, ry, rz); },
+    stab(a, b, r, c, n) { const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A), L = d.length(), e = new THREE.Euler().setFromQuaternion(new THREE.Quaternion().setFromUnitVectors(UPV, d.normalize())), m = A.add(B).multiplyScalar(0.5); T.geo(new THREE.CylinderGeometry(r, r, L, n || 6), c, m.x, m.y, m.z, e.x, e.y, e.z); },
+    fertig() {
+      by.forEach((parts, c) => {
+        const pos = [], nor = [];
+        parts.forEach(([geo, M]) => { const g = geo.index ? geo.toNonIndexed() : geo; g.applyMatrix4(M); const p = g.attributes.position.array, n = g.attributes.normal.array; for (let i = 0; i < p.length; i++) { pos.push(p[i]); nor.push(n[i]); } g.dispose(); if (g !== geo) geo.dispose(); });
+        const out = new THREE.BufferGeometry(); out.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); out.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+        const m = new THREE.Mesh(out, matFarbe(c)); m.userData.own = 1; G.add(m);
+      });
+      by.clear(); return G;
+    }
+  };
+  return T;
+};
+// Gruppe leeren und die eigenen Geometrien, Materialien und Texturen freigeben
+const teileWeg = (G) => { G.traverse((o) => { if (!o.userData.own) return; if (o.geometry) o.geometry.dispose(); (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => { if (!m) return; if (m.map && m.map !== solarTex) m.map.dispose(); m.dispose(); }); }); while (G.children.length) G.remove(G.children[0]); };
+
+// ---------- Regenspeicher (Katalog TANKART, 28b-speicher.js) ----------
+// Füllt G mit dem Modell, Mitte am Boden im Ursprung. G.userData.stand(f) zeigt den Füllstand (0–1), wo er zu sehen ist.
+const tankModell = (G, art) => {
+  teileWeg(G); const M = tankMass(art), T = bauTeile(G), pr = regF('props') || {}, { hw, hd, h } = M;
+  let stand = null;
+  const wasser = (geo) => { const m = new THREE.Mesh(geo, matFarbe(FT.meer)); m.userData.own = 1; G.add(m); return m; };
+  if (M.k === 'tonne') {
+    const c = pr.barrel || FT.schieferblau;
+    T.rund(hw * 0.93, hw * 0.86, h * 0.94, 20, c, 0, h * 0.47, 0); [0.1, 0.36, 0.66].forEach((y) => T.rund(hw * 0.97, hw * 0.96, 0.03, 20, c + '|0.82', 0, h * y, 0)); // Sicken
+    T.rund(hw, hw, 0.045, 20, c + '|0.7', 0, h * 0.95, 0); T.rund(hw * 0.92, hw, 0.03, 20, c + '|0.88', 0, h * 0.985, 0); // Deckelrand und Deckel
+    T.rund(0.02, 0.02, 0.09, 8, FT.ocker, 0, 0.14, hw * 0.88 + 0.03, Math.PI / 2); T.kasten(0.07, 0.02, 0.02, FT.ocker, 0, 0.17, hw * 0.88 + 0.05); // Hahn
+  } else if (M.k === 'fass') {
+    const n = 16, c = FT.bronze; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, b = 2 * Math.PI * hw * 0.94 / n; T.kasten(b * 1.02, h * 0.94, 0.05, i % 2 ? c : c + '|0.9', Math.sin(a) * hw * 0.93, h * 0.47, Math.cos(a) * hw * 0.93, 0, a, 0); }
+    [0.12, 0.5, 0.84].forEach((y) => T.rund(hw * 1.045, hw * 1.045, 0.045, 16, FT.kohle, 0, h * y, 0, 0, Math.PI / 16));
+    T.rund(hw * 0.88, hw * 0.88, 0.03, 16, FT.dunkelholz, 0, h * 0.9, 0);
+    T.kasten(hw * 1.5, 0.035, 0.1, c + '|0.8', 0, h * 0.94, 0); // Griffleiste auf dem Deckel
+  } else if (M.k === 'zisterne') {
+    const c = FT.sand; T.kasten(hw * 1.9, h * 0.86, hd * 1.9, c, 0, h * 0.43, 0); T.kasten(hw * 2, 0.12, hd * 2, FT.schiefer, 0, 0.06, 0); T.kasten(hw * 2, 0.08, hd * 2, FT.schiefer, 0, h * 0.9, 0);
+    [[-0.5, 0.35], [0.35, 0.6], [-0.1, 0.72], [0.45, 0.25]].forEach(([u, v], i) => { T.kasten(0.2, 0.11, 0.02, i % 2 ? FT.schiefer + '|1.05' : c + '|0.86', u * hw, v * h, hd * 0.95); T.kasten(0.02, 0.11, 0.2, i % 2 ? c + '|0.86' : FT.schiefer + '|1.05', hw * 0.95, v * h * 0.95, u * hd); });
+    T.rund(hw * 0.62, hw * 0.62, 0.04, 16, FT.holz, 0, h * 0.96, 0); T.kasten(0.2, 0.03, 0.04, FT.kohle, 0, h * 0.99, 0); // Holzdeckel mit Griff
+  } else if (M.k === 'ibc') {
+    T.kasten(hw * 2, 0.12, hd * 2, FT.holz, 0, 0.07, 0); [-0.4, 0, 0.4].forEach((x) => T.kasten(0.1, 0.1, hd * 2.01, FT.dunkelholz, x, 0.05, 0)); // Palette
+    const y0 = 0.14, H = h - y0 - 0.05;
+    T.kasten(hw * 1.92, H, hd * 1.92, FT.schnee, 0, y0 + H / 2, 0); T.rund(0.09, 0.09, 0.05, 12, FT.kohle, 0, h - 0.02, 0); T.kasten(0.12, 0.09, 0.1, FT.kohle, 0, y0 + 0.08, hd);
+    [0, 1 / 3, 2 / 3, 1].forEach((f) => { const y = y0 + 0.02 + f * (H - 0.02); [-1, 1].forEach((s) => { T.kasten(hw * 2, 0.022, 0.022, FT.schiefer, 0, y, s * hd); T.kasten(0.022, 0.022, hd * 2, FT.schiefer, s * hw, y, 0); }); }); // Gitterkorb
+    for (let i = 0; i <= 6; i++) [-1, 1].forEach((s) => { T.kasten(0.02, H, 0.02, FT.schiefer, -hw + i * hw / 3, y0 + H / 2, s * hd); if (i <= 5) T.kasten(0.02, H, 0.02, FT.schiefer, s * hw, y0 + H / 2, -hd + i * hd / 2.5); });
+    const w = wasser(new THREE.BoxGeometry(hw * 1.94, 1, hd * 1.94)); stand = (f) => { const v = Math.max(0.001, f * H * 0.93); w.visible = f > 0.01; w.scale.y = v; w.position.y = y0 + v / 2; };
+  } else if (M.k === 'amamizu') {
+    const c = FT.sand; T.kasten(hw * 2, h * 0.9, hd * 2, c, 0, 0.06 + h * 0.45, 0); T.kasten(hw * 1.7, 0.06, hd * 1.8, FT.schiefer, 0, 0.03, 0); T.kasten(hw * 2.12, 0.05, hd * 2.08, FT.dunkelholz, 0, h - 0.025, 0);
+    for (let i = -3; i <= 3; i++) T.kasten(0.02, h * 0.86, 0.05, FT.holz, hw + 0.005, 0.06 + h * 0.45, i * hd / 3.4); // Holzleisten auf der Schauseite
+    T.rund(0.018, 0.018, 0.08, 8, FT.ocker, 0, 0.2, hd + 0.03, Math.PI / 2);
+    const w = wasser(new THREE.BoxGeometry(0.03, 1, 0.035)); w.position.set(hw * 0.4, 0, hd + 0.012); T.kasten(0.05, h * 0.8, 0.012, FT.schnee, hw * 0.4, 0.1 + h * 0.4, hd + 0.004); stand = (f) => { const v = Math.max(0.001, f * h * 0.78); w.scale.y = v; w.position.y = 0.11 + v / 2; }; // Schauglas
+  } else { // ring: zwei Betonringe übereinander, offen
+    const n = 28; [0, 1].forEach((q) => { const y0 = q * h / 2, H = h / 2; for (let i = 0; i < n; i++) { const a = (i + 0.5) / n * Math.PI * 2, b = 2 * Math.PI / n; T.kasten(b * (hw - 0.05) * 1.03, H - 0.012, 0.1, q ? FT.sand : FT.sand + '|0.93', Math.sin(a) * (hw - 0.05), y0 + H / 2, Math.cos(a) * (hw - 0.05), 0, a, 0); } });
+    T.rund(hw - 0.09, hw - 0.09, 0.03, 28, FT.schiefer + '|0.6', 0, 0.015, 0);
+    T.kasten(0.08, 0.05, 0.42, FT.schiefer, -0.3, h + 0.02, -hd + 0.14); T.stab([-0.3, 0, -hd - 0.06], [-0.3, h + 0.02, -hd - 0.06], 0.035, FT.schiefer); // Zulauf aus der Erde
+    T.kasten(0.16, 0.025, 1.7, FT.holz, 0.55, h + 0.012, 0, 0, 0.25); // Brett als Ausstieg für Tiere
+    const w = wasser(new THREE.CylinderGeometry(hw - 0.1, hw - 0.1, 0.02, 28)); stand = (f) => { w.visible = f > 0.01; w.position.y = 0.05 + f * (h - 0.13); };
+  }
+  if (['tonne', 'fass', 'zisterne'].includes(M.k)) { // Schauglas neben dem Hahn: zeigt den Füllstand
+    const x = hw * 0.42, z = (M.rund ? Math.sqrt(hw * hw - x * x) * (M.k === 'fass' ? 1.02 : 0.95) : hd * 0.96) + 0.012; T.kasten(0.055, h * 0.72, 0.014, FT.schnee, x, h * 0.46, z); const w = wasser(new THREE.BoxGeometry(0.034, 1, 0.012)); w.position.set(x, 0, z + 0.006); stand = (f) => { const v = Math.max(0.001, f * h * 0.7); w.scale.y = v; w.position.y = h * 0.11 + v / 2; };
+  }
+  T.fertig(); if (stand) stand(0.5); G.userData.stand = stand; return M;
+};
+
+// ---------- Kompost (Katalog KOMPART) ----------
+// Gibt zurück, wo der Haufen liegt: { y, r }; r = 0 heißt geschlossen, der Inhalt ist nicht zu sehen.
+const kompostModell = (G, art) => {
+  teileWeg(G); const T = bauTeile(G), holz = FT.holz, erde = FT.dunkelholz; let mound = { y: 0.42, r: 0.36 };
+  if (art === 'latten') {
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([x, z]) => T.kasten(0.07, 0.82, 0.07, FT.dunkelholz, x * 0.4, 0.41, z * 0.4));
+    for (let i = 0; i < 5; i++) { const y = 0.1 + i * 0.155; [-1, 1].forEach((s) => { if (s < 0 || i < 3) T.kasten(0.88, 0.1, 0.025, i % 2 ? holz : holz + '|0.92', 0, y, s * 0.43); T.kasten(0.025, 0.1, 0.88, i % 2 ? holz + '|0.92' : holz, s * 0.43, y, 0); }); } // vorn fehlen oben zwei Latten: hier wird entnommen
+    T.kasten(0.74, 0.44, 0.74, erde, 0, 0.22, 0);
+  } else if (art === 'draht') {
+    const n = 14, R = 0.43, c = FT.schiefer; T.rund(R * 0.94, R * 0.97, 0.46, 14, erde, 0, 0.23, 0);
+    for (let i = 0; i < n; i++) { const a = i / n * 6.283, b = (i + 1) / n * 6.283, X = (q, r) => Math.sin(q) * r, Z = (q, r) => Math.cos(q) * r; T.rund(0.009, 0.009, 0.8, 4, c, X(a, R), 0.4, Z(a, R)); [0.02, 0.2, 0.4, 0.6, 0.79].forEach((y) => T.stab([X(a, R), y, Z(a, R)], [X(b, R), y, Z(b, R)], y > 0.7 ? 0.014 : 0.008, c, 4)); }
+    [0.8, 2.4, 4, 5.6].forEach((a) => T.rund(0.022, 0.022, 0.92, 6, FT.holz, Math.sin(a) * (R + 0.02), 0.46, Math.cos(a) * (R + 0.02)));
+  } else if (art === 'thermo') {
+    const c = FT.waldgruen; T.geo(new THREE.CylinderGeometry(0.44, 0.58, 0.78, 4, 1), c, 0, 0.41, 0, 0, Math.PI / 4); T.geo(new THREE.CylinderGeometry(0.4, 0.49, 0.09, 4, 1), c + '|0.75', 0, 0.84, 0, 0, Math.PI / 4); T.kasten(0.2, 0.03, 0.05, FT.kohle, 0, 0.9, 0);
+    [0.2, 0.36, 0.52, 0.68].forEach((y) => { const w = 2 * (0.41 - 0.099 * (y - 0.02) / 0.78) + 0.02; T.kasten(w, 0.02, w, c + '|0.82', 0, y, 0); }); T.kasten(0.42, 0.2, 0.03, FT.kohle, 0, 0.13, 0.4, -0.12); mound = { y: 0.4, r: 0 };
+  } else if (art === 'miete') {
+    T.geo(new THREE.CylinderGeometry(0.34, 0.5, 0.26, 10), erde, 0, 0.13, 0); [[-0.32, 0.34], [0.36, 0.3], [0.3, -0.36], [-0.38, -0.28]].forEach(([x, z], i) => T.rund(0.02, 0.025, 0.34, 6, FT.bronze, x, 0.17, z));
+    // Strohmatte über der Nordhälfte, hängt an beiden Seiten herunter
+    const P = [[-0.52, 0.02], [-0.45, 0.16], [-0.36, 0.29], [-0.23, 0.38], [-0.08, 0.43], [0.08, 0.43], [0.23, 0.38], [0.36, 0.29], [0.45, 0.16], [0.52, 0.02]];
+    P.slice(1).forEach((b, i) => { const a = P[i]; T.kasten(Math.hypot(b[0] - a[0], b[1] - a[1]) * 1.06, 0.03, 0.56, i % 2 ? FT.stroh : FT.stroh + '|0.88', (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, -0.18, 0, 0, Math.atan2(b[1] - a[1], b[0] - a[0])); });
+    [-0.36, 0].forEach((z) => T.kasten(0.5, 0.025, 0.03, FT.holz, 0, 0.455, z)); mound = { y: 0.24, r: 0.36 };
+  } else if (art === 'bokashi') {
+    [[-0.2, -0.16, FT.schnee], [0.2, -0.1, FT.sand]].forEach(([x, z, c]) => { T.rund(0.17, 0.14, 0.4, 14, c, x, 0.24, z); T.rund(0.185, 0.185, 0.045, 14, FT.waldgruen, x, 0.46, z); T.rund(0.018, 0.018, 0.07, 6, FT.kohle, x, 0.1, z + 0.17, Math.PI / 2); T.kasten(0.1, 0.02, 0.03, FT.waldgruen + '|0.7', x, 0.495, z); });
+    T.kasten(0.86, 0.04, 0.42, FT.holz, 0, 0.02, -0.14); T.geo(new THREE.CylinderGeometry(0.28, 0.4, 0.12, 9), erde, 0.02, 0.06, 0.26); T.rund(0.012, 0.012, 0.5, 5, FT.bronze, 0.2, 0.3, 0.28, 0, 0, -0.2); mound = { y: 0.1, r: 0 };
+  } else { // wurm
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([x, z]) => T.kasten(0.06, 0.74, 0.06, FT.dunkelholz, x * 0.3, 0.37, z * 0.24)); [0.26, 0.45, 0.64].forEach((y, i) => { T.kasten(0.7, 0.165, 0.56, i % 2 ? FT.bronze : FT.bronze + '|0.9', 0, y, 0); T.kasten(0.16, 0.03, 0.02, FT.kohle, 0, y + 0.03, 0.29); });
+    T.kasten(0.76, 0.04, 0.62, FT.holz, 0, 0.75, 0); T.rund(0.02, 0.02, 0.1, 6, FT.ocker, 0.2, 0.2, 0.3, Math.PI / 2); T.rund(0.09, 0.07, 0.13, 10, FT.schieferblau, 0.2, 0.065, 0.36); mound = { y: 0.4, r: 0 };
+  }
+  T.fertig(); return mound;
+};
+
+// ---------- Baumkronen je Art (Katalog KRONE, OBST[k].krone) ----------
+// Statt vieler Kugeln ein facettierter Körper mit klarem Umriss. „huelle“: ein Körper um die ganze Krone; er folgt den Leitästen, ein Schnitt
+// auf einer Seite ist also zu sehen. „polster“: je Ast ein Laubpolster (Olive, Ume, Feige). profil: [Höhe 0–1, Breite 0–1] von unten nach oben.
+const KRONE = {
+  rund: { art: 'huelle', profil: [[0, 0.42], [0.2, 0.86], [0.45, 1], [0.72, 0.8], [0.92, 0.42]], lappen: 5, tiefe: 0.09 }, // Apfel: breit und rund
+  kegel: { art: 'huelle', profil: [[0, 0.55], [0.12, 0.95], [0.34, 0.86], [0.62, 0.54], [0.86, 0.24]], lappen: 4, tiefe: 0.06, breit: 0.86, hoch: 0.25 }, // Birne: schmal und spitz
+  oval: { art: 'huelle', profil: [[0, 0.3], [0.2, 0.74], [0.5, 1], [0.78, 0.82], [0.94, 0.4]], lappen: 4, tiefe: 0.07, breit: 0.9, hoch: 0.12 }, // Zwetschge
+  haenge: { art: 'huelle', profil: [[0, 0.8], [0.1, 0.98], [0.42, 1], [0.72, 0.76], [0.93, 0.36]], lappen: 7, tiefe: 0.12, breit: 1.05, tief: 0.3, zacken: 0.12 }, // Sauerkirsche: überhängende Zweige
+  schirm: { art: 'huelle', profil: [[0, 0.62], [0.22, 1], [0.5, 0.96], [0.78, 0.7], [0.95, 0.34]], lappen: 6, tiefe: 0.08, breit: 1.12 }, // Kaki: breit und flach gewölbt
+  kugel: { art: 'huelle', profil: [[0, 0.55], [0.18, 0.88], [0.46, 1], [0.74, 0.84], [0.93, 0.44]], lappen: 3, tiefe: 0.035, breit: 0.95, tief: 0.12 }, // Zitrone: dicht und fast glatt
+  busch: { art: 'huelle', profil: [[0, 0.7], [0.2, 0.96], [0.5, 1], [0.76, 0.76], [0.92, 0.5]], lappen: 6, tiefe: 0.11, breit: 0.95, tief: 0.2, hoch: 0.1 }, // Yuzu: dicht verzweigt, bis unten belaubt
+  wolken: { art: 'polster', orte: [[0.92, 1.15], [0.5, 0.8]], flach: 0.72, profil: [[0, 0.62], [0.22, 0.98], [0.52, 1], [0.82, 0.66]] }, // Olive: lockere, silbrige Polster
+  etagen: { art: 'polster', orte: [[0.96, 1.25], [0.52, 0.95]], flach: 0.4, profil: [[0, 0.85], [0.3, 1], [0.7, 0.78]] }, // Ume: flache Etagen
+  schalen: { art: 'polster', orte: [[0.95, 1.35]], flach: 0.62, profil: [[0, 0.9], [0.25, 1], [0.6, 0.86], [0.88, 0.5]] } // Feige: wenige breite Schirme
+};
+const kroneRnd = (s) => () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+// Körper aus Ringen: breite(φ) = Radius nach Richtung, unten/oben = Höhen. Liefert Geometrie (Maßstab 1, zwei Gruppen: Seite, Licht) und Punkte für Blüten und Früchte.
+const kroneKoerper = (F, breite, yb, yt, rnd, N) => {
+  const ring = F.profil.map(([t, b], j) => Array.from({ length: N }, (_, i) => { const a = (i + (j % 2) / 2) / N * Math.PI * 2, w = breite(a) * b * (1 + (F.tiefe || 0.05) * Math.cos(a * (F.lappen || 5) + j * 0.9)) * (0.95 + 0.1 * rnd()), z = F.zacken && j === 0 ? -(i % 2) * F.zacken : 0; return new THREE.Vector3(Math.sin(a) * w, yb + (t + z) * (yt - yb) * (j ? 0.98 + 0.04 * rnd() : 1), Math.cos(a) * w); }));
+  const oben = new THREE.Vector3(0, yt, 0), unten = new THREE.Vector3(0, yb + 0.06 * (yt - yb), 0), tri = [], mid = (yb + yt) / 2;
+  ring[0].forEach((p, i) => tri.push([unten, ring[0][(i + 1) % N], p])); for (let j = 0; j + 1 < ring.length; j++) for (let i = 0; i < N; i++) { const k = (i + 1) % N, A = ring[j], B = ring[j + 1]; if (j % 2) tri.push([A[i], A[k], B[k]], [A[i], B[k], B[i]]); else tri.push([A[i], A[k], B[i]], [A[k], B[k], B[i]]); }
+  const E = ring[ring.length - 1]; E.forEach((p, i) => tri.push([p, E[(i + 1) % N], oben]));
+  let s = 0; ring.forEach((R) => R.forEach((p) => { s = Math.max(s, Math.hypot(p.x, p.y - mid, p.z)); })); s = Math.max(s, (yt - yb) / 2, 0.02);
+  const pos = [[], []], nor = [[], []], n = new THREE.Vector3(), u = new THREE.Vector3();
+  tri.forEach(([a, b, c]) => { n.copy(b).sub(a).cross(u.copy(c).sub(a)).normalize(); const g = n.y > 0.42 ? 1 : 0; [a, b, c].forEach((p) => { pos[g].push(p.x / s, (p.y - mid) / s, p.z / s); nor[g].push(n.x, n.y, n.z); }); });
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos[0].concat(pos[1]), 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor[0].concat(nor[1]), 3)); geo.addGroup(0, pos[0].length / 3, 0); geo.addGroup(pos[0].length / 3, pos[1].length / 3, 1);
+  const punkt = (v0, v1) => { const f = v0 + rnd() * (v1 - v0), j = Math.min(ring.length - 2, Math.floor(f * (ring.length - 1))), t = f * (ring.length - 1) - j, i = Math.floor(rnd() * N), p = ring[j][i].clone().lerp(ring[j + 1][i], t); return [p.x / s, (p.y - mid) / s, p.z / s]; };
+  return { geo, s, mid, punkt };
+};
+
+// ---------- Möbel in echten Metern (85m-deko.js), Sitzfläche zeigt nach +z ----------
+// Körper mit Trapezfuß: unten b0×d0 um (x0, z0), oben b1×d1 um (x1, z1) – für konische und ausgestellte Beine
+const keil = (T, c, y0, x0, z0, b0, d0, y1, x1, z1, b1, d1) => {
+  const g = new THREE.BoxGeometry(1, 1, 1), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const o = p.getY(i) > 0, sx = p.getX(i) * 2, sz = p.getZ(i) * 2; p.setXYZ(i, o ? x1 + sx * b1 / 2 : x0 + sx * b0 / 2, o ? y1 : y0, o ? z1 + sz * d1 / 2 : z0 + sz * d0 / 2); }
+  g.computeVertexNormals(); T.geo(g, c);
+};
+const MOEBEL = {
+  // Monobloc: ein Guss aus weißem Kunststoff. Geschwungene Lehne mit Schlitzen, Armlehnen gehen in die Vorderbeine über, alle Beine konisch und ausgestellt.
+  monobloc(T, c) {
+    const d = c + '|0.9'; T.kasten(0.44, 0.022, 0.36, c, 0, 0.449, 0.03); T.kasten(0.42, 0.022, 0.09, c, 0, 0.436, 0.245, 0.42); T.kasten(0.4, 0.022, 0.1, c, 0, 0.452, -0.18, 0.16); // Sitz, vorn heruntergezogen
+    [-0.2, 0, 0.2].forEach((z) => T.kasten(0.3, 0.003, 0.012, c + '|0.72', 0, 0.4615, z * 0.55 + 0.02)); // Ablaufrillen
+    [-1, 1].forEach((s) => { T.kasten(0.02, 0.05, 0.4, d, s * 0.215, 0.425, 0.02);
+      keil(T, c, 0, s * 0.285, 0.27, 0.035, 0.045, 0.66, s * 0.262, 0.2, 0.05, 0.075); keil(T, d, 0, s * 0.255, -0.3, 0.04, 0.045, 0.46, s * 0.2, -0.2, 0.05, 0.08); // Beine
+      T.kasten(0.062, 0.02, 0.3, c, s * 0.265, 0.665, 0.08, 0.05); T.kasten(0.055, 0.02, 0.17, c, s * 0.245, 0.688, -0.13, 0.12, s * 0.28); }); // Armlehnen
+    const N = 7; for (let i = 0; i < N; i++) { const a = (i - 3) / 3, x = a * 0.19, z = -0.235 + 0.055 * a * a; T.stab([x * 0.92, 0.46, z + 0.03], [x * 1.12, 0.79 - 0.03 * a * a, z - 0.055], 0.0165, c, 4); } // Lehnenstreben mit Schlitzen
+    for (let i = 0; i < 8; i++) { const a = (i - 4) / 4, b = (i - 3) / 4, P = (q) => [q * 0.245, 0.82 - 0.05 * q * q, -0.295 + 0.075 * q * q]; T.stab(P(a), P(b), 0.026, c, 5); }
+    [-1, 1].forEach((s) => { T.stab([s * 0.245, 0.77, -0.22], [s * 0.235, 0.46, -0.17], 0.022, c, 5); });
+  },
+  // Klappstuhl: gekreuzte Beine aus Flachstahl, Latten in Sitz und Lehne
+  klappstuhl(T, c, c2) {
+    [-1, 1].forEach((s) => { T.stab([s * 0.2, 0, 0.23], [s * 0.2, 0.84, -0.26], 0.012, c2); T.stab([s * 0.175, 0, -0.24], [s * 0.175, 0.44, 0.17], 0.012, c2); T.kasten(0.015, 0.02, 0.4, c2, s * 0.185, 0.435, 0); });
+    [-0.16, -0.08, 0, 0.08, 0.16].forEach((z) => T.kasten(0.42, 0.018, 0.062, c, 0, 0.45, z)); [0.64, 0.75].forEach((y) => T.kasten(0.42, 0.075, 0.016, c, 0, y, 0.23 - 0.49 * y / 0.84, -0.53)); T.stab([-0.2, 0.05, 0.2], [0.2, 0.05, 0.2], 0.009, c2);
+  },
+  // Gelbe Bank (Entwurf und Maße von David, Vorlage ist sein Foto): 160 cm lang, 25 cm tief, Sitzhöhe 48 cm. Das Sitzbrett liegt bündig zwischen zwei
+  // 12 cm hohen Schürzen, die Stirnseiten sind offen. Die Beine sind volle Bretter zwischen den Schürzen, nach außen gestellt, unten bodengleich geschnitten.
+  // Brettstärke 3,5 cm (etwas dicker als in echt), damit die Kanten im Spiel zu sehen sind.
+  gelbebank(T, c) {
+    const L = 1.6, B = 0.25, H = 0.48, S = 0.12, D = 0.035, i = B - 2 * D, roh = FT.stroh, ein = 0.09; // ein: so weit steht das Bein an der Unterkante der Schürze zurück; der Fuß endet unter dem Bankende
+    T.kasten(L, D, i, c, 0, H - D / 2, 0);
+    [-1, 1].forEach((s) => { T.kasten(L, S, D, c + '|0.95', 0, H - S / 2, s * (B - D) / 2); T.kasten(L, 0.002, 0.005, c + '|0.66', 0, H + 0.0005, s * i / 2); /* Fuge zwischen Brett und Schürze */ [-1, 1].forEach((e) => T.kasten(0.004, S, D, roh, e * L / 2, H - S / 2, s * (B - D) / 2)); }); // Schnittkanten ohne Farbe
+    const k = ein / (H - S), oben = H - D, w = D * 1.04, x = (y) => L / 2 - w / 2 - k * y;
+    [-1, 1].forEach((e) => { keil(T, c + '|0.94', 0, e * x(0), 0, w, i, oben, e * x(oben), 0, w, i); if (e > 0) [-1, 1].forEach((s) => keil(T, roh, 0, x(0), s * i / 2, w, 0.004, H - S, x(H - S), s * i / 2, w, 0.004)); }); // rechts ist auch die Beinkante roh, wie auf dem Foto
+    [-1, 1].forEach((s) => { const z = s * (B / 2 + 0.001), kopf = (px, y) => T.rund(0.0075, 0.0075, 0.004, 8, FT.schiefer, px, y, z, Math.PI / 2); kopf(0, H - D / 2); [-1, 1].forEach((e) => { kopf(e * (L / 2 - 0.035), H - D / 2); kopf(e * x(H - 0.05), H - 0.05); kopf(e * x(H - S + 0.018), H - S + 0.018); }); }); // Schrauben
+  }
+};
 // ---------- three.js ----------
 const SZC = STYLE.g('szene'); // Farben der Szene im Stil-Paket (00d-stil-bauten.js)
 const LIC = STYLE.g('licht'), NAC = STYLE.g('nach'); // Renderer, Licht und Nachbearbeitung (00g-stil-licht.js)
@@ -8675,7 +8905,7 @@ const buildGround = () => {
   }
   const x0 = LAWN.x - LAWN.w / 2, x1 = LAWN.x + LAWN.w / 2, z0 = LAWN.z - LAWN.d / 2, z1 = LAWN.z + LAWN.d / 2;
   // Himmelsrichtungen am Rand, aber nicht unter Beeten, Kompost oder Schuppen: sonst die nächste freie Stelle
-  const hid = (x, z) => BEDS.some((b) => Math.abs(x - b.x) < b.w / 2 + 0.2 && Math.abs(z - b.z) < b.d / 2 + 0.2) || [GARD.heap, GARD.heap2].some((h) => h && Math.abs(x - h.x) < 0.6 && Math.abs(z - h.z) < 0.6) || (Math.abs(x - GARD.shed.x) < 1.5 && Math.abs(z - GARD.shed.z) < 0.7);
+  const hid = (x, z) => BEDS.some((b) => Math.abs(x - b.x) < b.w / 2 + 0.2 && Math.abs(z - b.z) < b.d / 2 + 0.2) || tankNah(x, z, 0.1) || [GARD.heap, GARD.heap2].some((h) => h && Math.abs(x - h.x) < 0.6 && Math.abs(z - h.z) < 0.6) || (Math.abs(x - GARD.shed.x) < 1.5 && Math.abs(z - GARD.shed.z) < 0.7);
   const spot = (x, z) => { if (!hid(x, z)) return [x, z]; let best = [x, z], bd = 1e9; for (let px = x0 + 0.35; px <= x1 - 0.35; px += 0.1) for (let pz = z0 + 0.35; pz <= z1 - 0.35; pz += 0.1) { const dd = Math.hypot(px - x, pz - z); if (dd < bd && !hid(px, pz)) { bd = dd; best = [px, pz]; } } return best; };
   [['N', LAWN.x + 0.9, z0 + 0.3], ['O', x1 - 0.35, LAWN.z + 0.07], ['S', LAWN.x, z1 - 0.35], ['W', x0 + 0.35, LAWN.z - 1.7 * fz]].forEach(([t, x, z]) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.26), letterT[t]); m.rotation.x = -Math.PI / 2; const [px, pz] = spot(x, z); m.position.set(px, 0.006, pz); groundG.add(m); });
 };
@@ -8694,21 +8924,29 @@ const TREES3 = {};
 const UP = new THREE.Vector3(0, 1, 0);
 const stick = (m, from, dir, len, r) => { const o = new THREE.Mesh(unitCyl, m); o.position.copy(from); o.scale.set(r, len, r); o.quaternion.setFromUnitVectors(UP, dir.clone().normalize()); return o; };
 const gDir = (g) => { const a = g.a * Math.PI / 180, az = g.az * Math.PI / 180; return new THREE.Vector3(Math.sin(a) * Math.sin(az), Math.cos(a), -Math.sin(a) * Math.cos(az)); };
-// Baumkronen aus kleinen Low-Poly-Büscheln (Roadmap 5.2): je Laubballen sechs eckige Klumpen, die oberen heller,
-// zu einem Mesh mit zwei Materialgruppen zusammengefasst. Blüten: helle Tupfen außen an den Zweigspitzen, als Instanzen je Baum.
-const lowBall = new THREE.IcosahedronGeometry(1, 0), blosGeo = new THREE.IcosahedronGeometry(1, 0), BLOSN = 22;
+// Baumkronen: Umriss je Art aus dem Katalog KRONE (59-bauteile.js). Blüten: helle Tupfen auf der Oberfläche, als Instanzen je Baum.
+const lowBall = new THREE.IcosahedronGeometry(1, 0), blosGeo = new THREE.IcosahedronGeometry(1, 0);
 const mergeGeo = (parts) => { // parts: [Geometrie, Matrix4, Materialgruppe]
   const pos = [], nor = [], grp = [];
   [0, 1].forEach((mi) => { const a = pos.length / 3; parts.filter((p) => p[2] === mi).forEach(([geo, M]) => { const g = geo.index ? geo.toNonIndexed() : geo.clone(); g.applyMatrix4(M); pos.push(...g.attributes.position.array); nor.push(...g.attributes.normal.array); g.dispose(); }); grp.push([a, pos.length / 3 - a, mi]); });
   const out = new THREE.BufferGeometry(); out.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); out.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); grp.forEach(([a, n, m]) => out.addGroup(a, n, m)); return out;
 };
 const bP = new THREE.Vector3(), bQ = new THREE.Quaternion(), bS = new THREE.Vector3(), bE = new THREE.Euler(), bM = new THREE.Matrix4();
-const crownBall = (T, p, sz) => {
-  const parts = [];
-  for (let k = 0; k < 6; k++) { const up = k >= 4, th = rnd() * 6.28, d = 0.25 + 0.4 * rnd(); bP.set(Math.cos(th) * d, up ? 0.3 + 0.15 * rnd() : (rnd() - 0.5) * 0.5, Math.sin(th) * d); bQ.setFromEuler(bE.set(rnd() * 3, rnd() * 3, rnd() * 3)); bS.setScalar(up ? 0.45 : 0.5 + rnd() * 0.2); parts.push([lowBall, new THREE.Matrix4().compose(bP, bQ, bS), up ? 1 : 0]); }
-  const geo = mergeGeo(parts), m = new THREE.Mesh(geo, [T.crownM, T.lightM]); T.geos.push(geo); m.position.copy(p); m.scale.setScalar(sz);
-  m.userData.blos = []; for (let k = 0; k < BLOSN; k++) { const th = rnd() * 6.28, ph = 0.2 + rnd() * 1.7; m.userData.blos.push([Math.cos(th) * Math.sin(ph) * 0.97, Math.cos(ph) * 0.88, Math.sin(th) * Math.sin(ph) * 0.97, 0.08 + rnd() * 0.04]); }
-  return m;
+// Einen Laubkörper als Mesh in die Krone setzen; nB = Zahl der Blütentupfen, blos und frucht sind Punkte auf der Oberfläche (Maßstab 1)
+const kroneMesh = (T, K, x, z, nB, rnd) => {
+  const m = new THREE.Mesh(K.geo, [T.crownM, T.lightM]); T.geos.push(K.geo); m.position.set(x, K.mid, z); m.scale.setScalar(K.s); m.userData.s = K.s;
+  m.userData.blos = Array.from({ length: nB }, () => [...K.punkt(0.15, 1), (0.03 + 0.018 * rnd()) / K.s]); m.userData.frucht = Array.from({ length: 36 }, () => K.punkt(0.02, 0.62));
+  T.g.add(m); T.balls.push(m);
+};
+const kroneBauen = (T, t, G, stem) => {
+  const F = KRONE[OBST[t.art].krone] || KRONE.rund, rnd = kroneRnd(131 + (+t.id.slice(1) || 1) * 977);
+  // Astspitzen: Ort, Reichweite und wie dicht das Laub dort sitzt (Schnitt und Auslichten machen es schmaler)
+  const A = G.map((g) => { if (g.L <= 0.03) return null; const d = gDir(g); return { d, L: g.L, a: Math.atan2(d.x, d.z), re: Math.hypot(d.x, d.z) * g.L, y: stem + d.y * g.L, sz: (0.16 + 0.2 * Math.min(1.6, g.d)) * Math.min(1, 0.45 + g.L / 1.4) }; }).filter(Boolean);
+  if (!A.length) return;
+  if (F.art === 'polster') { A.forEach((q, i) => F.orte.forEach(([f, k], j) => { if (j && q.L < 0.5) return; const r = q.sz * k * 1.12, cy = stem + q.d.y * q.L * f, K = kroneKoerper(F, () => r, cy - r * F.flach, cy + r * F.flach, rnd, 9); kroneMesh(T, K, q.d.x * q.L * f, q.d.z * q.L * f, j ? 12 : 22, rnd); })); return; }
+  const mitte = Math.max(...A.map((q) => q.re + q.sz)), breit = (a) => { let r = mitte * 0.5; A.forEach((q) => { r = Math.max(r, q.re * Math.pow(Math.max(0, Math.cos(a - q.a)), 0.6) + q.sz * 0.95); }); return r * (F.breit || 1); };
+  let yt = Math.max(...A.map((q) => q.y + q.sz * 0.85)), yb = Math.min(...A.map((q) => q.y - q.sz * 0.75), stem + 0.45); yb = Math.max(yb, stem * 0.86); const h = yt - yb; yt += h * (F.hoch || 0); yb = Math.max(0.22, yb - Math.min(h * (F.tief || 0), stem * 0.4));
+  kroneMesh(T, kroneKoerper(F, breit, yb, yt, rnd, 12), 0, 0, 150, rnd);
 };
 // Blüten an die Ballen setzen (nur in der Blütezeit, die Ballen wachsen mit dem Laub)
 const placeBlos = (T) => { let n = 0; T.balls.forEach((b) => { if (!b.visible) return; const s = b.scale.x; b.userData.blos.forEach(([x, y, z, r]) => { bP.set(b.position.x + x * s, b.position.y + y * s, b.position.z + z * s); bS.setScalar(r * s); bQ.identity(); T.blosI.setMatrixAt(n++, bM.compose(bP, bQ, bS)); }); }); T.blosI.count = n; T.blosI.instanceMatrix.needsUpdate = true; };
@@ -8731,18 +8969,17 @@ const buildTree3 = (t, G) => {
   G.forEach((g, i) => {
     if (g.L <= 0.03) return; const dir = gDir(g), r = Math.max(0.012, rT * (i === 0 ? 0.7 : i === 4 ? 0.45 : 0.55) * Math.min(1, 0.4 + g.L));
     T.g.add(stick(T.barkM, base, dir, g.L, r)); T.segs.push([base.x, base.y, base.z, base.x + dir.x * g.L, base.y + dir.y * g.L, base.z + dir.z * g.L, r, r * 0.45, 'b']);
-    const sz = (0.16 + 0.2 * Math.min(1.6, g.d)) * Math.min(1, 0.45 + g.L / 1.4);
-    [0.55, 0.98].forEach((f, q) => { const p = base.clone().add(dir.clone().multiplyScalar(g.L * f)), m = crownBall(T, p, sz * (q ? 1 : 1.12) * (i === 0 ? 0.9 : 1)); m.userData.s = m.scale.x; T.g.add(m); T.balls.push(m); });
     for (let k = 0; k < Math.min(Math.round(g.ws), 4); k++) { const p = base.clone().add(dir.clone().multiplyScalar(g.L * (0.35 + 0.15 * k))); const wd = new THREE.Vector3((rnd() - 0.5) * 0.15, 1, (rnd() - 0.5) * 0.15), wl = 0.32 + 0.1 * (k % 2) + 0.04 * g.ws, w = stick(T.wsM, p, wd, wl, 0.012); T.g.add(w); T.ws.push(w); wd.normalize(); T.segs.push([p.x, p.y, p.z, p.x + wd.x * wl, p.y + wd.y * wl, p.z + wd.z * wl, 0.012, 0.006, 'w']); }
   });
+  kroneBauen(T, t, G, stem);
   if (age < 3 || ul.pfahl) { const p = stick(lam(OBSTK.pfahl), new THREE.Vector3(0.09, 0, 0.04), UP, stem + 0.45, 0.018); T.g.add(p); T.segs.push([0.09, 0, 0.04, 0.09, stem + 0.45, 0.04, 0.018, 0.018, 'p']); }
-  // Früchte auf der Unterseite der Laubballen
+  // Früchte auf der unteren Hälfte der Krone
   const sp = OBST[t.art], fr = sp.fruitS || (t.art === 'kirsche' ? 0.026 : t.art === 'zwetschge' ? 0.036 : 0.052);
-  for (let q = 0; q < 36 && T.balls.length; q++) { const b = T.balls[(q * 7) % T.balls.length], th = rnd() * Math.PI * 2, ph = 1.2 + rnd() * 1.4, v = new THREE.Vector3(Math.cos(th) * Math.sin(ph), Math.cos(ph), Math.sin(th) * Math.sin(ph)).multiplyScalar(b.userData.s * 0.95); const m = new THREE.Mesh(unitFruit, T.fruitM); m.position.copy(b.position).add(v); m.visible = false; T.g.add(m); T.fruits.push({ p: m.position.clone(), s: fr, m }); }
+  for (let q = 0; q < 36 && T.balls.length; q++) { const b = T.balls[(q * 7) % T.balls.length], v = new THREE.Vector3(...b.userData.frucht[q]).multiplyScalar(b.userData.s * 0.99); const m = new THREE.Mesh(unitFruit, T.fruitM); m.position.copy(b.position).add(v); m.visible = false; T.g.add(m); T.fruits.push({ p: m.position.clone(), s: fr, m }); }
   // Früchte: solange der Baum voll sichtbar ist, zeichnet eine InstancedMesh alle in einem Aufruf (statt bis zu 36). Ist der Baum durchscheinend
   // (Figur oder Beet davor), kommen die Einzelkugeln zum Zug: halbdurchsichtige Teile müssen einzeln nach Tiefe sortiert werden, sonst ändert sich das Bild.
   T.fruitI = new THREE.InstancedMesh(unitFruit, T.fruitM, Math.max(1, T.fruits.length)); T.fruitI.count = 0; T.fruitI.frustumCulled = false; T.g.add(T.fruitI);
-  T.blosI = new THREE.InstancedMesh(blosGeo, T.blosM, Math.max(1, T.balls.length * BLOSN)); T.blosI.count = 0; T.blosI.visible = false; T.blosI.frustumCulled = false; T.g.add(T.blosI);
+  T.blosI = new THREE.InstancedMesh(blosGeo, T.blosM, Math.max(1, T.balls.reduce((n, b) => n + b.userData.blos.length, 0))); T.blosI.count = 0; T.blosI.visible = false; T.blosI.frustumCulled = false; T.g.add(T.blosI);
   T.sp = sp;
   return T;
 };
@@ -8771,46 +9008,31 @@ const treeLook3 = (t, d) => {
   T.ws.forEach((w) => { w.visible = true; });
   const g = treeGeoAt(t, q); return { x: t.x, z: t.z, cy: g.cy, r: g.r * (lf > 0.02 ? 0.75 + 0.25 * lf : 0), H: g.H, T };
 };
-const PROPC0 = (typeof REG !== 'undefined' && REG && REG.props) || {};
-const compM = PROPC0.compostWall ? lam(PROPC0.compostWall) : (FLACH_TEX ? lam(SZC.wandHolz) : lam(SZC.ohneTon, { map: woodT })), heap = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.56, 0.85), [compM, compM, lam(PROPC0.compostTop || SZC.kompostDeckel), compM, compM, compM]); heap.position.set(GARD.heap.x, 0.28, GARD.heap.z); propsG.add(heap);
-// Füllstand: ein Hügel über dem Kasten, frisch grünbraun, reif fast schwarz
-const heapMound = new THREE.Mesh(new THREE.SphereGeometry(0.34, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshLambertMaterial({ color: STYLE.c('kompostRoh') })); heapMound.position.set(0, 0.28, 0); heap.add(heapMound);
-// zweite Kiste (falls angelegt): links rottet es, rechts liegt der reife Kompost
-const heap2 = new THREE.Mesh(heap.geometry, heap.material.map((m) => m.clone())); propsG.add(heap2);
-const heapMound2 = new THREE.Mesh(heapMound.geometry, new THREE.MeshLambertMaterial({ color: STYLE.c('kompostReif') })); heapMound2.position.set(0, 0.28, 0); heap2.add(heapMound2);
+// Komposthaufen und zweite Kiste (falls angelegt: links rottet es, rechts liegt der reife Kompost). Die Bauart kommt aus dem Katalog KOMPART (59-bauteile.js).
+// heapMound zeigt den Füllstand als Hügel, frisch grünbraun, reif fast schwarz; in geschlossenen Kompostern ist er nicht zu sehen.
+const heap = new THREE.Group(), heap2 = new THREE.Group(), heapMoundG = new THREE.SphereGeometry(1, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2);
+const heapTeil = (G, farbe) => { const body = new THREE.Group(), halt = new THREE.Group(), m = new THREE.Mesh(heapMoundG, new THREE.MeshLambertMaterial({ color: STYLE.c(farbe) })); halt.add(m); G.add(body); G.add(halt); propsG.add(G); G.userData.teil = { body, halt }; return m; };
+const heapMound = heapTeil(heap, 'kompostRoh'), heapMound2 = heapTeil(heap2, 'kompostReif');
+const heapBau = () => { const art = kompArtK(); if (heap.userData.art === art) return false; heap.userData.art = art; [heap, heap2].forEach((G) => { const { body, halt } = G.userData.teil, m = kompostModell(body, art); halt.position.y = m.y; halt.visible = m.r > 0; halt.scale.setScalar(m.r || 0.01); }); return true; };
 // Drehung des Schuppens in Grad um die Hochachse (GARD.shed.rot, Standard 0); Befestigungspunkte: shedPt in 60b-schuppen.js
 const shedAngle = () => ((GARD.shed && GARD.shed.rot) || 0) * Math.PI / 180;
 const SHED = { x: GARD.shed.x, z: GARD.shed.z, w: 3, d: 2.4, h: 2.07, top: 2.9 }, BARREL = { x: GARD.shed.x + 2.15, z: GARD.shed.z + 0.3 };
-const TONK = 1.2; // Tonne und Zisterne: 0,65 m breit und 0,95 m hoch, das sind die 300 Liter aus dem Wasserhaushalt
 const shedG = new THREE.Group(); shedG.position.set(SHED.x, 0, SHED.z); propsG.add(shedG);
 // Der Schuppen selbst entsteht in 60b-schuppen.js aus dem Baukasten (GARD.shed.kit)
 // Topf mit Pflanze neben der Tür
 const potG = new THREE.Group(); { const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.055, 0.12, 12), lam(SZC.topf)); pot.position.y = 0.06; potG.add(pot); const bush = new THREE.Mesh(new THREE.IcosahedronGeometry(0.1, 0), new THREE.MeshPhongMaterial({ color: SZC.topfPflanze, flatShading: true, shininess: 0 })); bush.position.y = 0.19; potG.add(bush); potG.scale.setScalar(2); shedG.add(potG); }
 // Nisthilfe für Mauerbienen am Schuppen: Kasten mit hohlen Stängeln
 const hotelM = new THREE.Group(); { const bx = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.2, 0.08), lam(SZC.hotelKasten)); hotelM.add(bx); const tube = lam(SZC.hotelRoehre); for (let q = 0; q < 9; q++) { const c = new THREE.Mesh(new THREE.CircleGeometry(0.022, 10), tube); c.position.set(-0.08 + (q % 3) * 0.08, -0.06 + Math.floor(q / 3) * 0.06, 0.041); hotelM.add(c); } } hotelM.scale.setScalar(1.6); hotelM.visible = false; propsG.add(hotelM);
-const BARC = (typeof REG !== 'undefined' && REG && REG.props) || {};
-const isCistern = typeof REG !== 'undefined' && REG && REG.waterVessel === 'cistern';
-const barrelGeo = isCistern ? new THREE.BoxGeometry(0.62, 0.72, 0.62) : new THREE.CylinderGeometry(0.27, 0.24, 0.8, 20);
-const barrelMat = isCistern ? lam(BARC.cistern || '#d9ccb0') : [lam(BARC.barrel || SZC.fassDaube), lam(BARC.barrelRim || SZC.fassReif), lam(BARC.barrel || SZC.fassDaube)];
-const barrel = new THREE.Mesh(barrelGeo, barrelMat); barrel.position.set(BARREL.x, isCistern ? 0.36 : 0.4, BARREL.z); propsG.add(barrel);
-const barrelTop = isCistern
-  ? new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.07, 0.68), lam(BARC.barrel || '#d45c2a'))
-  : new THREE.Mesh(new THREE.CircleGeometry(0.23, 20), lam(BARC.barrelTop || BARC.barrelRim || SZC.fassDeckel));
-if (isCistern) {
-  const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.2, 0.04, 16), lam(BARC.barrelTop || '#9a9690'));
-  lid.position.set(0, 0.395, 0); barrel.add(lid);
-  const rim = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.08, 0.66), lam(BARC.wallBase || '#9a9690'));
-  rim.position.set(0, -0.32, 0); barrel.add(rim);
-}
-// Riss in der Tonne (zwei Seiten, damit man ihn aus jeder Richtung sieht)
-const crackM = new THREE.Group(); { const m = new THREE.LineBasicMaterial({ color: SZC.fassRing }); [0, Math.PI / 2, Math.PI, -Math.PI / 2].forEach((a) => { const pts = [[0, 0.32], [0.03, 0.22], [-0.01, 0.12], [0.025, 0.02], [-0.005, -0.08]].map(([u, v]) => new THREE.Vector3(Math.sin(a) * 0.268 + Math.cos(a) * u, v, Math.cos(a) * 0.268 - Math.sin(a) * u)); crackM.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), m)); }); }
+// Regenspeicher: Bauart aus dem Katalog TANKART (28b-speicher.js), gebaut in 59-bauteile.js; der zweite steht dahinter an der Schuppenwand, unten verbunden
+const barrel = new THREE.Group(), barrel2 = new THREE.Group(), barrelB = new THREE.Group(), barrelB2 = new THREE.Group(); barrel.add(barrelB); barrel2.add(barrelB2); propsG.add(barrel); propsG.add(barrel2);
+// Riss in der Tonne (vier Seiten, damit man ihn aus jeder Richtung sieht); Breite 1, wird auf den Speicher gestreckt
+const crackM = new THREE.Group(); { const m = new THREE.LineBasicMaterial({ color: SZC.fassRing }); [0, Math.PI / 2, Math.PI, -Math.PI / 2].forEach((a) => { const pts = [[0, 0.9], [0.11, 0.78], [-0.04, 0.65], [0.09, 0.52], [-0.02, 0.4]].map(([u, v]) => new THREE.Vector3(Math.sin(a) + Math.cos(a) * u, v, Math.cos(a) - Math.sin(a) * u)); crackM.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), m)); }); }
 crackM.visible = false; barrel.add(crackM);
-if (isCistern) { barrelTop.position.set(BARREL.x, 0.72, BARREL.z); } else { barrelTop.rotation.x = -Math.PI / 2; barrelTop.position.set(BARREL.x, 0.79, BARREL.z); } propsG.add(barrelTop);
-// zweite Regentonne (Ausbau): steht hinter der ersten an der Schuppenwand, unten mit einem Schlauch verbunden
-const barrel2 = new THREE.Mesh(barrel.geometry, barrel.material), barrelTop2 = new THREE.Mesh(barrelTop.geometry, barrelTop.material);
-if (!isCistern) barrelTop2.rotation.x = -Math.PI / 2; propsG.add(barrel2); propsG.add(barrelTop2);
-const hose2 = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.3, 8), lam(SZC.fassSchlauch)); hose2.rotation.x = Math.PI / 2; propsG.add(hose2);
+const hose2 = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1, 8), lam(SZC.fassSchlauch)); hose2.rotation.x = Math.PI / 2; propsG.add(hose2);
 const BARREL2 = { x: 0, z: 0 };
+const tankBau = () => { const M = tankMass(), key = M.k + M.h; if (barrel.userData.art === key) return false; barrel.userData.art = key; tankModell(barrelB, M.k); tankModell(barrelB2, M.k); crackM.scale.set(M.hw * 1.01, M.h, M.hd * 1.01); return true; };
+// Füllstand zeigen, wo man ihn sieht (IBC, Schauglas, offener Ring)
+const tankStand = (f) => [barrelB, barrelB2].forEach((G) => { if (G.userData.stand) G.userData.stand(f); });
 // ---------- Beete ----------
 const faceColsOf = (b) => {
   const at = (i, j) => b.cells[j * b.nx + i], I = [...Array(b.nx).keys()], J = [...Array(b.nz).keys()], Ir = [...I].reverse(), Jr = [...J].reverse();
@@ -8985,23 +9207,23 @@ const treeBlocks = (px, py, pz, ex, ey, ez) => treeNow.some((tr) => { if (tr.r <
 // Ausblenden, was in Beet- und Pflanzenansicht vor dem Beet steht
 const fadeMats = (obj) => { const out = []; obj.traverse((o) => { if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => { if (!out.includes(m)) out.push(m); }); }); return out; };
 const FADERS = [
-  { k: 'heap', c: heap.position, r: 0.6, mats: fadeMats(heap), fade: 1 },
-  { k: 'heap2', c: heap2.position, r: 0.6, mats: fadeMats(heap2), fade: 1 },
-  { k: 'tonne', c: new THREE.Vector3(), r: 0.55, mats: fadeMats(barrel).concat(fadeMats(barrelTop), fadeMats(hose2)), fade: 1 },
+  { k: 'heap', c: new THREE.Vector3(), r: 0.6, mats: [], fade: 1 },
+  { k: 'heap2', c: new THREE.Vector3(), r: 0.6, mats: [], fade: 1 },
+  { k: 'tonne', c: new THREE.Vector3(), r: 0.55, mats: [], fade: 1 },
   { k: 'shed', c: new THREE.Vector3(), r: 1.9, mats: fadeMats(shedG), fade: 1 }
 ];
 const placeProps = () => {
   dropTrees3(); GARD.trees.forEach((t) => buildTree3(t, groupsAt(t, st.day)));
-  heap.position.set(GARD.heap.x, 0.28, GARD.heap.z);
-  heap2.visible = !!GARD.heap2; if (GARD.heap2) heap2.position.set(GARD.heap2.x, 0.28, GARD.heap2.z);
-  const big = !!(GARD.ups && GARD.ups.tank500), bs = big ? 1.22 : 1, bh = big ? 1.18 : 1; // große Tonne: 500 statt 300 l
-  const bY = (isCistern ? 0.36 : 0.4) * TONK, tY = (isCistern ? 0.72 : 0.79) * TONK;
-  SHED.x = GARD.shed.x; SHED.z = GARD.shed.z; BARREL.x = SHED.x + SHED.w / 2 + (isCistern ? 0.75 : 0.65) + (big ? 0.07 : 0); BARREL.z = SHED.z + 0.3;
-  barrel.scale.set(bs, bh, bs).multiplyScalar(TONK); if (isCistern) barrelTop.scale.set(bs, 1, bs).multiplyScalar(TONK); else barrelTop.scale.set(bs, bs, 1).multiplyScalar(TONK); [barrel2, barrelTop2].forEach((o) => o.scale.setScalar(TONK));
-  shedG.position.set(SHED.x, 0, SHED.z); shedG.rotation.y = shedAngle(); barrel.position.set(BARREL.x, bY * bh, BARREL.z); barrelTop.position.set(BARREL.x, tY * bh, BARREL.z);
-  BARREL2.x = BARREL.x; BARREL2.z = BARREL.z - TONK * (isCistern ? 0.82 + (big ? 0.08 : 0) : 0.58); [barrel2, barrelTop2, hose2].forEach((o) => { o.visible = !!GARD.tank2; });
-  barrel2.position.set(BARREL2.x, bY, BARREL2.z); barrelTop2.position.set(BARREL2.x, tY, BARREL2.z); hose2.position.set(BARREL.x + (isCistern ? 0.18 : 0.2), 0.12, (BARREL.z + BARREL2.z) / 2);
-  FADERS[2].c.set(BARREL.x, bY, BARREL.z); FADERS[3].c.set(SHED.x, 1.3, SHED.z); hotelM.visible = !!GARD.hotel; hotelM.position.set(SHED.x + 0.18 * SHED.w, SHED.h - 0.5, SHED.z + SHED.d / 2 + 0.08);
+  if (heapBau()) [[0, heap], [1, heap2]].forEach(([i, G]) => { FADERS[i].mats = fadeMats(G); FADERS[i].shown = null; });
+  heap.position.set(GARD.heap.x, 0, GARD.heap.z); FADERS[0].c.set(GARD.heap.x, 0.35, GARD.heap.z);
+  heap2.visible = !!GARD.heap2; if (GARD.heap2) { heap2.position.set(GARD.heap2.x, 0, GARD.heap2.z); FADERS[1].c.set(GARD.heap2.x, 0.35, GARD.heap2.z); }
+  if (tankBau()) { FADERS[2].mats = fadeMats(barrel).concat(fadeMats(barrel2), fadeMats(hose2)); FADERS[2].shown = null; }
+  const Tk = tankMass(), frei = Tk.frei && GARD.tankAt, paar = !!GARD.tank2 && !Tk.frei, ab = 2 * Tk.hd + (Tk.k === 'zisterne' ? 0.16 : 0.06);
+  SHED.x = GARD.shed.x; SHED.z = GARD.shed.z; BARREL.x = frei ? GARD.tankAt.x : SHED.x + SHED.w / 2 + Tk.off; BARREL.z = frei ? GARD.tankAt.z : SHED.z + 0.3;
+  shedG.position.set(SHED.x, 0, SHED.z); shedG.rotation.y = shedAngle(); barrel.position.set(BARREL.x, 0, BARREL.z);
+  BARREL2.x = BARREL.x; BARREL2.z = BARREL.z - ab; barrel2.visible = hose2.visible = paar; barrel2.position.set(BARREL2.x, 0, BARREL2.z);
+  hose2.position.set(BARREL.x + Tk.hw * 0.75, 0.12, BARREL.z - ab / 2); hose2.scale.y = ab * 0.8; FADERS[2].r = Math.max(0.55, Tk.hw);
+  FADERS[2].c.set(BARREL.x, Tk.h / 2, BARREL.z); FADERS[3].c.set(SHED.x, 1.3, SHED.z); hotelM.visible = !!GARD.hotel; hotelM.position.set(SHED.x + 0.18 * SHED.w, SHED.h - 0.5, SHED.z + SHED.d / 2 + 0.08);
 };
 // Garten neu aufbauen (nach Bearbeiten, Laden, Zurücksetzen)
 const rebuildScene = () => { buildGround(); placeProps(); buildBedMeshes(); buildCellMeshes(); };
@@ -9043,194 +9265,115 @@ const fadeTick = (t, dt) => {
   Object.values(TREES3).forEach((T) => { glide(T); showFade(T, treeMats(T)); });
   FADERS.forEach((F) => { glide(F); showFade(F, F.mats); });
 };
-// ---------- Schuppen aus dem Baukasten (Roadmap Phase 6.3): Bild ----------
-// Baut den Schuppen aus GARD.shed.kit in eine Gruppe: Sockel, Wände (Holz, Blech, Mauerwerk), Tür, Fenster,
-// Dach (Flach-, Pult-, Satteldach) mit Eindeckung, Regenrinne mit Fallrohr zur Tonne und Solarmodule.
-// Dieselbe Funktion baut die Vorschau im Baukasten. Die Tür zeigt nach +z (Süden), die Tonne steht im Osten (+x).
-const SHBC = STYLE.g('bauten'); // Farben und Texturtöne der Schuppen im Stil-Paket (00d-stil-bauten.js)
-const shedCv = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
-const SHEDTEX = {
-  blech: shedCv(256, 64, (g, w, h) => { for (let x = 0; x < w; x++) { const v = 200 + 45 * Math.sin(x / w * Math.PI * 2 * 12); g.fillStyle = 'rgb(' + v + ',' + v + ',' + v + ')'; g.fillRect(x, 0, 1, h); } }),
-  stein: shedCv(256, 128, (g, w, h) => { g.fillStyle = SHBC.texSteinGrund; g.fillRect(0, 0, w, h); g.fillStyle = SHBC.texSteinFuge; for (let r = 0; r < 8; r++) { g.fillRect(0, r * 16, w, 2); for (let x = (r % 2) * 16; x < w; x += 32) g.fillRect(x, r * 16, 2, 16); } }),
-  well: shedCv(64, 256, (g, w, h) => { for (let x = 0; x < w; x++) { const v = 190 + 60 * Math.sin(x / w * Math.PI * 2 * 4); g.fillStyle = 'rgb(' + v + ',' + v + ',' + v + ')'; g.fillRect(x, 0, 1, h); } }),
-  trapez: shedCv(64, 256, (g, w, h) => { g.fillStyle = SHBC.texTrapezGrund; g.fillRect(0, 0, w, h); g.fillStyle = SHBC.texTrapezRippe; for (let x = 0; x < w; x += 16) g.fillRect(x, 0, 5, h); g.fillStyle = SHBC.texTrapezTal; for (let x = 5; x < w; x += 16) g.fillRect(x, 0, 2, h); }),
-  holz: shedCv(128, 128, (g, w, h) => { g.fillStyle = SHBC.texHolzGrund; g.fillRect(0, 0, w, h); for (let r = 0; r < 8; r++) { g.fillStyle = SHBC.texHolzFuge; g.fillRect(0, r * 16 + 14, w, 2); for (let x = (r % 2) * 10; x < w; x += 20) g.fillRect(x, r * 16, 1.5, 16); } }),
-  bitumen: shedCv(128, 128, (g, w, h) => { g.fillStyle = SHBC.texBitumenGrund; g.fillRect(0, 0, w, h); for (let r = 0; r < 6; r++) { g.fillStyle = SHBC.texBitumenFuge; g.fillRect(0, r * 21 + 19, w, 2); for (let x = (r % 2) * 16; x < w; x += 32) { g.beginPath(); g.moveTo(x, r * 21 + 21); g.lineTo(x + 3, r * 21 + 12); g.lineTo(x + 6, r * 21 + 21); g.fill(); } } }),
-  faser: shedCv(128, 128, (g, w, h) => { g.fillStyle = SHBC.texFaserGrund; g.fillRect(0, 0, w, h); g.fillStyle = SHBC.texFaserFuge; for (let r = 0; r < 4; r++) g.fillRect(0, r * 32 + 30, w, 2); for (let x = 0; x < w; x += 64) g.fillRect(x, 0, 2, h); }),
-  ziegel: shedCv(128, 128, (g, w, h) => { g.fillStyle = SHBC.texZiegelGrund; g.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 16) { g.fillStyle = SHBC.texZiegelRille; g.fillRect(x, 0, 2, h); g.fillStyle = SHBC.texZiegelLicht; g.fillRect(x + 8, 0, 6, h); } for (let r = 1; r < 6; r++) { g.fillStyle = SHBC.texZiegelFuge; g.fillRect(0, r * 21, w, 1.5); } }),
-  kawara: shedCv(128, 128, (g, w, h) => { g.fillStyle = SHBC.texKawaraGrund; g.fillRect(0, 0, w, h); for (let r = 0; r < 8; r++) { g.fillStyle = SHBC.texKawaraFuge; g.fillRect(0, r * 16 + 14, w, 2); for (let x = (r % 2) * 8; x < w; x += 16) g.fillRect(x, r * 16, 1.5, 16); } }),
-  ardesia: shedCv(128, 128, (g, w, h) => { g.fillStyle = '#5c6266'; g.fillRect(0, 0, w, h); for (let r = 0; r < 8; r++) { g.fillStyle = '#3f4448'; g.fillRect(0, r * 16 + 14, w, 2); for (let x = (r % 2) * 16; x < w; x += 32) g.fillRect(x, r * 16, 1.5, 16); } }),
-  solar: shedCv(96, 64, (g, w, h) => { g.fillStyle = SHBC.texSolarGrund; g.fillRect(0, 0, w, h); g.strokeStyle = SHBC.texSolarGitter; g.lineWidth = 1.2; for (let x = 0; x <= w; x += 16) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); } for (let y = 0; y <= h; y += 16) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); } })
+// ---------- Schuppen aus dem Baukasten: Bild ----------
+// Jede Region hat ihre eigene Bauart (REG.shedStyle, Katalog SHEDSTIL in 28-schuppen.js): Gartenhaus, Rustico, Naya. Größe, Wand, Dachform, Eindeckung,
+// Tür, Fenster und Farben aus GARD.shed.kit gelten in jeder Bauart. Dieselbe Funktion baut die Vorschau im Baukasten.
+// Alle Maße in echten Metern. Die Tür zeigt nach +z (Süden), der Regenspeicher steht im Osten (+x).
+const SHBC = STYLE.g('bauten'); // Farben der Schuppen im Stil-Paket (00d-stil-bauten.js)
+const solarTex = (() => { const c = document.createElement('canvas'); c.width = 96; c.height = 64; const g = c.getContext('2d'); g.fillStyle = SHBC.texSolarGrund; g.fillRect(0, 0, 96, 64); g.strokeStyle = SHBC.texSolarGitter; g.lineWidth = 1.2; for (let x = 0; x <= 96; x += 16) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 64); g.stroke(); } for (let y = 0; y <= 64; y += 16) { g.beginPath(); g.moveTo(0, y); g.lineTo(96, y); g.stroke(); } return new THREE.CanvasTexture(c); })();
+// Dachfläche: x läuft vom First (0) zur Traufe (L), y zeigt nach außen, z quer (Breite B). Die Eindeckung bestimmt das Relief.
+const dachDecke = (T, M, L, B, cover, c) => {
+  T.vor = M; const reihen = (d, n2) => { const n = Math.max(2, Math.round(L / d)), r = L / n; for (let i = 0; i < n; i++) { T.kasten(r * 1.06, 0.025, B, i % 2 ? c : c + '|0.9', (i + 0.5) * r, 0.04, 0, 0, 0, -0.05); if (n2) for (let k = 0; k * n2 < B; k++) T.kasten(r, 0.006, 0.014, c + '|0.72', (i + 0.5) * r, 0.056, Math.min(B / 2 - 0.02, -B / 2 + (k + (i % 2) / 2 + 0.25) * n2), 0, 0, -0.05); } };
+  T.kasten(L, 0.05, B, c + '|0.86', L / 2, 0.01, 0);
+  if (cover === 'ziegel') { const n = Math.round(B / 0.21), w = B / n; for (let k = 0; k < n; k++) T.rund(0.08, 0.092, L * 1.015, 6, k % 3 === 1 ? c + '|0.92' : c, L / 2, 0.028, -B / 2 + (k + 0.5) * w, 0, 0, Math.PI / 2); }
+  else if (cover === 'kawara') { const n = Math.round(B / 0.27), w = B / n; for (let k = 0; k <= n; k++) { const z = -B / 2 + k * w; T.rund(0.032, 0.032, L, 6, c + '|0.82', L / 2, 0.045, z, 0, 0, Math.PI / 2); T.rund(0.05, 0.05, 0.035, 8, c + '|0.7', L, 0.045, z, 0, 0, Math.PI / 2); } for (let x = 0.3; x < L; x += 0.3) T.kasten(0.02, 0.012, B, c + '|0.92', x, 0.04, 0); }
+  else if (cover === 'well') { const n = Math.round(B / 0.15), w = B / n; for (let k = 0; k < n; k++) T.rund(0.032, 0.032, L, 6, c, L / 2, 0.03, -B / 2 + (k + 0.5) * w, 0, 0, Math.PI / 2); }
+  else if (cover === 'trapez') { const n = Math.round(B / 0.25), w = B / n; for (let k = 0; k < n; k++) T.kasten(L, 0.035, w * 0.42, c, L / 2, 0.045, -B / 2 + (k + 0.5) * w); }
+  else if (cover === 'faser') reihen(0.55, 0.9); else if (cover === 'ardesia') reihen(0.26, 0.34); else if (cover === 'holz') reihen(0.2, 0.17); else reihen(0.21, 0.33); // Platten, Schiefer, Holz- und Bitumenschindeln
+  T.vor = null;
 };
-// Gruppe leeren: Geometrien, Materialien und kopierte Texturen freigeben (die Vorlagen in SHEDTEX und woodT bleiben)
-const shedFree = (G) => {
-  const keep = Object.values(SHEDTEX).concat([woodT]);
-  G.traverse((o) => { if (!o.userData.own) return; if (o.geometry) o.geometry.dispose(); (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => { if (!m) return; if (m.map && !keep.includes(m.map)) m.map.dispose(); m.dispose(); }); });
-  while (G.children.length) G.remove(G.children[0]);
-};
-// Die Einzelteile (Leisten, Beschläge, Rinnen) sind für ein Modell in Bastelgröße bemaßt; SHBM streckt es auf die echten Meter aus
-// 28-schuppen.js. Gruppe neu befüllen; gibt die echten Maße zurück. fein: so viel kleiner für die Vorschau im Baukasten.
-const SHBM = { xz: 3, y: 1.8 };
 const shedBuild = (G, kit, fein) => {
-  shedFree(G); G.scale.set(SHBM.xz, SHBM.y, SHBM.xz).multiplyScalar(fein || 1);
-  const S = shedDim(kit), W = S.w / SHBM.xz, D = S.d / SHBM.xz, H = S.h / SHBM.y, C = SHEDCOVER[kit.cover];
-  const add = (geo, m, x, y, z) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.userData.own = 1; G.add(o); return o; };
-  const box = (w, h, d, m, x, y, z) => add(new THREE.BoxGeometry(w, h, d), m, x, y, z);
-  if (typeof REG !== 'undefined' && REG && REG.shedStyle === 'jp' && kit.wall === 'holz' && kit.cover === 'kawara' && kit.roof === 'sattel') {
-    const cedarM = lam(kit.col.wall || '#b58250'), cedarDarkM = lam('#8e6036'), plasterM = lam(kit.col.frame || '#ece7dc');
-    const doorM = lam(kit.col.door || '#9c6d42');
-    const kawaraM = lam(kit.col.roof || '#5a6369'), kawaraDarkM = lam('#41484e'), ridgeM = lam('#6e767c');
-    const glassM = lam('#d6dfd9'), copperM = lam('#8f5f42'), pebbleM = lam('#3d4042'), stoneM = lam('#8e897f');
-    const solarM = lam(SHBC.solarPlatte, { map: SHEDTEX.solar }), alM = lam(SHBC.alu);
-    const deckH = 0.08, deckPad = 0.24, y0 = deckH;
-    // Schwebendes Zedern-Podest (Mini-Engawa) mit Punktfundamenten
-    box(W + deckPad * 2, 0.045, D + deckPad * 2, cedarDarkM, 0, deckH - 0.022, 0);
-    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
-      box(0.08, 0.045, 0.08, stoneM, sx * (W / 2 + deckPad - 0.08), 0.022, sz * (D / 2 + deckPad - 0.08));
-    });
-    // Unterer Sockel: vertikale Zedern-Schalung, oben: weißer Shikkui-Putz
-    const hLow = H * 0.46, hUp = H - hLow;
-    box(W, hLow, D, cedarM, 0, y0 + hLow / 2, 0);
-    box(W - 0.015, hUp, D - 0.015, plasterM, 0, y0 + hLow + hUp / 2, 0);
-    // Feine senkrechte Lattenfugen an der Zedern-Schalung (vorne/hinten)
-    for (let i = -3; i <= 3; i++) {
-      const fx = i * (W / 7);
-      box(0.012, hLow - 0.04, 0.012, cedarDarkM, fx, y0 + hLow / 2, D / 2 + 0.004);
-      box(0.012, hLow - 0.04, 0.012, cedarDarkM, fx, y0 + hLow / 2, -D / 2 - 0.004);
-    }
-    // Sichtbares Fachwerk: Eckpfosten, Mittelpfosten & Riegel in warmem Zedernholz
-    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
-      box(0.068, H + 0.02, 0.068, cedarM, sx * (W / 2), y0 + H / 2, sz * (D / 2));
-    });
-    [0, hLow, hLow + hUp * 0.56, H].forEach((yy) => {
-      box(W + 0.04, 0.045, D + 0.04, cedarM, 0, y0 + yy, 0);
-    });
-    // Schiebetüren (Shoji-/Sprossenglastüren) an der Vorderseite (+z)
-    const dw = Math.min(0.68, W * 0.64), dh = Math.min(0.92, H - 0.14), fz = D / 2 + 0.016, dy = y0 + dh / 2;
-    box(dw + 0.05, dh + 0.04, 0.03, cedarDarkM, 0, dy, fz - 0.008);
-    [-1, 1].forEach((sx) => {
-      const px = sx * (dw / 4);
-      box(dw / 2 - 0.015, dh * 0.36, 0.024, doorM, px, y0 + dh * 0.18, fz + 0.006);
-      const gl = box(dw / 2 - 0.04, dh * 0.58, 0.018, glassM, px, y0 + dh * 0.67, fz + 0.004);
-      gl.userData.winGlow = 1;
-      // Sprossen (Kumiko-Gitter)
-      box(0.016, dh * 0.58, 0.022, doorM, px, y0 + dh * 0.67, fz + 0.012);
-      [0.52, 0.67, 0.82].forEach((f) => box(dw / 2 - 0.03, 0.016, 0.022, doorM, px, y0 + dh * f, fz + 0.012));
-    });
-    // Seitliches Kōshi-Gitterfenster mit kleinem Mini-Vordach (Ostseite +x)
-    const wx = W / 2 + 0.015, wy = y0 + hLow + hUp * 0.32, wfW = Math.min(0.32, D * 0.42), wfH = 0.34;
-    if (kit.win !== 'kein') {
-      box(0.03, wfH, wfW, cedarDarkM, wx, wy, -D * 0.08);
-      for (let i = -2; i <= 2; i++) box(0.025, wfH - 0.03, 0.014, cedarM, wx + 0.012, wy, -D * 0.08 + i * (wfW / 6));
-      const hood = box(0.14, 0.026, wfW + 0.1, kawaraM, wx + 0.055, wy + wfH / 2 + 0.035, -D * 0.08);
-      hood.rotation.z = -0.34;
-    }
-    // Zweistufiges Kawara-Ziegeldach mit tiefem Überstand
-    const a = W / 2 + 0.24, r = 0.36 * W, sl = Math.hypot(a, r), ang = Math.atan2(r, a), ry = y0 + H;
-    const gs = new THREE.Shape([new THREE.Vector2(-a + 0.12, 0), new THREE.Vector2(a - 0.12, 0), new THREE.Vector2(0, r - 0.02)]);
-    const gg = new THREE.ExtrudeGeometry(gs, { depth: D, bevelEnabled: false }); gg.translate(0, ry, -D / 2); add(gg, plasterM, 0, 0, 0);
-    [-1, 1].forEach((sx) => {
-      const p = box(sl + 0.08, 0.048, D + 0.34, kawaraM, sx * a / 2, ry + r / 2 + 0.02, 0);
-      p.rotation.z = -sx * ang;
-      for (let k = -2; k <= 2; k++) {
-        const rib = box(sl + 0.06, 0.022, 0.03, kawaraDarkM, sx * a / 2, ry + r / 2 + 0.045, k * (D / 5.2));
-        rib.rotation.z = -sx * ang;
-      }
-      box(0.05, 0.06, D + 0.36, cedarDarkM, sx * (a + 0.02), ry - 0.01, 0);
-    });
-    const ridge = add(new THREE.CylinderGeometry(0.045, 0.045, D + 0.4, 8), ridgeM, 0, ry + r + 0.04, 0);
-    ridge.rotation.x = Math.PI / 2;
-    // Unteres kleines Eingangs-Vordach (Hisashi) vorn über den Shoji-Schiebetüren
-    const hRoof = box(W + 0.32, 0.042, 0.46, kawaraM, 0, y0 + H - 0.05, D / 2 + 0.22);
-    hRoof.rotation.x = 0.28;
-    for (let k = -3; k <= 3; k++) {
-      const tile = box(0.032, 0.026, 0.44, kawaraDarkM, k * (W / 6.5), y0 + H - 0.028, D / 2 + 0.22);
-      tile.rotation.x = 0.28;
-    }
-    // Solarmodule (wenn im Baukasten gewählt)
-    const solar = [];
-    for (let q = 0; q < (kit.solar || 0); q++) {
-      const sx = q % 2 ? -1 : 1, k = Math.floor(q / 2), ns = sx > 0 ? Math.ceil(kit.solar / 2) : Math.floor(kit.solar / 2), z = (k - (ns - 1) / 2) * 0.24, u = 0.5;
-      const p = box(0.26, 0.022, 0.2, [alM, alM, solarM, alM, alM, alM], sx * a * (1 - u), ry + r * u + 0.068, z);
-      p.rotation.set(0, 0, -sx * ang);
-      solar.push(p);
-    }
-    // Kupfer-Regenkette (Kusari-doi) vorn rechts am Vordach + kleiner Kiesfang
-    const cx = W / 2 + 0.08, cz = D / 2 + 0.38;
-    for (let i = 0; i < 9; i++) {
-      const cup = add(new THREE.CylinderGeometry(0.024, 0.01, 0.045, 7), copperM, cx, y0 + H - 0.14 - i * 0.105, cz);
-      cup.userData.own = 1;
-    }
-    const basin = add(new THREE.CylinderGeometry(0.09, 0.08, 0.04, 8), pebbleM, cx, 0.02, cz);
-    basin.userData.own = 1;
-    const top = (ry + r + 0.08) * SHBM.y;
-    G.userData.top = top; G.userData.solar = solar;
-    return { W: S.w, D: S.d, H: y0 * SHBM.y + S.h, top };
+  teileWeg(G); G.scale.setScalar(fein || 1);
+  const S = shedDim(kit), W = S.w, D = S.d, H = S.h, stil = stilOf(kit), T = bauTeile(G), solar = [], fz = D / 2;
+  const rust = stil === 'rustico', naya = stil === 'naya', holzTon = FT.bronze;
+  const hx = (c) => (typeof c === 'number' ? '#' + c.toString(16).padStart(6, '0') : c), wand = kit.col.wall || hx({ holz: SHBC.wandHolz, blech: SHBC.wandBlech, stein: SHBC.wandPutz }[kit.wall]), dach = kit.col.roof || SHEDCOVER[kit.cover].c, rahmen = kit.col.frame, tuer = kit.col.door;
+  const y0 = naya ? 0.14 : 0, stein = FT.schiefer, balken = naya ? FT.dunkelholz : FT.creme;
+  const glas = (w, h, d, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), matFarbe(hx(SHBC.glas))); m.position.set(x, y, z); m.userData.own = 1; m.userData.winGlow = 1; G.add(m); };
+  // ---- Wände ----
+  const relief = (h0, h1, art, c) => { // Fugen und Rippen rund um den Baukörper zwischen den Höhen h0 und h1
+    const h = h1 - h0, m = y0 + (h0 + h1) / 2;
+    if (art === 'waagrecht') for (let y = h0 + 0.17; y < h1 - 0.03; y += 0.17) T.kasten(W + 0.014, 0.02, D + 0.014, c + '|0.72', 0, y0 + y, 0);
+    if (art === 'senkrecht') { const n = Math.round(W / 0.2), k = Math.round(D / 0.2); for (let i = 1; i < n; i++) T.kasten(0.022, h, D + 0.014, c + '|0.74', -W / 2 + i * W / n, m, 0); for (let i = 1; i < k; i++) T.kasten(W + 0.014, h, 0.022, c + '|0.74', 0, m, -D / 2 + i * D / k); }
+    if (art === 'rippen') { const n = Math.round(W / 0.17), k = Math.round(D / 0.17); for (let i = 0; i < n; i++) T.kasten(0.07, h, D + 0.03, c + '|0.92', -W / 2 + (i + 0.5) * W / n, m, 0); for (let i = 0; i < k; i++) T.kasten(W + 0.03, h, 0.07, c + '|0.92', 0, m, -D / 2 + (i + 0.5) * D / k); }
+    if (art === 'steine') { let r = 0; for (let y = h0 + 0.26; y < h1 - 0.03; y += 0.26) { T.kasten(W + 0.012, 0.016, D + 0.012, c + '|0.82', 0, y0 + y, 0); for (let x = -W / 2 + 0.3 + (r++ % 2) * 0.28; x < W / 2 - 0.1; x += 0.56) T.kasten(0.016, 0.25, D + 0.012, c + '|0.82', x, y0 + y - 0.13, 0); } }
+  };
+  T.kasten(W, H, D, wand, 0, y0 + H / 2, 0);
+  if (rust) { // Bruchstein mit Putz: Sockel, Ecksteine und Stellen, an denen der Putz fehlt
+    T.kasten(W + 0.1, 0.3, D + 0.1, stein, 0, 0.15, 0); const rnd = kroneRnd(41);
+    for (let q = 0; 0.3 + q * 0.23 < H - 0.05; q++) [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz], e) => { const lang = (q + e) % 2, a = lang ? 0.42 : 0.24, b = lang ? 0.24 : 0.42, hh = Math.min(0.21, H - 0.3 - q * 0.23); T.kasten(a, hh, b, (q + e) % 3 ? FT.sand : FT.sand + '|0.86', sx * (W / 2 + 0.02 - a / 2), 0.3 + q * 0.23 + hh / 2, sz * (D / 2 + 0.02 - b / 2)); });
+    const fleck = (x, y, z, quer) => { for (let i = 0; i < 5; i++) { const w = 0.16 + rnd() * 0.14, u = (i % 3 - 1) * 0.24 + rnd() * 0.05, v = Math.floor(i / 3) * 0.13; T.kasten(quer ? 0.02 : w, 0.115, quer ? w : 0.02, i % 2 ? FT.sand : FT.schiefer, x + (quer ? 0 : u), y + v, z + (quer ? u : 0)); } };
+    fleck(W * 0.27, 0.55, fz + 0.004); fleck(W * 0.1, H - 0.3, -fz - 0.004); fleck(-W * 0.2, 0.7, -fz - 0.004); fleck(-W / 2 - 0.004, 0.8, D * 0.12, 1);
+    T.kasten(W + 0.12, 0.05, D + 0.12, FT.sand + '|0.9', 0, H - 0.02, 0); // Traufgesims
+  } else if (naya) { // Naya: Zedernschalung unten, Putz oben, sichtbares Fachwerk, Steg vor der Tür
+    const hU = H * 0.5; if (kit.wall === 'holz') { relief(0, hU, 'senkrecht', wand); T.kasten(W + 0.012, H - hU, D + 0.012, rahmen, 0, y0 + hU + (H - hU) / 2, 0); } else relief(0, H, kit.wall === 'blech' ? 'rippen' : 'steine', wand);
+    [[-1, -1], [1, -1], [-1, 1], [1, 1], [0.34, 1], [0, -1]].forEach(([sx, sz]) => T.kasten(0.13, H + 0.02, 0.13, balken, sx * W / 2, y0 + H / 2, sz * D / 2)); [-1, 1].forEach((sx) => T.kasten(0.13, H, 0.13, balken, sx * W / 2, y0 + H / 2, 0));
+    [0.03, hU, H - 0.05].forEach((y) => T.kasten(W + 0.09, 0.09, D + 0.09, balken, 0, y0 + y, 0));
+    T.kasten(W + 0.3, 0.06, D + 0.3, FT.holz, 0, y0 - 0.03, 0); for (let i = 0; i < 4; i++) T.kasten(W + 0.1, 0.045, 0.115, i % 2 ? FT.bronze : FT.bronze + '|0.9', 0, y0 - 0.025, fz + 0.2 + i * 0.125);
+    [-1, 0, 1].forEach((sx) => { T.rund(0.09, 0.1, 0.1, 8, stein, sx * W * 0.44, 0.04, fz + 0.55); T.rund(0.09, 0.1, 0.1, 8, stein, sx * W * 0.44, 0.04, -fz - 0.05); });
+  } else { // Gartenhaus: Bretter mit Schattenfuge, helle Eckleisten, Sockel
+    relief(0.1, H, { holz: 'waagrecht', blech: 'rippen', stein: 'steine' }[kit.wall], wand); T.kasten(W + 0.12, 0.12, D + 0.12, stein, 0, 0.06, 0);
+    if (kit.wall !== 'stein') [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => T.kasten(0.13, H - 0.1, 0.13, rahmen, sx * (W / 2 - 0.03), 0.1 + (H - 0.1) / 2, sz * (D / 2 - 0.03)));
+    T.kasten(0.95, 0.08, 0.34, stein + '|1.1', kit.door === 'doppel' ? -W * 0.06 : -W * 0.18, 0.04, fz + 0.2);
   }
-  const trimM = lam(kit.wall === 'blech' ? SHBC.leisteBlech : SHBC.leisteSonst), darkM = lam(SHBC.holzDunkel), stoneM = lam(SHBC.stein), zincM = lam(SHBC.zink), glassM = lam(SHBC.glas), frameM = lam(kit.col.frame), doorM = lam(kit.col.door);
-  // Wände (flach ohne verrauschte Texturen im Siebdruck-Stil)
-  let wallM;
-  if (FLACH_TEX) {
-    wallM = lam(kit.col.wall || (kit.wall === 'holz' ? SHBC.wandHolz : kit.wall === 'blech' ? SHBC.wandBlech : SHBC.wandPutz));
-  } else if (kit.wall === 'holz') { const t = woodT.clone(); t.needsUpdate = true; t.repeat.set(W, H / 1.15); wallM = lam(kit.col.wall || SHBC.wandStein, { map: t }); }
-  else if (kit.wall === 'blech') { const t = SHEDTEX.blech.clone(); t.needsUpdate = true; t.repeat.set(W * 1.5, 1); wallM = lam(kit.col.wall || SHBC.wandBlech, { map: t }); }
-  else { const t = SHEDTEX.stein.clone(); t.needsUpdate = true; t.repeat.set(W * 1.5, H * 1.3); wallM = lam(kit.col.wall || SHBC.wandPutz, { map: t }); }
-  box(W + 0.06, 0.07, D + 0.06, stoneM, 0, 0.035, 0);
-  box(W, H, D, wallM, 0, H / 2, 0);
-  if (kit.wall !== 'stein') [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => box(0.06, H - 0.03, 0.06, trimM, sx * W / 2, H / 2 + 0.03, sz * D / 2));
-  // Tür: einfach links, doppelt mittig; Rahmen in Fensterrahmenfarbe
-  const dw = kit.door === 'doppel' ? Math.min(0.62, W - 0.2) : 0.4, dx = kit.door === 'doppel' ? -W * 0.06 : -W * 0.18, dh = Math.min(0.98, H - 0.1), fz = D / 2 + 0.01;
-  box(dw, dh, 0.02, doorM, dx, dh / 2 + 0.01, fz);
-  box(dw + 0.08, 0.05, 0.03, frameM, dx, dh + 0.035, fz); box(0.04, dh, 0.03, frameM, dx - dw / 2 - 0.02, dh / 2 + 0.01, fz); box(0.04, dh, 0.03, frameM, dx + dw / 2 + 0.02, dh / 2 + 0.01, fz);
-  if (kit.door === 'doppel') { box(0.015, dh - 0.02, 0.025, darkM, dx, dh / 2 + 0.01, fz + 0.01); [-1, 1].forEach((s) => add(new THREE.SphereGeometry(0.02, 8, 6), lam(SHBC.knauf), dx + s * 0.05, dh * 0.53, fz + 0.03)); }
-  else { [0.2, 0.68].forEach((y) => box(dw - 0.04, 0.06, 0.015, darkM, dx, y * dh / 0.85, fz + 0.015)); const br = box(0.05, dh * 0.66, 0.015, darkM, dx, dh * 0.52, fz + 0.015); br.rotation.z = -0.62; add(new THREE.SphereGeometry(0.022, 8, 6), lam(SHBC.knauf), dx + dw * 0.37, dh * 0.53, fz + 0.03); }
-  // Fenster an der Tonnenseite (Osten) – leuchtet am Abend/Nacht warm
-  if (kit.win !== 'kein') { const big = kit.win === 'gross', fh = big ? 0.3 : 0.19, fw = Math.min(big ? 0.44 : 0.27, D - 0.18), wy = H - 0.1 - fh / 2, maxOff = Math.max(0, D / 2 - (fw + 0.09) / 2 - 0.02), wz = Math.max(-maxOff, Math.min(maxOff, -D * 0.25)), ex = W / 2;
-    box(0.02, fh + 0.05, fw + 0.05, frameM, ex + 0.005, wy, wz);
-    const wm = box(0.02, fh, fw, glassM, ex + 0.012, wy, wz); wm.userData.winGlow = 1;
-    box(0.015, fh, 0.02, frameM, ex + 0.02, wy, wz); box(0.015, 0.02, fw, frameM, ex + 0.02, wy, wz); box(0.06, 0.03, fw + 0.09, frameM, ex + 0.02, wy - fh / 2 - 0.03, wz); }
-  // Dach
-  const t = SHEDTEX[kit.cover].clone(); t.needsUpdate = true; const roofM = FLACH_TEX ? lam(kit.col.roof || C.c) : lam(kit.col.roof || C.c, { map: t }); const solarM = lam(SHBC.solarPlatte, { map: SHEDTEX.solar }), alM = lam(SHBC.alu);
-  const gutM = new THREE.MeshLambertMaterial({ color: SHBC.dachrinne, side: THREE.DoubleSide }); gutM.userData = {}; const gut = (len) => new THREE.CylinderGeometry(0.035, 0.035, len, 10, 1, true, 0, Math.PI);
-  const solar = [], gx = W / 2 + 0.155; let top = H + 0.4;
-  const pipe = (x1, y1, z1, x2, y2, z2) => { const v = new THREE.Vector3(x2 - x1, y2 - y1, z2 - z1), L = v.length(); const o = add(new THREE.CylinderGeometry(0.022, 0.022, L + 0.02, 8), zincM, (x1 + x2) / 2, (y1 + y2) / 2, (z1 + z2) / 2); o.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), v.normalize()); return o; };
-  const panel = (x, y, z, rx, rz, ry) => { const p = box(0.26, 0.022, 0.2, [alM, alM, solarM, alM, alM, alM], x, y, z); p.rotation.set(rx || 0, ry || 0, rz || 0); solar.push(p); };
-  if (kit.roof === 'sattel') {
-    const a = W / 2 + 0.12, r = 0.42 * W, sl = Math.hypot(a, r), ang = Math.atan2(r, a);
-    const gs = new THREE.Shape([new THREE.Vector2(-a, 0), new THREE.Vector2(a, 0), new THREE.Vector2(0, r)]); const gg = new THREE.ExtrudeGeometry(gs, { depth: D, bevelEnabled: false }); gg.translate(0, H, -D / 2); add(gg, kit.wall === 'holz' ? lam(kit.col.wall || SHBC.wandHolz) : wallM, 0, 0, 0);
-    t.repeat.set(1, 1);
-    [-1, 1].forEach((sx) => { const p = box(sl + 0.04, 0.03, D + 0.16, roofM, sx * a / 2, H + r / 2 + 0.015, 0); p.rotation.z = -sx * ang;
-      [-1, 1].forEach((sz) => { const o = box(sl + 0.04, 0.05, 0.025, trimM, sx * a / 2, H + r / 2 + 0.03, sz * (D / 2 + 0.085)); o.rotation.z = -sx * ang; });
-      const g = add(gut(D + 0.2), gutM, sx * (a + 0.035), H - 0.01, 0); g.rotation.x = Math.PI / 2; g.rotation.y = sx > 0 ? 0 : Math.PI; });
-    box(0.06, 0.04, D + 0.2, lam(SHBC.firstBalken), 0, H + r + 0.025, 0); top = H + r + 0.04;
-    for (let q = 0; q < kit.solar; q++) { const sx = q % 2 ? -1 : 1, k = Math.floor(q / 2), ns = sx > 0 ? Math.ceil(kit.solar / 2) : Math.floor(kit.solar / 2), z = (k - (ns - 1) / 2) * 0.24, u = 0.5; panel(sx * a * (1 - u), H + r * u + 0.04, z, 0, -sx * ang); }
-    add(new THREE.CylinderGeometry(0.022, 0.022, 1.0 * H / 1.15, 8), zincM, -(a + 0.04), H * 0.52, -D * 0.38);
-  } else if (kit.roof === 'pult') {
-    const rp = 0.3 * D + 0.1, lo = 0.04, len = Math.hypot(D + 0.16, rp - lo), ang = Math.atan2(rp - lo, D + 0.16);
-    const ws = new THREE.Shape([new THREE.Vector2(-D / 2, 0), new THREE.Vector2(D / 2, 0), new THREE.Vector2(D / 2, rp), new THREE.Vector2(-D / 2, lo)]); const wg = new THREE.ExtrudeGeometry(ws, { depth: W, bevelEnabled: false }); wg.rotateY(Math.PI / 2); wg.translate(-W / 2, H, 0);
-    // rotateY: Die Form liegt danach in der z-y-Ebene, ihr +x zeigt nach −z (hinten hoch, vorn niedrig)
-    add(wg, kit.wall === 'holz' ? lam(kit.col.wall || SHBC.wandHolz) : wallM, 0, 0, 0);
-    const p = box(W + 0.16, 0.03, len, roofM, 0, H + (rp + lo) / 2 + 0.02, 0); p.rotation.x = ang;
-    const g = add(gut(W + 0.2), gutM, 0, H + lo - 0.03, D / 2 + 0.11); g.rotation.z = -Math.PI / 2;
-    top = H + rp + 0.03;
-    for (let q = 0; q < kit.solar; q++) { const x = (q - (kit.solar - 1) / 2) * 0.28, u = 0.45; panel(Math.max(-W / 2 + 0.1, Math.min(W / 2 - 0.1, x)), H + lo + (rp - lo) * u + 0.045, D / 2 + 0.08 - (D + 0.16) * u, ang); }
-    pipe(W / 2 + 0.08, H + lo - 0.03, D / 2 + 0.11, W / 2 + 0.08, 0.74, D / 2 + 0.11); pipe(W / 2 + 0.08, 0.74, D / 2 + 0.11, W / 2 + 0.215, 0.57, 0.12);
+  // ---- Tür ----
+  const dop = kit.door === 'doppel', tb = dop ? Math.min(1.55, W - 0.75) : 0.95, th = Math.min(1.76, H - 0.17), tx = dop ? -W * 0.06 : -W * 0.18, zt = fz + 0.03, tm = y0 + th / 2 + 0.02;
+  if (naya) { // Schiebetüren mit Gitter
+    const b2 = Math.max(tb, 1.3), xx = Math.max(-W / 2 + b2 / 2 + 0.12, tx); T.kasten(b2 + 0.12, 0.08, 0.09, balken, xx, y0 + th + 0.05, zt); T.kasten(b2 + 0.12, 0.04, 0.09, balken, xx, y0 + 0.02, zt);
+    [-1, 1].forEach((s) => { const px = xx + s * b2 / 4, pz = zt + (s > 0 ? 0.022 : 0), w = b2 / 2 + 0.02; T.kasten(w, th * 0.36, 0.03, tuer, px, y0 + 0.04 + th * 0.18, pz); glas(w - 0.06, th * 0.6, 0.015, px, y0 + 0.04 + th * 0.67, pz);
+      [-1, 0, 1].forEach((q) => T.kasten(q ? 0.05 : 0.022, th * 0.62, 0.035, tuer + '|0.85', px + q * (w / 2 - 0.025), y0 + 0.04 + th * 0.67, pz)); [0.37, 0.52, 0.67, 0.82, 0.97].forEach((f) => T.kasten(w, f > 0.9 || f < 0.4 ? 0.05 : 0.02, 0.035, tuer + '|0.85', px, y0 + 0.04 + th * f, pz)); });
   } else {
-    const p = box(W + 0.16, 0.05, D + 0.16, roofM, 0, H + 0.05, 0); p.rotation.z = -0.03; t.repeat.set(1, 1);
-    box(W + 0.18, 0.06, 0.03, trimM, 0, H + 0.07, D / 2 + 0.09); box(W + 0.18, 0.06, 0.03, trimM, 0, H + 0.07, -D / 2 - 0.09);
-    const g = add(gut(D + 0.2), gutM, W / 2 + 0.115, H + 0.01, 0); g.rotation.x = Math.PI / 2;
-    top = H + 0.1;
-    for (let q = 0; q < kit.solar; q++) { const x = (q - (kit.solar - 1) / 2) * 0.27; panel(Math.max(-W / 2 + 0.12, Math.min(W / 2 - 0.12, x)), H + 0.13, 0, 0.45); }
+    T.kasten(tb, th, 0.04, tuer, tx, tm, zt - 0.01); const nb = Math.round(tb / 0.16); for (let i = 1; i < nb; i++) T.kasten(0.014, th - 0.03, 0.045, tuer + '|0.74', tx - tb / 2 + i * tb / nb, tm, zt - 0.008);
+    if (rust) { T.kasten(tb + 0.5, 0.2, 0.09, FT.sand, tx, th + 0.12, zt - 0.01); for (let q = 0; q * 0.29 < th; q++) [-1, 1].forEach((s) => T.kasten(q % 2 ? 0.24 : 0.16, 0.27, 0.07, q % 2 ? FT.sand : FT.sand + '|0.88', tx + s * (tb / 2 + (q % 2 ? 0.12 : 0.08)), q * 0.29 + 0.14, zt - 0.015)); T.kasten(tb + 0.3, 0.07, 0.42, FT.schiefer, tx, 0.035, fz + 0.2);
+      [0.3, th - 0.32].forEach((y) => (dop ? [-1, 1] : [-1]).forEach((s) => T.kasten(tb * (dop ? 0.36 : 0.72), 0.045, 0.02, FT.kohle, tx + s * tb * (dop ? 0.3 : 0.12), y, zt + 0.018))); // Beschläge
+    } else { [-1, 1].forEach((s) => T.kasten(0.09, th + 0.03, 0.06, rahmen, tx + s * (tb / 2 + 0.045), tm, zt)); T.kasten(tb + 0.3, 0.11, 0.07, rahmen, tx, th + 0.07, zt);
+      (dop ? [-1, 1] : [0]).forEach((s) => { const b = dop ? tb / 2 : tb, m = tx + s * tb / 4; [0.28, th - 0.25].forEach((y) => T.kasten(b - 0.1, 0.1, 0.03, rahmen, m, y, zt + 0.02)); const dy = th - 0.63, L = Math.hypot(b - 0.18, dy); T.kasten(0.09, L, 0.028, rahmen, m, 0.02 + th / 2, zt + 0.02, 0, 0, (s < 0 ? 1 : -1) * Math.atan2(b - 0.18, dy)); }); }
+    if (dop) T.kasten(0.02, th - 0.03, 0.05, tuer + '|0.6', tx, tm, zt); T.rund(0.028, 0.028, 0.05, 8, FT.kohle, tx + (dop ? 0.09 : tb * 0.38), th * 0.55, zt + 0.045, Math.PI / 2);
   }
-  if (kit.roof !== 'pult') { pipe(gx - 0.035, H - 0.02, 0.1, gx - 0.035, 0.68, 0.1); pipe(gx - 0.035, 0.68, 0.1, gx + 0.06, 0.57, 0.1); }
-  top *= SHBM.y; G.userData.top = top; G.userData.solar = solar;
-  return { W: S.w, D: S.d, H: S.h, top };
+  // ---- Fenster nach Osten, über dem Regenspeicher ----
+  if (kit.win !== 'kein') { const gr = kit.win === 'gross', fh = gr ? 0.72 : 0.5, fb = Math.min(gr ? 0.72 : 0.5, D * 0.3), wz = -D * 0.22, wy = y0 + H - 0.24 - fh / 2, ex = W / 2;
+    glas(0.03, fh, fb, ex + 0.015, wy, wz);
+    if (naya) { [-1, 1].forEach((s) => { T.kasten(0.06, 0.06, fb + 0.12, balken, ex + 0.03, wy + s * (fh / 2 + 0.03), wz); T.kasten(0.06, fh, 0.06, balken, ex + 0.03, wy, wz + s * (fb / 2 + 0.03)); }); const n = gr ? 8 : 6; for (let i = 1; i < n; i++) T.kasten(0.03, fh, 0.028, balken, ex + 0.045, wy, wz - fb / 2 + i * fb / n); T.kasten(0.34, 0.03, fb + 0.3, dach, ex + 0.17, wy + fh / 2 + 0.12, wz, 0, 0, -0.35); }
+    else {
+      [-1, 1].forEach((s) => { T.kasten(0.06, 0.06, fb + 0.12, rahmen, ex + 0.025, wy + s * (fh / 2 + 0.03), wz); T.kasten(0.06, fh, 0.06, rahmen, ex + 0.025, wy, wz + s * (fb / 2 + 0.03)); }); T.kasten(0.045, 0.025, fb, rahmen, ex + 0.025, wy, wz); T.kasten(0.045, fh, 0.025, rahmen, ex + 0.025, wy, wz);
+      if (rust) [-1, 1].forEach((s) => { const b = Math.min(fb / 2, 0.36), z = wz + s * (fb / 2 + 0.08 + b / 2); T.kasten(0.035, fh + 0.08, b, tuer, ex + 0.03, wy, z); for (let y = -fh / 2 + 0.06; y < fh / 2; y += 0.085) T.kasten(0.03, 0.03, b - 0.07, tuer + '|0.72', ex + 0.042, wy + y, z, 0, 0, 0.5); }); // Klappläden mit Lamellen
+      if (rust) T.kasten(0.16, 0.06, fb + 0.2, FT.schiefer, ex + 0.06, wy - fh / 2 - 0.08, wz);
+      else { T.kasten(0.2, 0.15, fb + 0.1, FT.holz, ex + 0.13, wy - fh / 2 - 0.13, wz); for (let i = 0; i < 7; i++) { const z = wz - fb / 2 + (i + 0.5) * fb / 7; T.geo(new THREE.IcosahedronGeometry(0.075, 0), i % 2 ? FT.waldgruen : FT.blattgruen, ex + 0.13 + (i % 2) * 0.03, wy - fh / 2 - 0.03, z, i, i * 2, 0); if (i % 2 === 0) T.geo(new THREE.IcosahedronGeometry(0.042, 0), i % 4 ? FT.altrosa : FT.zinnober, ex + 0.16, wy - fh / 2 + 0.035, z); } } // Blumenkasten
+    } }
+  // ---- Dach ---- ue, uz = Überstand seitlich und vorn; steig = Firsthöhe je Meter Breite
+  const F = rust ? { ue: 0.2, uz: 0.16, steig: 0.17 } : naya ? { ue: 0.62, uz: 0.5, steig: 0.2 } : { ue: 0.32, uz: 0.3, steig: 0.252 }, oy = y0 + H, Mx = (x, y, z, ry, rz) => new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, rz, 'YXZ')), new THREE.Vector3(1, 1, 1));
+  const modul = (M, x, z, kipp) => { const al = matFarbe(hx(SHBC.alu)), m = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.04, 0.62), [al, al, new THREE.MeshLambertMaterial({ color: SHBC.solarPlatte, map: solarTex }), al, al, al]); m.applyMatrix4(M.clone().multiply(Mx(x, kipp ? 0.24 : 0.12, z, 0, kipp || 0))); m.userData.own = 1; G.add(m); solar.push(m); };
+  const rinne = rust || naya ? FT.holz : FT.schiefer; let top, trx, tr_y, trz = 0.3; // Traufe, an der das Wasser abläuft
+  if (kit.roof === 'sattel') {
+    const a = W / 2 + F.ue, r = F.steig * W * a / (W / 2), L = Math.hypot(a, r) + 0.03, ang = Math.atan2(r, a), B = D + 2 * F.uz, yE = oy - F.ue * Math.tan(ang), yF = yE + r;
+    const g = new THREE.ExtrudeGeometry(new THREE.Shape([new THREE.Vector2(-W / 2, 0), new THREE.Vector2(W / 2, 0), new THREE.Vector2(0, yF - oy)]), { depth: D, bevelEnabled: false }); T.geo(g, naya && kit.wall === 'holz' ? rahmen : wand, 0, oy, -D / 2);
+    [1, -1].forEach((s) => { dachDecke(T, Mx(0, yF, 0, s > 0 ? 0 : Math.PI, -ang), L, B, kit.cover, dach);
+      if (!rust) [-1, 1].forEach((q) => T.kasten(L, 0.13, 0.035, naya ? balken : rahmen, s * a / 2, (yE + yF) / 2 - 0.02, q * B / 2, 0, 0, -s * ang)); // Ortgang
+      T.rund(0.055, 0.055, B, 8, rinne, s * (a + 0.05), yE - 0.02, 0, Math.PI / 2); });
+    if (naya) { T.kasten(0.2, 0.12, B + 0.04, dach + '|0.8', 0, yF + 0.07, 0); T.rund(0.07, 0.07, B + 0.1, 8, dach + '|0.65', 0, yF + 0.15, 0, Math.PI / 2); [-1, 1].forEach((q) => T.kasten(0.26, 0.24, 0.06, dach + '|0.6', 0, yF + 0.12, q * (B / 2 + 0.05))); [-1, 1].forEach((q) => T.kasten(0.12, yF - oy - 0.05, 0.05, balken, 0, oy + (yF - oy) / 2, q * (D / 2 + 0.02))); }
+    else if (rust) for (let z = -B / 2 + 0.2; z < B / 2; z += 0.38) T.rund(0.095, 0.11, 0.42, 7, dach + '|0.94', 0, yF + 0.03, z, Math.PI / 2);
+    else { T.kasten(0.16, 0.07, B + 0.02, dach + '|0.78', 0, yF + 0.05, 0); [-1, 1].forEach((q) => T.rund(0.11, 0.11, 0.05, 12, rahmen, 0, oy + (yF - oy) * 0.4, q * (D / 2 + 0.012), Math.PI / 2)); } // Giebelauge
+    for (let q = 0; q < kit.solar; q++) { const s = q % 2 ? -1 : 1, k = Math.floor(q / 2), n = s > 0 ? Math.ceil(kit.solar / 2) : Math.floor(kit.solar / 2); modul(Mx(0, yF, 0, s > 0 ? 0 : Math.PI, -ang), L * 0.5, (k - (n - 1) / 2) * 0.72); }
+    top = yF + (naya ? 0.2 : 0.09); trx = a + 0.05; tr_y = yE - 0.02;
+  } else {
+    const flach = kit.roof === 'flach', hi = flach ? 0.09 : 0.3 * D * (rust ? 0.75 : 1) + 0.05, uz = flach ? 0.12 : F.uz, ux = flach ? 0.12 : Math.min(F.ue, 0.4), lauf = D + 2 * uz, stg = hi / D, ang = Math.atan(stg), yF = oy + hi + uz * stg, L = Math.hypot(lauf, lauf * stg), M = Mx(0, yF + 0.02, -D / 2 - uz, -Math.PI / 2, -ang), B = W + 2 * ux;
+    const g = new THREE.ExtrudeGeometry(new THREE.Shape([new THREE.Vector2(-D / 2, 0), new THREE.Vector2(D / 2, 0), new THREE.Vector2(D / 2, hi), new THREE.Vector2(-D / 2, 0.005)]), { depth: W, bevelEnabled: false }); g.rotateY(Math.PI / 2); T.geo(g, naya && kit.wall === 'holz' ? rahmen : wand, -W / 2, oy, 0);
+    dachDecke(T, M, L, B, kit.cover, dach); [-1, 1].forEach((s) => { T.vor = M; T.kasten(L, 0.12, 0.035, naya ? balken : rust ? FT.sand : rahmen, L / 2, -0.01, s * B / 2); T.vor = null; });
+    const yT = yF - lauf * stg; T.rund(0.055, 0.055, B, 8, rinne, 0, yT - 0.02, D / 2 + uz + 0.05, 0, 0, Math.PI / 2);
+    for (let q = 0; q < kit.solar; q++) modul(M.clone().multiply(Mx(L * 0.5, 0, 0, Math.PI / 2, 0)), Math.max(-W / 2 + 0.4, Math.min(W / 2 - 0.4, (q - (kit.solar - 1) / 2) * 0.86)), 0, 0);
+    top = yF + 0.08; trx = W / 2 + 0.06; tr_y = yT - 0.02; trz = D / 2 + uz + 0.05;
+  }
+  // ---- Fallrohr zum Speicher (Japan: Regenkette aus Kupferkelchen); steht der Speicher frei, geht es in die Erde ----
+  const Tk = tankMass(), zx = Tk.frei ? W / 2 + 0.3 : W / 2 + Tk.off, zy = Tk.frei ? 0.02 : Tk.h + 0.03, zz = 0.3;
+  if (naya) { const kx = Tk.frei ? trx : zx; if (Math.abs(trx - kx) + Math.abs(trz - zz) > 0.02) T.stab([trx, tr_y, trz], [kx, tr_y - 0.04, zz], 0.035, rinne); for (let y = tr_y - 0.14; y > zy; y -= 0.13) T.rund(0.05, 0.022, 0.08, 8, y % 0.26 > 0.13 ? FT.lehm : FT.bronze, kx, y, zz); T.stab([kx, tr_y, zz], [kx, zy, zz], 0.007, FT.dunkelholz, 4); if (Tk.frei) T.rund(0.2, 0.17, 0.08, 10, FT.schiefer, kx, 0.04, zz); }
+  else { const px = W / 2 + 0.07, c = FT.schiefer, ym = tr_y - 0.32; T.stab([trx, tr_y, trz], [px, ym, trz], 0.036, c); if (trz !== zz) T.stab([px, ym, trz], [px, ym - 0.05, zz], 0.036, c); const yk = Math.min(ym - 0.08, zy + 0.22); T.stab([px, ym, zz], [px, Tk.frei ? 0 : yk, zz], 0.036, c); if (!Tk.frei) T.stab([px, yk, zz], [zx - Math.max(0, Tk.hw - 0.24), zy - 0.02, zz], 0.036, c); }
+  T.fertig(); G.userData.top = top; G.userData.solar = solar;
+  return { W, D, H: y0 + H, top };
 };
 const shedBody = new THREE.Group(); shedG.add(shedBody);
 const shedApply = () => {
   const k = kitOf(), r = shedBuild(shedBody, k); Object.assign(SHED, { w: r.W, d: r.D, h: r.H, top: r.top });
-  potG.position.set(-r.W / 2 + 0.12, 0, r.D / 2 + 0.28);
-  FADERS[3].mats = fadeMats(shedG); FADERS[3].fade = 1;
+  potG.position.set(-r.W / 2 + 0.12, 0, r.D / 2 + (stilOf(k) === 'naya' ? 0.75 : 0.28));
+  FADERS[3].mats = fadeMats(shedG); FADERS[3].fade = 1; FADERS[3].shown = null;
   return r;
 };
 // Befestigungspunkte (Sockel) im Koordinatensystem des Schuppens: Ursprung in der Mitte am Boden, x nach rechts, z zur Tür.
@@ -9239,7 +9382,7 @@ const shedApply = () => {
 const shedSock = (k) => ({ kl: [-SHED.w / 2 - 0.12, SHED.h - 0.04, SHED.d / 2 + 0.34], kr: [SHED.w / 2 + 0.12, SHED.h - 0.04, SHED.d / 2 + 0.34], kb: [-SHED.w / 2, SHED.h, SHED.d / 2 + 0.34], hl: [-SHED.w / 2, SHED.h, -SHED.d / 2 - 0.1], hr: [SHED.w / 2, SHED.h, -SHED.d / 2 - 0.1], hn: [SHED.w / 2 - 0.8, 0.55, SHED.d / 2] })[k]; // hn: Wasserhahn an der Vorderwand rechts, unter der Werkzeugwand
 const shedPt = (k) => { const [lx, ly, lz] = shedSock(k); return new THREE.Vector3(lx, ly, lz).applyAxisAngle(new THREE.Vector3(0, 1, 0), shedAngle()).add(new THREE.Vector3(SHED.x, 0, SHED.z)); };
 let shedKey = '';
-const shedTick = () => { const key = JSON.stringify(kitOf()); if (key === shedKey) return; shedKey = key; shedApply(); if (typeof placeProps === 'function') placeProps(); };
+const shedTick = () => { const key = JSON.stringify([kitOf(), tankArtK(), !!(GARD.ups && GARD.ups.tank500)]); if (key === shedKey) return; shedKey = key; shedApply(); if (typeof placeProps === 'function') placeProps(); };
 shedTick();
 // ---------- Einfassung des Gartens (R7): Trockenmauer und Bambuszaun ----------
 // Das Paket der Region nennt in REG.edge, was am Gartenrand steht ('keine', 'holzzaun', 'trockenmauer', 'bambus'; den Holzzaun gibt es
@@ -10194,7 +10337,7 @@ const chr = new THREE.Mesh(chrGeo, chrM); chr.visible = false; scene.add(chr); i
 // ---------- Große Werkzeuge: holt die Figur aus dem Schuppen (die Gießkanne an der Regentonne) ----------
 // Reine Darstellung: die Arbeit ist über CMD schon erledigt, der Gang zum Schuppen ändert nichts an der Rechnung.
 const BIGT = { pond: 'spaten', cover: 'rechen', comp: 'spaten', turn: 'gabel', clear: 'gabel', pile: 'rechen', fleece: 'vlies', roof: 'vlies', nest: 'kasten', water: 'kanne', Tcut: 'leiter', Tpick: 'leiter', Tthin: 'leiter', Tmumien: 'leiter', Tmonilia: 'leiter', Trake: 'rechen', TfleeceT: 'vlies', TwaterT: 'kanne', Thotel: 'kasten', Tnest: 'kasten' };
-const toolSpot = (k) => (k === 'kanne' || k === 'schlauch' ? { x: BARREL.x - 0.05, z: BARREL.z + 0.8 } : { x: SHED.x - 0.18 * SHED.w, z: SHED.z + SHED.d / 2 + 0.6 });
+const toolSpot = (k) => (k === 'kanne' || k === 'schlauch' ? { x: BARREL.x - 0.05, z: BARREL.z + tankMass().hd + 0.47 } : { x: SHED.x - 0.18 * SHED.w, z: SHED.z + SHED.d / 2 + 0.6 });
 const drawTool = (g, k, m) => {
   g.save(); g.translate((CW - 160) / 2, 0); const cx = 80, lean = m === 'lean';
   const line = (x0, y0, x1, y1, w, col) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); };
@@ -10291,15 +10434,13 @@ const terraceY = (x, z) => {
 };
 const blockers = () => {
   const out = [];
-  const cis = typeof REG !== 'undefined' && REG && REG.waterVessel === 'cistern';
-  const big = GARD.ups && GARD.ups.tank500;
+  const TM = tankMass(), tk = (B) => (TM.rund ? ['c', B.x, B.z, TM.hw + 0.16] : ['r', B.x, B.z, TM.hw + 0.17, TM.hd + 0.11]);
   BEDS.forEach((b) => out.push(['r', b.x, b.z, b.w / 2 + 0.18, b.d / 2 + 0.18]));
   GARD.trees.forEach((t) => out.push(['c', t.x, t.z, 0.32])); // Stämme
   out.push(
     ['r', SHED.x, SHED.z, SHED.w / 2 + 0.2, SHED.d / 2 + 0.2],
     ...(GARD.ups && GARD.ups.bench ? [['r', SHED.x - SHED.w / 2 - WERKB.x, SHED.z, 0.45, 0.8]] : []),
-    cis ? ['r', BARREL.x, BARREL.z, big ? 0.66 : 0.58, big ? 0.6 : 0.52] : ['c', BARREL.x, BARREL.z, big ? 0.56 : 0.48],
-    ...(GARD.tank2 ? [cis ? ['r', BARREL2.x, BARREL2.z, 0.58, 0.52] : ['c', BARREL2.x, BARREL2.z, 0.48]] : []),
+    tk(BARREL), ...(GARD.tank2 ? [tk(BARREL2)] : []),
     ['r', GARD.heap.x, GARD.heap.z, 0.58, 0.58]
   );
   if (GARD.heap2) out.push(['r', GARD.heap2.x, GARD.heap2.z, 0.58, 0.58]);
@@ -11246,7 +11387,8 @@ const perchPick = (B) => {
 };
 const perchGo = (B, t, wait) => { const q = perchFor(B); flyTo(B, t, q[0], q[1], q[2], (tt) => { B.st = 'perch'; B.at = q[3]; B.next = tt + wait(); }); };
 const perches = () => {
-  const o = [[BARREL.x + 0.12, GARD.ups && GARD.ups.tank500 ? 1.13 : 0.96, BARREL.z], [SHED.x, SHED.top, SHED.z + 0.15], [GARD.heap.x - 0.3, 0.655, GARD.heap.z + 0.41], [GARD.heap.x + 0.3, 0.655, GARD.heap.z + 0.41]];
+  const TM = tankMass(), kh = KOMPART[kompArtK()].h;
+  const o = [[BARREL.x + (TM.offen ? TM.hw - 0.06 : 0.12), TM.h + 0.01, BARREL.z], [SHED.x, SHED.top, SHED.z + 0.15], [GARD.heap.x - 0.36, kh, GARD.heap.z - 0.4], [GARD.heap.x + 0.36, kh, GARD.heap.z - 0.4]];
   BEDS.forEach((b) => o.push([b.x + b.w * 0.3, b.h + 0.02, b.z + b.d / 2 + 0.035], [b.x - b.w * 0.35, b.h + 0.02, b.z - b.d / 2 - 0.035]));
   if (GARD.nest) o.push([nestBox.position.x, nestBox.position.y + 0.25, nestBox.position.z]);
   if (GARD.bath) { const d = Math.floor(st.day); if (bathFull(d)) o.push([GARD.bath.x + 0.17, 0.47, GARD.bath.z, 'bath'], [GARD.bath.x - 0.12, 0.47, GARD.bath.z + 0.12, 'bath']); }
@@ -11411,7 +11553,7 @@ const hogTex = hog.material.map;
 const updFauna = (d) => {
   d = Math.floor(d);
   placeNest(); placeFeeder(d); placeTwigs(); updGround(d);
-  crackM.visible = SIM.cap[dI(d)] < TANK; barrelTop.material.color.setHex(SIM.tank[dI(d)] < 8 ? SZGC.fassLeer : SZGC.fassDeckel); // Tonne: gerissen, leer
+  crackM.visible = SIM.cap[dI(d)] < TANK; tankStand(Math.min(1, SIM.tank[dI(d)] / TANK)); // Tonne: gerissen, leer
   const ps = st.roots ? [] : catPoops(d);
   poopM.forEach((m, i) => { const e = ps[i]; if (!e) { m.visible = false; m.userData.e = null; return; } const c = cells[e.k]; m.userData.e = e; m.userData.cell = c; m.userData.face = e.d % 2 ? 1 : -1; m.userData.x = c.x + ((e.d * 7) % 5 - 2) * 0.025; m.userData.z = c.z + ((e.d * 3) % 5 - 2) * 0.02; });
   twigG.visible = !st.roots; updDog(d);
@@ -12309,7 +12451,10 @@ const CMD = {
   roof(bedN) { const b = BEDS[bedN]; b.spec.roof = b.roof = !b.roof; resim(); },
   collar(bedN) { const b = BEDS[bedN]; b.spec.collar = b.collar = !b.collar; resim(); },
   // zweite Regentonne anschließen oder wieder abbauen: doppelt so viel Regenwasser für trockene Wochen
-  tank2() { pushUndo(); if (GARD.tank2) delete GARD.tank2; else { GARD.tank2 = true; goal('tonne2'); } placeProps(); buildGrid(); resim(); },
+  // Bauart von Regenspeicher und Kompost (28b-speicher.js); p = Platz für einen frei stehenden Speicher
+  tankArt(k, p) { if (!TANKART[k] || !tankFrei(k) || (TANKART[k].frei && !p)) return false; pushUndo(); GARD.tankArt = k; if (p) GARD.tankAt = { x: p.x, z: p.z }; else delete GARD.tankAt; sanSpeicher(GARD); shedTick(); placeProps(); buildGrid(); resim(); return true; },
+  kompArt(k) { if (!KOMPART[k] || !kompFrei(k)) return false; pushUndo(); GARD.kompArt = k; sanSpeicher(GARD); placeProps(); resim(); return true; },
+  tank2() { if (tankMass().frei) return; pushUndo(); if (GARD.tank2) delete GARD.tank2; else { GARD.tank2 = true; goal('tonne2'); } placeProps(); buildGrid(); resim(); },
   pile() { GARD.pile = true; placeProps(); resim(); goal('igel0'); },
   // Zweige zwischen die Reihen stecken: die Katze scharrt hier nicht mehr
   twigs(bedN) { const b = BEDS[bedN]; b.spec.twigs = b.twigs = !b.twigs; resim(); },
@@ -12653,7 +12798,7 @@ const renderGarden = (d) => {
         + '<div class="note" style="margin:0">Seit März ' + Math.round(rs) + ' mm Regen. Gegossen ' + Math.round(used) + ' l: ' + Math.round(from) + ' l Regenwasser aus der Tonne, ' + Math.round(SIM.tap[dd]) + ' l Leitungswasser.' + (isFut(dd) ? (WX.real && dd <= WX.realTo ? ' (Wetterdaten)' : ' (Klimamittel)') : '') + '</div>'
         + (dryDays(dd) && !GARD.tank2 ? '<div class="note" style="margin:0">Die Tonne war dieses Jahr an ' + dryDays(dd) + ' Tagen leer.</div>' : '')
         + '<button class="switch" data-act="autoW" aria-pressed="' + autoWater + '"><span>Automatisch gießen, wenn ein Beet unter 40 % fällt</span><i></i></button>'
-        + '<button class="btn ghost" data-act="tank2">' + (GARD.tank2 ? 'Zweite Tonne wieder abbauen' : 'Zweite Regentonne anschließen (+' + TANK1 + ' l)') + '</button></div>'; }
+        + (tankMass().frei ? '' : '<button class="btn ghost" data-act="tank2">' + (GARD.tank2 ? 'Zweite Tonne wieder abbauen' : 'Zweite Regentonne anschließen (+' + (REG.waterCap && !tankMass().kap ? Math.round(REG.waterCap / 2) : tankMass().kap || TANK1) + ' l)') + '</button>') + '<button class="btn ghost" data-act="tankArt">Anderer Regenspeicher</button></div>'; }
     h += healthCard(d);
     h += faunaCard(d);
     h += winterCard(d);
@@ -13105,7 +13250,7 @@ const freeTreeSpot = () => {
   const L = GARD.lawn; let best = null, bs = -1;
   for (let x = -L.w / 2 + 0.8; x <= L.w / 2 - 0.8; x += 0.25) for (let z = -0.2 - L.d / 2 + 0.8; z <= -0.2 + L.d / 2 - 0.8; z += 0.25) {
     if (GARD.beds.some((b) => Math.abs(b.x - x) < b.nx * CELL / 2 + 0.5 && Math.abs(b.z - z) < b.nz * CELL / 2 + 0.5)) continue;
-    if (nearShed(x, z, 0.9) || [GARD.heap, GARD.heap2].some((h) => h && Math.hypot(x - h.x, z - h.z) < 1)) continue;
+    if ((nearShed(x, z, 0.9) || tankNah(x, z, 0.5)) || [GARD.heap, GARD.heap2].some((h) => h && Math.hypot(x - h.x, z - h.z) < 1)) continue;
     const dt = Math.min(4, ...GARD.trees.map((t) => Math.hypot(x - t.x, z - t.z))), sc = dt - 0.15 * Math.abs(z + L.d / 2); // lieber im Norden, dann beschattet er weniger
     if (dt >= 1.2 && sc > bs) { bs = sc; best = { x: Math.round(x * 20) / 20, z: Math.round(z * 20) / 20 }; }
   }
@@ -13562,7 +13707,7 @@ const pickSay = (kg0, ks) => sayV('pick', (st.lupe ? kg(kg0) + ' kg ' : '') + li
 // ernten: was reif ist, kommt in den Korb
 const czHarvestBed = (b) => czPickShow(b);
 const czRun = (t) => {
-  const b = t.b >= 0 ? BEDS[t.b] : t.bs ? bedById(t.bs[0]) : null, bid = t.bs ? t.bs.join(',') : b ? b.id : '', spot = b ? bedSpot(b) : t.act === 'empty' || t.act === 'mend' ? { x: BARREL.x - 0.2, z: BARREL.z + 0.8 } : t.act === 'turn' ? heapSpot() : t.act === 'pile' ? pileSpot() : t.act === 'nest' ? nestSpot() : t.pre ? shedSpot() : null;
+  const b = t.b >= 0 ? BEDS[t.b] : t.bs ? bedById(t.bs[0]) : null, bid = t.bs ? t.bs.join(',') : b ? b.id : '', spot = b ? bedSpot(b) : t.act === 'empty' || t.act === 'mend' ? { x: BARREL.x - 0.2, z: BARREL.z + tankMass().hd + 0.47 } : t.act === 'turn' ? heapSpot() : t.act === 'pile' ? pileSpot() : t.act === 'nest' ? nestSpot() : t.pre ? shedSpot() : null;
   if (t.act === 'harvest') { czHarvestBed(b); return; }
   if (t.act === 'harvestT') { const tt = treeById(t.tr); if (tt) czPickShow(tt); return; }
   if (treeTask(t)) { const was = st.done[t.key] != null, tt = treeById(t.tr), ta = t.act.split(':')[1]; CMD.task(t.key, t.t, '', t.act, t.tr); if (!was) figDo(tt ? treeSpot(tt) : null, ta === 'waterT' ? 'water' : 'kneel', TLINE[ta] || sayV('done'), heart, 'T' + ta); return; }
@@ -13896,7 +14041,7 @@ ACT.addBed = () => { if (GARD.beds.length >= MAXBEDS) return; gchange(() => {
   const s = { id, name: 'Neues Beet', x: 0, z: -0.2, type: 'boden', h: 0.1, nx: 4, nz: 2, cells: Array.from({ length: 8 }, () => ['.', 1, []]) };
   // freien Platz suchen
   let best = null; for (let z = -0.2 - L.d / 2 + 0.6; z <= -0.2 + L.d / 2 - 0.6; z += 0.3) for (let x = -L.w / 2 + 0.9; x <= L.w / 2 - 0.9; x += 0.3) {
-    const free = !BEDS.some((b) => Math.abs(b.x - x) < b.w / 2 + 0.75 && Math.abs(b.z - z) < b.d / 2 + 0.45) && GARD.trees.every((t) => Math.hypot(x - t.x, z - t.z) > 0.8) && !nearShed(x, z, 0.9) && [GARD.heap, GARD.heap2].every((h) => !h || Math.hypot(x - h.x, z - h.z) > 0.9);
+    const free = !BEDS.some((b) => Math.abs(b.x - x) < b.w / 2 + 0.75 && Math.abs(b.z - z) < b.d / 2 + 0.45) && GARD.trees.every((t) => Math.hypot(x - t.x, z - t.z) > 0.8) && !(nearShed(x, z, 0.9) || tankNah(x, z, 0.5)) && [GARD.heap, GARD.heap2].every((h) => !h || Math.hypot(x - h.x, z - h.z) > 0.9);
     if (free && (!best || Math.abs(x) + Math.abs(z) < Math.abs(best[0]) + Math.abs(best[1]))) best = [x, z];
   }
   if (best) { s.x = best[0]; s.z = best[1]; }
@@ -13970,7 +14115,7 @@ const treeSpotAt = (x, z, art, ul) => {
   const L = GARD.lawn;
   if (Math.abs(x) > L.w / 2 - 0.8 || Math.abs(z + 0.2) > L.d / 2 - 0.8) return null;
   if (GARD.beds.some((b) => { const nx = b.nx || b.rows[0].length, nz = b.nz || b.rows.length; return Math.abs(b.x - x) < nx * CELL / 2 + 0.5 && Math.abs(b.z - z) < nz * CELL / 2 + 0.5; })) return null;
-  if (nearShed(x, z, 0.9) || [GARD.heap, GARD.heap2].some((h) => h && Math.hypot(x - h.x, z - h.z) < 1)) return null;
+  if ((nearShed(x, z, 0.9) || tankNah(x, z, 0.5)) || [GARD.heap, GARD.heap2].some((h) => h && Math.hypot(x - h.x, z - h.z) < 1)) return null;
   // Pflanzabstand: die ausgewachsenen Kronen dürfen sich nur wenig überlappen
   const u = ulOf(art, ul);
   if (GARD.trees.some((t) => Math.hypot(x - t.x, z - t.z) < Math.max(1.2, 0.8 * (ulOf(t.art, t.ul).R + u.R)))) return null;
@@ -14390,8 +14535,8 @@ const objEl = $('#objMenu');
 let objAt = null; // { k, o: Object3D, y }
 const OBJRUN = {}; // weitere Knöpfe in den festen Menüs: Aktion → Funktion(k)
 const OBJX = []; // weitere antippbare Objekte: { k, mesh: () => Object3D|null, title, info, acts }
-const objCands = () => [[heap, 'heap'], [barrel, 'tonne'], [barrelTop, 'tonne'], [shedG, 'shed']]
-  .concat(GARD.heap2 ? [[heap2, 'heap2']] : []).concat(GARD.tank2 ? [[barrel2, 'tonne'], [barrelTop2, 'tonne']] : [])
+const objCands = () => [[heap, 'heap'], [barrel, 'tonne'], [shedG, 'shed']]
+  .concat(GARD.heap2 ? [[heap2, 'heap2']] : []).concat(GARD.tank2 ? [[barrel2, 'tonne']] : [])
   .concat(OBJX.map((x) => [x.mesh(), x.k]).filter((r) => r[0] && r[0].visible));
 // Deckkraft an einer Trefferstelle: Texturen mit Ausschnitt (Sprites, Tiere, Figur) zählen nur, wo sie etwas zeigen
 const alphaAt = (m, uv) => {
@@ -14420,15 +14565,15 @@ const objDef = (k) => {
   if (k === 'heap' || k === 'heap2') {
     const raw = SIM.heap ? Math.round(SIM.heap.raw[q]) : 0, mat = Math.round(heapLeft(d));
     return { t: 'Komposthaufen', i: 'Reifer Kompost: ' + heapWord(d) + ' (' + mat + ' l). Noch in der Rotte: ' + raw + ' l.' + (turned ? ' In diesem Jahr schon umgesetzt.' : ''),
-      a: [cz ? ['comp', 'Kompost auf ein Beet', mat > 0] : null, !turned ? ['turn', 'Umsetzen (die Rotte geht schneller)', true] : null].concat(typeof grassActs === 'function' ? grassActs(k) : []).filter(Boolean) };
+      a: [cz ? ['comp', 'Kompost auf ein Beet', mat > 0] : null, !turned ? ['turn', 'Umsetzen (die Rotte geht schneller)', true] : null].concat(typeof grassActs === 'function' ? grassActs(k) : []).concat([['kompArt', 'Kompost gestalten', true]]).filter(Boolean) };
   }
   if (k === 'tonne') {
     const v = Math.round(SIM.tank[q]), cap = Math.round(SIM.cap ? SIM.cap[q] : TANK);
-    const nm1 = regLbl('tank', 'Regentonne'), nm2 = regLbl('tankPl', 'Regentonnen');
+    const AT = tankMass(), eig = AT.k === regF('tanks')[0], nm1 = eig ? regLbl('tank', 'Regentonne') : AT.n, nm2 = eig ? regLbl('tankPl', 'Regentonnen') : 'Zwei Speicher: ' + AT.n;
     const crk = regLbl('tankCrack', ' Die Tonne hat einen Frostriss.');
-    const t2a = regLbl('tank2Add', 'Zweite Tonne aufstellen'), t2d = regLbl('tank2Del', 'Zweite Tonne abbauen');
+    const t2a = eig ? regLbl('tank2Add', 'Zweite Tonne aufstellen') : 'Zweiten Speicher aufstellen', t2d = eig ? regLbl('tank2Del', 'Zweite Tonne abbauen') : 'Zweiten Speicher abbauen';
     return { t: GARD.tank2 ? nm2 : nm1, i: tankWord(d)[0].toUpperCase() + tankWord(d).slice(1) + ': ' + v + ' von ' + cap + ' l.' + (GARD.crack ? crk : ''),
-      a: [cz ? ['water', 'Gießkanne füllen', v > 5] : null, ['tank2', GARD.tank2 ? t2d : t2a, true]].filter(Boolean) };
+      a: [cz ? ['water', 'Gießkanne füllen', v > 5] : null, AT.frei ? ['tankWeg', 'Umsetzen', true] : ['tank2', GARD.tank2 ? t2d : t2a, true], ['tankArt', 'Anderer Regenspeicher', true]].filter(Boolean) };
   }
   if (k === 'shed') {
     const grp = (lbl, items) => { const f = items.filter(Boolean); return f.length ? [['_h', lbl]].concat(f) : []; };
@@ -14997,7 +15142,7 @@ OBJX.push({
 // Die Größe muss zum Platz passen (Beete, Bäume, Teich, Weg daneben).
 const BKC = STYLE.g('bauten'); // Farben der Vorschau im Stil-Paket (00d-stil-bauten.js)
 const shedFits = (size) => {
-  const S = SHEDSIZE[size], x0 = GARD.shed.x - S.w / 2 - 0.15, x1 = GARD.shed.x + S.w / 2 + 1.05, z0 = GARD.shed.z - S.d / 2 - 0.15, z1 = GARD.shed.z + S.d / 2 + 0.15;
+  const S = SHEDSIZE[size], x0 = GARD.shed.x - S.w / 2 - 0.15, x1 = GARD.shed.x + S.w / 2 + tankRaum(), z0 = GARD.shed.z - S.d / 2 - 0.15, z1 = GARD.shed.z + S.d / 2 + 0.15;
   const hit = (cx, cz, hw, hd) => cx + hw > x0 && cx - hw < x1 && cz + hd > z0 && cz - hd < z1;
   if (BEDS.some((b) => hit(b.x, b.z, b.w / 2 + 0.04, b.d / 2 + 0.04))) return false;
   if (GARD.trees.some((t) => hit(t.x, t.z, 0.15, 0.15))) return false;
@@ -15012,23 +15157,21 @@ const shedKitDialog = (tab0) => { // tab0: Reiter zum Öffnen, z. B. 'ausbau' (S
   const hO = (scn.hemi && scn.hemi[0]) || STYLE.c('hemiOben'), hU = (scn.hemi && scn.hemi[1]) || STYLE.c('hemiUnten'), sL = scn.sun || STYLE.c('sonneLicht');
   sc.add(new THREE.HemisphereLight(hO, hU, LIC.vorschauHemi)); const dl = new THREE.DirectionalLight(sL, LIC.vorschauSonne); dl.position.set(...LIC.vorschauSonnePos); sc.add(dl); sc.add(G);
   const ground = new THREE.Mesh(new THREE.CircleGeometry(1.6, 32), lam((grdNow.lawn && grdNow.lawn.sum) || GRD.lawn.sum)); ground.rotation.x = -Math.PI / 2; sc.add(ground);
-  const tankGeo = (typeof isCistern !== 'undefined' && isCistern) ? new THREE.BoxGeometry(0.62, 0.72, 0.62) : new THREE.CylinderGeometry(0.27, 0.24, 0.8, 20);
-  const tankCol = (typeof isCistern !== 'undefined' && isCistern) ? (prp.cistern || '#cfc3a8') : (prp.barrel || BKC.vorschauTonne);
-  const tank = new THREE.Mesh(tankGeo, lam(tankCol)); sc.add(tank);
+  const tank = new THREE.Group(); if (!tankMass().frei) { tankModell(tank, tankArtK()); tank.scale.setScalar(1 / 3); sc.add(tank); }
   const gebaut = () => { dlg.close(); if (GARD.build) toast(buildLine(GARD.build)); }; // Auftrag erteilt: Fenster zu, der Stand steht in der Meldung
-  const redraw = () => { const r = shedBuild(G, kit, 1 / 3); tank.scale.setScalar(TONK / 3); tank.position.set((r.W / 2 + 0.65) / 3, ((typeof isCistern !== 'undefined' && isCistern) ? 0.36 : 0.4) * TONK / 3, 0.1); };
+  const redraw = () => { const r = shedBuild(G, kit, 1 / 3); tank.position.set((r.W / 2 + tankMass().off) / 3, 0, 0.1); };
   const seg = (id, items, cur) => '<div class="cseg" id="' + id + '" role="group">' + items.map(([v, t]) => '<button data-v="' + v + '" aria-pressed="' + (v === cur) + '">' + t + '</button>').join('') + '</div>';
-  const row = (lab, k, items) => '<div class="chrRow"><span>' + lab + '</span><div class="chrOpts">' + items.map(([v, t, off]) => '<button class="chipb" data-k="' + k + '" data-v="' + v + '" aria-pressed="' + (kit[k] === v) + '"' + (off ? ' disabled title="' + esc(off) + '"' : '') + '>' + t + '</button>').join('') + '</div></div>';
+  const row = (lab, k, items) => '<div class="chrRow"><span>' + lab + '</span><div class="chrOpts">' + items.map(([v, t, off]) => '<button class="chipb" data-k="' + k + '" data-v="' + v + '" aria-pressed="' + ((k === 'stil' ? stilOf(kit) : kit[k]) === v) + '"' + (off ? ' disabled title="' + esc(off) + '"' : '') + '>' + t + '</button>').join('') + '</div></div>';
   // Farben je Teil ohne Doppelte: verglichen wird, was zu sehen ist (nach der Palette), nicht der Eintrag im Paket
   const zeig = (k, c) => c || (k === 'wall' ? (kit.wall === 'holz' ? BKC.vorschauHolz : kit.wall === 'blech' ? BKC.vorschauBlech : BKC.vorschauPutz) : SHEDCOVER[kit.cover].c);
   const farben = (k) => { const seen = new Set(); return SHEDCOL[k].map((c) => [c, zeig(k, c)]).filter(([, s]) => { const q = String(palSnap(s)); if (seen.has(q)) return false; seen.add(q); return true; }); };
   const cols = (lab, k) => '<div class="chrRow"><span>' + lab + '</span><div class="chrOpts">' + farben(k).map(([c, show], i) => { const v = c || ''; return '<button class="sw" data-c="' + k + '" data-v="' + v + '" aria-pressed="' + (palSnap(show) === palSnap(zeig(k, kit.col[k]))) + '" aria-label="' + lab + ' ' + (c ? i : 'natur') + '" style="--c:' + show + '"></button>'; }).join('') + '</div></div>';
   const info = () => { const S = shedDim(kit), C = SHEDCOVER[kit.cover];
-    return 'Gartenhaus ' + S.real + '. Das Dach fängt ' + S.area + ' m² Regen auf, bei ' + C.n + ' laufen ' + Math.round(C.run * 100) + ' % davon ab: ' + (S.area * C.run).toFixed(1).replace('.', ',') + ' Liter je Millimeter Regen für die Tonne.'
+    return SHEDSTIL[stilOf(kit)].n + ' ' + S.real + '. Das Dach fängt ' + S.area + ' m² Regen auf, bei ' + C.n + ' laufen ' + Math.round(C.run * 100) + ' % davon ab: ' + (S.area * C.run).toFixed(1).replace('.', ',') + ' Liter je Millimeter Regen für die Tonne.'
       + (kit.solar ? ' ' + kit.solar + (kit.solar === 1 ? ' Solarmodul' : ' Solarmodule') + (kit.roof === 'sattel' ? ' nach Osten und Westen.' : kit.roof === 'pult' ? ' nach Süden geneigt.' : ' aufgeständert nach Süden.') : ''); };
   const opts = (el) => {
     const box = el.querySelector('#kitOpts'); let h = '';
-    if (tab === 'form') h = row('Größe', 'size', Object.entries(SHEDSIZE).map(([k, S]) => [k, S.n + ' · ' + S.real, !shedFits(k) && k !== kit.size ? 'Dafür ist neben dem Schuppen kein Platz' : ''])) + row('Wand', 'wall', Object.entries(SHEDWALL).filter(([k]) => shedOk('wall').includes(k))) + row('Dachform', 'roof', Object.entries(SHEDROOF).filter(([k]) => shedOk('roof').includes(k)));
+    if (tab === 'form') h = row('Bauart', 'stil', Object.entries(SHEDSTIL).map(([k, A]) => [k, A.n, stilFrei(k) ? '' : 'Gesperrt: Ab Jahr 2'])) + row('Größe', 'size', Object.entries(SHEDSIZE).map(([k, S]) => [k, S.n + ' · ' + S.real, !shedFits(k) && k !== kit.size ? 'Dafür ist neben dem Schuppen kein Platz' : ''])) + row('Wand', 'wall', Object.entries(SHEDWALL).filter(([k]) => shedOk('wall').includes(k))) + row('Dachform', 'roof', Object.entries(SHEDROOF).filter(([k]) => shedOk('roof').includes(k)));
     if (tab === 'dach') h = row('Eindeckung', 'cover', Object.entries(SHEDCOVER).filter(([k]) => shedOk('cover').includes(k)).map(([k, C]) => [k, C.n])) + (!regCan('power') ? '' : row('Solarmodule', 'solar', Array.from({ length: solarMax(kit) + 1 }, (_, i) => [i, i ? String(i) : 'keine'])));
     if (tab === 'tuer') h = row('Tür', 'door', [['einfach', 'Einfache Tür'], ['doppel', 'Doppeltür']].filter(([k]) => shedOk('door').includes(k))) + row('Fenster', 'win', [['kein', 'Kein Fenster'], ['klein', 'Klein'], ['gross', 'Groß']].filter(([k]) => shedOk('win').includes(k)));
     if (tab === 'farbe') h = cols('Wand', 'wall') + cols('Dach', 'roof') + cols('Tür', 'door') + cols('Fensterrahmen', 'frame');
@@ -15070,7 +15213,7 @@ const shedKitDialog = (tab0) => { // tab0: Reiter zum Öffnen, z. B. 'ausbau' (S
       redraw(); opts(el); raf = requestAnimationFrame(loop);
       el.querySelectorAll('#kitTabs [data-v]').forEach((b) => { b.onclick = () => { tab = b.dataset.v; el.querySelectorAll('#kitTabs [data-v]').forEach((q) => q.setAttribute('aria-pressed', q === b)); opts(el); }; });
     },
-    () => { cancelAnimationFrame(raf); shedFree(G); ground.geometry.dispose(); tank.geometry.dispose(); if (R2) { R2.dispose(); R2.forceContextLoss(); } R2 = null; });
+    () => { cancelAnimationFrame(raf); teileWeg(G); ground.geometry.dispose(); teileWeg(tank); if (R2) { R2.dispose(); R2.forceContextLoss(); } R2 = null; });
   dlg.classList.add('wide');
 };
 ACT.shedKit = () => shedKitDialog();
@@ -15391,10 +15534,10 @@ const visTick = () => {
     G.userData.spr = b;
   });
   if (U.pump) { // Schlauchtrommel neben der Tonne, Schlauch hängt über den Rand
-    const big = !!U.tank500, rx = BARREL.x + (big ? 0.55 : 0.48), rz = BARREL.z + 0.34, hoseM = lam(BAUC.schlauchTonne);
+    const TM = tankMass(), rx = BARREL.x + TM.hw + 0.155, rz = BARREL.z + 0.34, hoseM = lam(BAUC.schlauchTonne);
     const reel = gAdd(upsG, new THREE.TorusGeometry(0.1, 0.035, 8, 18), hoseM, rx, 0.16, rz); reel.rotation.y = Math.PI / 2;
     gAdd(upsG, new THREE.BoxGeometry(0.03, 0.26, 0.03), metM, rx, 0.13, rz - 0.13); gAdd(upsG, new THREE.BoxGeometry(0.03, 0.26, 0.03), metM, rx, 0.13, rz + 0.13);
-    const arc = gAdd(upsG, new THREE.TorusGeometry(0.16, 0.012, 6, 14, Math.PI), hoseM, (BARREL.x + rx) / 2, 0.82 * (big ? 1.18 : 1), BARREL.z + 0.17); arc.rotation.y = 0.5;
+    const arc = gAdd(upsG, new THREE.TorusGeometry(0.16, 0.012, 6, 14, Math.PI), hoseM, rx - 0.24, TM.h * 0.86, BARREL.z + 0.17); arc.rotation.y = 0.5;
   }
   if (U.tools) { // Werkzeugwand vorn rechts neben der Tür
     const wz = gGrp(upsG, x + W / 2 - 0.35, z + D / 2 + 0.05, [2.2, 2.1, 2.2]), tx = 0, tz = 0;
@@ -15421,7 +15564,7 @@ const sprTick = (t) => {
 // ---------- Schuppen umsetzen (Cozy, Objektmenü) ----------
 // Der Schuppen mit Tonnen und Werkbank braucht Rasen, mit Abstand zu Beeten, Bäumen, Kompost und Teich.
 // Die Vorschau sagt, wie viele Felder dort im Juni eine Stunde Sonne oder mehr verlieren (dasselbe Lichtmodell wie die Hecke).
-const shedFoot = (x, z) => { const big = !!(GARD.ups && GARD.ups.tank500); return { x0: x - SHED.w / 2 - (GARD.ups && GARD.ups.bench ? 0.75 : 0.15), x1: x + SHED.w / 2 + (big ? 1.15 : 1.05), z0: z - SHED.d / 2 - 0.15, z1: z + SHED.d / 2 + 0.4 }; };
+const shedFoot = (x, z) => { return { x0: x - SHED.w / 2 - (GARD.ups && GARD.ups.bench ? 0.75 : 0.15), x1: x + SHED.w / 2 + tankRaum(), z0: z - SHED.d / 2 - 0.15, z1: z + SHED.d / 2 + 0.4 }; };
 const shedSpotAt = (x, z) => {
   x = Math.round(x * 20) / 20; z = Math.round(z * 20) / 20; const f = shedFoot(x, z);
   for (const [px, pz] of [[f.x0, f.z0], [f.x1, f.z0], [f.x0, f.z1], [f.x1, f.z1]]) if (!inLawn(px, pz, -0.1)) return null;
@@ -15748,7 +15891,7 @@ const DEKO_MAX = 12;
 const DEKO_KAT = {
   plastikstuhl: {
     n: 'Plastikstuhl', desc: 'Der treue Gartenklassiker für die kurze Pause in der Sonne.',
-    unlock: 'deko:plastikstuhl', r: 0.42, s: 1.35,
+    unlock: 'deko:plastikstuhl', r: 0.42, s: 1, bau: 'klappstuhl',
     var: {
       sued: { n: 'Weißer Plastikstuhl', c: '#e8ecee', c2: '#d9ccb0' },
       lig: { n: 'Eisenstuhl', c: '#3d6597', c2: '#543222' },
@@ -15763,6 +15906,11 @@ const DEKO_KAT = {
       lig: { n: 'Steinbank', c: '#d9ccb0', c2: '#9a9690' },
       jp: { n: 'Engawa-Bank', c: '#b8784e', c2: '#8c5432' }
     }
+  },
+  gelbebank: {
+    n: 'Gelbe Bank', desc: 'Schmale Bank aus drei Brettern mit ausgestellten Beinen. Zum Sitzen von beiden Seiten.',
+    unlock: '', r: 0.8, s: 1, bau: 'gelbebank',
+    var: { sued: { n: 'Gelbe Bank', c: '#f4c030', c2: '#f0c49b' } }
   },
   metalltisch: {
     n: 'Metalltisch', desc: 'Runder Beistelltisch für Kanne, Tasse und Samentüten.',
@@ -15784,7 +15932,7 @@ const DEKO_KAT = {
   },
   monobloc: {
     n: 'Monobloc-Stuhl', desc: 'Der weltweite Gartenklassiker aus weißem Kunststoff — ab den 1970ern überall zu Hause.',
-    unlock: 'deko:plastikstuhl', r: 0.42, s: 1.35,
+    unlock: 'deko:plastikstuhl', r: 0.42, s: 1, bau: 'monobloc',
     var: {
       sued: { n: 'Weißer Monobloc', c: '#e8ecee', c2: '#d9ccb0' },
       lig: { n: 'Sedia Monobloc', c: '#e8ecee', c2: '#d9ccb0' },
@@ -15859,12 +16007,8 @@ const buildDekoMesh = (o) => {
   const v = dekoVar(o.k); if (!v) return null;
   const rk = typeof REGK !== 'undefined' ? REGK : 'sued';
   const g = new THREE.Group(), m1 = dkMat(v.c), m2 = dkMat(v.c2 || v.c);
-  if (o.k === 'plastikstuhl' || o.k === 'monobloc') {
-    dkBox(g, 0.36, 0.04, 0.34, m1, 0, 0.32, 0);
-    dkBox(g, 0.36, 0.34, 0.04, m1, 0, 0.49, -0.15);
-    dkBox(g, 0.04, 0.03, 0.32, m2, -0.16, 0.45, 0);
-    dkBox(g, 0.04, 0.03, 0.32, m2, 0.16, 0.45, 0);
-    [[-0.14, -0.13], [0.14, -0.13], [-0.14, 0.13], [0.14, 0.13]].forEach(([x, z]) => dkBox(g, 0.035, 0.32, 0.035, m2, x, 0.16, z));
+  if (DEKO_KAT[o.k].bau) {
+    const T = bauTeile(g); MOEBEL[DEKO_KAT[o.k].bau](T, v.c, v.c2 || v.c); T.fertig(); g.children.forEach((m) => { m.castShadow = m.receiveShadow = true; });
   } else if (o.k === 'holzbank') {
     if (rk === 'jp') {
       // Niedrige Engawa-Bank ohne Lehne
@@ -15977,6 +16121,7 @@ const dekoFree = (v) => !v.unlock || isFrei(v.unlock);
 const dekoIcon = (k, c, c2) => {
   const s = 'fill="' + esc(c) + '" stroke="' + esc(c2 || c) + '" stroke-width="1.6" stroke-linejoin="round"';
   if (k === 'plastikstuhl' || k === 'monobloc') return '<svg viewBox="0 0 36 36" aria-hidden="true"><rect x="10" y="6" width="16" height="12" rx="3" ' + s + '/><rect x="8" y="18" width="20" height="4" rx="1.5" ' + s + '/><path d="M10 22l-1 9M26 22l1 9M12 18v-6M24 18v-6" fill="none" stroke="' + esc(c2 || c) + '" stroke-width="2" stroke-linecap="round"/></svg>';
+  if (k === 'gelbebank') return '<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 12l5-3h25v6l-4 3H3z" ' + s + '/><path d="M3 12h26l4-3M29 12v6" fill="none" stroke="' + esc(c2 || c) + '" stroke-width="1.2"/><path d="M6 18h4L7 29H3zM23 18h4l3 11h-4z" ' + s + '/></svg>';
   if (k === 'holzbank') return '<svg viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="10" width="28" height="6" rx="2" ' + s + '/><rect x="3" y="19" width="30" height="4" rx="1.5" ' + s + '/><path d="M7 23v8M29 23v8M7 16v3M29 16v3" fill="none" stroke="' + esc(c2 || c) + '" stroke-width="2.4" stroke-linecap="round"/></svg>';
   if (k === 'metalltisch') return '<svg viewBox="0 0 36 36" aria-hidden="true"><ellipse cx="18" cy="12" rx="13" ry="5" ' + s + '/><path d="M18 17v12M11 29h14" fill="none" stroke="' + esc(c2 || c) + '" stroke-width="2.4" stroke-linecap="round"/></svg>';
   if (k === 'dusche') return '<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M12 31V9a5 5 0 0 1 10 0v2" fill="none" stroke="' + esc(c) + '" stroke-width="2.6" stroke-linecap="round"/><path d="M19 13h6l-1 3h-4z" ' + s + '/><path d="M19 19l-1 3M22 20v3M25 19l1 3" fill="none" stroke="#9a9690" stroke-width="1.6" stroke-linecap="round"/></svg>';
@@ -16301,6 +16446,58 @@ const weltDialog = (selK, showMine, showInfo) => {
 };
 ACT.welt = () => weltDialog();
 { const wb = typeof $ === 'function' ? $('#weltBtn') : null; if (wb) wb.onclick = () => weltDialog(); }
+// ---------- Regenspeicher und Kompost auswählen (Etappe F4) ----------
+// Ein Fenster für beide Kataloge (28b-speicher.js), mit Bildern aus denselben Modellen wie im Garten (59-bauteile.js).
+const artBilder = (arten, bau) => {
+  const out = {}; let R3 = null;
+  try {
+    R3 = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); R3.setPixelRatio(1); R3.setSize(168, 132, false); if (LIC.toneMapping) R3.toneMapping = LIC.toneMapping; if (LIC.ausgabe !== 3000) R3.outputEncoding = LIC.ausgabe;
+    const sc = new THREE.Scene(), cam2 = new THREE.PerspectiveCamera(26, 168 / 132, 0.1, 30), dl = new THREE.DirectionalLight(STYLE.c('sonneLicht'), LIC.vorschauSonne); dl.position.set(...LIC.vorschauSonnePos); sc.add(dl); sc.add(new THREE.HemisphereLight(STYLE.c('hemiOben'), STYLE.c('hemiUnten'), LIC.vorschauHemi));
+    arten.forEach((k) => { const G = new THREE.Group(); bau(G, k); sc.add(G); const b = new THREE.Box3().setFromObject(G), s = b.getBoundingSphere(new THREE.Sphere()); cam2.position.set(s.center.x + s.radius * 2.6, s.center.y + s.radius * 2.1, s.center.z + s.radius * 3.6); cam2.lookAt(s.center); R3.render(sc, cam2); out[k] = R3.domElement.toDataURL(); sc.remove(G); teileWeg(G); });
+  } catch (e) { /* ohne Bilder geht es auch */ }
+  if (R3) { R3.dispose(); R3.forceContextLoss(); }
+  return out;
+};
+// Passt der Speicher an die Ostwand? Geprüft wird nur der Platz, den die neue Art zusätzlich braucht.
+const tankPasst = (k) => {
+  const M = tankMass(k); if (M.frei) return true; const cx = SHED.x + SHED.w / 2 + M.off, cz = SHED.z + 0.3, hw = M.hw + 0.05, hd = M.hd + 0.05, z0 = cz - hd - (GARD.tank2 ? 2 * M.hd + 0.1 : 0), z1 = cz + hd, x0 = cx - hw, x1 = cx + hw;
+  const hit = (x, z, a, b) => x + a > x0 && x - a < x1 && z + b > z0 && z - b < z1;
+  return x1 < LAWN.x + LAWN.w / 2 && z0 > LAWN.z - LAWN.d / 2 && !BEDS.some((b) => hit(b.x, b.z, b.w / 2, b.d / 2)) && !GARD.trees.some((t) => hit(t.x, t.z, 0.15, 0.15)) && ![GARD.heap, GARD.heap2].some((h) => h && hit(h.x, h.z, 0.45, 0.45)) && !(GARD.pond && hit(GARD.pond.x, GARD.pond.z, pondWD()[0] / 2, pondWD()[1] / 2)) && !dekoList().some((o) => hit(o.x, o.z, 0.3, 0.3));
+};
+const artKarten = (kat, akt, frei, bilder, zusatz, geht) => '<div class="dekoGrid">' + Object.entries(kat).map(([k, A]) => { const ok = frei(k), da = k === akt, platz = geht(k);
+  return '<div class="dekoCard artCard' + (ok ? '' : ' lock') + '">' + (bilder[k] ? '<img src="' + bilder[k] + '" width="84" height="66" alt="">' : '') + '<div><b>' + esc(A.n) + '</b><small>' + esc(A.t) + zusatz(k, A) + (ok ? (platz ? '' : ' · Neben dem Schuppen ist dafür kein Platz.') : ' · Gesperrt: Ab Jahr 2') + '</small></div><button class="btn' + (da ? ' ghost' : '') + '" data-art="' + k + '"' + (da || !ok || !platz ? ' disabled' : '') + '>' + (da ? 'Steht da' : ok ? 'Aufstellen' : 'Gesperrt') + '</button></div>'; }).join('') + '</div>';
+const artKap = (k) => { const A = TANKART[k]; return A.kap || (REG.waterCap || (GARD.ups && GARD.ups.tank500 ? 500 : TANK1)); };
+const tankDialog = () => {
+  const b = artBilder(Object.keys(TANKART), (G, k) => tankModell(G, k));
+  modal('<div class="kicker">Regenwasser</div><h2 id="dlgT">Regenspeicher wählen</h2><div class="note">Was drin ist, zieht mit um, soweit es passt. Größer heißt mehr Vorrat, aber es füllt sich nur so schnell, wie das Dach Regen liefert.</div>' + artKarten(TANKART, tankArtK(), tankFrei, b, (k) => ' · ' + artKap(k) + ' l', tankPasst),
+    (el) => el.querySelectorAll('[data-art]').forEach((q) => { q.onclick = () => { const k = q.dataset.art; dlgClose = null; dlg.close(); if (TANKART[k].frei) { tankPlaceStart(k); return; } CMD.tankArt(k); undoToast(TANKART[k].n + ' steht am Schuppen.'); }; }));
+};
+const kompostDialog = () => {
+  const b = artBilder(Object.keys(KOMPART), (G, k) => kompostModell(G, k));
+  modal('<div class="kicker">Kompost</div><h2 id="dlgT">Kompost gestalten</h2><div class="note">Die Bauart ändert das Aussehen. Menge und Reife rechnen bei allen gleich.</div>' + artKarten(KOMPART, kompArtK(), kompFrei, b, () => '', () => true),
+    (el) => el.querySelectorAll('[data-art]').forEach((q) => { q.onclick = () => { const k = q.dataset.art; dlgClose = null; dlg.close(); CMD.kompArt(k); undoToast(KOMPART[k].n + ' steht im Garten.'); }; }));
+};
+// Freier Speicher: Platz antippen. Der ganze Kreis muss begehbarer Rasen auf der unteren Ebene sein.
+const tankSpotAt = (x, z, k) => {
+  x = Math.round(x * 20) / 20; z = Math.round(z * 20) / 20; const r = TANKART[k].hw, alt = GARD.tankAt, artAlt = GARD.tankArt; let ok = true;
+  if (alt) { delete GARD.tankAt; delete GARD.tankArt; } // der alte Platz desselben Speichers zählt nicht als belegt
+  const bl = blockers(); buildGrid();
+  for (let i = 0; ok && i < 24; i++) for (const f of [0, 0.5, 1]) { const a = i / 24 * Math.PI * 2, px = x + Math.sin(a) * (r + 0.12) * f, pz = z + Math.cos(a) * (r + 0.12) * f, q = gIdx(px, pz); if (q < 0 || !inLawn(px, pz, 0) || terraceY(px, pz) > 0 || !GRID.free[q]) { ok = false; break; } }
+  if (ok && bl.some(([t, bx, bz, a, b]) => (t === 'r' ? Math.hypot(Math.max(0, Math.abs(x - bx) - a), Math.max(0, Math.abs(z - bz) - b)) : Math.hypot(x - bx, z - bz) - a) < r)) ok = false;
+  if (alt) { GARD.tankAt = alt; GARD.tankArt = artAlt; } buildGrid(); return ok ? { x, z } : null;
+};
+const tankPlaceStart = (k) => {
+  if (st.lvl !== 'garden') goGarden(); objClose(); const A = TANKART[k];
+  treePlace = { pick: null, gen: {
+    spotAt: (x, z) => tankSpotAt(x, z, k), go: 'Hier aufstellen', no: 'Dort ist kein Platz: Der Ring ist zwei Meter breit und braucht freien Boden ohne Beete, Bäume und Mauern.',
+    text: (p) => (p ? A.n + ' hier aufstellen?' : A.n + ': freien Platz antippen'),
+    draw: (g, p) => { if (!p) return; const G = new THREE.Group(); tankModell(G, k); G.position.set(p.x, 0, p.z); g.add(G); },
+    done: (p) => { CMD.tankArt(k, p); undoToast(A.n + ' steht. Das Fallrohr läuft unter der Erde hin.'); }
+  } };
+  holdTime(); tpBuild(); tpBar();
+};
+OBJRUN.tankArt = () => tankDialog(); OBJRUN.tankWeg = () => tankPlaceStart(tankArtK()); OBJRUN.kompArt = () => kompostDialog();
+ACT.tankArt = () => tankDialog(); ACT.kompArt = () => kompostDialog();
 // ---------- Gartentagebuch und Export ----------
 const JT = { harvest: 'Ernte', work: 'Arbeit', note: 'Notiz' };
 const jCrops = (bid) => [...new Set(cells.filter((c) => !bid || c.b.id === bid).flatMap((c) => c.plan.filter((p) => YLD[p.k]).map((p) => p.k)))];
@@ -17199,13 +17396,13 @@ const rastStorm = (d) => { const q = dI(d); return !!(WX.storm && WX.storm[q]) |
 const rastShed = (lx, lz) => { const a = shedAngle(), c = Math.cos(a), s = Math.sin(a); return [SHED.x + lx * c + lz * s, SHED.z - lx * s + lz * c]; };
 // Sitzmöbel: Sitzpunkt auf der Vorderkante, gedreht wie das Möbel (dk.r in Vierteldrehungen, vorn ist +z), Sitzhöhe je Möbel und Region.
 // Die Figur geht zu einem freien Feld davor und setzt sich erst dort hin. Ist davor kein Platz (Bank dicht am Beet), gilt der Sitz als unerreichbar.
-const SEATH = { holzbank: { sued: 0.48, lig: 0.5, jp: 0.4 }, stuhl: 0.46 }, SEATHIP = 0.42; // Oberkante der Sitzfläche; Gesäß über den Füßen im Bild „sit“
+const SITZBANK = ['holzbank', 'gelbebank'], SEATH = { holzbank: { sued: 0.48, lig: 0.5, jp: 0.4 }, gelbebank: { sued: 0.48 }, stuhl: 0.46 }, SEATHIP = 0.42; // Oberkante der Sitzfläche; Gesäß über den Füßen im Bild „sit“
 const seatDir = (dk) => { const a = (dk.r || 0) * Math.PI / 2; return [Math.sin(a), Math.cos(a)]; };
 const seatOf = (dk) => {
-  const [fx, fz] = seatDir(dk), sh = dk.k === 'holzbank' ? SEATH.holzbank[REGK] || SEATH.holzbank.sued : SEATH.stuhl;
+  const [fx, fz] = seatDir(dk), bk = SITZBANK.includes(dk.k), sh = bk ? SEATH[dk.k][REGK] || SEATH[dk.k].sued : SEATH.stuhl, vor = dk.k === 'gelbebank' ? 0.05 : 0.16; // schmales Brett: weiter hinten sitzen
   buildGrid(); const q = nearestFree(dk.x + fx * 0.7, dk.z + fz * 0.7); if (q < 0) return null;
   const [ax, az] = gPos(q); if ((ax - dk.x) * fx + (az - dk.z) * fz < 0.15 || Math.hypot(ax - dk.x, az - dk.z) > 1.25) return null;
-  return { x: dk.x + fx * 0.16, z: dk.z + fz * 0.16, y: Math.max(0, sh - SEATHIP) + Math.max(0, (dk.y || 0) - terraceY(dk.x, dk.z)), h: sh, fx, fz, ax, az };
+  return { x: dk.x + fx * vor, z: dk.z + fz * vor, y: Math.max(0, sh - SEATHIP) + Math.max(0, (dk.y || 0) - terraceY(dk.x, dk.z)), h: sh, fx, fz, ax, az };
 };
 const tableAt = (tables, dk) => { const t = tables.slice().sort((u, v) => Math.hypot(u.x - dk.x, u.z - dk.z) - Math.hypot(v.x - dk.x, v.z - dk.z))[0]; return t && Math.hypot(t.x - dk.x, t.z - dk.z) < 2.2 ? t : null; };
 // Tasse und Brotzeit: auf dem Tisch, sonst neben der Figur auf der Bank, beim Stuhl auf dem Boden daneben
@@ -17358,7 +17555,7 @@ const rastPetAt = (who) => { if (!RAST.on || RAST.phase !== 'sit' || !RAST.spot)
 // ---------- Befehl und Menü ----------
 CMD.rast = () => { if (st.speed >= 1) setSpeed(0.05); if (st.lvl !== 'garden') goGarden(); return rastStart(performance.now(), true); }; // im Zeitraffer erst langsam, sonst ginge der Befehl ins Leere; aus dem Beet zurück in den Garten, dort sitzt die Figur
 // Sitzmöbel antippen: „Hier hinsetzen“ (R2-5.2); null, wenn davor kein Platz ist
-const dekoSitz = (dk) => { const s = ['holzbank', 'plastikstuhl', 'monobloc'].includes(dk.k) ? seatOf(dk) : null; return s && seatSpot(dk.k === 'holzbank' ? 'bank' : 'stuhl', dk, s, tableAt((GARD.deko || []).filter((d) => d.k === 'metalltisch'), dk)); };
+const dekoSitz = (dk) => { const s = ['holzbank', 'gelbebank', 'plastikstuhl', 'monobloc'].includes(dk.k) ? seatOf(dk) : null; return s && seatSpot(SITZBANK.includes(dk.k) ? 'bank' : 'stuhl', dk, s, tableAt((GARD.deko || []).filter((d) => d.k === 'metalltisch'), dk)); };
 CMD.sitz = (id) => { const dk = dekoById(id), sp = dk && dekoSitz(dk); if (!sp) return false; if (st.speed >= 1) setSpeed(0.05); return rastStart(performance.now(), true, sp); };
 CMD.rastEnd = () => rastEnd(performance.now());
 OBJX.push({
@@ -18109,7 +18306,7 @@ window.__api = {
   lightsEnds: () => { eveTick(0, 0); const l = lightsG.children.find((o) => o.isLine), p = l && l.geometry.getAttribute('position'); return p ? [[p.getX(0), p.getY(0), p.getZ(0)], [p.getX(p.count - 1), p.getY(p.count - 1), p.getZ(p.count - 1)]] : null; },
   catTexOk: (id) => !!catTex(id, 'sit0'),
   ladderAt: (i) => { const t = GARD.trees[i]; FIG.carry = 'leiter'; FIG.x = t.x + 0.4; FIG.z = t.z + 2; FIG.climb = null; startWork({ what: 'Tcut', pose: 'reach' }, 0); const C = FIG.climb; if (!C) return null; FIG.x = C.x; FIG.z = C.z; return { axis: [t.x, t.z], top: C.top, base: [C.x, C.z], rTop: Math.hypot(C.top[0] - t.x, C.top[2] - t.z), rStem: trunkR(t, C.top[1]), dBase: Math.hypot(C.x - t.x, C.z - t.z) }; },
-  tx: (f) => f({ CAT, TORT, ankerListe, ankerOk, lightsAnker, lightsSag, sanPower, chrOverNow, chrRandom, PUP_KAT, gestenJetzt, IA, dekoSitz, chrNameNeu, drawTort, CHR, CHR0, sanChr, UIVARS, FARBEN, kontrast, palSnap, halsband, jahrTick, horizontFarbe, regCan, sanGard, gardSet: (g) => { GARD = JSON.parse(JSON.stringify(g)); sanGard(); buildModel(); return GARD; }, packPlan, unpackPlan, ABST, abOf, CHRH, BIRD, homeView, fitGarden, shedDim, SHED, shedG, buildG, crate, placeProps, flyTo, flyHits, animBird, PCAT, updDeko, dekoMeshes, dekoSpotAt, dekoPlaceStart, openDekoObj, treePlace: () => treePlace, treePlaceGo, tpBuild, tpG, terraceY, sayV, taskSay, showAway, houseG, TOOLC, MEAD, seatOf, RASTSPOT, hitAt, hasLawn, CAT, KT, mkFlat, STYLE, hog, pile, nestBox, feeder, K, kAn, pflBild, PB, PLAN, INFO, infoDot, get TSIM() { return TSIM; }, get ACTS() { return ACTS; }, get GARD() { return GARD; }, get TACTS() { return TACTS; }, get WX() { return WX; }, set WX(w) { WX = w; }, st, treeYear, treesRun, treePreview, treeProject, pruneSuggest, treeTasks, treeCan, wxYear, genWX, runSim, sortOf, ulOf, OBST, OSORT, OUL, selectTree, renderPanel, bedLight, BEDS, cells, get SIM() { return SIM; }, fruitTo, treeStage, treeMood, phaseOf, mkPhase, resim, harvestByK, WIN, CROP, lookOf, grassDone, grassApply, grassLitres, get MEAD() { return MEAD; }, startMow, heapSim, scene, R, cam, vp, pick, pickTree, objPick, proj, curPPM, hitAt, showFlat, catTex, dogTexFor, slugT, BIRDT, SLUGM, BIRDS, LADY, dogOn, catHere, tapList, objCands, chr, faunaG, drawChr, chrWorn, figDo, treeSpot, bedSpot, FIG, TREES3, pondAmph, pondSpotAt, pondPlaceStart, POND3, gridFree: (x, z) => { buildGrid(); const q = gIdx(x, z); return q >= 0 && !!GRID.free[q]; }, chrY: () => chr.position.y, DOG, CAT, PCAT, ownCats, catWho, dogDays, birdLoss, scareEff, CATS, dogSpots, dogFresh, birdBed, treeYear, get POWER() { return POWER; }, powOk, powerDialog, eveSet, shedKitDialog, get eveK() { return eveK; }, fountainOn, vorkOk, kitOf, LOCS, pvmOf, yieldWhy, mintSpread, LEGUM, PEREN, shedSpotAt, shedShadeEst, shedWalls, shadeAt, shedPlaceStart, CRAFT, pumpOn, mothLoss, hogHome, stG, wallShadow, moodOf, get JOUR() { return JOUR; }, dogMarks, LAUSK, sanDog, buildAt, buildNow, buildEta, kitSteps, UPS, get TANK() { return TANK; }, shedKitDialog, roofShade, hedgeH, hedgeAt, hedgeShadeEst, HEDGE3, bathFull, bathSpotAt, guestsOf, perches, hedgeDialog, waterEff, hahnOn, hoseTap, sprOn, REG, REGIONS, sprSpot, RAST, rastSpot, rastStart, rastEnd, rastGuard, rastAuto, animRast, rastTraceM, rastBird, rastMs, OBJX, wxNow, wdOf, drawDog, DOGFUR, drawCat, CATC, petCatTex, beeT, hogT, ladyT, texFor, SHAPES, TOPV, BLIGHT, PEEPAL, DRYPAL, NPALE, hiTex, CATFUR, shedBuild, sanKit, KIT0, SHEDSIZE, SHEDCOVER, regF }),
+  tx: (f) => f({ artBilder, TANKART, KOMPART, tankMass, tankKap, tankArtK, kompArtK, tankSpotAt, tankPasst, tankDialog, kompostDialog, SHEDSTIL, stilOf, KRONE, TREES3, MOEBEL, tankModell, kompostModell, bauTeile, teileWeg, shedBuild, shedBody, petArten, barrel, heap, seatOf, dekoMeshes, CAT, TORT, ankerListe, ankerOk, lightsAnker, lightsSag, sanPower, chrOverNow, chrRandom, PUP_KAT, gestenJetzt, IA, dekoSitz, chrNameNeu, drawTort, CHR, CHR0, sanChr, UIVARS, FARBEN, kontrast, palSnap, halsband, jahrTick, horizontFarbe, regCan, sanGard, gardSet: (g) => { GARD = JSON.parse(JSON.stringify(g)); sanGard(); buildModel(); return GARD; }, packPlan, unpackPlan, ABST, abOf, CHRH, BIRD, homeView, fitGarden, shedDim, SHED, shedG, buildG, crate, placeProps, flyTo, flyHits, animBird, PCAT, updDeko, dekoMeshes, dekoSpotAt, dekoPlaceStart, openDekoObj, treePlace: () => treePlace, treePlaceGo, tpBuild, tpG, terraceY, sayV, taskSay, showAway, houseG, TOOLC, MEAD, seatOf, RASTSPOT, hitAt, hasLawn, CAT, KT, mkFlat, STYLE, hog, pile, nestBox, feeder, K, kAn, pflBild, PB, PLAN, INFO, infoDot, get TSIM() { return TSIM; }, get ACTS() { return ACTS; }, get GARD() { return GARD; }, get TACTS() { return TACTS; }, get WX() { return WX; }, set WX(w) { WX = w; }, st, treeYear, treesRun, treePreview, treeProject, pruneSuggest, treeTasks, treeCan, wxYear, genWX, runSim, sortOf, ulOf, OBST, OSORT, OUL, selectTree, renderPanel, bedLight, BEDS, cells, get SIM() { return SIM; }, fruitTo, treeStage, treeMood, phaseOf, mkPhase, resim, harvestByK, WIN, CROP, lookOf, grassDone, grassApply, grassLitres, get MEAD() { return MEAD; }, startMow, heapSim, scene, R, cam, vp, pick, pickTree, objPick, proj, curPPM, hitAt, showFlat, catTex, dogTexFor, slugT, BIRDT, SLUGM, BIRDS, LADY, dogOn, catHere, tapList, objCands, chr, faunaG, drawChr, chrWorn, figDo, treeSpot, bedSpot, FIG, TREES3, pondAmph, pondSpotAt, pondPlaceStart, POND3, gridFree: (x, z) => { buildGrid(); const q = gIdx(x, z); return q >= 0 && !!GRID.free[q]; }, chrY: () => chr.position.y, DOG, CAT, PCAT, ownCats, catWho, dogDays, birdLoss, scareEff, CATS, dogSpots, dogFresh, birdBed, treeYear, get POWER() { return POWER; }, powOk, powerDialog, eveSet, shedKitDialog, get eveK() { return eveK; }, fountainOn, vorkOk, kitOf, LOCS, pvmOf, yieldWhy, mintSpread, LEGUM, PEREN, shedSpotAt, shedShadeEst, shedWalls, shadeAt, shedPlaceStart, CRAFT, pumpOn, mothLoss, hogHome, stG, wallShadow, moodOf, get JOUR() { return JOUR; }, dogMarks, LAUSK, sanDog, buildAt, buildNow, buildEta, kitSteps, UPS, get TANK() { return TANK; }, shedKitDialog, roofShade, hedgeH, hedgeAt, hedgeShadeEst, HEDGE3, bathFull, bathSpotAt, guestsOf, perches, hedgeDialog, waterEff, hahnOn, hoseTap, sprOn, REG, REGIONS, sprSpot, RAST, rastSpot, rastStart, rastEnd, rastGuard, rastAuto, animRast, rastTraceM, rastBird, rastMs, OBJX, wxNow, wdOf, drawDog, DOGFUR, drawCat, CATC, petCatTex, beeT, hogT, ladyT, texFor, SHAPES, TOPV, BLIGHT, PEEPAL, DRYPAL, NPALE, hiTex, CATFUR, shedBuild, sanKit, KIT0, SHEDSIZE, SHEDCOVER, regF }),
   // Cozy-Einstieg und Spielspaß: Bildschirmpunkte von Beeten und Feldern, Stimmung, neuer Tag (für Tests)
   bedXY: (n) => { const b = BEDS[n], [x, y] = proj(b.x, b.h, b.z), r = stageEl.getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; },
   cellXY: (k) => { const c = cells[k], [x, y] = proj(c.x, c.b.h + 0.08, c.z), r = stageEl.getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; },

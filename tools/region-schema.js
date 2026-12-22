@@ -30,6 +30,8 @@ const obj = (felder, offen) => (v) => {
   for (const [k0, f] of Object.entries(felder)) { const k = k0.replace('?', ''); if (v[k] == null) { if (!k0.endsWith('?')) return `${k} fehlt`; continue; } const e = f(v[k]); if (e) return `${k}: ${e}`; }
   const fremd = offen ? [] : Object.keys(v).filter((k) => !(k in felder) && !(k + '?' in felder)); return fremd.length ? `unbekanntes Feld ${fremd.join(', ')}` : '';
 };
+// Schlüssel eines Katalogs aus dem Spielcode, damit Schema und Katalog nicht auseinanderlaufen
+const schluessel = (datei, name) => { const m = read(datei).match(new RegExp('const ' + name + ' = \\{([\\s\\S]*?)\\};')); return [...m[1].matchAll(/(\w+): \{ n:/g)].map((x) => x[1]); };
 const TIERE = ['hund', 'katze', 'schildkroete']; // Haustierarten mit Zeichnung (PETSP, 16-haustiere.js)
 const NAMEN = eindeutig(liste(P.text, 3));
 const GESTEN = ['look', 'scrape', 'stretch', 'phone', 'buch', 'notiz', 'werkzeug', 'ferne']; // Leerlauf-Gesten mit Zeichnung (00n2-puppe-zeichnen.js)
@@ -59,7 +61,8 @@ const SCHEMA = {
   // Schalter und Profile
   can: { g: 'Schalter', pf: 'live', f: obj({ lawn: P.ja, power: P.ja, tap: P.ja }), t: 'Schalter: `lawn` Rasen und Mähen, `power` Strom und Solar, `tap` Wasserhahn als Rückfall. Abfrage nur über `regCan(…)`' },
   water: { g: 'Schalter', pf: 'live', f: obj({ quellen: liste(obj({ k: P.text, n: P.text, art: eins('regen', 'leitung'), foerder: eins('selbst', 'keine'), t: P.text }, true), 1), geraete: liste(obj({ k: P.text, n: P.text, foerder: eins('hand', 'strom', 'selbst'), eff: zahl(0.3, 2), quellen: liste(P.text, 1) }, true), 1) }), t: 'Wasserquellen und Gießgeräte mit Wirkungsgrad' },
-  waterVessel: { g: 'Schalter', pf: 'live', f: eins('barrel', 'cistern'), t: 'Bild des Regenspeichers' },
+  tanks: { g: 'Schalter', pf: 'live', f: eindeutig(liste(eins(...schluessel('28b-speicher.js', 'TANKART')), 1)), t: 'Regenspeicher von Anfang an (Katalog `TANKART`), der erste steht im Startgarten; alle anderen ab Jahr 2' },
+  komposte: { g: 'Bauten', pf: 'live', f: eindeutig(liste(eins(...schluessel('28b-speicher.js', 'KOMPART')), 1)), t: 'Kompost-Bauarten von Anfang an (Katalog `KOMPART`), die erste steht im Startgarten; alle anderen ab Jahr 2' },
   waterCap: { g: 'Schalter', pf: 'frei', f: zahl(50, 20000), t: 'Fassungsvermögen des Speichers in Litern, sonst nach Ausbau' },
   roofCatch: { g: 'Schalter', pf: 'frei', f: zahl(0, 1), t: 'Anteil des Dachregens, der im Speicher ankommt' },
   view: { g: 'Schalter', pf: 'live', eigen: 1, f: obj({ az: zahl(0, 360) }), t: 'Startkamera: Blickrichtung mit freier Sicht auf die Beete' },
@@ -84,7 +87,7 @@ const SCHEMA = {
   pause: { g: 'Figur', pf: 'live', eigen: 1, f: obj({ n: P.text, kopf: P.text, ort: liste(P.text, 1), heiss: liste(P.text, 1), regen: liste(P.text, 1), schatten: zahl(10, 45), dauer: spanne(5, 300), essen: liste(P.text, 1), trinken: liste(P.text, 1), sprueche: liste(P.text, 3) }), t: 'Pause: Orte, Essen und Trinken (`RASTDRAW`), Dauer, Sprüche' },
   // Bauten und Ausstattung
   shed: { g: 'Bauten', pf: 'live', eigen: 1, f: obj({ wall: liste(P.text, 1), roof: liste(P.text, 1), cover: liste(P.text, 1), door: liste(P.text, 1), win: liste(P.text, 1), col: werte(liste((c) => (c === null ? '' : P.farbe(c)), 1)), 'kit?': (v) => P.text(v.wall) }), t: 'Baukasten der Hütte: erlaubte Teile, Farben, Startbau `kit`' },
-  shedStyle: { g: 'Bauten', pf: 'frei', f: P.text, t: 'Eigenes Hüttenmodell' },
+  shedStyle: { g: 'Bauten', pf: 'live', eigen: 1, f: eins(...schluessel('28-schuppen.js', 'SHEDSTIL')), t: 'Bauart der Hütte (Katalog `SHEDSTIL`), je Region eine eigene' },
   house: { g: 'Bauten', pf: 'live', eigen: 1, f: werte((v) => (typeof v === 'string' || Number.isFinite(v) ? '' : 'Text oder Zahl erwartet')), t: 'Wohnhaus und Gelände am Rand (`terraceY`/`terraceD` Terrasse, `porchY`/`porchD` Veranda)' },
   pergola: { g: 'Bauten', pf: 'frei', f: obj({ x: zahl(-10, 10), zN: zahl(0, 10), y: zahl(0, 3), w: zahl(0.5, 8), d: zahl(0.5, 8), h: zahl(1, 4), wood: P.farbe, leaf: P.farbe, leaf2: P.farbe }), t: "Pergola; `zN` = Abstand der Mitte vom Nordrand in m" },
   anker: { g: 'Bauten', pf: 'live', f: liste(obj({ k: eins('dach', 'baum', 'pergola', 'mauer', 'pfosten'), 'max?': zahl(0.5, 12) }), 2), t: 'Woran Lichterketten hängen dürfen, `max` = größte Länge in m' },

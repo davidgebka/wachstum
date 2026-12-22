@@ -53,7 +53,8 @@ const sanPet = (o) => { const sp = o && typeof o === 'object' && PETSP[o.sp] ? o
 // Liste prüfen: höchstens PETMAX Tiere, je Art höchstens max. Hier zählt nur der Katalog; was ein Paket anbietet, gilt nur beim Hinzufügen.
 const sanPets = (list) => { const n = {}; return (Array.isArray(list) ? list : []).map(sanPet).filter((p) => p && (n[p.sp] = (n[p.sp] || 0) + 1) <= (PETSP[p.sp].lade || PETSP[p.sp].max)).slice(0, PETMAX); };
 // Arten, die das Paket anbietet (ohne Angabe nur der Hund, wie vor R6b)
-const petArten = () => ((REG.pets && REG.pets.arten) || ['hund']).filter((k) => PETSP[k]);
+// dazu Arten aus anderen Regionen, sobald sie freigeschaltet sind (12c-frei.js)
+const petArten = () => { const a = ((REG.pets && REG.pets.arten) || ['hund']).filter((k) => PETSP[k]); return a.concat(Object.keys(PETSP).filter((k) => !a.includes(k) && UNLOCKS['pet:' + k] && isFrei('pet:' + k))); };
 const petStart = () => (REG.pets && Array.isArray(REG.pets.start) ? REG.pets.start : [Object.assign({ sp: 'hund' }, petDef('hund'))]);
 // GARD.dog als Spiegel des ersten Hundes (ohne sp, wie früher) oder false; ohne Hund keine Buddelecke
 const petsMirror = (g) => { const h = g.pets.find((p) => p.sp === 'hund'); g.dog = h ? sanDog(h) : false; if (!h) g.dogCorner = null; };

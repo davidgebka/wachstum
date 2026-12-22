@@ -32,11 +32,16 @@ const sanKit = (k) => {
   const c = k.col && typeof k.col === 'object' ? k.col : {};
   // Teile, die das Paket der Region nicht erlaubt, fallen auf den Startschuppen des Pakets zurück
   const ok = (key, cat, v) => (cat[v] && shedOk(key).includes(v) ? v : d[key]);
-  return { size: SHEDSIZE[k.size] ? k.size : d.size, wall: ok('wall', SHEDWALL, k.wall), roof: ok('roof', SHEDROOF, k.roof), cover: ok('cover', SHEDCOVER, k.cover),
+  return { ...(SHEDSTIL[k.stil] && k.stil !== regF('shedStyle') ? { stil: k.stil } : {}), size: SHEDSIZE[k.size] ? k.size : d.size, wall: ok('wall', SHEDWALL, k.wall), roof: ok('roof', SHEDROOF, k.roof), cover: ok('cover', SHEDCOVER, k.cover),
     door: shedOk('door').includes(k.door) ? k.door : d.door, win: shedOk('win').includes(k.win) ? k.win : d.win,
     col: { wall: okCol(c.wall, SHEDCOL.wall), roof: okCol(c.roof, SHEDCOL.roof), door: okCol(c.door, SHEDCOL.door) || d.col.door, frame: okCol(c.frame, SHEDCOL.frame) || d.col.frame },
     solar: Math.round(Math.max(0, Math.min(solarMax(k), +k.solar || 0))) };
 };
+// Bauarten (Etappe F4): jede Region hat ihre eigene (REG.shedStyle), die anderen gibt es ab dem zweiten Gartenjahr. kit.stil steht nur im Garten, wenn er abweicht.
+const SHEDSTIL = { gartenhaus: { n: 'Gartenhaus' }, rustico: { n: 'Rustico' }, naya: { n: 'Naya (Bauernschuppen)' } };
+Object.entries(SHEDSTIL).forEach(([k, A]) => unlockReg('stil:' + k, { cat: 'bau', label: A.n, hint: 'Ab Jahr 2', defaultFree: false, year: 2 }));
+const stilOf = (k) => (k && SHEDSTIL[k.stil] ? k.stil : regF('shedStyle'));
+const stilFrei = (k) => k === regF('shedStyle') || isFrei('stil:' + k);
 const kitOf = () => (GARD.shed && GARD.shed.kit) || KIT0();
 // Liegt der Punkt höchstens m Meter neben der Grundfläche des Schuppens?
 const nearShed = (x, z, m) => { const S = shedDim(); return Math.abs(x - GARD.shed.x) < S.w / 2 + m && Math.abs(z - GARD.shed.z) < S.d / 2 + m; };
@@ -100,7 +105,7 @@ const sanBuild = (b) => {
 // Arbeitsschritte, um vom alten zum neuen Schuppen zu kommen
 const kitSteps = (a, b) => {
   const s = [], st2 = b.wall === 'stein';
-  if (a.size !== b.size) s.push(['frost', 3, 'Fundament'], [st2 ? 'frost' : 'any', st2 ? 4 : 2, 'Wände'], ['dry', 2, 'Dachstuhl'], ['dry', 1, 'Eindeckung']);
+  if (a.size !== b.size || stilOf(a) !== stilOf(b)) s.push(['frost', 3, 'Fundament'], [st2 ? 'frost' : 'any', st2 ? 4 : 2, 'Wände'], ['dry', 2, 'Dachstuhl'], ['dry', 1, 'Eindeckung']);
   else {
     if (a.wall !== b.wall) s.push([st2 ? 'frost' : 'any', st2 ? 4 : 2, 'Wände']);
     if (a.roof !== b.roof) s.push(['dry', 2, 'Dachstuhl']);

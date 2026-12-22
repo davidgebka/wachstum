@@ -97,3 +97,37 @@ test('R2-1.1/1.2/4.6 Editor zeigt Gesichter und zweite Schicht, jedes Stück sie
   expect(await page.evaluate(() => window.__api.tx((o) => { const l = o.GARD.power.lights; return [l.a, l.b]; }))).toEqual(['pfosten:0', 'pfosten:1']);
   expect(errors).toEqual([]);
 });
+
+test('F4 Regenspeicher: Inhalt je Art, fremde erst ab Jahr 2, freier Ring verdunstet und bleibt nach dem Laden stehen', async () => {
+  const gesperrt = { 'wachstum-profil': JSON.stringify({ v: 1, reg: 'sued', st: {}, unlocks: { allFree: false, items: {} } }) }, r = rechner({ speicher: gesperrt });
+  const a = await r.evaluate(() => { const A = window.__api, L = () => A.tx((o) => [o.tankArtK(), o.tankKap()]), l = { start: L(), zu: A.cmd('tankArt', 'fass'), ohnePlatz: A.cmd('tankArt', 'ring') }; l.ibc = [A.cmd('tankArt', 'ibc'), ...L()]; window.__st.year++; l.fass = [A.cmd('tankArt', 'fass'), ...L()]; return l; });
+  expect(a.start).toEqual(['tonne', 300]); expect(a.zu).toBe(false); expect(a.ohnePlatz).toBe(false); expect(a.ibc).toEqual([true, 'ibc', 1000]); expect(a.fass).toEqual([true, 'fass', 300]);
+  const lig = rechner({ region: 'lig' });
+  const b = await lig.evaluate(() => window.__api.tx((o) => { let sp = null; for (let x = -7; x <= 7 && !sp; x += 0.25) for (let z = 4; z >= -4 && !sp; z -= 0.25) sp = o.tankSpotAt(x, z, 'ring');
+    const beet = o.GARD.beds[0], aufBeet = o.tankSpotAt(beet.x, beet.z, 'ring'), ok = window.__api.cmd('tankArt', 'ring', sp); window.__api.cmd('tank2'); window.__api.save(); return { sp, aufBeet, ok, zwei: !!o.GARD.tank2, kap: o.tankKap(), max: Math.max(...o.SIM.tank), min: Math.min(...o.SIM.tank) }; }));
+  expect(b.ok).toBe(true); expect(b.aufBeet).toBeNull(); expect(b.zwei).toBe(false); expect(b.kap).toBe(1800); expect(b.max).toBeLessThanOrEqual(1800); expect(b.min).toBeGreaterThanOrEqual(0);
+  expect(await lig.neuLaden().evaluate(() => window.__api.tx((o) => [o.tankArtK(), o.GARD.tankAt.x, o.GARD.tankAt.z]))).toEqual(['ring', b.sp.x, b.sp.z]);
+  expect(await lig.neuLaden((g) => { g.gard.tankAt = { x: 'quatsch' }; g.gard.kompArt = '<b>'; }).evaluate(() => window.__api.tx((o) => [o.tankArtK(), o.kompArtK()]))).toEqual(['zisterne', 'draht']);
+});
+
+test('F4 Hütte und Kompost: jede Region eigene Bauart, jede Kombination baubar, Kompost ändert nur das Aussehen', async () => {
+  const lies = (region) => rechner({ region }).evaluate(() => window.__api.tx((o) => {
+    const k0 = o.kitOf(), feh = []; let n = 0; const T = THREE;
+    Object.keys(o.SHEDSTIL).forEach((stil) => ['klein', 'gross'].forEach((size) => ['holz', 'blech', 'stein'].forEach((wall) => ['sattel', 'pult', 'flach'].forEach((roof) => [['einzel', 'klein', 0], ['doppel', 'gross', 2]].forEach(([door, win, solar]) => {
+      const G = new T.Group(), r = o.shedBuild(G, Object.assign({}, k0, { stil, size, wall, roof, door, win, solar })), b = new T.Box3().setFromObject(G), w = [b.min.x, b.max.x, b.min.y, b.max.y, b.min.z, b.max.z]; n++;
+      if (!w.every(Number.isFinite) || b.min.y < -0.2 || b.max.y > 4 || G.userData.solar.length !== solar || !G.children.some((m) => m.userData.winGlow) || !(r.top > r.H - 0.2)) feh.push([stil, size, wall, roof, door, w.map((x) => +x.toFixed(2)), r.top, r.H].join()); o.teileWeg(G); })))));
+    const vor = JSON.stringify([...o.SIM.tank]); window.__api.cmd('kompArt', Object.keys(o.KOMPART).find((k) => k !== o.kompArtK())); return { stil: o.stilOf(k0), komp: o.kompArtK(), gleich: vor === JSON.stringify([...o.SIM.tank]), n, feh };
+  }));
+  const R = await Promise.all(['sued', 'lig', 'jp'].map(lies));
+  expect(R.map((r) => r.stil)).toEqual(['gartenhaus', 'rustico', 'naya']);
+  for (const r of R) { expect(r.feh).toEqual([]); expect(r.n).toBe(108); expect(r.gleich).toBe(true); }
+});
+
+test('F4 Gelbe Bank: 160 × 25 cm, Sitzhöhe 48 cm, zum Sitzen da; Landschildkröte ab Jahr 2 auch anderswo; Kronen verschieden', async () => {
+  const r = await rechner({ speicher: { 'wachstum-profil': JSON.stringify({ v: 1, reg: 'jp', st: {}, unlocks: { allFree: false, items: {} } }) } }).evaluate(() => window.__api.tx((o) => {
+    const G = new THREE.Group(), T = o.bauTeile(G); o.MOEBEL.gelbebank(T, '#f4c030'); T.fertig(); const b = new THREE.Box3().setFromObject(G);
+    const ok = window.__api.cmd('dekoAdd', 'gelbebank', 0.2, 3.2, 0), d = o.GARD.deko.find((x) => x.k === 'gelbebank'), sitz = !!(d && o.dekoSitz(d)), y1 = window.__api.cmd('petAdd', 'schildkroete'); window.__st.year++; const y2 = window.__api.cmd('petAdd', 'schildkroete');
+    return { mass: [b.max.x - b.min.x, b.max.y, b.max.z - b.min.z], ok: ok !== false, sitz, y1, y2, n: o.GARD.pets.map((p) => p.n), kronen: Object.values(o.OBST).map((a) => a.krone), da: Object.values(o.OBST).every((a) => o.KRONE[a.krone]) }; }));
+  expect(r.mass[0]).toBeCloseTo(1.6, 1); expect(r.mass[1]).toBeCloseTo(0.48, 2); expect(r.mass[2]).toBeCloseTo(0.25, 1);
+  expect(r).toMatchObject({ ok: true, sitz: true, y1: false, y2: true, da: true }); expect(r.n).toContain('Kame'); expect(new Set(r.kronen).size).toBe(r.kronen.length);
+});

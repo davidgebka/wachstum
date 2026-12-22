@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.35",
-    "generatedAt": "2026-12-22T18:32:45.441Z",
+    "version": "0.36",
+    "generatedAt": "2026-12-22T19:10:38.054Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -51,7 +51,15 @@
         "s",
         "m"
       ],
-      "waterVessel": "barrel",
+      "tanks": [
+        "tonne",
+        "ibc"
+      ],
+      "komposte": [
+        "latten",
+        "thermo",
+        "wurm"
+      ],
       "labels": {
         "tank": "Regentonne",
         "tankPl": "Regentonnen",
@@ -237,6 +245,10 @@
           "katze": {
             "n": "Minka",
             "fur": "weiss"
+          },
+          "schildkroete": {
+            "n": "Schorsch",
+            "panzer": "oliv"
           }
         },
         "names": {
@@ -255,6 +267,13 @@
             "Mimi",
             "Peterle",
             "Socke"
+          ],
+          "schildkroete": [
+            "Schorsch",
+            "Frieda",
+            "Gustl",
+            "Trudi",
+            "Anton"
           ]
         }
       },
@@ -320,6 +339,7 @@
           "t": "Der Igel rollt sich ein. Nachts frisst er Schnecken; im Laubhaufen überwintert er."
         }
       },
+      "shedStyle": "gartenhaus",
       "shed": {
         "wall": [
           "holz",
@@ -516,7 +536,6 @@
       },
       "props": {
         "barrel": "#3d6597",
-        "barrelRim": "#3d6597",
         "scareCoats": [
           "#3d6597",
           "#3d862c",
@@ -1383,7 +1402,15 @@
         "c",
         "m"
       ],
-      "waterVessel": "barrel",
+      "tanks": [
+        "fass",
+        "amamizu"
+      ],
+      "komposte": [
+        "miete",
+        "bokashi",
+        "latten"
+      ],
       "labels": {
         "tank": "Regenfass (Oke)",
         "tankPl": "Regenfässer",
@@ -1589,6 +1616,10 @@
           "katze": {
             "n": "Jiji",
             "fur": "schwarz"
+          },
+          "schildkroete": {
+            "n": "Kame",
+            "panzer": "oliv"
           }
         },
         "names": {
@@ -1607,6 +1638,13 @@
             "Runa",
             "Reo",
             "Yuki"
+          ],
+          "schildkroete": [
+            "Kame",
+            "Genbu",
+            "Momo",
+            "Tetsu",
+            "Kinoko"
           ]
         }
       },
@@ -1682,6 +1720,7 @@
           "t": "Im Hochsommer singen die Zikaden in den Zedern und Kakibäumen."
         }
       },
+      "shedStyle": "naya",
       "shed": {
         "wall": [
           "holz",
@@ -1877,7 +1916,6 @@
       },
       "props": {
         "barrel": "#3d6597",
-        "barrelRim": "#2b2422",
         "scareCoats": [
           "#2b2422",
           "#3d6597",
@@ -3152,7 +3190,6 @@
       ],
       "wip": false,
       "ownLook": true,
-      "shedStyle": "jp",
       "recipes": [
         [
           "imoni",
@@ -3615,7 +3652,15 @@
         "s",
         "m"
       ],
-      "waterVessel": "cistern",
+      "tanks": [
+        "zisterne",
+        "ring",
+        "ibc"
+      ],
+      "komposte": [
+        "draht",
+        "latten"
+      ],
       "labels": {
         "tank": "Zisterne (Cisterna)",
         "tankPl": "Zisternen",
@@ -3938,6 +3983,7 @@
           "t": "Von Juni bis September singen die Zikaden in den Olivenbäumen."
         }
       },
+      "shedStyle": "rustico",
       "shed": {
         "wall": [
           "stein"
@@ -4117,11 +4163,7 @@
         "wallBase": "#9a9690",
         "slabBot": "#8c5432",
         "treeLeaf": "#8b9440",
-        "compostWall": "#9a9690",
-        "compostTop": "#8c5432",
         "barrel": "#b8784e",
-        "barrelRim": "#8c5432",
-        "barrelTop": "#9a9690",
         "scareCoats": [
           "#d45c2a",
           "#fae0c8",
@@ -5820,6 +5862,7 @@
   "assets": {
     "obst": {
       "apfel": {
+        "krone": "rund",
         "n": "Apfel",
         "baum": "Apfelbaum",
         "pl": "Äpfel",
@@ -6016,6 +6059,7 @@
         ]
       },
       "birne": {
+        "krone": "kegel",
         "n": "Birne",
         "baum": "Birnbaum",
         "pl": "Birnen",
@@ -6129,6 +6173,7 @@
         ]
       },
       "kirsche": {
+        "krone": "haenge",
         "n": "Sauerkirsche",
         "baum": "Sauerkirsche",
         "pl": "Sauerkirschen",
@@ -6224,6 +6269,7 @@
         ]
       },
       "zwetschge": {
+        "krone": "oval",
         "n": "Zwetschge",
         "baum": "Zwetschgenbaum",
         "pl": "Zwetschgen",
@@ -6319,6 +6365,7 @@
         ]
       },
       "olive": {
+        "krone": "wolken",
         "n": "Olive",
         "baum": "Olivenbaum",
         "pl": "Oliven",
@@ -6434,6 +6481,7 @@
         ]
       },
       "feige": {
+        "krone": "schalen",
         "n": "Feige",
         "baum": "Feigenbaum",
         "pl": "Feigen",
@@ -6520,6 +6568,7 @@
         ]
       },
       "zitrone": {
+        "krone": "kugel",
         "n": "Zitrone",
         "baum": "Zitronenbaum",
         "pl": "Zitronen",
@@ -6621,6 +6670,7 @@
         ]
       },
       "kaki": {
+        "krone": "schirm",
         "n": "Kaki",
         "baum": "Kakibaum",
         "pl": "Kakis",
@@ -6707,6 +6757,7 @@
         ]
       },
       "yuzu": {
+        "krone": "busch",
         "n": "Yuzu",
         "baum": "Yuzubaum",
         "pl": "Yuzus",
@@ -6793,6 +6844,7 @@
         ]
       },
       "ume": {
+        "krone": "etagen",
         "n": "Ume",
         "baum": "Umebaum",
         "pl": "Ume-Früchte",
@@ -12779,10 +12831,10 @@
           "detail": "6 Rufe"
         },
         {
-          "id": "waterVessel",
-          "label": "waterVessel + labels",
+          "id": "tanks",
+          "label": "tanks + labels",
           "status": "ok",
-          "detail": "barrel / Regentonne"
+          "detail": "tonne, ibc / Regentonne"
         },
         {
           "id": "edge",
@@ -12883,10 +12935,10 @@
           "detail": "6 Rufe"
         },
         {
-          "id": "waterVessel",
-          "label": "waterVessel + labels",
+          "id": "tanks",
+          "label": "tanks + labels",
           "status": "ok",
-          "detail": "barrel / Regenfass (Oke)"
+          "detail": "fass, amamizu / Regenfass (Oke)"
         },
         {
           "id": "edge",
@@ -13011,10 +13063,10 @@
           "detail": "8 Rufe"
         },
         {
-          "id": "waterVessel",
-          "label": "waterVessel + labels",
+          "id": "tanks",
+          "label": "tanks + labels",
           "status": "ok",
-          "detail": "cistern / Zisterne (Cisterna)"
+          "detail": "zisterne, ring, ibc / Zisterne (Cisterna)"
         },
         {
           "id": "edge",

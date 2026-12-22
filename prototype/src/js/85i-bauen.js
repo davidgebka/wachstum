@@ -113,10 +113,10 @@ const visTick = () => {
     G.userData.spr = b;
   });
   if (U.pump) { // Schlauchtrommel neben der Tonne, Schlauch hängt über den Rand
-    const big = !!U.tank500, rx = BARREL.x + (big ? 0.55 : 0.48), rz = BARREL.z + 0.34, hoseM = lam(BAUC.schlauchTonne);
+    const TM = tankMass(), rx = BARREL.x + TM.hw + 0.155, rz = BARREL.z + 0.34, hoseM = lam(BAUC.schlauchTonne);
     const reel = gAdd(upsG, new THREE.TorusGeometry(0.1, 0.035, 8, 18), hoseM, rx, 0.16, rz); reel.rotation.y = Math.PI / 2;
     gAdd(upsG, new THREE.BoxGeometry(0.03, 0.26, 0.03), metM, rx, 0.13, rz - 0.13); gAdd(upsG, new THREE.BoxGeometry(0.03, 0.26, 0.03), metM, rx, 0.13, rz + 0.13);
-    const arc = gAdd(upsG, new THREE.TorusGeometry(0.16, 0.012, 6, 14, Math.PI), hoseM, (BARREL.x + rx) / 2, 0.82 * (big ? 1.18 : 1), BARREL.z + 0.17); arc.rotation.y = 0.5;
+    const arc = gAdd(upsG, new THREE.TorusGeometry(0.16, 0.012, 6, 14, Math.PI), hoseM, rx - 0.24, TM.h * 0.86, BARREL.z + 0.17); arc.rotation.y = 0.5;
   }
   if (U.tools) { // Werkzeugwand vorn rechts neben der Tür
     const wz = gGrp(upsG, x + W / 2 - 0.35, z + D / 2 + 0.05, [2.2, 2.1, 2.2]), tx = 0, tz = 0;
@@ -143,7 +143,7 @@ const sprTick = (t) => {
 // ---------- Schuppen umsetzen (Cozy, Objektmenü) ----------
 // Der Schuppen mit Tonnen und Werkbank braucht Rasen, mit Abstand zu Beeten, Bäumen, Kompost und Teich.
 // Die Vorschau sagt, wie viele Felder dort im Juni eine Stunde Sonne oder mehr verlieren (dasselbe Lichtmodell wie die Hecke).
-const shedFoot = (x, z) => { const big = !!(GARD.ups && GARD.ups.tank500); return { x0: x - SHED.w / 2 - (GARD.ups && GARD.ups.bench ? 0.75 : 0.15), x1: x + SHED.w / 2 + (big ? 1.15 : 1.05), z0: z - SHED.d / 2 - 0.15, z1: z + SHED.d / 2 + 0.4 }; };
+const shedFoot = (x, z) => { return { x0: x - SHED.w / 2 - (GARD.ups && GARD.ups.bench ? 0.75 : 0.15), x1: x + SHED.w / 2 + tankRaum(), z0: z - SHED.d / 2 - 0.15, z1: z + SHED.d / 2 + 0.4 }; };
 const shedSpotAt = (x, z) => {
   x = Math.round(x * 20) / 20; z = Math.round(z * 20) / 20; const f = shedFoot(x, z);
   for (const [px, pz] of [[f.x0, f.z0], [f.x1, f.z0], [f.x0, f.z1], [f.x1, f.z1]]) if (!inLawn(px, pz, -0.1)) return null;

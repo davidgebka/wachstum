@@ -86,7 +86,8 @@ const sanGard = () => {
   sanTrees(g);
   g.pile = !!g.pile;
   if (g.feeder) g.feeder = true; else delete g.feeder;
-  if (g.tank2) g.tank2 = true; else delete g.tank2; // Futterhaus
+  if (g.tank2) g.tank2 = true; else delete g.tank2;
+  sanSpeicher(g); // Bauart von Regenspeicher und Kompost
   if (g.crack) g.crack = Math.round(fin(g.crack, 2000, 2200, 0)) || undefined; else delete g.crack; // Regentonne im Frost gerissen (Jahr)
   // Haustiere (16-haustiere.js, 67-hund.js, 67-haustiere.js), Buddelecke, Vogelscheuche (85c-vogelscheuche.js): Ort, Jahr und Tag des Aufstellens oder Umsetzens, Kleidung
   // Haustiere: GARD.pets; ein alter Stand mit GARD.dog bringt seinen Hund als erstes Tier mit, „kein Hund“ (false) wird zur leeren Liste
