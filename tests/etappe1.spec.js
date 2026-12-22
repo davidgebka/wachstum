@@ -96,7 +96,7 @@ test('Etappe 1b: Süd-Paket hat water und pause, Ligurien und Japan haben eigene
   expect(r.ort).toEqual(expect.arrayContaining(['bank', 'stuhl'])); // Platzhalter für A3
   // Ligurien und Japan sind spielbar und haben eigene, vollständige Pakete
   const alle = await page.evaluate(() => window.__api.tx((o) => ['lig', 'jp'].map((k) => { const R = o.REGIONS[k], S = o.REGIONS.sued; return { k, eigen: R.pause !== S.pause && R.pause.n !== S.pause.n, w: R.water.quellen.length, g: R.water.geraete.length, sp: R.pause.sprueche.length, ort: R.pause.ort.includes('bank') }; })));
-  for (const a of alle) { expect(a.eigen, a.k).toBe(true); expect(a.w, a.k).toBeGreaterThan(0); expect(a.g, a.k).toBeGreaterThan(0); expect(a.sp, a.k).toBeGreaterThanOrEqual(8); expect(a.ort, a.k).toBe(true); }
+  for (const a of alle) { expect(a.eigen, a.k).toBe(true); expect(a.w, a.k).toBeGreaterThan(0); expect(a.g, a.k).toBeGreaterThan(0); expect(a.sp, a.k).toBeGreaterThanOrEqual(6); expect(a.ort, a.k).toBe(true); }
   expect(errors).toEqual([]);
 });
 

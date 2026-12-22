@@ -12,7 +12,7 @@ const startTake = async (page) => {
   return errors;
 };
 const tapAt = async (page, x, z, y) => { const xy = await page.evaluate(([x, z, y]) => window.__api.xyOf(x, z, y), [x, z, y]); await page.mouse.click(xy.x, xy.y); };
-const tapFor = async (page, x, z, y, txt) => { for (let i = 0; i < 6; i++) { await tapAt(page, x + (i % 3) * 0.12, z - (i % 3) * 0.1, y); await page.waitForTimeout(i < 3 ? 250 : 600); const t = await page.locator('#objMenu').innerText().catch(() => ''); if (await page.locator('#objMenu').isVisible() && t.includes(txt)) return; } };
+const tapFor = async (page, x, z, y, txt) => { for (let i = 0; i < 6; i++) { await tapAt(page, x + (i % 3) * 0.12, z - (i % 3) * 0.1, y); await page.waitForTimeout(i < 3 ? 250 : 600); const m = page.locator('#objMenu'), t = (await m.isVisible()) ? await m.innerText().catch(() => '') : ''; if (await page.locator('#objMenu').isVisible() && t.includes(txt)) return; } };
 const freeSpot = (page, size) => page.evaluate((size) => window.__api.tx((o) => { const L = o.GARD.lawn, out = []; for (let x = -L.w / 2; x <= L.w / 2; x += 0.25) for (let z = -L.d / 2; z <= L.d / 2; z += 0.25) { const s = o.pondSpotAt(x, z - 0.2, size); if (s) out.push(s); } return out; }), size);
 
 test('Teich anlegen über den Schuppen: Art und Größe wählen, Platz antippen, anlegen', async ({ page }) => {
@@ -161,7 +161,7 @@ test('Schuppen-Baukasten: erst planen, dann bauen; Dachgröße und Eindeckung f�
   await page.click('#kitOpts [data-k=solar][data-v="2"]');
   await expect(page.locator('#kitInfo')).toContainText('80 %');
   await page.click('#kitTabs [data-v=farbe]');
-  await page.click('#kitOpts [data-c=wall][data-v="#a8423a"]');
+  await page.click('#kitOpts [data-c=wall][data-v="#3d6597"]');
   // erst ein Plan: der Schuppen bleibt, bis gebaut ist
   expect(await page.evaluate(() => window.__api.tx((o) => (o.GARD.shed.kit || {}).roof || 'sattel'))).toBe('sattel');
   await expect(page.locator('#kitPlan')).toContainText('Arbeitstage');
@@ -177,7 +177,7 @@ test('Schuppen-Baukasten: erst planen, dann bauen; Dachgröße und Eindeckung f�
   await page.evaluate((d) => { window.__st.day = d; }, eta);
   await page.waitForFunction(() => window.__api.tx((o) => !o.GARD.build));
   const r = await page.evaluate(() => window.__api.tx((o) => ({ kit: o.GARD.shed.kit, tank: o.SIM.tank.reduce((a, b) => a + b, 0) })));
-  expect(r.kit.roof).toBe('pult'); expect(r.kit.cover).toBe('holz'); expect(r.kit.solar).toBe(2); expect(r.kit.col.wall).toBe('#a8423a');
+  expect(r.kit.roof).toBe('pult'); expect(r.kit.cover).toBe('holz'); expect(r.kit.solar).toBe(2); expect(r.kit.col.wall).toBe('#3d6597');
   expect(r.tank).toBeLessThan(tank0[0]); // Holzschindeln saugen etwas auf
   // nach dem Neuladen ist der Schuppen noch derselbe
   await page.evaluate(() => window.__api.save && window.__api.save());
@@ -197,7 +197,7 @@ test('Bauen braucht Zeit und Wetter: kein Fundament bei Frost, Werkzeugwand und 
     const jan = o.buildAt(B(10), 60), firstOk = Array.from({ length: 200 }, (_, i) => i + 10).find(frostOk);
     const eta0 = o.buildEta(B(150));
     window.__api.cmd('ups', { tools: true }); const eta1 = o.buildEta(B(150));
-    return { steps: steps.map((s) => s[2]), firstOk, jan, eta0, eta1, colour: o.kitSteps(k0, Object.assign({}, k0, { col: Object.assign({}, k0.col, { wall: '#a8423a' }) })) };
+    return { steps: steps.map((s) => s[2]), firstOk, jan, eta0, eta1, colour: o.kitSteps(k0, Object.assign({}, k0, { col: Object.assign({}, k0.col, { wall: '#3d6597' }) })) };
   }));
   expect(r.steps.slice(0, 2)).toEqual(['Fundament', 'Wände']);
   expect(r.colour).toEqual([['dry', 1, 'Streichen']]);

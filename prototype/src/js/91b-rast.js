@@ -13,6 +13,22 @@ const rastUrgent = () => czTasks(Math.floor(st.day)).filter(czUrgent).map((x) =>
 const rastStorm = (d) => { const q = dI(d); return !!(WX.storm && WX.storm[q]) || (WX.rain[q] >= 15 && WX.tmax[q] >= 20); }; // Gewitter: Sturmtag oder Starkregen im warmen Wetter
 // Welt aus Schuppen-Koordinaten (x nach rechts, z zur Tür), mit Drehung des Schuppens
 const rastShed = (lx, lz) => { const a = shedAngle(), c = Math.cos(a), s = Math.sin(a); return [SHED.x + lx * c + lz * s, SHED.z - lx * s + lz * c]; };
+// Sitzmöbel: Sitzpunkt auf der Vorderkante, gedreht wie das Möbel (dk.r in Vierteldrehungen, vorn ist +z), Sitzhöhe je Möbel und Region.
+// Die Figur geht zu einem freien Feld davor und setzt sich erst dort hin. Ist davor kein Platz (Bank dicht am Beet), gilt der Sitz als unerreichbar.
+const SEATH = { holzbank: { sued: 0.37, lig: 0.385, jp: 0.31 }, stuhl: 0.34 }, SEATHIP = 0.11; // Oberkante der Sitzfläche; Gesäß über den Füßen im Bild „sit“
+const seatDir = (dk) => { const a = (dk.r || 0) * Math.PI / 2; return [Math.sin(a), Math.cos(a)]; };
+const seatOf = (dk) => {
+  const [fx, fz] = seatDir(dk), sh = dk.k === 'holzbank' ? SEATH.holzbank[REGK] || SEATH.holzbank.sued : SEATH.stuhl;
+  buildGrid(); const q = nearestFree(dk.x + fx * 0.55, dk.z + fz * 0.55); if (q < 0) return null;
+  const [ax, az] = gPos(q); if ((ax - dk.x) * fx + (az - dk.z) * fz < 0.15 || Math.hypot(ax - dk.x, az - dk.z) > 0.95) return null;
+  return { x: dk.x + fx * 0.16, z: dk.z + fz * 0.16, y: Math.max(0, sh - SEATHIP), h: sh, fx, fz, ax, az };
+};
+const tableAt = (tables, dk) => { const t = tables.slice().sort((u, v) => Math.hypot(u.x - dk.x, u.z - dk.z) - Math.hypot(v.x - dk.x, v.z - dk.z))[0]; return t && Math.hypot(t.x - dk.x, t.z - dk.z) < 2.2 ? t : null; };
+// Tasse und Brotzeit: auf dem Tisch, sonst neben der Figur auf der Bank, beim Stuhl auf dem Boden daneben
+const seatSpot = (k, dk, s, t) => {
+  const bank = k === 'bank', side = bank ? 0.34 : 0.36, near = GARD.trees.some((T) => Math.hypot(T.x - dk.x, T.z - dk.z) < 1.8);
+  return { k, x: s.ax, z: s.az, seat: s, tx: t ? t.x : dk.x + s.fz * side, tz: t ? t.z : dk.z - s.fx * side, ty: t ? 0.545 : bank ? s.h : 0, roof: 0, shade: near ? 1 : 0, hasTable: !!t };
+};
 // Pausenplätze: x, z = wo die Figur sitzt; tx, tz, ty = wo Tasse und Brotzeit stehen; roof = unter dem Dach; shade = im Schatten
 const RASTSPOT = {
   werkbank: () => (GARD.ups && GARD.ups.bench ? { k: 'werkbank', x: SHED.x - SHED.w / 2 - 0.5, z: SHED.z + 0.04, tx: SHED.x - SHED.w / 2 - 0.17, tz: SHED.z - 0.02, ty: 0.36, roof: 1, shade: 1 } : null),
@@ -21,27 +37,18 @@ const RASTSPOT = {
   mauer: () => (REG.edge === 'trockenmauer' ? { k: 'mauer', x: LAWN.x - LAWN.w / 2 + 0.6, z: LAWN.z + LAWN.d / 2 - 0.5, tx: LAWN.x - LAWN.w / 2 + 0.9, tz: LAWN.z + LAWN.d / 2 - 0.45, ty: 0, roof: 0, shade: 0 } : null),
   baum: () => { const T = GARD.trees.slice().sort((a, b) => Math.hypot(a.x - SHED.x, a.z - SHED.z) - Math.hypot(b.x - SHED.x, b.z - SHED.z))[0]; return T ? { k: 'baum', x: T.x + 0.1, z: T.z + 0.55, tx: T.x + 0.45, tz: T.z + 0.6, ty: 0, roof: 0, shade: 1 } : null; },
   bank: () => {
-    const ds = GARD.deko || [];
-    const benches = ds.filter((d) => d.k === 'holzbank');
-    if (!benches.length) return null;
-    const tables = ds.filter((d) => d.k === 'metalltisch');
-    let best = null, bestDist = Infinity, bestTbl = null;
-    benches.forEach((b) => {
-      const t = tables.slice().sort((u, v) => Math.hypot(u.x - b.x, u.z - b.z) - Math.hypot(v.x - b.x, v.z - b.z))[0];
-      const td = t ? Math.hypot(t.x - b.x, t.z - b.z) : Infinity;
-      if (td < bestDist) { bestDist = td; best = b; bestTbl = td < 2.2 ? t : null; }
+    const ds = GARD.deko || [], tables = ds.filter((d) => d.k === 'metalltisch');
+    let best = null, bd = Infinity;
+    ds.filter((d) => d.k === 'holzbank').forEach((b) => {
+      const s = seatOf(b); if (!s) return;
+      const t = tableAt(tables, b), td = t ? Math.hypot(t.x - b.x, t.z - b.z) : Infinity;
+      if (!best || td < bd) { bd = td; best = seatSpot('bank', b, s, t); }
     });
-    if (!best) return null;
-    const nearTree = GARD.trees.some((T) => Math.hypot(T.x - best.x, T.z - best.z) < 1.8);
-    return { k: 'bank', x: best.x, z: best.z + 0.42, tx: bestTbl ? bestTbl.x : best.x + 0.28, tz: bestTbl ? bestTbl.z : best.z + 0.16, ty: bestTbl ? 0.545 : 0.385, roof: 0, shade: nearTree ? 1 : 0, hasTable: !!bestTbl };
+    return best;
   },
   stuhl: () => {
-    const ds = GARD.deko || [];
-    const ch = ds.find((d) => d.k === 'plastikstuhl' || d.k === 'monobloc');
-    if (!ch) return null;
-    const tbl = ds.find((d) => d.k === 'metalltisch' && Math.hypot(d.x - ch.x, d.z - ch.z) < 2.2);
-    const nearTree = GARD.trees.some((T) => Math.hypot(T.x - ch.x, T.z - ch.z) < 1.8);
-    return { k: 'stuhl', x: ch.x, z: ch.z + 0.38, tx: tbl ? tbl.x : ch.x + 0.3, tz: tbl ? tbl.z : ch.z + 0.12, ty: tbl ? 0.545 : 0, roof: 0, shade: nearTree ? 1 : 0, hasTable: !!tbl };
+    const ds = GARD.deko || [], ch = ds.find((d) => (d.k === 'plastikstuhl' || d.k === 'monobloc') && seatOf(d));
+    return ch ? seatSpot('stuhl', ch, seatOf(ch), tableAt(ds.filter((d) => d.k === 'metalltisch'), ch)) : null;
   }
 };
 const rastSpot = (d) => {
@@ -67,7 +74,7 @@ const rastKitOf = (d) => { const P = REG.pause, e = P.essen, dr = P.trinken; ret
 // Sitzplatz auf ein freies Rasterfeld legen; Tasse und Brotzeit auf ein freies Feld daneben (nicht hinter Haufen, Tonne oder Beet)
 const rastFit = (sp) => {
   buildGrid(); const free = (x, z) => { const q = gIdx(x, z); return q >= 0 && !!GRID.free[q]; }, q = nearestFree(sp.x, sp.z); if (q >= 0) [sp.x, sp.z] = gPos(q);
-  if (sp.k === 'werkbank' || sp.hasTable) return;
+  if (sp.k === 'werkbank' || sp.hasTable || sp.seat) return;
   const bl = blockers(), clear = (x, z) => Math.min(0.6, ...bl.map(([t, bx, bz, a, b2]) => (t === 'r' ? Math.hypot(Math.max(0, Math.abs(x - bx) - a), Math.max(0, Math.abs(z - bz) - b2)) : Math.max(0, Math.hypot(x - bx, z - bz) - a))));
   const c = [[0.32, 0.04], [-0.32, 0.04], [0.04, 0.32], [0.04, -0.32], [0.3, 0.3], [-0.3, 0.3], [0.3, -0.3], [-0.3, -0.3]].filter(([a, b]) => free(sp.x + a, sp.z + b) && free(sp.x + a * 0.5, sp.z + b * 0.5)).sort((u, v) => clear(sp.x + v[0], sp.z + v[1]) - clear(sp.x + u[0], sp.z + u[1]));
   const o = c[0] || [0.32, 0.04];
@@ -88,11 +95,13 @@ const rastStart = (t, manual) => {
 };
 // Platz erreicht: Tasse und Brotzeit stellen, etwas sagen
 const rastSat = (t) => {
-  if (!RAST.on) return; const sp = RAST.spot; RAST.phase = 'sit'; RAST.t0 = t; RAST.until = FIG.act.until;
+  if (!RAST.on) return; const sp = RAST.spot; RAST.phase = 'sit';
+  if (sp.seat) { const s = sp.seat; FIG.seat = s; FIG.x = s.x; FIG.z = s.z; FIG.look = { x: s.x + s.fx, z: s.z + s.fz }; } // auf das Möbel, Blick nach vorn RAST.t0 = t; RAST.until = FIG.act.until;
   RAST.trace = { y: st.year, d: Math.floor(st.day), x: sp.tx, z: sp.tz, h: sp.ty, kit: RAST.kit };
   say(sayV('rast'), 3400); RAST.said = 1; RAST.birdsUntil = t + (RAST.until - t) + 14000;
 };
 const rastEnd = (t, why) => {
+  if (FIG.seat) { FIG.x = FIG.seat.ax; FIG.z = FIG.seat.az; FIG.seat = null; } // aufstehen: wieder vor das Möbel
   if (!RAST.on) return; RAST.on = false; RAST.next = t + 80000 + Math.random() * 60000;
   if (RAST.phase === 'sit') { FIG.act = null; FIG.idle = t; } else if (FIG.queue === RAST.q) FIG.queue = null;
   RAST.phase = ''; RAST.q = null; if (why) say(why, 2600);
@@ -160,7 +169,7 @@ const animRast = (t, dt) => {
 // Wohin Hund und eigene Katze zur Pause kommen (null: keine Pause oder noch nicht gesessen)
 const rastPetAt = (who) => { if (!RAST.on || RAST.phase !== 'sit' || !RAST.spot) return null; const s = RAST.spot; return who === 'dog' ? [s.x + 0.38, s.z + 0.28] : [s.x - 0.34, s.z + 0.3]; };
 // ---------- Befehl und Menü ----------
-CMD.rast = () => rastStart(performance.now(), true);
+CMD.rast = () => { if (st.speed >= 1) setSpeed(0.05); if (st.lvl !== 'garden') goGarden(); return rastStart(performance.now(), true); }; // im Zeitraffer erst langsam, sonst ginge der Befehl ins Leere; aus dem Beet zurück in den Garten, dort sitzt die Figur
 CMD.rastEnd = () => rastEnd(performance.now());
 OBJX.push({
   k: 'fig', mesh: () => (isCozy() && chr.visible ? (PUPPE.an && !PUPPE.fehler ? PUPPE.grp : chr) : null),

@@ -22,7 +22,10 @@ const tuftGeo = (() => { // fünf schmale Halme, nach außen geneigt; Normalen n
 const tuftMat = new THREE.MeshLambertMaterial({ vertexColors: true });
 const flowGeo = new THREE.OctahedronGeometry(0.018, 0), flowMat = new THREE.MeshLambertMaterial({});
 const FLC = [SZWC.blumeWeiss, SZWC.blumeGelb, SZWC.blumeLila, SZWC.blumeRosa, SZWC.blumeWeiss];
+// Regionen ohne Rasen (REG.ground.noLawn, z. B. Ligurien): keine Wiese, kein Mähen, kein Grasschnitt
+const hasLawn = () => !(REG.ground && REG.ground.noLawn);
 const meadowBuild = () => {
+  if (!hasLawn()) return;
   buildGrid(); const bl = blockers(), bd = bareDiscs(Math.floor(st.day)), key = JSON.stringify([LAWN.w, LAWN.d, LAWN.z, bl, PATHR, bd]); if (key === MEAD.key && MEAD.mesh) return; MEAD.key = key;
   const s = MEAD.s; MEAD.x0 = LAWN.x - LAWN.w / 2 + s / 2; MEAD.z0 = LAWN.z - LAWN.d / 2 + s / 2; MEAD.nx = Math.max(1, Math.floor(LAWN.w / s)); MEAD.nz = Math.max(1, Math.floor(LAWN.d / s));
   const N = MEAD.nx * MEAD.nz; MEAD.ok = new Uint8Array(N); MEAD.cut = new Float64Array(N); MEAD.wear = new Float32Array(N); MEAD.jit = new Float32Array(N * 4);
@@ -106,6 +109,7 @@ const meadowPack = () => { const N = MEAD.cut.length; let a = Infinity; for (let
 const meadowTick = (t) => {
   const on = isCozy(); if (!on) { if (MEAD.mesh) { MEAD.mesh.visible = MEAD.fl.visible = MEAD.ov.visible = false; } return; }
   if (t > MEAD.chk) { MEAD.chk = t + 1500; meadowBuild(); }
+  if (!MEAD.mesh) return;
   MEAD.mesh.visible = MEAD.fl.visible = MEAD.ov.visible = !st.roots;
   const d = Math.floor(absDay()); if (MEAD.lastD < 0) MEAD.lastD = d; else if (d !== MEAD.lastD) { if (d > MEAD.lastD) meadowDay(d - MEAD.lastD); else for (let q = 0; q < MEAD.cut.length; q++) MEAD.cut[q] += d - MEAD.lastD; MEAD.lastD = d; MEAD.dirty = true; } // zurückgedreht: Wiese bleibt, wie sie war
   meadowStep(t);
@@ -147,6 +151,7 @@ const mowNext = () => {
 const mowEdges = () => { const now = absDay(); for (let q = 0; q < MEAD.ok.length; q++) if (MEAD.ok[q] && mowReach(q) < 0) MEAD.cut[q] = now; MEAD.dirty = true; };
 const mowAll = () => { const now = absDay(); for (let q = 0; q < MEAD.cut.length; q++) MEAD.cut[q] = now; MEAD.dirty = true; };
 const startMow = () => {
+  if (!hasLawn()) return false;
   // Planen hat keine Figur: dasselbe Ergebnis wie das Schnellmähen (ganze Wiese gemäht, Grasschnitt-Frage), ohne Lauf (B3)
   if (!isCozy()) { if (!MEAD.mesh) meadowBuild(); }
   if (!MEAD.mesh) return false;

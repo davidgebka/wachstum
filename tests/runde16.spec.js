@@ -14,7 +14,7 @@ const startTake = async (page) => {
   return errors;
 };
 const tapAt = async (page, x, z, y) => { const xy = await page.evaluate(([x, z, y]) => window.__api.xyOf(x, z, y), [x, z, y]); await page.mouse.click(xy.x, xy.y); };
-const tapFor = async (page, x, z, y, txt) => { for (let i = 0; i < 6; i++) { await tapAt(page, x + (i % 3) * 0.12, z - (i % 3) * 0.1, y); await page.waitForTimeout(i < 3 ? 250 : 600); const t = await page.locator('#objMenu').innerText().catch(() => ''); if (t.includes(txt)) return; } };
+const tapFor = async (page, x, z, y, txt) => { for (let i = 0; i < 6; i++) { await tapAt(page, x + (i % 3) * 0.12, z - (i % 3) * 0.1, y); await page.waitForTimeout(i < 3 ? 250 : 600); const m = page.locator('#objMenu'), t = (await m.isVisible()) ? await m.innerText().catch(() => '') : ''; if (t.includes(txt)) return; } };
 
 test('Neue Kulturen: wachsen, blühen, tragen; Minze wuchert, Erbse bringt Stickstoff', async ({ page }) => {
   const errors = await open(page);

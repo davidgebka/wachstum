@@ -444,23 +444,20 @@ const NATIV_PUP = (() => {
     }
   };
 
-  // Werkzeuge & Requisiten bei Arbeitsposen (inkl. Gießkanne vs. Schlauch, Spaten vs. Gabel, Rechen, Korb)
+  // Werkzeuge & Requisiten bei Arbeitsposen (Farben aus TOOLC, Gießkanne aus drawKanne: 64-figur.js)
   const drawPoseProp = (g, cx, ty, by, c) => {
     const P = c.P, isSide = c.angle === 's', isBack = c.angle === 'b' || c.angle === 'qb';
     if (c.pose === 'water') {
       const px = isSide ? cx + 18 : cx + 26, py = ty + 32;
       if (c.tool === 'hose') {
-        g.strokeStyle = P.green; g.lineWidth = 4.2; g.lineCap = 'round';
+        g.strokeStyle = TOOLC.schlauch; g.lineWidth = 4.2; g.lineCap = 'round';
         g.beginPath(); g.moveTo(px - 2, py + 4); g.quadraticCurveTo(px - 24, py + 34, px - 52, 224); g.stroke();
-        g.fillStyle = P.brass; rrect(g, px - 4, py - 2, 16, 7.5, 2.5); g.fill();
+        g.fillStyle = TOOLC.duese; rrect(g, px - 4, py - 2, 16, 7.5, 2.5); g.fill();
         g.fillStyle = P.water;
         for (let q = 0; q < 8; q++) { const k = (q * 6 + c.f * 5) % 48; g.beginPath(); g.arc(px + 14 + k * 0.55, py + 1 + k * 0.03 * k, 2.0 - k * 0.015, 0, Math.PI * 2); g.fill(); }
       } else {
         g.save(); g.translate(px, py); g.rotate(isSide ? 0.55 : 0.4);
-        g.fillStyle = P.green; rrect(g, -12, -6, 24, 19, 4); g.fill();
-        g.fillStyle = P.greenL; rrect(g, -12, -6, 24, 4.5, 2); g.fill();
-        g.beginPath(); g.moveTo(10, 1); g.lineTo(29, -10); g.lineTo(32, -5.5); g.lineTo(12, 9); g.closePath(); g.fill();
-        g.strokeStyle = P.green; g.lineWidth = 3.5; g.beginPath(); g.arc(-2, -9, 10.5, Math.PI, 0); g.stroke();
+        drawKanne(g, -14, -9);
         g.restore();
         g.fillStyle = P.water;
         for (let q = 0; q < 6; q++) { const k = (q * 7 + c.f * 4) % 40; g.beginPath(); g.arc(px + 28 + k * 0.25 + (q % 2) * 2, py + 2 + k * 1.15, 2.0 - k * 0.018, 0, Math.PI * 2); g.fill(); }
@@ -474,21 +471,21 @@ const NATIV_PUP = (() => {
       g.fillStyle = '#b8784e'; g.fillRect(cx - 20 + (isSide ? 12 : 0), yb + 7, 40, 2.5); g.fillRect(cx - 20 + (isSide ? 12 : 0), yb + 13, 40, 2.5);
     } else if (c.pose === 'dig') {
       const sx = cx + 27, dy = [0, 8, 4, -12][Math.floor(Math.abs(c.f)) % 4];
-      g.strokeStyle = P.leather; g.lineWidth = 4.5; g.lineCap = 'round';
+      g.strokeStyle = TOOLC.holz; g.lineWidth = 4.5; g.lineCap = 'round';
       g.beginPath(); g.moveTo(sx - 2, ty + 34 + dy * 0.4); g.lineTo(sx + 6, 202 + dy); g.stroke();
-      g.strokeStyle = P.leatherD; g.lineWidth = 4; g.beginPath(); g.moveTo(sx - 9, ty + 34 + dy * 0.4); g.lineTo(sx + 5, ty + 34 + dy * 0.4); g.stroke();
+      g.strokeStyle = TOOLC.holzD; g.lineWidth = 4; g.beginPath(); g.moveTo(sx - 9, ty + 34 + dy * 0.4); g.lineTo(sx + 5, ty + 34 + dy * 0.4); g.stroke();
       if (c.tool === 'gabel') {
-        g.strokeStyle = P.metal; g.lineWidth = 3.5; g.beginPath(); g.moveTo(sx - 4, 202 + dy); g.lineTo(sx + 16, 202 + dy); g.stroke();
+        g.strokeStyle = TOOLC.stahl; g.lineWidth = 3.5; g.beginPath(); g.moveTo(sx - 4, 202 + dy); g.lineTo(sx + 16, 202 + dy); g.stroke();
         g.lineWidth = 2.4; [-3, 2, 7, 13].forEach((ox) => { g.beginPath(); g.moveTo(sx + ox, 202 + dy); g.lineTo(sx + ox + 2, 224 + dy); g.stroke(); });
       } else {
-        g.fillStyle = P.metal; g.beginPath(); g.moveTo(sx - 4, 200 + dy); g.lineTo(sx + 16, 200 + dy); g.lineTo(sx + 15, 222 + dy); g.quadraticCurveTo(sx + 6, 228 + dy, sx - 3, 222 + dy); g.closePath(); g.fill();
+        g.fillStyle = TOOLC.stahl; g.beginPath(); g.moveTo(sx - 4, 200 + dy); g.lineTo(sx + 16, 200 + dy); g.lineTo(sx + 15, 222 + dy); g.quadraticCurveTo(sx + 6, 228 + dy, sx - 3, 222 + dy); g.closePath(); g.fill();
       }
       g.fillStyle = P.leatherD; g.beginPath(); g.ellipse(sx + 6, 229, 18, 4.5, 0, 0, Math.PI * 2); g.fill();
     } else if (c.pose === 'rake') {
       const o = [0, 0.5, 1, 0.5][Math.floor(Math.abs(c.f)) % 4], rx = cx + 26 + o * 18;
-      g.strokeStyle = P.leather; g.lineWidth = 3.8; g.lineCap = 'round';
+      g.strokeStyle = TOOLC.holz; g.lineWidth = 3.8; g.lineCap = 'round';
       g.beginPath(); g.moveTo(cx + 8, ty + 32); g.lineTo(rx, 224); g.stroke();
-      g.strokeStyle = P.metal; g.lineWidth = 4; g.beginPath(); g.moveTo(rx - 13, 224); g.lineTo(rx + 13, 224); g.stroke();
+      g.strokeStyle = TOOLC.zinken; g.lineWidth = 4; g.beginPath(); g.moveTo(rx - 13, 224); g.lineTo(rx + 13, 224); g.stroke();
       g.lineWidth = 2; for (let q = -11; q <= 11; q += 5.5) { g.beginPath(); g.moveTo(rx + q, 224); g.lineTo(rx + q - 1.5, 230); g.stroke(); }
     } else if (c.pose === 'reach' && c.tool === 'pick') {
       g.fillStyle = P.red; g.beginPath(); g.arc(cx + 22, ty - 26, 6.5, 0, Math.PI * 2); g.fill();

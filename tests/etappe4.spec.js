@@ -13,13 +13,13 @@ test('D3 Weltkarte zeigt alle geplanten Regionen in Landessprache und markiert W
   for (const name of ['Süddeutschland', 'Liguria', '東北', 'Ísland', 'New York', 'بلاد الشام', 'Kenya', 'കേരളം', 'Xochimilco', 'Aotearoa']) {
     expect(labels).toContain(name);
   }
-  // Ligurien (Etappe 5) und Japan (Etappe 6) sind spielbar, Island noch „In Arbeit“
-  await page.locator('.wkCard[data-wk="lig"]').click();
+  // Ligurien (Etappe 5) und Japan (Etappe 6) sind spielbar, Island ist geplant
+  await page.locator('.wkPin[data-wk="lig"] .wkLbl').click();
   await expect(page.locator('#wkGo')).toBeVisible();
-  await page.locator('.wkCard[data-wk="jp"]').click();
+  await page.locator('.wkPin[data-wk="jp"] .wkLbl').click();
   await expect(page.locator('#wkGo')).toBeVisible();
-  await page.locator('.wkCard[data-wk="is"]').click();
-  await expect(page.locator('.wkBadge.wip')).toContainText('In Arbeit');
+  await page.locator('.wkPin[data-wk="is"] .wkLbl').click();
+  await expect(page.locator('.wkBadge.geplant')).toContainText('Geplant');
   await expect(page.locator('#wkGo')).toHaveCount(0);
 });
 
@@ -35,11 +35,11 @@ test('R8 Naturbuch hat 4 Reiter und gliedert Ziele in Können / Garten / Region'
   expect(headings.some((h) => h.startsWith('Region'))).toBe(true);
 });
 
-test('A3 Deko-Katalog zeigt alle 4 Einträge und respektiert R8-Freischaltung', async ({ page }) => {
+test('A3 Deko-Katalog zeigt alle Einträge und respektiert R8-Freischaltung', async ({ page }) => {
   await gaertnern(page);
   await page.evaluate(() => window.__api.open('deko'));
-  await expect(page.locator('#dlgT')).toContainText('Deko-Katalog');
-  await expect(page.locator('.dekoCard')).toHaveCount(4);
+  await expect(page.locator('#dlgT')).toContainText('Gartenausstattung');
+  expect(await page.locator('.dekoCard').count()).toBeGreaterThanOrEqual(4);
   // Standardteile frei
   await expect(page.locator('[data-dk="plastikstuhl"]')).toBeEnabled();
   await expect(page.locator('[data-dk="holzbank"]')).toBeEnabled();

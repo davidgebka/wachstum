@@ -41,15 +41,15 @@ test('Überspringen bei der ersten Frage lässt die Planung, wie sie war', async
 test('Kamera: feste Iso-Ansicht in 90-Grad-Schritten', async ({ page }) => {
   const errors = await open(page);
   await cozy(page);
-  await page.click('#czR'); await page.waitForTimeout(700);
+  await page.click('#czR'); await page.waitForTimeout(700); // Start 225° (REG.view), eine Vierteldrehung weiter
   let cam = await page.evaluate(() => [window.__st.az, window.__st.el]);
-  expect(Math.round(cam[0])).toBe(135); expect(Math.round(cam[1])).toBe(30);
+  expect(Math.round(cam[0])).toBe(315); expect(Math.round(cam[1])).toBe(30);
   // Ziehen verschiebt nur, dreht nicht
   const box = await page.locator('#gl').boundingBox();
   await page.mouse.move(box.x + 300, box.y + 400); await page.mouse.down(); await page.mouse.move(box.x + 420, box.y + 460, { steps: 6 }); await page.mouse.up();
   await page.waitForTimeout(400);
   cam = await page.evaluate(() => [window.__st.az, window.__st.el]);
-  expect(Math.round(cam[0])).toBe(135); expect(Math.round(cam[1])).toBe(30);
+  expect(Math.round(cam[0])).toBe(315); expect(Math.round(cam[1])).toBe(30);
   expect(errors).toEqual([]);
 });
 
@@ -142,8 +142,7 @@ test('Editor: Reiter, gesperrte Hüte nur anprobieren, alter Spielstand bleibt g
   await page.click('.chrOpts [data-k=hair][data-v="6"]');
   await page.click('#chrTabs [data-v=kleid]');
   await page.click('.chrOpts [data-k=pattern][data-v=karo]');
-  await page.click('#chrTabs [data-v=extra]');
-  await page.click('.chrOpts [data-k=extra][data-v=brille]');
+  await page.click('.chrOpts [data-k=extra][data-v=sommersprossen]');
   await page.click('#chrView [data-v=walk]');
   await page.click('#chrUndo');
   await page.click('#dlg [data-x=close]');
@@ -178,10 +177,10 @@ test('Gesicht und Aufgabe passen zusammen, Kompost zeigt sofort Wirkung', async 
   await page.waitForTimeout(300);
   const card = page.locator('.czCard', { hasText: 'Hunger' }).first();
   await expect(card).toBeVisible();
-  const bed = (await card.innerText()).match(/Beet (\w+)/)[1];
+  const id = (await card.innerText()).match(/Beet (\w+)/)[1], bed = await page.evaluate((id) => window.__api.tx((o) => o.BEDS.find((b) => b.id === id).n), id);
   await reiter(page, 'garten'); // Beete mit Gesichtern stehen im Reiter „Garten“, die Aufgaben in „Heute“
-  const moods = () => page.evaluate((id) => [...document.querySelectorAll('.czBed')].find((b) => b.querySelector('b').textContent === 'Beet ' + id).querySelectorAll('svg.mood'), bed);
-  const labels = async () => page.evaluate((id) => [...[...document.querySelectorAll('.czBed')].find((b) => b.querySelector('b').textContent === 'Beet ' + id).querySelectorAll('svg.mood')].map((s) => s.getAttribute('aria-label')), bed);
+  const moods = () => page.evaluate((id) => document.querySelector('.czBed[data-bed="' + id + '"]').querySelectorAll('svg.mood'), bed);
+  const labels = async () => page.evaluate((id) => [...document.querySelector('.czBed[data-bed="' + id + '"]').querySelectorAll('svg.mood')].map((s) => s.getAttribute('aria-label')), bed);
   expect(await labels()).toContain('hungrig');
   await reiter(page, 'heute');
   await card.locator('.czGo').click();

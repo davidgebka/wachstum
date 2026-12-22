@@ -80,6 +80,7 @@ REGDEF.lig = (S) => ({
     },
     kit: { wall: 'stein', roof: 'sattel', cover: 'ziegel', door: 'einfach', win: 'gross', col: { wall: '#f0c49b', roof: '#d45c2a', door: '#3d6597', frame: '#3d6597' } }
   },
+  view: { az: 135 }, // Startkamera: Blickrichtung mit freier Sicht auf die Beete
   edge: 'keine',
   house: {
     kind: 'lig', terraceY: 0.34, terraceD: 1.70

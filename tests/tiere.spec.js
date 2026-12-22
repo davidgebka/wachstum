@@ -77,8 +77,8 @@ test('Tiere sind gezeichnet und zu sehen, die Katze lässt sich über ihr Menü 
   expect(f.birds.filter((b) => !b.endsWith('-')).length).toBeGreaterThan(1);
   // warten, bis sie sitzt oder schläft, dann antippen
   await page.waitForFunction(() => ['sit', 'sleep'].includes(window.__api.fauna().cat.st), null, { timeout: 30000 });
-  await page.evaluate(() => { const c = window.__api.fauna().cat; window.__anim({ tx: c.x, tz: c.z }); });
-  await page.waitForTimeout(150);
+  await page.evaluate(() => { const c = window.__api.fauna().cat; window.__anim({ tx: c.x, tz: c.z, az: 135 }); }); // von dort verdeckt kein Komposthaufen sie
+  await page.waitForTimeout(700);
   await tapAt(page, await page.evaluate(() => window.__api.faunaAt('cat')));
   // Antippen öffnet das Katzenmenü (Willy ist verschmust)
   await expect(page.locator('#objMenu')).toContainText('Willy');

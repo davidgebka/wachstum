@@ -29,7 +29,7 @@ Grundsatz (**E6**): **erst Fixes, dann Tutorial, dann Stil, dann Weltkarte, dann
 | **4** | ✅ Erledigt | **D3 Weltkarte & „Meine Gärten“**, **R8** (Freischaltung, Herkunft, Ziel-Arten, Naturbuch), **A3 Deko-Katalog** | Umgesetzt als **`v0.21`** (21.12., `12c-frei.js`, `85m-deko.js`, `85n-weltkarte.js`, `88c-naturbuch.js`) |
 | **5** | ✅ Erledigt | **Ligurien** als volles Paket (inkl. B1 R4b/R4c/Zisterne, Imperia, italienische Sprechblasen, Mokka-Pause, 9 Rezepte, Deko) | Umgesetzt als **`v0.22`–`v0.25`** (21.12., auf Weltkarte spielbar) |
 | **6** | ✅ Erledigt | **Japan (Tōhoku)** als volles Paket, dazu regionale Musik/Vogelrufe, UI v2, Bug-Batch 1 & 2, basis20-Palette | Umgesetzt als **`v0.26`–`v0.28`** (21.12.) |
-| **F** | ⏭️ **Als Nächstes** | **Fundament & Sammlung** (37 Punkte vom 22.12.): F0 Bugs → F1 Regelwerk → F2 Maßstab/Raster → F3 Palette → F4 Kataloge → F5 Ligurien/Japan nachschärfen ∥ F6 Mechanik-Tiefe → F7 UI-Runde | Abschnitt „Etappe F“ unten, Entscheidungen **E20–E24** |
+| **F** | ⏭️ **Als Nächstes: F1** | **Fundament & Sammlung** (37 Punkte vom 22.12.): F0 Bugs ✅ (`v0.29`) → F1 Regelwerk → F2 Maßstab/Raster → F3 Palette → F4 Kataloge → F5 Ligurien/Japan nachschärfen ∥ F6 Mechanik-Tiefe → F7 UI-Runde | Abschnitt „Etappe F“ unten, Entscheidungen **E20–E24** |
 | **7** | ⏳ Offen (nach F) | **Island** (Innenraum / Gewächshaus) → Veröffentlichung | Neue Technik: Klima unter Dach, Erdwärme, Kunstlicht |
 | **8** | ⏳ Offen | **New York, Community Garden** (1970er) | Form (Szenario vs. Region) vor Start klären |
 | **9** | ⏳ Offen | **Levante, Klostergarten** (Mittelalter) | Syrisch-orthodoxes Kloster; Dossier vorhanden (`docs/regionen/levante.txt`) |
@@ -56,7 +56,7 @@ Die Simulation einer Region (Klima, Kulturen, Tiere) hängt nicht am Stil. Sie k
 
 ```mermaid
 flowchart LR
-  F0["F0 Bugs"] --> F1["F1 Regelwerk"]
+  F0["F0 Bugs ✅"] --> F1["F1 Regelwerk"]
   F1 --> F2["F2 Maßstab & Raster"]
   F2 --> F3["F3 Palettensystem"]
   F3 --> F4["F4 Kataloge"]
@@ -67,7 +67,8 @@ flowchart LR
   F7 --> E7["Etappe 7 Island"]
 ```
 
-### F0 – Bugs, die das Spielen stören (klein, sofort)
+### F0 – Bugs, die das Spielen stören (klein, sofort) ✅ erledigt als `v0.29` (22.12.)
+Je Punkt ein Test in `tests/f0.spec.js`. Regionsfelder neu: `REG.view.az` (Startkamera), `REG.ground.noLawn` schaltet Wiese und Mähen ab. Werkzeugfarben: `TOOLC` in `64-figur.js`. Sitzhöhen: `SEATH` in `91b-rast.js`, nach F2 nachjustieren. #32 bleibt vorläufig, das Konzept kommt in F7.
 | # | Punkt | Lösungsrichtung |
 |---|---|---|
 | 25 | Modus-Umschalter: im Zuschauen-Modus bleibt „Gärtnern“ markiert | Markierung an den echten Moduszustand binden |

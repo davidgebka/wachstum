@@ -196,7 +196,7 @@ test('Planung: Baum pflanzen ist im Garten sichtbar und führt zur Platzwahl', a
 // die Figur kann gerade vor dem Objekt stehen: bis zu dreimal antippen, bis das Menü den Text zeigt
 // Figur, Hund und Vögel laufen herum; steht eines davor, gewinnt es zu Recht (was man sieht, gewinnt). Deshalb mehrere Versuche um die Stelle.
 const TAPOFF = [[0, 0], [0.12, -0.1], [-0.12, 0.1], [0.2, 0.08], [-0.08, -0.18], [0, 0]];
-const tapFor = async (page, x, z, y, txt) => { for (let i = 0; i < TAPOFF.length; i++) { await tapAt(page, x + TAPOFF[i][0], z + TAPOFF[i][1], y); await page.waitForTimeout(150); const t = await page.locator('#objMenu').innerText().catch(() => ''); if (await page.locator('#objMenu').isVisible() && t.includes(txt)) return; await page.waitForTimeout(500); } };
+const tapFor = async (page, x, z, y, txt) => { for (let i = 0; i < TAPOFF.length; i++) { await tapAt(page, x + TAPOFF[i][0], z + TAPOFF[i][1], y); await page.waitForTimeout(150); const m = page.locator('#objMenu'), t = (await m.isVisible()) ? await m.innerText().catch(() => '') : ''; if (await page.locator('#objMenu').isVisible() && t.includes(txt)) return; await page.waitForTimeout(500); } };
 const tapAt = async (page, x, z, y) => { const xy = await page.evaluate(([x, z, y]) => window.__api.xyOf(x, z, y), [x, z, y]); await page.mouse.click(xy.x, xy.y); };
 test('Komposthaufen, Regentonne und Schuppen öffnen ein Menü mit Handgriffen', async ({ page }) => {
   const errors = await startTake(page);
@@ -211,7 +211,8 @@ test('Komposthaufen, Regentonne und Schuppen öffnen ein Menü mit Handgriffen',
   await page.click('#objMenu [data-o=turn]');
   expect(await page.evaluate(() => window.__api.tx((o) => o.ACTS.some((e) => e.t === 'turn' && e.y === window.__st.year)))).toBe(true);
   await expect(page.locator('#objMenu')).toBeHidden();
-  // Regentonne: Füllstand und zweite Tonne
+  // Regentonne: Füllstand und zweite Tonne. Sie steht hinter dem Schuppen, also den Garten erst drehen
+  await page.click('#czR'); await page.waitForTimeout(800); await page.click('#czR'); await page.waitForTimeout(800);
   await tapFor(page, g.shed.x + 0.82, g.shed.z + 0.1, 0.6, 'Regentonne');
   await expect(page.locator('#objMenu')).toContainText(/Regentonne/);
   await expect(page.locator('#objMenu')).toContainText(/von \d+ l/);

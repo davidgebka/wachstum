@@ -28,23 +28,32 @@ const grassApply = (w, l, h0) => {
   if (w === 'lawn') { CMD.act('grass', 'lawn', { l }); grassLawn = [absDay(), Math.min(1, l / 30)]; MEAD.ovDirty = true; txt = h0 > 0.7 ? 'Liegen gelassen. Lange Halme verfilzen und lassen den Rasen vergilben: beim nächsten Mal früher mähen.' : 'Liegen gelassen: Mulchmähen gibt dem Rasen die Nährstoffe zurück.'; }
   toast(txt); renderPanel();
 };
+// Beste Wahl ohne Nachfragen: trockenstes Beet, sonst Baumscheibe, sonst Kompost
+const grassBest = (o) => (o.bed ? 'bed' : o.tree ? 'tree' : 'heap');
+const GRASSCD = 12; // Sekunden, bis die beste Wahl von allein gilt
 // am Ende des Mähens (91-leben.js und Schnellmähen in 93-wiese.js)
 const grassDone = (h0) => {
   const l = grassLitres(h0); if (l < 4) return;
   if (st.grass) { grassApply(st.grass.t, l, h0); return; }
-  const d = today(), o = grassOpts(d); holdTime();
-  const btn = (w, t, s) => '<button data-gw="' + w + '"><b>' + t + '</b><span>' + s + '</span></button>';
+  const d = today(), o = grassOpts(d), best = grassBest(o); holdTime();
+  const btn = (w, t, s) => '<button data-gw="' + w + '"' + (w === best ? ' class="best"' : '') + '><b>' + t + '</b><span>' + s + '</span></button>';
   modal('<div class="kicker">Gemäht</div><h2 id="dlgT">' + l + ' l Grasschnitt: wohin damit?</h2><div class="tourPick grassPick">'
     + btn('heap', 'Auf den Kompost', 'Rohmaterial für die Rotte, viel Stickstoff. Dünn verteilen.')
     + (o.bed ? btn('bed', 'Als Mulch auf Beet ' + o.bed.id, 'Beet ' + o.bed.id + ' ist am trockensten. Hält vier Wochen Feuchte, gibt Stickstoff.') : '')
     + (o.tree ? btn('tree', 'Auf die Baumscheibe', OBST[o.tree.art].baum + ': weniger Gras am Stamm, mehr Wasser für den Baum.') : '')
     + btn('lawn', 'Liegen lassen', h0 > 0.7 ? 'Die Wiese war hoch: lange Halme verfilzen.' : 'Kurzer Schnitt düngt den Rasen.')
-    + '</div><label class="grassMem"><input type="checkbox" id="grassMem"> Merken, nicht mehr fragen</label>', (el) => {
+    + '</div><label class="grassMem"><input type="checkbox" id="grassMem"> Merken, nicht mehr fragen</label><div class="note grassCd" id="grassCd" role="timer"></div>', (el) => {
+    // Countdown: ohne Antwort gilt die beste Wahl. Wer „Merken“ antippt, überlegt noch: dann wartet der Dialog.
+    let left = GRASSCD; const cd = el.querySelector('#grassCd');
+    const show = () => { cd.textContent = 'Ohne Antwort in ' + left + ' s: ' + (best === 'bed' ? 'als Mulch auf Beet ' + o.bed.id : GRASSW[best]) + '.'; };
+    const stop = () => { clearInterval(tm); cd.textContent = ''; };
+    const tm = setInterval(() => { if (!dlg.open || !cd.isConnected) { clearInterval(tm); return; } if (document.hidden) return; left--; if (left > 0) { show(); return; } stop(); dlg.close(); grassApply(best, l, h0); }, 1000);
+    show(); el.querySelector('#grassMem').onchange = stop;
     el.querySelectorAll('[data-gw]').forEach((b) => { b.onclick = () => { const w = b.dataset.gw; if ($('#grassMem').checked) { st.grass = { t: w }; save(); } dlg.close(); grassApply(w, l, h0); }; });
   });
 };
 // Menüs: gemerkte Wahl anzeigen und ändern
-const grassPrefAct = () => (st.grass ? [['grassPref', 'Grasschnitt: ' + GRASSW[st.grass.t] + ' (gemerkt) · ändern', true]] : []);
+const grassPrefAct = () => (st.grass && hasLawn() ? [['grassPref', 'Grasschnitt: ' + GRASSW[st.grass.t] + ' (gemerkt) · ändern', true]] : []);
 const grassActs = (k) => grassPrefAct();
 const shedActs = () => grassPrefAct();
 OBJRUN.grassPref = () => { st.grass = null; save(); toast('Nach dem nächsten Mähen fragt die Figur wieder, wohin der Grasschnitt soll.'); };

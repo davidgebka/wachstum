@@ -27,14 +27,12 @@ test('Drei Stufen: Umschalter, Abbildung auf Modus und Zuschauen, Modelldaten bl
   await page.click('#modeSeg [data-m=cozy]');
   expect(await page.evaluate(() => [window.__st.mode, window.__st.watch, window.__api.stufe()])).toEqual(['cozy', false, 'cozy']);
   expect(await pressed()).toEqual(['cozy']);
-  await page.click('#modeSeg [data-m=watch]');
-  expect(await page.evaluate(() => [window.__st.mode, window.__st.watch, window.__api.stufe()])).toEqual(['cozy', true, 'watch']);
-  expect(await pressed()).toEqual(['watch']);
-  // Rückkehr auf Gärtnern führt dieselbe Achse nach; im Zuschauen-Modus schaltet die Pille über dem Garten
-  await stufe(page, 'cozy');
+  // In Zuschauen arbeitet die Figur von selbst und ändert so den Garten. Hier geht es nur um das Umschalten:
+  // hin und zurück ohne ein Bild dazwischen, damit sie nichts anfängt. Rückkehr über die Pille über dem Garten.
+  const hinUndZurueck = (ziel) => page.evaluate((z) => { document.querySelector('#modeSeg [data-m=watch]').click(); const r = [window.__st.mode, window.__st.watch, window.__api.stufe(), ...[...document.querySelectorAll('#modeSeg button')].filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.dataset.m)]; document.querySelector('#watchPill [data-wm=' + z + ']').click(); return r; }, ziel);
+  expect(await hinUndZurueck('cozy')).toEqual(['cozy', true, 'watch', 'watch']);
   expect(await page.evaluate(() => window.__api.stufe())).toBe('cozy'); expect(await pressed()).toEqual(['cozy']);
-  await page.click('#modeSeg [data-m=watch]');
-  await stufe(page, 'plan');
+  await hinUndZurueck('plan');
   expect(await page.evaluate(() => [window.__st.mode, window.__st.watch, window.__api.stufe()])).toEqual(['plan', false, 'plan']);
   // nur Ansicht: Modelldaten und Simulation sind nach allen Wechseln dieselben
   expect(await page.evaluate(() => [window.__api.modelData(), window.__api.simHash()])).toEqual(d0);
@@ -68,6 +66,7 @@ test('Drei Stufen: die Stufe gilt im Profil, also auch in einer zweiten Region',
   expect(await page.evaluate(() => window.__api.pkg().k)).toBe('lig');
   expect(await page.evaluate(() => window.__api.stufe())).toBe('watch');
   await expect(page.locator('#modeSeg [data-m=watch]')).toHaveAttribute('aria-pressed', 'true');
+  await page.click('#riOk'); // Begrüßung beim ersten Besuch der Region
   // und umgekehrt: in der zweiten Region gewählt, gilt es auch im Süden
   await stufe(page, 'plan');
   await page.evaluate(() => { window.__api.save(); window.__api.switchRegion('sued'); });

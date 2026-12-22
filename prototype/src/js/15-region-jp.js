@@ -109,6 +109,7 @@ REGDEF.jp = (S) => ({
     },
     kit: { wall: 'holz', roof: 'sattel', cover: 'kawara', door: 'einfach', win: 'klein', col: { wall: '#b8784e', roof: '#3d6597', door: '#b8784e', frame: '#f5ebd2' } }
   },
+  view: { az: 225 }, // Startkamera: Blickrichtung mit freier Sicht auf die Beete
   edge: 'keine',
   house: {
     x: 0, w: 4.6, d: 1.55, porchD: 0.9, porchY: 0.24

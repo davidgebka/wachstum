@@ -59,19 +59,20 @@ const awayReport = (d0, d1, got) => {
   if (probU.length) row('!', UIC.warnung, '<span class="warn">' + probU.join('<br>') + '</span>');
   const tk = openTasks(d1);
   if (tk.length) row('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="' + UIC.weiss + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>', UIC.schnecke, 'Jetzt zu tun: ' + tk.slice(0, 3).map((t) => t.t).join(' · '));
-  return '<div class="kicker">' + fmt(d0) + ' bis ' + fmt(d1) + ' · ' + (d1 - d0) + ' Tage</div><h2 id="awayT">Während du weg warst</h2><div class="rows">' + rows.join('') + '</div><button class="btn" id="awayOk" autofocus>Weiter gärtnern</button>';
+  return '<div class="kicker">' + fmt(d0) + ' bis ' + fmt(d1) + ' · ' + (d1 - d0) + ' Tage</div><h2 id="awayT">Während du weg warst</h2><div class="rows">' + rows.join('') + '</div><button class="btn" id="awayOk">Weiter gärtnern</button>';
 };
 const awayDlg = $('#away');
 // nb: echte Abwesenheit. Im Cozy-Modus erntet dann die Nachbarin, was sonst verdorben wäre (nur Vorratskorb, keine Rechnung)
 const showAway = (d0, nb) => {
-  const d1 = Math.floor(st.day); if (d1 - Math.floor(d0) < 1 || !awayDlg.showModal) return;
+  const d1 = Math.floor(st.day); if (d1 - Math.floor(d0) < 1 || !awayDlg.show) return;
   const got = nb && isCozy() ? nbPick(Math.floor(d0), d1) : null;
   $('#awayIn').innerHTML = awayReport(d0, d1, got); dlgHead($('#awayIn'));
   $('#awayOk').onclick = () => awayDlg.close();
-  if (!awayDlg.open) awayDlg.showModal();
+  if (!awayDlg.open) awayDlg.show(); // nicht modal: Garten, Leiste und Zeit bleiben bedienbar
 };
 awayDlg.addEventListener('close', () => { st.seen = Math.floor(st.day); save(); });
-awayDlg.addEventListener('click', (e) => { if (e.target === awayDlg || (e.target.closest && e.target.closest('[data-x="close"]'))) awayDlg.close(); });
+awayDlg.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-x="close"]')) awayDlg.close(); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && awayDlg.open && !dlg.open) awayDlg.close(); });
 $('#doAway').onclick = () => { if (st.seen > st.day) st.seen = Math.max(NSTART, Math.floor(st.day) - 7); showAway(Math.min(st.seen, Math.floor(st.day) - 7)); };
 let hiddenAt = 0;
 document.addEventListener('visibilitychange', () => {

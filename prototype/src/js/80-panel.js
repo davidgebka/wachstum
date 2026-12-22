@@ -185,6 +185,8 @@ const renderGarden = (d) => {
   // Tab „Heute“ (Standard): Aufgaben + Wetterbericht + Jahresabschluss
   const tasks = tasksAt(d);
   h += '<h3>Aufgaben diese Woche</h3>' + (tasks.length ? '<ul class="tasks">' + tasks.map((t) => '<li' + (t.done ? ' class="done"' : '') + '><button class="tick" data-act="taskDone" data-k="' + esc(t.key) + '" data-t="' + esc(t.t) + '" data-b="' + (t.bs ? t.bs.join(',') : t.b >= 0 && BEDS[t.b] ? BEDS[t.b].id : '') + '" data-a="' + (t.act || '') + '" data-tr="' + (t.tr || '') + '" aria-pressed="' + t.done + '" aria-label="' + (t.done ? 'Erledigt, zurücknehmen: ' : 'Als erledigt abhaken: ') + esc(t.t) + '"></button><span style="flex:1' + (t.n && !t.done ? ';color:var(--acc-ink);font-weight:700' : '') + '">' + t.t + '</span><em>' + (t.pre ? 'Fensterbank' : t.tr && treeById(t.tr) ? treeShort(treeById(t.tr)) : t.bs && t.bs.length > 1 ? 'Beet ' + t.bs.join(', ') : t.b < 0 ? 'Garten' : 'Beet ' + BEDS[t.b].id) + '</em></li>').join('') + '</ul>' : '<div class="note">Nichts Dringendes. Zeit für eine Tasse Tee im Garten.</div>');
+  // Dieselben Handgriffe wie in Gärtnern (B3): die Stufen unterscheiden sich in der Tiefe, nicht darin, was geht
+  h += '<div class="btnrow"><button class="btn ghost" data-act="czRund"' + (rgList(d).length ? '' : ' disabled') + '>Rundgang</button><button class="btn ghost" data-act="czWish">Wünsche</button>' + (hasLawn() ? '<button class="btn ghost" data-act="czMow">Rasen mähen</button>' : '') + '</div>';
   h += fcStrip(d);
   if (d >= seas('jahrAbschlussVon')) h += actRow('Gartenjahr abschließen', 'Bilanz ziehen und das Jahr ' + (st.year + 1) + ' planen. Der Boden merkt sich Stickstoff und Fruchtfolge.', 'nextYear', 'Nächstes Jahr');
   return h;

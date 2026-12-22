@@ -51,7 +51,7 @@ const bauenItems = () => {
     ].filter(Boolean)],
     ['Möbel & Deko', [
       ['Gartenausstattung öffnen', 'Pflanzkübel, Brunnen, Sitzplätze & Tische aufstellen', run(() => dekoDialog())],
-      cz && MEAD.mesh && !FIG.mow ? ['Rasen mähen', 'Frischer Schnitt für Wiese und Kompost', run(() => { startMow(); })] : null
+      hasLawn() && !FIG.mow ? ['Rasen mähen', 'Frischer Schnitt für Wiese und Kompost', run(() => { startMow(); })] : null
     ].filter(Boolean)]
   ];
 };

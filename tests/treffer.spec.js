@@ -187,7 +187,7 @@ test.describe('Handy', () => {
   test.use({ viewport: { width: 412, height: 839 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2.6 });
   test('C8: Doppeltipp wählt die Zelle und löst keinen Browser-Zoom aus', async ({ page }) => {
     const errors = await open(page);
-    await page.evaluate(() => window.__api.focus(0, 12));
+    await page.evaluate(() => { window.__st.az = 45; window.__api.focus(0, 12); }); // von Norden ist Feld 30 frei zu sehen
     await page.waitForTimeout(1200);
     // die Fläche der Szene nimmt Berührungen selbst entgegen (kein Doppeltipp-Zoom, kein Scrollen)
     const ta = await page.evaluate(() => { const o = []; for (let e = document.querySelector('#gl'); e; e = e.parentElement) o.push(getComputedStyle(e).touchAction); return o; });

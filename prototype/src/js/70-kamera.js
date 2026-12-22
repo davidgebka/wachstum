@@ -89,6 +89,8 @@ const hitAt = (x, y) => {
   const pc = pickAt(x, y); if (pc) out.push({ k: pc.plant ? 'pflanze' : 'beet', ref: pc.c, dist: pc.d });
   if (!st.brush) { const t = pickTree(x, y); if (t) out.push({ k: 'baum', ref: t.id, dist: t.d }); }
   if (st.lvl === 'garden' && !st.brush && !st.gedit) { const o = objPick(x, y, true); if (o) out.push({ k: o.k === 'fig' ? 'figur' : 'obj', ref: o, dist: o.d }); }
+  // Die Figur lässt sich in Gärtnern auch in der Beetansicht antippen (dort bleibt man nach dem Gießen oft stehen)
+  else if (isCozy() && !st.brush && !st.gedit) { const o = objPick(x, y, true); if (o && o.k === 'fig') out.push({ k: 'figur', ref: o, dist: o.d }); }
   const tl = faunaG.visible && !st.roots ? tapList() : [];
   tl.forEach((e) => {
     const [m, cy, size] = e, h = rayHit(rc, m); if (h) { out.push({ k: 'tier', ref: e, dist: h.distance - 0.002 }); return; }

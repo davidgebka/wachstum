@@ -7,6 +7,18 @@ const NATIV_PUP_AN = !!(STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].puppeNa
 const CW = 200, CH = 240; // etwas breiter als die Figur, damit Krempe und Gießkanne Platz haben
 const shade = (hex, k) => { const n = parseInt(hex.slice(1), 16), f = (v) => Math.max(0, Math.min(255, Math.round(v * k))); return 'rgb(' + f(n >> 16) + ',' + f((n >> 8) & 255) + ',' + f(n & 255) + ')'; };
 // Farben der Wetterkleidung
+// Werkzeugfarben: eine Quelle für getragen, abgestellt und in Arbeit (Pixel-Figur, Papierpuppe und Leiter), je Region
+const TOOLC = Object.assign({ holz: FIGC.holz, holzD: FIGC.holzD, stahl: FIGC.stahl, zinken: FIGC.stahl, kanne: FIGC.kanne, kanneRand: FIGC.kanneRand, kanneHenkel: FIGC.kanneHenkel, schlauch: FIGC.schlauch, duese: FIGC.duese }, {
+  jp: { holz: '#9c8a54', holzD: '#6b5e36', stahl: '#4a5458', zinken: '#b09a58', kanne: '#4b7fa3', kanneRand: '#365f7a', kanneHenkel: '#365f7a', schlauch: '#4f7a8c' },
+  lig: { holz: '#8c6a48', holzD: '#634930', stahl: '#6e706c', zinken: '#6e706c', kanne: '#b86c43', kanneRand: '#8c4e2e', kanneHenkel: '#8c4e2e', schlauch: '#4c6e52' }
+}[REGK] || {});
+// Gießkanne: linke obere Ecke bei x, y; dieselbe Zeichnung beim Tragen und beim Gießen
+const drawKanne = (g, x, y) => {
+  const rr = (x, y, w, h, r, col) => { g.fillStyle = col; g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.fill(); };
+  g.lineCap = 'round'; g.strokeStyle = TOOLC.kanneHenkel; g.lineWidth = 3.5; g.beginPath(); g.arc(x + 15, y + 2, 10, Math.PI, 0); g.stroke();
+  g.strokeStyle = TOOLC.kanne; g.lineWidth = 5; g.beginPath(); g.moveTo(x + 26, y + 12); g.lineTo(x + 42, y - 2); g.stroke();
+  rr(x, y, 30, 24, 6, TOOLC.kanne); rr(x, y, 30, 6, 3, TOOLC.kanneRand);
+};
 const COATC = FIGC.mantel, GLOVEC = FIGC.handschuh, SCARFC = FIGC.schal;
 // wie stark das Haar den Hut weitet
 const HATFIT = { kurz: 1, bob: 1.04, lang: 1.03, zopf: 1, locken: 1.12, dutt: 1, glatze: 0.96, scheitel: 1.01, pony: 1.03, pferdeschwanz: 1.02 };
@@ -17,7 +29,7 @@ const HATFIT = { kurz: 1, bob: 1.04, lang: 1.03, zopf: 1, locken: 1.12, dutt: 1,
 // dig: Spaten oder Grabgabel (ex.tool), der Fuß drückt; rake: Rechen hin und her; climb/reach: auf der Leiter (von hinten)
 // Werkzeug in der Hand beim Arbeiten (im selben Bild wie die Figur, damit Hand und Stiel zusammenpassen)
 const workTool = (g, pose, f, hb, hf, tool, by) => {
-  const wood = FIGC.holz, woodD = FIGC.holzD, steel = FIGC.stahl, soil = FIGC.erde, soilL = FIGC.erdeH, gy = 228;
+  const wood = TOOLC.holz, woodD = TOOLC.holzD, steel = TOOLC.stahl, soil = FIGC.erde, soilL = FIGC.erdeH, gy = 228;
   const line = (x0, y0, x1, y1, w, col) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); };
   const blob = (x, y, rx, ry, col) => { g.fillStyle = col; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fill(); };
   if (pose === 'dig') {
@@ -35,7 +47,7 @@ const workTool = (g, pose, f, hb, hf, tool, by) => {
   } else if (pose === 'rake') {
     const o = [0, 0.5, 1, 0.5][f], H = [128 + 30 * o, 226], dx = H[0] - hb[0], dy = H[1] - hb[1];
     line(hb[0] - dx * 0.08, hb[1] - dy * 0.08, H[0], H[1], 4.5, wood);
-    line(H[0] - 17, H[1], H[0] + 17, H[1], 5, steel); for (let q = -15; q <= 15; q += 6) line(H[0] + q, H[1], H[0] + q - 2, H[1] + 8, 2.2, steel);
+    line(H[0] - 17, H[1], H[0] + 17, H[1], 5, TOOLC.zinken); for (let q = -15; q <= 15; q += 6) line(H[0] + q, H[1], H[0] + q - 2, H[1] + 8, 2.2, TOOLC.zinken);
     // Spur und ein paar Blätter/Krümel vor dem Rechen
     g.fillStyle = FIGC.rechenSpur; g.fillRect(122, gy + 3, H[0] - 122 + 14, 4);
     [[0, FIGC.krumeGelb], [1, FIGC.krumeGruen], [2, FIGC.krumeBraun]].forEach(([k, c]) => blob(H[0] + 20 + k * 6 - o * 4, gy + 4 - (k % 2) * 3, 3.2, 2, c));
@@ -291,8 +303,8 @@ const drawChr = (g, ch, pose, f, back, blink, ex) => {
   if (dig || rake) { workTool(g, pose, f, handB, hand, ex.tool, by); if (stepLeg) stepLeg(); }
   if (reach && ex.tool === 'pick') { circ(hand[0] + 2, hand[1] - 10, 8, FIGC.pflueckApfel); g.strokeStyle = FIGC.stiel; g.lineWidth = 1.6; g.beginPath(); g.moveTo(hand[0] + 2, hand[1] - 15); g.lineTo(hand[0] + 5, hand[1] - 22); g.stroke(); }
   if (reach && ex.tool !== 'pick') { g.strokeStyle = FIGC.leiterStange; g.lineWidth = 4; const o = f % 2 ? 7 : 0; g.beginPath(); g.moveTo(hand[0] - 4, hand[1] - 6); g.lineTo(hand[0] - 8 - o, hand[1] - 28); g.moveTo(hand[0] + 4, hand[1] - 6); g.lineTo(hand[0] + 8 + o, hand[1] - 28); g.stroke(); g.strokeStyle = FIGC.leiterSprosse; g.lineWidth = 3; g.beginPath(); g.arc(hand[0] - 5, hand[1] + 2, 4, 0, 7); g.arc(hand[0] + 5, hand[1] + 2, 4, 0, 7); g.stroke(); }
-  if (pose === 'water' && ex.tool === 'hose') { const [hx, hy2] = hand; g.strokeStyle = FIGC.schlauch; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); g.moveTo(hx + 2, hy2 + 2); g.quadraticCurveTo(hx - 30, hy2 + 40, hx - 70, CH - 12); g.stroke(); rr(hx - 2, hy2 - 5, 20, 9, 3, FIGC.duese); g.fillStyle = FIGC.wasserTropfen; for (let q = 0; q < 9; q++) { const k = (q * 7 + f * 5) % 63; g.beginPath(); g.arc(hx + 22 + k * 0.6, hy2 - 4 + k * 0.03 * k, 2.2 - k * 0.015, 0, 7); g.fill(); } }
-  else if (pose === 'water') { const [hx, hy2] = hand; rr(hx - 4, hy2 - 6, 30, 24, 6, FIGC.kanne); rr(hx - 4, hy2 - 6, 30, 6, 3, FIGC.kanneRand); g.strokeStyle = FIGC.kanne; g.lineWidth = 5; g.beginPath(); g.moveTo(hx + 24, hy2); g.lineTo(hx + 40, hy2 - 12); g.stroke(); g.fillStyle = FIGC.wasserTropfen; for (let q = 0; q < 6; q++) { const k = (q * 8 + f * 4) % 48; g.beginPath(); g.arc(hx + 42 + k * 0.28 + (q % 2) * 2, hy2 - 6 + k * 1.4, 2.4 - k * 0.02, 0, 7); g.fill(); }
+  if (pose === 'water' && ex.tool === 'hose') { const [hx, hy2] = hand; g.strokeStyle = TOOLC.schlauch; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); g.moveTo(hx + 2, hy2 + 2); g.quadraticCurveTo(hx - 30, hy2 + 40, hx - 70, CH - 12); g.stroke(); rr(hx - 2, hy2 - 5, 20, 9, 3, TOOLC.duese); g.fillStyle = FIGC.wasserTropfen; for (let q = 0; q < 9; q++) { const k = (q * 7 + f * 5) % 63; g.beginPath(); g.arc(hx + 22 + k * 0.6, hy2 - 4 + k * 0.03 * k, 2.2 - k * 0.015, 0, 7); g.fill(); } }
+  else if (pose === 'water') { const [hx, hy2] = hand; drawKanne(g, hx - 4, hy2 - 6); g.fillStyle = FIGC.wasserTropfen; for (let q = 0; q < 6; q++) { const k = (q * 8 + f * 4) % 48; g.beginPath(); g.arc(hx + 42 + k * 0.28 + (q % 2) * 2, hy2 - 6 + k * 1.4, 2.4 - k * 0.02, 0, 7); g.fill(); }
     g.strokeStyle = FIGC.wasserStrahl; g.lineWidth = 1.6; const sy = hy2 + 62; if (sy < 236) [-1, 1].forEach((d) => { g.beginPath(); g.arc(hx + 58 + d * (5 + f), Math.min(234, sy), 3, Math.PI, Math.PI * 1.9); g.stroke(); }); }
   if (pose === 'basket') { const yb = ty + 52; g.strokeStyle = FIGC.korbHenkel; g.lineWidth = 4; g.beginPath(); g.arc(cx, yb, 20, Math.PI, 0); g.stroke(); circ(cx - 10, yb - 2, 7, FIGC.korbApfel); circ(cx + 6, yb - 4, 7, FIGC.korbBirne); rr(cx - 26, yb, 52, 26, 8, FIGC.korb); g.fillStyle = FIGC.korbBand; g.fillRect(cx - 26, yb + 9, 52, 3); g.fillRect(cx - 26, yb + 17, 52, 3); }
   // Kopf
@@ -374,10 +386,7 @@ const drawTool = (g, k, m) => {
   g.save(); g.translate((CW - 160) / 2, 0); const cx = 80, lean = m === 'lean';
   const line = (x0, y0, x1, y1, w, col) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); };
   const rr = (x, y, w, h, r, col) => { g.fillStyle = col; g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.fill(); };
-  const rk = typeof REGK !== 'undefined' ? REGK : 'sued';
-  const wood = rk === 'jp' ? '#9c8a54' : rk === 'lig' ? '#8c6a48' : FIGC.holz;
-  const woodD = rk === 'jp' ? '#6b5e36' : rk === 'lig' ? '#634930' : FIGC.holzD;
-  const steel = rk === 'jp' ? '#4a5458' : rk === 'lig' ? '#6e706c' : FIGC.stahl;
+  const rk = REGK, wood = TOOLC.holz, woodD = TOOLC.holzD, steel = TOOLC.stahl;
   if (k === 'leiter') {
     const [a, b] = lean ? [[cx + 50, 40], [cx + 54, 230]] : [[cx - 64, 62], [cx + 60, 150]], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy), nx = -dy / L * 14, ny = dx / L * 14;
     for (let q = 14; q < L - 6; q += 20) { const x = a[0] + dx * q / L, y = a[1] + dy * q / L; line(x, y, x + nx, y + ny, 4, woodD); }
@@ -388,7 +397,7 @@ const drawTool = (g, k, m) => {
     if (k === 'spaten') rr(x - 9, y0 + 124, 18, rk === 'jp' ? 26 : 30, 4, steel); else { rr(x - 10, y0 + 124, 20, 6, 2, steel); [-8, -3, 3, 8].forEach((o) => line(x + o, y0 + 128, x + o, y0 + 152, 2.6, steel)); }
   } else if (k === 'rechen') {
     const [a, b] = lean ? [[cx + 60, 70], [cx + 60, 216]] : [[cx + 14, 60], [cx + 48, 214]];
-    const toothC = rk === 'jp' ? '#b09a58' : steel;
+    const toothC = TOOLC.zinken;
     line(a[0], a[1], b[0], b[1], 4.5, wood); line(b[0] - 17, b[1], b[0] + 17, b[1], 5, toothC); for (let o = -15; o <= 15; o += 6) line(b[0] + o, b[1], b[0] + o, b[1] + (rk === 'jp' ? 14 : 10), 2.2, toothC);
   } else if (k === 'vlies') {
     const vc = rk === 'jp' ? '#dfe6df' : rk === 'lig' ? '#f2ece0' : FIGC.kissen;
@@ -415,14 +424,12 @@ const drawTool = (g, k, m) => {
     rr(x - 22, y - 6, 44, 14, 6, rk === 'jp' ? '#4c5e5a' : rk === 'lig' ? '#b86c43' : FIGC.rucksack); for (let o = -16; o <= 16; o += 8) line(x + o, y - 4, x + o + 4, y + 6, 1.6, FIGC.rucksackStreifen);
     g.fillStyle = FIGC.rad; g.beginPath(); g.arc(x - 18, y + 8, 10, 0, 7); g.fill(); g.fillStyle = FIGC.radNabe; g.beginPath(); g.arc(x - 18, y + 8, 3.5, 0, 7); g.fill();
   } else if (k === 'schlauch') { // Schlauch aufgerollt über der Schulter oder am Boden
-    const x = lean ? cx + 52 : cx + 20, y = lean ? 214 : 132; g.strokeStyle = rk === 'jp' ? '#4f7a8c' : rk === 'lig' ? '#4c6e52' : FIGC.schlauch; g.lineWidth = 5;
+    const x = lean ? cx + 52 : cx + 20, y = lean ? 214 : 132; g.strokeStyle = TOOLC.schlauch; g.lineWidth = 5;
     [0, 1, 2].forEach((q) => { g.beginPath(); g.ellipse(x + q * 3, y + (lean ? 0 : q * 2), lean ? 20 : 16, lean ? 9 : 22, 0, 0, Math.PI * 2); g.stroke(); });
-    line(x + 18, y + 6, x + 30, y + 16, 4, FIGC.duese);
+    line(x + 18, y + 6, x + 30, y + 16, 4, TOOLC.duese);
   } else if (k === 'kanne') {
     const x = lean ? cx + 40 : cx + 22, y = lean ? 206 : 150;
-    const kc = rk === 'jp' ? '#4b7fa3' : rk === 'lig' ? '#b86c43' : FIGC.kanne;
-    const kr = rk === 'jp' ? '#365f7a' : rk === 'lig' ? '#8c4e2e' : FIGC.kanneRand;
-    rr(x, y, 30, 24, 6, kc); rr(x, y, 30, 6, 3, kr); line(x + 26, y + 12, x + 42, y - 2, 5, kc); g.strokeStyle = FIGC.kanneHenkel; g.lineWidth = 3.5; g.beginPath(); g.arc(x + 15, y + 2, 10, Math.PI, 0); g.stroke();
+    drawKanne(g, x, y);
   }
   g.restore();
 };
@@ -488,7 +495,8 @@ const blockers = () => {
   if (GARD.bath) out.push(['c', GARD.bath.x, GARD.bath.z, 0.2]);
   if (Array.isArray(GARD.deko) && typeof DEKO_KAT !== 'undefined') GARD.deko.forEach((dk) => {
     const def = DEKO_KAT[dk.k]; if (!def) return;
-    const rad = dk.k === 'holzbank' ? 0.36 : dk.k === 'metalltisch' ? 0.42 : (def.r || 0.35);
+    if (dk.k === 'holzbank') { const q = (dk.r || 0) % 2; out.push(['r', dk.x, dk.z, q ? 0.27 : 0.62, q ? 0.62 : 0.27]); return; } // Bank ist lang: niemand läuft durch die Enden
+    const rad = dk.k === 'metalltisch' ? 0.42 : (def.r || 0.35);
     out.push(['c', dk.x, dk.z, rad]);
   });
   return out;
@@ -574,7 +582,7 @@ const climbAt = (e, C) => {
 };
 // die Leiter selbst: echtes 3D, vom Standplatz schräg an den Stamm gelehnt (Einheitslänge, wird gestreckt)
 const ladM = (() => {
-  const g = new THREE.Group(), m = new THREE.MeshLambertMaterial({ color: FIGC.holz }), m2 = new THREE.MeshLambertMaterial({ color: FIGC.holzD });
+  const g = new THREE.Group(), m = new THREE.MeshLambertMaterial({ color: TOOLC.holz }), m2 = new THREE.MeshLambertMaterial({ color: TOOLC.holzD });
   [-0.12, 0.12].forEach((x) => { const r = new THREE.Mesh(new THREE.BoxGeometry(0.035, 1, 0.035), m); r.position.set(x, 0.5, 0); g.add(r); });
   for (let k = 1; k < 8; k++) { const r = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.022, 0.022), m2); r.position.set(0, k / 8, 0); g.add(r); }
   g.visible = false; scene.add(g); return g;
@@ -604,7 +612,7 @@ const figTick = (t, dt) => {
     if (Math.abs(sx) > 0.02) FIG.face = sx > 0 ? 1 : -1; FIG.back = sz > Math.abs(sx) * 0.6; moving = true; FIG.dir = Math.atan2(dz, dx);
   } else if (FIG.look) {
     const dx = FIG.look.x - FIG.x, dz = FIG.look.z - FIG.z, sx = dx * right.x + dz * right.z, sz = dx * fwd.x + dz * fwd.z;
-    if (Math.abs(sx) > 0.05) FIG.face = sx > 0 ? 1 : -1; FIG.back = sz > Math.abs(sx) * 1.2;
+    if (Math.abs(sx) > 0.05) FIG.face = sx > 0 ? 1 : -1; FIG.back = sz > Math.abs(sx) * (FIG.seat ? 0.3 : 1.2); // im Sitzen dreht sie sich nicht zur Kamera
   }
   if (!moving && FIG.queue) { const q = FIG.queue; FIG.queue = null;
     if (q.stow) FIG.carry = null; // Werkzeug zurück an seinen Platz
@@ -639,6 +647,9 @@ const figTick = (t, dt) => {
   const cd = camDir(st.az, st.el); chr.rotation.set(0, Math.atan2(cd.x, cd.z), 0);
   const gy = terraceY(FIG.x, FIG.z);
   if (lift && FIG.climb) { const [lx, lz] = onLadder(FIG.climb, lift); chr.position.set(lx + cd.x * 0.08, terraceY(lx, lz) + 0.004 + lift, lz + cd.z * 0.08); } else chr.position.set(FIG.x, gy + 0.004, FIG.z);
+  // Auf Bank oder Stuhl: auf Sitzhöhe; ein Stück auf der Sichtlinie zur Kamera (von vorn) oder von ihr weg (von hinten).
+  // Das ändert das Bild nicht (Parallelprojektion), verhindert aber, dass Sitz und Lehne durch die Figur schneiden.
+  if (FIG.seat && pose === 'sit') { const s = FIG.seat, v = s.fx * cd.x + s.fz * cd.z > 0 ? 0.5 : -0.25; chr.position.set(FIG.x + cd.x * v, gy + s.y + cd.y * v, FIG.z + cd.z * v); }
   if (puppe) { try { puppeStep(t, dt, { pose, moving, blink }); } catch (e) { PUPPE.fehler = true; PUPPE.aus(); chrM.visible = true; console.error(e); } }
   // getragenes oder abgestelltes Werkzeug: dieselbe Fläche wie die Figur, ein Hauch näher zur Kamera
   const tk = FIG.carry && !(act === 'water' && (FIG.carry === 'kanne' || FIG.carry === 'schlauch')) && act !== 'dig' && act !== 'rake' && !(act === 'climb' && FIG.climb) && !(puppe && !PUPPE.fehler && PUPPE.hand[FIG.carry]) ? FIG.carry : null; chrTool.visible = !!tk;

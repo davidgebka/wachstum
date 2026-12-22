@@ -177,10 +177,8 @@ test.describe('A5 Tutorial', () => {
     await mitAnleitung(page);
     const g = await page.evaluate(() => window.__api.tut().gesperrt);
     for (const k of ['nisthilfe', 'rundgang', 'werkzeug', 'wuenschen', 'baeume']) expect(g, k).toContain(k);
-    // Gießen liegt im Beetpanel: dort ist es bis zu seinem Schritt gesperrt
-    await page.evaluate(() => window.__api.focus(0)); await page.waitForTimeout(400);
-    await expect(page.locator('.czAct[data-t=water]').first()).toHaveClass(/gesperrt/);
-    await page.evaluate(() => window.__api.goGarden()); await page.waitForTimeout(400);
+    // Gießen: im leeren Garten nur als Gießkanne in der Werkzeugleiste, dort bis zu seinem Schritt gesperrt
+    await expect(page.locator('#czTools [data-tool=water]')).toHaveClass(/gesperrt/);
     expect(await page.locator('.czCard .czGo[data-a="T:hotel"]').first().getAttribute('class')).toContain('gesperrt');
     expect(await page.locator('#czTools button').first().getAttribute('class')).toContain('gesperrt');
     expect(await page.locator('[data-act=czRund]').getAttribute('class')).toContain('gesperrt');
@@ -190,7 +188,7 @@ test.describe('A5 Tutorial', () => {
     expect(await page.locator('.tempo button:not(.gesperrt)').count()).toBeGreaterThanOrEqual(4);
     // Beete stehen im Reiter „Garten“ ganz oben, im sichtbaren Bereich
     await reiter(page, 'garten');
-    await expect(page.locator('.czBeds')).toBeInViewport();
+    await expect(page.locator('.czBeds').first()).toBeInViewport(); // danach folgen die Obstbäume
   });
   test('neu gezeichnete Karten sind sofort gesperrt, nicht erst ein Bild später', async ({ page }) => {
     test.setTimeout(90000);
@@ -289,7 +287,8 @@ test.describe('Teil 3a B5 Dialoge', () => {
     test('Dialog „' + name + '“: Titel, „×“ rechts oben, kein roter Schließen-Knopf, Esc und Hintergrund schließen', async ({ page }) => {
       await gaertnern(page);
       const sel = name === 'weg' ? '#away' : '#dlg';
-      for (const wie of ['x', 'esc', 'bg']) {
+      // „weg“ ist nicht modal (F0 #32): Der Garten daneben bleibt bedienbar, ein Tipp dorthin schließt den Bericht nicht
+      for (const wie of name === 'weg' ? ['x', 'esc'] : ['x', 'esc', 'bg']) {
         await fn(page);
         await expect(page.locator(sel)).toBeVisible();
         const f = await page.evaluate((s) => {
@@ -380,7 +379,7 @@ for (const [w, h] of [[390, 664], [360, 640]]) {
         const r = await page.evaluate(() => {
           const out = [];
           document.querySelectorAll('button, [role=tab], [role=button], select, input:not([type=hidden]), summary, a[href]').forEach((e) => {
-            const cs = getComputedStyle(e), r = e.getBoundingClientRect();
+            const cs = getComputedStyle(e), r = ((e.type === 'checkbox' && e.closest('label')) || e).getBoundingClientRect(); // Kästchen: die ganze Zeile ist das Tippziel
             if (cs.display === 'none' || cs.visibility === 'hidden' || !r.width || !r.height || e.closest('[hidden]')) return;
             if (r.right < 0 || r.bottom < 0 || r.left > innerWidth || r.top > innerHeight) return;
             if (+cs.opacity === 0 || cs.pointerEvents === 'none') return;

@@ -14,14 +14,14 @@ const tutNow = () => ({
   r: typeof RAST !== 'undefined' && !!RAST.on
 });
 // k: Kennung, die der Schritt freischaltet · ok: Knopf „Verstanden“ statt Handlung · done(Anfang, jetzt): geschafft?
-// alt: zusätzlich ein Knopf „Weiter“, falls die Handlung gerade nicht geht (Kompost: Haufen leer oder noch nicht reif)
+// alt: zusätzlich ein Knopf „Weiter“, falls die Handlung gerade nicht geht (Kompost: Haufen leer; Pause: Figur verdeckt) · garten: Schritt zeigt den ganzen Garten
 const TUT = [
   { k: 'saeen', get t() { return tutFresh() ? 'Erstes Beet säen' : 'Ein Feld bepflanzen'; },
     x: () => (tutFresh() ? 'Tippe auf ein Beet, dann auf ein freies Feld und auf „Säen und pflanzen“. Such dir eine Samentüte aus.'
       : 'Tippe auf ein Beet. Such ein Feld, das frei oder abgeerntet ist, und tippe auf „Säen und pflanzen“. Ist alles belegt, räum ein Feld mit „Abräumen“ frei.'), done: (b, n) => n.s > b.s || n.f > b.f },
   { k: 'giessen', t: 'Gießen', x: () => 'Pflanzen brauchen Wasser. Tippe in einem Beet mit Pflanzen auf „Gießen“. Deine Figur holt die Kanne.', done: (b, n) => n.w > b.w },
   { k: 'wetter', t: 'Wetter lesen', x: () => 'Oben stehen Tag, Wärme und Regen. Heiß und trocken heißt gießen. Nach Regen darf die Kanne stehen bleiben.', ok: true },
-  { k: 'rast', get t() { return (REG.pause && REG.pause.kopf) || 'Pause machen'; }, x: () => 'Tippe im Garten auf ' + chrNow().name + ' und dann auf „' + ((REG.pause && REG.pause.kopf) || 'Pause machen') + '“. Gärtnern darf gemütlich sein.', done: (b, n) => n.r },
+  { k: 'rast', get t() { return (REG.pause && REG.pause.kopf) || 'Pause machen'; }, x: () => 'Tippe im Garten auf ' + chrNow().name + ' und dann auf „' + ((REG.pause && REG.pause.kopf) || 'Pause machen') + '“. Gärtnern darf gemütlich sein.', done: (b, n) => n.r, alt: true, garten: true },
   { k: 'ernten', t: 'Ernten', x: () => 'Reifes erntest du im Beet oder bei den Aufgaben. Noch nichts reif? „Vorspulen“ lässt die Zeit laufen.', done: (b, n) => n.h > b.h },
   { k: 'kompost', t: 'Kompost', x: () => 'Kompost macht den Boden satt. Tippe im Beet auf „Düngen“ oder setze den Haufen im Garten um. Ist der Haufen noch nicht reif, geht es mit „Weiter“.', done: (b, n) => n.c > b.c, alt: true },
   { k: 'baeume', t: 'Bäume', x: () => 'Ein Obstbaum trägt jahrelang. Such dir eine freie Ecke im Garten, tippe auf „Obstbaum pflanzen“ und gestalte deinen eigenen Platz.', done: (b, n) => n.t > b.t || n.t >= 6 },
@@ -46,6 +46,7 @@ const tutNext = () => {
   const i = st.tut.i + 1; if (i >= TUT.length) { tutEnd(true); return; }
   st.tut = tutAt(i, st.tut.v); tutB = null; tutTxt = '';
   if (mq.matches) tab('plant');
+  if (TUT[i].garten && st.lvl !== 'garden') goGarden(); // die Figur steht im Garten, nicht im Beetbild
   tutShow(); renderPanel(); save();
 };
 // fertig (done) oder übersprungen: alles frei

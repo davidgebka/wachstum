@@ -92,7 +92,7 @@ test('Futterhaus: aufhängen, füllen, mehr Gäste im Winter; Vogelbuch zählt A
   // nach einer Woche ist es leer: dann zeigt die Planung „Futter nachfüllen“
   expect(await page.evaluate(() => window.__api.feedFull(338))).toBe(false);
   await page.evaluate(() => { window.__st.day = 338; window.__api.uiMode('plan'); });
-  await page.waitForTimeout(200);
+  await page.waitForTimeout(200); await reiter(page, 'heute');
   await expect(page.locator('.tasks', { hasText: 'Futterhaus: Futter nachfüllen' })).toHaveCount(1);
   await page.evaluate(() => window.__api.uiMode('cozy'));
   // Vogelbuch: fünf Arten bringen das Ziel, ein Wintergast ein eigenes, doppelt zählt nicht

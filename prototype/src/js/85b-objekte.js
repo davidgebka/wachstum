@@ -76,7 +76,8 @@ const objRender = () => {
 };
 const objPlace = () => {
   if (!objAt) return; const p = new THREE.Vector3(); new THREE.Box3().setFromObject(objAt.o).getCenter(p);
-  const top = new THREE.Box3().setFromObject(objAt.o).max.y, [sx, sy] = proj(p.x, top + 0.05, p.z);
+  let top = new THREE.Box3().setFromObject(objAt.o).max.y; if (objAt.k === 'fig') { p.set(chr.position.x, 0, chr.position.z); top = chr.position.y + CHRH * 1.08; } // Figur atmet: das Menü soll dabei ruhig stehen
+  const [sx, sy] = proj(p.x, top + 0.05, p.z);
   const w = objEl.offsetWidth || 240, h = objEl.offsetHeight || 120;
   objEl.style.left = Math.max(8, Math.min(vp.w - w - 8, sx - w / 2)) + 'px'; objEl.style.top = Math.max(8, Math.min(vp.h - h - 8, sy - h - 12)) + 'px';
 };
