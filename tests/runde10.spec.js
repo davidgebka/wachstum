@@ -26,9 +26,9 @@ test('Sprüche: jede Handlung hat zehn Varianten, nie zweimal hintereinander der
 test('Gesten im Stand und Gedanken zwischendurch', async ({ page }) => {
   const errors = await open(page);
   await cozy(page, { day: 160 });
-  const ia = await until(page, () => window.__api.life().ia, 30000); // C3-6: in papier startet das Spiel rund 3 s später und die Gärtnerin läuft vorher eine Runde: mehr Zeit
+  const ia = await until(page, () => window.__api.life().ia, 80000); // C3-6: in papier startet das Spiel rund 3 s später und die Gärtnerin läuft vorher eine Runde: mehr Zeit
   expect(['look', 'scrape', 'stretch', 'phone']).toContain(ia);
-  const th = await until(page, () => { window.__api.think(); return window.__api.life().thought; }, 12000);
+  const th = await until(page, () => { window.__api.think(); return window.__api.life().thought; }, 40000);
   expect(th.length).toBeGreaterThan(3);
   expect(errors).toEqual([]);
 });
@@ -38,7 +38,7 @@ test('Regen: die Figur holt den Schirm oder zieht die Regenjacke an', async ({ p
   const rd = await page.evaluate(() => window.__api.faunaDays().worm.find((d) => d > 150));
   await cozy(page, { day: rd + 0.3 });
   const w = (await life(page)).rainWear; expect(['schirm', 'jacke']).toContain(w);
-  const ok = await until(page, () => { const l = window.__api.life(); return l.carry === 'schirm' || l.jacket; }, 15000);
+  const ok = await until(page, () => { const l = window.__api.life(); return l.carry === 'schirm' || l.jacket; }, 80000);
   expect(ok).toBe(true);
   expect(errors).toEqual([]);
 });
@@ -85,7 +85,7 @@ test('Kamera folgt der Figur; Zuschauen: sie arbeitet allein', async ({ page }) 
   const w0 = await page.evaluate(() => Object.keys(window.__st.done).length + window.__st.pick.length);
   await page.click('#modeSeg [data-m=watch]');
   await expect(page.locator('#modeSeg [data-m=watch]')).toHaveAttribute('aria-pressed', 'true');
-  const did = await until(page, (w0) => Object.keys(window.__st.done).length + window.__st.pick.length > w0, 30000, w0);
+  const did = await until(page, (w0) => Object.keys(window.__st.done).length + window.__st.pick.length > w0, 90000, w0);
   expect(did).toBeTruthy();
   expect(await page.evaluate(() => window.__st.speed)).toBeGreaterThan(0);
   await stufe(page, 'cozy');

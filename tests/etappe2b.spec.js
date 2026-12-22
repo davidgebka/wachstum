@@ -1,6 +1,6 @@
 // Etappe 2b, Interface-Review Teil 2, direkte Korrekturen A1 bis A5 (docs/12-interface-review.md)
 const { test, expect } = require('@playwright/test');
-const { open, reiter, ansicht, bauen } = require('./helpers');
+const { open, reiter, ansicht, bauen, rueckgaengig } = require('./helpers');
 
 const frisch = (page) => page.addInitScript(() => { if (sessionStorage.getItem('e2neu')) return; sessionStorage.setItem('e2neu', '1'); try { localStorage.clear(); } catch (e) { /* egal */ } });
 const mitAnleitung = async (page) => {
@@ -76,7 +76,7 @@ test.describe('A2 gleiche Regel auf allen Wegen', () => {
     await page.evaluate(() => window.__api.open('pondDel'));
     expect(await page.evaluate(() => window.__api.gard('pond'))).toBeNull();
     await expect(page.locator('#toast')).toContainText('zugeschüttet');
-    await page.locator('#toast button').click();
+    await rueckgaengig(page);
     expect(await page.evaluate(() => window.__api.gard('pond'))).not.toBeNull();
     // Scheuche: über das Objektmenü abbauen
     await page.waitForTimeout(500);
@@ -84,7 +84,7 @@ test.describe('A2 gleiche Regel auf allen Wegen', () => {
     await page.evaluate(() => window.__api.objOpen('scare'));
     await page.locator('#objMenu [data-o=sdown]').click();
     expect(await page.evaluate(() => window.__api.gard('scare'))).toBeNull();
-    await page.locator('#toast button').click();
+    await rueckgaengig(page);
     expect(await page.evaluate(() => window.__api.gard('scare'))).not.toBeNull();
   });
 });

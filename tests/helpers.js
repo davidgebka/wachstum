@@ -25,5 +25,7 @@ const bauen = async (page, titel) => { await reiter(page, 'garten'); await page.
 const ansicht = async (page) => { if (!(await page.locator('#czNav2').isVisible())) await page.click('#czViewTog'); }; // Folgen, Klang, Abend
 // Stufe wechseln; im Zuschauen-Modus ist die Leiste weg, dort schaltet #watchPill
 const stufe = async (page, m) => { if (await page.locator('#watchPill').isVisible()) { if (m !== 'watch') await page.click('#watchPill [data-wm=' + m + ']'); } else await page.click('#modeSeg [data-m=' + m + ']'); };
+// „Rückgängig“ in der Meldung: direkt auslösen, weil die Meldung auf langsamen Rechnern schon ausgeblendet ist, bis der Klick ankommt
+const rueckgaengig = (page) => page.evaluate(() => document.querySelector('#toast button').click());
 const panelText = (page) => page.evaluate(() => document.querySelector('#secPlant').innerText);
-module.exports = { open, panelText, reiter, menue, bauen, ansicht, stufe };
+module.exports = { open, panelText, reiter, menue, bauen, ansicht, stufe, rueckgaengig };

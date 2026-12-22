@@ -1,6 +1,6 @@
 // Cozy-Modus: eigene Bedienung, aber dieselben Befehle und dieselbe Simulation wie die Planung
 const { test, expect } = require('@playwright/test');
-const { open, reiter, menue } = require('./helpers');
+const { open, reiter, menue, rueckgaengig } = require('./helpers');
 // in den Cozy-Modus; die Figur kommt zufällig, ein offener Dialog wird geschlossen
 const cozy = async (page, pre) => {
   await page.evaluate((pre) => { if (pre) Object.assign(window.__st, pre); window.__api.uiMode('cozy'); }, pre || null);
@@ -232,7 +232,7 @@ test('Abräumen lässt sich rückgängig machen', async ({ page }) => {
   const before = await page.evaluate(() => window.__api.modelData());
   await page.click('[data-act=czClear]');
   expect(await page.evaluate(() => window.__api.modelData())).not.toBe(before);
-  await page.click('#toast button');
+  await rueckgaengig(page);
   await page.waitForTimeout(200);
   expect(await page.evaluate(() => window.__api.modelData())).toBe(before);
   expect(errors).toEqual([]);

@@ -1,6 +1,6 @@
 // Runde 12 (Roadmap Phase 0–4): Reihe säen, Zeit läuft nach Dialogen weiter, leiseres Summen, …
 const { test, expect } = require('@playwright/test');
-const { open, bauen, reiter, menue } = require('./helpers');
+const { open, bauen, reiter, menue, rueckgaengig } = require('./helpers');
 const { rechner } = require('./rechnen');
 
 // Cozy mit dem übernommenen Garten (Mitte Mai, Beete bepflanzt, einiges erst geplant)
@@ -35,7 +35,7 @@ test('Ganze Reihe sät auch dort, wo nur etwas geplant war, und meldet, was pass
   expect(row.filter((k) => k === ch).length).toBeGreaterThan(2);
   await expect(page.locator('#toast')).toContainText('in der Reihe');
   await expect(page.locator('#toast')).toContainText('Rückgängig');
-  await page.click('#toast button');
+  await rueckgaengig(page);
   await page.waitForTimeout(300);
   // alle freien Felder im Beet auf einmal
   await page.click('#brushAll');
