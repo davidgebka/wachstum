@@ -1,11 +1,12 @@
 # 11 – Roadmap (Gesamtplan & aktueller Stand)
 
-**Stand: 21. Dezember 2026** · **`v0.22`** (**Etappe 5 – Ligurien** voll lokalisiert und auf der Weltkarte spielbar!).
+**Stand: 22. Dezember 2026** · **`v0.28`** (**Etappe 6 – Japan/Tōhoku** live; danach UI v2, Bug-Batch 1 & 2, basis20-Palette).
 
 > **Kurzüberblick – wo stehen wir gerade?**
 > - **✅ Fertig (`v0.19`–`v0.21`):** Süddeutschland in der Hybrid-Optik, Review-Wellen 1–4, Etappe 3c (Bézier-Gärtnerin & Papier-Puppen-Tiere), **Etappe 4** (D3 Weltkarte & „Meine Gärten“, R8 Freischaltung & Naturbuch, A3 Deko-Katalog) und **B1-Grundlagen** (R4b, R4c, endliche Zisterne).
-> - **✅ Neu fertig (`v0.22`, Etappe 5):** **Ligurien (`Liguria`)** voll lokalisiert und freigeschaltet (`wip: false` in `15-region-lig.js`, Imperia-Klimadaten in `39-klima.js`/`40-simulation.js`, endliche Zisterne 1.200 l / 80 % Dachabfluss / `noTap`, Steinterrassen-Horizont, Mokka-Pause, Lucky & Pesto/Oliva/Moka/Romeo, 9 ligurische Rezepte, regionale Deko & geprüfte italienische Sprechblasen).
-> - **⏭️ Als Nächstes (`Etappe 6`):** **Japan / Tōhoku (`東北`)** als volles Paket (inkl. Tōhoku-Klimadaten Morioka/Sendai/Yamagata & Schneedecken-Zustand).
+> - **✅ Fertig (`v0.22`–`v0.25`, Etappe 5):** **Ligurien (`Liguria`)** voll lokalisiert, eigener Startgarten, Flora/Fauna, Zisterne, Pergola, Mokka-Pause.
+> - **✅ Fertig (`v0.26`–`v0.28`, Etappe 6):** regionale Musik & Vogelrufe, **Japan/Tōhoku (`東北`)** live (Morioka/Sendai/Yamagata, Kaki/Yuzu/Ume, 100 % japanische Sprechblasen); danach UI-Reorganisation v2, Bug-Batch 1 & 2, basis20-Palette.
+> - **⏭️ Als Nächstes: Etappe F – Fundament & Sammlung (22.12.)**, siehe eigener Abschnitt unten (**E20–E24**). **Neue Regionen ruhen, bis F abgeschlossen ist.**
 > - **⏳ Danach:** **Island (Etappe 7)** → New York → Levante.
 
 Diese Roadmap löst `09-roadmap.md` als Arbeitsplan ab. `09`, `10`, `12` und `13` bleiben als Nachschlagewerk für Details, Quellen und Reviews.
@@ -26,9 +27,10 @@ Grundsatz (**E6**): **erst Fixes, dann Tutorial, dann Stil, dann Weltkarte, dann
 | **3b+** | ✅ Erledigt | Review-Wellen 1–4 (`docs/13`): Bugfixes, Paletten-Grid, 392 KB Altcode raus, `#czEve`-Abendknopf, E18 `REG`-Listen, E19 Schossen/Seneszenz, Barrierefreiheit, `tests/ui-audit.py` + CI-Zwischenschritt | Veröffentlicht in **`v0.19.4`–`v0.19.5`** (`b828277`) |
 | **3c** | ✅ Erledigt | **Stil-Kodifizierung & Papier-Puppen-Tiere**: Bézier-Hybrid-Gärtnerin (`00m2-puppe-formen.js` + `00n2-puppe-zeichnen.js`), Stil-Vertrag (`docs/stil/papier-puppe-stil.md`), `PUP_KAT`-Prüfnetz (`tests/puppe-katalog.spec.js`), `TIER_FORMEN` + `TIER_KAT` (Hund & Katze aktiv, regionale Presets) | Veröffentlicht als **`v0.20`** (21.12.) |
 | **4** | ✅ Erledigt | **D3 Weltkarte & „Meine Gärten“**, **R8** (Freischaltung, Herkunft, Ziel-Arten, Naturbuch), **A3 Deko-Katalog** | Umgesetzt als **`v0.21`** (21.12., `12c-frei.js`, `85m-deko.js`, `85n-weltkarte.js`, `88c-naturbuch.js`) |
-| **5** | ✅ Erledigt | **Ligurien** als volles Paket (inkl. B1 R4b/R4c/Zisterne, Imperia, italienische Sprechblasen, Mokka-Pause, 9 Rezepte, Deko) | Umgesetzt als **`v0.22`** (21.12., auf Weltkarte spielbar) |
-| **6** | ⏭️ **Als Nächstes** | **Japan (Tōhoku)** als volles Paket → Veröffentlichung | Gerüst (`15-region-jp.js`) steht schon; inspiriert von *Little Forest* |
-| **7** | ⏳ Offen | **Island** (Innenraum / Gewächshaus) → Veröffentlichung | Neue Technik: Klima unter Dach, Erdwärme, Kunstlicht |
+| **5** | ✅ Erledigt | **Ligurien** als volles Paket (inkl. B1 R4b/R4c/Zisterne, Imperia, italienische Sprechblasen, Mokka-Pause, 9 Rezepte, Deko) | Umgesetzt als **`v0.22`–`v0.25`** (21.12., auf Weltkarte spielbar) |
+| **6** | ✅ Erledigt | **Japan (Tōhoku)** als volles Paket, dazu regionale Musik/Vogelrufe, UI v2, Bug-Batch 1 & 2, basis20-Palette | Umgesetzt als **`v0.26`–`v0.28`** (21.12.) |
+| **F** | ⏭️ **Als Nächstes** | **Fundament & Sammlung** (37 Punkte vom 22.12.): F0 Bugs → F1 Regelwerk → F2 Maßstab/Raster → F3 Palette → F4 Kataloge → F5 Ligurien/Japan nachschärfen ∥ F6 Mechanik-Tiefe → F7 UI-Runde | Abschnitt „Etappe F“ unten, Entscheidungen **E20–E24** |
+| **7** | ⏳ Offen (nach F) | **Island** (Innenraum / Gewächshaus) → Veröffentlichung | Neue Technik: Klima unter Dach, Erdwärme, Kunstlicht |
 | **8** | ⏳ Offen | **New York, Community Garden** (1970er) | Form (Szenario vs. Region) vor Start klären |
 | **9** | ⏳ Offen | **Levante, Klostergarten** (Mittelalter) | Syrisch-orthodoxes Kloster; Dossier vorhanden (`docs/regionen/levante.txt`) |
 | **10 ff.** | ⏳ Später | Kenia; optional Kerala, Xochimilco (Chinampas); Nutztiere, Frühbeet/Gewächshaus, Saatgutformen | Kalender nach Regenzeit, Mehrschichtigkeit |
@@ -39,12 +41,118 @@ Grundsatz (**E6**): **erst Fixes, dann Tutorial, dann Stil, dann Weltkarte, dann
 
 | Spur | Inhalt | Status |
 |---|---|---|
-| **A – Pflege** | A1 Bugs ✅ · A2 Standardwerte ✅ · **A3 Deko-Katalog ⏭️ (Etappe 4)** · A4 Wasser (Basis ✅, regional ab Etappe 5) · A5 Pause (Süd ✅, regional ab Etappe 5) | größtenteils fertig |
-| **B – Regionen** | Technisches Fundament R0–R7 ✅ · **R8 (Etappe 4) ⏭️** · B1/B2 Ligurien & Japan ⏳ · B3 Island ⏳ · B4 Tropen/Später ⏳ | Fundament steht |
-| **C – Spielgrafik** | C1 Look-Studie ✅ · C2 Stil-Schicht ✅ · C3/3b Hybrid-Siebdruck + 2D-Neubau ✅ · **3c Stil-Vertrag & Papier-Puppen-Tiere ✅** | abgeschlossen (regionaler Feinschliff je Region) |
-| **D – Bedienung** | D1 Stufen ✅ · D2 Interface-Review ✅ · D4 Tutorial ✅ · **D3 Weltkarte & „Meine Gärten“ ⏭️ (Etappe 4)** | nur D3 offen |
+| **A – Pflege** | A1 Bugs ✅ · A2 Standardwerte ✅ · A3 Deko-Katalog ✅ · A4 Wasser (Basis ✅, Ligurien/Japan ✅, Tiefe → **F6**) · A5 Pause (Süd/Ligurien/Japan ✅) · **neue Bugs → F0** | Rest in Etappe F |
+| **B – Regionen** | R0–R8 ✅ · B1/B2 Ligurien & Japan ✅ (Nachschärfen → **F5**) · **F1 Regelwerk** ⏭️ · B3 Island ⏳ (nach F) · B4 Tropen/Später ⏳ | ruht bis F fertig |
+| **C – Spielgrafik** | C1–C3/3b/3c ✅ · **F2 Maßstab** · **F3 Palettensystem neu (inkl. abstraktem Modus)** · **F4 Kataloge** ⏭️ | Neubau des Farbsystems |
+| **D – Bedienung** | D1–D4 ✅ · **F7 UI-Runde (D5: Icons, Benachrichtigungen, Autonomie-Regler)** ⏳ | nach F3/F4 (E17) |
 
 Die Simulation einer Region (Klima, Kulturen, Tiere) hängt nicht am Stil. Sie kann unabhängig davon vorbereitet werden (B1). Das Tutorial verweist nur auf **Kennungen von Funktionen** („säen“, „gießen“), nicht auf feste Knöpfe.
+
+---
+
+## Etappe F – Fundament & Sammlung (⏭️ als Nächstes, beschlossen 22.12.)
+
+> Grundlage: Sammlung von 37 Bugs und Verbesserungen vom 22.12. Viele zeigen, dass Maßstab, Palette, die Grenze zwischen global und regional sowie die Kataloge noch nicht für viele Regionen tragen. Deshalb gilt **E20: erst das Fundament, dann neue Regionen**. Island, New York und Levante entstehen danach direkt auf dem neuen Fundament. Die Nummern `#n` verweisen auf die Sammlung.
+
+```mermaid
+flowchart LR
+  F0["F0 Bugs"] --> F1["F1 Regelwerk"]
+  F1 --> F2["F2 Maßstab & Raster"]
+  F2 --> F3["F3 Palettensystem"]
+  F3 --> F4["F4 Kataloge"]
+  F4 --> F5["F5 Ligurien & Japan"]
+  F1 --> F6["F6 Mechanik-Tiefe"]
+  F5 --> F7["F7 UI-Runde"]
+  F6 --> F7
+  F7 --> E7["Etappe 7 Island"]
+```
+
+### F0 – Bugs, die das Spielen stören (klein, sofort)
+| # | Punkt | Lösungsrichtung |
+|---|---|---|
+| 25 | Modus-Umschalter: im Zuschauen-Modus bleibt „Gärtnern“ markiert | Markierung an den echten Moduszustand binden |
+| 35 | Gießkanne wechselt zwischen Laufen und Gießen die Farbe | Eine gemeinsame Zeichenquelle für Werkzeuge, alle Werkzeuge prüfen |
+| 36 | Tutorial: „Vesper machen“, Klick auf die Figur tut nichts | Klickweg reparieren oder Text und Hervorhebung anpassen; Überspringen bei Hängern |
+| 37 | Figur clippt durch die Bank | Sitzpunkt, Pfad und Ausrichtung korrigieren, auch an anderen Möbeln (nach F2 nachjustieren) |
+| 31 | Schnittgut-Popup nach dem Mähen bleibt stehen | Countdown, danach die beste Wahl automatisch (trockenstes Beet → Baumscheibe → Kompost); gemerkte Wahl `st.grass` unterdrückt das Popup |
+| 32 | „Während du weg warst“ blockiert alles | Vorläufig nicht modal; Gesamtkonzept in F7 |
+| 29a | In Ligurien wird gemäht, obwohl es keinen Rasen gibt | Sofort: Mähen und Schnittgut nur, wenn die Region Rasen hat (Regionsflag) |
+| 3 | Startkamera blickt von hinten über das Haus | Startposition je Region mit bester Sicht auf den Garten; freies Wechseln bleibt |
+
+### F1 – Regelwerk global ↔ regional (#28)
+- Ein verbindliches Dokument plus Schema: **globale Mechanik** (Wasserhaushalt, Kompost, Unkraut, Rasen, Strom, Ranken), **regionaler Inhalt** (Palette, Hütte, Tank, Kompost-Variante, Pause, Pflanzen, Kleidung) und **regionale Schalter/Profile** (`lawn`, `power`, `water`, Gelände, Startkamera, Grundstücksgröße).
+- `tests/check-regions.js` und `tools/region-db.js` prüfen das Schema, damit Agents Regionen selbstständig und vollständig anlegen können.
+- Wird mit `docs/regionen/CHECKLIST.md` zusammengeführt.
+
+### F2 – Maßstab und Raster im Modell (#21, #22, Größenanteil von #37) – E22
+- **Das Modell wird umgestellt, nicht nur die Darstellung:** Die Einheiten werden neu definiert, die Figur misst etwa 1,70 m, Möbel, Bank, Hütten, Beete und Bäume werden real bemaßt.
+- Feineres Beet-Raster für engere und variablere Pflanzabstände.
+- **Pflicht:** Migration alter Spielstände. `LOCS` wird nicht umsortiert. Der Vergleichsstand `tests/vergleich-sued.json` wird **bewusst neu erzeugt und begründet** (die Abweichung wird im Commit dokumentiert); vorher und nachher wird verglichen, ob Erträge und Wasserhaushalt plausibel bleiben.
+- Vor F4, damit Assets nicht zweimal gebaut werden.
+
+### F3 – Palettensystem neu (#1, #2, #33, Farbteil von #35) – E23
+- **Ein globaler, begrenzter Farbtopf** im Siebdruck-Look. Jede Region zieht eine überlappende Teilmenge (etwa 10 Grundfarben) und soll allein an ihrem Farbschema erkennbar sein.
+- **Überdruck-Modifikatoren per Opazität:** Schatten (Schwarz), Jahreszeiten (Winter hellgrau, Frühling hellgrün, Sommer hellgelb, Herbst grau), Tageszeiten additiv.
+- **Horizont:** eine passende Farbe aus der Regionspalette statt des zweifarbigen Fake-Horizonts (#2).
+- **Die Oberfläche erbt die Palette** (#33) mit Kontrastprüfung. Das löst E17 ein.
+- **Abstrakter Modus wird eingebaut** (neben dem darstellenden), wählbar in „Darstellung“.
+- `ownLook` und `STYLE.paletteUser` bleiben bestehen, genauso `00l-paletten-labor.js` und basis20 als Werkzeug.
+
+### F4 – Asset-Kataloge (E18 weitergeführt)
+Jede Region hat einen Standardeintrag, alle Einträge sind in anderen Regionen freischaltbar (R8).
+| # | Katalog |
+|---|---|
+| 14 | **Hütten:** eigenständiges Modell je Region, Größe und Material variierbar, kein Rückfall auf das Standardmodell; regionales Flair schärfen |
+| 15, 10 | **Regenwassertanks:** IBC-Container (Süd, optional Ligurien), offene Betonring-Zisterne ~2 m (Ligurien, vorher recherchieren), schmale Amamizu-Tanks am Fallrohr (Japan) – verknüpft mit A4 |
+| 34a | **Kompost-Optik:** regionale Varianten (Lattensilo, Drahtgitter, Thermo, Erdmiete, Bokashi, Wurmkiste) |
+| 6 | **Monobloc-Stuhl** detailtreu als klare Referenz |
+| 7 | **Accessoires & Kleidung** regional ohne Klischees, z. B. Regenkleidung (`PUP_KAT`, R8) |
+| 4 | **Baumkronen** je Art mit klarer Kontur (Marone, Zitrone, Nadelbäume …), keine Blobs, keine Einzelblätter |
+
+### F5 – Ligurien und Japan nachschärfen
+**Ligurien** (E21: Terrassen werden echte Spielmechanik)
+- #8 Gelände: zwei Rechtecke auf der kurzen Achse mit Höhenversatz. Die obere Fläche ist ein normal bepflanzbares, hochgesetztes Bodenbeet, keine reine Terrasse. Verbunden durch eine kleine Treppe mit Steinen dazwischen. Wirkung im Modell: z. B. Wasserablauf, Sonne und Wege zwischen den Ebenen.
+- #29b Rasen durch regionalen Bodenbewuchs ersetzen (Wildkräuter, Trockenwiese) mit eigener Pflege.
+- #9 Wildschwein: Es steht nur in den Dossiers (`docs/regionen/ligurien.txt`) und im Regionen-Umbau-Dokument, **im Code fehlt es**. Als gelegentlichen Schadensbesucher einbauen, der Beete verwüstet, mit Gegenmaßnahmen (Zaun, Hund).
+- #10 Betonring-Zisterne aus F4.
+
+**Japan**
+- #11 Haus an der kurzen Seite, kleiner Bach durch den Garten, schlichte Brücke im Hausgarten-Kontext.
+- #12 Porch statt Schuppen: begehbar, leicht erhöht, Solar auf dem Dach, Schuppenfunktionen am Porch, gestaltbar und variierbar statt Hütten-Editor.
+- #13 Regenwasser am Fallrohr des Haupthauses (Amamizu aus F4).
+- Rest aus B1: Schneedecke als Zustand prüfen bzw. abschließen.
+
+### F6 – Mechanik-Tiefe (parallel zu F4/F5, braucht F1)
+| Reihenfolge | # | Thema | Bezug |
+|---|---|---|---|
+| 1 | 29b, 30 | **Rasen regional** und **Unkraut als neue Mechanik** (Mulch, Jäten, Region, Boden). Bisher gibt es Unkraut im Code nicht | 09: 2.3, 3.2 |
+| 2 | 34b | **Kompost-System tiefer:** grün/braun, Feuchte, Wärme, Wenden, Reife, Fehler, Wurmkiste | `heapSim` |
+| 3 | 18 | **Wasser regional:** Bach in Japan, Teich in Süd, Becken/Zisterne in Ligurien als Basis für spätere Wassermechaniken | A4 |
+| 4 | 19, 20 | **Strom:** Zweck und Tiefe klären, regionale Profile (ohne Startstrom mit Nachrüstung, ohne Solar, mit festem Anschluss); **Solarertrag** wissenschaftlich aus Neigung und Ausrichtung je Dachtyp (PVGIS) | 09: 6.5 |
+| 5 | 23 | **Rankhilfen** (Bambus, Spalier, Pyramide, Spiralstab) und **Ranken als Mechanik** (mehr Ertrag beim Hochwachsen; Melone, Trompetenzucchini, Bohne, Tomate; regionale Techniken) | 09: 9.1 |
+| 6 | 16 | **Ernteverarbeitung und Kochen**, regional gestaffelt (Süd noch nicht, Ligurien Sonnentrocknen, Japan Trocknen auf dem Porch) | B2 Vorräte |
+| 7 | 17 | **Grundstückserweiterung** nach einer Saison (etwa +50 %) | neu |
+| 8 | 24 | **Pflanzen-Transfer** zwischen klimatisch passenden Regionen | R8 |
+| 9 | 5 | **Baumschnitt:** abstrahierte, fachlich korrekte Aststruktur, Schnitt per Maus, der sichtbar am Baum bleibt | 07 |
+
+### F7 – UI-Runde (D5, nach F3/F4 gemäß E17)
+- #26 Weniger Text, eindeutige Icons mit Tooltips, eine Lösung für Mobile ohne Hover (Long-Press oder Legende).
+- #32 Ein **einheitliches Benachrichtigungskonzept**: Toast, Seitenkarte, Auto-Schließen; standardmäßig nicht modal; Popups allgemein zurückhaltender.
+- #25 Moduswechsel vereinfachen.
+- #27 **Autonomie-Regler mit 4 Stufen** (volle Autonomie bzw. Bildschirmschoner, Instandhaltung, selbst gärtnern, selbst planen). Klärt, ob die Figur im Zuschauen-Modus selbst baut und entscheidet; erweitert D1.
+- Abnahme der UI-Farben aus F3 (#33).
+
+### Zuordnung aller 37 Punkte
+| Welle | Punkte |
+|---|---|
+| F0 | 3, 25, 29a, 31, 32 (vorläufig), 35, 36, 37 |
+| F1–F3 | 1, 2, 21, 22, 28, 33 |
+| F4 | 4, 6, 7, 10, 14, 15, 34a |
+| F5 | 8, 9, 11, 12, 13, 29b |
+| F6 | 5, 16, 17, 18, 19, 20, 23, 24, 30, 34b |
+| F7 | 25 (UX), 26, 27, 32 (Konzept) |
+
+Jede Welle wird einzeln veröffentlicht (Build, `check-regions.js`, Playwright grün; `region-db.js --embed` aktualisiert).
 
 ---
 
@@ -275,7 +383,7 @@ Umgesetzt sind R0–R3, R4a, R5, R6 Teil 1, R6b und R7. Damit sind Regionen tech
 - Haustiere sind je Garten eingetragen.
 - Hütte, Einfassung, Boden, Klang, Strom und Sprüche stehen im Paket.
 
-Ligurien und Japan sind bisher ein **Gerüst**. Es ist in keinem Menü wählbar und übernimmt Tiere und Pflanzen noch von Süddeutschland.
+Ligurien (Etappe 5) und Japan (Etappe 6) sind inzwischen **volle, spielbare Pakete** mit eigener Flora, Fauna, Sprache und Pause. Das Nachschärfen folgt in **F5**.
 
 ### Neue Regionenauswahl (17.12.)
 **Kern-Regionen**, jede mit deutlich anderem Spielgefühl:
@@ -332,7 +440,7 @@ Tübingen als zusätzlicher Standort in Süddeutschland ist aus der Timeline gen
 - **✅ Wasserknappheit** (Grundlage erledigt, 21.12.): `REG.waterCap`, `REG.roofCatch` und `REG.noTap` in `40-simulation.js` — bei leerer Zisterne gibt es keinen endlosen Leitungswasser-Rückfall.
 
 ### B2 Ligurien und Japan als volle Pakete (Etappen 5 und 6, nacheinander)
-**Ligurien**: Trockenmauer am Rand **und Steinterrassen (Fasce)**. Die Terrassen sind eine Frage der Darstellung, keine neue Spielmechanik. Der Garten bleibt eine Spielfläche: Er liegt auf einer Terrasse, die Trockenmauer ist ihre Kante. Weitere Terrassen ober- und unterhalb mit Oliven, Zitronen und Gemüse bilden die Kulisse bis zum Meer. Wasserlauf, Raster und Platzierung bleiben wie heute.
+**Ligurien**: Trockenmauer am Rand **und Steinterrassen (Fasce)**. Die Terrassen sind eine Frage der Darstellung, keine neue Spielmechanik. Der Garten bleibt eine Spielfläche: Er liegt auf einer Terrasse, die Trockenmauer ist ihre Kante. Weitere Terrassen ober- und unterhalb mit Oliven, Zitronen und Gemüse bilden die Kulisse bis zum Meer. Wasserlauf, Raster und Platzierung bleiben wie heute. **→ Am 22.12. durch E21 abgelöst:** Der Garten bekommt zwei bespielbare Ebenen mit Höhenversatz als echte Mechanik (F5).
 
 **Japan (Tōhoku)**: Bauernhaus mit Engawa, Beete am Haus, Bergwald und Reisfelder als Kulisse, Schnee im Winter, Vorräte (Einlegen, Trocknen) als Teil der Rezepte.
 
@@ -455,7 +563,7 @@ Schrittweise Einführung, die Funktionen nach und nach erklärt **und freischalt
 | | Frage | Entscheidung |
 |---|---|---|
 | **E1** | Japan | **Tōhoku**, stark von *Little Forest* inspiriert. Klima neu holen (B1). |
-| **E2** | Ligurien | **Trockenmauer am Rand und Steinterrassen**, als Darstellung ohne neue Spielmechanik (B2). |
+| **E2** | Ligurien | ~~**Trockenmauer am Rand und Steinterrassen**, als Darstellung ohne neue Spielmechanik (B2).~~ **Abgelöst durch E21 (22.12.).** |
 | **E3** | Stil wählbar? | Zunächst **nur intern** zum Vergleichen. Der Kern wird so gebaut, dass später ein Umschaltknopf möglich ist. Ausblick: eigener Stil je Region (C2). |
 | **E4** | Norddeutschland | **Entfällt** als Probe-Region. |
 | **E5** | Tiere und Namen | **Regionalisiert**: Haustiere, Besuchstiere und ihre Namen kommen aus dem Paket (A2, B). |
@@ -474,6 +582,11 @@ Schrittweise Einführung, die Funktionen nach und nach erklärt **und freischalt
 | **E17** | Reihenfolge UI (20.12.) | **Erst die 3D/2D-Gartenwelt fertigstellen**; die Oberfläche (**U1–U4**) folgt danach und erbt die feststehende Palette. |
 | **E18** | Regionale Erweiterbarkeit (20.12.) | **Nichts hartcodieren:** Dinge/Werkzeuge, Architektur (Hütten, Dächer, Mauern, Zäune, Beete, Möbel), Paletten (Größe und Farben), Figuren-Anpassung (Frisuren, Bärte, Hüte, Kleidung, Muster, Schuhe, Extras), Tiere/Besucher, Pflanzen und Kulissen bleiben **offene, datengetriebene Kataloge je Region**. Süddeutschland ist nur das erste Paket. |
 | **E19** | Biologische Pflanzenentwicklung (20.12.) | **Pflanzen wachsen nach vereinfachter, aber wissenschaftlich/biologisch stimmiger Logik:** Keimung → Keimblätter (monokotyl/dikotyl passend zur Familie) → junge Laubblätter/Rosette → vegetatives Wachstum → Blüte/Bestäubung → Fruchtansatz/Reife → ggf. Seneszenz/Samenreife oder Winterruhe — gekoppelt an Wärmesumme (`devDay`) und Stresszustände, statt nur ein fertiges Bild klein zu skalieren. |
+| **E20** | Reihenfolge (22.12.) | **Erst das Fundament (Etappe F), dann neue Regionen.** Island, New York und Levante ruhen, bis F abgeschlossen ist. |
+| **E21** | Ligurien-Gelände (22.12.) | **Terrassen werden echte Spielmechanik:** zwei Ebenen mit Höhenversatz, die obere ist ein bepflanzbares Bodenbeet, verbunden durch eine Treppe. Löst E2 ab. |
+| **E22** | Maßstab (22.12.) | **Das Modell wird umgestellt**, nicht nur die Darstellung (Figur ~1,70 m, reale Maße, feineres Raster). Spielstände werden migriert; `tests/vergleich-sued.json` wird bewusst neu erzeugt und begründet. `LOCS` bleibt unverändert. |
+| **E23** | Abstrakter Modus (22.12.) | **Wird eingebaut** als Teil des neuen Palettensystems (F3), wählbar neben dem darstellenden Modus. |
+| **E24** | Roadmap-Pflege (22.12.) | Stand auf `v0.28` korrigiert (Etappen 5 und 6 erledigt); die Sammlung vom 22.12. ist als Etappe F eingeplant. |
 
 ---
 

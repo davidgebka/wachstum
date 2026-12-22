@@ -34,6 +34,7 @@ Use this to inspect, compare, and edit regions **losslessly** without manually g
 ## Critical Invariants
 - **Never reorder `LOCS`** in `prototype/src/js/40-simulation.js` — array indices drive seeded RNG.
 - **Keep Süddeutschland simulation defaults intact** (`tests/vergleich-sued.json`).
+  - **Single exception — Etappe F2 (E22, `docs/11-roadmap.md`):** the planned model-scale switch (character ~1.70 m, real-world dimensions, finer bed grid) may change the baseline. In that case regenerate `tests/vergleich-sued.json` deliberately in a dedicated commit that documents and justifies the deviation (before/after comparison of yields and water balance), and migrate old save games. `LOCS` order stays untouched. All other changes must keep the baseline unchanged.
 - **Localization (E7/E9):** Character speech bubbles (`REG.say` / `pause.sprueche`) are 100% localized in each live region; UI menus stay German.
 - **Regional palette:** Non-`sued` regions set `ownLook: true`; manual palette selection in „Darstellung“ (`STYLE.paletteUser`) still overrides it cleanly.
 - **Cozy chapters:** Any region with custom `REG.goals` should also define `REG.chapters` referencing valid goal IDs (checked by `tests/check-regions.js`).
