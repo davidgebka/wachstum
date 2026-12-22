@@ -1,0 +1,160 @@
+#!/usr/bin/env node
+// Schema der Regionspakete (docs/regionen/REGELWERK.md): jedes Feld mit Pflicht, Prüfung und Bedeutung, an einer Stelle.
+// Genutzt von tests/check-regions.js und tools/region-db.js. Aufruf von Hand:
+//   node tools/region-schema.js            prüft alle Pakete und listet offene Felder
+//   node tools/region-schema.js --doc      schreibt die Feldtabelle in docs/regionen/REGELWERK.md neu
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+const ROOT = path.resolve(__dirname, '..');
+const JS_DIR = path.join(ROOT, 'prototype', 'src', 'js');
+const DOC = path.join(ROOT, 'docs', 'regionen', 'REGELWERK.md');
+const read = (f) => fs.readFileSync(path.join(JS_DIR, f), 'utf8');
+
+// ---- Prüfer: geben '' zurück oder sagen, was nicht stimmt ----
+const P = {
+  text: (v) => (typeof v === 'string' && v.trim() ? '' : 'Text erwartet'),
+  ja: (v) => (typeof v === 'boolean' ? '' : 'true oder false erwartet'),
+  fn: (v) => (typeof v === 'function' ? '' : 'Funktion erwartet'),
+  farbe: (v) => (/^#[0-9a-f]{6}$/i.test(v) ? '' : 'Farbe #rrggbb erwartet, nicht ' + JSON.stringify(v))
+};
+const zahl = (a, b) => (v) => (Number.isFinite(v) && v >= a && v <= b ? '' : `Zahl von ${a} bis ${b} erwartet, nicht ${v}`);
+const eins = (...w) => (v) => (w.includes(v) ? '' : `${JSON.stringify(v)} ist unbekannt (erlaubt: ${w.join(', ')})`);
+const liste = (f, min = 0) => (v) => (!Array.isArray(v) ? 'Liste erwartet' : v.length < min ? `mindestens ${min} Einträge, es sind ${v.length}` : v.map((x, i) => { const e = f(x); return e && `[${i}] ${e}`; }).find(Boolean) || '');
+const spanne = (a, b) => (v) => (Array.isArray(v) && v.length === 2 && v.every(Number.isFinite) && v[0] <= v[1] && v[0] >= a && v[1] <= b ? '' : `Spanne [von, bis] zwischen ${a} und ${b} erwartet`);
+const eindeutig = (f) => (v) => f(v) || (new Set(v).size === v.length ? '' : 'Eintrag doppelt');
+const werte = (f) => (v) => (!v || typeof v !== 'object' || Array.isArray(v) ? 'Objekt erwartet' : Object.entries(v).map(([k, x]) => { const e = f(x); return e && `${k}: ${e}`; }).find(Boolean) || '');
+// Objekt mit festen Feldern: „?“ am Namen = freiwillig; unbekannte Namen sind ein Fehler (Tippfehler fallen sonst nie auf)
+const obj = (felder, offen) => (v) => {
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return 'Objekt erwartet';
+  for (const [k0, f] of Object.entries(felder)) { const k = k0.replace('?', ''); if (v[k] == null) { if (!k0.endsWith('?')) return `${k} fehlt`; continue; } const e = f(v[k]); if (e) return `${k}: ${e}`; }
+  const fremd = offen ? [] : Object.keys(v).filter((k) => !(k in felder) && !(k + '?' in felder)); return fremd.length ? `unbekanntes Feld ${fremd.join(', ')}` : '';
+};
+const TIERE = ['hund', 'katze'];           // Haustierarten mit Zeichnung (PETSP, 16-haustiere.js); F4 ergänzt weitere
+const NAMEN = eindeutig(liste(P.text, 3));
+const GESTEN = ['look', 'scrape', 'stretch', 'phone']; // Leerlauf-Gesten mit Zeichnung (00n2-puppe-zeichnen.js); F4 ergänzt Buch, Notizblock, Werkzeug
+const TAG = zahl(1, 366);
+const tier = (v) => obj({ sp: eins(...TIERE), n: P.text }, true)(v);
+
+// ---- Felder. pf: 'alle' (jedes Paket, auch wip) | 'live' (spielbar) | 'frei' (freiwillig); eigen: spielbare Regionen außer
+// Süddeutschland brauchen einen eigenen Wert, geerbt gilt nicht; ab: Etappe, die das Feld füllt, bis dahin nur ein Hinweis ----
+const SCHEMA = {
+  // Rahmen
+  n: { g: 'Rahmen', pf: 'alle', eigen: 1, f: P.text, t: 'Name der Region' },
+  wip: { g: 'Rahmen', pf: 'frei', f: P.ja, t: '`true` = im Bau, in keinem Menü wählbar; erst auf `false`, wenn der Validator grün ist' },
+  gardenName: { g: 'Rahmen', pf: 'live', eigen: 1, f: P.text, t: 'Name des Startgartens' },
+  loc0: { g: 'Rahmen', pf: 'alle', eigen: 1, f: P.text, t: 'Standort des Startgartens (Schlüssel aus `LOCS`)' },
+  era: { g: 'Rahmen', pf: 'live', f: P.text, t: 'Zeit, in der der Garten spielt (E10); steuert Geräte und Gesten' },
+  intro: { g: 'Rahmen', pf: 'live', eigen: 1, f: (v) => (typeof v === 'string' ? '' : 'Text erwartet'), t: 'Begrüßungskarte beim ersten Besuch' },
+  // Schalter und Profile
+  can: { g: 'Schalter', pf: 'live', f: obj({ lawn: P.ja, power: P.ja, tap: P.ja }), t: 'Schalter: `lawn` Rasen und Mähen, `power` Strom und Solar, `tap` Wasserhahn als Rückfall. Abfrage nur über `regCan(…)`' },
+  water: { g: 'Schalter', pf: 'live', f: obj({ quellen: liste(obj({ k: P.text, n: P.text, art: eins('regen', 'leitung'), foerder: eins('selbst', 'keine'), t: P.text }, true), 1), geraete: liste(obj({ k: P.text, n: P.text, foerder: eins('hand', 'strom', 'selbst'), eff: zahl(0.3, 2), quellen: liste(P.text, 1) }, true), 1) }), t: 'Wasserquellen und Gießgeräte mit Wirkungsgrad' },
+  waterVessel: { g: 'Schalter', pf: 'live', f: eins('barrel', 'cistern'), t: 'Bild des Regenspeichers' },
+  waterCap: { g: 'Schalter', pf: 'frei', f: zahl(50, 20000), t: 'Fassungsvermögen des Speichers in Litern, sonst nach Ausbau' },
+  roofCatch: { g: 'Schalter', pf: 'frei', f: zahl(0, 1), t: 'Anteil des Dachregens, der im Speicher ankommt' },
+  view: { g: 'Schalter', pf: 'live', eigen: 1, f: obj({ az: zahl(0, 360) }), t: 'Startkamera: Blickrichtung mit freier Sicht auf die Beete' },
+  g0: { g: 'Schalter', pf: 'live', eigen: 1, f: P.fn, t: 'Startgarten: Grundstücksgröße (`lawn.w/d`), Wege, Beete, Bäume, Kompost, Schuppen, `deko`' },
+  start: { g: 'Schalter', pf: 'live', ab: 'F6', f: obj({ w: spanne(4, 20), d: spanne(4, 20), beete: spanne(1, 8), baeume: spanne(0, 6), abstand: zahl(0.2, 2), weg: zahl(0.3, 1.5), suedfrei: P.ja }), t: 'Regeln für erzeugte Startgärten: Spannen für Breite, Tiefe, Zahl der Beete und Bäume, Mindestabstand, Wegbreite, `suedfrei` = nichts Hohes südlich der Beete' },
+  // Pflanzen
+  trees: { g: 'Pflanzen', pf: 'live', eigen: 1, f: eindeutig(liste(P.text, 2)), t: 'Obstarten aus `OBST`' },
+  crops: { g: 'Pflanzen', pf: 'live', eigen: 1, f: eindeutig(liste(P.text, 10)), t: 'Kulturen aus `PLAN`' },
+  win: { g: 'Pflanzen', pf: 'live', eigen: 1, f: werte(liste(TAG, 2)), t: 'Saat- und Pflanzfenster je Kultur (Tag im Jahr)' },
+  cropNames: { g: 'Pflanzen', pf: 'frei', f: werte(P.text), t: 'Namen der Kulturen in der Landessprache, für Sprechblasen' },
+  hedges: { g: 'Pflanzen', pf: 'live', eigen: 1, f: eindeutig(liste(P.text, 1)), t: 'Hecken zur Wahl' },
+  // Tiere
+  birds: { g: 'Tiere', pf: 'alle', f: liste(obj({ k: P.text, n: P.text, p: liste(zahl(0, 1), 12), wo: eins('boden', 'sitz', 'stamm', 'luft'), pt: zahl(1, 3), t: P.text }, true), 15), t: 'Mindestens 15 Vogelarten mit Monatskurve und Rollen `wurm`, `laus`, `beere`' },
+  birdCalls: { g: 'Tiere', pf: 'live', eigen: 1, f: liste((c) => P.text(typeof c === 'string' ? c : c.k), 4), t: 'Vogelstimmen aus `CALLK`' },
+  fauna: { g: 'Tiere', pf: 'live', eigen: 1, f: werte(obj({ k: P.text, n: P.text, t: P.text }, true)), t: 'Wildtiere nach Rolle (`schnecke`, `mauer`, `laut` …)' },
+  cats: { g: 'Tiere', pf: 'live', eigen: 1, f: liste(obj({ id: P.text, n: P.text, fell: P.text, ch: P.text, dig: zahl(0, 3), p: zahl(1, 100), t: P.text }), 1), t: 'Nachbarskatzen, die zu Besuch kommen' },
+  pets: { g: 'Tiere', pf: 'live', eigen: 1, f: obj({ arten: eindeutig(liste(eins(...TIERE), 1)), start: liste(tier), def: werte((v) => (v && P.text(v.n) === '' ? '' : 'n fehlt')), names: werte(NAMEN), 'besuch?': eindeutig(liste(eins(...TIERE))) }), t: 'Haustiere: erlaubte `arten`, Startliste, Voreinstellung, Namenslisten je Art, `besuch` = erlaubte Besuchstiere' },
+  // Figur
+  chr: { g: 'Figur', pf: 'live', eigen: 1, f: obj({ hats: liste(P.text), 'def?': werte(() => '') }), t: 'Kopfbedeckungen und Standardkleidung `def`' },
+  names: { g: 'Figur', pf: 'live', ab: 'F4', eigen: 1, f: obj({ figur: NAMEN }), t: 'Namensliste der Figur für den Namenswürfel, passend zu Region und Zeit' },
+  gesten: { g: 'Figur', pf: 'live', ab: 'F4', f: liste(obj({ k: eins(...GESTEN), 'p?': zahl(0, 1), 'von?': zahl(0, 24), 'bis?': zahl(0, 24), 'wetter?': eins('trocken', 'regen', 'heiss', 'kalt'), 'ort?': eins('beet', 'baum', 'schuppen', 'sitz') }), 2), t: 'Leerlauf-Gesten mit Gewicht `p`, Uhrzeit `von`/`bis`, Wetter und Ort. Handy (`phone`) nur in der Gegenwart (E10)' },
+  pause: { g: 'Figur', pf: 'live', eigen: 1, f: obj({ n: P.text, kopf: P.text, ort: liste(P.text, 1), heiss: liste(P.text, 1), regen: liste(P.text, 1), schatten: zahl(10, 45), dauer: spanne(5, 300), essen: liste(P.text, 1), trinken: liste(P.text, 1), sprueche: liste(P.text, 3) }), t: 'Pause: Orte, Essen und Trinken (`RASTDRAW`), Dauer, Sprüche' },
+  // Bauten und Ausstattung
+  shed: { g: 'Bauten', pf: 'live', eigen: 1, f: obj({ wall: liste(P.text, 1), roof: liste(P.text, 1), cover: liste(P.text, 1), door: liste(P.text, 1), win: liste(P.text, 1), col: werte(liste((c) => (c === null ? '' : P.farbe(c)), 1)), 'kit?': (v) => P.text(v.wall) }), t: 'Baukasten der Hütte: erlaubte Teile, Farben, Startbau `kit`' },
+  shedStyle: { g: 'Bauten', pf: 'frei', f: P.text, t: 'Eigenes Hüttenmodell' },
+  house: { g: 'Bauten', pf: 'live', eigen: 1, f: werte((v) => (typeof v === 'string' || Number.isFinite(v) ? '' : 'Text oder Zahl erwartet')), t: 'Wohnhaus und Gelände am Rand (`terraceY`/`terraceD` Terrasse, `porchY`/`porchD` Veranda)' },
+  pergola: { g: 'Bauten', pf: 'frei', f: obj({ x: zahl(-10, 10), z: zahl(-10, 10), y: zahl(0, 3), w: zahl(0.5, 8), d: zahl(0.5, 8), h: zahl(1, 4), wood: P.farbe, leaf: P.farbe, leaf2: P.farbe }), t: 'Pergola' },
+  anker: { g: 'Bauten', pf: 'live', ab: 'F4', f: liste(obj({ k: eins('dach', 'baum', 'pergola', 'mauer', 'pfosten'), 'max?': zahl(0.5, 12) }), 2), t: 'Woran Lichterketten hängen dürfen, `max` = größte Länge in m' },
+  edge: { g: 'Bauten', pf: 'live', f: P.text, t: 'Einfassung am Gartenrand' },
+  edgeSides: { g: 'Bauten', pf: 'frei', f: eindeutig(liste(eins('N', 'O', 'S', 'W', 'E'))), t: 'Seiten mit Einfassung' },
+  labels: { g: 'Bauten', pf: 'live', eigen: 1, f: obj({ tank: P.text, tankPl: P.text, tankCrack: P.text, tank2Add: P.text, tank2Del: P.text }), t: 'Bezeichnungen des Regenspeichers in der Oberfläche (deutsch)' },
+  well: { g: 'Bauten', pf: 'live', eigen: 1, f: P.text, t: 'Art des Brunnens' },
+  monobloc: { g: 'Bauten', pf: 'frei', f: P.ja, t: 'Monobloc-Stuhl im Katalog' },
+  deko: { g: 'Bauten', pf: 'live', eigen: 1, f: werte(obj({ n: P.text, c: P.farbe, c2: P.farbe })), t: 'Namen und Farben der Ausstattung' },
+  // Aussehen
+  ownLook: { g: 'Aussehen', pf: 'frei', f: P.ja, t: 'Eigene Farben; außer in Süddeutschland immer `true`' },
+  style: { g: 'Aussehen', pf: 'live', f: P.text, t: 'Stil des Pakets' },
+  ground: { g: 'Aussehen', pf: 'live', eigen: 1, f: obj({ soil: liste(P.farbe, 2), path: P.farbe, lawn: werte(P.farbe) }), t: 'Erde, Wege, Bodenfarbe je Jahreszeit' },
+  scene: { g: 'Aussehen', pf: 'live', eigen: 1, f: obj({ sky: liste(P.farbe, 2), hemi: liste(P.farbe, 2), sun: P.farbe }, true), t: 'Himmel, Licht, Horizont' },
+  props: { g: 'Aussehen', pf: 'live', eigen: 1, f: werte((v) => (Array.isArray(v) ? liste(P.farbe, 1)(v) : P.farbe(v))), t: 'Farben fester Gegenstände' },
+  // Klang
+  amb: { g: 'Klang', pf: 'live', eigen: 1, f: liste(obj({ k: P.text }, true), 1), t: 'Umgebungsgeräusche aus `AMBK`' },
+  music: { g: 'Klang', pf: 'live', eigen: 1, f: obj({ voice: P.text, scale: liste(zahl(0, 11), 7), penta: liste(zahl(0, 11), 4), progs: liste(liste(zahl(0, 6), 2), 1), rootOff: zahl(-12, 12), bpmScale: zahl(0.5, 2), densScale: zahl(0.3, 2) }), t: 'Tonart, Akkordfolgen, Klangfarbe aus `MUSV`' },
+  // Sprache und Ziele
+  say: { g: 'Sprache und Ziele', pf: 'live', eigen: 1, f: werte((v) => (v === null || Array.isArray(v) || typeof v === 'object' ? '' : 'Liste erwartet')), t: 'Sprüche: 100 % der `SAYS`-Schlüssel in der Landessprache' },
+  moodLine: { g: 'Sprache und Ziele', pf: 'frei', fremd: 1, f: werte(P.text), t: 'Zustand eines Beets als Satzende' },
+  treeMoodLine: { g: 'Sprache und Ziele', pf: 'frei', fremd: 1, f: werte(P.text), t: 'Zustand eines Baums als Satzende' },
+  treeSay: { g: 'Sprache und Ziele', pf: 'frei', fremd: 1, f: werte(P.text), t: 'Baum als Satzanfang, je Art aus `trees`' },
+  bedSay: { g: 'Sprache und Ziele', pf: 'frei', fremd: 1, f: (v) => (/\{x\}/.test(v) ? '' : '{x} für die Beetnummer fehlt'), t: 'Beet als Satzanfang' },
+  listSep: { g: 'Sprache und Ziele', pf: 'frei', fremd: 1, f: (v) => (typeof v === 'string' ? '' : 'Text erwartet'), t: 'Wort für „und“ in Aufzählungen' },
+  bloomMsg: { g: 'Sprache und Ziele', pf: 'frei', fremd: 1, f: werte(P.text), t: 'Meldungen zur ersten Blüte' },
+  recipes: { g: 'Sprache und Ziele', pf: 'frei', fremd: 1, f: (v) => (Array.isArray(v) && v.length >= 6 ? '' : 'mindestens 6 Rezepte'), t: 'Regionale Rezepte' },
+  goals: { g: 'Sprache und Ziele', pf: 'frei', fremd: 1, f: (v) => (Array.isArray(v) && v.length >= 10 ? '' : 'mindestens 10 Ziele'), t: 'Ziele, mit den Hut-Zielen `korbT`, `folge`, `fleiss`' },
+  chapters: { g: 'Sprache und Ziele', pf: 'frei', fremd: 1, f: (v) => (Array.isArray(v) && v.length ? '' : 'Liste erwartet'), t: 'Kapitel aus gültigen Ziel-Kennungen; Pflicht, sobald es `goals` gibt' }
+};
+
+// ---- Pakete laden wie im Spiel: jede Datei 15-region-<k>.js, Startbäume aus 25-obst.js als Platzhalter mit echten Schlüsseln ----
+const regionFiles = () => fs.readdirSync(JS_DIR).filter((f) => /^15-region-[a-z0-9_-]+\.js$/.test(f)).sort();
+const loadRegions = () => {
+  const ctx = { ROWS: ['TTTTT'], REG: { loc0: 'ulm' } };
+  for (const m of read('25-obst.js').matchAll(/^const (\w+0) = \(\) => \(\{([\s\S]*?)\n\}\);/gm)) {
+    const f = (k) => (m[2].match(new RegExp('\\b' + k + ": '(\\w+)'")) || [])[1];
+    if (f('art')) ctx[m[1]] = () => ({ id: f('id'), art: f('art'), v: f('v'), ul: f('ul'), s: { age: +(m[2].match(/age: (\d+)/) || [0, 5])[1], G: [] } });
+  }
+  vm.runInNewContext([read('14-regionen.js'), ...regionFiles().map(read)].join('\n') + '\nObject.keys(REGDEF).forEach((k) => { REGIONS[k] = REGDEF[k](REGIONS.sued); });\nthis.__R = REGIONS;', ctx);
+  return ctx.__R;
+};
+
+// Prüft ein Paket. err = Fehler, offen = Felder, die erst eine spätere Etappe füllt oder die einem Paket im Bau noch fehlen
+const checkRegion = (k, R, S) => {
+  const err = [], offen = [];
+  for (const f of Object.keys(R)) if (!SCHEMA[f]) err.push(`${f}: Feld steht nicht im Schema (Tippfehler? sonst in tools/region-schema.js eintragen)`);
+  for (const [f, d] of Object.entries(SCHEMA)) {
+    const v = R[f], pflicht = d.pf === 'alle' || (d.pf === 'live') || (d.fremd && k !== 'sued'), geerbt = k !== 'sued' && d.eigen && v !== undefined && v === S[f];
+    const melde = (t) => (d.ab ? offen.push(`${f} (${d.ab})`) : R.wip && d.pf !== 'alle' ? offen.push(`${f}: ${t}`) : err.push(`${f}: ${t}`));
+    if (v === undefined) { if (pflicht && !(k === 'sued' && f === 'g0')) melde('fehlt'); continue; }
+    if (geerbt) { melde('von Süddeutschland geerbt, braucht einen eigenen Wert'); continue; }
+    const e = d.f(v); if (e) err.push(`${f}: ${e}`);
+  }
+  // Regeln über mehrere Felder
+  if (k !== 'sued' && R.ownLook !== true) err.push('ownLook: muss true sein');
+  if (R.can && R.can.tap === false && ((R.water || {}).quellen || []).some((q) => q.art === 'leitung')) err.push('can.tap ist false, aber water.quellen enthält eine Leitung');
+  if (R.can && R.can.power === false && R.g0 && ((R.g0().shed || {}).kit || {}).solar) err.push('can.power ist false, aber der Startschuppen hat Solarmodule');
+  if (R.pets) for (const a of R.pets.arten || []) for (const t of ['def', 'names']) if (!(R.pets[t] || {})[a]) err.push(`pets.${t}.${a}: fehlt`);
+  if (Array.isArray(R.gesten) && R.era !== 'contemporary' && R.gesten.some((g) => g.k === 'phone')) err.push('gesten: Handy nur in der Gegenwart (E10)');
+  if (Array.isArray(R.anker) && R.anker.some((a) => a.k === 'pergola') && !R.pergola) err.push('anker: pergola ohne Pergola im Paket');
+  return { err, offen };
+};
+
+const docTable = () => {
+  const out = []; let g = '';
+  for (const [f, d] of Object.entries(SCHEMA)) {
+    if (d.g !== g) { g = d.g; out.push('', `### ${g}`, '| Feld | Pflicht | Bedeutung |', '|---|---|---|'); }
+    out.push(`| \`${f}\` | ${d.ab ? 'ab ' + d.ab : d.pf === 'alle' ? 'immer' : d.fremd ? 'außer Süd' : d.pf === 'live' ? (d.eigen ? 'ja, eigener Wert' : 'ja, darf erben') : 'freiwillig'} | ${d.t} |`);
+  }
+  return out.join('\n').trim();
+};
+const MARK = /(<!-- SCHEMA ANFANG[^\n]*-->\n)[\s\S]*?(\n<!-- SCHEMA ENDE -->)/;
+const docStale = () => { const m = fs.readFileSync(DOC, 'utf8').match(MARK); return !m || m[0] !== m[1] + docTable() + m[2]; };
+
+module.exports = { SCHEMA, loadRegions, regionFiles, checkRegion, docStale };
+
+if (require.main === module) {
+  if (process.argv.includes('--doc')) { fs.writeFileSync(DOC, fs.readFileSync(DOC, 'utf8').replace(MARK, (_, a, b) => a + docTable() + b)); console.log('Feldtabelle in docs/regionen/REGELWERK.md aktualisiert'); }
+  const R = loadRegions(); let n = 0;
+  for (const [k, r] of Object.entries(R)) { const c = checkRegion(k, r, R.sued); n += c.err.length; console.log(`[${k}] ${c.err.length ? 'FEHLER\n  ' + c.err.join('\n  ') : 'ok'}${c.offen.length ? '\n  offen: ' + c.offen.join(', ') : ''}`); }
+  if (n) process.exit(1);
+}

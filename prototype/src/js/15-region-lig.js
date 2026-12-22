@@ -87,7 +87,7 @@ REGDEF.lig = (S) => ({
   },
   style: 'papier',
   // Kein Rasen in Ligurien: trockene Mittelmeer-Erde mit Kalkstein-Schotter und flachen Naturstein-Trittplatten
-  ground: { noLawn: true, soil: ['#8c5432', '#8c5432'], path: '#9a9690', lawn: { win: '#9a9690', spr: '#dba074', sum: '#dba074', dry: '#d9ccb0', aut: '#dba074', side: '#9a9690' } },
+  ground: { soil: ['#8c5432', '#8c5432'], path: '#9a9690', lawn: { win: '#9a9690', spr: '#dba074', sum: '#dba074', dry: '#d9ccb0', aut: '#dba074', side: '#9a9690' } },
   // Minimaler flacher Zwei-Farben-Horizont (Himmel & Erde)
   scene: {
     sky: ['#e8ecee', '#2b2422'], hemi: ['#f5ebd2', '#9a9690'], sun: '#f5ebd2'
@@ -132,7 +132,7 @@ REGDEF.lig = (S) => ({
   // Endliche Wasserknappheit: Zisterne (1200 l), 80 % Dachabfluss (Mönch-/Nonnenziegel), kein endloser Leitungswasser-Rückfall
   waterCap: 1200,
   roofCatch: 0.8,
-  noTap: true,
+  can: { lawn: false, power: true, tap: false }, // kein Rasen, kein Wasserhahn als Rückfall
   water: {
     quellen: [
       { k: 'tonne', n: 'Zisterne (Cisterna)', art: 'regen', kap: [1200, 1800], foerder: 'selbst', t: 'Unterirdische Steinterrassen-Zisterne. Sammelt 80 % des Regens vom Ziegeldach; im trockenen Sommer begrenzt.' },

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.30",
-    "generatedAt": "2026-12-22T15:21:35.461Z",
+    "version": "0.31",
+    "generatedAt": "2026-12-22T15:39:37.602Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -323,6 +323,11 @@
             "#3d6597"
           ]
         }
+      },
+      "can": {
+        "lawn": true,
+        "power": true,
+        "tap": true
       },
       "view": {
         "az": 225
@@ -1544,6 +1549,11 @@
             "frame": "#f5ebd2"
           }
         }
+      },
+      "can": {
+        "lawn": true,
+        "power": true,
+        "tap": true
       },
       "view": {
         "az": 225
@@ -3649,6 +3659,11 @@
           }
         }
       },
+      "can": {
+        "lawn": false,
+        "power": true,
+        "tap": false
+      },
       "view": {
         "az": 135
       },
@@ -3663,7 +3678,6 @@
       },
       "style": "papier",
       "ground": {
-        "noLawn": true,
         "soil": [
           "#8c5432",
           "#8c5432"
@@ -4931,7 +4945,6 @@
       },
       "waterCap": 1200,
       "roofCatch": 0.8,
-      "noTap": true,
       "recipes": [
         [
           "pesto",
@@ -12260,11 +12273,17 @@
   },
   "checks": {
     "sued": {
-      "okCount": 14,
+      "okCount": 15,
       "errCount": 0,
-      "total": 15,
-      "pct": 93,
+      "total": 16,
+      "pct": 94,
       "items": [
+        {
+          "id": "schema",
+          "label": "Schema (REGELWERK.md)",
+          "status": "ok",
+          "detail": "offen: start (F6), names (F4), gesten (F4), anker (F4)"
+        },
         {
           "id": "ownLook",
           "label": "ownLook",
@@ -12358,11 +12377,17 @@
       ]
     },
     "jp": {
-      "okCount": 19,
+      "okCount": 20,
       "errCount": 0,
-      "total": 19,
+      "total": 20,
       "pct": 100,
       "items": [
+        {
+          "id": "schema",
+          "label": "Schema (REGELWERK.md)",
+          "status": "ok",
+          "detail": "offen: start (F6), names (F4), gesten (F4), anker (F4)"
+        },
         {
           "id": "ownLook",
           "label": "ownLook",
@@ -12480,11 +12505,17 @@
       ]
     },
     "lig": {
-      "okCount": 19,
+      "okCount": 20,
       "errCount": 0,
-      "total": 19,
+      "total": 20,
       "pct": 100,
       "items": [
+        {
+          "id": "schema",
+          "label": "Schema (REGELWERK.md)",
+          "status": "ok",
+          "detail": "offen: start (F6), names (F4), gesten (F4), anker (F4)"
+        },
         {
           "id": "ownLook",
           "label": "ownLook",

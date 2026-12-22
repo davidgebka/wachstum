@@ -1,0 +1,150 @@
+# Regelwerk: global oder regional (F1, #28)
+
+Verbindlich für alle, die eine Region anlegen oder ändern. Das Schema dazu steht in `tools/region-schema.js`; `node tests/check-regions.js` prüft jedes Paket dagegen.
+
+## 1. Drei Schichten
+
+| Schicht | Was dazu gehört | Wo es steht |
+|---|---|---|
+| **Globale Mechanik** – überall gleich | Wasserhaushalt, Nährstoffe, Kompost, Unkraut (F6), Rasenwachstum, Strom, Ranken (F6), Wachstum und Ertrag, Obstbäume, Krankheiten, Platzregeln, Bedienung | Dateien `20-` bis `49-`; sie fragen Felder und Schalter, **nie** den Namen einer Region (`REGK`) |
+| **Regionaler Inhalt** – jede Region füllt ihn selbst | Farben, Hütte, Regenspeicher, Kompost-Variante, Pause, Pflanzen und Saatfenster, Vögel und Tiere, Kleidung, Namen, Klang, Sprechblasen, Rezepte, Ziele | Paket `prototype/src/js/15-region-<k>.js` |
+| **Regionale Schalter und Profile** – stellen die Mechanik ein | `can` (Rasen, Strom, Wasserhahn), `water`, `waterCap`, `roofCatch`, Gelände in `house`, Startkamera `view`, Grundstück und Startgarten `g0`, Regeln `start` | Paket, Abfrage der Schalter über `regCan('lawn')`, `regCan('power')`, `regCan('tap')` |
+
+**Im Zweifel:** Rechnet es etwas aus, ist es global. Kann man es sehen, hören oder lesen, ist es regional. Hängt beides zusammen, bekommt die Mechanik eine Zahl oder einen Schalter aus dem Paket.
+
+## 2. Regeln
+
+1. **Kataloge sind global, die Auswahl ist regional.** Kulturen, Obstarten, Vögel, Felle, Geräusche und Pausenbilder stehen je einmal im Katalog. Das Paket nennt nur Schlüssel. Fehlt etwas, kommt es zuerst in den Katalog.
+2. **Nichts still erben.** Ein Paket beginnt mit `...S` (Süddeutschland). Felder mit „eigener Wert“ in der Tabelle müssen überschrieben werden, sonst meldet der Validator einen Fehler.
+3. **Neue Felder zuerst ins Schema.** Unbekannte Felder sind ein Fehler, so fallen Tippfehler auf. Danach `node tools/region-schema.js --doc`.
+4. **Sprache:** Oberfläche, Menüs und Tooltips sind deutsch. Alles, was die Figur sagt, kommt aus `say`, `moodLine`, `treeMoodLine`, `treeSay`, `bedSay` und `pause.sprueche` und ist in der Landessprache.
+5. **Zeit (E10):** `era` bestimmt, was es gibt. Handy und Solarmodule passen nicht in jede Zeit.
+6. **Farben:** `ownLook: true`; die Wahl in „Darstellung“ geht trotzdem vor.
+7. **Süddeutschland ist die Basis.** Seine Werte ändern sich nicht nebenbei (`tests/vergleich-sued.json`). `LOCS` wird nie umsortiert.
+8. **Namen:** Keine echten Personen, keine Klischees. Anspielungen (z. B. Ghibli bei Tieren in Japan) bleiben leise.
+
+### Startgärten (`g0`, ab F6 `start`)
+- Alle Beete sind vom Weg aus erreichbar, und nichts Hohes steht südlich der Beete.
+- Schuppen, Kompost, Bäume und Beete überschneiden sich nicht; der Kompost steht im Halbschatten oder am Rand.
+- Mindestens ein Sitzplatz, mindestens zwei Beete, mindestens ein Baum.
+- Der Startgarten zeigt in den ersten Wochen etwas zum Ernten oder Tun.
+- Die Tests behalten ihren festen Garten, auch wenn Startgärten später erzeugt werden.
+
+## 3. Neue Region anlegen
+
+1. `node tools/region-db.js --matrix` zeigt den Stand aller Regionen.
+2. Dossier in `docs/regionen/<name>.txt` lesen, Klima und Standort eintragen (`39-klima.js`, `LOCS` **nur hinten anhängen**).
+3. `15-region-<k>.js` mit `wip: true` anlegen. `node tools/region-schema.js` listet, was noch offen ist.
+4. Felder füllen, fehlende Bilder und Klänge in die Kataloge.
+5. `wip: false`, dann `python3 prototype/build.py`, `node tests/check-regions.js` und `node tools/region-db.js --embed tools/region-inspector.html`.
+
+## 4. Felder des Pakets
+
+„ab F4“ heißt: Das Feld ist festgelegt, wird aber erst in dieser Etappe gefüllt; bis dahin meldet der Validator es nur als offen.
+
+<!-- SCHEMA ANFANG (erzeugt mit node tools/region-schema.js --doc, nicht von Hand ändern) -->
+### Rahmen
+| Feld | Pflicht | Bedeutung |
+|---|---|---|
+| `n` | immer | Name der Region |
+| `wip` | freiwillig | `true` = im Bau, in keinem Menü wählbar; erst auf `false`, wenn der Validator grün ist |
+| `gardenName` | ja, eigener Wert | Name des Startgartens |
+| `loc0` | immer | Standort des Startgartens (Schlüssel aus `LOCS`) |
+| `era` | ja, darf erben | Zeit, in der der Garten spielt (E10); steuert Geräte und Gesten |
+| `intro` | ja, eigener Wert | Begrüßungskarte beim ersten Besuch |
+
+### Schalter
+| Feld | Pflicht | Bedeutung |
+|---|---|---|
+| `can` | ja, darf erben | Schalter: `lawn` Rasen und Mähen, `power` Strom und Solar, `tap` Wasserhahn als Rückfall. Abfrage nur über `regCan(…)` |
+| `water` | ja, darf erben | Wasserquellen und Gießgeräte mit Wirkungsgrad |
+| `waterVessel` | ja, darf erben | Bild des Regenspeichers |
+| `waterCap` | freiwillig | Fassungsvermögen des Speichers in Litern, sonst nach Ausbau |
+| `roofCatch` | freiwillig | Anteil des Dachregens, der im Speicher ankommt |
+| `view` | ja, eigener Wert | Startkamera: Blickrichtung mit freier Sicht auf die Beete |
+| `g0` | ja, eigener Wert | Startgarten: Grundstücksgröße (`lawn.w/d`), Wege, Beete, Bäume, Kompost, Schuppen, `deko` |
+| `start` | ab F6 | Regeln für erzeugte Startgärten: Spannen für Breite, Tiefe, Zahl der Beete und Bäume, Mindestabstand, Wegbreite, `suedfrei` = nichts Hohes südlich der Beete |
+
+### Pflanzen
+| Feld | Pflicht | Bedeutung |
+|---|---|---|
+| `trees` | ja, eigener Wert | Obstarten aus `OBST` |
+| `crops` | ja, eigener Wert | Kulturen aus `PLAN` |
+| `win` | ja, eigener Wert | Saat- und Pflanzfenster je Kultur (Tag im Jahr) |
+| `cropNames` | freiwillig | Namen der Kulturen in der Landessprache, für Sprechblasen |
+| `hedges` | ja, eigener Wert | Hecken zur Wahl |
+
+### Tiere
+| Feld | Pflicht | Bedeutung |
+|---|---|---|
+| `birds` | immer | Mindestens 15 Vogelarten mit Monatskurve und Rollen `wurm`, `laus`, `beere` |
+| `birdCalls` | ja, eigener Wert | Vogelstimmen aus `CALLK` |
+| `fauna` | ja, eigener Wert | Wildtiere nach Rolle (`schnecke`, `mauer`, `laut` …) |
+| `cats` | ja, eigener Wert | Nachbarskatzen, die zu Besuch kommen |
+| `pets` | ja, eigener Wert | Haustiere: erlaubte `arten`, Startliste, Voreinstellung, Namenslisten je Art, `besuch` = erlaubte Besuchstiere |
+
+### Figur
+| Feld | Pflicht | Bedeutung |
+|---|---|---|
+| `chr` | ja, eigener Wert | Kopfbedeckungen und Standardkleidung `def` |
+| `names` | ab F4 | Namensliste der Figur für den Namenswürfel, passend zu Region und Zeit |
+| `gesten` | ab F4 | Leerlauf-Gesten mit Gewicht `p`, Uhrzeit `von`/`bis`, Wetter und Ort. Handy (`phone`) nur in der Gegenwart (E10) |
+| `pause` | ja, eigener Wert | Pause: Orte, Essen und Trinken (`RASTDRAW`), Dauer, Sprüche |
+
+### Bauten
+| Feld | Pflicht | Bedeutung |
+|---|---|---|
+| `shed` | ja, eigener Wert | Baukasten der Hütte: erlaubte Teile, Farben, Startbau `kit` |
+| `shedStyle` | freiwillig | Eigenes Hüttenmodell |
+| `house` | ja, eigener Wert | Wohnhaus und Gelände am Rand (`terraceY`/`terraceD` Terrasse, `porchY`/`porchD` Veranda) |
+| `pergola` | freiwillig | Pergola |
+| `anker` | ab F4 | Woran Lichterketten hängen dürfen, `max` = größte Länge in m |
+| `edge` | ja, darf erben | Einfassung am Gartenrand |
+| `edgeSides` | freiwillig | Seiten mit Einfassung |
+| `labels` | ja, eigener Wert | Bezeichnungen des Regenspeichers in der Oberfläche (deutsch) |
+| `well` | ja, eigener Wert | Art des Brunnens |
+| `monobloc` | freiwillig | Monobloc-Stuhl im Katalog |
+| `deko` | ja, eigener Wert | Namen und Farben der Ausstattung |
+
+### Aussehen
+| Feld | Pflicht | Bedeutung |
+|---|---|---|
+| `ownLook` | freiwillig | Eigene Farben; außer in Süddeutschland immer `true` |
+| `style` | ja, darf erben | Stil des Pakets |
+| `ground` | ja, eigener Wert | Erde, Wege, Bodenfarbe je Jahreszeit |
+| `scene` | ja, eigener Wert | Himmel, Licht, Horizont |
+| `props` | ja, eigener Wert | Farben fester Gegenstände |
+
+### Klang
+| Feld | Pflicht | Bedeutung |
+|---|---|---|
+| `amb` | ja, eigener Wert | Umgebungsgeräusche aus `AMBK` |
+| `music` | ja, eigener Wert | Tonart, Akkordfolgen, Klangfarbe aus `MUSV` |
+
+### Sprache und Ziele
+| Feld | Pflicht | Bedeutung |
+|---|---|---|
+| `say` | ja, eigener Wert | Sprüche: 100 % der `SAYS`-Schlüssel in der Landessprache |
+| `moodLine` | außer Süd | Zustand eines Beets als Satzende |
+| `treeMoodLine` | außer Süd | Zustand eines Baums als Satzende |
+| `treeSay` | außer Süd | Baum als Satzanfang, je Art aus `trees` |
+| `bedSay` | außer Süd | Beet als Satzanfang |
+| `listSep` | außer Süd | Wort für „und“ in Aufzählungen |
+| `bloomMsg` | außer Süd | Meldungen zur ersten Blüte |
+| `recipes` | außer Süd | Regionale Rezepte |
+| `goals` | außer Süd | Ziele, mit den Hut-Zielen `korbT`, `folge`, `fleiss` |
+| `chapters` | außer Süd | Kapitel aus gültigen Ziel-Kennungen; Pflicht, sobald es `goals` gibt |
+<!-- SCHEMA ENDE -->
+
+## 5. Signatur-Mechaniken (Orientierung)
+| Region | Wasser / Klima | Architektur / Schatten | Flora / Fauna-Fokus |
+|---|---|---|---|
+| **Süddeutschland** (`sued`) | 4 Jahreszeiten, Tonne + Hahn | Holzschuppen, offene Wiese, Holzbank | Apfel, Zwetschge, Kirsche, Birne · 23 NABU-Vögel · Igel |
+| **Ligurien** (`lig`) | Endliche Zisterne (1.200 l), 80 % Dach, kein Hahn | Trockenmauer, Kalkstein-Zisterne, Pergola, Steinschuppen | Olive, Feige, Zitrone, Artischocke, Fenchel, Aubergine, Rosmarin, Oregano · 23 Küsten-/Macchia-Vögel · Mauereidechse, Riccio, Zikade |
+| **Japan / Tōhoku** (`jp`) | Schneewinter, Regenzeit (Tsuyu), Einmachen | Bambuszaun, dunkles Holz, Kawara-Ziegel | Kaki, Yuzu, Daikon, Edamame, Shiso · Kröte, Zikade, Windspiel |
+| **Island** (`is`) | Erdwärme-Gewächshaus, Pflanzenlicht, kurzer Sommer | Gewächshaus, dunkler Basalt/Kies | Nordische Kräuter, Beeren, Wurzelgemüse |
+| **New York** (`nyc`) | Städtische Hitzeinsel, Hochkisten | Ziegelmauer, community garden boxes | Stadtvögel, Tomaten, Kräuter, Kürbis |
+| **Levante** (`lev`) | Heiße Trockenzeit, Zisterne, Klostermauer | Kalksteinmauer, Schattenlaube | Granatapfel, Feige, Olive, Heilkräuter |
+| **Kerala** (`kl`) | Monsun, Mehrstock-Agroforst | Lateritstein, Palmdach | Kokos, Banane, Pfeffer, Gewürze |
+| **Kenia / Xochimilco (Chinampas)** | Regen-/Trockenzeiten, Kapillar-Bewässerung vom Kanal | Kanäle, *ahuejote*-Weiden, Schlamm-Beete | Mais, Bohne, Kürbis, Chili, Amaranth, Cempasúchil, Axolotl |
+| **Aotearoa (Māra Kai)** | Südhalbkugel, *maramataka*-Mondkalender, *rua kūmara* | *Mānuka*-Windschutz, Kies-/Steinmulch, *puke*-Hügel | *Kūmara*, *taro*, *hue*, *uwhi*, *tī kōuka*, *karaka*, *tūī*, *pīwakawaka* |

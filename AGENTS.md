@@ -22,9 +22,11 @@ Use this to inspect, compare, and edit regions **losslessly** without manually g
 - **`node tools/region-db.js --check`** — exits non-zero if any live (`wip: false`) region fails checklist requirements.
 - **`node tools/region-db.js --embed tools/region-inspector.html`** — refreshes the standalone offline HTML inspector/editor after modifying any region or asset.
 
+- **`node tools/region-schema.js`** — checks every package against the schema (required fields, types, inheritance) and lists open fields. New package fields must be added there first; then `--doc` rewrites the field table in `docs/regionen/REGELWERK.md`.
+
 **Workflow for adding or updating a region:**
 1. Run `node tools/region-db.js --matrix` to see current parity and missing fields.
-2. Consult `docs/regionen/CHECKLIST.md` and the region dossier in `docs/regionen/<name>.txt`.
+2. Read `docs/regionen/REGELWERK.md` (binding rules: what is global, what is regional; field table) and the region dossier in `docs/regionen/<name>.txt`.
 3. Apply edits to `prototype/src/js/15-region-<k>.js` (and any new global assets in `00a-`, `00b-`, `00i-`, `20-`, `25-`, `40-`, `45-`, `55-`, `62-`, `65b-`, `66-`, `90-`, `91b-`, `92-`). If the user hands you a `region-patch.json` exported from `tools/region-inspector.html`, apply only those changed keys directly.
 4. Rebuild (`python3 prototype/build.py`), validate (`node tests/check-regions.js`), and refresh the DB & inspector:
    ```bash

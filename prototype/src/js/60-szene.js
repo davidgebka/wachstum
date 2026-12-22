@@ -54,7 +54,7 @@ const buildGround = () => {
   (GARD.paths || [[0.4, -0.13, 6.4, 0.55], [0, 1.15, 0.55, 2.55]]).forEach(([x, z, w, d, a]) => {
     const px = x * fx, pz = LAWN.z + (z - LAWN.z) * fz, pw = w * (w > d ? fx : 1), pd = d * (d > w ? fz : 1);
     PATHR.push({ x: px, z: pz, w: pw, d: pd, a: a || 0 });
-    if (GRD.noLawn) {
+    if (!regCan('lawn')) {
       // Rustikale flache Naturstein-Trittplatten mit Zwischenraum auf karger Erde
       const stones = (typeof REG !== 'undefined' && REG && REG.props && REG.props.wallStones) || ['#9a9690', '#9a9690', '#9a9690', '#9a9690'];
       let q = Math.round(Math.abs(px * 97 + pz * 53)) + 17; const rr = () => { q = (q * 16807) % 2147483647; return q / 2147483647; };
@@ -69,7 +69,7 @@ const buildGround = () => {
       const m = new THREE.Mesh(new THREE.PlaneGeometry(pw, pd), pathMat); m.rotation.x = -Math.PI / 2; if (a) m.rotation.z = -a * Math.PI / 180; m.position.set(px, 0.003, pz); groundG.add(m);
     }
   });
-  if (GRD.noLawn) {
+  if (!regCan('lawn')) {
     // Flache Steine & Geröll locker auf der kargen Terrasse verteilt
     const rocks = ['#9a9690', '#9a9690', '#d9ccb0', '#9a9690'];
     let qr = 313; const rrn = () => { qr = (qr * 16807) % 2147483647; return qr / 2147483647; };

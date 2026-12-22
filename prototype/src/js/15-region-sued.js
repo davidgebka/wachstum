@@ -58,6 +58,8 @@ REGIONS.sued = {
       frame: ['#f5ebd2', '#543222', '#8c5432', '#3d6597']
     }
   },
+  // Schalter (docs/regionen/REGELWERK.md): Rasen und Mähen, Strom und Solar, Wasserhahn als Rückfall. Abfrage nur über regCan(…)
+  can: { lawn: true, power: true, tap: true },
   view: { az: 225 }, // Startkamera: Blickrichtung mit freier Sicht auf die Beete
   // Einfassung am Gartenrand: klassischer Jägerzaun nur entlang der Nordseite vor der Streuobstwiese
   edge: 'jaegerzaun',

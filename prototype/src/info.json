@@ -1,16 +1,24 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.30",
+  "version": "0.31",
   "datum": "2026-12-22",
   "neu": [
-    "Tiere in Bewegung: Der Hund steht erst auf, bevor er losläuft. Vögel fliegen um den Schuppen herum statt hindurch, und sie fliegen auf, wenn eine Katze nah kommt.",
-    "Regen und Arbeit: neue Kapuze, die den ganzen Kopf umschließt. Schirm und Mäher liegen jetzt wirklich in der Hand, und die Figur schaut sich um, streckt sich, scharrt mit dem Fuß oder schaut aufs Handy.",
-    "Schuppen: Das Baufenster schließt nach „Bauen“, das Gerüst passt zum geplanten Schuppen, die Erntekiste wandert beim Umsetzen mit, und keine Farbe steht mehr doppelt zur Wahl.",
-    "Bänke und andere Ausstattung stehen nach dem Umsetzen fest auf dem Boden. Beim Aussuchen des Platzes siehst du das Stück selbst.",
-    "Apfelschorf: Der Baum erklärt jetzt, was los ist, was heute hilft und was erst im Herbst oder Winter dran ist.",
-    "Augen passen bei dunkler Haut zum Gesicht, und die Figur spricht in Ligurien und Japan auch bei Aufgaben, Bäumen und Haustieren die Landessprache."
+    "Unter der Haube: Für alle Regionen gilt jetzt ein gemeinsames Regelwerk. Es legt fest, was überall gleich ist und was jede Region selbst mitbringt. Neue Regionen werden damit automatisch auf Vollständigkeit geprüft.",
+    "Rasen, Strom und Wasserhahn sind je Region ein- und ausschaltbar. An den bestehenden Gärten ändert sich dadurch nichts."
   ],
   "frueher": [
+    {
+      "version": "0.30",
+      "datum": "2026-12-22",
+      "neu": [
+        "Tiere in Bewegung: Der Hund steht erst auf, bevor er losläuft. Vögel fliegen um den Schuppen herum statt hindurch, und sie fliegen auf, wenn eine Katze nah kommt.",
+        "Regen und Arbeit: neue Kapuze, die den ganzen Kopf umschließt. Schirm und Mäher liegen jetzt wirklich in der Hand, und die Figur schaut sich um, streckt sich, scharrt mit dem Fuß oder schaut aufs Handy.",
+        "Schuppen: Das Baufenster schließt nach „Bauen“, das Gerüst passt zum geplanten Schuppen, die Erntekiste wandert beim Umsetzen mit, und keine Farbe steht mehr doppelt zur Wahl.",
+        "Bänke und andere Ausstattung stehen nach dem Umsetzen fest auf dem Boden. Beim Aussuchen des Platzes siehst du das Stück selbst.",
+        "Apfelschorf: Der Baum erklärt jetzt, was los ist, was heute hilft und was erst im Herbst oder Winter dran ist.",
+        "Augen passen bei dunkler Haut zum Gesicht, und die Figur spricht in Ligurien und Japan auch bei Aufgaben, Bäumen und Haustieren die Landessprache."
+      ]
+    },
     {
       "version": "0.29",
       "datum": "2026-12-22",

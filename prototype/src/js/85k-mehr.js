@@ -46,7 +46,7 @@ const bauenItems = () => {
       GARD.build ? ['Baustelle abbrechen', 'Laufendes Bauvorhaben beenden', run(() => CMD.buildStop())] : null,
       ['Schuppen ausbauen', 'Werkbank, Dachrinne und Erweiterungen', run(() => shedKitDialog('ausbau'))],
       !GARD.build ? ['Schuppen umsetzen', 'Einen neuen Platz im Garten wählen', run(() => shedPlaceStart())] : null,
-      [solarN() ? 'Strom und Akku' : 'Strom vom Dach', 'Solarmodule und Speicher verwalten', run(() => powerDialog())],
+      regCan('power') && [solarN() ? 'Strom und Akku' : 'Strom vom Dach', 'Solarmodule und Speicher verwalten', run(() => powerDialog())],
       solarN() ? ['Abend ansehen', 'Licht am Schuppen bei Dämmerung zeigen', run(() => eveSet(true))] : null
     ].filter(Boolean)],
     ['Möbel & Deko', [

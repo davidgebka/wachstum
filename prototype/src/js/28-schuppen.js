@@ -42,7 +42,7 @@ const shedDim = (k) => SHEDSIZE[(k || kitOf()).size] || SHEDSIZE.mittel;
 // Auffangfläche × Abflussbeiwert in m²: so viele Liter je Millimeter Regen laufen in die Tonne
 const roofCatch = (k) => { k = k || kitOf(); return shedDim(k).area * SHEDCOVER[k.cover].run; };
 // Solarmodule: je nach Dachgröße 2 bis 4 Plätze; beim Satteldach nach Osten und Westen
-const solarMax = (k) => (({ klein: 2, mittel: 3, gross: 4 })[(k && k.size) || 'mittel'] || 3);
+const solarMax = (k) => (!regCan('power') ? 0 : ({ klein: 2, mittel: 3, gross: 4 })[(k && k.size) || 'mittel'] || 3);
 
 // ---------- Strom (Roadmap Phase 6.5): Verbraucher und Einstellungen, das Modell steht in 46-strom.js ----------
 // Verbraucher: Bedarf in kWh am Tag, aufgeteilt in Tag und Abend

@@ -51,7 +51,6 @@ const LOCS = {
 };
 // Jeder Standort gehört zu einer Region (R2). Hamburg, Berlin, Köln und Leipzig ziehen um, sobald es Norddeutschland gibt.
 Object.values(LOCS).forEach((l) => { l.reg = l.reg || 'sued'; });
-const regLocs = () => Object.keys(LOCS).filter((k) => LOCS[k].reg === REGK);
 const locNow = () => LOCS[GARD.loc] || LOCS[REG.loc0];
 let LAT = locNow().lat * Math.PI / 180;
 const sunAt = (doy, h) => { const dec = 23.44 * Math.PI / 180 * Math.sin(2 * Math.PI * (284 + doy) / 365); const Hr = ((h - 1 - 20 / 60) - 12) * 15 * Math.PI / 180; const el = Math.asin(Math.sin(LAT) * Math.sin(dec) + Math.cos(LAT) * Math.cos(dec) * Math.cos(Hr)); const az = Math.atan2(Math.sin(Hr), Math.cos(Hr) * Math.sin(LAT) - Math.tan(dec) * Math.cos(LAT)) + Math.PI; return { el, az }; };
@@ -282,7 +281,7 @@ const runSim = (o) => {
   let crackD = GARD.crack != null && GARD.crack < y ? 0 : 999, crackNew = null;
   const capAt = (d) => (crackD <= d && !mends.some((m) => m >= crackD && m <= d) ? TANK - 0.6 * TANK1 : TANK); // gerissen hält eine Tonne nur noch 40 %
   let tank = Math.min(160, capAt(NSTART)), tapSum = 0, fromSum = 0, kp = 0, sp = 0;
-  const noTap = !!(typeof REG !== 'undefined' && REG && REG.noTap);
+  const noTap = typeof regCan !== 'undefined' && !regCan('tap');
   const regRoof = typeof REG !== 'undefined' && REG && Number.isFinite(REG.roofCatch) ? REG.roofCatch : null;
   const useTank = noTap || !hoseTap(), sprK = waterEff('sprenkler'), dripK = waterEff('tropf'); // mit Wasserhahn nimmt der Schlauch Leitungswasser (46-strom.js)
   const give = (b, mm) => {

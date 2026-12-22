@@ -11,6 +11,7 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
+const schema = require('./region-schema');
 
 const ROOT = path.resolve(__dirname, '..');
 const JS_DIR = path.join(ROOT, 'prototype', 'src', 'js');
@@ -145,28 +146,8 @@ function extractDatabase() {
   const sayKeys = Object.keys(SAYS).filter((k) => k !== 'rast');
 
   // 7. Load all 15-region-*.js files dynamically
-  const regFiles = fs.readdirSync(JS_DIR)
-    .filter((f) => /^15-region-[a-z0-9_-]+\.js$/.test(f))
-    .sort();
-  const regCtx = {
-    Math, Object, Array, JSON,
-    regYr: (a, b) => [b, b, b, a, a, a, a, a, a, a, b, b],
-    regMon: (ms, v, o) => Array.from({ length: 12 }, (_, i) => (ms.includes(i + 1) ? v : o || 0)),
-    tree0: () => ({ id: 'O1', art: 'apfel', v: 'boskoop', ul: 'mm106', s: { age: 12, G: [] } }),
-    plum0: () => ({ id: 'O2', art: 'zwetschge', v: 'hauszwetschge', ul: 'wavit', s: { age: 7, G: [] } }),
-    olive0: () => ({ id: 'O1', art: 'olive', v: 'taggiasca', ul: 'terra', s: { age: 18, G: [] } }),
-    lemon0: () => ({ id: 'O2', art: 'zitrone', v: 'sfusato', ul: 'volk', s: { age: 7, G: [] } }),
-    fig0: () => ({ id: 'O3', art: 'feige', v: 'dottato', ul: 'wurzel', s: { age: 10, G: [] } }),
-    kaki0: () => ({ id: 'O1', art: 'kaki', v: 'hiratanenashi', ul: 'kaki_s', s: { age: 14, G: [] } }),
-    yuzu0: () => ({ id: 'O2', art: 'yuzu', v: 'kitou', ul: 'karatachi', s: { age: 8, G: [] } }),
-    ume0: () => ({ id: 'O3', art: 'ume', v: 'nanko', ul: 'ume_s', s: { age: 11, G: [] } }),
-    ROWS: ['TTTTT'],
-    REG: { loc0: 'ulm' }
-  };
-  const regCode = [read('14-regionen.js'), ...regFiles.map(read)].join('\n') +
-    '\nObject.keys(REGDEF).forEach((k) => { REGIONS[k] = REGDEF[k](REGIONS.sued); });\nthis.__R = REGIONS;';
-  vm.runInNewContext(regCode, regCtx);
-  const rawRegions = regCtx.__R;
+  const regFiles = schema.regionFiles();
+  const rawRegions = schema.loadRegions();
 
   // Serialize each region cleanly (incl. g0() output)
   const regions = {};
@@ -275,6 +256,8 @@ function extractDatabase() {
   for (const [k, R] of Object.entries(regions)) {
     const items = [];
     const add = (id, label, status, detail) => items.push({ id, label, status, detail });
+    const sc = schema.checkRegion(k, rawRegions[k], rawRegions.sued);
+    add('schema', 'Schema (REGELWERK.md)', sc.err.length ? 'err' : 'ok', sc.err.join('; ') || (sc.offen.length ? 'offen: ' + sc.offen.join(', ') : 'vollständig'));
     add('ownLook', 'ownLook', (k === 'sued' || R.ownLook) ? 'ok' : 'err', String(!!R.ownLook));
     add('gardenName', 'gardenName', R.gardenName ? 'ok' : 'err', R.gardenName || 'fehlt');
     add('trees', 'trees', (R.trees || []).length >= 2 ? 'ok' : 'err', (R.trees || []).join(', ') || 'fehlt');

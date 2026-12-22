@@ -1,10 +1,11 @@
 #!/usr/bin/env node
-// Validator für Regionspakete (docs/regionen/CHECKLIST.md)
+// Validator für Regionspakete (docs/regionen/REGELWERK.md, Felder in tools/region-schema.js)
 // Prüft für jede spielbare Region (`wip: false`), dass Flora, Fauna, Klima, Pause, Klang,
 // Rezepte, Ziele, Labels, Einführung und Sprechblasen vollständig und fehlerfrei verdrahtet sind.
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
+const schema = require('../tools/region-schema');
 
 const ROOT = path.resolve(__dirname, '..');
 const JS_DIR = path.join(ROOT, 'prototype', 'src', 'js');
@@ -13,6 +14,9 @@ const read = (f) => fs.readFileSync(path.join(JS_DIR, f), 'utf8');
 const fail = [];
 const ok = (msg) => console.log('  OK ', msg);
 const bad = (msg) => { fail.push(msg); console.error('  ERR', msg); };
+
+// 0. Keine Reste einer Zusammenführung in Quellen und Werkzeugen
+[...fs.readdirSync(JS_DIR).map((f) => path.join(JS_DIR, f)), ...fs.readdirSync(path.join(ROOT, 'tools')).map((f) => path.join(ROOT, 'tools', f))].forEach((f) => { if (fs.statSync(f).isFile() && /^(<{7}|>{7}) /m.test(fs.readFileSync(f, 'utf8'))) bad(`${path.basename(f)}: Konfliktmarken einer Zusammenführung`); });
 
 // 1. Kompilierte index.html Syntax prüfen
 const html = fs.readFileSync(path.join(ROOT, 'prototype', 'index.html'), 'utf8');
@@ -71,35 +75,24 @@ for (const m of pflBild.matchAll(/\bm\.[FLS]\('(\w+)'/g)) if (!pflRollen.has(m[1
 ok(`Plant drawings: ${seiteKeys.size} side views, ${obenKeys.size} top views, ${pflRollen.size} colour roles`);
 
 // 3. Regionen aufbauen (wie im Spiel)
-const ctx = {
-  regYr: (a, b) => [b, b, b, a, a, a, a, a, a, a, b, b],
-  regMon: (ms, v, o) => Array.from({ length: 12 }, (_, i) => (ms.includes(i + 1) ? v : o)),
-  tree0: () => ({ id: 'O1', art: 'apfel', v: 'boskoop', ul: 'mm106', s: { age: 12, G: [] } }),
-  plum0: () => ({ id: 'O2', art: 'zwetschge', v: 'hauszwetschge', ul: 'wavit', s: { age: 7, G: [] } }),
-  olive0: () => ({ id: 'O1', art: 'olive', v: 'taggiasca', ul: 'terra', s: { age: 18, G: [] } }),
-  lemon0: () => ({ id: 'O2', art: 'zitrone', v: 'sfusato', ul: 'volk', s: { age: 7, G: [] } }),
-  fig0: () => ({ id: 'O3', art: 'feige', v: 'dottato', ul: 'wurzel', s: { age: 10, G: [] } }),
-  kaki0: () => ({ id: 'O1', art: 'kaki', v: 'hiratanenashi', ul: 'kaki_s', s: { age: 14, G: [] } }),
-  yuzu0: () => ({ id: 'O2', art: 'yuzu', v: 'kitou', ul: 'karatachi', s: { age: 8, G: [] } }),
-  ume0: () => ({ id: 'O3', art: 'ume', v: 'nanko', ul: 'ume_s', s: { age: 11, G: [] } }),
-  ROWS: ['TTTTT'],
-  REG: { loc0: 'ulm' }
-};
-vm.runInNewContext(
-  read('14-regionen.js') + '\n' + read('15-region-sued.js') + '\n' + read('15-region-lig.js') + '\n' + read('15-region-jp.js') +
-  '\nObject.keys(REGDEF).forEach((k) => { REGIONS[k] = REGDEF[k](REGIONS.sued); });\nthis.__R = REGIONS;',
-  ctx
-);
-
-const REGIONS = ctx.__R || {};
+const REGIONS = schema.loadRegions();
 if (Object.keys(REGIONS).length < 2) bad('Validator failed to load REGIONS');
 console.log(`\nChecking regions: ${Object.keys(REGIONS).join(', ')}`);
+
+if (schema.docStale()) bad('docs/regionen/REGELWERK.md: Feldtabelle veraltet, bitte node tools/region-schema.js --doc');
+// Globale Mechanik kennt keine Region: Dateien 20 bis 49 fragen nur Paketfelder und Schalter, nie den Schlüssel
+fs.readdirSync(JS_DIR).filter((f) => /^(2[0-9]|3[1-9]|4[0-9])/.test(f)).forEach((f) => { if (/\bREGK\b/.test(read(f).replace(/\/\/.*$/gm, ''))) bad(`${f}: globale Mechanik fragt nach einer Region (REGK); Feld oder Schalter im Paket nutzen`); });
 
 for (const [k, R] of Object.entries(REGIONS)) {
   console.log(`\n[${k}] ${R.n} (wip=${!!R.wip})`);
   // Für alle Regionen (auch wip): eigene Palette darf nicht überschrieben werden
   if (k !== 'sued' && !R.ownLook) bad(`${k}: missing ownLook: true`);
   else ok(`${k}: ownLook=${!!R.ownLook}`);
+
+  const c = schema.checkRegion(k, R, REGIONS.sued);
+  c.err.forEach((e) => bad(`${k}: ${e}`));
+  if (!c.err.length) ok(`${k}: Schema`);
+  if (c.offen.length) console.log(`  ..  ${k}: offen: ${c.offen.join(', ')}`);
 
   if (R.wip) continue; // Strenge Vollständigkeitsprüfung nur für spielbare Regionen
 

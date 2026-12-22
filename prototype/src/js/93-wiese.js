@@ -22,8 +22,8 @@ const tuftGeo = (() => { // fünf schmale Halme, nach außen geneigt; Normalen n
 const tuftMat = new THREE.MeshLambertMaterial({ vertexColors: true });
 const flowGeo = new THREE.OctahedronGeometry(0.018, 0), flowMat = new THREE.MeshLambertMaterial({});
 const FLC = [SZWC.blumeWeiss, SZWC.blumeGelb, SZWC.blumeLila, SZWC.blumeRosa, SZWC.blumeWeiss];
-// Regionen ohne Rasen (REG.ground.noLawn, z. B. Ligurien): keine Wiese, kein Mähen, kein Grasschnitt
-const hasLawn = () => !(REG.ground && REG.ground.noLawn);
+// Regionen ohne Rasen (REG.can.lawn: false, z. B. Ligurien): keine Wiese, kein Mähen, kein Grasschnitt
+const hasLawn = () => regCan('lawn');
 const meadowBuild = () => {
   if (!hasLawn()) return;
   buildGrid(); const bl = blockers(), bd = bareDiscs(Math.floor(st.day)), key = JSON.stringify([LAWN.w, LAWN.d, LAWN.z, bl, PATHR, bd]); if (key === MEAD.key && MEAD.mesh) return; MEAD.key = key;
