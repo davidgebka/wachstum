@@ -7,7 +7,7 @@
 > - **✅ Fertig (`v0.22`–`v0.25`, Etappe 5):** **Ligurien (`Liguria`)** voll lokalisiert, eigener Startgarten, Flora/Fauna, Zisterne, Pergola, Mokka-Pause.
 > - **✅ Fertig (`v0.26`–`v0.28`, Etappe 6):** regionale Musik & Vogelrufe, **Japan/Tōhoku (`東北`)** live (Morioka/Sendai/Yamagata, Kaki/Yuzu/Ume, 100 % japanische Sprechblasen); danach UI-Reorganisation v2, Bug-Batch 1 & 2, basis20-Palette.
 > - **⏭️ Als Nächstes: Etappe F – Fundament & Sammlung (22.12.)**, siehe eigener Abschnitt unten (**E20–E25**). F0 und F0b sind erledigt, F1 (`v0.31`), F2 (`v0.32`), F3 (`v0.33`) und F4 (`v0.34` bis `v0.36`) ebenfalls. Als Nächstes: **F5** Ligurien und Japan nachschärfen, F6 kann parallel laufen. **Neue Regionen ruhen, bis F abgeschlossen ist.**
-> - **⏳ Danach:** Vorschlag **Etappe N1: Hühner und Bienen** (Reihenfolge noch nicht entschieden) → **Island (Etappe 7)** → New York → Levante.
+> - **⏳ Danach:** **Etappe N1: Hühner und Bienen** → **Island (Etappe 7)** → New York → Levante.
 
 Diese Roadmap löst `09-roadmap.md` als Arbeitsplan ab. `09`, `10`, `12` und `13` bleiben als Nachschlagewerk für Details, Quellen und Reviews.
 
@@ -30,7 +30,7 @@ Grundsatz (**E6**): **erst Fixes, dann Tutorial, dann Stil, dann Weltkarte, dann
 | **5** | ✅ Erledigt | **Ligurien** als volles Paket (inkl. B1 R4b/R4c/Zisterne, Imperia, italienische Sprechblasen, Mokka-Pause, 9 Rezepte, Deko) | Umgesetzt als **`v0.22`–`v0.25`** (21.12., auf Weltkarte spielbar) |
 | **6** | ✅ Erledigt | **Japan (Tōhoku)** als volles Paket, dazu regionale Musik/Vogelrufe, UI v2, Bug-Batch 1 & 2, basis20-Palette | Umgesetzt als **`v0.26`–`v0.28`** (21.12.) |
 | **F** | ⏭️ **Als Nächstes: F5** (F4 ✅ `v0.34`–`v0.36`) | **Fundament & Sammlung** (37 Punkte vom 22.12. und Runde 2): F0 Bugs ✅ (`v0.29`) → F0b Bugs Runde 2 ✅ (`v0.30`) → F1 Regelwerk ✅ (`v0.31`) → F2 Maßstab/Raster ✅ (`v0.32`) → F3 Palette ✅ (`v0.33`) → F4 Kataloge ✅ (`v0.36`) → F5 Ligurien/Japan nachschärfen ∥ F6 Mechanik-Tiefe → F7 UI-Runde | Abschnitt „Etappe F“ unten, Entscheidungen **E20–E25** |
-| **N1** | 💡 Vorschlag: nach F, vor Island | **Nutztiere, Teil 1:** Hühner und Imkerei in Süddeutschland, Ligurien und Japan | Abschnitt „Nutztiere und Imkerei“; Platz in der Reihenfolge noch nicht entschieden |
+| **N1** | ⏳ Offen (nach F, vor Island) | **Nutztiere, Teil 1:** Hühner und Imkerei in Süddeutschland, Ligurien und Japan | Abschnitt „Nutztiere und Imkerei“; Reihenfolge am 22.12. entschieden |
 | **7** | ⏳ Offen (nach F) | **Island** (Innenraum / Gewächshaus) → Veröffentlichung | Neue Technik: Klima unter Dach, Erdwärme, Kunstlicht |
 | **8** | ⏳ Offen | **New York, Community Garden** (1970er) | Form (Szenario vs. Region) vor Start klären |
 | **9** | ⏳ Offen | **Levante, Klostergarten** (Mittelalter) | Syrisch-orthodoxes Kloster; Dossier vorhanden (`docs/regionen/levante.txt`) |
@@ -66,8 +66,8 @@ flowchart LR
   F1 --> F6["F6 Mechanik-Tiefe"]
   F5 --> F7["F7 UI-Runde"]
   F6 --> F7
-  F7 -.->|Vorschlag| N1["N1 Hühner & Bienen"]
-  N1 -.-> E7["Etappe 7 Island"]
+  F7 --> N1["N1 Hühner & Bienen"]
+  N1 --> E7["Etappe 7 Island"]
 ```
 
 ### F0 – Bugs, die das Spielen stören (klein, sofort) ✅ erledigt als `v0.29` (22.12.)
@@ -515,7 +515,7 @@ Grundlage ist Phase 10 aus `09`: Jedes Tier hat eine Wirkung im Modell, mit Quel
 | **N1 Imkerei** | Bienenstock als Bau mit freier Flugbahn; Bestäubung im Garten, Honigernte, Winterfutter, Schwarmzeit, Varroa. Der Ertrag hängt an den Blühpausen. Die Bestäubung nach Wetter gibt es schon (`40-simulation.js`), neu ist das eigene Volk. Wildbienen und Nisthilfe behalten ihren Wert | F6: Ernteverarbeitung (16) für Honig |
 | **N2** | Laufenten (brauchen Wasser), Ziege oder Schaf (Wiese statt Mähen, Unterstand) | F6: Rasen (29b), Wasser (18); dann mit den Regionen, zu denen sie passen |
 
-**Vorschlag zur Reihenfolge: N1 nach F und vor Island, N2 später mit den Regionen.** Gründe:
+**Reihenfolge (entschieden 22.12.): N1 nach F und vor Island, N2 später mit den Regionen.** Gründe:
 - Das Regelwerk bekommt die Felder für Nutztiere, bevor weitere Regionen entstehen. Sonst muss jede neue Region später nachgerüstet werden (gleicher Gedanke wie E20).
 - Drei verschiedene Regionen reichen, um die Mechanik zu prüfen.
 - Manche Regionen schließen Tiere aus: In Aotearoa um 1700 gibt es keine Honigbienen (`docs/regionen/aotearoa.txt`). Das Feld muss also auch „keine“ kennen.
