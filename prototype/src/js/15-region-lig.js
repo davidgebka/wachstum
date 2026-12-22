@@ -50,6 +50,12 @@ REGDEF.lig = (S) => ({
     ]
   }),
   // Früheres, milderes Saatfenster am Mittelmeer: Herbst-/Wintergemüse & langer Frühling
+  // Gäste aus anderen Gärten (28g-gaeste.js): Saatfenster hier, 1 = Obstbaum passt, Text = warum nicht. Fenster geschätzt.
+  gaeste: {
+    F: [230, 310], G: [60, 280], K: [50, 230], P: [65, 130], Q: [105, 165], V: [75, 195], X: [65, 215], c: [60, 290],
+    d: [225, 290], y: [105, 170], i: [100, 180], n: [60, 165], g: [50, 300],
+    zwetschge: 1, kaki: 1, yuzu: 1, ume: 1, apfel: 1, kirsche: 1
+  },
   win: { W: [110, 170],
     ...S.win,
     T: [95, 165], b: [100, 195], M: [55, 175], B: [90, 200], G: [60, 280], K: [50, 230],
@@ -415,17 +421,17 @@ REGDEF.lig = (S) => ({
     craft_nest: ['Foro da 28 mm, perfetto per le cince.'],
     fish_feed: ['Basta un pizzico.']
   },
-  treeSay: { olive: 'L\'ulivo', feige: 'Il fico', zitrone: 'Il limone', birne: 'Il pero' }, bedSay: 'L\'aiuola {x}', // Baum und Beet in Sprechblasen
+  treeSay: { kaki: 'Il cachi', yuzu: 'Lo yuzu', ume: 'L\'ume', zwetschge: 'Il prugno', apfel: 'Il melo', kirsche: 'Il ciliegio', olive: 'L\'ulivo', feige: 'Il fico', zitrone: 'Il limone', birne: 'Il pero' }, bedSay: 'L\'aiuola {x}', // Baum und Beet in Sprechblasen
   treeMoodLine: { dry: 'ha sete.', cold: 'ha freddo in fiore.', bloom: 'è in fiore!', heavy: 'è troppo carico.', sick: 'ha la ticchiolatura.', ripe: 'è pieno di frutti maturi!', dense: 'ha la chioma troppo fitta.' },
   moodLine: { dry: 'ha sete.', hungry: 'ha fame.', sick: 'sembra malata.', aphid: 'ha gli afidi.', cold: 'ha freddo.', hurt: 'rosicchiata dalle lumache.', pee: 'sa di cane.', ripe: 'è matura!' },
   listSep: ' e ',
   cropNames: {
     T: 'pomodori', b: 'basilico', a: 'carciofi', f: 'finocchi', e: 'melanzane', r: 'rosmarino',
     o: 'origano', p: 'fico d\'India', Y: 'zucchine', W: 'meloni', U: 'cetrioli', I: 'peperoni', H: 'piselli', B: 'fagioli',
-    A: 'bietole', S: 'insalata', E: 'lattuga', C: 'carote', Z: 'cipolle', L: 'porri',
+    A: 'bietole', S: 'insalata', E: 'indivia', C: 'carote', Z: 'cipolle', L: 'porri',
     D: 'ravanelli', N: 'spinaci', J: 'prezzemolo', M: 'fiori', R: 'fragole', t: 'timo',
-    s: 'salvia', m: 'menta', P: 'patate', Q: 'zucca', K: 'cavolo', X: 'aneto', V: 'barbabietole',
-    c: 'erba cipollina', d: 'daikon', y: 'edamame', i: 'shiso', n: 'cipollotto', g: 'komatsuna', G: 'sovescio', F: 'fave',
+    s: 'salvia', m: 'menta', P: 'patate', Q: 'zucca', K: 'cavolo rapa', X: 'aneto', V: 'barbabietole',
+    c: 'erba cipollina', d: 'daikon', y: 'edamame', i: 'shiso', n: 'cipollotto', g: 'komatsuna', G: 'facelia', F: 'valerianella',
     olive: 'olive', feige: 'fichi', zitrone: 'limoni', birne: 'pere', apfel: 'mele',
     kirsche: 'ciliegie', zwetschge: 'prugne', kaki: 'cachi', yuzu: 'yuzu', ume: 'ume'
   }

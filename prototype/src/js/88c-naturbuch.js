@@ -19,14 +19,14 @@ const nbBody = (tab) => {
       }).join('') + '</div>';
   }
   if (tab === 'samen') {
-    const ks = ORDALL.filter((k) => CROP[k] && (!Array.isArray(REG.crops) || !REG.crops.length || REG.crops.includes(k))), got = ks.filter((k) => st.seeds[k]);
+    const ks = ORDALL.filter((k) => CROP[k] && kultListe().includes(k)), got = ks.filter((k) => st.seeds[k]);
     return '<div class="note"><b>' + got.length + ' von ' + ks.length + '</b> Samentüten gesammelt.</div><div class="seeds">'
       + ks.map((k) => {
         const has = st.seeds[k], c = CROP[k], w = WIN[k];
         return '<div class="seed' + (has ? '' : ' no') + '" style="--c:' + (COL[k] || UIC.kulturStandard) + '"><b>' + (has ? c.n : '???') + '</b>'
           + (has ? '<span>' + FAM[k] + ' · ' + (isPerennial(k) ? 'mehrjährig' : (SOWN[k] ? 'Aussaat ' : 'Pflanzung ') + fmt(w[0]) + '–' + fmt(w[1])) + '</span><span>' + (SEEDNOTE[k] || '') + '</span><em>seit ' + has + '</em>'
             : '<span>noch nicht geerntet</span>') + '</div>';
-      }).join('') + '</div>' + (typeof reiserBank === 'function' ? reiserBank() : '');
+      }).join('') + '</div><div class="btnrow"><button class="btn ghost" data-act="gaeste">Aus deinen anderen Gärten</button></div>' + (typeof reiserBank === 'function' ? reiserBank() : '');
   }
   if (tab === 'rezepte') {
     const own = typeof yearPick === 'function' ? yearPick(true) : {};

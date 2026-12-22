@@ -161,3 +161,24 @@ test('F6 Baumschnitt mit der Maus: zeigen erklärt, klicken schneidet, zurückne
   await page.mouse.click(p[0], p[1]); await expect.poll(async () => (await n())[0]).toBe(0); expect((await n())[1]).toBeGreaterThan(vor[1]);
   await page.click('[data-snr]'); await expect.poll(async () => (await n())[0]).toBe(vor[0]); expect(errors).toEqual([]);
 });
+
+test('F6 Pflanzen mitnehmen: nur was dort geerntet ist und hier ins Klima passt; es bleibt nach dem Neuladen wählbar und wächst', async () => {
+  const lig = JSON.stringify({ v: 2, st: { year: 2027, seeds: { e: '2027', p: '2027', T: '2027' } }, gard: { trees: [{ art: 'feige' }, { art: 'olive' }] } });
+  const r = rechner({}), eins = await r.evaluate((lig) => { localStorage.setItem('wachstum-garten-lig', lig); return window.__api.tx((o) => {
+    const A = window.__api, st = window.__st, D = window.__st; D.glas = { origano: 1 }; const nimm = (k) => A.cmd('mitnehmen', 'lig', k);
+    const x = { e: nimm('e'), nochmal: nimm('e'), f: nimm('f'), p: nimm('p'), feige: nimm('feige'), olive: nimm('olive'), T: nimm('T'), kult: o.kultListe().includes('e'), wahl: o.CANDS.includes('e') && o.CANDS[o.CANDS.length - 1] === '.', baum: o.baumArten().includes('feige'), fenster: o.WIN.e };
+    A.save && A.save(); return x; }); }, lig);
+  expect(eins).toEqual({ e: true, nochmal: false, f: false, p: false, feige: true, olive: false, T: false, kult: true, wahl: true, baum: true, fenster: [142, 165] });
+  const zwei = await r.neuLaden().evaluate(() => window.__api.tx((o) => ({ mit: window.__st.mit, kult: o.kultListe().includes('e'), wahl: o.CANDS.includes('e'), fenster: o.WIN.e, baum: o.baumArten().includes('feige'), glas: window.__st.glas })));
+  expect(zwei).toEqual({ mit: { e: 'lig', feige: 'lig' }, kult: true, wahl: true, fenster: [142, 165], baum: true, glas: { origano: 1 } });
+});
+
+test('F6 Trocknen übersteht das Neuladen', async () => {
+  const r = rechner({ region: 'jp' }); await r.evaluate(() => { const st = window.__st; st.day = 300; st.pick = [{ y: st.year, d: 299, b: 'I', k: 'Ka', kg: 3 }]; window.__api.cmd('trocknen', 'hoshigaki'); });
+  expect(await r.neuLaden().evaluate(() => [window.__st.darre.map((e) => e.id), window.__st.verbr.k.Ka])).toEqual([['hoshigaki'], 1.5]);
+});
+
+test('F6 Trockenrost: niemand läuft hindurch, der Platz vor der Hütte bleibt erreichbar', async () => {
+  const r = await rechner({ region: 'lig' }).evaluate(() => window.__api.tx((o) => { const st = window.__st; st.darre = []; const n0 = o.blockers().length; st.darre = ['pomodori', 'origano'].map((id) => ({ id, p: 1, y: st.year, d: st.day, s: 1 })); const B = o.blockers(), v = o.shedVorn(); return { mehr: B.length - n0, frei: !B.some(([t, x, z, a, b]) => (t === 'r' ? Math.abs(v.x - x) < a && Math.abs(v.z - z) < b : Math.hypot(v.x - x, v.z - z) < a)) }; }));
+  expect(r).toEqual({ mehr: 2, frei: true });
+});

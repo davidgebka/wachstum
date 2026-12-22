@@ -310,7 +310,7 @@ const openDekoObj = (id) => {
         if (isCozy() && dekoSitz(cur)) acts.push(['dsit', 'Hier hinsetzen', true]);
         if (cur.k === 'brunnen') acts.push(['dpump', 'Wasser schöpfen', true]);
         if (cur.k === 'kuebel') {
-          const ts = (typeof REG !== 'undefined' && REG && Array.isArray(REG.trees)) ? REG.trees : ['apfel', 'birne'];
+          const ts = baumArten();
           ts.forEach((tk) => { const sp = typeof OBST !== 'undefined' && OBST[tk]; if (sp) acts.push(['dtree:' + tk, (cur.tree === tk ? '✓ ' : '') + sp.n + ' setzen', true]); });
           if (cur.tree) acts.push(['dtree:', 'Bäumchen entfernen', true]);
         }

@@ -44,7 +44,7 @@ const haltTickBild = () => {
   D.forEach((e, n) => {
     const s = haltDef(e.id), f = Math.max(0, Math.min(1, e.p / s.tage)), c = STYLE.topf[s.c] + '|' + (1 - 0.3 * f).toFixed(2), g = 1 - 0.35 * f;
     if (sonne) { // schräger Rost auf vier Beinen, damit die Sonne gut darauf fällt
-      const x = S.w * 0.24 + n * 0.86, z = S.d / 2 + 0.75, y = (q) => 0.62 - q * 0.32;
+      const [x, z] = rostLok(n), y = (q) => 0.62 - q * 0.32;
       [-1, 1].forEach((a) => [-1, 1].forEach((b) => T.stab([x + a * 0.36, 0, z + b * 0.24], [x + a * 0.36, y(b * 0.24), z + b * 0.24], 0.02, holz)));
       [-1, 1].forEach((a) => T.stab([x + a * 0.36, y(-0.26), z - 0.26], [x + a * 0.36, y(0.26), z + 0.26], 0.022, holz)); for (let i = 0; i < 9; i++) { const q = -0.25 + i * 0.0625; T.stab([x - 0.38, y(q), z + q], [x + 0.38, y(q), z + q], 0.009, STYLE.topf.stroh); }
       for (let i = 0; i < 6; i++) for (let j = 0; j < 4; j++) { const q = -0.2 + j * 0.13, px = x - 0.3 + i * 0.12; if (s.form === 'bund') { if (j % 2 === 0) T.kasten(0.05 * g, 0.03, 0.2, c, px, y(q) + 0.03, z + q + 0.06); } else T.rund(0.045 * g, 0.05 * g, 0.022, 7, c, px, y(q) + 0.02, z + q); }

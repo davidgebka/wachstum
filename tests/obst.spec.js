@@ -115,6 +115,7 @@ test('Baum antippen, schneiden mit Vorschau, bleibt nach dem Neuladen', async ({
   await page.click('[data-act="tCut"][data-k="comp"]');
   await expect(page.locator('.tprev')).toContainText('Konkurrenztrieb');
   await page.click('[data-act="tCutDo"]');
+  expect(await page.locator('svg.treeSvg').first().evaluate((s) => s.getBoundingClientRect().height)).toBeGreaterThan(100); // war im langen Panel auf 0 gedrückt
   await page.click('[data-act="tGrp"][data-g="2"]', { force: true });
   expect(await panelText(page)).toContain('Leitast Süd');
   await page.click('[data-act="tProj"]');

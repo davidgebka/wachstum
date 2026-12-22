@@ -127,6 +127,7 @@ const shedW = (lx, lz) => { const a = (GARD.shed.rot || 0) * Math.PI / 180, c = 
 const shedHalb = (k) => { const S = shedDim(k); return GARD.shed.rot === 90 ? [S.d / 2, S.w / 2] : [S.w / 2, S.d / 2]; };
 // Orte am Schuppen, örtlich: Platz vor Tür oder Schrank, Werkbank, Bodenhöhe
 const shedVorn = () => { const S = shedDim(), [x, z] = amHaus() ? shedW(-S.w / 2 + 0.45, 0.35) : shedW(-0.18 * S.w, S.d / 2 + 0.6); return { x, z }; };
+const rostLok = (n) => { const S = shedDim(); return [S.w * 0.24 + n * 0.86, S.d / 2 + 0.75]; }; // Platz des n-ten Trockenrosts vor der Hütte
 const werkbankLok = () => { const S = shedDim(); return amHaus() ? [S.w / 2 - 1.05, -S.d / 2 + 0.42] : [-S.w / 2 - 0.42, 0]; };
 const bodenY = () => (amHaus() ? jpHof().porchY : 0);
 const SHN = () => (amHaus() ? { n: 'Veranda', am: 'an der Veranda', dach: 'Verandadach' } : { n: 'Schuppen', am: 'am Schuppen', dach: 'Schuppendach' });

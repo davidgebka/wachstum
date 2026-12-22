@@ -47,6 +47,12 @@ REGDEF.jp = (S) => ({
     ]
   }),
   // Tōhoku-Saatfenster: späte Schneeschmelze im April, feuchter Juni (Tsuyu), Daikon/Negi für den Herbst/Winter
+  // Gäste aus anderen Gärten (28g-gaeste.js): Saatfenster hier, 1 = Obstbaum passt, Text = warum nicht. Fenster geschätzt.
+  gaeste: {
+    E: [195, 225], F: [235, 275], G: [100, 250], L: [105, 170], V: [115, 190], X: [110, 200], t: [105, 250], s: [105, 250],
+    e: [142, 170], f: [170, 210], o: [1, 1], a: 'Friert im Schneewinter ab', r: 'Friert im Schneewinter ab', p: 'Verträgt nassen Schnee und Frost nicht',
+    birne: 1, kirsche: 1, zwetschge: 1, feige: 'Friert im Bergland meist zurück', olive: 'Erfriert im Bergwinter', zitrone: 'Erfriert im Bergwinter'
+  },
   win: { W: [142, 168],
     ...S.win,
     T: [135, 168], b: [138, 175], M: [105, 175], B: [130, 195], K: [105, 220], C: [100, 190],
@@ -395,16 +401,16 @@ REGDEF.jp = (S) => ({
     craft_nest: ['シジュウカラにぴったりの大きさだね。'],
     fish_feed: ['ごはんは少しだけでいいよ。']
   },
-  treeSay: { kaki: '柿の木、', yuzu: '柚子の木、', ume: '梅の木、', apfel: 'りんごの木、' }, bedSay: '{x}の畑、', // Baum und Beet in Sprechblasen
+  treeSay: { birne: '梨の木、', kirsche: 'さくらんぼの木、', zwetschge: 'すももの木、', kaki: '柿の木、', yuzu: '柚子の木、', ume: '梅の木、', apfel: 'りんごの木、' }, bedSay: '{x}の畑、', // Baum und Beet in Sprechblasen
   treeMoodLine: { dry: 'のどがかわいてる。', cold: '花が寒そう。', bloom: '花が咲いてるよ！', heavy: '実が多すぎて重そう。', sick: '黒星病みたい。', ripe: '実が食べごろだよ！', dense: '枝が混みすぎてるね。' },
   moodLine: { dry: 'お水がほしいみたい。', hungry: 'お腹がすいてるかも。', sick: '元気がなさそう。', aphid: 'アブラムシがいるよ。', cold: '寒そうにしてる。', hurt: 'ナメクジにかじられてる。', pee: 'わんちゃんのにおいがする。', ripe: '食べごろだよ！' },
   listSep: 'と',
   cropNames: {
     T: 'トマト', b: 'バジル', d: '大根', y: '枝豆', i: 'しそ', n: 'ねぎ', g: '小松菜',
     U: 'きゅうり', Y: 'ズッキーニ', W: 'メロン', I: 'ピーマン', Q: 'かぼちゃ', P: 'じゃがいも',
-    C: 'にんじん', Z: 'たまねぎ', S: 'レタス', B: 'いんげん', K: 'キャベツ', R: 'いちご',
+    C: 'にんじん', Z: 'たまねぎ', S: 'レタス', B: 'いんげん', K: 'コールラビ', R: 'いちご',
     M: '花', A: 'ふだん草', H: 'えんどう', D: 'ラディッシュ', N: 'ほうれん草', J: 'パセリ',
-    c: 'チャイブ', m: 'ミント',
+    c: 'チャイブ', m: 'ミント', E: 'エンダイブ', F: 'マーシュ', G: 'ファセリア', L: 'リーキ', V: 'ビーツ', X: 'ディル', s: 'セージ', t: 'タイム', e: 'なす', f: 'フェンネル', o: 'オレガノ',
     olive: 'オリーブ', feige: 'いちじく', zitrone: 'レモン', birne: 'なし', apfel: 'りんご',
     kirsche: 'さくらんぼ', zwetschge: 'すもも', kaki: 'かき', yuzu: 'ゆず', ume: 'うめ'
   }

@@ -74,6 +74,7 @@ const SCHEMA = {
   // Pflanzen
   trees: { g: 'Pflanzen', pf: 'live', eigen: 1, f: eindeutig(liste(P.text, 2)), t: 'Obstarten aus `OBST`' },
   crops: { g: 'Pflanzen', pf: 'live', eigen: 1, f: eindeutig(liste(P.text, 10)), t: 'Kulturen aus `PLAN`' },
+  gaeste: { g: 'Pflanzen', pf: 'live', eigen: 1, f: werte((v) => (v === 1 || (typeof v === 'string' && v.trim()) ? '' : spanne(1, 366)(v))), t: 'Pflanzen anderer Regionen (`28g-gaeste.js`): Saatfenster, 1 für Obstbäume, oder ein Satz, warum sie hier nicht gedeihen. Jede fremde Pflanze braucht einen Eintrag' },
   win: { g: 'Pflanzen', pf: 'live', eigen: 1, f: werte(liste(TAG, 2)), t: 'Saat- und Pflanzfenster je Kultur (Tag im Jahr)' },
   cropNames: { g: 'Pflanzen', pf: 'frei', f: werte(P.text), t: 'Namen der Kulturen in der Landessprache, für Sprechblasen' },
   hedges: { g: 'Pflanzen', pf: 'live', eigen: 1, f: eindeutig(liste(P.text, 1)), t: 'Hecken zur Wahl' },

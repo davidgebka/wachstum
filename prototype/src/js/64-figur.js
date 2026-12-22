@@ -482,6 +482,7 @@ const blockers = () => {
   if (GARD.scare) out.push(['c', GARD.scare.x, GARD.scare.z, 0.2]);
   if (GARD.bath) out.push(['c', GARD.bath.x, GARD.bath.z, 0.2]);
   out.push(...gelFest());
+  if (REG.haltbar && REG.haltbar.ort === 'sonne') (st.darre || []).forEach((e, n) => out.push(['c', ...shedW(...rostLok(n)), 0.42])); // Trockenrost (85s-haltbar.js)
   if (Array.isArray(GARD.deko) && typeof DEKO_KAT !== 'undefined') GARD.deko.forEach((dk) => {
     const def = DEKO_KAT[dk.k]; if (!def) return;
     if (dk.k === 'holzbank') { const q = (dk.r || 0) % 2; out.push(['r', dk.x, dk.z, q ? 0.34 : 0.8, q ? 0.8 : 0.34]); return; } // Bank ist lang: niemand läuft durch die Enden

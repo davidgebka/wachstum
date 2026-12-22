@@ -83,6 +83,7 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Das Schema dazu ste
 |---|---|---|
 | `trees` | ja, eigener Wert | Obstarten aus `OBST` |
 | `crops` | ja, eigener Wert | Kulturen aus `PLAN` |
+| `gaeste` | ja, eigener Wert | Pflanzen anderer Regionen (`28g-gaeste.js`): Saatfenster, 1 für Obstbäume, oder ein Satz, warum sie hier nicht gedeihen. Jede fremde Pflanze braucht einen Eintrag |
 | `win` | ja, eigener Wert | Saat- und Pflanzfenster je Kultur (Tag im Jahr) |
 | `cropNames` | freiwillig | Namen der Kulturen in der Landessprache, für Sprechblasen |
 | `hedges` | ja, eigener Wert | Hecken zur Wahl |

@@ -1,12 +1,12 @@
 # 11 – Roadmap (Gesamtplan & aktueller Stand)
 
-**Stand: 22. Dezember 2026** · **`v0.37`** (Etappen F0–F5 live; F0: acht Fehler aus der Sammlung vom 22.12.; davor Etappe 6 – Japan/Tōhoku).
+**Stand: 22. Dezember 2026** · **`v0.39`** (Etappen F0–F6 live; F0: acht Fehler aus der Sammlung vom 22.12.; davor Etappe 6 – Japan/Tōhoku).
 
 > **Kurzüberblick – wo stehen wir gerade?**
 > - **✅ Fertig (`v0.19`–`v0.21`):** Süddeutschland in der Hybrid-Optik, Review-Wellen 1–4, Etappe 3c (Bézier-Gärtnerin & Papier-Puppen-Tiere), **Etappe 4** (D3 Weltkarte & „Meine Gärten“, R8 Freischaltung & Naturbuch, A3 Deko-Katalog) und **B1-Grundlagen** (R4b, R4c, endliche Zisterne).
 > - **✅ Fertig (`v0.22`–`v0.25`, Etappe 5):** **Ligurien (`Liguria`)** voll lokalisiert, eigener Startgarten, Flora/Fauna, Zisterne, Pergola, Mokka-Pause.
 > - **✅ Fertig (`v0.26`–`v0.28`, Etappe 6):** regionale Musik & Vogelrufe, **Japan/Tōhoku (`東北`)** live (Morioka/Sendai/Yamagata, Kaki/Yuzu/Ume, 100 % japanische Sprechblasen); danach UI-Reorganisation v2, Bug-Batch 1 & 2, basis20-Palette.
-> - **⏭️ Als Nächstes: Etappe F – Fundament & Sammlung (22.12.)**, siehe eigener Abschnitt unten (**E20–E25**). F0 und F0b sind erledigt, F1 (`v0.31`), F2 (`v0.32`), F3 (`v0.33`) F4 (`v0.34` bis `v0.36`) und F5 (`v0.37`) ebenfalls. Als Nächstes: **F6** Mechanik-Tiefe. **Neue Regionen ruhen, bis F abgeschlossen ist.**
+> - **⏭️ Als Nächstes: Etappe F – Fundament & Sammlung (22.12.)**, siehe eigener Abschnitt unten (**E20–E25**). F0 und F0b sind erledigt, F1 (`v0.31`), F2 (`v0.32`), F3 (`v0.33`) F4 (`v0.34` bis `v0.36`), F5 (`v0.37`) und F6 (`v0.38`, `v0.39`) ebenfalls. Als Nächstes: **F7** UI-Runde. **Neue Regionen ruhen, bis F abgeschlossen ist.**
 > - **⏳ Danach:** **Etappe N1: Hühner und Bienen** → **Island (Etappe 7)** → New York → Levante.
 
 Diese Roadmap löst `09-roadmap.md` als Arbeitsplan ab. `09`, `10`, `12` und `13` bleiben als Nachschlagewerk für Details, Quellen und Reviews.
@@ -29,7 +29,7 @@ Grundsatz (**E6**): **erst Fixes, dann Tutorial, dann Stil, dann Weltkarte, dann
 | **4** | ✅ Erledigt | **D3 Weltkarte & „Meine Gärten“**, **R8** (Freischaltung, Herkunft, Ziel-Arten, Naturbuch), **A3 Deko-Katalog** | Umgesetzt als **`v0.21`** (21.12., `12c-frei.js`, `85m-deko.js`, `85n-weltkarte.js`, `88c-naturbuch.js`) |
 | **5** | ✅ Erledigt | **Ligurien** als volles Paket (inkl. B1 R4b/R4c/Zisterne, Imperia, italienische Sprechblasen, Mokka-Pause, 9 Rezepte, Deko) | Umgesetzt als **`v0.22`–`v0.25`** (21.12., auf Weltkarte spielbar) |
 | **6** | ✅ Erledigt | **Japan (Tōhoku)** als volles Paket, dazu regionale Musik/Vogelrufe, UI v2, Bug-Batch 1 & 2, basis20-Palette | Umgesetzt als **`v0.26`–`v0.28`** (21.12.) |
-| **F** | ⏭️ **Als Nächstes: F6, Punkte 1–3 ✅ `v0.38`** (F5 ✅ `v0.37`) | **Fundament & Sammlung** (37 Punkte vom 22.12. und Runde 2): F0 Bugs ✅ (`v0.29`) → F0b Bugs Runde 2 ✅ (`v0.30`) → F1 Regelwerk ✅ (`v0.31`) → F2 Maßstab/Raster ✅ (`v0.32`) → F3 Palette ✅ (`v0.33`) → F4 Kataloge ✅ (`v0.36`) → F5 Ligurien/Japan ✅ (`v0.37`) → F6 Mechanik-Tiefe → F7 UI-Runde | Abschnitt „Etappe F“ unten, Entscheidungen **E20–E25** |
+| **F** | ⏭️ **Als Nächstes: F7** (F6 ✅ `v0.39`) | **Fundament & Sammlung** (37 Punkte vom 22.12. und Runde 2): F0 Bugs ✅ (`v0.29`) → F0b Bugs Runde 2 ✅ (`v0.30`) → F1 Regelwerk ✅ (`v0.31`) → F2 Maßstab/Raster ✅ (`v0.32`) → F3 Palette ✅ (`v0.33`) → F4 Kataloge ✅ (`v0.36`) → F5 Ligurien/Japan ✅ (`v0.37`) → F6 Mechanik-Tiefe ✅ (`v0.38`, `v0.39`) → F7 UI-Runde | Abschnitt „Etappe F“ unten, Entscheidungen **E20–E25** |
 | **N1** | ⏳ Offen (nach F, vor Island) | **Nutztiere, Teil 1:** Hühner und Imkerei in Süddeutschland, Ligurien und Japan | Abschnitt „Nutztiere und Imkerei“; Reihenfolge am 22.12. entschieden |
 | **7** | ⏳ Offen (nach F) | **Island** (Innenraum / Gewächshaus) → Veröffentlichung | Neue Technik: Klima unter Dach, Erdwärme, Kunstlicht |
 | **8** | ⏳ Offen | **New York, Community Garden** (1970er) | Form (Szenario vs. Region) vor Start klären |
@@ -160,18 +160,18 @@ Code: `29-gelaende.js` (Höhen, Kanten, Umbau alter Gärten), `60d-bach.js`, `67
 
 Gärten aus älteren Versionen werden beim Laden einmal umgebaut (`GARD.mass` 3, `umbauF5`).
 
-### F6 – Mechanik-Tiefe (braucht F1)
+### F6 – Mechanik-Tiefe ✅ (`v0.38`, `v0.39`)
 | Reihenfolge | # | Thema | Bezug |
 |---|---|---|---|
 | ✅ v0.38 | 30 | **Unkraut als Mechanik**: Wuchs je Feld nach Wärme, Feuchte, Mulch, Boden und Beschattung (`28c-unkraut.js`), Arten je Region (`REG.unkraut`), Jäten, Samenvorrat fürs nächste Jahr. Zählt nie rückwirkend; Vorschau und Vergleichsstand rechnen mit gepflegten Beeten. Wuchsraten und Verluste sind geschätzt | 09: 2.3, 3.2 |
 | ✅ v0.38 | 34b | **Kompost-System tiefer:** grün/braun, Feuchte, Luft, Wärme, Fehler, sechs Bauarten mit Wirkung (`28d-kompost.js`). Offen: Wurmhumus als eigener, stärkerer Dünger | `heapSim` |
 | ✅ v0.38 | 18 | **Wasser regional:** Japan schöpft aus dem Bach statt aus der Leitung, Ligurien hat ein Überlaufbecken (`becken` in `REG.water`), Süd bleibt bei Tonne und Leitung. Der Teich in Süd bleibt ein Ort für Tiere, keine Gießquelle | A4 |
-| 4 | 19, 20 | **Strom:** Zweck und Tiefe klären, regionale Profile (ohne Startstrom mit Nachrüstung, ohne Solar, mit festem Anschluss); **Solarertrag** wissenschaftlich aus Neigung und Ausrichtung je Dachtyp (PVGIS) | 09: 6.5 |
-| 5 | 23 | **Rankhilfen** (Bambus, Spalier, Pyramide, Spiralstab) und **Ranken als Mechanik** (mehr Ertrag beim Hochwachsen; Melone, Trompetenzucchini, Bohne, Tomate; regionale Techniken) | 09: 9.1 |
-| 6 | 16 | **Ernteverarbeitung und Kochen**, regional gestaffelt (Süd noch nicht, Ligurien Sonnentrocknen, Japan Trocknen auf dem Porch) | B2 Vorräte |
-| 7 | 17, R2-4.1 | **Grundstück:** Startgärten nach Regeln erzeugt statt fest gebaut, mit „Neu würfeln“ beim Zurücksetzen; Erweiterung nach einer Saison (etwa +50 %). **Erweiterung je Region als Ort (Idee David, 22.12.):** in Japan das Land jenseits des Bachs (`GARD.ost` wächst schon mit), in Ligurien eine dritte Terrasse (`ligTerrace` kennt bisher zwei Ebenen), in Süddeutschland ein Nachbarstreifen. **Entschieden (David, 22.12.): Die Erweiterung kostet Arbeit** (roden, in Ligurien die Mauer bauen), nicht nur Wartezeit. Beides nutzt dieselben Platzregeln (F1, Raster aus F2). Die Tests behalten ihren festen Garten | neu |
-| 8 | 24 | **Pflanzen-Transfer** zwischen klimatisch passenden Regionen | R8 |
-| 9 | 5 | **Baumschnitt:** abstrahierte, fachlich korrekte Aststruktur, Schnitt per Maus, der sichtbar am Baum bleibt | 07 |
+| ✅ v0.39 | 19, 20 | **Strom** (entschieden von David, 22.12.): Süddeutschland nur Solar, Ligurien ohne Strom (außerhalb des Dorfs, 1990er), Japan nur Hausanschluss (1980er). Das Feld `power` im Paket sagt, was es gibt. **Solarertrag** aus Neigung, Ausrichtung und Dachtyp. PVGIS war nicht erreichbar, deshalb per Formel gerechnet und gegen zwei bekannte Jahreswerte geprüft | 09: 6.5 |
+| ✅ v0.39 | 23 | **Rankhilfen** je Region (`REG.rankhilfen`, `28e-ranken.js`): Bambus, Schilfrohr, Spalier, Pyramide, Spiralstab; Klettersorten Stangenbohne und Trombetta, neue Kultur Melone (`W`). Mehrertrag geschätzt | 09: 9.1 |
+| ✅ v0.39 | 16 | **Ernte trocknen** (`REG.haltbar`, `28f-haltbar.js`): Ligurien in der Sonne (Regen wirft zurück), Japan an Schnüren unter dem Verandadach, Süddeutschland noch nicht. Getrocknetes ist Zutat in sechs neuen Rezepten. Mengen und Tage geschätzt. Offen: Verarbeitung in Süddeutschland | B2 Vorräte |
+| ✅ v0.39 | 17, R2-4.1 | **Grundstück:** Startgärten nach Regeln gewürfelt (`29c-wuerfeln.js`), Erweiterung nach der ersten Saison um etwa 50 % (`29b-land.js`): Nachbarstreifen, dritte Terrasse, Land jenseits des Bachs. **Entschieden (David, 22.12.):** Sie kostet Arbeit in vier Abschnitten über Wochen, das Land ändert sich nach jedem. Arbeitstage geschätzt. Die Tests behalten ihren festen Garten | neu |
+| ✅ v0.39 | 24 | **Pflanzen-Transfer** (`REG.gaeste`, `28g-gaeste.js`): Samen und Reiser aus den eigenen anderen Gärten, wenn sie dort geerntet sind (Bäume: dort stehen) und das Klima passt; sonst steht der Grund dabei. Saatfenster geschätzt | R8 |
+| ✅ v0.39 | 5 | **Baumschnitt** (`58-astwerk.js`, `81b-schnitt.js`): einzelne Äste aus den Astgruppen des Modells, Schnitt per Maus oder Tippen; Schnittstellen bleiben bis Jahresende an Bild und Baum. Die Rechnung dahinter ist unverändert | 07 |
 
 ### F7 – UI-Runde (D5, nach F3/F4 gemäß E17)
 In dieser Reihenfolge, weil Gartenbuch und Meldungen den Rahmen für den Rest setzen:
