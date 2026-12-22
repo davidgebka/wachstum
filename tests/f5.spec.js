@@ -27,6 +27,15 @@ const PRUEFE = `(o) => {
 }`;
 const kern = (G) => ({ beete: G.beds.map((b) => b.id + ':' + (b.name || '')), baeume: G.trees.map((t) => t.id + t.art), deko: (G.deko || []).map((d) => d.k).sort() });
 
+// Wie auf dem Handy: der alte Garten liegt im Speicher und wird beim Start umgebaut (v0.40 blieb hier für Japan leer, weil der Schuppen keine Dachdeckung hatte)
+for (const reg of ['lig', 'jp']) test('Gespeicherter Garten aus v0.36 lädt beim Start: ' + reg, async () => {
+  const r = rechner({ region: reg }); await r.evaluate(() => window.__api.save());
+  for (const n of ['std', 'voll']) {
+    const k = await r.neuLaden((g) => { g.gard = JSON.parse(JSON.stringify(ALT[reg][n])); }).evaluate(() => window.__api.tx((o) => { window.__api.save(); return { kit: o.GARD.shed.kit, mass: o.GARD.mass, beete: o.GARD.beds.length }; }));
+    expect(k.mass).toBe(3); expect(k.beete).toBe(ALT[reg][n].beds.length); expect(k.kit).toEqual(expect.objectContaining({ cover: reg === 'jp' ? 'kawara' : 'ziegel', wall: expect.any(String), roof: expect.any(String) }));
+  }
+});
+
 for (const reg of ['lig', 'jp']) test('F5 Umbau ' + reg + ': Startgarten und Gärten aus v0.36 passen zum neuen Gelände, nichts geht verloren, danach bleibt alles stehen', async () => {
   const r = await rechner({ region: reg }).evaluate(new Function('A', 'return window.__api.tx((o) => { const f = ' + PRUEFE + `, k = (x) => JSON.parse(JSON.stringify(x)), out = { neu: f(o), mass: o.GARD.mass };
     ['std', 'voll'].forEach((n) => { const a = k(o.gardSet(A[n])), x = f(o), l = o.BEDS.map((b) => [b.id, b.nx, b.nz, b.type]), t = o.SIM.tank.length, b = k(o.gardSet(a)); out[n] = { x, a, l, t, gleich: JSON.stringify(a) === JSON.stringify(b) }; }); return out; });`), ALT[reg]);

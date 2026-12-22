@@ -1,6 +1,6 @@
 # 11 – Roadmap (Gesamtplan & aktueller Stand)
 
-**Stand: 22. Dezember 2026** · **`v0.40`** (Etappen F0–F6 und F7 bis auf Punkt 5 und 8 live; F0: acht Fehler aus der Sammlung vom 22.12.; davor Etappe 6 – Japan/Tōhoku).
+**Stand: 22. Dezember 2026** · **`v0.40.1`** (Etappen F0–F6 und F7 bis auf Punkt 5 und 8 live; F0: acht Fehler aus der Sammlung vom 22.12.; davor Etappe 6 – Japan/Tōhoku).
 
 > **Kurzüberblick – wo stehen wir gerade?**
 > - **✅ Fertig (`v0.19`–`v0.21`):** Süddeutschland in der Hybrid-Optik, Review-Wellen 1–4, Etappe 3c (Bézier-Gärtnerin & Papier-Puppen-Tiere), **Etappe 4** (D3 Weltkarte & „Meine Gärten“, R8 Freischaltung & Naturbuch, A3 Deko-Katalog) und **B1-Grundlagen** (R4b, R4c, endliche Zisterne).

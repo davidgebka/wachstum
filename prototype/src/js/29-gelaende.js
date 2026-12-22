@@ -103,7 +103,7 @@ const umbauF5 = (g) => {
   const lang = (g.paths || []).filter((p) => p[2] >= p[3] && !p[4]).sort((a, b) => b[2] - a[2])[0], xe = W / 2 - 0.3, xa = -W / 2 + jp.porchD;
   if (g.paths) g.paths = g.paths.map((p) => (p === lang ? [r2((xa + xe) / 2), p[1], r2(xe - xa), p[3]] : [mx(p[0])].concat(p.slice(1))));
   // Der freistehende Schuppen geht in der Veranda auf: Ausbauten, Solarmodule und Wasser bleiben. Die Möbel der alten Veranda ziehen mit um.
-  g.shed = { x: 0, z: 0, kit: { solar: (g.shed.kit && g.shed.kit.solar) || 0, size: (g.shed.kit && g.shed.kit.size) || 'mittel' } }; delete g.build;
+  g.shed = { x: 0, z: 0, kit: sanKit({ solar: (g.shed.kit && g.shed.kit.solar) || 0, size: (g.shed.kit && g.shed.kit.size) || 'mittel' }) }; delete g.build;
   drauf.forEach((o, i) => { o.x = r2(-W / 2 + 0.95 + (i % 2) * 0.05); o.z = r2(-0.2 + 0.2 + (i % 2 ? -1 : 1) * Math.ceil(i / 2) * 1.15); o.y = jp.porchY; if (o.k === 'holzbank' || SITZE.includes(o.k)) o.r = 1; });
   // liegt nach dem Zusammenrücken etwas übereinander, nimmt es den nächsten freien Platz
   if (f < 0.999) { const P = platzFinder(g, W, D0, n0, null, true); const bx = (b) => { const w = (b.nx || (b.rows ? b.rows[0].length : 4)) * 0.15, d = (b.nz || (b.rows ? b.rows.length : 3)) * 0.15; return [-w, w, -d, d]; };
