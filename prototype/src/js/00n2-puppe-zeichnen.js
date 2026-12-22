@@ -71,7 +71,7 @@ const NATIV_PUP = (() => {
     const wk = pose === 'walk' ? [0.75, 0, -0.75, 0][f % 4] : 0;
     const bob = pose === 'walk' ? (f % 2 ? -2.2 : 0.8) : (pose === 'idle' && f % 2 ? -1.0 : 0);
     const kneel = pose === 'kneel' ? 24 : (pose === 'sit' ? 22 : 0);
-    return { P, angle, expr, skin, hair, hairCol, beard, glasses, freckles, belt, neckScarf, hat, top, topCol, pattern, bottom, bottomCol, boots, bootCol, stride: wk, armSwing: wk * 0.42, bob, kneel, pose, f, hold: (ex && ex.hold) || '', tool: (ex && ex.tool) || '' };
+    return { P, angle, expr, skin, hair, hairCol, beard, glasses, freckles, belt, neckScarf, hat, top, topCol, pattern, bottom, bottomCol, boots, bootCol, stride: wk, armSwing: wk * 0.42, bob, kneel, pose, f, hold: (ex && ex.hold) || '', tool: (ex && ex.tool) || '', rast: (ex && ex.rast) || '' };
   };
 
   const drawBezList = (g, list, roleMap, opts) => {
@@ -496,6 +496,18 @@ const NATIV_PUP = (() => {
     }
   };
 
+  // Pause: der rechte Arm führt Tasse oder Bissen vom Schoß zum Mund und zurück (Bild 0 Schoß, 1 Trinken, 2 Schoß, 3 Bissen)
+  const rastArm = (c) => c.pose === 'sit' && c.angle !== 's' && c.angle !== 'b' && c.angle !== 'qb';
+  const drawRast = (g, c, cx, hy, ty, by) => {
+    const f = Math.floor(Math.abs(c.f)) % 4, sx = cx + 20, sy = ty + 14, ex = cx + 31, ey = ty + 33;
+    const [hx, hy2] = [[cx + 12, by - 6], [cx + 10, hy + 21], [cx + 14, by - 9], [cx + 11, hy + 20]][f];
+    const long = !!(PUP_KAT.top.get(c.top) && PUP_KAT.top.get(c.top).long);
+    const seg = (x0, y0, x1, y1, w, col) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); };
+    seg(sx, sy, ex, ey, 12, long ? dk(c.topCol, 0.18) : c.skin); seg(ex, ey, hx + 4, hy2 + 1, 10, long ? dk(c.topCol, 0.18) : c.skin);
+    if (!long) seg(sx, sy, sx + (ex - sx) * 0.4, sy + (ey - sy) * 0.4, 14.5, c.topCol); // kurzer Ärmel
+    rastHand(g, hx, hy2, c.rast, f, c.skin); // Tasse und Essen: dieselbe Zeichnung wie bei der Pixel-Figur (64-figur.js)
+  };
+
   // ---------- Hauptzeichner im 200×240-Raum (alle 5 Ansichten f, q, s, qb, b) ----------
   const drawFigure = (g, c) => {
     const P = c.P, ang = c.angle, isSide = ang === 's', isQ = ang === 'q', isQb = ang === 'qb', isBack = ang === 'b' || isQb;
@@ -631,6 +643,7 @@ const NATIV_PUP = (() => {
       const coatPad = (c.top === 'regen' || c.top === 'winter') ? 3.5 : 0;
       const armX = isQ ? [cx - 21 - coatPad, cx + 20 + coatPad] : isQb ? [cx - 20 - coatPad, cx + 21 + coatPad] : [cx - 22 - coatPad, cx + 22 + coatPad];
       [-1, 1].forEach((sd, idx) => {
+        if (sd > 0 && rastArm(c)) return; // Pause: dieser Arm kommt nach dem Kopf (drawRast)
         const ax = armX[idx];
         const liftR = (c.pose === 'reach' || c.pose === 'climb') ? -2.35 * sd : (c.pose === 'water' && sd > 0 ? -0.9 : (c.pose === 'basket' ? -0.45 * sd : (c.pose === 'dig' && sd > 0 ? -0.18 : c.pose === 'rake' ? -0.42 * sd : 0)));
         const swing = c.pose === 'walk' ? sd * c.stride * 0.35 : 0;
@@ -931,6 +944,8 @@ const NATIV_PUP = (() => {
 
     drawHat(g, cx, 83, c);
     g.restore();
+
+    if (rastArm(c)) drawRast(g, c, cx, hy, ty, by);
 
     // 5. Vorderer Arm im Seitenprofil (über Körper und Haar-Spitzen)
     if (isSide) {

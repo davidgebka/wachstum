@@ -83,7 +83,7 @@ test('alter Spielstand mit Hund Fiete und Katzen-ID mimi lädt ohne Fehler und b
 // ---------------------------------------------------------------------------------------------------------------------
 // Etappe 1b: Wasserquellen (Paketfeld water, Wasserhahn, Sprenkler) und Pause (Vesper, Paketfeld pause, Figur rast)
 // ---------------------------------------------------------------------------------------------------------------------
-test('Etappe 1b: Süd-Paket hat water und pause, Ligurien und Japan übernehmen sie', async ({ page }) => {
+test('Etappe 1b: Süd-Paket hat water und pause, Ligurien und Japan haben eigene', async ({ page }) => {
   const errors = await open(page);
   const r = await page.evaluate(() => {
     const A = window.__api, S = A.tx((o) => o.REG);
@@ -94,8 +94,9 @@ test('Etappe 1b: Süd-Paket hat water und pause, Ligurien und Japan übernehmen 
   expect(r.eff[2]).toBeGreaterThan(r.eff[0]); expect(r.eff[0]).toBeGreaterThan(r.eff[1]); // Sprenkler > Hand > Tropf
   expect(r.p).toBe('Vesper'); expect(r.sp).toBeGreaterThanOrEqual(8); expect(r.sp).toBeLessThanOrEqual(10);
   expect(r.ort).toEqual(expect.arrayContaining(['bank', 'stuhl'])); // Platzhalter für A3
-  const alle = await page.evaluate(() => window.__api.tx((o) => ['lig', 'jp'].map((k) => o.REGIONS[k] && o.REGIONS[k].water === o.REGIONS.sued.water && o.REGIONS[k].pause === o.REGIONS.sued.pause)));
-  expect(alle).toEqual([true, true]); // Gerüst (wip): Ligurien und Japan nehmen vorerst das Süd-Paket
+  // Ligurien und Japan sind spielbar und haben eigene, vollständige Pakete
+  const alle = await page.evaluate(() => window.__api.tx((o) => ['lig', 'jp'].map((k) => { const R = o.REGIONS[k], S = o.REGIONS.sued; return { k, eigen: R.pause !== S.pause && R.pause.n !== S.pause.n, w: R.water.quellen.length, g: R.water.geraete.length, sp: R.pause.sprueche.length, ort: R.pause.ort.includes('bank') }; })));
+  for (const a of alle) { expect(a.eigen, a.k).toBe(true); expect(a.w, a.k).toBeGreaterThan(0); expect(a.g, a.k).toBeGreaterThan(0); expect(a.sp, a.k).toBeGreaterThanOrEqual(8); expect(a.ort, a.k).toBe(true); }
   expect(errors).toEqual([]);
 });
 
@@ -176,7 +177,7 @@ test('Etappe 1b: Figur macht im Leerlauf Pause (Haltung sit), ein Befehl beendet
   expect(await page.evaluate(() => window.__api.tx((o) => o.RAST.on))).toBe(true);
   await page.waitForFunction(() => window.__api.tx((o) => o.RAST.phase === 'sit' && o.FIG.act && o.FIG.act.pose === 'sit'), null, { timeout: 45000 });
   const sit = await page.evaluate(() => window.__api.tx((o) => ({ kit: o.RAST.kit, k: o.RAST.spot.k, trace: o.RAST.trace && [o.RAST.trace.x, o.RAST.trace.z], d: o.RAST.trace && o.RAST.trace.d, vis: o.rastTraceM.visible })));
-  expect(sit.k).toBe('schwelle'); // ohne Werkbank: Schuppenschwelle
+  expect(sit.k).toBe('baum'); // Testgarten ohne Bank und Stuhl: im Schatten des Baums
   expect(sit.kit).toMatch(/^(most|apfelsaft)\|/);
   expect(sit.vis).toBe(true);
   // ein Befehl der Spielenden beendet die Pause sofort
@@ -204,9 +205,15 @@ test('Etappe 1b: Pause von Hand anstoßen (Befehl und Menü der Figur), Zeitraff
     out.bilder = [0, 1, 2, 3].map((f) => A.chrImg('sit', f, { rast: 'most|brot' }));
     // Zeitraffer: keine Pause
     window.__st.speed = 1; out.schnell = A.tx((o) => o.rastStart(performance.now(), true)); window.__st.speed = 0;
-    // Plätze: ohne Werkbank Schwelle; mit Werkbank sie; bei Hitze im Schatten; bei Regen unter dem Dach
+    // Plätze: unter dem Baum; ohne Baum an Werkbank oder Schwelle, auch bei Regen unter dem Dach; bei Hitze im Schatten
     out.ohne = A.tx((o) => o.rastSpot(Math.floor(o.st.day)).k);
-    A.cmd('ups', { bench: true }); out.bench = A.tx((o) => o.rastSpot(Math.floor(o.st.day)).k);
+    A.cmd('ups', { bench: true });
+    // bei trübem Wetter und bei Regen, wenn kein Baum da ist: Werkbank bzw. Schwelle unter dem Dach
+    const T = A.tx((o) => o.GARD.trees); A.tx((o) => { o.GARD.trees = []; });
+    out.bench = A.tx((o) => o.rastSpot(Math.floor(o.st.day)).k);
+    out.dach = A.tx((o) => { const q = Math.floor(o.st.day); o.wxNow.rain = 1; const s = o.rastSpot(q); o.wxNow.rain = 0; return [s.k, s.roof]; });
+    A.cmd('ups', {}); out.schwelle = A.tx((o) => o.rastSpot(Math.floor(o.st.day)).k);
+    A.tx((o) => { o.GARD.trees = T; });
     A.cmd('ups', {});
     out.heiss = A.tx((o) => { const q = Math.floor(o.st.day), t = o.WX.tmax[q]; o.WX.tmax[q] = 31; const s = o.rastSpot(q); o.WX.tmax[q] = t; return [s.k, s.shade]; });
     out.regen = A.tx((o) => { const q = Math.floor(o.st.day); o.wxNow.rain = 1; const s = o.rastSpot(q); o.wxNow.rain = 0; return [s.k, s.roof]; });
@@ -220,8 +227,8 @@ test('Etappe 1b: Pause von Hand anstoßen (Befehl und Menü der Figur), Zeitraff
   expect(r.satz).toBe(true);
   expect(new Set(r.bilder).size).toBe(4);
   expect(r.schnell).toBe(false);
-  expect(r.ohne).toBe('schwelle'); expect(r.bench).toBe('werkbank');
-  expect(r.heiss[1]).toBeTruthy(); expect(r.regen[1]).toBeTruthy();
+  expect(r.ohne).toBe('baum'); expect(r.bench).toBe('werkbank'); expect(r.schwelle).toBe('schwelle');
+  expect(r.heiss[1]).toBeTruthy(); expect(r.regen[0]).toBe('baum'); expect(r.dach[1]).toBeTruthy();
   expect(r.dauer.wk[0]).toBe('Mo'); expect(r.dauer.we[0]).toBe('Sa');
   expect(r.dauer.we[1]).toBeGreaterThan(r.dauer.wk[1] * 1.2);
   // Befehl „Vesper machen“ (wie im Menü): die Figur geht hin und setzt sich

@@ -1,14 +1,13 @@
 // C3-8: Menü „Darstellung“ (Stil, Palette, Papierschnitt) und Zugang zum Charakter-Editor über die Figur
 const { test, expect } = require('@playwright/test');
-const { open } = require('./helpers');
+const { open, menue } = require('./helpers');
 const gaertnern = async (page, opt) => { const e = await open(page, opt); await page.evaluate(() => window.__api.uiMode('cozy')); await page.waitForTimeout(300); return e; };
 const darst = async (page) => { await page.evaluate(() => window.__api.open('darst')); await expect(page.locator('#dlg .dsMenu')).toBeVisible(); };
 const neu = async (page) => { await page.waitForLoadState('load'); await page.waitForFunction(() => window.__api && window.__st); await page.waitForTimeout(600); };
 
-test('Menü öffnet über „Mehr“ und schließt', async ({ page }) => {
+test('Menü öffnet über „⋯“ und schließt', async ({ page }) => {
   const errors = await gaertnern(page);
-  await page.locator('[data-act=czMehr]').first().click();
-  await page.locator('#dlg [data-m=darst]').click();
+  await menue(page, 'darst');
   await expect(page.locator('#dlg .dsMenu')).toBeVisible();
   await expect(page.locator('#dsPal .dsPalBtn').first()).toBeVisible();
   expect((await page.locator('#dsPal .dsPalBtn').first().boundingBox()).height).toBeGreaterThanOrEqual(44);
@@ -35,7 +34,7 @@ test('Palette wählen hält die Palette, Standard stellt zurück', async ({ page
   expect(errors).toEqual([]);
 });
 
-test('Figur antippen öffnet das Objektmenü, „Aussehen ändern“ den Editor; „Figur anpassen“ in Mehr', async ({ page }) => {
+test('Figur antippen öffnet das Objektmenü, „Aussehen ändern“ den Editor; „Figur anpassen“ im Menü „⋯“', async ({ page }) => {
   const errors = await gaertnern(page);
   await page.evaluate(() => { window.__api.figAt(0, 1.8); window.__st.follow = false; });
   await page.waitForTimeout(250);
@@ -47,8 +46,7 @@ test('Figur antippen öffnet das Objektmenü, „Aussehen ändern“ den Editor;
   await page.click('#objMenu [data-o=chr]');
   await expect(page.locator('#dlg .chrEd')).toBeVisible();
   await page.click('#dlg [data-x=close]');
-  await page.locator('[data-act=czMehr]').first().click();
-  await page.locator('#dlg [data-m=chrEdit]').click();
+  await menue(page, 'chrEdit');
   await expect(page.locator('#dlg .chrEd')).toBeVisible();
   expect(errors).toEqual([]);
 });

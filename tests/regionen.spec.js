@@ -5,7 +5,7 @@
 const fs = require('fs');
 const path = require('path');
 const { test, expect } = require('@playwright/test');
-const { open } = require('./helpers');
+const { open, menue } = require('./helpers');
 
 const DATEI = path.join(__dirname, 'vergleich-sued.json');
 
@@ -59,7 +59,7 @@ test('Region: aktiv aus dem Profil, unbekannte Region fällt auf Süddeutschland
   const errors = await open(page);
   const r = await page.evaluate(() => window.__api.region());
   expect(r.k).toBe('sued');
-  expect(r.locs).toEqual(['ulm', 'hamburg', 'berlin', 'koeln', 'freiburg', 'muenchen', 'leipzig', 'wien', 'zuerich']);
+  expect(r.locs).toEqual(['ulm', 'hamburg', 'berlin', 'koeln', 'freiburg', 'muenchen', 'leipzig', 'wien', 'zuerich', 'buchbach']);
   expect(await page.evaluate(() => window.__api.switchRegion('xx'))).toBe(false);
   expect(await page.evaluate(() => window.__api.switchRegion('sued'))).toBe(false);
   // gespeichert wird unter Süddeutschland, im alten Schlüssel
@@ -271,7 +271,7 @@ test('Haustiere: Reiter „Haustiere“ fügt eine Katze hinzu, das bleibt nach 
   await page.waitForSelector('.tourPick [data-m=cozy]');
   await page.click('.tourPick [data-m=cozy]'); await page.click('.tourPick [data-g=take]'); await page.waitForTimeout(300);
   await page.evaluate(() => { window.__st.wAsk = 1; if (document.querySelector('#coachX')) document.querySelector('#coachX').click(); });
-  await page.evaluate(() => document.querySelector('[data-act=chrEdit]').click());
+  await menue(page, 'chrEdit');
   await expect(page.locator('#chrTabs [data-v=hund]')).toHaveText('Haustiere');
   await page.click('#chrTabs [data-v=hund]');
   await expect(page.locator('#dogName')).toHaveValue('Wolle');
@@ -290,7 +290,7 @@ test('Haustiere: Reiter „Haustiere“ fügt eine Katze hinzu, das bleibt nach 
 // R7: Bild und Klang je Region. Süddeutschland bleibt gleich (der Vergleich oben), Ligurien und Japan sind Gerüste (wip)
 const inRegion = (page, k) => page.addInitScript((r) => { if (!localStorage.getItem('wachstum-profil')) localStorage.setItem('wachstum-profil', JSON.stringify({ v: 1, reg: r, st: {} })); }, k);
 
-test('R7: das Paket Süddeutschland hat die Bildfelder mit den Werten von vorher, ohne Einfassung', async ({ page }) => {
+test('R7: das Paket Süddeutschland hat die Bildfelder; Jägerzaun nur an der Nordseite', async ({ page }) => {
   const errors = await open(page, { path: 'index.html?stil=klassisch' });
   // C3-6: Standard ist papier (eigener Boden und Weg im Stil); das Paket der Region wird in klassisch geprüft
   const p = await page.evaluate(() => window.__api.pkg());
@@ -299,7 +299,7 @@ test('R7: das Paket Süddeutschland hat die Bildfelder mit den Werten von vorher
   expect(p.edge).toBe('jaegerzaun');
   expect(p.ground).toEqual(['soil', 'path', 'lawn']);
   expect(p.scene).toEqual(expect.arrayContaining(['sky', 'hemi', 'sun']));
-  expect(p.amb).toEqual([]); expect(p.say).toEqual([]);
+  expect(p.amb).toEqual(['glocke', 'grille']); expect(p.say).toEqual([]);
   expect(p.kit).toMatchObject({ wall: 'holz', roof: 'sattel', cover: 'bitumen', door: 'einfach', win: 'klein' });
   expect(p.sum).toBe('#b9d39a'); expect(p.soil).toEqual(['#7a5b42', '#83634a']); expect(p.path).toBe('e8dcc3'); expect(p.bg).toBe('light-dark(#e6ede0, #26302b)');
   const e = await page.evaluate(() => window.__api.edge());
@@ -316,7 +316,7 @@ test('R7: in Ligurien steht eine Trockenmauer, der Baukasten zeigt nur erlaubte 
   const errors = await open(page, { path: 'index.html?stil=klassisch' });
   // C3-6: Paketfarben der Region gelten in klassisch (papier hat eigenen Weg und Boden)
   const p = await page.evaluate(() => window.__api.pkg());
-  expect(p.k).toBe('lig'); expect(p.wip).toBe(true);
+  expect(p.k).toBe('lig'); expect(p.wip).toBe(false); // seit Etappe 5 spielbar
   expect(p.kit).toMatchObject({ wall: 'stein', cover: 'ziegel', win: 'gross' });
   expect(p.sum).not.toBe('#b9d39a'); expect(p.path).toBe('dccaa6');
   await page.waitForTimeout(600);
@@ -368,11 +368,11 @@ test('R7: Spruch aus dem Paket: Süddeutschland behält die Eisheiligen', async 
   expect(errors).toEqual([]);
 });
 
-test('R7: Japan streicht die Eisheiligen und ergänzt den Pflaumenregen, Umgebungsgeräusche lassen sich spielen', async ({ page }) => {
+test('R7: Japan streicht die Eisheiligen und spricht Tōhoku-Dialekt, Umgebungsgeräusche lassen sich spielen', async ({ page }) => {
   await inRegion(page, 'jp');
   const errors = await open(page);
   const l = await page.evaluate(() => window.__api.sayList('th_spr'));
-  expect(l).not.toContain('Nach den Eisheiligen dürfen die Tomaten raus.'); expect(l).toContain('Bald kommt der Pflaumenregen.'); expect(l).toContain('Alles wird grün!');
+  expect(l).not.toContain('Nach den Eisheiligen dürfen die Tomaten raus.'); expect(l.length).toBeGreaterThanOrEqual(3); for (const x of l) expect(x).toMatch(/[\u3040-\u30ff\u4e00-\u9fff]/); // Sprechblasen ganz auf Japanisch (E7)
   expect((await page.evaluate(() => window.__api.pkg())).amb).toEqual(['zikade', 'frosch', 'windspiel']);
   for (const k of ['glocke', 'moewe', 'zikade', 'frosch', 'windspiel']) expect(await page.evaluate((x) => window.__api.ambPlay(x), k), k).toBe(true);
   expect(errors).toEqual([]);

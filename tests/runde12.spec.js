@@ -1,6 +1,6 @@
 // Runde 12 (Roadmap Phase 0–4): Reihe säen, Zeit läuft nach Dialogen weiter, leiseres Summen, …
 const { test, expect } = require('@playwright/test');
-const { open } = require('./helpers');
+const { open, bauen, reiter, menue } = require('./helpers');
 
 // Cozy mit dem übernommenen Garten (Mitte Mai, Beete bepflanzt, einiges erst geplant)
 const startTake = async (page) => {
@@ -148,7 +148,7 @@ test('Baum pflanzen: Obstart wählen, freie Plätze sehen, Platz antippen, Schat
   await page.evaluate(() => { window.__st.day = 300; });
   await page.waitForTimeout(300);
   const n0 = await page.evaluate(() => window.__api.tx((o) => o.GARD.trees.length));
-  await page.click('[data-act=czTreeShop]');
+  await bauen(page, 'Obstbaum pflanzen');
   await page.click('#dlg [data-art=kirsche]');
   await page.click('#treeGo');
   await expect(page.locator('#placeBar')).toBeVisible();
@@ -170,7 +170,7 @@ test('Baum pflanzen: Obstart wählen, freie Plätze sehen, Platz antippen, Schat
   expect(t.art).toBe('kirsche');
   expect(Math.hypot(t.x - s.x, t.z - s.z)).toBeLessThan(0.3);
   // neben dem neuen Baum ist kein Platz mehr frei
-  await page.click('[data-act=czTreeShop]');
+  await bauen(page, 'Obstbaum pflanzen');
   await page.click('#dlg [data-art=apfel]');
   await page.click('#treeGo');
   const sp2 = await page.evaluate(() => window.__api.treeSpots());
@@ -182,6 +182,7 @@ test('Baum pflanzen: Obstart wählen, freie Plätze sehen, Platz antippen, Schat
 
 test('Planung: Baum pflanzen ist im Garten sichtbar und führt zur Platzwahl', async ({ page }) => {
   const errors = await open(page);
+  await reiter(page, 'garten');
   await expect(page.locator('#secPlant [data-act=addTree]')).toBeVisible();
   await page.click('#secPlant [data-act=addTree]');
   await page.click('#treeGo');
@@ -216,10 +217,11 @@ test('Komposthaufen, Regentonne und Schuppen öffnen ein Menü mit Handgriffen',
   await expect(page.locator('#objMenu')).toContainText(/von \d+ l/);
   await page.click('#objMenu [data-o=tank2]');
   expect(await page.evaluate(() => window.__api.tx((o) => !!o.GARD.tank2))).toBe(true);
-  // Schuppen: Baum pflanzen führt zur Platzwahl
+  // Schuppen: „Alle Bau-Optionen“ führt zum Bauen-Menü und von dort zur Baumwahl
   await tapFor(page, g.shed.x, g.shed.z, 1.5, 'Schuppen');
   await expect(page.locator('#objMenu')).toContainText('Schuppen');
-  await page.click('#objMenu [data-o=tree]');
+  await page.click('#objMenu [data-o=bauen]');
+  await page.locator('#dlg .tourPick button', { hasText: 'Obstbaum pflanzen' }).click();
   await expect(page.locator('#dlg')).toContainText('Welcher Baum');
   await page.click('#dlg [data-x=close]');
   await page.waitForTimeout(400);
@@ -380,7 +382,7 @@ test('Hund: gräbt im Beet, mit Buddelecke nicht mehr; nachgießen verhindert de
   expect(r.fresh2).toBeFalsy();
   expect(r.spots2).toBe(r.spots - 1);
   // Charaktermenü: Reiter „Hund“, „Kein Hund“ schaltet ihn ab
-  await page.evaluate(() => document.querySelector('[data-act=chrEdit]').click());
+  await menue(page, 'chrEdit');
   await page.click('#chrTabs [data-v=hund]');
   await expect(page.locator('#dogName')).toHaveValue('Bello');
   await page.click('[data-dk=on][data-dv="0"]');

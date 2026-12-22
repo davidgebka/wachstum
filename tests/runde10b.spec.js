@@ -1,6 +1,6 @@
 // Runde 10b (Ökosystem): Transparenz hinter Bäumen und Schuppen, Kleidung nach Wetter
 const { test, expect } = require('@playwright/test');
-const { open } = require('./helpers');
+const { open, menue, reiter, bauen } = require('./helpers');
 
 const startCozy = async (page) => {
   const errors = await open(page, { keepTour: true });
@@ -54,7 +54,7 @@ test('Kleidung nach Wetter: Regenjacke, Winterjacke, Sommersachen; abschaltbar',
   expect(await page.evaluate(() => window.__api.chrDraw.worn().hat)).toBe('kapuze');
   expect(await page.evaluate(() => window.__st.chr.hat)).not.toBe('kapuze');
   // im Charaktermenü abschalten: dann trägt sie, was gewählt ist
-  await page.click('[data-act=chrEdit]');
+  await menue(page, 'chrEdit');
   await page.waitForSelector('#chrPrev');
   await page.click('#chrWx [data-v=kalt]');
   await page.uncheck('#chrWet');
@@ -85,8 +85,7 @@ test('Futterhaus: aufhängen, füllen, mehr Gäste im Winter; Vogelbuch zählt A
   await page.evaluate(() => { window.__st.day = 330; });
   await page.waitForTimeout(200);
   const before = await page.evaluate(() => { let n = 0; for (let d = 330; d < 337; d++) n += window.__api.guests(d).length; return n; });
-  await page.click('#czVogel');
-  await page.click('#vbFeeder');
+  await bauen(page, 'Futterhaus aufhängen');
   expect(await page.evaluate(() => window.__api.feedFull(330))).toBe(true);
   const after = await page.evaluate(() => { let n = 0; for (let d = 330; d < 337; d++) n += window.__api.guests(d).length; return n; });
   expect(after).toBeGreaterThan(before);
@@ -100,10 +99,11 @@ test('Futterhaus: aufhängen, füllen, mehr Gäste im Winter; Vogelbuch zählt A
   await page.evaluate(() => ['spatz', 'blaumeise', 'elster', 'kleiber', 'gimpel', 'gimpel'].forEach((k) => window.__api.saw(k)));
   expect(await page.evaluate(() => Object.keys(window.__st.vb).length)).toBe(5);
   expect(await page.evaluate(() => ({ v5: !!window.__st.goals.vogel5, wg: !!window.__st.goals.wintergast, fh: !!window.__st.goals.futterhaus }))).toEqual({ v5: true, wg: true, fh: true });
-  expect(await page.locator('#czVogelN').textContent()).toBe('5');
-  await page.click('#czVogel');
-  await expect(page.locator('#dlg .kicker')).toContainText('5 von 23 Arten');
-  await expect(page.locator('#dlg .kicker')).toContainText('8 Punkte');
+  await reiter(page, 'buecher');
+  await expect(page.locator('#secPlant [data-act=nbuch]')).toContainText('5/23 Vögel');
+  await page.click('#secPlant [data-act=nbuch]');
+  await expect(page.locator('#dlg .note').first()).toContainText('5 von 23 Arten');
+  await expect(page.locator('#dlg .note').first()).toContainText('8 Punkte');
   await expect(page.locator('#dlg .vb.yes')).toHaveCount(5);
   // gespeichert und nach dem Laden noch da
   await page.waitForTimeout(5500);
@@ -151,7 +151,9 @@ test('Winterfest: abgedeckte leere Beete halten Stickstoff fürs nächste Jahr; 
   const errors = await open(page);
   await page.evaluate(() => { window.__st.day = 320; window.__api.uiMode('plan'); });
   await page.waitForTimeout(200);
+  await reiter(page, 'garten');
   await expect(page.locator('.winter')).toContainText('Winterfest');
+  await reiter(page, 'heute');
   // eine Aufgabe für alle leeren Beete, sie steht auch bei voller Liste noch da
   const covers = page.locator('.tasks li', { hasText: 'für den Winter mit Laub oder Kompost abdecken' });
   await expect(covers).toHaveCount(1);
@@ -162,6 +164,7 @@ test('Winterfest: abgedeckte leere Beete halten Stickstoff fürs nächste Jahr; 
   await tick(page, 'Regentonne vor dem ersten starken Frost leeren');
   await page.evaluate(() => { window.__api.cmd('pile'); window.__api.cmd('feeder'); });
   expect(await page.evaluate(() => window.__api.winter())).toEqual([true, true, true, true]);
+  await reiter(page, 'garten');
   await expect(page.locator('.winter')).toContainText('4 von 4');
   // das Ziel kommt mit dem nächsten Tag, wenn die Zeit läuft
   await page.evaluate(() => { window.__st.speed = 1; });

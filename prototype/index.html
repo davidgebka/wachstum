@@ -2470,7 +2470,7 @@ const NATIV_PUP = (() => {
     const wk = pose === 'walk' ? [0.75, 0, -0.75, 0][f % 4] : 0;
     const bob = pose === 'walk' ? (f % 2 ? -2.2 : 0.8) : (pose === 'idle' && f % 2 ? -1.0 : 0);
     const kneel = pose === 'kneel' ? 24 : (pose === 'sit' ? 22 : 0);
-    return { P, angle, expr, skin, hair, hairCol, beard, glasses, freckles, belt, neckScarf, hat, top, topCol, pattern, bottom, bottomCol, boots, bootCol, stride: wk, armSwing: wk * 0.42, bob, kneel, pose, f, hold: (ex && ex.hold) || '', tool: (ex && ex.tool) || '' };
+    return { P, angle, expr, skin, hair, hairCol, beard, glasses, freckles, belt, neckScarf, hat, top, topCol, pattern, bottom, bottomCol, boots, bootCol, stride: wk, armSwing: wk * 0.42, bob, kneel, pose, f, hold: (ex && ex.hold) || '', tool: (ex && ex.tool) || '', rast: (ex && ex.rast) || '' };
   };
 
   const drawBezList = (g, list, roleMap, opts) => {
@@ -2895,6 +2895,18 @@ const NATIV_PUP = (() => {
     }
   };
 
+  // Pause: der rechte Arm führt Tasse oder Bissen vom Schoß zum Mund und zurück (Bild 0 Schoß, 1 Trinken, 2 Schoß, 3 Bissen)
+  const rastArm = (c) => c.pose === 'sit' && c.angle !== 's' && c.angle !== 'b' && c.angle !== 'qb';
+  const drawRast = (g, c, cx, hy, ty, by) => {
+    const f = Math.floor(Math.abs(c.f)) % 4, sx = cx + 20, sy = ty + 14, ex = cx + 31, ey = ty + 33;
+    const [hx, hy2] = [[cx + 12, by - 6], [cx + 10, hy + 21], [cx + 14, by - 9], [cx + 11, hy + 20]][f];
+    const long = !!(PUP_KAT.top.get(c.top) && PUP_KAT.top.get(c.top).long);
+    const seg = (x0, y0, x1, y1, w, col) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); };
+    seg(sx, sy, ex, ey, 12, long ? dk(c.topCol, 0.18) : c.skin); seg(ex, ey, hx + 4, hy2 + 1, 10, long ? dk(c.topCol, 0.18) : c.skin);
+    if (!long) seg(sx, sy, sx + (ex - sx) * 0.4, sy + (ey - sy) * 0.4, 14.5, c.topCol); // kurzer Ärmel
+    rastHand(g, hx, hy2, c.rast, f, c.skin); // Tasse und Essen: dieselbe Zeichnung wie bei der Pixel-Figur (64-figur.js)
+  };
+
   // ---------- Hauptzeichner im 200×240-Raum (alle 5 Ansichten f, q, s, qb, b) ----------
   const drawFigure = (g, c) => {
     const P = c.P, ang = c.angle, isSide = ang === 's', isQ = ang === 'q', isQb = ang === 'qb', isBack = ang === 'b' || isQb;
@@ -3030,6 +3042,7 @@ const NATIV_PUP = (() => {
       const coatPad = (c.top === 'regen' || c.top === 'winter') ? 3.5 : 0;
       const armX = isQ ? [cx - 21 - coatPad, cx + 20 + coatPad] : isQb ? [cx - 20 - coatPad, cx + 21 + coatPad] : [cx - 22 - coatPad, cx + 22 + coatPad];
       [-1, 1].forEach((sd, idx) => {
+        if (sd > 0 && rastArm(c)) return; // Pause: dieser Arm kommt nach dem Kopf (drawRast)
         const ax = armX[idx];
         const liftR = (c.pose === 'reach' || c.pose === 'climb') ? -2.35 * sd : (c.pose === 'water' && sd > 0 ? -0.9 : (c.pose === 'basket' ? -0.45 * sd : (c.pose === 'dig' && sd > 0 ? -0.18 : c.pose === 'rake' ? -0.42 * sd : 0)));
         const swing = c.pose === 'walk' ? sd * c.stride * 0.35 : 0;
@@ -3330,6 +3343,8 @@ const NATIV_PUP = (() => {
 
     drawHat(g, cx, 83, c);
     g.restore();
+
+    if (rastArm(c)) drawRast(g, c, cx, hy, ty, by);
 
     // 5. Vorderer Arm im Seitenprofil (über Körper und Haar-Spitzen)
     if (isSide) {
@@ -5693,7 +5708,8 @@ const G00 = () => ({
     { id: 'dk_sued1', k: 'holzbank', x: 3.15, z: 1.85, r: 0 }
   ]
 });
-const G0 = () => (REG.g0 ? REG.g0(G00) : G00());
+// Tests können für Süddeutschland einen festen Garten vorgeben (tests/helpers.js), damit ein neuer Startgarten keine Rechenwerte verschiebt.
+const G0 = () => (window.__testGarten && REGK === 'sued' ? JSON.parse(JSON.stringify(window.__testGarten)) : REG.g0 ? REG.g0(G00) : G00());
 const HOT = window.claude?.hot?.data || {};
 let GARD = HOT.gard ? JSON.parse(JSON.stringify(HOT.gard)) : G0();
 const BEDS = [], cells = [];
@@ -8028,7 +8044,7 @@ Object.assign(SHAPES, SH3, {
   e: () => { const m = mk(); m.S('stem', 'M0 0L0 -22', 2.4); [[-10, -14, -145], [10, -16, -35], [-6, -24, -125], [7, -25, -55]].forEach(([x, y, a], i) => m.L(i % 2 ? 'leaf4' : 'leaf2', 0, y + 4, a, 12, 6)); m.F('beet', ell(-7, -9, 4.2, 7.5)); m.F('beet', ell(6, -11, 4.2, 7.2)); m.F('leaf', ell(-7, -16, 3.2, 1.8)); m.F('leaf', ell(6, -18, 3.2, 1.8)); return m.s; },
   r: (o) => { const m = mk(); [-12, -5, 0, 6, 12].forEach((x, i) => { const h = -22 - (i === 2 ? 7 : i % 2 ? 4 : 0); m.S('thymeS', 'M' + P(x * 0.25, 0) + 'Q' + P(x * 0.65, h * 0.5) + ' ' + P(x, h), 1.6); [0.35, 0.55, 0.75, 0.92].forEach((f) => { const px = x * f, py = h * f; m.S(i % 2 ? 'sage' : 'thyme', 'M' + P(px, py) + 'l-4 -3M' + P(px, py) + 'l4 -3', 1.4); }); if (o && o.fl) m.F('flowerL', circ(x * 0.9, h + 3, 1.8)); }); return m.s; },
   o: (o) => { const m = mk(); for (let i = 0; i < 6; i++) { const x = -11 + i * 4.4, h = -10 - (i % 3) * 3; m.S('mintS', 'M' + P(x * 0.3, 0) + 'L' + P(x, h), 1.3); m.L(i % 2 ? 'mint' : 'leaf2', x * 0.8, h * 0.7, -90 + (i - 2.5) * 20, 5.5, 3.4); if (o && o.fl) m.F('mintF', petals(x, h - 1, 2.5, 5)); } return m.s; },
-  p: (o) => { const m = mk(); m.L('leaf', 0, -6, -90, 9.5, 6.2); m.L('leaf2', -6.8, -14.5, -122, 8.2, 5.2); m.L('leaf', 6.8, -14.5, -58, 8.2, 5.2); m.L('leaf2', 0, -19.5, -90, 7.6, 5.0); if (o && o.fl) { m.F('yellow', petals(-8.5, -21, 2.8, 5)); m.F('yellow', petals(0, -26, 3.0, 5)); m.F('yellow', petals(8.5, -21, 2.8, 5)); } else { m.F('tom', 'M-9.5,-22a2.4,3.1 0 1,0 4.8,0a2.4,3.1 0 1,0 -4.8,0'); m.F('tom', 'M-2.2,-26.5a2.4,3.1 0 1,0 4.8,0a2.4,3.1 0 1,0 -4.8,0'); m.F('tom', 'M5,-22a2.4,3.1 0 1,0 4.8,0a2.4,3.1 0 1,0 -4.8,0'); } return m.s; },
+  p: (o) => { const m = mk(); m.L('leaf', 0, -6, -90, 9.5, 6.2); m.L('leaf2', -6.8, -14.5, -122, 8.2, 5.2); m.L('leaf', 6.8, -14.5, -58, 8.2, 5.2); m.L('leaf2', 0, -19.5, -90, 7.6, 5.0); if (o && o.fl) { m.F('flower', petals(-8.5, -21, 2.8, 5)); m.F('flower', petals(0, -26, 3.0, 5)); m.F('flower', petals(8.5, -21, 2.8, 5)); } else { m.F('fruit', 'M-9.5,-22a2.4,3.1 0 1,0 4.8,0a2.4,3.1 0 1,0 -4.8,0'); m.F('fruit', 'M-2.2,-26.5a2.4,3.1 0 1,0 4.8,0a2.4,3.1 0 1,0 -4.8,0'); m.F('fruit', 'M5,-22a2.4,3.1 0 1,0 4.8,0a2.4,3.1 0 1,0 -4.8,0'); } return m.s; },
   d: () => { const m = mk(); m.F('leekW', ell(0, -4, 5.6, 8)); [[-138, 17, 5.5], [-112, 22, 5.2], [-68, 22, 5.2], [-42, 17, 5.5]].forEach(([a, l, w], i) => m.L(i % 2 ? 'leaf3' : 'leaf', 0, -9, a, l, w)); return m.s; },
   y: () => { const m = mk(); m.S('stem', 'M0 0L0 -18', 2.2); [[-140, 11, 5.2], [-108, 12, 5], [-72, 12, 5], [-40, 11, 5.2]].forEach(([a, l, w], i) => m.L(i % 2 ? 'leaf' : 'leaf2', 0, -10 - (i % 2) * 5, a, l, w)); [[-6, -9, -15], [6, -11, 15], [-4, -15, -10]].forEach(([x, y]) => m.S('pod', 'M' + P(x - 3, y) + 'Q' + P(x, y + 3) + ' ' + P(x + 3, y + 1), 2.8)); return m.s; },
   i: () => { const m = mk(); m.S('stem', 'M0 0L0 -22', 1.8); [[-9, -9, -145], [9, -10, -35], [-7, -17, -135], [7, -18, -45], [0, -23, -90]].forEach(([x, y, a], j) => m.L(j % 2 ? 'beetV' : 'beet', 0, y + 3, a, 10, 6)); return m.s; },
@@ -8068,6 +8084,7 @@ TOPV.f = () => { const m = mk(); [0, 60, 120, 180, 240, 300].forEach((a, q) => {
 TOPV.e = () => { const m = mk(); [0, 72, 144, 216, 288].forEach((a, q) => m.L(q % 2 ? 'leaf4' : 'leaf2', 0, 0, a, 14, 7)); m.F('beet', circ(5, 4, 4.2)); m.F('beet', circ(-6, -3, 3.8)); return m.s; };
 TOPV.r = (o) => { const m = mk(); for (let q = 0; q < 8; q++) { const e = pol(q * 45, 13); m.S(q % 2 ? 'sage' : 'thyme', 'M0 0L' + P(e[0], e[1]), 2.6); if (o && o.fl && q % 2 === 0) m.F('flowerL', circ(e[0] * 0.8, e[1] * 0.8, 1.8)); } return m.s; };
 TOPV.o = (o) => { const m = mk(); for (let q = 0; q < 8; q++) m.L(q % 2 ? 'mint' : 'leaf2', 0, 0, q * 45, 10, 4.6); if (o && o.fl) [[-4, -3], [5, 2], [0, 5]].forEach(([x, y]) => m.F('mintF', petals(x, y, 2.4, 5))); return m.s; };
+TOPV.p = (o) => { const m = mk(); [[20, 12, 6.4], [140, 11, 6], [260, 12, 6.4]].forEach(([a, l, w], q) => m.L(q % 2 ? 'leaf' : 'leaf2', 0, 0, a, l, w)); m.L('leaf3', 0, 5, -90, 10, 4.6); [[9, 4], [-7, 7], [-2, -10]].forEach(([x, y]) => (o && o.fl ? m.F('flower', petals(x, y, 2.6, 5)) : m.F('fruit', circ(x, y, 2.3)))); return m.s; };
 TOPV.d = () => { const m = mk(); for (let q = 0; q < 6; q++) m.L(q % 2 ? 'leaf3' : 'leaf', 0, 0, q * 60, 14, 5); m.F('leekW', circ(0, 0, 5)); return m.s; };
 TOPV.y = () => { const m = mk(); for (let q = 0; q < 6; q++) m.L(q % 2 ? 'leaf' : 'leaf2', 0, 0, q * 60 + 15, 11, 5.2); [[-4, 4], [5, -3], [1, 6]].forEach(([x, y]) => m.S('pod', 'M' + P(x - 2, y) + 'l5 2', 2.4)); return m.s; };
 TOPV.i = () => { const m = mk(); for (let q = 0; q < 6; q++) m.L(q % 2 ? 'beetV' : 'beet', 0, 0, q * 60, 11, 6.2); return m.s; };
@@ -9355,6 +9372,32 @@ const workTool = (g, pose, f, hb, hf, tool, by) => {
     [[0, FIGC.krumeGelb], [1, FIGC.krumeGruen], [2, FIGC.krumeBraun]].forEach(([k, c]) => blob(H[0] + 20 + k * 6 - o * 4, gy + 4 - (k % 2) * 3, 3.2, 2, c));
   }
 };
+// Pause: Tasse in der Hand (am Mund, im Schoß), zwischendurch ein Bissen; Getränk und Essen kommen aus dem Paketfeld pause.
+// Eine Quelle für beide Figuren (Pixel hier, Papierpuppe in 00n2-puppe-zeichnen.js). hx, hy2: Handfläche; f: Bild 0–3
+const rastHand = (g, hx, hy2, kit, f, skin) => {
+  const circ = (x, y, r, col) => { g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+  const ell = (x, y, rx, ry, col) => { g.fillStyle = col; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fill(); };
+  const rr = (x, y, w, h, r, col) => { g.fillStyle = col; g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.fill(); };
+  const [dr, fo] = (kit || '|').split('|'), glass = dr === 'apfelsaft', moka = dr === 'moka', ocha = dr === 'ocha';
+  if (f === 3 || f === 2 && fo === 'radi') {
+    if (fo === 'brezel') { g.strokeStyle = FIGC.brezel; g.lineWidth = 4; g.beginPath(); g.ellipse(hx - 2, hy2 - 7, 8, 6, 0, 0, 7); g.stroke(); g.fillStyle = FIGC.brezelSalz; [[-6, -10], [1, -13], [4, -4]].forEach(([a, b]) => g.fillRect(hx + a, hy2 + b, 1.6, 1.6)); }
+    else if (fo === 'radi') { circ(hx - 2, hy2 - 8, 6.5, FIGC.radi); ell(hx - 2, hy2 - 3, 2.4, 3.6, FIGC.radiWeiss); g.strokeStyle = FIGC.radiGruen; g.lineWidth = 2; g.beginPath(); g.moveTo(hx - 2, hy2 - 14); g.lineTo(hx + 1, hy2 - 20); g.stroke(); }
+    else if (fo === 'focaccia') { rr(hx - 11, hy2 - 12, 24, 10, 4, '#d9b372'); rr(hx - 10, hy2 - 12, 22, 4, 2, '#e8cb8e'); [[-5, -9], [2, -7], [7, -9]].forEach(([a, b]) => circ(hx + a, hy2 + b, 1.1, '#5e784c')); }
+    else if (fo === 'onigiri') { g.fillStyle = '#f7f4ec'; g.beginPath(); g.moveTo(hx, hy2 - 18); g.lineTo(hx + 10, hy2 - 2); g.lineTo(hx - 10, hy2 - 2); g.closePath(); g.fill(); rr(hx - 6, hy2 - 9, 12, 7, 1.5, '#28312b'); }
+    else if (fo === 'hoshigaki') { ell(hx, hy2 - 9, 8.5, 6.5, '#c86022'); ell(hx, hy2 - 10.5, 6.5, 4, '#de7a32'); }
+    else { rr(hx - 10, hy2 - 14, 22, 12, 5, FIGC.brot); rr(hx - 10, hy2 - 14, 22, 4, 3, FIGC.brotKruste); [[-4, -8], [3, -6], [7, -9]].forEach(([a, b]) => circ(hx + a, hy2 + b, 1, FIGC.brotKorn)); }
+    circ(hx + 5, hy2 + 1, 5, skin);
+  } else if (moka) {
+    rr(hx - 6, hy2 - 10, 12, 11, 3, '#f4f0e8'); rr(hx - 5, hy2 - 9, 10, 3, 1.5, '#4a2f1e');
+    g.strokeStyle = '#d6cfc2'; g.lineWidth = 2; g.beginPath(); g.arc(hx + 7, hy2 - 5, 3.6, -1.2, 1.2); g.stroke(); circ(hx - 6, hy2 + 1, 4.6, skin);
+  } else if (ocha) {
+    rr(hx - 6, hy2 - 11, 13, 12, 3, '#6a5b4e'); rr(hx - 5, hy2 - 10, 11, 3, 1.5, '#8fa64a');
+    circ(hx - 6, hy2 + 1, 4.6, skin);
+  } else {
+    rr(hx - 7, hy2 - 12, 14, 16, 3, glass ? FIGC.glas : FIGC.flaschenBecher); rr(hx - 6, hy2 - 9, 12, 10, 2, FIGC.saft); if (!glass) rr(hx - 7, hy2 - 14, 14, 4, 2, FIGC.schaum);
+    g.strokeStyle = glass ? FIGC.glasRand : FIGC.becherRand; g.lineWidth = 2.4; g.beginPath(); g.arc(hx + 8, hy2 - 5, 4.5, -1.2, 1.2); g.stroke(); circ(hx - 6, hy2 + 1, 4.6, skin);
+  }
+};
 const drawChr = (g, ch, pose, f, back, blink, ex) => {
   ex = ex || {}; // ex.jacket: Regenjacke; ex.hold: 'schirm' (Arm hält den Schirm) oder 'push' (Mäher schieben)
   if (NATIV_PUP_AN) { NATIV_PUP.draw(g, ch, pose, f, back, blink, ex); return; }
@@ -9606,28 +9649,8 @@ const drawChr = (g, ch, pose, f, back, blink, ex) => {
   clipHair(hairCap);
   clipHair(hairOver);
   hatFront();
-  // Pause: Tasse in der Hand (am Mund, im Schoß), zwischendurch ein Bissen; Getränk und Essen kommen aus dem Paketfeld pause
-  if (sit && !back) {
-    const [hx, hy2] = hand, [dr, fo] = (ex.rast || '|').split('|'), glass = dr === 'apfelsaft', moka = dr === 'moka', ocha = dr === 'ocha';
-    if (f === 3 || f === 2 && fo === 'radi') {
-      if (fo === 'brezel') { g.strokeStyle = FIGC.brezel; g.lineWidth = 4; g.beginPath(); g.ellipse(hx - 2, hy2 - 7, 8, 6, 0, 0, 7); g.stroke(); g.fillStyle = FIGC.brezelSalz; [[-6, -10], [1, -13], [4, -4]].forEach(([a, b]) => g.fillRect(hx + a, hy2 + b, 1.6, 1.6)); }
-      else if (fo === 'radi') { circ(hx - 2, hy2 - 8, 6.5, FIGC.radi); ell(hx - 2, hy2 - 3, 2.4, 3.6, FIGC.radiWeiss); g.strokeStyle = FIGC.radiGruen; g.lineWidth = 2; g.beginPath(); g.moveTo(hx - 2, hy2 - 14); g.lineTo(hx + 1, hy2 - 20); g.stroke(); }
-      else if (fo === 'focaccia') { rr(hx - 11, hy2 - 12, 24, 10, 4, '#d9b372'); rr(hx - 10, hy2 - 12, 22, 4, 2, '#e8cb8e'); [[-5, -9], [2, -7], [7, -9]].forEach(([a, b]) => circ(hx + a, hy2 + b, 1.1, '#5e784c')); }
-      else if (fo === 'onigiri') { g.fillStyle = '#f7f4ec'; g.beginPath(); g.moveTo(hx, hy2 - 18); g.lineTo(hx + 10, hy2 - 2); g.lineTo(hx - 10, hy2 - 2); g.closePath(); g.fill(); rr(hx - 6, hy2 - 9, 12, 7, 1.5, '#28312b'); }
-      else if (fo === 'hoshigaki') { ell(hx, hy2 - 9, 8.5, 6.5, '#c86022'); ell(hx, hy2 - 10.5, 6.5, 4, '#de7a32'); }
-      else { rr(hx - 10, hy2 - 14, 22, 12, 5, FIGC.brot); rr(hx - 10, hy2 - 14, 22, 4, 3, FIGC.brotKruste); [[-4, -8], [3, -6], [7, -9]].forEach(([a, b]) => circ(hx + a, hy2 + b, 1, FIGC.brotKorn)); }
-      circ(hx + 5, hy2 + 1, 5, skin);
-    } else if (moka) {
-      rr(hx - 6, hy2 - 10, 12, 11, 3, '#f4f0e8'); rr(hx - 5, hy2 - 9, 10, 3, 1.5, '#4a2f1e');
-      g.strokeStyle = '#d6cfc2'; g.lineWidth = 2; g.beginPath(); g.arc(hx + 7, hy2 - 5, 3.6, -1.2, 1.2); g.stroke(); circ(hx - 6, hy2 + 1, 4.6, skin);
-    } else if (ocha) {
-      rr(hx - 6, hy2 - 11, 13, 12, 3, '#6a5b4e'); rr(hx - 5, hy2 - 10, 11, 3, 1.5, '#8fa64a');
-      circ(hx - 6, hy2 + 1, 4.6, skin);
-    } else {
-      rr(hx - 7, hy2 - 12, 14, 16, 3, glass ? FIGC.glas : FIGC.flaschenBecher); rr(hx - 6, hy2 - 9, 12, 10, 2, FIGC.saft); if (!glass) rr(hx - 7, hy2 - 14, 14, 4, 2, FIGC.schaum);
-      g.strokeStyle = glass ? FIGC.glasRand : FIGC.becherRand; g.lineWidth = 2.4; g.beginPath(); g.arc(hx + 8, hy2 - 5, 4.5, -1.2, 1.2); g.stroke(); circ(hx - 6, hy2 + 1, 4.6, skin);
-    }
-  }
+  // Pause: Tasse oder Bissen in der Hand
+  if (sit && !back) rastHand(g, hand[0], hand[1], ex.rast, f, skin);
   // Handy vor der Brust (nach dem Kopf gezeichnet, damit das Kinn es nicht verdeckt)
   if (pose === 'phone' && !back) { const [hx, hy2] = hand; rr(hx - 8, hy2 - 22, 15, 24, 3, FIGC.handy); rr(hx - 6, hy2 - 20, 11, 18, 2, f ? FIGC.handyHell : FIGC.handyDunkel); circ(hx - 1, hy2 + 1, 7, skin); }
   // Kapuze der Regenjacke (nur ohne festen Hut)
@@ -14585,7 +14608,7 @@ CMD.hose = (v) => { if (v === 'tonne' && hahnOn()) GARD.hose = 'tonne'; else del
 const buildName = (B) => (B.k === 'kit' ? 'Umbau am Schuppen' : B.k === 'craft' ? CRAFT[B.item].n + ' an der Werkbank' : (B.on ? '' : 'Abbau: ') + UPS[B.up].n);
 const buildFinish = () => {
   const B = GARD.build; if (!B) return; delete GARD.build;
-  if (B.k === 'craft') { const t = B.item === 'nest' ? 'Der Nistkasten ist fertig und hängt am Baum.' : 'Die Vogelscheuche ist fertig. Am Schuppen kannst du sie aufstellen.'; if (B.item === 'nest') CMD.nest(); else { GARD.made = { scare: true }; resim(); } if (isCozy()) say(t, 4200); else toast(t); buildKey = ''; return; }
+  if (B.k === 'craft') { const t = B.item === 'nest' ? 'Der Nistkasten ist fertig und hängt am Baum.' : 'Die Vogelscheuche ist fertig. Unter „Bauen“ kannst du sie aufstellen.'; if (B.item === 'nest') CMD.nest(); else { GARD.made = { scare: true }; resim(); } if (isCozy()) say(t, 4200); else toast(t); buildKey = ''; return; }
   if (B.k === 'kit') GARD.shed.kit = B.kit;
   else { const u = Object.assign({}, GARD.ups || {}); if (B.on) u[B.up] = true; else delete u[B.up]; if (Object.keys(u).length) GARD.ups = u; else delete GARD.ups; }
   shedTick(); placeProps(); buildGrid(); resim();
@@ -17343,7 +17366,7 @@ window.__api = {
   lightsEnds: () => { eveTick(0, 0); const l = lightsG.children.find((o) => o.isLine), p = l && l.geometry.getAttribute('position'); return p ? [[p.getX(0), p.getY(0), p.getZ(0)], [p.getX(p.count - 1), p.getY(p.count - 1), p.getZ(p.count - 1)]] : null; },
   catTexOk: (id) => !!catTex(id, 'sit0'),
   ladderAt: (i) => { const t = GARD.trees[i]; FIG.carry = 'leiter'; FIG.x = t.x + 0.4; FIG.z = t.z + 2; FIG.climb = null; startWork({ what: 'Tcut', pose: 'reach' }, 0); const C = FIG.climb; if (!C) return null; FIG.x = C.x; FIG.z = C.z; return { axis: [t.x, t.z], top: C.top, base: [C.x, C.z], rTop: Math.hypot(C.top[0] - t.x, C.top[2] - t.z), rStem: trunkR(t, C.top[1]), dBase: Math.hypot(C.x - t.x, C.z - t.z) }; },
-  tx: (f) => f({ CAT, KT, mkFlat, STYLE, hog, pile, nestBox, feeder, K, kAn, pflBild, PB, PLAN, INFO, infoDot, get TSIM() { return TSIM; }, get ACTS() { return ACTS; }, get GARD() { return GARD; }, get TACTS() { return TACTS; }, get WX() { return WX; }, set WX(w) { WX = w; }, st, treeYear, treesRun, treePreview, treeProject, pruneSuggest, treeTasks, treeCan, wxYear, genWX, runSim, sortOf, ulOf, OBST, OSORT, OUL, selectTree, renderPanel, bedLight, BEDS, cells, get SIM() { return SIM; }, fruitTo, treeStage, treeMood, phaseOf, mkPhase, resim, harvestByK, WIN, CROP, lookOf, grassDone, grassApply, grassLitres, get MEAD() { return MEAD; }, startMow, heapSim, scene, R, cam, vp, pick, pickTree, objPick, proj, curPPM, hitAt, showFlat, catTex, dogTexFor, slugT, BIRDT, SLUGM, BIRDS, LADY, dogOn, catHere, tapList, objCands, chr, faunaG, drawChr, chrWorn, figDo, treeSpot, bedSpot, FIG, TREES3, pondAmph, pondSpotAt, pondPlaceStart, POND3, gridFree: (x, z) => { buildGrid(); const q = gIdx(x, z); return q >= 0 && !!GRID.free[q]; }, chrY: () => chr.position.y, DOG, CAT, PCAT, ownCats, catWho, dogDays, birdLoss, scareEff, CATS, dogSpots, dogFresh, birdBed, treeYear, get POWER() { return POWER; }, powOk, powerDialog, eveSet, shedKitDialog, get eveK() { return eveK; }, fountainOn, vorkOk, kitOf, LOCS, pvmOf, yieldWhy, mintSpread, LEGUM, PEREN, shedSpotAt, shedShadeEst, shedWalls, shadeAt, shedPlaceStart, CRAFT, pumpOn, mothLoss, hogHome, stG, wallShadow, moodOf, get JOUR() { return JOUR; }, dogMarks, LAUSK, sanDog, buildAt, buildNow, buildEta, kitSteps, UPS, get TANK() { return TANK; }, shedKitDialog, roofShade, hedgeH, hedgeAt, hedgeShadeEst, HEDGE3, bathFull, bathSpotAt, guestsOf, perches, hedgeDialog, waterEff, hahnOn, hoseTap, sprOn, REG, REGIONS, sprSpot, RAST, rastSpot, rastStart, rastEnd, rastGuard, rastAuto, animRast, rastTraceM, rastBird, rastMs, OBJX, wxNow, wdOf, drawDog, DOGFUR, drawCat, CATC, petCatTex, beeT, hogT, ladyT, texFor, SHAPES, TOPV, BLIGHT, PEEPAL, DRYPAL, NPALE, hiTex, CATFUR, shedBuild, sanKit, KIT0, SHEDSIZE, SHEDCOVER, regF }),
+  tx: (f) => f({ houseG, CAT, KT, mkFlat, STYLE, hog, pile, nestBox, feeder, K, kAn, pflBild, PB, PLAN, INFO, infoDot, get TSIM() { return TSIM; }, get ACTS() { return ACTS; }, get GARD() { return GARD; }, get TACTS() { return TACTS; }, get WX() { return WX; }, set WX(w) { WX = w; }, st, treeYear, treesRun, treePreview, treeProject, pruneSuggest, treeTasks, treeCan, wxYear, genWX, runSim, sortOf, ulOf, OBST, OSORT, OUL, selectTree, renderPanel, bedLight, BEDS, cells, get SIM() { return SIM; }, fruitTo, treeStage, treeMood, phaseOf, mkPhase, resim, harvestByK, WIN, CROP, lookOf, grassDone, grassApply, grassLitres, get MEAD() { return MEAD; }, startMow, heapSim, scene, R, cam, vp, pick, pickTree, objPick, proj, curPPM, hitAt, showFlat, catTex, dogTexFor, slugT, BIRDT, SLUGM, BIRDS, LADY, dogOn, catHere, tapList, objCands, chr, faunaG, drawChr, chrWorn, figDo, treeSpot, bedSpot, FIG, TREES3, pondAmph, pondSpotAt, pondPlaceStart, POND3, gridFree: (x, z) => { buildGrid(); const q = gIdx(x, z); return q >= 0 && !!GRID.free[q]; }, chrY: () => chr.position.y, DOG, CAT, PCAT, ownCats, catWho, dogDays, birdLoss, scareEff, CATS, dogSpots, dogFresh, birdBed, treeYear, get POWER() { return POWER; }, powOk, powerDialog, eveSet, shedKitDialog, get eveK() { return eveK; }, fountainOn, vorkOk, kitOf, LOCS, pvmOf, yieldWhy, mintSpread, LEGUM, PEREN, shedSpotAt, shedShadeEst, shedWalls, shadeAt, shedPlaceStart, CRAFT, pumpOn, mothLoss, hogHome, stG, wallShadow, moodOf, get JOUR() { return JOUR; }, dogMarks, LAUSK, sanDog, buildAt, buildNow, buildEta, kitSteps, UPS, get TANK() { return TANK; }, shedKitDialog, roofShade, hedgeH, hedgeAt, hedgeShadeEst, HEDGE3, bathFull, bathSpotAt, guestsOf, perches, hedgeDialog, waterEff, hahnOn, hoseTap, sprOn, REG, REGIONS, sprSpot, RAST, rastSpot, rastStart, rastEnd, rastGuard, rastAuto, animRast, rastTraceM, rastBird, rastMs, OBJX, wxNow, wdOf, drawDog, DOGFUR, drawCat, CATC, petCatTex, beeT, hogT, ladyT, texFor, SHAPES, TOPV, BLIGHT, PEEPAL, DRYPAL, NPALE, hiTex, CATFUR, shedBuild, sanKit, KIT0, SHEDSIZE, SHEDCOVER, regF }),
   // Cozy-Einstieg und Spielspaß: Bildschirmpunkte von Beeten und Feldern, Stimmung, neuer Tag (für Tests)
   bedXY: (n) => { const b = BEDS[n], [x, y] = proj(b.x, b.h, b.z), r = stageEl.getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; },
   cellXY: (k) => { const c = cells[k], [x, y] = proj(c.x, c.b.h + 0.08, c.z), r = stageEl.getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; },

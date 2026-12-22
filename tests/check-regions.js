@@ -55,6 +55,21 @@ const planBlock = read('20-kulturen.js').match(/const PLAN = \{([\s\S]*?)\n\};/)
 const cropKeys = new Set([...planBlock.matchAll(/^\s*([A-Za-z]):/gm)].map((m) => m[1]));
 cropKeys.add('G'); cropKeys.add('E'); cropKeys.add('F');
 
+// Pflanzenbilder: jede Kultur braucht Seitenansicht und Draufsicht, und nur Farbrollen, die es in der Palette gibt.
+// (Fehlt die Draufsicht, stürzt das Spiel beim ersten Bild ab: Feigenkaktus, 21.12.)
+const pflBild = read('55-pflanzenbild.js');
+const pflRollen = new Set([...read('00a-stil-pflanzen.js').matchAll(/pal2?: \{([^\n]*)\}/g)].flatMap((m) => [...m[1].matchAll(/(\w+): '/g)].map((x) => x[1])));
+const pflBlock = (name) => (pflBild.match(new RegExp('const ' + name + ' = \\{([\\s\\S]*?)\\n\\};')) || ['', ''])[1];
+const pflKeys = (blocks, name) => new Set([...blocks.matchAll(/(?:^|[ ,{])(\w+): \((?:o)?\) =>/gm), ...pflBild.matchAll(new RegExp('\\b' + name + '\\.(\\w+) =', 'g'))].map((m) => m[1]));
+const seiteKeys = pflKeys(pflBlock('SHAPES') + pflBlock('SH3') + pflBlock('SH4') + pflBild.slice(pflBild.indexOf('Object.assign(SHAPES'), pflBild.indexOf('// Draufsicht-Formen')), 'SHAPES');
+const obenKeys = pflKeys(pflBlock('TOPV') + pflBlock('TOP3') + pflBlock('TOP4'), 'TOPV');
+for (const c of cropKeys) {
+  if (!seiteKeys.has(c)) bad(`crop '${c}' missing in SHAPES (side view)`);
+  if (!obenKeys.has(c)) bad(`crop '${c}' missing in TOPV (top view)`);
+}
+for (const m of pflBild.matchAll(/\bm\.[FLS]\('(\w+)'/g)) if (!pflRollen.has(m[1])) bad(`plant drawing uses unknown colour role '${m[1]}'`);
+ok(`Plant drawings: ${seiteKeys.size} side views, ${obenKeys.size} top views, ${pflRollen.size} colour roles`);
+
 // 3. Regionen aufbauen (wie im Spiel)
 const ctx = {
   regYr: (a, b) => [b, b, b, a, a, a, a, a, a, a, b, b],

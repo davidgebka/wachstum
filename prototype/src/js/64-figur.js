@@ -41,6 +41,32 @@ const workTool = (g, pose, f, hb, hf, tool, by) => {
     [[0, FIGC.krumeGelb], [1, FIGC.krumeGruen], [2, FIGC.krumeBraun]].forEach(([k, c]) => blob(H[0] + 20 + k * 6 - o * 4, gy + 4 - (k % 2) * 3, 3.2, 2, c));
   }
 };
+// Pause: Tasse in der Hand (am Mund, im Schoß), zwischendurch ein Bissen; Getränk und Essen kommen aus dem Paketfeld pause.
+// Eine Quelle für beide Figuren (Pixel hier, Papierpuppe in 00n2-puppe-zeichnen.js). hx, hy2: Handfläche; f: Bild 0–3
+const rastHand = (g, hx, hy2, kit, f, skin) => {
+  const circ = (x, y, r, col) => { g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+  const ell = (x, y, rx, ry, col) => { g.fillStyle = col; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fill(); };
+  const rr = (x, y, w, h, r, col) => { g.fillStyle = col; g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.fill(); };
+  const [dr, fo] = (kit || '|').split('|'), glass = dr === 'apfelsaft', moka = dr === 'moka', ocha = dr === 'ocha';
+  if (f === 3 || f === 2 && fo === 'radi') {
+    if (fo === 'brezel') { g.strokeStyle = FIGC.brezel; g.lineWidth = 4; g.beginPath(); g.ellipse(hx - 2, hy2 - 7, 8, 6, 0, 0, 7); g.stroke(); g.fillStyle = FIGC.brezelSalz; [[-6, -10], [1, -13], [4, -4]].forEach(([a, b]) => g.fillRect(hx + a, hy2 + b, 1.6, 1.6)); }
+    else if (fo === 'radi') { circ(hx - 2, hy2 - 8, 6.5, FIGC.radi); ell(hx - 2, hy2 - 3, 2.4, 3.6, FIGC.radiWeiss); g.strokeStyle = FIGC.radiGruen; g.lineWidth = 2; g.beginPath(); g.moveTo(hx - 2, hy2 - 14); g.lineTo(hx + 1, hy2 - 20); g.stroke(); }
+    else if (fo === 'focaccia') { rr(hx - 11, hy2 - 12, 24, 10, 4, '#d9b372'); rr(hx - 10, hy2 - 12, 22, 4, 2, '#e8cb8e'); [[-5, -9], [2, -7], [7, -9]].forEach(([a, b]) => circ(hx + a, hy2 + b, 1.1, '#5e784c')); }
+    else if (fo === 'onigiri') { g.fillStyle = '#f7f4ec'; g.beginPath(); g.moveTo(hx, hy2 - 18); g.lineTo(hx + 10, hy2 - 2); g.lineTo(hx - 10, hy2 - 2); g.closePath(); g.fill(); rr(hx - 6, hy2 - 9, 12, 7, 1.5, '#28312b'); }
+    else if (fo === 'hoshigaki') { ell(hx, hy2 - 9, 8.5, 6.5, '#c86022'); ell(hx, hy2 - 10.5, 6.5, 4, '#de7a32'); }
+    else { rr(hx - 10, hy2 - 14, 22, 12, 5, FIGC.brot); rr(hx - 10, hy2 - 14, 22, 4, 3, FIGC.brotKruste); [[-4, -8], [3, -6], [7, -9]].forEach(([a, b]) => circ(hx + a, hy2 + b, 1, FIGC.brotKorn)); }
+    circ(hx + 5, hy2 + 1, 5, skin);
+  } else if (moka) {
+    rr(hx - 6, hy2 - 10, 12, 11, 3, '#f4f0e8'); rr(hx - 5, hy2 - 9, 10, 3, 1.5, '#4a2f1e');
+    g.strokeStyle = '#d6cfc2'; g.lineWidth = 2; g.beginPath(); g.arc(hx + 7, hy2 - 5, 3.6, -1.2, 1.2); g.stroke(); circ(hx - 6, hy2 + 1, 4.6, skin);
+  } else if (ocha) {
+    rr(hx - 6, hy2 - 11, 13, 12, 3, '#6a5b4e'); rr(hx - 5, hy2 - 10, 11, 3, 1.5, '#8fa64a');
+    circ(hx - 6, hy2 + 1, 4.6, skin);
+  } else {
+    rr(hx - 7, hy2 - 12, 14, 16, 3, glass ? FIGC.glas : FIGC.flaschenBecher); rr(hx - 6, hy2 - 9, 12, 10, 2, FIGC.saft); if (!glass) rr(hx - 7, hy2 - 14, 14, 4, 2, FIGC.schaum);
+    g.strokeStyle = glass ? FIGC.glasRand : FIGC.becherRand; g.lineWidth = 2.4; g.beginPath(); g.arc(hx + 8, hy2 - 5, 4.5, -1.2, 1.2); g.stroke(); circ(hx - 6, hy2 + 1, 4.6, skin);
+  }
+};
 const drawChr = (g, ch, pose, f, back, blink, ex) => {
   ex = ex || {}; // ex.jacket: Regenjacke; ex.hold: 'schirm' (Arm hält den Schirm) oder 'push' (Mäher schieben)
   if (NATIV_PUP_AN) { NATIV_PUP.draw(g, ch, pose, f, back, blink, ex); return; }
@@ -292,28 +318,8 @@ const drawChr = (g, ch, pose, f, back, blink, ex) => {
   clipHair(hairCap);
   clipHair(hairOver);
   hatFront();
-  // Pause: Tasse in der Hand (am Mund, im Schoß), zwischendurch ein Bissen; Getränk und Essen kommen aus dem Paketfeld pause
-  if (sit && !back) {
-    const [hx, hy2] = hand, [dr, fo] = (ex.rast || '|').split('|'), glass = dr === 'apfelsaft', moka = dr === 'moka', ocha = dr === 'ocha';
-    if (f === 3 || f === 2 && fo === 'radi') {
-      if (fo === 'brezel') { g.strokeStyle = FIGC.brezel; g.lineWidth = 4; g.beginPath(); g.ellipse(hx - 2, hy2 - 7, 8, 6, 0, 0, 7); g.stroke(); g.fillStyle = FIGC.brezelSalz; [[-6, -10], [1, -13], [4, -4]].forEach(([a, b]) => g.fillRect(hx + a, hy2 + b, 1.6, 1.6)); }
-      else if (fo === 'radi') { circ(hx - 2, hy2 - 8, 6.5, FIGC.radi); ell(hx - 2, hy2 - 3, 2.4, 3.6, FIGC.radiWeiss); g.strokeStyle = FIGC.radiGruen; g.lineWidth = 2; g.beginPath(); g.moveTo(hx - 2, hy2 - 14); g.lineTo(hx + 1, hy2 - 20); g.stroke(); }
-      else if (fo === 'focaccia') { rr(hx - 11, hy2 - 12, 24, 10, 4, '#d9b372'); rr(hx - 10, hy2 - 12, 22, 4, 2, '#e8cb8e'); [[-5, -9], [2, -7], [7, -9]].forEach(([a, b]) => circ(hx + a, hy2 + b, 1.1, '#5e784c')); }
-      else if (fo === 'onigiri') { g.fillStyle = '#f7f4ec'; g.beginPath(); g.moveTo(hx, hy2 - 18); g.lineTo(hx + 10, hy2 - 2); g.lineTo(hx - 10, hy2 - 2); g.closePath(); g.fill(); rr(hx - 6, hy2 - 9, 12, 7, 1.5, '#28312b'); }
-      else if (fo === 'hoshigaki') { ell(hx, hy2 - 9, 8.5, 6.5, '#c86022'); ell(hx, hy2 - 10.5, 6.5, 4, '#de7a32'); }
-      else { rr(hx - 10, hy2 - 14, 22, 12, 5, FIGC.brot); rr(hx - 10, hy2 - 14, 22, 4, 3, FIGC.brotKruste); [[-4, -8], [3, -6], [7, -9]].forEach(([a, b]) => circ(hx + a, hy2 + b, 1, FIGC.brotKorn)); }
-      circ(hx + 5, hy2 + 1, 5, skin);
-    } else if (moka) {
-      rr(hx - 6, hy2 - 10, 12, 11, 3, '#f4f0e8'); rr(hx - 5, hy2 - 9, 10, 3, 1.5, '#4a2f1e');
-      g.strokeStyle = '#d6cfc2'; g.lineWidth = 2; g.beginPath(); g.arc(hx + 7, hy2 - 5, 3.6, -1.2, 1.2); g.stroke(); circ(hx - 6, hy2 + 1, 4.6, skin);
-    } else if (ocha) {
-      rr(hx - 6, hy2 - 11, 13, 12, 3, '#6a5b4e'); rr(hx - 5, hy2 - 10, 11, 3, 1.5, '#8fa64a');
-      circ(hx - 6, hy2 + 1, 4.6, skin);
-    } else {
-      rr(hx - 7, hy2 - 12, 14, 16, 3, glass ? FIGC.glas : FIGC.flaschenBecher); rr(hx - 6, hy2 - 9, 12, 10, 2, FIGC.saft); if (!glass) rr(hx - 7, hy2 - 14, 14, 4, 2, FIGC.schaum);
-      g.strokeStyle = glass ? FIGC.glasRand : FIGC.becherRand; g.lineWidth = 2.4; g.beginPath(); g.arc(hx + 8, hy2 - 5, 4.5, -1.2, 1.2); g.stroke(); circ(hx - 6, hy2 + 1, 4.6, skin);
-    }
-  }
+  // Pause: Tasse oder Bissen in der Hand
+  if (sit && !back) rastHand(g, hand[0], hand[1], ex.rast, f, skin);
   // Handy vor der Brust (nach dem Kopf gezeichnet, damit das Kinn es nicht verdeckt)
   if (pose === 'phone' && !back) { const [hx, hy2] = hand; rr(hx - 8, hy2 - 22, 15, 24, 3, FIGC.handy); rr(hx - 6, hy2 - 20, 11, 18, 2, f ? FIGC.handyHell : FIGC.handyDunkel); circ(hx - 1, hy2 + 1, 7, skin); }
   // Kapuze der Regenjacke (nur ohne festen Hut)

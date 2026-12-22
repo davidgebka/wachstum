@@ -1,6 +1,6 @@
 // Etappe 2: drei Stufen (Zuschauen, Gärtnern, Planen) und Tutorial mit Freischalten über Kennungen
 const { test, expect } = require('@playwright/test');
-const { open } = require('./helpers');
+const { open, stufe } = require('./helpers');
 
 const ALLE = ['saeen', 'giessen', 'wetter', 'rast', 'ernten', 'kompost', 'baeume', 'planen', 'zuschauen', 'nisthilfe', 'rundgang', 'wuenschen', 'jahr', 'werkzeug', 'mehr', 'pflege', 'wasser'];
 const REIHE = ALLE.slice(0, 8);
@@ -30,11 +30,11 @@ test('Drei Stufen: Umschalter, Abbildung auf Modus und Zuschauen, Modelldaten bl
   await page.click('#modeSeg [data-m=watch]');
   expect(await page.evaluate(() => [window.__st.mode, window.__st.watch, window.__api.stufe()])).toEqual(['cozy', true, 'watch']);
   expect(await pressed()).toEqual(['watch']);
-  // Rückkehr auf Gärtnern führt dieselbe Achse nach (F7: doppelter Knopf #czWatch entfernt)
-  await page.click('#modeSeg [data-m=cozy]');
+  // Rückkehr auf Gärtnern führt dieselbe Achse nach; im Zuschauen-Modus schaltet die Pille über dem Garten
+  await stufe(page, 'cozy');
   expect(await page.evaluate(() => window.__api.stufe())).toBe('cozy'); expect(await pressed()).toEqual(['cozy']);
   await page.click('#modeSeg [data-m=watch]');
-  await page.click('#modeSeg [data-m=plan]');
+  await stufe(page, 'plan');
   expect(await page.evaluate(() => [window.__st.mode, window.__st.watch, window.__api.stufe()])).toEqual(['plan', false, 'plan']);
   // nur Ansicht: Modelldaten und Simulation sind nach allen Wechseln dieselben
   expect(await page.evaluate(() => [window.__api.modelData(), window.__api.simHash()])).toEqual(d0);
@@ -69,7 +69,7 @@ test('Drei Stufen: die Stufe gilt im Profil, also auch in einer zweiten Region',
   expect(await page.evaluate(() => window.__api.stufe())).toBe('watch');
   await expect(page.locator('#modeSeg [data-m=watch]')).toHaveAttribute('aria-pressed', 'true');
   // und umgekehrt: in der zweiten Region gewählt, gilt es auch im Süden
-  await page.click('#modeSeg [data-m=plan]');
+  await stufe(page, 'plan');
   await page.evaluate(() => { window.__api.save(); window.__api.switchRegion('sued'); });
   await page.waitForFunction(() => window.__api && window.__st && window.__api.profilReg() === 'sued');
   await page.waitForTimeout(300);

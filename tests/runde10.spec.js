@@ -1,7 +1,7 @@
 // Runde 10: Sprüche mit Varianten, Gesten im Stand, Regenkleidung, Wiese mit Mähen und Trampelpfaden,
 // Kamera folgt, Zuschauen, Musik und Geräusche
 const { test, expect } = require('@playwright/test');
-const { open } = require('./helpers');
+const { open, ansicht, stufe } = require('./helpers');
 
 const cozy = async (page, pre) => {
   await page.evaluate((pre) => { Object.assign(window.__st, { guide: null }, pre || {}); window.__api.uiMode('cozy'); }, pre || null);
@@ -71,6 +71,7 @@ test('Wiese wächst, Mähen kürzt sie, Laufen tritt Pfade, die Rechnung bleibt 
 test('Kamera folgt der Figur; Zuschauen: sie arbeitet allein', async ({ page }) => {
   const errors = await open(page);
   await cozy(page, { day: 160 });
+  await ansicht(page);
   await page.click('#czFollow');
   await expect(page.locator('#czFollow')).toHaveAttribute('aria-pressed', 'true');
   await page.waitForTimeout(1500);
@@ -81,7 +82,7 @@ test('Kamera folgt der Figur; Zuschauen: sie arbeitet allein', async ({ page }) 
   const did = await until(page, (w0) => Object.keys(window.__st.done).length + window.__st.pick.length > w0, 30000, w0);
   expect(did).toBeTruthy();
   expect(await page.evaluate(() => window.__st.speed)).toBeGreaterThan(0);
-  await page.click('#modeSeg [data-m=cozy]');
+  await stufe(page, 'cozy');
   l = await life(page); expect(l.watch).toBe(false);
   expect(errors).toEqual([]);
 });
@@ -89,6 +90,7 @@ test('Kamera folgt der Figur; Zuschauen: sie arbeitet allein', async ({ page }) 
 test('Klang: Musik und Geräusche getrennt schalten, Einstellung bleibt gespeichert', async ({ page }) => {
   const errors = await open(page);
   await cozy(page, { day: 160 });
+  await ansicht(page);
   await page.click('#czSnd');
   await expect(page.locator('#czSndPop')).toBeVisible();
   await page.check('#sndMusic');

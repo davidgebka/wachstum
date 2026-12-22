@@ -2,7 +2,7 @@
 // neue Kulturen, Läuse mit Ameisen und Leimring, Hund (braune Spitzen, Schwanz), Schatten von Hecke und Schuppen,
 // Schuppen umsetzen, Werkbank, Pumpe mit Schlauch, Nachtfalter, Igel in der Wildhecke
 const { test, expect } = require('@playwright/test');
-const { open } = require('./helpers');
+const { open, bauen } = require('./helpers');
 
 const startTake = async (page) => {
   const errors = await open(page, { keepTour: true });
@@ -146,10 +146,11 @@ test('Schuppen umsetzen über das Menü; Werkbank baut Vogelscheuche und Nistkas
   expect(await page.evaluate(() => window.__api.tx((o) => [!!o.GARD.build, !!(o.GARD.made && o.GARD.made.scare)]))).toEqual([false, true]);
   const sh2 = await page.evaluate(() => window.__api.tx((o) => o.GARD.shed));
   await page.evaluate(() => document.querySelector('#objMenu [data-o=x]') && document.querySelector('#objMenu [data-o=x]').click());
-  await tapFor(page, sh2.x, sh2.z, 1.5, 'Fertige Vogelscheuche');
-  await expect(page.locator('#objMenu [data-o=scareNew]')).toHaveText('Fertige Vogelscheuche aufstellen');
-  await expect(page.locator('#objMenu [data-o=craftNest]')).toBeVisible();
-  await page.click('#objMenu [data-o=craftNest]');
+  await tapFor(page, sh2.x, sh2.z, 1.5, 'Schuppen');
+  await page.click('#objMenu [data-o=bauen]');
+  await page.locator('#dlg .tourPick button', { hasText: 'Vogelscheuche aufstellen' }).click();
+  await expect(page.locator('#placeBar')).toBeVisible(); await page.click('#placeOff'); // fertige Scheuche: gleich zur Platzwahl
+  await bauen(page, 'Nistkasten aufhängen'); // mit Werkbank wird er dort gebaut
   await page.evaluate(() => { window.__st.day = 150; });
   await page.waitForFunction(() => window.__api.tx((o) => !o.GARD.build), null, { timeout: 20000 });
   expect(await page.evaluate(() => window.__api.tx((o) => [!!o.GARD.build, o.GARD.nest > 0]))).toEqual([false, true]);

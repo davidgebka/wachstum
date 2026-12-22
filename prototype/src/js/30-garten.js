@@ -23,7 +23,8 @@ const G00 = () => ({
     { id: 'dk_sued1', k: 'holzbank', x: 3.15, z: 1.85, r: 0 }
   ]
 });
-const G0 = () => (REG.g0 ? REG.g0(G00) : G00());
+// Tests können für Süddeutschland einen festen Garten vorgeben (tests/helpers.js), damit ein neuer Startgarten keine Rechenwerte verschiebt.
+const G0 = () => (window.__testGarten && REGK === 'sued' ? JSON.parse(JSON.stringify(window.__testGarten)) : REG.g0 ? REG.g0(G00) : G00());
 const HOT = window.claude?.hot?.data || {};
 let GARD = HOT.gard ? JSON.parse(JSON.stringify(HOT.gard)) : G0();
 const BEDS = [], cells = [];

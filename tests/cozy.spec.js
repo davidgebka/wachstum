@@ -1,6 +1,6 @@
 // Cozy-Modus: eigene Bedienung, aber dieselben Befehle und dieselbe Simulation wie die Planung
 const { test, expect } = require('@playwright/test');
-const { open } = require('./helpers');
+const { open, reiter, menue } = require('./helpers');
 // in den Cozy-Modus; die Figur kommt zufällig, ein offener Dialog wird geschlossen
 const cozy = async (page, pre) => {
   await page.evaluate((pre) => { if (pre) Object.assign(window.__st, pre); window.__api.uiMode('cozy'); }, pre || null);
@@ -99,6 +99,7 @@ test('Figur läuft zum gewählten Beet', async ({ page }) => {
   const errors = await open(page);
   await cozy(page);
   const p0 = await page.evaluate(() => window.__fig());
+  await reiter(page, 'garten');
   await page.click('.czBed[data-bed="2"]');
   await page.waitForTimeout(300);
   expect((await page.evaluate(() => window.__fig())).n).toBeGreaterThan(0);
@@ -132,8 +133,8 @@ test('Editor: Reiter, gesperrte Hüte nur anprobieren, alter Spielstand bleibt g
   await page.addInitScript(() => { if (sessionStorage.getItem('alt')) return; sessionStorage.setItem('alt', '1'); localStorage.removeItem('wachstum-profil'); const sv = JSON.parse(localStorage.getItem('wachstum-prototyp-v1')); sv.st.chr = { name: 'Alt', skin: 4, hair: 4, hairC: 1, top: 2, pants: 'hose', pantsC: 1, boots: 2, hat: 'muetze' }; localStorage.setItem('wachstum-prototyp-v1', JSON.stringify(sv)); });
   await page.reload(); await page.waitForFunction(() => window.__api && window.__st); await page.waitForTimeout(1100);
   await page.evaluate(() => { window.__st.speed = 0; window.__api.uiMode('cozy'); });
-  expect(await page.evaluate(() => window.__st.chr)).toMatchObject({ name: 'Alt', hair: 4, pattern: 'uni', extra: 'guertel' });
-  await page.click('[data-act=chrEdit]');
+  expect(await page.evaluate(() => window.__st.chr)).toMatchObject({ name: 'Alt', hair: 4, pattern: 'uni', extra: 'keins' });
+  await menue(page, 'chrEdit');
   await page.waitForSelector('#chrPrev');
   // Sonnenhut ist noch gesperrt: anprobieren geht, gespeichert bleibt die Mütze
   await page.click('.chrOpts [data-k=hat][data-v=sonne]');
@@ -147,7 +148,7 @@ test('Editor: Reiter, gesperrte Hüte nur anprobieren, alter Spielstand bleibt g
   await page.click('#chrUndo');
   await page.click('#dlg [data-x=close]');
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('wachstum-prototyp-v1')).st.chr);
-  expect(saved).toMatchObject({ name: 'Alt', skin: 4, hair: 6, hat: 'muetze', pattern: 'karo', extra: 'guertel' });
+  expect(saved).toMatchObject({ name: 'Alt', skin: 4, hair: 6, hat: 'muetze', pattern: 'karo', extra: 'keins' });
   expect(errors).toEqual([]);
 });
 
@@ -163,6 +164,7 @@ test('Ernten: reifes Gemüse in den Korb, die Rechnung bleibt gleich', async ({ 
   expect(after.pick).toBeGreaterThan(before.pick);
   expect(after.hash).toBe(before.hash);
   expect(after.goals).toContain('korb');
+  await reiter(page, 'buecher');
   await expect(page.locator('.czPantry > div').first()).toBeVisible();
   // dasselbe Beet ist danach nicht mehr reif
   const again = await page.evaluate(() => window.__api.cmd('harvest', window.__st.pick[window.__st.pick.length - 1].b));
@@ -177,11 +179,14 @@ test('Gesicht und Aufgabe passen zusammen, Kompost zeigt sofort Wirkung', async 
   const card = page.locator('.czCard', { hasText: 'Hunger' }).first();
   await expect(card).toBeVisible();
   const bed = (await card.innerText()).match(/Beet (\w+)/)[1];
+  await reiter(page, 'garten'); // Beete mit Gesichtern stehen im Reiter „Garten“, die Aufgaben in „Heute“
   const moods = () => page.evaluate((id) => [...document.querySelectorAll('.czBed')].find((b) => b.querySelector('b').textContent === 'Beet ' + id).querySelectorAll('svg.mood'), bed);
   const labels = async () => page.evaluate((id) => [...[...document.querySelectorAll('.czBed')].find((b) => b.querySelector('b').textContent === 'Beet ' + id).querySelectorAll('svg.mood')].map((s) => s.getAttribute('aria-label')), bed);
   expect(await labels()).toContain('hungrig');
+  await reiter(page, 'heute');
   await card.locator('.czGo').click();
   await page.waitForTimeout(300);
+  await reiter(page, 'garten');
   const l2 = await labels();
   expect(l2).not.toContain('hungrig');
   expect(l2).toContain('gut versorgt');
@@ -212,7 +217,8 @@ test('Selbst gießen: gefragt wird, wenn der Regner zum ersten Mal gießen muss'
   await page.click('#dlg [data-w=self]');
   expect(JSON.parse(await page.evaluate(() => window.__api.modelData())).autoWater).toBe(false);
   await expect(page.locator('.czCard', { hasText: 'durstig' }).first()).toBeVisible();
-  await expect(page.locator('[data-act=czWaterMode]')).toHaveAttribute('aria-pressed', 'true');
+  // der Schalter steht im Menü „⋯“ und zeigt dieselbe Wahl
+  await page.click('#infoBtn'); await expect(page.locator('#dlg [data-sm=autoW]')).toContainText('Ich gieße selbst'); await page.keyboard.press('Escape');
   // nur einmal
   await page.evaluate(() => { window.__api.cmd('autoWater', true); for (let d = 120; d < 300; d++) window.__api.czNewDay(d); });
   expect(await page.locator('#dlg[open]').count()).toBe(0);

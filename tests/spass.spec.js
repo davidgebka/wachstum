@@ -1,6 +1,6 @@
 // Cozy: leichter Einstieg und mehr Spielspaß, ohne die Rechnung zu ändern
 const { test, expect } = require('@playwright/test');
-const { open } = require('./helpers');
+const { open, reiter } = require('./helpers');
 
 const cozy = async (page, pre) => {
   await page.evaluate((pre) => { if (pre) Object.assign(window.__st, pre); window.__api.uiMode('cozy'); }, pre || null);
@@ -24,6 +24,7 @@ test('Garten übernehmen: bepflanzt im Mai, Tutorial mit angepasstem ersten Schr
   await expect(page.locator('#coach')).toContainText('Tutorial · 1 von 8');
   await expect(page.locator('#coach')).toContainText('Ein Feld bepflanzen');
   // ein Feld abräumen zählt als „vorbereitet“ und bringt das Tutorial weiter
+  await reiter(page, 'garten');
   await page.locator('.czBed').first().click();
   await page.locator('.czCell').first().click();
   await page.click('[data-act=czClear]');
@@ -46,6 +47,7 @@ test('Selbst anlegen: leere Beete Ende März, Säen bringt das Tutorial weiter',
   // nur mehrjährige Erdbeeren bleiben stehen
   expect(s.plans.every((p) => p[0] === 'R')).toBeTruthy();
   await expect(page.locator('#coach')).toContainText('Erstes Beet säen');
+  await reiter(page, 'garten');
   await page.locator('.czBed').first().click();
   await page.locator('.czCell[aria-label^="frei"]').first().click();
   await page.click('[data-act=czPick]');
@@ -167,7 +169,7 @@ test('Rezepte: genug geerntet schaltet eine Karte frei', async ({ page }) => {
   expect(bed).toBeTruthy();
   expect(await page.evaluate(() => window.__api.rcp())).toContain('erdbeer');
   expect(await page.evaluate(() => Object.keys(window.__st.goals))).toContain('rezept1');
-  await page.click('#czKorb');
+  await reiter(page, 'buecher'); await page.click('#secPlant [data-act=nbuch]'); await page.click('.nbTabs [data-nbt=rezepte]');
   await expect(page.locator('#dlg .rcp.yes').first()).toContainText('Erdbeeren');
   expect(errors).toEqual([]);
 });

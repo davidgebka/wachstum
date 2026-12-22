@@ -1,6 +1,6 @@
 // Runde 11: Auswahl hervorheben, schönerer Schuppen mit Regenrinne, zweite Regentonne
 const { test, expect } = require('@playwright/test');
-const { open } = require('./helpers');
+const { open, reiter } = require('./helpers');
 
 test('Aufgabe in der Liste zeigt ihr Ziel: der Rest des Gartens wird blasser', async ({ page }) => {
   const errors = await open(page);
@@ -42,6 +42,7 @@ test('Zweite Regentonne: doppelt so viel Platz, steht im Garten, bleibt gespeich
   expect(Math.max(...t0.cap)).toBe(300);
   await page.evaluate(() => { window.__st.day = 250; window.__api.uiMode('plan'); });
   await page.waitForTimeout(200);
+  await reiter(page, 'garten');
   await page.click('[data-act=tank2]');
   const t1 = await page.evaluate(() => window.__api.tonne());
   expect(t1.cap[200]).toBe(600);
@@ -56,6 +57,7 @@ test('Zweite Regentonne: doppelt so viel Platz, steht im Garten, bleibt gespeich
   expect((await page.evaluate(() => window.__api.tonne())).cap[200]).toBe(600);
   // abbauen
   await page.evaluate(() => { window.__st.day = 250; window.__api.uiMode('plan'); });
+  await reiter(page, 'garten');
   await page.click('[data-act=tank2]');
   expect((await page.evaluate(() => window.__api.tonne())).cap[200]).toBe(300);
   expect(await page.evaluate(() => window.__api.tank2Visible())).toBe(false);

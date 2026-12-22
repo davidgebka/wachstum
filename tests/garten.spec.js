@@ -4,7 +4,7 @@ const { open, panelText } = require('./helpers');
 
 test('Garten lädt ohne Fehler und zeigt Aufgaben und Wetter', async ({ page }) => {
   const errors = await open(page);
-  await expect(page.locator('h1')).toHaveText('Unser Garten');
+  await expect(page.locator('h1')).toHaveText('Mein Stückle');
   await expect(page.locator('.tasks li').first()).toBeVisible();
   await expect(page.locator('.fc > div')).toHaveCount(7);
   expect(errors).toEqual([]);
@@ -138,7 +138,7 @@ test.describe('offline', () => {
     await context.setOffline(true);
     await page.reload();
     await page.waitForFunction(() => window.__api);
-    await expect(page.locator('h1')).toHaveText('Unser Garten');
+    await expect(page.locator('h1')).toHaveText('Mein Stückle');
     expect(await page.evaluate(() => typeof THREE)).toBe('object');
   });
 });
