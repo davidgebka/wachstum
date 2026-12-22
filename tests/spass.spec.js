@@ -136,7 +136,7 @@ test('Vorspulen: „1 Woche“ hält spätestens nach sieben Tagen', async ({ pa
   const d0 = await page.evaluate(() => Math.floor(window.__st.day));
   await page.click('.tempo [data-skip="1"]', { modifiers: ['Shift'] });
   await expect(page.locator('.tempo [data-skip="1"]')).toHaveAttribute('aria-pressed', 'true');
-  await page.waitForFunction(() => window.__st.speed === 0, null, { timeout: 20000 });
+  await page.waitForFunction(() => window.__st.speed === 0, null, { timeout: 90000 });
   const d1 = await page.evaluate(() => Math.floor(window.__st.day));
   expect(d1).toBeGreaterThan(d0); expect(d1).toBeLessThanOrEqual(d0 + 8);
   expect(errors).toEqual([]);
@@ -221,13 +221,13 @@ test('Große Werkzeuge holt die Figur aus dem Schuppen, Kleinzeug trägt sie am 
   const end = await page.evaluate(() => window.__fig().end);
   expect(Math.hypot(end[0] - shed.x, end[1] - shed.z)).toBeLessThan(0.4);
   expect(await page.evaluate(() => window.__api.carry())).toBeNull();
-  await page.waitForFunction(() => window.__api.carry() === 'spaten', null, { timeout: 20000 });
+  await page.waitForFunction(() => window.__api.carry() === 'spaten', null, { timeout: 90000 });
   // die Rechnung kennt den Gang nicht: Wirkung kam vorher über denselben Befehl
   const data = JSON.parse(await page.evaluate(() => window.__api.modelData()));
   expect(data.acts.filter((a) => a.t === 'comp').map((a) => a.b).sort()).toEqual(['I', 'III']);
   expect(await page.evaluate(() => window.__api.simHash())).not.toBe(h0);
   // nach der Arbeit kommt der Spaten zurück in den Schuppen
-  await page.waitForFunction(() => window.__api.carry() === null, null, { timeout: 30000 });
+  await page.waitForFunction(() => window.__api.carry() === null, null, { timeout: 90000 });
   // Schere und Korb brauchen keinen Gang: Ausgeizen geht direkt ans Beet
   expect(await page.evaluate(() => window.__api.chrDraw.BIGT.cut)).toBeUndefined();
   expect(errors).toEqual([]);

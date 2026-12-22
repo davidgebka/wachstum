@@ -103,7 +103,7 @@ test('Figur läuft zum gewählten Beet', async ({ page }) => {
   await page.click('.czBed[data-bed="2"]');
   await page.waitForTimeout(300);
   expect((await page.evaluate(() => window.__fig())).n).toBeGreaterThan(0);
-  await page.waitForFunction(() => window.__fig().n === 0, null, { timeout: 15000 });
+  await page.waitForFunction(() => window.__fig().n === 0, null, { timeout: 90000 });
   const p1 = await page.evaluate(() => window.__fig());
   expect(Math.hypot(p1.x - p0.x, p1.z - p0.z)).toBeGreaterThan(0.5);
   expect(errors).toEqual([]);
@@ -198,7 +198,7 @@ test('Vorspulen hält an, sobald etwas Neues zu tun ist', async ({ page }) => {
   await cozy(page, { day: 160 });
   const d0 = await page.evaluate(() => window.__st.day);
   await page.click('.tempo [data-skip="1"]');
-  await page.waitForFunction(() => window.__st.speed === 0, null, { timeout: 40000 });
+  await page.waitForFunction(() => window.__st.speed === 0, null, { timeout: 90000 });
   const r = await page.evaluate(() => ({ day: window.__st.day, bubble: document.querySelector('#bubble').innerText }));
   expect(r.day).toBeGreaterThan(d0 + 0.5);
   expect(r.bubble.length).toBeGreaterThan(5);

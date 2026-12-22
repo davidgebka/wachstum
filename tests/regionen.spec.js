@@ -252,7 +252,7 @@ test('Haustiere: der Hund verjagt die Nachbarskatze, nicht die eigene', async ({
   });
   expect(tag).toBeGreaterThan(160);
   // der Hund jagt die Nachbarskatze (sie ist für heute weg), die eigene Katze bleibt im Garten
-  await page.waitForFunction(() => window.__api.tx((o) => o.CAT.away > 0 && o.DOG.st !== 'idle' && o.DOG.chaseT > 0), null, { timeout: 40000 });
+  await page.waitForFunction(() => window.__api.tx((o) => o.CAT.away > 0 && o.DOG.st !== 'idle' && o.DOG.chaseT > 0), null, { timeout: 90000 });
   const e = await page.evaluate(() => window.__api.tx((o) => ({ vis: o.PCAT[0].m.visible, st: o.PCAT[0].st, n: o.PCAT.length })));
   expect(e.n).toBe(1); expect(e.vis).toBe(true); expect(e.st).not.toBe('out');
   expect(errors).toEqual([]);

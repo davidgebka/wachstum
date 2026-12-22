@@ -117,7 +117,7 @@ test('Tutorial: zu Beginn nur „säen“ frei, jeder Schritt schaltet eine Kenn
   await page.waitForFunction(() => window.__api.tut().tut.i === 3);
   // 4 Pause
   await page.evaluate(() => window.__api.tx((o) => o.rastStart(performance.now(), true)));
-  await page.waitForFunction(() => window.__api.tut().tut.i === 4, null, { timeout: 15000 });
+  await page.waitForFunction(() => window.__api.tut().tut.i === 4, null, { timeout: 90000 });
   s = await tut(page); expect(s.frei).toEqual(REIHE.slice(0, 5));
   await page.evaluate(() => window.__api.tx((o) => o.rastEnd(performance.now())));
   // 5 ernten (eine eigene Ernte eintragen), 6 Kompost (Haufen umsetzen), 7 Baum

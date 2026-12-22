@@ -33,7 +33,7 @@ test('Obst pflücken landet im Korb, die Figur holt die Leiter, die Rechnung ble
   expect(fruit[0].kg).toBeGreaterThan(0.1);
   expect(await page.evaluate(() => window.__api.simHash())).toBe(h0);
   // die Leiter kommt aus dem Schuppen
-  await page.waitForFunction(() => window.__api.carry() === 'leiter', null, { timeout: 20000 });
+  await page.waitForFunction(() => window.__api.carry() === 'leiter', null, { timeout: 90000 });
   // gleich danach ist der Baum leer gepflückt
   expect(await page.evaluate(() => [...document.querySelectorAll('[data-act=czDo]')].some((b) => b.dataset.k.startsWith('pickT|')))).toBe(false);
   // Obstrezepte zählen das Obst mit

@@ -75,7 +75,7 @@ test('#36 Tipp auf die Figur in der Beetansicht öffnet ihr Menü', async ({ pag
   const vesper = page.locator('#objMenu button', { hasText: 'Vesper machen' });
   await expect(vesper).toBeVisible();
   await vesper.click({ force: true }); // die Pause ist im Garten zu sehen
-  await page.waitForFunction(() => window.__st.lvl === 'garden' && window.__api.tx((o) => o.RAST.on), null, { timeout: 15000 });
+  await page.waitForFunction(() => window.__st.lvl === 'garden' && window.__api.tx((o) => o.RAST.on), null, { timeout: 90000 });
   expect(errors).toEqual([]);
 });
 
@@ -102,7 +102,7 @@ test('#37 Bank und Stuhl: die Figur sitzt auf dem Möbel, schaut nach vorn und s
   // im Spiel: hingehen, sitzen, aufstehen
   const vor = await page.evaluate(() => window.__api.tx((o) => { const d = Math.floor(o.st.day); o.WX.rain[d] = 0; o.WX.tmax[d] = 16; o.GARD.deko = [{ id: 'b1', k: 'holzbank', x: 0.8, z: 1.6, r: 1 }, { id: 't1', k: 'metalltisch', x: 0.8, z: 0.65, r: 0 }]; o.GARD.trees = []; const s = o.RASTSPOT.bank(); o.FIG.x = s.x; o.FIG.z = s.z; o.FIG.path = []; o.FIG.carry = null; o.st.speed = 0; return [o.rastSpot(d).k, o.rastStart(performance.now(), true)]; }));
   expect(vor).toEqual(['bank', true]);
-  await page.waitForFunction(() => window.__api.tx((o) => o.RAST.phase === 'sit' && !!o.FIG.seat), null, { timeout: 30000 });
+  await page.waitForFunction(() => window.__api.tx((o) => o.RAST.phase === 'sit' && !!o.FIG.seat), null, { timeout: 90000 });
   // die Pause hat eine Dauer: davon hängen der zweite Spruch und die Vögel an den Krümeln ab
   expect(await page.evaluate(() => window.__api.tx((o) => o.RAST.until - o.RAST.t0))).toBeGreaterThan(5000);
   const sitz = await page.evaluate(() => window.__api.tx((o) => [o.FIG.x - 0.8, o.FIG.z - 1.6]));

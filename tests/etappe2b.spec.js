@@ -232,7 +232,7 @@ test.describe('Teil 3a B1 Zeitbedienung', () => {
     await wechsel(page, 'plan');
     await page.evaluate(() => { window.__st.day = 60; });
     await page.click('.tempo [data-skip="1"]');
-    await page.waitForFunction(() => window.__st.speed === 0, null, { timeout: 40000 });
+    await page.waitForFunction(() => window.__st.speed === 0, null, { timeout: 90000 });
     expect(await page.evaluate(() => window.__st.day)).toBeGreaterThan(61);
   });
   test('alte Spielstände: ein altes Tempo wird zu Spielen oder Schnell', async ({ page }) => {

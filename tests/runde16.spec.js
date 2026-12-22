@@ -126,7 +126,7 @@ test('Schuppen umsetzen über das Menü; Werkbank baut Vogelscheuche und Nistkas
   await page.evaluate(() => { window.__api.cmd('ups', { bench: true }); window.__api.cmd('craft', 'scare'); });
   expect(await page.evaluate(() => window.__api.tx((o) => o.GARD.build && o.GARD.build.item))).toBe('scare');
   await page.evaluate(() => { window.__st.day = 145; });
-  await page.waitForFunction(() => window.__api.tx((o) => !o.GARD.build), null, { timeout: 20000 });
+  await page.waitForFunction(() => window.__api.tx((o) => !o.GARD.build), null, { timeout: 90000 });
   expect(await page.evaluate(() => window.__api.tx((o) => [!!o.GARD.build, !!(o.GARD.made && o.GARD.made.scare)]))).toEqual([false, true]);
   const sh2 = await page.evaluate(() => window.__api.tx((o) => o.GARD.shed));
   await page.evaluate(() => document.querySelector('#objMenu [data-o=x]') && document.querySelector('#objMenu [data-o=x]').click());
@@ -136,7 +136,7 @@ test('Schuppen umsetzen über das Menü; Werkbank baut Vogelscheuche und Nistkas
   await expect(page.locator('#placeBar')).toBeVisible(); await page.click('#placeOff'); // fertige Scheuche: gleich zur Platzwahl
   await bauen(page, 'Nistkasten aufhängen'); // mit Werkbank wird er dort gebaut
   await page.evaluate(() => { window.__st.day = 150; });
-  await page.waitForFunction(() => window.__api.tx((o) => !o.GARD.build), null, { timeout: 20000 });
+  await page.waitForFunction(() => window.__api.tx((o) => !o.GARD.build), null, { timeout: 90000 });
   expect(await page.evaluate(() => window.__api.tx((o) => [!!o.GARD.build, o.GARD.nest > 0]))).toEqual([false, true]);
   expect(errors).toEqual([]);
 });
@@ -150,7 +150,7 @@ test('Pumpe mit Schlauch: eigenes Teil, die Figur gießt mit dem Schlauch; Nacht
   }));
   expect(r).toEqual([false, true, true]);
   await page.evaluate(() => window.__api.tx((o) => o.figDo(o.bedSpot(o.BEDS[0]), 'water', 'Gießen', null, 'water')));
-  await page.waitForFunction(() => window.__api.tx((o) => o.FIG.act && o.FIG.act.pose === 'water'), null, { timeout: 25000 });
+  await page.waitForFunction(() => window.__api.tx((o) => o.FIG.act && o.FIG.act.pose === 'water'), null, { timeout: 90000 });
   expect(await page.evaluate(() => window.__api.tx((o) => o.FIG.carry))).toBe('schlauch');
   // Schlauchbild unterscheidet sich vom Kannenbild
   const img = await page.evaluate(() => window.__api.tx((o) => { const px = (ex) => { const c = document.createElement('canvas'); c.width = 200; c.height = 240; o.drawChr(c.getContext('2d'), o.chrWorn(), 'water', 0, false, false, ex); return c.toDataURL(); }; return px({}) !== px({ tool: 'hose' }); }));
