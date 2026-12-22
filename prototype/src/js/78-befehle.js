@@ -68,6 +68,13 @@ const CMD = {
   shift(k, i, dl) { const c = cells[k], p = c.plan[i]; if (!p || isPerennial(p.k)) return; pushUndo(); c.plan[i] = mkPhase(p.k, p.a + dl, { n: p.n, v: p.v, ab: p.ab, stop: p.stop != null ? p.stop + dl : undefined }); fixOverlap(c.plan); afterPlan(); },
   // laufende Pflanzung abräumen, geplante streichen
   unplant(k, i) { const c = cells[k], p = c.plan[i], d = today(); if (!p || endOf(p) <= d) return; pushUndo(); if (p.a <= d) c.plan[i] = Object.assign({}, p, { stop: d }); else c.plan.splice(i, 1); c.ch = mainK(c); afterPlan(); },
+  // Planen (82c-planen.js): Kultur x ab Tag a auf mehreren Feldern, ein Schritt zum Zurücknehmen
+  planen(ks, x, a, o) {
+    const L = ks.map((k) => cells[k]).filter(Boolean).map((c) => [c, planAb(c, x, a, o)]); if (!L.length || a < today() || L.some((e) => !e[1])) return 0;
+    pushUndo(); L.forEach(([c, pl]) => { setPlan(c, pl, x, a <= today() ? undefined : 'spaeter'); }); afterPlan(); goal('plan'); if (L.length > 1) goal('pinsel'); return L.length;
+  },
+  // Eingriffe an mehreren Tagen eintragen
+  termine(t, bedId, tage) { const L = tage.filter((d) => d >= today() && d <= 365 && !hasAct(t, bedId, d)); if (!L.length) return 0; pushUndo(); L.forEach((d) => ACTS.push(Object.assign({ t, b: bedId, d, y: st.year }, t === 'water' ? { mm: 10 } : {}))); resim(); return L.length; },
   // Pflanzabstand: im gewählten Feld oder (all) in allen Feldern des Beets mit derselben Pflanzung
   abstand(k, i, ab, all) {
     const c = cells[k], p = c && c.plan[i]; if (!p || SPC[p.k] || (ab && !ABST[ab])) return; pushUndo();

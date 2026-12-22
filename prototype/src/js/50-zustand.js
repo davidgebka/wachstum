@@ -42,7 +42,7 @@ const sanChr = (o) => {
   if (o.own) r.own = true;
   return r;
 };
-const S0 = { lvl: 'garden', figs: [], figId: 0, bed: 0, close: false, day: TODAY, year: Y0, speed: 0.05, az: 45, el: 30, ppm: 0, tx: 0, ty: 0.3, tz: -0.1, sel: 2, roots: false, sun: false, soil: false, water: false, health: false, edit: false, gedit: false, seen: TODAY, seenY: Y0, hour: 17, snap: true, strip: true, hedgehog: false, realCal: false, vpick: {}, done: {}, reiser: {}, tour: 0, yrs: {}, goals: {}, seeds: {}, brush: null, mode: 'plan', chr: null, pick: [],  wish: null, wAsk: null, chrAuto: 0, gloss: {}, rcp: {}, rec: {}, t0: null, sound: false, music: false, vol: null, follow: false, watch: false, meadow: null, vb: {}, feed: null, tut: null };
+const S0 = { lvl: 'garden', figs: [], figId: 0, bed: 0, close: false, day: TODAY, year: Y0, speed: 0.05, az: 45, el: 30, ppm: 0, tx: 0, ty: 0.3, tz: -0.1, sel: 2, roots: false, sun: false, soil: false, water: false, health: false, pl: null, gedit: false, seen: TODAY, seenY: Y0, hour: 17, snap: true, strip: true, hedgehog: false, realCal: false, vpick: {}, done: {}, reiser: {}, tour: 0, yrs: {}, goals: {}, seeds: {}, brush: null, mode: 'plan', chr: null, pick: [],  wish: null, wAsk: null, chrAuto: 0, gloss: {}, rcp: {}, rec: {}, t0: null, sound: false, music: false, vol: null, follow: false, watch: false, meadow: null, vb: {}, feed: null, tut: null };
 // Cozy: so viele Tage läuft die Zeit höchstens weiter, während niemand zuschaut (Planung: 120)
 const AWAYCZ = 7;
 S0.az = (REG.view && REG.view.az) || 45; // Startkamera je Region (REG.view): freie Sicht auf den Garten, nicht über Haus oder Schuppen

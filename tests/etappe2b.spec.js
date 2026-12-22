@@ -21,6 +21,7 @@ test.describe('A2 gleiche Regel auf allen Wegen', () => {
     await open(page);
     await page.evaluate(() => window.__api.focus(0));
     await page.waitForTimeout(500);
+    await page.click('[data-act=plGeh][data-s="2"]'); await page.click('[data-act=plArt][data-w=mass]');
     const knopf = page.locator('#secPlant [data-act=water]');
     await expect(knopf).toHaveText('Gießen');
     await knopf.click();
@@ -370,6 +371,9 @@ for (const [w, h] of [[390, 664], [360, 640]]) {
       await page.evaluate(() => window.__api.open('gedit'));
       await page.evaluate(() => window.__api.focus(0)); await page.waitForTimeout(500); await ganz(); await page.waitForTimeout(300); await messen('Planen Beet, Blatt ganz');
       await page.evaluate(() => { document.querySelector('#secPlant').scrollTop = 99999; }); await messen('Planen Beet, Blatt ganz, unten');
+      await page.click('[data-act=plGeh][data-s="2"]'); await page.click('[data-act=plAlle]'); await messen('Planen Was');
+      await page.click('.plK button[data-act=plX] >> nth=0'); await page.click('.plF .btn'); await messen('Planen Wann');
+      await page.click('[data-act=plGeh][data-s="2"]'); await page.click('[data-act=plArt][data-w=mass]'); await messen('Planen Maßnahme'); await page.click('[data-act=plM] >> nth=0'); await messen('Planen Maßnahme Wann');
       expect([...new Set(klein)]).toEqual([]);
     });
   });

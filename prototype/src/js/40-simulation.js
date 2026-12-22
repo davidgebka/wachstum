@@ -414,7 +414,7 @@ const runSim = (o) => {
     A.room = roomOf(list[q], list[q].plan[i]); A.sp = Math.pow(Math.min(1, A.room), 0.6); // enger gepflanzt: weniger je Pflanze, etwas mehr je m²
     return (0.15 + 0.85 * A.s / A.w) * (A.l / A.lw) * (A.hw ? A.h / A.hw : 1) * (A.est != null ? A.est : 1) * A.rot * A.sp * abOf(list[q].plan[i], 'y') * (list[q].plan[i].vy || 1) * (A.rk = rankErtrag(list[q].b, list[q].plan[i])) * (A.af = 1 - 0.45 * Math.min(1, (A.ap || 0) / A.w)) * (A.pf = POLL[list[q].plan[i].k] && A.pw ? 1 - POLL[list[q].plan[i].k] * (1 - A.po / A.pw) : 1) * (A.bf = 1 - birdBed(list[q], list[q].plan[i]));
   }));
-  if (dry) return yf;
+  if (dry) { yf.pa = pa; return yf; }
   list.forEach((c, q) => {
     for (let d = 0; d < NSTART; d++) { ns[q][d] = ns[q][NSTART]; ws[q][d] = ws[q][NSTART]; }
     Object.assign(c, { ns: ns[q], nst: nst[q], ws: ws[q], wst: wst[q], ls: ls[q], hs: hs[q], sd: sd[q], us: us[q], vig: vig[q], rl: LT.get(c), yf: yf[q] });

@@ -5,12 +5,49 @@ const { open, panelText } = require('./helpers');
 test('Feld neu belegen und rückgängig machen', async ({ page }) => {
   const errors = await open(page);
   await page.evaluate(() => { window.__st.day = 100; window.__api.focusCell(2); });
-  await page.locator('[data-act=edit]').first().click();
   const before = await page.locator('.prow b').first().textContent();
-  await page.locator('.cand[data-act=plant][data-ch=S]').click();
+  await page.click('[data-act=plGeh][data-s="2"]'); await page.click('[data-act=plAlle]');
+  await page.click('.plK button[data-ch=S]'); await page.click('.plF .btn');
+  await page.click('[data-act=plA][data-a="100"]'); await page.click('.plF .btn >> nth=0');
   await expect(page.locator('.prow b').first()).toContainText('Salat');
   await page.locator('[data-act=undo]').click();
   await expect(page.locator('.prow b').first()).toHaveText(before);
+  expect(errors).toEqual([]);
+});
+
+// Rechnet ein Plan für mehrere Felder: was noch wächst, wird am Starttag abgeräumt, spätere Pflanzungen bleiben, ein Rückgängig nimmt alles zurück
+test('Planen in drei Schritten: wischen, Kästchen, Zeitleiste, Nachkultur, Maßnahme, Kalender', async ({ page }) => {
+  const errors = await open(page);
+  await page.evaluate(() => { window.__st.day = 100; window.__api.focus(0); });
+  const plan = () => page.evaluate(() => window.__api.tx((o) => o.BEDS[0].cells.map((c) => c.plan.map((p) => p.k + p.a + '-' + p.stop).join(' ')))), vor = await plan();
+  // 1 Fläche: von einem Feld zum übernächsten wischen
+  const f = page.locator('.plG [role=gridcell]'), a = await f.nth(0).boundingBox(), b = await f.nth(2).boundingBox();
+  await page.mouse.move(a.x + 9, a.y + 9); await page.mouse.down(); await page.mouse.move(b.x + 9, b.y + 9, { steps: 4 }); await page.mouse.up();
+  await expect(page.locator('.plG [aria-selected=true]')).toHaveCount(3);
+  await expect(page.locator('.plS button').first()).toContainText('3 Felder');
+  await page.click('.plF .btn');
+  // 2 Was: Kästchen erklären sich, ohne die Kultur zu wählen
+  await page.click('[data-act=plAlle]'); const K = page.locator('.plK.wahl[data-ch=B]');
+  await K.locator('.plC').first().click(); await expect(K.locator('.plI')).toContainText('Beleglage'); await expect(page.locator('.plF .btn')).toBeDisabled();
+  await K.locator('button[data-act=plX]').click(); await page.click('.plF .btn');
+  // 3 Wann: Regler bleibt in der Saatzeit
+  const ziehen = (v) => page.evaluate((q) => { const r = document.querySelector('#plR'); r.value = q; for (const e of ['input', 'change']) r.dispatchEvent(new Event(e, { bubbles: true })); return window.__st.pl.a; }, v);
+  const [w0, w1] = await page.evaluate(() => window.__api.tx((o) => o.WIN.B));
+  expect(await ziehen(66)).toBe(w0); expect(await ziehen(360)).toBe(w1); expect(await ziehen(150)).toBe(150);
+  await page.click('.plF .btn.ghost');
+  await expect(page.locator('#secPlant')).toContainText('Nachkultur ab');
+  const n = await plan(); expect(n.filter((q) => q.includes('B150')).length).toBe(3);
+  expect(n.slice(3).every((q, i) => q === vor[i + 3] || q.includes('B150'))).toBe(true);
+  const ab = await page.evaluate(() => window.__st.pl.ab);
+  await page.click('[data-act=plAlle]'); await page.click('.plK button[data-ch=G]'); await page.click('.plF .btn'); await page.click('.plF .btn >> nth=0');
+  expect((await plan()).filter((q) => { const m = q.match(/B150\S* G(\d+)/); return m && +m[1] >= ab; }).length).toBe(3);
+  await page.click('[data-act=undo]'); await page.click('[data-act=undo]'); expect(await plan()).toEqual(vor);
+  // Maßnahme: jede Woche, steht im Kalender, ein Schritt zurück
+  await page.click('.plF .btn'); await page.click('[data-act=plArt][data-w=mass]'); await page.click('[data-act=plM][data-m=water]'); await page.click('[data-act=plR][data-r=woche]');
+  const t = await page.locator('.plK .plC').count(); expect(t).toBeGreaterThan(3); await page.click('.plF .btn');
+  const g = () => page.evaluate(() => window.__api.tx((o) => o.ACTS.filter((e) => e.t === 'water').length)); expect(await g()).toBe(t);
+  await page.evaluate(() => window.__api.open('nbuch')); await page.click('#dlg [data-nbt=kalender]'); await expect(page.locator('.nbKal circle')).toHaveCount(t);
+  await page.keyboard.press('Escape'); await page.click('[data-act=undo]'); expect(await g()).toBe(0);
   expect(errors).toEqual([]);
 });
 
@@ -34,12 +71,10 @@ test('Garten zeigt Aufgaben und Wetter; Aufgabe abhaken schreibt ins Tagebuch un
 test('Sorte mit Samentüte wählen, bleibt nach dem Neuladen', async ({ page }) => {
   const errors = await open(page);
   await page.evaluate(() => { window.__st.seeds = { T: 2026 }; window.__api.newYear(true); window.__st.day = 60; window.__api.focusCell(window.__api.tx((o) => o.cells.findIndex((c) => c.ch === 'T'))); });
-  await page.locator('[data-act=edit]').first().click();
   await page.locator('.vsel').first().selectOption('p');
   await expect(page.locator('.prow b').first()).toHaveText('Tomate ‚Phantasia‘');
   await page.reload(); await page.waitForFunction(() => window.__api);
   await page.evaluate(() => { window.__api.focusCell(window.__api.tx((o) => o.cells.findIndex((c) => c.ch === 'T'))); });
-  await page.locator('[data-act=edit]').first().click();
   await expect(page.locator('.prow b').first()).toHaveText('Tomate ‚Phantasia‘');
   expect(errors).toEqual([]);
 });

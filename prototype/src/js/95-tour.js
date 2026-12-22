@@ -4,7 +4,7 @@ const TOUR = [
   ['.chips', 'Ansichten', 'Wurzeln, Licht, Stickstoff, Wasser und Gesundheit färben Boden und Beete. So siehst du, wer wem Licht oder Nährstoffe wegnimmt.'],
   ['#cubeBox', 'Ansichtswürfel', 'Wie in CAD-Programmen: Würfelseite antippen springt zur Ansicht, Pfeile drehen in 90-Grad-Schritten, Oben zeigt den Plan von oben.'],
   ['#secTime', 'Zeit', 'Das Jahresrad stellt das Datum. Die Zeit läuft im gewählten Tempo weiter, auch wenn du weg bist.', 'time'],
-  ['#secPlant', 'Was zu tun ist', 'Hier stehen die Aufgaben der Woche, die Beete und die Ernte. In einem Beet: Feld antippen, dann „Pflanzplan“ zum Umplanen.', 'plant'],
+  ['#secPlant', 'Was zu tun ist', 'Hier stehen die Aufgaben der Woche, die Beete und die Ernte. In einem Beet planst du in drei Schritten: Fläche, Was, Wann.', 'plant'],
   ['#modeSeg', 'Drei Stufen, ein Garten', 'Zuschauen, Gärtnern und Planen zeigen denselben Garten, nur mit mehr oder weniger Handarbeit. Die Rechnung dahinter ist genau dieselbe. Die Stufe gilt für alle deine Gärten.', 'plant']
 ];
 const tourList = () => TOUR;

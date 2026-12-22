@@ -1,13 +1,13 @@
 # 11 – Roadmap (Gesamtplan & aktueller Stand)
 
-**Stand: 22. Dezember 2026** · **`v0.40.2`** (Etappen F0–F6 und F7 bis auf Punkt 5 und 8 live; F0: acht Fehler aus der Sammlung vom 22.12.; davor Etappe 6 – Japan/Tōhoku).
+**Stand: 22. Dezember 2026** · **`v0.41`** (Etappe F fertig bis auf F7.8, die neue Palette, die getrennt entsteht; F0: acht Fehler aus der Sammlung vom 22.12.; davor Etappe 6 – Japan/Tōhoku).
 
 > **Kurzüberblick – wo stehen wir gerade?**
 > - **✅ Fertig (`v0.19`–`v0.21`):** Süddeutschland in der Hybrid-Optik, Review-Wellen 1–4, Etappe 3c (Bézier-Gärtnerin & Papier-Puppen-Tiere), **Etappe 4** (D3 Weltkarte & „Meine Gärten“, R8 Freischaltung & Naturbuch, A3 Deko-Katalog) und **B1-Grundlagen** (R4b, R4c, endliche Zisterne).
 > - **✅ Fertig (`v0.22`–`v0.25`, Etappe 5):** **Ligurien (`Liguria`)** voll lokalisiert, eigener Startgarten, Flora/Fauna, Zisterne, Pergola, Mokka-Pause.
 > - **✅ Fertig (`v0.26`–`v0.28`, Etappe 6):** regionale Musik & Vogelrufe, **Japan/Tōhoku (`東北`)** live (Morioka/Sendai/Yamagata, Kaki/Yuzu/Ume, 100 % japanische Sprechblasen); danach UI-Reorganisation v2, Bug-Batch 1 & 2, basis20-Palette.
-> - **⏭️ Als Nächstes: Etappe F – Fundament & Sammlung (22.12.)**, siehe eigener Abschnitt unten (**E20–E25**). F0 und F0b sind erledigt, F1 (`v0.31`), F2 (`v0.32`), F3 (`v0.33`) F4 (`v0.34` bis `v0.36`), F5 (`v0.37`) und F6 (`v0.38`, `v0.39`) ebenfalls. **F7** (`v0.40`) ist bis auf zwei Punkte fertig: „Planen neu ordnen“ liegt als Entwurf vor, die UI-Farben folgen mit der Palette. **Neue Regionen ruhen, bis F abgeschlossen ist.**
-> - **⏳ Danach:** **Etappe N1: Hühner und Bienen** → **Island (Etappe 7)** → New York → Levante.
+> - **✅ Etappe F – Fundament & Sammlung (22.12.)**, siehe eigener Abschnitt unten (**E20–E25**). F0 und F0b sind erledigt, F1 (`v0.31`), F2 (`v0.32`), F3 (`v0.33`) F4 (`v0.34` bis `v0.36`), F5 (`v0.37`) und F6 (`v0.38`, `v0.39`) ebenfalls. **F7** (`v0.40`, `v0.41`) ist fertig, nur die Abnahme der UI-Farben folgt mit der neuen Palette.
+> - **⏭️ Als Nächstes:** **Etappe N: sechs Nutztiere** (am 22.12. freigegeben) → danach **Island (Etappe 7)** → New York → Levante.
 
 Diese Roadmap löst `09-roadmap.md` als Arbeitsplan ab. `09`, `10`, `12` und `13` bleiben als Nachschlagewerk für Details, Quellen und Reviews.
 
@@ -29,7 +29,7 @@ Grundsatz (**E6**): **erst Fixes, dann Tutorial, dann Stil, dann Weltkarte, dann
 | **4** | ✅ Erledigt | **D3 Weltkarte & „Meine Gärten“**, **R8** (Freischaltung, Herkunft, Ziel-Arten, Naturbuch), **A3 Deko-Katalog** | Umgesetzt als **`v0.21`** (21.12., `12c-frei.js`, `85m-deko.js`, `85n-weltkarte.js`, `88c-naturbuch.js`) |
 | **5** | ✅ Erledigt | **Ligurien** als volles Paket (inkl. B1 R4b/R4c/Zisterne, Imperia, italienische Sprechblasen, Mokka-Pause, 9 Rezepte, Deko) | Umgesetzt als **`v0.22`–`v0.25`** (21.12., auf Weltkarte spielbar) |
 | **6** | ✅ Erledigt | **Japan (Tōhoku)** als volles Paket, dazu regionale Musik/Vogelrufe, UI v2, Bug-Batch 1 & 2, basis20-Palette | Umgesetzt als **`v0.26`–`v0.28`** (21.12.) |
-| **F** | ⏭️ **F7** ✅ `v0.40` bis auf Punkt 5 (Entwurf) und 8 (Palette) | **Fundament & Sammlung** (37 Punkte vom 22.12. und Runde 2): F0 Bugs ✅ (`v0.29`) → F0b Bugs Runde 2 ✅ (`v0.30`) → F1 Regelwerk ✅ (`v0.31`) → F2 Maßstab/Raster ✅ (`v0.32`) → F3 Palette ✅ (`v0.33`) → F4 Kataloge ✅ (`v0.36`) → F5 Ligurien/Japan ✅ (`v0.37`) → F6 Mechanik-Tiefe ✅ (`v0.38`, `v0.39`) → F7 UI-Runde | Abschnitt „Etappe F“ unten, Entscheidungen **E20–E25** |
+| **F** | ✅ `v0.41` bis auf F7.8 (Palette) | **Fundament & Sammlung** (37 Punkte vom 22.12. und Runde 2): F0 Bugs ✅ (`v0.29`) → F0b Bugs Runde 2 ✅ (`v0.30`) → F1 Regelwerk ✅ (`v0.31`) → F2 Maßstab/Raster ✅ (`v0.32`) → F3 Palette ✅ (`v0.33`) → F4 Kataloge ✅ (`v0.36`) → F5 Ligurien/Japan ✅ (`v0.37`) → F6 Mechanik-Tiefe ✅ (`v0.38`, `v0.39`) → F7 UI-Runde | Abschnitt „Etappe F“ unten, Entscheidungen **E20–E25** |
 | **N1** | ⏳ Offen (nach F, vor Island) | **Nutztiere, Teil 1:** Hühner und Imkerei in Süddeutschland, Ligurien und Japan | Abschnitt „Nutztiere und Imkerei“; Reihenfolge am 22.12. entschieden |
 | **7** | ⏳ Offen (nach F) | **Island** (Innenraum / Gewächshaus) → Veröffentlichung | Neue Technik: Klima unter Dach, Erdwärme, Kunstlicht |
 | **8** | ⏳ Offen | **New York, Community Garden** (1970er) | Form (Szenario vs. Region) vor Start klären |
@@ -179,7 +179,7 @@ In dieser Reihenfolge, weil Gartenbuch und Meldungen den Rahmen für den Rest se
 2. ✅ **Schnellzugriff und Tooltips** (#26, R2-1.8, 6.1): weniger Text, eindeutige Icons, eine feste Leiste mit Gartenbuch und „Figur ändern“; Icons unten links auf Verständlichkeit prüfen. Einheitliche Tooltips am Rechner, eine Lösung für das Handy ohne Hover (langes Drücken oder Legende). Menütexte bleiben Deutsch (E7).
 3. ✅ **Meldungen und Fenster** (#32, R2-6.2): ein Konzept für Toast, Seitenkarte und Auto-Schließen, standardmäßig nicht modal. Alle Fenster durchgehen: nur ein Knopf zum Schließen, Abbrechen klar von Bestätigen getrennt; „Während du weg warst“ verliert den doppelten Knopf.
 4. ✅ **Aufgabenkarten** (R2-3.3): die ganze Karte ist der Knopf, „?“ öffnet eine kurze Erklärung; eigene Knöpfe nur, wo es wirklich mehrere Ziele gibt.
-5. ⏳ **Entwurf liegt vor** (`docs/stil/entwuerfe/planen-f7.html`): **Planen neu ordnen** (R2-3.4): Fläche → Kultur oder Maßnahme → Zeitpunkt. Fruchtfolge, Licht, Wasser, Boden und Abstände bleiben als kompakte Anzeigen; Pläne erscheinen im Kalender des Gartenbuchs. Vorher als Entwurf vorlegen (E12).
+5. ✅ **Planen neu ordnen** (`v0.41`, `82c-planen.js`, Entwurf `docs/stil/entwuerfe/planen-f7.html`) (R2-3.4): Fläche → Kultur oder Maßnahme → Zeitpunkt. Fruchtfolge, Licht, Wasser, Boden und Abstände bleiben als kompakte Anzeigen; Pläne und Maßnahmen erscheinen im Kalender des Gartenbuchs.
 6. ✅ **Bau-Katalog flacher** (R2-4.5): Direktzugriff, Suche oder Filter statt Schuppen → Bauoptionen → Gartenausstattung.
 7. ✅ **Modi und Kamera** (#25, #27, R2-5.4): Moduswechsel vereinfachen; **Autonomie-Regler mit 4 Stufen** (volle Autonomie bzw. Bildschirmschoner, Instandhaltung, selbst gärtnern, selbst planen), klärt auch, ob die Figur im Zuschauen-Modus selbst baut und entscheidet (erweitert D1). Klare Regel für die Kamera: Schwenken oder Zoomen pausiert das Folgen, Laufbefehl oder „Zentrieren“ nimmt es wieder auf.
 8. ⏳ Abnahme der UI-Farben aus F3 (#33): wartet auf die neue Palette (`docs/stil/palette.md`).

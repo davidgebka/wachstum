@@ -4,7 +4,7 @@ const CANDS = (typeof REG !== 'undefined' && Array.isArray(REG.crops) && REG.cro
 const undoStack = [];
 const pushUndo = () => { undoStack.push(JSON.stringify({ g: packGarden(), a: ACTS, ta: TACTS })); if (undoStack.length > 30) undoStack.shift(); };
 const undo = () => { const s = undoStack.pop(); if (!s) return; const o = JSON.parse(s); GARD = o.g; ACTS = o.a; if (o.ta) TACTS = o.ta; st.tsel = st.tsel && GARD.trees.some((t) => t.id === st.tsel) ? st.tsel : null; applyGarden(false); };
-const edMode = () => st.edMode || (st.day < seas('planungBis') ? 'season' : 'now');
+const edMode = () => (st.day < seas('planungBis') ? 'season' : 'now');
 // neuer Plan für ein Feld; null, wenn die Kultur nicht mehr in dieses Jahr passt
 const newPlanFor = (c, x, mode, d) => {
   if (mode === 'season') return x === '.' ? [] : defPlan(x);
@@ -30,7 +30,8 @@ const evalPlan = (c, plan, x) => {
   let dn = 0, nn = 0; c.nb.forEach(([o]) => { const mp = o.plan[mainPi(o)]; if (!mp || !YLD[mp.k]) return; const q = c.b.cells.indexOf(o); dn += yf[q][mainPi(o)] - base[q]; nn++; });
   const qi = c.b.cells.indexOf(c); let np = -1; plan.forEach((p, i) => { if (p.k === x && !orig.includes(p) && p.stop == null && np < 0) np = i; });
   const good = [], bad = []; [...new Set(c.nb.map(([o]) => mainK(o)))].forEach((y) => { const r = compat(x, y); if (!r) return; (r[0] > 0 ? good : bad).push([nmK(y), r[1], r[2]]); });
-  return { own: YLD[x] && np >= 0 ? yf[qi][np] : null, nb: nn ? dn / nn : 0, good, bad, rot: rotOf(c, x, st.year)[1] };
+  const A = np >= 0 ? yf.pa[qi][np] : null, da = A && A.w > 0; // Licht und Wasser über die Zeit im Beet (Planen, 82c)
+  return { l: da ? A.l / A.lw : null, w: da ? A.sw / A.w : null, own: YLD[x] && np >= 0 ? yf[qi][np] : null, nb: nn ? dn / nn : 0, good, bad, rot: rotOf(c, x, st.year)[1] };
 };
 const evalCands = (c, d, mode) => {
   const key = c.k + '|' + simVer + '|' + planVer + '|' + mode + '|' + (mode === 'now' ? d : 0);
@@ -49,50 +50,14 @@ const planSVG = (c, d) => {
   s += '<line x1="' + r1(xs(d)) + '" x2="' + r1(xs(d)) + '" y1="2" y2="28" stroke="' + UIC.akzent + '" stroke-width="2"/>';
   return s + '</svg>';
 };
-const candBtn = (x, e, act, extra) => {
-  const nm = x === '.' ? 'Frei lassen (Mulch)' : nmK(x);
-  if (e.late) return '<button class="cand" disabled><b><i style="background:' + (COL[x] || UIC.kulturHell) + '"></i>' + nm + '</b><span>zu spät, ' + (SOWN[x] ? 'Aussaat' : 'Pflanzung') + ' bis ' + fmt(WIN[x][1]) + '</span></button>';
-  let line = e.own != null ? 'Ertrag ' + pct(e.own) : (x === '.' ? 'Platz für Nachbarn' : x === 'G' ? 'Gründüngung' : x === 'M' ? 'Blühpflanze' : 'kein Ertrag dieses Jahr');
-  if (Math.abs(e.nb) >= 0.01) line += ' · Nachbarn ' + (e.nb > 0 ? '+' : '−') + Math.round(Math.abs(e.nb) * 100) + ' %';
-  if (SPC[x]) line = 'braucht ' + SPCT[x] + ' · ' + line;
-  if (extra) line = extra + ' · ' + line;
-  const gb = (e.rot ? ['<span class="bad">' + e.rot + '</span>'] : []).concat(e.good.map((g) => '<span class="good">gut neben ' + g[0] + '</span>'), e.bad.map((g) => '<span class="bad">nicht neben ' + g[0] + (g[2] ? ': ' + g[2] : '') + '</span>')).slice(0, 2).join('');
-  return '<button class="cand" data-act="' + act + '" data-ch="' + x + '" aria-pressed="' + (act === 'brush' ? st.brush === x : false) + '"><b><i style="background:' + (COL[x] || UIC.kulturHell) + '"></i>' + nm + '</b><span>' + line + '</span>' + gb + '</button>';
-};
 // Auswahl des Pflanzabstands (weit, normal, eng) für die Pflanzung i des Felds
 const abstRow = (c, i, all) => { const p = c.plan[i]; if (!p || SPC[p.k]) return ''; return '<div class="seg abst" role="group" aria-label="Pflanzabstand">' + [['weit', 'weit'], ['', 'normal'], ['eng', 'eng']].map(([v, n]) => '<button data-act="abstand" data-i="' + i + '" data-v="' + v + '"' + (all ? ' data-all="1"' : '') + ' aria-pressed="' + ((p.ab || '') === v) + '">' + n + '</button>').join('') + '</div>' + (p.ab ? '<div class="note">' + p.ab[0].toUpperCase() + p.ab.slice(1) + ' gepflanzt: ' + ABST[p.ab].t + '.</div>' : ''); };
-const editorBox = (c, d) => {
-  const mode = edMode(), ev = evalCands(c, d, mode);
-  let h = '<div class="edit"><h3>Pflanzplan dieses Felds</h3>' + planSVG(c, d);
-  h += '<div class="plist">' + (c.plan.length ? c.plan.map((p, i) => {
-    const done = endOf(p) <= d, run = p.a <= d && !done, [h0, h1] = p.hw || [p.m, p.e], prev = c.plan[i - 1], next = c.plan[i + 1], w = WIN[p.k] || [p.a, p.a];
-    const can = (dl) => !isPerennial(p.k) && p.a > d && p.a + dl >= w[0] && p.a + dl <= w[1] && p.a + dl > d && (!prev || endOf(prev) < p.a + dl) && (!next || Math.min(366, p.e + dl) < next.a);
-    const vs = VAR[p.k] && p.a > d ? '<select class="vsel" data-act="variety" data-i="' + i + '" aria-label="Sorte">' + [{ id: '', n: CROP[p.k].n }].concat(VAR[p.k]).map((v) => '<option value="' + v.id + '"' + ((p.v || '') === v.id ? ' selected' : '') + (v.id && !st.seeds[p.k] ? ' disabled' : '') + '>' + v.n.replace(/^[^‚]*‚|‘$/g, '') + (v.id && !st.seeds[p.k] ? ' (Samentüte fehlt)' : '') + '</option>').join('') + '</select>' : '';
-    const vn = varOf(p.k, p.v);
-    return '<div class="prow"><i style="background:' + (COL[p.k] || UIC.kulturKurz) + '"></i><div><b>' + p.n + '</b>' + vs + (vn ? '<span class="vnote">' + vn.note + '</span>' : '') + '<span>' + (isPerennial(p.k) ? 'mehrjährig' : (SOWN[p.k] ? 'gesät ' : 'gesetzt ') + fmt(p.a)) + (YLD[p.k] && h0 < 366 ? (h1 <= h0 ? (endOf(p) >= h1 ? ' · Ernte vor Frost ' + fmt(h1) : ' · keine Ernte') : Math.min(h1, endOf(p)) > h0 ? ' · Ernte ' + fmt(h0) + '–' + fmt(Math.min(h1, endOf(p))) : ' · keine Ernte') : '') + (p.stop != null ? ' · abgeräumt ' + fmt(p.stop) : p.frost ? ' · Frost ' + fmt(p.frost) : '') + '</span></div>'
-      + '<button class="mini" data-act="shift" data-i="' + i + '" data-dl="-7" aria-label="Eine Woche früher"' + (can(-7) ? '' : ' disabled') + '>−7</button><button class="mini" data-act="shift" data-i="' + i + '" data-dl="7" aria-label="Eine Woche später"' + (can(7) ? '' : ' disabled') + '>+7</button>'
-      + '<button class="mini" data-act="unplant" data-i="' + i + '" aria-label="' + (run ? 'Jetzt abräumen' : 'Entfernen') + '"' + (done ? ' disabled' : '') + '>' + (run ? 'ab' : '×') + '</button></div>';
-  }).join('') : '<div class="note">Noch nichts geplant.</div>') + '</div>';
-  { const p = phaseOf(c, d) || c.plan.find((q) => q.a > d), i = c.plan.indexOf(p), r = p ? abstRow(c, i) : ''; if (r) h += '<h4>Abstand: ' + nmK(p.k) + '</h4>' + r; }
-  const fk = Object.keys(ev.fol);
-  if (fk.length) h += '<h4>Danach noch säen oder pflanzen</h4><div class="cands">' + fk.map((x) => candBtn(x, ev.fol[x], 'follow', 'ab ' + fmt(ev.fol[x].a))).join('') + '</div>';
-  h += '<h4>Feld neu belegen</h4><div class="seg" role="group" aria-label="Wie neu belegen"><button data-act="edmode" data-m="now" aria-pressed="' + (mode === 'now') + '">Ab ' + (d === tod() ? 'heute' : fmt(d)) + '</button><button data-act="edmode" data-m="season" aria-pressed="' + (mode === 'season') + '">Ganze Saison planen</button></div>';
-  h += '<div class="note">' + (mode === 'now' ? 'Was schon gewachsen ist, bleibt; die neue Kultur startet frühestens jetzt.' : 'Plant das Feld für das ganze Jahr neu, mit üblichen Terminen.') + ' Bewertet wird der Saisonertrag nach Stickstoff, Wasser, Licht, Gesundheit und Fruchtfolge.</div>';
-  h += '<div class="cands">' + CANDS.map((x) => candBtn(x, ev.out[x], 'plant')).join('') + '</div>';
-  h += '<h4>Mehrere Felder</h4><div class="note">Pinsel wählen, dann im Beet über Felder ziehen oder tippen.</div><div class="cands brush">' + CANDS.map((x) => (ev.out[x].late ? '' : '<button class="chipb" data-act="brush" data-ch="' + x + '" aria-pressed="' + (st.brush === x) + '"><i style="background:' + (COL[x] || UIC.kulturHell) + '"></i>' + (x === '.' ? 'Mulch' : nmK(x)) + '</button>')).join('') + '</div>';
-  h += '<div class="btnrow"><button class="btn ghost" data-act="undo"' + (undoStack.length ? '' : ' disabled') + '>Rückgängig</button></div>';
-  return h + '</div>';
-};
 const afterPlan = (quick) => { planVer++; runSim(); drawWheel(); updWheel(); refresh(true); scheduleThumbs(); save(); };
 const setPlan = (c, plan, x, mode) => { c.plan = plan; c.cut = [null, null, null]; if (x === '.') c.mulch = true; else if ((mode || edMode()) === 'season') c.mulch = x === 'R'; c.ch = mainK(c); };
-ACT.plant = (el) => CMD.plant(st.sel, el.dataset.ch);
-ACT.follow = (el) => CMD.follow(st.sel, el.dataset.ch);
 ACT.shift = (el) => CMD.shift(st.sel, +el.dataset.i, +el.dataset.dl);
 ACT.unplant = (el) => CMD.unplant(st.sel, +el.dataset.i);
 ACT.abstand = (el) => CMD.abstand(st.sel, +el.dataset.i, el.dataset.v, !!el.dataset.all);
 ACT.variety = (el) => CMD.variety(st.sel, +el.dataset.i, el.value || undefined);
-ACT.edmode = (el) => { st.edMode = el.dataset.m; refresh(true); };
-ACT.brush = (el) => { st.brush = st.brush === el.dataset.ch ? null : el.dataset.ch; refresh(true); updBrushBar(); };
 ACT.undo = () => undo();
 // frei ist, was im Bild leer aussieht: nichts wächst gerade. Eine nur geplante spätere Pflanzung wird ersetzt, wie beim Säen über das Panel.
 const czFree = (c, d) => !phaseOf(c, d);

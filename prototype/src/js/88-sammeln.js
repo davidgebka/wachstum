@@ -50,7 +50,7 @@ const toast = (t, fn, label, ms, vorn) => { // vorn: sofort zeigen (Antwort auf 
 const toastNext = () => { const t = toastQ.shift(); if (t) toast(t); };
 // Ziele (regional offen überschreibbar über REG.goals, E18)
 const GOALS = (typeof REG !== 'undefined' && Array.isArray(REG.goals) && REG.goals.length) ? REG.goals : [
-  ['plan', 'Erste Pläne', 'Ein Feld neu belegt'], ['folge', 'Nachkultur', 'Eine Folgekultur angehängt'], ['pinsel', 'Großzügig', 'Mehrere Felder mit dem Pinsel bepflanzt'],
+  ['plan', 'Erste Pläne', 'Ein Feld neu belegt'], ['folge', 'Nachkultur', 'Eine Folgekultur angehängt'], ['pinsel', 'Großzügig', 'Mehrere Felder auf einmal bepflanzt'],
   ['geiz', 'Gut gegeizt', 'Tomaten ausgegeizt'], ['ernte1', 'Erste Ernte', 'Das erste Gemüse ist reif'], ['tomate', 'Rot und reif', 'Die erste Tomate geerntet'],
   ['kg10', 'Zehn Kilo', '10 kg in einer Saison'], ['kg40', 'Vorratskammer', '40 kg in einer Saison'], ['tonne', 'Regenwasser', 'Mehr als die Hälfte des Gießwassers aus der Tonne'], ['tonne2', 'Zweite Tonne', 'Eine zweite Regentonne angeschlossen'],
   ['bienen', 'Bienenweide', 'Sechs Felder blühen gleichzeitig'], ['igel0', 'Laubhaufen', 'Unterschlupf für ' + fauna('schnecke').pl + ' angelegt'], ['igel', 'Stachliger Gast', fauna('schnecke').a + ' ' + fauna('schnecke').n + ' ist eingezogen'],
@@ -196,7 +196,7 @@ const showYear = (y) => {
   else {
     h += '<div class="note">Der Plan wiederholt sich. Dabei steht dieselbe Familie wieder am selben Platz: ' + conf.map(([b, f]) => 'Beet ' + b.id + ' (' + f.join(', ') + ')').join('; ') + '. Das kostet Ertrag durch bodenbürtige Krankheiten.' + ok('belegt') + '</div>';
     const sp = swapPairs(); if (sp.length) h += '<div class="btnrow">' + sp.map(([a, b, n0, n1]) => '<button class="btn ghost" data-swap="' + a.id + '|' + b.id + '">Beet ' + a.id + ' und ' + b.id + ' tauschen (' + n0 + ' → ' + n1 + ' Konflikte)</button>').join('') + '</div>';
-    h += '<div class="btnrow"><button class="btn" data-x="rotA">Fruchtfolge-Assistent</button></div><div class="note">Oder im Pflanzplan einzelne Felder neu belegen.</div>';
+    h += '<div class="btnrow"><button class="btn" data-x="rotA">Fruchtfolge-Assistent</button></div><div class="note">Oder in einem Beet einzelne Felder neu belegen.</div>';
   }
   modal(h, (el) => { const ra = el.querySelector('[data-x=rotA]'); if (ra) ra.onclick = () => ACT.rot(); el.querySelectorAll('[data-swap]').forEach((bt) => { bt.onclick = () => { const [a, b] = bt.dataset.swap.split('|'); swapBeds(a, b); }; }); });
 };

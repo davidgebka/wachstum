@@ -77,7 +77,8 @@ test('Tiere sind gezeichnet und zu sehen, die Katze lässt sich über ihr Menü 
   // (lange Wege abkürzen: sie steht kurz vor dem Ziel und geht nur den Rest)
   await expect.poll(() => page.evaluate(() => window.__api.tx(({ CAT }) => { const n = CAT.path.length; if (n > 1 || (n && Math.hypot(CAT.path[0][0] - CAT.x, CAT.path[0][1] - CAT.z) > 0.5)) { const [x, z] = CAT.path[n - 1]; CAT.path = [[x, z]]; CAT.x = x + 0.4; CAT.z = z; } return ['sit', 'sleep'].includes(CAT.st); })), { timeout: 90000 }).toBe(true);
   await page.evaluate(() => { const c = window.__api.fauna().cat; window.__anim({ tx: c.x, tz: c.z, az: 135 }); }); // von dort verdeckt kein Komposthaufen sie
-  await page.waitForTimeout(700);
+  // erst tippen, wenn Kamera und Katze stehen: auf langsamen Rechnern dauert die Fahrt länger als eine feste Zeit
+  let vor = null; await expect.poll(async () => { const q = await page.evaluate(() => { const r = window.__api.faunaAt('cat'); return r && JSON.stringify(r, (k, v) => (typeof v === 'number' ? Math.round(v) : v)); }), gleich = !!q && q === vor; vor = q; return gleich; }, { timeout: 20000, intervals: [400] }).toBe(true);
   await tapAt(page, await page.evaluate(() => window.__api.faunaAt('cat')));
   // Antippen öffnet das Katzenmenü (Willy ist verschmust)
   await expect(page.locator('#objMenu')).toContainText('Willy');

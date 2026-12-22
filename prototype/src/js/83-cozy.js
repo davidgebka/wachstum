@@ -359,7 +359,7 @@ const isoAz = (a) => near(a - 45, 90, 0) + 45;
 const cozyRot = (dir) => { animTo({ az: isoAz(st.az) + 90 * dir, el: 30 }, 520); scheduleThumbs(600); };
 const cozyEnter = () => {
   Object.keys(MODES).forEach((k) => { if (st[k]) setMode(k, false); });
-  st.edit = false; st.gedit = false; st.brush = null; updBrushBar(); czPick = false;
+  st.pl = null; st.gedit = false; st.brush = null; updBrushBar(); czPick = false;
   if (st.lvl === 'plant') { st.lvl = 'bed'; setClose(false); }
   const to = { az: isoAz(st.az), el: 30 };
   if (st.lvl === 'bed') { const b = BEDS[st.bed]; Object.assign(to, { tx: b.x, ty: b.h + 0.05, tz: b.z, ppm: fitBed(b) }); } else Object.assign(to, { ppm: Math.min(curPPM(), fitGarden() * 1.1) });
