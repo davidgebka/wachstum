@@ -41,7 +41,7 @@ test('Überspringen bei der ersten Frage lässt die Planung, wie sie war', async
 test('Kamera: feste Iso-Ansicht in 90-Grad-Schritten', async ({ page }) => {
   const errors = await open(page);
   await cozy(page);
-  await page.click('#czR'); await page.waitForTimeout(700); // Start 225° (REG.view), eine Vierteldrehung weiter
+  await page.click('#czR'); await expect.poll(() => page.evaluate(() => Math.round(window.__st.az))).toBe(315); // Start 225° (REG.view), eine Vierteldrehung weiter
   let cam = await page.evaluate(() => [window.__st.az, window.__st.el]);
   expect(Math.round(cam[0])).toBe(315); expect(Math.round(cam[1])).toBe(30);
   // Ziehen verschiebt nur, dreht nicht

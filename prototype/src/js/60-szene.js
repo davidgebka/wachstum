@@ -12,11 +12,24 @@ if (NAC.an) STYLE.nachAn(R, NAC);
 const scene = new THREE.Scene();
 const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, -60, 60);
 const SCN = regF('scene'), GRD = regF('ground');
-// Minimaler, flacher Zwei-Farben-Horizont aus der Palette (Himmel oben, Erde unten — keine Landschaftssilhouette)
-const skyCol = SCN.sky ? SCN.sky[0] : STYLE.c('himmelTag'), skyN = SCN.sky ? SCN.sky[1] : STYLE.c('himmelNacht');
-const earthCol = (GRD && GRD.lawn && GRD.lawn.side) || STYLE.c('rasenRand');
-stageEl.style.setProperty('--scene', 'light-dark(' + skyCol + ', ' + skyN + ')');
-stageEl.style.backgroundImage = 'linear-gradient(to bottom, light-dark(' + skyCol + ', ' + skyN + ') 0%, light-dark(' + skyCol + ', ' + skyN + ') 52%, light-dark(' + earthCol + ', #1c1716) 52%, light-dark(' + earthCol + ', #1c1716) 100%)';
+// Horizont (#2): eine Fläche in einer Farbe der Regionspalette, mit dem Überdruck der Jahreszeit (jahrTick). In der dunklen Oberfläche dieselbe Farbe, stark abgedunkelt.
+const skyAlt = !STYLE.stile[STYLE.akt].palette && SCN.sky; // klassisch (archiviert) behält den Himmel des Pakets
+const skyBase = skyAlt ? skyAlt[0] : horizontFarbe(), skyN = skyAlt ? skyAlt[1] : STYLE.mische(skyBase, '#14121a', 0.82);
+const himmelSetzen = (c) => stageEl.style.setProperty('--scene', 'light-dark(' + c + ', ' + skyN + ')');
+himmelSetzen(skyBase);
+// Überdruck: Jahreszeit als deckende Schicht (Farbe, Deckkraft), Tageszeit additiv; beides liest der Shader (00g, 54)
+let jahrK = -1;
+const jahrTick = (d, hoch) => {
+  const U = STYLE.nachU; if (!U) return; const L = STYLE.ueberdruck, J = L.jahr, k = Math.round(d);
+  if (k !== jahrK) {
+    jahrK = k; let i = J.findIndex((x) => x[0] > k); if (i < 0) i = 0;
+    const b = J[i], a = J[(i + J.length - 1) % J.length], span = (b[0] - a[0] + 366) % 366, t = ((k - a[0] + 366) % 366) / span, f = t * t * (3 - 2 * t);
+    const c = new THREE.Color(a[1]).lerp(new THREE.Color(b[1]), f), o = (a[2] + (b[2] - a[2]) * f) * (STYLE.abstrakt ? 0.5 : 1);
+    U.uJahr.value.set(c.r, c.g, c.b, o); himmelSetzen('#' + new THREE.Color(skyBase).lerp(c, o).getHexString());
+  }
+  const w = Math.max(0, 1 - Math.max(0, hoch) / 0.45) * (1 - eveK); // tiefe Sonne wärmt, der Abend kühlt
+  U.uTag.value.set(L.tief[0] * w + L.abend[0] * eveK, L.tief[1] * w + L.abend[1] * eveK, L.tief[2] * w + L.abend[2] * eveK);
+};
 let bgHills = null, bgHillPaths = [];
 const hemi = new THREE.HemisphereLight(SCN.hemi ? SCN.hemi[0] : STYLE.c('hemiOben'), SCN.hemi ? SCN.hemi[1] : STYLE.c('hemiUnten'), STYLE.c('hemiStaerke')); scene.add(hemi);
 const sunL = new THREE.DirectionalLight(SCN.sun || STYLE.c('sonneLicht'), STYLE.c('sonneStaerke')); scene.add(sunL); scene.add(sunL.target);

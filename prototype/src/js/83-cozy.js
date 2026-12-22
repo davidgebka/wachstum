@@ -415,6 +415,7 @@ const chrEdit = (first) => {
       const list = itemsOf(k);
       return '<div class="chrRow"><span>' + CHRL[k] + '</span><div class="chrOpts">' + (ord || list.map((v, i) => i)).map((i) => {
         const v = list[i], val = chrIdx(k) ? i : v, on = ch[k] === val;
+        if (kind === 'sw' && !on && list.some((x, j) => x === v && (j < i || ch[k] === j))) return ''; // gleiche Farbe nur einmal
         if (kind === 'sw') return '<button class="sw" data-k="' + k + '" data-v="' + val + '" aria-pressed="' + on + '" aria-label="' + CHRL[k] + ' ' + (i + 1) + '" style="--c:' + v + '"></button>';
         const lock = k === 'hat' && hatLocked(v);
         return '<button class="th' + (lock ? ' lock' : '') + '" data-k="' + k + '" data-v="' + val + '" aria-pressed="' + on + '"' + (lock ? ' title="Kommt mit dem Ziel ' + GOALS.find((x) => x[0] === HATGOAL[v])[1] + '"' : '') + '><canvas width="128" height="104" aria-hidden="true"></canvas>' + (CHRN[v] || v) + '</button>';

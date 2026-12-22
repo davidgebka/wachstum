@@ -44,7 +44,7 @@ test('Ganze Reihe sät auch dort, wo nur etwas geplant war, und meldet, was pass
   await expect(page.locator('#toast')).toContainText('im Beet');
   // noch einmal: nichts mehr frei, und das wird gesagt
   await page.click('#brushRow');
-  await expect(page.locator('#toast')).toContainText('kein Feld mehr frei');
+  await expect(page.locator('#toast')).toContainText('kein Feld mehr frei', { timeout: 12000 }); // wartet, bis „Rückgängig“ (6 s) ausgeblendet ist
   expect(errors).toEqual([]);
 });
 

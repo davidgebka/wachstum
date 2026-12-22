@@ -6,7 +6,7 @@ const REGK = REGIONS[PROFILE.reg] ? PROFILE.reg : 'sued', REG = REGIONS[REGK];
 // R7: fehlt ein Feld im Paket, gilt das von Süddeutschland
 const regLocs = () => Object.keys(LOCS).filter((k) => LOCS[k].reg === REGK); // Standorte dieser Region
 const regCan = (k) => !REG.can || REG.can[k] !== false; // Schalter der Region: lawn, power, tap (REGELWERK.md)
-const regF = (k) => { const v = REG[k] != null ? REG[k] : REGIONS.sued[k], pk = STYLE.paket(); const keepReg = REG.ownLook && (k === 'ground' || k === 'scene') && REG[k] && !STYLE.paletteUser; return pk && pk[k] && !keepReg ? Object.assign({}, v, pk[k]) : v; };
+const regF = (k) => { const v = REG[k] != null ? REG[k] : REGIONS.sued[k], pk = STYLE.paket(); if (k === 'ground' && STYLE.abstrakt && pk && pk[k]) return Object.assign({}, v, pk[k]); const keepReg = REG.ownLook && (k === 'ground' || k === 'scene') && REG[k] && !STYLE.paletteUser; return pk && pk[k] && !keepReg ? Object.assign({}, v, pk[k]) : v; };
 // Regionale Kurztexte für UI-Objekte (REG.labels), sonst Süddeutschland-Standard
 const regLbl = (k, fb) => (REG && REG.labels && REG.labels[k]) || fb;
 // Stil der Region (C2b); fehlt er oder ist er unbekannt, gilt „klassisch“

@@ -157,6 +157,7 @@ const NATIV_TIER = (() => {
   };
 
   // Kopf nach Spezies, Stimmung & Extras (funktioniert für Hund, Katze & künftige Arten)
+  let BAND = null; // Halsband (R2-2.1): Farbe für das Tier, das gerade gezeichnet wird
   const drawHead = (g, spec, opts) => {
     const { x, y, fur, dark, light, earCol, innerCol, ink, noseCol, tongueCol, cheekCol, glanzCol, ears, mood, isCat, spots, mask, rot } = opts;
     const headP = p2d(TIER_FORMEN.head[spec.head] || TIER_FORMEN.head.dog);
@@ -166,6 +167,7 @@ const NATIV_TIER = (() => {
     g.save();
     g.translate(x, y);
     if (rot) g.rotate(rot);
+    if (BAND) { g.save(); g.translate(-6.5, 11.5); g.rotate(0.62); g.fillStyle = BAND; g.beginPath(); g.roundRect(-11.5, -2.8, 23, 5.6, 2.6); g.fill(); g.restore(); }
 
     // Fernes Ohr
     drawEar(g, ears, earUp ? -6 : -7, earUp ? -9 : -5, dk(earCol, 0.14), dk(innerCol, 0.1), earUp ? -0.24 : 0.28);
@@ -248,6 +250,7 @@ const NATIV_TIER = (() => {
 
   // Gemeinsamer Vierbeiner-Zeichner für Hund, Katze und künftige regionale Arten
   const drawQuadruped = (g, cfg) => {
+    BAND = cfg.band || null;
     const spec = TIER_KAT.species.get(cfg.species) || TIER_KAT.species.get('dog');
     const isCat = !!cfg.isCat;
     const pose = cfg.pose || 'walk';
@@ -419,6 +422,7 @@ const NATIV_TIER = (() => {
     drawQuadruped(g, {
       species: (o && o.species) || 'dog',
       isCat: false,
+      band: typeof halsband === 'function' ? halsband() : null,
       pose,
       f,
       fur,
@@ -448,6 +452,7 @@ const NATIV_TIER = (() => {
     drawQuadruped(g, {
       species: c.species || 'cat',
       isCat: true,
+      band: c.band || null, // nur eigene Katzen (67-haustiere.js)
       pose,
       f,
       fur,

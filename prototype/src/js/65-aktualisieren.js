@@ -26,7 +26,7 @@ const refresh = (force, quiet, keepPanel) => {
   // Obstbäume je Tag: Form aus den Astgruppen, Laub, Blüte, Früchte
   treeNow = GARD.trees.map((t) => { buildTree3(t, groupsAt(t, d)); return treeLook3(t, d); }).filter(Boolean);
   // Sonne und Schatten
-  const s = sunAt(d, st.sun ? st.hour : 15), v = sunVec(s);
+  const s = sunAt(d, st.sun ? st.hour : 15), v = sunVec(s); sunL.userData.hoch = s.el;
   sunL.position.copy(v.clone().multiplyScalar(LIC.sonneAbstand)); sunL.userData.base = s.el > 0 ? STYLE.c('sonneStaerke') : STYLE.c('sonneStaerkeNacht'); sunL.intensity = sunL.userData.base * (1 - STYLE.c('sonneAbendMinus') * eveK);
   sunG.visible = st.sun && !quiet;
   if (st.sun) {

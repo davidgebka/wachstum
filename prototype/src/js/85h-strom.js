@@ -111,6 +111,7 @@ const eveTick = (t, dt) => {
   eveK += ((eveOn ? 1 : 0) - eveK) * Math.min(1, dt * 2.5);
   hemi.intensity = STYLE.c('hemiStaerke') - STYLE.c('hemiAbendMinus') * eveK; hemi.color.copy(hemi0).lerp(hemiEve, eveK); sunL.color.copy(sun0).lerp(sunEve, eveK); sunL.intensity = (sunL.userData.base != null ? sunL.userData.base : STYLE.c('sonneStaerke')) * (1 - STYLE.c('sonneAbendMinus') * eveK);
   eveSky.style.opacity = eveK.toFixed(3);
+  jahrTick(st.day, sunL.userData.hoch != null ? sunL.userData.hoch : 1);
   if (REGEN_SCHLEIER) rainWash.style.opacity = (wxNow.rain * 0.72 * (1 - eveK)).toFixed(3);
   if (typeof bgHillPaths !== 'undefined' && bgHillPaths.length) {
     const hk = eveK.toFixed(2) + '|' + wxNow.cover.toFixed(2) + '|' + wxNow.rain.toFixed(2);

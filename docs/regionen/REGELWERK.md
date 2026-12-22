@@ -19,7 +19,7 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Das Schema dazu ste
 3. **Neue Felder zuerst ins Schema.** Unbekannte Felder sind ein Fehler, so fallen Tippfehler auf. Danach `node tools/region-schema.js --doc`.
 4. **Sprache:** Oberfläche, Menüs und Tooltips sind deutsch. Alles, was die Figur sagt, kommt aus `say`, `moodLine`, `treeMoodLine`, `treeSay`, `bedSay` und `pause.sprueche` und ist in der Landessprache.
 5. **Zeit (E10):** `era` bestimmt, was es gibt. Handy und Solarmodule passen nicht in jede Zeit.
-6. **Farben:** `ownLook: true`; die Wahl in „Darstellung“ geht trotzdem vor.
+6. **Farben:** `ownLook: true` und das Feld `farben`: 8 bis 12 Namen aus dem globalen Farbtopf `STYLE.topf`, überlappend mit anderen Regionen, aber mit eigenem Hintergrund und eigenen Leitfarben. Feste Farbwerte im Paket kommen nur aus dem Topf. Die Wahl in „Darstellung“ geht trotzdem vor.
 7. **Süddeutschland ist die Basis.** Seine Werte ändern sich nicht nebenbei (`tests/vergleich-sued.json`). `LOCS` wird nie umsortiert.
 8. **Namen:** Keine echten Personen, keine Klischees. Anspielungen (z. B. Ghibli bei Tieren in Japan) bleiben leise.
 
@@ -111,6 +111,7 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Das Schema dazu ste
 |---|---|---|
 | `ownLook` | freiwillig | Eigene Farben; außer in Süddeutschland immer `true` |
 | `style` | ja, darf erben | Stil des Pakets |
+| `farben` | ja, eigener Wert | Regionspalette: 8 bis 12 Namen aus dem Farbtopf (`STYLE.topf`), Rollen, Hintergrund, Oberfläche, abstrakter Modus und je 6 Kleiderfarben |
 | `ground` | ja, eigener Wert | Erde, Wege, Bodenfarbe je Jahreszeit |
 | `scene` | ja, eigener Wert | Himmel, Licht, Horizont |
 | `props` | ja, eigener Wert | Farben fester Gegenstände |

@@ -8,11 +8,11 @@ const CHR = {
   hairC: CHRC.hairC,
   beard: ['keiner', 'stoppel', 'schnurrbart', 'spitzbart', 'vollbart'],
   glasses: ['keine', 'rund', 'eckig', 'sonnenbrille'],
-  top: CHRC.top,
+  top: kleidFarben('top', CHRC.top),
   topArt: ['tee', 'hemd', 'pulli', 'jacke'],
   pattern: ['uni', 'streifen', 'karo'],
-  pants: ['hose', 'latz', 'shorts', 'rock'], pantsC: CHRC.pantsC,
-  boots: CHRC.boots,
+  pants: ['hose', 'latz', 'shorts', 'rock'], pantsC: kleidFarben('pantsC', CHRC.pantsC),
+  boots: kleidFarben('boots', CHRC.boots),
   bootArt: ['stiefel', 'sandale', 'gummi'],
   hat: ['keiner', 'stroh', 'muetze', 'sonne', 'kranz', 'kappe', 'basecap', 'basken', 'fischer'],
   extra: ['keins', 'sommersprossen', 'brille', 'halstuch', 'guertel']
@@ -156,3 +156,5 @@ let cutVer = 0;
 const isCozy = () => st.mode === 'cozy'; // Ansicht: welcher Modus gerade gezeigt wird
 const tod = () => (st.year === NOWY ? TODAY : 0);
 const isFut = (d) => st.year > NOWY || (st.year === NOWY && d > TODAY);
+// Halsbänder von Hund und eigener Katze tragen die Farbe des Oberteils (R2-2.1)
+const halsband = () => CHR.top[(typeof chrNow === 'function' ? chrNow() : st.chr || CHR0).top] || CHR.top[0];

@@ -87,6 +87,19 @@ REGDEF.lig = (S) => ({
   },
   style: 'papier',
   // Kein Rasen in Ligurien: trockene Mittelmeer-Erde mit Kalkstein-Schotter und flachen Naturstein-Trittplatten
+  // Farben (Etappe F3): Kalk, Terrakotta, Olive und Meer
+  farben: {
+    liste: ['papier', 'tinte', 'schiefer', 'sand', 'lehm', 'holz', 'terrakotta', 'ocker', 'oliv', 'waldgruen', 'meer'],
+    rollen: { 'Laub LaubD': 'waldgruen', 'LaubL LaubJung Oliv Teal': 'oliv' },
+    horizont: 'meer',
+    abstrakt: { farben: ['papier', 'tinte', 'terrakotta', 'oliv', 'ocker', 'meer'], rasen: 'ocker', horizont: 'meer' },
+    ui: { ton: 'meer', akzent: 'terrakotta', gut: 'oliv', gold: 'ocker', wasser: 'meer' },
+    kleid: {
+      top: ['terrakotta', 'oliv', 'meer', 'ocker', 'lehm', 'papier'],
+      pantsC: ['meer', 'tinte', 'oliv', 'holz', 'sand', 'schiefer'],
+      boots: ['oliv', 'ocker', 'holz', 'tinte', 'terrakotta', 'sand'],
+    },
+  },
   ground: { soil: ['#8c5432', '#8c5432'], path: '#9a9690', lawn: { win: '#9a9690', spr: '#dba074', sum: '#dba074', dry: '#d9ccb0', aut: '#dba074', side: '#9a9690' } },
   // Minimaler flacher Zwei-Farben-Horizont (Himmel & Erde)
   scene: {
@@ -97,7 +110,7 @@ REGDEF.lig = (S) => ({
     wallStones: ['#d9ccb0', '#d9ccb0', '#d9ccb0', '#dba074', '#d9ccb0', '#dba074'],
     wallBase: '#9a9690',
     slabBot: '#8c5432',
-    treeLeaf: '#3d862c',
+    treeLeaf: '#8b9440',
     compostWall: '#9a9690',
     compostTop: '#8c5432',
     barrel: '#b8784e',

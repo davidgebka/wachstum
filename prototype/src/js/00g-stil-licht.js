@@ -50,7 +50,7 @@ STYLE.papierTex = () => {
   }
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; return t;
 };
-const NACH_KOPF = 'uniform float uKorn,uKornPx,uKornArt,uStufen,uStufenTief,uSonneAn,uBasic,uUeber,uUeberS,uUeberSch,uWetterSh;\nuniform sampler2D uKornTex;\nuniform vec3 uSchattenTon,uLichtTon,uUeberF,uLit,uSonne;\nvarying vec3 vNW;\nfloat h12(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}\nfloat kornW(vec2 q){return uKornArt>.5?(texture2D(uKornTex,q/192.).r-.5)*2.:(h12(floor(q/uKornPx))-.5);}\n';
+const NACH_KOPF = 'uniform float uKorn,uKornPx,uKornArt,uStufen,uStufenTief,uSonneAn,uBasic,uUeber,uUeberS,uUeberSch,uWetterSh;\nuniform sampler2D uKornTex;\nuniform vec3 uSchattenTon,uLichtTon,uUeberF,uLit,uSonne,uTag;\nuniform vec4 uJahr;\nvarying vec3 vNW;\nfloat h12(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}\nfloat kornW(vec2 q){return uKornArt>.5?(texture2D(uKornTex,q/192.).r-.5)*2.:(h12(floor(q/uKornPx))-.5);}\n';
 // Tafeln: Licht ohne Normale. Die Tafel hat eine feste Normale nach oben: Helligkeit und Farbton folgen Tag, Abend und Nacht,
 // damit 2D-Figuren/Pflanzen/Tiere im Mondlicht eingebettet sind statt unnatürlich zu leuchten.
 const BRETT_VKOPF = 'varying vec4 vBrettSh;\nuniform mat4 uShMat;\nuniform vec3 uBrettOff;\n';
@@ -80,6 +80,7 @@ if (uSonneAn > .5) {
     c = mix(dc * uSchattenTon * lit, dc * uLichtTon * lit, mix(1. - uBrettP.y * uWetterSh, 1., brettSm())) * mix(1., mix(uStufenTief, 1., fq), uBrettP.x);
   }
 }
+if (uSonneAn > .5) c = mix(c, uJahr.rgb * uLit, uJahr.a) + uTag;
 c += kornW(q) * uKorn;
 gl_FragColor.rgb = c;
 #include <fog_fragment>`;
@@ -98,6 +99,7 @@ if (uBasic < .5 && uSonneAn > .5) {
     c = mix(dc * uSchattenTon * uLit, dc * uLichtTon * uLit, mix(1., sm, uWetterSh)) * mix(uStufenTief, 1., fq);
   }
 }
+if (uBasic < .5 && uSonneAn > .5) c = mix(c, uJahr.rgb * uLit, uJahr.a) + uTag;
 c += kornW(q) * uKorn;
 gl_FragColor.rgb = c;
 #include <fog_fragment>`;
@@ -110,7 +112,7 @@ STYLE.nachAn = function (R, nc) {
   const U = this.nachU = {
     uKorn: { value: nc.korn }, uKornPx: { value: nc.kornPx * R.getPixelRatio() }, uKornArt: { value: nc.kornArt === 'papier' ? 1 : 0 }, uKornTex: { value: this.papierTex() },
     uStufen: { value: nc.stufen }, uStufenTief: { value: nc.stufenTief }, uSonneAn: { value: nc.sonnenFlaeche ? 1 : 0 },
-    uUeber: { value: nc.ueberdruck ? 1 : 0 }, uUeberF: { value: new THREE.Vector3(...uf) }, uUeberS: { value: nc.ueberdruckStaerke }, uUeberSch: { value: nc.ueberdruckSchwelle }, uWetterSh: { value: 1 },
+    uUeber: { value: nc.ueberdruck ? 1 : 0 }, uUeberF: { value: new THREE.Vector3(...uf) }, uUeberS: { value: nc.ueberdruckStaerke }, uUeberSch: { value: nc.ueberdruckSchwelle }, uWetterSh: { value: 1 }, uJahr: { value: new THREE.Vector4(1, 1, 1, 0) }, uTag: { value: new THREE.Vector3() }, // Überdruck Jahreszeit und Tageszeit (jahrTick in 60-szene.js)
     uSchattenTon: { value: new THREE.Vector3(...nc.schattenTon) }, uLichtTon: { value: new THREE.Vector3(...nc.lichtTon) }, uLit: { value: new THREE.Vector3(1, 1, 1) }, uSonne: { value: new THREE.Vector3(0, 1, 0) },
     // Tafeln: Schattenkarte lesen (Matrix und Karte setzt karteAn / karteTick), Versatz zur Sonne, Anteile von Stufen, Schatten, Mindesthelle
     uShMat: { value: new THREE.Matrix4() }, uShMap: { value: null }, uShAn: { value: 0 }, uShPx: { value: 1.5 / 2048 }, uShBias: { value: -0.002 }, uBrettOff: { value: new THREE.Vector3() },

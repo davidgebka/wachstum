@@ -44,7 +44,7 @@ const tutShow = () => {
 const tutNext = () => {
   if (st.tut == null) return;
   const i = st.tut.i + 1; if (i >= TUT.length) { tutEnd(true); return; }
-  st.tut = tutAt(i, st.tut.v); tutB = null; tutTxt = '';
+  st.tut = tutAt(i, st.tut.v); tutB = Object.assign({ i }, tutNow()); tutTxt = ''; // Anfang sofort merken, sonst zählt ein schneller Handgriff nicht
   if (mq.matches) tab('plant');
   if (TUT[i].garten && st.lvl !== 'garden') goGarden(); // die Figur steht im Garten, nicht im Beetbild
   tutShow(); renderPanel(); save();

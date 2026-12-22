@@ -48,7 +48,7 @@ const rechner = (opt = {}) => {
     structuredClone, URL, URLSearchParams, TextEncoder, TextDecoder, Blob,
     document: attrappe({ body: koerper, documentElement: knoten(), head: knoten(), hidden: false, cookie: '', activeElement: null, createElement: () => knoten(), createElementNS: () => knoten(), createTextNode: () => knoten(), createDocumentFragment: () => knoten(), getElementById: () => knoten(), querySelector: () => knoten(), querySelectorAll: () => [], addEventListener() {}, removeEventListener() {} }),
     navigator: { language: 'de', languages: ['de'], userAgent: 'node', maxTouchPoints: 0 }, location: { href: 'http://localhost/', search: '', hash: '', protocol: 'http:', hostname: 'localhost', pathname: '/', origin: 'http://localhost', reload() {} },
-    history: attrappe(), localStorage: speicher(opt.region ? { 'wachstum-profil': JSON.stringify({ v: 1, reg: opt.region, st: {} }) } : {}), sessionStorage: speicher({}),
+    history: attrappe(), localStorage: speicher(Object.assign(opt.region ? { 'wachstum-profil': JSON.stringify({ v: 1, reg: opt.region, st: {} }) } : {}, opt.speicher)), sessionStorage: speicher({}),
     innerWidth: 1280, innerHeight: 800, devicePixelRatio: 1, matchMedia: () => ({ matches: false, addEventListener() {}, addListener() {} }), getComputedStyle: () => attrappe({ getPropertyValue: () => '' }),
     requestAnimationFrame: () => 0, cancelAnimationFrame() {}, setTimeout: () => 0, clearTimeout() {}, setInterval: () => 0, clearInterval() {}, // Zeit läuft nur, wenn der Test sie stellt
     addEventListener() {}, removeEventListener() {}, dispatchEvent() {}, fetch: () => new Promise(() => {}),

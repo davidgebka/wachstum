@@ -144,3 +144,26 @@ STYLE.labor = {
     },
   },
 };
+
+// ---------- Farbtopf (Etappe F3) ----------
+// Der eine globale, begrenzte Topf: die 20 Töne von basis20 und vier weitere. Jede Region zieht daraus etwa 10 Farben (Feld „farben“ im Paket, 15b-regionspalette.js).
+STYLE.topf = {
+  papier: '#f5ebd2', sand: '#d9ccb0', schiefer: '#9a9690', kohle: '#2b2422', tinte: '#1c1716',
+  creme: '#fae0c8', stroh: '#f0c49b', lehm: '#dba074', bronze: '#b8784e', holz: '#8c5432', dunkelholz: '#543222',
+  terrakotta: '#d45c2a', zinnober: '#eb3626', altrosa: '#d98d96', ocker: '#f4c030',
+  maigruen: '#9ec466', blattgruen: '#6bb340', waldgruen: '#3d862c', schieferblau: '#3d6597', schnee: '#e8ecee',
+  oliv: '#8b9440', meer: '#6fb0b5', indigo: '#2a4468', kirschbluete: '#f0c9c6',
+};
+// Fehlt eine Topffarbe in der Region, springt die erste vorhandene aus dieser Reihe ein; sonst die nächstliegende.
+STYLE.topfErsatz = {
+  sand: 'papier', schiefer: 'sand papier', kohle: 'tinte', creme: 'papier', stroh: 'sand lehm papier', schnee: 'papier',
+  lehm: 'bronze holz dunkelholz terrakotta', bronze: 'holz dunkelholz lehm terrakotta tinte', holz: 'dunkelholz tinte', dunkelholz: 'holz tinte',
+  terrakotta: 'zinnober', zinnober: 'terrakotta', altrosa: 'kirschbluete lehm terrakotta', kirschbluete: 'altrosa lehm papier', ocker: 'lehm kirschbluete',
+  maigruen: 'oliv blattgruen waldgruen', blattgruen: 'maigruen oliv waldgruen', waldgruen: 'blattgruen oliv', oliv: 'waldgruen maigruen',
+  schieferblau: 'indigo meer', indigo: 'schieferblau meer tinte', meer: 'schieferblau indigo',
+};
+// Überdruck über alles (Etappe F3): Farbe und Deckkraft je Jahreszeit (Tag im Jahr, dazwischen fließend); Tageszeit wird addiert
+STYLE.ueberdruck = {
+  jahr: [[15, '#d5d8d8', 0.17], [115, '#cfe8a4', 0.12], [200, '#fbe88c', 0.12], [300, '#a39f98', 0.15]],
+  tief: [0.07, 0.03, 0], abend: [0, 0.008, 0.035],
+};

@@ -107,7 +107,7 @@ void main() {
   gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.);
 }`;
 const PB_FS = `#include <packing>
-uniform sampler2D uMap, uShMap, uKornTex; uniform float uGOp; uniform float uKorn, uKornPx, uKornArt, uStufen, uStufenTief, uSonneAn, uShAn, uShPx, uShBias, uUeber, uUeberS, uWetterSh; uniform vec3 uSchattenTon, uLichtTon, uUeberF, uLit, uSonne, uBrettP;
+uniform sampler2D uMap, uShMap, uKornTex; uniform float uGOp; uniform float uKorn, uKornPx, uKornArt, uStufen, uStufenTief, uSonneAn, uShAn, uShPx, uShBias, uUeber, uUeberS, uWetterSh; uniform vec3 uSchattenTon, uLichtTon, uUeberF, uLit, uSonne, uBrettP, uTag; uniform vec4 uJahr;
 varying vec2 vUv; varying float vOp; varying vec4 vSh; varying vec3 vTint; varying float vLit;
 float h12(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 float kornW(vec2 q) { return uKornArt > .5 ? (texture2D(uKornTex, q / 192.).r - .5) * 2. : (h12(floor(q / uKornPx)) - .5); }
@@ -134,6 +134,7 @@ void main() {
       c = mix(dc * uSchattenTon * lit, dc * uLichtTon * lit, mix(1. - uBrettP.y * uWetterSh, 1., mix(1., brettSm(), vLit))) * mix(1., mix(uStufenTief, 1., fq), uBrettP.x);
     }
   }
+  if (uSonneAn > .5) c = mix(c, uJahr.rgb * uLit, uJahr.a) + uTag;
   c += kornW(q) * uKorn;
   gl_FragColor = vec4(c, 1.);
 }`;

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ede5d4,#181a24);--panel:light-dark(#f7f2e7,#212432);--soft:light-dark(#e5dcc9,#2a2e3f);--line:light-dark(#cfc4ae,#3d4258);--frame:light-dark(#241e1c,#4a5068);--ink:light-dark(#1c1716,#f0e9db);--mute:light-dark(#5c524a,#b0a89a);--acc:#c84429;--acc-ink:light-dark(#a2321b,#ff9c7a);--ok:light-dark(#2e6d36,#78c47e);--warn:light-dark(#9a6914,#e5c064);--scene:light-dark(#ede5d4,#181a24);--harv:light-dark(#2e6d36,#78c47e);--sh:light-dark(rgba(28,23,22,.16),rgba(0,0,0,.35))}
+:root{color-scheme:light dark;--on-ok:light-dark(#fff,#1c1716);--gold:#f4c030;--on-gold:#1c1716;--wa:light-dark(#2f6f9c,#86bfe6);--on-wa:light-dark(#fff,#1c1716);--tg:light-dark(#eef6e4,#26301f);--tw:light-dark(#fbf3e4,#2f2a22);--ta:light-dark(#fff1ea,#3a2a24);--bg:light-dark(#ede5d4,#181a24);--panel:light-dark(#f7f2e7,#212432);--soft:light-dark(#e5dcc9,#2a2e3f);--line:light-dark(#cfc4ae,#3d4258);--frame:light-dark(#241e1c,#4a5068);--ink:light-dark(#1c1716,#f0e9db);--mute:light-dark(#5c524a,#b0a89a);--acc:#c84429;--acc-ink:light-dark(#a2321b,#ff9c7a);--ok:light-dark(#2e6d36,#78c47e);--warn:light-dark(#9a6914,#e5c064);--scene:light-dark(#ede5d4,#181a24);--harv:light-dark(#2e6d36,#78c47e);--sh:light-dark(rgba(28,23,22,.16),rgba(0,0,0,.35))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
@@ -19,14 +19,14 @@ button:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid var
 #stage{position:relative;overflow:hidden;background:var(--scene);touch-action:none}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 .top{position:absolute;left:16px;top:10px;right:150px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;pointer-events:none}
-.top h1,.top .sub,.crumbs{text-shadow:1px 1px 0 var(--bg),-1px -1px 0 var(--bg),1px -1px 0 var(--bg),-1px 1px 0 var(--bg)}
-.crumbs{display:flex;align-items:center;gap:2px;font-size:13px;font-weight:700;color:var(--mute);pointer-events:auto;flex-wrap:wrap;margin:0 0 -4px -6px}
-.crumbs button{border:0;background:none;padding:0 6px;min-height:32px;font-weight:800;color:var(--acc-ink);border-radius:8px}
+.top h1,.top .sub,.crumbs{text-shadow:1px 1px 0 var(--scene),-1px -1px 0 var(--scene),1px -1px 0 var(--scene),-1px 1px 0 var(--scene)}
+.crumbs{display:flex;align-items:center;gap:2px;font-size:13px;font-weight:700;color:var(--mute-s,var(--mute));pointer-events:auto;flex-wrap:wrap;margin:0 0 -4px -6px}
+.crumbs button{border:0;background:none;padding:0 6px;min-height:32px;font-weight:800;color:var(--acc-s,var(--acc-ink));border-radius:8px}
 .crumbs i{font-style:normal;opacity:.6}
 #backG{pointer-events:auto;height:38px;border-radius:19px;border:1.5px solid var(--frame);background:var(--ink);color:var(--bg);font-weight:800;font-size:14px;padding:0 16px;box-shadow:2px 2px 0 var(--sh);margin-bottom:2px}#backG[hidden]{display:none}body.guiding #backG{display:none}.crumbs span{padding:0 6px}
 .top h1{margin:0;font-size:23px;line-height:1.08;font-weight:800;letter-spacing:-.4px}
-.top .sub{font-size:13.5px;color:var(--mute);font-weight:600}
-#badge{background:#f4c030;color:#2c1d05;border:1.5px solid var(--frame);font-size:12px;font-weight:800;padding:2px 10px;border-radius:12px;display:none;text-shadow:none;box-shadow:2px 2px 0 var(--sh)}
+.top .sub{font-size:13.5px;color:var(--mute-s,var(--mute));font-weight:600}
+#badge{background:var(--gold);color:var(--on-gold);border:1.5px solid var(--frame);font-size:12px;font-weight:800;padding:2px 10px;border-radius:12px;display:none;text-shadow:none;box-shadow:2px 2px 0 var(--sh)}
 .chips{display:flex;gap:6px;flex-wrap:wrap;pointer-events:auto}
 .chip{height:36px;padding:0 13px;border-radius:18px;border:1.5px solid var(--frame);background:var(--panel);font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:6px;box-shadow:2px 2px 0 var(--sh)}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:none}
@@ -56,11 +56,11 @@ button:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid var
 .cand .good{color:var(--ok)}.cand .bad{color:var(--acc-ink)}
 .edit{border:1.5px dashed var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
 .water{background:var(--soft);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:13.5px}
-.tankbar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.tankbar i{display:block;height:100%;background:#4f8fb8;border-radius:5px}
+.tankbar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.tankbar i{display:block;height:100%;background:var(--wa);border-radius:5px}
 .switch{margin:4px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;border:0;background:none;padding:0;min-height:40px;font-weight:700;text-align:left}
 .switch i{width:44px;height:26px;border-radius:13px;background:var(--line);position:relative;flex:none;transition:background .2s}
 .switch i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:10px;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
-.switch[aria-pressed=true] i{background:#4f8fb8}.switch[aria-pressed=true] i::after{left:21px}
+.switch[aria-pressed=true] i{background:var(--ok)}.switch[aria-pressed=true] i::after{left:21px}
 dialog#away{border:2px solid var(--frame);border-radius:18px;padding:0;max-width:min(460px,calc(100vw - 24px));width:100%;background:var(--panel);color:var(--ink);box-shadow:5px 5px 0 var(--sh)}
 /* Grasschnitt: diese Wahl gilt, wenn niemand antwortet */
 .grassPick button.best{border-color:var(--acc);border-width:2px}
@@ -77,7 +77,7 @@ dialog#away[open]{position:fixed;inset:auto auto 84px 16px;margin:0;z-index:25;w
 .plan span{background:var(--soft);border-radius:10px;padding:2px 4px 2px 9px;display:inline-flex;align-items:center;gap:2px;font-weight:700}
 .plan span button{border:0;background:none;width:28px;height:28px;border-radius:8px;font-weight:800;color:var(--mute)}
 #sunBar label{font-size:13px;font-weight:700;white-space:nowrap}
-#sunBar input{flex:1;accent-color:#e9a91c;height:30px}
+#sunBar input{flex:1;accent-color:var(--gold);height:30px}
 #sunT{font-variant-numeric:tabular-nums;font-weight:800;width:44px;text-align:right}
 #strip{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px;overflow-x:auto;padding:8px;background:color-mix(in srgb,var(--panel) 94%,transparent);border:1.5px solid var(--frame);border-radius:14px;scrollbar-width:thin;box-shadow:3px 3px 0 var(--sh)}
 #strip .lbl{flex:none;writing-mode:vertical-rl;transform:rotate(180deg);font-size:11.5px;font-weight:800;color:var(--mute);text-align:center;letter-spacing:.3px}
@@ -123,7 +123,7 @@ body.cozy #czTools{display:flex;position:absolute;left:12px;bottom:14px;gap:8px;
 #czTools button[aria-pressed=true]{border:3px solid var(--acc)}
 #toolGhost{position:fixed;left:0;top:0;pointer-events:none;transform:translate(-50%,-75%) rotate(-18deg);z-index:40}
 #toolGhost svg{width:52px;height:52px;filter:drop-shadow(2px 3px 0 rgba(28,23,22,.28))}
-.bedLbl.drop{background:#3f7fae;color:#fff;border-color:#1c1716}.bedLbl.drop small{color:#e6f0f8}
+.bedLbl.drop{background:var(--wa);color:var(--on-wa);border-color:var(--frame)}.bedLbl.drop small{color:inherit}
 body.cozy #czKorb{display:flex;align-items:center;gap:6px;position:absolute;right:12px;bottom:14px;z-index:2;height:50px;padding:0 16px 0 10px;border-radius:25px;border:1.5px solid var(--frame);background:var(--panel);font-weight:800;font-size:15px;box-shadow:2px 3px 0 var(--sh)}
 body.cozy #czVogel{display:flex;align-items:center;gap:4px;position:absolute;right:12px;bottom:72px;z-index:2;height:44px;padding:0 12px 0 8px;border-radius:22px;border:1.5px solid var(--frame);background:var(--panel);color:var(--ink);font:inherit;font-weight:800;font-size:14px;box-shadow:2px 3px 0 var(--sh)}
 #czVogel svg{width:30px;height:26px}
@@ -134,13 +134,13 @@ body.cozy #czVogel{display:flex;align-items:center;gap:4px;position:absolute;rig
 .fly{position:absolute;width:15px;height:15px;border-radius:50%;pointer-events:none;z-index:3;box-shadow:inset -3px -3px 0 rgba(0,0,0,.16),1px 1px 0 var(--sh)}
 .czWhy{flex:none;width:32px;height:32px;border-radius:16px;border:1.5px solid var(--frame);background:var(--panel);font-weight:800;font-size:15px;color:var(--mute);padding:0}
 .czWhy[aria-expanded=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.czCard small.czNew{color:light-dark(#8a4a2a,#e8b090);font-size:11.5px;line-height:1.3}.czNew b{color:var(--acc-ink)}
-.pkR{font-size:11px;color:#b5552f;font-weight:800}
+.czCard small.czNew{color:var(--acc-ink);font-size:11.5px;line-height:1.3}.czNew b{color:var(--acc-ink)}
+.pkR{font-size:11px;color:var(--acc-ink);font-weight:800}
 .czQ li.yes i{border:0;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 6.5' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
 .czQ li.yes b{color:var(--mute)}
 .rcps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .rcp{border:1.5px dashed var(--line);border-radius:14px;padding:8px 10px;display:flex;flex-direction:column;gap:4px}
-.rcp.yes{border:1.5px solid var(--ok);background:light-dark(#eef6ea,#22301f)}
+.rcp.yes{border:1.5px solid var(--ok);background:var(--tg)}
 .rcp b{font-size:13.5px}.rcp span{display:flex;flex-wrap:wrap;gap:4px}
 .rcp em{font-style:normal;font-size:11.5px;font-weight:700;padding:1px 7px 1px 5px;border-radius:9px;background:var(--soft);color:var(--mute);display:inline-flex;align-items:center;gap:4px}
 .rcp em::before{content:"";width:8px;height:8px;border-radius:4px;background:var(--c);opacity:.45}
@@ -151,7 +151,7 @@ body.cozy #czVogel{display:flex;align-items:center;gap:4px;position:absolute;rig
 body.cozy #czNav2{display:flex;flex-direction:column;position:absolute;right:12px;top:64px;gap:6px;align-items:flex-end;z-index:3}
 #czNav2 button{height:38px;border-radius:19px;border:1.5px solid var(--frame);background:var(--panel);display:flex;align-items:center;gap:6px;padding:0 12px 0 10px;font:inherit;font-size:13px;font-weight:700;color:inherit;box-shadow:2px 2px 0 var(--sh)}
 #czNav2 svg{width:18px;height:18px;flex:none}
-#czNav2 button[aria-pressed="true"]{background:var(--ok);color:#fff;border-color:var(--frame);box-shadow:none}
+#czNav2 button[aria-pressed="true"]{background:var(--ok);color:var(--on-ok);border-color:var(--frame);box-shadow:none}
 #czNav2 #czEve[aria-pressed="true"]{background:var(--ink);color:#ffe57f}
 body.cozy #czSndPop:not([hidden]){display:grid;position:absolute;right:12px;top:198px;width:220px;gap:8px;padding:12px 14px;background:var(--panel);border:1.5px solid var(--frame);border-radius:14px;box-shadow:3px 3px 0 var(--sh);z-index:7}
 #czSndPop .sndRow{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:8px}
@@ -159,7 +159,7 @@ body.cozy #czSndPop:not([hidden]){display:grid;position:absolute;right:12px;top:
 #czSndPop input[type=range]{width:100%}
 
 @media (max-width:700px){#czNav2 span{display:none}#czNav2 button{width:38px;padding:0;justify-content:center}body.cozy #czNav2{top:62px}body.cozy #czSndPop:not([hidden]){top:62px;right:58px}}
-.czCard.mow{background:light-dark(#eef1dc,#283120)}
+.czCard.mow{background:var(--tg)}
 
 body.cozy #czNav{display:flex;position:absolute;right:12px;top:10px;gap:6px;z-index:3}
 #czNav button{width:46px;height:46px;border-radius:23px;border:1.5px solid var(--frame);background:var(--panel);display:grid;place-items:center;padding:0;box-shadow:2px 2px 0 var(--sh)}
@@ -175,11 +175,11 @@ body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
 .czLupe{width:44px;height:44px;border-radius:22px;border:1.5px solid var(--line);background:var(--panel);display:grid;place-items:center;padding:0;flex:none}
 .czLupe[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .czCards{display:flex;flex-direction:column;gap:7px}
-.czCard,.czCalm{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;background:light-dark(#fbf3e4,#2f2a22);border:1.5px solid var(--line);border-radius:14px;padding:8px 10px;box-shadow:2px 2px 0 var(--sh)}
-.czRund{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 6px;padding:7px 10px;border-radius:14px;border:1.5px dashed var(--ok);background:light-dark(#eef6ee,#22302a);color:var(--ink);font-weight:800;font-size:14px;text-align:left;cursor:pointer}.czRund small{display:block;font-size:12px;font-weight:700;color:var(--mute)}.czRund:hover{background:light-dark(#e2f0e2,#29392f)}
-.czCard.wish{background:light-dark(#eef6e4,#26301f)}.czWishL{margin-top:8px}.czAlt{margin-top:8px;white-space:normal;height:auto;min-height:38px;padding:6px 14px;text-align:left;line-height:1.3}
+.czCard,.czCalm{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;background:var(--tw);border:1.5px solid var(--line);border-radius:14px;padding:8px 10px;box-shadow:2px 2px 0 var(--sh)}
+.czRund{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 6px;padding:7px 10px;border-radius:14px;border:1.5px dashed var(--ok);background:var(--tg);color:var(--ink);font-weight:800;font-size:14px;text-align:left;cursor:pointer}.czRund small{display:block;font-size:12px;font-weight:700;color:var(--mute)}.czRund:hover{background:var(--soft)}
+.czCard.wish{background:var(--tg)}.czWishL{margin-top:8px}.czAlt{margin-top:8px;white-space:normal;height:auto;min-height:38px;padding:6px 14px;text-align:left;line-height:1.3}
 .wishes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 12px}
-.wishB{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 10px 9px;border-radius:14px;border:2px solid var(--line);background:light-dark(#fbf3e4,#2f2a22);color:var(--ink);text-align:left;cursor:pointer;overflow:hidden}
+.wishB{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 10px 9px;border-radius:14px;border:2px solid var(--line);background:var(--tw);color:var(--ink);text-align:left;cursor:pointer;overflow:hidden}
 .wishB i{position:absolute;left:0;right:0;top:0;height:6px;background:var(--c)}.wishB b{font-size:14px}.wishB small{font-size:11.5px;color:var(--mute);font-weight:700}
 .wishB[aria-pressed=true]{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok) inset}.wishB[aria-pressed=true] b::after{content:" ✓";color:var(--ok)}
 @media (max-width:600px){.wishes{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -187,9 +187,9 @@ body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
 .czCard>button:first-of-type{margin-left:auto}
 .czCard small,.czPlant small,.pk small,.czPantry small{display:block;font-weight:600;font-size:11.5px;color:var(--mute);margin-top:2px}
 .czIco{flex:none;display:flex}
-.czGo,.czBig{height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--frame);background:var(--ok);color:#fff;font-weight:800;font-size:13.5px;flex:none;box-shadow:2px 2px 0 var(--sh)}
-.czGo.pickb,.czBig.pickb{background:#d9773a}.czBig.pickb{display:inline-flex;align-items:center;gap:8px;height:52px;font-size:15.5px;padding:0 20px 0 12px;max-width:100%}.czBig.pickb svg{flex:none}
-.czCard.year{background:light-dark(#f6e6d6,#3a2c22)}.czCard.year .czIco svg{width:34px;height:30px}
+.czGo,.czBig{height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--frame);background:var(--ok);color:var(--on-ok);font-weight:800;font-size:13.5px;flex:none;box-shadow:2px 2px 0 var(--sh)}
+.czGo.pickb,.czBig.pickb{background:var(--acc);color:#fff}.czBig.pickb{display:inline-flex;align-items:center;gap:8px;height:52px;font-size:15.5px;padding:0 20px 0 12px;max-width:100%}.czBig.pickb svg{flex:none}
+.czCard.year{background:var(--tw)}.czCard.year .czIco svg{width:34px;height:30px}
 .czTip{display:block;font-size:13px;font-weight:800;margin-top:2px}
 .czStores{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;font-weight:700;color:var(--mute)}.czStores span{display:inline-flex;align-items:center;gap:6px}
 .czStores .ico{width:12px;height:16px;border-radius:4px;background:#3f6f7a;display:inline-block}.czStores .ico.heap{background:#6b4a2a;border-radius:6px 6px 3px 3px;width:16px;height:12px}
@@ -244,9 +244,9 @@ body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
 #chrPrev{width:200px;height:240px}
 #shedPrev{width:250px;height:220px;max-width:100%}
 .upRow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;background:var(--soft);border-radius:14px;padding:8px 10px;margin:6px 0}
-.upRow span{display:block;font-size:.82em;opacity:.75;margin-top:2px}.upRow small{font-size:.75em;color:#4a7a3a;font-weight:700}
+.upRow span{display:block;font-size:.82em;opacity:.75;margin-top:2px}.upRow small{font-size:.75em;color:var(--ok);font-weight:700}
 .bSteps{margin:4px 0 6px 1.2em;padding:0;font-size:.88em}.bSteps small{opacity:.65}
-.bNow{background:#fff4dc;border-radius:12px;padding:8px 10px}
+.bNow{background:var(--tw);border-radius:12px;padding:8px 10px}
 #bgHills{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 #rainWash{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(rgba(116,128,142,.28) 0%,rgba(146,154,160,.16) 55%,rgba(166,170,172,.08) 100%);z-index:0}
 #eveSky{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(#1b2240 0%,#3a3d6b 38%,#8a5b6a 76%,#db986f 100%);z-index:0}
@@ -255,7 +255,7 @@ body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
 #eveBtn{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:5}
 .pwrTop{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 8px}.pwrTop div{background:var(--soft);border-radius:14px;padding:8px 10px;display:flex;flex-direction:column}.pwrTop b{font-size:18px}.pwrTop span{font-size:12px;color:var(--mute)}
 .pwrChart{width:100%;max-width:360px;display:block;margin:6px 0 0}.pwrLeg{font-size:12px;color:var(--mute);display:flex;gap:6px;align-items:center;margin-bottom:6px}.pwrLeg i{width:10px;height:10px;border-radius:3px;display:inline-block}
-.pwrList{display:flex;flex-direction:column;gap:6px}.pwrRow{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;background:var(--soft);border-radius:14px;padding:6px 8px}.pwrRow.short{box-shadow:inset 0 0 0 2px #d98a3a}
+.pwrList{display:flex;flex-direction:column;gap:6px}.pwrRow{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;background:var(--soft);border-radius:14px;padding:6px 8px}.pwrRow.short{box-shadow:inset 0 0 0 2px var(--warn)}
 .pwrOrd{display:flex;flex-direction:column;gap:2px}.pwrOrd button{border:0;background:var(--panel);border-radius:8px;width:30px;height:24px;font-size:11px;color:var(--ink)}.pwrOrd button:disabled{opacity:.35}
 .pwrTx{display:flex;flex-direction:column;gap:1px;min-width:0}.pwrTx small{font-weight:700;color:var(--mute)}.pwrTx span{font-size:12.5px;color:var(--mute)}
 .chrBtns{display:flex;gap:6px}.chrBtns .btn{height:40px}
@@ -298,7 +298,7 @@ dialog#dlg.wide{max-width:min(720px,calc(100vw - 24px))}
 @keyframes fxUp{0%{opacity:0;transform:translate(-50%,-60%) scale(.6)}20%{opacity:1;transform:translate(-50%,-110%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-260%) scale(1)}}
 @media (prefers-reduced-motion:reduce){.fx{animation-duration:.01s}}
 #bubble p{margin:0;font-weight:700;font-size:13.5px;line-height:1.3}
-#bubble button{height:38px;padding:0 14px;border-radius:19px;border:0;background:var(--ok);color:#fff;font-weight:800;flex:none}
+#bubble button{height:38px;padding:0 14px;border-radius:19px;border:0;background:var(--ok);color:var(--on-ok);font-weight:800;flex:none}
 .dsMenu h3{margin:14px 0 6px;font-size:14px}.dsPalGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px;margin:4px 0 8px}.dsPalBtn{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:62px;padding:8px 10px;border-radius:12px;border:1.5px solid var(--frame);background:var(--panel);color:var(--ink);font-weight:800;font-size:12.5px;text-align:left;box-shadow:2px 2px 0 var(--sh)}.dsPalBtn[aria-pressed=true]{border:2.5px solid var(--acc);background:var(--soft);box-shadow:none}.dsSw{display:flex;gap:4px}.dsSw i{width:16px;height:16px;border-radius:50%;border:1px solid var(--frame);display:block}.dsHint{font-size:12.5px;color:var(--mute);font-weight:600;margin:6px 0}
 .dsEditGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px;margin:6px 0 10px}
 .dsEditSw{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px;border:1.5px solid var(--line);border-radius:10px;background:var(--soft);cursor:pointer;font-size:10.5px;font-weight:700;color:var(--mute)}
@@ -318,7 +318,7 @@ h3{margin:4px 0 0;font-size:14px;font-weight:800}
 .m{background:var(--soft);border-radius:12px;padding:8px 11px}
 .m span{display:block;font-size:12.5px;color:var(--mute);font-weight:600}
 .m b{font-size:17px;font-weight:800}
-.act{display:flex;align-items:center;gap:10px;background:light-dark(#fff1ea,#3a2a24);border-radius:14px;padding:10px 12px}
+.act{display:flex;align-items:center;gap:10px;background:var(--ta);border-radius:14px;padding:10px 12px}
 .act p{margin:0;flex:1;font-size:14px;line-height:1.35}
 .btn{height:44px;padding:0 16px;border-radius:22px;border:none;background:var(--acc);color:#fff;font-weight:800;font-size:14px;white-space:nowrap}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
@@ -345,7 +345,7 @@ h3{margin:4px 0 0;font-size:14px;font-weight:800}
 .tick[aria-pressed=true]::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
 .fc{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:4px 0 10px}
 .fc div{background:var(--soft);border-radius:10px;padding:5px 2px;text-align:center;font-size:11.5px;line-height:1.3}
-.fc b{display:block;font-size:11px;color:var(--mute)}.fc svg{display:block;margin:2px auto}.fc .fr{color:#3a78c2;font-weight:800}
+.fc b{display:block;font-size:11px;color:var(--mute)}.fc svg{display:block;margin:2px auto}.fc .fr{color:var(--wa);font-weight:800}
 .fc .rn{color:var(--mute)}
 .shop{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0}.shop th{text-align:left;font-size:11px;color:var(--mute);font-weight:800;padding:4px 6px;border-bottom:1px solid var(--line)}
 .shop td{padding:6px;border-bottom:1px solid var(--line);vertical-align:top}.shop td i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}.shop tr.on td{background:var(--soft);font-weight:700}
@@ -432,11 +432,11 @@ table.cmp td+td,table.cmp th+th{text-align:right;font-variant-numeric:tabular-nu
 #tourNext{background:var(--acc)!important;color:#fff;border-color:var(--acc)!important}
 #brushBar{position:absolute;left:50%;top:auto;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border:1.5px solid var(--frame);border-radius:22px;padding:4px 4px 4px 16px;display:none;align-items:center;gap:10px;font-weight:800;font-size:13.5px;z-index:4;white-space:nowrap;max-width:calc(100% - 24px);box-shadow:3px 3px 0 var(--sh)}
 #brushBar span,#placeBar span{overflow:hidden;text-overflow:ellipsis}
-#placeBar{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border:1.5px solid var(--frame);border-radius:22px;padding:4px 4px 4px 16px;display:none;align-items:center;gap:10px;font-weight:800;font-size:13.5px;z-index:5;white-space:nowrap;max-width:calc(100% - 24px);box-shadow:3px 3px 0 var(--sh)}#placeBar button{height:38px;border-radius:19px;border:0;background:var(--bg);color:var(--ink);font-weight:800;padding:0 14px;flex:none}#placeBar #placeGo{background:#3f9a6a;color:#fff}#placeBar button[hidden]{display:none}body.cozy #placeBar{bottom:92px}.czTreeAdd{margin-top:8px;width:100%}
+#placeBar{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border:1.5px solid var(--frame);border-radius:22px;padding:4px 4px 4px 16px;display:none;align-items:center;gap:10px;font-weight:800;font-size:13.5px;z-index:5;white-space:nowrap;max-width:calc(100% - 24px);box-shadow:3px 3px 0 var(--sh)}#placeBar button{height:38px;border-radius:19px;border:0;background:var(--bg);color:var(--ink);font-weight:800;padding:0 14px;flex:none}#placeBar #placeGo{background:var(--ok);color:var(--on-ok)}#placeBar button[hidden]{display:none}body.cozy #placeBar{bottom:92px}.czTreeAdd{margin-top:8px;width:100%}
 #brushBar button{height:38px;border-radius:19px;border:0;background:var(--bg);color:var(--ink);font-weight:800;padding:0 14px;flex:none}
 body.cozy #brushBar{bottom:92px}
 #seedSheet{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:min(660px,calc(100% - 24px));max-height:min(56%,430px);overflow:auto;z-index:6;background:var(--panel);border:2px solid var(--frame);border-radius:16px;box-shadow:4px 4px 0 var(--sh);padding:4px 14px 14px;overscroll-behavior:contain}#seedSheet[hidden]{display:none}#seedSheet .pks{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.ssHead{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;background:var(--panel);z-index:1;padding-top:8px}.ssHead h3{margin:4px 0 8px}.ssHead h3 small{display:block;font-size:12px;font-weight:600;color:var(--mute);text-transform:none;letter-spacing:0}.ssX{width:36px;height:36px;border-radius:18px;border:1.5px solid var(--frame);background:var(--panel);font-size:20px;font-weight:700;flex:none}body.sheetOn #czTools,body.sheetOn #czKorb,body.sheetOn #czVogel{visibility:hidden}
-#objMenu{position:absolute;left:0;top:0;z-index:6;width:min(268px,calc(100% - 16px));max-height:min(65vh,460px);overflow:auto;overscroll-behavior:contain;background:var(--panel);border:1.5px solid var(--frame);border-radius:14px;padding:0 10px 10px;box-shadow:3px 3px 0 var(--sh);display:flex;flex-direction:column;gap:6px}#objMenu[hidden]{display:none}#objMenu p{margin:0;font-size:12.5px;font-weight:600;color:var(--mute);line-height:1.35}.omHead{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--panel);padding:8px 0 4px;z-index:1}.omHead b{font-size:15px}.omSec{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:6px 0 -2px}.omX{width:30px;height:30px;border-radius:15px;border:1.5px solid var(--frame);background:var(--panel);font-size:17px;font-weight:700}.omB{min-height:38px;border-radius:19px;border:1.5px solid var(--frame);background:var(--panel);font-weight:800;font-size:13px;text-align:left;padding:4px 14px;flex:none}.omB.need{background:var(--ok);border-color:var(--ok);color:#fff}.omB[disabled]{opacity:.45}
+#objMenu{position:absolute;left:0;top:0;z-index:6;width:min(268px,calc(100% - 16px));max-height:min(65vh,460px);overflow:auto;overscroll-behavior:contain;background:var(--panel);border:1.5px solid var(--frame);border-radius:14px;padding:0 10px 10px;box-shadow:3px 3px 0 var(--sh);display:flex;flex-direction:column;gap:6px}#objMenu[hidden]{display:none}#objMenu p{margin:0;font-size:12.5px;font-weight:600;color:var(--mute);line-height:1.35}.omHead{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--panel);padding:8px 0 4px;z-index:1}.omHead b{font-size:15px}.omSec{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:6px 0 -2px}.omX{width:30px;height:30px;border-radius:15px;border:1.5px solid var(--frame);background:var(--panel);font-size:17px;font-weight:700}.omB{min-height:38px;border-radius:19px;border:1.5px solid var(--frame);background:var(--panel);font-weight:800;font-size:13px;text-align:left;padding:4px 14px;flex:none}.omB.need{background:var(--ok);border-color:var(--ok);color:var(--on-ok)}.omB[disabled]{opacity:.45}
 .mehrGrp{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:10px 0 2px}.mehrGrp:first-child{margin-top:0}
 body.watch #czTools,body.watch #czKorb,body.watch #czVogel,body.watch #pausePill,body.watch #objMenu,body.watch #seedSheet{display:none!important}
 #pausePill{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:4;height:30px;border-radius:15px;border:1.5px solid var(--frame);background:var(--ink);color:var(--bg);font-weight:800;font-size:12px;padding:0 4px 0 11px;display:flex;align-items:center;gap:6px;box-shadow:2px 2px 0 var(--sh);opacity:.96}#pausePill[hidden]{display:none}#pausePill b{background:var(--bg);color:var(--ink);border-radius:12px;height:22px;display:flex;align-items:center;padding:0 9px;font-size:12px}
@@ -541,7 +541,7 @@ body.watch #czTools,body.watch #czKorb,body.watch #czVogel,body.watch #pausePill
 .dekoPlaced{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .nbTabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px;border-bottom:1.5px solid var(--line);padding-bottom:8px}
 .nbTabs button{min-height:38px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font-weight:600;font-size:13px;cursor:pointer}
-.nbTabs button[aria-selected=true]{background:#3f7a4d;color:#fff;border-color:#3f7a4d}
+.nbTabs button[aria-selected=true]{background:var(--ok);color:var(--on-ok);border-color:var(--ok)}
 .nbSub{display:block;font-size:12px;color:var(--muted);margin:-4px 0 6px}
 @media (max-width:820px){.nbTabs button{min-height:44px}.wkCard{min-height:56px}.dekoCard .btn{min-height:44px}}
 /* ---------- Reorganisation v2: 4-Tab-Seitenleiste, Bauen-Hub, aufgeräumte Bühne, ruhiger Zuschauen-Modus ---------- */
@@ -612,7 +612,7 @@ body.watch #czNav2{display:none!important}
 body.watch #watchPill{display:flex}
 @media (max-width:820px){body.watch #watchPill{top:auto;bottom:20px;right:50%;transform:translateX(50%)}body.watch #watchPill button,body.watch #watchPill span{height:44px}body.watch #czNav{top:10px;right:12px}}
 /* Bücher-Übersicht & Bauen-Einstieg */
-.bauBtn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--frame);background:light-dark(#eef6e4,#26301f);color:var(--ink);font-weight:800;font-size:14px;text-align:left;box-shadow:2px 2px 0 var(--sh)}
+.bauBtn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--frame);background:var(--tg);color:var(--ink);font-weight:800;font-size:14px;text-align:left;box-shadow:2px 2px 0 var(--sh)}
 .bauBtn small{display:block;font-size:12px;font-weight:600;color:var(--mute)}
 .bookGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .bookCard{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--panel);text-align:left;min-height:60px}
@@ -733,7 +733,7 @@ window.addEventListener('error', function (e) {
 <script>
 (() => {
 const $ = (s) => document.querySelector(s);
-const INFO = {"version": "0.32", "datum": "2026-12-22", "neu": ["Alles in echter Größe: Die Figur ist jetzt etwa 1,70 m groß, und Schuppen, Regentonne, Bank, Tisch, Werkbank und Terrasse passen dazu.", "Mehr Platz: Die Gärten sind auf etwa 14 × 9 m gewachsen. Dein gespeicherter Garten wächst beim ersten Laden mit, alles rückt auseinander. Beete, Bäume und Pflanzen bleiben, wie sie sind.", "Pflanzabstand: Für jede Pflanzung kannst du weit, normal oder eng wählen. Eng bringt mehr, wenn Kompost, Wasser und Schneckenschutz mithalten. Weit ist genügsamer.", "Hinsetzen sieht jetzt nach Sitzen aus: mit Knien, auf der Bank, dem Stuhl und auf dem Boden.", "Große Vögel wie Krähe, Elster und Möwe sind schlanker und haben echte Maße. Hunde gibt es nur noch in einer Größe.", "Die Startansicht schaut näher auf Beete und Schuppen."], "frueher": [{"version": "0.31", "datum": "2026-12-22", "neu": ["Unter der Haube: Für alle Regionen gilt jetzt ein gemeinsames Regelwerk. Es legt fest, was überall gleich ist und was jede Region selbst mitbringt. Neue Regionen werden damit automatisch auf Vollständigkeit geprüft.", "Rasen, Strom und Wasserhahn sind je Region ein- und ausschaltbar. An den bestehenden Gärten ändert sich dadurch nichts."]}, {"version": "0.30", "datum": "2026-12-22", "neu": ["Tiere in Bewegung: Der Hund steht erst auf, bevor er losläuft. Vögel fliegen um den Schuppen herum statt hindurch, und sie fliegen auf, wenn eine Katze nah kommt.", "Regen und Arbeit: neue Kapuze, die den ganzen Kopf umschließt. Schirm und Mäher liegen jetzt wirklich in der Hand, und die Figur schaut sich um, streckt sich, scharrt mit dem Fuß oder schaut aufs Handy.", "Schuppen: Das Baufenster schließt nach „Bauen“, das Gerüst passt zum geplanten Schuppen, die Erntekiste wandert beim Umsetzen mit, und keine Farbe steht mehr doppelt zur Wahl.", "Bänke und andere Ausstattung stehen nach dem Umsetzen fest auf dem Boden. Beim Aussuchen des Platzes siehst du das Stück selbst.", "Apfelschorf: Der Baum erklärt jetzt, was los ist, was heute hilft und was erst im Herbst oder Winter dran ist.", "Augen passen bei dunkler Haut zum Gesicht, und die Figur spricht in Ligurien und Japan auch bei Aufgaben, Bäumen und Haustieren die Landessprache."]}, {"version": "0.29", "datum": "2026-12-22", "neu": ["Pause mit Platz: Die Figur setzt sich jetzt wirklich auf Bank und Stuhl, schaut nach vorn und isst und trinkt wieder. Niemand läuft mehr durch die Bank.", "Werkzeuge behalten ihre Farbe: Gießkanne, Schlauch, Spaten, Gabel und Rechen sehen beim Tragen und beim Arbeiten gleich aus, in jeder Region.", "Der Garten zeigt sich beim Start von seiner besten Seite: freie Sicht auf die Beete statt über Haus und Schuppen. Drehen geht wie immer.", "Weniger Unterbrechungen: Der Bericht „Während du weg warst“ sperrt nichts mehr, und beim Grasschnitt wählt die Figur nach zwölf Sekunden selbst, wenn du nicht antwortest.", "Ligurien: Neue Gärten starten wieder. Gemäht wird dort nicht mehr, denn es gibt keinen Rasen, und die Zitrone blüht im April statt im Januar.", "Im Tutorial klappt „Vesper machen“ auch aus dem Beet heraus, und beim Zuschauen ist der richtige Knopf hervorgehoben.", "Planen: Rundgang, Wünsche und Rasen mähen sind wieder da."]}, {"version": "0.28", "datum": "2026-12-21", "neu": ["Neue spielbare Region — Etappe 6: Japan / Tōhoku (東北の畑)! Auf der Weltkarte spielbar mit eigenen Klimadaten (Morioka, Sendai, Yamagata), schneereichen Wintern, Tsuyu-Regenzeit und eigenem kompaktem Bergdorf-Startgarten mit Bambuszaun, Trittsteinen und Kawara-Holzschuppen.", "Vollständig regionale Flora & Fauna: Kaki (Hiratanenashi/Fuyū), Yuzu (Kitō, frosthart), Ume (Nankō/Shirokaga) und fünf japanische Kulturen mit eigener Zeichnung (Daikon, Edamame, Shiso, Negi, Komatsuna) sowie 23 Tōhoku-Vogelarten (u. a. Uguisu, Mejiro, Hiyodori, Ōruri, Kibitaki, Mukudori, Kisekirei, Dickschnabelkrähe) und neue Katzenfelle (Chachamaru, Kinako, Kuro, Momo).", "Eigene Onigiri-, Hoshigaki- & Grüntee-Pause (Ocha), Indigo-Arbeitskleidung mit Sugegasa-Hut, 10 Tōhoku-Rezepte, 20 regionale Ziele, 4 Kapitel, Begrüßungskarte und 100 % japanische Sprechblasen (mit sanften Iwate-ben-Akzenten) — passend zur bereits regionalen Yo-Pentatonik mit Koto-Zupf und Uguisu/Mejiro-Rufen."]}, {"version": "0.27", "datum": "2026-12-21", "neu": ["Musik reagiert jetzt feinfühlig auf Wetter und Tageszeit: Regen schließt den Filter stufenlos und gibt mehr Hall; Schnee verlangsamt das Tempo und mischt hohe, kristalline Glöckchen ein; Wind/Sturm lässt Flächen sanft atmen und hebt den Puls; Sommerhitze macht die Musik entspannt-flirrend, Frost klarer; abends und nachts wechselt sie in ein ruhiges, tieferes Schlaflied-Register."]}, {"version": "0.26", "datum": "2026-12-21", "neu": ["Hintergrundmusik ist jetzt regional geprägt: Süddeutschland behält seinen ruhigen Dur-/Pentatonik-Klang; Ligurien spielt sonniges Mixolydisch mit warmen Flächen, leichtem Mandolinen-/Nylon-Zupf und eigenem Glöckchen; Japan nutzt die japanische Yo-Pentatonik mit offenen Quartenflächen, Koto-Zupf und feinem Windspiel-Klang.", "Vogelstimmen sind jetzt ebenfalls regional (REG.birdCalls): Ligurien ruft mit Italiensperling, Samtkopfgrasmücke, Zaunkönig, Mittelmeermöwe, Nebelkrähe sowie saisonal Wiedehopf (hup-hup-hup) und Bienenfresser; Japan mit Mejiro (Japanbrillenvogel) und saisonal Uguisu (hō-hokekyo). Süddeutschland behält seinen vertrauten Gartenchor inkl. Kuckuck."]}, {"version": "0.25", "datum": "2026-12-21", "neu": ["Ligurien bekommt vollständige regionale Flora & Fauna: Olivenbaum (Taggiasca, immergrün), Zitronenbaum (Sfusato/Chinotto, frostempfindlich), Feigenbaum (Dottato) sowie fünf neue Mittelmeer-Kulturen mit eigener Zeichnung (Artischocke, Fenchel, Aubergine, Rosmarin, Oregano).", "23 charakteristische Vogelarten für Ligurien (u. a. Mittelmeermöwe, Samtkopfgrasmücke, Wiedehopf mit Federhaube, Bienenfresser, Italiensperling, Nebelkrähe, Zaunkönig), passende Fellfarben für Pesto/Oliva/Moka/Romeo und eine sonnende Mauereidechse (Lucertola) auf der Trockenmauer.", "Ligurien-Architektur & Pause abgerundet: echte quadratische Kalkstein-Zisterne statt Regentonne (inkl. passender Beschriftung), schattige Holz-Pergola über der Kies-Piazza, eigene Mokka- und Focaccia-Bilder in der Pause, eigene regionale Ziele und eine einmalige Begrüßungskarte (REG.intro).", "Süddeutschland auf demselben Niveau: dezentes Dorfkirchen-Geläut und Grillenzirpen am Sommerabend, eine Start-Holzbank im Garten sowie klare regionale Kultur- und Baumlisten. Eigene Farbpaletten unter „Darstellung“ überschreiben jetzt auch Regionen mit eigenem Look (inkl. Japan)."]}, {"version": "0.24", "datum": "2026-12-21", "neu": ["Weltkarte komplett neu als echte Mercator-Projektion mit feinen Küstenlinien (Natural Earth 1:50m) und dezenten Landesgrenzen. Die Karte nutzt exakt 5 Farben aus der Palette der gewählten Region und färbt sich beim Anklicken anderer Regionen sofort um.", "Alle Sprechblasen in Ligurien sind jetzt durchgängig auf Italienisch — fehlende Arbeitssprüche sowie direkte Meldungen (Schnecken, Vogelfutter, Vogelscheuche, Deko, Vasca, Wasserschale, Abspülen, Buddelecke) wurden über das Regionspaket ergänzt.", "Eigene Standardkleidung für Ligurien: cremefarbenes Leinenhemd, hochgekrempelte Hose, Ledersandalen, Strohhut und Halstuch. Wer sein Outfit anpasst, behält die eigene Wahl dauerhaft gespeichert.", "Legendenpunkt „Aktiv“ auf der Weltkarte wieder rund statt gestreckt."]}, {"version": "0.23", "datum": "2026-12-21", "neu": ["Ligurien (Orto sulla fascia) komplett überarbeitet: eigene schmale Küstenterrasse (10,2 × 5,2 m), warmer Kalkputz-Schuppen mit echtem Terrakotta-Dach, harmonische Kalkstein-Trockenmauer ohne harte Kontraste, abgesenkte vordere Terrassenkante, olivgrünes Baumlaub, dezenter Kompost und eine kleine Kies-Piazza mit Steinbank, Mosaiktisch und Eisenstuhl.", "Vier eigene mediterrane Startbeete in Ligurien: Basilico & Pomodori, Zucchini & Cipolle, Erbe & Orto Invernale sowie Fave & Fragole.", "Weltkarte als geschichteter Papierschnitt-Atlas neu gestaltet: organische Küstenlinien, feines Gradnetz, kleiner Kompass, Legende und saubere Hilfslinien für Süddeutschland und Ligurien."]}, {"version": "0.22", "datum": "2026-12-21", "neu": ["Neue spielbare Region: Ligurien (Liguria) ist auf der Weltkarte freigeschaltet! Dein Orto liegt auf einer Steinterrasse (fascia) mit Trockenmauer, ockerfarbenem Steinschuppen, Terrakotta-Dach und Meerhorizont.", "Echte Mittelmeer-Mechanik: Zisterne (1.200 l) mit 80 % Dachabfluss und ohne unbegrenztes Leitungswasser — im trockenen Sommer wird Mulchen und sparsames Gießen wichtig. Klima jetzt auch für Imperia (neben Genua, Sanremo und La Spezia).", "Voll lokalisiert: italienische Sprechblasen, Mokka-Pause mit Focaccia, Hund Lucky, Nachbarskatzen (Pesto, Oliva, Moka, Romeo), 9 ligurische Rezepte (u. a. Pesto alla genovese, Torta pasqualina, Farinata) und regionale Deko (Eisenstuhl, Steinbank, Mosaiktisch, Mauerdusche)."]}, {"version": "0.21", "datum": "2026-12-21", "neu": ["Weltkarte & „Meine Gärten“: Alle geplanten Regionen stehen jetzt in ihrer Landessprache auf der Papier-Weltkarte. Süddeutschland ist spielbar, Ligurien und 東北 (Tōhoku) sind als „In Arbeit“ vorgemerkt.", "Neues Naturbuch mit vier Reitern: Vögel, Samentüten & Reiser, Rezepte und Ziele (gegliedert nach Können, Garten und Region).", "Deko-Katalog im Garten: Weißer Plastikstuhl, Holzbank, Metalltisch und Außendusche lassen sich frei im Rasen aufstellen, drehen, umsetzen und abbauen — mit regionalen Varianten und gemeinsamer Freischaltung im Profil."]}, {"version": "0.20", "datum": "2026-12-21", "neu": ["Überarbeitete Gärtnerin im weichen Papierschnitt-Stil: rundere Gesichts- und Haarformen, klarer Hals und Kragen, lebendige 3/4-Ansichten im Garten sowie sauber sitzende Mäntel, Latzhosen-Träger auf dem Rücken und Werkzeuge.", "Hund und Katzen passen jetzt im selben Papierschnitt-Stil direkt zur Gärtnerin – mit weichen Bewegungen beim Gehen, Sitzen, Schlafen, Graben und Bauch-Streicheln sowie wählbaren Ohren, Ruten und Fellmustern.", "Auch in Hock- und Grabposen bleiben Figuren und Werkzeuge sauber zusammengesetzt; neue Katalog-Optionen lassen sich künftig nach demselben Stil ergänzen."]}, {"version": "0.19.5", "datum": "2026-12-21", "neu": ["Farbpalette „Standard“ bleibt nach dem Neuladen dauerhaft gespeichert statt auf „Siebdruck“ zurückzuspringen.", "Hinweise (Toasts) sitzen jetzt sauber über der Pinsel-/Platzierleiste, damit weder „Rückgängig“ noch „Ganze Reihe“ verdeckt werden; Meldungen nach dem Rundgang bleiben länger lesbar.", "Vesper-Pause der Gärtnerin hat wieder vier animierte Bilder; alle Knöpfe im Figuren-Editor sind auf schmalen Handys mindestens 44 × 44 px groß."]}, {"version": "0.19.4", "datum": "2026-12-21", "neu": ["Reifer Salat und Radieschen zeigen jetzt spätes Schossen und Samenstände, späte Buschbohnen herbstliches Vergilben.", "Ziele, Rezepte, Blütenmeldungen und Pflanzen-Metadaten sind jetzt offen pro Region erweiterbar – bereit für Weltkarte, Ligurien und Japan.", "Bessere Bedienbarkeit: ruhigere Screenreader-Ausgabe, „Esc“ schließt das Klangmenü mit Fokus-Rückkehr und ein Hinweis erscheint, falls der Browserspeicher voll ist."]}, {"version": "0.19.3", "datum": "2026-12-21", "neu": ["Abend- und Nachtlicht jetzt mit einem Tipp erreichbar: Mond-Knopf rechts oben neben „Folgen“ und „Klang“ (wechselt beim Planen automatisch zurück zum Tag).", "Bienen, Hummeln, Marienkäfer, Schnecken, Würmer und Falter sind im Beet-Zoom etwas größer und damit klarer im Detail zu erkennen."]}, {"version": "0.19.2", "datum": "2026-12-21", "neu": ["Menü „Darstellung“ aufgeräumt: übersichtliches Farbkarten-Raster mit Farbpunkten statt langer Knopfreihe.", "Beet-Beschriftungen weichen dem Kompasswürfel und den Knöpfen sauber aus (Desktop und Handy).", "Kleineres und schnelleres Spiel (rund 390 KB Altcode der früheren Puppe entfernt) sowie bessere Lesbarkeit auf schmalen Handys."]}, {"version": "0.19.1", "datum": "2026-12-21", "neu": ["Aufgabenkarten in „Gärtnern“ sind jetzt zweizeilig und deutlich besser lesbar – auch bei langen Baumpflege-Texten.", "Wetterangaben zeigen bei Frost/Schneewetter „Schnee“ statt „Regen“ und nutzen echte Minuszeichen (−).", "Rückblick-Dialog, Sprechblasen, Tier-Tipps, Samentüten und Auswahlleisten sprechen jetzt dieselbe klare Papier-Optik.", "Auf dem Handy sind alle sichtbaren Knöpfe mindestens 44 × 44 px groß (inkl. „?“-Hilfeknopf an den Aufgabenkarten)."]}, {"version": "0.19", "datum": "2026-12-20", "neu": ["Hybrid-Welt im Siebdruck-Stil: matte 3D-Bäume und -Hecken, tiefdunkle Kohlebeete, eine kühle Überdruck-Schattenfarbe und eine geschichtete Diorama-Platte ohne weiße Schnittkanten.", "Neue native 2D-Gärtnerin mit echtem Seitenprofil, Frisuren, Bärten, Brillen, Hüten (auch regional), Kleidung, Mustern, Schuhen und Werkzeuggürtel – sofort sichtbar in Vorschau und Spiel.", "Kräftige Pflanzen nach biologischer Logik (Keimblätter, Monokot-Speere, Knollen-Austrieb, Jungpflanzen, Stauden), flache 2D-Vogelscheuche (0,9 m), scharfe Tiere und Randbüschel entlang Beeten und Wegen als Mähsignal.", "Abend- und Nachtlicht mit Mond, Sternen, Glühwürmchen, leuchtendem Schuppenfenster und regionalen Hügelsilhouetten sowie ruhiger Papier-Oberfläche und Stempel-Kompasswürfel.", "Aufgeräumte Bedienung: Der Folgen-Knopf steuert nur noch die Kamera, das doppelte „Zuschauen“ ist weg (jetzt nur noch oben rechts in der Stufenwahl)."]}, {"version": "0.18", "datum": "2026-12-20", "neu": ["Ein neuer Look: Der ganze Garten sieht jetzt aus wie aus Papier geschnitten, mit flachen Farben und weichem Licht.", "Die Gärtnerin ist eine Papierpuppe mit neuen Bewegungen: Sie geht, kniet, gräbt, gießt und macht Pause.", "Katzen, Hund und Vögel sind neu gezeichnet, ebenso Gemüse, Blumen, Bäume, Hecken und die Wiese.", "Auf dem Handy läuft der Garten flüssiger.", "Neu unter „Mehr“: „Darstellung“ mit Stil (Papier oder die alte Zeichnung), Farbpaletten und der Stärke des Papierschnitts. Das Aussehen der Figur änderst du jetzt auch, indem du sie antippst."]}, {"version": "0.17", "datum": "2026-12-19", "neu": ["Drei Stufen zum Spielen: Zuschauen, Gärtnern und Planen. Ein neues Tutorial führt Schritt für Schritt durch den Garten und schaltet jeden Handgriff erst frei, wenn er dran ist.", "Wasserhahn am Schuppen und Sprenkler, dazu eine Pause (Vesper) für die Figur mit Sitzplatz, Spuren und Tieren.", "Lichterkette und Leiter sitzen richtig, der Schuppen lässt sich drehen. Im Süden leben jetzt Wolle, Willy, Bo, Nala und Luna.", "Regionen mit eigener Pflanzenwahl, Klima, Tieren und Haustieren: Süddeutschland, Ligurien und Japan.", "Aufgeräumte Bedienung: ein Weg zum Schließen und Öffnen, eine Zeitleiste, einheitliche Wörter und größere Tippflächen auf dem Handy."]}, {"version": "0.16", "datum": "2026-12-14", "neu": ["Neue Kulturen: Mangold, Erbse, Rote Bete, Paprika und Kräuter. Die Minze wuchert, die Erbse bringt Stickstoff in den Boden.", "Blattläuse am Obstbaum, von Ameisen gehütet. Ein Leimring am Stamm hält die Ameisen unten, dann räumen Meisen und Marienkäfer auf.", "Der Hund markiert Pflanzen am Beetrand. Ohne Regen oder Abspülen bekommen sie braune Spitzen. Seine Schwanzform ist wählbar.", "Hecke und Schuppen werfen Schatten, in der Sonnenansicht als Fläche auf dem Rasen. Der Schuppen lässt sich umsetzen.", "An der Werkbank entstehen Vogelscheuche und Nistkasten. Die Pumpe mit Schlauch ist ein eigener Ausbau, die Figur gießt dann mit dem Schlauch.", "Licht am Abend lockt Nachtfalter an, die dann beim Bestäuben fehlen. Warmweiß mit Zeitschaltuhr schont sie.", "Der Igel überwintert auch unter einer gewachsenen Wildhecke.", "Strom vom Schuppendach rechnet jetzt für jeden Standort mit den PVGIS-Werten, so geneigt wie das Pultdach.", "Der Knopf „Zuschauen“ ist auch während der ersten Schritte da. Wer ihn antippt, beendet die Anleitung und schaut zu."]}, {"version": "0.15", "datum": "2026-12-14", "neu": ["Dieser Info-Knopf: Version, Neuerungen und was als Nächstes kommt.", "Auf dem Handy lässt sich die untere Leiste wegklappen. Dann sieht man nur den Garten und kann zuschauen.", "Strom vom Schuppendach rechnet mit den Werten des EU-Rechners PVGIS für Ulm: im Sommer etwas weniger, im Winter etwas mehr.", "Elstern, Grünfinken, Blaumeisen und Buntspechte kommen öfter in den Garten, Spatzen und Schwalben etwas seltener, so wie bei der Stunde der Gartenvögel.", "Der Kürbis braucht weniger Stickstoff, passend zur Düngeverordnung."]}, {"version": "0.14", "datum": "2026-12-14", "neu": ["Gartenteich als Natur- oder Fischteich, mit Fröschen, Molchen und Libellen.", "Hecke und Wasserschale für die Vögel.", "Den Schuppen selbst gestalten und mit Zeit und Wetter bauen, dazu Werkbank, Werkzeugwand und große Regentonne.", "Strom vom Schuppendach mit Akku, Tropfschlauch, Springbrunnen, Lichterkette und einem Abend im Garten."]}, {"version": "0.13", "datum": "2026-12-14", "neu": ["Die Figur arbeitet sichtbar mit Spaten, Rechen, Gießkanne und Leiter.", "Neue Baumkronen, im Frühling mit Blüten."]}, {"version": "0.12", "datum": "2026-12-13", "neu": ["Ganze Reihe säen, Samentüten unten im Bild, Bäume mit Platzwahl pflanzen.", "Kompost, Regentonne und Schuppen lassen sich antippen.", "Gurke, Zucchini, Radieschen, Spinat, Petersilie und Dill.", "Vier Nachbarskatzen mit Charakter, Hund Fiete, Vogelscheuche und Netze gegen Amseln und Stare."]}], "geplant": ["Neue Regionen, eine nach der anderen: Japan (Tōhoku), Island mit Erdwärme-Gewächshaus, New York, Levante, Kenia, Kerala, Xochimilco (Chinampas) und Aotearoa (Māra Kai).", "Später: Hühner, Laufenten und vielleicht Ziege oder Schaf; Frühbeet und Gewächshaus; Samen, Jungpflanzen oder veredelte Pflanzen kaufen."]};
+const INFO = {"version": "0.33", "datum": "2026-12-22", "neu": ["Jede Region hat ihre eigenen Farben: Altrosa, Rot und Waldgrün in Süddeutschland, Terrakotta, Olive und Meer in Ligurien, Indigo und Kirschblüte in Japan. Alle stammen aus einem gemeinsamen Farbtopf.", "Der Hintergrund ist eine ruhige Farbe der Region. Jede Jahreszeit legt einen zarten Farbton über den Garten, tiefe Sonne wärmt ihn.", "Neu unter „Darstellung“: das Bild „Abstrakt“. Es zeigt deinen Garten wie ein Plakat in sechs Farben.", "Knöpfe, Karten und Menüs tragen die Farben der Region und sind besser lesbar, auch im dunklen Modus.", "Für Oberteil, Hose und Schuhe gibt es je sechs Farben, passend zur Region. Hund und eigene Katze tragen ein Halsband in der Farbe des Oberteils.", "Die Figur geht zügiger, passend zu den größeren Gärten."], "frueher": [{"version": "0.32", "datum": "2026-12-22", "neu": ["Alles in echter Größe: Die Figur ist jetzt etwa 1,70 m groß, und Schuppen, Regentonne, Bank, Tisch, Werkbank und Terrasse passen dazu.", "Mehr Platz: Die Gärten sind auf etwa 14 × 9 m gewachsen. Dein gespeicherter Garten wächst beim ersten Laden mit, alles rückt auseinander. Beete, Bäume und Pflanzen bleiben, wie sie sind.", "Pflanzabstand: Für jede Pflanzung kannst du weit, normal oder eng wählen. Eng bringt mehr, wenn Kompost, Wasser und Schneckenschutz mithalten. Weit ist genügsamer.", "Hinsetzen sieht jetzt nach Sitzen aus: mit Knien, auf der Bank, dem Stuhl und auf dem Boden.", "Große Vögel wie Krähe, Elster und Möwe sind schlanker und haben echte Maße. Hunde gibt es nur noch in einer Größe.", "Die Startansicht schaut näher auf Beete und Schuppen."]}, {"version": "0.31", "datum": "2026-12-22", "neu": ["Unter der Haube: Für alle Regionen gilt jetzt ein gemeinsames Regelwerk. Es legt fest, was überall gleich ist und was jede Region selbst mitbringt. Neue Regionen werden damit automatisch auf Vollständigkeit geprüft.", "Rasen, Strom und Wasserhahn sind je Region ein- und ausschaltbar. An den bestehenden Gärten ändert sich dadurch nichts."]}, {"version": "0.30", "datum": "2026-12-22", "neu": ["Tiere in Bewegung: Der Hund steht erst auf, bevor er losläuft. Vögel fliegen um den Schuppen herum statt hindurch, und sie fliegen auf, wenn eine Katze nah kommt.", "Regen und Arbeit: neue Kapuze, die den ganzen Kopf umschließt. Schirm und Mäher liegen jetzt wirklich in der Hand, und die Figur schaut sich um, streckt sich, scharrt mit dem Fuß oder schaut aufs Handy.", "Schuppen: Das Baufenster schließt nach „Bauen“, das Gerüst passt zum geplanten Schuppen, die Erntekiste wandert beim Umsetzen mit, und keine Farbe steht mehr doppelt zur Wahl.", "Bänke und andere Ausstattung stehen nach dem Umsetzen fest auf dem Boden. Beim Aussuchen des Platzes siehst du das Stück selbst.", "Apfelschorf: Der Baum erklärt jetzt, was los ist, was heute hilft und was erst im Herbst oder Winter dran ist.", "Augen passen bei dunkler Haut zum Gesicht, und die Figur spricht in Ligurien und Japan auch bei Aufgaben, Bäumen und Haustieren die Landessprache."]}, {"version": "0.29", "datum": "2026-12-22", "neu": ["Pause mit Platz: Die Figur setzt sich jetzt wirklich auf Bank und Stuhl, schaut nach vorn und isst und trinkt wieder. Niemand läuft mehr durch die Bank.", "Werkzeuge behalten ihre Farbe: Gießkanne, Schlauch, Spaten, Gabel und Rechen sehen beim Tragen und beim Arbeiten gleich aus, in jeder Region.", "Der Garten zeigt sich beim Start von seiner besten Seite: freie Sicht auf die Beete statt über Haus und Schuppen. Drehen geht wie immer.", "Weniger Unterbrechungen: Der Bericht „Während du weg warst“ sperrt nichts mehr, und beim Grasschnitt wählt die Figur nach zwölf Sekunden selbst, wenn du nicht antwortest.", "Ligurien: Neue Gärten starten wieder. Gemäht wird dort nicht mehr, denn es gibt keinen Rasen, und die Zitrone blüht im April statt im Januar.", "Im Tutorial klappt „Vesper machen“ auch aus dem Beet heraus, und beim Zuschauen ist der richtige Knopf hervorgehoben.", "Planen: Rundgang, Wünsche und Rasen mähen sind wieder da."]}, {"version": "0.28", "datum": "2026-12-21", "neu": ["Neue spielbare Region — Etappe 6: Japan / Tōhoku (東北の畑)! Auf der Weltkarte spielbar mit eigenen Klimadaten (Morioka, Sendai, Yamagata), schneereichen Wintern, Tsuyu-Regenzeit und eigenem kompaktem Bergdorf-Startgarten mit Bambuszaun, Trittsteinen und Kawara-Holzschuppen.", "Vollständig regionale Flora & Fauna: Kaki (Hiratanenashi/Fuyū), Yuzu (Kitō, frosthart), Ume (Nankō/Shirokaga) und fünf japanische Kulturen mit eigener Zeichnung (Daikon, Edamame, Shiso, Negi, Komatsuna) sowie 23 Tōhoku-Vogelarten (u. a. Uguisu, Mejiro, Hiyodori, Ōruri, Kibitaki, Mukudori, Kisekirei, Dickschnabelkrähe) und neue Katzenfelle (Chachamaru, Kinako, Kuro, Momo).", "Eigene Onigiri-, Hoshigaki- & Grüntee-Pause (Ocha), Indigo-Arbeitskleidung mit Sugegasa-Hut, 10 Tōhoku-Rezepte, 20 regionale Ziele, 4 Kapitel, Begrüßungskarte und 100 % japanische Sprechblasen (mit sanften Iwate-ben-Akzenten) — passend zur bereits regionalen Yo-Pentatonik mit Koto-Zupf und Uguisu/Mejiro-Rufen."]}, {"version": "0.27", "datum": "2026-12-21", "neu": ["Musik reagiert jetzt feinfühlig auf Wetter und Tageszeit: Regen schließt den Filter stufenlos und gibt mehr Hall; Schnee verlangsamt das Tempo und mischt hohe, kristalline Glöckchen ein; Wind/Sturm lässt Flächen sanft atmen und hebt den Puls; Sommerhitze macht die Musik entspannt-flirrend, Frost klarer; abends und nachts wechselt sie in ein ruhiges, tieferes Schlaflied-Register."]}, {"version": "0.26", "datum": "2026-12-21", "neu": ["Hintergrundmusik ist jetzt regional geprägt: Süddeutschland behält seinen ruhigen Dur-/Pentatonik-Klang; Ligurien spielt sonniges Mixolydisch mit warmen Flächen, leichtem Mandolinen-/Nylon-Zupf und eigenem Glöckchen; Japan nutzt die japanische Yo-Pentatonik mit offenen Quartenflächen, Koto-Zupf und feinem Windspiel-Klang.", "Vogelstimmen sind jetzt ebenfalls regional (REG.birdCalls): Ligurien ruft mit Italiensperling, Samtkopfgrasmücke, Zaunkönig, Mittelmeermöwe, Nebelkrähe sowie saisonal Wiedehopf (hup-hup-hup) und Bienenfresser; Japan mit Mejiro (Japanbrillenvogel) und saisonal Uguisu (hō-hokekyo). Süddeutschland behält seinen vertrauten Gartenchor inkl. Kuckuck."]}, {"version": "0.25", "datum": "2026-12-21", "neu": ["Ligurien bekommt vollständige regionale Flora & Fauna: Olivenbaum (Taggiasca, immergrün), Zitronenbaum (Sfusato/Chinotto, frostempfindlich), Feigenbaum (Dottato) sowie fünf neue Mittelmeer-Kulturen mit eigener Zeichnung (Artischocke, Fenchel, Aubergine, Rosmarin, Oregano).", "23 charakteristische Vogelarten für Ligurien (u. a. Mittelmeermöwe, Samtkopfgrasmücke, Wiedehopf mit Federhaube, Bienenfresser, Italiensperling, Nebelkrähe, Zaunkönig), passende Fellfarben für Pesto/Oliva/Moka/Romeo und eine sonnende Mauereidechse (Lucertola) auf der Trockenmauer.", "Ligurien-Architektur & Pause abgerundet: echte quadratische Kalkstein-Zisterne statt Regentonne (inkl. passender Beschriftung), schattige Holz-Pergola über der Kies-Piazza, eigene Mokka- und Focaccia-Bilder in der Pause, eigene regionale Ziele und eine einmalige Begrüßungskarte (REG.intro).", "Süddeutschland auf demselben Niveau: dezentes Dorfkirchen-Geläut und Grillenzirpen am Sommerabend, eine Start-Holzbank im Garten sowie klare regionale Kultur- und Baumlisten. Eigene Farbpaletten unter „Darstellung“ überschreiben jetzt auch Regionen mit eigenem Look (inkl. Japan)."]}, {"version": "0.24", "datum": "2026-12-21", "neu": ["Weltkarte komplett neu als echte Mercator-Projektion mit feinen Küstenlinien (Natural Earth 1:50m) und dezenten Landesgrenzen. Die Karte nutzt exakt 5 Farben aus der Palette der gewählten Region und färbt sich beim Anklicken anderer Regionen sofort um.", "Alle Sprechblasen in Ligurien sind jetzt durchgängig auf Italienisch — fehlende Arbeitssprüche sowie direkte Meldungen (Schnecken, Vogelfutter, Vogelscheuche, Deko, Vasca, Wasserschale, Abspülen, Buddelecke) wurden über das Regionspaket ergänzt.", "Eigene Standardkleidung für Ligurien: cremefarbenes Leinenhemd, hochgekrempelte Hose, Ledersandalen, Strohhut und Halstuch. Wer sein Outfit anpasst, behält die eigene Wahl dauerhaft gespeichert.", "Legendenpunkt „Aktiv“ auf der Weltkarte wieder rund statt gestreckt."]}, {"version": "0.23", "datum": "2026-12-21", "neu": ["Ligurien (Orto sulla fascia) komplett überarbeitet: eigene schmale Küstenterrasse (10,2 × 5,2 m), warmer Kalkputz-Schuppen mit echtem Terrakotta-Dach, harmonische Kalkstein-Trockenmauer ohne harte Kontraste, abgesenkte vordere Terrassenkante, olivgrünes Baumlaub, dezenter Kompost und eine kleine Kies-Piazza mit Steinbank, Mosaiktisch und Eisenstuhl.", "Vier eigene mediterrane Startbeete in Ligurien: Basilico & Pomodori, Zucchini & Cipolle, Erbe & Orto Invernale sowie Fave & Fragole.", "Weltkarte als geschichteter Papierschnitt-Atlas neu gestaltet: organische Küstenlinien, feines Gradnetz, kleiner Kompass, Legende und saubere Hilfslinien für Süddeutschland und Ligurien."]}, {"version": "0.22", "datum": "2026-12-21", "neu": ["Neue spielbare Region: Ligurien (Liguria) ist auf der Weltkarte freigeschaltet! Dein Orto liegt auf einer Steinterrasse (fascia) mit Trockenmauer, ockerfarbenem Steinschuppen, Terrakotta-Dach und Meerhorizont.", "Echte Mittelmeer-Mechanik: Zisterne (1.200 l) mit 80 % Dachabfluss und ohne unbegrenztes Leitungswasser — im trockenen Sommer wird Mulchen und sparsames Gießen wichtig. Klima jetzt auch für Imperia (neben Genua, Sanremo und La Spezia).", "Voll lokalisiert: italienische Sprechblasen, Mokka-Pause mit Focaccia, Hund Lucky, Nachbarskatzen (Pesto, Oliva, Moka, Romeo), 9 ligurische Rezepte (u. a. Pesto alla genovese, Torta pasqualina, Farinata) und regionale Deko (Eisenstuhl, Steinbank, Mosaiktisch, Mauerdusche)."]}, {"version": "0.21", "datum": "2026-12-21", "neu": ["Weltkarte & „Meine Gärten“: Alle geplanten Regionen stehen jetzt in ihrer Landessprache auf der Papier-Weltkarte. Süddeutschland ist spielbar, Ligurien und 東北 (Tōhoku) sind als „In Arbeit“ vorgemerkt.", "Neues Naturbuch mit vier Reitern: Vögel, Samentüten & Reiser, Rezepte und Ziele (gegliedert nach Können, Garten und Region).", "Deko-Katalog im Garten: Weißer Plastikstuhl, Holzbank, Metalltisch und Außendusche lassen sich frei im Rasen aufstellen, drehen, umsetzen und abbauen — mit regionalen Varianten und gemeinsamer Freischaltung im Profil."]}, {"version": "0.20", "datum": "2026-12-21", "neu": ["Überarbeitete Gärtnerin im weichen Papierschnitt-Stil: rundere Gesichts- und Haarformen, klarer Hals und Kragen, lebendige 3/4-Ansichten im Garten sowie sauber sitzende Mäntel, Latzhosen-Träger auf dem Rücken und Werkzeuge.", "Hund und Katzen passen jetzt im selben Papierschnitt-Stil direkt zur Gärtnerin – mit weichen Bewegungen beim Gehen, Sitzen, Schlafen, Graben und Bauch-Streicheln sowie wählbaren Ohren, Ruten und Fellmustern.", "Auch in Hock- und Grabposen bleiben Figuren und Werkzeuge sauber zusammengesetzt; neue Katalog-Optionen lassen sich künftig nach demselben Stil ergänzen."]}, {"version": "0.19.5", "datum": "2026-12-21", "neu": ["Farbpalette „Standard“ bleibt nach dem Neuladen dauerhaft gespeichert statt auf „Siebdruck“ zurückzuspringen.", "Hinweise (Toasts) sitzen jetzt sauber über der Pinsel-/Platzierleiste, damit weder „Rückgängig“ noch „Ganze Reihe“ verdeckt werden; Meldungen nach dem Rundgang bleiben länger lesbar.", "Vesper-Pause der Gärtnerin hat wieder vier animierte Bilder; alle Knöpfe im Figuren-Editor sind auf schmalen Handys mindestens 44 × 44 px groß."]}, {"version": "0.19.4", "datum": "2026-12-21", "neu": ["Reifer Salat und Radieschen zeigen jetzt spätes Schossen und Samenstände, späte Buschbohnen herbstliches Vergilben.", "Ziele, Rezepte, Blütenmeldungen und Pflanzen-Metadaten sind jetzt offen pro Region erweiterbar – bereit für Weltkarte, Ligurien und Japan.", "Bessere Bedienbarkeit: ruhigere Screenreader-Ausgabe, „Esc“ schließt das Klangmenü mit Fokus-Rückkehr und ein Hinweis erscheint, falls der Browserspeicher voll ist."]}, {"version": "0.19.3", "datum": "2026-12-21", "neu": ["Abend- und Nachtlicht jetzt mit einem Tipp erreichbar: Mond-Knopf rechts oben neben „Folgen“ und „Klang“ (wechselt beim Planen automatisch zurück zum Tag).", "Bienen, Hummeln, Marienkäfer, Schnecken, Würmer und Falter sind im Beet-Zoom etwas größer und damit klarer im Detail zu erkennen."]}, {"version": "0.19.2", "datum": "2026-12-21", "neu": ["Menü „Darstellung“ aufgeräumt: übersichtliches Farbkarten-Raster mit Farbpunkten statt langer Knopfreihe.", "Beet-Beschriftungen weichen dem Kompasswürfel und den Knöpfen sauber aus (Desktop und Handy).", "Kleineres und schnelleres Spiel (rund 390 KB Altcode der früheren Puppe entfernt) sowie bessere Lesbarkeit auf schmalen Handys."]}, {"version": "0.19.1", "datum": "2026-12-21", "neu": ["Aufgabenkarten in „Gärtnern“ sind jetzt zweizeilig und deutlich besser lesbar – auch bei langen Baumpflege-Texten.", "Wetterangaben zeigen bei Frost/Schneewetter „Schnee“ statt „Regen“ und nutzen echte Minuszeichen (−).", "Rückblick-Dialog, Sprechblasen, Tier-Tipps, Samentüten und Auswahlleisten sprechen jetzt dieselbe klare Papier-Optik.", "Auf dem Handy sind alle sichtbaren Knöpfe mindestens 44 × 44 px groß (inkl. „?“-Hilfeknopf an den Aufgabenkarten)."]}, {"version": "0.19", "datum": "2026-12-20", "neu": ["Hybrid-Welt im Siebdruck-Stil: matte 3D-Bäume und -Hecken, tiefdunkle Kohlebeete, eine kühle Überdruck-Schattenfarbe und eine geschichtete Diorama-Platte ohne weiße Schnittkanten.", "Neue native 2D-Gärtnerin mit echtem Seitenprofil, Frisuren, Bärten, Brillen, Hüten (auch regional), Kleidung, Mustern, Schuhen und Werkzeuggürtel – sofort sichtbar in Vorschau und Spiel.", "Kräftige Pflanzen nach biologischer Logik (Keimblätter, Monokot-Speere, Knollen-Austrieb, Jungpflanzen, Stauden), flache 2D-Vogelscheuche (0,9 m), scharfe Tiere und Randbüschel entlang Beeten und Wegen als Mähsignal.", "Abend- und Nachtlicht mit Mond, Sternen, Glühwürmchen, leuchtendem Schuppenfenster und regionalen Hügelsilhouetten sowie ruhiger Papier-Oberfläche und Stempel-Kompasswürfel.", "Aufgeräumte Bedienung: Der Folgen-Knopf steuert nur noch die Kamera, das doppelte „Zuschauen“ ist weg (jetzt nur noch oben rechts in der Stufenwahl)."]}, {"version": "0.18", "datum": "2026-12-20", "neu": ["Ein neuer Look: Der ganze Garten sieht jetzt aus wie aus Papier geschnitten, mit flachen Farben und weichem Licht.", "Die Gärtnerin ist eine Papierpuppe mit neuen Bewegungen: Sie geht, kniet, gräbt, gießt und macht Pause.", "Katzen, Hund und Vögel sind neu gezeichnet, ebenso Gemüse, Blumen, Bäume, Hecken und die Wiese.", "Auf dem Handy läuft der Garten flüssiger.", "Neu unter „Mehr“: „Darstellung“ mit Stil (Papier oder die alte Zeichnung), Farbpaletten und der Stärke des Papierschnitts. Das Aussehen der Figur änderst du jetzt auch, indem du sie antippst."]}, {"version": "0.17", "datum": "2026-12-19", "neu": ["Drei Stufen zum Spielen: Zuschauen, Gärtnern und Planen. Ein neues Tutorial führt Schritt für Schritt durch den Garten und schaltet jeden Handgriff erst frei, wenn er dran ist.", "Wasserhahn am Schuppen und Sprenkler, dazu eine Pause (Vesper) für die Figur mit Sitzplatz, Spuren und Tieren.", "Lichterkette und Leiter sitzen richtig, der Schuppen lässt sich drehen. Im Süden leben jetzt Wolle, Willy, Bo, Nala und Luna.", "Regionen mit eigener Pflanzenwahl, Klima, Tieren und Haustieren: Süddeutschland, Ligurien und Japan.", "Aufgeräumte Bedienung: ein Weg zum Schließen und Öffnen, eine Zeitleiste, einheitliche Wörter und größere Tippflächen auf dem Handy."]}, {"version": "0.16", "datum": "2026-12-14", "neu": ["Neue Kulturen: Mangold, Erbse, Rote Bete, Paprika und Kräuter. Die Minze wuchert, die Erbse bringt Stickstoff in den Boden.", "Blattläuse am Obstbaum, von Ameisen gehütet. Ein Leimring am Stamm hält die Ameisen unten, dann räumen Meisen und Marienkäfer auf.", "Der Hund markiert Pflanzen am Beetrand. Ohne Regen oder Abspülen bekommen sie braune Spitzen. Seine Schwanzform ist wählbar.", "Hecke und Schuppen werfen Schatten, in der Sonnenansicht als Fläche auf dem Rasen. Der Schuppen lässt sich umsetzen.", "An der Werkbank entstehen Vogelscheuche und Nistkasten. Die Pumpe mit Schlauch ist ein eigener Ausbau, die Figur gießt dann mit dem Schlauch.", "Licht am Abend lockt Nachtfalter an, die dann beim Bestäuben fehlen. Warmweiß mit Zeitschaltuhr schont sie.", "Der Igel überwintert auch unter einer gewachsenen Wildhecke.", "Strom vom Schuppendach rechnet jetzt für jeden Standort mit den PVGIS-Werten, so geneigt wie das Pultdach.", "Der Knopf „Zuschauen“ ist auch während der ersten Schritte da. Wer ihn antippt, beendet die Anleitung und schaut zu."]}, {"version": "0.15", "datum": "2026-12-14", "neu": ["Dieser Info-Knopf: Version, Neuerungen und was als Nächstes kommt.", "Auf dem Handy lässt sich die untere Leiste wegklappen. Dann sieht man nur den Garten und kann zuschauen.", "Strom vom Schuppendach rechnet mit den Werten des EU-Rechners PVGIS für Ulm: im Sommer etwas weniger, im Winter etwas mehr.", "Elstern, Grünfinken, Blaumeisen und Buntspechte kommen öfter in den Garten, Spatzen und Schwalben etwas seltener, so wie bei der Stunde der Gartenvögel.", "Der Kürbis braucht weniger Stickstoff, passend zur Düngeverordnung."]}, {"version": "0.14", "datum": "2026-12-14", "neu": ["Gartenteich als Natur- oder Fischteich, mit Fröschen, Molchen und Libellen.", "Hecke und Wasserschale für die Vögel.", "Den Schuppen selbst gestalten und mit Zeit und Wetter bauen, dazu Werkbank, Werkzeugwand und große Regentonne.", "Strom vom Schuppendach mit Akku, Tropfschlauch, Springbrunnen, Lichterkette und einem Abend im Garten."]}, {"version": "0.13", "datum": "2026-12-14", "neu": ["Die Figur arbeitet sichtbar mit Spaten, Rechen, Gießkanne und Leiter.", "Neue Baumkronen, im Frühling mit Blüten."]}, {"version": "0.12", "datum": "2026-12-13", "neu": ["Ganze Reihe säen, Samentüten unten im Bild, Bäume mit Platzwahl pflanzen.", "Kompost, Regentonne und Schuppen lassen sich antippen.", "Gurke, Zucchini, Radieschen, Spinat, Petersilie und Dill.", "Vier Nachbarskatzen mit Charakter, Hund Fiete, Vogelscheuche und Netze gegen Amseln und Stare."]}], "geplant": ["Neue Regionen, eine nach der anderen: Island mit Erdwärme-Gewächshaus, New York, Levante, Kenia, Kerala, Xochimilco (Chinampas) und Aotearoa (Māra Kai).", "Später: Hühner, Laufenten und vielleicht Ziege oder Schaf; Frühbeet und Gewächshaus; Samen, Jungpflanzen oder veredelte Pflanzen kaufen."]};
 // ---------- Stil-Schicht (C2b): benannte Farben, Zahlen und Materialien je Stil ----------
 // Der heutige Look ist der Stil „klassisch“. Die Regionspakete tragen weiter ihre eigenen Boden- und Szenenfarben
 // (sie gewinnen); der Stil liefert die Rückfallwerte und alles, was fest im Code stand. Umschalten nur intern (REG.style).
@@ -781,7 +781,10 @@ const STYLE = {
       return '#ff00ff'; // unbekannte Rolle fällt auf (Magenta)
     },
   },
-  mische(a, b, t) { return '#' + new THREE.Color(a).lerp(new THREE.Color(b), t).getHexString(); },
+  mische(a, b, t) { // ohne three.js, weil die Palette vor der Szene feststeht
+    const z = (h) => { h = String(h).slice(1); return parseInt(h.length === 3 ? h.replace(/./g, '$&$&') : h, 16); }, x = z(a), y = z(b);
+    return '#' + [16, 8, 0].map((v) => { const p = (x >> v) & 255, q = (y >> v) & 255; return Math.max(0, Math.min(255, (p + (q - p) * t) | 0)).toString(16).padStart(2, '0'); }).join('');
+  },
   _gc: {}, _leeren() { this._gc = {}; },
   // Verweise in einem Wert (Text, Liste, Tabelle) durch Farben ersetzen; Kopie, Eingabe bleibt unverändert
   aufl(v) {
@@ -1203,7 +1206,7 @@ STYLE.papierTex = () => {
   }
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; return t;
 };
-const NACH_KOPF = 'uniform float uKorn,uKornPx,uKornArt,uStufen,uStufenTief,uSonneAn,uBasic,uUeber,uUeberS,uUeberSch,uWetterSh;\nuniform sampler2D uKornTex;\nuniform vec3 uSchattenTon,uLichtTon,uUeberF,uLit,uSonne;\nvarying vec3 vNW;\nfloat h12(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}\nfloat kornW(vec2 q){return uKornArt>.5?(texture2D(uKornTex,q/192.).r-.5)*2.:(h12(floor(q/uKornPx))-.5);}\n';
+const NACH_KOPF = 'uniform float uKorn,uKornPx,uKornArt,uStufen,uStufenTief,uSonneAn,uBasic,uUeber,uUeberS,uUeberSch,uWetterSh;\nuniform sampler2D uKornTex;\nuniform vec3 uSchattenTon,uLichtTon,uUeberF,uLit,uSonne,uTag;\nuniform vec4 uJahr;\nvarying vec3 vNW;\nfloat h12(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}\nfloat kornW(vec2 q){return uKornArt>.5?(texture2D(uKornTex,q/192.).r-.5)*2.:(h12(floor(q/uKornPx))-.5);}\n';
 // Tafeln: Licht ohne Normale. Die Tafel hat eine feste Normale nach oben: Helligkeit und Farbton folgen Tag, Abend und Nacht,
 // damit 2D-Figuren/Pflanzen/Tiere im Mondlicht eingebettet sind statt unnatürlich zu leuchten.
 const BRETT_VKOPF = 'varying vec4 vBrettSh;\nuniform mat4 uShMat;\nuniform vec3 uBrettOff;\n';
@@ -1233,6 +1236,7 @@ if (uSonneAn > .5) {
     c = mix(dc * uSchattenTon * lit, dc * uLichtTon * lit, mix(1. - uBrettP.y * uWetterSh, 1., brettSm())) * mix(1., mix(uStufenTief, 1., fq), uBrettP.x);
   }
 }
+if (uSonneAn > .5) c = mix(c, uJahr.rgb * uLit, uJahr.a) + uTag;
 c += kornW(q) * uKorn;
 gl_FragColor.rgb = c;
 #include <fog_fragment>`;
@@ -1251,6 +1255,7 @@ if (uBasic < .5 && uSonneAn > .5) {
     c = mix(dc * uSchattenTon * uLit, dc * uLichtTon * uLit, mix(1., sm, uWetterSh)) * mix(uStufenTief, 1., fq);
   }
 }
+if (uBasic < .5 && uSonneAn > .5) c = mix(c, uJahr.rgb * uLit, uJahr.a) + uTag;
 c += kornW(q) * uKorn;
 gl_FragColor.rgb = c;
 #include <fog_fragment>`;
@@ -1263,7 +1268,7 @@ STYLE.nachAn = function (R, nc) {
   const U = this.nachU = {
     uKorn: { value: nc.korn }, uKornPx: { value: nc.kornPx * R.getPixelRatio() }, uKornArt: { value: nc.kornArt === 'papier' ? 1 : 0 }, uKornTex: { value: this.papierTex() },
     uStufen: { value: nc.stufen }, uStufenTief: { value: nc.stufenTief }, uSonneAn: { value: nc.sonnenFlaeche ? 1 : 0 },
-    uUeber: { value: nc.ueberdruck ? 1 : 0 }, uUeberF: { value: new THREE.Vector3(...uf) }, uUeberS: { value: nc.ueberdruckStaerke }, uUeberSch: { value: nc.ueberdruckSchwelle }, uWetterSh: { value: 1 },
+    uUeber: { value: nc.ueberdruck ? 1 : 0 }, uUeberF: { value: new THREE.Vector3(...uf) }, uUeberS: { value: nc.ueberdruckStaerke }, uUeberSch: { value: nc.ueberdruckSchwelle }, uWetterSh: { value: 1 }, uJahr: { value: new THREE.Vector4(1, 1, 1, 0) }, uTag: { value: new THREE.Vector3() }, // Überdruck Jahreszeit und Tageszeit (jahrTick in 60-szene.js)
     uSchattenTon: { value: new THREE.Vector3(...nc.schattenTon) }, uLichtTon: { value: new THREE.Vector3(...nc.lichtTon) }, uLit: { value: new THREE.Vector3(1, 1, 1) }, uSonne: { value: new THREE.Vector3(0, 1, 0) },
     // Tafeln: Schattenkarte lesen (Matrix und Karte setzt karteAn / karteTick), Versatz zur Sonne, Anteile von Stufen, Schatten, Mindesthelle
     uShMat: { value: new THREE.Matrix4() }, uShMap: { value: null }, uShAn: { value: 0 }, uShPx: { value: 1.5 / 2048 }, uShBias: { value: -0.002 }, uBrettOff: { value: new THREE.Vector3() },
@@ -2180,6 +2185,29 @@ STYLE.labor = {
     },
   },
 };
+
+// ---------- Farbtopf (Etappe F3) ----------
+// Der eine globale, begrenzte Topf: die 20 Töne von basis20 und vier weitere. Jede Region zieht daraus etwa 10 Farben (Feld „farben“ im Paket, 15b-regionspalette.js).
+STYLE.topf = {
+  papier: '#f5ebd2', sand: '#d9ccb0', schiefer: '#9a9690', kohle: '#2b2422', tinte: '#1c1716',
+  creme: '#fae0c8', stroh: '#f0c49b', lehm: '#dba074', bronze: '#b8784e', holz: '#8c5432', dunkelholz: '#543222',
+  terrakotta: '#d45c2a', zinnober: '#eb3626', altrosa: '#d98d96', ocker: '#f4c030',
+  maigruen: '#9ec466', blattgruen: '#6bb340', waldgruen: '#3d862c', schieferblau: '#3d6597', schnee: '#e8ecee',
+  oliv: '#8b9440', meer: '#6fb0b5', indigo: '#2a4468', kirschbluete: '#f0c9c6',
+};
+// Fehlt eine Topffarbe in der Region, springt die erste vorhandene aus dieser Reihe ein; sonst die nächstliegende.
+STYLE.topfErsatz = {
+  sand: 'papier', schiefer: 'sand papier', kohle: 'tinte', creme: 'papier', stroh: 'sand lehm papier', schnee: 'papier',
+  lehm: 'bronze holz dunkelholz terrakotta', bronze: 'holz dunkelholz lehm terrakotta tinte', holz: 'dunkelholz tinte', dunkelholz: 'holz tinte',
+  terrakotta: 'zinnober', zinnober: 'terrakotta', altrosa: 'kirschbluete lehm terrakotta', kirschbluete: 'altrosa lehm papier', ocker: 'lehm kirschbluete',
+  maigruen: 'oliv blattgruen waldgruen', blattgruen: 'maigruen oliv waldgruen', waldgruen: 'blattgruen oliv', oliv: 'waldgruen maigruen',
+  schieferblau: 'indigo meer', indigo: 'schieferblau meer tinte', meer: 'schieferblau indigo',
+};
+// Überdruck über alles (Etappe F3): Farbe und Deckkraft je Jahreszeit (Tag im Jahr, dazwischen fließend); Tageszeit wird addiert
+STYLE.ueberdruck = {
+  jahr: [[15, '#d5d8d8', 0.17], [115, '#cfe8a4', 0.12], [200, '#fbe88c', 0.12], [300, '#a39f98', 0.15]],
+  tief: [0.07, 0.03, 0], abend: [0, 0.008, 0.035],
+};
 // ---------- Palettenlabor (C3-7): Palette per Adresse wählen ----------
 // ?palette=NAME wählt eine Palette (STYLE.paletten oder die Tabellen in 00l-paletten-labor.js) und merkt sie in localStorage 'wachstum-palette'; ?palette=standard löscht die Wahl.
 // Unbekannte Namen: Warnung in der Konsole, es gilt der Standard. Die Wahl gilt beim Laden (Gruppen werden beim Laden gelesen); gewählt wird obenauf über die Palette des Stils.
@@ -2204,6 +2232,8 @@ STYLE.effekte = STYLE.effekte || {}; // Effektwerte je Palette (siehe 00l)
   const explicitStd = q === 'standard' || (!q && s === 'standard');
   name = explicitStd ? null : (q || s);
   const a = STYLE.stile[STYLE.akt];
+  // Ohne Wahl gelten die Farben der Region (15b-regionspalette.js). Wer früher basis20 von Hand geändert hat, behält basis20 mit seinen Farben.
+  if (!name && !explicitStd && (Object.keys(custom).length || maxN)) name = 'basis20';
   const useDefault = !name && !explicitStd && a && a.defaultPalette && Object.prototype.hasOwnProperty.call(STYLE.paletten, a.defaultPalette);
   if (useDefault) name = a.defaultPalette;
   if (name && !Object.prototype.hasOwnProperty.call(STYLE.paletten, name)) { console.warn('Palette „' + name + '“ ist unbekannt, es gilt der Standard. Bekannt: ' + Object.keys(STYLE.paletten).join(', ')); if (name === s) try { localStorage.removeItem(KEY); } catch (e) {} name = null; }
@@ -2272,7 +2302,11 @@ STYLE.effekte = STYLE.effekte || {}; // Effektwerte je Palette (siehe 00l)
   STYLE.paletteCustom = custom;
   STYLE.paletteBaseColors = presetCols;
   STYLE.paletteActiveColors = activeColors;
-  STYLE.palSnap = (hex) => (activeColors.length && hexToRgb(hex)) ? pickNearest(hex, activeColors) : hex;
+  STYLE.palErsatz = null; // Regionspalette: feste Zuordnung Topffarbe -> Regionsfarbe
+  STYLE.palNah = pickNearest;
+  STYLE.palSnap = (hex) => { const P = STYLE.paletteActiveColors; if (!P.length || !hexToRgb(hex)) return hex; const h = normHex(hex); const E = STYLE.palErsatz; return E ? E[h] || E[pickNearest(h, Object.keys(E))] : pickNearest(h, P); }; // fremde Farbe: erst die nächste Topffarbe, dann deren Ersatz
+  STYLE.paletteRegion = !!useDefault;
+  STYLE.paletteKeys = { n: KEY_N, c: KEY_C };
   STYLE.palHex = (role, fallback) => {
     try { const v = STYLE.palette && STYLE.palette.rolle(role); if (v && v !== '#ff00ff') return STYLE.palSnap(v); } catch (e) {}
     return fallback ? STYLE.palSnap(fallback) : '#f5ebd2';
@@ -3604,6 +3638,7 @@ const NATIV_TIER = (() => {
   };
 
   // Kopf nach Spezies, Stimmung & Extras (funktioniert für Hund, Katze & künftige Arten)
+  let BAND = null; // Halsband (R2-2.1): Farbe für das Tier, das gerade gezeichnet wird
   const drawHead = (g, spec, opts) => {
     const { x, y, fur, dark, light, earCol, innerCol, ink, noseCol, tongueCol, cheekCol, glanzCol, ears, mood, isCat, spots, mask, rot } = opts;
     const headP = p2d(TIER_FORMEN.head[spec.head] || TIER_FORMEN.head.dog);
@@ -3613,6 +3648,7 @@ const NATIV_TIER = (() => {
     g.save();
     g.translate(x, y);
     if (rot) g.rotate(rot);
+    if (BAND) { g.save(); g.translate(-6.5, 11.5); g.rotate(0.62); g.fillStyle = BAND; g.beginPath(); g.roundRect(-11.5, -2.8, 23, 5.6, 2.6); g.fill(); g.restore(); }
 
     // Fernes Ohr
     drawEar(g, ears, earUp ? -6 : -7, earUp ? -9 : -5, dk(earCol, 0.14), dk(innerCol, 0.1), earUp ? -0.24 : 0.28);
@@ -3695,6 +3731,7 @@ const NATIV_TIER = (() => {
 
   // Gemeinsamer Vierbeiner-Zeichner für Hund, Katze und künftige regionale Arten
   const drawQuadruped = (g, cfg) => {
+    BAND = cfg.band || null;
     const spec = TIER_KAT.species.get(cfg.species) || TIER_KAT.species.get('dog');
     const isCat = !!cfg.isCat;
     const pose = cfg.pose || 'walk';
@@ -3866,6 +3903,7 @@ const NATIV_TIER = (() => {
     drawQuadruped(g, {
       species: (o && o.species) || 'dog',
       isCat: false,
+      band: typeof halsband === 'function' ? halsband() : null,
       pose,
       f,
       fur,
@@ -3895,6 +3933,7 @@ const NATIV_TIER = (() => {
     drawQuadruped(g, {
       species: c.species || 'cat',
       isCat: true,
+      band: c.band || null, // nur eigene Katzen (67-haustiere.js)
       pose,
       f,
       fur,
@@ -4360,6 +4399,18 @@ REGDEF.jp = (S) => ({
     x: 0, w: 4.6, d: 1.55, porchD: 0.9, porchY: 0.24
   },
   style: 'papier',
+  // Farben (Etappe F3): Indigo, Kirschblüte, Zinnober und Holz
+  farben: {
+    liste: ['papier', 'tinte', 'schiefer', 'holz', 'indigo', 'kirschbluete', 'zinnober', 'terrakotta', 'waldgruen', 'maigruen', 'ocker'],
+    horizont: 'kirschbluete',
+    abstrakt: { farben: ['papier', 'tinte', 'indigo', 'zinnober', 'kirschbluete', 'waldgruen'], rasen: 'kirschbluete', horizont: 'papier' },
+    ui: { ton: 'kirschbluete', akzent: 'zinnober', gut: 'waldgruen', gold: 'ocker', wasser: 'indigo' },
+    kleid: {
+      top: ['indigo', 'waldgruen', 'kirschbluete', 'ocker', 'zinnober', 'papier'],
+      pantsC: ['indigo', 'tinte', 'schiefer', 'holz', 'waldgruen', 'papier'],
+      boots: ['waldgruen', 'ocker', 'holz', 'tinte', 'zinnober', 'indigo'],
+    },
+  },
   ground: { soil: ['#543222', '#8c5432'], path: '#9a9690', lawn: { win: '#9a9690', spr: '#9ec466', sum: '#6bb340', dry: '#9ec466', aut: '#9a9690', side: '#3d862c' } },
   scene: {
     sky: ['#e8ecee', '#2b2422'], hemi: ['#e8ecee', '#9a9690'], sun: '#f5ebd2', hill: ['#3d862c', '#2b2422'], haze: '#e8ecee',
@@ -4676,6 +4727,19 @@ REGDEF.lig = (S) => ({
   },
   style: 'papier',
   // Kein Rasen in Ligurien: trockene Mittelmeer-Erde mit Kalkstein-Schotter und flachen Naturstein-Trittplatten
+  // Farben (Etappe F3): Kalk, Terrakotta, Olive und Meer
+  farben: {
+    liste: ['papier', 'tinte', 'schiefer', 'sand', 'lehm', 'holz', 'terrakotta', 'ocker', 'oliv', 'waldgruen', 'meer'],
+    rollen: { 'Laub LaubD': 'waldgruen', 'LaubL LaubJung Oliv Teal': 'oliv' },
+    horizont: 'meer',
+    abstrakt: { farben: ['papier', 'tinte', 'terrakotta', 'oliv', 'ocker', 'meer'], rasen: 'ocker', horizont: 'meer' },
+    ui: { ton: 'meer', akzent: 'terrakotta', gut: 'oliv', gold: 'ocker', wasser: 'meer' },
+    kleid: {
+      top: ['terrakotta', 'oliv', 'meer', 'ocker', 'lehm', 'papier'],
+      pantsC: ['meer', 'tinte', 'oliv', 'holz', 'sand', 'schiefer'],
+      boots: ['oliv', 'ocker', 'holz', 'tinte', 'terrakotta', 'sand'],
+    },
+  },
   ground: { soil: ['#8c5432', '#8c5432'], path: '#9a9690', lawn: { win: '#9a9690', spr: '#dba074', sum: '#dba074', dry: '#d9ccb0', aut: '#dba074', side: '#9a9690' } },
   // Minimaler flacher Zwei-Farben-Horizont (Himmel & Erde)
   scene: {
@@ -4686,7 +4750,7 @@ REGDEF.lig = (S) => ({
     wallStones: ['#d9ccb0', '#d9ccb0', '#d9ccb0', '#dba074', '#d9ccb0', '#dba074'],
     wallBase: '#9a9690',
     slabBot: '#8c5432',
-    treeLeaf: '#3d862c',
+    treeLeaf: '#8b9440',
     compostWall: '#9a9690',
     compostTop: '#8c5432',
     barrel: '#b8784e',
@@ -5035,6 +5099,19 @@ REGIONS.sued = {
   house: { kind: 'sued' },
   // Boden, Wege, Rasen: Erde der Beete (zwei Töne im Wechsel), Wegbelag, Rasen je Jahreszeit (win, spr, sum, dry, aut) und seitlicher Rand
   style: 'papier',
+  // Farben (Etappe F3): Auswahl aus dem Farbtopf (STYLE.topf), Hintergrund, abstrakter Modus und Kleidung
+  farben: {
+    liste: ['papier', 'tinte', 'schiefer', 'holz', 'altrosa', 'waldgruen', 'maigruen', 'zinnober', 'terrakotta', 'ocker', 'schieferblau'],
+    rollen: { RasenDuerr: 'papier' }, // trocken bleicht das Altrosa aus, statt wie Ligurien zu werden
+    horizont: 'papier',
+    abstrakt: { farben: ['papier', 'tinte', 'altrosa', 'waldgruen', 'zinnober', 'ocker'], rasen: 'altrosa', horizont: 'ocker' },
+    ui: { ton: 'altrosa', akzent: 'zinnober', gut: 'waldgruen', gold: 'ocker', wasser: 'schieferblau' },
+    kleid: {
+      top: ['terrakotta', 'maigruen', 'schieferblau', 'ocker', 'altrosa', 'papier'],
+      pantsC: ['schieferblau', 'tinte', 'waldgruen', 'holz', 'schiefer', 'ocker'],
+      boots: ['waldgruen', 'ocker', 'holz', 'tinte', 'zinnober', 'schieferblau'],
+    },
+  },
   ground: { soil: ['#8c5432', '#8c5432'], path: '#fae0c8', lawn: { win: '#9ec466', spr: '#9ec466', sum: '#d9ccb0', dry: '#d9ccb0', aut: '#9ec466', side: '#9a9690' } },
   // Hintergrund und Licht: weiche Alb-/Voralpen-Hügel in Grüntönen mit sanftem Horizontdunst
   scene: {
@@ -5163,7 +5240,7 @@ const REGK = REGIONS[PROFILE.reg] ? PROFILE.reg : 'sued', REG = REGIONS[REGK];
 // R7: fehlt ein Feld im Paket, gilt das von Süddeutschland
 const regLocs = () => Object.keys(LOCS).filter((k) => LOCS[k].reg === REGK); // Standorte dieser Region
 const regCan = (k) => !REG.can || REG.can[k] !== false; // Schalter der Region: lawn, power, tap (REGELWERK.md)
-const regF = (k) => { const v = REG[k] != null ? REG[k] : REGIONS.sued[k], pk = STYLE.paket(); const keepReg = REG.ownLook && (k === 'ground' || k === 'scene') && REG[k] && !STYLE.paletteUser; return pk && pk[k] && !keepReg ? Object.assign({}, v, pk[k]) : v; };
+const regF = (k) => { const v = REG[k] != null ? REG[k] : REGIONS.sued[k], pk = STYLE.paket(); if (k === 'ground' && STYLE.abstrakt && pk && pk[k]) return Object.assign({}, v, pk[k]); const keepReg = REG.ownLook && (k === 'ground' || k === 'scene') && REG[k] && !STYLE.paletteUser; return pk && pk[k] && !keepReg ? Object.assign({}, v, pk[k]) : v; };
 // Regionale Kurztexte für UI-Objekte (REG.labels), sonst Süddeutschland-Standard
 const regLbl = (k, fb) => (REG && REG.labels && REG.labels[k]) || fb;
 // Stil der Region (C2b); fehlt er oder ist er unbekannt, gilt „klassisch“
@@ -5183,6 +5260,86 @@ const rolePls = (r, n) => REG.birds.filter((b) => (b.ro || []).includes(r)).slic
 // Wildtier einer Rolle (Paket-Feld fauna); ohne Eintrag der Igel von heute
 const FAUNA0 = { schnecke: { k: 'igel', n: 'Igel', pl: 'Igel', a: 'Ein', d: 'Der', t: 'Der Igel rollt sich ein. Nachts frisst er Schnecken; im Laubhaufen überwintert er.' } };
 const fauna = (r) => (REG.fauna && REG.fauna[r]) || FAUNA0[r];
+// ---------- Regionspalette und abstrakter Modus (Etappe F3, E23) ----------
+// Jede Region zieht etwa 10 Farben aus dem Farbtopf (STYLE.topf in 00l) und ist daran zu erkennen. Alle Rollen und alle festen Farben laufen über diese Auswahl.
+// Rangfolge: eigene Wahl im Menü „Darstellung“ (STYLE.paletteUser) vor Region. ?bild=abstrakt oder localStorage 'wachstum-bild' schaltet den abstrakten Modus.
+const FARBEN = REG.farben || REGIONS.sued.farben;
+STYLE.abstrakt = (() => { try { const q = new URLSearchParams(location.search).get('bild'); if (q === 'abstrakt') localStorage.setItem('wachstum-bild', q); else if (q) localStorage.removeItem('wachstum-bild'); return localStorage.getItem('wachstum-bild') === 'abstrakt'; } catch (e) { return false; } })();
+(() => {
+  const a = STYLE.stile[STYLE.akt], T = STYLE.topf; if (!a || !a.palette) return; // klassisch bleibt bei Literalen
+  const abs = STYLE.abstrakt, lies = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const hexOk = (h) => typeof h === 'string' && /^#[0-9a-f]{6}$/i.test(h);
+  if (STYLE.paletteRegion) {
+    const kN = 'wachstum-palette-n-' + REGK, kC = 'wachstum-palette-custom-' + REGK; let eigen = {};
+    try { eigen = JSON.parse(lies(kC) || '{}') || {}; } catch (e) {}
+    const maxN = parseInt(lies(kN) || '0', 10) || 0, namen = abs ? FARBEN.abstrakt.farben : FARBEN.liste;
+    const basis = FARBEN.liste.map((n) => T[n]), hexOf = (n) => { const i = FARBEN.liste.indexOf(n); return hexOk(eigen[i]) ? eigen[i].toLowerCase() : T[n]; };
+    const pool = STYLE.palReduce(namen.map(hexOf), maxN), fuer = {};
+    for (const n in T) {
+      const da = namen.includes(n) ? n : (STYLE.topfErsatz[n] || '').split(' ').find((x) => namen.includes(x));
+      const h = hexOf(da || n); fuer[T[n]] = pool.includes(h) ? h : STYLE.palNah(h, pool);
+    }
+    // Rollen: die Zuordnung von basis20, durch die Regionsfarben ersetzt; Hauttöne bleiben überall gleich
+    const t = {}, B = STYLE.paletten.basis20;
+    for (const r in B) t[r] = /^(S|Sd|Haut\d)$/.test(r) ? B[r] : fuer[B[r]] || B[r];
+    for (const r in B) if (!abs && /\.[dl]$/.test(r) && t[r] === t[r.split('.')[0]]) delete t[r]; // fällt die Stufe mit der Grundfarbe zusammen, wird sie gemischt
+    const X = Object.assign({}, FARBEN.rollen, abs ? FARBEN.abstrakt.rollen : null);
+    for (const k in X) k.split(' ').forEach((r) => { t[r] = fuer[T[X[k]]]; });
+    t.SchattenTinte = T.tinte;
+    if (abs) 'Rasen RasenFruehling RasenSommer RasenHerbst RasenDuerr RasenWinter'.split(' ').forEach((r) => { t[r] = fuer[T[FARBEN.abstrakt.rasen]]; });
+    STYLE.paletten.region = t; a.palette = [].concat(a.palette, 'region'); // liegt über basis20
+    STYLE.palErsatz = fuer; STYLE.paletteActiveColors = pool; STYLE.paletteBaseColors = basis; STYLE.paletteCustom = eigen; STYLE.paletteMaxN = maxN;
+    STYLE.paletteKeys = { n: kN, c: kC }; STYLE.paletteName = 'region';
+  } else if (abs && STYLE.paletteActiveColors.length) { // eigene Palette: höchstens 6 ihrer Farben
+    const pool = STYLE.palReduce(STYLE.paletteActiveColors, 6), t = STYLE.paletten[STYLE.paletteName]; STYLE.paletteActiveColors = pool;
+    for (const r in t) if (hexOk(t[r]) && !/^(S|Sd|Haut\d)$/.test(r)) t[r] = STYLE.palNah(t[r], pool);
+  }
+  if (abs) { // reine Druckflächen: keine Zwischentöne, kein Korn, harter Schatten
+    STYLE.palette.flach = true;
+    a.nach = Object.assign({}, a.nach, { korn: 0, ueberdruckStaerke: 0.7, brettSchatten: 0.6 });
+  }
+  STYLE._leeren();
+})();
+// Hintergrund (#2): eine ruhige Farbe aus der Region
+const horizontFarbe = () => { const n = STYLE.abstrakt ? FARBEN.abstrakt.horizont : FARBEN.horizont; return STYLE.paletteRegion ? palSnap(STYLE.topf[n]) : palHex('Himmel', STYLE.topf[n]); };
+// Kleidung: sechs Farben je Kategorie aus der Regionspalette (die Stelle in der Liste wird gespeichert)
+const kleidFarben = (k, alt) => { const a = STYLE.stile[STYLE.akt]; return a && a.palette && FARBEN.kleid[k] ? FARBEN.kleid[k].map((n) => palSnap(STYLE.topf[n])) : alt; };
+// ---------- Kontrast (WCAG) ----------
+const kLum = (h) => { const n = parseInt(h.slice(1), 16), f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f((n >> 16) & 255) + 0.7152 * f((n >> 8) & 255) + 0.0722 * f(n & 255); };
+const kontrast = (a, b) => { const x = kLum(a), y = kLum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+// Farbe so weit abdunkeln oder aufhellen, bis sie auf allen Gründen lesbar ist
+const lesbar = (h, gruende, ziel) => { const zu = kLum(gruende[0]) > 0.3 ? '#000000' : '#ffffff'; let c = h; for (let i = 0; i <= 20; i++) { c = i ? STYLE.mische(h, zu, i / 20) : h; if (gruende.every((g) => kontrast(c, g) >= ziel)) break; } return c; };
+// ---------- Oberfläche erbt die Palette (Etappe F3, #33, E17) ----------
+// Setzt die CSS-Farben der Seite (Rückfallwerte in shell.html) aus der Regionspalette, hell und dunkel. Jede Schriftfarbe wird so lange verschoben, bis sie
+// auf allen Flächen den Kontrast 4,5 : 1 hat (WCAG AA); geprüft in tests/f3.spec.js über UIVARS.
+const UIVARS = (() => {
+  const a = STYLE.stile[STYLE.akt]; if (!a || !a.palette || STYLE.paletteName === 'standard') return null;
+  const reg = STYLE.paletteRegion, T = STYLE.topf, U = FARBEN.ui, mi = STYLE.mische, f = (n, rolle) => (reg ? palSnap(T[n]) : palHex(rolle, T[n]));
+  let pap = f('papier', 'C'), ink = f('tinte', 'K'); if (kontrast(pap, ink) < 9 || kLum(pap) < kLum(ink)) { pap = T.papier; ink = T.tinte; }
+  const ton = f(U.ton, 'P'), akz = f(U.akzent, 'R'), gut = f(U.gut, 'G'), gold = f(U.gold, 'Y'), was = f(U.wasser, 'Wasser');
+  const seite = (hell) => {
+    const g0 = hell ? pap : mi('#14131b', ink, 0.2), weiss = '#ffffff';
+    const panel = hell ? mi(mi(pap, weiss, 0.45), ton, 0.05) : mi(mi(g0, weiss, 0.06), ton, 0.05), bg = mi(g0, ton, hell ? 0.14 : 0.04), soft = mi(g0, ton, hell ? 0.27 : 0.15), G = [soft, bg, panel];
+    const o = { bg, panel, soft, line: mi(soft, hell ? ink : pap, 0.16), ink: hell ? ink : pap };
+    o.tg = mi(panel, gut, 0.13); o.tw = mi(panel, gold, 0.13); o.ta = mi(panel, akz, 0.11); // getönte Karten: gut, warm, dringend
+    const A = G.concat(o.tg, o.tw, o.ta);
+    o.mute = lesbar(mi(o.ink, g0, 0.34), A, 4.5); o['acc-ink'] = lesbar(akz, A, 4.5); o.ok = lesbar(gut, A, 4.5); o.warn = lesbar(mi(gold, akz, 0.2), A, 4.5); o.wa = lesbar(was, A, 4.5);
+    o.acc = lesbar(akz, [weiss], 4.5); o['on-ok'] = kontrast(o.ok, weiss) >= 4.5 ? weiss : ink; o['on-wa'] = kontrast(o.wa, weiss) >= 4.5 ? weiss : ink;
+    const H = hell ? [horizontFarbe()].concat(STYLE.ueberdruck.jahr.map((j) => mi(horizontFarbe(), j[1], j[2]))) : [mi(horizontFarbe(), '#14121a', 0.82)]; // Schrift direkt auf dem Hintergrund der Szene
+    o['mute-s'] = lesbar(mi(o.ink, H[0], 0.25), H, 4.5); o['acc-s'] = lesbar(akz, H, 4.5);
+    o.gold = gold; o['on-gold'] = kontrast(gold, ink) >= 4.5 ? ink : weiss; o.frame = hell ? mi(ink, '#000000', 0) : mi(panel, pap, 0.3);
+    return o;
+  };
+  const H = seite(true), D = seite(false), el = document.documentElement;
+  for (const k in H) el.style.setProperty('--' + k, H[k] === D[k] ? H[k] : 'light-dark(' + H[k] + ',' + D[k] + ')');
+  // Bildchen und Balken der Oberfläche: zur nächsten Palettenfarbe gezogen; was vorher als Schrift lesbar war, bleibt es
+  for (const k in UIC) {
+    const c = UIC[k]; if (!/^#[0-9a-f]{6}$/i.test(c)) continue;
+    const alt = kontrast(c, '#f7f2e7'), neu = mi(c, palSnap(c), 0.55);
+    UIC[k] = alt >= 3 ? lesbar(neu, [H.panel], Math.min(4.5, alt)) : neu;
+  }
+  return { hell: H, dunkel: D };
+})();
 // ---------- Haustiere: Rahmen und Tierarten als Daten (docs/10-regionen-umbau.md, R6b) ----------
 // Haustiere gehören zum Garten: GARD.pets ist eine Liste mit höchstens PETMAX Tieren, jedes { sp: Art, n: Name, … Aussehen }.
 // Welche Arten es in einer Region gibt und wer im Standardgarten lebt, sagt das Paket (REG.pets, siehe 14-regionen.js).
@@ -7264,11 +7421,11 @@ const CHR = {
   hairC: CHRC.hairC,
   beard: ['keiner', 'stoppel', 'schnurrbart', 'spitzbart', 'vollbart'],
   glasses: ['keine', 'rund', 'eckig', 'sonnenbrille'],
-  top: CHRC.top,
+  top: kleidFarben('top', CHRC.top),
   topArt: ['tee', 'hemd', 'pulli', 'jacke'],
   pattern: ['uni', 'streifen', 'karo'],
-  pants: ['hose', 'latz', 'shorts', 'rock'], pantsC: CHRC.pantsC,
-  boots: CHRC.boots,
+  pants: ['hose', 'latz', 'shorts', 'rock'], pantsC: kleidFarben('pantsC', CHRC.pantsC),
+  boots: kleidFarben('boots', CHRC.boots),
   bootArt: ['stiefel', 'sandale', 'gummi'],
   hat: ['keiner', 'stroh', 'muetze', 'sonne', 'kranz', 'kappe', 'basecap', 'basken', 'fischer'],
   extra: ['keins', 'sommersprossen', 'brille', 'halstuch', 'guertel']
@@ -7412,6 +7569,8 @@ let cutVer = 0;
 const isCozy = () => st.mode === 'cozy'; // Ansicht: welcher Modus gerade gezeigt wird
 const tod = () => (st.year === NOWY ? TODAY : 0);
 const isFut = (d) => st.year > NOWY || (st.year === NOWY && d > TODAY);
+// Halsbänder von Hund und eigener Katze tragen die Farbe des Oberteils (R2-2.1)
+const halsband = () => CHR.top[(typeof chrNow === 'function' ? chrNow() : st.chr || CHR0).top] || CHR.top[0];
 // ---------- Papierschnitt-Regler (C3-6): ein Block für helle Schnittkante und versetzten Papierschatten ----------
 // Werte stehen im Stil (Gruppe `papierschnitt` in 00h-stil-papier.js): `an`, `staerke` (Faktor 0 bis 2) und die Grundwerte für Tiere und Puppe; die Grundwerte
 // der Pflanzen und Karten stehen weiter in `pflanzen.papier` (papier-zuordnung.json). Alle Maler lesen hier: `an: false` oder `staerke: 0` schaltet Kante und
@@ -7556,7 +7715,7 @@ void main() {
   gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.);
 }`;
 const PB_FS = `#include <packing>
-uniform sampler2D uMap, uShMap, uKornTex; uniform float uGOp; uniform float uKorn, uKornPx, uKornArt, uStufen, uStufenTief, uSonneAn, uShAn, uShPx, uShBias, uUeber, uUeberS, uWetterSh; uniform vec3 uSchattenTon, uLichtTon, uUeberF, uLit, uSonne, uBrettP;
+uniform sampler2D uMap, uShMap, uKornTex; uniform float uGOp; uniform float uKorn, uKornPx, uKornArt, uStufen, uStufenTief, uSonneAn, uShAn, uShPx, uShBias, uUeber, uUeberS, uWetterSh; uniform vec3 uSchattenTon, uLichtTon, uUeberF, uLit, uSonne, uBrettP, uTag; uniform vec4 uJahr;
 varying vec2 vUv; varying float vOp; varying vec4 vSh; varying vec3 vTint; varying float vLit;
 float h12(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 float kornW(vec2 q) { return uKornArt > .5 ? (texture2D(uKornTex, q / 192.).r - .5) * 2. : (h12(floor(q / uKornPx)) - .5); }
@@ -7583,6 +7742,7 @@ void main() {
       c = mix(dc * uSchattenTon * lit, dc * uLichtTon * lit, mix(1. - uBrettP.y * uWetterSh, 1., mix(1., brettSm(), vLit))) * mix(1., mix(uStufenTief, 1., fq), uBrettP.x);
     }
   }
+  if (uSonneAn > .5) c = mix(c, uJahr.rgb * uLit, uJahr.a) + uTag;
   c += kornW(q) * uKorn;
   gl_FragColor = vec4(c, 1.);
 }`;
@@ -8262,11 +8422,24 @@ if (NAC.an) STYLE.nachAn(R, NAC);
 const scene = new THREE.Scene();
 const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, -60, 60);
 const SCN = regF('scene'), GRD = regF('ground');
-// Minimaler, flacher Zwei-Farben-Horizont aus der Palette (Himmel oben, Erde unten — keine Landschaftssilhouette)
-const skyCol = SCN.sky ? SCN.sky[0] : STYLE.c('himmelTag'), skyN = SCN.sky ? SCN.sky[1] : STYLE.c('himmelNacht');
-const earthCol = (GRD && GRD.lawn && GRD.lawn.side) || STYLE.c('rasenRand');
-stageEl.style.setProperty('--scene', 'light-dark(' + skyCol + ', ' + skyN + ')');
-stageEl.style.backgroundImage = 'linear-gradient(to bottom, light-dark(' + skyCol + ', ' + skyN + ') 0%, light-dark(' + skyCol + ', ' + skyN + ') 52%, light-dark(' + earthCol + ', #1c1716) 52%, light-dark(' + earthCol + ', #1c1716) 100%)';
+// Horizont (#2): eine Fläche in einer Farbe der Regionspalette, mit dem Überdruck der Jahreszeit (jahrTick). In der dunklen Oberfläche dieselbe Farbe, stark abgedunkelt.
+const skyAlt = !STYLE.stile[STYLE.akt].palette && SCN.sky; // klassisch (archiviert) behält den Himmel des Pakets
+const skyBase = skyAlt ? skyAlt[0] : horizontFarbe(), skyN = skyAlt ? skyAlt[1] : STYLE.mische(skyBase, '#14121a', 0.82);
+const himmelSetzen = (c) => stageEl.style.setProperty('--scene', 'light-dark(' + c + ', ' + skyN + ')');
+himmelSetzen(skyBase);
+// Überdruck: Jahreszeit als deckende Schicht (Farbe, Deckkraft), Tageszeit additiv; beides liest der Shader (00g, 54)
+let jahrK = -1;
+const jahrTick = (d, hoch) => {
+  const U = STYLE.nachU; if (!U) return; const L = STYLE.ueberdruck, J = L.jahr, k = Math.round(d);
+  if (k !== jahrK) {
+    jahrK = k; let i = J.findIndex((x) => x[0] > k); if (i < 0) i = 0;
+    const b = J[i], a = J[(i + J.length - 1) % J.length], span = (b[0] - a[0] + 366) % 366, t = ((k - a[0] + 366) % 366) / span, f = t * t * (3 - 2 * t);
+    const c = new THREE.Color(a[1]).lerp(new THREE.Color(b[1]), f), o = (a[2] + (b[2] - a[2]) * f) * (STYLE.abstrakt ? 0.5 : 1);
+    U.uJahr.value.set(c.r, c.g, c.b, o); himmelSetzen('#' + new THREE.Color(skyBase).lerp(c, o).getHexString());
+  }
+  const w = Math.max(0, 1 - Math.max(0, hoch) / 0.45) * (1 - eveK); // tiefe Sonne wärmt, der Abend kühlt
+  U.uTag.value.set(L.tief[0] * w + L.abend[0] * eveK, L.tief[1] * w + L.abend[1] * eveK, L.tief[2] * w + L.abend[2] * eveK);
+};
 let bgHills = null, bgHillPaths = [];
 const hemi = new THREE.HemisphereLight(SCN.hemi ? SCN.hemi[0] : STYLE.c('hemiOben'), SCN.hemi ? SCN.hemi[1] : STYLE.c('hemiUnten'), STYLE.c('hemiStaerke')); scene.add(hemi);
 const sunL = new THREE.DirectionalLight(SCN.sun || STYLE.c('sonneLicht'), STYLE.c('sonneStaerke')); scene.add(sunL); scene.add(sunL.target);
@@ -10269,7 +10442,7 @@ const refresh = (force, quiet, keepPanel) => {
   // Obstbäume je Tag: Form aus den Astgruppen, Laub, Blüte, Früchte
   treeNow = GARD.trees.map((t) => { buildTree3(t, groupsAt(t, d)); return treeLook3(t, d); }).filter(Boolean);
   // Sonne und Schatten
-  const s = sunAt(d, st.sun ? st.hour : 15), v = sunVec(s);
+  const s = sunAt(d, st.sun ? st.hour : 15), v = sunVec(s); sunL.userData.hoch = s.el;
   sunL.position.copy(v.clone().multiplyScalar(LIC.sonneAbstand)); sunL.userData.base = s.el > 0 ? STYLE.c('sonneStaerke') : STYLE.c('sonneStaerkeNacht'); sunL.intensity = sunL.userData.base * (1 - STYLE.c('sonneAbendMinus') * eveK);
   sunG.visible = st.sun && !quiet;
   if (st.sun) {
@@ -11319,13 +11492,13 @@ const PETCATPAL = {
 };
 // mit dem Fell einer Katze zeichnen: die gemeinsame Palette CATC wird kurz getauscht (wie catTex) und danach wiederhergestellt
 const withCatPal = (fur, fn) => {
-  const keep = Object.assign({}, CATC); Object.keys(CATC).forEach((k) => delete CATC[k]); Object.assign(CATC, PETCATPAL[fur] || PETCATPAL.getigert);
+  const keep = Object.assign({}, CATC); Object.keys(CATC).forEach((k) => delete CATC[k]); Object.assign(CATC, PETCATPAL[fur] || PETCATPAL.getigert, { band: halsband() });
   try { return fn(); } finally { Object.keys(CATC).forEach((k) => delete CATC[k]); Object.assign(CATC, keep); }
 };
 const PETCT = {};
 const petCatTex = (fur, pose) => {
-  if (!PETCT[fur]) { const T = {}; withCatPal(fur, () => CATPOSES.forEach(([p, n]) => { for (let f = 0; f < n; f++) T[p + f] = hiTex(128, 96, (g) => drawCat(g, p, f)); })); PETCT[fur] = T; }
-  return PETCT[fur][pose];
+  const key = fur + halsband(); if (!PETCT[key]) { const T = {}; withCatPal(fur, () => CATPOSES.forEach(([p, n]) => { for (let f = 0; f < n; f++) T[p + f] = hiTex(128, 96, (g) => drawCat(g, p, f)); })); PETCT[key] = T; }
+  return PETCT[key][pose];
 };
 PETSP.katze.draw = (g, p) => withCatPal(p.fur, () => drawCat(g, 'sit', 0));
 
@@ -11486,7 +11659,7 @@ const drawDog = (g, o, pose, f) => {
 const DOGPOSES = [['walk', 4], ['pee', 1], ['sit', 2], ['bark', 1], ['lie', 2], ['belly', 1], ['dig', 2]];
 const DOG = { m: mkFlat(0.42, 0.315), x: 0, z: 0, st: 'idle', path: [], walk: 0, t0: 0, next: 0, key: '', tex: {}, day: -1, done: {}, chaseT: 0, barkT: 0, upT: 0, low: false };
 const dogTexFor = (pose) => {
-  const o = DOG.test && DOG.test.fur ? Object.assign({}, GARD.dog, { fur: DOG.test.fur }) : GARD.dog, key = o.fur + o.ears + o.tail; if (DOG.key !== key) { DOG.key = key; DOG.tex = {}; }
+  const o = DOG.test && DOG.test.fur ? Object.assign({}, GARD.dog, { fur: DOG.test.fur }) : GARD.dog, key = o.fur + o.ears + o.tail + halsband(); if (DOG.key !== key) { DOG.key = key; DOG.tex = {}; }
   if (!DOG.tex[pose]) { const p = pose.replace(/\d+$/, ''), f = +(pose.match(/\d+$/) || [0])[0]; DOG.tex[pose] = (!(typeof NATIV_TIER_AN !== 'undefined' && NATIV_TIER_AN) && HUND.an && HUND.tex(pose, o)) || hiTex(128, 96, (g) => drawDog(g, o, p, f)); }
   return DOG.tex[pose];
 };
@@ -13340,6 +13513,7 @@ const chrEdit = (first) => {
       const list = itemsOf(k);
       return '<div class="chrRow"><span>' + CHRL[k] + '</span><div class="chrOpts">' + (ord || list.map((v, i) => i)).map((i) => {
         const v = list[i], val = chrIdx(k) ? i : v, on = ch[k] === val;
+        if (kind === 'sw' && !on && list.some((x, j) => x === v && (j < i || ch[k] === j))) return ''; // gleiche Farbe nur einmal
         if (kind === 'sw') return '<button class="sw" data-k="' + k + '" data-v="' + val + '" aria-pressed="' + on + '" aria-label="' + CHRL[k] + ' ' + (i + 1) + '" style="--c:' + v + '"></button>';
         const lock = k === 'hat' && hatLocked(v);
         return '<button class="th' + (lock ? ' lock' : '') + '" data-k="' + k + '" data-v="' + val + '" aria-pressed="' + on + '"' + (lock ? ' title="Kommt mit dem Ziel ' + GOALS.find((x) => x[0] === HATGOAL[v])[1] + '"' : '') + '><canvas width="128" height="104" aria-hidden="true"></canvas>' + (CHRN[v] || v) + '</button>';
@@ -14787,6 +14961,7 @@ const eveTick = (t, dt) => {
   eveK += ((eveOn ? 1 : 0) - eveK) * Math.min(1, dt * 2.5);
   hemi.intensity = STYLE.c('hemiStaerke') - STYLE.c('hemiAbendMinus') * eveK; hemi.color.copy(hemi0).lerp(hemiEve, eveK); sunL.color.copy(sun0).lerp(sunEve, eveK); sunL.intensity = (sunL.userData.base != null ? sunL.userData.base : STYLE.c('sonneStaerke')) * (1 - STYLE.c('sonneAbendMinus') * eveK);
   eveSky.style.opacity = eveK.toFixed(3);
+  jahrTick(st.day, sunL.userData.hoch != null ? sunL.userData.hoch : 1);
   if (REGEN_SCHLEIER) rainWash.style.opacity = (wxNow.rain * 0.72 * (1 - eveK)).toFixed(3);
   if (typeof bgHillPaths !== 'undefined' && bgHillPaths.length) {
     const hk = eveK.toFixed(2) + '|' + wxNow.cover.toFixed(2) + '|' + wxNow.rain.toFixed(2);
@@ -15038,7 +15213,7 @@ const tutShow = () => {
 const tutNext = () => {
   if (st.tut == null) return;
   const i = st.tut.i + 1; if (i >= TUT.length) { tutEnd(true); return; }
-  st.tut = tutAt(i, st.tut.v); tutB = null; tutTxt = '';
+  st.tut = tutAt(i, st.tut.v); tutB = Object.assign({ i }, tutNow()); tutTxt = ''; // Anfang sofort merken, sonst zählt ein schneller Handgriff nicht
   if (mq.matches) tab('plant');
   if (TUT[i].garten && st.lvl !== 'garden') goGarden(); // die Figur steht im Garten, nicht im Beetbild
   tutShow(); renderPanel(); save();
@@ -15203,15 +15378,18 @@ const czEdit = () => '<div class="kicker">' + season(Math.floor(st.day)) + ' ' +
 // ---------- Menü „Darstellung“ (C3-8, überarbeitet Welle 2 / P0-2): Palette als Farbkarten-Raster + Technik-Zeile ----------
 // Palette wechselt durch Neuladen (vorher save()), gespeichert in localStorage 'wachstum-palette'.
 // Der archivierte Stil `klassisch` (E15) und weiße Schnittkanten (E16) sind nicht mehr im Spielermenü; ?stil=klassisch bleibt rein intern als Rückfallpfad erreichbar.
-const darstNeu = (fn) => { try { save(); fn(); } catch (e) { console.error(e); } try { const u = new URL(location.href); ['stil', 'palette'].forEach((k) => u.searchParams.delete(k)); location.replace(u.href); } catch (e) { location.reload(); } };
-const darstPaletten = () => ['standard'].concat(Object.keys(STYLE.labor || {}));
+const darstNeu = (fn) => { try { save(); fn(); } catch (e) { console.error(e); } try { const u = new URL(location.href); ['stil', 'palette', 'bild'].forEach((k) => u.searchParams.delete(k)); location.replace(u.href); } catch (e) { location.reload(); } };
+const darstPaletten = () => ['region', 'standard'].concat(Object.keys(STYLE.labor || {}));
+const TOPFN = { waldgruen: 'Waldgrün', maigruen: 'Maigrün', blattgruen: 'Blattgrün', kirschbluete: 'Kirschblüte' };
+const topfName = (n) => TOPFN[n] || n[0].toUpperCase() + n.slice(1);
 const darstSwatches = (n) => {
+  if (n === 'region') return FARBEN.abstrakt.farben.filter((x) => x !== 'papier' && x !== 'tinte').map((x) => STYLE.topf[x]); // ihre auffälligsten Farben
   if (n === 'standard') return ['#d98d96', '#f2e4c2', '#1c1716', '#3d862c'];
   const p = STYLE.labor && STYLE.labor[n];
   if (p && Array.isArray(p.farben) && p.farben.length) return p.farben.slice(0, 4).map((f) => f.farbe || f).filter(Boolean);
   return ['#ede5d4', '#1c1716', '#3d862c', '#c84429'];
 };
-const darstLabel = (n) => (n === 'standard' ? 'Standard' : n.replace(/-/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase()));
+const darstLabel = (n) => (n === 'region' ? REG.n : n === 'standard' ? 'Standard' : n.replace(/-/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase()));
 // Zeile „Technik“: zeigt, ob Bildtafel, Karten und Kantenglättung laufen, den ersten Fehler und die GPU
 const darstTechnik = () => {
   let gpu = ''; try { const gl = R.getContext(), x = gl.getExtension('WEBGL_debug_renderer_info'); gpu = x ? gl.getParameter(x.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER); } catch (e) { /* ohne WebGL */ }
@@ -15234,24 +15412,27 @@ const darstHtml = () => {
   const countBtns = countOpts.map(([n, t]) => '<button type="button" data-n="' + n + '" aria-pressed="' + (maxN === n) + '">' + t + '</button>').join('');
   const swEdit = baseCols.map((c, i) => {
     const cur = (custom[i] && /^#[0-9a-f]{6}$/i.test(custom[i])) ? custom[i] : c;
-    const tip = baseLab && baseLab.farben[i] ? baseLab.farben[i].info : 'Farbe ' + (i + 1);
+    const tip = pal === 'region' ? topfName(FARBEN.liste[i]) : baseLab && baseLab.farben[i] ? baseLab.farben[i].info : 'Farbe ' + (i + 1);
     return '<label class="dsEditSw" title="' + esc(tip) + '"><input type="color" data-i="' + i + '" value="' + esc(cur) + '"><span>' + esc(cur.toUpperCase()) + '</span></label>';
   }).join('');
   return '<h2 id="dlgT">Darstellung</h2><div class="dsMenu">'
+    + '<h3>Bild</h3><div class="cseg" id="dsBild" role="group" aria-label="Bild"><button type="button" data-v="" aria-pressed="' + !STYLE.abstrakt + '">Darstellend</button><button type="button" data-v="abstrakt" aria-pressed="' + STYLE.abstrakt + '">Abstrakt</button></div>'
+    + '<p class="dsHint">Abstrakt zeigt den Garten in sechs Druckfarben, ohne Zwischentöne und mit farbigem Rasen.</p>'
     + '<h3>Farbpalette</h3><div class="dsPalGrid" id="dsPal" role="group" aria-label="Farbpalette wählen">' + cards + '</div>'
     + (baseCols.length ? '<h3>Farbanzahl (Reduktion)</h3><div class="cseg" id="dsCount" role="group" aria-label="Anzahl Farben">' + countBtns + '</div>'
       + '<h3>Farbwerte bearbeiten (' + baseCols.length + ')</h3><div class="dsEditGrid" id="dsEdit">' + swEdit + '</div>'
       + '<div class="dsActions"><button type="button" class="btn" id="dsApply">Übernehmen &amp; neu laden</button><button type="button" class="btn ghost" id="dsReset">Zurücksetzen</button><button type="button" class="btn ghost" id="dsCopy">JSON kopieren</button></div>' : '')
-    + '<p class="dsHint">Alle Regionen und 3D-Bauten nutzen die aktive Palette. Änderungen speichern den Garten und laden die Seite neu.</p>'
+    + '<p class="dsHint">Jede Region hat ihre eigenen Farben; Garten, Kleidung und Oberfläche richten sich danach. Eine andere Palette gilt in allen Regionen. Änderungen speichern den Garten und laden die Seite neu.</p>'
     + '<h3>Technik</h3><p class="dsHint" id="dsTechnik">' + esc(darstTechnik()) + '</p></div>';
 };
 ACT.darst = () => modal(darstHtml(), (el) => {
   const draftCustom = Object.assign({}, STYLE.paletteCustom || {});
   let draftN = STYLE.paletteMaxN || 0;
+  el.querySelectorAll('#dsBild button').forEach((b) => { b.onclick = () => { if (b.getAttribute('aria-pressed') !== 'true') darstNeu(() => { if (b.dataset.v) localStorage.setItem('wachstum-bild', b.dataset.v); else localStorage.removeItem('wachstum-bild'); }); }; });
   el.querySelectorAll('#dsPal button').forEach((b) => {
     b.onclick = () => {
       if (b.getAttribute('aria-pressed') === 'true') return;
-      darstNeu(() => { localStorage.setItem('wachstum-palette', b.dataset.v); localStorage.removeItem('wachstum-palette-custom'); localStorage.removeItem('wachstum-palette-n'); });
+      darstNeu(() => { if (b.dataset.v === 'region') localStorage.removeItem('wachstum-palette'); else localStorage.setItem('wachstum-palette', b.dataset.v); localStorage.removeItem('wachstum-palette-custom'); localStorage.removeItem('wachstum-palette-n'); });
     };
   });
   el.querySelectorAll('#dsCount button').forEach((b) => {
@@ -15268,11 +15449,11 @@ ACT.darst = () => modal(darstHtml(), (el) => {
   });
   const ap = el.querySelector('#dsApply');
   if (ap) ap.onclick = () => darstNeu(() => {
-    if (draftN > 0) localStorage.setItem('wachstum-palette-n', String(draftN)); else localStorage.removeItem('wachstum-palette-n');
-    if (Object.keys(draftCustom).length) localStorage.setItem('wachstum-palette-custom', JSON.stringify(draftCustom)); else localStorage.removeItem('wachstum-palette-custom');
+    if (draftN > 0) localStorage.setItem(STYLE.paletteKeys.n, String(draftN)); else localStorage.removeItem(STYLE.paletteKeys.n);
+    if (Object.keys(draftCustom).length) localStorage.setItem(STYLE.paletteKeys.c, JSON.stringify(draftCustom)); else localStorage.removeItem(STYLE.paletteKeys.c);
   });
   const rs = el.querySelector('#dsReset');
-  if (rs) rs.onclick = () => darstNeu(() => { localStorage.removeItem('wachstum-palette-custom'); localStorage.removeItem('wachstum-palette-n'); });
+  if (rs) rs.onclick = () => darstNeu(() => { localStorage.removeItem(STYLE.paletteKeys.c); localStorage.removeItem(STYLE.paletteKeys.n); });
   const cp = el.querySelector('#dsCopy');
   if (cp) cp.onclick = () => {
     const base = (STYLE.paletteBaseColors || []).map((c, i) => draftCustom[i] || c);
@@ -16022,16 +16203,20 @@ dlg.addEventListener('close', () => { if (dlgClose) { const f = dlgClose; dlgClo
 // Eine Meldung mit Knopf („Rückgängig“ …) wird nicht überschrieben: was währenddessen kommt, wartet dahinter
 let toastT = 0, toastUndo = false, toastAt = 0, toastHold = 0, toastQT = 0; const toastQ = [];
 const toastEnd = () => { clearTimeout(toastT); $('#toast').classList.remove('on'); toastUndo = false; toastHold = 0; if (toastQ.length) { clearTimeout(toastQT); toastQT = setTimeout(toastNext, 250); } };
+const toastLage = () => {
+  const el = $('#toast');
+  // Über Handy-Blatt sowie über sichtbaren #brushBar / #placeBar halten, damit nichts verdeckt wird
+  let bot = window.matchMedia('(max-width:820px)').matches ? Math.max(12, Math.round(innerHeight - $('aside').getBoundingClientRect().top + 10)) : 0;
+  ['#brushBar', '#placeBar'].forEach((s) => { const b = $(s); if (b && getComputedStyle(b).display !== 'none') { const r = b.getBoundingClientRect(); if (r.height > 1) bot = Math.max(bot, Math.round(innerHeight - r.top + 10)); } });
+  el.style.bottom = bot ? bot + 'px' : '';
+};
 const toast = (t, fn, label, ms, vorn) => { // vorn: sofort zeigen (Antwort auf den eigenen Knopf), was wartet, kommt danach
   const el = $('#toast'), now = performance.now();
   if (!fn && !vorn && (toastUndo || (el.classList.contains('on') && now < toastHold))) { if (toastQ.length < 8) toastQ.push(t); if (!toastUndo) { clearTimeout(toastQT); toastQT = setTimeout(toastNext, Math.max(100, toastHold - now + 100)); } return; }
   el.textContent = t; el.classList.toggle('act', !!fn); toastAt = now; toastUndo = !!fn;
   toastHold = now + (vorn && ms ? Math.min(ms, 3600) : 1600);
   if (fn) { const b = document.createElement('button'); b.textContent = label || 'Rückgängig'; b.onclick = () => { toastEnd(); fn(); }; el.appendChild(b); }
-  // Über Handy-Blatt sowie über sichtbaren #brushBar / #placeBar halten, damit nichts verdeckt wird
-  let bot = window.matchMedia('(max-width:820px)').matches ? Math.max(12, Math.round(innerHeight - $('aside').getBoundingClientRect().top + 10)) : 0;
-  ['#brushBar', '#placeBar'].forEach((s) => { const b = $(s); if (b && getComputedStyle(b).display !== 'none') { const r = b.getBoundingClientRect(); if (r.height > 1) bot = Math.max(bot, Math.round(innerHeight - r.top + 10)); } });
-  el.style.bottom = bot ? bot + 'px' : '';
+  toastLage(); setTimeout(toastLage, 380); // noch einmal, wenn das Handy-Blatt fertig gefahren ist
   el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(toastEnd, ms || (fn ? 6000 : toastQ.length ? 2200 : 3600)); // wartet mehr, geht es schneller
 };
 const toastNext = () => { const t = toastQ.shift(); if (t) toast(t); };
@@ -17463,7 +17648,7 @@ ACT.tour = () => (isCozy() ? tutBegin(false) : tourStart(false)); // Gärtnern: 
 const resize = () => { const r = stageEl.getBoundingClientRect(); vp.w = Math.max(1, r.width); vp.h = Math.max(1, r.height); R.setSize(vp.w, vp.h, false); cubeSize(); layoutBars(); };
 const ro = new ResizeObserver(resize); ro.observe(stageEl);
 let lifeErr = 0, last = performance.now(), lastSave = performance.now(), lastCal = performance.now();
-let pondErr = 0;
+let pondErr = 0, bildN = 0;
 const loop = (now) => {
   const dt = Math.max(0, Math.min(0.1, (now - last) / 1000)); last = now; // das erste Bild kann einen Zeitstempel von vor dem Start tragen: nie rückwärts, sonst springt der Tag
   if (anim) { const t = Math.min(1, (now - anim.t0) / anim.dur), e = 1 - Math.pow(1 - t, 3); ['az', 'el', 'ppm', 'tx', 'ty', 'tz'].forEach((k) => { st[k] = anim.from[k] + (anim.to[k] - anim.from[k]) * e; }); if (t >= 1) anim = null; applyCam(); }
@@ -17487,7 +17672,8 @@ const loop = (now) => {
   if (NAC.an) STYLE.nachTick(hemi, sunL, STYLE.c('hemiStaerke') + STYLE.c('sonneStaerke'));
   if (LIC.schattenArt === 'karte') { Object.values(TREES3).forEach((T) => { T.shadow.visible = false; }); wallShadow.visible = false; } // gemalte Flecken weichen der Schattenkarte
   if (LIC.schattenArt === 'karte') STYLE.karteTick(R, scene, sunL, sunL.position.y > 0.3);
-  pbTick(); R.render(scene, cam); renderCube(); placeOverlay();
+  if (!window.__testBild || bildN++ % window.__testBild === 0) { pbTick(); R.render(scene, cam); renderCube(); } // Tests ohne Grafikkarte zeichnen nur jedes n-te Bild (tests/helpers.js); alles andere läuft je Bild
+  placeOverlay();
   requestAnimationFrame(loop);
 };
 document.body.classList.toggle('cozy', isCozy()); updModeSeg();
@@ -17628,7 +17814,7 @@ window.__api = {
   lightsEnds: () => { eveTick(0, 0); const l = lightsG.children.find((o) => o.isLine), p = l && l.geometry.getAttribute('position'); return p ? [[p.getX(0), p.getY(0), p.getZ(0)], [p.getX(p.count - 1), p.getY(p.count - 1), p.getZ(p.count - 1)]] : null; },
   catTexOk: (id) => !!catTex(id, 'sit0'),
   ladderAt: (i) => { const t = GARD.trees[i]; FIG.carry = 'leiter'; FIG.x = t.x + 0.4; FIG.z = t.z + 2; FIG.climb = null; startWork({ what: 'Tcut', pose: 'reach' }, 0); const C = FIG.climb; if (!C) return null; FIG.x = C.x; FIG.z = C.z; return { axis: [t.x, t.z], top: C.top, base: [C.x, C.z], rTop: Math.hypot(C.top[0] - t.x, C.top[2] - t.z), rStem: trunkR(t, C.top[1]), dBase: Math.hypot(C.x - t.x, C.z - t.z) }; },
-  tx: (f) => f({ regCan, sanGard, gardSet: (g) => { GARD = JSON.parse(JSON.stringify(g)); sanGard(); buildModel(); return GARD; }, packPlan, unpackPlan, ABST, abOf, CHRH, BIRD, homeView, fitGarden, shedDim, SHED, shedG, buildG, crate, placeProps, flyTo, flyHits, animBird, PCAT, updDeko, dekoMeshes, dekoSpotAt, dekoPlaceStart, openDekoObj, treePlace: () => treePlace, treePlaceGo, tpBuild, tpG, terraceY, sayV, taskSay, showAway, houseG, TOOLC, MEAD, seatOf, RASTSPOT, hitAt, hasLawn, CAT, KT, mkFlat, STYLE, hog, pile, nestBox, feeder, K, kAn, pflBild, PB, PLAN, INFO, infoDot, get TSIM() { return TSIM; }, get ACTS() { return ACTS; }, get GARD() { return GARD; }, get TACTS() { return TACTS; }, get WX() { return WX; }, set WX(w) { WX = w; }, st, treeYear, treesRun, treePreview, treeProject, pruneSuggest, treeTasks, treeCan, wxYear, genWX, runSim, sortOf, ulOf, OBST, OSORT, OUL, selectTree, renderPanel, bedLight, BEDS, cells, get SIM() { return SIM; }, fruitTo, treeStage, treeMood, phaseOf, mkPhase, resim, harvestByK, WIN, CROP, lookOf, grassDone, grassApply, grassLitres, get MEAD() { return MEAD; }, startMow, heapSim, scene, R, cam, vp, pick, pickTree, objPick, proj, curPPM, hitAt, showFlat, catTex, dogTexFor, slugT, BIRDT, SLUGM, BIRDS, LADY, dogOn, catHere, tapList, objCands, chr, faunaG, drawChr, chrWorn, figDo, treeSpot, bedSpot, FIG, TREES3, pondAmph, pondSpotAt, pondPlaceStart, POND3, gridFree: (x, z) => { buildGrid(); const q = gIdx(x, z); return q >= 0 && !!GRID.free[q]; }, chrY: () => chr.position.y, DOG, CAT, PCAT, ownCats, catWho, dogDays, birdLoss, scareEff, CATS, dogSpots, dogFresh, birdBed, treeYear, get POWER() { return POWER; }, powOk, powerDialog, eveSet, shedKitDialog, get eveK() { return eveK; }, fountainOn, vorkOk, kitOf, LOCS, pvmOf, yieldWhy, mintSpread, LEGUM, PEREN, shedSpotAt, shedShadeEst, shedWalls, shadeAt, shedPlaceStart, CRAFT, pumpOn, mothLoss, hogHome, stG, wallShadow, moodOf, get JOUR() { return JOUR; }, dogMarks, LAUSK, sanDog, buildAt, buildNow, buildEta, kitSteps, UPS, get TANK() { return TANK; }, shedKitDialog, roofShade, hedgeH, hedgeAt, hedgeShadeEst, HEDGE3, bathFull, bathSpotAt, guestsOf, perches, hedgeDialog, waterEff, hahnOn, hoseTap, sprOn, REG, REGIONS, sprSpot, RAST, rastSpot, rastStart, rastEnd, rastGuard, rastAuto, animRast, rastTraceM, rastBird, rastMs, OBJX, wxNow, wdOf, drawDog, DOGFUR, drawCat, CATC, petCatTex, beeT, hogT, ladyT, texFor, SHAPES, TOPV, BLIGHT, PEEPAL, DRYPAL, NPALE, hiTex, CATFUR, shedBuild, sanKit, KIT0, SHEDSIZE, SHEDCOVER, regF }),
+  tx: (f) => f({ CHR, CHR0, sanChr, UIVARS, FARBEN, kontrast, palSnap, halsband, jahrTick, horizontFarbe, regCan, sanGard, gardSet: (g) => { GARD = JSON.parse(JSON.stringify(g)); sanGard(); buildModel(); return GARD; }, packPlan, unpackPlan, ABST, abOf, CHRH, BIRD, homeView, fitGarden, shedDim, SHED, shedG, buildG, crate, placeProps, flyTo, flyHits, animBird, PCAT, updDeko, dekoMeshes, dekoSpotAt, dekoPlaceStart, openDekoObj, treePlace: () => treePlace, treePlaceGo, tpBuild, tpG, terraceY, sayV, taskSay, showAway, houseG, TOOLC, MEAD, seatOf, RASTSPOT, hitAt, hasLawn, CAT, KT, mkFlat, STYLE, hog, pile, nestBox, feeder, K, kAn, pflBild, PB, PLAN, INFO, infoDot, get TSIM() { return TSIM; }, get ACTS() { return ACTS; }, get GARD() { return GARD; }, get TACTS() { return TACTS; }, get WX() { return WX; }, set WX(w) { WX = w; }, st, treeYear, treesRun, treePreview, treeProject, pruneSuggest, treeTasks, treeCan, wxYear, genWX, runSim, sortOf, ulOf, OBST, OSORT, OUL, selectTree, renderPanel, bedLight, BEDS, cells, get SIM() { return SIM; }, fruitTo, treeStage, treeMood, phaseOf, mkPhase, resim, harvestByK, WIN, CROP, lookOf, grassDone, grassApply, grassLitres, get MEAD() { return MEAD; }, startMow, heapSim, scene, R, cam, vp, pick, pickTree, objPick, proj, curPPM, hitAt, showFlat, catTex, dogTexFor, slugT, BIRDT, SLUGM, BIRDS, LADY, dogOn, catHere, tapList, objCands, chr, faunaG, drawChr, chrWorn, figDo, treeSpot, bedSpot, FIG, TREES3, pondAmph, pondSpotAt, pondPlaceStart, POND3, gridFree: (x, z) => { buildGrid(); const q = gIdx(x, z); return q >= 0 && !!GRID.free[q]; }, chrY: () => chr.position.y, DOG, CAT, PCAT, ownCats, catWho, dogDays, birdLoss, scareEff, CATS, dogSpots, dogFresh, birdBed, treeYear, get POWER() { return POWER; }, powOk, powerDialog, eveSet, shedKitDialog, get eveK() { return eveK; }, fountainOn, vorkOk, kitOf, LOCS, pvmOf, yieldWhy, mintSpread, LEGUM, PEREN, shedSpotAt, shedShadeEst, shedWalls, shadeAt, shedPlaceStart, CRAFT, pumpOn, mothLoss, hogHome, stG, wallShadow, moodOf, get JOUR() { return JOUR; }, dogMarks, LAUSK, sanDog, buildAt, buildNow, buildEta, kitSteps, UPS, get TANK() { return TANK; }, shedKitDialog, roofShade, hedgeH, hedgeAt, hedgeShadeEst, HEDGE3, bathFull, bathSpotAt, guestsOf, perches, hedgeDialog, waterEff, hahnOn, hoseTap, sprOn, REG, REGIONS, sprSpot, RAST, rastSpot, rastStart, rastEnd, rastGuard, rastAuto, animRast, rastTraceM, rastBird, rastMs, OBJX, wxNow, wdOf, drawDog, DOGFUR, drawCat, CATC, petCatTex, beeT, hogT, ladyT, texFor, SHAPES, TOPV, BLIGHT, PEEPAL, DRYPAL, NPALE, hiTex, CATFUR, shedBuild, sanKit, KIT0, SHEDSIZE, SHEDCOVER, regF }),
   // Cozy-Einstieg und Spielspaß: Bildschirmpunkte von Beeten und Feldern, Stimmung, neuer Tag (für Tests)
   bedXY: (n) => { const b = BEDS[n], [x, y] = proj(b.x, b.h, b.z), r = stageEl.getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; },
   cellXY: (k) => { const c = cells[k], [x, y] = proj(c.x, c.b.h + 0.08, c.z), r = stageEl.getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; },

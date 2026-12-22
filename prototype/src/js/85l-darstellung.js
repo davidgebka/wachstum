@@ -1,15 +1,18 @@
 // ---------- Menü „Darstellung“ (C3-8, überarbeitet Welle 2 / P0-2): Palette als Farbkarten-Raster + Technik-Zeile ----------
 // Palette wechselt durch Neuladen (vorher save()), gespeichert in localStorage 'wachstum-palette'.
 // Der archivierte Stil `klassisch` (E15) und weiße Schnittkanten (E16) sind nicht mehr im Spielermenü; ?stil=klassisch bleibt rein intern als Rückfallpfad erreichbar.
-const darstNeu = (fn) => { try { save(); fn(); } catch (e) { console.error(e); } try { const u = new URL(location.href); ['stil', 'palette'].forEach((k) => u.searchParams.delete(k)); location.replace(u.href); } catch (e) { location.reload(); } };
-const darstPaletten = () => ['standard'].concat(Object.keys(STYLE.labor || {}));
+const darstNeu = (fn) => { try { save(); fn(); } catch (e) { console.error(e); } try { const u = new URL(location.href); ['stil', 'palette', 'bild'].forEach((k) => u.searchParams.delete(k)); location.replace(u.href); } catch (e) { location.reload(); } };
+const darstPaletten = () => ['region', 'standard'].concat(Object.keys(STYLE.labor || {}));
+const TOPFN = { waldgruen: 'Waldgrün', maigruen: 'Maigrün', blattgruen: 'Blattgrün', kirschbluete: 'Kirschblüte' };
+const topfName = (n) => TOPFN[n] || n[0].toUpperCase() + n.slice(1);
 const darstSwatches = (n) => {
+  if (n === 'region') return FARBEN.abstrakt.farben.filter((x) => x !== 'papier' && x !== 'tinte').map((x) => STYLE.topf[x]); // ihre auffälligsten Farben
   if (n === 'standard') return ['#d98d96', '#f2e4c2', '#1c1716', '#3d862c'];
   const p = STYLE.labor && STYLE.labor[n];
   if (p && Array.isArray(p.farben) && p.farben.length) return p.farben.slice(0, 4).map((f) => f.farbe || f).filter(Boolean);
   return ['#ede5d4', '#1c1716', '#3d862c', '#c84429'];
 };
-const darstLabel = (n) => (n === 'standard' ? 'Standard' : n.replace(/-/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase()));
+const darstLabel = (n) => (n === 'region' ? REG.n : n === 'standard' ? 'Standard' : n.replace(/-/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase()));
 // Zeile „Technik“: zeigt, ob Bildtafel, Karten und Kantenglättung laufen, den ersten Fehler und die GPU
 const darstTechnik = () => {
   let gpu = ''; try { const gl = R.getContext(), x = gl.getExtension('WEBGL_debug_renderer_info'); gpu = x ? gl.getParameter(x.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER); } catch (e) { /* ohne WebGL */ }
@@ -32,24 +35,27 @@ const darstHtml = () => {
   const countBtns = countOpts.map(([n, t]) => '<button type="button" data-n="' + n + '" aria-pressed="' + (maxN === n) + '">' + t + '</button>').join('');
   const swEdit = baseCols.map((c, i) => {
     const cur = (custom[i] && /^#[0-9a-f]{6}$/i.test(custom[i])) ? custom[i] : c;
-    const tip = baseLab && baseLab.farben[i] ? baseLab.farben[i].info : 'Farbe ' + (i + 1);
+    const tip = pal === 'region' ? topfName(FARBEN.liste[i]) : baseLab && baseLab.farben[i] ? baseLab.farben[i].info : 'Farbe ' + (i + 1);
     return '<label class="dsEditSw" title="' + esc(tip) + '"><input type="color" data-i="' + i + '" value="' + esc(cur) + '"><span>' + esc(cur.toUpperCase()) + '</span></label>';
   }).join('');
   return '<h2 id="dlgT">Darstellung</h2><div class="dsMenu">'
+    + '<h3>Bild</h3><div class="cseg" id="dsBild" role="group" aria-label="Bild"><button type="button" data-v="" aria-pressed="' + !STYLE.abstrakt + '">Darstellend</button><button type="button" data-v="abstrakt" aria-pressed="' + STYLE.abstrakt + '">Abstrakt</button></div>'
+    + '<p class="dsHint">Abstrakt zeigt den Garten in sechs Druckfarben, ohne Zwischentöne und mit farbigem Rasen.</p>'
     + '<h3>Farbpalette</h3><div class="dsPalGrid" id="dsPal" role="group" aria-label="Farbpalette wählen">' + cards + '</div>'
     + (baseCols.length ? '<h3>Farbanzahl (Reduktion)</h3><div class="cseg" id="dsCount" role="group" aria-label="Anzahl Farben">' + countBtns + '</div>'
       + '<h3>Farbwerte bearbeiten (' + baseCols.length + ')</h3><div class="dsEditGrid" id="dsEdit">' + swEdit + '</div>'
       + '<div class="dsActions"><button type="button" class="btn" id="dsApply">Übernehmen &amp; neu laden</button><button type="button" class="btn ghost" id="dsReset">Zurücksetzen</button><button type="button" class="btn ghost" id="dsCopy">JSON kopieren</button></div>' : '')
-    + '<p class="dsHint">Alle Regionen und 3D-Bauten nutzen die aktive Palette. Änderungen speichern den Garten und laden die Seite neu.</p>'
+    + '<p class="dsHint">Jede Region hat ihre eigenen Farben; Garten, Kleidung und Oberfläche richten sich danach. Eine andere Palette gilt in allen Regionen. Änderungen speichern den Garten und laden die Seite neu.</p>'
     + '<h3>Technik</h3><p class="dsHint" id="dsTechnik">' + esc(darstTechnik()) + '</p></div>';
 };
 ACT.darst = () => modal(darstHtml(), (el) => {
   const draftCustom = Object.assign({}, STYLE.paletteCustom || {});
   let draftN = STYLE.paletteMaxN || 0;
+  el.querySelectorAll('#dsBild button').forEach((b) => { b.onclick = () => { if (b.getAttribute('aria-pressed') !== 'true') darstNeu(() => { if (b.dataset.v) localStorage.setItem('wachstum-bild', b.dataset.v); else localStorage.removeItem('wachstum-bild'); }); }; });
   el.querySelectorAll('#dsPal button').forEach((b) => {
     b.onclick = () => {
       if (b.getAttribute('aria-pressed') === 'true') return;
-      darstNeu(() => { localStorage.setItem('wachstum-palette', b.dataset.v); localStorage.removeItem('wachstum-palette-custom'); localStorage.removeItem('wachstum-palette-n'); });
+      darstNeu(() => { if (b.dataset.v === 'region') localStorage.removeItem('wachstum-palette'); else localStorage.setItem('wachstum-palette', b.dataset.v); localStorage.removeItem('wachstum-palette-custom'); localStorage.removeItem('wachstum-palette-n'); });
     };
   });
   el.querySelectorAll('#dsCount button').forEach((b) => {
@@ -66,11 +72,11 @@ ACT.darst = () => modal(darstHtml(), (el) => {
   });
   const ap = el.querySelector('#dsApply');
   if (ap) ap.onclick = () => darstNeu(() => {
-    if (draftN > 0) localStorage.setItem('wachstum-palette-n', String(draftN)); else localStorage.removeItem('wachstum-palette-n');
-    if (Object.keys(draftCustom).length) localStorage.setItem('wachstum-palette-custom', JSON.stringify(draftCustom)); else localStorage.removeItem('wachstum-palette-custom');
+    if (draftN > 0) localStorage.setItem(STYLE.paletteKeys.n, String(draftN)); else localStorage.removeItem(STYLE.paletteKeys.n);
+    if (Object.keys(draftCustom).length) localStorage.setItem(STYLE.paletteKeys.c, JSON.stringify(draftCustom)); else localStorage.removeItem(STYLE.paletteKeys.c);
   });
   const rs = el.querySelector('#dsReset');
-  if (rs) rs.onclick = () => darstNeu(() => { localStorage.removeItem('wachstum-palette-custom'); localStorage.removeItem('wachstum-palette-n'); });
+  if (rs) rs.onclick = () => darstNeu(() => { localStorage.removeItem(STYLE.paletteKeys.c); localStorage.removeItem(STYLE.paletteKeys.n); });
   const cp = el.querySelector('#dsCopy');
   if (cp) cp.onclick = () => {
     const base = (STYLE.paletteBaseColors || []).map((c, i) => draftCustom[i] || c);

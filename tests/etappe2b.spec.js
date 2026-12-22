@@ -165,7 +165,7 @@ for (const [w, h] of [[390, 664], [360, 640]]) {
       await open(page);
       await page.evaluate(() => window.__api.focus(0));
       await page.evaluate(() => window.__api.toast('Deine Figur hilft dir im Garten. Willst du ihr Aussehen ändern?', true));
-      await page.waitForTimeout(500);
+      await expect.poll(async () => (await rect(page, '#toast')).b - (await rect(page, 'aside')).y, { timeout: 3000 }).toBeLessThanOrEqual(1); // Blatt und Meldung fahren noch
       const t = await rect(page, '#toast'), b = await rect(page, '#toast button'), a = await rect(page, 'aside');
       expect(t.x).toBeGreaterThanOrEqual(0); expect(t.r).toBeLessThanOrEqual(w);
       expect(b.x).toBeGreaterThanOrEqual(t.x); expect(b.r).toBeLessThanOrEqual(t.r);

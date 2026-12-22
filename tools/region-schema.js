@@ -33,6 +33,16 @@ const obj = (felder, offen) => (v) => {
 const TIERE = ['hund', 'katze'];           // Haustierarten mit Zeichnung (PETSP, 16-haustiere.js); F4 ergänzt weitere
 const NAMEN = eindeutig(liste(P.text, 3));
 const GESTEN = ['look', 'scrape', 'stretch', 'phone']; // Leerlauf-Gesten mit Zeichnung (00n2-puppe-zeichnen.js); F4 ergänzt Buch, Notizblock, Werkzeug
+// Farbtopf (STYLE.topf, 00l-paletten-labor.js): Pakete nennen Farben beim Namen
+const TOPF = ((read('00l-paletten-labor.js').match(/STYLE\.topf = \{([\s\S]*?)\};/) || [])[1] || '').match(/\w+(?=: '#)/g) || [];
+const topf = eins(...TOPF);
+const farben = (v) => {
+  const e = obj({ liste: eindeutig(liste(topf, 8)), 'rollen?': werte(topf), horizont: topf, ui: obj({ ton: topf, akzent: topf, gut: topf, gold: topf, wasser: topf }),
+    abstrakt: obj({ farben: eindeutig(liste(topf, 4)), rasen: topf, horizont: topf, 'rollen?': werte(topf) }), kleid: obj({ top: eindeutig(liste(topf, 6)), pantsC: eindeutig(liste(topf, 6)), boots: eindeutig(liste(topf, 6)) }) })(v);
+  if (e) return e; if (v.liste.length > 12) return 'liste: höchstens 12 Farben';
+  const fremd = [v.horizont, ...Object.values(v.rollen || {}), ...Object.values(v.ui), ...v.abstrakt.farben, ...Object.values(v.kleid).flat()].find((n) => !v.liste.includes(n)); if (fremd) return `${fremd} steht nicht in liste`;
+  const da = [v.abstrakt.rasen, v.abstrakt.horizont].find((n) => !v.abstrakt.farben.includes(n)); return da ? `abstrakt: ${da} steht nicht in farben` : '';
+};
 const TAG = zahl(1, 366);
 const tier = (v) => obj({ sp: eins(...TIERE), n: P.text }, true)(v);
 
@@ -87,6 +97,7 @@ const SCHEMA = {
   // Aussehen
   ownLook: { g: 'Aussehen', pf: 'frei', f: P.ja, t: 'Eigene Farben; außer in Süddeutschland immer `true`' },
   style: { g: 'Aussehen', pf: 'live', f: P.text, t: 'Stil des Pakets' },
+  farben: { g: 'Aussehen', pf: 'live', eigen: 1, f: farben, t: 'Regionspalette: 8 bis 12 Namen aus dem Farbtopf (`STYLE.topf`), Rollen, Hintergrund, Oberfläche, abstrakter Modus und je 6 Kleiderfarben' },
   ground: { g: 'Aussehen', pf: 'live', eigen: 1, f: obj({ soil: liste(P.farbe, 2), path: P.farbe, lawn: werte(P.farbe) }), t: 'Erde, Wege, Bodenfarbe je Jahreszeit' },
   scene: { g: 'Aussehen', pf: 'live', eigen: 1, f: obj({ sky: liste(P.farbe, 2), hemi: liste(P.farbe, 2), sun: P.farbe }, true), t: 'Himmel, Licht, Horizont' },
   props: { g: 'Aussehen', pf: 'live', eigen: 1, f: werte((v) => (Array.isArray(v) ? liste(P.farbe, 1)(v) : P.farbe(v))), t: 'Farben fester Gegenstände' },

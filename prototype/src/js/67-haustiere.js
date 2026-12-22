@@ -9,13 +9,13 @@ const PETCATPAL = {
 };
 // mit dem Fell einer Katze zeichnen: die gemeinsame Palette CATC wird kurz getauscht (wie catTex) und danach wiederhergestellt
 const withCatPal = (fur, fn) => {
-  const keep = Object.assign({}, CATC); Object.keys(CATC).forEach((k) => delete CATC[k]); Object.assign(CATC, PETCATPAL[fur] || PETCATPAL.getigert);
+  const keep = Object.assign({}, CATC); Object.keys(CATC).forEach((k) => delete CATC[k]); Object.assign(CATC, PETCATPAL[fur] || PETCATPAL.getigert, { band: halsband() });
   try { return fn(); } finally { Object.keys(CATC).forEach((k) => delete CATC[k]); Object.assign(CATC, keep); }
 };
 const PETCT = {};
 const petCatTex = (fur, pose) => {
-  if (!PETCT[fur]) { const T = {}; withCatPal(fur, () => CATPOSES.forEach(([p, n]) => { for (let f = 0; f < n; f++) T[p + f] = hiTex(128, 96, (g) => drawCat(g, p, f)); })); PETCT[fur] = T; }
-  return PETCT[fur][pose];
+  const key = fur + halsband(); if (!PETCT[key]) { const T = {}; withCatPal(fur, () => CATPOSES.forEach(([p, n]) => { for (let f = 0; f < n; f++) T[p + f] = hiTex(128, 96, (g) => drawCat(g, p, f)); })); PETCT[key] = T; }
+  return PETCT[key][pose];
 };
 PETSP.katze.draw = (g, p) => withCatPal(p.fur, () => drawCat(g, 'sit', 0));
 

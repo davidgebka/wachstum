@@ -1,16 +1,28 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.32",
+  "version": "0.33",
   "datum": "2026-12-22",
   "neu": [
-    "Alles in echter Größe: Die Figur ist jetzt etwa 1,70 m groß, und Schuppen, Regentonne, Bank, Tisch, Werkbank und Terrasse passen dazu.",
-    "Mehr Platz: Die Gärten sind auf etwa 14 × 9 m gewachsen. Dein gespeicherter Garten wächst beim ersten Laden mit, alles rückt auseinander. Beete, Bäume und Pflanzen bleiben, wie sie sind.",
-    "Pflanzabstand: Für jede Pflanzung kannst du weit, normal oder eng wählen. Eng bringt mehr, wenn Kompost, Wasser und Schneckenschutz mithalten. Weit ist genügsamer.",
-    "Hinsetzen sieht jetzt nach Sitzen aus: mit Knien, auf der Bank, dem Stuhl und auf dem Boden.",
-    "Große Vögel wie Krähe, Elster und Möwe sind schlanker und haben echte Maße. Hunde gibt es nur noch in einer Größe.",
-    "Die Startansicht schaut näher auf Beete und Schuppen."
+    "Jede Region hat ihre eigenen Farben: Altrosa, Rot und Waldgrün in Süddeutschland, Terrakotta, Olive und Meer in Ligurien, Indigo und Kirschblüte in Japan. Alle stammen aus einem gemeinsamen Farbtopf.",
+    "Der Hintergrund ist eine ruhige Farbe der Region. Jede Jahreszeit legt einen zarten Farbton über den Garten, tiefe Sonne wärmt ihn.",
+    "Neu unter „Darstellung“: das Bild „Abstrakt“. Es zeigt deinen Garten wie ein Plakat in sechs Farben.",
+    "Knöpfe, Karten und Menüs tragen die Farben der Region und sind besser lesbar, auch im dunklen Modus.",
+    "Für Oberteil, Hose und Schuhe gibt es je sechs Farben, passend zur Region. Hund und eigene Katze tragen ein Halsband in der Farbe des Oberteils.",
+    "Die Figur geht zügiger, passend zu den größeren Gärten."
   ],
   "frueher": [
+    {
+      "version": "0.32",
+      "datum": "2026-12-22",
+      "neu": [
+        "Alles in echter Größe: Die Figur ist jetzt etwa 1,70 m groß, und Schuppen, Regentonne, Bank, Tisch, Werkbank und Terrasse passen dazu.",
+        "Mehr Platz: Die Gärten sind auf etwa 14 × 9 m gewachsen. Dein gespeicherter Garten wächst beim ersten Laden mit, alles rückt auseinander. Beete, Bäume und Pflanzen bleiben, wie sie sind.",
+        "Pflanzabstand: Für jede Pflanzung kannst du weit, normal oder eng wählen. Eng bringt mehr, wenn Kompost, Wasser und Schneckenschutz mithalten. Weit ist genügsamer.",
+        "Hinsetzen sieht jetzt nach Sitzen aus: mit Knien, auf der Bank, dem Stuhl und auf dem Boden.",
+        "Große Vögel wie Krähe, Elster und Möwe sind schlanker und haben echte Maße. Hunde gibt es nur noch in einer Größe.",
+        "Die Startansicht schaut näher auf Beete und Schuppen."
+      ]
+    },
     {
       "version": "0.31",
       "datum": "2026-12-22",
@@ -258,7 +270,7 @@
     }
   ],
   "geplant": [
-    "Neue Regionen, eine nach der anderen: Japan (Tōhoku), Island mit Erdwärme-Gewächshaus, New York, Levante, Kenia, Kerala, Xochimilco (Chinampas) und Aotearoa (Māra Kai).",
+    "Neue Regionen, eine nach der anderen: Island mit Erdwärme-Gewächshaus, New York, Levante, Kenia, Kerala, Xochimilco (Chinampas) und Aotearoa (Māra Kai).",
     "Später: Hühner, Laufenten und vielleicht Ziege oder Schaf; Frühbeet und Gewächshaus; Samen, Jungpflanzen oder veredelte Pflanzen kaufen."
   ]
 }

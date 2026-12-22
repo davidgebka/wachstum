@@ -67,6 +67,19 @@ REGIONS.sued = {
   house: { kind: 'sued' },
   // Boden, Wege, Rasen: Erde der Beete (zwei Töne im Wechsel), Wegbelag, Rasen je Jahreszeit (win, spr, sum, dry, aut) und seitlicher Rand
   style: 'papier',
+  // Farben (Etappe F3): Auswahl aus dem Farbtopf (STYLE.topf), Hintergrund, abstrakter Modus und Kleidung
+  farben: {
+    liste: ['papier', 'tinte', 'schiefer', 'holz', 'altrosa', 'waldgruen', 'maigruen', 'zinnober', 'terrakotta', 'ocker', 'schieferblau'],
+    rollen: { RasenDuerr: 'papier' }, // trocken bleicht das Altrosa aus, statt wie Ligurien zu werden
+    horizont: 'papier',
+    abstrakt: { farben: ['papier', 'tinte', 'altrosa', 'waldgruen', 'zinnober', 'ocker'], rasen: 'altrosa', horizont: 'ocker' },
+    ui: { ton: 'altrosa', akzent: 'zinnober', gut: 'waldgruen', gold: 'ocker', wasser: 'schieferblau' },
+    kleid: {
+      top: ['terrakotta', 'maigruen', 'schieferblau', 'ocker', 'altrosa', 'papier'],
+      pantsC: ['schieferblau', 'tinte', 'waldgruen', 'holz', 'schiefer', 'ocker'],
+      boots: ['waldgruen', 'ocker', 'holz', 'tinte', 'zinnober', 'schieferblau'],
+    },
+  },
   ground: { soil: ['#8c5432', '#8c5432'], path: '#fae0c8', lawn: { win: '#9ec466', spr: '#9ec466', sum: '#d9ccb0', dry: '#d9ccb0', aut: '#9ec466', side: '#9a9690' } },
   // Hintergrund und Licht: weiche Alb-/Voralpen-Hügel in Grüntönen mit sanftem Horizontdunst
   scene: {

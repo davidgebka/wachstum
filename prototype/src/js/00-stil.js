@@ -45,7 +45,10 @@ const STYLE = {
       return '#ff00ff'; // unbekannte Rolle fällt auf (Magenta)
     },
   },
-  mische(a, b, t) { return '#' + new THREE.Color(a).lerp(new THREE.Color(b), t).getHexString(); },
+  mische(a, b, t) { // ohne three.js, weil die Palette vor der Szene feststeht
+    const z = (h) => { h = String(h).slice(1); return parseInt(h.length === 3 ? h.replace(/./g, '$&$&') : h, 16); }, x = z(a), y = z(b);
+    return '#' + [16, 8, 0].map((v) => { const p = (x >> v) & 255, q = (y >> v) & 255; return Math.max(0, Math.min(255, (p + (q - p) * t) | 0)).toString(16).padStart(2, '0'); }).join('');
+  },
   _gc: {}, _leeren() { this._gc = {}; },
   // Verweise in einem Wert (Text, Liste, Tabelle) durch Farben ersetzen; Kopie, Eingabe bleibt unverändert
   aufl(v) {

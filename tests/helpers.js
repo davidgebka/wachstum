@@ -9,6 +9,8 @@ const open = async (page, opt = {}) => {
   page.on('console', (m) => { if (m.type() === 'error' && !/fonts\.(googleapis|gstatic)/.test(m.text()) && !/ERR_FAILED|ERR_INTERNET_DISCONNECTED/.test(m.text())) errors.push(m.text()); });
   await page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
   if (!opt.startgarten) await page.addInitScript((g) => { window.__testGarten = g; }, TESTGARTEN);
+  // Ohne Grafikkarte kostet das Zeichnen rund 120 ms je Bild: nur jedes 8. Bild malen, Spiel und Oberfläche laufen trotzdem in jedem Bild
+  await page.addInitScript(() => { window.__testBild = 8; });
   if (opt.before) await opt.before(page);
   await page.goto(opt.path || 'index.html');
   await page.waitForFunction(() => window.__api && window.__st);

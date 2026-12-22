@@ -22,6 +22,8 @@ STYLE.effekte = STYLE.effekte || {}; // Effektwerte je Palette (siehe 00l)
   const explicitStd = q === 'standard' || (!q && s === 'standard');
   name = explicitStd ? null : (q || s);
   const a = STYLE.stile[STYLE.akt];
+  // Ohne Wahl gelten die Farben der Region (15b-regionspalette.js). Wer früher basis20 von Hand geändert hat, behält basis20 mit seinen Farben.
+  if (!name && !explicitStd && (Object.keys(custom).length || maxN)) name = 'basis20';
   const useDefault = !name && !explicitStd && a && a.defaultPalette && Object.prototype.hasOwnProperty.call(STYLE.paletten, a.defaultPalette);
   if (useDefault) name = a.defaultPalette;
   if (name && !Object.prototype.hasOwnProperty.call(STYLE.paletten, name)) { console.warn('Palette „' + name + '“ ist unbekannt, es gilt der Standard. Bekannt: ' + Object.keys(STYLE.paletten).join(', ')); if (name === s) try { localStorage.removeItem(KEY); } catch (e) {} name = null; }
@@ -90,7 +92,11 @@ STYLE.effekte = STYLE.effekte || {}; // Effektwerte je Palette (siehe 00l)
   STYLE.paletteCustom = custom;
   STYLE.paletteBaseColors = presetCols;
   STYLE.paletteActiveColors = activeColors;
-  STYLE.palSnap = (hex) => (activeColors.length && hexToRgb(hex)) ? pickNearest(hex, activeColors) : hex;
+  STYLE.palErsatz = null; // Regionspalette: feste Zuordnung Topffarbe -> Regionsfarbe
+  STYLE.palNah = pickNearest;
+  STYLE.palSnap = (hex) => { const P = STYLE.paletteActiveColors; if (!P.length || !hexToRgb(hex)) return hex; const h = normHex(hex); const E = STYLE.palErsatz; return E ? E[h] || E[pickNearest(h, Object.keys(E))] : pickNearest(h, P); }; // fremde Farbe: erst die nächste Topffarbe, dann deren Ersatz
+  STYLE.paletteRegion = !!useDefault;
+  STYLE.paletteKeys = { n: KEY_N, c: KEY_C };
   STYLE.palHex = (role, fallback) => {
     try { const v = STYLE.palette && STYLE.palette.rolle(role); if (v && v !== '#ff00ff') return STYLE.palSnap(v); } catch (e) {}
     return fallback ? STYLE.palSnap(fallback) : '#f5ebd2';

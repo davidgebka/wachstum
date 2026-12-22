@@ -12,7 +12,7 @@ Short operational guide for coding agents working in this repository.
   ```bash
   node tests/check-regions.js
   ```
-- **E2E tests:** `cd tests && npm test` (Playwright).
+- **E2E tests:** `cd tests && npm test` (Playwright). While working, run only the affected spec files; run the full suite once before a release (GitHub repeats it on every push). `helpers.open` draws only every 8th frame (`window.__testBild`) because software rendering costs ~120 ms per frame; wait for results (`expect.poll`), not for fixed times.
 
 ## Region & Asset Database Tool (`tools/`)
 Use this to inspect, compare, and edit regions **losslessly** without manually grepping dozens of JS files:
@@ -38,5 +38,5 @@ Use this to inspect, compare, and edit regions **losslessly** without manually g
 - **Keep Süddeutschland simulation defaults intact** (`tests/vergleich-sued.json`).
   - **Single exception — Etappe F2 (E22, `docs/11-roadmap.md`):** the planned model-scale switch (character ~1.70 m, real-world dimensions, finer bed grid) may change the baseline. In that case regenerate `tests/vergleich-sued.json` deliberately in a dedicated commit that documents and justifies the deviation (before/after comparison of yields and water balance), and migrate old save games. `LOCS` order stays untouched. All other changes must keep the baseline unchanged.
 - **Localization (E7/E9):** Character speech bubbles (`REG.say` / `pause.sprueche`) are 100% localized in each live region; UI menus stay German.
-- **Regional palette:** Non-`sued` regions set `ownLook: true`; manual palette selection in „Darstellung“ (`STYLE.paletteUser`) still overrides it cleanly.
+- **Regional palette:** Every region lists its colours by name in `farben` (subset of the global pool `STYLE.topf`); hex codes in packages must come from that pool. Non-`sued` regions set `ownLook: true`; manual palette selection in „Darstellung“ (`STYLE.paletteUser`) still overrides it cleanly.
 - **Cozy chapters:** Any region with custom `REG.goals` should also define `REG.chapters` referencing valid goal IDs (checked by `tests/check-regions.js`).

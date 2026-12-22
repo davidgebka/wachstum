@@ -115,6 +115,18 @@ REGDEF.jp = (S) => ({
     x: 0, w: 4.6, d: 1.55, porchD: 0.9, porchY: 0.24
   },
   style: 'papier',
+  // Farben (Etappe F3): Indigo, Kirschblüte, Zinnober und Holz
+  farben: {
+    liste: ['papier', 'tinte', 'schiefer', 'holz', 'indigo', 'kirschbluete', 'zinnober', 'terrakotta', 'waldgruen', 'maigruen', 'ocker'],
+    horizont: 'kirschbluete',
+    abstrakt: { farben: ['papier', 'tinte', 'indigo', 'zinnober', 'kirschbluete', 'waldgruen'], rasen: 'kirschbluete', horizont: 'papier' },
+    ui: { ton: 'kirschbluete', akzent: 'zinnober', gut: 'waldgruen', gold: 'ocker', wasser: 'indigo' },
+    kleid: {
+      top: ['indigo', 'waldgruen', 'kirschbluete', 'ocker', 'zinnober', 'papier'],
+      pantsC: ['indigo', 'tinte', 'schiefer', 'holz', 'waldgruen', 'papier'],
+      boots: ['waldgruen', 'ocker', 'holz', 'tinte', 'zinnober', 'indigo'],
+    },
+  },
   ground: { soil: ['#543222', '#8c5432'], path: '#9a9690', lawn: { win: '#9a9690', spr: '#9ec466', sum: '#6bb340', dry: '#9ec466', aut: '#9a9690', side: '#3d862c' } },
   scene: {
     sky: ['#e8ecee', '#2b2422'], hemi: ['#e8ecee', '#9a9690'], sun: '#f5ebd2', hill: ['#3d862c', '#2b2422'], haze: '#e8ecee',
