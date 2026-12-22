@@ -49,6 +49,13 @@ REGIONS.sued = {
   // Wildtiere nach Rolle (R6). schnecke: frisst nachts Schnecken, überwintert im Laubhaufen (−30 % Schneckenschaden). k = Zeichnung
   // (der Igel; eine Kröte zeichnet später das Japan-Paket), a/d = Artikel, n/pl = Name. Weitere Rollen kommen mit den Paketen:
   // bestaeuber, nachtlicht (Glühwürmchen), mauer (Eidechse, Gecko), laut (Zikaden).
+  // Unkraut in den Beeten (28c-unkraut.js)
+  unkraut: { stark: 1, arten: [
+    { n: 'Vogelmiere', form: 'teppich', c: 'blattgruen', von: 1, bis: 170, t: 'Keimt schon bei Kälte und deckt den Boden schnell. Essbar, schmeckt nach jungem Mais.' },
+    { n: 'Giersch', form: 'kraut', c: 'waldgruen', von: 95, bis: 300, t: 'Kommt aus kleinen Wurzelstücken wieder. Junge Blätter schmecken wie Petersilie.' },
+    { n: 'Franzosenkraut', form: 'kraut', c: 'blattgruen', von: 150, bis: 295, t: 'Mag lockeren, gut gedüngten Gemüseboden und stirbt beim ersten Frost.' },
+    { n: 'Vogelmiere', form: 'teppich', c: 'blattgruen', von: 296, bis: 366, t: 'Keimt im Herbst noch einmal.' }
+  ] },
   fauna: {
     schnecke: { k: 'igel', n: 'Igel', pl: 'Igel', a: 'Ein', d: 'Der', t: 'Der Igel rollt sich ein. Nachts frisst er Schnecken; im Laubhaufen überwintert er.' }
   },

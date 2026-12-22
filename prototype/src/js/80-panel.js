@@ -267,7 +267,7 @@ const fleeceOnAt = (b, d) => actsOf('fleece', b.id, st.year).some((e) => d >= e.
 const stormAhead = (b, d) => { if (!WX.storm) return 0; const h = frostHorizon(d); for (let q = Math.max(1, d); q <= Math.min(365, d + h); q++) { if (WX.storm[q] && b.cells.some((c) => { const p = phaseOf(c, q); return p && STORMK[p.k]; })) return q; } return 0; };
 const tieOnAt = (b, d) => actsOf('tie', b.id, st.year).some((e) => d >= e.d && d - e.d < 5);
 const actionsBox = (b, d) => {
-  const nm = { comp: 'Kompost', water: 'Gießen', leaf: 'Blätter entfernt', slug: 'Schnecken gesammelt', fleece: 'Vlies', tie: 'Angebunden', spray: 'Blattläuse abgespritzt', turn: 'Kompost umgesetzt', poop: 'Katzenhaufen weg' };
+  const nm = { comp: 'Kompost', water: 'Gießen', leaf: 'Blätter entfernt', slug: 'Schnecken gesammelt', fleece: 'Vlies', tie: 'Angebunden', spray: 'Blattläuse abgespritzt', turn: 'Kompost umgesetzt', poop: 'Katzenhaufen weg', weed: 'Gejätet' };
   const lst = ACTS.filter((e) => e.b === b.id && (e.y || Y0) === st.year).sort((x, y) => x.d - y.d);
   const when = d === tod() ? 'heute' : 'am ' + fmt(d), lit = Math.round(10 * b.w * b.d);
   const hasT = b.cells.some((c) => c.plan.some((p) => p.k === 'T')), sick = b.cells.some((c) => c.hs[dI(d)] > 0.02 && phaseOf(c, d) && phaseOf(c, d).k === 'T');
@@ -277,6 +277,7 @@ const actionsBox = (b, d) => {
   { const sa = stormAhead(b, d); if (sa || tieOnAt(b, d)) h += actRow('Anbinden', (sa ? 'Sturm am ' + fmt(sa) + ' angesagt. ' : 'Ist angebunden. ') + 'Mit Schnur an Stäben festgebunden, brechen Tomaten, Bohnen und Gurken viel seltener.' + ok('plausibel'), 'tie', tieOnAt(b, d) ? 'Angebunden' : 'Anbinden', UIC.vlies, tieOnAt(b, d)); }
   h += actRow('Kompost geben', 'etwa 3 l/m² (' + Math.round(3 * b.w * b.d) + ' l vom Haufen, dort ' + (SIM.heap ? Math.round(SIM.heap.mat[dI(d)]) : 0) + ' l reif), in zwei Monaten werden rund 60 kg N/ha pflanzenverfügbar.', 'comp', hasAct('comp', b.id, d) ? 'Kompost liegt' : heapLeft(d) < compNeed(b) ? 'Haufen ist leer' : 'Düngen', null, hasAct('comp', b.id, d));
   h += actRow('Gießen', '10 l/m², für dieses Beet ' + lit + ' l. ' + (hoseTap() ? 'Der Schlauch hängt am Wasserhahn: Leitungswasser.' : 'Erst aus der Regentonne, dann Leitungswasser.'), 'water', hasAct('water', b.id, d) ? 'Gegossen' : 'Gießen', UIC.wasser, hasAct('water', b.id, d));
+  if (ukBeet(b, d) > 0.12) h += actRow('Jäten', ukSatz(b, d) + 'Es nimmt Wasser und Stickstoff und überwächst vor allem junge Pflanzen.' + ok('belegt'), 'weed', hasAct('weed', b.id, d) ? 'Gejätet' : 'Jäten', UIC.kulturKurz, hasAct('weed', b.id, d));
   if (hasT) h += actRow('Regendach über den Tomaten', 'hält die Blätter trocken, Krautfäule bricht viel seltener aus.' + ok('belegt'), 'roof', b.roof ? 'Dach steht' : 'Aufstellen', null, b.roof);
   if (sick) h += actRow('Kranke Blätter abzupfen', 'bremst die Ausbreitung der Krautfäule, heilt aber nicht.' + ok('plausibel'), 'leaf', 'Abzupfen', UIC.erde);
   h += actRow('Schneckenkragen', 'Ringe aus Kunststoff um Jungpflanzen, schützen etwa vier Fünftel.' + ok('plausibel'), 'collar', b.collar ? 'Liegen' : 'Setzen', null, b.collar);
@@ -308,6 +309,7 @@ const nTasks = (d) => {
     if (tom.some((c) => c.hs[dd] > 0.08)) out.push({ b: b.n, act: 'leaf', t: 'Krautfäule: befallene Blätter entfernen' + (tom.some((c) => phaseOf(c, d).k === 'T') && !b.roof ? ', Regendach aufstellen' : ''), n: true });
     else if (SIM.kp[dd] > 0.9 && !(b.roof && tom.every((c) => phaseOf(c, d).k === 'T'))) out.push({ b: b.n, t: 'Krautfäule-Wetter: Blätter trocken halten, nur von unten gießen', n: false });
   });
+  BEDS.forEach((b) => { const u = ukTask(b, d); if (u) out.push({ b: b.n, act: 'weed', t: 'Unkraut jäten: ' + ukNamen(d) + (ukJung(b, d) ? ' überwächst die jungen Pflanzen' : ''), n: u.n }); });
   if (SIM.sp[dd] > 1.6) BEDS.forEach((b) => { if (b.collar) return; if (b.cells.some((c) => { const p = phaseOf(c, d); return p && SLUG[p.k] && d - p.a < 28; })) out.push({ b: b.n, t: 'Schnecken unterwegs: Jungpflanzen schützen', n: true, act: 'slug' }); });
   BEDS.forEach((b) => { if (!b._ap || b._ap[dd] < 0.4 || b._ld[dd] > 0.3) return; const h = b.cells.map((c) => phaseOf(c, d)).filter((p) => p && APH[p.k] >= 0.5).sort((x, y) => APH[y.k] - APH[x.k])[0]; if (h) out.push({ b: b.n, act: 'spray', n: true, t: 'Blattläuse an ' + (h.k === 'B' ? 'den Buschbohnen' : nmK(h.k)) + ': mit scharfem Wasserstrahl abspritzen' }); });
   BEDS.forEach((b) => { const sa = stormAhead(b, d); if (sa && !tieOnAt(b, sa)) out.push({ b: b.n, t: 'Sturm am ' + fmt(sa) + ': Tomaten, Bohnen und Gurken anbinden', n: true, act: 'tie' }); });
@@ -377,7 +379,7 @@ const careAct = (t) => {
 };
 ACT.tank2 = () => CMD.tank2();
 ACT.taskDone = (el) => CMD.task(el.dataset.k, el.dataset.t, el.dataset.b, el.dataset.a, el.dataset.tr || undefined);
-ACT.nextYear = () => newYear(); ACT.fleece = () => addAct('fleece'); ACT.tie = () => addAct('tie'); ACT.comp = () => careAct('comp'); ACT.water = () => careAct('water'); ACT.leaf = () => addAct('leaf'); ACT.slug = () => addAct('slug'); ACT.spray = () => addAct('spray'); ACT.poop = () => addAct('poop'); ACT.sound = toggleSound; ACT.turnheap = () => { CMD.turnHeap(); toast('Kompost umgesetzt: rottet dieses Jahr schneller'); };
+ACT.nextYear = () => newYear(); ACT.fleece = () => addAct('fleece'); ACT.tie = () => addAct('tie'); ACT.comp = () => careAct('comp'); ACT.water = () => careAct('water'); ACT.leaf = () => addAct('leaf'); ACT.weed = () => addAct('weed'); ACT.slug = () => addAct('slug'); ACT.spray = () => addAct('spray'); ACT.poop = () => addAct('poop'); ACT.sound = toggleSound; ACT.turnheap = () => { CMD.turnHeap(); toast('Kompost umgesetzt: rottet dieses Jahr schneller'); };
 const resim = () => { runSim(); refresh(true); scheduleThumbs(); save(); };
 $('#secPlant').addEventListener('change', (e) => { const el = e.target.closest('select[data-act]'); if (el && ACT[el.dataset.act]) ACT[el.dataset.act](el); });
 $('#seedSheet').addEventListener('click', (e) => { const el = e.target.closest('[data-act]'); if (!el || el.disabled) return; const f = ACT[el.dataset.act]; if (f) f(el); });

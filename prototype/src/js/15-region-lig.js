@@ -166,6 +166,13 @@ REGDEF.lig = (S) => ({
   },
   // Bodenbewuchs statt Rasen: Wildkräuter und trockene Wiese (93-wiese.js)
   wiese: 'kraeuter',
+  // Unkraut in den Beeten (28c-unkraut.js): Sommertrockenheit bremst, der milde Winter lässt es fast ganzjährig keimen
+  unkraut: { stark: 0.95, arten: [
+    { n: 'Glaskraut (Parietaria)', form: 'kraut', c: 'waldgruen', von: 1, bis: 160, t: 'Wächst aus jeder Mauerfuge. Der Blütenstaub ist am Mittelmeer ein häufiger Auslöser für Heuschnupfen.' },
+    { n: 'Hundszahngras (Gramigna)', form: 'gras', c: 'blattgruen', von: 100, bis: 310, t: 'Treibt aus kriechenden Ausläufern. Abreißen genügt nicht, die Wurzel muss mit.' },
+    { n: 'Portulak (Portulaca)', form: 'teppich', c: 'waldgruen', von: 140, bis: 300, t: 'Verträgt Hitze und Trockenheit. Essbar: kommt in Ligurien in den Salat.' },
+    { n: 'Vogelmiere (Centocchio)', form: 'teppich', c: 'blattgruen', von: 290, bis: 366, t: 'Keimt mit dem Herbstregen.' }
+  ] },
   // Seltener Besuch, der Beete umgräbt (41-schaeden.js, 67b-wildschwein.js)
   wild: { k: 'cinghiale', n: 'Wildschwein (Cinghiale)', t: 'Kommt in manchen Nächten aus der Macchia, vor allem im Herbst, und bricht Beete nach Wurzeln und Larven auf.' },
   intro: 'Benvenuto in Ligurien! Dein Orto liegt auf einer Steinterrasse (fascia) über dem Meer. Im Sommer ist das Wasser der Zisterne knapp — mulche gut und gieße sparsam.',
@@ -297,6 +304,7 @@ REGDEF.lig = (S) => ({
     spray: ['Via gli afidi, solo con acqua!', 'Una bella doccia fresca.', 'Le coccinelle faranno il resto.'],
     comp: ['Compost fresco, oro nero per le fasce.', 'Nutrimento naturale per la terra.', 'Un po\' di forza per l\'orto.'],
     leaf: ['Via le foglie secche.', 'Così la pianta respira meglio.', 'Niente foglie malate nel compost.'],
+    weed: ['Via la gramigna, con tutta la radice!', 'La portulaca la tengo per l\'insalata.', 'Così le piantine respirano.'],
     slug: ['Via le lumache dall\'insalata!', 'Fuori dall\'orto, piccole!', 'Non la mia lattuga, stasera.'],
     tie: ['Legato bene contro il libeccio.', 'Così non si spezza col vento.', 'Un nodo saldo e via.'],
     fleece: ['Un po\' di tessuto se arriva la tramontana.', 'Stanotte fa fresco, meglio coprire.', 'Al riparo fino a domani mattina.'],

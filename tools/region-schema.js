@@ -79,6 +79,7 @@ const SCHEMA = {
   birdCalls: { g: 'Tiere', pf: 'live', eigen: 1, f: liste((c) => P.text(typeof c === 'string' ? c : c.k), 4), t: 'Vogelstimmen aus `CALLK`' },
   fauna: { g: 'Tiere', pf: 'live', eigen: 1, f: werte(obj({ k: P.text, n: P.text, t: P.text }, true)), t: 'Wildtiere nach Rolle (`schnecke`, `mauer`, `laut` …)' },
   wild: { g: 'Tiere', pf: 'frei', eigen: 1, f: obj({ k: P.text, n: P.text, t: P.text }), t: 'Seltener Besuch, der Beete umgräbt (`41-schaeden.js`, `67b-wildschwein.js`); fehlt das Feld, kommt keiner' },
+  unkraut: { g: 'Pflanzen', pf: 'live', eigen: 1, f: obj({ stark: zahl(0.3, 2), arten: liste(obj({ n: P.text, form: eins('teppich', 'kraut', 'gras', 'schaft'), c: topf, von: TAG, bis: TAG, t: P.text }), 2) }), t: 'Unkraut in den Beeten (`28c-unkraut.js`): `stark` = Wuchs gegenüber Süddeutschland, `arten` mit Wuchsform, Farbe und Jahreszeit' },
   cats: { g: 'Tiere', pf: 'live', eigen: 1, f: liste(obj({ id: P.text, n: P.text, fell: P.text, ch: P.text, dig: zahl(0, 3), p: zahl(1, 100), t: P.text }), 1), t: 'Nachbarskatzen, die zu Besuch kommen' },
   pets: { g: 'Tiere', pf: 'live', eigen: 1, f: obj({ arten: eindeutig(liste(eins(...TIERE), 1)), start: liste(tier), def: werte((v) => (v && P.text(v.n) === '' ? '' : 'n fehlt')), names: werte(NAMEN), 'besuch?': eindeutig(liste(eins(...TIERE))) }), t: 'Haustiere: erlaubte `arten`, Startliste, Voreinstellung, Namenslisten je Art, `besuch` = erlaubte Besuchstiere' },
   // Figur

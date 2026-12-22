@@ -36,6 +36,7 @@ const updStates = (d, solo) => {
   const key = q + '|' + planVer + '|' + simVer + '|' + !!solo + '|' + bf.join('') + gm.join('') + bn.join('') + tn.join('') + tf.join('') + tb.join('') + tl.join('') + dc.join(',') + GARD.trees.map((t) => t.id + t.x + t.z).join();
   if (key === stKey) return; stKey = key;
   stG.children.slice().forEach((m) => { stG.remove(m); if (m.isInstancedMesh) m.dispose(); });
+  ukBild(q, solo); // Unkraut (68b-unkraut-bild.js)
   BEDS.forEach((b, n) => {
     if (gm[n]) { const m = new THREE.Mesh(unitPlane, gmMatFor(b)); m.scale.set(b.w - 0.04, b.d - 0.04, 1); m.rotation.x = -Math.PI / 2; m.position.set(b.x, b.h + 0.006, b.z); m.userData.gmulch = b.id; stG.add(m); }
     if (bn[n] && !bf[n]) { const long = b.w >= b.d, len = long ? b.w : b.d, wid = long ? b.d : b.w; const m = new THREE.Mesh(STG.tun, netM); m.scale.set(wid / 2 + 0.03, 0.4, len + 0.06); if (long) m.rotation.y = Math.PI / 2; m.position.set(b.x, b.h, b.z); m.renderOrder = 2; m.userData.net = b.id; stG.add(m); }

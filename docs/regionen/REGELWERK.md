@@ -91,6 +91,15 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Das Schema dazu ste
 | `birdCalls` | ja, eigener Wert | Vogelstimmen aus `CALLK` |
 | `fauna` | ja, eigener Wert | Wildtiere nach Rolle (`schnecke`, `mauer`, `laut` …) |
 | `wild` | freiwillig | Seltener Besuch, der Beete umgräbt (`41-schaeden.js`, `67b-wildschwein.js`); fehlt das Feld, kommt keiner |
+
+### Pflanzen
+| Feld | Pflicht | Bedeutung |
+|---|---|---|
+| `unkraut` | ja, eigener Wert | Unkraut in den Beeten (`28c-unkraut.js`): `stark` = Wuchs gegenüber Süddeutschland, `arten` mit Wuchsform, Farbe und Jahreszeit |
+
+### Tiere
+| Feld | Pflicht | Bedeutung |
+|---|---|---|
 | `cats` | ja, eigener Wert | Nachbarskatzen, die zu Besuch kommen |
 | `pets` | ja, eigener Wert | Haustiere: erlaubte `arten`, Startliste, Voreinstellung, Namenslisten je Art, `besuch` = erlaubte Besuchstiere |
 

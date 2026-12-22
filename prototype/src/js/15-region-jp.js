@@ -73,6 +73,12 @@ REGDEF.jp = (S) => ({
   // Leerlauf-Gesten: kein Handy; Gartenbuch führen, Werkzeug pflegen, zu den Bergen schauen
   gesten: [{ k: 'notiz', p: 1, ort: 'beet' }, { k: 'notiz', p: 0.4 }, { k: 'werkzeug', p: 0.9 }, { k: 'look', p: 0.8 }, { k: 'ferne', p: 0.7, wetter: 'trocken' }, { k: 'stretch', p: 0.5 }, { k: 'buch', p: 0.5, von: 15, bis: 24 }],
   // Wildtiere (Tōhoku: Kröten/Igel-Helfer gegen Schnecken in der Tsuyu, Sommer-Zikaden)
+  // Unkraut in den Beeten (28c-unkraut.js): feuchtwarme Regenzeit, deshalb wächst es hier am schnellsten
+  unkraut: { stark: 1.2, arten: [
+    { n: 'Ackerschachtelhalm (Sugina)', form: 'schaft', c: 'waldgruen', von: 95, bis: 300, t: 'Die Wurzeln reichen tief, er kommt immer wieder. Seine Sporentriebe (Tsukushi) isst man im Frühling.' },
+    { n: 'Fingerhirse (Mehishiba)', form: 'gras', c: 'blattgruen', von: 145, bis: 290, t: 'Breitet sich in der Regenzeit schnell aus und wurzelt an jedem Knoten.' },
+    { n: 'Portulak (Suberihiyu)', form: 'teppich', c: 'waldgruen', von: 160, bis: 280, t: 'Wächst auch auf heißem, trockenem Boden. In Tōhoku wird er getrocknet und gekocht.' }
+  ] },
   fauna: {
     schnecke: { k: 'igel', n: 'Kröte & Igel (ガマガエル)', pl: 'Gartenhelfer', a: 'Ein', d: 'Der', t: 'In der feuchten Tsuyu-Zeit fressen Kröten und Igel nachts Schnecken zwischen den Beeten.' },
     laut: { k: 'semi', n: 'Zikade (蝉)', pl: 'Zikaden', a: 'Eine', d: 'Die', t: 'Im Hochsommer singen die Zikaden in den Zedern und Kakibäumen.' }
@@ -265,6 +271,7 @@ REGDEF.jp = (S) => ({
     spray: ['木酢液でやさしく守ろう。', '葉っぱの裏まで丁寧に。', '元気に育つんだよ。'],
     comp: ['いい土になりそう！', '黒い宝石だね。', '栄養たっぷり、よろしくね。'],
     leaf: ['傷んだ葉は取っておこう。', '風通しをよくしようね。', 'すっきりした！'],
+    weed: ['根っこから抜かないとね。', 'スギナは手ごわいなあ。', 'これで苗に日が当たるね。'],
     slug: ['朝のうちに捕まえよう。', 'ナメクジ発見！', '梅雨は油断できないね。'],
     tie: ['支柱にそっと結んでおこう。', 'これで台風でも大丈夫。', 'まっすぐ伸びるんだよ。'],
     fleece: ['霜よけをかけておこう。', '今夜はしばれるからね。', 'あったかくしてね。'],
