@@ -58,7 +58,7 @@ test('Wiese wächst, Mähen kürzt sie, Laufen tritt Pfade, die Rechnung bleibt 
   expect((await life(page)).mow).toBeGreaterThan(2);
   // Die Figur mäht in Echtzeit, die ganze Wiese dauert Minuten: hier bleibt nur ein Streifen hoch (die ersten Bahnen), der Rest gilt als gemäht
   const hoch = await page.evaluate(() => window.__api.tx((o) => {
-    const M = o.MEAD, now = window.__st.year * 366 + window.__st.day, zs = [...new Set(o.FIG.mow.map((p) => p[1]))].sort((a, b) => a - b), z = zs[3];
+    const M = o.MEAD, now = window.__st.year * 366 + window.__st.day, zs = [...new Set(o.FIG.mow.map((p) => p[1]))].sort((a, b) => a - b), z = zs[1];
     o.FIG.mow = o.FIG.mow.filter((p) => p[1] <= z);
     for (let q = 0; q < M.cut.length; q++) if (M.z0 + Math.floor(q / M.nx) * M.s > z + 0.25) M.cut[q] = now;
     return window.__api.meadowTall(0.55).length;

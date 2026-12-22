@@ -10,7 +10,7 @@ const startTake = async (page) => {
   await page.click('.tourPick [data-m=cozy]');
   await page.click('.tourPick [data-g=take]');
   await page.waitForTimeout(300);
-  await page.evaluate(() => { window.__st.wAsk = 1; if (document.querySelector('#coachX')) document.querySelector('#coachX').click(); });
+  await page.evaluate(() => { window.__st.wAsk = 1; window.__st.chrAuto = false; if (document.querySelector('#coachX')) document.querySelector('#coachX').click(); });
   return errors;
 };
 const play = (page) => page.click('.tempo [data-s="0.05"]');
@@ -26,8 +26,11 @@ test('Ganze Reihe sät auch dort, wo nur etwas geplant war, und meldet, was pass
   await page.waitForTimeout(500);
   await page.click('[data-act=czPick]');
   const ch = await page.locator('.pk[data-ch]').first().getAttribute('data-ch');
+  const tuete = await page.locator('.pk[data-ch]').first().innerText();
   await page.locator('.pk[data-ch]').first().click();
   await expect(page.locator('#brushBar')).toBeVisible();
+  const hand = (await page.locator('#brushT').innerText()).match(/^Samentüte (.+?):/);
+  expect(hand).toBeTruthy(); expect(tuete).toContain(hand[1]); // die gewählte Tüte ist in der Hand
   await page.click('#brushRow');
   const row = await page.evaluate((ch) => window.__api.tx((o) => { const d = Math.floor(window.__st.day), c0 = o.cells[window.__st.sel], b = c0.b, long = b.nx >= b.nz; return b.cells.filter((c) => (long ? c.j === c0.j : c.i === c0.i)).map((c) => { const p = o.phaseOf(c, d); return p ? p.k : '-'; }); }), ch);
   expect(row.includes('-')).toBe(false);
@@ -35,6 +38,7 @@ test('Ganze Reihe sät auch dort, wo nur etwas geplant war, und meldet, was pass
   expect(row.filter((k) => k === ch).length).toBeGreaterThan(2);
   await expect(page.locator('#toast')).toContainText('in der Reihe');
   await expect(page.locator('#toast')).toContainText('Rückgängig');
+  expect(await page.evaluate(() => window.__st.goals.pinsel != null)).toBe(true);
   await rueckgaengig(page);
   await page.waitForTimeout(300);
   // alle freien Felder im Beet auf einmal
@@ -42,9 +46,13 @@ test('Ganze Reihe sät auch dort, wo nur etwas geplant war, und meldet, was pass
   const free = await page.evaluate((b) => window.__api.tx((o) => { const d = Math.floor(window.__st.day); return o.BEDS[b].cells.filter((c) => !o.phaseOf(c, d)).length; }), f.b);
   expect(free).toBe(0);
   await expect(page.locator('#toast')).toContainText('im Beet');
-  // noch einmal: nichts mehr frei, und das wird gesagt
+  // noch einmal: nichts mehr frei, nichts ändert sich, und das wird gesagt
+  const vorher = await page.evaluate(() => window.__api.modelData());
   await page.click('#brushRow');
+  expect(await page.evaluate(() => window.__api.modelData())).toBe(vorher);
   await expect(page.locator('#toast')).toContainText('kein Feld mehr frei', { timeout: 12000 }); // wartet, bis „Rückgängig“ (6 s) ausgeblendet ist
+  await page.click('#brushOff');
+  await expect(page.locator('#brushBar')).toBeHidden();
   expect(errors).toEqual([]);
 });
 
@@ -168,18 +176,6 @@ test('Baum pflanzen: Obstart wählen, freie Plätze sehen, Platz antippen, Schat
   const sp2 = await page.evaluate(() => window.__api.treeSpots());
   expect(sp2.every((q) => Math.hypot(q.x - t.x, q.z - t.z) >= 1.2)).toBe(true);
   await page.click('#placeOff');
-  await expect(page.locator('#placeBar')).toBeHidden();
-  expect(errors).toEqual([]);
-});
-
-test('Planung: Baum pflanzen ist im Garten sichtbar und führt zur Platzwahl', async ({ page }) => {
-  const errors = await open(page);
-  await reiter(page, 'garten');
-  await expect(page.locator('#secPlant [data-act=addTree]')).toBeVisible();
-  await page.click('#secPlant [data-act=addTree]');
-  await page.click('#treeGo');
-  await expect(page.locator('#placeBar')).toBeVisible();
-  await page.keyboard.press('Escape');
   await expect(page.locator('#placeBar')).toBeHidden();
   expect(errors).toEqual([]);
 });

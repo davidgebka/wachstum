@@ -1,6 +1,6 @@
 // Runde 13 (Roadmap Phase 5): Arbeit sichtbar machen, Kronen-Entwürfe
 const { test, expect } = require('@playwright/test');
-const { open } = require('./helpers');
+const { open, amZiel } = require('./helpers');
 
 const startTake = async (page) => {
   const errors = await open(page, { keepTour: true });
@@ -11,7 +11,7 @@ const startTake = async (page) => {
   await page.evaluate(() => { window.__st.wAsk = 1; window.__st.chrAuto = false; if (document.querySelector('#coachX')) document.querySelector('#coachX').click(); });
   return errors;
 };
-const actIs = (page, p) => page.waitForFunction((p) => window.__api.tx((o) => o.FIG.act && o.FIG.act.pose === p), p, { timeout: 90000 }); // C3-6: in papier unter Last langsamere Bilder (Wegzeit der Figur)
+const actIs = (page, p) => amZiel(page, (p) => window.__api.tx((o) => o.FIG.act && o.FIG.act.pose === p), p);
 
 test('Werkzeuge: Spaten mit dem Fuß, Rechen, Gießkanne mit Strahl, alle Bilder gezeichnet', async ({ page }) => {
   const errors = await startTake(page);

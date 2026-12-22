@@ -32,14 +32,11 @@ test('Katze: feste Besuchstage, Zweige halten sie fern, der Haufen wird zur Aufg
   expect(errors).toEqual([]);
 });
 
-test('Katzenhaufen wegräumen: dasselbe Ergebnis in Planung und Cozy', async ({ browser }) => {
+test('Katzenhaufen wegräumen: dasselbe Ergebnis in Planung und Cozy', async () => {
   const res = [];
   for (const m of ['plan', 'cozy']) {
-    const ctx = await browser.newContext(); const page = await ctx.newPage();
-    const errors = await open(page);
+    const page = rechner();
     res.push(await page.evaluate((m) => { const A = window.__api, [d, b] = [+A.fauna().digs[0].match(/^\d+/)[0], A.fauna().digs[0].replace(/^\d+/, '')]; window.__st.day = d + 1; A.uiMode(m); A.cmd('act', 'poop', b); A.cmd('twigs', 0); return { data: A.modelData(), hash: A.simHash() }; }, m));
-    expect(errors).toEqual([]);
-    await ctx.close();
   }
   expect(res[1].data).toBe(res[0].data);
   expect(res[1].hash).toBe(res[0].hash);
@@ -66,6 +63,7 @@ test('Tiere sind gezeichnet und zu sehen, die Katze lässt sich über ihr Menü 
   // jedes Bild enthält etwas
   const empty = await page.evaluate(() => window.__api.faunaTex().filter(([, c]) => { const a = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; for (let i = 3; i < a.length; i += 4) if (a[i] > 40) return false; return true; }).map(([k]) => k));
   expect(empty).toEqual([]);
+  expect(await page.evaluate(() => ['mimi', 'karlo', 'paula', 'bo'].filter((k) => !window.__api.catTexOk(k)))).toEqual([]);
   // an einem Besuchstag im Sommer kommt die Katze in den Garten
   const day = await page.evaluate(() => { const A = window.__api; A.cmd('dog', null); return A.faunaDays().cat.find((d) => d > 160 && d < 240 && A.wx(d).tmax > 14 && A.tx((o) => o.catWho(d).id) === 'willy'); });
   expect(day).toBeTruthy();
@@ -76,7 +74,8 @@ test('Tiere sind gezeichnet und zu sehen, die Katze lässt sich über ihr Menü 
   const f = await page.evaluate(() => window.__api.fauna());
   expect(f.birds.filter((b) => !b.endsWith('-')).length).toBeGreaterThan(1);
   // warten, bis sie sitzt oder schläft, dann antippen
-  await page.waitForFunction(() => ['sit', 'sleep'].includes(window.__api.fauna().cat.st), null, { timeout: 90000 });
+  // (lange Wege abkürzen: sie steht kurz vor dem Ziel und geht nur den Rest)
+  await expect.poll(() => page.evaluate(() => window.__api.tx(({ CAT }) => { const n = CAT.path.length; if (n > 1 || (n && Math.hypot(CAT.path[0][0] - CAT.x, CAT.path[0][1] - CAT.z) > 0.5)) { const [x, z] = CAT.path[n - 1]; CAT.path = [[x, z]]; CAT.x = x + 0.4; CAT.z = z; } return ['sit', 'sleep'].includes(CAT.st); })), { timeout: 90000 }).toBe(true);
   await page.evaluate(() => { const c = window.__api.fauna().cat; window.__anim({ tx: c.x, tz: c.z, az: 135 }); }); // von dort verdeckt kein Komposthaufen sie
   await page.waitForTimeout(700);
   await tapAt(page, await page.evaluate(() => window.__api.faunaAt('cat')));

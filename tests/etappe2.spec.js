@@ -1,6 +1,7 @@
 // Etappe 2: drei Stufen (Zuschauen, Gärtnern, Planen) und Tutorial mit Freischalten über Kennungen
 const { test, expect } = require('@playwright/test');
 const { open, stufe } = require('./helpers');
+const { rechner } = require('./rechnen');
 
 const ALLE = ['saeen', 'giessen', 'wetter', 'rast', 'ernten', 'kompost', 'baeume', 'planen', 'zuschauen', 'nisthilfe', 'rundgang', 'wuenschen', 'jahr', 'werkzeug', 'mehr', 'pflege', 'wasser'];
 const REIHE = ALLE.slice(0, 8);
@@ -39,21 +40,13 @@ test('Drei Stufen: Umschalter, Abbildung auf Modus und Zuschauen, Modelldaten bl
   expect(errors).toEqual([]);
 });
 
-test('Drei Stufen: alte Spielstände werden abgebildet (Planung, Cozy mit Zuschauen, Cozy)', async ({ page }) => {
-  await page.addInitScript(() => {
-    const a = sessionStorage.getItem('e2alt'); if (a == null) return; sessionStorage.removeItem('e2alt');
-    const o = JSON.parse(a); localStorage.removeItem('wachstum-profil');
-    const sv = JSON.parse(localStorage.getItem('wachstum-prototyp-v1')); sv.st.mode = o.mode; sv.st.watch = o.watch; delete sv.st.tut; localStorage.setItem('wachstum-prototyp-v1', JSON.stringify(sv));
-  });
-  const errors = await open(page);
-  await page.evaluate(() => window.__api.save());
+test('Drei Stufen: alte Spielstände werden abgebildet (Planung, Cozy mit Zuschauen, Cozy)', async () => {
+  const page = rechner(); await page.evaluate(() => window.__api.save());
   for (const [mode, watch, stufe] of [['plan', true, 'plan'], ['cozy', true, 'watch'], ['cozy', false, 'cozy'], ['plan', false, 'plan']]) {
-    await page.evaluate((o) => sessionStorage.setItem('e2alt', JSON.stringify(o)), { mode, watch });
-    await page.reload(); await page.waitForFunction(() => window.__api && window.__st); await page.waitForTimeout(300);
-    expect(await page.evaluate(() => window.__api.stufe()), mode + '/' + watch).toBe(stufe);
-    expect(await page.evaluate(() => window.__api.tut().tut)).toBeNull(); // alter Stand: alles frei
+    const alt = page.neuLaden((g) => { g.st.mode = mode; g.st.watch = watch; delete g.st.tut; return false; });
+    expect(await alt.evaluate(() => window.__api.stufe()), mode + '/' + watch).toBe(stufe);
+    expect(await alt.evaluate(() => window.__api.tut().tut)).toBeNull(); // alter Stand: alles frei
   }
-  expect(errors).toEqual([]);
 });
 
 test('Drei Stufen: die Stufe gilt im Profil, also auch in einer zweiten Region', async ({ page }) => {
@@ -152,17 +145,16 @@ test('Tutorial: der Stand steht im Profil und bleibt nach dem Neuladen; Überspr
   expect(errors).toEqual([]);
 });
 
-test('Tutorial: alter Spielstand und Profil ohne Tutorialfeld gelten als „alles frei“', async ({ page }) => {
-  const errors = await open(page);
+test('Tutorial: alter Spielstand und Profil ohne Tutorialfeld gelten als „alles frei“', async () => {
+  const page = rechner();
   let s = await tut(page);
   expect(s.tut).toBeNull(); expect(s.frei).toEqual(ALLE);
-  await page.evaluate(() => { window.__api.save(); const p = JSON.parse(localStorage.getItem('wachstum-profil')); delete p.st.tut; sessionStorage.setItem('e2prof', JSON.stringify(p)); });
-  await page.addInitScript(() => { const p = sessionStorage.getItem('e2prof'); if (p == null) return; sessionStorage.removeItem('e2prof'); localStorage.setItem('wachstum-profil', p); const sv = JSON.parse(localStorage.getItem('wachstum-prototyp-v1')); delete sv.st.tut; localStorage.setItem('wachstum-prototyp-v1', JSON.stringify(sv)); });
-  await page.reload(); await page.waitForFunction(() => window.__api && window.__st); await page.waitForTimeout(300);
-  s = await tut(page); expect(s.tut).toBeNull(); expect(s.frei).toEqual(ALLE);
+  await page.evaluate(() => window.__api.save());
+  s = await tut(page.neuLaden((g, p) => { delete g.st.tut; delete p.st.tut; }));
+  expect(s.tut).toBeNull(); expect(s.frei).toEqual(ALLE);
   // kaputtes Feld: auch alles frei
-  expect(await page.evaluate(() => { window.__st.tut = { i: 99, fr: 'x' }; window.__api.save(); return 1; })).toBe(1);
-  expect(errors).toEqual([]);
+  s = await tut(page.neuLaden((g, p) => { g.st.tut = p.st.tut = { i: 99, fr: 'x' }; }));
+  expect(s.tut).toBeNull(); expect(s.frei).toEqual(ALLE);
 });
 
 test('Tutorial: findet ein Element über seine Kennung, auch wenn es im DOM verschoben wurde', async ({ page }) => {

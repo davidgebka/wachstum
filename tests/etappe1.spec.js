@@ -1,6 +1,6 @@
 // Etappe 1a: Lichterkette folgt dem Schuppen, Leiter am Stamm, Standardtiere Süddeutschland (Wolle, Willy/Bo/Nala/Luna)
 const { test, expect } = require('@playwright/test');
-const { open } = require('./helpers');
+const { open, amZiel } = require('./helpers');
 const { rechner } = require('./rechnen');
 
 test('Lichterkette: der Schuppen wird versetzt und gedreht, das Kettenende hängt am neuen Befestigungspunkt', async () => {
@@ -58,19 +58,10 @@ test('Standardwerte Süd: neuer Garten mit Hund Wolle schwarz-weiß, Besuchskatz
   expect(n).toEqual(['hund:Wolle:schwarzweiss', 'katze:Minka:weiss']);
 });
 
-test('alter Spielstand mit Hund Fiete und Katzen-ID mimi lädt ohne Fehler und behält Fiete', async ({ page }) => {
-  await page.addInitScript(() => {
-    const a = sessionStorage.getItem('alt1'); if (a == null) return; sessionStorage.removeItem('alt1');
-    const g = JSON.parse(localStorage.getItem('wachstum-prototyp-v1')); delete g.gard.pets; g.gard.dog = { n: 'Fiete', fur: 'braun', size: 'mittel', ears: 'schlapp' }; g.gard.catWho = 'mimi';
-    localStorage.setItem('wachstum-prototyp-v1', JSON.stringify(g));
-  });
-  const errors = await open(page);
-  await page.evaluate(() => { window.__api.save(); sessionStorage.setItem('alt1', '1'); });
-  await page.reload(); await page.waitForFunction(() => window.__api && window.__st);
-  const r = await page.evaluate(() => ({ pets: window.__api.tx((o) => o.GARD.pets.map((p) => p.n + ':' + p.fur)), mimi: window.__api.catTexOk('mimi'), karlo: window.__api.catTexOk('karlo'), paula: window.__api.catTexOk('paula'), bo: window.__api.catTexOk('bo') }));
-  expect(r.pets).toEqual(['Fiete:braun']);
-  expect(r.mimi && r.karlo && r.paula && r.bo).toBe(true);
-  expect(errors).toEqual([]);
+test('alter Spielstand mit Hund Fiete und Katzen-ID mimi lädt ohne Fehler und behält Fiete', async () => {
+  const page = rechner(); await page.evaluate(() => window.__api.save());
+  const alt = page.neuLaden((g) => { delete g.gard.pets; g.gard.dog = { n: 'Fiete', fur: 'braun', size: 'mittel', ears: 'schlapp' }; g.gard.catWho = 'mimi'; });
+  expect(await alt.evaluate(() => window.__api.tx((o) => o.GARD.pets.map((p) => p.n + ':' + p.fur)))).toEqual(['Fiete:braun']);
 });
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -224,7 +215,7 @@ test('Etappe 1b: Pause von Hand anstoßen (Befehl und Menü der Figur), Zeitraff
   await page.evaluate((d) => { window.__st.day = d; window.__api.tx((o) => { o.FIG.carry = null; }); }, d);
   await page.waitForTimeout(300);
   expect(await page.evaluate(() => window.__api.cmd('rast'))).toBe(true);
-  await page.waitForFunction(() => window.__api.tx((o) => o.RAST.phase === 'sit'), null, { timeout: 90000 });
+  await amZiel(page, () => window.__api.tx((o) => o.RAST.phase === 'sit'));
   // Hund kommt und bettelt (Bild), Spatzen kommen zu den Krümeln
   await page.waitForFunction(() => window.__api.tx((o) => o.DOG.st === 'beg'), null, { timeout: 90000 });
   expect(errors).toEqual([]);

@@ -2,14 +2,6 @@
 const { test, expect } = require('@playwright/test');
 const { open, panelText } = require('./helpers');
 
-test('Garten lädt ohne Fehler und zeigt Aufgaben und Wetter', async ({ page }) => {
-  const errors = await open(page);
-  await expect(page.locator('h1')).toHaveText('Mein Stückle');
-  await expect(page.locator('.tasks li').first()).toBeVisible();
-  await expect(page.locator('.fc > div')).toHaveCount(7);
-  expect(errors).toEqual([]);
-});
-
 test('Feld neu belegen und rückgängig machen', async ({ page }) => {
   const errors = await open(page);
   await page.evaluate(() => { window.__st.day = 100; window.__api.focusCell(2); });
@@ -22,8 +14,11 @@ test('Feld neu belegen und rückgängig machen', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test('Aufgabe abhaken schreibt ins Tagebuch und lässt sich zurücknehmen', async ({ page }) => {
+test('Garten zeigt Aufgaben und Wetter; Aufgabe abhaken schreibt ins Tagebuch und lässt sich zurücknehmen', async ({ page }) => {
   const errors = await open(page);
+  await expect(page.locator('h1')).toHaveText('Mein Stückle');
+  await expect(page.locator('.tasks li').first()).toBeVisible();
+  await expect(page.locator('.fc > div')).toHaveCount(7);
   await page.evaluate(() => { window.__st.day = 141; window.__api.goGarden(); });
   const tick = page.locator('.tasks .tick[data-a=""]:not([data-b=""])').first();
   const txt = await tick.getAttribute('data-t');
@@ -91,6 +86,8 @@ test('Echtes Wetter und Wetterbericht (Open-Meteo, nachgestellt)', async ({ page
 
 test('Planung: Ziehen nach rechts dreht den Garten mit', async ({ page }) => {
   const errors = await open(page);
+  // die Kamera lässt unten Platz für die Jahresleiste, auch wenn deren Vorschaubilder erst später kommen
+  await expect.poll(() => page.evaluate(() => window.__api.tx((o) => o.vp.b >= document.querySelector('#strip').offsetHeight))).toBe(true);
   await page.evaluate(() => window.__api.goGarden()); await page.waitForTimeout(500);
   const az0 = await page.evaluate(() => window.__st.az);
   const box = await page.locator('#gl').boundingBox();

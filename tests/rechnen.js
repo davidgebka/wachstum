@@ -38,7 +38,7 @@ const leinwand = () => attrappe({
   measureText: (s) => ({ width: String(s).length * 6 }),
   getImageData: (x, y, w, h) => ({ width: w, height: h, data: new Uint8ClampedArray(4 * w * h) }), createImageData: (w, h) => ({ width: w, height: h, data: new Uint8ClampedArray(4 * w * h) })
 });
-const speicher = (start) => { const m = new Map(Object.entries(start)); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => { m.set(k, String(v)); }, removeItem: (k) => { m.delete(k); }, clear: () => m.clear(), key: (i) => [...m.keys()][i] || null, get length() { return m.size; } }; };
+const speicher = (start) => { const m = new Map(Object.entries(start)); return { alle: () => Object.fromEntries(m), getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => { m.set(k, String(v)); }, removeItem: (k) => { m.delete(k); }, clear: () => m.clear(), key: (i) => [...m.keys()][i] || null, get length() { return m.size; } }; };
 const kopie = (v) => (v === undefined ? undefined : v8.deserialize(v8.serialize(v))); // in den Bereich des Tests holen, damit toEqual vergleicht
 
 const rechner = (opt = {}) => {
@@ -60,8 +60,15 @@ const rechner = (opt = {}) => {
   three.runInContext(w);
   w.THREE.WebGLRenderer = function () { return attrappe({ domElement: knoten(), shadowMap: attrappe(), capabilities: { isWebGL2: true, maxTextureSize: 4096, getMaxAnisotropy: () => 1 }, info: attrappe() }); };
   spiel.runInContext(w);
+  w.__st0speed = w.__st.speed; // Tempo, wie es geladen wurde
   w.__st.speed = 0; w.__st.wAsk = 1; // wie helpers.open
   // evaluate wie bei Playwright: Funktion im Spiel ausführen, Argument und Ergebnis als Kopie
-  return { evaluate: async (f, arg) => { w.__arg = arg === undefined ? undefined : kopie(arg); return kopie(await vm.runInContext('(' + f.toString() + ')(window.__arg)', w)); } };
+  // neuLaden(ändern): wie Speichern und Neuladen im Browser; ändern(garten, profil) darf den gespeicherten Stand vorher umbauen, false löscht das Profil
+  const neuLaden = (aendern) => {
+    const sp = w.localStorage.alle(), G = 'wachstum-prototyp-v1', P = 'wachstum-profil', g = JSON.parse(sp[G]), p = JSON.parse(sp[P] || 'null');
+    const r = aendern && aendern(g, p); sp[G] = JSON.stringify(g); if (r === false) delete sp[P]; else if (p) sp[P] = JSON.stringify(p);
+    return rechner({ speicher: sp });
+  };
+  return { neuLaden, evaluate: async (f, arg) => { w.__arg = arg === undefined ? undefined : kopie(arg); return kopie(await vm.runInContext('(' + f.toString() + ')(window.__arg)', w)); } };
 };
 module.exports = { rechner };

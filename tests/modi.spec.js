@@ -1,6 +1,6 @@
 // Planungs- und Cozy-Modus teilen sich dieselbe Simulation: gleiche Befehle, gleiche Daten, gleiche Rechnung
 const { test, expect } = require('@playwright/test');
-const { open } = require('./helpers');
+const { rechner } = require('./rechnen');
 
 test('Modell und Befehle kennen den Modus nicht', async ({ page }) => {
   for (const f of ['10-datum', '20-kulturen', '25-obst', '30-garten', '40-simulation', '45-baum', '78-befehle']) {
@@ -37,14 +37,10 @@ const play = (page, seq) => page.evaluate((seq) => {
   return out;
 }, seq);
 
-test('Gleiche Befehle in beiden Modi ergeben dieselben Daten und dieselbe Simulation', async ({ browser }) => {
+test('Gleiche Befehle in beiden Modi ergeben dieselben Daten und dieselbe Simulation', async () => {
   const res = [];
   for (const seq of [['plan'], ['cozy'], ['plan', 'cozy', 'cozy', 'plan']]) {
-    const ctx = await browser.newContext(); const page = await ctx.newPage();
-    const errors = await open(page);
-    res.push(await play(page, seq));
-    expect(errors).toEqual([]);
-    await ctx.close();
+    res.push(await play(rechner(), seq));
   }
   expect(res[0].hash).not.toBe(res[0].before); // die Eingriffe wirken
   expect(res[1].data).toBe(res[0].data);

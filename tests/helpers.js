@@ -14,7 +14,8 @@ const open = async (page, opt = {}) => {
   if (opt.before) await opt.before(page);
   await page.goto(opt.path || 'index.html');
   await page.waitForFunction(() => window.__api && window.__st);
-  if (!opt.keepTour) await page.waitForTimeout(1100);
+  // die Startfrage kommt in den Tests sofort (99-start.js): warten, bis sie da ist, statt eine feste Zeit
+  if (!opt.keepTour) { await page.waitForFunction(() => window.__st.tour !== 0 || !document.querySelector('#tour').hidden, null, { timeout: 1500 }).catch(() => {}); await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))); }
   if (!opt.keepTour) await page.evaluate(() => { const s = document.querySelector('#tourSkip'); if (s && !document.querySelector('#tour').hidden) s.click(); });
   // die Gießfrage kommt im Spiel beim ersten trockenen Tag; in den Tests nur, wo sie geprüft wird
   await page.evaluate(() => { window.__st.speed = 0; window.__st.wAsk = 1; });
@@ -29,5 +30,8 @@ const ansicht = async (page) => { if (!(await page.locator('#czNav2').isVisible(
 const stufe = async (page, m) => { if (await page.locator('#watchPill').isVisible()) { if (m !== 'watch') await page.click('#watchPill [data-wm=' + m + ']'); } else await page.click('#modeSeg [data-m=' + m + ']'); };
 // „Rückgängig“ in der Meldung: direkt auslösen, weil die Meldung auf langsamen Rechnern schon ausgeblendet ist, bis der Klick ankommt
 const rueckgaengig = (page) => page.evaluate(() => document.querySelector('#toast button').click());
+// Wege abkürzen: die Figur steht einen halben Meter vor dem Ziel und geht nur den Rest; bis fn etwas liefert
+const naeher = (page) => page.evaluate(() => window.__api.tx((o) => { const F = o.FIG, n = F.path.length; if (!n || F.mow) return; const [x, z] = F.path[n - 1], [a, b] = n > 1 ? F.path[n - 2] : [F.x, F.z], d = Math.hypot(x - a, z - b); if (n === 1 && d < 0.6) return; const k = Math.min(1, 0.5 / (d || 1)); F.x = x + (a - x) * k; F.z = z + (b - z) * k; F.path = [[x, z]]; }));
+const amZiel = async (page, fn, arg, ms = 90000) => { const t0 = Date.now(); for (;;) { if (await page.evaluate(fn, arg)) return; if (Date.now() - t0 > ms) throw new Error('Figur kommt nicht an: ' + fn); await naeher(page); await page.waitForTimeout(100); } };
 const panelText = (page) => page.evaluate(() => document.querySelector('#secPlant').innerText);
-module.exports = { open, panelText, reiter, menue, bauen, ansicht, stufe, rueckgaengig };
+module.exports = { open, panelText, reiter, menue, bauen, ansicht, stufe, rueckgaengig, amZiel };

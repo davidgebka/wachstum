@@ -1,6 +1,6 @@
 // Cozy: leichter Einstieg und mehr Spielspaß, ohne die Rechnung zu ändern
 const { test, expect } = require('@playwright/test');
-const { open, reiter } = require('./helpers');
+const { open, reiter, amZiel } = require('./helpers');
 
 const cozy = async (page, pre) => {
   await page.evaluate((pre) => { if (pre) Object.assign(window.__st, pre); window.__api.uiMode('cozy'); }, pre || null);
@@ -221,13 +221,13 @@ test('Große Werkzeuge holt die Figur aus dem Schuppen, Kleinzeug trägt sie am 
   const end = await page.evaluate(() => window.__fig().end);
   expect(Math.hypot(end[0] - shed.x, end[1] - shed.z)).toBeLessThan(0.4);
   expect(await page.evaluate(() => window.__api.carry())).toBeNull();
-  await page.waitForFunction(() => window.__api.carry() === 'spaten', null, { timeout: 90000 });
+  await amZiel(page, () => window.__api.carry() === 'spaten');
   // die Rechnung kennt den Gang nicht: Wirkung kam vorher über denselben Befehl
   const data = JSON.parse(await page.evaluate(() => window.__api.modelData()));
   expect(data.acts.filter((a) => a.t === 'comp').map((a) => a.b).sort()).toEqual(['I', 'III']);
   expect(await page.evaluate(() => window.__api.simHash())).not.toBe(h0);
   // nach der Arbeit kommt der Spaten zurück in den Schuppen
-  await page.waitForFunction(() => window.__api.carry() === null, null, { timeout: 90000 });
+  await amZiel(page, () => window.__api.carry() === null);
   // Schere und Korb brauchen keinen Gang: Ausgeizen geht direkt ans Beet
   expect(await page.evaluate(() => window.__api.chrDraw.BIGT.cut)).toBeUndefined();
   expect(errors).toEqual([]);

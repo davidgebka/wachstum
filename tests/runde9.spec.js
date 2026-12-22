@@ -66,28 +66,6 @@ test('Zwei Schnitte am selben Baum stehen unterscheidbar in der Liste', async ({
   expect(errors).toEqual([]);
 });
 
-test('Samentüte bleibt in der Hand: ganze Reihe säen wie mit dem Pinsel der Planung', async ({ page }) => {
-  const errors = await startCozy(page, 'fresh');
-  const to = await page.evaluate(() => window.__api.bedXY(0)); await page.mouse.click(to.x, to.y);
-  await page.waitForTimeout(600);
-  await page.click('[data-act=czPick]');
-  await page.click('.pk[data-ch=Z]');
-  await expect(page.locator('#brushBar')).toBeVisible();
-  await expect(page.locator('#brushT')).toContainText('Samentüte Zwiebel');
-  await page.click('#brushRow');
-  const row = await page.evaluate(() => window.__api.tx((o) => { const b = o.BEDS[0], c0 = o.cells[window.__st.sel], long = b.nx >= b.nz; return b.cells.filter((c) => (long ? c.j === c0.j : c.i === c0.i)).map((c) => c.plan.some((p) => p.k === 'Z')); }));
-  expect(row.length).toBeGreaterThan(5);
-  expect(row.every(Boolean)).toBe(true);
-  // nur freie Felder: ein zweiter Klick ändert nichts mehr
-  const n0 = await page.evaluate(() => window.__api.tx((o) => o.cells.filter((c) => c.plan.some((p) => p.k === 'Z')).length));
-  await page.click('#brushRow');
-  expect(await page.evaluate(() => window.__api.tx((o) => o.cells.filter((c) => c.plan.some((p) => p.k === 'Z')).length))).toBe(n0);
-  await page.click('#brushOff');
-  await expect(page.locator('#brushBar')).toBeHidden();
-  expect(await page.evaluate(() => window.__st.goals.pinsel != null)).toBe(true);
-  expect(errors).toEqual([]);
-});
-
 test('Rundgang erledigt die kleinen Pflichten auf einmal, Entscheidungen bleiben', async ({ page }) => {
   const errors = await open(page);
   await cozy(page, { day: 175, chrAuto: 0 });
@@ -153,8 +131,7 @@ test('Wunschgemüse: wählen, erinnert werden, erste Ernte wird gefeiert', async
   // höchstens drei
   expect(await page.locator('[data-w][aria-pressed=true]').count()).toBe(3);
   await page.click('#dlg [data-x=close]');
-  const w = await page.evaluate(() => window.__st.wish);
-  expect(w.k).toEqual(['T', 'C', 'Q']);
+  await expect.poll(() => page.evaluate(() => window.__st.wish && window.__st.wish.k)).toEqual(['T', 'C', 'Q']); // gespeichert wird beim Schließen des Dialogs
   await expect(page.locator('.czWishL')).toContainText('Tomate');
   // Tomaten ernten: Wunsch erfüllt
   await page.evaluate(() => { window.__st.day = 215; });

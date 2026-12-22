@@ -116,6 +116,7 @@ test('#37 Bank und Stuhl: die Figur sitzt auf dem Möbel, schaut nach vorn und s
 
 test('#31 Grasschnitt: ohne Antwort gilt nach dem Countdown die beste Wahl, „Merken“ hält ihn an', async ({ page }) => {
   const errors = await open(page);
+  await page.evaluate(() => { const si = window.setInterval; window.setInterval = (f, ms, ...a) => si(f, ms === 1000 ? 200 : ms, ...a); }); // der Countdown läuft fünfmal so schnell
   await gaertnern(page, 182); await page.waitForTimeout(1500);
   const maehen = () => page.evaluate(() => window.__api.tx((o) => { o.MEAD.cut.fill(o.MEAD.cut[0] - 40); o.st.speed = 1; o.startMow(); }));
   await maehen();
@@ -132,7 +133,7 @@ test('#31 Grasschnitt: ohne Antwort gilt nach dem Countdown die beste Wahl, „M
   await expect(page.locator('#grassCd')).toContainText('Ohne Antwort in');
   await page.check('#grassMem');
   await expect(page.locator('#grassCd')).toHaveText('');
-  await page.waitForTimeout(13000);
+  await page.waitForTimeout(3500);
   await expect(page.locator('#dlg')).toBeVisible();
   expect(errors).toEqual([]);
 });

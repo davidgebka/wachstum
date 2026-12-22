@@ -2,7 +2,7 @@
 // neue Kulturen, Läuse mit Ameisen und Leimring, Hund (braune Spitzen, Schwanz), Schatten von Hecke und Schuppen,
 // Schuppen umsetzen, Werkbank, Pumpe mit Schlauch, Nachtfalter, Igel in der Wildhecke
 const { test, expect } = require('@playwright/test');
-const { open, bauen } = require('./helpers');
+const { open, bauen, amZiel } = require('./helpers');
 const { rechner } = require('./rechnen');
 
 const startTake = async (page) => {
@@ -150,7 +150,7 @@ test('Pumpe mit Schlauch: eigenes Teil, die Figur gießt mit dem Schlauch; Nacht
   }));
   expect(r).toEqual([false, true, true]);
   await page.evaluate(() => window.__api.tx((o) => o.figDo(o.bedSpot(o.BEDS[0]), 'water', 'Gießen', null, 'water')));
-  await page.waitForFunction(() => window.__api.tx((o) => o.FIG.act && o.FIG.act.pose === 'water'), null, { timeout: 90000 });
+  await amZiel(page, () => window.__api.tx((o) => o.FIG.act && o.FIG.act.pose === 'water'));
   expect(await page.evaluate(() => window.__api.tx((o) => o.FIG.carry))).toBe('schlauch');
   // Schlauchbild unterscheidet sich vom Kannenbild
   const img = await page.evaluate(() => window.__api.tx((o) => { const px = (ex) => { const c = document.createElement('canvas'); c.width = 200; c.height = 240; o.drawChr(c.getContext('2d'), o.chrWorn(), 'water', 0, false, false, ex); return c.toDataURL(); }; return px({}) !== px({ tool: 'hose' }); }));

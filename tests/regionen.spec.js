@@ -22,8 +22,8 @@ test('Süddeutschland bleibt wie im Vergleichsstand', async ({ page }) => {
 });
 
 // R1: Profil (Figur, Einstellungen, aktive Region) getrennt vom Garten
-test('Profil: alter Spielstand bleibt, Figur und Einstellungen kommen ins Profil', async ({ page }) => {
-  const errors = await open(page);
+test('Profil: alter Spielstand bleibt, Figur und Einstellungen kommen ins Profil', async () => {
+  const page = rechner();
   await page.evaluate(() => { window.__st.chr = Object.assign({}, window.__st.chr, { name: 'Rosi' }); window.__st.sound = true; window.__api.save(); });
   const p = await page.evaluate(() => JSON.parse(localStorage.getItem('wachstum-profil')));
   expect(p.reg).toBe('sued');
@@ -34,30 +34,21 @@ test('Profil: alter Spielstand bleibt, Figur und Einstellungen kommen ins Profil
   expect(g.st.chr.name).toBe('Rosi');
   expect(g.gard.beds.length).toBeGreaterThan(0);
   // das Profil gilt vor dem Garten: Name im Garten ändern, neu laden, Name aus dem Profil
-  await page.evaluate(() => { const g = JSON.parse(localStorage.getItem('wachstum-prototyp-v1')); g.st.chr.name = 'Alt'; localStorage.setItem('wachstum-prototyp-v1', JSON.stringify(g)); });
-  await page.reload(); await page.waitForFunction(() => window.__api && window.__st);
-  expect(await page.evaluate(() => window.__st.chr.name)).toBe('Rosi');
-  expect(errors).toEqual([]);
+  expect(await page.neuLaden((g) => { g.st.chr.name = 'Alt'; }).evaluate(() => window.__st.chr.name)).toBe('Rosi');
 });
 
-test('Profil: ohne Profil lädt ein alter Spielstand wie bisher und legt das Profil an', async ({ page }) => {
-  await page.addInitScript(() => {
-    if (sessionStorage.getItem('alt')) return; sessionStorage.setItem('alt', '1');
-    localStorage.removeItem('wachstum-profil');
-  });
-  const errors = await open(page);
-  await page.evaluate(() => { window.__st.chr = Object.assign({}, window.__st.chr, { name: 'Ida' }); window.__api.save(); localStorage.removeItem('wachstum-profil'); });
-  await page.reload(); await page.waitForFunction(() => window.__api && window.__st);
-  expect(await page.evaluate(() => window.__st.chr.name)).toBe('Ida');
-  await page.evaluate(() => window.__api.save());
-  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('wachstum-profil')).st.chr.name)).toBe('Ida');
-  expect(errors).toEqual([]);
+test('Profil: ohne Profil lädt ein alter Spielstand wie bisher und legt das Profil an', async () => {
+  const page = rechner();
+  await page.evaluate(() => { window.__st.chr = Object.assign({}, window.__st.chr, { name: 'Ida' }); window.__api.save(); });
+  const alt = page.neuLaden(() => false); // ohne Profil
+  expect(await alt.evaluate(() => window.__st.chr.name)).toBe('Ida');
+  await alt.evaluate(() => window.__api.save());
+  expect(await alt.evaluate(() => JSON.parse(localStorage.getItem('wachstum-profil')).st.chr.name)).toBe('Ida');
 });
 
 // R2: Region aus dem Profil, Standorte gehören zu einer Region
-test('Region: aktiv aus dem Profil, unbekannte Region fällt auf Süddeutschland zurück', async ({ page }) => {
-  await page.addInitScript(() => { if (sessionStorage.getItem('r')) return; sessionStorage.setItem('r', '1'); localStorage.setItem('wachstum-profil', JSON.stringify({ v: 1, reg: 'xx', st: {} })); });
-  const errors = await open(page);
+test('Region: aktiv aus dem Profil, unbekannte Region fällt auf Süddeutschland zurück', async () => {
+  const page = rechner({ region: 'xx' });
   const r = await page.evaluate(() => window.__api.region());
   expect(r.k).toBe('sued');
   expect(r.locs).toEqual(['ulm', 'hamburg', 'berlin', 'koeln', 'freiburg', 'muenchen', 'leipzig', 'wien', 'zuerich', 'buchbach']);
@@ -67,7 +58,6 @@ test('Region: aktiv aus dem Profil, unbekannte Region fällt auf Süddeutschland
   await page.evaluate(() => window.__api.save());
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('wachstum-profil')).reg)).toBe('sued');
   expect(await page.evaluate(() => !!localStorage.getItem('wachstum-prototyp-v1'))).toBe(true);
-  expect(errors).toEqual([]);
 });
 
 // R3: Klima aus Monatswerten
@@ -180,33 +170,26 @@ test('Sturm: in Tokio kostet ein Sturm Tomaten, Anbinden schützt, in Ulm gibt e
 
 // R6b: Haustiere je Garten (GARD.pets), Tierarten als Daten
 // Beim Neuladen speichert die Seite zuerst (pagehide). Den alten Stand legt deshalb ein Init-Skript vor dem Start der neuen Seite ab.
-const altStand = (page, dog) => page.evaluate((dog) => sessionStorage.setItem('altDog', JSON.stringify(dog === undefined ? '__fehlt' : dog)), dog);
-const altInit = (page) => page.addInitScript(() => {
-  const a = sessionStorage.getItem('altDog'); if (a == null) return; sessionStorage.removeItem('altDog');
-  const dog = JSON.parse(a), g = JSON.parse(localStorage.getItem('wachstum-prototyp-v1')); delete g.gard.pets; if (dog === '__fehlt') delete g.gard.dog; else g.gard.dog = dog;
-  localStorage.setItem('wachstum-prototyp-v1', JSON.stringify(g));
-});
 const neuLaden = async (page) => { await page.reload(); await page.waitForFunction(() => window.__api && window.__st); };
 
-test('Haustiere: alter Spielstand mit GARD.dog bringt seinen Hund mit, dog=false wird zur leeren Liste, ohne Angabe lebt der Standardhund da', async ({ page }) => {
-  await altInit(page);
-  const errors = await open(page);
-  await page.evaluate(() => window.__api.save());
-  await altStand(page, { n: 'Bello', fur: 'schwarz', size: 'gross', ears: 'steh' }); await neuLaden(page);
+test('Haustiere: alter Spielstand mit GARD.dog bringt seinen Hund mit, dog=false wird zur leeren Liste, ohne Angabe lebt der Standardhund da', async () => {
+  const basis = rechner(); await basis.evaluate(() => window.__api.save());
+  const alt = (dog) => basis.neuLaden((g) => { delete g.gard.pets; if (dog === undefined) delete g.gard.dog; else g.gard.dog = dog; });
+  let page;
+  page = alt({ n: 'Bello', fur: 'schwarz', size: 'gross', ears: 'steh' });
   let g = await page.evaluate(() => { const G = window.__api.tx((o) => o.GARD); return { pets: G.pets, dog: G.dog }; });
   // Schwanzform (Version 0.16) ist ein neues Feld des Hundes: ältere Stände bekommen 'rute'
   expect(g.pets).toEqual([{ sp: 'hund', n: 'Bello', fur: 'schwarz', ears: 'steh', tail: 'rute' }]);
   expect(g.dog).toEqual({ n: 'Bello', fur: 'schwarz', ears: 'steh', tail: 'rute' });
-  await altStand(page, false); await neuLaden(page);
+  page = alt(false);
   g = await page.evaluate(() => { const G = window.__api.tx((o) => o.GARD); return { pets: G.pets, dog: G.dog, corner: G.dogCorner }; });
   expect(g.pets).toEqual([]); expect(g.dog).toBe(false); expect(g.corner).toBeNull();
-  await altStand(page, undefined); await neuLaden(page);
+  page = alt(undefined);
   expect(await page.evaluate(() => window.__api.tx((o) => o.GARD.pets))).toEqual([{ sp: 'hund', n: 'Wolle', fur: 'schwarzweiss', ears: 'schlapp', tail: 'rute' }]);
   // gespeichert wird die Liste und weiter der Spiegel GARD.dog für ältere Versionen
   await page.evaluate(() => window.__api.save());
   const s = await page.evaluate(() => JSON.parse(localStorage.getItem('wachstum-prototyp-v1')).gard);
   expect(s.pets.length).toBe(1); expect(s.dog.n).toBe('Wolle');
-  expect(errors).toEqual([]);
 });
 
 test('Haustiere: höchstens drei Tiere, je Art begrenzt (Hund einmal, Katze zweimal), unbekannte Arten fallen weg', async () => {

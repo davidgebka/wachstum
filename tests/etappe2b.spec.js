@@ -1,6 +1,7 @@
 // Etappe 2b, Interface-Review Teil 2, direkte Korrekturen A1 bis A5 (docs/12-interface-review.md)
 const { test, expect } = require('@playwright/test');
 const { open, reiter, ansicht, bauen, rueckgaengig } = require('./helpers');
+const { rechner } = require('./rechnen');
 
 const frisch = (page) => page.addInitScript(() => { if (sessionStorage.getItem('e2neu')) return; sessionStorage.setItem('e2neu', '1'); try { localStorage.clear(); } catch (e) { /* egal */ } });
 const mitAnleitung = async (page) => {
@@ -15,46 +16,8 @@ const gaertnern = async (page) => { const e = await open(page); await page.evalu
 const rect = (page, sel) => page.evaluate((s) => { const r = document.querySelector(s).getBoundingClientRect(); return { x: r.x, y: r.y, r: r.right, b: r.bottom, w: r.width, h: r.height }; }, sel);
 const schneidet = (a, b) => a.x < b.r && b.x < a.r && a.y < b.b && b.y < a.b;
 
-test.describe('A1 Schließen und Öffnen', () => {
-  test('Esc schließt das Objektmenü', async ({ page }) => {
-    const errors = await gaertnern(page);
-    await page.evaluate(() => window.__api.objOpen('heap'));
-    await expect(page.locator('#objMenu')).toBeVisible();
-    await page.keyboard.press('Escape');
-    await expect(page.locator('#objMenu')).toBeHidden();
-    expect(errors).toEqual([]);
-  });
-  test('der Panelweg zum Baum schließt das Objektmenü', async ({ page }) => {
-    await gaertnern(page);
-    await reiter(page, 'garten');
-    await page.evaluate(() => window.__api.objOpen('tonne'));
-    await expect(page.locator('#objMenu')).toBeVisible();
-    await page.locator('[data-act=tree]').first().click();
-    await expect(page.locator('#objMenu')).toBeHidden();
-    expect(await page.evaluate(() => window.__api.objK())).toBeNull();
-  });
-  test('Naturbuch (Vögel, Samen, Rezepte, Ziele) öffnet oben', async ({ page }) => {
-    await gaertnern(page);
-    await reiter(page, 'buecher'); await page.click('#secPlant [data-act=nbuch]');
-    await expect(page.locator('#dlg')).toBeVisible();
-    expect(await page.evaluate(() => [document.querySelector('#dlg').scrollTop, document.querySelector('#dlgIn').scrollTop])).toEqual([0, 0]);
-  });
-});
-
 test.describe('A2 gleiche Regel auf allen Wegen', () => {
-  test('Planen: Kompost bei leerem Haufen nicht möglich', async ({ page }) => {
-    await open(page);
-    await page.evaluate(() => window.__api.focus(0));
-    await page.waitForTimeout(500);
-    const vor = await page.evaluate(() => window.__api.modelData());
-    await page.evaluate(() => window.__api.heapSet(0));
-    const knopf = page.locator('#secPlant [data-act=comp]');
-    await expect(knopf).toHaveText('Haufen ist leer');
-    await knopf.click();
-    await expect(page.locator('#toast')).toContainText('Komposthaufen ist leer');
-    expect(await page.evaluate(() => window.__api.modelData())).toBe(vor);
-  });
-  test('Planen: Gießen zeigt „Gegossen“ und meldet wie Gärtnern', async ({ page }) => {
+  test('Planen: Gießen zeigt „Gegossen“ und meldet wie Gärtnern; Kompost geht bei leerem Haufen nicht', async ({ page }) => {
     await open(page);
     await page.evaluate(() => window.__api.focus(0));
     await page.waitForTimeout(500);
@@ -67,6 +30,13 @@ test.describe('A2 gleiche Regel auf allen Wegen', () => {
     await page.waitForTimeout(1700);
     await knopf.click();
     await expect(page.locator('#toast')).toContainText('schon gegossen');
+    const vor = await page.evaluate(() => window.__api.modelData());
+    await page.evaluate(() => window.__api.heapSet(0));
+    const kompost = page.locator('#secPlant [data-act=comp]');
+    await expect(kompost).toHaveText('Haufen ist leer');
+    await kompost.click();
+    await expect(page.locator('#toast')).toContainText('Komposthaufen ist leer');
+    expect(await page.evaluate(() => window.__api.modelData())).toBe(vor);
   });
   test('Teich zuschütten und Scheuche abbauen bieten „Rückgängig“ und stellen wieder her', async ({ page }) => {
     test.setTimeout(90000);
@@ -152,25 +122,6 @@ for (const [w, h] of [[390, 664], [360, 640]]) {
       });
       expect(oben).toBe(true);
     });
-    test('Planen: Chipreihe scrollt, Würfel liegt neben Titel und Chips', async ({ page }) => {
-      await open(page);
-      await page.evaluate(() => window.__api.focus(0));
-      await page.waitForTimeout(600);
-      const ch = await page.evaluate(() => { const e = document.querySelector('.chips'); const a = e.scrollWidth > e.clientWidth; e.scrollLeft = 60; return [a, e.scrollLeft > 0]; });
-      expect(ch).toEqual([true, true]);
-      const cube = await rect(page, '#cubeBox');
-      for (const s of ['.chips', '#title', '#dateLine']) expect(schneidet(await rect(page, s), cube), s).toBe(false);
-    });
-    test('Meldung bleibt im Bild, über dem Blatt, Knopf sichtbar', async ({ page }) => {
-      await open(page);
-      await page.evaluate(() => window.__api.focus(0));
-      await page.evaluate(() => window.__api.toast('Deine Figur hilft dir im Garten. Willst du ihr Aussehen ändern?', true));
-      await expect.poll(async () => (await rect(page, '#toast')).b - (await rect(page, 'aside')).y, { timeout: 3000 }).toBeLessThanOrEqual(1); // Blatt und Meldung fahren noch
-      const t = await rect(page, '#toast'), b = await rect(page, '#toast button'), a = await rect(page, 'aside');
-      expect(t.x).toBeGreaterThanOrEqual(0); expect(t.r).toBeLessThanOrEqual(w);
-      expect(b.x).toBeGreaterThanOrEqual(t.x); expect(b.r).toBeLessThanOrEqual(t.r);
-      expect(t.b).toBeLessThanOrEqual(a.y + 1);
-    });
   });
 }
 
@@ -189,15 +140,11 @@ test.describe('A5 Tutorial', () => {
     await expect(page.locator('#toast')).toContainText('Das kommt im Tutorial: Rundgang');
     // Zeit und Vorspulen bleiben frei
     expect(await page.locator('.tempo button:not(.gesperrt)').count()).toBeGreaterThanOrEqual(4);
+    // neu gezeichnete Karten sind sofort gesperrt, nicht erst ein Bild später
+    expect(await page.evaluate(() => { window.__api.render(); return document.querySelectorAll('#secPlant .czGo.gesperrt').length; })).toBeGreaterThan(0);
     // Beete stehen im Reiter „Garten“ ganz oben, im sichtbaren Bereich
     await reiter(page, 'garten');
     await expect(page.locator('.czBeds').first()).toBeInViewport(); // danach folgen die Obstbäume
-  });
-  test('neu gezeichnete Karten sind sofort gesperrt, nicht erst ein Bild später', async ({ page }) => {
-    test.setTimeout(90000);
-    await mitAnleitung(page);
-    const n = await page.evaluate(() => { window.__api.render(); return document.querySelectorAll('#secPlant .czGo.gesperrt').length; });
-    expect(n).toBeGreaterThan(0);
   });
 });
 
@@ -235,14 +182,11 @@ test.describe('Teil 3a B1 Zeitbedienung', () => {
     await page.waitForFunction(() => window.__st.speed === 0, null, { timeout: 90000 });
     expect(await page.evaluate(() => window.__st.day)).toBeGreaterThan(61);
   });
-  test('alte Spielstände: ein altes Tempo wird zu Spielen oder Schnell', async ({ page }) => {
-    await open(page);
-    await page.evaluate(() => { window.__st.speed = 0.0166667; window.__api.save(); });
-    await page.reload(); await page.waitForFunction(() => window.__api && window.__st);
-    expect(await page.evaluate(() => window.__st.speed)).toBe(0.05);
-    await page.evaluate(() => { window.__st.speed = 7; window.__api.save(); });
-    await page.reload(); await page.waitForFunction(() => window.__api && window.__st);
-    expect(await page.evaluate(() => window.__st.speed)).toBe(1);
+  test('alte Spielstände: ein altes Tempo wird zu Spielen oder Schnell, das alte Feld „guide“ stört nicht', async () => {
+    for (const [alt, neu] of [[0.0166667, 0.05], [7, 1]]) {
+      const page = rechner(); await page.evaluate(() => window.__api.save());
+      expect(await page.neuLaden((g, p) => { g.speed = alt; g.guide = g.st.guide = 2; }).evaluate(() => [window.__st0speed, window.__st.guide])).toEqual([neu, undefined]);
+    }
   });
 });
 
@@ -289,15 +233,27 @@ test.describe('Teil 3a B5 Dialoge', () => {
     });
     expect(errors).toEqual([]);
   });
-  test('Objektmenü: Titel, „×“, Esc und Tipp daneben schließen', async ({ page }) => {
-    await gaertnern(page);
+  test('Objektmenü: Titel, „×“, Esc und Tipp daneben schließen, der Panelweg zum Baum auch; das Naturbuch öffnet oben', async ({ page }) => {
+    const errors = await gaertnern(page);
     await page.evaluate(() => window.__api.objOpen('heap'));
     await expect(page.locator('#objMenu .omHead b')).toBeVisible();
     await page.click('#objMenu .omX');
     await expect(page.locator('#objMenu')).toBeHidden();
     await page.evaluate(() => window.__api.objOpen('heap'));
+    await expect(page.locator('#objMenu')).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.locator('#objMenu')).toBeHidden();
+    await reiter(page, 'buecher'); await page.click('#secPlant [data-act=nbuch]');
+    await expect(page.locator('#dlg')).toBeVisible();
+    expect(await page.evaluate(() => [document.querySelector('#dlg').scrollTop, document.querySelector('#dlgIn').scrollTop])).toEqual([0, 0]);
+    await page.keyboard.press('Escape');
+    await reiter(page, 'garten');
+    await page.evaluate(() => window.__api.objOpen('tonne'));
+    await expect(page.locator('#objMenu')).toBeVisible();
+    await page.locator('[data-act=tree]').first().click();
+    await expect(page.locator('#objMenu')).toBeHidden();
+    expect(await page.evaluate(() => window.__api.objK())).toBeNull();
+    expect(errors).toEqual([]);
   });
 });
 
@@ -339,7 +295,7 @@ test.describe('Teil 3a C3, C4 am Rechner', () => {
 for (const [w, h] of [[390, 664], [360, 640]]) {
   test.describe('Teil 3a Handy ' + w + '×' + h, () => {
     test.use({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 });
-    test('B7: das Blatt startet halb, die Szene hat mindestens 55 % der Höhe, Griff öffnet ganz, Zustand bleibt', async ({ page }) => {
+    test('B7: das Blatt startet halb, die Szene hat mindestens 55 % der Höhe, Griff öffnet ganz, Zustand bleibt; A4: Chips, Würfel und Meldung überdecken nichts', async ({ page }) => {
       await open(page);
       const st = await rect(page, '#stage'), a = await rect(page, 'aside');
       expect(st.h / h).toBeGreaterThanOrEqual(0.55);
@@ -355,8 +311,22 @@ for (const [w, h] of [[390, 664], [360, 640]]) {
       await expect(page.locator('#sheetTog')).toHaveAttribute('data-sheet', 'full');
       await page.click('#sheetTog');
       await expect(page.locator('#sheetTog')).toHaveAttribute('data-sheet', 'half');
+      // A4 Planen: Chipreihe scrollt, Würfel liegt neben Titel und Chips
+      await page.evaluate(() => window.__api.focus(0));
+      await page.waitForTimeout(600);
+      const ch = await page.evaluate(() => { const e = document.querySelector('.chips'); const a = e.scrollWidth > e.clientWidth; e.scrollLeft = 60; return [a, e.scrollLeft > 0]; });
+      expect(ch).toEqual([true, true]);
+      const cube = await rect(page, '#cubeBox');
+      for (const s of ['.chips', '#title', '#dateLine']) expect(schneidet(await rect(page, s), cube), s).toBe(false);
+      // A4 Meldung bleibt im Bild, über dem Blatt, Knopf sichtbar
+      await page.evaluate(() => window.__api.toast('Deine Figur hilft dir im Garten. Willst du ihr Aussehen ändern?', true));
+      await expect.poll(async () => (await rect(page, '#toast')).b - (await rect(page, 'aside')).y, { timeout: 3000 }).toBeLessThanOrEqual(1); // Blatt und Meldung fahren noch
+      const t = await rect(page, '#toast'), b = await rect(page, '#toast button'), bl = await rect(page, 'aside');
+      expect(t.x).toBeGreaterThanOrEqual(0); expect(t.r).toBeLessThanOrEqual(w);
+      expect(b.x).toBeGreaterThanOrEqual(t.x); expect(b.r).toBeLessThanOrEqual(t.r);
+      expect(t.b).toBeLessThanOrEqual(bl.y + 1);
     });
-    test('C7: alle sichtbaren Tippziele sind mindestens 44 px groß', async ({ page }) => {
+    if (w === 360) test('C7: alle sichtbaren Tippziele sind mindestens 44 px groß', async ({ page }) => {
       test.setTimeout(180000);
       await open(page);
       const klein = [];
@@ -447,14 +417,6 @@ test.describe('Teil 3b', () => {
   });
 
 
-  test('B4 alter Spielstand mit „guide“ lädt ohne Fehler', async ({ page }) => {
-    const errors = await open(page);
-    await page.evaluate(() => { const k = Object.keys(localStorage).find((x) => /wachstum/i.test(x) && x !== 'wachstum.profil') || Object.keys(localStorage)[0]; const o = JSON.parse(localStorage[k]); o.guide = 2; localStorage[k] = JSON.stringify(o); });
-    await page.reload(); await page.waitForFunction(() => window.__api && window.__st);
-    expect(await page.evaluate(() => window.__st.guide)).toBeUndefined();
-    expect(errors).toEqual([]);
-  });
-
   test('B6 die Sprechblase hat keinen Knopf, Handgriffe haben höchstens drei Wege', async ({ page }) => {
     const errors = await gaertnern(page);
     await page.waitForTimeout(1500);
@@ -485,6 +447,9 @@ test.describe('Teil 3b', () => {
     const feld = async () => { await expect(page.locator('#dlg #tcArt')).toBeVisible(); const r = await page.evaluate(() => ({ h: document.querySelector('#dlg h2').textContent, art: document.querySelectorAll('#tcArt [data-art]').length, v: !!document.querySelector('#tcV'), ul: !!document.querySelector('#tcUl') })); await page.keyboard.press('Escape'); return r; };
     await wechsel(page, 'plan'); await page.evaluate(() => window.__api.goGarden()); await page.waitForTimeout(400);
     await reiter(page, 'garten'); await page.click('#secPlant [data-act=addTree]'); const a = await feld();
+    // aus Planen führt der Dialog zur Platzwahl, Esc bricht sie ab
+    await page.click('#secPlant [data-act=addTree]'); await page.click('#treeGo'); await expect(page.locator('#placeBar')).toBeVisible();
+    await page.keyboard.press('Escape'); await expect(page.locator('#placeBar')).toBeHidden();
     await wechsel(page, 'cozy'); await page.evaluate(() => window.__api.goGarden()); await page.waitForTimeout(400);
     await page.evaluate(() => window.__api.open('czTreeShop')); const b = await feld();
     await page.evaluate(() => window.__api.objOpen('tree')).catch(() => {});

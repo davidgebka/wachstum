@@ -5,8 +5,9 @@ const gaertnern = async (page, opt) => { const e = await open(page, opt); await 
 const darst = async (page) => { await page.evaluate(() => window.__api.open('darst')); await expect(page.locator('#dlg .dsMenu')).toBeVisible(); };
 const neu = async (page) => { await page.waitForLoadState('load'); await page.waitForFunction(() => window.__api && window.__st); await page.waitForTimeout(600); };
 
-test('Menü öffnet über „⋯“ und schließt', async ({ page }) => {
+test('Menü öffnet über „⋯“ und schließt; Palette wählen hält die Palette, Standard stellt zurück', async ({ page }) => {
   const errors = await gaertnern(page);
+  // Menü öffnet über „⋯“ und schließt
   await menue(page, 'darst');
   await expect(page.locator('#dlg .dsMenu')).toBeVisible();
   await expect(page.locator('#dsPal .dsPalBtn').first()).toBeVisible();
@@ -15,11 +16,6 @@ test('Menü öffnet über „⋯“ und schließt', async ({ page }) => {
   await expect(page.locator('#dsSchnitt')).toHaveCount(0);
   await page.click('#dlg [data-x=close]');
   await expect(page.locator('#dlg')).not.toHaveAttribute('open', '');
-  expect(errors).toEqual([]);
-});
-
-test('Palette wählen hält die Palette, Standard stellt zurück', async ({ page }) => {
-  const errors = await gaertnern(page);
   await darst(page);
   await Promise.all([page.waitForNavigation(), page.click('#dsPal [data-v=acht]')]);
   await neu(page);
