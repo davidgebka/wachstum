@@ -98,6 +98,7 @@ const naturBuch = (tab, x) => {
   modal(h, (el) => {
     dlg.classList.add('wide'); const auf = (s, fn) => el.querySelectorAll('[' + s + ']').forEach((b) => { b.onclick = () => fn(b.getAttribute(s)); });
     auf('data-nbt', (k) => naturBuch(k)); auf('data-nbk', (k) => naturBuch('pflanzen', k)); auf('data-nbz', (k) => naturBuch('pflanzen', k)); auf('data-nbm', (m) => naturBuch('kalender', +m));
+    el.querySelectorAll('.nbPane [data-act]').forEach((b) => { b.onclick = () => ACT[b.dataset.act](b); });
     auf('data-nbw', (k) => weltDialog(k)); el.querySelectorAll('.nbWelt [data-wk]').forEach((b) => { b.onclick = () => weltDialog(b.dataset.wk); });
     auf('data-nbf', (id) => { if (figWechsel(+id)) { toast(chrNow().name + ' gärtnert jetzt weiter.'); naturBuch('freunde'); } });
     auf('data-nbx', (id) => { const zu = figWeg(+id); if (zu) { toast('Aus dem Freundschaftsbuch entfernt', () => { zu(); if (dlg.open) naturBuch('freunde'); }); naturBuch('freunde'); } });

@@ -42,13 +42,12 @@ const glossNew = (txt) => {
   return s0[0] === st.year && d - s0[1] <= 2 && d >= s0[1] ? '<small class="czNew"><b>Neu:</b> ' + esc(g[2]) + '</small>' : '';
 };
 // „Warum?“ an jeder Aufgabe: der genaue Text aus der Planung und die Erklärung des Begriffs
-let czWhyK = '';
 const czWhy = (t) => {
   if (t.act === 'harvest') return 'Reifes Gemüse bleibt nur ein paar Tage gut, danach verdirbt es. Du kannst auch direkt auf eine reife Pflanze im Garten tippen.';
   const g = glossOf(t.line + ' ' + (t.t || '')), full = t.t && t.t !== t.line ? esc(t.t) : '';
   return [full, g ? esc(g[2]) : ''].filter(Boolean).join('<br>');
 };
-ACT.czWhy = (el) => { czWhyK = czWhyK === el.dataset.k ? '' : el.dataset.k; renderPanel(); };
+ACT.czWhy = (el) => { const k = el.dataset.k, t = czTasks(Math.floor(st.day)).find((x) => x.key === k); if (t && tipZuletzt !== k) tipAuf(el, czWhy(t), k); tipZuletzt = ''; };
 // Baumaufgaben kurz: der genaue Text steht hinter „Warum?“
 const TSHORT = { cut: 'schneiden', thin: 'Früchte ausdünnen', waterT: 'gießen', fleeceT: 'Blüten vor Frost schützen', band: 'Gürtel gegen Raupen', fall: 'Fallobst aufsammeln', rake: 'krankes Laub rechen', mumien: 'faule Früchte abnehmen', monilia: 'welke Triebe schneiden', graft: 'veredeln', reiser: 'Edelreiser holen', leim: 'Leimring gegen Ameisen' };
 const czTreeLine = (t) => {
@@ -112,12 +111,14 @@ toolsEl.querySelectorAll('button').forEach((bt) => {
   });
   const end = (e) => {
     if (!toolDrag || e.pointerId !== toolDrag.id) return; const td = toolDrag; toolDrag = null; ghost.hidden = true; toolHL(null);
+    if (tipLangBis === Infinity) return; // langes Drücken zeigt nur, was das Werkzeug ist
     if (td.moved) { if (e.type === 'pointerup') toolUse(td.t, toolBedAt(e.clientX, e.clientY)); return; }
     toolArm = toolArm === td.t ? null : td.t; toolMark(); if (toolArm) toast(toolArm === 'water' ? 'Welches Beet soll Wasser bekommen? Tippe darauf.' : 'Welches Beet bekommt Kompost? Tippe darauf.');
   };
   bt.addEventListener('pointerup', end); bt.addEventListener('pointercancel', end);
   bt.addEventListener('keydown', (e) => { if (e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); const b = st.lvl !== 'garden' ? BEDS[st.bed] : null; if (b) toolUse(bt.dataset.tool, b); else { toolArm = bt.dataset.tool; toolMark(); } });
 });
+$('#schnell').addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (b) ACT[b.dataset.act](); });
 // Antippen im Garten mit gewähltem Werkzeug (aus der Kamera-Eingabe)
 const toolTap = (c) => { if (!toolArm) return false; const t = toolArm; toolArm = null; toolMark(); toolUse(t, c ? c.b : null); return true; };
 

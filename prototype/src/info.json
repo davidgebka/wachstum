@@ -1,17 +1,32 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.39",
+  "version": "0.40",
   "datum": "2026-12-22",
   "neu": [
-    "Mehr Land: Nach der ersten Saison kannst du deinen Garten vergrößern. Das kostet Arbeit in vier Abschnitten über mehrere Wochen, und nach jedem sieht man, was sich verändert hat: in Süddeutschland der Nachbarstreifen, in Ligurien eine dritte Terrasse mit neuer Mauer, in Japan das Land hinter dem Bach.",
-    "Neue Gärten werden gewürfelt: Beim Zurücksetzen bekommst du einen neuen Grundriss und kannst so lange würfeln, bis er dir gefällt.",
-    "Obstbäume schneidest du jetzt selbst: Zeig auf einen Trieb und du siehst, was er ist, klick und er ist ab. Wasserschosse, nach innen wachsende Triebe, altes Fruchtholz und Konkurrenztriebe sind einzeln zu sehen, und die Schnittstellen bleiben bis zum Jahresende am Baum.",
-    "Rankhilfen: Spiralstab und Pyramide in Süddeutschland, Schilfrohr und Spalier in Ligurien, Bambus in Japan. Stangenbohne, Gurke, Rankzucchini und die neue Melone wachsen daran hoch und tragen mehr.",
-    "Ernte trocknen: In Ligurien liegen Tomaten, Auberginen, Feigen und Oregano auf dem Rost in der Sonne, solange kein Regen kommt. In Japan hängen Kaki und Rettich unter dem Verandadach. Dafür gibt es neue Rezepte.",
-    "Pflanzen mitnehmen: Was du in einem Garten geerntet hast, kannst du in einen anderen mitbringen, wenn das Klima dort passt. Du findest es im Naturbuch bei den Samentüten.",
-    "Strom je Region: Solarmodule gibt es nur in Süddeutschland, ihr Ertrag hängt jetzt an Dachneigung und Himmelsrichtung. Japan hat einen Hausanschluss. Der Garten in Ligurien hat keinen Strom; Pumpe und Sprenkler dort sind durch einen Tropfschlauch mit Gefälle ersetzt."
+    "Aus dem Naturbuch wird das Gartenbuch: Steckbriefe zu allen Gemüsen, Kräutern und Obstbäumen mit Herkunft, Pflege, Licht, Wasser und Nachbarn, dazu Tiere, Rezepte, Ziele und die Weltkarte.",
+    "Der Kalender im Gartenbuch zeigt je Beet, was wann wächst und reif wird, und für jeden Monat, was du säen und ernten kannst.",
+    "Das Freundschaftsbuch merkt sich alle deine Figuren mit Bild. Mit „Weiterspielen“ übernimmt eine frühere Figur wieder den Garten.",
+    "Gartenbuch und Figur haben eigene Knöpfe unten links. Was ein Zeichen tut, erfährst du, wenn du mit der Maus kurz darauf bleibst oder auf dem Handy lange drückst.",
+    "Aufgaben: Die ganze Karte ist jetzt der Knopf. Das „?“ öffnet eine kurze Erklärung.",
+    "Vier Stufen statt drei: Bei der neuen „Mithilfe“ gießt, düngt und pflegt deine Figur von allein, du säst, erntest und baust. Beim „Zuschauen“ sät sie jetzt auch leere Felder ein, baut aber nie etwas.",
+    "Kamera: Ziehen oder Zoomen hält das Folgen an. „Zentrieren“ oder ein neuer Auftrag nimmt es wieder auf.",
+    "Bauen & Gestalten ist ein einziger Katalog mit Suche und Filter, auch Möbel und Deko stellst du von dort direkt auf.",
+    "Berichte wie „Während du weg warst“ sperren den Garten nicht mehr und schließen sich nach einer Weile selbst. Jedes Fenster hat nur noch einen Knopf zum Schließen."
   ],
   "frueher": [
+    {
+      "version": "0.39",
+      "datum": "2026-12-22",
+      "neu": [
+        "Mehr Land: Nach der ersten Saison kannst du deinen Garten vergrößern. Das kostet Arbeit in vier Abschnitten über mehrere Wochen, und nach jedem sieht man, was sich verändert hat: in Süddeutschland der Nachbarstreifen, in Ligurien eine dritte Terrasse mit neuer Mauer, in Japan das Land hinter dem Bach.",
+        "Neue Gärten werden gewürfelt: Beim Zurücksetzen bekommst du einen neuen Grundriss und kannst so lange würfeln, bis er dir gefällt.",
+        "Obstbäume schneidest du jetzt selbst: Zeig auf einen Trieb und du siehst, was er ist, klick und er ist ab. Wasserschosse, nach innen wachsende Triebe, altes Fruchtholz und Konkurrenztriebe sind einzeln zu sehen, und die Schnittstellen bleiben bis zum Jahresende am Baum.",
+        "Rankhilfen: Spiralstab und Pyramide in Süddeutschland, Schilfrohr und Spalier in Ligurien, Bambus in Japan. Stangenbohne, Gurke, Rankzucchini und die neue Melone wachsen daran hoch und tragen mehr.",
+        "Ernte trocknen: In Ligurien liegen Tomaten, Auberginen, Feigen und Oregano auf dem Rost in der Sonne, solange kein Regen kommt. In Japan hängen Kaki und Rettich unter dem Verandadach. Dafür gibt es neue Rezepte.",
+        "Pflanzen mitnehmen: Was du in einem Garten geerntet hast, kannst du in einen anderen mitbringen, wenn das Klima dort passt. Du findest es im Naturbuch bei den Samentüten.",
+        "Strom je Region: Solarmodule gibt es nur in Süddeutschland, ihr Ertrag hängt jetzt an Dachneigung und Himmelsrichtung. Japan hat einen Hausanschluss. Der Garten in Ligurien hat keinen Strom; Pumpe und Sprenkler dort sind durch einen Tropfschlauch mit Gefälle ersetzt."
+      ]
+    },
     {
       "version": "0.38",
       "datum": "2026-12-22",
@@ -343,6 +358,7 @@
     }
   ],
   "geplant": [
+    "Planen neu geordnet: erst die Fläche, dann Kultur oder Maßnahme, dann der Zeitpunkt.",
     "Neue Regionen, eine nach der anderen: Island mit Erdwärme-Gewächshaus, New York, Levante, Kenia, Kerala, Xochimilco (Chinampas) und Aotearoa (Māra Kai).",
     "Bienen und Hühner als Nächstes nach dieser Runde, später Laufenten und vielleicht Ziege oder Schaf; Frühbeet und Gewächshaus; Samen, Jungpflanzen oder veredelte Pflanzen kaufen."
   ]

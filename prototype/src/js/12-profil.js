@@ -3,7 +3,7 @@
 // Der Garten von Süddeutschland bleibt unter dem alten Schlüssel, alte Spielstände laden also ohne Umweg.
 // Profilfelder stehen weiter auch im Garten; so bleibt ein Spielstand mit älteren Versionen lesbar.
 const PKEY = 'wachstum-profil';
-const PROF = ['mode', 'chr', 'chrAuto', 'tour', 'sound', 'music', 'vol', 'follow', 'watch', 'sheetMin', 'wheelMin', 'infoSeen', 'wAsk', 'gloss', 'tut', 'figs', 'figId'];
+const PROF = ['mode', 'chr', 'chrAuto', 'tour', 'sound', 'music', 'vol', 'follow', 'watch', 'hilf', 'sheetMin', 'wheelMin', 'infoSeen', 'wAsk', 'gloss', 'tut', 'figs', 'figId'];
 const PROFILE = (() => {
   let p = null; try { p = JSON.parse(window.localStorage.getItem(PKEY) || 'null'); } catch (e) { p = null; }
   const u = p && p.unlocks && typeof p.unlocks === 'object' && !Array.isArray(p.unlocks)

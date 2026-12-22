@@ -26,9 +26,9 @@ test('Handy im Cozy-Modus: Panel, Jahreszeiten, Figuren-Editor passen', async ({
   await page.click('#dlg [data-x=close]');
   // Frage nach dem Gießen passt ebenfalls aufs Handy
   await page.evaluate(() => { window.__st.wAsk = 0; for (let d = 120; d < 300; d++) { window.__api.czNewDay(d); if (window.__st.wAsk) break; } });
-  await page.waitForSelector('#dlg [data-w=self]');
-  expect((await page.locator('#dlg').boundingBox()).width).toBeLessThanOrEqual(page.viewportSize().width);
-  await page.click('#dlg [data-w=self]');
+  await page.waitForSelector('#away [data-w=self]');
+  expect((await page.locator('#away').boundingBox()).width).toBeLessThanOrEqual(page.viewportSize().width);
+  await page.click('#away [data-w=self]');
   // Werkzeuge, Korb und Anleitung passen neben die Bühne
   for (const s of ['#czTools', '.sideTabs']) { const b = await page.locator(s).boundingBox(); expect(b.x + b.width).toBeLessThanOrEqual(page.viewportSize().width); }
   await expect(page.locator('#czNav')).toBeVisible();
@@ -101,7 +101,7 @@ test('Handy: untere Leiste wegklappen zum Zuschauen, bleibt gespeichert, Beet an
 });
 
 // Etappe 2: der Stufen-Umschalter und das Tutorial passen aufs Handy
-test('Handy: Stufen-Umschalter mit drei Stufen und Tutorial-Hinweis passen', async ({ page }) => {
+test('Handy: Stufen-Umschalter mit vier Stufen und Tutorial-Hinweis passen', async ({ page }) => {
   const errors = await open(page, { keepTour: true, before: (p) => p.addInitScript(() => { if (sessionStorage.getItem('e2m')) return; sessionStorage.setItem('e2m', '1'); try { localStorage.clear(); } catch (e) { /* egal */ } }) });
   const sp = '/tmp/claude-0/s/558714341856/scratchpad/';
   await page.waitForSelector('.tourPick [data-m=cozy]');
@@ -109,7 +109,7 @@ test('Handy: Stufen-Umschalter mit drei Stufen und Tutorial-Hinweis passen', asy
   await page.waitForTimeout(500);
   const w = page.viewportSize().width;
   const r = await page.evaluate(() => [...document.querySelectorAll('#modeSeg button')].map((b) => { const q = b.getBoundingClientRect(); return { t: b.textContent, l: q.left, r: q.right, h: q.height, clip: b.scrollWidth > b.clientWidth }; }));
-  expect(r.map((b) => b.t)).toEqual(['Zuschauen', 'Gärtnern', 'Planen']);
+  expect(r.map((b) => b.t)).toEqual(['Zuschauen', 'Mithilfe', 'Gärtnern', 'Planen']);
   r.forEach((b) => { expect(b.l).toBeGreaterThanOrEqual(0); expect(b.r).toBeLessThanOrEqual(w); expect(b.h).toBeGreaterThanOrEqual(30); expect(b.clip).toBe(false); });
   await page.screenshot({ path: sp + 'e2-umschalter-handy.png' });
   // gesperrt: ein Tipp auf „Planen“ tut nichts und sagt, woran es liegt

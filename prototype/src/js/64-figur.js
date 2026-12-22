@@ -452,10 +452,16 @@ const figDo = (target, pose, line, fx, what) => {
   if (tool && FIG.carry !== tool && target && st.speed < 1) { const at = toolSpot(tool); walkTo(at.x, at.z); FIG.queue = { fetch: tool, target, pose, line, fx, what }; say(sayV('tool_' + tool), 2400); }
   else { if (tool) FIG.carry = tool; if (target) walkTo(target.x, target.z, target); FIG.queue = { pose, line, fx, what }; }
   FIG.ia = null; FIG.mow = null;
-  if (target) camFollow(); if (st.chrAuto) setTimeout(chrOffer, 2600);
+  if (target) { if (!selbst) folgeAn(); camFollow(); } if (st.chrAuto) setTimeout(chrOffer, 2600);
 };
 // Kamera zeigt die Arbeit: im ganzen Garten sanft zur Figur zoomen, danach wieder zurück (nicht beim Vorspulen, nicht während man selbst die Kamera bewegt)
 let camBack = null, camBackT = 0;
+// Folgen (R2-5.4): Schwenken oder Zoomen hält es an; ein Auftrag an die Figur, ein Tipp auf den Boden oder „Zentrieren“ nimmt es wieder auf.
+// selbst: die Figur arbeitet aus eigenem Antrieb (Zuschauen, Mithilfe), das ist kein Auftrag.
+let folgeP = false, selbst = false;
+const folgeBild = () => { $('#zentr').hidden = !(folgeP && st.follow && isCozy()); };
+const folgePause = () => { if (folgeP || !st.follow || !isCozy()) return; folgeP = true; camBack = null; folgeBild(); };
+const folgeAn = () => { if (!folgeP) return; folgeP = false; folgeBild(); };
 const camFollow = () => {
   if (!following() || REDUCE || st.lvl !== 'garden' || st.speed >= 1 || ptrs.size || paintS || drag) return;
   const z = fitGarden() * 2.4; if (curPPM() >= z * 0.95) return;

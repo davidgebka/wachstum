@@ -21,7 +21,82 @@ test('Gartenbuch: alle Reiter, Steckbrief, Plan im Kalender, Figur wechseln', as
   await tab('tiere'); await expect(T).toContainText('Mauerbiene'); await tab('rezepte'); await expect(T).toContainText('Rezepten freigeschaltet');
   await tab('kalender'); expect(await page.locator('.nbKal rect').count()).toBeGreaterThan(3); await page.click('[aria-label="Monat vor"]'); await expect(T).toContainText('Säen und pflanzen');
   await tab('karte'); await expect(T).toContainText('Hier bist du gerade'); await tab('ziele'); await expect(T).toContainText('Zielen erreicht');
-  await tab('freunde'); await page.click('[data-nbneu]'); await expect(T.locator('h2')).toHaveText('Figur anpassen'); await page.keyboard.press('Escape');
+  await tab('kalender'); await page.click('.nbPane [data-act=jour]'); await expect(T.locator('h2')).toContainText('Tagebuch'); await page.keyboard.press('Escape');
+  await page.evaluate(() => window.__api.open('nbuch')); await tab('freunde'); await page.click('[data-nbneu]'); await expect(T.locator('h2')).toHaveText('Figur anpassen'); await page.keyboard.press('Escape');
   await page.evaluate(() => window.__api.open('nbuch')); await tab('freunde'); await expect(page.locator('.nbFr')).toHaveCount(2); await page.click('[data-nbf="1"]'); await expect(page.locator('.nbFr.yes canvas')).toHaveAttribute('data-fig', '1');
   expect(errors).toEqual([]);
+});
+
+test('Hinweise: Maus zeigt nach kurzer Zeit, was ein Zeichen tut; Schnellzugriff öffnet Buch und Figur; „?“ klappt eine Erklärung auf und zu', async ({ page }) => {
+  const errors = await open(page), tipp = page.locator('#tipp'); await page.evaluate(() => { window.__api.uiMode('cozy'); window.__st.day = 150; window.__api.render(); });
+  await page.hover('#czTools [data-tool=comp]'); await expect(tipp).toBeVisible(); await expect(tipp).toHaveText('Kompost: ein Beet düngen');
+  await page.mouse.move(640, 5); await expect(tipp).toBeHidden();
+  await page.click('#schnell [data-act=nbuch]'); await expect(page.locator('#dlgT')).toHaveText('Gartenbuch'); await page.hover('.dlgX'); await expect(tipp).toHaveText('Schließen'); await page.click('.dlgX');
+  await page.click('#schnell [data-act=chrEdit]'); await expect(page.locator('#dlgT')).toHaveText('Figur anpassen'); await page.keyboard.press('Escape');
+  const w = page.locator('.czCard .czWhy').first(); await w.click(); await expect(tipp).toHaveClass(/fest/); await expect(tipp).toBeVisible(); await w.click(); await expect(tipp).toBeHidden();
+  await page.hover('#weltBtn'); await expect(tipp).toHaveText('Weltkarte & Gärten'); await expect(page.locator('#weltBtn')).not.toHaveAttribute('title'); // kein zweiter Hinweis vom Browser
+  expect(errors).toEqual([]);
+});
+
+test('Aufgabenkarte: ein Tipp irgendwo auf die Karte erledigt sie, das Verb steht nicht doppelt da', async ({ page }) => {
+  const errors = await open(page); await page.evaluate(() => { window.__api.uiMode('cozy'); window.__st.day = 160; window.__api.render(); });
+  const karte = page.locator('.czCard:has(.czGo:not(.pickb))').first(), key = await karte.locator('.czGo').getAttribute('data-k');
+  const r = await karte.boundingBox(); await page.mouse.click(r.x + 6, r.y + r.height / 2); expect(await page.evaluate((k) => window.__st.done[k] != null, key)).toBe(true);
+  const doppelt = await page.evaluate(() => [...document.querySelectorAll('.czCard:has(.czGo[data-k])')].filter((c) => c.querySelector('p').textContent.toLowerCase().includes(c.querySelector('.czGo').textContent.toLowerCase()) && !c.querySelector('.leise')).length);
+  expect(doppelt).toBe(0); expect(errors).toEqual([]);
+});
+
+test('Karten sperren nichts und gehen von selbst zu, außer man liest darin; Rückgängig im Fenster ist anklickbar', async ({ page }) => {
+  const errors = await open(page), auf = (ms) => page.evaluate((m) => window.__api.tx((o) => o.karte('<h2>Test</h2><p>Text</p>', null, () => { window.__zu = (window.__zu || 0) + 1; }, m)), ms);
+  await auf(300); await expect(page.locator('#away')).toBeVisible(); await expect(page.locator('#away')).toBeHidden(); expect(await page.evaluate(() => window.__zu)).toBe(1);
+  await auf(700); await page.hover('#away p'); await page.waitForTimeout(1100); await expect(page.locator('#away')).toBeVisible();
+  await page.click('#infoBtn'); await expect(page.locator('#dlg')).toBeVisible(); await page.click('#dlg .dlgX'); await page.click('#away .dlgX'); await expect(page.locator('#away')).toBeHidden();
+  await page.evaluate(() => { window.__api.tx((o) => { o.GARD.deko = [{ id: 'b1', k: 'holzbank', x: 3, z: 3, r: 0 }]; }); window.__api.open('deko'); });
+  await page.click('[data-dkdel=b1]'); expect(await page.evaluate(() => window.__api.tx((o) => (o.GARD.deko || []).length))).toBe(0);
+  await page.click('#toast button'); expect(await page.evaluate(() => window.__api.tx((o) => o.GARD.deko.length))).toBe(1); expect(errors).toEqual([]);
+});
+
+test('Bauen: ein flacher Katalog mit Suche und Filter stellt eine Bank direkt auf', async ({ page }) => {
+  const errors = await open(page); await page.evaluate(() => { window.__api.uiMode('cozy'); window.__api.open('bauen'); });
+  const da = page.locator('#dlg [data-bg]:visible'), alle = await da.count(); expect(alle).toBeGreaterThan(20);
+  await page.click('[data-bf="Möbel & Deko"]'); expect(await da.count()).toBeLessThan(alle); await page.fill('#bauSuch', 'xyz'); await expect(page.locator('#bauLeer')).toBeVisible();
+  await page.fill('#bauSuch', 'holzbank'); await expect(da).toHaveCount(1); await da.click(); await expect(page.locator('#dlg')).toBeHidden(); await expect(page.locator('#placeBar')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('Kamera: Ziehen und Zoomen halten das Folgen an, „Zentrieren“ und ein Auftrag nehmen es auf, eigene Arbeit nicht', async ({ page }) => {
+  const errors = await open(page); await page.evaluate(() => { window.__api.uiMode('cozy'); window.__st.day = 150; window.__st.follow = true; window.__api.render(); });
+  const an = () => page.evaluate(() => !window.__api.life().folgeP), z = page.locator('#zentr'); expect(await an()).toBe(true); await expect(z).toBeHidden();
+  await page.mouse.move(500, 300); await page.mouse.down(); await page.mouse.move(560, 340, { steps: 4 }); await page.mouse.up(); expect(await an()).toBe(false); await expect(z).toBeVisible();
+  await z.click(); expect(await an()).toBe(true); await page.mouse.move(500, 300); await page.mouse.wheel(0, 120); await expect.poll(an).toBe(false);
+  await page.locator('.czCard .czGo:not(.pickb)').first().click(); expect(await an()).toBe(true); await expect(z).toBeHidden(); expect(errors).toEqual([]);
+});
+
+test('Mausrad zoomt auch über Beetschild und Sprechblase', async ({ page }) => {
+  await open(page); await page.evaluate(() => { window.__api.uiMode('cozy'); window.__st.day = 150; window.__api.render(); });
+  await expect(page.locator('.bedLbl:visible').first()).toBeVisible(); expect(await page.evaluate(() => getComputedStyle(document.querySelector('#bubble')).pointerEvents)).toBe('none');
+  const vor = await page.evaluate(() => window.__st.ppm); await page.locator('.bedLbl:visible').first().dispatchEvent('wheel', { deltaY: -300, bubbles: true, cancelable: true });
+  await expect.poll(() => page.evaluate(() => window.__st.ppm)).not.toBe(vor);
+});
+
+test('Autonomie: Mithilfe pflegt, sät und erntet aber nicht; Zuschauen sät leere Felder und baut nie; Stufe bleibt gespeichert', async () => {
+  const p = rechner({}), r = await p.evaluate(() => window.__api.tx((o) => {
+    const st = window.__st; window.__api.stufe("hilf"); const stufe = window.__api.stufe();
+    const ja = ['water', 'slug', 'comp', 'T:rake:x'].every((a) => o.HILFT.test(a)), nein = ['harvest', 'harvestT', 'follow', 'nest', 'feeder', 'pile', 'zaun', 'cut', 'T:cut:x', 'T:graft', ''].some((a) => o.HILFT.test(a));
+    const d = 120; st.day = d; const c = o.cells[0], b = c.b.cells; b.forEach((q) => { q.plan = []; }); o.neuRechnen(); const bau = JSON.stringify([o.GARD.deko, o.GARD.build, o.BEDS.length]);
+    const x = o.watchSaat(d), n = o.cells.filter((q) => q.plan.some((p) => p.a >= d && p.a <= d + 2 && p.k === x)).length; window.__api.save();
+    return { stufe, ja, nein, sat: !!x && n > 0, bau: bau === JSON.stringify([o.GARD.deko, o.GARD.build, o.BEDS.length]) };
+  }));
+  expect(r).toEqual({ stufe: 'hilf', ja: true, nein: false, sat: true, bau: true });
+  expect(await p.neuLaden(() => {}).evaluate(() => window.__api.stufe())).toBe('hilf');
+});
+
+test.describe('Handy', () => {
+  test.use({ viewport: { width: 390, height: 760 }, hasTouch: true, isMobile: true });
+  test('Langes Drücken erklärt den Knopf, statt ihn auszulösen; ein kurzer Tipp wirkt wie immer', async ({ page }) => {
+    const errors = await open(page); await page.evaluate(() => window.__api.uiMode('cozy'));
+    const b = await page.locator('#schnell [data-act=nbuch]').boundingBox(), x = b.x + b.width / 2, y = b.y + b.height / 2, c = await page.context().newCDPSession(page);
+    await c.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] }); await expect(page.locator('#tipp')).toHaveText('Gartenbuch'); await c.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await page.waitForTimeout(500); await expect(page.locator('#dlg')).toBeHidden(); await page.touchscreen.tap(x, y); await expect(page.locator('#dlgT')).toHaveText('Gartenbuch'); expect(errors).toEqual([]);
+  });
 });

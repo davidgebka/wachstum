@@ -50,18 +50,30 @@ const bauenItems = () => {
       regCan('power') && [netz() ? 'Hausstrom' : solarN() ? 'Strom und Akku' : 'Strom vom Dach', netz() ? 'Verbraucher ein- und ausschalten' : 'Solarmodule und Speicher verwalten', run(() => powerDialog())],
       ['Abend ansehen', stromDa() ? 'Licht ' + SHN().am + ' bei Dämmerung zeigen' : 'Den Garten in der Dämmerung zeigen', run(() => eveSet(true))]
     ].filter(Boolean)],
-    ['Möbel & Deko', [
-      ['Gartenausstattung öffnen', 'Pflanzkübel, Brunnen, Sitzplätze & Tische aufstellen', run(() => dekoDialog())],
+    ['Möbel & Deko', Object.keys(DEKO_KAT).map((k) => {
+      const v = dekoVar(k), ok = dekoFree(v), n = dekoList().filter((o) => o.k === k).length;
+      return [v.n, ok ? v.desc + (n ? ' · ' + n + ' im Garten' : '') : 'Gesperrt: ' + unlockHint(v.unlock), run(() => dekoPlaceStart(k)), !ok, dekoIcon(k, v.c, v.c2)];
+    }).concat([
+      dekoList().length ? ['Aufgestelltes ansehen', dekoList().length + ' von ' + DEKO_MAX + ' Teilen stehen im Garten, hier auch abbauen', run(() => dekoDialog())] : null,
       hasLawn() && !FIG.mow ? [WTXT().tun, WTXT().info, run(() => { startMow(); })] : null
-    ].filter(Boolean)]
+    ].filter(Boolean))]
   ];
 };
-ACT.bauen = () => {
-  const secs = bauenItems();
-  const h = '<h2 id="dlgT">Bauen & Gestalten</h2>'
-    + secs.map(([g, items], gi) => '<div class="mehrGrp">' + g + '</div><div class="tourPick">'
-      + items.map(([t, s], ii) => '<button data-bg="' + gi + '" data-bi="' + ii + '"><b>' + esc(t) + '</b><span>' + esc(s) + '</span></button>').join('') + '</div>').join('');
-  modal(h, (el) => el.querySelectorAll('[data-bg]').forEach((b) => { b.onclick = secs[+b.dataset.bg][1][+b.dataset.bi][2]; }));
+// Ein flacher Katalog (R2-4.5): alles in einer Liste, oben Suche und Schnellfilter. gruppe: gleich mit diesem Filter öffnen
+ACT.bauen = (gruppe) => {
+  const secs = bauenItems(), G = secs.map((x) => x[0]); let fil = G.includes(gruppe) ? gruppe : '', such = '';
+  const h = '<h2 id="dlgT">Bauen & Gestalten</h2><input type="text" enterkeyhint="search" id="bauSuch" placeholder="Suchen, zum Beispiel Bank" aria-label="Im Katalog suchen"><div class="bauFil" role="group" aria-label="Filter">' + [''].concat(G).map((g) => '<button class="chipb" data-bf="' + esc(g) + '">' + (g ? esc(g) : 'Alles') + '</button>').join('') + '</div>'
+    + secs.map(([g, items], gi) => '<section data-g="' + esc(g) + '"><div class="mehrGrp">' + esc(g) + '</div><div class="tourPick">'
+      + items.map(([t, s, , zu, ico], ii) => '<button data-bg="' + gi + '" data-bi="' + ii + '"' + (zu ? ' disabled' : '') + (ico ? ' class="mitIco"' : '') + '>' + (ico ? '<i>' + ico + '</i>' : '') + '<b>' + esc(t) + '</b><span>' + esc(s) + '</span></button>').join('') + '</div></section>').join('') + '<div class="note" id="bauLeer" hidden>Nichts gefunden.</div>';
+  modal(h, (el) => {
+    const zeig = () => {
+      let n = 0; el.querySelectorAll('section').forEach((s) => { let m = 0; s.querySelectorAll('[data-bg]').forEach((b) => { const an = (!fil || s.dataset.g === fil) && (!such || (s.dataset.g + ' ' + b.textContent).toLowerCase().includes(such)); b.hidden = !an; if (an) m++; }); s.hidden = !m; n += m; });
+      el.querySelector('#bauLeer').hidden = n > 0; el.querySelectorAll('[data-bf]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.bf === fil));
+    };
+    el.querySelector('#bauSuch').oninput = (e) => { such = e.target.value.trim().toLowerCase(); if (such) fil = ''; zeig(); };
+    el.querySelectorAll('[data-bf]').forEach((b) => { b.onclick = () => { fil = b.dataset.bf; such = el.querySelector('#bauSuch').value = ''; zeig(); }; });
+    el.querySelectorAll('[data-bg]').forEach((b) => { b.onclick = secs[+b.dataset.bg][1][+b.dataset.bi][2]; }); zeig();
+  });
 };
 // Einheitliches System-Menü „⋯“ neben der Weltkarte (Phase 2)
 ACT.sysMenu = () => {
@@ -81,7 +93,7 @@ ACT.sysMenu = () => {
     + '<button data-sm="realwx"><b>Echtes Wetter laden</b><span>Wetterdaten und 7-Tage-Vorhersage für ' + esc(locNow().n) + '</span></button>'
     + '<button data-sm="realCal"><b>Echter Kalender ' + (st.realCal ? '(an)' : '(aus)') + '</b><span>Das Gartenjahr folgt dem heutigen Datum</span></button>'
     + '</div>'
-    + '<div class="mehrGrp">Hilfe & Info</div><div class="tourPick">'
+    + '<div class="mehrGrp">Hilfe & Info</div><div class="note">Was macht dieser Knopf? Mit der Maus kurz darauf bleiben, auf dem Handy lange drücken.</div><div class="tourPick">'
     + '<button data-sm="tour"><b>' + (isCozy() ? 'Tutorial öffnen' : 'Kurze Tour starten') + '</b><span>Die wichtigsten Handgriffe noch einmal zeigen</span></button>'
     + '<button data-sm="info"><b>Version ' + esc(INFO.version) + (neu ? ' · Neu!' : '') + '</b><span>Neuerungen, frühere Versionen und Pläne</span></button>'
     + '<button data-sm="reset"><b>Neuen Garten anfangen</b><span>Einen neuen Startgarten würfeln und von vorn beginnen</span></button>'

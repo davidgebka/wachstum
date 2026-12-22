@@ -20,7 +20,7 @@ const tut = (page) => page.evaluate(() => window.__api.tut());
 
 test('Drei Stufen: Umschalter, Abbildung auf Modus und Zuschauen, Modelldaten bleiben gleich', async ({ page }) => {
   const errors = await open(page);
-  await expect(page.locator('#modeSeg button')).toHaveText(['Zuschauen', 'Gärtnern', 'Planen']);
+  await expect(page.locator('#modeSeg button')).toHaveText(['Zuschauen', 'Mithilfe', 'Gärtnern', 'Planen']);
   expect(await page.evaluate(() => window.__api.stufe())).toBe('plan');
   const d0 = await page.evaluate(() => [window.__api.modelData(), window.__api.simHash()]);
   const pressed = () => page.evaluate(() => [...document.querySelectorAll('#modeSeg button')].filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.dataset.m));
@@ -59,7 +59,7 @@ test('Drei Stufen: die Stufe gilt im Profil, also auch in einer zweiten Region',
   expect(await page.evaluate(() => window.__api.pkg().k)).toBe('lig');
   expect(await page.evaluate(() => window.__api.stufe())).toBe('watch');
   await expect(page.locator('#modeSeg [data-m=watch]')).toHaveAttribute('aria-pressed', 'true');
-  await page.click('#riOk'); // Begrüßung beim ersten Besuch der Region
+  await page.click('#away .dlgX'); // Begrüßung beim ersten Besuch der Region
   // und umgekehrt: in der zweiten Region gewählt, gilt es auch im Süden
   await stufe(page, 'plan');
   await page.evaluate(() => { window.__api.save(); window.__api.switchRegion('sued'); });

@@ -10,6 +10,21 @@ const dlgHead = (root) => {
 };
 const modal = (html, bind, onClose) => { dlg.classList.remove('wide'); $('#dlgIn').innerHTML = html; dlgHead($('#dlgIn')); dlgClose = onClose || null; if (bind) bind($('#dlgIn')); if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; $('#dlgIn').scrollTop = 0; };
 dlg.addEventListener('click', (e) => { if (e.target === dlg || (e.target.closest && e.target.closest('[data-x="close"]'))) dlg.close(); });
+// Karte: meldet sich von selbst, steht neben dem Garten und sperrt nichts (docs/stil/meldungen.md).
+// ms: schließt sich nach dieser Zeit allein, außer jemand liest gerade darin (Maus darüber, angetippt oder mit Tab angesteuert)
+const karteEl = $('#away'); let karteClose = null, karteT = 0;
+const karteZu = () => karteEl.close();
+const karte = (html, bind, onClose, ms) => {
+  clearTimeout(karteT); if (karteEl.open) { const f = karteClose; karteClose = null; if (f) f(); }
+  $('#awayIn').innerHTML = html; dlgHead($('#awayIn')); karteClose = onClose || null; if (bind) bind($('#awayIn')); if (!karteEl.open) karteEl.show(); $('#awayIn').scrollTop = 0;
+  if (ms) karteT = setTimeout(karteZu, ms);
+};
+['pointerenter', 'pointerdown'].forEach((n) => karteEl.addEventListener(n, () => clearTimeout(karteT)));
+karteEl.addEventListener('keydown', () => clearTimeout(karteT));
+karteEl.addEventListener('close', () => { clearTimeout(karteT); const f = karteClose; karteClose = null; if (f) f(); });
+karteEl.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-x="close"]')) karteZu(); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && karteEl.open && !dlg.open) karteZu(); });
+dlg.addEventListener('close', () => document.body.appendChild($('#toast'))); // Meldungen liegen sonst hinter dem Fenster
 dlg.addEventListener('close', () => { if (dlgClose) { const f = dlgClose; dlgClose = null; f(); } });
 // kleine Meldung unten
 // Meldungen ohne Knopf warten kurz, wenn gerade eine andere zu lesen ist.
@@ -24,7 +39,7 @@ const toastLage = () => {
   el.style.bottom = bot ? bot + 'px' : '';
 };
 const toast = (t, fn, label, ms, vorn) => { // vorn: sofort zeigen (Antwort auf den eigenen Knopf), was wartet, kommt danach
-  const el = $('#toast'), now = performance.now();
+  const el = $('#toast'), now = performance.now(), wo = dlg.open ? dlg : document.body; if (el.parentNode !== wo) wo.appendChild(el);
   if (!fn && !vorn && (toastUndo || (el.classList.contains('on') && now < toastHold))) { if (toastQ.length < 8) toastQ.push(t); if (!toastUndo) { clearTimeout(toastQT); toastQT = setTimeout(toastNext, Math.max(100, toastHold - now + 100)); } return; }
   el.textContent = t; el.classList.toggle('act', !!fn); toastAt = now; toastUndo = !!fn;
   toastHold = now + (vorn && ms ? Math.min(ms, 3600) : 1600);

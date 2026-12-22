@@ -95,9 +95,9 @@ test('Gießfrage und Vorspulen: danach geht es im Tempo von vorher weiter', asyn
   const errors = await startTake(page);
   await play(page);
   await page.evaluate(() => { window.__st.wAsk = 0; for (let d = 140; d < 300; d++) { window.__api.czNewDay(d); if (window.__st.wAsk) break; } });
-  await page.waitForSelector('#dlg [data-w=self]');
+  await page.waitForSelector('#away [data-w=self]');
   expect(await speed(page)).toBe(0);
-  await page.click('#dlg [data-w=auto]');
+  await page.click('#away [data-w=auto]');
   await page.waitForTimeout(100);
   expect(await speed(page)).toBe(0.05);
   // Vorspulen und selbst anhalten: zurück zu „Spielen“

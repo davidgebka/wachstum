@@ -141,6 +141,7 @@ canvas.addEventListener('pointermove', (e) => {
   // Planung: Ziehen nach rechts dreht den Garten mit nach rechts
   if (ptrs.size === 1) { if (gest === 'rot') { st.az += dx * 0.4; st.el = Math.max(0, Math.min(90, st.el + dy * 0.35)); } else panBy(dx, dy); }
   else if (ptrs.size === 2 && typeof gest === 'object') { const [a, b] = [...ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y), ang = Math.atan2(b.y - a.y, b.x - a.x), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2; st.ppm = zoomClamp(curPPM() * d / gest.d); if (!isCozy()) st.az -= (ang - gest.ang) * 180 / Math.PI; panBy(mx - gest.mx, my - gest.my); gest = { d, ang, mx, my }; }
+  if (moved >= 6) folgePause();
   applyCam();
 });
 const endPtr = (e) => {
@@ -163,7 +164,7 @@ const endPtr = (e) => {
       // Kompost, Tonne, Schuppen, Figur: kleines Menü am Objekt; ein Tipp ins Leere schließt ein offenes Menü
       if (h && (h.k === 'obj' || h.k === 'figur')) { objShow(h.ref); lastTap = now; return; }
       if (!h && objTap(e.offsetX, e.offsetY)) { lastTap = now; return; }
-      if (!h && isCozy()) { const g = groundAt(e.offsetX, e.offsetY); if (g) { FIG.queue = null; walkTo(g.x, g.z); } }
+      if (!h && isCozy()) { const g = groundAt(e.offsetX, e.offsetY); if (g) { FIG.queue = null; folgeAn(); walkTo(g.x, g.z); } }
       if (c) {
         if (st.lvl === 'garden' || c.b.n !== st.bed) focusBed(c.b.n, c.k);
         else { if (now - lastTap < 350 && c.k === st.sel && !isCozy()) focusCell(c.k); else { st.sel = c.k; refresh(); } }
@@ -174,7 +175,8 @@ const endPtr = (e) => {
 };
 canvas.addEventListener('pointerup', endPtr); canvas.addEventListener('pointercancel', endPtr);
 let wheelT = 0;
-canvas.addEventListener('wheel', (e) => { e.preventDefault(); anim = null; camBack = null; st.ppm = zoomClamp(curPPM() * Math.exp(-e.deltaY * 0.0015)); applyCam(); clearTimeout(wheelT); wheelT = setTimeout(autoLevel, 180); }, { passive: false });
+const radZoom = (e) => { e.preventDefault(); anim = null; camBack = null; folgePause(); st.ppm = zoomClamp(curPPM() * Math.exp(-e.deltaY * 0.0015)); applyCam(); clearTimeout(wheelT); wheelT = setTimeout(autoLevel, 180); };
+[canvas, $('#bedLbls')].forEach((el) => el.addEventListener('wheel', radZoom, { passive: false })); // auch über den Beetschildern
 // ---------- Ansichtswürfel ----------
 const cubeC = $('#cube'), CR = new THREE.WebGLRenderer({ canvas: cubeC, antialias: LIC.antialias, alpha: true }); CR.setPixelRatio(Math.min(window.devicePixelRatio || 1, LIC.pixelMax));
 const cScene = new THREE.Scene(), cCam = new THREE.OrthographicCamera(-1.75, 1.75, 1.75, -1.75, -10, 10);

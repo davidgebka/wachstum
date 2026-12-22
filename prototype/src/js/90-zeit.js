@@ -40,7 +40,7 @@ $('#toToday').onclick = () => { if (st.year !== NOWY) return; st.day = TODAY; up
 const harvestByK = (list, d0, d1) => { const o = {}; list.forEach((c) => c.plan.forEach((p, pi) => { const y = YLD[p.k] || 0; if (!y) return; const g = y * c.yf[pi] * (harvFrac(p, d1) - harvFrac(p, d0)); if (g > 0.005) o[p.k] = (o[p.k] || 0) + g; })); if (list === cells) Object.entries(fruitByK(d0, d1)).forEach(([k, v]) => { o[k] = (o[k] || 0) + v; }); return o; };
 const awayReport = (d0, d1, got) => {
   d0 = Math.max(NSTART, Math.floor(d0)); d1 = Math.floor(d1);
-  if (d1 <= d0) return '<h2 id="awayT">Winterpause</h2><div class="note">Im Winter ruht der Garten. Die Simulation beginnt Mitte März.</div><button class="btn" id="awayOk">Weiter</button>';
+  if (d1 <= d0) return '<h2 id="awayT">Winterpause</h2><div class="note">Im Winter ruht der Garten. Die Simulation beginnt Mitte März.</div>';
   const rows = [], row = (ic, col, t) => rows.push('<div class="row"><i style="background:' + col + '">' + ic + '</i><div>' + t + '</div></div>');
   let rain = 0, rd = 0, tmax = -99, dry = 0, run = 0;
   for (let q = d0 + 1; q <= d1; q++) { const r = WX.rain[dI(q)]; rain += r; if (r >= 1) { rd++; run = 0; } else dry = Math.max(dry, ++run); tmax = Math.max(tmax, WX.tmax[dI(q)]); }
@@ -59,20 +59,14 @@ const awayReport = (d0, d1, got) => {
   if (probU.length) row('!', UIC.warnung, '<span class="warn">' + probU.join('<br>') + '</span>');
   const tk = openTasks(d1);
   if (tk.length) row('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="' + UIC.weiss + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>', UIC.schnecke, 'Jetzt zu tun: ' + tk.slice(0, 3).map((t) => t.t).join(' · '));
-  return '<div class="kicker">' + fmt(d0) + ' bis ' + fmt(d1) + ' · ' + (d1 - d0) + ' Tage</div><h2 id="awayT">Während du weg warst</h2><div class="rows">' + rows.join('') + '</div><button class="btn" id="awayOk">Weiter gärtnern</button>';
+  return '<div class="kicker">' + fmt(d0) + ' bis ' + fmt(d1) + ' · ' + (d1 - d0) + ' Tage</div><h2 id="awayT">Während du weg warst</h2><div class="rows">' + rows.join('') + '</div>';
 };
-const awayDlg = $('#away');
-// nb: echte Abwesenheit. Im Cozy-Modus erntet dann die Nachbarin, was sonst verdorben wäre (nur Vorratskorb, keine Rechnung)
+// nb: echte Abwesenheit. Im Cozy-Modus erntet dann die Nachbarin, was sonst verdorben wäre (nur Vorratskorb, keine Rechnung).
+// Dann kommt der Bericht von selbst und geht auch von selbst wieder; wer „Rückblick“ tippt, schließt ihn selbst.
 const showAway = (d0, nb) => {
-  const d1 = Math.floor(st.day); if (d1 - Math.floor(d0) < 1 || !awayDlg.show) return;
-  const got = nb && isCozy() ? nbPick(Math.floor(d0), d1) : null;
-  $('#awayIn').innerHTML = awayReport(d0, d1, got); dlgHead($('#awayIn'));
-  $('#awayOk').onclick = () => awayDlg.close();
-  if (!awayDlg.open) awayDlg.show(); // nicht modal: Garten, Leiste und Zeit bleiben bedienbar
+  const d1 = Math.floor(st.day); if (d1 - Math.floor(d0) < 1) return;
+  karte(awayReport(d0, d1, nb && isCozy() ? nbPick(Math.floor(d0), d1) : null), null, () => { st.seen = Math.floor(st.day); save(); }, nb ? 45000 : 0);
 };
-awayDlg.addEventListener('close', () => { st.seen = Math.floor(st.day); save(); });
-awayDlg.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-x="close"]')) awayDlg.close(); });
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && awayDlg.open && !dlg.open) awayDlg.close(); });
 $('#doAway').onclick = () => { if (st.seen > st.day) st.seen = Math.max(NSTART, Math.floor(st.day) - 7); showAway(Math.min(st.seen, Math.floor(st.day) - 7)); };
 let hiddenAt = 0;
 document.addEventListener('visibilitychange', () => {

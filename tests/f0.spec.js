@@ -182,8 +182,8 @@ for (const [reg, az] of [['sued', 225], ['lig', 135], ['jp', 135]]) {
     await gaertnern(page); await page.waitForTimeout(900);
     expect(await page.evaluate(() => window.__st.az)).toBe(az);
     // drehen geht weiter frei
-    await page.click('#czR'); await page.waitForTimeout(1200);
-    expect(await page.evaluate(() => ((window.__st.az % 360) + 360) % 360)).toBe((az + 90) % 360);
+    await page.click('#czR');
+    await expect.poll(() => page.evaluate(() => ((window.__st.az % 360) + 360) % 360)).toBe((az + 90) % 360);
     expect(errors).toEqual([]);
   });
 }

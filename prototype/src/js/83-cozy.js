@@ -138,9 +138,9 @@ const czGarden = (d) => {
   const rg = rgList(d).length;
   if (rg >= 2) h += '<button class="czRund" data-act="czRund">' + rgIcon + '<span>Rundgang<small>' + rg + ' Handgriffe auf einmal</small></span></button>';
   let gl = st.lupe; // höchstens eine neue Erklärung auf einmal
-  h += ts.length ? '<div class="czCards">' + ts.map((t) => { const why = st.lupe ? '' : czWhy(t), open = why && czWhyK === t.key, gn = open || gl ? '' : glossNew(t.line + ' ' + (t.t || '')); if (gn) gl = true;
-    return '<div class="czCard"><span class="czIco">' + moodSVG(t.icon, 34) + '</span><p>' + esc(t.line) + (st.lupe && t.t ? '<small>' + esc(t.t) + '</small>' : '') + (open ? '<small>' + why + '</small>' : gn) + '</p>'
-      + (why ? '<button class="czWhy" data-act="czWhy" data-k="' + esc(t.key) + '" aria-expanded="' + !!open + '" aria-label="Warum?">?</button>' : '') + '<button class="czGo' + (/^harvest/.test(t.act) ? ' pickb' : '') + '" data-act="czDo" data-a="' + esc(t.act || '') + '" data-k="' + esc(t.key) + '">' + t.btn + '</button></div>'; }).join('') + '</div>'
+  h += ts.length ? '<div class="czCards">' + ts.map((t) => { const why = st.lupe ? '' : czWhy(t), drin = t.line.toLowerCase().includes(t.btn.toLowerCase().replace(/n$/, '')), gn = gl ? '' : glossNew(t.line + ' ' + (t.t || '')); if (gn) gl = true;
+    return '<div class="czCard"><span class="czIco">' + moodSVG(t.icon, 34) + '</span><p>' + esc(t.line) + (st.lupe && t.t ? '<small>' + esc(t.t) + '</small>' : '') + gn + '</p>'
+      + (why ? '<button class="czWhy" data-act="czWhy" data-k="' + esc(t.key) + '" aria-label="Warum?">?</button>' : '') + '<button class="czGo' + (/^harvest/.test(t.act) ? ' pickb' : '') + (drin ? ' leise' : '') + '" data-act="czDo" data-a="' + esc(t.act || '') + '" data-k="' + esc(t.key) + '">' + t.btn + '</button></div>'; }).join('') + '</div>'
     : '<div class="czCalm">' + moodSVG('ok', 34) + '<p>Alles in Ordnung. Genieß den Tag im Garten.</p></div>';
   h += winterCard(d);
   h += wishCard(d) + mowCard() + wishLine();
@@ -290,7 +290,7 @@ ACT.czClear = () => { const c = cells[st.sel], p = phaseOf(c, st.day); if (p) { 
 ACT.czWaterMode = () => { st.wAsk = 1; CMD.autoWater(!autoWater); toast(autoWater ? 'Der Regner gießt, wenn es zu trocken wird' : 'Du gießt selbst: durstige Beete melden sich'); };
 ACT.czYear = () => { holdTime(); newYear(); };
 // Gießen: gefragt wird, wenn der Regner zum ersten Mal gießen musste; derselbe Schalter wie „Automatisch gießen“ in der Planung
-const czWaterAsk = (dry) => modal('<div class="kicker">' + (dry ? 'Es ist trocken' : 'Gießen') + '</div><h2 id="dlgT">' + (dry ? 'Der Regner hat gerade die Beete gegossen' : 'Wer gießt?') + '</h2>' + (dry ? '<div class="note">Möchtest du lieber selbst gießen? Dann melden sich durstige Beete bei dir, und du ziehst die Gießkanne auf sie.</div>' : '') + '<div class="tourPick"><button data-w="self"><b>Ich gieße selbst</b><span>Durstige Beete melden sich. Regenwasser aus der Tonne geht zuerst.</span></button><button data-w="auto"><b>' + (dry ? 'Der Regner macht das' : 'Ein Regner') + '</b><span>Gießt von allein, wenn ein Beet zu trocken wird.</span></button></div><div class="note">Das lässt sich jederzeit unten im Garten umstellen.</div>', (el) => { el.querySelectorAll('[data-w]').forEach((b) => { b.onclick = () => { st.wAsk = 1; CMD.autoWater(b.dataset.w === 'auto'); dlg.close(); }; }); });
+const czWaterAsk = (dry) => karte('<div class="kicker">' + (dry ? 'Es ist trocken' : 'Gießen') + '</div><h2 id="awayT">' + (dry ? 'Der Regner hat gerade die Beete gegossen' : 'Wer gießt?') + '</h2>' + (dry ? '<div class="note">Möchtest du lieber selbst gießen? Dann melden sich durstige Beete bei dir, und du ziehst die Gießkanne auf sie.</div>' : '') + '<div class="tourPick"><button data-w="self"><b>Ich gieße selbst</b><span>Durstige Beete melden sich. Regenwasser aus der Tonne geht zuerst.</span></button><button data-w="auto"><b>' + (dry ? 'Der Regner macht das' : 'Ein Regner') + '</b><span>Gießt von allein, wenn ein Beet zu trocken wird.</span></button></div><div class="note">Das lässt sich jederzeit unten im Garten umstellen.</div>', (el) => { el.querySelectorAll('[data-w]').forEach((b) => { b.onclick = () => { st.wAsk = 1; CMD.autoWater(b.dataset.w === 'auto'); karteZu(); }; }); });
 // kleine Rückmeldung über der Figur: Herz, Tropfen, Korb
 const popFx = (x, z, html, h) => {
   const [sx, sy] = proj(x, (h != null ? h : CHRH * 1.05) / Math.max(0.5, Math.cos(st.el * Math.PI / 180)), z); if (sx < 0 || sx > vp.w || sy < 0) return;
@@ -339,7 +339,7 @@ const czTempoMark = () => document.querySelectorAll('.tempo button').forEach((x)
 // Wer selbst ein Tempo wählt, hebt das Anhalten auf.
 let holdSp = null;
 const holdTime = () => { if (holdSp == null) holdSp = czSkip ? czSkip.sp0 || 0 : st.speed; czSkip = null; setSpeed(0); holdSp = holdSp || 0; };
-const holdBusy = () => czPick || treePlace || (st.brush && isCozy() && st.lvl !== 'garden') || dlg.open || tourI >= 0 || (typeof eveOn !== 'undefined' && eveOn);
+const holdBusy = () => (karteEl.open && !!karteEl.querySelector('[data-w]')) || czPick || treePlace || (st.brush && isCozy() && st.lvl !== 'garden') || dlg.open || tourI >= 0 || (typeof eveOn !== 'undefined' && eveOn);
 const holdCheck = () => { if (holdSp == null || holdBusy()) return; const s = holdSp; holdSp = null; if (st.speed === 0 && s > 0) setSpeed(s); };
 // sichtbarer Hinweis, wenn die Zeit steht und kein Dialog der Grund ist
 let pauseOn = null;

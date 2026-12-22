@@ -211,9 +211,9 @@ test('Selbst gießen: gefragt wird, wenn der Regner zum ersten Mal gießen muss'
   expect(await page.locator('#dlg[open]').count()).toBe(0);
   // der erste Tag, an dem der Regner gießt
   await page.evaluate(() => { for (let d = 120; d < 300; d++) { window.__api.czNewDay(d); if (window.__st.wAsk) break; } });
-  await page.waitForSelector('#dlg [data-w=self]');
-  await expect(page.locator('#dlgT')).toContainText('Regner');
-  await page.click('#dlg [data-w=self]');
+  await page.waitForSelector('#away [data-w=self]');
+  await expect(page.locator('#awayT')).toContainText('Regner');
+  await page.click('#away [data-w=self]');
   expect(JSON.parse(await page.evaluate(() => window.__api.modelData())).autoWater).toBe(false);
   await expect(page.locator('.czCard', { hasText: 'durstig' }).first()).toBeVisible();
   // der Schalter steht im Menü „⋯“ und zeigt dieselbe Wahl

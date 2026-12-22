@@ -314,7 +314,7 @@ const openDekoObj = (id) => {
           ts.forEach((tk) => { const sp = typeof OBST !== 'undefined' && OBST[tk]; if (sp) acts.push(['dtree:' + tk, (cur.tree === tk ? '✓ ' : '') + sp.n + ' setzen', true]); });
           if (cur.tree) acts.push(['dtree:', 'Bäumchen entfernen', true]);
         }
-        acts.push(['drot', 'Drehen (90°)', true], ['dmove', 'Umsetzen', true], ['ddel', 'Abbauen', true]);
+        acts.push(['drot', 'Drehen (90°)', true], ['dmove', 'Umsetzen', true], ['ddel', 'Abbauen', true], ['dcat', 'Anderes aufstellen', true]);
         const curTree = cur.tree && typeof OBST !== 'undefined' && OBST[cur.tree] ? ' · Bepflanzt mit ' + OBST[cur.tree].n + '.' : '';
         return { t: cv.n, i: cv.desc + curTree, a: acts };
       },
@@ -335,6 +335,7 @@ const openDekoObj = (id) => {
           toast(tk && typeof OBST !== 'undefined' && OBST[tk] ? OBST[tk].n + ' im Kübel gepflanzt.' : 'Kübel geleert.');
           return;
         }
+        if (a === 'dcat') { objClose(); ACT.bauen('Möbel & Deko'); return; }
         if (a === 'drot') { CMD.dekoRot(id); return; }
         if (a === 'dmove') { objClose(); dekoPlaceStart(cur.k, id); return; }
         if (a === 'ddel') { objClose(); pushUndo(); CMD.dekoDel(id); undoToast(v.n + ' abgebaut.'); }
@@ -365,7 +366,7 @@ const dekoDialog = () => {
   }
   modal(h, (el) => {
     el.querySelectorAll('[data-dk]').forEach((b) => { b.onclick = () => { dlgClose = null; dlg.close(); dekoPlaceStart(b.dataset.dk); }; });
-    el.querySelectorAll('[data-dkdel]').forEach((b) => { b.onclick = () => { CMD.dekoDel(b.dataset.dkdel); dekoDialog(); }; });
+    el.querySelectorAll('[data-dkdel]').forEach((b) => { b.onclick = () => { const o = dekoById(b.dataset.dkdel), v = o && dekoVar(o.k); pushUndo(); CMD.dekoDel(b.dataset.dkdel); dekoDialog(); toast((v ? v.n : 'Teil') + ' abgebaut.', () => { undo(); renderPanel(); if (dlg.open) dekoDialog(); }); }; });
   });
 };
 ACT.deko = () => dekoDialog();

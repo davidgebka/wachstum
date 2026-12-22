@@ -94,9 +94,7 @@ const regIntroMaybe = () => {
   try { if (store.getItem(key)) return; store.setItem(key, '1'); } catch (e) { return; }
   setTimeout(() => {
     if (dlg.open) return;
-    modal('<div class="kicker">' + esc(REG.n || 'Neue Region') + '</div><h2 id="dlgT">' + esc(REG.gardenName || REG.n || 'Willkommen') + '</h2><p>' + esc(REG.intro) + '</p><div class="btnrow"><button class="btn" id="riOk">Los geht’s</button></div>', (el) => {
-      const ok = el.querySelector('#riOk'); if (ok) ok.onclick = () => dlg.close();
-    });
+    karte('<div class="kicker">' + esc(REG.n || 'Neue Region') + '</div><h2 id="awayT">' + esc(REG.gardenName || REG.n || 'Willkommen') + '</h2><p>' + esc(REG.intro) + '</p>', null, null, 45000);
   }, 450);
 };
 regIntroMaybe();

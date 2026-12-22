@@ -72,7 +72,7 @@ const thinkTick = (t) => {
   lastThought = sayV('th_' + wpick(c)); say(lastThought, 4200);
 };
 // Kamera folgt der Figur nur, wenn der Folgen-Knopf aktiv ist (F1)
-const following = () => isCozy() && !eveOn && !!st.follow;
+const following = () => isCozy() && !eveOn && !!st.follow && !folgeP;
 const followTick = (t, dt) => {
   if (!following() || st.lvl !== 'garden' || anim || ptrs.size || drag || paintS || tourI >= 0) return;
   const k = Math.min(1, dt * 2.2), dx = FIG.x - st.tx, dz = FIG.z - st.tz; if (Math.abs(dx) + Math.abs(dz) < 0.004) return;
@@ -87,9 +87,32 @@ const watchTick = (t) => {
   watchT = t + 3200 + Math.random() * 2400;
   const d = today(); if (d !== watchD) { watchD = d; wTried.clear(); }
   const tk = czTasksAll(d).find((x) => x.act !== 'follow' && !wTried.has(x.key));
-  if (tk) { wTried.add(tk.key); if (st.lvl !== 'garden') goGarden(); czRun(tk); renderPanel(); return; }
+  if (tk) { wTried.add(tk.key); if (st.lvl !== 'garden') goGarden(); vonSelbst(() => czRun(tk)); renderPanel(); return; }
+  if (!wTried.has('saat')) { wTried.add('saat'); if (watchSaat(d)) { renderPanel(); return; } }
   if (meadowAvg() > MOWH + 0.08 && !wTried.has('mow')) { wTried.add('mow'); startMow(); renderPanel(); return; }
   if (st.speed === 0) setSpeed(0.05);
+};
+// Eigener Antrieb. Zuschauen (volle Autonomie): pflegt, erntet, mäht und sät leere Felder mit dem, was dort am besten passt. Gebaut, gefällt und abgerissen wird nie von allein.
+const vonSelbst = (fn) => { selbst = true; try { return fn(); } finally { selbst = false; } };
+const watchSaat = (d) => {
+  for (const c of cells) {
+    if (!czFree(c, d) || c.plan.some((p) => p.a > d)) continue;
+    const ev = evalCands(c, d, 'now').out, x = CANDS.filter((k) => ev[k] && !ev[k].late && !ev[k].rot && !ev[k].bad.length && ev[k].own > 0.5 && !SPC[k] && !isPerennial(k) && WIN[k][0] <= d).sort((a, b) => pkScore(b, ev[b]) - pkScore(a, ev[a]))[0]; if (!x) continue;
+    if (!c.b.cells.filter((q) => q.j === c.j && czFree(q, d) && !q.plan.some((p) => p.a > d)).slice(0, 4).map((q) => CMD.plant(q.k, x, 'now')).some(Boolean)) continue;
+    if (st.lvl !== 'garden') goGarden(); vonSelbst(() => figDo(c, 'kneel', LINE.plant, FX.plant, 'plant')); return x;
+  }
+  return null;
+};
+// Mithilfe (Instandhaltung): sie gießt, düngt und pflegt, sobald man ein paar Sekunden nichts tut. Säen, ernten, schneiden und bauen bleiben bei dir.
+const HILFT = /^(weed|water|comp|leaf|slug|fleece|tie|spray|turn|braun|kwasser|poop|cover|empty|mend|feed|T:(waterT|fleeceT|band|fall|rake|mumien|leim))(:|$)/;
+let hilfT = 0, tippT = 0; const hTried = new Set(); let hTag = -1;
+['pointerdown', 'keydown', 'wheel'].forEach((n) => addEventListener(n, () => { tippT = performance.now(); }, { capture: true, passive: true }));
+const hilfTick = (t) => {
+  if (!isCozy() || !st.hilf || st.watch || st.speed === 0 || dlg.open || tourI >= 0 || st.tut != null || czSkip || czPick || toolArm || objAt || t < hilfT || t < tippT + 6000) return;
+  if (FIG.path.length || FIG.act || FIG.queue || FIG.mow) return;
+  hilfT = t + 4000; const d = today(); if (d !== hTag) { hTag = d; hTried.clear(); }
+  const tk = czTasksAll(d).find((x) => HILFT.test(x.act || '') && !hTried.has(x.key)); if (!tk) return;
+  hTried.add(tk.key); vonSelbst(() => czRun(tk)); renderPanel();
 };
 const navBtns = () => {
   const f = $('#czFollow'), s = $('#czSnd'), ev = $('#czEve'); if (!f) return;
@@ -97,11 +120,12 @@ const navBtns = () => {
   if (ev) { const on = typeof eveOn !== 'undefined' && !!eveOn; ev.setAttribute('aria-pressed', on); ev.setAttribute('aria-label', on ? 'Zurück zum Tag' : 'Abend im Garten ansehen'); const sp = ev.querySelector('span'); if (sp) sp.textContent = on ? 'Tag' : 'Abend'; }
   $('#sndMusic').checked = !!st.music; $('#sndAmb').checked = !!st.sound; $('#volM').value = st.vol.m; $('#volS').value = st.vol.s;
 };
-$('#czFollow').onclick = () => { st.follow = !st.follow; if (st.follow) followZoom(); navBtns(); save(); };
+$('#czFollow').onclick = () => { if (folgeP && st.follow) folgeAn(); else { st.follow = !st.follow; folgeP = false; folgeBild(); } if (st.follow) followZoom(); navBtns(); save(); };
+$('#zentr').onclick = () => { folgeAn(); if (st.lvl !== 'garden') goGarden(); followZoom(); };
 if ($('#czEve')) $('#czEve').onclick = () => { if (typeof eveSet === 'function') eveSet(!eveOn); };
 const watchSet = (on) => {
-  st.watch = on; if (on) st.follow = true; navBtns(); updModeSeg(); save();
-  if (st.watch) { if (st.lvl !== 'garden') goGarden(); followZoom(); if (st.speed === 0) setSpeed(0.05); say(sayV('th_watch'), 2600); watchT = performance.now() + 2600; toast('Zuschauen: ' + chrNow().name + ' kümmert sich allein um den Garten. Oben rechts auf „Gärtnern“ oder „Planen“ tippen, um selbst weiterzumachen.'); }
+  st.watch = on; if (on) { st.follow = true; st.hilf = false; } folgeP = false; folgeBild(); navBtns(); updModeSeg(); save();
+  if (st.watch) { if (st.lvl !== 'garden') goGarden(); followZoom(); if (st.speed === 0) setSpeed(0.05); say(sayV('th_watch'), 2600); watchT = performance.now() + 2600; toast('Zuschauen: ' + chrNow().name + ' kümmert sich allein um den Garten, auch um leere Felder. Oben rechts auf „Gärtnern“ oder „Planen“ tippen, um selbst weiterzumachen.'); }
 };
 $('#czSnd').onclick = (e) => { e.stopPropagation(); const p = $('#czSndPop'), open = p.hidden; p.hidden = !open; $('#czSnd').setAttribute('aria-expanded', open); navBtns(); };
 $('#sndMusic').onchange = (e) => { setMusic(e.target.checked); navBtns(); };
@@ -113,4 +137,4 @@ document.addEventListener('pointerdown', (e) => { const p = $('#czSndPop'); if (
 document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; const p = $('#czSndPop'); if (p && !p.hidden) { p.hidden = true; const b = $('#czSnd'); b.setAttribute('aria-expanded', 'false'); b.focus(); } });
 navBtns();
 // in jedem Bild (aus der Hauptschleife)
-const lifeTick = (t, dt) => { meadowTick(t); thinkTick(t); followTick(t, dt); watchTick(t); klangTick(t); };
+const lifeTick = (t, dt) => { meadowTick(t); thinkTick(t); followTick(t, dt); watchTick(t); hilfTick(t); klangTick(t); };
