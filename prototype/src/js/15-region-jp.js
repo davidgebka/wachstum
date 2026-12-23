@@ -10,6 +10,12 @@ REGDEF.jp = (S) => ({
   tanks: ['fass', 'amamizu'], // Regenspeicher von Anfang an, der erste steht im Startgarten (TANKART)
   komposte: ['miete', 'bokashi', 'latten'], // Kompost-Bauarten (KOMPART)
   // Unter Glas und Folie (HUELLE in 28h-huelle.js): Namen, Form und Farbe des Rahmens
+  // Bäume ohne Obst (45b-wald.js)
+  wald: {
+    ahorn: { n: 'Fächerahorn (モミジ)' },
+    kiefer: { n: 'Rotkiefer (アカマツ)', t: 'Die Kiefer der Berge und alten Gärten im Norden Japans, mit rötlichem Stamm. Immergrün, die Nadeln rotten langsam.' },
+    birke: { n: 'Mandschurische Birke (シラカバ)' }
+  },
   huelle: {
     kasten: { farbe: 'holz' },
     tunnel: { farbe: 'schiefer' },
@@ -409,6 +415,7 @@ REGDEF.jp = (S) => ({
     build_wait: ['この天気じゃ待とうかな。', '今日は作業お休み。', '天気が良くなったら続けよう。'],
     vorh: ['いいこと思いついた。', 'ここ、もっと良くなるよ。', 'ここから始めようかな。'],
     rute: ['古い枝を切って、風を通そう。', 'ちょきん。来年は若い枝が実をつけるよ。', 'これで株がすっきりしたね。'],
+    wald_pflanz: ['大きくなるのが楽しみだなあ。', 'ゆっくり育ってね。', '木を植えるのは、気長な仕事だ。'],
     huelle_bau: ['あったかい場所になるよ。', 'まず寸法を測ってっと。', 'これで早く種がまけるね。'],
     hauf: ['空気を入れかえよう。', 'ふう、中は暑いね。', '開けないと蒸れちゃう。'],
     hzu: ['閉めておこう、暖かさが逃げないように。', 'また冷えてきたね。', 'これで中はぽかぽか。'],

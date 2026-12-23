@@ -17,6 +17,7 @@ const heapActs = (y) => { const o = {}; ACTS.forEach((e) => { if (HEAPACT.includ
 const heapSim = () => {
   const h0 = st.heap0 && st.heap0[0] === st.year ? st.heap0 : [st.year].concat(KP.start), F = () => new Float32Array(368), R = F(), M = F(), S = F(), W = F(), L = F(), T = F(), gr = F(), br = F(), use = {}, akt = heapActs(st.year), A = KPART[kompArtK()];
   GARD.trees.forEach((t) => { const r = TSIM[t.id]; if (!r) return; const k = 110 * Math.pow(r.geo.R[250] / 1.1, 2); for (let d = 251; d <= 366; d++) br[d] += k * Math.max(0, r.leaf[d - 1] - r.leaf[d]); }); // Herbstlaub
+  const zaeh = F(); let zae = 0; if (waldListe().length) for (let d = 1; d <= 366; d++) { const [a, z] = waldStreu(d); br[d] += a; zaeh[d] = z; } // Laub von Eiche und Walnuss, Nadeln: rottet langsam
   cells.forEach((c) => c.plan.forEach((p) => { const e = Math.min(366, Math.round(endOf(p))); if (RES[p.k] && e >= 1) { gr[e] += 0.55 * RES[p.k]; br[e] += 0.45 * RES[p.k]; } }));
   ACTS.forEach((e) => {
     if ((e.y || Y0) !== st.year || !(e.d >= 1 && e.d <= 366)) return;
@@ -28,15 +29,15 @@ const heapSim = () => {
   let raw = h0[1], mat = h0[2], brn = raw * (h0[3] != null ? h0[3] : KP.start[2]), fe = h0[4] != null ? h0[4] : KP.start[3], lu = A.luft, buy = 0;
   for (let d = 1; d <= 366; d++) {
     const a = akt[d] || {}, zuG = KP.kueche + gr[d], zuB = br[d] + (a.braun ? KP.braunL : 0);
-    fe = (fe * raw + 0.8 * zuG + 0.2 * zuB) / (raw + zuG + zuB); raw += zuG + zuB; brn += zuB;
+    fe = (fe * raw + 0.8 * zuG + 0.2 * zuB) / (raw + zuG + zuB); raw += zuG + zuB; brn += zuB; zae += zaeh[d];
     // Wasser: 0,64 m² Grundfläche, der Haufen fasst etwa die Hälfte seines Volumens; was darüber ist, läuft unten ab
     const fas = 0.5 * raw + 30; fe += (0.64 * (WX.rain[d] * A.regen - WX.et0[d] * (A.regen > 0.3 ? 0.55 : 0.3) * Math.min(1, fe * 1.4)) + (a.kwasser ? KP.wasserL : 0)) / fas;
     fe = Math.max(0.05, Math.min(1, fe)); if (fe > 0.65) fe -= 0.12 * (fe - 0.65);
     lu = a.turn ? 1 : A.luft + (lu - A.luft) * 0.975; if (a.turn && fe > 0.65) fe -= 0.1;
     const s = raw > 0 ? brn / raw : 0.5, tm = (WX.tmax[d] + WX.tmin[d]) / 2, B = heapFaktoren(A, s, fe, lu), akv = B.cn * B.fe * B.lu;
     const tk = Math.max(0, tm) + 36 * akv * A.warm * Math.min(1, raw / 350), wk = A.wurm ? (tm < 6 ? 0.1 : tm < 12 ? 0.6 : tm > 28 ? 0.6 : 1.5) * Math.min(1, 150 / Math.max(1, raw)) : 1;
-    const k = KP.k * Math.pow(2, (Math.min(28, Math.max(0, tm) + 6 * akv * A.warm) - 10) / 10) * akv * wk, m = raw * Math.min(0.06, k), f0 = raw > 0 ? 1 - m / raw : 1;
-    raw -= m; brn *= f0; mat += (B.faul ? 0.32 : 0.5) * m; // was fault, geht als Gas und Sickersaft verloren
+    const k = KP.k * Math.pow(2, (Math.min(28, Math.max(0, tm) + 6 * akv * A.warm) - 10) / 10) * akv * wk * (zae > 1 && raw > 0 ? 1 - 0.45 * Math.min(1, zae / raw) : 1), m = raw * Math.min(0.06, k), f0 = raw > 0 ? 1 - m / raw : 1;
+    raw -= m; brn *= f0; zae *= 1 - 0.55 * (1 - f0); mat += (B.faul ? 0.32 : 0.5) * m; // was fault, geht als Gas und Sickersaft verloren
     if (use[d]) { const t = Math.min(mat, use[d]); mat -= t; buy += use[d] - t; }
     R[d] = raw; M[d] = mat; S[d] = s; W[d] = fe; L[d] = lu; T[d] = tk;
   }

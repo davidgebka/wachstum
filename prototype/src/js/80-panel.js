@@ -119,7 +119,7 @@ const bedById = (id) => BEDS.find((b) => b.id === id);
 // Ertrag erklären: welche Faktoren kosten wie viel
 const yieldWhy = (c, pi) => {
   const y = c.ys && c.ys[pi]; if (!y) return '';
-  const parts = [['Stickstoff', 0.5 + 0.5 * y.n], ['Wasser', 0.5 + 0.5 * y.w], ['Licht', y.l], ['Krautfäule', y.h], ['Schäden durch Schnecken, Frost und Tiere', y.s], ['Fruchtfolge', y.r], [c.plan[pi] && c.plan[pi].ug ? 'junger oder ungeschnittener Stock' : 'der Stock ist noch jung', y.al == null ? 1 : y.al], ['Platz', y.p == null ? 1 : y.p], ['Blattläuse', y.a == null ? 1 : y.a], ['Bestäubung', y.po == null ? 1 : y.po], ['Vögel', y.bi == null ? 1 : y.bi]].filter(([, v]) => v < 0.985);
+  const parts = [['Stickstoff', 0.5 + 0.5 * y.n], ['Wasser', 0.5 + 0.5 * y.w], ['Licht', y.l], ['Krautfäule', y.h], ['Schäden durch Schnecken, Frost und Tiere', y.s], ['Fruchtfolge', y.r], [c.plan[pi] && c.plan[pi].ug ? 'junger oder ungeschnittener Stock' : 'der Stock ist noch jung', y.al == null ? 1 : y.al], ['Walnuss in der Nähe', y.wa == null ? 1 : y.wa], ['Platz', y.p == null ? 1 : y.p], ['Blattläuse', y.a == null ? 1 : y.a], ['Bestäubung', y.po == null ? 1 : y.po], ['Vögel', y.bi == null ? 1 : y.bi]].filter(([, v]) => v < 0.985);
   const ab = c.plan[pi] && c.plan[pi].ab, av = ab ? Math.round((ABST[ab].y - 1) * 100) : 0;
   return (parts.length ? parts.map(([n, v]) => n + ' −' + Math.round((1 - v) * 100) + ' %').join(', ') : 'nichts bremst') + (ab ? ', ' + ab + ' gepflanzt ' + (av > 0 ? '+' : '−') + Math.abs(av) + ' %' : '') + (y.he > 1.005 ? ', längere Ernte unter Glas und Folie +' + Math.round((y.he - 1) * 100) + ' %' : '');
 };
@@ -158,6 +158,7 @@ const renderGarden = (d) => {
     h += '<button class="bauBtn" data-act="bauen"><span>+ Bauen & Gestalten<small>Beete, Bäume, Teich, Hecke, ' + SHN().n + ' & Deko</small></span><span>›</span></button>';
     h += '<div style="display:flex;flex-direction:column;gap:8px">';
     h += treeRows(d);
+    h += waldKarten(d);
     if (GARD.trees.length < 6) h += '<button class="btn ghost" data-act="addTree">+ Obstbaum pflanzen' + (treePlantTime(d) ? ' (jetzt ist Pflanzzeit)' : '') + '</button>';
     BEDS.forEach((b) => {
       const cr = cropsIn(b.cells, d), lt = b.cells.reduce((s, c) => s + c.rl[dI(d)], 0) / b.cells.length;

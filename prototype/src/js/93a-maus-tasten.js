@@ -4,7 +4,7 @@
 const mausName = (h) => {
   if (h.k === 'obj') { const f = objDef(h.ref.k); return f ? f.t : ''; }
   if (h.k === 'figur') return chrNow().name;
-  if (h.k === 'baum') { const t = treeById(h.ref); return t ? treeName(t) : ''; }
+  if (h.k === 'baum') { const t = treeById(h.ref), w = waldById(h.ref); if (w) return waldName(w.k); return t ? treeName(t) : ''; }
   if (h.k === 'tier') return '';
   const c = h.ref; if (st.lvl === 'garden') return ''; // das Beetschild steht schon da
   if (c.b.n !== st.bed) return beetN(c.b);

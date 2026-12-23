@@ -131,7 +131,7 @@ const czGarden = (d) => {
     h += '<button class="bauBtn" data-act="bauen"><span>+ Bauen & Gestalten<small>Beete, Bäume, Teich, Hecke, ' + SHN().n + ' & Deko</small></span><span>›</span></button>';
     h += bedsH + czStores(d);
     if (!GARD.tank2 && dryDays(dI(d)) >= 10) h += '<div class="czCard"><span class="czIco"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><rect x="6" y="5" width="12" height="16" rx="3" fill="' + UIC.tonneIcon + '"/><ellipse cx="12" cy="5.6" rx="6" ry="1.8" fill="' + UIC.tonneIconHell + '"/><path d="M6 10.5h12M6 16h12" stroke="' + UIC.tonneIconStrich + '" stroke-width="1.2"/></svg></span><p>Die Regentonne war ' + dryDays(dI(d)) + ' Tage leer.<small>Eine zweite Tonne daneben fängt doppelt so viel Regen auf</small></p><button class="czGo" data-act="tank2">Aufstellen</button></div>';
-    h += czTreeCards(d) + czTreePlantCard(d);
+    h += czTreeCards(d) + czTreePlantCard(d) + waldKarten(d);
     return h;
   }
   // Tab „Heute“ (Standard)

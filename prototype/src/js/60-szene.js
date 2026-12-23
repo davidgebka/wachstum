@@ -143,9 +143,10 @@ const placeBlos = (T) => { let n = 0; T.balls.forEach((b) => { if (!b.visible) r
 const trunkR0 = (t) => Math.min(0.16, 0.035 + 0.009 * t.s.age);
 const trunkR = (t, y) => trunkR0(t) * (1 - 0.45 * Math.max(0, Math.min(1, y / (ulOf(t.art, t.ul).stem + 0.12))));
 const OBSTK = STYLE.g('obst'); // Farben des Baums im Stil-Paket (00a-stil-pflanzen.js)
+const baumTraeger = (t) => { const T = TREES3[t.id] = { g: new THREE.Group(), barkM: lam(OBSTK.rinde), wsM: lam(OBSTK.wasserschoss), crownM: new THREE.MeshPhongMaterial({ color: OBSTK.laub, flatShading: true, shininess: 0, specular: SZC.ohneGlanz }), lightM: new THREE.MeshPhongMaterial({ color: OBSTK.kroneHell, flatShading: true, shininess: 0, specular: SZC.ohneGlanz }), blosM: lam(OBSTK.blueteStart), fruitM: lam(OBSTK.fruchtStart), shadow: new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: SZC.schattenBaum, transparent: true, opacity: 0.22, depthWrite: false })), key: '' }; T.shadow.rotation.x = -Math.PI / 2; T.shadow.position.y = 0.005; T.shadow.visible = false; scene.add(T.shadow); T.g.userData.tree = t.id; treesG.add(T.g); T.fade = 1; return T; };
 const buildTree3 = (t, G) => {
   let T = TREES3[t.id];
-  if (!T) { T = TREES3[t.id] = { g: new THREE.Group(), barkM: lam(OBSTK.rinde), wsM: lam(OBSTK.wasserschoss), crownM: new THREE.MeshPhongMaterial({ color: OBSTK.laub, flatShading: true, shininess: 0, specular: SZC.ohneGlanz }), lightM: new THREE.MeshPhongMaterial({ color: OBSTK.kroneHell, flatShading: true, shininess: 0, specular: SZC.ohneGlanz }), blosM: lam(OBSTK.blueteStart), fruitM: lam(OBSTK.fruchtStart), shadow: new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: SZC.schattenBaum, transparent: true, opacity: 0.22, depthWrite: false })), key: '' }; T.shadow.rotation.x = -Math.PI / 2; T.shadow.position.y = 0.005; T.shadow.visible = false; scene.add(T.shadow); T.g.userData.tree = t.id; treesG.add(T.g); T.fade = 1; }
+  if (!T) T = baumTraeger(t);
   const ul = ulOf(t.art, t.ul), stem = ul.stem, tag = Math.floor(st.day), W = schnittstellen(t, G, tag), key = JSON.stringify([G.map((g) => [Math.round(g.L * 20), Math.round(g.a / 3), Math.round(g.d * 10), Math.round(g.ws), g.az, altZahl(g)]), stem, t.s.age, ul.pfahl, W.map((q) => q.k + q.g + (q.d === tag ? 'h' : ''))]);
   T.g.position.set(t.x, 0, t.z); T.t = t;
   if (key === T.key) return T; T.key = key;
@@ -176,7 +177,7 @@ const buildTree3 = (t, G) => {
   T.sp = sp;
   return T;
 };
-const dropTrees3 = () => { Object.keys(TREES3).forEach((id) => { if (!GARD.trees.some((t) => t.id === id)) { treesG.remove(TREES3[id].g); scene.remove(TREES3[id].shadow); delete TREES3[id]; } }); };
+const dropTrees3 = () => { Object.keys(TREES3).forEach((id) => { if (!GARD.trees.some((t) => t.id === id) && !waldById(id)) { treesG.remove(TREES3[id].g); scene.remove(TREES3[id].shadow); delete TREES3[id]; } }); };
 // Aussehen am Tag: kahl, Austrieb, Blüte, Laub, Schorf, Herbstfarben, Früchte vom Ansatz bis zur Ernte
 const fruitMode = (T) => { const tr = T.fruitM.transparent; T.fruitI.visible = !tr; T.fruits.forEach((f, i) => { f.m.visible = tr && i < T.fruitN; }); };
 const treeLook3 = (t, d) => {

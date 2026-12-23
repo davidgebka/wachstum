@@ -475,7 +475,7 @@ const blockers = () => {
   const out = [];
   const TM = tankMass(), tk = (B) => (TM.rund ? ['c', B.x, B.z, TM.hw + 0.16] : ['r', B.x, B.z, TM.hw + 0.17, TM.hd + 0.11]);
   BEDS.forEach((b) => out.push(['r', b.x, b.z, b.w / 2 + 0.18, b.d / 2 + 0.18], ...hBlock(b)));
-  GARD.trees.forEach((t) => out.push(['c', t.x, t.z, 0.32])); // Stämme
+  GARD.trees.concat(waldListe()).forEach((t) => out.push(['c', t.x, t.z, 0.32])); // Stämme
   out.push(
     ...(amHaus() ? [['r', ...shedW(-SHED.w / 2 + 0.45, -SHED.d / 2 + 0.35), 0.4, 0.45]] : [['r', SHED.x, SHED.z, SHED.w / 2 + 0.2, SHED.d / 2 + 0.2]]), // Veranda: nur der Schrank versperrt den Weg
     ...(GARD.ups && GARD.ups.bench ? [['r', ...shedW(...werkbankLok()), 0.45, 0.8]] : []),

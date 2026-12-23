@@ -12,7 +12,7 @@ const homeView = (az, el, ganz) => {
   const a = (az != null ? az : st.az) * Math.PI / 180, e = Math.max(12, Math.min(89, el != null ? el : st.el)) * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a), se = Math.sin(e), ce = Math.cos(e);
   const uv = (x, y, z) => [-ca * x - sa * z, y * ce + (ca * z - sa * x) * se];
   if (ganz == null) ganz = breit();
-  const E = ganz ? [-1, 1].flatMap((i) => [-1, 1].map((j) => uv(LAWN.x + i * LAWN.w / 2, 0, LAWN.z + j * LAWN.d / 2))) : [];
+  const E = ganz ? [-1, 1].flatMap((i) => [-1, 1].map((j) => uv(LAWN.x + i * LAWN.w / 2, 0, LAWN.z + j * LAWN.d / 2))).concat(waldListe().map((t) => uv(t.x, 0.9 * waldH(t.k, waldAlt(t, st.day)), t.z))) : [];
   const P = E.concat(BEDS.flatMap((b) => [-1, 1].flatMap((i) => [-1, 1].flatMap((j) => [uv(b.x + i * b.w / 2, 0, b.z + j * b.d / 2), uv(b.x + i * b.w / 2, 1, b.z + j * b.d / 2)]))).concat([uv(SHED.x, 0, SHED.z), uv(SHED.x, SHED.top, SHED.z)]));
   const us = P.map((p) => p[0]), vs = P.map((p) => p[1]), u0 = Math.min(...us), u1 = Math.max(...us), v0 = Math.min(...vs), v1 = Math.max(...vs);
   const f = fitGarden(), r = ganz ? 0.6 : 2.2, p = Math.min(vp.w / (u1 - u0 + r), hEff() / (v1 - v0 + r)), ppm = ganz ? p : Math.max(f, Math.min(f * 2, p));
@@ -129,7 +129,7 @@ let paintS = null, drag = null;
 const groundAt = (x, y) => { const ndc = new THREE.Vector2(x / vp.w * 2 - 1, -(y / vp.h) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cam); const t = -rc.ray.origin.y / rc.ray.direction.y; return t > 0 || rc.ray.direction.y !== 0 ? rc.ray.origin.clone().add(rc.ray.direction.clone().multiplyScalar(t)) : null; };
 const pickMovable = (x, y) => {
   const ndc = new THREE.Vector2(x / vp.w * 2 - 1, -(y / vp.h) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cam); if (kAn()) rc.layers.enable(1);
-  const cand = Object.values(TREES3).map((T) => [T.g, { tree: T.t, spec: T.t, id: T.t.id }]).concat([[shedG, 'shed'], [heap, 'heap'], [barrel, 'shed']].concat(GARD.heap2 ? [[heap2, 'heap2']] : []).concat(BEDS.map((b) => [b.box, b]).concat(BEDS.map((b) => [b.top, b]))));
+  const cand = Object.values(TREES3).filter((T) => !T.t.k).map((T) => [T.g, { tree: T.t, spec: T.t, id: T.t.id }]).concat([[shedG, 'shed'], [heap, 'heap'], [barrel, 'shed']].concat(GARD.heap2 ? [[heap2, 'heap2']] : []).concat(BEDS.map((b) => [b.box, b]).concat(BEDS.map((b) => [b.top, b]))));
   let best = null; cand.forEach(([o, w]) => { const h = rc.intersectObject(o, true)[0]; if (h && (!best || h.distance < best.d)) best = { d: h.distance, w }; });
   return best ? best.w : null;
 };
@@ -173,7 +173,7 @@ const endPtr = (e) => {
       if (h && h.k === 'tier') { const txt = h.ref[3](); if (txt) showTip(h.ref[0], txt); lastTap = now; return; }
       // Cozy: reife Pflanze antippen erntet
       if (isCozy() && c && czTapRipe(c)) { lastTap = now; return; }
-      if (h && h.k === 'baum') { if (isCozy() && ripeTree(treeById(h.ref) || {}, today()).length) { czPickShow(treeById(h.ref)); lastTap = now; return; } objClose(); selectTree(h.ref); lastTap = now; return; }
+      if (h && h.k === 'baum') { if (isCozy() && ripeTree(treeById(h.ref) || {}, today()).length) { czPickShow(treeById(h.ref)); lastTap = now; return; } objClose(); const w = waldById(h.ref); if (w) waldInfo(w); else selectTree(h.ref); lastTap = now; return; }
       // Kompost, Tonne, Schuppen, Figur: kleines Menü am Objekt; ein Tipp ins Leere schließt ein offenes Menü
       if (h && (h.k === 'obj' || h.k === 'figur')) { objShow(h.ref); lastTap = now; return; }
       if (!h && objTap(e.offsetX, e.offsetY)) { lastTap = now; return; }

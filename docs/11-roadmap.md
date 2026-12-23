@@ -10,7 +10,7 @@
 | **U** | UI-Prüfung und Verbesserungen, dazu I6 und I7 | ✅ 23.12. |
 | **V** | [Kleine Ergänzungen](#etappe-v--kleine-ergänzungen-) (I1–I5), dazu das Kaninchen | ✅ 23.12. |
 | **F7.8** | Farben der Oberfläche abnehmen | wartet auf die neue Palette, die David getrennt entwirft |
-| **W** | [Garten erweitern](#etappe-w--garten-erweitern) (I9–I13) | läuft: I9 und I10 ✅ 23.12., als Nächstes I11 |
+| **W** | [Garten erweitern](#etappe-w--garten-erweitern) (I9–I13) | läuft: I9 bis I11 ✅ 23.12., als Nächstes I12 |
 | **7** | Island (Gewächshaus, 2030) | danach, erst auf Davids Go |
 | **8** | New York, Community Garden (1970er) | danach |
 | **9** | Levante, Klostergarten (Mittelalter) | danach |
@@ -29,7 +29,7 @@ In dieser Reihenfolge. I11 und I12 stehen ausführlich [hier](archiv/ideen-perma
 |---|---|---|
 | **I9** | ✅ **Frühbeet, Folientunnel, Gewächshaus** in allen Regionen (`v0.48`, `docs/modell.md`, 2). Ausgelassen: Schneelast und reißende Folie | groß |
 | **I10** | ✅ **Dauerkulturen und Beerensträucher:** Rhabarber, Topinambur, Johannisbeere, Himbeere (`v0.49`, `docs/modell.md`, 2) | mittel |
-| **I11** | **Bäume ohne Obst:** Linde, Birke, Eiche, Walnuss, Kiefer; anderswo Pinie und Zypresse. Mit Schatten, Laub, Tieren und langsamem Wachstum | groß |
+| **I11** | ✅ **Bäume ohne Obst:** Linde, Birke, Eiche, Walnuss, Kiefer; Fächerahorn und Rotkiefer in Japan, Pinie, Zypresse und Steineiche in Ligurien (`v0.50`, `docs/modell.md`, 2) | groß |
 | **I12** | **Permakultur:** Hügelbeet (wärmt und düngt anfangs, sackt zusammen, braucht mehr Wasser), Kräuterspirale, Keyhole-Beet, „drei Schwestern“ aus Mais, Bohne und Kürbis, Jauchen, Totholz und Benjeshecke, Zonen | groß |
 | **I13** | **Samen, Jungpflanze oder veredelt kaufen:** Preis an Arbeit, Risiko und Robustheit unterscheiden sich | mittel |
 

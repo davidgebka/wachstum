@@ -112,8 +112,8 @@ const HF0 = { W: 0.18, T: 0.68, P: 0.3, Q: 0.16, L: 0.3, G: 0.24, M: 0.22, R: 0.
 const sizeAt = (c, d) => { const p = phaseOf(c, d); if (!p) return [0, 0]; const g = SS(p.a, p.m, d), sc = p.s0 + (p.s1 - p.s0) * g; if (ranktHoch(c.b, p)) return [0.5 * sc, 1 + (sc - 1) * 0.25]; /* am Gerüst: schmal und locker */ return [(HF0[p.k] || 0.18) * sc, p.k === 'T' ? 1 + (sc - 1) * 0.5 : sc]; };
 // Baumkronen als Kugeln je Lichttag: Mitte, Radius mit Laub (kahl wirft der Baum im Modell keinen Schatten)
 let tlC = [-1, null];
-const treeLights = () => { if (tlC[0] === treeVer && tlC[1]) return tlC[1]; const by = {}, sig = []; LDAYS.forEach((d) => { by[d] = GARD.trees.map((t) => { const g = treeGeoAt(t, d), r = g.leaf > 0.02 ? g.r * (0.75 + 0.25 * g.leaf) : 0; return [t.x, t.z, g.cy, r]; }); sig.push(by[d].map((q) => q.map((v) => v.toFixed(2)).join(',')).join(';')); }); tlC = [treeVer, { by, sig: sig.join('|') }]; return tlC[1]; };
-const treeAt = (d) => GARD.trees.map((t) => { const g = treeGeoAt(t, d); return [t.x, t.z, g.cy, g.leaf > 0.02 ? g.r * (0.75 + 0.25 * g.leaf) : 0]; });
+const treeLights = () => { if (tlC[0] === treeVer && tlC[1]) return tlC[1]; const by = {}, sig = []; LDAYS.forEach((d) => { by[d] = GARD.trees.map((t) => { const g = treeGeoAt(t, d), r = g.leaf > 0.02 ? g.r * (0.75 + 0.25 * g.leaf) : 0; return [t.x, t.z, g.cy, r]; }).concat(waldKugeln(d)); sig.push(by[d].map((q) => q.map((v) => v.toFixed(2)).join(',')).join(';')); }); tlC = [treeVer, { by, sig: sig.join('|') }]; return tlC[1]; };
+const treeAt = (d) => GARD.trees.map((t) => { const g = treeGeoAt(t, d); return [t.x, t.z, g.cy, g.leaf > 0.02 ? g.r * (0.75 + 0.25 * g.leaf) : 0]; }).concat(waldKugeln(d));
 const lightCache = {};
 // part: { base, near } rechnet nur die Felder in near neu (Editor-Vorschau), der Rest kommt aus base
 const bedLight = (b, part) => {
@@ -420,13 +420,13 @@ const runSim = (o) => {
   const yf = pa.map((arr, q) => arr.map((A, i) => {
     if (!(A.w > 0)) return 0; // nie gewachsen (z. B. von einer anderen Pflanzung verdeckt)
     A.room = roomOf(list[q], list[q].plan[i]); A.sp = Math.pow(Math.min(1, A.room), 0.6); // enger gepflanzt: weniger je Pflanze, etwas mehr je m²
-    return (0.15 + 0.85 * A.s / A.w) * (A.l / A.lw) * (A.hw ? A.h / A.hw : 1) * (A.est != null ? A.est : 1) * A.rot * A.sp * abOf(list[q].plan[i], 'y') * (list[q].plan[i].vy || 1) * dauerF(list[q].plan[i]) * (A.rk = rankErtrag(list[q].b, list[q].plan[i])) * (A.af = 1 - 0.45 * Math.min(1, (A.ap || 0) / A.w)) * (A.pf = POLL[list[q].plan[i].k] && A.pw ? 1 - POLL[list[q].plan[i].k] * (1 - A.po / A.pw) : 1) * (A.bf = 1 - birdBed(list[q], list[q].plan[i])) * (A.he = hErtrag(list[q].b, list[q].plan[i]));
+    return (0.15 + 0.85 * A.s / A.w) * (A.l / A.lw) * (A.hw ? A.h / A.hw : 1) * (A.est != null ? A.est : 1) * A.rot * A.sp * abOf(list[q].plan[i], 'y') * (list[q].plan[i].vy || 1) * dauerF(list[q].plan[i]) * waldHemm(list[q], list[q].plan[i]) * (A.rk = rankErtrag(list[q].b, list[q].plan[i])) * (A.af = 1 - 0.45 * Math.min(1, (A.ap || 0) / A.w)) * (A.pf = POLL[list[q].plan[i].k] && A.pw ? 1 - POLL[list[q].plan[i].k] * (1 - A.po / A.pw) : 1) * (A.bf = 1 - birdBed(list[q], list[q].plan[i])) * (A.he = hErtrag(list[q].b, list[q].plan[i]));
   }));
   if (dry) { yf.pa = pa; return yf; }
   list.forEach((c, q) => {
     for (let d = 0; d < NSTART; d++) { ns[q][d] = ns[q][NSTART]; ws[q][d] = ws[q][NSTART]; }
     Object.assign(c, { ns: ns[q], nst: nst[q], ws: ws[q], wst: wst[q], ls: ls[q], hs: hs[q], sd: sd[q], us: us[q], vig: vig[q], rl: LT.get(c), yf: yf[q] });
-    c.ys = pa[q].map((A, i) => (A.w > 0 ? { n: A.sn / A.w, w: A.sw / A.w, nw: 0.15 + 0.85 * A.s / A.w, l: A.l / A.lw, h: A.hw ? A.h / A.hw : 1, s: A.est != null ? A.est : 1, r: A.rot, p: A.sp, room: A.room, a: A.af, po: A.pf, bi: A.bf, rk: A.rk, he: A.he, al: dauerF(c.plan[i]) } : null));
+    c.ys = pa[q].map((A, i) => (A.w > 0 ? { n: A.sn / A.w, w: A.sw / A.w, nw: 0.15 + 0.85 * A.s / A.w, l: A.l / A.lw, h: A.hw ? A.h / A.hw : 1, s: A.est != null ? A.est : 1, r: A.rot, p: A.sp, room: A.room, a: A.af, po: A.pf, bi: A.bf, rk: A.rk, he: A.he, al: dauerF(c.plan[i]), wa: waldHemm(c, c.plan[i]) } : null));
   });
   if (!dry) beds.forEach((b, bi) => { b._ap = apS[bi]; b._ld = ldS[bi];
   });

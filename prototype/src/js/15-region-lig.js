@@ -9,6 +9,7 @@ REGDEF.lig = (S) => ({
   tanks: ['zisterne', 'ring', 'ibc'], // Regenspeicher von Anfang an, der erste steht im Startgarten (TANKART)
   komposte: ['draht', 'latten'], // Kompost-Bauarten (KOMPART)
   // Unter Glas und Folie (HUELLE in 28h-huelle.js): Namen, Form und Farbe des Rahmens
+  wald: { pinie: {}, zypresse: {}, steineiche: {} }, // Bäume ohne Obst (45b-wald.js)
   huelle: {
     kasten: { n: 'Frühbeet (cassone)', farbe: 'holz' },
     tunnel: { farbe: 'schiefer' },
@@ -426,6 +427,7 @@ REGDEF.lig = (S) => ({
     build_wait: ['Con questo tempo aspetto.', 'Oggi il cantiere riposa.', 'Aspettiamo il tempo giusto.'],
     vorh: ['Mi è venuta un\'idea.', 'Qui si può fare di meglio.', 'Comincio da qui.'],
     rute: ['Via i rami vecchi, dentro la luce.', 'Zac! L\'anno prossimo fruttano i giovani.', 'Così la pianta respira.'],
+    wald_pflanz: ['Questo albero resterà più a lungo di me.', 'Sei piccolo, ma crescerai.', 'Chi pianta un albero sa aspettare.'],
     huelle_bau: ['Diventerà un bel posticino caldo.', 'Prima si misura, poi si costruisce.', 'Così si semina prima di tutti.'],
     hauf: ['Un po\' d\'aria per tutti.', 'Uff, qui dentro si scoppia.', 'Apriamo, se no si cuociono.'],
     hzu: ['Chiudo, così resta il tepore.', 'Torna il fresco, meglio chiudere.', 'Qui dentro si sta bene.'],

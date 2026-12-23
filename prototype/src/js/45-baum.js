@@ -256,20 +256,20 @@ const donorsOf = (y, wx, wxp) => {
   return out;
 };
 const treesRun = (force) => {
-  const y = st.year, key = JSON.stringify([GARD.trees, TACTS.filter((e) => e.y >= y - 1), y, GARD.loc, GARD.hotel, GARD.nest, WX.real, WX.realTo, WX.fcTo, bieneDa(), GARD.trees.map(rindeOffen), wildArt() && wildArt().obst ? [GARD.zaun, dogOn(), wildAb()] : 0]);
+  const y = st.year, key = JSON.stringify([GARD.trees, TACTS.filter((e) => e.y >= y - 1), y, GARD.loc, GARD.hotel, GARD.nest, WX.real, WX.realTo, WX.fcTo, bieneDa(), GARD.trees.map(rindeOffen), wildArt() && wildArt().obst ? [GARD.zaun, dogOn(), wildAb()] : 0, waldSig()]);
   if (!force && key === tKey) return TSIM; tKey = key;
   const wxp = wxYear(y - 1, GARD.loc), donors = donorsOf(y, WX, wxp);
   TSIM = {}; GARD.trees.forEach((t) => { TSIM[t.id] = treeYear(t, { y, wx: WX, wxp, ev: tactsOf(t.id, y), prevEv: tactsOf(t.id, y - 1), donors }); });
   treeVer++; return TSIM;
 };
 // Krone an einem Tag: für Licht, Schatten und Bild
-const treeGeoAt = (t, d) => { const r = TSIM[t.id]; const q = Math.max(1, Math.min(366, Math.round(d))); if (!r) { const c = crownOf(t.s.G, ulOf(t.art, t.ul).stem); return Object.assign(c, { leaf: 0 }); } return { R: r.geo.R[q], H: r.geo.H[q], cy: r.geo.cy[q], r: r.geo.r[q], leaf: r.leaf[q] }; };
+const treeGeoAt = (t, d) => { if (t.k) return waldGeo(t, d); /* Baum ohne Obst */ const r = TSIM[t.id]; const q = Math.max(1, Math.min(366, Math.round(d))); if (!r) { const c = crownOf(t.s.G, ulOf(t.art, t.ul).stem); return Object.assign(c, { leaf: 0 }); } return { R: r.geo.R[q], H: r.geo.H[q], cy: r.geo.cy[q], r: r.geo.r[q], leaf: r.leaf[q] }; };
 const groupsAt = (t, d) => { const r = TSIM[t.id]; if (!r || !r.snaps.length) return t.s.G; let best = r.snaps[0]; r.snaps.forEach((sn) => { if (sn[0] <= d) best = sn; }); return best[0] <= d ? best[1] : t.s.G; };
 // Ernte: je Obstart, linear über das Erntefenster jeder Sorte
 const fruitByK = (d0, d1) => { const o = {}; GARD.trees.forEach((t) => { const r = TSIM[t.id]; if (!r) return; const k = OBST[t.art].k; r.grp.forEach((q) => { const f = (d) => cl01((d - q.hw[0]) / Math.max(1, q.hw[1] - q.hw[0])), g = q.kg * (f(d1) - f(d0)); if (g > 0.005) o[k] = (o[k] || 0) + g; }); }); return o; };
 const fruitTo = (d) => Object.values(fruitByK(0, d)).reduce((a, v) => a + v, 0);
 // Wurzeln der Bäume im Beet: Anteil je Feld (0–1), nach Abstand, Kronengröße, Unterlage und Alter
-const treeRootsOf = (c) => { const out = []; GARD.trees.forEach((t) => { const ul = ulOf(t.art, t.ul), g = TSIM[t.id] ? TSIM[t.id].geo.R[200] : crownOf(t.s.G, ul.stem).R, Rr = 1.25 * g + 0.5, dist = Math.hypot(c.x - t.x, c.z - t.z), ov = cl01(1 - dist / Rr) * ul.root * Math.min(1, (t.s.age + 1) / 6); if (ov > 0.01 && TSIM[t.id]) out.push([ov, TSIM[t.id].leaf]); }); return out; };
+const treeRootsOf = (c) => { const out = []; GARD.trees.forEach((t) => { const ul = ulOf(t.art, t.ul), g = TSIM[t.id] ? TSIM[t.id].geo.R[200] : crownOf(t.s.G, ul.stem).R, Rr = 1.25 * g + 0.5, dist = Math.hypot(c.x - t.x, c.z - t.z), ov = cl01(1 - dist / Rr) * ul.root * Math.min(1, (t.s.age + 1) / 6); if (ov > 0.01 && TSIM[t.id]) out.push([ov, TSIM[t.id].leaf]); }); return out.concat(waldRootsOf(c)); };
 // Vorschau: dasselbe Jahr mit einem zusätzlichen Eingriff; Wirkung auf diese Ernte und die Blütenknospen im nächsten Jahr
 const treePreview = (t, e) => {
   const y = st.year, wxp = wxYear(y - 1, GARD.loc), donors = donorsOf(y, WX, wxp), ev = tactsOf(t.id, y).concat([Object.assign({ y, tr: t.id }, e)]);

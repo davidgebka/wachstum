@@ -8,7 +8,7 @@ NWARE.honig = { n: 'Honig', e: 'Honig', art: 'biene', z: (n) => kg(n) + ' kg Hon
 NZIEL.push(['nt_biene', 'Imkern', 'Ein Bienenvolk ist eingezogen', 'biene'], ['nt_w_honig', 'Süße Ernte', 'Den ersten eigenen Honig geerntet', 'biene'], ['nt_schwarm', 'Schwarmfänger', 'Einen Bienenschwarm eingefangen', 'biene'], ['nt_winter', 'Stark in den Frühling', 'Ein Volk gut durch den Winter gebracht', 'biene']);
 const bieneTage = () => { const D = nutzDef('biene'), v = D.frueh || 0; return { raum: [105 - v, 135 - v], schwarm: [132 - v, 158 - v], ernte: D.ernte, milben: D.milben ? [D.ernte[D.ernte.length - 1][1] - 20, 262] : null, futter: [225, 282] }; };
 // Blüte im Garten: Felder und Obstbäume, 0 bis 1
-const bieneGarten = (d) => { let n = 0; cells.forEach((c) => { if (blooms(c, d)) n++; }); GARD.trees.forEach((t) => { const r = TSIM[t.id]; if (r && r.bloom && Math.abs(d - r.bloom) < 6) n += 5; }); return Math.min(1, n / 16); };
+const bieneGarten = (d) => { let n = 0; cells.forEach((c) => { if (blooms(c, d)) n++; }); GARD.trees.forEach((t) => { const r = TSIM[t.id]; if (r && r.bloom && Math.abs(d - r.bloom) < 6) n += 5; }); n += waldBluete(d); return Math.min(1, n / 16); };
 NUTZ.biene = {
   n: 'Bienen', ein: 'Volk', jahr: 1, mass: [1.5, 1, 1.5, 1], start: [1.5, 1], stall: [1.4, 0.9], ohneRunde: true, bau: 'Bienenstand',
   platz: () => 2,

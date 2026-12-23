@@ -66,6 +66,7 @@ const SCHEMA = {
   tanks: { g: 'Schalter', pf: 'live', f: eindeutig(liste(eins(...schluessel('28b-speicher.js', 'TANKART')), 1)), t: 'Regenspeicher von Anfang an (Katalog `TANKART`), der erste steht im Startgarten; alle anderen ab Jahr 2' },
   rankhilfen: { g: 'Bauten', pf: 'live', f: eindeutig(liste(eins(...schluessel('28e-ranken.js', 'RANKART')), 1)), t: 'Rankhilfen von Anfang an (Katalog `RANKART`); alle anderen ab Jahr 2' },
   komposte: { g: 'Bauten', pf: 'live', f: eindeutig(liste(eins(...schluessel('28b-speicher.js', 'KOMPART')), 1)), t: 'Kompost-Bauarten von Anfang an (Katalog `KOMPART`), die erste steht im Startgarten; alle anderen ab Jahr 2' },
+  wald: { g: 'Pflanzen', pf: 'live', eigen: 1, f: werte(obj({ 'n?': P.text, 't?': P.text })), t: 'Bäume ohne Obst zur Wahl, Schlüssel aus `WALD` (`45b-wald.js`), dazu freiwillig eigener Name und Satz' },
   huelle: { g: 'Bauten', pf: 'live', eigen: 1, f: obj(Object.fromEntries(['kasten', 'tunnel', 'haus'].map((k) => [k, obj({ 'n?': P.text, 't?': P.text, 'form?': eins('glas', 'rohr'), farbe: topf, 'sockel?': topf })]))), t: 'Frühbeet, Folientunnel und Gewächshaus (`28h-huelle.js`): Farbe des Rahmens, dazu freiwillig eigener Name, Satz, `form` des Hauses (`glas` oder `rohr` mit Folie) und Farbe des Sockels' },
   waterCap: { g: 'Schalter', pf: 'frei', f: zahl(50, 20000), t: 'Fassungsvermögen des Speichers in Litern, sonst nach Ausbau' },
   roofCatch: { g: 'Schalter', pf: 'frei', f: zahl(0, 1), t: 'Anteil des Dachregens, der im Speicher ankommt' },

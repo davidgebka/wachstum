@@ -74,6 +74,18 @@ Eine Hülle gehört zu einem Beet und ändert nur dort das Klima. Ohne Hülle re
 - **Vögel** holen Johannisbeeren wie Erdbeeren, Himbeeren kaum (geschätzt). Topinambur erntet das Spiel nur bis Jahresende, in Wirklichkeit geht es bis März.
 - **Ligurien** hat nur Topinambur und Himbeere: Rhabarber und Johannisbeere brauchen kalte Winter.
 
+### Bäume ohne Obst (`45b-wald.js`)
+Linde, Birke, Eiche, Walnuss und Kiefer in Süddeutschland, Fächerahorn, Rotkiefer und Birke in Japan, Pinie, Zypresse und Steineiche in Ligurien (Paketfeld `wald`). Höchstens drei je Garten, jeder startet mit 2,2 m.
+
+- **Wuchs:** je Art 0,22 bis 0,6 m im Jahr, im ersten Jahr nur 12 cm (Anwachsen). Bei 10 m ist Schluss: Höher würde der Baum den Garten sprengen. Die Werte sind geschätzt; Baumschulen nennen je nach Standort 0,15 bis über 1 m.
+- **Schatten:** Kronenkugeln wie beim Obstbaum. Ohne Laub kein Schatten, Immergrüne beschatten das ganze Jahr, die Birke lässt mehr Licht durch.
+- **Wurzeln:** trinken und zehren im Umkreis der Krone mit, die Birke am stärksten.
+- **Walnuss:** Tomate, Kartoffel, Paprika und Aubergine verlieren über ihren Wurzeln bis zu 35 % Ertrag. Der Hemmstoff Juglon ist belegt, die Stärke im Garten nicht: Die Angaben zu Tomaten stammen von der amerikanischen Schwarznuss, ein Versuch der Uni Kassel mit Weizen, Erbse und Wicke fand kurzfristig keine Wirkung. Im Spiel als „schwach belegt“ gekennzeichnet.
+- **Laub:** kommt auf den Kompost. Laub von Eiche und Walnuss und Nadeln bremsen die Rotte um bis zu 45 %.
+- **Nadeln und Boden:** Das Spiel lässt den Boden nicht sauer werden. Frische Nadeln sind sauer, eine Mulchschicht verschiebt den Boden aber kaum (weniger als 0,3 pH-Einheiten).
+- **Tiere:** Die Linde zählt im Juni und Juli als Bienentracht. Eichen und andere Bäume mit Nüssen oder Zapfen locken Eichelhäher und Eichhörnchen, hohe Bäume den Buntspecht. Die Häufigkeiten sind geschätzt.
+- **Umsetzen** geht in den ersten drei Jahren, Fällen großer Bäume nur von Oktober bis Februar (Brutzeit).
+
 ## 3. Wetter
 
 - Neun Orte in Süddeutschland und Umgebung rechnen mit einer eigenen Jahreskurve, alle anderen mit Monatswerten 1991–2020 (`39-klima.js`, geprüft gegen `tests/klima-mittel.json`).
@@ -223,6 +235,12 @@ Im Winter (NABU, Stunde der Wintervögel, Ergebnistabelle mit 102 440 Gärten, J
 - Rhabarber: LWG Bayern, https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/infoschrift_rhabarber.pdf; Ökotest, https://www.oekotest.de/freizeit-technik/Rhabarber-pflanzen-Mit-diesen-Tipps-gelingt-eine-reiche-Ernte_13804_1.html
 - Beerenobst: Sachsen, https://www.gartenbau.sachsen.de/download/Beerenobst_fuer_den_Garten.pdf; Schnitt der Johannisbeere: LWG Bayern, https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/schnitt_johannisbeere_infoschrift_3165.pdf
 - Topinambur: https://www.gartenjournal.net/topinambur, https://utopia.de/ratgeber/topinambur-einmal-pflanzen-jahrelang-ernten_128815/
+
+**Bäume ohne Obst**
+- Rotte von Laub: https://www.gartenjournal.net/laub-kompostieren; Laub im Wald (Linde zwei, Roteiche drei Jahre): Landwirtschaftliches Wochenblatt, https://www.lw-heute.de/mediaarchiv/grab_pic.php?id=17225
+- Walnuss: Uni Kassel, https://agroforst-info.de/wp-content/uploads/2025/11/P2.10_Grass_Textor_Uni_Kassel.pdf; University of Wisconsin (Schwarznuss), https://hort.extension.wisc.edu/articles/landscaping-in-spite-of-black-walnuts/
+- Nadeln und Boden: https://www.gartenjournal.net/boden-ansaeuern, https://www.promessedefleurs.ie/gardening-tips/the-blog/pine-needles-and-soil-acidity-a-myth-debunked/
+- Wuchs: https://www.gartenjournal.net/walnussbaum-wachstum-pro-jahr; Stadt Brandenburg, https://stadt-brandenburg.de/fileadmin/pdf/29/B%C3%BCrgerwald/Steckbriefe_B%C3%A4ume_f%C3%BCr_Baumpatenschaft_2025.pdf
 
 **Gartenbau allgemein**
 - Krug, Liebig, Stützel (2002): *Gemüseproduktion*. Heistinger, Arche Noah (2010): *Handbuch Bio-Gemüse*. Meier (2018): *BBCH-Monografie*, JKI.

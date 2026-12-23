@@ -415,10 +415,10 @@ const BIRDS = [mkBird(KW), mkBird(KW), mkBird('rotk'), mkBird(KL), mkBird(KL)].c
 // fester Zufall je Jahr und Tag: wer kommt, bleibt beim Neuladen gleich
 let guestKey = '', guestList = [];
 const guestsOf = (d) => {
-  const full = feedFull(d), bath = bathSeason(d) && bathFull(d), hk = (GARD.hedges || []).map((H) => H.s + H.k + (hedgeH(H, st.year, d) >= 1 ? 1 : 0) + (hedgeBerry(H, d) ? 'b' : '')).join(''), key = st.year + ':' + d + ':' + full + bath + hk; if (key === guestKey) return guestList;
+  const full = feedFull(d), bath = bathSeason(d) && bathFull(d), hk = (GARD.hedges || []).map((H) => H.s + H.k + (hedgeH(H, st.year, d) >= 1 ? 1 : 0) + (hedgeBerry(H, d) ? 'b' : '')).join(''), key = st.year + ':' + d + ':' + full + bath + hk + waldListe().length; if (key === guestKey) return guestList;
   let sd = (st.year * 977 + d * 131) % 2147483646 + 1; const r = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
   const m = monthOf(d), out = [];
-  REG.birds.forEach((b) => { if (b.wo === 'luft' || REGULAR.includes(b.k) || !BIRD[b.k]) return; let p = b.p[m]; if (full && b.fh) p = Math.min(1, p * 2.2 + 0.08); if (hk) p = Math.min(1, p * hedgeBirds(b.k, d)); if (bath) p = Math.min(1, p * 1.3 + 0.03); const u = r(); if (u < p * 0.6) out.push([b.k, r() * p]); });
+  REG.birds.forEach((b) => { if (b.wo === 'luft' || REGULAR.includes(b.k) || !BIRD[b.k]) return; let p = b.p[m]; if (full && b.fh) p = Math.min(1, p * 2.2 + 0.08); if (hk) p = Math.min(1, p * hedgeBirds(b.k, d)); if (bath) p = Math.min(1, p * 1.3 + 0.03); p = Math.min(1, p * waldVogel(b.k, d)); const u = r(); if (u < p * 0.6) out.push([b.k, r() * p]); });
   guestKey = key; guestList = out.sort((a, b) => b[1] - a[1]).slice(0, (full ? 5 : 3) + (bath ? 1 : 0) + (/b/.test(hk) ? 1 : 0)).map(([k]) => k);
   return guestList;
 };
@@ -613,7 +613,7 @@ const animFauna = (t, dt) => {
   faunaG.visible = !st.roots;
   const d = Math.floor(st.day), dd = dI(d);
   if (isCozy() && FIG.act && FIG.act.pose === 'kneel') robinT = t + 7000; // das Rotkehlchen kommt, wenn jemand in der Erde arbeitet
-  animCat(t, dt); animDog(t, dt); animPetCats(t, dt); animTort(t, dt); animBoar(t, dt); bachTick(t); animRast(t, dt); animNutz(t, dt);
+  animCat(t, dt); animDog(t, dt); animPetCats(t, dt); animTort(t, dt); animEich(t, dt); animBoar(t, dt); bachTick(t); animRast(t, dt); animNutz(t, dt);
   BIRDS.forEach((B) => animBird(B, t, dt, d, dd));
   animSwal(t, d, dd); animInsects(t, d, dd); animGround(t);
   // Katzenhaufen: der von heute erst, wenn die Katze fertig gescharrt hat
@@ -643,6 +643,7 @@ const tapList = () => {
   if (gl && DOG.m.visible) o.push([DOG.m, 0.18, 0.32, () => { objOpen('dog', DOG.m); return ''; }]);
   if (gl && TORT.m.visible) o.push([TORT.m, 0.1, 0.24, () => { objOpen('tort', TORT.m); return ''; }]);
   PCAT.forEach((P, i) => { if (gl && P.m.visible) o.push([P.m, 0.18, 0.28, () => { objOpen('pcat' + i, P.m); return ''; }]); });
+  if (EHOERN.m.visible) o.push([EHOERN.m, 0.1, 0.2, () => 'Ein Eichhörnchen. Im Herbst versteckt es Vorräte im Boden. Was es nicht wiederfindet, keimt im Frühjahr.']);
   if (gl) o.push(...sturmTaps());
   if (BOAR.m.visible) [BOAR].concat(BOAR.trupp).forEach((q) => o.push([q.m, 0.1, 0.25, () => REG.wild.n + ': ' + REG.wild.t]));
   if (hog.visible) o.push([hog, 0.08, 0.22, () => { hogBall = performance.now() + 3500; return fauna('schnecke').t; }]);

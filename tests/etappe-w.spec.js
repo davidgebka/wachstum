@@ -41,3 +41,24 @@ test('I10 Dauerkulturen: neu gepflanzt trägt erst in den Folgejahren, der Schni
   expect(r.j[4]).toBeGreaterThan(r.j[1]); expect(r.jo).toEqual([0.8, 0.6, 0.6]); expect(r.q).toBeGreaterThan(1); expect(r.u).toBeGreaterThan(1); expect(r.auf).toEqual([null, true]);
   expect(await s.neuLaden().evaluate(() => window.__api.tx((o) => { const b = o.BEDS[0], p = b.cells[b.nx + (b.nx >> 1)].plan[0]; return [p.k, p.ug, o.dauerF(p), b.cells[0].plan[0].ab]; }))).toEqual(['j', 1, r.dauer, 'eng']);
 });
+
+test('I11 Bäume ohne Obst: wachsen über Jahre, werfen Schatten, trinken mit; Walnuss hemmt Tomaten, Linde blüht für Bienen, der Stand übersteht das Laden', async () => {
+  const s = rechner({}), r = await s.evaluate(() => window.__api.tx((o) => {
+    const st = window.__st, y = st.year, b = o.BEDS[0], c = b.cells[0], out = {}, C = (...a) => window.__api.cmd(...a); b.cells.forEach((q) => { q.plan = []; }); c.plan = o.unpackPlan([['T', 140]]);
+    const messe = (k, alt, dx, dz) => { o.GARD.wald = k ? [{ id: 'W1', k, x: b.x + dx, z: b.z + dz, y: y - alt, d: 100 }] : []; o.neuRechnen(); return { l: b.cells.reduce((s, q) => s + q.rl[190], 0) / b.cells.length, w: c.ys[0].w, wa: c.ys[0].wa, yf: c.yf[0] }; };
+    out.ohne = messe(null); out.jung = messe('linde', 0, 0, 1.6); out.alt = messe('linde', 20, 0, 1.6); out.nuss = messe('walnuss', 20, 0, -2.2); out.eiche = messe('eiche', 20, 0, -2.2);
+    o.GARD.wald = [{ id: 'W1', k: 'linde', x: 0, z: 0, y: y - 20, d: 100 }]; out.bl = [o.waldBluete(178), o.waldBluete(120)]; const li = o.waldStreu(285); o.GARD.wald[0].k = 'eiche'; out.streu = [li[0] > 0, li[1], o.waldStreu(300)[1] > 0, o.waldVogel('haeher', 280)];
+    out.wz = [0, 20].map((alt) => o.waldWurzel({ k: 'linde', x: 0, z: 0, y: y - alt, d: 100 }, { x: 1.8, z: 0 }));
+    out.h = ['birke', 'eiche'].map((k) => [0, 5, 10, 60].map((a) => +o.waldH(k, a).toFixed(1))); o.GARD.wald = [];
+    let p = null; for (let x = -9; x < 9 && !p; x += 0.4) for (let z = -7; z < 7 && !p; z += 0.4) p = o.waldPlatz(x, z, 'linde'); const id = C('waldPflanz', 'linde', p.x, p.z); out.id = id; out.belegt = o.waldPlatz(p.x + 0.3, p.z, 'birke'); window.__api.save(); return out; }));
+  expect(r.jung.l).toBeGreaterThan(r.alt.l); expect(r.alt.l).toBeLessThan(r.ohne.l - 0.02); expect(r.wz[1]).toBeGreaterThan(r.wz[0]); expect(r.wz[0]).toBe(0); expect(r.ohne.wa).toBe(1); expect(r.nuss.wa).toBeLessThan(0.95); expect(r.eiche.wa).toBe(1);
+  expect(r.bl[0]).toBeGreaterThan(2); expect(r.bl[1]).toBe(0); expect(r.streu).toEqual([true, 0, true, 2]); expect(r.h[0][2]).toBeGreaterThan(r.h[1][2]); expect(r.h[1]).toEqual([2.2, 3.7, 5.5, 10]); expect(r.id).toBe('W1'); expect(r.belegt).toBeNull();
+  expect(await s.neuLaden().evaluate(() => window.__api.tx((o) => o.waldListe().map((t) => [t.id, t.k])))).toEqual([['W1', 'linde']]);
+});
+
+test('I11 Im Bild: Baum aussuchen, Platz bestätigen, antippen, wieder ausgraben', async ({ page }) => {
+  await open(page); await page.evaluate(() => window.__api.tx((o) => o.waldDialog())); await page.locator('[data-wa="birke"]').click();
+  await page.locator('#placeGo').click(); await expect.poll(() => page.evaluate(() => window.__api.tx((o) => o.waldListe().length))).toBe(1);
+  await page.evaluate(() => window.__api.tx((o) => o.waldInfo(o.waldListe()[0]))); await expect(page.locator('[data-wx="um"]')).toBeVisible(); await page.locator('[data-wx="weg"]').click();
+  expect(await page.evaluate(() => window.__api.tx((o) => o.waldListe().length))).toBe(0);
+});

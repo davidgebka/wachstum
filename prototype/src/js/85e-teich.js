@@ -87,7 +87,7 @@ const pondSpotAt = (x, z, size) => {
   if (onPath(x, z)) return null;
   const bl = blockers().filter((b) => !(self && b[0] === 'r' && Math.abs(b[1] - self.x) < 1e-6 && Math.abs(b[2] - self.z) < 1e-6));
   if (bl.some(([t, bx, bz, a, b]) => { const hw = a, hd = t === 'r' ? b : a; return Math.abs(x - bx) < hw + w / 2 + 0.04 && Math.abs(z - bz) < hd + d / 2 + 0.04; })) return null;
-  if (GARD.trees.some((t) => Math.hypot(x - t.x, z - t.z) < Math.max(w, d) / 2 + 0.25)) return null;
+  if (GARD.trees.concat(waldListe()).some((t) => Math.hypot(x - t.x, z - t.z) < Math.max(w, d) / 2 + 0.25)) return null;
   return { x: Math.round(x * 20) / 20, z: Math.round(z * 20) / 20 };
 };
 const pondPrevM = new THREE.MeshBasicMaterial({ color: MOETC.vorschau, transparent: true, opacity: 0.45, depthWrite: false });

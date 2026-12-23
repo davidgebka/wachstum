@@ -74,7 +74,8 @@ const hNeuerTag = (d) => { if (Math.abs(d - hNeuT) < 2) return; if (BEDS.some((b
 const hFuell = (d0, d1) => { let n = 0; BEDS.forEach((b) => { if (!b.huelle || b.huelle.auto) return; for (let d = Math.max(d0, b.huelle.y === st.year ? b.huelle.d : 1); d <= d1; d++) { const t = hTask(b, d); if (t && !hasAct(t.act, b.id, d)) { ACTS.push({ t: t.act, b: b.id, d, y: st.year }); n++; } } }); return n; };
 // ---- Platz ----
 const hRand = (s) => (s && s.huelle ? HUELLE[s.huelle.k].rand : 0);
-const hSperrt = (x, z, r) => BEDS.some((b) => { const m = hRand(b); return m && Math.abs(b.x - x) < b.w / 2 + m + r && Math.abs(b.z - z) < b.d / 2 + m + r; });
+const hBeetNah = (x, z, r) => BEDS.some((b) => { const m = hRand(b); return m && Math.abs(b.x - x) < b.w / 2 + m + r && Math.abs(b.z - z) < b.d / 2 + m + r; });
+const hSperrt = (x, z, r) => hBeetNah(x, z, r) || waldNah(x, z, r);
 const HSEITE = [[0, 1], [0, -1], [1, 0], [-1, 0]]; // vorn, hinten, rechts, links
 const hTuer = (b, m, s, weit) => [b.x + HSEITE[s][0] * (b.w / 2 + m + weit), b.z + HSEITE[s][1] * (b.d / 2 + m + weit)];
 // Passt die Bauart über dieses Beet? { s: Türseite } oder { nein: Grund }. Fehlt nur ringsum Platz, darf das Beet
