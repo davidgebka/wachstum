@@ -114,6 +114,9 @@ for (const [w, h] of [[390, 664], [360, 640]]) {
       expect(schneidet(c, n)).toBe(false);
       expect(schneidet(c, await rect(page, '#czNav'))).toBe(false);
       expect(c.x).toBeGreaterThanOrEqual(0); expect(c.r).toBeLessThanOrEqual(w);
+      // seit Etappe X (X11) macht die Kamera am Handy dem Tutorial Platz; ist es beendet, sind ihre Knöpfe wieder da
+      await expect(page.locator('#czNav')).toBeHidden();
+      await page.click('#coachX'); await expect(page.locator('#czNav')).toBeVisible();
       // Beschriftung genau unter den Knopf legen: der Knopf gewinnt
       await ansicht(page);
       const oben = await page.evaluate(() => {
