@@ -52,7 +52,7 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Das Schema dazu ste
 | `gardenName` | ja, eigener Wert | Name des Startgartens |
 | `loc0` | immer | Standort des Startgartens (Schlüssel aus `LOCS`) |
 | `era` | ja, darf erben | Zeit, in der der Garten spielt (E10); steuert Geräte und Gesten |
-| `intro` | ja, eigener Wert | Begrüßungskarte beim ersten Besuch |
+| `intro` | ja, eigener Wert | Einstieg beim ersten Besuch: drei Schritte [Titel, Text], was hier anders ist |
 
 ### Schalter
 | Feld | Pflicht | Bedeutung |

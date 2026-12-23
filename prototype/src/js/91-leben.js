@@ -129,7 +129,7 @@ if ($('#czEve')) $('#czEve').onclick = () => { if (typeof eveSet === 'function')
 const watchSet = (on) => {
   st.watch = on; if (on) { st.follow = true; st.hilf = false; if (karteEl.open && karteEl.querySelector('[data-w]')) { karteZu(); st.wAsk = 0; } /* wer gießt, fragt das Spiel erst wieder, wenn man selbst gärtnert */ } folgeP = false; folgeBild(); navBtns(); updModeSeg(); vorhZeig(); save();
   if (st.watch && GARD.vorh && GARD.vorh.frage) { const V = GARD.vorh; V.now = V.now || V.frage; V.frage = null; vorhZeig(); }
-  if (st.watch) { if (st.lvl !== 'garden') goGarden(); followZoom(); if (st.speed === 0) setSpeed(0.05); say(sayV('th_watch'), 2600); watchT = performance.now() + 2600; toast('Zuschauen: ' + chrNow().name + ' kümmert sich allein um den Garten, sät, baut und stellt um. Oben rechts auf „Gärtnern“ oder „Planen“ tippen, um selbst weiterzumachen.'); }
+  if (st.watch) { if (st.lvl !== 'garden') goGarden(); followZoom(); if (st.speed === 0) setSpeed(0.05); say(sayV('th_watch'), 2600); watchT = performance.now() + 2600; toast('Zuschauen: ' + chrNow().name + ' kümmert sich allein um den Garten.'); }
 };
 $('#czSnd').onclick = (e) => { e.stopPropagation(); const p = $('#czSndPop'), open = p.hidden; p.hidden = !open; $('#czSnd').setAttribute('aria-expanded', open); navBtns(); };
 $('#sndMusic').onchange = (e) => { setMusic(e.target.checked); navBtns(); };

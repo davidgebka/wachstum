@@ -57,7 +57,7 @@ const SCHEMA = {
   gardenName: { g: 'Rahmen', pf: 'live', eigen: 1, f: P.text, t: 'Name des Startgartens' },
   loc0: { g: 'Rahmen', pf: 'alle', eigen: 1, f: P.text, t: 'Standort des Startgartens (Schlüssel aus `LOCS`)' },
   era: { g: 'Rahmen', pf: 'live', f: P.text, t: 'Zeit, in der der Garten spielt (E10); steuert Geräte und Gesten' },
-  intro: { g: 'Rahmen', pf: 'live', eigen: 1, f: (v) => (typeof v === 'string' ? '' : 'Text erwartet'), t: 'Begrüßungskarte beim ersten Besuch' },
+  intro: { g: 'Rahmen', pf: 'live', eigen: 1, f: (v) => (Array.isArray(v) && v.every((q) => Array.isArray(q) && q.length === 2) ? '' : 'Liste [Titel, Text] erwartet'), t: 'Einstieg beim ersten Besuch: drei Schritte [Titel, Text], was hier anders ist' },
   // Schalter und Profile
   can: { g: 'Schalter', pf: 'live', f: obj({ lawn: P.ja, power: P.ja, tap: P.ja }), t: 'Schalter: `lawn` Rasen und Mähen, `power` Strom (woher: `strom`), `tap` Wasserhahn als Rückfall. Abfrage nur über `regCan(…)`' },
   erweiterung: { g: 'Schalter', pf: 'live', eigen: 1, f: obj({ n: P.text, t: P.text, seite: eins('O', 'N'), m: zahl(2, 10), bild: eins('brombeeren', 'macchia', 'bambusgras'), schritte: (v) => (Array.isArray(v) && v.length === 4 && v.every((s) => Array.isArray(s) && ['any', 'frost', 'dry'].includes(s[0]) && s[1] >= 1 && s[1] <= 10 && typeof s[2] === 'string' && s[2].length <= 30) ? '' : 'vier Abschnitte [Regel, Tage, Name] erwartet') }), t: 'Neues Land ab dem zweiten Gartenjahr: Seite, Breite in Metern und vier Arbeitsabschnitte (`29b-land.js`)' },

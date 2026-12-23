@@ -17,18 +17,23 @@ dlg.addEventListener('click', (e) => { if (e.target === dlg || (e.target.closest
 // ms: schließt sich nach dieser Zeit allein, außer jemand liest gerade darin (Maus darüber, angetippt oder mit Tab angesteuert)
 const karteEl = $('#away'); let karteClose = null, karteT = 0;
 const karteZu = () => karteEl.close();
+// Am Rechner steht die Karte in der Seitenleiste über den Aufgaben, so bleibt der Garten frei; am Handy und beim Zuschauen über dem Garten
+const karteOrt = () => { const leiste = !mq.matches && !st.watch, wo = leiste ? aside : document.body; if (karteEl.parentNode !== wo) { if (leiste) aside.insertBefore(karteEl, $('#secPlant')); else wo.appendChild(karteEl); } };
 const karte = (html, bind, onClose, ms) => {
   clearTimeout(karteT); { const f = karteClose; karteClose = null; if (f) f(); }
-  $('#awayIn').innerHTML = html; dlgHead($('#awayIn')); karteClose = onClose || null; if (bind) bind($('#awayIn')); if (!karteEl.open) karteEl.show(); $('#awayIn').scrollTop = 0; toastLage(); // eine Meldung, die schon steht, macht der Karte Platz
+  $('#awayIn').innerHTML = html; dlgHead($('#awayIn')); karteClose = onClose || null; if (bind) bind($('#awayIn')); if (!karteEl.open) { karteOrt(); karteEl.show(); } $('#awayIn').scrollTop = 0; toastLage(); // eine Meldung, die schon steht, macht der Karte Platz
  
   if (ms) karteT = setTimeout(karteZu, ms);
 };
 ['pointerenter', 'pointerdown'].forEach((n) => karteEl.addEventListener(n, () => clearTimeout(karteT)));
 karteEl.addEventListener('keydown', () => clearTimeout(karteT));
-karteEl.addEventListener('close', () => { if (karteEl.open) return; clearTimeout(karteT); const f = karteClose; karteClose = null; if (f) f(); });
+karteEl.addEventListener('close', () => { if (karteEl.open) return; toastLage(); clearTimeout(karteT); const f = karteClose; karteClose = null; if (f) f(); });
 karteEl.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-x="close"]')) karteZu(); });
 // Ein Tipp daneben schließt jede Karte, die nur informiert; mit einer Frage darin ([data-w]) bleibt sie, bis geantwortet ist
-addEventListener('pointerdown', (e) => { if (karteEl.open && !dlg.open && !karteEl.contains(e.target) && !karteEl.querySelector('[data-w]')) karteZu(); }, true);
+// (in der Seitenleiste erst mit dem fertigen Klick, sonst rutscht das Angetippte unter dem Finger weg)
+const karteNeben = (e) => { if (karteEl.open && !dlg.open && !karteEl.contains(e.target) && !karteEl.querySelector('[data-w]')) karteZu(); };
+addEventListener('pointerdown', (e) => { if (karteEl.parentNode !== aside) karteNeben(e); }, true);
+addEventListener('click', (e) => { if (karteEl.parentNode === aside) karteNeben(e); }, true);
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && karteEl.open && !dlg.open) karteZu(); });
 dlg.addEventListener('close', () => { if (!dlg.open) document.body.appendChild($('#toast')); }); // Meldungen liegen sonst hinter dem Fenster
 dlg.addEventListener('close', () => { if (!dlg.open) dlgZu(); });
@@ -38,11 +43,12 @@ dlg.addEventListener('close', () => { if (!dlg.open) dlgZu(); });
 let toastT = 0, toastUndo = false, toastAt = 0, toastHold = 0, toastQT = 0; const toastQ = [];
 const toastEnd = () => { clearTimeout(toastT); $('#toast').classList.remove('on'); toastUndo = false; toastHold = 0; if (toastQ.length) { clearTimeout(toastQT); toastQT = setTimeout(toastNext, 250); } };
 const toastLage = () => {
-  const el = $('#toast'), unten = (s) => { const b = $(s); if (!b) return 0; const r = b.getBoundingClientRect(); return r.height > 1 && getComputedStyle(b).visibility !== 'hidden' ? r.bottom : 0; };
+  const el = $('#toast'), unten = (s) => { const b = $(s); if (!b) return 0; const r = b.getBoundingClientRect(); return r.height > 1 && r.top < innerHeight / 3 && getComputedStyle(b).visibility !== 'hidden' ? r.bottom : 0; /* am Handy stehen die Ansichten unten */ };
   // Handy: Meldungen haben oben ihren festen Platz, unter Ort und Datum. Unten liegen Leiste, Menü und Knöpfe, da wären sie im Weg.
-  const oben = mq.matches && !dlg.open; el.classList.toggle('oben', oben);
-  if (oben) { el.style.bottom = ''; el.style.top = Math.round(Math.max(56, ...['#backG', '#dateLine', '#weltBtn', '#badge', '#coach', '#away'].map(unten)) + 10) + 'px'; return; }
-  el.style.top = ''; let bot = 0; ['#brushBar', '#placeBar'].forEach((s) => { const b = $(s); if (b && getComputedStyle(b).display !== 'none') { const r = b.getBoundingClientRect(); if (r.height > 1) bot = Math.max(bot, Math.round(innerHeight - r.top + 10)); } });
+  const oben = mq.matches && !dlg.open, B = dlg.open ? null : stageEl.getBoundingClientRect(); el.classList.toggle('oben', oben);
+  el.style.left = B ? Math.round(B.left + B.width / 2) + 'px' : ''; el.style.maxWidth = B ? Math.round(Math.min(B.width - 32, 560)) + 'px' : ''; // mittig über dem Garten, nie über der Seitenleiste
+  if (oben) { el.style.bottom = ''; el.style.top = Math.round(Math.max(56, ...['#backG', '#dateLine', '#weltBtn', '#badge', '#coach', '#away', '.chips'].map(unten)) + 10) + 'px'; return; }
+  el.style.top = ''; let bot = 0; ['#brushBar', '#placeBar', '#strip', '#legBar', '#sunBar', '#schnell'].forEach((s) => { const b = $(s); if (b && (s !== '#schnell' || stageEl.clientWidth < 860) && getComputedStyle(b).display !== 'none') { const r = b.getBoundingClientRect(); if (r.height > 1) bot = Math.max(bot, Math.round(innerHeight - r.top + 10)); } });
   el.style.bottom = bot ? bot + 'px' : '';
 };
 const toast = (t, fn, label, ms, vorn) => { // vorn: sofort zeigen (Antwort auf den eigenen Knopf), was wartet, kommt danach

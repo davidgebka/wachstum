@@ -211,7 +211,11 @@ REGDEF.jp = (S) => ({
       hat: 'sugegasa', extra: 'halstuch'
     }
   },
-  intro: 'ようこそ！ Willkommen in Tōhoku (東北). Dein kleiner Garten (katei saien) liegt zwischen Bambus und Zedernbergen — mit schneereichen Wintern, Tsuyu-Regenzeit, Kaki, Yuzu, Ume und einer warmen Tee-Pause.',
+  intro: [
+    ['Willkommen in Tōhoku', 'Dein kleiner Hausgarten (Katei Saien) liegt zwischen Bambus und Zedernbergen im Norden der Hauptinsel.'],
+    ['Regenzeit im Frühsommer', 'Im Juni und Juli kommt der Tsuyu, dann regnet es viel. Tomaten danken dir ein Regendach, sonst droht die Krautfäule.'],
+    ['Viel Schnee im Winter', 'Der Garten ruht dann unter dem Schnee. Zeit für eine Teepause auf der Veranda.']
+  ],
   // Regionale Pause (A5): Onigiri, getrocknete Kaki (Hoshigaki) und grüner Tee
   pause: {
     n: 'Tee-Pause', kopf: 'Tee trinken', ort: ['bank', 'stuhl', 'werkbank', 'schwelle', 'rasenrand'], heiss: ['baum', 'schwelle'], regen: ['werkbank', 'schwelle'], schatten: 25, dauer: [24, 46],

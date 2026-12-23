@@ -359,7 +359,7 @@ $('#czBar').addEventListener('keydown', (e) => { const k = { ArrowRight: 1, Arro
 document.querySelectorAll('.tempo button').forEach((b) => { b.onclick = (e) => { if (b.dataset.skip) { const wk = e.shiftKey; if (czSkip && (!wk || !!czSkip.until)) czSkipStop(); else czSkipStart(wk); return; } czSkip = null; holdSp = null; setSpeed(+b.dataset.s); }; });
 // ---------- Kamera und Umschalten ----------
 const isoAz = (a) => near(a - 45, 90, 0) + 45;
-const cozyRot = (dir) => { animTo({ az: isoAz(st.az) + 90 * dir, el: 30 }, 520); scheduleThumbs(600); };
+const cozyRot = (dir) => { if (!isCozy()) { animTo({ az: near(st.az, 45, 0) + 90 * dir }); scheduleThumbs(500); return; } animTo({ az: isoAz(st.az) + 90 * dir, el: 30 }, 520); scheduleThumbs(600); };
 const cozyEnter = () => {
   Object.keys(MODES).forEach((k) => { if (st[k]) setMode(k, false); });
   st.pl = null; st.gedit = false; st.brush = null; updBrushBar(); czPick = false;
@@ -371,7 +371,7 @@ const cozyEnter = () => {
   // neue Spielende bekommen eine zufällige Figur (mit regionaler Standardkleidung, falls vorhanden)
   if (!st.chr) { st.chr = sanChr(chrRandom(null, true)); st.chrAuto = 1; save(); }
 };
-const cozyLeave = () => { layoutBars(); };
+const cozyLeave = () => { layoutBars(); scheduleThumbs(120); };
 $('#czL').onclick = () => cozyRot(-1); $('#czR').onclick = () => cozyRot(1);
 $('#czHome').onclick = () => goGarden();
 document.querySelectorAll('#modeSeg button').forEach((b) => { b.onclick = () => setStufe(b.dataset.m); });

@@ -115,9 +115,10 @@ const makeThumbs = () => {
   selOff = false; Object.assign(st, sv); refresh(true, false, true); applyCam(); updStrip();
 };
 const mq = matchMedia('(max-width:820px) and (max-aspect-ratio:5/4)');
+const quer = matchMedia('(max-height:500px) and (min-aspect-ratio:5/4)'); // Handy im Querformat
 const layoutBars = () => {
   const onStage = strip.parentElement === stageEl && st.strip && !isCozy();
-  strip.style.display = isCozy() ? 'none' : st.strip || mq.matches ? 'flex' : 'none';
+  strip.style.display = isCozy() ? 'none' : st.strip || mq.matches || quer.matches ? 'flex' : 'none';
   $('#brushBar').style.bottom = $('#sunBar').style.bottom = $('#legBar').style.bottom = (onStage ? strip.offsetHeight + 24 : mq.matches ? 30 : 24) + 'px';
   const chipsBot = !isCozy() && window.innerWidth <= 600;
   // Der Text oben schwebt nur über dem Garten: fester Rand statt gemessener Texthöhe, sonst rutscht der Garten mit Wetter und Datum
@@ -125,8 +126,8 @@ const layoutBars = () => {
   applyCam();
 };
 const kopfEl = document.querySelector('.asHead');
-const placeStrip = () => { if (mq.matches) $('#app').appendChild(kopfEl); else sheetBtn.after(kopfEl); if (mq.matches) $('#secTime').insertBefore(strip, $('.tempo')); else stageEl.appendChild(strip); layoutBars(); scheduleThumbs(120); };
-mq.addEventListener('change', placeStrip);
+const placeStrip = () => { if (mq.matches) $('#app').appendChild(kopfEl); else sheetBtn.after(kopfEl); if (mq.matches || quer.matches) $('#secTime').insertBefore(strip, $('.tempo')); else stageEl.appendChild(strip); layoutBars(); scheduleThumbs(120); };
+mq.addEventListener('change', placeStrip); quer.addEventListener('change', placeStrip);
 $('#mStrip').onclick = (e) => { st.strip = !st.strip; e.currentTarget.setAttribute('aria-pressed', st.strip); layoutBars(); if (st.strip) scheduleThumbs(50); };
 // 4-Tab-Seitenleiste (Desktop & Handy): Heute · Garten · Bücher · Zeit
 const aside = document.querySelector('aside');
@@ -176,7 +177,7 @@ const placeOverlay = () => {
   lbls.forEach((el) => { const b = BEDS[+el.dataset.bed]; el.classList.toggle('dim', !!(b && b.sdim)); });
   const garden = st.lvl === 'garden' && !st.roots;
   const stR = stageEl.getBoundingClientRect();
-  const avoid = [...document.querySelectorAll('.top > :not(.chips)'), ...['#cubeBox', '#czNav', '#czNav2'].map((s) => document.querySelector(s))].map((e) => { if (!e || getComputedStyle(e).display === 'none') return null; const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1 ? { l: r.left - stR.left - 6, t: r.top - stR.top - 4, r: r.right - stR.left + 6, b: r.bottom - stR.top + 6 } : null; }).filter(Boolean);
+  const avoid = [...document.querySelectorAll('.top > :not(.chips)'), ...['#cubeBox', '#czNav', '#czNav2', '#schnell', '#zentr'].map((s) => document.querySelector(s))].map((e) => { if (!e || getComputedStyle(e).display === 'none') return null; const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1 ? { l: r.left - stR.left - 6, t: r.top - stR.top - 4, r: r.right - stR.left + 6, b: r.bottom - stR.top + 6 } : null; }).filter(Boolean);
   { const ch = document.querySelector('.chips'); if (ch && getComputedStyle(ch).display !== 'none') { const r = ch.getBoundingClientRect(); if (r.width > 1 && r.height > 1) avoid.push({ l: r.left - stR.left - 6, t: r.top - stR.top - 4, r: r.right - stR.left + 6, b: r.bottom - stR.top + 6 }); } }
   const placed = [];
   lbls.forEach((el, n) => {
@@ -191,7 +192,8 @@ const placeOverlay = () => {
     for (const A of avoid.concat(placed)) {
       const l = cx - w / 2, r = cx + w / 2, t = top - h, bt = top;
       if (l < A.r && r > A.l && t < A.b && bt > A.t) {
-        if (A.t - 4 >= h + 8 && !placed.includes(A)) top = A.b + h + 4;
+        if (A.t > vp.h / 2 && !placed.includes(A)) top = A.t - 4; // Schnellknöpfe unten: Schild darüber
+        else if (A.t - 4 >= h + 8 && !placed.includes(A)) top = A.b + h + 4;
         else if (placed.includes(A) && A.t - 4 >= h + 8) top = A.t - 4;
         else if (A.b + h + 4 < vp.h - 40) top = A.b + h + 4;
         else cx = Math.max(w / 2 + 8, A.l - w / 2 - 4);

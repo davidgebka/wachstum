@@ -20,7 +20,7 @@ const TUT = [
     x: () => (tutFresh() ? 'Tippe auf ein Beet, dann auf ein freies Feld und auf „Säen und pflanzen“. Such dir eine Samentüte aus.'
       : 'Tippe auf ein Beet. Such ein Feld, das frei oder abgeerntet ist, und tippe auf „Säen und pflanzen“. Ist alles belegt, räum ein Feld mit „Abräumen“ frei.'), done: (b, n) => n.s > b.s || n.f > b.f },
   { k: 'giessen', t: 'Gießen', x: () => 'Pflanzen brauchen Wasser. Tippe in einem Beet mit Pflanzen auf „Gießen“. Deine Figur holt die Kanne.', done: (b, n) => n.w > b.w },
-  { k: 'wetter', t: 'Wetter lesen', x: () => 'Oben stehen Tag, Wärme und Regen. Heiß und trocken heißt gießen. Nach Regen darf die Kanne stehen bleiben.', ok: true },
+  { k: 'wetter', t: 'Wetter lesen', x: () => 'Oben stehen Tag, Wärme und Regen. Heiß und trocken heißt gießen. Nach Regen darf die Kanne stehen bleiben.', ok: true, garten: true },
   { k: 'rast', get t() { return (REG.pause && REG.pause.kopf) || 'Pause machen'; }, x: () => 'Tippe im Garten auf deine Figur und dann auf „' + ((REG.pause && REG.pause.kopf) || 'Pause machen') + '“. Gärtnern darf gemütlich sein.', done: (b, n) => n.r, alt: true, garten: true },
   { k: 'ernten', t: 'Ernten', x: () => 'Reifes erntest du im Beet oder bei den Aufgaben. Noch nichts reif? Unter „Zeit“ lässt „Vorspulen“ die Tage laufen.', done: (b, n) => n.h > b.h },
   { k: 'kompost', t: 'Kompost', x: () => 'Kompost macht den Boden satt. Tippe im Beet auf „Düngen“ oder setze unter „Garten“ den Haufen um. Ist der Haufen noch nicht reif, geht es mit „Weiter“.', done: (b, n) => n.c > b.c, alt: true },
@@ -29,11 +29,19 @@ const TUT = [
 ];
 // Stand bei Schritt i: alle Kennungen bis dahin sind frei
 const tutAt = (i, v) => (v === 'fresh' ? { i, fr: TUT.slice(0, i + 1).map((s) => s.k), v } : { i, fr: TUT.slice(0, i + 1).map((s) => s.k) });
+// Kurzer Einstieg je Region (I6): beim ersten Besuch drei Schritte zu dem, was hier anders ist. Er steht im selben Kasten wie das Tutorial und kommt davor, nie daneben.
+let introI = -1;
+const introWeiter = (ende) => { introI = ende || introI + 1 >= REG.intro.length ? -1 : introI + 1; tutTxt = ''; tutShow(); layoutBars(); };
 const tutFresh = () => !!(st.tut && st.tut.v === 'fresh');
 let tutB = null, tutTxt = '';
 const tutShow = () => {
-  const el = $('#coach'), on = st.tut != null && isCozy(), S = on && TUT[st.tut.i];
-  el.hidden = !on; document.body.classList.toggle('guiding', on); document.body.classList.remove('gsow');
+  const el = $('#coach'), neu = introI >= 0, on = neu || (st.tut != null && isCozy()), S = on && !neu && TUT[st.tut.i];
+  el.hidden = !on; document.body.classList.toggle('guiding', on); document.body.classList.remove('gsow'); document.body.classList.toggle('gwetter', !!S && S.k === 'wetter');
+  if (neu) {
+    const [t, x] = REG.intro[introI], txt = 'neu|' + introI; if (txt === tutTxt) return; tutTxt = txt;
+    el.innerHTML = '<span>Neu hier: ' + esc(REG.n) + ' · ' + (introI + 1) + ' von ' + REG.intro.length + '</span><b>' + esc(t) + '</b><p>' + esc(x) + '</p><div class="coachB"><button id="coachOk">' + (introI + 1 < REG.intro.length ? 'Weiter' : 'Los geht’s') + '</button><button id="coachX">Überspringen</button></div>';
+    $('#coachOk').onclick = () => introWeiter(); $('#coachX').onclick = () => introWeiter(true); return;
+  }
   if (!on) { tutTxt = ''; return; }
   const txt = S.t + '|' + S.x() + '|' + st.tut.i; if (txt === tutTxt) return; tutTxt = txt;
   el.innerHTML = '<span>Tutorial · ' + (st.tut.i + 1) + ' von ' + TUT.length + '</span><b>' + esc(S.t) + '</b><p>' + esc(S.x()) + '</p><div class="coachB">' + (S.ok || S.alt ? '<button id="coachOk">' + (S.ok ? 'Verstanden' : 'Weiter') + '</button>' : '') + '<button id="coachX">Überspringen</button></div>';
@@ -93,12 +101,12 @@ const tutBegin = (fresh) => {
 };
 // Einmalige Regionsbegrüßung (REG.intro), falls noch nicht gesehen
 const regIntroMaybe = () => {
-  if (!REG || !REG.intro || !store) return;
+  if (!REG || !(REG.intro || []).length || !store) return;
   const key = 'wachstum-intro-' + (typeof REGK !== 'undefined' ? REGK : 'sued');
   try { if (store.getItem(key)) return; store.setItem(key, '1'); } catch (e) { return; }
   const zeig = () => {
     if (dlg.open || tourI >= 0) { setTimeout(zeig, 800); return; }
-    karte('<div class="kicker">' + esc(REG.n || 'Neue Region') + '</div><h2 id="awayT">' + esc(REG.gardenName || REG.n || 'Willkommen') + '</h2><p>' + esc(REG.intro) + '</p>', null, null, 45000);
+    introI = 0; tutTxt = ''; tutShow(); layoutBars();
   };
   setTimeout(zeig, 900);
 };

@@ -157,7 +157,7 @@ test.describe('Teil 3a B1 Zeitbedienung', () => {
     const errors = await open(page);
     for (const m of ['plan', 'cozy', 'watch']) {
       await wechsel(page, m);
-      if (m === 'watch') { await expect(page.locator('aside')).toBeHidden(); await expect(page.locator('#watchPill')).toBeVisible(); continue; } // ruhiger Modus: der Garten hat den ganzen Bildschirm
+      if (m === 'watch') { await expect(page.locator('#secPlant')).toBeHidden(); await expect(page.locator('.tempo')).toBeHidden(); await expect(page.locator('#modeSeg')).toBeVisible(); await expect(page.locator('#infoBtn')).toBeVisible(); continue; } // ruhiger Modus: vom Panel bleiben nur Stufen und Menü
       await reiter(page, 'zeit');
       const t = await page.locator('.tempo button').evaluateAll((b) => b.map((x) => [x.textContent.trim(), x.getBoundingClientRect().width > 0]));
       expect(t, m).toEqual([['Pause', true], ['Spielen', true], ['Schnell', true], ['Vorspulen', true]]);
@@ -285,7 +285,7 @@ test.describe('Teil 3a C3, C4 am Rechner', () => {
     await wechsel(page, 'plan');
     await page.evaluate(() => window.__api.goGarden && window.__api.goGarden());
     const oben = await page.evaluate(() => {
-      const bt = document.querySelector('.cubeBtns button'), r = bt.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2;
+      const bt = document.querySelector('#cube'), r = bt.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2;
       const l = document.querySelector('.bedLbl'); l.style.display = 'block'; l.style.left = x + 'px'; l.style.top = (y + 15) + 'px';
       const e = document.elementFromPoint(x, y); return !!(e && e.closest('#cubeBox'));
     });
@@ -312,12 +312,12 @@ for (const [w, h] of [[390, 664], [360, 640]]) {
       await expect(page.locator('#sheetTog')).toHaveAttribute('data-sheet', 'full');
       await page.click('#sheetTog');
       await expect(page.locator('#sheetTog')).toHaveAttribute('data-sheet', 'half');
-      // A4 Planen: Chipreihe scrollt, Würfel liegt neben Titel und Chips
+      // A4 Planen: Chipreihe scrollt, Kameraknöpfe liegen neben Titel und Chips
       await page.evaluate(() => window.__api.focus(0));
       await page.waitForTimeout(600);
       const ch = await page.evaluate(() => { const e = document.querySelector('.chips'); const a = e.scrollWidth > e.clientWidth; e.scrollLeft = 60; return [a, e.scrollLeft > 0]; });
       expect(ch).toEqual([true, true]);
-      const cube = await rect(page, '#cubeBox');
+      const cube = await rect(page, '#czNav');
       for (const s of ['.chips', '#title', '#dateLine']) expect(schneidet(await rect(page, s), cube), s).toBe(false);
       // A4 Meldung bleibt im Bild, über dem Blatt, Knopf sichtbar
       await page.evaluate(() => window.__api.toast('Deine Figur hilft dir im Garten. Willst du ihr Aussehen ändern?', true));

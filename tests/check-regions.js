@@ -165,7 +165,7 @@ for (const [k, R] of Object.entries(REGIONS)) {
 
   // Non-sued regions: full localization checks
   if (k !== 'sued') {
-    if (!R.intro) bad(`${k}: missing REG.intro`);
+    if (!(R.intro || []).length) bad(`${k}: missing REG.intro`);
     if (typeof R.g0 !== 'function') bad(`${k}: missing g0()`);
     else {
       const g0 = R.g0();

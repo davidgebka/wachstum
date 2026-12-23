@@ -15,28 +15,21 @@ html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:15px/1.45 Manrope,system-ui,sans-serif;overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-#app{height:100%;display:grid;grid-template-columns:minmax(0,1fr) clamp(388px,29vw,436px)}
+body{--pw:clamp(388px,29vw,436px)}#app{height:100%;display:grid;grid-template-columns:minmax(0,1fr) var(--pw)}
 #stage{position:relative;overflow:hidden;background:var(--scene);touch-action:none}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
-.top{position:absolute;z-index:2;left:16px;top:10px;right:150px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;pointer-events:none}
-.top h1,.top .sub,.crumbs{text-shadow:1px 1px 0 var(--scene),-1px -1px 0 var(--scene),1px -1px 0 var(--scene),-1px 1px 0 var(--scene)}
-.crumbs{display:flex;align-items:center;gap:2px;font-size:13px;font-weight:700;color:var(--mute-s,var(--mute));pointer-events:auto;flex-wrap:wrap;margin:0 0 -4px -6px}
-.crumbs button{border:0;background:none;padding:0 6px;min-height:32px;font-weight:800;color:var(--acc-s,var(--acc-ink));border-radius:8px}
-.crumbs i{font-style:normal;opacity:.6}
-#backG{pointer-events:auto;height:38px;border-radius:19px;border:1.5px solid var(--frame);background:var(--panel);color:var(--ink);font-weight:800;font-size:14px;padding:0 16px;box-shadow:2px 2px 0 var(--sh);margin-bottom:2px}#backG[hidden]{display:none}body.guiding #backG{display:none}.crumbs span{padding:0 6px}
+.top{position:absolute;z-index:2;left:16px;top:10px;right:224px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;pointer-events:none}
+.top h1,.top #dateLine:not(:empty){width:max-content;max-width:100%;background:color-mix(in srgb,var(--panel) 90%,transparent);border-radius:10px;padding:4px 10px}
+#backG{pointer-events:auto;height:38px;border-radius:19px;border:1.5px solid var(--frame);background:var(--panel);color:var(--ink);font-weight:800;font-size:14px;padding:0 16px;box-shadow:2px 2px 0 var(--sh);margin-bottom:2px}#backG[hidden]{display:none}body.guiding #backG{display:none}
 .top h1{margin:0;font-size:23px;line-height:1.08;font-weight:800;letter-spacing:-.4px}
-.top .sub{font-size:13.5px;color:var(--mute-s,var(--mute));font-weight:600}
-#badge{background:var(--gold);color:var(--on-gold);border:1.5px solid var(--frame);font-size:12px;font-weight:800;padding:2px 10px;border-radius:12px;display:none;text-shadow:none;box-shadow:2px 2px 0 var(--sh)}
+.top .sub{font-size:13.5px;color:var(--mute);font-weight:600}
+#badge{background:var(--gold);color:var(--on-gold);border:1.5px solid var(--frame);font-size:12px;font-weight:800;padding:2px 10px;border-radius:12px;display:none;white-space:nowrap;text-shadow:none;box-shadow:2px 2px 0 var(--sh)}
 .chips{display:flex;gap:6px;flex-wrap:wrap;pointer-events:auto}
 .chip{height:36px;padding:0 13px;border-radius:18px;border:1.5px solid var(--frame);background:var(--panel);font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:6px;box-shadow:2px 2px 0 var(--sh)}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:none}
 .chip svg{width:15px;height:15px}
-#cubeBox{position:absolute;z-index:3;right:12px;top:10px;width:128px;display:flex;flex-direction:column;align-items:center;gap:6px}
+#cubeBox{position:absolute;z-index:3;right:12px;top:66px;width:128px;display:flex;flex-direction:column;align-items:center;gap:6px}
 #cube{width:118px;height:118px;display:block;cursor:pointer}
-.cubeBtns{display:grid;grid-template-columns:repeat(3,38px);gap:4px}
-.cubeBtns button{height:36px;border-radius:9px;border:1.5px solid var(--frame);background:var(--panel);font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:2px 2px 0 var(--sh)}
-.cubeBtns button[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
-.cubeBtns svg{width:16px;height:16px}
 #angle{font-size:11.5px;color:var(--mute);font-weight:800;font-variant-numeric:tabular-nums;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:1px 7px}
 #tag{position:absolute;left:0;top:0;transform:translate(-50%,-100%);background:var(--panel);color:var(--ink);font-size:13px;font-weight:700;padding:5px 10px;border-radius:10px;white-space:nowrap;pointer-events:none;display:none;box-shadow:2px 2px 0 var(--sh);border:1.5px solid var(--frame)}
 #tag::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-top-color:var(--ink);border-bottom:0}
@@ -154,23 +147,17 @@ body.cozy #czVogel{display:flex;align-items:center;gap:4px;position:absolute;rig
 .czEff{margin-top:6px}
 #czNav,#czTime{display:none}
 #czNav2,#czSndPop{display:none}
-body.cozy #czNav2{display:flex;flex-direction:column;position:absolute;right:12px;top:64px;gap:6px;align-items:flex-end;z-index:3}
-#czNav2 button{height:38px;border-radius:19px;border:1.5px solid var(--frame);background:var(--panel);display:flex;align-items:center;gap:6px;padding:0 12px 0 10px;font:inherit;font-size:13px;font-weight:700;color:inherit;box-shadow:2px 2px 0 var(--sh)}
 #czNav2 svg{width:18px;height:18px;flex:none}
-#czNav2 button[aria-pressed="true"]{background:var(--ok);color:var(--on-ok);border-color:var(--frame);box-shadow:none}
-#czNav2 #czEve[aria-pressed="true"]{background:var(--ink);color:#ffe57f}
-body.cozy #czSndPop:not([hidden]){display:grid;position:absolute;right:12px;top:198px;width:220px;gap:8px;padding:12px 14px;background:var(--panel);border:1.5px solid var(--frame);border-radius:14px;box-shadow:3px 3px 0 var(--sh);z-index:7}
 #czSndPop .sndRow{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:8px}
 #czSndPop .sndRow small{grid-column:2;font-size:11px;opacity:.65}
 #czSndPop input[type=range]{width:100%}
 
-@media (max-width:700px){#czNav2 span{display:none}#czNav2 button{width:38px;padding:0;justify-content:center}body.cozy #czNav2{top:62px}body.cozy #czSndPop:not([hidden]){top:62px;right:58px}}
 .czCard.mow{background:var(--tg)}
 
-body.cozy #czNav{display:flex;position:absolute;right:12px;top:10px;gap:6px;z-index:3}
+#czNav{display:flex;align-items:center;position:absolute;right:12px;top:10px;gap:6px;z-index:3}
 #czNav button{width:46px;height:46px;border-radius:23px;border:1.5px solid var(--frame);background:var(--panel);display:grid;place-items:center;padding:0;box-shadow:2px 2px 0 var(--sh)}
 #czNav svg{width:20px;height:20px}
-body.cozy .chips,body.cozy #badge,body.cozy #cubeBox,body.cozy #strip,body.cozy #legBar,body.cozy #sunBar,body.cozy .crumbs,body.cozy .wheelRow,body.cozy #wheelTog,body.cozy .timeFoot,body.cozy .hot{display:none!important}
+body.cozy .chips,body.cozy #badge,body.cozy #cubeBox,body.cozy #strip,body.cozy #legBar,body.cozy #sunBar,body.cozy .wheelRow,body.cozy #wheelTog,body.cozy .timeFoot,body.cozy .hot{display:none!important}
 body.cozy .top{right:170px}
 body.cozy #secTime{padding-top:12px}
 body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
@@ -256,7 +243,7 @@ body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
 #rainWash{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(rgba(116,128,142,.28) 0%,rgba(146,154,160,.16) 55%,rgba(166,170,172,.08) 100%);z-index:0}
 #eveSky{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(#1b2240 0%,#3a3d6b 38%,#8a5b6a 76%,#db986f 100%);z-index:0}
 #eveSky svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-#stage.eve #title,#stage.eve #dateLine,#stage.eve .crumbs{color:#f4efe6;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+#stage.eve #title,#stage.eve #dateLine{background:none!important;color:#f4efe6;text-shadow:0 1px 3px rgba(0,0,0,.4)}
 #eveBtn{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:5}
 .pwrTop{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 8px}.pwrTop div{background:var(--soft);border-radius:14px;padding:8px 10px;display:flex;flex-direction:column}.pwrTop b{font-size:18px}.pwrTop span{font-size:12px;color:var(--mute)}
 .pwrChart{width:100%;max-width:360px;display:block;margin:6px 0 0}.pwrLeg{font-size:12px;color:var(--mute);display:flex;gap:6px;align-items:center;margin-bottom:6px}.pwrLeg i{width:10px;height:10px;border-radius:3px;display:inline-block}
@@ -284,7 +271,7 @@ body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
 .chrHint{font-size:13px;font-weight:700;color:var(--acc-ink);min-height:18px}
 dialog#dlg.wide{max-width:min(720px,calc(100vw - 24px))}
 @media (max-width:600px){.chrEd{grid-template-columns:minmax(0,1fr)}#chrPrev{width:160px;height:192px}}
-#bubble{position:absolute;left:0;top:0;transform:translate(-50%,calc(-100% - 10px));background:var(--panel);color:var(--ink);border:1.5px solid var(--frame);border-radius:14px;padding:8px 12px;max-width:230px;display:flex;align-items:center;gap:8px;box-shadow:3px 3px 0 var(--sh);z-index:2}
+#bubble{position:absolute;left:0;top:0;width:max-content;transform:translate(-50%,calc(-100% - 10px));background:var(--panel);color:var(--ink);border:1.5px solid var(--frame);border-radius:14px;padding:8px 12px;max-width:230px;display:flex;align-items:center;gap:8px;box-shadow:3px 3px 0 var(--sh);z-index:2}
 #bubble[hidden]{display:none}#bubble{pointer-events:none;user-select:none;-webkit-user-select:none}#bubble button{pointer-events:auto}
 .critTip{position:absolute;left:0;top:0;transform:translate(-50%,calc(-100% - 8px));width:max-content;max-width:260px;background:var(--tg);color:var(--ink);border-radius:10px;padding:7px 11px;font-weight:700;font-size:12.5px;line-height:1.35;box-shadow:3px 3px 0 var(--sh);z-index:4;pointer-events:none;border:1.5px solid var(--frame)}
 .critTip[hidden]{display:none}
@@ -340,9 +327,9 @@ h3{margin:4px 0 0;font-size:14px;font-weight:800}
 .bedRow .yl{font-size:13px;font-weight:700}
 .tasks{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
 .tasks li{display:flex;gap:8px;align-items:baseline;font-size:14px}
-.tasks li{align-items:center}.tasks li.hl{background:var(--soft);border-radius:8px;box-shadow:0 0 0 4px var(--soft)}
+.tasks li{align-items:center;background:var(--tw);border:1.5px solid var(--line);border-radius:14px;padding:8px 14px 8px 10px;box-shadow:2px 2px 0 var(--sh)}.tasks li.done{background:none;box-shadow:none}.tasks .czIco{flex:none}.tasks li>div{flex:1;font-size:13.5px;font-weight:700;line-height:1.3}.tasks small{display:block;margin-top:2px;font-size:11.5px;font-weight:600;color:var(--mute)}.tasks .eilt{color:var(--acc-ink);font-weight:800}.tasks li.hl{background:var(--soft);border-radius:8px;box-shadow:0 0 0 4px var(--soft)}
 .bedLbl{transition:opacity .2s}.bedLbl.dim{opacity:.45}
-.tasks li.done span{text-decoration:line-through;color:var(--mute)}
+.tasks li.done div>span{text-decoration:line-through;color:var(--mute)}
 .tick{flex:none;position:relative;width:22px;height:22px;border-radius:7px;border:2px solid var(--line);background:var(--panel);padding:0}
 .tick::before{content:"";position:absolute;inset:-11px}
 .tick[aria-pressed=true]{background:var(--ok);border-color:var(--ok)}
@@ -355,7 +342,7 @@ h3{margin:4px 0 0;font-size:14px;font-weight:800}
 .shop td{padding:6px;border-bottom:1px solid var(--line);vertical-align:top}.shop td i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}.shop tr.on td{background:var(--soft);font-weight:700}
 .rotW{overflow-x:auto;border-radius:10px}.rotW:focus:not(:focus-visible){outline:none}.rbad{color:var(--acc-ink);font-weight:700}.rot td{font-size:12px;min-width:92px}.rot td i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
 .sill{width:100%;margin:4px 0 8px}.sill svg{width:100%;height:auto;display:block}
-.tasks li em{font-style:normal;font-size:11.5px;font-weight:800;color:var(--mute);background:var(--soft);border-radius:8px;padding:1px 7px;white-space:nowrap}
+
 .harv{background:var(--soft);border-radius:14px;padding:10px 12px 6px}
 .harv p{margin:0 0 4px;font-size:13.5px}
 .harv svg{width:100%;height:auto;display:block;cursor:pointer;touch-action:none}
@@ -458,14 +445,19 @@ body.watch #czTools,body.watch #czKorb,body.watch #czVogel,body.watch #pausePill
 }
 /* Handy im Querformat: Leiste rechts neben dem Garten statt darunter */
 @media (max-height:500px) and (min-aspect-ratio:5/4){
- #app{grid-template-columns:minmax(0,1fr) clamp(300px,42vw,380px)}
+ body{--pw:clamp(300px,42vw,380px)}
  .asHead{padding:6px 10px 0}.sideTabs{padding:4px 10px 2px}
  .modeSeg button{height:36px;font-size:11.5px;padding:0 2px}.sideTabs button{height:40px}
  .czGo,.czBig,.czBack .btn,.btn,.czWhy{min-height:44px}
  aside:not([data-tab=zeit]) #secTime{display:none!important}aside[data-tab=zeit] #secPlant{display:none!important}aside[data-tab=zeit] #secTime{flex:1;overflow:auto}
  .czHead,body.cozy.imBeet .top #title,body.cozy.imBeet .top .sub,body.cozy.imBeet:not(.guiding) .czBack .btn{display:none}
- #toast{left:calc((100vw - clamp(300px,42vw,380px))/2);max-width:calc(56vw - 24px)}
- #coach{max-width:340px}#dlg .in,#away .in{max-height:calc(100vh - 40px)}
+ #coach{max-width:340px}#dlg .in{max-height:calc(100vh - 40px)}aside>#away .in{max-height:52vh}aside>#away h2{font-size:17px}
+ .top,body.cozy .top{right:218px}body.watch .top{right:calc(var(--pw) + 218px)}.grDat,.dP{display:none}.dZ{display:block}#cubeBox{display:none}
+ /* Ansichten stehen hinter dem Auge; sichtbar bleibt nur, was eingeschaltet ist */
+ body.imBeet:not(.cozy) .sideTabs{display:none}
+ .chips .chip{display:none;height:44px}.chips .chip[aria-pressed=true]{display:inline-flex}#mStrip{display:none!important}
+ body.ansicht .chips{position:fixed;left:12px;top:64px;z-index:7;display:grid;grid-template-columns:1fr 1fr;padding:8px;background:var(--panel);border:1.5px solid var(--frame);border-radius:14px;box-shadow:3px 3px 0 var(--sh)}body.ansicht .chips .chip{display:inline-flex}
+ #strip{position:static;padding:0;background:none;border:0;border-radius:0}#strip .lbl{display:none}.snapB{flex:0 0 112px}#secTime>*{flex-shrink:0}aside[data-tab=zeit] #secTime .tempo{order:-1}
 }
 @media (max-width:820px) and (max-aspect-ratio:5/4){
  #app{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
@@ -481,13 +473,15 @@ body.watch #czTools,body.watch #czKorb,body.watch #czVogel,body.watch #pausePill
  body.cozy .top{right:160px}
  body.cozy #czTools,body.cozy #czKorb{bottom:30px}body.cozy #czVogel{bottom:84px}#czTools button{width:48px;height:48px}#czTools button svg{width:30px;height:30px}body.cozy #czKorb{height:46px}
  #coach{max-width:none;width:calc(100vw - 32px);display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:center;padding:7px 10px;border-radius:14px}#coach span{grid-column:1;font-size:10px}#coach b{grid-column:1;font-size:14px;margin:0}#coach p{grid-column:1/3;font-size:12px;margin:3px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}#coach .coachB{grid-column:2;grid-row:1/3;flex-direction:column}#coach button{grid-column:2;grid-row:1/3;height:30px;padding:0 10px;font-size:12px}
- body.guiding .top{right:16px;top:64px;z-index:6}body.cozy.guiding .top{right:62px}body.cozy.guiding #coach{width:calc(100vw - 78px)}body.guiding #dateLine,body.guiding #crumbs,body.guiding #title{display:none}
+ body.guiding .top{right:16px;top:64px;z-index:6}body.cozy.guiding .top{right:62px}body.cozy.guiding #coach{width:calc(100vw - 78px)}body.guiding:not(.gwetter) #dateLine,body.guiding #title{display:none}
  aside[data-tab=plant] #secTime,aside[data-tab=time] #secPlant{display:none}
  #secTime{border-top:0;overflow:auto;flex:1;min-height:0}
  #secTime>*{flex-shrink:0}
+ aside[data-tab=zeit] #secTime .tempo{order:-1}
+ /* ein Beet planen: Reiter weg, schmaler Griff, mehr Höhe, damit der Beetplan ganz zu sehen ist */
+ body.imBeet:not(.cozy) .sideTabs{display:none}body.imBeet:not(.cozy) #sheetTog{margin-bottom:-20px}body.imBeet:not(.cozy) #sheetTog .grip{margin-top:-20px}body.imBeet:not(.cozy) #secPlant{position:relative;z-index:1}body.imBeet:not(.cozy):not(.sheetMin):not(.sheetFull) aside{height:calc(52vh - 58px)}
  .sec{padding:10px 14px 16px}.plF{bottom:-16px;padding:8px 0 12px;margin-bottom:-16px}.plF.zwei{flex-direction:row}.plF.zwei .btn{flex:1;width:auto;font-size:13px;line-height:1.15}
  .top{right:118px}.top h1{font-size:19px}.top .sub{font-size:13px}
- #cubeBox{width:100px}#cube{width:92px;height:92px}.cubeBtns{grid-template-columns:repeat(3,32px)}.cubeBtns button{height:32px}
  #wheel{width:168px;height:168px}
  #wheelTog{display:none}#secTime.min .wheelRow{display:flex}#secTime.min{padding-top:10px}
  #mStrip{display:none}
@@ -502,16 +496,15 @@ body.watch #czTools,body.watch #czKorb,body.watch #czVogel,body.watch #pausePill
  .chips::-webkit-scrollbar{display:none}
  .bedLbl small{display:none}.bedLbl{min-width:44px}
  /* Tippziele mindestens 44 px (Interface-Review C7) */
- #cubeBox{width:140px}.cubeBtns{grid-template-columns:repeat(3,44px)}.cubeBtns button{height:44px}.top{right:154px}body.cozy .top{right:218px}
+ .top,body.cozy .top{right:218px}.top #title{max-width:calc(100vw - 32px)}
  .tempo button{height:44px}.czBack .btn{height:44px}.czGo,.czBig{min-height:44px;height:44px}
- #backG{flex:none;height:44px;border-radius:22px}.crumbs button{min-height:44px}.crumbs{margin-bottom:-8px}
+ #backG{flex:none;height:44px;border-radius:22px}
  #infoBtn{width:44px;height:44px}.modeSeg button{height:44px;font-size:12px;padding:0 4px}.chip{height:44px}.btn.sm{height:44px}.mini,.tcuts .mini,.tsug .mini{min-height:44px;height:44px;min-width:44px}
- #czNav2{flex-direction:row!important;top:62px!important;right:12px!important}#czNav2 button{height:44px;width:44px;padding:0;justify-content:center}body.cozy #czSndPop:not([hidden]){top:114px;right:12px}
  #dlg summary,#away summary{min-height:44px;display:flex;align-items:center}.dlgX{width:44px;height:44px}
  .cseg button{height:44px;min-width:44px}.czWhy{width:44px;height:44px;border-radius:22px}.chrBtns .btn{height:44px}.chrRow input{height:44px}.omB{min-height:44px}.seg button{min-height:44px;min-width:44px}.plC[data-act],.plD>summary,.plK.wahl>button{min-height:44px}.plC[data-act]{min-width:44px;padding:0 10px}.chipb{min-height:44px;min-width:44px}.fld input,.fld select,.fld textarea,.bName{min-height:44px}.plan span button,.czPlan button{width:44px;height:44px}.omX{width:44px;height:44px}#dlg .in>*,#away .in>*{flex-shrink:0}
  .tick{width:44px;height:44px;margin:-11px;border:0;background:none!important}.tick::before{inset:11px;border:2px solid var(--line);border-radius:7px;background:var(--panel)}.tick[aria-pressed=true]::before{background:var(--ok);border-color:var(--ok)}.tick[aria-pressed=true]::after{left:19px;top:14px}
 }
-@media (max-width:600px){body:not(.cozy) .top{bottom:28px}body:not(.cozy) .chips{position:absolute;left:-4px;right:-142px;top:auto;bottom:0;width:auto;max-width:none;margin:0;padding:0 26px 2px 0;z-index:2}body:not(.cozy) #cube{width:76px;height:76px}body:not(.cozy) #cubeBox{width:136px}body:not(.cozy) #sunBar,body:not(.cozy) #legBar,body:not(.cozy) #brushBar{bottom:80px!important}}
+@media (max-width:600px){body:not(.cozy) .top{bottom:28px}body:not(.cozy) .chips{position:absolute;left:-4px;right:-206px;top:auto;bottom:0;width:auto;max-width:none;margin:0;padding:0 26px 2px 0;z-index:2}body:not(.cozy) #sunBar,body:not(.cozy) #legBar,body:not(.cozy) #brushBar{bottom:80px!important}}
 @media (max-width:420px){#pausePill{padding:0;background:transparent;border:0;box-shadow:none}#pausePill span{display:none}#pausePill b{height:44px;border-radius:22px;border:1.5px solid var(--frame);background:var(--ink);color:var(--bg);padding:0 14px;box-shadow:2px 2px 0 var(--sh)}}
 @media (max-width:380px){body.cozy #pausePill{bottom:30px}body.cozy #pausePill b{padding:0 10px;font-size:12px}body.cozy #czTools{gap:6px}body.cozy #czTools button{width:44px;height:44px}body.cozy #czVogel{bottom:84px}body.cozy #czKorb{padding:0 10px 0 8px;font-size:13px;gap:4px}}
 /* Etappe 4: D3 Weltkarte, A3 Deko-Katalog, R8 Naturbuch */
@@ -613,28 +606,17 @@ body.cozy aside[data-tab=zeit] #secTime{flex:1;overflow:auto;border-top:0}
 body.cozy #secTime{padding:10px 14px 12px}
 /* Aufgeräumte Bühne im Spielmodus: Vogel- und Korb-Pillen wandern in den Tab „Bücher“ */
 body.cozy #czVogel,body.cozy #czKorb{display:none!important}
-/* Kompaktes Ansicht-Menü (#czNav2 hinter #czViewTog) */
-#czViewTog{display:none;width:42px;height:42px;border-radius:21px;border:1.5px solid var(--frame);background:var(--panel);place-items:center;padding:0;box-shadow:2px 2px 0 var(--sh)}
-body.cozy #czViewTog{display:grid}
-body.cozy #czNav2{display:none!important;position:absolute;right:12px;top:62px;flex-direction:column;align-items:stretch;gap:6px;padding:8px;background:var(--panel);border:1.5px solid var(--frame);border-radius:14px;box-shadow:3px 3px 0 var(--sh);z-index:7}
-body.cozy #czNav2.open{display:flex!important}
-body.cozy #czNav2 button{justify-content:flex-start;width:auto!important;padding:0 12px 0 10px!important;box-shadow:none}
-body.cozy #czNav2 span{display:inline!important}
-body.cozy #czNav{align-items:center}
-body.cozy #czSndPop:not([hidden]){top:62px;right:148px;z-index:8}
-/* Kompakter Kamera-Umschalter im Planmodus auf Handy (ViewCube einklappbar) */
-#cubeMobTog{display:none}
+/* Kamera: dieselben vier runden Knöpfe an derselben Stelle in jeder Stufe; das Auge öffnet die weiteren Ansichten */
+#czViewTog[aria-expanded=true]{background:var(--ink);color:var(--bg)}
+#czNav2.open{display:flex;position:absolute;right:12px;top:64px;flex-direction:column;gap:6px;padding:8px;width:max-content;max-height:calc(100% - 76px);overflow:auto;background:var(--panel);border:1.5px solid var(--frame);border-radius:14px;box-shadow:3px 3px 0 var(--sh);z-index:7}
+#czNav2 button{flex:none;height:44px;border-radius:22px;border:1.5px solid var(--frame);background:var(--panel);color:var(--ink);display:flex;align-items:center;gap:8px;padding:0 16px 0 12px;font-weight:700;font-size:14px}
+#czNav2 button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+body.cozy #czNav2 .nurPlan,body:not(.cozy) #czNav2 .nurSpiel{display:none}
+#czSndPop:not([hidden]){display:grid;gap:8px;width:200px;padding:6px 4px 2px}
 @media (max-width:820px) and (max-aspect-ratio:5/4){
   .sideTabs{padding:2px 10px 4px;gap:2px}
   .sideTabs button{height:44px;font-size:12px}
-  body:not(.cozy) #cubeBox{width:auto;right:10px;top:10px;align-items:flex-end;gap:4px}
-  body:not(.cozy) #cubeMobTog{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 12px;border-radius:22px;border:1.5px solid var(--frame);background:var(--panel);font-weight:800;font-size:12.5px;box-shadow:2px 2px 0 var(--sh)}
-  body:not(.cozy) #cubeBox:not(.open) #cube,body:not(.cozy) #cubeBox:not(.open) .cubeBtns,body:not(.cozy) #cubeBox:not(.open) #angle{display:none}
-  body:not(.cozy) #cubeBox.open{background:color-mix(in srgb,var(--panel) 95%,transparent);padding:8px;border:1.5px solid var(--frame);border-radius:16px;box-shadow:3px 3px 0 var(--sh);align-items:center}
-  body:not(.cozy) .top{right:112px}
-  body.cozy #czViewTog{width:44px;height:44px;border-radius:22px}
-  body.cozy #czNav2{flex-direction:column!important;top:64px!important;right:12px!important}
-  body.cozy #czSndPop:not([hidden]){top:220px;right:12px}
+  #cubeBox{display:none}
   /* Mobile Tab-Umschaltung */
   aside:not([data-tab=zeit]) #secTime{display:none!important}
   aside[data-tab=zeit] #secPlant{display:none!important}
@@ -645,20 +627,16 @@ body.cozy #czSndPop:not([hidden]){top:62px;right:148px;z-index:8}
   body:not(.cozy) aside[data-tab=zeit] .legend{display:flex;flex-direction:column;padding-right:0}
 }
 /* Ruhiger Zuschauen-Modus: Garten bekommt 100 % des Bildschirms */
-#watchPill{display:none;position:fixed;right:12px;top:10px;z-index:20;align-items:center;gap:2px;background:color-mix(in srgb,var(--panel) 94%,transparent);border:1.5px solid var(--frame);border-radius:12px;padding:3px;box-shadow:3px 3px 0 var(--sh)}
-#watchPill span{height:34px;display:flex;align-items:center;border-radius:9px;background:var(--panel);color:var(--ink);font-size:12.5px;font-weight:800;padding:0 10px;border:1.5px solid var(--frame)}
-#watchPill button{height:34px;border:0;border-radius:9px;background:transparent;color:var(--mute);font-weight:800;font-size:12.5px;padding:0 10px;white-space:nowrap}
 body.watch #app{grid-template-columns:minmax(0,1fr)!important}
-body.watch aside{display:none!important}
-body.watch #czNav{display:flex!important;position:fixed;right:12px;top:60px;z-index:19}
-body.watch #czNav #czViewTog{display:none!important}
-body.watch #czNav2{display:none!important}
-body.watch #watchPill{display:flex}
+/* die Leiste schrumpft auf ihren Kopf: Stufen und Menü bleiben, wo sie sind */
+body.watch aside{position:fixed;top:0;right:0;width:var(--pw);height:auto;min-height:0;border:0;background:none;z-index:19}body.watch aside>:not(.asHead){display:none!important}
+body.watch #czNav{right:calc(var(--pw) + 12px)}
+body.watch #czNav2{right:calc(var(--pw) + 12px)}
 .czCard.vorhK{flex-wrap:wrap}.vorhK p{flex:1 1 180px}.vorhK>div{display:flex;gap:8px;margin-left:auto}.vkB{height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--frame);background:transparent;font-weight:800;font-size:13.5px}.vkB.ja{background:var(--ok);color:var(--on-ok)}
 #vorhPill{position:fixed;right:16px;bottom:16px;z-index:18;display:flex;align-items:center;gap:12px;max-width:min(400px,calc(100vw - 24px));background:var(--panel);border:1.5px solid var(--frame);border-radius:16px;padding:8px 8px 8px 14px;box-shadow:3px 3px 0 var(--sh)}#vorhPill[hidden]{display:none}
 #vorhPill p{margin:0;font-size:14px;line-height:1.35}#vorhPill small{display:block;color:var(--mute);font-size:12.5px;font-weight:600}#vorhPill button{flex:none;height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--frame);background:transparent;font-weight:800;font-size:13.5px}
 @media (max-width:820px) and (max-aspect-ratio:5/4){#vorhPill{left:12px;right:12px;bottom:78px;max-width:none;justify-content:space-between}}
-@media (max-width:820px) and (max-aspect-ratio:5/4){body.watch #watchPill{top:auto;bottom:20px;right:50%;transform:translateX(50%)}body.watch #watchPill button,body.watch #watchPill span{height:44px}body.watch #czNav{top:10px;right:12px}}
+@media (max-width:820px) and (max-aspect-ratio:5/4){body.watch aside{display:none}body.watch #czNav,body.watch #czNav2{right:12px}}
 /* Bücher-Übersicht & Bauen-Einstieg */
 .bauBtn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--frame);background:var(--tg);color:var(--ink);font-weight:800;font-size:14px;text-align:left;box-shadow:2px 2px 0 var(--sh)}
 .bauBtn small{display:block;font-size:12px;font-weight:600;color:var(--mute)}
@@ -677,7 +655,6 @@ body.watch #watchPill{display:flex}
  /* Stufenleiste: immer ganz unten, in jeder Stufe und auch bei zugeklappter Leiste */
  #app{grid-template-rows:minmax(0,1fr) auto auto}
  #app>.asHead{grid-column:1;padding:6px 12px calc(6px + env(safe-area-inset-bottom));background:var(--panel);border-top:1.5px solid var(--line);position:relative;z-index:4}
- body.watch #watchPill{display:none}
  body.sheetMin #sheetTog{padding-bottom:0}
  body.platzwahl aside,body.platzwahl #coach,body.platzwahl #schnell,body.platzwahl #czTools,body.platzwahl #czKorb,body.platzwahl #czVogel,body.platzwahl #bubble,body.platzwahl .bedLbl{display:none!important}
  body.platzwahl #placeBar{left:0;right:0;bottom:0;transform:none;max-width:none;border-width:1.5px 0 0;border-radius:20px 20px 0 0;box-shadow:none}
@@ -686,7 +663,6 @@ body.watch #watchPill{display:flex}
  #objMenu .omHead,#objMenu p,#objMenu .omSec,#objMenu .need{grid-column:1/-1}#objMenu .omHead{padding:12px 0 2px}#objMenu .omHead b{font-size:18px}#objMenu p{font-size:14px}#objMenu .omX{width:44px;height:44px;border-radius:22px}#objMenu .omB{border-radius:22px;line-height:1.2}
  body.menue #schnell,body.menue #zentr,body.menue #bubble,body.menue #czTools,body.menue #pausePill,body.platzwahl #zentr{display:none!important}
  #zentr{left:auto;right:12px;bottom:14px;transform:none;width:54px;height:54px;border-radius:27px;padding:0;justify-content:center;font-size:0;gap:0}#zentr svg{width:24px;height:24px}
- .top #dateLine:not(:empty){background:color-mix(in srgb,var(--panel) 88%,transparent);border-radius:10px;padding:4px 9px;text-shadow:none;width:max-content}#stage.eve .top #dateLine{background:none}
  .czTreeAdd{min-height:44px;flex:none}
  .dekoCard{flex-wrap:wrap;row-gap:8px}.dekoCard>div{flex:1 1 55%}.dekoCard>.btn{margin-left:auto}
 }
@@ -702,11 +678,12 @@ body.watch .bedLbl.still{opacity:0}
 #stage.eve #schnell,#stage.eve #czTools,#stage.eve #bubble{display:none!important}
 @media (max-width:820px) and (max-aspect-ratio:5/4){#eveBtn{bottom:92px}}
 /* Karte offen: Meldungen decken sie nicht zu */
-body:has(#away[open]) #toast:not(.oben){bottom:22px}
+/* Karte in der Seitenleiste: steht im Fluss über den Aufgaben */
+aside>dialog#away[open]{position:static;inset:auto;flex:none;width:auto;max-width:none;margin:12px 14px 2px;box-shadow:3px 3px 0 var(--sh)}aside>#away .in{max-height:min(46vh,420px);padding:14px 16px}
 /* Ort: Knopf unter dem Gartennamen, in jeder Stufe an derselben Stelle; öffnet die Weltkarte */
 #weltBtn{pointer-events:auto;height:44px;border-radius:22px;border:1.5px solid var(--frame);background:var(--panel);color:var(--ink);font-weight:800;font-size:17px;padding:0 12px 0 10px;display:inline-flex;align-items:center;gap:8px;box-shadow:2px 2px 0 var(--sh);max-width:min(420px,calc(100vw - 32px));white-space:nowrap;position:relative}
 #weltBtn svg{width:19px;height:19px;flex:none}#weltBtn span{overflow:hidden;text-overflow:ellipsis}#weltBtn .pf{width:14px;height:14px;opacity:.6}#weltBtn::after{content:"";position:absolute;inset:-4px 0}
-body:not(.imGarten) #weltBtn,body.guiding #weltBtn{display:none}body.imGarten #crumbs{display:none}body.imGarten #title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body:not(.imGarten) #weltBtn,body.guiding #weltBtn{display:none}body.imGarten #title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* Runde Knöpfe im Garten: alle in einer Form */
 #schnell button{border-radius:27px}
 input[type=range]{accent-color:var(--ok)}
@@ -718,7 +695,6 @@ input[type=range]{accent-color:var(--ok)}
 <canvas id="gl" aria-label="Frei drehbare isometrische 3D-Ansicht des Gartens. Ziehen dreht, Mausrad zoomt, Beet antippen geht hinein, Doppelklick geht nah an eine Pflanze."></canvas>
 <div class="top">
 <button id="backG" hidden>‹ Garten</button>
-<nav class="crumbs" id="crumbs" aria-label="Zoomstufe"></nav>
 <h1 id="title">Unser Garten</h1>
 <div class="sub" id="dateLine"></div>
 <button id="weltBtn" aria-label="Weltkarte & Gärten" title="Weltkarte & Gärten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg><span id="ortN"></span><svg class="pf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
@@ -735,22 +711,11 @@ input[type=range]{accent-color:var(--ok)}
 </div>
 </div>
 <div id="cubeBox">
-<button id="cubeMobTog" aria-expanded="false" aria-label="Kamera-Ansichten öffnen">Kamera</button>
 <canvas id="cube" aria-label="Ansichtswürfel: Seite, Kante oder Ecke anklicken, um dorthin zu drehen"></canvas>
-<div class="cubeBtns">
-<button id="rotL" aria-label="90 Grad nach links drehen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a8 8 0 1 1 1 7"/><path d="M4 4v5h5"/></svg></button>
-<button id="vTop" aria-label="Draufsicht">Oben</button>
-<button id="rotR" aria-label="90 Grad nach rechts drehen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 9a8 8 0 1 0-1 7"/><path d="M20 4v5h-5"/></svg></button>
-<button id="vIso" aria-label="Isometrische Ansicht">Iso</button>
-<button id="snap" aria-pressed="true" aria-label="Einrasten an 45-Grad-Schritten und Draufsicht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 3v8a6 6 0 0 0 12 0V3"/><path d="M6 7h4M14 7h4"/></svg></button>
-<button id="vFit" aria-label="Einpassen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-</div>
 <div id="angle">45° · 30°</div>
 </div>
 <div id="czNav"><button id="czL" aria-label="Um 90 Grad nach links drehen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a8 8 0 1 1 1 7"/><path d="M4 4v5h5"/></svg></button><button id="czHome" aria-label="Ganzer Garten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M6 10v10h12V10"/></svg></button><button id="czR" aria-label="Um 90 Grad nach rechts drehen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 9a8 8 0 1 0-1 7"/><path d="M20 4v5h-5"/></svg></button><button id="czViewTog" aria-expanded="false" aria-label="Ansicht, Folgen, Klang und Abend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
-<div id="czNav2"><button id="czFollow" aria-pressed="false" aria-label="Kamera folgt der Figur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Folgen</span></button><button id="czSnd" aria-pressed="false" aria-expanded="false" aria-label="Musik und Geräusche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Klang</span></button><button id="czEve" aria-pressed="false" aria-label="Abend im Garten ansehen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span>Abend</span></button></div>
-<div id="czSndPop" hidden><label class="sndRow"><input type="checkbox" id="sndMusic"><b>Musik</b></label><input type="range" id="volM" min="0" max="1" step="0.05" aria-label="Lautstärke Musik"><label class="sndRow"><input type="checkbox" id="sndAmb"><b>Geräusche</b><small>Vögel, Katze, Hummeln, Arbeit</small></label><input type="range" id="volS" min="0" max="1" step="0.05" aria-label="Lautstärke Geräusche"></div>
-<div id="watchPill" role="group" aria-label="Zuschauen-Modus"><span aria-current="true">Zuschauen</span><button data-wm="hilf">Mithilfe</button><button data-wm="cozy">Gärtnern</button><button data-wm="plan">Planen</button></div>
+<div id="czNav2"><button id="vTop" class="nurPlan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="1.500"/><path d="M12 9v6M9 12h6"/></svg>Von oben</button><button id="vIso" class="nurPlan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l8 4.500v7L12 20l-8-4.500v-7z"/><path d="M4 8.500l8 4.500 8-4.500M12 13v7"/></svg>Schräg</button><button id="snap" class="nurPlan" aria-pressed="true" aria-label="Einrasten an 45-Grad-Schritten und Draufsicht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 3v8a6 6 0 0 0 12 0V3"/><path d="M6 7h4M14 7h4"/></svg>Einrasten</button><button id="czFollow" class="nurSpiel" aria-pressed="false" aria-label="Kamera folgt der Figur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Folgen</span></button><button id="czEve" class="nurSpiel" aria-pressed="false" aria-label="Abend im Garten ansehen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span>Abend</span></button><button id="czSnd" aria-pressed="false" aria-expanded="false" aria-label="Musik und Geräusche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Klang</span></button><div id="czSndPop" hidden><label class="sndRow"><input type="checkbox" id="sndMusic"><b>Musik</b></label><input type="range" id="volM" min="0" max="1" step="0.05" aria-label="Lautstärke Musik"><label class="sndRow"><input type="checkbox" id="sndAmb"><b>Geräusche</b><small>Vögel, Katze, Hummeln, Arbeit</small></label><input type="range" id="volS" min="0" max="1" step="0.05" aria-label="Lautstärke Geräusche"></div></div>
 <div id="tag"></div>
 <div id="bubble" hidden aria-live="polite"></div>
 <div id="czTools" role="group" aria-label="Werkzeuge: auf ein Beet ziehen oder antippen und dann ein Beet wählen"><button data-tool="water" aria-pressed="false" aria-label="Gießkanne: ein Beet gießen"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 13h14v11a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" fill="#5f8790"/><path d="M19.5 16.5l7.5-6.5 1.6 1.6-7.4 8.4z" fill="#4f7780"/><path d="M9 13a4 4 0 0 1 8 0" stroke="#3f5f68" stroke-width="2" fill="none"/><path d="M28.5 8.5l2.2-1.2M29 11.4l2.4.4M27 6.6l1-2.2" stroke="#3f7fae" stroke-width="1.6" stroke-linecap="round"/></svg></button><button data-tool="comp" aria-pressed="false" aria-label="Kompost: ein Beet düngen"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2.500 27c2-8 6.500-12 12-12s10 4 12 12z" fill="#5a4026"/><path d="M8 23.500l2.500-1.500M13 19l2.800.8M17 24l2.500-1.700M11.500 25.500h2" stroke="#a5763a" stroke-width="1.700" stroke-linecap="round"/><path d="M15 17.500c-1.800-.4-2.800-1.600-2.800-3.400 1.900.2 2.900 1.400 2.800 3.400z" fill="#4f8a3a"/><path d="M27.500 3.500L21.500 14" stroke="#a5763a" stroke-width="2.200" stroke-linecap="round"/><path d="M18.300 12.200l6.300 3.600M18.300 12.200l-3 5.200M21.500 14l-3 5.200M24.600 15.800l-3 5.200" stroke="#4b5a61" stroke-width="1.700" stroke-linecap="round"/></svg></button></div>
@@ -4776,7 +4741,11 @@ REGDEF.jp = (S) => ({
       hat: 'sugegasa', extra: 'halstuch'
     }
   },
-  intro: 'ようこそ！ Willkommen in Tōhoku (東北). Dein kleiner Garten (katei saien) liegt zwischen Bambus und Zedernbergen — mit schneereichen Wintern, Tsuyu-Regenzeit, Kaki, Yuzu, Ume und einer warmen Tee-Pause.',
+  intro: [
+    ['Willkommen in Tōhoku', 'Dein kleiner Hausgarten (Katei Saien) liegt zwischen Bambus und Zedernbergen im Norden der Hauptinsel.'],
+    ['Regenzeit im Frühsommer', 'Im Juni und Juli kommt der Tsuyu, dann regnet es viel. Tomaten danken dir ein Regendach, sonst droht die Krautfäule.'],
+    ['Viel Schnee im Winter', 'Der Garten ruht dann unter dem Schnee. Zeit für eine Teepause auf der Veranda.']
+  ],
   // Regionale Pause (A5): Onigiri, getrocknete Kaki (Hoshigaki) und grüner Tee
   pause: {
     n: 'Tee-Pause', kopf: 'Tee trinken', ort: ['bank', 'stuhl', 'werkbank', 'schwelle', 'rasenrand'], heiss: ['baum', 'schwelle'], regen: ['werkbank', 'schwelle'], schatten: 25, dauer: [24, 46],
@@ -5213,7 +5182,11 @@ REGDEF.lig = (S) => ({
   ] },
   // Seltener Besuch, der Beete umgräbt (41-schaeden.js, 67b-wildschwein.js)
   wild: { k: 'cinghiale', n: 'Wildschwein (Cinghiale)', t: 'Kommt in manchen Nächten aus der Macchia, vor allem im Herbst, und bricht Beete nach Wurzeln und Larven auf.' },
-  intro: 'Benvenuto in Ligurien! Dein Orto liegt auf einer Steinterrasse (fascia) über dem Meer. Im Sommer ist das Wasser der Zisterne knapp — mulche gut und gieße sparsam.',
+  intro: [
+    ['Willkommen in Ligurien', 'Dein Orto liegt auf einer Steinterrasse, der Fascia, hoch über dem Meer. Trockenmauern halten den Boden fest.'],
+    ['Wasser ist knapp', 'Im Sommer regnet es oft wochenlang kaum, und die Zisterne wird leer. Gieße sparsam und decke den Boden mit Mulch ab.'],
+    ['Milder Winter', 'Frost ist selten. Olivenbaum, Rosmarin und Artischocken bleiben das ganze Jahr draußen.']
+  ],
   // Wildtiere der ligurischen Terrassen (Mauereidechse an der Trockenmauer, Riccio/Igel, Sommer-Zikaden)
   fauna: {
     schnecke: { k: 'igel', n: 'Riccio (Igel)', pl: 'Igel', a: 'Ein', d: 'Der', t: 'Der Igel (riccio) streift nachts unter der Trockenmauer und den Oliven herum und frisst Schnecken.' },
@@ -5684,8 +5657,8 @@ REGIONS.sued = {
       { k: 'sprenkler', n: 'Sprenkler', foerder: 'strom', eff: 1.17, quellen: ['tonne', 'hahn'], blatt: true }
     ]
   },
-  // intro: kurzer eigener Einstieg einer späteren Region (Text oder Schritte); in Süddeutschland leer, hier läuft das Tutorial (85j-tutorial.js). Ligurien und Japan füllen es erst mit ihrem Paket.
-  intro: '',
+  // intro: Einstieg beim ersten Besuch, drei Schritte [Titel, Text]; hier leer, weil das Tutorial (85j-tutorial.js) der Einstieg ist
+  intro: [],
   // ---- Pause (A5, Etappe 1b): Vesper. Mechanik in 91b-rast.js und 64-figur.js (Haltung sit), Inhalt hier ----
   // essen und trinken: Schlüssel der Bilder (RASTDRAW in 91-leben.js); orte: Pausenplätze in Reihenfolge der Vorliebe ('werkbank' nur mit
   // gebauter Werkbank), 'bank' und 'stuhl' sind Platzhalter für A3 und werden erst von einem Deko-Katalog belegt; 'mauer' gibt es nur mit
@@ -14107,11 +14080,8 @@ cubeC.addEventListener('click', (e) => {
   if (to.el === 90 && to.az === undefined) to.az = near(st.az, 90, 0);
   animTo(to); scheduleThumbs(500);
 });
-$('#rotL').onclick = () => { animTo({ az: near(st.az, 45, 0) - 90 }); scheduleThumbs(500); };
-$('#rotR').onclick = () => { animTo({ az: near(st.az, 45, 0) + 90 }); scheduleThumbs(500); };
 $('#vTop').onclick = () => animTo({ el: 90, az: near(st.az, 90, 0) });
 $('#vIso').onclick = () => { animTo({ el: 30, az: near(st.az - 45, 90, 0) + 45 }); scheduleThumbs(500); };
-$('#vFit').onclick = () => (st.lvl === 'garden' ? goGarden() : focusBed(st.bed));
 $('#snap').onclick = (e) => { st.snap = !st.snap; e.currentTarget.setAttribute('aria-pressed', st.snap); };
 // ---------- Stufen: Zuschauen, Mithilfe, Gärtnern, Planen (docs/archiv/roadmap-bis-v0.45.md, D1 und F7 #27) ----------
 // Eine Achse „wie viel will ich steuern“. Die Stufe ist reine Ansicht und Bedienung, nie Modelldaten.
@@ -14365,28 +14335,21 @@ const setLegend = () => {
 $('#mClose').onclick = () => (st.close ? unfocus() : focusCell(st.sel));
 $('#sunR').oninput = (e) => { st.hour = +e.target.value; const h = Math.floor(st.hour), m = Math.round((st.hour - h) * 60); $('#sunT').textContent = h + ':' + String(m).padStart(2, '0'); refresh(); };
 // ---------- Titel ----------
-let lastCrumbs = '';
 const esc = (t) => String(t).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 const pct = (v) => Math.round(v * 100) + ' %';
 const ok = (t) => ' <em style="font-style:normal;font-weight:800;white-space:nowrap;color:' + EVC[t] + '">Beleglage: ' + t + '</em>';
 const updTitle = () => {
-  const b = BEDS[st.bed], c = cells[st.sel], p = phaseOf(c, st.day);
-  let h = '<button data-go="garden">Garten</button>';
-  if (st.lvl !== 'garden') h += '<i>›</i><button data-go="bed">Beet ' + b.id + '</button>';
-  if (st.lvl === 'plant') h += '<i>›</i><span>' + (p ? nmK(p.k) : c.mulch ? 'Mulch' : 'frei') + '</span>';
-  const tr = st.lvl === 'garden' ? treeSel() : null; if (tr) h += '<i>›</i><span>' + esc(treeShort(tr)) + '</span>';
-  if (h !== lastCrumbs) { $('#crumbs').innerHTML = h; lastCrumbs = h; }
+  const b = BEDS[st.bed], tr = st.lvl === 'garden' ? treeSel() : null;
   // deutlicher Weg zurück: in jeder herangezoomten Ansicht und bei einem gewählten Baum
-  $('#backG').hidden = st.lvl === 'garden' && !tr;
+  $('#backG').hidden = st.lvl === 'garden' && !tr; $('#backG').textContent = st.lvl === 'plant' ? '‹ Beet' : '‹ Garten';
   $('#title').textContent = tr ? treeName(tr) : st.lvl === 'garden' ? (GARD.name || 'Unser Garten') : b.name;
   // im Garten ist der Name selbst der Knopf zur Weltkarte
   const gn = GARD.name || 'Unser Garten'; $('#ortN').textContent = gn; $('#weltBtn').setAttribute('aria-label', gn + ': Weltkarte & Gärten'); document.body.classList.toggle('imGarten', st.lvl === 'garden' && !tr);
   updDate(); layoutBars();
 };
-$('#backG').onclick = () => goGarden();
+$('#backG').onclick = () => (st.lvl === 'plant' ? focusBed(st.bed) : goGarden());
 // Esc: erst Samentüten oder Samentüte weglegen, dann zurück zum Garten
 addEventListener('keydown', (e) => { if (e.key !== 'Escape' || dlg.open || tourI >= 0 || /INPUT|SELECT|TEXTAREA/.test((document.activeElement || {}).tagName)) return; if (objAt) objClose(); else if (treePlace) treePlaceEnd(); else if (czPick) { czPick = false; renderPanel(); } else if (st.brush) { st.brush = null; updBrushBar(); renderPanel(); } else if (st.lvl !== 'garden' || treeSel()) goGarden(); });
-$('#crumbs').addEventListener('click', (e) => { const g = e.target.closest('button'); if (!g) return; if (g.dataset.go === 'garden') goGarden(); else focusBed(st.bed); });
 const fmtDeg = (v) => String(Math.round(v)).replace('-', '−');
 const wxWord = (r, tx) => (tx < 2 ? 'Schnee' : 'Regen');
 const updDate = () => {
@@ -14496,6 +14459,8 @@ const planBooksHtml = (d) => {
     + '</div>'
     + '<div class="btnrow"><button class="btn ghost" data-act="coll">Samentüten und Ziele</button></div>';
 };
+// Wo eine Aufgabe zu tun ist: Fensterbank, Baum, Beete oder Garten
+const aufgWo = (t) => (t.pre ? 'Fensterbank' : t.tr && treeById(t.tr) ? treeShort(treeById(t.tr)) : t.bs && t.bs.length > 1 ? 'Beet ' + t.bs.join(', ') : t.b < 0 ? 'Garten' : 'Beet ' + BEDS[t.b].id);
 const renderGarden = (d) => {
   const tb = st.sideTab || 'heute';
   let h = '<div class="kicker">' + season(d) + ' ' + st.year + ' · ' + BEDS.length + ' Beete · ' + AREA.toFixed(1).replace('.', ',') + ' m²</div>';
@@ -14532,7 +14497,7 @@ const renderGarden = (d) => {
   }
   // Tab „Heute“ (Standard): Aufgaben + Wetterbericht + Jahresabschluss
   const tasks = tasksAt(d);
-  h += '<h3>Aufgaben diese Woche</h3>' + (tasks.length ? '<ul class="tasks">' + tasks.map((t) => '<li' + (t.done ? ' class="done"' : '') + '><button class="tick" data-act="taskDone" data-k="' + esc(t.key) + '" data-t="' + esc(t.t) + '" data-b="' + (t.bs ? t.bs.join(',') : t.b >= 0 && BEDS[t.b] ? BEDS[t.b].id : '') + '" data-a="' + (t.act || '') + '" data-tr="' + (t.tr || '') + '" aria-pressed="' + t.done + '" aria-label="' + (t.done ? 'Erledigt, zurücknehmen: ' : 'Als erledigt abhaken: ') + esc(t.t) + '"></button><span style="flex:1' + (t.n && !t.done ? ';color:var(--acc-ink);font-weight:700' : '') + '">' + t.t + '</span><em>' + (t.pre ? 'Fensterbank' : t.tr && treeById(t.tr) ? treeShort(treeById(t.tr)) : t.bs && t.bs.length > 1 ? 'Beet ' + t.bs.join(', ') : t.b < 0 ? 'Garten' : 'Beet ' + BEDS[t.b].id) + '</em></li>').join('') + '</ul>' : '<div class="note">Nichts Dringendes. Zeit für eine Tasse Tee im Garten.</div>');
+  h += '<h3>Aufgaben diese Woche</h3>' + (tasks.length ? '<ul class="tasks">' + tasks.map((t) => '<li' + (t.done ? ' class="done"' : '') + '><span class="czIco">' + moodSVG(czTaskOf(t).icon, 30) + '</span><div><span>' + t.t + '</span><small>' + (t.n && !t.done ? '<b class="eilt">eilt</b> · ' : '') + esc(aufgWo(t)) + (t.e != null && t.e < 366 && t.e >= d ? ' · bis ' + fmt(t.e) : '') + '</small></div><button class="tick" data-act="taskDone" data-k="' + esc(t.key) + '" data-t="' + esc(t.t) + '" data-b="' + (t.bs ? t.bs.join(',') : t.b >= 0 && BEDS[t.b] ? BEDS[t.b].id : '') + '" data-a="' + (t.act || '') + '" data-tr="' + (t.tr || '') + '" aria-pressed="' + t.done + '" aria-label="' + (t.done ? 'Erledigt, zurücknehmen: ' : 'Als erledigt abhaken: ') + esc(t.t) + '"></button></li>').join('') + '</ul>' : '<div class="note">Nichts Dringendes. Zeit für eine Tasse Tee im Garten.</div>');
   // Dieselben Handgriffe wie in Gärtnern (B3): die Stufen unterscheiden sich in der Tiefe, nicht darin, was geht
   h += '<div class="btnrow"><button class="btn ghost" data-act="czRund"' + (rgList(d).length ? '' : ' disabled') + '>Rundgang</button><button class="btn ghost" data-act="czWish">Wünsche</button>' + (hasLawn() ? '<button class="btn ghost" data-act="czMow">' + WTXT().tun + '</button>' : '') + '</div>';
   h += fcStrip(d);
@@ -15805,7 +15770,7 @@ $('#czBar').addEventListener('keydown', (e) => { const k = { ArrowRight: 1, Arro
 document.querySelectorAll('.tempo button').forEach((b) => { b.onclick = (e) => { if (b.dataset.skip) { const wk = e.shiftKey; if (czSkip && (!wk || !!czSkip.until)) czSkipStop(); else czSkipStart(wk); return; } czSkip = null; holdSp = null; setSpeed(+b.dataset.s); }; });
 // ---------- Kamera und Umschalten ----------
 const isoAz = (a) => near(a - 45, 90, 0) + 45;
-const cozyRot = (dir) => { animTo({ az: isoAz(st.az) + 90 * dir, el: 30 }, 520); scheduleThumbs(600); };
+const cozyRot = (dir) => { if (!isCozy()) { animTo({ az: near(st.az, 45, 0) + 90 * dir }); scheduleThumbs(500); return; } animTo({ az: isoAz(st.az) + 90 * dir, el: 30 }, 520); scheduleThumbs(600); };
 const cozyEnter = () => {
   Object.keys(MODES).forEach((k) => { if (st[k]) setMode(k, false); });
   st.pl = null; st.gedit = false; st.brush = null; updBrushBar(); czPick = false;
@@ -15817,7 +15782,7 @@ const cozyEnter = () => {
   // neue Spielende bekommen eine zufällige Figur (mit regionaler Standardkleidung, falls vorhanden)
   if (!st.chr) { st.chr = sanChr(chrRandom(null, true)); st.chrAuto = 1; save(); }
 };
-const cozyLeave = () => { layoutBars(); };
+const cozyLeave = () => { layoutBars(); scheduleThumbs(120); };
 $('#czL').onclick = () => cozyRot(-1); $('#czR').onclick = () => cozyRot(1);
 $('#czHome').onclick = () => goGarden();
 document.querySelectorAll('#modeSeg button').forEach((b) => { b.onclick = () => setStufe(b.dataset.m); });
@@ -16323,6 +16288,7 @@ const chrRandom = (name, keepDef) => {
 // nach der ersten Arbeit (oder am Ende der Anleitung) einmal fragen; eine Meldung mit Knopf wird nicht verdrängt
 const chrOffer = () => {
   if (!st.chrAuto || !isCozy() || st.tut != null) return;
+  if (introI >= 0 || karteEl.open) { setTimeout(chrOffer, 3000); return; } // eins nach dem anderen
   const el = $('#toast'); if (dlg.open || (el.classList.contains('on') && el.classList.contains('act'))) { setTimeout(chrOffer, 3000); return; }
   st.chrAuto = 0; save(); toast('Deine Figur hilft dir im Garten. Willst du ihr Aussehen ändern?', () => chrEdit(false), 'Anpassen', 9000);
 };
@@ -17751,7 +17717,7 @@ const TUT = [
     x: () => (tutFresh() ? 'Tippe auf ein Beet, dann auf ein freies Feld und auf „Säen und pflanzen“. Such dir eine Samentüte aus.'
       : 'Tippe auf ein Beet. Such ein Feld, das frei oder abgeerntet ist, und tippe auf „Säen und pflanzen“. Ist alles belegt, räum ein Feld mit „Abräumen“ frei.'), done: (b, n) => n.s > b.s || n.f > b.f },
   { k: 'giessen', t: 'Gießen', x: () => 'Pflanzen brauchen Wasser. Tippe in einem Beet mit Pflanzen auf „Gießen“. Deine Figur holt die Kanne.', done: (b, n) => n.w > b.w },
-  { k: 'wetter', t: 'Wetter lesen', x: () => 'Oben stehen Tag, Wärme und Regen. Heiß und trocken heißt gießen. Nach Regen darf die Kanne stehen bleiben.', ok: true },
+  { k: 'wetter', t: 'Wetter lesen', x: () => 'Oben stehen Tag, Wärme und Regen. Heiß und trocken heißt gießen. Nach Regen darf die Kanne stehen bleiben.', ok: true, garten: true },
   { k: 'rast', get t() { return (REG.pause && REG.pause.kopf) || 'Pause machen'; }, x: () => 'Tippe im Garten auf deine Figur und dann auf „' + ((REG.pause && REG.pause.kopf) || 'Pause machen') + '“. Gärtnern darf gemütlich sein.', done: (b, n) => n.r, alt: true, garten: true },
   { k: 'ernten', t: 'Ernten', x: () => 'Reifes erntest du im Beet oder bei den Aufgaben. Noch nichts reif? Unter „Zeit“ lässt „Vorspulen“ die Tage laufen.', done: (b, n) => n.h > b.h },
   { k: 'kompost', t: 'Kompost', x: () => 'Kompost macht den Boden satt. Tippe im Beet auf „Düngen“ oder setze unter „Garten“ den Haufen um. Ist der Haufen noch nicht reif, geht es mit „Weiter“.', done: (b, n) => n.c > b.c, alt: true },
@@ -17760,11 +17726,19 @@ const TUT = [
 ];
 // Stand bei Schritt i: alle Kennungen bis dahin sind frei
 const tutAt = (i, v) => (v === 'fresh' ? { i, fr: TUT.slice(0, i + 1).map((s) => s.k), v } : { i, fr: TUT.slice(0, i + 1).map((s) => s.k) });
+// Kurzer Einstieg je Region (I6): beim ersten Besuch drei Schritte zu dem, was hier anders ist. Er steht im selben Kasten wie das Tutorial und kommt davor, nie daneben.
+let introI = -1;
+const introWeiter = (ende) => { introI = ende || introI + 1 >= REG.intro.length ? -1 : introI + 1; tutTxt = ''; tutShow(); layoutBars(); };
 const tutFresh = () => !!(st.tut && st.tut.v === 'fresh');
 let tutB = null, tutTxt = '';
 const tutShow = () => {
-  const el = $('#coach'), on = st.tut != null && isCozy(), S = on && TUT[st.tut.i];
-  el.hidden = !on; document.body.classList.toggle('guiding', on); document.body.classList.remove('gsow');
+  const el = $('#coach'), neu = introI >= 0, on = neu || (st.tut != null && isCozy()), S = on && !neu && TUT[st.tut.i];
+  el.hidden = !on; document.body.classList.toggle('guiding', on); document.body.classList.remove('gsow'); document.body.classList.toggle('gwetter', !!S && S.k === 'wetter');
+  if (neu) {
+    const [t, x] = REG.intro[introI], txt = 'neu|' + introI; if (txt === tutTxt) return; tutTxt = txt;
+    el.innerHTML = '<span>Neu hier: ' + esc(REG.n) + ' · ' + (introI + 1) + ' von ' + REG.intro.length + '</span><b>' + esc(t) + '</b><p>' + esc(x) + '</p><div class="coachB"><button id="coachOk">' + (introI + 1 < REG.intro.length ? 'Weiter' : 'Los geht’s') + '</button><button id="coachX">Überspringen</button></div>';
+    $('#coachOk').onclick = () => introWeiter(); $('#coachX').onclick = () => introWeiter(true); return;
+  }
   if (!on) { tutTxt = ''; return; }
   const txt = S.t + '|' + S.x() + '|' + st.tut.i; if (txt === tutTxt) return; tutTxt = txt;
   el.innerHTML = '<span>Tutorial · ' + (st.tut.i + 1) + ' von ' + TUT.length + '</span><b>' + esc(S.t) + '</b><p>' + esc(S.x()) + '</p><div class="coachB">' + (S.ok || S.alt ? '<button id="coachOk">' + (S.ok ? 'Verstanden' : 'Weiter') + '</button>' : '') + '<button id="coachX">Überspringen</button></div>';
@@ -17824,12 +17798,12 @@ const tutBegin = (fresh) => {
 };
 // Einmalige Regionsbegrüßung (REG.intro), falls noch nicht gesehen
 const regIntroMaybe = () => {
-  if (!REG || !REG.intro || !store) return;
+  if (!REG || !(REG.intro || []).length || !store) return;
   const key = 'wachstum-intro-' + (typeof REGK !== 'undefined' ? REGK : 'sued');
   try { if (store.getItem(key)) return; store.setItem(key, '1'); } catch (e) { return; }
   const zeig = () => {
     if (dlg.open || tourI >= 0) { setTimeout(zeig, 800); return; }
-    karte('<div class="kicker">' + esc(REG.n || 'Neue Region') + '</div><h2 id="awayT">' + esc(REG.gardenName || REG.n || 'Willkommen') + '</h2><p>' + esc(REG.intro) + '</p>', null, null, 45000);
+    introI = 0; tutTxt = ''; tutShow(); layoutBars();
   };
   setTimeout(zeig, 900);
 };
@@ -19348,18 +19322,23 @@ dlg.addEventListener('click', (e) => { if (e.target === dlg || (e.target.closest
 // ms: schließt sich nach dieser Zeit allein, außer jemand liest gerade darin (Maus darüber, angetippt oder mit Tab angesteuert)
 const karteEl = $('#away'); let karteClose = null, karteT = 0;
 const karteZu = () => karteEl.close();
+// Am Rechner steht die Karte in der Seitenleiste über den Aufgaben, so bleibt der Garten frei; am Handy und beim Zuschauen über dem Garten
+const karteOrt = () => { const leiste = !mq.matches && !st.watch, wo = leiste ? aside : document.body; if (karteEl.parentNode !== wo) { if (leiste) aside.insertBefore(karteEl, $('#secPlant')); else wo.appendChild(karteEl); } };
 const karte = (html, bind, onClose, ms) => {
   clearTimeout(karteT); { const f = karteClose; karteClose = null; if (f) f(); }
-  $('#awayIn').innerHTML = html; dlgHead($('#awayIn')); karteClose = onClose || null; if (bind) bind($('#awayIn')); if (!karteEl.open) karteEl.show(); $('#awayIn').scrollTop = 0; toastLage(); // eine Meldung, die schon steht, macht der Karte Platz
+  $('#awayIn').innerHTML = html; dlgHead($('#awayIn')); karteClose = onClose || null; if (bind) bind($('#awayIn')); if (!karteEl.open) { karteOrt(); karteEl.show(); } $('#awayIn').scrollTop = 0; toastLage(); // eine Meldung, die schon steht, macht der Karte Platz
  
   if (ms) karteT = setTimeout(karteZu, ms);
 };
 ['pointerenter', 'pointerdown'].forEach((n) => karteEl.addEventListener(n, () => clearTimeout(karteT)));
 karteEl.addEventListener('keydown', () => clearTimeout(karteT));
-karteEl.addEventListener('close', () => { if (karteEl.open) return; clearTimeout(karteT); const f = karteClose; karteClose = null; if (f) f(); });
+karteEl.addEventListener('close', () => { if (karteEl.open) return; toastLage(); clearTimeout(karteT); const f = karteClose; karteClose = null; if (f) f(); });
 karteEl.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-x="close"]')) karteZu(); });
 // Ein Tipp daneben schließt jede Karte, die nur informiert; mit einer Frage darin ([data-w]) bleibt sie, bis geantwortet ist
-addEventListener('pointerdown', (e) => { if (karteEl.open && !dlg.open && !karteEl.contains(e.target) && !karteEl.querySelector('[data-w]')) karteZu(); }, true);
+// (in der Seitenleiste erst mit dem fertigen Klick, sonst rutscht das Angetippte unter dem Finger weg)
+const karteNeben = (e) => { if (karteEl.open && !dlg.open && !karteEl.contains(e.target) && !karteEl.querySelector('[data-w]')) karteZu(); };
+addEventListener('pointerdown', (e) => { if (karteEl.parentNode !== aside) karteNeben(e); }, true);
+addEventListener('click', (e) => { if (karteEl.parentNode === aside) karteNeben(e); }, true);
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && karteEl.open && !dlg.open) karteZu(); });
 dlg.addEventListener('close', () => { if (!dlg.open) document.body.appendChild($('#toast')); }); // Meldungen liegen sonst hinter dem Fenster
 dlg.addEventListener('close', () => { if (!dlg.open) dlgZu(); });
@@ -19369,11 +19348,12 @@ dlg.addEventListener('close', () => { if (!dlg.open) dlgZu(); });
 let toastT = 0, toastUndo = false, toastAt = 0, toastHold = 0, toastQT = 0; const toastQ = [];
 const toastEnd = () => { clearTimeout(toastT); $('#toast').classList.remove('on'); toastUndo = false; toastHold = 0; if (toastQ.length) { clearTimeout(toastQT); toastQT = setTimeout(toastNext, 250); } };
 const toastLage = () => {
-  const el = $('#toast'), unten = (s) => { const b = $(s); if (!b) return 0; const r = b.getBoundingClientRect(); return r.height > 1 && getComputedStyle(b).visibility !== 'hidden' ? r.bottom : 0; };
+  const el = $('#toast'), unten = (s) => { const b = $(s); if (!b) return 0; const r = b.getBoundingClientRect(); return r.height > 1 && r.top < innerHeight / 3 && getComputedStyle(b).visibility !== 'hidden' ? r.bottom : 0; /* am Handy stehen die Ansichten unten */ };
   // Handy: Meldungen haben oben ihren festen Platz, unter Ort und Datum. Unten liegen Leiste, Menü und Knöpfe, da wären sie im Weg.
-  const oben = mq.matches && !dlg.open; el.classList.toggle('oben', oben);
-  if (oben) { el.style.bottom = ''; el.style.top = Math.round(Math.max(56, ...['#backG', '#dateLine', '#weltBtn', '#badge', '#coach', '#away'].map(unten)) + 10) + 'px'; return; }
-  el.style.top = ''; let bot = 0; ['#brushBar', '#placeBar'].forEach((s) => { const b = $(s); if (b && getComputedStyle(b).display !== 'none') { const r = b.getBoundingClientRect(); if (r.height > 1) bot = Math.max(bot, Math.round(innerHeight - r.top + 10)); } });
+  const oben = mq.matches && !dlg.open, B = dlg.open ? null : stageEl.getBoundingClientRect(); el.classList.toggle('oben', oben);
+  el.style.left = B ? Math.round(B.left + B.width / 2) + 'px' : ''; el.style.maxWidth = B ? Math.round(Math.min(B.width - 32, 560)) + 'px' : ''; // mittig über dem Garten, nie über der Seitenleiste
+  if (oben) { el.style.bottom = ''; el.style.top = Math.round(Math.max(56, ...['#backG', '#dateLine', '#weltBtn', '#badge', '#coach', '#away', '.chips'].map(unten)) + 10) + 'px'; return; }
+  el.style.top = ''; let bot = 0; ['#brushBar', '#placeBar', '#strip', '#legBar', '#sunBar', '#schnell'].forEach((s) => { const b = $(s); if (b && (s !== '#schnell' || stageEl.clientWidth < 860) && getComputedStyle(b).display !== 'none') { const r = b.getBoundingClientRect(); if (r.height > 1) bot = Math.max(bot, Math.round(innerHeight - r.top + 10)); } });
   el.style.bottom = bot ? bot + 'px' : '';
 };
 const toast = (t, fn, label, ms, vorn) => { // vorn: sofort zeigen (Antwort auf den eigenen Knopf), was wartet, kommt danach
@@ -19976,9 +19956,10 @@ const makeThumbs = () => {
   selOff = false; Object.assign(st, sv); refresh(true, false, true); applyCam(); updStrip();
 };
 const mq = matchMedia('(max-width:820px) and (max-aspect-ratio:5/4)');
+const quer = matchMedia('(max-height:500px) and (min-aspect-ratio:5/4)'); // Handy im Querformat
 const layoutBars = () => {
   const onStage = strip.parentElement === stageEl && st.strip && !isCozy();
-  strip.style.display = isCozy() ? 'none' : st.strip || mq.matches ? 'flex' : 'none';
+  strip.style.display = isCozy() ? 'none' : st.strip || mq.matches || quer.matches ? 'flex' : 'none';
   $('#brushBar').style.bottom = $('#sunBar').style.bottom = $('#legBar').style.bottom = (onStage ? strip.offsetHeight + 24 : mq.matches ? 30 : 24) + 'px';
   const chipsBot = !isCozy() && window.innerWidth <= 600;
   // Der Text oben schwebt nur über dem Garten: fester Rand statt gemessener Texthöhe, sonst rutscht der Garten mit Wetter und Datum
@@ -19986,8 +19967,8 @@ const layoutBars = () => {
   applyCam();
 };
 const kopfEl = document.querySelector('.asHead');
-const placeStrip = () => { if (mq.matches) $('#app').appendChild(kopfEl); else sheetBtn.after(kopfEl); if (mq.matches) $('#secTime').insertBefore(strip, $('.tempo')); else stageEl.appendChild(strip); layoutBars(); scheduleThumbs(120); };
-mq.addEventListener('change', placeStrip);
+const placeStrip = () => { if (mq.matches) $('#app').appendChild(kopfEl); else sheetBtn.after(kopfEl); if (mq.matches || quer.matches) $('#secTime').insertBefore(strip, $('.tempo')); else stageEl.appendChild(strip); layoutBars(); scheduleThumbs(120); };
+mq.addEventListener('change', placeStrip); quer.addEventListener('change', placeStrip);
 $('#mStrip').onclick = (e) => { st.strip = !st.strip; e.currentTarget.setAttribute('aria-pressed', st.strip); layoutBars(); if (st.strip) scheduleThumbs(50); };
 // 4-Tab-Seitenleiste (Desktop & Handy): Heute · Garten · Bücher · Zeit
 const aside = document.querySelector('aside');
@@ -20037,7 +20018,7 @@ const placeOverlay = () => {
   lbls.forEach((el) => { const b = BEDS[+el.dataset.bed]; el.classList.toggle('dim', !!(b && b.sdim)); });
   const garden = st.lvl === 'garden' && !st.roots;
   const stR = stageEl.getBoundingClientRect();
-  const avoid = [...document.querySelectorAll('.top > :not(.chips)'), ...['#cubeBox', '#czNav', '#czNav2'].map((s) => document.querySelector(s))].map((e) => { if (!e || getComputedStyle(e).display === 'none') return null; const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1 ? { l: r.left - stR.left - 6, t: r.top - stR.top - 4, r: r.right - stR.left + 6, b: r.bottom - stR.top + 6 } : null; }).filter(Boolean);
+  const avoid = [...document.querySelectorAll('.top > :not(.chips)'), ...['#cubeBox', '#czNav', '#czNav2', '#schnell', '#zentr'].map((s) => document.querySelector(s))].map((e) => { if (!e || getComputedStyle(e).display === 'none') return null; const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1 ? { l: r.left - stR.left - 6, t: r.top - stR.top - 4, r: r.right - stR.left + 6, b: r.bottom - stR.top + 6 } : null; }).filter(Boolean);
   { const ch = document.querySelector('.chips'); if (ch && getComputedStyle(ch).display !== 'none') { const r = ch.getBoundingClientRect(); if (r.width > 1 && r.height > 1) avoid.push({ l: r.left - stR.left - 6, t: r.top - stR.top - 4, r: r.right - stR.left + 6, b: r.bottom - stR.top + 6 }); } }
   const placed = [];
   lbls.forEach((el, n) => {
@@ -20052,7 +20033,8 @@ const placeOverlay = () => {
     for (const A of avoid.concat(placed)) {
       const l = cx - w / 2, r = cx + w / 2, t = top - h, bt = top;
       if (l < A.r && r > A.l && t < A.b && bt > A.t) {
-        if (A.t - 4 >= h + 8 && !placed.includes(A)) top = A.b + h + 4;
+        if (A.t > vp.h / 2 && !placed.includes(A)) top = A.t - 4; // Schnellknöpfe unten: Schild darüber
+        else if (A.t - 4 >= h + 8 && !placed.includes(A)) top = A.b + h + 4;
         else if (placed.includes(A) && A.t - 4 >= h + 8) top = A.t - 4;
         else if (A.b + h + 4 < vp.h - 40) top = A.b + h + 4;
         else cx = Math.max(w / 2 + 8, A.l - w / 2 - 4);
@@ -20209,7 +20191,7 @@ if ($('#czEve')) $('#czEve').onclick = () => { if (typeof eveSet === 'function')
 const watchSet = (on) => {
   st.watch = on; if (on) { st.follow = true; st.hilf = false; if (karteEl.open && karteEl.querySelector('[data-w]')) { karteZu(); st.wAsk = 0; } /* wer gießt, fragt das Spiel erst wieder, wenn man selbst gärtnert */ } folgeP = false; folgeBild(); navBtns(); updModeSeg(); vorhZeig(); save();
   if (st.watch && GARD.vorh && GARD.vorh.frage) { const V = GARD.vorh; V.now = V.now || V.frage; V.frage = null; vorhZeig(); }
-  if (st.watch) { if (st.lvl !== 'garden') goGarden(); followZoom(); if (st.speed === 0) setSpeed(0.05); say(sayV('th_watch'), 2600); watchT = performance.now() + 2600; toast('Zuschauen: ' + chrNow().name + ' kümmert sich allein um den Garten, sät, baut und stellt um. Oben rechts auf „Gärtnern“ oder „Planen“ tippen, um selbst weiterzumachen.'); }
+  if (st.watch) { if (st.lvl !== 'garden') goGarden(); followZoom(); if (st.speed === 0) setSpeed(0.05); say(sayV('th_watch'), 2600); watchT = performance.now() + 2600; toast('Zuschauen: ' + chrNow().name + ' kümmert sich allein um den Garten.'); }
 };
 $('#czSnd').onclick = (e) => { e.stopPropagation(); const p = $('#czSndPop'), open = p.hidden; p.hidden = !open; $('#czSnd').setAttribute('aria-expanded', open); navBtns(); };
 $('#sndMusic').onchange = (e) => { setMusic(e.target.checked); navBtns(); };
@@ -21180,7 +21162,7 @@ const grassClip = () => { if (!grassLawn) return 0; const a = absDay() - grassLa
 const TOUR = [
   ['#stage', 'Das ist dein Garten', 'Ziehen dreht und kippt die Ansicht, Mausrad oder zwei Finger zoomen. Ein Beet antippen geht hinein, doppelt tippen geht ganz nah an eine Pflanze.'],
   ['.chips', 'Ansichten', 'Wurzeln, Licht, Stickstoff, Wasser und Gesundheit färben Boden und Beete. So siehst du, wer wem Licht oder Nährstoffe wegnimmt.'],
-  ['#cubeBox', 'Ansichtswürfel', 'Wie in CAD-Programmen: Würfelseite antippen springt zur Ansicht, Pfeile drehen in 90-Grad-Schritten, Oben zeigt den Plan von oben.'],
+  ['#czNav', 'Kamera', 'Die Pfeile drehen den Garten, das Haus zeigt ihn ganz. Hinter dem Auge findest du „Von oben“ und weitere Ansichten.'],
   ['#secTime', 'Zeit', 'Das Jahresrad stellt das Datum. Die Zeit läuft im gewählten Tempo weiter, auch wenn du weg bist.', 'time'],
   ['#secPlant', 'Was zu tun ist', 'Hier stehen die Aufgaben der Woche, die Beete und die Ernte. In einem Beet planst du in drei Schritten: Fläche, Was, Wann.', 'plant'],
   ['#modeSeg', 'Vier Stufen, ein Garten', 'Zuschauen, Mithilfe, Gärtnern und Planen zeigen denselben Garten, nur mit mehr oder weniger Handarbeit. Die Rechnung dahinter ist genau dieselbe. Die Stufe gilt für alle deine Gärten.', 'plant']
@@ -21208,7 +21190,7 @@ const tourShow = () => {
     const bx = $('#tourBox'), bw = Math.min(innerHeight < 500 ? 640 : 380, innerWidth - 24); bx.style.width = bw + 'px'; bx.style.left = (innerWidth - bw) / 2 + 'px'; bx.style.top = Math.max(12, innerHeight / 2 - bx.offsetHeight / 2) + 'px'; $('#tourX button').focus(); return;
   }
   const [sel, t, txt, tb] = TL[tourI]; if (tb && mq.matches) tab(tb);
-  const el = $(sel), r = el ? el.getBoundingClientRect() : { left: 20, top: 20, width: 100, height: 60 };
+  const el = $(sel) && $(sel).offsetHeight ? $(sel) : $('#czViewTog'), r = el ? el.getBoundingClientRect() : { left: 20, top: 20, width: 100, height: 60 };
   ov.hidden = false; const hole = $('#tourHole'); hole.style.left = (r.left - 6) + 'px'; hole.style.top = (r.top - 6) + 'px'; hole.style.width = (r.width + 12) + 'px'; hole.style.height = (r.height + 12) + 'px';
   $('#tourT').textContent = t; $('#tourX').textContent = txt; $('#tourN').textContent = (tourI + 1) + ' von ' + TL.length; $('#tourNext').textContent = tourI === TL.length - 1 ? 'Los geht’s' : 'Weiter';
   const bx = $('#tourBox'), bw = Math.min(340, innerWidth - 24); bx.style.width = bw + 'px';
@@ -21273,19 +21255,13 @@ $('#mStrip').setAttribute('aria-pressed', st.strip);
 if (st.roots) setMode('roots', true); if (st.sun) setMode('sun', true); if (st.soil) setMode('soil', true); if (st.water) setMode('water', true); if (st.health) setMode('health', true);
 const setWheelMin = (on) => { st.wheelMin = on; const s = $('#secTime'), b = $('#wheelTog'); s.classList.toggle('min', on); b.setAttribute('aria-expanded', !on); b.setAttribute('aria-label', on ? 'Jahresrad zeigen' : 'Jahresrad einklappen'); layoutBars(); };
 $('#wheelTog').onclick = () => { setWheelMin(!st.wheelMin); save(); }; if (st.wheelMin) setWheelMin(true);
-// v2 Reorganisation: #czViewTog (Folgen/Klang/Abend), #cubeMobTog (Handy-Kamera), #watchPill (Zuschauen verlassen)
+// v2 Reorganisation: #czViewTog (Folgen/Klang/Abend)
 {
   const vt = $('#czViewTog'), n2 = $('#czNav2');
-  if (vt && n2) {
-    vt.onclick = (e) => { e.stopPropagation(); const open = !n2.classList.toggle('open'); vt.setAttribute('aria-expanded', String(!open)); if (open && !$('#czSndPop').hidden) { $('#czSndPop').hidden = true; $('#czSnd').setAttribute('aria-expanded', 'false'); } };
-    document.addEventListener('pointerdown', (e) => { if (n2.classList.contains('open') && !e.target.closest('#czNav2,#czViewTog,#czSndPop')) { n2.classList.remove('open'); vt.setAttribute('aria-expanded', 'false'); } });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && n2.classList.contains('open')) { n2.classList.remove('open'); vt.setAttribute('aria-expanded', 'false'); } });
-  }
-  const cm = $('#cubeMobTog'), cb = $('#cubeBox');
-  if (cm && cb) {
-    cm.onclick = (e) => { e.stopPropagation(); const on = cb.classList.toggle('open'); cm.setAttribute('aria-expanded', String(on)); cm.textContent = on ? '×' : 'Kamera'; if (on && typeof cubeSize === 'function') cubeSize(); };
-  }
-  document.querySelectorAll('#watchPill [data-wm]').forEach((b) => { b.onclick = () => { setStufe(b.dataset.wm); resize(); }; });
+  const ansicht = (auf) => { n2.classList.toggle('open', auf); document.body.classList.toggle('ansicht', auf); vt.setAttribute('aria-expanded', String(auf)); if (!auf) { $('#czSndPop').hidden = true; $('#czSnd').setAttribute('aria-expanded', 'false'); } };
+  vt.onclick = (e) => { e.stopPropagation(); ansicht(!n2.classList.contains('open')); };
+  document.addEventListener('pointerdown', (e) => { if (n2.classList.contains('open') && !e.target.closest('#czNav2,#czViewTog,.chips')) ansicht(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && n2.classList.contains('open')) ansicht(false); });
   if (typeof updTabBadge === 'function') updTabBadge();
 }
 $('#brushOff').onclick = () => { st.brush = null; updBrushBar(); renderPanel(); }; $('#placeGo').onclick = () => treePlaceGo(); $('#placeOff').onclick = () => treePlaceEnd(); $('#brushRow').onclick = () => czRow(); $('#brushAll').onclick = () => czBedAll(); $('#pausePill').onclick = () => setSpeed(st.realCal ? REALSPEED : 0.05); updBrushBar();

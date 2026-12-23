@@ -205,9 +205,6 @@ cubeC.addEventListener('click', (e) => {
   if (to.el === 90 && to.az === undefined) to.az = near(st.az, 90, 0);
   animTo(to); scheduleThumbs(500);
 });
-$('#rotL').onclick = () => { animTo({ az: near(st.az, 45, 0) - 90 }); scheduleThumbs(500); };
-$('#rotR').onclick = () => { animTo({ az: near(st.az, 45, 0) + 90 }); scheduleThumbs(500); };
 $('#vTop').onclick = () => animTo({ el: 90, az: near(st.az, 90, 0) });
 $('#vIso').onclick = () => { animTo({ el: 30, az: near(st.az - 45, 90, 0) + 45 }); scheduleThumbs(500); };
-$('#vFit').onclick = () => (st.lvl === 'garden' ? goGarden() : focusBed(st.bed));
 $('#snap').onclick = (e) => { st.snap = !st.snap; e.currentTarget.setAttribute('aria-pressed', st.snap); };

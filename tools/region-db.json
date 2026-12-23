@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "0.45.1",
-    "generatedAt": "2026-12-23T09:19:56.984Z",
+    "generatedAt": "2026-12-23T10:14:52.098Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -1060,7 +1060,7 @@
           }
         ]
       },
-      "intro": "",
+      "intro": [],
       "pause": {
         "n": "Vesper",
         "kopf": "Vesper machen",
@@ -3292,7 +3292,20 @@
           }
         ]
       },
-      "intro": "ようこそ！ Willkommen in Tōhoku (東北). Dein kleiner Garten (katei saien) liegt zwischen Bambus und Zedernbergen — mit schneereichen Wintern, Tsuyu-Regenzeit, Kaki, Yuzu, Ume und einer warmen Tee-Pause.",
+      "intro": [
+        [
+          "Willkommen in Tōhoku",
+          "Dein kleiner Hausgarten (Katei Saien) liegt zwischen Bambus und Zedernbergen im Norden der Hauptinsel."
+        ],
+        [
+          "Regenzeit im Frühsommer",
+          "Im Juni und Juli kommt der Tsuyu, dann regnet es viel. Tomaten danken dir ein Regendach, sonst droht die Krautfäule."
+        ],
+        [
+          "Viel Schnee im Winter",
+          "Der Garten ruht dann unter dem Schnee. Zeit für eine Teepause auf der Veranda."
+        ]
+      ],
       "pause": {
         "n": "Tee-Pause",
         "kopf": "Tee trinken",
@@ -6044,7 +6057,20 @@
           }
         ]
       },
-      "intro": "Benvenuto in Ligurien! Dein Orto liegt auf einer Steinterrasse (fascia) über dem Meer. Im Sommer ist das Wasser der Zisterne knapp — mulche gut und gieße sparsam.",
+      "intro": [
+        [
+          "Willkommen in Ligurien",
+          "Dein Orto liegt auf einer Steinterrasse, der Fascia, hoch über dem Meer. Trockenmauern halten den Boden fest."
+        ],
+        [
+          "Wasser ist knapp",
+          "Im Sommer regnet es oft wochenlang kaum, und die Zisterne wird leer. Gieße sparsam und decke den Boden mit Mulch ab."
+        ],
+        [
+          "Milder Winter",
+          "Frost ist selten. Olivenbaum, Rosmarin und Artischocken bleiben das ganze Jahr draußen."
+        ]
+      ],
       "pause": {
         "n": "Mokka-Pause",
         "kopf": "Mokka trinken",
@@ -14350,10 +14376,10 @@
   },
   "checks": {
     "sued": {
-      "okCount": 15,
+      "okCount": 16,
       "errCount": 0,
       "total": 16,
-      "pct": 94,
+      "pct": 100,
       "items": [
         {
           "id": "schema",
@@ -14442,8 +14468,8 @@
         {
           "id": "intro",
           "label": "intro",
-          "status": "info",
-          "detail": "Basisregion (optional)"
+          "status": "ok",
+          "detail": "vorhanden"
         },
         {
           "id": "say",

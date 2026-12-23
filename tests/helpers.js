@@ -26,8 +26,8 @@ const reiter = (page, k) => page.click('.sideTabs [data-st=' + k + ']'); // heut
 const menue = async (page, k) => { await page.click('#infoBtn'); await page.click('#dlg [data-sm=' + k + ']'); }; // „⋯“: chrEdit, darst, autoW, info …
 const bauen = async (page, titel) => { await reiter(page, 'garten'); await page.click('#secPlant [data-act=bauen]'); await page.locator('#dlg .tourPick button', { has: page.locator('b', { hasText: titel }) }).first().click(); };
 const ansicht = async (page) => { if (!(await page.locator('#czNav2').isVisible())) await page.click('#czViewTog'); }; // Folgen, Klang, Abend
-// Stufe wechseln; im Zuschauen-Modus ist die Leiste weg, dort schaltet #watchPill
-const stufe = async (page, m) => { if (await page.locator('#watchPill').isVisible()) { if (m !== 'watch') await page.click('#watchPill [data-wm=' + m + ']'); } else await page.click('#modeSeg [data-m=' + m + ']'); };
+// Stufe wechseln: der Schalter steht in allen vier Stufen an derselben Stelle
+const stufe = (page, m) => page.click('#modeSeg [data-m=' + m + ']');
 // „Rückgängig“ in der Meldung: direkt auslösen, weil die Meldung auf langsamen Rechnern schon ausgeblendet ist, bis der Klick ankommt
 const rueckgaengig = (page) => page.evaluate(() => document.querySelector('#toast button').click());
 // Wege abkürzen: die Figur steht einen halben Meter vor dem Ziel und geht nur den Rest; bis fn etwas liefert

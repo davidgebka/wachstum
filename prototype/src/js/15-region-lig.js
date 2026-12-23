@@ -192,7 +192,11 @@ REGDEF.lig = (S) => ({
   ] },
   // Seltener Besuch, der Beete umgräbt (41-schaeden.js, 67b-wildschwein.js)
   wild: { k: 'cinghiale', n: 'Wildschwein (Cinghiale)', t: 'Kommt in manchen Nächten aus der Macchia, vor allem im Herbst, und bricht Beete nach Wurzeln und Larven auf.' },
-  intro: 'Benvenuto in Ligurien! Dein Orto liegt auf einer Steinterrasse (fascia) über dem Meer. Im Sommer ist das Wasser der Zisterne knapp — mulche gut und gieße sparsam.',
+  intro: [
+    ['Willkommen in Ligurien', 'Dein Orto liegt auf einer Steinterrasse, der Fascia, hoch über dem Meer. Trockenmauern halten den Boden fest.'],
+    ['Wasser ist knapp', 'Im Sommer regnet es oft wochenlang kaum, und die Zisterne wird leer. Gieße sparsam und decke den Boden mit Mulch ab.'],
+    ['Milder Winter', 'Frost ist selten. Olivenbaum, Rosmarin und Artischocken bleiben das ganze Jahr draußen.']
+  ],
   // Wildtiere der ligurischen Terrassen (Mauereidechse an der Trockenmauer, Riccio/Igel, Sommer-Zikaden)
   fauna: {
     schnecke: { k: 'igel', n: 'Riccio (Igel)', pl: 'Igel', a: 'Ein', d: 'Der', t: 'Der Igel (riccio) streift nachts unter der Trockenmauer und den Oliven herum und frisst Schnecken.' },

@@ -11,9 +11,8 @@ test('#25 Zuschauen: hervorgehoben ist nur „Zuschauen“, die anderen Stufen s
   const errors = await open(page);
   await gaertnern(page);
   await stufe(page, 'watch');
-  await expect(page.locator('#watchPill')).toBeVisible();
-  await expect(page.locator('#watchPill [aria-current=true]')).toHaveText('Zuschauen');
-  const bg = await page.evaluate(() => [...document.querySelectorAll('#watchPill > *')].map((e) => [e.textContent, getComputedStyle(e).backgroundColor]));
+  await expect(page.locator('#modeSeg [aria-pressed=true]')).toHaveText('Zuschauen');
+  const bg = await page.evaluate(() => [...document.querySelectorAll('#modeSeg button')].map((e) => [e.textContent, getComputedStyle(e).backgroundColor]));
   const by = Object.fromEntries(bg);
   expect(by['Gärtnern']).toBe(by['Planen']);
   expect(by['Zuschauen']).not.toBe(by['Gärtnern']);
