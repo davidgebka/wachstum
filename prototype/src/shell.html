@@ -116,6 +116,7 @@ aside{background:var(--panel);border-left:1.5px solid var(--frame);display:flex;
 #coach p{margin:4px 0 8px;font-size:var(--s-text);line-height:1.35;font-weight:600}
 #coach .coachB{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 #coach #coachX{border-color:transparent;background:none;color:var(--mute);padding:0 6px;text-decoration:underline;text-underline-offset:3px}
+.tourFrage{display:block;margin:12px 0 6px;color:var(--ink);font-size:var(--s-gross)}
 #coachX i{font-style:normal}#coachX i+i{display:none}
 #figZeig{position:absolute;width:76px;height:76px;margin:-38px 0 0 -38px;padding:0;border:3px solid var(--fokus);border-radius:var(--e-rund);background:transparent;animation:coachP 1.4s ease-in-out infinite;z-index:5}
 #figZeig[hidden]{display:none}
@@ -209,6 +210,7 @@ body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
 .czQ i{width:20px;height:20px;border-radius:var(--e-rund);border:2px dashed var(--mute);flex:none}
 .czQ.done i{border:0;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 6.5' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
 .czPantry.big{margin:4px 0}
+.czQ li[data-ziel]{cursor:pointer}.czQ li[data-ziel]>div{flex:1}.czQ li[data-ziel]::after{content:"";width:7px;height:7px;margin:0 4px;flex:none;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}.czQ li[data-ziel]:has([aria-expanded=true])::after{transform:rotate(-135deg)}.czQ .zielB{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}.czQ .zielWie{margin:6px 0 0;font-size:var(--s-neben);font-weight:600;line-height:1.4}.czQ .btn{margin-top:8px}
 .czQ b{display:block;font-size:var(--s-text)}.czQ span{font-size:var(--s-neben);color:var(--mute);font-weight:600}
 .czBack{display:flex;align-items:center;gap:10px}.czBack .btn{height:38px;padding:0 12px}.czBack b{font-size:var(--s-gross)}
 .czPlant{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:var(--e-fenster);padding:12px}
@@ -398,11 +400,6 @@ h4{margin:2px 0 -2px;font-size:var(--s-text);font-weight:800}
 .seed{--c:var(--ok);border-radius:var(--e-karte);padding:8px 9px 9px;background:linear-gradient(180deg,var(--c) 0 8px,var(--soft) 8px);display:flex;flex-direction:column;gap:2px;padding-top:14px;min-height:70px}
 .seed .vnote{color:var(--ok)}.seed b{font-size:var(--s-neben)}.seed span{font-size:var(--s-klein);color:var(--mute);font-weight:600;line-height:1.3}
 .seed.no{background:repeating-linear-gradient(135deg,var(--soft) 0 6px,transparent 6px 12px);border:1.5px dashed var(--line);color:var(--mute)}
-.goals{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-.goals li{display:flex;gap:10px;align-items:flex-start;font-size:var(--s-text)}
-.goals li i{flex:none;width:26px;height:26px;border-radius:var(--e-rund);border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;color:var(--on-haupt)}
-.goals li.yes i{background:var(--ok);border-color:var(--ok)}
-.goals li div{display:flex;flex-direction:column}.goals li span{font-size:var(--s-klein);color:var(--mute)}
 .jform{display:flex;flex-direction:column;gap:8px;background:var(--soft);border-radius:var(--e-karte);padding:10px}
 .jform .fld input,.jform .fld select{background:var(--panel)}
 table.cmp{border-collapse:collapse;width:100%;font-size:var(--s-text)}
@@ -535,7 +532,7 @@ body.watch #czTools,body.watch #czKorb,body.watch #czVogel,body.watch #pausePill
 @media (max-width:700px){.wkInfoPop,.wkMinePop{position:static;width:auto;max-height:none;margin-top:8px}.wkTop{flex-wrap:wrap;align-items:center}.wkPopX{min-width:44px;min-height:44px;top:0;right:2px}}
 .wkPal{display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:var(--e-rund);border:1px solid var(--line);background:rgba(255,255,255,.4)}
 .wkPal i{width:11px;height:11px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.18)}
-.wkPin{cursor:pointer;outline:none}.wkPin .wkLbl{font-size:var(--s-kopf);font-weight:600}.wkPin.dim .wkLbl{opacity:.76;font-weight:600}.wkPin.play .wkLbl{font-weight:800}.wkPin.sel .wkLbl{font-size:27px;font-weight:800}
+.wkPin{cursor:pointer;outline:none}.wkPin .wkLbl{font-size:var(--s-kopf);font-weight:600}.wkPin.dim .wkLbl{opacity:.76;font-weight:600}.wkPin.play .wkLbl{font-weight:800}.wkPin.sel .wkLbl{font-size:27px;font-weight:800}.wkPin .wkDe{font-size:var(--s-titel);font-weight:600;opacity:.8}.wkCard b small{font-size:var(--s-neben);font-weight:600;color:var(--mute)}
 .wkPin:focus-visible circle:last-of-type{stroke-width:6px}
 .wkEra{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:var(--s-klein);color:var(--mute);margin-top:3px}
 .wkBadge,.wkTag{font-style:normal;font-size:var(--s-klein);font-weight:600;padding:3px 9px;border-radius:var(--e-rund);white-space:nowrap;border:1px solid var(--line)}

@@ -1,0 +1,50 @@
+// ---------- Ziele führen weiter (Etappe X, X8): antippen zeigt, wie man ein Ziel erreicht, und springt dorthin ----------
+// Text je Ziel und wohin der Knopf führt. Gilt für alle Regionen, darum ohne Namen aus einem Paket; tests/etappe-x.spec.js meldet ein Ziel ohne Eintrag.
+const ZIELHIN = {
+  beet: ['Zum Beet', () => { const b = BEDS.find((x) => freiesFeld(x)) || BEDS[0]; if (b) focusBed(b.n); }],
+  heute: ['Zu den Aufgaben', () => { if (st.lvl !== 'garden') goGarden(); tab('heute'); $('#secPlant').scrollTop = 0; }],
+  garten: ['In den Garten', () => { goGarden(); if (mq.matches) $('#sheetTog').click(); }],
+  natur: ['Zu „Bauen“', () => ACT.bauen('Bäume & Natur')], boden: ['Zu „Bauen“', () => ACT.bauen('Beete & Boden')], tiere: ['Zu den Nutztieren', () => (nutzAlle().length ? ACT.nutz() : ACT.bauen('Nutztiere'))],
+  rezepte: ['Zu den Rezepten', () => czColl()], tueten: ['Zu den Samentüten', () => collAll()], vogel: ['Ins Vogelbuch', () => birdBook()], wunsch: ['Wünschen', () => ACT.czWish()]
+};
+const ZW_BAUM = 'Tippe auf einen Obstbaum. Dort stehen Schneiden, Veredeln und was gerade ansteht.', ZW_VOGEL = 'Tippe Vögel im Garten an, dann kommen sie ins Vogelbuch. Ein Futterhaus lockt im Winter mehr an.', ZW_ZEIT = 'Das kommt von selbst, wenn das Gartenjahr zu Ende geht.';
+const ZIELWEG = {
+  plan: ['Öffne ein Beet, tippe auf ein freies Feld und dann auf „Säen und pflanzen“.', 'beet'],
+  folge: ['Öffne ein Feld, auf dem schon etwas wächst, und wähle, was danach kommt.', 'beet'],
+  pinsel: ['In „Planen“ ziehst du eine Kultur mit dem Pinsel über mehrere Felder.'],
+  geiz: ['Im Sommer bilden Tomaten Seitentriebe. Dann steht das Ausgeizen bei den Aufgaben.', 'heute'],
+  ernte1: ['Das braucht nur Zeit. Vorspulen hält an, sobald etwas reif ist.', 'heute'],
+  tomate: ['Pflanze im Mai Tomaten. Bis zur ersten reifen dauert es gut zwei Monate.', 'beet'],
+  kg10: ['Volle Beete, satter Boden und genug Wasser bringen mehr.', 'beet'], kg40: ['Dafür braucht es mehr Beetfläche und das ganze Jahr etwas im Boden.', 'boden'],
+  tonne: ['Gieße, solange noch Regenwasser da ist. Mit einem zweiten Behälter reicht es länger.', 'boden'], tonne2: ['Du findest sie unter „Bauen“.', 'boden'],
+  bienen: ['Gemüse, Kräuter und Blumen zählen. Säe Verschiedenes, das zur gleichen Zeit blüht.', 'beet'],
+  igel0: ['Leg unter „Bauen“ einen Laubhaufen an.', 'natur'], igel: ['Ein Laubhaufen lockt ihn an, mit etwas Geduld zieht er ein.', 'natur'],
+  dach: ['Öffne ein Feld mit Tomaten und tippe auf „Regendach“.', 'beet'], bauen: ['Ändere Beete, Wege oder die Größe des Gartens.', 'boden'],
+  wetter: ['Unter „Beete & Gartengröße bearbeiten“ kannst du das gemessene Wetter deines Standorts laden.', 'boden'], tagebuch: ['Erntest du auch im echten Garten? In „Planen“ trägst du es an der Kultur ein.'],
+  jahr2: [ZW_ZEIT], jahr4: [ZW_ZEIT], folgefrei: ['Setz in jedes Feld etwas aus einer anderen Pflanzenfamilie als im Jahr davor. Der Jahresrückblick hilft dabei.', 'beet'],
+  samen: ['Von jeder Kultur, die reif wird, bekommst du eine Tüte. Bau also Verschiedenes an.', 'tueten'], abhaken: ['Tippe bei einer Aufgabe auf den Knopf rechts.', 'heute'],
+  katze: ['Kommt eine Katze in den Garten, tippe sie an.', 'garten'], nest: ['Den Nistkasten findest du unter „Bauen“, manchmal auch bei den Aufgaben.', 'natur'], meisen: ['Häng einen Nistkasten auf. Im nächsten Frühjahr ziehen sie ein.', 'natur'],
+  korb: ['Tippe im Garten auf eine reife Pflanze oder im Beet auf „Ernten“.', 'heute'], korbT: ['Pflanze im Mai Tomaten und ernte sie, sobald sie rot sind.', 'beet'], vorrat: ['Ernte selbst, bevor etwas verdirbt. Es zählt alles, was im Korb landet.', 'heute'],
+  fleiss: ['Jeder Handgriff zählt: gießen, düngen, ernten, schneiden.', 'heute'], wunsch: ['Such dir Wunschgemüse aus, bau es an und ernte es.', 'wunsch'],
+  rezept1: ['Rezepte kommen mit deiner Ernte. Welche Zutaten sie brauchen, steht dabei.', 'rezepte'], rezepte: ['Rezepte kommen mit deiner Ernte. Welche Zutaten noch fehlen, steht dabei.', 'rezepte'],
+  baum: ['Unter „Bauen“ suchst du Sorte und Platz aus. Am besten im Herbst oder im zeitigen Frühjahr.', 'natur'], schnitt: [ZW_BAUM, 'garten'], duenn: ['Trägt ein Baum zu viel, steht im Frühsommer das Ausdünnen bei den Aufgaben.', 'heute'],
+  obst1: ['Ein Obstbaum trägt, wenn er alt genug ist und seine Blüte keinen Frost bekommt.', 'garten'], veredelt: [ZW_BAUM, 'garten'], familie: ['Veredle einen Baum mit Reisern anderer Sorten.', 'garten'], mauerbiene: ['Im Frühjahr steht die Nisthilfe bei den Aufgaben.', 'heute'],
+  futterhaus: ['Das Futterhaus findest du unter „Bauen“.', 'natur'], winterfest: ['Im Herbst zeigt eine Karte unter „Heute“, was noch fehlt.', 'heute'],
+  vogel5: [ZW_VOGEL, 'vogel'], vogel12: [ZW_VOGEL, 'vogel'], vogel25: [ZW_VOGEL, 'vogel'], wintergast: [ZW_VOGEL, 'vogel'],
+  bunt: ['Bau viele verschiedene Kulturen an und ernte jede mindestens einmal.', 'beet'], besser: ['Der Rückblick am Jahresende zeigt, was am meisten gebracht hat.', 'beet']
+};
+const zielWeg = (id) => ZIELWEG[id] || (NZIELE.includes(id) ? ['Nutztiere bekommst du unter „Bauen“. Was sie brauchen, steht bei ihnen im Stall.', 'tiere'] : null);
+let zielAuf = '';
+const zielWie = (id) => {
+  if (zielAuf !== id) return ''; const w = zielWeg(id), ok = st.goals[id];
+  if (ok) return '<p class="zielWie">Geschafft am ' + fmt(ok[1]) + ' ' + ok[0] + '.</p>';
+  return w ? '<p class="zielWie">' + esc(w[0]) + '</p>' + (w[1] ? '<button class="btn ghost" data-zielhin="' + w[1] + '">' + ZIELHIN[w[1]][0] + '</button>' : '') : '';
+};
+addEventListener('click', (e) => {
+  const li = e.target.closest && e.target.closest('li[data-ziel]'); if (!li) return;
+  const hin = e.target.closest('[data-zielhin]');
+  if (hin) { if (dlg.open) { dlgClose = null; dlg.close(); } zielAuf = ''; ZIELHIN[hin.dataset.zielhin][1](); return; }
+  const id = li.dataset.ziel, um = !!e.target.closest('button'); zielAuf = zielAuf === id ? '' : id;
+  document.querySelectorAll('li[data-ziel]').forEach((x) => { x.outerHTML = czGoalLi(x.dataset.ziel); });
+  if (um) { const b = [...document.querySelectorAll('li[data-ziel="' + id + '"] .zielB')].find((x) => x.getClientRects().length); if (b) b.focus(); }
+});

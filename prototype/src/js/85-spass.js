@@ -250,7 +250,7 @@ const CZCH = (typeof REG !== 'undefined' && Array.isArray(REG.chapters) && REG.c
 const CZNAME = { plan: ['Erste eigene Aussaat', 'Selbst etwas gesät oder gepflanzt'] };
 const czGoal = (id) => { const g = GOALS.find((x) => x[0] === id); return CZNAME[id] ? [id, ...CZNAME[id]] : g; };
 const czChapter = (d) => (d < seas('winterEnde') || d >= seas('kapitelWinterVon') ? 3 : d < seas('fruehlingEnde') ? 0 : d < seas('sommerEnde') ? 1 : 2);
-const czGoalLi = (id) => { const g = czGoal(id); if (!g) return ''; const [, t, ds] = g, hat = Object.values(HATGOAL).includes(id), ok = !!st.goals[id]; return '<li class="' + (ok ? 'yes' : '') + '"><i></i><div><b>' + t + '</b><span>' + ds + (hat ? (ok ? ' · neuer Hut' : ' · bringt einen neuen Hut') : '') + '</span></div></li>'; };
+const czGoalLi = (id) => { const g = czGoal(id); if (!g) return ''; const [, t, ds] = g, hat = Object.values(HATGOAL).includes(id), ok = !!st.goals[id]; return '<li class="' + (ok ? 'yes' : '') + '" data-ziel="' + id + '"><i></i><div><b><button class="zielB" aria-expanded="' + (zielAuf === id) + '">' + t + '</button></b><span>' + ds + (hat ? (ok ? ' · neuer Hut' : ' · bringt einen neuen Hut') : '') + '</span>' + zielWie(id) + '</div></li>'; };
 const czQuests = () => {
   const c = czChapter(st.day), [nm, rawIds] = CZCH[c], ids = rawIds.filter((id) => !!czGoal(id)), done = ids.filter((id) => st.goals[id]).length;
   let h = '<h3>Ziele im ' + nm + ' · ' + done + ' von ' + ids.length + '</h3>';

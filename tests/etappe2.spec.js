@@ -122,8 +122,8 @@ test('Tutorial: zu Beginn nur „säen“ frei, jeder Schritt schaltet eine Kenn
   await page.waitForFunction(() => window.__api.tut().tut.i === 6);
   await page.click('[data-act=czWish]'); await page.click('#dlg [data-w=T]'); await page.click('#dlg [data-x=close]');
   await page.waitForFunction(() => window.__api.tut().tut.i === 7);
-  s = await tut(page); expect(s.frei).toEqual(ALLE.slice(0, 8)); await expect(page.locator('#coach')).toContainText('Planen');
-  // 8 Planen: Wechsel in die Stufe Planen, alles frei
+  s = await tut(page); expect(s.frei).toEqual(ALLE.slice(0, 8)); await expect(page.locator('#coach')).toContainText('der Garten gehört dir');
+  // 8 Schluss in „Gärtnern“ (Etappe X, X6; vorher zeigte er auf „Planen“). Wer gleich nach „Planen“ wechselt, beendet ihn auch, alles frei
   await page.click('#modeSeg [data-m=plan]');
   s = await tut(page); expect(s.tut).toBeNull(); expect(s.frei).toEqual(ALLE); expect(s.gesperrt).toEqual([]);
   expect(await page.evaluate(() => window.__api.stufe())).toBe('plan');
@@ -165,9 +165,9 @@ test('Tutorial: findet ein Element über seine Kennung, auch wenn es im DOM vers
   // der Knopf zieht um: in ein ganz anderes Element
   await page.evaluate(() => { const d = document.createElement('div'); d.id = 'umzug'; document.body.appendChild(d); d.appendChild(document.querySelector('#modeSeg [data-m=plan]')); });
   expect(await page.evaluate(() => window.__api.kennZiel('planen'))).toMatchObject({ m: 'plan', parent: 'umzug' });
-  // das Tutorial zeigt im letzten Schritt auf den neuen Ort
+  // im letzten Schritt ist er frei, auch am neuen Ort (gezeigt wird dort seit Etappe X auf nichts mehr)
   await page.evaluate(() => { window.__st.tut = { i: 7, fr: ['saeen', 'giessen', 'wetter', 'rast', 'ernten', 'kompost', 'baeume', 'planen'] }; window.__api.tutNext && 0; document.body.appendChild(document.createElement('i')); });
-  await expect(page.locator('#umzug [data-m=plan]')).toHaveClass(/kennZeig/);
+  await expect(page.locator('#coach')).toContainText('8 von 8'); await expect(page.locator('#umzug [data-m=plan]')).not.toHaveClass(/gesperrt/);
   // und ein Knopf, dessen Kennung fehlt, ist dort gesperrt
   await page.evaluate(() => { window.__st.tut = { i: 0, fr: ['saeen'] }; document.body.appendChild(document.createElement('i')); });
   await expect(page.locator('#umzug [data-m=plan]')).toHaveClass(/gesperrt/);

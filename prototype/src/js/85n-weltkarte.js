@@ -2,7 +2,7 @@
 // Echte Mercator-Projektion (Natural Earth 1:50m Küsten + 1:110m Landesgrenzen, eingebettet für Offline-Nutzung).
 // Die Karte nutzt exakt 5 Farben aus der Palette der aktuell ausgewählten Region und färbt sich beim Klick live um.
 const WELT_REG = [
-  { k: 'sued', local: 'Süddeutschland', de: 'Stückle / Gütle', era: '2020', status: 'gebaut', lat: 48.4, lon: 10.0, lx: 878, ly: 220, al: 'start', note: 'Gemäßigte vier Jahreszeiten — dein Ausgangsgarten mit Apfel, Zwetschge und Hochbeet.' },
+  { k: 'sued', local: 'Süddeutschland', de: 'Stückle / Gütle', era: '2020', status: 'gebaut', lat: 48.4, lon: 10.0, lx: 878, ly: 220, al: 'start', note: 'Vier Jahreszeiten, Apfelbaum, Holzschuppen und eine Vesper dazwischen.' },
   { k: 'lig', local: 'Liguria', de: 'Ligurien · Orto', era: '1990er', status: 'gebaut', lat: 44.4, lon: 8.9, lx: 750, ly: 318, al: 'end', note: 'Steinterrassen (fasce), Trockenmauern, Mokka-Pause, 1.200-l-Zisterne und knapper Sommerregen.' },
   { k: 'jp', local: '東北', de: 'Japan · Tōhoku', era: '1980er', status: 'gebaut', lat: 39.7, lon: 141.1, lx: 1372, ly: 280, al: 'end', note: 'Bergdorf-Garten mit Bambuszaun, Kaki/Yuzu/Ume, Tsuyu-Regenzeit, Schneewinter und Onigiri-Tee-Pause.' },
   { k: 'is', local: 'Ísland', de: 'Island · Gróðurhús', era: '2030', status: 'geplant', lat: 64.1, lon: -21.9, lx: 656, ly: 118, al: 'end', pal: ['#d9e5ec', '#7c96a8', '#e8e6e0', '#485058', '#c46f3b'], note: 'Gewächshaus mit Erdwärme, Lüftung und Pflanzenlicht im dunklen Winter.' },
@@ -13,6 +13,9 @@ const WELT_REG = [
   { k: 'xoc', local: 'Xochimilco', de: 'Mexiko · Chinampas', era: 'um 1500', status: 'geplant', lat: 19.3, lon: -99.1, lx: 318, ly: 430, al: 'end', pal: ['#cfe4e2', '#4f8b7a', '#c9d6b2', '#3d3328', '#d47c2a'], note: 'Künstliche Kanalinseln (chinampas) mit Weiden (ahuejotes), Schlammdüngung, Axolotl und bis zu 7 Ernten im Jahr.' },
   { k: 'aot', local: 'Aotearoa', de: 'Neuseeland · Māra Kai', era: 'um 1700', status: 'geplant', lat: -37.8, lon: 175.3, lx: 1545, ly: 675, al: 'end', pal: ['#d5e4e8', '#5c7f67', '#cfd6c0', '#36332c', '#b88a2e'], note: 'Traditioneller Māori-Garten (māra kai) mit Kies-/Steinmulch, puke-Erdhügeln, rua-kūmara-Grube und Maramataka-Mondkalender.' }
 ];
+
+// kleiner deutscher Name unter dem Namen in der Landessprache (E31); wo beide fast gleich sind, keiner
+const weltDe = (r) => (['sued', 'nyc', 'is'].includes(r.k) ? '' : r.de.split(' · ')[0]);
 
 // Exakte Web-Mercator-Projektion (Breiten 75°N bis 56°S -> 1600×800 Einheiten)
 const WELT_W = 1600, WELT_H = 800, WELT_LMAX = 75, WELT_LMIN = -56;
@@ -107,11 +110,11 @@ const weltMapSVG = (selK, pal) => {
       : '';
     const tx = r.al === 'start' ? r.lx + 6 : r.lx - 6;
     const lblCol = sel ? cAcc : (active || play) ? cInk : cInk;
-    return '<g class="wkPin' + (play ? ' ok' : ' dim') + (active ? ' is-act' : '') + (sel ? ' sel' : '') + '" data-wk="' + r.k + '" tabindex="0" role="button" aria-label="' + esc(r.local + ' (' + r.status + ')') + '">'
+    return '<g class="wkPin' + (play ? ' ok' : ' dim') + (active ? ' is-act' : '') + (sel ? ' sel' : '') + '" data-wk="' + r.k + '" tabindex="0" role="button" aria-label="' + esc(r.local + (weltDe(r) ? ', ' + weltDe(r) : '') + ' (' + r.status + ')') + '">'
       + '<circle class="wkTipp" cx="' + x + '" cy="' + y + '" r="44" fill="transparent"/>' + leader + ring
       + '<circle cx="' + x + '" cy="' + y + '" r="' + rad + '" fill="' + fill + '" stroke="' + cSea + '" stroke-width="3.6"/>'
       + (sel ? '<circle cx="' + x + '" cy="' + y + '" r="4.5" fill="' + cSea + '"/>' : '')
-      + '<text x="' + tx + '" y="' + r.ly + '" text-anchor="' + r.al + '" fill="' + lblCol + '" stroke="' + cSea + '" stroke-width="8" stroke-linejoin="round" paint-order="stroke" class="wkLbl' + (sel ? ' sel' : '') + (active ? ' is-act' : '') + (play ? ' play' : '') + '">' + esc(r.local) + '</text>'
+      + '<text x="' + tx + '" y="' + r.ly + '" text-anchor="' + r.al + '" fill="' + lblCol + '" stroke="' + cSea + '" stroke-width="8" stroke-linejoin="round" paint-order="stroke" class="wkLbl' + (sel ? ' sel' : '') + (active ? ' is-act' : '') + (play ? ' play' : '') + '">' + esc(r.local) + '</text>' + (weltDe(r) ? '<text x="' + tx + '" y="' + (r.ly + 24) + '" text-anchor="' + r.al + '" fill="' + lblCol + '" stroke="' + cSea + '" stroke-width="6" stroke-linejoin="round" paint-order="stroke" class="wkDe">' + esc(weltDe(r)) + '</text>' : '')
       + '</g>';
   }).join('');
 
@@ -149,7 +152,7 @@ const weltDialog = (selK, showMine, showInfo) => {
       : r.status === 'wip' ? 'Gerüst vorhanden — kommt als Nächstes'
       : 'Noch nicht gestartet';
     mineCards += '<button class="wkCard' + (m.active ? ' is-act' : '') + (r.k === sel.k ? ' sel' : '') + (play ? '' : ' dim') + '" data-wk="' + r.k + '">'
-      + '<div><b>' + esc(r.local) + '</b><span>' + esc(sub) + '</span></div>'
+      + '<div><b>' + esc(r.local) + (weltDe(r) ? ' <small>' + esc(weltDe(r)) + '</small>' : '') + '</b><span>' + esc(sub) + '</span></div>'
       + '<em class="wkTag ' + r.status + '">' + (m.active ? 'Aktiv' : play ? 'Öffnen' : r.status === 'wip' ? 'In Arbeit' : 'Geplant') + '</em></button>';
   });
 

@@ -22,8 +22,8 @@ const tourShow = () => {
       $('#tourX').innerHTML = '<span class="tourPick"><button data-g="take"><b>Garten übernehmen</b><span>Mitte Mai. Die Beete sind bepflanzt, bald gibt es die erste Ernte. Du lernst Schritt für Schritt, was jetzt zu tun ist.</span></button><button data-g="fresh"><b>Selbst anlegen</b><span>Ende März. ' + leerText() + ' Du säst und pflanzt alles selbst, neue Handgriffe kommen nach und nach dazu.</span></button></span>';
       $('#tourX').querySelectorAll('button').forEach((b) => { b.onclick = () => { tourAsk = false; tourI = -1; $('#tourNext').hidden = false; ov.hidden = true; st.tour = 1; einmalMerken('neu'); tutBegin(b.dataset.g === 'fresh'); }; });
     } else {
-      $('#tourT').textContent = 'Wie möchtest du gärtnern?';
-      $('#tourX').innerHTML = '<span class="tourPick"><button data-m="cozy"><b>Gärtnern</b><span>Du machst die Handgriffe selbst, mit Hinweisen</span></button><button data-m="hilf"><b>Mithilfe</b><span>Die Figur pflegt und macht Vorschläge. Du säst, erntest und entscheidest</span></button><button data-m="watch"><b>Zuschauen</b><span>Die Figur macht alles allein, baut auch und stellt um</span></button><button data-m="plan"><b>Planen</b><span>Beetplan, Prognose, alle Zahlen und Werkzeuge</span></button></span><span class="note">Umschalten geht jederzeit, der Garten bleibt derselbe.</span>';
+      $('#tourT').textContent = 'Willkommen im Garten';
+      $('#tourX').innerHTML = 'Du säst, pflegst und erntest, Tag für Tag durchs Gartenjahr. Verlieren kannst du nicht, und gespeichert wird von selbst.<b class="tourFrage">Wie möchtest du gärtnern?</b><span class="tourPick"><button data-m="cozy"><b>Gärtnern</b><span>Du machst die Handgriffe selbst, mit Hinweisen</span></button><button data-m="hilf"><b>Mithilfe</b><span>Die Figur pflegt und macht Vorschläge. Du säst, erntest und entscheidest</span></button><button data-m="watch"><b>Zuschauen</b><span>Die Figur macht alles allein, baut auch und stellt um</span></button><button data-m="plan"><b>Planen</b><span>Beetplan, Prognose, alle Zahlen und Werkzeuge</span></button></span><span class="note">Umschalten geht jederzeit, der Garten bleibt derselbe.</span>';
       $('#tourX').querySelectorAll('button').forEach((b) => { b.onclick = () => {
         if (b.dataset.m === 'cozy') { tourAsk = 'start'; tourShow(); return; }
         if (b.dataset.m === 'watch' || b.dataset.m === 'hilf') { tourAsk = false; tourI = -1; $('#tourNext').hidden = false; ov.hidden = true; st.tour = 1; tourPrev = null; einmalMerken('neu'); setStufe(b.dataset.m); save(); return; }
@@ -50,7 +50,7 @@ const tourStart = (ask) => {
 const tourEnd = () => {
   const asked = tourAsk; tourI = -1; tourAsk = false; $('#tourNext').hidden = false; tourShow(); st.tour = 1;
   // wer die Frage überspringt, landet in „Gärtnern“: Das steht schon dahinter und ist der einfachste Anfang
-  tourPrev = null; save(); if (mq.matches) tab('plant');
+  if (asked) einmalMerken('neu'); tourPrev = null; save(); if (mq.matches) tab('plant');
 };
 $('#tourNext').onclick = () => { tourI++; if (tourI >= tourList().length) tourEnd(); else tourShow(); };
 $('#tourSkip').onclick = tourEnd;

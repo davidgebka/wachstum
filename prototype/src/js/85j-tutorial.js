@@ -28,10 +28,11 @@ const TUTS = {
   ernten: { k: 'ernten', t: 'Ernten', x: () => 'Reifes erntest du im Beet oder bei den Aufgaben. Noch nichts reif? ' + amZeitKnopf() + ' die Tage laufen, bis etwas zu tun ist.', done: (b, n) => n.h > b.h, gut: 'Deine erste eigene Ernte!' },
   kompost: { k: 'kompost', t: 'Kompost', x: () => 'Kompost macht den Boden satt. Tippe im Beet auf „Düngen“ oder setze unter „Garten“ den Haufen um.', done: (b, n) => n.c > b.c, gut: 'Gut so! Das freut den Boden.' },
   wuenschen: { k: 'wuenschen', t: 'Wunschgemüse', x: () => 'Was möchtest du dieses Jahr ernten? Tippe auf „Wünschen“ und such dir bis zu drei aus. Zur Säzeit erinnere ich dich.', done: (b, n) => n.z > b.z, garten: true },
-  planen: { k: 'planen', t: 'Planen & Erweitern', x: () => 'Dein Garten lässt bewusst Platz frei. Tippe auf „Planen“, um eigene Beete, Wege oder Deko anzulegen — dann ist alles frei.', garten: true }
+  // Schluss in „Gärtnern“ (X6): kein Zeiger, kein Handgriff, nur wie es weitergeht
+  schluss: { k: 'planen', t: 'Das war’s, der Garten gehört dir', x: () => 'Unter „Heute“ steht, was ansteht, und darunter Ziele zum Antippen. Beete, Bäume und Deko findest du unter „Garten“ bei „Bauen“. Alles andere zeige ich dir, wenn es so weit ist.', garten: true, ende: true }
 };
 // Zwei Wege: Im bepflanzten Garten wird bald geerntet. Wer selbst anlegt, sät erst weiter; die erste Ernte erklärt später eine Karte (85z-einmal.js).
-const TUTWEG = { take: ['saeen', 'wetter', 'giessen', 'rast', 'ernten', 'kompost', 'wuenschen', 'planen'], fresh: ['saeen', 'wetter', 'giessen', 'saat2', 'rast', 'kompost', 'wuenschen', 'planen'] };
+const TUTWEG = { take: ['saeen', 'wetter', 'giessen', 'rast', 'ernten', 'kompost', 'wuenschen', 'schluss'], fresh: ['saeen', 'wetter', 'giessen', 'saat2', 'rast', 'kompost', 'wuenschen', 'schluss'] };
 const tutWeg = (v) => TUTWEG[v === 'fresh' ? 'fresh' : 'take'].map((id) => TUTS[id]);
 const tutS = () => (st.tut == null ? null : tutWeg(st.tut.v)[st.tut.i]);
 // Stand bei Schritt i: alle Kennungen bis dahin sind frei
@@ -52,8 +53,8 @@ const tutShow = () => {
   if (!on) { tutTxt = ''; return; }
   if (!st.tut.fr.includes(S.k)) st.tut = tutAt(st.tut.i, st.tut.v); // Stand aus einer älteren Version mit anderer Reihenfolge
   const x = tutWart ? S.gut : S.x(), warten = S.k === 'wetter' && regnet(st.day), txt = S.t + '|' + x + '|' + st.tut.i + '|' + warten; if (txt === tutTxt) return; tutTxt = txt;
-  el.innerHTML = '<span>Tutorial · ' + (st.tut.i + 1) + ' von ' + tutWeg(st.tut.v).length + '</span><b>' + esc(S.t) + '</b><p>' + esc(x) + '</p><div class="coachB"><button id="coachOk">' + (warten ? 'Warten' : 'Weiter') + '</button><button id="coachX" aria-label="Tutorial beenden"><i>Tutorial beenden</i><i>Beenden</i></button></div>';
-  $('#coachX').onclick = () => tutEnd();
+  el.innerHTML = '<span>Tutorial · ' + (st.tut.i + 1) + ' von ' + tutWeg(st.tut.v).length + '</span><b>' + esc(S.t) + '</b><p>' + esc(x) + '</p><div class="coachB"><button id="coachOk">' + (S.ende ? 'Los geht’s' : warten ? 'Warten' : 'Weiter') + '</button>' + (S.ende ? '' : '<button id="coachX" aria-label="Tutorial beenden"><i>Tutorial beenden</i><i>Beenden</i></button>') + '</div>';
+  if (!S.ende) $('#coachX').onclick = () => tutEnd();
   $('#coachOk').onclick = () => (S.k === 'wetter' && regnet(st.day) ? tutTrocken() : tutNext());
   kennApply();
 };
@@ -72,7 +73,7 @@ const tutEnd = (done) => {
   if (st.tut == null) return;
   const last = st.tut.i >= tutWeg(st.tut.v).length - 1; st.tut = null; tutB = null; tutTxt = ''; tutWart = 0; figZeig();
   tutShow(); kennApply(); renderPanel(); save();
-  toast(done || last ? 'Geschafft! Jetzt ist alles frei. Viel Freude im Garten.' : 'Alles ist frei. Das Tutorial findest du jederzeit im Menü wieder.');
+  toast(done || last ? 'Viel Freude im Garten!' : 'Alles ist frei. Das Tutorial findest du jederzeit im Menü wieder.');
   if (st.chrAuto) setTimeout(chrOffer, 3800);
 };
 // in jedem Bild (Cozy): Schritt prüfen. Ist es geschafft, sieht man der Figur erst noch zu (höchstens zwölf Sekunden).
@@ -105,7 +106,7 @@ const kennApply = () => {
   document.querySelectorAll('.gesperrt,.kennZeig').forEach((e) => { e.classList.remove('gesperrt', 'kennZeig'); if (e.dataset.kennung) { delete e.dataset.kennung; e.removeAttribute('aria-disabled'); } });
   if (st.tut == null) return;
   KENN_KEYS.forEach((k) => { if (!frei(k)) kennEls(k).forEach((e) => { e.classList.add('gesperrt'); e.dataset.kennung = k; e.setAttribute('aria-disabled', 'true'); }); });
-  const S = tutS(), z = S && !tutWart && ((S.k === 'saeen' && st.lvl === 'garden' && tutFreiBeet()) || (S.k === 'giessen' && st.lvl === 'garden' && document.querySelector('.czBed[data-bed="' + SAAT.b + '"]')) || kennZiel(S.k) || tutBereich(S.k)); if (z) z.classList.add('kennZeig');
+  const S = tutS(), z = S && !tutWart && !S.ende && ((S.k === 'saeen' && st.lvl === 'garden' && tutFreiBeet()) || (S.k === 'giessen' && st.lvl === 'garden' && document.querySelector('.czBed[data-bed="' + SAAT.b + '"]')) || kennZiel(S.k) || tutBereich(S.k)); if (z) z.classList.add('kennZeig');
 };
 // Gesperrtes antippen: nichts tun, kurzer Hinweis
 document.addEventListener('click', (e) => {

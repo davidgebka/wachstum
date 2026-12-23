@@ -82,14 +82,12 @@ const nbBody = (tab, x) => {
   }
   // Ziele nach Art gegliedert (R8): Können / Garten / Region
   const doneTot = Object.keys(st.goals).length;
-  let h = '<div class="note"><b>' + doneTot + ' von ' + GOALS.length + '</b> Zielen erreicht — gegliedert nach Können, Garten und Region.</div>';
+  let h = '<div class="note"><b>' + doneTot + ' von ' + GOALS.length + '</b> Zielen erreicht. Tippe eines an, dann steht da, wie du es schaffst.</div>';
   GOAL_CATS.forEach(([ck, label, sub]) => {
     const list = GOALS.filter((g) => goalCat(g) === ck);
     if (!list.length) return;
     const done = list.filter((g) => !!st.goals[g[0]]).length;
-    h += '<h3>' + esc(label) + ' · ' + done + ' von ' + list.length + '</h3><small class="nbSub">' + esc(sub) + '</small><ul class="goals">'
-      + list.map(([id, t, ds]) => '<li class="' + (st.goals[id] ? 'yes' : '') + '"><i>' + (st.goals[id] ? '✓' : '') + '</i><div><b>' + esc(t) + '</b><span>' + esc(ds) + (st.goals[id] ? ' · ' + fmt(st.goals[id][1]) + ' ' + st.goals[id][0] : '') + '</span></div></li>').join('')
-      + '</ul>';
+    h += '<h3>' + esc(label) + ' · ' + done + ' von ' + list.length + '</h3><small class="nbSub">' + esc(sub) + '</small><ul class="czQ ch">' + list.map((g) => czGoalLi(g[0])).join('') + '</ul>';
   });
   return h;
 };

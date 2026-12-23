@@ -6,8 +6,20 @@ const EINMAL = [
   // nie: schon bekannt, dann wird es still abgehakt · wann: jetzt passt es
   { id: 'ernte', nie: () => ownPicks().length > 0, wann: (d) => !!reifesBeet(d), eilt: true,
     k: 'Erntezeit', t: () => 'Zum ersten Mal reif: ' + listK(ripeIn(reifesBeet(today()), today()).map(([k]) => nmK(k))),
-    x: () => 'Reifes erntest du selbst: Tippe im Garten auf die Pflanze oder im Beet auf „Ernten“. Es bleibt ein paar Tage gut.', b: 'Zum Beet', f: () => { const b = reifesBeet(today()); if (b) focusBed(b.n); } }
+    x: () => 'Reifes erntest du selbst: Tippe im Garten auf die Pflanze oder im Beet auf „Ernten“. Es bleibt ein paar Tage gut.', b: 'Zum Beet', f: () => { const b = reifesBeet(today()); if (b) focusBed(b.n); } },
+  { id: 'vogel', nie: () => Object.keys(st.vb).length > 0, wann: () => st.lvl === 'garden' && BIRDS.some((B) => B.m.visible),
+    k: 'Besuch im Garten', t: 'Ein Vogel ist da', x: 'Tippe ihn an, dann kommt er ins Vogelbuch. Seltene Arten bringen mehr Punkte.', b: 'Ins Vogelbuch', f: () => birdBook() },
+  { id: 'rezepte', nie: () => Object.keys(st.rcp).length > 1, wann: () => ownPicks().length > 0,
+    k: 'Aus deiner Ernte', t: 'Was wird daraus?', x: 'Deine Ernte liegt im Vorratskorb. Mit den passenden Zutaten kommen nach und nach Rezepte aus der Gegend dazu.', b: 'Rezepte ansehen', f: () => czColl() },
+  { id: 'welt', nie: () => WELT_REG.some((r) => r.k !== REGK && weltGardenMeta(r.k).saved), wann: (d) => ownPicks().length > 0 && seitNeu(d) >= 21,
+    k: 'Weltkarte', t: 'Es gibt mehr als einen Garten', x: () => 'In ' + listK(WELT_REG.filter((r) => r.k !== REGK && weltPlayable(r)).map((r) => weltDe(r) || r.local)) + ' wartet je ein eigener Garten, mit anderem Klima, anderen Pflanzen und Festen. Dieser hier bleibt, wie er ist.', b: 'Karte ansehen', f: () => weltDialog() },
+  { id: 'klang', nie: () => !!st.sound || !!st.music, wann: (d) => seitNeu(d) >= 35,
+    k: 'Klang', t: 'Den Garten hören', x: 'Vögel, Regen und Grillen, passend zu Wetter und Jahreszeit. Lautstärke und Musik stellst du im Menü ein.', b: 'Klang einschalten', f: () => { setAmb(true); navBtns(); } },
+  { id: 'tiere', nie: () => nutzAlle().length > 0 || !!nutzBau(), wann: () => nutzArten().some((k) => !nutzWarum(k)) && ownPicks().length > 0 && gartenJahr() >= 2,
+    k: 'Stall und Weide', t: 'Platz für Tiere', x: () => 'Dein Garten ist jetzt eingespielt. Wenn du magst, ziehen ' + listK(nutzArten().slice(0, 3).map((k) => NUTZ[k].n)) + ' ein.', b: 'Nutztiere ansehen', f: () => ACT.bauen('Nutztiere') }
 ];
+// Tage, seit dieses Spiel begonnen hat
+const seitNeu = (d) => { const a = st.gloss.x_neu; return a ? (st.year - a[0]) * 365 + d - a[1] : 0; };
 const einmalMerken = (id) => { st.gloss['x_' + id] = [st.year, Math.floor(st.day)]; };
 let einmalT = 0, einmalZuletzt = -1e9;
 const einmalTick = (t) => {

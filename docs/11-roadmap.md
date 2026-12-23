@@ -1,6 +1,6 @@
 # Roadmap
 
-**Stand: 23. Dezember 2026, `v0.53`.** Spielbar sind Süddeutschland, Ligurien und Japan (Tōhoku). Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
+**Stand: 23. Dezember 2026, `v0.54`.** Spielbar sind Süddeutschland, Ligurien und Japan (Tōhoku). Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
 
 ## Reihenfolge
 
@@ -50,9 +50,9 @@ Vier Pakete, in dieser Reihenfolge, jedes einzeln veröffentlicht.
 | **X4** | ✅ (`v0.53`) **Weiter und beenden:** jeder Schritt hat „Weiter“, „Überspringen“ heißt „Tutorial beenden“. Die Figur ist beim Pausen-Schritt markiert und am Handy leicht zu treffen, der Text wird nicht abgeschnitten | „Überspringen“ beendet alles und ist in fünf von acht Schritten der einzige Ausweg | klein |
 | **X5** | ✅ (`v0.53`) **Wunschgemüse statt Obstbaum** als Schritt 7 | Im Juni pflanzt man keinen Baum, das Spiel sagt es selbst. Ein Wunsch passt immer und gibt ein eigenes Ziel | klein |
 | | **Paket 2: Worum es geht und was es gibt** | | |
-| **X6** | **Anfang und Schluss:** Begrüßung mit einem Satz zu Ziel und Jahreslauf, dass man nicht verlieren kann und dass von selbst gespeichert wird. Die Uhr steht, solange die Startfragen offen sind. Das Tutorial endet in „Gärtnern“ statt in „Planen“ | Vorbild ist der kurze Einstieg in Japan | mittel |
-| **X7** | **Schätze einmal zeigen,** jeweils im passenden Moment: Vogelbuch beim ersten Vogel, Rezepte und Weltkarte nach der ersten Ernte, Ton und Nutztiere später. Höchstens ein Hinweis auf einmal (`docs/stil/meldungen.md`) | Vogelbuch nach einem Jahr 0 von 25; Japan und Ligurien nur durch Zufall gefunden | mittel |
-| **X8** | **Ziele führen weiter:** antippen zeigt, wie man sie erreicht, und springt dorthin. „Erste Ernte“ heißt so, dass „reif“ und „geerntet“ nicht verwechselt werden | Ziele sehen aus wie Karten, tun aber nichts | mittel |
+| **X6** | ✅ (`v0.54`) **Anfang und Schluss:** Begrüßung mit einem Satz zu Ziel und Jahreslauf, dass man nicht verlieren kann und dass von selbst gespeichert wird. Die Uhr steht, solange die Startfragen offen sind. Das Tutorial endet in „Gärtnern“ statt in „Planen“ | Vorbild ist der kurze Einstieg in Japan | mittel |
+| **X7** | ✅ (`v0.54`) **Schätze einmal zeigen,** jeweils im passenden Moment: Vogelbuch beim ersten Vogel, Rezepte und Weltkarte nach der ersten Ernte, Ton und Nutztiere später. Höchstens ein Hinweis auf einmal (`docs/stil/meldungen.md`) | Vogelbuch nach einem Jahr 0 von 25; Japan und Ligurien nur durch Zufall gefunden | mittel |
+| **X8** | ✅ (`v0.54`) **Ziele führen weiter:** antippen zeigt, wie man sie erreicht, und springt dorthin. „Erste Ernte“ heißt so, dass „reif“ und „geerntet“ nicht verwechselt werden | Ziele sehen aus wie Karten, tun aber nichts | mittel |
 | | **Paket 3: Verstehen und finden** | | |
 | **X9** | **Zeichen und Wörter:** Sterne auf der Tüte erklären, Warnung und Rezepttipp verschieden zeigen, „Was danach?“, „Samentüte“ (Säen und Sammeln) und „Prognose“ klarer benennen, das „?“ auch bei Fachwörtern in den Zielen. Die Lupe bekommt ein Zeichen, das nicht nach Suche aussieht. Antippen von Ort und Gartenname führt dahin, wo man sie erwartet, auch zum Umbenennen | Neun Dinge gesucht, sechs lagen woanders | mittel |
 | | **Paket 4: Das Jahr und das Handy** | | |
