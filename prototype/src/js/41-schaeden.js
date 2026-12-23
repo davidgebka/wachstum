@@ -57,20 +57,46 @@ const ownCatDigs = () => {
   return out;
 };
 
-// Wildschwein (Regionsfeld wild): kommt in manchen Nächten im Herbst (Eicheln, weiche Erde) und seltener im Frühjahr und bricht den Boden nach
-// Wurzeln und Larven auf. Je Besuch ein Feld ganz, die Nachbarn zum Teil. Tage davor liegen Wühlspuren vor dem Garten. Ein Zaun hält es ab
-// (belegt: bodennaher Draht), ein Hund verscheucht es in etwa sechs von zehn Nächten (Größenordnung, geschätzt).
-const BOARWARN = 12, BOARHUND = 0.6;
-const boarDays = () => {
-  if (!REG.wild) return []; if (WX._boar) return WX._boar;
-  let s = (st.year * 53 + Object.keys(LOCS).indexOf(GARD.loc) * 19 + 5) % 2147483646 + 1; const r = () => { s = (s * 48271) % 2147483647; return s / 2147483647; }; r();
-  return (WX._boar = [[60, 130, 0.35], [240, 330, 0.75]].map(([a, b, p]) => ({ on: r() < p, d: a + Math.floor(r() * (b - a)), pick: r(), hund: r() })).filter((e) => e.on));
+// Wilde Gäste mit Hunger (Regionsfeld wild, wild.k wählt die Art): Wildschwein in Ligurien, Kaninchen in Süddeutschland, Japanmakaken in Tōhoku.
+// zeit = Zeiträume [von, bis, Wahrscheinlichkeit], je Zeitraum höchstens ein Besuch; mag = Kulturen, die er sucht (ohne: jede); s/nb = Schaden am
+// Feld und an bis zu n Nachbarn (0 bis 1); obst = Anteil der noch hängenden Früchte je reifem Baum. Zeiten und Mengen: Größenordnung, geschätzt.
+// Ein Zaun hält alle ab: Wildschwein bodennaher Draht, Kaninchen engmaschig und 20 cm eingegraben (Bezirksamt Lichtenberg), Makaken Strom (sie
+// klettern über alles andere). Ein Hund verscheucht sie in etwa sechs von zehn Nächten. Am Beet hilft gegen Kaninchen der Beetzaun, am Baum gegen Makaken ein Netz.
+const BOARWARN = 12, BOARHUND = 0.6, WILDRUHE = 10;
+const WILDART = {
+  cinghiale: { zeit: [[60, 130, 0.35], [240, 330, 0.75]], s: 0.6, nb: 0.25, n: 8,
+    zaun: 'Wildschweinzaun', steht: 'Der Zaun steht. Wildschweine kommen nicht mehr in den Garten.', haelt: 'Der Zaun steht: Wildschweine kommen nicht in die Beete.', hilft: 'Ein Zaun mit einem Draht dicht am Boden hält es sicher ab, ein Hund verscheucht es in gut der Hälfte der Nächte.',
+    warn: 'Wühlspuren vor dem Garten: Zaun gegen das Wildschwein bauen', war: 'gewühlt', why: 'vom Wildschwein halb ausgegraben' },
+  kaninchen: { zeit: [[80, 118, 0.6], [122, 165, 0.7], [170, 225, 0.5], [230, 300, 0.6]], mag: ['S', 'E', 'F', 'K', 'C', 'J', 'B', 'H', 'N', 'A'], s: 0.4, nb: 0.2, n: 3, beet: true,
+    zaun: 'Kaninchenzaun', steht: 'Der Zaun steht. Kaninchen kommen nicht mehr in den Garten.', haelt: 'Der Zaun steht: Kaninchen kommen nicht an die Beete.', hilft: 'Ein engmaschiger Zaun, unten eingegraben, hält es sicher ab. Für ein einzelnes Beet reicht der Beetzaun, ein Hund verscheucht es in gut der Hälfte der Nächte.',
+    warn: 'Kaninchenspuren am Rand: Zaun bauen, bevor es an Salat und Möhren geht', war: 'gefressen', why: 'vom Kaninchen angefressen' },
+  saru: { zeit: [[160, 215, 0.5], [235, 275, 0.5], [294, 332, 0.8]], mag: ['d', 'y', 'P', 'Q', 'C', 'B', 'T', 'U', 'e', 'I'], s: 0.5, nb: 0.2, n: 2, obst: 0.25,
+    zaun: 'Elektrozaun', steht: 'Der Zaun steht unter Strom. Makaken kommen nicht mehr in den Garten.', haelt: 'Der Zaun steht: Makaken kommen nicht an Obst und Gemüse.', hilft: 'Über einen gewöhnlichen Zaun klettern sie. Strom hält sie ab, ein Netz schützt den einzelnen Obstbaum, ein Hund verscheucht sie in gut der Hälfte der Fälle.',
+    warn: 'Makaken in der Nähe: Netz über reifes Obst oder Elektrozaun bauen', war: 'Gemüse geholt', why: 'von Makaken herausgerissen' }
 };
-const boarVisits = () => boarDays().map((e) => {
-  const z = GARD.zaun, ab = z && (z.y < st.year || (z.y === st.year && z.d <= e.d)) ? 'zaun' : dogOn() && e.hund < BOARHUND ? 'hund' : '', cand = ab ? [] : cells.filter((c) => phaseOf(c, e.d)); if (!cand.length) return { d: e.d, ab, dig: [] };
-  const c = cand[Math.floor(e.pick * cand.length)], neb = c.nb.filter(([o, w]) => w < 1.2 && phaseOf(o, e.d)).map(([o]) => o);
-  return { d: e.d, ab, dig: [{ d: e.d, k: c.k, b: c.b.id, s: 0.6 }].concat(neb.map((o) => ({ d: e.d, k: o.k, b: o.b.id, s: 0.25 }))) };
-}).filter((v) => v.ab || v.dig.length);
+const wildArt = () => (REG.wild ? WILDART[REG.wild.k] || WILDART.cinghiale : null);
+// Kaninchen und Makaken kamen mit v0.47 dazu: Sie zählen erst ab dem Tag, an dem ein Garten sie kennenlernt, dazu ein paar Tage Ruhe (GARD.wildAb).
+// So verliert kein alter Spielstand nachträglich Ernte. Der Testgarten (Vergleichsstand Süddeutschland) bleibt ohne Gäste.
+const wildAb = () => {
+  if (REG.wild.k === 'cinghiale') return null; if (!GARD.wildAb && window.__testGarten && !REG.g0) return { y: 9999, d: 1 };
+  return GARD.wildAb || (GARD.wildAb = { y: st.year, d: Math.max(1, Math.min(366, Math.floor(st.day) || 1)) });
+};
+const boarDays = () => {
+  if (!REG.wild) return []; const ab = wildAb();
+  if (!WX._boar) { let s = (st.year * 53 + Object.keys(LOCS).indexOf(GARD.loc) * 19 + 5) % 2147483646 + 1; const r = () => { s = (s * 48271) % 2147483647; return s / 2147483647; }; r();
+    WX._boar = wildArt().zeit.map(([a, b, p]) => ({ on: r() < p, d: a + Math.floor(r() * (b - a)), pick: r(), hund: r() })).filter((e) => e.on); }
+  return ab ? WX._boar.filter((e) => st.year > ab.y || (st.year === ab.y && e.d >= ab.d + WILDRUHE)) : WX._boar;
+};
+// wer den Gast an diesem Tag abhält: 'zaun', 'hund' oder ''
+const wildHalt = (e) => { const z = GARD.zaun; return z && (z.y < st.year || (z.y === st.year && z.d <= e.d)) ? 'zaun' : dogOn() && e.hund < BOARHUND ? 'hund' : ''; };
+const boarVisits = () => { const A = wildArt(), sucht = (c, d) => { const p = phaseOf(c, d); return !!p && !(A.beet && c.b.schutz) && (!A.mag || (A.mag.includes(p.k) && d >= p.a + (EMERGE[p.k] || 0))); }; return boarDays().map((e) => {
+  const ab = wildHalt(e), cand = ab ? [] : cells.filter((c) => sucht(c, e.d)); if (!cand.length) return { d: e.d, ab, dig: [] };
+  const c = cand[Math.floor(e.pick * cand.length)], neb = c.nb.filter(([o, w]) => w < 1.2 && sucht(o, e.d)).slice(0, A.n).map(([o]) => o);
+  return { d: e.d, ab, dig: [{ d: e.d, k: c.k, b: c.b.id, s: A.s }].concat(neb.map((o) => ({ d: e.d, k: o.k, b: o.b.id, s: A.nb }))) };
+}).filter((v) => v.ab || v.dig.length || A.obst); };
+// Makaken am Obst: Tage im Zeitraum h0 bis h1, an denen sie an diesen Baum kommen, mit dem Anteil der noch hängenden Früchte
+const affenObst = (ev, h0, h1) => { const A = wildArt(); if (!A || !A.obst) return []; return boarDays().filter((e) => e.d >= h0 - 5 && e.d < h1 && !netTOn(ev, e.d) && !wildHalt(e)).map((e) => [e.d, A.obst]); };
+const netzBaum = (art) => !!BIRDTREE[art] || !!(wildArt() && wildArt().obst); // Bäume, für die sich ein Netz lohnt
 
 // Vogelfraß (Rolle beere): Amseln an reifen Erdbeeren, Stare an Kirschen. Ohne Schutz holen sie im Hausgarten grob ein Viertel
 // der Erdbeeren und ein Drittel der Kirschen (Größenordnung aus Gartenratgebern, noch zu prüfen).

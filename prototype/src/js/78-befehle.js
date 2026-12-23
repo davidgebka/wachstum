@@ -87,10 +87,10 @@ const CMD = {
   tact(t, tr, o) {
     const d = today(); o = Object.assign({}, o || {}); ['g', 'k', 'v'].forEach((q) => { if (o[q] == null || o[q] === '') delete o[q]; }); if (o.g != null) o.g = +o.g;
     if (!TACT_T.includes(t) || treeCan(t, tr, o, d) || hasTact(t, tr, d, o.g, o.k, o.v)) return false;
-    TACTS.push(Object.assign({ t, tr, d, y: st.year }, o)); if (t === 'reiser') st.reiser[o.v] = st.reiser[o.v] || st.year;
+    if (t === 'sturmobst') sturmPick(tr, d, true); TACTS.push(Object.assign({ t, tr, d, y: st.year }, o)); if (t === 'reiser') st.reiser[o.v] = st.reiser[o.v] || st.year;
     resim(); if (t === 'cut') goal('schnitt'); if (t === 'thin') goal('duenn'); return true;
   },
-  untact(t, tr, d, g, k, v) { const n = TACTS.length; TACTS = TACTS.filter((e) => !(e.t === t && e.tr === tr && e.d === d && e.y === st.year && (g == null || e.g === g) && (k == null || e.k === k) && (v == null || e.v === v))); if (TACTS.length !== n) resim(); },
+  untact(t, tr, d, g, k, v) { if (t === 'sturmobst') sturmPick(tr, d, false); const n = TACTS.length; TACTS = TACTS.filter((e) => !(e.t === t && e.tr === tr && e.d === d && e.y === st.year && (g == null || e.g === g) && (k == null || e.k === k) && (v == null || e.v === v))); if (TACTS.length !== n) resim(); },
   // Nisthilfe für Mauerbienen, Meisenkasten
   structure(k) { if (k === 'nest') return this.nest(); if (k !== 'hotel' || GARD[k]) return; GARD[k] = true; placeProps(); resim(); goal('mauerbiene'); },
   // Obstbaum pflanzen (Art, Sorte, Unterlage, Platz) und entfernen
@@ -110,13 +110,13 @@ const CMD = {
     const tp = a && a.slice(0, 2) === 'T:' ? (() => { const [, t, g, x, k] = a.split(':'); return { t, x, o: t === 'cut' ? { g: +g, k: x } : t === 'graft' ? { g: +g, v: x, k } : t === 'reiser' ? { v: x } : {} }; })() : null;
     if (st.done[key] != null) {
       const d0 = st.done[key]; delete st.done[key]; const i = JOUR.findIndex((j) => j.t === 'work' && j.y === st.year && j.d === d0 && j.txt === txt); if (i >= 0) JOUR.splice(i, 1);
-      if (tp && tp.t !== 'nest' && tp.t !== 'hotel') { const o = tp.o, n = TACTS.length; TACTS = TACTS.filter((e) => !(e.t === tp.t && (e.tr === tr || (tp.t === 'reiser' && e.tr === 'boerse')) && e.d === d0 && e.y === st.year && (o.g == null || e.g === o.g) && (o.k == null || e.k === o.k) && (o.v == null || e.v === o.v))); if (TACTS.length !== n) { runSim(); scheduleThumbs(); } }
+      if (tp && tp.t !== 'nest' && tp.t !== 'hotel') { const o = tp.o, n = TACTS.length; if (tp.t === 'sturmobst') sturmPick(tr, d0, false); TACTS = TACTS.filter((e) => !(e.t === tp.t && (e.tr === tr || (tp.t === 'reiser' && e.tr === 'boerse')) && e.d === d0 && e.y === st.year && (o.g == null || e.g === o.g) && (o.k == null || e.k === o.k) && (o.v == null || e.v === o.v))); if (TACTS.length !== n) { runSim(); scheduleThumbs(); } }
       else if (ids) ids.forEach((id) => { if (hasAct(a, id, d0)) CMD.unact(a, id, d0); });
       else if (!tp && a && bb && hasAct(a, bb, d0)) CMD.unact(a, bb, d0);
     } else {
       st.done[key] = d; goal('abhaken');
       if (a === 'feed') CMD.feed(); else if (a === 'feeder') CMD.feeder(); else if (a === 'zaun') CMD.zaun(true);
-      if (tp) { const { t, x, o } = tp; if (t === 'nest') { if (!GARD.nest) GARD.nest = d <= seas('brutVon') ? st.year : st.year + 1; goal('nest'); } else if (t === 'hotel') { GARD[t] = true; placeProps(); goal('mauerbiene'); } else { const trR = t === 'reiser' ? (GARD.trees.some((q) => q.id === tr && q.s.G.some((gg) => gg.v === x && gg.L > 0.2)) ? tr : 'boerse') : tr; if (!treeCan(t, trR, o, d) && !hasTact(t, trR, d, o.g, o.k, o.v)) { TACTS.push(Object.assign({ t, tr: trR, d, y: st.year }, o)); if (t === 'reiser') st.reiser[x] = st.reiser[x] || st.year; if (t === 'cut') goal('schnitt'); if (t === 'thin') goal('duenn'); } } runSim(); scheduleThumbs(); }
+      if (tp) { const { t, x, o } = tp; if (t === 'nest') { if (!GARD.nest) GARD.nest = d <= seas('brutVon') ? st.year : st.year + 1; goal('nest'); } else if (t === 'hotel') { GARD[t] = true; placeProps(); goal('mauerbiene'); } else { const trR = t === 'reiser' ? (GARD.trees.some((q) => q.id === tr && q.s.G.some((gg) => gg.v === x && gg.L > 0.2)) ? tr : 'boerse') : tr; if (!treeCan(t, trR, o, d) && !hasTact(t, trR, d, o.g, o.k, o.v)) { if (t === 'sturmobst') sturmPick(trR, d, true); TACTS.push(Object.assign({ t, tr: trR, d, y: st.year }, o)); if (t === 'reiser') st.reiser[x] = st.reiser[x] || st.year; if (t === 'cut') goal('schnitt'); if (t === 'thin') goal('duenn'); } } runSim(); scheduleThumbs(); }
       else if (ids) { ids.forEach((id) => { if (!hasAct(a, id, d)) ACTS.push({ t: a, b: id, d, y: st.year }); }); runSim(); scheduleThumbs(); }
       else if (a && bb && !hasAct(a, bb, d)) { ACTS.push(Object.assign({ t: a, b: bb, d, y: st.year }, a === 'water' ? { mm: 10 } : {})); runSim(); scheduleThumbs(); }
       JOUR.push({ t: 'work', d, y: st.year, b, txt });

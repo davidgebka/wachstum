@@ -194,7 +194,7 @@ const treeLook3 = (t, d) => {
   T.crownM.color.set(col); T.lightM.color.set(col).multiplyScalar(1.18); T.balls.forEach((b) => { b.visible = sc > 0.01; b.scale.setScalar(b.userData.s * sc); });
   T.blosI.visible = bl; if (bl) { const k = SS(r.bloom - 6, r.bloom - 1, q) * (1 - SS(r.bloom + 4, r.bloom + 8, q)); T.crownM.color.set(lerpC(OBSTK.blueteKrone, sp.blos, k * 0.2)); T.lightM.color.set(lerpC(OBSTK.blueteKroneHell, sp.blos, k * 0.3)); T.blosM.color.set(sp.blos); placeBlos(T); }
   // Früchte
-  let n = 0, ripe = 0; r.grp.forEach((g) => { if (q < r.bloom + 25 || q > g.hw[1]) return; const left = 1 - cl01((q - g.hw[0]) / Math.max(1, g.hw[1] - g.hw[0])); n += g.n * left; ripe = Math.max(ripe, SS(g.hw[0] - 30, g.hw[0], q)); });
+  let n = 0, ripe = 0; r.grp.forEach((g) => { if (q < r.bloom + 25 || q > g.hw[1]) return; const left = 1 - cl01((q - g.hw[0]) / Math.max(1, g.hw[1] - g.hw[0])); n += g.n * Math.max(0, left - g.weg.reduce((a, w) => a + (w.d <= q ? w.f : 0), 0)); ripe = Math.max(ripe, SS(g.hw[0] - 30, g.hw[0], q)); });
   const show = n > 0 ? Math.min(36, Math.max(1, Math.round(n > 36 ? 12 + Math.sqrt(n) : n))) : 0, grow = SS(r.bloom + 25, r.bloom + 25 + 0.7 * (r.grp[0].hw[0] - r.bloom - 25), q);
   T.fruitM.color.set(lerpC(sp.unripe, sp.col, ripe));
   { const nf = Math.min(show, T.fruits.length), fsy = sp.fruitSy || (t.art === 'birne' ? 1.3 : 1); bQ.identity(); for (let i = 0; i < nf; i++) { const f = T.fruits[i], s2 = f.s * (0.35 + 0.65 * grow), s3 = s2 * fsy; bS.set(s2, s3, s2); T.fruitI.setMatrixAt(i, bM.compose(f.p, bQ, bS)); f.m.scale.set(s2, s3, s2); } T.fruitI.count = nf; T.fruitI.instanceMatrix.needsUpdate = true; T.fruitN = nf; fruitMode(T); }

@@ -386,6 +386,8 @@ REGDEF.lig = (S) => ({
     Tthin: ['Meno frutti, ma più buoni.', 'Lasciamo respirare il ramo.', 'I più piccoli vanno tolti, a malincuore.'],
     TwaterT: ['Un bel sorso alle radici profonde.', 'Piano, così l\'acqua entra bene nel terreno.', 'Anche gli alberi hanno sete d\'estate.'],
     Tdisc: ['Via l\'erba sotto l\'albero, così beve da solo.', 'Cerchio pulito attorno al tronco.'],
+    Tstuetz: ['Un sostegno sotto i rami carichi.', 'Così il vento non li spezza.'],
+    Tsturmobst: ['I frutti caduti sono ancora buoni.', 'Dopo il vento si raccoglie da terra.'],
     TnetT: ['Rete tesa bene, ma qualcuno lo lasciamo agli uccelli.', 'Pronti per la raccolta!'],
     TmulchT: ['Una coperta di pacciame per tenere l\'umidità.', 'Un palmo di spazio attorno al tronco.'],
     TfleeceT: ['Copriamo i fiori se fa freddo stanotte.', 'Delicati, non spezziamo nulla.'],

@@ -50,7 +50,7 @@ const czWhy = (t) => {
 };
 ACT.czWhy = (el) => { const k = el.dataset.k, t = czTasks(Math.floor(st.day)).find((x) => x.key === k); if (t && tipZuletzt !== k) tipAuf(el, czWhy(t), k); tipZuletzt = ''; };
 // Baumaufgaben kurz: der genaue Text steht hinter „Warum?“
-const TSHORT = { cut: 'schneiden', thin: 'Früchte ausdünnen', waterT: 'gießen', fleeceT: 'Blüten vor Frost schützen', band: 'Gürtel gegen Raupen', fall: 'Fallobst aufsammeln', rake: 'krankes Laub rechen', mumien: 'faule Früchte abnehmen', monilia: 'welke Triebe schneiden', graft: 'veredeln', reiser: 'Edelreiser holen', leim: 'Leimring gegen Ameisen' };
+const TSHORT = { cut: 'schneiden', thin: 'Früchte ausdünnen', waterT: 'gießen', fleeceT: 'Blüten vor Frost schützen', band: 'Gürtel gegen Raupen', fall: 'Fallobst aufsammeln', rake: 'krankes Laub rechen', mumien: 'faule Früchte abnehmen', monilia: 'welke Triebe schneiden', graft: 'veredeln', reiser: 'Edelreiser holen', leim: 'Leimring gegen Ameisen', stuetz: 'Äste vor dem Sturm stützen', sturmobst: 'Obst nach dem Sturm aufsammeln' };
 const czTreeLine = (t) => {
   if (/^T:(hotel|nest)/.test(t.act)) return t.t.replace(/: .*$/, '');
   const ta = t.act.split(':')[1], tr = treeById(t.tr);
@@ -216,7 +216,12 @@ const RCP = (typeof REG !== 'undefined' && Array.isArray(REG.recipes) && REG.rec
   ['pfann', 'Pfannkuchen mit Apfelmus', { 'n:ei': 3, Ap: 0.4 }],
   ['spinatei', 'Spinat mit Spiegelei', { N: 0.3, P: 0.4, 'n:ei': 2 }],
   ['honigerd', 'Erdbeeren mit Honig', { R: 0.3, 'n:honig': 0.1 }],
-  ['honigkuchen', 'Honigkuchen', { 'n:honig': 0.5, 'n:ei': 2 }]
+  ['honigkuchen', 'Honigkuchen', { 'n:honig': 0.5, 'n:ei': 2 }],
+  ['hutzelbrot', 'Hutzelbrot', { 'h:hutzeln': 1, 'h:apfelringe': 1 }],
+  ['krautspatz', 'Krautspätzle', { 'h:kohlrabikraut': 1, Z: 0.05 }],
+  ['vesper', 'Vesperbrett mit Salzgurken', { 'h:salzgurken': 1, D: 0.1 }],
+  ['griess', 'Grießbrei mit Zwetschgen', { 'h:zwetschgenglas': 1 }],
+  ['nudeln', 'Nudeln mit Tomatensoße', { 'h:tomatenglas': 1 }]
 ];
 const yearPick = (own) => { const o = {}; (own ? ownPicks() : st.pick).forEach((p) => { if (p.y === st.year) o[p.k] = (o[p.k] || 0) + p.kg; }); return o; };
 // Zutat vorhanden? „h:id“ meint etwas Getrocknetes aus dem Vorrat (28f-haltbar.js)

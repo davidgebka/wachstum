@@ -94,7 +94,7 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Das Schema dazu ste
 | `birds` | immer | Mindestens 15 Vogelarten mit Monatskurve und Rollen `wurm`, `laus`, `beere` |
 | `birdCalls` | ja, eigener Wert | Vogelstimmen aus `CALLK` |
 | `fauna` | ja, eigener Wert | Wildtiere nach Rolle (`schnecke`, `mauer`, `laut` …) |
-| `wild` | freiwillig | Seltener Besuch, der Beete umgräbt (`41-schaeden.js`, `67b-wildschwein.js`); fehlt das Feld, kommt keiner |
+| `wild` | freiwillig | Wilder Gast mit Hunger: `k` = cinghiale, kaninchen oder saru (`WILDART` in `41-schaeden.js`, Bild `67b-wildschwein.js`); fehlt das Feld, kommt keiner |
 
 ### Pflanzen
 | Feld | Pflicht | Bedeutung |
@@ -158,7 +158,7 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Das Schema dazu ste
 | `beetDe` | außer Süd | Deutsche Bedeutung der Beetnamen aus `g0`: steht klein auf dem Schild und in den deutschen Aufgaben |
 | `listSep` | außer Süd | Wort für „und“ in Aufzählungen |
 | `bloomMsg` | außer Süd | Meldungen zur ersten Blüte |
-| `haltbar` | freiwillig | Ernte trocknen (`28f-haltbar.js`): `ort` offen in der Sonne oder unter dem Dach, `sachen` mit Kultur, Menge, Trockentagen und Jahreszeit. Fehlt das Feld, gibt es keine Verarbeitung. In Rezepten heißt Getrocknetes `h:id` |
+| `haltbar` | freiwillig | Ernte haltbar machen (`28f-haltbar.js`): `ort` offen in der Sonne oder unter dem Dach, `sachen` mit Kultur, Menge, Tagen und Jahreszeit, `art` trocken (Standard), gaer (Steintopf) oder glas (einkochen). Fehlt das Feld, gibt es keine Verarbeitung. In Rezepten heißt Getrocknetes `h:id` |
 
 ### Tiere
 | Feld | Pflicht | Bedeutung |

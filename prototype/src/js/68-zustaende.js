@@ -15,7 +15,7 @@ const treeLausAt = (t, d) => { const r = TSIM[t.id]; if (!r || !r.laus) return 0
 const treeAntsAt = (t, d) => treeLausAt(t, d) > 0.05 && !treeLeimOn(t, d) && WX.tmax[Math.max(1, Math.min(366, Math.floor(d)))] > 12;
 // Vogelnetz: dunkelgrünes Gitter, über Beet (Tunnel) oder Baumkrone
 const netM = new THREE.MeshBasicMaterial({ map: (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); g.strokeStyle = SZZC.netz; g.lineWidth = 3; for (let i = 0; i <= 64; i += 16) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 64); g.stroke(); g.beginPath(); g.moveTo(0, i); g.lineTo(64, i); g.stroke(); } const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(10, 10); return t; })(), transparent: true, side: THREE.DoubleSide, depthWrite: false });
-const treeNetOn = (t, d) => TACTS.some((e) => e.t === 'netT' && e.tr === t.id && e.y === st.year && d >= e.d && d <= seas('netzBis'));
+const treeNetOn = (t, d) => TACTS.some((e) => e.t === 'netT' && e.tr === t.id && e.y === st.year && d >= e.d && d <= (BIRDTREE[t.art] || !TSIM[t.id] || !TSIM[t.id].grp.length ? seas('netzBis') : Math.max(...TSIM[t.id].grp.map((q) => q.hw[1]))));
 let stKey = '';
 // feste Formen, nur skaliert (nie freigeben): Halbtunnel entlang z, Kugel, Rohr, Scheibe
 const STG = { tun: new THREE.CylinderGeometry(1, 1, 1, 18, 1, true, Math.PI / 2, Math.PI).rotateX(Math.PI / 2), ball: new THREE.SphereGeometry(1, 20, 14), tube: new THREE.CylinderGeometry(1, 1, 0.07, 16, 1, true), disc: new THREE.CircleGeometry(1, 32) };

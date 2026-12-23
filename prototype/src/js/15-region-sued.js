@@ -209,6 +209,17 @@ REGIONS.sued = {
       'Mei, ist das schön hier. Jetzt erst mal Brotzeit.'
     ]
   },
+  // Haltbar machen (28f-haltbar.js, I3). Weißkohl wächst im Spiel nicht, gehobelter Kohlrabi gärt genauso zu Kraut. Mengen und Tage geschätzt.
+  haltbar: { ort: 'dach', n: 'Haltbar machen', t: 'Schnüre unter dem Dachrand, Steintopf und Einmachgläser. So reicht die Ernte bis in den Winter.', sachen: [
+    { id: 'apfelringe', n: 'Apfelringe', t: 'In Ringe geschnitten, auf die Schnur gefädelt.', k: 'Ap', kg: 1.2, tage: 6, von: 225, bis: 340, c: 'creme', form: 'ring', say: 'Apfelringe auf die Schnur, wie bei der Oma.' },
+    { id: 'hutzeln', n: 'Hutzeln', t: 'Getrocknete Birnen fürs Hutzelbrot.', k: 'Bi', kg: 1.2, tage: 9, von: 225, bis: 330, c: 'bronze', form: 'kugel', say: 'Des gibt a guts Hutzelbrot.' },
+    { id: 'kohlrabikraut', n: 'Kohlrabikraut', t: 'Fein gehobelt, gesalzen und gestampft. Gärt wie Sauerkraut.', k: 'K', kg: 1, tage: 21, von: 140, bis: 335, art: 'gaer', c: 'papier', form: 'streifen', say: 'Fest stampfen, bis der Saft drübersteht.' },
+    { id: 'salzgurken', n: 'Salzgurken', t: 'Mit Dill in der Salzlake.', k: 'U', kg: 1, tage: 10, von: 180, bis: 285, art: 'gaer', c: 'oliv', form: 'streifen', say: 'Ab in die Lake mit euch.' },
+    { id: 'zwetschgenglas', n: 'Eingemachte Zwetschgen', t: 'Mit etwas Zimt im Glas.', k: 'Zw', kg: 1, tage: 1, von: 200, bis: 300, art: 'glas', c: 'indigo', form: 'kugel', say: 'Deckel zu, der Winter kann kommen.' },
+    { id: 'tomatenglas', n: 'Tomatensoße im Glas', t: 'Eingekocht, bis der Löffel stehen bleibt.', k: 'T', kg: 1.5, tage: 1, von: 195, bis: 300, art: 'glas', c: 'zinnober', form: 'kugel', say: 'Rühren, rühren, bloß nicht anbrennen.' }
+  ] },
+  // Wilder Gast (41-schaeden.js): frisst an, was Kaninchen mögen (Wunsch David, 23.12.2026)
+  wild: { k: 'kaninchen', n: 'Wildkaninchen', t: 'Kommt in der Dämmerung und frisst am liebsten Salat, Möhrengrün, Kohlrabi, Bohnen und Petersilie.' },
   birds: [
     { k: 'spatz', n: 'Haussperling', p: regYr(0.7, 0.8), wo: 'boden', fh: 1, pt: 1, t: 'Der Haussperling lebt gesellig in Gruppen und nistet unter Dachziegeln. Er badet gern im Staub.' },
     { k: 'amsel', n: 'Amsel', ro: ['wurm', 'beere'], pl: 'Amseln', p: regYr(0.95, 0.9), wo: 'boden', pt: 1, t: 'Die Amsel sucht im Rasen nach Würmern und Larven. Nach Regen kommen die Regenwürmer hoch, da lohnt sich das Suchen.' },

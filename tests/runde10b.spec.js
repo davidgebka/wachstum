@@ -67,7 +67,7 @@ test('Kleidung nach Wetter: Regenjacke, Winterjacke, Sommersachen; abschaltbar',
 
 test('Regionen-Paket: Saatfenster und Vögel kommen aus Süddeutschland', async () => {
   const page = rechner();
-  expect(await page.evaluate(() => window.__api.region())).toMatchObject({ k: 'sued', n: 'Süddeutschland', win: true, birds: 23 });
+  expect(await page.evaluate(() => window.__api.region())).toMatchObject({ k: 'sued', n: 'Süddeutschland', win: true, birds: 25 });
   // Zugvögel nur im Sommer, Wintergäste nur im Winter
   const r = await page.evaluate(() => {
     const seen = (from, to) => { const s = new Set(); for (let d = from; d <= to; d++) window.__api.guests(d).forEach((k) => s.add(k)); return s; };
@@ -100,9 +100,9 @@ test('Futterhaus: aufhängen, füllen, mehr Gäste im Winter; Vogelbuch zählt A
   expect(await page.evaluate(() => Object.keys(window.__st.vb).length)).toBe(5);
   expect(await page.evaluate(() => ({ v5: !!window.__st.goals.vogel5, wg: !!window.__st.goals.wintergast, fh: !!window.__st.goals.futterhaus }))).toEqual({ v5: true, wg: true, fh: true });
   await reiter(page, 'buecher');
-  await expect(page.locator('#secPlant [data-act=nbuch]')).toContainText('5/23 Vögel');
+  await expect(page.locator('#secPlant [data-act=nbuch]')).toContainText('5/25 Vögel');
   await page.click('#secPlant [data-act=nbuch]'); await page.click('#dlg [data-nbt=tiere]');
-  await expect(page.locator('#dlg .note').first()).toContainText('5 von 23 Arten');
+  await expect(page.locator('#dlg .note').first()).toContainText('5 von 25 Arten');
   await expect(page.locator('#dlg .note').first()).toContainText('8 Punkte');
   await expect(page.locator('#dlg .vb.yes')).toHaveCount(5);
   // gespeichert und nach dem Laden noch da

@@ -131,7 +131,7 @@ const moveThing = (dr, x, z) => {
 };
 const moveDone = (dr) => { const o = typeof dr.w === 'string' ? GARD[dr.w] : dr.w.spec; const nx = o.x, nz = o.z; if (nx === dr.x0 && nz === dr.z0) return; /* nur angetippt */ o.x = dr.x0; o.z = dr.z0; pushUndo(); o.x = nx; o.z = nz; applyGarden(false); goal('bauen'); };
 
-// ---- Wildschweinzaun (Ligurien): bauen und abbauen; Bild in 67b-wildschwein.js ----
+// ---- Zaun gegen wilde Gäste (41-schaeden.js): bauen und abbauen; Bild in 67b-wildschwein.js ----
 CMD.zaun = (an) => { pushUndo(); if (an) GARD.zaun = { y: st.year, d: today() }; else delete GARD.zaun; resim(); };
-ACT.zaun = () => { const an = !GARD.zaun; CMD.zaun(an); toast(an ? 'Der Zaun steht. Wildschweine kommen nicht mehr in den Garten.' : 'Der Zaun ist abgebaut.'); if (an && isCozy()) figDo({ x: 0, z: LAWN.z + LAWN.d / 2 - 0.5 }, 'kneel', sayV('boar_zaun'), heart); renderPanel(); };
-const zaunHtml = () => (REG.wild ? '<h3>Wildschweinzaun</h3><div class="note">' + (GARD.zaun ? 'Der Zaun steht: Wildschweine kommen nicht in die Beete.' : REG.wild.n + ': ' + REG.wild.t + ' Ein Zaun mit einem Draht dicht am Boden hält es sicher ab, ein Hund verscheucht es in gut der Hälfte der Nächte.') + '</div><div class="btnrow"><button class="btn ' + (GARD.zaun ? 'weg' : 'ghost') + '" data-act="zaun">' + (GARD.zaun ? 'Zaun abbauen' : 'Zaun bauen') + '</button></div>' : '');
+ACT.zaun = () => { const an = !GARD.zaun; CMD.zaun(an); toast(an ? wildArt().steht : 'Der Zaun ist abgebaut.'); if (an && isCozy()) figDo({ x: 0, z: LAWN.z + LAWN.d / 2 - 0.5 }, 'kneel', sayV('boar_zaun'), heart); renderPanel(); };
+const zaunHtml = () => (REG.wild ? '<h3>' + wildArt().zaun + '</h3><div class="note">' + (GARD.zaun ? wildArt().haelt : REG.wild.n + ': ' + REG.wild.t + ' ' + wildArt().hilft) + '</div><div class="btnrow"><button class="btn ' + (GARD.zaun ? 'weg' : 'ghost') + '" data-act="zaun">' + (GARD.zaun ? 'Zaun abbauen' : 'Zaun bauen') + '</button></div>' : '');

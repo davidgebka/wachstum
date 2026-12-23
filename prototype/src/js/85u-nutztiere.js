@@ -11,7 +11,7 @@ const nutzWarum = (k) => { // Grund, warum es gerade nicht geht, sonst ''
 };
 CMD.stall = (o) => { const q = sanNutzEins(o); if (!q || GARD.build || nutzVon(q.k) || nutzAlle().length >= nutzMax()) return false; pushUndo(); CMD.build({ k: 'stall', nutz: q, steps: NUTZ[q.k].schritte }); buildGrid(); return true; };
 CMD.nutzSet = (k, patch) => { const o = nutzVon(k); if (!o) return false; GARD.nutz = GARD.nutz.map((q) => (q.k === k ? sanNutzEins(Object.assign({}, q, patch)) : q)); buildGrid(); resim(); return true; };
-CMD.nutzWeg = (k) => { if (!nutzVon(k)) return; pushUndo(); GARD.nutz = GARD.nutz.filter((o) => o.k !== k); if (!GARD.nutz.length) { delete GARD.nutz; } if (!nutzVon('huhn') && !nutzVon('ziege')) { GARD.beds.forEach((b) => { delete b.schutz; }); BEDS.forEach((b) => { b.schutz = b.spec.schutz = false; }); } buildGrid(); resim(); };
+CMD.nutzWeg = (k) => { if (!nutzVon(k)) return; pushUndo(); GARD.nutz = GARD.nutz.filter((o) => o.k !== k); if (!GARD.nutz.length) { delete GARD.nutz; } if (!nutzVon('huhn') && !nutzVon('ziege') && !(wildArt() && wildArt().beet)) { GARD.beds.forEach((b) => { delete b.schutz; }); BEDS.forEach((b) => { b.schutz = b.spec.schutz = false; }); } buildGrid(); resim(); };
 CMD.schutz = (bedN, an) => { const b = BEDS[bedN]; b.spec.schutz = b.schutz = an == null ? !b.schutz : !!an; resim(); };
 CMD.nutzSchalter = (t, b, an) => { const d = today(); ACTS = ACTS.filter((e) => !(e.t === t && e.b === b && e.d === d && (e.y || Y0) === st.year)); CMD.act(t, b, { mm: an ? 1 : 2 }); };
 // Einzug, wenn die Baustelle fertig ist (85i-bauen.js)

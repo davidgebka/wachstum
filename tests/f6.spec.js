@@ -128,16 +128,17 @@ for (const region of ['sued', 'lig', 'jp']) test('F6 Rankhilfen ' + region + ': 
     expect(spaet, wo).toBeGreaterThan(0.99); expect(frueh, wo).toBeGreaterThanOrEqual(spaet - 0.001); if (w >= 0.7) expect(frueh, wo).toBeGreaterThan('BY'.includes(k) ? 1.25 : 1.05); if (!w) expect(frueh, wo).toBeCloseTo(1, 5); }));
 });
 
-test('F6 Haltbar machen: Ligurien trocknet in der Sonne, Japan unter dem Vordach, Süddeutschland noch nicht; Verbrauch, Regen, Jahreswechsel und Rezepte stimmen', async () => {
+test('F6 Haltbar machen: Ligurien trocknet in der Sonne, Japan unter dem Vordach, Süddeutschland kocht ein und vergärt; Verbrauch, Regen, Jahreswechsel und Rezepte stimmen', async () => {
   const lauf = (region, id, k, d, regen) => rechner({ region }).evaluate(([id, k, d, regen]) => window.__api.tx((o) => {
     const st = window.__st, D = o.haltDef(id); if (!D) return null; for (let q = 1; q <= 366; q++) { o.WX.rain[q] = regen; o.WX.tmax[q] = D.kalt ? 8 : 28; }
     st.day = d; st.pick = [{ y: st.year, d: d - 1, b: 'I', k, kg: D.kg * 1.5 }]; const A = window.__api, eins = A.cmd('trocknen', id), zwei = A.cmd('trocknen', id); let n = 0;
     while (st.darre.length && n < 60) { n++; st.day++; if (st.day > 366) { st.year++; st.day = 1; } o.haltTick(); }
     return { eins, zwei, n, tage: D.tage, glas: st.glas[id] || 0, rcp: Object.keys(st.rcp) }; }), [id, k, d, regen]);
-  const [sonne, nass, kaki, rettich, sued] = await Promise.all([lauf('lig', 'pomodori', 'T', 200, 0), lauf('lig', 'pomodori', 'T', 200, 6), lauf('jp', 'hoshigaki', 'Ka', 300, 0), lauf('jp', 'kiriboshi', 'd', 362, 6), lauf('sued', 'pomodori', 'T', 200, 0)]);
+  const [sonne, nass, kaki, rettich, fremd, kraut, glas] = await Promise.all([lauf('lig', 'pomodori', 'T', 200, 0), lauf('lig', 'pomodori', 'T', 200, 6), lauf('jp', 'hoshigaki', 'Ka', 300, 0), lauf('jp', 'kiriboshi', 'd', 362, 6), lauf('sued', 'pomodori', 'T', 200, 0), lauf('sued', 'kohlrabikraut', 'K', 200, 6), lauf('sued', 'zwetschgenglas', 'Zw', 230, 6)]);
   expect(sonne).toMatchObject({ eins: true, zwei: false, glas: 1 }); expect(Math.abs(sonne.n - sonne.tage)).toBeLessThan(2); expect(sonne.rcp).toContain('pasta_secchi');
   expect(nass).toMatchObject({ glas: 0 }); expect(nass.n).toBeLessThan(6); // Dauerregen verdirbt die Ladung
-  expect(kaki).toMatchObject({ glas: 1, n: 28 }); expect(rettich.glas).toBe(1); expect(rettich.n).toBeGreaterThan(rettich.tage); expect(sued).toBeNull();
+  expect(kaki).toMatchObject({ glas: 1, n: 28 }); expect(rettich.glas).toBe(1); expect(rettich.n).toBeGreaterThan(rettich.tage); expect(fremd).toBeNull();
+  expect(kraut).toMatchObject({ eins: true, zwei: false, glas: 1, n: 21 }); expect(glas).toMatchObject({ glas: 1, n: 1 }); expect(glas.rcp).toContain('griess'); // das Wetter spielt keine Rolle
 });
 
 test('F6 Baumschnitt: das Astwerk zeigt, was weg soll; jeder Schnitt nimmt genau das heraus und hinterlässt eine Wunde am Baum', async () => {

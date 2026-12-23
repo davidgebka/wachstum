@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.46",
-    "generatedAt": "2026-12-23T11:14:10.887Z",
+    "version": "0.47",
+    "generatedAt": "2026-12-23T11:30:42.005Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -1109,6 +1109,100 @@
           "Pause muss sein, die Beete laufen nicht davon.",
           "Mei, ist das schön hier. Jetzt erst mal Brotzeit."
         ]
+      },
+      "haltbar": {
+        "ort": "dach",
+        "n": "Haltbar machen",
+        "t": "Schnüre unter dem Dachrand, Steintopf und Einmachgläser. So reicht die Ernte bis in den Winter.",
+        "sachen": [
+          {
+            "id": "apfelringe",
+            "n": "Apfelringe",
+            "t": "In Ringe geschnitten, auf die Schnur gefädelt.",
+            "k": "Ap",
+            "kg": 1.2,
+            "tage": 6,
+            "von": 225,
+            "bis": 340,
+            "c": "creme",
+            "form": "ring",
+            "say": "Apfelringe auf die Schnur, wie bei der Oma."
+          },
+          {
+            "id": "hutzeln",
+            "n": "Hutzeln",
+            "t": "Getrocknete Birnen fürs Hutzelbrot.",
+            "k": "Bi",
+            "kg": 1.2,
+            "tage": 9,
+            "von": 225,
+            "bis": 330,
+            "c": "bronze",
+            "form": "kugel",
+            "say": "Des gibt a guts Hutzelbrot."
+          },
+          {
+            "id": "kohlrabikraut",
+            "n": "Kohlrabikraut",
+            "t": "Fein gehobelt, gesalzen und gestampft. Gärt wie Sauerkraut.",
+            "k": "K",
+            "kg": 1,
+            "tage": 21,
+            "von": 140,
+            "bis": 335,
+            "art": "gaer",
+            "c": "papier",
+            "form": "streifen",
+            "say": "Fest stampfen, bis der Saft drübersteht."
+          },
+          {
+            "id": "salzgurken",
+            "n": "Salzgurken",
+            "t": "Mit Dill in der Salzlake.",
+            "k": "U",
+            "kg": 1,
+            "tage": 10,
+            "von": 180,
+            "bis": 285,
+            "art": "gaer",
+            "c": "oliv",
+            "form": "streifen",
+            "say": "Ab in die Lake mit euch."
+          },
+          {
+            "id": "zwetschgenglas",
+            "n": "Eingemachte Zwetschgen",
+            "t": "Mit etwas Zimt im Glas.",
+            "k": "Zw",
+            "kg": 1,
+            "tage": 1,
+            "von": 200,
+            "bis": 300,
+            "art": "glas",
+            "c": "indigo",
+            "form": "kugel",
+            "say": "Deckel zu, der Winter kann kommen."
+          },
+          {
+            "id": "tomatenglas",
+            "n": "Tomatensoße im Glas",
+            "t": "Eingekocht, bis der Löffel stehen bleibt.",
+            "k": "T",
+            "kg": 1.5,
+            "tage": 1,
+            "von": 195,
+            "bis": 300,
+            "art": "glas",
+            "c": "zinnober",
+            "form": "kugel",
+            "say": "Rühren, rühren, bloß nicht anbrennen."
+          }
+        ]
+      },
+      "wild": {
+        "k": "kaninchen",
+        "n": "Wildkaninchen",
+        "t": "Kommt in der Dämmerung und frisst am liebsten Salat, Möhrengrün, Kohlrabi, Bohnen und Petersilie."
       },
       "birds": [
         {
@@ -2922,9 +3016,17 @@
           "草を取って風通しよく。",
           "根元もすっきり。"
         ],
+        "Tstuetz": [
+          "台風の前に枝を支えておこう。",
+          "支柱、よし！"
+        ],
+        "Tsturmobst": [
+          "落ちた実、まだ食べられるよ。",
+          "台風のあとは拾いもの。"
+        ],
         "TnetT": [
-          "鳥よけネット、よし！",
-          "ヒヨドリさんに譲れないもん。",
+          "ネット、よし！",
+          "サルにもヒヨドリにも譲れないもん。",
           "大切に守ろうね。"
         ],
         "TmulchT": [
@@ -3173,16 +3275,16 @@
           "手もさっぱり。"
         ],
         "boar_schaden": [
-          "わっ、イノシシが畑に！",
-          "こら、それはうちの野菜だよ！"
+          "わっ、サルが来てる！",
+          "こら、それはうちのだよ！"
         ],
         "boar_weg": [
-          "イノシシが来たけど、帰っていったね。",
+          "サルが来たけど、帰っていったね。",
           "ここには入れないよ。"
         ],
         "boar_zaun": [
-          "これでイノシシも入れないね。",
-          "柵は地面すれすれに張らないとね。"
+          "これでサルも入れないね。",
+          "電気柵、よし！"
         ],
         "dig_corner": [
           "よし、ここで好きなだけ掘っていいよ！",
@@ -3388,6 +3490,72 @@
           "ちょっと一息つくべ。",
           "縁側でのんびりしよう。"
         ]
+      },
+      "haltbar": {
+        "ort": "dach",
+        "n": "Auf der Veranda trocknen",
+        "t": "An Schnüren unter dem Vordach. Der Regen kommt nicht heran, feuchte Luft bremst.",
+        "sachen": [
+          {
+            "id": "umeboshi",
+            "n": "Umeboshi (梅干し)",
+            "t": "Gesalzene Ume, ein paar Tage an der Luft.",
+            "k": "Um",
+            "kg": 0.8,
+            "tage": 5,
+            "von": 165,
+            "bis": 240,
+            "c": "altrosa",
+            "form": "kugel",
+            "say": "梅干し、すっぱいぞ！"
+          },
+          {
+            "id": "yukari",
+            "n": "Shiso-Blätter (ゆかり)",
+            "t": "Rote Blätter für Yukari-Streuwürze.",
+            "k": "i",
+            "kg": 0.08,
+            "tage": 5,
+            "von": 170,
+            "bis": 280,
+            "c": "indigo",
+            "form": "bund",
+            "say": "しそのいい香り。"
+          },
+          {
+            "id": "hoshigaki",
+            "n": "Hoshigaki (干し柿)",
+            "t": "Geschälte Kaki, bis der Zucker weiß ausblüht. Braucht kühle Luft.",
+            "k": "Ka",
+            "kg": 1.5,
+            "tage": 28,
+            "von": 285,
+            "bis": 350,
+            "kalt": 1,
+            "c": "terrakotta",
+            "form": "kugel",
+            "say": "柿の皮をむいて、軒先へ。"
+          },
+          {
+            "id": "kiriboshi",
+            "n": "Kiriboshi-Daikon (切り干し大根)",
+            "t": "Rettich in Streifen, getrocknet im Winterwind.",
+            "k": "d",
+            "kg": 0.8,
+            "tage": 9,
+            "von": 295,
+            "bis": 60,
+            "kalt": 1,
+            "c": "papier",
+            "form": "streifen",
+            "say": "大根は細く切って、風にまかせる。"
+          }
+        ]
+      },
+      "wild": {
+        "k": "saru",
+        "n": "Japanmakaken (ニホンザル)",
+        "t": "Kommen als kleiner Trupp vom Berg, vor allem im Herbst, und holen reifes Obst und Gemüse."
       },
       "birds": [
         {
@@ -3917,67 +4085,6 @@
       "wip": false,
       "ownLook": true,
       "strom": "netz",
-      "haltbar": {
-        "ort": "dach",
-        "n": "Auf der Veranda trocknen",
-        "t": "An Schnüren unter dem Vordach. Der Regen kommt nicht heran, feuchte Luft bremst.",
-        "sachen": [
-          {
-            "id": "umeboshi",
-            "n": "Umeboshi (梅干し)",
-            "t": "Gesalzene Ume, ein paar Tage an der Luft.",
-            "k": "Um",
-            "kg": 0.8,
-            "tage": 5,
-            "von": 165,
-            "bis": 240,
-            "c": "altrosa",
-            "form": "kugel",
-            "say": "梅干し、すっぱいぞ！"
-          },
-          {
-            "id": "yukari",
-            "n": "Shiso-Blätter (ゆかり)",
-            "t": "Rote Blätter für Yukari-Streuwürze.",
-            "k": "i",
-            "kg": 0.08,
-            "tage": 5,
-            "von": 170,
-            "bis": 280,
-            "c": "indigo",
-            "form": "bund",
-            "say": "しそのいい香り。"
-          },
-          {
-            "id": "hoshigaki",
-            "n": "Hoshigaki (干し柿)",
-            "t": "Geschälte Kaki, bis der Zucker weiß ausblüht. Braucht kühle Luft.",
-            "k": "Ka",
-            "kg": 1.5,
-            "tage": 28,
-            "von": 285,
-            "bis": 350,
-            "kalt": 1,
-            "c": "terrakotta",
-            "form": "kugel",
-            "say": "柿の皮をむいて、軒先へ。"
-          },
-          {
-            "id": "kiriboshi",
-            "n": "Kiriboshi-Daikon (切り干し大根)",
-            "t": "Rettich in Streifen, getrocknet im Winterwind.",
-            "k": "d",
-            "kg": 0.8,
-            "tage": 9,
-            "von": 295,
-            "bis": 60,
-            "kalt": 1,
-            "c": "papier",
-            "form": "streifen",
-            "say": "大根は細く切って、風にまかせる。"
-          }
-        ]
-      },
       "recipes": [
         [
           "imoni",
@@ -5742,6 +5849,14 @@
           "Via l'erba sotto l'albero, così beve da solo.",
           "Cerchio pulito attorno al tronco."
         ],
+        "Tstuetz": [
+          "Un sostegno sotto i rami carichi.",
+          "Così il vento non li spezza."
+        ],
+        "Tsturmobst": [
+          "I frutti caduti sono ancora buoni.",
+          "Dopo il vento si raccoglie da terra."
+        ],
         "TnetT": [
           "Rete tesa bene, ma qualcuno lo lasciamo agli uccelli.",
           "Pronti per la raccolta!"
@@ -6159,6 +6274,70 @@
           "Senti le cicale? Questa è la Liguria.",
           "Acqua preziosa, caffè forte, orto tranquillo."
         ]
+      },
+      "haltbar": {
+        "ort": "sonne",
+        "n": "In der Sonne trocknen",
+        "t": "Auf dem Holzrost vor der Hütte. Heiße, trockene Tage bringen es voran, Regen wirft es zurück.",
+        "sachen": [
+          {
+            "id": "pomodori",
+            "n": "Pomodori secchi",
+            "t": "Halbierte Tomaten mit Salz.",
+            "k": "T",
+            "kg": 1,
+            "tage": 6,
+            "von": 175,
+            "bis": 265,
+            "c": "zinnober",
+            "form": "scheibe",
+            "say": "Al sole, pomodori miei!"
+          },
+          {
+            "id": "melanzane",
+            "n": "Melanzane secche",
+            "t": "Auberginen in dünnen Scheiben.",
+            "k": "e",
+            "kg": 0.8,
+            "tage": 4,
+            "von": 175,
+            "bis": 265,
+            "c": "altrosa",
+            "form": "scheibe",
+            "say": "A fettine sottili, così seccano bene."
+          },
+          {
+            "id": "fichi",
+            "n": "Fichi secchi",
+            "t": "Reife Feigen, täglich gewendet.",
+            "k": "Fi",
+            "kg": 1,
+            "tage": 7,
+            "von": 180,
+            "bis": 280,
+            "c": "bronze",
+            "form": "scheibe",
+            "say": "Fichi al sole, dolci d’inverno."
+          },
+          {
+            "id": "origano",
+            "n": "Origano in mazzi",
+            "t": "Kleine Bündel, kurz vor der Blüte geschnitten.",
+            "k": "o",
+            "kg": 0.03,
+            "tage": 5,
+            "von": 130,
+            "bis": 285,
+            "c": "oliv",
+            "form": "bund",
+            "say": "Che profumo, l’origano!"
+          }
+        ]
+      },
+      "wild": {
+        "k": "cinghiale",
+        "n": "Wildschwein (Cinghiale)",
+        "t": "Kommt in manchen Nächten aus der Macchia, vor allem im Herbst, und bricht Beete nach Wurzeln und Larven auf."
       },
       "birds": [
         {
@@ -6689,70 +6868,6 @@
       "waterCap": 1200,
       "roofCatch": 0.8,
       "wiese": "kraeuter",
-      "wild": {
-        "k": "cinghiale",
-        "n": "Wildschwein (Cinghiale)",
-        "t": "Kommt in manchen Nächten aus der Macchia, vor allem im Herbst, und bricht Beete nach Wurzeln und Larven auf."
-      },
-      "haltbar": {
-        "ort": "sonne",
-        "n": "In der Sonne trocknen",
-        "t": "Auf dem Holzrost vor der Hütte. Heiße, trockene Tage bringen es voran, Regen wirft es zurück.",
-        "sachen": [
-          {
-            "id": "pomodori",
-            "n": "Pomodori secchi",
-            "t": "Halbierte Tomaten mit Salz.",
-            "k": "T",
-            "kg": 1,
-            "tage": 6,
-            "von": 175,
-            "bis": 265,
-            "c": "zinnober",
-            "form": "scheibe",
-            "say": "Al sole, pomodori miei!"
-          },
-          {
-            "id": "melanzane",
-            "n": "Melanzane secche",
-            "t": "Auberginen in dünnen Scheiben.",
-            "k": "e",
-            "kg": 0.8,
-            "tage": 4,
-            "von": 175,
-            "bis": 265,
-            "c": "altrosa",
-            "form": "scheibe",
-            "say": "A fettine sottili, così seccano bene."
-          },
-          {
-            "id": "fichi",
-            "n": "Fichi secchi",
-            "t": "Reife Feigen, täglich gewendet.",
-            "k": "Fi",
-            "kg": 1,
-            "tage": 7,
-            "von": 180,
-            "bis": 280,
-            "c": "bronze",
-            "form": "scheibe",
-            "say": "Fichi al sole, dolci d’inverno."
-          },
-          {
-            "id": "origano",
-            "n": "Origano in mazzi",
-            "t": "Kleine Bündel, kurz vor der Blüte geschnitten.",
-            "k": "o",
-            "kg": 0.03,
-            "tage": 5,
-            "von": 130,
-            "bis": 285,
-            "c": "oliv",
-            "form": "bund",
-            "say": "Che profumo, l’origano!"
-          }
-        ]
-      },
       "recipes": [
         [
           "pesto",
@@ -13422,6 +13537,8 @@
       "Tthin",
       "TwaterT",
       "Tdisc",
+      "Tstuetz",
+      "Tsturmobst",
       "TnetT",
       "TmulchT",
       "TfleeceT",
@@ -13813,6 +13930,14 @@
         "Gras weg, Platz für die Wurzeln.",
         "Eine ordentliche Baumscheibe.",
         "Das Gras hier trinkt dem Baum sonst alles weg."
+      ],
+      "Tstuetz": [
+        "Eine Stütze unter jeden schweren Ast.",
+        "So hält das auch bei Wind."
+      ],
+      "Tsturmobst": [
+        "Schade drum, aber die guten nehme ich mit.",
+        "Nach dem Sturm wird aufgelesen."
       ],
       "TnetT": [
         "So, ihr Stare, die Kirschen sind für uns.",
@@ -14326,16 +14451,16 @@
         "Gut verdünnen, dann bleibt alles grün."
       ],
       "boar_schaden": [
-        "Oh nein, ein Wildschwein in den Beeten!",
-        "Weg da, das ist mein Gemüse!"
+        "He, ein Kaninchen im Beet!",
+        "Weg da, das ist mein Salat!"
       ],
       "boar_weg": [
-        "Da war ein Wildschwein. Es ist wieder weg.",
-        "Hier kommst du nicht rein!"
+        "Da war ein Kaninchen. Schon ist es wieder weg.",
+        "Hier kommst du nicht rein, Langohr!"
       ],
       "boar_zaun": [
-        "So, da kommt kein Wildschwein mehr durch.",
-        "Der Draht muss dicht am Boden sitzen."
+        "So, da kommt kein Kaninchen mehr durch.",
+        "Unten eingraben, sonst buddelt es sich durch."
       ],
       "dig_corner": [
         "Hier darfst du buddeln.",
@@ -14642,7 +14767,7 @@
           "id": "say",
           "label": "SAYS (Basis)",
           "status": "ok",
-          "detail": "117/117 (Quelle: 64-sprueche.js)"
+          "detail": "119/119 (Quelle: 64-sprueche.js)"
         }
       ]
     },
@@ -14770,7 +14895,7 @@
           "id": "say",
           "label": "SAYS 100%",
           "status": "ok",
-          "detail": "117/117"
+          "detail": "119/119"
         }
       ]
     },
@@ -14898,7 +15023,7 @@
           "id": "say",
           "label": "SAYS 100%",
           "status": "ok",
-          "detail": "117/117"
+          "detail": "119/119"
         }
       ]
     }

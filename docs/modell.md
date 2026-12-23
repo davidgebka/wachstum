@@ -67,7 +67,9 @@ Ein Baum hat Alter, fünf Astgruppen und vier Werte, die ins nächste Jahr trage
 
 - **Schnitt:** Winterschnitt regt an, Sommerschnitt beruhigt. Kirschen schneidet man nach der Ernte.
 - **Veredeln:** Kopulation 72 %, Rindenpfropfen 85 %, Okulation 78 % Gelingen im passenden Zeitraum. Das Ergebnis ist je Baum, Ast und Tag fest.
-- **Grenzen:** kein Feuerbrand, kein Mehltau. Pollen aus Nachbargärten ist ein fester Anteil. Stürme schaden bisher nur hohen Gemüsepflanzen, nicht den Bäumen.
+- **Grenzen:** kein Feuerbrand, kein Mehltau. Pollen aus Nachbargärten ist ein fester Anteil. Stürme gibt es nur an Standorten mit Taifunen (Japan).
+- **Sturm:** Er wirft ab etwa fünf Wochen nach der Blüte einen Teil der hängenden Früchte ab, 8 % unreif bis 25 % reif. Stützen senken das auf ein Drittel; in drei von zehn Stürmen brechen sie und bremsen dann kaum noch. Von fast reifem Fallobst sind 60 % brauchbar, wenn man es binnen zehn Tagen aufsammelt. Alle Zahlen sind geschätzt.
+- **Wilde Gäste (`WILDART` in `41-schaeden.js`):** Wildschwein (Ligurien), Kaninchen (Süddeutschland), Makaken (Japan) kommen je Saison höchstens zwei- bis viermal. Kaninchen fressen nur, was sie mögen, Makaken nehmen ein Viertel der noch hängenden Früchte je reifem Baum. Ein Zaun hält alle ab, ein Hund in sechs von zehn Fällen, ein Beetzaun schützt gegen Kaninchen, ein Netz den Baum gegen Makaken. Zeiten und Mengen sind geschätzt. In bestehenden Gärten kommen Kaninchen und Makaken erst zehnzehn Tage nach dem ersten Laden, alte Ernten bleiben also gleich.
 
 ## 5. Ertrag: Abgleich
 

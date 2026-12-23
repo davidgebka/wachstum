@@ -62,14 +62,14 @@ test('F5 Ligurien: auf der oberen Terrasse trocknet ein Beet schneller, ist in F
   expect(oben.W).toBeLessThan(r.fern[0].W); expect(unten.W).toBeGreaterThanOrEqual(r.allein[0].W);
 });
 
-test('F5 Wildschwein: kommt nur in Ligurien, wühlt Beete um; Zaun hält es ab, ein Hund oft', async () => {
+test('F5 Wildschwein: kommt in Ligurien, wühlt Beete um; Zaun hält es ab, ein Hund oft', async () => {
   const lies = (region) => rechner({ region }).evaluate(() => window.__api.tx((o) => {
     const out = { tage: 0, gewuehlt: 0, hund: 0, zaun: 0 }, st = window.__st, y0 = st.year, hund = o.GARD.dog;
     for (let y = 0; y < 14; y++) { st.year = y0 + y; o.WX._boar = null; out.tage += o.boarDays().length; delete o.GARD.dog; delete o.GARD.zaun; const v = o.boarVisits(); out.gewuehlt += v.filter((e) => e.dig.length).length;
       o.GARD.dog = { n: 'Bello' }; out.hund += o.boarVisits().filter((e) => e.ab === 'hund').length; o.GARD.zaun = { y: y0 - 1, d: 1 }; const z = o.boarVisits(); out.zaun += z.filter((e) => e.ab === 'zaun' && !e.dig.length).length; }
     st.year = y0; o.WX._boar = null; o.GARD.dog = hund; delete o.GARD.zaun; return out; }));
-  const [l, s, j] = await Promise.all(['lig', 'sued', 'jp'].map(lies));
-  expect(s.tage + j.tage).toBe(0); expect(l.tage).toBeGreaterThan(5); expect(l.gewuehlt).toBeGreaterThan(3);
+  const l = await lies('lig'); // Süddeutschland und Japan haben eigene Gäste (etappe-v.spec.js)
+  expect(l.tage).toBeGreaterThan(5); expect(l.gewuehlt).toBeGreaterThan(3);
   expect(l.hund).toBeGreaterThan(0); expect(l.hund).toBeLessThan(l.tage); expect(l.zaun).toBe(l.tage);
   const d = await rechner({ region: 'lig' }).evaluate(() => { const A = window.__api; A.cmd('zaun', true); const an = A.tx((o) => !!o.GARD.zaun); A.cmd('zaun', false); return { an, aus: A.tx((o) => !!o.GARD.zaun) }; });
   expect(d.an).toBe(true); expect(d.aus).toBe(false);

@@ -107,6 +107,8 @@ REGDEF.jp = (S) => ({
     laut: { k: 'semi', n: 'Zikade (蝉)', pl: 'Zikaden', a: 'Eine', d: 'Die', t: 'Im Hochsommer singen die Zikaden in den Zedern und Kakibäumen.' }
   },
   // 23 charakteristische Vogelarten aus Tōhoku (docs/regionen/tohoku.txt Abschnitt 7.1)
+  // Wilder Gast (41-schaeden.js): Japanmakaken holen im Herbst vor allem Kaki, im Sommer Fruchtgemüse
+  wild: { k: 'saru', n: 'Japanmakaken (ニホンザル)', t: 'Kommen als kleiner Trupp vom Berg, vor allem im Herbst, und holen reifes Obst und Gemüse.' },
   birds: [
     { k: 'uguisu', n: 'Japanseidensänger (ウグイス)', ro: ['laus'], p: regMon([3, 4, 5, 6, 7, 8, 9], 0.72, 0.25), wo: 'sitz', pt: 2, t: 'Sein klares „hō-hokekyo“ kündigt in Tōhoku das Ende des Schnees an.' },
     { k: 'mejiro', n: 'Brillenvogel (メジロ)', ro: ['nektar'], p: regYr(0.75, 0.6), wo: 'sitz', fh: 1, pt: 1, t: 'Mit weißem Augenring nascht er gern an Ume-Blüten und reifen Kakis.' },
@@ -368,7 +370,9 @@ REGDEF.jp = (S) => ({
     Tthin: ['実を少し間引いてあげよう。', 'これで甘くて大きくなるよ。', 'ごめんね、でも大事な仕事。'],
     TwaterT: ['木の根元にたっぷりお水。', '暑い日は喉が渇くよね。', 'ゆっくり染み込んでね。'],
     Tdisc: ['株元をきれいにしておこう。', '草を取って風通しよく。', '根元もすっきり。'],
-    TnetT: ['鳥よけネット、よし！', 'ヒヨドリさんに譲れないもん。', '大切に守ろうね。'],
+    Tstuetz: ['台風の前に枝を支えておこう。', '支柱、よし！'],
+    Tsturmobst: ['落ちた実、まだ食べられるよ。', '台風のあとは拾いもの。'],
+    TnetT: ['ネット、よし！', 'サルにもヒヨドリにも譲れないもん。', '大切に守ろうね。'],
     TmulchT: ['わらでマルチしよう。', '乾燥からも寒さからも守るよ。', '土もふかふかになるね。'],
     TfleeceT: ['冷える夜は布を巻いておこう。', 'つぼみを守らなくちゃ。', '霜に気をつけてね。'],
     Tband: ['段ボールの帯を巻こう。', 'これで虫対策はばっちり。', 'ひと手間が大事だね。'],
@@ -422,9 +426,9 @@ REGDEF.jp = (S) => ({
     deko: ['わぁ、素敵になった！', 'ぐっと居心地がよくなったね。', 'ここで飲むお茶は最高かも。'],
     pond: ['水辺があると涼しいね。', 'カエルさんも来るかな？', '空が映ってきれい。'],
     rinse: ['土をさっと洗い流そう。', 'ぴかぴかになった！', '手もさっぱり。'],
-    boar_schaden: ['わっ、イノシシが畑に！', 'こら、それはうちの野菜だよ！'],
-    boar_weg: ['イノシシが来たけど、帰っていったね。', 'ここには入れないよ。'],
-    boar_zaun: ['これでイノシシも入れないね。', '柵は地面すれすれに張らないとね。'],
+    boar_schaden: ['わっ、サルが来てる！', 'こら、それはうちのだよ！'],
+    boar_weg: ['サルが来たけど、帰っていったね。', 'ここには入れないよ。'],
+    boar_zaun: ['これでサルも入れないね。', '電気柵、よし！'],
     dig_corner: ['よし、ここで好きなだけ掘っていいよ！', '楽しそうだなぁ。', '畑の方はダメだよ〜。'],
     bath: ['鳥さんの水浴び場、完成！', 'みんな喜んでくれるかな。', 'お水をきれいにしておこう。'],
     bath_move: ['ここならもっと落ち着けるかな。', 'いい場所が見つかった。', '木陰で涼しいね。'],

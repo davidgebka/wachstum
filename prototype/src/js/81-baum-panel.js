@@ -42,6 +42,8 @@ const treeLoss = (t) => {
   add('Blattläuse' + (r.ants > 20 ? ', von Ameisen gehütet' : ''), 0.35 * (r.lausM || 0), 'plausibel');
   add('Monilia', r.monF + w((q) => q.mon), 'plausibel');
   add('Trockenheit', 0.3 * (1 - r.wf), 'Modell');
+  add('Sturm', r.sturm.reduce((a, q) => a + q.kg, 0) / Math.max(0.01, r.kg + r.sturm.concat(r.affe).reduce((a, q) => a + q.kg, 0)), 'plausibel');
+  add('Makaken', r.affe.reduce((a, q) => a + q.kg, 0) / Math.max(0.01, r.kg + r.sturm.concat(r.affe).reduce((a, q) => a + q.kg, 0)), 'plausibel');
   add('Schatten in der Krone', 0.12 * (1 - r.lightIn), 'Modell');
   return out.sort((a, b) => b[1] - a[1]);
 };
@@ -98,8 +100,8 @@ const cutPreview = (t, k, g, d) => {
   h += '<div class="btnrow"><button class="btn ghost" data-act="tCutX">Abbrechen</button><button class="btn" data-act="tCutDo"' + (why ? ' disabled' : '') + '>Jetzt schneiden</button></div>';
   return h + '<div class="note">Vorschau mit demselben Modell und Wetter wie die Ernteprognose.' + ok('Modell') + '</div>';
 };
-const TACTN = { cut: 'Schnitt', thin: 'Ausgedünnt', waterT: 'Gegossen (100 l)', fleeceT: 'Vlies über der Blüte', band: 'Wellpappgürtel angelegt', fall: 'Fallobst gesammelt', rake: 'Laub gerecht', mumien: 'Fruchtmumien entfernt', graft: 'Veredelt', reiser: 'Edelreiser geschnitten', monilia: 'Monilia-Triebe geschnitten', disc: 'Baumscheibe freigehalten', mulchT: 'Baumscheibe gemulcht', netT: 'Vogelnetz über die Krone', leim: 'Leimring angelegt' };
-const TCARE = [['thin', 'Ausdünnen', UIC.stimmungSchwer], ['waterT', 'Gießen, 100 l', UIC.wasser], ['fleeceT', 'Vlies über die Blüte', UIC.vlies], ['band', 'Wellpappgürtel', UIC.wellpappe], ['fall', 'Fallobst sammeln', UIC.erde], ['rake', 'Laub rechen', UIC.laub], ['mumien', 'Fruchtmumien holen', UIC.mumien], ['monilia', 'Monilia-Triebe schneiden', UIC.erde], ['disc', 'Baumscheibe freihalten', UIC.scheibe], ['mulchT', 'Baumscheibe mulchen', UIC.mulch], ['netT', 'Netz gegen Stare', UIC.netz], ['leim', 'Leimring gegen Ameisen', UIC.leim]];
+const TACTN = { cut: 'Schnitt', thin: 'Ausgedünnt', waterT: 'Gegossen (100 l)', fleeceT: 'Vlies über der Blüte', band: 'Wellpappgürtel angelegt', fall: 'Fallobst gesammelt', rake: 'Laub gerecht', mumien: 'Fruchtmumien entfernt', graft: 'Veredelt', reiser: 'Edelreiser geschnitten', monilia: 'Monilia-Triebe geschnitten', disc: 'Baumscheibe freigehalten', mulchT: 'Baumscheibe gemulcht', netT: 'Netz über die Krone', leim: 'Leimring angelegt', stuetz: 'Äste gestützt', sturmobst: 'Obst nach dem Sturm gesammelt' };
+const TCARE = [['thin', 'Ausdünnen', UIC.stimmungSchwer], ['waterT', 'Gießen, 100 l', UIC.wasser], ['fleeceT', 'Vlies über die Blüte', UIC.vlies], ['band', 'Wellpappgürtel', UIC.wellpappe], ['fall', 'Fallobst sammeln', UIC.erde], ['rake', 'Laub rechen', UIC.laub], ['mumien', 'Fruchtmumien holen', UIC.mumien], ['monilia', 'Monilia-Triebe schneiden', UIC.erde], ['disc', 'Baumscheibe freihalten', UIC.scheibe], ['mulchT', 'Baumscheibe mulchen', UIC.mulch], ['netT', wildArt() && wildArt().obst ? 'Netz über die Krone' : 'Netz gegen Stare', UIC.netz], ['stuetz', 'Äste stützen', UIC.erde], ['sturmobst', 'Sturmobst aufsammeln', UIC.erde], ['leim', 'Leimring gegen Ameisen', UIC.leim]];
 const tactLine = (e, t) => TACTN[e.t] + (e.t === 'cut' ? ': ' + CUTK[e.k][0] + (e.g >= 0 && t ? ' (' + grpName(t.s.G[e.g] || {}, e.g) + ')' : '') : e.t === 'graft' ? ': ' + GRAFTM[e.k][0] + ' mit ‚' + sortOf(sortArt(e.v), e.v).n + '‘' + (t ? ' auf ' + grpName(t.s.G[e.g] || {}, e.g) : '') : e.t === 'reiser' ? ': ‚' + sortOf(sortArt(e.v), e.v).n + '‘' + (e.tr === 'boerse' ? ' von der Reiserbörse' : '') : '');
 // ---------- Planungsmodus ----------
 const renderTree = (t, d) => {
@@ -223,7 +225,7 @@ const treeEditor = () => {
 };
 ACT.delTree = (el) => CMD.removeTree(el.dataset.id);
 // ---------- Cozy-Modus ----------
-const TLINE = lineSet('T', ['cut', 'thin', 'waterT', 'fleeceT', 'band', 'fall', 'rake', 'mumien', 'monilia', 'graft', 'reiser', 'disc', 'mulchT', 'netT', 'leim']);
+const TLINE = lineSet('T', ['cut', 'thin', 'waterT', 'fleeceT', 'band', 'fall', 'rake', 'mumien', 'monilia', 'graft', 'reiser', 'disc', 'mulchT', 'netT', 'leim', 'stuetz', 'sturmobst']);
 const treeMood = (t, d) => {
   const r = TSIM[t.id]; if (!r) return { k: 'rest', why: '' };
   const q = Math.floor(d), dd = dI(q), lf = r.leaf[q];

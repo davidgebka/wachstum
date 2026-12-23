@@ -1,6 +1,6 @@
 # Roadmap
 
-**Stand: 23. Dezember 2026, `v0.46`.** Spielbar sind Süddeutschland, Ligurien und Japan (Tōhoku). Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
+**Stand: 23. Dezember 2026, `v0.47`.** Spielbar sind Süddeutschland, Ligurien und Japan (Tōhoku). Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
 
 ## Reihenfolge
 
@@ -8,9 +8,9 @@
 |---|---|---|
 | **P** | Projekt aufräumen | ✅ 23.12. |
 | **U** | UI-Prüfung und Verbesserungen, dazu I6 und I7 | ✅ 23.12. |
-| **V** | [Kleine Ergänzungen](#etappe-v--kleine-ergänzungen) (I1–I5) | nach U, vor Island |
+| **V** | [Kleine Ergänzungen](#etappe-v--kleine-ergänzungen-) (I1–I5), dazu das Kaninchen | ✅ 23.12. |
 | **F7.8** | Farben der Oberfläche abnehmen | wartet auf die neue Palette, die David getrennt entwirft |
-| **7** | Island (Gewächshaus, 2030) | nach V, erst auf Davids Go |
+| **7** | Island (Gewächshaus, 2030) | als Nächstes, erst auf Davids Go |
 | **W** | [Garten erweitern](#etappe-w--garten-erweitern) (I9–I13) | nach Island, Frühbeet und Gewächshaus zuerst |
 | **8** | New York, Community Garden (1970er) | danach |
 | **9** | Levante, Klostergarten (Mittelalter) | danach |
@@ -19,15 +19,8 @@
 ## Etappe U – UI-Prüfung und Verbesserungen ✅
 Fertig mit `v0.46`: 33 Befunde in sechs Paketen (nichts verdeckt etwas, Planen am Handy, Rechner mit Maus und Tasten, gleiche Formen, ein Name je Beet, kleine Korrekturen), dazu I6 (Einstieg je Region) und I7 (Bild im Tagebuch). Es gilt [docs/stil/oberflaeche.md](stil/oberflaeche.md): Regeln nennen Aufgaben statt Farben, jede Region ordnet ihnen ihre Palette zu, `tests/check-regions.js` prüft das.
 
-## Etappe V – Kleine Ergänzungen
-
-| Nr. | Was | Umfang |
-|---|---|---|
-| **I1** | **Eichelhäher und Türkentaube** als Gartenvögel. Sie gehören zu den 20 häufigsten Arten und fehlen | klein |
-| **I2** | **Pflanzendaten belegen:** Stickstoffwerte ohne Quelle nachschlagen (`docs/modell.md`, 6) | klein |
-| **I3** | **Haltbar machen in Süddeutschland:** Apfelringe, Einkochen, Sauerkraut. Ligurien und Japan trocknen ihre Ernte schon | klein bis mittel |
-| **I4** | **Sturm am Obstbaum:** Früchte fallen, Stützen brechen sichtbar. Heute trifft der Taifun nur Gemüse | klein bis mittel |
-| **I5** | **Japanmakaken** holen Obst, Netz oder Zaun hilft. Das Wildschwein in Ligurien liefert den Unterbau. In **Süddeutschland kommt das Kaninchen** und frisst, was Kaninchen mögen: Salat, Möhre, Kohlrabi, Bohne, Petersilie (David, 23.12.2026) | mittel |
+## Etappe V – Kleine Ergänzungen ✅
+Fertig mit `v0.47`: Eichelhäher und Türkentaube (I1), Quellen zu den Stickstoffwerten (I2, `docs/modell.md`, 6), Haltbar machen in Süddeutschland mit Trocknen, Steintopf und Glas (I3), Sturm am Obstbaum mit Stützen und Fallobst (I4), Kaninchen in Süddeutschland und Makaken in Japan (I5). Weißkohl gibt es im Spiel nicht, das Kraut wird aus Kohlrabi gehobelt.
 
 ## Etappe W – Garten erweitern
 In dieser Reihenfolge. I11 und I12 stehen ausführlich [hier](archiv/ideen-permakultur-und-baeume.md).
@@ -131,6 +124,8 @@ Klima, Kulturen, Hütte, Wasser, Pause, Klang, Kleidung, Rezepte, Ziele, Haustie
 | N | `v0.42` | sechs Nutztiere |
 | Durchspielen | `v0.43` | Bedienung am Handy, Platzieren mit Schattierung |
 | M | `v0.44`, `v0.45` | Zuschauen baut selbst, Mithilfe schlägt vor, Bericht beim Wechsel |
+| U | `v0.46` | aufgeräumte Oberfläche am Handy und am Rechner |
+| V | `v0.47` | wilde Gäste, Sturm am Obstbaum, Haltbar machen, zwei Vögel |
 
 ## Arbeitsweise
 - Gearbeitet wird auf einem `claude/…`-Zweig. Veröffentlicht wird durch Übernahme nach `claude/vigilant-curie-2dicyl`, dem Hauptzweig; dort muss das Spiel immer laufen.
