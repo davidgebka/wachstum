@@ -110,7 +110,7 @@ const weltMapSVG = (selK, pal) => {
       : '';
     const tx = r.al === 'start' ? r.lx + 6 : r.lx - 6;
     const lblCol = sel ? cAcc : (active || play) ? cInk : cInk;
-    return '<g class="wkPin' + (play ? ' ok' : ' dim') + (active ? ' is-act' : '') + (sel ? ' sel' : '') + '" data-wk="' + r.k + '" tabindex="0" role="button" aria-label="' + esc(r.local + (weltDe(r) ? ', ' + weltDe(r) : '') + ' (' + r.status + ')') + '">'
+    return '<g class="wkPin' + (play ? ' ok' : ' dim') + (active ? ' is-act' : '') + (sel ? ' sel' : '') + '" data-wk="' + r.k + '" tabindex="0" role="button" aria-label="' + esc(r.local + (weltDe(r) ? ', ' + weltDe(r) : '') + (play ? '' : r.status === 'wip' ? ' (in Arbeit)' : ' (geplant)')) + '">'
       + '<circle class="wkTipp" cx="' + x + '" cy="' + y + '" r="44" fill="transparent"/>' + leader + ring
       + '<circle cx="' + x + '" cy="' + y + '" r="' + rad + '" fill="' + fill + '" stroke="' + cSea + '" stroke-width="3.6"/>'
       + (sel ? '<circle cx="' + x + '" cy="' + y + '" r="4.5" fill="' + cSea + '"/>' : '')
@@ -189,7 +189,7 @@ const weltDialog = (selK, showMine, showInfo) => {
     const mx = el.querySelector('#wkMineX'); if (mx) mx.onclick = () => weltDialog(sel.k, false, true);
     const ix = el.querySelector('#wkInfoX'); if (ix) ix.onclick = () => weltDialog(sel.k, false, false);
     const go = el.querySelector('#wkGo');
-    if (go) go.onclick = () => switchRegion(go.dataset.k);
+    if (go) { go.onclick = () => switchRegion(go.dataset.k); requestAnimationFrame(() => el.querySelector('.wkLegRow').scrollIntoView({ block: 'nearest' })); } // am Handy liegt der Knopf sonst halb unter dem Rand
   }, () => dlg.classList.remove('wide'));
 };
 ACT.welt = () => weltDialog();

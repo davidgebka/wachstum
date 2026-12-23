@@ -72,7 +72,7 @@ const CONS = {
   drip: { n: 'Tropfschlauch', t: 'Gießt durstige Beete von selbst aus der Tonne, solange Wasser und Strom da sind. Weil weniger verdunstet, reicht etwa ein Fünftel weniger Wasser als von oben gegossen.' },
   fountain: { n: 'Springbrunnen im Teich', t: 'Bewegtes Wasser nimmt mehr Sauerstoff auf: weniger Algen an heißen Tagen, und Mücken legen kaum Eier hinein.' },
   lights: { n: 'Lichterkette', t: 'Leuchtet in der Dämmerung. Licht lockt Nachtfalter an, Fledermäuse jagen dann am Licht. Warmweiß lockt deutlich weniger Insekten an als kaltweiß oder bunt; eine Zeitschaltuhr schont die Nachtfalter.' },
-  lamp: { n: 'Lampe im Schuppen', t: 'Abends an der Werkbank arbeiten.' }
+  lamp: { n: 'Lampe an der Werkbank', t: 'Damit gehen Bauarbeiten auch abends weiter.' }
 };
 const PWR0 = () => ({ order: ['vork', 'drip', 'pump', 'fountain', 'lights', 'lamp'], on: { vork: true, drip: false, pump: true, fountain: true, lights: true, lamp: false }, lights: { a: 'dach:kl', b: 'dach:kr', col: 'warm', timer: true } });
 // Enden der Lichterkette: 'dach:kl', 'pergola:0', 'mauer:2', 'pfosten:1', 'baum:<id>' oder 'baum' (der nächste). Alte Stände kannten nur where = schuppen | baum.

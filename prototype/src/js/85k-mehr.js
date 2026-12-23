@@ -31,7 +31,7 @@ const bauenItems = () => {
       GARD.build ? ['Baustelle abbrechen', 'Laufendes Bauvorhaben beenden', run(() => CMD.buildStop())] : null,
       GIBT.huette && [SHN().n + ' ausbauen', 'Werkbank, Dachrinne und Erweiterungen', run(() => shedKitDialog('ausbau'))],
       !GARD.build && !amHaus() ? [SHN().n + ' umsetzen', 'Einen neuen Platz im Garten wählen', run(() => shedPlaceStart())] : null,
-      regCan('power') && [netz() ? 'Hausstrom' : solarN() ? 'Strom und Akku' : 'Strom vom Dach', netz() ? 'Verbraucher ein- und ausschalten' : 'Solarmodule und Speicher verwalten', run(() => powerDialog())],
+      regCan('power') && [netz() ? (THAUS ? 'Strom' : 'Hausstrom') : solarN() ? 'Strom und Akku' : 'Strom vom Dach', netz() ? 'Verbraucher ein- und ausschalten' : 'Solarmodule und Speicher verwalten', run(() => powerDialog())],
       ['Abend ansehen', stromDa() ? 'Licht ' + SHN().am + ' bei Dämmerung zeigen' : 'Den Garten in der Dämmerung zeigen', run(() => eveSet(true))]
     ].filter(Boolean)],
     ['Möbel & Deko', Object.keys(DEKO_KAT).map((k) => {

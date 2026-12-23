@@ -198,7 +198,7 @@ test('Rezepte: genug geerntet schaltet eine Karte frei', async ({ page }) => {
 test('Ziele im Cozy-Modus: ein Kapitel je Jahreszeit, Fleißig erst ab 40 Arbeiten', async ({ page }) => {
   const errors = await open(page);
   await cozy(page, { day: 200 });
-  await expect(page.locator('#secPlant h3', { hasText: 'Ziele im Sommer' })).toBeVisible();
+  await expect(page.locator('#secPlant h3', { hasText: 'Ziele: Sommer' })).toBeVisible();
   await page.evaluate(() => { for (let d = 150; d < 162; d++) { window.__st.day = d; window.__api.cmd('act', 'water', 'I'); } });
   expect(await page.evaluate(() => Object.keys(window.__st.goals))).not.toContain('fleiss');
   expect(errors).toEqual([]);

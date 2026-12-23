@@ -162,7 +162,7 @@ REGDEF.is = (S) => ({
     def: { top: 0, topArt: 'pulli', pattern: 'passe', pants: 'hose', pantsC: 0, boots: 0, bootArt: 'gummi', hat: 'muetze', extra: 'keins' }
   },
   intro: [
-    ['Willkommen in Hveragerði', 'Draußen ist es dunkel und kalt, drinnen wächst der Salat. Das heiße Wasser für dein Glashaus kommt aus der Erde.'],
+    ['Willkommen in Hveragerði', 'Draußen bleibt es auch im Sommer kühl, drinnen wachsen Tomaten und Salat, sogar im dunklen Winter. Das heiße Wasser dafür kommt aus der Erde.'],
     ['Wärme und Licht', 'An der Wand hängt eine Anzeige. Dort verteilst du Wärme und Lampenstunden, wenn du magst. Sonst macht es deine Figur.'],
     ['Der Hof', 'Durch die Glastür geht es hinaus: Dort steht der heiße Topf, und es ist Platz für Hühner und Schafe.']
   ],
@@ -204,7 +204,7 @@ REGDEF.is = (S) => ({
   goals: [
     ['plan', 'Erste Beete', 'Ein Beet im Glashaus neu belegt'],
     ['folge', 'Ohne Pause', 'Eine Folgekultur nach der Ernte angehängt'],
-    ['ernte1', 'Grün im Dunkeln', 'Das erste Gemüse ist reif'],
+    ['ernte1', 'Grün unter Glas', 'Das erste Gemüse ist reif'],
     ['korbT', 'Tomaten-Korb', 'Tomaten selbst geerntet'],
     ['tomate', 'Rot im Schnee', 'Die erste Tomate ist reif'],
     ['kg10', 'Zehn Kilo', '10 kg in einer Saison'],
@@ -226,10 +226,10 @@ REGDEF.is = (S) => ({
     ['jahr2', 'Zweites Jahr', 'Ein ganzes Jahr im Glashaus abgeschlossen']
   ],
   chapters: [
-    ['Dunkle Zeit', ['plan', 'gh_topf', 'katze', 'gh_brot', 'ernte1']],
-    ['Das Licht kommt', ['gh_hummel', 'folge', 'rezept1', 'bienen', 'baum']],
-    ['Helle Nächte', ['tomate', 'korbT', 'gh_rinne', 'vogel5', 'fleiss', 'kg10']],
-    ['Herbststürme', ['gh_arm', 'rezepte', 'obst1', 'vogel12', 'samen', 'jahr2']]
+    ['Das Licht kommt', ['plan', 'gh_topf', 'katze', 'gh_brot', 'ernte1']],
+    ['Helle Nächte', ['gh_hummel', 'folge', 'rezept1', 'bienen', 'baum']],
+    ['Herbststürme', ['tomate', 'korbT', 'gh_rinne', 'vogel5', 'fleiss', 'kg10']],
+    ['Dunkle Zeit', ['gh_arm', 'rezepte', 'obst1', 'vogel12', 'samen', 'jahr2']]
   ],
   amb: [{ k: 'rohre', von: 1, bis: 366, p: 1.4 }, { k: 'dampf', von: 1, bis: 366, p: 0.9 }, { k: 'klirren', von: 1, bis: 366, p: 0.12 }, { k: 'moewe', von: 90, bis: 260, p: 0.5 }],
   // Lydische Leiter und leere Quinten wie im alten Zwiegesang (tvísöngur)
@@ -340,7 +340,7 @@ REGDEF.is = (S) => ({
     th_rain: ['Rigningin hljómar svo notalega á glerinu.', 'Lárétt rigning í dag.', 'Úti rignir, inni vex.'],
     th_hot: ['Gætum okkar á hitanum í dag.', 'Tuttugu stig, þvílík hitabylgja!', 'Smá skuggi væri góður.'],
     th_cold: ['Úff, hvað það blæs úti.', 'Gluggaveður í dag.', 'Hér inni er hlýtt, sem betur fer.'],
-    th_spr: ['Lóan er komin!', 'Dagarnir lengjast.', 'Gleðilegt sumar, þótt enn snjói.'],
+    th_spr: ['Lóan er komin!', 'Dagarnir lengjast.', 'Loksins vorar.'],
     th_sum: ['Ótrúlega bjart svona seint að kvöldi.', 'Sólin sest varla.', 'Hver þarf að sofa í júní?'],
     th_aut: ['Það er farið að dimma aftur.', 'Haustið kemur alltaf með látum.', 'Berin eru orðin blá í móanum.'],
     th_win: ['Það er bara myrkur úti ennþá.', 'Loksins hætti að snjóa.', 'Kannski sjást norðurljósin í kvöld.'],

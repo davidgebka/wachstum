@@ -1,16 +1,27 @@
 {
  "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
- "version": "0.59",
+ "version": "0.60",
  "datum": "2026-12-23",
  "neu": [
-  "Neue Region Island: ein Glashaus in Hveragerði im Jahr 2030. Draußen ist es dunkel und kalt, drinnen wachsen Tomaten, Chili und eine Banane.",
-  "Heißes Wasser aus der Erde und Lampenstunden teilst du selbst ein. Was zu wenig bekommt, wächst langsamer, erfriert aber nicht.",
-  "Unter Glas bestäubt niemand von selbst: Stell einen Hummelkasten auf oder nimm den Pinsel.",
-  "Zum Selberbauen: Hydroponik-Rinne und ein Roboterarm, der an seinem Beet gießt, jätet und erntet.",
-  "Im Hof gibt es einen heißen Topf, Hühner, Schafe und Schneemänner, im Boden backt Roggenbrot. Regen und Schnee siehst du nur auf den Scheiben.",
-  "Festtage in Island: vom ersten Sommertag bis zu den Weihnachtsgesellen."
+  "Handy: Wer die Leiste unten einklappt, sieht wieder mehr Garten statt einer leeren Fläche.",
+  "Die Stromkarte zeigt nur noch Geräte, die es in deinem Garten gibt, und sagt darunter, was später dazukommen kann.",
+  "Island: Die Begrüßung passt zur Jahreszeit und wird nicht mehr von einer anderen Karte verdeckt. Die Kapitel der Ziele folgen dem Jahr.",
+  "Weltkarte am Handy: Der Knopf zum Wechseln ist sofort ganz zu sehen.",
+  "Am Rechner liegt kein Schleier mehr über den Zeitknöpfen, und kein Namensschild verdeckt ein offenes Menü."
  ],
  "frueher": [
+  {
+   "version": "0.59",
+   "datum": "2026-12-23",
+   "neu": [
+    "Neue Region Island: ein Glashaus in Hveragerði im Jahr 2030. Draußen ist es dunkel und kalt, drinnen wachsen Tomaten, Chili und eine Banane.",
+    "Heißes Wasser aus der Erde und Lampenstunden teilst du selbst ein. Was zu wenig bekommt, wächst langsamer, erfriert aber nicht.",
+    "Unter Glas bestäubt niemand von selbst: Stell einen Hummelkasten auf oder nimm den Pinsel.",
+    "Zum Selberbauen: Hydroponik-Rinne und ein Roboterarm, der an seinem Beet gießt, jätet und erntet.",
+    "Im Hof gibt es einen heißen Topf, Hühner, Schafe und Schneemänner, im Boden backt Roggenbrot. Regen und Schnee siehst du nur auf den Scheiben.",
+    "Festtage in Island: vom ersten Sommertag bis zu den Weihnachtsgesellen."
+   ]
+  },
   {
    "version": "0.58",
    "datum": "2026-12-23",

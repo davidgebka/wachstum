@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.59",
-    "generatedAt": "2026-12-23T21:25:48.824Z",
+    "version": "0.60",
+    "generatedAt": "2026-12-23T21:45:19.161Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -3355,7 +3355,7 @@
         "th_spr": [
           "Lóan er komin!",
           "Dagarnir lengjast.",
-          "Gleðilegt sumar, þótt enn snjói."
+          "Loksins vorar."
         ],
         "th_sum": [
           "Ótrúlega bjart svona seint að kvöldi.",
@@ -3620,7 +3620,7 @@
       "intro": [
         [
           "Willkommen in Hveragerði",
-          "Draußen ist es dunkel und kalt, drinnen wächst der Salat. Das heiße Wasser für dein Glashaus kommt aus der Erde."
+          "Draußen bleibt es auch im Sommer kühl, drinnen wachsen Tomaten und Salat, sogar im dunklen Winter. Das heiße Wasser dafür kommt aus der Erde."
         ],
         [
           "Wärme und Licht",
@@ -4575,7 +4575,7 @@
         ],
         [
           "ernte1",
-          "Grün im Dunkeln",
+          "Grün unter Glas",
           "Das erste Gemüse ist reif"
         ],
         [
@@ -4676,7 +4676,7 @@
       ],
       "chapters": [
         [
-          "Dunkle Zeit",
+          "Das Licht kommt",
           [
             "plan",
             "gh_topf",
@@ -4686,7 +4686,7 @@
           ]
         ],
         [
-          "Das Licht kommt",
+          "Helle Nächte",
           [
             "gh_hummel",
             "folge",
@@ -4696,7 +4696,7 @@
           ]
         ],
         [
-          "Helle Nächte",
+          "Herbststürme",
           [
             "tomate",
             "korbT",
@@ -4707,7 +4707,7 @@
           ]
         ],
         [
-          "Herbststürme",
+          "Dunkle Zeit",
           [
             "gh_arm",
             "rezepte",

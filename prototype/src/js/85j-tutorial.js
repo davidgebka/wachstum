@@ -38,7 +38,7 @@ const tutS = () => (st.tut == null ? null : tutWeg(st.tut.v)[st.tut.i]);
 // Stand bei Schritt i: alle Kennungen bis dahin sind frei
 const tutAt = (i, v) => Object.assign({ i, fr: [...new Set(tutWeg(v).slice(0, i + 1).flatMap((s) => [s.k].concat(s.auch || [])))] }, v === 'fresh' ? { v } : {});
 // Kurzer Einstieg je Region (I6): beim ersten Besuch drei Schritte zu dem, was hier anders ist. Er steht im selben Kasten wie das Tutorial und kommt davor, nie daneben.
-let introI = -1;
+let introI = -1, introBald = false; // introBald: Die Begrüßung steht an, andere Karten warten
 const introWeiter = (ende) => { introI = ende || introI + 1 >= REG.intro.length ? -1 : introI + 1; tutTxt = ''; tutShow(); layoutBars(); };
 const tutFresh = () => !!(st.tut && st.tut.v === 'fresh');
 let tutB = null, tutTxt = '', tutWart = 0, tutRuhe = 0, tutTag = -1;
@@ -131,8 +131,9 @@ const regIntroMaybe = () => {
   try { if (store.getItem(key)) return; store.setItem(key, '1'); } catch (e) { return; }
   const zeig = () => {
     if (dlg.open || tourI >= 0) { setTimeout(zeig, 800); return; }
-    introI = 0; tutTxt = ''; tutShow(); layoutBars();
+    introBald = false; introI = 0; tutTxt = ''; tutShow(); layoutBars();
   };
+  introBald = true;
   setTimeout(zeig, 900);
 };
 regIntroMaybe();

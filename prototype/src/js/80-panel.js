@@ -155,7 +155,7 @@ const renderGarden = (d) => {
   if (st.gedit) return h + '<h2>' + esc(GARD.name || 'Unser Garten') + '</h2>' + gardenEditor();
   if (tb === 'buecher') return h + planBooksHtml(d);
   if (tb === 'garten') {
-    h += '<button class="bauBtn" data-act="bauen"><span>+ Bauen & Gestalten<small>Beete, Bäume, Teich, Hecke, ' + SHN().n + ' & Deko</small></span><span>›</span></button>';
+    h += '<button class="bauBtn" data-act="bauen"><span>+ Bauen & Gestalten<small>Beete, Bäume, Teich, ' + (GIBT.hecken ? 'Hecke, ' : '') + SHN().n + ' & Deko</small></span><span>›</span></button>';
     h += '<div style="display:flex;flex-direction:column;gap:8px">';
     h += treeRows(d);
     h += waldKarten(d);

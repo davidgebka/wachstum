@@ -8,6 +8,7 @@ const stufeSetz = (s) => {
   if (s === stufeOf()) return;
   if ((s === 'watch' || s === 'hilf') && !frei('zuschauen')) { toast((s === 'watch' ? 'Zuschauen' : 'Mithilfe') + ' kommt im Tutorial.'); return; }
   for (let i = toastQ.length - 1; i >= 0; i--) if (toastQ[i].startsWith('Mithilfe:')) toastQ.splice(i, 1); // gilt nicht mehr
+  if (/^(Mithilfe|Zuschauen):/.test($('#toast').textContent)) toastEnd();
   if (s === 'plan') { st.watch = st.hilf = false; setUiMode('plan'); return; }
   if (!isCozy()) setUiMode('cozy');
   st.hilf = s === 'hilf';

@@ -257,7 +257,7 @@ body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
 #eveSky svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 #stage.eve #title,#stage.eve #dateLine{background:none!important;color:#f4efe6;text-shadow:0 1px 3px rgba(0,0,0,.4)}
 #eveBtn{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:5}
-.pwrTop{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 8px}.pwrTop div{background:var(--soft);border-radius:var(--e-karte);padding:8px 10px;display:flex;flex-direction:column}.pwrTop b{font-size:var(--s-titel)}.pwrTop span{font-size:var(--s-klein);color:var(--mute)}
+.pwrTop{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 8px}.pwrTop div{background:var(--soft);border-radius:var(--e-karte);padding:8px 10px;display:flex;flex-direction:column}.pwrTop b{font-size:var(--s-titel)}.pwrTop span{font-size:var(--s-klein);color:var(--mute);hyphens:auto;overflow-wrap:anywhere}
 .pwrChart{width:100%;max-width:360px;display:block;margin:6px 0 0}.pwrLeg{font-size:var(--s-klein);color:var(--mute);display:flex;gap:6px;align-items:center;margin-bottom:6px}.pwrLeg i{width:10px;height:10px;border-radius:var(--e-klein);display:inline-block}
 .pwrList{display:flex;flex-direction:column;gap:6px}.pwrRow{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;background:var(--soft);border-radius:var(--e-karte);padding:6px 8px}.pwrRow.short{box-shadow:inset 0 0 0 2px var(--warn)}
 .pwrOrd{display:flex;flex-direction:column;gap:2px}.pwrOrd button{border:0;background:var(--panel);border-radius:var(--e-knopf);width:30px;height:24px;font-size:var(--s-klein);color:var(--ink)}.pwrOrd button:disabled{opacity:.35}.thPm{display:flex;gap:6px}.thPm button{border:1.5px solid var(--ink);background:transparent;border-radius:var(--e-knopf);width:44px;height:44px;font-size:var(--s-titel);color:var(--ink)}.thPm button:disabled{opacity:.35}
@@ -286,7 +286,7 @@ dialog#dlg.wide{max-width:min(720px,calc(100vw - 24px))}
 #bubble{position:absolute;left:0;top:0;width:max-content;transform:translate(-50%,calc(-100% - 10px));background:var(--panel);color:var(--ink);border:1.5px solid var(--frame);border-radius:var(--e-karte);padding:8px 12px;max-width:230px;display:flex;align-items:center;gap:8px;box-shadow:var(--sch-2);z-index:2}
 #bubble[hidden]{display:none}#bubble{pointer-events:none;user-select:none;-webkit-user-select:none}#bubble button{pointer-events:auto}
 .critTip{position:absolute;left:0;top:0;transform:translate(-50%,calc(-100% - 8px));width:max-content;max-width:260px;background:var(--tg);color:var(--ink);border-radius:var(--e-knopf);padding:7px 11px;font-weight:600;font-size:var(--s-neben);line-height:1.35;box-shadow:var(--sch-2);z-index:4;pointer-events:none;border:1.5px solid var(--frame)}
-.critTip[hidden]{display:none}
+.critTip[hidden],body.menue .critTip{display:none}
 #bubble::after{content:"";position:absolute;left:calc(50% + var(--ax,0px));bottom:-8px;margin-left:-8px;border:8px solid transparent;border-top-color:var(--frame);border-bottom:0}
 #bubble.below{transform:translate(-50%,10px)}#bubble.below::after{bottom:auto;top:-8px;border:8px solid transparent;border-bottom-color:var(--frame);border-top:0}
 .fx{position:absolute;pointer-events:none;transform:translate(-50%,-100%);animation:fxUp 1.4s ease-out forwards;z-index:2;display:flex}
@@ -674,7 +674,7 @@ body.watch #czNav2{right:calc(var(--pw) + 12px)}
  #zentr{left:auto;right:12px;bottom:14px;transform:none;width:54px;height:54px;border-radius:var(--e-rund);padding:0;justify-content:center;font-size:0;gap:0}#zentr svg{width:24px;height:24px}
  /* X11: mehr Garten. Griff und Reiter rücken zusammen, Knöpfe in einer Reihe, Rundgang neben der Überschrift, die erste Aufgabe ist ganz zu sehen */
  #sheetTog{margin-bottom:-18px}#sheetTog .grip{margin-top:-18px}.sideTabs{position:relative;z-index:1}body.sheetMin #sheetTog{margin-bottom:0}body.sheetMin #sheetTog .grip{margin-top:0}
- body.cozy:not(.imBeet) aside{height:calc(42vh - 58px)}
+ body.cozy:not(.imBeet):not(.sheetMin):not(.sheetFull) aside{height:calc(42vh - 58px)}
  #czTools button,#schnell button{width:44px;height:44px}#czTools button svg,#schnell svg{width:27px;height:27px}body.cozy #schnell{bottom:28px;gap:6px}body.cozy #czTools{bottom:28px;gap:6px}body.cozy:not(.imBeet) #czTools{left:112px}
  body.cozy #pausePill{left:auto;right:12px;bottom:28px;transform:none}#zentr{bottom:84px}
  .czKopf{display:flex;align-items:center;justify-content:space-between;gap:8px}.czKopf .czRund{width:auto;margin:0;padding:4px 14px 4px 8px;min-height:44px}.czKopf .czRund small{display:none}
@@ -697,7 +697,7 @@ body.watch .bedLbl.still{opacity:0}
 @media (max-width:820px) and (max-aspect-ratio:5/4){#eveBtn{bottom:92px}}
 /* Karte offen: Meldungen decken sie nicht zu */
 /* Karte in der Seitenleiste: steht im Fluss über den Aufgaben */
-aside>dialog#away[open]{position:static;inset:auto;flex:none;width:auto;max-width:none;margin:12px 14px 2px;box-shadow:var(--sch-2)}aside>#away .in{max-height:min(46vh,420px);padding:14px 16px}
+aside>dialog#away[open]{position:relative;inset:auto;flex:none;width:auto;max-width:none;margin:12px 14px 2px;box-shadow:var(--sch-2)}aside>#away .in{max-height:min(46vh,420px);padding:14px 16px}
 /* Ort: Knopf unter dem Gartennamen, in jeder Stufe an derselben Stelle; öffnet die Weltkarte */
 #weltBtn{pointer-events:auto;height:44px;border-radius:var(--e-rund);border:1.5px solid var(--frame);background:var(--panel);color:var(--ink);font-weight:800;font-size:var(--s-gross);padding:0 12px 0 10px;display:inline-flex;align-items:center;gap:8px;box-shadow:var(--sch-1);max-width:min(420px,calc(100vw - 32px));white-space:nowrap;position:relative}
 #weltBtn svg{width:19px;height:19px;flex:none}#weltBtn span{overflow:hidden;text-overflow:ellipsis}#weltBtn .pf{width:14px;height:14px;opacity:.6}#weltBtn::after{content:"";position:absolute;inset:-4px 0}

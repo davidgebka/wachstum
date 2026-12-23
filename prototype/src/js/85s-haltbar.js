@@ -40,7 +40,7 @@ const haltDialog = () => {
 const haltActs = () => (REG.haltbar ? [['trocknen', REG.haltbar.n, true]] : []);
 OBJRUN.trocknen = ACT.trocknen = () => haltDialog();
 // Hinweis im Vorratskorb: etwas davon ließe sich jetzt trocknen
-const haltHinweis = () => { if (!REG.haltbar) return ''; const d = Math.floor(st.day), s = REG.haltbar.sachen.filter((x) => !haltWarum(x, d)); return '<div class="btnrow"><button class="btn ghost" data-act="trocknen">' + esc(REG.haltbar.n) + (s.length ? ': ' + esc(s.map((x) => x.n).join(', ')) : '') + '</button></div>'; };
+const haltHinweis = () => { if (!REG.haltbar) return ''; const d = Math.floor(st.day), s = REG.haltbar.sachen.filter((x) => !haltWarum(x, d)); return '<div class="btnrow"><button class="btn ghost" data-act="trocknen" data-swap>' + esc(REG.haltbar.n) + (s.length ? ': ' + esc(s.map((x) => x.n).join(', ')) : '') + '</button></div>'; };
 const glasZeile = () => { const G = Object.keys(st.glas || {}).filter((id) => haltDef(id)); return G.length ? '<div class="note"><b>' + (REG.haltbar.sachen.some((s) => s.art) ? 'Haltbar gemacht' : 'Getrocknet') + ':</b> ' + G.map((id) => st.glas[id] + '× ' + esc(haltDef(id).n)).join(', ') + '</div>' : ''; };
 // ---- Bild: Trockenrost vor dem Schuppen (Sonne) oder Schnüre unter dem Vordach ----
 const haltG = new THREE.Group(); shedG.add(haltG);

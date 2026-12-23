@@ -54,7 +54,7 @@ const objDef = (k) => {
           GARD.build ? ['buildStop', 'Baustelle abbrechen', true] : null,
           ['shedUps', 'Ausbauen', true],
           !GARD.build && !amHaus() ? ['shedMove', SHN().n + ' umsetzen', true] : null,
-          regCan('power') && ['power', netz() ? 'Hausstrom' : solarN() ? 'Strom und Akku' : 'Strom vom Dach', true]
+          regCan('power') && ['power', netz() ? (THAUS ? 'Strom' : 'Hausstrom') : solarN() ? 'Strom und Akku' : 'Strom vom Dach', true]
         ]),
         grp('Garten', [
           cz && MEAD.mesh && !FIG.mow ? ['mow', WTXT().tun, true] : null,

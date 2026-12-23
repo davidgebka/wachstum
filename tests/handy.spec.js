@@ -8,7 +8,7 @@ test('Handy: die Stufenwahl bleibt in allen Stufen und bei zugeklappter Leiste a
   const start = await ort();
   for (const zu of [0, 1]) for (const m of ['cozy', 'hilf', 'watch', 'plan']) {
     await page.tap('#modeSeg [data-m=' + m + ']'); await expect(page.locator('#modeSeg [data-m=' + m + ']')).toHaveAttribute('aria-pressed', 'true');
-    if (zu && m === 'cozy') { const g = await page.locator('#sheetTog').boundingBox(); await page.mouse.move(g.x + 150, g.y + 10); await page.mouse.down(); await page.mouse.move(g.x + 150, g.y + 90); await page.mouse.up(); await expect(page.locator('body')).toHaveClass(/sheetMin/); }
+    if (zu && m === 'cozy') { const g = await page.locator('#sheetTog').boundingBox(); await page.mouse.move(g.x + 150, g.y + 10); await page.mouse.down(); await page.mouse.move(g.x + 150, g.y + 90); await page.mouse.up(); await expect(page.locator('body')).toHaveClass(/sheetMin/); await expect.poll(() => page.evaluate(() => document.querySelector('aside').offsetHeight)).toBeLessThan(60); /* kein leerer Rest unter dem Griff */ }
     expect(await ort(), m + zu).toEqual(start);
   }
   // Wetter und Datum oben dürfen den Garten nicht verschieben

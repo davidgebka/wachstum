@@ -254,7 +254,7 @@ const czChapter = (d) => (jahrlos() ? Math.min(3, Math.floor((d - 1) / 91.5)) : 
 const czGoalLi = (id) => { const g = czGoal(id); if (!g) return ''; const [, t, ds] = g, hat = Object.values(HATGOAL).includes(id), ok = !!st.goals[id]; return '<li class="' + (ok ? 'yes' : '') + '" data-ziel="' + id + '"><i></i><div><b><button class="zielB" aria-expanded="' + (zielAuf === id) + '">' + t + '</button></b><span>' + ds + (hat ? (ok ? ' · neuer Hut' : ' · bringt einen neuen Hut') : '') + '</span>' + zielWie(id) + '</div></li>'; };
 const czQuests = () => {
   const c = czChapter(st.day), [nm, rawIds] = CZCH[c], ids = rawIds.filter((id) => !!czGoal(id)), done = ids.filter((id) => st.goals[id]).length;
-  let h = '<h3>Ziele im ' + nm + ' · ' + done + ' von ' + ids.length + '</h3>';
+  let h = '<h3>Ziele: ' + nm + ' · ' + done + ' von ' + ids.length + '</h3>';
   if (done === ids.length) { const [, i2] = CZCH[(c + 1) % CZCH.length], rest = [...new Set(i2.concat(GOALS.map((g) => g[0])))].filter((id) => czGoal(id) && !st.goals[id] && !NZIELE.includes(id)).slice(0, 3); return h + '<div class="note">Alles geschafft!' + (rest.length ? ' Das wartet noch auf dich:' : '') + '</div><ul class="czQ">' + rest.map(czGoalLi).join('') + '</ul>'; }
   // offene zuerst, erledigte abgehakt darunter
   return h + '<ul class="czQ ch">' + ids.filter((id) => !st.goals[id]).concat(ids.filter((id) => st.goals[id])).map(czGoalLi).join('') + '</ul>';

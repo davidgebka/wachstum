@@ -40,7 +40,10 @@ const isFrei = (id) => {
 };
 const unlockHint = (id) => {
   const rule = UNLOCKS[id];
-  return rule && rule.hint ? rule.hint : '';
+  if (!rule || !rule.hint) return '';
+  // Ziel mit einem Tier, das es hier nicht gibt: sagen, in welchem Garten es geht
+  const z = rule.goal && NZIEL.find((x) => x[0] === rule.goal); if (!z || nutzDef(z[3])) return rule.hint;
+  return rule.hint + ', geht in ' + listK(Object.values(REGIONS).filter((R) => !R.wip && R.nutz && R.nutz[z[3]]).map((R) => R.n));
 };
 const unlockGrant = (id, quiet) => {
   if (!PROFILE || !PROFILE.unlocks) return false;

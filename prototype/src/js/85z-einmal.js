@@ -24,7 +24,7 @@ const einmalMerken = (id) => { st.gloss['x_' + id] = [st.year, Math.floor(st.day
 let einmalT = 0, einmalZuletzt = -1e9;
 const einmalTick = (t) => {
   if (t < einmalT) return; einmalT = t + 1000;
-  if (!st.gloss.x_neu || !isCozy() || st.watch || st.tut != null || introI >= 0 || tourI >= 0 || czSkip || dlg.open || karteEl.open || objAt || treePlace || czPick || !SIM) return;
+  if (!st.gloss.x_neu || !isCozy() || st.watch || st.tut != null || introI >= 0 || introBald || tourI >= 0 || czSkip || dlg.open || karteEl.open || objAt || treePlace || czPick || !SIM) return;
   if (toastUndo || $('#toast').classList.contains('on')) return; // erst die Meldung lesen lassen
   const d = Math.floor(st.day);
   for (const e of EINMAL) {
