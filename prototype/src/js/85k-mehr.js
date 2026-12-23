@@ -5,6 +5,7 @@ const bauenItems = () => {
   return [
     ['Beete & Boden', [
       ['Beete & Gartengröße bearbeiten', 'Beete anlegen, Größe, Bodenart, Gartenmaß', run(() => ACT.gedit())],
+      ['Frühbeet, Folientunnel, Gewächshaus', 'Früher säen, trockene Blätter, länger ernten', run(() => hDialog())],
       landDef() ? ['Grundstück erweitern', landDef().n + ': ' + landZeile(), run(() => landDialog())] : null,
       [GARD.tank2 ? 'Zweite Regentonne abbauen' : 'Zweite Regentonne aufstellen', 'Fängt doppelt so viel Regenwasser auf', run(() => { CMD.tank2(); toast(GARD.tank2 ? 'Die zweite Tonne steht.' : 'Die zweite Tonne ist abgebaut.'); })]
     ].filter(Boolean)],

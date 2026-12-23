@@ -116,7 +116,7 @@ const updScare = () => {
 // was im Schutzkreis liegt: Beete mit Erdbeeren, Kirschbäume
 const scareCovers = (x, z) => BEDS.filter((b) => b.cells.some((c) => c.plan.some((p) => BIRDL[p.k])) && b.cells.some((c) => Math.hypot(c.x - x, c.z - z) <= SCARER)).map((b) => beetQ(b.id))
   .concat(GARD.trees.filter((t) => BIRDTREE[t.art] && Math.hypot(t.x - x, t.z - z) <= SCARER).map((t) => OBST[t.art].baum));
-const scareSpotAt = (x, z) => { buildGrid(); const q = gIdx(x, z); if (q < 0 || !GRID.free[q] || !inLawn(x, z, 0.3)) return null; if (nearShed(x, z, 0.4) || (amHaus() && !nurUnten(x, z, 0.1)) || GARD.trees.some((t) => Math.hypot(x - t.x, z - t.z) < 0.6)) return null; return { x: Math.round(x * 20) / 20, z: Math.round(z * 20) / 20 }; };
+const scareSpotAt = (x, z) => { buildGrid(); const q = gIdx(x, z); if (q < 0 || !GRID.free[q] || !inLawn(x, z, 0.3) || hSperrt(x, z, 0.25)) return null; if (nearShed(x, z, 0.4) || (amHaus() && !nurUnten(x, z, 0.1)) || GARD.trees.some((t) => Math.hypot(x - t.x, z - t.z) < 0.6)) return null; return { x: Math.round(x * 20) / 20, z: Math.round(z * 20) / 20 }; };
 const scarePlaceStart = () => { if (st.lvl !== 'garden') goGarden(); treePlace = { scare: true, pick: null }; holdTime(); tpBuild(); tpBar(); };
 const scareGo = (p) => { delete GARD.made; CMD.scare(p.x, p.z); toast((st.year === GARD.scare.y && GARD.scare.d === today() ? 'Die Vogelscheuche steht. ' : '') + 'Im Kreis von 3 m halten sich ' + rolePls('beere', 2) + ' erst einmal fern. Nach ein paar Wochen gewöhnen sie sich daran: dann versetzen.'); if (isCozy()) figDo({ x: p.x, z: p.z + 0.4 }, 'kneel', sayV('scare'), heart); };
 // Menü am Objekt (85b-objekte.js)

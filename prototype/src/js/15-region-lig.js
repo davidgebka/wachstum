@@ -8,6 +8,12 @@ REGDEF.lig = (S) => ({
   crops: ['T', 'b', 'a', 'f', 'e', 'r', 'o', 'p', 'Y', 'W', 'U', 'I', 'H', 'B', 'A', 'S', 'E', 'C', 'Z', 'L', 'D', 'N', 'J', 'M', 'R', 't', 's', 'm'],
   tanks: ['zisterne', 'ring', 'ibc'], // Regenspeicher von Anfang an, der erste steht im Startgarten (TANKART)
   komposte: ['draht', 'latten'], // Kompost-Bauarten (KOMPART)
+  // Unter Glas und Folie (HUELLE in 28h-huelle.js): Namen, Form und Farbe des Rahmens
+  huelle: {
+    kasten: { n: 'Frühbeet (cassone)', farbe: 'holz' },
+    tunnel: { farbe: 'schiefer' },
+    haus: { n: 'Gewächshaus (serra)', form: 'glas', farbe: 'holz', sockel: 'sand', t: 'Glas in einem Holzrahmen auf einem Sockel aus Bruchstein. Hier wachsen Basilikum und Tomaten fast das ganze Jahr. Im Sommer muss es weit offen stehen.' }
+  },
   rankhilfen: ['canne', 'spalier'], // Rankhilfen von Anfang an (RANKART in 28e-ranken.js), alle anderen ab Jahr 2
   pergola: { x: 3.9, zN: 1.15, y: 0.34, w: 4.2, d: 2, h: 2.3, wood: TOPF.holz, leaf: TOPF.waldgruen, leaf2: TOPF.schiefer },
   labels: {
@@ -417,6 +423,9 @@ REGDEF.lig = (S) => ({
     build_go: ['Avanti con il casotto.', 'Un passo alla volta.', 'Martello, chiodi e via.'],
     build_wait: ['Con questo tempo aspetto.', 'Oggi il cantiere riposa.', 'Aspettiamo il tempo giusto.'],
     vorh: ['Mi è venuta un\'idea.', 'Qui si può fare di meglio.', 'Comincio da qui.'],
+    huelle_bau: ['Diventerà un bel posticino caldo.', 'Prima si misura, poi si costruisce.', 'Così si semina prima di tutti.'],
+    hauf: ['Un po\' d\'aria per tutti.', 'Uff, qui dentro si scoppia.', 'Apriamo, se no si cuociono.'],
+    hzu: ['Chiudo, così resta il tepore.', 'Torna il fresco, meglio chiudere.', 'Qui dentro si sta bene.'],
     vorh_frage: ['Posso proporre una cosa?', 'Che ne dici?', 'Qui ci starebbe qualcosa di nuovo.'],
     build_weiter: ['Avanti così.', 'Manca ancora un pezzetto.', 'Sta prendendo forma.'],
     build_done: ['Finito! Che bel lavoro.', 'Ecco, sta in piedi.', 'Fatto a regola d\'arte.'],

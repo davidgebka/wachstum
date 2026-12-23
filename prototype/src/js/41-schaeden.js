@@ -35,7 +35,7 @@ const dogMarks = () => {
 // Wo der Hund an diesem Tag gräbt: ein Feld mit Pflanze (frisch gelockerte Erde riecht spannend), sonst nichts
 const dogDigs = () => {
   if (!dogOn() || GARD.dogCorner) return [];
-  return dogDays().dig.map((e) => { const cand = cells.filter((c) => phaseOf(c, e.d) && !c.b.twigs); if (!cand.length) return null; const c = cand[Math.floor(e.pick * cand.length)]; return { d: e.d, k: c.k, b: c.b.id }; }).filter(Boolean);
+  return dogDays().dig.map((e) => { const cand = cells.filter((c) => phaseOf(c, e.d) && !c.b.twigs && !hDicht(c.b, e.d)); if (!cand.length) return null; const c = cand[Math.floor(e.pick * cand.length)]; return { d: e.d, k: c.k, b: c.b.id }; }).filter(Boolean);
 };
 
 // Eigene Katze (GARD.pets, Art katze, 16-haustiere.js): Sie hält ihr Revier. Mit eigener Katze kommen die Nachbarskatzen an etwa
@@ -89,7 +89,7 @@ const boarDays = () => {
 };
 // wer den Gast an diesem Tag abhält: 'zaun', 'hund' oder ''
 const wildHalt = (e) => { const z = GARD.zaun; return z && (z.y < st.year || (z.y === st.year && z.d <= e.d)) ? 'zaun' : dogOn() && e.hund < BOARHUND ? 'hund' : ''; };
-const boarVisits = () => { const A = wildArt(), sucht = (c, d) => { const p = phaseOf(c, d); return !!p && !(A.beet && c.b.schutz) && (!A.mag || (A.mag.includes(p.k) && d >= p.a + (EMERGE[p.k] || 0))); }; return boarDays().map((e) => {
+const boarVisits = () => { const A = wildArt(), sucht = (c, d) => { const p = phaseOf(c, d); return !!p && !hDicht(c.b, d) && !(A.beet && c.b.schutz) && (!A.mag || (A.mag.includes(p.k) && d >= p.a + (EMERGE[p.k] || 0))); }; return boarDays().map((e) => {
   const ab = wildHalt(e), cand = ab ? [] : cells.filter((c) => sucht(c, e.d)); if (!cand.length) return { d: e.d, ab, dig: [] };
   const c = cand[Math.floor(e.pick * cand.length)], neb = c.nb.filter(([o, w]) => w < 1.2 && sucht(o, e.d)).slice(0, A.n).map(([o]) => o);
   return { d: e.d, ab, dig: [{ d: e.d, k: c.k, b: c.b.id, s: A.s }].concat(neb.map((o) => ({ d: e.d, k: o.k, b: o.b.id, s: A.nb }))) };
@@ -108,4 +108,4 @@ const scareAge = (d) => { const s = GARD.scare; return s ? (st.year - s.y) * 366
 const scareEff = (x, z, d) => { const s = GARD.scare; if (!s || Math.hypot(x - s.x, z - s.z) > SCARER) return 0; const a = scareAge(d); return a < 0 ? 0 : 0.6 * Math.pow(0.5, a / 14); };
 const birdLoss = (k, x, z, net, d) => (k ? k * (net ? 0.1 : 1) * (1 - scareEff(x, z, d)) : 0);
 // mittlerer Verlust über das Erntefenster einer Pflanzung im Beet
-const birdBed = (c, p) => { const k = BIRDL[p.k]; if (!k) return 0; const [h0, h1] = p.hw || [p.m, p.e]; let s = 0, n = 0; for (let d = Math.floor(h0); d <= Math.min(366, h1); d += 2) { s += birdLoss(k, c.x, c.z, c.b.net, d); n++; } return n ? s / n : 0; };
+const birdBed = (c, p) => { const k = BIRDL[p.k]; if (!k) return 0; const [h0, h1] = p.hw || [p.m, p.e]; let s = 0, n = 0; for (let d = Math.floor(h0); d <= Math.min(366, h1); d += 2) { s += hDicht(c.b, d) ? 0 : birdLoss(k, c.x, c.z, c.b.net, d); n++; } return n ? s / n : 0; };

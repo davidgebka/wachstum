@@ -101,6 +101,7 @@ const hitAt = (x, y) => {
   const ndc = new THREE.Vector2(x / vp.w * 2 - 1, -(y / vp.h) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cam);
   const out = [], ppm = curPPM(), org = rc.ray.origin, dir = rc.ray.direction;
   const pc = pickAt(x, y); if (pc) out.push({ k: pc.plant ? 'pflanze' : 'beet', ref: pc.c, dist: pc.d });
+  if (st.lvl === 'garden') { const h = huelleTreffer(rc); if (h && !(pc && pc.c.b.n === h.b)) out.push({ k: 'beet', ref: BEDS[h.b].cells[0], dist: h.d + 3 }); } // Dach und Wände führen zum Beet darunter
   if (!st.brush) { const t = pickTree(x, y); if (t) out.push({ k: 'baum', ref: t.id, dist: t.d }); }
   if (st.lvl === 'garden' && !st.brush && !st.gedit) { const o = objPick(x, y, true); if (o) out.push({ k: o.k === 'fig' ? 'figur' : 'obj', ref: o, dist: o.d }); }
   // Die Figur lässt sich in Gärtnern auch in der Beetansicht antippen (dort bleibt man nach dem Gießen oft stehen)

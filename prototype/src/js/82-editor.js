@@ -12,14 +12,14 @@ const newPlanFor = (c, x, mode, d) => {
   c.plan.forEach((p) => { if (endOf(p) <= d) keep.push(p); else if (p.a < d) keep.push(Object.assign({}, p, { stop: d })); });
   if (x === '.') return keep;
   if (x === 'R') return keep.concat([mkPhase('R', d)]);
-  const w = WIN[x], a = Math.max(d, w[0]); if (a > w[1]) return null;
+  const w = winIn(x, c.b), a = Math.max(d, w[0]); if (a > w[1]) return null;
   const main = mkPhase(x, a, st.vpick[x] ? { v: st.vpick[x] } : null), out = keep.concat([main]), dl = a - CROP[x].a;
-  (PLAN[x] || []).slice(1).forEach((p) => { const k = p.k || x, na = p.a + dl, wk = WIN[k]; if (na <= wk[1] && na >= wk[0]) out.push(mkPhase(k, na)); });
+  (PLAN[x] || []).slice(1).forEach((p) => { const k = p.k || x, na = p.a + dl, wk = winIn(k, c.b); if (na <= wk[1] && na >= wk[0]) out.push(mkPhase(k, na)); });
   return out;
 };
 // Folgekultur: was passt nach der letzten Pflanzung noch dieses Jahr?
 const nextSlot = (c, d) => { const last = c.plan.length ? Math.max(...c.plan.map(endOf)) : 0; return Math.max(d, last + 1); };
-const followFor = (c, x, d) => { const a0 = nextSlot(c, d), w = WIN[x]; if (!w || isPerennial(x)) return null; const a = Math.max(a0, w[0]); if (a > w[1]) return null; const ph = mkPhase(x, a, st.vpick[x] ? { v: st.vpick[x] } : null); if (ph.m > 345 && x !== 'L' && x !== 'F' && x !== 'G') return null; return c.plan.concat([ph]); };
+const followFor = (c, x, d) => { const a0 = nextSlot(c, d), w = winIn(x, c.b); if (!w || isPerennial(x)) return null; const a = Math.max(a0, w[0]); if (a > w[1]) return null; const ph = mkPhase(x, a, st.vpick[x] ? { v: st.vpick[x] } : null); if (ph.m > 345 && x !== 'L' && x !== 'F' && x !== 'G') return null; return c.plan.concat([ph]); };
 // Bewertung: Saisonertrag nach allen Faktoren, Wirkung auf die Nachbarn, Mischkultur, Fruchtfolge
 const evalCache = {};
 const evalPlan = (c, plan, x) => {
@@ -83,7 +83,7 @@ const czFill = (list, where) => {
   const d = Math.floor(st.day); list.forEach((c) => { const ph = phaseOf(c, d); if (ph && ph.k === x) return; const r = paintCell(c, pt); if (why[r] != null) why[r]++; });
   const n = pt.done.size, nm = nmK(x);
   if (n) { const c = [...pt.done].pop(); st.sel = c.k; runSim({ bed: c.b.n }); refresh(true, true); paintDone(pt); undoToast(nm + ': ' + n + (n === 1 ? ' Feld ' : ' Felder ') + where + (why.busy ? ' (' + why.busy + ' belegt)' : '')); }
-  else if (why.late) toast(nm + ' passt dieses Jahr nicht mehr: ' + (SOWN[x] ? 'Aussaat' : 'Pflanzung') + ' bis ' + fmt(WIN[x][1]) + '.');
+  else if (why.late) toast(nm + ' passt dieses Jahr nicht mehr: ' + (SOWN[x] ? 'Aussaat' : 'Pflanzung') + ' bis ' + fmt(winIn(x, list[0].b)[1]) + '.');
   else toast(where === 'in der Reihe' ? 'In dieser Reihe ist kein Feld mehr frei.' : 'In diesem Beet ist kein Feld mehr frei.');
   return n;
 };

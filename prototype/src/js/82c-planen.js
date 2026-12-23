@@ -27,7 +27,7 @@ const planAb = (c, x, a, o) => {
 // Termine: erlaubtes Fenster (a, e), übliche Zeit (u), frei ab (f), Vorschlag (t); null = passt dieses Jahr nicht mehr
 const plTermin = (c, x, d, ab, ks) => {
   if (x === '.') return { a: d, e: 365, u: d, f: d, t: ab || d };
-  const w = x === 'R' ? [d, Math.max(d, 330)] : WIN[x]; if (!w) return null;
+  const w = x === 'R' ? [d, Math.max(d, 330)] : winIn(x, c.b); if (!w) return null;
   const a = Math.max(d, w[0], ab || 0), e = w[1]; if (a > e) return null;
   const frei = (ks ? ks.map((k) => cells[k]) : [c]).map((o) => phaseOf(o, d)).reduce((m, p) => Math.max(m, p ? endOf(p) + 1 : d), d), f = ab || frei, u = Math.min(e, Math.max(a, x === 'R' ? a : CROP[x].a));
   const t = f > e ? u : Math.max(u, f);
@@ -71,7 +71,7 @@ const plGitter = (c, P, d) => {
   }).join('') + '</div>';
 };
 const plGeplant = (c, d) => c.plan.map((p, i) => {
-  const done = endOf(p) <= d, run = p.a <= d && !done, [h0, h1] = p.hw || [p.m, p.e], prev = c.plan[i - 1], next = c.plan[i + 1], w = WIN[p.k] || [p.a, p.a];
+  const done = endOf(p) <= d, run = p.a <= d && !done, [h0, h1] = p.hw || [p.m, p.e], prev = c.plan[i - 1], next = c.plan[i + 1], w = winIn(p.k, c.b) || [p.a, p.a];
   const can = (dl) => !isPerennial(p.k) && p.a > d && p.a + dl >= w[0] && p.a + dl <= w[1] && p.a + dl > d && (!prev || endOf(prev) < p.a + dl) && (!next || Math.min(366, p.e + dl) < next.a);
   const vs = VAR[p.k] && p.a > d ? '<select class="vsel" data-act="variety" data-i="' + i + '" aria-label="Sorte">' + plSorten(p.k, p.v) + '</select>' : '', vn = varOf(p.k, p.v);
   return '<div class="prow"><i style="background:' + (COL[p.k] || UIC.kulturKurz) + '"></i><div><b>' + p.n + '</b>' + vs + (vn ? '<span class="vnote">' + vn.note + '</span>' : '') + '<span>' + (isPerennial(p.k) ? 'mehrjährig' : (SOWN[p.k] ? 'gesät ' : 'gesetzt ') + fmt(p.a)) + (YLD[p.k] && h0 < 366 ? (h1 <= h0 ? (endOf(p) >= h1 ? ' · Ernte vor Frost ' + fmt(h1) : ' · keine Ernte') : Math.min(h1, endOf(p)) > h0 ? ' · Ernte ' + fmt(h0) + '–' + fmt(Math.min(h1, endOf(p))) : ' · keine Ernte') : '') + (p.stop != null ? ' · abgeräumt ' + fmt(p.stop) : p.frost ? ' · Frost ' + fmt(p.frost) : '') + '</span></div>'
@@ -127,7 +127,7 @@ const plSchritt2 = (c, P, d) => {
   if (!viel.length) h += '<div class="note">Jetzt passt nichts ohne Bedenken. Unter „Alle Kulturen“ steht, was dagegen spricht.</div>';
   h += viel.map((q) => {
     const n = q.x === '.' ? 'Frei lassen (Mulch)' : nmK(q.x), pt = '<i style="background:' + (COL[q.x] || UIC.kulturHell) + '"></i>';
-    if (q.spaet) return '<div class="plK aus"><b>' + pt + n + '</b><small>zu spät, ' + (SOWN[q.x] ? 'Aussaat' : 'Pflanzung') + ' bis ' + fmt((WIN[q.x] || [0, 330])[1]) + '</small></div>';
+    if (q.spaet) return '<div class="plK aus"><b>' + pt + n + '</b><small>zu spät, ' + (SOWN[q.x] ? 'Aussaat' : 'Pflanzung') + ' bis ' + fmt((winIn(q.x, c.b) || [0, 330])[1]) + '</small></div>';
     return '<div class="plK wahl' + (P.x === q.x ? ' on' : '') + '" data-act="plX" data-ch="' + q.x + '"><button data-act="plX" data-ch="' + q.x + '" aria-pressed="' + (P.x === q.x) + '"><b>' + pt + n + '</b><small>' + plKg(P, q.w, q.x, q.t.t + 60) + '</small></button>' + (q.w.ch.length ? plChips(q.w.ch, q.x, P) : '') + '</div>';
   }).join('');
   h += '<button class="btn ghost plAlle" data-act="plAlle" aria-expanded="' + P.alle + '">' + (P.alle ? 'Nur passende zeigen' : 'Alle ' + (CANDS.length - 1) + ' Kulturen …') + '</button><div class="note">Gelb heißt: geht, aber. Rot heißt: lieber nicht. Tipp auf ein Kästchen für die Erklärung.</div>';

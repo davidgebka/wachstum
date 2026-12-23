@@ -120,7 +120,7 @@ const yieldWhy = (c, pi) => {
   const y = c.ys && c.ys[pi]; if (!y) return '';
   const parts = [['Stickstoff', 0.5 + 0.5 * y.n], ['Wasser', 0.5 + 0.5 * y.w], ['Licht', y.l], ['Krautfäule', y.h], ['Schäden durch Schnecken, Frost und Tiere', y.s], ['Fruchtfolge', y.r], ['Platz', y.p == null ? 1 : y.p], ['Blattläuse', y.a == null ? 1 : y.a], ['Bestäubung', y.po == null ? 1 : y.po], ['Vögel', y.bi == null ? 1 : y.bi]].filter(([, v]) => v < 0.985);
   const ab = c.plan[pi] && c.plan[pi].ab, av = ab ? Math.round((ABST[ab].y - 1) * 100) : 0;
-  return (parts.length ? parts.map(([n, v]) => n + ' −' + Math.round((1 - v) * 100) + ' %').join(', ') : 'nichts bremst') + (ab ? ', ' + ab + ' gepflanzt ' + (av > 0 ? '+' : '−') + Math.abs(av) + ' %' : '');
+  return (parts.length ? parts.map(([n, v]) => n + ' −' + Math.round((1 - v) * 100) + ' %').join(', ') : 'nichts bremst') + (ab ? ', ' + ab + ' gepflanzt ' + (av > 0 ? '+' : '−') + Math.abs(av) + ' %' : '') + (y.he > 1.005 ? ', längere Ernte unter Glas und Folie +' + Math.round((y.he - 1) * 100) + ' %' : '');
 };
 // Wetter der nächsten 7 Tage: Wetterbericht, wenn geladen, sonst die Witterung des Modells
 const wxIcon = (r, tx) => { const sun = '<circle cx="12" cy="11" r="4.2" fill="' + UIC.sonneIcon + '"/>', cloud = '<path d="M7 17h10a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.6 1.2A3 3 0 0 0 7 17z" fill="' + UIC.wolkeIcon + '"/>', drops = '<path d="M9 19l-1 2.5M13 19l-1 2.5M17 19l-1 2.5" stroke="' + UIC.regenIcon + '" stroke-width="1.8" stroke-linecap="round"/>'; return '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">' + (r >= 1 ? cloud + drops : r >= 0.2 || tx < 8 ? sun + cloud : sun) + '</svg>'; };
@@ -260,15 +260,15 @@ const treeShades = (c, d) => { const sun = sunSamples(Math.round(d / 10) * 10 ||
 const actRow = (title, txt, act, btn, col, pressed) => '<div class="act" style="background:var(--soft)"><p><strong>' + title + '</strong> · ' + txt + '</p><button class="btn' + (pressed != null ? ' tog' : '') + '" data-act="' + act + '"' + (col ? ' style="background:' + col + '"' : '') + (pressed != null ? ' aria-pressed="' + pressed + '"' : '') + '>' + btn + '</button></div>';
 // Frost in den nächsten Nächten, wenn junge empfindliche Pflanzen im Beet stehen (mit echtem Wetter nur so weit, wie der Wetterbericht reicht)
 const frostHorizon = (d) => (WX.real ? Math.max(0, Math.min(10, (WX.fcTo || WX.realTo) - d)) : 10);
-const frostAhead = (b, d) => { const h = frostHorizon(d); for (let q = Math.max(1, d); q <= Math.min(365, d + h); q++) { if (WX.tmin[q] + mauerWarm(b) >= 0.5 || q > frostSplit()) continue; if (b.cells.some((c) => { const p = phaseOf(c, q); return p && (FROSTK[p.k] || 0) >= 0.5; })) return [q, WX.tmin[q]]; } return null; };
+const frostAhead = (b, d) => { const h = frostHorizon(d); for (let q = Math.max(1, d); q <= Math.min(365, d + h); q++) { if (WX.tmin[q] + mauerWarm(b) + hNacht(b, q) >= 0.5 || q > frostSplit()) continue; if (b.cells.some((c) => { const p = phaseOf(c, q); return p && (FROSTK[p.k] || 0) >= 0.5; })) return [q, WX.tmin[q]]; } return null; };
 const fleeceOnAt = (b, d) => actsOf('fleece', b.id, st.year).some((e) => d >= e.d && d - e.d < 5);
 // Sturm angesagt (WX.storm, nur an Standorten mit Taifunen): erster Sturmtag in den nächsten Tagen, wenn hohe Kulturen im Beet stehen
-const stormAhead = (b, d) => { if (!WX.storm) return 0; const h = frostHorizon(d); for (let q = Math.max(1, d); q <= Math.min(365, d + h); q++) { if (WX.storm[q] && b.cells.some((c) => { const p = phaseOf(c, q); return p && STORMK[p.k]; })) return q; } return 0; };
+const stormAhead = (b, d) => { if (!WX.storm) return 0; const h = frostHorizon(d); for (let q = Math.max(1, d); q <= Math.min(365, d + h); q++) { if (WX.storm[q] && !hDicht(b, q) && b.cells.some((c) => { const p = phaseOf(c, q); return p && STORMK[p.k]; })) return q; } return 0; };
 const tieOnAt = (b, d) => actsOf('tie', b.id, st.year).some((e) => d >= e.d && d - e.d < 5);
 // Maßnahme in einer kurzen Zeile: Name und Knopf, die Erklärung zum Aufklappen; „Termin“ führt zu Schritt 3 (82c-planen.js)
 const massRow = (P, title, txt, act, btn, col, pressed) => '<div class="act plM"><div><strong>' + title + '</strong>' + plAuf(P, 'm' + act, 'Was bringt das?', '<div class="note">' + txt + '</div>') + '</div>' + (PLMASS[act] ? '<button class="mini" data-act="plM" data-m="' + act + '">Termin</button>' : '') + '<button class="btn' + (pressed != null ? ' tog' : '') + '" data-act="' + act + '"' + (col ? ' style="background:' + col + '"' : '') + (pressed != null ? ' aria-pressed="' + pressed + '"' : '') + '>' + btn + '</button></div>';
 const actionsBox = (b, d, P) => {
-  const nm = { comp: 'Kompost', water: 'Gießen', leaf: 'Blätter entfernt', slug: 'Schnecken gesammelt', fleece: 'Vlies', tie: 'Angebunden', spray: 'Blattläuse abgespritzt', turn: 'Kompost umgesetzt', poop: 'Katzenhaufen weg', weed: 'Gejätet' };
+  const nm = { comp: 'Kompost', water: 'Gießen', leaf: 'Blätter entfernt', slug: 'Schnecken gesammelt', fleece: 'Vlies', tie: 'Angebunden', spray: 'Blattläuse abgespritzt', hauf: 'Gelüftet', hzu: 'Zugemacht', turn: 'Kompost umgesetzt', poop: 'Katzenhaufen weg', weed: 'Gejätet' };
   const lst = ACTS.filter((e) => e.b === b.id && (e.y || Y0) === st.year).sort((x, y) => x.d - y.d);
   const when = d === tod() ? 'heute' : 'am ' + fmt(d), lit = Math.round(10 * b.w * b.d);
   const hasT = b.cells.some((c) => c.plan.some((p) => p.k === 'T')), sick = b.cells.some((c) => c.hs[dI(d)] > 0.02 && phaseOf(c, d) && phaseOf(c, d).k === 'T');
@@ -279,7 +279,8 @@ const actionsBox = (b, d, P) => {
   h += massRow(P, 'Kompost geben', 'Etwa 3 l/m² (' + Math.round(3 * b.w * b.d) + ' l vom Haufen, dort ' + (SIM.heap ? Math.round(SIM.heap.mat[dI(d)]) : 0) + ' l reif), in zwei Monaten werden rund 60 kg N/ha pflanzenverfügbar.', 'comp', hasAct('comp', b.id, d) ? 'Kompost liegt' : heapLeft(d) < compNeed(b) ? 'Haufen ist leer' : 'Düngen', null, hasAct('comp', b.id, d));
   h += massRow(P, 'Gießen', '10 l/m², für dieses Beet ' + lit + ' l. ' + (hoseTap() ? 'Der Schlauch hängt am Wasserhahn: Leitungswasser.' : 'Erst aus der Regentonne, dann ' + (regCan('tap') ? zweitW() : 'nichts mehr: Wenn sie leer ist, ist sie leer') + '.'), 'water', hasAct('water', b.id, d) ? 'Gegossen' : 'Gießen', UIC.wasser, hasAct('water', b.id, d));
   if (ukZeit(d) || ukBeet(b, d) > 0.12) h += massRow(P, 'Jäten', ukSatz(b, d) + 'Es nimmt Wasser und Stickstoff und überwächst vor allem junge Pflanzen.' + ok('belegt'), 'weed', hasAct('weed', b.id, d) ? 'Gejätet' : 'Jäten', UIC.kulturKurz, hasAct('weed', b.id, d));
-  if (hasT) h += massRow(P, 'Regendach über den Tomaten', 'Hält die Blätter trocken, Krautfäule bricht viel seltener aus.' + ok('belegt'), 'roof', b.roof ? 'Dach steht' : 'Aufstellen', null, b.roof);
+  h += massRow(P, b.huelle ? hName(b.huelle.k) : 'Unter Glas und Folie', b.huelle ? hLage(b, d) : 'Frühbeet, Folientunnel oder Gewächshaus: früher säen, länger ernten, trockene Blätter. Dafür gießen und lüften.' + ok('belegt'), 'huelle', b.huelle ? 'Ansehen' : 'Aussuchen', UIC.dach);
+  if (hasT && (b.roof || !b.huelle)) h += massRow(P, 'Regendach über den Tomaten', 'Hält die Blätter trocken, Krautfäule bricht viel seltener aus.' + ok('belegt'), 'roof', b.roof ? 'Dach steht' : 'Aufstellen', null, b.roof);
   if (sick) h += massRow(P, 'Kranke Blätter abzupfen', 'Bremst die Ausbreitung der Krautfäule, heilt aber nicht.' + ok('plausibel'), 'leaf', 'Abzupfen', UIC.erde);
   h += massRow(P, 'Schneckenkragen', 'Ringe aus Kunststoff um Jungpflanzen, schützen etwa vier Fünftel.' + ok('plausibel'), 'collar', b.collar ? 'Liegen' : 'Setzen', null, b.collar);
   if (b._ap && b._ap[dI(d)] > 0.2) h += massRow(P, 'Blattläuse abspritzen', 'Mit scharfem Wasserstrahl, wirft rund zwei Drittel ab. Marienkäfer ' + (b._ld[dI(d)] > 0.2 ? 'sind schon da und fressen mit.' : 'kommen erst, wenn genug Läuse da sind.') + ok('plausibel'), 'spray', 'Abspritzen', UIC.wasser);
@@ -308,14 +309,15 @@ const nTasks = (d) => {
   BEDS.forEach((b) => {
     const tom = b.cells.filter((c) => { const p = phaseOf(c, d); return p && (p.k === 'T' || p.k === 'P'); });
     if (!tom.length) return;
-    if (tom.some((c) => c.hs[dd] > 0.08)) out.push({ b: b.n, act: 'leaf', t: 'Krautfäule: befallene Blätter entfernen' + (tom.some((c) => phaseOf(c, d).k === 'T') && !b.roof ? ', Regendach aufstellen' : ''), n: true });
-    else if (SIM.kp[dd] > 0.9 && !(b.roof && tom.every((c) => phaseOf(c, d).k === 'T'))) out.push({ b: b.n, t: 'Krautfäule-Wetter: Blätter trocken halten, nur von unten gießen', n: false });
+    if (tom.some((c) => c.hs[dd] > 0.08)) out.push({ b: b.n, act: 'leaf', t: 'Krautfäule: befallene Blätter entfernen' + (tom.some((c) => phaseOf(c, d).k === 'T') && !b.roof && !b.huelle ? ', Regendach aufstellen' : ''), n: true });
+    else if (SIM.kp[dd] > 0.9 && !hDicht(b, d) && !(b.roof && tom.every((c) => phaseOf(c, d).k === 'T'))) out.push({ b: b.n, t: 'Krautfäule-Wetter: Blätter trocken halten, nur von unten gießen', n: false });
   });
   BEDS.forEach((b) => { const u = ukTask(b, d); if (u) out.push({ b: b.n, act: 'weed', t: 'Unkraut jäten: ' + ukNamen(d) + (ukJung(b, d) ? ' überwächst die jungen Pflanzen' : ''), n: u.n }); });
   if (SIM.sp[dd] > 1.6) BEDS.forEach((b) => { if (b.collar) return; if (b.cells.some((c) => { const p = phaseOf(c, d); return p && SLUG[p.k] && d - p.a < 28; })) out.push({ b: b.n, t: 'Schnecken unterwegs: Jungpflanzen schützen', n: true, act: 'slug' }); });
   BEDS.forEach((b) => { if (!b._ap || b._ap[dd] < 0.4 || b._ld[dd] > 0.3) return; const h = b.cells.map((c) => phaseOf(c, d)).filter((p) => p && APH[p.k] >= 0.5).sort((x, y) => APH[y.k] - APH[x.k])[0]; if (h) out.push({ b: b.n, act: 'spray', n: true, t: 'Blattläuse an ' + (h.k === 'B' ? 'den Bohnen' : nmK(h.k)) + ': mit scharfem Wasserstrahl abspritzen' }); });
   BEDS.forEach((b) => { const sa = stormAhead(b, d); if (sa && !tieOnAt(b, sa)) out.push({ b: b.n, t: 'Sturm am ' + fmt(sa) + ': Tomaten, Bohnen und Gurken anbinden', n: true, act: 'tie' }); });
   BEDS.forEach((b) => { const fa = frostAhead(b, d); if (fa && !fleeceOnAt(b, fa[0])) out.push({ b: b.n, t: 'Frost in der Nacht zum ' + fmt(fa[0]) + ': Vlies über die jungen Pflanzen', n: true, act: 'fleece' }); });
+  BEDS.forEach((b) => { const h = b.huelle && hTask(b, Math.floor(d)); if (h) out.push(Object.assign({ b: b.n }, h)); });
   { const af = autumnFrost(); if (af - d >= 0 && af - d <= frostHorizon(d) && cells.some((c) => { const p = phaseOf(c, d); return p && p.frost === af && YLD[p.k]; })) out.push({ b: -1, t: 'Erster Frost um den ' + fmt(af) + ': Tomaten, Kürbis und Bohnen vorher ernten', n: true }); }
   if (!GARD.pile && d >= seas('harkeVon') && d <= seas('laubhaufenBis')) out.push({ b: -1, t: 'Laub nicht wegräumen: Laubhaufen für den Igel anlegen', n: false });
   // Winterfest: Regentonne vor dem Frost leeren, gerissene flicken, leere Beete abdecken

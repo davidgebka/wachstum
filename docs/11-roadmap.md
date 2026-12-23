@@ -1,6 +1,6 @@
 # Roadmap
 
-**Stand: 23. Dezember 2026, `v0.47.1`.** Spielbar sind Süddeutschland, Ligurien und Japan (Tōhoku). Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
+**Stand: 23. Dezember 2026, `v0.48`.** Spielbar sind Süddeutschland, Ligurien und Japan (Tōhoku). Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
 
 ## Reihenfolge
 
@@ -10,8 +10,8 @@
 | **U** | UI-Prüfung und Verbesserungen, dazu I6 und I7 | ✅ 23.12. |
 | **V** | [Kleine Ergänzungen](#etappe-v--kleine-ergänzungen-) (I1–I5), dazu das Kaninchen | ✅ 23.12. |
 | **F7.8** | Farben der Oberfläche abnehmen | wartet auf die neue Palette, die David getrennt entwirft |
-| **7** | Island (Gewächshaus, 2030) | als Nächstes, erst auf Davids Go |
-| **W** | [Garten erweitern](#etappe-w--garten-erweitern) (I9–I13) | nach Island, Frühbeet und Gewächshaus zuerst |
+| **W** | [Garten erweitern](#etappe-w--garten-erweitern) (I9–I13) | läuft: I9 ✅ 23.12., als Nächstes I10 |
+| **7** | Island (Gewächshaus, 2030) | danach, erst auf Davids Go |
 | **8** | New York, Community Garden (1970er) | danach |
 | **9** | Levante, Klostergarten (Mittelalter) | danach |
 | **10 ff.** | Kenia; in Klammern Kerala, Xochimilco, Aotearoa | später |
@@ -27,7 +27,7 @@ In dieser Reihenfolge. I11 und I12 stehen ausführlich [hier](archiv/ideen-perma
 
 | Nr. | Was | Umfang |
 |---|---|---|
-| **I9** | **Frühbeet, Folientunnel, Gewächshaus** in allen Regionen: früher säen, trockene Blätter, dafür gießen und lüften | groß |
+| **I9** | ✅ **Frühbeet, Folientunnel, Gewächshaus** in allen Regionen (`v0.48`, `docs/modell.md`, 2). Ausgelassen: Schneelast und reißende Folie | groß |
 | **I10** | **Dauerkulturen und Beerensträucher:** Rhabarber, Topinambur, Johannisbeere, Himbeere | mittel |
 | **I11** | **Bäume ohne Obst:** Linde, Birke, Eiche, Walnuss, Kiefer; anderswo Pinie und Zypresse. Mit Schatten, Laub, Tieren und langsamem Wachstum | groß |
 | **I12** | **Permakultur:** Hügelbeet (wärmt und düngt anfangs, sackt zusammen, braucht mehr Wasser), Kräuterspirale, Keyhole-Beet, „drei Schwestern“ aus Mais, Bohne und Kürbis, Jauchen, Totholz und Benjeshecke, Zonen | groß |
@@ -111,7 +111,7 @@ Klima, Kulturen, Hütte, Wasser, Pause, Klang, Kleidung, Rezepte, Ziele, Haustie
 | **E25** | Runde 2 (22.12.) | In Etappe F eingearbeitet, keine eigene Etappe: Fehler als **F0b** vor F1, der Rest bei den Wellen, die dieselben Stellen ohnehin umbauen. |
 | **E26** | Beim Zuschauen (23.12.) | **Volle Autonomie:** Die Figur darf alles umstellen, auch was David selbst gebaut hat. Gefällt oder abgerissen wird nicht, jedes Vorhaben lässt sich zurücknehmen. |
 | **E27** | Aufräumen (23.12.) | Bestandsliste ganz freigegeben. Alte Ideen kommen nur auf Davids Auswahl in den Plan. |
-| **E28** | Alte Ideen (23.12.) | Wie empfohlen eingeplant: I6 und I7 in Etappe U, I1–I5 als Etappe V vor Island, I9–I13 als Etappe W nach Island, I14 und I16 mit jeder Region. I19, I23 und I24 verworfen. |
+| **E28** | Alte Ideen (23.12.) | Wie empfohlen eingeplant: I6 und I7 in Etappe U, I1–I5 als Etappe V vor Island, I9–I13 als Etappe W nach Island, I14 und I16 mit jeder Region. I19, I23 und I24 verworfen. Später am 23.12. umgestellt: Etappe W kommt vor Island, das Gewächshaus zuerst. |
 
 ## Was fertig ist
 

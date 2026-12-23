@@ -111,16 +111,16 @@ ACT.realwx = async () => {
 const gselect = (w) => { st.gsel = typeof w === 'string' ? w : w.id; refresh(true); };
 // Beet darf keine anderen Beete, den Stamm oder den Schuppen überdecken
 const bedBlocked = (s, self) => {
-  const w = s.nx * CELL / 2, d = s.nz * CELL / 2;
-  if (GARD.beds.some((o) => o !== self && o.id !== s.id && Math.abs(o.x - s.x) < w + (o.nx || 4) * CELL / 2 + 0.15 && Math.abs(o.z - s.z) < d + (o.nz || 3) * CELL / 2 + 0.15)) return true;
+  const m = hRand(self || s), w = s.nx * CELL / 2 + m, d = s.nz * CELL / 2 + m; // mit Folientunnel oder Gewächshaus darüber braucht es ringsum Platz
+  if (GARD.beds.some((o) => o !== self && o.id !== s.id && Math.abs(o.x - s.x) < w + (o.nx || 4) * CELL / 2 + 0.15 + hRand(o) && Math.abs(o.z - s.z) < d + (o.nz || 3) * CELL / 2 + 0.15 + hRand(o))) return true;
   if (GARD.trees.some((t) => Math.abs(t.x - s.x) < w + 0.3 && Math.abs(t.z - s.z) < d + 0.3)) return true;
   if (!jpHof() && Math.abs(GARD.shed.x - s.x) < w + shedDim().w / 2 + 0.25 && Math.abs(GARD.shed.z - s.z) < d + shedDim().d / 2 + 0.25) return true;
-  if (!gelBeet(s.x, s.z, w, d)) return true;
+  if (!gelBeet(s.x, s.z, w, d) || (m > 0.1 && [[-1, -1], [1, -1], [-1, 1], [1, 1]].some(([a, b]) => !inLawn(s.x + a * w, s.z + b * d, 0)))) return true;
   return false;
 };
 const moveThing = (dr, x, z) => {
   x = Math.round(x * 20) / 20; z = Math.round(z * 20) / 20;
-  if (dr.w.tree) { const t = dr.w.tree, ox = t.x, oz = t.z; t.x = x; t.z = z; clampPt(t, 0.5); if (GARD.beds.some((b) => Math.abs(b.x - t.x) < (b.nx || 4) * CELL / 2 + 0.3 && Math.abs(b.z - t.z) < (b.nz || 3) * CELL / 2 + 0.3) || GARD.trees.some((o) => o !== t && Math.hypot(o.x - t.x, o.z - t.z) < 0.7)) { t.x = ox; t.z = oz; } if (TREES3[t.id]) TREES3[t.id].g.position.set(t.x, 0, t.z); return; }
+  if (dr.w.tree) { const t = dr.w.tree, ox = t.x, oz = t.z; t.x = x; t.z = z; clampPt(t, 0.5); if (GARD.beds.some((b) => Math.abs(b.x - t.x) < (b.nx || 4) * CELL / 2 + 0.3 && Math.abs(b.z - t.z) < (b.nz || 3) * CELL / 2 + 0.3) || hSperrt(t.x, t.z, 0.2) || GARD.trees.some((o) => o !== t && Math.hypot(o.x - t.x, o.z - t.z) < 0.7)) { t.x = ox; t.z = oz; } if (TREES3[t.id]) TREES3[t.id].g.position.set(t.x, 0, t.z); return; }
   if (typeof dr.w === 'string') { const o = GARD[dr.w]; if (dr.A && !dr.A.frei(x, z)) return; o.x = x; o.z = z; if (dr.w === 'shed') clampShed(o); else clampPt(o, 0.5); placeProps(); return; }
   const b = dr.w, s = b.spec, ox = s.x, oz = s.z; s.x = x; s.z = z; s.nx = b.nx; s.nz = b.nz; clampBed(s);
   if (bedBlocked(s, s)) { s.x = ox; s.z = oz; return; }

@@ -9,6 +9,12 @@ REGDEF.jp = (S) => ({
   crops: ['T', 'b', 'd', 'y', 'i', 'n', 'g', 'U', 'Y', 'W', 'I', 'Q', 'P', 'C', 'Z', 'S', 'B', 'K', 'R', 'M', 'A', 'H', 'D', 'N', 'J', 'c', 'm'],
   tanks: ['fass', 'amamizu'], // Regenspeicher von Anfang an, der erste steht im Startgarten (TANKART)
   komposte: ['miete', 'bokashi', 'latten'], // Kompost-Bauarten (KOMPART)
+  // Unter Glas und Folie (HUELLE in 28h-huelle.js): Namen, Form und Farbe des Rahmens
+  huelle: {
+    kasten: { farbe: 'holz' },
+    tunnel: { farbe: 'schiefer' },
+    haus: { n: 'Rohrhaus (ビニールハウス)', form: 'rohr', farbe: 'schiefer', t: 'Bögen aus Stahlrohr mit Folie, wie sie im Norden Japans neben vielen Höfen stehen. Zum Lüften wird die Folie an den Seiten hochgerollt.' }
+  },
   rankhilfen: ['bambus'], // Rankhilfen von Anfang an (RANKART in 28e-ranken.js), alle anderen ab Jahr 2
   labels: {
     tank: 'Regenfass (Oke)', tankPl: 'Regenfässer',
@@ -399,6 +405,9 @@ REGDEF.jp = (S) => ({
     build_go: ['縁側づくりの続きをやろう。', '一歩ずつ進めよう。', 'トンカチと釘、よし始めよう。'],
     build_wait: ['この天気じゃ待とうかな。', '今日は作業お休み。', '天気が良くなったら続けよう。'],
     vorh: ['いいこと思いついた。', 'ここ、もっと良くなるよ。', 'ここから始めようかな。'],
+    huelle_bau: ['あったかい場所になるよ。', 'まず寸法を測ってっと。', 'これで早く種がまけるね。'],
+    hauf: ['空気を入れかえよう。', 'ふう、中は暑いね。', '開けないと蒸れちゃう。'],
+    hzu: ['閉めておこう、暖かさが逃げないように。', 'また冷えてきたね。', 'これで中はぽかぽか。'],
     vorh_frage: ['ひとつ提案していい？', 'これ、どう思う？', 'ここに何か作れそうだよ。'],
     build_weiter: ['続きをやろう。', 'あと少しだね。', 'だんだん形になってきた。'],
     build_done: ['できた！いい感じだね。', 'よし、完成。', 'しっかり建ったね。'],

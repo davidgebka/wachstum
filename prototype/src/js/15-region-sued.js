@@ -18,6 +18,12 @@ REGIONS.sued = {
   crops: ['T', 'b', 'M', 'B', 'K', 'C', 'Z', 'S', 'P', 'Q', 'R', 'L', 'E', 'F', 'G', 'U', 'Y', 'W', 'D', 'N', 'J', 'X', 'A', 'H', 'V', 'I', 'c', 't', 's', 'm'],
   tanks: ['tonne', 'ibc'], // Regenspeicher von Anfang an, der erste steht im Startgarten (TANKART)
   komposte: ['latten', 'thermo', 'wurm'], // Kompost-Bauarten (KOMPART)
+  // Unter Glas und Folie (HUELLE in 28h-huelle.js): Namen, Form und Farbe des Rahmens
+  huelle: {
+    kasten: { farbe: 'holz' },
+    tunnel: { farbe: 'schiefer' },
+    haus: { form: 'glas', farbe: 'waldgruen', sockel: 'schiefer' }
+  },
   rankhilfen: ['spirale', 'pyramide'], // Rankhilfen von Anfang an (RANKART in 28e-ranken.js), alle anderen ab Jahr 2
   labels: {
     tank: 'Regentonne', tankPl: 'Regentonnen',

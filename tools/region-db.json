@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.47",
-    "generatedAt": "2026-12-23T11:30:42.005Z",
+    "version": "0.48",
+    "generatedAt": "2026-12-23T12:40:20.583Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -61,6 +61,19 @@
         "thermo",
         "wurm"
       ],
+      "huelle": {
+        "kasten": {
+          "farbe": "holz"
+        },
+        "tunnel": {
+          "farbe": "schiefer"
+        },
+        "haus": {
+          "form": "glas",
+          "farbe": "waldgruen",
+          "sockel": "schiefer"
+        }
+      },
       "rankhilfen": [
         "spirale",
         "pyramide"
@@ -1818,6 +1831,20 @@
         "bokashi",
         "latten"
       ],
+      "huelle": {
+        "kasten": {
+          "farbe": "holz"
+        },
+        "tunnel": {
+          "farbe": "schiefer"
+        },
+        "haus": {
+          "n": "Rohrhaus (ビニールハウス)",
+          "form": "rohr",
+          "farbe": "schiefer",
+          "t": "Bögen aus Stahlrohr mit Folie, wie sie im Norden Japans neben vielen Höfen stehen. Zum Lüften wird die Folie an den Seiten hochgerollt."
+        }
+      },
       "rankhilfen": [
         "bambus"
       ],
@@ -3138,6 +3165,21 @@
           "いいこと思いついた。",
           "ここ、もっと良くなるよ。",
           "ここから始めようかな。"
+        ],
+        "huelle_bau": [
+          "あったかい場所になるよ。",
+          "まず寸法を測ってっと。",
+          "これで早く種がまけるね。"
+        ],
+        "hauf": [
+          "空気を入れかえよう。",
+          "ふう、中は暑いね。",
+          "開けないと蒸れちゃう。"
+        ],
+        "hzu": [
+          "閉めておこう、暖かさが逃げないように。",
+          "また冷えてきたね。",
+          "これで中はぽかぽか。"
         ],
         "vorh_frage": [
           "ひとつ提案していい？",
@@ -4613,6 +4655,22 @@
         "draht",
         "latten"
       ],
+      "huelle": {
+        "kasten": {
+          "n": "Frühbeet (cassone)",
+          "farbe": "holz"
+        },
+        "tunnel": {
+          "farbe": "schiefer"
+        },
+        "haus": {
+          "n": "Gewächshaus (serra)",
+          "form": "glas",
+          "farbe": "holz",
+          "sockel": "sand",
+          "t": "Glas in einem Holzrahmen auf einem Sockel aus Bruchstein. Hier wachsen Basilikum und Tomaten fast das ganze Jahr. Im Sommer muss es weit offen stehen."
+        }
+      },
       "rankhilfen": [
         "canne",
         "spalier"
@@ -5971,6 +6029,21 @@
           "Mi è venuta un'idea.",
           "Qui si può fare di meglio.",
           "Comincio da qui."
+        ],
+        "huelle_bau": [
+          "Diventerà un bel posticino caldo.",
+          "Prima si misura, poi si costruisce.",
+          "Così si semina prima di tutti."
+        ],
+        "hauf": [
+          "Un po' d'aria per tutti.",
+          "Uff, qui dentro si scoppia.",
+          "Apriamo, se no si cuociono."
+        ],
+        "hzu": [
+          "Chiudo, così resta il tepore.",
+          "Torna il fresco, meglio chiudere.",
+          "Qui dentro si sta bene."
         ],
         "vorh_frage": [
           "Posso proporre una cosa?",
@@ -13565,6 +13638,9 @@
       "pet_dog",
       "build_go",
       "build_wait",
+      "huelle_bau",
+      "hauf",
+      "hzu",
       "vorh",
       "vorh_frage",
       "build_weiter",
@@ -14211,6 +14287,21 @@
         "Heute ruht die Baustelle.",
         "Erst muss das Wetter passen."
       ],
+      "huelle_bau": [
+        "Das wird ein warmes Plätzchen.",
+        "Erst messen, dann bauen.",
+        "Bald säen wir früher als alle anderen."
+      ],
+      "hauf": [
+        "Frische Luft für alle.",
+        "Puh, hier drin ist es warm.",
+        "Fenster auf, sonst wird es zu heiß."
+      ],
+      "hzu": [
+        "Tür zu, die Wärme bleibt drin.",
+        "Jetzt wird es wieder kühl.",
+        "So bleibt es drinnen gemütlich."
+      ],
       "vorh": [
         "Ich hab da eine Idee.",
         "Das geht noch schöner.",
@@ -14767,7 +14858,7 @@
           "id": "say",
           "label": "SAYS (Basis)",
           "status": "ok",
-          "detail": "119/119 (Quelle: 64-sprueche.js)"
+          "detail": "122/122 (Quelle: 64-sprueche.js)"
         }
       ]
     },
@@ -14895,7 +14986,7 @@
           "id": "say",
           "label": "SAYS 100%",
           "status": "ok",
-          "detail": "119/119"
+          "detail": "122/122"
         }
       ]
     },
@@ -15023,7 +15114,7 @@
           "id": "say",
           "label": "SAYS 100%",
           "status": "ok",
-          "detail": "119/119"
+          "detail": "122/122"
         }
       ]
     }

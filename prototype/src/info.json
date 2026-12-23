@@ -1,12 +1,22 @@
 {
  "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
- "version": "0.47.1",
+ "version": "0.48",
  "datum": "2026-12-23",
  "neu": [
-  "Die Stützen unter Obstbäumen sind besser zu erkennen. Tippe sie an, dann steht da, wofür sie gut sind. Das geht auch bei Fallobst, Kaninchen und Makaken.",
-  "Im Herbst hängen die Früchte wieder an der Krone, statt daneben zu schweben."
+  "Frühbeet, Folientunnel und Gewächshaus: Im Menü unter „Beete & Boden“ suchst du dir eins aus und tippst auf ein grünes Beet. Deine Figur baut es in ein paar Tagen.",
+  "Darunter kannst du früher säen und länger ernten, und die Tomaten bleiben trocken. Dafür regnet es nicht hinein, und an warmen Tagen musst du lüften. Ein automatischer Fensteröffner nimmt dir das ab.",
+  "Fehlt ringsum Platz, rückt das Beet beim Bauen ein Stück. In Japan steht ein Rohrhaus mit Folie, in Ligurien eine Serra auf Bruchstein.",
+  "Beim Zuschauen baut deine Figur im Spätwinter vielleicht selbst ein Frühbeet."
  ],
  "frueher": [
+  {
+   "version": "0.47.1",
+   "datum": "2026-12-23",
+   "neu": [
+    "Die Stützen unter Obstbäumen sind besser zu erkennen. Tippe sie an, dann steht da, wofür sie gut sind. Das geht auch bei Fallobst, Kaninchen und Makaken.",
+    "Im Herbst hängen die Früchte wieder an der Krone, statt daneben zu schweben."
+   ]
+  },
   {
    "version": "0.47",
    "datum": "2026-12-23",
@@ -468,6 +478,6 @@
  ],
  "geplant": [
   "Neue Regionen, eine nach der anderen: Island mit Erdwärme-Gewächshaus, New York, Levante, Kenia, Kerala, Xochimilco (Chinampas) und Aotearoa (Māra Kai).",
-  "Frühbeet und Gewächshaus; Samen, Jungpflanzen oder veredelte Pflanzen kaufen."
+  "Dauerkulturen und Beerensträucher, Bäume ohne Obst, Hügelbeete und Kräuterspirale; Samen, Jungpflanzen oder veredelte Pflanzen kaufen."
  ]
 }

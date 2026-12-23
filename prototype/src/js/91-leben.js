@@ -100,14 +100,14 @@ const vonSelbst = (fn) => { selbst = true; try { return fn(); } finally { selbst
 const watchSaat = (d) => {
   for (const c of cells) {
     if (!czFree(c, d) || c.plan.some((p) => p.a > d)) continue;
-    const ev = evalCands(c, d, 'now').out, x = CANDS.filter((k) => ev[k] && !ev[k].late && !ev[k].rot && !ev[k].bad.length && ev[k].own > 0.5 && !SPC[k] && !isPerennial(k) && WIN[k][0] <= d).sort((a, b) => pkScore(b, ev[b]) - pkScore(a, ev[a]))[0]; if (!x) continue;
+    const ev = evalCands(c, d, 'now').out, x = CANDS.filter((k) => ev[k] && !ev[k].late && !ev[k].rot && !ev[k].bad.length && ev[k].own > 0.5 && !SPC[k] && !isPerennial(k) && winIn(k, c.b)[0] <= d).sort((a, b) => pkScore(b, ev[b]) - pkScore(a, ev[a]))[0]; if (!x) continue;
     if (!c.b.cells.filter((q) => q.j === c.j && czFree(q, d) && !q.plan.some((p) => p.a > d)).slice(0, 4).map((q) => CMD.plant(q.k, x, 'now')).some(Boolean)) continue;
     if (st.lvl !== 'garden') goGarden(); vonSelbst(() => figDo(c, 'kneel', LINE.plant, FX.plant, 'plant')); return x;
   }
   return null;
 };
 // Mithilfe (Instandhaltung): sie gießt, düngt und pflegt, sobald man ein paar Sekunden nichts tut. Säen, ernten und schneiden bleiben bei dir. Zum Bauen und Umstellen macht sie Vorschläge (91c-vorhaben.js).
-const HILFT = /^(nrunde|nhusch|nraum|nmilben|nfutter|nschwarm|nfuehr|nweide|nschur|nrinde|nlock|nkaese|nlaub|nkokon|weed|water|comp|leaf|slug|fleece|tie|spray|turn|braun|kwasser|poop|cover|empty|mend|feed|T:(waterT|fleeceT|band|fall|rake|mumien|leim))(:|$)/;
+const HILFT = /^(nrunde|nhusch|nraum|nmilben|nfutter|nschwarm|nfuehr|nweide|nschur|nrinde|nlock|nkaese|nlaub|nkokon|weed|water|comp|leaf|slug|fleece|tie|spray|turn|braun|kwasser|poop|cover|hauf|hzu|empty|mend|feed|T:(waterT|fleeceT|band|fall|rake|mumien|leim))(:|$)/;
 let hilfT = 0, tippT = 0; const hTried = new Set(); let hTag = -1;
 ['pointerdown', 'keydown', 'wheel'].forEach((n) => addEventListener(n, () => { tippT = performance.now(); }, { capture: true, passive: true }));
 const hilfTick = (t) => {

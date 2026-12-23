@@ -43,6 +43,23 @@ Der Ertrag ist das Produkt aus Wasser und Stickstoff, Licht, Gesundheit zur Ernt
 
 **Kompost:** Die Rotte verdoppelt ihr Tempo je 10 °C und hängt am Verhältnis Grün zu Braun, an Feuchte und Luft. Aus Frischmaterial wird etwa das halbe Volumen.
 
+### Frühbeet, Folientunnel, Gewächshaus (`28h-huelle.js`)
+Eine Hülle gehört zu einem Beet und ändert nur dort das Klima. Ohne Hülle rechnet das Spiel genau wie vorher.
+
+| Was | Wie | Beleg |
+|---|---|---|
+| Wärme am Tag | mehr bei Sonne und geschlossenen Fenstern, wenig nach dem Lüften | Größenordnung belegt (5–20 °C im Folienhaus), Werte je Bauart geschätzt |
+| Wärme in der Nacht | wenige Grad, am wenigsten im Folientunnel | belegt, Werte geschätzt |
+| Säen und pflanzen | drei bis vier Wochen früher, im Herbst länger; nie vor dem Beginn der Rechnung Mitte März | belegt für Tomaten |
+| Wasser | kein Regen, dafür weniger Verdunstung | plausibel, Werte geschätzt |
+| Krautfäule | kein Regen auf den Blättern, deshalb kaum Befall | belegt wie beim Regendach |
+| Hitze | ab etwa 30 °C fallen Blüten ab, ab 38 °C verbrennen Pflanzen | belegt, Stärke geschätzt |
+| Längere Ernte | Wurzel aus dem Verhältnis der Erntezeiten, höchstens ein Drittel mehr | geschätzt |
+
+- **Lüften** kennt zwei Regeln: „bleibt zu“ und „wird gelüftet“ (am Tag offen, in kühlen Nächten zu). Beim Frühbeet liegen die Fenster an warmen Tagen ganz daneben, dann regnet es hinein. Der Fensteröffner mit Wachs macht es von selbst.
+- **Versäumtes Lüften** zählt nur an Tagen, die man erlebt. War das Spiel zu, hat die Figur gelüftet. Reifetermine rechnen immer mit guter Lüftung, damit sie nicht springen.
+- **Grenzen:** keine Schneelast, keine reißende Folie, keine Heizung, keine Weiße Fliege.
+
 ## 3. Wetter
 
 - Neun Orte in Süddeutschland und Umgebung rechnen mit einer eigenen Jahreskurve, alle anderen mit Monatswerten 1991–2020 (`39-klima.js`, geprüft gegen `tests/klima-mittel.json`).
@@ -182,6 +199,11 @@ Im Winter (NABU, Stunde der Wintervögel, Ergebnistabelle mit 102 440 Gärten, J
 - Metaanalysen zum Flächengewinn: https://edepot.wur.nl/632108, https://pmc.ncbi.nlm.nih.gov/articles/PMC9011192, Kohl: https://pmc.ncbi.nlm.nih.gov/articles/pmid/36595678
 - Uvah, Coaker (1984): Möhre und Zwiebel, *Entomologia Experimentalis et Applicata* 36.
 - Chalker-Scott: *The Myth of Companion Planting*. Franck (1980): *Gesunder Garten durch Mischkultur* (Überlieferung).
+
+**Unter Glas und Folie**
+- Pflanzzeiten: https://www.heimwerker.de/tomatengewaechshaus/, https://de.wikibooks.org/wiki/Handbuch_Gem%C3%BCsebau/_Tomate
+- Wärmegewinn: Purdue University, https://www.purdue.edu/hla/sites/hla-happenings/article/high-tunnels-found-effective-for-finishing-cold-tolerant-annuals/; Michigan State University, https://www.canr.msu.edu/hrt/uploads/535/78622/HT-LightTempManagement-2013-10pgs.pdf; Utah State University, https://extension.usu.edu/yardandgarden/research/extending-the-garden-season.pdf
+- Hitze und Lüften: Stiftung Warentest, https://www.test.de/Pflanzen-vor-Hitze-schuetzen-Fuer-eine-gruene-Oase-6222061-0/; Fensteröffner: https://www.bauhaus.info/gewaechshaus-zubehoer/vitavia-gewaechshaus-luefter-thermovent/p/25034914
 
 **Gartenbau allgemein**
 - Krug, Liebig, Stützel (2002): *Gemüseproduktion*. Heistinger, Arche Noah (2010): *Handbuch Bio-Gemüse*. Meier (2018): *BBCH-Monografie*, JKI.

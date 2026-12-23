@@ -66,7 +66,7 @@ const awayReport = (d0, d1, got) => {
 // Dann kommt der Bericht von selbst und geht auch von selbst wieder; wer „Rückblick“ tippt, schließt ihn selbst.
 const showAway = (d0, nb) => {
   const d1 = Math.floor(st.day); if (d1 - Math.floor(d0) < 1) return;
-  if (nb && nutzFuell(Math.floor(d0) + 1, d1)) { runSim(); refresh(true); }
+  if (nb && nutzFuell(Math.floor(d0) + 1, d1) + hFuell(Math.floor(d0) + 1, d1)) { runSim(); refresh(true); }
   karte(awayReport(d0, d1, nb && isCozy() ? nbPick(Math.floor(d0), d1) : null), null, () => { st.seen = Math.floor(st.day); save(); }, nb ? 45000 : 0);
 };
 $('#doAway').onclick = () => { if (st.seen > st.day) st.seen = Math.max(NSTART, Math.floor(st.day) - 7); showAway(Math.min(st.seen, Math.floor(st.day) - 7)); };

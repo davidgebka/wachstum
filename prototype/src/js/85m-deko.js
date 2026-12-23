@@ -234,7 +234,7 @@ const dekoSpotAt = (x, z, k) => {
   const def = DEKO_KAT[k]; if (!def) return null;
   buildGrid();
   const q = gIdx(x, z);
-  if (q < 0 || !GRID.free[q] || !inLawn(x, z, 0.35)) return null;
+  if (q < 0 || !GRID.free[q] || !inLawn(x, z, 0.35) || hSperrt(x, z, def.r)) return null;
   if (amHaus() ? imBach(x, z, def.r + 0.1) || aufBruecke(x, z) || veranda().stufen.some((s) => Math.abs(z - s) < def.r + 0.3 && Math.abs(x - veranda().x1) < 0.9) : nearShed(x, z, def.r + 0.1)) return null;
   if (GARD.trees.some((t) => Math.hypot(x - t.x, z - t.z) < 0.55)) return null;
   if (dekoList().some((o) => Math.hypot(x - o.x, z - o.z) < Math.max(0.55, def.r + (DEKO_KAT[o.k] ? DEKO_KAT[o.k].r : 0.3) - 0.1))) return null;

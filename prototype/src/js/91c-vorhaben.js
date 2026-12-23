@@ -91,6 +91,14 @@ const vorhTiere = () => (schneckZahl() >= 4 ? ['ente'] : []).concat(GARD.trees.l
 const VORHTIER = { ente: () => 'Dieses Jahr waren schon ' + schneckZahl() + '-mal Schnecken abzusammeln. Laufenten fressen sie.', biene: () => 'Obstbäume tragen mehr, wenn ein Bienenvolk in der Nähe wohnt.', huhn: () => 'Es gibt noch keine Tiere, und Platz für ein paar Hühner ist da.' };
 const heckOrt = (s) => { const g = hedgeSeg(s), L = GARD.lawn, kl = (v, m, h) => Math.max(m - h + 0.4, Math.min(m + h - 0.4, v)); return { x: kl((g.ax + g.bx) / 2, 0, L.w / 2), z: kl((g.az + g.bz) / 2, -0.2, L.d / 2) }; };
 Object.assign(VORH, {
+  glas: { // Frühbeet im Spätwinter über ein flaches Beet: Dort lohnt es sich am ehesten, und es ist schnell gebaut
+    n: 'Frühbeet bauen', tage: 1, nm: () => hName('kasten') + ' bauen', fnm: () => 'Das Frühbeet ist abgesteckt, der Bau hat begonnen.',
+    such: (d) => { if ((d > 95 && d < 300) || GARD.build || gartenJahr() < 2 || BEDS.some((b) => b.huelle)) return null;
+      const b = BEDS.filter((q) => !q.rank && !q.roof && !q.cells.some((c) => c.plan.some((p) => isPerennial(p.k))) && q.cells.filter((c) => czFree(c, d)).length >= q.cells.length / 2 && !hPasst(q, 'kasten').nein).map((q) => ({ q, s: vorhSonne(q.x, q.z, q.hh + 0.1) })).sort((p, q) => q.s - p.s)[0];
+      return b && b.s > 0.5 ? { x: b.q.x, z: b.q.z, id: b.q.id, g: 'Unter Glas lässt sich vier Wochen früher säen, und ' + beetN(b.q) + ' liegt sonnig.' } : null; },
+    ok: (v) => { const b = BEDS.find((q) => q.id === v.id); return !!b && !b.huelle && !GARD.build && !hPasst(b, 'kasten').nein; }, tu: (v) => { CMD.huelleBau(BEDS.find((q) => q.id === v.id).n, 'kasten'); return { id: v.id }; },
+    weg: (e) => { if (GARD.build && GARD.build.k === 'huelle' && GARD.build.bed === e.id) { CMD.buildStop(); return true; } const b = BEDS.find((q) => q.id === e.id); return !!b && !!b.huelle && CMD.huelle(b.n, null); }
+  },
   schale: {
     n: 'Wasserschale aufstellen', tage: 1, fertig: 'Vögel und Igel haben jetzt eine Wasserschale.',
     such: (d) => { if (GARD.bath || GARD.pond || d < 120 || d > 240) return null; const p = vorhBeste(vorhListe((x, z) => (bettNah(x, z, 0.5) ? null : bathSpotAt(x, z))), (c) => -0.1 * vorhRand(c) + (bettNah(c.x, c.z, 1.5) ? 0.2 : 0)); return p ? { x: p.x, z: p.z, g: 'Vögel und Igel finden im Sommer kein Wasser im Garten.' } : null; },
@@ -164,7 +172,7 @@ CMD.vorhAntwort = (a) => { // 'ja' | 'spaeter' | 'nein'
 const vorhHin = (v, spruch) => { if (st.lvl !== 'garden') { if (!st.watch) return; goGarden(); } /* in Mithilfe niemanden aus einem Beet holen */ vonSelbst(() => figDo({ x: v.x, z: v.z + vorhMass(v)[1] / 2 + 0.35 }, 'kneel', sayV(spruch), heart)); };
 // ---- Pflöcke und Schnur am Platz ----
 const vorhG = new THREE.Group(); scene.add(vorhG);
-const vorhMass = (v) => { const s = v.k === 'beetUm' && vorhSpec(v.id); return s ? [s.nx * CELL, s.nz * CELL] : v.k === 'beet' ? [1.8, 0.9] : v.k === 'teich' ? POND.klein : v.k === 'tier' ? NUTZ[v.id].start : v.k === 'schale' || v.k === 'nest' ? [0.6, 0.6] : v.k === 'hecke' ? [1.4, 0.5] : v.k === 'wasser' || v.k === 'tonne500' ? [0.8, 0.8] : [1.2, 1]; };
+const vorhMass = (v) => { const s = (v.k === 'beetUm' || v.k === 'glas') && vorhSpec(v.id); return s ? [s.nx * CELL, s.nz * CELL] : v.k === 'beet' ? [1.8, 0.9] : v.k === 'teich' ? POND.klein : v.k === 'tier' ? NUTZ[v.id].start : v.k === 'schale' || v.k === 'nest' ? [0.6, 0.6] : v.k === 'hecke' ? [1.4, 0.5] : v.k === 'wasser' || v.k === 'tonne500' ? [0.8, 0.8] : [1.2, 1]; };
 const vorhZeig = () => {
   vorhSchild();
   vorhG.children.slice().forEach((m) => { vorhG.remove(m); m.geometry.dispose(); m.material.dispose(); }); const v = GARD.vorh && (GARD.vorh.now || GARD.vorh.frage); if (!v || !(st.watch || st.hilf)) return;

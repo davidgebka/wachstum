@@ -68,6 +68,7 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Das Schema dazu ste
 |---|---|---|
 | `rankhilfen` | ja, darf erben | Rankhilfen von Anfang an (Katalog `RANKART`); alle anderen ab Jahr 2 |
 | `komposte` | ja, darf erben | Kompost-Bauarten von Anfang an (Katalog `KOMPART`), die erste steht im Startgarten; alle anderen ab Jahr 2 |
+| `huelle` | ja, eigener Wert | Frühbeet, Folientunnel und Gewächshaus (`28h-huelle.js`): Farbe des Rahmens, dazu freiwillig eigener Name, Satz, `form` des Hauses (`glas` oder `rohr` mit Folie) und Farbe des Sockels |
 
 ### Schalter
 | Feld | Pflicht | Bedeutung |
