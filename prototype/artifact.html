@@ -866,6 +866,25 @@ const topfHeute = (o) => {
   if (o && typeof o === 'object' && Object.keys(TOPF_FRUEHER).length) for (const k in o) o[k] = topfHeute(o[k]);
   return o;
 };
+// ---------- Neues aus Regionen: ein Eintrag, eine Stelle (Etappe Y6) ----------
+// Eine neue Pflanze, ein neuer Vogel, eine Hecke oder ein Möbel steht einmal in NEU, am besten in einer eigenen Datei 00-neu-<region>.js.
+// Der Eintrag nennt die Tabellen, in die er gehört, beim Namen; jede Tabelle holt sich ihren Teil selbst (kat):
+//   NEU['ä'] = { PLAN: [{ n: 'Süßkartoffel', … }], YLD: 0.9, FAM: 'Windengewächse', SHAPES: (o) => …, farben: { 'pflanzen.kultur': '@Or' } };
+// Schlüssel einer Kultur: genau ein Buchstabe, auch mit Akzent, griechisch oder kyrillisch. Beete und Spielstände speichern ein Zeichen je
+// Feld; a–z und A–Z sind fast vergeben. Bäume, Hecken, Tiere und Möbel haben ein kurzes Wort.
+// farben: Rolle im Stil-Paket ('gruppe' oder 'gruppe.untergruppe') -> Farbe als Verweis auf die Palette ('@Rolle'), nie als Hexwert.
+// In einer Liste (CANDS, WISHK …) heißt true: anhängen. Der Eintrag darf in Funktionen alles benutzen, was später geladen wird.
+const NEU = {};
+const KULTKEY = /^\p{L}$/u;
+const kat = (name, T) => {
+  for (const k of Object.keys(NEU)) { const v = NEU[k][name]; if (v === undefined) continue; if (Array.isArray(T)) { if (v && !T.includes(k)) T.push(k); } else T[k] = v; }
+  return T;
+};
+// für STYLE.g: Farben der neuen Einträge in eine Gruppe legen, l löst Verweise auf
+const katFarben = (gruppe, T, l) => {
+  for (const k of Object.keys(NEU)) for (const [ort, v] of Object.entries(NEU[k].farben || {})) { const [g, u] = ort.split('.'); if (g !== gruppe) continue; const Z = u ? (T[u] = T[u] || {}) : T; Z[k] = l(v); }
+  return T;
+};
 // ---------- Stil-Schicht (C2b): benannte Farben, Zahlen und Materialien je Stil ----------
 // Der heutige Look ist der Stil „klassisch“. Die Regionspakete tragen weiter ihre eigenen Boden- und Szenenfarben
 // (sie gewinnen); der Stil liefert die Rückfallwerte und alles, was fest im Code stand. Umschalten nur intern (REG.style).
@@ -938,8 +957,9 @@ const STYLE = {
   // werden über die Palette aufgelöst (Zwischenspeicher je Stil und Gruppe). Gruppen stehen in 00a-stil-*.js. Wer das Ergebnis verändert, kopiert es vorher.
   g(gruppe) {
     const k = this.stile.klassisch[gruppe], a = this.stile[this.akt];
-    if (!a || a === this.stile.klassisch || !a[gruppe]) return k;
-    const key = this.akt + '|' + gruppe; return this._gc[key] || (this._gc[key] = this.aufl(Object.assign({}, k, a[gruppe])));
+    const key = this.akt + '|' + gruppe, neu = (T) => katFarben(gruppe, T, (v) => this.aufl(v)); // dazu die Farben neuer Einträge (00-katalog.js)
+    if (!a || a === this.stile.klassisch || !a[gruppe]) return k && (this._gc[key] || (this._gc[key] = neu(k)));
+    return this._gc[key] || (this._gc[key] = neu(this.aufl(Object.assign({}, k, a[gruppe]))));
   },
   // Farbe (oder Zahl) einer Rolle im aktiven Stil; unbekannter Stil oder fehlende Rolle fällt auf „klassisch“ zurück
   c(name) {
@@ -5956,7 +5976,7 @@ const sanCat = (o) => (o && typeof o === 'object' ? { n: cleanTxt(o.n, 18) || pe
 // opts: [Schlüssel, Beschriftung, 'sw' (Farbknopf) oder 'chip' (Textknopf), Auswahl]
 // Hund: nur einer je Garten, denn seine Wirkung (Katzen, Löcher, Flecken) ist je Garten einmal gerechnet. Katze: eine (Etappe F4);
 // alte Spielstände mit zwei Katzen behalten beide (lade = so viele bleiben beim Laden).
-const PETSP = {
+const PETSP = kat('PETSP', {
   hund: {
     n: 'Hund', max: 1, id: 'dog', pre: 'd', def: DOG0, san: sanDog, names: ['Fiete', 'Bello'],
     opts: [['fur', 'Fell', 'sw', Object.keys(DOGFUR).map((k) => [k, k, DOGFUR[k][4] || DOGFUR[k][0]])], ['ears', 'Ohren', 'chip', [['schlapp', 'Schlappohren'], ['steh', 'Stehohren']]], ['tail', 'Schwanz', 'chip', DOGTAIL]],
@@ -5974,7 +5994,7 @@ const PETSP = {
     opts: [['panzer', 'Panzer', 'sw', Object.keys(HAUSC.schildPanzer).map((k) => [k, k, HAUSC.schildPanzer[k][0]])]],
     note: 'Die Landschildkröte wandert gemächlich über die Wiese und frisst Löwenzahn. Von November bis März schläft sie eingegraben unter Laub. Im Beet richtet sie nichts an.'
   }
-};
+});
 // ein Tier prüfen: bekannte Art, Name und Aussehen der Art; sonst null
 const sanPet = (o) => { const sp = o && typeof o === 'object' && PETSP[o.sp] ? o.sp : null; return sp ? Object.assign({ sp }, PETSP[sp].san(o)) : null; };
 // Liste prüfen: höchstens PETMAX Tiere, je Art höchstens max. Hier zählt nur der Katalog; was ein Paket anbietet, gilt nur beim Hinzufügen.
@@ -5995,7 +6015,7 @@ const sanPetsGard = (g) => {
 };
 // ---------- Anbauplan ----------
 // a: Pflanzung/Aussaat, m: erntereif, e: Ende, hw: Erntefenster (sonst m..e), root: Wurzeltiefe cm [jung, ausgewachsen]
-const PLAN = {
+const PLAN = kat('PLAN', {
   T: [{ n: 'Tomate ‚Ochsenherz‘', a: 135, m: 215, e: 282, hw: [200, 282], s0: 1.0, s1: 2.2, root: [35, 90], bio: 'jungpflanze' }],
   b: [{ n: 'Basilikum', a: 140, m: 195, e: 272, s0: 0.6, s1: 1.3, root: [12, 30], bio: 'jungpflanze' }],
   M: [{ n: 'Ringelblume', a: 112, m: 165, e: 290, s0: 0.35, s1: 1.25, root: [10, 40], bio: 'dikot' }],
@@ -6048,12 +6068,12 @@ const PLAN = {
   n: [{ n: 'Negi (Japanischer Lauch)', a: 125, m: 275, e: 366, hw: [270, 366], s0: 0.4, s1: 1.35, root: [12, 45], bio: 'monokot' }],
   g: [{ n: 'Komatsuna (Senfspinat)', a: 95, m: 138, e: 168, hw: [130, 168], s0: 0.35, s1: 1.15, root: [6, 30], bio: 'dikot' }],
   '.': []
-};
-const NM2 = Object.assign({}, NM, { P: 'Kartoffel', Q: 'Kürbis', R: 'Erdbeere', L: 'Lauch', U: 'Gurke', Y: 'Zucchini', W: 'Melone', D: 'Radieschen', N: 'Spinat', J: 'Petersilie', X: 'Dill', A: 'Mangold', H: 'Erbse', V: 'Rote Bete', I: 'Paprika', c: 'Schnittlauch', t: 'Thymian', s: 'Salbei', m: 'Pfefferminze', a: 'Artischocke', f: 'Fenchel', e: 'Aubergine', r: 'Rosmarin', o: 'Oregano', p: 'Feigenkaktus', d: 'Daikon', y: 'Edamame', i: 'Shiso', n: 'Negi', g: 'Komatsuna', h: 'Rhabarber', u: 'Topinambur', j: 'Johannisbeere', q: 'Himbeere', l: 'Mais', '.': 'Strohmulch' });
-const COL = Object.assign({}, STYLE.g('pflanzen').kultur); // Farben je Kultur im Stil-Paket; Obstarten kommen in 25-obst.js dazu
+});
+const NM2 = kat('NM2', Object.assign({}, NM, { P: 'Kartoffel', Q: 'Kürbis', R: 'Erdbeere', L: 'Lauch', U: 'Gurke', Y: 'Zucchini', W: 'Melone', D: 'Radieschen', N: 'Spinat', J: 'Petersilie', X: 'Dill', A: 'Mangold', H: 'Erbse', V: 'Rote Bete', I: 'Paprika', c: 'Schnittlauch', t: 'Thymian', s: 'Salbei', m: 'Pfefferminze', a: 'Artischocke', f: 'Fenchel', e: 'Aubergine', r: 'Rosmarin', o: 'Oregano', p: 'Feigenkaktus', d: 'Daikon', y: 'Edamame', i: 'Shiso', n: 'Negi', g: 'Komatsuna', h: 'Rhabarber', u: 'Topinambur', j: 'Johannisbeere', q: 'Himbeere', l: 'Mais', '.': 'Strohmulch' }));
+const COL = kat('COL', Object.assign({}, STYLE.g('pflanzen').kultur)); // Farben je Kultur im Stil-Paket; Obstarten kommen in 25-obst.js dazu
 // Ernte in kg je Pflanze und Saison (Beispielwerte für Hausgärten)
-const YLD = { T: 4, W: 2.4, b: 0.15, B: 0.25, K: 0.35, E: 0.4, C: 0.12, Z: 0.1, S: 0.35, F: 0.06, P: 0.65, Q: 3.5, R: 0.35, L: 0.3, U: 2.5, Y: 4, D: 0.12, N: 0.25, J: 0.15, X: 0.08, A: 0.9, H: 0.12, V: 0.25, I: 0.6, c: 0.3, t: 0.08, s: 0.15, m: 0.3, a: 0.6, f: 0.45, e: 1.6, r: 0.18, o: 0.12, p: 0.9, d: 1.2, y: 0.35, i: 0.2, n: 0.35, g: 0.28, h: 3.5, u: 1.4, j: 2.8, q: 0.6, l: 0.25 };
-const REL = {
+const YLD = kat('YLD', { T: 4, W: 2.4, b: 0.15, B: 0.25, K: 0.35, E: 0.4, C: 0.12, Z: 0.1, S: 0.35, F: 0.06, P: 0.65, Q: 3.5, R: 0.35, L: 0.3, U: 2.5, Y: 4, D: 0.12, N: 0.25, J: 0.15, X: 0.08, A: 0.9, H: 0.12, V: 0.25, I: 0.6, c: 0.3, t: 0.08, s: 0.15, m: 0.3, a: 0.6, f: 0.45, e: 1.6, r: 0.18, o: 0.12, p: 0.9, d: 1.2, y: 0.35, i: 0.2, n: 0.35, g: 0.28, h: 3.5, u: 1.4, j: 2.8, q: 0.6, l: 0.25 });
+const REL = kat('REL', {
   T: [['Kohlrabi dahinter im Schatten, ab Juli −12 %', 'belegt'], ['Basilikum gegen Weiße Fliege', 'Überlieferung'], ['nicht neben Kartoffeln: gleiche Kraut- und Braunfäule', 'belegt']],
   b: [['Basilikum gegen Weiße Fliege an Tomaten', 'Überlieferung'], ['steht im Halbschatten der Tomaten', 'Modell']],
   M: [['lockt Schwebfliegen und Bestäuber an', 'plausibel']],
@@ -6090,7 +6110,7 @@ const REL = {
   u: [['kommt jedes Jahr aus vergessenen Knollen wieder und breitet sich aus', 'belegt'], ['wird bis drei Meter hoch und wirft Schatten', 'belegt'], ['Knollen erst ernten, wenn man sie braucht: Sie halten sich im Boden', 'belegt']],
   j: [['trägt am besten an zwei- und dreijährigem Holz: nach der Ernte alte Triebe herausschneiden', 'belegt'], ['Amseln holen die reifen Beeren: Netz auflegen', 'belegt']],
   q: [['abgetragene Ruten nach der Ernte bodennah abschneiden, sie tragen nicht noch einmal', 'belegt'], ['macht Ausläufer in die Nachbarfelder', 'belegt']], l: [['im Block säen, mindestens drei Reihen: Der Wind bestäubt ihn', 'belegt'], ['Stangenbohnen klettern an ihm hoch, Kürbis deckt den Boden zu: die drei Schwestern', 'belegt'], ['Starkzehrer: vorher Kompost geben', 'belegt']]
-};
+});
 const EVC = { belegt: 'var(--ok)', plausibel: 'var(--warn)', Modell: 'var(--ok)', schwach: 'var(--warn)', Überlieferung: 'var(--mute)' };
 // ---------- Kulturvorlagen: Termine relativ zur Pflanzung ----------
 // Jede Kultur einmal, aus dem Beispielplan abgeleitet. Ein Feld trägt eine Liste von Pflanzungen (c.plan),
@@ -6099,25 +6119,25 @@ const CROP = {};
 Object.entries(PLAN).forEach(([ch, ps]) => ps.forEach((p) => { const k = p.k || ch; if (!CROP[k]) CROP[k] = Object.assign({}, p, { k, n: p.n.split(',')[0] }); }));
 // Pflanz- bzw. Saatfenster (Tag im Jahr): aus dem Regionen-Paket (15-region.js)
 const WIN = REG.win;
-const SOWN = { B: 1, C: 1, F: 1, G: 1, M: 1, D: 1, N: 1, J: 1, X: 1, A: 1, H: 1, V: 1, f: 1, d: 1, y: 1, i: 1, g: 1, l: 1 };
-const VERB = { P: 'legen', Z: 'stecken' };
+const SOWN = kat('SOWN', { B: 1, C: 1, F: 1, G: 1, M: 1, D: 1, N: 1, J: 1, X: 1, A: 1, H: 1, V: 1, f: 1, d: 1, y: 1, i: 1, g: 1, l: 1 });
+const VERB = kat('VERB', { P: 'legen', Z: 'stecken' });
 // Lichtbedarf: 1 = volle Sonne nötig, 0,3 = verträgt Halbschatten
-const LD = { T: 1, W: 1, Q: 0.9, b: 0.9, P: 0.8, B: 0.8, C: 0.7, Z: 0.7, R: 0.7, M: 0.6, K: 0.5, L: 0.5, E: 0.4, G: 0.4, S: 0.3, F: 0.3, U: 0.9, Y: 0.9, D: 0.6, N: 0.4, J: 0.5, X: 0.7, A: 0.5, H: 0.7, V: 0.6, I: 1, c: 0.5, t: 1, s: 0.9, m: 0.5, a: 0.9, f: 0.7, e: 1, r: 1, o: 0.9, p: 1, d: 0.7, y: 0.9, i: 0.6, n: 0.7, g: 0.5, h: 0.5, u: 0.8, j: 0.6, q: 0.7, l: 0.9 };
+const LD = kat('LD', { T: 1, W: 1, Q: 0.9, b: 0.9, P: 0.8, B: 0.8, C: 0.7, Z: 0.7, R: 0.7, M: 0.6, K: 0.5, L: 0.5, E: 0.4, G: 0.4, S: 0.3, F: 0.3, U: 0.9, Y: 0.9, D: 0.6, N: 0.4, J: 0.5, X: 0.7, A: 0.5, H: 0.7, V: 0.6, I: 1, c: 0.5, t: 1, s: 0.9, m: 0.5, a: 0.9, f: 0.7, e: 1, r: 1, o: 0.9, p: 1, d: 0.7, y: 0.9, i: 0.6, n: 0.7, g: 0.5, h: 0.5, u: 0.8, j: 0.6, q: 0.7, l: 0.9 });
 // Pflanzenfamilien und Anbaupause in Jahren (Fruchtfolge)
-const FAM = { W: 'Kürbis', T: 'Nachtschatten', P: 'Nachtschatten', K: 'Kohl', B: 'Hülsenfrüchte', Q: 'Kürbis', C: 'Doldenblütler', Z: 'Lauch', L: 'Lauch', S: 'Korbblütler', E: 'Korbblütler', M: 'Korbblütler', F: 'Baldrian', b: 'Lippenblütler', G: 'Phacelia', R: 'Rosen', U: 'Kürbis', Y: 'Kürbis', D: 'Kohl', N: 'Fuchsschwanz', J: 'Doldenblütler', X: 'Doldenblütler' , A: 'Fuchsschwanz', H: 'Hülsenfrüchte', V: 'Fuchsschwanz', I: 'Nachtschatten', c: 'Lauch', t: 'Lippenblütler', s: 'Lippenblütler', m: 'Lippenblütler', a: 'Korbblütler', f: 'Doldenblütler', e: 'Nachtschatten', r: 'Lippenblütler', o: 'Lippenblütler', p: 'Kakteen', d: 'Kohl', y: 'Hülsenfrüchte', i: 'Lippenblütler', n: 'Lauch', g: 'Kohl', h: 'Knöterich', u: 'Korbblütler', j: 'Stachelbeeren', q: 'Rosen', l: 'Süßgräser' };
+const FAM = kat('FAM', { W: 'Kürbis', T: 'Nachtschatten', P: 'Nachtschatten', K: 'Kohl', B: 'Hülsenfrüchte', Q: 'Kürbis', C: 'Doldenblütler', Z: 'Lauch', L: 'Lauch', S: 'Korbblütler', E: 'Korbblütler', M: 'Korbblütler', F: 'Baldrian', b: 'Lippenblütler', G: 'Phacelia', R: 'Rosen', U: 'Kürbis', Y: 'Kürbis', D: 'Kohl', N: 'Fuchsschwanz', J: 'Doldenblütler', X: 'Doldenblütler' , A: 'Fuchsschwanz', H: 'Hülsenfrüchte', V: 'Fuchsschwanz', I: 'Nachtschatten', c: 'Lauch', t: 'Lippenblütler', s: 'Lippenblütler', m: 'Lippenblütler', a: 'Korbblütler', f: 'Doldenblütler', e: 'Nachtschatten', r: 'Lippenblütler', o: 'Lippenblütler', p: 'Kakteen', d: 'Kohl', y: 'Hülsenfrüchte', i: 'Lippenblütler', n: 'Lauch', g: 'Kohl', h: 'Knöterich', u: 'Korbblütler', j: 'Stachelbeeren', q: 'Rosen', l: 'Süßgräser' });
 const PAUSE = { Nachtschatten: [3, 0.8, 'Krautfäule und Nematoden'], Kohl: [4, 0.6, 'Kohlhernie'], 'Hülsenfrüchte': [3, 0.85, 'Bodenmüdigkeit'], Lauch: [3, 0.85, 'Lauchmotte und Fäulen'], Doldenblütler: [3, 0.85, 'Möhrenfliege'], Kürbis: [2, 0.9, 'Mehltau im Boden'], Korbblütler: [2, 0.93, 'Fäulen'], Fuchsschwanz: [3, 0.9, 'Fußkrankheiten'] };
-const PEREN = { R: 1, c: 1, t: 1, s: 1, m: 1, a: 1, r: 1, o: 1, p: 1, h: 1, u: 1, j: 1, q: 1 }, isPerennial = (k) => !!PEREN[k];
+const PEREN = kat('PEREN', { R: 1, c: 1, t: 1, s: 1, m: 1, a: 1, r: 1, o: 1, p: 1, h: 1, u: 1, j: 1, q: 1 }), isPerennial = (k) => !!PEREN[k];
 // Kräuter kommen als Topfpflanze und tragen schon im ersten Jahr; junge Erdbeeren erst im nächsten
-const YOUNGNEXT = { R: 1, h: 1, j: 1, q: 1 };
+const YOUNGNEXT = kat('YOUNGNEXT', { R: 1, h: 1, j: 1, q: 1 });
 // Blüte der mehrjährigen Kräuter (Tag im Jahr): Bienenweide und Nützlinge
-const PERBL = { c: [150, 182], t: [160, 205], s: [150, 182], m: [195, 245], a: [115, 165], r: [65, 150], o: [170, 235], p: [145, 190], h: [135, 158], u: [228, 275], j: [102, 122], q: [138, 162] };
+const PERBL = kat('PERBL', { c: [150, 182], t: [160, 205], s: [150, 182], m: [195, 245], a: [115, 165], r: [65, 150], o: [170, 235], p: [145, 190], h: [135, 158], u: [228, 275], j: [102, 122], q: [138, 162] });
 // Hülsenfrüchte binden Stickstoff selbst
-const LEGUM = { B: 1, H: 1, y: 1 };
+const LEGUM = kat('LEGUM', { B: 1, H: 1, y: 1 });
 // Vorkultur: so viele Tage vor dem Auspflanzen wird auf der Fensterbank gesät (Mittelwerte aus Aussaatkalendern); Kartoffeln werden vorgekeimt
-const PRE = { W: 30, L: 70, T: 56, b: 42, K: 35, E: 35, S: 28, P: 28, Q: 25, U: 25, Y: 25, I: 70, e: 65, n: 55 };
-const PIK = { T: 1, b: 1, K: 1, E: 1, L: 1, S: 1, I: 1, e: 1 }, HARDEN = { T: 1, W: 1, b: 1, Q: 1, U: 1, Y: 1, I: 1, e: 1 };
+const PRE = kat('PRE', { W: 30, L: 70, T: 56, b: 42, K: 35, E: 35, S: 28, P: 28, Q: 25, U: 25, Y: 25, I: 70, e: 65, n: 55 });
+const PIK = kat('PIK', { T: 1, b: 1, K: 1, E: 1, L: 1, S: 1, I: 1, e: 1 }), HARDEN = kat('HARDEN', { T: 1, W: 1, b: 1, Q: 1, U: 1, Y: 1, I: 1, e: 1 });
 // Sorten: d = Tage früher/später reif, y = Ertrag, bl = Anfälligkeit für Krautfäule (1 = wie Standardsorte). Freigeschaltet mit der Samentüte der Kultur.
-const VAR = {
+const VAR = kat('VAR', {
   T: [{ id: 'h', n: 'Tomate ‚Harzfeuer‘', d: -12, y: 0.75, bl: 1, note: 'früh, robust im Freiland, kleinere Früchte' }, { id: 'p', n: 'Tomate ‚Phantasia‘', d: -4, y: 0.9, bl: 0.35, note: 'krautfäuletolerant (F1)' }],
   P: [{ id: 'a', n: 'Kartoffel ‚Annabelle‘', d: -24, y: 0.75, bl: 1, note: 'früh, oft vor der Krautfäule geerntet' }, { id: 's', n: 'Kartoffel ‚Sarpo Mira‘', d: 14, y: 1.05, bl: 0.25, note: 'sehr krautfäuleresistent, spät' }],
   // Klettersorten: rk = Anteil des Ertrags ohne Rankhilfe (28e-ranken.js), s1 = Größe ausgewachsen
@@ -6125,7 +6145,7 @@ const VAR = {
   Y: [{ id: 't', n: 'Trompetenzucchini ‚Trombetta d’Albenga‘', d: 10, y: 1.1, bl: 1, rk: 0.65, s1: 1.9, note: 'rankt meterweit, lange gebogene Früchte, am Gerüst gerade und sauber' }],
   Q: [{ id: 'b', n: 'Kürbis ‚Butternut‘', d: 14, y: 1.15, bl: 1, note: 'braucht Wärme und einen langen Sommer' }],
   C: [{ id: 'r', n: 'Möhre ‚Rodelika‘', d: 20, y: 1.25, bl: 1, note: 'späte Lagermöhre' }]
-};
+});
 const varOf = (k, v) => (v && VAR[k] ? VAR[k].find((x) => x.id === v) : null);
 // Pflanzung: absolute Termine aus Vorlage und Datum; stop = vorzeitig abgeräumt
 const mkPhase = (k, a, o) => {
@@ -6162,16 +6182,16 @@ const phaseIdx = (c, d) => c.plan.findIndex((p) => d >= p.a && d < endOf(p));
 // Hauptkultur eines Felds: die mit dem größten Ertrag, sonst die erste
 const mainK = (c) => { let best = null, bv = -1; c.plan.forEach((p) => { const v = (YLD[p.k] || 0.01) * (p.e - p.a); if (v > bv) { bv = v; best = p.k; } }); return best || '.'; };
 // Aufgaben aus den Pflanzungen
-const TT = {
+const TT = kat('TT', {
   T: [['a', 10, 'm', 30, 'Tomaten ausgeizen', { shoots: true }]], P: [['a', 30, 'a', 62, 'Kartoffeln anhäufeln']],
   R: [[null, 110, null, 140, 'Erdbeeren mit Stroh unterlegen'], [null, 180, null, 235, 'Erdbeer-Ausläufer kappen']], Q: [['m', -40, 'm', -10, 'Kürbis: Früchte auf ein Brett legen']],
   W: [['a', 20, 'a', 50, 'Melonen: Ranken hochleiten oder auf Stroh legen']],
   U: [['a', 14, 'a', 45, 'Gurken an der Rankhilfe hochleiten']], H: [['a', 20, 'a', 40, 'Erbsen: Reisig oder Netz stecken']],
   V: [['a', 18, 'a', 35, 'Rote Bete vereinzeln']], I: [['a', 10, 'a', 40, 'Paprika an einen Stab binden']],
   c: [[null, 185, null, 200, 'Schnittlauch nach der Blüte zurückschneiden']], s: [[null, 90, null, 110, 'Salbei zurückschneiden']], h: [[null, 128, null, 155, 'Rhabarber: Blütenstiele ausbrechen, sie kosten Kraft']], u: [[null, 312, null, 340, 'Topinambur: Stängel handbreit über dem Boden abschneiden']]
-};
-const HARV = { A: 'Mangold: äußere Blätter abschneiden', H: 'Erbsen pflücken, solange die Hülsen prall und grün sind', V: 'Rote Bete mit 5–8 cm ziehen', I: 'Paprika grün oder rot ernten', c: 'Schnittlauch handbreit über dem Boden schneiden', t: 'Thymianzweige schneiden', s: 'Salbeiblätter zupfen', m: 'Minzetriebe schneiden', U: 'Gurken jung ernten, alle 2–3 Tage', Y: 'Zucchini mit etwa 20 cm ernten', W: 'Melonen ernten, wenn sie duften und sich der Stiel löst', D: 'Radieschen ernten, bevor sie pelzig werden', N: 'Spinat vor dem Schossen ernten', J: 'Petersilie außen abschneiden', X: 'Dillspitzen laufend ernten', B: 'Bohnen alle 2–3 Tage pflücken', R: 'Erdbeeren pflücken', K: 'Kohlrabi ernten, bevor er holzig wird', P: 'Kartoffeln ernten, wenn das Kraut welkt', Q: 'Kürbisse ernten, wenn der Stiel verkorkt', L: 'Lauch nach Bedarf ernten', b: 'Basilikum laufend entspitzen und ernten', C: 'Möhren nach Bedarf ziehen', h: 'Rhabarberstangen herausdrehen, nicht abschneiden, höchstens die Hälfte', u: 'Topinambur ausgraben, so viel du brauchst', j: 'Johannisbeeren mit der ganzen Rispe pflücken', q: 'Himbeeren pflücken, wenn sie sich leicht lösen', l: 'Maiskolben ernten, wenn die Fäden braun sind und die Körner milchig' };
-const NOHARV = { M: 1, G: 1 };
+});
+const HARV = kat('HARV', { A: 'Mangold: äußere Blätter abschneiden', H: 'Erbsen pflücken, solange die Hülsen prall und grün sind', V: 'Rote Bete mit 5–8 cm ziehen', I: 'Paprika grün oder rot ernten', c: 'Schnittlauch handbreit über dem Boden schneiden', t: 'Thymianzweige schneiden', s: 'Salbeiblätter zupfen', m: 'Minzetriebe schneiden', U: 'Gurken jung ernten, alle 2–3 Tage', Y: 'Zucchini mit etwa 20 cm ernten', W: 'Melonen ernten, wenn sie duften und sich der Stiel löst', D: 'Radieschen ernten, bevor sie pelzig werden', N: 'Spinat vor dem Schossen ernten', J: 'Petersilie außen abschneiden', X: 'Dillspitzen laufend ernten', B: 'Bohnen alle 2–3 Tage pflücken', R: 'Erdbeeren pflücken', K: 'Kohlrabi ernten, bevor er holzig wird', P: 'Kartoffeln ernten, wenn das Kraut welkt', Q: 'Kürbisse ernten, wenn der Stiel verkorkt', L: 'Lauch nach Bedarf ernten', b: 'Basilikum laufend entspitzen und ernten', C: 'Möhren nach Bedarf ziehen', h: 'Rhabarberstangen herausdrehen, nicht abschneiden, höchstens die Hälfte', u: 'Topinambur ausgraben, so viel du brauchst', j: 'Johannisbeeren mit der ganzen Rispe pflücken', q: 'Himbeeren pflücken, wenn sie sich leicht lösen', l: 'Maiskolben ernten, wenn die Fäden braun sind und die Körner milchig' });
+const NOHARV = kat('NOHARV', { M: 1, G: 1 });
 // ---------- Obstbäume: Arten, Sorten, Unterlagen ----------
 // Kenngrößen sind gerundete Werte aus Baumschul- und Sortenbeschreibungen, Phänologie des DWD und Obstbau-Lehrbüchern.
 // bloom: Vollblüte im Normaljahr in Ulm (Tag im Jahr), chill: Kältebedarf in Stunden zwischen 0 und 7,2 °C,
@@ -6179,7 +6199,7 @@ const NOHARV = { M: 1, G: 1 };
 // triebAb: frühester Tag, ab dem Wärme zählt (Zitrone: ohne Kältebedarf, im milden Winter blühte sie sonst im Januar; am Mittelmeer ist die Hauptblüte im April und Mai),
 // neigh: Pollen aus der Nachbarschaft (Bäume in Nachbargärten), cut: Hauptschnittzeit.
 const OBSTC = STYLE.g('obst'); // Fruchtfarben je Art im Stil-Paket
-const OBST = {
+const OBST = kat('OBST', {
   apfel: { krone: 'rund', n: 'Apfel', baum: 'Apfelbaum', pl: 'Äpfel', k: 'Ap', col: OBSTC.apfel.col, unripe: OBSTC.apfel.unripe, blos: OBSTC.apfel.blos, bloom: 120, chill: 1000, ykg: 4, sizeK: 0.35, scab: 'Apfelschorf', mon: 'frucht', wick: 'Apfelwickler', wf: 1, neigh: 0.5, cut: 'winter', kc: 0.95 },
   birne: { krone: 'kegel', n: 'Birne', baum: 'Birnbaum', pl: 'Birnen', k: 'Bi', col: OBSTC.birne.col, unripe: OBSTC.birne.unripe, blos: OBSTC.birne.blos, bloom: 112, chill: 900, ykg: 3.5, sizeK: 0.3, scab: 'Birnenschorf', mon: 'frucht', wick: 'Apfelwickler', wf: 0.5, neigh: 0.35, cut: 'winter', kc: 0.95 },
   kirsche: { krone: 'haenge', n: 'Sauerkirsche', baum: 'Sauerkirsche', pl: 'Sauerkirschen', k: 'Ki', col: OBSTC.kirsche.col, unripe: OBSTC.kirsche.unripe, blos: OBSTC.kirsche.blos, bloom: 114, chill: 900, ykg: 2.2, sizeK: 0.12, scab: null, mon: 'bluete', wick: null, wf: 0, neigh: 0.5, cut: 'ernte', kc: 0.9 },
@@ -6190,11 +6210,12 @@ const OBST = {
   kaki: { krone: 'schirm', n: 'Kaki', baum: 'Kakibaum', pl: 'Kakis', k: 'Ka', col: OBSTC.kaki.col, unripe: OBSTC.kaki.unripe, blos: OBSTC.kaki.blos, bloom: 150, chill: 350, chillMin: 200, frostMin: -12, leafCol: '#5d8444', fruitS: 0.048, fruitSy: 0.92, ykg: 3.1, sizeK: 0.25, scab: null, mon: null, wick: null, wf: 0, neigh: 0.85, cut: 'winter', kc: 0.85 },
   yuzu: { krone: 'busch', n: 'Yuzu', baum: 'Yuzubaum', pl: 'Yuzus', k: 'Yz', col: OBSTC.yuzu.col, unripe: OBSTC.yuzu.unripe, blos: OBSTC.yuzu.blos, bloom: 138, chill: 150, frostMin: -7, evergreen: true, leafCol: '#3f6e3f', fruitS: 0.044, fruitSy: 0.95, ykg: 2.0, sizeK: 0.18, scab: null, mon: null, wick: null, wf: 0, neigh: 0.9, cut: 'ernte', kc: 0.72 },
   ume: { krone: 'etagen', n: 'Ume', baum: 'Umebaum', pl: 'Ume-Früchte', k: 'Um', col: OBSTC.ume.col, unripe: OBSTC.ume.unripe, blos: OBSTC.ume.blos, bloom: 78, chill: 500, frostMin: -15, leafCol: '#5a824a', fruitS: 0.032, fruitSy: 1.0, ykg: 2.5, sizeK: 0.2, scab: null, mon: 'bluete', wick: null, wf: 0, neigh: 0.65, cut: 'winter', kc: 0.85 }
-};
+});
 // Sorten: bl Blüte in Tagen gegenüber der Art, pl Chromosomensatz (triploide Sorten geben keinen brauchbaren Pollen),
 // sf Selbstfruchtbarkeit, sc Anfälligkeit (Schorf bei Kernobst, Monilia bei Steinobst), alt Neigung zur Alternanz,
 // m Fruchtgewicht in kg, h Tage von der Vollblüte bis zur Pflückreife, hl Länge der Ernte, q verträgt Quitte als Unterlage
-const OSORT = {
+Object.keys(OBST).forEach((k) => { OBST[k] = Object.assign({}, OBSTC[k], OBST[k]); }); // Farben neuer Arten kommen aus dem Stil-Paket (farben: { obst: … })
+const OSORT = kat('OSORT', {
   apfel: [
     { id: 'boskoop', n: 'Boskoop', bl: -2, pl: 3, sf: 0, sc: 0.55, alt: 1.35, m: 0.21, h: 150, hl: 14, lager: 'bis März', note: 'säuerlich, der Backapfel. Triploid: braucht zwei Befruchter und gibt selbst keinen Pollen ab' },
     { id: 'topaz', n: 'Topaz', bl: 0, pl: 2, sf: 0, sc: 0.12, alt: 1.0, m: 0.17, h: 162, hl: 12, lager: 'bis März', note: 'schorfresistent (Vf), süß-säuerlich, guter Pollenspender' },
@@ -6242,10 +6263,10 @@ const OSORT = {
     { id: 'nanko', n: 'Nankō-Ume (南高梅)', bl: 0, pl: 2, sf: 0.5, sc: 0.25, alt: 0.8, m: 0.032, h: 98, hl: 22, lager: 'eingelegt als Umeboshi', note: 'weiche, fruchtige Ume für klassische Umeboshi' },
     { id: 'shirokaga', n: 'Shirokaga (白加賀)', bl: -4, pl: 2, sf: 0.6, sc: 0.2, alt: 0.75, m: 0.03, h: 94, hl: 20, lager: 'Umeboshi oder Sirup', note: 'robuste Sorte aus Ostjapan, duftende weiße Vorfrühlingsblüte' }
   ]
-};
+});
 // Unterlagen: H Endhöhe, R Kronenradius ausgewachsen (m), vig Wuchskraft, cap Wasserspeicher im Wurzelraum (mm),
 // ff Standjahre bis zur ersten nennenswerten Ernte, stem Stammhöhe, root Wurzelreichweite und -kraft, pfahl braucht dauerhaft einen Pfahl
-const OUL = {
+const OUL = kat('OUL', {
   apfel: [
     { id: 'm9', n: 'M9', w: 'schwach', H: 2.5, R: 0.95, vig: 0.55, cap: 65, ff: 2, stem: 0.55, root: 0.55, pfahl: true, form: 'Spindel', note: 'trägt ab dem 2. Jahr, flache Wurzeln: braucht Pfahl und bei Trockenheit Wasser' },
     { id: 'm26', n: 'M26', w: 'mittelschwach', H: 3.2, R: 1.25, vig: 0.72, cap: 90, ff: 3, stem: 0.6, root: 0.75, pfahl: true, form: 'Buschbaum', note: 'für kleine Gärten, trägt früh' },
@@ -6284,7 +6305,7 @@ const OUL = {
   ume: [
     { id: 'ume_s', n: 'Ume-Sämling', w: 'mittelstark', H: 3.6, R: 1.55, vig: 0.82, cap: 120, ff: 3, stem: 0.95, root: 1.05, form: 'Hausbaum', note: 'blüht oft noch vor dem letzten Schnee' }
   ]
-};
+});
 const sortOf = (art, v) => (OSORT[art] || []).find((x) => x.id === v) || (OSORT[art] || [])[0];
 const ulOf = (art, u) => (OUL[art] || []).find((x) => x.id === u) || (OUL[art] || [])[0];
 const sortArt = (v) => Object.keys(OSORT).find((a) => OSORT[a].some((x) => x.id === v));
@@ -6411,7 +6432,7 @@ const sanKit = (k) => {
 };
 // Bauarten (Etappe F4): jede Region hat ihre eigene (REG.shedStyle), die anderen gibt es ab dem zweiten Gartenjahr. kit.stil steht nur im Garten, wenn er abweicht.
 // haus: gehört fest zum Haus der Region (Japan, Etappe F5) und lässt sich weder tauschen noch in andere Regionen mitnehmen.
-const SHEDSTIL = { gartenhaus: { n: 'Gartenhaus' }, rustico: { n: 'Rustico' }, naya: { n: 'Naya (Bauernschuppen)' }, engawa: { n: 'Veranda (Engawa)', haus: true } };
+const SHEDSTIL = kat('SHEDSTIL', { gartenhaus: { n: 'Gartenhaus' }, rustico: { n: 'Rustico' }, naya: { n: 'Naya (Bauernschuppen)' }, engawa: { n: 'Veranda (Engawa)', haus: true } });
 // Veranda: Länge, Tiefe, Höhe der Dachkante; area: Veranda- und Hausdach, die am selben Fallrohr hängen (Amamizu)
 const ENGAWA = {
   klein: { n: 'kurz', w: 4, d: 2.2, h: 2.25, real: '4 × 2,2 m', area: 10 },
@@ -6543,22 +6564,22 @@ const buildDays = (steps) => steps.reduce((s, x) => s + x[1], 0);
 // kap = Liter; ohne kap gilt, was die Region und der Ausbau vorgeben (300 oder 500 l, Zisterne in Ligurien 1200 l).
 // offen = offene Wasserfläche in m²: Dort fällt Regen direkt hinein, und an heißen Tagen verdunstet Wasser.
 // frei = steht nicht am Schuppen, sondern wo man will; das Fallrohr läuft unter der Erde hin.
-const TANKART = {
+const TANKART = kat('TANKART', {
   tonne: { n: 'Regentonne', t: 'Rund, mit Deckel. Als große Tonne auch mit 500 l.', hw: 0.325, hd: 0.325, h: 0.95, rund: 1 },
   fass: { n: 'Holzfass (Oke)', t: 'Aus Zedernholz, mit Reifen gespannt. Auch mit 500 l.', hw: 0.325, hd: 0.325, h: 0.95, rund: 1 },
   zisterne: { n: 'Gemauerte Zisterne', t: 'Der Schacht reicht tief in die Terrasse, oben ist nur der gemauerte Kopf mit Deckel zu sehen.', hw: 0.41, hd: 0.41, h: 0.91 },
   ibc: { n: 'IBC-Container', t: 'Kunststofftank im Gitterkorb, gebraucht vom Hof. Du siehst, wie voll er ist.', hw: 0.6, hd: 0.5, h: 1.16, kap: 1000 },
   amamizu: { n: 'Schmaler Wandtank (Amamizu)', t: 'Flach an der Wand, direkt am Fallrohr. Passt in enge Ecken.', hw: 0.2, hd: 0.36, h: 1.25, kap: 200 },
   ring: { n: 'Betonring-Zisterne', t: 'Offener Ring, zwei Meter breit, steht frei im Garten. Im Hochsommer verdunstet ein Teil.', hw: 1, hd: 1, h: 0.85, rund: 1, kap: 1800, offen: 2.5, frei: 1 }
-};
-const KOMPART = {
+});
+const KOMPART = kat('KOMPART', {
   latten: { n: 'Lattensilo', t: 'Vier Pfosten und Holzlatten mit Luft dazwischen.', h: 0.8 },
   draht: { n: 'Drahtgitter', t: 'Ein Ring aus Draht: billig, luftig, schnell versetzt.', h: 0.8 },
   thermo: { n: 'Thermokomposter', t: 'Geschlossen und gedämmt, mit Deckel und Klappe unten.', h: 0.95, zu: 1 },
   miete: { n: 'Erdmiete', t: 'Ein flacher Haufen, abgedeckt mit einer Strohmatte.', h: 0.5 },
   bokashi: { n: 'Bokashi-Eimer', t: 'Küchenreste gären luftdicht im Eimer und reifen dann in der Erde daneben.', h: 0.5, zu: 1 },
   wurm: { n: 'Wurmkiste', t: 'Drei Etagen, in denen Kompostwürmer arbeiten.', h: 0.8, zu: 1 }
-};
+});
 Object.entries(TANKART).forEach(([k, A]) => unlockReg('tank:' + k, { cat: 'bau', label: A.n, hint: 'Ab Jahr 2', defaultFree: false, year: 2 }));
 Object.entries(KOMPART).forEach(([k, A]) => unlockReg('komp:' + k, { cat: 'bau', label: A.n, hint: 'Ab Jahr 2', defaultFree: false, year: 2 }));
 const tankFrei = (k) => regF('tanks').includes(k) || isFrei('tank:' + k), kompFrei = (k) => regF('komposte').includes(k) || isFrei('komp:' + k);
@@ -6710,14 +6731,14 @@ const heapTun = (t) => { const d = Math.floor(st.day); if (!heapNeu(t, d)) retur
 // Je Beet steht höchstens eine Rankhilfe: spec.rank = { k: Bauart, y, d: seit wann }. Ohne Rankhilfe rechnet das Beet wie bisher
 // (Gurken haben ihr einfaches Netz, Tomaten ihren Stab), eine Rankhilfe kommt obendrauf. Die Mehrerträge sind geschätzt (plausibel):
 // mehr Licht an den Blättern, saubere, trockene Früchte, weniger Bruch im Sturm.
-const RANKART = {
+const RANKART = kat('RANKART', {
   bambus: { n: 'Bambus-Gerüst', t: 'Gekreuzte Stangen mit Querstange, in Japan Gasshō genannt. Trägt auch schwere Ranken.', wirk: { T: 0.9, U: 1, B: 1, H: 0.8, Y: 0.9, W: 0.9 } },
   canne: { n: 'Schilfrohr-Zaun', t: 'Canne vom Bachrand, zu Rauten gebunden, wie man sie in Ligurien zieht.', wirk: { T: 1, U: 0.9, B: 1, H: 0.9, Y: 0.8, W: 0.7 } },
   spalier: { n: 'Spalier', t: 'Pfosten mit gespannten Drähten. Hält Melonen und Trompetenzucchini am besten.', wirk: { T: 0.7, U: 1, B: 0.7, H: 1, Y: 1, W: 1 } },
   pyramide: { n: 'Stangen-Pyramide', t: 'Vier Stangen, oben zusammengebunden: das klassische Bohnenzelt.', wirk: { T: 0.4, U: 0.6, B: 1, H: 0.8 } },
   spirale: { n: 'Spiralstäbe', t: 'Gedrehte Metallstäbe. Die Tomate wächst in die Windungen, ganz ohne Anbinden.', wirk: { T: 1 } }
-};
-const RANKPLUS = { T: 0.1, U: 0.2, H: 0.2, W: 0.3 }; // Mehrertrag am Gerüst; Klettersorten (VAR mit rk) tragen umgekehrt ohne Gerüst weniger
+});
+const RANKPLUS = kat('RANKPLUS', { T: 0.1, U: 0.2, H: 0.2, W: 0.3 }); // Mehrertrag am Gerüst; Klettersorten (VAR mit rk) tragen umgekehrt ohne Gerüst weniger
 Object.entries(RANKART).forEach(([k, A]) => unlockReg('rank:' + k, { cat: 'bau', label: A.n, hint: 'Ab Jahr 2', defaultFree: false, year: 2 }));
 const rankFrei = (k) => regF('rankhilfen').includes(k) || isFrei('rank:' + k);
 const sanRank = (r) => (r && RANKART[r.k] ? { k: r.k, y: Math.round(Math.max(2000, Math.min(2200, +r.y || 2026))), d: Math.round(Math.max(1, Math.min(366, +r.d || 1))) } : null);
@@ -6753,7 +6774,7 @@ const sanHalt = (s) => {
   const ganz = (v, a, b, d) => (Number.isFinite(+v) ? Math.max(a, Math.min(b, Math.round(+v))) : d), zahl = (v, b) => (Number.isFinite(+v) ? Math.max(-9, Math.min(b, +v)) : 0);
   s.darre = (Array.isArray(s.darre) ? s.darre : []).filter((e) => e && haltDef(e.id)).slice(0, HALTMAX * 3).map((e) => ({ id: e.id, p: zahl(e.p, 400), y: ganz(e.y, 2000, 2200, s.year), d: ganz(e.d, 1, 366, 1), s: ganz(e.s, 0, 999, 0) }));
   const g = s.glas; s.glas = {}; if (g && typeof g === 'object' && !Array.isArray(g)) Object.keys(g).slice(0, 40).forEach((k) => { if (/^[a-z_]{2,20}$/.test(k) && +g[k] > 0) s.glas[k] = ganz(g[k], 1, 999, 1); });
-  const v = s.verbr; s.verbr = { y: s.year, k: {} }; if (v && v.y === s.year && v.k && typeof v.k === 'object') Object.keys(v.k).slice(0, 60).forEach((k) => { if (/^[A-Za-z]{1,2}$/.test(k) && +v.k[k] > 0) s.verbr.k[k] = zahl(v.k[k], 9999); });
+  const v = s.verbr; s.verbr = { y: s.year, k: {} }; if (v && v.y === s.year && v.k && typeof v.k === 'object') Object.keys(v.k).slice(0, 60).forEach((k) => { if (/^\p{L}{1,2}$/u.test(k) && +v.k[k] > 0) s.verbr.k[k] = zahl(v.k[k], 9999); });
 };
 // ---------- Pflanzen aus anderen Gärten mitnehmen (Etappe F6, #24) ----------
 // Was klimatisch passt, steht im Paket (REG.gaeste): Kultur → [von, bis] Saatfenster hier, Obstbaum → 1, oder ein Satz, warum es nicht geht.
@@ -6773,7 +6794,7 @@ const baumArten = () => REG.trees.concat(Object.keys(st.mit || {}).filter((k) =>
 // Wie beim Unkraut zählt Versäumtes nur an gelebten Tagen; Vorschau und Sterne nehmen an, dass künftig richtig gelüftet wird.
 // zu, auf: Grad am Tag über der Außenluft bei Sonne im Sommer (Wetter und Jahreszeit dämpfen); nacht: Grad in kühlen Nächten.
 // Unbeheizt bleibt nachts wenig Wärme (Messungen an Tunneln: wenige Grad). Die einzelnen Zahlen sind geschätzt.
-const HUELLE = {
+const HUELLE = kat('HUELLE', {
   kasten: { n: 'Frühbeet', a: 'das Frühbeet', in: 'im Frühbeet', zu: 8, auf: 3, nacht: 3, frueh: 28, spaet: 14, rand: 0.06, max: 4, h: 0.42, offen: 1,
     t: 'Ein Holzrahmen mit Fenstern darauf. Salat, Radieschen und Kohlrabi starten vier Wochen früher. Ist es warm, liegen die Fenster daneben.',
     schritte: [['any', 1, 'Rahmen zimmern'], ['dry', 1, 'Fenster auflegen']] },
@@ -6783,10 +6804,10 @@ const HUELLE = {
   haus: { n: 'Gewächshaus', a: 'das Gewächshaus', in: 'im Gewächshaus', zu: 10, auf: 3, nacht: 3.5, frueh: 28, spaet: 21, rand: 0.6, max: 8, h: 2.3,
     t: 'Ein kleines Haus mit Tür und einem Gang um das Beet. Am längsten warm, dafür am meisten Arbeit beim Bauen.',
     schritte: [['frost', 3, 'Fundament'], ['any', 2, 'Rahmen aufstellen'], ['dry', 2, 'Verglasen'], ['any', 1, 'Tür und Dachfenster']] }
-};
+});
 const HAUTO = { n: 'Automatischer Fensteröffner', t: 'Ein Zylinder mit Wachs: Es dehnt sich in der Wärme aus und drückt das Fenster auf, ganz ohne Strom. Danach lüftet es sich von selbst.', schritte: [['any', 1, 'Fensteröffner anschrauben']] };
 const HACTS = ['hauf', 'hzu'], HTOTEN = 38; // ab so viel Grad drinnen nimmt jede Pflanze Schaden
-const HFRUCHT = { T: 1, I: 1, U: 1, Y: 1, W: 1, Q: 1, B: 1, b: 1, e: 1 }; // trägt länger, wenn der Frost später kommt
+const HFRUCHT = kat('HFRUCHT', { T: 1, I: 1, U: 1, Y: 1, W: 1, Q: 1, B: 1, b: 1, e: 1 }); // trägt länger, wenn der Frost später kommt
 const hName = (k) => (REG.huelle && REG.huelle[k] && REG.huelle[k].n) || HUELLE[k].n;
 const hSatz = (k) => (REG.huelle && REG.huelle[k] && REG.huelle[k].t) || HUELLE[k].t;
 const hSchritte = (k) => (REG.huelle && REG.huelle[k] && REG.huelle[k].form === 'rohr' ? [['frost', 1, 'Rohre stecken'], ['any', 1, 'Rohre verbinden'], ['dry', 1, 'Folie spannen'], ['any', 1, 'Tür und Seitenrolle']] : HUELLE[k].schritte);
@@ -6876,8 +6897,8 @@ const hBlock = (b) => {
 // ---------- Dauerkulturen und Beerensträucher: Aufbau über Jahre und Schnitt (Etappe W, I10) ----------
 // Rhabarber, Johannisbeere und Himbeere tragen erst nach und nach. Eine Pflanzung merkt sich dafür ihr Pflanzjahr (p.y);
 // ohne Jahr steht sie schon lange. ug: so viele Jahre hintereinander blieb das alte Holz stehen.
-const AUFBAU = { h: [0, 0.4, 0.8, 1], j: [0, 0.35, 0.75, 1], q: [0, 0.7, 1] };
-const RUTE = { j: 1, q: 1 }, RUTE_BIS = 335;
+const AUFBAU = kat('AUFBAU', { h: [0, 0.4, 0.8, 1], j: [0, 0.35, 0.75, 1], q: [0, 0.7, 1] });
+const RUTE = kat('RUTE', { j: 1, q: 1 }), RUTE_BIS = 335;
 const dauerF = (p) => { const A = AUFBAU[p.k]; if (!A) return 1; const n = p.y ? Math.max(0, st.year - p.y) : 99; return A[Math.min(A.length - 1, n)] * Math.max(0.55, 1 - 0.2 * (p.ug || 0)); };
 // Tag, ab dem geschnitten wird: zwei Tage nach dem Ende der Ernte
 const ruteAb = (b) => { let m = 0; b.cells.forEach((c) => c.plan.forEach((p) => { if (RUTE[p.k] && p.stop == null && p.hw && p.hw[1] < 366) m = Math.max(m, Math.floor(p.hw[1]) + 2); })); return m; };
@@ -6889,7 +6910,7 @@ const dauerNeu = (p, b, y, still) => {
   const ug = RUTE[p.k] && p.a <= 1 && !still && !ruteDa(b, y) ? Math.min(2, (p.ug || 0) + 1) : 0; if (ug) { o.ug = ug; o.y = o.y || y - 5; } return o.y ? o : undefined;
 };
 // ---------- Stadien und Bild ----------
-const DAUERTEXT = { h: 'Stangen', u: 'Knollen', j: 'Beeren', q: 'Beeren' };
+const DAUERTEXT = kat('DAUERTEXT', { h: 'Stangen', u: 'Knollen', j: 'Beeren', q: 'Beeren' });
 const dauerStufe = (p, d) => {
   const w = PERBL[p.k], k = p.k, jung = p.hw && p.hw[0] > 366;
   if (d < (k === 'u' ? 105 : k === 'h' ? 78 : 88)) return k === 'u' && !jung && d < 90 ? 'Knollen liegen im Boden' : 'Winterruhe';
@@ -6910,7 +6931,7 @@ const dauerLook = (p, d, sc) => {
 const beereRispe = (m, x, y, fr) => { for (let q = 0; q < 4; q++) m.F(fr === 'r' ? 'berry' : 'berryG', circ(x + (q % 2 ? 1.2 : -1.2), y + q * 2.3, 1.7 - q * 0.15)); };
 const himbeere = (m, x, y, fr) => { m.F(fr === 'r' ? 'berry' : 'berryG', ell(x, y, 2.3, 2.7)); m.F('leaf3', petals(x, y - 2.4, 1.4, 5)); };
 const JZWEIG = [[-20, -40], [-12, -52], [-3, -58], [7, -55], [15, -47], [21, -36]], QRUTE = [[-9, -66], [-2, -76], [5, -72], [11, -60]];
-const SHDAUER = {
+const SHDAUER = kat('SHDAUER', {
   h: (o) => {
     const m = mk();
     if (o.ph === 'k') { [[-5, 0], [1, 0], [6, 0]].forEach(([x], i) => m.F('chard', ell(x, -1.5, 2.6, i === 1 ? 4 : 3))); return m.s; }
@@ -6945,18 +6966,18 @@ const SHDAUER = {
     if (o.fr) F.forEach(([x, y]) => himbeere(m, x, y, o.fr));
     return m.s;
   }
-};
-const TOPDAUER = {
+});
+const TOPDAUER = kat('TOPDAUER', {
   h: (o) => { const m = mk(); if (o.ph === 'k') { [[-4, 0], [3, -2], [1, 4]].forEach(([x, y]) => m.F('chard', circ(x, y, 2.6))); return m.s; } for (let q = 0; q < 8; q++) { const a = q * 45 + 12, r = o.ph === 'a' ? 6 : 15, e = pol(a, r); m.S('chard', 'M0 0L' + P(e[0], e[1]), 2.4); m.L(q % 2 ? 'leaf' : 'leaf2', e[0] * 0.8, e[1] * 0.8, a, o.ph === 'a' ? 8 : 18, o.ph === 'a' ? 6 : 13); } if (o.fl) [[-2, -2], [3, 1], [0, 4]].forEach(([x, y]) => m.F('flowerW', petals(x, y, 3, 5))); return m.s; },
   u: (o) => { const m = mk(); if (o.ph === 'k') { m.F('thymeS', circ(-3, 0, 1.6)); m.F('thymeS', circ(4, 2, 1.6)); return m.s; } for (let q = 0; q < 10; q++) m.L(q % 2 ? 'leaf' : 'leaf2', 0, 0, q * 36, q % 2 ? 18 : 13, 5); if (o.fl) [[-6, -5], [7, -2], [0, 8]].forEach(([x, y]) => { m.F('flower', petals(x, y, 5, 9)); m.F('flowerC', circ(x, y, 1.7)); }); return m.s; },
   j: (o) => { const m = mk(); for (let q = 0; q < 9; q++) { const e = pol(q * 40, 24); m.S('twig', 'M0 0L' + P(e[0], e[1]), 1.6); } if (o.ph === 'k') return m.s; for (let q = 0; q < 26; q++) { const e = pol(q * 137.5, 4.6 * Math.sqrt(q)); m.F(q % 3 ? 'leaf' : 'leaf2', petals(e[0], e[1], o.ph === 'a' ? 3 : 6, 5)); } if (o.fr) for (let q = 0; q < 12; q++) { const e = pol(q * 137.5 + 40, 7 * Math.sqrt(q)); m.F(o.fr === 'r' ? 'berry' : 'berryG', circ(e[0], e[1], 1.9)); m.F(o.fr === 'r' ? 'berry' : 'berryG', circ(e[0] + 2, e[1] + 1.8, 1.7)); } return m.s; },
   q: (o) => { const m = mk(); for (let q = 0; q < 6; q++) { const e = pol(q * 60 + 10, 14); m.S('twig', 'M0 0L' + P(e[0], e[1]), 1.3); } if (o.ph === 'k') return m.s; for (let q = 0; q < 9; q++) { const e = pol(q * 137.5, 5 * Math.sqrt(q)); [-34, 0, 34].forEach((w) => m.L(w ? 'leaf2' : 'leaf', e[0], e[1], q * 137.5 + w, o.ph === 'a' ? 5 : 10, o.ph === 'a' ? 2.4 : 4.6)); } if (o.fl || o.fr) [[-9, 3], [7, -7], [3, 10], [11, 5], [-5, -11]].forEach(([x, y]) => (o.fr ? himbeere(m, x, y, o.fr) : m.F('flowerW', petals(x, y, 2.4, 5)))); return m.s; }
-};
+});
 // ---------- Permakultur (Etappe W, I12): Hügelbeet, Kräuterspirale, Schlüssellochbeet, Mais, Jauche, Totholz, Zonen ----------
 // Ein Beet mit Form trägt spec.form = { k, y, d }: Bauart und seit wann. Jedes Feld bekommt daraus seine Höhe über der Beetkante (dh),
 // seinen Wasserspeicher (wc), Stickstoff aus dem Kern oder dem Korb (fn, je Tag wie minr) und den Anteil des Regens, der bleibt (fr).
 // Beete ohne Form rechnen genau wie vorher. Quellen und Schätzungen: docs/modell.md, Permakultur.
-const FORM = {
+const FORM = kat('FORM', {
   huegel: { n: 'Hügelbeet', dat: 'einem Hügelbeet', nx: 8, nz: 5, min: 3, max: 6, lang: 5, beleg: 'belegt',
     t: 'Unten Äste, darüber Laub, Kompost und Erde. Das verrottet: Es wärmt und düngt in den ersten Jahren, sackt zusammen und braucht mehr Wasser.',
     schritte: [['frost', 1, 'Mulde ausheben'], ['any', 2, 'Holz und Laub schichten'], ['frost', 1, 'Erde auftragen']] },
@@ -6966,7 +6987,7 @@ const FORM = {
   keyhole: { n: 'Schlüssellochbeet', dat: 'einem Schlüssellochbeet', nx: 6, nz: 6, min: 4, max: 8, lang: 4, gerade: true, beleg: 'plausibel',
     t: 'In der Mitte steht ein Korb für Küchenabfälle. Von dort sickern Wasser und Nährstoffe ins Beet. Hilfsorganisationen bauen solche Beete vor allem in Afrika, wo Wasser knapp ist.',
     schritte: [['any', 1, 'Korb flechten'], ['frost', 2, 'Steine setzen'], ['any', 1, 'Erde einfüllen']] }
-};
+});
 const HUEGELH = [0.5, 0.42, 0.35, 0.29, 0.24, 0.2], HUEGELN = [0.065, 0.055, 0.035, 0.022, 0.012, 0.006]; // Höhe in m und Stickstoff je Jahr seit dem Bau; danach ist es ein normales Beet
 const sanForm = (f) => (f && FORM[f.k] ? { k: f.k, y: Math.round(Math.max(2000, Math.min(2200, +f.y || 2026))), d: Math.round(Math.max(1, Math.min(366, +f.d || 1))) } : null);
 const formAlter = (b, y) => Math.max(0, y - b.form.y);
@@ -6996,7 +7017,7 @@ const formFrueh = (b) => (b.form && b.form.k === 'huegel' ? [14, 14, 7, 7][formA
 const formWarm = (b) => (b.form && b.form.k === 'huegel' ? [1, 1, 0.5][formAlter(b, st.year)] || 0 : 0); // Grad in Frostnächten dicht über dem Boden (geschätzt)
 const formPasst = (nx, nz, k) => { const F = FORM[k], a = Math.min(nx, nz), l = Math.max(nx, nz); return a >= F.min && a <= F.max && l >= F.lang && (k === 'huegel' || l <= F.max) && (!F.gerade || (nx % 2 === 0 && nz % 2 === 0)); };
 // Kräuter in der Spirale: Wer es trocken mag, gehört nach oben. Unten in der Feuchte wächst er weicher und schwächer.
-const KTROCKEN = { t: 1, s: 1, r: 1, o: 1 }, KFEUCHT = { m: 1, c: 1, J: 1, b: 1, i: 1, X: 1 };
+const KTROCKEN = kat('KTROCKEN', { t: 1, s: 1, r: 1, o: 1 }), KFEUCHT = kat('KFEUCHT', { m: 1, c: 1, J: 1, b: 1, i: 1, X: 1 });
 const formErtrag = (c, p) => (!c.b.form || c.b.form.k !== 'spirale' ? 1 : KTROCKEN[p.k] ? 0.85 + 0.25 * Math.min(1, c.ft / 0.6) : KFEUCHT[p.k] ? 1.08 - 0.13 * c.ft : 1);
 // Nach sechs Jahren ist der Hügel zusammengesackt: Er wird ein normales Beet mit gutem Boden
 const formJahr = (y) => BEDS.forEach((b) => {
@@ -7025,9 +7046,9 @@ const JAUCHET = 14, JAUCHE = {
 const sanJauche = (j) => (j && JAUCHE[j.k] && +j.rest > 0 ? { k: j.k, y: Math.round(fin(j.y, 2000, 2200, 2026)), d: Math.round(fin(j.d, 1, 366, 1)), rest: Math.round(fin(j.rest, 1, 6, 6)) } : null);
 const jaucheIn = (d) => { const j = GARD.jauche; return j ? Math.max(0, (j.y - st.year) * 365 + j.d + JAUCHET - d) : null; }; // Tage, bis sie fertig ist; null ohne Fass
 // Nährstoffhunger je Kultur: 0 keiner, 1 schwach, 2 mittel, 3 stark (auch Fruchtfolge, 89)
-const ZEHR = { l: 3, W: 3, T: 3, Q: 3, P: 3, L: 3, K: 2, C: 2, Z: 2, S: 2, E: 2, b: 2, B: 1, F: 1, M: 1, G: 0, U: 3, Y: 3, D: 1, N: 2, J: 2, X: 1, A: 2, H: 1, V: 2, I: 3, c: 1, t: 0, s: 1, m: 1 };
+const ZEHR = kat('ZEHR', { l: 3, W: 3, T: 3, Q: 3, P: 3, L: 3, K: 2, C: 2, Z: 2, S: 2, E: 2, b: 2, B: 1, F: 1, M: 1, G: 0, U: 3, Y: 3, D: 1, N: 2, J: 2, X: 1, A: 2, H: 1, V: 2, I: 3, c: 1, t: 0, s: 1, m: 1 });
 const jaucheZart = (b, d) => { const L = b.cells.map((c) => phaseOf(c, d)).filter(Boolean), s = L.filter((p) => (ZEHR[p.k] != null ? ZEHR[p.k] : 1) <= 1).length; return L.length && s >= L.length / 2 ? 0.04 : 0; };
-const JFRUCHT = { T: 1, U: 1, Y: 1, Q: 1, W: 1, I: 1, e: 1, l: 1 };
+const JFRUCHT = kat('JFRUCHT', { T: 1, U: 1, Y: 1, Q: 1, W: 1, I: 1, e: 1, l: 1 });
 const jaucheF = (c, p) => { if (!JFRUCHT[p.k]) return 1; const n = actsOf('jauche', c.b.id, st.year).filter((e) => e.k === 'b' && e.d >= p.a + 21 && e.d <= endOf(p)).length; return 1 + 0.02 * Math.min(3, n); };
 // ---- Totholzhecke ----
 const totHecke = () => (GARD.hedges || []).some((H) => H.k === 'tot');
@@ -7058,7 +7079,7 @@ const HERK = {
   j: { n: 'Jungpflanze', lang: 'Jungpflanze gekauft', y: 0.96, n2: 1, w: 1, kr: 1.15, rot: 0, preis: 2, arbeit: 1, risiko: 1, robust: 1, beleg: 'belegt', t: 'Kommt sofort ins Beet. Sie stammt aus dem Gewächshaus, ist noch weich und stockt draußen ein paar Tage.' },
   v: { n: 'Veredelt', lang: 'Veredelt gekauft', y: 1.12, n2: 1.12, w: 1.05, kr: 1, rot: 0.6, preis: 3, arbeit: 2, risiko: 1, robust: 3, beleg: 'plausibel', t: 'Steht auf der kräftigen Wurzel einer anderen Pflanze. Trägt oft mehr und verträgt müden Boden, braucht aber mehr Kompost und Wasser. Die Veredelungsstelle bleibt über der Erde.' }
 };
-const VEREDELT = { T: 1, I: 1, e: 1, U: 1, W: 1 };
+const VEREDELT = kat('VEREDELT', { T: 1, I: 1, e: 1, U: 1, W: 1 });
 const herkArten = (k) => (PRE[k] && k !== 'P' && !isPerennial(k) ? VEREDELT[k] ? ['s', 'j', 'v'] : ['s', 'j'] : []);
 const sanHerk = (k, h) => (herkArten(k).includes(h) ? h : null);
 const herkOf = (p, f) => (p.hk && HERK[p.hk] ? HERK[p.hk][f] : 1);
@@ -7237,7 +7258,7 @@ const entenWasser = (x, z) => {
   const L = []; if (GARD.pond) { const [w, d] = pondWD(), p = GARD.pond; L.push({ x: p.x, z: p.z, rx: w / 2 - 0.25, rz: d / 2 - 0.2, art: 'teich', n: Math.max(0, Math.hypot(Math.max(0, Math.abs(x - p.x) - w / 2), Math.max(0, Math.abs(z - p.z) - d / 2))) }); }
   if (jpHof()) L.push({ x: bachX(z), z, rx: 0.12, rz: 0.9, art: 'bach', n: Math.max(0, Math.abs(x - bachX(z)) - BACHB) }); return L.sort((a, b) => a.n - b.n)[0] || null;
 };
-const entenSalat = { S: 1, E: 1, F: 0.6, K: 0.5 }; // was sie jung anknabbern
+const entenSalat = kat('entenSalat', { S: 1, E: 1, F: 0.6, K: 0.5 }); // was sie jung anknabbern
 NUTZ.ente = {
   n: 'Laufenten', ein: 'Ente', jahr: 2, mass: [1.8, 1.6, 4, 3.4], start: [2.2, 2], zahl: [2, 5, 3], stall: [0.95, 0.75], mist: [0.14, 0.06],
   platz: (o) => Math.max(2, Math.min(5, Math.floor(o.b * o.t / ENTE.hof))),
@@ -7683,7 +7704,6 @@ const beetQ = (x) => { const b = beetVon(x); return b.title ? 'Beet „' + beetN
 const beetQs = (L) => L.map((x) => beetQ(x)).map((s, i) => (i ? s.replace(/^Beet (?=„)/, '') : s)).join(', ');
 const cleanTxt = (v, n) => String(v == null ? '' : v).replace(/[<>"'`]/g, '').slice(0, n);
 const fin = (v, a, b, def) => (Number.isFinite(+v) ? Math.max(a, Math.min(b, +v)) : def);
-const HECKEN = ['wild', 'hainbuche', 'liguster', 'tot', 'kamelie', 'tee', 'azalee', 'rosmarin', 'oleander', 'zypresse']; // Arten aus 43-hecke.js
 const sanGard = () => {
   const g = GARD && typeof GARD === 'object' ? GARD : G0(), d = G0();
   g.name = g.name != null ? cleanTxt(g.name, 40) : (typeof REG !== 'undefined' && REG.gardenName ? REG.gardenName : undefined);
@@ -7708,7 +7728,7 @@ const sanGard = () => {
   sanPetsGard(g);
   // Teich (42-teich.js): Lage, Größe, Art und seit wann
   { const p = g.pond; g.pond = p && typeof p === 'object' ? { x: fin(p.x, -16, 16, 0), z: fin(p.z, -16, 16, 0), size: ['klein', 'mittel', 'gross'].includes(p.size) ? p.size : 'mittel', kind: p.kind === 'fisch' ? 'fisch' : 'natur', y: Math.round(fin(p.y, 2000, 2200, 2026)), d: Math.round(fin(p.d, 1, 366, 1)), ky: Math.round(fin(p.ky, 2000, 2200, fin(p.y, 2000, 2200, 2026))), kd: Math.round(fin(p.kd, 1, 366, fin(p.d, 1, 366, 1))), fountain: !!p.fountain } : null; }
-  { const seen = {}; g.hedges = (Array.isArray(g.hedges) ? g.hedges : []).filter((H) => H && ['N', 'W', 'O', 'S'].includes(H.s) && !seen[H.s] && (seen[H.s] = 1)).map((H) => ({ s: H.s, k: HECKEN.includes(H.k) ? H.k : 'wild', y: Math.round(fin(H.y, 2000, 2200, 2026)), d: Math.round(fin(H.d, 1, 366, 1)) })); if (!g.hedges.length) delete g.hedges; }
+  { const seen = {}; g.hedges = (Array.isArray(g.hedges) ? g.hedges : []).filter((H) => H && ['N', 'W', 'O', 'S'].includes(H.s) && !seen[H.s] && (seen[H.s] = 1)).map((H) => ({ s: H.s, k: HEDGE[H.k] ? H.k : 'wild', y: Math.round(fin(H.y, 2000, 2200, 2026)), d: Math.round(fin(H.d, 1, 366, 1)) })); if (!g.hedges.length) delete g.hedges; }
   if (jpHof() && g.ost != null) g.ost = fin(g.ost, 1.1, Math.max(1.1, g.lawn.w - 8), OST0); else delete g.ost; // Abstand des Bachs vom Ostrand (29-gelaende.js)
   if (g.zaun && typeof g.zaun === 'object') g.zaun = { y: Math.round(fin(g.zaun.y, 2000, 2200, 2026)), d: Math.round(fin(g.zaun.d, 1, 366, 1)) }; else delete g.zaun; // Zaun gegen wilde Gäste (67b-wildschwein.js)
   if (g.wildAb && typeof g.wildAb === 'object') g.wildAb = { y: Math.round(fin(g.wildAb.y, 2000, 2200, 2026)), d: Math.round(fin(g.wildAb.d, 1, 366, 1)) }; else delete g.wildAb; // seit wann Kaninchen oder Makaken kommen (41-schaeden.js)
@@ -7892,9 +7912,9 @@ const wxMonths = (C0, r) => {
 // stehen nicht in der Tabelle. Vergleich je Kultur in docs/modell.md, Abschnitt 6.
 const NUP = { W: 120, T: 200, b: 80, M: 60, B: 110, B2: 110, B2p: 110, K: 180, E: 120, C: 110, Z: 110, S: 90, F: 50, G: 80, P: 150, Q: 130, R: 90, L: 160, U: 140, Y: 170, D: 60, N: 120, J: 110, X: 70, A: 150, H: 50, V: 160, I: 170, c: 80, t: 40, s: 60, m: 100, a: 140, f: 130, e: 190, r: 45, o: 55, d: 135, y: 80, i: 85, n: 155, g: 110, h: 170, u: 110, j: 80, q: 80, l: 180 };
 const NFIX = { B: 0.65 };
-const SPREAD = { W: 0.6, T: 0.45, Q: 0.7, P: 0.35, K: 0.2, B: 0.25, G: 0.3, E: 0.2, L: 0.15, R: 0.2, M: 0.2, U: 0.3, Y: 0.6, h: 0.5, u: 0.3, j: 0.4, q: 0.25, l: 0.3 };
-const KC = { W: 1.0, T: 1.15, b: 0.9, M: 0.9, B: 1.05, K: 1.05, E: 1.0, C: 1.05, Z: 1.05, S: 1.0, F: 0.8, G: 0.9, P: 1.15, Q: 1.0, R: 0.85, L: 1.0, U: 1.0, Y: 0.95, D: 0.9, N: 1.0, J: 0.9, X: 0.9, A: 1.0, H: 1.15, V: 1.05, I: 1.05, c: 0.9, t: 0.7, s: 0.7, m: 0.95, a: 1.0, f: 1.0, e: 1.05, r: 0.65, o: 0.7, d: 0.95, y: 1.05, i: 0.9, n: 1.0, g: 0.95, h: 1.0, u: 1.1, j: 0.95, q: 1.0, l: 1.15 }; // FAO-56 Tab. 12, Kc mitte (Kräuter: Schätzung)
-const SLUG = { W: 0.7, S: 1, K: 0.9, E: 0.9, b: 0.8, B: 0.7, Q: 0.7, F: 0.6, C: 0.3, T: 0.2, M: 0.3, U: 0.8, Y: 0.6, D: 0.4, N: 0.6, J: 0.5, X: 0.3, A: 0.5, H: 0.3, V: 0.3, I: 0.4, c: 0.1, t: 0, s: 0.1, m: 0.2, a: 0.3, f: 0.4, e: 0.2, r: 0, o: 0, d: 0.4, y: 0.5, i: 0.4, n: 0.15, g: 0.75, h: 0.3, u: 0.3, j: 0, q: 0.1, l: 0.5 };
+const SPREAD = kat('SPREAD', { W: 0.6, T: 0.45, Q: 0.7, P: 0.35, K: 0.2, B: 0.25, G: 0.3, E: 0.2, L: 0.15, R: 0.2, M: 0.2, U: 0.3, Y: 0.6, h: 0.5, u: 0.3, j: 0.4, q: 0.25, l: 0.3 });
+const KC = kat('KC', { W: 1.0, T: 1.15, b: 0.9, M: 0.9, B: 1.05, K: 1.05, E: 1.0, C: 1.05, Z: 1.05, S: 1.0, F: 0.8, G: 0.9, P: 1.15, Q: 1.0, R: 0.85, L: 1.0, U: 1.0, Y: 0.95, D: 0.9, N: 1.0, J: 0.9, X: 0.9, A: 1.0, H: 1.15, V: 1.05, I: 1.05, c: 0.9, t: 0.7, s: 0.7, m: 0.95, a: 1.0, f: 1.0, e: 1.05, r: 0.65, o: 0.7, d: 0.95, y: 1.05, i: 0.9, n: 1.0, g: 0.95, h: 1.0, u: 1.1, j: 0.95, q: 1.0, l: 1.15 }); // FAO-56 Tab. 12, Kc mitte (Kräuter: Schätzung)
+const SLUG = kat('SLUG', { W: 0.7, S: 1, K: 0.9, E: 0.9, b: 0.8, B: 0.7, Q: 0.7, F: 0.6, C: 0.3, T: 0.2, M: 0.3, U: 0.8, Y: 0.6, D: 0.4, N: 0.6, J: 0.5, X: 0.3, A: 0.5, H: 0.3, V: 0.3, I: 0.4, c: 0.1, t: 0, s: 0.1, m: 0.2, a: 0.3, f: 0.4, e: 0.2, r: 0, o: 0, d: 0.4, y: 0.5, i: 0.4, n: 0.15, g: 0.75, h: 0.3, u: 0.3, j: 0, q: 0.1, l: 0.5 });
 // Arbeiten für den Winter, die nur Regentonne und Übergang ins nächste Jahr betreffen (siehe unten)
 const WINTER_ACTS = ['cover', 'empty', 'mend'];
 const NSTART = 75, CELLA = CELL * CELL, TANK1 = 300, ROOF = 9, Y0 = 2026;
@@ -8018,11 +8038,11 @@ const bedLight = (b, part) => {
 const lightStress = (k, rl) => (rl >= 0.75 ? 1 : 1 - (LD[k] || 0.6) * (0.75 - rl) / 0.75 * 0.8);
 // Entwicklung nach Wärmesumme: Basistemperatur je Kultur, Bezug ist das Normaljahr in Ulm.
 // Wärmere Orte und Jahre bringen Reife und Ernte früher, kühle später. Herbstfrost beendet frostempfindliche Kulturen.
-const BT = { W: 12, T: 8, b: 9, Q: 8, B: 7, P: 6, M: 6, E: 5, K: 5, R: 5, S: 4, C: 4, Z: 4, L: 4, G: 4, F: 3, U: 10, Y: 9, D: 4, N: 3, J: 4, X: 5, A: 5, H: 4, V: 5, I: 10, c: 4, t: 5, s: 5, m: 5, a: 5, f: 4, e: 11, r: 5, o: 5, d: 4, y: 8, i: 8, n: 4, g: 3, h: 3, u: 6, j: 4, q: 5, l: 9 };
-const STORMK = { W: 0.5, T: 1, B: 1, Y: 1, Q: 1, U: 1, e: 0.7, y: 0.4, l: 0.6 }; // Kulturen, die ein Sturm knickt: Tomate, Bohne, Zucchini, Kürbis, Gurke
-const FROSTK = { W: 1, T: 1, b: 1, Q: 1, B: 1, P: 0.7, M: 0.4, G: 0.3, E: 0.2, U: 1, Y: 1, X: 0.3, D: 0.1, A: 0.1, H: 0.05, V: 0.2, I: 1, a: 0.1, f: 0.15, e: 1, y: 0.9, i: 0.9, d: 0.1, g: 0.05, l: 0.9 };
+const BT = kat('BT', { W: 12, T: 8, b: 9, Q: 8, B: 7, P: 6, M: 6, E: 5, K: 5, R: 5, S: 4, C: 4, Z: 4, L: 4, G: 4, F: 3, U: 10, Y: 9, D: 4, N: 3, J: 4, X: 5, A: 5, H: 4, V: 5, I: 10, c: 4, t: 5, s: 5, m: 5, a: 5, f: 4, e: 11, r: 5, o: 5, d: 4, y: 8, i: 8, n: 4, g: 3, h: 3, u: 6, j: 4, q: 5, l: 9 });
+const STORMK = kat('STORMK', { W: 0.5, T: 1, B: 1, Y: 1, Q: 1, U: 1, e: 0.7, y: 0.4, l: 0.6 }); // Kulturen, die ein Sturm knickt: Tomate, Bohne, Zucchini, Kürbis, Gurke
+const FROSTK = kat('FROSTK', { W: 1, T: 1, b: 1, Q: 1, B: 1, P: 0.7, M: 0.4, G: 0.3, E: 0.2, U: 1, Y: 1, X: 0.3, D: 0.1, A: 0.1, H: 0.05, V: 0.2, I: 1, a: 0.1, f: 0.15, e: 1, y: 0.9, i: 0.9, d: 0.1, g: 0.05, l: 0.9 });
 const age0 = (p, d) => d - p.a;
-const EMERGE = { P: 24, B: 9, G: 10, M: 10, D: 5, N: 10, J: 25, X: 14, A: 12, H: 12, V: 12, f: 14, d: 7, y: 10, i: 14, g: 6, l: 10 }; // Tage bis zum Auflaufen: vorher schützt der Boden vor Frost
+const EMERGE = kat('EMERGE', { P: 24, B: 9, G: 10, M: 10, D: 5, N: 10, J: 25, X: 14, A: 12, H: 12, V: 12, f: 14, d: 7, y: 10, i: 14, g: 6, l: 10 }); // Tage bis zum Auflaufen: vorher schützt der Boden vor Frost
 // Bezug: Tagesmittel im Normaljahr des Modellwetters in Ulm (zwölf Jahre, über drei Wochen geglättet), wie bei den Obstbäumen.
 // So reift in Ulm im Mittel alles zum Kalendertermin; andere Orte und Jahre weichen nur um ihren echten Unterschied ab.
 let TREF = null;
@@ -8042,7 +8062,7 @@ const autumnFrom = () => (climNow() ? frostSplit() + 30 : 245);
 // Hitzestress (R4): an Tagen über der Schwelle fallen Blüten ab (Fruchtgemüse) oder die Pflanze schießt und wird bitter
 // (Blattgemüse). Schwellen nach Anbauhinweisen der Landesanstalten und der FAO, gerundet. Gilt vorerst nur an Standorten
 // mit Monatswerten; Süddeutschland folgt, wenn es auf Monatswerte umzieht (sonst ändert sich der Vergleichsstand).
-const HEAT = { W: 38, T: 34, U: 35, Y: 35, Q: 35, B: 32, b: 38, S: 29, N: 27, D: 29, K: 30, E: 30, F: 25, C: 32, X: 30, l: 35 };
+const HEAT = kat('HEAT', { W: 38, T: 34, U: 35, Y: 35, Q: 35, B: 32, b: 38, S: 29, N: 27, D: 29, K: 30, E: 30, F: 25, C: 32, X: 30, l: 35 });
 const heatDmg = (k, p, d) => { const H = HEAT[k], tx = WX.tmax[d]; if (!H || tx <= H || !climNow() || d < p.a + 10 || d > (p.e || 366)) return 0; return 0.025 * Math.min(2, (tx - H) / 2); };
 const autumnFrost = () => { if (WX._af == null) { WX._af = 367; for (let d = autumnFrom(); d <= 366; d++) if (WX.tmin[d] <= -1) { WX._af = d; break; } } return WX._af; };
 const pheno = (c) => {
@@ -8065,7 +8085,7 @@ const pheno = (c) => {
 };
 // Hauptrechnung. o.dry: nur Ertragsfaktoren zurück; o.bed: nur dieses Beet (Beete sind bis auf die Regentonne unabhängig)
 // Blattläuse: Anfälligkeit je Kultur (Schwarze Bohnenlaus, Mehlige Kohlblattlaus, Salatblattlaus …)
-const APH = { W: 0.4, B: 1, K: 0.8, S: 0.7, E: 0.5, Q: 0.4, P: 0.4, T: 0.3, b: 0.3, F: 0.2, U: 0.4, Y: 0.3, N: 0.5, D: 0.2, J: 0.4, X: 0.3, A: 0.4, H: 0.6, V: 0.3, I: 0.5, c: 0.05, t: 0, s: 0.05, m: 0.2, l: 0.3 };
+const APH = kat('APH', { W: 0.4, B: 1, K: 0.8, S: 0.7, E: 0.5, Q: 0.4, P: 0.4, T: 0.3, b: 0.3, F: 0.2, U: 0.4, Y: 0.3, N: 0.5, D: 0.2, J: 0.4, X: 0.3, A: 0.4, H: 0.6, V: 0.3, I: 0.5, c: 0.05, t: 0, s: 0.05, m: 0.2, l: 0.3 });
 // Blüten für Nützlinge (Schwebfliegen, Marienkäfer, Florfliegen): Ringelblume, Phacelia, blühendes Basilikum
 const insectary = (p, d) => (PERBL[p.k] && d >= PERBL[p.k][0] && d < PERBL[p.k][1]) || (p.k === 'X' && bloomX(p, d)) || (p.k === 'M' && d > p.a + 40) || (p.k === 'G' && d > p.m - 12) || (p.k === 'b' && d > p.m - 5);
 // ---------- Tiere mit Wirkung ----------
@@ -8103,9 +8123,9 @@ const titsOn = () => !!GARD.nest && st.year >= GARD.nest;
 // Bestäubung: Kürbis und Erdbeere brauchen Insekten. Hummeln fliegen ab etwa 8 °C, Honigbienen ab gut 12 °C,
 // bei Regen kaum. Blühpflanzen im Garten (Ringelblume, Phacelia, Basilikum) locken mehr Bestäuber an.
 // Gurke und Zucchini: Freilandsorten brauchen meist Insekten (parthenokarpe Sorten nicht), daher etwas weniger als beim Kürbis.
-const POLL = { W: 0.35, Q: 0.4, R: 0.2, U: 0.25, Y: 0.35, j: 0.3, q: 0.25 }; // Anteil des Ertrags, der an der Bestäubung hängt
+const POLL = kat('POLL', { W: 0.35, Q: 0.4, R: 0.2, U: 0.25, Y: 0.35, j: 0.3, q: 0.25 }); // Anteil des Ertrags, der an der Bestäubung hängt
 // Blütezeit nach Entwicklung (Tag der Vorlage): Kürbis, Gurke, Zucchini, Dill
-const BLOOMW = { Q: [185, 238], W: [180, 225], U: [172, 250], Y: [168, 262], X: [185, 225], j: [102, 122], q: [138, 162] };
+const BLOOMW = kat('BLOOMW', { Q: [185, 238], W: [180, 225], U: [172, 250], Y: [168, 262], X: [185, 225], j: [102, 122], q: [138, 162] });
 const bloomX = (p, d) => { const w = BLOOMW[p.k]; if (!w) return false; const x = devDay(p, d); return x >= w[0] && x < w[1]; };
 const pollWin = (p, d) => (BLOOMW[p.k] && p.k !== 'X' ? bloomX(p, d) : p.k === 'R' ? d >= seas('erdbBlueteVon') && d < seas('erdbBlueteBis') : false);
 const blooms = (c, d) => { const p = phaseOf(c, d); if (!p) return false; const x = devDay(p, d); return (p.k === 'M' && d > p.a + 40) || (p.k === 'G' && d > p.m - 12) || (BLOOMW[p.k] && bloomX(p, d)) || (p.k === 'R' && x >= 115 && x < 152) || (p.k === 'b' && d > p.m - 5) || (p.k === 'T' && x > 150 && x < 245) || (p.k === 'B' && x > 165 && x < 200) || (p.k === 'P' && x >= 165 && x < 194) || (PERBL[p.k] && d >= PERBL[p.k][0] && d < PERBL[p.k][1]) || (p.k === 'H' && x > 150 && x < 172) || (p.k === 'I' && x > 185 && x < 250); };
@@ -8113,7 +8133,7 @@ const flyDay = (d) => (WX.rain[d] >= 4 ? 0.15 : cl01((WX.tmax[d] - 8) / 8));
 // ---------- Komposthaufen ----------
 // Liter Erntereste je Pflanze, Küchenabfälle (~220 l im Jahr), Herbstlaub vom Apfelbaum. Rotte je nach Temperatur (Q10 = 2),
 // bei 10 °C etwa 0,5 % am Tag: aus Frischmaterial wird nach 6–12 Monaten reifer Kompost mit halbem Volumen.
-const RES = { W: 4, T: 8, Q: 10, P: 2, B: 2, K: 1.5, E: 1, S: 0.8, C: 0.5, Z: 0.3, M: 2, b: 0.5, F: 0.2, L: 0.5, U: 4, Y: 6, D: 0.3, N: 0.5, J: 0.5, X: 0.5, A: 1.5, H: 1, V: 0.8, I: 2, c: 0.2, t: 0.1, s: 0.3, m: 0.4, l: 3 };
+const RES = kat('RES', { W: 4, T: 8, Q: 10, P: 2, B: 2, K: 1.5, E: 1, S: 0.8, C: 0.5, Z: 0.3, M: 2, b: 0.5, F: 0.2, L: 0.5, U: 4, Y: 6, D: 0.3, N: 0.5, J: 0.5, X: 0.5, A: 1.5, H: 1, V: 0.8, I: 2, c: 0.2, t: 0.1, s: 0.3, m: 0.4, l: 3 });
 // Sickerwasser der oberen Terrasse, je Zielbeet gesammelt (Millimeter mal Feld), am Ende des Tages verteilt
 const sickB = new Map(); let sickN = 0; const sickern = (zu, ex) => { const s = ex * SICKER / zu.length; zu.forEach((b) => sickB.set(b, (sickB.get(b) || 0) + s)); sickN++; };
 const runSim = (o) => {
@@ -8322,8 +8342,8 @@ const runSim = (o) => {
 // Felder à 30 × 30 cm je Pflanze bei empfohlenem Abstand: Tomate 60 × 60 cm, Kürbis 90 × 90 cm, Kartoffel 30 × 60 cm.
 // Eine große Pflanze bekommt ihr eigenes Feld und teilt sich die freien Nachbarfelder mit anderen großen Pflanzen;
 // niedrige Unterpflanzung lässt ihr gut die Hälfte, der Beetrand (Überhang über den Weg) die Hälfte.
-const SPC = { T: 4, Q: 9, P: 2, U: 2, Y: 9, W: 9, h: 9, u: 2, j: 9, q: 2 }, SPCT = { T: '60 × 60 cm', Q: '90 × 90 cm', P: '30 × 60 cm', U: '30 × 60 cm am Rankgitter', Y: '90 × 90 cm', W: '90 × 90 cm, am Gerüst 60 × 60 cm', h: '90 × 90 cm', u: '30 × 60 cm', j: '90 × 90 cm', q: '30 × 60 cm in der Reihe' };
-const LOWK = { b: 1, S: 1, F: 1, C: 1, Z: 1, E: 1, K: 1, R: 1, L: 1, D: 1, N: 1, J: 1, V: 1, c: 1, t: 1 };
+const SPC = kat('SPC', { T: 4, Q: 9, P: 2, U: 2, Y: 9, W: 9, h: 9, u: 2, j: 9, q: 2 }), SPCT = kat('SPCT', { T: '60 × 60 cm', Q: '90 × 90 cm', P: '30 × 60 cm', U: '30 × 60 cm am Rankgitter', Y: '90 × 90 cm', W: '90 × 90 cm, am Gerüst 60 × 60 cm', h: '90 × 90 cm', u: '30 × 60 cm', j: '90 × 90 cm', q: '30 × 60 cm in der Reihe' });
+const LOWK = kat('LOWK', { b: 1, S: 1, F: 1, C: 1, Z: 1, E: 1, K: 1, R: 1, L: 1, D: 1, N: 1, J: 1, V: 1, c: 1, t: 1 });
 const cellAt = (b, i, j) => (i < 0 || j < 0 || i >= b.nx || j >= b.nz ? null : b.cells[j * b.nx + i]);
 const bigAt = (b, i, j, d) => { let m = 0; for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) { const o = cellAt(b, i + di, j + dj); if (!o) continue; const q = phaseOf(o, d); if (q && SPC[q.k]) m++; } return m; };
 const roomOf = (c, p) => {
@@ -8443,7 +8463,7 @@ const ownCatDigs = () => {
 // Ein Zaun hält alle ab: Wildschwein bodennaher Draht, Kaninchen engmaschig und 20 cm eingegraben (Bezirksamt Lichtenberg), Makaken Strom (sie
 // klettern über alles andere). Ein Hund verscheucht sie in etwa sechs von zehn Nächten. Am Beet hilft gegen Kaninchen der Beetzaun, am Baum gegen Makaken ein Netz.
 const BOARWARN = 12, BOARHUND = 0.6, WILDRUHE = 10;
-const WILDART = {
+const WILDART = kat('WILDART', {
   cinghiale: { zeit: [[60, 130, 0.35], [240, 330, 0.75]], s: 0.6, nb: 0.25, n: 8,
     zaun: 'Wildschweinzaun', steht: 'Der Zaun steht. Wildschweine kommen nicht mehr in den Garten.', haelt: 'Der Zaun steht: Wildschweine kommen nicht in die Beete.', hilft: 'Ein Zaun mit einem Draht dicht am Boden hält es sicher ab, ein Hund verscheucht es in gut der Hälfte der Nächte.',
     warn: 'Wühlspuren vor dem Garten: Zaun gegen das Wildschwein bauen', war: 'gewühlt', why: 'vom Wildschwein halb ausgegraben' },
@@ -8453,7 +8473,7 @@ const WILDART = {
   saru: { zeit: [[160, 215, 0.5], [235, 275, 0.5], [294, 332, 0.8]], mag: ['d', 'y', 'P', 'Q', 'C', 'B', 'T', 'U', 'e', 'I'], s: 0.5, nb: 0.2, n: 2, obst: 0.25,
     zaun: 'Elektrozaun', steht: 'Der Zaun steht unter Strom. Makaken kommen nicht mehr in den Garten.', haelt: 'Der Zaun steht: Makaken kommen nicht an Obst und Gemüse.', hilft: 'Über einen gewöhnlichen Zaun klettern sie. Strom hält sie ab, ein Netz schützt den einzelnen Obstbaum, ein Hund verscheucht sie in gut der Hälfte der Fälle.',
     warn: 'Makaken in der Nähe: Netz über reifes Obst oder Elektrozaun bauen', war: 'Gemüse geholt', why: 'von Makaken herausgerissen' }
-};
+});
 const wildArt = () => (REG.wild ? WILDART[REG.wild.k] || WILDART.cinghiale : null);
 // Kaninchen und Makaken kamen mit v0.47 dazu: Sie zählen erst ab dem Tag, an dem ein Garten sie kennenlernt, dazu ein paar Tage Ruhe (GARD.wildAb).
 // So verliert kein alter Spielstand nachträglich Ernte. Der Testgarten (Vergleichsstand Süddeutschland) bleibt ohne Gäste.
@@ -8482,7 +8502,7 @@ const netzBaum = (art) => !!BIRDTREE[art] || !!(wildArt() && wildArt().obst); //
 // der Erdbeeren und ein Drittel der Kirschen (Größenordnung aus Gartenratgebern, noch zu prüfen).
 // Ein Netz hält bis auf wenige Prozent ab. Eine Vogelscheuche wirkt anfangs deutlich, aber Vögel gewöhnen sich:
 // nach etwa zwei Wochen ist die Wirkung halbiert (Gewöhnung an Scheuchen ist in Versuchen gut belegt). Umsetzen frischt sie auf.
-const BIRDL = { R: 0.25, j: 0.3, q: 0.08 }, BIRDTREE = { kirsche: 0.33 };
+const BIRDL = kat('BIRDL', { R: 0.25, j: 0.3, q: 0.08 }), BIRDTREE = { kirsche: 0.33 };
 const SCARER = 3; // Schutzkreis der Vogelscheuche in m
 const scareAge = (d) => { const s = GARD.scare; return s ? (st.year - s.y) * 366 + d - s.d : Infinity; };
 const scareEff = (x, z, d) => { const s = GARD.scare; if (!s || Math.hypot(x - s.x, z - s.z) > SCARER) return 0; const a = scareAge(d); return a < 0 ? 0 : 0.6 * Math.pow(0.5, a / 14); };
@@ -8526,7 +8546,7 @@ const pondSim = () => {
 // vom 1. März bis 30. September verboten; ein schonender Formschnitt ist ab Ende Juni erlaubt, wenn keine Vögel mehr brüten.
 // Eine Wildhecke wird nur im Winter ausgelichtet. Im Westen nimmt eine Hecke den Beeten abends Sonne, im Osten morgens,
 // im Süden den ganzen Tag; im Norden nur früh und spät im Sommer. Heckenbrüter und Beerenfresser kommen öfter als Gäste.
-const HEDGE = {
+const HEDGE = kat('HEDGE', {
   wild: { n: 'Wildhecke', h0: 0.8, rate: 0.5, max: 3.0, cut: 2.0, cutW: true, leaf: [105, 300], bloom: [110, 140], berry: [245, 320], winter: 0,
     t: 'Weißdorn, Hundsrose, Schlehe, Holunder und Hasel. Blüht im Frühjahr für Wildbienen, im Herbst hängen Beeren für Vögel. Wird nur im Winter ausgelichtet. Im Laub darunter überwintert gern ein Igel.' },
   hainbuche: { n: 'Hainbuchenhecke', h0: 0.8, rate: 0.45, max: 3.5, cut: 1.8, leaf: [110, 295], winter: 0.7,
@@ -8545,7 +8565,7 @@ const HEDGE = {
     t: 'Mediterraner Dauerblüher für sonnige Terrassenkanten (alle Pflanzenteile giftig).' },
   zypresse: { n: 'Zypressenhecke', h0: 1.0, rate: 0.5, max: 4.0, cut: 2.4, leaf: [1, 365], winter: 1,
     t: 'Hoher, schlanker Windschutz gegen die Tramontana, typisch für ligurische Hänge.' }
-};
+});
 HEDGE.tot = { n: 'Totholzhecke (Benjeshecke)', h0: 1.1, rate: 0, max: 1.1, cut: 1.1, leaf: [367, 367], winter: 1, tot: 1,
   t: 'Äste und Zweige zwischen zwei Reihen Pfählen. Igel, Zaunkönig, Kröten und Wildbienen finden darin sofort Platz. Sie sackt jedes Jahr ein Stück zusammen, dann legst du Äste nach.' };
 const HSIDE = { N: 'Norden', W: 'Westen', O: 'Osten', S: 'Süden' }, HNORM = { N: [0, -1], S: [0, 1], W: [-1, 0], O: [1, 0] };
@@ -8632,7 +8652,7 @@ const TACT_T = ['cut', 'thin', 'waterT', 'fleeceT', 'band', 'fall', 'rake', 'mum
 // Blattläuse an den Trieben im Frühjahr (Mehlige Apfelblattlaus, Schwarze Kirschenlaus, Pflaumenläuse). Ameisen melken sie und
 // vertreiben Marienkäfer und Florfliegen; ein Leimring am Stamm hält die Ameisen unten. Danach fressen Meisen, Marienkäfer und
 // Schwebfliegenlarven die Kolonien ab, im Juli wandern die Läuse ab. Anteil befallener Triebspitzen 0–1.
-const LAUSK = { apfel: 1, kirsche: 1, zwetschge: 0.8, birne: 0.6, olive: 0.3, feige: 0.2, zitrone: 0.6, kaki: 0.35, yuzu: 0.55, ume: 0.7 };
+const LAUSK = kat('LAUSK', { apfel: 1, kirsche: 1, zwetschge: 0.8, birne: 0.6, olive: 0.3, feige: 0.2, zitrone: 0.6, kaki: 0.35, yuzu: 0.55, ume: 0.7 });
 const leimOnEv = (ev, pev, d) => ev.some((e) => e.t === 'leim' && e.d <= d) || (pev || []).some((e) => e.t === 'leim' && e.d >= 270);
 // Vogelfraß an Kirschen (41-schaeden.js): Netz über die Krone ab dem Färben der Früchte, Vogelscheuche in der Nähe
 const netTOn = (ev, d) => ev.some((e) => e.t === 'netT' && e.d <= d);
@@ -9029,7 +9049,7 @@ const treeCan = (t, tr, o, d) => {
 // Bienen, Eichelhäher, Specht und Eichhörnchen. Walnuss hemmt Tomaten und Verwandte über den Wurzeln.
 // rate: Zuwachs in m je Jahr, max: Endhöhe, breit: Kronenradius je Meter Höhe, stamm: Anteil des Stamms, dicht: wie viel Licht die Krone nimmt,
 // laub: Tage von Austrieb und Laubfall (ohne = immergrün), streu: 1 rottet gut, 0 rottet langsam. Zuwachs und Dichte sind geschätzt (docs/modell.md).
-const WALD = {
+const WALD = kat('WALD', {
   linde: { n: 'Linde', rate: 0.35, max: 25, breit: 0.29, stamm: 0.28, dicht: 1, wurzel: 1.1, laub: [112, 296], streu: 1, bluete: [168, 188], farbe: 'blattgruen', herbst: 'ocker', t: 'Blüht im Juni und Juli, dann summt der ganze Baum. Ihr Laub gibt guten Kompost.' },
   birke: { n: 'Birke', rate: 0.6, max: 20, breit: 0.2, stamm: 0.3, dicht: 0.75, wurzel: 1.35, laub: [100, 290], streu: 1, rinde: 'papier', farbe: 'maigruen', herbst: 'ocker', t: 'Wächst schnell und lässt viel Licht durch. Ihre flachen Wurzeln trinken den Beeten das Wasser weg.' },
   eiche: { n: 'Eiche', rate: 0.35, max: 30, breit: 0.34, stamm: 0.26, dicht: 1, wurzel: 0.9, laub: [122, 312], streu: 0, farbe: 'waldgruen', herbst: 'bronze', nuss: 1, t: 'Ein Baum für Generationen. Eichelhäher und Eichhörnchen kommen wegen der Eicheln. Das Laub rottet langsam.' },
@@ -9039,9 +9059,9 @@ const WALD = {
   pinie: { n: 'Pinie', rate: 0.4, max: 22, breit: 0.34, stamm: 0.6, dicht: 0.9, wurzel: 0.9, streu: 0, rinde: 'bronze', farbe: 'waldgruen', nuss: 1, t: 'Der Schirm sitzt hoch auf dem Stamm: Darunter bleibt Platz, und mittags ist es schattig. Die Nadeln rotten langsam.' },
   zypresse: { n: 'Zypresse', rate: 0.45, max: 18, breit: 0.085, stamm: 0.05, dicht: 1, wurzel: 0.6, streu: 0, farbe: 'waldgruen', t: 'Schlank und dunkel, braucht kaum Platz und wirft nur einen schmalen Schatten.' },
   steineiche: { n: 'Steineiche', rate: 0.25, max: 18, breit: 0.33, stamm: 0.25, dicht: 1, wurzel: 0.9, streu: 0, farbe: 'oliv', nuss: 1, t: 'Die immergrüne Eiche des Mittelmeers. Trockenheit macht ihr nichts, ihr Laub rottet langsam.' }
-};
+});
 const WALDMAX = 3, WALDH0 = 2.2, WALDFEST = 3; // höchstens so viele Bäume, Höhe beim Pflanzen (m), nach so vielen Jahren lässt er sich nicht mehr umsetzen
-const HEMMT = { T: 1, P: 1, I: 1, e: 1 }; // empfindlich gegen den Hemmstoff der Walnuss (Juglon)
+const HEMMT = kat('HEMMT', { T: 1, P: 1, I: 1, e: 1 }); // empfindlich gegen den Hemmstoff der Walnuss (Juglon)
 const waldListe = () => GARD.wald || [], waldById = (id) => waldListe().find((t) => t.id === id), waldArten = () => Object.keys(REG.wald || {}).filter((k) => WALD[k]);
 const waldName = (k) => ((REG.wald || {})[k] || {}).n || WALD[k].n;
 const waldAlt = (t, d) => Math.max(0, st.year - t.y + (Math.min(1, Math.max(0, (d - 110) / 90)) - (t.d > 200 ? 1 : 0))); // Jahrestriebe bis Tag d: Wuchs von Mai bis Juli
@@ -10047,7 +10067,7 @@ const lookOf = (c, d) => {
   return lk;
 };
 // E19: vereinfachte, aber biologisch stimmige Keim- & Jugendstadien (Monokotyle, Dikotyle, Knolle, Jungpflanze, Staude; offen überschreibbar je Kultur via p.bio / CROP[k].bio, E18)
-const PFL_BIO = { Z: 'monokot', L: 'monokot', n: 'monokot', c: 'stauden', P: 'knolle', R: 'stauden', t: 'stauden', s: 'stauden', m: 'stauden', a: 'stauden', r: 'stauden', o: 'stauden', p: 'stauden', T: 'jungpflanze', I: 'jungpflanze', U: 'jungpflanze', W: 'jungpflanze', Y: 'jungpflanze', b: 'jungpflanze', e: 'jungpflanze', h: 'stauden', u: 'stauden', j: 'stauden', q: 'stauden', l: 'monokot' };
+const PFL_BIO = kat('PFL_BIO', { Z: 'monokot', L: 'monokot', n: 'monokot', c: 'stauden', P: 'knolle', R: 'stauden', t: 'stauden', s: 'stauden', m: 'stauden', a: 'stauden', r: 'stauden', o: 'stauden', p: 'stauden', T: 'jungpflanze', I: 'jungpflanze', U: 'jungpflanze', W: 'jungpflanze', Y: 'jungpflanze', b: 'jungpflanze', e: 'jungpflanze', h: 'stauden', u: 'stauden', j: 'stauden', q: 'stauden', l: 'monokot' });
 const BIO_AN = !!(STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].moellardStil);
 const lookOf0 = (c, d) => {
   const p = phaseOf(c, d); if (!p) return null;
@@ -10087,7 +10107,7 @@ const lookOf0 = (c, d) => {
 const HF = HF0;
 const heightOf = (lk) => (lk ? (HF[lk.k] || 0.18) * lk.sc : 0);
 // zusätzliche Formen: Kürbis, Erdbeere, Lauch
-const SH2 = {
+const SH2 = kat('SH2', {
   Q: (o) => {
     const m = mk();
     m.S('stem', 'M0 -1C-8 -3 -18 -2 -31 1', 2); m.S('stem', 'M0 -1C8 -2 17 0 30 2', 2); m.S('stem', 'M0 -1C-3 -6 -8 -9 -14 -11', 1.6);
@@ -10109,9 +10129,9 @@ const SH2 = {
     m.S('leek', 'M-0.5 -12C-3 -19 -8 -25 -14 -29', 3); m.S('leek2', 'M0.5 -12C3 -20 7 -26 12 -31', 3); m.S('leek', 'M0 -13C-1 -21 -3 -28 -5 -35', 2.8); m.S('leek2', 'M0 -13C1 -20 3 -25 7 -28', 2.6);
     return m.s;
   }
-};
+});
 // Runde 12: Gurke am Rankgitter, Zucchini, Radieschen, Spinat, Petersilie, Dill
-const SH3 = {
+const SH3 = kat('SH3', {
   U: (o) => {
     const m = mk();
     m.S('net', 'M-14 0V-78M14 0V-78', 1.2); for (let y = -10; y > -78; y -= 11) m.S('net', 'M-14 ' + y + 'H14', 0.5); m.S('net', 'M-14 -4L14 -40M14 -4L-14 -40M-14 -40L14 -76M14 -40L-14 -76', 0.5);
@@ -10139,9 +10159,9 @@ const SH3 = {
     if (o.fl) [[0, -h], [-8, -h * 0.85], [7, -h * 0.9]].forEach(([x, y], i) => { for (let q = 0; q < 7; q++) { const e = pol(-160 + q * 23, i ? 4 : 6); m.S('stem', 'M' + P(x, y + 2) + 'l' + P(e[0], e[1] * 0.6), 0.4); m.F(o.sd ? 'dillS' : 'dillF', circ(x + e[0], y + 2 + e[1] * 0.6, 1)); } });
     return m.s;
   }
-};
+});
 // Phase 3, Dezember 2026: Mangold, Erbse, Rote Bete, Paprika, Schnittlauch, Thymian, Salbei, Pfefferminze
-const SH4 = {
+const SH4 = kat('SH4', {
   A: () => { const m = mk(); [[-125, 20], [-105, 24], [-88, 26], [-70, 23], [-52, 19], [-140, 15], [-38, 15]].forEach(([a, l], i) => { const e = pol(a, l * 0.45); m.S('chard', 'M0 0L' + P(e[0], e[1]), 1.6); m.F(i % 2 ? 'leaf2' : 'chardL', leafD(e[0], e[1], a, l * 0.6, 7)); }); return m.s; },
   H: (o) => {
     const m = mk(); [[-9, -56], [-2, -60], [7, -54], [12, -46]].forEach(([x, y], i) => m.S('twig', 'M' + P(x * 0.4, 2) + 'L' + P(x, y) + 'M' + P(x * 0.7, y * 0.6) + 'l' + P(i % 2 ? 5 : -5, -6), 0.8));
@@ -10162,9 +10182,9 @@ const SH4 = {
   t: (o) => { const m = mk(); for (let q = 0; q < 16; q++) { const a = -170 + q * 10.6, e = pol(a, 9 + (q % 3) * 2); m.S('thymeS', 'M0 0L' + P(e[0], e[1] * 0.8), 0.6); m.F(q % 2 ? 'thyme' : 'thyme2', ell(e[0], e[1] * 0.8, 1.6, 1)); } if (o.fl) for (let q = 0; q < 9; q++) { const e = pol(-160 + q * 17, 11); m.F('thymeF', circ(e[0], e[1] * 0.8 - 1, 1.2)); } return m.s; },
   s: (o) => { const m = mk(); [[-150, 12], [-125, 14], [-100, 15], [-80, 15], [-55, 14], [-30, 12], [-115, 9], [-65, 9]].forEach(([a, l], i) => { const e = pol(a, 5); m.S('thymeS', 'M0 0L' + P(e[0], e[1]), 0.9); m.F(i % 2 ? 'sage' : 'sage2', leafD(e[0], e[1], a, l, 4.2)); }); if (o.fl) [[-4, -18], [3, -20]].forEach(([x, y]) => { m.S('thymeS', 'M' + P(x, y + 6) + 'L' + P(x, y - 6), 0.8); for (let q = 0; q < 5; q++) m.F('sageF', ell(x + (q % 2 ? 1.2 : -1.2), y - 5 + q * 2.4, 1.5, 1)); }); return m.s; },
   m: (o) => { const m = mk(); [[-8, 26], [-2, 30], [5, 27], [10, 22]].forEach(([x, h], j) => { m.S('mintS', 'M' + P(x * 0.5, 0) + 'L' + P(x, -h), 1); for (let y = -5; y > -h; y -= 6) [-1, 1].forEach((sd) => m.F(j % 2 ? 'mint' : 'mint2', leafD(x + sd * 1, y, sd > 0 ? -25 : -155, 6, 3.6))); if (o.fl) for (let q = 0; q < 4; q++) m.F('mintF', ell(x, -h - 1 - q * 1.6, 1.3, 1)); }); return m.s; }
-};
+});
 Object.assign(SH3, SH4);
-const TOP4 = {
+const TOP4 = kat('TOP4', {
   A: () => { const m = mk(); for (let q = 0; q < 7; q++) { const a = q * 51, e = pol(a, 6); m.S('chard', 'M0 0L' + P(e[0], e[1]), 1.6); m.F(q % 2 ? 'leaf2' : 'chardL', leafD(e[0], e[1], a, 13, 7)); } return m.s; },
   H: (o) => { const m = mk(); m.S('twig', 'M-18 0H18M-14 -4L14 4', 1); for (let q = 0; q < 6; q++) { const x = -15 + q * 6; m.L(q % 2 ? 'leaf' : 'leaf3', x, (q % 2 ? 3 : -3), q % 2 ? 60 : -60, 5, 3.4); } if (o.pd) [[-8, 4], [6, -3]].forEach(([x, y]) => m.L('peaPod', x, y, 20, 7, 2)); return m.s; },
   V: () => { const m = mk(); for (let q = 0; q < 6; q++) { const a = q * 60 + 15; m.F(q % 2 ? 'leaf2' : 'beetL', leafD(0, 0, a, 12, 5.5)); } m.F('beet', circ(0, 0, 3)); return m.s; },
@@ -10173,20 +10193,20 @@ const TOP4 = {
   t: (o) => { const m = mk(); m.F('thyme2', circ(0, 0, 10)); for (let q = 0; q < 14; q++) { const e = pol(q * 26, 3 + (q % 4) * 2); m.F('thyme', ell(e[0], e[1], 1.6, 1.1)); } if (o.fl) for (let q = 0; q < 8; q++) { const e = pol(q * 45 + 20, 6); m.F('thymeF', circ(e[0], e[1], 1.3)); } return m.s; },
   s: (o) => { const m = mk(); for (let q = 0; q < 8; q++) m.F(q % 2 ? 'sage' : 'sage2', leafD(0, 0, q * 45 + 10, 12, 4.5)); if (o.fl) [[-4, 3], [5, -2]].forEach(([x, y]) => m.F('sageF', circ(x, y, 2.2))); return m.s; },
   m: (o) => { const m = mk(); for (let q = 0; q < 10; q++) { const a = q * 36, e = pol(a, 7 + (q % 2) * 3); m.F(q % 2 ? 'mint' : 'mint2', leafD(e[0] * 0.4, e[1] * 0.4, a, 7, 4)); } if (o.fl) [[-3, -2], [4, 3]].forEach(([x, y]) => m.F('mintF', circ(x, y, 1.8))); return m.s; }
-};
-const TOP3 = {
+});
+const TOP3 = kat('TOP3', {
   U: (o) => { const m = mk(); m.S('net', 'M-22 0H22', 1.6); for (let q = 0; q < 7; q++) { const x = -18 + q * 6, sd = q % 2 ? 1 : -1; m.L(q % 2 ? 'leaf' : 'leaf2', x, 0, sd * 90 + (q - 3) * 6, 10, 8); } if (o.fl) [[-10, 4], [8, -4]].forEach(([x, y]) => m.F('flower', petals(x, y, 2.6, 5))); if (o.fr) [[-4, 6], [12, 5]].forEach(([x, y]) => m.F('cuke', ell(x, y, 1.8, 4.5))); return m.s; },
   Y: (o) => { const m = mk(); for (let q = 0; q < 8; q++) { const a = q * 45 + 10, e = pol(a, 16); m.S('stem', 'M0 0L' + P(e[0], e[1]), 1.4); m.L(q % 2 ? 'leaf' : 'leaf2', e[0] * 0.6, e[1] * 0.6, a, 17, 12); } if (o.fl) m.F('flower', petals(0, 0, 4, 5)); if (o.fr) [[-8, 9, 120], [10, -6, -40]].forEach(([x, y, a]) => m.L('zucc', x, y, a, 14, 3)); return m.s; },
   D: () => { const m = mk(); for (let q = 0; q < 5; q++) m.L(q % 2 ? 'leaf' : 'leaf2', 0, 0, q * 72, 10, 4.5); m.F('radish', circ(0, 0, 2.4)); return m.s; },
   N: () => { const m = mk(); for (let q = 0; q < 9; q++) m.F(q % 2 ? 'spin' : 'spin2', leafD(0, 0, q * 40, q % 3 ? 13 : 10, 5.5)); return m.s; },
   J: () => { const m = mk(); for (let q = 0; q < 7; q++) { const a = q * 51, e = pol(a, 12); m.S('stem', 'M0 0L' + P(e[0], e[1]), 0.8); m.F(q % 2 ? 'leaf' : 'leaf2', petals(e[0], e[1], 4, 5)); const f = pol(a, 7); m.F('leaf3', petals(f[0], f[1], 2.6, 5)); } return m.s; },
   X: (o) => { const m = mk(); for (let q = 0; q < 10; q++) { const e = pol(q * 36, 11); m.S('dill', 'M0 0L' + P(e[0], e[1]), 0.6); } if (o.fl) [[0, 0], [-6, 5], [6, -4]].forEach(([x, y]) => { for (let q = 0; q < 7; q++) { const e = pol(q * 51, 3); m.F(o.sd ? 'dillS' : 'dillF', circ(x + e[0], y + e[1], 1)); } }); return m.s; }
-};
+});
 const PAL2 = Object.assign({}, PAL, PFLC.pal2);
-const SHAPES = {
+const SHAPES = kat('SHAPES', {
   T: (o) => B.T(o), b: () => B.b(), M: () => B.M(), B: () => B.B(), B2: () => B.B2({}), B2p: () => B.B2({ pods: true }), K: () => B.K(), C: () => B.C(), Z: () => B.Z(), S: () => B.S(), E: () => B.S(), F: () => B.S(), G: () => B.G(),
   P: (o) => { const s = B.P(); return o.fl ? s : s.filter((q) => q.r !== 'flowerW'); }, Q: (o) => SH2.Q(o), R: (o) => SH2.R(o), L: () => SH2.L()
-};
+});
 Object.assign(SHAPES, SH3, SHDAUER, SHMAIS, {
   // E19: Biologische Keim- und Jugendstadien (ohne weiße Kante, kräftige Siebdruck-Silhouetten)
   keimD: () => { const m = mk(); m.S('stem', 'M0 0C-1 -6 0 -10 0 -13', 1.8); m.L('shoot', 0, -12, -148, 8.5, 4.4); m.L('leaf3', 0, -12, -32, 8.5, 4.4); return m.s; },
@@ -10210,7 +10230,7 @@ Object.assign(SHAPES, SH3, SHDAUER, SHMAIS, {
   g: () => { const m = mk(); [[-142, 16, 6.2], [-115, 20, 6.6], [-88, 21, 6.2], [-62, 19, 6.4], [-36, 15, 6]].forEach(([a, l, w], j) => m.L(j % 2 ? 'spin' : 'spin2', 0, -2, a, l, w)); return m.s; },
 });
 // Draufsicht-Formen
-const TOPV = {
+const TOPV = kat('TOPV', {
   T: (o) => { const m = mk(); for (let i = 0; i < 7; i++) { const a = i * 51 + 10, L = 24 - (i % 3) * 3, e = pol(a, L); m.S('stem', 'M0 0L' + P(e[0], e[1]), 1.2); [0.36, 0.64, 0.9].forEach((f, q) => { const p = pol(a, L * f); m.L(q % 2 ? 'leaf2' : 'leaf', p[0], p[1], a - 60, 6.5, 2.8); m.L('leaf', p[0], p[1], a + 60, 6.5, 2.8); }); m.L('leaf2', e[0], e[1], a, 7, 3); }
     if (o.fruit !== 'none') [[9, 5], [12, 8], [7, 10], [-10, -6], [-13, -3]].forEach(([x, y]) => m.F(o.fruit === 'red' ? 'fruit' : 'fruitG', circ(x, y, 2.6)));
     m.F('flower', petals(-6, 12, 2.4, 5)); m.F('flower', petals(10, -9, 2.4, 5)); m.F('leaf3', circ(0, 0, 3)); return m.s; },
@@ -10232,7 +10252,7 @@ const TOPV = {
   keimM: () => { const m = mk(); m.S('shoot', 'M-5 0L5 0', 2.4); return m.s; },
   jungM: () => { const m = mk(); [0, 120, 240].forEach((a, i) => { const e = pol(a, 10); m.S(i ? 'leaf' : 'shoot', 'M0 0L' + P(e[0], e[1]), 2.2); }); return m.s; },
   jungK: () => { const m = mk(); [0, 90, 180, 270].forEach((a, i) => m.L(i % 2 ? 'leaf' : 'leaf2', 0, 0, a, 9.5, 5.2)); m.F('shoot', circ(0, 0, 2.4)); return m.s; },
-};
+});
 Object.assign(TOPV, TOP3, TOP4, TOPDAUER, TOPMAIS);
 TOPV.E = TOPV.S; TOPV.F = TOPV.S; TOPV.B2p = () => TOPV.B2({ pods: true });
 TOPV.Sb = () => { const s = TOPV.S().slice(); const m = mk(); [[-3, -2], [3, -1], [0, 3]].forEach(([x, y]) => m.F('flower', petals(x, y, 2.6, 5))); return s.concat(m.s); };
@@ -10253,12 +10273,12 @@ const VBH = [-20, -64, 40, 68], VBU = [-24, -82, 48, 88], VBY = [-34, -32, 68, 3
 SHAPES.W = (o) => { const m = mk(); m.s = SHAPES.Q({ fl: false, fr: '' }).slice(); if (o.fl) [[-6, -12], [15, -9]].forEach(([x, y]) => m.F('flower', petals(x, y, 3, 5))); if (o.fr) [[-13, 0], [12, 1]].forEach(([x, y]) => { m.F('melone', ell(x, y - 1, 5.4, 4.8)); m.S('leaf3', 'M' + P(x - 2, y - 5) + 'q-1.6 4 0 8M' + P(x + 2, y - 5) + 'q1.6 4 0 8', 0.6); }); return m.s; };
 TOPV.W = (o) => { const m = mk(); m.s = TOPV.Q({ fl: false, fr: '' }).slice(); if (o.fr) [[-10, 7], [9, -8]].forEach(([x, y]) => m.F('melone', circ(x, y, 5))); return m.s; };
 // Kletternd an der Rankhilfe des Beets (28e-ranken.js): die Ranke der Gurke ohne ihr eigenes Netz, mit den Früchten der Kultur
-const KFRUCHT = {
+const KFRUCHT = kat('KFRUCHT', {
   U: null,
   B: (m) => [[6, -20], [-7, -33], [5, -45], [-5, -57], [7, -64]].forEach(([x, y]) => { m.S('pod', 'M' + P(x, y) + 'q1.5 6 0 11', 2); m.S('pod', 'M' + P(x + 2.5, y + 1) + 'q1 5 0.5 9', 1.8); }),
   Y: (m) => [[6, -26], [-7, -44], [5, -58]].forEach(([x, y]) => { m.S('zucc', 'M' + P(x, y) + 'q3 9 -1 17', 2.6); m.F('zucc', ell(x - 0.6, y + 18, 2.6, 3.2)); }),
   W: (m) => [[6, -20], [-7, -38], [5, -53]].forEach(([x, y]) => { m.S('stem', 'M' + P(x, y - 6) + 'v3', 0.9); m.F('melone', ell(x, y, 4.4, 4.6)); m.S('net', 'M' + P(x - 4, y - 2) + 'q4 9 8 0', 0.6); })
-};
+});
 Object.entries(KFRUCHT).forEach(([k, f]) => {
   const ohneNetz = (l) => l.filter((q) => q.r !== 'net');
   SHAPES[k + 'k'] = (o) => { const m = mk(); m.s = ohneNetz(SHAPES.U({ fl: o.fl && k !== 'B', fr: f ? 0 : o.fr })); if (f && o.fl && k === 'B') [[-6, -30], [6, -46], [-5, -64]].forEach(([x, y]) => m.F('flowerW', petals(x, y, 2, 4))); if (f && o.fr) f(m); return m.s; };
@@ -10443,7 +10463,7 @@ const kompostModell = (G, art) => {
 // ---------- Baumkronen je Art (Katalog KRONE, OBST[k].krone) ----------
 // Statt vieler Kugeln ein facettierter Körper mit klarem Umriss. „huelle“: ein Körper um die ganze Krone; er folgt den Leitästen, ein Schnitt
 // auf einer Seite ist also zu sehen. „polster“: je Ast ein Laubpolster (Olive, Ume, Feige). profil: [Höhe 0–1, Breite 0–1] von unten nach oben.
-const KRONE = {
+const KRONE = kat('KRONE', {
   rund: { art: 'huelle', profil: [[0, 0.42], [0.2, 0.86], [0.45, 1], [0.72, 0.8], [0.92, 0.42]], lappen: 5, tiefe: 0.09 }, // Apfel: breit und rund
   kegel: { art: 'huelle', profil: [[0, 0.55], [0.12, 0.95], [0.34, 0.86], [0.62, 0.54], [0.86, 0.24]], lappen: 4, tiefe: 0.06, breit: 0.86, hoch: 0.25 }, // Birne: schmal und spitz
   oval: { art: 'huelle', profil: [[0, 0.3], [0.2, 0.74], [0.5, 1], [0.78, 0.82], [0.94, 0.4]], lappen: 4, tiefe: 0.07, breit: 0.9, hoch: 0.12 }, // Zwetschge
@@ -10454,7 +10474,7 @@ const KRONE = {
   wolken: { art: 'polster', orte: [[0.92, 1.15], [0.5, 0.8]], flach: 0.72, profil: [[0, 0.62], [0.22, 0.98], [0.52, 1], [0.82, 0.66]] }, // Olive: lockere, silbrige Polster
   etagen: { art: 'polster', orte: [[0.96, 1.25], [0.52, 0.95]], flach: 0.4, profil: [[0, 0.85], [0.3, 1], [0.7, 0.78]] }, // Ume: flache Etagen
   schalen: { art: 'polster', orte: [[0.95, 1.35]], flach: 0.62, profil: [[0, 0.9], [0.25, 1], [0.6, 0.86], [0.88, 0.5]] } // Feige: wenige breite Schirme
-};
+});
 const kroneRnd = (s) => () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
 // Körper aus Ringen: breite(φ) = Radius nach Richtung, unten/oben = Höhen. Liefert Geometrie (Maßstab 1, zwei Gruppen: Seite, Licht) und Punkte für Blüten und Früchte.
 const kroneKoerper = (F, breite, yb, yt, rnd, N) => {
@@ -12937,7 +12957,7 @@ const ballT = KPAR ? kTex(80, 60, (g) => kIgelBall(g, TIERC)) : hiTex(80, 60, (g
 // Merkmale: cap Kappe, bib Kehlfleck, dot Wangenfleck, mask Gesicht um den Schnabel, bar/bar2 Flügelbinden, spots Sprenkel,
 // eye Augenstreif, neck Halsfleck, nape Nackenfleck, vent Unterschwanz, bk Schnabelform (dick, lang), tl Schwanzlänge, leg Beinfarbe,
 // slim: große Arten mit schlankem Rumpf und kleinerem Kopf (sonst wirken sie wie aufgeblasene Singvögel)
-const BIRDX = {
+const BIRDX = kat('BIRDX', {
   amsel: { n: 'Amsel', w: 0.24 },
   rotk: { n: 'Rotkehlchen', w: 0.15, round: 1 },
   meise: { n: 'Kohlmeise', w: 0.14 },
@@ -12975,7 +12995,7 @@ const BIRDX = {
   hashibuto: { bk: 'lang', w: 0.46, slim: 1 },
   haeher: { bk: 'dick', tl: 1.15, w: 0.34 },
   tuerkent: { w: 0.3, tl: 1.25, slim: 1 }
-};
+});
 // Farben je Art aus dem Stil-Paket, dazu Name, Größe und Formmerkmale
 const BIRD = Object.fromEntries(Object.keys(BIRDX).map((k) => [k, Object.assign({}, GETC.voegel[k], BIRDX[k])]));
 const beakPts = (C, hx, hy, peck) => {
@@ -14062,7 +14082,7 @@ const animBoar = (t, dt) => {
 };
 // Zaun an den offenen Seiten, im Norden steht Haus oder Mauer. Wildschwein: Kastanienpfosten mit drei Drähten, der unterste dicht am Boden.
 // Kaninchen: niedriges, engmaschiges Drahtgeflecht. Makaken: hohe Pfosten mit fünf Stromlitzen und gelben Isolatoren.
-const ZAUNART = { cinghiale: { h: 0.95, d: [0.12, 0.42, 0.78] }, kaninchen: { h: 0.62, d: [0.05, 0.6], netz: true }, saru: { h: 1.35, d: [0.15, 0.4, 0.68, 0.98, 1.28], iso: true } };
+const ZAUNART = kat('ZAUNART', { cinghiale: { h: 0.95, d: [0.12, 0.42, 0.78] }, kaninchen: { h: 0.62, d: [0.05, 0.6], netz: true }, saru: { h: 1.35, d: [0.15, 0.4, 0.68, 0.98, 1.28], iso: true } });
 const zaunNetz = (L, h) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(L, h), zaunNetzM), uv = m.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * L / 0.24, uv.getY(i) * h / 0.24); return m; };
 const zaunNetzM = new THREE.MeshBasicMaterial({ map: (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); g.strokeStyle = STYLE.topf.schiefer; g.lineWidth = 3; for (let i = 0; i <= 64; i += 16) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 64); g.moveTo(0, i); g.lineTo(64, i); g.stroke(); } const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; })(), transparent: true, side: THREE.DoubleSide, depthWrite: false });
 const zaunG = new THREE.Group(); scene.add(zaunG); let zaunK = '';
@@ -17211,7 +17231,7 @@ const czTreeLine = (t) => {
 // ---------- Gießen fragen, wenn es zum ersten Mal trocken ist ----------
 const czNewDay = (d) => { czMoments(d); czWishDay(d); czWaterNew(d); };
 // ---------- Schöne Momente: gute Nachrichten aus dem Modell; Vorspulen hält dafür nicht an, sondern erzählt sie danach ----------
-const MOMBLOOM = Object.assign({ T: 'Die Tomaten blühen.', R: 'Die Erdbeeren blühen.', Q: 'Der Kürbis blüht.', U: 'Die Gurken blühen.', Y: 'Die Zucchini blühen.', W: 'Die Melone blüht.', X: 'Der Dill blüht gelb.', P: 'Die Kartoffeln blühen.', c: 'Der Schnittlauch blüht lila, die Hummeln kommen.', t: 'Der Thymian blüht.', s: 'Der Salbei blüht blau.', m: 'Die Minze blüht.', u: 'Der Topinambur blüht wie kleine Sonnenblumen.', j: 'Die Johannisbeeren blühen, die ersten Bienen sind da.', q: 'Die Himbeeren blühen.', l: 'Der Mais schiebt seine Fahnen.' }, (typeof REG !== 'undefined' && REG.bloomMsg) || {});
+const MOMBLOOM = kat('MOMBLOOM', Object.assign({ T: 'Die Tomaten blühen.', R: 'Die Erdbeeren blühen.', Q: 'Der Kürbis blüht.', U: 'Die Gurken blühen.', Y: 'Die Zucchini blühen.', W: 'Die Melone blüht.', X: 'Der Dill blüht gelb.', P: 'Die Kartoffeln blühen.', c: 'Der Schnittlauch blüht lila, die Hummeln kommen.', t: 'Der Thymian blüht.', s: 'Der Salbei blüht blau.', m: 'Die Minze blüht.', u: 'Der Topinambur blüht wie kleine Sonnenblumen.', j: 'Die Johannisbeeren blühen, die ersten Bienen sind da.', q: 'Die Himbeeren blühen.', l: 'Der Mais schiebt seine Fahnen.' }, (typeof REG !== 'undefined' && REG.bloomMsg) || {}));
 let momD = -1;
 const momentsOf = (d) => {
   const out = [], seen = new Set();
@@ -17450,7 +17470,7 @@ ACT.czRund = () => {
 };
 const rgTick = () => { if (rgQ.length && !FIG.path.length && !FIG.act && !FIG.queue && isCozy()) figDo(...rgQ.shift()); };
 // ---------- Wunschgemüse: drei Wünsche fürs Jahr, Erinnerung zur Säzeit, Feier bei der ersten Ernte ----------
-const WISHK = ['T', 'S', 'C', 'K', 'B', 'P', 'Q', 'Z', 'L', 'E', 'F', 'b', 'U', 'Y', 'D', 'N', 'A', 'H', 'V', 'I'];
+const WISHK = kat('WISHK', ['T', 'S', 'C', 'K', 'B', 'P', 'Q', 'Z', 'L', 'E', 'F', 'b', 'U', 'Y', 'D', 'N', 'A', 'H', 'V', 'I']);
 const wishOn = () => st.wish && st.wish.y === st.year ? st.wish : null;
 const wPlanned = (k) => cells.some((c) => c.plan.some((p) => p.k === k));
 // noch zu säen: gewünscht, nicht im Plan und die Säzeit läuft
@@ -18893,7 +18913,7 @@ ACT.darst = () => modal(darstHtml(), (el) => {
 // Freigeschaltet über das gemeinsame Profil-System (12c-frei.js, isFrei('deko:<k>')).
 // Alle Objekte sind mattes Low-Poly-3D im Siebdruck-Stil und liegen in GARD.deko = [{ id, k, x, z, r }].
 const DEKO_MAX = 12;
-const DEKO_KAT = {
+const DEKO_KAT = kat('DEKO_KAT', {
   plastikstuhl: {
     n: 'Plastikstuhl', desc: 'Der treue Gartenklassiker für die kurze Pause in der Sonne.',
     unlock: 'deko:plastikstuhl', r: 0.42, s: 1, bau: 'klappstuhl',
@@ -18976,7 +18996,7 @@ const DEKO_KAT = {
       jp: { n: 'Keramik-Kübel', c: TOPF.holz, c2: TOPF.dunkelholz }
     }
   }
-};
+});
 const dekoVar = (k) => {
   const def = DEKO_KAT[k]; if (!def) return null;
   const regOverride = typeof REG !== 'undefined' && REG && REG.deko && REG.deko[k];
@@ -20514,9 +20534,9 @@ const GOALS = (typeof REG !== 'undefined' && Array.isArray(REG.goals) && REG.goa
 GOALS.push(['bunt', 'Bunter Korb', 'Zehn verschiedene Sorten Ernte in einem Jahr gesammelt', 'garten'], ['besser', 'Besser als letztes Jahr', 'In einem Jahr mehr geerntet als im Jahr davor', 'garten'], ['jahr4', 'Alter Hase', 'Drei ganze Gartenjahre abgeschlossen', 'garten']);
 const goal = (id) => { if (st.goals[id]) return; const g = GOALS.find((x) => x[0] === id); if (!g) return; st.goals[id] = [st.year, Math.floor(st.day)]; toast('Ziel erreicht: ' + g[1] + (Object.keys(HATGOAL).some((h) => HATGOAL[h] === id) ? ' · neuer Hut für die Figur' : '')); save(); };
 // Samentüten: jede Kultur, deren Ernte einmal begonnen hat
-const SEEDNOTE = { W: 'Samen reifer Früchte waschen und trocknen', U: 'Samen aus überreifen gelben Gurken; F1-Sorten fallen nicht echt', Y: 'kreuzt sich mit Kürbis: Samen besser kaufen', D: 'einige Pflanzen blühen lassen, Schoten trocknen', N: 'Spinat ist zweihäusig: mehrere Pflanzen blühen lassen', J: 'blüht erst im zweiten Jahr', X: 'Dolden trocknen, Samen ausschütteln', T: 'Samen aus reifen Früchten, gären lassen, trocknen', B: 'Hülsen an der Pflanze trocknen lassen', M: 'Samen sammeln, wenn sie braun sind', G: 'Phacelia sät sich gern selbst aus', S: 'einige Pflanzen schossen lassen', b: 'Blütenstände trocknen', Q: 'Kerne waschen und trocknen', Z: 'Steckzwiebeln besser kaufen', R: 'Ausläufer bewurzeln statt Samen', L: 'Lauch blüht im zweiten Jahr', K: 'zweijährig, Samen erst im Folgejahr', C: 'zweijährig, Samen erst im Folgejahr', P: 'Pflanzkartoffeln aufheben', E: 'einige Pflanzen blühen lassen', F: 'sät sich gern selbst aus' , A: 'zweijährig: blüht und trägt Samen erst im zweiten Jahr', H: 'einige Hülsen am Strauch trocknen lassen', V: 'zweijährig: Samen erst im zweiten Jahr', I: 'Samen aus reifen roten Früchten, nicht von F1-Sorten', c: 'Samen nach der Blüte; leichter: Horst teilen', t: 'Stecklinge oder Teilung', s: 'Stecklinge im Frühsommer', m: 'Ausläufer abstechen und einpflanzen', h: 'alten Stock im Herbst teilen: jedes Stück mit einer Knospe', u: 'eine Knolle zurücklegen und im Frühjahr stecken', j: 'einjährige Triebe im Herbst als Steckhölzer schneiden', q: 'Ausläufer im Herbst abstechen', l: 'einen Kolben am Stängel trocknen lassen; F1-Sorten fallen nicht echt' };
+const SEEDNOTE = kat('SEEDNOTE', { W: 'Samen reifer Früchte waschen und trocknen', U: 'Samen aus überreifen gelben Gurken; F1-Sorten fallen nicht echt', Y: 'kreuzt sich mit Kürbis: Samen besser kaufen', D: 'einige Pflanzen blühen lassen, Schoten trocknen', N: 'Spinat ist zweihäusig: mehrere Pflanzen blühen lassen', J: 'blüht erst im zweiten Jahr', X: 'Dolden trocknen, Samen ausschütteln', T: 'Samen aus reifen Früchten, gären lassen, trocknen', B: 'Hülsen an der Pflanze trocknen lassen', M: 'Samen sammeln, wenn sie braun sind', G: 'Phacelia sät sich gern selbst aus', S: 'einige Pflanzen schossen lassen', b: 'Blütenstände trocknen', Q: 'Kerne waschen und trocknen', Z: 'Steckzwiebeln besser kaufen', R: 'Ausläufer bewurzeln statt Samen', L: 'Lauch blüht im zweiten Jahr', K: 'zweijährig, Samen erst im Folgejahr', C: 'zweijährig, Samen erst im Folgejahr', P: 'Pflanzkartoffeln aufheben', E: 'einige Pflanzen blühen lassen', F: 'sät sich gern selbst aus' , A: 'zweijährig: blüht und trägt Samen erst im zweiten Jahr', H: 'einige Hülsen am Strauch trocknen lassen', V: 'zweijährig: Samen erst im zweiten Jahr', I: 'Samen aus reifen roten Früchten, nicht von F1-Sorten', c: 'Samen nach der Blüte; leichter: Horst teilen', t: 'Stecklinge oder Teilung', s: 'Stecklinge im Frühsommer', m: 'Ausläufer abstechen und einpflanzen', h: 'alten Stock im Herbst teilen: jedes Stück mit einer Knospe', u: 'eine Knolle zurücklegen und im Frühjahr stecken', j: 'einjährige Triebe im Herbst als Steckhölzer schneiden', q: 'Ausläufer im Herbst abstechen', l: 'einen Kolben am Stängel trocknen lassen; F1-Sorten fallen nicht echt' });
 // Pfefferminze wuchert: Ihre Ausläufer erobern jedes Jahr ein freies Nachbarfeld im Beet (ohne Wurzelsperre)
-const WUCHERT = { m: 'Die Minze', u: 'Der Topinambur', q: 'Die Himbeere' };
+const WUCHERT = kat('WUCHERT', { m: 'Die Minze', u: 'Der Topinambur', q: 'Die Himbeere' });
 const mintSpread = (y) => {
   const von = [];
   const add = [];
@@ -20719,7 +20739,7 @@ updVogel();
 // ---------- Gartenbuch: Steckbriefe (Etappe F7, R2-3.1) ----------
 // l = botanischer Name, h = Herkunft, t = Wissenswertes. Namen und Herkunft nach den Artikeln der deutschen Wikipedia (22.12.2026), Pflegehinweise aus der Gartenpraxis.
 // Zahlen, die im Spiel rechnen (Saatfenster, Licht, Wasser), kommen nicht von hier, sondern aus dem Modell.
-const PFLBUCH = {
+const PFLBUCH = kat('PFLBUCH', {
   T: { l: 'Solanum lycopersicum', h: 'Mittel- und Südamerika', t: 'Kam im 16. Jahrhundert nach Europa und galt lange als Zierpflanze. Die Blüten bestäuben sich selbst, Hummeln helfen durch Rütteln nach. Blätter und Stängel sind giftig.' },
   b: { l: 'Ocimum basilicum', h: 'Tropen Asiens und Afrikas', t: 'Keimt nur im Licht: Samen andrücken, nicht mit Erde bedecken. In kühlen Nächten stockt es. Wer die Triebspitzen erntet, bekommt eine buschige Pflanze.' },
   M: { l: 'Calendula officinalis', h: 'vermutlich Mittelmeerraum', t: 'Blüht bis zum Frost und sät sich selbst aus. Die Blütenblätter sind essbar und färben Reis und Butter gelb.' },
@@ -20776,7 +20796,7 @@ const PFLBUCH = {
   yuzu: { l: 'Citrus × junos', h: 'China', t: 'Verträgt mehr Kälte als die meisten Zitrusarten. Verwendet werden vor allem Schale und Saft. In Japan badet man zur Wintersonnenwende mit den Früchten.' },
   ume: { l: 'Prunus mume', h: 'China', t: 'Blüht schon im Spätwinter, oft bei Schnee. Die Früchte isst man nicht roh, sondern eingelegt oder als Sirup.' }, 
   l: { l: 'Zea mays convar. saccharata', h: 'Mexiko', t: 'Oben sitzen die männlichen Blüten, die Kolben sind die weiblichen. Jeder Faden führt zu einem Korn: Bleibt er unbestäubt, fehlt dort das Korn.' }
-};
+});
 const TIERBUCH = [
   ['Regenwurm', 'Zieht Laub in den Boden und verwandelt es in Krümel, die Wasser und Nährstoffe halten. Seine Gänge lüften die Erde. Unter Mulch fühlt er sich am wohlsten.'],
   ['Marienkäfer', 'Käfer und Larven fressen Blattläuse. Die graublauen Larven sehen ganz anders aus als die Käfer: nicht absammeln.'],
@@ -20972,7 +20992,7 @@ ACT.rot = () => {
   });
 };
 // ---------- Jahresrad ----------
-const wheel = $('#wheel'), ORDALL = ['T', 'U', 'b', 'J', 'X', 'M', 'B', 'K', 'D', 'E', 'C', 'Z', 'S', 'N', 'F', 'P', 'Q', 'Y', 'W', 'R', 'L', 'G', 'A', 'H', 'V', 'I', 'c', 't', 's', 'm', 'a', 'f', 'e', 'r', 'o', 'd', 'y', 'i', 'n', 'g', 'h', 'u', 'j', 'q', 'l'];
+const wheel = $('#wheel'), ORDALL = kat('ORDALL', ['T', 'U', 'b', 'J', 'X', 'M', 'B', 'K', 'D', 'E', 'C', 'Z', 'S', 'N', 'F', 'P', 'Q', 'Y', 'W', 'R', 'L', 'G', 'A', 'H', 'V', 'I', 'c', 't', 's', 'm', 'a', 'f', 'e', 'r', 'o', 'd', 'y', 'i', 'n', 'g', 'h', 'u', 'j', 'q', 'l']);
 const ang = (mf) => mf * 30 - 90;
 const evList = () => (st.lvl === 'garden' ? EVG : evOfBed(BEDS[st.bed]));
 const drawWheel = () => {
@@ -21470,7 +21490,7 @@ const rastAuto = (t) => {
   return rastStart(t, false);
 };
 // ---------- Spuren und Tiere (Bild) ----------
-const RASTDRAW = {
+const RASTDRAW = kat('RASTDRAW', {
   brot: (g, x, y) => { fE(g, x, y, 7, 4.5, SZRC.brot); fE(g, x, y - 1.2, 7, 2.6, SZRC.brotKruste); fE(g, x - 2, y, 1, 0.8, SZRC.brotKorn); fE(g, x + 2, y + 0.8, 1, 0.8, SZRC.brotKorn); },
   radi: (g, x, y) => { fE(g, x, y, 4.2, 3.6, SZRC.radi); fE(g, x + 3.8, y + 0.4, 2.2, 1.2, SZRC.radiWeiss); fL(g, SZRC.radiGruen, 1.4, [[x - 3.6, y - 1], [x - 7, y - 4]]); },
   brezel: (g, x, y) => { g.strokeStyle = SZRC.brezel; g.lineWidth = 2.2; g.beginPath(); g.ellipse(x, y, 5.2, 3.4, 0, 0, 7); g.stroke(); fL(g, SZRC.brezel, 2, [[x - 3, y + 1], [x + 3, y - 1]]); fE(g, x - 4, y - 2.4, 0.8, 0.6, SZRC.brezelSalz); fE(g, x + 3, y + 2.5, 0.8, 0.6, SZRC.brezelSalz); },
@@ -21483,7 +21503,7 @@ const RASTDRAW = {
   onigiri: (g, x, y) => { fP(g, '#f7f4ec', [[x, y - 8], [x + 7.2, y + 2.6], [x - 7.2, y + 2.6]]); fP(g, '#28312b', [[x - 3.2, y - 1.6], [x + 3.2, y - 1.6], [x + 4.2, y + 2.6], [x - 4.2, y + 2.6]]); },
   hoshigaki: (g, x, y) => { fE(g, x, y, 5.8, 4.2, '#c86022'); fE(g, x, y - 0.8, 4.8, 2.8, '#de7a32'); fL(g, '#f2e8dc', 0.9, [[x - 2.5, y - 0.2], [x + 2.5, y - 0.2]]); fL(g, '#4f3a2c', 1.2, [[x, y - 4], [x, y - 6.8]]); },
   ocha: (g, x, y) => { fE(g, x, y + 0.6, 5.8, 1.6, '#c8c0b2'); fP(g, '#6a5b4e', [[x - 4.6, y - 7.4], [x + 4.6, y - 7.4], [x + 3.6, y + 0.2], [x - 3.6, y + 0.2]]); fE(g, x, y - 7.2, 4.2, 1.2, '#8fa64a'); }
-};
+});
 const rastTraceTex = {};
 const rastTex = (kit) => rastTraceTex[kit] || (rastTraceTex[kit] = hiTex(56, 34, (g) => {
   const [dr, f1, f2] = kit.split('|');
@@ -21817,11 +21837,11 @@ const pluckKoto = (m, t, v, dec) => { // Koto-Anklang: heller Zupf mit minimalem
 const bellClassic = (m, t, v) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.value = mtof(m); env(g, t, 0.01, v, 2.8); o.connect(g); g.connect(MUSIN); o.start(t); o.stop(t + 3); };
 const bellMed = (m, t, v) => { const f = mtof(m); [1, 2].forEach((r, i) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.value = f * r; env(g, t, 0.008, v * (i ? 0.3 : 1), i ? 1.5 : 2.6); o.connect(g); g.connect(MUSIN); o.start(t); o.stop(t + 2.8); }); };
 const bellFurin = (m, t, v) => { const f = mtof(m); [1, 2.76].forEach((r, i) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.value = f * r; env(g, t, 0.004, v * (i ? 0.24 : 0.9), i ? 1.1 : 2.7); o.connect(g); g.connect(MUSIN); o.start(t); o.stop(t + 2.9); }); };
-const MUSV = {
+const MUSV = kat('MUSV', {
   classic: { pad: padTri, pluck: pluckClassic, bell: bellClassic, chord: 'triad' },
   med: { pad: padWarm, pluck: pluckMed, bell: bellMed, chord: 'triad' },
   jp: { pad: padWarm, pluck: pluckKoto, bell: bellFurin, chord: 'quartal' }
-};
+});
 // Wetter- & Tageszeit-Einfluss auf die Musik (Regen, Schnee, Wind/Sturm, Hitze, Frost, Abend/Nacht)
 const musEnv = () => {
   const rain = Math.max(0, Math.min(1, (typeof wxNow !== 'undefined' && wxNow.rain) || 0));
@@ -21905,7 +21925,7 @@ const noise = (t, dur, type, freq, q, v, a, out) => { // gefiltertes Rauschen mi
 };
 const tone = (t, f0, f1, dur, v, type, a) => { t = Math.max(t, AC.currentTime); const o = AC.createOscillator(), g = AC.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f0, t); if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + dur * 0.8); env(g, t, a || 0.01, v, dur); o.connect(g); g.connect(AMB); o.start(t); o.stop(t + dur + 0.05); };
 // Regionale Vogelstimmen-Bibliothek (CALLK); Regionen wählen gewichtete Einträge in REG.birdCalls
-const CALLK = {
+const CALLK = kat('CALLK', {
   chirp: () => chirp(),
   trill: (t) => { const r = Math.random, f = 3600 + r() * 1200, n = 6 + Math.floor(r() * 8); for (let q = 0; q < n; q++) tone(t + q * 0.055, f, f * 1.08, 0.045, 0.02); },
   amsel: (t) => { const r = Math.random; let f = 1500 + r() * 500; for (let q = 0; q < 5 + Math.floor(r() * 4); q++) { const f2 = f * (0.85 + r() * 0.35); tone(t + q * 0.16, f, f2, 0.14, 0.025); f = Math.max(1200, Math.min(2800, f2 * (0.9 + r() * 0.25))); } },
@@ -21923,7 +21943,7 @@ const CALLK = {
   // Ostasiatische Arten (Japan / Tōhoku)
   uguisu: (t) => { const f = 2750 + Math.random() * 200; tone(t, f, f * 1.02, 0.52, 0.02, 'sine', 0.08); tone(t + 0.62, f * 0.92, f * 1.18, 0.09, 0.02, 'sine', 0.01); tone(t + 0.74, f * 1.15, f * 1.48, 0.11, 0.022, 'sine', 0.01); tone(t + 0.88, f * 1.45, f * 1.12, 0.14, 0.018, 'sine', 0.01); },
   mejiro: (t) => { const r = Math.random; for (let q = 0; q < 5; q++) tone(t + q * 0.09, 4400 + r() * 900, 5200 + r() * 800, 0.07, 0.014, 'sine', 0.008); }
-};
+});
 const BIRDK = ['chirp', 'chirp', 'trill', 'amsel', 'meise', 'meise', 'rotk'];
 const pickBirdCall = (d) => {
   const list = typeof REG !== 'undefined' && REG && Array.isArray(REG.birdCalls) && REG.birdCalls.length ? REG.birdCalls : null;
@@ -21968,14 +21988,14 @@ const klLoops = () => {
 };
 // ---- Umgebungsgeräusche der Region (REG.amb, R7): ab und zu ein Klang aus der Umgebung, alles aus Schwingung und Rauschen ----
 // Einträge im Paket: { k, von, bis (Tag im Jahr), p (Gewicht) }. Süddeutschland hat keine; dann bleibt alles wie vorher (auch der Zufall).
-const AMBK = {
+const AMBK = kat('AMBK', {
   glocke: () => { const t = AC.currentTime + 0.05, f = 392 * (Math.random() < 0.5 ? 1 : 0.8), n = 3 + Math.floor(Math.random() * 3); for (let q = 0; q < n; q++) { tone(t + q * 1.6, f, f, 2.4, 0.026, 'sine', 0.01); tone(t + q * 1.6, f * 2.4, f * 2.4, 1.2, 0.01, 'sine', 0.01); } },
   moewe: () => { const t = AC.currentTime + 0.05, r = Math.random; [0, 0.55, 1.0].slice(0, 2 + Math.floor(r() * 2)).forEach((o, i) => tone(t + o, 1900 - i * 150, 1000 - i * 80, 0.42, 0.02, 'triangle', 0.04)); },
   zikade: () => { const t = AC.currentTime + 0.05, f = 4700 + Math.random() * 600; for (let q = 0; q < 26; q++) noise(t + q * 0.09, 0.07, 'bandpass', f, 7, 0.016 * Math.min(1, q / 4, (26 - q) / 4), 0.01); },
   frosch: () => { const t = AC.currentTime + 0.05, n = 3 + Math.floor(Math.random() * 3); for (let q = 0; q < n; q++) tone(t + q * 0.16, 240, 190, 0.1, 0.035, 'square', 0.005); },
   grille: () => { const t = AC.currentTime + 0.05, f = 3800 + Math.random() * 400; for (let q = 0; q < 6; q++) { const u = t + q * 0.24; tone(u, f, f, 0.05, 0.012, 'sine', 0.008); tone(u + 0.06, f, f, 0.05, 0.012, 'sine', 0.008); } },
   windspiel: () => { const pn = regMusic().penta, t = AC.currentTime + 0.05, n = 2 + Math.floor(Math.random() * 3); for (let q = 0; q < n; q++) { const f = mtof(84 + pn[Math.floor(Math.random() * pn.length)]), u = t + q * (0.3 + Math.random() * 0.5); tone(u, f, f, 2.2, 0.012, 'sine', 0.004); tone(u, f * 2.76, f * 2.76, 0.8, 0.004, 'sine', 0.004); } }
-};
+});
 let ambT = 0;
 const ambTick = (t, on) => {
   const A = REG.amb; if (!A || !A.length || !on || st.speed >= 1 || t < ambT) return; ambT = t + 7000 + Math.random() * 9000;

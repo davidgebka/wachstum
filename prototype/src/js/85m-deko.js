@@ -3,7 +3,7 @@
 // Freigeschaltet über das gemeinsame Profil-System (12c-frei.js, isFrei('deko:<k>')).
 // Alle Objekte sind mattes Low-Poly-3D im Siebdruck-Stil und liegen in GARD.deko = [{ id, k, x, z, r }].
 const DEKO_MAX = 12;
-const DEKO_KAT = {
+const DEKO_KAT = kat('DEKO_KAT', {
   plastikstuhl: {
     n: 'Plastikstuhl', desc: 'Der treue Gartenklassiker für die kurze Pause in der Sonne.',
     unlock: 'deko:plastikstuhl', r: 0.42, s: 1, bau: 'klappstuhl',
@@ -86,7 +86,7 @@ const DEKO_KAT = {
       jp: { n: 'Keramik-Kübel', c: TOPF.holz, c2: TOPF.dunkelholz }
     }
   }
-};
+});
 const dekoVar = (k) => {
   const def = DEKO_KAT[k]; if (!def) return null;
   const regOverride = typeof REG !== 'undefined' && REG && REG.deko && REG.deko[k];

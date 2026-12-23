@@ -14,9 +14,9 @@
 // stehen nicht in der Tabelle. Vergleich je Kultur in docs/modell.md, Abschnitt 6.
 const NUP = { W: 120, T: 200, b: 80, M: 60, B: 110, B2: 110, B2p: 110, K: 180, E: 120, C: 110, Z: 110, S: 90, F: 50, G: 80, P: 150, Q: 130, R: 90, L: 160, U: 140, Y: 170, D: 60, N: 120, J: 110, X: 70, A: 150, H: 50, V: 160, I: 170, c: 80, t: 40, s: 60, m: 100, a: 140, f: 130, e: 190, r: 45, o: 55, d: 135, y: 80, i: 85, n: 155, g: 110, h: 170, u: 110, j: 80, q: 80, l: 180 };
 const NFIX = { B: 0.65 };
-const SPREAD = { W: 0.6, T: 0.45, Q: 0.7, P: 0.35, K: 0.2, B: 0.25, G: 0.3, E: 0.2, L: 0.15, R: 0.2, M: 0.2, U: 0.3, Y: 0.6, h: 0.5, u: 0.3, j: 0.4, q: 0.25, l: 0.3 };
-const KC = { W: 1.0, T: 1.15, b: 0.9, M: 0.9, B: 1.05, K: 1.05, E: 1.0, C: 1.05, Z: 1.05, S: 1.0, F: 0.8, G: 0.9, P: 1.15, Q: 1.0, R: 0.85, L: 1.0, U: 1.0, Y: 0.95, D: 0.9, N: 1.0, J: 0.9, X: 0.9, A: 1.0, H: 1.15, V: 1.05, I: 1.05, c: 0.9, t: 0.7, s: 0.7, m: 0.95, a: 1.0, f: 1.0, e: 1.05, r: 0.65, o: 0.7, d: 0.95, y: 1.05, i: 0.9, n: 1.0, g: 0.95, h: 1.0, u: 1.1, j: 0.95, q: 1.0, l: 1.15 }; // FAO-56 Tab. 12, Kc mitte (Kräuter: Schätzung)
-const SLUG = { W: 0.7, S: 1, K: 0.9, E: 0.9, b: 0.8, B: 0.7, Q: 0.7, F: 0.6, C: 0.3, T: 0.2, M: 0.3, U: 0.8, Y: 0.6, D: 0.4, N: 0.6, J: 0.5, X: 0.3, A: 0.5, H: 0.3, V: 0.3, I: 0.4, c: 0.1, t: 0, s: 0.1, m: 0.2, a: 0.3, f: 0.4, e: 0.2, r: 0, o: 0, d: 0.4, y: 0.5, i: 0.4, n: 0.15, g: 0.75, h: 0.3, u: 0.3, j: 0, q: 0.1, l: 0.5 };
+const SPREAD = kat('SPREAD', { W: 0.6, T: 0.45, Q: 0.7, P: 0.35, K: 0.2, B: 0.25, G: 0.3, E: 0.2, L: 0.15, R: 0.2, M: 0.2, U: 0.3, Y: 0.6, h: 0.5, u: 0.3, j: 0.4, q: 0.25, l: 0.3 });
+const KC = kat('KC', { W: 1.0, T: 1.15, b: 0.9, M: 0.9, B: 1.05, K: 1.05, E: 1.0, C: 1.05, Z: 1.05, S: 1.0, F: 0.8, G: 0.9, P: 1.15, Q: 1.0, R: 0.85, L: 1.0, U: 1.0, Y: 0.95, D: 0.9, N: 1.0, J: 0.9, X: 0.9, A: 1.0, H: 1.15, V: 1.05, I: 1.05, c: 0.9, t: 0.7, s: 0.7, m: 0.95, a: 1.0, f: 1.0, e: 1.05, r: 0.65, o: 0.7, d: 0.95, y: 1.05, i: 0.9, n: 1.0, g: 0.95, h: 1.0, u: 1.1, j: 0.95, q: 1.0, l: 1.15 }); // FAO-56 Tab. 12, Kc mitte (Kräuter: Schätzung)
+const SLUG = kat('SLUG', { W: 0.7, S: 1, K: 0.9, E: 0.9, b: 0.8, B: 0.7, Q: 0.7, F: 0.6, C: 0.3, T: 0.2, M: 0.3, U: 0.8, Y: 0.6, D: 0.4, N: 0.6, J: 0.5, X: 0.3, A: 0.5, H: 0.3, V: 0.3, I: 0.4, c: 0.1, t: 0, s: 0.1, m: 0.2, a: 0.3, f: 0.4, e: 0.2, r: 0, o: 0, d: 0.4, y: 0.5, i: 0.4, n: 0.15, g: 0.75, h: 0.3, u: 0.3, j: 0, q: 0.1, l: 0.5 });
 // Arbeiten für den Winter, die nur Regentonne und Übergang ins nächste Jahr betreffen (siehe unten)
 const WINTER_ACTS = ['cover', 'empty', 'mend'];
 const NSTART = 75, CELLA = CELL * CELL, TANK1 = 300, ROOF = 9, Y0 = 2026;
@@ -140,11 +140,11 @@ const bedLight = (b, part) => {
 const lightStress = (k, rl) => (rl >= 0.75 ? 1 : 1 - (LD[k] || 0.6) * (0.75 - rl) / 0.75 * 0.8);
 // Entwicklung nach Wärmesumme: Basistemperatur je Kultur, Bezug ist das Normaljahr in Ulm.
 // Wärmere Orte und Jahre bringen Reife und Ernte früher, kühle später. Herbstfrost beendet frostempfindliche Kulturen.
-const BT = { W: 12, T: 8, b: 9, Q: 8, B: 7, P: 6, M: 6, E: 5, K: 5, R: 5, S: 4, C: 4, Z: 4, L: 4, G: 4, F: 3, U: 10, Y: 9, D: 4, N: 3, J: 4, X: 5, A: 5, H: 4, V: 5, I: 10, c: 4, t: 5, s: 5, m: 5, a: 5, f: 4, e: 11, r: 5, o: 5, d: 4, y: 8, i: 8, n: 4, g: 3, h: 3, u: 6, j: 4, q: 5, l: 9 };
-const STORMK = { W: 0.5, T: 1, B: 1, Y: 1, Q: 1, U: 1, e: 0.7, y: 0.4, l: 0.6 }; // Kulturen, die ein Sturm knickt: Tomate, Bohne, Zucchini, Kürbis, Gurke
-const FROSTK = { W: 1, T: 1, b: 1, Q: 1, B: 1, P: 0.7, M: 0.4, G: 0.3, E: 0.2, U: 1, Y: 1, X: 0.3, D: 0.1, A: 0.1, H: 0.05, V: 0.2, I: 1, a: 0.1, f: 0.15, e: 1, y: 0.9, i: 0.9, d: 0.1, g: 0.05, l: 0.9 };
+const BT = kat('BT', { W: 12, T: 8, b: 9, Q: 8, B: 7, P: 6, M: 6, E: 5, K: 5, R: 5, S: 4, C: 4, Z: 4, L: 4, G: 4, F: 3, U: 10, Y: 9, D: 4, N: 3, J: 4, X: 5, A: 5, H: 4, V: 5, I: 10, c: 4, t: 5, s: 5, m: 5, a: 5, f: 4, e: 11, r: 5, o: 5, d: 4, y: 8, i: 8, n: 4, g: 3, h: 3, u: 6, j: 4, q: 5, l: 9 });
+const STORMK = kat('STORMK', { W: 0.5, T: 1, B: 1, Y: 1, Q: 1, U: 1, e: 0.7, y: 0.4, l: 0.6 }); // Kulturen, die ein Sturm knickt: Tomate, Bohne, Zucchini, Kürbis, Gurke
+const FROSTK = kat('FROSTK', { W: 1, T: 1, b: 1, Q: 1, B: 1, P: 0.7, M: 0.4, G: 0.3, E: 0.2, U: 1, Y: 1, X: 0.3, D: 0.1, A: 0.1, H: 0.05, V: 0.2, I: 1, a: 0.1, f: 0.15, e: 1, y: 0.9, i: 0.9, d: 0.1, g: 0.05, l: 0.9 });
 const age0 = (p, d) => d - p.a;
-const EMERGE = { P: 24, B: 9, G: 10, M: 10, D: 5, N: 10, J: 25, X: 14, A: 12, H: 12, V: 12, f: 14, d: 7, y: 10, i: 14, g: 6, l: 10 }; // Tage bis zum Auflaufen: vorher schützt der Boden vor Frost
+const EMERGE = kat('EMERGE', { P: 24, B: 9, G: 10, M: 10, D: 5, N: 10, J: 25, X: 14, A: 12, H: 12, V: 12, f: 14, d: 7, y: 10, i: 14, g: 6, l: 10 }); // Tage bis zum Auflaufen: vorher schützt der Boden vor Frost
 // Bezug: Tagesmittel im Normaljahr des Modellwetters in Ulm (zwölf Jahre, über drei Wochen geglättet), wie bei den Obstbäumen.
 // So reift in Ulm im Mittel alles zum Kalendertermin; andere Orte und Jahre weichen nur um ihren echten Unterschied ab.
 let TREF = null;
@@ -164,7 +164,7 @@ const autumnFrom = () => (climNow() ? frostSplit() + 30 : 245);
 // Hitzestress (R4): an Tagen über der Schwelle fallen Blüten ab (Fruchtgemüse) oder die Pflanze schießt und wird bitter
 // (Blattgemüse). Schwellen nach Anbauhinweisen der Landesanstalten und der FAO, gerundet. Gilt vorerst nur an Standorten
 // mit Monatswerten; Süddeutschland folgt, wenn es auf Monatswerte umzieht (sonst ändert sich der Vergleichsstand).
-const HEAT = { W: 38, T: 34, U: 35, Y: 35, Q: 35, B: 32, b: 38, S: 29, N: 27, D: 29, K: 30, E: 30, F: 25, C: 32, X: 30, l: 35 };
+const HEAT = kat('HEAT', { W: 38, T: 34, U: 35, Y: 35, Q: 35, B: 32, b: 38, S: 29, N: 27, D: 29, K: 30, E: 30, F: 25, C: 32, X: 30, l: 35 });
 const heatDmg = (k, p, d) => { const H = HEAT[k], tx = WX.tmax[d]; if (!H || tx <= H || !climNow() || d < p.a + 10 || d > (p.e || 366)) return 0; return 0.025 * Math.min(2, (tx - H) / 2); };
 const autumnFrost = () => { if (WX._af == null) { WX._af = 367; for (let d = autumnFrom(); d <= 366; d++) if (WX.tmin[d] <= -1) { WX._af = d; break; } } return WX._af; };
 const pheno = (c) => {
@@ -187,7 +187,7 @@ const pheno = (c) => {
 };
 // Hauptrechnung. o.dry: nur Ertragsfaktoren zurück; o.bed: nur dieses Beet (Beete sind bis auf die Regentonne unabhängig)
 // Blattläuse: Anfälligkeit je Kultur (Schwarze Bohnenlaus, Mehlige Kohlblattlaus, Salatblattlaus …)
-const APH = { W: 0.4, B: 1, K: 0.8, S: 0.7, E: 0.5, Q: 0.4, P: 0.4, T: 0.3, b: 0.3, F: 0.2, U: 0.4, Y: 0.3, N: 0.5, D: 0.2, J: 0.4, X: 0.3, A: 0.4, H: 0.6, V: 0.3, I: 0.5, c: 0.05, t: 0, s: 0.05, m: 0.2, l: 0.3 };
+const APH = kat('APH', { W: 0.4, B: 1, K: 0.8, S: 0.7, E: 0.5, Q: 0.4, P: 0.4, T: 0.3, b: 0.3, F: 0.2, U: 0.4, Y: 0.3, N: 0.5, D: 0.2, J: 0.4, X: 0.3, A: 0.4, H: 0.6, V: 0.3, I: 0.5, c: 0.05, t: 0, s: 0.05, m: 0.2, l: 0.3 });
 // Blüten für Nützlinge (Schwebfliegen, Marienkäfer, Florfliegen): Ringelblume, Phacelia, blühendes Basilikum
 const insectary = (p, d) => (PERBL[p.k] && d >= PERBL[p.k][0] && d < PERBL[p.k][1]) || (p.k === 'X' && bloomX(p, d)) || (p.k === 'M' && d > p.a + 40) || (p.k === 'G' && d > p.m - 12) || (p.k === 'b' && d > p.m - 5);
 // ---------- Tiere mit Wirkung ----------
@@ -225,9 +225,9 @@ const titsOn = () => !!GARD.nest && st.year >= GARD.nest;
 // Bestäubung: Kürbis und Erdbeere brauchen Insekten. Hummeln fliegen ab etwa 8 °C, Honigbienen ab gut 12 °C,
 // bei Regen kaum. Blühpflanzen im Garten (Ringelblume, Phacelia, Basilikum) locken mehr Bestäuber an.
 // Gurke und Zucchini: Freilandsorten brauchen meist Insekten (parthenokarpe Sorten nicht), daher etwas weniger als beim Kürbis.
-const POLL = { W: 0.35, Q: 0.4, R: 0.2, U: 0.25, Y: 0.35, j: 0.3, q: 0.25 }; // Anteil des Ertrags, der an der Bestäubung hängt
+const POLL = kat('POLL', { W: 0.35, Q: 0.4, R: 0.2, U: 0.25, Y: 0.35, j: 0.3, q: 0.25 }); // Anteil des Ertrags, der an der Bestäubung hängt
 // Blütezeit nach Entwicklung (Tag der Vorlage): Kürbis, Gurke, Zucchini, Dill
-const BLOOMW = { Q: [185, 238], W: [180, 225], U: [172, 250], Y: [168, 262], X: [185, 225], j: [102, 122], q: [138, 162] };
+const BLOOMW = kat('BLOOMW', { Q: [185, 238], W: [180, 225], U: [172, 250], Y: [168, 262], X: [185, 225], j: [102, 122], q: [138, 162] });
 const bloomX = (p, d) => { const w = BLOOMW[p.k]; if (!w) return false; const x = devDay(p, d); return x >= w[0] && x < w[1]; };
 const pollWin = (p, d) => (BLOOMW[p.k] && p.k !== 'X' ? bloomX(p, d) : p.k === 'R' ? d >= seas('erdbBlueteVon') && d < seas('erdbBlueteBis') : false);
 const blooms = (c, d) => { const p = phaseOf(c, d); if (!p) return false; const x = devDay(p, d); return (p.k === 'M' && d > p.a + 40) || (p.k === 'G' && d > p.m - 12) || (BLOOMW[p.k] && bloomX(p, d)) || (p.k === 'R' && x >= 115 && x < 152) || (p.k === 'b' && d > p.m - 5) || (p.k === 'T' && x > 150 && x < 245) || (p.k === 'B' && x > 165 && x < 200) || (p.k === 'P' && x >= 165 && x < 194) || (PERBL[p.k] && d >= PERBL[p.k][0] && d < PERBL[p.k][1]) || (p.k === 'H' && x > 150 && x < 172) || (p.k === 'I' && x > 185 && x < 250); };
@@ -235,7 +235,7 @@ const flyDay = (d) => (WX.rain[d] >= 4 ? 0.15 : cl01((WX.tmax[d] - 8) / 8));
 // ---------- Komposthaufen ----------
 // Liter Erntereste je Pflanze, Küchenabfälle (~220 l im Jahr), Herbstlaub vom Apfelbaum. Rotte je nach Temperatur (Q10 = 2),
 // bei 10 °C etwa 0,5 % am Tag: aus Frischmaterial wird nach 6–12 Monaten reifer Kompost mit halbem Volumen.
-const RES = { W: 4, T: 8, Q: 10, P: 2, B: 2, K: 1.5, E: 1, S: 0.8, C: 0.5, Z: 0.3, M: 2, b: 0.5, F: 0.2, L: 0.5, U: 4, Y: 6, D: 0.3, N: 0.5, J: 0.5, X: 0.5, A: 1.5, H: 1, V: 0.8, I: 2, c: 0.2, t: 0.1, s: 0.3, m: 0.4, l: 3 };
+const RES = kat('RES', { W: 4, T: 8, Q: 10, P: 2, B: 2, K: 1.5, E: 1, S: 0.8, C: 0.5, Z: 0.3, M: 2, b: 0.5, F: 0.2, L: 0.5, U: 4, Y: 6, D: 0.3, N: 0.5, J: 0.5, X: 0.5, A: 1.5, H: 1, V: 0.8, I: 2, c: 0.2, t: 0.1, s: 0.3, m: 0.4, l: 3 });
 // Sickerwasser der oberen Terrasse, je Zielbeet gesammelt (Millimeter mal Feld), am Ende des Tages verteilt
 const sickB = new Map(); let sickN = 0; const sickern = (zu, ex) => { const s = ex * SICKER / zu.length; zu.forEach((b) => sickB.set(b, (sickB.get(b) || 0) + s)); sickN++; };
 const runSim = (o) => {
@@ -444,8 +444,8 @@ const runSim = (o) => {
 // Felder à 30 × 30 cm je Pflanze bei empfohlenem Abstand: Tomate 60 × 60 cm, Kürbis 90 × 90 cm, Kartoffel 30 × 60 cm.
 // Eine große Pflanze bekommt ihr eigenes Feld und teilt sich die freien Nachbarfelder mit anderen großen Pflanzen;
 // niedrige Unterpflanzung lässt ihr gut die Hälfte, der Beetrand (Überhang über den Weg) die Hälfte.
-const SPC = { T: 4, Q: 9, P: 2, U: 2, Y: 9, W: 9, h: 9, u: 2, j: 9, q: 2 }, SPCT = { T: '60 × 60 cm', Q: '90 × 90 cm', P: '30 × 60 cm', U: '30 × 60 cm am Rankgitter', Y: '90 × 90 cm', W: '90 × 90 cm, am Gerüst 60 × 60 cm', h: '90 × 90 cm', u: '30 × 60 cm', j: '90 × 90 cm', q: '30 × 60 cm in der Reihe' };
-const LOWK = { b: 1, S: 1, F: 1, C: 1, Z: 1, E: 1, K: 1, R: 1, L: 1, D: 1, N: 1, J: 1, V: 1, c: 1, t: 1 };
+const SPC = kat('SPC', { T: 4, Q: 9, P: 2, U: 2, Y: 9, W: 9, h: 9, u: 2, j: 9, q: 2 }), SPCT = kat('SPCT', { T: '60 × 60 cm', Q: '90 × 90 cm', P: '30 × 60 cm', U: '30 × 60 cm am Rankgitter', Y: '90 × 90 cm', W: '90 × 90 cm, am Gerüst 60 × 60 cm', h: '90 × 90 cm', u: '30 × 60 cm', j: '90 × 90 cm', q: '30 × 60 cm in der Reihe' });
+const LOWK = kat('LOWK', { b: 1, S: 1, F: 1, C: 1, Z: 1, E: 1, K: 1, R: 1, L: 1, D: 1, N: 1, J: 1, V: 1, c: 1, t: 1 });
 const cellAt = (b, i, j) => (i < 0 || j < 0 || i >= b.nx || j >= b.nz ? null : b.cells[j * b.nx + i]);
 const bigAt = (b, i, j, d) => { let m = 0; for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) { const o = cellAt(b, i + di, j + dj); if (!o) continue; const q = phaseOf(o, d); if (q && SPC[q.k]) m++; } return m; };
 const roomOf = (c, p) => {

@@ -85,7 +85,6 @@ const beetQ = (x) => { const b = beetVon(x); return b.title ? 'Beet „' + beetN
 const beetQs = (L) => L.map((x) => beetQ(x)).map((s, i) => (i ? s.replace(/^Beet (?=„)/, '') : s)).join(', ');
 const cleanTxt = (v, n) => String(v == null ? '' : v).replace(/[<>"'`]/g, '').slice(0, n);
 const fin = (v, a, b, def) => (Number.isFinite(+v) ? Math.max(a, Math.min(b, +v)) : def);
-const HECKEN = ['wild', 'hainbuche', 'liguster', 'tot', 'kamelie', 'tee', 'azalee', 'rosmarin', 'oleander', 'zypresse']; // Arten aus 43-hecke.js
 const sanGard = () => {
   const g = GARD && typeof GARD === 'object' ? GARD : G0(), d = G0();
   g.name = g.name != null ? cleanTxt(g.name, 40) : (typeof REG !== 'undefined' && REG.gardenName ? REG.gardenName : undefined);
@@ -110,7 +109,7 @@ const sanGard = () => {
   sanPetsGard(g);
   // Teich (42-teich.js): Lage, Größe, Art und seit wann
   { const p = g.pond; g.pond = p && typeof p === 'object' ? { x: fin(p.x, -16, 16, 0), z: fin(p.z, -16, 16, 0), size: ['klein', 'mittel', 'gross'].includes(p.size) ? p.size : 'mittel', kind: p.kind === 'fisch' ? 'fisch' : 'natur', y: Math.round(fin(p.y, 2000, 2200, 2026)), d: Math.round(fin(p.d, 1, 366, 1)), ky: Math.round(fin(p.ky, 2000, 2200, fin(p.y, 2000, 2200, 2026))), kd: Math.round(fin(p.kd, 1, 366, fin(p.d, 1, 366, 1))), fountain: !!p.fountain } : null; }
-  { const seen = {}; g.hedges = (Array.isArray(g.hedges) ? g.hedges : []).filter((H) => H && ['N', 'W', 'O', 'S'].includes(H.s) && !seen[H.s] && (seen[H.s] = 1)).map((H) => ({ s: H.s, k: HECKEN.includes(H.k) ? H.k : 'wild', y: Math.round(fin(H.y, 2000, 2200, 2026)), d: Math.round(fin(H.d, 1, 366, 1)) })); if (!g.hedges.length) delete g.hedges; }
+  { const seen = {}; g.hedges = (Array.isArray(g.hedges) ? g.hedges : []).filter((H) => H && ['N', 'W', 'O', 'S'].includes(H.s) && !seen[H.s] && (seen[H.s] = 1)).map((H) => ({ s: H.s, k: HEDGE[H.k] ? H.k : 'wild', y: Math.round(fin(H.y, 2000, 2200, 2026)), d: Math.round(fin(H.d, 1, 366, 1)) })); if (!g.hedges.length) delete g.hedges; }
   if (jpHof() && g.ost != null) g.ost = fin(g.ost, 1.1, Math.max(1.1, g.lawn.w - 8), OST0); else delete g.ost; // Abstand des Bachs vom Ostrand (29-gelaende.js)
   if (g.zaun && typeof g.zaun === 'object') g.zaun = { y: Math.round(fin(g.zaun.y, 2000, 2200, 2026)), d: Math.round(fin(g.zaun.d, 1, 366, 1)) }; else delete g.zaun; // Zaun gegen wilde Gäste (67b-wildschwein.js)
   if (g.wildAb && typeof g.wildAb === 'object') g.wildAb = { y: Math.round(fin(g.wildAb.y, 2000, 2200, 2026)), d: Math.round(fin(g.wildAb.d, 1, 366, 1)) }; else delete g.wildAb; // seit wann Kaninchen oder Makaken kommen (41-schaeden.js)

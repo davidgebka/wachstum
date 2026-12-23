@@ -29,47 +29,26 @@ try {
   bad(`Compiled JS syntax error: ${e.message}`);
 }
 
-// 2. Kern-Tabellen laden
-const SAYS = eval('({' + read('64-sprueche.js').match(/const SAYS = \{([\s\S]*?)\n\};/)[1] + '})');
-// Waren der Nutztiere: Kennung → Tierart (28n1 bis 28n6)
-const WARE = Object.fromEntries(fs.readdirSync(JS_DIR).filter((f) => /^28n\d/.test(f)).flatMap((f) => [...read(f).matchAll(/^NWARE\.(\w+) = \{[^\n]*?art: '(\w+)'/gm)].map((m) => [m[1], m[2]])));
-const sayKeys = Object.keys(SAYS).filter((k) => k !== 'rast');
-
-const ambBlock = read('92-klang.js').match(/const AMBK = \{([\s\S]*?)\n\};/)[1];
-const ambKeys = new Set([...ambBlock.matchAll(/^\s*([a-z]+):/gm)].map((m) => m[1]));
-const musvBlock = read('92-klang.js').match(/const MUSV = \{([\s\S]*?)\n\};/)[1];
-const musvKeys = new Set([...musvBlock.matchAll(/^\s*([a-z]+):/gm)].map((m) => m[1]));
-const callkBlock = read('92-klang.js').match(/const CALLK = \{([\s\S]*?)\n\};/)[1];
-const callkKeys = new Set([...callkBlock.matchAll(/^\s*([a-z]+):/gm)].map((m) => m[1]));
-
-const rastBlock = read('91b-rast.js').match(/const RASTDRAW = \{([\s\S]*?)\n\};/)[1];
-const rastKeys = new Set([...rastBlock.matchAll(/^\s*([a-z]+):/gm)].map((m) => m[1]));
-
-const birdBlock = read('66-getier.js').match(/const BIRDX = \{([\s\S]*?)\n\};/)[1];
-const birdDrawKeys = new Set([...birdBlock.matchAll(/^\s*([a-z]+):/gm)].map((m) => m[1]));
+// 2. Kern-Tabellen aus dem gebauten Spiel (tools/kern.js)
+const { wert, keys } = require('../tools/kern'), menge = (...s) => new Set(s.flatMap((q) => keys(q)));
+const WARE = Object.fromEntries(Object.entries(wert('NWARE')).map(([k, w]) => [k, w.art])); // Waren der Nutztiere: Kennung → Tierart
+const sayKeys = keys('SAYS').filter((k) => k !== 'rast');
+const ambKeys = menge('AMBK'), musvKeys = menge('MUSV'), callkKeys = menge('CALLK'), rastKeys = menge('RASTDRAW'), birdDrawKeys = menge('BIRDX'), obstKeys = menge('OBST'), cropKeys = menge('CROP');
 const airKeys = new Set(['rauchschw', 'mehlschw', 'segler']);
-const voegelClassic = new Set([...read('00b-stil-tiere.js').match(/voegel: \{([\s\S]*?)\n\s*\},/)[1].matchAll(/^\s*([a-z]+):/gm)].map((m) => m[1]));
-const voegelPaper = new Set([...read('00i-papier-gruppen.js').match(/voegel: \{([^\n]+)\},/)[1].matchAll(/([a-z]+): \{/g)].map((m) => m[1]));
-const catClassic = new Set([...read('00b-stil-tiere.js').match(/katzenfelle: \{([\s\S]*?)\n\s*\},/)[1].matchAll(/^\s*([a-z]+):/gm)].map((m) => m[1]));
-const catPaper = new Set([...read('00i-papier-gruppen.js').match(/katzenfelle: \{([\s\S]*?)\n/)[1].matchAll(/([a-z]+): \{/g)].map((m) => m[1]));
+// Farben je Stil; neue Einträge bringen ihre Farbe für beide mit (NEU, 00-katalog.js)
+const farbe = (stil, ort) => new Set([...keys(`STYLE.stile.${stil}.${ort}`), ...keys('NEU').filter((k) => wert('NEU')[k].farben && wert('NEU')[k].farben[ort])]);
+const voegelClassic = farbe('klassisch', 'getier.voegel'), voegelPaper = farbe('papier', 'getier.voegel'), catClassic = farbe('klassisch', 'getier.katzenfelle'), catPaper = farbe('papier', 'getier.katzenfelle');
 catClassic.add('willy'); catPaper.add('willy');
-
-const obstBlock = read('25-obst.js').match(/const OBST = \{([\s\S]*?)\n\};/)[1];
-const obstKeys = new Set([...obstBlock.matchAll(/^\s*([a-z]+):/gm)].map((m) => m[1]));
-
-const planBlock = read('20-kulturen.js').match(/const PLAN = \{([\s\S]*?)\n\};/)[1];
-const cropKeys = new Set([...planBlock.matchAll(/^\s*([A-Za-z]):/gm)].map((m) => m[1]));
-cropKeys.add('G'); cropKeys.add('E'); cropKeys.add('F');
+for (const k of cropKeys) if (!wert(`KULTKEY.test(${JSON.stringify(k)}) && ${JSON.stringify(k)}.length === 1`)) bad(`crop '${k}': Schlüssel ist nicht genau ein Buchstabe`);
 
 // Pflanzenbilder: jede Kultur braucht Seitenansicht und Draufsicht, und nur Farbrollen, die es in der Palette gibt.
 // (Fehlt die Draufsicht, stürzt das Spiel beim ersten Bild ab: Feigenkaktus, 21.12.)
-const pflBild = read('55-pflanzenbild.js') + read('28i-dauer.js') + read('28j-form.js');
+const pflBild = read('55-pflanzenbild.js') + read('28i-dauer.js') + read('28j-form.js') + fs.readdirSync(JS_DIR).filter((f) => /^00-neu-/.test(f)).map(read).join('\n');
 const pflRollen = new Set([...read('00a-stil-pflanzen.js').matchAll(/pal2?: \{([^\n]*)\}/g)].flatMap((m) => [...m[1].matchAll(/(\w+): '/g)].map((x) => x[1])));
-const pflBlock = (name) => (pflBild.match(new RegExp('const ' + name + ' = \\{([\\s\\S]*?)\\n\\};')) || ['', ''])[1];
-const pflKeys = (blocks, name) => new Set([...blocks.matchAll(/(?:^|[ ,{])(\w+): \((?:o)?\) =>/gm), ...pflBild.matchAll(new RegExp('\\b' + name + '\\.(\\w+) =', 'g'))].map((m) => m[1]));
-const seiteKeys = pflKeys(pflBlock('SHAPES') + pflBlock('SH3') + pflBlock('SH4') + pflBlock('SHDAUER') + pflBlock('SHMAIS') + pflBild.slice(pflBild.indexOf('Object.assign(SHAPES'), pflBild.indexOf('// Draufsicht-Formen')), 'SHAPES');
-const obenKeys = pflKeys(pflBlock('TOPV') + pflBlock('TOP3') + pflBlock('TOP4') + pflBlock('TOPDAUER') + pflBlock('TOPMAIS'), 'TOPV');
+const seiteKeys = menge('SHAPES'), obenKeys = menge('TOPV');
 for (const c of cropKeys) {
+  for (const t of ['LD', 'FAM', 'COL', 'PFLBUCH']) if (!menge(t).has(c)) bad(`crop '${c}' missing in ${t}`);
+  if (!menge('YLD', 'NOHARV').has(c)) bad(`crop '${c}' missing in YLD (or NOHARV)`);
   if (!seiteKeys.has(c)) bad(`crop '${c}' missing in SHAPES (side view)`);
   if (!obenKeys.has(c)) bad(`crop '${c}' missing in TOPV (top view)`);
 }

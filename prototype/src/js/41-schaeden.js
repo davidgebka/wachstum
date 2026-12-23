@@ -63,7 +63,7 @@ const ownCatDigs = () => {
 // Ein Zaun hält alle ab: Wildschwein bodennaher Draht, Kaninchen engmaschig und 20 cm eingegraben (Bezirksamt Lichtenberg), Makaken Strom (sie
 // klettern über alles andere). Ein Hund verscheucht sie in etwa sechs von zehn Nächten. Am Beet hilft gegen Kaninchen der Beetzaun, am Baum gegen Makaken ein Netz.
 const BOARWARN = 12, BOARHUND = 0.6, WILDRUHE = 10;
-const WILDART = {
+const WILDART = kat('WILDART', {
   cinghiale: { zeit: [[60, 130, 0.35], [240, 330, 0.75]], s: 0.6, nb: 0.25, n: 8,
     zaun: 'Wildschweinzaun', steht: 'Der Zaun steht. Wildschweine kommen nicht mehr in den Garten.', haelt: 'Der Zaun steht: Wildschweine kommen nicht in die Beete.', hilft: 'Ein Zaun mit einem Draht dicht am Boden hält es sicher ab, ein Hund verscheucht es in gut der Hälfte der Nächte.',
     warn: 'Wühlspuren vor dem Garten: Zaun gegen das Wildschwein bauen', war: 'gewühlt', why: 'vom Wildschwein halb ausgegraben' },
@@ -73,7 +73,7 @@ const WILDART = {
   saru: { zeit: [[160, 215, 0.5], [235, 275, 0.5], [294, 332, 0.8]], mag: ['d', 'y', 'P', 'Q', 'C', 'B', 'T', 'U', 'e', 'I'], s: 0.5, nb: 0.2, n: 2, obst: 0.25,
     zaun: 'Elektrozaun', steht: 'Der Zaun steht unter Strom. Makaken kommen nicht mehr in den Garten.', haelt: 'Der Zaun steht: Makaken kommen nicht an Obst und Gemüse.', hilft: 'Über einen gewöhnlichen Zaun klettern sie. Strom hält sie ab, ein Netz schützt den einzelnen Obstbaum, ein Hund verscheucht sie in gut der Hälfte der Fälle.',
     warn: 'Makaken in der Nähe: Netz über reifes Obst oder Elektrozaun bauen', war: 'Gemüse geholt', why: 'von Makaken herausgerissen' }
-};
+});
 const wildArt = () => (REG.wild ? WILDART[REG.wild.k] || WILDART.cinghiale : null);
 // Kaninchen und Makaken kamen mit v0.47 dazu: Sie zählen erst ab dem Tag, an dem ein Garten sie kennenlernt, dazu ein paar Tage Ruhe (GARD.wildAb).
 // So verliert kein alter Spielstand nachträglich Ernte. Der Testgarten (Vergleichsstand Süddeutschland) bleibt ohne Gäste.
@@ -102,7 +102,7 @@ const netzBaum = (art) => !!BIRDTREE[art] || !!(wildArt() && wildArt().obst); //
 // der Erdbeeren und ein Drittel der Kirschen (Größenordnung aus Gartenratgebern, noch zu prüfen).
 // Ein Netz hält bis auf wenige Prozent ab. Eine Vogelscheuche wirkt anfangs deutlich, aber Vögel gewöhnen sich:
 // nach etwa zwei Wochen ist die Wirkung halbiert (Gewöhnung an Scheuchen ist in Versuchen gut belegt). Umsetzen frischt sie auf.
-const BIRDL = { R: 0.25, j: 0.3, q: 0.08 }, BIRDTREE = { kirsche: 0.33 };
+const BIRDL = kat('BIRDL', { R: 0.25, j: 0.3, q: 0.08 }), BIRDTREE = { kirsche: 0.33 };
 const SCARER = 3; // Schutzkreis der Vogelscheuche in m
 const scareAge = (d) => { const s = GARD.scare; return s ? (st.year - s.y) * 366 + d - s.d : Infinity; };
 const scareEff = (x, z, d) => { const s = GARD.scare; if (!s || Math.hypot(x - s.x, z - s.z) > SCARER) return 0; const a = scareAge(d); return a < 0 ? 0 : 0.6 * Math.pow(0.5, a / 14); };

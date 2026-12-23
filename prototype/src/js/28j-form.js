@@ -2,7 +2,7 @@
 // Ein Beet mit Form trägt spec.form = { k, y, d }: Bauart und seit wann. Jedes Feld bekommt daraus seine Höhe über der Beetkante (dh),
 // seinen Wasserspeicher (wc), Stickstoff aus dem Kern oder dem Korb (fn, je Tag wie minr) und den Anteil des Regens, der bleibt (fr).
 // Beete ohne Form rechnen genau wie vorher. Quellen und Schätzungen: docs/modell.md, Permakultur.
-const FORM = {
+const FORM = kat('FORM', {
   huegel: { n: 'Hügelbeet', dat: 'einem Hügelbeet', nx: 8, nz: 5, min: 3, max: 6, lang: 5, beleg: 'belegt',
     t: 'Unten Äste, darüber Laub, Kompost und Erde. Das verrottet: Es wärmt und düngt in den ersten Jahren, sackt zusammen und braucht mehr Wasser.',
     schritte: [['frost', 1, 'Mulde ausheben'], ['any', 2, 'Holz und Laub schichten'], ['frost', 1, 'Erde auftragen']] },
@@ -12,7 +12,7 @@ const FORM = {
   keyhole: { n: 'Schlüssellochbeet', dat: 'einem Schlüssellochbeet', nx: 6, nz: 6, min: 4, max: 8, lang: 4, gerade: true, beleg: 'plausibel',
     t: 'In der Mitte steht ein Korb für Küchenabfälle. Von dort sickern Wasser und Nährstoffe ins Beet. Hilfsorganisationen bauen solche Beete vor allem in Afrika, wo Wasser knapp ist.',
     schritte: [['any', 1, 'Korb flechten'], ['frost', 2, 'Steine setzen'], ['any', 1, 'Erde einfüllen']] }
-};
+});
 const HUEGELH = [0.5, 0.42, 0.35, 0.29, 0.24, 0.2], HUEGELN = [0.065, 0.055, 0.035, 0.022, 0.012, 0.006]; // Höhe in m und Stickstoff je Jahr seit dem Bau; danach ist es ein normales Beet
 const sanForm = (f) => (f && FORM[f.k] ? { k: f.k, y: Math.round(Math.max(2000, Math.min(2200, +f.y || 2026))), d: Math.round(Math.max(1, Math.min(366, +f.d || 1))) } : null);
 const formAlter = (b, y) => Math.max(0, y - b.form.y);
@@ -42,7 +42,7 @@ const formFrueh = (b) => (b.form && b.form.k === 'huegel' ? [14, 14, 7, 7][formA
 const formWarm = (b) => (b.form && b.form.k === 'huegel' ? [1, 1, 0.5][formAlter(b, st.year)] || 0 : 0); // Grad in Frostnächten dicht über dem Boden (geschätzt)
 const formPasst = (nx, nz, k) => { const F = FORM[k], a = Math.min(nx, nz), l = Math.max(nx, nz); return a >= F.min && a <= F.max && l >= F.lang && (k === 'huegel' || l <= F.max) && (!F.gerade || (nx % 2 === 0 && nz % 2 === 0)); };
 // Kräuter in der Spirale: Wer es trocken mag, gehört nach oben. Unten in der Feuchte wächst er weicher und schwächer.
-const KTROCKEN = { t: 1, s: 1, r: 1, o: 1 }, KFEUCHT = { m: 1, c: 1, J: 1, b: 1, i: 1, X: 1 };
+const KTROCKEN = kat('KTROCKEN', { t: 1, s: 1, r: 1, o: 1 }), KFEUCHT = kat('KFEUCHT', { m: 1, c: 1, J: 1, b: 1, i: 1, X: 1 });
 const formErtrag = (c, p) => (!c.b.form || c.b.form.k !== 'spirale' ? 1 : KTROCKEN[p.k] ? 0.85 + 0.25 * Math.min(1, c.ft / 0.6) : KFEUCHT[p.k] ? 1.08 - 0.13 * c.ft : 1);
 // Nach sechs Jahren ist der Hügel zusammengesackt: Er wird ein normales Beet mit gutem Boden
 const formJahr = (y) => BEDS.forEach((b) => {
@@ -71,9 +71,9 @@ const JAUCHET = 14, JAUCHE = {
 const sanJauche = (j) => (j && JAUCHE[j.k] && +j.rest > 0 ? { k: j.k, y: Math.round(fin(j.y, 2000, 2200, 2026)), d: Math.round(fin(j.d, 1, 366, 1)), rest: Math.round(fin(j.rest, 1, 6, 6)) } : null);
 const jaucheIn = (d) => { const j = GARD.jauche; return j ? Math.max(0, (j.y - st.year) * 365 + j.d + JAUCHET - d) : null; }; // Tage, bis sie fertig ist; null ohne Fass
 // Nährstoffhunger je Kultur: 0 keiner, 1 schwach, 2 mittel, 3 stark (auch Fruchtfolge, 89)
-const ZEHR = { l: 3, W: 3, T: 3, Q: 3, P: 3, L: 3, K: 2, C: 2, Z: 2, S: 2, E: 2, b: 2, B: 1, F: 1, M: 1, G: 0, U: 3, Y: 3, D: 1, N: 2, J: 2, X: 1, A: 2, H: 1, V: 2, I: 3, c: 1, t: 0, s: 1, m: 1 };
+const ZEHR = kat('ZEHR', { l: 3, W: 3, T: 3, Q: 3, P: 3, L: 3, K: 2, C: 2, Z: 2, S: 2, E: 2, b: 2, B: 1, F: 1, M: 1, G: 0, U: 3, Y: 3, D: 1, N: 2, J: 2, X: 1, A: 2, H: 1, V: 2, I: 3, c: 1, t: 0, s: 1, m: 1 });
 const jaucheZart = (b, d) => { const L = b.cells.map((c) => phaseOf(c, d)).filter(Boolean), s = L.filter((p) => (ZEHR[p.k] != null ? ZEHR[p.k] : 1) <= 1).length; return L.length && s >= L.length / 2 ? 0.04 : 0; };
-const JFRUCHT = { T: 1, U: 1, Y: 1, Q: 1, W: 1, I: 1, e: 1, l: 1 };
+const JFRUCHT = kat('JFRUCHT', { T: 1, U: 1, Y: 1, Q: 1, W: 1, I: 1, e: 1, l: 1 });
 const jaucheF = (c, p) => { if (!JFRUCHT[p.k]) return 1; const n = actsOf('jauche', c.b.id, st.year).filter((e) => e.k === 'b' && e.d >= p.a + 21 && e.d <= endOf(p)).length; return 1 + 0.02 * Math.min(3, n); };
 // ---- Totholzhecke ----
 const totHecke = () => (GARD.hedges || []).some((H) => H.k === 'tot');

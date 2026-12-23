@@ -1,7 +1,7 @@
 // ---------- Gartenbuch: Steckbriefe (Etappe F7, R2-3.1) ----------
 // l = botanischer Name, h = Herkunft, t = Wissenswertes. Namen und Herkunft nach den Artikeln der deutschen Wikipedia (22.12.2026), Pflegehinweise aus der Gartenpraxis.
 // Zahlen, die im Spiel rechnen (Saatfenster, Licht, Wasser), kommen nicht von hier, sondern aus dem Modell.
-const PFLBUCH = {
+const PFLBUCH = kat('PFLBUCH', {
   T: { l: 'Solanum lycopersicum', h: 'Mittel- und Südamerika', t: 'Kam im 16. Jahrhundert nach Europa und galt lange als Zierpflanze. Die Blüten bestäuben sich selbst, Hummeln helfen durch Rütteln nach. Blätter und Stängel sind giftig.' },
   b: { l: 'Ocimum basilicum', h: 'Tropen Asiens und Afrikas', t: 'Keimt nur im Licht: Samen andrücken, nicht mit Erde bedecken. In kühlen Nächten stockt es. Wer die Triebspitzen erntet, bekommt eine buschige Pflanze.' },
   M: { l: 'Calendula officinalis', h: 'vermutlich Mittelmeerraum', t: 'Blüht bis zum Frost und sät sich selbst aus. Die Blütenblätter sind essbar und färben Reis und Butter gelb.' },
@@ -58,7 +58,7 @@ const PFLBUCH = {
   yuzu: { l: 'Citrus × junos', h: 'China', t: 'Verträgt mehr Kälte als die meisten Zitrusarten. Verwendet werden vor allem Schale und Saft. In Japan badet man zur Wintersonnenwende mit den Früchten.' },
   ume: { l: 'Prunus mume', h: 'China', t: 'Blüht schon im Spätwinter, oft bei Schnee. Die Früchte isst man nicht roh, sondern eingelegt oder als Sirup.' }, 
   l: { l: 'Zea mays convar. saccharata', h: 'Mexiko', t: 'Oben sitzen die männlichen Blüten, die Kolben sind die weiblichen. Jeder Faden führt zu einem Korn: Bleibt er unbestäubt, fehlt dort das Korn.' }
-};
+});
 const TIERBUCH = [
   ['Regenwurm', 'Zieht Laub in den Boden und verwandelt es in Krümel, die Wasser und Nährstoffe halten. Seine Gänge lüften die Erde. Unter Mulch fühlt er sich am wohlsten.'],
   ['Marienkäfer', 'Käfer und Larven fressen Blattläuse. Die graublauen Larven sehen ganz anders aus als die Käfer: nicht absammeln.'],

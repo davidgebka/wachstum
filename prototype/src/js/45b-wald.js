@@ -4,7 +4,7 @@
 // Bienen, Eichelhäher, Specht und Eichhörnchen. Walnuss hemmt Tomaten und Verwandte über den Wurzeln.
 // rate: Zuwachs in m je Jahr, max: Endhöhe, breit: Kronenradius je Meter Höhe, stamm: Anteil des Stamms, dicht: wie viel Licht die Krone nimmt,
 // laub: Tage von Austrieb und Laubfall (ohne = immergrün), streu: 1 rottet gut, 0 rottet langsam. Zuwachs und Dichte sind geschätzt (docs/modell.md).
-const WALD = {
+const WALD = kat('WALD', {
   linde: { n: 'Linde', rate: 0.35, max: 25, breit: 0.29, stamm: 0.28, dicht: 1, wurzel: 1.1, laub: [112, 296], streu: 1, bluete: [168, 188], farbe: 'blattgruen', herbst: 'ocker', t: 'Blüht im Juni und Juli, dann summt der ganze Baum. Ihr Laub gibt guten Kompost.' },
   birke: { n: 'Birke', rate: 0.6, max: 20, breit: 0.2, stamm: 0.3, dicht: 0.75, wurzel: 1.35, laub: [100, 290], streu: 1, rinde: 'papier', farbe: 'maigruen', herbst: 'ocker', t: 'Wächst schnell und lässt viel Licht durch. Ihre flachen Wurzeln trinken den Beeten das Wasser weg.' },
   eiche: { n: 'Eiche', rate: 0.35, max: 30, breit: 0.34, stamm: 0.26, dicht: 1, wurzel: 0.9, laub: [122, 312], streu: 0, farbe: 'waldgruen', herbst: 'bronze', nuss: 1, t: 'Ein Baum für Generationen. Eichelhäher und Eichhörnchen kommen wegen der Eicheln. Das Laub rottet langsam.' },
@@ -14,9 +14,9 @@ const WALD = {
   pinie: { n: 'Pinie', rate: 0.4, max: 22, breit: 0.34, stamm: 0.6, dicht: 0.9, wurzel: 0.9, streu: 0, rinde: 'bronze', farbe: 'waldgruen', nuss: 1, t: 'Der Schirm sitzt hoch auf dem Stamm: Darunter bleibt Platz, und mittags ist es schattig. Die Nadeln rotten langsam.' },
   zypresse: { n: 'Zypresse', rate: 0.45, max: 18, breit: 0.085, stamm: 0.05, dicht: 1, wurzel: 0.6, streu: 0, farbe: 'waldgruen', t: 'Schlank und dunkel, braucht kaum Platz und wirft nur einen schmalen Schatten.' },
   steineiche: { n: 'Steineiche', rate: 0.25, max: 18, breit: 0.33, stamm: 0.25, dicht: 1, wurzel: 0.9, streu: 0, farbe: 'oliv', nuss: 1, t: 'Die immergrüne Eiche des Mittelmeers. Trockenheit macht ihr nichts, ihr Laub rottet langsam.' }
-};
+});
 const WALDMAX = 3, WALDH0 = 2.2, WALDFEST = 3; // höchstens so viele Bäume, Höhe beim Pflanzen (m), nach so vielen Jahren lässt er sich nicht mehr umsetzen
-const HEMMT = { T: 1, P: 1, I: 1, e: 1 }; // empfindlich gegen den Hemmstoff der Walnuss (Juglon)
+const HEMMT = kat('HEMMT', { T: 1, P: 1, I: 1, e: 1 }); // empfindlich gegen den Hemmstoff der Walnuss (Juglon)
 const waldListe = () => GARD.wald || [], waldById = (id) => waldListe().find((t) => t.id === id), waldArten = () => Object.keys(REG.wald || {}).filter((k) => WALD[k]);
 const waldName = (k) => ((REG.wald || {})[k] || {}).n || WALD[k].n;
 const waldAlt = (t, d) => Math.max(0, st.year - t.y + (Math.min(1, Math.max(0, (d - 110) / 90)) - (t.d > 200 ? 1 : 0))); // Jahrestriebe bis Tag d: Wuchs von Mai bis Juli

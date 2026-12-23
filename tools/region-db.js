@@ -84,66 +84,19 @@ function extractDatabase() {
     return out;
   };
 
-  // 3. Extract Obst (OBST, OSORT, OUL)
-  const obstCtx = {
-    Math, Object, Array,
-    STYLE: { g: () => STYLE.stile.klassisch.obst }
-  };
-  vm.runInNewContext(
-    read('25-obst.js').split('// ----------')[1]
-      ? read('25-obst.js').match(/const OBSTC = [\s\S]*?\n\};[\s\S]*?const OSORT = [\s\S]*?\n\};[\s\S]*?const OUL = [\s\S]*?\n\};/)[0] +
-        '\nthis.__OBST = OBST; this.__OSORT = OSORT; this.__OUL = OUL;'
-      : '',
-    obstCtx
-  );
-
-  // 4. Extract Crops (PLAN, NM2, YLD, REL, FAM, PEREN, PRE, PIK, HARDEN)
-  const kSrc = read('20-kulturen.js');
-  const cropCtx = {
-    Math, Object, Array,
-    NM: { T: 'Tomate', b: 'Basilikum', M: 'Ringelblume', B: 'Buschbohne', K: 'Kohlrabi', C: 'Möhre', Z: 'Zwiebel', S: 'Salat', E: 'Endivie', F: 'Feldsalat', G: 'Phacelia' },
-    STYLE: { g: () => STYLE.stile.klassisch.pflanzen }
-  };
-  const grab = (name) => {
-    const m = kSrc.match(new RegExp(`const ${name} = ([\\s\\S]*?);\\n`));
-    return m ? `const ${name} = ${m[1]};` : `const ${name} = {};`;
-  };
-  const cropBlock = [
-    kSrc.match(/const PLAN = \{[\s\S]*?\n\};/)[0],
-    grab('NM2'),
-    grab('YLD'),
-    kSrc.match(/const REL = \{[\s\S]*?\n\};/)[0],
-    grab('FAM'),
-    kSrc.match(/const PEREN = \{[^}]+\}/)[0] + ';',
-    grab('PRE'),
-    kSrc.match(/const PIK = \{[^}]+\},\s*HARDEN = \{[^}]+\}/)[0] + ';'
-  ].join('\n') + '\nthis.__C = { PLAN, NM2, YLD, REL, FAM, PEREN, PRE, PIK, HARDEN };';
-  vm.runInNewContext(cropBlock, cropCtx);
-  const C = cropCtx.__C;
-
-  // 5. Extract Birds (BIRDX + classic & paper palettes)
-  const bSrc = read('66-getier.js');
-  const birdXBlock = bSrc.match(/const BIRDX = \{[\s\S]*?\n\};/)[0];
-  const birdCtx = { Object, Array };
-  vm.runInNewContext(birdXBlock + '\nthis.__BIRDX = BIRDX;', birdCtx);
-  const BIRDX = birdCtx.__BIRDX;
+  // 3.–5. Kataloge aus dem gebauten Spiel (tools/kern.js)
+  const { wert, keys } = require('./kern');
+  const OBST = wert('OBST'), OSORT = wert('OSORT'), OUL = wert('OUL'), BIRDX = wert('BIRDX');
+  const C = wert('({ PLAN, NM2, YLD, REL, FAM, PEREN, PRE, PIK, HARDEN, CROP })');
   const airMeta = {
     rauchschw: { n: 'Rauchschwalbe', wo: 'luft' },
     mehlschw: { n: 'Mehlschwalbe', wo: 'luft' },
     segler: { n: 'Mauersegler', wo: 'luft' }
   };
 
-  // 6. Extract Pause Icons, Ambience Synths, SAYS
-  const rastBlock = read('91b-rast.js').match(/const RASTDRAW = \{[\s\S]*?\n\};/)[0];
-  const pauseIcons = [...rastBlock.matchAll(/^\s*([a-z]+):/gm)].map((m) => m[1]);
-  const ambBlock = read('92-klang.js').match(/const AMBK = \{[\s\S]*?\n\};/)[0];
-  const ambSynths = [...ambBlock.matchAll(/^\s*([a-z]+):/gm)].map((m) => m[1]);
-  const musvBlock = read('92-klang.js').match(/const MUSV = \{([\s\S]*?)\n\};/)[0];
-  const musVoices = [...musvBlock.matchAll(/^\s*([a-z]+):/gm)].map((m) => m[1]);
-  const callkBlock = read('92-klang.js').match(/const CALLK = \{([\s\S]*?)\n\};/)[0];
-  const birdCallSynths = [...callkBlock.matchAll(/^\s*([a-z]+):/gm)].map((m) => m[1]);
-  const SAYS = eval('({' + read('64-sprueche.js').match(/const SAYS = \{([\s\S]*?)\n\};/)[1] + '})');
-  const sayKeys = Object.keys(SAYS).filter((k) => k !== 'rast');
+  // 6. Pause, Klang, Sprüche
+  const pauseIcons = keys('RASTDRAW'), ambSynths = keys('AMBK'), musVoices = keys('MUSV'), birdCallSynths = keys('CALLK');
+  const sayKeys = keys('SAYS').filter((k) => k !== 'rast');
 
   // 7. Load all 15-region-*.js files dynamically
   const regFiles = schema.regionFiles();
@@ -167,11 +120,11 @@ function extractDatabase() {
 
   // 8. Canonical asset catalogs
   const obst = {};
-  for (const [k, v] of Object.entries(obstCtx.__OBST)) {
+  for (const [k, v] of Object.entries(OBST)) {
     obst[k] = {
       ...v,
-      sorten: obstCtx.__OSORT[k] || [],
-      unterlagen: obstCtx.__OUL[k] || [],
+      sorten: OSORT[k] || [],
+      unterlagen: OUL[k] || [],
       colors: {
         classic: STYLE.stile.klassisch.obst[k] || null,
         paper: resolveObj(STYLE.stile.papier.obst[k] || null)
@@ -181,14 +134,11 @@ function extractDatabase() {
   }
 
   const crops = {};
-  const allCropKeys = Object.keys(C.PLAN).filter((k) => k !== '.');
-  for (const sub of ['G', 'E', 'F']) {
-    if (!allCropKeys.includes(sub)) allCropKeys.push(sub);
-  }
+  const allCropKeys = Object.keys(C.CROP);
   for (const k of allCropKeys) {
     crops[k] = {
       k,
-      name: C.NM2[k] || k,
+      name: C.CROP[k].n,
       family: C.FAM[k] || null,
       yieldKg: C.YLD[k] ?? null,
       perennial: !!C.PEREN[k],
@@ -334,7 +284,7 @@ function extractDatabase() {
       musVoices,
       birdCallSynths,
       sayKeys,
-      saysDefault: SAYS,
+      saysDefault: wert('SAYS'),
       paperPalette: STYLE.paletten.papier
     },
     checks

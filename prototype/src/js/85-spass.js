@@ -63,7 +63,7 @@ const czTreeLine = (t) => {
 // ---------- Gießen fragen, wenn es zum ersten Mal trocken ist ----------
 const czNewDay = (d) => { czMoments(d); czWishDay(d); czWaterNew(d); };
 // ---------- Schöne Momente: gute Nachrichten aus dem Modell; Vorspulen hält dafür nicht an, sondern erzählt sie danach ----------
-const MOMBLOOM = Object.assign({ T: 'Die Tomaten blühen.', R: 'Die Erdbeeren blühen.', Q: 'Der Kürbis blüht.', U: 'Die Gurken blühen.', Y: 'Die Zucchini blühen.', W: 'Die Melone blüht.', X: 'Der Dill blüht gelb.', P: 'Die Kartoffeln blühen.', c: 'Der Schnittlauch blüht lila, die Hummeln kommen.', t: 'Der Thymian blüht.', s: 'Der Salbei blüht blau.', m: 'Die Minze blüht.', u: 'Der Topinambur blüht wie kleine Sonnenblumen.', j: 'Die Johannisbeeren blühen, die ersten Bienen sind da.', q: 'Die Himbeeren blühen.', l: 'Der Mais schiebt seine Fahnen.' }, (typeof REG !== 'undefined' && REG.bloomMsg) || {});
+const MOMBLOOM = kat('MOMBLOOM', Object.assign({ T: 'Die Tomaten blühen.', R: 'Die Erdbeeren blühen.', Q: 'Der Kürbis blüht.', U: 'Die Gurken blühen.', Y: 'Die Zucchini blühen.', W: 'Die Melone blüht.', X: 'Der Dill blüht gelb.', P: 'Die Kartoffeln blühen.', c: 'Der Schnittlauch blüht lila, die Hummeln kommen.', t: 'Der Thymian blüht.', s: 'Der Salbei blüht blau.', m: 'Die Minze blüht.', u: 'Der Topinambur blüht wie kleine Sonnenblumen.', j: 'Die Johannisbeeren blühen, die ersten Bienen sind da.', q: 'Die Himbeeren blühen.', l: 'Der Mais schiebt seine Fahnen.' }, (typeof REG !== 'undefined' && REG.bloomMsg) || {}));
 let momD = -1;
 const momentsOf = (d) => {
   const out = [], seen = new Set();
@@ -302,7 +302,7 @@ ACT.czRund = () => {
 };
 const rgTick = () => { if (rgQ.length && !FIG.path.length && !FIG.act && !FIG.queue && isCozy()) figDo(...rgQ.shift()); };
 // ---------- Wunschgemüse: drei Wünsche fürs Jahr, Erinnerung zur Säzeit, Feier bei der ersten Ernte ----------
-const WISHK = ['T', 'S', 'C', 'K', 'B', 'P', 'Q', 'Z', 'L', 'E', 'F', 'b', 'U', 'Y', 'D', 'N', 'A', 'H', 'V', 'I'];
+const WISHK = kat('WISHK', ['T', 'S', 'C', 'K', 'B', 'P', 'Q', 'Z', 'L', 'E', 'F', 'b', 'U', 'Y', 'D', 'N', 'A', 'H', 'V', 'I']);
 const wishOn = () => st.wish && st.wish.y === st.year ? st.wish : null;
 const wPlanned = (k) => cells.some((c) => c.plan.some((p) => p.k === k));
 // noch zu säen: gewünscht, nicht im Plan und die Säzeit läuft

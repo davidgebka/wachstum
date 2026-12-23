@@ -5,7 +5,7 @@
 // Wie beim Unkraut zählt Versäumtes nur an gelebten Tagen; Vorschau und Sterne nehmen an, dass künftig richtig gelüftet wird.
 // zu, auf: Grad am Tag über der Außenluft bei Sonne im Sommer (Wetter und Jahreszeit dämpfen); nacht: Grad in kühlen Nächten.
 // Unbeheizt bleibt nachts wenig Wärme (Messungen an Tunneln: wenige Grad). Die einzelnen Zahlen sind geschätzt.
-const HUELLE = {
+const HUELLE = kat('HUELLE', {
   kasten: { n: 'Frühbeet', a: 'das Frühbeet', in: 'im Frühbeet', zu: 8, auf: 3, nacht: 3, frueh: 28, spaet: 14, rand: 0.06, max: 4, h: 0.42, offen: 1,
     t: 'Ein Holzrahmen mit Fenstern darauf. Salat, Radieschen und Kohlrabi starten vier Wochen früher. Ist es warm, liegen die Fenster daneben.',
     schritte: [['any', 1, 'Rahmen zimmern'], ['dry', 1, 'Fenster auflegen']] },
@@ -15,10 +15,10 @@ const HUELLE = {
   haus: { n: 'Gewächshaus', a: 'das Gewächshaus', in: 'im Gewächshaus', zu: 10, auf: 3, nacht: 3.5, frueh: 28, spaet: 21, rand: 0.6, max: 8, h: 2.3,
     t: 'Ein kleines Haus mit Tür und einem Gang um das Beet. Am längsten warm, dafür am meisten Arbeit beim Bauen.',
     schritte: [['frost', 3, 'Fundament'], ['any', 2, 'Rahmen aufstellen'], ['dry', 2, 'Verglasen'], ['any', 1, 'Tür und Dachfenster']] }
-};
+});
 const HAUTO = { n: 'Automatischer Fensteröffner', t: 'Ein Zylinder mit Wachs: Es dehnt sich in der Wärme aus und drückt das Fenster auf, ganz ohne Strom. Danach lüftet es sich von selbst.', schritte: [['any', 1, 'Fensteröffner anschrauben']] };
 const HACTS = ['hauf', 'hzu'], HTOTEN = 38; // ab so viel Grad drinnen nimmt jede Pflanze Schaden
-const HFRUCHT = { T: 1, I: 1, U: 1, Y: 1, W: 1, Q: 1, B: 1, b: 1, e: 1 }; // trägt länger, wenn der Frost später kommt
+const HFRUCHT = kat('HFRUCHT', { T: 1, I: 1, U: 1, Y: 1, W: 1, Q: 1, B: 1, b: 1, e: 1 }); // trägt länger, wenn der Frost später kommt
 const hName = (k) => (REG.huelle && REG.huelle[k] && REG.huelle[k].n) || HUELLE[k].n;
 const hSatz = (k) => (REG.huelle && REG.huelle[k] && REG.huelle[k].t) || HUELLE[k].t;
 const hSchritte = (k) => (REG.huelle && REG.huelle[k] && REG.huelle[k].form === 'rohr' ? [['frost', 1, 'Rohre stecken'], ['any', 1, 'Rohre verbinden'], ['dry', 1, 'Folie spannen'], ['any', 1, 'Tür und Seitenrolle']] : HUELLE[k].schritte);

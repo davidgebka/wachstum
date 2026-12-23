@@ -130,7 +130,7 @@ const rastAuto = (t) => {
   return rastStart(t, false);
 };
 // ---------- Spuren und Tiere (Bild) ----------
-const RASTDRAW = {
+const RASTDRAW = kat('RASTDRAW', {
   brot: (g, x, y) => { fE(g, x, y, 7, 4.5, SZRC.brot); fE(g, x, y - 1.2, 7, 2.6, SZRC.brotKruste); fE(g, x - 2, y, 1, 0.8, SZRC.brotKorn); fE(g, x + 2, y + 0.8, 1, 0.8, SZRC.brotKorn); },
   radi: (g, x, y) => { fE(g, x, y, 4.2, 3.6, SZRC.radi); fE(g, x + 3.8, y + 0.4, 2.2, 1.2, SZRC.radiWeiss); fL(g, SZRC.radiGruen, 1.4, [[x - 3.6, y - 1], [x - 7, y - 4]]); },
   brezel: (g, x, y) => { g.strokeStyle = SZRC.brezel; g.lineWidth = 2.2; g.beginPath(); g.ellipse(x, y, 5.2, 3.4, 0, 0, 7); g.stroke(); fL(g, SZRC.brezel, 2, [[x - 3, y + 1], [x + 3, y - 1]]); fE(g, x - 4, y - 2.4, 0.8, 0.6, SZRC.brezelSalz); fE(g, x + 3, y + 2.5, 0.8, 0.6, SZRC.brezelSalz); },
@@ -143,7 +143,7 @@ const RASTDRAW = {
   onigiri: (g, x, y) => { fP(g, '#f7f4ec', [[x, y - 8], [x + 7.2, y + 2.6], [x - 7.2, y + 2.6]]); fP(g, '#28312b', [[x - 3.2, y - 1.6], [x + 3.2, y - 1.6], [x + 4.2, y + 2.6], [x - 4.2, y + 2.6]]); },
   hoshigaki: (g, x, y) => { fE(g, x, y, 5.8, 4.2, '#c86022'); fE(g, x, y - 0.8, 4.8, 2.8, '#de7a32'); fL(g, '#f2e8dc', 0.9, [[x - 2.5, y - 0.2], [x + 2.5, y - 0.2]]); fL(g, '#4f3a2c', 1.2, [[x, y - 4], [x, y - 6.8]]); },
   ocha: (g, x, y) => { fE(g, x, y + 0.6, 5.8, 1.6, '#c8c0b2'); fP(g, '#6a5b4e', [[x - 4.6, y - 7.4], [x + 4.6, y - 7.4], [x + 3.6, y + 0.2], [x - 3.6, y + 0.2]]); fE(g, x, y - 7.2, 4.2, 1.2, '#8fa64a'); }
-};
+});
 const rastTraceTex = {};
 const rastTex = (kit) => rastTraceTex[kit] || (rastTraceTex[kit] = hiTex(56, 34, (g) => {
   const [dr, f1, f2] = kit.split('|');

@@ -1,8 +1,8 @@
 // ---------- Dauerkulturen und Beerensträucher: Aufbau über Jahre und Schnitt (Etappe W, I10) ----------
 // Rhabarber, Johannisbeere und Himbeere tragen erst nach und nach. Eine Pflanzung merkt sich dafür ihr Pflanzjahr (p.y);
 // ohne Jahr steht sie schon lange. ug: so viele Jahre hintereinander blieb das alte Holz stehen.
-const AUFBAU = { h: [0, 0.4, 0.8, 1], j: [0, 0.35, 0.75, 1], q: [0, 0.7, 1] };
-const RUTE = { j: 1, q: 1 }, RUTE_BIS = 335;
+const AUFBAU = kat('AUFBAU', { h: [0, 0.4, 0.8, 1], j: [0, 0.35, 0.75, 1], q: [0, 0.7, 1] });
+const RUTE = kat('RUTE', { j: 1, q: 1 }), RUTE_BIS = 335;
 const dauerF = (p) => { const A = AUFBAU[p.k]; if (!A) return 1; const n = p.y ? Math.max(0, st.year - p.y) : 99; return A[Math.min(A.length - 1, n)] * Math.max(0.55, 1 - 0.2 * (p.ug || 0)); };
 // Tag, ab dem geschnitten wird: zwei Tage nach dem Ende der Ernte
 const ruteAb = (b) => { let m = 0; b.cells.forEach((c) => c.plan.forEach((p) => { if (RUTE[p.k] && p.stop == null && p.hw && p.hw[1] < 366) m = Math.max(m, Math.floor(p.hw[1]) + 2); })); return m; };
@@ -14,7 +14,7 @@ const dauerNeu = (p, b, y, still) => {
   const ug = RUTE[p.k] && p.a <= 1 && !still && !ruteDa(b, y) ? Math.min(2, (p.ug || 0) + 1) : 0; if (ug) { o.ug = ug; o.y = o.y || y - 5; } return o.y ? o : undefined;
 };
 // ---------- Stadien und Bild ----------
-const DAUERTEXT = { h: 'Stangen', u: 'Knollen', j: 'Beeren', q: 'Beeren' };
+const DAUERTEXT = kat('DAUERTEXT', { h: 'Stangen', u: 'Knollen', j: 'Beeren', q: 'Beeren' });
 const dauerStufe = (p, d) => {
   const w = PERBL[p.k], k = p.k, jung = p.hw && p.hw[0] > 366;
   if (d < (k === 'u' ? 105 : k === 'h' ? 78 : 88)) return k === 'u' && !jung && d < 90 ? 'Knollen liegen im Boden' : 'Winterruhe';
@@ -35,7 +35,7 @@ const dauerLook = (p, d, sc) => {
 const beereRispe = (m, x, y, fr) => { for (let q = 0; q < 4; q++) m.F(fr === 'r' ? 'berry' : 'berryG', circ(x + (q % 2 ? 1.2 : -1.2), y + q * 2.3, 1.7 - q * 0.15)); };
 const himbeere = (m, x, y, fr) => { m.F(fr === 'r' ? 'berry' : 'berryG', ell(x, y, 2.3, 2.7)); m.F('leaf3', petals(x, y - 2.4, 1.4, 5)); };
 const JZWEIG = [[-20, -40], [-12, -52], [-3, -58], [7, -55], [15, -47], [21, -36]], QRUTE = [[-9, -66], [-2, -76], [5, -72], [11, -60]];
-const SHDAUER = {
+const SHDAUER = kat('SHDAUER', {
   h: (o) => {
     const m = mk();
     if (o.ph === 'k') { [[-5, 0], [1, 0], [6, 0]].forEach(([x], i) => m.F('chard', ell(x, -1.5, 2.6, i === 1 ? 4 : 3))); return m.s; }
@@ -70,10 +70,10 @@ const SHDAUER = {
     if (o.fr) F.forEach(([x, y]) => himbeere(m, x, y, o.fr));
     return m.s;
   }
-};
-const TOPDAUER = {
+});
+const TOPDAUER = kat('TOPDAUER', {
   h: (o) => { const m = mk(); if (o.ph === 'k') { [[-4, 0], [3, -2], [1, 4]].forEach(([x, y]) => m.F('chard', circ(x, y, 2.6))); return m.s; } for (let q = 0; q < 8; q++) { const a = q * 45 + 12, r = o.ph === 'a' ? 6 : 15, e = pol(a, r); m.S('chard', 'M0 0L' + P(e[0], e[1]), 2.4); m.L(q % 2 ? 'leaf' : 'leaf2', e[0] * 0.8, e[1] * 0.8, a, o.ph === 'a' ? 8 : 18, o.ph === 'a' ? 6 : 13); } if (o.fl) [[-2, -2], [3, 1], [0, 4]].forEach(([x, y]) => m.F('flowerW', petals(x, y, 3, 5))); return m.s; },
   u: (o) => { const m = mk(); if (o.ph === 'k') { m.F('thymeS', circ(-3, 0, 1.6)); m.F('thymeS', circ(4, 2, 1.6)); return m.s; } for (let q = 0; q < 10; q++) m.L(q % 2 ? 'leaf' : 'leaf2', 0, 0, q * 36, q % 2 ? 18 : 13, 5); if (o.fl) [[-6, -5], [7, -2], [0, 8]].forEach(([x, y]) => { m.F('flower', petals(x, y, 5, 9)); m.F('flowerC', circ(x, y, 1.7)); }); return m.s; },
   j: (o) => { const m = mk(); for (let q = 0; q < 9; q++) { const e = pol(q * 40, 24); m.S('twig', 'M0 0L' + P(e[0], e[1]), 1.6); } if (o.ph === 'k') return m.s; for (let q = 0; q < 26; q++) { const e = pol(q * 137.5, 4.6 * Math.sqrt(q)); m.F(q % 3 ? 'leaf' : 'leaf2', petals(e[0], e[1], o.ph === 'a' ? 3 : 6, 5)); } if (o.fr) for (let q = 0; q < 12; q++) { const e = pol(q * 137.5 + 40, 7 * Math.sqrt(q)); m.F(o.fr === 'r' ? 'berry' : 'berryG', circ(e[0], e[1], 1.9)); m.F(o.fr === 'r' ? 'berry' : 'berryG', circ(e[0] + 2, e[1] + 1.8, 1.7)); } return m.s; },
   q: (o) => { const m = mk(); for (let q = 0; q < 6; q++) { const e = pol(q * 60 + 10, 14); m.S('twig', 'M0 0L' + P(e[0], e[1]), 1.3); } if (o.ph === 'k') return m.s; for (let q = 0; q < 9; q++) { const e = pol(q * 137.5, 5 * Math.sqrt(q)); [-34, 0, 34].forEach((w) => m.L(w ? 'leaf2' : 'leaf', e[0], e[1], q * 137.5 + w, o.ph === 'a' ? 5 : 10, o.ph === 'a' ? 2.4 : 4.6)); } if (o.fl || o.fr) [[-9, 3], [7, -7], [3, 10], [11, 5], [-5, -11]].forEach(([x, y]) => (o.fr ? himbeere(m, x, y, o.fr) : m.F('flowerW', petals(x, y, 2.4, 5)))); return m.s; }
-};
+});

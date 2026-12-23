@@ -29,7 +29,7 @@ const sanCat = (o) => (o && typeof o === 'object' ? { n: cleanTxt(o.n, 18) || pe
 // opts: [Schlüssel, Beschriftung, 'sw' (Farbknopf) oder 'chip' (Textknopf), Auswahl]
 // Hund: nur einer je Garten, denn seine Wirkung (Katzen, Löcher, Flecken) ist je Garten einmal gerechnet. Katze: eine (Etappe F4);
 // alte Spielstände mit zwei Katzen behalten beide (lade = so viele bleiben beim Laden).
-const PETSP = {
+const PETSP = kat('PETSP', {
   hund: {
     n: 'Hund', max: 1, id: 'dog', pre: 'd', def: DOG0, san: sanDog, names: ['Fiete', 'Bello'],
     opts: [['fur', 'Fell', 'sw', Object.keys(DOGFUR).map((k) => [k, k, DOGFUR[k][4] || DOGFUR[k][0]])], ['ears', 'Ohren', 'chip', [['schlapp', 'Schlappohren'], ['steh', 'Stehohren']]], ['tail', 'Schwanz', 'chip', DOGTAIL]],
@@ -47,7 +47,7 @@ const PETSP = {
     opts: [['panzer', 'Panzer', 'sw', Object.keys(HAUSC.schildPanzer).map((k) => [k, k, HAUSC.schildPanzer[k][0]])]],
     note: 'Die Landschildkröte wandert gemächlich über die Wiese und frisst Löwenzahn. Von November bis März schläft sie eingegraben unter Laub. Im Beet richtet sie nichts an.'
   }
-};
+});
 // ein Tier prüfen: bekannte Art, Name und Aussehen der Art; sonst null
 const sanPet = (o) => { const sp = o && typeof o === 'object' && PETSP[o.sp] ? o.sp : null; return sp ? Object.assign({ sp }, PETSP[sp].san(o)) : null; };
 // Liste prüfen: höchstens PETMAX Tiere, je Art höchstens max. Hier zählt nur der Katalog; was ein Paket anbietet, gilt nur beim Hinzufügen.

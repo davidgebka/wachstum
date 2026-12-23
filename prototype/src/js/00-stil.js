@@ -70,8 +70,9 @@ const STYLE = {
   // werden über die Palette aufgelöst (Zwischenspeicher je Stil und Gruppe). Gruppen stehen in 00a-stil-*.js. Wer das Ergebnis verändert, kopiert es vorher.
   g(gruppe) {
     const k = this.stile.klassisch[gruppe], a = this.stile[this.akt];
-    if (!a || a === this.stile.klassisch || !a[gruppe]) return k;
-    const key = this.akt + '|' + gruppe; return this._gc[key] || (this._gc[key] = this.aufl(Object.assign({}, k, a[gruppe])));
+    const key = this.akt + '|' + gruppe, neu = (T) => katFarben(gruppe, T, (v) => this.aufl(v)); // dazu die Farben neuer Einträge (00-katalog.js)
+    if (!a || a === this.stile.klassisch || !a[gruppe]) return k && (this._gc[key] || (this._gc[key] = neu(k)));
+    return this._gc[key] || (this._gc[key] = neu(this.aufl(Object.assign({}, k, a[gruppe]))));
   },
   // Farbe (oder Zahl) einer Rolle im aktiven Stil; unbekannter Stil oder fehlende Rolle fällt auf „klassisch“ zurück
   c(name) {

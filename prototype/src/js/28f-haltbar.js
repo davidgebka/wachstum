@@ -18,5 +18,5 @@ const sanHalt = (s) => {
   const ganz = (v, a, b, d) => (Number.isFinite(+v) ? Math.max(a, Math.min(b, Math.round(+v))) : d), zahl = (v, b) => (Number.isFinite(+v) ? Math.max(-9, Math.min(b, +v)) : 0);
   s.darre = (Array.isArray(s.darre) ? s.darre : []).filter((e) => e && haltDef(e.id)).slice(0, HALTMAX * 3).map((e) => ({ id: e.id, p: zahl(e.p, 400), y: ganz(e.y, 2000, 2200, s.year), d: ganz(e.d, 1, 366, 1), s: ganz(e.s, 0, 999, 0) }));
   const g = s.glas; s.glas = {}; if (g && typeof g === 'object' && !Array.isArray(g)) Object.keys(g).slice(0, 40).forEach((k) => { if (/^[a-z_]{2,20}$/.test(k) && +g[k] > 0) s.glas[k] = ganz(g[k], 1, 999, 1); });
-  const v = s.verbr; s.verbr = { y: s.year, k: {} }; if (v && v.y === s.year && v.k && typeof v.k === 'object') Object.keys(v.k).slice(0, 60).forEach((k) => { if (/^[A-Za-z]{1,2}$/.test(k) && +v.k[k] > 0) s.verbr.k[k] = zahl(v.k[k], 9999); });
+  const v = s.verbr; s.verbr = { y: s.year, k: {} }; if (v && v.y === s.year && v.k && typeof v.k === 'object') Object.keys(v.k).slice(0, 60).forEach((k) => { if (/^\p{L}{1,2}$/u.test(k) && +v.k[k] > 0) s.verbr.k[k] = zahl(v.k[k], 9999); });
 };

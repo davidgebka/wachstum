@@ -6,22 +6,22 @@
 // kap = Liter; ohne kap gilt, was die Region und der Ausbau vorgeben (300 oder 500 l, Zisterne in Ligurien 1200 l).
 // offen = offene Wasserfläche in m²: Dort fällt Regen direkt hinein, und an heißen Tagen verdunstet Wasser.
 // frei = steht nicht am Schuppen, sondern wo man will; das Fallrohr läuft unter der Erde hin.
-const TANKART = {
+const TANKART = kat('TANKART', {
   tonne: { n: 'Regentonne', t: 'Rund, mit Deckel. Als große Tonne auch mit 500 l.', hw: 0.325, hd: 0.325, h: 0.95, rund: 1 },
   fass: { n: 'Holzfass (Oke)', t: 'Aus Zedernholz, mit Reifen gespannt. Auch mit 500 l.', hw: 0.325, hd: 0.325, h: 0.95, rund: 1 },
   zisterne: { n: 'Gemauerte Zisterne', t: 'Der Schacht reicht tief in die Terrasse, oben ist nur der gemauerte Kopf mit Deckel zu sehen.', hw: 0.41, hd: 0.41, h: 0.91 },
   ibc: { n: 'IBC-Container', t: 'Kunststofftank im Gitterkorb, gebraucht vom Hof. Du siehst, wie voll er ist.', hw: 0.6, hd: 0.5, h: 1.16, kap: 1000 },
   amamizu: { n: 'Schmaler Wandtank (Amamizu)', t: 'Flach an der Wand, direkt am Fallrohr. Passt in enge Ecken.', hw: 0.2, hd: 0.36, h: 1.25, kap: 200 },
   ring: { n: 'Betonring-Zisterne', t: 'Offener Ring, zwei Meter breit, steht frei im Garten. Im Hochsommer verdunstet ein Teil.', hw: 1, hd: 1, h: 0.85, rund: 1, kap: 1800, offen: 2.5, frei: 1 }
-};
-const KOMPART = {
+});
+const KOMPART = kat('KOMPART', {
   latten: { n: 'Lattensilo', t: 'Vier Pfosten und Holzlatten mit Luft dazwischen.', h: 0.8 },
   draht: { n: 'Drahtgitter', t: 'Ein Ring aus Draht: billig, luftig, schnell versetzt.', h: 0.8 },
   thermo: { n: 'Thermokomposter', t: 'Geschlossen und gedämmt, mit Deckel und Klappe unten.', h: 0.95, zu: 1 },
   miete: { n: 'Erdmiete', t: 'Ein flacher Haufen, abgedeckt mit einer Strohmatte.', h: 0.5 },
   bokashi: { n: 'Bokashi-Eimer', t: 'Küchenreste gären luftdicht im Eimer und reifen dann in der Erde daneben.', h: 0.5, zu: 1 },
   wurm: { n: 'Wurmkiste', t: 'Drei Etagen, in denen Kompostwürmer arbeiten.', h: 0.8, zu: 1 }
-};
+});
 Object.entries(TANKART).forEach(([k, A]) => unlockReg('tank:' + k, { cat: 'bau', label: A.n, hint: 'Ab Jahr 2', defaultFree: false, year: 2 }));
 Object.entries(KOMPART).forEach(([k, A]) => unlockReg('komp:' + k, { cat: 'bau', label: A.n, hint: 'Ab Jahr 2', defaultFree: false, year: 2 }));
 const tankFrei = (k) => regF('tanks').includes(k) || isFrei('tank:' + k), kompFrei = (k) => regF('komposte').includes(k) || isFrei('komp:' + k);

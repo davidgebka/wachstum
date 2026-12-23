@@ -35,6 +35,15 @@ test('Prüfregionen im Browser: Garten, Haus und Figur werden ohne Fehler gezeic
   }
 });
 
+test('Neues an einer Stelle: Kultur mit fremdem Buchstaben, Baum, Hecke, Vogel und Möbel (Y6)', async () => {
+  const p = rechner({ region: 'prtropen' });
+  const stand = () => window.__api.tx((o) => { const s = window.__st; s.day = 280; o.neuRechnen(); const G = o.GARD; return { ä: o.ernte()['ä'] || 0, zeile: o.BEDS[0].cells.map((c) => c.ch).join(''), baum: G.trees.map((t) => t.art).includes('pruefbaum'), hecke: G.hedges.map((h) => h.k), deko: G.deko.map((d) => d.k || d.art) }; });
+  const vor = await p.evaluate(() => window.__api.tx((o) => { const G = JSON.parse(JSON.stringify(o.GARD)); const B = G.beds[0]; delete B.cells; delete B.nx; delete B.nz; B.rows = ['ääää', 'ääää']; G.trees = [Object.assign({}, G.trees[0], { art: 'pruefbaum', v: undefined, ul: undefined })]; G.hedges = [{ s: 'N', k: 'pruefhecke' }]; o.gardSet(G); o.buildGrid(); o.neuRechnen(); window.__api.urgent(); o.naturBuch(); window.__api.save(); return 'ääääääää'; }));
+  const a = await p.evaluate(stand), b = await p.neuLaden(() => {}).evaluate(stand);
+  expect(a).toMatchObject({ zeile: vor, baum: true, hecke: ['pruefhecke'] }); expect(a.ä).toBeGreaterThan(0.5); expect(b).toEqual(a);
+  expect(await p.evaluate(() => window.__E("[nmK('ä'), COL['ä'], KULTKEY.test('ä'), !!CROP['ä'], CANDS.includes('ä'), ORDALL.includes('ä'), BIRDX.pruefvogel.n, DEKO_KAT.pruefbank.n, GETC.voegel.pruefvogel.body]"))).toEqual(['Prüfknolle', expect.stringMatching(/^#[0-9a-f]{6}$/), true, true, true, true, 'Prüfvogel', 'Prüfbank', expect.stringMatching(/^#[0-9a-f]{6}$/)]);
+});
+
 test('Bekannte Lücken: Klima und Jahreslauf (Y2)', async () => {
   const lies = (region) => rechner({ region }).evaluate(() => window.__api.tx((o) => { window.__st.day = 366; o.neuRechnen(); const e = o.ernte(), P = o.cells.flatMap((c) => c.plan).filter((q) => q.k === 'T'); return { T: e.T || 0, Ol: e.Ol || 0, reif: P.length ? P[0].m : 0 }; }));
   const [polar, sued] = await Promise.all(['prpolar', 'prsued'].map(lies)), da = [];

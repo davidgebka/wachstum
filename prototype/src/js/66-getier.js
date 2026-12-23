@@ -98,7 +98,7 @@ const ballT = KPAR ? kTex(80, 60, (g) => kIgelBall(g, TIERC)) : hiTex(80, 60, (g
 // Merkmale: cap Kappe, bib Kehlfleck, dot Wangenfleck, mask Gesicht um den Schnabel, bar/bar2 Flügelbinden, spots Sprenkel,
 // eye Augenstreif, neck Halsfleck, nape Nackenfleck, vent Unterschwanz, bk Schnabelform (dick, lang), tl Schwanzlänge, leg Beinfarbe,
 // slim: große Arten mit schlankem Rumpf und kleinerem Kopf (sonst wirken sie wie aufgeblasene Singvögel)
-const BIRDX = {
+const BIRDX = kat('BIRDX', {
   amsel: { n: 'Amsel', w: 0.24 },
   rotk: { n: 'Rotkehlchen', w: 0.15, round: 1 },
   meise: { n: 'Kohlmeise', w: 0.14 },
@@ -136,7 +136,7 @@ const BIRDX = {
   hashibuto: { bk: 'lang', w: 0.46, slim: 1 },
   haeher: { bk: 'dick', tl: 1.15, w: 0.34 },
   tuerkent: { w: 0.3, tl: 1.25, slim: 1 }
-};
+});
 // Farben je Art aus dem Stil-Paket, dazu Name, Größe und Formmerkmale
 const BIRD = Object.fromEntries(Object.keys(BIRDX).map((k) => [k, Object.assign({}, GETC.voegel[k], BIRDX[k])]));
 const beakPts = (C, hx, hy, peck) => {

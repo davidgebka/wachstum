@@ -7,7 +7,7 @@ const HERK = {
   j: { n: 'Jungpflanze', lang: 'Jungpflanze gekauft', y: 0.96, n2: 1, w: 1, kr: 1.15, rot: 0, preis: 2, arbeit: 1, risiko: 1, robust: 1, beleg: 'belegt', t: 'Kommt sofort ins Beet. Sie stammt aus dem Gewächshaus, ist noch weich und stockt draußen ein paar Tage.' },
   v: { n: 'Veredelt', lang: 'Veredelt gekauft', y: 1.12, n2: 1.12, w: 1.05, kr: 1, rot: 0.6, preis: 3, arbeit: 2, risiko: 1, robust: 3, beleg: 'plausibel', t: 'Steht auf der kräftigen Wurzel einer anderen Pflanze. Trägt oft mehr und verträgt müden Boden, braucht aber mehr Kompost und Wasser. Die Veredelungsstelle bleibt über der Erde.' }
 };
-const VEREDELT = { T: 1, I: 1, e: 1, U: 1, W: 1 };
+const VEREDELT = kat('VEREDELT', { T: 1, I: 1, e: 1, U: 1, W: 1 });
 const herkArten = (k) => (PRE[k] && k !== 'P' && !isPerennial(k) ? VEREDELT[k] ? ['s', 'j', 'v'] : ['s', 'j'] : []);
 const sanHerk = (k, h) => (herkArten(k).includes(h) ? h : null);
 const herkOf = (p, f) => (p.hk && HERK[p.hk] ? HERK[p.hk][f] : 1);

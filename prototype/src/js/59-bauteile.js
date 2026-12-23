@@ -105,7 +105,7 @@ const kompostModell = (G, art) => {
 // ---------- Baumkronen je Art (Katalog KRONE, OBST[k].krone) ----------
 // Statt vieler Kugeln ein facettierter Körper mit klarem Umriss. „huelle“: ein Körper um die ganze Krone; er folgt den Leitästen, ein Schnitt
 // auf einer Seite ist also zu sehen. „polster“: je Ast ein Laubpolster (Olive, Ume, Feige). profil: [Höhe 0–1, Breite 0–1] von unten nach oben.
-const KRONE = {
+const KRONE = kat('KRONE', {
   rund: { art: 'huelle', profil: [[0, 0.42], [0.2, 0.86], [0.45, 1], [0.72, 0.8], [0.92, 0.42]], lappen: 5, tiefe: 0.09 }, // Apfel: breit und rund
   kegel: { art: 'huelle', profil: [[0, 0.55], [0.12, 0.95], [0.34, 0.86], [0.62, 0.54], [0.86, 0.24]], lappen: 4, tiefe: 0.06, breit: 0.86, hoch: 0.25 }, // Birne: schmal und spitz
   oval: { art: 'huelle', profil: [[0, 0.3], [0.2, 0.74], [0.5, 1], [0.78, 0.82], [0.94, 0.4]], lappen: 4, tiefe: 0.07, breit: 0.9, hoch: 0.12 }, // Zwetschge
@@ -116,7 +116,7 @@ const KRONE = {
   wolken: { art: 'polster', orte: [[0.92, 1.15], [0.5, 0.8]], flach: 0.72, profil: [[0, 0.62], [0.22, 0.98], [0.52, 1], [0.82, 0.66]] }, // Olive: lockere, silbrige Polster
   etagen: { art: 'polster', orte: [[0.96, 1.25], [0.52, 0.95]], flach: 0.4, profil: [[0, 0.85], [0.3, 1], [0.7, 0.78]] }, // Ume: flache Etagen
   schalen: { art: 'polster', orte: [[0.95, 1.35]], flach: 0.62, profil: [[0, 0.9], [0.25, 1], [0.6, 0.86], [0.88, 0.5]] } // Feige: wenige breite Schirme
-};
+});
 const kroneRnd = (s) => () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
 // Körper aus Ringen: breite(φ) = Radius nach Richtung, unten/oben = Höhen. Liefert Geometrie (Maßstab 1, zwei Gruppen: Seite, Licht) und Punkte für Blüten und Früchte.
 const kroneKoerper = (F, breite, yb, yt, rnd, N) => {

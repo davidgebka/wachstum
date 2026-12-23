@@ -17,24 +17,35 @@ const ORT = {
   prleer: { lat: 48, lon: 10, clim: null }
 };
 // Bauten und Ränder, die es im Spiel nicht gibt oder die nicht zusammengehören; Garten aus Ligurien, damit die Ernte vergleichbar ist
-const NEU = "house: {}, shedStyle: 'naya', erweiterung: S.erweiterung";
+const BAU = "house: {}, shedStyle: 'naya', erweiterung: S.erweiterung";
 const PAKET = {
-  prtropen: NEU + ", edge: 'keine'",
-  prsued: NEU + ", edge: 'neu'",
-  prpolar: NEU + ", edge: 'keine', can: { lawn: false, power: true, tap: true }",
+  prtropen: BAU + ", edge: 'keine', crops: ['ä', ...REGDEF.jp(S).crops], trees: ['pruefbaum', ...REGDEF.jp(S).trees], hedges: ['pruefhecke', 'tot'], birds: [{ ...REGDEF.jp(S).birds[0], k: 'pruefvogel', n: 'Prüfvogel' }, ...REGDEF.jp(S).birds], win: { ...REGDEF.jp(S).win, ä: [100, 160] }, cropNames: { ...REGDEF.jp(S).cropNames, ä: 'ä' }, treeSay: { ...REGDEF.jp(S).treeSay, pruefbaum: 'ä' }",
+  prsued: BAU + ", edge: 'neu'",
+  prpolar: BAU + ", edge: 'keine', can: { lawn: false, power: true, tap: true }",
   // fast nichts vorhanden: ein kleines Beet, sonst alles leer, was heute schon leer sein darf
   prleer: `house: { kind: 'neu' }, edge: 'neu', shedStyle: 'gartenhaus', can: { lawn: false, power: false, tap: false }, trees: [], hedges: [], anker: [], fauna: {}, wald: {}, nutz: {}, wild: undefined, erweiterung: undefined, unkraut: undefined,
     rankhilfen: [], huelle: {}, gesten: [], birdCalls: [], amb: [], music: undefined, recipes: [], goals: [], chapters: [], pets: { arten: [], start: [], def: {}, names: {} }, deko: {}, pergola: undefined, chr: { hats: [], regen: S.chr.regen },
     g0: () => ({ name: 'leer', loc: 'prleer', lawn: { w: 8, d: 6 }, trees: [], beds: [{ id: 'I', name: 'x', x: 0, z: 0, type: 'boden', h: 0.14, wc: 60, n0: 9, minr: 0.06, rows: ['TTTT'] }], paths: [], heap: { x: 3, z: 2 }, shed: { x: -3, z: -2 } })`
 };
+// Neues, das kein Katalog kennt, je als ein Eintrag (00-katalog.js); wächst in prtropen
+const NEUES = `
+NEU['ä'] = { PLAN: [{ n: 'Prüfknolle', a: 130, m: 200, e: 290, hw: [230, 290], s0: 0.4, s1: 1.2, root: [10, 40], bio: 'dikot' }], YLD: 0.9, FAM: 'Windengewächse', LD: 0.8, KC: 1, BT: 7, SLUG: 0.3, FROSTK: 1, WISHK: true, ORDALL: true,
+  farben: { 'pflanzen.kultur': '@Or' }, PFLBUCH: { l: 'Probatio', h: 'nirgends', t: 'Nur für den Test.' }, SHAPES: (o) => SHAPES.S(o), TOPV: (o) => TOPV.S(o) };
+NEU.pruefbaum = { OBST: { krone: 'rund', n: 'Prüfbaum', baum: 'Prüfbaum', pl: 'Prüfäpfel', k: 'Pb', bloom: 118, chill: 400, frostMin: -20, leafCol: '#5a824a', fruitS: 0.05, fruitSy: 1, ykg: 3, sizeK: 0.2, scab: null, mon: null, wick: null, wf: 0, neigh: 0.7, cut: 'winter', kc: 0.8 },
+  OSORT: [{ id: 'eins', n: 'Eins', bl: 0, pl: 200, sf: 1, sc: 0.2, alt: 0.3, m: 0.1, h: 260, hl: 20, lager: 'kurz', note: 'Nur für den Test' }],
+  OUL: [{ id: 'uv', n: 'Unterlage', w: 'mittelstark', H: 3, R: 1.3, vig: 0.8, cap: 110, ff: 3, stem: 0.9, root: 1, form: 'Hausbaum', note: 'Nur für den Test' }],
+  KRONE: { art: 'huelle', profil: [[0, 0.42], [0.2, 0.86], [0.45, 1], [0.72, 0.8], [0.92, 0.42]], lappen: 5, tiefe: 0.09 }, farben: { obst: { col: '@R', unripe: '@Gf', blos: '@Weiss' } }, PFLBUCH: { l: 'Arbor', h: 'nirgends', t: 'Nur für den Test.' } };
+NEU.pruefhecke = { HEDGE: { n: 'Prüfhecke', h0: 0.8, rate: 0.4, max: 2, cut: 1.5, leaf: [100, 300], winter: 0.5, t: 'Nur für den Test.' } };
+NEU.pruefvogel = { BIRDX: { n: 'Prüfvogel', w: 0.2 }, farben: { 'getier.voegel': { body: '@B', back: '@B', belly: '@Weiss', head: '@B', beak: '@Or', ring: '@Or', tail: '@B' } } };
+NEU.pruefbank = { DEKO_KAT: { n: 'Prüfbank', desc: 'Nur für den Test.', unlock: '', r: 0.8, s: 1, bau: 'gelbebank', var: { sued: { n: 'Prüfbank', c: TOPF.ocker, c2: TOPF.stroh } } } };`;
 const PRUEF = Object.keys(PAKET);
 const istPruef = (k) => PRUEF.includes(k);
 // Marken im gebauten Skript: Pakete vor dem Anlegen, Standorte hinten an LOCS. felder: { Region: 'feld: Wert, …' } überschreibt für einen Test
-const M1 = '// ---------- Aktive Region ----------', M2 = 'Object.values(LOCS).forEach((l) => { l.reg = ';
+const M1 = '// ---------- Aktive Region ----------', M2 = 'Object.values(LOCS).forEach((l) => { l.reg = ', M0 = 'const NEU = {};';
 const einbauen = (js, felder = {}) => {
-  for (const m of [M1, M2]) if (js.split(m).length !== 2) throw new Error('Prüfregionen: Marke im Skript nicht genau einmal gefunden: ' + m);
+  for (const m of [M0, M1, M2]) if (js.split(m).length !== 2) throw new Error('Prüfregionen: Marke im Skript nicht genau einmal gefunden: ' + m);
   const pak = PRUEF.map((k) => `REGDEF.${k} = (S) => ({ ...REGDEF.jp(S), wip: false, n: '${k}', loc0: '${k}', g0: () => ({ ...REGDEF.lig(S).g0(), loc: '${k}' }), ${PAKET[k]}${felder[k] ? ', ' + felder[k] : ''} });`).join('\n');
   const ort = PRUEF.map((k) => `LOCS.${k} = ${JSON.stringify({ n: k, reg: k, lat: ORT[k].lat, lon: ORT[k].lon, pvm: Array(12).fill(3), clim: ORT[k].clim })};${ORT[k].clim ? '' : ` LOCS.${k}.clim = KLIMA.genua;`}`).join('\n');
-  return js.replace(M1, () => pak + '\n' + M1).replace(M2, () => ort + '\n' + M2);
+  return js.replace(M0, () => M0 + NEUES).replace(M1, () => pak + '\n' + M1).replace(M2, () => ort + '\n' + M2);
 };
 module.exports = { PAKETE, REGIONEN, EIGENE, PRUEF, istPruef, jeRegion, einbauen };

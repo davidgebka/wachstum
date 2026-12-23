@@ -84,15 +84,21 @@ Fehlt eine Quelle oder ein Zugang, wird geschätzt, markiert und weitergearbeite
 - Zahlen, Quellen und Schätzungen nach `docs/modell.md`.
 
 ## Phase 4: Kataloge
-Ein Eintrag ist erst fertig, wenn alle Stellen stimmen:
+Eine neue Pflanze, ein Baum, eine Hecke, ein Vogel oder ein Möbel steht **an einer Stelle**: als Eintrag in `NEU` in einer eigenen Datei `00-neu-<region>.js` (Aufbau: `00-katalog.js`). Der Eintrag nennt die Tabellen beim Namen, jede Tabelle holt sich ihren Teil selbst. Vorlage für alle fünf Arten: `NEUES` in `tests/pruefregionen.js`. Was Pflicht ist, prüft `check-regions.js`.
+
+| Neu | Was der Eintrag nennt |
+|---|---|
+| **Kultur** | Schlüssel: genau ein Buchstabe, auch `ä`, `λ` oder `ж` (a–z und A–Z sind fast vergeben). Pflicht: `PLAN`, `YLD` (oder `NOHARV`), `LD`, `FAM`, `PFLBUCH`, `SHAPES`, `TOPV`, `farben: { 'pflanzen.kultur': '@Rolle' }`. Bei Bedarf: Sorten `VAR`, Wasser `KC`, Bodentemperatur `BT`, Frost `FROSTK`, Hitze `HEAT`, Schnecken `SLUG`, Nährstoffbedarf `ZEHR`, Dauerkultur `PEREN` und weitere. Fenster und Name bleiben im Paket (`win`, `gaeste`, `cropNames`) |
+| **Obstbaum** | `OBST`, `OSORT`, `OUL`, `KRONE`, `PFLBUCH`, `farben: { obst: { col, unripe, blos } }`; im Paket `treeSay`, in den anderen `gaeste` |
+| **Baum ohne Obst** | `WALD`; Krone in `60b-wald-bild.js` |
+| **Hecke** | `HEDGE` |
+| **Vogel** | `BIRDX`, `farben: { 'getier.voegel': { … } }`, Stimme `CALLK` |
+| **Möbel** | `DEKO_KAT` |
+
+Der Rest hat noch eigene Stellen:
 
 | Neu | Stellen |
 |---|---|
-| **Kultur** | `20-kulturen.js` (`PLAN`, `NM2`, `YLD`, `SOWN`, `LD`, `FAM`, bei Bedarf Sorten, Hitze in `40-`), Seiten- und Draufsicht in `55-pflanzenbild.js`, Farben `00a-`, Text `88b2-`, Fenster und Name in allen Paketen (`win`, `gaeste`, `cropNames`) |
-| **Obstbaum** | `25-obst.js` (`OBST`, `OSORT`, `OUL`, Startbaum), Farben `00a-` und `00i-`, Kronenform `59-bauteile.js`, Text `88b2-`, `treeSay`, `gaeste` der anderen Regionen |
-| **Baum ohne Obst** | `45b-wald.js`, Krone `60b-wald-bild.js` |
-| **Hecke** | `43-hecke.js`, Liste `HECKEN` in `30-garten.js` (sonst wird sie beim Laden zur Wildhecke) |
-| **Vogel** | `66-getier.js` (`BIRDX`), `00b-`, `00i-`, Stimme `92-klang.js` |
 | **Katze, Haustier** | Fell `00b-`, `00i-`; neue Art `16-haustiere.js`, Bild, Menü `85d-`, erlaubte Arten im Schema |
 | **Wilder Gast** | `41-schaeden.js`, `67b-wildschwein.js`, Schema |
 | **Nutztierrasse** | Paket `nutz`; neue Art: Rahmen `28n-`, `67c-`, `85u-` |

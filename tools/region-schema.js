@@ -30,9 +30,9 @@ const obj = (felder, offen) => (v) => {
   for (const [k0, f] of Object.entries(felder)) { const k = k0.replace('?', ''); if (v[k] == null) { if (!k0.endsWith('?')) return `${k} fehlt`; continue; } const e = f(v[k]); if (e) return `${k}: ${e}`; }
   const fremd = offen ? [] : Object.keys(v).filter((k) => !(k in felder) && !(k + '?' in felder)); return fremd.length ? `unbekanntes Feld ${fremd.join(', ')}` : '';
 };
-// Schlüssel eines Katalogs aus dem Spielcode, damit Schema und Katalog nicht auseinanderlaufen
-const schluessel = (datei, name) => { const m = read(datei).match(new RegExp('const ' + name + ' = \\{([\\s\\S]*?)\\};')); return [...m[1].matchAll(/(\w+): \{ n:/g)].map((x) => x[1]); };
-const TIERE = ['hund', 'katze', 'schildkroete']; // Haustierarten mit Zeichnung (PETSP, 16-haustiere.js)
+// Kataloge aus dem gebauten Spiel, damit Schema und Katalog nicht auseinanderlaufen
+const { keys } = require('./kern');
+const TIERE = keys('PETSP'); // Haustierarten mit Zeichnung (PETSP, 16-haustiere.js)
 const NAMEN = eindeutig(liste(P.text, 3));
 const GESTEN = ['look', 'scrape', 'stretch', 'phone', 'buch', 'notiz', 'werkzeug', 'ferne']; // Leerlauf-Gesten mit Zeichnung (00n2-puppe-zeichnen.js)
 // Farbtopf (00-farbtopf.js): Pakete nennen Farben beim Namen
@@ -63,9 +63,9 @@ const SCHEMA = {
   erweiterung: { g: 'Schalter', pf: 'live', eigen: 1, f: obj({ n: P.text, t: P.text, seite: eins('O', 'N'), m: zahl(2, 10), bild: eins('brombeeren', 'macchia', 'bambusgras'), schritte: (v) => (Array.isArray(v) && v.length === 4 && v.every((s) => Array.isArray(s) && ['any', 'frost', 'dry'].includes(s[0]) && s[1] >= 1 && s[1] <= 10 && typeof s[2] === 'string' && s[2].length <= 30) ? '' : 'vier Abschnitte [Regel, Tage, Name] erwartet') }), t: 'Neues Land ab dem zweiten Gartenjahr: Seite, Breite in Metern und vier Arbeitsabschnitte (`29b-land.js`)' },
   strom: { g: 'Schalter', pf: 'frei', f: eins('solar', 'netz'), t: 'Woher der Strom kommt: `solar` Module auf dem Dach mit Akku (Standard), `netz` fester Anschluss am Haus. Gar keinen Strom gibt es mit `can.power: false`. Abfrage nur über `stromArt()`' },
   water: { g: 'Schalter', pf: 'live', f: obj({ quellen: liste(obj({ k: P.text, n: P.text, art: eins('regen', 'leitung', 'bach'), foerder: eins('selbst', 'keine'), t: P.text }, true), 1), geraete: liste(obj({ k: P.text, n: P.text, foerder: eins('hand', 'strom', 'selbst'), eff: zahl(0.3, 2), quellen: liste(P.text, 1) }, true), 1) }), t: 'Wasserquellen und Gießgeräte mit Wirkungsgrad; `art: bach` ersetzt das Leitungswasser als zweite Quelle, `becken` (Liter, offene m²) ist ein Überlaufbecken oberhalb des Speichers' },
-  tanks: { g: 'Schalter', pf: 'live', f: eindeutig(liste(eins(...schluessel('28b-speicher.js', 'TANKART')), 1)), t: 'Regenspeicher von Anfang an (Katalog `TANKART`), der erste steht im Startgarten; alle anderen ab Jahr 2' },
-  rankhilfen: { g: 'Bauten', pf: 'live', f: eindeutig(liste(eins(...schluessel('28e-ranken.js', 'RANKART')), 1)), t: 'Rankhilfen von Anfang an (Katalog `RANKART`); alle anderen ab Jahr 2' },
-  komposte: { g: 'Bauten', pf: 'live', f: eindeutig(liste(eins(...schluessel('28b-speicher.js', 'KOMPART')), 1)), t: 'Kompost-Bauarten von Anfang an (Katalog `KOMPART`), die erste steht im Startgarten; alle anderen ab Jahr 2' },
+  tanks: { g: 'Schalter', pf: 'live', f: eindeutig(liste(eins(...keys('TANKART')), 1)), t: 'Regenspeicher von Anfang an (Katalog `TANKART`), der erste steht im Startgarten; alle anderen ab Jahr 2' },
+  rankhilfen: { g: 'Bauten', pf: 'live', f: eindeutig(liste(eins(...keys('RANKART')), 1)), t: 'Rankhilfen von Anfang an (Katalog `RANKART`); alle anderen ab Jahr 2' },
+  komposte: { g: 'Bauten', pf: 'live', f: eindeutig(liste(eins(...keys('KOMPART')), 1)), t: 'Kompost-Bauarten von Anfang an (Katalog `KOMPART`), die erste steht im Startgarten; alle anderen ab Jahr 2' },
   wald: { g: 'Pflanzen', pf: 'live', eigen: 1, f: werte(obj({ 'n?': P.text, 't?': P.text })), t: 'Bäume ohne Obst zur Wahl, Schlüssel aus `WALD` (`45b-wald.js`), dazu freiwillig eigener Name und Satz' },
   huelle: { g: 'Bauten', pf: 'live', eigen: 1, f: obj(Object.fromEntries(['kasten', 'tunnel', 'haus'].map((k) => [k, obj({ 'n?': P.text, 't?': P.text, 'form?': eins('glas', 'rohr'), farbe: topf, 'sockel?': topf })]))), t: 'Frühbeet, Folientunnel und Gewächshaus (`28h-huelle.js`): Farbe des Rahmens, dazu freiwillig eigener Name, Satz, `form` des Hauses (`glas` oder `rohr` mit Folie) und Farbe des Sockels' },
   waterCap: { g: 'Schalter', pf: 'frei', f: zahl(50, 20000), t: 'Fassungsvermögen des Speichers in Litern, sonst nach Ausbau' },
@@ -95,7 +95,7 @@ const SCHEMA = {
   pause: { g: 'Figur', pf: 'live', eigen: 1, f: obj({ n: P.text, kopf: P.text, ort: liste(P.text, 1), heiss: liste(P.text, 1), regen: liste(P.text, 1), schatten: zahl(10, 45), dauer: spanne(5, 300), essen: liste(P.text, 1), trinken: liste(P.text, 1), sprueche: liste(P.text, 3) }), t: 'Pause: Orte, Essen und Trinken (`RASTDRAW`), Dauer, Sprüche' },
   // Bauten und Ausstattung
   shed: { g: 'Bauten', pf: 'live', eigen: 1, f: obj({ wall: liste(P.text, 1), roof: liste(P.text, 1), cover: liste(P.text, 1), door: liste(P.text, 1), win: liste(P.text, 1), col: werte(liste((c) => (c === null ? '' : P.farbe(c)), 1)), 'kit?': (v) => P.text(v.wall) }), t: 'Baukasten der Hütte: erlaubte Teile, Farben, Startbau `kit`' },
-  shedStyle: { g: 'Bauten', pf: 'live', eigen: 1, f: eins(...schluessel('28-schuppen.js', 'SHEDSTIL')), t: 'Bauart der Hütte (Katalog `SHEDSTIL`), je Region eine eigene; `engawa` ist die Veranda am Haus und ersetzt den Schuppen' },
+  shedStyle: { g: 'Bauten', pf: 'live', eigen: 1, f: eins(...keys('SHEDSTIL')), t: 'Bauart der Hütte (Katalog `SHEDSTIL`), je Region eine eigene; `engawa` ist die Veranda am Haus und ersetzt den Schuppen' },
   wiese: { g: 'Bauten', pf: 'frei', eigen: 1, f: eins('kraeuter'), t: '`kraeuter` = Trockenwiese mit Wildkräutern statt Rasen (`93-wiese.js`), wird einmal im Jahr mit der Sense gemäht' },
   house: { g: 'Bauten', pf: 'live', eigen: 1, f: werte((v) => (typeof v === 'string' || Number.isFinite(v) ? '' : 'Text oder Zahl erwartet')), t: 'Wohnhaus und Gelände am Rand (`terraceY`/`terraceD` obere Ebene mit Treppe; `kind: jp` mit `porchY`/`porchD` Haus im Westen, Veranda und Bach). Die Folgen für Wege, Beete und Modell stehen in `29-gelaende.js`' },
   pergola: { g: 'Bauten', pf: 'frei', f: obj({ x: zahl(-10, 10), zN: zahl(0, 10), y: zahl(0, 3), w: zahl(0.5, 8), d: zahl(0.5, 8), h: zahl(1, 4), wood: P.farbe, leaf: P.farbe, leaf2: P.farbe }), t: "Pergola; `zN` = Abstand der Mitte vom Nordrand in m" },

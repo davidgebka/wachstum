@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "0.52",
-    "generatedAt": "2026-12-23T13:49:15.539Z",
+    "generatedAt": "2026-12-23T15:09:33.649Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -7644,9 +7644,9 @@
         "baum": "Apfelbaum",
         "pl": "Äpfel",
         "k": "Ap",
-        "col": "#c8452f",
-        "unripe": "#9cbc4a",
-        "blos": "#f7dfe8",
+        "col": "#eb3626",
+        "unripe": "#9ec466",
+        "blos": "#d98d96",
         "bloom": 120,
         "chill": 1000,
         "ykg": 4,
@@ -7841,9 +7841,9 @@
         "baum": "Birnbaum",
         "pl": "Birnen",
         "k": "Bi",
-        "col": "#c9b84a",
-        "unripe": "#a8c25a",
-        "blos": "#ffffff",
+        "col": "#f4c030",
+        "unripe": "#9ec466",
+        "blos": "#f5ebd2",
         "bloom": 112,
         "chill": 900,
         "ykg": 3.5,
@@ -7955,9 +7955,9 @@
         "baum": "Sauerkirsche",
         "pl": "Sauerkirschen",
         "k": "Ki",
-        "col": "#9e1f2c",
-        "unripe": "#b8c46a",
-        "blos": "#ffffff",
+        "col": "#b73334",
+        "unripe": "#9ec466",
+        "blos": "#f5ebd2",
         "bloom": 114,
         "chill": 900,
         "ykg": 2.2,
@@ -8051,9 +8051,9 @@
         "baum": "Zwetschgenbaum",
         "pl": "Zwetschgen",
         "k": "Zw",
-        "col": "#4f3a78",
-        "unripe": "#9ab25a",
-        "blos": "#ffffff",
+        "col": "#3d6597",
+        "unripe": "#9ec466",
+        "blos": "#f5ebd2",
         "bloom": 108,
         "chill": 850,
         "ykg": 3,
@@ -8147,9 +8147,9 @@
         "baum": "Olivenbaum",
         "pl": "Oliven",
         "k": "Ol",
-        "col": "#3d3448",
-        "unripe": "#8b9960",
-        "blos": "#eef0dc",
+        "col": "#605952",
+        "unripe": "#3d862c",
+        "blos": "#f5ebd2",
         "bloom": 148,
         "chill": 200,
         "chillMin": 120,
@@ -8263,9 +8263,9 @@
         "baum": "Feigenbaum",
         "pl": "Feigen",
         "k": "Fi",
-        "col": "#5a3958",
-        "unripe": "#7ea252",
-        "blos": "#dce4c8",
+        "col": "#eb3626",
+        "unripe": "#3d862c",
+        "blos": "#f8eed6",
         "bloom": 132,
         "chill": 150,
         "chillMin": 80,
@@ -8350,9 +8350,9 @@
         "baum": "Zitronenbaum",
         "pl": "Zitronen",
         "k": "Zi",
-        "col": "#e8c436",
-        "unripe": "#6ea246",
-        "blos": "#ffffff",
+        "col": "#f4c030",
+        "unripe": "#3d862c",
+        "blos": "#f5ebd2",
         "bloom": 118,
         "chill": 0,
         "triebAb": 90,
@@ -8452,9 +8452,9 @@
         "baum": "Kakibaum",
         "pl": "Kakis",
         "k": "Ka",
-        "col": "#e06e28",
-        "unripe": "#8fb24c",
-        "blos": "#f6f2dc",
+        "col": "#d45c2a",
+        "unripe": "#77a762",
+        "blos": "#f8eed6",
         "bloom": 150,
         "chill": 350,
         "chillMin": 200,
@@ -8539,9 +8539,9 @@
         "baum": "Yuzubaum",
         "pl": "Yuzus",
         "k": "Yz",
-        "col": "#e8b92e",
-        "unripe": "#5c8f42",
-        "blos": "#ffffff",
+        "col": "#f4c030",
+        "unripe": "#77a762",
+        "blos": "#f5ebd2",
         "bloom": 138,
         "chill": 150,
         "frostMin": -7,
@@ -8626,9 +8626,9 @@
         "baum": "Umebaum",
         "pl": "Ume-Früchte",
         "k": "Um",
-        "col": "#d47c8e",
-        "unripe": "#7ca856",
-        "blos": "#f9d8e2",
+        "col": "#d98d96",
+        "unripe": "#9ec466",
+        "blos": "#d98d96",
         "bloom": 78,
         "chill": 500,
         "frostMin": -15,
@@ -8710,7 +8710,7 @@
     "crops": {
       "T": {
         "k": "T",
-        "name": "Tomate",
+        "name": "Tomate ‚Ochsenherz‘",
         "family": "Nachtschatten",
         "yieldKg": 4,
         "perennial": false,
@@ -8902,6 +8902,25 @@
           "lig"
         ]
       },
+      "G": {
+        "k": "G",
+        "name": "Phacelia",
+        "family": "Phacelia",
+        "yieldKg": null,
+        "perennial": false,
+        "preDays": null,
+        "pik": false,
+        "harden": false,
+        "plan": [],
+        "rel": [],
+        "colors": {
+          "classic": "#8b74c1",
+          "paper": "#8e6bb5"
+        },
+        "regions": [
+          "sued"
+        ]
+      },
       "K": {
         "k": "K",
         "name": "Kohlrabi",
@@ -8957,6 +8976,26 @@
         "regions": [
           "sued",
           "jp"
+        ]
+      },
+      "E": {
+        "k": "E",
+        "name": "Endivie",
+        "family": "Korbblütler",
+        "yieldKg": 0.4,
+        "perennial": false,
+        "preDays": 35,
+        "pik": true,
+        "harden": false,
+        "plan": [],
+        "rel": [],
+        "colors": {
+          "classic": "#7cb342",
+          "paper": "#8fc255"
+        },
+        "regions": [
+          "sued",
+          "lig"
         ]
       },
       "C": {
@@ -9110,9 +9149,28 @@
           "lig"
         ]
       },
+      "F": {
+        "k": "F",
+        "name": "Feldsalat",
+        "family": "Baldrian",
+        "yieldKg": 0.06,
+        "perennial": false,
+        "preDays": null,
+        "pik": false,
+        "harden": false,
+        "plan": [],
+        "rel": [],
+        "colors": {
+          "classic": "#2f9e6e",
+          "paper": "#6e9f62"
+        },
+        "regions": [
+          "sued"
+        ]
+      },
       "P": {
         "k": "P",
-        "name": "Kartoffel",
+        "name": "Kartoffel ‚Linda‘",
         "family": "Nachtschatten",
         "yieldKg": 0.65,
         "perennial": false,
@@ -9177,7 +9235,7 @@
       },
       "Q": {
         "k": "Q",
-        "name": "Kürbis",
+        "name": "Kürbis ‚Hokkaido‘",
         "family": "Kürbis",
         "yieldKg": 3.5,
         "perennial": false,
@@ -9224,7 +9282,7 @@
       },
       "R": {
         "k": "R",
-        "name": "Erdbeere",
+        "name": "Erdbeere ‚Mieze Schindler‘",
         "family": "Rosen",
         "yieldKg": 0.35,
         "perennial": true,
@@ -9276,7 +9334,7 @@
       },
       "L": {
         "k": "L",
-        "name": "Lauch",
+        "name": "Lauch ‚Blaugrüner Winter‘",
         "family": "Lauch",
         "yieldKg": 0.3,
         "perennial": false,
@@ -9323,7 +9381,7 @@
       },
       "U": {
         "k": "U",
-        "name": "Gurke",
+        "name": "Gurke ‚Einlegegurke‘",
         "family": "Kürbis",
         "yieldKg": 2.5,
         "perennial": false,
@@ -9427,7 +9485,7 @@
       },
       "W": {
         "k": "W",
-        "name": "Melone",
+        "name": "Zuckermelone",
         "family": "Kürbis",
         "yieldKg": 2.4,
         "perennial": false,
@@ -9709,7 +9767,7 @@
       },
       "H": {
         "k": "H",
-        "name": "Erbse",
+        "name": "Erbse ‚Markerbse‘",
         "family": "Hülsenfrüchte",
         "yieldKg": 0.12,
         "perennial": false,
@@ -10254,7 +10312,7 @@
       },
       "l": {
         "k": "l",
-        "name": "Mais",
+        "name": "Zuckermais",
         "family": "Süßgräser",
         "yieldKg": 0.25,
         "perennial": false,
@@ -10306,7 +10364,7 @@
       },
       "a": {
         "k": "a",
-        "name": "Artischocke",
+        "name": "Artischocke ‚Perinaldo‘",
         "family": "Korbblütler",
         "yieldKg": 0.6,
         "perennial": true,
@@ -10352,7 +10410,7 @@
       },
       "f": {
         "k": "f",
-        "name": "Fenchel",
+        "name": "Fenchel ‚Finocchio‘",
         "family": "Doldenblütler",
         "yieldKg": 0.45,
         "perennial": false,
@@ -10398,7 +10456,7 @@
       },
       "e": {
         "k": "e",
-        "name": "Aubergine",
+        "name": "Aubergine ‚Violetta‘",
         "family": "Nachtschatten",
         "yieldKg": 1.6,
         "perennial": false,
@@ -10536,7 +10594,7 @@
       },
       "p": {
         "k": "p",
-        "name": "Feigenkaktus",
+        "name": "Feigenkaktus (Fico d'India)",
         "family": "Kakteen",
         "yieldKg": 0.9,
         "perennial": true,
@@ -10573,7 +10631,7 @@
       },
       "d": {
         "k": "d",
-        "name": "Daikon",
+        "name": "Daikon (Rettich)",
         "family": "Kohl",
         "yieldKg": 1.2,
         "perennial": false,
@@ -10610,7 +10668,7 @@
       },
       "y": {
         "k": "y",
-        "name": "Edamame",
+        "name": "Edamame (Sojabohne)",
         "family": "Hülsenfrüchte",
         "yieldKg": 0.35,
         "perennial": false,
@@ -10647,7 +10705,7 @@
       },
       "i": {
         "k": "i",
-        "name": "Shiso",
+        "name": "Shiso (Perilla)",
         "family": "Lippenblütler",
         "yieldKg": 0.2,
         "perennial": false,
@@ -10684,7 +10742,7 @@
       },
       "n": {
         "k": "n",
-        "name": "Negi",
+        "name": "Negi (Japanischer Lauch)",
         "family": "Lauch",
         "yieldKg": 0.35,
         "perennial": false,
@@ -10721,7 +10779,7 @@
       },
       "g": {
         "k": "g",
-        "name": "Komatsuna",
+        "name": "Komatsuna (Senfspinat)",
         "family": "Kohl",
         "yieldKg": 0.28,
         "perennial": false,
@@ -10754,64 +10812,6 @@
         },
         "regions": [
           "jp"
-        ]
-      },
-      "G": {
-        "k": "G",
-        "name": "Phacelia",
-        "family": "Phacelia",
-        "yieldKg": null,
-        "perennial": false,
-        "preDays": null,
-        "pik": false,
-        "harden": false,
-        "plan": [],
-        "rel": [],
-        "colors": {
-          "classic": "#8b74c1",
-          "paper": "#8e6bb5"
-        },
-        "regions": [
-          "sued"
-        ]
-      },
-      "E": {
-        "k": "E",
-        "name": "Endivie",
-        "family": "Korbblütler",
-        "yieldKg": 0.4,
-        "perennial": false,
-        "preDays": 35,
-        "pik": true,
-        "harden": false,
-        "plan": [],
-        "rel": [],
-        "colors": {
-          "classic": "#7cb342",
-          "paper": "#8fc255"
-        },
-        "regions": [
-          "sued",
-          "lig"
-        ]
-      },
-      "F": {
-        "k": "F",
-        "name": "Feldsalat",
-        "family": "Baldrian",
-        "yieldKg": 0.06,
-        "perennial": false,
-        "preDays": null,
-        "pik": false,
-        "harden": false,
-        "plan": [],
-        "rel": [],
-        "colors": {
-          "classic": "#2f9e6e",
-          "paper": "#6e9f62"
-        },
-        "regions": [
-          "sued"
         ]
       }
     },
@@ -14123,7 +14123,10 @@
       "nt_futter",
       "nt_schwarm",
       "nt_schwarm_weg",
-      "th_watch"
+      "th_watch",
+      "jacke_an",
+      "jacke_kalt",
+      "jacke_aus"
     ],
     "saysDefault": {
       "cover": [
@@ -15125,6 +15128,30 @@
         "Schau ruhig zu.",
         "Heute hab ich im Garten das Sagen.",
         "Na dann, ans Werk!"
+      ],
+      "jacke_an": [
+        "Ich zieh mir die Regenjacke an.",
+        "Kapuze auf, los geht es.",
+        "Regenjacke, wo bist du?",
+        "Mit Jacke ist Regen gar nicht schlimm.",
+        "Schnell die Jacke holen.",
+        "Gegen Regen hilft nur die gelbe Jacke."
+      ],
+      "jacke_kalt": [
+        "Brr, ich hol mir die Jacke.",
+        "Ohne Jacke ist es zu frisch.",
+        "Jacke an, dann geht es.",
+        "Kalte Finger, warme Jacke.",
+        "Erst mal was Warmes anziehen.",
+        "Heute bleibt die Jacke an."
+      ],
+      "jacke_aus": [
+        "Die Jacke kann wieder in den Schuppen.",
+        "Ah, es ist wieder angenehm.",
+        "Jacke aus, Ärmel hoch.",
+        "So, das war genug Regen.",
+        "Wieder trocken, schön.",
+        "Die Sonne kommt raus."
       ]
     },
     "paperPalette": {
@@ -15299,7 +15326,7 @@
           "id": "say",
           "label": "SAYS (Basis)",
           "status": "ok",
-          "detail": "126/126 (Quelle: 64-sprueche.js)"
+          "detail": "129/129 (Quelle: 64-sprueche.js)"
         }
       ]
     },
@@ -15427,7 +15454,7 @@
           "id": "say",
           "label": "SAYS 100%",
           "status": "ok",
-          "detail": "126/126"
+          "detail": "129/129"
         }
       ]
     },
@@ -15555,7 +15582,7 @@
           "id": "say",
           "label": "SAYS 100%",
           "status": "ok",
-          "detail": "126/126"
+          "detail": "129/129"
         }
       ]
     }

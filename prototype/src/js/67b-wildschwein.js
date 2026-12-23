@@ -74,7 +74,7 @@ const animBoar = (t, dt) => {
 };
 // Zaun an den offenen Seiten, im Norden steht Haus oder Mauer. Wildschwein: Kastanienpfosten mit drei Drähten, der unterste dicht am Boden.
 // Kaninchen: niedriges, engmaschiges Drahtgeflecht. Makaken: hohe Pfosten mit fünf Stromlitzen und gelben Isolatoren.
-const ZAUNART = { cinghiale: { h: 0.95, d: [0.12, 0.42, 0.78] }, kaninchen: { h: 0.62, d: [0.05, 0.6], netz: true }, saru: { h: 1.35, d: [0.15, 0.4, 0.68, 0.98, 1.28], iso: true } };
+const ZAUNART = kat('ZAUNART', { cinghiale: { h: 0.95, d: [0.12, 0.42, 0.78] }, kaninchen: { h: 0.62, d: [0.05, 0.6], netz: true }, saru: { h: 1.35, d: [0.15, 0.4, 0.68, 0.98, 1.28], iso: true } });
 const zaunNetz = (L, h) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(L, h), zaunNetzM), uv = m.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * L / 0.24, uv.getY(i) * h / 0.24); return m; };
 const zaunNetzM = new THREE.MeshBasicMaterial({ map: (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); g.strokeStyle = STYLE.topf.schiefer; g.lineWidth = 3; for (let i = 0; i <= 64; i += 16) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 64); g.moveTo(0, i); g.lineTo(64, i); g.stroke(); } const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; })(), transparent: true, side: THREE.DoubleSide, depthWrite: false });
 const zaunG = new THREE.Group(); scene.add(zaunG); let zaunK = '';

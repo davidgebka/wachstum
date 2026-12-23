@@ -22,6 +22,8 @@ Use this to inspect, compare, and edit regions **losslessly** without manually g
 - **`node tools/region-db.js --check`** — exits non-zero if any live (`wip: false`) region fails checklist requirements.
 - **`node tools/region-db.js --embed tools/region-inspector.html`** — refreshes the standalone offline HTML inspector/editor after modifying any region or asset.
 
+- **`tools/kern.js`** — `wert('EXPR')` / `keys('TABLE')` ask the built game itself (no browser) for its catalogues; the tools above use it instead of parsing source text. Build first. New crops, trees, hedges, birds and furniture are one entry in `NEU` (`prototype/src/js/00-katalog.js`).
+
 - **`node tools/region-schema.js`** — checks every package against the schema (required fields, types, inheritance) and lists open fields. New package fields must be added there first; then `--doc` rewrites the field table in `docs/regionen/REGELWERK.md`.
 
 - **`node tools/region-stand.js <k>`** — state of one region: wiring outside the package, open fields, depth compared with Liguria and Japan, and every place in the code that knows other regions by name but not this one.

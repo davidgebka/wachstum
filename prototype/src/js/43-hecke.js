@@ -5,7 +5,7 @@
 // vom 1. März bis 30. September verboten; ein schonender Formschnitt ist ab Ende Juni erlaubt, wenn keine Vögel mehr brüten.
 // Eine Wildhecke wird nur im Winter ausgelichtet. Im Westen nimmt eine Hecke den Beeten abends Sonne, im Osten morgens,
 // im Süden den ganzen Tag; im Norden nur früh und spät im Sommer. Heckenbrüter und Beerenfresser kommen öfter als Gäste.
-const HEDGE = {
+const HEDGE = kat('HEDGE', {
   wild: { n: 'Wildhecke', h0: 0.8, rate: 0.5, max: 3.0, cut: 2.0, cutW: true, leaf: [105, 300], bloom: [110, 140], berry: [245, 320], winter: 0,
     t: 'Weißdorn, Hundsrose, Schlehe, Holunder und Hasel. Blüht im Frühjahr für Wildbienen, im Herbst hängen Beeren für Vögel. Wird nur im Winter ausgelichtet. Im Laub darunter überwintert gern ein Igel.' },
   hainbuche: { n: 'Hainbuchenhecke', h0: 0.8, rate: 0.45, max: 3.5, cut: 1.8, leaf: [110, 295], winter: 0.7,
@@ -24,7 +24,7 @@ const HEDGE = {
     t: 'Mediterraner Dauerblüher für sonnige Terrassenkanten (alle Pflanzenteile giftig).' },
   zypresse: { n: 'Zypressenhecke', h0: 1.0, rate: 0.5, max: 4.0, cut: 2.4, leaf: [1, 365], winter: 1,
     t: 'Hoher, schlanker Windschutz gegen die Tramontana, typisch für ligurische Hänge.' }
-};
+});
 HEDGE.tot = { n: 'Totholzhecke (Benjeshecke)', h0: 1.1, rate: 0, max: 1.1, cut: 1.1, leaf: [367, 367], winter: 1, tot: 1,
   t: 'Äste und Zweige zwischen zwei Reihen Pfählen. Igel, Zaunkönig, Kröten und Wildbienen finden darin sofort Platz. Sie sackt jedes Jahr ein Stück zusammen, dann legst du Äste nach.' };
 const HSIDE = { N: 'Norden', W: 'Westen', O: 'Osten', S: 'Süden' }, HNORM = { N: [0, -1], S: [0, 1], W: [-1, 0], O: [1, 0] };

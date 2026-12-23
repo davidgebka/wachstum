@@ -5,7 +5,7 @@
 // triebAb: frühester Tag, ab dem Wärme zählt (Zitrone: ohne Kältebedarf, im milden Winter blühte sie sonst im Januar; am Mittelmeer ist die Hauptblüte im April und Mai),
 // neigh: Pollen aus der Nachbarschaft (Bäume in Nachbargärten), cut: Hauptschnittzeit.
 const OBSTC = STYLE.g('obst'); // Fruchtfarben je Art im Stil-Paket
-const OBST = {
+const OBST = kat('OBST', {
   apfel: { krone: 'rund', n: 'Apfel', baum: 'Apfelbaum', pl: 'Äpfel', k: 'Ap', col: OBSTC.apfel.col, unripe: OBSTC.apfel.unripe, blos: OBSTC.apfel.blos, bloom: 120, chill: 1000, ykg: 4, sizeK: 0.35, scab: 'Apfelschorf', mon: 'frucht', wick: 'Apfelwickler', wf: 1, neigh: 0.5, cut: 'winter', kc: 0.95 },
   birne: { krone: 'kegel', n: 'Birne', baum: 'Birnbaum', pl: 'Birnen', k: 'Bi', col: OBSTC.birne.col, unripe: OBSTC.birne.unripe, blos: OBSTC.birne.blos, bloom: 112, chill: 900, ykg: 3.5, sizeK: 0.3, scab: 'Birnenschorf', mon: 'frucht', wick: 'Apfelwickler', wf: 0.5, neigh: 0.35, cut: 'winter', kc: 0.95 },
   kirsche: { krone: 'haenge', n: 'Sauerkirsche', baum: 'Sauerkirsche', pl: 'Sauerkirschen', k: 'Ki', col: OBSTC.kirsche.col, unripe: OBSTC.kirsche.unripe, blos: OBSTC.kirsche.blos, bloom: 114, chill: 900, ykg: 2.2, sizeK: 0.12, scab: null, mon: 'bluete', wick: null, wf: 0, neigh: 0.5, cut: 'ernte', kc: 0.9 },
@@ -16,11 +16,12 @@ const OBST = {
   kaki: { krone: 'schirm', n: 'Kaki', baum: 'Kakibaum', pl: 'Kakis', k: 'Ka', col: OBSTC.kaki.col, unripe: OBSTC.kaki.unripe, blos: OBSTC.kaki.blos, bloom: 150, chill: 350, chillMin: 200, frostMin: -12, leafCol: '#5d8444', fruitS: 0.048, fruitSy: 0.92, ykg: 3.1, sizeK: 0.25, scab: null, mon: null, wick: null, wf: 0, neigh: 0.85, cut: 'winter', kc: 0.85 },
   yuzu: { krone: 'busch', n: 'Yuzu', baum: 'Yuzubaum', pl: 'Yuzus', k: 'Yz', col: OBSTC.yuzu.col, unripe: OBSTC.yuzu.unripe, blos: OBSTC.yuzu.blos, bloom: 138, chill: 150, frostMin: -7, evergreen: true, leafCol: '#3f6e3f', fruitS: 0.044, fruitSy: 0.95, ykg: 2.0, sizeK: 0.18, scab: null, mon: null, wick: null, wf: 0, neigh: 0.9, cut: 'ernte', kc: 0.72 },
   ume: { krone: 'etagen', n: 'Ume', baum: 'Umebaum', pl: 'Ume-Früchte', k: 'Um', col: OBSTC.ume.col, unripe: OBSTC.ume.unripe, blos: OBSTC.ume.blos, bloom: 78, chill: 500, frostMin: -15, leafCol: '#5a824a', fruitS: 0.032, fruitSy: 1.0, ykg: 2.5, sizeK: 0.2, scab: null, mon: 'bluete', wick: null, wf: 0, neigh: 0.65, cut: 'winter', kc: 0.85 }
-};
+});
 // Sorten: bl Blüte in Tagen gegenüber der Art, pl Chromosomensatz (triploide Sorten geben keinen brauchbaren Pollen),
 // sf Selbstfruchtbarkeit, sc Anfälligkeit (Schorf bei Kernobst, Monilia bei Steinobst), alt Neigung zur Alternanz,
 // m Fruchtgewicht in kg, h Tage von der Vollblüte bis zur Pflückreife, hl Länge der Ernte, q verträgt Quitte als Unterlage
-const OSORT = {
+Object.keys(OBST).forEach((k) => { OBST[k] = Object.assign({}, OBSTC[k], OBST[k]); }); // Farben neuer Arten kommen aus dem Stil-Paket (farben: { obst: … })
+const OSORT = kat('OSORT', {
   apfel: [
     { id: 'boskoop', n: 'Boskoop', bl: -2, pl: 3, sf: 0, sc: 0.55, alt: 1.35, m: 0.21, h: 150, hl: 14, lager: 'bis März', note: 'säuerlich, der Backapfel. Triploid: braucht zwei Befruchter und gibt selbst keinen Pollen ab' },
     { id: 'topaz', n: 'Topaz', bl: 0, pl: 2, sf: 0, sc: 0.12, alt: 1.0, m: 0.17, h: 162, hl: 12, lager: 'bis März', note: 'schorfresistent (Vf), süß-säuerlich, guter Pollenspender' },
@@ -68,10 +69,10 @@ const OSORT = {
     { id: 'nanko', n: 'Nankō-Ume (南高梅)', bl: 0, pl: 2, sf: 0.5, sc: 0.25, alt: 0.8, m: 0.032, h: 98, hl: 22, lager: 'eingelegt als Umeboshi', note: 'weiche, fruchtige Ume für klassische Umeboshi' },
     { id: 'shirokaga', n: 'Shirokaga (白加賀)', bl: -4, pl: 2, sf: 0.6, sc: 0.2, alt: 0.75, m: 0.03, h: 94, hl: 20, lager: 'Umeboshi oder Sirup', note: 'robuste Sorte aus Ostjapan, duftende weiße Vorfrühlingsblüte' }
   ]
-};
+});
 // Unterlagen: H Endhöhe, R Kronenradius ausgewachsen (m), vig Wuchskraft, cap Wasserspeicher im Wurzelraum (mm),
 // ff Standjahre bis zur ersten nennenswerten Ernte, stem Stammhöhe, root Wurzelreichweite und -kraft, pfahl braucht dauerhaft einen Pfahl
-const OUL = {
+const OUL = kat('OUL', {
   apfel: [
     { id: 'm9', n: 'M9', w: 'schwach', H: 2.5, R: 0.95, vig: 0.55, cap: 65, ff: 2, stem: 0.55, root: 0.55, pfahl: true, form: 'Spindel', note: 'trägt ab dem 2. Jahr, flache Wurzeln: braucht Pfahl und bei Trockenheit Wasser' },
     { id: 'm26', n: 'M26', w: 'mittelschwach', H: 3.2, R: 1.25, vig: 0.72, cap: 90, ff: 3, stem: 0.6, root: 0.75, pfahl: true, form: 'Buschbaum', note: 'für kleine Gärten, trägt früh' },
@@ -110,7 +111,7 @@ const OUL = {
   ume: [
     { id: 'ume_s', n: 'Ume-Sämling', w: 'mittelstark', H: 3.6, R: 1.55, vig: 0.82, cap: 120, ff: 3, stem: 0.95, root: 1.05, form: 'Hausbaum', note: 'blüht oft noch vor dem letzten Schnee' }
   ]
-};
+});
 const sortOf = (art, v) => (OSORT[art] || []).find((x) => x.id === v) || (OSORT[art] || [])[0];
 const ulOf = (art, u) => (OUL[art] || []).find((x) => x.id === u) || (OUL[art] || [])[0];
 const sortArt = (v) => Object.keys(OSORT).find((a) => OSORT[a].some((x) => x.id === v));

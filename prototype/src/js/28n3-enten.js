@@ -9,7 +9,7 @@ const entenWasser = (x, z) => {
   const L = []; if (GARD.pond) { const [w, d] = pondWD(), p = GARD.pond; L.push({ x: p.x, z: p.z, rx: w / 2 - 0.25, rz: d / 2 - 0.2, art: 'teich', n: Math.max(0, Math.hypot(Math.max(0, Math.abs(x - p.x) - w / 2), Math.max(0, Math.abs(z - p.z) - d / 2))) }); }
   if (jpHof()) L.push({ x: bachX(z), z, rx: 0.12, rz: 0.9, art: 'bach', n: Math.max(0, Math.abs(x - bachX(z)) - BACHB) }); return L.sort((a, b) => a.n - b.n)[0] || null;
 };
-const entenSalat = { S: 1, E: 1, F: 0.6, K: 0.5 }; // was sie jung anknabbern
+const entenSalat = kat('entenSalat', { S: 1, E: 1, F: 0.6, K: 0.5 }); // was sie jung anknabbern
 NUTZ.ente = {
   n: 'Laufenten', ein: 'Ente', jahr: 2, mass: [1.8, 1.6, 4, 3.4], start: [2.2, 2], zahl: [2, 5, 3], stall: [0.95, 0.75], mist: [0.14, 0.06],
   platz: (o) => Math.max(2, Math.min(5, Math.floor(o.b * o.t / ENTE.hof))),

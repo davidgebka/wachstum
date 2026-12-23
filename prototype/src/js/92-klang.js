@@ -84,11 +84,11 @@ const pluckKoto = (m, t, v, dec) => { // Koto-Anklang: heller Zupf mit minimalem
 const bellClassic = (m, t, v) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.value = mtof(m); env(g, t, 0.01, v, 2.8); o.connect(g); g.connect(MUSIN); o.start(t); o.stop(t + 3); };
 const bellMed = (m, t, v) => { const f = mtof(m); [1, 2].forEach((r, i) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.value = f * r; env(g, t, 0.008, v * (i ? 0.3 : 1), i ? 1.5 : 2.6); o.connect(g); g.connect(MUSIN); o.start(t); o.stop(t + 2.8); }); };
 const bellFurin = (m, t, v) => { const f = mtof(m); [1, 2.76].forEach((r, i) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.value = f * r; env(g, t, 0.004, v * (i ? 0.24 : 0.9), i ? 1.1 : 2.7); o.connect(g); g.connect(MUSIN); o.start(t); o.stop(t + 2.9); }); };
-const MUSV = {
+const MUSV = kat('MUSV', {
   classic: { pad: padTri, pluck: pluckClassic, bell: bellClassic, chord: 'triad' },
   med: { pad: padWarm, pluck: pluckMed, bell: bellMed, chord: 'triad' },
   jp: { pad: padWarm, pluck: pluckKoto, bell: bellFurin, chord: 'quartal' }
-};
+});
 // Wetter- & Tageszeit-Einfluss auf die Musik (Regen, Schnee, Wind/Sturm, Hitze, Frost, Abend/Nacht)
 const musEnv = () => {
   const rain = Math.max(0, Math.min(1, (typeof wxNow !== 'undefined' && wxNow.rain) || 0));
@@ -172,7 +172,7 @@ const noise = (t, dur, type, freq, q, v, a, out) => { // gefiltertes Rauschen mi
 };
 const tone = (t, f0, f1, dur, v, type, a) => { t = Math.max(t, AC.currentTime); const o = AC.createOscillator(), g = AC.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f0, t); if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + dur * 0.8); env(g, t, a || 0.01, v, dur); o.connect(g); g.connect(AMB); o.start(t); o.stop(t + dur + 0.05); };
 // Regionale Vogelstimmen-Bibliothek (CALLK); Regionen wählen gewichtete Einträge in REG.birdCalls
-const CALLK = {
+const CALLK = kat('CALLK', {
   chirp: () => chirp(),
   trill: (t) => { const r = Math.random, f = 3600 + r() * 1200, n = 6 + Math.floor(r() * 8); for (let q = 0; q < n; q++) tone(t + q * 0.055, f, f * 1.08, 0.045, 0.02); },
   amsel: (t) => { const r = Math.random; let f = 1500 + r() * 500; for (let q = 0; q < 5 + Math.floor(r() * 4); q++) { const f2 = f * (0.85 + r() * 0.35); tone(t + q * 0.16, f, f2, 0.14, 0.025); f = Math.max(1200, Math.min(2800, f2 * (0.9 + r() * 0.25))); } },
@@ -190,7 +190,7 @@ const CALLK = {
   // Ostasiatische Arten (Japan / Tōhoku)
   uguisu: (t) => { const f = 2750 + Math.random() * 200; tone(t, f, f * 1.02, 0.52, 0.02, 'sine', 0.08); tone(t + 0.62, f * 0.92, f * 1.18, 0.09, 0.02, 'sine', 0.01); tone(t + 0.74, f * 1.15, f * 1.48, 0.11, 0.022, 'sine', 0.01); tone(t + 0.88, f * 1.45, f * 1.12, 0.14, 0.018, 'sine', 0.01); },
   mejiro: (t) => { const r = Math.random; for (let q = 0; q < 5; q++) tone(t + q * 0.09, 4400 + r() * 900, 5200 + r() * 800, 0.07, 0.014, 'sine', 0.008); }
-};
+});
 const BIRDK = ['chirp', 'chirp', 'trill', 'amsel', 'meise', 'meise', 'rotk'];
 const pickBirdCall = (d) => {
   const list = typeof REG !== 'undefined' && REG && Array.isArray(REG.birdCalls) && REG.birdCalls.length ? REG.birdCalls : null;
@@ -235,14 +235,14 @@ const klLoops = () => {
 };
 // ---- Umgebungsgeräusche der Region (REG.amb, R7): ab und zu ein Klang aus der Umgebung, alles aus Schwingung und Rauschen ----
 // Einträge im Paket: { k, von, bis (Tag im Jahr), p (Gewicht) }. Süddeutschland hat keine; dann bleibt alles wie vorher (auch der Zufall).
-const AMBK = {
+const AMBK = kat('AMBK', {
   glocke: () => { const t = AC.currentTime + 0.05, f = 392 * (Math.random() < 0.5 ? 1 : 0.8), n = 3 + Math.floor(Math.random() * 3); for (let q = 0; q < n; q++) { tone(t + q * 1.6, f, f, 2.4, 0.026, 'sine', 0.01); tone(t + q * 1.6, f * 2.4, f * 2.4, 1.2, 0.01, 'sine', 0.01); } },
   moewe: () => { const t = AC.currentTime + 0.05, r = Math.random; [0, 0.55, 1.0].slice(0, 2 + Math.floor(r() * 2)).forEach((o, i) => tone(t + o, 1900 - i * 150, 1000 - i * 80, 0.42, 0.02, 'triangle', 0.04)); },
   zikade: () => { const t = AC.currentTime + 0.05, f = 4700 + Math.random() * 600; for (let q = 0; q < 26; q++) noise(t + q * 0.09, 0.07, 'bandpass', f, 7, 0.016 * Math.min(1, q / 4, (26 - q) / 4), 0.01); },
   frosch: () => { const t = AC.currentTime + 0.05, n = 3 + Math.floor(Math.random() * 3); for (let q = 0; q < n; q++) tone(t + q * 0.16, 240, 190, 0.1, 0.035, 'square', 0.005); },
   grille: () => { const t = AC.currentTime + 0.05, f = 3800 + Math.random() * 400; for (let q = 0; q < 6; q++) { const u = t + q * 0.24; tone(u, f, f, 0.05, 0.012, 'sine', 0.008); tone(u + 0.06, f, f, 0.05, 0.012, 'sine', 0.008); } },
   windspiel: () => { const pn = regMusic().penta, t = AC.currentTime + 0.05, n = 2 + Math.floor(Math.random() * 3); for (let q = 0; q < n; q++) { const f = mtof(84 + pn[Math.floor(Math.random() * pn.length)]), u = t + q * (0.3 + Math.random() * 0.5); tone(u, f, f, 2.2, 0.012, 'sine', 0.004); tone(u, f * 2.76, f * 2.76, 0.8, 0.004, 'sine', 0.004); } }
-};
+});
 let ambT = 0;
 const ambTick = (t, on) => {
   const A = REG.amb; if (!A || !A.length || !on || st.speed >= 1 || t < ambT) return; ambT = t + 7000 + Math.random() * 9000;
