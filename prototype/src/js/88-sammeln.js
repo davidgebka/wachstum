@@ -28,16 +28,17 @@ addEventListener('pointerdown', (e) => { if (karteEl.open && !dlg.open && !karte
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && karteEl.open && !dlg.open) karteZu(); });
 dlg.addEventListener('close', () => document.body.appendChild($('#toast'))); // Meldungen liegen sonst hinter dem Fenster
 dlg.addEventListener('close', () => { if (dlgClose) { const f = dlgClose; dlgClose = null; f(); } });
-// kleine Meldung unten
+// kleine Meldung: am Handy oben, sonst unten
 // Meldungen ohne Knopf warten kurz, wenn gerade eine andere zu lesen ist.
 // Eine Meldung mit Knopf („Rückgängig“ …) wird nicht überschrieben: was währenddessen kommt, wartet dahinter
 let toastT = 0, toastUndo = false, toastAt = 0, toastHold = 0, toastQT = 0; const toastQ = [];
 const toastEnd = () => { clearTimeout(toastT); $('#toast').classList.remove('on'); toastUndo = false; toastHold = 0; if (toastQ.length) { clearTimeout(toastQT); toastQT = setTimeout(toastNext, 250); } };
 const toastLage = () => {
-  const el = $('#toast');
-  // Über Handy-Blatt sowie über sichtbaren #brushBar / #placeBar halten, damit nichts verdeckt wird
-  let bot = window.matchMedia('(max-width:820px) and (max-aspect-ratio:5/4)').matches ? Math.max(12, Math.round(innerHeight - $('aside').getBoundingClientRect().top + 10)) : 0;
-  ['#brushBar', '#placeBar'].forEach((s) => { const b = $(s); if (b && getComputedStyle(b).display !== 'none') { const r = b.getBoundingClientRect(); if (r.height > 1) bot = Math.max(bot, Math.round(innerHeight - r.top + 10)); } });
+  const el = $('#toast'), unten = (s) => { const b = $(s); if (!b) return 0; const r = b.getBoundingClientRect(); return r.height > 1 && getComputedStyle(b).visibility !== 'hidden' ? r.bottom : 0; };
+  // Handy: Meldungen haben oben ihren festen Platz, unter Ort und Datum. Unten liegen Leiste, Menü und Knöpfe, da wären sie im Weg.
+  const oben = mq.matches && !dlg.open; el.classList.toggle('oben', oben);
+  if (oben) { el.style.bottom = ''; el.style.top = Math.round(Math.max(56, ...['#backG', '#dateLine', '#weltBtn', '#badge', '#coach', '#away'].map(unten)) + 10) + 'px'; return; }
+  el.style.top = ''; let bot = 0; ['#brushBar', '#placeBar'].forEach((s) => { const b = $(s); if (b && getComputedStyle(b).display !== 'none') { const r = b.getBoundingClientRect(); if (r.height > 1) bot = Math.max(bot, Math.round(innerHeight - r.top + 10)); } });
   el.style.bottom = bot ? bot + 'px' : '';
 };
 const toast = (t, fn, label, ms, vorn) => { // vorn: sofort zeigen (Antwort auf den eigenen Knopf), was wartet, kommt danach

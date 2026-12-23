@@ -36,6 +36,8 @@ const updTitle = () => {
   // deutlicher Weg zurück: in jeder herangezoomten Ansicht und bei einem gewählten Baum
   $('#backG').hidden = st.lvl === 'garden' && !tr;
   $('#title').textContent = tr ? treeName(tr) : st.lvl === 'garden' ? (GARD.name || 'Unser Garten') : b.name;
+  // im Garten ist der Name selbst der Knopf zur Weltkarte
+  const gn = GARD.name || 'Unser Garten'; $('#ortN').textContent = gn; $('#weltBtn').setAttribute('aria-label', gn + ': Weltkarte & Gärten'); document.body.classList.toggle('imGarten', st.lvl === 'garden' && !tr);
   updDate(); layoutBars();
 };
 $('#backG').onclick = () => goGarden();
@@ -48,9 +50,8 @@ const updDate = () => {
   const d = Math.floor(st.day), [dd, m] = dm(d), b = BEDS[st.bed];
   const size = st.lvl === 'garden' ? BEDS.length + ' Beete, ' + AREA.toFixed(1).replace('.', ',') + ' m²' : (b.w.toFixed(1) + ' × ' + b.d.toFixed(1)).replace(/\./g, ',') + ' m, ' + SOIL[b.type].lbl;
   const r = WX.rain[dI(d)], tx = WX.tmax[dI(d)], tn = WX.tmin[dI(d)], wx = fmtDeg(tx) + ' °C' + (tn < 0.5 ? '<span class="grDat"> / Nacht ' + fmtDeg(tn) + ' °C</span>' : '') + ', ' + (r >= 0.5 ? wxWord(r, tx) + ' ' + r.toFixed(0) + ' mm' : 'trocken');
-  $('#ortN').textContent = locNow().n.replace(/ \(.*/, '');
   // am Handy genau zwei Zeilen (Tag, Wetter), damit nichts springt, wenn sich das Wetter ändert
-  $('#dateLine').innerHTML = '<span class="dZ">' + wdOf(st.year, d) + ' ' + dd + '. ' + (mq.matches && MONL[m].length > 6 ? MONL[m].slice(0, 3) + '.' : MONL[m]) + ' ' + st.year + '</span><span class="dP"> · </span><span class="dZ">' + wx + '</span><span class="grDat"> · ' + size + '</span>';
+  $('#dateLine').innerHTML = '<span class="dZ">' + wdOf(st.year, d) + ' ' + dd + '. ' + (mq.matches && MONL[m].length > 6 ? MONL[m].slice(0, 3) + '.' : MONL[m]) + ' ' + st.year + '</span><span class="dP"> · </span><span class="dZ">' + wx + '</span><span class="grDat"> · ' + (st.lvl === 'garden' ? esc(locNow().n.replace(/ \(.*/, '')) + ' · ' : '') + size + '</span>';
   const bd = $('#badge'), t = tod(); bd.style.display = d === t ? 'none' : 'block';
   bd.textContent = st.year > NOWY ? 'Plan · Gartenjahr ' + st.year : st.year < NOWY ? 'Rückblick · ' + st.year : d > t ? 'Prognose · ' + (d - t) + (d - t === 1 ? ' Tag' : ' Tage') + ' voraus' : 'Rückblick · vor ' + (t - d) + (t - d === 1 ? ' Tag' : ' Tagen');
 };

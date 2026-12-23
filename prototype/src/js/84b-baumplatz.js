@@ -1,5 +1,5 @@
 // ---------- Baum pflanzen: freie Plätze im Garten zeigen, den Platz selbst wählen ----------
-// Grün: wirft keinen Schatten auf Beete. Gelb: beschattet grob ein Beet (der Schatten fällt nach Norden, also zu −z).
+// Schattierung und Ziehen für alle Dinge: 84c-platz.js. Bäume: Grün wirft keinen Schatten auf Beete, Orange beschattet grob ein Beet (der Schatten fällt nach Norden, also zu −z).
 // Erst antippen zeigt Kronengröße und Schatten, „Hier pflanzen“ setzt den Baum. Beide Modi gehen über CMD.plantTree.
 const SZPC = STYLE.g('szene'); // Farben der Szene im Stil-Paket (00d-stil-bauten.js)
 let treePlace = null; // { art, v, ul, pick: {x, z, shade} }
@@ -32,11 +32,10 @@ const treeSpotAt = (x, z, art, ul) => {
 const treeSpots = (art, ul) => { const L = GARD.lawn, o = []; for (let x = -L.w / 2 + 0.8; x <= L.w / 2 - 0.8 + 1e-6; x += 0.5) for (let z = -0.2 - L.d / 2 + 0.8; z <= -0.2 + L.d / 2 - 0.8 + 1e-6; z += 0.5) { const s = treeSpotAt(x, z, art, ul); if (s) o.push(s); } return o; };
 const tpBuild = () => {
   tpG.children.slice().forEach((m) => tpG.remove(m));
-  if (!treePlace) { tpG.visible = false; return; }
+  if (!treePlace) { tpG.visible = false; pzWeg(); return; }
+  if (!('liste' in treePlace)) pzStart();
   if (treePlace.gen) { treePlace.gen.draw(tpG, treePlace.pick); tpG.visible = true; return; }
   if (treePlace.scare) { const p = treePlace.pick; if (p) { const r = new THREE.Mesh(TPG.ring, tpRingM), f = new THREE.Mesh(TPG.circ, tpCrownM); [f, r].forEach((m, i) => { m.scale.set(SCARER, SCARER, 1); m.rotation.x = -Math.PI / 2; m.position.set(p.x, 0.025 + i * 0.003, p.z); tpG.add(m); }); const dt = new THREE.Mesh(TPG.dot, tpOkM); dt.rotation.x = -Math.PI / 2; dt.position.set(p.x, 0.03, p.z); dt.renderOrder = 4; tpG.add(dt); } tpG.visible = true; return; }
-  const dot = TPG.dot, edge = TPG.edge;
-  treeSpots(treePlace.art, treePlace.ul).forEach((s) => { [[edge, tpEdgeM, 0.02, 3], [dot, s.shade.length ? tpShM : tpOkM, 0.021, 4]].forEach(([g, mt, y, o]) => { const m = new THREE.Mesh(g, mt); m.rotation.x = -Math.PI / 2; m.position.set(s.x, y, s.z); m.renderOrder = o; tpG.add(m); }); });
   const p = treePlace.pick;
   if (p) {
     const cr = new THREE.Mesh(TPG.circ, tpCrownM); cr.scale.set(p.R, p.R, 1); cr.rotation.x = -Math.PI / 2; cr.position.set(p.x, 0.025, p.z); tpG.add(cr);
@@ -46,17 +45,19 @@ const tpBuild = () => {
   tpG.visible = true;
 };
 let platzVor = false;
+// Erster Satz groß, der Rest als kleiner Hinweis darunter
+const placeText = (s) => { const i = s.indexOf('. '); $('#placeT').innerHTML = i < 0 ? esc(s) : esc(s.slice(0, i)) + ' <small>' + esc(s.slice(i + 2)) + '</small>'; };
 const tpBar = () => {
   const el = $('#placeBar'); el.style.display = treePlace ? 'flex' : 'none';
   // am Handy macht beim Platzwählen alles andere Platz: der ganze Garten ist frei zum Antippen
-  if (document.body.classList.toggle('platzwahl', !!treePlace) !== platzVor) { platzVor = !!treePlace; if (mq.matches) { resize(); if (st.lvl === 'garden') goGarden(); } }
-  if (!treePlace) return;
+  if (document.body.classList.toggle('platzwahl', !!treePlace) !== platzVor) { platzVor = !!treePlace; if (mq.matches) { resize(); if (st.lvl === 'garden') { goGarden(); if (platzVor) pzBlick(); } } }
+  if (!treePlace) return; if (objAt) objClose();
   const p = treePlace.pick;
-  if (treePlace.gen) { $('#placeT').textContent = treePlace.gen.text(p); $('#placeGo').textContent = treePlace.gen.go; $('#placeGo').hidden = !p; return; }
-  if (treePlace.scare) { const cov = p ? scareCovers(p.x, p.z) : []; $('#placeT').textContent = !p ? 'Vogelscheuche: Platz im Rasen antippen' : cov.length ? 'Schützt ' + cov.join(', ') : 'Im Kreis sind keine Erdbeeren oder Kirschen'; $('#placeGo').textContent = 'Hier aufstellen'; $('#placeGo').hidden = !p; return; }
+  if (treePlace.gen) { placeText(treePlace.gen.text(p)); $('#placeGo').textContent = treePlace.gen.go; $('#placeGo').hidden = !p; return; }
+  if (treePlace.scare) { const cov = p ? scareCovers(p.x, p.z) : []; placeText(!p ? 'Vogelscheuche: Platz im Rasen antippen' : cov.length ? 'Schützt ' + cov.join(', ') : 'Im Kreis sind keine Erdbeeren oder Kirschen'); $('#placeGo').textContent = 'Hier aufstellen'; $('#placeGo').hidden = !p; return; }
   $('#placeGo').textContent = 'Hier pflanzen';
   const nm = OBST[treePlace.art].baum;
-  $('#placeT').textContent = p ? (p.shade.length ? 'Schatten auf Beet ' + p.shade.join(', ') : 'Kein Schatten auf Beete') : nm + ': Platz antippen';
+  placeText(p ? (p.shade.length ? 'Schatten auf Beet ' + p.shade.join(', ') : 'Kein Schatten auf Beete') : nm + ': Platz antippen');
   $('#placeGo').hidden = !p;
 };
 const treePlaceStart = (art, v, ul) => {
@@ -70,10 +71,9 @@ const treePlaceEnd = () => { treePlace = null; tpBuild(); tpBar(); dekoPlaceEnd(
 // Tipp in den Garten: nächsten freien Platz wählen (höchstens 0,45 m daneben)
 const tpTap = (x, y) => {
   if (!treePlace) return false; if (treePlace.gen && treePlace.gen.tap) { treePlace.gen.tap(x, y); return true; } const g = groundAt(x, y); if (!g) return true;
-  if (treePlace.gen) { const s = treePlace.gen.spotAt(g.x, g.z); if (!s) { toast(treePlace.gen.no); return true; } treePlace.pick = s; tpBuild(); tpBar(); return true; }
-  if (treePlace.scare) { const s = scareSpotAt(g.x, g.z); if (!s) { toast('Dort geht es nicht: Die Vogelscheuche steht im Rasen, nicht auf dem Weg oder am Schuppen.'); return true; } treePlace.pick = s; tpBuild(); tpBar(); return true; }
-  let s = treeSpotAt(g.x, g.z, treePlace.art, treePlace.ul);
-  if (!s) { let best = null; treeSpots(treePlace.art, treePlace.ul).forEach((q) => { const dd = Math.hypot(q.x - g.x, q.z - g.z); if (dd < 0.45 && (!best || dd < best.d)) best = { d: dd, q }; }); s = best && best.q; }
+  if (treePlace.gen) { const s = pzNahe(g.x, g.z); if (!s) { toast(treePlace.gen.no); return true; } treePlace.pick = s; tpBuild(); tpBar(); return true; }
+  if (treePlace.scare) { const s = pzNahe(g.x, g.z); if (!s) { toast('Dort geht es nicht: Die Vogelscheuche steht im Rasen, nicht auf dem Weg oder am Schuppen.'); return true; } treePlace.pick = s; tpBuild(); tpBar(); return true; }
+  const s = pzNahe(g.x, g.z);
   if (!s) { toast('Dort ist kein Platz: Abstand zu Beeten, Bäumen und Schuppen fehlt.'); return true; }
   treePlace.pick = s; tpBuild(); tpBar(); return true;
 };

@@ -189,6 +189,7 @@ const placeOverlay = () => {
       }
     }
     top = Math.max(h + 8, Math.min(vp.h - 8, top));
+    if (mq.matches && avoid.some((A) => cx - w / 2 < A.r - 6 && cx + w / 2 > A.l + 6 && top - h + 7 < A.b - 6 && top > A.t + 4)) { el.style.display = 'none'; return; } // kein Schild unter festen Knöpfen
     placed.push({ l: cx - w / 2 - 2, t: top - h - 2, r: cx + w / 2 + 2, b: top + 2 });
     el.style.left = r1(cx) + 'px'; el.style.top = r1(top) + 'px';
     { const l = cx - w / 2, o = top - h, F = chr.visible && isCozy() ? proj(FIG.x, CHRH / 2, FIG.z) : null, B = bubble.hidden ? null : [parseFloat(bubble.style.left) || 0, parseFloat(bubble.style.top) || 0, bubble.offsetWidth, bubble.offsetHeight, bubble.classList.contains('below')], by = B && (B[4] ? B[1] : B[1] - B[3] - 10);

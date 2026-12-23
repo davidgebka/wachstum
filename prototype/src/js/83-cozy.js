@@ -512,10 +512,13 @@ const bubbleTick = (t) => {
   if (bubble.dataset.h !== html) { bubble.innerHTML = html; bubble.dataset.h = html; }
   // über dem Kopf; am Rand nach innen schieben, oben zu knapp: unter die Füße
   const [sx, sy] = proj(FIG.x, CHRH * 1.18 / Math.max(0.5, Math.cos(st.el * Math.PI / 180)), FIG.z), [, fy] = proj(FIG.x, 0, FIG.z);
-  const bw = bubble.offsetWidth || 200, bh = bubble.offsetHeight || 50, top = vp.t + 64;
   if (sx < 0 || sx > vp.w || fy < vp.t) { bubble.hidden = true; return; }
-  bubble.hidden = false;
-  const below = sy - bh - 10 < top; bubble.classList.toggle('below', below);
-  bubble.style.left = Math.max(bw / 2 + 8, Math.min(vp.w - bw / 2 - 8, sx)) + 'px'; bubble.style.top = (below ? fy + 10 : sy) + 'px';
-  bubble.style.setProperty('--ax', (sx - Math.max(bw / 2 + 8, Math.min(vp.w - bw / 2 - 8, sx))) + 'px');
+  bubble.hidden = false; const bw = bubble.offsetWidth || 200, bh = bubble.offsetHeight || 50, oben = mq.matches && $('#toast').classList.contains('on') ? 164 : 112; // unter Gartenname und Meldung
+  const passt = fy + bh + 24 < vp.h, below = sy - bh - 10 < oben && passt; if (!below && sy - bh - 10 < 60) { bubble.hidden = true; return; }
+  // feste Knöpfe bleiben frei: daneben rücken, und wo kein Platz ist, schweigt sie
+  const y0 = below ? fy + 10 : sy - bh - 10, S = stageEl.getBoundingClientRect(); let lo = 8, hi = vp.w - 8;
+  ['#schnell', '#zentr'].forEach((q, n) => { const r = $(q).getBoundingClientRect(); if (r.width < 1 || y0 + bh < r.top - S.top - 4 || y0 > r.bottom - S.top + 4) return; if (n) hi = Math.min(hi, r.left - S.left - 8); else lo = Math.max(lo, r.right - S.left + 8); });
+  if (hi - lo < bw) { bubble.hidden = true; return; }
+  const bx = Math.max(lo + bw / 2, Math.min(hi - bw / 2, sx)); bubble.classList.toggle('below', below);
+  bubble.style.left = bx + 'px'; bubble.style.top = (below ? fy + 10 : sy) + 'px'; bubble.style.setProperty('--ax', Math.max(14 - bw / 2, Math.min(bw / 2 - 14, sx - bx)) + 'px');
 };

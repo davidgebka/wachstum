@@ -121,7 +121,7 @@ const bedBlocked = (s, self) => {
 const moveThing = (dr, x, z) => {
   x = Math.round(x * 20) / 20; z = Math.round(z * 20) / 20;
   if (dr.w.tree) { const t = dr.w.tree, ox = t.x, oz = t.z; t.x = x; t.z = z; clampPt(t, 0.5); if (GARD.beds.some((b) => Math.abs(b.x - t.x) < (b.nx || 4) * CELL / 2 + 0.3 && Math.abs(b.z - t.z) < (b.nz || 3) * CELL / 2 + 0.3) || GARD.trees.some((o) => o !== t && Math.hypot(o.x - t.x, o.z - t.z) < 0.7)) { t.x = ox; t.z = oz; } if (TREES3[t.id]) TREES3[t.id].g.position.set(t.x, 0, t.z); return; }
-  if (typeof dr.w === 'string') { const o = GARD[dr.w]; o.x = x; o.z = z; if (dr.w === 'shed') clampShed(o); else clampPt(o, 0.5); placeProps(); return; }
+  if (typeof dr.w === 'string') { const o = GARD[dr.w]; if (dr.A && !dr.A.frei(x, z)) return; o.x = x; o.z = z; if (dr.w === 'shed') clampShed(o); else clampPt(o, 0.5); placeProps(); return; }
   const b = dr.w, s = b.spec, ox = s.x, oz = s.z; s.x = x; s.z = z; s.nx = b.nx; s.nz = b.nz; clampBed(s);
   if (bedBlocked(s, s)) { s.x = ox; s.z = oz; return; }
   const dx = s.x - ox, dz = s.z - oz; if (!dx && !dz) return; const dy = terraceY(s.x, s.z) - b.y0; b.y0 += dy; b.h += dy; // über die Terrassenkante hinweg

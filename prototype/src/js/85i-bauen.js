@@ -160,7 +160,7 @@ const shedPrevG = new THREE.PlaneGeometry(1, 1);
 const shedPlaceStart = () => {
   if (st.lvl !== 'garden') goGarden(); objClose();
   treePlace = { pick: null, gen: {
-    spotAt: (x, z) => shedSpotAt(x, z),
+    spotAt: (x, z) => shedSpotAt(x, z), rect: (p) => { const f = shedFoot(p.x, p.z); return [f.x0, f.x1, f.z0, f.z1]; },
     draw: (G, p) => { if (!p) return; const f = shedFoot(p.x, p.z), m = new THREE.Mesh(shedPrevG, pondPrevM); m.scale.set(f.x1 - f.x0, f.z1 - f.z0, 1); m.rotation.x = -Math.PI / 2; m.position.set((f.x0 + f.x1) / 2, 0.03, (f.z0 + f.z1) / 2); m.renderOrder = 3; G.add(m); },
     text: (p) => { if (!p) return 'Schuppen: neuen Platz im Rasen antippen'; const h = shedShadeEst(p.x, p.z), b = [...new Set(h.map((c) => c.b.id))]; return h.length ? 'Hier nimmt er ' + h.length + ' Feldern (Beet ' + b.join(', ') + ') im Juni eine Stunde Sonne oder mehr' : 'Hier wirft er keinen Schatten auf die Beete'; },
     go: 'Hierher umsetzen', no: 'Dort ist kein Platz: Der Schuppen mit Tonne braucht Rasen und Abstand zu Beeten, Bäumen, Kompost und Teich.',

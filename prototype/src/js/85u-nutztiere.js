@@ -64,7 +64,7 @@ const nutzTasks = (d) => {
   return out;
 };
 const nutzTun = (t) => { if (t.act === 'nrunde') { nutzRundeZeigen(); return; } const k = Object.keys(NMENU).find((q) => NMENU[q].acts && NMENU[q].acts.includes(t.act)); if (k) NMENU[k].tun(t.act, nutzVon(k), t); };
-// ---- Platz wählen: erster Tipp setzt das Gehege, weitere Tipps in der Nähe ziehen die nächste Ecke dorthin ----
+// ---- Platz wählen (84c-platz.js): Das Gehege liegt schon als Vorschlag da, ziehen verschiebt es, die Griffe an den Ecken ändern die Größe ----
 const nutzFrei = (k, x, z, b, t, self) => {
   const hw = b / 2, hd = t / 2, baum = (q) => NUTZ[k].baumOk && q[0] === 'c' && GARD.trees.some((w) => w.x === q[1] && w.z === q[2]), bl = blockers().filter((q) => !(self && q[0] === 'r' && Math.abs(q[1] - self.x) < 1e-6 && Math.abs(q[2] - self.z) < 1e-6) && !baum(q));
   for (let i = 0; i <= 6; i++) for (let j = 0; j <= 6; j++) { const px = x - hw + b * i / 6, pz = z - hd + t * j / 6; if (!inLawn(px, pz, 0.08) || !nurUnten(px, pz, 0.12) || onPath(px, pz)) return false; }
@@ -78,14 +78,15 @@ const nutzPlatz = (k, x, z, b, t, self) => { // dazu die Stallecke: hinten, dami
   for (const [ex, ez] of fern) { const T = nTor(Object.assign({ ex, ez }, q)); const S = nStallOrt(Object.assign({ k, ex, ez }, q)); if (!zu(T.x, T.z) && !(NUTZ[k].baumOk && GARD.trees.some((w) => Math.abs(w.x - S[0]) < 0.85 && Math.abs(w.z - S[1]) < 0.75))) return Object.assign(q, { ex, ez }); }
   return null;
 };
-const nutzNahe = (k, x, z, self) => { // passt das Gehege am Tipp nicht genau, einen Platz ganz in der Nähe suchen, zur Not kleiner
-  const S = NUTZ[k], G = self ? [[self.b, self.t]] : [S.start, [S.start[0], S.mass[1]], [S.mass[0], S.start[1]], [S.mass[0], S.mass[1]]];
+const nutzNahe = (k, x, z, self, jetzt) => { // passt das Gehege am Tipp nicht genau, einen Platz ganz in der Nähe suchen, zur Not kleiner
+  const S = NUTZ[k], G = jetzt ? [jetzt] : self ? [[self.b, self.t]] : [S.start, [S.start[0], S.mass[1]], [S.mass[0], S.start[1]], [S.mass[0], S.mass[1]]];
   for (const [b, t] of G) { let best = null; for (let i = -9; i <= 9; i++) for (let j = -9; j <= 9; j++) { const e = Math.hypot(i, j) * 0.1; if (e > 0.95 || (best && e >= best.e)) continue; const q = nutzPlatz(k, x + i * 0.1, z + j * 0.1, b, t, self); if (q) best = { e, q }; } if (best) return best.q; }
   return null;
 };
-const nutzZieh = (k, p, x, z, self) => { // nächste Ecke zum Tipp ziehen, so weit es geht
-  const M = NUTZ[k].mass, sx = x >= p.x ? 1 : -1, sz = z >= p.z ? 1 : -1, fx = p.x - sx * p.b / 2, fz = p.z - sz * p.t / 2, B = Math.max(M[0], Math.min(M[2], Math.abs(x - fx))), T = Math.max(M[1], Math.min(M[3], Math.abs(z - fz)));
-  for (let f = 1; f >= 0; f -= 0.1) { const b = p.b + (B - p.b) * f, t = p.t + (T - p.t) * f, q = nutzPlatz(k, fx + sx * b / 2, fz + sz * t / 2, b, t, self); if (q) return q; }
+const nutzZieh = (k, p, x, z, self, ecke) => { // die Ecke (ohne Angabe die nächste) dorthin ziehen, so weit es geht; die Ecke gegenüber bleibt liegen
+  const M = NUTZ[k].mass, sx = ecke ? ecke[0] : x >= p.x ? 1 : -1, sz = ecke ? ecke[1] : z >= p.z ? 1 : -1, fx = p.x - sx * p.b / 2, fz = p.z - sz * p.t / 2, B = Math.max(M[0], Math.min(M[2], sx * (x - fx))), T = Math.max(M[1], Math.min(M[3], sz * (z - fz)));
+  const geht = (b, t) => nutzPlatz(k, fx + sx * b / 2, fz + sz * t / 2, b, t, self), teil = (a, c, i) => a + (c - a) * i / 6;
+  for (let f = 6; f >= 0; f--) { let q = geht(teil(p.b, B, f), teil(p.t, T, f)); if (!q) continue; if (f < 6) { let i = f, j = f, w; while (i < 6 && (w = geht(teil(p.b, B, i + 1), teil(p.t, T, j)))) { q = w; i++; } while (j < 6 && (w = geht(teil(p.b, B, i), teil(p.t, T, j + 1)))) { q = w; j++; } } return q; }
   return null;
 };
 const nutzFindet = (k) => { const L = GARD.lawn, [b, t] = NUTZ[k].mass; for (let x = -L.w / 2 + b / 2; x <= L.w / 2 - b / 2; x += 0.2) for (let z = -0.2 - L.d / 2 + t / 2; z <= -0.2 + L.d / 2 - t / 2; z += 0.2) if (nutzPlatz(k, x, z, b, t)) return true; return false; };
@@ -94,12 +95,14 @@ const nutzPlaceStart = (k) => {
   if (!self && !nutzFindet(k)) { toast('Dafür ist gerade nirgends Platz: ' + m1(S.mass[0]) + ' × ' + m1(S.mass[1]) + ' m freier Rasen fehlen. Unter „Beete & Gartengröße“ kannst du etwas umstellen oder den Garten vergrößern.', null, null, 7000); return; }
   if (st.lvl !== 'garden') goGarden(); objClose();
   treePlace = { pick: null, gen: {
-    spotAt: (x, z) => { const p = treePlace.pick, nah = p && Math.abs(x - p.x) < p.b / 2 + 1.3 && Math.abs(z - p.z) < p.t / 2 + 1.3; return nah && dehn ? nutzZieh(k, p, x, z, self) : nutzNahe(k, x, z, self); },
+    spotAt: (x, z, halt) => { const p = treePlace.pick; return (p && nutzNahe(k, x, z, self, [p.b, p.t])) || (halt ? null : nutzNahe(k, x, z, self)); },
+    frei: (x, z) => nutzPlatz(k, x, z, S.mass[0], S.mass[1], self), rect: (p) => [p.x - p.b / 2, p.x + p.b / 2, p.z - p.t / 2, p.z + p.t / 2], zieh: dehn ? (p, x, z, ecke) => nutzZieh(k, p, x, z, self, ecke) : null,
+    start: (L) => { if (self) return nutzPlatz(k, self.x, self.z, self.b, self.t, self); let best = null; for (const m of L.slice().sort((a, b) => Math.hypot(a.x, a.z) - Math.hypot(b.x, b.z))) { const q = nutzPlatz(k, m.x, m.z, S.start[0], S.start[1]); if (q) return q; best = best || m; } return best; },
     draw: (G, p) => { if (!p) return; const y = terraceY(p.x, p.z), f = new THREE.Mesh(TPG.plane, pondPrevM), set = (m, x, z, w, d, h) => { m.scale.set(w, d, 1); m.rotation.x = -Math.PI / 2; m.position.set(x, y + h, z); m.renderOrder = 3; G.add(m); }; set(f, p.x, p.z, p.b, p.t, 0.03);
       [[0, -1], [0, 1], [-1, 0], [1, 0]].forEach(([a, b]) => set(new THREE.Mesh(TPG.plane, tpRingM), p.x + a * p.b / 2, p.z + b * p.t / 2, a ? 0.05 : p.b, a ? p.t : 0.05, 0.034));
       if (S.stall) { const [sx, sz] = nStallOrt(Object.assign({ k }, p)); set(new THREE.Mesh(TPG.plane, tpRingM), sx, sz, S.stall[0], S.stall[1], 0.036); }
-      if (dehn) [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => { const m = new THREE.Mesh(TPG.dot, tpOkM); m.rotation.x = -Math.PI / 2; m.position.set(p.x + a * p.b / 2, y + 0.04, p.z + b * p.t / 2); m.renderOrder = 4; G.add(m); }); if (S.vorschau) S.vorschau(G, p, set); },
-    text: (p) => (!p ? S.n + ': Platz im Rasen antippen' : (S.platzText ? S.platzText(p) : m1(p.b) + ' × ' + m1(p.t) + ' m, Platz für ' + S.platz(p) + ' ' + S.n) + (dehn ? '. Tipp daneben zieht die Ecke' : '')),
+      if (S.vorschau) S.vorschau(G, p, set); },
+    text: (p) => (!p ? S.n + ': Platz im Rasen antippen' : (S.platzText ? S.platzText(p) : m1(p.b) + ' × ' + m1(p.t) + ' m, Platz für ' + S.platz(p) + ' ' + S.n) + (dehn ? '. Ziehen verschiebt, die Ecken ändern die Größe' : '')),
     go: self ? 'Hierher versetzen' : 'Hier bauen', no: S.platzNein || 'Dort ist zu wenig Platz: Das Gehege braucht freien Rasen, Abstand zu Beeten, Bäumen und Wegen und ein Tor, an das du herankommst.',
     done: (p) => {
       if (self) { pushUndo(); const n = S.zahl ? Math.min(self.tiere.length, S.platz(p)) : 0; CMD.nutzSet(k, Object.assign({}, p, n ? { tiere: self.tiere.slice(0, n) } : {})); undoToast((S.bau || 'Das Gehege') + ' ist umgezogen.'); return; }

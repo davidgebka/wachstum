@@ -261,7 +261,7 @@ const dekoPlaceStart = (k, moveId) => {
   if (st.lvl !== 'garden') goGarden();
   treePlace = {
     gen: {
-      go: moveId ? 'Hierher setzen' : 'Hier aufstellen',
+      rect: pzMitte(Math.max(0.25, v.r)), go: moveId ? 'Hierher setzen' : 'Hier aufstellen',
       no: 'Dort geht es nicht: stell es auf eine freie Stelle.',
       text: (p) => (p ? v.n + ' hier aufstellen?' : v.n + ': freien Platz antippen'),
       spotAt: (x, z) => {

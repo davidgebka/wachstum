@@ -94,7 +94,7 @@ const pondPrevM = new THREE.MeshBasicMaterial({ color: MOETC.vorschau, transpare
 const pondPlaceStart = (size, kind) => {
   if (st.lvl !== 'garden') goGarden(); const [w, d] = POND[size], moving = !!GARD.pond;
   treePlace = { pick: null, gen: {
-    spotAt: (x, z) => pondSpotAt(x, z, size),
+    spotAt: (x, z) => pondSpotAt(x, z, size), rect: pzMitte(w / 2, d / 2),
     draw: (G, p) => { if (!p) return; const f = new THREE.Mesh(TPG.circ, pondPrevM), r = new THREE.Mesh(TPG.ring, tpRingM); [f, r].forEach((m, i) => { m.scale.set(w / 2, d / 2, 1); m.rotation.x = -Math.PI / 2; m.position.set(p.x, 0.03 + i * 0.003, p.z); m.renderOrder = 3; G.add(m); }); },
     text: (p) => (p ? 'Teich hier, ' + m1(w) + ' × ' + m1(d) + ' m' : (kind === 'fisch' ? 'Fischteich' : 'Naturteich') + ': Platz im Rasen antippen'),
     go: moving ? 'Hierher versetzen' : 'Hier anlegen', no: 'Dort ist kein Platz: Der Teich braucht Rasen rundherum, Abstand zu Beeten, Weg, Schuppen und Bäumen.',

@@ -1,5 +1,7 @@
 # Meldungen und Fenster
 
+Alle Meldungen, Leisten und Hinweise sind heller Papiergrund (`--panel`) mit Rand und Schatten wie die Knöpfe, nie schwarze Kästen; Schwarz (`--ink`) markiert nur, was ausgewählt ist.
+
 Drei Formen, mehr gibt es nicht. Grundsatz: Was von selbst kommt, sperrt nie den Garten.
 
 | Form | Wofür | Verhalten | Code |
@@ -7,6 +9,14 @@ Drei Formen, mehr gibt es nicht. Grundsatz: Was von selbst kommt, sperrt nie den
 | **Meldung** | Rückmeldung auf eine Handlung, höchstens zwei Sätze | verschwindet nach wenigen Sekunden; ein Knopf ist möglich, meist „Rückgängig“; liegt auch über offenen Fenstern | `toast(text, fn, label)` |
 | **Karte** | Das Spiel meldet sich von selbst: Bericht nach einer Pause, Begrüßung, Frage zum Gießen | steht neben dem Garten, alles bleibt bedienbar; Berichte schließen sich nach 45 Sekunden allein, außer man liest gerade darin; ein Tipp daneben schließt sie auch. Nur Fragen (`data-w`) bleiben stehen | `karte(html, bind, onClose, ms)` |
 | **Fenster** | Der Mensch hat es geöffnet: Gartenbuch, Bauen, Figur | liegt über dem Garten; „×“, Esc und ein Tipp daneben schließen es | `modal(html, bind, onClose)` |
+
+Rangfolge am Handy, von hinten nach vorn. Es liegt nie mehr als ein Ding im Vordergrund:
+
+1. **Garten** mit Beetschildern und Sprechblase.
+2. **Feste Knöpfe:** Datum und Garten oben links, Kamera oben rechts, Schnellknöpfe unten links, „Zentrieren“ unten rechts, die Schublade und ganz unten die Stufen.
+3. **Genau ein Vordergrund:** Menü eines Dings, Platzwahl oder Samentüten. Er kommt als Blatt von unten und deckt die Schublade ganz zu. Schnellknöpfe, „Zentrieren“ und Sprechblase sind so lange weg.
+4. **Meldungen** oben unter dem Gartennamen, nie über Menü, Leiste oder Knöpfen. Am Rechner unten in der Mitte.
+5. **Karte** und **Fenster** ganz vorn.
 
 Knöpfe:
 

@@ -1,0 +1,83 @@
+// ---------- Platzwahl für alles, was man in den Garten stellt: Schattierung, Verschieben und Größe ----------
+// Grün: dort passt es hin. Dunkel: dort nicht. Die Fläche ist die Summe aller Grundrisse, die erlaubt sind, nicht nur ihrer Mitten.
+// Die Vorschau lässt sich ziehen; was seine Größe ändern kann (gen.zieh), hat dazu Griffe an den Ecken.
+const PLATZS = 0.25; // Raster der Schattierung in Metern
+const pzFreiM = new THREE.MeshBasicMaterial({ color: SZPC.platzOk, transparent: true, opacity: 0.5, depthWrite: false, side: THREE.DoubleSide });
+const pzWarnM = new THREE.MeshBasicMaterial({ color: SZPC.platzRot, transparent: true, opacity: 0.5, depthWrite: false, side: THREE.DoubleSide });
+const pzNeinM = new THREE.MeshBasicMaterial({ color: SZPC.platzSchatten, transparent: true, opacity: 0.45, depthWrite: false, side: THREE.DoubleSide });
+const pzRandM = new THREE.MeshBasicMaterial({ color: SZPC.platzRand, transparent: true, opacity: 0.85, depthWrite: false, side: THREE.DoubleSide });
+const pzG = new THREE.Group(); pzG.visible = false; scene.add(pzG);
+// Womit wird geprüft und wie groß ist der Grundriss? { frei(x, z) → Platz oder null, rect(p) → [x0, x1, z0, z1] }
+const pzMitte = (hw, hd) => (p) => [p.x - hw, p.x + hw, p.z - (hd || hw), p.z + (hd || hw)];
+const pzArt = (tp) => {
+  if (tp.gen) return tp.gen.spotAt ? { frei: tp.gen.frei || tp.gen.spotAt, rect: tp.gen.rect } : null;
+  if (tp.scare) return { frei: scareSpotAt, rect: pzMitte(0.3) };
+  return { frei: (x, z) => treeSpotAt(x, z, tp.art, tp.ul), rect: pzMitte(0.3) };
+};
+// Alle erlaubten Mitten im Raster
+const pzListe = (frei) => {
+  const L = GARD.lawn, o = [];
+  for (let x = -L.w / 2; x <= L.w / 2 + 1e-6; x += PLATZS) for (let z = -0.2 - L.d / 2; z <= -0.2 + L.d / 2 + 1e-6; z += PLATZS) { const s = frei(x, z); if (s) o.push(s); }
+  return o;
+};
+// Handy: der ganze Garten im Bild und steiler von oben, damit alle Plätze zu sehen sind
+const pzBlick = () => animTo({ tx: 0, tz: LAWN.z, ty: 0, el: 48, ppm: fitGarden() }, 650);
+const pzWeg = () => { pzG.children.slice().forEach((m) => { pzG.remove(m); m.geometry.dispose(); }); pzG.visible = false; };
+const pzZeichne = (liste, rect) => {
+  pzWeg(); const L = GARD.lawn, s = 0.125, nx = Math.round(L.w / s), nz = Math.round(L.d / s), x0 = -L.w / 2, z0 = -0.2 - L.d / 2, F = new Uint8Array(nx * nz);
+  liste.forEach((p) => { const [a, b, c, d] = rect(p), v = p.shade && p.shade.length ? 1 : 2; for (let j = Math.max(0, Math.round((c - z0) / s)); j < Math.min(nz, Math.round((d - z0) / s)); j++) for (let i = Math.max(0, Math.round((a - x0) / s)); i < Math.min(nx, Math.round((b - x0) / s)); i++) if (F[j * nx + i] < v) F[j * nx + i] = v; });
+  const G = [[], [], [], []], quad = (g, a, b, c, d, y) => G[g].push(a, y, c, a, y, d, b, y, d, a, y, c, b, y, d, b, y, c), at = (i, j) => (i < 0 || j < 0 || i >= nx || j >= nz ? -1 : F[j * nx + i]);
+  for (let j = 0; j < nz; j++) for (let i = 0; i < nx;) { // gleiche Felder einer Reihe zu einem Streifen
+    const z = z0 + j * s, zm = z + s / 2, inn = (q) => inLawn(x0 + (q + 0.5) * s, zm, 0), v = at(i, j), y = terraceY(x0 + (i + 0.5) * s, zm); if (!inn(i)) { i++; continue; }
+    let e = i + 1; while (e < nx && at(e, j) === v && inn(e) && terraceY(x0 + (e + 0.5) * s, zm) === y) e++;
+    quad(v, x0 + i * s, x0 + e * s, z, z + s, y + 0.018); i = e;
+  }
+  const r = 0.02; // helle Linie zwischen „passt“ und „passt nicht“
+  for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { if (at(i, j) <= 0) continue; const x = x0 + i * s, z = z0 + j * s, y = terraceY(x + s / 2, z + s / 2) + 0.021;
+    if (at(i - 1, j) <= 0) quad(3, x - r, x + r, z - r, z + s + r, y); if (at(i + 1, j) <= 0) quad(3, x + s - r, x + s + r, z - r, z + s + r, y); if (at(i, j - 1) <= 0) quad(3, x - r, x + s + r, z - r, z + r, y); if (at(i, j + 1) <= 0) quad(3, x - r, x + s + r, z + s - r, z + s + r, y); }
+  [pzNeinM, pzWarnM, pzFreiM, pzRandM].forEach((m, k) => { if (!G[k].length) return; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(G[k], 3)); const o = new THREE.Mesh(g, m); o.renderOrder = k === 3 ? 2 : 1; pzG.add(o); });
+  pzG.visible = true;
+};
+// Beginn der Platzwahl: einmal rechnen, dann bleibt die Schattierung stehen
+const pzStart = () => { const tp = treePlace, A = tp && pzArt(tp); tp.liste = A ? pzListe(A.frei) : null; if (A) pzZeichne(tp.liste, A.rect); if (tp.gen && tp.gen.start) tp.pick = tp.gen.start(tp.liste); };
+// Platz am Punkt oder der nächste erlaubte daneben: Wer in die grüne Fläche tippt, bekommt immer einen Platz
+const pzNahe = (x, z, halt) => { // halt: beim Verschieben bleibt die Größe, notfalls bleibt es liegen
+  const tp = treePlace, A = pzArt(tp), am = tp.gen ? tp.gen.spotAt : A.frei, s = am(x, z, halt); if (s || !tp.liste || (halt && tp.gen && tp.gen.zieh)) return s;
+  if (!tp.gen || !tp.gen.zieh) for (let r = 0.05; r < 0.46; r += 0.05) for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8, q = am(x + Math.cos(a) * r, z + Math.sin(a) * r, halt); if (q) return q; } // so nah am Finger wie möglich
+  const b = tp.liste.map((p) => { const [x0, x1, z0, z1] = A.rect(p); return { p, d: Math.hypot(p.x - x, p.z - z), in: x > x0 - 0.2 && x < x1 + 0.2 && z > z0 - 0.2 && z < z1 + 0.2 }; }).filter((q) => q.in || q.d < 0.45).sort((q, w) => q.d - w.d)[0];
+  return b ? am(b.p.x, b.p.z) || b.p : null;
+};
+// ---- Ziehen ----
+let pzZug = null;
+const pzRect = () => (treePlace && treePlace.pick && pzArt(treePlace) ? pzArt(treePlace).rect(treePlace.pick) : null);
+const pzPunkt = (e) => { const r = stageEl.getBoundingClientRect(); return groundAt(e.clientX - r.left, e.clientY - r.top); };
+const pzGreif = (e) => { // Finger auf der Vorschau: sie wandert mit, sonst bewegt sich wie immer der Garten
+  const R = pzRect(), g = R && pzPunkt(e); if (!g) return false; const m = 14 / curPPM(); if (g.x < R[0] - m || g.x > R[1] + m || g.z < R[2] - m || g.z > R[3] + m) return false;
+  const p = treePlace.pick; pzZug = { id: e.pointerId, dx: p.x - g.x, dz: p.z - g.z, weit: 0, x: e.clientX, y: e.clientY }; return true;
+};
+const pzZieh = (e) => {
+  if (!pzZug || e.pointerId !== pzZug.id) return false; if (!treePlace) { pzZug = null; return true; }
+  pzZug.weit = Math.max(pzZug.weit, Math.hypot(e.clientX - pzZug.x, e.clientY - pzZug.y)); if (pzZug.weit < 6) return true;
+  const g = pzPunkt(e), q = g && (pzZug.ecke ? treePlace.gen.zieh(pzZug.p0, g.x + pzZug.dx, g.z + pzZug.dz, pzZug.ecke) : pzNahe(g.x + pzZug.dx, g.z + pzZug.dz, true)); if (q) { treePlace.pick = q; tpBuild(); tpBar(); } return true;
+};
+const pzEnde = (e) => { if (!pzZug || e.pointerId !== pzZug.id) return false; pzZug = null; return true; };
+// ---- Griffe an den Ecken ----
+const grBox = $('#griffe'), GRECK = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
+grBox.innerHTML = GRECK.map((q, i) => '<button class="griff" data-g="' + i + '" aria-label="Ecke ziehen: Größe ändern"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M9 7.5l-4.5 4.5L9 16.5M15 7.5l4.5 4.5-4.5 4.5"/></svg></button>').join('');
+grBox.querySelectorAll('.griff').forEach((b, i) => {
+  b.onpointerdown = (e) => { const p = treePlace && treePlace.pick, g = p && pzPunkt(e); if (!g) return; e.preventDefault(); b.setPointerCapture(e.pointerId); const [a, c] = GRECK[i]; pzZug = { id: e.pointerId, ecke: GRECK[i], p0: p, dx: p.x + a * p.b / 2 - g.x, dz: p.z + c * p.t / 2 - g.z, weit: 0, x: e.clientX, y: e.clientY }; };
+  b.onpointermove = pzZieh; b.onpointerup = b.onpointercancel = pzEnde;
+  b.onkeydown = (e) => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], p = treePlace && treePlace.pick; if (!d || !p) return; e.preventDefault(); e.stopPropagation(); const [a, c] = GRECK[i], q = treePlace.gen.zieh(p, p.x + a * p.b / 2 + d[0] * 0.25, p.z + c * p.t / 2 + d[1] * 0.25, GRECK[i]); if (q) { treePlace.pick = q; tpBuild(); tpBar(); } };
+});
+const updGriffe = () => {
+  const p = treePlace && treePlace.gen && treePlace.gen.zieh && treePlace.pick; grBox.hidden = !p; if (!p) return; const y = terraceY(p.x, p.z), M = proj(p.x, y, p.z);
+  [...grBox.children].forEach((b, i) => { const [a, c] = GRECK[i], [px, pz] = proj(p.x + a * p.b / 2, y, p.z + c * p.t / 2), l = Math.hypot(px - M[0], pz - M[1]) || 1, x = px + (px - M[0]) / l * 14, z = pz + (pz - M[1]) / l * 14; /* knapp neben der Ecke: der Griff verdeckt sie nicht */ b.style.transform = 'translate(' + (x - 22).toFixed(1) + 'px,' + (z - 22).toFixed(1) + 'px)'; b.firstChild.style.transform = 'rotate(' + Math.round(Math.atan2(z - M[1], x - M[0]) * 180 / Math.PI) + 'deg)'; });
+};
+// ---- Garten bearbeiten: beim Ziehen eines Beets, Baums, Komposts oder Schuppens dieselbe Schattierung ----
+const pzFuer = (w) => {
+  const fest = (o, cl) => { const x = o.x, z = o.z; cl(o); return Math.abs(o.x - x) < 1e-6 && Math.abs(o.z - z) < 1e-6; };
+  if (w === 'shed') return jpHof() ? null : { frei: shedSpotAt, rect: (p) => { const f = shedFoot(p.x, p.z); return [f.x0, f.x1, f.z0, f.z1]; } };
+  if (typeof w === 'string') return { frei: (x, z) => (fest({ x, z }, (o) => clampPt(o, 0.5)) && !onPath(x, z) && !nearShed(x, z, 0.5) && !GARD.beds.some((b) => Math.abs(b.x - x) < (b.nx || 4) * CELL / 2 + 0.55 && Math.abs(b.z - z) < (b.nz || 3) * CELL / 2 + 0.55) && !GARD.trees.some((t) => Math.hypot(t.x - x, t.z - z) < 0.7) && !['heap', 'heap2'].some((k) => k !== w && GARD[k] && Math.hypot(GARD[k].x - x, GARD[k].z - z) < 1) && !extraBlocked(x, z, 0.5) ? { x, z } : null), rect: pzMitte(0.5) };
+  if (w.tree) { const t = w.tree; return { frei: (x, z) => (fest({ x, z }, (o) => clampPt(o, 0.5)) && !GARD.beds.some((b) => Math.abs(b.x - x) < (b.nx || 4) * CELL / 2 + 0.3 && Math.abs(b.z - z) < (b.nz || 3) * CELL / 2 + 0.3) && !GARD.trees.some((o) => o !== t && Math.hypot(o.x - x, o.z - z) < 0.7) ? { x, z } : null), rect: pzMitte(0.3) }; }
+  const s = w.spec; return { frei: (x, z) => { const o = { id: s.id, x, z, nx: w.nx, nz: w.nz }; return fest(o, clampBed) && !bedBlocked(o, s) ? { x, z } : null; }, rect: pzMitte(w.nx * CELL / 2, w.nz * CELL / 2) };
+};
