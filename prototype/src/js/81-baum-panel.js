@@ -111,7 +111,7 @@ const renderTree = (t, d) => {
   h += '<p class="tstage">' + esc(treeStage(t, d)) + '</p>';
   if (!r) return h;
   const hk = r.grp.reduce((a, q) => a + q.kg * cl01((d - q.hw[0]) / Math.max(1, q.hw[1] - q.hw[0])), 0);
-  h += '<div class="grid4"><div class="m"><span>Ernte ' + st.year + (isFut(d) || d < Math.max(...r.grp.map((q) => q.hw[1])) ? ' (Prognose)' : '') + '</span><b>' + kg(r.kg) + ' kg</b></div>'
+  h += '<div class="grid4"><div class="m"><span>Ernte ' + st.year + (isFut(d) || d < Math.max(...r.grp.map((q) => q.hw[1])) ? ' (erwartet)' : '') + '</span><b>' + kg(r.kg) + ' kg</b></div>'
     + '<div class="m"><span>davon bis ' + fmt(d) + '</span><b>' + kg(hk || 0) + ' kg</b></div>'
     + '<div class="m"><span>Höhe · Krone</span><b>' + m1t(geo.H) + ' · ' + m1t(2 * geo.R) + ' m</b></div>'
     + '<div class="m"><span>Licht in der Krone</span><b>' + pct(r.lightIn) + '</b></div>'

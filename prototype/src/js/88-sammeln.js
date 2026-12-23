@@ -74,7 +74,7 @@ const GOALS = (typeof REG !== 'undefined' && Array.isArray(REG.goals) && REG.goa
   ['bienen', 'Bienenweide', 'Sechs Felder blühen gleichzeitig'], ['igel0', 'Laubhaufen', 'Unterschlupf für ' + fauna('schnecke').pl + ' angelegt'], ['igel', 'Stachliger Gast', fauna('schnecke').a + ' ' + fauna('schnecke').n + ' ist eingezogen'],
   ['dach', 'Trockene Füße', 'Regendach über den Tomaten'], ['bauen', 'Gartenplaner', 'Den Garten umgebaut'], ['wetter', 'Wetterfrosch', 'Echtes Wetter geladen'],
   ['tagebuch', 'Tagebuch', 'Die erste eigene Ernte eingetragen'], ['jahr2', 'Zweites Jahr', 'Ein Gartenjahr abgeschlossen'], ['folgefrei', 'Gute Fruchtfolge', 'Ein Jahr ohne Fruchtfolge-Konflikt'],
-  ['samen', 'Samenbank', 'Acht Samentüten gesammelt'], ['abhaken', 'Erste Aufgabe', 'Die erste Aufgabe abgehakt'],
+  ['samen', 'Samenbank', 'Samen von acht Kulturen gesammelt'], ['abhaken', 'Erste Aufgabe', 'Die erste Aufgabe abgehakt'],
   ['katze', 'Schmusekatze', 'Die Nachbarskatze gestreichelt'], ['nest', 'Nistkasten', 'Einen Nistkasten für ' + rolePl('laus') + ' aufgehängt'], ['meisen', rolePl('laus') + 'familie', rolePl('laus') + ' brüten im Nistkasten'],
   ['korb', 'Erste eigene Ernte', 'Selbst etwas geerntet'], ['korbT', 'Tomatenkorb', 'Tomaten selbst geerntet'], ['vorrat', 'Volle Speisekammer', '10 kg selbst geerntet'], ['fleiss', 'Fleißig', 'Vierzig Arbeiten im Garten erledigt'], ['wunsch', 'Wunsch erfüllt', 'Ein Wunschgemüse selbst geerntet'],
   ['rezept1', 'Erstes Rezept', 'Genug für ein Rezept geerntet'], ['rezepte', 'Kochbuch', 'Fünf Rezepte freigeschaltet'],
@@ -102,7 +102,7 @@ const mintSpread = (y) => {
 const checkDaily = (d) => {
   if (!SIM) return;
   const hk = harvestByK(cells, NSTART, d), tot = Object.values(hk).reduce((s, v) => s + v, 0);
-  Object.keys(hk).forEach((k) => { if (CROP[k] && hk[k] > 0.02 && !st.seeds[k]) { st.seeds[k] = st.year; toast('Neue Samentüte: ' + nmK(k)); } });
+  Object.keys(hk).forEach((k) => { if (CROP[k] && hk[k] > 0.02 && !st.seeds[k]) { st.seeds[k] = st.year; toast('Neu in deiner Samensammlung: ' + nmK(k)); } });
   cells.forEach((c) => c.plan.forEach((p) => { if (!YLD[p.k] && d >= p.m && d < endOf(p) && !st.seeds[p.k]) st.seeds[p.k] = st.year; }));
   if (tot > 0.05) goal('ernte1'); if ((hk.T || 0) > 0.05) goal('tomate'); if (tot >= 10) goal('kg10'); if (tot >= 40) goal('kg40');
   const dd = dI(d); if (d > seas('tonneZielVon') && SIM.from[dd] > 100 && SIM.from[dd] > SIM.tap[dd]) goal('tonne');
@@ -116,7 +116,7 @@ const checkDaily = (d) => {
 };
 const collAll = () => {
   const ks = ORDALL.filter((k) => CROP[k] && kultListe().includes(k)), got = ks.filter((k) => st.seeds[k]);
-  let h = '<div class="kicker">' + got.length + ' von ' + ks.length + ' Samentüten · ' + Object.keys(st.goals).length + ' von ' + GOALS.length + ' Zielen</div><h2 id="dlgT">Samentüten und Ziele</h2><div class="seeds">';
+  let h = '<div class="kicker">' + got.length + ' von ' + ks.length + ' Kulturen · ' + Object.keys(st.goals).length + ' von ' + GOALS.length + ' Zielen</div><h2 id="dlgT">Samensammlung und Ziele</h2><div class="seeds">';
   ks.forEach((k) => { const has = st.seeds[k], c = CROP[k], w = WIN[k]; h += '<div class="seed' + (has ? '' : ' no') + '" style="--c:' + (COL[k] || UIC.kulturStandard) + '"><b>' + (has ? c.n : '???') + '</b>' + (has ? '<span>' + FAM[k] + ' · ' + (isPerennial(k) ? 'mehrjährig' : (SOWN[k] ? 'Aussaat ' : 'Pflanzung ') + fmt(w[0]) + '–' + fmt(w[1])) + '</span><span>Licht: ' + (LD[k] >= 0.8 ? 'volle Sonne' : LD[k] >= 0.5 ? 'sonnig bis halbschattig' : 'verträgt Halbschatten') + '</span><span>' + (SEEDNOTE[k] || '') + '</span>' + (VAR[k] ? '<span class="vnote">Neue Sorten: ' + VAR[k].map((v) => v.n.replace(/^[^‚]*‚|‘$/g, '')).join(', ') + '</span>' : '') + '<em>seit ' + has + '</em>' : '<span>noch nicht geerntet</span>' + (VAR[k] ? '<span>Die Samentüte bringt ' + VAR[k].length + ' neue ' + (VAR[k].length > 1 ? 'Sorten' : 'Sorte') + '</span>' : '')) + '</div>'; });
   h += '</div><div class="btnrow"><button class="btn ghost" data-act="gaeste">Aus deinen anderen Gärten</button></div>' + reiserBank() + '<h3>Ziele</h3><ul class="czQ ch">' + GOALS.map((g) => czGoalLi(g[0])).join('') + '</ul>';
   modal(h);

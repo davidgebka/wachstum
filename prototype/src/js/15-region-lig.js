@@ -309,7 +309,7 @@ REGDEF.lig = (S) => ({
     ['obst1', 'Eigenes Obst', 'Die ersten Oliven, Feigen oder Zitronen sind reif'],
     ['vogel5', 'Küstenvögel', 'Fünf ligurische Vogelarten in einem Jahr gesehen'],
     ['vogel12', 'Ornithologe', 'Zwölf Vogelarten in einem Jahr gesehen'],
-    ['samen', 'Saatgut-Archiv', 'Acht Samentüten gesammelt'],
+    ['samen', 'Saatgut-Archiv', 'Samen von acht Kulturen gesammelt'],
     ['jahr2', 'Zweites Jahr', 'Ein ganzes Mittelmeerjahr abgeschlossen']
   ],
   chapters: [

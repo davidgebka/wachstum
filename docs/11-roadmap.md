@@ -1,6 +1,6 @@
 # Roadmap
 
-**Stand: 23. Dezember 2026, `v0.54`.** Spielbar sind Süddeutschland, Ligurien und Japan (Tōhoku). Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
+**Stand: 23. Dezember 2026, `v0.55`.** Spielbar sind Süddeutschland, Ligurien und Japan (Tōhoku). Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
 
 ## Reihenfolge
 
@@ -54,7 +54,7 @@ Vier Pakete, in dieser Reihenfolge, jedes einzeln veröffentlicht.
 | **X7** | ✅ (`v0.54`) **Schätze einmal zeigen,** jeweils im passenden Moment: Vogelbuch beim ersten Vogel, Rezepte und Weltkarte nach der ersten Ernte, Ton und Nutztiere später. Höchstens ein Hinweis auf einmal (`docs/stil/meldungen.md`) | Vogelbuch nach einem Jahr 0 von 25; Japan und Ligurien nur durch Zufall gefunden | mittel |
 | **X8** | ✅ (`v0.54`) **Ziele führen weiter:** antippen zeigt, wie man sie erreicht, und springt dorthin. „Erste Ernte“ heißt so, dass „reif“ und „geerntet“ nicht verwechselt werden | Ziele sehen aus wie Karten, tun aber nichts | mittel |
 | | **Paket 3: Verstehen und finden** | | |
-| **X9** | **Zeichen und Wörter:** Sterne auf der Tüte erklären, Warnung und Rezepttipp verschieden zeigen, „Was danach?“, „Samentüte“ (Säen und Sammeln) und „Prognose“ klarer benennen, das „?“ auch bei Fachwörtern in den Zielen. Die Lupe bekommt ein Zeichen, das nicht nach Suche aussieht. Antippen von Ort und Gartenname führt dahin, wo man sie erwartet, auch zum Umbenennen | Neun Dinge gesucht, sechs lagen woanders | mittel |
+| **X9** | ✅ (`v0.55`) **Zeichen und Wörter:** Sterne auf der Tüte erklären, Warnung und Rezepttipp verschieden zeigen, „Was danach?“, „Samentüte“ (Säen und Sammeln) und „Prognose“ klarer benennen, das „?“ auch bei Fachwörtern in den Zielen. Die Lupe bekommt ein Zeichen, das nicht nach Suche aussieht. Antippen von Ort und Gartenname führt dahin, wo man sie erwartet, auch zum Umbenennen | Neun Dinge gesucht, sechs lagen woanders | mittel |
 | | **Paket 4: Das Jahr und das Handy** | | |
 | **X10** | **Ein Jahr ohne Lücken:** Vorspulen meldet nichts Veraltetes, Reifes geht nicht hinter „Ziel erreicht“ unter. Der Rundgang mäht mit. Der Jahresrückblick hat „Weiter ins neue Jahr“ als Hauptknopf, der Beettausch steht daneben | „Äpfel sind reif“ am 12. Januar; „Die Wiese ist hoch“ blieb von Juni bis Februar stehen | mittel |
 | **X11** | **Mehr Garten am Handy:** Leiste, Tutorialkasten und runde Knöpfe nehmen weniger Platz, die erste Aufgabe ist ganz zu sehen, im Reiter „Zeit“ auch, was gerade ansteht | Vom Garten blieb ein schmaler Streifen | groß |

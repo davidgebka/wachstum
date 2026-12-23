@@ -301,7 +301,7 @@ REGDEF.jp = (S) => ({
     ['obst1', 'Herbstsegen', 'Die ersten Kakis, Yuzus oder Ume sind reif'],
     ['vogel5', 'Bergvögel', 'Fünf Tōhoku-Vogelarten gesehen'],
     ['vogel12', 'Vogelkundler', 'Zwölf Vogelarten in einem Jahr gesehen'],
-    ['samen', 'Saatgut-Kiste', 'Acht Samentüten gesammelt'],
+    ['samen', 'Saatgut-Kiste', 'Samen von acht Kulturen gesammelt'],
     ['jahr2', 'Zweites Jahr', 'Ein ganzes Tōhoku-Jahr abgeschlossen']
   ],
   chapters: [

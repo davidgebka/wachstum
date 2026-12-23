@@ -5,12 +5,12 @@ const ZIELHIN = {
   heute: ['Zu den Aufgaben', () => { if (st.lvl !== 'garden') goGarden(); tab('heute'); $('#secPlant').scrollTop = 0; }],
   garten: ['In den Garten', () => { goGarden(); if (mq.matches) $('#sheetTog').click(); }],
   natur: ['Zu „Bauen“', () => ACT.bauen('Bäume & Natur')], boden: ['Zu „Bauen“', () => ACT.bauen('Beete & Boden')], tiere: ['Zu den Nutztieren', () => (nutzAlle().length ? ACT.nutz() : ACT.bauen('Nutztiere'))],
-  rezepte: ['Zu den Rezepten', () => czColl()], tueten: ['Zu den Samentüten', () => collAll()], vogel: ['Ins Vogelbuch', () => birdBook()], wunsch: ['Wünschen', () => ACT.czWish()]
+  rezepte: ['Zu den Rezepten', () => czColl()], tueten: ['Zur Samensammlung', () => collAll()], vogel: ['Ins Vogelbuch', () => birdBook()], wunsch: ['Wünschen', () => ACT.czWish()]
 };
 const ZW_BAUM = 'Tippe auf einen Obstbaum. Dort stehen Schneiden, Veredeln und was gerade ansteht.', ZW_VOGEL = 'Tippe Vögel im Garten an, dann kommen sie ins Vogelbuch. Ein Futterhaus lockt im Winter mehr an.', ZW_ZEIT = 'Das kommt von selbst, wenn das Gartenjahr zu Ende geht.';
 const ZIELWEG = {
   plan: ['Öffne ein Beet, tippe auf ein freies Feld und dann auf „Säen und pflanzen“.', 'beet'],
-  folge: ['Öffne ein Feld, auf dem schon etwas wächst, und wähle, was danach kommt.', 'beet'],
+  folge: ['Öffne ein Feld, auf dem schon etwas wächst, und tippe auf „Nächste Kultur planen“.', 'beet'],
   pinsel: ['In „Planen“ ziehst du eine Kultur mit dem Pinsel über mehrere Felder.'],
   geiz: ['Im Sommer bilden Tomaten Seitentriebe. Dann steht das Ausgeizen bei den Aufgaben.', 'heute'],
   ernte1: ['Das braucht nur Zeit. Vorspulen hält an, sobald etwas reif ist.', 'heute'],
@@ -22,7 +22,7 @@ const ZIELWEG = {
   dach: ['Öffne ein Feld mit Tomaten und tippe auf „Regendach“.', 'beet'], bauen: ['Ändere Beete, Wege oder die Größe des Gartens.', 'boden'],
   wetter: ['Unter „Beete & Gartengröße bearbeiten“ kannst du das gemessene Wetter deines Standorts laden.', 'boden'], tagebuch: ['Erntest du auch im echten Garten? In „Planen“ trägst du es an der Kultur ein.'],
   jahr2: [ZW_ZEIT], jahr4: [ZW_ZEIT], folgefrei: ['Setz in jedes Feld etwas aus einer anderen Pflanzenfamilie als im Jahr davor. Der Jahresrückblick hilft dabei.', 'beet'],
-  samen: ['Von jeder Kultur, die reif wird, bekommst du eine Tüte. Bau also Verschiedenes an.', 'tueten'], abhaken: ['Tippe bei einer Aufgabe auf den Knopf rechts.', 'heute'],
+  samen: ['Von jeder Kultur, die reif wird, bekommst du Samen. Bau also Verschiedenes an.', 'tueten'], abhaken: ['Tippe bei einer Aufgabe auf den Knopf rechts.', 'heute'],
   katze: ['Kommt eine Katze in den Garten, tippe sie an.', 'garten'], nest: ['Den Nistkasten findest du unter „Bauen“, manchmal auch bei den Aufgaben.', 'natur'], meisen: ['Häng einen Nistkasten auf. Im nächsten Frühjahr ziehen sie ein.', 'natur'],
   korb: ['Tippe im Garten auf eine reife Pflanze oder im Beet auf „Ernten“.', 'heute'], korbT: ['Pflanze im Mai Tomaten und ernte sie, sobald sie rot sind.', 'beet'], vorrat: ['Ernte selbst, bevor etwas verdirbt. Es zählt alles, was im Korb landet.', 'heute'],
   fleiss: ['Jeder Handgriff zählt: gießen, düngen, ernten, schneiden.', 'heute'], wunsch: ['Such dir Wunschgemüse aus, bau es an und ernte es.', 'wunsch'],
@@ -34,11 +34,18 @@ const ZIELWEG = {
   bunt: ['Bau viele verschiedene Kulturen an und ernte jede mindestens einmal.', 'beet'], besser: ['Der Rückblick am Jahresende zeigt, was am meisten gebracht hat.', 'beet']
 };
 const zielWeg = (id) => ZIELWEG[id] || (NZIELE.includes(id) ? ['Nutztiere bekommst du unter „Bauen“. Was sie brauchen, steht bei ihnen im Stall.', 'tiere'] : null);
+const ZGLOSS = [
+  ['frucht', /fruchtfolge/i, 'Fruchtfolge: Wer jedes Jahr dasselbe an dieselbe Stelle setzt, laugt den Boden einseitig aus und behält die Krankheiten im Beet.'],
+  ['veredel', /veredl|veredel|reis(er|ern)\b/i, 'Veredeln: Ein Zweig einer Sorte (das Reis) wächst auf einem anderen Baum an. So trägt ein Baum mehrere Sorten.'],
+  ['mauer', /mauerbiene|nisthilfe/i, 'Mauerbienen: friedliche Wildbienen, die schon im März fliegen und Obstblüten bestäuben. Sie nisten in hohlen Stängeln.'],
+  ['zisterne', /zisterne/i, 'Zisterne: ein großer Speicher für Regenwasser, der über den trockenen Sommer hilft.']
+];
 let zielAuf = '';
 const zielWie = (id) => {
   if (zielAuf !== id) return ''; const w = zielWeg(id), ok = st.goals[id];
+  const g = czGoal(id), z = GLOSS.concat(ZGLOSS).find((x) => x[1].test(g[1] + ' ' + g[2] + ' ' + (w ? w[0] : ''))), wort = z ? '<p class="zielWie wort">' + esc(z[2]) + '</p>' : ''; // Fachwort im Ziel: die Erklärung steht gleich dabei
   if (ok) return '<p class="zielWie">Geschafft am ' + fmt(ok[1]) + ' ' + ok[0] + '.</p>';
-  return w ? '<p class="zielWie">' + esc(w[0]) + '</p>' + (w[1] ? '<button class="btn ghost" data-zielhin="' + w[1] + '">' + ZIELHIN[w[1]][0] + '</button>' : '') : '';
+  return w ? '<p class="zielWie">' + esc(w[0]) + '</p>' + wort + (w[1] ? '<button class="btn ghost" data-zielhin="' + w[1] + '">' + ZIELHIN[w[1]][0] + '</button>' : '') : '';
 };
 addEventListener('click', (e) => {
   const li = e.target.closest && e.target.closest('li[data-ziel]'); if (!li) return;

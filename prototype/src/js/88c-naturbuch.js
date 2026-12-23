@@ -14,7 +14,7 @@ const nbSteck = (k) => {
   else {
     const nb = COMPAT.filter((e) => e[0] !== e[1] && e.includes(k) && kultListe().includes(e[0] === k ? e[1] : e[0])), nn = (v) => nb.filter((e) => e[2] === v).map((e) => nmK(e[0] === k ? e[1] : e[0]) + ' (' + e[3] + ')').join(', ');
     z.push(['Familie', FAM[k]], [isPerennial(k) ? 'Anbau' : SOWN[k] ? 'Aussaat' : 'Pflanzung', isPerennial(k) ? 'mehrjährig' : fmt(w[0]) + ' bis ' + fmt(w[1])], ['Licht', nbLicht(k)], ['Wasser', nbWasser(k)]);
-    if (nn(1)) z.push(['Gute Nachbarn', nn(1)]); if (nn(-1)) z.push(['Schlechte Nachbarn', nn(-1)]); if (SEEDNOTE[k]) z.push(['Samen', SEEDNOTE[k]]); z.push(['Samentüte', da ? 'seit ' + da : 'kommt mit der ersten Ernte']);
+    if (nn(1)) z.push(['Gute Nachbarn', nn(1)]); if (nn(-1)) z.push(['Schlechte Nachbarn', nn(-1)]); if (SEEDNOTE[k]) z.push(['Samen', SEEDNOTE[k]]); z.push(['Samensammlung', da ? 'dabei seit ' + da : 'kommt mit der ersten Ernte']);
   }
   return '<button class="btn ghost" data-nbk="">‹ Alle Pflanzen</button><div class="nbKopf" style="--c:' + (baum ? OBST[k].col : COL[k] || UIC.kulturStandard) + '"><h3>' + esc(nbName(k)) + '</h3><i>' + esc(b.l) + '</i><span>Heimat: ' + esc(b.h) + '</span></div><p class="nbText">' + esc(b.t) + '</p><dl class="nbDl">' + z.map(([a, t]) => '<dt>' + a + '</dt><dd>' + esc(t) + '</dd>').join('') + '</dl>';
 };
@@ -22,7 +22,7 @@ const nbKarten = (ks) => '<div class="seeds">' + ks.map((k) => { const da = CROP
 const nbPflanzen = (k) => {
   if (k && PFLBUCH[k] && (CROP[k] || OBST[k])) return nbSteck(k);
   const ks = ORDALL.filter((q) => CROP[q] && kultListe().includes(q)), got = ks.filter((q) => st.seeds[q]);
-  return '<div class="note"><b>' + got.length + ' von ' + ks.length + '</b> Samentüten gesammelt. Tippe eine Pflanze an, um über sie zu lesen.</div>' + nbKarten(ks) + '<h3>Obstbäume</h3>' + nbKarten(baumArten())
+  return '<div class="note"><b>' + got.length + ' von ' + ks.length + '</b> Kulturen in deiner Samensammlung. Tippe eine Pflanze an, um über sie zu lesen.</div>' + nbKarten(ks) + '<h3>Obstbäume</h3>' + nbKarten(baumArten())
     + (REG.unkraut ? '<h3>Wildkräuter im Beet</h3><div class="nbListe">' + REG.unkraut.arten.map((a) => '<div><b>' + esc(a.n) + '</b><span>' + esc(a.t) + '</span></div>').join('') + '</div>' : '')
     + '<div class="btnrow"><button class="btn ghost" data-act="gaeste">Aus deinen anderen Gärten</button></div>' + reiserBank();
 };

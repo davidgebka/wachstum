@@ -1,14 +1,24 @@
 {
  "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
- "version": "0.54",
+ "version": "0.55",
  "datum": "2026-12-23",
  "neu": [
-  "Eine kurze Begrüßung sagt, worum es geht. Solange du dich entscheidest, steht die Zeit, und am Ende des Tutorials bleibst du in „Gärtnern“.",
-  "Ziele kannst du antippen: Dann steht da, wie du sie schaffst, und ein Knopf bringt dich hin.",
-  "Neue Spieler erfahren im passenden Moment von Vogelbuch, Rezepten, Weltkarte, Klang und Nutztieren, jeweils ein einziges Mal.",
-  "Auf der Weltkarte steht unter dem Namen in der Landessprache klein der deutsche."
+  "Sterne auf den Samentüten sind erklärt. Warnungen und Rezepttipps haben eigene Zeichen und sehen nicht mehr gleich aus.",
+  "„Was danach?“ heißt jetzt „Nächste Kultur planen“, die gesammelten Samen heißen „Samensammlung“, und Fachwörter in den Zielen werden gleich erklärt.",
+  "Tippe auf den Namen deines Gartens oder den Ort: Dort benennst du ihn um und kommst zur Weltkarte.",
+  "Der Knopf für mehr Einzelheiten zeigt ein „i“ statt einer Lupe."
  ],
  "frueher": [
+  {
+   "version": "0.54",
+   "datum": "2026-12-23",
+   "neu": [
+    "Eine kurze Begrüßung sagt, worum es geht. Solange du dich entscheidest, steht die Zeit, und am Ende des Tutorials bleibst du in „Gärtnern“.",
+    "Ziele kannst du antippen: Dann steht da, wie du sie schaffst, und ein Knopf bringt dich hin.",
+    "Neue Spieler erfahren im passenden Moment von Vogelbuch, Rezepten, Weltkarte, Klang und Nutztieren, jeweils ein einziges Mal.",
+    "Auf der Weltkarte steht unter dem Namen in der Landessprache klein der deutsche."
+   ]
+  },
   {
    "version": "0.53",
    "datum": "2026-12-23",

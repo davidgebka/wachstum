@@ -56,3 +56,25 @@ test('X8: ein Ziel antippen zeigt den Weg und springt dorthin', async ({ page })
   await expect(page.locator('#dlg')).toContainText('Nistkasten aufhängen');
   expect(errors).toEqual([]);
 });
+
+test('X9: Gartenname und Ort führen zum eigenen Garten, umbenennen gilt sofort, von dort geht es zur Weltkarte', async ({ page }) => {
+  const errors = await open(page, { stufe: 'cozy' });
+  await page.locator('#dateLine .ortT').click(); await expect(page.locator('#dlg #gdName')).toBeVisible();
+  await page.fill('#gdName', 'Hinterm Haus'); await page.press('#gdName', 'Enter');
+  await expect(page.locator('#dlgT')).toHaveText('Hinterm Haus'); await expect(page.locator('#ortN')).toHaveText('Hinterm Haus');
+  await page.click('#dlg [data-x=close]'); await page.click('#weltBtn'); await page.click('#gdWelt');
+  await expect(page.locator('.wkMap')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('X9: Sterne haben eine Erklärung, Warnung und Rezepttipp tragen verschiedene Zeichen, Fachwörter im Ziel sind erklärt', async ({ page }) => {
+  const errors = await open(page, { stufe: 'cozy' });
+  await page.evaluate(() => window.__api.focus(0)); await page.locator('.czCell[aria-label^="frei"], .czCell').first().click();
+  await page.click('#secPlant [data-act=czPick]'); await expect(page.locator('#seedSheet .pkLeg')).toContainText('trägt hier reichlich');
+  const all = page.locator('#seedSheet [data-act=czAll]'); if (await all.count()) await all.click();
+  const [b, r] = await page.evaluate(() => ['.pkB', '.pkR'].map((q) => { const e = document.querySelector('#seedSheet ' + q); return e && { z: e.querySelector('path').getAttribute('d'), f: getComputedStyle(e).color }; }));
+  if (b && r) { expect(b.z).not.toBe(r.z); expect(b.f).not.toBe(r.f); }
+  await page.click('#seedSheet .ssX'); await page.evaluate(() => window.__api.tx((o) => o.ACT.collAll()));
+  await page.locator('#dlg li[data-ziel=folgefrei] .zielB').click(); await expect(page.locator('#dlg li[data-ziel=folgefrei]')).toContainText('laugt den Boden');
+  expect(errors).toEqual([]);
+});

@@ -31,7 +31,7 @@ const updTitle = () => {
   $('#backG').hidden = st.lvl === 'garden' && !tr; $('#backG').textContent = st.lvl === 'plant' ? '‹ Beet' : '‹ Garten';
   $('#title').textContent = tr ? treeName(tr) : st.lvl === 'garden' ? (GARD.name || 'Unser Garten') : beetN(b);
   // im Garten ist der Name selbst der Knopf zur Weltkarte
-  const gn = GARD.name || 'Unser Garten'; $('#ortN').textContent = gn; $('#weltBtn').setAttribute('aria-label', gn + ': Weltkarte & Gärten'); document.body.classList.toggle('imGarten', st.lvl === 'garden' && !tr);
+  const gn = GARD.name || 'Unser Garten'; $('#ortN').textContent = gn; $('#weltBtn').setAttribute('aria-label', gn + ': Name, Ort und Weltkarte'); document.body.classList.toggle('imGarten', st.lvl === 'garden' && !tr);
   updDate(); layoutBars();
 };
 $('#backG').onclick = () => (st.lvl === 'plant' ? focusBed(st.bed) : goGarden());
@@ -44,9 +44,9 @@ const updDate = () => {
   const size = st.lvl === 'garden' ? BEDS.length + ' Beete, ' + AREA.toFixed(1).replace('.', ',') + ' m²' : (b.w.toFixed(1) + ' × ' + b.d.toFixed(1)).replace(/\./g, ',') + ' m, ' + SOIL[b.type].lbl;
   const r = WX.rain[dI(d)], tx = WX.tmax[dI(d)], tn = WX.tmin[dI(d)], wx = fmtDeg(tx) + ' °C' + (tn < 0.5 ? '<span class="grDat"> / Nacht ' + fmtDeg(tn) + ' °C</span>' : '') + ', ' + (r >= 0.5 ? wxWord(r, tx) + ' ' + r.toFixed(0) + ' mm' : 'trocken');
   // am Handy genau zwei Zeilen (Tag, Wetter), damit nichts springt, wenn sich das Wetter ändert
-  $('#dateLine').innerHTML = '<span class="dZ">' + wdOf(st.year, d) + ' ' + dd + '. ' + (mq.matches && MONL[m].length > 6 ? MONL[m].slice(0, 3) + '.' : MONL[m]) + ' ' + st.year + '</span><span class="dP"> · </span><span class="dZ">' + wx + '</span><span class="grDat"><span class="dP"> · </span>' + (st.lvl === 'garden' ? esc(locNow().n.replace(/ \(.*/, '')) + ' · ' : '') + size + '</span>';
+  $('#dateLine').innerHTML = '<span class="dZ">' + wdOf(st.year, d) + ' ' + dd + '. ' + (mq.matches && MONL[m].length > 6 ? MONL[m].slice(0, 3) + '.' : MONL[m]) + ' ' + st.year + '</span><span class="dP"> · </span><span class="dZ">' + wx + '</span><span class="grDat"><span class="dP"> · </span>' + (st.lvl === 'garden' ? '<span class="ortT">' + esc(locNow().n.replace(/ \(.*/, '')) + '</span> · ' : '') + size + '</span>';
   const bd = $('#badge'), t = tod(); bd.style.display = d === t ? 'none' : 'block';
-  bd.textContent = st.year > NOWY ? 'Plan · Gartenjahr ' + st.year : st.year < NOWY ? 'Rückblick · ' + st.year : d > t ? 'Prognose · ' + (d - t) + (d - t === 1 ? ' Tag' : ' Tage') + ' voraus' : 'Rückblick · vor ' + (t - d) + (t - d === 1 ? ' Tag' : ' Tagen');
+  bd.textContent = st.year > NOWY ? 'Plan · Gartenjahr ' + st.year : st.year < NOWY ? 'Rückblick · ' + st.year : d > t ? 'Vorschau · ' + (d - t) + (d - t === 1 ? ' Tag' : ' Tage') + ' voraus' : 'Rückblick · vor ' + (t - d) + (t - d === 1 ? ' Tag' : ' Tagen');
 };
 // ---------- Ernte ----------
 const harvestOf = (list, d) => { let s = 0; list.forEach((c) => c.plan.forEach((p, pi) => { const y = YLD[p.k] || 0; if (!y) return; s += y * c.yf[pi] * harvFrac(p, d); })); if (list === cells) s += fruitTo(d); return s; };
@@ -145,7 +145,7 @@ const planBooksHtml = (d) => {
     + '<button class="bookCard" data-act="sill"><b>Fensterbank</b><span>Vorkultur in Töpfen</span><em>' + (sOpen ? sOpen + ' aktiv' : 'Ansehen') + '</em></button>'
     + '<button class="bookCard" data-act="export"><b>Exportieren</b><span>Druck, CSV & Kalender</span></button>'
     + '</div>'
-    + '<div class="btnrow"><button class="btn ghost" data-act="coll">Samentüten und Ziele</button></div>';
+    + '<div class="btnrow"><button class="btn ghost" data-act="coll">Samensammlung und Ziele</button></div>';
 };
 // Wo eine Aufgabe zu tun ist: Fensterbank, Baum, Beete oder Garten
 const aufgWo = (t) => (t.pre ? 'Fensterbank' : t.tr && treeById(t.tr) ? treeShort(treeById(t.tr)) : t.bs && t.bs.length > 1 ? t.bs.map(beetN).join(', ') : t.b < 0 ? 'Garten' : beetN(BEDS[t.b]));

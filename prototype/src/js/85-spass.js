@@ -242,7 +242,7 @@ const rcpCheck = () => {
 const rcpHint = (x) => {
   const hk = yearPick(true), grow = new Set(); cells.forEach((c) => c.plan.forEach((p) => grow.add(p.k)));
   const r = RCP.find(([id, , z]) => !st.rcp[id] && z[x] != null && (hk[x] || 0) < z[x] && !grow.has(x) && Object.keys(z).some((k) => k !== x && ((hk[k] || 0) > 0 || grow.has(k))));
-  return r ? 'für ' + r[1] : '';
+  return r ? 'fehlt für ' + r[1] : '';
 };
 
 // ---------- Ziele im Cozy-Modus: eine kleine Geschichte durchs Jahr ----------
@@ -268,7 +268,7 @@ const czColl = () => {
   h += '<div class="note">Rezepte kommen mit der eigenen Ernte eines Jahres. Fehlt eine Zutat, steht das an der Samentüte.</div>';
   CZCH.forEach(([nm, rawIds]) => { const ids = rawIds.filter((id) => !!czGoal(id)); if (ids.length) h += '<h3>' + nm + '</h3><ul class="czQ ch">' + ids.map(czGoalLi).join('') + '</ul>'; });
   h += nutzQuests();
-  h += '<div class="btnrow"><button class="btn ghost" id="collAll">Samentüten und alle Ziele</button></div>';
+  h += '<div class="btnrow"><button class="btn ghost" id="collAll">Samensammlung und alle Ziele</button></div>';
   modal(h, (el) => { el.querySelector('#collAll').onclick = () => collAll(); });
 };
 
