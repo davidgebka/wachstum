@@ -24,7 +24,11 @@ Use this to inspect, compare, and edit regions **losslessly** without manually g
 
 - **`node tools/region-schema.js`** — checks every package against the schema (required fields, types, inheritance) and lists open fields. New package fields must be added there first; then `--doc` rewrites the field table in `docs/regionen/REGELWERK.md`.
 
-**Workflow for adding or updating a region:**
+- **`node tools/region-stand.js <k>`** — state of one region: wiring outside the package, open fields, depth compared with Liguria and Japan, and every place in the code that knows other regions by name but not this one.
+
+**Building a new region:** follow `docs/regionen/ABLAUF.md` (research, one round of questions, then autonomous work, self-acceptance with pictures, known mistakes). The steps below are for updating an existing one.
+
+**Workflow for updating a region:**
 1. Run `node tools/region-db.js --matrix` to see current parity and missing fields.
 2. Read `docs/regionen/REGELWERK.md` (binding rules: what is global, what is regional; field table) and the region dossier in `docs/regionen/<name>.txt`.
 3. Apply edits to `prototype/src/js/15-region-<k>.js` (and any new global assets in `00a-`, `00b-`, `00i-`, `20-`, `25-`, `40-`, `45-`, `55-`, `62-`, `65b-`, `66-`, `90-`, `91b-`, `92-`). If the user hands you a `region-patch.json` exported from `tools/region-inspector.html`, apply only those changed keys directly.

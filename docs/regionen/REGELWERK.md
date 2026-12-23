@@ -1,12 +1,12 @@
 # Regelwerk: global oder regional (F1, #28)
 
-Verbindlich für alle, die eine Region anlegen oder ändern. Das Schema dazu steht in `tools/region-schema.js`; `node tests/check-regions.js` prüft jedes Paket dagegen.
+Verbindlich für alle, die eine Region anlegen oder ändern. Wie man dabei vorgeht, steht in [ABLAUF.md](ABLAUF.md). Das Schema dazu steht in `tools/region-schema.js`; `node tests/check-regions.js` prüft jedes Paket dagegen.
 
 ## 1. Drei Schichten
 
 | Schicht | Was dazu gehört | Wo es steht |
 |---|---|---|
-| **Globale Mechanik** – überall gleich | Wasserhaushalt, Nährstoffe, Kompost, Unkraut (F6), Rasenwachstum, Strom, Ranken (F6), Wachstum und Ertrag, Obstbäume, Krankheiten, Platzregeln, Bedienung | Dateien `20-` bis `49-`; sie fragen Felder und Schalter, **nie** den Namen einer Region (`REGK`) |
+| **Globale Mechanik** – überall gleich | Wasserhaushalt, Nährstoffe, Kompost, Unkraut, Rasenwachstum, Strom, Ranken, Wachstum und Ertrag, Obstbäume, Krankheiten, Platzregeln, Bedienung | Dateien `20-` bis `49-`; sie fragen Felder und Schalter, **nie** den Namen einer Region (`REGK`) |
 | **Regionaler Inhalt** – jede Region füllt ihn selbst | Farben, Hütte, Regenspeicher, Kompost-Variante, Pause, Pflanzen und Saatfenster, Vögel und Tiere, Kleidung, Namen, Klang, Sprechblasen, Rezepte, Ziele | Paket `prototype/src/js/15-region-<k>.js` |
 | **Regionale Schalter und Profile** – stellen die Mechanik ein | `can` (Rasen, Strom, Wasserhahn), `water`, `waterCap`, `roofCatch`, Gelände in `house`, Startkamera `view`, Grundstück und Startgarten `g0`, Regeln `start` | Paket, Abfrage der Schalter über `regCan('lawn')`, `regCan('power')`, `regCan('tap')` |
 
@@ -22,26 +22,28 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Das Schema dazu ste
 6. **Farben:** `ownLook: true` und das Feld `farben`: 8 bis 12 Namen aus dem globalen Farbtopf `STYLE.topf`, überlappend mit anderen Regionen, aber mit eigenem Hintergrund und eigenen Leitfarben. Feste Farbwerte im Paket kommen nur aus dem Topf. Die Wahl in „Darstellung“ geht trotzdem vor.
 7. **Süddeutschland ist die Basis.** Seine Werte ändern sich nicht nebenbei (`tests/vergleich-sued.json`). `LOCS` wird nie umsortiert.
 8. **Namen:** Keine echten Personen, keine Klischees. Anspielungen (z. B. Ghibli bei Tieren in Japan) bleiben leise.
+9. **Klima (E11):** Immer das heutige, auch in alten Zeiten. Die Zeit wirkt über Technik und Ausstattung.
+10. **Echte Maße (E22):** 1 Einheit = 1 m, die Figur misst 1,70 m. Alte Gärten laden immer weiter.
+11. **Pflanzen (E19)** entwickeln sich biologisch stimmig vom Keimblatt bis zur Reife. Jede Region bringt ihre beliebtesten Pflanzen mit (I14, insgesamt etwa 100) und eigene Schädlinge statt überall derselben Rollen (I16).
+12. **Tiere (E5):** Haustier, Besuchstiere, Nutztiere und wilde Gäste kommen aus dem Paket. Was es dort nicht gab, fehlt (Aotearoa um 1700: keine Honigbienen). Kein Tier stirbt.
+13. **Eigene Dinge, eigene Form (E18):** Hütte, Möbel, Werkzeug, Kompost und Vogelscheuche unterscheiden sich in der Form, nicht nur in Farbe und Namen. Was eine Region mitbringt, ist in den anderen später freischaltbar.
+14. **Sprache ohne Übersetzung (E7, E9):** Der Agent prüft Grammatik und Ton selbst. Namen in der Landessprache tragen eine kleine deutsche Bedeutung (`beetDe`).
+15. **Weltkarte (E8):** Alle geplanten Regionen stehen darauf, benannt in der Landessprache; anklickbar erst, wenn gebaut.
+16. **Jede neue Funktion** bekommt in jeder spielbaren Region einen eigenen, passenden Wert, bevor sie erscheint.
 
-### Startgärten (`g0`, ab F6 `start`)
+### Startgärten (`g0`, gewürfelt nach `start`)
 - Alle Beete sind vom Weg aus erreichbar, und nichts Hohes steht südlich der Beete.
 - Schuppen, Kompost, Bäume und Beete überschneiden sich nicht; der Kompost steht im Halbschatten oder am Rand.
 - Gelände (`house`): kein Beet, Baum oder Kompost liegt auf einer Terrassenkante, auf der Veranda oder im Bach; Treppe, Trittsteine und Brücke bleiben frei (`gelBeet`, `gelSperre` in `29-gelaende.js`).
 - Mindestens ein Sitzplatz, mindestens zwei Beete, mindestens ein Baum.
 - Der Startgarten zeigt in den ersten Wochen etwas zum Ernten oder Tun.
-- Die Tests behalten ihren festen Garten, auch wenn Startgärten später erzeugt werden.
+- Die Tests behalten ihren festen Garten.
 
 ## 3. Neue Region anlegen
 
-1. `node tools/region-db.js --matrix` zeigt den Stand aller Regionen.
-2. Dossier in `docs/regionen/<name>.txt` lesen, Klima und Standort eintragen (`39-klima.js`, `LOCS` **nur hinten anhängen**).
-3. `15-region-<k>.js` mit `wip: true` anlegen. `node tools/region-schema.js` listet, was noch offen ist.
-4. Felder füllen, fehlende Bilder und Klänge in die Kataloge.
-5. `wip: false`, dann `python3 prototype/build.py`, `node tests/check-regions.js` und `node tools/region-db.js --embed tools/region-inspector.html`.
+Ablauf, Fragerunde, Kataloge und Selbstabnahme stehen in [ABLAUF.md](ABLAUF.md). Den Stand zeigt `node tools/region-stand.js <k>`, den Vergleich aller Regionen `node tools/region-db.js --matrix`.
 
 ## 4. Felder des Pakets
-
-„ab F4“ heißt: Das Feld ist festgelegt, wird aber erst in dieser Etappe gefüllt; bis dahin meldet der Validator es nur als offen.
 
 <!-- SCHEMA ANFANG (erzeugt mit node tools/region-schema.js --doc, nicht von Hand ändern) -->
 ### Rahmen
@@ -187,8 +189,8 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Das Schema dazu ste
 | Region | Wasser / Klima | Architektur / Schatten | Flora / Fauna-Fokus |
 |---|---|---|---|
 | **Süddeutschland** (`sued`) | 4 Jahreszeiten, Tonne + Hahn | Holzschuppen, offene Wiese, Holzbank | Apfel, Zwetschge, Kirsche, Birne · 23 NABU-Vögel · Igel |
-| **Ligurien** (`lig`) | Endliche Zisterne (1.200 l), 80 % Dach, kein Hahn | Trockenmauer, Kalkstein-Zisterne, Pergola, Steinschuppen | Olive, Feige, Zitrone, Artischocke, Fenchel, Aubergine, Rosmarin, Oregano · 23 Küsten-/Macchia-Vögel · Mauereidechse, Riccio, Zikade |
-| **Japan / Tōhoku** (`jp`) | Schneewinter, Regenzeit (Tsuyu), Einmachen | Bambuszaun, dunkles Holz, Kawara-Ziegel | Kaki, Yuzu, Daikon, Edamame, Shiso · Kröte, Zikade, Windspiel |
+| **Ligurien** (`lig`) | Endliche Zisterne (1.200 l), 80 % Dach, kein Hahn | zwei Ebenen mit Treppe, Trockenmauer, Zisterne, Pergola | Olive, Feige, Zitrone, Artischocke, Fenchel, Aubergine, Rosmarin, Oregano · 23 Küsten-/Macchia-Vögel · Mauereidechse, Riccio, Zikade |
+| **Japan / Tōhoku** (`jp`) | Schneewinter, Regenzeit (Tsuyu), Bach statt Leitung, Trocknen unterm Dach | Haus mit Veranda statt Schuppen, Bach mit Brücke, Kawara-Ziegel | Kaki, Yuzu, Daikon, Edamame, Shiso · Kröte, Zikade, Windspiel |
 | **Island** (`is`) | Erdwärme-Gewächshaus, Pflanzenlicht, kurzer Sommer | Gewächshaus, dunkler Basalt/Kies | Nordische Kräuter, Beeren, Wurzelgemüse |
 | **New York** (`nyc`) | Städtische Hitzeinsel, Hochkisten | Ziegelmauer, community garden boxes | Stadtvögel, Tomaten, Kräuter, Kürbis |
 | **Levante** (`lev`) | Heiße Trockenzeit, Zisterne, Klostermauer | Kalksteinmauer, Schattenlaube | Granatapfel, Feige, Olive, Heilkräuter |

@@ -1,0 +1,149 @@
+# Ablauf: eine neue Region in einem Zug
+
+Für den Agenten, der eine Region baut. Auftrag von David in einem Satz: **„Baue die Region X nach `docs/regionen/ABLAUF.md`.“** Danach gibt es genau eine Fragerunde, dann arbeitet der Agent allein bis zur fertigen, geprüften Region.
+
+Was gilt, steht im [Regelwerk](REGELWERK.md) (Grenze global/regional, Regeln, Felder). Hier steht, in welcher Reihenfolge man arbeitet und wann etwas gut genug ist.
+
+**Voraussetzung:** Etappe Y der [Roadmap](../11-roadmap.md#etappe-y--offen-für-jede-region) ist fertig. Ohne sie muss jede Region Kern und Zeichnungen anfassen, und in anderen Klimazonen rechnet das Modell falsch.
+
+## Maßstab
+
+Fertig ist eine Region erst, wenn sie neben Ligurien und Japan nicht abfällt:
+
+- **Tiefe:** `node tools/region-stand.js <k>` vergleicht Zahl für Zahl mit den ausgearbeiteten Regionen. Wo sie bewusst darunter bleibt, steht der Grund im Steckbrief.
+- **Eigenes Spielgefühl:** mindestens eine Mechanik, die man nur hier so erlebt (Ligurien: zwei Ebenen und knappes Wasser; Japan: Schneewinter, Bach und Veranda). Neue Farben und Wörter allein sind keine Region.
+- **Sofort erkennbar:** Ein Bild ohne Beschriftung genügt, um sie von den anderen zu unterscheiden.
+- **Nichts Geliehenes:** Nirgends taucht ein Süd-Bild, ein Süd-Wort oder ein deutscher Satz der Figur auf.
+
+## Überblick
+
+| Phase | Ergebnis | Weiter, wenn |
+|---|---|---|
+| 0 Lesen | Überblick | Regelwerk, Stil-Dokumente, Dossier und die beiden Pakete `lig` und `jp` ganz gelesen |
+| 1 Nachforschen | Lücken im Dossier geschlossen oder als „geschätzt“ markiert | kein Pflichtfeld ohne Quelle, begründete Schätzung oder Frage |
+| 2 Steckbrief und Fragen | eine Seite Entwurf, eine Fragerunde an David | Antworten da, Entscheidungen eingetragen |
+| 3 Mechanik | die Besonderheit der Region als allgemeine Funktion | Süd-Vergleichsstand gleich, andere Regionen unverändert |
+| 4 Kataloge | neue Pflanzen, Bäume, Tiere, Bauten, Klänge, Kleidung | `check-regions.js` grün |
+| 5 Paket | `15-region-<k>.js`, erst `wip: true` | `region-stand.js` ohne „FEHLT“ |
+| 6 Selbstabnahme | Bilder, Durchspielen, Sprachprüfung, Mängel behoben | zwei Durchgänge, der zweite ohne neuen Mangel |
+| 7 Veröffentlichen | `wip: false`, Weltkarte, Neuigkeiten, Doku | volle Testreihe und alte Spielstände grün |
+
+Nach jeder Phase ein Commit auf dem Arbeitszweig und eine Zeile „Stand“ im Steckbrief. So kann ein anderer Agent weitermachen, wenn der erste ausfällt.
+
+## Phase 1: Nachforschen
+- Das Dossier ist eine ungeprüfte Rohfassung. Was dort „fehlt“ oder „unsicher“ heißt, zuerst nachschlagen. Anmerkungen dazu stehen in der [README](README.md).
+- **Klima** vom Wetterdienst des Landes, Mittel 1991–2020, auch wenn der Garten früher spielt (E11). Verdunstung und Feuchte aus Open-Meteo (ERA5), Solarwerte aus PVGIS. Beide haben Grenzen: Abrufe früh machen und Ergebnisse gleich eintragen. Mindestens drei Standorte.
+- **Kulturen:** Saat, Pflanzung, Ernte, Abstand, Ertrag und Temperaturgrenzen aus Beratungsstellen des Landes. Zahlen aus einem einzelnen Jahr sind keine Grundlage.
+- **Vögel, Tiere, Unkraut, Schädlinge:** Arten, die in Gärten dieser Gegend wirklich häufig sind.
+- **Zeit (E10):** Für jedes Ding fragen, ob es das damals dort gab: Pflanzen (vor 1492 keine Tomaten in der Alten Welt), Geräte, Kleidung, Möbel, Strom.
+- Jede Quelle kommt ins Dossier, Schätzungen heißen „geschätzt“ und stehen später in `docs/modell.md`.
+
+## Phase 2: Steckbrief und Fragerunde
+Der **Steckbrief** steht als erster Abschnitt im Dossier. Er enthält: Idee in zwei Sätzen · Ort, Zeit, Standorte · Grundriss des Startgartens mit Maßen · was es hier **nicht** gibt und was an seine Stelle tritt · die eigene Mechanik mit Regeln und Folgen · Pflanzen, Bäume, Tiere (neu/vorhanden) · Pause, Klang, Farben · Entscheidungen · Stand.
+
+**Eine Fragerunde, höchstens acht Fragen**, jede mit Empfehlung und kurzer Folge, damit David mit „wie empfohlen“ antworten kann. Vorher prüfen, was schon entschieden ist (Roadmap E1 ff., Steckbrief, Dossier). Fragen lohnt nur, was das Ergebnis deutlich ändert und sich nicht nachschlagen lässt:
+
+1. **Stimmung und Vorbild:** Woran soll man denken (Film, Buch, Ort, eigene Erinnerung)?
+2. **Eigene Mechanik:** Welche ist die Hauptsache, und wie viel Mühe darf sie machen?
+3. **Grundriss:** zwei oder drei Skizzen zur Wahl: Haus, Wasser, Gelände, Beete, Blickrichtung.
+4. **Was fehlt hier:** Rasen, Strom, Wasserhahn, Schuppen, Obstbäume, Nutztiere?
+5. **Figur und Haustiere:** Kleidung zur Auswahl, welches Tier wartet beim ersten Besuch?
+6. **Heikles:** Religion, Kolonialzeit, Armut, Speisegebote. Was wird gezeigt, was bewusst nicht?
+7. **Farben:** Reicht der Farbtopf, oder braucht die Region ein bis zwei neue Töne? (Die Palette verantwortet David.)
+8. **Größte offene Tatsache** aus Phase 1, falls eine den Entwurf umwirft.
+
+Danach keine Rückfragen mehr.
+
+### Selbst entscheiden, eintragen, weitermachen
+Alles andere: Arten, Sorten, Namen, Rezepte, Sprüche, Zahlen, Formen, Reihenfolge. Im Zweifel gilt: was zur Zeit und Gegend passt, dann was mehr zu tun gibt, dann was einfacher ist. Jede Wahl mit Folgen kommt als Zeile unter „Entscheidungen“ in den Steckbrief.
+
+### Nur dann anhalten
+- Eine Antwort Davids lässt sich nicht umsetzen oder widerspricht einer Entscheidung.
+- Der Süd-Vergleichsstand müsste sich ändern.
+- Gespeicherte Gärten könnten Schaden nehmen.
+- Etwas ist kulturell heikel und keine Quelle hilft.
+
+Fehlt eine Quelle oder ein Zugang, wird geschätzt, markiert und weitergearbeitet.
+
+## Phase 3: Mechanik
+- Erst die Regel ohne Region formulieren („Boden in Ebenen“, „Klima unter Dach“), dann als Feld ins Schema, dann rechnen, dann zeichnen. Der Kern fragt nie nach dem Namen einer Region.
+- Vorhandenes nutzen: Klima unter Glas (`28h-huelle.js`), Wasserquellen (`REG.water`), Ebenen und Wasserlauf (`29-gelaende.js`), wilde Gäste (`WILDART`), Haltbarmachen (`REG.haltbar`).
+- Jede Mechanik braucht alles davon: Wirkung in der Rechnung, Bild im Garten, Handgriff mit Aufgabe, Verhalten in allen vier Stufen (die Figur kann es beim Zuschauen allein, in Mithilfe schlägt sie es vor), Erklärung, Eintrag im Gartenbuch, Speichern und Laden, einen Rechentest.
+- Zahlen, Quellen und Schätzungen nach `docs/modell.md`.
+
+## Phase 4: Kataloge
+Ein Eintrag ist erst fertig, wenn alle Stellen stimmen:
+
+| Neu | Stellen |
+|---|---|
+| **Kultur** | `20-kulturen.js` (`PLAN`, `NM2`, `YLD`, `SOWN`, `LD`, `FAM`, bei Bedarf Sorten, Hitze in `40-`), Seiten- und Draufsicht in `55-pflanzenbild.js`, Farben `00a-`, Text `88b2-`, Fenster und Name in allen Paketen (`win`, `gaeste`, `cropNames`) |
+| **Obstbaum** | `25-obst.js` (`OBST`, `OSORT`, `OUL`, Startbaum), Farben `00a-` und `00i-`, Kronenform `59-bauteile.js`, Text `88b2-`, `treeSay`, `gaeste` der anderen Regionen |
+| **Baum ohne Obst** | `45b-wald.js`, Krone `60b-wald-bild.js` |
+| **Hecke** | `43-hecke.js`, Liste `HECKEN` in `30-garten.js` (sonst wird sie beim Laden zur Wildhecke) |
+| **Vogel** | `66-getier.js` (`BIRDX`), `00b-`, `00i-`, Stimme `92-klang.js` |
+| **Katze, Haustier** | Fell `00b-`, `00i-`; neue Art `16-haustiere.js`, Bild, Menü `85d-`, erlaubte Arten im Schema |
+| **Wilder Gast** | `41-schaeden.js`, `67b-wildschwein.js`, Schema |
+| **Nutztierrasse** | Paket `nutz`; neue Art: Rahmen `28n-`, `67c-`, `85u-` |
+| **Hütte, Speicher, Kompost, Rankhilfe** | `28-schuppen.js`, `28b-`, `28e-`; Bild `60b-schuppen.js`, `59-bauteile.js`, `68c-` |
+| **Möbel, Werkzeug, Vogelscheuche** | `85m-deko.js` (Farben und eigene Form), Sitzhöhe `91b-rast.js`, `64-figur.js`, `85c-` |
+| **Kleidung** | `00n1-puppe-teile.js`, `00n2-`, Freischalten `12c-frei.js`. Hüte auf kahlem Kopf, langem Haar und in allen fünf Ansichten ansehen |
+| **Pause** | `RASTDRAW` in `91b-rast.js`; `64-figur.js` für das, was die Figur in der Hand hält |
+| **Klang** | `92-klang.js` (`AMBK`, `CALLK`, `MUSV`) |
+| **Standort** | `39-klima.js`, `LOCS` in `40-simulation.js` **nur hinten anhängen**, Weltkarte `85n-` |
+
+Was das Werkzeug unter „4. Stellen“ nennt, einzeln durchgehen: Dort kennt der Code andere Regionen beim Namen, die neue nicht, und zeigt still das Bild von Süddeutschland.
+
+## Phase 5: Paket
+- Reihenfolge: Rahmen und Standort, Startgarten und Kamera, Farben, Bauten, Pflanzen, Tiere, Figur, Pause, Klang, Sprache, Rezepte, Ziele.
+- **Startgarten:** auf Gelände und Wege abgestimmt, mit echten Maßen, Platz zum Erweitern und etwas zu tun in den ersten Wochen. Regeln in REGELWERK, 2.
+- **Sprache:** Jeder Spruch wird in der Landessprache **gedacht**, nicht übersetzt: kurz, warm, wie jemand im Garten vor sich hin spricht, mit leiser regionaler Färbung. Zwei bis vier Fassungen je Anlass.
+- **Ziele und Kapitel** folgen dem Jahr dieser Region, nicht vier europäischen Jahreszeiten.
+- **Einführung** in drei Schritten: Wo bin ich, was ist hier anders, was mache ich zuerst.
+- Pflanzen, die nur hier wachsen, bekommen in allen anderen Regionen einen Eintrag in `gaeste`.
+
+## Phase 6: Selbstabnahme
+Das ist der Schritt, der bei Ligurien und Japan gefehlt hat; deshalb musste dort so viel von Hand nachgebessert werden.
+
+**Ansehen.** Bilder machen, wirklich öffnen und jedes mit denen von Ligurien und Japan vergleichen:
+- Rechner 1366 × 820, Handy hoch 393 × 760 und quer 800 × 360, Tablet.
+- Startblick; vier Zeiten im Jahr; Mittag, Abend, Nacht; Regen und das besondere Wetter der Region; alle vier Himmelsrichtungen; nah und fern.
+- Haus, Hütte, Kompost, Speicher, alle Möbel, Vogelscheuche, Hecken und Bäume einzeln und nah.
+- Figur vorn, seitlich, hinten; Regenkleidung; Pause an jedem Sitzplatz; jedes Haustier und jeder wilde Gast.
+- Figur anpassen, Hütte umbauen, Weltkarte, Gartenbuch, Samentüten, „Darstellung“ im abstrakten Modus.
+
+**Durchspielen.** Ein ganzes Jahr in „Gärtnern“ und eins beim Zuschauen, dazu Neuladen mitten im Bau, Landerweiterung, Wechsel in eine andere Region und zurück.
+
+**Rechnen.** Ernte je Quadratmeter, Wasser, Reifezeiten und Schäden mit dem Dossier vergleichen. Unmögliches darf nicht gelingen (Oliven im Schnee), Übliches muss gelingen.
+
+**Sprache.** Alle Sprüche am Stück lesen: Grammatik, Ton, Zeichensatz, kein Deutsch, kein Klischee. Bei Schriften von rechts nach links Sprechblase und Umbruch ansehen.
+
+**Liste der bekannten Fehler** unten abhaken. Dann alle Mängel beheben und die Abnahme einmal ganz wiederholen.
+
+## Phase 7: Veröffentlichen
+Nach `AGENTS.md`: `wip: false`, Weltkarte `gebaut`, Bau, `check-regions.js`, `region-schema.js --doc`, `region-db.js --embed`, einmal die volle Testreihe, alte Spielstände laden, `info.json` mit neuer Version. Roadmap, README dieser Mappe und `docs/modell.md` nachziehen. David bekommt drei bis fünf Bilder, die Liste der Entscheidungen, alles Geschätzte und offene Punkte in wenigen Sätzen.
+
+## Bekannte Fehler
+Alle sind bei Ligurien oder Japan vorgekommen und wurden später von Hand behoben.
+
+| Was schiefging | Was daraus folgt |
+|---|---|
+| Garten stürzte beim Laden ab, weil einer Pflanze die Draufsicht fehlte | jeden Katalogeintrag wirklich zeichnen lassen |
+| Hecken wurden nach dem Neuladen zur Wildhecke, alte Gärten luden nicht mehr | alles Neue einmal bauen, speichern, neu laden |
+| Das Paket war da, die Weltkarte zeigte „geplant“ | Verdrahtung mit `region-stand.js` prüfen |
+| Absturz nur in dieser Region: ein Name wurde benutzt, bevor seine Datei geladen war | frisch **und** mit gespeichertem Garten starten |
+| Figur sprach in Ligurien und Japan deutsch | Sprüche nur aus dem Paket, auch bei Bau, Tieren und Aufgaben |
+| Wiese wurde gemäht, wo es keinen Rasen gibt | jeden Handgriff fragen: Gibt es das hier überhaupt? |
+| Startkamera blickte auf die Rückwand des Hauses | `view.az` am Bild festlegen |
+| Hütte, Möbel und Kompost sahen aus wie in Süddeutschland, nur umgefärbt | eigene Form, nicht nur eigene Farbe |
+| Hütte und Zaun zweimal neu gebaut, weil der Entwurf nicht zur Gegend passte | Grundriss vorher zur Wahl stellen, mit echten Vorbildern |
+| Terrasse war nur Kulisse und wurde später zur Mechanik umgebaut | was man sieht, soll man benutzen können |
+| Bach lag am äußersten Rand des Grundstücks | Gelände so legen, dass es dahinter weitergeht |
+| Startgarten zu voll oder karg | Platz lassen, aber etwas zum Ernten haben |
+| Erde wirkte wie ein Schachbrett, Haus zu groß und zu dunkel | in Sonne, Regen, Abend und Winter ansehen |
+| Hüte saßen falsch auf der Glatze, Kinnriemen störte | Kleidung auf allen Köpfen ansehen |
+| Vorschau im Baukasten leer oder abgeschnitten (Veranda) | jedes Fenster öffnen, das Regionales zeigt |
+| Bank an der Hauswand nicht antippbar, Tisch schwebte auf der Terrasse | Möbel auf jeder Bodenhöhe aufstellen und antippen |
+| Zitrone blühte im Januar | Reife- und Blühzeiten gegen das Dossier halten |
+| Rot stand überall für Rot, auch ohne Rot in der Palette | Oberfläche nur über Rollen, `farben.ui` am Bild prüfen |
+| Nur am Handy oder nur am Rechner geprüft | immer beides |
+| Neue Funktionen fehlten in einer Region | Neues ist erst fertig, wenn alle Regionen einen eigenen Wert haben |

@@ -16,6 +16,8 @@
 | **9** | Levante, Klostergarten (Mittelalter) | danach |
 | **10 ff.** | Kenia; in Klammern Kerala, Xochimilco, Aotearoa | später |
 
+**Unmittelbar vor Etappe 7** kommt [Etappe Y: Offen für jede Region](#etappe-y--offen-für-jede-region), vorgeschlagen am 23.12. auf Davids Wunsch, wartet auf sein Go. Danach entsteht jede Region nach dem [Ablauf](regionen/ABLAUF.md).
+
 ## Etappe U – UI-Prüfung und Verbesserungen ✅
 Fertig mit `v0.46`: 33 Befunde in sechs Paketen (nichts verdeckt etwas, Planen am Handy, Rechner mit Maus und Tasten, gleiche Formen, ein Name je Beet, kleine Korrekturen), dazu I6 (Einstieg je Region) und I7 (Bild im Tagebuch). Es gilt [docs/stil/oberflaeche.md](stil/oberflaeche.md): Regeln nennen Aufgaben statt Farben, jede Region ordnet ihnen ihre Palette zu, `tests/check-regions.js` prüft das.
 
@@ -50,9 +52,31 @@ Von David am 23.12. so eingeordnet, noch ohne Termin.
 
 **Verworfen:** Phosphor und Kalium (I19), Übersetzung der Sprechblasen (I23, widerspricht E7), Süddeutschland auf Monatswerte (I24).
 
+## Etappe Y – Offen für jede Region
+**Ziel:** Eine Region, die heute noch niemand kennt, entsteht als Paket und Katalogeinträge. Der Kern wird dafür nicht mehr angefasst, außer für eine wirklich neue Mechanik.
+
+Grundlage ist ein Versuch vom 23.12.: vier ausgedachte Regionen (Tropen, Südhalbkugel, Polarkreis, „fast nichts vorhanden“) in einer Kopie des Spiels, dazu eine Durchsicht des Codes. Ergebnis: Süddeutschland, Ligurien und Japan laufen, aber ihre Annahmen stecken im Kern.
+
+| Nr. | Was | Befund | Umfang |
+|---|---|---|---|
+| **Y1** | **Prüfstand zuerst:** die ausgedachten Regionen bleiben als Prüfregionen in den Tests, nie im Spiel. Prüfungen je Region laufen von selbst über alle spielbaren Pakete. Ein Werkzeug macht die Bilder für die Selbstabnahme | Rund zehn Testdateien nennen `sued`, `lig` und `jp` fest; eine vierte Region bliebe ungeprüft | mittel |
+| **Y2** | **Klima überall richtig:** zu kühl heißt, es reift nicht. Das Gartenjahr darf im Juli beginnen (Südhalbkugel). Regen- und Trockenzeit als Bezugspunkte im Kalender. Feste Tageszahlen im Kern durch Namen ersetzen, Sonnenstand nach Ortszeit | Tomaten im Freien bei Reykjavík: 9,9 kg, dieselben Beete in Ligurien 4,6 kg. In Neuseeland wachsen sie mitten durch den Winter. In 23 Dateien stehen feste Tage | groß |
+| **Y3** | **Keine Region beim Namen im Code:** Werkzeugfarben, Möbel, Vogelscheuche, Sitzhöhen, Kleidung und Freischalten ziehen ins Paket oder in Kataloge mit Formen zur Wahl. Danach verbietet `check-regions.js` jeden Regionsnamen außerhalb der Pakete | 14 Dateien kennen Ligurien oder Japan beim Namen; eine neue Region zeigt dort still die Bilder von Süddeutschland | groß |
+| **Y4** | **Gelände aus Bausteinen:** Haus, Ebenen, Wasserlauf, Mauern je Seite und Innenraum frei kombinierbar statt der zwei festen Arten `lig` und `jp`; ebenso Einfassung und das Land zum Erweitern | Gelände, Wege, Startgarten, Platzwahl und Würfeln fragen in 13 Dateien nach genau diesen beiden | groß |
+| **Y5** | **Nichts ist selbstverständlich:** Rasen, Bäume, Hütte, Kompost, Speicher, Katzen, Strom und Hahn dürfen fehlen. Das Paket nennt dann den Grund, Handgriffe, Ziele und Tutorial richten sich danach | Ohne Nachbarskatzen, Kompost oder Regenspeicher stürzt das Spiel beim Start ab; das Schema verlangt Bäume, Hecken und Haustiere | mittel |
+| **Y6** | **Kataloge ohne Grenze:** Kulturen bekommen Schlüssel aus einem größeren Vorrat; eine neue Pflanze, Hecke oder Rasse steht an einer Stelle, Listen zum Prüfen gespeicherter Gärten lesen den Katalog | Jede Kultur ist ein Buchstabe, 46 von 52 sind vergeben. Eine Region bringt fünf bis sechs neue mit, Ziel sind etwa 100 Pflanzen (I14) | mittel |
+
+**Reihenfolge:** Y1, dann Y6, Y3, Y4, Y5, zuletzt Y2, weil nur Y2 Zahlen ändert. Jedes Paket wird einzeln veröffentlicht.
+
+**Regeln:** Bis auf Y2 bleiben Bild und Rechnung der drei Regionen gleich, geprüft mit Vergleichsbildern und gespeicherten Gärten. `tests/vergleich-sued.json` bleibt in der ganzen Etappe unverändert. Ändert Y2 etwas in Ligurien oder Japan, steht die Wirkung im Commit.
+
+**Fertig, wenn** alle Prüfregionen starten, ein Jahr durchlaufen, speichern, laden und Glaubhaftes ernten, ohne dass außerhalb von Paket und Katalogen eine Zeile für sie geschrieben wurde.
+
+**Nicht dabei:** Klima unter Dach als ganzer Garten, Kunstlicht und Erdwärme. Das ist die Mechanik von Island und entsteht dort, auf dem Gewächshaus aus Etappe W.
+
 ## Neue Regionen
 
-Grundlage sind die Dossiers in [`regionen/`](regionen/README.md) und das [Regelwerk](regionen/REGELWERK.md).
+Grundlage sind der [Ablauf](regionen/ABLAUF.md), das [Regelwerk](regionen/REGELWERK.md) und die Dossiers in [`regionen/`](regionen/README.md).
 
 | Reihenfolge | Region | Zeit | Spielgefühl und neue Technik |
 |---|---|---|---|
@@ -75,7 +99,7 @@ Grundlage sind die Dossiers in [`regionen/`](regionen/README.md) und das [Regelw
 ### Vorher zu klären
 - **New York:** eigenes Klimapaket oder Szenario auf einer Brachfläche?
 - **Levante:** Standort (an-Nabk oder Homs), Niederschlagsreihe, Schriftbild der Inschriften, Umfang der Liturgie, Quellen nacharbeiten. Sprechblasen Arabisch, Inschriften Syrisch.
-- **Tropen und Südhalbkugel:** Der Jahreszeiten-Kalender (`47-jahreszeiten.js`) kennt nur Winter und Sommer. Er braucht Beginn und Ende der Regenzeit und darf nicht voraussetzen, dass der 1. Januar im Winter liegt.
+- **Tropen und Südhalbkugel:** Der Jahreszeiten-Kalender (`47-jahreszeiten.js`) kennt nur Winter und Sommer. Er braucht Beginn und Ende der Regenzeit und darf nicht voraussetzen, dass der 1. Januar im Winter liegt (Etappe Y, Y2).
 
 ### Was jede Region mitbringt
 Klima, Kulturen, Hütte, Wasser, Pause, Klang, Kleidung, Rezepte, Ziele, Haustiere und Besuchstiere mit Namen, Nutztiere, Startgarten und Sprechblasen in der Landessprache. Jede Region wird einzeln veröffentlicht. Dazu kommen ihre **beliebtesten Pflanzen** (I14, Ziel insgesamt etwa 100; die drei vorhandenen Regionen in Teilen nachziehen) und **eigene Schädlinge** statt überall derselben Rollen (I16).
