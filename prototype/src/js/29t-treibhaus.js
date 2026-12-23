@@ -13,11 +13,15 @@ const THACTS = ['thw', 'thl', 'hummel', 'pinsel', 'naehr'];
 const THW = { grad: 4, tag: 22, nacht: 17, kuehlTag: 15, kuehlNacht: 9, frostfrei: 4, max: [4, 2, 2], n: ['Luft', 'Boden', 'Heißer Topf'] };
 const THL = { max: [0, 6, 12, 18], n: ['aus', 'wenig', 'mittel', 'viel'], mol: 0.72 }; // mol je Stunde: Lampe mit etwa 200 µmol je m² und Sekunde
 const HUMMELT = 70, PINSELT = 5, NAEHRT = 14; // Tage, die ein Hummelkasten, ein Durchgang mit dem Pinsel und eine Füllung Nährlösung reichen
-// Hof im Freien vor dem Glas (gelaende.hof, Tiefe in m am Südrand)
-const hofZ = () => -0.2 + GARD.lawn.d / 2 - (GEL.hof || 0);
+// Hof im Freien vor dem Glas: gelaende.hof = { d: Tiefe in m am Südrand, tuer, topf: Abstand von Tür und heißem Topf zum Westrand, boden: Farbe }
+const hofZ = () => -0.2 + GARD.lawn.d / 2 - (GEL.hof ? GEL.hof.d : 0), hofTuer = () => GEL.hof.tuer - GARD.lawn.w / 2;
+const topfOrt = () => (GEL.hof && THAUS && THAUS.topf ? { x: GEL.hof.topf - GARD.lawn.w / 2, z: hofZ() + GEL.hof.d / 2, r: 0.8 } : null);
+const topfGrad = (d) => (thAus(d) ? 34 : [8, 37, 40][thWaermeAt(d)[2]]);
+const hofFest = () => { const T = topfOrt(); return T ? [['c', T.x, T.z, T.r + 0.1]] : []; };
+const hofWand = (x, z) => !!GEL.hof && Math.abs(z - hofZ()) < 0.16 && Math.abs(x - hofTuer()) > 0.34; // die Glaswand ist nur an der Tür offen
 const drinnen = (x, z) => !!GEL.innen && (!GEL.hof || z < hofZ());
 // Ein Beet steht ganz drinnen oder ganz draußen: aus der Wand herausschieben, dorthin, wo es näher ist
-const vonWand = (o, hd) => { if (GEL.innen && GEL.hof) { const w = hofZ(), m = hd + 0.15; if (Math.abs(o.z - w) < m) o.z = o.z < w || 2 * m > GEL.hof ? w - m : w + m; } return o; };
+const vonWand = (o, hd) => { if (GEL.innen && GEL.hof) { const w = hofZ(), m = hd + 0.15; if (Math.abs(o.z - w) < m) o.z = o.z < w || 2 * m > GEL.hof.d ? w - m : w + m; } return o; };
 // Neues Land wird in einem beheizten Garten zum kühlen Glashaus
 const thKuehl = (b) => { const E = THAUS && landDef(); if (!E || !landFertig()) return false; const L = GARD.lawn; return E.seite === 'O' ? b.x > L.w / 2 - E.m : E.seite === 'W' ? b.x < E.m - L.w / 2 : E.seite === 'N' ? b.z < -0.2 - L.d / 2 + E.m : false; };
 // Zuletzt eingestellt: der jüngste Eingriff bis zum Tag d
@@ -36,7 +40,7 @@ const thAus = (d) => !!THAUS && !!thAusfaelle()[Math.max(1, Math.min(366, Math.f
 const thWarnung = (d) => { if (!THAUS) return 0; for (let q = Math.floor(d) + 1; q <= Math.min(366, d + 2); q++) if (thAus(q) && !thAus(q - 1)) return q; return 0; };
 // Licht, das eine Kultur am Tag braucht: 20 mol für volle Sonne, etwa 10 für Salat (Größenordnung aus Beratungsblättern, siehe modell.md)
 const thSoll = (k) => 6 + 14 * (LD[k] || 0.6);
-const thSonne = (d) => monVal(THAUS.licht, d) * (WX.rain[d] >= 4 ? 0.7 : WX.rain[d] >= 1 ? 0.9 : 1.15);
+const thSonne = (d, wx) => { const r = (wx || WX).rain[d]; return monVal(THAUS.licht, d) * (r >= 4 ? 0.7 : r >= 1 ? 0.9 : 1.15); };
 // Wie lange eine Pflanzung ungefähr steht: nur dafür, ob die Lampe über dem Beet überhaupt gebraucht wird
 const thSteht = (p) => { const t = CROP[p.k]; return isPerennial(p.k) ? 999 : p.stop != null ? p.stop : p.a + (t.e - t.a) * 1.4 + (HFRUCHT[p.k] ? 60 : 0); };
 // Lampenstunden je Beet und Tag. Reichen die Stunden nicht für alle, bekommt jedes Beet denselben Anteil von dem, was es wollte
@@ -54,14 +58,24 @@ const thLicht = () => {
   return (thLc = { key, wx: WX, std, sum, will, ganz });
 };
 // Klima eines Beets im beheizten Haus, in derselben Form wie hKlima (28h-huelle.js); dazu Licht (mol), Lampe (std), Boden und Verdunstung (et)
+// Luft im warmen und im kühlen Haus am Tag d: [Tag, Nacht, Wärme ohne Heizung]; w: eingeteilte Einheiten
+const thLuft = (wx, d, w, kuehl) => {
+  const g = w[0] * THW.grad * (kuehl ? 0.5 : 1), warm = wx.tmax[d] + 10 * thSonne(d, wx) / 23;
+  return [Math.max(Math.min(kuehl ? THW.kuehlTag : THW.tag, warm + g), Math.min(warm, Math.max(24, wx.tmax[d] + 3))), Math.max(THW.frostfrei, wx.tmin[d] + 3, Math.min(kuehl ? THW.kuehlNacht : THW.nacht, wx.tmin[d] + 3 + g)), warm];
+};
+const thEinst = (y) => { const E = ACTS.filter((e) => e.t === 'thw' && (e.y || Y0) === y).sort((p, q) => p.d - q.d); let w = thWaermeAt(366, y - 1); return (d) => { while (E.length && E[0].d <= d) w = thWaermeAt(E.shift().d, y); return w; }; };
+// Wetter für Bäume unter Glas: Hausklima statt Außenluft, kein Regen; drin: Die Figur gießt sie beim Rundgang mit
+const thBaumWx = (t, wx, y) => {
+  if (!THAUS || !drinnen(t.x, t.z)) return wx; const k = thKuehl(t), W = thEinst(y), o = Object.assign({}, wx, { tmax: new Float32Array(368), tmin: new Float32Array(368), rain: new Float32Array(368), et0: new Float32Array(368), drin: 1 });
+  for (let d = 1; d <= 366; d++) { const L = thLuft(wx, d, W(d), k); o.tmax[d] = L[0]; o.tmin[d] = L[1]; o.et0[d] = 0.6 + 0.09 * thSonne(d, wx); } return o;
+};
+const thBaumSig = () => (THAUS ? ACTS.filter((e) => e.t === 'thw').map((e) => e.y + '.' + e.d + '.' + e.l).join() : '');
 const thKlima = (b) => {
   const LI = thLicht(); if (b._hk && b._hkey === LI.key && b._hwx === WX) return b._hk;
   const F = () => new Float32Array(368), K = { k: b.huelle.k, th: 1, von: 1, s: new Uint8Array(368), tx: F(), tn: F(), gm: F(), mol: F(), bo: F(), et: F(), std: LI.std[b.id] || F(), kuehl: thKuehl(b), rinne: !!b.form && b.form.k === 'rinne', frost: 367, sig: 'th' + strHash(LI.key) };
-  const E = ACTS.filter((e) => e.t === 'thw' && e.y === st.year).sort((p, q) => p.d - q.d); let w = thWaermeAt(366, st.year - 1);
+  const E = thEinst(st.year);
   for (let d = 1; d <= 366; d++) {
-    while (E.length && E[0].d <= d) w = thWaermeAt(E.shift().d);
-    const g = w[0] * THW.grad * (K.kuehl ? 0.5 : 1), nat = thSonne(d), warm = WX.tmax[d] + 10 * nat / 23, tag = K.kuehl ? THW.kuehlTag : THW.tag, nacht = K.kuehl ? THW.kuehlNacht : THW.nacht;
-    K.tx[d] = Math.max(Math.min(tag, warm + g), Math.min(warm, Math.max(24, WX.tmax[d] + 3))); K.tn[d] = Math.max(THW.frostfrei, WX.tmin[d] + 3, Math.min(nacht, WX.tmin[d] + 3 + g));
+    const w = E(d), nat = thSonne(d), [tx, tn, warm] = thLuft(WX, d, w, K.kuehl); K.tx[d] = tx; K.tn[d] = tn;
     K.gm[d] = (K.tx[d] + K.tn[d] - WX.tmax[d] - WX.tmin[d]) / 2; K.s[d] = warm > 24 ? 1 : 0; K.mol[d] = nat + K.std[d] * THL.mol; K.bo[d] = K.kuehl ? 0 : w[1]; K.et[d] = 0.4 + 0.11 * K.mol[d];
   }
   b._hkey = LI.key; b._hwx = WX; return (b._hk = K);
@@ -98,4 +112,4 @@ const thBlueht = (b, d) => b.cells.some((c) => { const p = phaseOf(c, d); return
 // ---- Nährlösung ---- Die Rinne ist immer nass und satt, solange die Pumpe läuft und nachgefüllt wird; künftig gilt als nachgefüllt
 const HYDRO = kat('HYDRO', { S: 1, N: 1, b: 1, J: 1, X: 1, c: 1, E: 1, A: 1, R: 1, F: 1, i: 1, g: 1, d: 1, m: 1 });
 const naehrBis = (b, d) => { const e = thZuletzt('naehr', b.id, d, st.year); const v = e ? ((e.y || Y0) - st.year) * 365 + e.d : b.form ? (b.form.y - st.year) * 365 + b.form.d : 0; return v + NAEHRT; };
-const thRinneTag = (b, d, heute, W, N, q, cap) => { if (thAus(d)) { W[q] = Math.max(0, W[q] - 0.4 * cap); return; } W[q] = cap; N[q] = d > heute || naehrBis(b, d) >= d ? Math.max(N[q], 12) : N[q] * 0.7; }; // ohne Erde ist der Vorrat in wenigen Tagen verbraucht
+const thRinneTag = (b, d, heute, W, N, q, cap) => { if (thAus(d) && !hasAct('naehr', b.id, d)) { W[q] = Math.max(0, W[q] - 0.4 * cap); return; } /* ohne Pumpe hilft nur die Kanne */ W[q] = cap; N[q] = d > heute || naehrBis(b, d) >= d ? Math.max(N[q], 12) : N[q] * 0.7; }; // ohne Erde ist der Vorrat in wenigen Tagen verbraucht

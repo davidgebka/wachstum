@@ -1,7 +1,7 @@
 // ---------- Leben im Garten: Gesten im Stand, Regenkleidung, Gedanken, Kamera folgt, Zuschauen ----------
 // Alles reine Darstellung; nur im Zuschau-Modus erledigt die Figur Aufgaben, und zwar über dieselben Wege (czRun → CMD) wie ein Knopfdruck.
 // Regen: an manchen Tagen holt die Figur den Schirm, an anderen zieht sie die Regenjacke an; bei Kälte trägt sie die Jacke ohnehin
-const rainWear = () => { if (!isCozy() || GEL.innen) return ''; const d = Math.floor(st.day); if (wxNow.rain) return (d * 7919) % 5 < 3 ? 'schirm' : 'jacke'; return wxNow.snow || WX.tmax[dI(d)] < 4 ? 'jacke' : ''; };
+const rainWear = () => { if (!isCozy() || drinnen(FIG.x, FIG.z)) return ''; const d = Math.floor(st.day), W = freiWx(); if (W.rain) return (d * 7919) % 5 < 3 ? 'schirm' : 'jacke'; return W.snow || WX.tmax[dI(d)] < 4 ? 'jacke' : ''; };
 SAYS.jacke_an = ['Ich zieh mir die Regenjacke an.', 'Kapuze auf, los geht es.', 'Regenjacke, wo bist du?', 'Mit Jacke ist Regen gar nicht schlimm.', 'Schnell die Jacke holen.', 'Gegen Regen hilft nur die gelbe Jacke.'];
 SAYS.jacke_kalt = ['Brr, ich hol mir die Jacke.', 'Ohne Jacke ist es zu frisch.', 'Jacke an, dann geht es.', 'Kalte Finger, warme Jacke.', 'Erst mal was Warmes anziehen.', 'Heute bleibt die Jacke an.'];
 SAYS.jacke_aus = ['Die Jacke kann wieder in den Schuppen.', 'Ah, es ist wieder angenehm.', 'Jacke aus, Ärmel hoch.', 'So, das war genug Regen.', 'Wieder trocken, schön.', 'Die Sonne kommt raus.'];
@@ -107,7 +107,7 @@ const watchSaat = (d) => {
   return null;
 };
 // Mithilfe (Instandhaltung): sie gießt, düngt und pflegt, sobald man ein paar Sekunden nichts tut. Säen, ernten und schneiden bleiben bei dir. Zum Bauen und Umstellen macht sie Vorschläge (91c-vorhaben.js).
-const HILFT = /^(nrunde|nhusch|nraum|nmilben|nfutter|nschwarm|nfuehr|nweide|nschur|nrinde|nlock|nkaese|nlaub|nkokon|weed|water|comp|leaf|slug|fleece|tie|spray|turn|braun|kwasser|poop|cover|rute|jauche|hauf|hzu|empty|mend|feed|T:(waterT|fleeceT|band|fall|rake|mumien|leim))(:|$)/;
+const HILFT = /^(nrunde|nhusch|nraum|nmilben|nfutter|nschwarm|nfuehr|nweide|nschur|nrinde|nlock|nkaese|nlaub|nkokon|weed|water|comp|leaf|slug|fleece|tie|spray|turn|braun|kwasser|poop|cover|rute|jauche|hauf|hzu|empty|mend|feed|hummel|naehr|thw|thl|T:(waterT|fleeceT|band|fall|rake|mumien|leim))(:|$)/;
 let hilfT = 0, tippT = 0; const hTried = new Set(); let hTag = -1;
 ['pointerdown', 'keydown', 'wheel'].forEach((n) => addEventListener(n, () => { tippT = performance.now(); }, { capture: true, passive: true }));
 const hilfTick = (t) => {

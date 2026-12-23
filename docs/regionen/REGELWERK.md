@@ -142,7 +142,7 @@ Ablauf, Fragerunde, Kataloge und Selbstabnahme stehen in [ABLAUF.md](ABLAUF.md).
 | `shedStyle` | ja, eigener Wert | Bauart der Hütte (Katalog `SHEDSTIL`), je Region eine eigene; `engawa` ist die Veranda am Haus und ersetzt den Schuppen, `kiste` heißt: keine Hütte, nur eine Werkzeugkiste |
 | `wiese` | freiwillig | `kraeuter` = Trockenwiese mit Wildkräutern statt Rasen (`93-wiese.js`), wird einmal im Jahr mit der Sense gemäht |
 | `house` | freiwillig | Wohnhaus am Gartenrand: Bauart (Katalog `HAUSBILD`), Seite, Länge und Tiefe in Bastelgröße (× 1,75 m), Farben. Fehlt das Feld, steht dort keins |
-| `gelaende` | freiwillig | Bausteine des Geländes, frei kombinierbar: `terrasse` (obere Ebene im Norden mit Treppe), `mauer` je Seite (Katalog `MAUERART`), `veranda` am Haus im Westen (ersetzt den Schuppen), `bach` mit Brücke, `innen` (Garten unter Glas, Klima aus `HUELLE`), `hof` (Streifen im Freien am Südrand, Tiefe in m). Fehlt das Feld, ist der Garten eben. Aufbau und Folgen: `29-gelaende.js` |
+| `gelaende` | freiwillig | Bausteine des Geländes, frei kombinierbar: `terrasse` (obere Ebene im Norden mit Treppe), `mauer` je Seite (Katalog `MAUERART`), `veranda` am Haus im Westen (ersetzt den Schuppen), `bach` mit Brücke, `innen` (Garten unter Glas, Klima aus `HUELLE`), `hof` (Streifen im Freien am Südrand: `d` Tiefe in m, `tuer` und `topf` Abstand von Tür und heißem Topf zum Westrand, `boden` Farbe). Fehlt das Feld, ist der Garten eben. Aufbau und Folgen: `29-gelaende.js` |
 | `pergola` | freiwillig | Pergola; `zN` = Abstand der Mitte vom Nordrand in m |
 | `anker` | ja, darf erben | Woran Lichterketten hängen dürfen, `max` = größte Länge in m |
 | `edge` | ja, darf erben | Einfassung je Seite (Katalog `EINFASSUNG`); `{}` = überall offen |

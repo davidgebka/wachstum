@@ -8,6 +8,7 @@ SAYS.dusche = ['Ah, das tut gut!', 'Huh, ist das kalt!', 'Nach der Arbeit gibt e
 SAYS.baden = ['Herrlich, das kühle Wasser!', 'Einmal bis zu den Knien, mindestens.', 'So lässt sich der Sommer aushalten.'];
 SAYS.abkuehl = ['Einmal kaltes Wasser ins Gesicht.', 'Puh, das war nötig.', 'Regenwasser kühlt am besten.'];
 const SPASS = { k: '', t0: 0, bis: 0, n: 0, tag: {}, next: 0, ort: null, warf: 0 };
+const schneeDa = () => !st.roots && freiWx().cover > 0.12; // Schnee, wo die Figur hin kann: im Garten oder im Hof vor dem Glas
 const heissJetzt = (ab) => WX.tmax[dI(st.day)] >= ab && !wxNow.rain && !wxNow.snow;
 // Badesachen: wer schon welche trägt, behält sie; sonst Badeanzug oder Badehose
 const badeKleid = (ch) => Object.assign({}, ch, { topArt: ['ohne', 'badeanzug'].includes(ch.topArt) ? ch.topArt : ch.beard && ch.beard !== 'keiner' ? 'ohne' : 'badeanzug', pants: 'bade', over: 'keins', hat: 'keiner', extra: 'keins', wear: '', feet: 'sandale' });
@@ -24,14 +25,14 @@ const smTeile = () => { // zwei oder drei Kugeln, Gesicht und Hut; in der Reihen
     (zwei ? [0.33] : [0.5, 0.58]).map((y) => auge(0, y, zwei ? 0.3 : 0.2, 0.016)), [-1, 1].map((s) => [new THREE.CylinderGeometry(0.01, 0.014, 0.36, 5).rotateZ(-s * 1.05), F.holz, s * (zwei ? 0.38 : 0.31), zwei ? 0.42 : 0.62, 0, 2]));
 };
 const smTick = (t) => {
-  const an = smDa() && schneeLiegt() && isCozy(); smG.visible = !!an;
-  if (st.sm && smDa() && !st.roots && wxNow.cover <= 0.02) { st.sm = null; save(); return; } if (!an) return; // weggetaut
+  const an = smDa() && schneeDa() && isCozy(); smG.visible = !!an;
+  if (st.sm && smDa() && !st.roots && freiWx().cover <= 0.02) { st.sm = null; save(); return; } if (!an) return; // weggetaut
   const key = [st.sm.x, st.sm.z, REGK].join(); if (key !== smK) { smK = key; smG.children.slice().forEach((m) => { smG.remove(m); m.geometry.dispose(); });
     smTeile().forEach(([g, c, x, y, z, s]) => { const m = new THREE.Mesh(g, lam(c)); m.position.set(x, y, z); m.castShadow = true; m.userData.stufe = s; smG.add(m); }); smG.position.set(st.sm.x, terraceY(st.sm.x, st.sm.z), st.sm.z); smG.rotation.y = Math.PI / 5; }
-  const baut = SPASS.k === 'schneemann' ? SPASS.n : 9; smG.children.forEach((m) => { m.visible = m.userData.stufe < baut; }); smG.scale.setScalar(0.62 + 0.53 * Math.min(1, wxNow.cover / 0.35));
+  const baut = SPASS.k === 'schneemann' ? SPASS.n : 9; smG.children.forEach((m) => { m.visible = m.userData.stufe < baut; }); smG.scale.setScalar(0.62 + 0.53 * Math.min(1, freiWx().cover / 0.35));
 };
 const smPlatz = () => { buildGrid(); const frei = (x, z) => { const q = gIdx(x, z); return q >= 0 && !!GRID.free[q]; }, L = [];
-  for (let q = 0; q < 160 && L.length < 6; q++) { const [x, z] = gPos(Math.floor(Math.random() * GRID.free.length)); if ([[0, 0], [0.45, 0], [-0.45, 0], [0, 0.55], [0, -0.45]].every(([a, b]) => frei(x + a, z + b)) && !onPath(x, z) && seenFromCam(x, z)) L.push([x, z]); }
+  for (let q = 0; q < (GEL.hof ? 500 : 160) && L.length < 6; q++) { const [x, z] = gPos(Math.floor(Math.random() * GRID.free.length)); if ([[0, 0], [0.45, 0], [-0.45, 0], [0, 0.55], [0, -0.45]].every(([a, b]) => frei(x + a, z + b)) && !onPath(x, z) && !drinnen(x, z) && seenFromCam(x, z)) L.push([x, z]); }
   return L.sort((a, b) => Math.hypot(a[0] - FIG.x, a[1] - FIG.z) - Math.hypot(b[0] - FIG.x, b[1] - FIG.z))[0] || null; };
 
 // ---- Wasser: Orte und Tropfen ----
@@ -53,7 +54,7 @@ const tropfTick = (t, art, x, y, z) => {
 const spassEnde = (t, sauber) => { const S = SPASS, o = S.ort; if (!S.k) return; if (sauber && o && o.x != null) { FIG.x = o.ax; FIG.z = o.az; } if (S.k === 'schneemann' && S.n && S.n < 3) { S.n = 9; } S.k = ''; S.ort = null; S.q = null; FIG.bade = false; FIG.tief = 0; FIG.idle = t; S.next = t + 45000 + Math.random() * 45000; };
 const spassGeh = (k, x, z, q) => { FIG.ia = null; FIG.carry = null; FIG.slow = false; if (!walkTo(x, z)) return false; SPASS.k = k; SPASS.t0 = performance.now(); SPASS.n = 0; SPASS.act = null; SPASS.q = FIG.queue = q; return true; };
 const baueSchneemann = () => {
-  if (!schneeLiegt() || (smDa() && st.sm)) return false; const p = smPlatz(); if (!p) return false;
+  if (!schneeDa() || (smDa() && st.sm)) return false; const p = smPlatz(); if (!p) return false;
   const stufe = (t) => { SPASS.n++; if (SPASS.n === 1) { st.sm = { x: Math.round(p[0] * 100) / 100, z: Math.round(p[1] * 100) / 100, y: st.year, d: today() }; } SPASS.act = FIG.act; };
   const q = { pose: 'kneel', ms: 2400, tun: stufe }; if (!spassGeh('schneemann', p[0], p[1] + 0.5, Object.assign({ line: sayV('schneemann') }, q))) return false;
   SPASS.weiter = (t) => { if (SPASS.n >= 3) { say(sayV('schneemann_da'), 3200); save(); return false; } FIG.look = { x: p[0], z: p[1] }; SPASS.q = FIG.queue = q; return true; }; FIG.look = { x: p[0], z: p[1] }; return true;
@@ -63,14 +64,15 @@ const insWasser = (k) => {
   if (!spassGeh(k, o.ax, o.az, { pose: o.pose, ms: o.ms, what: 'water', line: sayV(WASSERSATZ[k]), fx: drop, tun: () => { SPASS.act = FIG.act; FIG.bade = !!o.bade; if (o.x != null) { FIG.x = o.x; FIG.z = o.z; FIG.tief = o.y; } } })) return false;
   SPASS.ort = o; SPASS.weiter = null; FIG.look = o.look || null; return true;
 };
-const spassMenue = () => [schneeLiegt() && !smDa() ? ['schneemann', 'Schneemann bauen', true] : null].concat(heissJetzt(20) ? [['dusche', 'Duschen'], ['bach', 'Im Bach baden'], ['tonne', 'Am Regenspeicher abkühlen']].filter(([k]) => WASSER[k]()).map((q) => q.concat(true)) : []).filter(Boolean);
+const spassMenue = () => [schneeDa() && !smDa() ? ['schneemann', 'Schneemann bauen', true] : null].concat(WASSER.topf && WASSER.topf() ? [['topf', 'Im heißen Topf baden', true]] : []).concat(heissJetzt(20) ? [['dusche', 'Duschen'], ['bach', 'Im Bach baden'], ['tonne', 'Am Regenspeicher abkühlen']].filter(([k]) => WASSER[k]()).map((q) => q.concat(true)) : []).filter(Boolean);
 CMD.spass = (k) => { if (st.speed >= 1) setSpeed(0.05); if (st.lvl !== 'garden') goGarden(); if (RAST.on) rastEnd(performance.now()); return k === 'schneemann' ? baueSchneemann() : insWasser(k); };
 // Von selbst: jeder Einfall höchstens einmal am Spieltag; wer gerade dringend gießen müsste, spielt nicht
 const spassAuto = (t) => {
   const S = SPASS; if (S.k || t < S.next || !rastOk(t) || RAST.on || st.tut != null || FIG.carry || t - FIG.idle < 4500) return false; S.next = t + 6000;
   const tag = tagNr(st.year, today()), neu = (k) => S.tag[k] !== tag, los = (k, f) => { S.tag[k] = tag; return f(); };
-  if (wxNow.cover >= 0.35 && !smDa() && neu('sm')) return los('sm', baueSchneemann);
-  if (heissJetzt(26) && !rastUrgent().length) { const L = Object.keys(WASSER).filter((k) => neu(k) && WASSER[k]()); if (L.length && Math.random() < 0.5) { const k = L[Math.floor(Math.random() * L.length)]; return los(k, () => insWasser(k)); } }
+  if (freiWx().cover >= 0.35 && !smDa() && neu('sm')) return los('sm', baueSchneemann);
+  if (WASSER.topf && WASSER.topf() && neu('topf') && !rastUrgent().length && Math.random() < 0.12) return los('topf', () => insWasser('topf'));
+  if (heissJetzt(26) && !rastUrgent().length) { const L = Object.keys(WASSER).filter((k) => k !== 'topf' && neu(k) && WASSER[k]()); if (L.length && Math.random() < 0.5) { const k = L[Math.floor(Math.random() * L.length)]; return los(k, () => insWasser(k)); } }
   return false;
 };
 
@@ -94,3 +96,6 @@ const animSpass = (t) => {
 };
 OBJX.push({ k: 'schneemann', mesh: () => (smG.visible ? smG : null), def: () => ({ t: 'Schneemann', i: 'Er bleibt stehen, bis der Schnee taut.', a: [['smweg', 'Wegräumen', true]] }), run: () => { objClose(); st.sm = null; save(); } });
 OBJRUN.kuehl = () => { CMD.spass('tonne'); };
+// Baden im heißen Topf geht das ganze Jahr, am schönsten bei Schnee
+WASSER.topf = () => { const T = topfOrt(); if (!T || topfGrad(today()) < 35) return null; return { x: T.x, z: T.z, ax: T.x + T.r + 0.35, az: T.z, y: 0.02, pose: 'stretch', bade: true, ms: 14000, tropf: 'spritz' }; };
+WASSERSATZ.topf = 'gh_topf';

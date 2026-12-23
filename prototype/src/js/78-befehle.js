@@ -111,7 +111,7 @@ const CMD = {
   task(key, text, bedId, a, tr) {
     // Beete abdecken kann mehrere Beete auf einmal betreffen: bedId ist dann eine Liste wie 'I,III'
     const ids = a === 'cover' && bedId && bedId.includes(',') ? bedId.split(',') : null;
-    const d = today(), txt = 'Erledigt: ' + text, b = ids ? undefined : bedId || undefined, bb = b || (HEAPACT.includes(a) ? 'heap' : a === 'empty' || a === 'mend' ? 'tonne' : null);
+    const d = today(), txt = 'Erledigt: ' + text, b = ids ? undefined : bedId || undefined, bb = b || (HEAPACT.includes(a) ? 'heap' : a === 'empty' || a === 'mend' ? 'tonne' : a === 'hummel' ? 'haus' : null);
     const tp = a && a.slice(0, 2) === 'T:' ? (() => { const [, t, g, x, k] = a.split(':'); const gs = t === 'cut' ? g.split('+').map(Number) : null; /* ein Schnitt an mehreren Ästen */ return { t, x, gs, o: t === 'cut' ? { g: gs[0], k: x } : t === 'graft' ? { g: +g, v: x, k } : t === 'reiser' ? { v: x } : {} }; })() : null;
     if (st.done[key] != null) {
       const d0 = st.done[key]; delete st.done[key]; const i = JOUR.findIndex((j) => j.t === 'work' && j.y === st.year && j.d === d0 && j.txt === txt); if (i >= 0) JOUR.splice(i, 1);

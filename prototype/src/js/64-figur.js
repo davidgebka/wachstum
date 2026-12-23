@@ -359,7 +359,7 @@ const chrNow = () => {
 // ---------- Kleidung nach Wetter ----------
 // Das Wetter des Tages zieht der gewählten Figur etwas über; gespeichert bleibt ihre Wahl. Abschaltbar im Charaktermenü.
 // Schnee bei Höchstwerten unter 2 °C, Regen ab 1 mm, kalt unter 6 °C, heiß ab 25 °C; Gummistiefel auch auf nassem Boden.
-const wearOf = (d) => { if (GEL.innen) return { w: '', wet: false }; const dd = dI(d), tx = WX.tmax[dd], r = WX.rain[dd];
+const wearOf = (d) => { if (drinnen(FIG.x, FIG.z)) return { w: '', wet: false }; const dd = dI(d), tx = WX.tmax[dd], r = WX.rain[dd];
   const w = tx < 2 && r > 0.3 ? 'schnee' : r >= 1 ? 'regen' : tx < 6 ? 'kalt' : tx >= 25 ? 'heiss' : '';
   return { w, wet: w === 'regen' || WX.rain[dI(d - 1)] >= 3 || snowCover(dd) > 0.2 }; };
 const dressFor = (ch, w, wet) => {

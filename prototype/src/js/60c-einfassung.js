@@ -443,19 +443,29 @@ const glasTick = (t) => {
   glasNass.forEach((m) => { m.visible = r > 0; m.material.opacity = 0.35 + 0.4 * r; }); glasWeiss.forEach((m) => { m.visible = s > 0.05; m.material.opacity = Math.min(0.8, 0.25 + 0.6 * s); });
   if (r && !REDUCE) GLASW.regen.offset.y = (t / 5200) % 1;
 };
+const hofBodenM = lam(TOPF.oliv); let hofBodenC = null; // Boden im Hof, Schnee darauf: 63-wetter.js
 const raumBau = () => {
-  const L = GARD.lawn, x = L.w / 2 + 0.06, z0 = -0.2 - L.d / 2 - 0.06, z1 = -0.2 + L.d / 2 + 0.06, F = RAUMH + L.d * 0.16, T = bauTeile(gelG), n = Math.max(2, Math.round(L.w / 2.4)), c = TOPF.papier;
-  T.kasten(2 * x + 0.16, 0.24, 0.16, TOPF.schiefer, 0, 0.12, z0); T.kasten(2 * x + 0.16, 0.24, 0.16, TOPF.schiefer, 0, 0.12, z1); [-x, x].forEach((a) => T.kasten(0.16, 0.24, z1 - z0, TOPF.schiefer, a, 0.12, -0.2));
-  for (let i = 0; i <= n; i++) { const a = -x + 2 * x * i / n; [z0, z1].forEach((z) => { T.stab([a, 0, z], [a, RAUMH, z], 0.03, c); T.stab([a, RAUMH, z], [a, F, -0.2], 0.026, c); }); }
-  [z0, z1].forEach((z) => T.stab([-x, RAUMH, z], [x, RAUMH, z], 0.035, c)); T.stab([-x, F, -0.2], [x, F, -0.2], 0.035, c); T.fertig();
+  const L = GARD.lawn, H = GEL.hof, x = L.w / 2 + 0.06, z0 = -0.2 - L.d / 2 - 0.06, z1 = H ? hofZ() : -0.2 + L.d / 2 + 0.06, zm = (z0 + z1) / 2, tief = z1 - z0, F = RAUMH + tief * 0.16, T = bauTeile(gelG), n = Math.max(2, Math.round(L.w / 2.4)), c = TOPF.papier;
+  // Vorn liegt entweder der Rand des Grundstücks oder der Hof: Dort hat die Wand eine Tür (a, e: Stücke links und rechts davon)
+  const tx = H ? hofTuer() : 0, vorn = H ? [[-x, tx - 0.5], [tx + 0.5, x]] : [[-x, x]];
+  T.kasten(2 * x + 0.16, 0.24, 0.16, TOPF.schiefer, 0, 0.12, z0); vorn.forEach(([a, e]) => T.kasten(e - a, 0.24, 0.16, TOPF.schiefer, (a + e) / 2, 0.12, z1)); [-x, x].forEach((a) => T.kasten(0.16, 0.24, tief, TOPF.schiefer, a, 0.12, zm));
+  for (let i = 0; i <= n; i++) { const a = -x + 2 * x * i / n; [z0, z1].forEach((z) => { if (!(H && z === z1 && Math.abs(a - tx) < 0.5)) T.stab([a, 0, z], [a, RAUMH, z], 0.03, c); T.stab([a, RAUMH, z], [a, F, zm], 0.026, c); }); }
+  [z0, z1].forEach((z) => T.stab([-x, RAUMH, z], [x, RAUMH, z], 0.035, c)); T.stab([-x, F, zm], [x, F, zm], 0.035, c);
+  if (H) { // Tür offen nach draußen, davor eine Trittplatte
+    [-0.5, 0.5].forEach((a) => T.stab([tx + a, 0, z1], [tx + a, 2.1, z1], 0.035, c)); T.stab([tx - 0.5, 2.1, z1], [tx + 0.5, 2.1, z1], 0.035, c); T.stab([tx + 0.5, 0.05, z1], [tx + 0.5, 0.05, z1 + 0.92], 0.022, c); T.stab([tx + 0.5, 2.05, z1], [tx + 0.5, 2.05, z1 + 0.92], 0.022, c); T.stab([tx + 0.5, 0.05, z1 + 0.92], [tx + 0.5, 2.05, z1 + 0.92], 0.026, c); T.stab([tx + 0.5, 1.05, z1], [tx + 0.5, 1.05, z1 + 0.92], 0.018, c); T.kasten(1.1, 0.05, 0.6, TOPF.schiefer, tx, 0.025, z1 + 0.42);
+    hofBodenC = new THREE.Color(TOPF[H.boden || 'oliv']); hofBodenM.color.copy(hofBodenC); const m = new THREE.Mesh(new THREE.PlaneGeometry(L.w, H.d - 0.1), hofBodenM); m.rotation.x = -Math.PI / 2; m.position.set(0, 0.012, z1 + H.d / 2); m.receiveShadow = true; gelG.add(m);
+  }
+  if (THAUS && landDef() && landFertig() && landDef().seite === 'O') { const a = L.w / 2 - landDef().m, dz = 0.7; [[z0, zm - dz], [zm + dz, z1]].forEach(([p, q]) => { T.kasten(0.1, 0.2, q - p, TOPF.schiefer, a, 0.1, (p + q) / 2); T.stab([a, 0, p === z0 ? q : p], [a, RAUMH, p === z0 ? q : p], 0.03, c); }); T.stab([a, RAUMH, z0], [a, RAUMH, z1], 0.03, c); } // Wand zum kühlen Haus
+  T.fertig();
   const glas = () => new THREE.MeshBasicMaterial({ color: TOPF.papier, transparent: true, opacity: 0.07, depthWrite: false, side: THREE.DoubleSide }), sch = (w, h, px, py, pz, rx, ry) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), glas()); m.position.set(px, py, pz); m.rotation.set(rx, ry, 0); gelG.add(m); };
   glasNass.length = glasWeiss.length = 0; // Dach: je Seite eine Fläche mit der Unterkante an der Traufe
   const lage = (art, w, h, setze) => { const T = glasBild(art), q = new THREE.PlaneGeometry(w, h), uv = q.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * w / (art === 'regen' ? 2.4 : h), uv.getY(i) * (art === 'regen' ? h / 2.4 : 1));
     const m = new THREE.Mesh(q, new THREE.MeshBasicMaterial({ map: T, transparent: true, opacity: 0.5, depthWrite: false, side: THREE.DoubleSide })); m.visible = false; m.renderOrder = 6; setze(m); gelG.add(m); (art === 'regen' ? glasNass : glasWeiss).push(m); };
-  const halb = (z1 - z0) / 2, lang = Math.hypot(halb, F - RAUMH), neig = Math.atan2(halb, F - RAUMH);
-  [1, -1].forEach((s) => ['regen', 'schnee'].forEach((art) => lage(art, 2 * x, lang, (m) => { m.rotation.order = 'YXZ'; m.position.set(0, (RAUMH + F) / 2 + 0.02, -0.2 + s * halb / 2); m.rotation.set(-neig, s > 0 ? 0 : Math.PI, 0); })));
-  [z0, z1].forEach((z) => lage('regen', 2 * x, RAUMH, (m) => m.position.set(0, RAUMH / 2, z))); [-x, x].forEach((a) => lage('regen', z1 - z0, RAUMH, (m) => { m.position.set(a, RAUMH / 2, -0.2); m.rotation.y = Math.PI / 2; }));
-  [z0, z1].forEach((z) => sch(2 * x, RAUMH, 0, RAUMH / 2, z, 0, 0)); [-x, x].forEach((a) => sch(z1 - z0, RAUMH, a, RAUMH / 2, -0.2, 0, Math.PI / 2));
+  const halb = tief / 2, lang = Math.hypot(halb, F - RAUMH), neig = Math.atan2(halb, F - RAUMH);
+  [1, -1].forEach((s) => ['regen', 'schnee'].forEach((art) => lage(art, 2 * x, lang, (m) => { m.rotation.order = 'YXZ'; m.position.set(0, (RAUMH + F) / 2 + 0.02, zm + s * halb / 2); m.rotation.set(-neig, s > 0 ? 0 : Math.PI, 0); })));
+  lage('regen', 2 * x, RAUMH, (m) => m.position.set(0, RAUMH / 2, z0)); vorn.forEach(([a, e]) => { lage('regen', e - a, RAUMH, (m) => m.position.set((a + e) / 2, RAUMH / 2, z1)); sch(e - a, RAUMH, (a + e) / 2, RAUMH / 2, z1, 0, 0); });
+  [-x, x].forEach((a) => lage('regen', tief, RAUMH, (m) => { m.position.set(a, RAUMH / 2, zm); m.rotation.y = Math.PI / 2; }));
+  sch(2 * x, RAUMH, 0, RAUMH / 2, z0, 0, 0); [-x, x].forEach((a) => sch(tief, RAUMH, a, RAUMH / 2, zm, 0, Math.PI / 2));
 };
 buildHouse();
 

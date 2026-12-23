@@ -5,7 +5,7 @@
 //   veranda: { y, d }                   Veranda am Westrand vor dem Haus, sie ersetzt den Schuppen (shedStyle 'engawa')
 //   bach: { ost }                       Bach von Nord nach Süd mit Brücke; ost: Abstand vom Ostrand im neuen Garten
 //   innen: Bauart aus HUELLE            der Garten liegt unter Glas (hRaum in 28h-huelle.js), beheizt mit REG.treibhaus (29t-treibhaus.js)
-//   hof: Tiefe in m                     Streifen im Freien am Südrand, außerhalb des Glases
+//   hof: { d, tuer, topf, boden }       Streifen im Freien am Südrand, außerhalb des Glases (29t-treibhaus.js)
 // Das Wohnhaus steht in REG.house, die Einfassung in REG.edge, das Land zum Erweitern in REG.erweiterung.
 // Hier steht, wie hoch der Boden an einer Stelle liegt (terraceY), was die Figur nicht betreten kann (gelSperre), wo Beete stehen dürfen
 // (gRect, gelBeet) und wie Gärten aus älteren Versionen umgebaut werden (umbauF5).
@@ -55,7 +55,7 @@ const terraceY = (x, z) => {
 const aufTreppe = (x, z) => { const tr = terrasse(); return !!tr && Math.abs(x - tr.stX) < tr.stW / 2 + 0.12 && ((z > tr.zEdge - 0.35 && z < tr.zEdge + TERR.tief + 0.1) || (tr.t3 > 0 && z > tr.z0 - 0.35 && z < tr.z0 + T3TIEF + 0.1)); };
 // feste Dinge des Geländes, um die herum gelaufen wird: [Art, x, z, halbe Breite oder Radius, halbe Tiefe]
 const gelFest = () => {
-  const tr = terrasse(); if (!tr) return [];
+  const tr = terrasse(); if (!tr) return hofFest();
   const kx = GARD.lawn.w / 10.2, z = tr.z0 + 0.27;
   return (GEL.terrasse.becken ? [['r', -2.95 * kx, tr.z0 + 0.37, 0.88, 0.52]] : []).concat(!GEL.terrasse.toepfe ? [] : [['c', -1.75 * kx, z, 0.3], ['c', 0.72, z, 0.3], ['c', tr.stX - tr.stW / 2 - 0.26, tr.zEdge - 0.16, 0.24], ['c', tr.stX + tr.stW / 2 + 0.26, tr.zEdge - 0.16, 0.24]]);
 };
@@ -68,13 +68,14 @@ const gelSperre = (() => { let k = null, tr, v, b; return (x, z, key) => {
     if (x < v.x1 + 0.12 && (Math.abs(z - v.z0) < 0.12 || Math.abs(z - v.z1) < 0.12)) return true;
     if (x < v.x0 + 0.45 && z > v.z0 && z < v.z1) return true; // direkt an der Hauswand
   }
+  if (hofWand(x, z)) return true;
   return !!GEL.bach && !(tr && z < tr.zEdge) && Math.abs(x - bachX(z)) < BACHB + 0.12 && Math.abs(z - b) > BRUECKE - 0.12;
 }; })();
-const gelKey = () => (GEL.terrasse || BREIT ? JSON.stringify([terrasse(), veranda(), BREIT && wegZ(), GARD.lawn.w, GARD.ost]) : '');
+const gelKey = () => (GEL.hof ? JSON.stringify([hofZ(), hofTuer()]) : GEL.terrasse || BREIT ? JSON.stringify([terrasse(), veranda(), BREIT && wegZ(), GARD.lawn.w, GARD.ost]) : '');
 // Fläche, auf der Beete, Bäume und Kompost stehen dürfen (ab der Veranda; der Bach ist in vonMauer und nurUnten ausgenommen)
 const gRect = () => { const L = GARD.lawn; return { x0: -L.w / 2 + westRand(), x1: L.w / 2, z0: -0.2 - L.d / 2, z1: -0.2 + L.d / 2 }; };
 // Bäume, Teich, Kompost und Schuppen stehen unterhalb der Terrasse: oben ist der Boden dafür zu flach, und Wurzeln drücken die Trockenmauer heraus
-const nurUnten = (x, z, m) => { const r = gRect(), tr = terrasse(); return x - m >= r.x0 && x + m <= r.x1 && !(GEL.bach && Math.abs(x - bachMitte()) < BACHZ + m) && (!tr || (z - m >= tr.zEdge + 0.15 && !(Math.abs(x - tr.stX) < tr.stW / 2 + m && z - m < tr.zEdge + 0.95))); };
+const nurUnten = (x, z, m) => { const r = gRect(), tr = terrasse(); return !(GEL.hof && (Math.abs(z - hofZ()) < m + 0.12 || (Math.abs(x - hofTuer()) < 0.5 + m && Math.abs(z - hofZ()) < 0.8 + m) || hofFest().some(([, a, b, r2]) => Math.hypot(x - a, z - b) < r2 + m))) && x - m >= r.x0 && x + m <= r.x1 && !(GEL.bach && Math.abs(x - bachMitte()) < BACHZ + m) && (!tr || (z - m >= tr.zEdge + 0.15 && !(Math.abs(x - tr.stX) < tr.stW / 2 + m && z - m < tr.zEdge + 0.95))); };
 // Beet (halbe Maße hw, hd) von der Mauerkante, der Treppe und dem Bach wegschieben, dorthin, wo es näher und Platz ist
 const vonBach = (o, hw) => { const m = bachMitte(), r = BACHZ + hw; if (GEL.bach && Math.abs(o.x - m) < r) o.x = o.x > m && m + r + hw <= GARD.lawn.w / 2 ? m + r : m - r; return o; };
 const vonMauer = (o, hw, hd) => {

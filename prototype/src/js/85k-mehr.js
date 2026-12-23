@@ -3,10 +3,11 @@ const bauenItems = () => {
   const cz = isCozy(), d = Math.floor(st.day);
   const run = (fn) => () => { dlgClose = null; dlg.close(); fn(); renderPanel(); };
   return [
+    thItems(run),
     ['Beete & Boden', [
       GARD.beds.length < MAXBEDS && ['Neues Beet anlegen', 'Platz wählen, danach Größe und Bodenart', run(() => bedPlaceStart())],
       ['Beete & Gartengröße bearbeiten', 'Beete anlegen, Größe, Bodenart, Gartenmaß', run(() => ACT.gedit())],
-      ['Frühbeet, Folientunnel, Gewächshaus', 'Früher säen, trockene Blätter, länger ernten', run(() => hDialog())],
+      !THAUS && ['Frühbeet, Folientunnel, Gewächshaus', 'Früher säen, trockene Blätter, länger ernten', run(() => hDialog())],
       ['Permakultur-Beete', 'Hügelbeet, Kräuterspirale, Schlüssellochbeet, drei Schwestern', run(() => formDialog())],
       ['Jauche', GARD.jauche ? jaucheZeile(d) : 'Flüssiger Dünger aus Brennnesseln oder Beinwell', run(() => jaucheDialog())],
       ['Zonen im Garten', 'Was nah an der Tür liegen sollte und was weiter weg', run(() => zonenDialog())],

@@ -537,7 +537,7 @@ const HUM = [0, 1, 2].map(() => mkFlat(0.075, 0.068)), BFL = [0, 1, 2, 3].map(()
 let bflyKinds = [];
 const flowerY = (f) => f.b.h + Math.max(0.12, heightOf(f.look) * 0.8);
 const animInsects = (t, d, dd) => {
-  const ok = !st.roots && !inSnow() && WX.rain[dd] < 4, nh = ok && flowers.length && WX.tmax[dd] > 8 && d > seas('bieneVon') && d < seas('bieneBis') ? Math.min(3, 1 + Math.floor(flowers.length / 7)) : 0;
+  const ok = !st.roots && !inSnow() && WX.rain[dd] < 4, nh = (THAUS ? !st.roots && hummelBis(d) >= d && flowers.length : ok && flowers.length && WX.tmax[dd] > 8 && d > seas('bieneVon') && d < seas('bieneBis')) ? Math.min(3, 1 + Math.floor(flowers.length / 7)) : 0;
   HUM.forEach((m, i) => {
     if (i >= nh) { m.visible = false; return; }
     const per = 5200 + i * 610, k = Math.floor(t / per + i * 0.53), u = (t / per + i * 0.53) % 1;

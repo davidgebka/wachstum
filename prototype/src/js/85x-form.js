@@ -39,7 +39,7 @@ const formDialog = (b) => {
   (el) => el.querySelectorAll('[data-fo]').forEach((q) => { q.onclick = () => { const k = q.dataset.fo; zuDlg(); if (k === 'drei') { if (b) dreiLos(b); else dreiPlaceStart(); } else if (b) formLos(k, b); else formPlaceStart(k); }; }));
 };
 const formZeile = (b) => {
-  const k = b.form.k, a = formAlter(b, st.year); if (k !== 'huegel') return FORM[k].t;
+  const k = b.form.k, a = formAlter(b, st.year); if (k === 'rinne') return FORM[k].t + (naehrBis(b, today()) < today() ? ' <b>Die Nährlösung ist verbraucht.</b>' : ' Die Lösung reicht bis zum ' + fmt(Math.min(366, naehrBis(b, today()))) + '.'); if (k !== 'huegel') return FORM[k].t;
   return (a < 2 ? 'Der Kern verrottet und wärmt: ' + (a ? 'zweites' : 'erstes') + ' Jahr, gut für Kürbis, Tomaten und Kohl.' : a < 4 ? 'Im ' + (a + 1) + '. Jahr düngt der Kern noch ein wenig, jetzt passen Salat, Möhren und Kohlrabi.' : 'Der Kern ist fast verrottet, jetzt passen Bohnen, Erbsen und Kräuter.') + ' Der Hügel ist noch ' + Math.round(HUEGELH[Math.min(5, a)] * 100) + ' cm hoch' + (a < 5 ? ' und sackt weiter zusammen.' : ' und wird bald ein normales Beet.') + (formFrueh(b) ? ' Säen geht hier ' + (formFrueh(b) / 7 > 1 ? 'zwei Wochen' : 'eine Woche') + ' früher.' : '');
 };
 const formInfo = (b) => {

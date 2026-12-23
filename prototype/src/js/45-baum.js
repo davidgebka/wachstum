@@ -165,7 +165,7 @@ const treeYear = (t, o) => {
     // Baumscheibe: Gras unter dem Baum nimmt ihm Wasser. Freigehalten (gejätet, wirkt etwa 8 Wochen) oder gemulcht (die Saison)
     // verliert der Wurzelraum weniger; bei jungen Bäumen viel, bei alten wenig (Größenordnung aus Versuchen zur Baumstreifenpflege).
     const disc = discAt(ev, d), dk = disc ? (disc === 'mulchT' ? 0.25 : 0.15) * (0.3 + 0.7 * cl01(1 - (age - 1) / 6)) : 0;
-    if (age >= 0) { W += rain; const et = wx.et0[d] * sp.kc * leaf * 0.7 * (1 - dk); W = Math.max(0, W - et * Math.min(1, W / (0.5 * cap))); W = Math.min(W, cap); }
+    if (age >= 0) { W += rain; if (wx.drin) W = Math.max(W, 0.7 * cap); const et = wx.et0[d] * sp.kc * leaf * 0.7 * (1 - dk); W = Math.max(0, W - et * Math.min(1, W / (0.5 * cap))); W = Math.min(W, cap); }
     const wsd = Math.min(1, W / (0.35 * cap)); R.ws[d] = wsd;
     if (d >= bMain && d <= bMain + 120) { wsF += wsd; wsFn++; }
     // Fruchtansatz nach der Blüte, Junifruchtfall, Ausdünnen
@@ -254,15 +254,15 @@ const treeYear = (t, o) => {
 let TSIM = {}, tKey = '', treeVer = 0;
 const donorsOf = (y, wx, wxp) => {
   const out = [];
-  GARD.trees.forEach((t) => { const sp = OBST[t.art], ul = ulOf(t.art, t.ul); if (t.s.age + 1 < ul.ff - 0.5) return; const r = treeYear(t, { y, wx, wxp, ev: [], donors: [] });
+  GARD.trees.forEach((t) => { const sp = OBST[t.art], ul = ulOf(t.art, t.ul); if (t.s.age + 1 < ul.ff - 0.5) return; const r = treeYear(t, { y, wx: thBaumWx(t, wx, y), wxp: thBaumWx(t, wxp, y - 1), ev: [], donors: [] });
     t.s.G.forEach((g, i) => { if (g.L <= 0.3 || g.bud <= 0.05) return; const v = sortOf(t.art, g.v); out.push({ art: t.art, v: v.id, pl: v.pl, b: r.B[i], alive: r.grp[i].surv > 0.15, tr: t.id }); }); });
   return out;
 };
 const treesRun = (force) => {
-  const y = st.year, key = JSON.stringify([GARD.trees, TACTS.filter((e) => e.y >= y - 1), y, GARD.loc, GARD.hotel, GARD.nest, WX.real, WX.realTo, WX.fcTo, bieneDa(), GARD.trees.map(rindeOffen), wildArt() && wildArt().obst ? [GARD.zaun, dogOn(), wildAb()] : 0, waldSig()]);
+  const y = st.year, key = JSON.stringify([GARD.trees, TACTS.filter((e) => e.y >= y - 1), y, GARD.loc, GARD.hotel, GARD.nest, WX.real, WX.realTo, WX.fcTo, bieneDa(), GARD.trees.map(rindeOffen), wildArt() && wildArt().obst ? [GARD.zaun, dogOn(), wildAb()] : 0, waldSig(), thBaumSig()]);
   if (!force && key === tKey) return TSIM; tKey = key;
   const wxp = wxYear(y - 1, GARD.loc), donors = donorsOf(y, WX, wxp);
-  TSIM = {}; GARD.trees.forEach((t) => { TSIM[t.id] = treeYear(t, { y, wx: WX, wxp, ev: tactsOf(t.id, y), prevEv: tactsOf(t.id, y - 1), donors }); });
+  TSIM = {}; GARD.trees.forEach((t) => { TSIM[t.id] = treeYear(t, { y, wx: thBaumWx(t, WX, y), wxp: thBaumWx(t, wxp, y - 1), ev: tactsOf(t.id, y), prevEv: tactsOf(t.id, y - 1), donors }); });
   treeVer++; return TSIM;
 };
 // Krone an einem Tag: für Licht, Schatten und Bild

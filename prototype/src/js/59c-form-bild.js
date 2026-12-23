@@ -2,7 +2,8 @@
 // Oberfläche der Erde als Netz: Hügel und Schlüssellochbeet glatt, die Spirale mit einer Stufe je Feld. Lage wie eine PlaneGeometry (x, y = −z, z = Höhe).
 const formErdeGeo = (b) => {
   const a = formAlter(b, st.year), W = b.w, D = b.d, pos = [], uv = [], quad = (x0, x1, y0, y1, H) => { const p = [[x0, y0, H[0]], [x1, y0, H[1]], [x1, y1, H[2]], [x0, y0, H[0]], [x1, y1, H[2]], [x0, y1, H[3]]]; p.forEach((q) => { pos.push(...q); uv.push((q[0] + W / 2) / W, (q[1] + D / 2) / D); }); };
-  if (b.form.k === 'spirale') { const R = spiralRang(b.nx, b.nz); for (let j = 0; j < b.nz; j++) for (let i = 0; i < b.nx; i++) { const h = 0.6 * R[j * b.nx + i], x = -W / 2 + i * CELL, y = -D / 2 + j * CELL; quad(x, x + CELL, y, y + CELL, [h, h, h, h]); } } else {
+  if (b.form.k === 'rinne') for (let j = 0; j < b.nz; j++) { const y = -D / 2 + (j + 0.5) * CELL, g = CELL * 0.27; quad(-W / 2 + 0.03, W / 2 - 0.03, y - g, y + g, [RINNEH, RINNEH, RINNEH, RINNEH]); } // je Reihe eine schmale Rinne
+  else if (b.form.k === 'spirale') { const R = spiralRang(b.nx, b.nz); for (let j = 0; j < b.nz; j++) for (let i = 0; i < b.nx; i++) { const h = 0.6 * R[j * b.nx + i], x = -W / 2 + i * CELL, y = -D / 2 + j * CELL; quad(x, x + CELL, y, y + CELL, [h, h, h, h]); } } else {
     const n = 4, nx = b.nx * n, nz = b.nz * n, s = CELL / n, h = (x, y) => formDh(b, x, -y, a);
     for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const x = -W / 2 + i * s, y = -D / 2 + j * s; quad(x, x + s, y, y + s, [h(x, y), h(x + s, y), h(x + s, y + s), h(x, y + s)]); }
   }
@@ -23,6 +24,11 @@ const formRng = (s) => () => { s = (s * 16807) % 2147483647; return s / 21474836
 const formTeile = (b, hb) => {
   const G = new THREE.Group(), k = b.form.k, W = b.w / 2, D = b.d / 2, r = formRng(41 + b.nx * 7 + b.nz), F = formStein(), S = F.map(() => []), stein = (...q) => S[Math.floor(r() * F.length)].push(q), T = STYLE.topf;
   const mauer = (x0, z0, x1, z1, y0, y1, dick) => { const laengs = Math.abs(x1 - x0) > Math.abs(z1 - z0), len = Math.max(Math.abs(x1 - x0), Math.abs(z1 - z0)), rows = Math.max(1, Math.round((y1 - y0) / 0.13)), rh = (y1 - y0) / rows; for (let q = 0; q < rows; q++) { const n = Math.max(1, Math.round(len / 0.2)); for (let i = 0; i < n; i++) { const t = (i + 0.5) / n, l = len / n * (0.88 + 0.1 * r()); stein(x0 + (x1 - x0) * t, y0 + rh * (q + 0.5), z0 + (z1 - z0) * t, laengs ? l : dick * (0.9 + 0.2 * r()), rh * (0.86 + 0.12 * r()), laengs ? dick * (0.9 + 0.2 * r()) : l, (r() - 0.5) * 0.12); } } };
+  if (k === 'rinne') { // Gestell mit Rinnen, Schläuchen, Tank und Pumpe
+    const y = hb + RINNEH, P = [], R = [], Rl = []; for (let j = 0; j < b.nz; j++) { const z = D - (j + 0.5) * CELL, g = CELL * 0.29; [-1, 1].forEach((s) => P.push([0, y - 0.025, z + s * g, b.w - 0.02, 0.09, 0.018])); [-1, 1].forEach((s) => P.push([s * (W - 0.02), y - 0.025, z, 0.018, 0.09, 2 * g])); P.push([0, y - 0.065, z, b.w - 0.02, 0.012, 2 * g]); Rl.push([[-W - 0.05, y - 0.02, z], [-W + 0.03, y - 0.02, z], 0.012], [[W - 0.03, y - 0.04, z], [W + 0.05, y - 0.04, z], 0.012]); }
+    [-1, 1].forEach((s) => { const x = s * W * 0.82; [-1, 1].forEach((q) => R.push([[x, 0, q * D * 0.86], [x, y - 0.07, q * D * 0.86], 0.016])); R.push([[x, y - 0.085, -D * 0.92], [x, y - 0.085, D * 0.92], 0.014]); Rl.push([[s * (W + 0.05), s > 0 ? 0.28 : y - 0.02, -D * 0.8], [s * (W + 0.05), y - (s > 0 ? 0.04 : 0.02), D * 0.8], 0.013]); });
+    Rl.push([[W * 0.62, 0.12, 0], [-W - 0.05, 0.12, 0], 0.012], [[-W - 0.05, 0.12, 0], [-W - 0.05, y, 0], 0.012]); formQuader(G, P, T.papier); formRund(G, R, T.schiefer); formRund(G, Rl, T.meer); formQuader(G, [[W * 0.62, 0.15, 0, 0.42, 0.26, 0.34]], T.schieferblau); formQuader(G, [[W * 0.62, 0.3, 0, 0.12, 0.06, 0.1]], T.kohle); return G;
+  }
   if (k === 'spirale') {
     const R = spiralRang(b.nx, b.nz), h = (i, j) => (i < 0 || j < 0 || i >= b.nx || j >= b.nz ? -hb : 0.6 * R[j * b.nx + i]);
     for (let j = 0; j < b.nz; j++) for (let i = 0; i < b.nx; i++) { const o = h(i, j), x = -W + (i + 0.5) * CELL, z = D - (j + 0.5) * CELL, c = CELL / 2; [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([a, e]) => { const u = h(i + a, j + e); if (o - u < 0.05) return; const px = x + a * c, pz = z - e * c; mauer(a ? px : x - c, a ? z - c : pz, a ? px : x + c, a ? z + c : pz, Math.max(0, hb + u - 0.03), hb + o + 0.035, 0.07); }); }
@@ -46,7 +52,7 @@ const formBaustelle = (b, art, stufe) => {
 // Kleines Modell fürs Auswahlfenster
 const formModell = (k) => {
   const F = FORM[k], b = { nx: k === 'huegel' ? 7 : F.nx, nz: F.nz, form: { k, y: st.year } }; b.w = b.nx * CELL; b.d = b.nz * CELL; const hb = 0.1, G = formTeile(b, hb), e = new THREE.Mesh(formErdeGeo(b), lam(SZC.wurzelSeite)); e.rotation.x = -Math.PI / 2; e.position.y = hb; G.add(e);
-  const gr = [], r = formRng(5); for (let q = 0; q < (k === 'spirale' ? 16 : 18); q++) { const i = Math.floor(r() * b.nx), j = Math.floor(r() * b.nz), x = (i + 0.5) * CELL - b.w / 2, z = b.d / 2 - (j + 0.5) * CELL, y = hb + (k === 'spirale' ? 0.6 * spiralRang(b.nx, b.nz)[j * b.nx + i] : formDh(b, x, z, 0)); if (k === 'keyhole' && Math.hypot(x, z) < 0.3) continue; gr.push([x, y + 0.06, z, 0.13, 0.13, 0.13, r() * 3, 0.5]); }
+  const gr = [], r = formRng(5); for (let q = 0; q < (k === 'spirale' ? 16 : 18); q++) { const i = Math.floor(r() * b.nx), j = Math.floor(r() * b.nz), x = (i + 0.5) * CELL - b.w / 2, z = b.d / 2 - (j + 0.5) * CELL, y = hb + (k === 'rinne' ? RINNEH : k === 'spirale' ? 0.6 * spiralRang(b.nx, b.nz)[j * b.nx + i] : formDh(b, x, z, 0)); if (k === 'keyhole' && Math.hypot(x, z) < 0.3) continue; gr.push([x, y + 0.06, z, 0.13, 0.13, 0.13, r() * 3, 0.5]); }
   formQuader(G, gr, STYLE.topf.blattgruen); return G;
 };
 // Totholzhecke: zwei Reihen Pfähle, dazwischen Äste, nach oben dünner; Länge entlang x

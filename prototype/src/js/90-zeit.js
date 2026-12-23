@@ -40,7 +40,7 @@ $('#toToday').onclick = () => { if (st.year !== NOWY) return; st.day = TODAY; up
 const harvestByK = (list, d0, d1) => { const o = {}; list.forEach((c) => c.plan.forEach((p, pi) => { const y = YLD[p.k] || 0; if (!y) return; const g = y * c.yf[pi] * (harvFrac(p, d1) - harvFrac(p, d0)); if (g > 0.005) o[p.k] = (o[p.k] || 0) + g; })); if (list === cells) Object.entries(fruitByK(d0, d1)).forEach(([k, v]) => { o[k] = (o[k] || 0) + v; }); return o; };
 const awayReport = (d0, d1, got) => {
   d0 = Math.max(NSTART, Math.floor(d0)); d1 = Math.floor(d1);
-  if (d1 <= d0) return mj('<h2 id="awayT">Winterpause</h2><div class="note">Im Winter ruht der Garten. Die Simulation beginnt Mitte März.</div>');
+  if (d1 <= d0) return mj('<h2 id="awayT">Winterpause</h2><div class="note">Im Winter ruht der Garten. Weiter geht es am ' + fmt(NSTART) + '.</div>');
   const rows = [], row = (ic, col, t) => rows.push('<div class="row"><i style="background:' + col + '">' + ic + '</i><div>' + t + '</div></div>');
   let rain = 0, rd = 0, tmax = -99, dry = 0, run = 0;
   for (let q = d0 + 1; q <= d1; q++) { const r = WX.rain[dI(q)]; rain += r; if (r >= 1) { rd++; run = 0; } else dry = Math.max(dry, ++run); tmax = Math.max(tmax, WX.tmax[dI(q)]); }
@@ -66,7 +66,7 @@ const awayReport = (d0, d1, got) => {
 // Dann kommt der Bericht von selbst und geht auch von selbst wieder; wer „Rückblick“ tippt, schließt ihn selbst.
 const showAway = (d0, nb) => {
   const d1 = Math.floor(st.day); if (d1 - Math.floor(d0) < 1) return;
-  if (nb && nutzFuell(Math.floor(d0) + 1, d1) + hFuell(Math.floor(d0) + 1, d1)) { runSim(); refresh(true); }
+  if (nb && nutzFuell(Math.floor(d0) + 1, d1) + hFuell(Math.floor(d0) + 1, d1) + thFuell(Math.floor(d0) + 1, d1)) { runSim(); refresh(true); }
   karte(awayReport(d0, d1, nb && isCozy() ? nbPick(Math.floor(d0), d1) : null), null, () => { st.seen = Math.floor(st.day); save(); }, nb ? 45000 : 0);
 };
 $('#doAway').onclick = () => { if (st.seen > st.day) st.seen = Math.max(NSTART, Math.floor(st.day) - 7); showAway(Math.min(st.seen, Math.floor(st.day) - 7)); };
