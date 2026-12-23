@@ -20,8 +20,9 @@ const sanUnkraut = (g) => {
   g.unkraut = Object.assign({ y: Math.round(fin(u.y, 2000, 2200, Y0)), d: Math.round(fin(u.d, 1, 366, 1)) }, Object.keys(bank).length ? { bank } : {});
 };
 // ein Tag Wachstum: Wärme (ab 4 °C), Feuchte, Mulch, Boden, Schatten der Kultur (g = Bestand 0..1), Region
+const ukWarm = (b, d) => { const K = b && b._hk && b._hk.th ? b._hk : null; return K ? [K.tx[d], K.tn[d]] : [WX.tmax[d], WX.tmin[d]]; }; // im beheizten Glashaus zählt die Luft drinnen
 const ukTag = (u, b, d, W, g, mu) => {
-  const tm = (WX.tmax[d] + WX.tmin[d]) / 2; if (WX.tmin[d] < -4) return Math.max(UK.neu, u * 0.97);
+  const [tx, tn] = ukWarm(b, d), tm = (tx + tn) / 2; if (tn < -4) return Math.max(UK.neu, u * 0.97);
   const r = UK.rate * ((REG.unkraut || {}).stark || 1) * Math.min(1.2, Math.max(0, (tm - 4) / 16)) * Math.min(1, W / (0.4 * b.wc)) * (mu ? UK.mulch : 1) * (b.type === 'hoch' ? UK.hoch : 1) * ukBank(b);
   const K = (1 - UK.schatten * g) * (mu ? 0.3 : 1); return u > K ? u - 0.02 * (u - K) : u + r * u * (1 - u / K);
 };
@@ -33,8 +34,8 @@ const ukNamen = (d) => { const a = ukArten(Math.floor(d)).map((x) => x.n); retur
 // Junge Pflanzen im Beet? Dann drängt es: sie werden überwachsen
 const ukJung = (b, d) => b.cells.some((c) => { const p = phaseOf(c, d); return p && !isPerennial(p.k) && SS(p.a, p.m, d) < 0.5; });
 // Bei Kälte wächst kaum etwas, und der Bewuchs schützt den nackten Boden vor dem Auswaschen: Dann meldet sich keine Aufgabe (Wochenmittel unter 8 °C)
-const ukZeit = (d) => { let s = 0; const q = dI(d); for (let i = 0; i < 7; i++) { const e = Math.max(1, q - i); s += (WX.tmax[e] + WX.tmin[e]) / 14; } return s >= 8; };
-const ukTask = (b, d) => { const u = ukBeet(b, d); return ukZeit(d) && u > UK.aufgabe && !recent('weed', b, Math.floor(d), 3) ? { n: u > UK.dringend || ukJung(b, d), u } : null; };
+const ukZeit = (d, b) => { let s = 0; const q = dI(d); for (let i = 0; i < 7; i++) { const e = Math.max(1, q - i); const w = ukWarm(b, e); s += (w[0] + w[1]) / 14; } return s >= 8; };
+const ukTask = (b, d) => { const u = ukBeet(b, d); return ukZeit(d, b) && u > UK.aufgabe && !recent('weed', b, Math.floor(d), 3) ? { n: u > UK.dringend || ukJung(b, d), u } : null; };
 const ukSatz = (b, d) => {
   const u = ukBeet(b, d), bk = ukBank(b);
   return 'Bewuchs ' + pct(u) + ': ' + ukNamen(d) + '. ' + (grassMulchOn(b, d) ? 'Der Mulch hält das meiste klein. ' : 'Mulch würde das meiste davon abhalten. ') + (bk > 1.25 ? 'Im Boden liegen noch viele Samen vom letzten Jahr. ' : bk < 0.8 ? 'Weil du letztes Jahr fleißig warst, keimt hier weniger. ' : '');
