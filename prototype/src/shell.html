@@ -75,8 +75,8 @@ dialog#away{border:2px solid var(--frame);border-radius:18px;padding:0;max-width
 .grassPick button.best{border-color:var(--acc);border-width:2px}
 /* Bericht „Während du weg warst“: Karte neben dem Garten, sperrt nichts (nicht modal; Gesamtkonzept in F7) */
 dialog#away[open]{position:fixed;inset:auto auto 84px 16px;margin:0;z-index:25;width:min(380px,calc(100vw - 24px))}#away .in{max-height:min(62vh,520px)}#away .in>*{flex:none}
-@media (max-width:820px) and (max-aspect-ratio:5/4){dialog#away[open]{inset:64px 12px auto 12px;width:auto}#away .in{max-height:36vh}}
-#away .in{padding:20px 22px;display:flex;flex-direction:column;gap:12px;overflow:auto}
+@media (max-width:820px) and (max-aspect-ratio:5/4){dialog#away[open]{inset:112px 12px auto 12px;width:auto}#away .in{max-height:36vh}}
+#away,#away .in{outline:none}#away .in{border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:12px;overflow:auto}
 #away h2{font-size:21px;margin:0}
 #away .rows,#dlg .rows{display:flex;flex-direction:column;gap:8px}
 #away .row,#dlg .row{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4}
@@ -473,7 +473,7 @@ body.watch #czTools,body.watch #czKorb,body.watch #czVogel,body.watch #pausePill
 }
 @media (max-width:820px) and (max-aspect-ratio:5/4){
  #app{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
- aside{border-left:0;border-top:2px solid var(--frame);height:44vh;max-height:none;border-radius:18px 18px 0 0;margin-top:-18px;position:relative;z-index:3;box-shadow:0 -3px 0 var(--sh)}
+ aside{border-left:0;border-top:2px solid var(--frame);height:calc(44vh - 58px);max-height:none;border-radius:18px 18px 0 0;margin-top:-18px;position:relative;z-index:3;box-shadow:0 -3px 0 var(--sh)}
  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px 12px 0}
  .asHead{padding:0 12px 0}.pks{grid-template-columns:repeat(2,minmax(0,1fr))}
  #sheetTog{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:44px;padding:0;border:0;background:transparent;flex:none;touch-action:none;color:var(--mute);font-weight:800;font-size:13.5px}
@@ -707,9 +707,9 @@ body.watch .bedLbl.still{opacity:0}
 #stage.eve #schnell,#stage.eve #czTools,#stage.eve #bubble{display:none!important}
 @media (max-width:820px) and (max-aspect-ratio:5/4){#eveBtn{bottom:92px}}
 /* Karte offen: Meldungen decken sie nicht zu */
-body:has(#away[open]) #toast{bottom:84px}
+body:has(#away[open]) #toast:not(.oben){bottom:84px}
 /* Ort: Knopf unter dem Gartennamen, in jeder Stufe an derselben Stelle; öffnet die Weltkarte */
-#weltBtn{pointer-events:auto;margin-top:2px;height:40px;border-radius:20px;border:1.5px solid var(--frame);background:var(--panel);color:var(--ink);font-weight:800;font-size:17px;padding:0 12px 0 10px;display:inline-flex;align-items:center;gap:8px;box-shadow:2px 2px 0 var(--sh);max-width:min(420px,calc(100vw - 32px));white-space:nowrap;position:relative}
+#weltBtn{pointer-events:auto;height:44px;border-radius:22px;border:1.5px solid var(--frame);background:var(--panel);color:var(--ink);font-weight:800;font-size:17px;padding:0 12px 0 10px;display:inline-flex;align-items:center;gap:8px;box-shadow:2px 2px 0 var(--sh);max-width:min(420px,calc(100vw - 32px));white-space:nowrap;position:relative}
 #weltBtn svg{width:19px;height:19px;flex:none}#weltBtn span{overflow:hidden;text-overflow:ellipsis}#weltBtn .pf{width:14px;height:14px;opacity:.6}#weltBtn::after{content:"";position:absolute;inset:-4px 0}
 body:not(.imGarten) #weltBtn,body.guiding #weltBtn{display:none}body.imGarten #crumbs{display:none}body.imGarten #title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* Runde Knöpfe im Garten: alle in einer Form */

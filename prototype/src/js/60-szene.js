@@ -296,7 +296,7 @@ const drawSoil = (b, big) => {
   b.cells.forEach((c) => {
     const x = c.i * w, y = (b.nz - 1 - c.j) * w;
     let f = (c.i + c.j) % 2 ? GRD.soil[0] : GRD.soil[1];
-    if (c.mulch) f = (c.i + c.j) % 2 ? BEETK.mulchA : BEETK.mulchB;
+    if (c.mulch) f = BEETK.mulchA; // eine Farbe je Beet, kein Schachbrett: Felder trennt nur die feine Linie
     if (st.sun && sunHours) { const h = sunHours[c.k]; f = lerpC(BEETK.lichtDunkel, BEETK.lichtHell, cl01((h - 6) / 8)); }
     if (st.soil) f = nCol(nAt(c, st.day));
     if (st.water) f = wCol(wAt(c, st.day));

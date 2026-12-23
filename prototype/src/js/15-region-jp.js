@@ -175,7 +175,7 @@ REGDEF.jp = (S) => ({
       boots: ['waldgruen', 'ocker', 'holz', 'tinte', 'zinnober', 'indigo'],
     },
   },
-  ground: { soil: [TOPF.dunkelholz, TOPF.holz], path: TOPF.schiefer, lawn: { win: TOPF.schiefer, spr: TOPF.maigruen, sum: TOPF.blattgruen, dry: TOPF.maigruen, aut: TOPF.schiefer, side: TOPF.waldgruen } },
+  ground: { soil: [TOPF.dunkelholz, TOPF.dunkelholz], path: TOPF.schiefer, lawn: { win: TOPF.schiefer, spr: TOPF.maigruen, sum: TOPF.blattgruen, dry: TOPF.maigruen, aut: TOPF.schiefer, side: TOPF.waldgruen } },
   scene: {
     sky: [TOPF.schnee, TOPF.kohle], hemi: [TOPF.schnee, TOPF.schiefer], sun: TOPF.papier, hill: [TOPF.waldgruen, TOPF.kohle], haze: TOPF.schnee,
     hills: [
