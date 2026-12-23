@@ -90,8 +90,8 @@ Object.assign(STYLE.stile.klassisch, {
   // Haustiere: Fellfarben im Charaktermenü (16-haustiere.js), Hund und eigene Katze (67-hund.js, 67-haustiere.js)
   haustiere: {
     hundFell: { braun: ['#a8733f', '#7f5429', '#e9cfa6'], schwarz: ['#35302d', '#221e1c', '#8a7f78'], hell: ['#e8c993', '#c9a46a', '#f8ecd4'], gefleckt: ['#f3eee5', '#d6cdbf', '#ffffff', ['#5b4636', '#a8733f']],
-    // schwarz-weiß: schwarzes Fell, weißer Bauch, Schnauze und Pfoten (hell), weiße Flecken (4. Eintrag), Knopffarbe als Verlauf (5.)
-    schwarzweiss: ['#2b2725', '#1c1917', '#f6f3ec', ['#f6f3ec', '#f6f3ec'], 'linear-gradient(135deg,#2b2725 50%,#f6f3ec 50%)'] },
+    // schwarz-weiß wie Wolle: weißes Fell, schwarzer Kopf mit weißer Blesse (Stirnstreifen, 3. Eintrag = Fell hell), schwarzer Fleck über dem Rücken (4. Eintrag), Ohren und Beine dunkel, Knopffarbe als Verlauf (5.), Kopf (6.)
+    schwarzweiss: ['#f6f3ec', '#2b2725', '#f6f3ec', ['#f6f3ec', '#2b2725'], 'linear-gradient(135deg,#2b2725 50%,#f6f3ec 50%)', '#2b2725'] },
     katzeFell: { weiss: '#f2eee6', getigert: '#e3913f', grau: '#9a9fa6', schwarz: '#3b3735', dreifarbig: '#e9a85a' },
     katzeWeiss: { fur: '#f2eee6', dark: '#d6cfc2', light: '#ffffff', pink: '#ec9a92', eye: '#6b8a3a', ink: '#5a4a40', stripe: false },
     schildPanzer: { oliv: ['#8a8a4a', '#4f5230', '#c9b86a'], braun: ['#8c5f3c', '#54361f', '#d2a560'], dunkel: ['#54483a', '#2f2820', '#a88f5a'] }, schildHaut: '#a89a5e', schildHautDunkel: '#7d7142',
