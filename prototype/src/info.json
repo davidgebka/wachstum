@@ -1,14 +1,22 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.45",
+  "version": "0.45.1",
   "datum": "2026-12-23",
   "neu": [
-    "„Mithilfe“ macht jetzt Vorschläge: Die Figur steckt einen Platz ab und nennt den Grund. Du sagst „Ja“, „Später“ oder „Nein“, dann baut sie es oder lässt es bleiben.",
-    "Neue Vorhaben beim Zuschauen und in der Mithilfe: Wasserschale, Nistkasten, kleiner Teich, Hecke, Bienen, Hühner oder Laufenten und das neue Land. Teich oder Tiere gibt es höchstens einmal im Jahr.",
-    "Wer vom Zuschauen in eine andere Stufe wechselt, sieht, was sich im Garten geändert hat, und kann einzelne Dinge zurücknehmen.",
-    "Meldungen verdecken die Karten nicht mehr."
+    "„Figur anpassen“ zeigt die Figur wieder, auch wenn man es über das Menü öffnet.",
+    "Meldungen verschwinden nicht mehr hinter einem Fenster, das direkt aus einem anderen aufgeht."
   ],
   "frueher": [
+    {
+      "version": "0.45",
+      "datum": "2026-12-23",
+      "neu": [
+        "„Mithilfe“ macht jetzt Vorschläge: Die Figur steckt einen Platz ab und nennt den Grund. Du sagst „Ja“, „Später“ oder „Nein“, dann baut sie es oder lässt es bleiben.",
+        "Neue Vorhaben beim Zuschauen und in der Mithilfe: Wasserschale, Nistkasten, kleiner Teich, Hecke, Bienen, Hühner oder Laufenten und das neue Land. Teich oder Tiere gibt es höchstens einmal im Jahr.",
+        "Wer vom Zuschauen in eine andere Stufe wechselt, sieht, was sich im Garten geändert hat, und kann einzelne Dinge zurücknehmen.",
+        "Meldungen verdecken die Karten nicht mehr."
+      ]
+    },
     {
       "version": "0.44",
       "datum": "2026-12-23",

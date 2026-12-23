@@ -8,27 +8,30 @@ const dlgHead = (root) => {
   if (h.closest('.wkTop')) { root.insertAdjacentHTML('afterbegin', '<button class="dlgX" data-x="close" aria-label="Schließen" style="position:absolute;top:12px;right:12px;margin:0;z-index:5">×</button>'); return; }
   const w = document.createElement('div'); w.className = 'dlgHead'; h.before(w); w.append(h); w.insertAdjacentHTML('beforeend', x);
 };
-const modal = (html, bind, onClose) => { dlg.classList.remove('wide'); $('#dlgIn').innerHTML = html; dlgHead($('#dlgIn')); dlgClose = onClose || null; if (bind) bind($('#dlgIn')); if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; $('#dlgIn').scrollTop = 0; };
+// Das Signal „close“ kommt erst nach dem Schließen an. Öffnet sich gleich das nächste Fenster, wird das alte hier fertig aufgeräumt,
+// und das verspätete Signal gilt nicht mehr (sonst hielt es zum Beispiel die Vorschau der Figur an).
+const dlgZu = () => { const f = dlgClose; dlgClose = null; if (f) f(); };
+const modal = (html, bind, onClose) => { if (!dlg.open) dlgZu(); dlg.classList.remove('wide'); $('#dlgIn').innerHTML = html; dlgHead($('#dlgIn')); dlgClose = onClose || null; if (bind) bind($('#dlgIn')); if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; $('#dlgIn').scrollTop = 0; };
 dlg.addEventListener('click', (e) => { if (e.target === dlg || (e.target.closest && e.target.closest('[data-x="close"]'))) dlg.close(); });
 // Karte: meldet sich von selbst, steht neben dem Garten und sperrt nichts (docs/stil/meldungen.md).
 // ms: schließt sich nach dieser Zeit allein, außer jemand liest gerade darin (Maus darüber, angetippt oder mit Tab angesteuert)
 const karteEl = $('#away'); let karteClose = null, karteT = 0;
 const karteZu = () => karteEl.close();
 const karte = (html, bind, onClose, ms) => {
-  clearTimeout(karteT); if (karteEl.open) { const f = karteClose; karteClose = null; if (f) f(); }
+  clearTimeout(karteT); { const f = karteClose; karteClose = null; if (f) f(); }
   $('#awayIn').innerHTML = html; dlgHead($('#awayIn')); karteClose = onClose || null; if (bind) bind($('#awayIn')); if (!karteEl.open) karteEl.show(); $('#awayIn').scrollTop = 0; toastLage(); // eine Meldung, die schon steht, macht der Karte Platz
  
   if (ms) karteT = setTimeout(karteZu, ms);
 };
 ['pointerenter', 'pointerdown'].forEach((n) => karteEl.addEventListener(n, () => clearTimeout(karteT)));
 karteEl.addEventListener('keydown', () => clearTimeout(karteT));
-karteEl.addEventListener('close', () => { clearTimeout(karteT); const f = karteClose; karteClose = null; if (f) f(); });
+karteEl.addEventListener('close', () => { if (karteEl.open) return; clearTimeout(karteT); const f = karteClose; karteClose = null; if (f) f(); });
 karteEl.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-x="close"]')) karteZu(); });
 // Ein Tipp daneben schließt jede Karte, die nur informiert; mit einer Frage darin ([data-w]) bleibt sie, bis geantwortet ist
 addEventListener('pointerdown', (e) => { if (karteEl.open && !dlg.open && !karteEl.contains(e.target) && !karteEl.querySelector('[data-w]')) karteZu(); }, true);
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && karteEl.open && !dlg.open) karteZu(); });
-dlg.addEventListener('close', () => document.body.appendChild($('#toast'))); // Meldungen liegen sonst hinter dem Fenster
-dlg.addEventListener('close', () => { if (dlgClose) { const f = dlgClose; dlgClose = null; f(); } });
+dlg.addEventListener('close', () => { if (!dlg.open) document.body.appendChild($('#toast')); }); // Meldungen liegen sonst hinter dem Fenster
+dlg.addEventListener('close', () => { if (!dlg.open) dlgZu(); });
 // kleine Meldung: am Handy oben, sonst unten
 // Meldungen ohne Knopf warten kurz, wenn gerade eine andere zu lesen ist.
 // Eine Meldung mit Knopf („Rückgängig“ …) wird nicht überschrieben: was währenddessen kommt, wartet dahinter

@@ -44,5 +44,8 @@ test('Figur antippen öffnet das Objektmenü, „Aussehen ändern“ den Editor;
   await page.click('#dlg [data-x=close]');
   await menue(page, 'chrEdit');
   await expect(page.locator('#dlg .chrEd')).toBeVisible();
+  // Vom Menü aus geöffnet, muss die Vorschau die Figur zeigen und weiterlaufen (das späte „close“ des Menüs hielt sie an)
+  await expect.poll(() => page.evaluate(() => { const c = document.querySelector('#chrPrev'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 40) n++; return n; })).toBeGreaterThan(8000);
+  await expect(page.locator('#dlg')).toHaveClass(/wide/);
   expect(errors).toEqual([]);
 });
