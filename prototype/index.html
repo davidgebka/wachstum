@@ -23335,7 +23335,7 @@ const animSpass = (t) => {
 OBJX.push({ k: 'schneemann', mesh: () => (smG.visible ? smG : null), def: () => ({ t: 'Schneemann', i: 'Er bleibt stehen, bis der Schnee taut.', a: [['smweg', 'Wegräumen', true]] }), run: () => { objClose(); st.sm = null; save(); } });
 OBJRUN.kuehl = () => { CMD.spass('tonne'); };
 // Baden im heißen Topf geht das ganze Jahr, am schönsten bei Schnee
-WASSER.topf = () => { const T = topfOrt(); if (!T || topfGrad(today()) < 35) return null; return { x: T.x, z: T.z, ax: T.x + T.r + 0.35, az: T.z, y: 0.02, pose: 'stretch', bade: true, ms: 14000, tropf: 'spritz' }; };
+WASSER.topf = () => { const T = topfOrt(); if (!T || topfGrad(today()) < 35) return null; return { x: T.x, z: T.z, ax: T.x + T.r + 0.35, az: T.z, y: -0.38, pose: 'stretch', bade: true, ms: 14000, tropf: 'spritz' }; };
 WASSERSATZ.topf = 'gh_topf';
 // ---------- Klang: ruhige Hintergrundmusik, Tierstimmen und Arbeitsgeräusche, alles im Browser erzeugt ----------
 // Musik und Geräusche lassen sich getrennt schalten und regeln. Im Hintergrund-Tab ist alles still,
