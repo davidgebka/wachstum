@@ -140,10 +140,13 @@ const MOWR = 0.34;
 const mowLanes = () => {
   buildGrid(); const out = [], nx = GRID.nx, nz = GRID.nz, step = Math.max(1, Math.round(0.5 / GRID.s)), rows = [];
   for (let j = 0; j < nz; j += step) rows.push(j); if (rows[rows.length - 1] !== nz - 1) rows.push(nz - 1);
+  // Nur Bahnen, an denen noch etwas hoch steht: Wer mittendrin aufhört, macht dort weiter
+  const now = absDay(); let hoch = 0; for (let q = 0; q < MEAD.ok.length; q++) if (MEAD.ok[q]) hoch = Math.max(hoch, grassH(q, now));
+  const steht = (g) => { const [x, z] = gPos(g); let da = false; mAround(x, z, MOWR, (q) => { if (MEAD.ok[q] && grassH(q, now) > hoch * 0.45) da = true; }); return da; };
   let dir = 1;
   rows.forEach((j) => {
     const runs = []; let a = -1;
-    for (let i = 0; i <= nx; i++) { const f = i < nx && GRID.free[j * nx + i]; if (f && a < 0) a = i; if (!f && a >= 0) { if (i - a >= 2) runs.push([a, i - 1]); a = -1; } }
+    for (let i = 0; i <= nx; i++) { const f = i < nx && GRID.free[j * nx + i] && steht(j * nx + i); if (f && a < 0) a = i; if (!f && a >= 0) { if (i - a >= 2) runs.push([a, i - 1]); a = -1; } }
     if (!runs.length) return;
     (dir > 0 ? runs : runs.slice().reverse()).forEach(([u, v]) => { const p = gPos(j * nx + (dir > 0 ? u : v)), q = gPos(j * nx + (dir > 0 ? v : u)); out.push(p, q); });
     dir = -dir;

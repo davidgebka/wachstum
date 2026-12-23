@@ -103,6 +103,8 @@ const rastSat = (t) => {
   RAST.trace = { y: st.year, d: Math.floor(st.day), x: sp.tx, z: sp.tz, h: sp.ty, kit: RAST.kit };
   say(sayV('rast'), 3400); RAST.said = 1; RAST.birdsUntil = t + (RAST.until - t) + 14000;
 };
+// Wer ein Möbel bewegt, auf dem die Figur sitzt (oder zu dem sie geht), lässt sie vorher aufstehen
+const sitzFrei = (o) => { const s = o && RAST.on && RAST.spot && RAST.spot.seat; if (s && Math.hypot(s.x - o.x, s.z - o.z) < 1) rastEnd(performance.now()); };
 const rastEnd = (t, why) => {
   if (FIG.seat) { FIG.x = FIG.seat.ax; FIG.z = FIG.seat.az; FIG.seat = null; } // aufstehen: wieder vor das Möbel
   if (!RAST.on) return; RAST.on = false; RAST.next = t + 80000 + Math.random() * 60000;

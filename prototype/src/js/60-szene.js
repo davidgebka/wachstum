@@ -429,7 +429,9 @@ rebuildScene();
 // fw = verdeckt im Cozy-Modus Figur oder Katze (gleitet weich, nur halb: der Umriss bleibt zu sehen). Gezeigt wird das Kleinere.
 const FADEW = 0.4;
 const treeMats = (T) => [T.barkM, T.wsM, T.crownM, T.fruitM, T.lightM, T.blosM];
-const showFade = (o, mats) => { const f = Math.min(o.fade, o.fw == null ? 1 : o.fw); if (f === o.shown) return; o.shown = f; const tr = f < 1; mats.forEach((m) => { m.opacity = f; m.depthWrite = f > 0.5; if (m.transparent !== tr) { m.transparent = tr; m.needsUpdate = true; } }); };
+// Schnee auf einem durchscheinenden Dach: Er wird zuerst gezeichnet und merkt sich seine Fläche (Stencil), Ziegel und Wände lassen sie frei
+const schneeDeckt = (m, an) => { m.stencilWrite = an; m.stencilRef = 1; m.stencilFunc = m.userData.schnee ? THREE.AlwaysStencilFunc : THREE.NotEqualStencilFunc; m.stencilZPass = m.userData.schnee ? THREE.ReplaceStencilOp : THREE.KeepStencilOp; };
+const showFade = (o, mats) => { const f = Math.min(o.fade, o.fw == null ? 1 : o.fw); if (f === o.shown) return; o.shown = f; const tr = f < 1, sn = mats.some((m) => m.userData.schnee); mats.forEach((m) => { if (sn) schneeDeckt(m, tr); m.opacity = f; m.depthWrite = f > 0.5; if (m.transparent !== tr) { m.transparent = tr; m.needsUpdate = true; } }); };
 // Auswahl hervorheben: ist ein Beet, ein Baum oder ein Ding im Garten gewählt (oder zeigt man in der Aufgabenliste darauf),
 // wird alles andere etwas blasser. Ziel: { b: Beet-ID } | { bs: [Beet-IDs] } | { tr: Baum-ID } | { x: 'tonne' | 'heap' | 'heap2' | 'shed' }
 const SELDIM = 0.55;

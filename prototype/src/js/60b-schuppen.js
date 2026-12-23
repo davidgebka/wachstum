@@ -22,7 +22,7 @@ const regenkette = (T, W, tr, rinne) => {
   T.stab([kx, tr[1], zz], [kx, zy, zz], 0.007, FT.dunkelholz, 4); if (Tk.frei) T.rund(0.2, 0.17, 0.08, 10, FT.schiefer, kx, 0.04, zz);
 };
 // Schneelage auf einer Dachfläche: unsichtbar, bis Schnee liegt (schneeTick, 63-wetter.js)
-const dachSchnee = (G, M, L, B) => { const m = new THREE.Mesh(new THREE.BoxGeometry(L * 0.98, 0.07, B * 0.98), new THREE.MeshLambertMaterial({ color: FT.schnee })); m.applyMatrix4(M.clone().multiply(new THREE.Matrix4().makeTranslation(L / 2, 0.1, 0))); m.userData.own = 1; m.userData.schnee = 1; m.visible = false; G.add(m); };
+const dachSchnee = (G, M, L, B) => { const m = new THREE.Mesh(new THREE.BoxGeometry(L * 0.98, 0.07, B * 0.98), new THREE.MeshLambertMaterial({ color: FT.schnee })); m.applyMatrix4(M.clone().multiply(new THREE.Matrix4().makeTranslation(L / 2, 0.1, 0))); m.userData.own = 1; m.userData.schnee = 1; m.material.userData.schnee = 1; m.renderOrder = -1; m.visible = false; G.add(m); };
 // Veranda (Engawa) am Haus: Dielen auf Steinen, Pfosten, Vordach, Schiebetüren an der Hauswand, Schrank für das Werkzeug. Hinten (-z) steht das Haus.
 const engawaBuild = (G, kit, S) => {
   const W = S.w, D = S.d, T = bauTeile(G), solar = [], hx = (c) => (typeof c === 'number' ? '#' + c.toString(16).padStart(6, '0') : c), pY = 0.32, fz = D / 2, yE = S.h, yW = yE + 0.42;
@@ -110,7 +110,7 @@ const shedBuild = (G, kit, fein) => {
     if (rust) { T.kasten(tb + 0.5, 0.2, 0.09, FT.sand, tx, th + 0.12, zt - 0.01); for (let q = 0; q * 0.29 < th; q++) [-1, 1].forEach((s) => T.kasten(q % 2 ? 0.24 : 0.16, 0.27, 0.07, q % 2 ? FT.sand : FT.sand + '|0.88', tx + s * (tb / 2 + (q % 2 ? 0.12 : 0.08)), q * 0.29 + 0.14, zt - 0.015)); T.kasten(tb + 0.3, 0.07, 0.42, FT.schiefer, tx, 0.035, fz + 0.2);
       [0.3, th - 0.32].forEach((y) => (dop ? [-1, 1] : [-1]).forEach((s) => T.kasten(tb * (dop ? 0.36 : 0.72), 0.045, 0.02, FT.kohle, tx + s * tb * (dop ? 0.3 : 0.12), y, zt + 0.018))); // Beschläge
     } else { [-1, 1].forEach((s) => T.kasten(0.09, th + 0.03, 0.06, rahmen, tx + s * (tb / 2 + 0.045), tm, zt)); T.kasten(tb + 0.3, 0.11, 0.07, rahmen, tx, th + 0.07, zt);
-      (dop ? [-1, 1] : [0]).forEach((s) => { const b = dop ? tb / 2 : tb, m = tx + s * tb / 4; [0.28, th - 0.25].forEach((y) => T.kasten(b - 0.1, 0.1, 0.03, rahmen, m, y, zt + 0.02)); const dy = th - 0.63, L = Math.hypot(b - 0.18, dy); T.kasten(0.09, L, 0.028, rahmen, m, 0.02 + th / 2, zt + 0.02, 0, 0, (s < 0 ? 1 : -1) * Math.atan2(b - 0.18, dy)); }); }
+      (dop ? [-1, 1] : [0]).forEach((s) => { const b = dop ? tb / 2 : tb, m = tx + s * tb / 4; [0.28, th - 0.25].forEach((y) => T.kasten(b - 0.1, 0.1, 0.03, rahmen, m, y, zt + 0.02)); const dy = th - 0.63, L = Math.hypot(b - 0.18, dy); T.kasten(0.09, L, 0.028, rahmen, m, 0.02 + th / 2, zt + 0.02, 0, 0, (s > 0 ? 1 : -1) * Math.atan2(b - 0.18, dy)); }); /* Druckstrebe: unten am Scharnier, oben zur Öffnung */ }
     if (dop) T.kasten(0.02, th - 0.03, 0.05, tuer + '|0.6', tx, tm, zt); T.rund(0.028, 0.028, 0.05, 8, FT.kohle, tx + (dop ? 0.09 : tb * 0.38), th * 0.55, zt + 0.045, Math.PI / 2);
   }
   // ---- Fenster nach Osten, über dem Regenspeicher ----
@@ -153,11 +153,13 @@ const shedBuild = (G, kit, fein) => {
   T.fertig(); G.userData.top = top; G.userData.solar = solar;
   return { W, D, H: y0 + H, top };
 };
+let schneeLiegt = () => false; // ab 63-wetter.js
 const shedBody = new THREE.Group(); shedG.add(shedBody);
 const shedApply = () => {
   const k = kitOf(), r = shedBuild(shedBody, k); Object.assign(SHED, { w: r.W, d: r.D, h: r.H, top: r.top });
   if (amHaus()) potG.position.set(-r.W / 2 + 0.2, 0, r.D / 2 + 0.3); else potG.position.set(-r.W / 2 + 0.12, 0, r.D / 2 + (stilOf(k) === 'naya' ? 0.75 : 0.28));
   FADERS[3].mats = fadeMats(shedG); FADERS[3].fade = 1; FADERS[3].shown = null;
+  shedBody.children.forEach((m) => { if (m.userData.schnee) m.visible = schneeLiegt(); }); // neu gebaut mitten im Winter: Der Schnee liegt gleich wieder da
   return r;
 };
 // Befestigungspunkte (Sockel) im Koordinatensystem des Schuppens: Ursprung in der Mitte am Boden, x nach rechts, z zur Tür.

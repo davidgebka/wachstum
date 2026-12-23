@@ -6,6 +6,7 @@ const snowPos = new Float32Array(NDROP * 3), snowGeo = new THREE.BufferGeometry(
 const snowP = new THREE.Points(snowGeo, new THREE.PointsMaterial({ color: STYLE.c('flocke'), size: 4.4, sizeAttenuation: false, transparent: true, opacity: 0.96, depthWrite: false })); snowP.frustumCulled = false; snowP.visible = false; scene.add(snowP);
 const DROPS = []; { let s = 7; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; for (let q = 0; q < NDROP; q++) DROPS.push({ u: r(), v: r(), y: r() * 3, p: r() }); }
 const wxNow = { rain: 0, snow: 0, cover: 0, n: 0 };
+schneeLiegt = () => !st.roots && wxNow.cover > 0.12;
 // Schneedecke: Schnee fällt bei Höchstwerten unter 2 °C, taut ab 3 °C mit etwa 4 mm Wasser je Grad und Tag
 const snowCover = (d) => { let c = 0; for (let q = Math.max(1, d - 40); q <= d; q++) { const tx = WX.tmax[q]; if (tx < 2 && WX.rain[q] > 0.3) c += WX.rain[q]; else if (tx > 3) c = Math.max(0, c - 4 * (tx - 3)); } return Math.min(1, c / 12); };
 // Rasenfarbe: Frühjahr frisch, Hochsommer bei Trockenheit strohig, Herbst matt, Winter grau

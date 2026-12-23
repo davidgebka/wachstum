@@ -329,7 +329,8 @@ const treeTasks = (d) => {
     // Schnitt
     const sug = pruneSuggest(t, d).filter(([k]) => !cutOk(t, k, d));
     const winterCut = sp.cut === 'winter' && (d <= Math.min(seas('schnittWinterBis'), r.bb) || d >= seas('schnittWinterVon')), afterHarvest = sp.cut === 'ernte' && !cutOk(t, 'verj', d);
-    if (winterCut || afterHarvest) sug.filter(([k]) => k !== 'bind').slice(0, 2).forEach(([k, g, why]) => out.push({ a: d, e: d, b: -1, tr: t.id, act: 'T:cut:' + g + ':' + k, t: nm + ': ' + CUTK[k][0] + (g >= 0 ? ' (' + grpName(G[g], g) + ')' : '') + '. ' + why }));
+    if (winterCut || afterHarvest) { const arten = {}; sug.forEach(([k, g, why]) => { if (k !== 'bind') (arten[k] = arten[k] || []).push([g, why]); }); // je Schnittart eine Aufgabe, auch für mehrere Äste
+      Object.entries(arten).slice(0, 2).forEach(([k, L]) => out.push({ a: d, e: d, b: -1, tr: t.id, act: 'T:cut:' + L.map((q) => q[0]).join('+') + ':' + k, t: nm + ': ' + CUTK[k][0] + (L[0][0] >= 0 ? ' (' + L.map(([g]) => grpName(G[g], g)).join(', ') + ')' : '') + '. ' + L.map((q) => q[1]).join('. ') })); }
     if (d >= seas('wasserschossVon') && d <= seas('wasserschossBis') && sp.cut === 'winter') { const ws = G.reduce((a, g) => a + g.ws, 0); if (ws >= 2) out.push({ a: seas('wasserschossVon'), e: seas('wasserschossBis'), b: -1, tr: t.id, act: 'T:cut:-1:ws', t: nm + ': Wasserschosse ausreißen (Junischnitt), dann treiben sie kaum nach' }); }
     if (d >= seas('tippBindenVon') && d <= seas('tippBindenBis') && t.s.age < 8) { const st2 = sug.find(([k]) => k === 'bind'); if (st2) out.push({ a: seas('tippBindenVon'), e: seas('tippBindenBis'), b: -1, tr: t.id, act: 'T:cut:' + st2[1] + ':bind', t: nm + ': ' + grpName(G[st2[1]], st2[1]) + ' flacher binden, dann trägt er früher' }); }
     // Reiser und Veredeln

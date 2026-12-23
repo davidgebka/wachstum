@@ -141,6 +141,12 @@ const BRUNNENART = kat('BRUNNENART', {
     dkBox(g, 0.96, 0.06, 0.84, m2, 0, 1.22, 0);
   } }
 });
+// Bäumchen im Kübel im Lauf des Jahres: Laub nach Art und Klima, Früchte zur Zeit ihrer ersten Sorte
+const topfBaum = (art, d) => {
+  const sp = OBST[art], so = (OSORT[art] || [{ h: 240, hl: 20 }])[0], gruen = sp.leafCol || TOPF.waldgruen, im = !!sp.evergreen, h = jt(so.h, 'm'), ende = h + Math.min(30, so.hl || 20);
+  const laub = im || (d >= jt((sp.bloom || 120) - 15, 's') && d <= seas('baumLaubWeg')), herbst = !im && d > seas('laubHerbstVon');
+  return { laub, farbe: herbst ? OBSTK.laubHerbst1 : gruen, frucht: laub && d > h - 70 && d < ende, reif: d >= h - 12 };
+};
 const buildDekoMesh = (o) => {
   const v = dekoVar(o.k); if (!v) return null;
   const g = new THREE.Group(), m1 = dkMat(v.c), m2 = dkMat(v.c2 || v.c);
@@ -175,11 +181,12 @@ const buildDekoMesh = (o) => {
     if (o.tree && typeof OBST !== 'undefined' && OBST[o.tree]) {
       const sp = OBST[o.tree];
       dkCyl(g, 0.028, 0.04, 0.42, 7, dkMat(TOPF.holz), 0, 0.5, 0);
-      const leafCol = sp.leafCol || TOPF.waldgruen;
-      const cr = new THREE.Mesh(new THREE.IcosahedronGeometry(0.24, 0), dkMat(leafCol));
-      cr.position.set(0, 0.76, 0); cr.scale.set(1.0, 0.94, 1.0); cr.castShadow = true; g.add(cr);
-      const fc = sp.col || TOPF.ocker;
-      for (let i = 0; i < 4; i++) {
+      const B = topfBaum(o.tree, Math.floor(st.day));
+      if (!B.laub) [[0.2, 0.62, 0.5], [-0.16, 0.66, -0.45], [0.05, 0.72, 0.1]].forEach(([x, y, r]) => { const m = dkBox(g, 0.02, 0.3, 0.02, dkMat(TOPF.holz), x * 0.6, y, x * 0.4); m.rotation.z = -r; }); // kahl: nur die Zweige
+      const cr = new THREE.Mesh(new THREE.IcosahedronGeometry(0.24, 0), dkMat(B.farbe));
+      cr.visible = B.laub; cr.position.set(0, 0.76, 0); cr.scale.set(1.0, 0.94, 1.0); cr.castShadow = true; g.add(cr);
+      const fc = B.reif ? sp.col || TOPF.ocker : sp.unripe || sp.col;
+      if (B.frucht) for (let i = 0; i < 4; i++) {
         const a = i * 1.57 + 0.4;
         const fr = new THREE.Mesh(new THREE.IcosahedronGeometry(0.035, 0), dkMat(fc));
         fr.position.set(Math.cos(a) * 0.17, 0.74 + (i % 2) * 0.08, Math.sin(a) * 0.17); g.add(fr);
@@ -194,7 +201,7 @@ const buildDekoMesh = (o) => {
 };
 const updDeko = () => {
   const list = dekoList();
-  const key = JSON.stringify(list) + '|' + (typeof st !== 'undefined' ? st.roots : 0);
+  const key = JSON.stringify(list) + '|' + (typeof st !== 'undefined' ? st.roots : 0) + '|' + list.map((o) => (o.k === 'kuebel' && OBST[o.tree] ? Object.values(topfBaum(o.tree, Math.floor(st.day))).join() : '')).join('');
   if (key === dekoKey) return;
   dekoKey = key;
   dekoG.children.slice().forEach((c) => dekoG.remove(c));
