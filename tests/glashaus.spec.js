@@ -43,3 +43,11 @@ test('Hydroponik, Roboterarm und Brot werden fertig und zählen als Ziel', async
     E("CMD.trocknen('rugbraud'); st.day = 143; haltTick(); checkDaily(143)"); o.brot = E('st.glas.rugbraud'); o.ziele = E("Object.keys(st.goals)"); return o; });
   expect(r).toMatchObject({ rinne: 'rinne', arm: true, brot: 1 }); expect(r.ziele).toEqual(expect.arrayContaining(['gh_rinne', 'gh_arm', 'gh_brot']));
 });
+
+test('Nachts nie wärmer als am Tag; Ausbauten stehen dort, wo Wärme oder Licht fehlt; der Brotplatz bleibt frei', async () => {
+  const r = await rechner({ region: 'is' }).evaluate(() => { const E = window.__E, o = {};
+    o.nacht = E('(() => { let n = 0; for (let d = 1; d <= 366; d++) [[0, 0, 0], [3, 1, 1], [4, 0, 0]].forEach((w) => [false, true].forEach((k) => { const L = thLuft(WX, d, w, k); if (L[1] > L[0]) n++; })); return n; })()');
+    o.vor = E("thAusbau('stromkreis')"); E("CMD.build({ k: 'up', up: 'stromkreis', on: true, steps: UPS.stromkreis.steps })"); o.baut = E("thAusbau('stromkreis')"); const h = E('thStunden()'); E('buildFinish()'); o.mehr = E('thStunden()') - h; o.nach = E("thAusbau('stromkreis')");
+    o.brot = E("hofFest().some((q) => Math.abs(q[1] - brotOrt().x) < 0.01 && Math.abs(q[2] - brotOrt().z) < 0.01)"); return o; });
+  expect(r.nacht).toBe(0); expect(r.vor).toContain('data-ub="stromkreis"'); expect(r.baut).toContain('Wird gerade gebaut'); expect(r.mehr).toBe(24); expect(r.nach).toBe(''); expect(r.brot).toBe(true);
+});

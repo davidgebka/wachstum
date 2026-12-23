@@ -160,7 +160,7 @@ Grundlage sind der [Ablauf](regionen/ABLAUF.md), das [Regelwerk](regionen/REGELW
 
 ### Island (Etappe 7) ✅
 
-**Selbst gespielt (`v0.60`):** ein Durchgang am Handy und am Rechner, mit Weltkarte, Begrüßung, Ernte, Bauen, Topf und Dezember. Behoben: leere Leiste, verdeckte Begrüßung, Stromkarte mit Geräten, die es nicht gibt, Kapitel in falscher Reihenfolge.
+**Selbst gespielt (`v0.60`):** ein Durchgang am Handy und am Rechner, mit Weltkarte, Begrüßung, Ernte, Bauen, Topf und Dezember. Behoben: leere Leiste, verdeckte Begrüßung, Stromkarte mit Geräten, die es nicht gibt, Kapitel in falscher Reihenfolge. In einer zweiten Runde (Hydroponik, Arm, Hühner, Schafe, Brot, heißer Topf, kühles Haus, Mithilfe, Planen, zweites Jahr) kamen dazu: neues Bild von Glashaus und Hof, Polarlicht, Ausbauten im Wärme-Fenster, Ziele, die nie gezählt wurden.
 
 Glashaus in Hveragerði im Jahr 2030, mit heißem Wasser aus der Erde, rosa Lampen, Hummelkasten, Hydroponik, Roboterarm, heißem Topf im Hof und dem kühlen Haus als Erweiterung. Entscheidungen und Stand im [Dossier](regionen/island.txt), Zahlen in [modell.md](modell.md) („Glashaus“). Offen: Luftfeuchte und Schattieren (nur, wenn das Spiel davon besser wird), Quellen für die Schätzungen.
 

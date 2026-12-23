@@ -108,7 +108,7 @@ Kulturen mit Vorkultur merken sich, woher die Pflanze kommt (`hk`). Ohne Angabe,
 ### Glashaus (`29t-treibhaus.js`)
 Gilt nur für Regionen mit `gelaende.innen` und `treibhaus`, bisher Island.
 
-- **Wärme:** Heißes Wasser gibt es am Tag in ganzen Einheiten für Luft, Boden und heißen Topf. Eine Einheit Luft bringt 4 °C (geschätzt), Ventile halten höchstens 22 °C am Tag und 17 °C nachts, im kühlen Haus 15 und 9 °C. Frostfrei bleibt es immer, erfrieren kann nichts.
+- **Wärme:** Heißes Wasser gibt es am Tag in ganzen Einheiten für Luft, Boden und heißen Topf. Eine Einheit Luft bringt 4 °C (geschätzt), Ventile halten höchstens 22 °C am Tag und 17 °C nachts, im kühlen Haus 15 und 9 °C. Frostfrei bleibt es immer, erfrieren kann nichts. Die Nacht ist nie wärmer als der Tag.
 - **Licht:** Tageslicht unter Glas je Monat aus Sonnenstunden und Breite gerechnet, 65 % kommen durch (geschätzt). Eine Lampe bringt 0,72 mol je Stunde (200 µmol je m² und s). Bedarf 6 bis 20 mol je m² und Tag nach Lichtbedarf der Kultur (Größenordnung nach Michigan State University Extension, nur aus Suchtreffern). Lampen brennen nur, wenn Sonne fehlt.
 - **Wirkung:** Zu wenig Licht oder Wärme verlängert die Reife und kostet Ertrag, höchstens die Hälfte durch Licht und 40 % durch Kälte (geschätzt). Was am Jahresende steht, wächst im neuen Jahr weiter.
 - **Bestäuben:** Mit Hummelkasten zählt ein Tag 0,95, mit dem Pinsel 0,8 (hält 5 Tage), sonst 0,12. Ein Kasten hält 70 Tage (Ohio State und Manitoba: 8 bis 12 Wochen, nur Suchtreffer).

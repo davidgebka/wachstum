@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "0.60",
-    "generatedAt": "2026-12-23T21:45:19.161Z",
+    "generatedAt": "2026-12-23T22:18:09.252Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -1840,7 +1840,7 @@
       "_file": "prototype/src/js/15-region-sued.js"
     },
     "is": {
-      "n": "Island",
+      "n": "Südisland",
       "gardenName": "Gróðurhúsið",
       "loc0": "hveragerdi",
       "trees": [
@@ -2308,12 +2308,12 @@
       },
       "start": {
         "w": [
-          13,
-          15
+          12,
+          13.4
         ],
         "d": [
-          10.8,
-          11.6
+          10.4,
+          11
         ],
         "beete": [
           3,
@@ -2600,6 +2600,10 @@
           "#2b2422"
         ],
         "haze": "#e8ecee",
+        "polarlicht": [
+          255,
+          100
+        ],
         "hills": [
           {
             "d": "M0 176 L120 128 L180 142 L300 92 L390 134 L500 108 L640 150 L760 96 L860 138 L1000 110 L1000 300 L0 300 Z",
@@ -4376,13 +4380,45 @@
       "strom": "netz",
       "gelaende": {
         "innen": "haus",
+        "gruen": true,
         "hof": {
           "d": 3.2,
           "tuer": 2.2,
           "topf": 4.7,
-          "boden": "oliv"
+          "boden": "oliv",
+          "bluete": {
+            "c": "schieferblau",
+            "von": 158,
+            "bis": 205
+          }
         }
       },
+      "momente": [
+        [
+          40,
+          "Das Licht kommt zurück"
+        ],
+        [
+          113,
+          "Erster Sommertag"
+        ],
+        [
+          172,
+          "Mittsommer"
+        ],
+        [
+          225,
+          "Haupternte"
+        ],
+        [
+          283,
+          "Die Lampen gehen an"
+        ],
+        [
+          355,
+          "Kürzester Tag"
+        ]
+      ],
       "feste": [
         {
           "d": 22,
@@ -4984,13 +5020,48 @@
             "x": -5.4,
             "z": -3.3,
             "r": 0
+          },
+          {
+            "id": "dk_is3",
+            "k": "kuebel",
+            "x": 4.1,
+            "z": -4.6,
+            "r": 0
+          },
+          {
+            "id": "dk_is4",
+            "k": "kuebel",
+            "x": 6.2,
+            "z": -1,
+            "r": 0
+          },
+          {
+            "id": "dk_is5",
+            "k": "kuebel",
+            "x": -3.6,
+            "z": 2,
+            "r": 0
+          },
+          {
+            "id": "dk_is6",
+            "k": "regal",
+            "x": 3.6,
+            "z": 1.9,
+            "r": 2
+          },
+          {
+            "id": "dk_is7",
+            "k": "gelbebank",
+            "x": 0.4,
+            "z": 1.9,
+            "r": 2
           }
         ]
       },
       "_file": "prototype/src/js/15-region-is.js"
     },
     "jp": {
-      "n": "Japan",
+      "n": "Tōhoku",
       "gardenName": "東北の畑",
       "loc0": "komori",
       "trees": [
@@ -20437,7 +20508,7 @@
           "id": "g0",
           "label": "g0() Startgarten",
           "status": "ok",
-          "detail": "2 Bäume, 4 Beete, 2 Deko"
+          "detail": "2 Bäume, 4 Beete, 7 Deko"
         },
         {
           "id": "chrDef",
