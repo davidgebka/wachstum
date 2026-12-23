@@ -5,6 +5,7 @@
 //   licht:   [12 Monatswerte]                            Licht unter Glas ohne Lampen in mol je m² und Tag
 //   ausfall: true                                        seltener Stromausfall bei Wintersturm
 //   anbau:   { T: [[-60, 0.6], 200] }                    Pflanztage im Startgarten; [-60, 0.6]: seit 60 Tagen da und zu 60 % reif
+//   leuchten: true                                       warme Hängelampen unter dem Dach (nur Bild)
 //   rinne, arm, topf: true                               Hydroponik, Roboterarm, heißer Topf
 // Was eingestellt ist, steht als Eingriff in ACTS (thw Wärme, thl Lampe) und gilt, bis der nächste kommt, auch über den Jahreswechsel.
 // Alles regelt sich in den Grenzen selbst: Ventile halten höchstens Wunschtemperatur, Lampen brennen nur, wenn Sonne fehlt.

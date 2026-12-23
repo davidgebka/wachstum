@@ -14,8 +14,8 @@
 | **X** | [Erste Stunde](#etappe-x--erste-stunde-) (X1–X11): Einstieg für neue Spieler | ✅ 23.12. (`v0.53` bis `v0.56`) |
 | **Y** | [Offen für jede Region](#etappe-y--offen-für-jede-region) | ✅ 23.12. (`v0.57`) |
 | **Z** | [Aus dem Spieltest](#etappe-z--aus-dem-spieltest) (Z1–Z5) | ✅ 23.12. (`v0.58`) |
-| **7** | Island (Gewächshaus, 2030) | **läuft seit 23.12.**, Stand im [Dossier](regionen/island.txt) |
-| **8** | New York, Community Garden (1970er) | danach |
+| **7** | Island (Gewächshaus, 2030) | ✅ 23.12. (`v0.59`) |
+| **8** | New York, Community Garden (1970er) | als Nächstes |
 | **9** | Levante, Klostergarten (Mittelalter) | danach |
 | **10 ff.** | Kenia; in Klammern Kerala, Xochimilco, Aotearoa | später |
 
@@ -150,7 +150,7 @@ Grundlage sind der [Ablauf](regionen/ABLAUF.md), das [Regelwerk](regionen/REGELW
 
 | Reihenfolge | Region | Zeit | Spielgefühl und neue Technik |
 |---|---|---|---|
-| 7 | **Island**, Gróðurhús | 2030 | man spielt drinnen; Klima unter Dach, Erdwärme, Kunstlicht |
+| 7 | **Island**, Gróðurhús ✅ | 2030 | man spielt drinnen; Klima unter Dach, Erdwärme, Kunstlicht |
 | 8 | **New York**, Community Garden | 1970er | Brachfläche, Kisten, Hydrant |
 | 9 | **Levante**, syrisch-orthodoxer Klostergarten | Mittelalter | Mauern auf allen Seiten, Zisterne, Kräuter und Obst |
 | 10 ff. | **Kenia**, Shamba | offen | Trocken- und Regenzeit, Wassertanks, Sackgärten |
@@ -158,13 +158,8 @@ Grundlage sind der [Ablauf](regionen/ABLAUF.md), das [Regelwerk](regionen/REGELW
 | offen | **Xochimilco**, Chinampas | um 1500 | Inselbeete im Kanal, Schlammdüngung |
 | offen | **Aotearoa**, Māra Kai | um 1700 | Südhalbkugel, Steinmulch, Lagergrube, Mondkalender |
 
-### Island (Etappe 7)
-- **Klima unter Dach:** Temperatur aus Erdwärme und Lüften, Frost nur bei Ausfall, Luftfeuchte als eigener Wert.
-- **Licht:** im Winter Pflanzenlampen mit Strom, im Sommer schattieren.
-- **Kein Regen:** Gießen ist Pflicht, Wasser aus Hahn oder Regenrinne, Umlaufsystem. Bestäubung mit Hummelkasten oder von Hand.
-- **Draußen** Wetter, Schnee, Polarlicht und Mitternachtssonne durch Glas; das wirkt nur indirekt. Regen und Schnee kommen nie herein, man sieht sie auf den Scheiben (✅ 23.12., gilt für jeden Garten unter Glas).
-- **Pause:** Kaffee drinnen am Glashaustisch, noch zu recherchieren.
-- Im Dossier fehlen viele Anbaudaten, siehe `regionen/README.md`.
+### Island (Etappe 7) ✅
+Glashaus in Hveragerði im Jahr 2030, mit heißem Wasser aus der Erde, rosa Lampen, Hummelkasten, Hydroponik, Roboterarm, heißem Topf im Hof und dem kühlen Haus als Erweiterung. Entscheidungen und Stand im [Dossier](regionen/island.txt), Zahlen in [modell.md](modell.md) („Glashaus“). Offen: Luftfeuchte und Schattieren (nur, wenn das Spiel davon besser wird), Quellen für die Schätzungen.
 
 ### Vorher zu klären
 - **New York:** eigenes Klimapaket oder Szenario auf einer Brachfläche?

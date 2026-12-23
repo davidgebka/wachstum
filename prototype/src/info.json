@@ -1,17 +1,29 @@
 {
  "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
- "version": "0.58",
+ "version": "0.59",
  "datum": "2026-12-23",
  "neu": [
-  "Beete, Bäume und Schuppen lassen sich antippen und umsetzen. Gedreht wird schon in der Vorschau, und für ein neues Beet suchst du dir den Platz selbst aus.",
-  "Möbel stehen nach ihrem echten Umriss: Der Tisch passt vor die Bank, und nichts ragt mehr über den Rand oder ins Dach.",
-  "Figur anpassen: Bart aus Teilen, mehrere Accessoires zugleich, Badesachen, und der Reiter „Kopf“ zeigt den Kopf groß.",
-  "Im Schnee baut deine Figur einen Schneemann und verjagt wilde Gäste mit Schneebällen, die immer daneben landen.",
-  "An heißen Tagen duscht sie, badet im Bach oder kühlt sich am Regenspeicher ab. Der Hund geht auch in den Bach.",
-  "Mähen macht dort weiter, wo es aufgehört hat, und der Schnee bleibt auf dem Dach liegen.",
-  "In „Planen“ wählt ein Tipp auf ein Merkmal auch die Pflanze, und ein Pfeil zeigt, wenn ein Fenster unten weitergeht."
+  "Neue Region Island: ein Glashaus in Hveragerði im Jahr 2030. Draußen ist es dunkel und kalt, drinnen wachsen Tomaten, Chili und eine Banane.",
+  "Heißes Wasser aus der Erde und Lampenstunden teilst du selbst ein. Was zu wenig bekommt, wächst langsamer, erfriert aber nicht.",
+  "Unter Glas bestäubt niemand von selbst: Stell einen Hummelkasten auf oder nimm den Pinsel.",
+  "Zum Selberbauen: Hydroponik-Rinne und ein Roboterarm, der an seinem Beet gießt, jätet und erntet.",
+  "Im Hof gibt es einen heißen Topf, Hühner, Schafe und Schneemänner, im Boden backt Roggenbrot. Regen und Schnee siehst du nur auf den Scheiben.",
+  "Festtage in Island: vom ersten Sommertag bis zu den Weihnachtsgesellen."
  ],
  "frueher": [
+  {
+   "version": "0.58",
+   "datum": "2026-12-23",
+   "neu": [
+    "Beete, Bäume und Schuppen lassen sich antippen und umsetzen. Gedreht wird schon in der Vorschau, und für ein neues Beet suchst du dir den Platz selbst aus.",
+    "Möbel stehen nach ihrem echten Umriss: Der Tisch passt vor die Bank, und nichts ragt mehr über den Rand oder ins Dach.",
+    "Figur anpassen: Bart aus Teilen, mehrere Accessoires zugleich, Badesachen, und der Reiter „Kopf“ zeigt den Kopf groß.",
+    "Im Schnee baut deine Figur einen Schneemann und verjagt wilde Gäste mit Schneebällen, die immer daneben landen.",
+    "An heißen Tagen duscht sie, badet im Bach oder kühlt sich am Regenspeicher ab. Der Hund geht auch in den Bach.",
+    "Mähen macht dort weiter, wo es aufgehört hat, und der Schnee bleibt auf dem Dach liegen.",
+    "In „Planen“ wählt ein Tipp auf ein Merkmal auch die Pflanze, und ein Pfeil zeigt, wenn ein Fenster unten weitergeht."
+   ]
+  },
   {
    "version": "0.57",
    "datum": "2026-12-23",
@@ -580,6 +592,6 @@
   }
  ],
  "geplant": [
-  "Neue Regionen, eine nach der anderen: Island mit Erdwärme-Gewächshaus, New York, Levante, Kenia, Kerala, Xochimilco (Chinampas) und Aotearoa (Māra Kai)."
+  "Neue Regionen, eine nach der anderen: New York, Levante, Kenia, Kerala, Xochimilco (Chinampas) und Aotearoa (Māra Kai)."
  ]
 }

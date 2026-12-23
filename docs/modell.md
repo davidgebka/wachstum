@@ -105,6 +105,20 @@ Kulturen mit Vorkultur merken sich, woher die Pflanze kommt (`hk`). Ohne Angabe,
 - **Jungpflanze:** kommt sofort ins Beet, ohne Fensterbank. Aus dem Gewächshaus ist sie Sonne und Wind nicht gewöhnt (belegt). Im Spiel kostet das 4 % Ertrag, und Schnecken schaden 15 % mehr (geschätzt).
 - **Veredelt** (Tomate, Paprika, Aubergine, Gurke, Melone): 12 % mehr Ertrag, 60 % der Fruchtfolge-Einbuße fallen weg, dafür 12 % mehr Nährstoffe und 5 % mehr Wasser. Eine Auswertung von 159 Arbeiten zu Tomaten fand im Mittel 37 % mehr Ertrag, in 65 % der Fälle aber keinen gesicherten Unterschied. Deshalb rechnet das Spiel vorsichtig; die Zahlen sind geschätzt.
 
+### Glashaus (`29t-treibhaus.js`)
+Gilt nur für Regionen mit `gelaende.innen` und `treibhaus`, bisher Island.
+
+- **Wärme:** Heißes Wasser gibt es am Tag in ganzen Einheiten für Luft, Boden und heißen Topf. Eine Einheit Luft bringt 4 °C (geschätzt), Ventile halten höchstens 22 °C am Tag und 17 °C nachts, im kühlen Haus 15 und 9 °C. Frostfrei bleibt es immer, erfrieren kann nichts.
+- **Licht:** Tageslicht unter Glas je Monat aus Sonnenstunden und Breite gerechnet, 65 % kommen durch (geschätzt). Eine Lampe bringt 0,72 mol je Stunde (200 µmol je m² und s). Bedarf 6 bis 20 mol je m² und Tag nach Lichtbedarf der Kultur (Größenordnung nach Michigan State University Extension, nur aus Suchtreffern). Lampen brennen nur, wenn Sonne fehlt.
+- **Wirkung:** Zu wenig Licht oder Wärme verlängert die Reife und kostet Ertrag, höchstens die Hälfte durch Licht und 40 % durch Kälte (geschätzt). Was am Jahresende steht, wächst im neuen Jahr weiter.
+- **Bestäuben:** Mit Hummelkasten zählt ein Tag 0,95, mit dem Pinsel 0,8 (hält 5 Tage), sonst 0,12. Ein Kasten hält 70 Tage (Ohio State und Manitoba: 8 bis 12 Wochen, nur Suchtreffer).
+- **Hydroponik:** wächst 1,3-mal so schnell (geschätzt), Nährlösung reicht 14 Tage. Ohne Strom verliert die Rinne am Tag 40 % ihres Wassers.
+- **Roboterarm:** gießt, jätet und erntet an einem Beet und braucht dafür 2 Lampenstunden am Tag (Spielregel).
+- **Stromausfall:** einzelne Sturmtage im Winterhalbjahr, zwei Tage vorher angesagt (Spielregel).
+- **Solarstrom:** Monatswerte der drei Orte sind geschätzt (rund 770 bis 810 kWh je kWp und Jahr); PVGIS war am 23.12.2026 nicht erreichbar.
+- **Klima:** Normalwerte 1991–2020 für Reykjavík und Akureyri. Hveragerði hat keine eigene Reihe und bekommt die Werte von Reykjavík.
+- **Grenzen:** keine Luftfeuchte, kein CO₂, kein Schattieren. Schädlinge kommen wie im Freien.
+
 ## 3. Wetter
 
 - Neun Orte in Süddeutschland und Umgebung rechnen mit einer eigenen Jahreskurve, alle anderen mit Monatswerten 1991–2020 (`39-klima.js`, geprüft gegen `tests/klima-mittel.json`).

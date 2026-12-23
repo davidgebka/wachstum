@@ -1,5 +1,5 @@
 STECKBRIEF (23.12.2026)
-Kürzel: is. Stand: Phase 1 so weit wie möglich, Phase 2 fertig, Phase 3 (Mechanik) begonnen.
+Kürzel: is. Stand: spielbar seit v0.59 (23.12.2026). Offen: Quellen, die nur aus Suchtreffern stammen, und eine Klimareihe für Hveragerði.
 Idee: Draußen ist es dunkel, nass und windig, drinnen warm und grün. Man spielt in einem Glashaus am Rand von Hveragerði im Jahr 2030, geheizt mit heißem Wasser aus der Erde.
 Orte: Hveragerði (Start), dazu Reykjavík und Akureyri. Hveragerði bekommt ersatzweise die Normalwerte von Reykjavík, weil es keine eigene Reihe gibt (geschätzt).
 Grundriss: drei Entwürfe zur Wahl. A Glashaus am Wohnhaus, B kleines Haus unter Glas, C warmes und kühles Haus. Glas 11 bis 14 m breit und 8 m tief, davor ein Streifen Hof im Freien. Empfehlung A, das kühle Haus kommt als Erweiterung.
@@ -8,7 +8,7 @@ Eigene Mechanik: Wärme und Licht einteilen. Das heiße Wasser reicht im Winter 
 Folge bei Fehlern: Zu wenig Licht oder Wärme verlangsamt das Wachstum und kostet Ertrag, die Pflanzen sterben nicht gleich.
 Wetter: Regen und Schnee kommen nie herein, man sieht sie auf den Scheiben (gebaut am 23.12., glasTick). Entscheidung David 23.12.
 Entscheidungen (David, 23.12.2026; nicht genannte Fragen nach Empfehlung):
-1 Gemütliches 2030 mit wenigen Sensoren und einer Anzeige an der Wand. 2 Grundriss A, Glashaus am Wohnhaus. 3 Schmaler Hof im Freien mit Schneemann und heißem Topf, dort fallen Regen und Schnee. 4 Erweiterung: kühles Glashaus, Schritt für Schritt gebaut.
+1 Gemütliches 2030 mit wenigen Sensoren und einer Anzeige an der Wand. 2 Grundriss A, Glashaus am Wohnhaus; am 23.12. geändert: Das Haus ist weg, weil es nichts nützte (David), das Glashaus steht frei. Einen Rasen zum Mähen gibt es nicht, im Hof weiden Schafe. 3 Schmaler Hof im Freien mit Schneemann und heißem Topf, dort fallen Regen und Schnee. 4 Erweiterung: kühles Glashaus, Schritt für Schritt gebaut.
 5 Hauptsache: Wärme und Licht einteilen. 6 Fehler bremsen Wachstum und Ertrag, nichts erfriert gleich. 7 Seltener Stromausfall bei Sturm mit Vorwarnung. 8 Pflanzenlampen rosa-violett (David, abweichend). 9 Hummelkasten, der erneuert wird, sonst Bestäuben von Hand. 10 Rúgbrauð in heißer Erde als eigene Aufgabe.
 11 Neu: Chili, Steckrübe, Grünkohl, Wasabi, Rosen, Banane. 12 Haustier beim ersten Besuch: Katze am Heizungsrohr (David, abweichend). 13 Islandhühner und Schafe im Hof, Hummeln statt Bienen. 14 Blattläuse und Weiße Fliege, Nützlinge dagegen, ab und zu eine Maus.
 15 Heißer Topf auch bei Schnee und Polarlicht, Schneemann aus zwei Kugeln. 16 Langspil mit leichtem futuristischem Einschlag (David, abweichend). 17 Erster Sommertag, Mittsommer, Weihnachten mit Weihnachtskerlen und Weihnachtskatze. 18 Leises Klirren bei kleinen Beben, kein Ausbruch, kein Schaden.

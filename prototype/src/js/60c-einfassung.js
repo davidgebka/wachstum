@@ -435,7 +435,7 @@ const buildGelaende = () => {
 // Glasdach über dem ganzen Garten (gelaende.innen): Rahmen und First über den Beeten, die Scheiben fast unsichtbar, damit der Blick frei bleibt
 const RAUMH = 3.4;
 // Wetter auf dem Glas (nur Bild): Regen perlt und läuft in Bahnen herab, Schnee liegt an Traufe und Sprossen und lässt in der Mitte frei
-const GLASW = { regen: null, schnee: null }, glasNass = [], glasWeiss = [];
+const GLASW = { regen: null, schnee: null }, glasNass = [], glasWeiss = [], glasSch = []; // glasSch: Scheiben, abends warm von innen (85t3)
 const glasBild = (art) => {
   if (GLASW[art]) return GLASW[art]; const c = document.createElement('canvas'), N = 256; c.width = c.height = N; const g = c.getContext('2d'); let z = art === 'regen' ? 11 : 23; const R = () => { z = (z * 16807) % 2147483647; return z / 2147483647; };
   g.fillStyle = TOPF.schnee;
@@ -455,6 +455,8 @@ const raumBau = () => {
   const tx = H ? hofTuer() : 0, vorn = H ? [[-x, tx - 0.5], [tx + 0.5, x]] : [[-x, x]];
   T.kasten(2 * x + 0.16, 0.24, 0.16, TOPF.schiefer, 0, 0.12, z0); vorn.forEach(([a, e]) => T.kasten(e - a, 0.24, 0.16, TOPF.schiefer, (a + e) / 2, 0.12, z1)); [-x, x].forEach((a) => T.kasten(0.16, 0.24, tief, TOPF.schiefer, a, 0.12, zm));
   for (let i = 0; i <= n; i++) { const a = -x + 2 * x * i / n; [z0, z1].forEach((z) => { if (!(H && z === z1 && Math.abs(a - tx) < 0.5)) T.stab([a, 0, z], [a, RAUMH, z], 0.03, c); T.stab([a, RAUMH, z], [a, F, zm], 0.026, c); }); }
+  // Dachbinder (Zuggurt und Streben) und schmale Sprossen dazwischen
+  const sp = 3, hz = (z1 - z0) / 2; for (let i = 0; i <= n * sp; i++) { const a = -x + 2 * x * i / (n * sp); if (i % sp) [z0, z1].forEach((z) => { T.stab([a, RAUMH, z], [a, F, zm], 0.01, c, 4); if (z === z0) T.stab([a, 0.24, z], [a, RAUMH, z], 0.01, c, 4); }); else { T.stab([a, RAUMH, z0], [a, RAUMH, z1], 0.016, c, 4); T.stab([a, RAUMH, zm], [a, F, zm], 0.012, c, 4); [-1, 1].forEach((s) => T.stab([a, RAUMH, zm], [a, (RAUMH + F) / 2, zm + s * hz / 2], 0.012, c, 4)); } }
   [z0, z1].forEach((z) => T.stab([-x, RAUMH, z], [x, RAUMH, z], 0.035, c)); T.stab([-x, F, zm], [x, F, zm], 0.035, c);
   if (H) { // Tür offen nach draußen, davor eine Trittplatte
     [-0.5, 0.5].forEach((a) => T.stab([tx + a, 0, z1], [tx + a, 2.1, z1], 0.035, c)); T.stab([tx - 0.5, 2.1, z1], [tx + 0.5, 2.1, z1], 0.035, c); T.stab([tx + 0.5, 0.05, z1], [tx + 0.5, 0.05, z1 + 0.92], 0.022, c); T.stab([tx + 0.5, 2.05, z1], [tx + 0.5, 2.05, z1 + 0.92], 0.022, c); T.stab([tx + 0.5, 0.05, z1 + 0.92], [tx + 0.5, 2.05, z1 + 0.92], 0.026, c); T.stab([tx + 0.5, 1.05, z1], [tx + 0.5, 1.05, z1 + 0.92], 0.018, c); T.kasten(1.1, 0.05, 0.6, TOPF.schiefer, tx, 0.025, z1 + 0.42);
@@ -463,7 +465,7 @@ const raumBau = () => {
   if (THAUS && landDef() && landFertig() && landDef().seite === 'O') { const a = L.w / 2 - landDef().m, dz = 0.7; [[z0, zm - dz], [zm + dz, z1]].forEach(([p, q]) => { T.kasten(0.1, 0.2, q - p, TOPF.schiefer, a, 0.1, (p + q) / 2); T.stab([a, 0, p === z0 ? q : p], [a, RAUMH, p === z0 ? q : p], 0.03, c); }); T.stab([a, RAUMH, z0], [a, RAUMH, z1], 0.03, c); } // Wand zum kühlen Haus
   T.kasten(2 * x, 0.04, tief, TOPF.schiefer, 0, -0.024, zm); // Bodenplatte bis in die Ecken
   T.fertig();
-  const glas = () => new THREE.MeshBasicMaterial({ color: TOPF.papier, transparent: true, opacity: 0.07, depthWrite: false, side: THREE.DoubleSide }), sch = (w, h, px, py, pz, rx, ry) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), glas()); m.position.set(px, py, pz); m.rotation.set(rx, ry, 0); gelG.add(m); };
+  glasSch.length = 0; const glas = () => { const M = new THREE.MeshBasicMaterial({ color: TOPF.papier, transparent: true, opacity: 0.07, depthWrite: false, side: THREE.DoubleSide }); glasSch.push(M); return M; }, sch = (w, h, px, py, pz, rx, ry) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), glas()); m.position.set(px, py, pz); m.rotation.set(rx, ry, 0); gelG.add(m); };
   glasNass.length = glasWeiss.length = 0; // Dach: je Seite eine Fläche mit der Unterkante an der Traufe
   const lage = (art, w, h, setze) => { const T = glasBild(art), q = new THREE.PlaneGeometry(w, h), uv = q.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * w / (art === 'regen' ? 2.4 : h), uv.getY(i) * (art === 'regen' ? h / 2.4 : 1));
     const m = new THREE.Mesh(q, new THREE.MeshBasicMaterial({ map: T, transparent: true, opacity: 0.5, depthWrite: false, side: THREE.DoubleSide })); m.visible = false; m.renderOrder = 6; setze(m); gelG.add(m); (art === 'regen' ? glasNass : glasWeiss).push(m); };

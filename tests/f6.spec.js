@@ -7,7 +7,9 @@ const { REGIONEN, jeRegion } = require('./pruefregionen');
 for (const reg of REGIONEN) test('F6 Unkraut ' + reg + ': nie rückwirkend, kostet nur an gelebten Tagen, Jäten und Mulch helfen, ein sauberes Jahr zahlt sich aus', async () => {
   const r = await rechner({ region: reg }).evaluate(() => window.__api.tx((o) => {
     const sum = () => o.cells.reduce((a, c) => a + (c.yf || []).reduce((t, v) => t + v, 0), 0), mittel = (d) => o.BEDS.reduce((s, b) => s + o.ukBeet(b, d), 0) / o.BEDS.length, y = o.st.year, tag = Math.floor(o.st.day), out = {};
-    out.seit = [o.GARD.unkraut.y === y, o.GARD.unkraut.d === tag]; out.vorher = mittel(tag - 5); out.start = sum();
+    out.seit = [o.GARD.unkraut.y === y, o.GARD.unkraut.d === tag]; out.vorher = mittel(tag - 5);
+    // Vergleichswerte ganz ohne Unkraut am selben Tag: unter Glas hängt der Ertrag auch daran, bis wann bestäubt wurde
+    const ohne = (d) => { o.GARD.unkraut = { y, d: 999 }; o.st.day = d; o.runSim(); return sum(); }; out.start = ohne(80); out.ende = ohne(365);
     o.GARD.unkraut = { y, d: 80 }; o.st.day = 80; o.runSim(); out.vorschau = sum(); out.sichtbar = mittel(220); // die Vorschau zeigt den Bewuchs, rechnet ihn aber nicht als Verlust
     o.st.day = 365; o.runSim(); out.nie = sum(); out.wild = mittel(240); out.aufgabe = o.BEDS.filter((b) => o.ukTask(b, 240)).length;
     o.ukJahr(); out.bankWild = Math.max(...o.BEDS.map((b) => o.ukBank(b))); o.GARD.unkraut = { y, d: 80 };
@@ -17,7 +19,7 @@ for (const reg of REGIONEN) test('F6 Unkraut ' + reg + ': nie rückwirkend, kost
   }));
   expect(r.seit).toEqual([true, true]); expect(r.vorher).toBe(0);
   expect(r.vorschau).toBeCloseTo(r.start, 6); expect(r.sichtbar).toBeGreaterThan(0.2);
-  expect(r.nie).toBeLessThan(r.start * 0.95); expect(r.gejaetet).toBeGreaterThan(r.start * 0.95); expect(r.gejaetet).toBeGreaterThan(r.nie);
+  expect(r.nie).toBeLessThan(r.ende * 0.95); expect(r.gejaetet).toBeGreaterThan(r.ende * 0.95); expect(r.gejaetet).toBeGreaterThan(r.nie);
   expect(r.wild).toBeGreaterThan(0.35); expect(r.aufgabe).toBeGreaterThan(0); expect(r.sauber).toBeLessThan(r.wild * 0.7); expect(r.mulch).toBeLessThan(r.wild * 0.6);
   expect(r.bankSauber).toBeLessThan(1); expect(r.bankWild).toBeGreaterThan(r.bankSauber);
 });
@@ -90,7 +92,7 @@ test('F6 Strom: alte Gärten behalten ihr Verhalten (Japan ohne Module bleibt au
   expect(c.on).toBeUndefined(); expect(c.ups).toEqual({ bench: true, gefaelle: true }); expect([a.fest, b.fest, c.fest]).toEqual([true, true, true]);
 });
 
-for (const [region, seite] of jeRegion({ sued: ['O'], lig: ['N'], jp: ['O'] })) test('F6 Neues Land ' + region + ': erst im zweiten Jahr, vier Abschnitte Arbeit, danach größer und alles an seinem Platz', async () => {
+for (const [region, seite] of jeRegion({ sued: ['O'], lig: ['N'], jp: ['O'], is: ['O'] })) test('F6 Neues Land ' + region + ': erst im zweiten Jahr, vier Abschnitte Arbeit, danach größer und alles an seinem Platz', async () => {
   const r = await rechner({ region }).evaluate(() => window.__api.tx((o) => {
     const G = () => o.GARD, k = (x) => JSON.parse(JSON.stringify(x)), A = window.__api, s = window.__st, out = { vorher: o.landOffen(), gesperrt: A.cmd('land') };
     s.t0 = [s.year - 1, 100]; s.day = 150;

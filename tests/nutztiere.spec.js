@@ -61,8 +61,9 @@ test('Hühner anschaffen: Platz antippen, ziehen, bauen, einziehen, Runde machen
   await page.evaluate(() => window.__api.objOpen('nutz_huhn')); await page.click('#objMenu [data-o=nherde], [data-o=nherde]'); await page.fill('[data-nn="0"]', 'Mathilde'); await page.press('[data-nn="0"]', 'Tab');
   expect(await page.evaluate(() => window.__api.tx((o) => o.nutzVon('huhn').tiere[0].n))).toBe('Mathilde'); expect(err).toEqual([]);
 });
+const MITBIENEN = REGIONEN.filter((k) => k !== 'is'); // Island hält statt Bienen einen Hummelkasten
 test('Bienen: Honig nach Pflege und Region, Bestäubung, Schwarm wird zweites Volk, kein Volk stirbt', async () => {
-  for (const [region, von, bis] of jeRegion({ sued: [12, 40], lig: [15, 45], jp: [2, 10] })) {
+  for (const [region, von, bis] of jeRegion({ sued: [12, 40], lig: [15, 45], jp: [2, 10] }, MITBIENEN)) {
     const p = rechner(region === 'sued' ? {} : { region }); await p.evaluate(setzen, { k: 'biene', runde: 0 });
     const r = await p.evaluate(() => window.__api.tx((o) => { const faul = [o.nutzVorrat('honig'), Math.min(...o.sim().nutz.biene.V.slice(1))]; o.nutzFuell(1, 366); o.neuRechnen(); return [...faul, o.nutzVorrat('honig'), o.sim().nutz.biene.V[366]]; }));
     expect(r[0]).toBe(0); expect(r[1], region).toBeGreaterThan(1); expect(r[2], region).toBeGreaterThan(von); expect(r[2], region).toBeLessThan(bis);

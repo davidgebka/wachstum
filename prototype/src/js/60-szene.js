@@ -71,6 +71,8 @@ const buildGround = () => {
       // Rustikale flache Naturstein-Trittplatten mit Zwischenraum auf karger Erde
       const stones = (typeof REG !== 'undefined' && REG && REG.props && REG.props.wallStones) || [TOPF.schiefer, TOPF.schiefer, TOPF.schiefer, TOPF.schiefer];
       let q = Math.round(Math.abs(px * 97 + pz * 53)) + 17; const rr = () => { q = (q * 16807) % 2147483647; return q / 2147483647; };
+      const dielen = REG.props && REG.props.dielen; // Bohlenweg quer zur Laufrichtung (Glashaus)
+      if (dielen) { const quer = pw >= pd, l = quer ? pw : pd, nd = Math.max(2, Math.round(l / 0.2)); for (let i = 0; i < nd; i++) { const p = ((i + 0.5) / nd - 0.5) * l, b = l / nd - 0.018, m = new THREE.Mesh(new THREE.BoxGeometry(quer ? b : pw, 0.03, quer ? pd : b), lam(dielen[Math.floor(rr() * dielen.length)])); m.position.set(px + (quer ? p : 0), 0.015, pz + (quer ? 0 : p)); m.receiveShadow = true; groundG.add(m); } return; }
       const horiz = pw >= pd, step = horiz ? 0.56 : 0.44, n = Math.max(2, Math.floor((horiz ? pw : pd) / step));
       for (let i = 0; i < n; i++) {
         const t = (i + 0.5) / n - 0.5, sw = horiz ? step * (0.72 + rr() * 0.14) : pw * (0.68 + rr() * 0.18), sd = horiz ? pd * (0.68 + rr() * 0.18) : step * (0.72 + rr() * 0.14);
@@ -373,7 +375,7 @@ const buildCellMeshes = () => {
     STYLE.brett(c.spr, { art: 'sprite', schatten: true, alt: c.topm, fest: true }); STYLE.brett(c.topm); // Bildtafeln im Licht (nur papier)
     c.blob = new THREE.Mesh(unitPlane, new THREE.MeshBasicMaterial({ map: blobT, transparent: true, depthWrite: false }));
     c.blob.rotation.x = -Math.PI / 2; c.blob.position.set(c.x + 0.02, y + 0.002, c.z + 0.02); plantG.add(c.blob);
-    c.stake = new THREE.Mesh(stakeGeo, stakeM); c.stake.position.set(c.x - 0.06, y + 0.75, c.z + 0.04); c.stake.visible = false; plantG.add(c.stake);
+    c.stake = new THREE.Mesh(stakeGeo, stakeM); c.stake.position.set(c.x - 0.06, y + 0.75, c.z + 0.04); c.stake.visible = false; plantG.add(c.stake); if (THAUS && c.b.huelle && c.b.huelle.raum) { c.stake.scale.set(0.35, 1.15, 0.35); c.stake.position.y = y + 0.86; } // Schnur statt Stab
     c.shadow = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: SZC.schattenZelle, transparent: true, opacity: 0.2, depthWrite: false }));
     c.shadow.visible = false; plantG.add(c.shadow);
   });

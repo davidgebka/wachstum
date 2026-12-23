@@ -142,6 +142,8 @@ STYLE.nachAn = function (R, nc) {
 STYLE.nachTick = function (hemi, sunL, ref) {
   const U = this.nachU; if (!U) return;
   U.uSonne.value.copy(sunL.position).normalize(); U.uBrettOff.value.copy(U.uSonne.value).multiplyScalar(0.12).y += 0.05;
+  // Steht die Sonne auch mittags tief (Winter im hohen Norden), gilt der flache Boden trotzdem als beleuchtet, sonst läge der ganze Garten im Schatten
+  if (typeof st !== 'undefined' && st.day) { const h = Math.sin(sunAt(st.day, mittag()).el); U.uUeberSch.value = Math.min(this.nachSch0 == null ? (this.nachSch0 = U.uUeberSch.value) : this.nachSch0, Math.max(0.01, 0.6 * h)); }
   const rain = typeof wxNow !== 'undefined' ? (wxNow.aus.rain || 0) : 0;
   const snow = typeof wxNow !== 'undefined' ? (wxNow.aus.snow || 0) : 0;
   U.uWetterSh.value = Math.max(0.15, 1 - rain * 0.78 - snow * 0.35);

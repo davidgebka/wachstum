@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.58",
-    "generatedAt": "2026-12-23T20:57:20.448Z",
+    "version": "0.59",
+    "generatedAt": "2026-12-23T21:11:37.888Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -2325,7 +2325,7 @@
         ],
         "abstand": 0.6,
         "weg": 0.7,
-        "suedfrei": false
+        "suedfrei": true
       },
       "nutz": {
         "huhn": {
@@ -2363,7 +2363,7 @@
             "Krumma",
             "Sóley"
           ],
-          "leg": 0.85
+          "leg": 0.95
         },
         "schaf": {
           "rasse": "Isländische Schafe",
@@ -2502,7 +2502,7 @@
         "tap": true
       },
       "view": {
-        "az": 145
+        "az": 135
       },
       "edge": {
         "S": "lavawall"
@@ -2625,6 +2625,11 @@
         ]
       },
       "props": {
+        "dielen": [
+          "#8c5432",
+          "#d9ccb0",
+          "#8c5432"
+        ],
         "wallStones": [
           "#d9ccb0",
           "#d9ccb0",
@@ -4241,6 +4246,7 @@
       "ownLook": true,
       "startTag": 3,
       "treibhaus": {
+        "leuchten": true,
         "waerme": {
           "einheiten": 6,
           "start": [
@@ -4267,6 +4273,85 @@
           1,
           0
         ],
+        "anbau": {
+          "T": [
+            [
+              -75,
+              0.7
+            ],
+            170
+          ],
+          "b": [
+            [
+              -25,
+              0.4
+            ],
+            100,
+            230
+          ],
+          "S": [
+            [
+              -30,
+              0.5
+            ],
+            60,
+            135,
+            215,
+            300
+          ],
+          "J": [
+            [
+              -60,
+              0.7
+            ],
+            160
+          ],
+          "D": [
+            [
+              -15,
+              0.4
+            ],
+            45,
+            100,
+            170,
+            240,
+            305
+          ],
+          "P": [
+            [
+              -40,
+              0.4
+            ],
+            150
+          ],
+          "ó": [
+            [
+              -70,
+              0.8
+            ],
+            130
+          ],
+          "á": [
+            [
+              -80,
+              0.8
+            ],
+            190
+          ],
+          "C": [
+            [
+              -50,
+              0.5
+            ],
+            140
+          ],
+          "é": [
+            [
+              -90,
+              0.7
+            ]
+          ]
+        },
         "ausfall": true,
         "rinne": true,
         "arm": true,
@@ -4276,18 +4361,19 @@
         "rasen": "Drinnen liegen Beete und Wege. Das Gras im Hof halten die Schafe kurz.",
         "hecken": "Hier wächst alles unter Glas, eine Hecke braucht es nicht.",
         "igel": "In Island gibt es keine Igel.",
-        "huette": "Das Werkzeug liegt in der Kiste neben der Haustür."
+        "huette": "Das Werkzeug liegt in der Kiste im Glashaus."
       },
       "schneemann": {
         "kugeln": 2
       },
-      "strom": "netz",
-      "house": {
-        "bild": "wellblech",
-        "seite": "W",
-        "w": 3.9,
-        "d": 1.8
+      "seas": {
+        "eisVon": 0,
+        "eisBis": 0,
+        "winterEnde": 92,
+        "fruehlingEnde": 152,
+        "sommerEnde": 243
       },
+      "strom": "netz",
       "gelaende": {
         "innen": "haus",
         "hof": {
@@ -4297,6 +4383,44 @@
           "boden": "oliv"
         }
       },
+      "feste": [
+        {
+          "d": 22,
+          "n": "Þorrablót",
+          "t": "Ende Januar beginnt der alte Wintermonat Þorri. Man isst zusammen, was der Herbst haltbar gemacht hat.",
+          "say": "Er til rúgbrauð?"
+        },
+        {
+          "d": 113,
+          "n": "Erster Sommertag",
+          "t": "Sumardagurinn fyrsti ist ein Feiertag, auch wenn noch Schnee liegt.",
+          "say": "Gleðilegt sumar!"
+        },
+        {
+          "d": 168,
+          "n": "Nationalfeiertag",
+          "t": "Am 17. Juni ziehen alle mit Fähnchen durch die Straßen.",
+          "say": "Gleðilega þjóðhátíð!"
+        },
+        {
+          "d": 175,
+          "n": "Mittsommer (Jónsmessa)",
+          "t": "Heute Nacht wird es gar nicht richtig dunkel. Früher wälzte man sich im Morgentau.",
+          "say": "Hver þarf að sofa í júní?"
+        },
+        {
+          "d": 346,
+          "n": "Der erste Weihnachtsgeselle",
+          "t": "Bis Heiligabend kommt jede Nacht einer der dreizehn jólasveinar aus den Bergen und stellt etwas an.",
+          "say": "Hver tók skyrið mitt?"
+        },
+        {
+          "d": 358,
+          "n": "Heiligabend",
+          "t": "Wer nichts Neues zum Anziehen bekommt, den holt die Weihnachtskatze (jólakötturinn).",
+          "say": "Gleðileg jól!"
+        }
+      ],
       "recipes": [
         [
           "tomatsupa",

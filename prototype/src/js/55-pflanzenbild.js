@@ -5,6 +5,7 @@ const OVER = PFLC.ueber;
 const lookOf = (c, d) => {
   const lk = lookOf0(c, d); if (!lk) return lk;
   if (c.vig) { const v = c.vig[dI(d)], f = 0.7 + 0.3 * Math.min(1, v); lk.sc *= f; lk.wx *= f; }
+  if (c.b._hk && c.b._hk.th && (lk.k === 'T' || lk.k === 'U' || istKletter(lk.k))) lk.sc *= 1 + 0.35 * Math.min(1, lk.sc); // im beheizten Glashaus an Schnüren bis unter die Lampen geleitet
   if (lk.ov) return lk;
   const hv = c.hs ? c.hs[dI(d)] : 0;
   if (hv > 0.25) { lk.ov = BLIGHT; lk.key += 'h'; lk.droop = 0.92; }

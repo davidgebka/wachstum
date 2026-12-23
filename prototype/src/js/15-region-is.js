@@ -3,7 +3,7 @@
 // Roboterarm. Davor ein Hof im Freien mit heißem Topf, Hühnern und Schafen. Die Mechanik steht in 29t-, 85t2- und 85t3-treibhaus*.js.
 REGDEF.is = (S) => ({
   ...S, wip: false, ownLook: true, n: 'Island', gardenName: 'Gróðurhúsið', loc0: 'hveragerdi', startTag: 3,
-  treibhaus: { waerme: { einheiten: 6, start: [3, 1, 1] }, lampen: { stunden: 36, stufe: 2 }, licht: [1, 3, 8, 15, 21, 23, 21, 17, 10, 5, 1, 0],
+  treibhaus: { leuchten: true, waerme: { einheiten: 6, start: [3, 1, 1] }, lampen: { stunden: 36, stufe: 2 }, licht: [1, 3, 8, 15, 21, 23, 21, 17, 10, 5, 1, 0],
     anbau: { T: [[-75, 0.7], 170], b: [[-25, 0.4], 100, 230], S: [[-30, 0.5], 60, 135, 215, 300], J: [[-60, 0.7], 160], D: [[-15, 0.4], 45, 100, 170, 240, 305], P: [[-40, 0.4], 150], ó: [[-70, 0.8], 130], á: [[-80, 0.8], 190], C: [[-50, 0.5], 140], é: [[-90, 0.7]] }, ausfall: true, rinne: true, arm: true, topf: true },
   trees: ['banane', 'feige', 'zitrone', 'apfel'],
   crops: ['T', 'U', 'I', 'é', 'R', 'S', 'b', 'ó', 'á', 'P', 'C', 'ú', 'ö', 'D', 'N', 'F', 'K', 'E', 'A', 'V', 'Z', 'L', 'B', 'Y', 'W', 'e', 'X', 'J', 'c', 't', 'm', 'M', 'h', 'j', 'q'],
@@ -102,9 +102,9 @@ REGDEF.is = (S) => ({
     { k: 'bergfink', n: 'Bergfink (fjallafinka)', p: regMon([10, 11, 12, 1, 2, 3], 0.18, 0), wo: 'boden', fh: 1, pt: 3, wg: 1, t: 'Seltener Gast, den Herbststürme von Skandinavien herübertragen.' },
     { k: 'taube', n: 'Ringeltaube (hringdúfa)', p: regYr(0.14, 0.08), wo: 'boden', pt: 3, t: 'Brütet nur vereinzelt in alten Gärten im Süden.' }
   ],
-  start: { w: [13, 15], d: [10.8, 11.6], beete: [3, 4], baeume: [1, 2], abstand: 0.6, weg: 0.7, suedfrei: false },
+  start: { w: [13, 15], d: [10.8, 11.6], beete: [3, 4], baeume: [1, 2], abstand: 0.6, weg: 0.7, suedfrei: true },
   nutz: {
-    huhn: { rasse: 'Isländische Landhühner (landnámshænur)', t: 'Kamen im 9. Jahrhundert mit den Siedlern und blieben fast unverändert. Bunt, klug und auch im Winter gern draußen.', farben: [['bronze', 'ocker', 'schnee', 'tinte'], ['schnee', 'schiefer', 'sand'], ['kohle', 'bronze', 'tinte']], ei: 'schnee', stall: 'holz', zaun: 'draht', feind: 'ein Nerz', namen: ['Gulla', 'Rúna', 'Skella', 'Lóa', 'Fjóla', 'Dúlla', 'Krumma', 'Sóley'], leg: 0.85 },
+    huhn: { rasse: 'Isländische Landhühner (landnámshænur)', t: 'Kamen im 9. Jahrhundert mit den Siedlern und blieben fast unverändert. Bunt, klug und auch im Winter gern draußen.', farben: [['bronze', 'ocker', 'schnee', 'tinte'], ['schnee', 'schiefer', 'sand'], ['kohle', 'bronze', 'tinte']], ei: 'schnee', stall: 'holz', zaun: 'draht', feind: 'ein Nerz', namen: ['Gulla', 'Rúna', 'Skella', 'Lóa', 'Fjóla', 'Dúlla', 'Krumma', 'Sóley'], leg: 0.95 },
     schaf: { rasse: 'Isländische Schafe', t: 'Seit der Besiedlung nicht eingekreuzt. Die Wolle hat zwei Schichten: außen Regen abweisend, innen weich. Daraus wird der Lopapeysa.', horn: 1, zaun: 'weide', farben: [['schnee', 'sand'], ['schiefer', 'kohle'], ['dunkelholz', 'tinte']], namen: ['Frosti', 'Birta', 'Grána', 'Móra', 'Hvítur', 'Flekka'] },
     ziege: { rasse: 'Isländische Ziegen (geitur)', t: 'Eine der seltensten Rassen Europas, um 1960 gab es weniger als hundert. Unter dem langen Haar wächst feine Kaschmirwolle.', zaun: 'draht', milch: 0.8, farben: [['schnee', 'schiefer'], ['bronze', 'tinte'], ['kohle', 'schnee']], namen: ['Ronja', 'Aska', 'Stjarna', 'Blóma', 'Huppa', 'Casanova'] }
   },
@@ -114,7 +114,7 @@ REGDEF.is = (S) => ({
   },
   shedStyle: 'kiste',
   shed: { wall: ['holz'], roof: ['pult'], cover: ['holz'], door: ['einfach'], win: ['kein'], col: { wall: [TOPF.schnee], roof: [TOPF.zinnober], door: [TOPF.schieferblau], frame: [TOPF.schnee] }, kit: { wall: 'holz', roof: 'pult', cover: 'holz', door: 'einfach', win: 'kein', col: { wall: TOPF.schnee, roof: TOPF.zinnober, door: TOPF.schieferblau, frame: TOPF.schnee } } },
-  view: { az: 145 },
+  view: { az: 135 },
   edge: { S: 'lavawall' },
   gelaende: { innen: 'haus', hof: { d: 3.2, tuer: 2.2, topf: 4.7, boden: 'oliv' } },
   style: 'papier',
@@ -135,8 +135,16 @@ REGDEF.is = (S) => ({
       { d: 'M0 236 L90 226 L170 234 L280 220 L400 232 L540 222 L700 234 L840 220 L1000 230 L1000 300 L0 300 Z', fill: TOPF.kohle, eve: TOPF.tinte, win: TOPF.schiefer, rain: TOPF.kohle }
     ]
   },
-  props: { wallStones: [TOPF.sand, TOPF.sand, TOPF.schnee], barrel: TOPF.schieferblau, scareCoats: [TOPF.schieferblau, TOPF.zinnober, TOPF.schiefer], scareHats: [TOPF.ocker, TOPF.schiefer] },
+  props: { dielen: [TOPF.holz, TOPF.sand, TOPF.holz], wallStones: [TOPF.sand, TOPF.sand, TOPF.schnee], barrel: TOPF.schieferblau, scareCoats: [TOPF.schieferblau, TOPF.zinnober, TOPF.schiefer], scareHats: [TOPF.ocker, TOPF.schiefer] },
   era: '2030', well: 'heisswasser', werkzeug: 'leicht', scheuche: 'peysa',
+  feste: [
+    { d: 22, n: 'Þorrablót', t: 'Ende Januar beginnt der alte Wintermonat Þorri. Man isst zusammen, was der Herbst haltbar gemacht hat.', say: 'Er til rúgbrauð?' },
+    { d: 113, n: 'Erster Sommertag', t: 'Sumardagurinn fyrsti ist ein Feiertag, auch wenn noch Schnee liegt.', say: 'Gleðilegt sumar!' },
+    { d: 168, n: 'Nationalfeiertag', t: 'Am 17. Juni ziehen alle mit Fähnchen durch die Straßen.', say: 'Gleðilega þjóðhátíð!' },
+    { d: 175, n: 'Mittsommer (Jónsmessa)', t: 'Heute Nacht wird es gar nicht richtig dunkel. Früher wälzte man sich im Morgentau.', say: 'Hver þarf að sofa í júní?' },
+    { d: 346, n: 'Der erste Weihnachtsgeselle', t: 'Bis Heiligabend kommt jede Nacht einer der dreizehn jólasveinar aus den Bergen und stellt etwas an.', say: 'Hver tók skyrið mitt?' },
+    { d: 358, n: 'Heiligabend', t: 'Wer nichts Neues zum Anziehen bekommt, den holt die Weihnachtskatze (jólakötturinn).', say: 'Gleðileg jól!' }
+  ],
   frei: { n: 'Island', was: ['pattern:passe'] },
   deko: {
     plastikstuhl: { n: 'Klappstuhl', c: TOPF.schnee, c2: TOPF.schiefer },

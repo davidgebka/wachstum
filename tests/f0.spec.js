@@ -176,7 +176,7 @@ test('#29a Ligurien hat keinen Rasen, sondern eine Trockenwiese (F5): kein Mähe
   expect(errors).toEqual([]);
 });
 
-for (const [reg, az] of jeRegion({ sued: [225], lig: [135], jp: [135] })) {
+for (const [reg, az] of jeRegion({ sued: [225], lig: [135], jp: [135], is: [135] })) {
   test('#3 Startkamera mit freier Sicht auf den Garten: ' + reg, async ({ page }) => {
     await inRegion(page, reg);
     const errors = await open(page, { startgarten: true });

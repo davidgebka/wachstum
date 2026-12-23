@@ -143,7 +143,7 @@ test('R2-3.5 Apfelbaum mit Schorf: Karte sagt, was es ist, was heute geht und wa
   expect(errors).toEqual([]);
 });
 
-for (const [reg, wort, beet] of jeRegion({ lig: [/tesoro|dormito|fusa/, /^Beet „Basilikum & Tomaten“$/], jp: [/[\u3040-\u30ff]/, /^Beet „Rettich & Senfspinat“$/] }, EIGENE)) test('R2-6.3 Sprechblasen ohne Deutsch: eigene Katze, Aufgaben und Bau in ' + reg, async () => {
+for (const [reg, wort, beet] of jeRegion({ lig: [/tesoro|dormito|fusa/, /^Beet „Basilikum & Tomaten“$/], jp: [/[\u3040-\u30ff]/, /^Beet „Rettich & Senfspinat“$/], is: [/elskan|rörið|skinn/, /^Beet „Tomaten & Basilikum“$/] }, EIGENE)) test('R2-6.3 Sprechblasen ohne Deutsch: eigene Katze, Aufgaben und Bau in ' + reg, async () => {
   const page = rechner({ region: reg });
   const r = await page.evaluate(() => window.__api.tx((o) => ({
     katze: o.sayV('pet_own', 'Mia'), bau: ['build_go', 'build_wait', 'build_done'].map((k) => o.sayV(k)),

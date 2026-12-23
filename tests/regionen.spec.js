@@ -337,11 +337,12 @@ test('R7: Strom je Standort, zwölf Monatswerte über null, Ulm wie bisher', asy
     // eine Datenquelle: LOCS[k].pvm (40-simulation.js), für alle Standorte mit PVGIS, 15° nach Süden
     const PV = Object.fromEntries(Object.entries(o.LOCS).filter(([, l]) => l.pvm).map(([k, l]) => [k, l.pvm]));
     const sum = (k) => PV[k].reduce((a, v, m) => a + v * [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m], 0);
-    return { ulm: sum('ulm'), n: Object.keys(PV).length, all: Object.keys(PV).map(sum), jun: PV.ulm[5], dec: PV.ulm[11], cur: o.pvmOf()[5] };
+    return { nord: Object.keys(PV).filter((k) => o.LOCS[k].lat > 60).map(sum), ulm: sum('ulm'), n: Object.keys(PV).length, all: Object.keys(PV).filter((k) => o.LOCS[k].lat <= 60).map(sum), jun: PV.ulm[5], dec: PV.ulm[11], cur: o.pvmOf()[5] };
   }));
   expect(r.n).toBeGreaterThanOrEqual(9);
   expect(r.ulm).toBeGreaterThan(1000); expect(r.ulm).toBeLessThan(1120);
   r.all.forEach((v) => { expect(v).toBeGreaterThan(850); expect(v).toBeLessThan(1450); });
+  expect(r.nord.length).toBe(3); r.nord.forEach((v) => { expect(v).toBeGreaterThan(650); expect(v).toBeLessThan(r.ulm); }); // Island: hoher Norden, geschätzt
   expect(r.jun / r.dec).toBeGreaterThan(4);
   expect(r.cur).toBeCloseTo(r.jun, 5);
 });
