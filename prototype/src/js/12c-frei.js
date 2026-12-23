@@ -1,4 +1,4 @@
-// ---------- R8 Gemeinsames Freischalt-System im Profil (docs/11-roadmap.md, D3/R8/A3) ----------
+// ---------- R8 Gemeinsames Freischalt-System im Profil (docs/archiv/roadmap-bis-v0.45.md, D3/R8/A3) ----------
 // Ein einziger Mechanismus für Kleidung (PUP_KAT), Deko (DEKO_KAT) und Regionen.
 // Bestehende Standard-Einträge bleiben frei; neue Spezial-Stücke schalten sich über Ziele, Jahre oder Regionen frei.
 // Alte Spielstände erhalten automatisch `PROFILE.unlocks.allFree = true`.

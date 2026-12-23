@@ -1,4 +1,4 @@
-// Etappe F5 (docs/11-roadmap.md): Ligurien mit zwei Ebenen, Trockenwiese und Wildschwein; Japan mit Veranda statt Schuppen, Bach und Brücke; Schneedecke.
+// Etappe F5 (docs/archiv/roadmap-bis-v0.45.md): Ligurien mit zwei Ebenen, Trockenwiese und Wildschwein; Japan mit Veranda statt Schuppen, Bach und Brücke; Schneedecke.
 const { test, expect } = require('@playwright/test');
 const { rechner } = require('./rechnen');
 const { open, amZiel } = require('./helpers');

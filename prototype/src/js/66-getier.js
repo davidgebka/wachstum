@@ -2,7 +2,6 @@
 // Flach gezeichnet wie Figur und Pflanzen. Was ein Tier im Modell bewirkt (die Katze scharrt in frischer Saat,
 // Meisen fressen Läuse, Bienen und Hummeln bestäuben), rechnet die Simulation; hier wird es nur gezeigt.
 // Antippen erklärt ein Tier, streichelt die Katze oder sammelt Schnecken ab (derselbe Befehl wie der Knopf im Beet).
-const SZGC = STYLE.g('szene'); // Farben der Szene im Stil-Paket (00d-stil-bauten.js)
 const faunaG = new THREE.Group(); scene.add(faunaG);
 const HIF = TIER_AN ? 3 : 2; // Auflösung der gemalten Tafeln: in papier 3-fach (Papierschnitt-Formen sind scharf)
 const hiTex = (w, h, draw) => spriteTex(w * HIF, h * HIF, (g) => { g.scale(HIF, HIF); g.lineCap = 'round'; g.lineJoin = 'round'; draw(g); });

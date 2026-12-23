@@ -1,4 +1,4 @@
-// Etappe F1 (docs/11-roadmap.md): Regelwerk global/regional. Das Schema prüft jedes Paket, die Schalter wirken im Spiel.
+// Etappe F1 (docs/archiv/roadmap-bis-v0.45.md): Regelwerk global/regional. Das Schema prüft jedes Paket, die Schalter wirken im Spiel.
 const { test, expect } = require('@playwright/test');
 const { execFileSync } = require('child_process');
 const path = require('path');

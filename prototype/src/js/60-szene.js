@@ -101,15 +101,13 @@ const buildGround = () => {
   [['N', LAWN.x + 0.9, z0 + 0.3], ['O', x1 - 0.35, LAWN.z + 0.07], ['S', LAWN.x, z1 - 0.35], ['W', x0 + 0.35, LAWN.z - 1.7 * fz]].forEach(([t, x, z]) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.26), letterT[t]); m.rotation.x = -Math.PI / 2; const [px, pz] = spot(x, z); m.position.set(px, 0.006, pz); groundG.add(m); });
 };
 // Holz (im flachen Siebdruck-Stil ohne verrauschte Maserung)
-const FLACH_TEX = !!(STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].flacheTexturen);
 const woodCv = (() => { const c = document.createElement('canvas'); c.width = 512; c.height = 128; const g = c.getContext('2d'); [SZC.holzBrett1, SZC.holzBrett2, SZC.holzBrett3].forEach((col, q) => { g.fillStyle = col; g.fillRect(0, q * 43, 512, 43); g.fillStyle = SZC.holzFuge; g.fillRect(0, q * 43 + 41, 512, 2); }); g.strokeStyle = SZC.holzMaser; for (let q = 0; q < 14; q++) { g.beginPath(); const y = 6 + q * 9; g.moveTo(0, y); g.bezierCurveTo(140, y + 4, 300, y - 4, 512, y + 2); g.stroke(); } return c; })();
 const woodT = new THREE.CanvasTexture(woodCv); woodT.wrapS = THREE.RepeatWrapping;
-const wallM = FLACH_TEX ? lam(SZC.wandHolz) : lam(SZC.ohneTon, { map: woodT }), wallTopM = lam(SZC.wandHolz);
 // Requisiten: Obstbäume, Kompost, Regentonne
 const propsG = new THREE.Group(); scene.add(propsG);
 // Obstbäume: je Baum Stamm, Äste, Laubballen, Wasserschosse und Früchte, gebaut aus den Astgruppen des Modells
 const unitCyl = new THREE.CylinderGeometry(0.55, 1, 1, 7); unitCyl.translate(0, 0.5, 0);
-const unitBall = new THREE.IcosahedronGeometry(1, 1), unitFruit = new THREE.SphereGeometry(1, 8, 6);
+const unitFruit = new THREE.SphereGeometry(1, 8, 6);
 const treesG = new THREE.Group(); propsG.add(treesG);
 const TREES3 = {};
 const UP = new THREE.Vector3(0, 1, 0);

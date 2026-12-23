@@ -78,7 +78,6 @@ const kImgBluete = () => kRect('bluete', () => kBluete(kPx.bluete));
 const kImgBand = () => kRect('band', () => kBand(kPx.band));
 const kImgHecke = (art, kappe, v) => kRect('hecke' + art + (kappe ? 'k' : '') + v, () => kHecke(art, kappe, v, kPx.hecke));
 const kImgBuschel = (v) => kRect('buschel' + v, () => kBuschel(v, kPx.buschel));
-const kBildAus = (e) => { const c = e.cv; return c; }; // (für Bildtafeln der Dokumentation: Masken als Canvas)
 
 // ---------- Gruppen: Sätze von Vierecken in eigenen Netzen ----------
 // Eintrag: { r: Rechteck, p: [x, y, z] Fußpunkt, b: [x0, y0, x1, y1] (Kamera-Rechts/Oben, wie pbSchreiben), tint: [r, g, b], op, lit (0 ohne Schatten), top (1 liegt am Boden) }

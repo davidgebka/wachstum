@@ -1,4 +1,4 @@
-// Etappe 2b, Interface-Review Teil 2, direkte Korrekturen A1 bis A5 (docs/12-interface-review.md)
+// Etappe 2b, Interface-Review Teil 2, direkte Korrekturen A1 bis A5 (docs/stil/meldungen.md)
 const { test, expect } = require('@playwright/test');
 const { open, reiter, ansicht, bauen, rueckgaengig } = require('./helpers');
 const { rechner } = require('./rechnen');

@@ -1,4 +1,4 @@
-// Regionen-Umbau (docs/10-regionen-umbau.md, R0): Vergleichsstand für Süddeutschland.
+// Regionen-Umbau (docs/regionen/REGELWERK.md, R0): Vergleichsstand für Süddeutschland.
 // Wetter je Monat, Reife, Erträge, Wasser, Obst und Vogelgäste für vier Standorte und drei Jahre.
 // Jeder Umbauschritt muss diesen Stand halten. Neu schreiben (nur mit Begründung im Commit):
 //   VERGLEICH_NEU=1 npx playwright test regionen.spec.js

@@ -107,7 +107,6 @@ const meadowOverlay = () => {
     if (hay > a) { D[q * 4] = 186; D[q * 4 + 1] = 178; D[q * 4 + 2] = 96; D[q * 4 + 3] = Math.round(255 * hay); } else { D[q * 4] = 150; D[q * 4 + 1] = 126; D[q * 4 + 2] = 84; D[q * 4 + 3] = Math.round(255 * a); } }
   g.putImageData(img, 0, 0); MEAD.ovT.needsUpdate = true; MEAD.ovDirty = false;
 };
-const mIdx = (x, z) => { const i = Math.round((x - MEAD.x0) / MEAD.s), j = Math.round((z - MEAD.z0) / MEAD.s); return i < 0 || j < 0 || i >= MEAD.nx || j >= MEAD.nz ? -1 : j * MEAD.nx + i; };
 const mAround = (x, z, r, fn) => { const n = Math.ceil(r / MEAD.s); const i0 = Math.round((x - MEAD.x0) / MEAD.s), j0 = Math.round((z - MEAD.z0) / MEAD.s); for (let j = j0 - n; j <= j0 + n; j++) for (let i = i0 - n; i <= i0 + n; i++) { if (i < 0 || j < 0 || i >= MEAD.nx || j >= MEAD.nz) continue; const d = Math.hypot(MEAD.x0 + i * MEAD.s - x, MEAD.z0 + j * MEAD.s - z); if (d <= r) fn(j * MEAD.nx + i, d); } };
 // Figur läuft: Gras unter den Füßen wird platt; mit dem Mäher wird gemäht
 let mPrev = null, mSave = 0, mDrawT = 0;

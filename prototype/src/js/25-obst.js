@@ -116,7 +116,6 @@ const ulOf = (art, u) => (OUL[art] || []).find((x) => x.id === u) || (OUL[art] |
 const sortArt = (v) => Object.keys(OSORT).find((a) => OSORT[a].some((x) => x.id === v));
 // Erntenamen und Farben für Vorratskorb, Bilanz und Erntekurve
 Object.values(OBST).forEach((o) => { NM2[o.k] = o.pl; COL[o.k] = o.col; });
-const FRUITK = Object.fromEntries(Object.values(OBST).map((o) => [o.k, 1]));
 // Astgruppen: 0 Mitte, 1–3 Leitäste, 4 Konkurrenztrieb (L = 0: nicht vorhanden).
 // az Himmelsrichtung (0 = Nord, im Uhrzeigersinn), a Winkel zur Senkrechten, L Länge (m), d Dichte des Seitenholzes (gut ≈ 0,7),
 // ws Wasserschosse, fw Alter des Fruchtholzes (Jahre), v Sorte, bud Blütenknospen für dieses Jahr (1 = voller Blütenansatz)
@@ -135,17 +134,6 @@ const tree0 = () => ({
     { az: 180, a: 50, L: 1.35, d: 1.1, ws: 1, fw: 6, v: 'boskoop', bud: 1.0 },
     { az: 300, a: 38, L: 1.25, d: 1.3, ws: 2, fw: 7, v: 'boskoop', bud: 1.05 },
     { az: 200, a: 14, L: 1.5, d: 0.7, ws: 0, fw: 3, v: 'boskoop', bud: 0.6 }
-  ] }
-});
-// Standardgarten: eine siebenjährige Hauszwetschge auf Wavit, gut erzogen (selbstfruchtbar, braucht keinen Pollenspender)
-const plum0 = () => ({
-  id: 'O2', art: 'zwetschge', v: 'hauszwetschge', ul: 'wavit', x: -1.4, z: -0.35, py: 2019,
-  s: { age: 7, stim: 0, inoc: 0.6, pop: 0.6, mon: 0.5, G: [
-    { az: 0, a: 6, L: 1.5, d: 0.7, ws: 0, fw: 3, v: 'hauszwetschge', bud: 1.0 },
-    { az: 60, a: 42, L: 1.0, d: 0.7, ws: 0, fw: 3, v: 'hauszwetschge', bud: 1.0 },
-    { az: 180, a: 45, L: 1.0, d: 0.65, ws: 1, fw: 3, v: 'hauszwetschge', bud: 1.0 },
-    { az: 300, a: 40, L: 0.95, d: 0.7, ws: 0, fw: 3, v: 'hauszwetschge', bud: 1.0 },
-    { az: 200, a: 14, L: 0, d: 0, ws: 0, fw: 0, v: 'hauszwetschge', bud: 0 }
   ] }
 });
 // Ligurien: Olive (Taggiasca), Zitrone (Sfusato) und Feige (Dottato)
@@ -169,16 +157,6 @@ const lemon0 = () => ({
     { az: 150, a: 14, L: 0, d: 0, ws: 0, fw: 0, v: 'sfusato', bud: 0 }
   ] }
 });
-const fig0 = () => ({
-  id: 'O3', art: 'feige', v: 'dottato', ul: 'wurzel', x: 4.1, z: -0.35, py: 2016,
-  s: { age: 10, stim: 0, inoc: 0.2, pop: 0.3, mon: 0.1, G: [
-    { az: 0, a: 10, L: 1.35, d: 0.8, ws: 0, fw: 3, v: 'dottato', bud: 1.0 },
-    { az: 80, a: 44, L: 1.05, d: 0.8, ws: 0, fw: 3, v: 'dottato', bud: 1.0 },
-    { az: 205, a: 48, L: 1.0, d: 0.75, ws: 0, fw: 3, v: 'dottato', bud: 1.0 },
-    { az: 310, a: 42, L: 0.95, d: 0.8, ws: 0, fw: 3, v: 'dottato', bud: 1.0 },
-    { az: 120, a: 14, L: 0, d: 0, ws: 0, fw: 0, v: 'dottato', bud: 0 }
-  ] }
-});
 // Japan / Tōhoku: Kaki (Hiratanenashi), Yuzu (Kitō) und Ume (Nankō)
 const kaki0 = () => ({
   id: 'O1', art: 'kaki', v: 'hiratanenashi', ul: 'kaki_s', x: -3.55, z: -1.5, py: 2012,
@@ -198,16 +176,6 @@ const yuzu0 = () => ({
     { az: 185, a: 44, L: 0.85, d: 0.75, ws: 0, fw: 3, v: 'kitou', bud: 1.0 },
     { az: 295, a: 40, L: 0.82, d: 0.8, ws: 0, fw: 3, v: 'kitou', bud: 1.0 },
     { az: 140, a: 14, L: 0, d: 0, ws: 0, fw: 0, v: 'kitou', bud: 0 }
-  ] }
-});
-const ume0 = () => ({
-  id: 'O3', art: 'ume', v: 'nanko', ul: 'ume_s', x: 3.7, z: 0.75, py: 2015,
-  s: { age: 11, stim: 0, inoc: 0.25, pop: 0.3, mon: 0.2, G: [
-    { az: 0, a: 9, L: 1.4, d: 0.8, ws: 0, fw: 3, v: 'nanko', bud: 1.0 },
-    { az: 80, a: 44, L: 1.0, d: 0.8, ws: 0, fw: 3, v: 'nanko', bud: 1.0 },
-    { az: 200, a: 46, L: 1.05, d: 0.75, ws: 0, fw: 3, v: 'nanko', bud: 1.0 },
-    { az: 315, a: 42, L: 0.95, d: 0.8, ws: 0, fw: 3, v: 'nanko', bud: 1.0 },
-    { az: 120, a: 14, L: 0, d: 0, ws: 0, fw: 0, v: 'nanko', bud: 0 }
   ] }
 });
 // geladene Bäume prüfen: bekannte Art, Sorte und Unterlage, Zahlen begrenzt, höchstens 6 Bäume

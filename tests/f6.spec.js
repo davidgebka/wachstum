@@ -1,4 +1,4 @@
-// Etappe F6 (docs/11-roadmap.md): Unkraut
+// Etappe F6 (docs/archiv/roadmap-bis-v0.45.md): Unkraut
 const { test, expect } = require('@playwright/test');
 const { rechner } = require('./rechnen');
 const { open } = require('./helpers');

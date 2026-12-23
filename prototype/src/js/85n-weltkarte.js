@@ -1,4 +1,4 @@
-// ---------- D3 Weltkarte & „Meine Gärten“ (docs/11-roadmap.md, D3 / E8) ----------
+// ---------- D3 Weltkarte & „Meine Gärten“ (docs/archiv/roadmap-bis-v0.45.md, D3 / E8) ----------
 // Echte Mercator-Projektion (Natural Earth 1:50m Küsten + 1:110m Landesgrenzen, eingebettet für Offline-Nutzung).
 // Die Karte nutzt exakt 5 Farben aus der Palette der aktuell ausgewählten Region und färbt sich beim Klick live um.
 const WELT_REG = [

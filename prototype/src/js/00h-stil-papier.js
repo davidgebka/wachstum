@@ -1,5 +1,5 @@
-// ---------- Stil „papier“ (C2c, C3-1): Papierschnitt, leicht schattiert (Variante 12 aus docs/stil/c1-varianten) ----------
-// Alle Farben stehen als Rollen in der Palette „papier“ (00i-papier-gruppen.js, erzeugt aus tests/stil/papier-zuordnung.json); der Stil und seine Gruppen
+// ---------- Stil „papier“ (C2c, C3-1): Papierschnitt, leicht schattiert ----------
+// Alle Farben stehen als Rollen in der Palette „papier“ (00i-papier-gruppen.js); der Stil und seine Gruppen
 // nennen nur Rollen (@Rolle, siehe 00-stil.js). Andere Paletten können einzelne Rollen überschreiben (STYLE.palette.ueber). Gewählt über ?stil=papier.
 STYLE.stile.papier = {
   palette: 'papier',

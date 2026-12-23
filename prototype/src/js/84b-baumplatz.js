@@ -8,8 +8,6 @@ const gardenThings = () => (GARD.scare ? [{ x: GARD.scare.x, z: GARD.scare.z, r:
 const extraBlocked = (x, z, r) => gardenThings().some((o) => Math.hypot(x - o.x, z - o.z) < r + o.r) || nutzIn(x, z, r);
 const tpG = new THREE.Group(); tpG.visible = false; scene.add(tpG);
 const tpOkM = new THREE.MeshBasicMaterial({ color: SZPC.platzOk, depthTest: false });
-const tpShM = new THREE.MeshBasicMaterial({ color: SZPC.platzRot, depthTest: false });
-const tpEdgeM = new THREE.MeshBasicMaterial({ color: SZPC.platzRand, depthTest: false });
 // feste Formen, nur skaliert: nie freigeben, solange sie noch gezeichnet werden könnten
 const TPG = { dot: new THREE.CircleGeometry(0.1, 20), edge: new THREE.CircleGeometry(0.14, 20), circ: new THREE.CircleGeometry(1, 40), ring: new THREE.RingGeometry(0.96, 1, 48), plane: new THREE.PlaneGeometry(1, 1) };
 const tpRingM = new THREE.MeshBasicMaterial({ color: SZPC.platzRing, transparent: true, opacity: 0.9, depthWrite: false, side: THREE.DoubleSide });

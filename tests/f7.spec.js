@@ -1,4 +1,4 @@
-// Etappe F7 (docs/11-roadmap.md): Gartenbuch und Freundschaftsbuch
+// Etappe F7 (docs/archiv/roadmap-bis-v0.45.md): Gartenbuch und Freundschaftsbuch
 const { test, expect } = require('@playwright/test');
 const { rechner } = require('./rechnen');
 const { open } = require('./helpers');

@@ -1,4 +1,4 @@
-// Etappe F0b (docs/11-roadmap.md): Fehler aus Runde 2, je Punkt ein Test. Nummern wie in der Roadmap.
+// Etappe F0b (docs/archiv/roadmap-bis-v0.45.md): Fehler aus Runde 2, je Punkt ein Test. Nummern wie in der Roadmap.
 const { test, expect } = require('@playwright/test');
 const { open, stufe, rueckgaengig } = require('./helpers');
 const { rechner } = require('./rechnen');

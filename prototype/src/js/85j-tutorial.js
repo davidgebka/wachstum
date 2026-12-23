@@ -1,4 +1,4 @@
-// ---------- Tutorial mit Freischalten (docs/11-roadmap.md, D4) ----------
+// ---------- Tutorial mit Freischalten (docs/archiv/roadmap-bis-v0.45.md, D4) ----------
 // Der einzige Einstieg (B4): „Garten übernehmen“ (bepflanzt, Mitte Mai) und „Selbst anlegen“ (leer, Ende März) sind zwei Startpunkte desselben Tutorials.
 // Stufe Gärtnern, neues Spiel: jeder Schritt erklärt kurz, schaltet eine Kennung frei (12b-kennung.js) und wartet,
 // bis man es getan hat. Der Stand steht im Profil (st.tut = { i, fr }); null heißt: alles frei.

@@ -1,4 +1,4 @@
-// ---------- Jahreszeiten-Kalender (docs/10-regionen-umbau.md, R5) ----------
+// ---------- Jahreszeiten-Kalender (docs/regionen/REGELWERK.md, R5) ----------
 // Statt fester Tageszahlen fragt der Code einen Namen: seas('brutVon'), oder SEAS().brutVon, wo es oft gebraucht wird.
 // Jeder Name steht für eine Bedeutung und hat einen Ulmer Wert (so rechnete das Spiel bisher) und eine Art:
 //   s  Frühjahr: wandert mit dem Frühlingsbeginn des Standorts (Tagesmittel dauerhaft über 8 °C) gegenüber Ulm

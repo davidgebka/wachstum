@@ -1,4 +1,4 @@
-// Etappe F0 (docs/11-roadmap.md): acht gemeldete Fehler, je Fehler mindestens ein Test. Nummern wie in der Roadmap.
+// Etappe F0 (docs/archiv/roadmap-bis-v0.45.md): acht gemeldete Fehler, je Fehler mindestens ein Test. Nummern wie in der Roadmap.
 const { test, expect } = require('@playwright/test');
 const { open, reiter, stufe } = require('./helpers');
 const inRegion = (page, k) => page.addInitScript((r) => { if (!localStorage.getItem('wachstum-profil')) localStorage.setItem('wachstum-profil', JSON.stringify({ v: 1, reg: r, st: {} })); localStorage.setItem('wachstum-intro-' + r, '1'); }, k);

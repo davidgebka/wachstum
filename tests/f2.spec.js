@@ -1,4 +1,4 @@
-// Etappe F2 (docs/11-roadmap.md): echter Maßstab, mitwachsende Gärten, Pflanzabstand, eine Hundegröße. Sitzen auf Bank und Stuhl prüft f0.spec.js.
+// Etappe F2 (docs/archiv/roadmap-bis-v0.45.md): echter Maßstab, mitwachsende Gärten, Pflanzabstand, eine Hundegröße. Sitzen auf Bank und Stuhl prüft f0.spec.js.
 const { test, expect } = require('@playwright/test');
 const { rechner } = require('./rechnen');
 

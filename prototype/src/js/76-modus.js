@@ -1,4 +1,4 @@
-// ---------- Stufen: Zuschauen, Mithilfe, Gärtnern, Planen (docs/11-roadmap.md, D1 und F7 #27) ----------
+// ---------- Stufen: Zuschauen, Mithilfe, Gärtnern, Planen (docs/archiv/roadmap-bis-v0.45.md, D1 und F7 #27) ----------
 // Eine Achse „wie viel will ich steuern“. Die Stufe ist reine Ansicht und Bedienung, nie Modelldaten.
 // Sie gilt im Profil, also für alle Gärten. Intern bleiben st.mode und st.watch:
 // Planen = mode plan · Zuschauen = mode cozy + watch · Mithilfe = mode cozy + hilf · Gärtnern = mode cozy ohne beides.

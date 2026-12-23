@@ -13,7 +13,6 @@ const PFLC0 = STYLE.g('pflanzen'), PPAP = PFLC0.papier || null;
 const PB = { an: false, fall: false, seiten: [], netze: [], blob: null, S: 2048, G: 2, MAXS: 3, bilder: 0, neu: 0, stat: { quads: 0, stufen: [0, 0, 0, 0], seiten: 0, tauschen: 0 }, fehler: 0 };
 // Rollen der Blüten und Früchte (werden in den Stufen „einfach“ und „punkt“ verdickt)
 const PFL_AKZENT = /^(flower|fruit|berry|pepper|pod$|peaPod|bite|rib|bulb|root|radish|beet$|cuke|melone|zucc|dillF|chiveF|thymeF|sageF|mintF|leekW)/;
-const pflRgba = (s) => { const m = /rgba?\(([^)]+)\)/.exec(s); return m ? m[1].split(',').map(Number) : null; };
 const MOELLARD_AN = !!(STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].moellardStil);
 // Liste der Formen für eine Stufe (art: 'voll' | 'einfach' | 'punkt'): Farben aus den Rollen (PAL2, Überzüge `ov` des Zustands)
 const pflListe = (raw, ov, art) => {

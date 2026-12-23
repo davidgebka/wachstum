@@ -1,4 +1,4 @@
-// ---------- Klima aus Monatswerten (docs/10-regionen-umbau.md, R3) ----------
+// ---------- Klima aus Monatswerten (docs/regionen/REGELWERK.md, R3) ----------
 // Ein Standort mit clim bekommt sein Beispielwetter aus zwölf Monatswerten statt aus der Mitteleuropa-Kurve in genWX.
 // Die Kurve bleibt für die bisherigen Standorte, damit Süddeutschland genau gleich rechnet (Vergleichsstand, R0).
 // Monatswerte je Standort (Januar … Dezember):

@@ -1,4 +1,4 @@
-// ---------- Kennungen: jede Funktion, die das Tutorial einführt, hat eine Kennung (docs/11-roadmap.md, D4) ----------
+// ---------- Kennungen: jede Funktion, die das Tutorial einführt, hat eine Kennung (docs/archiv/roadmap-bis-v0.45.md, D4) ----------
 // Das Tutorial zeigt nie auf feste Knöpfe, sondern auf Kennungen. Dieses Verzeichnis ordnet jeder Kennung ihre Bedienelemente zu.
 // Wird ein Knopf verlegt (Interface-Review), ändert sich nur der Selektor hier; Tutorial und Sperre folgen von allein.
 // Selektoren hängen nie an einem Elternelement (nur an data-act, data-t, data-o oder data-kenn), damit ein verlegter Knopf gefunden bleibt.

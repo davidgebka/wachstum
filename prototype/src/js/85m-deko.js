@@ -1,4 +1,4 @@
-// ---------- A3 Gartenklischee-Deko & regionaler Deko-Katalog (docs/11-roadmap.md, A3/R8) ----------
+// ---------- A3 Gartenklischee-Deko & regionaler Deko-Katalog (docs/archiv/roadmap-bis-v0.45.md, A3/R8) ----------
 // Datengetriebener Katalog wie der Schuppen-Baukasten: jede Region kann Namen/Farben/Varianten überschreiben (REG.deko).
 // Freigeschaltet über das gemeinsame Profil-System (12c-frei.js, isFrei('deko:<k>')).
 // Alle Objekte sind mattes Low-Poly-3D im Siebdruck-Stil und liegen in GARD.deko = [{ id, k, x, z, r }].

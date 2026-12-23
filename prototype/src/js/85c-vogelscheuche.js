@@ -5,11 +5,9 @@
 const MOEBC = STYLE.g('moebel'); // Farben im Stil-Paket (00e-stil-moebel.js)
 const scareG = new THREE.Group(); scene.add(scareG);
 const SCOAT = MOEBC.mantel, SHAT = MOEBC.hut;
-const scareMs = { pole: new THREE.MeshLambertMaterial({ color: MOEBC.pfahl }), head: new THREE.MeshLambertMaterial({ color: MOEBC.kopf }), straw: new THREE.MeshLambertMaterial({ color: MOEBC.stroh }), coat: new THREE.MeshLambertMaterial({ color: SCOAT[0] }), hat: new THREE.MeshLambertMaterial({ color: SHAT[0] }), eye: new THREE.MeshBasicMaterial({ color: MOEBC.auge }) };
 const scareRingM = new THREE.MeshBasicMaterial({ color: MOEBC.scheuchRing, transparent: true, opacity: 0.75, depthWrite: false, side: THREE.DoubleSide });
 const scareFillM = new THREE.MeshBasicMaterial({ color: MOEBC.scheuchFlaeche, transparent: true, opacity: 0.16, depthWrite: false });
 let scareMesh = null, scareKey = '';
-const SCHEUCHE_NATIV = true;
 const hexCss = (v) => (typeof v === 'number' ? '#' + v.toString(16).padStart(6, '0') : v);
 const drawScare2D = (g, coatCol, hatCol) => {
   const rk = typeof REGK !== 'undefined' ? REGK : 'sued';

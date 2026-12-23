@@ -1,6 +1,6 @@
 // ---------- Native 2D-Papier-Puppen-Tiere & Katalog (Etappe 3c-2) ----------
 // Gleiche Bézier-Flachfarb-Sprache wie NATIV_PUP (00n-puppe-katalog.js), dokumentiert in
-// docs/stil/papier-puppe-stil.md. Kein Außenrand, genau eine dunklere (dk) und eine hellere
+// docs/stil/regelwerk.md. Kein Außenrand, genau eine dunklere (dk) und eine hellere
 // (lt) Stufe je Material, abwärtskompatible Signaturen für drawDog(g, o, pose, f) & drawCat(g, pose, f).
 // Neue regionale Tiere (z. B. Fuchs, Kaninchen, Dackel, Shiba) entstehen als Preset in TIER_KAT.
 

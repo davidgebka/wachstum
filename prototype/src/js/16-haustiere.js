@@ -1,4 +1,4 @@
-// ---------- Haustiere: Rahmen und Tierarten als Daten (docs/10-regionen-umbau.md, R6b) ----------
+// ---------- Haustiere: Rahmen und Tierarten als Daten (docs/regionen/REGELWERK.md, R6b) ----------
 // Haustiere gehören zum Garten: GARD.pets ist eine Liste mit höchstens PETMAX Tieren, jedes { sp: Art, n: Name, … Aussehen }.
 // Welche Arten es in einer Region gibt und wer im Standardgarten lebt, sagt das Paket (REG.pets, siehe 14-regionen.js).
 // Eine Art steht in PETSP: Name, wie viele je Garten, Voreinstellung, Aussehen zum Einstellen (opts, für das Charaktermenü

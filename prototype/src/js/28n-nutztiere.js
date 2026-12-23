@@ -62,7 +62,6 @@ const nutzMist = (gr, br) => { const N = SIM && SIM.nutz ? SIM.nutz : nutzSim();
 const NWARE = {}; // id: { n: Mehrzahl, e: Einzahl, z: (Menge) => Text, art }
 const nutzVorrat = (id) => { const W = NWARE[id], E = W && SIM && SIM.nutz && SIM.nutz[W.art]; if (!E || !E.waren[id]) return 0; const g = E.waren[id].geholt; let s = 0; for (let d = 1; d <= Math.min(366, Math.floor(st.day)); d++) s += g[d]; return s; };
 const nutzLiegt = (id) => { const W = NWARE[id], E = W && SIM && SIM.nutz && SIM.nutz[W.art]; return E && E.waren[id] ? E.waren[id].da[dI(Math.floor(st.day))] : 0; };
-const nutzText = (id, n) => NWARE[id].z(n);
 // Stallrunde fällig? In den ersten Tagen nach dem Einzug nicht.
 const nutzLucke = (d) => { const N = SIM && SIM.nutz, q = Math.max(1, Math.min(366, d)); let m = 0; if (N) nutzAlle().forEach((o) => { if (N[o.k] && N[o.k].pflege && nutzDa(o, d) && !(NUTZ[o.k].ruht && NUTZ[o.k].ruht(o, d))) m = Math.max(m, N[o.k].pflege.lucke[q]); }); return m; };
 // Ab wie vielen Tagen ohne Runde sie fällig ist: alle drei Tage, bei Seidenraupen jeden zweiten

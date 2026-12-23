@@ -1,22 +1,27 @@
 # Wachstum
 
-Ein gemütliches Garten-Idle-Spiel mit wissenschaftlicher Grundlage – und zugleich ein Werkzeug, um echte Gemüsebeete zu planen.
+Ein gemütliches Gartenspiel mit wissenschaftlicher Grundlage, in dem sich auch echte Beete planen lassen.
 
-- **Klickbarer Prototyp (3D-Garten):** [prototype/](prototype/) – online unter https://davidgebka.github.io/wachstum/prototype/ (als App installierbar, läuft offline)
-- **Recherche & Konzept:** [docs/01-recherche-und-konzept.md](docs/01-recherche-und-konzept.md)
-- **Theme-Architektur:** [docs/02-theme-architektur.md](docs/02-theme-architektur.md)
-- **Ansichten, 3D-Kern und Mobil:** [docs/04-ansichten-und-3d.md](docs/04-ansichten-und-3d.md)
-- **Modell und Funktionen (Licht, Wärmesumme, Frost, Krautfäule nach Hutton, Platzbedarf, Sorten, Fruchtfolge, Blattläuse, Kompost, eigener Garten, Tagebuch, Kalibrierung):** [docs/05-modell-und-funktionen.md](docs/05-modell-und-funktionen.md)
-- **Zwei Modi: Planung und Cozy, eine Simulation:** [docs/06-zwei-modi.md](docs/06-zwei-modi.md)
-- **Obstbäume: Schnitt, Veredeln, Bestäubung, Schorf, Alternanz:** [docs/07-obstbaeume.md](docs/07-obstbaeume.md)
-- **Tiere, Ökosystem und Regionen:** [docs/08-oekosystem-und-regionen.md](docs/08-oekosystem-und-regionen.md)
-- **Roadmap (was als Nächstes kommt):** [docs/11-roadmap.md](docs/11-roadmap.md) (älterer Stand: [docs/09-roadmap.md](docs/09-roadmap.md))
-- **Interface-Review:** [docs/12-interface-review.md](docs/12-interface-review.md)
-- **App-Review & Verbesserungen:** [docs/13-app-review-und-verbesserungen.md](docs/13-app-review-und-verbesserungen.md)
-- **Tests (Playwright) & Regions-Validator:** [tests/](tests/) (`node tests/check-regions.js`)
-- **Regions- & Asset-Datenbank / Editor:** [tools/](tools/) (`node tools/region-db.js`, [tools/region-inspector.html](tools/region-inspector.html))
-- **Agenten-Leitfaden:** [AGENTS.md](AGENTS.md)
-- **Design-Feedback:** [docs/03-design-feedback.md](docs/03-design-feedback.md)
-- **Design-Richtungen (10 Entwürfe):** Canvas „Wachstum – 10 Design-Richtungen“ in Claude: https://claude.ai/artifact/GwzcrRxVF5F8yRS7cF43S5
+**Spielen:** https://davidgebka.github.io/wachstum/prototype/ (läuft im Browser, lässt sich als App installieren und funktioniert offline)
 
-Status: **Version 0.28** (Etappe 3b + 3c + 4 + 5: Ligurien + **Etappe 6: Japan / Tōhoku**, 21.12.2026) — Hybrid aus 3D-Siebdruck-Welt und nativen, kantenlosen 2D-Figuren im Bézier-Papierschnitt-Stil sowie **Weltkarte & „Meine Gärten“ (D3)**, **Naturbuch mit 4 Reitern & Profil-Freischaltung (R8)**, **regionalem Deko-Katalog (A3)** und **regionaler, wetter-/tageszeitabhängiger Musik & Vogelstimmen**. Spielbare Regionen: **Süddeutschland** (`Mein Stückle`), **Ligurien** (`Orto sulla fascia`) und **Japan / Tōhoku** (`東北の畑`: Kaki/Yuzu/Ume, Daikon/Edamame/Shiso/Negi/Komatsuna, 23 Tōhoku-Vögel, Onigiri-/Tee-Pause, 10 Rezepte, 20 Ziele, 4 Kapitel, 100 % japanische Sprechblasen). Details im Info-Knopf (`prototype/src/info.json`).
+Es gibt drei Gärten: Süddeutschland, Ligurien und Japan (Tōhoku), jeder mit eigenem Klima, eigenen Pflanzen, Tieren und eigener Sprache der Figur. Man kann zuschauen, mithelfen, selbst gärtnern oder planen. Version und Neuerungen stehen im Spiel unter „Menü & Info“ und in [`prototype/src/info.json`](prototype/src/info.json).
+
+## Dokumente
+
+| Wo | Was |
+|---|---|
+| [docs/11-roadmap.md](docs/11-roadmap.md) | Was als Nächstes kommt, offene Ideen, Entscheidungen |
+| [docs/modell.md](docs/modell.md) | Wie das Spiel rechnet, mit Quellen |
+| [docs/stil/](docs/stil/) | [Stil-Regelwerk](docs/stil/regelwerk.md), [Palette](docs/stil/palette.md), [Meldungen, Fenster und Antippen](docs/stil/meldungen.md) |
+| [docs/regionen/](docs/regionen/README.md) | Recherche je Region und [Regelwerk für Regionspakete](docs/regionen/REGELWERK.md) |
+| [docs/referenz/](docs/referenz/README.md) | Hintergrundwissen über Gärten |
+| [docs/archiv/](docs/archiv/) | Die alte Roadmap bis `v0.45` |
+| [AGENTS.md](AGENTS.md) | Kurzanleitung für Agenten |
+
+## Aufbau
+
+| Ordner | Inhalt |
+|---|---|
+| `prototype/src/` | Das Spiel: `shell.html` (Seite und Stile), `js/` (Module, nach Namen sortiert zusammengefügt). `python3 prototype/build.py` baut daraus `index.html`, `artifact.html` und `sw.js` |
+| `tests/` | [Tests](tests/README.md) und Prüfung der Regionen |
+| `tools/` | Regionen-Datenbank mit [Inspektor](tools/region-inspector.html), Schema, Palette; `figuren/` setzt Bildentwürfe in Figuren und Tiere um |

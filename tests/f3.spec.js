@@ -1,4 +1,4 @@
-// Etappe F3 (docs/11-roadmap.md): Regionspalette aus dem Farbtopf, Überdruck, abstrakter Modus, Kleidung, Halsbänder, Farben der Oberfläche
+// Etappe F3 (docs/archiv/roadmap-bis-v0.45.md): Regionspalette aus dem Farbtopf, Überdruck, abstrakter Modus, Kleidung, Halsbänder, Farben der Oberfläche
 const { test, expect } = require('@playwright/test');
 const { rechner } = require('./rechnen');
 const { open } = require('./helpers');

@@ -1,4 +1,4 @@
-// Etappe 3c-1: Prüfnetz für den Bézier-Hybrid-Stil (docs/stil/papier-puppe-stil.md)
+// Etappe 3c-1: Prüfnetz für den Bézier-Hybrid-Stil (docs/stil/regelwerk.md)
 // Prüft alle Optionen aus dem offenen Katalog (PUP_KAT), alle 5 Ansichten sowie
 // Arbeitspose-Frames (inkl. bruchzahliger Frame-Werte) auf vollständiges Rendern.
 const { test, expect } = require('@playwright/test');

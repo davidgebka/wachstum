@@ -25,3 +25,14 @@ Knöpfe:
 - Was sich zurücknehmen lässt, fragt nicht vorher, sondern bietet danach „Rückgängig“ an.
 
 Hinweise zu Knöpfen (`93-tooltip.js`): Maus kurz ruhen lassen, mit der Tastatur ansteuern oder auf dem Handy lange drücken. Der Text kommt aus `data-tip`, sonst aus `title` oder `aria-label`. Jeder Knopf, der nur ein Zeichen zeigt, braucht deshalb ein deutsches `aria-label`.
+
+## Antippen im Garten
+
+**Was man sieht und genau trifft, gewinnt.** `hitAt(x, y)` (`70-kamera.js`) sammelt alle genauen Treffer und nimmt den vordersten.
+
+- Baumkronen zählen nur, wo sie dicht sind; am Rand geht der Tipp zum Beet darunter.
+- Tiere haben Vorrang nur bei genauem Treffer. Der großzügige Umkreis gilt erst, wenn sonst nichts getroffen ist. Sehr kleine Tiere haben eine Mindestfläche von 7 px Radius.
+- In der Beetansicht sind Katze und Hund nicht antippbar.
+- `tests/treffer.spec.js` verlangt mindestens 90 % richtige Treffer.
+
+Für jeden Handgriff gilt: eine Stelle, höchstens drei Wege dorthin, überall dieselben Wörter. „Umsetzen“ gibt es nur beim Kompost (wenden), sonst heißt es „Versetzen“.

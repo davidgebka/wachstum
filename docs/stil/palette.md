@@ -31,3 +31,9 @@ node tools/palette.js --check                          # nur prüfen
 ## Stand 22.12.2026
 - Sieben Topffarben stehen in keiner Regionsliste (Kohle, Creme, Stroh, Bronze, Dunkelholz, Blattgrün, Schnee). Der Code nennt sie, das Bild zeigt den Ersatz aus `TOPF_ERSATZ`.
 - Schwer zu unterscheiden: Papier/Creme, Kohle/Tinte, Papier/Sand (Sand und Papier stehen in Ligurien beide in der Liste).
+
+## Ganze Paletten ausprobieren
+`00l-paletten-labor.js` enthält Paletten als Tabelle „Farbe → Rollen“, das Format steht im Kopf der Datei.
+1. Block `acht` unter neuem Namen kopieren, Farben und Rollen ändern, `python3 prototype/build.py`. Fehlende Rollen fallen auf die Grundpalette zurück.
+2. `?palette=NAME` an die Adresse hängen. Die Wahl wird gemerkt; `?palette=standard` löscht sie.
+3. Ein Block `effekte` stellt Lichtstufen, Papierkorn und Schattentönung ein; Vorbild ohne Effekte ist `acht-flach`.

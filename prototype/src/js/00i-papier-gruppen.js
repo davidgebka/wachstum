@@ -1,5 +1,5 @@
 // ---------- Palette und Gruppen des Stils „papier“ (C3-1) ----------
-// ERZEUGT von tests/stil/papier-zuordnung.py aus tests/stil/papier-zuordnung.json: nicht von Hand ändern, sondern dort die Rollen oder Regeln anpassen.
+// Einst aus einer Zuordnungstabelle erzeugt, seit v0.45 von Hand gepflegt.
 // Die Palette „papier“ ist eine flache Tabelle Rolle -> Farbe; die Gruppen nennen nur Rollen (@Rolle, @Rolle.d, @Rolle/Deckkraft, Endung # Zahl, % „r,g,b“, siehe 00-stil.js).
 // Andere Paletten (Jahreszeit, Tageszeit, Wetter, Region) überschreiben einzelne Rollen und werden mit STYLE.palette.ueber(name) obenauf gelegt.
 STYLE.paletten.papier = {

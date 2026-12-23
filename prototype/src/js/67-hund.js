@@ -56,7 +56,6 @@ const drawDog = (g, o, pose, f) => {
     [[106, 76], [112, 70], [101, 68]].forEach(([x, y], i) => fE(g, x + (f ? i * 2 : -i), y - (f ? 4 : 0), 2.2, 2, HAUSC.hundKruemel));
   }
 };
-const DOGPOSES = [['walk', 4], ['pee', 1], ['sit', 2], ['bark', 1], ['lie', 2], ['belly', 1], ['dig', 2]];
 const DOG = { m: mkFlat(0.42, 0.315), x: 0, z: 0, st: 'idle', path: [], walk: 0, t0: 0, next: 0, key: '', tex: {}, day: -1, done: {}, chaseT: 0, barkT: 0, upT: 0, low: false };
 const dogTexFor = (pose) => {
   const o = DOG.test && DOG.test.fur ? Object.assign({}, GARD.dog, { fur: DOG.test.fur }) : GARD.dog, key = o.fur + o.ears + o.tail + halsband(); if (DOG.key !== key) { DOG.key = key; DOG.tex = {}; }

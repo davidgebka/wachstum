@@ -13,7 +13,6 @@ const setSheet = (v, keep) => {
   sheetBtn.dataset.sheet = ['half', 'min', 'full'][v];
   if (!keep) save();
 };
-const setSheetMin = (on, keep) => setSheet(on ? SH_MIN : SH_HALF, keep);
 // wer etwas tun will (Beet, Baum, Tour), braucht mindestens die halbe Leiste
 const sheetOpen = () => { if (st.sheetMin === SH_MIN) setSheet(SH_HALF); };
 {

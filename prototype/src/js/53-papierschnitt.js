@@ -1,6 +1,6 @@
 // ---------- Papierschnitt-Regler (C3-6): ein Block für helle Schnittkante und versetzten Papierschatten ----------
 // Werte stehen im Stil (Gruppe `papierschnitt` in 00h-stil-papier.js): `an`, `staerke` (Faktor 0 bis 2) und die Grundwerte für Tiere und Puppe; die Grundwerte
-// der Pflanzen und Karten stehen weiter in `pflanzen.papier` (papier-zuordnung.json). Alle Maler lesen hier: `an: false` oder `staerke: 0` schaltet Kante und
+// der Pflanzen und Karten stehen weiter in `pflanzen.papier` (00i-papier-gruppen.js). Alle Maler lesen hier: `an: false` oder `staerke: 0` schaltet Kante und
 // Papierschatten überall ab, `staerke: 2` verdoppelt Schattendeckkraft und Kantenbreite. In klassisch gibt es die Gruppe nicht: f() ist 0, nichts läuft.
 // Zur Laufzeit: __api.papierschnitt({ an, staerke }) wirkt sofort auf Pflanzen, Karten und Puppe; die gemalten Tiertafeln (Katzen, Vögel, Schwalben, Hund)
 // tragen den Wert, der beim Laden galt (`?schnitt=<Faktor>` in der Adresse überstimmt `staerke` nur für diesen Aufruf, zum Prüfen).

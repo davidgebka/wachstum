@@ -1,4 +1,4 @@
-// ---------- Profil: was zur Person gehört, für alle Gärten (docs/10-regionen-umbau.md, R1) ----------
+// ---------- Profil: was zur Person gehört, für alle Gärten (docs/regionen/REGELWERK.md, R1) ----------
 // Figur, Einstellungen, Tour und die aktive Region liegen im Profil. Alles andere gehört zum Garten einer Region.
 // Der Garten von Süddeutschland bleibt unter dem alten Schlüssel, alte Spielstände laden also ohne Umweg.
 // Profilfelder stehen weiter auch im Garten; so bleibt ein Spielstand mit älteren Versionen lesbar.

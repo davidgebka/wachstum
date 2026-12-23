@@ -1,6 +1,6 @@
 // ---------- Tiere in Papierschnitt (C3-4): Kleintiere und Hund ----------
 // Nur in Stilen mit `tierAn` (papier). In klassisch bleibt alles beim Alten (KT.an = HUND.an = false, die Sprites aus 62-tiere.js und 66-getier.js unverändert).
-// Daten: 00k-tier-daten.js (erzeugt aus dem Mockup, tests/stil/tier-export.py): KLEIN_SPEC (Variante 26) und TIER_DACKEL (Variante 25), Farben als Rollen (Gruppe `tierpapier`).
+// Daten: 00k-tier-daten.js (erzeugt aus dem Mockup, tools/figuren/tier-export.py): KLEIN_SPEC (Variante 26) und TIER_DACKEL (Variante 25), Farben als Rollen (Gruppe `tierpapier`).
 // KT = Kleintiere (Falter, Hummel, Biene, Marienkäfer, Schnecke, Wurm) als Flächen-Gelenkfiguren nach dem Mockup (`KLEIN` in varianten.html), je Tier ein „Zwilling“ neben dem
 //   bestehenden Sprite/Tafel-Objekt: das Spiel bewegt weiter sein Objekt (Ort, Sichtbarkeit, Antippen), dessen Material wird unsichtbar, der Zwilling wird jedes Bild an dessen Platz gestellt.
 //   Detailstufen nach Gerätepixeln: voll > PX_EINFACH, einfach > PX_PUNKT, sonst einfarbiger Punkt (mindestens PX_MIN, Hysterese HYS).

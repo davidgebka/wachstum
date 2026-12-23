@@ -33,10 +33,13 @@ Use this to inspect, compare, and edit regions **losslessly** without manually g
    node tools/region-db.js --embed tools/region-inspector.html
    ```
 
+## Documents
+Keep them few: roadmap `docs/11-roadmap.md` (only valid plan; ideas listed there are not scheduled until David picks them), `docs/modell.md` (how the simulation works, sources, checked data), `docs/stil/` (style, palette, messages and tapping), `docs/regionen/`. Finished stages: `docs/archiv/`. No briefs, mockups or before/after pictures in the repository. Figure and animal converters live in `tools/figuren/`.
+
 ## Critical Invariants
 - **Never reorder `LOCS`** in `prototype/src/js/40-simulation.js` — array indices drive seeded RNG.
 - **Keep Süddeutschland simulation defaults intact** (`tests/vergleich-sued.json`).
-  - **Single exception — Etappe F2 (E22, `docs/11-roadmap.md`):** the planned model-scale switch (character ~1.70 m, real-world dimensions, finer bed grid) may change the baseline. In that case regenerate `tests/vergleich-sued.json` deliberately in a dedicated commit that documents and justifies the deviation (before/after comparison of yields and water balance), and migrate old save games. `LOCS` order stays untouched. All other changes must keep the baseline unchanged.
+  - The one planned exception (model-scale switch, F2/E22, `v0.32`) is done. An intended data change needs its own commit that documents its effect on yields and water balance.
 - **Localization (E7/E9):** Character speech bubbles (`REG.say` / `pause.sprueche`) are 100% localized in each live region; UI menus stay German.
 - **Regional palette:** Every region lists its colours by name in `farben` (subset of the global pool `TOPF` in `00-farbtopf.js`, the only place for colour values). Code and packages write `TOPF.name`, never a hex code; change values with `node tools/palette.js --set name=#rrggbb`. Pipeline: `docs/stil/palette.md`. Non-`sued` regions set `ownLook: true`; manual palette selection in „Darstellung“ (`STYLE.paletteUser`) still overrides it cleanly.
 - **Cozy chapters:** Any region with custom `REG.goals` should also define `REG.chapters` referencing valid goal IDs (checked by `tests/check-regions.js`).

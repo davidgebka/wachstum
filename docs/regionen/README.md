@@ -1,6 +1,6 @@
 # Regionen-Recherche
 
-Rohdossiers für die Regionspakete (Roadmap `11-roadmap.md`, Spur B). Erstellt am 17. Dezember 2026 von einem Recherche-Agenten mit Websuche, nach den Aufträgen mit fester Gliederung. Exportiert als Text aus Google Docs: Tabellen stehen als eine Zelle je Zeile, eine neue Zeile der Tabelle beginnt ohne Tabulator.
+Rohdossiers für die Regionspakete ([Roadmap](../11-roadmap.md), „Neue Regionen“). Erstellt am 17. Dezember 2026 von einem Recherche-Agenten mit Websuche, nach den Aufträgen mit fester Gliederung. Exportiert als Text aus Google Docs: Tabellen stehen als eine Zelle je Zeile, eine neue Zeile der Tabelle beginnt ohne Tabulator.
 
 | Datei | Region | Abschnitte | Stand |
 |---|---|---|---|
@@ -10,7 +10,7 @@ Rohdossiers für die Regionspakete (Roadmap `11-roadmap.md`, Spur B). Erstellt a
 | `levante.txt` | Levante, syrisch-orthodoxer Klostergarten (Mittelalter, 1000–1250, an-Nabk / Homs / Damaskus-Klima) | 0–14 vollständig, Quellen am Ende | Rohfassung, Belegspalte und Quellen offen, Entscheidungen 14.1–14.4 offen |
 | `aotearoa.txt` | Aotearoa / Neuseeland, Māori *māra kai* (Späte Klassik, 1650–1750, Waikato-Becken / Hamilton) | 0–15 vollständig, NIWA 1991–2020 + Quellen | Rohfassung aus Google Docs (21.12.2026); Entscheidungen 1–3 geklärt (Waikato, streng vorkolonial, respektvoll), te-reo-Māori-Lektorat offen |
 | `xochimilco.txt` | Mexiko, Xochimilco *chinampa*-Garteninsel (ca. 1460–1515, Tal von Mexiko) | 0–15 vollständig, Quellen am Ende | Rohfassung aus Google Docs (21.12.2026); Entscheidungen geklärt (streng vorkolonial, Nahuatl-Lektorat beim Einbau, Schlamm-Aushub/*zoquitl* als Funktion); SMN/CONAGUA-Monatstabellen 1991–2020 offen |
-| `stilblatt.txt` | Grafik-Stilblatt (nicht Region) | vollständig | Entscheidung über Stil A/B/C offen |
+| `stilblatt.txt` | Grafik-Stilblatt (nicht Region) | vollständig | entschieden (E14 bis E19), gültig ist `docs/stil/regelwerk.md`; hier stehen die Vorbilder ausführlich |
 
 ## Beim Einbau prüfen
 - **Klima**: Die Dossiers nutzen teils ältere Normalperioden (Ligurien 1961–1990 und 1971–2000). Für das Spiel gelten Normalwerte 1991–2020 der Wetterdienste, wo verfügbar; die Werte im Spiel (`39-klima.js`) haben Vorrang, Abweichungen begründen.
