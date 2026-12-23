@@ -8,9 +8,10 @@ const unlockReg = (id, def) => {
   return UNLOCKS[id];
 };
 // Kleidung & Deko-Sonderstücke (offen erweiterbar durch Regionen über unlockReg)
-unlockReg('hat:sugegasa', { cat: 'kleid', label: 'Sugegasa (Reishut)', hint: 'Tōhoku oder Jahr 2', defaultFree: false, year: 2, region: 'jp' });
-[['walk', 'Walkjacke', 'sued', 'Süddeutschland'], ['leinen', 'Leinenhemd', 'lig', 'Ligurien'], ['hanten', 'Hanten (Steppjacke)', 'jp', 'Tōhoku']].forEach(([k, label, region, n]) => unlockReg('over:' + k, { cat: 'kleid', label, hint: n + ' oder Jahr 2', defaultFree: false, year: 2, region }));
-unlockReg('pet:schildkroete', { cat: 'tier', label: 'Landschildkröte', hint: 'Ligurien oder Jahr 2', defaultFree: false, year: 2, region: 'lig' });
+// Stücke mit Heimat: dort von Anfang an frei (REG.frei im Paket), überall sonst ab dem zweiten Jahr
+const heimatReg = (id, cat, label) => { unlockReg(id, { cat, label, defaultFree: false, year: 2, heimat: true }); Object.defineProperty(UNLOCKS[id], 'hint', { get: () => { const R = Object.values(REGIONS).find((r) => r.frei && r.frei.was.includes(id)); return (R ? R.frei.n + ' oder ' : 'ab ') + 'Jahr 2'; } }); };
+[['hat:sugegasa', 'Sugegasa (Reishut)'], ['over:walk', 'Walkjacke'], ['over:leinen', 'Leinenhemd'], ['over:hanten', 'Hanten (Steppjacke)']].forEach(([id, n]) => heimatReg(id, 'kleid', n));
+heimatReg('pet:schildkroete', 'tier', 'Landschildkröte');
 unlockReg('deko:dusche', { cat: 'deko', label: 'Außendusche', hint: 'Ab Jahr 2 oder nach „Zehn Kilo“', defaultFree: false, year: 2, goal: 'kg10' });
 unlockReg('deko:metalltisch', { cat: 'deko', label: 'Metalltisch', hint: 'Nach der ersten Ernte', defaultFree: false, goal: 'ernte1' });
 // aus eigener Wolle und Seide (28n4-schafe.js, 28n6-seide.js)
@@ -29,7 +30,7 @@ const unlockMet = (rule) => {
   const g = typeof st !== 'undefined' && st && st.goals ? st.goals : {};
   if (rule.goal && g[rule.goal]) return true;
   if (rule.year && typeof st !== 'undefined' && st && gartenJahr() >= rule.year) return true;
-  if (rule.region && typeof REGK !== 'undefined' && REGK === rule.region) return true;
+  if (rule.heimat && REG.frei && REG.frei.was.includes(rule.id)) return true;
   return false;
 };
 const isFrei = (id) => {

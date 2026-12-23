@@ -102,7 +102,7 @@ const tutBegin = (fresh) => {
 // Einmalige Regionsbegrüßung (REG.intro), falls noch nicht gesehen
 const regIntroMaybe = () => {
   if (!REG || !(REG.intro || []).length || !store) return;
-  const key = 'wachstum-intro-' + (typeof REGK !== 'undefined' ? REGK : 'sued');
+  const key = 'wachstum-intro-' + REGK;
   try { if (store.getItem(key)) return; store.setItem(key, '1'); } catch (e) { return; }
   const zeig = () => {
     if (dlg.open || tourI >= 0) { setTimeout(zeig, 800); return; }

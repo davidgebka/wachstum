@@ -154,14 +154,20 @@ REGDEF.lig = (S) => ({
   monobloc: true,
   hedges: ['rosmarin', 'oleander', 'zypresse', 'tot'],
   well: 'pozzo',
+  werkzeug: 'terrakotta',
+  scheuche: 'sonnenhut',
+  frei: { n: 'Ligurien', was: ['over:leinen', 'pet:schildkroete'] },
+  // Stände vor v0.25 hatten noch das Startlayout aus Süddeutschland oder dessen Obstbäume
+  veraltet: (G) => (G.beds[0].name === 'Gemüsebeet West' && (!G.deko || !G.deko.length)) || !!(G.beds[2] && G.beds[2].name === 'Erbe & Orto Invernale' && G.trees && G.trees.some((t) => t.art === 'zwetschge')),
   deko: {
     plastikstuhl: { n: 'Eisenstuhl', c: TOPF.schieferblau, c2: TOPF.dunkelholz },
     monobloc: { n: 'Sedia Monobloc', c: TOPF.schnee, c2: TOPF.sand },
-    holzbank: { n: 'Steinbank', c: TOPF.sand, c2: TOPF.schiefer },
+    holzbank: { form: 'stein', n: 'Steinbank', c: TOPF.sand, c2: TOPF.schiefer },
     metalltisch: { n: 'Mosaiktisch', c: TOPF.stroh, c2: TOPF.schieferblau },
     dusche: { n: 'Mauerdusche', c: TOPF.lehm, c2: TOPF.schiefer },
     regal: { n: 'Terrakotta-Regal', c: TOPF.schieferblau, c2: TOPF.bronze },
-    brunnen: { n: 'Steinbrunnen (Pozzo)', c: TOPF.sand, c2: TOPF.schieferblau }
+    brunnen: { n: 'Steinbrunnen (Pozzo)', c: TOPF.sand, c2: TOPF.schieferblau },
+    kuebel: { n: 'Terrakotta-Kübel', c: TOPF.bronze, c2: TOPF.holz }
   },
   // Kleidung: Strohhut, Sonnenhut, Kappe, Regenkapuze + eigenes Standard-Outfit (docs/regionen/ligurien.txt Abschnitt 10)
   // Woran Lichterketten hängen dürfen (85h-strom.js)

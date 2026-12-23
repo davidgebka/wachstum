@@ -85,7 +85,7 @@ const edgeSide = (kind, s, soilCol) => {
 };
 let edgeK = '';
 const edgeTick = () => {
-    const kind = REG.edge, hs = (GARD.hedges || []).map((H) => H.s).join(''), key = [kind, GARD.lawn.w, GARD.lawn.d, hs, st.roots, (typeof REGK !== 'undefined' ? REGK : 'sued')].join('|');
+    const kind = REG.edge, hs = (GARD.hedges || []).map((H) => H.s).join(''), key = [kind, GARD.lawn.w, GARD.lawn.d, hs, st.roots, REGK].join('|');
     if (typeof pergolaG !== 'undefined') pergolaG.visible = !st.roots;
     if (typeof houseG !== 'undefined') { houseG.visible = !st.roots; if (!st.roots && typeof houseSeasonTick === 'function') houseSeasonTick(); }
   if (key !== edgeK) {
@@ -175,7 +175,7 @@ const houseSeasonTick = () => {
 };
 const buildHouse = () => {
   const h = typeof REG !== 'undefined' && REG && REG.house;
-  const key = [h ? 1 : 0, GARD.lawn.w, GARD.lawn.d, t3Tiefe(), (typeof REGK !== 'undefined' ? REGK : 'sued'), st.roots].join('|');
+  const key = [h ? 1 : 0, GARD.lawn.w, GARD.lawn.d, t3Tiefe(), REGK, st.roots].join('|');
   if (key === houseKey) return;
   houseKey = key;
   while (houseG.children.length) {

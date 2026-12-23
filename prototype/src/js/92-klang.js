@@ -87,7 +87,7 @@ const bellFurin = (m, t, v) => { const f = mtof(m); [1, 2.76].forEach((r, i) => 
 const MUSV = kat('MUSV', {
   classic: { pad: padTri, pluck: pluckClassic, bell: bellClassic, chord: 'triad' },
   med: { pad: padWarm, pluck: pluckMed, bell: bellMed, chord: 'triad' },
-  jp: { pad: padWarm, pluck: pluckKoto, bell: bellFurin, chord: 'quartal' }
+  koto: { pad: padWarm, pluck: pluckKoto, bell: bellFurin, chord: 'quartal' }
 });
 // Wetter- & Tageszeit-Einfluss auf die Musik (Regen, Schnee, Wind/Sturm, Hitze, Frost, Abend/Nacht)
 const musEnv = () => {

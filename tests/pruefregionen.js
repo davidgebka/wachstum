@@ -37,7 +37,7 @@ NEU.pruefbaum = { OBST: { krone: 'rund', n: 'Prüfbaum', baum: 'Prüfbaum', pl: 
   KRONE: { art: 'huelle', profil: [[0, 0.42], [0.2, 0.86], [0.45, 1], [0.72, 0.8], [0.92, 0.42]], lappen: 5, tiefe: 0.09 }, farben: { obst: { col: '@R', unripe: '@Gf', blos: '@Weiss' } }, PFLBUCH: { l: 'Arbor', h: 'nirgends', t: 'Nur für den Test.' } };
 NEU.pruefhecke = { HEDGE: { n: 'Prüfhecke', h0: 0.8, rate: 0.4, max: 2, cut: 1.5, leaf: [100, 300], winter: 0.5, t: 'Nur für den Test.' } };
 NEU.pruefvogel = { BIRDX: { n: 'Prüfvogel', w: 0.2 }, farben: { 'getier.voegel': { body: '@B', back: '@B', belly: '@Weiss', head: '@B', beak: '@Or', ring: '@Or', tail: '@B' } } };
-NEU.pruefbank = { DEKO_KAT: { n: 'Prüfbank', desc: 'Nur für den Test.', unlock: '', r: 0.8, s: 1, bau: 'gelbebank', var: { sued: { n: 'Prüfbank', c: TOPF.ocker, c2: TOPF.stroh } } } };`;
+NEU.pruefbank = { DEKO_KAT: { n: 'Prüfbank', desc: 'Nur für den Test.', unlock: '', r: 0.8, s: 1, bau: 'gelbebank', std: { n: 'Prüfbank', c: TOPF.ocker, c2: TOPF.stroh } } };`;
 const PRUEF = Object.keys(PAKET);
 const istPruef = (k) => PRUEF.includes(k);
 // Marken im gebauten Skript: Pakete vor dem Anlegen, Standorte hinten an LOCS. felder: { Region: 'feld: Wert, …' } überschreibt für einen Test

@@ -53,7 +53,7 @@ const weltPlayable = (r) => {
 };
 
 const weltGardenMeta = (k) => {
-  if (k === (typeof REGK !== 'undefined' ? REGK : 'sued')) {
+  if (k === REGK) {
     return { saved: true, active: true, year: st.year, day: Math.floor(st.day), beds: BEDS.length, name: GARD.name || (REG && REG.gardenName) || 'Unser Garten' };
   }
   if (!store) return { saved: false, active: false };
@@ -66,7 +66,7 @@ const weltGardenMeta = (k) => {
 
 const weltMapSVG = (selK, pal) => {
   const [cSea, cMid, cLand, cInk, cAcc] = pal;
-  const activeK = typeof REGK !== 'undefined' ? REGK : 'sued';
+  const activeK = REGK;
 
   // Feines Mercator-Gradnetz (Äquator, Wendekreise, ±30°, 60°N, Längengrade alle 30°)
   const lats = [60, 30, 23.44, 0, -23.44, -30].map((lt) => {
@@ -129,7 +129,7 @@ const weltMapSVG = (selK, pal) => {
 const weltMitte = (el, k) => { const w = el.querySelector('.wkRoll'), r = WELT_REG.find((x) => x.k === k); if (w && r) w.scrollLeft = weltXY(r.lat, r.lon)[0] / WELT_W * w.scrollWidth - w.clientWidth / 2; };
 
 const weltDialog = (selK, showMine, showInfo) => {
-  const curK = selK || (typeof REGK !== 'undefined' ? REGK : 'sued');
+  const curK = selK || REGK;
   const sel = WELT_REG.find((r) => r.k === curK) || WELT_REG[0];
   const pal = weltPalette(sel.k);
   const selPlay = weltPlayable(sel);

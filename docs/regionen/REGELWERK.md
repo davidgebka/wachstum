@@ -88,6 +88,7 @@ Ablauf, Fragerunde, Kataloge und Selbstabnahme stehen in [ABLAUF.md](ABLAUF.md).
 | `roofCatch` | freiwillig | Anteil des Dachregens, der im Speicher ankommt |
 | `view` | ja, eigener Wert | Startkamera: Blickrichtung mit freier Sicht auf die Beete |
 | `g0` | ja, eigener Wert | Startgarten: Grundstücksgröße (`lawn.w/d`), Wege, Beete, Bäume, Kompost, Schuppen, `deko` |
+| `veraltet` | freiwillig | Sehr alte Spielstände erkennen, die neu beginnen müssen: `(Garten) => ja/nein` |
 | `start` | ja, darf erben | Regeln für erzeugte Startgärten: Spannen für Breite, Tiefe, Zahl der Beete und Bäume, Mindestabstand, Wegbreite, `suedfrei` = nichts Hohes südlich der Beete |
 
 ### Pflanzen
@@ -122,6 +123,7 @@ Ablauf, Fragerunde, Kataloge und Selbstabnahme stehen in [ABLAUF.md](ABLAUF.md).
 ### Figur
 | Feld | Pflicht | Bedeutung |
 |---|---|---|
+| `frei` | ja, eigener Wert | Kleider und Tiere, die hier zu Hause sind: von Anfang an frei, in anderen Regionen ab Jahr 2 (`UNLOCKS` mit `heimat`); `n` = Ort im Hinweis |
 | `chr` | ja, eigener Wert | Kopfbedeckungen, Regenkleidung `regen` (Farbe, Schnitt, Stiefel) und Standardkleidung `def` |
 | `names` | ja, eigener Wert | Namensliste der Figur für den Namenswürfel, passend zu Region und Zeit |
 | `gesten` | ja, darf erben | Leerlauf-Gesten mit Gewicht `p`, Uhrzeit `von`/`bis`, Wetter und Ort. Handy (`phone`) nur in der Gegenwart (E10) |
@@ -139,9 +141,11 @@ Ablauf, Fragerunde, Kataloge und Selbstabnahme stehen in [ABLAUF.md](ABLAUF.md).
 | `edge` | ja, darf erben | Einfassung am Gartenrand |
 | `edgeSides` | freiwillig | Seiten mit Einfassung |
 | `labels` | ja, eigener Wert | Bezeichnungen des Regenspeichers in der Oberfläche (deutsch) |
-| `well` | ja, eigener Wert | Art des Brunnens |
+| `well` | ja, eigener Wert | Art des Brunnens (Katalog `BRUNNENART`) |
+| `werkzeug` | ja, eigener Wert | Farben und Form von Spaten, Rechen, Gießkanne, Schirm, Mäher und Nistkasten (Katalog `WERKZEUG`) |
+| `scheuche` | ja, eigener Wert | Art der Vogelscheuche (Katalog `SCHEUCHE`), Mantel und Hut in `props` |
 | `monobloc` | freiwillig | Monobloc-Stuhl im Katalog |
-| `deko` | ja, eigener Wert | Namen und Farben der Ausstattung |
+| `deko` | ja, eigener Wert | Namen und Farben der Ausstattung (`DEKO_KAT`), bei `holzbank` auch die Bauform aus `BANKART`; was fehlt, nimmt den Standard |
 
 ### Aussehen
 | Feld | Pflicht | Bedeutung |

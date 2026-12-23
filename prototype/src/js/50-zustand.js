@@ -141,14 +141,9 @@ const sanData = () => {
 // Profil über den Garten legen: Figur und Einstellungen gelten in jedem Garten (nicht beim Neuladen im Editor)
 const applyProfile = () => { if (!store || HOT.st || !PROFILE.st) return; PROF.forEach((k) => { if (k in PROFILE.st) st[k] = PROFILE.st[k]; }); };
 loadSaved(); applyProfile(); sanData();
-// Ältere Ligurien-Spielstände vor v0.25 hatten noch das Süddeutschland-Startlayout oder Apfel-/Birnen-/Zwetschgenbäume
-let ligMigrated = false;
-if (REGK === 'lig' && GARD.beds && GARD.beds[0] && (
-  (GARD.beds[0].name === 'Gemüsebeet West' && (!GARD.deko || !GARD.deko.length)) ||
-  (GARD.beds[2] && GARD.beds[2].name === 'Erbe & Orto Invernale' && GARD.trees && GARD.trees.some((t) => t.art === 'zwetschge'))
-)) {
-  GARD = G0(); ACTS = []; TACTS = []; buildModel(); ligMigrated = true;
-}
+// Sehr alte Stände, die nicht mehr zur Region passen, fangen mit ihrem heutigen Startgarten neu an; das Paket sagt, welche (REG.veraltet)
+let neuBegonnen = false;
+if (REG.veraltet && GARD.beds && GARD.beds[0] && REG.veraltet(GARD)) { GARD = G0(); ACTS = []; TACTS = []; buildModel(); neuBegonnen = true; }
 // Region wechseln (R2): Garten und Profil speichern, neue Region ins Profil, Seite neu laden. Jeder Garten behält seinen Stand.
 let REGNEXT = null; // Region nach dem Neuladen: das Speichern beim Verlassen der Seite (pagehide) darf sie nicht zurücksetzen
 const switchRegion = (k) => { if (!REGIONS[k] || k === REGK || !store) return false; save(); REGNEXT = k; let p = {}; try { p = JSON.parse(store.getItem(PKEY) || '{}') || {}; } catch (e) { p = {}; } p.v = 1; p.reg = k; p.unlocks = PROFILE.unlocks; store.setItem(PKEY, JSON.stringify(p)); location.reload(); return true; };
@@ -161,7 +156,7 @@ const save = () => {
   figSync();
   try { const s = snapState(); store.setItem(SKEY, JSON.stringify({ v: 2, gv: GV, t: Date.now(), day: st.day, speed: st.speed, seen: st.seen, autoWater, gard: s.gard, acts: ACTS, tacts: TACTS, carry: CARRY, hist: HIST, jour: JOUR, realwx: REALWX, st: { year: st.year, seenY: st.seenY, realCal: st.realCal, done: st.done, vpick: st.vpick, hpick: st.hpick, rotNext: st.rotNext, heap0: st.heap0, wheelMin: !!st.wheelMin, mode: st.mode, chr: st.chr, pick: st.pick, hedgehog: st.hedgehog, tour: st.tour, yrs: st.yrs, goals: st.goals, seeds: st.seeds, reiser: st.reiser, hour: st.hour, wAsk: st.wAsk, chrAuto: st.chrAuto, gloss: st.gloss, rcp: st.rcp, rec: st.rec, t0: st.t0, wish: st.wish, grass: st.grass, sound: !!st.sound, music: !!st.music, vol: st.vol, follow: !!st.follow, watch: !!st.watch, hilf: !!st.hilf, meadow: st.meadow, vb: st.vb, feed: st.feed, sheetMin: st.sheetMin, infoSeen: st.infoSeen, tut: st.tut, darre: st.darre, glas: st.glas, verbr: st.verbr, mit: st.mit } })); store.setItem(PKEY, JSON.stringify({ v: 1, reg: REGNEXT || REGK, unlocks: PROFILE.unlocks, st: Object.fromEntries(PROF.map((k) => [k, st[k]])) })); } catch (e) { if (!saveWarned && e && (e.name === 'QuotaExceededError' || e.code === 22) && typeof toast === 'function') { saveWarned = true; toast('Speicher im Browser ist voll – Änderungen können nicht dauerhaft gesichert werden.'); } }
 };
-if (ligMigrated) save();
+if (neuBegonnen) save();
 window.claude?.hot?.snapshot?.(snapState);
 let cutVer = 0;
 // heute: nur im Startjahr gibt es gemessene Tage, danach ist alles Prognose

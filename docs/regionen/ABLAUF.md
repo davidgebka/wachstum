@@ -103,14 +103,15 @@ Der Rest hat noch eigene Stellen:
 | **Wilder Gast** | `41-schaeden.js`, `67b-wildschwein.js`, Schema |
 | **Nutztierrasse** | Paket `nutz`; neue Art: Rahmen `28n-`, `67c-`, `85u-` |
 | **Hütte, Speicher, Kompost, Rankhilfe** | `28-schuppen.js`, `28b-`, `28e-`; Bild `60b-schuppen.js`, `59-bauteile.js`, `68c-` |
-| **Möbel, Werkzeug, Vogelscheuche** | `85m-deko.js` (Farben und eigene Form), Sitzhöhe `91b-rast.js`, `64-figur.js`, `85c-` |
-| **Kleidung** | `00n1-puppe-teile.js`, `00n2-`, Freischalten `12c-frei.js`. Hüte auf kahlem Kopf, langem Haar und in allen fünf Ansichten ansehen |
+| **Möbel, Brunnen** | Farbe und Form im Paket: `deko.<möbel>` (`c`, `c2`, bei der Bank `form`), `well`; neue Formen in `BANKART`, `BRUNNENART` (`85m-deko.js`) |
+| **Werkzeug, Vogelscheuche** | im Paket `werkzeug`, `scheuche`; neue Formen in `WERKZEUG` (`64-figur.js`), `SCHEUCHE` (`85c-`) |
+| **Kleidung** | `00n1-puppe-teile.js`, `00n2-`, Freischalten im Paket `frei`. Hüte auf kahlem Kopf, langem Haar und in allen fünf Ansichten ansehen |
 | **Pause** | `RASTDRAW` in `91b-rast.js`; `64-figur.js` für das, was die Figur in der Hand hält |
 | **Klang** | `92-klang.js` (`AMBK`, `CALLK`, `MUSV`) |
 | **Kürzel der Region** | zwei bis acht Kleinbuchstaben; ein längeres lädt still Süddeutschland |
 | **Standort** | `39-klima.js`, `LOCS` in `40-simulation.js` **nur hinten anhängen**, Weltkarte `85n-` |
 
-Was das Werkzeug unter „4. Stellen“ nennt, einzeln durchgehen: Dort kennt der Code andere Regionen beim Namen, die neue nicht, und zeigt still das Bild von Süddeutschland.
+Was das Werkzeug unter „4. Stellen“ nennt, einzeln durchgehen: Dort kennt der Code andere Regionen beim Namen, die neue nicht, und zeigt still das Bild von Süddeutschland. Eine Abfrage nach dem Namen einer Region außerhalb der Pakete lehnt `check-regions.js` ab: Was eine Region anders macht, wird ein Feld im Paket oder eine Form im Katalog.
 
 ## Phase 5: Paket
 - Reihenfolge: Rahmen und Standort, Startgarten und Kamera, Farben, Bauten, Pflanzen, Tiere, Figur, Pause, Klang, Sprache, Rezepte, Ziele.

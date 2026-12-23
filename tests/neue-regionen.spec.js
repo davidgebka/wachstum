@@ -60,15 +60,3 @@ test('Bekannte Lücken: was heute nicht fehlen darf (Y5)', async () => {
   } catch (e) { da.push(f); }
   expect(da).toEqual(['cats: []', 'komposte: []', 'tanks: []', 'haltbar: undefined']);
 });
-
-test('Bekannte Lücken: Dateien, die eine Region beim Namen kennen (Y3, Y4)', () => {
-  const JS = path.join(__dirname, '..', 'prototype', 'src', 'js'), K = REGIONEN.filter((k) => k !== 'sued').join('|');
-  const re = new RegExp(`(?:^|[\\s{(,])(?:${K}): |'(?:${K})'|jpHof\\(|ligTerrace\\(`);
-  const da = fs.readdirSync(JS).filter((f) => f.endsWith('.js') && !f.startsWith('15-region-') && fs.readFileSync(path.join(JS, f), 'utf8').split('\n').some((z) => !/ lat: .* reg: '/.test(z) && re.test(z.replace(/(^|\s)\/\/.*$/, ''))));
-  expect(da).toEqual([
-    '00g-stil-licht.js', '00n1-puppe-teile.js', '12c-frei.js', '28n3-enten.js', '29-gelaende.js', '29b-land.js', '29c-wuerfeln.js', '30-garten.js', '50-zustand.js', '60c-einfassung.js', '64-figur.js', '67b-wildschwein.js',
-    '84-gartenbau.js', '84c-platz.js', '85c-vogelscheuche.js', '85m-deko.js',
-    '85n-weltkarte.js', // darf bleiben: die Karte kennt alle Regionen, auch die geplanten
-    '85q-wuerfeln.js', '91b-rast.js', '91c-vorhaben.js', '92-klang.js', '93-wiese.js'
-  ]);
-});

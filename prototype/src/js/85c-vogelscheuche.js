@@ -9,20 +9,26 @@ const scareRingM = new THREE.MeshBasicMaterial({ color: MOEBC.scheuchRing, trans
 const scareFillM = new THREE.MeshBasicMaterial({ color: MOEBC.scheuchFlaeche, transparent: true, opacity: 0.16, depthWrite: false });
 let scareMesh = null, scareKey = '';
 const hexCss = (v) => (typeof v === 'number' ? '#' + v.toString(16).padStart(6, '0') : v);
+// Arten der Vogelscheuche, die Region wählt eine (REG.scheuche). form: Zeichnung; krempe: halbe Breite des Huts; Farben als Rolle der Region oder fest
+const SCHEUCHE = kat('SCHEUCHE', {
+  stroh: { form: 'mantel', krempe: 44 },
+  sonnenhut: { form: 'mantel', krempe: 50, schal: '#3f6b52' }, // breiter Hut gegen die Sonne
+  noragi: { form: 'noragi', pfahl: '#9c9258', schal: '#3b4a62', kopf: '#f0e7d2' } // Kakashi: Bambus, Arbeitsjacke, Riedhut
+});
 const drawScare2D = (g, coatCol, hatCol) => {
-  const rk = typeof REGK !== 'undefined' ? REGK : 'sued';
+  const art = SCHEUCHE[regF('scheuche')] || SCHEUCHE.stroh;
   const cC = hexCss(coatCol), hC = hexCss(hatCol);
   const rp = (typeof REG !== 'undefined' && REG && REG.props) || {};
   const pal = (r, fb) => (rp[r] != null ? hexCss(rp[r]) : (typeof STYLE !== 'undefined' && STYLE.palette && STYLE.aufl && STYLE.palette.rollen && STYLE.palette.rollen[r] ? STYLE.aufl('@' + r) : fb));
   const dk = (hex, a = 0.2) => { const s = String(hex).replace('#', ''), n = parseInt(s.length === 3 ? s.replace(/(.)/g, '$1$1') : s, 16), f = (v) => Math.max(0, Math.min(255, Math.round(v * (1 - a)))); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; };
   const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
-  const poleC = rk === 'jp' ? '#9c9258' : pal('Holz', '#7a4a2a'), poleD = dk(poleC, 0.24), strawC = pal('Y', '#e8ad2e'), patchC = pal('C', '#ecd49a');
-  const scarfC = rk === 'jp' ? '#3b4a62' : rk === 'lig' ? '#3f6b52' : pal('R', '#d93829'), scarfD = dk(scarfC, 0.2), headC = rk === 'jp' ? '#f0e7d2' : pal('C', '#e5cf9f'), cheekC = pal('P', TOPF.altrosa), inkC = pal('K', TOPF.tinte);
+  const poleC = art.pfahl || pal('Holz', '#7a4a2a'), poleD = dk(poleC, 0.24), strawC = pal('Y', '#e8ad2e'), patchC = pal('C', '#ecd49a');
+  const scarfC = art.schal || pal('R', '#d93829'), scarfD = dk(scarfC, 0.2), headC = art.kopf || pal('C', '#e5cf9f'), cheekC = pal('P', TOPF.altrosa), inkC = pal('K', TOPF.tinte);
   const cx = 100;
-  // Pfahl + Querlatte (Bambus für jp, Holz sonst)
+  // Pfahl + Querlatte (Bambus oder Holz)
   g.fillStyle = poleC; rr(g, cx - 5, 62, 10, 174, 4); g.fill();
   g.fillStyle = poleD; rr(g, cx - 64, 104, 128, 10, 4); g.fill();
-  if (rk === 'jp') {
+  if (art.form === 'noragi') {
     // Bambusknoten
     g.fillStyle = dk(poleC, 0.35); [120, 156, 192, 224].forEach((y) => g.fillRect(cx - 5, y, 10, 2.5));
     // Noragi/Kimono-Mantel mit breitem Obi-Gürtel
@@ -67,8 +73,8 @@ const drawScare2D = (g, coatCol, hatCol) => {
   g.fillStyle = inkC; g.beginPath(); g.arc(cx - 9, 64, 3.6, 0, Math.PI * 2); g.arc(cx + 9, 64, 3.6, 0, Math.PI * 2); g.fill();
   g.strokeStyle = inkC; g.lineWidth = 2.4; g.lineCap = 'round';
   g.beginPath(); g.moveTo(cx - 9, 76); g.quadraticCurveTo(cx, 83, cx + 9, 76); g.stroke();
-  // Schiefer Stroh-/Filzhut (in Ligurien breiterer Sonnenhut)
-  const brim = rk === 'lig' ? 50 : 44;
+  // Schiefer Stroh-/Filzhut
+  const brim = art.krempe;
   g.save(); g.translate(cx, 45); g.rotate(-0.11);
   g.fillStyle = dk(hC, 0.14); g.beginPath(); g.ellipse(0, 3, brim, 10, 0, 0, Math.PI * 2); g.fill();
   g.fillStyle = hC; g.beginPath(); g.ellipse(0, 0, brim - 1, 8.5, 0, 0, Math.PI * 2); g.fill();
@@ -98,7 +104,7 @@ const updScare = () => {
       const rp = (typeof REG !== 'undefined' && REG && REG.props) || {};
       const cList = rp.scareCoats || SCOAT, hList = rp.scareHats || SHAT;
       const cCol = cList[(s.coat || 0) % cList.length], hCol = hList[(s.hat || 0) % hList.length];
-      const sk = (typeof REGK !== 'undefined' ? REGK : 'sued') + '|' + cCol + '|' + hCol;
+      const sk = cCol + '|' + hCol;
       if (sk !== scareKey2D) {
         scareKey2D = sk; if (scareTex2D) scareTex2D.dispose();
         const cv = document.createElement('canvas'); cv.width = 400; cv.height = 480;

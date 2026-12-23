@@ -204,14 +204,18 @@ REGDEF.jp = (S) => ({
   monobloc: true,
   hedges: ['kamelie', 'tee', 'azalee', 'tot'],
   well: 'ido',
+  werkzeug: 'bambus',
+  scheuche: 'noragi',
+  frei: { n: 'Tōhoku', was: ['hat:sugegasa', 'over:hanten'] },
   deko: {
     plastikstuhl: { n: 'Klappstuhl', c: TOPF.schieferblau, c2: TOPF.dunkelholz },
     monobloc: { n: 'Monobloc-Stuhl', c: TOPF.schnee, c2: TOPF.sand },
-    holzbank: { n: 'Holzbank (Engawa)', c: TOPF.holz, c2: TOPF.dunkelholz },
+    holzbank: { form: 'flach', n: 'Holzbank (Engawa)', c: TOPF.holz, c2: TOPF.dunkelholz },
     metalltisch: { n: 'Teetisch', c: TOPF.holz, c2: TOPF.dunkelholz },
     dusche: { n: 'Gartenbrause', c: TOPF.schiefer, c2: TOPF.schieferblau },
     regal: { n: 'Zedern-Bambus-Regal', c: TOPF.holz, c2: TOPF.schiefer },
-    brunnen: { n: 'Holzbrunnen (Ido)', c: TOPF.dunkelholz, c2: TOPF.dunkelholz }
+    brunnen: { n: 'Holzbrunnen (Ido)', c: TOPF.dunkelholz, c2: TOPF.dunkelholz },
+    kuebel: { n: 'Keramik-Kübel', c: TOPF.holz, c2: TOPF.dunkelholz }
   },
   // Regionale Kleidung: Indigo-Noragi / Monpe mit Sugegasa-Riedhut (docs/regionen/tohoku.txt Abschnitt 11)
   // Woran Lichterketten hängen dürfen (85h-strom.js)
@@ -314,7 +318,7 @@ REGDEF.jp = (S) => ({
   amb: [{ k: 'zikade', von: 180, bis: 250, p: 2 }, { k: 'frosch', von: 130, bis: 230, p: 1 }, { k: 'windspiel', von: 160, bis: 260, p: 1 }],
   // Regionale Musik: japanische Yo-Pentatonik, Quarten-/Quintenflächen, Koto-Zupf und Furin-Glocken
   music: {
-    voice: 'jp',
+    voice: 'koto',
     scale: [0, 2, 4, 5, 7, 9, 10],
     penta: [0, 2, 5, 7, 9],
     progs: [[0, 3, 4, 0], [0, 5, 3, 0], [3, 0, 5, 4], [0, 4, 3, 0]],

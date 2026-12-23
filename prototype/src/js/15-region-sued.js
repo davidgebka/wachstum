@@ -136,6 +136,9 @@ REGIONS.sued = {
   monobloc: true,
   hedges: ['wild', 'hainbuche', 'liguster', 'tot'],
   well: 'pumpe',
+  werkzeug: 'stahl',
+  scheuche: 'stroh',
+  frei: { n: 'Süddeutschland', was: ['over:walk'] },
   deko: {
     plastikstuhl: { n: 'Gartenstuhl', c: TOPF.schnee, c2: TOPF.sand },
     monobloc: { n: 'Weißer Monobloc', c: TOPF.schnee, c2: TOPF.sand },

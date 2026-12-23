@@ -72,6 +72,7 @@ const SCHEMA = {
   roofCatch: { g: 'Schalter', pf: 'frei', f: zahl(0, 1), t: 'Anteil des Dachregens, der im Speicher ankommt' },
   view: { g: 'Schalter', pf: 'live', eigen: 1, f: obj({ az: zahl(0, 360) }), t: 'Startkamera: Blickrichtung mit freier Sicht auf die Beete' },
   g0: { g: 'Schalter', pf: 'live', eigen: 1, f: P.fn, t: 'Startgarten: Grundstücksgröße (`lawn.w/d`), Wege, Beete, Bäume, Kompost, Schuppen, `deko`' },
+  veraltet: { g: 'Schalter', pf: 'frei', f: P.fn, t: 'Sehr alte Spielstände erkennen, die neu beginnen müssen: `(Garten) => ja/nein`' },
   start: { g: 'Schalter', pf: 'live', f: obj({ w: spanne(4, 24), d: spanne(4, 20), beete: spanne(1, 8), baeume: spanne(0, 6), abstand: zahl(0.2, 2), weg: zahl(0.3, 1.5), suedfrei: P.ja }), t: 'Regeln für erzeugte Startgärten: Spannen für Breite, Tiefe, Zahl der Beete und Bäume, Mindestabstand, Wegbreite, `suedfrei` = nichts Hohes südlich der Beete' },
   // Pflanzen
   trees: { g: 'Pflanzen', pf: 'live', eigen: 1, f: eindeutig(liste(P.text, 2)), t: 'Obstarten aus `OBST`' },
@@ -89,6 +90,7 @@ const SCHEMA = {
   cats: { g: 'Tiere', pf: 'live', eigen: 1, f: liste(obj({ id: P.text, n: P.text, fell: P.text, ch: P.text, dig: zahl(0, 3), p: zahl(1, 100), t: P.text }), 1), t: 'Nachbarskatzen, die zu Besuch kommen' },
   pets: { g: 'Tiere', pf: 'live', eigen: 1, f: obj({ arten: eindeutig(liste(eins(...TIERE), 1)), start: liste(tier), def: werte((v) => (v && P.text(v.n) === '' ? '' : 'n fehlt')), names: werte(NAMEN), 'besuch?': eindeutig(liste(eins(...TIERE))) }), t: 'Haustiere: erlaubte `arten`, Startliste, Voreinstellung, Namenslisten je Art, `besuch` = erlaubte Besuchstiere' },
   // Figur
+  frei: { g: 'Figur', pf: 'live', eigen: 1, f: obj({ n: P.text, was: eindeutig(liste(eins(...keys('UNLOCKS')))) }), t: 'Kleider und Tiere, die hier zu Hause sind: von Anfang an frei, in anderen Regionen ab Jahr 2 (`UNLOCKS` mit `heimat`); `n` = Ort im Hinweis' },
   chr: { g: 'Figur', pf: 'live', eigen: 1, f: obj({ hats: liste(P.text), regen: obj({ farbe: topf, schnitt: eins('knebel', 'wachs', 'anzug'), stiefel: topf }), 'def?': werte(() => '') }), t: 'Kopfbedeckungen, Regenkleidung `regen` (Farbe, Schnitt, Stiefel) und Standardkleidung `def`' },
   names: { g: 'Figur', pf: 'live', eigen: 1, f: obj({ figur: NAMEN }), t: 'Namensliste der Figur für den Namenswürfel, passend zu Region und Zeit' },
   gesten: { g: 'Figur', pf: 'live', f: liste(obj({ k: eins(...GESTEN), 'p?': zahl(0, 1), 'von?': zahl(0, 24), 'bis?': zahl(0, 24), 'wetter?': eins('trocken', 'regen', 'heiss', 'kalt'), 'ort?': eins('beet', 'baum', 'schuppen', 'sitz') }), 2), t: 'Leerlauf-Gesten mit Gewicht `p`, Uhrzeit `von`/`bis`, Wetter und Ort. Handy (`phone`) nur in der Gegenwart (E10)' },
@@ -103,9 +105,11 @@ const SCHEMA = {
   edge: { g: 'Bauten', pf: 'live', f: P.text, t: 'Einfassung am Gartenrand' },
   edgeSides: { g: 'Bauten', pf: 'frei', f: eindeutig(liste(eins('N', 'O', 'S', 'W', 'E'))), t: 'Seiten mit Einfassung' },
   labels: { g: 'Bauten', pf: 'live', eigen: 1, f: obj({ tank: P.text, tankPl: P.text, tankCrack: P.text, tank2Add: P.text, tank2Del: P.text }), t: 'Bezeichnungen des Regenspeichers in der Oberfläche (deutsch)' },
-  well: { g: 'Bauten', pf: 'live', eigen: 1, f: P.text, t: 'Art des Brunnens' },
+  well: { g: 'Bauten', pf: 'live', eigen: 1, f: eins(...keys('BRUNNENART')), t: 'Art des Brunnens (Katalog `BRUNNENART`)' },
+  werkzeug: { g: 'Bauten', pf: 'live', eigen: 1, f: eins(...keys('WERKZEUG')), t: 'Farben und Form von Spaten, Rechen, Gießkanne, Schirm, Mäher und Nistkasten (Katalog `WERKZEUG`)' },
+  scheuche: { g: 'Bauten', pf: 'live', eigen: 1, f: eins(...keys('SCHEUCHE')), t: 'Art der Vogelscheuche (Katalog `SCHEUCHE`), Mantel und Hut in `props`' },
   monobloc: { g: 'Bauten', pf: 'frei', f: P.ja, t: 'Monobloc-Stuhl im Katalog' },
-  deko: { g: 'Bauten', pf: 'live', eigen: 1, f: werte(obj({ n: P.text, c: P.farbe, c2: P.farbe })), t: 'Namen und Farben der Ausstattung' },
+  deko: { g: 'Bauten', pf: 'live', eigen: 1, f: werte(obj({ n: P.text, c: P.farbe, c2: P.farbe, 'form?': eins(...keys('BANKART')) })), t: 'Namen und Farben der Ausstattung (`DEKO_KAT`), bei `holzbank` auch die Bauform aus `BANKART`; was fehlt, nimmt den Standard' },
   // Aussehen
   ownLook: { g: 'Aussehen', pf: 'frei', f: P.ja, t: 'Eigene Farben; außer in Süddeutschland immer `true`' },
   style: { g: 'Aussehen', pf: 'live', f: P.text, t: 'Stil des Pakets' },
@@ -115,7 +119,7 @@ const SCHEMA = {
   props: { g: 'Aussehen', pf: 'live', eigen: 1, f: werte((v) => (Array.isArray(v) ? liste(P.farbe, 1)(v) : P.farbe(v))), t: 'Farben fester Gegenstände' },
   // Klang
   amb: { g: 'Klang', pf: 'live', eigen: 1, f: liste(obj({ k: P.text }, true), 1), t: 'Umgebungsgeräusche aus `AMBK`' },
-  music: { g: 'Klang', pf: 'live', eigen: 1, f: obj({ voice: P.text, scale: liste(zahl(0, 11), 7), penta: liste(zahl(0, 11), 4), progs: liste(liste(zahl(0, 6), 2), 1), rootOff: zahl(-12, 12), bpmScale: zahl(0.5, 2), densScale: zahl(0.3, 2) }), t: 'Tonart, Akkordfolgen, Klangfarbe aus `MUSV`' },
+  music: { g: 'Klang', pf: 'live', eigen: 1, f: obj({ voice: eins(...keys('MUSV')), scale: liste(zahl(0, 11), 7), penta: liste(zahl(0, 11), 4), progs: liste(liste(zahl(0, 6), 2), 1), rootOff: zahl(-12, 12), bpmScale: zahl(0.5, 2), densScale: zahl(0.3, 2) }), t: 'Tonart, Akkordfolgen, Klangfarbe aus `MUSV`' },
   // Sprache und Ziele
   say: { g: 'Sprache und Ziele', pf: 'live', eigen: 1, f: werte((v) => (v === null || Array.isArray(v) || typeof v === 'object' ? '' : 'Liste erwartet')), t: 'Sprüche: 100 % der `SAYS`-Schlüssel in der Landessprache' },
   moodLine: { g: 'Sprache und Ziele', pf: 'frei', fremd: 1, f: werte(P.text), t: 'Zustand eines Beets als Satzende' },
