@@ -185,7 +185,7 @@ const evOfBed = (b) => {
 let taskCache = null;
 const genTasks = () => {
   if (taskCache && taskCache.v === planVer) return taskCache.t;
-  const out = [{ a: 128, e: 135, b: -1, t: 'Eisheiligen: Vlies für die Nacht bereitlegen' }, { a: 70, e: 100, b: -1, t: 'Komposthaufen umsetzen: lockert, bringt Luft, die Rotte geht schneller', act: 'turn', heap: 1 }].filter((t) => !t.heap || GIBT.kompost), seen = {};
+  const out = [{ a: seas('eisVon'), e: seas('eisBis'), b: -1, t: 'Eisheiligen: Vlies für die Nacht bereitlegen' }, { a: 70, e: 100, b: -1, t: 'Komposthaufen umsetzen: lockert, bringt Luft, die Rotte geht schneller', act: 'turn', heap: 1 }].filter((t) => (t.heap ? GIBT.kompost : t.a > 0)), seen = {};
   const add = (t) => { const id = t.b + t.t + Math.round(t.a / 5); if (seen[id]) return; seen[id] = 1; out.push(t); };
   BEDS.forEach((b) => b.cells.forEach((c) => c.plan.forEach((p, pi) => {
     const nm = nmK(p.k), anc = { a: p.a, m: p.m, null: 0 };
@@ -200,7 +200,7 @@ const genTasks = () => {
       if (HARDEN[p.k]) add({ a: p.a - 8, e: p.a - 1, b: -1, c: p.k, pre: 1, t: nm + ' abhärten: tagsüber nach draußen' });
     }
     const nx = c.plan[pi + 1], e = endOf(p);
-    if ((p.k === 'B' || p.k === 'P' || p.k === 'K' || p.k === 'Z') && e < 245 && (!nx || nx.a - e > 25)) add({ a: e - 4, e: e + 8, b: b.n, c: p.k, t: 'Nach ' + (p.k === 'B' ? 'den Bohnen' : p.k === 'P' ? 'den Kartoffeln' : p.k === 'Z' ? 'den Zwiebeln' : 'dem Kohlrabi') + ' ist Platz: Nachkultur oder Gründüngung säen' });
+    if ((p.k === 'B' || p.k === 'P' || p.k === 'K' || p.k === 'Z') && e < seas('nachkulturBis') && (!nx || nx.a - e > 25)) add({ a: e - 4, e: e + 8, b: b.n, c: p.k, t: 'Nach ' + (p.k === 'B' ? 'den Bohnen' : p.k === 'P' ? 'den Kartoffeln' : p.k === 'Z' ? 'den Zwiebeln' : 'dem Kohlrabi') + ' ist Platz: Nachkultur oder Gründüngung säen' });
   })));
   taskCache = { v: planVer, t: out };
   return out;

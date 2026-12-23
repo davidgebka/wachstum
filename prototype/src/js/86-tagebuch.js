@@ -17,7 +17,7 @@ const jCrops = (bid) => [...new Set(cells.filter((c) => !bid || c.b.id === bid).
 const jForm = (type, bid, k) => {
   const d = Math.floor(st.day), crops = jCrops(bid);
   let h = '<div class="jform" data-type="' + type + '"><div class="seg" role="group" aria-label="Art des Eintrags">' + Object.entries(JT).map(([t, n]) => '<button data-jt="' + t + '" aria-pressed="' + (t === type) + '">' + n + '</button>').join('') + '</div>';
-  h += '<div class="stp"><span>Tag</span><button class="mini" data-jd="-1" aria-label="Einen Tag früher">−</button><b id="jDay" data-d="' + d + '">' + fmt(d) + ' ' + st.year + '</b><button class="mini" data-jd="1" aria-label="Einen Tag später">+</button></div>';
+  h += '<div class="stp"><span>Tag</span><button class="mini" data-jd="-1" aria-label="Einen Tag früher">−</button><b id="jDay" data-d="' + d + '">' + fmt(d) + ' ' + jahrVon(st.year, dm(d)[1]) + '</b><button class="mini" data-jd="1" aria-label="Einen Tag später">+</button></div>';
   h += '<label class="fld"><span>Beet</span><select id="jBed"><option value="">ganzer Garten</option>' + BEDS.map((b) => '<option value="' + b.id + '"' + (b.id === bid ? ' selected' : '') + '>' + beetN(b) + '</option>').join('') + '</select></label>';
   h += '<div class="jh"' + (type === 'harvest' ? '' : ' hidden') + '><label class="fld"><span>Kultur</span><select id="jK">' + crops.map((x) => '<option value="' + x + '"' + (x === k ? ' selected' : '') + '>' + nmK(x) + '</option>').join('') + '</select></label><label class="fld"><span>Menge in kg</span><input id="jKg" type="number" inputmode="decimal" min="0" max="500" step="0.05" value="0.5"></label></div>';
   h += '<label class="fld"><span>Notiz (freiwillig)</span><input id="jTxt" maxlength="140" placeholder="z. B. erste reife Tomate, Hagel, gemulcht"></label>';
@@ -27,7 +27,7 @@ const bindJForm = (el, after) => {
   const f = el.querySelector('.jform'); if (!f) return;
   f.querySelectorAll('[data-jt]').forEach((b) => { b.onclick = () => { f.dataset.type = b.dataset.jt; f.querySelectorAll('[data-jt]').forEach((x) => x.setAttribute('aria-pressed', x === b)); f.querySelector('.jh').hidden = b.dataset.jt !== 'harvest'; }; });
   const jb = f.querySelector('#jBed'), jk = f.querySelector('#jK'); if (jb && jk) jb.onchange = () => { const v = jk.value; jk.innerHTML = jCrops(jb.value).map((x) => '<option value="' + x + '"' + (x === v ? ' selected' : '') + '>' + nmK(x) + '</option>').join(''); };
-  f.querySelectorAll('[data-jd]').forEach((b) => { b.onclick = () => { const e = $('#jDay'), d = Math.max(1, Math.min(365, +e.dataset.d + +b.dataset.jd)); e.dataset.d = d; e.textContent = fmt(d) + ' ' + st.year; }; });
+  f.querySelectorAll('[data-jd]').forEach((b) => { b.onclick = () => { const e = $('#jDay'), d = Math.max(1, Math.min(365, +e.dataset.d + +b.dataset.jd)); e.dataset.d = d; e.textContent = fmt(d) + ' ' + jahrVon(st.year, dm(d)[1]); }; });
   f.querySelector('[data-x="jsave"]').onclick = () => {
     const t = f.dataset.type, e = { t, y: st.year, d: +$('#jDay').dataset.d, b: $('#jBed').value || null, txt: $('#jTxt').value.trim().slice(0, 140) };
     const say = (m) => { f.querySelector('[data-x="jmsg"]').textContent = m; };
@@ -58,7 +58,7 @@ const download = async (filename, data, type) => {
   if (dlNS) { try { await dlNS.save({ filename, data }); return true; } catch (e) { return false; } }
   try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = filename; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800); return true; } catch (e) { return false; }
 };
-const isoDay = (y, d) => { const [dd, m] = dm(Math.min(365, d)), t = new Date(Date.UTC(y, m, dd + Math.max(0, Math.floor(d) - 365))); return t.toISOString().slice(0, 10).replace(/-/g, ''); };
+const isoDay = (y, d) => { const [dd, m] = dm(Math.min(365, d)), t = new Date(Date.UTC(jahrVon(y, m), m, dd + Math.max(0, Math.floor(d) - 365))); return t.toISOString().slice(0, 10).replace(/-/g, ''); };
 const csvQ = (v) => '"' + String(v).replace(/^([=+\-@\t\r])/, "'$1").replace(/"/g, '""') + '"';
 const planCSV = () => { const rows = [['Beet', 'Reihe', 'Platz', 'Kultur', 'Sorte', 'Gesät/gepflanzt', 'Ernte ab', 'Ende', 'Ertrag erwartet (kg)']]; cells.forEach((c) => c.plan.forEach((p, pi) => { const [h0] = p.hw || [p.m]; rows.push([beetN(c.b), c.j + 1, c.i + 1, nmK(p.k), p.n, fmt(p.a), YLD[p.k] ? fmt(h0) : '', fmt(endOf(p)), YLD[p.k] ? (YLD[p.k] * c.yf[pi]).toFixed(2).replace('.', ',') : '']); })); return '﻿' + rows.map((r) => r.map(csvQ).join(';')).join('\r\n'); };
 const jourCSV = () => '﻿' + [['Jahr', 'Tag', 'Art', 'Beet', 'Kultur', 'kg', 'Notiz']].concat(JOUR.map((j) => [j.y, fmt(j.d), JT[j.t], j.b || '', j.k ? nmK(j.k) : '', j.kg != null ? String(j.kg).replace('.', ',') : '', j.txt || ''])).map((r) => r.map(csvQ).join(';')).join('\r\n');
@@ -68,7 +68,7 @@ const tasksICS = () => {
   return L.concat(['END:VCALENDAR']).join('\r\n');
 };
 const printPlan = () => {
-  const y = st.year; let h = '<h1>' + esc(GARD.name || 'Unser Garten') + ' · Pflanzplan ' + y + '</h1><p>' + locNow().n + ' · ' + BEDS.length + ' Beete · ' + AREA.toFixed(1).replace('.', ',') + ' m² · Raster 30 cm</p>';
+  const y = st.year; let h = '<h1>' + esc(GARD.name || 'Unser Garten') + ' · Pflanzplan ' + jahrT(y) + '</h1><p>' + locNow().n + ' · ' + BEDS.length + ' Beete · ' + AREA.toFixed(1).replace('.', ',') + ' m² · Raster 30 cm</p>';
   BEDS.forEach((b) => {
     h += '<h2>' + beetN(b) + ' <small>' + m1(b.w) + ' × ' + m1(b.d) + ' m, ' + SOIL[b.type].lbl + '</small></h2><table class="pg">';
     for (let j = 0; j < b.nz; j++) { h += '<tr>'; for (let i = 0; i < b.nx; i++) { const c = b.cells[j * b.nx + i]; h += '<td style="background:' + (c.plan.length ? COL[mainK(c)] || UIC.tagebuchGrau : UIC.tagebuchLeer) + '">' + c.plan.map((p) => nmK(p.k).slice(0, 4)).join(' › ') + '</td>'; } h += '</tr>'; }
@@ -79,7 +79,7 @@ const printPlan = () => {
     h += '</table>';
   });
   { const L = shopList(); if (L.length) h += '<h2>Einkaufsliste</h2><table class="pl"><tr><th>Kultur</th><th>Was</th><th>Menge</th><th>ab</th></tr>' + L.map((r) => '<tr><td>' + esc(r.nm) + '</td><td>' + r.what + '</td><td>' + r.qty + '</td><td>' + fmt(r.by) + '</td></tr>').join('') + '</table>'; }
-  h += '<h2>Aufgaben nach Monat</h2>'; MONL.forEach((mn, m) => { const a = fromM(m), e = m === 11 ? 365 : fromM(m + 1) - 1, ts = genTasks().filter((t) => t.a <= e && t.e >= a).sort((x, y) => Math.max(x.a, a) - Math.max(y.a, a)); if (ts.length) h += '<h3>' + mn + '</h3><ul>' + ts.map((t) => '<li>' + (t.a < a ? 'laufend' : fmt(Math.max(t.a, 1))) + ': ' + t.t + (t.b >= 0 && BEDS[t.b] ? ' (' + beetN(BEDS[t.b]) + ')' : '') + '</li>').join('') + '</ul>'; });
+  h += '<h2>Aufgaben nach Monat</h2>'; MONL.map((_, i) => monG(MONL, i)).forEach((mn, m) => { const a = fromM(m), e = m === 11 ? 365 : fromM(m + 1) - 1, ts = genTasks().filter((t) => t.a <= e && t.e >= a).sort((x, y) => Math.max(x.a, a) - Math.max(y.a, a)); if (ts.length) h += '<h3>' + mn + '</h3><ul>' + ts.map((t) => '<li>' + (t.a < a ? 'laufend' : fmt(Math.max(t.a, 1))) + ': ' + t.t + (t.b >= 0 && BEDS[t.b] ? ' (' + beetN(BEDS[t.b]) + ')' : '') + '</li>').join('') + '</ul>'; });
   $('#print').innerHTML = h; document.body.classList.add('printing'); setTimeout(() => { window.print(); setTimeout(() => document.body.classList.remove('printing'), 400); }, 60);
 };
 // Spielstand aus Datei (oder Zustand vor dem Import) vollständig übernehmen

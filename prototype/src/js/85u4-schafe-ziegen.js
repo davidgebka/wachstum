@@ -1,10 +1,10 @@
 // ---------- Schafe und Ziegen: Menü, Weide umstecken, Wolle, Käse, Ausreißer ----------
 CMD.rinde = (id, an) => { const t = GARD.trees.find((q) => q.id === id); if (!t) return; if (an) t.rs = 1; else delete t.rs; resim(); };
 Object.assign(NUTZ.schaf, {
-  kurz: 'Mähen die Wiese und geben Wolle, von Mai bis Oktober', herdeN: 'Schafe ansehen', weg: 'Die Schafe gehen zurück zu ihrer Schäferin.', bau: 'Weide',
+  kurz: mj('Mähen die Wiese und geben Wolle, von Mai bis Oktober'), herdeN: 'Schafe ansehen', weg: 'Die Schafe gehen zurück zu ihrer Schäferin.', bau: 'Weide',
   einzug: (o) => { const N = listK(o.tiere.map((a) => a.n)); return schafDa(today()) ? N + ' sind da und fangen gleich an zu grasen.' : 'Die Weide ist fertig. ' + N + ' kommen am ' + fmt(SCHAF.gast[0]) + '.'; },
   platzNein: 'Dort ist zu wenig Platz: Die Weide braucht freien Rasen. Bäume dürfen darin stehen, Beete und Wege nicht.',
-  regeln: [['Sommergäste', 'Sie kommen im Mai und gehen Mitte Oktober zurück zur Schäferin. Den Rasen auf der Weide musst du nicht mähen.'], ['Umstecken', 'Nach etwa einer Woche ist die Weide kahl. Ein Tipp steckt den Zaun auf frisches Gras um, der Karren zieht mit.'], ['Schur', 'Zwischen Ende Mai und Anfang Juli wird geschoren. Aus der Wolle machst du Ringe gegen Schnecken oder strickst eine Mütze.'], ['Obstbäume', 'Steht ein Baum in der Weide, knabbern sie die Rinde an. Ein Schutz aus Latten hilft.']]
+  regeln: [['Sommergäste', mj('Sie kommen im Mai und gehen Mitte Oktober zurück zur Schäferin. Den Rasen auf der Weide musst du nicht mähen.')], ['Umstecken', 'Nach etwa einer Woche ist die Weide kahl. Ein Tipp steckt den Zaun auf frisches Gras um, der Karren zieht mit.'], ['Schur', mj('Zwischen Ende Mai und Anfang Juli wird geschoren. Aus der Wolle machst du Ringe gegen Schnecken oder strickst eine Mütze.')], ['Obstbäume', 'Steht ein Baum in der Weide, knabbern sie die Rinde an. Ein Schutz aus Latten hilft.']]
 });
 // frischer Platz: möglichst weit weg von der alten Weide, sonst bleibt der Zaun stehen und die Schafe grasen am Rand
 const weideZieh = () => { const o = nutzVon('schaf'); let best = null; const L = GARD.lawn; for (let x = -L.w / 2 + o.b / 2; x <= L.w / 2 - o.b / 2; x += 0.4) for (let z = -0.2 - L.d / 2 + o.t / 2; z <= -0.2 + L.d / 2 - o.t / 2; z += 0.4) { const w = Math.hypot(x - o.x, z - o.z); if (w < 0.8 || (best && Math.abs(w - 3) >= best.w)) continue; const q = nutzPlatz('schaf', x, z, o.b, o.t, o); if (q) best = { w: Math.abs(w - 3), q }; } if (best) CMD.nutzSet('schaf', best.q); return !!best; };
@@ -26,11 +26,11 @@ NMENU.schaf = {
     const out = [], E = SIM.nutz.schaf, g = E.gras[dI(d)], neu = (act, btn, w, line) => out.push({ key: act + '|' + st.year + '|' + d, b: -1, act, icon: act === 'nschur' ? 'ripe' : 'hungry', btn, w, sig: act, line });
     if (!schafDa(d)) return out; if (g < 0.25 && !hasAct('nweide', 'schaf', d)) neu('nweide', 'Umstecken', g < 0.1 ? 6 : 4, 'Die Weide ist kahl: Zaun auf frisches Gras umstecken'); if (d >= SCHAF.schur[0] + 8 && d <= SCHAF.schur[1] && !E.schur) neu('nschur', 'Scheren', 5, 'Die Wolle ist dicht: Schafe scheren'); if (GARD.trees.some(rindeOffen)) neu('nrinde', 'Schützen', 6, 'Schafe knabbern am Obstbaum: Stamm schützen'); return out;
   },
-  tag(o, d) { if (d === SCHAF.gast[0]) toast(listK(o.tiere.map((a) => a.n)) + ' sind für den Sommer da.'); if (d === SCHAF.gast[1] + 1) toast('Die Schafe gehen in den Winter zurück zur Schäferin. Bis Mai!'); const e = ACTS.filter((q) => q.t === 'nweide' && q.l && q.d === d && (q.y || Y0) === st.year).pop(); if (e && !e.z && st.speed < 0.9 && !czSkip) { e.z = 1; weideZieh(); } }
+  tag(o, d) { if (d === SCHAF.gast[0]) toast(listK(o.tiere.map((a) => a.n)) + ' sind für den Sommer da.'); if (d === SCHAF.gast[1] + 1) toast(mj('Die Schafe gehen in den Winter zurück zur Schäferin. Bis Mai!')); const e = ACTS.filter((q) => q.t === 'nweide' && q.l && q.d === d && (q.y || Y0) === st.year).pop(); if (e && !e.z && st.speed < 0.9 && !czSkip) { e.z = 1; weideZieh(); } }
 };
 Object.assign(NUTZ.ziege, {
   kurz: 'Milch und Käse, dazu Hilfe beim Roden', herdeN: 'Ziegen ansehen',
-  regeln: [['Milch', 'Von März bis Oktober gibt es bei jeder Stallrunde Milch, am meisten im Frühling. Sie hält drei Tage.'], ['Käse', 'Aus fünf Litern Milch wird ein halbes Kilo Käse. Nach dreißig Tagen ist er gereift und schmeckt kräftiger.'], ['Roden', 'Ziegen lieben Gestrüpp. Solange sie da sind, geht die Arbeit an der dritten Terrasse anderthalbmal so schnell.'], ['Ausreißer', 'Manchmal klettert eine über den Zaun und steht im Beet, vor allem, wenn lange niemand am Tor war. Locke sie schnell zurück. Ein Zaun ums Beet hilft.']]
+  regeln: [['Milch', mj('Von März bis Oktober gibt es bei jeder Stallrunde Milch, am meisten im Frühling. Sie hält drei Tage.')], ['Käse', 'Aus fünf Litern Milch wird ein halbes Kilo Käse. Nach dreißig Tagen ist er gereift und schmeckt kräftiger.'], ['Roden', 'Ziegen lieben Gestrüpp. Solange sie da sind, geht die Arbeit an der dritten Terrasse anderthalbmal so schnell.'], ['Ausreißer', 'Manchmal klettert eine über den Zaun und steht im Beet, vor allem, wenn lange niemand am Tor war. Locke sie schnell zurück. Ein Zaun ums Beet hilft.']]
 });
 NMENU.ziege = {
   acts: ['nlock', 'nkaese'],

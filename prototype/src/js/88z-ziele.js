@@ -14,7 +14,7 @@ const ZIELWEG = {
   pinsel: ['In „Planen“ ziehst du eine Kultur mit dem Pinsel über mehrere Felder.'],
   geiz: ['Im Sommer bilden Tomaten Seitentriebe. Dann steht das Ausgeizen bei den Aufgaben.', 'heute'],
   ernte1: ['Das braucht nur Zeit. Vorspulen hält an, sobald etwas reif ist.', 'heute'],
-  tomate: ['Pflanze im Mai Tomaten. Bis zur ersten reifen dauert es gut zwei Monate.', 'beet'],
+  tomate: [mj('Pflanze im Mai Tomaten. Bis zur ersten reifen dauert es gut zwei Monate.'), 'beet'],
   kg10: ['Volle Beete, satter Boden und genug Wasser bringen mehr.', 'beet'], kg40: ['Dafür braucht es mehr Beetfläche und das ganze Jahr etwas im Boden.', 'boden'],
   tonne: ['Gieße, solange noch Regenwasser da ist. Mit einem zweiten Behälter reicht es länger.', 'boden'], tonne2: ['Du findest sie unter „Bauen“.', 'boden'],
   bienen: ['Gemüse, Kräuter und Blumen zählen. Säe Verschiedenes, das zur gleichen Zeit blüht.', 'beet'],
@@ -24,7 +24,7 @@ const ZIELWEG = {
   jahr2: [ZW_ZEIT], jahr4: [ZW_ZEIT], folgefrei: ['Setz in jedes Feld etwas aus einer anderen Pflanzenfamilie als im Jahr davor. Der Jahresrückblick hilft dabei.', 'beet'],
   samen: ['Von jeder Kultur, die reif wird, bekommst du Samen. Bau also Verschiedenes an.', 'tueten'], abhaken: ['Tippe bei einer Aufgabe auf den Knopf rechts.', 'heute'],
   katze: ['Kommt eine Katze in den Garten, tippe sie an.', 'garten'], nest: ['Den Nistkasten findest du unter „Bauen“, manchmal auch bei den Aufgaben.', 'natur'], meisen: ['Häng einen Nistkasten auf. Im nächsten Frühjahr ziehen sie ein.', 'natur'],
-  korb: ['Tippe im Garten auf eine reife Pflanze oder im Beet auf „Ernten“.', 'heute'], korbT: ['Pflanze im Mai Tomaten und ernte sie, sobald sie rot sind.', 'beet'], vorrat: ['Ernte selbst, bevor etwas verdirbt. Es zählt alles, was im Korb landet.', 'heute'],
+  korb: ['Tippe im Garten auf eine reife Pflanze oder im Beet auf „Ernten“.', 'heute'], korbT: [mj('Pflanze im Mai Tomaten und ernte sie, sobald sie rot sind.'), 'beet'], vorrat: ['Ernte selbst, bevor etwas verdirbt. Es zählt alles, was im Korb landet.', 'heute'],
   fleiss: ['Jeder Handgriff zählt: gießen, düngen, ernten, schneiden.', 'heute'], wunsch: ['Such dir Wunschgemüse aus, bau es an und ernte es.', 'wunsch'],
   rezept1: ['Rezepte kommen mit deiner Ernte. Welche Zutaten sie brauchen, steht dabei.', 'rezepte'], rezepte: ['Rezepte kommen mit deiner Ernte. Welche Zutaten noch fehlen, steht dabei.', 'rezepte'],
   baum: ['Unter „Bauen“ suchst du Sorte und Platz aus. Am besten im Herbst oder im zeitigen Frühjahr.', 'natur'], schnitt: [ZW_BAUM, 'garten'], duenn: ['Trägt ein Baum zu viel, steht im Frühsommer das Ausdünnen bei den Aufgaben.', 'heute'],
@@ -37,7 +37,7 @@ const zielWeg = (id) => ZIELWEG[id] || (NZIELE.includes(id) ? ['Nutztiere bekomm
 const ZGLOSS = [
   ['frucht', /fruchtfolge/i, 'Fruchtfolge: Wer jedes Jahr dasselbe an dieselbe Stelle setzt, laugt den Boden einseitig aus und behält die Krankheiten im Beet.'],
   ['veredel', /veredl|veredel|reis(er|ern)\b/i, 'Veredeln: Ein Zweig einer Sorte (das Reis) wächst auf einem anderen Baum an. So trägt ein Baum mehrere Sorten.'],
-  ['mauer', /mauerbiene|nisthilfe/i, 'Mauerbienen: friedliche Wildbienen, die schon im März fliegen und Obstblüten bestäuben. Sie nisten in hohlen Stängeln.'],
+  ['mauer', /mauerbiene|nisthilfe/i, mj('Mauerbienen: friedliche Wildbienen, die schon im März fliegen und Obstblüten bestäuben. Sie nisten in hohlen Stängeln.')],
   ['zisterne', /zisterne/i, 'Zisterne: ein großer Speicher für Regenwasser, der über den trockenen Sommer hilft.']
 ];
 let zielAuf = '';

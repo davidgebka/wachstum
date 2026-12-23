@@ -180,8 +180,8 @@ const plSchritt3 = (c, P, d) => {
   const ph = x === '.' ? null : mkPhase(x, P.a, plOpt(P)), n = ph && !perl ? plDanach(c, x, ph, d) : null;
   return h + plFuss('<button class="btn" data-act="plGo">Einplanen</button>' + (n ? '<button class="btn ghost" data-act="plGo" data-n="1">Einplanen und Nachkultur wählen</button>' : ''), n);
 };
-// Tag im Gartenjahr ↔ Datumsfeld des Browsers (Tag 1 = 1. Januar, wie dm)
-const plIso = (q) => { const [dd, m] = dm(Math.min(365, q)); return st.year + '-' + String(m + 1).padStart(2, '0') + '-' + String(dd).padStart(2, '0'); };
+// Tag im Gartenjahr ↔ Datumsfeld des Browsers (wie dm)
+const plIso = (q) => { const [dd, m] = dm(Math.min(365, q)); return jahrVon(st.year, m) + '-' + String(m + 1).padStart(2, '0') + '-' + String(dd).padStart(2, '0'); };
 const plVonIso = (s) => { for (let q = 1; q <= 365; q++) if (plIso(q) === s) return q; return null; };
 
 // Maßnahmen: einmal, jede Woche oder bei Bedarf

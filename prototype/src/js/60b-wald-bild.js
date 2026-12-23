@@ -24,9 +24,9 @@ const waldKoerper = (T, t, H) => {
 };
 const waldMat = (T, k) => { const W = WALD[k]; T.barkM.color.set(W.rinde ? STYLE.topf[W.rinde] : OBSTK.rinde); T.wsM.color.set(STYLE.topf.kohle); T.blosM.color.set(STYLE.topf.stroh); };
 const waldLook = (T, k, d) => {
-  const W = WALD[k], lf = waldLaub(k, d), base = STYLE.topf[W.farbe], jung = W.laub ? 1 - SS(W.laub[0], W.laub[0] + 35, d) : 0, col = W.laub && d > 250 ? lerpC(STYLE.topf[W.herbst], base, SS(0.75, 1, waldLaub(k, d + 14))) : lerpC(base, OBSTK.laubJung, 0.6 * jung), sc = lf < 0.05 ? 0 : W.laub ? 0.6 + 0.4 * lf : 1;
+  const W = WALD[k], lf = waldLaub(k, d), base = STYLE.topf[W.farbe], jung = W.laub ? 1 - SS(jt(W.laub[0], 's'), jt(W.laub[0], 's') + 35, d) : 0, col = W.laub && d > jt(200, 'm') + 50 ? lerpC(STYLE.topf[W.herbst], base, SS(0.75, 1, waldLaub(k, d + 14))) : lerpC(base, OBSTK.laubJung, 0.6 * jung), sc = lf < 0.05 ? 0 : W.laub ? 0.6 + 0.4 * lf : 1;
   T.crownM.color.set(col); T.lightM.color.set(col).multiplyScalar(1.18); T.balls.forEach((b) => { b.visible = sc > 0; b.scale.setScalar(b.userData.s * sc); });
-  const bl = W.bluete && d >= W.bluete[0] && d <= W.bluete[1]; T.blosI.visible = !!bl; if (bl) placeBlos(T);
+  const bl = W.bluete && d >= jt(W.bluete[0], 's') && d <= jt(W.bluete[1], 's'); T.blosI.visible = !!bl; if (bl) placeBlos(T);
 };
 const waldBau = (T, t, H) => {
   while (T.g.children.length) T.g.remove(T.g.children[0]); if (T.geos) T.geos.forEach((g) => g.dispose()); if (T.blosI) T.blosI.dispose();

@@ -45,7 +45,7 @@ const PETSP = kat('PETSP', {
     n: 'Landschildkröte', max: 1, id: 'tort', pre: 'sk', def: { n: 'Tartuca', panzer: 'oliv' }, names: ['Tartuca', 'Ugo', 'Pina'],
     san: (o) => ({ n: cleanTxt(o.n, 18) || petDef('schildkroete').n, panzer: HAUSC.schildPanzer[o.panzer] ? o.panzer : petDef('schildkroete').panzer }),
     opts: [['panzer', 'Panzer', 'sw', Object.keys(HAUSC.schildPanzer).map((k) => [k, k, HAUSC.schildPanzer[k][0]])]],
-    note: 'Die Landschildkröte wandert gemächlich über die Wiese und frisst Löwenzahn. Von November bis März schläft sie eingegraben unter Laub. Im Beet richtet sie nichts an.'
+    note: mj('Die Landschildkröte wandert gemächlich über die Wiese und frisst Löwenzahn. Von November bis März schläft sie eingegraben unter Laub. Im Beet richtet sie nichts an.')
   }
 });
 // ein Tier prüfen: bekannte Art, Name und Aussehen der Art; sonst null

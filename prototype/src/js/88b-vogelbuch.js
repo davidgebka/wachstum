@@ -1,14 +1,13 @@
 // ---------- Vogelbuch ----------
 // Jede Art, die man im Garten antippt, kommt ins Vogelbuch, mit Tag und Jahr. Jede Art zählt einmal im Jahr;
 // seltene bringen mehr Punkte (aus dem Regionen-Paket). Nur Darstellung und Ziele, keine Wirkung auf die Rechnung.
-const MON3 = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
 const vbYear = (y) => REG.birds.filter((b) => (st.vb[b.k] || []).some((e) => e[0] === y));
 const vbPts = (y) => vbYear(y).reduce((s, b) => s + b.pt, 0);
 // wann eine Art da ist, aus der Häufigkeit je Monat: „ganzjährig“, „Apr–Sep“, „Nov–Mär“
 const birdMonths = (b) => {
   const on = b.p.map((v) => v >= 0.1); if (on.every(Boolean)) return 'ganzjährig';
   const a = on.findIndex((v, m) => v && !on[(m + 11) % 12]), e = on.findIndex((v, m) => v && !on[(m + 1) % 12]);
-  return a < 0 ? '' : MON3[a] + '–' + MON3[e];
+  return a < 0 ? '' : monG(MON, a) + '–' + monG(MON, e);
 };
 const updVogel = () => { const n = $('#czVogelN'); if (n) n.textContent = vbYear(st.year).length; };
 const sawBird = (k, txt) => {
@@ -24,7 +23,7 @@ const sawBird = (k, txt) => {
 // Futterhaus antippen: im Winter nachfüllen (die Figur geht hin), sonst erklären
 const feederTap = (d) => {
   if (feedFull(d)) return 'Das Futterhaus ist voll. Finken, Sperlinge und Meisen kommen gern, im Winter auch seltene Gäste.';
-  if (!feedSeason(d)) return 'Das Futterhaus wartet auf den Winter. Gefüttert wird von November bis März, im Sommer finden Vögel genug.';
+  if (!feedSeason(d)) return mj('Das Futterhaus wartet auf den Winter. Gefüttert wird von November bis März, im Sommer finden Vögel genug.');
   CMD.feed();
   if (isCozy()) { figDo({ x: FEED.x + 0.3, z: FEED.z + 0.3 }, 'basket', sayV('feed'), heartSm); return ''; }
   return 'Futter nachgefüllt. Es reicht etwa eine Woche.';
@@ -41,7 +40,7 @@ const birdBook = () => {
   const y = st.year, list = REG.birds, seen = vbYear(y);
   let h = '<div class="kicker">' + REG.n + ' · ' + seen.length + ' von ' + list.length + ' Arten in ' + y + ' · ' + vbPts(y) + ' Punkte</div><h2 id="dlgT">Vogelbuch</h2>';
   h += '<div class="note">Tippe Vögel im Garten an, um sie einzutragen. Jede Art zählt einmal im Jahr, seltene bringen mehr Punkte. '
-    + (GARD.feeder ? 'Ein volles Futterhaus lockt von November bis März Finken, Meisen und Wintergäste an.' : 'Mit einem Futterhaus kommen im Winter mehr Arten.') + '</div>';
+    + (GARD.feeder ? mj('Ein volles Futterhaus lockt von November bis März Finken, Meisen und Wintergäste an.') : 'Mit einem Futterhaus kommen im Winter mehr Arten.') + '</div>';
   h += '<div class="vbGrid">' + list.map((b) => {
     const e = st.vb[b.k] || [], ey = e.find((q) => q[0] === y), ever = e.length > 0;
     return '<div class="vb' + (ey ? ' yes' : '') + '"><canvas width="96" height="80" data-k="' + b.k + '" data-s="' + (ever ? 1 : 0) + '" aria-hidden="true"></canvas><b>' + (ever ? b.n : '?') + '</b><small>'

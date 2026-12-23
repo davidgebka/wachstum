@@ -1,6 +1,5 @@
 // Etappe Y: Hält das Spiel eine Region aus, die es nicht kennt? Vier ausgedachte Regionen (pruefregionen.js) laufen ein Jahr durch.
-// Was heute noch nicht geht, steht mit der Nummer seines Pakets in einer Liste, die genau stimmen muss: Eine neue Lücke fällt
-// sofort auf, und wer eine schließt, streicht sie hier.
+// Fällt eine neue Lücke auf, bekommt sie hier einen Test.
 const { test, expect } = require('@playwright/test');
 const fs = require('fs'), path = require('path');
 const { open } = require('./helpers');
@@ -62,13 +61,36 @@ test('Gelände aus Bausteinen: jede Mischung hat ihre Wirkung, neues Land kommt 
   for (const r of [t, s, p]) expect(r.nach).not.toBe(r.vor);
 });
 
-test('Bekannte Lücken: Klima und Jahreslauf (Y2)', async () => {
-  const lies = (region) => rechner({ region }).evaluate(() => window.__api.tx((o) => { window.__st.day = 366; o.neuRechnen(); const e = o.ernte(), P = o.cells.flatMap((c) => c.plan).filter((q) => q.k === 'T'); return { T: e.T || 0, Ol: e.Ol || 0, reif: P.length ? P[0].m : 0 }; }));
-  const [polar, sued] = await Promise.all(['prpolar', 'prsued'].map(lies)), da = [];
-  if (polar.T > 0.5) da.push('Polarkreis: Tomaten reifen im Freien');
-  if (polar.Ol > 0.5) da.push('Polarkreis: Oliven reifen');
-  if (sued.T > 0.5 && sued.reif > 120 && sued.reif < 305) da.push('Südhalbkugel: Tomaten reifen im Winter');
-  expect(da).toEqual(['Polarkreis: Tomaten reifen im Freien', 'Polarkreis: Oliven reifen', 'Südhalbkugel: Tomaten reifen im Winter']);
+// Y2: derselbe Garten in vier Klimazonen. Im Freien am Polarkreis wird nichts Wärmeliebendes reif, unter Glas schon.
+const FREI = { prpolar: 'gelaende: { terrasse: { y: 0.5, d: 2.6 } }' };
+const jahr = (region, felder) => rechner({ region, felder }).evaluate(() => window.__api.tx((o) => {
+  const E = window.__E; window.__st.day = 366; o.neuRechnen(); const T = E("cells.flatMap((c) => c.plan).find((q) => q.k === 'T')");
+  return { e: o.ernte(), reif: E('fmt(' + Math.min(365, T.m) + ')'), tag: T.m, jz: [15, 110, 200, 345].map((d) => E('season(' + d + ')')), warm: E('[15, 200].map((d) => monVal(climNow().tx, d))'), sonne: E('[sunriseH(172), sunsetH(172), sunriseH(355), sunsetH(355), mittag()]'), nord: E('Math.abs(sunAt(172, mittag()).az % (2 * Math.PI)) < 0.01'), datum: [E('fmt(1)'), E('wdOf(2026, 200)'), E('jahrT(2026)'), E('monG(MONL, 0)')], winter: Array.from({ length: 53 }, (_, i) => E('nTasks(' + (1 + 7 * i) + ')')).flat().map((t) => t.t).filter((t) => /Winter|Frost|Eisheilig/.test(t)) };
+}));
+test('Klima überall richtig: zu kühl reift nicht, unter Glas schon, die Winterzwiebel wächst (Y2)', async () => {
+  const [frei, glas, lig] = await Promise.all([jahr('prpolar', FREI), jahr('prpolar'), jahr('lig')]);
+  for (const k of ['T', 'Y', 'e', 'Ol', 'Zi']) expect(frei.e[k] || 0, k).toBeLessThan(0.05);
+  expect(frei.e.Z).toBeGreaterThan(0.05); expect(glas.e.T).toBeGreaterThan(2); expect(glas.e.Ol || 0).toBeLessThan(0.05); expect(lig.e.T).toBeGreaterThan(2);
+  const [auf, unter] = frei.sonne; expect(unter - auf).toBeGreaterThan(19); expect(frei.sonne[3] - frei.sonne[2]).toBeLessThan(5);
+});
+test('Südhalbkugel: Das Gartenjahr beginnt im Juli, Tomaten reifen im Januar, mittags steht die Sonne im Norden (Y2)', async () => {
+  const r = await jahr('prsued');
+  expect(r.datum).toEqual(['1. Jul', 'Sa', '2026/27', 'Juli']); expect(r.warm[1]).toBeGreaterThan(r.warm[0] + 8); expect(r.nord).toBe(true);
+  expect(r.e.T).toBeGreaterThan(2); expect(r.reif).toMatch(/Jan|Feb/); expect(r.jz).toEqual(['Winter', 'Frühling', 'Sommer', 'Herbst']);
+  // Datum hin und zurück, Monate in Texten, gemessenes Wetter vom 1. Juli bis 30. Juni
+  const d = await rechner({ region: 'prsued' }).evaluate(() => [1, 184, 185, 365].map((q) => [window.__E('plIso(' + q + ')'), window.__E("doyIso(plIso(" + q + "))"), window.__E('Math.round(fromM(mFrac(' + q + ')))')]).concat([[window.__E("mj('von November bis März')")]]));
+  expect(d).toEqual([['2026-07-01', 1, 1], ['2026-12-31', 184, 184], ['2027-01-01', 185, 185], ['2027-06-30', 365, 365], ['von Mai bis September']]);
+});
+test('Tropen: Regen- und Trockenzeit statt Winter, zwei Regenzeiten aus dem Klima, das Paket geht vor (Y2)', async () => {
+  const r = await jahr('prtropen'); expect(r.jz.every((q) => /zeit$/.test(q))).toBe(true); expect(new Set(r.jz).size).toBe(2); expect(r.e.T).toBeGreaterThan(2);
+  expect(r.winter).toEqual([]);
+  const lies = (felder) => rechner({ region: 'prtropen', felder }).evaluate(() => [window.__E('regenAlle()'), window.__E('regenBaender()'), window.__E("[1, 366].map((d) => seasonAt(d))")]);
+  const [L, B, S] = await lies(); expect(L).toHaveLength(2); L.forEach(([a, b]) => expect(b - a).toBeGreaterThan(30)); expect(B[0][0]).toBe(1); expect(B[B.length - 1][1]).toBe(366); expect(S).not.toContain('win');
+  expect((await lies({ prtropen: 'seas: { regenVon: 300, regenBis: 60 }' }))[0]).toEqual([[300, 60]]);
+});
+test('Sonne nach Ortszeit: In Japan geht sie im Winter vor fünf unter, in Süddeutschland bleibt alles wie es war (Y2)', async () => {
+  const lies = (region) => rechner({ region }).evaluate(() => window.__E('[sunsetH(355), mittag(), sunSamples(172).length]')), [jp, sued] = await Promise.all([lies('jp'), lies('sued')]);
+  expect(jp[0]).toBeLessThan(17); expect(jp[1]).toBeCloseTo(11.6, 1); expect(sued[1]).toBeCloseTo(13.33, 2); expect(sued[0]).toBeGreaterThan(17);
 });
 
 // prleer hat nichts davon: Hütte, Regenspeicher, Kompost, Bäume, Hecken, Katzen, Haustiere, Rasen, Strom, Hahn (Y5)

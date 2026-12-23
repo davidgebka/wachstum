@@ -122,7 +122,7 @@ OBJRUN.pondNew = () => pondDialog();
 const pondWord = (d) => {
   const p = GARD.pond, a = pondAmph(d), alg = SIM && SIM.pond ? SIM.pond[dI(d)] : 0;
   const life = p.kind === 'fisch' ? 'Fünf Goldfische. Sie fressen Laich und Kaulquappen, deshalb bleiben Frösche und Molche fast aus.'
-    : a === 0 ? 'Noch sind keine Frösche da: Sie wandern zur Laichzeit im März und April ein.' : a < 1 ? 'Die ersten Grasfrösche und Molche sind eingezogen. Nächstes Jahr sind es mehr.' : 'Frösche und Molche leben hier und fressen Nacktschnecken: bis zu einem Viertel weniger Schneckenschaden in den Beeten.';
+    : a === 0 ? mj('Noch sind keine Frösche da: Sie wandern zur Laichzeit im März und April ein.') : a < 1 ? 'Die ersten Grasfrösche und Molche sind eingezogen. Nächstes Jahr sind es mehr.' : 'Frösche und Molche leben hier und fressen Nacktschnecken: bis zu einem Viertel weniger Schneckenschaden in den Beeten.';
   return life + (alg > 0.35 ? ' Das Wasser ist grün geworden: zu viel Futter. Ein paar Tage nicht füttern, dann klärt es sich.' : '');
 };
 OBJX.push({

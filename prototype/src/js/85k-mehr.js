@@ -99,4 +99,4 @@ ACT.sysMenu = () => {
   });
 };
 // Garten bearbeiten in Gärtnern: dasselbe Blatt wie in Planen, im Panel
-const czEdit = () => '<div class="kicker">' + season(Math.floor(st.day)) + ' ' + st.year + ' · ' + BEDS.length + ' Beete · ' + AREA.toFixed(1).replace('.', ',') + ' m²</div><h2>' + esc(GARD.name || 'Unser Garten') + '</h2>' + gardenEditor();
+const czEdit = () => '<div class="kicker">' + season(Math.floor(st.day)) + ' ' + jahrT(st.year) + ' · ' + BEDS.length + ' Beete · ' + AREA.toFixed(1).replace('.', ',') + ' m²</div><h2>' + esc(GARD.name || 'Unser Garten') + '</h2>' + gardenEditor();

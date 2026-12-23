@@ -3,6 +3,7 @@
 Object.keys(REGDEF).forEach((k) => { REGIONS[k] = REGDEF[k](REGIONS.sued); });
 // Aus dem Profil; eine unbekannte Region (älterer oder fremder Stand) fällt auf Süddeutschland zurück.
 const REGK = REGIONS[PROFILE.reg] ? PROFILE.reg : 'sued', REG = REGIONS[REGK];
+MVOR = (REG.jahrAb || 1) - 1; if (MVOR) REG.birds = REG.birds.map((b) => Object.assign({}, b, { p: dreh12(b.p) })); // Gartenjahr der Region (10-datum.js)
 // R7: fehlt ein Feld im Paket, gilt das von Süddeutschland
 const regLocs = () => Object.keys(LOCS).filter((k) => LOCS[k].reg === REGK); // Standorte dieser Region
 const regCan = (k) => !REG.can || REG.can[k] !== false; // Schalter der Region: lawn, power, tap (REGELWERK.md)
@@ -12,7 +13,7 @@ const regLbl = (k, fb) => (REG && REG.labels && REG.labels[k]) || fb;
 // Stil der Region (C2b); fehlt er oder ist er unbekannt, gilt „klassisch“
 STYLE.akt = STYLE.stile[STYLE.wahl] ? STYLE.wahl : STYLE.stile[REG.style] ? REG.style : 'klassisch'; // Wahl von außen (00-stil.js) vor dem Paket
 const birdOf = (k) => REG.birds.find((b) => b.k === k);
-// Monat (0–11) zu einem Tag im Jahr
+// Monat (0–11) des Gartenjahrs zu einem Tag, für Zwölferlisten (sie sind schon auf das Gartenjahr gedreht)
 const monthOf = (d) => Math.min(11, Math.floor((Math.max(1, d) - 1) / 30.5));
 // Rollen statt Arten (R6): die Logik fragt „wer frisst Läuse?“ und das Paket antwortet. Fehlt die Rolle im Paket, gelten die
 // früheren Arten (amsel, meise), damit nie ein Vogel ohne Zeichnung gesucht wird.

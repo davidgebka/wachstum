@@ -59,7 +59,7 @@ const COL = kat('COL', Object.assign({}, STYLE.g('pflanzen').kultur)); // Farben
 // Ernte in kg je Pflanze und Saison (Beispielwerte für Hausgärten)
 const YLD = kat('YLD', { T: 4, W: 2.4, b: 0.15, B: 0.25, K: 0.35, E: 0.4, C: 0.12, Z: 0.1, S: 0.35, F: 0.06, P: 0.65, Q: 3.5, R: 0.35, L: 0.3, U: 2.5, Y: 4, D: 0.12, N: 0.25, J: 0.15, X: 0.08, A: 0.9, H: 0.12, V: 0.25, I: 0.6, c: 0.3, t: 0.08, s: 0.15, m: 0.3, a: 0.6, f: 0.45, e: 1.6, r: 0.18, o: 0.12, p: 0.9, d: 1.2, y: 0.35, i: 0.2, n: 0.35, g: 0.28, h: 3.5, u: 1.4, j: 2.8, q: 0.6, l: 0.25 });
 const REL = kat('REL', {
-  T: [['Kohlrabi dahinter im Schatten, ab Juli −12 %', 'belegt'], ['Basilikum gegen Weiße Fliege', 'Überlieferung'], ['nicht neben Kartoffeln: gleiche Kraut- und Braunfäule', 'belegt']],
+  T: [[mj('Kohlrabi dahinter im Schatten, ab Juli −12 %'), 'belegt'], ['Basilikum gegen Weiße Fliege', 'Überlieferung'], ['nicht neben Kartoffeln: gleiche Kraut- und Braunfäule', 'belegt']],
   b: [['Basilikum gegen Weiße Fliege an Tomaten', 'Überlieferung'], ['steht im Halbschatten der Tomaten', 'Modell']],
   M: [['lockt Schwebfliegen und Bestäuber an', 'plausibel']],
   B: [['bindet Stickstoff, Rest bleibt für Folgekultur', 'belegt'], ['Phacelia danach hält N im Beet', 'belegt']],
@@ -81,7 +81,7 @@ const REL = kat('REL', {
   H: [['bindet mit Knöllchenbakterien Luftstickstoff', 'belegt'], ['klettert an Reisig oder Netz', 'belegt'], ['verträgt Kälte: früh säen, im Hochsommer ist sie fertig', 'belegt']],
   V: [['ein Samenknäuel bringt mehrere Pflanzen: vereinzeln', 'belegt'], ['Knollen mit 5 bis 8 cm ernten, größer werden sie holzig', 'plausibel']],
   I: [['braucht viel Wärme: im Freiland an die sonnigste Stelle', 'belegt'], ['Früchte erst grün, rot nach weiteren drei bis vier Wochen', 'belegt']],
-  c: [['mehrjährig: treibt jedes Frühjahr neu aus', 'belegt'], ['lila Blüten im Juni locken Bienen und Hummeln', 'belegt'], ['nach der Blüte zurückschneiden, dann kommen zarte Halme', 'plausibel']],
+  c: [['mehrjährig: treibt jedes Frühjahr neu aus', 'belegt'], [mj('lila Blüten im Juni locken Bienen und Hummeln'), 'belegt'], ['nach der Blüte zurückschneiden, dann kommen zarte Halme', 'plausibel']],
   t: [['mehrjährig, mag es mager, trocken und sonnig', 'belegt'], ['Blüten sind eine gute Bienenweide', 'belegt'], ['braucht kaum Wasser und Dünger', 'belegt']],
   s: [['mehrjährig, halbstrauchig: im Frühjahr zurückschneiden', 'belegt'], ['blau-violette Blüten für Hummeln', 'belegt']],
   m: [['wuchert mit Ausläufern in die Nachbarfelder: am besten mit Wurzelsperre oder im eigenen Eck', 'belegt'], ['mag feuchten Boden und Halbschatten', 'belegt'], ['Blüten im Sommer für Schwebfliegen und Bienen', 'plausibel']],
@@ -91,7 +91,7 @@ const REL = kat('REL', {
   e: [['braucht viel Sonne und Wärme; verwandt mit Tomate und Paprika', 'belegt'], ['nicht nach Tomate, Kartoffel oder Paprika pflanzen', 'belegt']],
   r: [['immergrüner Halbstrauch, extrem trockenheitsfest an der Trockenmauer', 'belegt'], ['frühe Blüten sind eine wertvolle Bienenweide', 'belegt']],
   o: [['trockenheitsfestes Gewürzkraut, blüht im Sommer voller Bienen', 'belegt'], ['Aroma wird in voller Sonne am stärksten', 'belegt']],
-  '.': [['Stroh hält Feuchte, Kürbis rankt hinein', 'plausibel']], h: [['nach der Pflanzung zwei Jahre schonen, dann wird der Stock kräftig', 'belegt'], ['nach dem 24. Juni nicht mehr ernten: Die Pflanze sammelt Kraft, und die Säure nimmt zu', 'belegt'], ['Starkzehrer: jedes Jahr Kompost', 'belegt']],
+  '.': [['Stroh hält Feuchte, Kürbis rankt hinein', 'plausibel']], h: [['nach der Pflanzung zwei Jahre schonen, dann wird der Stock kräftig', 'belegt'], [mj('nach dem 24. Juni nicht mehr ernten: Die Pflanze sammelt Kraft, und die Säure nimmt zu'), 'belegt'], ['Starkzehrer: jedes Jahr Kompost', 'belegt']],
   u: [['kommt jedes Jahr aus vergessenen Knollen wieder und breitet sich aus', 'belegt'], ['wird bis drei Meter hoch und wirft Schatten', 'belegt'], ['Knollen erst ernten, wenn man sie braucht: Sie halten sich im Boden', 'belegt']],
   j: [['trägt am besten an zwei- und dreijährigem Holz: nach der Ernte alte Triebe herausschneiden', 'belegt'], ['Amseln holen die reifen Beeren: Netz auflegen', 'belegt']],
   q: [['abgetragene Ruten nach der Ernte bodennah abschneiden, sie tragen nicht noch einmal', 'belegt'], ['macht Ausläufer in die Nachbarfelder', 'belegt']], l: [['im Block säen, mindestens drei Reihen: Der Wind bestäubt ihn', 'belegt'], ['Stangenbohnen klettern an ihm hoch, Kürbis deckt den Boden zu: die drei Schwestern', 'belegt'], ['Starkzehrer: vorher Kompost geben', 'belegt']]

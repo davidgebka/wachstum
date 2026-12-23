@@ -11,7 +11,7 @@ const hedgeMs = {
 const HEDGE3 = { N: null, W: null, O: null, S: null };
 const hedgeLook = (H, d) => {
   const K = HEDGE[H.k], lf = hedgeLeaf(H, d);
-  if (lf >= 1) { const aut = d > K.leaf[1] - 25; return { leaf: aut ? (H.k === 'liguster' ? MOEHC.ligusterHerbstBlatt : MOEHC.herbstBlatt) : d < K.leaf[0] + 20 ? MOEHC.fruehBlatt : MOEHC.normalBlatt, top: aut ? (H.k === 'liguster' ? MOEHC.ligusterHerbstOben : MOEHC.herbstOben) : d < K.leaf[0] + 20 ? MOEHC.fruehOben : MOEHC.normalOben, thin: 1 }; }
+  if (lf >= 1) { const aut = d > heckTag(K.leaf, 1) - 25; return { leaf: aut ? (H.k === 'liguster' ? MOEHC.ligusterHerbstBlatt : MOEHC.herbstBlatt) : d < heckTag(K.leaf, 0) + 20 ? MOEHC.fruehBlatt : MOEHC.normalBlatt, top: aut ? (H.k === 'liguster' ? MOEHC.ligusterHerbstOben : MOEHC.herbstOben) : d < heckTag(K.leaf, 0) + 20 ? MOEHC.fruehOben : MOEHC.normalOben, thin: 1 }; }
   if (H.k === 'hainbuche') return { leaf: MOEHC.hainbucheBlatt, top: MOEHC.hainbucheOben, thin: 0.95 };
   if (H.k === 'liguster') return { leaf: MOEHC.ligusterBlatt, top: MOEHC.ligusterOben, thin: 0.8 };
   return { leaf: MOEHC.kahlBlatt, top: MOEHC.kahlOben, thin: 0.55 }; // kahle Zweige
@@ -89,8 +89,8 @@ const hedgeShadeEst = (side, kind) => {
   return { n: hit.length, beds: [...new Set(hit.map((c) => c.b.id))] };
 };
 const hedgeSideTxt = (s, kind) => {
-  const e = hedgeShadeEst(s, kind), when = s === 'W' ? 'abends' : s === 'O' ? 'morgens' : s === 'N' ? 'früh und spät, wenn die Sonne im Norden steht,' : 'den ganzen Tag über';
-  return e.n ? 'Bei ' + m1(HEDGE[kind].cut) + ' m Höhe verlieren ' + e.n + ' Felder (' + beetQs(e.beds) + ') im Juni ' + when + ' eine Stunde Sonne oder mehr.' : s === 'N' ? 'Ihr Schatten fällt nach Norden aus dem Garten: Die Beete bleiben in der Sonne.' : 'Die Beete bleiben in der Sonne, sie stehen weit genug weg.';
+  const hab = LAT < 0 ? ['S', 'Süden'] : ['N', 'Norden'], e = hedgeShadeEst(s, kind), when = s === 'W' ? 'abends' : s === 'O' ? 'morgens' : s === hab[0] ? 'früh und spät, wenn die Sonne im ' + HSIDE[s] + ' steht,' : 'den ganzen Tag über';
+  return e.n ? 'Bei ' + m1(HEDGE[kind].cut) + ' m Höhe verlieren ' + e.n + ' Felder (' + beetQs(e.beds) + mj(') im Juni ') + when + ' eine Stunde Sonne oder mehr.' : s === hab[0] ? 'Ihr Schatten fällt nach ' + hab[1] + ' aus dem Garten: Die Beete bleiben in der Sonne.' : 'Die Beete bleiben in der Sonne, sie stehen weit genug weg.';
 };
 const hedgeDialog = (side0) => {
   if (!GIBT.hecken) return;
@@ -102,7 +102,7 @@ const hedgeDialog = (side0) => {
     if (!hOk.includes(kind)) kind = hOk[0];
     el.querySelector('#hedgeOpts').innerHTML = '<div class="pondKinds">' + Object.entries(HEDGE).filter(([k]) => hOk.includes(k)).map(([k, K]) => '<button data-hk="' + k + '" aria-pressed="' + (kind === k) + '"><b>' + K.n + '</b><span>' + K.t + '</span></button>').join('') + '</div>'
       + '<div class="chrRow"><span>Seite</span><div class="chrOpts">' + free.map((s) => '<button class="chipb" data-hs="' + s + '" aria-pressed="' + (side === s) + '">' + HSIDE[s] + '</button>').join('') + '</div></div>'
-      + '<div class="note" id="hedgeShade">' + esc(hedgeSideTxt(side, kind)) + '</div><div class="note">' + (kind === 'tot' ? 'Aufgeschichtet wird auf einem Streifen außen am Rasen, aus Ästen vom Schnitt. Sie steht sofort in voller Höhe.' : 'Gepflanzt wird auf einem Streifen außen am Rasen, als junge Pflanzen von 60 bis 80 cm. Sie wachsen jedes Jahr 40 bis 50 cm, vor allem im Mai und Juni.') + '</div>'; const go = el.querySelector('[data-x=hedgeGo]'); if (go) go.textContent = kind === 'tot' ? 'Aufschichten' : 'Pflanzen';
+      + '<div class="note" id="hedgeShade">' + esc(hedgeSideTxt(side, kind)) + '</div><div class="note">' + (kind === 'tot' ? 'Aufgeschichtet wird auf einem Streifen außen am Rasen, aus Ästen vom Schnitt. Sie steht sofort in voller Höhe.' : mj('Gepflanzt wird auf einem Streifen außen am Rasen, als junge Pflanzen von 60 bis 80 cm. Sie wachsen jedes Jahr 40 bis 50 cm, vor allem im Mai und Juni.')) + '</div>'; const go = el.querySelector('[data-x=hedgeGo]'); if (go) go.textContent = kind === 'tot' ? 'Aufschichten' : 'Pflanzen';
     el.querySelectorAll('[data-hk]').forEach((b) => { b.onclick = () => { kind = b.dataset.hk; draw(el); }; });
     el.querySelectorAll('[data-hs]').forEach((b) => { b.onclick = () => { side = b.dataset.hs; draw(el); }; });
   };
@@ -113,7 +113,7 @@ ACT.hedgeNew = () => hedgeDialog();
 OBJRUN.hedgeNew = () => hedgeDialog();
 const hedgeWord = (H, d) => {
   const K = HEDGE[H.k], h = hedgeH(H, st.year, d), cut = hedgeCuts(H, st.year).length;
-  let t = K.n + ', ' + m1(h) + ' m hoch. '; if (K.tot) return t + (hedgeNest(d) ? 'Zaunkönig und Rotkehlchen brüten darin, bitte jetzt nicht stören.' : d > 300 || d < 60 ? 'Igel, Kröten und Käfer überwintern unten im Laub.' : h < 0.85 ? 'Das Holz unten ist schon morsch und sackt zusammen. Im Herbst Äste nachlegen.' : 'Unten wohnen Kröten und Laufkäfer, in den Ästen Wildbienen.') + (cut ? ' Dieses Jahr sind schon Äste dazugekommen.' : '');
+  let t = K.n + ', ' + m1(h) + ' m hoch. '; if (K.tot) return t + (hedgeNest(d) ? 'Zaunkönig und Rotkehlchen brüten darin, bitte jetzt nicht stören.' : d > jt(300, 'a') || d < jt(60, 's') ? 'Igel, Kröten und Käfer überwintern unten im Laub.' : h < 0.85 ? 'Das Holz unten ist schon morsch und sackt zusammen. Im Herbst Äste nachlegen.' : 'Unten wohnen Kröten und Laufkäfer, in den Ästen Wildbienen.') + (cut ? ' Dieses Jahr sind schon Äste dazugekommen.' : '');
   if (h < 1) t += 'Noch jung: In ein, zwei Jahren ist sie dicht genug für Nester. ';
   else if (hedgeNest(d)) t += 'Jetzt brüten Vögel darin: Amsel, Rotkehlchen und Grasmücke. Bitte nicht schneiden. ';
   if (hedgeBloom(H, d)) t += 'Sie blüht, Wildbienen und Hummeln sind unterwegs. ';
@@ -126,9 +126,9 @@ const hedgeWord = (H, d) => {
   k: 'hedge' + s, mesh: () => HEDGE3[s],
   def: () => {
     const H = hedgeOf(s); if (!H) return null; const d = today(), ok = hedgeCutOk(H, d), done = hasAct('hedgecut', 'h' + s, d), tall = hedgeH(H, st.year, d) > 0.9;
-    if (H.k === 'tot') return { t: HEDGE.tot.n + ' im ' + HSIDE[s], i: hedgeWord(H, d), a: [['hcut', done ? 'Heute nachgelegt' : ok ? 'Äste nachlegen' : 'Äste nachlegen erst ab Oktober', ok && !done], ['hdel', 'Hecke abbauen', true]] };
+    if (H.k === 'tot') return { t: HEDGE.tot.n + ' im ' + HSIDE[s], i: hedgeWord(H, d), a: [['hcut', done ? 'Heute nachgelegt' : ok ? 'Äste nachlegen' : mj('Äste nachlegen erst ab Oktober'), ok && !done], ['hdel', 'Hecke abbauen', true]] };
     return { t: HEDGE[H.k].n + ' im ' + HSIDE[s], i: hedgeWord(H, d),
-      a: [['hcut', done ? 'Heute geschnitten' : !tall ? 'Noch zu klein zum Schneiden' : ok ? (H.k === 'wild' ? 'Auslichten' : 'Formschnitt') : H.k === 'wild' ? 'Auslichten erst ab Oktober' : 'Schneiden erst ab Ende Juni (Brutzeit)', ok && !done && tall], ['hdel', 'Hecke roden', true]] };
+      a: [['hcut', done ? 'Heute geschnitten' : !tall ? 'Noch zu klein zum Schneiden' : ok ? (H.k === 'wild' ? 'Auslichten' : 'Formschnitt') : H.k === 'wild' ? mj('Auslichten erst ab Oktober') : mj('Schneiden erst ab Ende Juni (Brutzeit)'), ok && !done && tall], ['hdel', 'Hecke roden', true]] };
   },
   run: (a) => {
     const H = hedgeOf(s); if (!H) return;

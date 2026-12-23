@@ -4,7 +4,7 @@ Für den Agenten, der eine Region baut. Auftrag von David in einem Satz: **„Ba
 
 Was gilt, steht im [Regelwerk](REGELWERK.md) (Grenze global/regional, Regeln, Felder). Hier steht, in welcher Reihenfolge man arbeitet und wann etwas gut genug ist.
 
-**Voraussetzung:** Etappe Y der [Roadmap](../11-roadmap.md#etappe-y--offen-für-jede-region) ist fertig. Ohne sie muss jede Region Kern und Zeichnungen anfassen, und in anderen Klimazonen rechnet das Modell falsch.
+**Voraussetzung:** Etappe Y der [Roadmap](../11-roadmap.md#etappe-y--offen-für-jede-region) ist fertig (23.12.2026). Was eine Region braucht, steht in ihrem Paket und in den Katalogen.
 
 ## Maßstab
 
@@ -111,7 +111,8 @@ Der Rest hat noch eigene Stellen:
 | **Haus, Einfassung, neues Land** | im Paket `house`, `edge`, `erweiterung`; neue Formen in `HAUSBILD`, `EINFASSUNG` (`60c-`), `LANDBILD` (`85p-land.js`). Ein Haus ist genau ein Eintrag mit eigener Zeichnung, `einfach` ist nur der Platzhalter |
 | **Klang** | `92-klang.js` (`AMBK`, `CALLK`, `MUSV`) |
 | **Kürzel der Region** | zwei bis acht Kleinbuchstaben; ein längeres lädt still Süddeutschland |
-| **Standort** | `39-klima.js`, `LOCS` in `40-simulation.js` **nur hinten anhängen**, Weltkarte `85n-` |
+| **Standort** | `39-klima.js`, `LOCS` in `40-simulation.js` **nur hinten anhängen**, Weltkarte `85n-`. Außerhalb Mitteleuropas mit `tz` (Stunden vor UTC); Klima und `pvm` von Januar bis Dezember |
+| **Gartenjahr** | Südhalbkugel: `jahrAb: 7`. Alle Tageszahlen im Paket sind dann Tage ab dem 1. Juli. Ohne Winter rechnet das Spiel Regen- und Trockenzeit aus dem Klima; Brauch und Regeln (Futterhaus, Abdecken, Heckenschnitt) setzt `seas`, ebenso `sommerEnde`, wenn der Sommer in milden Gegenden zu lang wirkt |
 
 Was das Werkzeug unter „4. Stellen“ nennt, einzeln durchgehen: Dort kennt der Code andere Regionen beim Namen, die neue nicht, und zeigt still das Bild von Süddeutschland. Eine Abfrage nach dem Namen einer Region außerhalb der Pakete lehnt `check-regions.js` ab: Was eine Region anders macht, wird ein Feld im Paket oder eine Form im Katalog.
 

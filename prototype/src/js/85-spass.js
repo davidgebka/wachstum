@@ -250,7 +250,7 @@ const rcpHint = (x) => {
 const CZCH = (typeof REG !== 'undefined' && Array.isArray(REG.chapters) && REG.chapters.length) ? REG.chapters : [['Frühling', ['plan', 'korb', 'nest', 'katze', 'geiz']], ['Sommer', ['korbT', 'folge', 'rezept1', 'bienen', 'fleiss']], ['Herbst', ['vorrat', 'igel0', 'rezepte', 'folgefrei', 'jahr2']], ['Winter', ['futterhaus', 'winterfest', 'vogel5', 'wintergast', 'vogel12']]];
 const CZNAME = { plan: ['Erste eigene Aussaat', 'Selbst etwas gesät oder gepflanzt'] };
 const czGoal = (id) => { const g = GOALS.find((x) => x[0] === id); return CZNAME[id] ? [id, ...CZNAME[id]] : g; };
-const czChapter = (d) => (d < seas('winterEnde') || d >= seas('kapitelWinterVon') ? 3 : d < seas('fruehlingEnde') ? 0 : d < seas('sommerEnde') ? 1 : 2);
+const czChapter = (d) => (jahrlos() ? Math.min(3, Math.floor((d - 1) / 91.5)) : d < seas('winterEnde') || d >= seas('kapitelWinterVon') ? 3 : d < seas('fruehlingEnde') ? 0 : d < seas('sommerEnde') ? 1 : 2);
 const czGoalLi = (id) => { const g = czGoal(id); if (!g) return ''; const [, t, ds] = g, hat = Object.values(HATGOAL).includes(id), ok = !!st.goals[id]; return '<li class="' + (ok ? 'yes' : '') + '" data-ziel="' + id + '"><i></i><div><b><button class="zielB" aria-expanded="' + (zielAuf === id) + '">' + t + '</button></b><span>' + ds + (hat ? (ok ? ' · neuer Hut' : ' · bringt einen neuen Hut') : '') + '</span>' + zielWie(id) + '</div></li>'; };
 const czQuests = () => {
   const c = czChapter(st.day), [nm, rawIds] = CZCH[c], ids = rawIds.filter((id) => !!czGoal(id)), done = ids.filter((id) => st.goals[id]).length;
@@ -322,7 +322,7 @@ const wishLine = () => { const w = wishOn(); return w && w.k.length ? '<div clas
 ACT.czWish = () => {
   const d = Math.floor(st.day), w = wishOn(), sel = new Set(w ? w.k : []);
   const list = WISHK.filter((k) => WIN[k] && (WIN[k][1] >= d || wPlanned(k)));
-  const html = () => '<div class="kicker">Gartenjahr ' + st.year + '</div><h2 id="dlgT">Deine Wunschgemüse</h2><div class="note">Bis zu drei. Zur Säzeit erinnere ich dich, und die erste Ernte feiern wir.</div><div class="wishes">'
+  const html = () => '<div class="kicker">Gartenjahr ' + jahrT(st.year) + '</div><h2 id="dlgT">Deine Wunschgemüse</h2><div class="note">Bis zu drei. Zur Säzeit erinnere ich dich, und die erste Ernte feiern wir.</div><div class="wishes">'
     + list.map((k) => '<button class="wishB" data-w="' + k + '" aria-pressed="' + sel.has(k) + '" style="--c:' + (COL[k] || UIC.kulturStandard) + '"><i></i><b>' + nmK(k) + '</b><small>' + (cells.some((c) => { const p = phaseOf(c, d); return p && p.k === k; }) ? 'wächst schon' : wPlanned(k) ? 'schon vorgemerkt' : (SOWN[k] ? 'säen' : 'pflanzen') + ' ' + fmt(Math.max(d, WIN[k][0])) + '–' + fmt(WIN[k][1])) + '</small></button>').join('') + '</div>';
   const bind = (el) => el.querySelectorAll('[data-w]').forEach((b) => { b.onclick = () => { const k = b.dataset.w; if (sel.has(k)) sel.delete(k); else if (sel.size < 3) sel.add(k); else return; b.setAttribute('aria-pressed', sel.has(k)); }; });
   modal(html(), bind, () => { if (!sel.size) return; st.wish = { y: st.year, k: [...sel], got: w ? w.got.filter((k) => sel.has(k)) : [] }; save(); renderPanel(); });

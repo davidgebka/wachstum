@@ -17,10 +17,10 @@ const dauerNeu = (p, b, y, still) => {
 const DAUERTEXT = kat('DAUERTEXT', { h: 'Stangen', u: 'Knollen', j: 'Beeren', q: 'Beeren' });
 const dauerStufe = (p, d) => {
   const w = PERBL[p.k], k = p.k, jung = p.hw && p.hw[0] > 366;
-  if (d < (k === 'u' ? 105 : k === 'h' ? 78 : 88)) return k === 'u' && !jung && d < 90 ? 'Knollen liegen im Boden' : 'Winterruhe';
+  if (d < jt(k === 'u' ? 105 : k === 'h' ? 78 : 88, 's')) return k === 'u' && !jung && d < jt(90, 's') ? 'Knollen liegen im Boden' : 'Winterruhe';
   if (d >= w[0] && d < w[1]) return k === 'h' ? 'schiebt Blütenstiele: ausbrechen' : 'Blüte · Bienenweide';
-  if (jung) return d < 290 ? 'wächst ein, trägt nächstes Jahr' : 'zieht ein, Winterruhe';
-  if (d < p.hw[0]) return k === 'u' && d > 275 ? 'Knollen werden dick' : k === 'j' || k === 'q' ? (d < w[0] ? 'treibt aus' : 'Beeren wachsen') : 'treibt aus';
+  if (jung) return d < jt(290, 'a') ? 'wächst ein, trägt nächstes Jahr' : 'zieht ein, Winterruhe';
+  if (d < p.hw[0]) return k === 'u' && d > jt(275, 'a') ? 'Knollen werden dick' : k === 'j' || k === 'q' ? (d < w[0] ? 'treibt aus' : 'Beeren wachsen') : 'treibt aus';
   if (d <= p.hw[1]) return k === 'u' ? 'Knollen nach Bedarf ausgraben' : 'Erntezeit: ' + DAUERTEXT[k] + ' ' + (k === 'h' ? 'herausdrehen' : 'pflücken');
   return d < 300 ? (k === 'h' ? 'Schonzeit: sammelt Kraft fürs nächste Jahr' : 'junge Triebe wachsen für das nächste Jahr') : 'zieht ein, Winterruhe';
 };
@@ -29,7 +29,7 @@ const dauerLook = (p, d, sc) => {
   const fl = d >= w[0] && d < w[1], o = { fl: k === 'h' && jung ? false : fl };
   if (k === 'h') { o.ph = d < 78 || d > 318 ? 'k' : d < 98 ? 'a' : d > 285 ? 'w' : ''; sc = 1.5 * (o.ph === 'k' ? 0.8 : o.ph === 'a' ? 0.75 : 0.75 + 0.25 * SS(98, 135, d)); }
   else if (k === 'u') { o.ph = d < 105 ? 'k' : d < 140 ? 'a' : d > 300 ? 'w' : ''; sc = o.ph === 'k' ? 0.7 : 0.45 + 1.65 * SS(105, 225, d); }
-  else { o.ph = d < 88 || d > 312 ? 'k' : d < 108 ? 'a' : d > 285 ? 'w' : ''; sc = 1.45; o.fr = !jung && d >= w[1] + 6 && d <= p.hw[1] ? (d < p.hw[0] - 5 ? 'g' : 'r') : ''; }
+  else { o.ph = d < jt(88, 's') || d > jt(312, 'a') ? 'k' : d < jt(108, 's') ? 'a' : d > jt(285, 'a') ? 'w' : ''; sc = 1.45; o.fr = !jung && d >= w[1] + 6 && d <= p.hw[1] ? (d < p.hw[0] - 5 ? 'g' : 'r') : ''; }
   sc *= gr; return { key: k + o.ph + (o.fl ? 'f' : '') + (o.fr ? 'b' + o.fr : ''), k, p, sc, wx: k === 'u' || k === 'q' ? 1 + (sc - 1) * 0.45 : sc, o, ov: o.ph === 'w' ? OVER.Py : null };
 };
 const beereRispe = (m, x, y, fr) => { for (let q = 0; q < 4; q++) m.F(fr === 'r' ? 'berry' : 'berryG', circ(x + (q % 2 ? 1.2 : -1.2), y + q * 2.3, 1.7 - q * 0.15)); };

@@ -11,13 +11,13 @@ const HEDGE = kat('HEDGE', {
   hainbuche: { n: 'Hainbuchenhecke', h0: 0.8, rate: 0.45, max: 3.5, cut: 1.8, leaf: [110, 295], winter: 0.7,
     t: 'Dicht und schnittverträglich. Das braune Laub bleibt bis zum Frühjahr hängen, so ist die Hecke auch im Winter Sichtschutz und Unterschlupf.' },
   liguster: { n: 'Ligusterhecke', h0: 0.6, rate: 0.4, max: 3.0, cut: 1.6, leaf: [100, 330], bloom: [165, 195], berry: [260, 350], winter: 0.5,
-    t: 'Wintergrün, im Juni duftende weiße Blüten für Bienen, im Herbst schwarze Beeren für Vögel (für Menschen giftig).' },
+    t: mj('Wintergrün, im Juni duftende weiße Blüten für Bienen, im Herbst schwarze Beeren für Vögel (für Menschen giftig).') },
   kamelie: { n: 'Kamelienhecke (Tsubaki)', h0: 0.7, rate: 0.35, max: 3.2, cut: 1.8, leaf: [1, 365], bloom: [60, 120], winter: 1,
     t: 'Immergrüne japanische Kamelie (Tsubaki) mit leuchtenden Blüten im zeitigen Frühjahr. Dichter Windschutz für Tohoku.' },
   tee: { n: 'Teehecke (Cha)', h0: 0.6, rate: 0.3, max: 1.8, cut: 1.2, leaf: [1, 365], bloom: [285, 325], winter: 1,
     t: 'Kompakter Teestrauch, traditionell in niedrigen runden Hecken geschnitten. Blüht weiß im Spätherbst.' },
   azalee: { n: 'Azaleenhecke (Tsutsuji)', h0: 0.55, rate: 0.32, max: 1.6, cut: 1.0, leaf: [1, 365], bloom: [120, 165], winter: 0.9,
-    t: 'Formgeschnittene japanische Garten-Azalee mit dichter rosa-roter Mai-Blüte.' },
+    t: mj('Formgeschnittene japanische Garten-Azalee mit dichter rosa-roter Mai-Blüte.') },
   rosmarin: { n: 'Rosmarinhecke', h0: 0.55, rate: 0.35, max: 1.5, cut: 1.1, leaf: [1, 365], bloom: [80, 150], winter: 1,
     t: 'Trockenheitsfeste, duftende Hecke entlang der ligurischen Trockenmauer. Beliebt bei Wildbienen.' },
   oleander: { n: 'Oleanderhecke', h0: 0.75, rate: 0.45, max: 2.8, cut: 1.8, leaf: [1, 365], bloom: [155, 255], winter: 1,
@@ -37,7 +37,7 @@ const hedgeSeg = (s) => {
   return { ax: x1 + 0.3, az: z0 + 0.45, bx: x1 + 0.3, bz: z1 - 0.45, dir: 'z' };
 };
 // Wuchs im Jahr: Anteil des Jahrestriebs bis Tag d (Mai bis Anfang Juli, kleiner Johannistrieb im August)
-const hedgeGrow = (d) => 0.85 * Math.max(0, Math.min(1, (d - 110) / 75)) + 0.15 * Math.max(0, Math.min(1, (d - 205) / 30));
+const hedgeGrow = (d) => 0.85 * Math.max(0, Math.min(1, (d - jt(110, 's')) / 75)) + 0.15 * Math.max(0, Math.min(1, (d - jt(205, 'm')) / 30));
 const hedgeCuts = (H, y) => ACTS.filter((e) => e.t === 'hedgecut' && e.b === 'h' + H.s && (e.y || Y0) === y).map((e) => e.d).sort((a, b) => a - b);
 // Höhe in Metern am Tag d des Jahres y (vor der Pflanzung 0)
 const hedgeH = (H, y, d) => {
@@ -52,7 +52,8 @@ const hedgeH = (H, y, d) => {
   return h;
 };
 // Laub 0–1: voll belaubt 1, kahl 0, im Winter je nach Art (Hainbuche hält braunes Laub, Liguster ist wintergrün)
-const hedgeLeaf = (H, d) => { const K = HEDGE[H.k] || HEDGE.wild; return d >= K.leaf[0] && d <= K.leaf[1] ? 1 : K.winter; };
+const heckTag = (L, i) => (L[0] <= 1 && L[1] >= 365 ? L[i] : jt(L[i], i ? 'a' : 's')); // Laubtage der Hecke am Standort, immergrün bleibt immergrün
+const hedgeLeaf = (H, d) => { const K = HEDGE[H.k] || HEDGE.wild; return d >= heckTag(K.leaf, 0) && d <= heckTag(K.leaf, 1) ? 1 : K.winter; };
 const hedgeOf = (s) => (GARD.hedges || []).find((H) => H.s === s) || null;
 // Wann darf geschnitten werden? Formhecken ab Johanni (24. Juni) bis Ende Februar, Wildhecken nur Oktober bis Februar
 const hedgeCutOk = (H, d) => (H.k === 'wild' || H.k === 'tot' ? d >= seas('heckeWildVon') || d < seas('heckeSchnittBis') : d >= seas('heckeSchnittVon') || d < seas('heckeSchnittBis'));
@@ -82,11 +83,11 @@ const HEDGEBIRD = ['moench', 'gimpel', 'gruenfink', 'rotk', 'buchfink', 'stiegli
 const hedgeBirds = (k, d) => {
   let f = 1; (GARD.hedges || []).forEach((H) => { const h = hedgeH(H, st.year, d); if (h < (H.k === 'tot' ? 0.6 : 1)) return; const K = HEDGE[H.k];
     if (HEDGEBIRD.includes(k)) f = Math.max(f, 1.5);
-    if (K.berry && d >= K.berry[0] && d <= K.berry[1] && BERRYBIRD.includes(k)) f = Math.max(f, 2); });
+    if (K.berry && d >= jt(K.berry[0], 'a') && d <= jt(K.berry[1], 'a') && BERRYBIRD.includes(k)) f = Math.max(f, 2); });
   return f;
 };
-const hedgeBerry = (H, d) => { const K = HEDGE[H.k]; return !!(K.berry && d >= K.berry[0] && d <= K.berry[1] && hedgeH(H, st.year, d) >= 1); };
-const hedgeBloom = (H, d) => { const K = HEDGE[H.k]; return !!(K.bloom && d >= K.bloom[0] && d <= K.bloom[1] && hedgeH(H, st.year, d) >= 0.9); };
+const hedgeBerry = (H, d) => { const K = HEDGE[H.k]; return !!(K.berry && d >= jt(K.berry[0], 'a') && d <= jt(K.berry[1], 'a') && hedgeH(H, st.year, d) >= 1); };
+const hedgeBloom = (H, d) => { const K = HEDGE[H.k]; const art = K.bloom && K.bloom[0] > 240 ? 'a' : 's'; return !!(K.bloom && d >= jt(K.bloom[0], art) && d <= jt(K.bloom[1], art) && hedgeH(H, st.year, d) >= 0.9); };
 
 // ---------- Wasserschale ----------
 // GARD.bath = { x, z }. Frisches Wasser (ACTS 'bathfill', b = 'bath') hält bei Hitze zwei Tage, sonst vier:

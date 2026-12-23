@@ -10,7 +10,7 @@ const TACT_T = ['cut', 'thin', 'waterT', 'fleeceT', 'band', 'fall', 'rake', 'mum
 // vertreiben Marienkäfer und Florfliegen; ein Leimring am Stamm hält die Ameisen unten. Danach fressen Meisen, Marienkäfer und
 // Schwebfliegenlarven die Kolonien ab, im Juli wandern die Läuse ab. Anteil befallener Triebspitzen 0–1.
 const LAUSK = kat('LAUSK', { apfel: 1, kirsche: 1, zwetschge: 0.8, birne: 0.6, olive: 0.3, feige: 0.2, zitrone: 0.6, kaki: 0.35, yuzu: 0.55, ume: 0.7 });
-const leimOnEv = (ev, pev, d) => ev.some((e) => e.t === 'leim' && e.d <= d) || (pev || []).some((e) => e.t === 'leim' && e.d >= 270);
+const leimOnEv = (ev, pev, d) => ev.some((e) => e.t === 'leim' && e.d <= d) || (pev || []).some((e) => e.t === 'leim' && e.d >= seas('leimHerbstVon'));
 // Vogelfraß an Kirschen (41-schaeden.js): Netz über die Krone ab dem Färben der Früchte, Vogelscheuche in der Nähe
 const netTOn = (ev, d) => ev.some((e) => e.t === 'netT' && e.d <= d);
 const birdTree = (t, ev, h0, h1) => { const k = BIRDTREE[t.art]; if (!k) return 0; let s = 0, n = 0; for (let d = Math.floor(h0); d <= h1; d += 2) { s += birdLoss(k, t.x, t.z, netTOn(ev, d), d); n++; } return n ? s / n : 0; };
@@ -67,12 +67,13 @@ const season3 = (d, bb) => (d < bb || d >= seas('baumWinterVon') ? 'winter' : d 
 // verfügbare Edelreiser: im Winter geschnitten (Dezember bis März), dazu Sorten aus dem eigenen Garten für die Okulation im Sommer
 const scionsFor = (y, d) => { const o = {}; TACTS.forEach((e) => { if (e.t !== 'reiser') return; if ((e.y === y && e.d <= seas('reiserBis')) || (e.y === y - 1 && e.d >= seas('reiserVon'))) o[e.v] = 'winter'; if (e.y === y && e.d >= seas('sauerSchnittVon') && d >= e.d) o[e.v] = 'sommer'; }); return o; };
 const gardenSorts = () => { const o = {}; GARD.trees.forEach((t) => t.s.G.forEach((g) => { if (g.L > 0.2) o[g.v] = t.art; })); return o; };
-const GRAFTM = { kop: ['Kopulation', 0.72, 'Reis und junger Trieb gleich dick, mit langem Schrägschnitt aufeinander, verbinden. März bis April, vor dem Austrieb'], rind: ['Rindenpfropfen', 0.85, 'Ast einkürzen, Reis hinter die gelöste Rinde schieben. Ab Mitte April, wenn sich die Rinde löst'], oku: ['Okulation', 0.78, 'ein Auge mit Rindenschild in einen T-Schnitt einsetzen. Juli bis August, das Auge treibt im nächsten Frühjahr'] };
-const graftWin = (k, bb) => (k === 'kop' ? [60, Math.max(70, bb + 8)] : k === 'rind' ? [Math.max(95, bb + 4), 150] : [195, 243]);
+const GRAFTM = { kop: ['Kopulation', 0.72, mj('Reis und junger Trieb gleich dick, mit langem Schrägschnitt aufeinander, verbinden. März bis April, vor dem Austrieb')], rind: ['Rindenpfropfen', 0.85, mj('Ast einkürzen, Reis hinter die gelöste Rinde schieben. Ab Mitte April, wenn sich die Rinde löst')], oku: ['Okulation', 0.78, mj('ein Auge mit Rindenschild in einen T-Schnitt einsetzen. Juli bis August, das Auge treibt im nächsten Frühjahr')] };
+const graftWin = (k, bb) => (k === 'kop' ? [jt(60, 's'), Math.max(jt(70, 's'), bb + 8)] : k === 'rind' ? [Math.max(jt(95, 's'), bb + 4), jt(150, 's')] : [seas('okuVon'), seas('okuBis')]);
 // ein Baumjahr. o: { y, wx, wxp, ev, donors, s }
 const treeYear = (t, o) => {
   const sp = OBST[t.art], ul = ulOf(t.art, t.ul), y = o.y, wx = o.wx, wxp = o.wxp, ev = o.ev || [], s0 = o.s || t.s, G = s0.G.map((g) => Object.assign({}, g)), age = s0.age;
   const comp = t.art === 'birne' && ul.id === 'quitte' && G.some((g) => sortOf(t.art, g.v).q === false) ? 0.7 : 1; // unverträglich ohne Zwischenveredlung
+  const SE = SEAS();
   const R = { id: t.id, y, leaf: new Float32Array(368), geo: { R: new Float32Array(368), H: new Float32Array(368), cy: new Float32Array(368), r: new Float32Array(368) }, ws: new Float32Array(368), scab: new Float32Array(368), snaps: [], notes: [], graft: [], infect: [], frost: [], laus: new Float32Array(368), sturm: [], affe: [] };
   // Kältesumme ab 1. November des Vorjahrs, danach Wärmesumme (Basis 4,5 °C)
   let ch = 0; for (let d = 305; d <= 365; d++) ch += chillH(wxp.tmin[d], wxp.tmax[d]);
@@ -95,7 +96,7 @@ const treeYear = (t, o) => {
   let W = ul.cap * (age < 3 ? 0.4 + 0.2 * age : 1) * 0.9; const cap = ul.cap * (age < 3 ? 0.4 + 0.2 * age : 1);
   let stim = s0.stim, stimCarry = 0, stimYear = s0.stim, inoc = s0.inoc, gdd10 = 0, wdmg = 0;
   const raked0 = ev.some((e) => e.t === 'rake' && e.d < bb); if (raked0) inoc *= 0.6;
-  const band = ev.some((e) => e.t === 'band' && e.d < 215), fallN = Math.min(2, ev.filter((e) => e.t === 'fall' && e.d >= 160 && e.d <= 250).length);
+  const band = ev.some((e) => e.t === 'band' && e.d < 215), fallN = Math.min(2, ev.filter((e) => e.t === 'fall' && e.d >= seas('fallobstRegelVon') && e.d <= jt(250, 'm')).length);
   const mum = ev.some((e) => e.t === 'mumien' && e.d < 200) || (o.prevEv || []).some((e) => e.t === 'mumien' && e.d >= seas('baumWinterVon'));
   let flyDays = 0, bloomDays = 0, mDays = 0, monCut = false, thinned = null;
   const fp = G.map(() => 0), F = G.map(() => 0), Leff = G.map(() => 0), gStim = G.map(() => 0);
@@ -143,9 +144,9 @@ const treeYear = (t, o) => {
     const s = stageOf(d, sp.bloom + sortOf(t.art, t.v).bl);
     // Laub
     const S0 = S.reduce((a, v, i) => a + v * grpW(G[i], i), 0) / Math.max(0.01, G.reduce((a, g, i) => a + grpW(g, i), 0));
-    const lf0 = 292 - Math.round(40 * cl01((S0 - 0.25) / 0.4));
-    const leaf = sp.evergreen ? 0.88 + 0.12 * (d < bb ? 0 : d < 260 ? SS(bb, bMain + 18, d) : 1 - SS(lf0, 322, d))
-      : (d < bb ? 0 : d < 260 ? SS(bb, bMain + 18, d) : 1 - SS(lf0, 322, d));
+    const lf0 = SE.baumLaubAb - Math.round(40 * cl01((S0 - 0.25) / 0.4));
+    const leaf = sp.evergreen ? 0.88 + 0.12 * (d < bb ? 0 : d < SE.baumLaubHerbst ? SS(bb, bMain + 18, d) : 1 - SS(lf0, SE.baumLaubWeg, d))
+      : (d < bb ? 0 : d < SE.baumLaubHerbst ? SS(bb, bMain + 18, d) : 1 - SS(lf0, SE.baumLaubWeg, d));
     R.leaf[d] = leaf; R.scab[d] = S0;
     // Frostgrenze für immergrüne Arten (z. B. Zitrone, Olive; R4c)
     if (sp.frostMin != null && tn < sp.frostMin) {
@@ -178,28 +179,28 @@ const treeYear = (t, o) => {
     if (thinned === d) G.forEach((g, i) => { F[i] = Math.min(F[i], 0.8); });
     if (d === bMain + 50) G.forEach((g, i) => { Leff[i] = thinned != null && thinned <= bMain + 50 ? F[i] : 0.5 * fp[i] + 0.5 * F[i]; });
     // Schorf: Infektionen nach Blattnässe und Temperatur (Primärinfektionen bis Ende Juni, danach Konidien von vorhandenen Flecken)
-    if (sp.scab && d >= bb && d <= 250) {
+    if (sp.scab && d >= bb && d <= SE.baumSchorfBis) {
       const li = lightInOf(G), wet = wx.hum[d] * (1 + 0.25 * (1 - li));
       if (wet >= millsNeed(tm)) {
         let any = false;
-        G.forEach((g, i) => { const sc = sorts[i].sc; if (d <= 178 && rain >= 0.5) { const dl = 0.03 * inoc * sc * (1 - S[i]); S[i] += dl; any = any || dl > 0.002; } if (d >= 150 && S[i] > 0.01) S[i] += 0.035 * S[i] * sc * (1 - S[i]); });
-        if (any && d <= 178) R.infect.push(d);
+        G.forEach((g, i) => { const sc = sorts[i].sc; if (d <= SE.baumSchorfErstBis && rain >= 0.5) { const dl = 0.03 * inoc * sc * (1 - S[i]); S[i] += dl; any = any || dl > 0.002; } if (d >= SE.baumSchorfZweitVon && S[i] > 0.01) S[i] += 0.035 * S[i] * sc * (1 - S[i]); });
+        if (any && d <= SE.baumSchorfErstBis) R.infect.push(d);
       }
     }
     // Wickler: Eiablage und Larven nach Wärmesumme (Basis 10 °C), zweite Generation nur in warmen Jahren
     gdd10 += Math.max(0, tm - 10);
-    if (sp.wick) { const P = s0.pop * sp.wf * (titsOn() ? 0.8 : 1); if (gdd10 >= 230 && gdd10 <= 520) wdmg += P * 0.12 / 290 * Math.max(0, tm - 10); if (d <= 245 && gdd10 >= 850 && gdd10 <= 1100) wdmg += P * 0.10 / 250 * Math.max(0, tm - 10) * (band ? 0.7 : 1); }
+    if (sp.wick) { const P = s0.pop * sp.wf * (titsOn() ? 0.8 : 1); if (gdd10 >= 230 && gdd10 <= 520) wdmg += P * 0.12 / 290 * Math.max(0, tm - 10); if (d <= SE.baumWicklerBis && gdd10 >= 850 && gdd10 <= 1100) wdmg += P * 0.10 / 250 * Math.max(0, tm - 10) * (band ? 0.7 : 1); }
     // Blattläuse: wachsen an warmen Tagen, mit Ameisen schneller und kaum gefressen; ab Juli verhärten die Triebe, die Läuse wandern ab
     if (lk && d === bb + 10) laus = 0.03 * lk;
-    if (laus > 0 && d > bb + 10 && d <= 215) {
+    if (laus > 0 && d > bb + 10 && d <= SE.baumLausBis) {
       const ant = tm > 10 && !leimOnEv(ev, o.prevEv, d); if (ant) antDays++;
-      const gr = (tm > 11 ? Math.min(0.13, 0.016 * (tm - 11)) : 0) * (ant ? 1.6 : 1) * (d > 168 ? 0.3 : 1);
-      const pr = (0.012 + (titsOn() ? 0.012 : 0) + (GARD.hotel ? 0.006 : 0) + (d >= 140 ? 0.025 : 0.004) + (d >= 172 ? 0.04 : 0)) * (ant ? 0.45 : 1);
+      const gr = (tm > 11 ? Math.min(0.13, 0.016 * (tm - 11)) : 0) * (ant ? 1.6 : 1) * (d > SE.baumLausHart ? 0.3 : 1);
+      const pr = (0.012 + (titsOn() ? 0.012 : 0) + (GARD.hotel ? 0.006 : 0) + (d >= SE.baumLausRaeuber ? 0.025 : 0.004) + (d >= SE.baumLausWeg ? 0.04 : 0)) * (ant ? 0.45 : 1);
       laus = Math.max(0.002, Math.min(1, laus + laus * gr * (1 - laus) - pr * laus)); R.laus[d] = laus; lausS += laus; lausN++; lausMax = Math.max(lausMax, laus);
     }
     // Triebwachstum vom Austrieb bis Ende Juli
-    if (d > bb && d <= 210) {
-      const dg = SS(bb, 210, d) - SS(bb, 210, d - 1), Lr = F.reduce((a, v, i) => a + v * grpW(G[i], i), 0) / Math.max(0.01, G.reduce((a, g, i) => a + grpW(g, i), 0));
+    if (d > bb && d <= SE.baumTriebBis) {
+      const dg = SS(bb, SE.baumTriebBis, d) - SS(bb, SE.baumTriebBis, d - 1), Lr = F.reduce((a, v, i) => a + v * grpW(G[i], i), 0) / Math.max(0.01, G.reduce((a, g, i) => a + grpW(g, i), 0));
       const ageF = age < 4 ? 1.25 : Math.max(0.55, 1.25 - 0.035 * (age - 4)), vig = ul.vig * ageF * comp * (1 + 0.9 * Math.max(-0.4, stim)) * (0.4 + 0.6 * wsd) * (1 - 0.3 * Math.min(1.5, Lr)) * (1 - 0.5 * laus);
       const cg = crownOf(G, stem);
       G.forEach((g, i) => {
@@ -209,7 +210,7 @@ const treeYear = (t, o) => {
       });
       gAcc += vig * dg; gAccN += dg;
     }
-    if (d >= 160 && d <= 215) { lightJJ += lightInOf(G); lightJJn++; }
+    if (d >= SE.baumLichtVon && d <= SE.baumLichtBis) { lightJJ += lightInOf(G); lightJJn++; }
     if (d % 10 === 0 || evOn(d).length) R.snaps.push([d, G.map((g) => Object.assign({}, g))]);
     const cg = crownOf(G, stem); R.geo.R[d] = cg.R; R.geo.H[d] = cg.H; R.geo.cy[d] = cg.cy; R.geo.r[d] = cg.r;
   }
@@ -218,15 +219,17 @@ const treeYear = (t, o) => {
   const wsum = G.reduce((a, g, i) => a + grpW(g, i), 0) || 1, geoB = { R: R.geo.R[bMain] || geo0.R }, capB = sp.ykg * Math.PI * Math.pow(Math.max(geo0.R, Math.min(geoB.R, geo0.R + 0.15)), 2) * comp;
   const lausM = lausN ? lausS / lausN : 0;
   const monF = sp.mon === 'frucht' ? Math.min(0.5, (0.03 + 0.5 * W2) * (t.art === 'zwetschge' ? 1 : 0.5) * (mum ? 0.6 : 1)) : 0;
+  // Zu kühl: Die Früchte werden nicht reif (Y2). Maß ist die Wärme über 7 °C, die Ulm vom selben Blühtag an über dieselbe Zeit bietet.
+  const reifF = (i) => { if (!climNow()) return 1; let ist = 0, soll = 0; const h = sorts[i].h, b0 = sp.bloom + sorts[i].bl; for (let q = 0; q < h; q++) { soll += Math.max(0, tRef(Math.min(366, b0 + q)) - 7); const d = Math.min(366, B[i] + q); ist += B[i] + q > 366 ? 0 : Math.max(0, (wx.tmax[d] + wx.tmin[d]) / 2 - 7); } return soll > 0 ? waermeF(ist / soll, true) : 1; };
   R.grp = G.map((g, i) => {
-    const v = sorts[i], sh = grpW(s0.G[i], i) / Math.max(0.01, s0.G.reduce((a, q, j) => a + grpW(q, j), 0)), Lr = F[i];
+    const reif = reifF(i), v = sorts[i], sh = grpW(s0.G[i], i) / Math.max(0.01, s0.G.reduce((a, q, j) => a + grpW(q, j), 0)), Lr = F[i];
     const mf = Math.max(0.6, Math.min(1.25, 1 / (1 + sp.sizeK * (Lr - 0.8)))) * (0.7 + 0.3 * wf) * (0.88 + 0.12 * li), Sf = Math.min(0.9, 1.1 * S[i]);
     const h0 = Math.min(345, B[i] + v.h), h1 = Math.min(360, h0 + v.hl), bird = birdTree(t, ev, h0, h1);
     // Sturm und Makaken der Reihe nach: Verlust als Anteil der ganzen Ernte dieser Astgruppe; gepflückte Früchte trifft es nicht mehr
     const weg = []; let rest = 1; sturmObst(ev, wx, y, B[i], h0, h1).concat(affenObst(ev, h0, h1)).sort((a, q) => a[0] - q[0]).forEach(([d, a, reif, s]) => { const f = Math.max(0, rest - cl01((d - h0) / Math.max(1, h1 - h0))) * a; rest -= f; weg.push({ d, f, reif, s, affe: reif == null }); });
-    const vor = (1 - 0.45 * Sf) * (1 - 0.8 * W2) * (1 - monF) * (1 - bird) * (1 - 0.35 * lausM), usable = vor * rest, kgv = capB * sh * Lr * mf * usable;
+    const vor = (1 - 0.45 * Sf) * (1 - 0.8 * W2) * (1 - monF) * (1 - bird) * (1 - 0.35 * lausM) * reif, usable = vor * rest, kgv = capB * sh * Lr * mf * usable;
     weg.forEach((q) => { const L = q.affe ? R.affe : R.sturm, o = L.find((x) => x.d === q.d) || (L.push({ d: q.d, kg: 0, reif: 0, s: q.s }), L[L.length - 1]); o.kg += capB * sh * Lr * mf * vor * q.f * (rindeOffen(t) ? SCHAF.rinde : 1); o.reif = Math.max(o.reif, q.reif || 0); });
-    return { v: v.id, sh, fp: fp[i], F: Lr, Leff: Leff[i], mf, Sf, surv: surv[i], pol: R.pol ? R.pol[i] : 0, mon: monD[i], kg: rindeOffen(t) ? kgv * SCHAF.rinde : kgv, n: Math.round(capB * sh * Lr / v.m), hw: [h0, h1], usable, bird, weg, rest };
+    return { v: v.id, sh, fp: fp[i], F: Lr, Leff: Leff[i], mf, Sf, surv: surv[i], pol: R.pol ? R.pol[i] : 0, mon: monD[i], kg: rindeOffen(t) ? kgv * SCHAF.rinde : kgv, n: Math.round(capB * sh * Lr / v.m), hw: [h0, h1], usable, bird, weg, rest, reif };
   });
   R.kg = R.grp.reduce((a, q) => a + q.kg, 0); R.wick = W2; R.monF = monF; R.lightIn = li; R.wf = wf; R.thinned = thinned; R.band = band; R.lausM = lausM; R.lausMax = lausMax; R.ants = antDays; R.leim = leimOnEv(ev, o.prevEv, 366) || leimOnEv(ev, o.prevEv, 1);
   R.Sleaf = S.reduce((a, v, i) => a + v * grpW(G[i], i), 0) / wsum;
@@ -312,9 +315,9 @@ const pruneSuggest = (t, d) => {
 // Schnittzeit je Art und Jahreszeit
 const cutOk = (t, k, d) => {
   const r = TSIM[t.id], bb = r ? r.bb : 90, sp = OBST[t.art], hEnd = r ? Math.max(...r.grp.map((q) => q.hw[1])) : 210;
-  if (k === 'bind') return d >= seas('bindenVon') && d <= seas('bindenBis') ? '' : 'Binden geht von April bis August, wenn die Äste biegsam sind';
+  if (k === 'bind') return d >= seas('bindenVon') && d <= seas('bindenBis') ? '' : mj('Binden geht von April bis August, wenn die Äste biegsam sind');
   if (sp.cut === 'ernte') return d >= hEnd - 5 && d <= hEnd + 45 ? '' : (k === 'ws' && d >= seas('sauerSchnittVon') && d <= seas('baumSommerBis') ? '' : 'Sauerkirschen schneidet man direkt nach der Ernte: dann heilen die Wunden schnell, Monilia und Bleiglanz haben es schwer');
-  if (k === 'ws' || k === 'inw' || k === 'ableit') return (d < bb + 5 || d >= seas('baumWinterVon') || (d >= seas('baumSommerVon') && d <= seas('baumSommerBis'))) ? '' : 'Schnittzeit: Winter (November bis März) oder Sommer (Mitte Juni bis August)';
+  if (k === 'ws' || k === 'inw' || k === 'ableit') return (d < bb + 5 || d >= seas('baumWinterVon') || (d >= seas('baumSommerVon') && d <= seas('baumSommerBis'))) ? '' : mj('Schnittzeit: Winter (November bis März) oder Sommer (Mitte Juni bis August)');
   return d < bb + 5 || d >= seas('baumWinterVon') ? '' : 'Diesen Schnitt macht man im Winter, wenn der Baum ohne Laub ist';
 };
 // Aufgaben für die Bäume; act: 'T:Art:Gruppe:Sorte/Schnitt', tr: Baum
@@ -372,13 +375,13 @@ const discAt = (ev, d) => { let k = ''; ev.forEach((e) => { if (e.t === 'mulchT'
 const sturmLiegt = (t, d) => { const r = TSIM[t.id]; if (!r) return null; const q = Math.floor(d); return r.sturm.find((s) => q >= s.d && q - s.d <= STURMOBST.liegt && s.reif > 0.3 && s.kg > 0.05 && !TACTS.some((e) => e.t === 'sturmobst' && e.tr === t.id && e.y === st.year && e.d >= s.d && e.d <= s.d + STURMOBST.liegt)) || null; };
 const sturmPick = (tr, d, an) => { const t = treeById(tr); if (!t) return; if (!an) { st.pick = st.pick.filter((p) => !(p.b === 'sturm' && p.y === st.year && p.d === d && p.k === OBST[t.art].k)); return; } const s = sturmLiegt(t, d); if (s) st.pick.push({ y: st.year, d, b: 'sturm', k: OBST[t.art].k, kg: +(s.kg * STURMOBST.sammeln).toFixed(3) }); };
 const treeCan = (t, tr, o, d) => {
-  if (t === 'reiser') { if (!sortArt(o.v)) return 'unbekannte Sorte'; if (!((d >= seas('reiserVon')) || d <= seas('reiserBis'))) return 'Edelreiser schneidet man im Winter, wenn sie ruhen (Dezember bis März)'; if (tr === 'boerse') return d >= seas('boerseOffenVon') && d <= seas('reiserBis') ? '' : 'Reiserbörsen gibt es von Mitte Januar bis März'; const tt = treeById(tr); return tt && tt.s.G.some((g) => g.v === o.v && g.L > 0.2) ? '' : 'Dieser Baum trägt die Sorte nicht'; }
+  if (t === 'reiser') { if (!sortArt(o.v)) return 'unbekannte Sorte'; if (!((d >= seas('reiserVon')) || d <= seas('reiserBis'))) return mj('Edelreiser schneidet man im Winter, wenn sie ruhen (Dezember bis März)'); if (tr === 'boerse') return d >= seas('boerseOffenVon') && d <= seas('reiserBis') ? '' : mj('Reiserbörsen gibt es von Mitte Januar bis März'); const tt = treeById(tr); return tt && tt.s.G.some((g) => g.v === o.v && g.L > 0.2) ? '' : 'Dieser Baum trägt die Sorte nicht'; }
   const tree = treeById(tr); if (!tree) return 'kein Baum'; const r = TSIM[tr], bb = r ? r.bb : 90, bl = r ? r.bloom : 120, sp = OBST[tree.art];
   if (t === 'cut') { if (!CUTK[o.k]) return 'unbekannter Schnitt'; const G = groupsAt(tree, d); if (o.k === 'comp' && !(G[4] && G[4].L > 0.3)) return 'kein Konkurrenztrieb'; if (o.k === 'ws' && !G.some((g, i) => (o.g == null || o.g < 0 || o.g === i) && g.ws >= 0.5)) return 'keine Wasserschosse'; if (o.k !== 'ws' && o.k !== 'comp' && !(G[o.g] && G[o.g].L > 0.2)) return 'Ast fehlt'; if (o.k === 'bind' && !(o.g > 0 && o.g < 4)) return 'nur Leitäste'; return cutOk(tree, o.k, d); }
   if (t === 'thin') return d >= bl + 20 && d <= bl + 85 ? (r && r.thinned != null ? 'schon ausgedünnt' : '') : 'Ausdünnen geht von etwa drei bis zwölf Wochen nach der Blüte';
   if (t === 'fleeceT') return d >= bb - 5 && d <= bl + 10 ? '' : 'Vlies hilft nur in der Blüte';
-  if (t === 'band') return sp.wick ? (d >= seas('guertelRegelVon') && d <= seas('guertelRegelBis') ? '' : 'Wellpappgürtel legt man im Juni an') : 'kein Wickler an dieser Art';
-  if (t === 'leim') return !LAUSK[tree.art] ? 'an dieser Art hüten Ameisen keine Läuse' : TACTS.some((e) => e.t === 'leim' && e.tr === tr && e.y === st.year) || (r && r.leim && d < seas('leimGetanBis')) ? 'der Leimring hängt schon' : d >= seas('leimRegelVon') && d <= seas('leimRegelBis') || d >= seas('leimHerbstVon') ? '' : 'Leimringe legt man im Frühjahr gegen Ameisen oder im Oktober gegen den Frostspanner an';
+  if (t === 'band') return sp.wick ? (d >= seas('guertelRegelVon') && d <= seas('guertelRegelBis') ? '' : mj('Wellpappgürtel legt man im Juni an')) : 'kein Wickler an dieser Art';
+  if (t === 'leim') return !LAUSK[tree.art] ? 'an dieser Art hüten Ameisen keine Läuse' : TACTS.some((e) => e.t === 'leim' && e.tr === tr && e.y === st.year) || (r && r.leim && d < seas('leimGetanBis')) ? 'der Leimring hängt schon' : d >= seas('leimRegelVon') && d <= seas('leimRegelBis') || d >= seas('leimHerbstVon') ? '' : mj('Leimringe legt man im Frühjahr gegen Ameisen oder im Oktober gegen den Frostspanner an');
   if (t === 'fall') return sp.wick && d >= seas('fallobstRegelVon') && d <= seas('fallobstRegelBis') ? '' : 'jetzt liegt kein Fallobst';
   if (t === 'rake') return sp.scab ? (d >= seas('harkeVon') || d < bb ? '' : 'Laub harkt man im Herbst und Winter') : 'kein Schorf an dieser Art';
   if (t === 'mumien') return sp.mon === 'frucht' && (d >= seas('baumWinterVon') || d <= seas('mumienRegelBis')) ? '' : 'Fruchtmumien holt man im Winter heraus';
@@ -388,8 +391,8 @@ const treeCan = (t, tr, o, d) => {
   if (t === 'stuetz') { if (!WX.storm || !r || !r.grp.length) return 'hier gibt es kaum Stürme'; const e = Math.max(...r.grp.map((q) => q.hw[1])); return d < bl + 35 || d > e || r.kg < 0.1 ? 'Stützen lohnen sich, wenn Früchte an den Ästen hängen' : stuetzAm(TACTS.filter((q) => q.tr === tr && q.y === st.year), d, WX, st.year) === 'steht' ? 'die Stützen stehen schon' : ''; }
   if (t === 'sturmobst') return sturmLiegt(tree, d) ? '' : 'jetzt liegt kein Obst vom Sturm da';
   if (t === 'netT' && !BIRDTREE[tree.art] && netzBaum(tree.art)) { const e = r && r.grp.length ? Math.max(...r.grp.map((q) => q.hw[1])) : 0; return d < bl + 40 || d > e ? 'das Netz kommt drauf, wenn die Früchte reifen' : TACTS.some((q) => q.t === 'netT' && q.tr === tr && q.y === st.year) ? 'das Netz liegt schon' : ''; }
-  if (t === 'netT') return !BIRDTREE[tree.art] ? 'nur Kirschen werden so stark von Staren geplündert' : d >= bl + 20 && d <= bl + 95 ? (TACTS.some((e) => e.t === 'netT' && e.tr === tr && e.y === st.year) ? 'das Netz liegt schon' : '') : 'das Netz kommt drauf, wenn die Kirschen sich färben (Juni)';
-  if (t === 'mulchT') return d >= seas('mulchVon') && d <= seas('mulchRegelBis') ? (discAt(TACTS.filter((e) => e.tr === tr && e.y === st.year), d) === 'mulchT' ? 'die Baumscheibe ist schon gemulcht' : '') : 'Mulch bringt man von April bis September aus';
+  if (t === 'netT') return !BIRDTREE[tree.art] ? 'nur Kirschen werden so stark von Staren geplündert' : d >= bl + 20 && d <= bl + 95 ? (TACTS.some((e) => e.t === 'netT' && e.tr === tr && e.y === st.year) ? 'das Netz liegt schon' : '') : mj('das Netz kommt drauf, wenn die Kirschen sich färben (Juni)');
+  if (t === 'mulchT') return d >= seas('mulchVon') && d <= seas('mulchRegelBis') ? (discAt(TACTS.filter((e) => e.tr === tr && e.y === st.year), d) === 'mulchT' ? 'die Baumscheibe ist schon gemulcht' : '') : mj('Mulch bringt man von April bis September aus');
   if (t === 'graft') {
     const m = GRAFTM[o.k], g = tree.s.G[o.g], v = sortOf(tree.art, o.v); if (!m || !g || o.g < 0 || !v || v.id !== o.v) return 'unvollständig'; if (sortArt(o.v) !== tree.art) return 'nur dieselbe Obstart lässt sich aufveredeln';
     const w = graftWin(o.k, bb); if (d < w[0] || d > w[1]) return m[0] + ': ' + m[2];

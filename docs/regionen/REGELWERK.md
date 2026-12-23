@@ -53,6 +53,8 @@ Ablauf, Fragerunde, Kataloge und Selbstabnahme stehen in [ABLAUF.md](ABLAUF.md).
 | `wip` | freiwillig | `true` = im Bau, in keinem Menü wählbar; erst auf `false`, wenn der Validator grün ist |
 | `gardenName` | ja, eigener Wert | Name des Startgartens |
 | `loc0` | immer | Standort des Startgartens (Schlüssel aus `LOCS`) |
+| `jahrAb` | freiwillig | Monat, in dem das Gartenjahr beginnt: 1 (Standard) oder 7 auf der Südhalbkugel. Alle Tageszahlen im Paket sind Gartentage ab diesem Monat (mit 7 ist Tag 1 der 1. Juli, also Winter); Zwölferlisten (Klima, `pvm`, Vögel `p`) stehen immer von Januar bis Dezember |
+| `seas` | freiwillig | Eigene Termine im Kalender (Namen aus `SEASDEF`, `47-jahreszeiten.js`), vor allem Brauch und Regeln. `regenVon` und `regenBis` ersetzen die aus dem Klima gerechnete Regenzeit; `eisVon: 0, eisBis: 0` streicht die Eisheiligen |
 | `era` | ja, darf erben | Zeit, in der der Garten spielt (E10); steuert Geräte und Gesten |
 | `intro` | ja, eigener Wert | Einstieg beim ersten Besuch: drei Schritte [Titel, Text], was hier anders ist |
 

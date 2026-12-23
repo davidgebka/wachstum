@@ -26,12 +26,12 @@ const refresh = (force, quiet, keepPanel) => {
   // Obstbäume je Tag: Form aus den Astgruppen, Laub, Blüte, Früchte
   treeNow = GARD.trees.map((t) => { buildTree3(t, groupsAt(t, d)); return treeLook3(t, d); }).filter(Boolean).concat(waldZeigen(d));
   // Sonne und Schatten
-  const s = sunAt(d, st.sun ? st.hour : 15), v = sunVec(s); sunL.userData.hoch = s.el;
+  const s = sunAt(d, st.sun ? st.hour : mittag() + 5 / 3), v = sunVec(s); sunL.userData.hoch = s.el;
   sunL.position.copy(v.clone().multiplyScalar(LIC.sonneAbstand)); sunL.userData.base = s.el > 0 ? STYLE.c('sonneStaerke') : STYLE.c('sonneStaerkeNacht'); sunL.intensity = sunL.userData.base * (1 - STYLE.c('sonneAbendMinus') * eveK);
   sunG.visible = st.sun && !quiet;
   if (st.sun) {
     const dm0 = domeOf(), pts = [];
-    for (let h = 4; h <= 22; h += 0.25) { const q = sunAt(d, h); if (q.el > -0.02) pts.push(sunVec(q).multiplyScalar(dm0.r).add(dm0.c)); }
+    const hm = mittag(); for (let h = hm - 12; h <= hm + 12; h += 0.25) { const q = sunAt(d, h); if (q.el > -0.02) pts.push(sunVec(q).multiplyScalar(dm0.r).add(dm0.c)); }
     arcLine.geometry.dispose(); arcLine.geometry = new THREE.BufferGeometry().setFromPoints(pts);
     sunDisc.position.copy(v.clone().multiplyScalar(dm0.r)).add(dm0.c); sunDisc.visible = s.el > 0; sunDisc.scale.set(dm0.s, dm0.s, 1);
     const dx = -Math.sin(s.az), dz = Math.cos(s.az);
@@ -62,7 +62,7 @@ const refresh = (force, quiet, keepPanel) => {
     } else wallShadow.visible = false;
     sunHours = cells.map((c) => {
       let n = 0;
-      for (let h = 4.5; h <= 21.75; h += 0.25) {
+      for (let [v, z] = sonnTag(), h = mittag() + v, h1 = mittag() + z; h <= h1 + 1e-6; h += 0.25) {
         const q = sunAt(d, h); if (q.el < 0.09) continue;
         const ex = -Math.sin(q.az), ez = Math.cos(q.az), sv = sunVec(q);
         if (treeBlocks(c.x, c.h, c.z, sv.x, sv.y, sv.z) || (HSn.length && hedgeHit(HSn, c.x, c.h, c.z, sv.x, sv.y, sv.z))) continue;

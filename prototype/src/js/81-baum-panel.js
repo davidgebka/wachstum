@@ -111,7 +111,7 @@ const renderTree = (t, d) => {
   h += '<p class="tstage">' + esc(treeStage(t, d)) + '</p>';
   if (!r) return h;
   const hk = r.grp.reduce((a, q) => a + q.kg * cl01((d - q.hw[0]) / Math.max(1, q.hw[1] - q.hw[0])), 0);
-  h += '<div class="grid4"><div class="m"><span>Ernte ' + st.year + (isFut(d) || d < Math.max(...r.grp.map((q) => q.hw[1])) ? ' (erwartet)' : '') + '</span><b>' + kg(r.kg) + ' kg</b></div>'
+  h += '<div class="grid4"><div class="m"><span>Ernte ' + jahrT(st.year) + (isFut(d) || d < Math.max(...r.grp.map((q) => q.hw[1])) ? ' (erwartet)' : '') + '</span><b>' + kg(r.kg) + ' kg</b></div>'
     + '<div class="m"><span>davon bis ' + fmt(d) + '</span><b>' + kg(hk || 0) + ' kg</b></div>'
     + '<div class="m"><span>Höhe · Krone</span><b>' + m1t(geo.H) + ' · ' + m1t(2 * geo.R) + ' m</b></div>'
     + '<div class="m"><span>Licht in der Krone</span><b>' + pct(r.lightIn) + '</b></div>'
@@ -141,7 +141,7 @@ const renderTree = (t, d) => {
   h += '<h3>Die nächsten zehn Jahre</h3>' + (tShowProj ? projBox(t) : '<div class="btnrow"><button class="btn ghost" data-act="tProj">Wachstum und Ertrag vorausrechnen</button></div>');
   // Eingriffe dieses Jahr
   const ev = TACTS.filter((e) => e.y === st.year && (e.tr === t.id || (e.tr === 'boerse' && sortArt(e.v) === t.art))).sort((a, b) => a.d - b.d);
-  if (ev.length) h += '<h3>Eingriffe ' + st.year + '</h3><ul class="tasks">' + ev.map((e) => '<li><span style="flex:1">' + fmt(e.d) + ': ' + esc(tactLine(e, t)) + '</span><button class="mini" data-act="tUn" data-t="' + e.t + '" data-tr="' + e.tr + '" data-d="' + e.d + '" data-g="' + (e.g == null ? '' : e.g) + '" data-k="' + (e.k || '') + '" data-v="' + (e.v || '') + '" aria-label="Zurücknehmen">×</button></li>').join('') + '</ul>';
+  if (ev.length) h += '<h3>Eingriffe ' + jahrT(st.year) + '</h3><ul class="tasks">' + ev.map((e) => '<li><span style="flex:1">' + fmt(e.d) + ': ' + esc(tactLine(e, t)) + '</span><button class="mini" data-act="tUn" data-t="' + e.t + '" data-tr="' + e.tr + '" data-d="' + e.d + '" data-g="' + (e.g == null ? '' : e.g) + '" data-k="' + (e.k || '') + '" data-v="' + (e.v || '') + '" aria-label="Zurücknehmen">×</button></li>').join('') + '</ul>';
   h += '<h3>Sorte und Unterlage</h3><div class="note"><b>' + esc(v.n) + '</b>: ' + esc(v.note) + (v.lager ? ' Lager: ' + esc(v.lager) + '.' : '') + '<br><b>' + esc(ul.n) + '</b>: ' + esc(ul.note) + ' Erste Früchte nach etwa ' + ul.ff + ' Jahren.' + ok('Überlieferung') + '</div>';
   h += '<div class="btnrow"><button class="btn ghost" data-act="garden">‹ Garten</button><button class="btn weg" data-act="tDel">' + (tDel ? 'Wirklich roden?' : 'Baum roden') + '</button></div>';
   return h;
@@ -211,7 +211,7 @@ const freeTreeSpot = () => {
   for (let x = -L.w / 2 + 0.8; x <= L.w / 2 - 0.8; x += 0.25) for (let z = -0.2 - L.d / 2 + 0.8; z <= -0.2 + L.d / 2 - 0.8; z += 0.25) {
     if (GARD.beds.some((b) => Math.abs(b.x - x) < b.nx * CELL / 2 + 0.5 && Math.abs(b.z - z) < b.nz * CELL / 2 + 0.5)) continue;
     if ((nearShed(x, z, 0.9) || tankNah(x, z, 0.5)) || [GARD.heap, GARD.heap2].some((h) => h && Math.hypot(x - h.x, z - h.z) < 1)) continue;
-    const dt = Math.min(4, ...GARD.trees.map((t) => Math.hypot(x - t.x, z - t.z))), sc = dt - 0.15 * Math.abs(z + L.d / 2); // lieber im Norden, dann beschattet er weniger
+    const dt = Math.min(4, ...GARD.trees.map((t) => Math.hypot(x - t.x, z - t.z))), sc = dt - 0.15 * Math.abs(z + (LAT < 0 ? -1 : 1) * L.d / 2); // lieber auf der Seite ohne Sonne (Norden, auf der Südhalbkugel Süden), dann beschattet er weniger
     if (dt >= 1.2 && sc > bs) { bs = sc; best = { x: Math.round(x * 20) / 20, z: Math.round(z * 20) / 20 }; }
   }
   return best;

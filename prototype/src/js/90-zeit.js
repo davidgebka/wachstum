@@ -1,13 +1,13 @@
 // ---------- Jahresrad ----------
 const wheel = $('#wheel'), ORDALL = kat('ORDALL', ['T', 'U', 'b', 'J', 'X', 'M', 'B', 'K', 'D', 'E', 'C', 'Z', 'S', 'N', 'F', 'P', 'Q', 'Y', 'W', 'R', 'L', 'G', 'A', 'H', 'V', 'I', 'c', 't', 's', 'm', 'a', 'f', 'e', 'r', 'o', 'd', 'y', 'i', 'n', 'g', 'h', 'u', 'j', 'q', 'l']);
 const ang = (mf) => mf * 30 - 90;
-const evList = () => (st.lvl === 'garden' ? EVG : evOfBed(BEDS[st.bed]));
+const evList = () => (st.lvl === 'garden' ? EVG.filter(([d, t]) => (/^Eis/.test(t) ? seas('eisVon') > 0 : !jahrlos())) : evOfBed(BEDS[st.bed]));
 const drawWheel = () => {
   const list = scopeCells(), PK = {}; list.forEach((c) => c.plan.forEach((p) => { const id = p.a + '|' + endOf(p); (PK[p.k] = PK[p.k] || {})[id] = p; })); const ord = ORDALL.filter((ch) => PK[ch]), n = ord.length, rw = Math.min(8.6, 69 / n), bw = rw - 1.6;
   let s = '';
-  [[2.66, 5.66, UIC.radFruehling], [5.66, 8.73, UIC.radSommer], [8.73, 11.7, UIC.radHerbst], [11.7, 14.66, UIC.radWinter]].forEach(([a, b, col]) => { s += '<path d="' + arcP(0, 0, 104, 110, ang(a), ang(b)) + '" fill="' + col + '"/>'; });
+  (jahrlos() ? regenBaender().map(([a, b, r]) => [mFrac(a), b >= 366 ? 12 : mFrac(b), r ? UIC.radFruehling : UIC.radSommer]) : [[2.66, 5.66, UIC.radFruehling], [5.66, 8.73, UIC.radSommer], [8.73, 11.7, UIC.radHerbst], [11.7, 14.66, UIC.radWinter]]).forEach(([a, b, col]) => { s += '<path d="' + arcP(0, 0, 104, 110, ang(a), ang(b)) + '" fill="' + col + '"/>'; });
   ord.forEach((ch, q) => { const rr = 96 - q * rw, r0 = rr - bw; s += '<path d="' + arcP(0, 0, r0, rr, -89.5, 269.5) + '" fill="var(--soft)"/>'; Object.values(PK[ch]).forEach((p) => { const [h0, h1] = p.hw || [p.m, Math.min(p.e, endOf(p))]; s += '<path d="' + arcP(0, 0, r0 + 1.2, rr - 1.2, ang(mFrac(p.a)), ang(mFrac(Math.min(endOf(p), 365)))) + '" fill="' + COL[ch] + '" opacity="0.38"/><path d="' + arcP(0, 0, r0, rr, ang(mFrac(h0)), ang(mFrac(Math.min(h1, 365)))) + '" fill="' + COL[ch] + '"/>'; }); });
-  MON.forEach((m, q) => { const a = ang(q + 0.5) * Math.PI / 180, b = ang(q) * Math.PI / 180; s += '<text x="' + r1(Math.cos(a) * 116) + '" y="' + r1(Math.sin(a) * 116 + 3) + '" font-size="8.5" font-weight="700" text-anchor="middle" fill="currentColor">' + m.charAt(0) + '</text><line x1="' + r1(Math.cos(b) * 25) + '" y1="' + r1(Math.sin(b) * 25) + '" x2="' + r1(Math.cos(b) * 104) + '" y2="' + r1(Math.sin(b) * 104) + '" stroke="currentColor" stroke-opacity="0.12"/>'; });
+  MON.map((_, i) => monG(MON, i)).forEach((m, q) => { const a = ang(q + 0.5) * Math.PI / 180, b = ang(q) * Math.PI / 180; s += '<text x="' + r1(Math.cos(a) * 116) + '" y="' + r1(Math.sin(a) * 116 + 3) + '" font-size="8.5" font-weight="700" text-anchor="middle" fill="currentColor">' + m.charAt(0) + '</text><line x1="' + r1(Math.cos(b) * 25) + '" y1="' + r1(Math.sin(b) * 25) + '" x2="' + r1(Math.cos(b) * 104) + '" y2="' + r1(Math.sin(b) * 104) + '" stroke="currentColor" stroke-opacity="0.12"/>'; });
   evList().forEach(([d]) => { const a = ang(mFrac(d)) * Math.PI / 180; s += '<circle cx="' + r1(Math.cos(a) * 107) + '" cy="' + r1(Math.sin(a) * 107) + '" r="3.2" fill="var(--panel)" stroke="currentColor" stroke-width="1.4"/>'; });
   if (tod()) { const ta = ang(mFrac(TODAY)) * Math.PI / 180; s += '<circle cx="' + r1(Math.cos(ta) * 107) + '" cy="' + r1(Math.sin(ta) * 107) + '" r="3.2" fill="currentColor"/>'; }
   s += '<g id="hand"><line id="handL" stroke="' + UIC.akzent + '" stroke-width="2.5" stroke-linecap="round"/><circle id="handC" r="7" fill="' + UIC.akzent + '" stroke="' + UIC.weiss + '" stroke-width="2"/></g>';
@@ -19,7 +19,7 @@ const drawWheel = () => {
 const updWheel = () => {
   const a = ang(mFrac(st.day)) * Math.PI / 180;
   const L = $('#handL'), C = $('#handC'); L.setAttribute('x1', r1(Math.cos(a) * 26)); L.setAttribute('y1', r1(Math.sin(a) * 26)); L.setAttribute('x2', r1(Math.cos(a) * 104)); L.setAttribute('y2', r1(Math.sin(a) * 104)); C.setAttribute('cx', r1(Math.cos(a) * 104)); C.setAttribute('cy', r1(Math.sin(a) * 104));
-  const d = Math.floor(st.day), [dd, m] = dm(d), rel = st.year !== NOWY ? 'Jahr ' + st.year : d === TODAY ? 'heute' : d > TODAY ? 'Vorschau' : 'Rückblick';
+  const d = Math.floor(st.day), [dd, m] = dm(d), rel = st.year !== NOWY ? 'Jahr ' + jahrT(st.year) : d === TODAY ? 'heute' : d > TODAY ? 'Vorschau' : 'Rückblick';
   $('#wD').textContent = dd + '. ' + MON[m]; $('#wS').textContent = rel;
   wheel.setAttribute('aria-valuenow', d); wheel.setAttribute('aria-valuetext', dd + '. ' + MONL[m]);
   updDate(); updStrip(); updCzTime();
@@ -40,7 +40,7 @@ $('#toToday').onclick = () => { if (st.year !== NOWY) return; st.day = TODAY; up
 const harvestByK = (list, d0, d1) => { const o = {}; list.forEach((c) => c.plan.forEach((p, pi) => { const y = YLD[p.k] || 0; if (!y) return; const g = y * c.yf[pi] * (harvFrac(p, d1) - harvFrac(p, d0)); if (g > 0.005) o[p.k] = (o[p.k] || 0) + g; })); if (list === cells) Object.entries(fruitByK(d0, d1)).forEach(([k, v]) => { o[k] = (o[k] || 0) + v; }); return o; };
 const awayReport = (d0, d1, got) => {
   d0 = Math.max(NSTART, Math.floor(d0)); d1 = Math.floor(d1);
-  if (d1 <= d0) return '<h2 id="awayT">Winterpause</h2><div class="note">Im Winter ruht der Garten. Die Simulation beginnt Mitte März.</div>';
+  if (d1 <= d0) return mj('<h2 id="awayT">Winterpause</h2><div class="note">Im Winter ruht der Garten. Die Simulation beginnt Mitte März.</div>');
   const rows = [], row = (ic, col, t) => rows.push('<div class="row"><i style="background:' + col + '">' + ic + '</i><div>' + t + '</div></div>');
   let rain = 0, rd = 0, tmax = -99, dry = 0, run = 0;
   for (let q = d0 + 1; q <= d1; q++) { const r = WX.rain[dI(q)]; rain += r; if (r >= 1) { rd++; run = 0; } else dry = Math.max(dry, ++run); tmax = Math.max(tmax, WX.tmax[dI(q)]); }

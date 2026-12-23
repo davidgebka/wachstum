@@ -23,18 +23,18 @@ const OBST = kat('OBST', {
 Object.keys(OBST).forEach((k) => { OBST[k] = Object.assign({}, OBSTC[k], OBST[k]); }); // Farben neuer Arten kommen aus dem Stil-Paket (farben: { obst: … })
 const OSORT = kat('OSORT', {
   apfel: [
-    { id: 'boskoop', n: 'Boskoop', bl: -2, pl: 3, sf: 0, sc: 0.55, alt: 1.35, m: 0.21, h: 150, hl: 14, lager: 'bis März', note: 'säuerlich, der Backapfel. Triploid: braucht zwei Befruchter und gibt selbst keinen Pollen ab' },
-    { id: 'topaz', n: 'Topaz', bl: 0, pl: 2, sf: 0, sc: 0.12, alt: 1.0, m: 0.17, h: 162, hl: 12, lager: 'bis März', note: 'schorfresistent (Vf), süß-säuerlich, guter Pollenspender' },
-    { id: 'goldparmaene', n: 'Goldparmäne', bl: -1, pl: 2, sf: 0, sc: 0.6, alt: 1.15, m: 0.12, h: 138, hl: 14, lager: 'bis Dezember', note: 'alte Sorte, nussiges Aroma, mag es warm' },
-    { id: 'gravensteiner', n: 'Gravensteiner', bl: -4, pl: 3, sf: 0, sc: 0.55, alt: 1.3, m: 0.16, h: 118, hl: 12, lager: 'bis Oktober', note: 'früh, sehr aromatisch, blüht früh, triploid' },
-    { id: 'rewena', n: 'Rewena', bl: 1, pl: 2, sf: 0, sc: 0.08, alt: 0.9, m: 0.17, h: 152, hl: 14, lager: 'bis Februar', note: 'Re-Sorte aus Dresden-Pillnitz: widerstandsfähig gegen Schorf, Mehltau und Feuerbrand' },
-    { id: 'elstar', n: 'Elstar', bl: 0, pl: 2, sf: 0, sc: 0.85, alt: 1.3, m: 0.15, h: 138, hl: 12, lager: 'bis Januar', note: 'beliebt, aber schorfanfällig und alternierend' },
-    { id: 'santana', n: 'Santana', bl: 1, pl: 2, sf: 0, sc: 0.15, alt: 1.0, m: 0.16, h: 140, hl: 12, lager: 'bis Dezember', note: 'schorfresistent, für viele Apfelallergiker verträglich' }
+    { id: 'boskoop', n: 'Boskoop', bl: -2, pl: 3, sf: 0, sc: 0.55, alt: 1.35, m: 0.21, h: 150, hl: 14, lager: mj('bis März'), note: 'säuerlich, der Backapfel. Triploid: braucht zwei Befruchter und gibt selbst keinen Pollen ab' },
+    { id: 'topaz', n: 'Topaz', bl: 0, pl: 2, sf: 0, sc: 0.12, alt: 1.0, m: 0.17, h: 162, hl: 12, lager: mj('bis März'), note: 'schorfresistent (Vf), süß-säuerlich, guter Pollenspender' },
+    { id: 'goldparmaene', n: 'Goldparmäne', bl: -1, pl: 2, sf: 0, sc: 0.6, alt: 1.15, m: 0.12, h: 138, hl: 14, lager: mj('bis Dezember'), note: 'alte Sorte, nussiges Aroma, mag es warm' },
+    { id: 'gravensteiner', n: 'Gravensteiner', bl: -4, pl: 3, sf: 0, sc: 0.55, alt: 1.3, m: 0.16, h: 118, hl: 12, lager: mj('bis Oktober'), note: 'früh, sehr aromatisch, blüht früh, triploid' },
+    { id: 'rewena', n: 'Rewena', bl: 1, pl: 2, sf: 0, sc: 0.08, alt: 0.9, m: 0.17, h: 152, hl: 14, lager: mj('bis Februar'), note: 'Re-Sorte aus Dresden-Pillnitz: widerstandsfähig gegen Schorf, Mehltau und Feuerbrand' },
+    { id: 'elstar', n: 'Elstar', bl: 0, pl: 2, sf: 0, sc: 0.85, alt: 1.3, m: 0.15, h: 138, hl: 12, lager: mj('bis Januar'), note: 'beliebt, aber schorfanfällig und alternierend' },
+    { id: 'santana', n: 'Santana', bl: 1, pl: 2, sf: 0, sc: 0.15, alt: 1.0, m: 0.16, h: 140, hl: 12, lager: mj('bis Dezember'), note: 'schorfresistent, für viele Apfelallergiker verträglich' }
   ],
   birne: [
     { id: 'williams', n: 'Williams Christ', bl: 0, pl: 2, sf: 0, sc: 0.5, alt: 1.0, m: 0.19, h: 118, hl: 10, lager: 'kaum lagerfähig', q: false, note: 'saftig und würzig. Auf Quitte nur mit Zwischenveredlung' },
-    { id: 'conference', n: 'Conference', bl: 1, pl: 2, sf: 0.5, sc: 0.35, alt: 0.9, m: 0.18, h: 150, hl: 12, lager: 'bis Dezember', q: true, note: 'setzt auch ohne Befruchtung Früchte an (Jungfernfrüchte)' },
-    { id: 'guteluise', n: 'Gute Luise', bl: 0, pl: 2, sf: 0, sc: 0.85, alt: 1.0, m: 0.16, h: 132, hl: 12, lager: 'bis Oktober', q: true, note: 'feines Aroma, aber schorfanfällig' }
+    { id: 'conference', n: 'Conference', bl: 1, pl: 2, sf: 0.5, sc: 0.35, alt: 0.9, m: 0.18, h: 150, hl: 12, lager: mj('bis Dezember'), q: true, note: 'setzt auch ohne Befruchtung Früchte an (Jungfernfrüchte)' },
+    { id: 'guteluise', n: 'Gute Luise', bl: 0, pl: 2, sf: 0, sc: 0.85, alt: 1.0, m: 0.16, h: 132, hl: 12, lager: mj('bis Oktober'), q: true, note: 'feines Aroma, aber schorfanfällig' }
   ],
   kirsche: [
     { id: 'morellenfeuer', n: 'Morellenfeuer', bl: 0, pl: 2, sf: 1, sc: 0.45, alt: 0.6, m: 0.006, h: 80, hl: 12, lager: 'frisch oder eingekocht', note: 'selbstfruchtbar, weniger anfällig für Monilia als die Schattenmorelle' },

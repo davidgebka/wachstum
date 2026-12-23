@@ -38,22 +38,30 @@ const LOCS = {
   // ab hier mit Monatswerten (39-klima.js, R3); neue Standorte nur hinten anhängen, die Stelle bestimmt den Zufall
   genua: { n: 'Genua', lat: 44.41, lon: 8.93, reg: 'lig', clim: KLIMA.genua, pvm: [1.82, 2.5, 3.47, 4.25, 4.75, 5.22, 5.46, 4.88, 3.99, 2.74, 1.87, 1.57] }, sanremo: { n: 'Sanremo', lat: 43.82, lon: 7.78, reg: 'lig', clim: KLIMA.sanremo, pvm: [2.08, 2.82, 3.76, 4.52, 5.06, 5.46, 5.6, 5.14, 4.17, 3.1, 2.2, 1.88] },
   laspezia: { n: 'La Spezia', lat: 44.1, lon: 9.82, reg: 'lig', clim: KLIMA.laspezia, pvm: [1.68, 2.41, 3.42, 4.34, 4.87, 5.32, 5.52, 4.94, 4.0, 2.71, 1.77, 1.5] },
-  tokio: { n: 'Tokio', lat: 35.68, lon: 139.69, reg: 'jp', clim: KLIMA.tokio, pvm: [2.99, 3.31, 3.68, 4.04, 4.11, 3.49, 3.56, 3.85, 3.12, 2.65, 2.52, 2.61] }, kyoto: { n: 'Kyōto', lat: 35.01, lon: 135.77, reg: 'jp', clim: KLIMA.kyoto, pvm: [2.6, 3.17, 3.83, 4.2, 4.25, 3.78, 3.57, 3.95, 3.37, 3.11, 2.69, 2.42] },
-  kanazawa: { n: 'Kanazawa', lat: 36.56, lon: 136.65, reg: 'jp', clim: KLIMA.kanazawa, pvm: [2.56, 3.3, 4.03, 4.42, 4.54, 4.17, 3.71, 3.88, 3.4, 3.12, 2.5, 2.13] },
+  tokio: { n: 'Tokio', lat: 35.68, lon: 139.69, reg: 'jp', tz: 9, clim: KLIMA.tokio, pvm: [2.99, 3.31, 3.68, 4.04, 4.11, 3.49, 3.56, 3.85, 3.12, 2.65, 2.52, 2.61] }, kyoto: { n: 'Kyōto', lat: 35.01, lon: 135.77, reg: 'jp', tz: 9, clim: KLIMA.kyoto, pvm: [2.6, 3.17, 3.83, 4.2, 4.25, 3.78, 3.57, 3.95, 3.37, 3.11, 2.69, 2.42] },
+  kanazawa: { n: 'Kanazawa', lat: 36.56, lon: 136.65, reg: 'jp', tz: 9, clim: KLIMA.kanazawa, pvm: [2.56, 3.3, 4.03, 4.42, 4.54, 4.17, 3.71, 3.88, 3.4, 3.12, 2.5, 2.13] },
   imperia: { n: 'Imperia', lat: 43.88, lon: 8.02, reg: 'lig', clim: KLIMA.imperia, pvm: [2.05, 2.78, 3.72, 4.48, 5.02, 5.44, 5.58, 5.10, 4.14, 3.06, 2.16, 1.84] },
-  morioka: { n: 'Morioka', lat: 39.70, lon: 141.17, reg: 'jp', clim: KLIMA.morioka, pvm: [2.35, 3.05, 3.95, 4.45, 4.55, 3.85, 3.55, 3.75, 3.15, 2.75, 2.2, 1.95] },
-  sendai: { n: 'Sendai', lat: 38.26, lon: 140.89, reg: 'jp', clim: KLIMA.sendai, pvm: [2.85, 3.35, 4.05, 4.42, 4.4, 3.65, 3.45, 3.78, 3.18, 2.85, 2.48, 2.38] },
-  yamagata: { n: 'Yamagata', lat: 38.25, lon: 140.35, reg: 'jp', clim: KLIMA.yamagata, pvm: [2.1, 2.85, 3.9, 4.52, 4.68, 4.05, 3.8, 4.02, 3.22, 2.72, 2.05, 1.75] },
+  morioka: { n: 'Morioka', lat: 39.70, lon: 141.17, reg: 'jp', tz: 9, clim: KLIMA.morioka, pvm: [2.35, 3.05, 3.95, 4.45, 4.55, 3.85, 3.55, 3.75, 3.15, 2.75, 2.2, 1.95] },
+  sendai: { n: 'Sendai', lat: 38.26, lon: 140.89, reg: 'jp', tz: 9, clim: KLIMA.sendai, pvm: [2.85, 3.35, 4.05, 4.42, 4.4, 3.65, 3.45, 3.78, 3.18, 2.85, 2.48, 2.38] },
+  yamagata: { n: 'Yamagata', lat: 38.25, lon: 140.35, reg: 'jp', tz: 9, clim: KLIMA.yamagata, pvm: [2.1, 2.85, 3.9, 4.52, 4.68, 4.05, 3.8, 4.02, 3.22, 2.72, 2.05, 1.75] },
   // Feste Einzelorte je Region (nur hinten angehängt, um bestehende RNG-Indizes nicht zu verschieben)
   buchbach: { n: 'Buchbach', lat: 48.32, lon: 12.28, r: 1.08, t: 0.1, reg: 'sued', pvm: [1.18, 2.02, 2.97, 3.92, 4.15, 4.52, 4.44, 4.02, 3.31, 2.24, 1.32, 1.06] },
   castellaro: { n: 'Castellaro', lat: 43.86, lon: 7.87, reg: 'lig', clim: KLIMA.sanremo, pvm: [2.08, 2.82, 3.76, 4.52, 5.06, 5.46, 5.6, 5.14, 4.17, 3.1, 2.2, 1.88] },
-  komori: { n: 'Komori (Ōshū)', lat: 39.14, lon: 141.15, reg: 'jp', clim: KLIMA.morioka, pvm: [2.42, 3.12, 4.0, 4.45, 4.52, 3.82, 3.52, 3.76, 3.16, 2.78, 2.26, 2.02] }
+  komori: { n: 'Komori (Ōshū)', lat: 39.14, lon: 141.15, reg: 'jp', tz: 9, clim: KLIMA.morioka, pvm: [2.42, 3.12, 4.0, 4.45, 4.52, 3.82, 3.52, 3.76, 3.16, 2.78, 2.26, 2.02] }
 };
 // Jeder Standort gehört zu einer Region (R2). Hamburg, Berlin, Köln und Leipzig ziehen um, sobald es Norddeutschland gibt.
 Object.values(LOCS).forEach((l) => { l.reg = l.reg || 'sued'; });
+// Zwölferlisten stehen als Januar … Dezember; beginnt das Gartenjahr der Region später, werden sie einmal gedreht
+Object.values(LOCS).forEach((l) => { const n = ((REGIONS[l.reg] || {}).jahrAb || 1) - 1; if (!n) return; l.pvm = dreh12(l.pvm, n); if (l.clim) l.clim = Object.fromEntries(Object.entries(l.clim).map(([k, a]) => [k, dreh12(a, n)])); });
 const locNow = () => LOCS[GARD.loc] || LOCS[REG.loc0];
 let LAT = locNow().lat * Math.PI / 180;
-const sunAt = (doy, h) => { const dec = 23.44 * Math.PI / 180 * Math.sin(2 * Math.PI * (284 + doy) / 365); const Hr = ((h - 1 - 20 / 60) - 12) * 15 * Math.PI / 180; const el = Math.asin(Math.sin(LAT) * Math.sin(dec) + Math.cos(LAT) * Math.cos(dec) * Math.cos(Hr)); const az = Math.atan2(Math.sin(Hr), Math.cos(Hr) * Math.sin(LAT) - Math.tan(dec) * Math.cos(LAT)) + Math.PI; return { el, az }; };
+// Tag im Kalenderjahr zum Tag im Gartenjahr: die Sonne richtet sich nach dem Datum
+const TVOR = MD.slice(0, MVOR).reduce((a, b) => a + b, 0), kalTag = (d) => (d + TVOR - 1) % 365 + 1;
+// Sonnenhöchststand in Ortszeit: aus Zeitzone (LOCS.tz, Stunden vor UTC, in Europa mit Sommerzeit) und Länge. Ohne tz gilt 13:20 Uhr wie in Süddeutschland und Ligurien.
+const mittag = () => { const L = locNow(); return L.tz == null ? 13 + 20 / 60 : 12 + L.tz - L.lon / 15; };
+const SONNV = -(8 + 50 / 60), SONNB = 8 + 25 / 60; // Lichtprobe um den Höchststand (Stunden); weit im Norden und Süden ist der Tag länger
+const sonnTag = () => (Math.abs(LAT) > 1.0 ? [-11.75, 11.75] : [SONNV, SONNB]);
+const sunAt = (doy, h) => { const dec = 23.44 * Math.PI / 180 * Math.sin(2 * Math.PI * (284 + (MVOR ? kalTag(doy) : doy)) / 365); const Hr = (h - mittag()) * 15 * Math.PI / 180; const el = Math.asin(Math.sin(LAT) * Math.sin(dec) + Math.cos(LAT) * Math.cos(dec) * Math.cos(Hr)); const az = Math.atan2(Math.sin(Hr), Math.cos(Hr) * Math.sin(LAT) - Math.tan(dec) * Math.cos(LAT)) + Math.PI; return { el, az }; };
 // Wetterjahr: Beispielwetter aus Klimamittel und Zufall je Jahr und Ort; echte Daten, wenn geladen
 const REALWX = HOT.realwx || {};
 const genWX = (year, loc) => {
@@ -105,7 +113,7 @@ const LDAYS = []; for (let d = 65; d <= 365; d += 10) LDAYS.push(d);
 const sunCache = {};
 const sunSamples = (d) => {
   const key = d + '|' + LAT; if (sunCache[key]) return sunCache[key];
-  const o = []; for (let h = 4.5; h <= 21.75; h += 0.5) { const q = sunAt(d, h); if (q.el < 0.09) continue; o.push([-Math.sin(q.az), Math.cos(q.az), Math.sin(q.az) * Math.cos(q.el), Math.sin(q.el), -Math.cos(q.az) * Math.cos(q.el), Math.tan(q.el)]); }
+  const o = []; const [v, z] = sonnTag(), hm = mittag(); for (let h = hm + v; h <= hm + z + 1e-6; h += 0.5) { const q = sunAt(d, h); if (q.el < 0.09) continue; o.push([-Math.sin(q.az), Math.cos(q.az), Math.sin(q.az) * Math.cos(q.el), Math.sin(q.el), -Math.cos(q.az) * Math.cos(q.el), Math.tan(q.el)]); }
   return (sunCache[key] = o);
 };
 const HF0 = { W: 0.18, T: 0.68, P: 0.3, Q: 0.16, L: 0.3, G: 0.24, M: 0.22, R: 0.1, U: 0.68, Y: 0.35, X: 0.4, A: 0.35, H: 0.55, V: 0.25, I: 0.45, c: 0.25, t: 0.15, s: 0.35, m: 0.35, h: 0.3, u: 0.9, j: 0.62, q: 0.75, l: 0.85 };
@@ -167,20 +175,32 @@ const autumnFrom = () => (climNow() ? frostSplit() + 30 : 245);
 const HEAT = kat('HEAT', { W: 38, T: 34, U: 35, Y: 35, Q: 35, B: 32, b: 38, S: 29, N: 27, D: 29, K: 30, E: 30, F: 25, C: 32, X: 30, l: 35 });
 const heatDmg = (k, p, d) => { const H = HEAT[k], tx = WX.tmax[d]; if (!H || tx <= H || !climNow() || d < p.a + 10 || d > (p.e || 366)) return 0; return 0.025 * Math.min(2, (tx - H) / 2); };
 const autumnFrost = () => { if (WX._af == null) { WX._af = 367; for (let d = autumnFrom(); d <= 366; d++) if (WX.tmin[d] <= -1) { WX._af = d; break; } } return WX._af; };
+// Zu kühl heißt: Es reift nicht (Y2). Verglichen wird die Wärme bis zum Ende der Pflanzung mit der, die dieselbe Kultur in Ulm braucht.
+// Wärmeliebende (Basis ab 7 °C: Tomate, Kürbis, Bohne, Mais, Reis …) brauchen sie bis zur Mitte ihrer Ernte: unter 60 % bleibt alles grün, bei 100 % ist
+// die Ernte voll. Die übrigen werden nur kleiner: unter 30 % lohnt es sich nicht. Grenzen gesetzt, nicht gemessen. Gilt an Standorten mit Monatswerten.
+const WARMLIEB = 7, waermeF = (r, warm) => cl01(warm ? (r - 0.6) / 0.4 : (r - 0.3) / 0.7);
+const waermeSoll = (a, z, b) => { let s = 0; for (let d = a; d < Math.min(366, z); d++) s += Math.max(0, tRef(d) - b); return s; };
+const waermeIst = (a, z, b, hk) => { let s = 0; for (let d = a; d < Math.min(366, z); d++) s += Math.max(0, (WX.tmax[d] + WX.tmin[d]) / 2 + (hk && d >= hk.von ? hk.gm[d] : 0) - b); return s; };
+const reife = (p, hk) => {
+  const b = BT[p.k] || 5, warm = b >= WARMLIEB, dauer = isPerennial(p.k), h = p.hw0; if (dauer && (!h || h[0] > 366)) return 1;
+  const a = dauer ? 60 : Math.floor(p.a), soll = waermeSoll(a, dauer ? h[1] : warm ? (h ? (h[0] + h[1]) / 2 : (p.m0 + Math.min(p.e0, p.m0 + 40)) / 2) : p.m0, b);
+  return soll > 0 ? waermeF(waermeIst(a, dauer ? h[1] : p.eP, b, hk) / soll, warm) : 1;
+};
 const pheno = (c) => {
   const hk = c.b.huelle ? hKlima(c.b) : null, hs = hk ? hk.sig : ''; if (!hk) c.b._hk = null; // Klima unter Glas oder Folie (28h-huelle.js)
   const af = hk ? hk.frost : autumnFrost();
   c.plan.forEach((p) => {
+    if (isPerennial(p.k) && climNow() && !(p._wx === WX && p._h === hs)) { p.wq = reife(p, hk); p._wx = WX; p._h = hs; }
     if (p.m0 == null || isPerennial(p.k) || (p._wx === WX && p._a === p.a && (p._h || '') === hs)) return;
     const b = BT[p.k] || 5, a = p.a;
-    const reach = (x0) => { if (x0 >= 366) return 366; let need = 0; for (let d = a; d < x0; d++) need += Math.max(0, tRef(d) - b); let got = 0, d = a; while (d < 366 && got < need) { got += Math.max(0, (WX.tmax[d] + WX.tmin[d]) / 2 + (hk && d >= hk.von ? hk.gm[d] : 0) - b); d++; } const L = x0 - a, wide = !!climNow(); return Math.round(Math.max(a + (wide ? 0.4 : 0.6) * L, Math.min(a + (wide ? 2 : 1.6) * L, d, 366))); }; // mit Monatswerten weiter, für heiße und kühle Gegenden (R4)
+    const reach = (x0) => { if (x0 >= 366) return 366; let need = 0; for (let d = a; d < x0; d++) need += Math.max(0, tRef(d) - b); let got = 0, d = a; while (d < 366 && got < need) { got += Math.max(0, (WX.tmax[d] + WX.tmin[d]) / 2 + (hk && d >= hk.von ? hk.gm[d] : 0) - b); d++; } const L = x0 - a, wide = !!climNow(); return Math.round(Math.max(a + (wide ? 0.4 : 0.6) * L, Math.min(wide && b >= WARMLIEB ? 366 : a + (wide ? 2 : 1.6) * L, d, 366))); }; // mit Monatswerten weiter, für heiße und kühle Gegenden (R4)
     p.m = reach(p.m0); const dm2 = p.m - p.m0;
     const lang = hk && HFRUCHT[p.k] ? Math.max(0, -(p.sh || 0)) - Math.min(0, dm2) + HUELLE[hk.k].spaet : 0; // geschützt trägt Fruchtgemüse weiter, auch wenn es früher begonnen hat
     p.e = p.e0 >= 366 ? 366 : Math.min(366, Math.max(p.m + 3, p.e0 + dm2 + lang));
     p.hw = p.hw0 ? [Math.min(366, p.hw0[0] + dm2), Math.min(p.e, p.hw0[1] + dm2 + lang)] : null;
     p.frost = null;
     if ((FROSTK[p.k] || 0) >= 0.5 && p.e > af && a < af) { p.e = Math.max(a + 1, af); p.frost = af; if (p.hw) p.hw[1] = Math.min(p.hw[1], p.e); }
-    p.eP = p.e; p.hwP = p.hw ? p.hw.slice() : null; p._wx = WX; p._a = p.a; p._h = hs;
+    p.eP = p.e; p.wq = climNow() ? reife(p, hk) : 1; p.hwP = p.hw ? p.hw.slice() : null; p._wx = WX; p._a = p.a; p._h = hs;
   });
   // eine Pflanzung endet spätestens, wenn die nächste beginnt (jedes Mal neu, der Plan kann sich geändert haben)
   c.plan.forEach((p, i) => { if (p.eP == null) return; p.e = p.eP; p.hw = p.hwP ? p.hwP.slice() : null; const nx = c.plan[i + 1]; if (nx && p.e > nx.a && p.stop == null) { p.e = Math.max(p.a + 1, nx.a); if (p.hw) p.hw[1] = Math.min(p.hw[1], p.e); } });
@@ -230,7 +250,7 @@ const POLL = kat('POLL', { W: 0.35, Q: 0.4, R: 0.2, U: 0.25, Y: 0.35, j: 0.3, q:
 const BLOOMW = kat('BLOOMW', { Q: [185, 238], W: [180, 225], U: [172, 250], Y: [168, 262], X: [185, 225], j: [102, 122], q: [138, 162] });
 const bloomX = (p, d) => { const w = BLOOMW[p.k]; if (!w) return false; const x = devDay(p, d); return x >= w[0] && x < w[1]; };
 const pollWin = (p, d) => (BLOOMW[p.k] && p.k !== 'X' ? bloomX(p, d) : p.k === 'R' ? d >= seas('erdbBlueteVon') && d < seas('erdbBlueteBis') : false);
-const blooms = (c, d) => { const p = phaseOf(c, d); if (!p) return false; const x = devDay(p, d); return (p.k === 'M' && d > p.a + 40) || (p.k === 'G' && d > p.m - 12) || (BLOOMW[p.k] && bloomX(p, d)) || (p.k === 'R' && x >= 115 && x < 152) || (p.k === 'b' && d > p.m - 5) || (p.k === 'T' && x > 150 && x < 245) || (p.k === 'B' && x > 165 && x < 200) || (p.k === 'P' && x >= 165 && x < 194) || (PERBL[p.k] && d >= PERBL[p.k][0] && d < PERBL[p.k][1]) || (p.k === 'H' && x > 150 && x < 172) || (p.k === 'I' && x > 185 && x < 250); };
+const blooms = (c, d) => { const p = phaseOf(c, d); if (!p) return false; const x = devDay(p, d); return (p.k === 'M' && d > p.a + 40) || (p.k === 'G' && d > p.m - 12) || (BLOOMW[p.k] && bloomX(p, d)) || (p.k === 'R' && x >= seas('erdbBlueteVon') && x < seas('erdbBlueteBis')) || (p.k === 'b' && d > p.m - 5) || (p.k === 'T' && x > 150 && x < 245) || (p.k === 'B' && x > 165 && x < 200) || (p.k === 'P' && x >= 165 && x < 194) || (PERBL[p.k] && d >= PERBL[p.k][0] && d < PERBL[p.k][1]) || (p.k === 'H' && x > 150 && x < 172) || (p.k === 'I' && x > 185 && x < 250); };
 const flyDay = (d) => (WX.rain[d] >= 4 ? 0.15 : cl01((WX.tmax[d] - 8) / 8));
 // ---------- Komposthaufen ----------
 // Liter Erntereste je Pflanze, Küchenabfälle (~220 l im Jahr), Herbstlaub vom Apfelbaum. Rotte je nach Temperatur (Q10 = 2),
@@ -422,13 +442,13 @@ const runSim = (o) => {
   const yf = pa.map((arr, q) => arr.map((A, i) => {
     if (!(A.w > 0)) return 0; // nie gewachsen (z. B. von einer anderen Pflanzung verdeckt)
     A.room = roomOf(list[q], list[q].plan[i]); A.sp = Math.pow(Math.min(1, A.room), 0.6); // enger gepflanzt: weniger je Pflanze, etwas mehr je m²
-    return (0.15 + 0.85 * A.s / A.w) * (A.l / A.lw) * (A.hw ? A.h / A.hw : 1) * (A.est != null ? A.est : 1) * herkRot(list[q].plan[i], A.rot) * A.sp * abOf(list[q].plan[i], 'y') * (list[q].plan[i].vy || 1) * dauerF(list[q].plan[i]) * waldHemm(list[q], list[q].plan[i]) * formErtrag(list[q], list[q].plan[i]) * maisF(list[q], list[q].plan[i]) * jaucheF(list[q], list[q].plan[i]) * (A.rk = rankErtrag(list[q].b, list[q].plan[i])) * (A.af = 1 - 0.45 * Math.min(1, (A.ap || 0) / A.w)) * (A.pf = POLL[list[q].plan[i].k] && A.pw ? 1 - POLL[list[q].plan[i].k] * (1 - A.po / A.pw) : 1) * (A.bf = 1 - birdBed(list[q], list[q].plan[i])) * (A.he = hErtrag(list[q].b, list[q].plan[i]));
+    return (0.15 + 0.85 * A.s / A.w) * (A.l / A.lw) * (A.hw ? A.h / A.hw : 1) * (A.est != null ? A.est : 1) * herkRot(list[q].plan[i], A.rot) * A.sp * abOf(list[q].plan[i], 'y') * (list[q].plan[i].vy || 1) * (list[q].plan[i].wq == null ? 1 : list[q].plan[i].wq) * dauerF(list[q].plan[i]) * waldHemm(list[q], list[q].plan[i]) * formErtrag(list[q], list[q].plan[i]) * maisF(list[q], list[q].plan[i]) * jaucheF(list[q], list[q].plan[i]) * (A.rk = rankErtrag(list[q].b, list[q].plan[i])) * (A.af = 1 - 0.45 * Math.min(1, (A.ap || 0) / A.w)) * (A.pf = POLL[list[q].plan[i].k] && A.pw ? 1 - POLL[list[q].plan[i].k] * (1 - A.po / A.pw) : 1) * (A.bf = 1 - birdBed(list[q], list[q].plan[i])) * (A.he = hErtrag(list[q].b, list[q].plan[i]));
   }));
   if (dry) { yf.pa = pa; return yf; }
   list.forEach((c, q) => {
     for (let d = 0; d < NSTART; d++) { ns[q][d] = ns[q][NSTART]; ws[q][d] = ws[q][NSTART]; }
     Object.assign(c, { ns: ns[q], nst: nst[q], ws: ws[q], wst: wst[q], ls: ls[q], hs: hs[q], sd: sd[q], us: us[q], vig: vig[q], rl: LT.get(c), yf: yf[q] });
-    c.ys = pa[q].map((A, i) => (A.w > 0 ? { n: A.sn / A.w, w: A.sw / A.w, nw: 0.15 + 0.85 * A.s / A.w, l: A.l / A.lw, h: A.hw ? A.h / A.hw : 1, s: A.est != null ? A.est : 1, r: A.rot, p: A.sp, room: A.room, a: A.af, po: A.pf, bi: A.bf, rk: A.rk, he: A.he, al: dauerF(c.plan[i]), wa: waldHemm(c, c.plan[i]), fo: formErtrag(c, c.plan[i]), ma: maisF(c, c.plan[i]) } : null));
+    c.ys = pa[q].map((A, i) => (A.w > 0 ? { n: A.sn / A.w, w: A.sw / A.w, nw: 0.15 + 0.85 * A.s / A.w, l: A.l / A.lw, h: A.hw ? A.h / A.hw : 1, s: A.est != null ? A.est : 1, r: A.rot, p: A.sp, room: A.room, a: A.af, po: A.pf, bi: A.bf, wk: c.plan[i].wq, rk: A.rk, he: A.he, al: dauerF(c.plan[i]), wa: waldHemm(c, c.plan[i]), fo: formErtrag(c, c.plan[i]), ma: maisF(c, c.plan[i]) } : null));
   });
   if (!dry) beds.forEach((b, bi) => { b._ap = apS[bi]; b._ld = ldS[bi];
   });

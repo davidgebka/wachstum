@@ -29,7 +29,7 @@ Use this to inspect, compare, and edit regions **losslessly** without manually g
 - **`node tools/region-stand.js <k>`** — state of one region: wiring outside the package, open fields, depth compared with Liguria and Japan, and every place in the code that knows other regions by name but not this one.
 
 - **`node tools/region-bilder.js <k> [sheet …] --nach <dir>`** — picture sheets of a region (devices, seasons, directions, close-ups, furniture, hedges and trees, figure with every hat, animals, dialogs), always with the same start garden, so sheets from before and after a change can be compared. Do not commit them.
-- **`tests/pruefregionen.js`** — invented test regions, injected only in tests, plus `REGIONEN` (all live regions). Tests per region loop over `REGIONEN`, never over a fixed list. `tests/neue-regionen.spec.js` lists the known gaps for unknown regions; the list must match exactly, so strike off a gap when you close it.
+- **`tests/pruefregionen.js`** — invented test regions, injected only in tests, plus `REGIONEN` (all live regions). Tests per region loop over `REGIONEN`, never over a fixed list. `tests/neue-regionen.spec.js` runs them through a year; a gap you find for unknown regions gets a test there. Day numbers in code and packages are garden days (day 1 = 1 July where `jahrAb: 7`); only `10-datum.js` turns them into dates. Use `seas('name')` or `jt(day, kind)` instead of fixed days, and wrap month names in core texts with `mj(…)`.
 
 **Building a new region:** follow `docs/regionen/ABLAUF.md` (research, one round of questions, then autonomous work, self-acceptance with pictures, known mistakes). The steps below are for updating an existing one.
 

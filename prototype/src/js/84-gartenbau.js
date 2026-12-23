@@ -6,9 +6,9 @@ const gardenEditor = () => {
   const L = GARD.lawn, gs = st.gsel;
   let h = '<div class="note">' + listK(['Beete', GIBT.baeume && 'Baum', !amHaus() && SHN().n, GIBT.kompost && 'Kompost'].filter(Boolean)) + ' lassen sich im Bild mit dem Finger oder der Maus verschieben.</div>';
   h += '<label class="fld"><span>Name des Gartens</span><input id="gName" maxlength="40" value="' + esc(GARD.name || 'Unser Garten') + '"></label>';
-  if (!isCozy()) { const L0 = locNow(); h += '<div class="fld"><span>Standort</span><div class="ro">' + esc(L0.n) + ' · ' + m1(L0.lat) + '° N</div></div>'; }
+  if (!isCozy()) { const L0 = locNow(); h += '<div class="fld"><span>Standort</span><div class="ro">' + esc(L0.n) + ' · ' + m1(Math.abs(L0.lat)) + '° ' + (L0.lat < 0 ? 'S' : 'N') + '</div></div>'; }
   h += '<div class="act" style="background:var(--soft)"><p><strong>Echtes Wetter</strong> · ' + (WX.real ? 'Messwerte für ' + locNow().n + ' ' + st.year + ' bis ' + fmt(WX.realTo) + (WX.fcTo > WX.realTo ? ', Wetterbericht bis ' + fmt(WX.fcTo) : '') + ' geladen, danach Klimamittel.' : 'lädt gemessene Tageswerte (Regen, Temperatur, Luftfeuchte, Verdunstung) und im laufenden Jahr den 7-Tage-Wetterbericht von Open-Meteo. Gesendet wird nur die Lage des Standorts.') + '<br><span id="wxMsg" class="jl"></span></p><button class="btn ghost" data-act="realwx">' + (WX.real ? 'Neu laden' : 'Laden') + '</button></div>';
-  { const [ry, rd] = realNow(); h += '<button class="switch" data-act="realCal" aria-pressed="' + st.realCal + '"><span>Echter Kalender<br><span class="note">' + (st.realCal ? 'Heute ist der ' + fmt(rd) + ' ' + ry + '. Die Zeit läuft wie in echt, beim Wiederkommen zeigt der Rückblick, was passiert ist.' : 'Aus: Beispieljahr ab 21. Mai 2026. An: Heute ist der ' + fmt(rd) + ' ' + ry + '.') + '</span></span><i></i></button>'; }
+  { const [ry, rd] = realNow(); h += '<button class="switch" data-act="realCal" aria-pressed="' + st.realCal + '"><span>Echter Kalender<br><span class="note">' + (st.realCal ? 'Heute ist der ' + fmt(rd) + ' ' + jahrVon(ry, dm(rd)[1]) + '. Die Zeit läuft wie in echt, beim Wiederkommen zeigt der Rückblick, was passiert ist.' : 'Aus: Beispieljahr ab ' + fmt(141) + ' 2026. An: Heute ist der ' + fmt(rd) + ' ' + jahrVon(ry, dm(rd)[1]) + '.') + '</span></span><i></i></button>'; }
   h += '<h3>Grundstück</h3>' + stepper('Breite', 'lawn', m1(L.w), 'm', 'w') + stepper('Länge', 'lawn', m1(L.d), 'm', 'd')
     + (landDef() ? '<div class="note">' + (landFertig() ? 'Mehr Land gibt es hier nicht.' : 'Größer als ' + m1(GARD.land.w) + ' × ' + m1(GARD.land.d) + ' m wird es mit neuem Land: ' + esc(landDef().n) + '. ' + esc(landZeile()) + '.') + '</div><div class="btnrow"><button class="btn ghost" data-act="land">Grundstück erweitern</button></div>' : '');
   if (baumArten().length) h += treeEditor();
@@ -84,22 +84,23 @@ ACT.addBed = () => { if (GARD.beds.length >= MAXBEDS) return; gchange(() => {
   GARD.beds.push(s); st.gsel = id;
 }); };
 // Echtes Wetter: Messwerte (Archiv) und, im laufenden Jahr, der 7-Tage-Wetterbericht. Gesendet wird nur die Lage des Standorts.
-const doyIso = (t) => { const m = +t.slice(5, 7) - 1, d = +t.slice(8, 10); if (m === 1 && d === 29) return 0; let n = d; for (let i = 0; i < m; i++) n += MD[i]; return n; };
+const doyIso = (t) => { const m = +t.slice(5, 7) - 1, d = +t.slice(8, 10); return m === 1 && d === 29 ? 0 : tagInJahr(m, d); };
 const wxPut = (o, dly, hum) => dly.time.forEach((t, i) => { const d = doyIso(t); if (!d) return; const v = (a) => (a && a[i] != null ? +a[i] : null); o.rain[d - 1] = v(dly.precipitation_sum); o.tmax[d - 1] = v(dly.temperature_2m_max); o.tmin[d - 1] = v(dly.temperature_2m_min); o.et0[d - 1] = v(dly.et0_fao_evapotranspiration); if (hum[t] != null) o.hum[d - 1] = hum[t]; });
 const humHours = (hr) => { const h = {}; if (hr && hr.time) hr.time.forEach((t, i) => { const k = t.slice(0, 10), v = hr.relative_humidity_2m[i]; if (v == null) return; h[k] = (h[k] || 0) + (v >= 90 ? 1 : 0); }); return h; };
 ACT.realwx = async () => {
-  const msg = $('#wxMsg'), L = locNow(), loc = GARD.loc, y = st.year, now = new Date(), end = new Date(Math.min(Date.UTC(y, 11, 31), Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - 5 * 864e5));
-  if (end.getUTCFullYear() < y) { if (msg) msg.textContent = 'Für ' + y + ' gibt es noch keine Messwerte.'; return; }
-  const iso = (t) => t.toISOString().slice(0, 10), q = 'latitude=' + L.lat + '&longitude=' + L.lon + '&daily=precipitation_sum,temperature_2m_max,temperature_2m_min,et0_fao_evapotranspiration&hourly=relative_humidity_2m&timezone=Europe%2FBerlin';
+  const msg = $('#wxMsg'), L = locNow(), loc = GARD.loc, y = st.year, now = new Date(), end = new Date(Math.min(Date.UTC(y, 12 + MVOR, 0), Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - 5 * 864e5));
+  const von = y + '-' + String(MVOR + 1).padStart(2, '0') + '-01', bis = jahrVon(y, (MVOR + 11) % 12) + '-' + String((MVOR + 11) % 12 + 1).padStart(2, '0') + '-31'; // Anfang und Ende des Gartenjahrs
+  if (end.toISOString() < von) { if (msg) msg.textContent = 'Für ' + jahrT(y) + ' gibt es noch keine Messwerte.'; return; }
+  const iso = (t) => t.toISOString().slice(0, 10), q = 'latitude=' + L.lat + '&longitude=' + L.lon + '&daily=precipitation_sum,temperature_2m_max,temperature_2m_min,et0_fao_evapotranspiration&hourly=relative_humidity_2m&timezone=auto';
   if (msg) msg.textContent = 'lädt …';
   try {
-    const r = await fetch('https://archive-api.open-meteo.com/v1/archive?' + q + '&start_date=' + y + '-01-01&end_date=' + iso(end)); if (!r.ok) throw new Error('HTTP ' + r.status);
+    const r = await fetch('https://archive-api.open-meteo.com/v1/archive?' + q + '&start_date=' + von + '&end_date=' + iso(end)); if (!r.ok) throw new Error('HTTP ' + r.status);
     const j = await r.json(), o = { rain: [], tmax: [], tmin: [], et0: [], hum: [], to: 0, fc: 0 };
     wxPut(o, j.daily, humHours(j.hourly)); o.to = Math.min(365, o.rain.length);
-    if (y === now.getFullYear()) {
+    if (y === realNow()[0]) {
       try { // Wetterbericht: die letzten Tage und die nächsten 7
         const f = await fetch('https://api.open-meteo.com/v1/forecast?' + q + '&past_days=7&forecast_days=8'); if (!f.ok) throw new Error();
-        const fj = await f.json(); wxPut(o, fj.daily, humHours(fj.hourly)); const last = fj.daily.time.filter((t) => t.startsWith(String(y))).pop();
+        const fj = await f.json(); wxPut(o, fj.daily, humHours(fj.hourly)); const last = fj.daily.time.filter((t) => t >= von && t <= bis).pop();
         if (last) { o.fc = doyIso(last); o.to = Math.max(o.to, Math.min(o.fc, realNow()[1])); }
       } catch (e) { /* ohne Wetterbericht weiter */ }
     }

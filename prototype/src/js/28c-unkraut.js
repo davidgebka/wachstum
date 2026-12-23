@@ -45,6 +45,6 @@ const ukNeuerTag = (d) => { if (Math.abs(d - ukD) < 7) return; ukD = d; if (BEDS
 // Jahreswechsel: „Ein Jahr Samen, sieben Jahre Jäten“ – was lange stand, hat ausgesamt
 const ukJahr = () => {
   if (!GARD.unkraut) return; const bank = {};
-  BEDS.forEach((b) => { const v = b.cells.reduce((s, c) => { let m = 0; for (let d = 120; d <= 300; d++) m += ukAt(c, d) > 0.5 ? 1 : 0; return s + m; }, 0) / b.cells.length / 180, von = ukVon(st.year); if (von > 200) { bank[b.id] = ukBank(b); return; } bank[b.id] = +Math.max(0.5, Math.min(2, ukBank(b) * 0.75 + 0.05 + 1.6 * v)).toFixed(2); });
+  const u0 = jt(120, 's'), u1 = jt(300, 'a'); BEDS.forEach((b) => { const v = b.cells.reduce((s, c) => { let m = 0; for (let d = u0; d <= u1; d++) m += ukAt(c, d) > 0.5 ? 1 : 0; return s + m; }, 0) / b.cells.length / (u1 - u0), von = ukVon(st.year); if (von > 200) { bank[b.id] = ukBank(b); return; } bank[b.id] = +Math.max(0.5, Math.min(2, ukBank(b) * 0.75 + 0.05 + 1.6 * v)).toFixed(2); });
   GARD.unkraut.bank = bank;
 };

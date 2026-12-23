@@ -24,7 +24,7 @@ Gerechnet wird je Feld (30 × 30 cm) und Tag in `40-simulation.js`; Kulturen, Ab
 
 | Baustein | Rechnung | Grundlage |
 |---|---|---|
-| Entwicklung | Wärmesumme über der Basistemperatur der Kultur; Reife zwischen dem 0,6- und 1,6-Fachen der Normaldauer | Gradtage (UF/IFAS, Purdue, Oregon State) |
+| Entwicklung | Wärmesumme über der Basistemperatur der Kultur; Reife zwischen dem 0,6- und 1,6-Fachen der Normaldauer (Orte mit Monatswerten: 0,4 bis 2) | Gradtage (UF/IFAS, Purdue, Oregon State) |
 | Licht | alle 10 Tage Sonnenbahn des Orts gegen Schatten von Nachbarn, Bäumen, Hecken, Schuppen; unter 75 % der möglichen Sonne sinkt der Ertrag je nach Lichtbedarf | Lambert-Beer, vereinfacht |
 | Wasser | Bodenspeicher je Feld; Verbrauch = Verdunstung ET0 × Kulturwert Kc; unter 45 % der nutzbaren Feldkapazität beginnt Stress | FAO-56, Tab. 12 |
 | Stickstoff | Vorrat im Frühjahr, Mineralisierung nach Wärme, Kompost, Aufnahme nach Wachstum auch aus Nachbarfeldern, Auswaschung mit dem Sickerwasser; Bohnen und Erbsen binden selbst | DüV Anlage 4, IGZ (siehe 6) |
@@ -110,6 +110,10 @@ Kulturen mit Vorkultur merken sich, woher die Pflanze kommt (`hk`). Ohne Angabe,
 - Neun Orte in Süddeutschland und Umgebung rechnen mit einer eigenen Jahreskurve, alle anderen mit Monatswerten 1991–2020 (`39-klima.js`, geprüft gegen `tests/klima-mittel.json`).
 - Alle Regionen nutzen das heutige Klima, auch wenn sie in einer früheren Zeit spielen (E11).
 - Auf Wunsch lädt das Spiel gemessene Tageswerte von Open-Meteo. Gesendet werden nur die Koordinaten des gewählten Orts.
+- **Zu kühl heißt, es reift nicht** (Orte mit Monatswerten): Verglichen wird die Wärmesumme bis zum Ende der Pflanzung mit der, die dieselbe Kultur in Ulm braucht. Wärmeliebende Kulturen (Basis ab 7 °C) tragen unter 60 % nichts und ab 100 % voll, die übrigen werden kleiner (30 bis 100 %). Bäume ebenso, gemessen von der Blüte bis zur Ernte über 7 °C. Die Schwellen sind gesetzt, nicht gemessen. In Reykjavík reift so im Freien keine Tomate, unter Glas schon.
+- **Gartenjahr:** Tag 1 liegt kurz nach der Wintersonnenwende, auf der Südhalbkugel am 1. Juli (`jahrAb: 7`). Das Jahr heißt dort 2026/27. Alle Tageszahlen sind Gartentage, erst die Anzeige macht ein Datum daraus (`10-datum.js`).
+- **Ohne Winter** (wärmstes und kältestes Monatsmittel weniger als 8 Grad auseinander, immer über 8 °C) teilen Regen- und Trockenzeit das Jahr. Regenzeit ist, wenn mehr fällt als im Monatsmittel des Jahres. Beete werden auch dort erst ab Mitte März gerechnet (Grenze des Modells).
+- **Sonne nach Ortszeit:** Der Höchststand folgt aus Länge und Zeitzone (`tz`). Süddeutschland und Ligurien behalten 13:20 Uhr. Für das Licht am Beet zählt nur der Abstand zum Höchststand, deshalb ändert die Uhrzeit keine Ernte.
 - Jahreszeiten sind Namen statt fester Tage (`47-jahreszeiten.js`), damit der Frühling in Genua früher beginnt als in Ulm.
 
 ## 4. Obstbäume

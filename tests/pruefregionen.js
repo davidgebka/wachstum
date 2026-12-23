@@ -11,9 +11,9 @@ const jeRegion = (tab, liste = REGIONEN) => liste.map((k) => { if (!(k in tab)) 
 
 // Klima: grobe Werte, nur um die Zone zu treffen. Keine Grundlage für eine echte Region.
 const ORT = {
-  prtropen: { lat: -1.3, lon: 36.8, clim: { tx: [25, 26.5, 26.5, 25, 24, 23, 22, 22.5, 25, 25.5, 23.5, 24], tn: [12, 12.5, 13.5, 14.5, 13.5, 12, 11, 11.5, 12, 13.5, 13.5, 13], pr: [60, 50, 90, 205, 150, 35, 15, 20, 25, 55, 150, 90], rd: [5, 4, 8, 15, 12, 5, 3, 4, 4, 7, 15, 9], et: [4.5, 5, 4.8, 4, 3.5, 3.2, 3, 3.4, 4.3, 4.5, 3.8, 4], rh: [65, 60, 65, 75, 78, 75, 74, 72, 65, 66, 75, 72] } },
-  prsued: { lat: -37.8, lon: 175.3, clim: { tx: [24, 24.5, 23, 20, 17, 14.5, 14, 15, 16.5, 18, 20, 22], tn: [13, 13.5, 11.5, 9, 7, 5, 4, 5, 6.5, 8.5, 10, 12], pr: [80, 70, 85, 80, 100, 110, 115, 100, 95, 90, 85, 95], rd: [7, 6, 7, 8, 11, 13, 13, 13, 12, 11, 10, 9], et: [5, 4.4, 3.3, 2, 1.2, 0.8, 0.9, 1.4, 2.2, 3.2, 4.1, 4.8], rh: [76, 79, 80, 83, 87, 89, 88, 85, 81, 80, 77, 77] } },
-  prpolar: { lat: 64.1, lon: -21.9, clim: { tx: [3.2, 3.3, 4.2, 6.9, 10.1, 13, 14.9, 14.1, 11.4, 7.6, 4.7, 3.3], tn: [-1.7, -1.9, -1.3, 1, 4, 7.2, 9.1, 8.6, 6.2, 2.7, -0.1, -1.6], pr: [87, 91, 81, 59, 53, 43, 50, 65, 87, 80, 87, 95], rd: [15, 15, 14, 12, 11, 9, 10, 12, 15, 13, 14, 15], et: [0.4, 0.5, 0.8, 1.5, 2.3, 2.6, 2.5, 1.9, 1.2, 0.7, 0.4, 0.3], rh: [78, 77, 76, 75, 74, 77, 79, 80, 79, 78, 78, 78] } },
+  prtropen: { lat: -1.3, lon: 36.8, tz: 3, clim: { tx: [25, 26.5, 26.5, 25, 24, 23, 22, 22.5, 25, 25.5, 23.5, 24], tn: [12, 12.5, 13.5, 14.5, 13.5, 12, 11, 11.5, 12, 13.5, 13.5, 13], pr: [60, 50, 90, 205, 150, 35, 15, 20, 25, 55, 150, 90], rd: [5, 4, 8, 15, 12, 5, 3, 4, 4, 7, 15, 9], et: [4.5, 5, 4.8, 4, 3.5, 3.2, 3, 3.4, 4.3, 4.5, 3.8, 4], rh: [65, 60, 65, 75, 78, 75, 74, 72, 65, 66, 75, 72] } },
+  prsued: { lat: -37.8, lon: 175.3, tz: 13, clim: { tx: [24, 24.5, 23, 20, 17, 14.5, 14, 15, 16.5, 18, 20, 22], tn: [13, 13.5, 11.5, 9, 7, 5, 4, 5, 6.5, 8.5, 10, 12], pr: [80, 70, 85, 80, 100, 110, 115, 100, 95, 90, 85, 95], rd: [7, 6, 7, 8, 11, 13, 13, 13, 12, 11, 10, 9], et: [5, 4.4, 3.3, 2, 1.2, 0.8, 0.9, 1.4, 2.2, 3.2, 4.1, 4.8], rh: [76, 79, 80, 83, 87, 89, 88, 85, 81, 80, 77, 77] } },
+  prpolar: { lat: 64.1, lon: -21.9, tz: 0, clim: { tx: [3.2, 3.3, 4.2, 6.9, 10.1, 13, 14.9, 14.1, 11.4, 7.6, 4.7, 3.3], tn: [-1.7, -1.9, -1.3, 1, 4, 7.2, 9.1, 8.6, 6.2, 2.7, -0.1, -1.6], pr: [87, 91, 81, 59, 53, 43, 50, 65, 87, 80, 87, 95], rd: [15, 15, 14, 12, 11, 9, 10, 12, 15, 13, 14, 15], et: [0.4, 0.5, 0.8, 1.5, 2.3, 2.6, 2.5, 1.9, 1.2, 0.7, 0.4, 0.3], rh: [78, 77, 76, 75, 74, 77, 79, 80, 79, 78, 78, 78] } },
   prleer: { lat: 48, lon: 10, clim: null }
 };
 // Garten aus Ligurien, damit die Ernte vergleichbar ist
@@ -23,7 +23,7 @@ const PAKET = {
   // Terrasse, darunter Veranda und Bach; Haus und Land wie sonst nirgends zusammen
   prtropen: LAND('N', 'macchia') + ", house: { bild: 'einfach', seite: 'W', w: 4.8, d: 1.7 }, gelaende: { terrasse: { y: 0.5, d: 2.6 }, veranda: { y: 0.4, d: 2.2 }, bach: { ost: 4 } }, shedStyle: 'engawa', edge: { S: 'bambus', O: 'jaegerzaun' }, crops: ['ä', ...REGDEF.jp(S).crops], trees: ['pruefbaum', ...REGDEF.jp(S).trees], hedges: ['pruefhecke', 'tot'], birds: [{ ...REGDEF.jp(S).birds[0], k: 'pruefvogel', n: 'Prüfvogel' }, ...REGDEF.jp(S).birds], win: { ...REGDEF.jp(S).win, ä: [100, 160] }, cropNames: { ...REGDEF.jp(S).cropNames, ä: 'ä' }, treeSay: { ...REGDEF.jp(S).treeSay, pruefbaum: 'ä' }",
   // Haus im Norden, Bach, Schuppen im Garten, Mauern an drei Seiten, Land im Süden
-  prsued: LAND('S', 'bambusgras') + ", house: { bild: 'bauernhaus', seite: 'N', w: 4, d: 1.5 }, gelaende: { bach: { ost: 3.5 }, mauer: { W: 'hang', O: 'klippe', S: 'hang' } }, shedStyle: 'naya', edge: {}",
+  prsued: LAND('S', 'bambusgras') + ", jahrAb: 7, house: { bild: 'bauernhaus', seite: 'N', w: 4, d: 1.5 }, gelaende: { bach: { ost: 3.5 }, mauer: { W: 'hang', O: 'klippe', S: 'hang' } }, shedStyle: 'naya', edge: {}",
   // alles unter Glas, Haus im Osten, Land im Westen
   prpolar: LAND('W', 'brombeeren') + ", house: { bild: 'einfach', seite: 'O', w: 4, d: 1.5 }, gelaende: { innen: 'haus' }, shedStyle: 'gartenhaus', edge: { N: 'trockenmauer' }, can: { lawn: false, power: true, tap: true }",
   // fast nichts vorhanden: ein kleines Beet und eine Werkzeugkiste, sonst ist alles leer (Etappe Y5)
@@ -51,7 +51,7 @@ const M1 = '// ---------- Aktive Region ----------', M2 = 'Object.values(LOCS).f
 const einbauen = (js, felder = {}) => {
   for (const m of [M0, M1, M2]) if (js.split(m).length !== 2) throw new Error('Prüfregionen: Marke im Skript nicht genau einmal gefunden: ' + m);
   const pak = PRUEF.map((k) => `REGDEF.${k} = (S) => ({ ...REGDEF.jp(S), wip: false, n: '${k}', loc0: '${k}', g0: () => ({ ...REGDEF.lig(S).g0(), loc: '${k}' }), ${PAKET[k]}${felder[k] ? ', ' + felder[k] : ''} });`).join('\n');
-  const ort = PRUEF.map((k) => `LOCS.${k} = ${JSON.stringify({ n: k, reg: k, lat: ORT[k].lat, lon: ORT[k].lon, pvm: Array(12).fill(3), clim: ORT[k].clim })};${ORT[k].clim ? '' : ` LOCS.${k}.clim = KLIMA.genua;`}`).join('\n');
+  const ort = PRUEF.map((k) => `LOCS.${k} = ${JSON.stringify({ n: k, reg: k, lat: ORT[k].lat, lon: ORT[k].lon, tz: ORT[k].tz, pvm: Array(12).fill(3), clim: ORT[k].clim })};${ORT[k].clim ? '' : ` LOCS.${k}.clim = KLIMA.genua;`}`).join('\n');
   return js.replace(M0, () => M0 + NEUES).replace(M1, () => pak + '\n' + M1).replace(M2, () => ort + '\n' + M2);
 };
 module.exports = { PAKETE, REGIONEN, EIGENE, PRUEF, GEMISCHT, istPruef, jeRegion, einbauen };

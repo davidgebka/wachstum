@@ -30,7 +30,7 @@ const sillSVG = (d) => {
 };
 ACT.sill = () => {
   const d = Math.floor(st.day), gs = preGroups();
-  let h = '<div class="kicker">Vorkultur ' + st.year + '</div><h2 id="dlgT">Fensterbank</h2><div class="sill">' + sillSVG(d) + '</div>';
+  let h = '<div class="kicker">Vorkultur ' + jahrT(st.year) + '</div><h2 id="dlgT">Fensterbank</h2><div class="sill">' + sillSVG(d) + '</div>';
   h += '<div class="note">Hell und nicht zu warm (16–20 °C), sonst vergeilen die Sämlinge. Zum Auspflanzen eine Woche abhärten.' + ok('plausibel') + '</div>';
   h += gs.length ? '<table class="shop"><thead><tr><th>Kultur</th><th>Töpfe</th><th>säen</th><th>pikieren</th><th>raus</th></tr></thead><tbody>' + gs.map((o) => '<tr' + (o.s <= d && d < o.a ? ' class="on"' : '') + '><td>' + esc(o.nm) + '</td><td>' + o.n + '</td><td>' + fmt(o.s) + '</td><td>' + (PIK[o.k] ? fmt(o.s + 14) : o.k === 'P' ? 'vorkeimen' : '–') + '</td><td>' + fmt(o.a) + '</td></tr>').join('') + '</tbody></table>' : '<div class="note">Im Plan steht keine Kultur mit Vorkultur.</div>';
   modal(h);
@@ -61,7 +61,7 @@ const shopList = () => {
 const shopCSV = () => '﻿' + [['Kultur', 'Was', 'Menge', 'Gebraucht ab']].concat(shopList().map((r) => [r.nm, r.what, r.qty, fmt(r.by)])).map((r) => r.map(csvQ).join(';')).join('\r\n');
 ACT.shop = () => {
   const L = shopList();
-  let h = '<div class="kicker">' + esc(GARD.name || 'Unser Garten') + ' · ' + st.year + '</div><h2 id="dlgT">Einkaufsliste</h2>';
+  let h = '<div class="kicker">' + esc(GARD.name || 'Unser Garten') + ' · ' + jahrT(st.year) + '</div><h2 id="dlgT">Einkaufsliste</h2>';
   h += L.length ? '<table class="shop"><thead><tr><th>Kultur</th><th>Was</th><th>Menge</th><th>ab</th></tr></thead><tbody>' + L.map((r) => '<tr><td><i style="background:' + (COL[r.k] || UIC.kulturStandard) + '"></i>' + esc(r.nm) + '</td><td>' + r.what + '</td><td>' + r.qty + '</td><td>' + fmt(r.by) + '</td></tr>').join('') + '</tbody></table>' : '<div class="note">Noch nichts geplant.</div>';
   h += '<div class="note">Eine Pflanze bzw. 30 cm Reihe je Feld. Bei Samen für die Fensterbank etwa ein Drittel Reserve, Saatgut reicht meist für mehrere Jahre.</div><div class="btnrow"><button class="btn ghost" data-x="shopcsv">Als Tabelle speichern</button></div><div class="note" data-x="shopmsg"></div>';
   modal(h, (el) => { el.querySelector('[data-x=shopcsv]').onclick = async () => { const f = (GARD.name || 'garten').toLowerCase().replace(/[^a-z0-9äöüß]+/g, '-') + '-einkauf-' + st.year + '.csv'; el.querySelector('[data-x=shopmsg]').textContent = (await download(f, shopCSV(), 'text/csv')) ? 'Gespeichert: ' + f : 'Nicht gespeichert.'; }; });

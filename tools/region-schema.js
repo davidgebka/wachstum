@@ -33,6 +33,7 @@ const obj = (felder, offen) => (v) => {
 // Kataloge aus dem gebauten Spiel, damit Schema und Katalog nicht auseinanderlaufen
 const { keys, wert } = require('./kern');
 const OFFEN = wert('Object.keys(TANKART).filter((k) => TANKART[k].offen)'); // Regenbecken, die sich ohne Dach füllen
+const KALENDER = keys('SEASDEF'), ORTE = wert('Object.entries(LOCS).map(([k, l]) => ({ k, reg: l.reg, lat: l.lat, lon: l.lon, tz: l.tz }))');
 const ZIELBRAUCHT = wert('ZIELBRAUCHT'); // Ziel → was es dafür geben muss (88-sammeln.js)
 const TIERE = keys('PETSP'); // Haustierarten mit Zeichnung (PETSP, 16-haustiere.js)
 const NAMEN = eindeutig(liste(P.text, 3));
@@ -64,6 +65,8 @@ const SCHEMA = {
   wip: { g: 'Rahmen', pf: 'frei', f: P.ja, t: '`true` = im Bau, in keinem Menü wählbar; erst auf `false`, wenn der Validator grün ist' },
   gardenName: { g: 'Rahmen', pf: 'live', eigen: 1, f: P.text, t: 'Name des Startgartens' },
   loc0: { g: 'Rahmen', pf: 'alle', eigen: 1, f: P.text, t: 'Standort des Startgartens (Schlüssel aus `LOCS`)' },
+  jahrAb: { g: 'Rahmen', pf: 'frei', eigen: 1, f: zahl(1, 12), t: 'Monat, in dem das Gartenjahr beginnt: 1 (Standard) oder 7 auf der Südhalbkugel. Alle Tageszahlen im Paket sind Gartentage ab diesem Monat (mit 7 ist Tag 1 der 1. Juli, also Winter); Zwölferlisten (Klima, `pvm`, Vögel `p`) stehen immer von Januar bis Dezember' },
+  seas: { g: 'Rahmen', pf: 'frei', eigen: 1, f: obj(Object.fromEntries(KALENDER.map((k) => [k + '?', zahl(0, 367)]))), t: 'Eigene Termine im Kalender (Namen aus `SEASDEF`, `47-jahreszeiten.js`), vor allem Brauch und Regeln. `regenVon` und `regenBis` ersetzen die aus dem Klima gerechnete Regenzeit; `eisVon: 0, eisBis: 0` streicht die Eisheiligen' },
   era: { g: 'Rahmen', pf: 'live', f: P.text, t: 'Zeit, in der der Garten spielt (E10); steuert Geräte und Gesten' },
   intro: { g: 'Rahmen', pf: 'live', eigen: 1, f: (v) => (Array.isArray(v) && v.every((q) => Array.isArray(q) && q.length === 2) ? '' : 'Liste [Titel, Text] erwartet'), t: 'Einstieg beim ersten Besuch: drei Schritte [Titel, Text], was hier anders ist' },
   // Schalter und Profile
@@ -185,6 +188,10 @@ const checkRegion = (k, R, S) => {
     if ((R.tanks || []).some((t) => !OFFEN.includes(t))) err.push("tanks: ohne Hütte (shedStyle 'kiste') gibt es kein Regendach, nur offene Becken füllen sich");
   }
   for (const g of R.goals || []) if (ZIELBRAUCHT[g[0]] && FEHLT[ZIELBRAUCHT[g[0]]](R)) err.push(`goals: ${g[0]} braucht ${ZIELBRAUCHT[g[0]]}, das es hier nicht gibt`);
+  for (const l of ORTE.filter((q) => q.reg === k)) {
+    if (l.lat < -23.4 && !(R.jahrAb >= 6 && R.jahrAb <= 8)) err.push(`jahrAb: ${l.k} liegt auf der Südhalbkugel, das Gartenjahr beginnt dort im Juli (7)`);
+    if (l.tz == null && Math.abs(l.lon - 10) > 15) err.push(`LOCS.${l.k}: tz fehlt (Stunden vor UTC), sonst steht die Sonne nach mitteleuropäischer Zeit`);
+  }
   const G = R.gelaende || {}, H = R.house;
   if (G.veranda && !(H && H.seite === 'W')) err.push("gelaende.veranda: braucht ein Haus auf der Westseite (house.seite: 'W')");
   if (!!G.veranda !== (R.shedStyle === 'engawa')) err.push("gelaende.veranda und shedStyle 'engawa' gehören zusammen");

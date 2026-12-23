@@ -178,6 +178,6 @@ const startMow = () => {
   return true;
 };
 const MOWH = 0.55; // ab dieser mittleren Höhe schlägt die Figur das Mähen vor
-const mowCard = () => (isCozy() && MEAD.mesh && !FIG.mow && meadowAvg() > MOWH && (kraut() ? st.day > KRAUT.bluete[1] && st.day < 300 : st.day > 100 && st.day < 310) ? '<div class="czCard mow"><span class="czIco">' + mowIco + '</span><p>' + WTXT().hoch + '<small>' + WTXT().wahl + '</small></p><button class="czGo" data-act="czMow">' + WTXT().kurz + '</button></div>' : '');
+const mowCard = () => (isCozy() && MEAD.mesh && !FIG.mow && meadowAvg() > MOWH && (kraut() ? st.day > KRAUT.bluete[1] && st.day < 300 : st.day > jt(100, 's') && st.day < jt(310, 'a')) ? '<div class="czCard mow"><span class="czIco">' + mowIco + '</span><p>' + WTXT().hoch + '<small>' + WTXT().wahl + '</small></p><button class="czGo" data-act="czMow">' + WTXT().kurz + '</button></div>' : '');
 const mowIco = '<svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path d="M4 26c2-6 3-12 3-16M9 26c1-5 3-9 6-12M14 26c0-4 1-8 1-13M19 26c1-5 3-8 6-10M24 26c0-3 1-6 3-8" stroke="' + UIC.iconGras + '" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="15" cy="12" r="2.4" fill="' + UIC.iconBluete + '"/><circle cx="25" cy="15" r="2" fill="' + UIC.iconWeiss + '"/></svg>';
 ACT.czMow = () => { if (startMow()) renderPanel(); };

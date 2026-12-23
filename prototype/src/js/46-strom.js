@@ -20,7 +20,7 @@ const pvLage = (k) => {
 };
 // Tagessummen in Monatsmitte: Strahlung außerhalb der Lufthülle (kWh/m²) und direkte Strahlung auf der Fläche im Verhältnis zur Ebene
 const pvGeo = (m, b, az) => {
-  const n = [17, 47, 75, 105, 135, 162, 198, 228, 258, 288, 318, 344][m], de = 23.45 * Math.PI / 180 * Math.sin(2 * Math.PI * (284 + n) / 365), sL = Math.sin(LAT), cL = Math.cos(LAT), sd = Math.sin(de), cd = Math.cos(de); let h0 = 0, eb = 0, fl = 0;
+  const n = monG([17, 47, 75, 105, 135, 162, 198, 228, 258, 288, 318, 344], m), de = 23.45 * Math.PI / 180 * Math.sin(2 * Math.PI * (284 + n) / 365), sL = Math.sin(LAT), cL = Math.cos(LAT), sd = Math.sin(de), cd = Math.cos(de); let h0 = 0, eb = 0, fl = 0;
   for (let i = -48; i <= 48; i++) { const w = i * 2.5 * Math.PI / 180, sh = sL * sd + cL * cd * Math.cos(w); if (sh <= 0.02) continue;
     const tr = Math.pow(0.7, Math.pow(1 / sh, 0.678)), sued = cd * Math.cos(w) * sL - sd * cL, west = cd * Math.sin(w);
     h0 += 1.367 * (1 + 0.033 * Math.cos(2 * Math.PI * n / 365)) * sh / 6; eb += tr * sh; fl += tr * Math.max(0, sh * Math.cos(b) + Math.sin(b) * (sued * Math.cos(az) + west * Math.sin(az))); }
@@ -28,9 +28,9 @@ const pvGeo = (m, b, az) => {
 };
 const pvRatio = (kt, rb, b) => { const fd = Math.max(0.15, Math.min(0.95, 1.311 - 3.022 * kt + 3.427 * kt * kt - 1.821 * kt * kt * kt)); return (1 - fd) * rb + fd * (1 + Math.cos(b)) / 2 + 0.2 * (1 - Math.cos(b)) / 2; };
 // Faktor je Monat gegen das Pultdach mit 15° nach Süden, für das die Monatswerte gelten
-const pvFaktor = (() => { let key = '', f = null; return (lage) => {
+const pvFaktor = (() => { let key = '', f = null; return (lage) => { const zurSonne = LAT < 0 ? Math.PI : 0; // die Monatswerte gelten für 15° zur Sonne hin, auf der Südhalbkugel also nach Norden
   const L = lage || pvLage(), k = JSON.stringify([GARD.loc, LAT, L.f]); if (k === key) return f; key = k; const B15 = 15 * Math.PI / 180;
-  return (f = pvmOf().map((v, m) => { const h = v / 0.8, [h0, r15] = pvGeo(m, B15, 0); let kt = 0.45; for (let i = 0; i < 25; i++) kt = Math.min(0.8, h / pvRatio(kt, r15, B15) / h0);
+  return (f = pvmOf().map((v, m) => { const h = v / 0.8, [h0, r15] = pvGeo(m, B15, zurSonne); let kt = 0.45; for (let i = 0; i < 25; i++) kt = Math.min(0.8, h / pvRatio(kt, r15, B15) / h0);
     return L.f.reduce((s, [b, az, w]) => s + w * pvRatio(kt, pvGeo(m, b, az)[1], b), 0) / pvRatio(kt, r15, B15); }));
 }; })();
 const pwrOf = () => GARD.power || PWR0();
@@ -38,10 +38,10 @@ const solarN = () => ((GARD.shed && GARD.shed.kit) ? GARD.shed.kit.solar || 0 : 
 const netz = () => stromArt() === 'netz';
 const stromDa = () => netz() || (stromArt() === 'solar' && solarN() > 0);
 // Sonnenuntergang (Stunde, Ortszeit) am Tag d
-const sunsetH = (d) => { for (let h = 23; h > 12; h -= 0.25) if (sunAt(d, h).el > 0) return h; return 16; };
-const sunriseH = (d) => { for (let h = 2; h < 12; h += 0.25) if (sunAt(d, h).el > 0) return h; return 8; };
+const sunsetH = (d) => { const hm = mittag(); for (let h = Math.floor(hm + 11.75); h > hm; h -= 0.25) if (sunAt(d, h).el > 0) return h; return hm; }; // Mitternachtssonne: gegen Mitternacht, Polarnacht: mittags
+const sunriseH = (d) => { const hm = mittag(); for (let h = Math.ceil(hm - 11.75); h < hm; h += 0.25) if (sunAt(d, h).el > 0) return h; return hm; };
 // Bedarf eines Verbrauchers am Tag d: [Tag, Abend] in kWh
-const lightHours = (d) => { const L = pwrOf().lights, ss = sunsetH(d) + 0.5; return L.timer ? Math.max(1, 22 - ss) : 24 - ss + sunriseH(d) - 0.5; };
+const lightHours = (d) => { const L = pwrOf().lights, ss = sunsetH(d) + 0.5; return L.timer ? Math.max(1, 22 - ss) : Math.max(0, 24 - ss + sunriseH(d) - 0.5); };
 // Tage mit Vorkultur auf der Fensterbank (wie sillNow in 87-vorkultur.js, das beim ersten Rechnen noch nicht geladen ist)
 let SILL = new Uint8Array(367);
 const sillDays = () => { const a = new Uint8Array(367); cells.forEach((c) => c.plan.forEach((p) => { if (!preOf(p)) return; const s = p.a - PRE[p.k]; if (s < 1) return; for (let d = s; d < p.a && d <= 366; d++) a[d] = 1; })); return a; };

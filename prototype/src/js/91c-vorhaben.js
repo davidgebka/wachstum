@@ -56,7 +56,7 @@ const VORH = {
   beet: {
     n: 'Neues Beet anlegen', tage: 3, fertig: 'Das neue Beet ist fertig.',
     such: (d) => {
-      if (d < 100 || d > 270 || GARD.beds.length >= MAXBEDS || cells.filter((c) => czFree(c, d)).length > 0.1 * cells.length || AREA > 0.22 * GARD.lawn.w * GARD.lawn.d) return null;
+      if (d < jt(100, 's') || d > jt(270, 'a') || GARD.beds.length >= MAXBEDS || cells.filter((c) => czFree(c, d)).length > 0.1 * cells.length || AREA > 0.22 * GARD.lawn.w * GARD.lawn.d) return null;
       const s = neuesBeet(), p = vorhBeste(vorhListe(vorhBeetFrei(s)), (c) => vorhSonne(c.x, c.z, 0.2) - 0.04 * Math.min(...GARD.beds.map((b) => Math.hypot(b.x - c.x, b.z - c.z))));
       return p && vorhSonne(p.x, p.z, 0.2) > 0.6 ? { x: p.x, z: p.z, g: 'Alle Beete sind voll, und hier ist noch ein sonniger Platz.' } : null;
     },
@@ -66,7 +66,7 @@ const VORH = {
   beetUm: {
     n: 'Beet in die Sonne versetzen', tage: 3, fertig: 'Das Beet liegt jetzt sonniger.',
     such: (d) => {
-      if (d > 70 && d < 310) return null;
+      if (d > jt(70, 's') && d < jt(310, 'a')) return null;
       const o = BEDS.filter((b) => beetLeer(b.id, d) && !b.rank && !b.roof).map((b) => ({ b, s: vorhSonne(b.x, b.z, b.hh + 0.1) })).filter((q) => q.s < 0.5).sort((a, b) => a.s - b.s)[0]; if (!o) return null;
       packGarden(); const p = vorhBeste(vorhListe(vorhBeetFrei(o.b.spec)), (c) => vorhSonne(c.x, c.z, 0.3) - 0.03 * Math.hypot(c.x - o.b.x, c.z - o.b.z));
       return p && vorhSonne(p.x, p.z, 0.3) > o.s + 0.25 ? { x: p.x, z: p.z, id: o.b.id, g: beetN(o.b) + ' liegt im Schatten und ist gerade leer.' } : null;
@@ -93,7 +93,7 @@ const heckOrt = (s) => { const g = hedgeSeg(s), L = GARD.lawn, kl = (v, m, h) =>
 Object.assign(VORH, {
   glas: { // Frühbeet im Spätwinter über ein flaches Beet: Dort lohnt es sich am ehesten, und es ist schnell gebaut
     n: 'Frühbeet bauen', tage: 1, nm: () => hName('kasten') + ' bauen', fnm: () => 'Das Frühbeet ist abgesteckt, der Bau hat begonnen.',
-    such: (d) => { if ((d > 95 && d < 300) || GARD.build || gartenJahr() < 2 || BEDS.some((b) => b.huelle)) return null;
+    such: (d) => { if ((d > jt(95, 's') && d < jt(300, 'a')) || GARD.build || gartenJahr() < 2 || BEDS.some((b) => b.huelle)) return null;
       const b = BEDS.filter((q) => !q.rank && !q.roof && !q.cells.some((c) => c.plan.some((p) => isPerennial(p.k))) && q.cells.filter((c) => czFree(c, d)).length >= q.cells.length / 2 && !hPasst(q, 'kasten').nein).map((q) => ({ q, s: vorhSonne(q.x, q.z, q.hh + 0.1) })).sort((p, q) => q.s - p.s)[0];
       return b && b.s > 0.5 ? { x: b.q.x, z: b.q.z, id: b.q.id, g: 'Unter Glas lässt sich vier Wochen früher säen, und ' + beetN(b.q) + ' liegt sonnig.' } : null; },
     ok: (v) => { const b = BEDS.find((q) => q.id === v.id); return !!b && !b.huelle && !GARD.build && !hPasst(b, 'kasten').nein; }, tu: (v) => { CMD.huelleBau(BEDS.find((q) => q.id === v.id).n, 'kasten'); return { id: v.id }; },
@@ -101,18 +101,18 @@ Object.assign(VORH, {
   },
   schale: {
     n: 'Wasserschale aufstellen', tage: 1, fertig: 'Vögel und Igel haben jetzt eine Wasserschale.',
-    such: (d) => { if (GARD.bath || GARD.pond || d < 120 || d > 240) return null; const p = vorhBeste(vorhListe((x, z) => (bettNah(x, z, 0.5) ? null : bathSpotAt(x, z))), (c) => -0.1 * vorhRand(c) + (bettNah(c.x, c.z, 1.5) ? 0.2 : 0)); return p ? { x: p.x, z: p.z, g: 'Vögel und Igel finden im Sommer kein Wasser im Garten.' } : null; },
+    such: (d) => { if (GARD.bath || GARD.pond || d < jt(120, 's') || d > jt(240, 'm')) return null; const p = vorhBeste(vorhListe((x, z) => (bettNah(x, z, 0.5) ? null : bathSpotAt(x, z))), (c) => -0.1 * vorhRand(c) + (bettNah(c.x, c.z, 1.5) ? 0.2 : 0)); return p ? { x: p.x, z: p.z, g: 'Vögel und Igel finden im Sommer kein Wasser im Garten.' } : null; },
     ok: (v) => !GARD.bath && !!bathSpotAt(v.x, v.z), tu: (v) => CMD.bath({ x: v.x, z: v.z }), weg: () => { CMD.bath(null); return true; }
   },
   nest: {
     n: 'Nistkasten aufhängen', tage: 1, fertig: 'Am Baum hängt jetzt ein Nistkasten.',
-    such: (d) => { if (GARD.nest || (d > 95 && d < 250) || !GARD.trees.length) return null; const t = GARD.trees.slice().sort((a, b) => ulOf(b.art, b.ul).H - ulOf(a.art, a.ul).H)[0]; return { x: t.x, z: t.z, g: 'Meisen holen Blattläuse und Raupen, ihnen fehlt nur ein Platz zum Brüten.' }; },
+    such: (d) => { if (GARD.nest || (d > jt(95, 's') && d < jt(250, 'm')) || !GARD.trees.length) return null; const t = GARD.trees.slice().sort((a, b) => ulOf(b.art, b.ul).H - ulOf(a.art, a.ul).H)[0]; return { x: t.x, z: t.z, g: 'Meisen holen Blattläuse und Raupen, ihnen fehlt nur ein Platz zum Brüten.' }; },
     ok: () => !GARD.nest && !!GARD.trees.length, tu: () => { GARD.nest = today() <= 105 ? st.year : st.year + 1; resim(); }, weg: () => { delete GARD.nest; resim(); return true; }
   },
   teich: {
     n: 'Kleinen Teich anlegen', tage: 4, gross: true, fertig: 'Der kleine Naturteich ist angelegt.',
     such: (d) => {
-      if (GARD.pond || d < 80 || d > 290 || !(schneckZahl() >= 3 || gartenJahr() >= 2)) return null;
+      if (GARD.pond || d < jt(80, 's') || d > jt(290, 'a') || !(schneckZahl() >= 3 || gartenJahr() >= 2)) return null;
       const p = vorhBeste(vorhListe((x, z) => pondSpotAt(x, z, 'klein')), (c) => -Math.abs(vorhSonne(c.x, c.z, 0.1) - 0.7) - 0.25 * vorhRand(c));
       return p ? { x: p.x, z: p.z, g: schneckZahl() >= 3 ? 'Viele Schnecken dieses Jahr: Frösche und Molche fressen sie.' : 'Für Frösche, Molche und Libellen fehlt noch ein Teich.' } : null;
     },
@@ -120,18 +120,18 @@ Object.assign(VORH, {
   },
   hecke: {
     n: 'Hecke pflanzen', tage: 3, fertig: 'Die junge Hecke ist gepflanzt.',
-    such: (d) => { if (!GIBT.hecken || (GARD.hedges || []).length || (d > 85 && d < 280)) return null; const k = (REG.hedges || ['wild'])[0], s = ['N', 'O', 'W'].find((q) => q !== hausSeite() && !(landDef() && !landFertig() && landDef().seite === q) && !hedgeShadeEst(q, k).n) /* nicht vors Haus, nicht vor den Blick (Süden) und nicht dorthin, wo noch Land dazukommt */; return s ? Object.assign({ id: s, g: 'Im ' + HSIDE[s] + ' ist der Rand frei: Dort nimmt sie den Beeten keine Sonne und gibt Vögeln Schutz.' }, heckOrt(s)) : null; },
+    such: (d) => { if (!GIBT.hecken || (GARD.hedges || []).length || (d > jt(85, 's') && d < jt(280, 'a'))) return null; const k = (REG.hedges || ['wild'])[0], s = (LAT < 0 ? ['S', 'O', 'W'] : ['N', 'O', 'W']).find((q) => q !== hausSeite() && !(landDef() && !landFertig() && landDef().seite === q) && !hedgeShadeEst(q, k).n) /* nicht vors Haus, nicht vor den Blick (Süden) und nicht dorthin, wo noch Land dazukommt */; return s ? Object.assign({ id: s, g: 'Im ' + HSIDE[s] + ' ist der Rand frei: Dort nimmt sie den Beeten keine Sonne und gibt Vögeln Schutz.' }, heckOrt(s)) : null; },
     ok: (v) => !!HSIDE[v.id] && !hedgeOf(v.id), tu: (v) => { CMD.hedge(v.id, (REG.hedges || ['wild'])[0]); hedgeK = ''; }, weg: (e) => { if (!hedgeOf(e.id)) return false; CMD.hedge(e.id, null); hedgeK = ''; return true; }
   },
   tier: {
     n: 'Tiere holen', tage: 1, gross: true, fertig: 'Die Tiere sind beschlossen, der Bau hat begonnen.', nm: (v) => NUTZ[v.id].n + ' holen', fnm: (v) => (GARD.build ? 'Für neue Tiere wird gebaut: ' : 'Neu im Garten: ') + NUTZ[v.id].n + '.',
-    such: (d) => { if (d < 75 || d > 200) return null; for (const k of vorhTiere()) { const [b, t] = NUTZ[k].start, p = vorhBeste(vorhListe((x, z) => nutzPlatz(k, x, z, b, t)), (c) => -0.05 * Math.hypot(c.x - LAWN.w * Math.sign(c.x) / 2, c.z) - (bettNah(c.x, c.z, b / 2 + 0.6) ? 0.2 : 0)); if (p) return { x: p.x, z: p.z, id: k, g: VORHTIER[k]() }; } return null; },
+    such: (d) => { if (d < 75 || d > jt(200, 'm')) return null; for (const k of vorhTiere()) { const [b, t] = NUTZ[k].start, p = vorhBeste(vorhListe((x, z) => nutzPlatz(k, x, z, b, t)), (c) => -0.05 * Math.hypot(c.x - LAWN.w * Math.sign(c.x) / 2, c.z) - (bettNah(c.x, c.z, b / 2 + 0.6) ? 0.2 : 0)); if (p) return { x: p.x, z: p.z, id: k, g: VORHTIER[k]() }; } return null; },
     ok: (v) => !!nutzDef(v.id) && !nutzWarum(v.id) && !!nutzPlatz(v.id, v.x, v.z, ...NUTZ[v.id].start), tu: (v) => { CMD.stall(Object.assign({ k: v.id }, nutzPlatz(v.id, v.x, v.z, ...NUTZ[v.id].start))); },
     weg: (e) => { if (nutzBau() && nutzBau().k === e.id) { CMD.buildStop(); buildGrid(); return true; } if (!nutzVon(e.id)) return false; CMD.nutzWeg(e.id); return true; }
   },
   land: {
     n: 'Neues Land urbar machen', tage: 1, fertig: 'Am neuen Land wird gearbeitet.', fest: true,
-    such: (d) => { if (!landOffen() || d < 60 || d > 300) return null; const n = landStand(); if (!n && (GARD.beds.length < 4 || cells.filter((c) => czFree(c, d)).length > 0.1 * cells.length || VORH.beet.such(d))) return null; return Object.assign({ g: n ? 'Das neue Land ist angefangen: ' + n + ' von ' + LANDZAHL + ' Abschnitten sind geschafft.' : 'Alle Beete sind voll, und im Garten ist kein Platz mehr für ein neues.' }, landPlatz()); },
+    such: (d) => { if (!landOffen() || d < jt(60, 's') || d > jt(300, 'a')) return null; const n = landStand(); if (!n && (GARD.beds.length < 4 || cells.filter((c) => czFree(c, d)).length > 0.1 * cells.length || VORH.beet.such(d))) return null; return Object.assign({ g: n ? 'Das neue Land ist angefangen: ' + n + ' von ' + LANDZAHL + ' Abschnitten sind geschafft.' : 'Alle Beete sind voll, und im Garten ist kein Platz mehr für ein neues.' }, landPlatz()); },
     ok: () => landOffen() && !GARD.build, tu: () => { CMD.land(); }, weg: () => false
   }
 });

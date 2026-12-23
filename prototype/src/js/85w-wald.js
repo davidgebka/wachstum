@@ -29,16 +29,16 @@ const waldPlaceStart = (k, von) => {
 };
 const waldDialog = () => {
   const ks = waldArten(), voll = waldListe().length >= WALDMAX, bild = artBilder(ks, (G, k) => G.add(waldModell(k)));
-  modal('<div class="kicker">Bäume & Natur</div><h2 id="dlgT">Bäume ohne Obst</h2><div class="note">Sie geben Schatten, Laub und Platz für Tiere. Du pflanzt einen jungen Baum, groß wird er erst über viele Jahre.' + (treePlantTime(today()) ? ' Jetzt ist Pflanzzeit.' : ' Am besten pflanzt man von Oktober bis April.') + '</div>' + (voll ? '<div class="note"><b>Mehr als ' + WALDMAX + ' passen nicht in den Garten.</b></div>' : '') + '<div class="dekoGrid">'
+  modal('<div class="kicker">Bäume & Natur</div><h2 id="dlgT">Bäume ohne Obst</h2><div class="note">Sie geben Schatten, Laub und Platz für Tiere. Du pflanzt einen jungen Baum, groß wird er erst über viele Jahre.' + (treePlantTime(today()) ? ' Jetzt ist Pflanzzeit.' : mj(' Am besten pflanzt man von Oktober bis April.')) + '</div>' + (voll ? '<div class="note"><b>Mehr als ' + WALDMAX + ' passen nicht in den Garten.</b></div>' : '') + '<div class="dekoGrid">'
     + ks.map((k) => '<div class="dekoCard artCard">' + (bild[k] ? '<img src="' + bild[k] + '" width="84" height="66" alt="">' : '') + '<div><b>' + esc(waldName(k)) + '</b><small>' + esc(((REG.wald || {})[k] || {}).t || WALD[k].t) + ' In 10 Jahren etwa ' + m1t(waldH(k, 10)) + ' m hoch.</small></div><button class="btn" data-wa="' + k + '"' + (voll ? ' disabled' : '') + '>Platz wählen</button></div>').join('') + '</div>',
   (el) => el.querySelectorAll('[data-wa]').forEach((q) => { q.onclick = () => { dlgClose = null; dlg.close(); waldPlaceStart(q.dataset.wa); }; }));
 };
 const waldZeile = (t, d) => { const g = waldGeo(t, d), a = st.year - t.y; return 'Etwa ' + m1t(g.H) + ' m hoch, ' + (a < 1 ? 'dieses Jahr gepflanzt' : a === 1 ? 'seit einem Jahr hier' : 'seit ' + a + ' Jahren hier'); };
 const waldInfo = (t) => {
-  const d = today(), W = WALD[t.k], a = st.year - t.y, jung = a < WALDFEST, brut = !jung && d >= 60 && d <= 273, hemm = W.hemmt ? BEDS.filter((b) => b.cells.some((c) => waldWurzel(t, c) > 0.1)).map((b) => b.id) : [], trink = BEDS.filter((b) => b.cells.some((c) => waldWurzel(t, c) > 0.15)).map((b) => b.id);
+  const d = today(), W = WALD[t.k], a = st.year - t.y, jung = a < WALDFEST, brut = !jung && d >= seas('heckeSchnittBis') && d < seas('heckeWildVon'), hemm = W.hemmt ? BEDS.filter((b) => b.cells.some((c) => waldWurzel(t, c) > 0.1)).map((b) => b.id) : [], trink = BEDS.filter((b) => b.cells.some((c) => waldWurzel(t, c) > 0.15)).map((b) => b.id);
   modal('<div class="kicker">Baum ohne Obst</div><h2 id="dlgT">' + esc(waldName(t.k)) + '</h2><div class="note">' + waldZeile(t, d) + '. ' + esc(((REG.wald || {})[t.k] || {}).t || W.t) + '</div>'
     + (hemm.length ? '<div class="note"><b>' + beetQs(hemm) + '</b>: Tomaten, Kartoffeln und Paprika bringen hier weniger.' + ok('schwach') + '</div>' : trink.length ? '<div class="note">Die Wurzeln reichen bis ' + beetQs(trink) + ' und trinken dort mit.</div>' : '')
-    + (jung ? '' : '<div class="note">Zum Umsetzen ist der Baum zu groß.' + (brut ? ' Fällen geht erst ab Oktober, bis dahin können Vögel in ihm brüten.' : '') + '</div>')
+    + (jung ? '' : '<div class="note">Zum Umsetzen ist der Baum zu groß.' + (brut ? mj(' Fällen geht erst ab Oktober, bis dahin können Vögel in ihm brüten.') : '') + '</div>')
     + '<div class="btnrow">' + (jung ? '<button class="btn" data-wx="um">Umsetzen</button>' : '') + '<button class="btn weg" data-wx="weg"' + (brut ? ' disabled' : '') + '>' + (jung ? 'Ausgraben' : 'Fällen') + '</button></div>',
   (el) => el.querySelectorAll('[data-wx]').forEach((q) => { q.onclick = () => { dlgClose = null; dlg.close(); if (q.dataset.wx === 'um') waldPlaceStart(t.k, t.id); else if (CMD.waldWeg(t.id)) { undoToast(waldName(t.k) + (jung ? ' ausgegraben' : ' gefällt')); renderPanel(); } }; }));
 };

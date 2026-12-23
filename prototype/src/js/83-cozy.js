@@ -351,12 +351,12 @@ $('#zeitAnst').onclick = () => tab('heute');
 const czTimeEl = $('#czTime'), czX = (d) => 6 + (d - 1) / 365 * 288;
 // Streifen nach den Jahreszeiten des Standorts; wird neu gezeichnet, wenn der Standort wechselt
 let czBandsFor = null;
-const czBands = () => { const S = SEAS(), B = [[1, S.winterEnde - 1, UIC.bandWinter, 'Winter'], [S.winterEnde, S.fruehlingEnde - 1, UIC.bandFruehling, 'Frühling'], [S.fruehlingEnde, S.sommerEnde - 1, UIC.bandSommer, 'Sommer'], [S.sommerEnde, S.herbstEnde - 1, UIC.bandHerbst, 'Herbst'], [S.herbstEnde, 366, UIC.bandWinter, '']]; czBandsFor = S;
+const czBands = () => { const S = SEAS(), B = jahrlos() ? regenBaender().map(([a, b, r]) => [a, b, r ? UIC.bandFruehling : UIC.bandSommer, b - a < 45 ? '' : r ? 'Regenzeit' : 'Trockenzeit']) : [[1, S.winterEnde - 1, UIC.bandWinter, 'Winter'], [S.winterEnde, S.fruehlingEnde - 1, UIC.bandFruehling, 'Frühling'], [S.fruehlingEnde, S.sommerEnde - 1, UIC.bandSommer, 'Sommer'], [S.sommerEnde, S.herbstEnde - 1, UIC.bandHerbst, 'Herbst'], [S.herbstEnde, 366, UIC.bandWinter, '']]; czBandsFor = S;
   return B.map(([a, b, col]) => '<rect x="' + czX(a).toFixed(1) + '" y="22" width="' + (czX(b) - czX(a) + 0.6).toFixed(1) + '" height="14" fill="' + col + '"/>').join('')
-    + B.slice(0, 4).map(([a, b, , t]) => '<text x="' + Math.max(20, czX((a + b) / 2)).toFixed(1) + '" y="16" text-anchor="middle" font-size="10" font-weight="800" fill="currentColor" opacity=".6">' + t + '</text>').join(''); };
+    + B.filter((q) => q[3]).map(([a, b, , t]) => '<text x="' + Math.max(20, czX((a + b) / 2)).toFixed(1) + '" y="16" text-anchor="middle" font-size="10" font-weight="800" fill="currentColor" opacity=".6">' + t + '</text>').join(''); };
 czTimeEl.innerHTML = '<svg id="czBar" viewBox="0 0 300 54" role="slider" aria-label="Jahreszeiten: Tag wählen" aria-valuemin="1" aria-valuemax="365" tabindex="0">'
   + '<g id="czBands">' + czBands() + '</g>'
-  + MON.map((t, i) => '<text x="' + czX(fromM(i + 0.5)).toFixed(1) + '" y="49" text-anchor="middle" font-size="8" font-weight="700" fill="currentColor" opacity=".45">' + t[0] + '</text>').join('')
+  + MON.map((_, i) => monG(MON, i)).map((t, i) => '<text x="' + czX(fromM(i + 0.5)).toFixed(1) + '" y="49" text-anchor="middle" font-size="8" font-weight="700" fill="currentColor" opacity=".45">' + t[0] + '</text>').join('')
   + '<rect x="6" y="22" width="288" height="14" rx="7" fill="none" stroke="currentColor" stroke-opacity=".15"/><g id="czMark"><circle r="10" cy="29" fill="' + UIC.weiss + '" stroke="' + UIC.akzent + '" stroke-width="3"/><circle r="3.5" cy="29" fill="' + UIC.akzent + '"/></g></svg>';
 const czTempoMark = () => document.querySelectorAll('.tempo button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.skip ? !!czSkip : !czSkip && +x.dataset.s === st.speed));
 // Zeit für einen Dialog anhalten (Samentüten, Gießfrage, Jahresbilanz): Ist man fertig, läuft sie im Tempo von vorher weiter.
