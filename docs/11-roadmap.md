@@ -7,7 +7,7 @@
 | | Etappe | Stand |
 |---|---|---|
 | **P** | Projekt aufräumen | ✅ 23.12. |
-| **U** | UI-Prüfung und Verbesserungen, dazu I6 und I7 | **läuft:** Bestandsaufnahme |
+| **U** | UI-Prüfung und Verbesserungen, dazu I6 und I7 | **läuft:** Befundliste fertig, David wählt aus |
 | **V** | [Kleine Ergänzungen](#etappe-v--kleine-ergänzungen) (I1–I5) | nach U, vor Island |
 | **F7.8** | Farben der Oberfläche abnehmen | wartet auf die neue Palette, die David getrennt entwirft |
 | **7** | Island (Gewächshaus, 2030) | nach V, erst auf Davids Go |
@@ -29,6 +29,16 @@
   - **Platzieren:** freie und gesperrte Flächen sind schattiert, Griffe zum Ändern der Größe sind sichtbar, überall gleich.
   - **Ton:** keine harten schwarzen Kästen, saubere Ränder und Zeilenumbrüche.
 - **U3 Befundliste** mit Bildern und Vorschlägen, nach Wirkung geordnet. **David wählt aus, bevor gebaut wird.**
+  - **Stand 23.12.:** U1 und U2 sind fertig (über 300 Bilder), 25 Befunde in fünf Paketen. Noch ist nichts ausgewählt oder gebaut:
+
+  | Paket | Befunde |
+  |---|---|
+  | **1 Nichts verdeckt etwas** | 1.1 Meldung liegt nach einer Karte über Titel und „×“ eines Menüs · 1.2 Willkommenskarte, Tutorial und Figur-Hinweis zugleich beim ersten Besuch einer Region · 1.3 Tutorial erklärt das Wetter, während es ausgeblendet ist · 1.4 Meldungen am Rechner über den Zeitknöpfen · 1.5 Bericht quer oben abgeschnitten · 1.6 Sprechblase am Rand auf ein Wort je Zeile gequetscht, Beetschilder unter Schnellknöpfen |
+  | **2 Planen am Handy** | 2.1 quer liegen Ansichten, Zeitstreifen, Würfel und Legende übereinander · 2.2 hoch nur 179 von 1073 px sichtbar, Beetplan abgeschnitten · 2.3 Tempo unter „Zeit“ nicht zu sehen · 2.4 Aufgaben als rote Liste statt als Karten · 2.5 Beettitel ohne Grund, zwei Wege zurück |
+  | **3 Gleiches sieht gleich aus** | 3.1 Rot heißt Hauptknopf, Löschen und Warnung zugleich · 3.2 erster Listeneintrag wirkt immer ausgewählt · 3.3 vier Formen für „ausgewählt“ · 3.4 „Gesperrt“ sieht aus wie ein Knopf · 3.5 Platzwahl nur bei Tieren mit Vorschlag, Lichterkette ohne klare Punkte · 3.6 zwei Kamerabedienungen, drei „×“ |
+  | **4 Ein Name, ein Ort** | 4.1 „Beet I“ und „Gemüsebeet“ für dasselbe Beet, japanische und italienische Namen ohne Deutsch · 4.2 Stufenwahl springt bei „Zuschauen“ (Rechner, quer), Menüknopf fehlt dort · 4.3 Text „Oben rechts“ stimmt am Handy nicht · 4.4 am Rechner Datum und Pause doppelt, Reiter „Zeit“ fast leer |
+  | **5 Kleine Korrekturen** | 5.1 Schalter der Stromkarte in Japan abgeschnitten · 5.2 „Choose File“ beim Export · 5.3 Fruchtfolge und Säleiste abgeschnitten · 5.4 Tippflächen unter 44 px quer und beim Abhaken, „gross“, nicht mehr erreichbares Fenster „Mehr im Garten“ |
+
 - **Dazu, eingeplant am 23.12.:**
   - **I6** **Kurzer Einstieg je Region:** drei Schritte zu dem, was hier anders ist (Wasserknappheit, Regenzeit und Schnee)
   - **I7** **Bild im Tagebuch**, wenn die Figur etwas gebaut hat
