@@ -112,7 +112,7 @@ const plSchritt1 = (c, P, d) => {
   h += '<div class="seg" role="group" aria-label="Wie viel wählen">' + PLWIE.map(([k, n]) => '<button data-act="plWie" data-w="' + k + '" aria-pressed="' + (P.wie === k) + '">' + n + '</button>').join('') + '</div><div class="note">Antippen oder darüberwischen.</div><div><div class="kicker">' + beetN(b) + ' · Reihe ' + (c.j + 1) + ' · Platz ' + (c.i + 1) + '</div><h2>' + name + '</h2><div class="stage">' + stageText(c, d) + '</div></div>';
   h += '<div class="btnrow"><button class="btn ghost" data-act="close">' + (st.close ? 'Zurück zum Beet' : 'Nahansicht') + '</button><button class="btn ghost" data-act="jadd">Ernte eintragen</button></div>';
   h += plStand(c, P, d) + plWerte(c, P, d) + plVorher(c, P, d);
-  h += plKarte(P, 'plan', 'Eingeplant', c.plan.length ? '' : 'noch nichts', c.plan.length ? planSVG(c, d) + '<div class="plist">' + plGeplant(c, d) + '</div>' + (p ? abstRow(c, i) : '') : '');
+  h += plKarte(P, 'plan', 'Eingeplant', c.plan.length ? '' : 'noch nichts', c.plan.length ? planSVG(c, d) + '<div class="plist">' + plGeplant(c, d) + '</div>' + (p ? abstRow(c, i) + herkRow(c, i) : '') : '');
   if (undoStack.length) h += '<div class="btnrow"><button class="btn ghost" data-act="undo">Rückgängig</button></div>';
   return h + harvestCard(b.cells, beetQ(b.id)) + plFuss('<button class="btn" data-act="plGeh" data-s="2">Weiter: Was soll hier passieren?</button>');
 };
@@ -136,7 +136,9 @@ const plSchritt2 = (c, P, d) => {
 
 // ---------- Schritt 3: Wann ----------
 const plTag = (P, c, d) => { const t = plTermin(c, P.x, d, P.ab, P.ks); if (!t) return null; if (P.a == null) P.a = t.t; P.a = Math.max(t.a, Math.min(t.e, P.a)); return t; };
-const plOpt = (P) => Object.assign({}, plSorte(P.x), P.ed && !SPC[P.x] ? { ab: P.ed } : {});
+const plOpt = (P) => Object.assign({}, plSorte(P.x), P.ed && !SPC[P.x] ? { ab: P.ed } : {}, plHk(P) ? { hk: plHk(P) } : {});
+// gewählte Herkunft, sonst wie beim Pflanzen; Samen nur, wenn bis zum Termin noch Zeit für die Fensterbank ist
+const plHk = (P) => { const w = P.x && P.x !== '.' && P.a != null ? herkWahl(P.x, P.a, today()) : null; return P.hk && w && herkArten(P.x).includes(P.hk) && (P.hk !== 's' || P.a - PRE[P.x] >= today()) ? P.hk : w; };
 // Vorschlag für danach: erst die übliche Folge, sonst die beste Kultur anderer Familie, die noch reif wird
 const plDanach = (c, x, ph, d) => {
   if (x === '.' || isPerennial(x)) return null; const ab = endOf(ph) + 1, fest = (PLAN[x] || []).slice(1).map((p) => p.k).filter((k) => k && k !== x);
@@ -173,6 +175,7 @@ const plSchritt3 = (c, P, d) => {
   h += '<div class="seg" role="group" aria-label="Termin wählen">' + k('h', d, d === tod() ? 'Heute' : fmt(d)) + (x === '.' || t.u === d ? '' : k('u', t.u, 'Übliche Zeit')) + (t.f > d && t.f !== t.u ? k('f', t.f, 'Wenn frei') : '') + '</div>';
   h += '<label class="plDat">Datum <input type="date" id="plDatum" min="' + plIso(t.a) + '" max="' + plIso(t.e) + '" value="' + plIso(P.a) + '"></label>';
   if (VAR[x]) h += plKarte(P, 'sorte', 'Sorte', '', '<select class="vsel" data-act="plV" aria-label="Sorte">' + plSorten(x, st.vpick[x]) + '</select>' + (varOf(x, plSorte(x).v) ? '<span class="note">' + varOf(x, plSorte(x).v).note + '</span>' : ''));
+  if (x !== '.' && herkArten(x).length) h += plKarte(P, 'herk', 'Herkunft', HERK[plHk(P)].n, herkSeg(x, plHk(P), (q) => 'data-act="plHerk" data-h="' + q + '"', (q) => q === 's' && !herkSaat(c, x, d)) + '<div class="note">' + HERK[plHk(P)].t + ' <button class="mini" data-act="herkInfo" data-k="' + x + '">Vergleichen</button></div>');
   if (x !== '.' && !SPC[x]) h += plKarte(P, 'abst', 'Abstand', '', '<div class="seg abst" role="group" aria-label="Pflanzabstand">' + [['weit', 'weit'], ['', 'normal'], ['eng', 'eng']].map(([v, n]) => '<button data-act="plAbst" data-v="' + v + '" aria-pressed="' + ((P.ed || '') === v) + '">' + n + '</button>').join('') + '</div>' + (P.ed ? '<div class="note">' + ABST[P.ed].t + '.</div>' : ''));
   const ph = x === '.' ? null : mkPhase(x, P.a, plOpt(P)), n = ph && !perl ? plDanach(c, x, ph, d) : null;
   return h + plFuss('<button class="btn" data-act="plGo">Einplanen</button>' + (n ? '<button class="btn ghost" data-act="plGo" data-n="1">Einplanen und Nachkultur wählen</button>' : ''), n);
@@ -224,7 +227,7 @@ ACT.plGeh = (el) => { const P = plS(); P.s = +el.dataset.s; P.info = null; if (P
 ACT.plWie = (el) => { const P = plS(); P.wie = el.dataset.w; P.ks = plFeld(cells[st.sel], P.wie); P.a = null; refresh(true); };
 ACT.plCell = (el) => { const P = plS(), k = +el.dataset.k; st.sel = k; P.ks = plFeld(cells[k], P.wie); P.a = null; refresh(true); };
 ACT.plArt = (el) => { const P = plS(); P.art = el.dataset.w; P.a = null; P.info = null; refresh(true); };
-ACT.plX = (el) => { const P = plS(); P.x = el.dataset.ch; P.a = null; refresh(true); };
+ACT.plX = (el) => { const P = plS(); P.x = el.dataset.ch; P.a = null; P.hk = null; refresh(true); };
 ACT.plAlle = () => { const P = plS(); P.alle = !P.alle; refresh(true); };
 ACT.plInfo = (el) => { const P = plS(); P.info = P.info === el.dataset.i ? null : el.dataset.i; refresh(true); };
 ACT.plA = (el) => { plS().a = +el.dataset.a; refresh(true); };

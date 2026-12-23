@@ -1,15 +1,24 @@
 {
  "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
- "version": "0.51",
+ "version": "0.52",
  "datum": "2026-12-23",
  "neu": [
-  "Permakultur-Beete: Hügelbeet, Kräuterspirale und Schlüssellochbeet, auf freiem Platz oder auf einem leeren Beet. Du findest sie unter „Beete & Boden“.",
-  "Der Hügel wärmt und düngt in den ersten Jahren, sackt zusammen und wird nach sechs Jahren ein normales Beet.",
-  "Neu im Beet: Zuckermais. Zusammen mit Stangenbohnen und Kürbis werden daraus die drei Schwestern.",
-  "Jauche aus Brennnesseln oder Beinwell ansetzen, eine Totholzhecke aufschichten und im Zonenplan sehen, was nah an der Tür liegen sollte.",
-  "Behoben: Hecken aus Japan und Ligurien wurden nach dem Laden zur Wildhecke."
+  "Samen, Jungpflanze oder veredelt: Bei Tomaten, Kohlrabi, Gurken und allen anderen Kulturen mit Vorkultur wählst du, woher die Pflanze kommt.",
+  "Samen brauchen Wochen auf der Fensterbank. Eine gekaufte Jungpflanze kommt sofort ins Beet, ist aber weicher.",
+  "Veredelte Tomaten, Paprika, Auberginen, Gurken und Melonen tragen mehr und vertragen müden Boden, brauchen aber mehr Kompost und Wasser."
  ],
  "frueher": [
+  {
+   "version": "0.51",
+   "datum": "2026-12-23",
+   "neu": [
+    "Permakultur-Beete: Hügelbeet, Kräuterspirale und Schlüssellochbeet, auf freiem Platz oder auf einem leeren Beet. Du findest sie unter „Beete & Boden“.",
+    "Der Hügel wärmt und düngt in den ersten Jahren, sackt zusammen und wird nach sechs Jahren ein normales Beet.",
+    "Neu im Beet: Zuckermais. Zusammen mit Stangenbohnen und Kürbis werden daraus die drei Schwestern.",
+    "Jauche aus Brennnesseln oder Beinwell ansetzen, eine Totholzhecke aufschichten und im Zonenplan sehen, was nah an der Tür liegen sollte.",
+    "Behoben: Hecken aus Japan und Ligurien wurden nach dem Laden zur Wildhecke."
+   ]
+  },
   {
    "version": "0.50",
    "datum": "2026-12-23",
@@ -509,7 +518,6 @@
   }
  ],
  "geplant": [
-  "Neue Regionen, eine nach der anderen: Island mit Erdwärme-Gewächshaus, New York, Levante, Kenia, Kerala, Xochimilco (Chinampas) und Aotearoa (Māra Kai).",
-  "Samen, Jungpflanzen oder veredelte Pflanzen kaufen."
+  "Neue Regionen, eine nach der anderen: Island mit Erdwärme-Gewächshaus, New York, Levante, Kenia, Kerala, Xochimilco (Chinampas) und Aotearoa (Māra Kai)."
  ]
 }

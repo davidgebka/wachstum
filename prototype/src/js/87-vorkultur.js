@@ -5,7 +5,7 @@ const perCell = () => 1;
 const preGroups = () => {
   const g = {};
   cells.forEach((c) => c.plan.forEach((p) => {
-    if (!PRE[p.k] || isPerennial(p.k)) return; const s = p.a - PRE[p.k]; if (s < 1) return;
+    if (!preOf(p)) return; const s = p.a - PRE[p.k]; if (s < 1) return;
     const id = p.k + '|' + s + '|' + (p.v || ''); (g[id] = g[id] || { k: p.k, s, a: p.a, n: 0, nm: p.n }).n += perCell(p.k);
   }));
   return Object.values(g).map((o) => Object.assign(o, { n: Math.max(1, Math.ceil(o.n - 0.01)) })).sort((x, y) => x.s - y.s);
@@ -40,7 +40,7 @@ const shopList = () => {
   const g = {};
   cells.forEach((c) => c.plan.forEach((p) => {
     if (isPerennial(p.k) && !/nächstes/.test(p.n) && p.a <= 1) return; // Erdbeeren stehen schon
-    const id = p.k + (p.v || ''); (g[id] = g[id] || { k: p.k, nm: p.n.split(',')[0], f: 0, n: 0, a: p.a }).f++; g[id].n += perCell(p.k); g[id].a = Math.min(g[id].a, p.a);
+    const id = p.k + (p.v || '') + (p.hk || ''); (g[id] = g[id] || { k: p.k, hk: p.hk, nm: p.n.split(',')[0], f: 0, n: 0, a: p.a }).f++; g[id].n += perCell(p.k); g[id].a = Math.min(g[id].a, p.a);
   }));
   return Object.values(g).map((o) => {
     const n = Math.max(1, Math.ceil(o.n - 0.01)), m = (o.f * CELL).toFixed(1).replace('.', ',');
@@ -51,9 +51,11 @@ const shopList = () => {
     else if (isPerennial(o.k)) { what = 'Kräuter im Topf'; qty = n + (n === 1 ? ' Topf' : ' Töpfe'); }
     else if (SOWN[o.k] && o.k !== 'G') { what = 'Saatgut, Direktsaat'; qty = m + ' m Reihe'; }
     else if (o.k === 'G') { what = 'Saatgut, breitwürfig'; qty = (o.f * CELL * CELL).toFixed(1).replace('.', ',') + ' m²'; }
+    else if (o.hk === 'j' || o.hk === 'v') { what = o.hk === 'v' ? 'Veredelte Pflanzen' : 'Jungpflanzen'; qty = n + (n === 1 ? ' Pflanze' : ' Pflanzen'); }
+    else if (o.hk === 's') { what = 'Samen für die Fensterbank'; qty = Math.ceil(n * 1.3) + ' Korn'; }
     else if (PRE[o.k]) { what = 'Samen für die Fensterbank oder Jungpflanzen'; qty = Math.ceil(n * 1.3) + ' Korn oder ' + n + (n === 1 ? ' Pflanze' : ' Pflanzen'); }
     else { what = 'Jungpflanzen'; qty = n + (n === 1 ? ' Pflanze' : ' Pflanzen'); }
-    return { k: o.k, nm: o.nm, what, qty, by: PRE[o.k] && o.k !== 'P' && o.a - PRE[o.k] >= 1 ? o.a - PRE[o.k] : o.a };
+    return { k: o.k, nm: o.nm, what, qty, by: preOf(o) && o.k !== 'P' && o.a - PRE[o.k] >= 1 ? o.a - PRE[o.k] : o.a };
   }).sort((x, y) => x.by - y.by);
 };
 const shopCSV = () => '﻿' + [['Kultur', 'Was', 'Menge', 'Gebraucht ab']].concat(shopList().map((r) => [r.nm, r.what, r.qty, fmt(r.by)])).map((r) => r.map(csvQ).join(';')).join('\r\n');

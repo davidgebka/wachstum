@@ -353,7 +353,7 @@ const ACT = {
   net: () => CMD.net(cells[st.sel].b.n),
   reset: (el) => {
     if (!el || !el.dataset.sure) { wurfDialog(); return; }
-    GARD = WURF || G0(); WURF = null; ACTS = []; TACTS = []; st.tsel = null; CARRY = {}; HIST = {}; JOUR = []; autoWater = true; Object.assign(st, { day: TODAY, year: Y0, seen: TODAY, seenY: Y0, pl: null, gedit: false, brush: null, hedgehog: false, yrs: {}, goals: {}, seeds: {}, reiser: {}, pick: [], done: {}, vpick: {}, rotNext: null, heap0: null, rcp: {}, rec: {}, gloss: {}, t0: null });
+    GARD = WURF || G0(); WURF = null; ACTS = []; TACTS = []; st.tsel = null; CARRY = {}; HIST = {}; JOUR = []; autoWater = true; Object.assign(st, { day: TODAY, year: Y0, seen: TODAY, seenY: Y0, pl: null, gedit: false, brush: null, hedgehog: false, yrs: {}, goals: {}, seeds: {}, reiser: {}, pick: [], done: {}, vpick: {}, hpick: {}, rotNext: null, heap0: null, rcp: {}, rec: {}, gloss: {}, t0: null });
     undoStack.length = 0; applyGarden(true);
   }
 };

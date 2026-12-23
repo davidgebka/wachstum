@@ -153,9 +153,9 @@ const fixOverlap = (pl) => { pl.sort((x, y) => x.a - y.a); for (let i = 0; i + 1
 // bepflanzt ist. n, w: Bedarf an Stickstoff und Wasser, y: Ertrag je Feld, kr: Schneckenfraß (dichter Bestand hält feucht). Größenordnung, plausibel.
 // Große Pflanzen mit eigenem Platzbedarf (SPC, 40-simulation.js) haben keinen Abstand: eine Pflanze füllt ihr Feld.
 const ABST = { eng: { n: 1.15, w: 1.08, y: 1.12, kr: 1.15, t: 'mehr Ertrag, wenn Kompost, Wasser und Schneckenschutz mithalten' }, weit: { n: 0.85, w: 0.93, y: 0.86, kr: 0.87, t: 'weniger Ertrag, dafür genügsam und luftig' } };
-const abOf = (p, f) => (p.ab && ABST[p.ab] ? ABST[p.ab][f] : 1);
-const packPlan = (pl) => pl.map((p) => (p.y ? [p.k, p.a, p.stop != null ? p.stop : null, p.v || null, p.ab || null, p.y, p.ug || 0] : p.ab ? [p.k, p.a, p.stop != null ? p.stop : null, p.v || null, p.ab] : p.v ? [p.k, p.a, p.stop != null ? p.stop : null, p.v] : p.stop != null ? [p.k, p.a, p.stop] : [p.k, p.a]));
-const unpackPlan = (a) => fixOverlap((a || []).map(([k, d, stop, v, ab, y, ug]) => mkPhase(k, d, stop != null || v || ab || y ? Object.assign({ stop: stop != null ? stop : undefined, v: v || undefined }, ABST[ab] ? { ab } : {}, y ? { y, ug: ug || 0 } : {}) : null)).filter(Boolean));
+const abOf = (p, f) => (p.ab && ABST[p.ab] ? ABST[p.ab][f] : 1) * herkOf(p, f === 'n' ? 'n2' : f); // Abstand und Herkunft (28k)
+const packPlan = (pl) => pl.map((p) => (p.hk ? [p.k, p.a, p.stop != null ? p.stop : null, p.v || null, p.ab || null, p.y || null, p.ug || 0, p.hk] : p.y ? [p.k, p.a, p.stop != null ? p.stop : null, p.v || null, p.ab || null, p.y, p.ug || 0] : p.ab ? [p.k, p.a, p.stop != null ? p.stop : null, p.v || null, p.ab] : p.v ? [p.k, p.a, p.stop != null ? p.stop : null, p.v] : p.stop != null ? [p.k, p.a, p.stop] : [p.k, p.a]));
+const unpackPlan = (a) => fixOverlap((a || []).map(([k, d, stop, v, ab, y, ug, hk]) => mkPhase(k, d, stop != null || v || ab || y || hk ? Object.assign({ stop: stop != null ? stop : undefined, v: v || undefined }, ABST[ab] ? { ab } : {}, y ? { y, ug: ug || 0 } : {}, HERK[hk] ? { hk } : {}) : null)).filter(Boolean));
 // Entwicklungstag: welcher Tag im Normaljahr dem Stand der Pflanze entspricht (für Bild und Stadium)
 const devDay = (p, d) => { const t = CROP[p.k]; if (!t || p.m0 == null || p.m === Math.min(366, t.m + (p.sh || 0))) return d - (p.sh || 0); if (d < p.m) return t.a + (d - p.a) * (t.m - t.a) / Math.max(1, p.m - p.a); return t.m + (d - p.m); };
 const endOf = (p) => (p.stop != null ? p.stop : p.e);

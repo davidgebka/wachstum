@@ -131,7 +131,7 @@ const sanGard = () => {
     ['wc', 'n0', 'minr'].forEach((k) => { if (b[k] != null) o[k] = fin(b[k], 0.01, 100, undefined); });
     if (b.roof) o.roof = true; if (b.collar) o.collar = true; if (b.twigs) o.twigs = true; if (b.net) o.net = true; if (b.schutz) o.schutz = true; { const rk = sanRank(b.rank); if (rk) o.rank = rk; const hu = sanHuelle(b.huelle); if (hu) o.huelle = hu; const fo = sanForm(b.form); if (fo) o.form = fo; }
     if (Array.isArray(b.rows) && b.rows.length && b.rows.every((r) => typeof r === 'string' && r.length)) o.rows = b.rows.slice(0, 24).map((r) => r.slice(0, 24));
-    if (Array.isArray(b.cells)) { o.nx = Math.round(fin(b.nx, 1, 24, 4)); o.nz = Math.round(fin(b.nz, 1, 24, 4)); o.cells = b.cells.slice(0, o.nx * o.nz).map((c) => (Array.isArray(c) ? [typeof c[0] === 'string' ? c[0].slice(0, 1) : '.', c[1] ? 1 : 0, Array.isArray(c[2]) ? c[2].filter((p) => Array.isArray(p) && CROP[p[0]] && Number.isFinite(+p[1])).map((p) => { const s2 = p[2] != null && Number.isFinite(+p[2]) ? +p[2] : null, v = varOf(p[0], p[3]) ? p[3] : null; if (Number.isFinite(p[5]) || (typeof p[4] === 'string' && Object.hasOwn(ABST, p[4]))) return [p[0], +p[1], s2, v, Object.hasOwn(ABST, p[4]) ? p[4] : null].concat(Number.isFinite(p[5]) ? [Math.round(fin(p[5], 2000, 2200, Y0)), Math.round(fin(p[6], 0, 2, 0))] : []); return v ? [p[0], +p[1], s2, v] : s2 != null ? [p[0], +p[1], s2] : [p[0], +p[1]]; }) : [], Array.isArray(c[3]) ? c[3].map((v) => (v == null ? null : fin(v, 1, 366, null))) : 0] : ['.', 0, [], 0])); }
+    if (Array.isArray(b.cells)) { o.nx = Math.round(fin(b.nx, 1, 24, 4)); o.nz = Math.round(fin(b.nz, 1, 24, 4)); o.cells = b.cells.slice(0, o.nx * o.nz).map((c) => (Array.isArray(c) ? [typeof c[0] === 'string' ? c[0].slice(0, 1) : '.', c[1] ? 1 : 0, Array.isArray(c[2]) ? c[2].filter((p) => Array.isArray(p) && CROP[p[0]] && Number.isFinite(+p[1])).map((p) => { const s2 = p[2] != null && Number.isFinite(+p[2]) ? +p[2] : null, v = varOf(p[0], p[3]) ? p[3] : null; if (sanHerk(p[0], p[7])) return [p[0], +p[1], s2, v, Object.hasOwn(ABST, p[4]) ? p[4] : null, null, 0, p[7]]; if (Number.isFinite(p[5]) || (typeof p[4] === 'string' && Object.hasOwn(ABST, p[4]))) return [p[0], +p[1], s2, v, Object.hasOwn(ABST, p[4]) ? p[4] : null].concat(Number.isFinite(p[5]) ? [Math.round(fin(p[5], 2000, 2200, Y0)), Math.round(fin(p[6], 0, 2, 0))] : []); return v ? [p[0], +p[1], s2, v] : s2 != null ? [p[0], +p[1], s2] : [p[0], +p[1]]; }) : [], Array.isArray(c[3]) ? c[3].map((v) => (v == null ? null : fin(v, 1, 366, null))) : 0] : ['.', 0, [], 0])); }
     if (!o.rows && !o.cells) { o.nx = 4; o.nz = 3; o.cells = []; }
     return o;
   });
@@ -193,7 +193,8 @@ const genTasks = () => {
     if (!isPerennial(p.k)) add({ a: p.a - 4, e: p.a + 3, b: b.n, c: p.k, t: nm + ' ' + (VERB[p.k] || (SOWN[p.k] ? 'säen' : 'pflanzen')) });
     (TT[p.k] || []).forEach(([a0, o0, a1, o1, t, x]) => add(Object.assign({ a: anc[a0] + o0, e: Math.min(endOf(p), anc[a1] + o1), b: b.n, c: p.k, t }, x || {})));
     if (!NOHARV[p.k]) { const [h0, h1] = p.hw || [p.m, p.e]; add({ a: h0, e: Math.min(h1, endOf(p)), b: b.n, c: p.k, h: 1, t: HARV[p.k] || nm + ' ernten' }); }
-    if (PRE[p.k] && !isPerennial(p.k) && p.a - PRE[p.k] >= 1) { // Vorkultur im Haus
+    if (p.hk === 'j' || p.hk === 'v') add({ a: p.a - 5, e: p.a - 1, b: -1, c: p.k, pre: 1, t: nm + ' in der Gärtnerei holen und ein paar Tage abhärten' });
+    if (preOf(p) && p.a - PRE[p.k] >= 1) { // Vorkultur im Haus
       const s = p.a - PRE[p.k];
       add({ a: s - 3, e: s + 3, b: -1, c: p.k, pre: 1, t: p.k === 'P' ? 'Pflanzkartoffeln hell und kühl vorkeimen' : nm + ' auf der Fensterbank säen' });
       if (PIK[p.k]) add({ a: s + 14, e: s + 21, b: -1, c: p.k, pre: 1, t: nm + '-Sämlinge pikieren' });

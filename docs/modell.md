@@ -98,6 +98,13 @@ Ein Beet kann eine Form haben (`form` im Beet). Daraus bekommt jedes Feld Höhe,
 - **Totholzhecke:** steht sofort 1,10 m hoch und sackt 14 cm im Jahr (geschätzt). Äste nachlegen geht von Oktober bis Februar. Igel, Vögel und Marienkäfer nutzen sie sofort.
 - **Zonen:** Der Plan zeigt den Abstand zur Tür (bis 4 m, bis 8 m, weiter). Er rät nur und ändert keinen Ertrag (Überlieferung).
 
+### Samen, Jungpflanze oder veredelt (`28k-herkunft.js`)
+Kulturen mit Vorkultur merken sich, woher die Pflanze kommt (`hk`). Ohne Angabe, also in alten Spielständen, rechnen sie wie früher. Geld gibt es im Spiel nicht; der Preis steht nur im Vergleich.
+
+- **Samen:** brauchen die Tage der Vorkultur auf der Fensterbank, danach Pikieren und Abhärten. Ertrag wie bisher.
+- **Jungpflanze:** kommt sofort ins Beet, ohne Fensterbank. Aus dem Gewächshaus ist sie Sonne und Wind nicht gewöhnt (belegt). Im Spiel kostet das 4 % Ertrag, und Schnecken schaden 15 % mehr (geschätzt).
+- **Veredelt** (Tomate, Paprika, Aubergine, Gurke, Melone): 12 % mehr Ertrag, 60 % der Fruchtfolge-Einbuße fallen weg, dafür 12 % mehr Nährstoffe und 5 % mehr Wasser. Eine Auswertung von 159 Arbeiten zu Tomaten fand im Mittel 37 % mehr Ertrag, in 65 % der Fälle aber keinen gesicherten Unterschied. Deshalb rechnet das Spiel vorsichtig; die Zahlen sind geschätzt.
+
 ## 3. Wetter
 
 - Neun Orte in Süddeutschland und Umgebung rechnen mit einer eigenen Jahreskurve, alle anderen mit Monatswerten 1991–2020 (`39-klima.js`, geprüft gegen `tests/klima-mittel.json`).
@@ -262,6 +269,11 @@ Im Winter (NABU, Stunde der Wintervögel, Ergebnistabelle mit 102 440 Gärten, J
 - Drei Schwestern: https://mdpi.com/2077-0472/15/16/1737, https://pmc.ncbi.nlm.nih.gov/articles/PMC7881131, https://www.frontiersin.org/journals/agronomy/articles/10.3389/fagro.2023.1115490/full
 - Jauche: https://www.greencity.de/wp-content/uploads/02_Pflanzenjauchen.pdf, https://www.verbraucherzentrale.nrw/node/13643
 - Totholz: https://www.nabu.de/aktiv-werden/naturnah-gaertnern/gartenelemente/kraterbeet/aus-totholz-wird-neues-leben, https://utopia.de/ratgeber/benjeshecke-richtig-anlegen-und-schichten_197276/
+
+**Samen, Jungpflanze oder veredelt**
+- Vergleich: https://utopia.de/ratgeber/gute-ernte-gemuese-selbst-saeen-oder-jungpflanzen-kaufen-was-ist-was-besser_808558/, https://www.oekotest.de/freizeit-technik/tomaten-fuer-den-garten-aussaeen-oder-jungpflanzen-kaufen-was-ist-besser_601021_1.html
+- Abhärten: https://kleingarten-bund.de/wp-content/uploads/2026/03/2604_gartentipp.pdf, https://www.gartenjournal.net/tomaten-rausstellen
+- Veredeln: Grieneisen u. a. (2018), https://link.springer.com/article/10.1007/s13593-018-0507-5; https://toom.de/selbermachen/garten-freizeit/pflanzen/gemuese-anbauen/veredeltes-gemuese/; Veredelungsstelle über der Erde: https://www.plantura.garden/gemuese/gurken/gurken-veredeln
 
 **Gartenbau allgemein**
 - Krug, Liebig, Stützel (2002): *Gemüseproduktion*. Heistinger, Arche Noah (2010): *Handbuch Bio-Gemüse*. Meier (2018): *BBCH-Monografie*, JKI.

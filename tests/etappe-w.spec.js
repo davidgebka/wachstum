@@ -96,3 +96,21 @@ test('I12 Im Bild: Spirale aussuchen, Platz bestätigen, fertig bauen, wieder ab
   expect(await page.evaluate(() => window.__api.tx((o) => o.BEDS.some((b) => b.form)))).toBe(false);
   await page.evaluate(() => window.__api.tx((o) => o.zonenDialog())); await expect(page.locator('.zonPlan')).toBeVisible();
 });
+
+test('I13 Herkunft: Samen brauchen Zeit auf der Fensterbank, gekauft geht sofort, veredelt trägt mehr und braucht mehr; der Stand übersteht das Laden', async () => {
+  const s = rechner({}), r = await s.evaluate(() => window.__api.tx((o) => {
+    const st = window.__st, b = o.BEDS[0], c = b.cells[0], C = (...a) => window.__api.cmd(...a), out = {}; b.cells.forEach((q) => { q.plan = []; });
+    const mess = (hk) => { c.plan = o.unpackPlan([['T', 140, null, null, null, null, 0, hk]]); o.neuRechnen(); return { yf: c.yf[0], pre: o.preOf(c.plan[0]) }; };
+    ['', 's', 'j', 'v'].forEach((h) => { out[h || 'ohne'] = mess(h); }); out.arten = ['T', 'K', 'M', 'P'].map((k) => o.herkArten(k).join(''));
+    c.plan = []; st.day = 140; C('plant', c.k, 'T', 'now'); const p = () => c.plan.find((q) => q.k === 'T'); out.neu = [p().hk, p().a]; out.saat = C('herkunft', c.k, c.plan.indexOf(p()), 's'); C('herkunft', c.k, c.plan.indexOf(p()), 'v'); out.ver = p().hk; out.falsch = C('herkunft', c.k, c.plan.indexOf(p()), 'x');
+    st.day = 60; out.wahl = [o.herkWahl('K', 120, 60), o.herkWahl('K', 70, 60), o.herkWahl('T', 140, 60)]; window.__api.save(); return out; }));
+  expect(r.s.yf).toBe(r.ohne.yf); expect(r.j.yf).toBeLessThan(r.s.yf); expect(r.v.yf).toBeGreaterThan(r.s.yf); expect([r.s.pre, r.j.pre, r.v.pre]).toEqual([56, 0, 0]); expect(r.arten).toEqual(['sjv', 'sj', '', '']);
+  expect(r.neu).toEqual(['j', 140]); expect(r.saat === false || r.saat >= 196).toBe(true); expect(r.ver).toBe('v'); expect(r.falsch).toBe(false); expect(r.wahl).toEqual(['s', 'j', 'v']);
+  expect(await s.neuLaden().evaluate(() => window.__api.tx((o) => o.BEDS[0].cells[0].plan.find((q) => q.k === 'T').hk))).toBe('v');
+});
+
+test('I13 Im Bild: Tomate pflanzen, im Beet auf veredelt stellen, Vergleich öffnen', async ({ page }) => {
+  await open(page); await page.evaluate(() => { window.__st.day = 140; window.__api.focusBed(0); window.__api.tx((o) => { const c = o.BEDS[0].cells[0]; c.plan = []; window.__st.sel = c.k; window.__api.cmd('plant', c.k, 'T', 'now'); }); });
+  await page.locator('[data-act="herk"][data-h="v"]').click(); await expect(page.locator('[data-act="herk"][data-h="v"]')).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('[data-act="herkInfo"]').click(); await expect(page.locator('.hkT')).toBeVisible();
+});

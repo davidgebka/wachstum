@@ -223,7 +223,7 @@ const czSeeds = (c, d) => {
   const p = phaseOf(c, d), fut = c.plan.filter((q) => q.a > d), fd = Math.floor(d);
   let h = '';
   if (fut.length) h += '<div class="czPlan">' + fut.map((q) => '<span>' + nmK(q.k) + ' ab ' + fmt(q.a) + '<button data-act="czUn" data-i="' + c.plan.indexOf(q) + '" aria-label="' + nmK(q.k) + ' streichen">×</button></span>').join('') + '</div>';
-  if (p && !czPick) { const r = abstRow(c, c.plan.indexOf(p), true); if (r) h += '<div class="czAbst"><span>Abstand im Beet</span>' + r + '</div>'; }
+  if (p && !czPick) { const r = abstRow(c, c.plan.indexOf(p), true); if (r) h += '<div class="czAbst"><span>Abstand im Beet</span>' + r + '</div>'; const k = herkRow(c, c.plan.indexOf(p), true); if (k) h += '<div class="czAbst"><span>Herkunft</span><div>' + k + '</div></div>'; }
   if (!czPick) return h + '<div class="czRow"><button class="czBig" data-act="czPick">' + (p ? 'Was danach?' : 'Säen und pflanzen') + '</button>' + (p && !isPerennial(p.k) ? '<button class="btn ghost" data-act="czClear">Abräumen</button>' : '') + '</div>';
   // die Tüten liegen unten im Garten (seedSheet), das Feld bleibt dabei im Bild
   return h + '<div class="note czSeedHint">Die Samentüten liegen unten im Garten.</div>';

@@ -62,16 +62,16 @@ const CMD = {
   // Tomate ausgeizen
   cut(k) { const c = cells[k]; [0, 1, 2].forEach((q) => { if (c.look.mask[q] > 0) c.cut[q] = today(); }); cutVer++; refresh(true); scheduleThumbs(); save(); goal('geiz'); },
   // Feld neu belegen (ab heute oder ganze Saison)
-  plant(k, x, mode) { const c = cells[k], m = mode || edMode(), pl = c && newPlanFor(c, x, m, today()); if (!pl) return false; pushUndo(); setPlan(c, pl, x, m); afterPlan(); goal('plan'); return true; },
+  plant(k, x, mode) { const c = cells[k], m = mode || edMode(), pl = c && newPlanFor(c, x, m, today()); if (!pl) return false; pushUndo(); herkSetz(pl, c.plan, today()); setPlan(c, pl, x, m); afterPlan(); goal('plan'); return true; },
   // Folgekultur anhängen
-  follow(k, x) { const c = cells[k], pl = c && followFor(c, x, today()); if (!pl) return false; pushUndo(); c.plan = pl; c.ch = mainK(c); afterPlan(); goal('folge'); return true; },
-  shift(k, i, dl) { const c = cells[k], p = c.plan[i]; if (!p || isPerennial(p.k)) return; pushUndo(); c.plan[i] = mkPhase(p.k, p.a + dl, { n: p.n, v: p.v, ab: p.ab, stop: p.stop != null ? p.stop + dl : undefined }); fixOverlap(c.plan); afterPlan(); },
+  follow(k, x) { const c = cells[k], pl = c && followFor(c, x, today()); if (!pl) return false; pushUndo(); c.plan = herkSetz(pl, c.plan, today()); c.ch = mainK(c); afterPlan(); goal('folge'); return true; },
+  shift(k, i, dl) { const c = cells[k], p = c.plan[i]; if (!p || isPerennial(p.k)) return; pushUndo(); c.plan[i] = mkPhase(p.k, p.a + dl, { n: p.n, v: p.v, ab: p.ab, hk: p.hk, stop: p.stop != null ? p.stop + dl : undefined }); fixOverlap(c.plan); afterPlan(); },
   // laufende Pflanzung abräumen, geplante streichen
   unplant(k, i) { const c = cells[k], p = c.plan[i], d = today(); if (!p || endOf(p) <= d) return; pushUndo(); if (p.a <= d) c.plan[i] = Object.assign({}, p, { stop: d }); else c.plan.splice(i, 1); c.ch = mainK(c); afterPlan(); },
   // Planen (82c-planen.js): Kultur x ab Tag a auf mehreren Feldern, ein Schritt zum Zurücknehmen
   planen(ks, x, a, o) {
     const L = ks.map((k) => cells[k]).filter(Boolean).map((c) => [c, planAb(c, x, a, o)]); if (!L.length || a < today() || L.some((e) => !e[1])) return 0;
-    pushUndo(); L.forEach(([c, pl]) => { setPlan(c, pl, x, a <= today() ? undefined : 'spaeter'); }); afterPlan(); goal('plan'); if (L.length > 1) goal('pinsel'); return L.length;
+    pushUndo(); L.forEach(([c, pl]) => { herkSetz(pl, c.plan, today()); setPlan(c, pl, x, a <= today() ? undefined : 'spaeter'); }); afterPlan(); goal('plan'); if (L.length > 1) goal('pinsel'); return L.length;
   },
   // Eingriffe an mehreren Tagen eintragen
   termine(t, bedId, tage) { const L = tage.filter((d) => d >= today() && d <= 365 && !hasAct(t, bedId, d)); if (!L.length) return 0; pushUndo(); L.forEach((d) => ACTS.push(Object.assign({ t, b: bedId, d, y: st.year }, t === 'water' ? { mm: 10 } : {}))); resim(); return L.length; },
@@ -80,9 +80,9 @@ const CMD = {
     const c = cells[k], p = c && c.plan[i]; if (!p || SPC[p.k] || (ab && !ABST[ab])) return; pushUndo();
     (all ? c.b.cells : [c]).forEach((q) => q.plan.forEach((x) => { if (x.k !== p.k || (all && Math.abs(x.a - p.a) > 14)) return; if (!all && x !== p) return; if (ab) x.ab = ab; else delete x.ab; })); afterPlan(!!all);
   },
-  variety(k, i, v) { const c = cells[k], p = c.plan[i]; if (!p || (v && !st.seeds[p.k])) return; pushUndo(); c.plan[i] = mkPhase(p.k, p.a, { v, ab: p.ab, stop: p.stop != null ? p.stop : undefined }); if (v) st.vpick[p.k] = v; else delete st.vpick[p.k]; fixOverlap(c.plan); afterPlan(); },
+  variety(k, i, v) { const c = cells[k], p = c.plan[i]; if (!p || (v && !st.seeds[p.k])) return; pushUndo(); c.plan[i] = mkPhase(p.k, p.a, { v, ab: p.ab, hk: p.hk, stop: p.stop != null ? p.stop : undefined }); if (v) st.vpick[p.k] = v; else delete st.vpick[p.k]; fixOverlap(c.plan); afterPlan(); },
   // Klettersorte für alle jungen oder geplanten Pflanzungen einer Kultur im Beet (85r-ranken.js)
-  sorteBeet(bedN, k, v) { const d = today(); if (v && !varOf(k, v)) return; pushUndo(); BEDS[bedN].cells.forEach((c) => { c.plan.forEach((p, i) => { if (p.k === k && p.a > d - 21 && endOf(p) > d) c.plan[i] = mkPhase(k, p.a, { v: v || undefined, ab: p.ab, stop: p.stop != null ? p.stop : undefined }); }); fixOverlap(c.plan); }); afterPlan(true); },
+  sorteBeet(bedN, k, v) { const d = today(); if (v && !varOf(k, v)) return; pushUndo(); BEDS[bedN].cells.forEach((c) => { c.plan.forEach((p, i) => { if (p.k === k && p.a > d - 21 && endOf(p) > d) c.plan[i] = mkPhase(k, p.a, { v: v || undefined, ab: p.ab, hk: p.hk, stop: p.stop != null ? p.stop : undefined }); }); fixOverlap(c.plan); }); afterPlan(true); },
   // Obstbäume: Schnitt, Ausdünnen, Gießen, Vlies, Wellpappe, Fallobst, Laub, Mumien, Monilia, Reiser, Veredeln (o: g Astgruppe, k Art, v Sorte)
   tact(t, tr, o) {
     const d = today(); o = Object.assign({}, o || {}); ['g', 'k', 'v'].forEach((q) => { if (o[q] == null || o[q] === '') delete o[q]; }); if (o.g != null) o.g = +o.g;

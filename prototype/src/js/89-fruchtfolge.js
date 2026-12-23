@@ -9,7 +9,7 @@ const famZ = (fams) => { let z = -1; fams.forEach((f) => { if (FAMZ[f] != null) 
 const fixedBed = (b) => b.cells.filter((c) => c.plan.some((p) => isPerennial(p.k))).length >= b.cells.length / 2;
 // Belegung eines Beets auf ein anderes übertragen (bei anderer Größe nach Lage im Beet)
 const srcCell = (src, dst, c) => src.cells[Math.min(src.nz - 1, Math.floor(c.j * src.nz / dst.nz)) * src.nx + Math.min(src.nx - 1, Math.floor(c.i * src.nx / dst.nx))];
-const copyPlan = (pl) => fixOverlap(pl.map((p) => mkPhase(p.k, p.a, Object.assign({}, p.n !== CROP[p.k].n && !/nächstes/.test(p.n) ? { n: p.n } : {}, p.stop != null ? { stop: p.stop } : {}, p.v ? { v: p.v } : {}, p.ab ? { ab: p.ab } : {}))).filter(Boolean));
+const copyPlan = (pl) => fixOverlap(pl.map((p) => mkPhase(p.k, p.a, Object.assign({}, p.n !== CROP[p.k].n && !/nächstes/.test(p.n) ? { n: p.n } : {}, p.stop != null ? { stop: p.stop } : {}, p.v ? { v: p.v } : {}, p.ab ? { ab: p.ab } : {}, p.hk ? { hk: p.hk } : {}))).filter(Boolean));
 // Plan für das Zieljahr: Familien je Feld aus HIST, im Plan-für-nächstes-Jahr-Modus zählt das laufende Jahr als Vorjahr
 const rotPlan = (next) => {
   const y = next ? st.year + 1 : st.year, beds = BEDS.filter((b) => !fixedBed(b)), lay = {};
