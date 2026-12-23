@@ -373,7 +373,7 @@ const cozyEnter = () => {
 };
 const cozyLeave = () => { layoutBars(); scheduleThumbs(120); };
 $('#czL').onclick = () => cozyRot(-1); $('#czR').onclick = () => cozyRot(1);
-$('#czHome').onclick = () => goGarden();
+$('#czHome').onclick = () => goGarden(true);
 document.querySelectorAll('#modeSeg button').forEach((b) => { b.onclick = () => setStufe(b.dataset.m); });
 const updModeSeg = () => { const sf = stufeOf(); document.body.classList.toggle('watch', sf === 'watch'); document.querySelectorAll('#modeSeg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === sf)); };
 // ---------- Charakter-Editor ----------

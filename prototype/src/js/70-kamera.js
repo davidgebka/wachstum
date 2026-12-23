@@ -4,14 +4,18 @@ const vp = { w: 1, h: 1, t: 0, b: 0 };
 const hEff = () => Math.max(120, vp.h - 0.6 * (vp.t + vp.b));
 const fitBed = (b) => Math.min(vp.w / (b.w + 0.9), hEff() / (b.d + 1.1));
 const fitGarden = () => Math.min(vp.w / (LAWN.w + 0.8), hEff() / (LAWN.d + 0.7));
-// Startansicht: Beete und Schuppen füllen das Bild, der freie Rasen darf über den Rand laufen (höchstens doppelt so nah wie der ganze Garten).
+// Startansicht: am Rechner das ganze Grundstück; auf kleinen Bildschirmen füllen Beete und Schuppen das Bild, und der freie Rasen darf über den Rand laufen
+// (höchstens doppelt so nah wie der ganze Garten). Der Hausknopf zeigt überall das ganze Grundstück (ganz).
 // Gerechnet wird in Bildrichtung: u nach rechts, v nach oben, für die Blickrichtung (az, el).
-const homeView = (az, el) => {
+const breit = () => window.innerWidth >= 900 && window.innerHeight > 500;
+const homeView = (az, el, ganz) => {
   const a = (az != null ? az : st.az) * Math.PI / 180, e = Math.max(12, Math.min(89, el != null ? el : st.el)) * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a), se = Math.sin(e), ce = Math.cos(e);
   const uv = (x, y, z) => [-ca * x - sa * z, y * ce + (ca * z - sa * x) * se];
-  const P = BEDS.flatMap((b) => [-1, 1].flatMap((i) => [-1, 1].flatMap((j) => [uv(b.x + i * b.w / 2, 0, b.z + j * b.d / 2), uv(b.x + i * b.w / 2, 1, b.z + j * b.d / 2)]))).concat([uv(SHED.x, 0, SHED.z), uv(SHED.x, SHED.top, SHED.z)]);
+  if (ganz == null) ganz = breit();
+  const E = ganz ? [-1, 1].flatMap((i) => [-1, 1].map((j) => uv(LAWN.x + i * LAWN.w / 2, 0, LAWN.z + j * LAWN.d / 2))) : [];
+  const P = E.concat(BEDS.flatMap((b) => [-1, 1].flatMap((i) => [-1, 1].flatMap((j) => [uv(b.x + i * b.w / 2, 0, b.z + j * b.d / 2), uv(b.x + i * b.w / 2, 1, b.z + j * b.d / 2)]))).concat([uv(SHED.x, 0, SHED.z), uv(SHED.x, SHED.top, SHED.z)]));
   const us = P.map((p) => p[0]), vs = P.map((p) => p[1]), u0 = Math.min(...us), u1 = Math.max(...us), v0 = Math.min(...vs), v1 = Math.max(...vs);
-  const f = fitGarden(), ppm = Math.max(f, Math.min(f * 2, vp.w / (u1 - u0 + 2.2), hEff() / (v1 - v0 + 2.2)));
+  const f = fitGarden(), r = ganz ? 0.6 : 2.2, p = Math.min(vp.w / (u1 - u0 + r), hEff() / (v1 - v0 + r)), ppm = ganz ? p : Math.max(f, Math.min(f * 2, p));
   const u = (u0 + u1) / 2, w = ((v0 + v1) / 2 - 0.3 * ce) / se; return { tx: -ca * u - sa * w, tz: -sa * u + ca * w, ppm };
 };
 const fitPPM = () => (st.lvl === 'garden' ? homeView().ppm : fitBed(BEDS[st.bed]));
@@ -26,7 +30,7 @@ const applyCam = () => {
 };
 let anim = null;
 // Zoom: im Cozy-Modus nur zwischen Garten und Beet
-const zoomClamp = (p) => (isCozy() ? Math.max(fitGarden() * 0.85, Math.min(fitBed(BEDS[st.bed]) * 1.45, p)) : Math.max(40, Math.min(2600, p)));
+const zoomClamp = (p) => (isCozy() ? Math.max(Math.min(fitGarden(), homeView(st.az, st.el, true).ppm) * 0.85, Math.min(fitBed(BEDS[st.bed]) * 1.45, p)) : Math.max(40, Math.min(2600, p)));
 const animTo = (to, dur) => { const from = { az: st.az, el: st.el, ppm: curPPM(), tx: st.tx, ty: st.ty, tz: st.tz }; anim = { from, to: Object.assign({}, from, to), t0: performance.now(), dur: matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : (dur || 420) }; };
 const near = (v, step, off) => Math.round((v - off) / step) * step + off;
 const snapNow = () => {
@@ -50,11 +54,11 @@ const focusBed = (n, k) => {
   if (changed) { drawWheel(); updWheel(); scheduleThumbs(); }
   refresh(true);
 };
-const goGarden = () => {
+const goGarden = (ganz) => {
   st.tsel = null;
   if (st.roots) setMode('roots', false);
   st.lvl = 'garden'; setClose(false);
-  { const el = st.el > 75 ? st.el : 30; animTo(Object.assign({ ty: 0.3, el }, homeView(st.az, el)), 650); }
+  { const el = st.el > 75 ? st.el : 30; animTo(Object.assign({ ty: 0.3, el }, homeView(st.az, el, ganz === true ? true : null)), 650); }
   drawWheel(); updWheel(); scheduleThumbs(); refresh(true);
 };
 const focusCell = (k) => {

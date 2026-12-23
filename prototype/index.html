@@ -324,7 +324,6 @@ h3{margin:4px 0 0;font-size:14px;font-weight:800}
 .rel em{font-style:normal;font-weight:800;white-space:nowrap}
 .note{font-size:13px;color:var(--mute)}
 .bedRow{display:flex;flex-direction:column;gap:4px;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:10px 12px;min-height:44px}
-.bedRow:hover{background:var(--soft)}
 .bedRow b{font-size:15px;font-weight:800}
 .bedRow .crops{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.5px;font-weight:600;color:var(--mute)}
 .bedRow .crops i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px}
@@ -646,7 +645,6 @@ body.watch #czNav2{right:calc(var(--pw) + 12px)}
 .bauBtn small{display:block;font-size:12px;font-weight:600;color:var(--mute)}
 .bookGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .bookCard{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--panel);text-align:left;min-height:60px}
-.bookCard:hover{background:var(--soft)}
 .bookCard b{font-size:13.5px;font-weight:800}.bookCard span{font-size:11.5px;color:var(--mute);font-weight:600}
 .bookCard em{font-style:normal;font-size:11px;font-weight:800;color:var(--ok)}
 .sysRow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;min-height:44px;border-radius:12px;background:var(--soft);font-size:13.5px;font-weight:700}
@@ -691,6 +689,17 @@ body:not(.imGarten) #weltBtn,body.guiding #weltBtn{display:none}body.imGarten #t
 /* Runde Knöpfe im Garten: alle in einer Form */
 #schnell button{border-radius:27px}
 input[type=range]{accent-color:var(--ok)}
+/* Rechner: Knöpfe antworten auf die Maus, Fenster nutzen den Platz */
+@media (hover:hover){
+ button:not(:disabled):not(.gesperrt):not(.czGo):hover,.chip:hover,.bookCard:hover,.bedRow:hover{background-image:linear-gradient(color-mix(in srgb,currentColor 9%,transparent) 0 0)}
+}
+@media (min-width:900px) and (min-height:560px){
+ dialog#dlg:has(.tourPick>button:nth-of-type(4),.pondKinds,.dekoGrid,.plan,table){max-width:min(820px,calc(100vw - 48px))}
+ #dlg .tourPick:has(>button:nth-of-type(4)){display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+ #dlg .dekoGrid:has(.artCard){grid-template-columns:repeat(2,minmax(0,1fr))}
+ dialog#dlg.wide{max-width:min(960px,calc(100vw - 48px))}
+ dialog#dlg.wide:has(.wkMap){max-width:min(1200px,calc(100vw - 48px),calc((100vh - 230px)*2))}.wkMap{max-height:none}
+}
 </style>
 </head>
 <body>
@@ -13883,14 +13892,18 @@ const vp = { w: 1, h: 1, t: 0, b: 0 };
 const hEff = () => Math.max(120, vp.h - 0.6 * (vp.t + vp.b));
 const fitBed = (b) => Math.min(vp.w / (b.w + 0.9), hEff() / (b.d + 1.1));
 const fitGarden = () => Math.min(vp.w / (LAWN.w + 0.8), hEff() / (LAWN.d + 0.7));
-// Startansicht: Beete und Schuppen füllen das Bild, der freie Rasen darf über den Rand laufen (höchstens doppelt so nah wie der ganze Garten).
+// Startansicht: am Rechner das ganze Grundstück; auf kleinen Bildschirmen füllen Beete und Schuppen das Bild, und der freie Rasen darf über den Rand laufen
+// (höchstens doppelt so nah wie der ganze Garten). Der Hausknopf zeigt überall das ganze Grundstück (ganz).
 // Gerechnet wird in Bildrichtung: u nach rechts, v nach oben, für die Blickrichtung (az, el).
-const homeView = (az, el) => {
+const breit = () => window.innerWidth >= 900 && window.innerHeight > 500;
+const homeView = (az, el, ganz) => {
   const a = (az != null ? az : st.az) * Math.PI / 180, e = Math.max(12, Math.min(89, el != null ? el : st.el)) * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a), se = Math.sin(e), ce = Math.cos(e);
   const uv = (x, y, z) => [-ca * x - sa * z, y * ce + (ca * z - sa * x) * se];
-  const P = BEDS.flatMap((b) => [-1, 1].flatMap((i) => [-1, 1].flatMap((j) => [uv(b.x + i * b.w / 2, 0, b.z + j * b.d / 2), uv(b.x + i * b.w / 2, 1, b.z + j * b.d / 2)]))).concat([uv(SHED.x, 0, SHED.z), uv(SHED.x, SHED.top, SHED.z)]);
+  if (ganz == null) ganz = breit();
+  const E = ganz ? [-1, 1].flatMap((i) => [-1, 1].map((j) => uv(LAWN.x + i * LAWN.w / 2, 0, LAWN.z + j * LAWN.d / 2))) : [];
+  const P = E.concat(BEDS.flatMap((b) => [-1, 1].flatMap((i) => [-1, 1].flatMap((j) => [uv(b.x + i * b.w / 2, 0, b.z + j * b.d / 2), uv(b.x + i * b.w / 2, 1, b.z + j * b.d / 2)]))).concat([uv(SHED.x, 0, SHED.z), uv(SHED.x, SHED.top, SHED.z)]));
   const us = P.map((p) => p[0]), vs = P.map((p) => p[1]), u0 = Math.min(...us), u1 = Math.max(...us), v0 = Math.min(...vs), v1 = Math.max(...vs);
-  const f = fitGarden(), ppm = Math.max(f, Math.min(f * 2, vp.w / (u1 - u0 + 2.2), hEff() / (v1 - v0 + 2.2)));
+  const f = fitGarden(), r = ganz ? 0.6 : 2.2, p = Math.min(vp.w / (u1 - u0 + r), hEff() / (v1 - v0 + r)), ppm = ganz ? p : Math.max(f, Math.min(f * 2, p));
   const u = (u0 + u1) / 2, w = ((v0 + v1) / 2 - 0.3 * ce) / se; return { tx: -ca * u - sa * w, tz: -sa * u + ca * w, ppm };
 };
 const fitPPM = () => (st.lvl === 'garden' ? homeView().ppm : fitBed(BEDS[st.bed]));
@@ -13905,7 +13918,7 @@ const applyCam = () => {
 };
 let anim = null;
 // Zoom: im Cozy-Modus nur zwischen Garten und Beet
-const zoomClamp = (p) => (isCozy() ? Math.max(fitGarden() * 0.85, Math.min(fitBed(BEDS[st.bed]) * 1.45, p)) : Math.max(40, Math.min(2600, p)));
+const zoomClamp = (p) => (isCozy() ? Math.max(Math.min(fitGarden(), homeView(st.az, st.el, true).ppm) * 0.85, Math.min(fitBed(BEDS[st.bed]) * 1.45, p)) : Math.max(40, Math.min(2600, p)));
 const animTo = (to, dur) => { const from = { az: st.az, el: st.el, ppm: curPPM(), tx: st.tx, ty: st.ty, tz: st.tz }; anim = { from, to: Object.assign({}, from, to), t0: performance.now(), dur: matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : (dur || 420) }; };
 const near = (v, step, off) => Math.round((v - off) / step) * step + off;
 const snapNow = () => {
@@ -13929,11 +13942,11 @@ const focusBed = (n, k) => {
   if (changed) { drawWheel(); updWheel(); scheduleThumbs(); }
   refresh(true);
 };
-const goGarden = () => {
+const goGarden = (ganz) => {
   st.tsel = null;
   if (st.roots) setMode('roots', false);
   st.lvl = 'garden'; setClose(false);
-  { const el = st.el > 75 ? st.el : 30; animTo(Object.assign({ ty: 0.3, el }, homeView(st.az, el)), 650); }
+  { const el = st.el > 75 ? st.el : 30; animTo(Object.assign({ ty: 0.3, el }, homeView(st.az, el, ganz === true ? true : null)), 650); }
   drawWheel(); updWheel(); scheduleThumbs(); refresh(true);
 };
 const focusCell = (k) => {
@@ -15788,7 +15801,7 @@ const cozyEnter = () => {
 };
 const cozyLeave = () => { layoutBars(); scheduleThumbs(120); };
 $('#czL').onclick = () => cozyRot(-1); $('#czR').onclick = () => cozyRot(1);
-$('#czHome').onclick = () => goGarden();
+$('#czHome').onclick = () => goGarden(true);
 document.querySelectorAll('#modeSeg button').forEach((b) => { b.onclick = () => setStufe(b.dataset.m); });
 const updModeSeg = () => { const sf = stufeOf(); document.body.classList.toggle('watch', sf === 'watch'); document.querySelectorAll('#modeSeg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === sf)); };
 // ---------- Charakter-Editor ----------
@@ -20883,7 +20896,7 @@ const klangTick = (t) => {
 // Eine Regel für alle Bedienelemente: Maus kurz ruhen lassen, mit der Tastatur ansteuern oder auf dem Handy lange drücken.
 // Text: data-tip, sonst title, sonst aria-label; steht dasselbe schon sichtbar auf dem Knopf, bleibt der Hinweis weg.
 // Der Hinweis ist ein Popover, liegt also auch über offenen Fenstern. tipAuf(el, html, true) bleibt bis zum nächsten Tipp stehen („?“ an Aufgaben).
-const hinwEl = $('#tipp');
+const hinwEl = $('#tipp'), MAUS = matchMedia('(hover:hover) and (pointer:fine)');
 const TIPMS = 450, TIPLANG = 550;
 let tipT = 0, tipBei = null, tipFest = '', tipZuletzt = '', tipLangBis = 0;
 const tipZu = () => { clearTimeout(tipT); tipBei = null; tipFest = ''; if (hinwEl.matches(':popover-open')) hinwEl.hidePopover(); };
@@ -20898,7 +20911,8 @@ const tipNorm = (s) => (s || '').replace(/\s+/g, ' ').trim().toLowerCase();
 const tipZiel = (t) => (t && t.closest ? t.closest('button,[role=button],[role=slider],[data-tip],[title],input[aria-label]') : null);
 const tipText = (el) => {
   if (el.title) { if (!el.dataset.tip) el.dataset.tip = el.title; if (!el.getAttribute('aria-label') && !el.innerText.trim()) el.setAttribute('aria-label', el.title); el.removeAttribute('title'); } // sonst zeigt der Browser seinen eigenen dazu
-  const t = el.dataset.tip || el.getAttribute('aria-label') || ''; return t && !tipNorm(el.innerText).includes(tipNorm(t)) ? t : '';
+  const t = el.dataset.tip || el.getAttribute('aria-label') || '', neu = t && !tipNorm(el.innerText).includes(tipNorm(t)) ? t : '', k = el.dataset.taste;
+  return k && MAUS.matches ? (neu || t || el.innerText.trim()).replace(/\.$/, '') + ' (Taste ' + k + ')' : neu;
 };
 const tipPlan = (el, ms) => { clearTimeout(tipT); const t = tipText(el); if (t) tipT = setTimeout(() => { if (el.isConnected) tipAuf(el, esc(tipText(el))); }, ms); };
 document.addEventListener('pointerover', (e) => { if (e.pointerType !== 'mouse' || tipFest) return; const el = tipZiel(e.target); if (el === tipBei && el) return; tipZu(); if (el && !e.buttons) tipPlan(el, TIPMS); });
@@ -21101,6 +21115,48 @@ const MOWH = 0.55; // ab dieser mittleren Höhe schlägt die Figur das Mähen vo
 const mowCard = () => (isCozy() && MEAD.mesh && !FIG.mow && meadowAvg() > MOWH && (!kraut() || (st.day > KRAUT.bluete[1] && st.day < 300)) ? '<div class="czCard mow"><span class="czIco">' + mowIco + '</span><p>' + WTXT().hoch + '<small>' + WTXT().wahl + '</small></p><button class="czGo" data-act="czMow">' + WTXT().kurz + '</button></div>' : '');
 const mowIco = '<svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path d="M4 26c2-6 3-12 3-16M9 26c1-5 3-9 6-12M14 26c0-4 1-8 1-13M19 26c1-5 3-8 6-10M24 26c0-3 1-6 3-8" stroke="' + UIC.iconGras + '" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="15" cy="12" r="2.4" fill="' + UIC.iconBluete + '"/><circle cx="25" cy="15" r="2" fill="' + UIC.iconWeiss + '"/></svg>';
 ACT.czMow = () => { if (startMow()) renderPanel(); };
+// ---------- Maus und Tastatur am Rechner (Etappe U, Paket 6) ----------
+// Die Maus zeigt im Garten, was sich anklicken lässt: Handzeiger, und nach kurzem Ruhen der Name.
+// Der Name kommt aus derselben Regel wie der Klick (hitAt), damit beide nie auseinanderlaufen.
+const mausName = (h) => {
+  if (h.k === 'obj') { const f = objDef(h.ref.k); return f ? f.t : ''; }
+  if (h.k === 'figur') return chrNow().name;
+  if (h.k === 'baum') { const t = treeById(h.ref); return t ? treeName(t) : ''; }
+  if (h.k === 'tier') return '';
+  const c = h.ref; if (st.lvl === 'garden') return ''; // das Beetschild steht schon da
+  if (c.b.n !== st.bed) return c.b.name;
+  const p = phaseOf(c, st.day); return p ? nmK(p.k) : '';
+};
+let mausT = 0, mausXY = null;
+const mausSchau = () => {
+  mausT = 0; if (!mausXY || ptrs.size || treePlace || st.gedit || st.brush || dlg.open) { canvas.style.cursor = ''; return; }
+  const [x, y, cx, cy] = mausXY, h = hitAt(x, y), dh = !h && st.lvl === 'garden' ? dekoPickAt(x, y) : null;
+  canvas.style.cursor = h || dh ? 'pointer' : '';
+  const n = h ? mausName(h) : dh ? (objDef(dh.k) || {}).t || '' : ''; if (!n) return;
+  clearTimeout(tipT); tipT = setTimeout(() => tipAuf({ getBoundingClientRect: () => ({ left: cx, top: cy - 6, bottom: cy + 18, width: 1 }) }, esc(n)), TIPMS);
+};
+canvas.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; mausXY = [e.offsetX, e.offsetY, e.clientX, e.clientY]; if (!tipFest) tipZu(); if (!mausT) mausT = setTimeout(mausSchau, 90); });
+canvas.addEventListener('pointerleave', () => { mausXY = null; if (!tipFest) tipZu(); });
+// Tasten: Leertaste hält die Zeit an, Pfeile drehen, + und − zoomen, 1 bis 4 wählen die Stufe. Sie drücken die sichtbaren Knöpfe,
+// damit Sperren des Tutorials auch hier gelten. In Feldern, Reglern und Fenstern gehören die Tasten dem Element.
+let perTab = false, tempoVor = '0.05';
+document.addEventListener('pointerdown', () => { perTab = false; }, true);
+const tastZoom = (f) => { anim = null; folgePause(); animTo({ ppm: zoomClamp(curPPM() * f) }, 180); setTimeout(autoLevel, 220); };
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Tab') perTab = true;
+  const t = e.target; if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || dlg.open || tourI >= 0 || treePlace || (t.closest && t.closest('input,select,textarea,[contenteditable],[role=slider],[role=gridcell]'))) return;
+  const druck = (s) => { const b = document.querySelector(s); if (b) b.click(); };
+  if (e.key === ' ') {
+    if (perTab && t.closest && t.closest('button,summary,a,[role=button],[tabindex]')) return; // mit Tab angesteuert: die Leertaste drückt den Knopf
+    if (st.watch) return; if (st.speed > 0) { tempoVor = st.speed === 1 ? '1' : '0.05'; druck('.tempo [data-s="0"]'); } else druck('.tempo [data-s="' + tempoVor + '"]');
+  } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { if (t.closest && t.closest('[role=tab]')) return; druck(e.key === 'ArrowLeft' ? '#czL' : '#czR'); }
+  else if (e.key === '+' || e.key === '=') tastZoom(1.25);
+  else if (e.key === '-') tastZoom(0.8);
+  else if (/^[1-4]$/.test(e.key)) document.querySelectorAll('#modeSeg button')[+e.key - 1].click();
+  else return;
+  e.preventDefault();
+});
+[['#czL', '←'], ['#czR', '→'], ['.tempo [data-s="0"]', 'Leertaste'], ...[1, 2, 3, 4].map((n) => ['#modeSeg button:nth-child(' + n + ')', n])].forEach(([s, k]) => { $(s).dataset.taste = k; });
 // ---------- Grasschnitt: wohin mit dem Schnittgut? ----------
 // Nach dem Mähen fällt Schnittgut an, je nach Höhe der Wiese: grob 0,8 l je m² bei hoher Wiese, kaum etwas bei kurzem Rasen.
 // Vier Wege, alle im Modell: auf den Kompost (Rohmaterial für die Rotte, 40-simulation.js heapSim), als dünne Mulchschicht

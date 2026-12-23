@@ -2,7 +2,7 @@
 // Eine Regel für alle Bedienelemente: Maus kurz ruhen lassen, mit der Tastatur ansteuern oder auf dem Handy lange drücken.
 // Text: data-tip, sonst title, sonst aria-label; steht dasselbe schon sichtbar auf dem Knopf, bleibt der Hinweis weg.
 // Der Hinweis ist ein Popover, liegt also auch über offenen Fenstern. tipAuf(el, html, true) bleibt bis zum nächsten Tipp stehen („?“ an Aufgaben).
-const hinwEl = $('#tipp');
+const hinwEl = $('#tipp'), MAUS = matchMedia('(hover:hover) and (pointer:fine)');
 const TIPMS = 450, TIPLANG = 550;
 let tipT = 0, tipBei = null, tipFest = '', tipZuletzt = '', tipLangBis = 0;
 const tipZu = () => { clearTimeout(tipT); tipBei = null; tipFest = ''; if (hinwEl.matches(':popover-open')) hinwEl.hidePopover(); };
@@ -17,7 +17,8 @@ const tipNorm = (s) => (s || '').replace(/\s+/g, ' ').trim().toLowerCase();
 const tipZiel = (t) => (t && t.closest ? t.closest('button,[role=button],[role=slider],[data-tip],[title],input[aria-label]') : null);
 const tipText = (el) => {
   if (el.title) { if (!el.dataset.tip) el.dataset.tip = el.title; if (!el.getAttribute('aria-label') && !el.innerText.trim()) el.setAttribute('aria-label', el.title); el.removeAttribute('title'); } // sonst zeigt der Browser seinen eigenen dazu
-  const t = el.dataset.tip || el.getAttribute('aria-label') || ''; return t && !tipNorm(el.innerText).includes(tipNorm(t)) ? t : '';
+  const t = el.dataset.tip || el.getAttribute('aria-label') || '', neu = t && !tipNorm(el.innerText).includes(tipNorm(t)) ? t : '', k = el.dataset.taste;
+  return k && MAUS.matches ? (neu || t || el.innerText.trim()).replace(/\.$/, '') + ' (Taste ' + k + ')' : neu;
 };
 const tipPlan = (el, ms) => { clearTimeout(tipT); const t = tipText(el); if (t) tipT = setTimeout(() => { if (el.isConnected) tipAuf(el, esc(tipText(el))); }, ms); };
 document.addEventListener('pointerover', (e) => { if (e.pointerType !== 'mouse' || tipFest) return; const el = tipZiel(e.target); if (el === tipBei && el) return; tipZu(); if (el && !e.buttons) tipPlan(el, TIPMS); });

@@ -124,3 +124,17 @@ test('Antippen im Garten drückt keinen Knopf in dem Menü, das sich darunter ö
   await page.touchscreen.tap(200, 200); await expect.poll(() => page.evaluate(() => window.__klick)).toBe(1); // ein neuer Tipp auf den Knopf wirkt
   await c.close();
 });
+
+test('Rechner: die Maus zeigt, was man anklicken kann; Leertaste, Pfeile, + und 1 bis 4 bedienen das Spiel, nicht aber in Eingabefeldern', async ({ page }) => {
+  const errors = await open(page); await page.evaluate(() => window.__api.uiMode('cozy')); await page.evaluate(() => document.querySelector('#czHome').click()); await page.waitForTimeout(900);
+  const [x, y] = await page.evaluate(() => window.__api.tx((o) => { const r = document.querySelector('#gl').getBoundingClientRect(); for (let y = r.top + 90; y < r.bottom - 90; y += 8) for (let x = r.left + 20; x < r.right - 20; x += 8) { const h = document.elementFromPoint(x, y) === document.querySelector('#gl') && o.hitAt(x - r.left, y - r.top); if (h && h.k === 'obj' && h.ref.k === 'shed') return [x, y]; } return [0, 0]; }));
+  expect(x).toBeGreaterThan(0); await page.mouse.move(x - 2, y); await page.mouse.move(x, y);
+  await expect(page.locator('#gl')).toHaveCSS('cursor', 'pointer'); await expect(page.locator('#tipp')).toContainText('Schuppen');
+  const wert = (f) => page.evaluate((g) => window.__st[g], f);
+  await page.keyboard.press(' '); expect(await wert('speed')).toBe(0.05); await page.keyboard.press(' '); expect(await wert('speed')).toBe(0);
+  const az = await wert('az'); await page.keyboard.press('ArrowRight'); await expect.poll(async () => Math.round(await wert('az') - az)).toBe(90);
+  const p = await wert('ppm'); await page.keyboard.press('+'); await expect.poll(() => wert('ppm')).toBeGreaterThan(p * 1.1);
+  await page.keyboard.press('4'); expect(await page.evaluate(() => window.__api.stufe())).toBe('plan');
+  await page.evaluate(() => window.__api.open('bauen')); await page.fill('#bauSuch', 'Bank 3'); expect(await page.evaluate(() => window.__api.stufe())).toBe('plan');
+  expect(errors).toEqual([]);
+});
