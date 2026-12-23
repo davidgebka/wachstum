@@ -1,4 +1,8 @@
-# Regionen-Recherche
+# Regionen
+
+**Neue Region bauen:** [ABLAUF.md](ABLAUF.md) (Ablauf, Fragerunde, Selbstabnahme). **Was gilt:** [REGELWERK.md](REGELWERK.md).
+
+## Recherche
 
 Rohdossiers für die Regionspakete ([Roadmap](../11-roadmap.md), „Neue Regionen“). Erstellt am 17. Dezember 2026 von einem Recherche-Agenten mit Websuche, nach den Aufträgen mit fester Gliederung. Exportiert als Text aus Google Docs: Tabellen stehen als eine Zelle je Zeile, eine neue Zeile der Tabelle beginnt ohne Tabulator.
 
