@@ -9,8 +9,7 @@
 > - **✅ Etappe F – Fundament & Sammlung (22.12.)**, siehe eigener Abschnitt unten (**E20–E25**). F0 und F0b sind erledigt, F1 (`v0.31`), F2 (`v0.32`), F3 (`v0.33`) F4 (`v0.34` bis `v0.36`), F5 (`v0.37`) und F6 (`v0.38`, `v0.39`) ebenfalls. **F7** (`v0.40`, `v0.41`) ist fertig, nur die Abnahme der UI-Farben folgt mit der neuen Palette.
 > - **✅ Großes Durchspielen (`v0.43`, 23.12.)**: Bedienung und Spielbarkeit am Handy geprüft (Tutorial in drei Regionen, vier Stufen, Hochkant und quer, drei Spieljahre je Region) und verbessert: feste Stufenwahl unten, Gartenname als Knopf zur großen Weltkarte, freie Sicht beim Platzieren, Tutorial zeigt jeden Schritt, Karten schließen beim Tipp daneben, Ziele für spätere Jahre. Beim Platzieren zeigt eine Schattierung, wo etwas hinpasst; ziehen verschiebt, Griffe an den Ecken ändern die Größe (`84c-platz.js`, gilt für alles). Tests: `handy.spec.js`.
 > - **✅ Etappe N – sechs Nutztiere (`v0.42`, 23.12.)**: Hühner, Bienen, Laufenten, Schafe, Ziegen, Seidenraupen, siehe eigener Abschnitt.
-> - **📝 Zur Freigabe:** Etappe M, „Stufen mit Sinn“ (Abschnitt D5): Beim Zuschauen baut und verbessert die Figur selbst.
-> - **⏭️ Als Nächstes:** **Island (Etappe 7)** → New York → Levante.
+> - **⏭️ Als Nächstes:** Etappe M, „Stufen mit Sinn“ (Abschnitt D5): Beim Zuschauen baut und verbessert die Figur selbst. Danach **Island (Etappe 7)** → New York → Levante.
 
 Diese Roadmap löst `09-roadmap.md` als Arbeitsplan ab. `09`, `10`, `12` und `13` bleiben als Nachschlagewerk für Details, Quellen und Reviews.
 
@@ -602,7 +601,7 @@ Heute gibt es Planung und Cozy, dazu „Zuschauen“ als Unterform. Das ist gewa
 
 Dazu die Frage, ob die Stufe je Garten oder im Profil gilt. Die Stufen sind zugleich die Grundlage für das Tutorial.
 
-### D5 – Stufen mit Sinn: Die Figur gestaltet mit (Etappe M, 📝 Vorschlag vom 23.12., noch nicht freigegeben)
+### D5 – Stufen mit Sinn: Die Figur gestaltet mit (Etappe M, beschlossen 23.12.)
 
 **Auslöser:** Beim Zuschauen soll die Figur den Garten auch verbessern: bauen, umstellen, Neues ausprobieren. Bisher pflegt, erntet und sät sie nur (Entscheidung #27 in F7). Mithilfe und Zuschauen unterscheiden sich darum kaum.
 
@@ -619,11 +618,11 @@ Dazu die Frage, ob die Stufe je Garten oder im Profil gilt. Die Stufen sind zugl
 - **Aus einem Grund:** Wasser oft knapp → Speicher ausbauen; viele Schnecken → Teich oder Laufenten; wenig Bestäubung → Bienen oder Nisthilfe; Beete immer voll → neues Beet; Kompost voll → zweiter Haufen; Bank steht im Dauerschatten → umstellen. Der Grund steht dabei, in einem Satz.
 - **Sichtbar:** erst Pflöcke und Schnur am Platz, dann die Bauschritte, die es schon gibt (mit Wetter und Dauer), dann ein Eintrag im Tagebuch mit Bild.
 - **Gemächlich:** höchstens ein Vorhaben zugleich, danach etwa drei Wochen Ruhe, passend zur Jahreszeit (Beete versetzen nur im Winter und nur leer).
-- **Vorsichtig:** nie fällen, abreißen oder verkaufen. Was du selbst gebaut oder hingestellt hast, bleibt stehen, bis du es freigibst („Darf umgestellt werden“). Jedes Vorhaben lässt sich anhalten und zurücknehmen.
+- **Vorsichtig:** **volle Autonomie beim Zuschauen (Entscheidung 23.12.):** Sie darf alles umstellen, auch was du selbst hingestellt oder gebaut hast, und fragt nicht vorher. Gefällt oder abgerissen wird nicht. Jedes Vorhaben lässt sich anhalten und zurücknehmen.
 - **Platz:** dieselbe Prüfung wie bei dir (`84c-platz.js`), dazu eine Bewertung: Sonne, Wege, Abstand, Blick vom Haus.
 - **Übergabe:** Wer von Zuschauen zu Gärtnern wechselt, bekommt einen kurzen Bericht, was sich geändert hat.
 
-**Schritte:** **M1** Vorhaben mit Gründen, Platzbewertung, Schutz und Zurücknehmen, in Zuschauen für Möbel, Beete, Wasser und Kompost (als Rechnung prüfbar) → **M2** Mithilfe mit Vorschlägen → **M3** Tiere, Teich, Hecke und neues Land als Vorhaben, Bericht beim Wechsel, Texte der Stufen und Tutorial.
+**Schritte:** **M1** Vorhaben mit Gründen, Platzbewertung, Anhalten und Zurücknehmen, in Zuschauen für Möbel, Beete, Wasser und Kompost (als Rechnung prüfbar) → **M2** Mithilfe mit Vorschlägen → **M3** Tiere, Teich, Hecke und neues Land als Vorhaben, Bericht beim Wechsel, Texte der Stufen und Tutorial.
 
 ### D2 Interface-Review (Phase 8 aus `09`, Etappe 2b, vor dem Redesign)
 Bestandsaufnahme aller Wege zu jedem Handgriff, Doppelungen finden, eine Regel für das Antippen, eine Stelle pro Handgriff, gleiche Wörter. Mit der neuen Modi-Struktur aus D1 als Rahmen.
