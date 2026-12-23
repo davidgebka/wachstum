@@ -62,6 +62,8 @@ const SAYS = {
   pet_dog: ['{x}, guter Hund!', 'Ja, {x}, fein!', 'Na, {x}, wo juckt es denn?'],
   build_go: ['Weiter geht’s am Schuppen.', 'Schritt für Schritt wird das was.', 'Hammer, Nägel, los geht’s.'],
   build_wait: ['Bei dem Wetter warte ich lieber.', 'Heute ruht die Baustelle.', 'Erst muss das Wetter passen.'],
+  vorh: ['Ich hab da eine Idee.', 'Das geht noch schöner.', 'Hier fange ich mal an.'],
+  build_weiter: ['Weiter geht’s hier.', 'Ein Stück fehlt noch.', 'Langsam wird es was.'],
   build_done: ['Fertig! Das kann sich sehen lassen.', 'So, das steht.', 'Geschafft, sauber gebaut.'],
   pet: ['Na du? Wer ist hier so flauschig?', 'Hallo Mieze, komm her.', 'Na, du Schmusetiger?', 'Wer ist denn so weich?', 'Hast du heute schon gebuddelt?', 'Komm, ein bisschen kraulen.', 'Na, Besuch von nebenan?', 'Du bist mir eine.', 'Schön, dass du da bist.', 'Nicht ins Beet, versprochen?'],
   // Gedanken zwischendurch

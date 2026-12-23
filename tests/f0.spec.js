@@ -73,6 +73,7 @@ test('#36 Tipp auf die Figur in der Beetansicht öffnet ihr Menü', async ({ pag
   const errors = await open(page);
   await gaertnern(page);
   await page.evaluate(() => window.__api.focus(0)); await page.waitForTimeout(1200);
+  let wo = ''; await expect.poll(async () => { const alt = wo; wo = await page.evaluate(() => window.__api.life().fig.join()); return wo === alt; }, { intervals: [400] }).toBe(true); // sie läuft noch ans Beet: erst antippen, wenn sie steht
   const p = await figPunkt(page); expect(p).not.toBeNull();
   await page.mouse.click(p[0], p[1]);
   const vesper = page.locator('#objMenu button', { hasText: 'Vesper machen' });

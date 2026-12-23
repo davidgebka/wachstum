@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.43",
-    "generatedAt": "2026-12-23T07:56:27.052Z",
+    "version": "0.44",
+    "generatedAt": "2026-12-23T08:09:38.622Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -2988,6 +2988,16 @@
           "今日は作業お休み。",
           "天気が良くなったら続けよう。"
         ],
+        "vorh": [
+          "いいこと思いついた。",
+          "ここ、もっと良くなるよ。",
+          "ここから始めようかな。"
+        ],
+        "build_weiter": [
+          "続きをやろう。",
+          "あと少しだね。",
+          "だんだん形になってきた。"
+        ],
         "build_done": [
           "できた！いい感じだね。",
           "よし、完成。",
@@ -5775,6 +5785,16 @@
           "Con questo tempo aspetto.",
           "Oggi il cantiere riposa.",
           "Aspettiamo il tempo giusto."
+        ],
+        "vorh": [
+          "Mi è venuta un'idea.",
+          "Qui si può fare di meglio.",
+          "Comincio da qui."
+        ],
+        "build_weiter": [
+          "Avanti così.",
+          "Manca ancora un pezzetto.",
+          "Sta prendendo forma."
         ],
         "build_done": [
           "Finito! Che bel lavoro.",
@@ -13225,6 +13245,8 @@
       "pet_dog",
       "build_go",
       "build_wait",
+      "vorh",
+      "build_weiter",
       "build_done",
       "pet",
       "th_gen",
@@ -13860,6 +13882,16 @@
         "Heute ruht die Baustelle.",
         "Erst muss das Wetter passen."
       ],
+      "vorh": [
+        "Ich hab da eine Idee.",
+        "Das geht noch schöner.",
+        "Hier fange ich mal an."
+      ],
+      "build_weiter": [
+        "Weiter geht’s hier.",
+        "Ein Stück fehlt noch.",
+        "Langsam wird es was."
+      ],
       "build_done": [
         "Fertig! Das kann sich sehen lassen.",
         "So, das steht.",
@@ -14401,7 +14433,7 @@
           "id": "say",
           "label": "SAYS (Basis)",
           "status": "ok",
-          "detail": "114/114 (Quelle: 64-sprueche.js)"
+          "detail": "116/116 (Quelle: 64-sprueche.js)"
         }
       ]
     },
@@ -14529,7 +14561,7 @@
           "id": "say",
           "label": "SAYS 100%",
           "status": "ok",
-          "detail": "114/114"
+          "detail": "116/116"
         }
       ]
     },
@@ -14657,7 +14689,7 @@
           "id": "say",
           "label": "SAYS 100%",
           "status": "ok",
-          "detail": "114/114"
+          "detail": "116/116"
         }
       ]
     }

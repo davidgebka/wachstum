@@ -18,7 +18,7 @@ const sanLand = (g, d) => {
 };
 // alles, was im Garten steht, um dx, dz verschieben (der Bezugspunkt liegt in der Mitte des Grundstücks); fest: Dinge, die nicht mitgehen
 const schieben = (dx, dz, wege) => {
-  GARD.beds.concat(GARD.trees, GARD.deko || [], GARD.nutz || [], [GARD.build && GARD.build.nutz, GARD.heap, GARD.heap2, GARD.pond, GARD.bath, GARD.dogCorner, GARD.scare, GARD.tankAt, jpHof() ? null : GARD.shed]).filter(Boolean).forEach((o) => { o.x += dx; o.z += dz; });
+  GARD.beds.concat(GARD.trees, GARD.deko || [], GARD.nutz || [], [GARD.build && GARD.build.nutz, GARD.heap, GARD.heap2, GARD.pond, GARD.bath, GARD.dogCorner, GARD.scare, GARD.tankAt, jpHof() ? null : GARD.shed]).filter(Boolean).forEach((o) => { o.x += dx; o.z += dz; }); vorhSchieb(dx, dz);
   if (GARD.paths) GARD.paths = GARD.paths.map(wege || ((p) => [p[0] + dx, p[1] + dz].concat(p.slice(2))));
 };
 // letzter Abschnitt fertig: Das Grundstück wächst um den Streifen, alles Vorhandene bleibt an seinem Ort. Gibt die Verschiebung des Bezugspunkts zurück.

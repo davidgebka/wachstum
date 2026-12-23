@@ -137,6 +137,7 @@ const czGarden = (d) => {
   const ts = czTasks(d);
   h += '<h3>Aufgaben heute</h3>';
   const rg = rgList(d).length;
+  h = h.replace('<h3>Aufgaben heute</h3>', vorhKarte() + '<h3>Aufgaben heute</h3>');
   if (rg >= 2) h += '<button class="czRund" data-act="czRund">' + rgIcon + '<span>Rundgang<small>' + rg + ' Handgriffe auf einmal</small></span></button>';
   let gl = st.lupe; // höchstens eine neue Erklärung auf einmal
   h += ts.length ? '<div class="czCards">' + ts.map((t) => { const why = st.lupe ? '' : czWhy(t), drin = t.line.toLowerCase().includes(t.btn.toLowerCase().replace(/n$/, '')), gn = gl ? '' : glossNew(t.line + ' ' + (t.t || '')); if (gn) gl = true;

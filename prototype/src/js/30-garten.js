@@ -93,6 +93,7 @@ const sanGard = () => {
   if (g.feeder) g.feeder = true; else delete g.feeder;
   if (g.tank2) g.tank2 = true; else delete g.tank2;
   sanNutz(g); // 28n-nutztiere.js
+  sanVorh(g); // 28v-vorhaben.js
   sanUnkraut(g); // 28c-unkraut.js
   sanSpeicher(g); // Bauart von Regenspeicher und Kompost
   if (g.crack) g.crack = Math.round(fin(g.crack, 2000, 2200, 0)) || undefined; else delete g.crack; // Regentonne im Frost gerissen (Jahr)

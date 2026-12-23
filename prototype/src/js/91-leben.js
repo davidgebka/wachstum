@@ -91,10 +91,11 @@ const watchTick = (t) => {
   const tk = czTasksAll(d).find((x) => x.act !== 'follow' && !wTried.has(x.key));
   if (tk) { wTried.add(tk.key); if (st.lvl !== 'garden') goGarden(); vonSelbst(() => czRun(tk)); renderPanel(); return; }
   if (!wTried.has('saat')) { wTried.add('saat'); if (watchSaat(d)) { renderPanel(); return; } }
+  if (vorhTick(d)) { renderPanel(); return; }
   if (meadowAvg() > MOWH + 0.08 && !wTried.has('mow')) { wTried.add('mow'); startMow(); renderPanel(); return; }
   if (st.speed === 0) setSpeed(0.05);
 };
-// Eigener Antrieb. Zuschauen (volle Autonomie): pflegt, erntet, mäht und sät leere Felder mit dem, was dort am besten passt. Gebaut, gefällt und abgerissen wird nie von allein.
+// Eigener Antrieb. Zuschauen (volle Autonomie): pflegt, erntet, mäht und sät leere Felder mit dem, was dort am besten passt. Umstellen und bauen: 91c-vorhaben.js. Gefällt und abgerissen wird nie von allein.
 const vonSelbst = (fn) => { selbst = true; try { return fn(); } finally { selbst = false; } };
 const watchSaat = (d) => {
   for (const c of cells) {
@@ -126,8 +127,8 @@ $('#czFollow').onclick = () => { if (folgeP && st.follow) folgeAn(); else { st.f
 $('#zentr').onclick = () => { folgeAn(); if (st.lvl !== 'garden') goGarden(); followZoom(); };
 if ($('#czEve')) $('#czEve').onclick = () => { if (typeof eveSet === 'function') eveSet(!eveOn); };
 const watchSet = (on) => {
-  st.watch = on; if (on) { st.follow = true; st.hilf = false; } folgeP = false; folgeBild(); navBtns(); updModeSeg(); save();
-  if (st.watch) { if (st.lvl !== 'garden') goGarden(); followZoom(); if (st.speed === 0) setSpeed(0.05); say(sayV('th_watch'), 2600); watchT = performance.now() + 2600; toast('Zuschauen: ' + chrNow().name + ' kümmert sich allein um den Garten, auch um leere Felder. Oben rechts auf „Gärtnern“ oder „Planen“ tippen, um selbst weiterzumachen.'); }
+  st.watch = on; if (on) { st.follow = true; st.hilf = false; if (karteEl.open && karteEl.querySelector('[data-w]')) { karteZu(); st.wAsk = 0; } /* wer gießt, fragt das Spiel erst wieder, wenn man selbst gärtnert */ } folgeP = false; folgeBild(); navBtns(); updModeSeg(); vorhZeig(); save();
+  if (st.watch) { if (st.lvl !== 'garden') goGarden(); followZoom(); if (st.speed === 0) setSpeed(0.05); say(sayV('th_watch'), 2600); watchT = performance.now() + 2600; toast('Zuschauen: ' + chrNow().name + ' kümmert sich allein um den Garten, sät, baut und stellt um. Oben rechts auf „Gärtnern“ oder „Planen“ tippen, um selbst weiterzumachen.'); }
 };
 $('#czSnd').onclick = (e) => { e.stopPropagation(); const p = $('#czSndPop'), open = p.hidden; p.hidden = !open; $('#czSnd').setAttribute('aria-expanded', open); navBtns(); };
 $('#sndMusic').onchange = (e) => { setMusic(e.target.checked); navBtns(); };

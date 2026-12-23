@@ -1,23 +1,34 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.43",
+  "version": "0.44",
   "datum": "2026-12-23",
   "neu": [
-    "Die Stufenwahl (Zuschauen, Mithilfe, Gärtnern, Planen) steht am Handy immer ganz unten, auch wenn die Leiste zugeklappt ist.",
-    "Der Gartenname oben ist jetzt der Knopf zur Weltkarte und zu deinen Gärten. Die Karte ist am Handy mehr als doppelt so groß und lässt sich mit dem Finger schieben.",
-    "Platz wählen ist jetzt klar: Grün heißt, es passt, dunkel heißt, es passt nicht. Das gilt für alles, was du aufstellst, pflanzt oder verschiebst. Die Vorschau lässt sich ziehen, Gehege haben Griffe an den Ecken für die Größe.",
-    "Datum und Wetter oben schweben über dem Garten und verschieben ihn nicht mehr.",
-    "Mehr Garten im Bild: Beim Bauen und Pflanzen, im Beet und am Abend macht am Handy alles andere Platz. Quer gehalten liegt die Leiste neben dem Garten.",
-    "Aufgeräumt am Handy: Menüs von Schuppen, Hühnern und Co. kommen als Blatt von unten, Meldungen stehen immer oben, und es liegt nie mehr als eins im Vordergrund.",
-    "Meldungen, Hinweise und die Leiste beim Platzieren sind heller Papiergrund statt schwarzer Kästen.",
-    "Beetnamen sind jetzt Schildchen statt Knöpfe, die Knöpfe im Garten haben alle dieselbe Form, und das doppelte „⋯“ ist weg: Auge für die Ansicht, drei Striche für das Menü.",
-    "Hinweise und Berichte schließt ein Tipp daneben.",
-    "Das Tutorial zeigt bei jedem Schritt, wo es weitergeht, und bleibt nicht mehr hängen, wenn du Kräuter säst. „Überspringen“ führt zu Gärtnern.",
-    "Auf einem freien Feld steht „Säen und pflanzen“ ganz oben, und die Figur steht nicht mehr vor dem Beet.",
-    "Drei neue Ziele für spätere Jahre. Ist ein Kapitel geschafft, zeigt es, was noch offen ist.",
-    "Behoben: Planen blieb bei jungen Tomaten stehen, „Obstbaum pflanzen“ schlug in Ligurien einen Apfel vor, die Gießfrage hatte unfertige Knöpfe."
+    "Beim Zuschauen verbessert die Figur den Garten jetzt selbst: Sie stellt Bänke aus dem Schatten in die Sonne, legt ein neues Beet an, wenn alle voll sind, versetzt schattige Beete im Winter, stellt einen zweiten Regenspeicher auf und rückt den Kompost näher an die Beete.",
+    "Jedes Vorhaben hat einen Grund, den ein Schild unten im Bild nennt. Pflöcke und Schnur zeigen vorher, wo es hinkommt. Mit „Anhalten“ und „Zurück“ bestimmst du mit, danach lässt sie es dieses Jahr.",
+    "Nach jedem Vorhaben ist drei Wochen Ruhe. Was sie gemacht hat, steht im Tagebuch.",
+    "Beim Zuschauen fragt das Spiel nicht mehr, wer gießt.",
+    "In einem frisch angelegten Garten ließ sich etwas knapp auf ein Beet stellen. Das geht nicht mehr."
   ],
   "frueher": [
+    {
+      "version": "0.43",
+      "datum": "2026-12-23",
+      "neu": [
+        "Die Stufenwahl (Zuschauen, Mithilfe, Gärtnern, Planen) steht am Handy immer ganz unten, auch wenn die Leiste zugeklappt ist.",
+        "Der Gartenname oben ist jetzt der Knopf zur Weltkarte und zu deinen Gärten. Die Karte ist am Handy mehr als doppelt so groß und lässt sich mit dem Finger schieben.",
+        "Platz wählen ist jetzt klar: Grün heißt, es passt, dunkel heißt, es passt nicht. Das gilt für alles, was du aufstellst, pflanzt oder verschiebst. Die Vorschau lässt sich ziehen, Gehege haben Griffe an den Ecken für die Größe.",
+        "Datum und Wetter oben schweben über dem Garten und verschieben ihn nicht mehr.",
+        "Mehr Garten im Bild: Beim Bauen und Pflanzen, im Beet und am Abend macht am Handy alles andere Platz. Quer gehalten liegt die Leiste neben dem Garten.",
+        "Aufgeräumt am Handy: Menüs von Schuppen, Hühnern und Co. kommen als Blatt von unten, Meldungen stehen immer oben, und es liegt nie mehr als eins im Vordergrund.",
+        "Meldungen, Hinweise und die Leiste beim Platzieren sind heller Papiergrund statt schwarzer Kästen.",
+        "Beetnamen sind jetzt Schildchen statt Knöpfe, die Knöpfe im Garten haben alle dieselbe Form, und das doppelte „⋯“ ist weg: Auge für die Ansicht, drei Striche für das Menü.",
+        "Hinweise und Berichte schließt ein Tipp daneben.",
+        "Das Tutorial zeigt bei jedem Schritt, wo es weitergeht, und bleibt nicht mehr hängen, wenn du Kräuter säst. „Überspringen“ führt zu Gärtnern.",
+        "Auf einem freien Feld steht „Säen und pflanzen“ ganz oben, und die Figur steht nicht mehr vor dem Beet.",
+        "Drei neue Ziele für spätere Jahre. Ist ein Kapitel geschafft, zeigt es, was noch offen ist.",
+        "Behoben: Planen blieb bei jungen Tomaten stehen, „Obstbaum pflanzen“ schlug in Ligurien einen Apfel vor, die Gießfrage hatte unfertige Knöpfe."
+      ]
+    },
     {
       "version": "0.42",
       "datum": "2026-12-23",

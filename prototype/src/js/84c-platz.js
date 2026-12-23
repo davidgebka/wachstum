@@ -75,6 +75,7 @@ const updGriffe = () => {
 };
 // ---- Garten bearbeiten: beim Ziehen eines Beets, Baums, Komposts oder Schuppens dieselbe Schattierung ----
 const pzFuer = (w) => {
+  packGarden(); // frische Gärten beschreiben ihre Beete noch als Zeilen: erst danach stimmen nx und nz
   const fest = (o, cl) => { const x = o.x, z = o.z; cl(o); return Math.abs(o.x - x) < 1e-6 && Math.abs(o.z - z) < 1e-6; };
   if (w === 'shed') return jpHof() ? null : { frei: shedSpotAt, rect: (p) => { const f = shedFoot(p.x, p.z); return [f.x0, f.x1, f.z0, f.z1]; } };
   if (typeof w === 'string') return { frei: (x, z) => (fest({ x, z }, (o) => clampPt(o, 0.5)) && !onPath(x, z) && !nearShed(x, z, 0.5) && !GARD.beds.some((b) => Math.abs(b.x - x) < (b.nx || 4) * CELL / 2 + 0.55 && Math.abs(b.z - z) < (b.nz || 3) * CELL / 2 + 0.55) && !GARD.trees.some((t) => Math.hypot(t.x - x, t.z - z) < 0.7) && !['heap', 'heap2'].some((k) => k !== w && GARD[k] && Math.hypot(GARD[k].x - x, GARD[k].z - z) < 1) && !extraBlocked(x, z, 0.5) ? { x, z } : null), rect: pzMitte(0.5) };

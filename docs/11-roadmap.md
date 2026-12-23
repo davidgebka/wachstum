@@ -9,7 +9,8 @@
 > - **✅ Etappe F – Fundament & Sammlung (22.12.)**, siehe eigener Abschnitt unten (**E20–E25**). F0 und F0b sind erledigt, F1 (`v0.31`), F2 (`v0.32`), F3 (`v0.33`) F4 (`v0.34` bis `v0.36`), F5 (`v0.37`) und F6 (`v0.38`, `v0.39`) ebenfalls. **F7** (`v0.40`, `v0.41`) ist fertig, nur die Abnahme der UI-Farben folgt mit der neuen Palette.
 > - **✅ Großes Durchspielen (`v0.43`, 23.12.)**: Bedienung und Spielbarkeit am Handy geprüft (Tutorial in drei Regionen, vier Stufen, Hochkant und quer, drei Spieljahre je Region) und verbessert: feste Stufenwahl unten, Gartenname als Knopf zur großen Weltkarte, freie Sicht beim Platzieren, Tutorial zeigt jeden Schritt, Karten schließen beim Tipp daneben, Ziele für spätere Jahre. Beim Platzieren zeigt eine Schattierung, wo etwas hinpasst; ziehen verschiebt, Griffe an den Ecken ändern die Größe (`84c-platz.js`, gilt für alles). Tests: `handy.spec.js`.
 > - **✅ Etappe N – sechs Nutztiere (`v0.42`, 23.12.)**: Hühner, Bienen, Laufenten, Schafe, Ziegen, Seidenraupen, siehe eigener Abschnitt.
-> - **⏭️ Als Nächstes:** Etappe M, „Stufen mit Sinn“ (Abschnitt D5): Beim Zuschauen baut und verbessert die Figur selbst. Danach **Island (Etappe 7)** → New York → Levante.
+> - **✅ Etappe M, Schritt M1 (`v0.44`, 23.12.)**: Beim Zuschauen baut und stellt die Figur selbst um (Sitzplätze, Beete, Regenspeicher, Kompost), mit Grund, Anhalten und Zurücknehmen (`28v-vorhaben.js`, `91c-vorhaben.js`).
+> - **⏭️ Als Nächstes:** Etappe M, Schritte M2 (Mithilfe schlägt vor) und M3 (Tiere, Teich, Hecke, Bericht beim Wechsel), Abschnitt D5. Danach **Island (Etappe 7)** → New York → Levante.
 
 Diese Roadmap löst `09-roadmap.md` als Arbeitsplan ab. `09`, `10`, `12` und `13` bleiben als Nachschlagewerk für Details, Quellen und Reviews.
 
@@ -622,7 +623,7 @@ Dazu die Frage, ob die Stufe je Garten oder im Profil gilt. Die Stufen sind zugl
 - **Platz:** dieselbe Prüfung wie bei dir (`84c-platz.js`), dazu eine Bewertung: Sonne, Wege, Abstand, Blick vom Haus.
 - **Übergabe:** Wer von Zuschauen zu Gärtnern wechselt, bekommt einen kurzen Bericht, was sich geändert hat.
 
-**Schritte:** **M1** Vorhaben mit Gründen, Platzbewertung, Anhalten und Zurücknehmen, in Zuschauen für Möbel, Beete, Wasser und Kompost (als Rechnung prüfbar) → **M2** Mithilfe mit Vorschlägen → **M3** Tiere, Teich, Hecke und neues Land als Vorhaben, Bericht beim Wechsel, Texte der Stufen und Tutorial.
+**Schritte:** ✅ **M1** (`v0.44`; der Tagebucheintrag ist noch ohne Bild, einen zweiten Kompost kann man im Spiel nicht aufstellen, darum rückt sie den vorhandenen näher) Vorhaben mit Gründen, Platzbewertung, Anhalten und Zurücknehmen, in Zuschauen für Möbel, Beete, Wasser und Kompost (als Rechnung prüfbar) → **M2** Mithilfe mit Vorschlägen → **M3** Tiere, Teich, Hecke und neues Land als Vorhaben, Bericht beim Wechsel, Texte der Stufen und Tutorial.
 
 ### D2 Interface-Review (Phase 8 aus `09`, Etappe 2b, vor dem Redesign)
 Bestandsaufnahme aller Wege zu jedem Handgriff, Doppelungen finden, eine Regel für das Antippen, eine Stelle pro Handgriff, gleiche Wörter. Mit der neuen Modi-Struktur aus D1 als Rahmen.
