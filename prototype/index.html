@@ -373,7 +373,7 @@ dialog#dlg::backdrop{background:rgba(24,20,28,.45)}
 #dlg .in{padding:20px 22px;display:flex;flex-direction:column;gap:12px;max-height:84vh;overflow:auto}
 #dlg h2{font-size:var(--s-kopf);margin:0}.dlgHead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.dlgHead:has(h2){min-height:36px}.dlgX{flex:none;margin:-4px -8px 0 auto;width:40px;height:40px;border-radius:var(--e-rund);border:0;background:transparent;font-size:var(--s-kopf);line-height:1;font-weight:600;color:var(--mute)}.dlgX:hover{background:var(--soft)}#dlg .in>.btn,#away .in>.btn{align-self:flex-end}#dlg h3{margin:4px 0 0;font-size:var(--s-gross)}
 .btnrow{display:flex;flex-wrap:wrap;gap:8px}
-.btnrow .btn{flex:1 1 auto}
+.btnrow .btn{flex:1 1 auto}.btn[data-swap]{white-space:normal;height:auto;min-height:44px;padding-block:8px}
 h4{margin:2px 0 -2px;font-size:var(--s-text);font-weight:800}
 .meter{display:grid;grid-template-columns:110px minmax(0,1fr) auto;align-items:center;gap:8px;font-size:var(--s-neben)}
 .meter i{height:8px;border-radius:var(--e-rund);background:var(--line);overflow:hidden;display:block}.meter u{display:block;height:100%;border-radius:var(--e-klein)}
@@ -16592,7 +16592,7 @@ const undoToast = (t) => toast(t, () => { undo(); renderPanel(); });
 ACT.czUn = (el) => { const c = cells[st.sel], p = c.plan[+el.dataset.i]; if (!p) return; CMD.unplant(st.sel, +el.dataset.i); undoToast(nmK(p.k) + ' gestrichen'); };
 ACT.czClear = () => { const c = cells[st.sel], p = phaseOf(c, st.day); if (p) { CMD.unplant(st.sel, c.plan.indexOf(p)); figDo(c, 'kneel', LINE.clear, null, 'clear'); undoToast(nmK(p.k) + ' abgeräumt'); } };
 ACT.czWaterMode = () => { st.wAsk = 1; CMD.autoWater(!autoWater); toast(autoWater ? 'Der Regner gießt, wenn es zu trocken wird' : 'Du gießt selbst: durstige Beete melden sich'); };
-ACT.czYear = () => { holdTime(); newYear(); };
+ACT.czYear = () => { holdTime(); newYear(); $('#secPlant').scrollTop = 0; };
 // Gießen: gefragt wird, wenn der Regner zum ersten Mal gießen musste; derselbe Schalter wie „Automatisch gießen“ in der Planung
 const czWaterAsk = (dry) => karte('<div class="kicker">' + (dry ? 'Es ist trocken' : 'Gießen') + '</div><h2 id="awayT">' + (dry ? 'Der Regner hat gerade die Beete gegossen' : 'Wer gießt?') + '</h2>' + (dry ? '<div class="note">Möchtest du lieber selbst gießen? Dann melden sich durstige Beete bei dir, und du ziehst die Gießkanne auf sie.</div>' : '') + '<div class="tourPick"><button data-w="self"><b>Ich gieße selbst</b><span>Durstige Beete melden sich. Regenwasser aus der Tonne geht zuerst.</span></button><button data-w="auto"><b>' + (dry ? 'Der Regner macht das' : 'Ein Regner') + '</b><span>Gießt von allein, wenn ein Beet zu trocken wird.</span></button></div><div class="note">Das lässt sich jederzeit unten im Garten umstellen.</div>', (el) => { el.querySelectorAll('[data-w]').forEach((b) => { b.onclick = () => { st.wAsk = 1; CMD.autoWater(b.dataset.w === 'auto'); karteZu(); }; }); });
 // kleine Rückmeldung über der Figur: Herz, Tropfen, Korb
@@ -16830,7 +16830,7 @@ const bubbleTick = (t) => {
   const passt = fy + bh + 24 < vp.h, below = sy - bh - 10 < oben && passt; if (!below && sy - bh - 10 < 60) { bubble.hidden = true; return; }
   // feste Knöpfe bleiben frei: daneben rücken, und wo kein Platz ist, schweigt sie
   const y0 = below ? fy + 10 : sy - bh - 10, S = stageEl.getBoundingClientRect(); let lo = 8, hi = vp.w - 8;
-  ['#schnell', '#zentr'].forEach((q, n) => { const r = $(q).getBoundingClientRect(); if (r.width < 1 || y0 + bh < r.top - S.top - 4 || y0 > r.bottom - S.top + 4) return; if (n) hi = Math.min(hi, r.left - S.left - 8); else lo = Math.max(lo, r.right - S.left + 8); });
+  [['#schnell'], ['#czTools'], ['#zentr', 1], ['#pausePill', 1]].forEach(([q, n]) => { const r = $(q).getBoundingClientRect(); if (r.width < 1 || y0 + bh < r.top - S.top - 4 || y0 > r.bottom - S.top + 4) return; if (n) hi = Math.min(hi, r.left - S.left - 8); else lo = Math.max(lo, r.right - S.left + 8); });
   if (hi - lo < bw) { bubble.hidden = true; return; }
   const bx = Math.max(lo + bw / 2, Math.min(hi - bw / 2, sx)); bubble.classList.toggle('below', below);
   bubble.style.left = bx + 'px'; bubble.style.top = (below ? fy + 10 : sy) + 'px'; bubble.style.setProperty('--ax', Math.max(14 - bw / 2, Math.min(bw / 2 - 14, sx - bx)) + 'px');
@@ -19352,11 +19352,11 @@ OBJRUN.deko = () => dekoDialog();
 // Echte Mercator-Projektion (Natural Earth 1:50m Küsten + 1:110m Landesgrenzen, eingebettet für Offline-Nutzung).
 // Die Karte nutzt exakt 5 Farben aus der Palette der aktuell ausgewählten Region und färbt sich beim Klick live um.
 const WELT_REG = [
-  { k: 'sued', local: 'Süddeutschland', de: 'Stückle / Gütle', era: '2020', status: 'gebaut', lat: 48.4, lon: 10.0, lx: 878, ly: 220, al: 'start', note: 'Vier Jahreszeiten, Apfelbaum, Holzschuppen und eine Vesper dazwischen.' },
+  { k: 'sued', local: 'Süddeutschland', de: 'Stückle / Gütle', ohneDe: true, era: '2020', status: 'gebaut', lat: 48.4, lon: 10.0, lx: 878, ly: 220, al: 'start', note: 'Vier Jahreszeiten, Apfelbaum, Holzschuppen und eine Vesper dazwischen.' },
   { k: 'lig', local: 'Liguria', de: 'Ligurien · Orto', era: '1990er', status: 'gebaut', lat: 44.4, lon: 8.9, lx: 750, ly: 318, al: 'end', note: 'Steinterrassen (fasce), Trockenmauern, Mokka-Pause, 1.200-l-Zisterne und knapper Sommerregen.' },
   { k: 'jp', local: '東北', de: 'Japan · Tōhoku', era: '1980er', status: 'gebaut', lat: 39.7, lon: 141.1, lx: 1372, ly: 280, al: 'end', note: 'Bergdorf-Garten mit Bambuszaun, Kaki/Yuzu/Ume, Tsuyu-Regenzeit, Schneewinter und Onigiri-Tee-Pause.' },
-  { k: 'is', local: 'Ísland', de: 'Island · Gróðurhús', era: '2030', status: 'geplant', lat: 64.1, lon: -21.9, lx: 656, ly: 118, al: 'end', pal: ['#d9e5ec', '#7c96a8', '#e8e6e0', '#485058', '#c46f3b'], note: 'Gewächshaus mit Erdwärme, Lüftung und Pflanzenlicht im dunklen Winter.' },
-  { k: 'nyc', local: 'New York', de: 'Community Garden', era: '1970er', status: 'geplant', lat: 40.7, lon: -74.0, lx: 422, ly: 282, al: 'end', pal: ['#d8dee2', '#7d8a93', '#d9ccb8', '#4f463d', '#b85c3e'], note: 'Guerilla-Gärtnern in Kisten und Beeten auf einer Brachfläche.' },
+  { k: 'is', local: 'Ísland', de: 'Island · Gróðurhús', ohneDe: true, era: '2030', status: 'geplant', lat: 64.1, lon: -21.9, lx: 656, ly: 118, al: 'end', pal: ['#d9e5ec', '#7c96a8', '#e8e6e0', '#485058', '#c46f3b'], note: 'Gewächshaus mit Erdwärme, Lüftung und Pflanzenlicht im dunklen Winter.' },
+  { k: 'nyc', local: 'New York', de: 'Community Garden', ohneDe: true, era: '1970er', status: 'geplant', lat: 40.7, lon: -74.0, lx: 422, ly: 282, al: 'end', pal: ['#d8dee2', '#7d8a93', '#d9ccb8', '#4f463d', '#b85c3e'], note: 'Guerilla-Gärtnern in Kisten und Beeten auf einer Brachfläche.' },
   { k: 'lev', local: 'بلاد الشام', de: 'Levante · Klostergarten', era: 'Mittelalter', status: 'geplant', lat: 34.7, lon: 36.7, lx: 1016, ly: 348, al: 'start', pal: ['#e3ebe4', '#8f9b78', '#ead7b4', '#6e5638', '#a85232'], note: 'Mauern, Zisterne, Heilkräuter und Obstbäume im syrisch-orthodoxen Kloster.' },
   { k: 'ke', local: 'Kenya', de: 'Kenia · Shamba', era: 'offen', status: 'geplant', lat: -1.3, lon: 36.8, lx: 1016, ly: 526, al: 'start', pal: ['#e9e4d3', '#9e8c6b', '#d9bc8e', '#5a4332', '#b34c2e'], note: 'Trocken- und Regenzeit, Wassertanks und Sackgärten.' },
   { k: 'kl', local: 'കേരളം', de: 'Südindien · Kerala', era: 'offen', status: 'geplant', lat: 10.0, lon: 76.3, lx: 1188, ly: 484, al: 'start', pal: ['#d4e6e4', '#5c9382', '#c8d6a8', '#4e3c28', '#c45b2c'], note: 'Mehrstöckiger Agroforst-Hausgarten mit Kokospalme, Banane und Pfeffer.' },
@@ -19365,7 +19365,7 @@ const WELT_REG = [
 ];
 
 // kleiner deutscher Name unter dem Namen in der Landessprache (E31); wo beide fast gleich sind, keiner
-const weltDe = (r) => (['sued', 'nyc', 'is'].includes(r.k) ? '' : r.de.split(' · ')[0]);
+const weltDe = (r) => (r.ohneDe ? '' : r.de.split(' · ')[0]);
 
 // Exakte Web-Mercator-Projektion (Breiten 75°N bis 56°S -> 1600×800 Einheiten)
 const WELT_W = 1600, WELT_H = 800, WELT_LMAX = 75, WELT_LMIN = -56;

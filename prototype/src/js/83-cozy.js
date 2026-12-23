@@ -301,7 +301,7 @@ const undoToast = (t) => toast(t, () => { undo(); renderPanel(); });
 ACT.czUn = (el) => { const c = cells[st.sel], p = c.plan[+el.dataset.i]; if (!p) return; CMD.unplant(st.sel, +el.dataset.i); undoToast(nmK(p.k) + ' gestrichen'); };
 ACT.czClear = () => { const c = cells[st.sel], p = phaseOf(c, st.day); if (p) { CMD.unplant(st.sel, c.plan.indexOf(p)); figDo(c, 'kneel', LINE.clear, null, 'clear'); undoToast(nmK(p.k) + ' abgeräumt'); } };
 ACT.czWaterMode = () => { st.wAsk = 1; CMD.autoWater(!autoWater); toast(autoWater ? 'Der Regner gießt, wenn es zu trocken wird' : 'Du gießt selbst: durstige Beete melden sich'); };
-ACT.czYear = () => { holdTime(); newYear(); };
+ACT.czYear = () => { holdTime(); newYear(); $('#secPlant').scrollTop = 0; };
 // Gießen: gefragt wird, wenn der Regner zum ersten Mal gießen musste; derselbe Schalter wie „Automatisch gießen“ in der Planung
 const czWaterAsk = (dry) => karte('<div class="kicker">' + (dry ? 'Es ist trocken' : 'Gießen') + '</div><h2 id="awayT">' + (dry ? 'Der Regner hat gerade die Beete gegossen' : 'Wer gießt?') + '</h2>' + (dry ? '<div class="note">Möchtest du lieber selbst gießen? Dann melden sich durstige Beete bei dir, und du ziehst die Gießkanne auf sie.</div>' : '') + '<div class="tourPick"><button data-w="self"><b>Ich gieße selbst</b><span>Durstige Beete melden sich. Regenwasser aus der Tonne geht zuerst.</span></button><button data-w="auto"><b>' + (dry ? 'Der Regner macht das' : 'Ein Regner') + '</b><span>Gießt von allein, wenn ein Beet zu trocken wird.</span></button></div><div class="note">Das lässt sich jederzeit unten im Garten umstellen.</div>', (el) => { el.querySelectorAll('[data-w]').forEach((b) => { b.onclick = () => { st.wAsk = 1; CMD.autoWater(b.dataset.w === 'auto'); karteZu(); }; }); });
 // kleine Rückmeldung über der Figur: Herz, Tropfen, Korb
@@ -539,7 +539,7 @@ const bubbleTick = (t) => {
   const passt = fy + bh + 24 < vp.h, below = sy - bh - 10 < oben && passt; if (!below && sy - bh - 10 < 60) { bubble.hidden = true; return; }
   // feste Knöpfe bleiben frei: daneben rücken, und wo kein Platz ist, schweigt sie
   const y0 = below ? fy + 10 : sy - bh - 10, S = stageEl.getBoundingClientRect(); let lo = 8, hi = vp.w - 8;
-  ['#schnell', '#zentr'].forEach((q, n) => { const r = $(q).getBoundingClientRect(); if (r.width < 1 || y0 + bh < r.top - S.top - 4 || y0 > r.bottom - S.top + 4) return; if (n) hi = Math.min(hi, r.left - S.left - 8); else lo = Math.max(lo, r.right - S.left + 8); });
+  [['#schnell'], ['#czTools'], ['#zentr', 1], ['#pausePill', 1]].forEach(([q, n]) => { const r = $(q).getBoundingClientRect(); if (r.width < 1 || y0 + bh < r.top - S.top - 4 || y0 > r.bottom - S.top + 4) return; if (n) hi = Math.min(hi, r.left - S.left - 8); else lo = Math.max(lo, r.right - S.left + 8); });
   if (hi - lo < bw) { bubble.hidden = true; return; }
   const bx = Math.max(lo + bw / 2, Math.min(hi - bw / 2, sx)); bubble.classList.toggle('below', below);
   bubble.style.left = bx + 'px'; bubble.style.top = (below ? fy + 10 : sy) + 'px'; bubble.style.setProperty('--ax', Math.max(14 - bw / 2, Math.min(bw / 2 - 14, sx - bx)) + 'px');

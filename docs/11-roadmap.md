@@ -11,7 +11,7 @@
 | **V** | [Kleine Ergänzungen](#etappe-v--kleine-ergänzungen-) (I1–I5), dazu das Kaninchen | ✅ 23.12. |
 | **F7.8** | Farben der Oberfläche abnehmen | wartet auf die neue Palette, die David getrennt entwirft |
 | **W** | [Garten erweitern](#etappe-w--garten-erweitern) (I9–I13) | ✅ 23.12. (`v0.48` bis `v0.52`) |
-| **X** | [Erste Stunde](#etappe-x--erste-stunde) (X1–X11): Einstieg für neue Spieler | in Arbeit |
+| **X** | [Erste Stunde](#etappe-x--erste-stunde-) (X1–X11): Einstieg für neue Spieler | ✅ 23.12. (`v0.53` bis `v0.56`) |
 | **7** | Island (Gewächshaus, 2030) | nach X, erst auf Davids Go |
 | **8** | New York, Community Garden (1970er) | danach |
 | **9** | Levante, Klostergarten (Mittelalter) | danach |
@@ -36,7 +36,7 @@ In dieser Reihenfolge. I11 und I12 stehen ausführlich [hier](archiv/ideen-perma
 | **I12** | ✅ **Permakultur:** Hügelbeet, Kräuterspirale, Schlüssellochbeet, Zuckermais und „drei Schwestern“, Jauchen, Totholzhecke, Zonenplan (`v0.51`, `docs/modell.md`, 2) | groß |
 | **I13** | ✅ **Samen, Jungpflanze oder veredelt:** Auswahl im Beet und beim Planen, mit Vergleich von Preis, Arbeit, Risiko und Robustheit (`v0.52`, `docs/modell.md`, 2) | mittel |
 
-## Etappe X – Erste Stunde
+## Etappe X – Erste Stunde ✅
 Grundlage ist die Nutzerprüfung vom 23.12.: `v0.50` mit leerem Speicher als neuer Spieler gespielt, am Rechner bis ins zweite Jahr, am Handy das ganze Tutorial. Ergebnis: Der Garten zieht sofort hinein, die Einführung nicht. Sie erklärt Knöpfe, aber nicht, worum es geht, passt nicht zur Jahreszeit und verschweigt das Beste.
 
 **Ziel:** Wer neu ist, weiß nach zehn Minuten, worum es geht, hat wirklich etwas gesät und weiß, dass es mehr als einen Garten gibt.
@@ -185,6 +185,7 @@ Klima, Kulturen, Hütte, Wasser, Pause, Klang, Kleidung, Rezepte, Ziele, Haustie
 | U | `v0.46` | aufgeräumte Oberfläche am Handy und am Rechner |
 | V | `v0.47` | wilde Gäste, Sturm am Obstbaum, Haltbar machen, zwei Vögel |
 | W | `v0.48`–`v0.52` | Gewächshaus, Beeren, Bäume ohne Obst, Permakultur, Jungpflanzen und Veredeln |
+| X | `v0.53`–`v0.56` | Tutorial, Begrüßung, Ziele mit Weg, einmalige Hinweise, klarere Zeichen, Rundgang, mehr Garten am Handy |
 
 ## Arbeitsweise
 - Gearbeitet wird auf einem `claude/…`-Zweig. Veröffentlicht wird durch Übernahme nach `claude/vigilant-curie-2dicyl`, dem Hauptzweig; dort muss das Spiel immer laufen.
