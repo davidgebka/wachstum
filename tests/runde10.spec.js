@@ -80,8 +80,7 @@ test('Kamera folgt der Figur; Zuschauen: sie arbeitet allein', async ({ page }) 
   await ansicht(page);
   await page.click('#czFollow');
   await expect(page.locator('#czFollow')).toHaveAttribute('aria-pressed', 'true');
-  await page.waitForTimeout(1500);
-  let l = await life(page); expect(Math.hypot(l.cam[0] - l.fig[0], l.cam[1] - l.fig[1])).toBeLessThan(0.6);
+  let l; await expect.poll(async () => { l = await life(page); return Math.hypot(l.cam[0] - l.fig[0], l.cam[1] - l.fig[1]); }, { timeout: 10000 }).toBeLessThan(0.6);
   const w0 = await page.evaluate(() => Object.keys(window.__st.done).length + window.__st.pick.length);
   await page.click('#modeSeg [data-m=watch]');
   await expect(page.locator('#modeSeg [data-m=watch]')).toHaveAttribute('aria-pressed', 'true');

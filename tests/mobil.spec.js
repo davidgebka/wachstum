@@ -73,7 +73,7 @@ test('Handy: untere Leiste wegklappen zum Zuschauen, bleibt gespeichert, Beet an
   const g = await page.locator('#sheetTog').boundingBox();
   await page.mouse.move(g.x + g.width / 2, g.y + 8); await page.mouse.down(); await page.mouse.move(g.x + g.width / 2, g.y + 80, { steps: 4 }); await page.mouse.up();
   await expect(page.locator('#sheetTog')).toHaveAttribute('aria-expanded', 'false');
-  await expect(page.locator('#modeSeg')).toBeHidden();
+  await expect(page.locator('#modeSeg')).toBeVisible(); // die Stufenwahl bleibt auch bei zugeklappter Leiste (v0.43)
   await expect(page.locator('#secPlant')).toBeHidden();
   await expect(page.locator('#sheetTog')).toContainText('Leiste zeigen');
   await page.waitForTimeout(300);
@@ -85,14 +85,14 @@ test('Handy: untere Leiste wegklappen zum Zuschauen, bleibt gespeichert, Beet an
   // nach dem Neuladen bleibt sie eingeklappt
   await page.reload(); await page.waitForFunction(() => window.__api && window.__st); await page.waitForTimeout(500);
   await expect(page.locator('#sheetTog')).toHaveAttribute('aria-expanded', 'false');
-  await expect(page.locator('#modeSeg')).toBeHidden();
+  await expect(page.locator('#secPlant')).toBeHidden();
   // nach oben wischen klappt aus, nach unten wieder ein
   const b = await page.locator('#sheetTog').boundingBox(), cx = b.x + b.width / 2, cy = b.y + b.height / 2;
   await page.mouse.move(cx, cy); await page.mouse.down(); await page.mouse.move(cx, cy - 60, { steps: 4 }); await page.mouse.up();
-  await expect(page.locator('#modeSeg')).toBeVisible();
+  await expect(page.locator('#secPlant')).toBeVisible();
   const b2 = await page.locator('#sheetTog').boundingBox();
   await page.mouse.move(b2.x + b2.width / 2, b2.y + 8); await page.mouse.down(); await page.mouse.move(b2.x + b2.width / 2, b2.y + 80, { steps: 4 }); await page.mouse.up();
-  await expect(page.locator('#modeSeg')).toBeHidden();
+  await expect(page.locator('#secPlant')).toBeHidden();
   // ein Beet antippen heißt: etwas tun wollen, die Leiste geht auf
   await page.evaluate(() => window.__api.focus(0, 0));
   await expect(page.locator('#modeSeg')).toBeVisible();
