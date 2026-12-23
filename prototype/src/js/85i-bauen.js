@@ -164,7 +164,7 @@ const shedPlaceStart = () => {
     spotAt: (x, z) => shedSpotAt(x, z), rect: (p) => { const f = shedFoot(p.x, p.z); return [f.x0, f.x1, f.z0, f.z1]; },
     draw: (G, p) => { if (!p) return; const f = shedFoot(p.x, p.z), m = new THREE.Mesh(shedPrevG, pondPrevM); m.scale.set(f.x1 - f.x0, f.z1 - f.z0, 1); m.rotation.x = -Math.PI / 2; m.position.set((f.x0 + f.x1) / 2, 0.03, (f.z0 + f.z1) / 2); m.renderOrder = 3; G.add(m); },
     text: (p) => { if (!p) return 'Schuppen: neuen Platz im Rasen antippen'; const h = shedShadeEst(p.x, p.z), b = [...new Set(h.map((c) => c.b.id))]; return h.length ? 'Hier nimmt er ' + h.length + ' Feldern (' + beetQs(b) + ') im Juni eine Stunde Sonne oder mehr' : 'Hier wirft er keinen Schatten auf die Beete'; },
-    go: 'Hierher umsetzen', no: 'Dort ist kein Platz: Der Schuppen mit Tonne braucht Rasen und Abstand zu Beeten, Bäumen, Kompost und Teich.',
+    wert: (p) => shedShadeEst(p.x, p.z).length + (Math.hypot(p.x - SHED.x, p.z - SHED.z) < 1.2 ? 100 : 0) /* nicht dort, wo er schon steht */, go: 'Hierher umsetzen', no: 'Dort ist kein Platz: Der Schuppen mit Tonne braucht Rasen und Abstand zu Beeten, Bäumen, Kompost und Teich.',
     done: (p) => { CMD.shedMove({ x: p.x, z: p.z }); toast('Der Schuppen steht jetzt an seinem neuen Platz, Tonne und Werkzeug sind mit umgezogen.'); if (isCozy()) figDo({ x: p.x, z: p.z + SHED.d / 2 + 0.6 }, 'kneel', sayV('done'), heart, 'clear'); }
   } };
   holdTime(); tpBuild(); tpBar();

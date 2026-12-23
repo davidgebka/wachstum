@@ -16291,7 +16291,8 @@ const pzZeichne = (liste, rect) => {
 const pzStart = () => { const tp = treePlace, A = tp && pzArt(tp); tp.liste = A ? pzListe(A.frei) : null; if (A) pzZeichne(tp.liste, A.rect); if (tp.gen && tp.gen.start) tp.pick = tp.gen.start(tp.liste); else if (!tp.pick && tp.liste) tp.pick = pzVorschlag(tp.liste, A); };
 // Vorschlag: ein Platz ohne Schatten auf Beete, nah an der Gartenmitte, aber mit etwas Luft zum Rand des Erlaubten. Danach reicht ein Tipp auf den Knopf.
 const pzVorschlag = (L, A) => {
-  if (!L.length) return null; const m = L.map((p) => ({ p, w: Math.hypot(p.x, p.z - LAWN.z) + (p.shade && p.shade.length ? 100 : 0) - Math.min(3, L.filter((q) => Math.abs(q.x - p.x) < 0.3 && Math.abs(q.z - p.z) < 0.3).length * 0.33) })).sort((a, b) => a.w - b.w)[0].p;
+  if (!L.length) return null; const R = L.map((p) => ({ p, w: Math.hypot(p.x, p.z - LAWN.z) + (p.shade && p.shade.length ? 100 : 0) - Math.min(3, L.filter((q) => Math.abs(q.x - p.x) < 0.3 && Math.abs(q.z - p.z) < 0.3).length * 0.33) })).sort((a, b) => a.w - b.w), W = treePlace.gen && treePlace.gen.wert;
+  const m = (W ? R.filter((q, i) => i % Math.ceil(R.length / 24) === 0).map((q) => ({ p: q.p, w: q.w + W(q.p) })).sort((a, b) => a.w - b.w) : R)[0].p; // teure Wertung nur für eine Auswahl
   return (treePlace.gen ? treePlace.gen.spotAt : A.frei)(m.x, m.z) || m;
 };
 // Platz am Punkt oder der nächste erlaubte daneben: Wer in die grüne Fläche tippt, bekommt immer einen Platz
@@ -16314,7 +16315,8 @@ const pzZieh = (e) => {
   pzZug.weit = Math.max(pzZug.weit, Math.hypot(e.clientX - pzZug.x, e.clientY - pzZug.y)); if (pzZug.weit < 6) return true;
   const g = pzPunkt(e), q = g && (pzZug.ecke ? treePlace.gen.zieh(pzZug.p0, g.x + pzZug.dx, g.z + pzZug.dz, pzZug.ecke) : pzNahe(g.x + pzZug.dx, g.z + pzZug.dz, true)); if (q) { treePlace.pick = q; tpBuild(); tpBar(); } return true;
 };
-const pzEnde = (e) => { if (!pzZug || e.pointerId !== pzZug.id) return false; pzZug = null; return true; };
+// ein Tipp auf den Vorschlag selbst (ohne Ziehen) rückt ihn dorthin, wie ein Tipp daneben
+const pzEnde = (e) => { if (!pzZug || e.pointerId !== pzZug.id) return false; const z = pzZug; pzZug = null; if (e.type === 'pointerup' && z.weit < 6 && !z.ecke && treePlace && treePlace.gen && !treePlace.gen.zieh) tpTap(e.offsetX, e.offsetY); return true; };
 // ---- Griffe an den Ecken ----
 const grBox = $('#griffe'), GRECK = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
 grBox.innerHTML = GRECK.map((q, i) => '<button class="griff" data-g="' + i + '" aria-label="Ecke ziehen: Größe ändern"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M9 7.5l-4.5 4.5L9 16.5M15 7.5l4.5 4.5-4.5 4.5"/></svg></button>').join('');
@@ -17509,7 +17511,7 @@ const lightsPlaceStart = () => {
   // Vorschlag: wie sie zuletzt hing, sonst das erste passende Paar
   let vor = jetzt[0] && jetzt[1] && ankerOk(jetzt[0], jetzt[1]) ? jetzt : null; if (!vor) for (const x of all) { const y = all.find((q) => ankerOk(x, q)); if (y) { vor = [x, y]; break; } }
   goGarden(); animTo({ tx: 0, tz: LAWN.z, ty: 0.6, el: 38, ppm: fitGarden() * 0.9 }, 650); // ganzer Garten im Bild, damit alle Punkte zu sehen sind
-  const waehlbar = () => (von ? all.filter((x) => x === von || ankerOk(von, x)) : all.filter((x) => all.some((y) => ankerOk(x, y))));
+  const waehlbar = () => (von && !(treePlace && treePlace.pick) /* steht ein Paar, beginnt der nächste Tipp neu */ ? all.filter((x) => x === von || ankerOk(von, x)) : all.filter((x) => all.some((y) => ankerOk(x, y))));
   if (vor) von = vor[0];
   treePlace = { pick: vor ? { a: vor[0], b: vor[1] } : null, gen: {
     go: 'Hier aufhängen',
@@ -17517,7 +17519,7 @@ const lightsPlaceStart = () => {
     tap: (x, y) => {
       const best = waehlbar().map((q) => { const s = proj(q.p.x, q.p.y, q.p.z); return { q, d: Math.hypot(s[0] - x, s[1] - y) }; }).sort((a, b) => a.d - b.d)[0];
       if (!best || best.d > 36) { toast(von ? 'Tippe einen der grünen Punkte an. Weiter weg reicht die Kette nicht.' : 'Tippe einen der grünen Punkte an.'); return; }
-      if (best.q === von) { von = null; treePlace.pick = null; } else if (!von || treePlace.pick) { von = best.q; treePlace.pick = null; } else treePlace.pick = { a: von, b: best.q };
+      if (!von || treePlace.pick) { von = best.q; treePlace.pick = null; } else if (best.q === von) von = null; else treePlace.pick = { a: von, b: best.q };
       tpBuild(); tpBar();
     },
     draw: (g, p) => {
@@ -17755,7 +17757,7 @@ const shedPlaceStart = () => {
     spotAt: (x, z) => shedSpotAt(x, z), rect: (p) => { const f = shedFoot(p.x, p.z); return [f.x0, f.x1, f.z0, f.z1]; },
     draw: (G, p) => { if (!p) return; const f = shedFoot(p.x, p.z), m = new THREE.Mesh(shedPrevG, pondPrevM); m.scale.set(f.x1 - f.x0, f.z1 - f.z0, 1); m.rotation.x = -Math.PI / 2; m.position.set((f.x0 + f.x1) / 2, 0.03, (f.z0 + f.z1) / 2); m.renderOrder = 3; G.add(m); },
     text: (p) => { if (!p) return 'Schuppen: neuen Platz im Rasen antippen'; const h = shedShadeEst(p.x, p.z), b = [...new Set(h.map((c) => c.b.id))]; return h.length ? 'Hier nimmt er ' + h.length + ' Feldern (' + beetQs(b) + ') im Juni eine Stunde Sonne oder mehr' : 'Hier wirft er keinen Schatten auf die Beete'; },
-    go: 'Hierher umsetzen', no: 'Dort ist kein Platz: Der Schuppen mit Tonne braucht Rasen und Abstand zu Beeten, Bäumen, Kompost und Teich.',
+    wert: (p) => shedShadeEst(p.x, p.z).length + (Math.hypot(p.x - SHED.x, p.z - SHED.z) < 1.2 ? 100 : 0) /* nicht dort, wo er schon steht */, go: 'Hierher umsetzen', no: 'Dort ist kein Platz: Der Schuppen mit Tonne braucht Rasen und Abstand zu Beeten, Bäumen, Kompost und Teich.',
     done: (p) => { CMD.shedMove({ x: p.x, z: p.z }); toast('Der Schuppen steht jetzt an seinem neuen Platz, Tonne und Werkzeug sind mit umgezogen.'); if (isCozy()) figDo({ x: p.x, z: p.z + SHED.d / 2 + 0.6 }, 'kneel', sayV('done'), heart, 'clear'); }
   } };
   holdTime(); tpBuild(); tpBar();

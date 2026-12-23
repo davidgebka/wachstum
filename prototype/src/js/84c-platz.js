@@ -42,7 +42,8 @@ const pzZeichne = (liste, rect) => {
 const pzStart = () => { const tp = treePlace, A = tp && pzArt(tp); tp.liste = A ? pzListe(A.frei) : null; if (A) pzZeichne(tp.liste, A.rect); if (tp.gen && tp.gen.start) tp.pick = tp.gen.start(tp.liste); else if (!tp.pick && tp.liste) tp.pick = pzVorschlag(tp.liste, A); };
 // Vorschlag: ein Platz ohne Schatten auf Beete, nah an der Gartenmitte, aber mit etwas Luft zum Rand des Erlaubten. Danach reicht ein Tipp auf den Knopf.
 const pzVorschlag = (L, A) => {
-  if (!L.length) return null; const m = L.map((p) => ({ p, w: Math.hypot(p.x, p.z - LAWN.z) + (p.shade && p.shade.length ? 100 : 0) - Math.min(3, L.filter((q) => Math.abs(q.x - p.x) < 0.3 && Math.abs(q.z - p.z) < 0.3).length * 0.33) })).sort((a, b) => a.w - b.w)[0].p;
+  if (!L.length) return null; const R = L.map((p) => ({ p, w: Math.hypot(p.x, p.z - LAWN.z) + (p.shade && p.shade.length ? 100 : 0) - Math.min(3, L.filter((q) => Math.abs(q.x - p.x) < 0.3 && Math.abs(q.z - p.z) < 0.3).length * 0.33) })).sort((a, b) => a.w - b.w), W = treePlace.gen && treePlace.gen.wert;
+  const m = (W ? R.filter((q, i) => i % Math.ceil(R.length / 24) === 0).map((q) => ({ p: q.p, w: q.w + W(q.p) })).sort((a, b) => a.w - b.w) : R)[0].p; // teure Wertung nur für eine Auswahl
   return (treePlace.gen ? treePlace.gen.spotAt : A.frei)(m.x, m.z) || m;
 };
 // Platz am Punkt oder der nächste erlaubte daneben: Wer in die grüne Fläche tippt, bekommt immer einen Platz
@@ -65,7 +66,8 @@ const pzZieh = (e) => {
   pzZug.weit = Math.max(pzZug.weit, Math.hypot(e.clientX - pzZug.x, e.clientY - pzZug.y)); if (pzZug.weit < 6) return true;
   const g = pzPunkt(e), q = g && (pzZug.ecke ? treePlace.gen.zieh(pzZug.p0, g.x + pzZug.dx, g.z + pzZug.dz, pzZug.ecke) : pzNahe(g.x + pzZug.dx, g.z + pzZug.dz, true)); if (q) { treePlace.pick = q; tpBuild(); tpBar(); } return true;
 };
-const pzEnde = (e) => { if (!pzZug || e.pointerId !== pzZug.id) return false; pzZug = null; return true; };
+// ein Tipp auf den Vorschlag selbst (ohne Ziehen) rückt ihn dorthin, wie ein Tipp daneben
+const pzEnde = (e) => { if (!pzZug || e.pointerId !== pzZug.id) return false; const z = pzZug; pzZug = null; if (e.type === 'pointerup' && z.weit < 6 && !z.ecke && treePlace && treePlace.gen && !treePlace.gen.zieh) tpTap(e.offsetX, e.offsetY); return true; };
 // ---- Griffe an den Ecken ----
 const grBox = $('#griffe'), GRECK = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
 grBox.innerHTML = GRECK.map((q, i) => '<button class="griff" data-g="' + i + '" aria-label="Ecke ziehen: Größe ändern"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M9 7.5l-4.5 4.5L9 16.5M15 7.5l4.5 4.5-4.5 4.5"/></svg></button>').join('');

@@ -158,7 +158,7 @@ test.describe('Teil 3a B1 Zeitbedienung', () => {
     for (const m of ['plan', 'cozy', 'watch']) {
       await wechsel(page, m);
       if (m === 'watch') { await expect(page.locator('#secPlant')).toBeHidden(); await expect(page.locator('.tempo')).toBeHidden(); await expect(page.locator('#modeSeg')).toBeVisible(); await expect(page.locator('#infoBtn')).toBeVisible(); continue; } // ruhiger Modus: vom Panel bleiben nur Stufen und Menü
-      await reiter(page, 'zeit');
+      if (m === 'plan') await reiter(page, 'zeit'); // beim Spielen steht das Tempo am Rechner immer unten
       const t = await page.locator('.tempo button').evaluateAll((b) => b.map((x) => [x.textContent.trim(), x.getBoundingClientRect().width > 0]));
       expect(t, m).toEqual([['Pause', true], ['Spielen', true], ['Schnell', true], ['Vorspulen', true]]);
       expect(await page.locator('#wheel').isVisible(), m).toBe(m === 'plan');

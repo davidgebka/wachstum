@@ -140,7 +140,7 @@ const lightsPlaceStart = () => {
   // Vorschlag: wie sie zuletzt hing, sonst das erste passende Paar
   let vor = jetzt[0] && jetzt[1] && ankerOk(jetzt[0], jetzt[1]) ? jetzt : null; if (!vor) for (const x of all) { const y = all.find((q) => ankerOk(x, q)); if (y) { vor = [x, y]; break; } }
   goGarden(); animTo({ tx: 0, tz: LAWN.z, ty: 0.6, el: 38, ppm: fitGarden() * 0.9 }, 650); // ganzer Garten im Bild, damit alle Punkte zu sehen sind
-  const waehlbar = () => (von ? all.filter((x) => x === von || ankerOk(von, x)) : all.filter((x) => all.some((y) => ankerOk(x, y))));
+  const waehlbar = () => (von && !(treePlace && treePlace.pick) /* steht ein Paar, beginnt der nächste Tipp neu */ ? all.filter((x) => x === von || ankerOk(von, x)) : all.filter((x) => all.some((y) => ankerOk(x, y))));
   if (vor) von = vor[0];
   treePlace = { pick: vor ? { a: vor[0], b: vor[1] } : null, gen: {
     go: 'Hier aufhängen',
@@ -148,7 +148,7 @@ const lightsPlaceStart = () => {
     tap: (x, y) => {
       const best = waehlbar().map((q) => { const s = proj(q.p.x, q.p.y, q.p.z); return { q, d: Math.hypot(s[0] - x, s[1] - y) }; }).sort((a, b) => a.d - b.d)[0];
       if (!best || best.d > 36) { toast(von ? 'Tippe einen der grünen Punkte an. Weiter weg reicht die Kette nicht.' : 'Tippe einen der grünen Punkte an.'); return; }
-      if (best.q === von) { von = null; treePlace.pick = null; } else if (!von || treePlace.pick) { von = best.q; treePlace.pick = null; } else treePlace.pick = { a: von, b: best.q };
+      if (!von || treePlace.pick) { von = best.q; treePlace.pick = null; } else if (best.q === von) von = null; else treePlace.pick = { a: von, b: best.q };
       tpBuild(); tpBar();
     },
     draw: (g, p) => {
