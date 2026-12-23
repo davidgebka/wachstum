@@ -60,6 +60,20 @@ Eine Hülle gehört zu einem Beet und ändert nur dort das Klima. Ohne Hülle re
 - **Versäumtes Lüften** zählt nur an Tagen, die man erlebt. War das Spiel zu, hat die Figur gelüftet. Reifetermine rechnen immer mit guter Lüftung, damit sie nicht springen.
 - **Grenzen:** keine Schneelast, keine reißende Folie, keine Heizung, keine Weiße Fliege.
 
+### Dauerkulturen und Beerensträucher (`28i-dauer.js`)
+
+| Kultur | Aufbau (Pflanzjahr, 2., 3., 4. Jahr) | Ernte im vollen Ertrag | Beleg |
+|---|---|---|---|
+| Rhabarber | 0 / 40 / 80 / 100 % | 3,5 kg je Stock, Mitte April bis 24. Juni | Menge und Ende belegt (3–5 kg), Aufbau geschätzt |
+| Topinambur | trägt im ersten Winter | 1,4 kg je Pflanze, Ende Oktober bis Dezember | 8–10 Knollen und Erntezeit belegt, Gewicht geschätzt |
+| Johannisbeere | 0 / 35 / 75 / 100 % | 2,8 kg je Strauch, Ende Juni bis Juli | geschätzt |
+| Himbeere | 0 / 70 / 100 % | 0,6 kg je Feld, Ende Juni bis Juli | geschätzt |
+
+- **Schnitt:** Nach der Ernte alte Triebe herausschneiden (belegt). Wer es lässt, verliert im nächsten Jahr ein Fünftel, nach zwei Jahren zwei Fünftel (geschätzt). War das Spiel zu, hat die Figur geschnitten.
+- **Ausläufer:** Topinambur und Himbeere erobern wie die Minze jedes Jahr ein freies Nachbarfeld (belegt, Tempo geschätzt).
+- **Vögel** holen Johannisbeeren wie Erdbeeren, Himbeeren kaum (geschätzt). Topinambur erntet das Spiel nur bis Jahresende, in Wirklichkeit geht es bis März.
+- **Ligurien** hat nur Topinambur und Himbeere: Rhabarber und Johannisbeere brauchen kalte Winter.
+
 ## 3. Wetter
 
 - Neun Orte in Süddeutschland und Umgebung rechnen mit einer eigenen Jahreskurve, alle anderen mit Monatswerten 1991–2020 (`39-klima.js`, geprüft gegen `tests/klima-mittel.json`).
@@ -166,7 +180,7 @@ Im Winter (NABU, Stunde der Wintervögel, Ergebnistabelle mit 102 440 Gärten, J
 
 ### Noch ohne Quelle
 
-- **Stickstoff:** Basilikum 80, Ringelblume 60, Schnittlauch 80, Thymian 40, Salbei 60, Pfefferminze 100, Rosmarin 45, Oregano 55, Melone 120, Edamame 80, Shiso 85, Negi 155, Komatsuna 110. Gefunden sind nur Düngeversuche (Basilikum 104–200, Oregano 80–120 kg N/ha als beste Gabe, Thymian reagiert kaum), das ist keine Aufnahme. Werte für Kräuter stehen in LfL Bayern, Basisdaten, Tabelle 9d.
+- **Stickstoff:** Basilikum 80, Ringelblume 60, Schnittlauch 80, Thymian 40, Salbei 60, Pfefferminze 100, Rosmarin 45, Oregano 55, Melone 120, Edamame 80, Shiso 85, Negi 155, Komatsuna 110, Rhabarber 170, Topinambur 110, Johannisbeere 80, Himbeere 80. Gefunden sind nur Düngeversuche (Basilikum 104–200, Oregano 80–120 kg N/ha als beste Gabe, Thymian reagiert kaum), das ist keine Aufnahme. Werte für Kräuter stehen in LfL Bayern, Basisdaten, Tabelle 9d.
 - **Vögel:** Winterwerte der übrigen Arten und Werte je Bundesland.
 
 ## 7. Quellen
@@ -204,6 +218,11 @@ Im Winter (NABU, Stunde der Wintervögel, Ergebnistabelle mit 102 440 Gärten, J
 - Pflanzzeiten: https://www.heimwerker.de/tomatengewaechshaus/, https://de.wikibooks.org/wiki/Handbuch_Gem%C3%BCsebau/_Tomate
 - Wärmegewinn: Purdue University, https://www.purdue.edu/hla/sites/hla-happenings/article/high-tunnels-found-effective-for-finishing-cold-tolerant-annuals/; Michigan State University, https://www.canr.msu.edu/hrt/uploads/535/78622/HT-LightTempManagement-2013-10pgs.pdf; Utah State University, https://extension.usu.edu/yardandgarden/research/extending-the-garden-season.pdf
 - Hitze und Lüften: Stiftung Warentest, https://www.test.de/Pflanzen-vor-Hitze-schuetzen-Fuer-eine-gruene-Oase-6222061-0/; Fensteröffner: https://www.bauhaus.info/gewaechshaus-zubehoer/vitavia-gewaechshaus-luefter-thermovent/p/25034914
+
+**Dauerkulturen und Beerensträucher**
+- Rhabarber: LWG Bayern, https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/infoschrift_rhabarber.pdf; Ökotest, https://www.oekotest.de/freizeit-technik/Rhabarber-pflanzen-Mit-diesen-Tipps-gelingt-eine-reiche-Ernte_13804_1.html
+- Beerenobst: Sachsen, https://www.gartenbau.sachsen.de/download/Beerenobst_fuer_den_Garten.pdf; Schnitt der Johannisbeere: LWG Bayern, https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/schnitt_johannisbeere_infoschrift_3165.pdf
+- Topinambur: https://www.gartenjournal.net/topinambur, https://utopia.de/ratgeber/topinambur-einmal-pflanzen-jahrelang-ernten_128815/
 
 **Gartenbau allgemein**
 - Krug, Liebig, Stützel (2002): *Gemüseproduktion*. Heistinger, Arche Noah (2010): *Handbuch Bio-Gemüse*. Meier (2018): *BBCH-Monografie*, JKI.

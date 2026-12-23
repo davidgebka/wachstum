@@ -32,6 +32,11 @@ const PLAN = {
   t: [{ n: 'Thymian', a: 1, m: 130, e: 366, hw: [130, 280], s0: 0.7, s1: 1.1, root: [10, 40], bio: 'stauden' }],
   s: [{ n: 'Salbei', a: 1, m: 120, e: 366, hw: [120, 280], s0: 0.7, s1: 1.15, root: [12, 50], bio: 'stauden' }],
   m: [{ n: 'Pfefferminze', a: 1, m: 120, e: 366, hw: [120, 290], s0: 0.5, s1: 1.2, root: [8, 30], bio: 'stauden' }],
+  // Dauerkulturen und Beerensträucher (Etappe W, I10; Aufbau über Jahre in 28i-dauer.js)
+  h: [{ n: 'Rhabarber', a: 1, m: 108, e: 366, hw: [108, 175], s0: 0.5, s1: 1.5, root: [25, 90], bio: 'stauden' }],
+  u: [{ n: 'Topinambur', a: 1, m: 230, e: 366, hw: [300, 366], s0: 0.3, s1: 2.1, root: [15, 60], bio: 'stauden' }],
+  j: [{ n: 'Johannisbeere', a: 1, m: 172, e: 366, hw: [174, 205], s0: 1.0, s1: 1.45, root: [20, 45], bio: 'stauden' }],
+  q: [{ n: 'Himbeere', a: 1, m: 176, e: 366, hw: [178, 212], s0: 0.9, s1: 1.45, root: [15, 40], bio: 'stauden' }],
   // Mediterrane Kulturen (z. B. Ligurien; regional über REG.crops eingeblendet)
   a: [{ n: 'Artischocke ‚Perinaldo‘', a: 1, m: 115, e: 366, hw: [95, 165], s0: 0.65, s1: 1.4, root: [25, 90], bio: 'stauden' }],
   f: [{ n: 'Fenchel ‚Finocchio‘', a: 205, m: 290, e: 355, hw: [285, 355], s0: 0.35, s1: 1.25, root: [12, 50], bio: 'dikot' }],
@@ -47,10 +52,10 @@ const PLAN = {
   g: [{ n: 'Komatsuna (Senfspinat)', a: 95, m: 138, e: 168, hw: [130, 168], s0: 0.35, s1: 1.15, root: [6, 30], bio: 'dikot' }],
   '.': []
 };
-const NM2 = Object.assign({}, NM, { P: 'Kartoffel', Q: 'Kürbis', R: 'Erdbeere', L: 'Lauch', U: 'Gurke', Y: 'Zucchini', W: 'Melone', D: 'Radieschen', N: 'Spinat', J: 'Petersilie', X: 'Dill', A: 'Mangold', H: 'Erbse', V: 'Rote Bete', I: 'Paprika', c: 'Schnittlauch', t: 'Thymian', s: 'Salbei', m: 'Pfefferminze', a: 'Artischocke', f: 'Fenchel', e: 'Aubergine', r: 'Rosmarin', o: 'Oregano', p: 'Feigenkaktus', d: 'Daikon', y: 'Edamame', i: 'Shiso', n: 'Negi', g: 'Komatsuna', '.': 'Strohmulch' });
+const NM2 = Object.assign({}, NM, { P: 'Kartoffel', Q: 'Kürbis', R: 'Erdbeere', L: 'Lauch', U: 'Gurke', Y: 'Zucchini', W: 'Melone', D: 'Radieschen', N: 'Spinat', J: 'Petersilie', X: 'Dill', A: 'Mangold', H: 'Erbse', V: 'Rote Bete', I: 'Paprika', c: 'Schnittlauch', t: 'Thymian', s: 'Salbei', m: 'Pfefferminze', a: 'Artischocke', f: 'Fenchel', e: 'Aubergine', r: 'Rosmarin', o: 'Oregano', p: 'Feigenkaktus', d: 'Daikon', y: 'Edamame', i: 'Shiso', n: 'Negi', g: 'Komatsuna', h: 'Rhabarber', u: 'Topinambur', j: 'Johannisbeere', q: 'Himbeere', '.': 'Strohmulch' });
 const COL = Object.assign({}, STYLE.g('pflanzen').kultur); // Farben je Kultur im Stil-Paket; Obstarten kommen in 25-obst.js dazu
 // Ernte in kg je Pflanze und Saison (Beispielwerte für Hausgärten)
-const YLD = { T: 4, W: 2.4, b: 0.15, B: 0.25, K: 0.35, E: 0.4, C: 0.12, Z: 0.1, S: 0.35, F: 0.06, P: 0.65, Q: 3.5, R: 0.35, L: 0.3, U: 2.5, Y: 4, D: 0.12, N: 0.25, J: 0.15, X: 0.08, A: 0.9, H: 0.12, V: 0.25, I: 0.6, c: 0.3, t: 0.08, s: 0.15, m: 0.3, a: 0.6, f: 0.45, e: 1.6, r: 0.18, o: 0.12, p: 0.9, d: 1.2, y: 0.35, i: 0.2, n: 0.35, g: 0.28 };
+const YLD = { T: 4, W: 2.4, b: 0.15, B: 0.25, K: 0.35, E: 0.4, C: 0.12, Z: 0.1, S: 0.35, F: 0.06, P: 0.65, Q: 3.5, R: 0.35, L: 0.3, U: 2.5, Y: 4, D: 0.12, N: 0.25, J: 0.15, X: 0.08, A: 0.9, H: 0.12, V: 0.25, I: 0.6, c: 0.3, t: 0.08, s: 0.15, m: 0.3, a: 0.6, f: 0.45, e: 1.6, r: 0.18, o: 0.12, p: 0.9, d: 1.2, y: 0.35, i: 0.2, n: 0.35, g: 0.28, h: 3.5, u: 1.4, j: 2.8, q: 0.6 };
 const REL = {
   T: [['Kohlrabi dahinter im Schatten, ab Juli −12 %', 'belegt'], ['Basilikum gegen Weiße Fliege', 'Überlieferung'], ['nicht neben Kartoffeln: gleiche Kraut- und Braunfäule', 'belegt']],
   b: [['Basilikum gegen Weiße Fliege an Tomaten', 'Überlieferung'], ['steht im Halbschatten der Tomaten', 'Modell']],
@@ -84,7 +89,10 @@ const REL = {
   e: [['braucht viel Sonne und Wärme; verwandt mit Tomate und Paprika', 'belegt'], ['nicht nach Tomate, Kartoffel oder Paprika pflanzen', 'belegt']],
   r: [['immergrüner Halbstrauch, extrem trockenheitsfest an der Trockenmauer', 'belegt'], ['frühe Blüten sind eine wertvolle Bienenweide', 'belegt']],
   o: [['trockenheitsfestes Gewürzkraut, blüht im Sommer voller Bienen', 'belegt'], ['Aroma wird in voller Sonne am stärksten', 'belegt']],
-  '.': [['Stroh hält Feuchte, Kürbis rankt hinein', 'plausibel']]
+  '.': [['Stroh hält Feuchte, Kürbis rankt hinein', 'plausibel']], h: [['nach der Pflanzung zwei Jahre schonen, dann wird der Stock kräftig', 'belegt'], ['nach dem 24. Juni nicht mehr ernten: Die Pflanze sammelt Kraft, und die Säure nimmt zu', 'belegt'], ['Starkzehrer: jedes Jahr Kompost', 'belegt']],
+  u: [['kommt jedes Jahr aus vergessenen Knollen wieder und breitet sich aus', 'belegt'], ['wird bis drei Meter hoch und wirft Schatten', 'belegt'], ['Knollen erst ernten, wenn man sie braucht: Sie halten sich im Boden', 'belegt']],
+  j: [['trägt am besten an zwei- und dreijährigem Holz: nach der Ernte alte Triebe herausschneiden', 'belegt'], ['Amseln holen die reifen Beeren: Netz auflegen', 'belegt']],
+  q: [['abgetragene Ruten nach der Ernte bodennah abschneiden, sie tragen nicht noch einmal', 'belegt'], ['macht Ausläufer in die Nachbarfelder', 'belegt']]
 };
 const EVC = { belegt: 'var(--ok)', plausibel: 'var(--warn)', Modell: 'var(--ok)', schwach: 'var(--warn)', Überlieferung: 'var(--mute)' };
 // ---------- Kulturvorlagen: Termine relativ zur Pflanzung ----------
@@ -97,15 +105,15 @@ const WIN = REG.win;
 const SOWN = { B: 1, C: 1, F: 1, G: 1, M: 1, D: 1, N: 1, J: 1, X: 1, A: 1, H: 1, V: 1, f: 1, d: 1, y: 1, i: 1, g: 1 };
 const VERB = { P: 'legen', Z: 'stecken' };
 // Lichtbedarf: 1 = volle Sonne nötig, 0,3 = verträgt Halbschatten
-const LD = { T: 1, W: 1, Q: 0.9, b: 0.9, P: 0.8, B: 0.8, C: 0.7, Z: 0.7, R: 0.7, M: 0.6, K: 0.5, L: 0.5, E: 0.4, G: 0.4, S: 0.3, F: 0.3, U: 0.9, Y: 0.9, D: 0.6, N: 0.4, J: 0.5, X: 0.7, A: 0.5, H: 0.7, V: 0.6, I: 1, c: 0.5, t: 1, s: 0.9, m: 0.5, a: 0.9, f: 0.7, e: 1, r: 1, o: 0.9, p: 1, d: 0.7, y: 0.9, i: 0.6, n: 0.7, g: 0.5 };
+const LD = { T: 1, W: 1, Q: 0.9, b: 0.9, P: 0.8, B: 0.8, C: 0.7, Z: 0.7, R: 0.7, M: 0.6, K: 0.5, L: 0.5, E: 0.4, G: 0.4, S: 0.3, F: 0.3, U: 0.9, Y: 0.9, D: 0.6, N: 0.4, J: 0.5, X: 0.7, A: 0.5, H: 0.7, V: 0.6, I: 1, c: 0.5, t: 1, s: 0.9, m: 0.5, a: 0.9, f: 0.7, e: 1, r: 1, o: 0.9, p: 1, d: 0.7, y: 0.9, i: 0.6, n: 0.7, g: 0.5, h: 0.5, u: 0.8, j: 0.6, q: 0.7 };
 // Pflanzenfamilien und Anbaupause in Jahren (Fruchtfolge)
-const FAM = { W: 'Kürbis', T: 'Nachtschatten', P: 'Nachtschatten', K: 'Kohl', B: 'Hülsenfrüchte', Q: 'Kürbis', C: 'Doldenblütler', Z: 'Lauch', L: 'Lauch', S: 'Korbblütler', E: 'Korbblütler', M: 'Korbblütler', F: 'Baldrian', b: 'Lippenblütler', G: 'Phacelia', R: 'Rosen', U: 'Kürbis', Y: 'Kürbis', D: 'Kohl', N: 'Fuchsschwanz', J: 'Doldenblütler', X: 'Doldenblütler' , A: 'Fuchsschwanz', H: 'Hülsenfrüchte', V: 'Fuchsschwanz', I: 'Nachtschatten', c: 'Lauch', t: 'Lippenblütler', s: 'Lippenblütler', m: 'Lippenblütler', a: 'Korbblütler', f: 'Doldenblütler', e: 'Nachtschatten', r: 'Lippenblütler', o: 'Lippenblütler', p: 'Kakteen', d: 'Kohl', y: 'Hülsenfrüchte', i: 'Lippenblütler', n: 'Lauch', g: 'Kohl' };
+const FAM = { W: 'Kürbis', T: 'Nachtschatten', P: 'Nachtschatten', K: 'Kohl', B: 'Hülsenfrüchte', Q: 'Kürbis', C: 'Doldenblütler', Z: 'Lauch', L: 'Lauch', S: 'Korbblütler', E: 'Korbblütler', M: 'Korbblütler', F: 'Baldrian', b: 'Lippenblütler', G: 'Phacelia', R: 'Rosen', U: 'Kürbis', Y: 'Kürbis', D: 'Kohl', N: 'Fuchsschwanz', J: 'Doldenblütler', X: 'Doldenblütler' , A: 'Fuchsschwanz', H: 'Hülsenfrüchte', V: 'Fuchsschwanz', I: 'Nachtschatten', c: 'Lauch', t: 'Lippenblütler', s: 'Lippenblütler', m: 'Lippenblütler', a: 'Korbblütler', f: 'Doldenblütler', e: 'Nachtschatten', r: 'Lippenblütler', o: 'Lippenblütler', p: 'Kakteen', d: 'Kohl', y: 'Hülsenfrüchte', i: 'Lippenblütler', n: 'Lauch', g: 'Kohl', h: 'Knöterich', u: 'Korbblütler', j: 'Stachelbeeren', q: 'Rosen' };
 const PAUSE = { Nachtschatten: [3, 0.8, 'Krautfäule und Nematoden'], Kohl: [4, 0.6, 'Kohlhernie'], 'Hülsenfrüchte': [3, 0.85, 'Bodenmüdigkeit'], Lauch: [3, 0.85, 'Lauchmotte und Fäulen'], Doldenblütler: [3, 0.85, 'Möhrenfliege'], Kürbis: [2, 0.9, 'Mehltau im Boden'], Korbblütler: [2, 0.93, 'Fäulen'], Fuchsschwanz: [3, 0.9, 'Fußkrankheiten'] };
-const PEREN = { R: 1, c: 1, t: 1, s: 1, m: 1, a: 1, r: 1, o: 1, p: 1 }, isPerennial = (k) => !!PEREN[k];
+const PEREN = { R: 1, c: 1, t: 1, s: 1, m: 1, a: 1, r: 1, o: 1, p: 1, h: 1, u: 1, j: 1, q: 1 }, isPerennial = (k) => !!PEREN[k];
 // Kräuter kommen als Topfpflanze und tragen schon im ersten Jahr; junge Erdbeeren erst im nächsten
-const YOUNGNEXT = { R: 1 };
+const YOUNGNEXT = { R: 1, h: 1, j: 1, q: 1 };
 // Blüte der mehrjährigen Kräuter (Tag im Jahr): Bienenweide und Nützlinge
-const PERBL = { c: [150, 182], t: [160, 205], s: [150, 182], m: [195, 245], a: [115, 165], r: [65, 150], o: [170, 235], p: [145, 190] };
+const PERBL = { c: [150, 182], t: [160, 205], s: [150, 182], m: [195, 245], a: [115, 165], r: [65, 150], o: [170, 235], p: [145, 190], h: [135, 158], u: [228, 275], j: [102, 122], q: [138, 162] };
 // Hülsenfrüchte binden Stickstoff selbst
 const LEGUM = { B: 1, H: 1, y: 1 };
 // Vorkultur: so viele Tage vor dem Auspflanzen wird auf der Fensterbank gesät (Mittelwerte aus Aussaatkalendern); Kartoffeln werden vorgekeimt
@@ -144,8 +152,8 @@ const fixOverlap = (pl) => { pl.sort((x, y) => x.a - y.a); for (let i = 0; i + 1
 // Große Pflanzen mit eigenem Platzbedarf (SPC, 40-simulation.js) haben keinen Abstand: eine Pflanze füllt ihr Feld.
 const ABST = { eng: { n: 1.15, w: 1.08, y: 1.12, kr: 1.15, t: 'mehr Ertrag, wenn Kompost, Wasser und Schneckenschutz mithalten' }, weit: { n: 0.85, w: 0.93, y: 0.86, kr: 0.87, t: 'weniger Ertrag, dafür genügsam und luftig' } };
 const abOf = (p, f) => (p.ab && ABST[p.ab] ? ABST[p.ab][f] : 1);
-const packPlan = (pl) => pl.map((p) => (p.ab ? [p.k, p.a, p.stop != null ? p.stop : null, p.v || null, p.ab] : p.v ? [p.k, p.a, p.stop != null ? p.stop : null, p.v] : p.stop != null ? [p.k, p.a, p.stop] : [p.k, p.a]));
-const unpackPlan = (a) => fixOverlap((a || []).map(([k, d, stop, v, ab]) => mkPhase(k, d, stop != null || v || ab ? Object.assign({ stop: stop != null ? stop : undefined, v }, ABST[ab] ? { ab } : {}) : null)).filter(Boolean));
+const packPlan = (pl) => pl.map((p) => (p.y ? [p.k, p.a, p.stop != null ? p.stop : null, p.v || null, p.ab || null, p.y, p.ug || 0] : p.ab ? [p.k, p.a, p.stop != null ? p.stop : null, p.v || null, p.ab] : p.v ? [p.k, p.a, p.stop != null ? p.stop : null, p.v] : p.stop != null ? [p.k, p.a, p.stop] : [p.k, p.a]));
+const unpackPlan = (a) => fixOverlap((a || []).map(([k, d, stop, v, ab, y, ug]) => mkPhase(k, d, stop != null || v || ab || y ? Object.assign({ stop: stop != null ? stop : undefined, v: v || undefined }, ABST[ab] ? { ab } : {}, y ? { y, ug: ug || 0 } : {}) : null)).filter(Boolean));
 // Entwicklungstag: welcher Tag im Normaljahr dem Stand der Pflanze entspricht (für Bild und Stadium)
 const devDay = (p, d) => { const t = CROP[p.k]; if (!t || p.m0 == null || p.m === Math.min(366, t.m + (p.sh || 0))) return d - (p.sh || 0); if (d < p.m) return t.a + (d - p.a) * (t.m - t.a) / Math.max(1, p.m - p.a); return t.m + (d - p.m); };
 const endOf = (p) => (p.stop != null ? p.stop : p.e);
@@ -163,7 +171,7 @@ const TT = {
   W: [['a', 20, 'a', 50, 'Melonen: Ranken hochleiten oder auf Stroh legen']],
   U: [['a', 14, 'a', 45, 'Gurken an der Rankhilfe hochleiten']], H: [['a', 20, 'a', 40, 'Erbsen: Reisig oder Netz stecken']],
   V: [['a', 18, 'a', 35, 'Rote Bete vereinzeln']], I: [['a', 10, 'a', 40, 'Paprika an einen Stab binden']],
-  c: [[null, 185, null, 200, 'Schnittlauch nach der Blüte zurückschneiden']], s: [[null, 90, null, 110, 'Salbei zurückschneiden']]
+  c: [[null, 185, null, 200, 'Schnittlauch nach der Blüte zurückschneiden']], s: [[null, 90, null, 110, 'Salbei zurückschneiden']], h: [[null, 128, null, 155, 'Rhabarber: Blütenstiele ausbrechen, sie kosten Kraft']], u: [[null, 312, null, 340, 'Topinambur: Stängel handbreit über dem Boden abschneiden']]
 };
-const HARV = { A: 'Mangold: äußere Blätter abschneiden', H: 'Erbsen pflücken, solange die Hülsen prall und grün sind', V: 'Rote Bete mit 5–8 cm ziehen', I: 'Paprika grün oder rot ernten', c: 'Schnittlauch handbreit über dem Boden schneiden', t: 'Thymianzweige schneiden', s: 'Salbeiblätter zupfen', m: 'Minzetriebe schneiden', U: 'Gurken jung ernten, alle 2–3 Tage', Y: 'Zucchini mit etwa 20 cm ernten', W: 'Melonen ernten, wenn sie duften und sich der Stiel löst', D: 'Radieschen ernten, bevor sie pelzig werden', N: 'Spinat vor dem Schossen ernten', J: 'Petersilie außen abschneiden', X: 'Dillspitzen laufend ernten', B: 'Bohnen alle 2–3 Tage pflücken', R: 'Erdbeeren pflücken', K: 'Kohlrabi ernten, bevor er holzig wird', P: 'Kartoffeln ernten, wenn das Kraut welkt', Q: 'Kürbisse ernten, wenn der Stiel verkorkt', L: 'Lauch nach Bedarf ernten', b: 'Basilikum laufend entspitzen und ernten', C: 'Möhren nach Bedarf ziehen' };
+const HARV = { A: 'Mangold: äußere Blätter abschneiden', H: 'Erbsen pflücken, solange die Hülsen prall und grün sind', V: 'Rote Bete mit 5–8 cm ziehen', I: 'Paprika grün oder rot ernten', c: 'Schnittlauch handbreit über dem Boden schneiden', t: 'Thymianzweige schneiden', s: 'Salbeiblätter zupfen', m: 'Minzetriebe schneiden', U: 'Gurken jung ernten, alle 2–3 Tage', Y: 'Zucchini mit etwa 20 cm ernten', W: 'Melonen ernten, wenn sie duften und sich der Stiel löst', D: 'Radieschen ernten, bevor sie pelzig werden', N: 'Spinat vor dem Schossen ernten', J: 'Petersilie außen abschneiden', X: 'Dillspitzen laufend ernten', B: 'Bohnen alle 2–3 Tage pflücken', R: 'Erdbeeren pflücken', K: 'Kohlrabi ernten, bevor er holzig wird', P: 'Kartoffeln ernten, wenn das Kraut welkt', Q: 'Kürbisse ernten, wenn der Stiel verkorkt', L: 'Lauch nach Bedarf ernten', b: 'Basilikum laufend entspitzen und ernten', C: 'Möhren nach Bedarf ziehen', h: 'Rhabarberstangen herausdrehen, nicht abschneiden, höchstens die Hälfte', u: 'Topinambur ausgraben, so viel du brauchst', j: 'Johannisbeeren mit der ganzen Rispe pflücken', q: 'Himbeeren pflücken, wenn sie sich leicht lösen' };
 const NOHARV = { M: 1, G: 1 };

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.48",
-    "generatedAt": "2026-12-23T12:40:20.583Z",
+    "version": "0.49",
+    "generatedAt": "2026-12-23T13:13:34.193Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -50,7 +50,11 @@
         "c",
         "t",
         "s",
-        "m"
+        "m",
+        "h",
+        "u",
+        "j",
+        "q"
       ],
       "tanks": [
         "tonne",
@@ -248,6 +252,22 @@
         "m": [
           90,
           260
+        ],
+        "h": [
+          80,
+          115
+        ],
+        "u": [
+          75,
+          120
+        ],
+        "j": [
+          70,
+          115
+        ],
+        "q": [
+          70,
+          120
         ]
       },
       "cats": [
@@ -1820,7 +1840,11 @@
         "N",
         "J",
         "c",
-        "m"
+        "m",
+        "h",
+        "u",
+        "j",
+        "q"
       ],
       "tanks": [
         "fass",
@@ -2030,6 +2054,22 @@
         "m": [
           105,
           260
+        ],
+        "h": [
+          95,
+          125
+        ],
+        "u": [
+          95,
+          135
+        ],
+        "j": [
+          90,
+          125
+        ],
+        "q": [
+          90,
+          130
         ],
         "d": [
           215,
@@ -3166,6 +3206,11 @@
           "ここ、もっと良くなるよ。",
           "ここから始めようかな。"
         ],
+        "rute": [
+          "古い枝を切って、風を通そう。",
+          "ちょきん。来年は若い枝が実をつけるよ。",
+          "これで株がすっきりしたね。"
+        ],
         "huelle_bau": [
           "あったかい場所になるよ。",
           "まず寸法を測ってっと。",
@@ -4235,6 +4280,21 @@
           }
         ],
         [
+          "kinpira",
+          "Topinambur-Kinpira (菊芋のきんぴら)",
+          {
+            "u": 0.5,
+            "C": 0.1
+          }
+        ],
+        [
+          "cassis_jam",
+          "Kassis-Konfitüre (カシスジャム)",
+          {
+            "j": 0.8
+          }
+        ],
+        [
           "hachimitsu",
           "Daikon in Honig (大根はちみつ)",
           {
@@ -4457,6 +4517,10 @@
         "D": "ラディッシュ",
         "N": "ほうれん草",
         "J": "パセリ",
+        "u": "菊芋",
+        "j": "カシス",
+        "q": "ラズベリー",
+        "h": "ルバーブ",
         "c": "チャイブ",
         "m": "ミント",
         "E": "エンダイブ",
@@ -4644,7 +4708,9 @@
         "R",
         "t",
         "s",
-        "m"
+        "m",
+        "u",
+        "q"
       ],
       "tanks": [
         "zisterne",
@@ -4715,6 +4781,8 @@
           60,
           290
         ],
+        "h": "Mag keine heißen Sommer und braucht Winterkälte",
+        "j": "Braucht kalte Winter, damit sie blüht",
         "d": [
           225,
           290
@@ -4862,6 +4930,22 @@
         "m": [
           60,
           290
+        ],
+        "h": [
+          80,
+          115
+        ],
+        "u": [
+          45,
+          110
+        ],
+        "j": [
+          70,
+          115
+        ],
+        "q": [
+          40,
+          100
         ],
         "a": [
           1,
@@ -6029,6 +6113,11 @@
           "Mi è venuta un'idea.",
           "Qui si può fare di meglio.",
           "Comincio da qui."
+        ],
+        "rute": [
+          "Via i rami vecchi, dentro la luce.",
+          "Zac! L'anno prossimo fruttano i giovani.",
+          "Così la pianta respira."
         ],
         "huelle_bau": [
           "Diventerà un bel posticino caldo.",
@@ -7305,6 +7394,10 @@
         "K": "cavolo rapa",
         "X": "aneto",
         "V": "barbabietole",
+        "u": "topinambur",
+        "q": "lamponi",
+        "h": "rabarbaro",
+        "j": "ribes",
         "c": "erba cipollina",
         "d": "daikon",
         "y": "edamame",
@@ -9880,6 +9973,204 @@
         "colors": {
           "classic": "#2f9e6e",
           "paper": "#6e9f62"
+        },
+        "regions": [
+          "sued",
+          "jp",
+          "lig"
+        ]
+      },
+      "h": {
+        "k": "h",
+        "name": "Rhabarber",
+        "family": "Knöterich",
+        "yieldKg": 3.5,
+        "perennial": true,
+        "preDays": null,
+        "pik": false,
+        "harden": false,
+        "plan": [
+          {
+            "n": "Rhabarber",
+            "a": 1,
+            "m": 108,
+            "e": 366,
+            "hw": [
+              108,
+              175
+            ],
+            "s0": 0.5,
+            "s1": 1.5,
+            "root": [
+              25,
+              90
+            ],
+            "bio": "stauden"
+          }
+        ],
+        "rel": [
+          [
+            "nach der Pflanzung zwei Jahre schonen, dann wird der Stock kräftig",
+            "belegt"
+          ],
+          [
+            "nach dem 24. Juni nicht mehr ernten: Die Pflanze sammelt Kraft, und die Säure nimmt zu",
+            "belegt"
+          ],
+          [
+            "Starkzehrer: jedes Jahr Kompost",
+            "belegt"
+          ]
+        ],
+        "colors": {
+          "classic": "#b8474a",
+          "paper": "#ea5c55"
+        },
+        "regions": [
+          "sued",
+          "jp"
+        ]
+      },
+      "u": {
+        "k": "u",
+        "name": "Topinambur",
+        "family": "Korbblütler",
+        "yieldKg": 1.4,
+        "perennial": true,
+        "preDays": null,
+        "pik": false,
+        "harden": false,
+        "plan": [
+          {
+            "n": "Topinambur",
+            "a": 1,
+            "m": 230,
+            "e": 366,
+            "hw": [
+              300,
+              366
+            ],
+            "s0": 0.3,
+            "s1": 2.1,
+            "root": [
+              15,
+              60
+            ],
+            "bio": "stauden"
+          }
+        ],
+        "rel": [
+          [
+            "kommt jedes Jahr aus vergessenen Knollen wieder und breitet sich aus",
+            "belegt"
+          ],
+          [
+            "wird bis drei Meter hoch und wirft Schatten",
+            "belegt"
+          ],
+          [
+            "Knollen erst ernten, wenn man sie braucht: Sie halten sich im Boden",
+            "belegt"
+          ]
+        ],
+        "colors": {
+          "classic": "#d9b23a",
+          "paper": "#e8ad2e"
+        },
+        "regions": [
+          "sued",
+          "jp",
+          "lig"
+        ]
+      },
+      "j": {
+        "k": "j",
+        "name": "Johannisbeere",
+        "family": "Stachelbeeren",
+        "yieldKg": 2.8,
+        "perennial": true,
+        "preDays": null,
+        "pik": false,
+        "harden": false,
+        "plan": [
+          {
+            "n": "Johannisbeere",
+            "a": 1,
+            "m": 172,
+            "e": 366,
+            "hw": [
+              174,
+              205
+            ],
+            "s0": 1,
+            "s1": 1.45,
+            "root": [
+              20,
+              45
+            ],
+            "bio": "stauden"
+          }
+        ],
+        "rel": [
+          [
+            "trägt am besten an zwei- und dreijährigem Holz: nach der Ernte alte Triebe herausschneiden",
+            "belegt"
+          ],
+          [
+            "Amseln holen die reifen Beeren: Netz auflegen",
+            "belegt"
+          ]
+        ],
+        "colors": {
+          "classic": "#c2273a",
+          "paper": "#b11e16"
+        },
+        "regions": [
+          "sued",
+          "jp"
+        ]
+      },
+      "q": {
+        "k": "q",
+        "name": "Himbeere",
+        "family": "Rosen",
+        "yieldKg": 0.6,
+        "perennial": true,
+        "preDays": null,
+        "pik": false,
+        "harden": false,
+        "plan": [
+          {
+            "n": "Himbeere",
+            "a": 1,
+            "m": 176,
+            "e": 366,
+            "hw": [
+              178,
+              212
+            ],
+            "s0": 0.9,
+            "s1": 1.45,
+            "root": [
+              15,
+              40
+            ],
+            "bio": "stauden"
+          }
+        ],
+        "rel": [
+          [
+            "abgetragene Ruten nach der Ernte bodennah abschneiden, sie tragen nicht noch einmal",
+            "belegt"
+          ],
+          [
+            "macht Ausläufer in die Nachbarfelder",
+            "belegt"
+          ]
+        ],
+        "colors": {
+          "classic": "#c9486a",
+          "paper": "#aa5774"
         },
         "regions": [
           "sued",
@@ -13638,6 +13929,7 @@
       "pet_dog",
       "build_go",
       "build_wait",
+      "rute",
       "huelle_bau",
       "hauf",
       "hzu",
@@ -14287,6 +14579,11 @@
         "Heute ruht die Baustelle.",
         "Erst muss das Wetter passen."
       ],
+      "rute": [
+        "Alte Triebe raus, Licht rein.",
+        "Schnipp. Nächstes Jahr tragen die jungen.",
+        "So bleibt der Strauch luftig."
+      ],
       "huelle_bau": [
         "Das wird ein warmes Plätzchen.",
         "Erst messen, dann bauen.",
@@ -14792,7 +15089,7 @@
           "id": "crops",
           "label": "crops + win",
           "status": "ok",
-          "detail": "30 Kulturen"
+          "detail": "34 Kulturen"
         },
         {
           "id": "birds",
@@ -14858,7 +15155,7 @@
           "id": "say",
           "label": "SAYS (Basis)",
           "status": "ok",
-          "detail": "122/122 (Quelle: 64-sprueche.js)"
+          "detail": "123/123 (Quelle: 64-sprueche.js)"
         }
       ]
     },
@@ -14896,7 +15193,7 @@
           "id": "crops",
           "label": "crops + win",
           "status": "ok",
-          "detail": "27 Kulturen"
+          "detail": "31 Kulturen"
         },
         {
           "id": "birds",
@@ -14974,7 +15271,7 @@
           "id": "recipes",
           "label": "recipes (≥6)",
           "status": "ok",
-          "detail": "15 Rezepte"
+          "detail": "17 Rezepte"
         },
         {
           "id": "goals",
@@ -14986,7 +15283,7 @@
           "id": "say",
           "label": "SAYS 100%",
           "status": "ok",
-          "detail": "122/122"
+          "detail": "123/123"
         }
       ]
     },
@@ -15024,7 +15321,7 @@
           "id": "crops",
           "label": "crops + win",
           "status": "ok",
-          "detail": "28 Kulturen"
+          "detail": "30 Kulturen"
         },
         {
           "id": "birds",
@@ -15114,7 +15411,7 @@
           "id": "say",
           "label": "SAYS 100%",
           "status": "ok",
-          "detail": "122/122"
+          "detail": "123/123"
         }
       ]
     }

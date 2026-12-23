@@ -39,7 +39,7 @@ const tutShow = () => {
   el.hidden = !on; document.body.classList.toggle('guiding', on); document.body.classList.remove('gsow'); document.body.classList.toggle('gwetter', !!S && S.k === 'wetter');
   if (neu) {
     const [t, x] = REG.intro[introI], txt = 'neu|' + introI; if (txt === tutTxt) return; tutTxt = txt;
-    el.innerHTML = '<span>Neu hier: ' + esc(REG.n) + ' · ' + (introI + 1) + ' von ' + REG.intro.length + '</span><b>' + esc(t) + '</b><p>' + esc(x) + '</p><div class="coachB"><button id="coachOk">' + (introI + 1 < REG.intro.length ? 'Weiter' : 'Los geht’s') + '</button><button id="coachX">Überspringen</button></div>';
+    el.innerHTML = '<span>Neu hier: ' + esc(REG.n) + ' · ' + (introI + 1) + '\u00a0von\u00a0' + REG.intro.length + '</span><b>' + esc(t) + '</b><p>' + esc(x) + '</p><div class="coachB"><button id="coachOk">' + (introI + 1 < REG.intro.length ? 'Weiter' : 'Los geht’s') + '</button><button id="coachX">Überspringen</button></div>';
     $('#coachOk').onclick = () => introWeiter(); $('#coachX').onclick = () => introWeiter(true); return;
   }
   if (!on) { tutTxt = ''; return; }

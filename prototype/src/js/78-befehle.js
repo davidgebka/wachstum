@@ -138,7 +138,7 @@ const ripeIn = (b, d) => {
   if (ripeCache[key]) return ripeCache[key];
   const hk = harvestByK(b.cells, NSTART, d), all = harvestByK(b.cells, 1, 366), out = [];
   Object.keys(hk).forEach((k) => {
-    if (!b.cells.some((c) => c.plan.some((p) => p.k === k && d >= p.a && d <= endOf(p) + 5))) return;
+    if (!b.cells.some((c) => c.plan.some((p) => p.k === k && d >= p.a && d <= (isPerennial(k) && p.hw && p.stop == null ? Math.min(endOf(p), p.hw[1] + 10) : endOf(p) + 5)))) return;
     const left = hk[k] - pickedOf(b.id, k), tot = all[k] || hk[k];
     if (left >= Math.max(0.04, Math.min(0.3, tot * 0.2))) out.push([k, left]);
   });

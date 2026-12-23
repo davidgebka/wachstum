@@ -12,11 +12,11 @@
 // Die Bedarfswerte für Gemüse schließen einen Vorrat im Boden zur Ernte ein, die Aufnahme liegt darunter. Kürbis lag
 // mit 190 über dem Bedarfswert (140 bei 400 dt/ha) und ist auf 130 gesenkt. Tomate, Basilikum, Ringelblume und Phacelia
 // stehen nicht in der Tabelle. Vergleich je Kultur in docs/modell.md, Abschnitt 6.
-const NUP = { W: 120, T: 200, b: 80, M: 60, B: 110, B2: 110, B2p: 110, K: 180, E: 120, C: 110, Z: 110, S: 90, F: 50, G: 80, P: 150, Q: 130, R: 90, L: 160, U: 140, Y: 170, D: 60, N: 120, J: 110, X: 70, A: 150, H: 50, V: 160, I: 170, c: 80, t: 40, s: 60, m: 100, a: 140, f: 130, e: 190, r: 45, o: 55, d: 135, y: 80, i: 85, n: 155, g: 110 };
+const NUP = { W: 120, T: 200, b: 80, M: 60, B: 110, B2: 110, B2p: 110, K: 180, E: 120, C: 110, Z: 110, S: 90, F: 50, G: 80, P: 150, Q: 130, R: 90, L: 160, U: 140, Y: 170, D: 60, N: 120, J: 110, X: 70, A: 150, H: 50, V: 160, I: 170, c: 80, t: 40, s: 60, m: 100, a: 140, f: 130, e: 190, r: 45, o: 55, d: 135, y: 80, i: 85, n: 155, g: 110, h: 170, u: 110, j: 80, q: 80 };
 const NFIX = { B: 0.65 };
-const SPREAD = { W: 0.6, T: 0.45, Q: 0.7, P: 0.35, K: 0.2, B: 0.25, G: 0.3, E: 0.2, L: 0.15, R: 0.2, M: 0.2, U: 0.3, Y: 0.6 };
-const KC = { W: 1.0, T: 1.15, b: 0.9, M: 0.9, B: 1.05, K: 1.05, E: 1.0, C: 1.05, Z: 1.05, S: 1.0, F: 0.8, G: 0.9, P: 1.15, Q: 1.0, R: 0.85, L: 1.0, U: 1.0, Y: 0.95, D: 0.9, N: 1.0, J: 0.9, X: 0.9, A: 1.0, H: 1.15, V: 1.05, I: 1.05, c: 0.9, t: 0.7, s: 0.7, m: 0.95, a: 1.0, f: 1.0, e: 1.05, r: 0.65, o: 0.7, d: 0.95, y: 1.05, i: 0.9, n: 1.0, g: 0.95 }; // FAO-56 Tab. 12, Kc mitte (Kräuter: Schätzung)
-const SLUG = { W: 0.7, S: 1, K: 0.9, E: 0.9, b: 0.8, B: 0.7, Q: 0.7, F: 0.6, C: 0.3, T: 0.2, M: 0.3, U: 0.8, Y: 0.6, D: 0.4, N: 0.6, J: 0.5, X: 0.3, A: 0.5, H: 0.3, V: 0.3, I: 0.4, c: 0.1, t: 0, s: 0.1, m: 0.2, a: 0.3, f: 0.4, e: 0.2, r: 0, o: 0, d: 0.4, y: 0.5, i: 0.4, n: 0.15, g: 0.75 };
+const SPREAD = { W: 0.6, T: 0.45, Q: 0.7, P: 0.35, K: 0.2, B: 0.25, G: 0.3, E: 0.2, L: 0.15, R: 0.2, M: 0.2, U: 0.3, Y: 0.6, h: 0.5, u: 0.3, j: 0.4, q: 0.25 };
+const KC = { W: 1.0, T: 1.15, b: 0.9, M: 0.9, B: 1.05, K: 1.05, E: 1.0, C: 1.05, Z: 1.05, S: 1.0, F: 0.8, G: 0.9, P: 1.15, Q: 1.0, R: 0.85, L: 1.0, U: 1.0, Y: 0.95, D: 0.9, N: 1.0, J: 0.9, X: 0.9, A: 1.0, H: 1.15, V: 1.05, I: 1.05, c: 0.9, t: 0.7, s: 0.7, m: 0.95, a: 1.0, f: 1.0, e: 1.05, r: 0.65, o: 0.7, d: 0.95, y: 1.05, i: 0.9, n: 1.0, g: 0.95, h: 1.0, u: 1.1, j: 0.95, q: 1.0 }; // FAO-56 Tab. 12, Kc mitte (Kräuter: Schätzung)
+const SLUG = { W: 0.7, S: 1, K: 0.9, E: 0.9, b: 0.8, B: 0.7, Q: 0.7, F: 0.6, C: 0.3, T: 0.2, M: 0.3, U: 0.8, Y: 0.6, D: 0.4, N: 0.6, J: 0.5, X: 0.3, A: 0.5, H: 0.3, V: 0.3, I: 0.4, c: 0.1, t: 0, s: 0.1, m: 0.2, a: 0.3, f: 0.4, e: 0.2, r: 0, o: 0, d: 0.4, y: 0.5, i: 0.4, n: 0.15, g: 0.75, h: 0.3, u: 0.3, j: 0, q: 0.1 };
 // Arbeiten für den Winter, die nur Regentonne und Übergang ins nächste Jahr betreffen (siehe unten)
 const WINTER_ACTS = ['cover', 'empty', 'mend'];
 const NSTART = 75, CELLA = CELL * CELL, TANK1 = 300, ROOF = 9, Y0 = 2026;
@@ -108,7 +108,7 @@ const sunSamples = (d) => {
   const o = []; for (let h = 4.5; h <= 21.75; h += 0.5) { const q = sunAt(d, h); if (q.el < 0.09) continue; o.push([-Math.sin(q.az), Math.cos(q.az), Math.sin(q.az) * Math.cos(q.el), Math.sin(q.el), -Math.cos(q.az) * Math.cos(q.el), Math.tan(q.el)]); }
   return (sunCache[key] = o);
 };
-const HF0 = { W: 0.18, T: 0.68, P: 0.3, Q: 0.16, L: 0.3, G: 0.24, M: 0.22, R: 0.1, U: 0.68, Y: 0.35, X: 0.4, A: 0.35, H: 0.55, V: 0.25, I: 0.45, c: 0.25, t: 0.15, s: 0.35, m: 0.35 };
+const HF0 = { W: 0.18, T: 0.68, P: 0.3, Q: 0.16, L: 0.3, G: 0.24, M: 0.22, R: 0.1, U: 0.68, Y: 0.35, X: 0.4, A: 0.35, H: 0.55, V: 0.25, I: 0.45, c: 0.25, t: 0.15, s: 0.35, m: 0.35, h: 0.3, u: 0.9, j: 0.62, q: 0.75 };
 const sizeAt = (c, d) => { const p = phaseOf(c, d); if (!p) return [0, 0]; const g = SS(p.a, p.m, d), sc = p.s0 + (p.s1 - p.s0) * g; if (ranktHoch(c.b, p)) return [0.5 * sc, 1 + (sc - 1) * 0.25]; /* am Gerüst: schmal und locker */ return [(HF0[p.k] || 0.18) * sc, p.k === 'T' ? 1 + (sc - 1) * 0.5 : sc]; };
 // Baumkronen als Kugeln je Lichttag: Mitte, Radius mit Laub (kahl wirft der Baum im Modell keinen Schatten)
 let tlC = [-1, null];
@@ -140,7 +140,7 @@ const bedLight = (b, part) => {
 const lightStress = (k, rl) => (rl >= 0.75 ? 1 : 1 - (LD[k] || 0.6) * (0.75 - rl) / 0.75 * 0.8);
 // Entwicklung nach Wärmesumme: Basistemperatur je Kultur, Bezug ist das Normaljahr in Ulm.
 // Wärmere Orte und Jahre bringen Reife und Ernte früher, kühle später. Herbstfrost beendet frostempfindliche Kulturen.
-const BT = { W: 12, T: 8, b: 9, Q: 8, B: 7, P: 6, M: 6, E: 5, K: 5, R: 5, S: 4, C: 4, Z: 4, L: 4, G: 4, F: 3, U: 10, Y: 9, D: 4, N: 3, J: 4, X: 5, A: 5, H: 4, V: 5, I: 10, c: 4, t: 5, s: 5, m: 5, a: 5, f: 4, e: 11, r: 5, o: 5, d: 4, y: 8, i: 8, n: 4, g: 3 };
+const BT = { W: 12, T: 8, b: 9, Q: 8, B: 7, P: 6, M: 6, E: 5, K: 5, R: 5, S: 4, C: 4, Z: 4, L: 4, G: 4, F: 3, U: 10, Y: 9, D: 4, N: 3, J: 4, X: 5, A: 5, H: 4, V: 5, I: 10, c: 4, t: 5, s: 5, m: 5, a: 5, f: 4, e: 11, r: 5, o: 5, d: 4, y: 8, i: 8, n: 4, g: 3, h: 3, u: 6, j: 4, q: 5 };
 const STORMK = { W: 0.5, T: 1, B: 1, Y: 1, Q: 1, U: 1, e: 0.7, y: 0.4 }; // Kulturen, die ein Sturm knickt: Tomate, Bohne, Zucchini, Kürbis, Gurke
 const FROSTK = { W: 1, T: 1, b: 1, Q: 1, B: 1, P: 0.7, M: 0.4, G: 0.3, E: 0.2, U: 1, Y: 1, X: 0.3, D: 0.1, A: 0.1, H: 0.05, V: 0.2, I: 1, a: 0.1, f: 0.15, e: 1, y: 0.9, i: 0.9, d: 0.1, g: 0.05 };
 const age0 = (p, d) => d - p.a;
@@ -225,9 +225,9 @@ const titsOn = () => !!GARD.nest && st.year >= GARD.nest;
 // Bestäubung: Kürbis und Erdbeere brauchen Insekten. Hummeln fliegen ab etwa 8 °C, Honigbienen ab gut 12 °C,
 // bei Regen kaum. Blühpflanzen im Garten (Ringelblume, Phacelia, Basilikum) locken mehr Bestäuber an.
 // Gurke und Zucchini: Freilandsorten brauchen meist Insekten (parthenokarpe Sorten nicht), daher etwas weniger als beim Kürbis.
-const POLL = { W: 0.35, Q: 0.4, R: 0.2, U: 0.25, Y: 0.35 }; // Anteil des Ertrags, der an der Bestäubung hängt
+const POLL = { W: 0.35, Q: 0.4, R: 0.2, U: 0.25, Y: 0.35, j: 0.3, q: 0.25 }; // Anteil des Ertrags, der an der Bestäubung hängt
 // Blütezeit nach Entwicklung (Tag der Vorlage): Kürbis, Gurke, Zucchini, Dill
-const BLOOMW = { Q: [185, 238], W: [180, 225], U: [172, 250], Y: [168, 262], X: [185, 225] };
+const BLOOMW = { Q: [185, 238], W: [180, 225], U: [172, 250], Y: [168, 262], X: [185, 225], j: [102, 122], q: [138, 162] };
 const bloomX = (p, d) => { const w = BLOOMW[p.k]; if (!w) return false; const x = devDay(p, d); return x >= w[0] && x < w[1]; };
 const pollWin = (p, d) => (BLOOMW[p.k] && p.k !== 'X' ? bloomX(p, d) : p.k === 'R' ? d >= seas('erdbBlueteVon') && d < seas('erdbBlueteBis') : false);
 const blooms = (c, d) => { const p = phaseOf(c, d); if (!p) return false; const x = devDay(p, d); return (p.k === 'M' && d > p.a + 40) || (p.k === 'G' && d > p.m - 12) || (BLOOMW[p.k] && bloomX(p, d)) || (p.k === 'R' && x >= 115 && x < 152) || (p.k === 'b' && d > p.m - 5) || (p.k === 'T' && x > 150 && x < 245) || (p.k === 'B' && x > 165 && x < 200) || (p.k === 'P' && x >= 165 && x < 194) || (PERBL[p.k] && d >= PERBL[p.k][0] && d < PERBL[p.k][1]) || (p.k === 'H' && x > 150 && x < 172) || (p.k === 'I' && x > 185 && x < 250); };
@@ -261,7 +261,7 @@ const runSim = (o) => {
   const F = () => list.map(() => new Float32Array(368)), F1 = () => list.map(() => new Float32Array(368).fill(1));
   if (!dry) { ns = F(); nst = F1(); ws = F(); wst = F1(); ls = F1(); hs = F(); sd = F(); vig = F1(); tankA = new Float32Array(368); capA = new Float32Array(368); tapA = new Float32Array(368); fromA = new Float32Array(368); kpA = new Float32Array(368); spA = new Float32Array(368); }
   const cmp = {}, gml = {}, gmUntil = {}, wat = {}, leaf = {}, slug = {}, flc = {}, spr = {}, tie = {}, jaet = {};
-  ACTS.forEach((e) => { if ((e.y || Y0) !== y || HEAPACT.includes(e.t) || (NUTZACT.includes(e.t) && e.t !== 'nputz') || e.t === 'poop' || e.t === 'grass' || e.t === 'shoo' || e.t === 'rinse' || e.t === 'fishfeed' || e.t === 'hedgecut' || e.t === 'bathfill' || HACTS.includes(e.t) || WINTER_ACTS.includes(e.t)) return; const m = e.t === 'gmulch' ? gml : e.t === 'comp' ? cmp : e.t === 'water' ? wat : e.t === 'leaf' ? leaf : e.t === 'fleece' ? flc : e.t === 'tie' ? tie : e.t === 'spray' ? spr : e.t === 'weed' || e.t === 'nputz' ? jaet : slug; (m[e.d] = m[e.d] || []).push(e); });
+  ACTS.forEach((e) => { if ((e.y || Y0) !== y || HEAPACT.includes(e.t) || (NUTZACT.includes(e.t) && e.t !== 'nputz') || e.t === 'poop' || e.t === 'grass' || e.t === 'shoo' || e.t === 'rinse' || e.t === 'fishfeed' || e.t === 'hedgecut' || e.t === 'bathfill' || HACTS.includes(e.t) || e.t === 'rute' || WINTER_ACTS.includes(e.t)) return; const m = e.t === 'gmulch' ? gml : e.t === 'comp' ? cmp : e.t === 'water' ? wat : e.t === 'leaf' ? leaf : e.t === 'fleece' ? flc : e.t === 'tie' ? tie : e.t === 'spray' ? spr : e.t === 'weed' || e.t === 'nputz' ? jaet : slug; (m[e.d] = m[e.d] || []).push(e); });
   const fleeceOn = {}, tieOn = {};
   // Regentonne im Winter: geleert (Fallrohr umgelegt) bleibt sie bis Jahresende leer. Steht sie in einer strengen Frostnacht
   // (unter −7 °C) noch mehr als halb voll, friert sie auf und reißt; gerissen hält sie nur noch 40 %, bis sie geflickt ist.
@@ -420,13 +420,13 @@ const runSim = (o) => {
   const yf = pa.map((arr, q) => arr.map((A, i) => {
     if (!(A.w > 0)) return 0; // nie gewachsen (z. B. von einer anderen Pflanzung verdeckt)
     A.room = roomOf(list[q], list[q].plan[i]); A.sp = Math.pow(Math.min(1, A.room), 0.6); // enger gepflanzt: weniger je Pflanze, etwas mehr je m²
-    return (0.15 + 0.85 * A.s / A.w) * (A.l / A.lw) * (A.hw ? A.h / A.hw : 1) * (A.est != null ? A.est : 1) * A.rot * A.sp * abOf(list[q].plan[i], 'y') * (list[q].plan[i].vy || 1) * (A.rk = rankErtrag(list[q].b, list[q].plan[i])) * (A.af = 1 - 0.45 * Math.min(1, (A.ap || 0) / A.w)) * (A.pf = POLL[list[q].plan[i].k] && A.pw ? 1 - POLL[list[q].plan[i].k] * (1 - A.po / A.pw) : 1) * (A.bf = 1 - birdBed(list[q], list[q].plan[i])) * (A.he = hErtrag(list[q].b, list[q].plan[i]));
+    return (0.15 + 0.85 * A.s / A.w) * (A.l / A.lw) * (A.hw ? A.h / A.hw : 1) * (A.est != null ? A.est : 1) * A.rot * A.sp * abOf(list[q].plan[i], 'y') * (list[q].plan[i].vy || 1) * dauerF(list[q].plan[i]) * (A.rk = rankErtrag(list[q].b, list[q].plan[i])) * (A.af = 1 - 0.45 * Math.min(1, (A.ap || 0) / A.w)) * (A.pf = POLL[list[q].plan[i].k] && A.pw ? 1 - POLL[list[q].plan[i].k] * (1 - A.po / A.pw) : 1) * (A.bf = 1 - birdBed(list[q], list[q].plan[i])) * (A.he = hErtrag(list[q].b, list[q].plan[i]));
   }));
   if (dry) { yf.pa = pa; return yf; }
   list.forEach((c, q) => {
     for (let d = 0; d < NSTART; d++) { ns[q][d] = ns[q][NSTART]; ws[q][d] = ws[q][NSTART]; }
     Object.assign(c, { ns: ns[q], nst: nst[q], ws: ws[q], wst: wst[q], ls: ls[q], hs: hs[q], sd: sd[q], us: us[q], vig: vig[q], rl: LT.get(c), yf: yf[q] });
-    c.ys = pa[q].map((A) => (A.w > 0 ? { n: A.sn / A.w, w: A.sw / A.w, nw: 0.15 + 0.85 * A.s / A.w, l: A.l / A.lw, h: A.hw ? A.h / A.hw : 1, s: A.est != null ? A.est : 1, r: A.rot, p: A.sp, room: A.room, a: A.af, po: A.pf, bi: A.bf, rk: A.rk, he: A.he } : null));
+    c.ys = pa[q].map((A, i) => (A.w > 0 ? { n: A.sn / A.w, w: A.sw / A.w, nw: 0.15 + 0.85 * A.s / A.w, l: A.l / A.lw, h: A.hw ? A.h / A.hw : 1, s: A.est != null ? A.est : 1, r: A.rot, p: A.sp, room: A.room, a: A.af, po: A.pf, bi: A.bf, rk: A.rk, he: A.he, al: dauerF(c.plan[i]) } : null));
   });
   if (!dry) beds.forEach((b, bi) => { b._ap = apS[bi]; b._ld = ldS[bi];
   });
@@ -442,7 +442,7 @@ const runSim = (o) => {
 // Felder à 30 × 30 cm je Pflanze bei empfohlenem Abstand: Tomate 60 × 60 cm, Kürbis 90 × 90 cm, Kartoffel 30 × 60 cm.
 // Eine große Pflanze bekommt ihr eigenes Feld und teilt sich die freien Nachbarfelder mit anderen großen Pflanzen;
 // niedrige Unterpflanzung lässt ihr gut die Hälfte, der Beetrand (Überhang über den Weg) die Hälfte.
-const SPC = { T: 4, Q: 9, P: 2, U: 2, Y: 9, W: 9 }, SPCT = { T: '60 × 60 cm', Q: '90 × 90 cm', P: '30 × 60 cm', U: '30 × 60 cm am Rankgitter', Y: '90 × 90 cm', W: '90 × 90 cm, am Gerüst 60 × 60 cm' };
+const SPC = { T: 4, Q: 9, P: 2, U: 2, Y: 9, W: 9, h: 9, u: 2, j: 9, q: 2 }, SPCT = { T: '60 × 60 cm', Q: '90 × 90 cm', P: '30 × 60 cm', U: '30 × 60 cm am Rankgitter', Y: '90 × 90 cm', W: '90 × 90 cm, am Gerüst 60 × 60 cm', h: '90 × 90 cm', u: '30 × 60 cm', j: '90 × 90 cm', q: '30 × 60 cm in der Reihe' };
 const LOWK = { b: 1, S: 1, F: 1, C: 1, Z: 1, E: 1, K: 1, R: 1, L: 1, D: 1, N: 1, J: 1, V: 1, c: 1, t: 1 };
 const cellAt = (b, i, j) => (i < 0 || j < 0 || i >= b.nx || j >= b.nz ? null : b.cells[j * b.nx + i]);
 const bigAt = (b, i, j, d) => { let m = 0; for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) { const o = cellAt(b, i + di, j + dj); if (!o) continue; const q = phaseOf(o, d); if (q && SPC[q.k]) m++; } return m; };

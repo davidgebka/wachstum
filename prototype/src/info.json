@@ -1,14 +1,25 @@
 {
  "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
- "version": "0.48",
+ "version": "0.49",
  "datum": "2026-12-23",
  "neu": [
-  "Frühbeet, Folientunnel und Gewächshaus: Im Menü unter „Beete & Boden“ suchst du dir eins aus und tippst auf ein grünes Beet. Deine Figur baut es in ein paar Tagen.",
-  "Darunter kannst du früher säen und länger ernten, und die Tomaten bleiben trocken. Dafür regnet es nicht hinein, und an warmen Tagen musst du lüften. Ein automatischer Fensteröffner nimmt dir das ab.",
-  "Fehlt ringsum Platz, rückt das Beet beim Bauen ein Stück. In Japan steht ein Rohrhaus mit Folie, in Ligurien eine Serra auf Bruchstein.",
-  "Beim Zuschauen baut deine Figur im Spätwinter vielleicht selbst ein Frühbeet."
+  "Vier neue Pflanzen, die viele Jahre bleiben: Rhabarber, Topinambur, Johannisbeere und Himbeere. In Ligurien wachsen nur Topinambur und Himbeere.",
+  "Rhabarber und Beerensträucher tragen erst ab dem zweiten Jahr und werden dann jedes Jahr besser.",
+  "Schneide nach der Beerenernte die alten Triebe heraus, sonst hängt im nächsten Jahr weniger dran. Ein Netz hält die Vögel ab.",
+  "Ein enger oder weiter Pflanzabstand bleibt jetzt auch nach dem Neuladen erhalten.",
+  "Topinambur und Himbeere wandern in freie Nachbarfelder. Sieben neue Rezepte warten auf die Ernte."
  ],
  "frueher": [
+  {
+   "version": "0.48",
+   "datum": "2026-12-23",
+   "neu": [
+    "Frühbeet, Folientunnel und Gewächshaus: Im Menü unter „Beete & Boden“ suchst du dir eins aus und tippst auf ein grünes Beet. Deine Figur baut es in ein paar Tagen.",
+    "Darunter kannst du früher säen und länger ernten, und die Tomaten bleiben trocken. Dafür regnet es nicht hinein, und an warmen Tagen musst du lüften. Ein automatischer Fensteröffner nimmt dir das ab.",
+    "Fehlt ringsum Platz, rückt das Beet beim Bauen ein Stück. In Japan steht ein Rohrhaus mit Folie, in Ligurien eine Serra auf Bruchstein.",
+    "Beim Zuschauen baut deine Figur im Spätwinter vielleicht selbst ein Frühbeet."
+   ]
+  },
   {
    "version": "0.47.1",
    "datum": "2026-12-23",
@@ -478,6 +489,6 @@
  ],
  "geplant": [
   "Neue Regionen, eine nach der anderen: Island mit Erdwärme-Gewächshaus, New York, Levante, Kenia, Kerala, Xochimilco (Chinampas) und Aotearoa (Māra Kai).",
-  "Dauerkulturen und Beerensträucher, Bäume ohne Obst, Hügelbeete und Kräuterspirale; Samen, Jungpflanzen oder veredelte Pflanzen kaufen."
+  "Bäume ohne Obst, Hügelbeete und Kräuterspirale; Samen, Jungpflanzen oder veredelte Pflanzen kaufen."
  ]
 }

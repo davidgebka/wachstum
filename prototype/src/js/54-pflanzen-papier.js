@@ -46,7 +46,7 @@ const pflMalen = (liste, vb, px, art, ohneSchatten) => {
   });
   return c;
 };
-const PFL_VB = (look, top) => { const k = look.k; return top ? (k === 'Q' || k === 'W' ? VBTOPQ : VBTOPX[k] || VBTOP) : (k === 'T' ? VBT : k === 'U' || istKletter(k) ? VBU : k === 'Q' || k === 'W' ? VBQ : k === 'Y' ? VBY : k === 'X' ? VBX : k === 'H' ? VBH : VBO); };
+const PFL_VB = (look, top) => { const k = look.k; return top ? (k === 'Q' || k === 'h' || k === 'j' || k === 'W' ? VBTOPQ : VBTOPX[k] || VBTOP) : (VBDAUER[k] || (k === 'T' ? VBT : k === 'U' || istKletter(k) ? VBU : k === 'Q' || k === 'W' ? VBQ : k === 'Y' ? VBY : k === 'X' ? VBX : k === 'H' ? VBH : VBO)); };
 // Eintrag je Bild (Look, Seite oder Draufsicht): Vorlage, Größe, kleines Bild für Treffer und Schattenwerfer (ohne Papierschatten); die Stufen kommen später in die Tafel
 const pflTex = (look, top) => {
   const key = (top ? 'top:' : '') + look.key; if (texCache[key]) return texCache[key];

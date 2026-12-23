@@ -63,7 +63,7 @@ const czTreeLine = (t) => {
 // ---------- Gießen fragen, wenn es zum ersten Mal trocken ist ----------
 const czNewDay = (d) => { czMoments(d); czWishDay(d); czWaterNew(d); };
 // ---------- Schöne Momente: gute Nachrichten aus dem Modell; Vorspulen hält dafür nicht an, sondern erzählt sie danach ----------
-const MOMBLOOM = Object.assign({ T: 'Die Tomaten blühen.', R: 'Die Erdbeeren blühen.', Q: 'Der Kürbis blüht.', U: 'Die Gurken blühen.', Y: 'Die Zucchini blühen.', W: 'Die Melone blüht.', X: 'Der Dill blüht gelb.', P: 'Die Kartoffeln blühen.', c: 'Der Schnittlauch blüht lila, die Hummeln kommen.', t: 'Der Thymian blüht.', s: 'Der Salbei blüht blau.', m: 'Die Minze blüht.' }, (typeof REG !== 'undefined' && REG.bloomMsg) || {});
+const MOMBLOOM = Object.assign({ T: 'Die Tomaten blühen.', R: 'Die Erdbeeren blühen.', Q: 'Der Kürbis blüht.', U: 'Die Gurken blühen.', Y: 'Die Zucchini blühen.', W: 'Die Melone blüht.', X: 'Der Dill blüht gelb.', P: 'Die Kartoffeln blühen.', c: 'Der Schnittlauch blüht lila, die Hummeln kommen.', t: 'Der Thymian blüht.', s: 'Der Salbei blüht blau.', m: 'Die Minze blüht.', u: 'Der Topinambur blüht wie kleine Sonnenblumen.', j: 'Die Johannisbeeren blühen, die ersten Bienen sind da.', q: 'Die Himbeeren blühen.' }, (typeof REG !== 'undefined' && REG.bloomMsg) || {});
 let momD = -1;
 const momentsOf = (d) => {
   const out = [], seen = new Set();
@@ -221,7 +221,12 @@ const RCP = (typeof REG !== 'undefined' && Array.isArray(REG.recipes) && REG.rec
   ['krautspatz', 'Krautspätzle', { 'h:kohlrabikraut': 1, Z: 0.05 }],
   ['vesper', 'Vesperbrett mit Salzgurken', { 'h:salzgurken': 1, D: 0.1 }],
   ['griess', 'Grießbrei mit Zwetschgen', { 'h:zwetschgenglas': 1 }],
-  ['nudeln', 'Nudeln mit Tomatensoße', { 'h:tomatenglas': 1 }]
+  ['nudeln', 'Nudeln mit Tomatensoße', { 'h:tomatenglas': 1 }],
+  ['rhabarber', 'Rhabarberkuchen', { h: 0.8, 'n:ei': 3 }],
+  ['rhabkomp', 'Rhabarberkompott', { h: 0.6 }],
+  ['traeuble', 'Träubleskuchen', { j: 0.5, 'n:ei': 3 }],
+  ['gruetze', 'Rote Grütze', { j: 0.3, q: 0.3 }],
+  ['topisuppe', 'Topinambursuppe', { u: 0.6, L: 0.1 }]
 ];
 const yearPick = (own) => { const o = {}; (own ? ownPicks() : st.pick).forEach((p) => { if (p.y === st.year) o[p.k] = (o[p.k] || 0) + p.kg; }); return o; };
 // Zutat vorhanden? „h:id“ meint etwas Getrocknetes aus dem Vorrat (28f-haltbar.js)

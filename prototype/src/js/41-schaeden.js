@@ -102,7 +102,7 @@ const netzBaum = (art) => !!BIRDTREE[art] || !!(wildArt() && wildArt().obst); //
 // der Erdbeeren und ein Drittel der Kirschen (Größenordnung aus Gartenratgebern, noch zu prüfen).
 // Ein Netz hält bis auf wenige Prozent ab. Eine Vogelscheuche wirkt anfangs deutlich, aber Vögel gewöhnen sich:
 // nach etwa zwei Wochen ist die Wirkung halbiert (Gewöhnung an Scheuchen ist in Versuchen gut belegt). Umsetzen frischt sie auf.
-const BIRDL = { R: 0.25 }, BIRDTREE = { kirsche: 0.33 };
+const BIRDL = { R: 0.25, j: 0.3, q: 0.08 }, BIRDTREE = { kirsche: 0.33 };
 const SCARER = 3; // Schutzkreis der Vogelscheuche in m
 const scareAge = (d) => { const s = GARD.scare; return s ? (st.year - s.y) * 366 + d - s.d : Infinity; };
 const scareEff = (x, z, d) => { const s = GARD.scare; if (!s || Math.hypot(x - s.x, z - s.z) > SCARER) return 0; const a = scareAge(d); return a < 0 ? 0 : 0.6 * Math.pow(0.5, a / 14); };

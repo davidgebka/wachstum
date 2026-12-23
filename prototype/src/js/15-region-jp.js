@@ -6,7 +6,7 @@
 REGDEF.jp = (S) => ({
   ...S, wip: false, ownLook: true, n: 'Japan', gardenName: '東北の畑', loc0: 'komori',
   trees: ['kaki', 'yuzu', 'ume', 'apfel'],
-  crops: ['T', 'b', 'd', 'y', 'i', 'n', 'g', 'U', 'Y', 'W', 'I', 'Q', 'P', 'C', 'Z', 'S', 'B', 'K', 'R', 'M', 'A', 'H', 'D', 'N', 'J', 'c', 'm'],
+  crops: ['T', 'b', 'd', 'y', 'i', 'n', 'g', 'U', 'Y', 'W', 'I', 'Q', 'P', 'C', 'Z', 'S', 'B', 'K', 'R', 'M', 'A', 'H', 'D', 'N', 'J', 'c', 'm', 'h', 'u', 'j', 'q'],
   tanks: ['fass', 'amamizu'], // Regenspeicher von Anfang an, der erste steht im Startgarten (TANKART)
   komposte: ['miete', 'bokashi', 'latten'], // Kompost-Bauarten (KOMPART)
   // Unter Glas und Folie (HUELLE in 28h-huelle.js): Namen, Form und Farbe des Rahmens
@@ -65,7 +65,8 @@ REGDEF.jp = (S) => ({
     Z: [90, 130], S: [95, 240], P: [110, 150], Q: [138, 170], R: [1, 1], U: [138, 172],
     Y: [138, 172], D: [95, 250], N: [95, 255], J: [110, 210], A: [115, 210], H: [95, 145],
     I: [142, 170], c: [100, 260], m: [105, 260],
-    d: [215, 260], y: [130, 175], i: [125, 175], n: [110, 165], g: [88, 265]
+    d: [215, 260], y: [130, 175], i: [125, 175], n: [110, 165], g: [88, 265],
+    h: [95, 125], u: [95, 135], j: [90, 125], q: [90, 130]
   },
   // Nachbarschaftskatzen (docs/regionen/tohoku.txt Abschnitt 7.4/7.5)
   cats: [
@@ -260,6 +261,8 @@ REGDEF.jp = (S) => ({
     ['ume_onigiri', 'Onigiri mit Umeboshi', { 'h:umeboshi': 1 }],
     ['kaki_cha', 'Hoshigaki zum Grüntee', { 'h:hoshigaki': 1 }],
     ['tamagoyaki', 'Tamagoyaki mit Negi (卵焼き)', { 'n:ei': 3, n: 0.1 }],
+    ['kinpira', 'Topinambur-Kinpira (菊芋のきんぴら)', { u: 0.5, C: 0.1 }],
+    ['cassis_jam', 'Kassis-Konfitüre (カシスジャム)', { j: 0.8 }],
     ['hachimitsu', 'Daikon in Honig (大根はちみつ)', { d: 0.3, 'n:honig': 0.2 }]
   ],
   bloomMsg: {
@@ -405,6 +408,7 @@ REGDEF.jp = (S) => ({
     build_go: ['縁側づくりの続きをやろう。', '一歩ずつ進めよう。', 'トンカチと釘、よし始めよう。'],
     build_wait: ['この天気じゃ待とうかな。', '今日は作業お休み。', '天気が良くなったら続けよう。'],
     vorh: ['いいこと思いついた。', 'ここ、もっと良くなるよ。', 'ここから始めようかな。'],
+    rute: ['古い枝を切って、風を通そう。', 'ちょきん。来年は若い枝が実をつけるよ。', 'これで株がすっきりしたね。'],
     huelle_bau: ['あったかい場所になるよ。', 'まず寸法を測ってっと。', 'これで早く種がまけるね。'],
     hauf: ['空気を入れかえよう。', 'ふう、中は暑いね。', '開けないと蒸れちゃう。'],
     hzu: ['閉めておこう、暖かさが逃げないように。', 'また冷えてきたね。', 'これで中はぽかぽか。'],
@@ -466,7 +470,7 @@ REGDEF.jp = (S) => ({
     U: 'きゅうり', Y: 'ズッキーニ', W: 'メロン', I: 'ピーマン', Q: 'かぼちゃ', P: 'じゃがいも',
     C: 'にんじん', Z: 'たまねぎ', S: 'レタス', B: 'いんげん', K: 'コールラビ', R: 'いちご',
     M: '花', A: 'ふだん草', H: 'えんどう', D: 'ラディッシュ', N: 'ほうれん草', J: 'パセリ',
-    c: 'チャイブ', m: 'ミント', E: 'エンダイブ', F: 'マーシュ', G: 'ファセリア', L: 'リーキ', V: 'ビーツ', X: 'ディル', s: 'セージ', t: 'タイム', e: 'なす', f: 'フェンネル', o: 'オレガノ',
+    u: '菊芋', j: 'カシス', q: 'ラズベリー', h: 'ルバーブ', c: 'チャイブ', m: 'ミント', E: 'エンダイブ', F: 'マーシュ', G: 'ファセリア', L: 'リーキ', V: 'ビーツ', X: 'ディル', s: 'セージ', t: 'タイム', e: 'なす', f: 'フェンネル', o: 'オレガノ',
     olive: 'オリーブ', feige: 'いちじく', zitrone: 'レモン', birne: 'なし', apfel: 'りんご',
     kirsche: 'さくらんぼ', zwetschge: 'すもも', kaki: 'かき', yuzu: 'ゆず', ume: 'うめ'
   }

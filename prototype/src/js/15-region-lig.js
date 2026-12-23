@@ -5,7 +5,7 @@
 REGDEF.lig = (S) => ({
   ...S, wip: false, ownLook: true, n: 'Ligurien', gardenName: 'Orto sulla fascia', loc0: 'castellaro',
   trees: ['olive', 'feige', 'zitrone', 'birne'],
-  crops: ['T', 'b', 'a', 'f', 'e', 'r', 'o', 'p', 'Y', 'W', 'U', 'I', 'H', 'B', 'A', 'S', 'E', 'C', 'Z', 'L', 'D', 'N', 'J', 'M', 'R', 't', 's', 'm'],
+  crops: ['T', 'b', 'a', 'f', 'e', 'r', 'o', 'p', 'Y', 'W', 'U', 'I', 'H', 'B', 'A', 'S', 'E', 'C', 'Z', 'L', 'D', 'N', 'J', 'M', 'R', 't', 's', 'm', 'u', 'q'],
   tanks: ['zisterne', 'ring', 'ibc'], // Regenspeicher von Anfang an, der erste steht im Startgarten (TANKART)
   komposte: ['draht', 'latten'], // Kompost-Bauarten (KOMPART)
   // Unter Glas und Folie (HUELLE in 28h-huelle.js): Namen, Form und Farbe des Rahmens
@@ -59,6 +59,7 @@ REGDEF.lig = (S) => ({
   // Gäste aus anderen Gärten (28g-gaeste.js): Saatfenster hier, 1 = Obstbaum passt, Text = warum nicht. Fenster geschätzt.
   gaeste: {
     F: [230, 310], G: [60, 280], K: [50, 230], P: [65, 130], Q: [105, 165], V: [75, 195], X: [65, 215], c: [60, 290],
+    h: 'Mag keine heißen Sommer und braucht Winterkälte', j: 'Braucht kalte Winter, damit sie blüht',
     d: [225, 290], y: [105, 170], i: [100, 180], n: [60, 165], g: [50, 300],
     zwetschge: 1, kaki: 1, yuzu: 1, ume: 1, apfel: 1, kirsche: 1
   },
@@ -69,7 +70,8 @@ REGDEF.lig = (S) => ({
     Q: [105, 165], R: [1, 1], L: [75, 190], U: [105, 175], Y: [100, 180], D: [35, 290],
     N: [25, 120], J: [50, 220], X: [65, 215], A: [60, 220], H: [40, 140], V: [75, 195],
     I: [110, 175], c: [60, 290], t: [60, 290], s: [60, 290], m: [60, 290],
-    a: [1, 1], f: [185, 260], e: [110, 170], r: [1, 1], o: [1, 1], p: [1, 1]
+    a: [1, 1], f: [185, 260], e: [110, 170], r: [1, 1], o: [1, 1], p: [1, 1],
+    u: [45, 110], q: [40, 100]
   },
   // Nachbarschaftskatzen (aus docs/regionen/ligurien.txt)
   cats: [
@@ -423,6 +425,7 @@ REGDEF.lig = (S) => ({
     build_go: ['Avanti con il casotto.', 'Un passo alla volta.', 'Martello, chiodi e via.'],
     build_wait: ['Con questo tempo aspetto.', 'Oggi il cantiere riposa.', 'Aspettiamo il tempo giusto.'],
     vorh: ['Mi è venuta un\'idea.', 'Qui si può fare di meglio.', 'Comincio da qui.'],
+    rute: ['Via i rami vecchi, dentro la luce.', 'Zac! L\'anno prossimo fruttano i giovani.', 'Così la pianta respira.'],
     huelle_bau: ['Diventerà un bel posticino caldo.', 'Prima si misura, poi si costruisce.', 'Così si semina prima di tutti.'],
     hauf: ['Un po\' d\'aria per tutti.', 'Uff, qui dentro si scoppia.', 'Apriamo, se no si cuociono.'],
     hzu: ['Chiudo, così resta il tepore.', 'Torna il fresco, meglio chiudere.', 'Qui dentro si sta bene.'],
@@ -486,7 +489,7 @@ REGDEF.lig = (S) => ({
     A: 'bietole', S: 'insalata', E: 'indivia', C: 'carote', Z: 'cipolle', L: 'porri',
     D: 'ravanelli', N: 'spinaci', J: 'prezzemolo', M: 'fiori', R: 'fragole', t: 'timo',
     s: 'salvia', m: 'menta', P: 'patate', Q: 'zucca', K: 'cavolo rapa', X: 'aneto', V: 'barbabietole',
-    c: 'erba cipollina', d: 'daikon', y: 'edamame', i: 'shiso', n: 'cipollotto', g: 'komatsuna', G: 'facelia', F: 'valerianella',
+    u: 'topinambur', q: 'lamponi', h: 'rabarbaro', j: 'ribes', c: 'erba cipollina', d: 'daikon', y: 'edamame', i: 'shiso', n: 'cipollotto', g: 'komatsuna', G: 'facelia', F: 'valerianella',
     olive: 'olive', feige: 'fichi', zitrone: 'limoni', birne: 'pere', apfel: 'mele',
     kirsche: 'ciliegie', zwetschge: 'prugne', kaki: 'cachi', yuzu: 'yuzu', ume: 'ume'
   }

@@ -1,4 +1,4 @@
-// Etappe W (docs/11-roadmap.md): Frühbeet, Folientunnel, Gewächshaus
+// Etappe W (docs/11-roadmap.md): Frühbeet, Folientunnel, Gewächshaus; Dauerkulturen und Beerensträucher
 const { test, expect } = require('@playwright/test');
 const { open } = require('./helpers');
 const { rechner } = require('./rechnen');
@@ -29,4 +29,15 @@ test('I9 Im Bild: Beet antippen, bauen; das Fenster zum Haus lüftet, der Knopf 
   await page.evaluate(() => window.__api.tx((o) => { o.buildFinish(); o.hInfo(o.BEDS.find((q) => q.huelle)); }));
   const regel = () => page.evaluate(() => window.__api.tx((o) => { const b = o.BEDS.find((q) => q.huelle); return b && o.hRegel(b, Math.floor(window.__st.day)); })), vor = await regel();
   await page.locator('[data-hx="luft"]').click(); expect(await regel()).not.toBe(vor);
+});
+
+test('I10 Dauerkulturen: neu gepflanzt trägt erst in den Folgejahren, der Schnitt zählt, Himbeere und Topinambur wandern, der Stand übersteht das Laden', async () => {
+  const s = rechner({}), r = await s.evaluate(() => window.__api.tx((o) => {
+    const st = window.__st, b = o.BEDS[0], m = (b.nx >> 1), c = b.cells[b.nx + m], out = { kg: {}, f: [] };
+    const jahre = (k, schnitt) => { b.cells.forEach((q) => { q.plan = []; }); c.plan = o.unpackPlan([[k, 100]]); const kg = []; for (let i = 0; i < 5; i++) { o.neuRechnen(); kg.push(c.plan[0].hw[0] > 366 ? 0 : +c.yf[0].toFixed(3)); if (i && schnitt) o.ACTS.push({ t: 'rute', b: b.id, d: 230, y: st.year }); st.day = 366; o.neuesJahr(); } return kg; };
+    out.h = jahre('h'); out.j = jahre('j', true); { let p = c.plan[0]; out.jo = [0, 1, 2].map((i) => { Object.assign(p, o.dauerNeu(p, b, st.year + i, false)); return o.dauerF(p); }); } jahre('q', true); out.q = b.cells.filter((q) => q.plan.some((p) => p.k === 'q')).length; jahre('u'); out.u = b.cells.filter((q) => q.plan.some((p) => p.k === 'u')).length;
+    b.cells.forEach((q) => { q.plan = []; }); c.plan = o.unpackPlan([['j', 1, null, null, null, st.year - 1, 1]]); out.auf = [o.ruteTask(b, 150), !!o.ruteTask(b, 230)]; out.dauer = o.dauerF(c.plan[0]); b.cells[0].plan = o.unpackPlan([['C', 100, null, null, 'eng']]); window.__api.save(); return out; }));
+  expect(r.h[0]).toBe(0); expect(r.h[1]).toBeGreaterThan(0); expect(r.h[2]).toBeGreaterThan(r.h[1] * 1.3); expect(r.h[3]).toBeGreaterThan(r.h[2]);
+  expect(r.j[4]).toBeGreaterThan(r.j[1]); expect(r.jo).toEqual([0.8, 0.6, 0.6]); expect(r.q).toBeGreaterThan(1); expect(r.u).toBeGreaterThan(1); expect(r.auf).toEqual([null, true]);
+  expect(await s.neuLaden().evaluate(() => window.__api.tx((o) => { const b = o.BEDS[0], p = b.cells[b.nx + (b.nx >> 1)].plan[0]; return [p.k, p.ug, o.dauerF(p), b.cells[0].plan[0].ab]; }))).toEqual(['j', 1, r.dauer, 'eng']);
 });
