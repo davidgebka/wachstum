@@ -12,7 +12,7 @@ const EINMAL = [
   { id: 'rezepte', nie: () => Object.keys(st.rcp).length > 1, wann: () => ownPicks().length > 0,
     k: 'Aus deiner Ernte', t: 'Was wird daraus?', x: 'Deine Ernte liegt im Vorratskorb. Mit den passenden Zutaten kommen nach und nach Rezepte aus der Gegend dazu.', b: 'Rezepte ansehen', f: () => czColl() },
   { id: 'welt', nie: () => WELT_REG.some((r) => r.k !== REGK && weltGardenMeta(r.k).saved), wann: (d) => ownPicks().length > 0 && seitNeu(d) >= 21,
-    k: 'Weltkarte', t: 'Es gibt mehr als einen Garten', x: () => 'In ' + listK(WELT_REG.filter((r) => r.k !== REGK && weltPlayable(r)).map((r) => weltDe(r) || r.local)) + ' wartet je ein eigener Garten, mit anderem Klima, anderen Pflanzen und Festen. Dieser hier bleibt, wie er ist.', b: 'Karte ansehen', f: () => weltDialog() },
+    k: 'Weltkarte', t: 'Es gibt mehr als einen Garten', x: () => 'In ' + listK(WELT_REG.filter((r) => r.k !== REGK && weltPlayable(r)).map((r) => r.de)) + ' wartet je ein eigener Garten, mit anderem Klima, anderen Pflanzen und Festen. Dieser hier bleibt, wie er ist.', b: 'Karte ansehen', f: () => weltDialog() },
   { id: 'klang', nie: () => !!st.sound || !!st.music, wann: (d) => seitNeu(d) >= 35,
     k: 'Klang', t: 'Den Garten hören', x: 'Vögel, Regen und Grillen, passend zu Wetter und Jahreszeit. Lautstärke und Musik stellst du im Menü ein.', b: 'Klang einschalten', f: () => { setAmb(true); navBtns(); } },
   { id: 'tiere', nie: () => nutzAlle().length > 0 || !!nutzBau(), wann: () => nutzArten().some((k) => !nutzWarum(k)) && ownPicks().length > 0 && gartenJahr() >= 2,

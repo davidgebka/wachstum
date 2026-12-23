@@ -73,6 +73,12 @@ if (ABEND_DEKO) {
   for (let i = 0; i < 42; i++) { const x = (20 + r() * 960).toFixed(1), y = (12 + r() * 210).toFixed(1), rr = (0.9 + r() * 1.6).toFixed(1), op = (0.4 + r() * 0.5).toFixed(2); stars += '<circle cx="' + x + '" cy="' + y + '" r="' + rr + '" fill="#f6ecd1" opacity="' + op + '"/>'; }
   eveSky.innerHTML = '<svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMin slice" aria-hidden="true">' + stars + '<circle cx="650" cy="88" r="44" fill="#f6ecd1" opacity=".13"/><circle cx="650" cy="88" r="22" fill="#f6ecd1" opacity=".94"/></svg>';
 }
+// Polarlicht am Abendhimmel (REG.scene.polarlicht = [von, bis] als Gartentage über den Jahreswechsel): nur bei klarem Himmel
+const polarG = (() => { const P = (REG.scene || {}).polarlicht, svg = eveSky.querySelector('svg'); if (!P || !svg) return null;
+  // Vorhang aus schmalen, leicht überlappenden Streifen; jeder läuft für sich nach oben und unten aus
+  const band = (y, h, w, f) => { let o = ''; for (let x = -10; x < 1010; x += 9) { const q = y + Math.sin(x / 120 + w) * 34 + Math.sin(x / 47 + w * 2) * 10, l = h * (0.7 + 0.3 * Math.sin(x / 38 + w * 3) + 0.14 * Math.sin(x / 9)); o += '<rect x="' + x + '" y="' + (q - l).toFixed(1) + '" width="12" height="' + l.toFixed(1) + '" fill="url(#' + f + ')" opacity="' + (0.5 + 0.35 * Math.sin(x / 83 + w * 5)).toFixed(2) + '"/>'; } return o; };
+  const verl = (id, f) => '<linearGradient id="' + id + '" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="' + f + '" stop-opacity="0"/><stop offset=".18" stop-color="' + f + '" stop-opacity=".75"/><stop offset="1" stop-color="' + f + '" stop-opacity="0"/></linearGradient>';
+  svg.insertAdjacentHTML('afterbegin', '<defs>' + verl('plA', TOPF.maigruen) + verl('plB', TOPF.meer) + '</defs><g id="polar">' + band(215, 170, 0.4, 'plA') + band(150, 120, 2.1, 'plB') + '</g>'); return svg.querySelector('#polar'); })();
 // eveSky sits above bgHills base but below canvas; bgHills itself blends to eve colors smoothly
 stageEl.insertBefore(eveSky, bgHills || stageEl.firstChild);
 const eveBtn = document.createElement('button'); eveBtn.id = 'eveBtn'; eveBtn.className = 'btn'; eveBtn.textContent = 'Zurück zum Tag'; eveBtn.hidden = true; stageEl.appendChild(eveBtn);
@@ -189,6 +195,7 @@ const eveTick = (t, dt) => {
   eveK += ((eveOn ? 1 : 0) - eveK) * Math.min(1, dt * 2.5);
   hemi.intensity = STYLE.c('hemiStaerke') - STYLE.c('hemiAbendMinus') * eveK; hemi.color.copy(hemi0).lerp(hemiEve, eveK); sunL.color.copy(sun0).lerp(sunEve, eveK); sunL.intensity = (sunL.userData.base != null ? sunL.userData.base : STYLE.c('sonneStaerke')) * (1 - STYLE.c('sonneAbendMinus') * eveK);
   eveSky.style.opacity = eveK.toFixed(3);
+  if (polarG && eveK > 0.02) { const [v, b] = REG.scene.polarlicht, q = Math.floor(st.day), an = (v > b ? q >= v || q <= b : q >= v && q <= b) && !freiWx().rain && !freiWx().snow; polarG.style.opacity = an ? (REDUCE ? 0.85 : 0.75 + 0.2 * Math.sin(t / 1900)).toFixed(3) : 0; }
   jahrTick(st.day, sunL.userData.hoch != null ? sunL.userData.hoch : 1);
   if (REGEN_SCHLEIER) rainWash.style.opacity = (wxNow.aus.rain * 0.72 * (1 - eveK)).toFixed(3);
   if (typeof bgHillPaths !== 'undefined' && bgHillPaths.length) {

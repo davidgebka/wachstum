@@ -31,7 +31,7 @@ const thRinnen = () => BEDS.filter((b) => b.form && b.form.k === 'rinne');
 const thTasks = (d) => {
   if (!THAUS) return []; const out = [], dd = dI(d), q = thWarnung(d), L = thHaus(), neu = (t, id, n) => ACTS.some((e) => e.t === t && (!id || e.b === id) && (e.y || Y0) === st.year && d - e.d >= 0 && d - e.d < n);
   if (q) out.push({ b: -1, t: 'Sturm am ' + fmt(q) + ': Der Strom fällt wahrscheinlich aus. Lampen, Pumpen und Roboterarme stehen dann still, geheizt wird weiter', n: true });
-  thRinnen().forEach((b) => { if (thAus(d)) { if (!hasAct('naehr', b.id, d)) out.push({ b: b.n, act: 'naehr', n: true, t: 'Der Strom ist weg: Rinnen von Hand gießen' }); } else if (naehrBis(b, d) - d < 2) out.push({ b: b.n, act: 'naehr', n: true, t: 'Nährlösung nachfüllen' }); });
+  thRinnen().forEach((b) => { if (thAus(d)) { if (!hasAct('naehr', b.id, d)) out.push({ b: b.n, act: 'naehr', n: true, t: 'Der Strom ist weg: Rinnen von Hand gießen' }); } else if (naehrBis(b, d) - d < 2 && !b.arm && b.cells.some((c) => phaseOf(c, d + 7))) out.push({ b: b.n, act: 'naehr', n: true, t: 'Nährlösung nachfüllen' }); });
   if (hummelBis(d) < d) { const B = L.filter((b) => thBlueht(b, d) && !neu('pinsel', b.id, PINSELT)); if (B.length) out.push({ b: -1, act: 'hummel', n: true, t: 'Es blüht in ' + beetQs(B) + ', aber nichts bestäubt: neuen Hummelkasten aufstellen' }); }
   if (!neu('thl', '', 6) && THL.max.length) { const LI = thLicht(), frei = LI.ganz - LI.sum[dd], b = L.filter((x) => thLampeAt(x, d) < 3 && thHelligkeit(x, d) != null && thHelligkeit(x, d) < 0.7).sort((x, y) => thHelligkeit(x, d) - thHelligkeit(y, d))[0]; if (b && frei > 5) out.push({ b: b.n, act: 'thl', n: false, t: 'Zu dunkel, die Pflanzen wachsen kaum: Lampe heller stellen' }); }
   if (!neu('thw', '', 6)) { const w = thWaermeAt(d), frei = thEinheiten() - w[0] - w[1] - w[2], K = L.length && L[0]._hk; if (K && K.th && !K.kuehl && frei > 0 && w[0] < THW.max[0] && K.tn[dd] < 13 && L.some((b) => thBedarf(b, d) > 0)) out.push({ b: -1, act: 'thw', n: false, t: 'Nachts nur ' + thGrad(K.tn[dd]) + ' im Glashaus: Es ist noch heißes Wasser übrig' }); }
@@ -42,7 +42,7 @@ const thOrt = (t) => (t.act === 'hummel' ? hummelOrt().vor : anzeigeOrt().vor);
 const ARMTUT = {}; // je Beet: was der Arm gerade zeigt { k, t0 }
 const armTut = (b, d) => {
   const T = []; if (ukBeet(b, d) > 0.15 && !recent('weed', b, d, 3)) T.push('weed');
-  if (!(b.form && b.form.k === 'rinne') && !hasAct('water', b.id, d) && b.cells.some((c) => phaseOf(c, d) && Math.min(wstressAt(c, Math.min(366, d + 3), 3), wstressAt(c, d, 2)) < 0.8)) T.push('water'); return T;
+  if (ohneErde(b)) { if (naehrBis(b, d) - d < 1 && b.cells.some((c) => phaseOf(c, d))) T.push('naehr'); } else if (!hasAct('water', b.id, d) && b.cells.some((c) => phaseOf(c, d) && Math.min(wstressAt(c, Math.min(366, d + 3), 3), wstressAt(c, d, 2)) < 0.8)) T.push('water'); return T;
 };
 const thTag = (d) => {
   if (!THAUS) return; let neu = BEDS.some((b) => thBlueht(b, d)) && hummelBis(d) === d - 1 || thRinnen().some((b) => naehrBis(b, d) === d - 1);
@@ -56,6 +56,8 @@ const thFuell = (d0, d1) => {
   if (!THAUS) return 0; let n = 0; for (let d = d0; d <= d1; d++) { thRinnen().forEach((b) => { if ((b.form.y < st.year || b.form.d <= d) && naehrBis(b, d) < d) { ACTS.push({ t: 'naehr', b: b.id, d, y: st.year }); n++; } }); if (hummelBis(d) < d && thHaus().some((b) => thBlueht(b, d))) { ACTS.push({ t: 'hummel', b: 'haus', d, y: st.year }); n++; } } return n;
 };
 // ---- Anzeige an der Wand ----
+// Ausbau dort anbieten, wo er fehlt: k aus UPS (28-schuppen.js)
+const thAusbau = (k) => { if ((GARD.ups || {})[k]) return ''; const B = GARD.build, X = UPS[k], n = buildDays(X.steps), baut = B && B.k === 'up' && B.up === k; return '<div class="act"><p><b>' + X.n + '</b><br>' + (baut ? 'Wird gerade gebaut.' : X.t) + '</p>' + (baut ? '' : '<button class="btn" data-ub="' + k + '"' + (B ? ' disabled' : '') + '>' + (B ? 'Erst ' + esc(buildName(B)) + ' fertig bauen' : 'Bauen, ' + n + (n === 1 ? ' Tag' : ' Tage')) + '</button>') + '</div>'; };
 const thDialog = () => {
   if (!THAUS) return;
   const draw = (el) => {
@@ -65,11 +67,12 @@ const thDialog = () => {
       + '<div class="pwrTop"><div><b>' + thGrad(luft[0]) + '</b><span>heute drinnen</span></div><div><b>' + thGrad(WX.tmax[dd]) + '</b><span>heute draußen</span></div><div><b>' + Math.round(std) + '/' + LI.ganz + ' h</b><span>Lampen&shy;stunden</span></div></div>'
       + '<h3>Heißes Wasser</h3><div class="note">' + n + ' Einheiten am Tag aus der Erde. ' + (frei > 0 ? 'Noch frei: ' + frei + '.' : 'Alles ist verteilt.') + '</div><div class="pwrList">'
       + THW.n.map((t, i) => (i === 2 && !topfOrt() ? '' : '<div class="pwrRow"><div class="pwrTx"><b>' + t + '</b><small>' + w[i] + ' von ' + THW.max[i] + '</small><span>' + wt[i] + '</span></div><div class="thPm"><button data-tw="' + i + '" data-v="-1" aria-label="' + t + ' weniger"' + (w[i] > 0 ? '' : ' disabled') + '>−</button><button data-tw="' + i + '" data-v="1" aria-label="' + t + ' mehr"' + (w[i] < THW.max[i] && frei > 0 ? '' : ' disabled') + '>+</button></div></div>')).join('') + '</div>'
-      + '<h3>Pflanzenlampen</h3><div class="note">' + (thSonne(dd) < 8 ? 'Draußen ist es zu dunkel zum Wachsen. ' : 'Die Sonne hilft mit, die Lampen gehen von allein aus, wenn sie reicht. ') + (knapp ? '<b>Die Stunden reichen nicht für alle:</b> Jedes Beet bekommt weniger, als eingestellt ist.' : 'Alle Beete teilen sich ' + LI.ganz + ' Stunden am Tag.') + '</div>'
-      + L.map((b) => { const s = thLampeAt(b, d), ks = [...new Set(b.cells.map((c) => phaseOf(c, d)).filter(Boolean).map((p) => nmK(p.k)))]; return '<div class="chrRow"><span>' + beetN(b) + (ks.length ? ': ' + esc(ks.slice(0, 3).join(', ')) : '') + ' · ' + thHellW(thHelligkeit(b, d)) + '</span><div class="chrOpts">' + THL.n.map((t, i) => '<button class="chipb" data-tl="' + b.id + '" data-v="' + i + '" aria-pressed="' + (s === i) + '">' + t + '</button>').join('') + '</div></div>'; }).join('')
+      + (frei > 0 ? '' : thAusbau('schirm')) + '<h3>Pflanzenlampen</h3><div class="note">' + (thSonne(dd) < 8 ? 'Draußen ist es zu dunkel zum Wachsen. ' : 'Die Sonne hilft mit, die Lampen gehen von allein aus, wenn sie reicht. ') + (knapp ? '<b>Die Stunden reichen nicht für alle:</b> Jedes Beet bekommt weniger, als eingestellt ist.' : 'Alle Beete teilen sich ' + LI.ganz + ' Stunden am Tag.') + '</div>'
+      + L.map((b) => { const s = thLampeAt(b, d), ks = [...new Set(b.cells.map((c) => phaseOf(c, d)).filter(Boolean).map((p) => nmK(p.k)))]; return '<div class="chrRow"><span>' + beetN(b) + (ks.length ? ': ' + esc(ks.slice(0, 3).join(', ')) : '') + ' · ' + thHellW(thHelligkeit(b, d)) + '</span><div class="chrOpts">' + THL.n.map((t, i) => '<button class="chipb" data-tl="' + b.id + '" data-v="' + i + '" aria-pressed="' + (s === i) + '">' + t + '</button>').join('') + '</div></div>'; }).join('') + (knapp || std > LI.ganz * 0.85 ? thAusbau('stromkreis') : '')
       + '<h3>Hummeln</h3><div class="act"><p>' + (hummelBis(d) >= d ? '<b>Der Kasten summt</b><br>Das Volk bestäubt noch etwa ' + Math.max(1, Math.round((hummelBis(d) - d) / 7)) + ' Wochen.' : '<b>Kein Kasten im Haus</b><br>Tomaten, Paprika, Gurken und Erdbeeren tragen ohne Bestäubung wenig. Ein Volk lebt etwa zehn Wochen, ein Pinsel hilft ein paar Tage.') + '</p>' + (hummelBis(d) >= d ? '' : '<button class="btn" data-th="hummel">Aufstellen</button>') + '</div>';
     el.querySelectorAll('[data-tw]').forEach((b) => { b.onclick = () => { const v = thWaermeAt(d); v[+b.dataset.tw] += +b.dataset.v; CMD.waerme(v); draw(el); }; });
     el.querySelectorAll('[data-tl]').forEach((b) => { b.onclick = () => { CMD.lampe(b.dataset.tl, +b.dataset.v); draw(el); }; });
+    el.querySelectorAll('[data-ub]').forEach((b) => { b.onclick = () => { const k = b.dataset.ub; CMD.build({ k: 'up', up: k, on: true, steps: UPS[k].steps }); draw(el); renderPanel(); }; });
     const h = el.querySelector('[data-th]'); if (h) h.onclick = () => { zuDlg(); hummelNeu(); };
   };
   modal('<div class="kicker">Glashaus</div><h2 id="dlgT">Wärme und Licht</h2><div id="thBox"></div>', (el) => draw(el));
@@ -79,16 +82,17 @@ ACT.thlicht = OBJRUN.thlicht = () => thDialog();
 ACT.pinsel = () => { const b = cells[st.sel].b; CMD.act('pinsel', b.id); figDo(bedSpot(b), POSE.pinsel, LINE.pinsel, FX.pinsel, 'pinsel'); renderPanel(); };
 ACT.naehr = () => { const b = cells[st.sel].b; CMD.act('naehr', b.id); figDo(bedSpot(b), POSE.naehr, LINE.naehr, FX.naehr, 'naehr'); renderPanel(); };
 // ---- Roboterarm ----
+const armWas = (b) => (ohneErde(b) ? 'füllt die Nährlösung nach und erntet' : 'gießt, jätet und erntet');
 const armNein = (b) => (b.arm ? 'Hier arbeitet schon einer.' : !b.huelle || !b.huelle.raum ? 'Nur drinnen im Glashaus.' : '');
 CMD.armBau = (id) => { const b = BEDS.find((q) => q.id === id); if (!THAUS || !THAUS.arm || !b || armNein(b) || GARD.build) return false; CMD.build({ k: 'arm', bed: id, steps: ARMBAU }); return true; };
 CMD.arm = (id, an) => { packGarden(); const s = specOf(id); if (!s) return false; if (an) s.arm = true; else delete s.arm; applyGarden(false); save(); return true; };
 const armBauOrt = (B) => { const b = BEDS.find((q) => q.id === B.bed); return b ? { x: b.x, z: b.z + b.d / 2 + 0.4 } : shedSpot(); };
 const armBauName = (B) => 'Roboterarm' + (BEDS.find((b) => b.id === B.bed) ? ' für ' + beetQ(B.bed) : '');
-const armBauFertig = (B) => { if (!BEDS.some((b) => b.id === B.bed)) return; CMD.arm(B.bed, true); toast('Der Roboterarm läuft. Er gießt, jätet und erntet ' + beetQ(B.bed) + '. Säen und planen bleibt bei dir.', null, null, 8000); if (isCozy()) say(sayV('build_done'), 3200); };
-const armInfo = (b) => modal('<div class="kicker">' + beetN(b) + '</div><h2 id="dlgT">Roboterarm</h2><div class="note">Er fährt auf einer Schiene am Beet entlang, gießt, jätet und erntet, sobald etwas reif ist. Er braucht am Tag so viel Strom wie zwei Lampenstunden. Bei Stromausfall steht er still.</div><div class="btnrow"><button class="btn weg" data-ax="1">Abbauen</button></div>', (el) => { el.querySelector('[data-ax]').onclick = () => { zuDlg(); pushUndo(); CMD.arm(b.id, false); undoToast('Roboterarm abgebaut'); renderPanel(); }; });
+const armBauFertig = (B) => { if (!BEDS.some((b) => b.id === B.bed)) return; CMD.arm(B.bed, true); toast('Der Roboterarm läuft. Er ' + armWas(BEDS.find((b) => b.id === B.bed)) + ' ' + beetQ(B.bed) + '. Säen und planen bleibt bei dir.', null, null, 8000); if (isCozy()) say(sayV('build_done'), 3200); };
+const armInfo = (b) => modal('<div class="kicker">' + beetN(b) + '</div><h2 id="dlgT">Roboterarm</h2><div class="note">Er fährt auf einer Schiene am Beet entlang, ' + (ohneErde(b) ? 'füllt Nährlösung nach' : 'gießt, jätet') + ' und erntet, sobald etwas reif ist. Er braucht am Tag so viel Strom wie zwei Lampenstunden. Bei Stromausfall steht er still.</div><div class="btnrow"><button class="btn weg" data-ax="1">Abbauen</button></div>', (el) => { el.querySelector('[data-ax]').onclick = () => { zuDlg(); pushUndo(); CMD.arm(b.id, false); undoToast('Roboterarm abgebaut'); renderPanel(); }; });
 const armDialog = (nur) => {
   if (nur && nur.arm) { armInfo(nur); return; } const B = GARD.build;
-  modal('<div class="kicker">Glashaus</div><h2 id="dlgT">Roboterarm bauen</h2><div class="note">Ein kleiner Arm auf einer Schiene. Er gießt, jätet und erntet ein Beet. Säen und planen bleibt bei dir. Er kostet zwei Lampenstunden Strom am Tag. ' + buildDays(ARMBAU) + ' Arbeitstage.</div>' + (B ? '<div class="note"><b>Es läuft schon eine Baustelle.</b> ' + esc(buildLine(B)) + '</div>' : '') + stepsHtml(ARMBAU)
+  modal('<div class="kicker">Glashaus</div><h2 id="dlgT">Roboterarm bauen</h2><div class="note">Ein kleiner Arm auf einer Schiene. Er gießt, jätet und erntet ein Beet, in der Hydroponik füllt er die Nährlösung nach. Säen und planen bleibt bei dir. Er kostet zwei Lampenstunden Strom am Tag. ' + buildDays(ARMBAU) + ' Arbeitstage.</div>' + (B ? '<div class="note"><b>Es läuft schon eine Baustelle.</b> ' + esc(buildLine(B)) + '</div>' : '') + stepsHtml(ARMBAU)
     + (nur ? [nur] : thHaus()).map((b) => { const nein = armNein(b); return '<div class="act"><p><b>' + beetN(b) + '</b>' + (nein ? '<br>' + nein : '') + '</p><button class="btn" data-ab="' + b.id + '"' + (nein || B ? ' disabled' : '') + '>Hier bauen</button></div>'; }).join(''),
   (el) => el.querySelectorAll('[data-ab]').forEach((q) => { q.onclick = () => { zuDlg(); if (!CMD.armBau(q.dataset.ab)) return; const eta = buildEta(GARD.build); toast('Die Teile liegen bereit.' + (eta ? ' Fertig etwa am ' + fmt(eta) + '.' : '')); if (isCozy()) figDo(armBauOrt(GARD.build), 'kneel', sayV('build_go'), heart); renderPanel(); }; }));
 };
@@ -119,6 +123,6 @@ const thZeilen = (P, b, d) => {
   if (!THAUS || !b.huelle || !b.huelle.raum) return ''; let h = massRow(P, 'Lampe: ' + THL.n[thLampeAt(b, d)], 'Das Beet hat heute ' + thMol(b._hk && b._hk.th ? b._hk.mol[dI(d)] : 0) + ' mol Licht je m², die Pflanzen brauchen ' + thMol(thBedarf(b, d)) + '. Drinnen sind es ' + thGrad(b._hk && b._hk.th ? b._hk.tx[dI(d)] : 0) + '.' + ok('plausibel'), 'thlicht', 'Einteilen', UIC.vlies);
   if (thBlueht(b, d) && hummelBis(d) < d) h += massRow(P, 'Bestäuben', 'Ohne Hummeln fällt unter Glas viel Ernte aus. Der Pinsel hilft etwa ' + PINSELT + ' Tage.' + ok('belegt'), 'pinsel', 'Mit dem Pinsel', UIC.vlies);
   if (b.form && b.form.k === 'rinne') h += massRow(P, 'Nährlösung', 'Reicht zwei Wochen.', 'naehr', 'Nachfüllen', UIC.wasser);
-  if (THAUS.arm) h += massRow(P, 'Roboterarm', 'Gießt, jätet und erntet dieses Beet.', 'armbau', b.arm ? 'Ansehen' : 'Bauen', UIC.erde);
+  if (THAUS.arm) h += massRow(P, 'Roboterarm', ohneErde(b) ? 'Füllt Nährlösung nach und erntet dieses Beet.' : 'Gießt, jätet und erntet dieses Beet.', 'armbau', b.arm ? 'Ansehen' : 'Bauen', UIC.erde);
   return h;
 };

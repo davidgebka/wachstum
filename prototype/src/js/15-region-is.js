@@ -2,7 +2,7 @@
 // Ein beheiztes, frei stehendes Glashaus: heißes Wasser aus der Erde, Pflanzenlampen im dunklen Winter, Hummeln statt Bienen, Hydroponik und ein
 // Roboterarm. Davor ein Hof im Freien mit heißem Topf, Hühnern und Schafen. Die Mechanik steht in 29t-, 85t2- und 85t3-treibhaus*.js.
 REGDEF.is = (S) => ({
-  ...S, wip: false, ownLook: true, n: 'Island', gardenName: 'Gróðurhúsið', loc0: 'hveragerdi', startTag: 3,
+  ...S, wip: false, ownLook: true, n: 'Südisland', gardenName: 'Gróðurhúsið', loc0: 'hveragerdi', startTag: 3,
   treibhaus: { leuchten: true, waerme: { einheiten: 6, start: [3, 1, 1] }, lampen: { stunden: 36, stufe: 2 }, licht: [1, 3, 8, 15, 21, 23, 21, 17, 10, 5, 1, 0],
     anbau: { T: [[-75, 0.7], 170], b: [[-25, 0.4], 100, 230], S: [[-30, 0.5], 60, 135, 215, 300], J: [[-60, 0.7], 160], D: [[-15, 0.4], 45, 100, 170, 240, 305], P: [[-40, 0.4], 150], ó: [[-70, 0.8], 130], á: [[-80, 0.8], 190], C: [[-50, 0.5], 140], é: [[-90, 0.7]] }, ausfall: true, rinne: true, arm: true, topf: true },
   trees: ['banane', 'feige', 'zitrone', 'apfel'],
@@ -27,7 +27,9 @@ REGDEF.is = (S) => ({
       { id: 'III', name: 'Rófur & kartöflur', x: -2.5, z: 0.1, type: 'boden', border: 'holz', h: 0.2, wc: 60, n0: 9, minr: 0.08, rows: ['P.P.óó.á', '....óó..', 'P.P.CC.á', '....CC..'] },
       { id: 'IV', name: 'Jarðarber & eldpipar', x: 1.5, z: 0.1, type: 'boden', border: 'holz', h: 0.2, wc: 56, n0: 9, minr: 0.08, rows: ['RR.RR.é.', 'RR.RR...', '......é.', 'ú.ú.....'] }
     ],
-    deko: [{ id: 'dk_is1', k: 'holzbank', x: -6.2, z: -3.3, r: 1 }, { id: 'dk_is2', k: 'metalltisch', x: -5.4, z: -3.3, r: 0 }]
+    deko: [{ id: 'dk_is1', k: 'holzbank', x: -6.2, z: -3.3, r: 1 }, { id: 'dk_is2', k: 'metalltisch', x: -5.4, z: -3.3, r: 0 },
+      { id: 'dk_is3', k: 'kuebel', x: 4.1, z: -4.6, r: 0 }, { id: 'dk_is4', k: 'kuebel', x: 6.2, z: -1, r: 0 }, { id: 'dk_is5', k: 'kuebel', x: -3.6, z: 2, r: 0 },
+      { id: 'dk_is6', k: 'regal', x: 3.6, z: 1.9, r: 2 }, { id: 'dk_is7', k: 'gelbebank', x: 0.4, z: 1.9, r: 2 }]
   }),
   // Unter Glas geht fast das ganze Jahr alles; wie schnell es wächst, entscheiden Wärme und Licht (29t-treibhaus.js)
   win: { ...Object.fromEntries('T U I é S b ó á P C D N F K E A V Z L B Y W e X J M'.split(' ').map((k) => [k, [1, 330]])), ...Object.fromEntries('R ú ö c t m h j q'.split(' ').map((k) => [k, [1, 330]])) },
@@ -102,7 +104,7 @@ REGDEF.is = (S) => ({
     { k: 'bergfink', n: 'Bergfink (fjallafinka)', p: regMon([10, 11, 12, 1, 2, 3], 0.18, 0), wo: 'boden', fh: 1, pt: 3, wg: 1, t: 'Seltener Gast, den Herbststürme von Skandinavien herübertragen.' },
     { k: 'taube', n: 'Ringeltaube (hringdúfa)', p: regYr(0.14, 0.08), wo: 'boden', pt: 3, t: 'Brütet nur vereinzelt in alten Gärten im Süden.' }
   ],
-  start: { w: [13, 15], d: [10.8, 11.6], beete: [3, 4], baeume: [1, 2], abstand: 0.6, weg: 0.7, suedfrei: true },
+  start: { w: [12, 13.4], d: [10.4, 11], beete: [3, 4], baeume: [1, 2], abstand: 0.6, weg: 0.7, suedfrei: true },
   nutz: {
     huhn: { rasse: 'Isländische Landhühner (landnámshænur)', t: 'Kamen im 9. Jahrhundert mit den Siedlern und blieben fast unverändert. Bunt, klug und auch im Winter gern draußen.', farben: [['bronze', 'ocker', 'schnee', 'tinte'], ['schnee', 'schiefer', 'sand'], ['kohle', 'bronze', 'tinte']], ei: 'schnee', stall: 'holz', zaun: 'draht', feind: 'ein Nerz', namen: ['Gulla', 'Rúna', 'Skella', 'Lóa', 'Fjóla', 'Dúlla', 'Krumma', 'Sóley'], leg: 0.95 },
     schaf: { rasse: 'Isländische Schafe', t: 'Seit der Besiedlung nicht eingekreuzt. Die Wolle hat zwei Schichten: außen Regen abweisend, innen weich. Daraus wird der Lopapeysa.', horn: 1, zaun: 'weide', farben: [['schnee', 'sand'], ['schiefer', 'kohle'], ['dunkelholz', 'tinte']], namen: ['Frosti', 'Birta', 'Grána', 'Móra', 'Hvítur', 'Flekka'] },
@@ -116,7 +118,7 @@ REGDEF.is = (S) => ({
   shed: { wall: ['holz'], roof: ['pult'], cover: ['holz'], door: ['einfach'], win: ['kein'], col: { wall: [TOPF.schnee], roof: [TOPF.zinnober], door: [TOPF.schieferblau], frame: [TOPF.schnee] }, kit: { wall: 'holz', roof: 'pult', cover: 'holz', door: 'einfach', win: 'kein', col: { wall: TOPF.schnee, roof: TOPF.zinnober, door: TOPF.schieferblau, frame: TOPF.schnee } } },
   view: { az: 135 },
   edge: { S: 'lavawall' },
-  gelaende: { innen: 'haus', hof: { d: 3.2, tuer: 2.2, topf: 4.7, boden: 'oliv' } },
+  gelaende: { innen: 'haus', gruen: true, hof: { d: 3.2, tuer: 2.2, topf: 4.7, boden: 'oliv', bluete: { c: 'schieferblau', von: 158, bis: 205 } } },
   style: 'papier',
   // Farben: Basalt, Schnee, Moos, das rote Blechdach und das rosa Licht der Pflanzenlampen
   farben: {
@@ -128,7 +130,7 @@ REGDEF.is = (S) => ({
   },
   ground: { soil: [TOPF.dunkelholz, TOPF.dunkelholz], path: TOPF.sand, lawn: { win: TOPF.schiefer, spr: TOPF.schiefer, sum: TOPF.schiefer, dry: TOPF.schiefer, aut: TOPF.schiefer, side: TOPF.oliv } },
   scene: {
-    sky: [TOPF.schnee, TOPF.schieferblau], hemi: [TOPF.schnee, TOPF.schiefer], sun: TOPF.papier, hill: [TOPF.schieferblau, TOPF.kohle], haze: TOPF.schnee,
+    sky: [TOPF.schnee, TOPF.schieferblau], hemi: [TOPF.schnee, TOPF.schiefer], sun: TOPF.papier, hill: [TOPF.schieferblau, TOPF.kohle], haze: TOPF.schnee, polarlicht: [255, 100],
     hills: [
       { d: 'M0 176 L120 128 L180 142 L300 92 L390 134 L500 108 L640 150 L760 96 L860 138 L1000 110 L1000 300 L0 300 Z', fill: TOPF.schieferblau, eve: TOPF.kohle, win: TOPF.schnee, rain: TOPF.schiefer },
       { d: 'M0 206 Q160 170 330 190 L430 176 L560 196 Q760 164 1000 186 L1000 300 L0 300 Z', fill: TOPF.oliv, eve: TOPF.kohle, win: TOPF.schnee, rain: TOPF.schiefer },
@@ -137,6 +139,7 @@ REGDEF.is = (S) => ({
   },
   props: { dielen: [TOPF.holz, TOPF.sand, TOPF.holz], wallStones: [TOPF.sand, TOPF.sand, TOPF.schnee], barrel: TOPF.schieferblau, scareCoats: [TOPF.schieferblau, TOPF.zinnober, TOPF.schiefer], scareHats: [TOPF.ocker, TOPF.schiefer] },
   era: '2030', well: 'heisswasser', werkzeug: 'leicht', scheuche: 'peysa',
+  momente: [[40, 'Das Licht kommt zurück'], [113, 'Erster Sommertag'], [172, 'Mittsommer'], [225, 'Haupternte'], [283, 'Die Lampen gehen an'], [355, 'Kürzester Tag']],
   feste: [
     { d: 22, n: 'Þorrablót', t: 'Ende Januar beginnt der alte Wintermonat Þorri. Man isst zusammen, was der Herbst haltbar gemacht hat.', say: 'Er til rúgbrauð?' },
     { d: 113, n: 'Erster Sommertag', t: 'Sumardagurinn fyrsti ist ein Feiertag, auch wenn noch Schnee liegt.', say: 'Gleðilegt sumar!' },

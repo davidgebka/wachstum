@@ -49,7 +49,7 @@ Ablauf, Fragerunde, Kataloge und Selbstabnahme stehen in [ABLAUF.md](ABLAUF.md).
 ### Rahmen
 | Feld | Pflicht | Bedeutung |
 |---|---|---|
-| `n` | immer | Name der Region |
+| `n` | immer | Name der Region auf Deutsch, nie ein Land oder eine Stadt; gleich `de` auf der Weltkarte (`WELT_REG`), dort stehen auch `local` (Landessprache) und `land` |
 | `wip` | freiwillig | `true` = im Bau, in keinem Menü wählbar; erst auf `false`, wenn der Validator grün ist |
 | `gardenName` | ja, eigener Wert | Name des Startgartens |
 | `loc0` | immer | Standort des Startgartens (Schlüssel aus `LOCS`) |
@@ -142,7 +142,7 @@ Ablauf, Fragerunde, Kataloge und Selbstabnahme stehen in [ABLAUF.md](ABLAUF.md).
 | `shedStyle` | ja, eigener Wert | Bauart der Hütte (Katalog `SHEDSTIL`), je Region eine eigene; `engawa` ist die Veranda am Haus und ersetzt den Schuppen, `kiste` heißt: keine Hütte, nur eine Werkzeugkiste |
 | `wiese` | freiwillig | `kraeuter` = Trockenwiese mit Wildkräutern statt Rasen (`93-wiese.js`), wird einmal im Jahr mit der Sense gemäht |
 | `house` | freiwillig | Wohnhaus am Gartenrand: Bauart (Katalog `HAUSBILD`), Seite, Länge und Tiefe in Bastelgröße (× 1,75 m), Farben. Fehlt das Feld, steht dort keins |
-| `gelaende` | freiwillig | Bausteine des Geländes, frei kombinierbar: `terrasse` (obere Ebene im Norden mit Treppe), `mauer` je Seite (Katalog `MAUERART`), `veranda` am Haus im Westen (ersetzt den Schuppen), `bach` mit Brücke, `innen` (Garten unter Glas, Klima aus `HUELLE`), `hof` (Streifen im Freien am Südrand: `d` Tiefe in m, `tuer` und `topf` Abstand von Tür und heißem Topf zum Westrand, `boden` Farbe). Fehlt das Feld, ist der Garten eben. Aufbau und Folgen: `29-gelaende.js` |
+| `gelaende` | freiwillig | Bausteine des Geländes, frei kombinierbar: `terrasse` (obere Ebene im Norden mit Treppe), `mauer` je Seite (Katalog `MAUERART`), `veranda` am Haus im Westen (ersetzt den Schuppen), `bach` mit Brücke, `innen` (Garten unter Glas, Klima aus `HUELLE`), `gruen` (Ranken an den Glaswänden, nur Bild), `hof` (Streifen im Freien am Südrand: `d` Tiefe in m, `tuer` und `topf` Abstand von Tür und heißem Topf zum Westrand, `boden` Farbe). Fehlt das Feld, ist der Garten eben. Aufbau und Folgen: `29-gelaende.js` |
 | `pergola` | freiwillig | Pergola; `zN` = Abstand der Mitte vom Nordrand in m |
 | `anker` | ja, darf erben | Woran Lichterketten hängen dürfen, `max` = größte Länge in m |
 | `edge` | ja, darf erben | Einfassung je Seite (Katalog `EINFASSUNG`); `{}` = überall offen |
@@ -160,7 +160,7 @@ Ablauf, Fragerunde, Kataloge und Selbstabnahme stehen in [ABLAUF.md](ABLAUF.md).
 | `style` | ja, darf erben | Stil des Pakets |
 | `farben` | ja, eigener Wert | Regionspalette: 8 bis 12 Namen aus dem Farbtopf (`STYLE.topf`), Rollen, Hintergrund, Oberfläche, abstrakter Modus und je 6 Kleiderfarben |
 | `ground` | ja, eigener Wert | Erde, Wege, Bodenfarbe je Jahreszeit |
-| `scene` | ja, eigener Wert | Himmel, Licht, Horizont |
+| `scene` | ja, eigener Wert | Himmel, Licht, Horizont; `polarlicht` = [von, bis] (Gartentage): Polarlicht am klaren Abendhimmel |
 | `props` | ja, eigener Wert | Farben fester Gegenstände |
 
 ### Klang
@@ -180,6 +180,7 @@ Ablauf, Fragerunde, Kataloge und Selbstabnahme stehen in [ABLAUF.md](ABLAUF.md).
 | `beetDe` | außer Süd | Deutsche Bedeutung der Beetnamen aus `g0`: steht klein auf dem Schild und in den deutschen Aufgaben |
 | `listSep` | außer Süd | Wort für „und“ in Aufzählungen |
 | `bloomMsg` | außer Süd | Meldungen zur ersten Blüte |
+| `momente` | freiwillig | Bilder im Zeitstreifen (Planen), wenn die üblichen Anlässe (Aussaat im Freien, Kürbisse …) nicht passen: `[Gartentag, Name]` |
 | `feste` | freiwillig | Festtage (`88c-feste.js`): Gartentag, Name, ein deutscher Satz, Spruch der Figur |
 | `haltbar` | freiwillig | Ernte haltbar machen (`28f-haltbar.js`): `ort` offen in der Sonne, unter dem Dach oder im Glashaus (`glas`), `sachen` mit Kultur, Menge, Tagen und Jahreszeit, `art` trocken (Standard), gaer (Steintopf) oder glas (einkochen). Fehlt das Feld, gibt es keine Verarbeitung. In Rezepten heißt Getrocknetes `h:id` |
 

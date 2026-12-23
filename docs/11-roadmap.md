@@ -65,7 +65,7 @@ Vier Pakete, in dieser Reihenfolge, jedes einzeln veröffentlicht.
 
 **Zum Schluss:** Zwei oder drei Menschen, die das Spiel nicht kennen, spielen zehn Minuten, David schaut still zu. Die Prüfung oben hat Claude gespielt, das ersetzt echte Neulinge nicht. Was dabei auffällt, kommt vor Island dran. Die ersten Ergebnisse stehen in [Etappe Z](#etappe-z--aus-dem-spieltest).
 
-**Entschieden (23.12.):** Der Rundgang überlässt in „Gärtnern“ Ernten und Säen dem Spieler (E30). Unter dem Namen in der Landessprache steht auf der Weltkarte klein der deutsche (E31).
+**Entschieden (23.12.):** Der Rundgang überlässt in „Gärtnern“ Ernten und Säen dem Spieler (E30). Namen auf der Weltkarte: siehe E31.
 
 ## Etappe Z – Aus dem Spieltest
 29 Punkte aus Davids Spieltest vom 23.12., im Code von `v0.57` nachgesehen. Die Zahl in Klammern ist die Nummer aus der Liste. Fünf Pakete, auf Davids Wunsch in einem Zug gebaut und zusammen als `v0.58` veröffentlicht.
@@ -205,7 +205,7 @@ Klima, Kulturen, Hütte, Wasser, Pause, Klang, Kleidung, Rezepte, Ziele, Haustie
 | **E28** | Alte Ideen (23.12.) | Wie empfohlen eingeplant: I6 und I7 in Etappe U, I1–I5 als Etappe V vor Island, I9–I13 als Etappe W nach Island, I14 und I16 mit jeder Region. I19, I23 und I24 verworfen. Später am 23.12. umgestellt: Etappe W kommt vor Island, das Gewächshaus zuerst. |
 | **E29** | Einstieg vor Island (23.12.) | Aus der Nutzerprüfung wird **Etappe X (Erste Stunde)**, sie kommt vor Island. |
 | **E30** | Rundgang (23.12.) | In „Gärtnern“ bleiben **Ernten und Säen beim Spieler**, das Übrige macht der Rundgang, auch das Mähen. |
-| **E31** | Namen auf der Weltkarte (23.12.) | Ergänzt E8: Unter dem Namen in der Landessprache steht **klein der deutsche**. |
+| **E31** | Namen auf der Weltkarte (23.12.) | Ergänzt E8: Zuerst stand unter dem Namen in der Landessprache klein der deutsche. Seit v0.60 einheitlich: Jeder Garten heißt nach seiner **Region**, nie nur nach Land oder Stadt. **Auf der Karte steht nur der Name in der Landessprache, ohne Übersetzung**; deutsch Region und Land („Ligurien, Italien“) nennen erst Infokarte und Listen. `check-regions.js` prüft, dass Karte und Paket denselben Namen haben. |
 
 ## Was fertig ist
 

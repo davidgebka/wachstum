@@ -456,7 +456,7 @@ body.watch #czTools,body.watch #czKorb,body.watch #czVogel,body.watch #pausePill
  .czGo,.czBig,.czBack .btn,.btn,.czWhy{min-height:44px}
  aside:not([data-tab=zeit]) #secTime{display:none!important}aside[data-tab=zeit] #secPlant{display:none!important}aside[data-tab=zeit] #secTime{flex:1;overflow:auto}
  .czHead,body.cozy.imBeet .top #title,body.cozy.imBeet .top .sub,body.cozy.imBeet:not(.guiding) .czBack [data-act=garden]{display:none}
- #coach{max-width:340px}#dlg .in{max-height:calc(100vh - 40px)}aside>#away .in{max-height:52vh}aside>#away h2{font-size:var(--s-gross)}
+ #coach{max-width:340px}body:has(#coach:not([hidden])) :is(#czTools,#schnell,#pausePill,#bubble){visibility:hidden}#dlg .in{max-height:calc(100vh - 40px)}aside>#away .in{max-height:52vh}aside>#away h2{font-size:var(--s-gross)}
  .top,body.cozy .top{right:218px}body.watch .top{right:calc(var(--pw) + 218px)}.grDat,.dP{display:none}.dZ{display:block}#cubeBox{display:none}
  /* Ansichten stehen hinter dem Auge; sichtbar bleibt nur, was eingeschaltet ist */
  body.imBeet:not(.cozy) .sideTabs{display:none}
@@ -534,7 +534,7 @@ body.watch #czTools,body.watch #czKorb,body.watch #czVogel,body.watch #pausePill
 @media (max-width:700px){.wkInfoPop,.wkMinePop{position:static;width:auto;max-height:none;margin-top:8px}.wkTop{flex-wrap:wrap;align-items:center}.wkPopX{min-width:44px;min-height:44px;top:0;right:2px}}
 .wkPal{display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:var(--e-rund);border:1px solid var(--line);background:rgba(255,255,255,.4)}
 .wkPal i{width:11px;height:11px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.18)}
-.wkPin{cursor:pointer;outline:none}.wkPin .wkLbl{font-size:var(--s-kopf);font-weight:600}.wkPin.dim .wkLbl{opacity:.76;font-weight:600}.wkPin.play .wkLbl{font-weight:800}.wkPin.sel .wkLbl{font-size:27px;font-weight:800}.wkPin .wkDe{font-size:var(--s-titel);font-weight:600;opacity:.8}.wkCard b small{font-size:var(--s-neben);font-weight:600;color:var(--mute)}
+.wkPin{cursor:pointer;outline:none}.wkPin .wkLbl{font-size:var(--s-kopf);font-weight:600}.wkPin.dim .wkLbl{opacity:.76;font-weight:600}.wkPin.play .wkLbl{font-weight:800}.wkPin.sel .wkLbl{font-size:27px;font-weight:800}.wkCard b small{font-size:var(--s-neben);font-weight:600;color:var(--mute)}
 .wkPin:focus-visible circle:last-of-type{stroke-width:6px}
 .wkEra{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:var(--s-klein);color:var(--mute);margin-top:3px}
 .wkBadge,.wkTag{font-style:normal;font-size:var(--s-klein);font-weight:600;padding:3px 9px;border-radius:var(--e-rund);white-space:nowrap;border:1px solid var(--line)}

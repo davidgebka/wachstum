@@ -119,6 +119,7 @@ const checkDaily = (d) => {
   // aus dem Modell zählen, nicht aus dem Bild: das hängt an Ansicht und Zeitpunkt
   if (cells.filter((c) => blooms(c, d)).length >= 6) goal('bienen'); if (BEDS.some((b) => b.roof)) goal('dach'); if (st.hedgehog) goal('igel'); if (titsOn() && d >= seas('brutVon') && d <= seas('brutBis')) goal('meisen');
   if (Object.keys(st.seeds).length >= 8) goal('samen');
+  if (BEDS.some((b) => b.form && b.form.k === 'rinne')) goal('gh_rinne'); if (BEDS.some((b) => b.arm)) goal('gh_arm'); if (ACTS.some((e) => e.t === 'hummel')) goal('gh_hummel');
   if (d >= seas('winterfestVon') && winterList(d).every((x) => x[1])) goal('winterfest');
   // Obstbäume: erste Ernte, angewachsene Veredlung, Familienbaum, Reiserbank
   if (fruitTo(d) > 0.2) goal('obst1');

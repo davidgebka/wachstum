@@ -2,20 +2,21 @@
 // Echte Mercator-Projektion (Natural Earth 1:50m Küsten + 1:110m Landesgrenzen, eingebettet für Offline-Nutzung).
 // Die Karte nutzt exakt 5 Farben aus der Palette der aktuell ausgewählten Region und färbt sich beim Klick live um.
 const WELT_REG = [
-  { k: 'sued', local: 'Süddeutschland', de: 'Stückle / Gütle', ohneDe: true, era: '2020', status: 'gebaut', lat: 48.4, lon: 10.0, lx: 878, ly: 220, al: 'start', note: 'Vier Jahreszeiten, Apfelbaum, Holzschuppen und eine Vesper dazwischen.' },
-  { k: 'lig', local: 'Liguria', de: 'Ligurien · Orto', era: '1990er', status: 'gebaut', lat: 44.4, lon: 8.9, lx: 750, ly: 318, al: 'end', note: 'Steinterrassen (fasce), Trockenmauern, Mokka-Pause, 1.200-l-Zisterne und knapper Sommerregen.' },
-  { k: 'jp', local: '東北', de: 'Japan · Tōhoku', era: '1980er', status: 'gebaut', lat: 39.7, lon: 141.1, lx: 1372, ly: 280, al: 'end', note: 'Bergdorf-Garten mit Bambuszaun, Kaki/Yuzu/Ume, Tsuyu-Regenzeit, Schneewinter und Onigiri-Tee-Pause.' },
-  { k: 'is', local: 'Ísland', de: 'Island · Gróðurhús', ohneDe: true, era: '2030', status: 'gebaut', lat: 64.1, lon: -21.9, lx: 656, ly: 118, al: 'end', pal: ['#d9e5ec', '#7c96a8', '#e8e6e0', '#485058', '#c46f3b'], note: 'Gewächshaus mit Erdwärme, Lüftung und Pflanzenlicht im dunklen Winter.' },
-  { k: 'nyc', local: 'New York', de: 'Community Garden', ohneDe: true, era: '1970er', status: 'geplant', lat: 40.7, lon: -74.0, lx: 422, ly: 282, al: 'end', pal: ['#d8dee2', '#7d8a93', '#d9ccb8', '#4f463d', '#b85c3e'], note: 'Guerilla-Gärtnern in Kisten und Beeten auf einer Brachfläche.' },
-  { k: 'lev', local: 'بلاد الشام', de: 'Levante · Klostergarten', era: 'Mittelalter', status: 'geplant', lat: 34.7, lon: 36.7, lx: 1016, ly: 348, al: 'start', pal: ['#e3ebe4', '#8f9b78', '#ead7b4', '#6e5638', '#a85232'], note: 'Mauern, Zisterne, Heilkräuter und Obstbäume im syrisch-orthodoxen Kloster.' },
-  { k: 'ke', local: 'Kenya', de: 'Kenia · Shamba', era: 'offen', status: 'geplant', lat: -1.3, lon: 36.8, lx: 1016, ly: 526, al: 'start', pal: ['#e9e4d3', '#9e8c6b', '#d9bc8e', '#5a4332', '#b34c2e'], note: 'Trocken- und Regenzeit, Wassertanks und Sackgärten.' },
-  { k: 'kl', local: 'കേരളം', de: 'Südindien · Kerala', era: 'offen', status: 'geplant', lat: 10.0, lon: 76.3, lx: 1188, ly: 484, al: 'start', pal: ['#d4e6e4', '#5c9382', '#c8d6a8', '#4e3c28', '#c45b2c'], note: 'Mehrstöckiger Agroforst-Hausgarten mit Kokospalme, Banane und Pfeffer.' },
-  { k: 'xoc', local: 'Xochimilco', de: 'Mexiko · Chinampas', era: 'um 1500', status: 'geplant', lat: 19.3, lon: -99.1, lx: 318, ly: 430, al: 'end', pal: ['#cfe4e2', '#4f8b7a', '#c9d6b2', '#3d3328', '#d47c2a'], note: 'Künstliche Kanalinseln (chinampas) mit Weiden (ahuejotes), Schlammdüngung, Axolotl und bis zu 7 Ernten im Jahr.' },
-  { k: 'aot', local: 'Aotearoa', de: 'Neuseeland · Māra Kai', era: 'um 1700', status: 'geplant', lat: -37.8, lon: 175.3, lx: 1545, ly: 675, al: 'end', pal: ['#d5e4e8', '#5c7f67', '#cfd6c0', '#36332c', '#b88a2e'], note: 'Traditioneller Māori-Garten (māra kai) mit Kies-/Steinmulch, puke-Erdhügeln, rua-kūmara-Grube und Maramataka-Mondkalender.' }
+  { k: 'sued', local: 'Süddeutschland', de: 'Süddeutschland', land: 'Deutschland', era: '2020', status: 'gebaut', lat: 48.4, lon: 10.0, lx: 878, ly: 220, al: 'start', note: 'Vier Jahreszeiten, Apfelbaum, Holzschuppen und eine Vesper dazwischen.' },
+  { k: 'lig', local: 'Liguria', de: 'Ligurien', land: 'Italien', era: '1990er', status: 'gebaut', lat: 44.4, lon: 8.9, lx: 750, ly: 318, al: 'end', note: 'Steinterrassen (fasce), Trockenmauern, Mokka-Pause, 1.200-l-Zisterne und knapper Sommerregen.' },
+  { k: 'jp', local: '東北', de: 'Tōhoku', land: 'Japan', era: '1980er', status: 'gebaut', lat: 39.7, lon: 141.1, lx: 1372, ly: 280, al: 'end', note: 'Bergdorf-Garten mit Bambuszaun, Kaki/Yuzu/Ume, Tsuyu-Regenzeit, Schneewinter und Onigiri-Tee-Pause.' },
+  { k: 'is', local: 'Suðurland', de: 'Südisland', land: 'Island', era: '2030', status: 'gebaut', lat: 64.1, lon: -21.9, lx: 656, ly: 118, al: 'end', pal: ['#d9e5ec', '#7c96a8', '#e8e6e0', '#485058', '#c46f3b'], note: 'Gewächshaus mit Erdwärme, Lüftung und Pflanzenlicht im dunklen Winter.' },
+  { k: 'nyc', local: 'New York', de: 'New York', land: 'USA', era: '1970er', status: 'geplant', lat: 40.7, lon: -74.0, lx: 422, ly: 282, al: 'end', pal: ['#d8dee2', '#7d8a93', '#d9ccb8', '#4f463d', '#b85c3e'], note: 'Guerilla-Gärtnern in Kisten und Beeten auf einer Brachfläche.' },
+  { k: 'lev', local: 'بلاد الشام', de: 'Levante', land: 'Syrien', era: 'Mittelalter', status: 'geplant', lat: 34.7, lon: 36.7, lx: 1016, ly: 348, al: 'start', pal: ['#e3ebe4', '#8f9b78', '#ead7b4', '#6e5638', '#a85232'], note: 'Mauern, Zisterne, Heilkräuter und Obstbäume im syrisch-orthodoxen Kloster.' },
+  { k: 'ke', local: 'Kenya ya Kati', de: 'Zentralkenia', land: 'Kenia', era: 'offen', status: 'geplant', lat: -1.3, lon: 36.8, lx: 1016, ly: 526, al: 'start', pal: ['#e9e4d3', '#9e8c6b', '#d9bc8e', '#5a4332', '#b34c2e'], note: 'Trocken- und Regenzeit, Wassertanks und Sackgärten.' },
+  { k: 'kl', local: 'കേരളം', de: 'Kerala', land: 'Indien', era: 'offen', status: 'geplant', lat: 10.0, lon: 76.3, lx: 1188, ly: 484, al: 'start', pal: ['#d4e6e4', '#5c9382', '#c8d6a8', '#4e3c28', '#c45b2c'], note: 'Mehrstöckiger Agroforst-Hausgarten mit Kokospalme, Banane und Pfeffer.' },
+  { k: 'xoc', local: 'Xochimilco', de: 'Xochimilco', land: 'Mexiko', era: 'um 1500', status: 'geplant', lat: 19.3, lon: -99.1, lx: 318, ly: 430, al: 'end', pal: ['#cfe4e2', '#4f8b7a', '#c9d6b2', '#3d3328', '#d47c2a'], note: 'Künstliche Kanalinseln (chinampas) mit Weiden (ahuejotes), Schlammdüngung, Axolotl und bis zu 7 Ernten im Jahr.' },
+  { k: 'aot', local: 'Waikato', de: 'Waikato', land: 'Neuseeland', era: 'um 1700', status: 'geplant', lat: -37.8, lon: 175.3, lx: 1545, ly: 675, al: 'end', pal: ['#d5e4e8', '#5c7f67', '#cfd6c0', '#36332c', '#b88a2e'], note: 'Traditioneller Māori-Garten (māra kai) mit Kies-/Steinmulch, puke-Erdhügeln, rua-kūmara-Grube und Maramataka-Mondkalender.' }
 ];
 
-// kleiner deutscher Name unter dem Namen in der Landessprache (E31); wo beide fast gleich sind, keiner
-const weltDe = (r) => (r.ohneDe ? '' : r.de.split(' · ')[0]);
+// Ein Name je Garten, überall nach demselben Muster: die Region, nie nur ein Land oder eine Stadt. Groß in der Landessprache (`local`),
+// Auf der Karte steht nur er. Infokarte und Listen nennen dazu deutsch Region und Land („Ligurien, Italien“); wo beide Namen gleich sind, nur das Land. In Sätzen und Kopfzeilen steht `de` (= `REG.n`).
+const weltDe = (r) => (r.de === r.local ? r.land : r.de + ', ' + r.land);
 
 // Exakte Web-Mercator-Projektion (Breiten 75°N bis 56°S -> 1600×800 Einheiten)
 const WELT_W = 1600, WELT_H = 800, WELT_LMAX = 75, WELT_LMIN = -56;
@@ -101,7 +102,7 @@ const weltMapSVG = (selK, pal) => {
     const active = r.k === activeK;
     const play = weltPlayable(r);
     const sel = r.k === selK;
-    const fill = (active || sel) ? cAcc : play ? cInk : cMid;
+    const fill = (active || (sel && play)) ? cAcc : play ? cInk : r.status === 'wip' ? cMid : cLand; // wie in der Legende
     const rad = sel ? 14 : active ? 12.5 : play ? 10.5 : 8.5;
     const lineOp = (sel || active) ? 0.9 : play ? 0.72 : 0.45;
     const leader = '<line x1="' + x + '" y1="' + y + '" x2="' + r.lx + '" y2="' + (r.ly - 6) + '" stroke="' + (sel ? cAcc : cInk) + '" stroke-width="' + (sel ? 3 : 1.8) + '" opacity="' + lineOp + '"/>';
@@ -110,11 +111,11 @@ const weltMapSVG = (selK, pal) => {
       : '';
     const tx = r.al === 'start' ? r.lx + 6 : r.lx - 6;
     const lblCol = sel ? cAcc : (active || play) ? cInk : cInk;
-    return '<g class="wkPin' + (play ? ' ok' : ' dim') + (active ? ' is-act' : '') + (sel ? ' sel' : '') + '" data-wk="' + r.k + '" tabindex="0" role="button" aria-label="' + esc(r.local + (weltDe(r) ? ', ' + weltDe(r) : '') + (play ? '' : r.status === 'wip' ? ' (in Arbeit)' : ' (geplant)')) + '">'
+    return '<g class="wkPin' + (play ? ' ok' : ' dim') + (active ? ' is-act' : '') + (sel ? ' sel' : '') + '" data-wk="' + r.k + '" tabindex="0" role="button" aria-label="' + esc(r.local + ', ' + weltDe(r) + (play ? '' : r.status === 'wip' ? ' (in Arbeit)' : ' (geplant)')) + '">'
       + '<circle class="wkTipp" cx="' + x + '" cy="' + y + '" r="44" fill="transparent"/>' + leader + ring
-      + '<circle cx="' + x + '" cy="' + y + '" r="' + rad + '" fill="' + fill + '" stroke="' + cSea + '" stroke-width="3.6"/>'
+      + '<circle cx="' + x + '" cy="' + y + '" r="' + rad + '" fill="' + fill + '" stroke="' + (fill === cLand ? cInk : cSea) + '" stroke-width="3.6"/>'
       + (sel ? '<circle cx="' + x + '" cy="' + y + '" r="4.5" fill="' + cSea + '"/>' : '')
-      + '<text x="' + tx + '" y="' + r.ly + '" text-anchor="' + r.al + '" fill="' + lblCol + '" stroke="' + cSea + '" stroke-width="8" stroke-linejoin="round" paint-order="stroke" class="wkLbl' + (sel ? ' sel' : '') + (active ? ' is-act' : '') + (play ? ' play' : '') + '">' + esc(r.local) + '</text>' + (weltDe(r) ? '<text x="' + tx + '" y="' + (r.ly + 24) + '" text-anchor="' + r.al + '" fill="' + lblCol + '" stroke="' + cSea + '" stroke-width="6" stroke-linejoin="round" paint-order="stroke" class="wkDe">' + esc(weltDe(r)) + '</text>' : '')
+      + '<text x="' + tx + '" y="' + r.ly + '" text-anchor="' + r.al + '" fill="' + lblCol + '" stroke="' + cSea + '" stroke-width="8" stroke-linejoin="round" paint-order="stroke" class="wkLbl' + (sel ? ' sel' : '') + (active ? ' is-act' : '') + (play ? ' play' : '') + '">' + esc(r.local) + '</text>'
       + '</g>';
   }).join('');
 
@@ -164,9 +165,9 @@ const weltDialog = (selK, showMine, showInfo) => {
     h += '<div class="wkPop wkInfoPop" role="region" aria-label="Regionsdetails">'
       + '<button class="wkPopX" id="wkInfoX" aria-label="Details schließen">×</button>'
       + '<div class="wkPopHead"><b>' + esc(sel.local) + '</b><span class="wkBadge ' + sel.status + '">' + badge + '</span></div>'
-      + '<div class="wkEra">' + esc(sel.de) + (sel.era && sel.era !== 'offen' ? ' · ' + esc(sel.era) : '') + ' ' + swatches + '</div>'
+      + '<div class="wkEra">' + esc(weltDe(sel)) + (sel.era && sel.era !== 'offen' ? ' · ' + esc(sel.era) : '') + ' ' + swatches + '</div>'
       + '<p>' + esc(sel.note) + '</p>'
-      + (selPlay && !selMeta.active ? '<button class="btn wkGoBtn" id="wkGo" data-k="' + sel.k + '">Zu ' + esc(sel.local) + ' wechseln</button>' : '')
+      + (selPlay && !selMeta.active ? '<button class="btn wkGoBtn" id="wkGo" data-k="' + sel.k + '">Nach ' + esc(sel.de) + ' wechseln</button>' : '')
       + '</div>';
   }
   if (showMine) {
@@ -175,7 +176,7 @@ const weltDialog = (selK, showMine, showInfo) => {
       + '<div class="wkList">' + mineCards + '</div></div>';
   }
   h += '</div>';
-  h += '<div class="wkLegRow"><div class="wkLeg"><span><i class="d is-act"></i>Aktiv</span><span><i class="d is-play"></i>Spielbar</span><span><i class="d is-wip"></i>In Arbeit</span><span><i class="d is-plan"></i>Geplant</span></div></div>';
+  h += '<div class="wkLegRow"><div class="wkLeg"><span><i class="d is-act"></i>Aktiv</span><span><i class="d is-play"></i>Spielbar</span>' + (WELT_REG.some((r) => r.status === 'wip') ? '<span><i class="d is-wip"></i>In Arbeit</span>' : '') + '<span><i class="d is-plan"></i>Geplant</span></div></div>';
   h += '</div>';
 
   modal(h, (el) => {
@@ -198,7 +199,7 @@ const gartenDialog = () => {
   const L = locNow(), R = WELT_REG.find((r) => r.k === REGK), n = gartenJahr();
   modal('<div class="kicker">Dein Garten</div><h2 id="dlgT">' + esc(GARD.name || 'Unser Garten') + '</h2>'
     + '<label class="fld"><span>Name des Gartens</span><input id="gdName" maxlength="40" enterkeyhint="done" value="' + esc(GARD.name || 'Unser Garten') + '"></label>'
-    + '<div class="note gdOrt"><b>' + esc(L.n) + '</b>, ' + esc(R ? [R.local, weltDe(R)].filter(Boolean).join(', ') : REG.n) + '. ' + BEDS.length + (BEDS.length === 1 ? ' Beet' : ' Beete') + ', ' + AREA.toFixed(1).replace('.', ',') + ' m², ' + n + '. Gartenjahr. Der Ort bestimmt Wetter und Jahreszeiten und bleibt, wie er ist. Andere Orte sind eigene Gärten auf der Weltkarte.</div>'
+    + '<div class="note gdOrt"><b>' + esc(L.n) + '</b>, ' + esc(R ? R.de + ', ' + R.land : REG.n) + '. ' + BEDS.length + (BEDS.length === 1 ? ' Beet' : ' Beete') + ', ' + AREA.toFixed(1).replace('.', ',') + ' m², ' + n + '. Gartenjahr. Der Ort bestimmt Wetter und Jahreszeiten und bleibt, wie er ist. Andere Orte sind eigene Gärten auf der Weltkarte.</div>'
     + '<div class="btnrow"><button class="btn" id="gdWelt">Weltkarte</button><button class="btn ghost" id="gdBau">Beete und Größe ändern</button></div>', (el) => {
     const i = el.querySelector('#gdName'); i.onchange = () => { GARD.name = i.value.trim().slice(0, 40) || 'Unser Garten'; el.querySelector('#dlgT').textContent = GARD.name; updTitle(); renderPanel(); save(); };
     i.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); i.blur(); } };

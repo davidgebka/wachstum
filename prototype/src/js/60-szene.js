@@ -274,7 +274,7 @@ const buildBedMeshes = () => {
     }
     b.soilCv = document.createElement('canvas'); b.soilCv.width = b.nx * 128; b.soilCv.height = b.nz * 128;
     b.soilT = new THREE.CanvasTexture(b.soilCv); b.soilT.anisotropy = 4;
-    b.top = new THREE.Mesh(b.form ? formErdeGeo(b) : new THREE.PlaneGeometry(b.w, b.d), lam(SZC.ohneTon, { map: b.soilT })); b.fadeMats.push(b.top.material);
+    b.top = new THREE.Mesh(b.form ? formErdeGeo(b) : new THREE.PlaneGeometry(b.w, b.d), ohneErde(b) ? lam(STYLE.topf.papier) : lam(SZC.ohneTon, { map: b.soilT })); b.fadeMats.push(b.top.material);
     b.top.rotation.x = -Math.PI / 2; b.top.position.set(b.x, b.h + 0.001, b.z); b.top.userData.bed = b; scene.add(b.top);
     b.rootCv = [0, 1, 2, 3].map((q) => { const c = document.createElement('canvas'); c.width = (q < 2 ? b.nz : b.nx) * 128; c.height = 512; return c; });
     b.rootT = b.rootCv.map((c) => new THREE.CanvasTexture(c));
@@ -288,7 +288,7 @@ const buildBedMeshes = () => {
     [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.03, 1.75, 0.03), postM); m.position.set(b.x + sx * (b.w / 2 + 0.02), b.h + 0.87, b.z + sz * b.d * 0.33 - b.d * 0.1); b.roofM.add(m); });
     const ring = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(b.w + 0.12, 0.05, b.d + 0.12)), new THREE.LineBasicMaterial({ color: SZC.beetLinie })); ring.position.set(b.x, b.h + 0.025, b.z); b.collarRing = ring; ring.visible = b.collar; scene.add(ring);
     // Hügelbeet, Kräuterspirale, Schlüssellochbeet (59c-form-bild.js): Steine und Hölzer statt Bretterrahmen
-    { const B = b.form ? null : formBau(b); b.formGez = b.form ? b.formSig : B ? 'bau' + B : ''; b.formM = b.form ? formTeile(b, b.hh) : B ? formBaustelle(b, B[0], B[1]) : new THREE.Group(); b.formM.position.set(b.x, b.y0, b.z); scene.add(b.formM); if (b.form) b.box.material = lam(SZC.wurzelSeite); }
+    { const B = b.form ? null : formBau(b); b.formGez = b.form ? b.formSig : B ? 'bau' + B : ''; b.formM = b.form ? formTeile(b, b.hh) : B ? formBaustelle(b, B[0], B[1]) : new THREE.Group(); b.formM.position.set(b.x, b.y0, b.z); scene.add(b.formM); if (b.form) b.box.material = lam(ohneErde(b) ? TOPF.schiefer : SZC.wurzelSeite); }
     bedObjs.push(b.box, b.top, b.rootBox, ring, b.roofM, b.formM);
     b.faceCols = faceColsOf(b);
   });

@@ -2,18 +2,19 @@
 const { test, expect } = require('@playwright/test');
 const { open, reiter, amZiel } = require('./helpers');
 const { rechner } = require('./rechnen');
+const { REGIONEN } = require('./pruefregionen');
 
 test('X8: jedes Ziel jeder Region sagt, wie man es erreicht, und „reif“ heißt nirgends „geerntet“', async () => {
-  for (const region of ['sued', 'lig', 'jp']) {
+  for (const region of REGIONEN) {
     const r = await rechner({ region }).evaluate(() => window.__api.tx((o) => ({ ohne: o.GOALS.filter((g) => { const w = o.zielWeg(g[0]); return !w || !w[0] || (w[1] && !o.ZIELHIN[w[1]]); }).map((g) => g[0]), ernte1: o.GOALS.find((g) => g[0] === 'ernte1') })));
     expect(r.ohne, region).toEqual([]);
-    expect(r.ernte1[1], region).toBe('Erntereif'); expect(r.ernte1[2], region).toMatch(/reif$/);
+    if (region !== 'is') expect(r.ernte1[1], region).toBe('Erntereif'); /* Island: „Grün unter Glas“ */ expect(r.ernte1[2], region).toMatch(/reif$/);
   }
 });
 
-test('Karte (E31): unter dem Namen in der Landessprache steht der deutsche, wo es einen gibt', async () => {
+test('Karte (E31): jeder Garten heißt nach seiner Region, die Infokarte nennt deutsch Region und Land', async () => {
   const n = await rechner().evaluate(() => window.__api.tx((o) => Object.fromEntries(o.WELT_REG.map((r) => [r.k, o.weltDe(r)]))));
-  expect(n).toMatchObject({ sued: '', lig: 'Ligurien', jp: 'Japan', is: '', nyc: '', ke: 'Kenia', aot: 'Neuseeland' });
+  expect(n).toMatchObject({ sued: 'Deutschland', lig: 'Ligurien, Italien', jp: 'Tōhoku, Japan', is: 'Südisland, Island', nyc: 'USA', ke: 'Zentralkenia, Kenia', aot: 'Neuseeland' });
 });
 
 test('X6: Begrüßung nennt Ziel und Jahr, die Uhr steht bei den Fragen, das Tutorial endet in „Gärtnern“', async ({ page }) => {

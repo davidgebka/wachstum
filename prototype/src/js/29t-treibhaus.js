@@ -19,7 +19,9 @@ const HUMMELT = 70, PINSELT = 5, NAEHRT = 14; // Tage, die ein Hummelkasten, ein
 const hofZ = () => -0.2 + GARD.lawn.d / 2 - (GEL.hof ? GEL.hof.d : 0), hofTuer = () => GEL.hof.tuer - GARD.lawn.w / 2;
 const topfOrt = () => (GEL.hof && THAUS && THAUS.topf ? { x: GEL.hof.topf - GARD.lawn.w / 2, z: hofZ() + GEL.hof.d / 2, r: 0.8 } : null);
 const topfGrad = (d) => (thAus(d) ? 34 : [8, 37, 40][thWaermeAt(d)[2]]);
-const hofFest = () => { const T = topfOrt(); return T ? [['c', T.x, T.z, T.r + 0.1]] : []; };
+// Brotplatz in der heißen Erde neben dem Topf
+const brotOrt = () => { const T = topfOrt(); return T ? { x: T.x + 1.75, z: T.z + 0.35 } : null; };
+const hofFest = () => { const T = topfOrt(), o = brotOrt(); return T ? [['c', T.x, T.z, T.r + 0.1], ['c', o.x, o.z, 0.38]] : []; };
 const hofWand = (x, z) => !!GEL.hof && Math.abs(z - hofZ()) < 0.16 && Math.abs(x - hofTuer()) > 0.34; // die Glaswand ist nur an der Tür offen
 const drinnen = (x, z) => !!GEL.innen && (!GEL.hof || z < hofZ());
 // Ein Beet steht ganz drinnen oder ganz draußen: aus der Wand herausschieben, dorthin, wo es näher ist
@@ -64,8 +66,10 @@ const thLicht = () => {
 // Luft im warmen und im kühlen Haus am Tag d: [Tag, Nacht, Wärme ohne Heizung]; w: eingeteilte Einheiten
 const thLuft = (wx, d, w, kuehl) => {
   const g = w[0] * THW.grad * (kuehl ? 0.5 : 1), warm = wx.tmax[d] + 10 * thSonne(d, wx) / 23;
-  return [Math.max(Math.min(kuehl ? THW.kuehlTag : THW.tag, warm + g), Math.min(warm, Math.max(24, wx.tmax[d] + 3))), Math.max(THW.frostfrei, wx.tmin[d] + 3, Math.min(kuehl ? THW.kuehlNacht : THW.nacht, wx.tmin[d] + 3 + g)), warm];
+  const tag = Math.max(Math.min(kuehl ? THW.kuehlTag : THW.tag, warm + g), Math.min(warm, Math.max(24, wx.tmax[d] + 3)));
+  return [tag, Math.min(tag, Math.max(THW.frostfrei, wx.tmin[d] + 3, Math.min(kuehl ? THW.kuehlNacht : THW.nacht, wx.tmin[d] + 3 + g))), warm]; // die Nacht ist nie wärmer als der Tag
 };
+const thDrinnen = (d) => thLuft(WX, d, thWaermeAt(d), false); // [Tag, Nacht] im warmen Haus
 const thEinst = (y) => { const E = ACTS.filter((e) => e.t === 'thw' && (e.y || Y0) === y).sort((p, q) => p.d - q.d); let w = thWaermeAt(366, y - 1); return (d) => { while (E.length && E[0].d <= d) w = thWaermeAt(E.shift().d, y); return w; }; };
 // Wetter für Bäume unter Glas: Hausklima statt Außenluft, kein Regen; drin: Die Figur gießt sie beim Rundgang mit
 const thBaumWx = (t, wx, y) => {

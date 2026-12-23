@@ -62,6 +62,7 @@ const baueSchneemann = () => {
 const insWasser = (k) => {
   const o = WASSER[k] && WASSER[k](); if (!o) return false;
   if (!spassGeh(k, o.ax, o.az, { pose: o.pose, ms: o.ms, what: 'water', line: sayV(WASSERSATZ[k]), fx: drop, tun: () => { SPASS.act = FIG.act; FIG.bade = !!o.bade; if (o.x != null) { FIG.x = o.x; FIG.z = o.z; FIG.tief = o.y; } } })) return false;
+  if (k === 'topf') goal('gh_topf');
   SPASS.ort = o; SPASS.weiter = null; FIG.look = o.look || null; return true;
 };
 const spassMenue = () => [schneeDa() && !smDa() ? ['schneemann', 'Schneemann bauen', true] : null].concat(WASSER.topf && WASSER.topf() ? [['topf', 'Im heißen Topf baden', true]] : []).concat(heissJetzt(20) ? [['dusche', 'Duschen'], ['bach', 'Im Bach baden'], ['tonne', 'Am Regenspeicher abkühlen']].filter(([k]) => WASSER[k]()).map((q) => q.concat(true)) : []).filter(Boolean);

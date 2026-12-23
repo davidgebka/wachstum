@@ -168,6 +168,7 @@ for (const [k, R] of Object.entries(REGIONS)) {
       const gids = new Set(R.goals.map((g) => g[0]));
       ['korbT', 'folge', 'fleiss'].forEach((req) => { if (!gids.has(req)) bad(`${k}: goals missing HATGOAL id '${req}'`); });
       if (Array.isArray(R.chapters)) R.chapters.forEach(([nm, ids]) => ids.forEach((id) => { if (!gids.has(id)) bad(`${k}: chapter '${nm}' references missing goal '${id}'`); }));
+      gids.forEach((id) => { if (!id.startsWith('nt_') && !mainJs.includes(`goal('${id}')`)) bad(`${k}: goal '${id}' is never granted`); });
       ok(`${k}: ${R.goals.length} regional goals valid`);
     }
     { // Pflanzen-Transfer: jede fremde Kultur und jeder fremde Baum hat Fenster oder Grund; was passt, hat einen Namen in der Landessprache
@@ -191,7 +192,10 @@ const weltSrc = read('85n-weltkarte.js');
 const weltStatuses = Object.fromEntries(
   [...weltSrc.matchAll(/\{\s*k:\s*'([a-z]+)'[^\n]*?status:\s*'([a-z]+)'/g)].map((m) => [m[1], m[2]])
 );
+const weltNamen = Object.fromEntries([...weltSrc.matchAll(/\{ k: '([a-z]+)', local: '([^']+)', de: '([^']+)', land: '([^']+)'/g)].map((m) => [m[1], m[3]]));
+Object.keys(weltStatuses).forEach((k) => { if (!weltNamen[k]) bad(`${k}: WELT_REG needs local, de (region) and land`); });
 for (const [k, R] of Object.entries(REGIONS)) {
+  if (!R.wip && weltNamen[k] !== R.n) bad(`${k}: name '${R.n}' differs from the world map ('${weltNamen[k]}')`);
   if (!R.wip && weltStatuses[k] !== 'gebaut') {
     bad(`${k}: live region has WELT_REG status '${weltStatuses[k] || 'missing'}' (expected 'gebaut')`);
   }

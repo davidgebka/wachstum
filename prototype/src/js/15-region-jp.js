@@ -4,7 +4,7 @@
 // dunkles Holz & Kawara-Ziegel, Bambuszaun, Yo-Pentatonik mit Koto & Furin, Uguisu & Mejiro,
 // Onigiri-Tee-Pause, 10 Tōhoku-Rezepte, 20 Ziele, 4 Kapitel und geprüfte japanische Sprechblasen (E7/E9).
 REGDEF.jp = (S) => ({
-  ...S, wip: false, ownLook: true, n: 'Japan', gardenName: '東北の畑', loc0: 'komori',
+  ...S, wip: false, ownLook: true, n: 'Tōhoku', gardenName: '東北の畑', loc0: 'komori',
   trees: ['kaki', 'yuzu', 'ume', 'apfel'],
   crops: ['T', 'b', 'd', 'y', 'i', 'n', 'g', 'U', 'Y', 'W', 'I', 'Q', 'P', 'C', 'Z', 'S', 'B', 'K', 'R', 'M', 'A', 'H', 'D', 'N', 'J', 'c', 'm', 'h', 'u', 'j', 'q', 'l'],
   tanks: ['fass', 'amamizu'], // Regenspeicher von Anfang an, der erste steht im Startgarten (TANKART)

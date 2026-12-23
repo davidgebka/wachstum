@@ -23,7 +23,7 @@ const updWeather = (d) => {
   const drought = cl01((e14 - r14 - 25) / 35), u = (a, b) => SS(a, b, dd);
   const S = SEAS(); tmpC.copy(LAWNC.win).lerp(LAWNC.spr, u(S.rasenGruenVon, S.rasenGruenBis)); if (dd > S.rasenSommerVon) tmpC.lerp(LAWNC.sum, u(S.rasenSommerVon, S.rasenSommerBis)); if (dd > S.rasenSommerVon && dd < S.rasenTrockenBis) tmpC.lerp(LAWNC.dry, drought * 0.85); if (dd > S.rasenHerbstVon) tmpC.lerp(LAWNC.aut, u(S.rasenHerbstVon, S.rasenHerbstBis)); if (dd > S.rasenWinterVon) tmpC.lerp(LAWNC.win, u(S.rasenWinterVon, S.rasenWinterBis));
   tmpC.lerp(WHITE, wxNow.cover * 0.9); lawnMats[0].color.copy(tmpC); lawnMats[1].color.copy(SIDEC).lerp(WHITE, wxNow.cover * 0.3);
-  const solo = st.roots; rainL.visible = !!freiWx().rain && !solo; snowP.visible = !!freiWx().snow && !solo; if (hofBodenC) hofBodenM.color.copy(hofBodenC).lerp(WHITE, wxNow.aus.cover * 0.95);
+  const solo = st.roots; rainL.visible = !!freiWx().rain && !solo; snowP.visible = !!freiWx().snow && !solo; if (hofBodenC) hofBodenM.color.copy(hofBodenC).lerp(WHITE, wxNow.aus.cover * 0.95); if (GEL.hof) hofTick(Math.floor(st.day), wxNow.aus.cover);
   { const F = freiWx(); wxNow.n = Math.round((NDROP * Math.max(F.rain, F.snow * 0.8) + (F.rain || F.snow ? 60 : 0)) * (GEL.hof ? 0.6 : 1)); } wxNow.n = Math.min(NDROP, wxNow.n);
   rainGeo.setDrawRange(0, wxNow.n * 2); snowGeo.setDrawRange(0, wxNow.n);
   if (SIM && SIM.beck) gelG.traverse((m) => { if (m.userData.vasca) m.visible = SIM.beck[dd] > 15; });

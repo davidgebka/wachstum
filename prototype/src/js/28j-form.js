@@ -17,6 +17,8 @@ const FORM = kat('FORM', {
     schritte: [['any', 1, 'Gestell aufbauen'], ['any', 1, 'Rinnen und Pumpe anschließen'], ['any', 1, 'Nährlösung ansetzen']] }
 });
 const formFrei = (k) => !FORM[k].haus || !!(THAUS && THAUS[FORM[k].haus]); // haus: nur im beheizten Glashaus (29t-treibhaus.js)
+const ohneErde = (b) => !!(b && b.form && b.form.k === 'rinne'); // Hydroponik: kein Unkraut, keine Schnecken, kein Gießen und kein Kompost
+const bedArt = (b) => (ohneErde(b) ? FORM.rinne.n : SOIL[b.type].lbl);
 const RINNEH = 0.42; // so hoch liegen die Rinnen der Hydroponik über dem Boden
 const HUEGELH = [0.5, 0.42, 0.35, 0.29, 0.24, 0.2], HUEGELN = [0.065, 0.055, 0.035, 0.022, 0.012, 0.006]; // Höhe in m und Stickstoff je Jahr seit dem Bau; danach ist es ein normales Beet
 const sanForm = (f) => (f && FORM[f.k] ? { k: f.k, y: Math.round(Math.max(2000, Math.min(2200, +f.y || 2026))), d: Math.round(Math.max(1, Math.min(366, +f.d || 1))) } : null);
@@ -46,7 +48,7 @@ const formFelder = (b) => {
 };
 const formFrueh = (b) => (b.form && b.form.k === 'huegel' ? [14, 14, 7, 7][formAlter(b, st.year)] || 0 : 0); // Tage früher säen: der Kern ist innen 5 bis 8 Grad wärmer
 const formWarm = (b) => (b.form && b.form.k === 'huegel' ? [1, 1, 0.5][formAlter(b, st.year)] || 0 : 0); // Grad in Frostnächten dicht über dem Boden (geschätzt)
-const formPasst = (nx, nz, k) => { if (!formFrei(k)) return false; const F = FORM[k], a = Math.min(nx, nz), l = Math.max(nx, nz); return a >= F.min && a <= F.max && l >= F.lang && (k === 'huegel' || l <= F.max) && (!F.gerade || (nx % 2 === 0 && nz % 2 === 0)); };
+const formPasst = (nx, nz, k) => { if (!formFrei(k)) return false; const F = FORM[k], a = Math.min(nx, nz), l = Math.max(nx, nz); return a >= F.min && a <= F.max && l >= F.lang && (F.nx > F.max || l <= F.max) && (!F.gerade || (nx % 2 === 0 && nz % 2 === 0)); };
 // Kräuter in der Spirale: Wer es trocken mag, gehört nach oben. Unten in der Feuchte wächst er weicher und schwächer.
 const KTROCKEN = kat('KTROCKEN', { t: 1, s: 1, r: 1, o: 1 }), KFEUCHT = kat('KFEUCHT', { m: 1, c: 1, J: 1, b: 1, i: 1, X: 1 });
 const formErtrag = (c, p) => (c.b.form && c.b.form.k === 'rinne' ? (HYDRO[p.k] ? 1.05 : 0.35) : !c.b.form || c.b.form.k !== 'spirale' ? 1 : KTROCKEN[p.k] ? 0.85 + 0.25 * Math.min(1, c.ft / 0.6) : KFEUCHT[p.k] ? 1.08 - 0.13 * c.ft : 1);

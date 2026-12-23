@@ -24,7 +24,7 @@ const haltTick = () => {
     e.d = heute; neu = true;
     if (e.p < -2) { toast(s.n + ': Der Regen war schneller. Diese Ladung ist verschimmelt.'); return false; }
     if (e.p < s.tage) return true;
-    st.glas[s.id] = (st.glas[s.id] || 0) + 1; JOUR.push({ t: 'note', y: st.year, d: heute, txt: s.n + ' ' + 'im Vorrat, nach ' + e.s + (e.s === 1 ? ' Tag.' : ' Tagen.') }); toast(haltT(s).fertig + s.n); rcpCheck(); return false;
+    st.glas[s.id] = (st.glas[s.id] || 0) + 1; JOUR.push({ t: 'note', y: st.year, d: heute, txt: s.n + ' ' + 'im Vorrat, nach ' + e.s + (e.s === 1 ? ' Tag.' : ' Tagen.') }); toast(haltT(s).fertig + s.n); if (haltArt(s) === 'erde') goal('gh_brot'); rcpCheck(); return false;
   });
   if (neu) save();
 };

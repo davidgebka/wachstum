@@ -70,7 +70,7 @@ const tasksICS = () => {
 const printPlan = () => {
   const y = st.year; let h = '<h1>' + esc(GARD.name || 'Unser Garten') + ' · Pflanzplan ' + jahrT(y) + '</h1><p>' + locNow().n + ' · ' + BEDS.length + ' Beete · ' + AREA.toFixed(1).replace('.', ',') + ' m² · Raster 30 cm</p>';
   BEDS.forEach((b) => {
-    h += '<h2>' + beetN(b) + ' <small>' + m1(b.w) + ' × ' + m1(b.d) + ' m, ' + SOIL[b.type].lbl + '</small></h2><table class="pg">';
+    h += '<h2>' + beetN(b) + ' <small>' + m1(b.w) + ' × ' + m1(b.d) + ' m, ' + bedArt(b) + '</small></h2><table class="pg">';
     for (let j = 0; j < b.nz; j++) { h += '<tr>'; for (let i = 0; i < b.nx; i++) { const c = b.cells[j * b.nx + i]; h += '<td style="background:' + (c.plan.length ? COL[mainK(c)] || UIC.tagebuchGrau : UIC.tagebuchLeer) + '">' + c.plan.map((p) => nmK(p.k).slice(0, 4)).join(' › ') + '</td>'; } h += '</tr>'; }
     h += '</table>'; if (!b.cells.some((c) => c.plan.length)) { h += '<p>Noch nichts geplant.</p>'; return; }
     h += '<table class="pl"><tr><th>Kultur</th><th>Felder</th><th>Säen/Pflanzen</th><th>Ernte</th><th>Erwartet</th></tr>';

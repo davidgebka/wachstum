@@ -15,7 +15,7 @@ const newPlanFor = (c, x, mode, d) => {
   if (x === 'R') return keep.concat([mkPhase('R', d)]);
   const w = winIn(x, c.b), a = Math.max(d, w[0]); if (a > w[1]) return null;
   const main = mkPhase(x, a, st.vpick[x] ? { v: st.vpick[x] } : null), out = keep.concat([main]), dl = a - CROP[x].a;
-  (PLAN[x] || []).slice(1).forEach((p) => { const k = p.k || x, na = p.a + dl, wk = winIn(k, c.b); if (na <= wk[1] && na >= wk[0]) out.push(mkPhase(k, na)); });
+  (PLAN[x] || []).slice(1).forEach((p) => { const k = p.k || x, na = p.a + dl, wk = winIn(k, c.b); if (wk && na <= wk[1] && na >= wk[0]) out.push(mkPhase(k, na)); });
   return out;
 };
 // Folgekultur: was passt nach der letzten Pflanzung noch dieses Jahr?

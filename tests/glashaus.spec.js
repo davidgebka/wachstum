@@ -34,3 +34,12 @@ test('Aufgaben, Vorschlag der Figur, Roboterarm und Stromausfall', async () => {
   expect(r.aus).toBeGreaterThan(0); expect(r.warn).toBeGreaterThan(0);
   expect(r.arm).toBeGreaterThan(0); expect(r.nurEins).toBe(true); expect(r.still).toBe(0); expect(r.armBleibt).toBe(1); expect(r.fuell).toBeGreaterThan(3);
 });
+
+test('Hydroponik, Roboterarm und Brot werden fertig und zählen als Ziel', async () => {
+  const r = await rechner({ region: 'is' }).evaluate(() => { const E = window.__E; E("st.day = 141; st.goals = {}; 0"); const o = {};
+    const id = E("CMD.formBau('rinne', null, 0, 0)");
+    E('buildFinish()'); o.rinne = E(`(BEDS.find((b) => b.id === '${id}').form || {}).k`); E("(() => { const c = BEDS.find((q) => q.form).cells[0]; CANDS.forEach((x) => newPlanFor(c, x, 'now', 143)); })()"); // auch Folgen ohne Fenster in dieser Region
+    E("CMD.armBau(BEDS[0].id); buildFinish()"); o.arm = E('!!BEDS[0].arm');
+    E("CMD.trocknen('rugbraud'); st.day = 143; haltTick(); checkDaily(143)"); o.brot = E('st.glas.rugbraud'); o.ziele = E("Object.keys(st.goals)"); return o; });
+  expect(r).toMatchObject({ rinne: 'rinne', arm: true, brot: 1 }); expect(r.ziele).toEqual(expect.arrayContaining(['gh_rinne', 'gh_arm', 'gh_brot']));
+});
