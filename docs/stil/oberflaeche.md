@@ -31,6 +31,8 @@ Knöpfe, Reiter und kurze Felder sind gefüllt mit `--wahl`. Karten mit Bild ode
 
 Mit dem Finger ist jedes Ziel mindestens 44 px groß.
 
+**Geht ein Fenster unten weiter,** blendet sein Rand aus und ein Pfeil zeigt nach unten (`.mehr`, setzt sich in `88-sammeln.js` von selbst).
+
 **Noch Gesperrtes** steht nicht als blasse Karte in der Auswahl. `data-sperr="Ab Jahr 2"` an der Karte genügt: `modal` fasst sie am Ende in eine Zeile, „Ab Jahr 2: Holzfass, Zisterne“.
 
 ## Maße

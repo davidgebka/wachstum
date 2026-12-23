@@ -26,10 +26,10 @@ test('Planen in drei Schritten: wischen, Kästchen, Zeitleiste, Nachkultur, Maß
   await expect(page.locator('.plG [aria-selected=true]')).toHaveCount(3);
   await expect(page.locator('.plS button').first()).toContainText('3 Felder');
   await page.click('.plF .btn');
-  // 2 Was: Kästchen erklären sich, ohne die Kultur zu wählen
+  // 2 Was: ein Kästchen wählt die Kultur und erklärt sich, ein zweiter Tipp klappt nur die Erklärung zu
   await page.click('[data-act=plAlle]'); const K = page.locator('.plK.wahl[data-ch=B]');
-  await K.locator('.plC').first().click(); await expect(K.locator('.plI')).toContainText('Beleglage'); await expect(page.locator('.plF .btn')).toBeDisabled();
-  await K.locator('button[data-act=plX]').click(); await page.click('.plF .btn');
+  await K.locator('.plC').first().click(); await expect(K.locator('.plI')).toContainText('Beleglage'); await expect(K).toHaveClass(/ on/); await expect(page.locator('.plF .btn')).toBeEnabled();
+  await K.locator('.plC').first().click(); await expect(K.locator('.plI')).toHaveCount(0); await expect(K).toHaveClass(/ on/); await page.click('.plF .btn');
   // 3 Wann: Regler bleibt in der Saatzeit
   const ziehen = (v) => page.evaluate((q) => { const r = document.querySelector('#plR'); r.value = q; for (const e of ['input', 'change']) r.dispatchEvent(new Event(e, { bubbles: true })); return window.__st.pl.a; }, v);
   const [w0, w1] = await page.evaluate(() => window.__api.tx((o) => o.WIN.B));
