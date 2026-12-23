@@ -63,7 +63,9 @@ Object.assign(STYLE.stile.klassisch, {
       kibitaki: { body: '#232428', back: '#1d1e22', belly: '#f0b832', head: '#202124', breast: '#eb9624', bar: '#f5f2e6', eye: '#111', beak: '#1a1a1d', wing: '#1e1f22', tail: '#1a1a1d' },
       mukudori: { body: '#5a5a5e', back: '#4d4d52', belly: '#c4c2ba', head: '#2d2c2e', cheek: '#efeee6', beak: '#e38832', leg: '#e38832', wing: '#4a4a4e', bar: '#f2f0e8', tail: '#3d3d42' },
       kisekirei: { body: '#7a848e', back: '#6e7882', belly: '#f0c832', head: '#7a848e', cheek: '#f2f0e8', beak: '#232426', wing: '#44464c', bar: '#f4f4f0', tail: '#282a2e' },
-      hashibuto: { body: '#1a1a1e', back: '#151518', belly: '#202026', head: '#18181c', beak: '#0f0f12', wing: '#22222a', tail: '#141418', leg: '#17171a' }
+      hashibuto: { body: '#1a1a1e', back: '#151518', belly: '#202026', head: '#18181c', beak: '#0f0f12', wing: '#22222a', tail: '#141418', leg: '#17171a' },
+      haeher: { body: TOPF.lehm, back: TOPF.bronze, belly: TOPF.stroh, head: TOPF.lehm, bib: TOPF.tinte, beak: TOPF.kohle, wing: TOPF.tinte, bar: TOPF.schieferblau, bar2: TOPF.schnee, tail: TOPF.tinte, vent: TOPF.schnee, leg: TOPF.bronze },
+      tuerkent: { body: TOPF.sand, back: TOPF.sand, belly: TOPF.creme, head: TOPF.sand, neck: TOPF.tinte, beak: TOPF.kohle, wing: TOPF.lehm, tail: TOPF.schiefer, leg: TOPF.altrosa }
     },
     vogelAuge: '#111', vogelBein: '#6a5240', fluegelStrich: 'rgba(0,0,0,.18)',
     // Schwalben und Segler im Flug

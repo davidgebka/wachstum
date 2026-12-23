@@ -27,7 +27,7 @@ Fertig mit `v0.46`: 33 Befunde in sechs Paketen (nichts verdeckt etwas, Planen a
 | **I2** | **Pflanzendaten belegen:** Stickstoffwerte ohne Quelle nachschlagen (`docs/modell.md`, 6) | klein |
 | **I3** | **Haltbar machen in Süddeutschland:** Apfelringe, Einkochen, Sauerkraut. Ligurien und Japan trocknen ihre Ernte schon | klein bis mittel |
 | **I4** | **Sturm am Obstbaum:** Früchte fallen, Stützen brechen sichtbar. Heute trifft der Taifun nur Gemüse | klein bis mittel |
-| **I5** | **Japanmakaken** holen Obst, Netz oder Zaun hilft. Das Wildschwein in Ligurien liefert den Unterbau | mittel |
+| **I5** | **Japanmakaken** holen Obst, Netz oder Zaun hilft. Das Wildschwein in Ligurien liefert den Unterbau. In **Süddeutschland kommt das Kaninchen** und frisst, was Kaninchen mögen: Salat, Möhre, Kohlrabi, Bohne, Petersilie (David, 23.12.2026) | mittel |
 
 ## Etappe W – Garten erweitern
 In dieser Reihenfolge. I11 und I12 stehen ausführlich [hier](archiv/ideen-permakultur-und-baeume.md).

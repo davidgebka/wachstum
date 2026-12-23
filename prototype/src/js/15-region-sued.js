@@ -232,6 +232,8 @@ REGIONS.sued = {
     { k: 'specht', n: 'Buntspecht', p: regYr(0.3, 0.35), wo: 'stamm', fh: 1, pt: 2, t: 'Der Buntspecht trommelt im Frühjahr auf Äste, um sein Revier zu zeigen. Am Futterhaus mag er Meisenknödel und Nüsse.' },
     { k: 'gimpel', n: 'Gimpel', ro: ['beere'], p: regYr(0.05, 0.2), wo: 'sitz', fh: 1, pt: 3, wg: 1, t: 'Der Gimpel oder Dompfaff ist rund, mit schwarzer Kappe und rosaroter Brust. Im Winter kommt er öfter in die Gärten.' },
     { k: 'bergfink', n: 'Bergfink', p: regMon([1, 2, 3, 11, 12], 0.12, 0), wo: 'boden', fh: 1, pt: 3, wg: 1, t: 'Der Bergfink brütet in Skandinavien und kommt nur im Winter zu uns, manchmal in großen Schwärmen.' },
-    { k: 'zeisig', n: 'Erlenzeisig', p: regMon([1, 2, 3, 10, 11, 12], 0.12, 0.02), wo: 'sitz', fh: 1, pt: 3, wg: 1, t: 'Der Erlenzeisig ist ein kleiner gelbgrüner Fink. Im Winter turnt er an Erlen und Birken nach Samen.' }
+    { k: 'zeisig', n: 'Erlenzeisig', p: regMon([1, 2, 3, 10, 11, 12], 0.12, 0.02), wo: 'sitz', fh: 1, pt: 3, wg: 1, t: 'Der Erlenzeisig ist ein kleiner gelbgrüner Fink. Im Winter turnt er an Erlen und Birken nach Samen.' },
+    { k: 'haeher', n: 'Eichelhäher', p: regYr(0.28, 0.25), wo: 'boden', fh: 1, pt: 2, t: 'Der Eichelhäher warnt mit lautem Rätschen vor Katze und Habicht. Im Herbst versteckt er Eicheln im Boden. Die vergessenen keimen, so pflanzt er ganze Wälder.' },
+    { k: 'tuerkent', n: 'Türkentaube', p: regYr(0.22, 0.16), wo: 'boden', fh: 1, pt: 2, t: 'Die Türkentaube ist zierlicher als die Ringeltaube, sandfarben, mit schwarzem Halbring im Nacken. Erst Mitte des 20. Jahrhunderts kam sie zu uns, ihr Ruf klingt wie „gu-guu-gu“.' }
   ]
 };

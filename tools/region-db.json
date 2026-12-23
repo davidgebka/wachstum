@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "0.46",
-    "generatedAt": "2026-12-23T10:52:40.256Z",
+    "generatedAt": "2026-12-23T11:14:10.887Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -1628,6 +1628,50 @@
           "pt": 3,
           "wg": 1,
           "t": "Der Erlenzeisig ist ein kleiner gelbgrüner Fink. Im Winter turnt er an Erlen und Birken nach Samen."
+        },
+        {
+          "k": "haeher",
+          "n": "Eichelhäher",
+          "p": [
+            0.25,
+            0.25,
+            0.25,
+            0.28,
+            0.28,
+            0.28,
+            0.28,
+            0.28,
+            0.28,
+            0.28,
+            0.25,
+            0.25
+          ],
+          "wo": "boden",
+          "fh": 1,
+          "pt": 2,
+          "t": "Der Eichelhäher warnt mit lautem Rätschen vor Katze und Habicht. Im Herbst versteckt er Eicheln im Boden. Die vergessenen keimen, so pflanzt er ganze Wälder."
+        },
+        {
+          "k": "tuerkent",
+          "n": "Türkentaube",
+          "p": [
+            0.16,
+            0.16,
+            0.16,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.16,
+            0.16
+          ],
+          "wo": "boden",
+          "fh": 1,
+          "pt": 2,
+          "t": "Die Türkentaube ist zierlicher als die Ringeltaube, sandfarben, mit schwarzem Halbring im Nacken. Erst Mitte des 20. Jahrhunderts kam sie zu uns, ihr Ruf klingt wie „gu-guu-gu“."
         }
       ],
       "_file": "prototype/src/js/15-region-sued.js"
@@ -10953,6 +10997,66 @@
           }
         }
       },
+      "haeher": {
+        "k": "haeher",
+        "name": "haeher",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "#dba074",
+            "back": "#b8784e",
+            "belly": "#f0c49b",
+            "head": "#dba074",
+            "bib": "#1c1716",
+            "beak": "#2b2422",
+            "wing": "#1c1716",
+            "bar": "#3d6597",
+            "bar2": "#e8ecee",
+            "tail": "#1c1716",
+            "vent": "#e8ecee",
+            "leg": "#b8784e"
+          },
+          "paper": {
+            "body": "#dc9670",
+            "back": "#dc9670",
+            "belly": "#d7b088",
+            "head": "#dc9670",
+            "bib": "#1c1716",
+            "beak": "#1c1716",
+            "wing": "#1c1716",
+            "bar": "#3d6597",
+            "bar2": "#ffffff",
+            "tail": "#1c1716",
+            "vent": "#ffffff",
+            "leg": "#9d744b"
+          }
+        },
+        "inRegions": {
+          "sued": {
+            "p": [
+              0.25,
+              0.25,
+              0.25,
+              0.28,
+              0.28,
+              0.28,
+              0.28,
+              0.28,
+              0.28,
+              0.28,
+              0.25,
+              0.25
+            ],
+            "ro": [],
+            "pt": 2,
+            "fh": true,
+            "wg": false,
+            "wo": "boden"
+          }
+        }
+      },
       "hashibuto": {
         "k": "hashibuto",
         "name": "hashibuto",
@@ -12701,6 +12805,60 @@
           }
         }
       },
+      "tuerkent": {
+        "k": "tuerkent",
+        "name": "tuerkent",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "#d9ccb0",
+            "back": "#d9ccb0",
+            "belly": "#fae0c8",
+            "head": "#d9ccb0",
+            "neck": "#1c1716",
+            "beak": "#2b2422",
+            "wing": "#dba074",
+            "tail": "#9a9690",
+            "leg": "#d98d96"
+          },
+          "paper": {
+            "body": "#a19a8c",
+            "back": "#a19a8c",
+            "belly": "#dbd4c7",
+            "head": "#a19a8c",
+            "neck": "#1c1716",
+            "beak": "#1c1716",
+            "wing": "#9a9690",
+            "tail": "#848c8c",
+            "leg": "#d98d96"
+          }
+        },
+        "inRegions": {
+          "sued": {
+            "p": [
+              0.16,
+              0.16,
+              0.16,
+              0.22,
+              0.22,
+              0.22,
+              0.22,
+              0.22,
+              0.22,
+              0.22,
+              0.16,
+              0.16
+            ],
+            "ro": [],
+            "pt": 2,
+            "fh": true,
+            "wg": false,
+            "wo": "boden"
+          }
+        }
+      },
       "uguisu": {
         "k": "uguisu",
         "name": "uguisu",
@@ -14424,7 +14582,7 @@
           "id": "birds",
           "label": "birds (≥15 + Sprites + Rollen)",
           "status": "ok",
-          "detail": "23 Arten"
+          "detail": "25 Arten"
         },
         {
           "id": "cats",

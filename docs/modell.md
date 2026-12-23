@@ -78,7 +78,7 @@ Ein Baum hat Alter, fünf Astgruppen und vier Werte, die ins nächste Jahr trage
 
 ## 6. Geprüfte Daten
 
-Stand der Prüfung: 14. Dezember 2026.
+Stand der Prüfung: 23. Dezember 2026.
 
 ### Stickstoff (Düngeverordnung, Anlage 4, Tabellen 2 und 4)
 
@@ -103,6 +103,24 @@ Das Modell rechnet die **Aufnahme** der Pflanze (`NUP` in `40-simulation.js`). D
 | Spinat | 100–190 | 120 | passt |
 | Petersilie | 160 bis zum 1. Schnitt | 110 | passt |
 | Dill | 85 | 70 | passt |
+| Rote Bete | 250 (600 dt/ha) | 160 | eher niedrig, Hausgarten erntet weniger |
+| Daikon | 230 (Rettich, japanisch, 1 000 dt/ha) | 135 | passt |
+
+### Stickstoff aus anderen Quellen (Etappe V, I2)
+
+Für diese Kulturen hat die Verordnung keinen Wert. Die Zahlen stammen aus Auszügen der genannten Quellen, nicht aus den ganzen Tabellen. Am Modell war nichts zu ändern.
+
+| Kultur | Quelle, kg N/ha | Modell | Bewertung |
+|---|---|---|---|
+| Mangold | Bedarf 180 bei 400 dt/ha (LWK NRW) | 150 | passt |
+| Erbse | 85 (Gemüseerbse, LWK NRW, Nmin-Richtwert 2018) | 50 | passt |
+| Fenchel | 200 bei 400 dt/ha (LWK NRW, Nmin-Richtwert 2018) | 130 | passt |
+| Tomate | Aufnahme 197–398 im geschützten Anbau (ISHS); im Freiland Floridas nur 52–72 | 200 | unteres Ende des geschützten Anbaus, passt zu langer Ernte |
+| Paprika | Aufnahme 133–149, in einem Versuch bis 226 (IAEA) | 170 | passt |
+| Aubergine | 3–3,5 kg N je t Früchte (Hegde), also 190 bei gut 55 t/ha | 190 | eher hoch, nur bei voller Ernte |
+| Artischocke | Aufnahme 112–279 (Übersicht), einzeln bis 400 (ISHS) | 140 | passt |
+| Daikon | Aufnahme 120–160 (Präfektur Nagano), 135–150 (Versuch Chiba) | 135 | passt |
+| Phacelia | Aufnahme 40–90 (BOKU, Kiel, Kolbe) | 80 | passt |
 
 ### Gartenvögel im Mai (NABU, Stunde der Gartenvögel 2016, bundesweit)
 
@@ -118,7 +136,10 @@ Anteil der Gärten mit der Art in einer Zählstunde. Ein Monat im Garten sieht m
 | Rotkehlchen | 56 % | 56 % | Mauersegler | 20 % | 35 % |
 | Star | 53 % | 60 % | Mehlschwalbe | 18 % | 25 % |
 | Buchfink | 49 % | 50 % | Rauchschwalbe | 9 % | 15 % |
-| Grünfink | 44 % | 45 % | | | |
+| Grünfink | 44 % | 45 % | Eichelhäher | 25 % | 28 % |
+| Türkentaube | 19 % | 22 % | | | |
+
+Im Winter (NABU, Stunde der Wintervögel, Ergebnistabelle mit 102 440 Gärten, Jahr dort nicht genannt): Eichelhäher 19,6 %, Modell 25 %; Türkentaube 13,4 %, Modell 16 %.
 
 ### Solarstrom (PVGIS 5.3)
 
@@ -126,8 +147,8 @@ Anteil der Gärten mit der Art in einer Zählstunde. Ein Monat im Garten sieht m
 
 ### Noch ohne Quelle
 
-- **Stickstoff:** Tomate 200, Basilikum 80, Ringelblume 60, Phacelia 80 stehen nicht in der Verordnung. Mangold 150, Erbse 50, Rote Bete 160, Paprika 170, Schnittlauch 80, Thymian 40, Salbei 60, Pfefferminze 100 sind noch nicht nachgeschlagen, ebenso die Kulturen aus Ligurien und Japan.
-- **Vögel:** Winterwerte und Werte je Bundesland. Eichelhäher (25 %) und Türkentaube (19 %) gehören zu den 20 häufigsten Arten, fehlen aber im Spiel.
+- **Stickstoff:** Basilikum 80, Ringelblume 60, Schnittlauch 80, Thymian 40, Salbei 60, Pfefferminze 100, Rosmarin 45, Oregano 55, Melone 120, Edamame 80, Shiso 85, Negi 155, Komatsuna 110. Gefunden sind nur Düngeversuche (Basilikum 104–200, Oregano 80–120 kg N/ha als beste Gabe, Thymian reagiert kaum), das ist keine Aufnahme. Werte für Kräuter stehen in LfL Bayern, Basisdaten, Tabelle 9d.
+- **Vögel:** Winterwerte der übrigen Arten und Werte je Bundesland.
 
 ## 7. Quellen
 
@@ -143,6 +164,11 @@ Anteil der Gärten mit der Art in einer Zählstunde. Ein Monat im Garten sieht m
 - Düngeverordnung, Anlage 4: https://www.gesetze-im-internet.de
 - Feller et al. (2011): *Düngung im Freilandgemüsebau*, IGZ, Heft 4.
 - LfL Bayern, Basisdaten Tab. 9c: https://lfl.bayern.de/mam/cms07/iab/dateien/basisdaten25_tabelle_9c_20241125.pdf
+- Landwirtschaftskammer NRW, Bedarfswerte Gemüse: https://www.landwirtschaftskammer.de/gartenbau/beratung/pdf/n-bedarf-gemuese-nrw.pdf und https://www.landwirtschaftskammer.de/gartenbau/beratung/pdf/n-beiblatt.pdf
+- Tomate: https://ishs.org/ishs-article/807_47/; Paprika: IAEA-TECDOC-1266; Nachtschattengewächse: Hegde, *Nutrient requirements of solanaceous vegetable crops*.
+- Artischocke: https://www.ishs.org/ishs-article/730_37, Übersicht: https://doi.org/10.3390/nitrogen2010004
+- Daikon: Präfektur Nagano, https://www.pref.nagano.lg.jp/nogi/documents/29daikon.pdf; Chiba: https://agriknowledge.affrc.go.jp/RN/2030732385.pdf
+- Phacelia: BOKU (2017), Zwischenfrüchte und Wurzel; Uni Kiel (2006), *Mitt. Ges. Pflanzenbauwiss.* 18; Kolbe (LfULG 2003).
 - Greenwood et al. (1990): *Annals of Botany* 66. Tei et al. (2002): *European Journal of Agronomy* 18.
 
 **Tomate: Ausgeizen und Entblättern**

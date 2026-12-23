@@ -133,7 +133,9 @@ const BIRDX = {
   kibitaki: { w: 0.13, round: 1 },
   mukudori: { bk: 'lang', w: 0.23 },
   kisekirei: { w: 0.15, tl: 1.35 },
-  hashibuto: { bk: 'lang', w: 0.46, slim: 1 }
+  hashibuto: { bk: 'lang', w: 0.46, slim: 1 },
+  haeher: { bk: 'dick', tl: 1.15, w: 0.34 },
+  tuerkent: { w: 0.3, tl: 1.25, slim: 1 }
 };
 // Farben je Art aus dem Stil-Paket, dazu Name, Größe und Formmerkmale
 const BIRD = Object.fromEntries(Object.keys(BIRDX).map((k) => [k, Object.assign({}, GETC.voegel[k], BIRDX[k])]));
