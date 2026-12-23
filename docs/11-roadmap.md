@@ -1,6 +1,6 @@
 # Roadmap
 
-**Stand: 23. Dezember 2026, `v0.52`.** Spielbar sind Süddeutschland, Ligurien und Japan (Tōhoku). Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
+**Stand: 23. Dezember 2026, `v0.53`.** Spielbar sind Süddeutschland, Ligurien und Japan (Tōhoku). Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
 
 ## Reihenfolge
 
@@ -11,7 +11,7 @@
 | **V** | [Kleine Ergänzungen](#etappe-v--kleine-ergänzungen-) (I1–I5), dazu das Kaninchen | ✅ 23.12. |
 | **F7.8** | Farben der Oberfläche abnehmen | wartet auf die neue Palette, die David getrennt entwirft |
 | **W** | [Garten erweitern](#etappe-w--garten-erweitern) (I9–I13) | ✅ 23.12. (`v0.48` bis `v0.52`) |
-| **X** | [Erste Stunde](#etappe-x--erste-stunde) (X1–X11): Einstieg für neue Spieler | als Nächstes |
+| **X** | [Erste Stunde](#etappe-x--erste-stunde) (X1–X11): Einstieg für neue Spieler | in Arbeit |
 | **7** | Island (Gewächshaus, 2030) | nach X, erst auf Davids Go |
 | **8** | New York, Community Garden (1970er) | danach |
 | **9** | Levante, Klostergarten (Mittelalter) | danach |
@@ -44,11 +44,11 @@ Vier Pakete, in dieser Reihenfolge, jedes einzeln veröffentlicht.
 | Nr. | Was | Warum | Umfang |
 |---|---|---|---|
 | | **Paket 1: Das Tutorial stimmt** | | |
-| **X1** | **Wirklich säen:** Der Zeiger wählt nur Tüten, die heute gesät werden können. Eine Vormerkung („ab 20. Apr“) sagt, dass sie eine ist, und zählt nicht als gesät | In 2 von 20 Starts war die markierte Tüte nur vormerkbar. Das Beet blieb leer, trotzdem kam „Gießen“ | klein |
-| **X2** | **Erst Wetter, dann Gießen:** „Wetter lesen“ kommt vor „Gießen“, gegossen wird an einem trockenen Tag, und man sieht der Figur dabei zu. Auch die Pause liegt nicht im Regen. Am Wetter selbst ändert sich nichts | „Garten übernehmen“ beginnt am 21. Mai bei Regen | mittel |
-| **X3** | **„Selbst anlegen“ begleitet das Frühjahr:** nach der ersten Saat weitere Beete säen; „Ernten“ kommt erst, wenn etwas reif ist. Der Starttext nennt die Erdbeeren in Beet II | Bis zur ersten Ernte musste man vom 21. März bis 10. Juni vorspulen, die Säzeit war vorbei | mittel |
-| **X4** | **Weiter und beenden:** jeder Schritt hat „Weiter“, „Überspringen“ heißt „Tutorial beenden“. Die Figur ist beim Pausen-Schritt markiert und am Handy leicht zu treffen, der Text wird nicht abgeschnitten | „Überspringen“ beendet alles und ist in fünf von acht Schritten der einzige Ausweg | klein |
-| **X5** | **Wunschgemüse statt Obstbaum** als Schritt 7 | Im Juni pflanzt man keinen Baum, das Spiel sagt es selbst. Ein Wunsch passt immer und gibt ein eigenes Ziel | klein |
+| **X1** | ✅ (`v0.53`) **Wirklich säen:** Der Zeiger wählt nur Tüten, die heute gesät werden können. Eine Vormerkung („ab 20. Apr“) sagt, dass sie eine ist, und zählt nicht als gesät | In 2 von 20 Starts war die markierte Tüte nur vormerkbar. Das Beet blieb leer, trotzdem kam „Gießen“ | klein |
+| **X2** | ✅ (`v0.53`) **Erst Wetter, dann Gießen:** „Wetter lesen“ kommt vor „Gießen“, gegossen wird an einem trockenen Tag, und man sieht der Figur dabei zu. Auch die Pause liegt nicht im Regen. Am Wetter selbst ändert sich nichts | „Garten übernehmen“ beginnt am 21. Mai bei Regen | mittel |
+| **X3** | ✅ (`v0.53`) **„Selbst anlegen“ begleitet das Frühjahr:** nach der ersten Saat weitere Beete säen; „Ernten“ kommt erst, wenn etwas reif ist. Der Starttext nennt die Erdbeeren in Beet II | Bis zur ersten Ernte musste man vom 21. März bis 10. Juni vorspulen, die Säzeit war vorbei | mittel |
+| **X4** | ✅ (`v0.53`) **Weiter und beenden:** jeder Schritt hat „Weiter“, „Überspringen“ heißt „Tutorial beenden“. Die Figur ist beim Pausen-Schritt markiert und am Handy leicht zu treffen, der Text wird nicht abgeschnitten | „Überspringen“ beendet alles und ist in fünf von acht Schritten der einzige Ausweg | klein |
+| **X5** | ✅ (`v0.53`) **Wunschgemüse statt Obstbaum** als Schritt 7 | Im Juni pflanzt man keinen Baum, das Spiel sagt es selbst. Ein Wunsch passt immer und gibt ein eigenes Ziel | klein |
 | | **Paket 2: Worum es geht und was es gibt** | | |
 | **X6** | **Anfang und Schluss:** Begrüßung mit einem Satz zu Ziel und Jahreslauf, dass man nicht verlieren kann und dass von selbst gespeichert wird. Die Uhr steht, solange die Startfragen offen sind. Das Tutorial endet in „Gärtnern“ statt in „Planen“ | Vorbild ist der kurze Einstieg in Japan | mittel |
 | **X7** | **Schätze einmal zeigen,** jeweils im passenden Moment: Vogelbuch beim ersten Vogel, Rezepte und Weltkarte nach der ersten Ernte, Ton und Nutztiere später. Höchstens ein Hinweis auf einmal (`docs/stil/meldungen.md`) | Vogelbuch nach einem Jahr 0 von 25; Japan und Ligurien nur durch Zufall gefunden | mittel |
@@ -61,9 +61,7 @@ Vier Pakete, in dieser Reihenfolge, jedes einzeln veröffentlicht.
 
 **Zum Schluss:** Zwei oder drei Menschen, die das Spiel nicht kennen, spielen zehn Minuten, David schaut still zu. Die Prüfung oben hat Claude gespielt, das ersetzt echte Neulinge nicht. Was dabei auffällt, kommt vor Island dran.
 
-**Vorher von David zu entscheiden:**
-- **Rundgang (vor Paket 4):** Soll er in „Gärtnern“ weiter ernten und geplante Saaten abhaken? Mit Rundgang und Vorspulen im Wechsel lief ein ganzes Jahr fast ohne eigene Entscheidung. Vorschlag: In „Gärtnern“ bleiben Ernten und Säen beim Spieler, das Übrige macht der Rundgang.
-- **Namen auf der Weltkarte (vor Paket 2):** Japan steht dort nur als 東北. Vorschlag: der deutsche Name klein darunter. Das ergänzt E8 (Regionen in der Landessprache).
+**Entschieden (23.12.):** Der Rundgang überlässt in „Gärtnern“ Ernten und Säen dem Spieler (E30). Unter dem Namen in der Landessprache steht auf der Weltkarte klein der deutsche (E31).
 
 ## Später oder nur bei Bedarf
 Von David am 23.12. so eingeordnet, noch ohne Termin.
@@ -145,6 +143,8 @@ Klima, Kulturen, Hütte, Wasser, Pause, Klang, Kleidung, Rezepte, Ziele, Haustie
 | **E27** | Aufräumen (23.12.) | Bestandsliste ganz freigegeben. Alte Ideen kommen nur auf Davids Auswahl in den Plan. |
 | **E28** | Alte Ideen (23.12.) | Wie empfohlen eingeplant: I6 und I7 in Etappe U, I1–I5 als Etappe V vor Island, I9–I13 als Etappe W nach Island, I14 und I16 mit jeder Region. I19, I23 und I24 verworfen. Später am 23.12. umgestellt: Etappe W kommt vor Island, das Gewächshaus zuerst. |
 | **E29** | Einstieg vor Island (23.12.) | Aus der Nutzerprüfung wird **Etappe X (Erste Stunde)**, sie kommt vor Island. |
+| **E30** | Rundgang (23.12.) | In „Gärtnern“ bleiben **Ernten und Säen beim Spieler**, das Übrige macht der Rundgang, auch das Mähen. |
+| **E31** | Namen auf der Weltkarte (23.12.) | Ergänzt E8: Unter dem Namen in der Landessprache steht **klein der deutsche**. |
 
 ## Was fertig ist
 
@@ -160,6 +160,7 @@ Klima, Kulturen, Hütte, Wasser, Pause, Klang, Kleidung, Rezepte, Ziele, Haustie
 | M | `v0.44`, `v0.45` | Zuschauen baut selbst, Mithilfe schlägt vor, Bericht beim Wechsel |
 | U | `v0.46` | aufgeräumte Oberfläche am Handy und am Rechner |
 | V | `v0.47` | wilde Gäste, Sturm am Obstbaum, Haltbar machen, zwei Vögel |
+| W | `v0.48`–`v0.52` | Gewächshaus, Beeren, Bäume ohne Obst, Permakultur, Jungpflanzen und Veredeln |
 
 ## Arbeitsweise
 - Gearbeitet wird auf einem `claude/…`-Zweig. Veröffentlicht wird durch Übernahme nach `claude/vigilant-curie-2dicyl`, dem Hauptzweig; dort muss das Spiel immer laufen.

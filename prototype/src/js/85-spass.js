@@ -85,7 +85,7 @@ const czMoments = (d) => {
 // nach dem Vorspulen: was unterwegs Schönes passiert ist
 const momTell = (m) => { if (m && m.length) setTimeout(() => toast('Inzwischen: ' + m.slice(0, 3).join(' ') + (m.length > 3 ? ' Und noch mehr.' : '')), 600); };
 const czWaterNew = (d) => {
-  if (st.wAsk || !autoWater || dlg.open || d <= NSTART + 1 || !SIM) return;
+  if (st.wAsk || !autoWater || st.tut != null || dlg.open || d <= NSTART + 1 || !SIM) return;
   const a = dI(d), b = dI(d - 1);
   if (st.watch) return; // beim Zuschauen entscheidet die Figur: die Frage kommt, wenn man selbst gärtnert
   if (SIM.tap[a] + SIM.from[a] - SIM.tap[b] - SIM.from[b] > 0.5) { st.wAsk = 1; save(); holdTime(); czWaterAsk(true); }
@@ -180,7 +180,7 @@ const czFrame = () => {
   const cz = isCozy(); if (cz !== crateCoz) { crateCoz = cz; crate.visible = cz; tutShow(); }
   if (!cz) return;
   const [kx, kz] = amHaus() ? shedW(-SHED.w / 2 + 1.15, -SHED.d / 2 + 0.4) : rastShed(0.36 * SHED.w, SHED.d / 2 + 0.36); crate.position.set(kx, bodenY(), kz); crate.rotation.y = shedAngle(); // wandert mit dem Schuppen
-  updKorb(); rgTick(); tutTick();
+  updKorb(); rgTick(); tutTick(); einmalTick(performance.now());
 };
 
 // ---------- Rezepte: Geerntetes schaltet Rezeptkarten frei ----------
@@ -319,7 +319,7 @@ ACT.czWish = () => {
   const d = Math.floor(st.day), w = wishOn(), sel = new Set(w ? w.k : []);
   const list = WISHK.filter((k) => WIN[k] && (WIN[k][1] >= d || wPlanned(k)));
   const html = () => '<div class="kicker">Gartenjahr ' + st.year + '</div><h2 id="dlgT">Deine Wunschgemüse</h2><div class="note">Bis zu drei. Zur Säzeit erinnere ich dich, und die erste Ernte feiern wir.</div><div class="wishes">'
-    + list.map((k) => '<button class="wishB" data-w="' + k + '" aria-pressed="' + sel.has(k) + '" style="--c:' + (COL[k] || UIC.kulturStandard) + '"><i></i><b>' + nmK(k) + '</b><small>' + (wPlanned(k) ? 'schon geplant' : (SOWN[k] ? 'säen' : 'pflanzen') + ' ' + fmt(Math.max(d, WIN[k][0])) + '–' + fmt(WIN[k][1])) + '</small></button>').join('') + '</div>';
+    + list.map((k) => '<button class="wishB" data-w="' + k + '" aria-pressed="' + sel.has(k) + '" style="--c:' + (COL[k] || UIC.kulturStandard) + '"><i></i><b>' + nmK(k) + '</b><small>' + (cells.some((c) => { const p = phaseOf(c, d); return p && p.k === k; }) ? 'wächst schon' : wPlanned(k) ? 'schon vorgemerkt' : (SOWN[k] ? 'säen' : 'pflanzen') + ' ' + fmt(Math.max(d, WIN[k][0])) + '–' + fmt(WIN[k][1])) + '</small></button>').join('') + '</div>';
   const bind = (el) => el.querySelectorAll('[data-w]').forEach((b) => { b.onclick = () => { const k = b.dataset.w; if (sel.has(k)) sel.delete(k); else if (sel.size < 3) sel.add(k); else return; b.setAttribute('aria-pressed', sel.has(k)); }; });
   modal(html(), bind, () => { if (!sel.size) return; st.wish = { y: st.year, k: [...sel], got: w ? w.got.filter((k) => sel.has(k)) : [] }; save(); renderPanel(); });
 };
@@ -328,6 +328,21 @@ const rotFree = (x, d, not) => { let any = null; for (const b of BEDS) { if (b =
 let czWant = null;
 ACT.czWishGo = (el) => { const d = Math.floor(st.day), k = el.dataset.ch, c = rotFree(k, d); if (!c) { say(sayV('no_free_bed') || 'Gerade ist kein Feld frei. Räum ein Beet ab oder warte auf die nächste Ernte.'); return; } czWant = k; czPick = true; czAll = true; focusBed(c.b.n, c.k); renderPanel(); };
 ACT.czGoAlt = (el) => { st.brush = null; updBrushBar(); czWant = el.dataset.ch; czPick = true; czAll = true; focusBed(+el.dataset.b, +el.dataset.k); renderPanel(); };
+// Selbst angelegt: Im ersten Jahr sind viele Felder leer. Eine Karte zeigt, was jetzt gesät werden kann, und Vorspulen hält an, wenn eine Säzeit beginnt.
+const selbstJahr = () => Array.isArray(st.t0) && st.t0[0] === st.year && st.t0[1] === 80;
+const leereFelder = (d) => cells.filter((c) => czFree(c, d) && !c.plan.some((p) => p.a > d)).length;
+const saatJetzt = (d) => WISHK.filter((k) => WIN[k] && CROP[k] && d >= WIN[k][0] && d <= WIN[k][1] - 3 && !wPlanned(k));
+const saatKarte = (d) => {
+  const fd = Math.floor(d); if (!selbstJahr() || (st.tut != null && !st.tut.fr.includes('wuenschen')) || fd > seas('fuehrungBis') || wishDue(fd).length) return '';
+  const n = leereFelder(fd), L = n >= 3 ? saatJetzt(fd) : []; if (!L.length) return '';
+  return '<div class="czCard wish"><span class="czIco">' + moodSVG('young', 34) + '</span><p>Noch ' + n + ' Felder frei<small>Jetzt passen ' + esc(listK(L.slice(0, 3).map(nmK))) + '.</small></p><button class="czGo" data-act="czWishGo" data-ch="' + L[0] + '">Säen</button></div>';
+};
+let saatHaltD = 0;
+const saatHalt = (d) => {
+  if (!selbstJahr() || leereFelder(d) < 4 || (saatHaltD && d - saatHaltD < 10 && d > saatHaltD)) return '';
+  const k = WISHK.find((x) => WIN[x] && CROP[x] && WIN[x][0] === d && !wPlanned(x)); if (!k) return '';
+  saatHaltD = d; return 'Jetzt beginnt die ' + (SOWN[k] ? 'Säzeit' : 'Pflanzzeit') + ' für ' + nmK(k) + '. ' + leereFelder(d) + ' Felder sind noch frei.';
+};
 const czWishDay = (d) => {
   const w = wishOn(); if (!w) return;
   w.k.forEach((k) => {

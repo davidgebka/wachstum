@@ -7,6 +7,8 @@ const TOUR = [
   ['#secPlant', 'Was zu tun ist', 'Hier stehen die Aufgaben der Woche, die Beete und die Ernte. In einem Beet planst du in drei Schritten: Fläche, Was, Wann.', 'plant'],
   ['#modeSeg', 'Vier Stufen, ein Garten', 'Zuschauen, Mithilfe, Gärtnern und Planen zeigen denselben Garten, nur mit mehr oder weniger Handarbeit. Die Rechnung dahinter ist genau dieselbe. Die Stufe gilt für alle deine Gärten.', 'plant']
 ];
+// „Selbst anlegen“ räumt nur Einjähriges ab: Was stehen bleibt, sagt der Text
+const leerText = () => { const L = [...new Set(cells.flatMap((c) => c.plan.filter((p) => isPerennial(p.k)).map((p) => nmK(p.k))))]; return L.length ? 'Die Beete sind leer, nur Mehrjähriges bleibt stehen (' + esc(listK(L)) + ').' : 'Die Beete sind leer.'; };
 const tourList = () => TOUR;
 let tourAsk = false;
 let tourI = -1;
@@ -17,14 +19,14 @@ const tourShow = () => {
     $('#tourN').textContent = ''; $('#tourNext').hidden = true;
     if (tourAsk === 'start') {
       $('#tourT').textContent = 'Wie fängst du an?';
-      $('#tourX').innerHTML = '<span class="tourPick"><button data-g="take"><b>Garten übernehmen</b><span>Mitte Mai. Die Beete sind bepflanzt, bald gibt es die erste Ernte. Du lernst Schritt für Schritt, was jetzt zu tun ist.</span></button><button data-g="fresh"><b>Selbst anlegen</b><span>Ende März. Die Beete sind leer, du säst und pflanzt alles selbst. Neue Handgriffe schalten sich nach und nach frei.</span></button></span>';
-      $('#tourX').querySelectorAll('button').forEach((b) => { b.onclick = () => { tourAsk = false; tourI = -1; $('#tourNext').hidden = false; ov.hidden = true; st.tour = 1; tutBegin(b.dataset.g === 'fresh'); }; });
+      $('#tourX').innerHTML = '<span class="tourPick"><button data-g="take"><b>Garten übernehmen</b><span>Mitte Mai. Die Beete sind bepflanzt, bald gibt es die erste Ernte. Du lernst Schritt für Schritt, was jetzt zu tun ist.</span></button><button data-g="fresh"><b>Selbst anlegen</b><span>Ende März. ' + leerText() + ' Du säst und pflanzt alles selbst, neue Handgriffe kommen nach und nach dazu.</span></button></span>';
+      $('#tourX').querySelectorAll('button').forEach((b) => { b.onclick = () => { tourAsk = false; tourI = -1; $('#tourNext').hidden = false; ov.hidden = true; st.tour = 1; einmalMerken('neu'); tutBegin(b.dataset.g === 'fresh'); }; });
     } else {
       $('#tourT').textContent = 'Wie möchtest du gärtnern?';
       $('#tourX').innerHTML = '<span class="tourPick"><button data-m="cozy"><b>Gärtnern</b><span>Du machst die Handgriffe selbst, mit Hinweisen</span></button><button data-m="hilf"><b>Mithilfe</b><span>Die Figur pflegt und macht Vorschläge. Du säst, erntest und entscheidest</span></button><button data-m="watch"><b>Zuschauen</b><span>Die Figur macht alles allein, baut auch und stellt um</span></button><button data-m="plan"><b>Planen</b><span>Beetplan, Prognose, alle Zahlen und Werkzeuge</span></button></span><span class="note">Umschalten geht jederzeit, der Garten bleibt derselbe.</span>';
       $('#tourX').querySelectorAll('button').forEach((b) => { b.onclick = () => {
         if (b.dataset.m === 'cozy') { tourAsk = 'start'; tourShow(); return; }
-        if (b.dataset.m === 'watch' || b.dataset.m === 'hilf') { tourAsk = false; tourI = -1; $('#tourNext').hidden = false; ov.hidden = true; st.tour = 1; tourPrev = null; setStufe(b.dataset.m); save(); return; }
+        if (b.dataset.m === 'watch' || b.dataset.m === 'hilf') { tourAsk = false; tourI = -1; $('#tourNext').hidden = false; ov.hidden = true; st.tour = 1; tourPrev = null; einmalMerken('neu'); setStufe(b.dataset.m); save(); return; }
         tourAsk = false; $('#tourNext').hidden = false; setUiMode('plan'); if (tourPrev) Object.assign(st, tourPrev.cam); applyCam(); tourI = 0; setTimeout(tourShow, 400); }; });
     }
     const bx = $('#tourBox'), bw = Math.min(innerHeight < 500 ? 640 : 380, innerWidth - 24); bx.style.width = bw + 'px'; bx.style.left = (innerWidth - bw) / 2 + 'px'; bx.style.top = Math.max(12, innerHeight / 2 - bx.offsetHeight / 2) + 'px'; $('#tourX button').focus(); return;

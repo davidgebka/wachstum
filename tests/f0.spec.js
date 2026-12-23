@@ -46,7 +46,7 @@ for (const reg of ['sued', 'lig', 'jp']) {
 test('#36 Tutorial „Vesper machen“: Schritt zeigt den Garten, Tipp auf die Figur wirkt auch im Beet, „Weiter“ hilft', async ({ page }) => {
   const errors = await open(page);
   await gaertnern(page);
-  // so bleibt man nach „Gießen“ stehen: im Beet, Schritt „Wetter lesen“ (3 von 8)
+  // so bleibt man nach „Gießen“ stehen: im Beet, Schritt „Gießen“ (3 von 8, seit Etappe X nach dem Wetter); „Weiter“ gibt es in jedem Schritt
   await page.evaluate(() => window.__api.tx((o) => { o.st.tut = { i: 2, fr: ['saeen', 'giessen', 'wetter'] }; }));
   await page.evaluate(() => window.__api.focus(0)); await page.waitForTimeout(900);
   expect(await page.evaluate(() => window.__st.lvl)).toBe('bed');
@@ -63,7 +63,7 @@ test('#36 Tutorial „Vesper machen“: Schritt zeigt den Garten, Tipp auf die F
   // auch im Zeitraffer: der Befehl stellt auf langsam und die Figur macht Pause, das Tutorial geht weiter
   await page.evaluate(() => { window.__st.speed = 1; });
   await vesper.click({ force: true }); // Knopf pulsiert im Tutorial
-  await expect(page.locator('#coach')).toContainText('5 von 8');
+  await expect(page.locator('#coach')).toContainText('5 von 8', { timeout: 20000 }); // Etappe X (X2): erst sieht man ihr beim Hinsetzen zu
   expect(await page.evaluate(() => window.__st.speed)).toBeLessThan(1);
   expect(errors).toEqual([]);
 });

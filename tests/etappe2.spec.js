@@ -3,8 +3,7 @@ const { test, expect } = require('@playwright/test');
 const { open, stufe } = require('./helpers');
 const { rechner } = require('./rechnen');
 
-const ALLE = ['saeen', 'giessen', 'wetter', 'rast', 'ernten', 'kompost', 'baeume', 'planen', 'zuschauen', 'nisthilfe', 'rundgang', 'wuenschen', 'jahr', 'werkzeug', 'pflege', 'wasser'];
-const REIHE = ALLE.slice(0, 8);
+const ALLE = ['saeen', 'wetter', 'giessen', 'rast', 'ernten', 'kompost', 'wuenschen', 'planen', 'baeume', 'zuschauen', 'nisthilfe', 'rundgang', 'jahr', 'werkzeug', 'pflege', 'wasser'];
 const frisch = (page) => page.addInitScript(() => { if (sessionStorage.getItem('e2neu')) return; sessionStorage.setItem('e2neu', '1'); try { localStorage.clear(); } catch (e) { /* egal */ } });
 // neues Spiel: Frage 1 „Gärtnern“, Frage 2 „Mit Anleitung“
 const mitAnleitung = async (page) => {
@@ -98,30 +97,32 @@ test('Tutorial: zu Beginn nur „säen“ frei, jeder Schritt schaltet eine Kenn
   await page.click('[data-act=czPick]');
   await page.locator('.pk').first().click();
   await page.waitForFunction(() => window.__api.tut().tut && window.__api.tut().tut.i === 1);
-  s = await tut(page); expect(s.frei).toEqual(REIHE.slice(0, 2)); await expect(page.locator('#coach')).toContainText('Gießen');
+  s = await tut(page); expect(s.frei).toEqual(['saeen', 'wetter']); await expect(page.locator('#coach')).toContainText('Wetter lesen');
+  // 2 Wetter lesen (Etappe X, X2: vor dem Gießen): „Weiter“, bei Regen laufen die Tage bis zum nächsten trockenen
+  await page.click('#coachOk');
+  await page.waitForFunction(() => window.__api.tut().tut.i === 2, null, { timeout: 60000 });
+  expect(await page.evaluate(() => window.__api.tx((o) => o.WX.rain[Math.floor(window.__st.day)]))).toBeLessThan(0.5);
+  s = await tut(page); expect(s.frei).toEqual(['saeen', 'wetter', 'giessen']);
   // der Zeiger steht auf einem Knopf der Kennung
   expect((await tut(page)).zeig.length).toBe(1);
-  // 2 gießen: das Gießen ist jetzt frei
+  // 3 gießen: das Gießen ist jetzt frei
   await page.evaluate(() => { const b = window.__api.tx((o) => o.BEDS[0].id); window.__api.cmd('act', 'water', b); });
-  await page.waitForFunction(() => window.__api.tut().tut.i === 2);
-  s = await tut(page); expect(s.frei).toEqual(REIHE.slice(0, 3));
-  // 3 Wetter lesen: „Verstanden“
-  await page.click('#coachOk');
   await page.waitForFunction(() => window.__api.tut().tut.i === 3);
-  // 4 Pause
+  // 4 ein zweites Feld säen (X3); ab hier ist auch das Ernten frei, denn die erste Ernte kommt erst nach dem Tutorial
+  s = await tut(page); expect(s.frei).toEqual(['saeen', 'wetter', 'giessen', 'ernten']);
+  await page.evaluate(() => window.__api.tx((o) => { const c = o.cells.find((q) => !q.plan.length); window.__api.cmd('plant', c.k, 'D', 'now'); }));
+  await page.waitForFunction(() => window.__api.tut().tut.i === 4);
+  // 5 Pause
   await page.evaluate(() => window.__api.tx((o) => o.rastStart(performance.now(), true)));
-  await page.waitForFunction(() => window.__api.tut().tut.i === 4, null, { timeout: 90000 });
-  s = await tut(page); expect(s.frei).toEqual(REIHE.slice(0, 5));
+  await page.waitForFunction(() => window.__api.tut().tut.i === 5, null, { timeout: 90000 });
+  s = await tut(page); expect(s.frei).toEqual(['saeen', 'wetter', 'giessen', 'rast', 'ernten', 'kompost']);
   await page.evaluate(() => window.__api.tx((o) => o.rastEnd(performance.now())));
-  // 5 ernten (eine eigene Ernte eintragen), 6 Kompost (Haufen umsetzen), 7 Baum
-  await page.evaluate(() => { const st = window.__st; st.pick.push({ y: st.year, d: Math.floor(st.day), b: window.__api.tx((o) => o.BEDS[0].id), k: 'R', kg: 0.3 }); });
-  await page.waitForFunction(() => window.__api.tut().tut.i === 5);
+  // 6 Kompost (Haufen umsetzen), 7 Wunschgemüse (X5: statt Obstbaum)
   await page.evaluate(() => window.__api.cmd('turnHeap'));
   await page.waitForFunction(() => window.__api.tut().tut.i === 6);
-  s = await tut(page); expect(s.frei).toEqual(REIHE.slice(0, 7));
-  await page.evaluate(() => window.__api.tx((o) => { const t = o.GARD.trees; if (t.length < 6) t.push(Object.assign({}, t[0], { id: 'O98' })); }));
+  await page.click('[data-act=czWish]'); await page.click('#dlg [data-w=T]'); await page.click('#dlg [data-x=close]');
   await page.waitForFunction(() => window.__api.tut().tut.i === 7);
-  s = await tut(page); expect(s.frei).toEqual(REIHE); await expect(page.locator('#coach')).toContainText('Planen');
+  s = await tut(page); expect(s.frei).toEqual(ALLE.slice(0, 8)); await expect(page.locator('#coach')).toContainText('Planen');
   // 8 Planen: Wechsel in die Stufe Planen, alles frei
   await page.click('#modeSeg [data-m=plan]');
   s = await tut(page); expect(s.tut).toBeNull(); expect(s.frei).toEqual(ALLE); expect(s.gesperrt).toEqual([]);
@@ -132,10 +133,10 @@ test('Tutorial: zu Beginn nur „säen“ frei, jeder Schritt schaltet eine Kenn
 
 test('Tutorial: der Stand steht im Profil und bleibt nach dem Neuladen; Überspringen schaltet alles frei', async ({ page }) => {
   const errors = await mitAnleitung(page);
-  await page.evaluate(() => { window.__st.tut = { i: 2, fr: ['saeen', 'giessen', 'wetter'] }; window.__api.save(); });
-  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('wachstum-profil')).st.tut)).toEqual({ i: 2, fr: ['saeen', 'giessen', 'wetter'] });
+  await page.evaluate(() => { window.__st.tut = { i: 1, fr: ['saeen', 'wetter'] }; window.__api.save(); });
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('wachstum-profil')).st.tut)).toEqual({ i: 1, fr: ['saeen', 'wetter'] });
   await page.reload(); await page.waitForFunction(() => window.__api && window.__st); await page.waitForTimeout(500);
-  expect((await tut(page)).tut).toEqual({ i: 2, fr: ['saeen', 'giessen', 'wetter'] });
+  expect((await tut(page)).tut).toEqual({ i: 1, fr: ['saeen', 'wetter'] });
   await expect(page.locator('#coach')).toContainText('Wetter lesen');
   await page.click('#coachX');
   const s = await tut(page);

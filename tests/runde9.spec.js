@@ -114,7 +114,8 @@ test('Schöne Momente: Aufgehen und Blühen kommen als gute Nachricht', async ({
   // Obstbäume blühen
   const bl = await page.evaluate(() => window.__api.tx((o) => Math.round(o.TSIM[o.GARD.trees[0].id].bloom)));
   expect((await page.evaluate((d) => window.__api.moments(d), bl)).join(' ')).toContain('blüht');
-  // beim Vorspulen werden sie gesammelt und danach erzählt
+  // beim Vorspulen werden sie gesammelt und danach erzählt (ohne die Halte zur Säzeit im ersten Jahr, Etappe X: sonst steht die Zeit schon vor dem Aufgehen)
+  await page.evaluate(() => { window.__st.t0 = null; });
   await page.evaluate((d) => { window.__st.day = d + 3; }, d);
   await page.waitForTimeout(200);
   await page.click('.tempo [data-skip="1"]', { modifiers: ['Shift'] });
