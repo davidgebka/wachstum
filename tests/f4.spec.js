@@ -2,6 +2,7 @@
 const { test, expect } = require('@playwright/test');
 const { open } = require('./helpers.js');
 const { rechner } = require('./rechnen.js');
+const { REGIONEN, jeRegion } = require('./pruefregionen');
 
 test('R2-5.1 Gesten nach Region, Wetter und Uhrzeit: Handy nur in Süddeutschland, im Regen kein Buch', async () => {
   const sicht = (region) => rechner({ region }).evaluate(() => window.__api.tx((o) => {
@@ -118,8 +119,8 @@ test('F4 Hütte und Kompost: jede Region eigene Bauart, jede Kombination baubar,
       if (!w.every(Number.isFinite) || b.min.y < -0.2 || b.max.y > 4 || G.userData.solar.length !== solar || !G.children.some((m) => m.userData.winGlow) || !(r.top > r.H - 0.2)) feh.push([stil, size, wall, roof, door, w.map((x) => +x.toFixed(2)), r.top, r.H].join()); o.teileWeg(G); })))));
     const vor = JSON.stringify([...o.SIM.tank]); window.__api.cmd('kompArt', Object.keys(o.KOMPART).find((k) => k !== o.kompArtK())); return { stil: o.stilOf(k0), komp: o.kompArtK(), gleich: vor === JSON.stringify([...o.SIM.tank]), n, feh };
   }));
-  const R = await Promise.all(['sued', 'lig', 'jp'].map(lies));
-  expect(R.map((r) => r.stil)).toEqual(['gartenhaus', 'rustico', 'engawa']);
+  const R = await Promise.all(REGIONEN.map(lies)), stil = jeRegion({ sued: ['gartenhaus'], lig: ['rustico'], jp: ['engawa'] });
+  expect(R.map((r) => r.stil)).toEqual(stil.map((q) => q[1]));
   for (const r of R) { expect(r.feh).toEqual([]); expect(r.n).toBe(108); expect(r.gleich).toBe(true); }
 });
 

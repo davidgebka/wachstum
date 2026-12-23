@@ -2,6 +2,7 @@
 const { test, expect } = require('@playwright/test');
 const { open } = require('./helpers');
 const { rechner } = require('./rechnen');
+const { REGIONEN, jeRegion } = require('./pruefregionen');
 // Tiere ohne Baustelle in den Garten setzen; runde: Abstand der Stallrunden in Tagen (0 = nie)
 const setzen = ({ k, tiere = 4, tag = 366, runde = 3, mehr = [], vor = 1, extra = {} }) => window.__api.tx((o) => {
   const st = window.__st, S = o.NUTZ[k]; o.acts().length = 0; st.day = tag;
@@ -17,7 +18,7 @@ test('Ohne Tiere rechnet der Garten wie immer, mit Hühnern kommt Mist auf den K
   expect(mit[1]).toBe(leer[1]); expect(mit[2]).toBeGreaterThan(leer[2] + 50);
 });
 test('Hühner: rund 180 Eier im Jahr, wenige im Winter, ohne Runde viel weniger', async () => {
-  for (const region of ['sued', 'lig', 'jp']) {
+  for (const region of REGIONEN) {
     const p = rechner(region === 'sued' ? {} : { region });
     await p.evaluate(setzen, { k: 'huhn' });
     const [jahr, dez, juni, vorrat] = await p.evaluate(() => window.__api.tx((o) => { const e = o.sim().nutz.huhn.ei, s = (a, b) => Array.from(e.slice(a, b)).reduce((x, y) => x + y, 0); return [s(1, 367) / 4, s(336, 366), s(152, 182), o.nutzVorrat('ei')]; }));
@@ -61,7 +62,7 @@ test('Hühner anschaffen: Platz antippen, ziehen, bauen, einziehen, Runde machen
   expect(await page.evaluate(() => window.__api.tx((o) => o.nutzVon('huhn').tiere[0].n))).toBe('Mathilde'); expect(err).toEqual([]);
 });
 test('Bienen: Honig nach Pflege und Region, Bestäubung, Schwarm wird zweites Volk, kein Volk stirbt', async () => {
-  for (const [region, von, bis] of [['sued', 12, 40], ['lig', 15, 45], ['jp', 2, 10]]) {
+  for (const [region, von, bis] of jeRegion({ sued: [12, 40], lig: [15, 45], jp: [2, 10] })) {
     const p = rechner(region === 'sued' ? {} : { region }); await p.evaluate(setzen, { k: 'biene', runde: 0 });
     const r = await p.evaluate(() => window.__api.tx((o) => { const faul = [o.nutzVorrat('honig'), Math.min(...o.sim().nutz.biene.V.slice(1))]; o.nutzFuell(1, 366); o.neuRechnen(); return [...faul, o.nutzVorrat('honig'), o.sim().nutz.biene.V[366]]; }));
     expect(r[0]).toBe(0); expect(r[1], region).toBeGreaterThan(1); expect(r[2], region).toBeGreaterThan(von); expect(r[2], region).toBeLessThan(bis);

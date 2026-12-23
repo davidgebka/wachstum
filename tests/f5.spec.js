@@ -3,6 +3,7 @@ const { test, expect } = require('@playwright/test');
 const { rechner } = require('./rechnen');
 const { open, amZiel } = require('./helpers');
 const ALT = require('./garten-v36.json'); // Startgarten und voll ausgebauter Garten aus v0.36, je Region
+const { REGIONEN } = require('./pruefregionen');
 
 // Grundriss prüfen: nichts überlappt oder ragt hinaus, nichts steht auf Mauer, Veranda oder im Bach, alles ist zu Fuß erreichbar
 const PRUEFE = `(o) => {
@@ -119,7 +120,7 @@ test('F5 Japan im Browser: Figur steigt auf die Veranda, Menü und Baukasten pas
   await setze(180); await expect.poll(lies, { timeout: 15000 }).toBe('false,false,0'); expect(errors).toEqual([]);
 });
 
-for (const reg of ['sued', 'lig', 'jp']) test('F6 Startgärten würfeln ' + reg + ': jeder Grundriss passt zu den Regeln der Region, nichts überlappt, alles ist erreichbar', async () => {
+for (const reg of REGIONEN) test('F6 Startgärten würfeln ' + reg + ': jeder Grundriss passt zu den Regeln der Region, nichts überlappt, alles ist erreichbar', async () => {
   const r = await rechner({ region: reg }).evaluate(new Function('return window.__api.tx((o) => { const f = ' + PRUEFE + `, k = JSON.stringify, S = o.REG.start, out = [], n = new Set(); let fehl = 0;
     if (k(o.wuerfeln(7)) !== k(o.wuerfeln(7))) out.push('gleiche Zahl, anderer Garten');
     for (let i = 0; i < 40; i++) { const g = o.wuerfeln(i * 31 + 5); if (!g) { fehl++; continue; } n.add(k(g.beds.map((b) => [b.x, b.z]))); const in2 = (v, s) => v >= s[0] && v <= s[1];

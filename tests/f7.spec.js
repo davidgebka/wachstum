@@ -2,9 +2,10 @@
 const { test, expect } = require('@playwright/test');
 const { rechner } = require('./rechnen');
 const { open } = require('./helpers');
+const { REGIONEN } = require('./pruefregionen');
 
 test('Gartenbuch: jede Pflanze und jeder Baum jeder Region hat einen Steckbrief', async () => {
-  for (const region of ['sued', 'lig', 'jp']) expect(await rechner({ region }).evaluate(() => window.__api.tx((o) => o.kultListe().concat(o.baumArten(), Object.keys(o.REG.gaeste).filter((k) => typeof o.REG.gaeste[k] !== 'string')).filter((k) => !(o.PFLBUCH[k] && o.PFLBUCH[k].l && o.PFLBUCH[k].h && o.PFLBUCH[k].t.length > 60))))).toEqual([]);
+  for (const region of REGIONEN) expect(await rechner({ region }).evaluate(() => window.__api.tx((o) => o.kultListe().concat(o.baumArten(), Object.keys(o.REG.gaeste).filter((k) => typeof o.REG.gaeste[k] !== 'string')).filter((k) => !(o.PFLBUCH[k] && o.PFLBUCH[k].l && o.PFLBUCH[k].h && o.PFLBUCH[k].t.length > 60))))).toEqual([]);
 });
 
 test('Freundschaftsbuch: neue Figur, Wechsel zurück, Aussehen bleibt bei der Figur, übersteht Neuladen und Regionswechsel', async () => {

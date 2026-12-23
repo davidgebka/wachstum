@@ -1,6 +1,7 @@
 // Etappe F2 (docs/archiv/roadmap-bis-v0.45.md): echter Maßstab, mitwachsende Gärten, Pflanzabstand, eine Hundegröße. Sitzen auf Bank und Stuhl prüft f0.spec.js.
 const { test, expect } = require('@playwright/test');
 const { rechner } = require('./rechnen');
+const { REGIONEN } = require('./pruefregionen');
 
 // Überlappungen im Grundriss: Beete, Bäume, Schuppen, Kompost, Teich und Möbel (Möbel auf der Terrasse zählen nur untereinander)
 const PRUEFE = `(o) => {
@@ -25,7 +26,7 @@ test('Echter Maßstab: Figur etwa 1,70 m, Schuppen und Krähe in echten Größen
   expect(r.kraehe).toBeLessThan(0.5); expect(r.amsel).toBeLessThan(0.3);
 });
 
-for (const reg of ['sued', 'lig', 'jp']) {
+for (const reg of REGIONEN) {
   test('Startgarten ' + reg + ': größer, nichts überlappt', async () => {
     const r = await rechner({ region: reg }).evaluate(new Function('return window.__api.tx((o) => { if (o.REG === o.REGIONS.sued) { delete window.__testGarten; o.gardSet({ mass: 0, beds: [] }); } return { lawn: o.GARD.lawn, mass: o.GARD.mass, x: (' + PRUEFE + ')(o) }; });'));
     expect(r.x).toEqual([]); expect(r.mass).toBe(3); expect(r.lawn.w).toBeGreaterThanOrEqual(13); expect(r.lawn.d).toBeGreaterThanOrEqual(8);
