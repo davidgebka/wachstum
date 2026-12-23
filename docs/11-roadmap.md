@@ -1,6 +1,6 @@
 # Roadmap
 
-**Stand: 23. Dezember 2026, `v0.47`.** Spielbar sind Süddeutschland, Ligurien und Japan (Tōhoku). Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
+**Stand: 23. Dezember 2026, `v0.47.1`.** Spielbar sind Süddeutschland, Ligurien und Japan (Tōhoku). Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
 
 ## Reihenfolge
 
@@ -46,6 +46,7 @@ Von David am 23.12. so eingeordnet, noch ohne Termin.
 | **I21** | **Regionswechsel ohne Neuladen** der Seite | später |
 | **I22** | **Leistung am Handy:** Pflanzen früher vereinfachen, Tafeln nur in einer Auflösung | nur bei Rucklern |
 | **I25** | **Weitere Regionen:** Alpenraum, Brasilien, Kanada, Costa Rica, Andenraum, Wüstenrand | nach Etappe 10; Norddeutschland entfällt (E4) |
+| **I26** | **Stützen auf der Streuobstwiese:** In Süddeutschland stützt man schwer tragende Apfel- und Birnbäume, damit kein Ast bricht. Heute gibt es Stützen nur in Japan vor einem Taifun (Idee David, 23.12.) | nächste Runde mit neuen Funktionen |
 
 **Verworfen:** Phosphor und Kalium (I19), Übersetzung der Sprechblasen (I23, widerspricht E7), Süddeutschland auf Monatswerte (I24).
 

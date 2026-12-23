@@ -168,7 +168,7 @@ const buildTree3 = (t, G) => {
   if (age < 3 || ul.pfahl) { const p = stick(lam(OBSTK.pfahl), new THREE.Vector3(0.09, 0, 0.04), UP, stem + 0.45, 0.018); T.g.add(p); T.segs.push([0.09, 0, 0.04, 0.09, stem + 0.45, 0.04, 0.018, 0.018, 'p']); }
   // Früchte auf der unteren Hälfte der Krone
   const sp = OBST[t.art], fr = sp.fruitS || (t.art === 'kirsche' ? 0.026 : t.art === 'zwetschge' ? 0.036 : 0.052);
-  for (let q = 0; q < 36 && T.balls.length; q++) { const b = T.balls[(q * 7) % T.balls.length], v = new THREE.Vector3(...b.userData.frucht[q]).multiplyScalar(b.userData.s * 0.99); const m = new THREE.Mesh(unitFruit, T.fruitM); m.position.copy(b.position).add(v); m.visible = false; T.g.add(m); T.fruits.push({ p: m.position.clone(), s: fr, m }); }
+  for (let q = 0; q < 36 && T.balls.length; q++) { const b = T.balls[(q * 7) % T.balls.length], v = new THREE.Vector3(...b.userData.frucht[q]).multiplyScalar(b.userData.s * 0.99); const m = new THREE.Mesh(unitFruit, T.fruitM); m.position.copy(b.position).add(v); m.visible = false; T.g.add(m); T.fruits.push({ p: m.position.clone(), b: b.position.clone(), v, s: fr, m }); }
   // Früchte: solange der Baum voll sichtbar ist, zeichnet eine InstancedMesh alle in einem Aufruf (statt bis zu 36). Ist der Baum durchscheinend
   // (Figur oder Beet davor), kommen die Einzelkugeln zum Zug: halbdurchsichtige Teile müssen einzeln nach Tiefe sortiert werden, sonst ändert sich das Bild.
   T.fruitI = new THREE.InstancedMesh(unitFruit, T.fruitM, Math.max(1, T.fruits.length)); T.fruitI.count = 0; T.fruitI.frustumCulled = false; T.g.add(T.fruitI);
@@ -197,6 +197,7 @@ const treeLook3 = (t, d) => {
   let n = 0, ripe = 0; r.grp.forEach((g) => { if (q < r.bloom + 25 || q > g.hw[1]) return; const left = 1 - cl01((q - g.hw[0]) / Math.max(1, g.hw[1] - g.hw[0])); n += g.n * Math.max(0, left - g.weg.reduce((a, w) => a + (w.d <= q ? w.f : 0), 0)); ripe = Math.max(ripe, SS(g.hw[0] - 30, g.hw[0], q)); });
   const show = n > 0 ? Math.min(36, Math.max(1, Math.round(n > 36 ? 12 + Math.sqrt(n) : n))) : 0, grow = SS(r.bloom + 25, r.bloom + 25 + 0.7 * (r.grp[0].hw[0] - r.bloom - 25), q);
   T.fruitM.color.set(lerpC(sp.unripe, sp.col, ripe));
+  { const fk = Math.max(0.55, sc); T.fruits.forEach((f) => { f.p.copy(f.b).addScaledVector(f.v, fk); f.m.position.copy(f.p); }); } // im Herbst wird die Krone kleiner, die Früchte bleiben an ihr
   { const nf = Math.min(show, T.fruits.length), fsy = sp.fruitSy || (t.art === 'birne' ? 1.3 : 1); bQ.identity(); for (let i = 0; i < nf; i++) { const f = T.fruits[i], s2 = f.s * (0.35 + 0.65 * grow), s3 = s2 * fsy; bS.set(s2, s3, s2); T.fruitI.setMatrixAt(i, bM.compose(f.p, bQ, bS)); f.m.scale.set(s2, s3, s2); } T.fruitI.count = nf; T.fruitI.instanceMatrix.needsUpdate = true; T.fruitN = nf; fruitMode(T); }
   T.ws.forEach((w) => { w.visible = true; });
   const g = treeGeoAt(t, q); return { x: t.x, z: t.z, cy: g.cy, r: g.r * (lf > 0.02 ? 0.75 + 0.25 * lf : 0), H: g.H, T };

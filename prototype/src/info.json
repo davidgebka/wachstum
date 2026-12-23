@@ -1,15 +1,23 @@
 {
  "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
- "version": "0.47",
+ "version": "0.47.1",
  "datum": "2026-12-23",
  "neu": [
-  "In Süddeutschland kommt ein Kaninchen und frisst Salat, Möhren, Kohlrabi und Bohnen an. Ein Beetzaun, ein Kaninchenzaun oder ein Hund hilft.",
-  "In Japan holen Makaken reifes Obst. Ein Netz über der Krone oder ein Elektrozaun hält sie ab.",
-  "Taifune schütteln jetzt auch Obstbäume: Stütze vorher die Äste und sammle danach die guten Früchte auf.",
-  "Haltbar machen in Süddeutschland: Apfelringe und Hutzeln trocknen, Kraut und Salzgurken im Steintopf, Zwetschgen und Tomatensoße im Glas. Dazu fünf neue Rezepte.",
-  "Zwei neue Gartenvögel: Eichelhäher und Türkentaube."
+  "Die Stützen unter Obstbäumen sind besser zu erkennen. Tippe sie an, dann steht da, wofür sie gut sind. Das geht auch bei Fallobst, Kaninchen und Makaken.",
+  "Im Herbst hängen die Früchte wieder an der Krone, statt daneben zu schweben."
  ],
  "frueher": [
+  {
+   "version": "0.47",
+   "datum": "2026-12-23",
+   "neu": [
+    "In Süddeutschland kommt ein Kaninchen und frisst Salat, Möhren, Kohlrabi und Bohnen an. Ein Beetzaun, ein Kaninchenzaun oder ein Hund hilft.",
+    "In Japan holen Makaken reifes Obst. Ein Netz über der Krone oder ein Elektrozaun hält sie ab.",
+    "Taifune schütteln jetzt auch Obstbäume: Stütze vorher die Äste und sammle danach die guten Früchte auf.",
+    "Haltbar machen in Süddeutschland: Apfelringe und Hutzeln trocknen, Kraut und Salzgurken im Steintopf, Zwetschgen und Tomatensoße im Glas. Dazu fünf neue Rezepte.",
+    "Zwei neue Gartenvögel: Eichelhäher und Türkentaube."
+   ]
+  },
   {
    "version": "0.46",
    "datum": "2026-12-23",
