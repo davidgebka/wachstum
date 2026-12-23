@@ -411,6 +411,7 @@ REGDEF.lig = (S) => ({
     build_go: ['Avanti con il casotto.', 'Un passo alla volta.', 'Martello, chiodi e via.'],
     build_wait: ['Con questo tempo aspetto.', 'Oggi il cantiere riposa.', 'Aspettiamo il tempo giusto.'],
     vorh: ['Mi è venuta un\'idea.', 'Qui si può fare di meglio.', 'Comincio da qui.'],
+    vorh_frage: ['Posso proporre una cosa?', 'Che ne dici?', 'Qui ci starebbe qualcosa di nuovo.'],
     build_weiter: ['Avanti così.', 'Manca ancora un pezzetto.', 'Sta prendendo forma.'],
     build_done: ['Finito! Che bel lavoro.', 'Ecco, sta in piedi.', 'Fatto a regola d\'arte.'],
     pet: ['Ciao bella, vieni qui.', 'Che fusa! Non scavare nei pomodori, eh?', 'Brava gatta del muretto.'],

@@ -79,7 +79,7 @@ test('Mausrad zoomt auch über Beetschild und Sprechblase', async ({ page }) => 
   await expect.poll(() => page.evaluate(() => window.__st.ppm)).not.toBe(vor);
 });
 
-test('Autonomie: Mithilfe pflegt, sät und erntet aber nicht; Zuschauen sät leere Felder und baut nie; Stufe bleibt gespeichert', async () => {
+test('Autonomie: Mithilfe pflegt, sät und erntet aber nicht; Zuschauen sät leere Felder; Stufe bleibt gespeichert', async () => {
   const p = rechner({}), r = await p.evaluate(() => window.__api.tx((o) => {
     const st = window.__st; window.__api.stufe("hilf"); const stufe = window.__api.stufe();
     const ja = ['water', 'slug', 'comp', 'T:rake:x'].every((a) => o.HILFT.test(a)), nein = ['harvest', 'harvestT', 'follow', 'nest', 'feeder', 'pile', 'zaun', 'cut', 'T:cut:x', 'T:graft', ''].some((a) => o.HILFT.test(a));

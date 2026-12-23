@@ -1,15 +1,25 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.44",
+  "version": "0.45",
   "datum": "2026-12-23",
   "neu": [
-    "Beim Zuschauen verbessert die Figur den Garten jetzt selbst: Sie stellt Bänke aus dem Schatten in die Sonne, legt ein neues Beet an, wenn alle voll sind, versetzt schattige Beete im Winter, stellt einen zweiten Regenspeicher auf und rückt den Kompost näher an die Beete.",
-    "Jedes Vorhaben hat einen Grund, den ein Schild unten im Bild nennt. Pflöcke und Schnur zeigen vorher, wo es hinkommt. Mit „Anhalten“ und „Zurück“ bestimmst du mit, danach lässt sie es dieses Jahr.",
-    "Nach jedem Vorhaben ist drei Wochen Ruhe. Was sie gemacht hat, steht im Tagebuch.",
-    "Beim Zuschauen fragt das Spiel nicht mehr, wer gießt.",
-    "In einem frisch angelegten Garten ließ sich etwas knapp auf ein Beet stellen. Das geht nicht mehr."
+    "„Mithilfe“ macht jetzt Vorschläge: Die Figur steckt einen Platz ab und nennt den Grund. Du sagst „Ja“, „Später“ oder „Nein“, dann baut sie es oder lässt es bleiben.",
+    "Neue Vorhaben beim Zuschauen und in der Mithilfe: Wasserschale, Nistkasten, kleiner Teich, Hecke, Bienen, Hühner oder Laufenten und das neue Land. Teich oder Tiere gibt es höchstens einmal im Jahr.",
+    "Wer vom Zuschauen in eine andere Stufe wechselt, sieht, was sich im Garten geändert hat, und kann einzelne Dinge zurücknehmen.",
+    "Meldungen verdecken die Karten nicht mehr."
   ],
   "frueher": [
+    {
+      "version": "0.44",
+      "datum": "2026-12-23",
+      "neu": [
+        "Beim Zuschauen verbessert die Figur den Garten jetzt selbst: Sie stellt Bänke aus dem Schatten in die Sonne, legt ein neues Beet an, wenn alle voll sind, versetzt schattige Beete im Winter, stellt einen zweiten Regenspeicher auf und rückt den Kompost näher an die Beete.",
+        "Jedes Vorhaben hat einen Grund, den ein Schild unten im Bild nennt. Pflöcke und Schnur zeigen vorher, wo es hinkommt. Mit „Anhalten“ und „Zurück“ bestimmst du mit, danach lässt sie es dieses Jahr.",
+        "Nach jedem Vorhaben ist drei Wochen Ruhe. Was sie gemacht hat, steht im Tagebuch.",
+        "Beim Zuschauen fragt das Spiel nicht mehr, wer gießt.",
+        "In einem frisch angelegten Garten ließ sich etwas knapp auf ein Beet stellen. Das geht nicht mehr."
+      ]
+    },
     {
       "version": "0.43",
       "datum": "2026-12-23",

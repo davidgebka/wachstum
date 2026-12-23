@@ -16,7 +16,8 @@ const karteEl = $('#away'); let karteClose = null, karteT = 0;
 const karteZu = () => karteEl.close();
 const karte = (html, bind, onClose, ms) => {
   clearTimeout(karteT); if (karteEl.open) { const f = karteClose; karteClose = null; if (f) f(); }
-  $('#awayIn').innerHTML = html; dlgHead($('#awayIn')); karteClose = onClose || null; if (bind) bind($('#awayIn')); if (!karteEl.open) karteEl.show(); $('#awayIn').scrollTop = 0;
+  $('#awayIn').innerHTML = html; dlgHead($('#awayIn')); karteClose = onClose || null; if (bind) bind($('#awayIn')); if (!karteEl.open) karteEl.show(); $('#awayIn').scrollTop = 0; toastLage(); // eine Meldung, die schon steht, macht der Karte Platz
+ 
   if (ms) karteT = setTimeout(karteZu, ms);
 };
 ['pointerenter', 'pointerdown'].forEach((n) => karteEl.addEventListener(n, () => clearTimeout(karteT)));

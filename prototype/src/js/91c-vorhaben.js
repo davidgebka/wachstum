@@ -1,14 +1,17 @@
-// ---------- Vorhaben (Etappe M): Beim Zuschauen verbessert die Figur den Garten selbst ----------
+// ---------- Vorhaben (Etappe M): Beim Zuschauen verbessert die Figur den Garten selbst, in Mithilfe schlägt sie es vor ----------
 // Immer aus einem Grund, eins nach dem anderen, danach VORHRUHE Tage Pause. Sie darf alles umstellen, auch was man selbst hingestellt hat;
 // gefällt und abgerissen wird nichts. Der Platz geht durch dieselben Prüfungen wie von Hand (84c-platz.js), dazu zählen Sonne, Abstand und Wege.
 const VORHRUHE = 21, VSITZ = ['plastikstuhl', 'holzbank', 'gelbebank'];
-const vorhV = () => GARD.vorh || (GARD.vorh = { now: null, log: [], nein: {}, ruhe: 0 });
+const vorhV = () => GARD.vorh || (GARD.vorh = { now: null, frage: null, log: [], nein: {}, ruhe: 0 });
 // Anteil der Sonne an einem Punkt (0–1), im Mittel über Mai, Juni und August: Bäume, Hecken, Schuppen
 const vorhSonne = (() => { let key = '', T = null; return (x, z, h) => {
   const k = st.year + '|' + treeVer + '|' + hedgeSig() + '|' + LAT + '|' + JSON.stringify(GARD.shed); if (k !== key) { key = k; T = [130, 172, 225].map((d) => [sunSamples(d), treeAt(d), shadeAt(st.year, d)]); }
   let s = 0; T.forEach(([sun, TL, HS]) => { let lit = 0; sun.forEach(([, , sx, sy, sz]) => { if (HS.length && hedgeHit(HS, x, h, z, sx, sy, sz)) return; if (TL.some(([tx, tz, cy, r]) => { if (r <= 0) return false; const a = tx - x, b = cy - h, c = tz - z, t = a * sx + b * sy + c * sz; return t > 0 && a * a + b * b + c * c - t * t < r * r; })) return; lit++; }); s += lit / (sun.length || 1); });
   return s / 3;
 }; })();
+// gröber als die Schattierung von Hand (0,4 statt 0,25 m): die Figur sucht nebenbei, das Bild darf nicht stocken
+const vorhListe = (frei) => { const o = [], W = LAWN.w / 2, D = LAWN.d / 2; for (let x = -W + 0.2; x <= W; x += 0.4) for (let z = LAWN.z - D + 0.2; z <= LAWN.z + D; z += 0.4) { const p = frei(Math.round(x * 20) / 20, Math.round(z * 20) / 20); if (p) o.push(p); } return o; };
+const vorhRand = (p) => Math.min(LAWN.w / 2 - Math.abs(p.x - LAWN.x), LAWN.d / 2 - Math.abs(p.z - LAWN.z)); // Abstand zum Rand des Rasens
 const vorhBeste = (liste, wert) => liste.reduce((a, p) => { const w = wert(p); return !a || w > a.w ? { x: p.x, z: p.z, w } : a; }, null);
 const bettNah = (x, z, m, ohne) => GARD.beds.some((b) => b.id !== ohne && Math.abs(b.x - x) < (b.nx || 4) * CELL / 2 + m && Math.abs(b.z - z) < (b.nz || 3) * CELL / 2 + m);
 // Sitzplätze: nicht auf dem Weg, nicht im Beet, lieber mit Blick auf den Garten als an seinem Rand
@@ -38,7 +41,7 @@ const VORH = {
     n: 'Sitzplatz umstellen', tage: 1, fertig: 'Der Sitzplatz hat jetzt mehr Sonne.',
     such: () => {
       const o = dekoList().filter((q) => VSITZ.includes(q.k) && !q.tree && !dekoList().some((t) => t.k === 'metalltisch' && Math.hypot(t.x - q.x, t.z - q.z) < 1.6)).map((q) => ({ q, s: vorhSonne(q.x, q.z, 0.6) })).filter((q) => q.s < 0.5).sort((a, b) => a.s - b.s)[0]; if (!o) return null;
-      const p = ohneDeko(o.q.id, () => vorhBeste(pzListe((x, z) => sitzPlatz(o.q.k, x, z)), (c) => Math.min(0.85, vorhSonne(c.x, c.z, 0.6)) - 0.03 * Math.hypot(c.x - o.q.x, c.z - o.q.z)));
+      const p = ohneDeko(o.q.id, () => vorhBeste(vorhListe((x, z) => sitzPlatz(o.q.k, x, z)), (c) => Math.min(0.85, vorhSonne(c.x, c.z, 0.6)) - 0.03 * Math.hypot(c.x - o.q.x, c.z - o.q.z)));
       return p && vorhSonne(p.x, p.z, 0.6) > o.s + 0.25 ? { x: p.x, z: p.z, id: o.q.id, g: dekoVar(o.q.k).n + ': Am alten Platz ist meistens Schatten.' } : null;
     },
     ok: (v) => { const o = dekoById(v.id); return !!o && !!ohneDeko(v.id, () => sitzPlatz(o.k, v.x, v.z)); },
@@ -47,14 +50,14 @@ const VORH = {
   },
   sitz: {
     n: 'Bank aufstellen', tage: 1, fertig: 'Jetzt gibt es einen Platz zum Sitzen.',
-    such: () => { if (amHaus() || dekoList().length >= DEKO_MAX || dekoList().some((o) => VSITZ.includes(o.k))) return null; const p = vorhBeste(pzListe((x, z) => sitzPlatz('gelbebank', x, z)), (c) => Math.min(0.8, vorhSonne(c.x, c.z, 0.6)) - 0.02 * Math.hypot(c.x, c.z)); return p ? { x: p.x, z: p.z, g: 'Im Garten gibt es noch keinen Platz zum Sitzen.' } : null; },
+    such: () => { if (amHaus() || dekoList().length >= DEKO_MAX || dekoList().some((o) => VSITZ.includes(o.k))) return null; const p = vorhBeste(vorhListe((x, z) => sitzPlatz('gelbebank', x, z)), (c) => Math.min(0.8, vorhSonne(c.x, c.z, 0.6)) - 0.02 * Math.hypot(c.x, c.z)); return p ? { x: p.x, z: p.z, g: 'Im Garten gibt es noch keinen Platz zum Sitzen.' } : null; },
     ok: (v) => dekoList().length < DEKO_MAX && !!sitzPlatz('gelbebank', v.x, v.z), tu: (v) => { const id = CMD.dekoAdd('gelbebank', v.x, v.z); buildGrid(); return { id }; }, weg: (e) => { if (!dekoById(e.id)) return false; CMD.dekoDel(e.id); buildGrid(); return true; }
   },
   beet: {
     n: 'Neues Beet anlegen', tage: 3, fertig: 'Das neue Beet ist fertig.',
     such: (d) => {
       if (d < 100 || d > 270 || GARD.beds.length >= MAXBEDS || cells.filter((c) => czFree(c, d)).length > 0.1 * cells.length || AREA > 0.22 * GARD.lawn.w * GARD.lawn.d) return null;
-      const s = neuesBeet(), p = vorhBeste(pzListe(vorhBeetFrei(s)), (c) => vorhSonne(c.x, c.z, 0.2) - 0.04 * Math.min(...GARD.beds.map((b) => Math.hypot(b.x - c.x, b.z - c.z))));
+      const s = neuesBeet(), p = vorhBeste(vorhListe(vorhBeetFrei(s)), (c) => vorhSonne(c.x, c.z, 0.2) - 0.04 * Math.min(...GARD.beds.map((b) => Math.hypot(b.x - c.x, b.z - c.z))));
       return p && vorhSonne(p.x, p.z, 0.2) > 0.6 ? { x: p.x, z: p.z, g: 'Alle Beete sind voll, und hier ist noch ein sonniger Platz.' } : null;
     },
     ok: (v) => GARD.beds.length < MAXBEDS && !!vorhBeetFrei(neuesBeet())(v.x, v.z), tu: (v) => { packGarden(); const s = neuesBeet(); s.x = v.x; s.z = v.z; GARD.beds.push(s); applyGarden(false); return { id: s.id }; },
@@ -65,7 +68,7 @@ const VORH = {
     such: (d) => {
       if (d > 70 && d < 310) return null;
       const o = BEDS.filter((b) => beetLeer(b.id, d) && !b.rank && !b.roof).map((b) => ({ b, s: vorhSonne(b.x, b.z, b.hh + 0.1) })).filter((q) => q.s < 0.5).sort((a, b) => a.s - b.s)[0]; if (!o) return null;
-      packGarden(); const p = vorhBeste(pzListe(vorhBeetFrei(o.b.spec)), (c) => vorhSonne(c.x, c.z, 0.3) - 0.03 * Math.hypot(c.x - o.b.x, c.z - o.b.z));
+      packGarden(); const p = vorhBeste(vorhListe(vorhBeetFrei(o.b.spec)), (c) => vorhSonne(c.x, c.z, 0.3) - 0.03 * Math.hypot(c.x - o.b.x, c.z - o.b.z));
       return p && vorhSonne(p.x, p.z, 0.3) > o.s + 0.25 ? { x: p.x, z: p.z, id: o.b.id, g: (o.b.title || 'Beet ' + o.b.id) + ' liegt im Schatten und ist gerade leer.' } : null;
     },
     ok: (v) => { const s = vorhSpec(v.id); return !!s && beetLeer(v.id, today()) && !!vorhBeetFrei(s)(v.x, v.z); },
@@ -76,22 +79,67 @@ const VORH = {
     n: 'Kompost näher ans Beet', tage: 2, fertig: 'Der Kompost liegt jetzt näher an den Beeten.',
     such: (d) => {
       if (WX.tmin[dI(d)] < 0) return null; const weit = (x, z) => GARD.beds.reduce((s, b) => s + Math.hypot(b.x - x, b.z - z), 0) / GARD.beds.length, w0 = weit(GARD.heap.x, GARD.heap.z); if (w0 < 4) return null;
-      const A = pzFuer('heap'), p = vorhBeste(pzListe((x, z) => (kompostFrei(A, x, z) ? { x, z } : null)), (c) => -weit(c.x, c.z)); return p && weit(p.x, p.z) < 0.65 * w0 ? { x: p.x, z: p.z, g: 'Der Weg vom Kompost zu den Beeten ist im Schnitt ' + w0.toFixed(0) + ' Meter lang.' } : null;
+      const A = pzFuer('heap'), p = vorhBeste(vorhListe((x, z) => (kompostFrei(A, x, z) ? { x, z } : null)), (c) => -weit(c.x, c.z)); return p && weit(p.x, p.z) < 0.65 * w0 ? { x: p.x, z: p.z, g: 'Der Weg vom Kompost zu den Beeten ist im Schnitt ' + w0.toFixed(0) + ' Meter lang.' } : null;
     },
     ok: (v) => kompostFrei(pzFuer('heap'), v.x, v.z), tu: (v) => { const r = { ox: GARD.heap.x, oz: GARD.heap.z }; GARD.heap.x = v.x; GARD.heap.z = v.z; applyGarden(false); return r; },
     weg: (e) => { if (!pzFuer('heap').frei(e.ox, e.oz)) return false; GARD.heap.x = e.ox; GARD.heap.z = e.oz; applyGarden(false); return true; }
   }
 };
-const kompostFrei = (A, x, z) => Math.min(LAWN.w / 2 - Math.abs(x - LAWN.x), LAWN.d / 2 - Math.abs(z - LAWN.z)) < 1.4 && !!A.frei(x, z) && !bettNah(x, z, 0.9) && !dekoList().some((o) => Math.hypot(o.x - x, o.z - z) < 1.5);
-// Nächstes Vorhaben: der erste Grund in der Reihenfolge oben (Wasser zuerst, Schönes danach)
-const vorhSuch = (d) => { const V = vorhV(); if (V.now || tagNr(st.year, d) < V.ruhe) return null; packGarden(); buildGrid(); for (const k of Object.keys(VORH)) { if (V.nein[k] === st.year) continue; const p = VORH[k].such(d); if (p) return Object.assign({ k, y: st.year, d, n: 0 }, p); } return null; };
+// Kleines für Vögel und Igel, dann Großes: Teich, Tiere und Land höchstens einmal im Jahr (gross)
+const schneckZahl = () => ACTS.filter((e) => e.t === 'slug' && (e.y || Y0) === st.year).length;
+const vorhTiere = () => (schneckZahl() >= 4 ? ['ente'] : []).concat(GARD.trees.length >= 2 ? ['biene'] : [], nutzAlle().length ? [] : ['huhn']).filter((k) => nutzDef(k) && !nutzWarum(k));
+const VORHTIER = { ente: () => 'Dieses Jahr waren schon ' + schneckZahl() + '-mal Schnecken abzusammeln. Laufenten fressen sie.', biene: () => 'Obstbäume tragen mehr, wenn ein Bienenvolk in der Nähe wohnt.', huhn: () => 'Es gibt noch keine Tiere, und Platz für ein paar Hühner ist da.' };
+const heckOrt = (s) => { const g = hedgeSeg(s), L = GARD.lawn, kl = (v, m, h) => Math.max(m - h + 0.4, Math.min(m + h - 0.4, v)); return { x: kl((g.ax + g.bx) / 2, 0, L.w / 2), z: kl((g.az + g.bz) / 2, -0.2, L.d / 2) }; };
+Object.assign(VORH, {
+  schale: {
+    n: 'Wasserschale aufstellen', tage: 1, fertig: 'Vögel und Igel haben jetzt eine Wasserschale.',
+    such: (d) => { if (GARD.bath || GARD.pond || d < 120 || d > 240) return null; const p = vorhBeste(vorhListe((x, z) => (bettNah(x, z, 0.5) ? null : bathSpotAt(x, z))), (c) => -0.1 * vorhRand(c) + (bettNah(c.x, c.z, 1.5) ? 0.2 : 0)); return p ? { x: p.x, z: p.z, g: 'Vögel und Igel finden im Sommer kein Wasser im Garten.' } : null; },
+    ok: (v) => !GARD.bath && !!bathSpotAt(v.x, v.z), tu: (v) => CMD.bath({ x: v.x, z: v.z }), weg: () => { CMD.bath(null); return true; }
+  },
+  nest: {
+    n: 'Nistkasten aufhängen', tage: 1, fertig: 'Am Baum hängt jetzt ein Nistkasten.',
+    such: (d) => { if (GARD.nest || (d > 95 && d < 250) || !GARD.trees.length) return null; const t = GARD.trees.slice().sort((a, b) => ulOf(b.art, b.ul).H - ulOf(a.art, a.ul).H)[0]; return { x: t.x, z: t.z, g: 'Meisen holen Blattläuse und Raupen, ihnen fehlt nur ein Platz zum Brüten.' }; },
+    ok: () => !GARD.nest && !!GARD.trees.length, tu: () => { GARD.nest = today() <= 105 ? st.year : st.year + 1; resim(); }, weg: () => { delete GARD.nest; resim(); return true; }
+  },
+  teich: {
+    n: 'Kleinen Teich anlegen', tage: 4, gross: true, fertig: 'Der kleine Naturteich ist angelegt.',
+    such: (d) => {
+      if (GARD.pond || d < 80 || d > 290 || !(schneckZahl() >= 3 || gartenJahr() >= 2)) return null;
+      const p = vorhBeste(vorhListe((x, z) => pondSpotAt(x, z, 'klein')), (c) => -Math.abs(vorhSonne(c.x, c.z, 0.1) - 0.7) - 0.25 * vorhRand(c));
+      return p ? { x: p.x, z: p.z, g: schneckZahl() >= 3 ? 'Viele Schnecken dieses Jahr: Frösche und Molche fressen sie.' : 'Für Frösche, Molche und Libellen fehlt noch ein Teich.' } : null;
+    },
+    ok: (v) => !GARD.pond && !!pondSpotAt(v.x, v.z, 'klein'), tu: (v) => CMD.pond({ x: v.x, z: v.z, size: 'klein', kind: 'natur' }), weg: () => { if (nutzVon('ente') && !jpHof()) return false; CMD.pond(null); return true; }
+  },
+  hecke: {
+    n: 'Hecke pflanzen', tage: 3, fertig: 'Die junge Hecke ist gepflanzt.',
+    such: (d) => { if ((GARD.hedges || []).length || (d > 85 && d < 280)) return null; const k = (REG.hedges || ['wild'])[0], s = ['N', 'O', 'W'].find((q) => !(q === 'W' && amHaus()) && !(landDef() && !landFertig() && landDef().seite === q) && !hedgeShadeEst(q, k).n) /* nicht vors Haus, nicht vor den Blick (Süden) und nicht dorthin, wo noch Land dazukommt */; return s ? Object.assign({ id: s, g: 'Im ' + HSIDE[s] + ' ist der Rand frei: Dort nimmt sie den Beeten keine Sonne und gibt Vögeln Schutz.' }, heckOrt(s)) : null; },
+    ok: (v) => !!HSIDE[v.id] && !hedgeOf(v.id), tu: (v) => { CMD.hedge(v.id, (REG.hedges || ['wild'])[0]); hedgeK = ''; }, weg: (e) => { if (!hedgeOf(e.id)) return false; CMD.hedge(e.id, null); hedgeK = ''; return true; }
+  },
+  tier: {
+    n: 'Tiere holen', tage: 1, gross: true, fertig: 'Die Tiere sind beschlossen, der Bau hat begonnen.', nm: (v) => NUTZ[v.id].n + ' holen', fnm: (v) => (GARD.build ? 'Für neue Tiere wird gebaut: ' : 'Neu im Garten: ') + NUTZ[v.id].n + '.',
+    such: (d) => { if (d < 75 || d > 200) return null; for (const k of vorhTiere()) { const [b, t] = NUTZ[k].start, p = vorhBeste(vorhListe((x, z) => nutzPlatz(k, x, z, b, t)), (c) => -0.05 * Math.hypot(c.x - LAWN.w * Math.sign(c.x) / 2, c.z) - (bettNah(c.x, c.z, b / 2 + 0.6) ? 0.2 : 0)); if (p) return { x: p.x, z: p.z, id: k, g: VORHTIER[k]() }; } return null; },
+    ok: (v) => !!nutzDef(v.id) && !nutzWarum(v.id) && !!nutzPlatz(v.id, v.x, v.z, ...NUTZ[v.id].start), tu: (v) => { CMD.stall(Object.assign({ k: v.id }, nutzPlatz(v.id, v.x, v.z, ...NUTZ[v.id].start))); },
+    weg: (e) => { if (nutzBau() && nutzBau().k === e.id) { CMD.buildStop(); buildGrid(); return true; } if (!nutzVon(e.id)) return false; CMD.nutzWeg(e.id); return true; }
+  },
+  land: {
+    n: 'Neues Land urbar machen', tage: 1, fertig: 'Am neuen Land wird gearbeitet.', fest: true,
+    such: (d) => { if (!landOffen() || d < 60 || d > 300) return null; const n = landStand(); if (!n && (GARD.beds.length < 4 || cells.filter((c) => czFree(c, d)).length > 0.1 * cells.length || VORH.beet.such(d))) return null; return Object.assign({ g: n ? 'Das neue Land ist angefangen: ' + n + ' von ' + LANDZAHL + ' Abschnitten sind geschafft.' : 'Alle Beete sind voll, und im Garten ist kein Platz mehr für ein neues.' }, landPlatz()); },
+    ok: () => landOffen() && !GARD.build, tu: () => { CMD.land(); }, weg: () => false
+  }
+});
+const vorhN = (v) => (VORH[v.k].nm ? VORH[v.k].nm(v) : VORH[v.k].n), vorhF = (e) => (VORH[e.k].fnm ? VORH[e.k].fnm(e) : VORH[e.k].fertig);
+const kompostFrei = (A, x, z) => vorhRand({ x, z }) < 1.4 && !!A.frei(x, z) && !bettNah(x, z, 0.9) && !dekoList().some((o) => Math.hypot(o.x - x, o.z - z) < 1.5);
+// Nächstes Vorhaben: jeden Tag eine Art prüfen, der Reihe nach, damit das Suchen nie auffällt
+let vorhNr = -1;
+const vorhSuch = (d) => { const V = vorhV(); if (V.now || V.frage || GARD.build || tagNr(st.year, d) < V.ruhe) return null; packGarden(); buildGrid(); const K = Object.keys(VORH), gross = V.log.some((e) => VORH[e.k].gross && e.y === st.year);
+  vorhNr = (vorhNr + 1) % K.length; const k = K[vorhNr]; if (V.nein[k] === st.year || (gross && VORH[k].gross)) return null; const p = VORH[k].such(d); return p ? Object.assign({ k, y: st.year, d, n: 0 }, p) : null; };
 const vorhPause = (tage) => { vorhV().ruhe = tagNr(st.year, today()) + tage; };
 const vorhStart = (v) => { vorhV().now = v; vorhZeig(); save(); };
 const vorhFertig = () => {
   const V = vorhV(), v = V.now, D = VORH[v.k]; V.now = null; vorhPause(VORHRUHE); buildGrid();
   if (!D.ok(v)) { vorhPause(3); vorhZeig(); save(); return false; } // inzwischen steht dort etwas anderes
-  const e = Object.assign({ k: v.k, x: v.x, z: v.z, id: v.id, y: st.year, d: today() }, D.tu(v) || {}); if (e.id == null) delete e.id;
-  const W = vorhV(); W.log.push(e); W.log = W.log.slice(-VORHLOG); JOUR.push({ t: 'work', y: e.y, d: e.d, b: null, txt: (chrNow().name + ': ' + D.n + '. ' + (v.g || '')).slice(0, 140) });
+  const e = Object.assign({ k: v.k, x: v.x, z: v.z, id: v.id, y: st.year, d: today() }, D.tu(v) || {}); if (e.id == null) delete e.id; if (st.watch) e.u = 1;
+  const W = vorhV(); W.log.push(e); W.log = W.log.slice(-VORHLOG); JOUR.push({ t: 'work', y: e.y, d: e.d, b: null, txt: (chrNow().name + ': ' + vorhN(e) + '. ' + (v.g || '')).slice(0, 140) });
   vorhZeig(); save(); return true;
 };
 CMD.vorhHalt = () => { const V = vorhV(); if (!V.now) return; V.nein[V.now.k] = st.year; V.now = null; vorhPause(VORHRUHE); vorhZeig(); save(); };
@@ -100,30 +148,53 @@ const vorhZurueck = (e) => { const V = vorhV(), i = V.log.findIndex((q) => q ===
 let vorhTag = -1;
 const vorhTick = (d) => {
   const t = tagNr(st.year, d); if (vorhTag === t) return false; vorhTag = t; vorhSchild();
-  const V = vorhV(); if (!V.now) { const v = vorhSuch(d); if (!v) return false; vorhStart(v); vorhHin(v, 'vorh'); return true; }
+  const V = vorhV(); if (V.frage) { if (!VORH[V.frage.k].ok(V.frage)) { V.frage = null; vorhZeig(); } return false; }
+  if (!V.now) { const v = vorhSuch(d); if (!v) return false; if (!st.watch) { vorhFrag(v); return false; } vorhStart(v); vorhHin(v, 'vorh'); return true; }
   if (WX.rain[dI(d)] > 8 || WX.tmax[dI(d)] < 0) { say(sayV('build_wait'), 3000); return false; } // bei Dauerregen und Frost ruht die Arbeit
   const v = V.now; v.n = (v.n || 0) + 1; if (v.n < VORH[v.k].tage) { save(); vorhHin(v, 'build_weiter'); return true; }
   if (vorhFertig()) vorhHin(v, 'build_done'); return true;
 };
-const vorhHin = (v, spruch) => { if (st.lvl !== 'garden') goGarden(); vonSelbst(() => figDo({ x: v.x, z: v.z + vorhMass(v)[1] / 2 + 0.35 }, 'kneel', sayV(spruch), heart)); };
+// Mithilfe: vorschlagen statt anfangen. Der Platz ist schon abgesteckt, damit man sieht, worum es geht
+const vorhFrag = (v) => { vorhV().frage = v; vorhZeig(); save(); renderPanel(); vorhHin(v, 'vorh_frage'); toast(chrNow().name + ' schlägt vor: ' + vorhN(v) + '.', () => { if (st.lvl !== 'garden') goGarden(); sheetOpen(); const b = document.querySelector('.sideTabs [data-st=heute]'); if (b) b.click(); }, 'Ansehen', 8000); };
+CMD.vorhAntwort = (a) => { // 'ja' | 'spaeter' | 'nein'
+  const V = vorhV(), v = V.frage; if (!v) return false; V.frage = null; packGarden(); buildGrid();
+  if (a === 'ja') { if (!VORH[v.k].ok(v)) { vorhPause(3); vorhZeig(); save(); return false; } v.y = st.year; v.d = today(); vorhTag = tagNr(st.year, today()); vorhStart(v); if (isCozy()) vorhHin(v, 'vorh'); return true; }
+  if (a === 'nein') V.nein[v.k] = st.year; vorhPause(a === 'nein' ? 7 : 14); vorhZeig(); save(); return true;
+};
+const vorhHin = (v, spruch) => { if (st.lvl !== 'garden') { if (!st.watch) return; goGarden(); } /* in Mithilfe niemanden aus einem Beet holen */ vonSelbst(() => figDo({ x: v.x, z: v.z + vorhMass(v)[1] / 2 + 0.35 }, 'kneel', sayV(spruch), heart)); };
 // ---- Pflöcke und Schnur am Platz ----
 const vorhG = new THREE.Group(); scene.add(vorhG);
-const vorhMass = (v) => { const s = v.k === 'beetUm' && vorhSpec(v.id); return s ? [s.nx * CELL, s.nz * CELL] : v.k === 'beet' ? [1.8, 0.9] : v.k === 'wasser' || v.k === 'tonne500' ? [0.8, 0.8] : [1.2, 1]; };
+const vorhMass = (v) => { const s = v.k === 'beetUm' && vorhSpec(v.id); return s ? [s.nx * CELL, s.nz * CELL] : v.k === 'beet' ? [1.8, 0.9] : v.k === 'teich' ? POND.klein : v.k === 'tier' ? NUTZ[v.id].start : v.k === 'schale' || v.k === 'nest' ? [0.6, 0.6] : v.k === 'hecke' ? [1.4, 0.5] : v.k === 'wasser' || v.k === 'tonne500' ? [0.8, 0.8] : [1.2, 1]; };
 const vorhZeig = () => {
   vorhSchild();
-  vorhG.children.slice().forEach((m) => { vorhG.remove(m); m.geometry.dispose(); m.material.dispose(); }); const v = GARD.vorh && GARD.vorh.now; if (!v || !st.watch) return;
+  vorhG.children.slice().forEach((m) => { vorhG.remove(m); m.geometry.dispose(); m.material.dispose(); }); const v = GARD.vorh && (GARD.vorh.now || GARD.vorh.frage); if (!v || !(st.watch || st.hilf)) return;
   const [w, t] = vorhMass(v), y = terraceY(v.x, v.z), box = (a, b, c, m, x, h, z) => { const o = new THREE.Mesh(new THREE.BoxGeometry(a, b, c), lam(m)); o.position.set(x, y + h, z); o.castShadow = true; vorhG.add(o); };
   [-1, 1].forEach((a) => { [-1, 1].forEach((b) => box(0.05, 0.34, 0.05, TOPF.holz, v.x + a * w / 2, 0.17, v.z + b * t / 2)); box(w, 0.022, 0.022, TOPF.creme, v.x, 0.27, v.z + a * t / 2); box(0.022, 0.022, t, TOPF.creme, v.x + a * w / 2, 0.27, v.z); });
 };
 // ---- Anzeige: beim Zuschauen ein Schild über dem Garten (die Leiste ist dann weg), sonst die letzte Änderung als Karte unter „Heute“ ----
 const vorhNeu = (tage) => { const V = GARD.vorh, e = V && V.log[V.log.length - 1]; return e && tagNr(st.year, st.day) - tagNr(e.y, e.d) < tage ? e : null; };
-const vorhKarte = () => { const e = !st.watch && vorhNeu(60); return e ? '<h3>Umgestellt</h3><div class="czCards"><div class="czCard"><p>' + esc(VORH[e.k].fertig) + '<small>' + esc(chrNow().name) + ', ' + fmt(e.d) + '</small></p><button class="czGo leise" data-act="vorhWeg">Zurück</button></div></div>' : ''; };
+const vorhKarte = () => {
+  if (st.watch) return ''; const V = GARD.vorh || {}, q = st.hilf && V.frage, v = V.now, e = vorhNeu(60);
+  const k = (t, g, b) => '<div class="czCard vorhK"><p>' + esc(t) + (g ? '<small>' + esc(g) + '</small>' : '') + '</p><div>' + b.map(([a, n, l]) => '<button class="vkB' + (l ? '' : ' ja') + '" data-act="' + a + '">' + n + '</button>').join('') + '</div></div>';
+  const h = (q ? k(vorhN(q) + '?', q.g, [['vorhJa', 'Ja'], ['vorhSpaeter', 'Später', 1], ['vorhNein', 'Nein', 1]]) : '')
+    + (v ? k(vorhN(v), st.hilf ? v.g : 'Ruht. In Mithilfe oder Zuschauen geht es weiter.', [['vorhHalt', 'Anhalten', 1]]) : '') + (e ? k(vorhF(e), chrNow().name + ', ' + fmt(e.d), VORH[e.k].fest ? [] : [['vorhWeg', 'Zurück', 1]]) : '');
+  return h ? '<h3>' + (q ? 'Vorschlag' : 'Vorhaben') + '</h3><div class="czCards">' + h + '</div>' : '';
+};
+// Bericht, wenn man vom Zuschauen in eine andere Stufe wechselt
+const vorhBericht = () => {
+  const L = GARD.vorh ? GARD.vorh.log.filter((e) => e.u) : []; if (!L.length) return; L.forEach((e) => { delete e.u; }); save();
+  karte('<div class="kicker">Während du zugeschaut hast</div><h2 id="awayT">Das hat sich geändert</h2>' + L.map((e, i) => '<div class="czCard vorhK"><p>' + esc(vorhF(e)) + '<small>' + fmt(e.d) + '</small></p>' + (VORH[e.k].fest ? '' : '<div><button class="vkB" data-vz="' + i + '">Zurück</button></div>') + '</div>').join(''),
+    (el) => el.querySelectorAll('[data-vz]').forEach((b) => { b.onclick = () => { if (vorhZurueck(L[+b.dataset.vz])) { b.closest('.czCard').remove(); renderPanel(); } }; }));
+};
 const vorhEl = $('#vorhPill'); let vorhBild = '';
 const vorhSchild = () => {
   const v = st.watch && isCozy() && GARD.vorh && GARD.vorh.now, e = !v && st.watch && isCozy() && vorhNeu(10), D = v ? VORH[v.k] : e && VORH[e.k];
-  const h = !D ? '' : '<p><b>' + esc(v ? D.n : D.fertig) + '</b>' + (v ? '<small>' + esc(v.g || '') + '</small>' : '') + '</p><button data-act="' + (v ? 'vorhHalt">Anhalten' : 'vorhWeg">Zurück') + '</button>';
+  const h = !D ? '' : '<p><b>' + esc(v ? vorhN(v) : vorhF(e)) + '</b>' + (v ? '<small>' + esc(v.g || '') + '</small>' : '') + '</p>' + (!v && D.fest ? '' : '<button data-act="' + (v ? 'vorhHalt">Anhalten' : 'vorhWeg">Zurück') + '</button>');
   if (h === vorhBild) return; vorhBild = h; vorhEl.hidden = !h; vorhEl.innerHTML = h; const b = vorhEl.querySelector('button'); if (b) b.onclick = () => ACT[b.dataset.act]();
 };
 ACT.vorhHalt = () => { CMD.vorhHalt(); toast('Angehalten. Dieses Jahr fängt ' + chrNow().name + ' damit nicht mehr an.'); renderPanel(); };
+ACT.vorhJa = () => { if (!CMD.vorhAntwort('ja')) toast('Das geht gerade nicht mehr: Am Platz steht inzwischen etwas anderes.'); renderPanel(); };
+ACT.vorhSpaeter = () => { CMD.vorhAntwort('spaeter'); toast('Gut, ' + chrNow().name + ' fragt in zwei Wochen noch einmal nach.'); renderPanel(); };
+ACT.vorhNein = () => { CMD.vorhAntwort('nein'); toast('Gut, dieses Jahr nicht.'); renderPanel(); };
 ACT.vorhWeg = () => { const L = vorhV().log; if (L.length && vorhZurueck(L[L.length - 1])) toast('Zurückgenommen.'); vorhSchild(); renderPanel(); };
 vorhZeig();

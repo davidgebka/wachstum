@@ -1,6 +1,7 @@
-// Vorhaben (Etappe M): Beim Zuschauen baut und stellt die Figur selbst um. Gerechnet, ohne Browser.
+// Vorhaben (Etappe M): Beim Zuschauen baut und stellt die Figur selbst um. Gerechnet, nur die Karte im Browser.
 const { test, expect } = require('@playwright/test');
 const { rechner } = require('./rechnen');
+const { open, stufe } = require('./helpers');
 
 test('Vorhaben: Bank aus dem Schatten, neues Beet, zweiter Speicher: fertig nach den Arbeitstagen, zurück am alten Platz, dieses Jahr nicht noch einmal', async () => {
   const page = rechner();
@@ -43,4 +44,38 @@ test('Vorhaben: ein neues Beet liegt nur auf freiem Boden, stört kein anderes u
     window.__api.cmd('plant', window.__neu, '.', 'now'); o.leer = V.zurueck(); o.ende = G().beds.length - n; return o;
   });
   expect(r).toEqual({ start: true, mehr: 1, ueber: false, voll: false, leer: true, ende: 0 });
+});
+
+test('Mithilfe: Vorschlag wartet auf eine Antwort; Ja baut, Später fragt wieder, Nein gilt für dieses Jahr; Teich, Nistkasten, Tiere und Schale lassen sich zurücknehmen', async () => {
+  const page = rechner();
+  const r = await page.evaluate(() => {
+    const V = window.__api.vorh(), st = window.__st, G = () => V.garten(), o = {}, C = (a) => window.__api.cmd('vorhAntwort', a);
+    const tage = (n) => { for (let i = 0; i < n && V.stand().now; i++) { st.day += 1; V.tick(); } return !V.stand().now; };
+    st.hilf = true; st.day = 150; o.frage = V.frag('schale'); st.day = 155; V.tick(); o.wartet = !!V.stand().frage && !V.stand().now && !G().bath;
+    C('spaeter'); o.spaeter = !V.stand().frage && V.stand().nein.schale == null; V.frag('schale'); C('nein'); o.nein = V.stand().nein.schale === st.year && !G().bath;
+    V.frag('schale'); C('ja'); o.ja = tage(20) && !!G().bath && V.zurueck() && !G().bath;
+    st.year += 1; st.day = 100; o.teich = V.start('teich') && tage(25) && !!G().pond && V.zurueck() && !G().pond;
+    st.day = 20; o.nest = V.start('nest') && tage(20) && !!G().nest && V.zurueck() && !G().nest;
+    o.tier = (st.day = 100, V.start('tier')) && tage(20) && G().build.k === 'stall' && V.zurueck() && !G().build;
+    return o;
+  });
+  expect(r).toEqual({ frage: true, wartet: true, spaeter: true, nein: true, ja: true, teich: true, nest: true, tier: true });
+});
+
+test('Vorschlag als Karte: ein Tipp auf den Text antwortet nicht, „Ja“ baut; nach dem Zuschauen kommt der Bericht', async ({ page }) => {
+  const errors = await open(page);
+  await stufe(page, 'hilf'); await page.evaluate(() => { window.__st.day = 150; window.__api.vorh().frag('schale'); window.__api.tx((o) => o.refresh(true, false, true)); });
+  const da = () => page.evaluate(() => { const V = window.__api.vorh().stand(); return [!!V.frage, !!V.now]; });
+  await page.locator('.vorhK p').first().click(); expect(await da()).toEqual([true, false]);
+  await page.click('[data-act=vorhJa]'); expect(await da()).toEqual([false, true]);
+  await stufe(page, 'watch'); await page.evaluate(() => { const V = window.__api.vorh(); for (let i = 0; i < 20 && V.stand().now; i++) { window.__st.day += 1; V.tick(); } });
+  await stufe(page, 'cozy'); await expect(page.locator('#away')).toContainText('Wasserschale'); await page.click('#away [data-vz]');
+  expect(await page.evaluate(() => !window.__api.vorh().garten().bath)).toBe(true); expect(errors).toEqual([]);
+});
+
+test('Vorhaben überstehen Speichern und Laden; kaputte Angaben fallen weg', async () => {
+  const page = rechner();
+  await page.evaluate(() => { const V = window.__api.vorh(); window.__st.day = 150; V.frag('schale'); V.stand().log.push({ k: 'quatsch', x: 0, z: 0 }, { k: 'teich', x: 1, z: 1, y: 2026, d: 90, u: 1 }); window.__api.save(); });
+  const s = await page.neuLaden(() => {}).evaluate(() => { const V = window.__api.vorh().stand(); return [V.frage.k, V.log.map((e) => e.k + e.u)]; });
+  expect(s).toEqual(['schale', ['teich1']]);
 });

@@ -106,7 +106,7 @@ const watchSaat = (d) => {
   }
   return null;
 };
-// Mithilfe (Instandhaltung): sie gießt, düngt und pflegt, sobald man ein paar Sekunden nichts tut. Säen, ernten, schneiden und bauen bleiben bei dir.
+// Mithilfe (Instandhaltung): sie gießt, düngt und pflegt, sobald man ein paar Sekunden nichts tut. Säen, ernten und schneiden bleiben bei dir. Zum Bauen und Umstellen macht sie Vorschläge (91c-vorhaben.js).
 const HILFT = /^(nrunde|nhusch|nraum|nmilben|nfutter|nschwarm|nfuehr|nweide|nschur|nrinde|nlock|nkaese|nlaub|nkokon|weed|water|comp|leaf|slug|fleece|tie|spray|turn|braun|kwasser|poop|cover|empty|mend|feed|T:(waterT|fleeceT|band|fall|rake|mumien|leim))(:|$)/;
 let hilfT = 0, tippT = 0; const hTried = new Set(); let hTag = -1;
 ['pointerdown', 'keydown', 'wheel'].forEach((n) => addEventListener(n, () => { tippT = performance.now(); }, { capture: true, passive: true }));
@@ -114,7 +114,7 @@ const hilfTick = (t) => {
   if (!isCozy() || !st.hilf || st.watch || st.speed === 0 || dlg.open || tourI >= 0 || st.tut != null || czSkip || czPick || toolArm || objAt || t < hilfT || t < tippT + 6000) return;
   if (FIG.path.length || FIG.act || FIG.queue || FIG.mow) return;
   hilfT = t + 4000; const d = today(); if (d !== hTag) { hTag = d; hTried.clear(); }
-  const tk = czTasksAll(d).find((x) => HILFT.test(x.act || '') && !hTried.has(x.key)); if (!tk) return;
+  const tk = czTasksAll(d).find((x) => HILFT.test(x.act || '') && !hTried.has(x.key)); if (!tk) { if (vorhTick(d)) renderPanel(); return; }
   hTried.add(tk.key); vonSelbst(() => czRun(tk)); renderPanel();
 };
 const navBtns = () => {
@@ -128,6 +128,7 @@ $('#zentr').onclick = () => { folgeAn(); if (st.lvl !== 'garden') goGarden(); fo
 if ($('#czEve')) $('#czEve').onclick = () => { if (typeof eveSet === 'function') eveSet(!eveOn); };
 const watchSet = (on) => {
   st.watch = on; if (on) { st.follow = true; st.hilf = false; if (karteEl.open && karteEl.querySelector('[data-w]')) { karteZu(); st.wAsk = 0; } /* wer gießt, fragt das Spiel erst wieder, wenn man selbst gärtnert */ } folgeP = false; folgeBild(); navBtns(); updModeSeg(); vorhZeig(); save();
+  if (st.watch && GARD.vorh && GARD.vorh.frage) { const V = GARD.vorh; V.now = V.now || V.frage; V.frage = null; vorhZeig(); }
   if (st.watch) { if (st.lvl !== 'garden') goGarden(); followZoom(); if (st.speed === 0) setSpeed(0.05); say(sayV('th_watch'), 2600); watchT = performance.now() + 2600; toast('Zuschauen: ' + chrNow().name + ' kümmert sich allein um den Garten, sät, baut und stellt um. Oben rechts auf „Gärtnern“ oder „Planen“ tippen, um selbst weiterzumachen.'); }
 };
 $('#czSnd').onclick = (e) => { e.stopPropagation(); const p = $('#czSndPop'), open = p.hidden; p.hidden = !open; $('#czSnd').setAttribute('aria-expanded', open); navBtns(); };

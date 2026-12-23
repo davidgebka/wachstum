@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.44",
-    "generatedAt": "2026-12-23T08:09:38.622Z",
+    "version": "0.45",
+    "generatedAt": "2026-12-23T08:42:18.184Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -2993,6 +2993,11 @@
           "ここ、もっと良くなるよ。",
           "ここから始めようかな。"
         ],
+        "vorh_frage": [
+          "ひとつ提案していい？",
+          "これ、どう思う？",
+          "ここに何か作れそうだよ。"
+        ],
         "build_weiter": [
           "続きをやろう。",
           "あと少しだね。",
@@ -5790,6 +5795,11 @@
           "Mi è venuta un'idea.",
           "Qui si può fare di meglio.",
           "Comincio da qui."
+        ],
+        "vorh_frage": [
+          "Posso proporre una cosa?",
+          "Che ne dici?",
+          "Qui ci starebbe qualcosa di nuovo."
         ],
         "build_weiter": [
           "Avanti così.",
@@ -13246,6 +13256,7 @@
       "build_go",
       "build_wait",
       "vorh",
+      "vorh_frage",
       "build_weiter",
       "build_done",
       "pet",
@@ -13887,6 +13898,11 @@
         "Das geht noch schöner.",
         "Hier fange ich mal an."
       ],
+      "vorh_frage": [
+        "Darf ich was vorschlagen?",
+        "Was hältst du davon?",
+        "Hier wäre Platz für was Neues."
+      ],
       "build_weiter": [
         "Weiter geht’s hier.",
         "Ein Stück fehlt noch.",
@@ -14433,7 +14449,7 @@
           "id": "say",
           "label": "SAYS (Basis)",
           "status": "ok",
-          "detail": "116/116 (Quelle: 64-sprueche.js)"
+          "detail": "117/117 (Quelle: 64-sprueche.js)"
         }
       ]
     },
@@ -14561,7 +14577,7 @@
           "id": "say",
           "label": "SAYS 100%",
           "status": "ok",
-          "detail": "116/116"
+          "detail": "117/117"
         }
       ]
     },
@@ -14689,7 +14705,7 @@
           "id": "say",
           "label": "SAYS 100%",
           "status": "ok",
-          "detail": "116/116"
+          "detail": "117/117"
         }
       ]
     }
