@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "0.60",
-    "generatedAt": "2026-12-23T22:18:09.252Z",
+    "generatedAt": "2026-12-23T22:31:48.159Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -2309,10 +2309,10 @@
       "start": {
         "w": [
           12,
-          13.4
+          13.5
         ],
         "d": [
-          10.4,
+          10.5,
           11
         ],
         "beete": [
