@@ -108,7 +108,7 @@ const renderTree = (t, d) => {
   const r = TSIM[t.id], sp = OBST[t.art], v = sortOf(t.art, t.v), ul = ulOf(t.art, t.ul), G = groupsAt(t, d), geo = treeGeoAt(t, d);
   if (tGrp >= G.length || G[tGrp].L <= 0.03) tGrp = G.findIndex((g) => g.L > 0.03);
   let h = '<div class="kicker">' + sp.baum + ' · ' + t.s.age + ' Jahre · Unterlage ' + esc(ul.n) + '</div><h2>' + esc(treeName(t)) + '</h2>';
-  h += '<p class="tstage">' + esc(treeStage(t, d)) + '</p>';
+  h += '<p class="tstage">' + esc(treeStage(t, d)) + '</p><div class="btnrow"><button class="btn ghost" data-act="treeMove" data-id="' + t.id + '">Umsetzen</button></div>';
   if (!r) return h;
   const hk = r.grp.reduce((a, q) => a + q.kg * cl01((d - q.hw[0]) / Math.max(1, q.hw[1] - q.hw[0])), 0);
   h += '<div class="grid4"><div class="m"><span>Ernte ' + jahrT(st.year) + (isFut(d) || d < Math.max(...r.grp.map((q) => q.hw[1])) ? ' (erwartet)' : '') + '</span><b>' + kg(r.kg) + ' kg</b></div>'
@@ -252,7 +252,7 @@ const scabNote = (t, d, geht) => {
 ACT.czResist = (el) => { pArt = el.dataset.art; pV = el.dataset.v; pUl = ''; treeChoose(); };
 const czTree = (t, d) => {
   const r = TSIM[t.id], m = treeMood(t, d), q = Math.floor(d), sp = OBST[t.art];
-  let h = czHead(d) + '<div class="czBack"><button class="btn ghost" data-act="garden">‹ Garten</button><b>' + esc(treeName(t)) + '</b></div>';
+  let h = czHead(d) + '<div class="czBack"><button class="btn ghost" data-act="garden">‹ Garten</button><b>' + esc(treeName(t)) + '</b><button class="btn ghost" data-act="treeMove" data-id="' + t.id + '">Umsetzen</button></div>';
   const stars = r ? starsN(r.capKg > 0 ? Math.min(1, r.kg / (0.7 * r.capKg)) : 0) : -1;
   h += '<div class="czPlant">' + moodSVG(m.k, 54) + '<div><b>' + esc(treeShort(t)) + '</b><span class="czMood" style="color:' + MOODS[m.k][1] + '">' + MOODS[m.k][0] + '</span>' + (t.s.age + 1 >= ulOf(t.art, t.ul).ff ? starSVG(stars) : '') + '<span class="czSt">' + esc(treeStage(t, d)) + '</span>' + (st.lupe ? '<small>' + esc(m.why) + (r ? ' · Ernte ' + kg(r.kg) + ' kg' : '') + '</small>' : '') + '</div></div>';
   // Pflege: dieselben Prüfungen wie im Planungsmodus, nur was heute geht

@@ -90,9 +90,10 @@ const sanGard = () => {
   g.name = g.name != null ? cleanTxt(g.name, 40) : (typeof REG !== 'undefined' && REG.gardenName ? REG.gardenName : undefined);
   g.loc = typeof g.loc === 'string' && /^[a-z]{2,12}$/.test(g.loc) ? g.loc : REG.loc0 || 'ulm';
   g.lawn = { w: fin(g.lawn && g.lawn.w, 3, LANDW, d.lawn.w), d: fin(g.lawn && g.lawn.d, 3, LANDD, d.lawn.d) }; // größer als landMax() und LAWNMAX nur nach einer Erweiterung
-  const kit0 = g.shed && g.shed.kit;
+  const kit0 = g.shed && g.shed.kit, rot0 = g.shed && g.shed.rot;
   ['shed', 'heap'].forEach((k) => { const o = g[k] || d[k]; g[k] = { x: fin(o.x, -16, 16, d[k].x), z: fin(o.z, -16, 16, d[k].z) }; });
   if (kit0) g.shed.kit = sanKit(kit0);
+  if ([90, 180, 270].includes(rot0)) g.shed.rot = rot0;
   { const u = sanUps(g.ups); if (Object.keys(u).length) g.ups = u; else delete g.ups; g.build = sanBuild(g.build); if (!g.build) delete g.build; } if (g.hose !== 'tonne' || !(g.ups && g.ups.hahn)) delete g.hose;
   if (g.heap2 && typeof g.heap2 === 'object') { const h2 = d.heap2 || d.heap || { x: 0, z: 0 }; g.heap2 = { x: fin(g.heap2.x, -12, 12, h2.x), z: fin(g.heap2.z, -12, 12, h2.z) }; } else delete g.heap2; // zweite Kompostkiste
   sanTrees(g);

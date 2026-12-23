@@ -70,14 +70,14 @@ const hedgeHit = (HS, px, py, pz, ex, ey, ez) => {
   return false;
 };
 // Der Schuppen wirft auch Schatten: im Lichtmodell als vier Wände in Traufhöhe plus halbe Dachhöhe (Maße wie im Bild)
-const shedWalls = (px, pz) => { const s = GARD.shed; if (!s) return hausWand();
+const shedWalls = (px, pz, rot) => { const s = GARD.shed; if (!s) return hausWand();
   const H = hausWand(); if (amHaus()) return H; // die Veranda ist offen, Schatten wirft das Haus dahinter
-  const S = shedDim(), cx = px != null ? px : s.x, cz = pz != null ? pz : s.z, x0 = cx - S.w / 2, x1 = cx + S.w / 2, z0 = cz - S.d / 2, z1 = cz + S.d / 2, h = S.h + 0.45; return [[x0, z0, x1, z0, h], [x0, z1, x1, z1, h], [x0, z0, x0, z1, h], [x1, z0, x1, z1, h]].concat(H); };
+  const S = shedDim(), { x0, x1, z0, z1 } = shedRect(-S.w / 2, S.w / 2, -S.d / 2, S.d / 2, px != null ? px : s.x, pz != null ? pz : s.z, rot), h = S.h + 0.45; return [[x0, z0, x1, z0, h], [x0, z1, x1, z1, h], [x0, z0, x0, z1, h], [x1, z0, x1, z1, h]].concat(H); };
 const shadeAt = (y, d) => hedgeAt(y, d).concat(shedWalls());
 // Igel: überwintert im Laubhaufen oder im Laub unter einer Wildhecke, die mindestens ein Jahr steht und 1 m hoch ist (Laub am Boden)
 const hogHedge = () => (GARD.hedges || []).find((H) => H.k === 'tot') || (GARD.hedges || []).find((H) => H.k === 'wild' && st.year > H.y && hedgeH(H, st.year, 180) >= 1) || null;
 const hogHome = () => { if (GARD.pile) return { k: 'pile', x: GARD.heap.x + 0.75, z: GARD.heap.z + 0.05, t: 'im Laubhaufen' }; const H = hogHedge(); if (!H) return null; const g = hedgeSeg(H.s), L = GARD.lawn, mx = (g.ax + g.bx) / 2, mz = (g.az + g.bz) / 2; return { k: 'hedge', x: mx + (g.dir === 'z' ? (mx < 0 ? 0.75 : -0.75) : 0), z: mz + (g.dir === 'x' ? (mz < -0.2 ? 0.75 : -0.75) : 0), t: H.k === 'tot' ? 'unter der Totholzhecke' : 'unter der Wildhecke' }; };
-const hedgeSig = () => (GARD.shed ? 'S' + GARD.shed.x + ',' + GARD.shed.z + shedDim().w + '|' : '') + (GARD.hedges || []).map((H) => H.s + H.k + ':' + LDAYS.map((d) => (hedgeH(H, st.year, d) * (hedgeLeaf(H, d) > 0.4 ? 1 : 0)).toFixed(1)).join(',')).join(';');
+const hedgeSig = () => (GARD.shed ? 'S' + GARD.shed.x + ',' + GARD.shed.z + shedDim().w + (GARD.shed.rot ? 'r' + GARD.shed.rot : '') + '|' : '') + (GARD.hedges || []).map((H) => H.s + H.k + ':' + LDAYS.map((d) => (hedgeH(H, st.year, d) * (hedgeLeaf(H, d) > 0.4 ? 1 : 0)).toFixed(1)).join(',')).join(';');
 // Vögel: Hecken bieten Nistplätze, Beeren im Herbst ziehen Drosseln, Stare, Gimpel und Grasmücken an
 const HEDGEBIRD = ['moench', 'gimpel', 'gruenfink', 'rotk', 'buchfink', 'stieglitz'], BERRYBIRD = REG.birds.filter((b) => hasRole(b, 'beere')).map((b) => b.k);
 const hedgeBirds = (k, d) => {

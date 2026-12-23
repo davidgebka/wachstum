@@ -16,7 +16,7 @@ const PUP_KAT = (() => {
     uni: 'uni', streifen: 'Streifen', karo: 'Karo',
     hose: 'Hose', latz: 'Latzhose', shorts: 'Shorts', rock: 'Rock',
     stiefel: 'Stiefel', sandale: 'Sandalen', gummi: 'Gummistiefel',
-    keins: 'keins', sommersprossen: 'Sprossen', brille: 'Brille', halstuch: 'Halstuch', guertel: 'Werkzeuggürtel',
+    keins: 'keins', sommersprossen: 'Sprossen', brille: 'Brille', halstuch: 'Halstuch', guertel: 'Gürtel', oberlippe: 'Oberlippe', kinn: 'Kinn', wangen: 'Wangen', ohne: 'ohne', badeanzug: 'Badeanzug', bade: 'Badehose',
   };
   return {
     labels,
@@ -37,7 +37,7 @@ const PUP_KAT = (() => {
       kapuze: { n: 'Kapuze', full: true, origin: 'Regenwetter' },
       sugegasa: { n: 'Sugegasa', full: true, origin: '東北 (Tōhoku)', unlock: 'hat:sugegasa' },
     }),
-    top: mk({ tee: { n: 'Shirt' }, hemd: { n: 'Hemd' }, pulli: { n: 'Pullover', long: true }, jacke: { n: 'Hemdjacke', long: true }, regen: { n: 'Regenjacke', long: true, coat: true }, winter: { n: 'Wintermantel', long: true, coat: true } }),
+    top: mk({ tee: { n: 'Shirt' }, hemd: { n: 'Hemd' }, pulli: { n: 'Pullover', long: true }, jacke: { n: 'Hemdjacke', long: true }, regen: { n: 'Regenjacke', long: true, coat: true }, winter: { n: 'Wintermantel', long: true, coat: true }, ohne: { n: 'ohne', haut: true }, badeanzug: { n: 'Badeanzug', haut: true } }), // haut: Arme ohne Ärmel
     // Zweite Schicht über dem Oberteil (Etappe F4b, R2-1.1), vorn offen gezeichnet (drawUeber). long: Ärmel, saum: Länge unter dem Hosenbund,
     // band: Kante am Verschluss, taschen: Anzahl, leicht: bleibt auch bei Hitze an. unlock: Stück einer Region (REG.frei), anderswo später frei (12c-frei.js)
     over: mk({ keins: { n: 'keins' }, weste: { n: 'Weste', saum: 3, taschen: 2, knoepfe: true, leicht: true }, strick: { n: 'Strickjacke', long: true, saum: 5, band: 'dunkel', knoepfe: true, bund: true },
@@ -46,9 +46,9 @@ const PUP_KAT = (() => {
       hanten: { n: 'Hanten', long: true, saum: 12, band: 'breit', weit: true, unlock: 'over:hanten' } }),
     face: mk({ normal: { n: 'schlicht' }, wach: { n: 'wach' }, sanft: { n: 'sanft' }, markant: { n: 'markant' }, reif: { n: 'Lachfalten' }, voll: { n: 'voll' } }),
     pattern: mk({ uni: { n: 'uni' }, streifen: { n: 'Streifen' }, karo: { n: 'Karo' } }),
-    bottom: mk({ hose: { n: 'Hose' }, latz: { n: 'Latzhose' }, shorts: { n: 'Shorts', bare: true }, rock: { n: 'Rock', bare: true } }),
+    bottom: mk({ hose: { n: 'Hose' }, latz: { n: 'Latzhose' }, shorts: { n: 'Shorts', bare: true }, rock: { n: 'Rock', bare: true }, bade: { n: 'Badehose', bare: true } }),
     boots: mk({ stiefel: { n: 'Stiefel' }, sandale: { n: 'Sandalen' }, gummi: { n: 'Gummistiefel' } }),
-    extra: mk({ keins: { n: 'keins' }, sommersprossen: { n: 'Sprossen' }, halstuch: { n: 'Halstuch' }, seidentuch: { n: 'Seidentuch', unlock: 'extra:seidentuch' }, guertel: { n: 'Werkzeuggürtel' } }),
+    extra: mk({ keins: { n: 'keins' }, sommersprossen: { n: 'Sprossen' }, halstuch: { n: 'Halstuch' }, seidentuch: { n: 'Seidentuch', unlock: 'extra:seidentuch' }, guertel: { n: 'Gürtel' } }),
     label: (k) => labels[k] || k,
     // Aktive Optionen einer Kategorie für eine Region (offen erweiterbar über REG.chr[k])
     forRegion(cat, reg) {

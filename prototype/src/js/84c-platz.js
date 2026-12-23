@@ -42,9 +42,14 @@ const pzZeichne = (liste, rect) => {
 const pzStart = () => { const tp = treePlace, A = tp && pzArt(tp); tp.liste = A ? pzListe(A.frei) : null; if (A) pzZeichne(tp.liste, A.rect); if (tp.gen && tp.gen.start) tp.pick = tp.gen.start(tp.liste); else if (!tp.pick && tp.liste) tp.pick = pzVorschlag(tp.liste, A); };
 // Vorschlag: ein Platz ohne Schatten auf Beete, nah an der Gartenmitte, aber mit etwas Luft zum Rand des Erlaubten. Danach reicht ein Tipp auf den Knopf.
 const pzVorschlag = (L, A) => {
-  if (!L.length) return null; const R = L.map((p) => ({ p, w: Math.hypot(p.x, p.z - LAWN.z) + (p.shade && p.shade.length ? 100 : 0) - Math.min(3, L.filter((q) => Math.abs(q.x - p.x) < 0.3 && Math.abs(q.z - p.z) < 0.3).length * 0.33) })).sort((a, b) => a.w - b.w), W = treePlace.gen && treePlace.gen.wert;
+  if (!L.length) return null; const aufWeg = (p) => { const [x0, x1, z0, z1] = A.rect(p); return [[p.x, p.z], [x0, z0], [x1, z0], [x0, z1], [x1, z1]].some(([x, z]) => onPath(x, z)); }, R = L.map((p) => ({ p, w: Math.hypot(p.x, p.z - LAWN.z) + (p.shade && p.shade.length ? 100 : 0) + (aufWeg(p) ? 20 : 0) - Math.min(3, L.filter((q) => Math.abs(q.x - p.x) < 0.3 && Math.abs(q.z - p.z) < 0.3).length * 0.33) })).sort((a, b) => a.w - b.w), W = treePlace.gen && treePlace.gen.wert;
   const m = (W ? R.filter((q, i) => i % Math.ceil(R.length / 24) === 0).map((q) => ({ p: q.p, w: q.w + W(q.p) })).sort((a, b) => a.w - b.w) : R)[0].p; // teure Wertung nur für eine Auswahl
   return (treePlace.gen ? treePlace.gen.spotAt : A.frei)(m.x, m.z) || m;
+};
+// Vor dem Hinstellen drehen (gen.dreh): Die Schattierung gilt danach für den gedrehten Grundriss, die Vorschau bleibt möglichst liegen
+const pzDreh = () => {
+  const tp = treePlace, g = tp && tp.gen; if (!g || !g.dreh) return; const p = tp.pick, A = pzArt(tp); let n = 0; do { g.dreh(); tp.liste = pzListe(A.frei); } while (!tp.liste.length && ++n < 4); /* Richtungen ohne Platz überspringen */ pzZeichne(tp.liste, A.rect);
+  tp.pick = p && tp.liste.length ? pzNahe(p.x, p.z) || tp.liste.reduce((a, q) => (Math.hypot(q.x - p.x, q.z - p.z) < Math.hypot(a.x - p.x, a.z - p.z) ? q : a)) : pzVorschlag(tp.liste, A); tpBuild(); tpBar();
 };
 // Platz am Punkt oder der nächste erlaubte daneben: Wer in die grüne Fläche tippt, bekommt immer einen Platz
 const pzNahe = (x, z, halt) => { // halt: beim Verschieben bleibt die Größe, notfalls bleibt es liegen

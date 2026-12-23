@@ -31,7 +31,7 @@ const seatSpot = (k, dk, s, t) => {
 };
 // Pausenplätze: x, z = wo die Figur sitzt; tx, tz, ty = wo Tasse und Brotzeit stehen; roof = unter dem Dach; shade = im Schatten
 const RASTSPOT = {
-  werkbank: () => (GARD.ups && GARD.ups.bench ? amHaus() ? (([x, z], [tx, tz]) => ({ k: 'werkbank', x, z, tx, tz, ty: 0.92 + bodenY(), roof: 1, shade: 1 }))(shedW(SHED.w / 2 - 1.05, 0.3), shedW(...werkbankLok())) : { k: 'werkbank', x: SHED.x - SHED.w / 2 - 1.1, z: SHED.z + 0.04, tx: SHED.x - SHED.w / 2 - WERKB.x, tz: SHED.z, ty: 0.92, roof: 1, shade: 1 } : null),
+  werkbank: () => (GARD.ups && GARD.ups.bench ? amHaus() ? (([x, z], [tx, tz]) => ({ k: 'werkbank', x, z, tx, tz, ty: 0.92 + bodenY(), roof: 1, shade: 1 }))(shedW(SHED.w / 2 - 1.05, 0.3), shedW(...werkbankLok())) : (([x, z], [tx, tz]) => ({ k: 'werkbank', x, z, tx, tz, ty: 0.92, roof: 1, shade: 1 }))(shedW(-SHED.w / 2 - 1.1, 0.04), shedW(-SHED.w / 2 - WERKB.x, 0)) : null),
   schwelle: () => { if (amHaus()) { const [x, z] = shedW(0.9, 0.3), [tx, tz] = shedW(1.4, 0.35); return { k: 'schwelle', x, z, tx, tz, ty: bodenY(), roof: 1, shade: 1 }; } const [x, z] = rastShed(-0.18 * SHED.w, SHED.d / 2 + 0.4), [tx, tz] = rastShed(-0.18 * SHED.w + 0.5, SHED.d / 2 + 0.45); return { k: 'schwelle', x, z, tx, tz, ty: 0, roof: +GIBT.huette, shade: +GIBT.huette }; },
   rasenrand: () => ({ k: 'rasenrand', x: LAWN.x + LAWN.w * 0.12, z: LAWN.z + LAWN.d / 2 - 0.45, tx: LAWN.x + LAWN.w * 0.12 + 0.32, tz: LAWN.z + LAWN.d / 2 - 0.4, ty: 0, roof: 0, shade: 0 }),
   mauer: () => (edgeSeiten('trockenmauer').some((s) => s === 'S' || s === 'W') ? { k: 'mauer', x: LAWN.x - LAWN.w / 2 + 0.6, z: LAWN.z + LAWN.d / 2 - 0.5, tx: LAWN.x - LAWN.w / 2 + 0.9, tz: LAWN.z + LAWN.d / 2 - 0.45, ty: 0, roof: 0, shade: 0 } : null),

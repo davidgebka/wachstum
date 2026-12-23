@@ -151,7 +151,13 @@ const schuppenAnsHaus = () => { const s = GARD.shed, L = GARD.lawn, len = shedDi
 // Punkt aus dem Koordinatensystem des Schuppens (x nach rechts, z zur Tür) in den Garten
 const shedW = (lx, lz) => { const a = (GARD.shed.rot || 0) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return [GARD.shed.x + lx * c + lz * s, GARD.shed.z - lx * s + lz * c]; };
 // halbe Grundfläche in Gartenrichtung, gedreht vertauscht
-const shedHalb = (k) => { const S = shedDim(k); return GARD.shed.rot === 90 ? [S.d / 2, S.w / 2] : [S.w / 2, S.d / 2]; };
+// Rechteck um die Hütte in ihren eigenen Richtungen (links, rechts, hinten, vorn; vorn ist die Tür) als Fläche im Garten
+const shedRect = (l, r, h, v, x, z, rot) => {
+  const n = ((rot == null ? GARD.shed.rot || 0 : rot) / 90 % 4 + 4) % 4, dreh = (a, b) => (n === 0 ? [a, b] : n === 1 ? [b, -a] : n === 2 ? [-a, -b] : [-b, a]), [ax, az] = dreh(l, h), [bx, bz] = dreh(r, v);
+  return { x0: x + Math.min(ax, bx), x1: x + Math.max(ax, bx), z0: z + Math.min(az, bz), z1: z + Math.max(az, bz) };
+};
+const TUERNACH = { 0: 'Süden', 90: 'Osten', 180: 'Norden', 270: 'Westen' };
+const shedHalb = (k) => { const S = shedDim(k); return GARD.shed.rot % 180 ? [S.d / 2, S.w / 2] : [S.w / 2, S.d / 2]; };
 // Orte am Schuppen, örtlich: Platz vor Tür oder Schrank, Werkbank, Bodenhöhe
 const shedVorn = () => { const S = shedDim(), [x, z] = amHaus() ? shedW(-S.w / 2 + 0.45, 0.35) : shedW(-0.18 * S.w, S.d / 2 + 0.6); return { x, z }; };
 const rostLok = (n) => { const S = shedDim(); return [S.w * 0.24 + n * 0.86, S.d / 2 + 0.75]; }; // Platz des n-ten Trockenrosts vor der Hütte

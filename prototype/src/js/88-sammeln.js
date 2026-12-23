@@ -18,6 +18,11 @@ const dlgHead = (root) => {
 const dlgZu = () => { const f = dlgClose; dlgClose = null; if (f) f(); };
 const modal = (html, bind, onClose) => { if (!dlg.open) dlgZu(); dlg.classList.remove('wide'); $('#dlgIn').innerHTML = html; dlgHead($('#dlgIn')); sperrZeile($('#dlgIn')); dlgClose = onClose || null; if (bind) bind($('#dlgIn')); if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; $('#dlgIn').scrollTop = 0; };
 dlg.addEventListener('click', (e) => { if (e.target === dlg || (e.target.closest && e.target.closest('[data-x="close"]'))) dlg.close(); });
+// Geht es weiter unten weiter? Dann blendet der untere Rand aus und ein Pfeil zeigt hin (.mehr in shell.html)
+[[dlg, $('#dlgIn')], [$('#away'), $('#awayIn')], [$('#seedSheet'), $('#seedSheet')]].forEach(([wo, el]) => {
+  let q = 0; const zeig = () => { q = 0; wo.classList.toggle('mehr', el.scrollHeight - el.scrollTop - el.clientHeight > 14); }, bald = () => { if (!q) q = requestAnimationFrame(zeig); };
+  el.addEventListener('scroll', bald, { passive: true }); new ResizeObserver(bald).observe(el); new MutationObserver(bald).observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'open'] });
+});
 // Karte: meldet sich von selbst, steht neben dem Garten und sperrt nichts (docs/stil/meldungen.md).
 // ms: schließt sich nach dieser Zeit allein, außer jemand liest gerade darin (Maus darüber, angetippt oder mit Tab angesteuert)
 const karteEl = $('#away'); let karteClose = null, karteT = 0;

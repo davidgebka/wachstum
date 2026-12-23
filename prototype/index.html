@@ -217,7 +217,7 @@ body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
 .czPantry.big{margin:4px 0}
 .czQ li[data-ziel]{cursor:pointer}.czQ li[data-ziel]>div{flex:1}.czQ li[data-ziel]::after{content:"";width:7px;height:7px;margin:0 4px;flex:none;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}.czQ li[data-ziel]:has([aria-expanded=true])::after{transform:rotate(-135deg)}.czQ .zielB{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}.czQ .zielWie{margin:6px 0 0;font-size:var(--s-neben);font-weight:600;line-height:1.4}.czQ .btn{margin-top:8px}
 .czQ b{display:block;font-size:var(--s-text)}.czQ span{font-size:var(--s-neben);color:var(--mute);font-weight:600}
-.czBack{display:flex;align-items:center;gap:10px}.czBack .btn{height:38px;padding:0 12px}.czBack b{font-size:var(--s-gross)}
+.czBack{display:flex;align-items:center;gap:10px}.czBack .btn{height:38px;padding:0 12px}.czBack b{font-size:var(--s-gross);flex:1;min-width:0}
 .czPlant{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:var(--e-fenster);padding:12px}
 .czPlant b{display:block;font-size:var(--s-titel);line-height:1.1}.czMood{font-weight:800;font-size:var(--s-text);margin-right:8px}
 .czSt{display:block;font-size:var(--s-neben);color:var(--mute);font-weight:600}
@@ -246,9 +246,9 @@ body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
 .czGrid{display:grid;gap:4px}
 .czCell{aspect-ratio:1;border-radius:var(--e-knopf);border:2px solid transparent;background:color-mix(in srgb,var(--c) 22%,var(--soft));display:grid;place-items:center;padding:0}
 .czCell.on{border-color:var(--wahl)}
-.chrEd{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:16px;align-items:start}
+.chrEd{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:16px;align-items:start}.chrStage{position:sticky;top:8px;z-index:1}
 .chrStage{background:var(--soft);border-radius:var(--e-fenster);padding:8px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:8px}
-#chrPrev{width:200px;height:240px}
+@media (max-width:600px){.chrStage{position:static}}#chrPrev{width:200px;height:240px}
 #shedPrev{width:250px;height:220px;max-width:100%}
 .upRow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;background:var(--soft);border-radius:var(--e-karte);padding:8px 10px;margin:6px 0}
 .upRow span{display:block;font-size:.82em;opacity:.75;margin-top:2px}.upRow small{font-size:.75em;color:var(--ok);font-weight:600}
@@ -431,7 +431,7 @@ table.cmp td+td,table.cmp th+th{text-align:right;font-variant-numeric:tabular-nu
 #tourNext{background:var(--haupt)!important;color:var(--on-haupt);border-color:var(--haupt)!important}
 #brushBar{position:absolute;left:50%;top:auto;bottom:24px;transform:translateX(-50%);background:var(--panel);color:var(--ink);border:1.5px solid var(--frame);border-radius:var(--e-rund);padding:4px 4px 4px 16px;display:none;align-items:center;gap:10px;font-weight:800;font-size:var(--s-text);z-index:4;white-space:nowrap;max-width:calc(100% - 24px);box-shadow:var(--sch-2)}
 #placeT small{display:block;font-weight:600;font-size:var(--s-neben);opacity:.75}#brushBar span,#placeBar span{overflow:hidden;text-overflow:ellipsis}@media (max-width:820px) and (max-aspect-ratio:5/4){#placeBar{flex-wrap:wrap;justify-content:center;gap:10px 8px;padding:12px 16px 14px}#placeBar button{height:44px;border-radius:var(--e-rund);padding:0 20px}#placeBar #placeT{white-space:normal;line-height:1.3;font-size:var(--s-gross);flex:1 0 100%;text-align:center}}
-#placeBar{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:var(--panel);color:var(--ink);border:1.5px solid var(--frame);border-radius:var(--e-rund);padding:4px 4px 4px 16px;display:none;align-items:center;gap:10px;font-weight:800;font-size:var(--s-text);z-index:5;white-space:nowrap;max-width:calc(100% - 24px);box-shadow:var(--sch-2)}#placeBar button{height:40px;border-radius:var(--e-rund);border:1.5px solid var(--frame);background:var(--bg);color:var(--ink);font-weight:800;padding:0 14px;flex:none}#placeBar #placeGo{background:var(--haupt);color:var(--on-haupt)}#placeBar button[hidden]{display:none}body.cozy #placeBar{bottom:92px}.czTreeAdd{margin-top:8px;width:100%}
+#placeBar{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:var(--panel);color:var(--ink);border:1.5px solid var(--frame);border-radius:var(--e-rund);padding:4px 4px 4px 16px;display:none;align-items:center;gap:10px;font-weight:800;font-size:var(--s-text);z-index:5;white-space:nowrap;max-width:calc(100% - 24px);box-shadow:var(--sch-2)}#placeBar button{height:40px;border-radius:var(--e-rund);border:1.5px solid var(--frame);background:var(--bg);color:var(--ink);font-weight:800;padding:0 14px;flex:none}#placeBar #placeGo{background:var(--haupt);color:var(--on-haupt)}#placeBar button[hidden]{display:none}body.platzwahl #czTools,body.platzwahl #schnell{display:none}body.platzwahl #placeBar{bottom:24px}@media (min-width:821px){body.platzwahl #toast{bottom:104px}}.czTreeAdd{margin-top:8px;width:100%}
 #brushBar button{height:40px;border-radius:var(--e-rund);border:1.5px solid var(--frame);background:var(--bg);color:var(--ink);font-weight:800;padding:0 14px;flex:none}
 body.cozy #brushBar{bottom:92px}
 #seedSheet{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:min(660px,calc(100% - 24px));max-height:min(56%,430px);overflow:auto;z-index:6;background:var(--panel);border:2px solid var(--frame);border-radius:var(--e-karte);box-shadow:var(--sch-3);padding:4px 14px 14px;overscroll-behavior:contain}#seedSheet[hidden]{display:none}#seedSheet .pks{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.ssHead{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;background:var(--panel);z-index:1;padding-top:8px}.ssHead h3{margin:4px 0 8px}.ssHead h3 small{display:block;font-size:var(--s-klein);font-weight:600;color:var(--mute);text-transform:none;letter-spacing:0}.ssX{width:36px;height:36px;border-radius:var(--e-rund);border:1.5px solid var(--frame);background:var(--panel);font-size:var(--s-titel);font-weight:600;flex:none}body.sheetOn #czTools,body.sheetOn #czKorb,body.sheetOn #czVogel{visibility:hidden}
@@ -458,7 +458,7 @@ body.watch #czTools,body.watch #czKorb,body.watch #czVogel,body.watch #pausePill
  .modeSeg button{height:36px;font-size:var(--s-klein);padding:0 2px}.sideTabs button{height:40px}
  .czGo,.czBig,.czBack .btn,.btn,.czWhy{min-height:44px}
  aside:not([data-tab=zeit]) #secTime{display:none!important}aside[data-tab=zeit] #secPlant{display:none!important}aside[data-tab=zeit] #secTime{flex:1;overflow:auto}
- .czHead,body.cozy.imBeet .top #title,body.cozy.imBeet .top .sub,body.cozy.imBeet:not(.guiding) .czBack .btn{display:none}
+ .czHead,body.cozy.imBeet .top #title,body.cozy.imBeet .top .sub,body.cozy.imBeet:not(.guiding) .czBack [data-act=garden]{display:none}
  #coach{max-width:340px}#dlg .in{max-height:calc(100vh - 40px)}aside>#away .in{max-height:52vh}aside>#away h2{font-size:var(--s-gross)}
  .top,body.cozy .top{right:218px}body.watch .top{right:calc(var(--pw) + 218px)}.grDat,.dP{display:none}.dZ{display:block}#cubeBox{display:none}
  /* Ansichten stehen hinter dem Auge; sichtbar bleibt nur, was eingeschaltet ist */
@@ -573,7 +573,10 @@ body.watch #czTools,body.watch #czKorb,body.watch #czVogel,body.watch #pausePill
 .dekoPlaced{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 #tipp{position:fixed;inset:auto;margin:0;max-width:min(270px,calc(100vw - 16px));background:var(--tg);color:var(--ink);border:1.5px solid var(--frame);border-radius:var(--e-knopf);padding:6px 10px;font-size:var(--s-neben);font-weight:600;line-height:1.35;pointer-events:none;box-shadow:var(--sch-1)}#tipp.fest{background:var(--panel);color:var(--ink);border:1.5px solid var(--frame);font-weight:600;font-size:var(--s-neben);padding:10px 12px;box-shadow:var(--sch-2)}
 #schnell{display:none}body.cozy #schnell{display:flex;position:absolute;left:12px;bottom:76px;gap:8px;z-index:2}#schnell button{width:54px;height:54px;border-radius:var(--e-karte);border:1.5px solid var(--frame);background:var(--panel);display:grid;place-items:center;padding:0;box-shadow:var(--sch-1)}#schnell svg{width:34px;height:34px}body.watch #schnell{display:none!important}
-#zentr{position:absolute;left:50%;bottom:84px;transform:translateX(-50%);z-index:4;height:44px;border-radius:var(--e-rund);border:1.5px solid var(--frame);background:var(--panel);color:var(--ink);font-weight:800;font-size:var(--s-neben);padding:0 16px 0 12px;display:flex;align-items:center;gap:7px;box-shadow:var(--sch-1)}#zentr[hidden]{display:none}body.sheetOn #zentr,body.sheetOn #schnell{display:none!important}
+#dlg.mehr::after,#away.mehr::after,#seedSheet.mehr::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46px;pointer-events:none;z-index:3;background:linear-gradient(transparent,var(--panel) 78%)}
+#dlg.mehr::before,#away.mehr::before,#seedSheet.mehr::before{content:"";position:absolute;left:50%;bottom:13px;width:11px;height:11px;margin-left:-6px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);pointer-events:none;z-index:4}
+#seedSheet.mehr::after{position:sticky;display:block;bottom:-14px;margin:-46px -14px 0}#seedSheet.mehr::before{content:none}
+#zentr{position:absolute;right:16px;bottom:16px;z-index:4;height:44px;border-radius:var(--e-rund);border:1.5px solid var(--frame);background:var(--panel);color:var(--ink);font-weight:800;font-size:var(--s-neben);padding:0 16px 0 12px;display:flex;align-items:center;gap:7px;box-shadow:var(--sch-1)}#zentr[hidden]{display:none}body.sheetOn #zentr,body.sheetOn #schnell{display:none!important}
 @media (max-width:820px) and (max-aspect-ratio:5/4){body.cozy #schnell{bottom:88px}#schnell button{width:48px;height:48px}#schnell svg{width:30px;height:30px}}
 @media (max-width:420px){.asHead{gap:5px}}
 .czCard{position:relative}.czCard:has(.czGo){cursor:pointer}.czCard .czGo{background:none;border:0;box-shadow:none;color:var(--ink);padding:0 2px 0 6px;display:flex;align-items:center;gap:5px;flex-direction:row-reverse}.czCard .czGo.pickb{background:none;color:var(--haupt-text)}.czCard .czGo::before{content:"›";font-size:var(--s-kopf);line-height:1}.czCard .czGo.leise{font-size:0}.czCard .czGo::after{content:"";position:absolute;inset:0;border-radius:var(--e-karte)}.czCard .czGo:focus-visible{outline:0}.czCard .czGo:focus-visible::after{outline:3px solid var(--fokus)}.czCard:has(.czGo:not(.gesperrt)):hover{background:var(--soft)}.czCard button:not(.czGo){position:relative;z-index:1}
@@ -659,7 +662,7 @@ body.watch #czNav2{right:calc(var(--pw) + 12px)}
 .sysSliders{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:4px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media (max-width:820px) and (max-aspect-ratio:5/4){
- body.cozy.imBeet .sideTabs,body.cozy.imBeet:not(.guiding) .czBack .btn,body.cozy.imBeet .top #title,body.cozy.imBeet .top .sub{display:none}
+ body.cozy.imBeet .sideTabs,body.cozy.imBeet:not(.guiding) .czBack [data-act=garden],body.cozy.imBeet .top #title,body.cozy.imBeet .top .sub{display:none}
  body.cozy.imBeet #schnell{display:none}body.cozy.imBeet .czBack{margin:0}body.cozy.imBeet .czBack b{font-size:var(--s-gross)}
  /* Stufenleiste: immer ganz unten, in jeder Stufe und auch bei zugeklappter Leiste */
  #app{grid-template-rows:minmax(0,1fr) auto auto}
@@ -793,7 +796,7 @@ input[type=range]{accent-color:var(--ok)}
 <div id="seedSheet" hidden role="dialog" aria-label="Samentüten"></div>
 <div id="vorhPill" role="status" hidden></div>
 <button id="pausePill" hidden aria-label="Die Zeit steht. Weiter spielen"><span>Pausiert</span> <b>Weiter ▶</b></button>
-<div id="placeBar" class="bar2"><span id="placeT"></span><button id="placeGo" hidden>Hier pflanzen</button><button id="placeOff">Abbrechen</button></div>
+<div id="placeBar" class="bar2"><span id="placeT"></span><button id="placeDreh" hidden>Drehen</button><button id="placeGo" hidden>Hier pflanzen</button><button id="placeOff">Abbrechen</button></div>
 <div id="brushBar"><span id="brushT"></span><button id="brushRow">Ganze Reihe</button><button id="brushAll">Alle freien</button><button id="brushOff">Fertig</button></div>
 <div id="nogl">Dieser Browser zeigt kein WebGL. Der Prototyp braucht es für die 3D-Ansicht.</div>
 </main>
@@ -2553,7 +2556,7 @@ const PUP_KAT = (() => {
     uni: 'uni', streifen: 'Streifen', karo: 'Karo',
     hose: 'Hose', latz: 'Latzhose', shorts: 'Shorts', rock: 'Rock',
     stiefel: 'Stiefel', sandale: 'Sandalen', gummi: 'Gummistiefel',
-    keins: 'keins', sommersprossen: 'Sprossen', brille: 'Brille', halstuch: 'Halstuch', guertel: 'Werkzeuggürtel',
+    keins: 'keins', sommersprossen: 'Sprossen', brille: 'Brille', halstuch: 'Halstuch', guertel: 'Gürtel', oberlippe: 'Oberlippe', kinn: 'Kinn', wangen: 'Wangen', ohne: 'ohne', badeanzug: 'Badeanzug', bade: 'Badehose',
   };
   return {
     labels,
@@ -2574,7 +2577,7 @@ const PUP_KAT = (() => {
       kapuze: { n: 'Kapuze', full: true, origin: 'Regenwetter' },
       sugegasa: { n: 'Sugegasa', full: true, origin: '東北 (Tōhoku)', unlock: 'hat:sugegasa' },
     }),
-    top: mk({ tee: { n: 'Shirt' }, hemd: { n: 'Hemd' }, pulli: { n: 'Pullover', long: true }, jacke: { n: 'Hemdjacke', long: true }, regen: { n: 'Regenjacke', long: true, coat: true }, winter: { n: 'Wintermantel', long: true, coat: true } }),
+    top: mk({ tee: { n: 'Shirt' }, hemd: { n: 'Hemd' }, pulli: { n: 'Pullover', long: true }, jacke: { n: 'Hemdjacke', long: true }, regen: { n: 'Regenjacke', long: true, coat: true }, winter: { n: 'Wintermantel', long: true, coat: true }, ohne: { n: 'ohne', haut: true }, badeanzug: { n: 'Badeanzug', haut: true } }), // haut: Arme ohne Ärmel
     // Zweite Schicht über dem Oberteil (Etappe F4b, R2-1.1), vorn offen gezeichnet (drawUeber). long: Ärmel, saum: Länge unter dem Hosenbund,
     // band: Kante am Verschluss, taschen: Anzahl, leicht: bleibt auch bei Hitze an. unlock: Stück einer Region (REG.frei), anderswo später frei (12c-frei.js)
     over: mk({ keins: { n: 'keins' }, weste: { n: 'Weste', saum: 3, taschen: 2, knoepfe: true, leicht: true }, strick: { n: 'Strickjacke', long: true, saum: 5, band: 'dunkel', knoepfe: true, bund: true },
@@ -2583,9 +2586,9 @@ const PUP_KAT = (() => {
       hanten: { n: 'Hanten', long: true, saum: 12, band: 'breit', weit: true, unlock: 'over:hanten' } }),
     face: mk({ normal: { n: 'schlicht' }, wach: { n: 'wach' }, sanft: { n: 'sanft' }, markant: { n: 'markant' }, reif: { n: 'Lachfalten' }, voll: { n: 'voll' } }),
     pattern: mk({ uni: { n: 'uni' }, streifen: { n: 'Streifen' }, karo: { n: 'Karo' } }),
-    bottom: mk({ hose: { n: 'Hose' }, latz: { n: 'Latzhose' }, shorts: { n: 'Shorts', bare: true }, rock: { n: 'Rock', bare: true } }),
+    bottom: mk({ hose: { n: 'Hose' }, latz: { n: 'Latzhose' }, shorts: { n: 'Shorts', bare: true }, rock: { n: 'Rock', bare: true }, bade: { n: 'Badehose', bare: true } }),
     boots: mk({ stiefel: { n: 'Stiefel' }, sandale: { n: 'Sandalen' }, gummi: { n: 'Gummistiefel' } }),
-    extra: mk({ keins: { n: 'keins' }, sommersprossen: { n: 'Sprossen' }, halstuch: { n: 'Halstuch' }, seidentuch: { n: 'Seidentuch', unlock: 'extra:seidentuch' }, guertel: { n: 'Werkzeuggürtel' } }),
+    extra: mk({ keins: { n: 'keins' }, sommersprossen: { n: 'Sprossen' }, halstuch: { n: 'Halstuch' }, seidentuch: { n: 'Seidentuch', unlock: 'extra:seidentuch' }, guertel: { n: 'Gürtel' } }),
     label: (k) => labels[k] || k,
     // Aktive Optionen einer Kategorie für eine Region (offen erweiterbar über REG.chr[k])
     forRegion(cat, reg) {
@@ -2639,11 +2642,11 @@ const NATIV_PUP = (() => {
     const skin = pickIdx(CHR.skin, ch.skin, TOPF.stroh);
     const hair = typeof ch.hair === 'number' ? (CHR.hair[ch.hair] || 'glatze') : (ch.hair || 'glatze');
     const hairCol = pickIdx(CHR.hairC, ch.hairC, TOPF.holz);
-    const beard = ch.beard || 'keiner';
+    const beard = bartTeile(ch.beard);
     const glasses = ch.glasses && ch.glasses !== 'keine' ? ch.glasses : (ch.extra === 'brille' ? 'rund' : 'keine');
-    const freckles = ch.extra === 'sommersprossen' || !!ch.freckles;
-    const belt = ch.extra === 'guertel' || !!ch.belt;
-    const neckScarf = ch.extra === 'halstuch' ? P.terracotta : ch.extra === 'seidentuch' ? FT.kirschbluete : '';
+    const xs = extraListe(ch.extra), freckles = ch.extra === 'sommersprossen' || !!ch.freckles;
+    const belt = xs.includes('guertel') || !!ch.belt;
+    const neckScarf = xs.includes('halstuch') ? P.terracotta : xs.includes('seidentuch') ? FT.kirschbluete : '';
     const pattern = ch.pattern || 'uni';
     let bottom = ch.pants || 'latz';
     let bottomCol = pickIdx(CHR.pantsC, ch.pantsC, P.green);
@@ -2665,7 +2668,9 @@ const NATIV_PUP = (() => {
 
     // zweite Schicht: nicht unter Regenjacke und Wintermantel; bei Hitze bleiben nur leichte Stücke an
     const ueb = PUP_KAT.over.get(ch.over), mitUeb = ueb && ch.over !== 'keins' && top !== 'regen' && top !== 'winter' && !(w === 'heiss' && !ueb.leicht);
-    const over = mitUeb ? ch.over : 'keins', overCol = pickIdx(CHR.overC, ch.overC, topCol), aLong = !!((PUP_KAT.top.get(top) || {}).long || (mitUeb && ueb.long)), aCol = mitUeb && ueb.long ? overCol : topCol;
+    const over = mitUeb ? ch.over : 'keins', overCol = pickIdx(CHR.overC, ch.overC, topCol), aLong = !!((PUP_KAT.top.get(top) || {}).long || (mitUeb && ueb.long)), aCol = mitUeb && ueb.long ? overCol : (PUP_KAT.top.get(top) || {}).haut ? skin : topCol;
+    if (top === 'ohne') topCol = skin;
+    const bade = bottom === 'bade'; if (bade) bottom = 'shorts'; // Badehose: Schnitt der Shorts mit Bund und Streifen
     if (top === 'regen' && rg.schnitt === 'anzug') { bottom = 'hose'; bottomCol = dk(topCol, 0.08); }
 
     let angle = (ex && ex.angle) || (back ? 'b' : (ex && ex.side ? 's' : 'f'));
@@ -2678,7 +2683,7 @@ const NATIV_PUP = (() => {
     const bob = pose === 'walk' ? (f % 2 ? -2.2 : 0.8) : (pose === 'idle' && f % 2 ? -1.0 : 0);
     const kneel = pose === 'kneel' ? 24 : (pose === 'sit' ? (ex && ex.boden ? 58 : 22) : 0);
     const scrape = pose === 'scrape' ? [0, 1, 0.3, -0.8][f % 4] : 0; // ein Fuß scharrt vor und zurück
-    return { P, angle, scrape, expr, skin, hair, hairCol, beard, glasses, freckles, belt, neckScarf, hat, top, topCol, over, overCol, aLong, aCol, face: ch.face || 'normal', schnitt: rg.schnitt || 'knebel', pattern, bottom, bottomCol, boots, bootCol, stride: wk, armSwing: wk * 0.42, bob, kneel, pose, f, hold: (ex && ex.hold) || '', tool: (ex && ex.tool) || '', rast: (ex && ex.rast) || '' };
+    return { P, angle, scrape, expr, skin, hair, hairCol, beard, glasses, freckles, belt, neckScarf, hat, top, topCol, over, overCol, aLong, aCol, face: ch.face || 'normal', schnitt: rg.schnitt || 'knebel', pattern, bottom, bade, bottomCol, boots, bootCol, stride: wk, armSwing: wk * 0.42, bob, kneel, pose, f, hold: (ex && ex.hold) || '', tool: (ex && ex.tool) || '', rast: (ex && ex.rast) || '' };
   };
 
   const drawBezList = (g, list, roleMap, opts) => {
@@ -3045,40 +3050,48 @@ const NATIV_PUP = (() => {
 
   // Bärte passgenau auf den Papierpuppen-Kopf (f, q, s)
   const drawBeard = (g, c, F) => {
-    if (!F || c.beard === 'keiner') return;
-    const [mx, my] = F.mouth, mw = F.mw, col = c.hairCol, colD = dk(col, 0.22);
+    if (!F || !c.beard.length) return;
+    const [mx, my] = F.mouth, mw = F.mw, col = c.hairCol, colD = dk(col, 0.22), hat = (t) => c.beard.includes(t), voll = hat('kinn') && hat('wangen');
     if (c.angle === 's') {
-      if (c.beard === 'stoppel') {
+      if (hat('stoppel')) {
         g.fillStyle = col; g.globalAlpha = 0.26;
         for (let x = 109; x <= 118; x += 3.5) for (let y = my - 2; y <= my + 4; y += 3.2) { g.beginPath(); g.arc(x, y, 0.9, 0, Math.PI * 2); g.fill(); }
         g.globalAlpha = 1;
-      } else if (c.beard === 'vollbart') {
+      }
+      if (voll) {
         g.fillStyle = colD; g.beginPath(); g.moveTo(104, my - 4); g.quadraticCurveTo(116, my - 4, 120, my - 2);
         g.bezierCurveTo(122, my + 10, 114, my + 18, 104, my + 18); g.bezierCurveTo(96, my + 18, 95, my + 8, 100, my - 1); g.closePath(); g.fill();
-        g.fillStyle = col; g.beginPath(); g.ellipse(116, my - 2, 5.5, 2.8, 0.2, 0, Math.PI * 2); g.fill();
+        if (hat('oberlippe')) { g.fillStyle = col; g.beginPath(); g.ellipse(116, my - 2, 5.5, 2.8, 0.2, 0, Math.PI * 2); g.fill(); }
       } else {
-        if (c.beard === 'spitzbart') { g.fillStyle = colD; g.beginPath(); g.ellipse(115, my + 7, 4.5, 5.2, 0.2, 0, Math.PI * 2); g.fill(); }
-        g.fillStyle = col; g.beginPath(); g.ellipse(116, my - 2.5, 5.5, 2.6, 0.2, 0, Math.PI * 2); g.fill();
+        if (hat('wangen')) { g.fillStyle = colD; g.beginPath(); g.moveTo(104, my - 5); g.bezierCurveTo(109, my + 2, 109, my + 11, 105, my + 16); g.bezierCurveTo(96, my + 17, 95, my + 8, 99, my - 2); g.closePath(); g.fill(); }
+        if (hat('kinn')) { g.fillStyle = colD; g.beginPath(); g.ellipse(115, my + 7, 4.5, 5.2, 0.2, 0, Math.PI * 2); g.fill(); }
+        if (hat('oberlippe')) { g.fillStyle = col; g.beginPath(); g.ellipse(116, my - 2.5, 5.5, 2.6, 0.2, 0, Math.PI * 2); g.fill(); }
       }
       return;
     }
-    if (c.beard === 'stoppel') {
+    if (hat('stoppel')) {
       g.fillStyle = col; g.globalAlpha = 0.26;
       for (let i = -3; i <= 3; i++) for (let j = 0; j < 2; j++) {
         g.beginPath(); g.arc(mx + i * 4.2 * mw + (j ? 1.5 : 0), my + 2.5 + j * 3.5 - Math.abs(i) * 0.7, 0.95, 0, Math.PI * 2); g.fill();
       }
       g.globalAlpha = 1;
-    } else {
-      if (c.beard === 'vollbart') {
+    }
+    if (voll || hat('kinn') || hat('oberlippe') || hat('wangen')) {
+      if (voll) {
         g.fillStyle = colD; g.beginPath(); g.moveTo(mx - 19 * mw, my - 7);
         g.bezierCurveTo(mx - 22 * mw, my + 10, mx - 12 * mw, my + 19, mx, my + 20);
         g.bezierCurveTo(mx + 12 * mw, my + 19, mx + 22 * mw, my + 10, mx + 19 * mw, my - 7);
         g.quadraticCurveTo(mx + 12 * mw, my + 1, mx, my); g.quadraticCurveTo(mx - 12 * mw, my + 1, mx - 19 * mw, my - 7); g.closePath(); g.fill();
         g.fillStyle = col; g.beginPath(); g.ellipse(mx, my + 8, 10 * mw, 7, 0, 0, Math.PI * 2); g.fill();
       }
-      if (c.beard === 'spitzbart') {
+      else if (hat('wangen')) [-1, 1].forEach((s) => {
+        g.fillStyle = colD; g.beginPath(); g.moveTo(mx + s * 19 * mw, my - 7); g.bezierCurveTo(mx + s * 22 * mw, my + 4, mx + s * 18 * mw, my + 13, mx + s * 10 * mw, my + 16.5);
+        g.quadraticCurveTo(mx + s * 9 * mw, my + 8, mx + s * 13 * mw, my + 1); g.quadraticCurveTo(mx + s * 16 * mw, my - 1, mx + s * 19 * mw, my - 7); g.closePath(); g.fill();
+      });
+      if (hat('kinn') && !voll) {
         g.fillStyle = colD; g.beginPath(); g.moveTo(mx - 6.5 * mw, my + 3); g.quadraticCurveTo(mx, my + 14, mx + 6.5 * mw, my + 3); g.closePath(); g.fill();
       }
+      if (!hat('oberlippe')) return;
       g.fillStyle = col; g.beginPath();
       g.moveTo(mx, my - 3.6); g.bezierCurveTo(mx - 4 * mw, my - 5.5, mx - 11 * mw, my - 3.5, mx - 11.5 * mw, my + 1.2);
       g.quadraticCurveTo(mx - 6 * mw, my + 0.6, mx, my - 1.2);
@@ -3198,10 +3211,15 @@ const NATIV_PUP = (() => {
     const long = c.aLong;
     const seg = (x0, y0, x1, y1, w, col) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); };
     seg(sx, sy, ex, ey, 12, long ? dk(c.aCol, 0.18) : c.skin); seg(ex, ey, hx + 4, hy2 + 1, 10, long ? dk(c.aCol, 0.18) : c.skin);
-    if (!long) seg(sx, sy, sx + (ex - sx) * 0.4, sy + (ey - sy) * 0.4, 14.5, c.topCol); // kurzer Ärmel
+    if (!long) seg(sx, sy, sx + (ex - sx) * 0.4, sy + (ey - sy) * 0.4, 14.5, c.aCol); // kurzer Ärmel
     rastHand(g, hx, hy2, c.rast, f, c.skin); // Tasse und Essen: dieselbe Zeichnung wie bei der Pixel-Figur (64-figur.js)
   };
 
+  // Badeanzug: Schultern frei, zwei Träger (von der Seite einer) und ein runder Ausschnitt; gezeichnet auf den Oberkörper
+  const traeger = (g, c, cx, ty, dx) => {
+    const w = dx ? 23 : 13; g.fillStyle = c.skin; g.beginPath(); g.moveTo(cx - w + (dx ? 6 : 2), ty - 0.5); g.lineTo(cx + w - (dx ? 6 : 2), ty - 0.5); g.quadraticCurveTo(cx + w + 1, ty + 3, cx + w + 1, ty + 15); g.quadraticCurveTo(cx, ty + 19, cx - w - 1, ty + 15); g.quadraticCurveTo(cx - w - 1, ty + 3, cx - w + (dx ? 6 : 2), ty - 0.5); g.closePath(); g.fill();
+    g.fillStyle = c.topCol; (dx ? [-dx, dx] : [0]).forEach((x) => g.fillRect(cx + x - 2.6, ty - 0.5, 5.2, 19));
+  };
   // Bein im Sitzen: Hüfte -> Knie -> Knöchel. Hosenbein, Shorts (bis kurz vors Knie) und Rock (deckt nur den Schenkel) unterscheiden sich im Stoff.
   const sitzBein = (g, c, hx, hy, kx, ky, ax, fy, far, dir) => {
     const kurz = c.bottom === 'shorts' || c.bottom === 'rock', stoff = far ? dk(c.bottomCol, 0.25) : c.bottomCol, haut = far ? dk(c.skin, 0.15) : c.skin;
@@ -3379,7 +3397,7 @@ const NATIV_PUP = (() => {
       if (c.pose === 'sit') { g.fillStyle = c.bottomCol; rrect(g, cx - 16, by - 2, 30, 20, 8); g.fill(); }
       else if (c.bottom === 'shorts') {
         g.fillStyle = c.bottomCol; rrect(g, cx - 14.5, by, 29, 36, 5); g.fill();
-        g.fillStyle = botL; rrect(g, cx - 15, syBot - 7, 30, 7, 2.5); g.fill();
+        g.fillStyle = c.bade ? P.cream : botL; rrect(g, cx - 15, syBot - 7, 30, c.bade ? 3 : 7, 2.5); g.fill(); if (c.bade) { rrect(g, cx - 14.5, by, 29, 4, 2); g.fill(); }
       } else if (c.bottom === 'rock') {
         g.fillStyle = c.bottomCol; g.beginPath(); g.moveTo(cx - 14, by); g.lineTo(cx + 14, by);
         g.quadraticCurveTo(cx + 26, by + 22, cx + 27, by + 39); g.quadraticCurveTo(cx, by + 44, cx - 25, by + 39);
@@ -3405,6 +3423,7 @@ const NATIV_PUP = (() => {
       if ((c.top === 'tee' || c.top === 'hemd' || c.top === 'jacke') && c.pattern === 'streifen') { g.fillStyle = P.yellow; for (let y = ty + 4; y < by + 3; y += 8.2) g.fillRect(cx - 26, y, 52, 3.5); }
       else if ((c.top === 'tee' || c.top === 'hemd' || c.top === 'jacke') && c.pattern === 'karo') { g.fillStyle = 'rgba(255,250,240,0.3)'; for (let x = cx - 22; x < cx + 22; x += 10) g.fillRect(x, ty, 3.5, 52); for (let y = ty + 4; y < by + 3; y += 10) g.fillRect(cx - 26, y, 52, 3.5); }
       g.restore();
+      if (c.top === 'badeanzug') traeger(g, c, cx + 1, ty, 0);
       if (c.top === 'pulli') { g.fillStyle = topD; rrect(g, cx - 16, by - 5, 32, 8, 2.5); g.fill(); }
       else if (c.top === 'jacke') {
         // Hemdjacke: Kragen & kleine Hüfttasche im Seitenprofil
@@ -3487,8 +3506,9 @@ const NATIV_PUP = (() => {
         [-12.5, 12.5].forEach((ox, i) => {
           const lx = cx + ox, far = (isQ && i === 1) || (isQb && i === 0);
           g.fillStyle = far ? botD : c.bottomCol; rrect(g, lx - 12, by + 5, 24, 31, 4); g.fill();
-          g.fillStyle = far ? c.bottomCol : botL; rrect(g, lx - 12.5, syBot - 6.5, 25, 6.5, 2.2); g.fill();
+          g.fillStyle = c.bade ? P.cream : far ? c.bottomCol : botL; rrect(g, lx - 12.5, syBot - 6.5, 25, c.bade ? 3 : 6.5, c.bade ? 1.4 : 2.2); g.fill();
         });
+        if (c.bade) { g.fillStyle = P.cream; rrect(g, cx - 23, by, 46, 5.5, 2.5); g.fill(); if (!isBack) { g.strokeStyle = P.cream; g.lineWidth = 1.8; g.beginPath(); g.moveTo(cx - 1, by + 5); g.lineTo(cx - 4, by + 14); g.moveTo(cx + 1, by + 5); g.lineTo(cx + 4, by + 13); g.stroke(); } }
       } else if (c.bottom === 'rock') {
         g.fillStyle = c.bottomCol; g.beginPath(); g.moveTo(cx - 22, by); g.lineTo(cx + 22, by);
         g.quadraticCurveTo(cx + 31, by + 20, cx + 33, by + 38); g.quadraticCurveTo(cx, by + 44, cx - 33, by + 38);
@@ -3538,6 +3558,8 @@ const NATIV_PUP = (() => {
       if ((c.top === 'tee' || c.top === 'hemd' || c.top === 'jacke') && c.pattern === 'streifen') { g.fillStyle = P.yellow; for (let y = ty + 4.5; y < by + 3; y += 8.0) g.fillRect(cx - 35, y, 70, 3.5); }
       else if ((c.top === 'tee' || c.top === 'hemd' || c.top === 'jacke') && c.pattern === 'karo') { g.fillStyle = 'rgba(255,250,240,0.32)'; for (let x = cx - 28; x < cx + 28; x += 10) g.fillRect(x, ty, 3.6, 52); for (let y = ty + 4; y < by + 3; y += 10) g.fillRect(cx - 35, y, 70, 3.6); }
       g.restore();
+      if (c.top === 'badeanzug') traeger(g, c, cx, ty, 11);
+      else if (c.top === 'ohne') { g.strokeStyle = dk(c.skin, 0.16); g.lineWidth = 1.4; g.lineCap = 'round'; [-1, 1].forEach((s) => { g.beginPath(); g.moveTo(cx + s * tw, ty + 18); g.quadraticCurveTo(cx + s * (tw + 0.5), ty + 34, cx + s * (tw - 1.5), by - 1); g.stroke(); if (!isBack) { g.beginPath(); g.moveTo(cx + s * 4, ty + 11); g.quadraticCurveTo(cx + s * 9, ty + 9, cx + s * 14, ty + 10); g.stroke(); } }); }
       if (c.top === 'hemd' && !isBack) {
         g.fillStyle = topD; g.fillRect(cx - 1.5, ty + 8, 3, by - ty - 6);
         for (let y = ty + 16; y < by - 4; y += 10) { g.fillStyle = P.leather; g.beginPath(); g.arc(cx, y, 1.7, 0, Math.PI * 2); g.fill(); }
@@ -3628,7 +3650,7 @@ const NATIV_PUP = (() => {
     if (c.expr === 'blink') skipFace.add('eye');
     else if (c.expr === 'happy') { skipFace.add('eye'); skipFace.add('mouth'); }
     else if (c.expr === 'focused') { skipFace.add('brow'); skipFace.add('mouth'); }
-    if (c.beard === 'vollbart' && c.expr === 'neutral') skipFace.add('mouth');
+    if (c.beard.includes('kinn') && c.beard.includes('wangen') && c.expr === 'neutral') skipFace.add('mouth');
     const eigen = c.face !== 'normal' && !isBack && F;
     if (eigen) ['eye', 'brow', 'nose', 'mouth'].forEach((t) => skipFace.add(t));
     drawBezList(g, B.head, headMap, { skipTags: skipFace });
@@ -4496,7 +4518,7 @@ const KENN = {
   werkzeug: { n: 'Werkzeuge', el: ['#czTools button'], ziel: ['#czTools button'] },
   // übrige Aufgabenkarten (Schnecken, Blätter, Vlies, Netz, Futterhaus, Rasen …) und Karten ohne eigene Handlung
   pflege: { n: 'Pflege', el: ['.czGo[data-a=slug]', '.czGo[data-a=leaf]', '.czGo[data-a=spray]', '.czGo[data-a=fleece]', '.czGo[data-a=tie]', '.czGo[data-a=poop]', '.czGo[data-a=cover]', '.czGo[data-a=empty]', '.czGo[data-a=mend]', '.czGo[data-a=pile]', '.czGo[data-a=nest]', '.czGo[data-a=feed]', '.czGo[data-a=feeder]', '.czGo[data-a=""]', '[data-act=czMow]'], ziel: ['.czGo[data-a=slug]'] },
-  wasser: { n: 'Wasserhahn und Sprenkler', el: ['[data-o=shedKit]', '[data-o=shedUps]', '[data-act=shedKit]'], ziel: ['[data-o=shedKit]'] }
+  wasser: { n: 'Wasserhahn und Sprenkler', el: ['[data-o=shedUps]', '[data-v=ausbau]'], ziel: ['[data-o=shedUps]'] } // Gestalten ist von Anfang an frei, nur der Ausbau kommt später
 };
 const KENN_KEYS = Object.keys(KENN);
 const frei = (k) => st.tut == null || st.tut.fr.includes(k);
@@ -6010,28 +6032,29 @@ const petDef = (sp) => Object.assign({}, PETSP[sp].def, REG.pets && REG.pets.def
 const petNames = (sp) => (REG.pets && REG.pets.names && REG.pets.names[sp]) || PETSP[sp].names;
 // Farbmuster der eigenen Katze (Farbe für den Auswahlknopf); die Zeichnung steht in 67-haustiere.js
 const CATFUR = HAUSC.katzeFell;
+const FELLN = { weiss: 'weiß', schwarzweiss: 'schwarz-weiß' }; // Namen der Fellarten, sonst wie der Schlüssel
 const CAT0 = { n: 'Minka', fur: 'weiss' };
 const sanCat = (o) => (o && typeof o === 'object' ? { n: cleanTxt(o.n, 18) || petDef('katze').n, fur: CATFUR[o.fur] ? o.fur : petDef('katze').fur } : null);
 // id: Namensteil für Bedienelemente (dogName, catName …), pre: Buchstabe der data-Attribute im Charaktermenü (data-dk, data-ck)
-// opts: [Schlüssel, Beschriftung, 'sw' (Farbknopf) oder 'chip' (Textknopf), Auswahl]
+// opts: [Schlüssel, Beschriftung, 'bild' (das Tier selbst in Klein) oder 'chip' (Textknopf), Auswahl]
 // Hund: nur einer je Garten, denn seine Wirkung (Katzen, Löcher, Flecken) ist je Garten einmal gerechnet. Katze: eine (Etappe F4);
 // alte Spielstände mit zwei Katzen behalten beide (lade = so viele bleiben beim Laden).
 const PETSP = kat('PETSP', {
   hund: {
     n: 'Hund', max: 1, id: 'dog', pre: 'd', def: DOG0, san: sanDog, names: ['Fiete', 'Bello'],
-    opts: [['fur', 'Fell', 'sw', Object.keys(DOGFUR).map((k) => [k, k, DOGFUR[k][4] || DOGFUR[k][0]])], ['ears', 'Ohren', 'chip', [['schlapp', 'Schlappohren'], ['steh', 'Stehohren']]], ['tail', 'Schwanz', 'chip', DOGTAIL]],
+    opts: [['fur', 'Fell', 'bild', Object.keys(DOGFUR).map((k) => [k, FELLN[k] || k])], ['ears', 'Ohren', 'chip', [['schlapp', 'Schlappohren'], ['steh', 'Stehohren']]], ['tail', 'Schwanz', 'chip', DOGTAIL]],
     note: 'Der Hund verjagt Katzen, dann scharren sie seltener in der Saat. Er gräbt aber auch mal ein Loch ins Beet (eine Buddelecke hilft), und gelbe Flecken im Rasen verschwinden, wenn man gleich nachgießt.'
   },
   katze: {
     n: 'Katze', max: 1, lade: 2, id: 'cat', pre: 'c', def: CAT0, san: sanCat, names: ['Minka', 'Findus', 'Mohrle'],
-    opts: [['fur', 'Fell', 'sw', Object.keys(CATFUR).map((k) => [k, k, CATFUR[k]])]],
+    opts: [['fur', 'Fell', 'bild', Object.keys(CATFUR).map((k) => [k, FELLN[k] || k])]],
     note: 'Die eigene Katze hält ihr Revier: Nachbarskatzen kommen etwas seltener. Sie streift herum, sonnt sich und lässt sich streicheln; in frischer Saat scharrt sie nur selten. Minuspunkte gibt es keine.'
   },
   // Landschildkröte (Etappe F4, Ligurien): Zeichnung und Bewegung in 67-schildkroete.js. Nur Bild: Sie frisst Löwenzahn und Salatreste aus der Hand.
   schildkroete: {
     n: 'Landschildkröte', max: 1, id: 'tort', pre: 'sk', def: { n: 'Tartuca', panzer: 'oliv' }, names: ['Tartuca', 'Ugo', 'Pina'],
     san: (o) => ({ n: cleanTxt(o.n, 18) || petDef('schildkroete').n, panzer: HAUSC.schildPanzer[o.panzer] ? o.panzer : petDef('schildkroete').panzer }),
-    opts: [['panzer', 'Panzer', 'sw', Object.keys(HAUSC.schildPanzer).map((k) => [k, k, HAUSC.schildPanzer[k][0]])]],
+    opts: [['panzer', 'Panzer', 'bild', Object.keys(HAUSC.schildPanzer).map((k) => [k, k])]],
     note: mj('Die Landschildkröte wandert gemächlich über die Wiese und frisst Löwenzahn. Von November bis März schläft sie eingegraben unter Laub. Im Beet richtet sie nichts an.')
   }
 });
@@ -6662,6 +6685,9 @@ const sanSpeicher = (g) => {
   if (A.frei && p && Number.isFinite(p.x) && Number.isFinite(p.z)) { g.tankAt = { x: Math.max(-10, Math.min(10, p.x)), z: Math.max(-10, Math.min(10, p.z)) }; delete g.tank2; } else { delete g.tankAt; if (A.frei) delete g.tankArt; }
 };
 // Steht der freie Speicher näher als m Meter an diesem Punkt? (Pflanzplätze, neue Beete)
+// Speicher am Schuppen dreht sich mit: halbe Maße im Garten und der Platz davor
+const tankHalb = () => { const M = tankMass(); return !M.frei && !amHaus() && GARD.shed.rot % 180 ? [M.hd, M.hw] : [M.hw, M.hd]; };
+const tankVor = () => { const M = tankMass(), a = M.frei || amHaus() ? 0 : (GARD.shed.rot || 0) * Math.PI / 180, w = M.hd + 0.47; return { x: BARREL.x + Math.sin(a) * w - 0.05 * Math.cos(a), z: BARREL.z + Math.cos(a) * w + 0.05 * Math.sin(a) }; };
 const tankNah = (x, z, m) => !!GARD.tankAt && Math.hypot(x - GARD.tankAt.x, z - GARD.tankAt.z) < TANKART[tankArtK()].hw + m;
 // ---------- Unkraut (F6, #30): keimt je Feld, nimmt Wasser, Stickstoff und jungen Pflanzen das Licht ----------
 // Bewuchs 0..1 je Feld. Er zählt ab dem Tag, an dem ein Garten die Mechanik kennenlernt (GARD.unkraut), nie rückwirkend. Auf Wasser, Stickstoff und
@@ -7603,7 +7629,13 @@ const schuppenAnsHaus = () => { const s = GARD.shed, L = GARD.lawn, len = shedDi
 // Punkt aus dem Koordinatensystem des Schuppens (x nach rechts, z zur Tür) in den Garten
 const shedW = (lx, lz) => { const a = (GARD.shed.rot || 0) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return [GARD.shed.x + lx * c + lz * s, GARD.shed.z - lx * s + lz * c]; };
 // halbe Grundfläche in Gartenrichtung, gedreht vertauscht
-const shedHalb = (k) => { const S = shedDim(k); return GARD.shed.rot === 90 ? [S.d / 2, S.w / 2] : [S.w / 2, S.d / 2]; };
+// Rechteck um die Hütte in ihren eigenen Richtungen (links, rechts, hinten, vorn; vorn ist die Tür) als Fläche im Garten
+const shedRect = (l, r, h, v, x, z, rot) => {
+  const n = ((rot == null ? GARD.shed.rot || 0 : rot) / 90 % 4 + 4) % 4, dreh = (a, b) => (n === 0 ? [a, b] : n === 1 ? [b, -a] : n === 2 ? [-a, -b] : [-b, a]), [ax, az] = dreh(l, h), [bx, bz] = dreh(r, v);
+  return { x0: x + Math.min(ax, bx), x1: x + Math.max(ax, bx), z0: z + Math.min(az, bz), z1: z + Math.max(az, bz) };
+};
+const TUERNACH = { 0: 'Süden', 90: 'Osten', 180: 'Norden', 270: 'Westen' };
+const shedHalb = (k) => { const S = shedDim(k); return GARD.shed.rot % 180 ? [S.d / 2, S.w / 2] : [S.w / 2, S.d / 2]; };
 // Orte am Schuppen, örtlich: Platz vor Tür oder Schrank, Werkbank, Bodenhöhe
 const shedVorn = () => { const S = shedDim(), [x, z] = amHaus() ? shedW(-S.w / 2 + 0.45, 0.35) : shedW(-0.18 * S.w, S.d / 2 + 0.6); return { x, z }; };
 const rostLok = (n) => { const S = shedDim(); return [S.w * 0.24 + n * 0.86, S.d / 2 + 0.75]; }; // Platz des n-ten Trockenrosts vor der Hütte
@@ -7797,9 +7829,10 @@ const sanGard = () => {
   g.name = g.name != null ? cleanTxt(g.name, 40) : (typeof REG !== 'undefined' && REG.gardenName ? REG.gardenName : undefined);
   g.loc = typeof g.loc === 'string' && /^[a-z]{2,12}$/.test(g.loc) ? g.loc : REG.loc0 || 'ulm';
   g.lawn = { w: fin(g.lawn && g.lawn.w, 3, LANDW, d.lawn.w), d: fin(g.lawn && g.lawn.d, 3, LANDD, d.lawn.d) }; // größer als landMax() und LAWNMAX nur nach einer Erweiterung
-  const kit0 = g.shed && g.shed.kit;
+  const kit0 = g.shed && g.shed.kit, rot0 = g.shed && g.shed.rot;
   ['shed', 'heap'].forEach((k) => { const o = g[k] || d[k]; g[k] = { x: fin(o.x, -16, 16, d[k].x), z: fin(o.z, -16, 16, d[k].z) }; });
   if (kit0) g.shed.kit = sanKit(kit0);
+  if ([90, 180, 270].includes(rot0)) g.shed.rot = rot0;
   { const u = sanUps(g.ups); if (Object.keys(u).length) g.ups = u; else delete g.ups; g.build = sanBuild(g.build); if (!g.build) delete g.build; } if (g.hose !== 'tonne' || !(g.ups && g.ups.hahn)) delete g.hose;
   if (g.heap2 && typeof g.heap2 === 'object') { const h2 = d.heap2 || d.heap || { x: 0, z: 0 }; g.heap2 = { x: fin(g.heap2.x, -12, 12, h2.x), z: fin(g.heap2.z, -12, 12, h2.z) }; } else delete g.heap2; // zweite Kompostkiste
   sanTrees(g);
@@ -8719,14 +8752,14 @@ const hedgeHit = (HS, px, py, pz, ex, ey, ez) => {
   return false;
 };
 // Der Schuppen wirft auch Schatten: im Lichtmodell als vier Wände in Traufhöhe plus halbe Dachhöhe (Maße wie im Bild)
-const shedWalls = (px, pz) => { const s = GARD.shed; if (!s) return hausWand();
+const shedWalls = (px, pz, rot) => { const s = GARD.shed; if (!s) return hausWand();
   const H = hausWand(); if (amHaus()) return H; // die Veranda ist offen, Schatten wirft das Haus dahinter
-  const S = shedDim(), cx = px != null ? px : s.x, cz = pz != null ? pz : s.z, x0 = cx - S.w / 2, x1 = cx + S.w / 2, z0 = cz - S.d / 2, z1 = cz + S.d / 2, h = S.h + 0.45; return [[x0, z0, x1, z0, h], [x0, z1, x1, z1, h], [x0, z0, x0, z1, h], [x1, z0, x1, z1, h]].concat(H); };
+  const S = shedDim(), { x0, x1, z0, z1 } = shedRect(-S.w / 2, S.w / 2, -S.d / 2, S.d / 2, px != null ? px : s.x, pz != null ? pz : s.z, rot), h = S.h + 0.45; return [[x0, z0, x1, z0, h], [x0, z1, x1, z1, h], [x0, z0, x0, z1, h], [x1, z0, x1, z1, h]].concat(H); };
 const shadeAt = (y, d) => hedgeAt(y, d).concat(shedWalls());
 // Igel: überwintert im Laubhaufen oder im Laub unter einer Wildhecke, die mindestens ein Jahr steht und 1 m hoch ist (Laub am Boden)
 const hogHedge = () => (GARD.hedges || []).find((H) => H.k === 'tot') || (GARD.hedges || []).find((H) => H.k === 'wild' && st.year > H.y && hedgeH(H, st.year, 180) >= 1) || null;
 const hogHome = () => { if (GARD.pile) return { k: 'pile', x: GARD.heap.x + 0.75, z: GARD.heap.z + 0.05, t: 'im Laubhaufen' }; const H = hogHedge(); if (!H) return null; const g = hedgeSeg(H.s), L = GARD.lawn, mx = (g.ax + g.bx) / 2, mz = (g.az + g.bz) / 2; return { k: 'hedge', x: mx + (g.dir === 'z' ? (mx < 0 ? 0.75 : -0.75) : 0), z: mz + (g.dir === 'x' ? (mz < -0.2 ? 0.75 : -0.75) : 0), t: H.k === 'tot' ? 'unter der Totholzhecke' : 'unter der Wildhecke' }; };
-const hedgeSig = () => (GARD.shed ? 'S' + GARD.shed.x + ',' + GARD.shed.z + shedDim().w + '|' : '') + (GARD.hedges || []).map((H) => H.s + H.k + ':' + LDAYS.map((d) => (hedgeH(H, st.year, d) * (hedgeLeaf(H, d) > 0.4 ? 1 : 0)).toFixed(1)).join(',')).join(';');
+const hedgeSig = () => (GARD.shed ? 'S' + GARD.shed.x + ',' + GARD.shed.z + shedDim().w + (GARD.shed.rot ? 'r' + GARD.shed.rot : '') + '|' : '') + (GARD.hedges || []).map((H) => H.s + H.k + ':' + LDAYS.map((d) => (hedgeH(H, st.year, d) * (hedgeLeaf(H, d) > 0.4 ? 1 : 0)).toFixed(1)).join(',')).join(';');
 // Vögel: Hecken bieten Nistplätze, Beeren im Herbst ziehen Drosseln, Stare, Gimpel und Grasmücken an
 const HEDGEBIRD = ['moench', 'gimpel', 'gruenfink', 'rotk', 'buchfink', 'stieglitz'], BERRYBIRD = REG.birds.filter((b) => hasRole(b, 'beere')).map((b) => b.k);
 const hedgeBirds = (k, d) => {
@@ -9210,12 +9243,12 @@ const sanWald = (L) => (Array.isArray(L) ? L : []).filter((t) => t && typeof t =
 // gewählten Reihenfolge, der Überschuss lädt den Akku, der Rest verfällt. Abends kommt alles aus dem Akku.
 const pvmOf = () => (LOCS[GARD.loc] && LOCS[GARD.loc].pvm) || LOCS.ulm.pvm; // kWh je kWp und Tag, Januar bis Dezember
 const PVKWP = 0.4, BATT = 1.0;
-// Lage der Module: [Neigung, Abweichung von Süden (Ost negativ), Anteil] im Bogenmaß, dazu der Text. Ein gedrehter Schuppen (rot 90) schaut nach Osten.
+// Lage der Module: [Neigung, Abweichung von Süden (Ost negativ), Anteil] im Bogenmaß, dazu der Text. Pultdächer fallen zur Tür hin ab, der Schuppen lässt sich in vier Richtungen drehen.
 const pvLage = (k) => {
-  k = k || kitOf(); const D = shedDim(k).d, stil = stilOf(k), ost = GARD.shed.rot === 90, r = Math.PI / 180, n = Math.max(1, k.solar || 0), a = Math.ceil(n / 2) / n;
-  if (k.roof === 'sattel') { const b = Math.atan(2 * (STEIG[stil] || STEIG.gartenhaus)); return { f: ost ? [[b, 0, a], [b, 180 * r, 1 - a]] : [[b, -90 * r, a], [b, 90 * r, 1 - a]], t: Math.round(b / r) + '° geneigt nach ' + (ost ? 'Süden und Norden' : 'Osten und Westen') }; }
-  if (k.roof === 'flach') return { f: [[PVFLACH, ost ? -90 * r : 0, 1]], t: 'mit 10° nach ' + (ost ? 'Osten' : 'Süden') + ' aufgeständert' };
-  const b = Math.atan(0.3 * (stil === 'rustico' ? 0.75 : 1) + 0.05 / D); return { f: [[b, ost ? -90 * r : 0, 1]], t: Math.round(b / r) + '° geneigt nach ' + (ost ? 'Osten' : 'Süden') };
+  k = k || kitOf(); const D = shedDim(k).d, stil = stilOf(k), rot = GARD.shed.rot || 0, quer = rot % 180 !== 0, vorn = { 0: 0, 90: -90, 180: 180, 270: 90 }[rot], r = Math.PI / 180, n = Math.max(1, k.solar || 0), a = Math.ceil(n / 2) / n;
+  if (k.roof === 'sattel') { const b = Math.atan(2 * (STEIG[stil] || STEIG.gartenhaus)); return { f: quer ? [[b, 0, a], [b, 180 * r, 1 - a]] : [[b, -90 * r, a], [b, 90 * r, 1 - a]], t: Math.round(b / r) + '° geneigt nach ' + (quer ? 'Süden und Norden' : 'Osten und Westen') }; }
+  if (k.roof === 'flach') return { f: [[PVFLACH, vorn * r, 1]], t: 'mit 10° nach ' + TUERNACH[rot] + ' aufgeständert' };
+  const b = Math.atan(0.3 * (stil === 'rustico' ? 0.75 : 1) + 0.05 / D); return { f: [[b, vorn * r, 1]], t: Math.round(b / r) + '° geneigt nach ' + TUERNACH[rot] };
 };
 // Tagessummen in Monatsmitte: Strahlung außerhalb der Lufthülle (kWh/m²) und direkte Strahlung auf der Fläche im Verhältnis zur Ebene
 const pvGeo = (m, b, az) => {
@@ -9434,16 +9467,23 @@ const CHR = {
   beard: ['keiner', 'stoppel', 'schnurrbart', 'spitzbart', 'vollbart'],
   glasses: ['keine', 'rund', 'eckig', 'sonnenbrille'],
   top: kleidFarben('top', CHRC.top),
-  topArt: ['tee', 'hemd', 'pulli', 'jacke'],
+  topArt: ['tee', 'hemd', 'pulli', 'jacke', 'ohne', 'badeanzug'],
   over: PUP_KAT.over.list(), overC: kleidFarben('top', CHRC.top), // zweite Schicht über dem Oberteil
   face: PUP_KAT.face.list(),
   pattern: ['uni', 'streifen', 'karo'],
-  pants: ['hose', 'latz', 'shorts', 'rock'], pantsC: kleidFarben('pantsC', CHRC.pantsC),
+  pants: ['hose', 'latz', 'shorts', 'rock', 'bade'], pantsC: kleidFarben('pantsC', CHRC.pantsC),
   boots: kleidFarben('boots', CHRC.boots),
   bootArt: ['stiefel', 'sandale', 'gummi'],
   hat: ['keiner', 'stroh', 'muetze', 'sonne', 'kranz', 'kappe', 'basecap', 'basken', 'fischer'],
   extra: ['keins', 'sommersprossen', 'brille', 'halstuch', 'seidentuch', 'guertel']
 };
+// Bart aus Teilen, frei kombinierbar. Gespeichert unter den alten Namen, wo es einen gibt, damit bestehende Figuren gleich bleiben
+const BARTTEIL = ['stoppel', 'oberlippe', 'kinn', 'wangen'], BARTALT = { schnurrbart: 'oberlippe', spitzbart: 'oberlippe+kinn', vollbart: 'oberlippe+kinn+wangen' };
+const bartTeile = (b) => { const L = String(BARTALT[b] || b || '').split('+'); return BARTTEIL.filter((k) => L.includes(k)); };
+const bartVon = (L) => { const s = BARTTEIL.filter((k) => L.includes(k)).join('+'); return Object.keys(BARTALT).find((k) => BARTALT[k] === s) || s || 'keiner'; };
+// Accessoires: mehrere zugleich, nur ein Tuch am Hals. Eins allein steht wie früher als Wort da
+const extraListe = (x) => (Array.isArray(x) ? x : [x]).filter((k, i, a) => ['halstuch', 'seidentuch', 'guertel'].includes(k) && a.indexOf(k) === i);
+const extraVon = (L) => (L.length > 1 ? L : L[0] || 'keins');
 // besondere Hüte: kommen mit erreichten Zielen, sonst ohne Wirkung
 const HATGOAL = { sonne: 'korbT', kranz: 'folge', kappe: 'fleiss' };
 const CHR0 = { name: 'Gärtnerin', skin: 1, hair: 3, hairC: 2, beard: 'keiner', glasses: 'keine', top: 1, topArt: 'tee', over: 'keins', overC: 2, face: 'normal', pattern: 'uni', pants: 'latz', pantsC: 0, boots: 0, bootArt: 'stiefel', hat: 'keiner', extra: 'keins', wetter: true };
@@ -9461,8 +9501,10 @@ const sanChr = (o) => {
   const r = {}, idx = (k, v) => Math.round(fin(v, 0, CHR[k].length - 1, CHR0[k]));
   r.name = typeof o.name === 'string' ? cleanTxt(o.name, 18).trim() || CHR0.name : CHR0.name;
   ['skin', 'hair', 'hairC', 'top', 'overC', 'pantsC', 'boots'].forEach((k) => { r[k] = idx(k, o[k]); });
-  ['pants', 'pattern', 'extra', 'beard', 'glasses', 'topArt', 'bootArt', 'over', 'face'].forEach((k) => { r[k] = CHR[k].includes(o[k]) ? o[k] : CHR0[k]; });
+  ['pants', 'pattern', 'glasses', 'topArt', 'bootArt', 'over', 'face'].forEach((k) => { r[k] = CHR[k].includes(o[k]) ? o[k] : CHR0[k]; });
   r.hat = (o.hat === 'woll' || chrHatsNow().includes(o.hat)) ? o.hat : CHR0.hat;
+  r.beard = bartVon(bartTeile(o.beard)); r.extra = extraVon(extraListe(o.extra));
+  if (o.freckles || o.extra === 'sommersprossen') r.freckles = true; if (o.extra === 'brille' && r.glasses === 'keine') r.glasses = 'rund'; // früher Accessoires
   r.wetter = o.wetter !== false; // Kleidung nach Wetter
   if (o.own) r.own = true;
   return r;
@@ -10828,7 +10870,7 @@ const buildGround = () => {
   }
   const x0 = LAWN.x - LAWN.w / 2, x1 = LAWN.x + LAWN.w / 2, z0 = LAWN.z - LAWN.d / 2, z1 = LAWN.z + LAWN.d / 2;
   // Himmelsrichtungen am Rand, aber nicht unter Beeten, Kompost oder Schuppen: sonst die nächste freie Stelle
-  const hid = (x, z) => BEDS.some((b) => Math.abs(x - b.x) < b.w / 2 + 0.2 && Math.abs(z - b.z) < b.d / 2 + 0.2) || tankNah(x, z, 0.1) || [GARD.heap, GARD.heap2].some((h) => h && Math.abs(x - h.x) < 0.6 && Math.abs(z - h.z) < 0.6) || (amHaus() ? x < gRect().x0 || imBach(x, z, 0.15) : Math.abs(x - GARD.shed.x) < 1.5 && Math.abs(z - GARD.shed.z) < 0.7);
+  const hid = (x, z) => BEDS.some((b) => Math.abs(x - b.x) < b.w / 2 + 0.2 && Math.abs(z - b.z) < b.d / 2 + 0.2) || tankNah(x, z, 0.1) || [GARD.heap, GARD.heap2].some((h) => h && Math.abs(x - h.x) < 0.6 && Math.abs(z - h.z) < 0.6) || (amHaus() ? x < gRect().x0 || imBach(x, z, 0.15) : Math.abs(x - GARD.shed.x) < (GARD.shed.rot % 180 ? 0.7 : 1.5) && Math.abs(z - GARD.shed.z) < (GARD.shed.rot % 180 ? 1.5 : 0.7));
   const spot = (x, z) => { if (!hid(x, z)) return [x, z]; let best = [x, z], bd = 1e9; for (let px = x0 + 0.35; px <= x1 - 0.35; px += 0.1) for (let pz = z0 + 0.35; pz <= z1 - 0.35; pz += 0.1) { const dd = Math.hypot(px - x, pz - z); if (dd < bd && !hid(px, pz)) { bd = dd; best = [px, pz]; } } return best; };
   [['N', LAWN.x + 0.9, z0 + 0.3], ['O', x1 - 0.35, LAWN.z + 0.07], ['S', LAWN.x, z1 - 0.35], ['W', x0 + 0.35, LAWN.z - 1.7 * fz]].forEach(([t, x, z]) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.26), letterT[t]); m.rotation.x = -Math.PI / 2; const [px, pz] = spot(x, z); m.position.set(px, 0.006, pz); groundG.add(m); });
 };
@@ -11149,7 +11191,7 @@ const placeProps = () => {
   if (tankBau()) { FADERS[2].mats = fadeMats(barrel).concat(fadeMats(barrel2), fadeMats(hose2)); FADERS[2].shown = null; }
   const Tk = tankMass(), frei = Tk.frei && GARD.tankAt, paar = !!GARD.tank2 && !Tk.frei, ab = 2 * Tk.hd + (Tk.k === 'zisterne' ? 0.16 : 0.06);
   SHED.x = GARD.shed.x; SHED.z = GARD.shed.z; const am = shedW(SHED.w / 2 + Tk.off, 0.3), zwei = shedW(SHED.w / 2 + Tk.off, 0.3 - ab); BARREL.x = frei ? GARD.tankAt.x : am[0]; BARREL.z = frei ? GARD.tankAt.z : am[1];
-  shedG.position.set(SHED.x, 0, SHED.z); shedG.rotation.y = shedAngle(); barrel.position.set(BARREL.x, 0, BARREL.z);
+  shedG.position.set(SHED.x, 0, SHED.z); shedG.rotation.y = shedAngle(); barrel.position.set(BARREL.x, 0, BARREL.z); barrel.rotation.y = barrel2.rotation.y = amHaus() || frei ? 0 : shedAngle();
   BARREL2.x = zwei[0]; BARREL2.z = zwei[1]; barrel2.visible = hose2.visible = paar; barrel2.position.set(BARREL2.x, 0, BARREL2.z);
   { const [hx, hz] = shedW(SHED.w / 2 + Tk.off + Tk.hw * 0.75, 0.3 - ab / 2); hose2.position.set(hx, 0.12, hz); hose2.rotation.z = shedAngle(); } hose2.scale.y = ab * 0.8; FADERS[2].r = Math.max(0.55, Tk.hw);
   FADERS[2].c.set(BARREL.x, Tk.h / 2, BARREL.z); if (amHaus()) { FADERS[3].c.set(SHED.x + 0.3, 2.2, SHED.z); FADERS[3].r = SHED.w / 2; } else FADERS[3].c.set(SHED.x, 1.3, SHED.z); hotelM.visible = !!GARD.hotel; { const [hx, hz] = amHaus() ? shedW(-SHED.w / 2 + 1.15, -SHED.d / 2 + 0.1) : shedW(0.18 * SHED.w, SHED.d / 2 + 0.08); hotelM.position.set(hx, GIBT.huette ? SHED.h - 0.5 : SHED.h + 0.17, hz); hotelM.rotation.y = shedAngle(); }
@@ -11334,7 +11376,7 @@ const shedBuild = (G, kit, fein) => {
     if (naya) { T.kasten(0.2, 0.12, B + 0.04, dach + '|0.8', 0, yF + 0.07, 0); T.rund(0.07, 0.07, B + 0.1, 8, dach + '|0.65', 0, yF + 0.15, 0, Math.PI / 2); [-1, 1].forEach((q) => T.kasten(0.26, 0.24, 0.06, dach + '|0.6', 0, yF + 0.12, q * (B / 2 + 0.05))); [-1, 1].forEach((q) => T.kasten(0.12, yF - oy - 0.05, 0.05, balken, 0, oy + (yF - oy) / 2, q * (D / 2 + 0.02))); }
     else if (rust) for (let z = -B / 2 + 0.2; z < B / 2; z += 0.38) T.rund(0.095, 0.11, 0.42, 7, dach + '|0.94', 0, yF + 0.03, z, Math.PI / 2);
     else { T.kasten(0.16, 0.07, B + 0.02, dach + '|0.78', 0, yF + 0.05, 0); [-1, 1].forEach((q) => T.rund(0.11, 0.11, 0.05, 12, rahmen, 0, oy + (yF - oy) * 0.4, q * (D / 2 + 0.012), Math.PI / 2)); } // Giebelauge
-    for (let q = 0; q < kit.solar; q++) { const s = (q % 2 ? -1 : 1) * (GARD.shed.rot === 90 ? -1 : 1), k = Math.floor(q / 2), n = q % 2 ? Math.floor(kit.solar / 2) : Math.ceil(kit.solar / 2); modul(Mx(0, yF, 0, s > 0 ? 0 : Math.PI, -ang), L * 0.5, (k - (n - 1) / 2) * 0.72); }
+    for (let q = 0; q < kit.solar; q++) { const s = (q % 2 ? -1 : 1) * (GARD.shed.rot === 90 || GARD.shed.rot === 180 ? -1 : 1), k = Math.floor(q / 2), n = q % 2 ? Math.floor(kit.solar / 2) : Math.ceil(kit.solar / 2); modul(Mx(0, yF, 0, s > 0 ? 0 : Math.PI, -ang), L * 0.5, (k - (n - 1) / 2) * 0.72); }
     top = yF + (naya ? 0.2 : 0.09); trx = a + 0.05; tr_y = yE - 0.02;
   } else {
     const flach = kit.roof === 'flach', hi = flach ? 0.09 : 0.3 * D * (rust ? 0.75 : 1) + 0.05, uz = flach ? 0.12 : F.uz, ux = flach ? 0.12 : Math.min(F.ue, 0.4), lauf = D + 2 * uz, stg = hi / D, ang = Math.atan(stg), yF = oy + hi + uz * stg, L = Math.hypot(lauf, lauf * stg), M = Mx(0, yF + 0.02, -D / 2 - uz, -Math.PI / 2, -ang), B = W + 2 * ux;
@@ -12314,7 +12356,7 @@ const drawChr = (g, ch, pose, f, back, blink, ex) => {
   // Hals
   rr(cx - 8, hy + 26, 16, 12, 5, shade(skin, 0.86));
   if (cold) { const sc = SCARFC[ch.top % SCARFC.length]; rr(cx - 23, ty - 9, 46, 14, 7, sc); if (!back) { rr(cx + 5, ty - 1, 11, 30, 4, shade(sc, 0.9)); g.fillStyle = shade(sc, 1.2); g.fillRect(cx + 5, ty + 18, 11, 3); g.fillRect(cx + 5, ty + 23, 11, 3); } }
-  else if (ch.extra === 'halstuch' || ch.extra === 'seidentuch') { g.fillStyle = ch.extra === 'seidentuch' ? FT.kirschbluete : FIGC.halstuch; g.beginPath(); g.moveTo(cx - 17, ty - 2); g.lineTo(cx + 17, ty - 2); g.lineTo(cx + 4, ty + 16); g.closePath(); g.fill(); circ(cx + 2, ty + 1, 2, FIGC.halstuchPunkt); circ(cx - 8, ty + 2, 2, FIGC.halstuchPunkt); }
+  else if (extraListe(ch.extra).some((k) => k !== 'guertel')) { g.fillStyle = extraListe(ch.extra).includes('seidentuch') ? FT.kirschbluete : FIGC.halstuch; g.beginPath(); g.moveTo(cx - 17, ty - 2); g.lineTo(cx + 17, ty - 2); g.lineTo(cx + 4, ty + 16); g.closePath(); g.fill(); circ(cx + 2, ty + 1, 2, FIGC.halstuchPunkt); circ(cx - 8, ty + 2, 2, FIGC.halstuchPunkt); }
   // Arm vorn, Werkzeug
   const hand = arm(1, angs[1][0], angs[1][1]);
   if (dig || rake) { workTool(g, pose, f, handB, hand, ex.tool, by); if (stepLeg) stepLeg(); }
@@ -12340,7 +12382,7 @@ const drawChr = (g, ch, pose, f, back, blink, ex) => {
     ell(ex + 2, hy + 13, 3.2, 2.4, shade(skin, 0.86));
     if (sleepy) ell(ex, hy + 19, 5, f ? 6.5 : 4, FIGC.mund); // Gähnen
     else { g.strokeStyle = FIGC.mund; g.lineWidth = 2.6; g.beginPath(); g.arc(ex, hy + 16, 5.5, 0.3, Math.PI - 0.3); g.stroke(); }
-    if (ch.extra === 'sommersprossen') { g.fillStyle = shade(skin, 0.72); [[-24, 12], [-20, 15], [-17, 11], [17, 11], [20, 15], [24, 12]].forEach(([dx, dy]) => { g.beginPath(); g.arc(ex + dx, hy + dy, 1.3, 0, 7); g.fill(); }); }
+    if (ch.freckles || ch.extra === 'sommersprossen') { g.fillStyle = shade(skin, 0.72); [[-24, 12], [-20, 15], [-17, 11], [17, 11], [20, 15], [24, 12]].forEach(([dx, dy]) => { g.beginPath(); g.arc(ex + dx, hy + dy, 1.3, 0, 7); g.fill(); }); }
     if (ch.extra === 'brille') { g.strokeStyle = FIGC.brille; g.lineWidth = 2.2; [-12, 12].forEach((d) => { g.beginPath(); g.arc(ex + d, ey, 8, 0, 7); g.stroke(); }); g.beginPath(); g.moveTo(ex - 4, ey - 1); g.lineTo(ex + 4, ey - 1); g.stroke(); }
   }
   hatShadow();
@@ -12398,7 +12440,7 @@ const chr = new THREE.Mesh(chrGeo, chrM); chr.visible = false; scene.add(chr); i
 // ---------- Große Werkzeuge: holt die Figur aus dem Schuppen (die Gießkanne an der Regentonne) ----------
 // Reine Darstellung: die Arbeit ist über CMD schon erledigt, der Gang zum Schuppen ändert nichts an der Rechnung.
 const BIGT = { pond: 'spaten', cover: 'rechen', comp: 'spaten', turn: 'gabel', clear: 'gabel', pile: 'rechen', fleece: 'vlies', roof: 'vlies', nest: 'kasten', water: 'kanne', Tcut: 'leiter', Tpick: 'leiter', Tthin: 'leiter', Tmumien: 'leiter', Tmonilia: 'leiter', Trake: 'rechen', TfleeceT: 'vlies', TwaterT: 'kanne', Thotel: 'kasten', Tnest: 'kasten' };
-const toolSpot = (k) => (GIBT.speicher && (k === 'kanne' || k === 'schlauch') ? { x: BARREL.x - 0.05, z: BARREL.z + tankMass().hd + 0.47 } : shedVorn());
+const toolSpot = (k) => (GIBT.speicher && (k === 'kanne' || k === 'schlauch') ? tankVor() : shedVorn());
 const drawTool = (g, k, m) => {
   g.save(); g.translate((CW - 160) / 2, 0); const cx = 80, lean = m === 'lean';
   const line = (x0, y0, x1, y1, w, col) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); };
@@ -12469,7 +12511,7 @@ const figDo = (target, pose, line, fx, what) => {
   if (tool && FIG.carry !== tool && target && st.speed < 1) { const at = toolSpot(tool); walkTo(at.x, at.z); FIG.queue = { fetch: tool, target, pose, line, fx, what }; say(sayV('tool_' + tool), 2400); }
   else { if (tool) FIG.carry = tool; if (target) walkTo(target.x, target.z, target); FIG.queue = { pose, line, fx, what }; }
   FIG.ia = null; FIG.mow = null;
-  if (target) { if (!selbst) folgeAn(); camFollow(); } if (st.chrAuto) setTimeout(chrOffer, 2600);
+  if (target) { if (!selbst && !st.watch) folgeAn(); camFollow(); } if (st.chrAuto) setTimeout(chrOffer, 2600);
 };
 // Kamera zeigt die Arbeit: im ganzen Garten sanft zur Figur zoomen, danach wieder zurück (nicht beim Vorspulen, nicht während man selbst die Kamera bewegt)
 let camBack = null, camBackT = 0;
@@ -12490,12 +12532,12 @@ const GRID = { s: 0.1, nx: 0, nz: 0, x0: 0, z0: 0, free: null, key: '' };
 
 const blockers = () => {
   const out = [];
-  const TM = tankMass(), tk = (B) => (TM.rund ? ['c', B.x, B.z, TM.hw + 0.16] : ['r', B.x, B.z, TM.hw + 0.17, TM.hd + 0.11]);
+  const TM = tankMass(), [thw, thd] = tankHalb(), tk = (B) => (TM.rund ? ['c', B.x, B.z, TM.hw + 0.16] : ['r', B.x, B.z, thw + 0.17, thd + 0.11]);
   BEDS.forEach((b) => out.push(['r', b.x, b.z, b.w / 2 + 0.18, b.d / 2 + 0.18], ...hBlock(b)));
   GARD.trees.concat(waldListe()).forEach((t) => out.push(['c', t.x, t.z, 0.32])); // Stämme
   out.push(
-    ...(amHaus() ? [['r', ...shedW(-SHED.w / 2 + 0.45, -SHED.d / 2 + 0.35), 0.4, 0.45]] : [['r', SHED.x, SHED.z, SHED.w / 2 + 0.2, SHED.d / 2 + 0.2]]), // Veranda: nur der Schrank versperrt den Weg
-    ...(GARD.ups && GARD.ups.bench ? [['r', ...shedW(...werkbankLok()), 0.45, 0.8]] : []),
+    ...(amHaus() ? [['r', ...shedW(-SHED.w / 2 + 0.45, -SHED.d / 2 + 0.35), 0.4, 0.45]] : [['r', SHED.x, SHED.z, shedHalb()[0] + 0.2, shedHalb()[1] + 0.2]]), // Veranda: nur der Schrank versperrt den Weg
+    ...(GARD.ups && GARD.ups.bench ? [['r', ...shedW(...werkbankLok()), ...(!amHaus() && GARD.shed.rot % 180 ? [0.8, 0.45] : [0.45, 0.8])]] : []),
     ...(GIBT.speicher ? [tk(BARREL)] : []), ...(GARD.tank2 ? [tk(BARREL2)] : []),
     ...(GIBT.kompost ? [['r', GARD.heap.x, GARD.heap.z, 0.58, 0.58]] : [])
   );
@@ -12509,9 +12551,7 @@ const blockers = () => {
   if (REG.haltbar && REG.haltbar.ort === 'sonne') (st.darre || []).forEach((e, n) => out.push(['c', ...shedW(...rostLok(n)), 0.42])); // Trockenrost (85s-haltbar.js)
   if (Array.isArray(GARD.deko) && typeof DEKO_KAT !== 'undefined') GARD.deko.forEach((dk) => {
     const def = DEKO_KAT[dk.k]; if (!def) return;
-    if (dk.k === 'holzbank') { const q = (dk.r || 0) % 2; out.push(['r', dk.x, dk.z, q ? 0.34 : 0.8, q ? 0.8 : 0.34]); return; } // Bank ist lang: niemand läuft durch die Enden
-    const rad = def.r || 0.35;
-    out.push(['c', dk.x, dk.z, rad]);
+    const [hw, hd] = dekoHalb(dk); out.push(['r', dk.x, dk.z, hw + 0.1, hd + 0.1]); // echter Grundriss: niemand läuft durch die Enden
   });
   return out;
 };
@@ -13493,7 +13533,7 @@ const perchPick = (B) => {
 const perchGo = (B, t, wait) => { const q = perchFor(B); flyTo(B, t, q[0], q[1], q[2], (tt) => { B.st = 'perch'; B.at = q[3]; B.next = tt + wait(); }); };
 const perches = () => {
   const TM = tankMass(), kh = GIBT.kompost ? KOMPART[kompArtK()].h : 0;
-  const o = [[BARREL.x + (TM.offen ? TM.hw - 0.06 : 0.12), TM.h + 0.01, BARREL.z], [SHED.x, SHED.top, SHED.z + 0.15], [GARD.heap.x - 0.36, kh, GARD.heap.z - 0.4], [GARD.heap.x + 0.36, kh, GARD.heap.z - 0.4]].filter((p, i) => (i ? i < 2 || GIBT.kompost : GIBT.speicher));
+  const o = [[BARREL.x + (TM.offen ? TM.hw - 0.06 : 0.12), TM.h + 0.01, BARREL.z], [shedW(0, 0.15)[0], SHED.top, shedW(0, 0.15)[1]], [GARD.heap.x - 0.36, kh, GARD.heap.z - 0.4], [GARD.heap.x + 0.36, kh, GARD.heap.z - 0.4]].filter((p, i) => (i ? i < 2 || GIBT.kompost : GIBT.speicher));
   BEDS.forEach((b) => o.push([b.x + b.w * 0.3, b.h + 0.02, b.z + b.d / 2 + 0.035], [b.x - b.w * 0.35, b.h + 0.02, b.z - b.d / 2 - 0.035]));
   if (GARD.nest) o.push([nestBox.position.x, nestBox.position.y + 0.25, nestBox.position.z]);
   if (GARD.bath) { const d = Math.floor(st.day); if (bathFull(d)) o.push([GARD.bath.x + 0.17, 0.47, GARD.bath.z, 'bath'], [GARD.bath.x - 0.12, 0.47, GARD.bath.z + 0.12, 'bath']); }
@@ -13988,11 +14028,11 @@ const callOwnCat = (i) => { const P = pcatOf(i); pcatGo(P, FIG.x + 0.35, FIG.z +
 const petOpts = () => {
   const cnt = {}, att = (S, k, v, j) => 'data-' + S.pre + 'k="' + k + '" data-' + S.pre + 'v="' + v + '" data-' + S.pre + 'i="' + j + '"';
   const boxes = GARD.pets.map((p) => {
-    const S = PETSP[p.sp], j = cnt[p.sp] = (cnt[p.sp] || 0) + 1, i = j - 1, id = S.id + (i ? i : ''), btn = (k, v, lab, on, col) => '<button class="' + (col ? 'sw' : 'chipb') + '" ' + att(S, k, v, i) + ' aria-pressed="' + on + '"' + (col ? ' aria-label="' + lab + '" style="--c:' + col + '"' : '') + '>' + (col ? '' : lab) + '</button>';
+    const S = PETSP[p.sp], j = cnt[p.sp] = (cnt[p.sp] || 0) + 1, i = j - 1, id = S.id + (i ? i : ''), btn = (k, v, lab, on, bild) => '<button class="' + (bild ? 'th' : 'chipb') + '" ' + att(S, k, v, i) + ' aria-pressed="' + on + '">' + (bild ? '<canvas width="128" height="104" data-bild="' + k + '|' + v + '" aria-hidden="true"></canvas>' : '') + lab + '</button>';
     return '<section class="petBox"><div class="chrRow"><span>' + S.n + '</span><div class="chrOpts">' + btn('on', '0', S.n + ' abgeben', false) + '</div></div>'
       + '<div class="dogEd"><canvas id="' + id + 'Prev" width="256" height="192" aria-label="Vorschau: ' + esc(p.n) + '"></canvas><div>'
       + '<label class="chrRow"><span>Name</span><input id="' + id + 'Name" maxlength="18" data-' + S.pre + 'n="' + i + '" value="' + esc(p.n) + '"></label>'
-      + S.opts.map(([k, lab, kind, list]) => '<div class="chrRow"><span>' + lab + '</span><div class="chrOpts">' + list.map(([v, l, col]) => btn(k, v, l, p[k] === v, kind === 'sw' ? col : '')).join('') + '</div></div>').join('')
+      + S.opts.map(([k, lab, kind, list]) => '<div class="chrRow"><span>' + lab + '</span><div class="chrOpts">' + list.map(([v, l]) => btn(k, v, l, p[k] === v, kind === 'bild')).join('') + '</div></div>').join('')
       + '</div></div><div class="note">' + S.note + '</div></section>';
   }).join('');
   const add = petArten().filter((sp) => GARD.pets.length < PETMAX && GARD.pets.filter((p) => p.sp === sp).length < PETSP[sp].max)
@@ -14004,7 +14044,8 @@ const petBind = (box, again) => {
   const cnt = {};
   GARD.pets.forEach((p) => {
     const S = PETSP[p.sp], i = cnt[p.sp] = (cnt[p.sp] || 0), cv = box.querySelector('#' + S.id + (i ? i : '') + 'Prev'); cnt[p.sp]++;
-    if (cv && S.draw) { const g = cv.getContext('2d'); g.clearRect(0, 0, 256, 192); g.save(); g.scale(2, 2); g.fillStyle = HAUSC.vorschauGras; g.beginPath(); g.ellipse(64, 90, 46, 6, 0, 0, 7); g.fill(); S.draw(g, p); g.restore(); }
+    if (cv && S.draw) { const g = cv.getContext('2d'); g.clearRect(0, 0, 256, 192); g.save(); g.scale(2, 2); g.fillStyle = HAUSC.vorschauGras; g.beginPath(); g.ellipse(64, 90, 46, 6, 0, 0, 7); g.fill(); S.draw(g, p); g.restore();
+      cv.closest('.petBox').querySelectorAll('[data-bild]').forEach((c) => { const [k, v] = c.dataset.bild.split('|'), q = c.getContext('2d'); q.save(); q.scale(1.05, 1.05); q.translate(-3, 2); S.draw(q, Object.assign({}, p, { [k]: v })); q.restore(); }); }
   });
   Object.keys(PETSP).forEach((sp) => {
     const x = PETSP[sp].pre;
@@ -15076,7 +15117,7 @@ document.addEventListener('click', (e) => { if (e.detail > 0 && tippStart === ca
 canvas.addEventListener('pointerdown', (e) => {
   if (st.brush && st.lvl !== 'garden' && ptrs.size === 0) { const c = pick(e.offsetX, e.offsetY); if (c && c.b.n === st.bed && (!isCozy() || czFree(c, Math.floor(st.day)))) { canvas.setPointerCapture(e.pointerId); paintS = { id: e.pointerId, done: new Set() }; paintCell(c, paintS); e.preventDefault(); return; } }
   if (treePlace && ptrs.size === 0 && pzGreif(e)) { canvas.setPointerCapture(e.pointerId); return; }
-  if (st.gedit && st.lvl === 'garden' && ptrs.size === 0) { const w = pickMovable(e.offsetX, e.offsetY), g = groundAt(e.offsetX, e.offsetY); if (w && g) { canvas.setPointerCapture(e.pointerId); const o = typeof w === 'string' ? GARD[w] : w.spec; drag = { id: e.pointerId, w, o, x0: o.x, z0: o.z, gx: g.x, gz: g.z, A: pzFuer(w) }; gselect(w); return; } }
+  if (st.gedit && !treePlace && st.lvl === 'garden' && ptrs.size === 0) { const w = pickMovable(e.offsetX, e.offsetY), g = groundAt(e.offsetX, e.offsetY); if (w && g) { canvas.setPointerCapture(e.pointerId); const o = typeof w === 'string' ? GARD[w] : w.spec; drag = { id: e.pointerId, w, o, x0: o.x, z0: o.z, gx: g.x, gz: g.z, A: pzFuer(w) }; gselect(w); return; } }
  ptrs.set(e.pointerId, { x: e.offsetX, y: e.offsetY }); moved = 0; anim = null; camBack = null; gest = ptrs.size === 1 ? (e.button === 2 || e.shiftKey || isCozy() ? 'pan' : 'rot') : 'two'; if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; gest = { d: Math.hypot(a.x - b.x, a.y - b.y), ang: Math.atan2(b.y - a.y, b.x - a.x), mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 }; } });
 const panBy = (dx, dy) => { const p = curPPM(); const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1); const m = right.multiplyScalar(-dx / p).add(up.multiplyScalar(dy / p)); st.tx = Math.max(-5, Math.min(5, st.tx + m.x)); st.ty = Math.max(-0.6, Math.min(3, st.ty + m.y)); st.tz = Math.max(-4, Math.min(4, st.tz + m.z)); };
 canvas.addEventListener('pointermove', (e) => {
@@ -15222,13 +15263,16 @@ const CMD = {
   hedge(side, kind) { const o = (GARD.hedges || []).filter((H) => H.s !== side); if (kind) o.push({ s: side, k: kind, y: st.year, d: today() }); GARD.hedges = o.length ? o : undefined; if (!kind) ACTS = ACTS.filter((e) => !(e.t === 'hedgecut' && e.b === 'h' + side)); applyGarden(false); },
   power(o) { GARD.power = sanPower(o); resim(); },
   shedKit(k) { if (k) GARD.shed.kit = sanKit(k); else delete GARD.shed.kit; if (amHaus()) schuppenAnsHaus(); shedTick(); resim(); },
-  shedMove(o) { if (amHaus()) return false; GARD.shed.x = o.x; GARD.shed.z = o.z; applyGarden(false); },
+  shedMove(o) { if (amHaus()) return false; pushUndo(); GARD.shed.x = o.x; GARD.shed.z = o.z; if (o.rot != null) { if (o.rot) GARD.shed.rot = o.rot; else delete GARD.shed.rot; } applyGarden(false); },
+  bedMove(id, x, z) { packGarden(); const s = GARD.beds.find((q) => q.id === id); if (!s) return false; pushUndo(); s.x = x; s.z = z; applyGarden(false); goal('bauen'); return true; },
+  bedNew(x, z, nx, nz) { if (GARD.beds.length >= MAXBEDS) return null; pushUndo(); packGarden(); const s = Object.assign(neuesBeet(), { x, z, nx, nz, cells: Array.from({ length: nx * nz }, () => ['.', 1, []]) }); GARD.beds.push(s); applyGarden(false); goal('bauen'); return s.id; },
+  treeMove(id, x, z) { const t = treeById(id); if (!t) return false; pushUndo(); t.x = x; t.z = z; applyGarden(false); return true; },
   bath(o) { GARD.bath = o ? { x: o.x, z: o.z } : null; applyGarden(false); },
   pondKind(kind) { const p = GARD.pond; if (!p || p.kind === kind) return; p.kind = kind; p.ky = st.year; p.kd = today(); resim(); },
   scare(x, z) { if (x == null) GARD.scare = null; else GARD.scare = { x, z, y: st.year, d: today(), hat: GARD.scare ? GARD.scare.hat : 0, coat: GARD.scare ? GARD.scare.coat : 0 }; resim(); },
   scareDress(coat, hat) { if (!GARD.scare) return; GARD.scare.coat = coat; GARD.scare.hat = hat; save(); },
-  dekoAdd(k, x, z) { if (typeof DEKO_KAT === 'undefined' || !DEKO_KAT[k]) return null; const list = Array.isArray(GARD.deko) ? GARD.deko.slice() : []; const id = 'dk' + Date.now().toString(36).slice(-4) + Math.floor(Math.random() * 99); list.push({ id, k, x, z, r: 0 }); GARD.deko = list; if (typeof updDeko === 'function') updDeko(); save(); return id; },
-  dekoMove(id, x, z) { if (!Array.isArray(GARD.deko)) return; const o = GARD.deko.find((d) => d.id === id); if (!o) return; sitzFrei(o); o.x = x; o.z = z; delete o.y; /* Höhe vom Startgarten gilt nur am alten Platz, sonst schwebt das Stück */ if (typeof updDeko === 'function') updDeko(); save(); },
+  dekoAdd(k, x, z, r) { if (typeof DEKO_KAT === 'undefined' || !DEKO_KAT[k]) return null; const list = Array.isArray(GARD.deko) ? GARD.deko.slice() : []; const id = 'dk' + Date.now().toString(36).slice(-4) + Math.floor(Math.random() * 99); list.push({ id, k, x, z, r: r || 0 }); GARD.deko = list; if (typeof updDeko === 'function') updDeko(); save(); return id; },
+  dekoMove(id, x, z, r) { if (!Array.isArray(GARD.deko)) return; const o = GARD.deko.find((d) => d.id === id); if (!o) return; sitzFrei(o); o.x = x; o.z = z; if (r != null) o.r = r; delete o.y; /* Höhe vom Startgarten gilt nur am alten Platz, sonst schwebt das Stück */ if (typeof updDeko === 'function') updDeko(); save(); },
   dekoRot(id) { if (!Array.isArray(GARD.deko)) return; const o = GARD.deko.find((d) => d.id === id); if (!o) return; sitzFrei(o); o.r = ((o.r || 0) + 1) % 4; if (typeof updDeko === 'function') updDeko(); save(); },
   dekoDel(id) { if (!Array.isArray(GARD.deko)) return; sitzFrei(GARD.deko.find((d) => d.id === id)); GARD.deko = GARD.deko.filter((d) => d.id !== id); if (!GARD.deko.length) delete GARD.deko; if (typeof updDeko === 'function') updDeko(); save(); },
   // Vogelnetz über das Beet (Erdbeeren): hält Amseln ab
@@ -15894,7 +15938,7 @@ const renderTree = (t, d) => {
   const r = TSIM[t.id], sp = OBST[t.art], v = sortOf(t.art, t.v), ul = ulOf(t.art, t.ul), G = groupsAt(t, d), geo = treeGeoAt(t, d);
   if (tGrp >= G.length || G[tGrp].L <= 0.03) tGrp = G.findIndex((g) => g.L > 0.03);
   let h = '<div class="kicker">' + sp.baum + ' · ' + t.s.age + ' Jahre · Unterlage ' + esc(ul.n) + '</div><h2>' + esc(treeName(t)) + '</h2>';
-  h += '<p class="tstage">' + esc(treeStage(t, d)) + '</p>';
+  h += '<p class="tstage">' + esc(treeStage(t, d)) + '</p><div class="btnrow"><button class="btn ghost" data-act="treeMove" data-id="' + t.id + '">Umsetzen</button></div>';
   if (!r) return h;
   const hk = r.grp.reduce((a, q) => a + q.kg * cl01((d - q.hw[0]) / Math.max(1, q.hw[1] - q.hw[0])), 0);
   h += '<div class="grid4"><div class="m"><span>Ernte ' + jahrT(st.year) + (isFut(d) || d < Math.max(...r.grp.map((q) => q.hw[1])) ? ' (erwartet)' : '') + '</span><b>' + kg(r.kg) + ' kg</b></div>'
@@ -16038,7 +16082,7 @@ const scabNote = (t, d, geht) => {
 ACT.czResist = (el) => { pArt = el.dataset.art; pV = el.dataset.v; pUl = ''; treeChoose(); };
 const czTree = (t, d) => {
   const r = TSIM[t.id], m = treeMood(t, d), q = Math.floor(d), sp = OBST[t.art];
-  let h = czHead(d) + '<div class="czBack"><button class="btn ghost" data-act="garden">‹ Garten</button><b>' + esc(treeName(t)) + '</b></div>';
+  let h = czHead(d) + '<div class="czBack"><button class="btn ghost" data-act="garden">‹ Garten</button><b>' + esc(treeName(t)) + '</b><button class="btn ghost" data-act="treeMove" data-id="' + t.id + '">Umsetzen</button></div>';
   const stars = r ? starsN(r.capKg > 0 ? Math.min(1, r.kg / (0.7 * r.capKg)) : 0) : -1;
   h += '<div class="czPlant">' + moodSVG(m.k, 54) + '<div><b>' + esc(treeShort(t)) + '</b><span class="czMood" style="color:' + MOODS[m.k][1] + '">' + MOODS[m.k][0] + '</span>' + (t.s.age + 1 >= ulOf(t.art, t.ul).ff ? starSVG(stars) : '') + '<span class="czSt">' + esc(treeStage(t, d)) + '</span>' + (st.lupe ? '<small>' + esc(m.why) + (r ? ' · Ernte ' + kg(r.kg) + ' kg' : '') + '</small>' : '') + '</div></div>';
   // Pflege: dieselben Prüfungen wie im Planungsmodus, nur was heute geht
@@ -16352,7 +16396,7 @@ const plSchritt2 = (c, P, d) => {
     if (q.spaet) return '<div class="plK aus"><b>' + pt + n + '</b><small>zu spät, ' + (SOWN[q.x] ? 'Aussaat' : 'Pflanzung') + ' bis ' + fmt((winIn(q.x, c.b) || [0, 330])[1]) + '</small></div>';
     return '<div class="plK wahl' + (P.x === q.x ? ' on' : '') + '" data-act="plX" data-ch="' + q.x + '"><button data-act="plX" data-ch="' + q.x + '" aria-pressed="' + (P.x === q.x) + '"><b>' + pt + n + '</b><small>' + plKg(P, q.w, q.x, q.t.t + 60) + '</small></button>' + (q.w.ch.length ? plChips(q.w.ch, q.x, P) : '') + '</div>';
   }).join('');
-  h += '<button class="btn ghost plAlle" data-act="plAlle" aria-expanded="' + P.alle + '">' + (P.alle ? 'Nur passende zeigen' : 'Alle ' + (CANDS.length - 1) + ' Kulturen …') + '</button><div class="note">Gelb heißt: geht, aber. Rot heißt: lieber nicht. Tipp auf ein Kästchen für die Erklärung.</div>';
+  h += '<button class="btn ghost plAlle" data-act="plAlle" aria-expanded="' + P.alle + '">' + (P.alle ? 'Nur passende zeigen' : 'Alle ' + (CANDS.length - 1) + ' Kulturen …') + '</button><div class="note">Gelb heißt: geht, aber. Rot heißt: lieber nicht. Ein Kästchen wählt die Pflanze und erklärt sich.</div>';
   return h + plFuss('<button class="btn" data-act="plGeh" data-s="3"' + (P.x ? '' : ' disabled') + '>' + (P.x ? 'Weiter: Wann?' : 'Erst etwas wählen') + '</button>');
 };
 
@@ -16451,7 +16495,7 @@ ACT.plCell = (el) => { const P = plS(), k = +el.dataset.k; st.sel = k; P.ks = pl
 ACT.plArt = (el) => { const P = plS(); P.art = el.dataset.w; P.a = null; P.info = null; refresh(true); };
 ACT.plX = (el) => { const P = plS(); P.x = el.dataset.ch; P.a = null; P.hk = null; refresh(true); };
 ACT.plAlle = () => { const P = plS(); P.alle = !P.alle; refresh(true); };
-ACT.plInfo = (el) => { const P = plS(); P.info = P.info === el.dataset.i ? null : el.dataset.i; refresh(true); };
+ACT.plInfo = (el) => { const P = plS(); const x = el.dataset.i.split('|')[0]; if (P.s === 2 && P.x !== x) { ACT.plX({ dataset: { ch: x } }); P.info = null; } P.info = P.info === el.dataset.i ? null : el.dataset.i; refresh(true); };
 ACT.plA = (el) => { plS().a = +el.dataset.a; refresh(true); };
 ACT.plAbst = (el) => { plS().ed = el.dataset.v || null; refresh(true); };
 ACT.plV = (el) => { const P = plS(); if (el.value) st.vpick[P.x] = el.value; else delete st.vpick[P.x]; refresh(true); };
@@ -16659,7 +16703,7 @@ const czPantry = (d) => {
 const czBed = (c, d) => {
   const b = c.b, m = moodOf(c, d), p = phaseOf(c, d), dd = dI(d), fd = Math.floor(d);
   let h = czHead(d);
-  h += '<div class="czBack"><button class="btn ghost" data-act="garden">‹ Garten</button><b>' + beetN(b) + '</b></div>';
+  h += '<div class="czBack"><button class="btn ghost" data-act="garden">‹ Garten</button><b>' + beetN(b) + '</b><button class="btn ghost" data-act="bedMove" data-id="' + b.id + '">Umsetzen</button></div>';
   // die ausgewählte Pflanze
   const pi = p ? c.plan.indexOf(p) : -1;
   h += '<div class="czPlant">' + moodSVG(m.k, 54) + '<div><b>' + (p ? nmK(p.k) : c.mulch ? 'Freies Feld mit Mulch' : 'Freies Feld') + '</b>' + (p ? '<span class="czMood" style="color:' + MOODS[m.k][1] + '">' + MOODS[m.k][0] + '</span>' : '') + (p && YLD[p.k] ? starSVG(starsN(c.yf[pi])) : '') + '<span class="czSt">' + esc(czStage(c, d)) + '</span>' + (TIP[m.k] ? '<span class="czTip">' + TIP[m.k] + '</span>' : '') + (st.lupe ? '<small>' + esc(m.why) + '</small>' : '') + '</div></div>';
@@ -16762,7 +16806,7 @@ const pickSay = (kg0, ks) => sayV('pick', (st.lupe ? kg(kg0) + ' kg ' : '') + li
 // ernten: was reif ist, kommt in den Korb
 const czHarvestBed = (b) => czPickShow(b);
 const czRun = (t) => {
-  const b = t.b >= 0 ? BEDS[t.b] : t.bs ? bedById(t.bs[0]) : null, bid = t.bs ? t.bs.join(',') : b ? b.id : '', spot = b ? bedSpot(b) : t.act === 'empty' || t.act === 'mend' ? { x: BARREL.x - 0.2, z: BARREL.z + tankMass().hd + 0.47 } : HEAPACT.includes(t.act) ? heapSpot() : t.act === 'pile' ? pileSpot() : t.act === 'nest' ? nestSpot() : t.pre ? shedSpot() : null;
+  const b = t.b >= 0 ? BEDS[t.b] : t.bs ? bedById(t.bs[0]) : null, bid = t.bs ? t.bs.join(',') : b ? b.id : '', spot = b ? bedSpot(b) : t.act === 'empty' || t.act === 'mend' ? tankVor() : HEAPACT.includes(t.act) ? heapSpot() : t.act === 'pile' ? pileSpot() : t.act === 'nest' ? nestSpot() : t.pre ? shedSpot() : null;
   if (NUTZACT.includes(t.act)) { nutzTun(t); return; }
   if (t.act === 'harvest') { czHarvestBed(b); return; }
   if (t.act === 'harvestT') { const tt = treeById(t.tr); if (tt) czPickShow(tt); return; }
@@ -16890,7 +16934,7 @@ document.querySelectorAll('#modeSeg button').forEach((b) => { b.onclick = () => 
 const updModeSeg = () => { const sf = stufeOf(); document.body.classList.toggle('watch', sf === 'watch'); document.querySelectorAll('#modeSeg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === sf)); };
 // ---------- Charakter-Editor ----------
 // Aussehen und Name: gespeichert, ohne jede Wirkung auf die Simulation; Kategorien & Stücke offen aus PUP_KAT / REG.chr (E18)
-const CHRL = { skin: 'Haut', hair: 'Frisur', hairC: 'Haarfarbe', beard: 'Bart', glasses: 'Brille', top: 'Farbe', topArt: 'Oberteil', over: 'Darüber', overC: 'Farbe darüber', face: 'Gesicht', pattern: 'Muster', pants: 'Beinkleid', pantsC: 'Farbe', boots: 'Schuhfarbe', bootArt: 'Schuhe', hat: 'Hut', extra: 'Accessoire' };
+const CHRL = { skin: 'Haut', hair: 'Frisur', hairC: 'Haarfarbe', beard: 'Bart', glasses: 'Brille', top: 'Farbe', topArt: 'Oberteil', over: 'Darüber', overC: 'Farbe darüber', face: 'Gesicht', pattern: 'Muster', pants: 'Beinkleid', pantsC: 'Farbe', boots: 'Schuhfarbe', bootArt: 'Schuhe', hat: 'Hut', extra: 'Accessoires', freckles: 'Haut' };
 const CHRN = Object.assign({ kurz: 'kurz', zopf: 'Zopf', locken: 'Locken', glatze: 'ohne', dutt: 'Dutt', bob: 'Bob', lang: 'lang', scheitel: 'Scheitel', pony: 'Pony', pferdeschwanz: 'Zopf hoch', sonne: 'Sonnenhut', sonnenbrille: 'Sonne', kranz: 'Kranz', kappe: 'Kappe', basecap: 'Basecap', basken: 'Baskenmütze', fischer: 'Fischerhut', hose: 'Hose', latz: 'Latzhose', stroh: 'Strohhut', muetze: 'Mütze', woll: 'Wollmütze', seidentuch: 'Seidentuch', keiner: 'keiner', uni: 'uni', streifen: 'Streifen', karo: 'Karo', jacke: 'Hemdjacke', keins: 'keins', sommersprossen: 'Sprossen', brille: 'Brille', halstuch: 'Halstuch' }, typeof PUP_KAT !== 'undefined' ? PUP_KAT.labels : {});
 // Ausschnitte für die kleinen Bilder: Kopf, Körper oder Accessoire (Kopf bis Gürtel)
 // Ausschnitte der Auswahlbilder (Figur 200 × 240): Kopf, Oberteil, Beine, Schuhe
@@ -16898,10 +16942,16 @@ const CHR_TOP = [58, 92, 84, 68], CHR_LEG = [45, 124, 110, 89], CHR_FEET = [66, 
 const CHR_HEAD = [55, 42, 90, 73], CHR_BODY = [36, 112, 128, 122], CHR_ACC = [26, 56, 148, 126];
 // Reiter: [Eigenschaft, Farbfelder oder Bilder, Ausschnitt, Reihenfolge]
 const CHRTAB = [
-  ['kopf', 'Kopf', [['skin', 'sw'], ['face', 'th', CHR_FACE], ['hair', 'th', CHR_HEAD, [3, 0, 7, 8, 9, 4, 5, 6, 1, 2]], ['hairC', 'sw'], ['beard', 'th', CHR_HEAD], ['glasses', 'th', CHR_HEAD], ['hat', 'th', CHR_HEAD]]],
-  ['kleid', 'Kleidung', [['topArt', 'th', CHR_TOP], ['top', 'sw'], ['pattern', 'th', CHR_TOP], ['over', 'th', CHR_OVER], ['overC', 'sw'], ['pants', 'th', CHR_LEG], ['pantsC', 'sw'], ['bootArt', 'th', CHR_FEET], ['boots', 'sw'], ['extra', 'th', CHR_ACC, [0, 1, 3, 4]]]],
+  ['kopf', 'Kopf', [['skin', 'sw'], ['face', 'th', CHR_FACE], ['freckles', 'm', CHR_FACE], ['hair', 'th', CHR_HEAD, [3, 0, 7, 8, 9, 4, 5, 6, 1, 2]], ['hairC', 'sw'], ['beard', 'm', CHR_HEAD], ['glasses', 'th', CHR_HEAD], ['hat', 'th', CHR_HEAD]]],
+  ['kleid', 'Kleidung', [['topArt', 'th', CHR_TOP], ['top', 'sw'], ['pattern', 'th', CHR_TOP], ['over', 'th', CHR_OVER], ['overC', 'sw'], ['pants', 'th', CHR_LEG], ['pantsC', 'sw'], ['bootArt', 'th', CHR_FEET], ['boots', 'sw'], ['extra', 'm', CHR_ACC]]],
   ['hund', 'Haustiere', []] // Schlüssel bleibt hund; Inhalt aus 67-haustiere.js
 ];
+// Reihen „m“: mehrere Teile zugleich, jeder Knopf schaltet eins an oder ab
+const CHRM = {
+  beard: { alle: () => BARTTEIL, hat: (c, v) => bartTeile(c.beard).includes(v), um: (c, v) => { const L = bartTeile(c.beard); c.beard = bartVon(L.includes(v) ? L.filter((x) => x !== v) : L.concat(v)); }, nur: (v) => ({ beard: bartVon([v]) }) },
+  extra: { alle: () => ['halstuch'].concat(isFrei('extra:seidentuch') ? ['seidentuch'] : [], ['guertel']), hat: (c, v) => extraListe(c.extra).includes(v), um: (c, v) => { const L = extraListe(c.extra); c.extra = extraVon(L.includes(v) ? L.filter((x) => x !== v) : L.filter((x) => v === 'guertel' || x === 'guertel').concat(v)); }, nur: (v) => ({ extra: v }) },
+  freckles: { alle: () => ['sommersprossen'], hat: (c) => !!c.freckles, um: (c) => { if (c.freckles) delete c.freckles; else c.freckles = true; }, nur: () => ({ freckles: true }) }
+};
 const chrIdx = (k) => ['skin', 'hair', 'hairC', 'top', 'overC', 'pantsC', 'boots'].includes(k);
 const hatLocked = (v) => !!(HATGOAL[v] && !st.goals[HATGOAL[v]]);
 const chrCrop = (cv, fn, sx, sy, sw, sh) => { const g = cv.getContext('2d'), s = Math.min(cv.width / sw, cv.height / sh); g.clearRect(0, 0, cv.width, cv.height); g.save(); g.translate((cv.width - sw * s) / 2 - sx * s, (cv.height - sh * s) / 2 - sy * s); g.scale(s, s); g.beginPath(); g.rect(sx, sy, sw, sh); g.clip(); fn(g); g.restore(); };
@@ -16922,13 +16972,13 @@ const chrIc = {
 // Namenswürfel: Namen aus dem Regionspaket, nie zweimal derselbe
 const chrNameNeu = (alt) => { const L = ((REG.names && REG.names.figur) || [CHR0.name]).filter((n) => n !== alt); return L[Math.floor(Math.random() * L.length)] || alt; };
 const chrEdit = (first) => {
-  let ch = Object.assign({}, chrNow()), tab = 'kopf', view = 'front', wx = '', raf = 0;
+  let ch = Object.assign({}, chrNow()), tab = 'kopf', view = 'front', wx = '', raf = 0, nah = 0, vor = 0; // nah: 0 ganze Figur, 1 Kopf (Reiter Kopf)
   const hist = [];
   // gesperrte Hüte lassen sich anprobieren; gespeichert bleibt der letzte freie Hut
   let keepHat = hatLocked(ch.hat) ? CHR0.hat : ch.hat;
   const keep = () => { const o = Object.assign({}, ch); if (hatLocked(o.hat)) o.hat = keepHat; else keepHat = o.hat; o.own = true; st.chr = sanChr(o); save(); };
   const seg = (id, items, cur, lab) => '<div class="cseg" id="' + id + '" role="group" aria-label="' + lab + '">' + items.map(([v, t]) => '<button data-v="' + v + '" aria-pressed="' + (v === cur) + '">' + t + '</button>').join('') + '</div>';
-  const h = '<div class="kicker">' + (first ? 'Willkommen im Garten' : 'Deine Figur') + '</div><h2 id="dlgT">' + (first ? 'Wer gärtnert hier?' : 'Figur anpassen') + '</h2>'
+  const h = '<div class="kicker">' + (first ? 'Willkommen im Garten' : 'Deine Figur') + ' · wird von selbst gespeichert</div><h2 id="dlgT">' + (first ? 'Wer gärtnert hier?' : 'Figur anpassen') + '</h2>'
     + '<div class="chrEd"><div class="chrStage"><canvas id="chrPrev" width="' + CW * 2 + '" height="' + CH * 2 + '" aria-label="Vorschau der Figur"></canvas>'
     + seg('chrView', [['front', 'Vorn'], ['side', 'Seite'], ['back', 'Hinten'], ['walk', 'Laufen'], ['water', 'Gießen']], view, 'Ansicht')
     + seg('chrWx', [['', 'Mild'], ['regen', 'Regen'], ['kalt', 'Winter'], ['heiss', 'Sommer']], wx, 'Wetter zum Anprobieren')
@@ -16941,11 +16991,11 @@ const chrEdit = (first) => {
     const box = $('#chrOptsBox'); if (!box) return;
     if (tab === 'hund') { box.innerHTML = petOpts(); petBind(box, opts); $('#chrHint').textContent = ''; return; }
     const rows = CHRTAB.find((x) => x[0] === tab)[2];
-    const itemsOf = (k) => (k === 'hat' && typeof chrHatsNow === 'function' ? chrHatsNow() : k === 'over' ? chrOverNow() : k === 'extra' ? CHR.extra.filter((v) => v !== 'seidentuch' || isFrei('extra:seidentuch')) : CHR[k]);
+    const itemsOf = (k) => (k === 'hat' && typeof chrHatsNow === 'function' ? chrHatsNow() : k === 'over' ? chrOverNow() : CHRM[k] ? CHRM[k].alle() : CHR[k]);
     box.innerHTML = rows.map(([k, kind, crop, ord]) => {
       const list = itemsOf(k);
       return '<div class="chrRow"><span>' + CHRL[k] + '</span><div class="chrOpts">' + (ord || list.map((v, i) => i)).map((i) => {
-        const v = list[i], val = chrIdx(k) ? i : v, on = ch[k] === val;
+        const v = list[i], val = chrIdx(k) ? i : v, on = kind === 'm' ? CHRM[k].hat(ch, v) : ch[k] === val;
         if (kind === 'sw' && !on && list.some((x, j) => x === v && (j < i || ch[k] === j))) return ''; // gleiche Farbe nur einmal
         if (kind === 'sw') return '<button class="sw" data-k="' + k + '" data-v="' + val + '" aria-pressed="' + on + '" aria-label="' + CHRL[k] + ' ' + (i + 1) + '" style="--c:' + v + '"></button>';
         const lock = k === 'hat' && hatLocked(v);
@@ -16955,10 +17005,10 @@ const chrEdit = (first) => {
     box.querySelectorAll('.th').forEach((b) => { const k = b.dataset.k, row = rows.find((r) => r[0] === k), v = chrIdx(k) ? +b.dataset.v : b.dataset.v;
       // Körperbilder ohne Haar/Extras, Kopf-Kategorien ohne Hut, damit Frisur, Bart und Brille frei sichtbar sind
       const clearHead = (k === 'hair' || k === 'beard' || k === 'glasses') ? { hat: 'keiner' } : {};
-      const c2 = Object.assign({}, ch, { [k]: v }, clearHead, k === 'face' ? { hair: 3, hat: 'keiner', beard: 'keiner', glasses: 'keine' } : [CHR_TOP, CHR_LEG, CHR_FEET, CHR_OVER].includes(row[2]) ? { hair: 3, extra: 'keins', beard: 'keiner' } : {});
+      const c2 = Object.assign({}, ch, CHRM[k] ? CHRM[k].nur(v) : { [k]: v }, clearHead, k === 'face' || k === 'freckles' ? { hair: 3, hat: 'keiner', beard: 'keiner', glasses: 'keine' } : [CHR_TOP, CHR_LEG, CHR_FEET, CHR_OVER].includes(row[2]) ? { hair: 3, extra: 'keins', beard: 'keiner' } : {});
       if (k === 'over') overKontrast(c2);
       chrCrop(b.querySelector('canvas'), (g) => drawChr(g, c2, 'idle', 0, false), ...row[2]); });
-    box.querySelectorAll('[data-k]').forEach((b) => { b.onclick = () => { const k = b.dataset.k; hist.push(Object.assign({}, ch)); ch[k] = chrIdx(k) ? +b.dataset.v : b.dataset.v; if (k === 'over') overKontrast(ch); keep(); opts(); const n = box.querySelector('[data-k="' + k + '"][data-v="' + b.dataset.v + '"]'); if (n) n.focus(); }; });
+    box.querySelectorAll('[data-k]').forEach((b) => { b.onclick = () => { const k = b.dataset.k; hist.push(Object.assign({}, ch)); if (CHRM[k]) CHRM[k].um(ch, b.dataset.v); else ch[k] = chrIdx(k) ? +b.dataset.v : b.dataset.v; if (k === 'over') overKontrast(ch); keep(); opts(); const n = box.querySelector('[data-k="' + k + '"][data-v="' + b.dataset.v + '"]'); if (n) n.focus(); }; });
     const gl = hatLocked(ch.hat) ? GOALS.find((x) => x[0] === HATGOAL[ch.hat]) : null;
     const wn = chrWxNote(ch);
     $('#chrHint').textContent = (gl ? CHRN[ch.hat] + ' kommt mit dem Ziel „' + gl[1] + '“. Zum Anprobieren; gespeichert bleibt ' + CHRN[keepHat] + '. ' : '') + wn;
@@ -16969,6 +17019,8 @@ const chrEdit = (first) => {
     const cv = $('#chrPrev'); if (!cv || !dlg.open) return;
     const cw = dressFor(ch, wx, wx === 'regen'); // Wetter zum Anprobieren
     const g = cv.getContext('2d'); g.clearRect(0, 0, cv.width, cv.height); g.save(); g.scale(2, 2);
+    const ziel = tab === 'kopf' && view !== 'walk' && view !== 'water' ? 1 : 0; nah = REDUCE || !vor ? ziel : nah + (ziel - nah) * Math.min(1, (t - vor) / 160); vor = t;
+    if (nah > 0.001) { const s = 1 + 1.05 * nah; g.translate(CW / 2, CH / 2); g.scale(s, s); g.translate(-CW / 2, -(CH / 2 + (82 - CH / 2) * nah)); }
     g.fillStyle = UIC.vorschauBoden; g.beginPath(); g.ellipse(CW / 2, 231, 70, 11, 0, 0, 7); g.fill();
     const blink = !REDUCE && t % 3400 < 150, br = REDUCE ? 0 : Math.floor(t / 800) % 2;
     if (view === 'walk') drawChr(g, cw, 'walk', REDUCE ? 1 : Math.floor(t / 130) % 4, false, false, { angle: 's' });
@@ -17058,7 +17110,7 @@ const gardenEditor = () => {
     if (b.form) { h += '<div class="note" style="margin:0">' + formZeile(b) + '</div><div class="btnrow"><button class="btn ghost" data-act="formInfo" data-id="' + b.id + '">Ansehen</button></div></div>'; return; }
     h += '<div class="seg" role="group" aria-label="Art"><button data-act="bedType" data-id="' + b.id + '" data-v="hoch" aria-pressed="' + (b.type === 'hoch') + '">Hochbeet</button><button data-act="bedType" data-id="' + b.id + '" data-v="boden" aria-pressed="' + (b.type === 'boden') + '">Bodenbeet</button></div>';
     h += stepper('Breite', 'bedW', m1(b.w), 'm', b.id) + stepper('Tiefe', 'bedD', m1(b.d), 'm', b.id) + (b.type === 'hoch' ? stepper('Höhe', 'bedH', Math.round(b.hh * 100), 'cm', b.id) : '');
-    h += '<div class="note" style="margin:0">' + SOIL[b.type].note + '.' + (hangText(b) ? ' ' + hangText(b) : '') + '</div></div>';
+    h += '<div class="note" style="margin:0">' + SOIL[b.type].note + '.' + (hangText(b) ? ' ' + hangText(b) : '') + '</div><div class="btnrow"><button class="btn ghost" data-act="bedMove" data-id="' + b.id + '">Umsetzen</button></div></div>';
   });
   h += '<div class="btnrow"><button class="btn ghost" data-act="addBed"' + (GARD.beds.length >= MAXBEDS ? ' disabled' : '') + '>' + (GARD.beds.length >= MAXBEDS ? 'Höchstens ' + MAXBEDS + ' Beete' : 'Beet hinzufügen') + '</button><button class="btn ghost" data-act="undo"' + (undoStack.length ? '' : ' disabled') + '>Rückgängig</button><button class="btn" data-act="gedit">Fertig</button></div>';
   return h;
@@ -17077,7 +17129,7 @@ const resizeBed = (id, nx, nz) => {
 };
 const clampBed = (s) => { const w = s.nx * CELL, d = s.nz * CELL, L = GARD.lawn, r = gRect(); s.x = Math.max(r.x0 + w / 2 + 0.12, Math.min(r.x1 - w / 2 - 0.12, s.x)); s.z = Math.max(-0.2 - L.d / 2 + d / 2 + 0.12, Math.min(-0.2 + L.d / 2 - d / 2 - 0.12, s.z)); vonMauer(s, w / 2, d / 2); };
 const clampPt = (o, m) => { const r = gRect(), tr = terrasse(); o.x = Math.max(r.x0 + m, Math.min(r.x1 - m, o.x)); o.z = Math.max(tr ? tr.zEdge + 0.15 + m : r.z0 + m, Math.min(r.z1 - m, o.z)); if (tr && !nurUnten(o.x, o.z, m)) o.z = tr.zEdge + 0.95 + m; vonBach(o, m); };
-const clampShed = (o) => { if (amHaus()) { schuppenAnsHaus(); return; } const L = GARD.lawn, tr = terrasse(), S = shedDim(); o.x = Math.max(-L.w / 2 + S.w / 2 + 0.2, Math.min(L.w / 2 - S.w / 2 - 1.05, o.x)); o.z = Math.max((tr ? tr.zEdge : -0.2 - L.d / 2) + S.d / 2 + 0.2, Math.min(-0.2 + L.d / 2 - S.d / 2 - 0.5, o.z)); };
+const clampShed = (o) => { if (amHaus()) { schuppenAnsHaus(); return; } const L = GARD.lawn, tr = terrasse(), S = shedDim(), f = shedRect(-S.w / 2 - 0.2, S.w / 2 + 1.05, -S.d / 2 - 0.2, S.d / 2 + 0.5, 0, 0, o.rot || 0); o.x = Math.max(-L.w / 2 - f.x0, Math.min(L.w / 2 - f.x1, o.x)); o.z = Math.max((tr ? tr.zEdge : -0.2 - L.d / 2) - f.z0, Math.min(-0.2 + L.d / 2 - f.z1, o.z)); };
 const gchange = (f) => { pushUndo(); f(); applyGarden(false); goal('bauen'); };
 ACT.gedit = () => { st.gedit = !st.gedit; st.gsel = null; st.tsel = null; if (st.gedit) { if (st.lvl !== 'garden') goGarden(); animTo({ el: Math.max(st.el, 50) }, 500); } refresh(true); };
 ACT.lawn = (el) => gchange(() => { const k = el.dataset.id, alt = GARD.lawn[k]; GARD.lawn[k] = Math.max(LANDMIN, Math.min(GARD.land[k], alt + 0.5 * +el.dataset.dl)); packGarden(); landRuecken(k === 'w' ? GARD.lawn.w - alt : 0, k === 'd' ? GARD.lawn.d - alt : 0); GARD.beds.forEach(clampBed); GARD.trees.forEach((t) => clampPt(t, 0.6)); clampShed(GARD.shed); clampPt(GARD.heap, 0.5); if (GARD.heap2) clampPt(GARD.heap2, 0.5); LAWN.w = GARD.lawn.w; LAWN.d = GARD.lawn.d; });
@@ -17109,17 +17161,9 @@ ACT.delBed = (el) => {
   if (el.dataset.sure !== '1') { el.dataset.sure = '1'; el.textContent = 'sicher?'; el.style.width = 'auto'; return; }
   gchange(() => { packGarden(); GARD.beds = GARD.beds.filter((s) => s.id !== el.dataset.id); st.bed = 0; st.sel = 0; });
 };
-ACT.addBed = () => { if (GARD.beds.length >= MAXBEDS) return; gchange(() => {
-  packGarden(); const id = ROMAN.find((r) => !GARD.beds.some((s) => s.id === r)) || 'N' + GARD.beds.length, L = GARD.lawn;
-  const s = { id, name: 'Neues Beet', x: 0, z: -0.2, type: 'boden', h: 0.1, nx: 4, nz: 2, cells: Array.from({ length: 8 }, () => ['.', 1, []]) };
-  // freien Platz suchen
-  let best = null; for (let z = -0.2 - L.d / 2 + 0.6; z <= -0.2 + L.d / 2 - 0.6; z += 0.3) for (let x = -L.w / 2 + 0.9; x <= L.w / 2 - 0.9; x += 0.3) {
-    const free = gelBeet(x, z, 0.72, 0.42) && !BEDS.some((b) => Math.abs(b.x - x) < b.w / 2 + 0.75 && Math.abs(b.z - z) < b.d / 2 + 0.45) && GARD.trees.concat(waldListe()).every((t) => Math.hypot(x - t.x, z - t.z) > 0.8) && !(nearShed(x, z, 0.9) || tankNah(x, z, 0.5)) && [GARD.heap, GARD.heap2].every((h) => !h || Math.hypot(x - h.x, z - h.z) > 0.9);
-    if (free && (!best || Math.abs(x) + Math.abs(z) < Math.abs(best[0]) + Math.abs(best[1]))) best = [x, z];
-  }
-  if (best) { s.x = best[0]; s.z = best[1]; }
-  GARD.beds.push(s); st.gsel = id;
-}); };
+ACT.addBed = () => bedPlaceStart(); // erst der Platz, dann das Beet (84d-umsetzen.js)
+ACT.bedMove = (el) => bedPlaceStart(el.dataset.id);
+ACT.treeMove = (el) => treeMoveStart(el.dataset.id);
 // Echtes Wetter: Messwerte (Archiv) und, im laufenden Jahr, der 7-Tage-Wetterbericht. Gesendet wird nur die Lage des Standorts.
 const doyIso = (t) => { const m = +t.slice(5, 7) - 1, d = +t.slice(8, 10); return m === 1 && d === 29 ? 0 : tagInJahr(m, d); };
 const wxPut = (o, dly, hum) => dly.time.forEach((t, i) => { const d = doyIso(t); if (!d) return; const v = (a) => (a && a[i] != null ? +a[i] : null); o.rain[d - 1] = v(dly.precipitation_sum); o.tmax[d - 1] = v(dly.temperature_2m_max); o.tmin[d - 1] = v(dly.temperature_2m_min); o.et0[d - 1] = v(dly.et0_fao_evapotranspiration); if (hum[t] != null) o.hum[d - 1] = hum[t]; });
@@ -17153,7 +17197,7 @@ const bedBlocked = (s, self) => {
   const m = hRand(self || s), w = s.nx * CELL / 2 + m, d = s.nz * CELL / 2 + m; // mit Folientunnel oder Gewächshaus darüber braucht es ringsum Platz
   if (GARD.beds.some((o) => o !== self && o.id !== s.id && Math.abs(o.x - s.x) < w + (o.nx || 4) * CELL / 2 + 0.15 + hRand(o) && Math.abs(o.z - s.z) < d + (o.nz || 3) * CELL / 2 + 0.15 + hRand(o))) return true;
   if (GARD.trees.concat(waldListe()).some((t) => Math.abs(t.x - s.x) < w + 0.3 && Math.abs(t.z - s.z) < d + 0.3)) return true;
-  if (!amHaus() && Math.abs(GARD.shed.x - s.x) < w + shedDim().w / 2 + 0.25 && Math.abs(GARD.shed.z - s.z) < d + shedDim().d / 2 + 0.25) return true;
+  { const [hw, hd] = shedHalb(); if (!amHaus() && Math.abs(GARD.shed.x - s.x) < w + hw + 0.25 && Math.abs(GARD.shed.z - s.z) < d + hd + 0.25) return true; }
   if (!gelBeet(s.x, s.z, w, d) || (m > 0.1 && [[-1, -1], [1, -1], [-1, 1], [1, 1]].some(([a, b]) => !inLawn(s.x + a * w, s.z + b * d, 0)))) return true;
   return false;
 };
@@ -17204,6 +17248,12 @@ const treeSpotAt = (x, z, art, ul) => {
   return { x: Math.round(x * 20) / 20, z: Math.round(z * 20) / 20, shade, R: u.R, H: u.H };
 };
 const treeSpots = (art, ul) => { const L = GARD.lawn, o = []; for (let x = -L.w / 2 + 0.8; x <= L.w / 2 - 0.8 + 1e-6; x += 0.5) for (let z = -0.2 - L.d / 2 + 0.8; z <= -0.2 + L.d / 2 - 0.8 + 1e-6; z += 0.5) { const s = treeSpotAt(x, z, art, ul); if (s) o.push(s); } return o; };
+// Krone in voller Größe und ihr Schatten am Boden
+const kronenBild = (G, p) => {
+  const cr = new THREE.Mesh(TPG.circ, tpCrownM); cr.scale.set(p.R, p.R, 1); cr.rotation.x = -Math.PI / 2; cr.position.set(p.x, 0.025, p.z); G.add(cr);
+  const rg = new THREE.Mesh(TPG.ring, tpRingM); rg.scale.set(p.R, p.R, 1); rg.rotation.x = -Math.PI / 2; rg.position.set(p.x, 0.03, p.z); G.add(rg);
+  const len = 0.7 * p.H, sh = new THREE.Mesh(TPG.plane, tpShadeM); sh.scale.set(2 * p.R, len, 1); sh.rotation.x = -Math.PI / 2; sh.position.set(p.x, 0.022, p.z - len / 2); G.add(sh);
+};
 const tpBuild = () => {
   tpG.children.slice().forEach((m) => tpG.remove(m));
   if (!treePlace) { tpG.visible = false; pzWeg(); return; }
@@ -17211,11 +17261,7 @@ const tpBuild = () => {
   if (treePlace.gen) { treePlace.gen.draw(tpG, treePlace.pick); tpG.visible = true; return; }
   if (treePlace.scare) { const p = treePlace.pick; if (p) { const r = new THREE.Mesh(TPG.ring, tpRingM), f = new THREE.Mesh(TPG.circ, tpCrownM); [f, r].forEach((m, i) => { m.scale.set(SCARER, SCARER, 1); m.rotation.x = -Math.PI / 2; m.position.set(p.x, 0.025 + i * 0.003, p.z); tpG.add(m); }); const dt = new THREE.Mesh(TPG.dot, tpOkM); dt.rotation.x = -Math.PI / 2; dt.position.set(p.x, 0.03, p.z); dt.renderOrder = 4; tpG.add(dt); } tpG.visible = true; return; }
   const p = treePlace.pick;
-  if (p) {
-    const cr = new THREE.Mesh(TPG.circ, tpCrownM); cr.scale.set(p.R, p.R, 1); cr.rotation.x = -Math.PI / 2; cr.position.set(p.x, 0.025, p.z); tpG.add(cr);
-    const rg = new THREE.Mesh(TPG.ring, tpRingM); rg.scale.set(p.R, p.R, 1); rg.rotation.x = -Math.PI / 2; rg.position.set(p.x, 0.03, p.z); tpG.add(rg);
-    const len = 0.7 * p.H, sh = new THREE.Mesh(TPG.plane, tpShadeM); sh.scale.set(2 * p.R, len, 1); sh.rotation.x = -Math.PI / 2; sh.position.set(p.x, 0.022, p.z - len / 2); tpG.add(sh);
-  }
+  if (p) kronenBild(tpG, p);
   tpG.visible = true;
 };
 let platzVor = false;
@@ -17226,6 +17272,7 @@ const tpBar = () => {
   // am Handy macht beim Platzwählen alles andere Platz: der ganze Garten ist frei zum Antippen
   if (document.body.classList.toggle('platzwahl', !!treePlace) !== platzVor) { platzVor = !!treePlace; if (mq.matches) { resize(); if (st.lvl === 'garden') { goGarden(); if (platzVor) pzBlick(); } } }
   if (!treePlace) return; if (objAt) objClose();
+  $('#placeDreh').hidden = !(treePlace.gen && treePlace.gen.dreh);
   const p = treePlace.pick;
   if (treePlace.gen) { placeText(treePlace.gen.text(p)); $('#placeGo').textContent = treePlace.gen.go; $('#placeGo').hidden = !p; return; }
   if (treePlace.scare) { const cov = p ? scareCovers(p.x, p.z) : []; placeText(!p ? 'Vogelscheuche: Platz im Rasen antippen' : cov.length ? 'Schützt ' + cov.join(', ') : 'Im Kreis sind keine Erdbeeren oder Kirschen'); $('#placeGo').textContent = 'Hier aufstellen'; $('#placeGo').hidden = !p; return; }
@@ -17241,7 +17288,7 @@ const treePlaceStart = (art, v, ul) => {
   if (st.lvl !== 'garden' || treeSel()) goGarden();
   holdTime(); tpBuild(); tpBar();
 };
-const treePlaceEnd = () => { treePlace = null; tpBuild(); tpBar(); dekoPlaceEnd(); };
+const treePlaceEnd = () => { const g = treePlace && treePlace.gen; treePlace = null; if (g && g.ende) g.ende(); tpBuild(); tpBar(); dekoPlaceEnd(); };
 // Tipp in den Garten: nächsten freien Platz wählen (höchstens 0,45 m daneben)
 const tpTap = (x, y) => {
   if (!treePlace) return false; if (treePlace.gen && treePlace.gen.tap) { treePlace.gen.tap(x, y); return true; } const g = groundAt(x, y); if (!g) return true;
@@ -17337,9 +17384,14 @@ const pzZeichne = (liste, rect) => {
 const pzStart = () => { const tp = treePlace, A = tp && pzArt(tp); tp.liste = A ? pzListe(A.frei) : null; if (A) pzZeichne(tp.liste, A.rect); if (tp.gen && tp.gen.start) tp.pick = tp.gen.start(tp.liste); else if (!tp.pick && tp.liste) tp.pick = pzVorschlag(tp.liste, A); };
 // Vorschlag: ein Platz ohne Schatten auf Beete, nah an der Gartenmitte, aber mit etwas Luft zum Rand des Erlaubten. Danach reicht ein Tipp auf den Knopf.
 const pzVorschlag = (L, A) => {
-  if (!L.length) return null; const R = L.map((p) => ({ p, w: Math.hypot(p.x, p.z - LAWN.z) + (p.shade && p.shade.length ? 100 : 0) - Math.min(3, L.filter((q) => Math.abs(q.x - p.x) < 0.3 && Math.abs(q.z - p.z) < 0.3).length * 0.33) })).sort((a, b) => a.w - b.w), W = treePlace.gen && treePlace.gen.wert;
+  if (!L.length) return null; const aufWeg = (p) => { const [x0, x1, z0, z1] = A.rect(p); return [[p.x, p.z], [x0, z0], [x1, z0], [x0, z1], [x1, z1]].some(([x, z]) => onPath(x, z)); }, R = L.map((p) => ({ p, w: Math.hypot(p.x, p.z - LAWN.z) + (p.shade && p.shade.length ? 100 : 0) + (aufWeg(p) ? 20 : 0) - Math.min(3, L.filter((q) => Math.abs(q.x - p.x) < 0.3 && Math.abs(q.z - p.z) < 0.3).length * 0.33) })).sort((a, b) => a.w - b.w), W = treePlace.gen && treePlace.gen.wert;
   const m = (W ? R.filter((q, i) => i % Math.ceil(R.length / 24) === 0).map((q) => ({ p: q.p, w: q.w + W(q.p) })).sort((a, b) => a.w - b.w) : R)[0].p; // teure Wertung nur für eine Auswahl
   return (treePlace.gen ? treePlace.gen.spotAt : A.frei)(m.x, m.z) || m;
+};
+// Vor dem Hinstellen drehen (gen.dreh): Die Schattierung gilt danach für den gedrehten Grundriss, die Vorschau bleibt möglichst liegen
+const pzDreh = () => {
+  const tp = treePlace, g = tp && tp.gen; if (!g || !g.dreh) return; const p = tp.pick, A = pzArt(tp); let n = 0; do { g.dreh(); tp.liste = pzListe(A.frei); } while (!tp.liste.length && ++n < 4); /* Richtungen ohne Platz überspringen */ pzZeichne(tp.liste, A.rect);
+  tp.pick = p && tp.liste.length ? pzNahe(p.x, p.z) || tp.liste.reduce((a, q) => (Math.hypot(q.x - p.x, q.z - p.z) < Math.hypot(a.x - p.x, a.z - p.z) ? q : a)) : pzVorschlag(tp.liste, A); tpBuild(); tpBar();
 };
 // Platz am Punkt oder der nächste erlaubte daneben: Wer in die grüne Fläche tippt, bekommt immer einen Platz
 const pzNahe = (x, z, halt) => { // halt: beim Verschieben bleibt die Größe, notfalls bleibt es liegen
@@ -17384,6 +17436,41 @@ const pzFuer = (w) => {
   if (w.tree) { const t = w.tree; return { frei: (x, z) => (fest({ x, z }, (o) => clampPt(o, 0.5)) && !GARD.beds.some((b) => Math.abs(b.x - x) < (b.nx || 4) * CELL / 2 + 0.3 && Math.abs(b.z - z) < (b.nz || 3) * CELL / 2 + 0.3) && !hSperrt(x, z, 0.2) && !GARD.trees.some((o) => o !== t && Math.hypot(o.x - x, o.z - z) < 0.7) ? { x, z } : null), rect: pzMitte(0.3) }; }
   const s = w.spec; return { frei: (x, z) => { const o = { id: s.id, x, z, nx: w.nx, nz: w.nz }; return fest(o, clampBed) && !bedBlocked(o, s) ? { x, z } : null; }, rect: pzMitte(w.nx * CELL / 2, w.nz * CELL / 2) };
 };
+// ---------- Beete und Obstbäume versetzen, neue Beete anlegen: erst der Platz mit Vorschau, dann „Hierher umsetzen“ ----------
+const umRest = () => { holdTime(); tpBuild(); tpBar(); };
+// ohne id: ein neues Beet (4 × 2 Felder, drehbar), sonst das vorhandene
+const bedPlaceStart = (id) => {
+  packGarden(); const s = id && GARD.beds.find((q) => q.id === id); if (id && !s) return;
+  if (!s && GARD.beds.length >= MAXBEDS) { toast('Mehr als ' + MAXBEDS + ' Beete passen nicht in den Garten.'); return; }
+  if (st.lvl !== 'garden' || treeSel()) goGarden(); objClose();
+  let nx = s ? s.nx : 4, nz = s ? s.nz : 2; const n = s ? BEDS.find((b) => b.id === id) : null, A = () => pzFuer({ id: s ? id : '', spec: s || { id: '' }, nx, nz }), nm = s ? beetQ(id) : 'Neues Beet';
+  treePlace = { pick: null, gen: {
+    ...(s ? {} : { dreh: () => { [nx, nz] = [nz, nx]; } }),
+    spotAt: (x, z) => A().frei(Math.round(x * 20) / 20, Math.round(z * 20) / 20), rect: (p) => A().rect(p),
+    wert: s ? (p) => (Math.hypot(p.x - s.x, p.z - s.z) < 0.6 ? 100 : 0) + Math.hypot(p.x - s.x, p.z - s.z) : null,
+    draw: (G, p) => { if (!p) return; const y = terraceY(p.x, p.z), w = nx * CELL, d = nz * CELL, h = Math.max(0.1, n ? n.hh : 0.1), k = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), n && !n.form ? n.box.material : BEDS[0].top.material); k.position.set(p.x, y + h / 2, p.z); G.add(k); },
+    text: (p) => (p ? nm + (s ? ' hierher umsetzen?' : ', ' + m1t(nx * CELL) + ' × ' + m1t(nz * CELL) + ' m. Die Größe änderst du danach.') : nm + ': freien Platz antippen'),
+    go: s ? 'Hierher umsetzen' : 'Hier anlegen', no: 'Dort passt das Beet nicht hin: Es braucht Abstand zu Beeten, Bäumen und Wegen.',
+    done: (p) => {
+      if (s) { CMD.bedMove(id, p.x, p.z); undoToast(nm + ' umgesetzt'); } else { const neu = CMD.bedNew(p.x, p.z, nx, nz); if (!neu) return; st.gsel = neu; undoToast('Neues Beet angelegt'); }
+      if (isCozy()) figDo({ x: p.x, z: p.z + nz * CELL / 2 + 0.4 }, 'kneel', sayV('deko'), heart); renderPanel();
+    }
+  } };
+  umRest();
+};
+const treeMoveStart = (id) => {
+  const t = treeById(id); if (!t) return; if (st.lvl !== 'garden' || treeSel()) goGarden(); objClose();
+  const ohne = (f) => { const alt = GARD.trees; GARD.trees = alt.filter((o) => o !== t); try { return f(); } finally { GARD.trees = alt; } };
+  treePlace = { pick: null, gen: {
+    spotAt: (x, z) => ohne(() => treeSpotAt(x, z, t.art, t.ul)), rect: pzMitte(0.3), wert: (p) => (Math.hypot(p.x - t.x, p.z - t.z) < 0.6 ? 100 : 0),
+    draw: (G, p) => { if (p) kronenBild(G, p); const T = TREES3[id]; if (T) { T.g.visible = !p; if (p) { const c = T.g.clone(); c.visible = true; c.position.set(p.x, terraceY(p.x, p.z), p.z); G.add(c); } } },
+    ende: () => { const T = TREES3[id]; if (T) T.g.visible = true; },
+    text: (p) => (p ? treeName(t) + ' hierher umsetzen?' + (p.shade.length ? '. Schatten auf ' + beetQs(p.shade) : '. Kein Schatten auf Beete') : treeName(t) + ': Platz antippen'),
+    go: 'Hierher umsetzen', no: 'Dort ist kein Platz: Abstand zu Beeten, Bäumen und Schuppen fehlt.',
+    done: (p) => { CMD.treeMove(id, p.x, p.z); undoToast(treeName(t) + ' umgesetzt'); if (isCozy()) figDo(treeSpot(t), 'kneel', sayV('wald_pflanz'), null, 'plant'); renderPanel(); }
+  } };
+  umRest();
+};
 // ---------- Cozy: Einstieg, Werkzeuge im Garten, Ernte, Rezepte, Kapitel-Ziele ----------
 // Alles hier ist Darstellung. Was im Modell wirkt, läuft über CMD, genau wie in der Planung.
 const MOEBS = STYLE.g('moebel'); // Farben im Stil-Paket (00e-stil-moebel.js)
@@ -17391,7 +17478,7 @@ const MOEBS = STYLE.g('moebel'); // Farben im Stil-Paket (00e-stil-moebel.js)
 // ---------- Figur: zufällig zum Start, anpassen später ----------
 const chrRandom = (name, keepDef) => {
   const pick = (a) => a[Math.floor(Math.random() * a.length)], rnd = (k) => Math.floor(Math.random() * CHR[k].length);
-  const o = { name: name || CHR0.name, skin: rnd('skin'), hair: rnd('hair'), hairC: rnd('hairC'), beard: pick(['keiner', 'keiner', 'keiner', ...CHR.beard]), glasses: pick(['keine', 'keine', 'keine', ...CHR.glasses]), top: rnd('top'), topArt: pick(CHR.topArt), over: pick(['keins', 'keins', ...chrOverNow()]), overC: rnd('overC'), face: pick(CHR.face), pattern: pick(['uni', 'uni', 'streifen', 'karo']), pants: pick(CHR.pants), pantsC: rnd('pantsC'), boots: rnd('boots'), hat: pick(CHR.hat.filter((x) => !hatLocked(x))), extra: pick(['keins', 'keins', 'sommersprossen', 'halstuch', 'guertel']) };
+  const o = { name: name || CHR0.name, skin: rnd('skin'), hair: rnd('hair'), hairC: rnd('hairC'), beard: pick(['keiner', 'keiner', 'keiner', ...CHR.beard]), glasses: pick(['keine', 'keine', 'keine', ...CHR.glasses]), top: rnd('top'), topArt: pick(['tee', 'hemd', 'pulli', 'jacke']), over: pick(['keins', 'keins', ...chrOverNow()]), overC: rnd('overC'), face: pick(CHR.face), pattern: pick(['uni', 'uni', 'streifen', 'karo']), pants: pick(['hose', 'latz', 'shorts', 'rock']), pantsC: rnd('pantsC'), boots: rnd('boots'), hat: pick(CHR.hat.filter((x) => !hatLocked(x))), extra: pick(['keins', 'keins', 'keins', 'halstuch', 'guertel']), ...(Math.random() < 0.2 ? { freckles: true } : {}) };
   overKontrast(o);
   if (keepDef && typeof REG !== 'undefined' && REG && REG.chr && REG.chr.def) Object.assign(o, { over: 'keins' }, REG.chr.def);
   return o;
@@ -17690,7 +17777,7 @@ ACT.czRund = () => {
   toast('Rundgang: ' + (n ? n + (n === 1 ? ' Handgriff' : ' Handgriffe') + ' erledigt' + (n > n0 ? ', ' + (n - n0) + (n - n0 === 1 ? ' kam' : ' kamen') + ' unterwegs dazu' : '') : '') + (mow ? (n ? ', zum Schluss' : 'Jetzt') + ' wird gemäht' : '') + '.', null, null, 7000, true); // vor den Ziel- und Rezept-Meldungen, die der Rundgang auslöst
   refresh(true);
 };
-const rgTick = () => { if ((!rgQ.length && !rgMow) || FIG.path.length || FIG.act || FIG.queue || !isCozy()) return; if (rgQ.length) figDo(...rgQ.shift()); else { rgMow = false; if (rgMaeht()) startMow(); } };
+const rgTick = () => { if ((!rgQ.length && !rgMow) || FIG.path.length || FIG.act || FIG.queue || !isCozy()) return; if (rgQ.length) vonSelbst(() => figDo(...rgQ.shift())); /* ein weiterer Schritt ist kein neuer Auftrag: die Kamera bleibt, wo man sie hingeschoben hat */ else { rgMow = false; if (rgMaeht()) startMow(); } };
 // ---------- Wunschgemüse: drei Wünsche fürs Jahr, Erinnerung zur Säzeit, Feier bei der ersten Ernte ----------
 const WISHK = kat('WISHK', ['T', 'S', 'C', 'K', 'B', 'P', 'Q', 'Z', 'L', 'E', 'F', 'b', 'U', 'Y', 'D', 'N', 'A', 'H', 'V', 'I']);
 const wishOn = () => st.wish && st.wish.y === st.year ? st.wish : null;
@@ -18371,7 +18458,7 @@ OBJX.push({
 const BKC = STYLE.g('bauten'); // Farben der Vorschau im Stil-Paket (00d-stil-bauten.js)
 const shedFits = (size) => {
   if (amHaus()) return ENGAWA[size].w <= GARD.lawn.d - oberes() - 1.6;
-  const S = SHEDSIZE[size], x0 = GARD.shed.x - S.w / 2 - 0.15, x1 = GARD.shed.x + S.w / 2 + tankRaum(), z0 = GARD.shed.z - S.d / 2 - 0.15, z1 = GARD.shed.z + S.d / 2 + 0.15;
+  const S = SHEDSIZE[size], { x0, x1, z0, z1 } = shedRect(-S.w / 2 - 0.15, S.w / 2 + tankRaum(), -S.d / 2 - 0.15, S.d / 2 + 0.15, GARD.shed.x, GARD.shed.z);
   const hit = (cx, cz, hw, hd) => cx + hw > x0 && cx - hw < x1 && cz + hd > z0 && cz - hd < z1;
   if (BEDS.some((b) => hit(b.x, b.z, b.w / 2 + 0.04, b.d / 2 + 0.04))) return false;
   if (GARD.trees.concat(waldListe()).some((t) => hit(t.x, t.z, 0.15, 0.15))) return false;
@@ -18799,7 +18886,7 @@ const visTick = () => {
     G.userData.spr = b;
   });
   if (U.pump) { // Schlauchtrommel neben der Tonne, Schlauch hängt über den Rand
-    const TM = tankMass(), rx = BARREL.x + TM.hw + 0.155, rz = BARREL.z + 0.34, hoseM = lam(BAUC.schlauchTonne);
+    const TM = tankMass(), rx = BARREL.x + tankHalb()[0] + 0.155, rz = BARREL.z + 0.34, hoseM = lam(BAUC.schlauchTonne);
     const reel = gAdd(upsG, new THREE.TorusGeometry(0.1, 0.035, 8, 18), hoseM, rx, 0.16, rz); reel.rotation.y = Math.PI / 2;
     gAdd(upsG, new THREE.BoxGeometry(0.03, 0.26, 0.03), metM, rx, 0.13, rz - 0.13); gAdd(upsG, new THREE.BoxGeometry(0.03, 0.26, 0.03), metM, rx, 0.13, rz + 0.13);
     const arc = gAdd(upsG, new THREE.TorusGeometry(0.16, 0.012, 6, 14, Math.PI), hoseM, rx - 0.24, TM.h * 0.86, BARREL.z + 0.17); arc.rotation.y = 0.5;
@@ -18829,25 +18916,28 @@ const sprTick = (t) => {
 // ---------- Schuppen umsetzen (Cozy, Objektmenü) ----------
 // Der Schuppen mit Tonnen und Werkbank braucht Rasen, mit Abstand zu Beeten, Bäumen, Kompost und Teich.
 // Die Vorschau sagt, wie viele Felder dort im Juni eine Stunde Sonne oder mehr verlieren (dasselbe Lichtmodell wie die Hecke).
-const shedFoot = (x, z) => { return { x0: x - SHED.w / 2 - (GARD.ups && GARD.ups.bench ? 0.75 : 0.15), x1: x + SHED.w / 2 + tankRaum(), z0: z - SHED.d / 2 - 0.15, z1: z + SHED.d / 2 + 0.4 }; };
-const shedSpotAt = (x, z) => {
-  x = Math.round(x * 20) / 20; z = Math.round(z * 20) / 20; const f = shedFoot(x, z);
+const shedFoot = (x, z, rot) => shedRect(-SHED.w / 2 - (GARD.ups && GARD.ups.bench ? 0.75 : 0.15), SHED.w / 2 + tankRaum(), -SHED.d / 2 - 0.15, SHED.d / 2 + 0.4, x, z, rot);
+const shedSpotAt = (x, z, rot) => {
+  x = Math.round(x * 20) / 20; z = Math.round(z * 20) / 20; const f = shedFoot(x, z, rot);
   for (const [px, pz] of [[f.x0, f.z0], [f.x1, f.z0], [f.x0, f.z1], [f.x1, f.z1]]) if (!inLawn(px, pz, -0.1)) return null;
   // Ein Weg darf unter dem Schuppen enden: mit den echten Maßen bliebe zwischen den Wegen sonst kaum ein Platz (Etappe F2)
   const S0 = shedFoot(SHED.x, SHED.z), mine = ([t, bx, bz]) => bx >= S0.x0 - 0.05 && bx <= S0.x1 + 0.05 && bz >= S0.z0 - 0.05 && bz <= S0.z1 + 0.05 && !GARD.trees.some((q) => q.x === bx && q.z === bz) && !BEDS.some((b) => b.x === bx && b.z === bz);
   if (blockers().filter((b) => !mine(b)).some(([t, bx, bz, a, b]) => { const hw = a, hd = t === 'r' ? b : a; return bx + hw > f.x0 - 0.15 && bx - hw < f.x1 + 0.15 && bz + hd > f.z0 - 0.15 && bz - hd < f.z1 + 0.15; })) return null;
   return { x, z };
 };
-const shedShadeEst = (x, z) => { const sun = sunSamples(172), HS = shedWalls(x, z); return cells.filter((c) => sun.filter(([, , sx, sy, sz]) => hedgeHit(HS, c.x, c.h, c.z, sx, sy, sz)).length >= 2); };
+const shedShadeEst = (x, z, rot) => { const sun = sunSamples(172), HS = shedWalls(x, z, rot); return cells.filter((c) => sun.filter(([, , sx, sy, sz]) => hedgeHit(HS, c.x, c.h, c.z, sx, sy, sz)).length >= 2); };
 const shedPrevG = new THREE.PlaneGeometry(1, 1);
 const shedPlaceStart = () => {
   if (st.lvl !== 'garden') goGarden(); objClose();
+  let rot = GARD.shed.rot || 0; const teile = [shedG].concat(tankMass().frei ? [] : [barrel, barrel2, hose2]).filter((m) => m.visible); // Vorschau: das Haus selbst mit Tonne
   treePlace = { pick: null, gen: {
-    spotAt: (x, z) => shedSpotAt(x, z), rect: (p) => { const f = shedFoot(p.x, p.z); return [f.x0, f.x1, f.z0, f.z1]; },
-    draw: (G, p) => { if (!p) return; const f = shedFoot(p.x, p.z), m = new THREE.Mesh(shedPrevG, pondPrevM); m.scale.set(f.x1 - f.x0, f.z1 - f.z0, 1); m.rotation.x = -Math.PI / 2; m.position.set((f.x0 + f.x1) / 2, 0.03, (f.z0 + f.z1) / 2); m.renderOrder = 3; G.add(m); },
-    text: (p) => { if (!p) return 'Schuppen: neuen Platz im Rasen antippen'; const h = shedShadeEst(p.x, p.z), b = [...new Set(h.map((c) => c.b.id))]; return h.length ? 'Hier nimmt er ' + h.length + ' Feldern (' + beetQs(b) + mj(') im Juni eine Stunde Sonne oder mehr') : 'Hier wirft er keinen Schatten auf die Beete'; },
-    wert: (p) => shedShadeEst(p.x, p.z).length + (Math.hypot(p.x - SHED.x, p.z - SHED.z) < 1.2 ? 100 : 0) /* nicht dort, wo er schon steht */, go: 'Hierher umsetzen', no: 'Dort ist kein Platz: Der Schuppen mit Tonne braucht Rasen und Abstand zu Beeten, Bäumen, Kompost und Teich.',
-    done: (p) => { CMD.shedMove({ x: p.x, z: p.z }); toast('Der Schuppen steht jetzt an seinem neuen Platz, Tonne und Werkzeug sind mit umgezogen.'); if (isCozy()) figDo({ x: p.x, z: p.z + SHED.d / 2 + 0.6 }, 'kneel', sayV('done'), heart, 'clear'); }
+    dreh: () => { rot = (rot + 90) % 360; }, ende: () => teile.forEach((m) => { m.visible = true; }),
+    spotAt: (x, z) => shedSpotAt(x, z, rot), rect: (p) => { const f = shedFoot(p.x, p.z, rot); return [f.x0, f.x1, f.z0, f.z1]; },
+    draw: (G, p) => { teile.forEach((m) => { m.visible = !p; }); if (!p) return; const W = new THREE.Group(), I = new THREE.Group(); W.position.set(p.x, 0, p.z); W.rotation.y = (rot - (GARD.shed.rot || 0)) * Math.PI / 180; I.position.set(-SHED.x, 0, -SHED.z); teile.forEach((m) => { const c = m.clone(); c.visible = true; I.add(c); }); W.add(I); G.add(W);
+      const f = shedFoot(p.x, p.z, rot), m = new THREE.Mesh(shedPrevG, pondPrevM); m.scale.set(f.x1 - f.x0, f.z1 - f.z0, 1); m.rotation.x = -Math.PI / 2; m.position.set((f.x0 + f.x1) / 2, 0.03, (f.z0 + f.z1) / 2); m.renderOrder = 3; G.add(m); },
+    text: (p) => { if (!p) return 'Schuppen: neuen Platz im Rasen antippen'; const h = shedShadeEst(p.x, p.z, rot), b = [...new Set(h.map((c) => c.b.id))]; return (h.length ? 'Hier nimmt er ' + h.length + ' Feldern (' + beetQs(b) + mj(') im Juni eine Stunde Sonne oder mehr') : 'Hier wirft er keinen Schatten auf die Beete') + '. Tür nach ' + TUERNACH[rot]; },
+    wert: (p) => shedShadeEst(p.x, p.z, rot).length + (Math.hypot(p.x - SHED.x, p.z - SHED.z) < 1.2 ? 100 : 0) /* nicht dort, wo er schon steht */, go: 'Hierher umsetzen', no: 'Dort ist kein Platz: Der Schuppen mit Tonne braucht Rasen und Abstand zu Beeten, Bäumen, Kompost und Teich.',
+    done: (p) => { CMD.shedMove({ x: p.x, z: p.z, rot }); toast('Der Schuppen steht jetzt an seinem neuen Platz, Tonne und Werkzeug sind mit umgezogen.'); if (isCozy()) figDo(shedVorn(), 'kneel', sayV('done'), heart, 'clear'); }
   } };
   holdTime(); tpBuild(); tpBar();
 };
@@ -18998,6 +19088,7 @@ const bauenItems = () => {
   const run = (fn) => () => { dlgClose = null; dlg.close(); fn(); renderPanel(); };
   return [
     ['Beete & Boden', [
+      GARD.beds.length < MAXBEDS && ['Neues Beet anlegen', 'Platz wählen, danach Größe und Bodenart', run(() => bedPlaceStart())],
       ['Beete & Gartengröße bearbeiten', 'Beete anlegen, Größe, Bodenart, Gartenmaß', run(() => ACT.gedit())],
       ['Frühbeet, Folientunnel, Gewächshaus', 'Früher säen, trockene Blätter, länger ernten', run(() => hDialog())],
       ['Permakultur-Beete', 'Hügelbeet, Kräuterspirale, Schlüssellochbeet, drei Schwestern', run(() => formDialog())],
@@ -19189,52 +19280,52 @@ const DEKO_MAX = 12;
 const DEKO_KAT = kat('DEKO_KAT', {
   plastikstuhl: {
     n: 'Plastikstuhl', desc: 'Der treue Gartenklassiker für die kurze Pause in der Sonne.',
-    unlock: 'deko:plastikstuhl', r: 0.42, s: 1, bau: 'klappstuhl',
+    unlock: 'deko:plastikstuhl', r: 0.42, m: [0.22, 0.27], s: 1, bau: 'klappstuhl',
     std: { n: 'Weißer Plastikstuhl', c: TOPF.schnee, c2: TOPF.sand }
   },
   holzbank: {
     n: 'Holzbank', desc: 'Zum Sitzen, Vespern und Schauen unter den Obstbäumen.',
-    unlock: 'deko:holzbank', r: 0.75, s: 1.3,
+    unlock: 'deko:holzbank', r: 0.75, m: [0.73, 0.25], s: 1.3,
     std: { n: 'Holzbank', c: TOPF.bronze, c2: TOPF.holz }
   },
   gelbebank: {
     n: 'Gelbe Bank', desc: 'Schmale Bank aus drei Brettern mit ausgestellten Beinen. Zum Sitzen von beiden Seiten.',
-    unlock: '', r: 0.8, s: 1, bau: 'gelbebank',
+    unlock: '', r: 0.8, m: [0.8, 0.14], s: 1, bau: 'gelbebank',
     std: { n: 'Gelbe Bank', c: TOPF.ocker, c2: TOPF.stroh }
   },
   metalltisch: {
     n: 'Metalltisch', desc: 'Runder Beistelltisch für Kanne, Tasse und Samentüten.',
-    unlock: 'deko:metalltisch', r: 0.55, s: 1.36,
+    unlock: 'deko:metalltisch', r: 0.55, m: [0.5, 0.5], s: 1.36,
     std: { n: 'Metalltisch', c: TOPF.schiefer, c2: TOPF.schieferblau }
   },
   seidenlaterne: {
     n: 'Seidenlaterne', desc: 'Aus eigener Seide gebaut, leuchtet abends warm.',
-    unlock: 'deko:seidenlaterne', r: 0.25, s: 1.2,
+    unlock: 'deko:seidenlaterne', r: 0.25, m: [0.3, 0.2], s: 1.2,
     std: { n: 'Seidenlaterne', c: TOPF.schnee, c2: TOPF.dunkelholz }
   },
   dusche: {
     n: 'Außendusche', desc: 'Erfrischung nach heißer Gartenarbeit.',
-    unlock: 'deko:dusche', r: 0.5, s: 1.55,
+    unlock: 'deko:dusche', r: 0.5, m: [0.42, 0.42], hoch: 1, s: 1.55,
     std: { n: 'Außendusche', c: TOPF.schiefer, c2: TOPF.bronze }
   },
   monobloc: {
     n: 'Monobloc-Stuhl', desc: 'Der weltweite Gartenklassiker aus weißem Kunststoff — ab den 1970ern überall zu Hause.',
-    unlock: 'deko:plastikstuhl', r: 0.42, s: 1, bau: 'monobloc',
+    unlock: 'deko:plastikstuhl', r: 0.42, m: [0.3, 0.32], s: 1, bau: 'monobloc',
     std: { n: 'Weißer Monobloc', c: TOPF.schnee, c2: TOPF.sand }
   },
   regal: {
     n: 'Gartenregal', desc: 'Für Töpfe, Saatgut, Kellen und kleine Schätze.',
-    unlock: 'deko:holzbank', r: 0.62, s: 1.6,
+    unlock: 'deko:holzbank', r: 0.62, m: [0.61, 0.25], s: 1.6,
     std: { n: 'Stahl-Holz-Regal', c: TOPF.schiefer, c2: TOPF.bronze }
   },
   brunnen: {
     n: 'Gartenbrunnen', desc: 'Funktionale Wasserstelle — tippe ihn an, um frisches Gießwasser zu schöpfen.',
-    unlock: 'deko:dusche', r: 0.58, s: 1.25,
+    unlock: 'deko:dusche', r: 0.58, m: [0.6, 0.6], s: 1.25,
     std: { n: 'Schwengelpumpe', c: TOPF.dunkelholz, c2: TOPF.schiefer }
   },
   kuebel: {
     n: 'Terrakotta-Kübel', desc: 'Funktionaler Pflanzkübel — setze ein kleines Obstbäumchen hinein.',
-    unlock: '', r: 0.4, s: 1.35,
+    unlock: '', r: 0.4, m: [0.31, 0.31], hoch: 1, s: 1.35,
     std: { n: 'Tonkübel', c: TOPF.bronze, c2: TOPF.holz }
   }
 });
@@ -19396,16 +19487,23 @@ const updDeko = () => {
 };
 
 // Platzwahl über treePlace.gen (84b-baumplatz.js)
-const dekoSpotAt = (x, z, k) => {
-  const def = DEKO_KAT[k]; if (!def) return null;
-  buildGrid();
-  const q = gIdx(x, z);
-  if (q < 0 || !GRID.free[q] || !inLawn(x, z, 0.35) || hSperrt(x, z, def.r)) return null;
-  if (imBach(x, z, def.r + 0.1) || aufBruecke(x, z)) return null;
-  if (amHaus() ? veranda().stufen.some((s) => Math.abs(z - s) < def.r + 0.3 && Math.abs(x - veranda().x1) < 0.9) : nearShed(x, z, def.r + 0.1)) return null;
-  if (GARD.trees.some((t) => Math.hypot(x - t.x, z - t.z) < 0.55)) return null;
-  if (dekoList().some((o) => Math.hypot(x - o.x, z - o.z) < Math.max(0.55, def.r + (DEKO_KAT[o.k] ? DEKO_KAT[o.k].r : 0.3) - 0.1))) return null;
-  return { x: Math.round(x * 20) / 20, z: Math.round(z * 20) / 20 };
+// Grundriss: halbe Breite und Tiefe (m), gedreht wie das Stück. hoch: ragt über die Traufe und braucht Abstand zum Dachüberstand
+const dekoHalb = (o) => { const [w, d] = DEKO_KAT[o.k].m; return (o.r || 0) % 2 ? [d, w] : [w, d]; };
+const dekoSpotAt = (x, z, k, r) => {
+  const def = DEKO_KAT[k]; if (!def) return null; x = Math.round(x * 20) / 20; z = Math.round(z * 20) / 20;
+  const [w, d] = dekoHalb({ k, r }), rund = []; for (const a of [-1, 0, 1]) for (const b of [-1, 0, 1]) rund.push([x + a * w, z + b * d]);
+  if (rund.some(([a, b]) => !inLawn(a, b, 0.02) || gelSperre(a, b, gelKey()) || imBach(a, b, 0.1) || aufBruecke(a, b) || hSperrt(a, b, 0.05) || (b - z && terraceY(a, b) !== terraceY(x, z)))) return null;
+  const deko = dekoList(); if (deko.some((o) => { const [ow, od] = dekoHalb(o); return Math.abs(o.x - x) < w + ow + 0.03 && Math.abs(o.z - z) < d + od + 0.03; })) return null;
+  // Beete, Bäume, Schuppen, Tonne, Kompost, Teich: dieselbe Liste wie für die Wege der Figur, die dort noch 0,15 m Luft hat
+  const alt = GARD.deko; let bl; GARD.deko = []; try { bl = blockers(); } finally { GARD.deko = alt; }
+  if (bl.some(([t, bx, bz, a, b]) => (t === 'r' ? Math.abs(bx - x) < w + a - 0.14 && Math.abs(bz - z) < d + b - 0.14 : Math.hypot(Math.max(0, Math.abs(bx - x) - w), Math.max(0, Math.abs(bz - z) - d)) < a - 0.08))) return null;
+  if (amHaus()) { if (veranda().stufen.some((s) => Math.abs(z - s) < d + 0.3 && Math.abs(x - veranda().x1) < w + 0.45)) return null; }
+  else if (GIBT.huette) {
+    const S = shedDim(), hit = (f) => x + w > f.x0 && x - w < f.x1 && z + d > f.z0 && z - d < f.z1, t = -0.18 * S.w;
+    if (def.hoch && hit(shedRect(-S.w / 2 - 0.62, S.w / 2 + 0.62, -S.d / 2 - 0.5, S.d / 2 + 0.5, GARD.shed.x, GARD.shed.z))) return null; // nicht durch das Dach
+    if (hit(shedRect(t - 0.5, t + 0.5, 0, S.d / 2 + 0.7, GARD.shed.x, GARD.shed.z))) return null; // die Tür bleibt frei
+  }
+  return { x, z };
 };
 const dekoFree = (v) => !v.unlock || isFrei(v.unlock);
 const dekoIcon = (k, c, c2) => {
@@ -19426,33 +19524,34 @@ const dekoPlaceStart = (k, moveId) => {
   if (!moveId && !dekoFree(v)) { toast(v.n + ' ist noch gesperrt: ' + unlockHint(v.unlock)); return; }
   if (!moveId && dekoList().length >= DEKO_MAX) { toast('Es stehen schon ' + DEKO_MAX + ' Stücke im Garten.'); return; }
   if (st.lvl !== 'garden') goGarden();
+  let r = moveId ? dekoById(moveId).r || 0 : 0; // Vierteldrehungen, vor dem Hinstellen wählbar
   treePlace = {
     gen: {
-      rect: pzMitte(Math.max(0.25, v.r)), go: moveId ? 'Hierher setzen' : 'Hier aufstellen',
+      dreh: () => { r = (r + 1) % 4; }, rect: (p) => pzMitte(...dekoHalb({ k, r }))(p), go: moveId ? 'Hierher setzen' : 'Hier aufstellen',
       no: 'Dort geht es nicht: stell es auf eine freie Stelle.',
       text: (p) => (p ? v.n + ' hier aufstellen?' : v.n + ': freien Platz antippen'),
       spotAt: (x, z) => {
         if (moveId) {
           const keep = GARD.deko;
           GARD.deko = dekoList().filter((o) => o.id !== moveId);
-          const s = dekoSpotAt(x, z, k);
+          const s = dekoSpotAt(x, z, k, r);
           GARD.deko = keep;
           return s;
         }
-        return dekoSpotAt(x, z, k);
+        return dekoSpotAt(x, z, k, r);
       },
       draw: (g, p) => {
         if (!p) return;
         const gy = typeof terraceY === 'function' ? terraceY(p.x, p.z) : 0;
-        // das Stück selbst am gewählten Platz und nur ein dünner Ring, keine Fläche
-        const cur = moveId && dekoById(moveId), m = buildDekoMesh(Object.assign({}, cur || { k, r: 0 }, { x: p.x, z: p.z, y: 0 })); if (m) g.add(m);
-        const r = new THREE.Mesh(TPG.ring, tpRingM); r.scale.set(v.r, v.r, 1); r.rotation.x = -Math.PI / 2; r.position.set(p.x, gy + 0.026, p.z); g.add(r);
+        // das Stück selbst am gewählten Platz auf seinem Grundriss
+        const cur = moveId && dekoById(moveId), m = buildDekoMesh(Object.assign({}, cur || { k }, { r, x: p.x, z: p.z, y: 0 })); if (m) g.add(m);
+        const [hw, hd] = dekoHalb({ k, r }), fl = new THREE.Mesh(TPG.plane, tpCrownM); fl.scale.set(2 * hw + 0.06, 2 * hd + 0.06, 1); fl.rotation.x = -Math.PI / 2; fl.position.set(p.x, gy + 0.026, p.z); g.add(fl);
         const alt = moveId && dekoMeshes.get(moveId); if (alt) alt.visible = false;
       },
       done: (p) => {
-        if (moveId) { CMD.dekoMove(moveId, p.x, p.z); toast(v.n + ' umgesetzt.'); }
-        else { CMD.dekoAdd(k, p.x, p.z); toast(v.n + ' steht im Garten.'); }
-        if (isCozy()) figDo({ x: p.x, z: p.z + v.r + 0.35 }, 'kneel', sayV('deko'), heart);
+        if (moveId) { CMD.dekoMove(moveId, p.x, p.z, r); toast(v.n + ' umgesetzt.'); }
+        else { CMD.dekoAdd(k, p.x, p.z, r); toast(v.n + ' steht im Garten.'); }
+        if (isCozy()) figDo({ x: p.x, z: p.z + dekoHalb({ k, r })[1] + 0.35 }, 'kneel', sayV('deko'), heart);
       }
     },
     pick: null
@@ -19489,7 +19588,7 @@ const openDekoObj = (id) => {
           ts.forEach((tk) => { const sp = typeof OBST !== 'undefined' && OBST[tk]; if (sp) acts.push(['dtree:' + tk, (cur.tree === tk ? '✓ ' : '') + sp.n + ' setzen', true]); });
           if (cur.tree) acts.push(['dtree:', 'Bäumchen entfernen', true]);
         }
-        acts.push(['drot', 'Drehen (90°)', true], ['dmove', 'Umsetzen', true], ['ddel', 'Abbauen', true], ['dcat', 'Anderes aufstellen', true]);
+        acts.push(['drot', 'Drehen', true], ['dmove', 'Umsetzen', true], ['ddel', 'Abbauen', true], ['dcat', 'Anderes aufstellen', true]);
         const curTree = cur.tree && typeof OBST !== 'undefined' && OBST[cur.tree] ? ' · Bepflanzt mit ' + OBST[cur.tree].n + '.' : '';
         return { t: cv.n, i: cv.desc + curTree, a: acts };
       },
@@ -19511,7 +19610,7 @@ const openDekoObj = (id) => {
           return;
         }
         if (a === 'dcat') { objClose(); ACT.bauen('Möbel & Deko'); return; }
-        if (a === 'drot') { CMD.dekoRot(id); return; }
+        if (a === 'drot') { const q = ohneDeko(id, () => [1, 2, 3].find((n) => dekoSpotAt(cur.x, cur.z, cur.k, ((cur.r || 0) + n) % 4) || n === 2)); for (let n = 0; n < q; n++) CMD.dekoRot(id); return; } // was quer nicht passt, dreht gleich um 180°
         if (a === 'dmove') { objClose(); dekoPlaceStart(cur.k, id); return; }
         if (a === 'ddel') { objClose(); pushUndo(); CMD.dekoDel(id); undoToast(v.n + ' abgebaut.'); }
       }
@@ -19770,7 +19869,7 @@ const artBilder = (arten, bau) => {
 // Passt der Speicher an die Ostwand? Geprüft wird nur der Platz, den die neue Art zusätzlich braucht.
 const tankPasst = (k) => {
   const M = tankMass(k); if (M.frei) return true; if (amHaus()) return SHED.w / 2 + M.off + M.hw - SHED.z - 0.2 < LAWN.d / 2 + 0.05;
-  const cx = SHED.x + SHED.w / 2 + M.off, cz = SHED.z + 0.3, hw = M.hw + 0.05, hd = M.hd + 0.05, z0 = cz - hd - (GARD.tank2 ? 2 * M.hd + 0.1 : 0), z1 = cz + hd, x0 = cx - hw, x1 = cx + hw;
+  const lx = SHED.w / 2 + M.off, hw = M.hw + 0.05, hd = M.hd + 0.05, { x0, x1, z0, z1 } = shedRect(lx - hw, lx + hw, 0.3 - hd - (GARD.tank2 ? 2 * M.hd + 0.1 : 0), 0.3 + hd, SHED.x, SHED.z);
   const hit = (x, z, a, b) => x + a > x0 && x - a < x1 && z + b > z0 && z - b < z1;
   return x1 < LAWN.x + LAWN.w / 2 && z0 > LAWN.z - LAWN.d / 2 && !BEDS.some((b) => hit(b.x, b.z, b.w / 2, b.d / 2)) && !GARD.trees.some((t) => hit(t.x, t.z, 0.15, 0.15)) && ![GARD.heap, GARD.heap2].some((h) => h && hit(h.x, h.z, 0.45, 0.45)) && !(GARD.pond && hit(GARD.pond.x, GARD.pond.z, pondWD()[0] / 2, pondWD()[1] / 2)) && !dekoList().some((o) => hit(o.x, o.z, 0.3, 0.3));
 };
@@ -20782,6 +20881,11 @@ const dlgHead = (root) => {
 const dlgZu = () => { const f = dlgClose; dlgClose = null; if (f) f(); };
 const modal = (html, bind, onClose) => { if (!dlg.open) dlgZu(); dlg.classList.remove('wide'); $('#dlgIn').innerHTML = html; dlgHead($('#dlgIn')); sperrZeile($('#dlgIn')); dlgClose = onClose || null; if (bind) bind($('#dlgIn')); if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; $('#dlgIn').scrollTop = 0; };
 dlg.addEventListener('click', (e) => { if (e.target === dlg || (e.target.closest && e.target.closest('[data-x="close"]'))) dlg.close(); });
+// Geht es weiter unten weiter? Dann blendet der untere Rand aus und ein Pfeil zeigt hin (.mehr in shell.html)
+[[dlg, $('#dlgIn')], [$('#away'), $('#awayIn')], [$('#seedSheet'), $('#seedSheet')]].forEach(([wo, el]) => {
+  let q = 0; const zeig = () => { q = 0; wo.classList.toggle('mehr', el.scrollHeight - el.scrollTop - el.clientHeight > 14); }, bald = () => { if (!q) q = requestAnimationFrame(zeig); };
+  el.addEventListener('scroll', bald, { passive: true }); new ResizeObserver(bald).observe(el); new MutationObserver(bald).observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'open'] });
+});
 // Karte: meldet sich von selbst, steht neben dem Garten und sperrt nichts (docs/stil/meldungen.md).
 // ms: schließt sich nach dieser Zeit allein, außer jemand liest gerade darin (Maus darüber, angetippt oder mit Tab angesteuert)
 const karteEl = $('#away'); let karteClose = null, karteT = 0;
@@ -21769,7 +21873,7 @@ const seatSpot = (k, dk, s, t) => {
 };
 // Pausenplätze: x, z = wo die Figur sitzt; tx, tz, ty = wo Tasse und Brotzeit stehen; roof = unter dem Dach; shade = im Schatten
 const RASTSPOT = {
-  werkbank: () => (GARD.ups && GARD.ups.bench ? amHaus() ? (([x, z], [tx, tz]) => ({ k: 'werkbank', x, z, tx, tz, ty: 0.92 + bodenY(), roof: 1, shade: 1 }))(shedW(SHED.w / 2 - 1.05, 0.3), shedW(...werkbankLok())) : { k: 'werkbank', x: SHED.x - SHED.w / 2 - 1.1, z: SHED.z + 0.04, tx: SHED.x - SHED.w / 2 - WERKB.x, tz: SHED.z, ty: 0.92, roof: 1, shade: 1 } : null),
+  werkbank: () => (GARD.ups && GARD.ups.bench ? amHaus() ? (([x, z], [tx, tz]) => ({ k: 'werkbank', x, z, tx, tz, ty: 0.92 + bodenY(), roof: 1, shade: 1 }))(shedW(SHED.w / 2 - 1.05, 0.3), shedW(...werkbankLok())) : (([x, z], [tx, tz]) => ({ k: 'werkbank', x, z, tx, tz, ty: 0.92, roof: 1, shade: 1 }))(shedW(-SHED.w / 2 - 1.1, 0.04), shedW(-SHED.w / 2 - WERKB.x, 0)) : null),
   schwelle: () => { if (amHaus()) { const [x, z] = shedW(0.9, 0.3), [tx, tz] = shedW(1.4, 0.35); return { k: 'schwelle', x, z, tx, tz, ty: bodenY(), roof: 1, shade: 1 }; } const [x, z] = rastShed(-0.18 * SHED.w, SHED.d / 2 + 0.4), [tx, tz] = rastShed(-0.18 * SHED.w + 0.5, SHED.d / 2 + 0.45); return { k: 'schwelle', x, z, tx, tz, ty: 0, roof: +GIBT.huette, shade: +GIBT.huette }; },
   rasenrand: () => ({ k: 'rasenrand', x: LAWN.x + LAWN.w * 0.12, z: LAWN.z + LAWN.d / 2 - 0.45, tx: LAWN.x + LAWN.w * 0.12 + 0.32, tz: LAWN.z + LAWN.d / 2 - 0.4, ty: 0, roof: 0, shade: 0 }),
   mauer: () => (edgeSeiten('trockenmauer').some((s) => s === 'S' || s === 'W') ? { k: 'mauer', x: LAWN.x - LAWN.w / 2 + 0.6, z: LAWN.z + LAWN.d / 2 - 0.5, tx: LAWN.x - LAWN.w / 2 + 0.9, tz: LAWN.z + LAWN.d / 2 - 0.45, ty: 0, roof: 0, shade: 0 } : null),
@@ -21940,7 +22044,7 @@ const vorhRand = (p) => Math.min(LAWN.w / 2 - Math.abs(p.x - LAWN.x), LAWN.d / 2
 const vorhBeste = (liste, wert) => liste.reduce((a, p) => { const w = wert(p); return !a || w > a.w ? { x: p.x, z: p.z, w } : a; }, null);
 const bettNah = (x, z, m, ohne) => GARD.beds.some((b) => b.id !== ohne && Math.abs(b.x - x) < (b.nx || 4) * CELL / 2 + m && Math.abs(b.z - z) < (b.nz || 3) * CELL / 2 + m);
 // Sitzplätze: nicht auf dem Weg, nicht im Beet, lieber mit Blick auf den Garten als an seinem Rand
-const sitzPlatz = (k, x, z) => (dekoSpotAt(x, z, k) && !onPath(x, z) && !bettNah(x, z, DEKO_KAT[k].r + 0.35) && !extraBlocked(x, z, DEKO_KAT[k].r) && !GARD.trees.some((t) => Math.hypot(t.x - x, t.z - z) < DEKO_KAT[k].r + 0.5) ? { x: Math.round(x * 20) / 20, z: Math.round(z * 20) / 20 } : null);
+const sitzPlatz = (k, x, z, r) => (dekoSpotAt(x, z, k, r) && !onPath(x, z) && !bettNah(x, z, DEKO_KAT[k].r + 0.35) && !extraBlocked(x, z, DEKO_KAT[k].r) && !GARD.trees.some((t) => Math.hypot(t.x - x, t.z - z) < DEKO_KAT[k].r + 0.5) ? { x: Math.round(x * 20) / 20, z: Math.round(z * 20) / 20 } : null);
 const ohneDeko = (id, f) => { const alt = GARD.deko; GARD.deko = dekoList().filter((o) => o.id !== id); try { return f(); } finally { GARD.deko = alt; } };
 const vorhBeetFrei = (s) => { const ref = { id: s.id, spec: s, nx: s.nx, nz: s.nz }, A = pzFuer(ref), w = s.nx * CELL / 2, d = s.nz * CELL / 2; // dazu ein Gang ringsum und Abstand zu allem, was herumsteht
   return (x, z) => { if (!A.frei(x, z)) return null; for (const a of [-1, 0, 1]) for (const b of [-1, 0, 1]) if (onPath(x + a * w, z + b * d)) return null; const nah = (o, r) => o && Math.abs(o.x - x) < w + r && Math.abs(o.z - z) < d + r;
@@ -21966,12 +22070,12 @@ const VORH = {
     n: 'Sitzplatz umstellen', tage: 1, fertig: 'Der Sitzplatz hat jetzt mehr Sonne.',
     such: () => {
       const o = dekoList().filter((q) => VSITZ.includes(q.k) && !q.tree && !dekoList().some((t) => t.k === 'metalltisch' && Math.hypot(t.x - q.x, t.z - q.z) < 1.6)).map((q) => ({ q, s: vorhSonne(q.x, q.z, 0.6) })).filter((q) => q.s < 0.5).sort((a, b) => a.s - b.s)[0]; if (!o) return null;
-      const p = ohneDeko(o.q.id, () => vorhBeste(vorhListe((x, z) => sitzPlatz(o.q.k, x, z)), (c) => Math.min(0.85, vorhSonne(c.x, c.z, 0.6)) - 0.03 * Math.hypot(c.x - o.q.x, c.z - o.q.z)));
+      const p = ohneDeko(o.q.id, () => vorhBeste(vorhListe((x, z) => sitzPlatz(o.q.k, x, z, o.q.r)), (c) => Math.min(0.85, vorhSonne(c.x, c.z, 0.6)) - 0.03 * Math.hypot(c.x - o.q.x, c.z - o.q.z)));
       return p && vorhSonne(p.x, p.z, 0.6) > o.s + 0.25 ? { x: p.x, z: p.z, id: o.q.id, g: dekoVar(o.q.k).n + ': Am alten Platz ist meistens Schatten.' } : null;
     },
-    ok: (v) => { const o = dekoById(v.id); return !!o && !!ohneDeko(v.id, () => sitzPlatz(o.k, v.x, v.z)); },
+    ok: (v) => { const o = dekoById(v.id); return !!o && !!ohneDeko(v.id, () => sitzPlatz(o.k, v.x, v.z, o.r)); },
     tu: (v) => { const o = dekoById(v.id), r = { ox: o.x, oz: o.z }; CMD.dekoMove(v.id, v.x, v.z); buildGrid(); return r; },
-    weg: (e) => { const o = dekoById(e.id); if (!o || !ohneDeko(e.id, () => dekoSpotAt(e.ox, e.oz, o.k))) return false; CMD.dekoMove(e.id, e.ox, e.oz); buildGrid(); return true; }
+    weg: (e) => { const o = dekoById(e.id); if (!o || !ohneDeko(e.id, () => dekoSpotAt(e.ox, e.oz, o.k, o.r))) return false; CMD.dekoMove(e.id, e.ox, e.oz); buildGrid(); return true; }
   },
   sitz: {
     n: 'Bank aufstellen', tage: 1, fertig: 'Jetzt gibt es einen Platz zum Sitzen.',
@@ -22856,7 +22960,7 @@ $('#wheelTog').onclick = () => { setWheelMin(!st.wheelMin); save(); }; if (st.wh
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && n2.classList.contains('open')) ansicht(false); });
   if (typeof updTabBadge === 'function') updTabBadge();
 }
-$('#brushOff').onclick = () => { st.brush = null; updBrushBar(); renderPanel(); }; $('#placeGo').onclick = () => treePlaceGo(); $('#placeOff').onclick = () => treePlaceEnd(); $('#brushRow').onclick = () => czRow(); $('#brushAll').onclick = () => czBedAll(); $('#pausePill').onclick = () => setSpeed(st.realCal ? REALSPEED : 0.05); updBrushBar();
+$('#brushOff').onclick = () => { st.brush = null; updBrushBar(); renderPanel(); }; $('#placeGo').onclick = () => treePlaceGo(); $('#placeOff').onclick = () => treePlaceEnd(); $('#placeDreh').onclick = () => pzDreh(); $('#brushRow').onclick = () => czRow(); $('#brushAll').onclick = () => czBedAll(); $('#pausePill').onclick = () => setSpeed(st.realCal ? REALSPEED : 0.05); updBrushBar();
 czTempoMark();
 requestAnimationFrame(loop);
 if (gardReset) { save(); setTimeout(() => toast('Neuer Standardgarten: dein Garten wurde einmalig auf die neue Vorlage gesetzt. Tagebuch, Ziele und Figur bleiben.'), 600); }

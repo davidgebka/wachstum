@@ -21,7 +21,7 @@ const gardenEditor = () => {
     if (b.form) { h += '<div class="note" style="margin:0">' + formZeile(b) + '</div><div class="btnrow"><button class="btn ghost" data-act="formInfo" data-id="' + b.id + '">Ansehen</button></div></div>'; return; }
     h += '<div class="seg" role="group" aria-label="Art"><button data-act="bedType" data-id="' + b.id + '" data-v="hoch" aria-pressed="' + (b.type === 'hoch') + '">Hochbeet</button><button data-act="bedType" data-id="' + b.id + '" data-v="boden" aria-pressed="' + (b.type === 'boden') + '">Bodenbeet</button></div>';
     h += stepper('Breite', 'bedW', m1(b.w), 'm', b.id) + stepper('Tiefe', 'bedD', m1(b.d), 'm', b.id) + (b.type === 'hoch' ? stepper('Höhe', 'bedH', Math.round(b.hh * 100), 'cm', b.id) : '');
-    h += '<div class="note" style="margin:0">' + SOIL[b.type].note + '.' + (hangText(b) ? ' ' + hangText(b) : '') + '</div></div>';
+    h += '<div class="note" style="margin:0">' + SOIL[b.type].note + '.' + (hangText(b) ? ' ' + hangText(b) : '') + '</div><div class="btnrow"><button class="btn ghost" data-act="bedMove" data-id="' + b.id + '">Umsetzen</button></div></div>';
   });
   h += '<div class="btnrow"><button class="btn ghost" data-act="addBed"' + (GARD.beds.length >= MAXBEDS ? ' disabled' : '') + '>' + (GARD.beds.length >= MAXBEDS ? 'Höchstens ' + MAXBEDS + ' Beete' : 'Beet hinzufügen') + '</button><button class="btn ghost" data-act="undo"' + (undoStack.length ? '' : ' disabled') + '>Rückgängig</button><button class="btn" data-act="gedit">Fertig</button></div>';
   return h;
@@ -40,7 +40,7 @@ const resizeBed = (id, nx, nz) => {
 };
 const clampBed = (s) => { const w = s.nx * CELL, d = s.nz * CELL, L = GARD.lawn, r = gRect(); s.x = Math.max(r.x0 + w / 2 + 0.12, Math.min(r.x1 - w / 2 - 0.12, s.x)); s.z = Math.max(-0.2 - L.d / 2 + d / 2 + 0.12, Math.min(-0.2 + L.d / 2 - d / 2 - 0.12, s.z)); vonMauer(s, w / 2, d / 2); };
 const clampPt = (o, m) => { const r = gRect(), tr = terrasse(); o.x = Math.max(r.x0 + m, Math.min(r.x1 - m, o.x)); o.z = Math.max(tr ? tr.zEdge + 0.15 + m : r.z0 + m, Math.min(r.z1 - m, o.z)); if (tr && !nurUnten(o.x, o.z, m)) o.z = tr.zEdge + 0.95 + m; vonBach(o, m); };
-const clampShed = (o) => { if (amHaus()) { schuppenAnsHaus(); return; } const L = GARD.lawn, tr = terrasse(), S = shedDim(); o.x = Math.max(-L.w / 2 + S.w / 2 + 0.2, Math.min(L.w / 2 - S.w / 2 - 1.05, o.x)); o.z = Math.max((tr ? tr.zEdge : -0.2 - L.d / 2) + S.d / 2 + 0.2, Math.min(-0.2 + L.d / 2 - S.d / 2 - 0.5, o.z)); };
+const clampShed = (o) => { if (amHaus()) { schuppenAnsHaus(); return; } const L = GARD.lawn, tr = terrasse(), S = shedDim(), f = shedRect(-S.w / 2 - 0.2, S.w / 2 + 1.05, -S.d / 2 - 0.2, S.d / 2 + 0.5, 0, 0, o.rot || 0); o.x = Math.max(-L.w / 2 - f.x0, Math.min(L.w / 2 - f.x1, o.x)); o.z = Math.max((tr ? tr.zEdge : -0.2 - L.d / 2) - f.z0, Math.min(-0.2 + L.d / 2 - f.z1, o.z)); };
 const gchange = (f) => { pushUndo(); f(); applyGarden(false); goal('bauen'); };
 ACT.gedit = () => { st.gedit = !st.gedit; st.gsel = null; st.tsel = null; if (st.gedit) { if (st.lvl !== 'garden') goGarden(); animTo({ el: Math.max(st.el, 50) }, 500); } refresh(true); };
 ACT.lawn = (el) => gchange(() => { const k = el.dataset.id, alt = GARD.lawn[k]; GARD.lawn[k] = Math.max(LANDMIN, Math.min(GARD.land[k], alt + 0.5 * +el.dataset.dl)); packGarden(); landRuecken(k === 'w' ? GARD.lawn.w - alt : 0, k === 'd' ? GARD.lawn.d - alt : 0); GARD.beds.forEach(clampBed); GARD.trees.forEach((t) => clampPt(t, 0.6)); clampShed(GARD.shed); clampPt(GARD.heap, 0.5); if (GARD.heap2) clampPt(GARD.heap2, 0.5); LAWN.w = GARD.lawn.w; LAWN.d = GARD.lawn.d; });
@@ -72,17 +72,9 @@ ACT.delBed = (el) => {
   if (el.dataset.sure !== '1') { el.dataset.sure = '1'; el.textContent = 'sicher?'; el.style.width = 'auto'; return; }
   gchange(() => { packGarden(); GARD.beds = GARD.beds.filter((s) => s.id !== el.dataset.id); st.bed = 0; st.sel = 0; });
 };
-ACT.addBed = () => { if (GARD.beds.length >= MAXBEDS) return; gchange(() => {
-  packGarden(); const id = ROMAN.find((r) => !GARD.beds.some((s) => s.id === r)) || 'N' + GARD.beds.length, L = GARD.lawn;
-  const s = { id, name: 'Neues Beet', x: 0, z: -0.2, type: 'boden', h: 0.1, nx: 4, nz: 2, cells: Array.from({ length: 8 }, () => ['.', 1, []]) };
-  // freien Platz suchen
-  let best = null; for (let z = -0.2 - L.d / 2 + 0.6; z <= -0.2 + L.d / 2 - 0.6; z += 0.3) for (let x = -L.w / 2 + 0.9; x <= L.w / 2 - 0.9; x += 0.3) {
-    const free = gelBeet(x, z, 0.72, 0.42) && !BEDS.some((b) => Math.abs(b.x - x) < b.w / 2 + 0.75 && Math.abs(b.z - z) < b.d / 2 + 0.45) && GARD.trees.concat(waldListe()).every((t) => Math.hypot(x - t.x, z - t.z) > 0.8) && !(nearShed(x, z, 0.9) || tankNah(x, z, 0.5)) && [GARD.heap, GARD.heap2].every((h) => !h || Math.hypot(x - h.x, z - h.z) > 0.9);
-    if (free && (!best || Math.abs(x) + Math.abs(z) < Math.abs(best[0]) + Math.abs(best[1]))) best = [x, z];
-  }
-  if (best) { s.x = best[0]; s.z = best[1]; }
-  GARD.beds.push(s); st.gsel = id;
-}); };
+ACT.addBed = () => bedPlaceStart(); // erst der Platz, dann das Beet (84d-umsetzen.js)
+ACT.bedMove = (el) => bedPlaceStart(el.dataset.id);
+ACT.treeMove = (el) => treeMoveStart(el.dataset.id);
 // Echtes Wetter: Messwerte (Archiv) und, im laufenden Jahr, der 7-Tage-Wetterbericht. Gesendet wird nur die Lage des Standorts.
 const doyIso = (t) => { const m = +t.slice(5, 7) - 1, d = +t.slice(8, 10); return m === 1 && d === 29 ? 0 : tagInJahr(m, d); };
 const wxPut = (o, dly, hum) => dly.time.forEach((t, i) => { const d = doyIso(t); if (!d) return; const v = (a) => (a && a[i] != null ? +a[i] : null); o.rain[d - 1] = v(dly.precipitation_sum); o.tmax[d - 1] = v(dly.temperature_2m_max); o.tmin[d - 1] = v(dly.temperature_2m_min); o.et0[d - 1] = v(dly.et0_fao_evapotranspiration); if (hum[t] != null) o.hum[d - 1] = hum[t]; });
@@ -116,7 +108,7 @@ const bedBlocked = (s, self) => {
   const m = hRand(self || s), w = s.nx * CELL / 2 + m, d = s.nz * CELL / 2 + m; // mit Folientunnel oder Gewächshaus darüber braucht es ringsum Platz
   if (GARD.beds.some((o) => o !== self && o.id !== s.id && Math.abs(o.x - s.x) < w + (o.nx || 4) * CELL / 2 + 0.15 + hRand(o) && Math.abs(o.z - s.z) < d + (o.nz || 3) * CELL / 2 + 0.15 + hRand(o))) return true;
   if (GARD.trees.concat(waldListe()).some((t) => Math.abs(t.x - s.x) < w + 0.3 && Math.abs(t.z - s.z) < d + 0.3)) return true;
-  if (!amHaus() && Math.abs(GARD.shed.x - s.x) < w + shedDim().w / 2 + 0.25 && Math.abs(GARD.shed.z - s.z) < d + shedDim().d / 2 + 0.25) return true;
+  { const [hw, hd] = shedHalb(); if (!amHaus() && Math.abs(GARD.shed.x - s.x) < w + hw + 0.25 && Math.abs(GARD.shed.z - s.z) < d + hd + 0.25) return true; }
   if (!gelBeet(s.x, s.z, w, d) || (m > 0.1 && [[-1, -1], [1, -1], [-1, 1], [1, 1]].some(([a, b]) => !inLawn(s.x + a * w, s.z + b * d, 0)))) return true;
   return false;
 };

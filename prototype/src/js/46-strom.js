@@ -11,12 +11,12 @@
 // gewählten Reihenfolge, der Überschuss lädt den Akku, der Rest verfällt. Abends kommt alles aus dem Akku.
 const pvmOf = () => (LOCS[GARD.loc] && LOCS[GARD.loc].pvm) || LOCS.ulm.pvm; // kWh je kWp und Tag, Januar bis Dezember
 const PVKWP = 0.4, BATT = 1.0;
-// Lage der Module: [Neigung, Abweichung von Süden (Ost negativ), Anteil] im Bogenmaß, dazu der Text. Ein gedrehter Schuppen (rot 90) schaut nach Osten.
+// Lage der Module: [Neigung, Abweichung von Süden (Ost negativ), Anteil] im Bogenmaß, dazu der Text. Pultdächer fallen zur Tür hin ab, der Schuppen lässt sich in vier Richtungen drehen.
 const pvLage = (k) => {
-  k = k || kitOf(); const D = shedDim(k).d, stil = stilOf(k), ost = GARD.shed.rot === 90, r = Math.PI / 180, n = Math.max(1, k.solar || 0), a = Math.ceil(n / 2) / n;
-  if (k.roof === 'sattel') { const b = Math.atan(2 * (STEIG[stil] || STEIG.gartenhaus)); return { f: ost ? [[b, 0, a], [b, 180 * r, 1 - a]] : [[b, -90 * r, a], [b, 90 * r, 1 - a]], t: Math.round(b / r) + '° geneigt nach ' + (ost ? 'Süden und Norden' : 'Osten und Westen') }; }
-  if (k.roof === 'flach') return { f: [[PVFLACH, ost ? -90 * r : 0, 1]], t: 'mit 10° nach ' + (ost ? 'Osten' : 'Süden') + ' aufgeständert' };
-  const b = Math.atan(0.3 * (stil === 'rustico' ? 0.75 : 1) + 0.05 / D); return { f: [[b, ost ? -90 * r : 0, 1]], t: Math.round(b / r) + '° geneigt nach ' + (ost ? 'Osten' : 'Süden') };
+  k = k || kitOf(); const D = shedDim(k).d, stil = stilOf(k), rot = GARD.shed.rot || 0, quer = rot % 180 !== 0, vorn = { 0: 0, 90: -90, 180: 180, 270: 90 }[rot], r = Math.PI / 180, n = Math.max(1, k.solar || 0), a = Math.ceil(n / 2) / n;
+  if (k.roof === 'sattel') { const b = Math.atan(2 * (STEIG[stil] || STEIG.gartenhaus)); return { f: quer ? [[b, 0, a], [b, 180 * r, 1 - a]] : [[b, -90 * r, a], [b, 90 * r, 1 - a]], t: Math.round(b / r) + '° geneigt nach ' + (quer ? 'Süden und Norden' : 'Osten und Westen') }; }
+  if (k.roof === 'flach') return { f: [[PVFLACH, vorn * r, 1]], t: 'mit 10° nach ' + TUERNACH[rot] + ' aufgeständert' };
+  const b = Math.atan(0.3 * (stil === 'rustico' ? 0.75 : 1) + 0.05 / D); return { f: [[b, vorn * r, 1]], t: Math.round(b / r) + '° geneigt nach ' + TUERNACH[rot] };
 };
 // Tagessummen in Monatsmitte: Strahlung außerhalb der Lufthülle (kWh/m²) und direkte Strahlung auf der Fläche im Verhältnis zur Ebene
 const pvGeo = (m, b, az) => {

@@ -51,4 +51,7 @@ const sanSpeicher = (g) => {
   if (A.frei && p && Number.isFinite(p.x) && Number.isFinite(p.z)) { g.tankAt = { x: Math.max(-10, Math.min(10, p.x)), z: Math.max(-10, Math.min(10, p.z)) }; delete g.tank2; } else { delete g.tankAt; if (A.frei) delete g.tankArt; }
 };
 // Steht der freie Speicher näher als m Meter an diesem Punkt? (Pflanzplätze, neue Beete)
+// Speicher am Schuppen dreht sich mit: halbe Maße im Garten und der Platz davor
+const tankHalb = () => { const M = tankMass(); return !M.frei && !amHaus() && GARD.shed.rot % 180 ? [M.hd, M.hw] : [M.hw, M.hd]; };
+const tankVor = () => { const M = tankMass(), a = M.frei || amHaus() ? 0 : (GARD.shed.rot || 0) * Math.PI / 180, w = M.hd + 0.47; return { x: BARREL.x + Math.sin(a) * w - 0.05 * Math.cos(a), z: BARREL.z + Math.cos(a) * w + 0.05 * Math.sin(a) }; };
 const tankNah = (x, z, m) => !!GARD.tankAt && Math.hypot(x - GARD.tankAt.x, z - GARD.tankAt.z) < TANKART[tankArtK()].hw + m;

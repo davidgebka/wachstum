@@ -85,11 +85,11 @@ const callOwnCat = (i) => { const P = pcatOf(i); pcatGo(P, FIG.x + 0.35, FIG.z +
 const petOpts = () => {
   const cnt = {}, att = (S, k, v, j) => 'data-' + S.pre + 'k="' + k + '" data-' + S.pre + 'v="' + v + '" data-' + S.pre + 'i="' + j + '"';
   const boxes = GARD.pets.map((p) => {
-    const S = PETSP[p.sp], j = cnt[p.sp] = (cnt[p.sp] || 0) + 1, i = j - 1, id = S.id + (i ? i : ''), btn = (k, v, lab, on, col) => '<button class="' + (col ? 'sw' : 'chipb') + '" ' + att(S, k, v, i) + ' aria-pressed="' + on + '"' + (col ? ' aria-label="' + lab + '" style="--c:' + col + '"' : '') + '>' + (col ? '' : lab) + '</button>';
+    const S = PETSP[p.sp], j = cnt[p.sp] = (cnt[p.sp] || 0) + 1, i = j - 1, id = S.id + (i ? i : ''), btn = (k, v, lab, on, bild) => '<button class="' + (bild ? 'th' : 'chipb') + '" ' + att(S, k, v, i) + ' aria-pressed="' + on + '">' + (bild ? '<canvas width="128" height="104" data-bild="' + k + '|' + v + '" aria-hidden="true"></canvas>' : '') + lab + '</button>';
     return '<section class="petBox"><div class="chrRow"><span>' + S.n + '</span><div class="chrOpts">' + btn('on', '0', S.n + ' abgeben', false) + '</div></div>'
       + '<div class="dogEd"><canvas id="' + id + 'Prev" width="256" height="192" aria-label="Vorschau: ' + esc(p.n) + '"></canvas><div>'
       + '<label class="chrRow"><span>Name</span><input id="' + id + 'Name" maxlength="18" data-' + S.pre + 'n="' + i + '" value="' + esc(p.n) + '"></label>'
-      + S.opts.map(([k, lab, kind, list]) => '<div class="chrRow"><span>' + lab + '</span><div class="chrOpts">' + list.map(([v, l, col]) => btn(k, v, l, p[k] === v, kind === 'sw' ? col : '')).join('') + '</div></div>').join('')
+      + S.opts.map(([k, lab, kind, list]) => '<div class="chrRow"><span>' + lab + '</span><div class="chrOpts">' + list.map(([v, l]) => btn(k, v, l, p[k] === v, kind === 'bild')).join('') + '</div></div>').join('')
       + '</div></div><div class="note">' + S.note + '</div></section>';
   }).join('');
   const add = petArten().filter((sp) => GARD.pets.length < PETMAX && GARD.pets.filter((p) => p.sp === sp).length < PETSP[sp].max)
@@ -101,7 +101,8 @@ const petBind = (box, again) => {
   const cnt = {};
   GARD.pets.forEach((p) => {
     const S = PETSP[p.sp], i = cnt[p.sp] = (cnt[p.sp] || 0), cv = box.querySelector('#' + S.id + (i ? i : '') + 'Prev'); cnt[p.sp]++;
-    if (cv && S.draw) { const g = cv.getContext('2d'); g.clearRect(0, 0, 256, 192); g.save(); g.scale(2, 2); g.fillStyle = HAUSC.vorschauGras; g.beginPath(); g.ellipse(64, 90, 46, 6, 0, 0, 7); g.fill(); S.draw(g, p); g.restore(); }
+    if (cv && S.draw) { const g = cv.getContext('2d'); g.clearRect(0, 0, 256, 192); g.save(); g.scale(2, 2); g.fillStyle = HAUSC.vorschauGras; g.beginPath(); g.ellipse(64, 90, 46, 6, 0, 0, 7); g.fill(); S.draw(g, p); g.restore();
+      cv.closest('.petBox').querySelectorAll('[data-bild]').forEach((c) => { const [k, v] = c.dataset.bild.split('|'), q = c.getContext('2d'); q.save(); q.scale(1.05, 1.05); q.translate(-3, 2); S.draw(q, Object.assign({}, p, { [k]: v })); q.restore(); }); }
   });
   Object.keys(PETSP).forEach((sp) => {
     const x = PETSP[sp].pre;

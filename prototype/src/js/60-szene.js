@@ -96,7 +96,7 @@ const buildGround = () => {
   }
   const x0 = LAWN.x - LAWN.w / 2, x1 = LAWN.x + LAWN.w / 2, z0 = LAWN.z - LAWN.d / 2, z1 = LAWN.z + LAWN.d / 2;
   // Himmelsrichtungen am Rand, aber nicht unter Beeten, Kompost oder Schuppen: sonst die nächste freie Stelle
-  const hid = (x, z) => BEDS.some((b) => Math.abs(x - b.x) < b.w / 2 + 0.2 && Math.abs(z - b.z) < b.d / 2 + 0.2) || tankNah(x, z, 0.1) || [GARD.heap, GARD.heap2].some((h) => h && Math.abs(x - h.x) < 0.6 && Math.abs(z - h.z) < 0.6) || (amHaus() ? x < gRect().x0 || imBach(x, z, 0.15) : Math.abs(x - GARD.shed.x) < 1.5 && Math.abs(z - GARD.shed.z) < 0.7);
+  const hid = (x, z) => BEDS.some((b) => Math.abs(x - b.x) < b.w / 2 + 0.2 && Math.abs(z - b.z) < b.d / 2 + 0.2) || tankNah(x, z, 0.1) || [GARD.heap, GARD.heap2].some((h) => h && Math.abs(x - h.x) < 0.6 && Math.abs(z - h.z) < 0.6) || (amHaus() ? x < gRect().x0 || imBach(x, z, 0.15) : Math.abs(x - GARD.shed.x) < (GARD.shed.rot % 180 ? 0.7 : 1.5) && Math.abs(z - GARD.shed.z) < (GARD.shed.rot % 180 ? 1.5 : 0.7));
   const spot = (x, z) => { if (!hid(x, z)) return [x, z]; let best = [x, z], bd = 1e9; for (let px = x0 + 0.35; px <= x1 - 0.35; px += 0.1) for (let pz = z0 + 0.35; pz <= z1 - 0.35; pz += 0.1) { const dd = Math.hypot(px - x, pz - z); if (dd < bd && !hid(px, pz)) { bd = dd; best = [px, pz]; } } return best; };
   [['N', LAWN.x + 0.9, z0 + 0.3], ['O', x1 - 0.35, LAWN.z + 0.07], ['S', LAWN.x, z1 - 0.35], ['W', x0 + 0.35, LAWN.z - 1.7 * fz]].forEach(([t, x, z]) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.26), letterT[t]); m.rotation.x = -Math.PI / 2; const [px, pz] = spot(x, z); m.position.set(px, 0.006, pz); groundG.add(m); });
 };
@@ -417,7 +417,7 @@ const placeProps = () => {
   if (tankBau()) { FADERS[2].mats = fadeMats(barrel).concat(fadeMats(barrel2), fadeMats(hose2)); FADERS[2].shown = null; }
   const Tk = tankMass(), frei = Tk.frei && GARD.tankAt, paar = !!GARD.tank2 && !Tk.frei, ab = 2 * Tk.hd + (Tk.k === 'zisterne' ? 0.16 : 0.06);
   SHED.x = GARD.shed.x; SHED.z = GARD.shed.z; const am = shedW(SHED.w / 2 + Tk.off, 0.3), zwei = shedW(SHED.w / 2 + Tk.off, 0.3 - ab); BARREL.x = frei ? GARD.tankAt.x : am[0]; BARREL.z = frei ? GARD.tankAt.z : am[1];
-  shedG.position.set(SHED.x, 0, SHED.z); shedG.rotation.y = shedAngle(); barrel.position.set(BARREL.x, 0, BARREL.z);
+  shedG.position.set(SHED.x, 0, SHED.z); shedG.rotation.y = shedAngle(); barrel.position.set(BARREL.x, 0, BARREL.z); barrel.rotation.y = barrel2.rotation.y = amHaus() || frei ? 0 : shedAngle();
   BARREL2.x = zwei[0]; BARREL2.z = zwei[1]; barrel2.visible = hose2.visible = paar; barrel2.position.set(BARREL2.x, 0, BARREL2.z);
   { const [hx, hz] = shedW(SHED.w / 2 + Tk.off + Tk.hw * 0.75, 0.3 - ab / 2); hose2.position.set(hx, 0.12, hz); hose2.rotation.z = shedAngle(); } hose2.scale.y = ab * 0.8; FADERS[2].r = Math.max(0.55, Tk.hw);
   FADERS[2].c.set(BARREL.x, Tk.h / 2, BARREL.z); if (amHaus()) { FADERS[3].c.set(SHED.x + 0.3, 2.2, SHED.z); FADERS[3].r = SHED.w / 2; } else FADERS[3].c.set(SHED.x, 1.3, SHED.z); hotelM.visible = !!GARD.hotel; { const [hx, hz] = amHaus() ? shedW(-SHED.w / 2 + 1.15, -SHED.d / 2 + 0.1) : shedW(0.18 * SHED.w, SHED.d / 2 + 0.08); hotelM.position.set(hx, GIBT.huette ? SHED.h - 0.5 : SHED.h + 0.17, hz); hotelM.rotation.y = shedAngle(); }

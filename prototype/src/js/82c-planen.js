@@ -130,7 +130,7 @@ const plSchritt2 = (c, P, d) => {
     if (q.spaet) return '<div class="plK aus"><b>' + pt + n + '</b><small>zu spät, ' + (SOWN[q.x] ? 'Aussaat' : 'Pflanzung') + ' bis ' + fmt((winIn(q.x, c.b) || [0, 330])[1]) + '</small></div>';
     return '<div class="plK wahl' + (P.x === q.x ? ' on' : '') + '" data-act="plX" data-ch="' + q.x + '"><button data-act="plX" data-ch="' + q.x + '" aria-pressed="' + (P.x === q.x) + '"><b>' + pt + n + '</b><small>' + plKg(P, q.w, q.x, q.t.t + 60) + '</small></button>' + (q.w.ch.length ? plChips(q.w.ch, q.x, P) : '') + '</div>';
   }).join('');
-  h += '<button class="btn ghost plAlle" data-act="plAlle" aria-expanded="' + P.alle + '">' + (P.alle ? 'Nur passende zeigen' : 'Alle ' + (CANDS.length - 1) + ' Kulturen …') + '</button><div class="note">Gelb heißt: geht, aber. Rot heißt: lieber nicht. Tipp auf ein Kästchen für die Erklärung.</div>';
+  h += '<button class="btn ghost plAlle" data-act="plAlle" aria-expanded="' + P.alle + '">' + (P.alle ? 'Nur passende zeigen' : 'Alle ' + (CANDS.length - 1) + ' Kulturen …') + '</button><div class="note">Gelb heißt: geht, aber. Rot heißt: lieber nicht. Ein Kästchen wählt die Pflanze und erklärt sich.</div>';
   return h + plFuss('<button class="btn" data-act="plGeh" data-s="3"' + (P.x ? '' : ' disabled') + '>' + (P.x ? 'Weiter: Wann?' : 'Erst etwas wählen') + '</button>');
 };
 
@@ -229,7 +229,7 @@ ACT.plCell = (el) => { const P = plS(), k = +el.dataset.k; st.sel = k; P.ks = pl
 ACT.plArt = (el) => { const P = plS(); P.art = el.dataset.w; P.a = null; P.info = null; refresh(true); };
 ACT.plX = (el) => { const P = plS(); P.x = el.dataset.ch; P.a = null; P.hk = null; refresh(true); };
 ACT.plAlle = () => { const P = plS(); P.alle = !P.alle; refresh(true); };
-ACT.plInfo = (el) => { const P = plS(); P.info = P.info === el.dataset.i ? null : el.dataset.i; refresh(true); };
+ACT.plInfo = (el) => { const P = plS(); const x = el.dataset.i.split('|')[0]; if (P.s === 2 && P.x !== x) { ACT.plX({ dataset: { ch: x } }); P.info = null; } P.info = P.info === el.dataset.i ? null : el.dataset.i; refresh(true); };
 ACT.plA = (el) => { plS().a = +el.dataset.a; refresh(true); };
 ACT.plAbst = (el) => { plS().ed = el.dataset.v || null; refresh(true); };
 ACT.plV = (el) => { const P = plS(); if (el.value) st.vpick[P.x] = el.value; else delete st.vpick[P.x]; refresh(true); };

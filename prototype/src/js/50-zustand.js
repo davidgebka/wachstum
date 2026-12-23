@@ -9,16 +9,23 @@ const CHR = {
   beard: ['keiner', 'stoppel', 'schnurrbart', 'spitzbart', 'vollbart'],
   glasses: ['keine', 'rund', 'eckig', 'sonnenbrille'],
   top: kleidFarben('top', CHRC.top),
-  topArt: ['tee', 'hemd', 'pulli', 'jacke'],
+  topArt: ['tee', 'hemd', 'pulli', 'jacke', 'ohne', 'badeanzug'],
   over: PUP_KAT.over.list(), overC: kleidFarben('top', CHRC.top), // zweite Schicht über dem Oberteil
   face: PUP_KAT.face.list(),
   pattern: ['uni', 'streifen', 'karo'],
-  pants: ['hose', 'latz', 'shorts', 'rock'], pantsC: kleidFarben('pantsC', CHRC.pantsC),
+  pants: ['hose', 'latz', 'shorts', 'rock', 'bade'], pantsC: kleidFarben('pantsC', CHRC.pantsC),
   boots: kleidFarben('boots', CHRC.boots),
   bootArt: ['stiefel', 'sandale', 'gummi'],
   hat: ['keiner', 'stroh', 'muetze', 'sonne', 'kranz', 'kappe', 'basecap', 'basken', 'fischer'],
   extra: ['keins', 'sommersprossen', 'brille', 'halstuch', 'seidentuch', 'guertel']
 };
+// Bart aus Teilen, frei kombinierbar. Gespeichert unter den alten Namen, wo es einen gibt, damit bestehende Figuren gleich bleiben
+const BARTTEIL = ['stoppel', 'oberlippe', 'kinn', 'wangen'], BARTALT = { schnurrbart: 'oberlippe', spitzbart: 'oberlippe+kinn', vollbart: 'oberlippe+kinn+wangen' };
+const bartTeile = (b) => { const L = String(BARTALT[b] || b || '').split('+'); return BARTTEIL.filter((k) => L.includes(k)); };
+const bartVon = (L) => { const s = BARTTEIL.filter((k) => L.includes(k)).join('+'); return Object.keys(BARTALT).find((k) => BARTALT[k] === s) || s || 'keiner'; };
+// Accessoires: mehrere zugleich, nur ein Tuch am Hals. Eins allein steht wie früher als Wort da
+const extraListe = (x) => (Array.isArray(x) ? x : [x]).filter((k, i, a) => ['halstuch', 'seidentuch', 'guertel'].includes(k) && a.indexOf(k) === i);
+const extraVon = (L) => (L.length > 1 ? L : L[0] || 'keins');
 // besondere Hüte: kommen mit erreichten Zielen, sonst ohne Wirkung
 const HATGOAL = { sonne: 'korbT', kranz: 'folge', kappe: 'fleiss' };
 const CHR0 = { name: 'Gärtnerin', skin: 1, hair: 3, hairC: 2, beard: 'keiner', glasses: 'keine', top: 1, topArt: 'tee', over: 'keins', overC: 2, face: 'normal', pattern: 'uni', pants: 'latz', pantsC: 0, boots: 0, bootArt: 'stiefel', hat: 'keiner', extra: 'keins', wetter: true };
@@ -36,8 +43,10 @@ const sanChr = (o) => {
   const r = {}, idx = (k, v) => Math.round(fin(v, 0, CHR[k].length - 1, CHR0[k]));
   r.name = typeof o.name === 'string' ? cleanTxt(o.name, 18).trim() || CHR0.name : CHR0.name;
   ['skin', 'hair', 'hairC', 'top', 'overC', 'pantsC', 'boots'].forEach((k) => { r[k] = idx(k, o[k]); });
-  ['pants', 'pattern', 'extra', 'beard', 'glasses', 'topArt', 'bootArt', 'over', 'face'].forEach((k) => { r[k] = CHR[k].includes(o[k]) ? o[k] : CHR0[k]; });
+  ['pants', 'pattern', 'glasses', 'topArt', 'bootArt', 'over', 'face'].forEach((k) => { r[k] = CHR[k].includes(o[k]) ? o[k] : CHR0[k]; });
   r.hat = (o.hat === 'woll' || chrHatsNow().includes(o.hat)) ? o.hat : CHR0.hat;
+  r.beard = bartVon(bartTeile(o.beard)); r.extra = extraVon(extraListe(o.extra));
+  if (o.freckles || o.extra === 'sommersprossen') r.freckles = true; if (o.extra === 'brille' && r.glasses === 'keine') r.glasses = 'rund'; // früher Accessoires
   r.wetter = o.wetter !== false; // Kleidung nach Wetter
   if (o.own) r.own = true;
   return r;

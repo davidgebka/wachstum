@@ -436,7 +436,7 @@ const perchPick = (B) => {
 const perchGo = (B, t, wait) => { const q = perchFor(B); flyTo(B, t, q[0], q[1], q[2], (tt) => { B.st = 'perch'; B.at = q[3]; B.next = tt + wait(); }); };
 const perches = () => {
   const TM = tankMass(), kh = GIBT.kompost ? KOMPART[kompArtK()].h : 0;
-  const o = [[BARREL.x + (TM.offen ? TM.hw - 0.06 : 0.12), TM.h + 0.01, BARREL.z], [SHED.x, SHED.top, SHED.z + 0.15], [GARD.heap.x - 0.36, kh, GARD.heap.z - 0.4], [GARD.heap.x + 0.36, kh, GARD.heap.z - 0.4]].filter((p, i) => (i ? i < 2 || GIBT.kompost : GIBT.speicher));
+  const o = [[BARREL.x + (TM.offen ? TM.hw - 0.06 : 0.12), TM.h + 0.01, BARREL.z], [shedW(0, 0.15)[0], SHED.top, shedW(0, 0.15)[1]], [GARD.heap.x - 0.36, kh, GARD.heap.z - 0.4], [GARD.heap.x + 0.36, kh, GARD.heap.z - 0.4]].filter((p, i) => (i ? i < 2 || GIBT.kompost : GIBT.speicher));
   BEDS.forEach((b) => o.push([b.x + b.w * 0.3, b.h + 0.02, b.z + b.d / 2 + 0.035], [b.x - b.w * 0.35, b.h + 0.02, b.z - b.d / 2 - 0.035]));
   if (GARD.nest) o.push([nestBox.position.x, nestBox.position.y + 0.25, nestBox.position.z]);
   if (GARD.bath) { const d = Math.floor(st.day); if (bathFull(d)) o.push([GARD.bath.x + 0.17, 0.47, GARD.bath.z, 'bath'], [GARD.bath.x - 0.12, 0.47, GARD.bath.z + 0.12, 'bath']); }

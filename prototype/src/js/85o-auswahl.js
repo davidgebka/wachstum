@@ -13,7 +13,7 @@ const artBilder = (arten, bau) => {
 // Passt der Speicher an die Ostwand? Geprüft wird nur der Platz, den die neue Art zusätzlich braucht.
 const tankPasst = (k) => {
   const M = tankMass(k); if (M.frei) return true; if (amHaus()) return SHED.w / 2 + M.off + M.hw - SHED.z - 0.2 < LAWN.d / 2 + 0.05;
-  const cx = SHED.x + SHED.w / 2 + M.off, cz = SHED.z + 0.3, hw = M.hw + 0.05, hd = M.hd + 0.05, z0 = cz - hd - (GARD.tank2 ? 2 * M.hd + 0.1 : 0), z1 = cz + hd, x0 = cx - hw, x1 = cx + hw;
+  const lx = SHED.w / 2 + M.off, hw = M.hw + 0.05, hd = M.hd + 0.05, { x0, x1, z0, z1 } = shedRect(lx - hw, lx + hw, 0.3 - hd - (GARD.tank2 ? 2 * M.hd + 0.1 : 0), 0.3 + hd, SHED.x, SHED.z);
   const hit = (x, z, a, b) => x + a > x0 && x - a < x1 && z + b > z0 && z - b < z1;
   return x1 < LAWN.x + LAWN.w / 2 && z0 > LAWN.z - LAWN.d / 2 && !BEDS.some((b) => hit(b.x, b.z, b.w / 2, b.d / 2)) && !GARD.trees.some((t) => hit(t.x, t.z, 0.15, 0.15)) && ![GARD.heap, GARD.heap2].some((h) => h && hit(h.x, h.z, 0.45, 0.45)) && !(GARD.pond && hit(GARD.pond.x, GARD.pond.z, pondWD()[0] / 2, pondWD()[1] / 2)) && !dekoList().some((o) => hit(o.x, o.z, 0.3, 0.3));
 };

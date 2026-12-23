@@ -5,7 +5,7 @@
 const BKC = STYLE.g('bauten'); // Farben der Vorschau im Stil-Paket (00d-stil-bauten.js)
 const shedFits = (size) => {
   if (amHaus()) return ENGAWA[size].w <= GARD.lawn.d - oberes() - 1.6;
-  const S = SHEDSIZE[size], x0 = GARD.shed.x - S.w / 2 - 0.15, x1 = GARD.shed.x + S.w / 2 + tankRaum(), z0 = GARD.shed.z - S.d / 2 - 0.15, z1 = GARD.shed.z + S.d / 2 + 0.15;
+  const S = SHEDSIZE[size], { x0, x1, z0, z1 } = shedRect(-S.w / 2 - 0.15, S.w / 2 + tankRaum(), -S.d / 2 - 0.15, S.d / 2 + 0.15, GARD.shed.x, GARD.shed.z);
   const hit = (cx, cz, hw, hd) => cx + hw > x0 && cx - hw < x1 && cz + hd > z0 && cz - hd < z1;
   if (BEDS.some((b) => hit(b.x, b.z, b.w / 2 + 0.04, b.d / 2 + 0.04))) return false;
   if (GARD.trees.concat(waldListe()).some((t) => hit(t.x, t.z, 0.15, 0.15))) return false;

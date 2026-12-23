@@ -7,52 +7,52 @@ const DEKO_MAX = 12;
 const DEKO_KAT = kat('DEKO_KAT', {
   plastikstuhl: {
     n: 'Plastikstuhl', desc: 'Der treue Gartenklassiker für die kurze Pause in der Sonne.',
-    unlock: 'deko:plastikstuhl', r: 0.42, s: 1, bau: 'klappstuhl',
+    unlock: 'deko:plastikstuhl', r: 0.42, m: [0.22, 0.27], s: 1, bau: 'klappstuhl',
     std: { n: 'Weißer Plastikstuhl', c: TOPF.schnee, c2: TOPF.sand }
   },
   holzbank: {
     n: 'Holzbank', desc: 'Zum Sitzen, Vespern und Schauen unter den Obstbäumen.',
-    unlock: 'deko:holzbank', r: 0.75, s: 1.3,
+    unlock: 'deko:holzbank', r: 0.75, m: [0.73, 0.25], s: 1.3,
     std: { n: 'Holzbank', c: TOPF.bronze, c2: TOPF.holz }
   },
   gelbebank: {
     n: 'Gelbe Bank', desc: 'Schmale Bank aus drei Brettern mit ausgestellten Beinen. Zum Sitzen von beiden Seiten.',
-    unlock: '', r: 0.8, s: 1, bau: 'gelbebank',
+    unlock: '', r: 0.8, m: [0.8, 0.14], s: 1, bau: 'gelbebank',
     std: { n: 'Gelbe Bank', c: TOPF.ocker, c2: TOPF.stroh }
   },
   metalltisch: {
     n: 'Metalltisch', desc: 'Runder Beistelltisch für Kanne, Tasse und Samentüten.',
-    unlock: 'deko:metalltisch', r: 0.55, s: 1.36,
+    unlock: 'deko:metalltisch', r: 0.55, m: [0.5, 0.5], s: 1.36,
     std: { n: 'Metalltisch', c: TOPF.schiefer, c2: TOPF.schieferblau }
   },
   seidenlaterne: {
     n: 'Seidenlaterne', desc: 'Aus eigener Seide gebaut, leuchtet abends warm.',
-    unlock: 'deko:seidenlaterne', r: 0.25, s: 1.2,
+    unlock: 'deko:seidenlaterne', r: 0.25, m: [0.3, 0.2], s: 1.2,
     std: { n: 'Seidenlaterne', c: TOPF.schnee, c2: TOPF.dunkelholz }
   },
   dusche: {
     n: 'Außendusche', desc: 'Erfrischung nach heißer Gartenarbeit.',
-    unlock: 'deko:dusche', r: 0.5, s: 1.55,
+    unlock: 'deko:dusche', r: 0.5, m: [0.42, 0.42], hoch: 1, s: 1.55,
     std: { n: 'Außendusche', c: TOPF.schiefer, c2: TOPF.bronze }
   },
   monobloc: {
     n: 'Monobloc-Stuhl', desc: 'Der weltweite Gartenklassiker aus weißem Kunststoff — ab den 1970ern überall zu Hause.',
-    unlock: 'deko:plastikstuhl', r: 0.42, s: 1, bau: 'monobloc',
+    unlock: 'deko:plastikstuhl', r: 0.42, m: [0.3, 0.32], s: 1, bau: 'monobloc',
     std: { n: 'Weißer Monobloc', c: TOPF.schnee, c2: TOPF.sand }
   },
   regal: {
     n: 'Gartenregal', desc: 'Für Töpfe, Saatgut, Kellen und kleine Schätze.',
-    unlock: 'deko:holzbank', r: 0.62, s: 1.6,
+    unlock: 'deko:holzbank', r: 0.62, m: [0.61, 0.25], s: 1.6,
     std: { n: 'Stahl-Holz-Regal', c: TOPF.schiefer, c2: TOPF.bronze }
   },
   brunnen: {
     n: 'Gartenbrunnen', desc: 'Funktionale Wasserstelle — tippe ihn an, um frisches Gießwasser zu schöpfen.',
-    unlock: 'deko:dusche', r: 0.58, s: 1.25,
+    unlock: 'deko:dusche', r: 0.58, m: [0.6, 0.6], s: 1.25,
     std: { n: 'Schwengelpumpe', c: TOPF.dunkelholz, c2: TOPF.schiefer }
   },
   kuebel: {
     n: 'Terrakotta-Kübel', desc: 'Funktionaler Pflanzkübel — setze ein kleines Obstbäumchen hinein.',
-    unlock: '', r: 0.4, s: 1.35,
+    unlock: '', r: 0.4, m: [0.31, 0.31], hoch: 1, s: 1.35,
     std: { n: 'Tonkübel', c: TOPF.bronze, c2: TOPF.holz }
   }
 });
@@ -214,16 +214,23 @@ const updDeko = () => {
 };
 
 // Platzwahl über treePlace.gen (84b-baumplatz.js)
-const dekoSpotAt = (x, z, k) => {
-  const def = DEKO_KAT[k]; if (!def) return null;
-  buildGrid();
-  const q = gIdx(x, z);
-  if (q < 0 || !GRID.free[q] || !inLawn(x, z, 0.35) || hSperrt(x, z, def.r)) return null;
-  if (imBach(x, z, def.r + 0.1) || aufBruecke(x, z)) return null;
-  if (amHaus() ? veranda().stufen.some((s) => Math.abs(z - s) < def.r + 0.3 && Math.abs(x - veranda().x1) < 0.9) : nearShed(x, z, def.r + 0.1)) return null;
-  if (GARD.trees.some((t) => Math.hypot(x - t.x, z - t.z) < 0.55)) return null;
-  if (dekoList().some((o) => Math.hypot(x - o.x, z - o.z) < Math.max(0.55, def.r + (DEKO_KAT[o.k] ? DEKO_KAT[o.k].r : 0.3) - 0.1))) return null;
-  return { x: Math.round(x * 20) / 20, z: Math.round(z * 20) / 20 };
+// Grundriss: halbe Breite und Tiefe (m), gedreht wie das Stück. hoch: ragt über die Traufe und braucht Abstand zum Dachüberstand
+const dekoHalb = (o) => { const [w, d] = DEKO_KAT[o.k].m; return (o.r || 0) % 2 ? [d, w] : [w, d]; };
+const dekoSpotAt = (x, z, k, r) => {
+  const def = DEKO_KAT[k]; if (!def) return null; x = Math.round(x * 20) / 20; z = Math.round(z * 20) / 20;
+  const [w, d] = dekoHalb({ k, r }), rund = []; for (const a of [-1, 0, 1]) for (const b of [-1, 0, 1]) rund.push([x + a * w, z + b * d]);
+  if (rund.some(([a, b]) => !inLawn(a, b, 0.02) || gelSperre(a, b, gelKey()) || imBach(a, b, 0.1) || aufBruecke(a, b) || hSperrt(a, b, 0.05) || (b - z && terraceY(a, b) !== terraceY(x, z)))) return null;
+  const deko = dekoList(); if (deko.some((o) => { const [ow, od] = dekoHalb(o); return Math.abs(o.x - x) < w + ow + 0.03 && Math.abs(o.z - z) < d + od + 0.03; })) return null;
+  // Beete, Bäume, Schuppen, Tonne, Kompost, Teich: dieselbe Liste wie für die Wege der Figur, die dort noch 0,15 m Luft hat
+  const alt = GARD.deko; let bl; GARD.deko = []; try { bl = blockers(); } finally { GARD.deko = alt; }
+  if (bl.some(([t, bx, bz, a, b]) => (t === 'r' ? Math.abs(bx - x) < w + a - 0.14 && Math.abs(bz - z) < d + b - 0.14 : Math.hypot(Math.max(0, Math.abs(bx - x) - w), Math.max(0, Math.abs(bz - z) - d)) < a - 0.08))) return null;
+  if (amHaus()) { if (veranda().stufen.some((s) => Math.abs(z - s) < d + 0.3 && Math.abs(x - veranda().x1) < w + 0.45)) return null; }
+  else if (GIBT.huette) {
+    const S = shedDim(), hit = (f) => x + w > f.x0 && x - w < f.x1 && z + d > f.z0 && z - d < f.z1, t = -0.18 * S.w;
+    if (def.hoch && hit(shedRect(-S.w / 2 - 0.62, S.w / 2 + 0.62, -S.d / 2 - 0.5, S.d / 2 + 0.5, GARD.shed.x, GARD.shed.z))) return null; // nicht durch das Dach
+    if (hit(shedRect(t - 0.5, t + 0.5, 0, S.d / 2 + 0.7, GARD.shed.x, GARD.shed.z))) return null; // die Tür bleibt frei
+  }
+  return { x, z };
 };
 const dekoFree = (v) => !v.unlock || isFrei(v.unlock);
 const dekoIcon = (k, c, c2) => {
@@ -244,33 +251,34 @@ const dekoPlaceStart = (k, moveId) => {
   if (!moveId && !dekoFree(v)) { toast(v.n + ' ist noch gesperrt: ' + unlockHint(v.unlock)); return; }
   if (!moveId && dekoList().length >= DEKO_MAX) { toast('Es stehen schon ' + DEKO_MAX + ' Stücke im Garten.'); return; }
   if (st.lvl !== 'garden') goGarden();
+  let r = moveId ? dekoById(moveId).r || 0 : 0; // Vierteldrehungen, vor dem Hinstellen wählbar
   treePlace = {
     gen: {
-      rect: pzMitte(Math.max(0.25, v.r)), go: moveId ? 'Hierher setzen' : 'Hier aufstellen',
+      dreh: () => { r = (r + 1) % 4; }, rect: (p) => pzMitte(...dekoHalb({ k, r }))(p), go: moveId ? 'Hierher setzen' : 'Hier aufstellen',
       no: 'Dort geht es nicht: stell es auf eine freie Stelle.',
       text: (p) => (p ? v.n + ' hier aufstellen?' : v.n + ': freien Platz antippen'),
       spotAt: (x, z) => {
         if (moveId) {
           const keep = GARD.deko;
           GARD.deko = dekoList().filter((o) => o.id !== moveId);
-          const s = dekoSpotAt(x, z, k);
+          const s = dekoSpotAt(x, z, k, r);
           GARD.deko = keep;
           return s;
         }
-        return dekoSpotAt(x, z, k);
+        return dekoSpotAt(x, z, k, r);
       },
       draw: (g, p) => {
         if (!p) return;
         const gy = typeof terraceY === 'function' ? terraceY(p.x, p.z) : 0;
-        // das Stück selbst am gewählten Platz und nur ein dünner Ring, keine Fläche
-        const cur = moveId && dekoById(moveId), m = buildDekoMesh(Object.assign({}, cur || { k, r: 0 }, { x: p.x, z: p.z, y: 0 })); if (m) g.add(m);
-        const r = new THREE.Mesh(TPG.ring, tpRingM); r.scale.set(v.r, v.r, 1); r.rotation.x = -Math.PI / 2; r.position.set(p.x, gy + 0.026, p.z); g.add(r);
+        // das Stück selbst am gewählten Platz auf seinem Grundriss
+        const cur = moveId && dekoById(moveId), m = buildDekoMesh(Object.assign({}, cur || { k }, { r, x: p.x, z: p.z, y: 0 })); if (m) g.add(m);
+        const [hw, hd] = dekoHalb({ k, r }), fl = new THREE.Mesh(TPG.plane, tpCrownM); fl.scale.set(2 * hw + 0.06, 2 * hd + 0.06, 1); fl.rotation.x = -Math.PI / 2; fl.position.set(p.x, gy + 0.026, p.z); g.add(fl);
         const alt = moveId && dekoMeshes.get(moveId); if (alt) alt.visible = false;
       },
       done: (p) => {
-        if (moveId) { CMD.dekoMove(moveId, p.x, p.z); toast(v.n + ' umgesetzt.'); }
-        else { CMD.dekoAdd(k, p.x, p.z); toast(v.n + ' steht im Garten.'); }
-        if (isCozy()) figDo({ x: p.x, z: p.z + v.r + 0.35 }, 'kneel', sayV('deko'), heart);
+        if (moveId) { CMD.dekoMove(moveId, p.x, p.z, r); toast(v.n + ' umgesetzt.'); }
+        else { CMD.dekoAdd(k, p.x, p.z, r); toast(v.n + ' steht im Garten.'); }
+        if (isCozy()) figDo({ x: p.x, z: p.z + dekoHalb({ k, r })[1] + 0.35 }, 'kneel', sayV('deko'), heart);
       }
     },
     pick: null
@@ -307,7 +315,7 @@ const openDekoObj = (id) => {
           ts.forEach((tk) => { const sp = typeof OBST !== 'undefined' && OBST[tk]; if (sp) acts.push(['dtree:' + tk, (cur.tree === tk ? '✓ ' : '') + sp.n + ' setzen', true]); });
           if (cur.tree) acts.push(['dtree:', 'Bäumchen entfernen', true]);
         }
-        acts.push(['drot', 'Drehen (90°)', true], ['dmove', 'Umsetzen', true], ['ddel', 'Abbauen', true], ['dcat', 'Anderes aufstellen', true]);
+        acts.push(['drot', 'Drehen', true], ['dmove', 'Umsetzen', true], ['ddel', 'Abbauen', true], ['dcat', 'Anderes aufstellen', true]);
         const curTree = cur.tree && typeof OBST !== 'undefined' && OBST[cur.tree] ? ' · Bepflanzt mit ' + OBST[cur.tree].n + '.' : '';
         return { t: cv.n, i: cv.desc + curTree, a: acts };
       },
@@ -329,7 +337,7 @@ const openDekoObj = (id) => {
           return;
         }
         if (a === 'dcat') { objClose(); ACT.bauen('Möbel & Deko'); return; }
-        if (a === 'drot') { CMD.dekoRot(id); return; }
+        if (a === 'drot') { const q = ohneDeko(id, () => [1, 2, 3].find((n) => dekoSpotAt(cur.x, cur.z, cur.k, ((cur.r || 0) + n) % 4) || n === 2)); for (let n = 0; n < q; n++) CMD.dekoRot(id); return; } // was quer nicht passt, dreht gleich um 180°
         if (a === 'dmove') { objClose(); dekoPlaceStart(cur.k, id); return; }
         if (a === 'ddel') { objClose(); pushUndo(); CMD.dekoDel(id); undoToast(v.n + ' abgebaut.'); }
       }

@@ -28,6 +28,12 @@ const treeSpotAt = (x, z, art, ul) => {
   return { x: Math.round(x * 20) / 20, z: Math.round(z * 20) / 20, shade, R: u.R, H: u.H };
 };
 const treeSpots = (art, ul) => { const L = GARD.lawn, o = []; for (let x = -L.w / 2 + 0.8; x <= L.w / 2 - 0.8 + 1e-6; x += 0.5) for (let z = -0.2 - L.d / 2 + 0.8; z <= -0.2 + L.d / 2 - 0.8 + 1e-6; z += 0.5) { const s = treeSpotAt(x, z, art, ul); if (s) o.push(s); } return o; };
+// Krone in voller Größe und ihr Schatten am Boden
+const kronenBild = (G, p) => {
+  const cr = new THREE.Mesh(TPG.circ, tpCrownM); cr.scale.set(p.R, p.R, 1); cr.rotation.x = -Math.PI / 2; cr.position.set(p.x, 0.025, p.z); G.add(cr);
+  const rg = new THREE.Mesh(TPG.ring, tpRingM); rg.scale.set(p.R, p.R, 1); rg.rotation.x = -Math.PI / 2; rg.position.set(p.x, 0.03, p.z); G.add(rg);
+  const len = 0.7 * p.H, sh = new THREE.Mesh(TPG.plane, tpShadeM); sh.scale.set(2 * p.R, len, 1); sh.rotation.x = -Math.PI / 2; sh.position.set(p.x, 0.022, p.z - len / 2); G.add(sh);
+};
 const tpBuild = () => {
   tpG.children.slice().forEach((m) => tpG.remove(m));
   if (!treePlace) { tpG.visible = false; pzWeg(); return; }
@@ -35,11 +41,7 @@ const tpBuild = () => {
   if (treePlace.gen) { treePlace.gen.draw(tpG, treePlace.pick); tpG.visible = true; return; }
   if (treePlace.scare) { const p = treePlace.pick; if (p) { const r = new THREE.Mesh(TPG.ring, tpRingM), f = new THREE.Mesh(TPG.circ, tpCrownM); [f, r].forEach((m, i) => { m.scale.set(SCARER, SCARER, 1); m.rotation.x = -Math.PI / 2; m.position.set(p.x, 0.025 + i * 0.003, p.z); tpG.add(m); }); const dt = new THREE.Mesh(TPG.dot, tpOkM); dt.rotation.x = -Math.PI / 2; dt.position.set(p.x, 0.03, p.z); dt.renderOrder = 4; tpG.add(dt); } tpG.visible = true; return; }
   const p = treePlace.pick;
-  if (p) {
-    const cr = new THREE.Mesh(TPG.circ, tpCrownM); cr.scale.set(p.R, p.R, 1); cr.rotation.x = -Math.PI / 2; cr.position.set(p.x, 0.025, p.z); tpG.add(cr);
-    const rg = new THREE.Mesh(TPG.ring, tpRingM); rg.scale.set(p.R, p.R, 1); rg.rotation.x = -Math.PI / 2; rg.position.set(p.x, 0.03, p.z); tpG.add(rg);
-    const len = 0.7 * p.H, sh = new THREE.Mesh(TPG.plane, tpShadeM); sh.scale.set(2 * p.R, len, 1); sh.rotation.x = -Math.PI / 2; sh.position.set(p.x, 0.022, p.z - len / 2); tpG.add(sh);
-  }
+  if (p) kronenBild(tpG, p);
   tpG.visible = true;
 };
 let platzVor = false;
@@ -50,6 +52,7 @@ const tpBar = () => {
   // am Handy macht beim Platzwählen alles andere Platz: der ganze Garten ist frei zum Antippen
   if (document.body.classList.toggle('platzwahl', !!treePlace) !== platzVor) { platzVor = !!treePlace; if (mq.matches) { resize(); if (st.lvl === 'garden') { goGarden(); if (platzVor) pzBlick(); } } }
   if (!treePlace) return; if (objAt) objClose();
+  $('#placeDreh').hidden = !(treePlace.gen && treePlace.gen.dreh);
   const p = treePlace.pick;
   if (treePlace.gen) { placeText(treePlace.gen.text(p)); $('#placeGo').textContent = treePlace.gen.go; $('#placeGo').hidden = !p; return; }
   if (treePlace.scare) { const cov = p ? scareCovers(p.x, p.z) : []; placeText(!p ? 'Vogelscheuche: Platz im Rasen antippen' : cov.length ? 'Schützt ' + cov.join(', ') : 'Im Kreis sind keine Erdbeeren oder Kirschen'); $('#placeGo').textContent = 'Hier aufstellen'; $('#placeGo').hidden = !p; return; }
@@ -65,7 +68,7 @@ const treePlaceStart = (art, v, ul) => {
   if (st.lvl !== 'garden' || treeSel()) goGarden();
   holdTime(); tpBuild(); tpBar();
 };
-const treePlaceEnd = () => { treePlace = null; tpBuild(); tpBar(); dekoPlaceEnd(); };
+const treePlaceEnd = () => { const g = treePlace && treePlace.gen; treePlace = null; if (g && g.ende) g.ende(); tpBuild(); tpBar(); dekoPlaceEnd(); };
 // Tipp in den Garten: nächsten freien Platz wählen (höchstens 0,45 m daneben)
 const tpTap = (x, y) => {
   if (!treePlace) return false; if (treePlace.gen && treePlace.gen.tap) { treePlace.gen.tap(x, y); return true; } const g = groundAt(x, y); if (!g) return true;

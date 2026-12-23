@@ -214,7 +214,7 @@ body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
 .czPantry.big{margin:4px 0}
 .czQ li[data-ziel]{cursor:pointer}.czQ li[data-ziel]>div{flex:1}.czQ li[data-ziel]::after{content:"";width:7px;height:7px;margin:0 4px;flex:none;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}.czQ li[data-ziel]:has([aria-expanded=true])::after{transform:rotate(-135deg)}.czQ .zielB{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}.czQ .zielWie{margin:6px 0 0;font-size:var(--s-neben);font-weight:600;line-height:1.4}.czQ .btn{margin-top:8px}
 .czQ b{display:block;font-size:var(--s-text)}.czQ span{font-size:var(--s-neben);color:var(--mute);font-weight:600}
-.czBack{display:flex;align-items:center;gap:10px}.czBack .btn{height:38px;padding:0 12px}.czBack b{font-size:var(--s-gross)}
+.czBack{display:flex;align-items:center;gap:10px}.czBack .btn{height:38px;padding:0 12px}.czBack b{font-size:var(--s-gross);flex:1;min-width:0}
 .czPlant{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:var(--e-fenster);padding:12px}
 .czPlant b{display:block;font-size:var(--s-titel);line-height:1.1}.czMood{font-weight:800;font-size:var(--s-text);margin-right:8px}
 .czSt{display:block;font-size:var(--s-neben);color:var(--mute);font-weight:600}
@@ -243,9 +243,9 @@ body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
 .czGrid{display:grid;gap:4px}
 .czCell{aspect-ratio:1;border-radius:var(--e-knopf);border:2px solid transparent;background:color-mix(in srgb,var(--c) 22%,var(--soft));display:grid;place-items:center;padding:0}
 .czCell.on{border-color:var(--wahl)}
-.chrEd{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:16px;align-items:start}
+.chrEd{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:16px;align-items:start}.chrStage{position:sticky;top:8px;z-index:1}
 .chrStage{background:var(--soft);border-radius:var(--e-fenster);padding:8px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:8px}
-#chrPrev{width:200px;height:240px}
+@media (max-width:600px){.chrStage{position:static}}#chrPrev{width:200px;height:240px}
 #shedPrev{width:250px;height:220px;max-width:100%}
 .upRow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;background:var(--soft);border-radius:var(--e-karte);padding:8px 10px;margin:6px 0}
 .upRow span{display:block;font-size:.82em;opacity:.75;margin-top:2px}.upRow small{font-size:.75em;color:var(--ok);font-weight:600}
@@ -428,7 +428,7 @@ table.cmp td+td,table.cmp th+th{text-align:right;font-variant-numeric:tabular-nu
 #tourNext{background:var(--haupt)!important;color:var(--on-haupt);border-color:var(--haupt)!important}
 #brushBar{position:absolute;left:50%;top:auto;bottom:24px;transform:translateX(-50%);background:var(--panel);color:var(--ink);border:1.5px solid var(--frame);border-radius:var(--e-rund);padding:4px 4px 4px 16px;display:none;align-items:center;gap:10px;font-weight:800;font-size:var(--s-text);z-index:4;white-space:nowrap;max-width:calc(100% - 24px);box-shadow:var(--sch-2)}
 #placeT small{display:block;font-weight:600;font-size:var(--s-neben);opacity:.75}#brushBar span,#placeBar span{overflow:hidden;text-overflow:ellipsis}@media (max-width:820px) and (max-aspect-ratio:5/4){#placeBar{flex-wrap:wrap;justify-content:center;gap:10px 8px;padding:12px 16px 14px}#placeBar button{height:44px;border-radius:var(--e-rund);padding:0 20px}#placeBar #placeT{white-space:normal;line-height:1.3;font-size:var(--s-gross);flex:1 0 100%;text-align:center}}
-#placeBar{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:var(--panel);color:var(--ink);border:1.5px solid var(--frame);border-radius:var(--e-rund);padding:4px 4px 4px 16px;display:none;align-items:center;gap:10px;font-weight:800;font-size:var(--s-text);z-index:5;white-space:nowrap;max-width:calc(100% - 24px);box-shadow:var(--sch-2)}#placeBar button{height:40px;border-radius:var(--e-rund);border:1.5px solid var(--frame);background:var(--bg);color:var(--ink);font-weight:800;padding:0 14px;flex:none}#placeBar #placeGo{background:var(--haupt);color:var(--on-haupt)}#placeBar button[hidden]{display:none}body.cozy #placeBar{bottom:92px}.czTreeAdd{margin-top:8px;width:100%}
+#placeBar{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:var(--panel);color:var(--ink);border:1.5px solid var(--frame);border-radius:var(--e-rund);padding:4px 4px 4px 16px;display:none;align-items:center;gap:10px;font-weight:800;font-size:var(--s-text);z-index:5;white-space:nowrap;max-width:calc(100% - 24px);box-shadow:var(--sch-2)}#placeBar button{height:40px;border-radius:var(--e-rund);border:1.5px solid var(--frame);background:var(--bg);color:var(--ink);font-weight:800;padding:0 14px;flex:none}#placeBar #placeGo{background:var(--haupt);color:var(--on-haupt)}#placeBar button[hidden]{display:none}body.platzwahl #czTools,body.platzwahl #schnell{display:none}body.platzwahl #placeBar{bottom:24px}@media (min-width:821px){body.platzwahl #toast{bottom:104px}}.czTreeAdd{margin-top:8px;width:100%}
 #brushBar button{height:40px;border-radius:var(--e-rund);border:1.5px solid var(--frame);background:var(--bg);color:var(--ink);font-weight:800;padding:0 14px;flex:none}
 body.cozy #brushBar{bottom:92px}
 #seedSheet{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:min(660px,calc(100% - 24px));max-height:min(56%,430px);overflow:auto;z-index:6;background:var(--panel);border:2px solid var(--frame);border-radius:var(--e-karte);box-shadow:var(--sch-3);padding:4px 14px 14px;overscroll-behavior:contain}#seedSheet[hidden]{display:none}#seedSheet .pks{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.ssHead{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;background:var(--panel);z-index:1;padding-top:8px}.ssHead h3{margin:4px 0 8px}.ssHead h3 small{display:block;font-size:var(--s-klein);font-weight:600;color:var(--mute);text-transform:none;letter-spacing:0}.ssX{width:36px;height:36px;border-radius:var(--e-rund);border:1.5px solid var(--frame);background:var(--panel);font-size:var(--s-titel);font-weight:600;flex:none}body.sheetOn #czTools,body.sheetOn #czKorb,body.sheetOn #czVogel{visibility:hidden}
@@ -455,7 +455,7 @@ body.watch #czTools,body.watch #czKorb,body.watch #czVogel,body.watch #pausePill
  .modeSeg button{height:36px;font-size:var(--s-klein);padding:0 2px}.sideTabs button{height:40px}
  .czGo,.czBig,.czBack .btn,.btn,.czWhy{min-height:44px}
  aside:not([data-tab=zeit]) #secTime{display:none!important}aside[data-tab=zeit] #secPlant{display:none!important}aside[data-tab=zeit] #secTime{flex:1;overflow:auto}
- .czHead,body.cozy.imBeet .top #title,body.cozy.imBeet .top .sub,body.cozy.imBeet:not(.guiding) .czBack .btn{display:none}
+ .czHead,body.cozy.imBeet .top #title,body.cozy.imBeet .top .sub,body.cozy.imBeet:not(.guiding) .czBack [data-act=garden]{display:none}
  #coach{max-width:340px}#dlg .in{max-height:calc(100vh - 40px)}aside>#away .in{max-height:52vh}aside>#away h2{font-size:var(--s-gross)}
  .top,body.cozy .top{right:218px}body.watch .top{right:calc(var(--pw) + 218px)}.grDat,.dP{display:none}.dZ{display:block}#cubeBox{display:none}
  /* Ansichten stehen hinter dem Auge; sichtbar bleibt nur, was eingeschaltet ist */
@@ -570,7 +570,10 @@ body.watch #czTools,body.watch #czKorb,body.watch #czVogel,body.watch #pausePill
 .dekoPlaced{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 #tipp{position:fixed;inset:auto;margin:0;max-width:min(270px,calc(100vw - 16px));background:var(--tg);color:var(--ink);border:1.5px solid var(--frame);border-radius:var(--e-knopf);padding:6px 10px;font-size:var(--s-neben);font-weight:600;line-height:1.35;pointer-events:none;box-shadow:var(--sch-1)}#tipp.fest{background:var(--panel);color:var(--ink);border:1.5px solid var(--frame);font-weight:600;font-size:var(--s-neben);padding:10px 12px;box-shadow:var(--sch-2)}
 #schnell{display:none}body.cozy #schnell{display:flex;position:absolute;left:12px;bottom:76px;gap:8px;z-index:2}#schnell button{width:54px;height:54px;border-radius:var(--e-karte);border:1.5px solid var(--frame);background:var(--panel);display:grid;place-items:center;padding:0;box-shadow:var(--sch-1)}#schnell svg{width:34px;height:34px}body.watch #schnell{display:none!important}
-#zentr{position:absolute;left:50%;bottom:84px;transform:translateX(-50%);z-index:4;height:44px;border-radius:var(--e-rund);border:1.5px solid var(--frame);background:var(--panel);color:var(--ink);font-weight:800;font-size:var(--s-neben);padding:0 16px 0 12px;display:flex;align-items:center;gap:7px;box-shadow:var(--sch-1)}#zentr[hidden]{display:none}body.sheetOn #zentr,body.sheetOn #schnell{display:none!important}
+#dlg.mehr::after,#away.mehr::after,#seedSheet.mehr::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46px;pointer-events:none;z-index:3;background:linear-gradient(transparent,var(--panel) 78%)}
+#dlg.mehr::before,#away.mehr::before,#seedSheet.mehr::before{content:"";position:absolute;left:50%;bottom:13px;width:11px;height:11px;margin-left:-6px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);pointer-events:none;z-index:4}
+#seedSheet.mehr::after{position:sticky;display:block;bottom:-14px;margin:-46px -14px 0}#seedSheet.mehr::before{content:none}
+#zentr{position:absolute;right:16px;bottom:16px;z-index:4;height:44px;border-radius:var(--e-rund);border:1.5px solid var(--frame);background:var(--panel);color:var(--ink);font-weight:800;font-size:var(--s-neben);padding:0 16px 0 12px;display:flex;align-items:center;gap:7px;box-shadow:var(--sch-1)}#zentr[hidden]{display:none}body.sheetOn #zentr,body.sheetOn #schnell{display:none!important}
 @media (max-width:820px) and (max-aspect-ratio:5/4){body.cozy #schnell{bottom:88px}#schnell button{width:48px;height:48px}#schnell svg{width:30px;height:30px}}
 @media (max-width:420px){.asHead{gap:5px}}
 .czCard{position:relative}.czCard:has(.czGo){cursor:pointer}.czCard .czGo{background:none;border:0;box-shadow:none;color:var(--ink);padding:0 2px 0 6px;display:flex;align-items:center;gap:5px;flex-direction:row-reverse}.czCard .czGo.pickb{background:none;color:var(--haupt-text)}.czCard .czGo::before{content:"›";font-size:var(--s-kopf);line-height:1}.czCard .czGo.leise{font-size:0}.czCard .czGo::after{content:"";position:absolute;inset:0;border-radius:var(--e-karte)}.czCard .czGo:focus-visible{outline:0}.czCard .czGo:focus-visible::after{outline:3px solid var(--fokus)}.czCard:has(.czGo:not(.gesperrt)):hover{background:var(--soft)}.czCard button:not(.czGo){position:relative;z-index:1}
@@ -656,7 +659,7 @@ body.watch #czNav2{right:calc(var(--pw) + 12px)}
 .sysSliders{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:4px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media (max-width:820px) and (max-aspect-ratio:5/4){
- body.cozy.imBeet .sideTabs,body.cozy.imBeet:not(.guiding) .czBack .btn,body.cozy.imBeet .top #title,body.cozy.imBeet .top .sub{display:none}
+ body.cozy.imBeet .sideTabs,body.cozy.imBeet:not(.guiding) .czBack [data-act=garden],body.cozy.imBeet .top #title,body.cozy.imBeet .top .sub{display:none}
  body.cozy.imBeet #schnell{display:none}body.cozy.imBeet .czBack{margin:0}body.cozy.imBeet .czBack b{font-size:var(--s-gross)}
  /* Stufenleiste: immer ganz unten, in jeder Stufe und auch bei zugeklappter Leiste */
  #app{grid-template-rows:minmax(0,1fr) auto auto}
@@ -790,7 +793,7 @@ input[type=range]{accent-color:var(--ok)}
 <div id="seedSheet" hidden role="dialog" aria-label="Samentüten"></div>
 <div id="vorhPill" role="status" hidden></div>
 <button id="pausePill" hidden aria-label="Die Zeit steht. Weiter spielen"><span>Pausiert</span> <b>Weiter ▶</b></button>
-<div id="placeBar" class="bar2"><span id="placeT"></span><button id="placeGo" hidden>Hier pflanzen</button><button id="placeOff">Abbrechen</button></div>
+<div id="placeBar" class="bar2"><span id="placeT"></span><button id="placeDreh" hidden>Drehen</button><button id="placeGo" hidden>Hier pflanzen</button><button id="placeOff">Abbrechen</button></div>
 <div id="brushBar"><span id="brushT"></span><button id="brushRow">Ganze Reihe</button><button id="brushAll">Alle freien</button><button id="brushOff">Fertig</button></div>
 <div id="nogl">Dieser Browser zeigt kein WebGL. Der Prototyp braucht es für die 3D-Ansicht.</div>
 </main>

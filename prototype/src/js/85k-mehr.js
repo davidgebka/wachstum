@@ -4,6 +4,7 @@ const bauenItems = () => {
   const run = (fn) => () => { dlgClose = null; dlg.close(); fn(); renderPanel(); };
   return [
     ['Beete & Boden', [
+      GARD.beds.length < MAXBEDS && ['Neues Beet anlegen', 'Platz wählen, danach Größe und Bodenart', run(() => bedPlaceStart())],
       ['Beete & Gartengröße bearbeiten', 'Beete anlegen, Größe, Bodenart, Gartenmaß', run(() => ACT.gedit())],
       ['Frühbeet, Folientunnel, Gewächshaus', 'Früher säen, trockene Blätter, länger ernten', run(() => hDialog())],
       ['Permakultur-Beete', 'Hügelbeet, Kräuterspirale, Schlüssellochbeet, drei Schwestern', run(() => formDialog())],

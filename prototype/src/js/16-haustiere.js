@@ -23,28 +23,29 @@ const petDef = (sp) => Object.assign({}, PETSP[sp].def, REG.pets && REG.pets.def
 const petNames = (sp) => (REG.pets && REG.pets.names && REG.pets.names[sp]) || PETSP[sp].names;
 // Farbmuster der eigenen Katze (Farbe für den Auswahlknopf); die Zeichnung steht in 67-haustiere.js
 const CATFUR = HAUSC.katzeFell;
+const FELLN = { weiss: 'weiß', schwarzweiss: 'schwarz-weiß' }; // Namen der Fellarten, sonst wie der Schlüssel
 const CAT0 = { n: 'Minka', fur: 'weiss' };
 const sanCat = (o) => (o && typeof o === 'object' ? { n: cleanTxt(o.n, 18) || petDef('katze').n, fur: CATFUR[o.fur] ? o.fur : petDef('katze').fur } : null);
 // id: Namensteil für Bedienelemente (dogName, catName …), pre: Buchstabe der data-Attribute im Charaktermenü (data-dk, data-ck)
-// opts: [Schlüssel, Beschriftung, 'sw' (Farbknopf) oder 'chip' (Textknopf), Auswahl]
+// opts: [Schlüssel, Beschriftung, 'bild' (das Tier selbst in Klein) oder 'chip' (Textknopf), Auswahl]
 // Hund: nur einer je Garten, denn seine Wirkung (Katzen, Löcher, Flecken) ist je Garten einmal gerechnet. Katze: eine (Etappe F4);
 // alte Spielstände mit zwei Katzen behalten beide (lade = so viele bleiben beim Laden).
 const PETSP = kat('PETSP', {
   hund: {
     n: 'Hund', max: 1, id: 'dog', pre: 'd', def: DOG0, san: sanDog, names: ['Fiete', 'Bello'],
-    opts: [['fur', 'Fell', 'sw', Object.keys(DOGFUR).map((k) => [k, k, DOGFUR[k][4] || DOGFUR[k][0]])], ['ears', 'Ohren', 'chip', [['schlapp', 'Schlappohren'], ['steh', 'Stehohren']]], ['tail', 'Schwanz', 'chip', DOGTAIL]],
+    opts: [['fur', 'Fell', 'bild', Object.keys(DOGFUR).map((k) => [k, FELLN[k] || k])], ['ears', 'Ohren', 'chip', [['schlapp', 'Schlappohren'], ['steh', 'Stehohren']]], ['tail', 'Schwanz', 'chip', DOGTAIL]],
     note: 'Der Hund verjagt Katzen, dann scharren sie seltener in der Saat. Er gräbt aber auch mal ein Loch ins Beet (eine Buddelecke hilft), und gelbe Flecken im Rasen verschwinden, wenn man gleich nachgießt.'
   },
   katze: {
     n: 'Katze', max: 1, lade: 2, id: 'cat', pre: 'c', def: CAT0, san: sanCat, names: ['Minka', 'Findus', 'Mohrle'],
-    opts: [['fur', 'Fell', 'sw', Object.keys(CATFUR).map((k) => [k, k, CATFUR[k]])]],
+    opts: [['fur', 'Fell', 'bild', Object.keys(CATFUR).map((k) => [k, FELLN[k] || k])]],
     note: 'Die eigene Katze hält ihr Revier: Nachbarskatzen kommen etwas seltener. Sie streift herum, sonnt sich und lässt sich streicheln; in frischer Saat scharrt sie nur selten. Minuspunkte gibt es keine.'
   },
   // Landschildkröte (Etappe F4, Ligurien): Zeichnung und Bewegung in 67-schildkroete.js. Nur Bild: Sie frisst Löwenzahn und Salatreste aus der Hand.
   schildkroete: {
     n: 'Landschildkröte', max: 1, id: 'tort', pre: 'sk', def: { n: 'Tartuca', panzer: 'oliv' }, names: ['Tartuca', 'Ugo', 'Pina'],
     san: (o) => ({ n: cleanTxt(o.n, 18) || petDef('schildkroete').n, panzer: HAUSC.schildPanzer[o.panzer] ? o.panzer : petDef('schildkroete').panzer }),
-    opts: [['panzer', 'Panzer', 'sw', Object.keys(HAUSC.schildPanzer).map((k) => [k, k, HAUSC.schildPanzer[k][0]])]],
+    opts: [['panzer', 'Panzer', 'bild', Object.keys(HAUSC.schildPanzer).map((k) => [k, k])]],
     note: mj('Die Landschildkröte wandert gemächlich über die Wiese und frisst Löwenzahn. Von November bis März schläft sie eingegraben unter Laub. Im Beet richtet sie nichts an.')
   }
 });

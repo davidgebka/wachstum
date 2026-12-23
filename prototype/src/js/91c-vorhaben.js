@@ -15,7 +15,7 @@ const vorhRand = (p) => Math.min(LAWN.w / 2 - Math.abs(p.x - LAWN.x), LAWN.d / 2
 const vorhBeste = (liste, wert) => liste.reduce((a, p) => { const w = wert(p); return !a || w > a.w ? { x: p.x, z: p.z, w } : a; }, null);
 const bettNah = (x, z, m, ohne) => GARD.beds.some((b) => b.id !== ohne && Math.abs(b.x - x) < (b.nx || 4) * CELL / 2 + m && Math.abs(b.z - z) < (b.nz || 3) * CELL / 2 + m);
 // Sitzplätze: nicht auf dem Weg, nicht im Beet, lieber mit Blick auf den Garten als an seinem Rand
-const sitzPlatz = (k, x, z) => (dekoSpotAt(x, z, k) && !onPath(x, z) && !bettNah(x, z, DEKO_KAT[k].r + 0.35) && !extraBlocked(x, z, DEKO_KAT[k].r) && !GARD.trees.some((t) => Math.hypot(t.x - x, t.z - z) < DEKO_KAT[k].r + 0.5) ? { x: Math.round(x * 20) / 20, z: Math.round(z * 20) / 20 } : null);
+const sitzPlatz = (k, x, z, r) => (dekoSpotAt(x, z, k, r) && !onPath(x, z) && !bettNah(x, z, DEKO_KAT[k].r + 0.35) && !extraBlocked(x, z, DEKO_KAT[k].r) && !GARD.trees.some((t) => Math.hypot(t.x - x, t.z - z) < DEKO_KAT[k].r + 0.5) ? { x: Math.round(x * 20) / 20, z: Math.round(z * 20) / 20 } : null);
 const ohneDeko = (id, f) => { const alt = GARD.deko; GARD.deko = dekoList().filter((o) => o.id !== id); try { return f(); } finally { GARD.deko = alt; } };
 const vorhBeetFrei = (s) => { const ref = { id: s.id, spec: s, nx: s.nx, nz: s.nz }, A = pzFuer(ref), w = s.nx * CELL / 2, d = s.nz * CELL / 2; // dazu ein Gang ringsum und Abstand zu allem, was herumsteht
   return (x, z) => { if (!A.frei(x, z)) return null; for (const a of [-1, 0, 1]) for (const b of [-1, 0, 1]) if (onPath(x + a * w, z + b * d)) return null; const nah = (o, r) => o && Math.abs(o.x - x) < w + r && Math.abs(o.z - z) < d + r;
@@ -41,12 +41,12 @@ const VORH = {
     n: 'Sitzplatz umstellen', tage: 1, fertig: 'Der Sitzplatz hat jetzt mehr Sonne.',
     such: () => {
       const o = dekoList().filter((q) => VSITZ.includes(q.k) && !q.tree && !dekoList().some((t) => t.k === 'metalltisch' && Math.hypot(t.x - q.x, t.z - q.z) < 1.6)).map((q) => ({ q, s: vorhSonne(q.x, q.z, 0.6) })).filter((q) => q.s < 0.5).sort((a, b) => a.s - b.s)[0]; if (!o) return null;
-      const p = ohneDeko(o.q.id, () => vorhBeste(vorhListe((x, z) => sitzPlatz(o.q.k, x, z)), (c) => Math.min(0.85, vorhSonne(c.x, c.z, 0.6)) - 0.03 * Math.hypot(c.x - o.q.x, c.z - o.q.z)));
+      const p = ohneDeko(o.q.id, () => vorhBeste(vorhListe((x, z) => sitzPlatz(o.q.k, x, z, o.q.r)), (c) => Math.min(0.85, vorhSonne(c.x, c.z, 0.6)) - 0.03 * Math.hypot(c.x - o.q.x, c.z - o.q.z)));
       return p && vorhSonne(p.x, p.z, 0.6) > o.s + 0.25 ? { x: p.x, z: p.z, id: o.q.id, g: dekoVar(o.q.k).n + ': Am alten Platz ist meistens Schatten.' } : null;
     },
-    ok: (v) => { const o = dekoById(v.id); return !!o && !!ohneDeko(v.id, () => sitzPlatz(o.k, v.x, v.z)); },
+    ok: (v) => { const o = dekoById(v.id); return !!o && !!ohneDeko(v.id, () => sitzPlatz(o.k, v.x, v.z, o.r)); },
     tu: (v) => { const o = dekoById(v.id), r = { ox: o.x, oz: o.z }; CMD.dekoMove(v.id, v.x, v.z); buildGrid(); return r; },
-    weg: (e) => { const o = dekoById(e.id); if (!o || !ohneDeko(e.id, () => dekoSpotAt(e.ox, e.oz, o.k))) return false; CMD.dekoMove(e.id, e.ox, e.oz); buildGrid(); return true; }
+    weg: (e) => { const o = dekoById(e.id); if (!o || !ohneDeko(e.id, () => dekoSpotAt(e.ox, e.oz, o.k, o.r))) return false; CMD.dekoMove(e.id, e.ox, e.oz); buildGrid(); return true; }
   },
   sitz: {
     n: 'Bank aufstellen', tage: 1, fertig: 'Jetzt gibt es einen Platz zum Sitzen.',

@@ -119,7 +119,7 @@ const visTick = () => {
     G.userData.spr = b;
   });
   if (U.pump) { // Schlauchtrommel neben der Tonne, Schlauch hängt über den Rand
-    const TM = tankMass(), rx = BARREL.x + TM.hw + 0.155, rz = BARREL.z + 0.34, hoseM = lam(BAUC.schlauchTonne);
+    const TM = tankMass(), rx = BARREL.x + tankHalb()[0] + 0.155, rz = BARREL.z + 0.34, hoseM = lam(BAUC.schlauchTonne);
     const reel = gAdd(upsG, new THREE.TorusGeometry(0.1, 0.035, 8, 18), hoseM, rx, 0.16, rz); reel.rotation.y = Math.PI / 2;
     gAdd(upsG, new THREE.BoxGeometry(0.03, 0.26, 0.03), metM, rx, 0.13, rz - 0.13); gAdd(upsG, new THREE.BoxGeometry(0.03, 0.26, 0.03), metM, rx, 0.13, rz + 0.13);
     const arc = gAdd(upsG, new THREE.TorusGeometry(0.16, 0.012, 6, 14, Math.PI), hoseM, rx - 0.24, TM.h * 0.86, BARREL.z + 0.17); arc.rotation.y = 0.5;
@@ -149,25 +149,28 @@ const sprTick = (t) => {
 // ---------- Schuppen umsetzen (Cozy, Objektmenü) ----------
 // Der Schuppen mit Tonnen und Werkbank braucht Rasen, mit Abstand zu Beeten, Bäumen, Kompost und Teich.
 // Die Vorschau sagt, wie viele Felder dort im Juni eine Stunde Sonne oder mehr verlieren (dasselbe Lichtmodell wie die Hecke).
-const shedFoot = (x, z) => { return { x0: x - SHED.w / 2 - (GARD.ups && GARD.ups.bench ? 0.75 : 0.15), x1: x + SHED.w / 2 + tankRaum(), z0: z - SHED.d / 2 - 0.15, z1: z + SHED.d / 2 + 0.4 }; };
-const shedSpotAt = (x, z) => {
-  x = Math.round(x * 20) / 20; z = Math.round(z * 20) / 20; const f = shedFoot(x, z);
+const shedFoot = (x, z, rot) => shedRect(-SHED.w / 2 - (GARD.ups && GARD.ups.bench ? 0.75 : 0.15), SHED.w / 2 + tankRaum(), -SHED.d / 2 - 0.15, SHED.d / 2 + 0.4, x, z, rot);
+const shedSpotAt = (x, z, rot) => {
+  x = Math.round(x * 20) / 20; z = Math.round(z * 20) / 20; const f = shedFoot(x, z, rot);
   for (const [px, pz] of [[f.x0, f.z0], [f.x1, f.z0], [f.x0, f.z1], [f.x1, f.z1]]) if (!inLawn(px, pz, -0.1)) return null;
   // Ein Weg darf unter dem Schuppen enden: mit den echten Maßen bliebe zwischen den Wegen sonst kaum ein Platz (Etappe F2)
   const S0 = shedFoot(SHED.x, SHED.z), mine = ([t, bx, bz]) => bx >= S0.x0 - 0.05 && bx <= S0.x1 + 0.05 && bz >= S0.z0 - 0.05 && bz <= S0.z1 + 0.05 && !GARD.trees.some((q) => q.x === bx && q.z === bz) && !BEDS.some((b) => b.x === bx && b.z === bz);
   if (blockers().filter((b) => !mine(b)).some(([t, bx, bz, a, b]) => { const hw = a, hd = t === 'r' ? b : a; return bx + hw > f.x0 - 0.15 && bx - hw < f.x1 + 0.15 && bz + hd > f.z0 - 0.15 && bz - hd < f.z1 + 0.15; })) return null;
   return { x, z };
 };
-const shedShadeEst = (x, z) => { const sun = sunSamples(172), HS = shedWalls(x, z); return cells.filter((c) => sun.filter(([, , sx, sy, sz]) => hedgeHit(HS, c.x, c.h, c.z, sx, sy, sz)).length >= 2); };
+const shedShadeEst = (x, z, rot) => { const sun = sunSamples(172), HS = shedWalls(x, z, rot); return cells.filter((c) => sun.filter(([, , sx, sy, sz]) => hedgeHit(HS, c.x, c.h, c.z, sx, sy, sz)).length >= 2); };
 const shedPrevG = new THREE.PlaneGeometry(1, 1);
 const shedPlaceStart = () => {
   if (st.lvl !== 'garden') goGarden(); objClose();
+  let rot = GARD.shed.rot || 0; const teile = [shedG].concat(tankMass().frei ? [] : [barrel, barrel2, hose2]).filter((m) => m.visible); // Vorschau: das Haus selbst mit Tonne
   treePlace = { pick: null, gen: {
-    spotAt: (x, z) => shedSpotAt(x, z), rect: (p) => { const f = shedFoot(p.x, p.z); return [f.x0, f.x1, f.z0, f.z1]; },
-    draw: (G, p) => { if (!p) return; const f = shedFoot(p.x, p.z), m = new THREE.Mesh(shedPrevG, pondPrevM); m.scale.set(f.x1 - f.x0, f.z1 - f.z0, 1); m.rotation.x = -Math.PI / 2; m.position.set((f.x0 + f.x1) / 2, 0.03, (f.z0 + f.z1) / 2); m.renderOrder = 3; G.add(m); },
-    text: (p) => { if (!p) return 'Schuppen: neuen Platz im Rasen antippen'; const h = shedShadeEst(p.x, p.z), b = [...new Set(h.map((c) => c.b.id))]; return h.length ? 'Hier nimmt er ' + h.length + ' Feldern (' + beetQs(b) + mj(') im Juni eine Stunde Sonne oder mehr') : 'Hier wirft er keinen Schatten auf die Beete'; },
-    wert: (p) => shedShadeEst(p.x, p.z).length + (Math.hypot(p.x - SHED.x, p.z - SHED.z) < 1.2 ? 100 : 0) /* nicht dort, wo er schon steht */, go: 'Hierher umsetzen', no: 'Dort ist kein Platz: Der Schuppen mit Tonne braucht Rasen und Abstand zu Beeten, Bäumen, Kompost und Teich.',
-    done: (p) => { CMD.shedMove({ x: p.x, z: p.z }); toast('Der Schuppen steht jetzt an seinem neuen Platz, Tonne und Werkzeug sind mit umgezogen.'); if (isCozy()) figDo({ x: p.x, z: p.z + SHED.d / 2 + 0.6 }, 'kneel', sayV('done'), heart, 'clear'); }
+    dreh: () => { rot = (rot + 90) % 360; }, ende: () => teile.forEach((m) => { m.visible = true; }),
+    spotAt: (x, z) => shedSpotAt(x, z, rot), rect: (p) => { const f = shedFoot(p.x, p.z, rot); return [f.x0, f.x1, f.z0, f.z1]; },
+    draw: (G, p) => { teile.forEach((m) => { m.visible = !p; }); if (!p) return; const W = new THREE.Group(), I = new THREE.Group(); W.position.set(p.x, 0, p.z); W.rotation.y = (rot - (GARD.shed.rot || 0)) * Math.PI / 180; I.position.set(-SHED.x, 0, -SHED.z); teile.forEach((m) => { const c = m.clone(); c.visible = true; I.add(c); }); W.add(I); G.add(W);
+      const f = shedFoot(p.x, p.z, rot), m = new THREE.Mesh(shedPrevG, pondPrevM); m.scale.set(f.x1 - f.x0, f.z1 - f.z0, 1); m.rotation.x = -Math.PI / 2; m.position.set((f.x0 + f.x1) / 2, 0.03, (f.z0 + f.z1) / 2); m.renderOrder = 3; G.add(m); },
+    text: (p) => { if (!p) return 'Schuppen: neuen Platz im Rasen antippen'; const h = shedShadeEst(p.x, p.z, rot), b = [...new Set(h.map((c) => c.b.id))]; return (h.length ? 'Hier nimmt er ' + h.length + ' Feldern (' + beetQs(b) + mj(') im Juni eine Stunde Sonne oder mehr') : 'Hier wirft er keinen Schatten auf die Beete') + '. Tür nach ' + TUERNACH[rot]; },
+    wert: (p) => shedShadeEst(p.x, p.z, rot).length + (Math.hypot(p.x - SHED.x, p.z - SHED.z) < 1.2 ? 100 : 0) /* nicht dort, wo er schon steht */, go: 'Hierher umsetzen', no: 'Dort ist kein Platz: Der Schuppen mit Tonne braucht Rasen und Abstand zu Beeten, Bäumen, Kompost und Teich.',
+    done: (p) => { CMD.shedMove({ x: p.x, z: p.z, rot }); toast('Der Schuppen steht jetzt an seinem neuen Platz, Tonne und Werkzeug sind mit umgezogen.'); if (isCozy()) figDo(shedVorn(), 'kneel', sayV('done'), heart, 'clear'); }
   } };
   holdTime(); tpBuild(); tpBar();
 };

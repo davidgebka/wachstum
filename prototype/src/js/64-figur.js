@@ -303,7 +303,7 @@ const drawChr = (g, ch, pose, f, back, blink, ex) => {
   // Hals
   rr(cx - 8, hy + 26, 16, 12, 5, shade(skin, 0.86));
   if (cold) { const sc = SCARFC[ch.top % SCARFC.length]; rr(cx - 23, ty - 9, 46, 14, 7, sc); if (!back) { rr(cx + 5, ty - 1, 11, 30, 4, shade(sc, 0.9)); g.fillStyle = shade(sc, 1.2); g.fillRect(cx + 5, ty + 18, 11, 3); g.fillRect(cx + 5, ty + 23, 11, 3); } }
-  else if (ch.extra === 'halstuch' || ch.extra === 'seidentuch') { g.fillStyle = ch.extra === 'seidentuch' ? FT.kirschbluete : FIGC.halstuch; g.beginPath(); g.moveTo(cx - 17, ty - 2); g.lineTo(cx + 17, ty - 2); g.lineTo(cx + 4, ty + 16); g.closePath(); g.fill(); circ(cx + 2, ty + 1, 2, FIGC.halstuchPunkt); circ(cx - 8, ty + 2, 2, FIGC.halstuchPunkt); }
+  else if (extraListe(ch.extra).some((k) => k !== 'guertel')) { g.fillStyle = extraListe(ch.extra).includes('seidentuch') ? FT.kirschbluete : FIGC.halstuch; g.beginPath(); g.moveTo(cx - 17, ty - 2); g.lineTo(cx + 17, ty - 2); g.lineTo(cx + 4, ty + 16); g.closePath(); g.fill(); circ(cx + 2, ty + 1, 2, FIGC.halstuchPunkt); circ(cx - 8, ty + 2, 2, FIGC.halstuchPunkt); }
   // Arm vorn, Werkzeug
   const hand = arm(1, angs[1][0], angs[1][1]);
   if (dig || rake) { workTool(g, pose, f, handB, hand, ex.tool, by); if (stepLeg) stepLeg(); }
@@ -329,7 +329,7 @@ const drawChr = (g, ch, pose, f, back, blink, ex) => {
     ell(ex + 2, hy + 13, 3.2, 2.4, shade(skin, 0.86));
     if (sleepy) ell(ex, hy + 19, 5, f ? 6.5 : 4, FIGC.mund); // Gähnen
     else { g.strokeStyle = FIGC.mund; g.lineWidth = 2.6; g.beginPath(); g.arc(ex, hy + 16, 5.5, 0.3, Math.PI - 0.3); g.stroke(); }
-    if (ch.extra === 'sommersprossen') { g.fillStyle = shade(skin, 0.72); [[-24, 12], [-20, 15], [-17, 11], [17, 11], [20, 15], [24, 12]].forEach(([dx, dy]) => { g.beginPath(); g.arc(ex + dx, hy + dy, 1.3, 0, 7); g.fill(); }); }
+    if (ch.freckles || ch.extra === 'sommersprossen') { g.fillStyle = shade(skin, 0.72); [[-24, 12], [-20, 15], [-17, 11], [17, 11], [20, 15], [24, 12]].forEach(([dx, dy]) => { g.beginPath(); g.arc(ex + dx, hy + dy, 1.3, 0, 7); g.fill(); }); }
     if (ch.extra === 'brille') { g.strokeStyle = FIGC.brille; g.lineWidth = 2.2; [-12, 12].forEach((d) => { g.beginPath(); g.arc(ex + d, ey, 8, 0, 7); g.stroke(); }); g.beginPath(); g.moveTo(ex - 4, ey - 1); g.lineTo(ex + 4, ey - 1); g.stroke(); }
   }
   hatShadow();
@@ -387,7 +387,7 @@ const chr = new THREE.Mesh(chrGeo, chrM); chr.visible = false; scene.add(chr); i
 // ---------- Große Werkzeuge: holt die Figur aus dem Schuppen (die Gießkanne an der Regentonne) ----------
 // Reine Darstellung: die Arbeit ist über CMD schon erledigt, der Gang zum Schuppen ändert nichts an der Rechnung.
 const BIGT = { pond: 'spaten', cover: 'rechen', comp: 'spaten', turn: 'gabel', clear: 'gabel', pile: 'rechen', fleece: 'vlies', roof: 'vlies', nest: 'kasten', water: 'kanne', Tcut: 'leiter', Tpick: 'leiter', Tthin: 'leiter', Tmumien: 'leiter', Tmonilia: 'leiter', Trake: 'rechen', TfleeceT: 'vlies', TwaterT: 'kanne', Thotel: 'kasten', Tnest: 'kasten' };
-const toolSpot = (k) => (GIBT.speicher && (k === 'kanne' || k === 'schlauch') ? { x: BARREL.x - 0.05, z: BARREL.z + tankMass().hd + 0.47 } : shedVorn());
+const toolSpot = (k) => (GIBT.speicher && (k === 'kanne' || k === 'schlauch') ? tankVor() : shedVorn());
 const drawTool = (g, k, m) => {
   g.save(); g.translate((CW - 160) / 2, 0); const cx = 80, lean = m === 'lean';
   const line = (x0, y0, x1, y1, w, col) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); };
@@ -458,7 +458,7 @@ const figDo = (target, pose, line, fx, what) => {
   if (tool && FIG.carry !== tool && target && st.speed < 1) { const at = toolSpot(tool); walkTo(at.x, at.z); FIG.queue = { fetch: tool, target, pose, line, fx, what }; say(sayV('tool_' + tool), 2400); }
   else { if (tool) FIG.carry = tool; if (target) walkTo(target.x, target.z, target); FIG.queue = { pose, line, fx, what }; }
   FIG.ia = null; FIG.mow = null;
-  if (target) { if (!selbst) folgeAn(); camFollow(); } if (st.chrAuto) setTimeout(chrOffer, 2600);
+  if (target) { if (!selbst && !st.watch) folgeAn(); camFollow(); } if (st.chrAuto) setTimeout(chrOffer, 2600);
 };
 // Kamera zeigt die Arbeit: im ganzen Garten sanft zur Figur zoomen, danach wieder zurück (nicht beim Vorspulen, nicht während man selbst die Kamera bewegt)
 let camBack = null, camBackT = 0;
@@ -479,12 +479,12 @@ const GRID = { s: 0.1, nx: 0, nz: 0, x0: 0, z0: 0, free: null, key: '' };
 
 const blockers = () => {
   const out = [];
-  const TM = tankMass(), tk = (B) => (TM.rund ? ['c', B.x, B.z, TM.hw + 0.16] : ['r', B.x, B.z, TM.hw + 0.17, TM.hd + 0.11]);
+  const TM = tankMass(), [thw, thd] = tankHalb(), tk = (B) => (TM.rund ? ['c', B.x, B.z, TM.hw + 0.16] : ['r', B.x, B.z, thw + 0.17, thd + 0.11]);
   BEDS.forEach((b) => out.push(['r', b.x, b.z, b.w / 2 + 0.18, b.d / 2 + 0.18], ...hBlock(b)));
   GARD.trees.concat(waldListe()).forEach((t) => out.push(['c', t.x, t.z, 0.32])); // Stämme
   out.push(
-    ...(amHaus() ? [['r', ...shedW(-SHED.w / 2 + 0.45, -SHED.d / 2 + 0.35), 0.4, 0.45]] : [['r', SHED.x, SHED.z, SHED.w / 2 + 0.2, SHED.d / 2 + 0.2]]), // Veranda: nur der Schrank versperrt den Weg
-    ...(GARD.ups && GARD.ups.bench ? [['r', ...shedW(...werkbankLok()), 0.45, 0.8]] : []),
+    ...(amHaus() ? [['r', ...shedW(-SHED.w / 2 + 0.45, -SHED.d / 2 + 0.35), 0.4, 0.45]] : [['r', SHED.x, SHED.z, shedHalb()[0] + 0.2, shedHalb()[1] + 0.2]]), // Veranda: nur der Schrank versperrt den Weg
+    ...(GARD.ups && GARD.ups.bench ? [['r', ...shedW(...werkbankLok()), ...(!amHaus() && GARD.shed.rot % 180 ? [0.8, 0.45] : [0.45, 0.8])]] : []),
     ...(GIBT.speicher ? [tk(BARREL)] : []), ...(GARD.tank2 ? [tk(BARREL2)] : []),
     ...(GIBT.kompost ? [['r', GARD.heap.x, GARD.heap.z, 0.58, 0.58]] : [])
   );
@@ -498,9 +498,7 @@ const blockers = () => {
   if (REG.haltbar && REG.haltbar.ort === 'sonne') (st.darre || []).forEach((e, n) => out.push(['c', ...shedW(...rostLok(n)), 0.42])); // Trockenrost (85s-haltbar.js)
   if (Array.isArray(GARD.deko) && typeof DEKO_KAT !== 'undefined') GARD.deko.forEach((dk) => {
     const def = DEKO_KAT[dk.k]; if (!def) return;
-    if (dk.k === 'holzbank') { const q = (dk.r || 0) % 2; out.push(['r', dk.x, dk.z, q ? 0.34 : 0.8, q ? 0.8 : 0.34]); return; } // Bank ist lang: niemand läuft durch die Enden
-    const rad = def.r || 0.35;
-    out.push(['c', dk.x, dk.z, rad]);
+    const [hw, hd] = dekoHalb(dk); out.push(['r', dk.x, dk.z, hw + 0.1, hd + 0.1]); // echter Grundriss: niemand läuft durch die Enden
   });
   return out;
 };

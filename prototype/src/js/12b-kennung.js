@@ -22,7 +22,7 @@ const KENN = {
   werkzeug: { n: 'Werkzeuge', el: ['#czTools button'], ziel: ['#czTools button'] },
   // übrige Aufgabenkarten (Schnecken, Blätter, Vlies, Netz, Futterhaus, Rasen …) und Karten ohne eigene Handlung
   pflege: { n: 'Pflege', el: ['.czGo[data-a=slug]', '.czGo[data-a=leaf]', '.czGo[data-a=spray]', '.czGo[data-a=fleece]', '.czGo[data-a=tie]', '.czGo[data-a=poop]', '.czGo[data-a=cover]', '.czGo[data-a=empty]', '.czGo[data-a=mend]', '.czGo[data-a=pile]', '.czGo[data-a=nest]', '.czGo[data-a=feed]', '.czGo[data-a=feeder]', '.czGo[data-a=""]', '[data-act=czMow]'], ziel: ['.czGo[data-a=slug]'] },
-  wasser: { n: 'Wasserhahn und Sprenkler', el: ['[data-o=shedKit]', '[data-o=shedUps]', '[data-act=shedKit]'], ziel: ['[data-o=shedKit]'] }
+  wasser: { n: 'Wasserhahn und Sprenkler', el: ['[data-o=shedUps]', '[data-v=ausbau]'], ziel: ['[data-o=shedUps]'] } // Gestalten ist von Anfang an frei, nur der Ausbau kommt später
 };
 const KENN_KEYS = Object.keys(KENN);
 const frei = (k) => st.tut == null || st.tut.fr.includes(k);
