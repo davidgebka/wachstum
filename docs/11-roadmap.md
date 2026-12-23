@@ -63,12 +63,12 @@ Die Simulation einer Region (Klima, Kulturen, Tiere) hängt nicht am Stil. Sie k
 ### Etappe P – Projekt aufräumen
 **Ziel:** Wer das Projekt öffnet, findet eine gültige Roadmap, eine Handvoll aktueller Dokumente und nichts, was in die Irre führt. Am Spiel ändert sich nichts.
 
-- **P1 Bestandsliste:** jede Datei außerhalb des Spielcodes bekommt einen Vorschlag: behalten, zusammenführen, archivieren oder löschen, mit Grund und Verweisen darauf. **David gibt die Liste frei, vorher wird nichts gelöscht.**
+- **P1 Bestandsliste** (liegt vor: `docs/aufraeumen-liste.md`, wartet auf Freigabe)**:** jede Datei außerhalb des Spielcodes bekommt einen Vorschlag: behalten, zusammenführen, archivieren oder löschen, mit Grund und Verweisen darauf. **David gibt die Liste frei, vorher wird nichts gelöscht.**
 - **P2 Roadmap:** `09-roadmap.md` ist abgelöst. Aus `11-roadmap.md` (rund 700 Zeilen) kommen die erledigten Etappen in ein Archiv; übrig bleiben Stand, nächste Schritte und gültige Entscheidungen (E-Nummern bleiben auffindbar).
 - **P3 Dokumente:** `01`–`08`, `10`, `10b`, `12`, `13` und `docs/auftraege/` auf Gültigkeit prüfen; was noch gilt, in wenige aktuelle Dokumente übernehmen. README und AGENTS.md verweisen danach nur auf Gültiges. Die Dossiers in `docs/regionen/` bleiben, sie sind die Grundlage der nächsten Regionen.
 - **P4 Bilder und Entwürfe:** `docs/stil/` (34 MB, davon 142 Bilder und Entwürfe in `c1`, `c1-eigen`, `c1-varianten`) und `tests/stil/` (27 MB) sichten. Vorher klären, was Prüfungen oder die Palettenarbeit noch brauchen. Die Git-Historie wird nicht umgeschrieben.
 - **P5 Code und Werkzeuge:** ungenutzte Funktionen, Stile und Hilfsskripte finden. Jede Entfernung mit den üblichen Prüfungen; `vergleich-sued.json`, die Reihenfolge von `LOCS` und die Farbwerte bleiben unberührt.
-- **P6 Zweige auf GitHub:** 13 alte Zweige neben Curie und dem Arbeitszweig. Zwei enthalten nichts Eigenes, elf haben eigene Commits (21 bis 127) und werden erst durchgesehen. Gelöscht wird nur nach Freigabe.
+- **P6 Zweige auf GitHub:** 13 alte Zweige neben Curie und dem Arbeitszweig. Zwölf sind ganz in Curie enthalten, `serene-pasteur` hat einen eigenen Commit mit zwei Ideen, die vorher in die Roadmap kommen. Gelöscht wird nur nach Freigabe.
 
 **Fertig, wenn:** kein Verweis ins Leere zeigt, alle Prüfungen grün sind und nur noch eine Roadmap gilt.
 
