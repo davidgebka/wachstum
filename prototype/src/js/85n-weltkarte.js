@@ -2,17 +2,20 @@
 // Echte Mercator-Projektion (Natural Earth 1:50m Küsten + 1:110m Landesgrenzen, eingebettet für Offline-Nutzung).
 // Die Karte nutzt exakt 5 Farben aus der Palette der aktuell ausgewählten Region und färbt sich beim Klick live um.
 const WELT_REG = [
-  { k: 'sued', local: 'Süddeutschland', de: 'Stückle / Gütle', era: '2020', status: 'gebaut', lat: 48.4, lon: 10.0, lx: 878, ly: 220, al: 'start', note: 'Gemäßigte vier Jahreszeiten — dein Ausgangsgarten mit Apfel, Zwetschge und Hochbeet.' },
+  { k: 'sued', local: 'Süddeutschland', de: 'Stückle / Gütle', ohneDe: true, era: '2020', status: 'gebaut', lat: 48.4, lon: 10.0, lx: 878, ly: 220, al: 'start', note: 'Vier Jahreszeiten, Apfelbaum, Holzschuppen und eine Vesper dazwischen.' },
   { k: 'lig', local: 'Liguria', de: 'Ligurien · Orto', era: '1990er', status: 'gebaut', lat: 44.4, lon: 8.9, lx: 750, ly: 318, al: 'end', note: 'Steinterrassen (fasce), Trockenmauern, Mokka-Pause, 1.200-l-Zisterne und knapper Sommerregen.' },
   { k: 'jp', local: '東北', de: 'Japan · Tōhoku', era: '1980er', status: 'gebaut', lat: 39.7, lon: 141.1, lx: 1372, ly: 280, al: 'end', note: 'Bergdorf-Garten mit Bambuszaun, Kaki/Yuzu/Ume, Tsuyu-Regenzeit, Schneewinter und Onigiri-Tee-Pause.' },
-  { k: 'is', local: 'Ísland', de: 'Island · Gróðurhús', era: '2030', status: 'geplant', lat: 64.1, lon: -21.9, lx: 656, ly: 118, al: 'end', pal: ['#d9e5ec', '#7c96a8', '#e8e6e0', '#485058', '#c46f3b'], note: 'Gewächshaus mit Erdwärme, Lüftung und Pflanzenlicht im dunklen Winter.' },
-  { k: 'nyc', local: 'New York', de: 'Community Garden', era: '1970er', status: 'geplant', lat: 40.7, lon: -74.0, lx: 422, ly: 282, al: 'end', pal: ['#d8dee2', '#7d8a93', '#d9ccb8', '#4f463d', '#b85c3e'], note: 'Guerilla-Gärtnern in Kisten und Beeten auf einer Brachfläche.' },
+  { k: 'is', local: 'Ísland', de: 'Island · Gróðurhús', ohneDe: true, era: '2030', status: 'geplant', lat: 64.1, lon: -21.9, lx: 656, ly: 118, al: 'end', pal: ['#d9e5ec', '#7c96a8', '#e8e6e0', '#485058', '#c46f3b'], note: 'Gewächshaus mit Erdwärme, Lüftung und Pflanzenlicht im dunklen Winter.' },
+  { k: 'nyc', local: 'New York', de: 'Community Garden', ohneDe: true, era: '1970er', status: 'geplant', lat: 40.7, lon: -74.0, lx: 422, ly: 282, al: 'end', pal: ['#d8dee2', '#7d8a93', '#d9ccb8', '#4f463d', '#b85c3e'], note: 'Guerilla-Gärtnern in Kisten und Beeten auf einer Brachfläche.' },
   { k: 'lev', local: 'بلاد الشام', de: 'Levante · Klostergarten', era: 'Mittelalter', status: 'geplant', lat: 34.7, lon: 36.7, lx: 1016, ly: 348, al: 'start', pal: ['#e3ebe4', '#8f9b78', '#ead7b4', '#6e5638', '#a85232'], note: 'Mauern, Zisterne, Heilkräuter und Obstbäume im syrisch-orthodoxen Kloster.' },
   { k: 'ke', local: 'Kenya', de: 'Kenia · Shamba', era: 'offen', status: 'geplant', lat: -1.3, lon: 36.8, lx: 1016, ly: 526, al: 'start', pal: ['#e9e4d3', '#9e8c6b', '#d9bc8e', '#5a4332', '#b34c2e'], note: 'Trocken- und Regenzeit, Wassertanks und Sackgärten.' },
   { k: 'kl', local: 'കേരളം', de: 'Südindien · Kerala', era: 'offen', status: 'geplant', lat: 10.0, lon: 76.3, lx: 1188, ly: 484, al: 'start', pal: ['#d4e6e4', '#5c9382', '#c8d6a8', '#4e3c28', '#c45b2c'], note: 'Mehrstöckiger Agroforst-Hausgarten mit Kokospalme, Banane und Pfeffer.' },
   { k: 'xoc', local: 'Xochimilco', de: 'Mexiko · Chinampas', era: 'um 1500', status: 'geplant', lat: 19.3, lon: -99.1, lx: 318, ly: 430, al: 'end', pal: ['#cfe4e2', '#4f8b7a', '#c9d6b2', '#3d3328', '#d47c2a'], note: 'Künstliche Kanalinseln (chinampas) mit Weiden (ahuejotes), Schlammdüngung, Axolotl und bis zu 7 Ernten im Jahr.' },
   { k: 'aot', local: 'Aotearoa', de: 'Neuseeland · Māra Kai', era: 'um 1700', status: 'geplant', lat: -37.8, lon: 175.3, lx: 1545, ly: 675, al: 'end', pal: ['#d5e4e8', '#5c7f67', '#cfd6c0', '#36332c', '#b88a2e'], note: 'Traditioneller Māori-Garten (māra kai) mit Kies-/Steinmulch, puke-Erdhügeln, rua-kūmara-Grube und Maramataka-Mondkalender.' }
 ];
+
+// kleiner deutscher Name unter dem Namen in der Landessprache (E31); wo beide fast gleich sind, keiner
+const weltDe = (r) => (r.ohneDe ? '' : r.de.split(' · ')[0]);
 
 // Exakte Web-Mercator-Projektion (Breiten 75°N bis 56°S -> 1600×800 Einheiten)
 const WELT_W = 1600, WELT_H = 800, WELT_LMAX = 75, WELT_LMIN = -56;
@@ -107,11 +110,11 @@ const weltMapSVG = (selK, pal) => {
       : '';
     const tx = r.al === 'start' ? r.lx + 6 : r.lx - 6;
     const lblCol = sel ? cAcc : (active || play) ? cInk : cInk;
-    return '<g class="wkPin' + (play ? ' ok' : ' dim') + (active ? ' is-act' : '') + (sel ? ' sel' : '') + '" data-wk="' + r.k + '" tabindex="0" role="button" aria-label="' + esc(r.local + ' (' + r.status + ')') + '">'
+    return '<g class="wkPin' + (play ? ' ok' : ' dim') + (active ? ' is-act' : '') + (sel ? ' sel' : '') + '" data-wk="' + r.k + '" tabindex="0" role="button" aria-label="' + esc(r.local + (weltDe(r) ? ', ' + weltDe(r) : '') + ' (' + r.status + ')') + '">'
       + '<circle class="wkTipp" cx="' + x + '" cy="' + y + '" r="44" fill="transparent"/>' + leader + ring
       + '<circle cx="' + x + '" cy="' + y + '" r="' + rad + '" fill="' + fill + '" stroke="' + cSea + '" stroke-width="3.6"/>'
       + (sel ? '<circle cx="' + x + '" cy="' + y + '" r="4.5" fill="' + cSea + '"/>' : '')
-      + '<text x="' + tx + '" y="' + r.ly + '" text-anchor="' + r.al + '" fill="' + lblCol + '" stroke="' + cSea + '" stroke-width="8" stroke-linejoin="round" paint-order="stroke" class="wkLbl' + (sel ? ' sel' : '') + (active ? ' is-act' : '') + (play ? ' play' : '') + '">' + esc(r.local) + '</text>'
+      + '<text x="' + tx + '" y="' + r.ly + '" text-anchor="' + r.al + '" fill="' + lblCol + '" stroke="' + cSea + '" stroke-width="8" stroke-linejoin="round" paint-order="stroke" class="wkLbl' + (sel ? ' sel' : '') + (active ? ' is-act' : '') + (play ? ' play' : '') + '">' + esc(r.local) + '</text>' + (weltDe(r) ? '<text x="' + tx + '" y="' + (r.ly + 24) + '" text-anchor="' + r.al + '" fill="' + lblCol + '" stroke="' + cSea + '" stroke-width="6" stroke-linejoin="round" paint-order="stroke" class="wkDe">' + esc(weltDe(r)) + '</text>' : '')
       + '</g>';
   }).join('');
 
@@ -149,7 +152,7 @@ const weltDialog = (selK, showMine, showInfo) => {
       : r.status === 'wip' ? 'Gerüst vorhanden — kommt als Nächstes'
       : 'Noch nicht gestartet';
     mineCards += '<button class="wkCard' + (m.active ? ' is-act' : '') + (r.k === sel.k ? ' sel' : '') + (play ? '' : ' dim') + '" data-wk="' + r.k + '">'
-      + '<div><b>' + esc(r.local) + '</b><span>' + esc(sub) + '</span></div>'
+      + '<div><b>' + esc(r.local) + (weltDe(r) ? ' <small>' + esc(weltDe(r)) + '</small>' : '') + '</b><span>' + esc(sub) + '</span></div>'
       + '<em class="wkTag ' + r.status + '">' + (m.active ? 'Aktiv' : play ? 'Öffnen' : r.status === 'wip' ? 'In Arbeit' : 'Geplant') + '</em></button>';
   });
 
@@ -190,4 +193,17 @@ const weltDialog = (selK, showMine, showInfo) => {
   }, () => dlg.classList.remove('wide'));
 };
 ACT.welt = () => weltDialog();
-{ const wb = typeof $ === 'function' ? $('#weltBtn') : null; if (wb) wb.onclick = () => weltDialog(); }
+// Tippen auf Ort oder Gartenname (X9): erst der eigene Garten mit Name und Ort, von dort weiter zur Karte oder zum Umbauen
+const gartenDialog = () => {
+  const L = locNow(), R = WELT_REG.find((r) => r.k === REGK), n = gartenJahr();
+  modal('<div class="kicker">Dein Garten</div><h2 id="dlgT">' + esc(GARD.name || 'Unser Garten') + '</h2>'
+    + '<label class="fld"><span>Name des Gartens</span><input id="gdName" maxlength="40" enterkeyhint="done" value="' + esc(GARD.name || 'Unser Garten') + '"></label>'
+    + '<div class="note gdOrt"><b>' + esc(L.n) + '</b>, ' + esc(R ? [R.local, weltDe(R)].filter(Boolean).join(', ') : REG.n) + '. ' + BEDS.length + (BEDS.length === 1 ? ' Beet' : ' Beete') + ', ' + AREA.toFixed(1).replace('.', ',') + ' m², ' + n + '. Gartenjahr. Der Ort bestimmt Wetter und Jahreszeiten und bleibt, wie er ist. Andere Orte sind eigene Gärten auf der Weltkarte.</div>'
+    + '<div class="btnrow"><button class="btn" id="gdWelt">Weltkarte</button><button class="btn ghost" id="gdBau">Beete und Größe ändern</button></div>', (el) => {
+    const i = el.querySelector('#gdName'); i.onchange = () => { GARD.name = i.value.trim().slice(0, 40) || 'Unser Garten'; el.querySelector('#dlgT').textContent = GARD.name; updTitle(); renderPanel(); save(); };
+    i.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); i.blur(); } };
+    el.querySelector('#gdWelt').onclick = () => weltDialog();
+    el.querySelector('#gdBau').onclick = () => { dlgClose = null; dlg.close(); ACT.gedit(); renderPanel(); };
+  });
+};
+{ const wb = typeof $ === 'function' ? $('#weltBtn') : null; if (wb) { wb.onclick = () => gartenDialog(); $('#dateLine').onclick = (e) => { if (e.target.closest('.ortT')) gartenDialog(); }; } }

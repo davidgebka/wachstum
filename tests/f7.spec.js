@@ -35,7 +35,7 @@ test('Hinweise: Maus zeigt nach kurzer Zeit, was ein Zeichen tut; Schnellzugriff
   await page.click('#schnell [data-act=nbuch]'); await expect(page.locator('#dlgT')).toHaveText('Gartenbuch'); await page.hover('.dlgX'); await expect(tipp).toHaveText('Schließen'); await page.click('.dlgX');
   await page.click('#schnell [data-act=chrEdit]'); await expect(page.locator('#dlgT')).toHaveText('Figur anpassen'); await page.keyboard.press('Escape');
   const w = page.locator('.czCard .czWhy').first(); await w.click(); await expect(tipp).toHaveClass(/fest/); await expect(tipp).toBeVisible(); await w.click(); await expect(tipp).toBeHidden();
-  await page.hover('#weltBtn'); await expect(tipp).toHaveText('Weltkarte & Gärten'); await expect(page.locator('#weltBtn')).not.toHaveAttribute('title'); // kein zweiter Hinweis vom Browser
+  await page.hover('#weltBtn'); await expect(tipp).toHaveText('Name, Ort und Weltkarte'); await expect(page.locator('#weltBtn')).not.toHaveAttribute('title'); // kein zweiter Hinweis vom Browser
   expect(errors).toEqual([]);
 });
 

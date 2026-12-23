@@ -49,7 +49,7 @@ const setClose = (on) => { st.close = on; $('#mClose').setAttribute('aria-presse
 const focusBed = (n, k) => {
   const b = BEDS[n], changed = st.bed !== n || st.lvl === 'garden';
   st.bed = n; st.lvl = 'bed'; setClose(false); st.tsel = null; sheetOpen();
-  if (k != null && cells[k].b === b) st.sel = k; else if (cells[st.sel].b !== b || (st.tut && st.tut.i === 0)) { const f = st.tut && st.tut.i === 0 && freiesFeld(b); st.sel = f ? f.k : firstPlant(b); }
+  if (k != null && cells[k].b === b) st.sel = k; else if (cells[st.sel].b !== b || tutSaet()) { const f = tutSaet() && freiesFeld(b); st.sel = f ? f.k : firstPlant(b); }
   animTo({ tx: b.x, ty: b.h + 0.05, tz: b.z, ppm: fitBed(b), el: st.el > 75 ? st.el : Math.max(20, st.el) }, 650);
   if (changed) { drawWheel(); updWheel(); scheduleThumbs(); }
   refresh(true);

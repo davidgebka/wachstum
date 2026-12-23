@@ -70,7 +70,7 @@ test('A3, B2, C1 Wörter: Nisthilfe, Versetzen, Vesper machen, Verben auf den Ka
   await expect(page.locator('#secPlant')).toContainText('Nisthilfe für Mauerbienen aufhängen');
   await page.evaluate(() => window.__api.goGarden()); await page.waitForTimeout(400);
   await reiter(page, 'buecher');
-  await expect(page.locator('#secPlant [data-act=coll]')).toHaveText('Samentüten und Ziele');
+  await expect(page.locator('#secPlant [data-act=coll]')).toHaveText('Samensammlung und Ziele');
   await page.evaluate(() => window.__api.focus(0));
   await page.waitForTimeout(400);
   await expect(page.locator('#secPlant [data-act=close]')).toHaveText('Nahansicht');
@@ -80,7 +80,7 @@ test('A3, B2, C1 Wörter: Nisthilfe, Versetzen, Vesper machen, Verben auf den Ka
   await page.evaluate(() => window.__api.focus(0)); await page.evaluate(() => document.querySelector('#backG').click());
   await page.waitForTimeout(400);
   await page.locator('#secPlant [data-act=collAll]').click();
-  await expect(page.locator('#dlgT')).toHaveText('Samentüten und Ziele');
+  await expect(page.locator('#dlgT')).toHaveText('Samensammlung und Ziele');
   await page.locator('#dlg .dlgX').click();
   await reiter(page, 'garten');
   await page.locator('[data-act=tree]').first().click();
@@ -114,6 +114,9 @@ for (const [w, h] of [[390, 664], [360, 640]]) {
       expect(schneidet(c, n)).toBe(false);
       expect(schneidet(c, await rect(page, '#czNav'))).toBe(false);
       expect(c.x).toBeGreaterThanOrEqual(0); expect(c.r).toBeLessThanOrEqual(w);
+      // seit Etappe X (X11) macht die Kamera am Handy dem Tutorial Platz; ist es beendet, sind ihre Knöpfe wieder da
+      await expect(page.locator('#czNav')).toBeHidden();
+      await page.click('#coachX'); await expect(page.locator('#czNav')).toBeVisible();
       // Beschriftung genau unter den Knopf legen: der Knopf gewinnt
       await ansicht(page);
       const oben = await page.evaluate(() => {

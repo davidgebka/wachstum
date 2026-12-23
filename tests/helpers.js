@@ -18,7 +18,8 @@ const open = async (page, opt = {}) => {
   if (!opt.keepTour) { await page.waitForFunction(() => window.__st.tour !== 0 || !document.querySelector('#tour').hidden, null, { timeout: 1500 }).catch(() => {}); await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))); }
   if (!opt.keepTour) await page.evaluate((cozy) => { const s = document.querySelector('#tourSkip'); if (s && !document.querySelector('#tour').hidden) { s.click(); if (!cozy) window.__api.uiMode('plan'); } }, opt.stufe === 'cozy'); // Überspringen führt zu „Gärtnern“; die Tests beginnen in „Planen“
   // die Gießfrage kommt im Spiel beim ersten trockenen Tag; in den Tests nur, wo sie geprüft wird
-  await page.evaluate(() => { window.__st.speed = 0; window.__st.wAsk = 1; });
+  // ebenso die einmaligen Hinweise für neue Spiele (85z-einmal.js, geprüft in etappe-x.spec.js)
+  await page.evaluate((lass) => { window.__st.speed = 0; window.__st.wAsk = 1; if (!lass) delete window.__st.gloss.x_neu; }, !!opt.keepTour);
   return errors;
 };
 // Oberfläche v2 (21.12.): Bereiche der Seitenleiste, Menüs und Ansicht. Tests gehen denselben Weg wie die Spielenden.

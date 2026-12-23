@@ -35,7 +35,10 @@ test('Tutorial: auch eine mehrjährige Pflanze zählt als gesät, danach zeigt e
   await page.locator('.czBed.kennZeig').tap(); await page.locator('[data-act=czPick].kennZeig').tap();
   if (!(await page.locator('.pk[data-ch=t]').count())) await page.locator('#seedSheet button', { hasText: 'Alle' }).tap();
   await page.locator('.pk[data-ch=t]').first().tap(); // Thymian
-  await expect(page.locator('#coach')).toContainText('2 von 8'); await expect(page.locator('.czAct[data-t=water]')).toHaveClass(/kennZeig/);
+  // Etappe X (X2): erst darf man der Figur zusehen, dann kommt das Wetter und danach das Gießen an einem trockenen Tag
+  await expect(page.locator('#coach')).toContainText('2 von 8', { timeout: 20000 }); await page.locator('#coachOk').tap();
+  await expect(page.locator('#coach')).toContainText('3 von 8', { timeout: 60000 });
+  await page.locator('.czBed.kennZeig').tap(); await expect(page.locator('.czAct[data-t=water]')).toHaveClass(/kennZeig/);
   expect(errors).toEqual([]);
 });
 

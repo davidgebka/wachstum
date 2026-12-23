@@ -14,7 +14,7 @@ const chrRandom = (name, keepDef) => {
 const chrOffer = () => {
   if (!st.chrAuto || !isCozy() || st.tut != null) return;
   if (introI >= 0 || karteEl.open) { setTimeout(chrOffer, 3000); return; } // eins nach dem anderen
-  const el = $('#toast'); if (dlg.open || (el.classList.contains('on') && el.classList.contains('act'))) { setTimeout(chrOffer, 3000); return; }
+  const el = $('#toast'); if (czSkip || dlg.open || (el.classList.contains('on') && el.classList.contains('act'))) { setTimeout(chrOffer, 3000); return; }
   st.chrAuto = 0; save(); toast('Deine Figur hilft dir im Garten. Willst du ihr Aussehen ändern?', () => chrEdit(false), 'Anpassen', 9000);
 };
 
@@ -83,9 +83,9 @@ const czMoments = (d) => {
   toast(m.slice(0, 2).join(' ')); if (chr.visible && !FIG.path.length) popFx(FIG.x, FIG.z, '<span class="fxB">' + heart + '</span>');
 };
 // nach dem Vorspulen: was unterwegs Schönes passiert ist
-const momTell = (m) => { if (m && m.length) setTimeout(() => toast('Inzwischen: ' + m.slice(0, 3).join(' ') + (m.length > 3 ? ' Und noch mehr.' : '')), 600); };
+const momTell = (m) => { if (m && m.length) setTimeout(() => czSkip || toast('Inzwischen: ' + m.slice(0, 3).join(' ') + (m.length > 3 ? ' Und noch mehr.' : '')), 600); };
 const czWaterNew = (d) => {
-  if (st.wAsk || !autoWater || dlg.open || d <= NSTART + 1 || !SIM) return;
+  if (st.wAsk || !autoWater || st.tut != null || dlg.open || d <= NSTART + 1 || !SIM) return;
   const a = dI(d), b = dI(d - 1);
   if (st.watch) return; // beim Zuschauen entscheidet die Figur: die Frage kommt, wenn man selbst gärtnert
   if (SIM.tap[a] + SIM.from[a] - SIM.tap[b] - SIM.from[b] > 0.5) { st.wAsk = 1; save(); holdTime(); czWaterAsk(true); }
@@ -180,7 +180,7 @@ const czFrame = () => {
   const cz = isCozy(); if (cz !== crateCoz) { crateCoz = cz; crate.visible = cz; tutShow(); }
   if (!cz) return;
   const [kx, kz] = amHaus() ? shedW(-SHED.w / 2 + 1.15, -SHED.d / 2 + 0.4) : rastShed(0.36 * SHED.w, SHED.d / 2 + 0.36); crate.position.set(kx, bodenY(), kz); crate.rotation.y = shedAngle(); // wandert mit dem Schuppen
-  updKorb(); rgTick(); tutTick();
+  updKorb(); rgTick(); tutTick(); einmalTick(performance.now()); zeitAnst();
 };
 
 // ---------- Rezepte: Geerntetes schaltet Rezeptkarten frei ----------
@@ -242,7 +242,7 @@ const rcpCheck = () => {
 const rcpHint = (x) => {
   const hk = yearPick(true), grow = new Set(); cells.forEach((c) => c.plan.forEach((p) => grow.add(p.k)));
   const r = RCP.find(([id, , z]) => !st.rcp[id] && z[x] != null && (hk[x] || 0) < z[x] && !grow.has(x) && Object.keys(z).some((k) => k !== x && ((hk[k] || 0) > 0 || grow.has(k))));
-  return r ? 'für ' + r[1] : '';
+  return r ? 'fehlt für ' + r[1] : '';
 };
 
 // ---------- Ziele im Cozy-Modus: eine kleine Geschichte durchs Jahr ----------
@@ -250,7 +250,7 @@ const CZCH = (typeof REG !== 'undefined' && Array.isArray(REG.chapters) && REG.c
 const CZNAME = { plan: ['Erste eigene Aussaat', 'Selbst etwas gesät oder gepflanzt'] };
 const czGoal = (id) => { const g = GOALS.find((x) => x[0] === id); return CZNAME[id] ? [id, ...CZNAME[id]] : g; };
 const czChapter = (d) => (d < seas('winterEnde') || d >= seas('kapitelWinterVon') ? 3 : d < seas('fruehlingEnde') ? 0 : d < seas('sommerEnde') ? 1 : 2);
-const czGoalLi = (id) => { const g = czGoal(id); if (!g) return ''; const [, t, ds] = g, hat = Object.values(HATGOAL).includes(id), ok = !!st.goals[id]; return '<li class="' + (ok ? 'yes' : '') + '"><i></i><div><b>' + t + '</b><span>' + ds + (hat ? (ok ? ' · neuer Hut' : ' · bringt einen neuen Hut') : '') + '</span></div></li>'; };
+const czGoalLi = (id) => { const g = czGoal(id); if (!g) return ''; const [, t, ds] = g, hat = Object.values(HATGOAL).includes(id), ok = !!st.goals[id]; return '<li class="' + (ok ? 'yes' : '') + '" data-ziel="' + id + '"><i></i><div><b><button class="zielB" aria-expanded="' + (zielAuf === id) + '">' + t + '</button></b><span>' + ds + (hat ? (ok ? ' · neuer Hut' : ' · bringt einen neuen Hut') : '') + '</span>' + zielWie(id) + '</div></li>'; };
 const czQuests = () => {
   const c = czChapter(st.day), [nm, rawIds] = CZCH[c], ids = rawIds.filter((id) => !!czGoal(id)), done = ids.filter((id) => st.goals[id]).length;
   let h = '<h3>Ziele im ' + nm + ' · ' + done + ' von ' + ids.length + '</h3>';
@@ -268,7 +268,7 @@ const czColl = () => {
   h += '<div class="note">Rezepte kommen mit der eigenen Ernte eines Jahres. Fehlt eine Zutat, steht das an der Samentüte.</div>';
   CZCH.forEach(([nm, rawIds]) => { const ids = rawIds.filter((id) => !!czGoal(id)); if (ids.length) h += '<h3>' + nm + '</h3><ul class="czQ ch">' + ids.map(czGoalLi).join('') + '</ul>'; });
   h += nutzQuests();
-  h += '<div class="btnrow"><button class="btn ghost" id="collAll">Samentüten und alle Ziele</button></div>';
+  h += '<div class="btnrow"><button class="btn ghost" id="collAll">Samensammlung und alle Ziele</button></div>';
   modal(h, (el) => { el.querySelector('#collAll').onclick = () => collAll(); });
 };
 
@@ -287,20 +287,23 @@ const nbPick = (d0, d1) => {
 // ---------- Rundgang: alle kleinen Pflichten auf einmal ----------
 // Jeder Handgriff läuft über denselben Weg wie sein eigener Knopf (czRun → CMD); die Figur zeigt danach die Stationen nacheinander.
 // Ausgelassen wird, was eine Entscheidung braucht: säen, Bäume schneiden oder veredeln, reine Hinweise.
+// Mit Figur (Gärtnern, Mithilfe) bleiben auch Ernten und geplante Saaten beim Spieler (E30); dafür mäht der Rundgang die hohe Wiese mit.
 const rgIcon = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 19c3-1 4-5 7-5s3 3 7 2" stroke="' + UIC.ertragMit + '" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-dasharray="1 3.4"/><circle cx="5" cy="19" r="2.4" fill="' + UIC.ertragMit + '"/><path d="M19 4l1.6 3.4L24 8l-2.6 2.4.7 3.6L19 12.3 15.9 14l.7-3.6L14 8l3.4-.6z" fill="' + UIC.stern + '"/></svg>';
-const rgList = (d) => czTasksAll(d).filter((t) => t.act !== 'follow' && !t.gut && !(t.act && /^T:(cut|graft|reiser)/.test(t.act)));
-let rgQ = [];
+const rgList = (d) => czTasksAll(d).filter((t) => t.act !== 'follow' && !t.gut && !(t.act && /^T:(cut|graft|reiser)/.test(t.act)) && !(isCozy() && (/^harvest/.test(t.act || '') || t.saat)));
+const rgMaeht = () => isCozy() && !!mowCard();
+let rgQ = [], rgMow = false;
 ACT.czRund = () => {
-  const d = Math.floor(st.day), list = rgList(d); if (!list.length) return;
+  const d = Math.floor(st.day), list = rgList(d), mow = rgMaeht(); if (!list.length && !mow) return;
   figRec = []; let n = 0; const n0 = list.length;
   // manche Aufgaben rücken erst nach, wenn andere erledigt sind: bis zu drei Durchgänge
   try { const done = new Set(); let l = list; for (let pass = 0; pass < 3 && l.length; pass++) { l.forEach((t) => { done.add(t.key); czRun(t); n++; }); l = rgList(d).filter((t) => !done.has(t.key)); } } finally { const an = figRec; figRec = null;
     // gleiche Stelle nur einmal, höchstens sechs Stationen; Werkzeuge holt sie trotzdem
     const seen = new Set(); rgQ = an.filter((a) => { const k = a[0] ? Math.round(a[0].x * 2) + ',' + Math.round(a[0].z * 2) : '-'; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 6); }
-  toast('Rundgang: ' + n + (n === 1 ? ' Handgriff' : ' Handgriffe') + ' erledigt' + (n > n0 ? ', ' + (n - n0) + (n - n0 === 1 ? ' kam' : ' kamen') + ' unterwegs dazu.' : '.'), null, null, 7000, true); // vor den Ziel- und Rezept-Meldungen, die der Rundgang auslöst
+  rgMow = mow; // gemäht wird zum Schluss
+  toast('Rundgang: ' + (n ? n + (n === 1 ? ' Handgriff' : ' Handgriffe') + ' erledigt' + (n > n0 ? ', ' + (n - n0) + (n - n0 === 1 ? ' kam' : ' kamen') + ' unterwegs dazu' : '') : '') + (mow ? (n ? ', zum Schluss' : 'Jetzt') + ' wird gemäht' : '') + '.', null, null, 7000, true); // vor den Ziel- und Rezept-Meldungen, die der Rundgang auslöst
   refresh(true);
 };
-const rgTick = () => { if (rgQ.length && !FIG.path.length && !FIG.act && !FIG.queue && isCozy()) figDo(...rgQ.shift()); };
+const rgTick = () => { if ((!rgQ.length && !rgMow) || FIG.path.length || FIG.act || FIG.queue || !isCozy()) return; if (rgQ.length) figDo(...rgQ.shift()); else { rgMow = false; if (rgMaeht()) startMow(); } };
 // ---------- Wunschgemüse: drei Wünsche fürs Jahr, Erinnerung zur Säzeit, Feier bei der ersten Ernte ----------
 const WISHK = kat('WISHK', ['T', 'S', 'C', 'K', 'B', 'P', 'Q', 'Z', 'L', 'E', 'F', 'b', 'U', 'Y', 'D', 'N', 'A', 'H', 'V', 'I']);
 const wishOn = () => st.wish && st.wish.y === st.year ? st.wish : null;
@@ -319,7 +322,7 @@ ACT.czWish = () => {
   const d = Math.floor(st.day), w = wishOn(), sel = new Set(w ? w.k : []);
   const list = WISHK.filter((k) => WIN[k] && (WIN[k][1] >= d || wPlanned(k)));
   const html = () => '<div class="kicker">Gartenjahr ' + st.year + '</div><h2 id="dlgT">Deine Wunschgemüse</h2><div class="note">Bis zu drei. Zur Säzeit erinnere ich dich, und die erste Ernte feiern wir.</div><div class="wishes">'
-    + list.map((k) => '<button class="wishB" data-w="' + k + '" aria-pressed="' + sel.has(k) + '" style="--c:' + (COL[k] || UIC.kulturStandard) + '"><i></i><b>' + nmK(k) + '</b><small>' + (wPlanned(k) ? 'schon geplant' : (SOWN[k] ? 'säen' : 'pflanzen') + ' ' + fmt(Math.max(d, WIN[k][0])) + '–' + fmt(WIN[k][1])) + '</small></button>').join('') + '</div>';
+    + list.map((k) => '<button class="wishB" data-w="' + k + '" aria-pressed="' + sel.has(k) + '" style="--c:' + (COL[k] || UIC.kulturStandard) + '"><i></i><b>' + nmK(k) + '</b><small>' + (cells.some((c) => { const p = phaseOf(c, d); return p && p.k === k; }) ? 'wächst schon' : wPlanned(k) ? 'schon vorgemerkt' : (SOWN[k] ? 'säen' : 'pflanzen') + ' ' + fmt(Math.max(d, WIN[k][0])) + '–' + fmt(WIN[k][1])) + '</small></button>').join('') + '</div>';
   const bind = (el) => el.querySelectorAll('[data-w]').forEach((b) => { b.onclick = () => { const k = b.dataset.w; if (sel.has(k)) sel.delete(k); else if (sel.size < 3) sel.add(k); else return; b.setAttribute('aria-pressed', sel.has(k)); }; });
   modal(html(), bind, () => { if (!sel.size) return; st.wish = { y: st.year, k: [...sel], got: w ? w.got.filter((k) => sel.has(k)) : [] }; save(); renderPanel(); });
 };
@@ -328,6 +331,21 @@ const rotFree = (x, d, not) => { let any = null; for (const b of BEDS) { if (b =
 let czWant = null;
 ACT.czWishGo = (el) => { const d = Math.floor(st.day), k = el.dataset.ch, c = rotFree(k, d); if (!c) { say(sayV('no_free_bed') || 'Gerade ist kein Feld frei. Räum ein Beet ab oder warte auf die nächste Ernte.'); return; } czWant = k; czPick = true; czAll = true; focusBed(c.b.n, c.k); renderPanel(); };
 ACT.czGoAlt = (el) => { st.brush = null; updBrushBar(); czWant = el.dataset.ch; czPick = true; czAll = true; focusBed(+el.dataset.b, +el.dataset.k); renderPanel(); };
+// Selbst angelegt: Im ersten Jahr sind viele Felder leer. Eine Karte zeigt, was jetzt gesät werden kann, und Vorspulen hält an, wenn eine Säzeit beginnt.
+const selbstJahr = () => Array.isArray(st.t0) && st.t0[0] === st.year && st.t0[1] === 80;
+const leereFelder = (d) => cells.filter((c) => czFree(c, d) && !c.plan.some((p) => p.a > d)).length;
+const saatJetzt = (d) => WISHK.filter((k) => WIN[k] && CROP[k] && d >= WIN[k][0] && d <= WIN[k][1] - 3 && !wPlanned(k));
+const saatKarte = (d) => {
+  const fd = Math.floor(d); if (!selbstJahr() || (st.tut != null && !st.tut.fr.includes('wuenschen')) || fd > seas('fuehrungBis') || wishDue(fd).length) return '';
+  const n = leereFelder(fd), L = n >= 3 ? saatJetzt(fd) : []; if (!L.length) return '';
+  return '<div class="czCard wish"><span class="czIco">' + moodSVG('young', 34) + '</span><p>Noch ' + n + ' Felder frei<small>Jetzt passen ' + esc(listK(L.slice(0, 3).map(nmK))) + '.</small></p><button class="czGo" data-act="czWishGo" data-ch="' + L[0] + '">Säen</button></div>';
+};
+let saatHaltD = 0;
+const saatHalt = (d) => {
+  if (!selbstJahr() || leereFelder(d) < 4 || (saatHaltD && d - saatHaltD < 10 && d > saatHaltD)) return '';
+  const k = WISHK.find((x) => WIN[x] && CROP[x] && WIN[x][0] === d && !wPlanned(x)); if (!k) return '';
+  saatHaltD = d; return 'Jetzt beginnt die ' + (SOWN[k] ? 'Säzeit' : 'Pflanzzeit') + ' für ' + nmK(k) + '. ' + leereFelder(d) + ' Felder sind noch frei.';
+};
 const czWishDay = (d) => {
   const w = wishOn(); if (!w) return;
   w.k.forEach((k) => {

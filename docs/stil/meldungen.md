@@ -18,7 +18,9 @@ Rangfolge am Handy, von hinten nach vorn. Es liegt nie mehr als ein Ding im Vord
 4. **Meldungen** oben unter dem Gartennamen, nie über Menü, Leiste oder Knöpfen. Am Rechner unten in der Mitte.
 5. **Karte** und **Fenster** ganz vorn.
 
-Kommt vieles zugleich, geht es der Reihe nach: Einführung der Region, dann das Tutorial, dann Hinweise zur Figur. Während einer Einführung kommt nichts anderes von selbst.
+Kommt vieles zugleich, geht es der Reihe nach: Einführung der Region, dann das Tutorial, dann Hinweise zur Figur. Während einer Einführung kommt nichts anderes von selbst. Hält Vorspulen an, steht der Grund vorn; Ziele kommen danach, Überholtes entfällt (`toastFrisch`).
+
+**Einmal zeigen** (`85z-einmal.js`): Was ein neuer Spieler kennen sollte (erste Ernte, Vogelbuch, Rezepte, Weltkarte, Klang, Nutztiere), kommt als Karte im passenden Moment, höchstens eine auf einmal, danach nie wieder. Was schon bekannt ist, wird still abgehakt.
 
 **Platzwahl** beginnt mit einem Vorschlag, der Knopf zum Bestätigen ist sofort da. Erlaubte und gesperrte Flächen sind schattiert, Griffe für die Größe sichtbar.
 
@@ -26,7 +28,7 @@ Kommt vieles zugleich, geht es der Reihe nach: Einführung der Region, dann das 
 
 Knöpfe:
 
-- Es gibt genau einen Knopf zum Schließen, das „×“ oben rechts. Kein zusätzliches „Weiter“, „Fertig“ oder „OK“, das nur dasselbe tut.
+- Es gibt genau einen Knopf zum Schließen, das „×“ oben rechts. Kein zusätzliches „Weiter“, „Fertig“ oder „OK“, das nur dasselbe tut. Ausnahme: Tutorial („Weiter“) und Jahresrückblick („Weiter ins neue Jahr“), dort ist der Knopf der Weg nach vorn.
 - Andere Knöpfe tun etwas und heißen danach („Pflanzen“, „Abbauen“). Löschen ist ein umrandeter Knopf (`.btn.weg`) mit Wort. „Abbrechen“ steht nur da, wo es eine begonnene Handlung beendet, etwa beim Platzieren.
 - Was sich zurücknehmen lässt, fragt nicht vorher, sondern bietet danach „Rückgängig“ an.
 

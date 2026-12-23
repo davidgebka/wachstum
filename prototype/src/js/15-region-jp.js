@@ -289,10 +289,10 @@ REGDEF.jp = (S) => ({
   goals: [
     ['plan', 'Erste Beete', 'Ein Beet in Tōhoku neu belegt'],
     ['folge', 'Nachkultur', 'Eine Folgekultur nach der Ernte angehängt'],
-    ['ernte1', 'Erste Ernte', 'Das erste Gemüse ist erntereif'],
+    ['ernte1', 'Erntereif', 'Das erste Gemüse ist reif'],
     ['korbT', 'Tomaten-Korb', 'Tomaten selbst geerntet'],
-    ['tomate', 'Rot und reif', 'Die erste Tomate geerntet'],
-    ['kg10', 'Zehn Kilo', '10 kg in einer Saison geerntet'],
+    ['tomate', 'Rot und reif', 'Die erste Tomate ist reif'],
+    ['kg10', 'Zehn Kilo', '10 kg in einer Saison'],
     ['tonne', 'Regenfass-Pflege', 'Das Beet mit Regenwasser versorgt'],
     ['tonne2', 'Zweites Fass', 'Ein zweites Regenfass aufgestellt'],
     ['bienen', 'Bergdorf-Blüte', 'Sechs Felder blühen gleichzeitig'],
@@ -302,10 +302,10 @@ REGDEF.jp = (S) => ({
     ['rezept1', 'Tōhoku-Küche', 'Genug für ein regionales Rezept geerntet'],
     ['rezepte', 'Little Forest', 'Fünf Tōhoku-Rezepte freigeschaltet'],
     ['baum', 'Hausbaum', 'Einen Kaki-, Yuzu- oder Umebaum gepflanzt'],
-    ['obst1', 'Herbstsegen', 'Die ersten Kakis, Yuzus oder Ume geerntet'],
+    ['obst1', 'Herbstsegen', 'Die ersten Kakis, Yuzus oder Ume sind reif'],
     ['vogel5', 'Bergvögel', 'Fünf Tōhoku-Vogelarten gesehen'],
     ['vogel12', 'Vogelkundler', 'Zwölf Vogelarten in einem Jahr gesehen'],
-    ['samen', 'Saatgut-Kiste', 'Acht Samentüten gesammelt'],
+    ['samen', 'Saatgut-Kiste', 'Samen von acht Kulturen gesammelt'],
     ['jahr2', 'Zweites Jahr', 'Ein ganzes Tōhoku-Jahr abgeschlossen']
   ],
   chapters: [
