@@ -1,3 +1,31 @@
+STECKBRIEF (Entwurf vom 23.12.2026, wartet auf Davids Antworten)
+Kürzel: is. Stand: Phase 1 so weit wie möglich, Phase 2 Fragerunde gestellt.
+Idee: Draußen ist es dunkel, nass und windig, drinnen warm und grün. Man spielt in einem Glashaus am Rand von Hveragerði im Jahr 2030, geheizt mit heißem Wasser aus der Erde.
+Orte: Hveragerði (Start), dazu Reykjavík und Akureyri. Hveragerði bekommt ersatzweise die Normalwerte von Reykjavík, weil es keine eigene Reihe gibt (geschätzt).
+Grundriss: drei Entwürfe zur Wahl. A Glashaus am Wohnhaus, B kleines Haus unter Glas, C warmes und kühles Haus. Glas 11 bis 14 m breit und 8 m tief, davor ein Streifen Hof im Freien. Empfehlung A, das kühle Haus kommt als Erweiterung.
+Gibt es hier nicht: Rasen, Regen und Schnee auf den Beeten, Wildschäden im Beet. An die Stelle treten Kiesboden, Wasser aus dem Hahn, Schädlinge unter Glas.
+Eigene Mechanik: Wärme und Licht einteilen. Das heiße Wasser reicht im Winter nicht für alles gleichzeitig (Luft, Boden, heißer Topf). Pflanzenlampen je Beet ersetzen die fehlende Sonne von Oktober bis März. Im Sommer lüften und schattieren. Zweites: Hummeln oder Bestäuben von Hand, Brot in der heißen Erde backen.
+Folge bei Fehlern: Zu wenig Licht oder Wärme verlangsamt das Wachstum und kostet Ertrag, die Pflanzen sterben nicht gleich.
+Wetter: Regen und Schnee kommen nie herein, man sieht sie auf den Scheiben (gebaut am 23.12., glasTick). Entscheidung David 23.12.
+Entscheidungen: noch keine weiteren.
+
+NACHGEFORSCHT AM 23.12.2026
+Klima: Normalwerte Reykjavík 1991–2020 mit der Tabelle in en.wikipedia.org (Template:Reykjavík weatherbox) verglichen, sie stimmen. Dazu relative Feuchte Jan–Dez: 78,1 77,1 76,2 74,4 74,9 77,9 80,3 81,6 79,0 78,0 77,7 77,7 %.
+Licht (selbst gerechnet aus Sonnenstunden und Breite, geschätzt), Strahlung draußen in MJ je m² und Tag, Jan–Dez: 0,5 2,3 5,9 11,3 15,7 16,6 15,5 12,3 7,4 3,4 0,9 0,2.
+Licht unter Glas (65 % kommen durch, geschätzt) in mol je m² und Tag, Jan–Dez: 1 3 8 15 21 23 21 17 10 5 1 0.
+Bedarf: Salat und Kräuter mindestens 12 bis 14 mol, Tomate und Gurke mindestens 15, besser über 20 (Michigan State University Extension, aus den Suchtreffern, Original noch nicht gelesen). Ohne Lampen reicht das Licht für Salat also etwa von April bis August, für Tomaten von Mai bis August.
+Verdunstung draußen nach Makkink (geschätzt) in mm je Tag, Jan–Dez: 0,05 0,3 0,7 1,4 2,1 2,5 2,4 1,9 1,1 0,4 0,1 0,0.
+Lampen: Versuche der Agraruniversität in Reykir mit bis zu 18 Stunden Licht am Tag. Jungpflanzen bei 20 °C Tag und Nacht, Boden 35 °C: Tomate 6 Wochen, Paprika 10, Gurke 5. LED brauchten 15 % weniger Strom als Natriumdampflampen (lbhi.is, „Áhrif LED topplýsingar á forræktun tómata, agúrku og papriku“, gelesen).
+Paprika: rund 24 bis 25 °C am Tag, 17 bis 20 °C nachts (Stadler u. a., Acta Horticulturae 956, nur Suchtreffer).
+Tomate: bis 70 kg je m² im beleuchteten Versuch (Rit LbhÍ 45, nur Suchtreffer). Für einen Hausgarten viel zu hoch, nur Obergrenze.
+Erdwärme: Heizung über dünnwandige Stahlrohre mit Ventil und Thermostat, 1.200 kWh je m² und Jahr; Bodenheizung 20 bis 23 °C, ohne sie wird der Boden draußen im Sommer selten wärmer als 11 °C; Boden entkeimen mit 80 bis 90 °C heißem Wasser. Erstes Gewächshaus 1924 (Gunnlaugsson u. a., Geothermal Conference Reykjavík 2003, gelesen). Die englische Wikipedia nennt 1923.
+Rücklauf aus der Hausheizung hat noch 30 bis 40 °C und wärmt Gewächshäuser und Wege (vatnsidnadur.net 2017, nur Suchtreffer).
+Hveragerði: Heizen mit Quellwasser seit 1929, Stadtrecht seit 1. Juli 1987, Erdbeben am 29. Mai 2008 (en.wikipedia.org, gelesen).
+Hummeln: Dunkle Erdhummel in Kästen, ein Volk hält etwa 8 bis 12 Wochen (Ohio State, Manitoba, nur Suchtreffer).
+Nützlinge: Raubmilben gegen Spinnmilben und Thripse, Schlupfwespen gegen Blattläuse und Weiße Fliege, Gallmücken und Marienkäfer gegen Blattläuse (Liste der Behörde MAST 2024, nur Suchtreffer).
+Vögel am Haus: Rotdrossel (skógarþröstur), Star, Birkenzeisig, Schneeammer, Amsel, Kolkrabe (Fuglavernd, Gartenvogelzählung, nur Suchtreffer).
+Noch offen: Tageswerte und Verdunstung aus Open-Meteo (Tageslimit erreicht), Solarwerte aus PVGIS (Dienst am 23.12. nicht erreichbar), Anbaukalender für Hausgewächshäuser, Katzennamen.
+
 island.txt — Recherchebericht: Island (Gewächshaus / Gróðurhús)
 Dieser Bericht liefert die recherchierten Grundlagen für die Region Island im Gartenspiel „wachstum“ — ausgelegt als reines Innenraum-Szenario in einem erdwärmebeheizten Gewächshaus (gróðurhús), wie es in Hveragerði und Reykir (Ölfus) üblich ist. Sämtliche belegten Zahlen, Links und Normwerte stammen aus den verfügbaren Primär- und Sekundärquellen; wo Daten fehlen oder nicht unabhängig belegt sind, ist dies ausdrücklich mit „fehlt“, „(unsicher)“ oder „(geschätzt)“ gekennzeichnet, ohne Werte zu erfinden.
 0. KURZFASSUNG

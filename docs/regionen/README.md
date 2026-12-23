@@ -10,7 +10,7 @@ Rohdossiers für die Regionspakete ([Roadmap](../11-roadmap.md), „Neue Regione
 |---|---|---|---|
 | `ligurien.txt` | Ligurien (Orto auf Fasce) | 0–13 vollständig, Quellen am Ende | Rohfassung, ungeprüft |
 | `tohoku.txt` | Japan, Tōhoku (Katei saien, *Little Forest*) | 0–14 vollständig, Quellen am Ende | Rohfassung, ungeprüft |
-| `island.txt` | Island (Gewächshaus, Erdwärme, Innenraum) | 0–15 vollständig, 41 Quellen | Rohfassung, sehr viele „fehlt“ (Kulturen, Schädlinge, Wasser, Hummeln) |
+| `island.txt` | Island (Gewächshaus, Erdwärme, Innenraum) | Steckbrief und Nachforschung vorn, 0–15 vollständig | im Bau (Phase 2), Recherche mit vielen Lücken bei Kulturen und Schädlingen |
 | `levante.txt` | Levante, syrisch-orthodoxer Klostergarten (Mittelalter, 1000–1250, an-Nabk / Homs / Damaskus-Klima) | 0–14 vollständig, Quellen am Ende | Rohfassung, Belegspalte und Quellen offen, Entscheidungen 14.1–14.4 offen |
 | `aotearoa.txt` | Aotearoa / Neuseeland, Māori *māra kai* (Späte Klassik, 1650–1750, Waikato-Becken / Hamilton) | 0–15 vollständig, NIWA 1991–2020 + Quellen | Rohfassung aus Google Docs (21.12.2026); Entscheidungen 1–3 geklärt (Waikato, streng vorkolonial, respektvoll), te-reo-Māori-Lektorat offen |
 | `xochimilco.txt` | Mexiko, Xochimilco *chinampa*-Garteninsel (ca. 1460–1515, Tal von Mexiko) | 0–15 vollständig, Quellen am Ende | Rohfassung aus Google Docs (21.12.2026); Entscheidungen geklärt (streng vorkolonial, Nahuatl-Lektorat beim Einbau, Schlamm-Aushub/*zoquitl* als Funktion); SMN/CONAGUA-Monatstabellen 1991–2020 offen |
@@ -26,7 +26,7 @@ Rohdossiers für die Regionspakete ([Roadmap](../11-roadmap.md), „Neue Regione
 ## Island: was fehlt und was zu prüfen ist
 - Fast alle Anbau- und Schädlingsdaten sind „fehlt“. Für das Spiel brauchen wir Ersatzwerte aus Süddeutschland oder anderen Regionen, als solche gekennzeichnet.
 - Klimawerte für Hveragerði gibt es nicht; der Bericht nimmt Reykjavík und Eyrarbakki als Ersatz. Für das Spiel ist Reykjavík die sauberste Grundlage.
-- Der Bericht schreibt, Hveragerði sei ein ehemaliger Teil von Ölfus. Das ist zu prüfen, Hveragerði ist meines Wissens seit 1947 eine eigene Gemeinde.
+- Hveragerði ist eine eigene Gemeinde, Stadtrecht seit 1987 (geprüft 23.12.).
 - Mehrere Quellen sind Reddit, Namensportale und Ratgeber. Namen und Stil sind dadurch nur Vorschlag.
 - Die 10–15 isländischen Sprichwörter fehlen; die Werke von Jón G. Friðjónsson und Nanna Rögnvaldardóttir müssen direkt nachgetragen werden.
 - Die Sprechblasen (Abschnitt 14) prüfe ich vor dem Einbau selbst (Entscheidung E9). Ein Punkt: Satz 14 „Halló litla vinkona, komst þú inn?“ ist grammatisch möglich, klingt aber schriftsprachlich; „Komstu inn?“ wäre natürlicher.
