@@ -18,7 +18,7 @@ Nummern (N1, N2 …) laufen über alle Abschnitte durch und werden nicht neu ver
 
 | Nr. | Datum | Was | Notiz |
 |---|---|---|---|
-| **N8** | 23.12. | **Schwarz-weißer Hund soll wie auf dem Foto aussehen:** weißes Fell, schwarzer Kopf mit weißer Blesse, schwarzer Fleck auf dem Rücken, dunkle Ohren. Nur Farben, kein neues Modell. | Umgesetzt auf dem Branch in `17bc054` und `3a0b822` (Farben in `00b`, `00i`, Kopffarbe in `00o`), ohne Sammel-Auftrag. Ob das bleibt oder zurückgenommen wird, entscheidet David. Offen: Schnauze weiß statt dunkel; die alte Fassung in `67-hund.js` kennt keine eigene Kopffarbe. |
+| **N8** | 23.12. | **Schwarz-weißer Hund soll wie auf dem Foto aussehen:** weißes Fell, schwarzer Kopf mit weißer Blesse, schwarzer Fleck auf dem Rücken, dunkle Ohren. Nur Farben, kein neues Modell. | Ohne Auftrag auf dem Branch umgesetzt (`3a0b822`, `17bc054`) und auf Davids Wunsch wieder zurückgenommen (Revert-Commits danach). Der Wunsch bleibt offen. Offen: Schnauze weiß statt dunkel; die alte Fassung in `67-hund.js` kennt keine eigene Kopffarbe. |
 | **N6** | 23.12. | **Bänke und Stühle direkt an eine Wand stellen.** Vor allem die Gelbe Bank: Sie sieht von vorn und hinten gleich aus, es gibt also keinen Grund für den Abstand, den sie heute hält. | Aus dem Code: Als Platzbedarf zählt für Deko ein Kreis (`r` in `DEKO_KAT`, `dekoSpotAt`, `85m-deko.js`). Bei der Gelben Bank sind das 80 cm um die Mitte, obwohl sie nur 25 cm tief ist. Richtig wäre der echte, gedrehte Grundriss. Bei Stühlen und Bänken mit Lehne gehört die Lehne an die Wand. |
 | **N7** | 23.12. | **„Gelbe Bank“ in „Buchbank“ umbenennen.** | Name steht in `DEKO_KAT` (`85m-deko.js`); der interne Schlüssel `gelbebank` bleibt wegen alter Spielstände. |
 
