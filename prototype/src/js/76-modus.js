@@ -6,11 +6,12 @@ const stufeOf = () => (!isCozy() ? 'plan' : st.watch ? 'watch' : st.hilf ? 'hilf
 const setStufe = (s) => {
   if (s === stufeOf()) return;
   if ((s === 'watch' || s === 'hilf') && !frei('zuschauen')) { toast((s === 'watch' ? 'Zuschauen' : 'Mithilfe') + ' kommt im Tutorial.'); return; }
+  for (let i = toastQ.length - 1; i >= 0; i--) if (toastQ[i].startsWith('Mithilfe:')) toastQ.splice(i, 1); // gilt nicht mehr
   if (s === 'plan') { st.watch = st.hilf = false; setUiMode('plan'); return; }
   if (!isCozy()) setUiMode('cozy');
   st.hilf = s === 'hilf';
   if (st.watch !== (s === 'watch')) watchSet(s === 'watch');
-  if (st.hilf) toast('Mithilfe: ' + chrNow().name + ' gießt, düngt und pflegt von allein. Säen, ernten und bauen bleiben bei dir.');
+  if (st.hilf) toast('Mithilfe: ' + chrNow().name + ' gießt, düngt und pflegt von allein. Säen, ernten und bauen bleiben bei dir.', null, null, 0, true);
   updModeSeg(); save();
 };
 // ---------- Modus: Planung oder Cozy ----------
@@ -22,5 +23,5 @@ const setUiMode = (m) => {
   if (!isCozy() && typeof eveOn !== 'undefined' && eveOn && typeof eveSet === 'function') eveSet(false);
   document.body.classList.toggle('cozy', isCozy());
   updModeSeg(); if (isCozy()) cozyEnter(); else cozyLeave();
-  refresh(true); save();
+  refresh(true); save(); $('#secPlant').scrollTop = 0;
 };

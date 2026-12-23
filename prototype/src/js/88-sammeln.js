@@ -23,6 +23,8 @@ const karte = (html, bind, onClose, ms) => {
 karteEl.addEventListener('keydown', () => clearTimeout(karteT));
 karteEl.addEventListener('close', () => { clearTimeout(karteT); const f = karteClose; karteClose = null; if (f) f(); });
 karteEl.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-x="close"]')) karteZu(); });
+// Ein Tipp daneben schließt jede Karte, die nur informiert; mit einer Frage darin ([data-w]) bleibt sie, bis geantwortet ist
+addEventListener('pointerdown', (e) => { if (karteEl.open && !dlg.open && !karteEl.contains(e.target) && !karteEl.querySelector('[data-w]')) karteZu(); }, true);
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && karteEl.open && !dlg.open) karteZu(); });
 dlg.addEventListener('close', () => document.body.appendChild($('#toast'))); // Meldungen liegen sonst hinter dem Fenster
 dlg.addEventListener('close', () => { if (dlgClose) { const f = dlgClose; dlgClose = null; f(); } });
@@ -34,7 +36,7 @@ const toastEnd = () => { clearTimeout(toastT); $('#toast').classList.remove('on'
 const toastLage = () => {
   const el = $('#toast');
   // Über Handy-Blatt sowie über sichtbaren #brushBar / #placeBar halten, damit nichts verdeckt wird
-  let bot = window.matchMedia('(max-width:820px)').matches ? Math.max(12, Math.round(innerHeight - $('aside').getBoundingClientRect().top + 10)) : 0;
+  let bot = window.matchMedia('(max-width:820px) and (max-aspect-ratio:5/4)').matches ? Math.max(12, Math.round(innerHeight - $('aside').getBoundingClientRect().top + 10)) : 0;
   ['#brushBar', '#placeBar'].forEach((s) => { const b = $(s); if (b && getComputedStyle(b).display !== 'none') { const r = b.getBoundingClientRect(); if (r.height > 1) bot = Math.max(bot, Math.round(innerHeight - r.top + 10)); } });
   el.style.bottom = bot ? bot + 'px' : '';
 };
@@ -66,6 +68,8 @@ const GOALS = (typeof REG !== 'undefined' && Array.isArray(REG.goals) && REG.goa
   ['futterhaus', 'Futterhaus', 'Ein Futterhaus für den Winter aufgehängt'], ['winterfest', 'Winterfest', 'Laubhaufen, Futterhaus, leere Regentonne und abgedeckte Beete'], ['vogel5', 'Fernglas', 'Fünf Vogelarten in einem Jahr gesehen'], ['vogel12', 'Vogelkunde', 'Zwölf Vogelarten in einem Jahr gesehen'],
   ['wintergast', 'Wintergast', 'Einen Wintergast im Garten entdeckt'], ['vogel25', 'Vogeljahr', '25 Punkte im Vogelbuch in einem Jahr']
 ];
+// für alle Regionen: Ziele, die erst in späteren Jahren reifen (geprüft beim Jahreswechsel und bei der Ernte)
+GOALS.push(['bunt', 'Bunter Korb', 'Zehn verschiedene Sorten Ernte in einem Jahr gesammelt', 'garten'], ['besser', 'Besser als letztes Jahr', 'In einem Jahr mehr geerntet als im Jahr davor', 'garten'], ['jahr4', 'Alter Hase', 'Drei ganze Gartenjahre abgeschlossen', 'garten']);
 const goal = (id) => { if (st.goals[id]) return; const g = GOALS.find((x) => x[0] === id); if (!g) return; st.goals[id] = [st.year, Math.floor(st.day)]; toast('Ziel erreicht: ' + g[1] + (Object.keys(HATGOAL).some((h) => HATGOAL[h] === id) ? ' · neuer Hut für die Figur' : '')); save(); };
 // Samentüten: jede Kultur, deren Ernte einmal begonnen hat
 const SEEDNOTE = { W: 'Samen reifer Früchte waschen und trocknen', U: 'Samen aus überreifen gelben Gurken; F1-Sorten fallen nicht echt', Y: 'kreuzt sich mit Kürbis: Samen besser kaufen', D: 'einige Pflanzen blühen lassen, Schoten trocknen', N: 'Spinat ist zweihäusig: mehrere Pflanzen blühen lassen', J: 'blüht erst im zweiten Jahr', X: 'Dolden trocknen, Samen ausschütteln', T: 'Samen aus reifen Früchten, gären lassen, trocknen', B: 'Hülsen an der Pflanze trocknen lassen', M: 'Samen sammeln, wenn sie braun sind', G: 'Phacelia sät sich gern selbst aus', S: 'einige Pflanzen schossen lassen', b: 'Blütenstände trocknen', Q: 'Kerne waschen und trocknen', Z: 'Steckzwiebeln besser kaufen', R: 'Ausläufer bewurzeln statt Samen', L: 'Lauch blüht im zweiten Jahr', K: 'zweijährig, Samen erst im Folgejahr', C: 'zweijährig, Samen erst im Folgejahr', P: 'Pflanzkartoffeln aufheben', E: 'einige Pflanzen blühen lassen', F: 'sät sich gern selbst aus' , A: 'zweijährig: blüht und trägt Samen erst im zweiten Jahr', H: 'einige Hülsen am Strauch trocknen lassen', V: 'zweijährig: Samen erst im zweiten Jahr', I: 'Samen aus reifen roten Früchten, nicht von F1-Sorten', c: 'Samen nach der Blüte; leichter: Horst teilen', t: 'Stecklinge oder Teilung', s: 'Stecklinge im Frühsommer', m: 'Ausläufer abstechen und einpflanzen' };
@@ -148,7 +152,7 @@ const newYear = (quiet) => {
   ACTS = ACTS.filter((e) => !(NUTZACT.includes(e.t) && e.t !== 'nfrei' && e.t !== 'nputz' && (e.y || Y0) < y)); // alte Stallrunden braucht keiner mehr, die Summen stehen in st.yrs
   st.year = y + 1; st.day = 1; st.seen = 1; st.seenY = st.year;
   undoStack.length = 0; // Rückgängig über den Jahreswechsel würde Bäume und Boden ins alte Jahr zurücksetzen
-  WX = genWX(st.year, GARD.loc); planVer++; runSim(); drawWheel(); updWheel(); refresh(true); scheduleThumbs(); goal('jahr2'); save();
+  WX = genWX(st.year, GARD.loc); planVer++; runSim(); drawWheel(); updWheel(); refresh(true); scheduleThumbs(); goal('jahr2'); if (st.yrs[y - 1] && st.yrs[y].kg > st.yrs[y - 1].kg) goal('besser'); if (Object.keys(st.yrs).length >= 3) goal('jahr4'); save();
   if (!quiet) showYear(y);
 };
 // Konflikte zählen: Pflanzungen, deren Familie am Zielfeld noch pausieren müsste
@@ -194,7 +198,7 @@ const showYear = (y) => {
   const r = st.yrs[y], best = Object.entries(r.by).sort((a, b) => b[1] - a[1]).slice(0, 3), conf = rotConflicts();
   let h = '<div class="kicker">Gartenjahr ' + y + ' · ' + (LOCS[r.loc] || locNow()).n + '</div><h2 id="dlgT">Das Jahr ist um</h2><div class="rows">';
   h += '<div class="row"><i style="background:' + UIC.ernteRot + '">kg</i><div>Geerntet: <strong>' + kg(r.kg) + ' kg</strong>' + (best.length ? ', vor allem ' + best.map(([k, v]) => nmK(k) + ' ' + kg(v) + ' kg').join(', ') : '') + '.</div></div>';
-  h += '<div class="row"><i style="background:' + UIC.wasser + '">l</i><div>' + r.rain + ' mm Regen. Gegossen ' + (r.tap + r.from) + ' l: ' + r.from + ' l Regenwasser aus der Tonne, ' + r.tap + ' l ' + zweitW() + '.</div></div>';
+  h += '<div class="row"><i style="background:' + UIC.wasser + '">l</i><div>' + r.rain + ' mm Regen. ' + (r.tap + r.from > 0 ? 'Gegossen ' + (r.tap + r.from) + ' l: ' + r.from + ' l Regenwasser aus der Tonne, ' + r.tap + ' l ' + zweitW() + '.' : 'Gießen war nicht nötig.') + '</div></div>';
   if (r.kg0 != null) h += '<div class="row"><i style="background:' + UIC.ertragMit + '">♥</i><div>' + effLine(r, true) + '</div></div>';
   if (r.nutz) h += '<div class="row"><i style="background:' + UIC.korbBraun + '">♥</i><div>Von deinen Tieren: ' + nutzJahrText(r) + '.</div></div>';
   if (st.hedgehog) h += '<div class="row"><i style="background:' + UIC.stamm + '">♥</i><div>' + fauna('schnecke').a + ' ' + fauna('schnecke').n + ' hat ' + (hogHome() || { t: 'im Laubhaufen' }).t + ' überwintert.</div></div>';

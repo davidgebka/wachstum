@@ -26,15 +26,13 @@ test('Start fragt über dem Cozy-Garten nach dem Modus, dann wie es losgeht', as
   expect(errors).toEqual([]);
 });
 
-test('Überspringen bei der ersten Frage lässt die Planung, wie sie war', async ({ page }) => {
+test('Überspringen bei der ersten Frage führt zu „Gärtnern“, ohne Tutorial', async ({ page }) => {
   const errors = await open(page, { keepTour: true });
   await page.waitForSelector('.tourPick [data-m=cozy]');
-  const cam0 = await page.evaluate(() => window.__st.az);
   await page.click('#tourSkip');
   await page.waitForTimeout(300);
-  expect(await page.evaluate(() => [window.__st.mode, window.__st.tour, window.__st.tut])).toEqual(['plan', 1, null]);
-  await expect(page.locator('#cubeBox')).toBeVisible();
-  expect(await page.evaluate(() => window.__st.az)).toBe(cam0);
+  expect(await page.evaluate(() => [window.__st.mode, window.__st.tour, window.__st.tut])).toEqual(['cozy', 1, null]);
+  await expect(page.locator('#modeSeg [data-m=cozy]')).toHaveAttribute('aria-pressed', 'true');
   expect(errors).toEqual([]);
 });
 

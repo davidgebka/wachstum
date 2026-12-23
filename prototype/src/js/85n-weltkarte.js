@@ -108,14 +108,14 @@ const weltMapSVG = (selK, pal) => {
     const tx = r.al === 'start' ? r.lx + 6 : r.lx - 6;
     const lblCol = sel ? cAcc : (active || play) ? cInk : cInk;
     return '<g class="wkPin' + (play ? ' ok' : ' dim') + (active ? ' is-act' : '') + (sel ? ' sel' : '') + '" data-wk="' + r.k + '" tabindex="0" role="button" aria-label="' + esc(r.local + ' (' + r.status + ')') + '">'
-      + leader + ring
+      + '<circle class="wkTipp" cx="' + x + '" cy="' + y + '" r="44" fill="transparent"/>' + leader + ring
       + '<circle cx="' + x + '" cy="' + y + '" r="' + rad + '" fill="' + fill + '" stroke="' + cSea + '" stroke-width="3.6"/>'
       + (sel ? '<circle cx="' + x + '" cy="' + y + '" r="4.5" fill="' + cSea + '"/>' : '')
       + '<text x="' + tx + '" y="' + r.ly + '" text-anchor="' + r.al + '" fill="' + lblCol + '" stroke="' + cSea + '" stroke-width="8" stroke-linejoin="round" paint-order="stroke" class="wkLbl' + (sel ? ' sel' : '') + (active ? ' is-act' : '') + (play ? ' play' : '') + '">' + esc(r.local) + '</text>'
       + '</g>';
   }).join('');
 
-  return '<svg class="wkMap" viewBox="0 0 ' + WELT_W + ' ' + WELT_H + '" role="img" aria-label="Mercator-Weltkarte der Gartenregionen">'
+  return '<div class="wkRoll"><svg class="wkMap" viewBox="0 0 ' + WELT_W + ' ' + WELT_H + '" role="img" aria-label="Mercator-Weltkarte der Gartenregionen">'
     + '<rect x="0" y="0" width="' + WELT_W + '" height="' + WELT_H + '" rx="20" fill="' + cSea + '"/>'
     + lats + lons
     + '<path d="' + WELT_LAND_D + '" transform="translate(4,5)" fill="' + cMid + '" fill-rule="evenodd" opacity="0.38"/>'
@@ -123,8 +123,10 @@ const weltMapSVG = (selK, pal) => {
     + '<path d="' + WELT_BORD_D + '" fill="none" stroke="' + cInk + '" stroke-width="0.95" stroke-linejoin="round" opacity="0.28"/>'
     + compass + pins
     + '<rect x="1.5" y="1.5" width="' + (WELT_W - 3) + '" height="' + (WELT_H - 3) + '" rx="20" fill="none" stroke="' + cInk + '" stroke-width="3" opacity="0.45"/>'
-    + '</svg>';
+    + '</svg></div>';
 };
+// am Handy ist die Karte breiter als das Fenster und lässt sich schieben: sie beginnt bei der gewählten Region
+const weltMitte = (el, k) => { const w = el.querySelector('.wkRoll'), r = WELT_REG.find((x) => x.k === k); if (w && r) w.scrollLeft = weltXY(r.lat, r.lon)[0] / WELT_W * w.scrollWidth - w.clientWidth / 2; };
 
 const weltDialog = (selK, showMine, showInfo) => {
   const curK = selK || (typeof REGK !== 'undefined' ? REGK : 'sued');
@@ -174,7 +176,7 @@ const weltDialog = (selK, showMine, showInfo) => {
   h += '</div>';
 
   modal(h, (el) => {
-    dlg.classList.add('wide');
+    dlg.classList.add('wide'); requestAnimationFrame(() => weltMitte(el, sel.k));
     el.querySelectorAll('[data-wk]').forEach((node) => {
       const pick = () => weltDialog(node.dataset.wk, false, true);
       node.onclick = pick;

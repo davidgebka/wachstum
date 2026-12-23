@@ -16,7 +16,7 @@ const open = async (page, opt = {}) => {
   await page.waitForFunction(() => window.__api && window.__st);
   // die Startfrage kommt in den Tests sofort (99-start.js): warten, bis sie da ist, statt eine feste Zeit
   if (!opt.keepTour) { await page.waitForFunction(() => window.__st.tour !== 0 || !document.querySelector('#tour').hidden, null, { timeout: 1500 }).catch(() => {}); await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))); }
-  if (!opt.keepTour) await page.evaluate(() => { const s = document.querySelector('#tourSkip'); if (s && !document.querySelector('#tour').hidden) s.click(); });
+  if (!opt.keepTour) await page.evaluate((cozy) => { const s = document.querySelector('#tourSkip'); if (s && !document.querySelector('#tour').hidden) { s.click(); if (!cozy) window.__api.uiMode('plan'); } }, opt.stufe === 'cozy'); // Überspringen führt zu „Gärtnern“; die Tests beginnen in „Planen“
   // die Gießfrage kommt im Spiel beim ersten trockenen Tag; in den Tests nur, wo sie geprüft wird
   await page.evaluate(() => { window.__st.speed = 0; window.__st.wAsk = 1; });
   return errors;

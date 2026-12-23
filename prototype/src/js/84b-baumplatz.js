@@ -45,8 +45,12 @@ const tpBuild = () => {
   }
   tpG.visible = true;
 };
+let platzVor = false;
 const tpBar = () => {
-  const el = $('#placeBar'); el.style.display = treePlace ? 'flex' : 'none'; if (!treePlace) return;
+  const el = $('#placeBar'); el.style.display = treePlace ? 'flex' : 'none';
+  // am Handy macht beim Platzwählen alles andere Platz: der ganze Garten ist frei zum Antippen
+  if (document.body.classList.toggle('platzwahl', !!treePlace) !== platzVor) { platzVor = !!treePlace; if (mq.matches) { resize(); if (st.lvl === 'garden') goGarden(); } }
+  if (!treePlace) return;
   const p = treePlace.pick;
   if (treePlace.gen) { $('#placeT').textContent = treePlace.gen.text(p); $('#placeGo').textContent = treePlace.gen.go; $('#placeGo').hidden = !p; return; }
   if (treePlace.scare) { const cov = p ? scareCovers(p.x, p.z) : []; $('#placeT').textContent = !p ? 'Vogelscheuche: Platz im Rasen antippen' : cov.length ? 'Schützt ' + cov.join(', ') : 'Im Kreis sind keine Erdbeeren oder Kirschen'; $('#placeGo').textContent = 'Hier aufstellen'; $('#placeGo').hidden = !p; return; }
@@ -87,6 +91,7 @@ const treeChoose = () => {
   if (GARD.trees.length >= 6) { toast('Mehr als sechs Bäume passen nicht in den Garten.'); return; }
   const cz = isCozy();
   const draw = (focus) => {
+    if (!baumArten().includes(pArt)) { pArt = baumArten()[0]; pV = pUl = ''; } // der Vorschlag muss es in dieser Region geben
     const vs = OSORT[pArt], us = OUL[pArt]; if (!vs.some((x) => x.id === pV)) pV = vs[0].id;
     if (cz) pUl = czUl(pArt).id; else if (!us.some((x) => x.id === pUl)) pUl = us[Math.min(1, us.length - 1)].id;
     const u = ulOf(pArt, pUl), spot = freeTreeSpot();

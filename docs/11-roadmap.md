@@ -7,6 +7,7 @@
 > - **✅ Fertig (`v0.22`–`v0.25`, Etappe 5):** **Ligurien (`Liguria`)** voll lokalisiert, eigener Startgarten, Flora/Fauna, Zisterne, Pergola, Mokka-Pause.
 > - **✅ Fertig (`v0.26`–`v0.28`, Etappe 6):** regionale Musik & Vogelrufe, **Japan/Tōhoku (`東北`)** live (Morioka/Sendai/Yamagata, Kaki/Yuzu/Ume, 100 % japanische Sprechblasen); danach UI-Reorganisation v2, Bug-Batch 1 & 2, basis20-Palette.
 > - **✅ Etappe F – Fundament & Sammlung (22.12.)**, siehe eigener Abschnitt unten (**E20–E25**). F0 und F0b sind erledigt, F1 (`v0.31`), F2 (`v0.32`), F3 (`v0.33`) F4 (`v0.34` bis `v0.36`), F5 (`v0.37`) und F6 (`v0.38`, `v0.39`) ebenfalls. **F7** (`v0.40`, `v0.41`) ist fertig, nur die Abnahme der UI-Farben folgt mit der neuen Palette.
+> - **✅ Großes Durchspielen (`v0.43`, 23.12.)**: Bedienung und Spielbarkeit am Handy geprüft (Tutorial in drei Regionen, vier Stufen, Hochkant und quer, drei Spieljahre je Region) und verbessert: feste Stufenwahl unten, Ortsknopf und große Weltkarte, freie Sicht beim Platzieren, Tutorial zeigt jeden Schritt, Karten schließen beim Tipp daneben, Ziele für spätere Jahre. Tests: `handy.spec.js`.
 > - **✅ Etappe N – sechs Nutztiere (`v0.42`, 23.12.)**: Hühner, Bienen, Laufenten, Schafe, Ziegen, Seidenraupen, siehe eigener Abschnitt.
 > - **⏭️ Als Nächstes:** **Island (Etappe 7)** → New York → Levante.
 

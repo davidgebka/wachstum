@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.42",
-    "generatedAt": "2026-12-23T00:51:56.476Z",
+    "version": "0.43",
+    "generatedAt": "2026-12-23T07:04:01.471Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -7117,7 +7117,7 @@
           },
           {
             "id": "II",
-            "name": "Carciofi, Zucchini & Fico d’India",
+            "name": "Carciofi & Zucchini",
             "x": 1.75,
             "z": 0.85,
             "type": "boden",

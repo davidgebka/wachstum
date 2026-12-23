@@ -44,7 +44,7 @@ const lifeFig = (t) => {
   if (t > (FIG.rainT || 0)) {
     FIG.rainT = t + 6000;
     if (w === 'schirm' && !FIG.carry) { if (!toShed(t, { fetch: 'schirm' }, sayV('tool_schirm'))) FIG.carry = 'schirm'; return; }
-    if (w === 'jacke' && !FIG.jacket) { if (!toShed(t, { dress: true }, sayV(wxNow.rain || wxNow.snow ? 'jacke_an' : 'jacke_kalt'))) FIG.jacket = true; return; }
+    if (w === 'jacke' && !FIG.jacket) { if (!toShed(t, { dress: true }, sayV(wxNow.rain ? 'jacke_an' : 'jacke_kalt'))) FIG.jacket = true; return; }
     if (!w && FIG.jacket && t - FIG.idle > 3000) { if (!toShed(t, { dress: false }, sayV('jacke_aus'))) FIG.jacket = false; return; }
   }
   // kleine Gesten
@@ -75,7 +75,9 @@ const thinkTick = (t) => {
 const following = () => isCozy() && !eveOn && !!st.follow && !folgeP;
 const followTick = (t, dt) => {
   if (!following() || st.lvl !== 'garden' || anim || ptrs.size || drag || paintS || tourI >= 0) return;
-  const k = Math.min(1, dt * 2.2), dx = FIG.x - st.tx, dz = FIG.z - st.tz; if (Math.abs(dx) + Math.abs(dz) < 0.004) return;
+  // steht die Figur am Rand, bleibt trotzdem der Garten im Bild
+  const zx = Math.max(-LAWN.w / 2 + 3, Math.min(LAWN.w / 2 - 3, FIG.x * 0.75)), zz = Math.max(-LAWN.d / 2 + 2, Math.min(LAWN.d / 2 - 2, FIG.z * 0.75));
+  const k = Math.min(1, dt * 2.2), dx = zx - st.tx, dz = zz - st.tz; if (Math.abs(dx) + Math.abs(dz) < 0.004) return;
   st.tx += dx * k; st.tz += dz * k; applyCam();
 };
 const followZoom = () => { if (st.lvl === 'garden') animTo({ tx: FIG.x, ty: 0.15, tz: FIG.z, ppm: Math.max(curPPM(), fitGarden() * 2.4) }, 700); };

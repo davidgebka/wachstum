@@ -5,12 +5,12 @@
 // el: alle Bedienelemente, die gesperrt werden, solange die Kennung fehlt. ziel: worauf das Tutorial zeigt (sonst el).
 // Freigeschaltete Kennungen stehen im Profil (st.tut = { i, fr }). st.tut === null heißt: alles frei (alter Spielstand, Überspringen, Stufe Planen).
 const KENN = {
-  saeen: { n: 'Säen', el: ['[data-act=czPick]', '[data-act=czPlant]', '.czGo[data-a=follow]'], ziel: ['[data-act=czPick]', '.czBed', '.czBeds'] },
+  saeen: { n: 'Säen', el: ['[data-act=czPick]', '[data-act=czPlant]', '.czGo[data-a=follow]'], ziel: ['#seedSheet .pk', '#secPlant [data-act=czPick]', '.czBed', '.czBeds'] },
   giessen: { n: 'Gießen', el: ['.czAct[data-t=water]', '.czGo[data-a=water]', '[data-o=water]', '[data-act=czWaterMode]'], ziel: ['.czAct[data-t=water]', '.czBed'] },
   wetter: { n: 'Wetter', el: ['.czDay > div > span'], ziel: ['.czDay'] },
   rast: { n: 'Pause', el: ['[data-o=rast]'], ziel: ['[data-o=rast]'] },
-  ernten: { n: 'Ernten', el: ['[data-act=czHarvest]', '.czGo[data-a^=harvest]'], ziel: ['[data-act=czHarvest]', '.czGo[data-a^=harvest]', '.czBed'] },
-  kompost: { n: 'Kompost', el: ['.czAct[data-t=comp]', '.czGo[data-a=comp]', '.czGo[data-a=turn]', '[data-o=comp]', '[data-o=turn]'], ziel: ['.czAct[data-t=comp]', '.czBed'] },
+  ernten: { n: 'Ernten', el: ['[data-act=czHarvest]', '.czGo[data-a^=harvest]'], ziel: ['[data-act=czHarvest]', '.czGo[data-a^=harvest]'] },
+  kompost: { n: 'Kompost', el: ['.czAct[data-t=comp]', '.czGo[data-a=comp]', '.czGo[data-a=turn]', '[data-o=comp]', '[data-o=turn]'], ziel: ['.czAct[data-t=comp]', '.czGo[data-a=comp]', '.czGo[data-a=turn]', '.czBed'] },
   baeume: { n: 'Bäume', el: ['[data-act=czTreeShop]', '[data-act=addTree]', '[data-o=tree]', '.czGo[data-a^="T:"]:not([data-a="T:hotel"])', '.czGo[data-a=cut]'], ziel: ['[data-act=czTreeShop]'] },
   planen: { n: 'Planen', el: ['[data-kenn=planen]'], ziel: ['[data-kenn=planen]'] },
   // Spätere Freischaltungen ohne eigenen Schritt: frei, sobald das Tutorial zu Ende ist

@@ -69,10 +69,10 @@ test('Drei Stufen: die Stufe gilt im Profil, also auch in einer zweiten Region',
   expect(errors).toEqual([]);
 });
 
-test('Startfragen: drei Stufen, Zuschauen startet im Garten ohne Tutorial', async ({ page }) => {
+test('Startfragen: vier Stufen, Zuschauen startet im Garten ohne Tutorial', async ({ page }) => {
   const errors = await open(page, { keepTour: true, before: frisch });
   await page.waitForSelector('.tourPick [data-m=cozy]');
-  await expect(page.locator('.tourPick [data-m]')).toHaveCount(3);
+  await expect(page.locator('.tourPick [data-m]')).toHaveCount(4);
   await page.click('.tourPick [data-m=watch]');
   await expect(page.locator('#tour')).toBeHidden();
   expect(await page.evaluate(() => [window.__api.stufe(), window.__st.tour, window.__api.tut().tut])).toEqual(['watch', 1, null]);

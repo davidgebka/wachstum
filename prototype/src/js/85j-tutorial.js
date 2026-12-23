@@ -5,7 +5,7 @@
 // Ohne Tutorialfeld (alter Spielstand, Überspringen, Stufe Planen, fertig) ist immer alles frei.
 // Das Tutorial zeigt nur auf Kennungen; welche Knöpfe dazugehören, steht allein im Verzeichnis KENN.
 const tutNow = () => ({
-  s: cells.reduce((n, c) => n + c.plan.filter((p) => !isPerennial(p.k)).length, 0),
+  s: cells.reduce((n, c) => n + c.plan.length, 0), // auch Kräuter und andere Mehrjährige zählen
   w: ACTS.filter((e) => e.t === 'water' && (e.y || Y0) === st.year).length,
   h: ownPicks().length,
   c: ACTS.filter((e) => (e.t === 'comp' || e.t === 'turn') && (e.y || Y0) === st.year).length,
@@ -21,11 +21,11 @@ const TUT = [
       : 'Tippe auf ein Beet. Such ein Feld, das frei oder abgeerntet ist, und tippe auf „Säen und pflanzen“. Ist alles belegt, räum ein Feld mit „Abräumen“ frei.'), done: (b, n) => n.s > b.s || n.f > b.f },
   { k: 'giessen', t: 'Gießen', x: () => 'Pflanzen brauchen Wasser. Tippe in einem Beet mit Pflanzen auf „Gießen“. Deine Figur holt die Kanne.', done: (b, n) => n.w > b.w },
   { k: 'wetter', t: 'Wetter lesen', x: () => 'Oben stehen Tag, Wärme und Regen. Heiß und trocken heißt gießen. Nach Regen darf die Kanne stehen bleiben.', ok: true },
-  { k: 'rast', get t() { return (REG.pause && REG.pause.kopf) || 'Pause machen'; }, x: () => 'Tippe im Garten auf ' + chrNow().name + ' und dann auf „' + ((REG.pause && REG.pause.kopf) || 'Pause machen') + '“. Gärtnern darf gemütlich sein.', done: (b, n) => n.r, alt: true, garten: true },
-  { k: 'ernten', t: 'Ernten', x: () => 'Reifes erntest du im Beet oder bei den Aufgaben. Noch nichts reif? „Vorspulen“ lässt die Zeit laufen.', done: (b, n) => n.h > b.h },
-  { k: 'kompost', t: 'Kompost', x: () => 'Kompost macht den Boden satt. Tippe im Beet auf „Düngen“ oder setze den Haufen im Garten um. Ist der Haufen noch nicht reif, geht es mit „Weiter“.', done: (b, n) => n.c > b.c, alt: true },
-  { k: 'baeume', t: 'Bäume', x: () => 'Ein Obstbaum trägt jahrelang. Such dir eine freie Ecke im Garten, tippe auf „Obstbaum pflanzen“ und gestalte deinen eigenen Platz.', done: (b, n) => n.t > b.t || n.t >= 6 },
-  { k: 'planen', t: 'Planen & Erweitern', x: () => 'Dein Garten lässt bewusst Platz frei. Tippe oben auf „Planen“, um eigene Beete, Wege oder Deko anzulegen — dann ist alles frei.' }
+  { k: 'rast', get t() { return (REG.pause && REG.pause.kopf) || 'Pause machen'; }, x: () => 'Tippe im Garten auf deine Figur und dann auf „' + ((REG.pause && REG.pause.kopf) || 'Pause machen') + '“. Gärtnern darf gemütlich sein.', done: (b, n) => n.r, alt: true, garten: true },
+  { k: 'ernten', t: 'Ernten', x: () => 'Reifes erntest du im Beet oder bei den Aufgaben. Noch nichts reif? Unter „Zeit“ lässt „Vorspulen“ die Tage laufen.', done: (b, n) => n.h > b.h },
+  { k: 'kompost', t: 'Kompost', x: () => 'Kompost macht den Boden satt. Tippe im Beet auf „Düngen“ oder setze unter „Garten“ den Haufen um. Ist der Haufen noch nicht reif, geht es mit „Weiter“.', done: (b, n) => n.c > b.c, alt: true },
+  { k: 'baeume', t: 'Bäume', x: () => 'Ein Obstbaum trägt jahrelang. Tippe unter „Garten“ auf „Obstbaum pflanzen“ und such dir eine freie Ecke.', done: (b, n) => n.t > b.t || n.t >= 6 },
+  { k: 'planen', t: 'Planen & Erweitern', x: () => 'Dein Garten lässt bewusst Platz frei. Tippe auf „Planen“, um eigene Beete, Wege oder Deko anzulegen — dann ist alles frei.', garten: true }
 ];
 // Stand bei Schritt i: alle Kennungen bis dahin sind frei
 const tutAt = (i, v) => (v === 'fresh' ? { i, fr: TUT.slice(0, i + 1).map((s) => s.k), v } : { i, fr: TUT.slice(0, i + 1).map((s) => s.k) });
@@ -64,12 +64,16 @@ const tutTick = () => {
   const S = TUT[st.tut.i]; if (dlg.open || !S.done) return;
   if (S.done(tutB, tutNow())) tutNext();
 };
+const freiesFeld = (b) => b.cells.find((c) => !phaseOf(c, st.day) && !c.plan.some((p) => p.a > st.day)) || b.cells.find((c) => !phaseOf(c, st.day));
+const tutFreiBeet = () => { const b = BEDS.slice().sort((x, y) => y.cells.filter((c) => !phaseOf(c, st.day)).length - x.cells.filter((c) => !phaseOf(c, st.day)).length)[0]; return b && freiesFeld(b) && document.querySelector('.czBed[data-bed="' + b.n + '"]'); };
+// liegt der Knopf in einem anderen Bereich, zeigt das Tutorial auf dessen Reiter (Ernten ohne Reifes: „Zeit“, dort auf Vorspulen)
+const tutBereich = (k) => { const t = { ernten: czTasks(Math.floor(st.day)).some((x) => /^harvest/.test(x.act)) ? 'heute' : 'zeit', kompost: 'garten', baeume: 'garten' }[k]; if (!t) return null; const e = [...document.querySelectorAll(st.sideTab === t ? (t === 'zeit' ? '[data-skip]' : '.none') : '.sideTabs [data-st=' + t + ']')].find((x) => x.getClientRects().length); return e || null; };
 // Sperre und Zeiger auf die Elemente setzen, immer neu (das Panel wird laufend neu gezeichnet)
 const kennApply = () => {
   document.querySelectorAll('.gesperrt,.kennZeig').forEach((e) => { e.classList.remove('gesperrt', 'kennZeig'); if (e.dataset.kennung) { delete e.dataset.kennung; e.removeAttribute('aria-disabled'); } });
   if (st.tut == null) return;
   KENN_KEYS.forEach((k) => { if (!frei(k)) kennEls(k).forEach((e) => { e.classList.add('gesperrt'); e.dataset.kennung = k; e.setAttribute('aria-disabled', 'true'); }); });
-  const S = TUT[st.tut.i], z = S && kennZiel(S.k); if (z) z.classList.add('kennZeig');
+  const S = TUT[st.tut.i], z = S && ((S.k === 'saeen' && st.lvl === 'garden' && tutFreiBeet()) || kennZiel(S.k) || tutBereich(S.k)); if (z) z.classList.add('kennZeig');
 };
 // Gesperrtes antippen: nichts tun, kurzer Hinweis
 document.addEventListener('click', (e) => {
@@ -92,9 +96,10 @@ const regIntroMaybe = () => {
   if (!REG || !REG.intro || !store) return;
   const key = 'wachstum-intro-' + (typeof REGK !== 'undefined' ? REGK : 'sued');
   try { if (store.getItem(key)) return; store.setItem(key, '1'); } catch (e) { return; }
-  setTimeout(() => {
-    if (dlg.open) return;
+  const zeig = () => {
+    if (dlg.open || tourI >= 0) { setTimeout(zeig, 800); return; }
     karte('<div class="kicker">' + esc(REG.n || 'Neue Region') + '</div><h2 id="awayT">' + esc(REG.gardenName || REG.n || 'Willkommen') + '</h2><p>' + esc(REG.intro) + '</p>', null, null, 45000);
-  }, 450);
+  };
+  setTimeout(zeig, 900);
 };
 regIntroMaybe();

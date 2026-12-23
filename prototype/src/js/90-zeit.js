@@ -47,7 +47,7 @@ const awayReport = (d0, d1, got) => {
   row('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="' + UIC.weiss + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a8 8 0 0 1 16 0z"/><path d="M12 14v4a2 2 0 0 1-4 0"/></svg>', UIC.wasser, 'Wetter: ' + Math.round(rain) + ' mm Regen an ' + rd + ' Tagen' + (dry >= 5 ? ', längste Trockenphase ' + dry + ' Tage' : '') + ', bis ' + Math.round(tmax) + ' °C.' + (isFut(d1) && !(WX.real && d1 <= WX.fcTo) ? ' <span class="note">(Klimamittel, keine echte Vorhersage)</span>' : ''));
   const byCrop = harvestByK(cells, d0, d1);
   const hv = Object.entries(byCrop).sort((a, b) => b[1] - a[1]);
-  row('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="' + UIC.weiss + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14l-2 9H7z"/><path d="M9 10l3-5 3 5"/></svg>', UIC.ernteRot, hv.length ? 'Geerntet: ' + hv.map(([k, v]) => nmK(k) + ' ' + kg(v) + ' kg').join(', ') + '.' : 'Nichts reif geworden.');
+  row('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="' + UIC.weiss + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14l-2 9H7z"/><path d="M9 10l3-5 3 5"/></svg>', UIC.ernteRot, hv.length ? 'Geerntet: ' + hv.map(([k, v]) => v < 0.05 ? 'ein wenig ' + nmK(k) : nmK(k) + ' ' + kg(v) + ' kg').join(', ') + '.' : 'Nichts reif geworden.');
   if (got && Object.keys(got).length) row(basketSVG(UIC.weiss).replace('width="30" height="26"', 'width="18" height="16"'), UIC.nachbarin, 'Deine Nachbarin hat für dich geerntet, was sonst verdorben wäre: ' + Object.entries(got).map(([k, v]) => nmK(k) + ' ' + kg(v) + ' kg').join(', ') + '. Es liegt im Vorratskorb.');
   if (got && nutzAlle().length) row(basketSVG(UIC.weiss).replace('width="30" height="26"', 'width="18" height="16"'), UIC.nachbarin, 'Um deine Tiere hat sie sich auch gekümmert. ' + (nutzZeile() ? 'Im Vorrat dieses Jahr: ' + Object.keys(NWARE).filter((id) => nutzVon(NWARE[id].art) && nutzVorrat(id) > 0).map(nutzMenge).join(', ') + '.' : ''));
   const w0 = SIM.tap[dI(d0)] + SIM.from[dI(d0)], w1 = SIM.tap[dI(d1)] + SIM.from[dI(d1)], f = SIM.from[dI(d1)] - SIM.from[dI(d0)];
@@ -114,26 +114,18 @@ const makeThumbs = () => {
   // Panel nicht neu aufbauen: der Stand ist derselbe wie vorher, und ein Tipp genau jetzt ginge sonst ins Leere
   selOff = false; Object.assign(st, sv); refresh(true, false, true); applyCam(); updStrip();
 };
-const mq = matchMedia('(max-width: 820px)');
+const mq = matchMedia('(max-width:820px) and (max-aspect-ratio:5/4)');
 const layoutBars = () => {
   const onStage = strip.parentElement === stageEl && st.strip && !isCozy();
   strip.style.display = isCozy() ? 'none' : st.strip || mq.matches ? 'flex' : 'none';
   $('#brushBar').style.bottom = $('#sunBar').style.bottom = $('#legBar').style.bottom = (onStage ? strip.offsetHeight + 24 : mq.matches ? 30 : 24) + 'px';
-  const topEl = document.querySelector('.top'), sr = stageEl.getBoundingClientRect();
   const chipsBot = !isCozy() && window.innerWidth <= 600;
-  let tbBot = topEl.getBoundingClientRect().bottom;
-  if (chipsBot) {
-    tbBot = sr.top + 10;
-    [...topEl.children].forEach((ch) => {
-      if (ch.classList.contains('chips') || getComputedStyle(ch).display === 'none') return;
-      const r = ch.getBoundingClientRect();
-      if (r.height > 0) tbBot = Math.max(tbBot, r.bottom);
-    });
-  }
-  vp.t = Math.max(0, tbBot - sr.top + 6); vp.b = onStage ? strip.offsetHeight + 12 : chipsBot ? 74 : mq.matches ? 18 : 0;
+  // Der Text oben schwebt nur über dem Garten: fester Rand statt gemessener Texthöhe, sonst rutscht der Garten mit Wetter und Datum
+  vp.t = mq.matches ? (document.body.classList.contains('guiding') ? 176 : 124) : 96; vp.b = onStage ? strip.offsetHeight + 12 : chipsBot ? 74 : mq.matches ? 18 : 0;
   applyCam();
 };
-const placeStrip = () => { if (mq.matches) $('#secTime').insertBefore(strip, $('.tempo')); else stageEl.appendChild(strip); layoutBars(); scheduleThumbs(120); };
+const kopfEl = document.querySelector('.asHead');
+const placeStrip = () => { if (mq.matches) $('#app').appendChild(kopfEl); else sheetBtn.after(kopfEl); if (mq.matches) $('#secTime').insertBefore(strip, $('.tempo')); else stageEl.appendChild(strip); layoutBars(); scheduleThumbs(120); };
 mq.addEventListener('change', placeStrip);
 $('#mStrip').onclick = (e) => { st.strip = !st.strip; e.currentTarget.setAttribute('aria-pressed', st.strip); layoutBars(); if (st.strip) scheduleThumbs(50); };
 // 4-Tab-Seitenleiste (Desktop & Handy): Heute · Garten · Bücher · Zeit
@@ -175,7 +167,7 @@ const placeOverlay = () => {
   lbls.forEach((el) => { const b = BEDS[+el.dataset.bed]; el.classList.toggle('dim', !!(b && b.sdim)); });
   const garden = st.lvl === 'garden' && !st.roots;
   const stR = stageEl.getBoundingClientRect();
-  const avoid = ['.top', '#cubeBox', '#czNav', '#czNav2'].map((s) => { const e = document.querySelector(s); if (!e || getComputedStyle(e).display === 'none') return null; const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1 ? { l: r.left - stR.left - 6, t: r.top - stR.top - 4, r: r.right - stR.left + 6, b: r.bottom - stR.top + 6 } : null; }).filter(Boolean);
+  const avoid = [...document.querySelectorAll('.top > :not(.chips)'), ...['#cubeBox', '#czNav', '#czNav2'].map((s) => document.querySelector(s))].map((e) => { if (!e || getComputedStyle(e).display === 'none') return null; const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1 ? { l: r.left - stR.left - 6, t: r.top - stR.top - 4, r: r.right - stR.left + 6, b: r.bottom - stR.top + 6 } : null; }).filter(Boolean);
   { const ch = document.querySelector('.chips'); if (ch && getComputedStyle(ch).display !== 'none') { const r = ch.getBoundingClientRect(); if (r.width > 1 && r.height > 1) avoid.push({ l: r.left - stR.left - 6, t: r.top - stR.top - 4, r: r.right - stR.left + 6, b: r.bottom - stR.top + 6 }); } }
   const placed = [];
   lbls.forEach((el, n) => {
@@ -183,7 +175,8 @@ const placeOverlay = () => {
     let best = null; [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([sx, sz]) => { const q = proj(b.x + sx * b.w / 2, b.h, b.z + sz * b.d / 2); if (!best || q[1] < best[1]) best = q; });
     el.style.display = 'block';
     const w = el.offsetWidth || 84, h = el.offsetHeight || 30;
-    let cx = proj(b.x, b.h, b.z)[0], top = best[1] - 8;
+    let cx = proj(b.x, b.h, b.z)[0], top = best[1] - 2;
+    { const cy = proj(b.x, b.h, b.z)[1]; if (cx < -10 || cx > vp.w + 10 || cy < 0 || cy > vp.h + 10) { el.style.display = 'none'; return; } } // Beet nicht im Bild: kein Schild am Rand
     cx = Math.max(w / 2 + 8, Math.min(vp.w - w / 2 - 8, cx));
     top = Math.max(h + 8, Math.min(vp.h - 8, top));
     for (const A of avoid.concat(placed)) {
@@ -198,6 +191,9 @@ const placeOverlay = () => {
     top = Math.max(h + 8, Math.min(vp.h - 8, top));
     placed.push({ l: cx - w / 2 - 2, t: top - h - 2, r: cx + w / 2 + 2, b: top + 2 });
     el.style.left = r1(cx) + 'px'; el.style.top = r1(top) + 'px';
+    { const l = cx - w / 2, o = top - h, F = chr.visible && isCozy() ? proj(FIG.x, CHRH / 2, FIG.z) : null, B = bubble.hidden ? null : [parseFloat(bubble.style.left) || 0, parseFloat(bubble.style.top) || 0, bubble.offsetWidth, bubble.offsetHeight, bubble.classList.contains('below')], by = B && (B[4] ? B[1] : B[1] - B[3] - 10);
+      el.classList.toggle('leise', !!((B && l < B[0] + B[2] / 2 && l + w > B[0] - B[2] / 2 && o < by + B[3] && top > by) || (F && st.watch && F[0] > l && F[0] < l + w && F[1] > o && F[1] < top)));
+      el.classList.toggle('still', st.watch && performance.now() - tippT > 6000); }
   });
   const c = cells[st.sel], lk = c.look, tag = $('#tag'), p = curPPM();
   if (garden || !lk || !c.spr.visible) { tag.style.display = 'none'; hots.forEach((b) => { b.style.display = 'none'; }); return; }

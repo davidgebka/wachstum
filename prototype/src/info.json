@@ -1,18 +1,33 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.42",
+  "version": "0.43",
   "datum": "2026-12-23",
   "neu": [
-    "Nutztiere ziehen ein: Unter „Bauen & Gestalten“ wählst du eine Art, suchst den Platz aus und baust den Stall. Zwei Arten passen in einen Garten, mit dem neuen Land eine dritte.",
-    "Hühner gibt es in allen drei Regionen. Sie legen je nach Tageslicht, düngen den Kompost, räumen abgeerntete Beete auf und suchen im Freilauf Schnecken. Junge Beete schützt ein Zaun.",
-    "Bienen gibt es ebenfalls überall: mehr Früchte an Obstbäumen, Kürbis und Erdbeeren, dazu Honig, je nachdem, was blüht. Im Mai und Juni kann ein Schwarm ausziehen, den du einfangen kannst. In Japan lebt die heimische Biene in gestapelten Kästen.",
-    "Laufenten in Süddeutschland und Japan, ab dem zweiten Jahr: Du führst den Trupp in ein Beet, danach ist dort fast zwei Wochen Ruhe vor Schnecken. Sie baden im Teich oder im Bach.",
-    "Schafe in Süddeutschland als Sommergäste: Sie mähen die Wiese, der Zaun zieht mit einem Tipp um, und aus der Wolle wird ein Schneckenring oder eine Mütze.",
-    "Ziegen in Ligurien: Milch, frischer und gereifter Käse, schnellere Arbeit an der dritten Terrasse, und ab und zu ein Ausreißer im Artischockenbeet.",
-    "Seidenraupen in Japan: vier Wochen Maulbeerlaub pflücken, dann Kokons abhaspeln, für ein Seidentuch oder eine Laterne.",
-    "Alle Tiere zusammen brauchen höchstens eine Stallrunde am Tag. In „Mithilfe“ und „Zuschauen“ macht sie deine Figur, und wenn du weg bist, die Nachbarin. Keinem Tier passiert etwas."
+    "Die Stufenwahl (Zuschauen, Mithilfe, Gärtnern, Planen) steht am Handy immer ganz unten, auch wenn die Leiste zugeklappt ist.",
+    "Der Ort ist ein eigener Knopf unter dem Gartennamen: ein Tipp öffnet die Weltkarte. Die Karte ist am Handy mehr als doppelt so groß und lässt sich mit dem Finger schieben.",
+    "Mehr Garten im Bild: Beim Bauen und Pflanzen, im Beet und am Abend macht am Handy alles andere Platz. Quer gehalten liegt die Leiste neben dem Garten.",
+    "Beetnamen sind jetzt Schildchen statt Knöpfe, die Knöpfe im Garten haben alle dieselbe Form, und das doppelte „⋯“ ist weg: Auge für die Ansicht, drei Striche für das Menü.",
+    "Hinweise und Berichte schließt ein Tipp daneben.",
+    "Das Tutorial zeigt bei jedem Schritt, wo es weitergeht, und bleibt nicht mehr hängen, wenn du Kräuter säst. „Überspringen“ führt zu Gärtnern.",
+    "Auf einem freien Feld steht „Säen und pflanzen“ ganz oben, und die Figur steht nicht mehr vor dem Beet.",
+    "Drei neue Ziele für spätere Jahre. Ist ein Kapitel geschafft, zeigt es, was noch offen ist.",
+    "Behoben: Planen blieb bei jungen Tomaten stehen, „Obstbaum pflanzen“ schlug in Ligurien einen Apfel vor, die Gießfrage hatte unfertige Knöpfe."
   ],
   "frueher": [
+    {
+      "version": "0.42",
+      "datum": "2026-12-23",
+      "neu": [
+        "Nutztiere ziehen ein: Unter „Bauen & Gestalten“ wählst du eine Art, suchst den Platz aus und baust den Stall. Zwei Arten passen in einen Garten, mit dem neuen Land eine dritte.",
+        "Hühner gibt es in allen drei Regionen. Sie legen je nach Tageslicht, düngen den Kompost, räumen abgeerntete Beete auf und suchen im Freilauf Schnecken. Junge Beete schützt ein Zaun.",
+        "Bienen gibt es ebenfalls überall: mehr Früchte an Obstbäumen, Kürbis und Erdbeeren, dazu Honig, je nachdem, was blüht. Im Mai und Juni kann ein Schwarm ausziehen, den du einfangen kannst. In Japan lebt die heimische Biene in gestapelten Kästen.",
+        "Laufenten in Süddeutschland und Japan, ab dem zweiten Jahr: Du führst den Trupp in ein Beet, danach ist dort fast zwei Wochen Ruhe vor Schnecken. Sie baden im Teich oder im Bach.",
+        "Schafe in Süddeutschland als Sommergäste: Sie mähen die Wiese, der Zaun zieht mit einem Tipp um, und aus der Wolle wird ein Schneckenring oder eine Mütze.",
+        "Ziegen in Ligurien: Milch, frischer und gereifter Käse, schnellere Arbeit an der dritten Terrasse, und ab und zu ein Ausreißer im Artischockenbeet.",
+        "Seidenraupen in Japan: vier Wochen Maulbeerlaub pflücken, dann Kokons abhaspeln, für ein Seidentuch oder eine Laterne.",
+        "Alle Tiere zusammen brauchen höchstens eine Stallrunde am Tag. In „Mithilfe“ und „Zuschauen“ macht sie deine Figur, und wenn du weg bist, die Nachbarin. Keinem Tier passiert etwas."
+      ]
+    },
     {
       "version": "0.41",
       "datum": "2026-12-22",

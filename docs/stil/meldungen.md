@@ -5,7 +5,7 @@ Drei Formen, mehr gibt es nicht. Grundsatz: Was von selbst kommt, sperrt nie den
 | Form | Wofür | Verhalten | Code |
 |---|---|---|---|
 | **Meldung** | Rückmeldung auf eine Handlung, höchstens zwei Sätze | verschwindet nach wenigen Sekunden; ein Knopf ist möglich, meist „Rückgängig“; liegt auch über offenen Fenstern | `toast(text, fn, label)` |
-| **Karte** | Das Spiel meldet sich von selbst: Bericht nach einer Pause, Begrüßung, Frage zum Gießen | steht neben dem Garten, alles bleibt bedienbar; Berichte schließen sich nach 45 Sekunden allein, außer man liest gerade darin; Fragen bleiben stehen | `karte(html, bind, onClose, ms)` |
+| **Karte** | Das Spiel meldet sich von selbst: Bericht nach einer Pause, Begrüßung, Frage zum Gießen | steht neben dem Garten, alles bleibt bedienbar; Berichte schließen sich nach 45 Sekunden allein, außer man liest gerade darin; ein Tipp daneben schließt sie auch. Nur Fragen (`data-w`) bleiben stehen | `karte(html, bind, onClose, ms)` |
 | **Fenster** | Der Mensch hat es geöffnet: Gartenbuch, Bauen, Figur | liegt über dem Garten; „×“, Esc und ein Tipp daneben schließen es | `modal(html, bind, onClose)` |
 
 Knöpfe:

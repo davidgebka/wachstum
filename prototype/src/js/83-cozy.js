@@ -193,9 +193,8 @@ const czBed = (c, d) => {
   if (SIM.sp[dd] > 1.2) acts += btn('slug', 'Schnecken sammeln', UIC.schnecke);
   if (hasT) acts += btn('roof', b.roof ? 'Dach steht' : 'Regendach', UIC.dach, b.roof);
   if (p && p.k === 'T' && c.look && c.look.mask && c.look.mask.some((x) => x > 0)) acts += btn('cut', 'Ausgeizen', UIC.ertragMit);
-  h += '<div class="czActs">' + acts + '</div>';
-  // Säen und Pflanzen: Samentüten mit Sternen, Folgekulturen inklusive
-  h += czSeeds(c, d);
+  // Säen und Pflanzen: Samentüten mit Sternen, Folgekulturen inklusive; auf einem freien Feld ist das der erste Knopf
+  const pflege = '<div class="czActs">' + acts + '</div>', saat = czSeeds(c, d); h += p ? pflege + saat : saat + pflege;
   // alle Felder des Beets mit Stimmung
   h += '<h3>Im Beet</h3><div class="czGrid" style="grid-template-columns:repeat(' + b.nx + ',minmax(0,1fr))">' + b.cells.map((q) => { const mm = moodOf(q, d), pp = phaseOf(q, d); return '<button class="czCell' + (q.k === c.k ? ' on' : '') + '" data-act="czSel" data-k="' + q.k + '" aria-label="' + (pp ? nmK(pp.k) : 'frei') + ', ' + MOODS[mm.k][0] + '" style="--c:' + (pp ? COL[pp.k] || UIC.kulturKurz : 'transparent') + '">' + (pp ? moodSVG(mm.k, 20) : '') + '</button>'; }).join('') + '</div>';
   return h;
@@ -280,7 +279,7 @@ ACT.czDo = (el) => { const t = czTasks(Math.floor(st.day)).find((x) => x.key ===
 const czCare = (t) => { const c = cells[st.sel], on = hasAct(t, c.b.id, Math.floor(st.day)); if (t === 'harvest') { czHarvestBed(c.b); return; } if (t === 'rank') { rankDialog(c.b); return; } if (t === 'schutz') { CMD.schutz(c.b.n); if (c.b.schutz) figDo(c, 'kneel', sayV('nt_zaun'), heart); return; } if (t === 'roof') CMD.roof(c.b.n); else if (t === 'twigs') CMD.twigs(c.b.n); else if (t === 'net') CMD.net(c.b.n); else if (t === 'cut') CMD.cut(c.k); else if (!on) CMD.act(t, c.b.id); else return; if ((t !== 'roof' || c.b.roof) && (t !== 'twigs' || c.b.twigs) && (t !== 'net' || c.b.net)) figDo(c, POSE[t], LINE[t], FX[t], t); };
 ACT.czAct = (el) => czCare(el.dataset.t);
 ACT.czHarvest = () => czHarvestBed(cells[st.sel].b);
-ACT.czSel = (el) => { st.sel = +el.dataset.k; czPick = false; refresh(true); };
+ACT.czSel = (el) => { st.sel = +el.dataset.k; czPick = false; refresh(true); const s = $('#secPlant'); if (s.scrollTop > 40) s.scrollTop = 0; }; // was mit dem Feld geht, steht oben
 ACT.czPick = () => { czPick = !czPick; czAll = false; if (czPick) holdTime(); renderPanel(); };
 ACT.czAll = () => { czAll = !czAll; renderPanel(); };
 // nach dem ersten Feld bleibt die Samentüte in der Hand: weitere Felder wischen oder die ganze Reihe
@@ -332,7 +331,7 @@ const czTimeEl = $('#czTime'), czX = (d) => 6 + (d - 1) / 365 * 288;
 let czBandsFor = null;
 const czBands = () => { const S = SEAS(), B = [[1, S.winterEnde - 1, UIC.bandWinter, 'Winter'], [S.winterEnde, S.fruehlingEnde - 1, UIC.bandFruehling, 'Frühling'], [S.fruehlingEnde, S.sommerEnde - 1, UIC.bandSommer, 'Sommer'], [S.sommerEnde, S.herbstEnde - 1, UIC.bandHerbst, 'Herbst'], [S.herbstEnde, 366, UIC.bandWinter, '']]; czBandsFor = S;
   return B.map(([a, b, col]) => '<rect x="' + czX(a).toFixed(1) + '" y="22" width="' + (czX(b) - czX(a) + 0.6).toFixed(1) + '" height="14" fill="' + col + '"/>').join('')
-    + B.slice(0, 4).map(([a, b, , t]) => '<text x="' + czX((a + b) / 2).toFixed(1) + '" y="16" text-anchor="middle" font-size="10" font-weight="800" fill="currentColor" opacity=".6">' + t + '</text>').join(''); };
+    + B.slice(0, 4).map(([a, b, , t]) => '<text x="' + Math.max(20, czX((a + b) / 2)).toFixed(1) + '" y="16" text-anchor="middle" font-size="10" font-weight="800" fill="currentColor" opacity=".6">' + t + '</text>').join(''); };
 czTimeEl.innerHTML = '<svg id="czBar" viewBox="0 0 300 54" role="slider" aria-label="Jahreszeiten: Tag wählen" aria-valuemin="1" aria-valuemax="365" tabindex="0">'
   + '<g id="czBands">' + czBands() + '</g>'
   + MON.map((t, i) => '<text x="' + czX(fromM(i + 0.5)).toFixed(1) + '" y="49" text-anchor="middle" font-size="8" font-weight="700" fill="currentColor" opacity=".45">' + t[0] + '</text>').join('')

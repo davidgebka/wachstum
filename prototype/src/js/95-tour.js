@@ -5,7 +5,7 @@ const TOUR = [
   ['#cubeBox', 'Ansichtswürfel', 'Wie in CAD-Programmen: Würfelseite antippen springt zur Ansicht, Pfeile drehen in 90-Grad-Schritten, Oben zeigt den Plan von oben.'],
   ['#secTime', 'Zeit', 'Das Jahresrad stellt das Datum. Die Zeit läuft im gewählten Tempo weiter, auch wenn du weg bist.', 'time'],
   ['#secPlant', 'Was zu tun ist', 'Hier stehen die Aufgaben der Woche, die Beete und die Ernte. In einem Beet planst du in drei Schritten: Fläche, Was, Wann.', 'plant'],
-  ['#modeSeg', 'Drei Stufen, ein Garten', 'Zuschauen, Gärtnern und Planen zeigen denselben Garten, nur mit mehr oder weniger Handarbeit. Die Rechnung dahinter ist genau dieselbe. Die Stufe gilt für alle deine Gärten.', 'plant']
+  ['#modeSeg', 'Vier Stufen, ein Garten', 'Zuschauen, Mithilfe, Gärtnern und Planen zeigen denselben Garten, nur mit mehr oder weniger Handarbeit. Die Rechnung dahinter ist genau dieselbe. Die Stufe gilt für alle deine Gärten.', 'plant']
 ];
 const tourList = () => TOUR;
 let tourAsk = false;
@@ -21,13 +21,13 @@ const tourShow = () => {
       $('#tourX').querySelectorAll('button').forEach((b) => { b.onclick = () => { tourAsk = false; tourI = -1; $('#tourNext').hidden = false; ov.hidden = true; st.tour = 1; tutBegin(b.dataset.g === 'fresh'); }; });
     } else {
       $('#tourT').textContent = 'Wie möchtest du gärtnern?';
-      $('#tourX').innerHTML = '<span class="tourPick"><button data-m="cozy"><b>Gärtnern</b><span>Du machst die Handgriffe selbst, mit Hinweisen</span></button><button data-m="watch"><b>Zuschauen</b><span>Der Garten läuft, die Figur arbeitet allein</span></button><button data-m="plan"><b>Planen</b><span>Beetplan, Prognose, alle Zahlen und Werkzeuge</span></button></span><span class="note">Umschalten geht jederzeit, der Garten bleibt derselbe.</span>';
+      $('#tourX').innerHTML = '<span class="tourPick"><button data-m="cozy"><b>Gärtnern</b><span>Du machst die Handgriffe selbst, mit Hinweisen</span></button><button data-m="hilf"><b>Mithilfe</b><span>Die Figur gießt, düngt und pflegt. Säen und ernten machst du</span></button><button data-m="watch"><b>Zuschauen</b><span>Der Garten läuft, die Figur arbeitet allein</span></button><button data-m="plan"><b>Planen</b><span>Beetplan, Prognose, alle Zahlen und Werkzeuge</span></button></span><span class="note">Umschalten geht jederzeit, der Garten bleibt derselbe.</span>';
       $('#tourX').querySelectorAll('button').forEach((b) => { b.onclick = () => {
         if (b.dataset.m === 'cozy') { tourAsk = 'start'; tourShow(); return; }
-        if (b.dataset.m === 'watch') { tourAsk = false; tourI = -1; $('#tourNext').hidden = false; ov.hidden = true; st.tour = 1; tourPrev = null; setStufe('watch'); save(); return; }
+        if (b.dataset.m === 'watch' || b.dataset.m === 'hilf') { tourAsk = false; tourI = -1; $('#tourNext').hidden = false; ov.hidden = true; st.tour = 1; tourPrev = null; setStufe(b.dataset.m); save(); return; }
         tourAsk = false; $('#tourNext').hidden = false; setUiMode('plan'); if (tourPrev) Object.assign(st, tourPrev.cam); applyCam(); tourI = 0; setTimeout(tourShow, 400); }; });
     }
-    const bx = $('#tourBox'), bw = Math.min(380, innerWidth - 24); bx.style.width = bw + 'px'; bx.style.left = (innerWidth - bw) / 2 + 'px'; bx.style.top = Math.max(12, innerHeight / 2 - 150) + 'px'; $('#tourX button').focus(); return;
+    const bx = $('#tourBox'), bw = Math.min(380, innerWidth - 24); bx.style.width = bw + 'px'; bx.style.left = (innerWidth - bw) / 2 + 'px'; bx.style.top = Math.max(12, innerHeight / 2 - bx.offsetHeight / 2) + 'px'; $('#tourX button').focus(); return;
   }
   const [sel, t, txt, tb] = TL[tourI]; if (tb && mq.matches) tab(tb);
   const el = $(sel), r = el ? el.getBoundingClientRect() : { left: 20, top: 20, width: 100, height: 60 };
@@ -47,8 +47,7 @@ const tourStart = (ask) => {
 };
 const tourEnd = () => {
   const asked = tourAsk; tourI = -1; tourAsk = false; $('#tourNext').hidden = false; tourShow(); st.tour = 1;
-  // „Gemütlich“ ist schon gewählt, wenn erst die zweite Frage übersprungen wird: dann bleibt es dabei
-  if (asked === true && tourPrev && tourPrev.m !== st.mode) { setUiMode(tourPrev.m); anim = null; Object.assign(st, tourPrev.cam); applyCam(); }
+  // wer die Frage überspringt, landet in „Gärtnern“: Das steht schon dahinter und ist der einfachste Anfang
   tourPrev = null; save(); if (mq.matches) tab('plant');
 };
 $('#tourNext').onclick = () => { tourI++; if (tourI >= tourList().length) tourEnd(); else tourShow(); };

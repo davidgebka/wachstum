@@ -222,6 +222,7 @@ const zutatDa = (hk, k, q) => (k.slice(0, 2) === 'n:' ? nutzVorrat(k.slice(2)) :
 const rcpCheck = () => {
   const hk = yearPick(true); let n = 0;
   RCP.forEach(([id, nm, z]) => { if (st.rcp[id]) return; if (Object.entries(z).every(([k, q]) => zutatDa(hk, k, q))) { st.rcp[id] = st.year; n++; toast('Neues Rezept: ' + nm); } });
+  if (Object.keys(hk).filter((k) => hk[k] > 0.01).length >= 10) goal('bunt');
   if (n) { goal('rezept1'); if (Object.keys(st.rcp).length >= 5) goal('rezepte'); }
 };
 // Hinweis an der Samentüte: diese Kultur fehlt noch für ein Rezept, für das schon etwas im Korb liegt oder wächst
@@ -240,7 +241,7 @@ const czGoalLi = (id) => { const g = czGoal(id); if (!g) return ''; const [, t, 
 const czQuests = () => {
   const c = czChapter(st.day), [nm, rawIds] = CZCH[c], ids = rawIds.filter((id) => !!czGoal(id)), done = ids.filter((id) => st.goals[id]).length;
   let h = '<h3>Ziele im ' + nm + ' · ' + done + ' von ' + ids.length + '</h3>';
-  if (done === ids.length) { const [n2, i2] = CZCH[(c + 1) % CZCH.length]; return h + '<div class="note">Alles geschafft! Weiter geht es im ' + n2 + '.</div><ul class="czQ">' + i2.filter((id) => czGoal(id) && !st.goals[id]).slice(0, 2).map(czGoalLi).join('') + '</ul>'; }
+  if (done === ids.length) { const [, i2] = CZCH[(c + 1) % CZCH.length], rest = [...new Set(i2.concat(GOALS.map((g) => g[0])))].filter((id) => czGoal(id) && !st.goals[id] && !NZIELE.includes(id)).slice(0, 3); return h + '<div class="note">Alles geschafft!' + (rest.length ? ' Das wartet noch auf dich:' : '') + '</div><ul class="czQ">' + rest.map(czGoalLi).join('') + '</ul>'; }
   // offene zuerst, erledigte abgehakt darunter
   return h + '<ul class="czQ ch">' + ids.filter((id) => !st.goals[id]).concat(ids.filter((id) => st.goals[id])).map(czGoalLi).join('') + '</ul>';
 };
@@ -278,12 +279,12 @@ const rgList = (d) => czTasksAll(d).filter((t) => t.act !== 'follow' && !t.gut &
 let rgQ = [];
 ACT.czRund = () => {
   const d = Math.floor(st.day), list = rgList(d); if (!list.length) return;
-  figRec = []; let n = 0;
+  figRec = []; let n = 0; const n0 = list.length;
   // manche Aufgaben rücken erst nach, wenn andere erledigt sind: bis zu drei Durchgänge
   try { const done = new Set(); let l = list; for (let pass = 0; pass < 3 && l.length; pass++) { l.forEach((t) => { done.add(t.key); czRun(t); n++; }); l = rgList(d).filter((t) => !done.has(t.key)); } } finally { const an = figRec; figRec = null;
     // gleiche Stelle nur einmal, höchstens sechs Stationen; Werkzeuge holt sie trotzdem
     const seen = new Set(); rgQ = an.filter((a) => { const k = a[0] ? Math.round(a[0].x * 2) + ',' + Math.round(a[0].z * 2) : '-'; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 6); }
-  toast('Rundgang: ' + n + (n === 1 ? ' Handgriff' : ' Handgriffe') + ' erledigt.', null, null, 7000, true); // vor den Ziel- und Rezept-Meldungen, die der Rundgang auslöst
+  toast('Rundgang: ' + n + (n === 1 ? ' Handgriff' : ' Handgriffe') + ' erledigt' + (n > n0 ? ', ' + (n - n0) + (n - n0 === 1 ? ' kam' : ' kamen') + ' unterwegs dazu.' : '.'), null, null, 7000, true); // vor den Ziel- und Rezept-Meldungen, die der Rundgang auslöst
   refresh(true);
 };
 const rgTick = () => { if (rgQ.length && !FIG.path.length && !FIG.act && !FIG.queue && isCozy()) figDo(...rgQ.shift()); };

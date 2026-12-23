@@ -40,7 +40,7 @@ REGDEF.lig = (S) => ({
     ],
     beds: [
       { id: 'I', name: 'Basilico & Pomodori', x: -1.75, z: 0.85, type: 'boden', border: 'stein', h: 0.05, wc: 56, n0: 9, minr: 0.06, rows: ['TTT.TT', 'bTb.bT', 'eb..be'] },
-      { id: 'II', name: 'Carciofi, Zucchini & Fico d’India', x: 1.75, z: 0.85, type: 'boden', border: 'stein', h: 0.05, wc: 58, n0: 8, minr: 0.06, rows: ['a.Y.YY', 'ZZ..rr', 'e.p.mm'] },
+      { id: 'II', name: 'Carciofi & Zucchini', x: 1.75, z: 0.85, type: 'boden', border: 'stein', h: 0.05, wc: 58, n0: 8, minr: 0.06, rows: ['a.Y.YY', 'ZZ..rr', 'e.p.mm'] },
       // obere Terrasse: durchlässiger, warmer Boden unter der Nordmauer, gut für Kräuter und Artischocken
       { id: 'III', name: 'Erbe & Carciofi', x: -3.6, z: -2.7, type: 'boden', border: 'stein', h: 0.05, wc: 48, n0: 7, minr: 0.06, rows: ['a..r.tss', '....M...', 'a..r.too'] }
     ],

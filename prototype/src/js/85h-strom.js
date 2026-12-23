@@ -75,9 +75,13 @@ stageEl.insertBefore(eveSky, bgHills || stageEl.firstChild);
 const eveBtn = document.createElement('button'); eveBtn.id = 'eveBtn'; eveBtn.className = 'btn'; eveBtn.textContent = 'Zurück zum Tag'; eveBtn.hidden = true; stageEl.appendChild(eveBtn);
 eveBtn.onclick = () => eveSet(false);
 let eveOn = false;
+let eveVor = null; // Kamera und Leiste von vorher, für „Zurück zum Tag“
 const eveSet = (on) => {
+  const an = on && !eveOn, aus = !on && eveOn;
+  if (an) { eveVor = { cam: { tx: st.tx, ty: st.ty, tz: st.tz, ppm: st.ppm, az: st.az, el: st.el }, blatt: st.sheetMin }; if (mq.matches) setSheet(SH_MIN, true); $('#czNav2').classList.remove('open'); $('#czViewTog').setAttribute('aria-expanded', 'false'); }
   eveOn = on; eveBtn.hidden = !on; stageEl.classList.toggle('eve', on);
-  if (on) { holdTime(); st.follow = false; const [a, b] = lightsPath(pwrOf().lights); animTo({ tx: (a.x + b.x) / 2, tz: (a.z + b.z) / 2 + 0.3, ty: 0.7, ppm: Math.max(st.ppm, 110), az: 150, el: 22 }, 1); }
+  if (on) { holdTime(); st.follow = false; const [a, b] = lightsPath(pwrOf().lights); animTo({ tx: (a.x + b.x) / 2, tz: (a.z + b.z) / 2 + 0.3, ty: 0.7, ppm: mq.matches ? vp.w / 5.5 : Math.max(st.ppm, 110), az: 150, el: 22 }, 1); }
+  if (aus && eveVor) { if (mq.matches) setSheet(eveVor.blatt || 0, true); if (st.lvl === 'garden') animTo(eveVor.cam, 500); eveVor = null; }
   if (typeof navBtns === 'function') navBtns();
   refresh(true);
 };

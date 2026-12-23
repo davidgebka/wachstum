@@ -145,7 +145,7 @@ test('Alter Spielstand bekommt einmalig den neuen Standardgarten', async ({ page
   // Stand von vor der Umstellung: alter Grundriss, ohne gv
   const old = { v: 2, t: Date.now(), day: 150, gard: { name: 'Alt', loc: 'ulm', lawn: { w: 7.8, d: 5.6 }, beds: [{ id: 'I', name: 'Altes Beet', x: 0, z: 0, type: 'hoch', rows: ['TTTT', 'TTTT'] }] },
     acts: [{ t: 'comp', b: 'I', d: 120, y: 2026 }], jour: [{ t: 'note', d: 100, y: 2026, txt: 'bleibt' }], st: { year: 2026, goals: { korb: 1 }, mode: 'cozy' } };
-  const errors = await open(page, { before: (p) => p.addInitScript((v) => { if (!sessionStorage.getItem('x')) { localStorage.setItem('wachstum-prototyp-v1', v); sessionStorage.setItem('x', '1'); } }, JSON.stringify(old)) });
+  const errors = await open(page, { stufe: 'cozy', before: (p) => p.addInitScript((v) => { if (!sessionStorage.getItem('x')) { localStorage.setItem('wachstum-prototyp-v1', v); sessionStorage.setItem('x', '1'); } }, JSON.stringify(old)) });
   const r = await page.evaluate(() => window.__api.tx((o) => ({ lawn: o.GARD.lawn, beds: o.GARD.beds.map((b) => b.name), heap2: !!o.GARD.heap2, trees: o.GARD.trees.length })));
   expect(r.lawn).toEqual({ w: 14, d: 9 }); // der Testgarten (9,6 × 6 m) wächst beim Laden mit (Etappe F2)
   expect(r.beds).toContain('Gemüsebeet West');

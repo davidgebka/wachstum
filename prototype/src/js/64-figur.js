@@ -539,7 +539,7 @@ const walkTo = (x, z, look) => {
   buildGrid(); FIG.slow = false;
   let a = gIdx(FIG.x, FIG.z); if (a < 0 || !GRID.free[a]) { a = nearestFree(FIG.x, FIG.z); if (a >= 0) [FIG.x, FIG.z] = gPos(a); }
   // an Beeten lieber auf der Seite zur Kamera stehen, damit die Figur nicht hinter den Pflanzen verschwindet
-  const cd = camDir(st.az, st.el), front = look && !(amHaus() && terraceY(x, z) > 0) ? 1.6 : 0; // auf der Veranda genau dorthin
+  const cd = camDir(st.az, st.el), front = look && !(amHaus() && terraceY(x, z) > 0) ? (st.lvl === 'garden' ? 1.6 : -2.4) : 0; // im Beetbild umgekehrt: vorn würde sie das Beet verdecken // auf der Veranda genau dorthin
   const b = nearestFree(x, z, (px, pz) => 0.12 * Math.hypot(px - FIG.x, pz - FIG.z) - front * Math.max(-0.9, Math.min(0.9, (px - x) * cd.x + (pz - z) * cd.z)));
   const p = astar(a, b); FIG.path = p ? p.slice(1) : []; FIG.look = look || null;
   return !!p;

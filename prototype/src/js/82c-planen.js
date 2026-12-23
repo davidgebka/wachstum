@@ -98,7 +98,7 @@ const plWerte = (c, P, d) => {
   const p = phaseOf(c, d), lk = c.look; if (!p || !lk) return '';
   const root = Math.round(p.root[0] + (p.root[1] - p.root[0]) * SS(p.a, p.m + 25, d)), sun = sunHours ? sunHours[c.k].toFixed(1).replace('.', ',') + ' h' : pct(c.rl[dI(d)]) + ' frei';
   let h = '';
-  if (p.k === 'T') {
+  if (p.k === 'T' && lk.mask) { // junge Tomaten haben noch keine Geiztriebe
     const vis = lk.mask.filter((x) => x > 0).length;
     h += '<div class="act"><p>' + (vis ? '<strong>' + vis + ' Geiztrieb' + (vis > 1 ? 'e' : '') + '</strong> ziehen Zucker von der Traube ab.' : 'Ausgegeizt. Neue Triebe kommen in etwa einer Woche.') + '</p><button class="btn" data-act="cut"' + (vis ? '' : ' disabled') + '>Ausgeizen</button></div>';
     h += '<div class="note">Tipp: In der Nahansicht lassen sich einzelne Triebe antippen.</div>';
@@ -217,7 +217,7 @@ const renderPlant = (c, d) => {
 // Handy: Was und Wann brauchen die ganze Leiste; bei der Fläche ist der Garten wieder zu sehen
 const plOben = () => {
   const P = plS();
-  if (matchMedia('(max-width:820px)').matches) { if (P.s > 1 && st.sheetMin !== SH_FULL) { P.halb = true; setSheet(SH_FULL); } else if (P.s === 1 && P.halb) { P.halb = false; setSheet(SH_HALF); } }
+  if (matchMedia('(max-width:820px) and (max-aspect-ratio:5/4)').matches) { if (P.s > 1 && st.sheetMin !== SH_FULL) { P.halb = true; setSheet(SH_FULL); } else if (P.s === 1 && P.halb) { P.halb = false; setSheet(SH_HALF); } }
   refresh(true); $('#secPlant').scrollTop = 0;
 };
 ACT.plGeh = (el) => { const P = plS(); P.s = +el.dataset.s; P.info = null; if (P.s === 1) P.ab = null; plOben(); };
