@@ -34,7 +34,7 @@ Use this to inspect, compare, and edit regions **losslessly** without manually g
    ```
 
 ## Documents
-Keep them few: roadmap `docs/11-roadmap.md` (only valid plan; ideas listed there are not scheduled until David picks them), `docs/modell.md` (how the simulation works, sources, checked data), `docs/stil/` (style, palette, messages and tapping), `docs/regionen/`. Finished stages: `docs/archiv/`. No briefs, mockups or before/after pictures in the repository. Figure and animal converters live in `tools/figuren/`.
+Keep them few: roadmap `docs/11-roadmap.md` (only valid plan; new ideas are only scheduled when David picks them), `docs/modell.md` (how the simulation works, sources, checked data), `docs/stil/` (style, palette, messages and tapping), `docs/regionen/`. Finished stages: `docs/archiv/`. No briefs, mockups or before/after pictures in the repository. Figure and animal converters live in `tools/figuren/`.
 
 ## Critical Invariants
 - **Never reorder `LOCS`** in `prototype/src/js/40-simulation.js` — array indices drive seeded RNG.

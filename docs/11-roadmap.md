@@ -1,20 +1,20 @@
 # Roadmap
 
-**Stand: 23. Dezember 2026, `v0.45`.** Spielbar sind Süddeutschland, Ligurien und Japan (Tōhoku). Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
+**Stand: 23. Dezember 2026, `v0.45.1`.** Spielbar sind Süddeutschland, Ligurien und Japan (Tōhoku). Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
 
 ## Reihenfolge
 
 | | Etappe | Stand |
 |---|---|---|
 | **P** | Projekt aufräumen | ✅ 23.12. |
-| **U** | UI-Prüfung und Verbesserungen | **als Nächstes** |
+| **U** | UI-Prüfung und Verbesserungen, dazu I6 und I7 | **läuft:** Bestandsaufnahme |
+| **V** | [Kleine Ergänzungen](#etappe-v--kleine-ergänzungen) (I1–I5) | nach U, vor Island |
 | **F7.8** | Farben der Oberfläche abnehmen | wartet auf die neue Palette, die David getrennt entwirft |
-| **7** | Island (Gewächshaus, 2030) | nach U, erst auf Davids Go |
+| **7** | Island (Gewächshaus, 2030) | nach V, erst auf Davids Go |
+| **W** | [Garten erweitern](#etappe-w--garten-erweitern) (I9–I13) | nach Island, Frühbeet und Gewächshaus zuerst |
 | **8** | New York, Community Garden (1970er) | danach |
 | **9** | Levante, Klostergarten (Mittelalter) | danach |
 | **10 ff.** | Kenia; in Klammern Kerala, Xochimilco, Aotearoa | später |
-
-Dazu kommt, was David aus den [offenen Ideen](#offene-ideen--zu-entscheiden) auswählt.
 
 ## Etappe U – UI-Prüfung und Verbesserungen
 **Ziel:** Die Oberfläche wirkt wie aus einem Guss und ist ohne Erklärung verständlich, zuerst am Handy.
@@ -29,53 +29,49 @@ Dazu kommt, was David aus den [offenen Ideen](#offene-ideen--zu-entscheiden) aus
   - **Platzieren:** freie und gesperrte Flächen sind schattiert, Griffe zum Ändern der Größe sind sichtbar, überall gleich.
   - **Ton:** keine harten schwarzen Kästen, saubere Ränder und Zeilenumbrüche.
 - **U3 Befundliste** mit Bildern und Vorschlägen, nach Wirkung geordnet. **David wählt aus, bevor gebaut wird.**
+- **Dazu, eingeplant am 23.12.:**
+  - **I6** **Kurzer Einstieg je Region:** drei Schritte zu dem, was hier anders ist (Wasserknappheit, Regenzeit und Schnee)
+  - **I7** **Bild im Tagebuch**, wenn die Figur etwas gebaut hat
 - **U4 Umsetzen** in Paketen, gemeinsame Bausteine statt Einzelkorrekturen, Bilder vorher und nachher; `tests/ui-audit.py` benutzen oder ersetzen; Regeln in `docs/stil/meldungen.md` nachziehen.
 
 **Nicht dabei:** Farbwerte und Palettensystem, die David getrennt überarbeitet (F7.8). Farbprobleme werden nur notiert.
 
-## Offene Ideen – zu entscheiden
+## Etappe V – Kleine Ergänzungen
 
-Aus den alten Roadmaps, Reviews und dem Zweig `serene-pasteur` gesammelt und gegen das Spiel geprüft: Nichts davon gibt es schon. **Nichts hier ist eingeplant, bevor David es auswählt.** Der Vorschlag in der letzten Spalte ist nur eine Empfehlung. I11 und I12 stehen ausführlich [hier](archiv/ideen-permakultur-und-baeume.md).
-
-### Klein, passt vor Island
-
-| Nr. | Idee | Umfang | Vorschlag |
-|---|---|---|---|
-| **I1** | **Eichelhäher und Türkentaube** als Gartenvögel. Sie gehören zu den 20 häufigsten Arten und fehlen | klein | aufnehmen |
-| **I2** | **Pflanzendaten belegen:** Stickstoffwerte ohne Quelle nachschlagen (`docs/modell.md`, 6) | klein | aufnehmen |
-| **I3** | **Haltbar machen in Süddeutschland:** Apfelringe, Einkochen, Sauerkraut. Ligurien und Japan trocknen ihre Ernte schon | klein bis mittel | aufnehmen |
-| **I4** | **Sturm am Obstbaum:** Früchte fallen, Stützen brechen sichtbar. Heute trifft der Taifun nur Gemüse | klein bis mittel | aufnehmen |
-| **I5** | **Japanmakaken** holen Obst, Netz oder Zaun hilft. Das Wildschwein in Ligurien liefert den Unterbau | mittel | aufnehmen |
-| **I6** | **Kurzer Einstieg je Region:** drei Schritte zu dem, was hier anders ist (Wasserknappheit, Regenzeit und Schnee) | klein bis mittel | mit Etappe U |
-| **I7** | **Bild im Tagebuch**, wenn die Figur etwas gebaut hat | klein | mit Etappe U |
-| **I8** | **Wurmhumus** als eigener, stärkerer Dünger | klein | später |
-
-### Groß, eigene Etappe
-
-| Nr. | Idee | Umfang | Vorschlag |
-|---|---|---|---|
-| **I9** | **Frühbeet, Folientunnel, Gewächshaus** in allen Regionen: früher säen, trockene Blätter, dafür gießen und lüften | groß | direkt nach Island, dieselbe Technik |
-| **I10** | **Dauerkulturen und Beerensträucher:** Rhabarber, Topinambur, Johannisbeere, Himbeere | mittel | nach Island |
-| **I11** | **Bäume ohne Obst:** Linde, Birke, Eiche, Walnuss, Kiefer; anderswo Pinie und Zypresse. Mit Schatten, Laub, Tieren und langsamem Wachstum | groß | nach Island |
-| **I12** | **Permakultur:** Hügelbeet (wärmt und düngt anfangs, sackt zusammen, braucht mehr Wasser), Kräuterspirale, Keyhole-Beet, „drei Schwestern“ aus Mais, Bohne und Kürbis, Jauchen, Totholz und Benjeshecke, Zonen | groß | nach I10, in Teilen |
-| **I13** | **Samen, Jungpflanze oder veredelt kaufen:** Preis an Arbeit, Risiko und Robustheit unterscheiden sich | mittel | nach Island |
-| **I14** | **Beliebteste Pflanzen je Region** recherchieren und ergänzen, Ziel bis etwa 100 | groß | in Teilen, mit jeder Region |
-
-### Später oder nur bei Bedarf
-
-| Nr. | Idee | Vorschlag |
+| Nr. | Was | Umfang |
 |---|---|---|
+| **I1** | **Eichelhäher und Türkentaube** als Gartenvögel. Sie gehören zu den 20 häufigsten Arten und fehlen | klein |
+| **I2** | **Pflanzendaten belegen:** Stickstoffwerte ohne Quelle nachschlagen (`docs/modell.md`, 6) | klein |
+| **I3** | **Haltbar machen in Süddeutschland:** Apfelringe, Einkochen, Sauerkraut. Ligurien und Japan trocknen ihre Ernte schon | klein bis mittel |
+| **I4** | **Sturm am Obstbaum:** Früchte fallen, Stützen brechen sichtbar. Heute trifft der Taifun nur Gemüse | klein bis mittel |
+| **I5** | **Japanmakaken** holen Obst, Netz oder Zaun hilft. Das Wildschwein in Ligurien liefert den Unterbau | mittel |
+
+## Etappe W – Garten erweitern
+In dieser Reihenfolge. I11 und I12 stehen ausführlich [hier](archiv/ideen-permakultur-und-baeume.md).
+
+| Nr. | Was | Umfang |
+|---|---|---|
+| **I9** | **Frühbeet, Folientunnel, Gewächshaus** in allen Regionen: früher säen, trockene Blätter, dafür gießen und lüften | groß |
+| **I10** | **Dauerkulturen und Beerensträucher:** Rhabarber, Topinambur, Johannisbeere, Himbeere | mittel |
+| **I11** | **Bäume ohne Obst:** Linde, Birke, Eiche, Walnuss, Kiefer; anderswo Pinie und Zypresse. Mit Schatten, Laub, Tieren und langsamem Wachstum | groß |
+| **I12** | **Permakultur:** Hügelbeet (wärmt und düngt anfangs, sackt zusammen, braucht mehr Wasser), Kräuterspirale, Keyhole-Beet, „drei Schwestern“ aus Mais, Bohne und Kürbis, Jauchen, Totholz und Benjeshecke, Zonen | groß |
+| **I13** | **Samen, Jungpflanze oder veredelt kaufen:** Preis an Arbeit, Risiko und Robustheit unterscheiden sich | mittel |
+
+## Später oder nur bei Bedarf
+Von David am 23.12. so eingeordnet, noch ohne Termin.
+
+| Nr. | Idee | Wann |
+|---|---|---|
+| **I8** | **Wurmhumus** als eigener, stärkerer Dünger | später |
 | **I15** | **Mehr Haustiere** (Kaninchen, Nashornkäfer im Terrarium), Rassen, Pflegeaufgaben | später |
-| **I16** | **Schädlinge je Region** statt überall dieselben Rollen | mit den neuen Regionen |
 | **I17** | **Wind:** Tramontana in Ligurien kühlt und trocknet | später |
 | **I18** | **Ausgeizen in Nahansicht** auch für Gurke, Paprika, Kürbis | später |
-| **I19** | **Phosphor und Kalium**, Blütenendfäule bei Trockenheit | weglassen, macht das Modell schwerer, aber kaum schöner |
 | **I20** | **Eigener Malstil je Region**, etwa Holzschnitt in Japan, Aquarell in Ligurien | erst nach der neuen Palette |
 | **I21** | **Regionswechsel ohne Neuladen** der Seite | später |
 | **I22** | **Leistung am Handy:** Pflanzen früher vereinfachen, Tafeln nur in einer Auflösung | nur bei Rucklern |
-| **I23** | **Übersetzung beim Tipp auf die Sprechblase** | widerspricht E7 (bewusst ohne Übersetzung), nur auf Davids Wunsch |
-| **I24** | **Süddeutschland auf Monatswerte** umstellen wie die anderen Regionen | weglassen, ändert alle Erträge ohne sichtbaren Gewinn |
 | **I25** | **Weitere Regionen:** Alpenraum, Brasilien, Kanada, Costa Rica, Andenraum, Wüstenrand | nach Etappe 10; Norddeutschland entfällt (E4) |
+
+**Verworfen:** Phosphor und Kalium (I19), Übersetzung der Sprechblasen (I23, widerspricht E7), Süddeutschland auf Monatswerte (I24).
 
 ## Neue Regionen
 
@@ -105,7 +101,7 @@ Grundlage sind die Dossiers in [`regionen/`](regionen/README.md) und das [Regelw
 - **Tropen und Südhalbkugel:** Der Jahreszeiten-Kalender (`47-jahreszeiten.js`) kennt nur Winter und Sommer. Er braucht Beginn und Ende der Regenzeit und darf nicht voraussetzen, dass der 1. Januar im Winter liegt.
 
 ### Was jede Region mitbringt
-Klima, Kulturen, Hütte, Wasser, Pause, Klang, Kleidung, Rezepte, Ziele, Haustiere und Besuchstiere mit Namen, Nutztiere, Startgarten und Sprechblasen in der Landessprache. Jede Region wird einzeln veröffentlicht.
+Klima, Kulturen, Hütte, Wasser, Pause, Klang, Kleidung, Rezepte, Ziele, Haustiere und Besuchstiere mit Namen, Nutztiere, Startgarten und Sprechblasen in der Landessprache. Jede Region wird einzeln veröffentlicht. Dazu kommen ihre **beliebtesten Pflanzen** (I14, Ziel insgesamt etwa 100; die drei vorhandenen Regionen in Teilen nachziehen) und **eigene Schädlinge** statt überall derselben Rollen (I16).
 
 ## Entscheidungen
 
@@ -138,6 +134,7 @@ Klima, Kulturen, Hütte, Wasser, Pause, Klang, Kleidung, Rezepte, Ziele, Haustie
 | **E25** | Runde 2 (22.12.) | In Etappe F eingearbeitet, keine eigene Etappe: Fehler als **F0b** vor F1, der Rest bei den Wellen, die dieselben Stellen ohnehin umbauen. |
 | **E26** | Beim Zuschauen (23.12.) | **Volle Autonomie:** Die Figur darf alles umstellen, auch was David selbst gebaut hat. Gefällt oder abgerissen wird nicht, jedes Vorhaben lässt sich zurücknehmen. |
 | **E27** | Aufräumen (23.12.) | Bestandsliste ganz freigegeben. Alte Ideen kommen nur auf Davids Auswahl in den Plan. |
+| **E28** | Alte Ideen (23.12.) | Wie empfohlen eingeplant: I6 und I7 in Etappe U, I1–I5 als Etappe V vor Island, I9–I13 als Etappe W nach Island, I14 und I16 mit jeder Region. I19, I23 und I24 verworfen. |
 
 ## Was fertig ist
 
