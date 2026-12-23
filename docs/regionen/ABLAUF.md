@@ -41,21 +41,33 @@ Nach jeder Phase ein Commit auf dem Arbeitszweig und eine Zeile „Stand“ im S
 ## Phase 2: Steckbrief und Fragerunde
 Der **Steckbrief** steht als erster Abschnitt im Dossier. Er enthält: Idee in zwei Sätzen · Ort, Zeit, Standorte · Grundriss des Startgartens mit Maßen · was es hier **nicht** gibt und was an seine Stelle tritt · die eigene Mechanik mit Regeln und Folgen · Pflanzen, Bäume, Tiere (neu/vorhanden) · Pause, Klang, Farben · Entscheidungen · Stand.
 
-**Eine Fragerunde, höchstens acht Fragen**, jede mit Empfehlung und kurzer Folge, damit David mit „wie empfohlen“ antworten kann. Vorher prüfen, was schon entschieden ist (Roadmap E1 ff., Steckbrief, Dossier). Fragen lohnt nur, was das Ergebnis deutlich ändert und sich nicht nachschlagen lässt:
+**Eine Fragerunde, ganz am Anfang, so viele Fragen wie nützlich.** David beantwortet lieber zwanzig gute Fragen vorher als eine mitten im Bau. Damit später keine offen bleibt, den Entwurf vorher einmal ganz durchdenken: jedes Feld des Schemas, jeden Katalog und jeden Punkt der Selbstabnahme.
 
-1. **Stimmung und Vorbild:** Woran soll man denken (Film, Buch, Ort, eigene Erinnerung)?
-2. **Eigene Mechanik:** Welche ist die Hauptsache, und wie viel Mühe darf sie machen?
-3. **Grundriss:** zwei oder drei Skizzen zur Wahl: Haus, Wasser, Gelände, Beete, Blickrichtung.
-4. **Was fehlt hier:** Rasen, Strom, Wasserhahn, Schuppen, Obstbäume, Nutztiere?
-5. **Figur und Haustiere:** Kleidung zur Auswahl, welches Tier wartet beim ersten Besuch?
-6. **Heikles:** Religion, Kolonialzeit, Armut, Speisegebote. Was wird gezeigt, was bewusst nicht?
-7. **Farben:** Reicht der Farbtopf, oder braucht die Region ein bis zwei neue Töne? (Die Palette verantwortet David.)
-8. **Größte offene Tatsache** aus Phase 1, falls eine den Entwurf umwirft.
+- **Nützlich** ist eine Frage, wenn die Antwort das Ergebnis sichtbar ändert und sich weder nachschlagen lässt noch schon entschieden ist (Roadmap E1 ff., Steckbrief, Dossier).
+- **Jede Frage** nennt zwei bis vier Möglichkeiten, eine Empfehlung und kurz die Folge. „Wie empfohlen“ genügt als Antwort, auch für einen ganzen Block.
+- **Nach Themen geordnet,** das Wichtigste zuerst. Was man sehen muss, etwa Grundriss, Haus oder Farben, bekommt eine Skizze.
+- **Alles auf einmal.** Nur wenn eine Antwort den Entwurf umwirft, folgt sofort eine zweite kurze Runde, noch vor dem Bau.
 
-Danach keine Rückfragen mehr.
+| Thema | Woran zu denken ist |
+|---|---|
+| **Stimmung** | Vorbild (Film, Buch, Ort, eigene Erinnerung), Gefühl beim ersten Blick, was auf keinen Fall vorkommen soll |
+| **Eigene Mechanik** | Was ist die Hauptsache, wie viel Mühe macht sie, was passiert bei Fehlern, was kommt als Zweites dazu? |
+| **Ort und Grundriss** | Standort, zwei oder drei Skizzen: Haus, Wasser, Gelände, Beete, Blickrichtung, wohin der Garten wächst |
+| **Bauten** | Form von Haus und Hütte, Einfassung, Speicher, Kompost, Sitzplatz; was ist zu groß, zu dunkel, zu sehr Postkarte? |
+| **Was fehlt hier** | Rasen, Strom, Wasserhahn, Schuppen, Obstbäume, Nutztiere, und was tritt an ihre Stelle? |
+| **Pflanzen** | Lieblingspflanzen, die nicht fehlen dürfen; Auswahl, wenn mehr passt, als Platz ist |
+| **Tiere** | Welches Haustier wartet beim ersten Besuch, welche Gäste und Störenfriede, welche Nutztiere? |
+| **Figur und Pause** | Kleidung zur Auswahl, Essen und Trinken, typische Handbewegungen |
+| **Sprache und Klang** | Dialekt oder Hochsprache, Ton der Sprüche, Musikrichtung, Geräusche |
+| **Küche und Jahr** | Rezepte, Haltbarmachen, Feste und Höhepunkte im Jahr |
+| **Farben** | Leitfarben aus dem Farbtopf; braucht es neue Töne? (Die Palette verantwortet David.) |
+| **Heikles** | Religion, Kolonialzeit, Armut, Speisegebote: Was wird gezeigt, was bewusst nicht? |
+| **Offene Tatsachen** | Widersprüche und Lücken aus Phase 1, die sich nicht klären ließen |
+
+Die Antworten kommen in den Steckbrief. Danach wird ohne Rückfragen gebaut.
 
 ### Selbst entscheiden, eintragen, weitermachen
-Alles andere: Arten, Sorten, Namen, Rezepte, Sprüche, Zahlen, Formen, Reihenfolge. Im Zweifel gilt: was zur Zeit und Gegend passt, dann was mehr zu tun gibt, dann was einfacher ist. Jede Wahl mit Folgen kommt als Zeile unter „Entscheidungen“ in den Steckbrief.
+Alles, was in der Fragerunde nicht vorkam oder erst beim Bauen auftaucht: einzelne Arten und Sorten, Namen, Wortlaut der Sprüche, Zahlen, Details der Formen, Reihenfolge. Im Zweifel gilt: was zur Zeit und Gegend passt, dann was mehr zu tun gibt, dann was einfacher ist. Jede Wahl mit Folgen kommt als Zeile unter „Entscheidungen“ in den Steckbrief.
 
 ### Nur dann anhalten
 - Eine Antwort Davids lässt sich nicht umsetzen oder widerspricht einer Entscheidung.
