@@ -1,14 +1,24 @@
 {
  "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
- "version": "0.55",
+ "version": "0.56",
  "datum": "2026-12-23",
  "neu": [
-  "Sterne auf den Samentüten sind erklärt. Warnungen und Rezepttipps haben eigene Zeichen und sehen nicht mehr gleich aus.",
-  "„Was danach?“ heißt jetzt „Nächste Kultur planen“, die gesammelten Samen heißen „Samensammlung“, und Fachwörter in den Zielen werden gleich erklärt.",
-  "Tippe auf den Namen deines Gartens oder den Ort: Dort benennst du ihn um und kommst zur Weltkarte.",
-  "Der Knopf für mehr Einzelheiten zeigt ein „i“ statt einer Lupe."
+  "Der Rundgang überlässt dir in „Gärtnern“ das Ernten und Säen, dafür mäht er die hohe Wiese gleich mit.",
+  "Vorspulen sagt zuerst, warum es anhält. Erreichte Ziele kommen danach, Überholtes gar nicht mehr.",
+  "Der Jahresrückblick führt mit einem Knopf weiter ins neue Jahr.",
+  "Am Handy ist mehr vom Garten zu sehen: schmalere Leiste, Knöpfe in einer Reihe, die erste Aufgabe steht ganz da, und unter „Zeit“ siehst du, was ansteht."
  ],
  "frueher": [
+  {
+   "version": "0.55",
+   "datum": "2026-12-23",
+   "neu": [
+    "Sterne auf den Samentüten sind erklärt. Warnungen und Rezepttipps haben eigene Zeichen und sehen nicht mehr gleich aus.",
+    "„Was danach?“ heißt jetzt „Nächste Kultur planen“, die gesammelten Samen heißen „Samensammlung“, und Fachwörter in den Zielen werden gleich erklärt.",
+    "Tippe auf den Namen deines Gartens oder den Ort: Dort benennst du ihn um und kommst zur Weltkarte.",
+    "Der Knopf für mehr Einzelheiten zeigt ein „i“ statt einer Lupe."
+   ]
+  },
   {
    "version": "0.54",
    "datum": "2026-12-23",

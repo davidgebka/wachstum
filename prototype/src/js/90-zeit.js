@@ -122,7 +122,7 @@ const layoutBars = () => {
   $('#brushBar').style.bottom = $('#sunBar').style.bottom = $('#legBar').style.bottom = (onStage ? strip.offsetHeight + 24 : mq.matches ? 30 : 24) + 'px';
   const chipsBot = !isCozy() && window.innerWidth <= 600;
   // Der Text oben schwebt nur über dem Garten: fester Rand statt gemessener Texthöhe, sonst rutscht der Garten mit Wetter und Datum
-  vp.t = mq.matches ? (document.body.classList.contains('guiding') ? 176 : 124) : 96; vp.b = onStage ? strip.offsetHeight + 12 : chipsBot ? 74 : mq.matches ? 18 : 0;
+  vp.t = mq.matches ? (document.body.classList.contains('guiding') ? 134 : 124) : 96; vp.b = onStage ? strip.offsetHeight + 12 : chipsBot ? 74 : mq.matches ? 18 : 0;
   applyCam();
 };
 const kopfEl = document.querySelector('.asHead');

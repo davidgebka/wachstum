@@ -63,7 +63,7 @@ const MODEL_ACTS = ['weed', 'braun', 'kwasser', 'comp', 'water', 'leaf', 'slug',
 // Knopf der Aufgabenkarte: das Verb des Handgriffs (C1)
 const TVERB = { cut: 'Schneiden', thin: 'Ausdünnen', waterT: 'Gießen', fleeceT: 'Auflegen', netT: 'Auflegen', band: 'Anlegen', fall: 'Aufsammeln', rake: 'Rechen', mumien: 'Abnehmen', monilia: 'Schneiden', graft: 'Veredeln', reiser: 'Holen', hotel: 'Aufhängen', nest: 'Aufhängen', disc: 'Freihalten', mulchT: 'Mulchen', stuetz: 'Stützen', sturmobst: 'Aufsammeln' };
 const AVERB = { comp: 'Düngen', water: 'Gießen', leaf: 'Abzupfen', slug: 'Sammeln', weed: 'Jäten', braun: 'Untermischen', kwasser: 'Gießen', fleece: 'Auflegen', tie: 'Anbinden', spray: 'Abspritzen', turn: 'Umsetzen', poop: 'Wegräumen', cover: 'Abdecken', rute: 'Schneiden', hauf: 'Lüften', hzu: 'Zumachen', empty: 'Leeren', mend: 'Flicken', cut: 'Ausgeizen', pile: 'Anlegen', nest: 'Aufhängen', feed: 'Nachfüllen', feeder: 'Aufhängen', zaun: 'Bauen', follow: 'Säen', harvest: 'Ernten' };
-const czVerb = (t, o) => (o.act ? AVERB[o.act] || 'Erledigen' : o.gut ? 'Verstanden' : /säen/.test(t.t || '') ? 'Säen' : /pflanzen/.test(t.t || '') ? 'Pflanzen' : /stecken|legen/.test(t.t || '') ? 'Stecken' : 'Verstanden');
+const czVerb = (t, o) => (o.act ? AVERB[o.act] || 'Erledigen' : o.gut ? 'Verstanden' : /säen/.test(t.t || '') ? 'Säen' : /pflanzen/.test(t.t || '') ? 'Pflanzen' : /unterlegen/.test(t.t || '') ? 'Unterlegen' : /stecken|legen/.test(t.t || '') ? 'Stecken' : 'Verstanden');
 const czTaskOf = (t) => {
   const o = Object.assign({}, t), bn = t.b >= 0 && BEDS[t.b] ? beetN(BEDS[t.b]) : '';
   if (treeTask(t)) return Object.assign(o, { line: czTreeLine(t), icon: TMOODK[t.act.split(':')[1]] || 'ok', btn: TVERB[t.act.split(':')[1]] || 'Pflegen', sig: 'T|' + t.tr + '|' + t.act, w: 3 });
@@ -76,7 +76,7 @@ const czTaskOf = (t) => {
   if (/^Kompost: /.test(t.t)) o.line = { turn: 'Kompost ist nass und fault: umsetzen', braun: 'Kompost riecht: Braunes untermischen', kwasser: 'Kompost ist zu trocken: gießen' }[o.act];
   if (!o.line) o.line = o.act === 'turn' ? 'Komposthaufen umsetzen' : CZT[o.act] ? bn + (CZTV[o.act] ? ' ' : ': ') + CZT[o.act] : o.act === 'follow' ? bn + ': Platz frei, etwas Neues säen' : o.act === 'pile' ? 'Laubhaufen für den Igel anlegen' : o.act === 'nest' ? 'Nistkasten für Meisen aufhängen' : (bn ? bn + ': ' : t.pre ? 'Fensterbank: ' : '') + t.t.replace(/: .*$/, '');
   o.icon = { comp: 'hungry', water: 'dry', leaf: 'sick', slug: 'hurt', weed: 'weeds', fleece: 'cold', tie: 'cold', spray: 'aphid', poop: 'heal', cover: 'cold', rute: 'heal', hauf: 'dry', hzu: 'cold', empty: 'cold', mend: 'heal' }[o.act] || (o.act === 'follow' || t.pre || /säen|pflanzen|legen|stecken/.test(t.t) ? 'young' : 'ok');
-  o.gut = !o.act && !!t.n; o.btn = czVerb(t, o); // gut: nur ein Hinweis, der Rundgang lässt ihn aus
+  o.gut = !o.act && !!t.n; o.btn = czVerb(t, o); o.saat = !o.act && /^(Säen|Pflanzen|Stecken)$/.test(o.btn); // saat: Säen und Pflanzen nach Plan · gut: nur ein Hinweis, der Rundgang lässt ihn aus
   o.sig = (t.b >= 0 ? t.b : '-') + '|' + (o.act || t.t.slice(0, 40));
   o.w = (t.act && t.n ? 4 : 0) + (t.n ? 2 : 0) + (o.act ? 1 : 0);
   return o;
@@ -136,10 +136,11 @@ const czGarden = (d) => {
   }
   // Tab „Heute“ (Standard)
   const ts = czTasks(d);
-  h += '<h3>Aufgaben heute</h3>';
-  const rg = rgList(d).length;
-  h = h.replace('<h3>Aufgaben heute</h3>', vorhKarte() + '<h3>Aufgaben heute</h3>');
+  h += '<div class="czKopf"><h3>Aufgaben heute</h3>';
+  const rg = rgList(d).length + (rgMaeht() ? 1 : 0);
+  h = h.replace('<div class="czKopf">', vorhKarte() + '<div class="czKopf">');
   if (rg >= 2) h += '<button class="czRund" data-act="czRund">' + rgIcon + '<span>Rundgang<small>' + rg + ' Handgriffe auf einmal</small></span></button>';
+  h += '</div>';
   let gl = st.lupe; // höchstens eine neue Erklärung auf einmal
   h += ts.length ? '<div class="czCards">' + ts.map((t) => { const why = st.lupe ? '' : czWhy(t), drin = t.line.toLowerCase().includes(t.btn.toLowerCase().replace(/n$/, '')), gn = gl ? '' : glossNew(t.line + ' ' + (t.t || '')); if (gn) gl = true;
     return '<div class="czCard"><span class="czIco">' + moodSVG(t.icon, 34) + '</span><p>' + esc(t.line) + (st.lupe && t.t ? '<small>' + esc(t.t) + '</small>' : '') + gn + '</p>'
@@ -148,9 +149,9 @@ const czGarden = (d) => {
   h += winterCard(d);
   h += (tutS() && tutS().k === 'wuenschen' ? '' : wishCard(d)) + saatKarte(d) + mowCard() + wishLine();
   if (d >= seas('jahrAbschlussCozyVon')) h += '<div class="czCard year"><span class="czIco">' + basketSVG(UIC.akzent) + '</span><p>Das Gartenjahr geht zu Ende.<small>Bilanz ziehen und ins neue Jahr starten</small></p><button class="czGo" data-act="czYear">Jahr abschließen</button></div>';
-  if (tutS() && tutS().k === 'wuenschen') h = h.replace('<h3>Aufgaben heute</h3>', wishCard(d) + '<h3>Aufgaben heute</h3>');
+  if (tutS() && tutS().k === 'wuenschen') h = h.replace('<div class="czKopf">', wishCard(d) + '<div class="czKopf">');
   // Tutorial, Säen und Gießen: die Beete stehen oben, nicht unter den Aufgabenkarten
-  if (tutS() && (tutS().k === 'saeen' || tutS().k === 'giessen')) h = h.replace('<h3>Aufgaben heute</h3>', bedsH + '<h3>Aufgaben heute</h3>');
+  if (tutS() && (tutS().k === 'saeen' || tutS().k === 'giessen')) h = h.replace('<div class="czKopf">', bedsH + '<div class="czKopf">');
   h += czQuests() + nutzQuests();
   return h;
 };
@@ -319,9 +320,9 @@ const harvLast = (t, d) => { if (t.tr) { const r = TSIM[t.tr]; return !r || !r.g
 // Schnecken, kranke Blätter, Läuse: dringend beim ersten Mal; kommt dieselbe Plage im selben Beet binnen zwei Wochen wieder, wartet sie auf die Kleinigkeiten-Runde
 const czRepeat = (t) => { const b = BEDS[t.b], d = Math.floor(st.day); return !!b && ['slug', 'leaf', 'spray'].includes(t.act) && ACTS.some((e) => e.t === t.act && e.b === b.id && (e.y || Y0) === st.year && d - e.d > 0 && d - e.d <= 14); };
 const czUrgent = (t) => (t.act === 'harvest' || t.act === 'harvestT' ? harvFirst(t) || harvLast(t, Math.floor(st.day)) : (URGENT.includes(t.act) && !czRepeat(t)) || (treeTask(t) && /^T:(fleeceT|waterT)/.test(t.act)));
-const czSkipStart = (week) => { const d = Math.floor(st.day); czSkip = { seen: czSigs(d), from: d, y: st.year, pend: null, until: week ? d + 7 : 0, sp0: czSkip ? czSkip.sp0 : st.speed }; setSpeed(6); };
+const czSkipStart = (week) => { toastFrisch(); const d = Math.floor(st.day); czSkip = { seen: czSigs(d), from: d, y: st.year, pend: null, until: week ? d + 7 : 0, sp0: czSkip ? czSkip.sp0 : st.speed }; setSpeed(6); };
 // nach dem Vorspulen weiter im Tempo von vorher (war es Pause, bleibt es Pause)
-const czSkipStop = (t) => { const m = czSkip && czSkip.mom, s0 = czSkip ? czSkip.sp0 : 0; czSkip = null; setSpeed(s0 > 0 && s0 < 6 ? s0 : 0); if (t) toast(t); momTell(m); };
+const czSkipStop = (t) => { const m = czSkip && czSkip.mom, s0 = czSkip ? czSkip.sp0 : 0; czSkip = null; setSpeed(s0 > 0 && s0 < 6 ? s0 : 0); toastFrisch(); if (t) toast(t, null, null, 5000, true); momTell(m); }; // der Grund steht vorn, Ziele und Neues kommen danach
 // jeden neuen Tag: beim Vorspulen anhalten, wenn etwas Dringendes ansteht; Kleinigkeiten höchstens einmal pro Woche
 const czDay = (d) => { czNewDay(d); czSkipDay(d); };
 const czSkipDay = (d) => {
@@ -337,6 +338,15 @@ const czSkipDay = (d) => {
   if (czSkip.pend != null && d - czSkip.pend >= 7) { const open = ts.filter((t) => !czUrgent(t)); if (open.length) { czSkipStop((open.length > 1 ? 'Ein paar Kleinigkeiten: ' : '') + open[0].line); return; } czSkip.pend = null; }
   if (d - czSkip.from > 75 && st.year === czSkip.y) czSkipStop('Lange war nichts zu tun. Zeit für einen Blick in die Beete.');
 };
+// Handy, Reiter „Zeit“: Die Aufgaben liegen hinter dem anderen Reiter, darum steht hier kurz, was ansteht (X11)
+let zeitBild = '';
+const zeitAnst = () => {
+  const el = $('#zeitAnst'), an = isCozy() && mq.matches && st.sideTab === 'zeit' && SIM; if (!an) { if (!el.hidden) { el.hidden = true; zeitBild = ''; } return; }
+  const k = Math.floor(st.day) + '|' + Object.keys(st.done).length + '|' + ACTS.length + '|' + st.pick.length; if (k === zeitBild) return; zeitBild = k;
+  const ts = czTasks(Math.floor(st.day)); el.hidden = false; el.disabled = !ts.length;
+  el.innerHTML = moodSVG(ts.length ? ts[0].icon : 'ok', 26) + '<span>' + (ts.length ? esc(ts[0].line) + (ts.length > 1 ? '<small>und ' + (ts.length - 1) + (ts.length === 2 ? ' weitere Aufgabe' : ' weitere Aufgaben') + '</small>' : '') : 'Gerade ist nichts zu tun.') + '</span>' + (ts.length ? '<b>Ansehen</b>' : '');
+};
+$('#zeitAnst').onclick = () => tab('heute');
 // ---------- Jahreszeiten-Streifen ----------
 const czTimeEl = $('#czTime'), czX = (d) => 6 + (d - 1) / 365 * 288;
 // Streifen nach den Jahreszeiten des Standorts; wird neu gezeichnet, wenn der Standort wechselt

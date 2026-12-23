@@ -1,6 +1,6 @@
 # Roadmap
 
-**Stand: 23. Dezember 2026, `v0.55`.** Spielbar sind Süddeutschland, Ligurien und Japan (Tōhoku). Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
+**Stand: 23. Dezember 2026, `v0.56`.** Spielbar sind Süddeutschland, Ligurien und Japan (Tōhoku). Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
 
 ## Reihenfolge
 
@@ -56,8 +56,8 @@ Vier Pakete, in dieser Reihenfolge, jedes einzeln veröffentlicht.
 | | **Paket 3: Verstehen und finden** | | |
 | **X9** | ✅ (`v0.55`) **Zeichen und Wörter:** Sterne auf der Tüte erklären, Warnung und Rezepttipp verschieden zeigen, „Was danach?“, „Samentüte“ (Säen und Sammeln) und „Prognose“ klarer benennen, das „?“ auch bei Fachwörtern in den Zielen. Die Lupe bekommt ein Zeichen, das nicht nach Suche aussieht. Antippen von Ort und Gartenname führt dahin, wo man sie erwartet, auch zum Umbenennen | Neun Dinge gesucht, sechs lagen woanders | mittel |
 | | **Paket 4: Das Jahr und das Handy** | | |
-| **X10** | **Ein Jahr ohne Lücken:** Vorspulen meldet nichts Veraltetes, Reifes geht nicht hinter „Ziel erreicht“ unter. Der Rundgang mäht mit. Der Jahresrückblick hat „Weiter ins neue Jahr“ als Hauptknopf, der Beettausch steht daneben | „Äpfel sind reif“ am 12. Januar; „Die Wiese ist hoch“ blieb von Juni bis Februar stehen | mittel |
-| **X11** | **Mehr Garten am Handy:** Leiste, Tutorialkasten und runde Knöpfe nehmen weniger Platz, die erste Aufgabe ist ganz zu sehen, im Reiter „Zeit“ auch, was gerade ansteht | Vom Garten blieb ein schmaler Streifen | groß |
+| **X10** | ✅ (`v0.56`) **Ein Jahr ohne Lücken:** Vorspulen meldet nichts Veraltetes, Reifes geht nicht hinter „Ziel erreicht“ unter. Der Rundgang mäht mit. Der Jahresrückblick hat „Weiter ins neue Jahr“ als Hauptknopf, der Beettausch steht daneben | „Äpfel sind reif“ am 12. Januar; „Die Wiese ist hoch“ blieb von Juni bis Februar stehen | mittel |
+| **X11** | ✅ (`v0.56`) **Mehr Garten am Handy:** Leiste, Tutorialkasten und runde Knöpfe nehmen weniger Platz, die erste Aufgabe ist ganz zu sehen, im Reiter „Zeit“ auch, was gerade ansteht | Vom Garten blieb ein schmaler Streifen | groß |
 
 **Zum Schluss:** Zwei oder drei Menschen, die das Spiel nicht kennen, spielen zehn Minuten, David schaut still zu. Die Prüfung oben hat Claude gespielt, das ersetzt echte Neulinge nicht. Was dabei auffällt, kommt vor Island dran.
 

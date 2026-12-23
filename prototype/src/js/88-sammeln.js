@@ -65,6 +65,8 @@ const toast = (t, fn, label, ms, vorn) => { // vorn: sofort zeigen (Antwort auf 
   toastLage(); setTimeout(toastLage, 380); // noch einmal, wenn das Handy-Blatt fertig gefahren ist
   el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(toastEnd, ms || (fn ? 6000 : toastQ.length ? 2200 : 3600)); // wartet mehr, geht es schneller
 };
+// Was sich beim Vorspulen angestaut hat, ist überholt: nur Erreichtes und Gesammeltes wird noch gezeigt
+const toastFrisch = () => { for (let i = toastQ.length - 1; i >= 0; i--) if (!/^(Ziel erreicht|Neu in|Neu im|Neues Rezept)/.test(toastQ[i])) toastQ.splice(i, 1); };
 const toastNext = () => { const t = toastQ.shift(); if (t) toast(t); };
 // Ziele (regional offen überschreibbar über REG.goals, E18)
 const GOALS = (typeof REG !== 'undefined' && Array.isArray(REG.goals) && REG.goals.length) ? REG.goals : [
@@ -207,8 +209,9 @@ const czYearDlg = (y) => {
   if (gs.length) h += '<h3>Erreicht</h3><ul class="czQ done">' + gs.map(([id, t, ds]) => '<li><i></i><div><b>' + t + '</b><span>' + ds + (Object.values(HATGOAL).includes(id) ? ' · neuer Hut' : '') + '</span></div></li>').join('') + '</ul>';
   h += '<h3>Fürs neue Jahr</h3>';
   if (!conf.length) { h += '<div class="note">Alle Pflanzen stehen gut: Jede kommt auf einen Platz, an dem ihre Familie lange genug Pause hatte.</div>'; goal('folgefrei'); }
-  else h += '<div class="note">Ein paar Pflanzen möchten umziehen, weil ihre Familie letztes Jahr schon dort stand: ' + conf.map(([b, f]) => beetQ(b.id) + ' (' + f.join(', ') + ')').join('; ') + '.</div>' + (sp ? '<div class="btnrow"><button class="btn" data-swap="' + sp[0].id + '|' + sp[1].id + '">' + beetN(sp[0]) + ' und ' + beetN(sp[1]) + ' tauschen</button></div>' : '<div class="note">Im Beet über „Säen und pflanzen“ kannst du einzelne Felder neu belegen.</div>');
-  modal(h, (el) => { el.querySelectorAll('[data-swap]').forEach((bt) => { bt.onclick = () => { const [a, b] = bt.dataset.swap.split('|'); swapBeds(a, b); }; }); });
+  else h += '<div class="note">Ein paar Pflanzen möchten umziehen, weil ihre Familie letztes Jahr schon dort stand: ' + conf.map(([b, f]) => beetQ(b.id) + ' (' + f.join(', ') + ')').join('; ') + '.</div>' + (sp ? '<div class="btnrow"><button class="btn ghost" data-swap="' + sp[0].id + '|' + sp[1].id + '">' + beetN(sp[0]) + ' und ' + beetN(sp[1]) + ' tauschen</button></div>' : '<div class="note">Im Beet über „Säen und pflanzen“ kannst du einzelne Felder neu belegen.</div>');
+  h += '<div class="btnrow jahrW"><button class="btn" data-weiter>Weiter ins neue Jahr</button></div>';
+  modal(h, (el) => { el.querySelector('[data-weiter]').onclick = () => dlg.close(); el.querySelectorAll('[data-swap]').forEach((bt) => { bt.onclick = () => { const [a, b] = bt.dataset.swap.split('|'); swapBeds(a, b); }; }); });
 };
 const nutzJahrText = (r) => Object.keys(r.nutz || {}).filter((id) => NWARE[id]).map((id) => esc(NWARE[id].z(+r.nutz[id] || 0))).join(', ');
 const showYear = (y) => {

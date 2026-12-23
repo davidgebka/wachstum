@@ -478,7 +478,7 @@ body.watch #czTools,body.watch #czKorb,body.watch #czVogel,body.watch #pausePill
  body.cozy .top{right:160px}
  body.cozy #czTools,body.cozy #czKorb{bottom:30px}body.cozy #czVogel{bottom:84px}#czTools button{width:48px;height:48px}#czTools button svg{width:30px;height:30px}body.cozy #czKorb{height:46px}
  #coach{max-width:none;width:calc(100vw - 32px);display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:center;padding:7px 10px;border-radius:var(--e-karte)}#coach span{grid-column:1;font-size:var(--s-klein)}#coach b{grid-column:1;font-size:var(--s-text);margin:0}#coach p{grid-column:1/3;font-size:var(--s-klein);margin:3px 0 0}#coach .coachB{grid-column:2;grid-row:1/3;flex-flow:row-reverse nowrap;gap:2px}#coachX i:not(:last-child){display:none}#coachX i+i{display:inline}#coach button{height:30px;padding:0 10px;font-size:var(--s-klein)}
- body.guiding .top{right:16px;top:64px;z-index:6}body.cozy.guiding .top{right:62px}body.cozy.guiding #coach{width:calc(100vw - 78px)}body.guiding:not(.gwetter) #dateLine,body.guiding #title{display:none}
+ body.guiding .top{right:16px;top:64px;z-index:6}body.cozy.guiding .top{right:16px;top:10px}body.cozy.guiding #czNav,body.guiding :is(#schnell,#czTools) .gesperrt{display:none}body.guiding:not(.gwetter) #dateLine,body.guiding #title{display:none}
  aside[data-tab=plant] #secTime,aside[data-tab=time] #secPlant{display:none}
  #secTime{border-top:0;overflow:auto;flex:1;min-height:0}
  #secTime>*{flex-shrink:0}
@@ -669,6 +669,15 @@ body.watch #czNav2{right:calc(var(--pw) + 12px)}
  #objMenu .omHead,#objMenu p,#objMenu .omSec,#objMenu .need{grid-column:1/-1}#objMenu .omHead{padding:12px 0 2px}#objMenu .omHead b{font-size:var(--s-titel)}#objMenu p{font-size:var(--s-text)}#objMenu .omX{width:44px;height:44px;border-radius:var(--e-rund)}#objMenu .omB{border-radius:var(--e-rund);line-height:1.2}
  body.menue #schnell,body.menue #zentr,body.menue #bubble,body.menue #czTools,body.menue #pausePill,body.platzwahl #zentr{display:none!important}
  #zentr{left:auto;right:12px;bottom:14px;transform:none;width:54px;height:54px;border-radius:var(--e-rund);padding:0;justify-content:center;font-size:0;gap:0}#zentr svg{width:24px;height:24px}
+ /* X11: mehr Garten. Griff und Reiter rücken zusammen, Knöpfe in einer Reihe, Rundgang neben der Überschrift, die erste Aufgabe ist ganz zu sehen */
+ #sheetTog{margin-bottom:-18px}#sheetTog .grip{margin-top:-18px}.sideTabs{position:relative;z-index:1}body.sheetMin #sheetTog{margin-bottom:0}body.sheetMin #sheetTog .grip{margin-top:0}
+ body.cozy:not(.imBeet) aside{height:calc(42vh - 58px)}
+ #czTools button,#schnell button{width:44px;height:44px}#czTools button svg,#schnell svg{width:27px;height:27px}body.cozy #schnell{bottom:28px;gap:6px}body.cozy #czTools{bottom:28px;gap:6px}body.cozy:not(.imBeet) #czTools{left:112px}
+ body.cozy #pausePill{left:auto;right:12px;bottom:28px;transform:none}#zentr{bottom:84px}
+ .czKopf{display:flex;align-items:center;justify-content:space-between;gap:8px}.czKopf .czRund{width:auto;margin:0;padding:4px 14px 4px 8px;min-height:44px}.czKopf .czRund small{display:none}
+ body:not(.sheetFull) .czCard .czNew{display:none}
+ .czBed.kennZeig{order:-1}
+ #zeitAnst{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin:8px 0;padding:6px 12px;border:1.5px solid var(--line);border-radius:var(--e-karte);background:var(--soft);color:var(--ink);font:inherit;font-size:var(--s-text);font-weight:600;text-align:left}#zeitAnst span{flex:1}#zeitAnst small{display:block;font-size:var(--s-klein);color:var(--mute)}#zeitAnst[hidden]{display:none}
  .czTreeAdd{min-height:44px}
  .dekoCard{flex-wrap:wrap;row-gap:8px}.dekoCard>div{flex:1 1 55%}.dekoCard>.btn{margin-left:auto}
 }
@@ -791,6 +800,7 @@ input[type=range]{accent-color:var(--ok)}
 <div class="sideTabs" role="tablist" aria-label="Bereiche"><button role="tab" id="tHeute" data-st="heute" aria-selected="true">Heute</button><button role="tab" id="tGarten" data-st="garten" aria-selected="false">Garten</button><button role="tab" id="tBuecher" data-st="buecher" aria-selected="false">Bücher<span class="tabN" id="tBuecherN"></span></button><button role="tab" id="tTime" data-st="zeit" aria-selected="false">Zeit</button></div>
 <section class="sec" id="secPlant"></section>
 <section class="sec" id="secTime">
+<button id="zeitAnst" hidden></button>
 <div id="czTime"></div>
 <button id="wheelTog" aria-expanded="true" aria-controls="wheel" aria-label="Jahresrad einklappen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
 <div class="wheelRow">

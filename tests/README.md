@@ -25,7 +25,7 @@ Vor einem neuen Test: Prüft schon einer dasselbe Gebiet? Dann dort ergänzen.
 | Regionen und Startgärten | `f1` (Schema, Schalter), `f2` (Maßstab), `f3` (Palette, Kontrast), `f5` (Terrassen, Bach, Veranda, alter Garten) |
 | Figur und Tiere im Bild | `puppe-katalog`, `f4` (Gesten, Kataloge, Lichterkette), `f0b`, `runde10`, `runde10b` (Kleidung, Vogelbuch, winterfest), `runde13` (Werkzeuge, Leiter), `etappe1` |
 | Garten und Bauten | `runde11` (zweite Tonne), `runde12` (Säen, Katzen, Hund, Netze), `runde14` (Teich, Hecke, Baukasten, Strom), `runde16` |
-| Bedienung | `garten` (Beet, Planen, Speichern), `cozy`, `spass`, `runde9`, `etappe2` (Stufen, Tutorial), `etappe2b` (Wege, Wörter, Dialoge), `darstellung`, `treffer` (Antippen), `f7` (Gartenbuch, Meldungen), `f0`, `etappe4` (Weltkarte, Deko), `runde15` (Info) |
+| Bedienung | `garten` (Beet, Planen, Speichern), `cozy`, `spass`, `runde9`, `etappe2` (Stufen, Tutorial), `etappe-x` (erste Stunde: Anfang und Schluss, einmalige Hinweise, Ziele, Rundgang), `etappe2b` (Wege, Wörter, Dialoge), `darstellung`, `treffer` (Antippen), `f7` (Gartenbuch, Meldungen), `f0`, `etappe4` (Weltkarte, Deko), `runde15` (Info) |
 | Handy | `mobil`, `handy` |
 
 ## Feste Daten

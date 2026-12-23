@@ -1,6 +1,6 @@
 // Etappe X „Erste Stunde“: was ein neuer Spieler in den ersten Minuten sieht. Schrittfolge des Tutorials: etappe2.spec.js, spass.spec.js.
 const { test, expect } = require('@playwright/test');
-const { open, reiter } = require('./helpers');
+const { open, reiter, amZiel } = require('./helpers');
 const { rechner } = require('./rechnen');
 
 test('X8: jedes Ziel jeder Region sagt, wie man es erreicht, und „reif“ heißt nirgends „geerntet“', async () => {
@@ -69,12 +69,42 @@ test('X9: Gartenname und Ort führen zum eigenen Garten, umbenennen gilt sofort,
 
 test('X9: Sterne haben eine Erklärung, Warnung und Rezepttipp tragen verschiedene Zeichen, Fachwörter im Ziel sind erklärt', async ({ page }) => {
   const errors = await open(page, { stufe: 'cozy' });
-  await page.evaluate(() => window.__api.focus(0)); await page.locator('.czCell[aria-label^="frei"], .czCell').first().click();
+  // im Testgarten ist alles belegt: ein Feld im Mai frei machen
+  await page.evaluate(() => window.__api.focus(0)); await page.locator('.czCell').first().click(); await page.click('#secPlant [data-act=czClear]');
   await page.click('#secPlant [data-act=czPick]'); await expect(page.locator('#seedSheet .pkLeg')).toContainText('trägt hier reichlich');
   const all = page.locator('#seedSheet [data-act=czAll]'); if (await all.count()) await all.click();
   const [b, r] = await page.evaluate(() => ['.pkB', '.pkR'].map((q) => { const e = document.querySelector('#seedSheet ' + q); return e && { z: e.querySelector('path').getAttribute('d'), f: getComputedStyle(e).color }; }));
   if (b && r) { expect(b.z).not.toBe(r.z); expect(b.f).not.toBe(r.f); }
   await page.click('#seedSheet .ssX'); await page.evaluate(() => window.__api.tx((o) => o.ACT.collAll()));
   await page.locator('#dlg li[data-ziel=folgefrei] .zielB').click(); await expect(page.locator('#dlg li[data-ziel=folgefrei]')).toContainText('laugt den Boden');
+  expect(errors).toEqual([]);
+});
+
+test('X10: der Rundgang lässt Ernten und Säen übrig und mäht mit; in „Planen“ erledigt er wie bisher alles', async ({ page }) => {
+  const errors = await open(page, { stufe: 'cozy' });
+  await page.evaluate(() => { const st = window.__st; st.chrAuto = 0; st.day = 175; st.speed = 0; });
+  const arten = () => page.evaluate(() => window.__api.rg().map((t) => t.act || (t.saat ? 'saat' : 'sonst')));
+  await expect.poll(async () => (await arten()).length).toBeGreaterThan(1);
+  const g = await arten(); expect(g.filter((a) => /^harvest|saat/.test(a))).toEqual([]);
+  // hohe Wiese: gehört dazu und wird nach den anderen Stationen gemäht
+  await page.evaluate(() => window.__api.tx((o) => { o.MEAD.cut.fill(-400); }));
+  await expect(page.locator('.czCard.mow')).toBeVisible({ timeout: 15000 });
+  await page.click('.czRund'); await expect(page.locator('#toast')).toContainText('wird gemäht');
+  await amZiel(page, () => window.__api.life().mow != null); // erst die anderen Stationen, dann das Gras
+  await page.evaluate(() => window.__api.uiMode('plan'));
+  expect((await arten()).some((a) => /^harvest/.test(a))).toBe(true);
+  expect(errors).toEqual([]);
+});
+
+test('X10: Vorspulen meldet den Grund zuerst und nichts Überholtes, der Jahresrückblick führt weiter', async ({ page }) => {
+  const errors = await open(page, { stufe: 'cozy' });
+  await page.evaluate(() => window.__api.tx((o) => { window.__st.chrAuto = 0; o.toast('Ziel erreicht: Probe'); o.toast('Apfelbaum: Äpfel sind reif'); o.toast('Ziel erreicht: Zweite Probe'); }));
+  await page.evaluate(() => { document.querySelector('.tempo [data-skip]').click(); });
+  await expect.poll(() => page.evaluate(() => window.__st.speed), { timeout: 40000 }).toBe(0);
+  await expect(page.locator('#toast')).not.toContainText('Ziel erreicht'); await expect(page.locator('#toast')).not.toContainText('Äpfel sind reif');
+  await page.evaluate(() => window.__api.tx((o) => { o.neuesJahr(); o.ACT.czYear; }));
+  await page.evaluate(() => { window.__st.day = 360; }); await page.locator('[data-act=czYear]').click();
+  await expect(page.locator('#dlg .btn:not(.ghost)')).toHaveText('Weiter ins neue Jahr');
+  await page.click('#dlg [data-weiter]'); await expect(page.locator('#dlg')).toBeHidden();
   expect(errors).toEqual([]);
 });
