@@ -22,6 +22,7 @@ Vor einem neuen Test: Prüft schon einer dasselbe Gebiet? Dann dort ergänzen.
 | Gebiet | Dateien |
 |---|---|
 | Rechnung | `modell` (Erträge), `regionen` (Klima, Kalender, Vergleichsstand), `obst`, `tiere`, `nutztiere`, `f6` (Unkraut, Kompost, Wasser, Strom, Ranken, Trocknen, Land), `vorhaben`, `modi` und `rechnen` (gleiche Rechnung überall) |
+| `neue-regionen` | Hält das Spiel eine unbekannte Region aus? Vier Prüfregionen aus `pruefregionen.js`, Liste der bekannten Lücken (Etappe Y) |
 | Regionen und Startgärten | `f1` (Schema, Schalter), `f2` (Maßstab), `f3` (Palette, Kontrast), `f5` (Terrassen, Bach, Veranda, alter Garten) |
 | Figur und Tiere im Bild | `puppe-katalog`, `f4` (Gesten, Kataloge, Lichterkette), `f0b`, `runde10`, `runde10b` (Kleidung, Vogelbuch, winterfest), `runde13` (Werkzeuge, Leiter), `etappe1` |
 | Garten und Bauten | `runde11` (zweite Tonne), `runde12` (Säen, Katzen, Hund, Netze), `runde14` (Teich, Hecke, Baukasten, Strom), `runde16` |

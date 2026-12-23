@@ -1,6 +1,7 @@
 // Etappe F0 (docs/archiv/roadmap-bis-v0.45.md): acht gemeldete Fehler, je Fehler mindestens ein Test. Nummern wie in der Roadmap.
 const { test, expect } = require('@playwright/test');
 const { open, reiter, stufe } = require('./helpers');
+const { REGIONEN, jeRegion } = require('./pruefregionen');
 const inRegion = (page, k) => page.addInitScript((r) => { if (!localStorage.getItem('wachstum-profil')) localStorage.setItem('wachstum-profil', JSON.stringify({ v: 1, reg: r, st: {} })); localStorage.setItem('wachstum-intro-' + r, '1'); }, k);
 const gaertnern = async (page, day) => { await page.evaluate((d) => { if (d) window.__st.day = d; window.__st.chrAuto = 0; window.__api.uiMode('cozy'); }, day); await page.waitForTimeout(400); };
 // Bildschirmpunkt auf der Figur (Körpermitte)
@@ -21,7 +22,7 @@ test('#25 Zuschauen: hervorgehoben ist nur „Zuschauen“, die anderen Stufen s
   expect(errors).toEqual([]);
 });
 
-for (const reg of ['sued', 'lig', 'jp']) {
+for (const reg of REGIONEN) {
   test('#35 Werkzeuge behalten beim Tragen und Arbeiten ihre Farbe: ' + reg, async ({ page }) => {
     await inRegion(page, reg);
     const errors = await open(page);
@@ -175,7 +176,7 @@ test('#29a Ligurien hat keinen Rasen, sondern eine Trockenwiese (F5): kein Mähe
   expect(errors).toEqual([]);
 });
 
-for (const [reg, az] of [['sued', 225], ['lig', 135], ['jp', 135]]) {
+for (const [reg, az] of jeRegion({ sued: [225], lig: [135], jp: [135] })) {
   test('#3 Startkamera mit freier Sicht auf den Garten: ' + reg, async ({ page }) => {
     await inRegion(page, reg);
     const errors = await open(page, { startgarten: true });

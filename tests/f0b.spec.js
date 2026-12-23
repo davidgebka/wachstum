@@ -2,6 +2,7 @@
 const { test, expect } = require('@playwright/test');
 const { open, stufe, rueckgaengig } = require('./helpers');
 const { rechner } = require('./rechnen');
+const { EIGENE, jeRegion } = require('./pruefregionen');
 const inRegion = (page, k) => page.addInitScript((r) => { if (!localStorage.getItem('wachstum-profil')) localStorage.setItem('wachstum-profil', JSON.stringify({ v: 1, reg: r, st: {} })); localStorage.setItem('wachstum-intro-' + r, '1'); }, k);
 const gaertnern = async (page, day) => { await page.evaluate((d) => { if (d) window.__st.day = d; window.__st.chrAuto = 0; window.__api.uiMode('cozy'); }, day); await page.waitForTimeout(400); };
 
@@ -142,14 +143,14 @@ test('R2-3.5 Apfelbaum mit Schorf: Karte sagt, was es ist, was heute geht und wa
   expect(errors).toEqual([]);
 });
 
-for (const [reg, wort] of [['lig', /tesoro|dormito|fusa/], ['jp', /[\u3040-\u30ff]/]]) test('R2-6.3 Sprechblasen ohne Deutsch: eigene Katze, Aufgaben und Bau in ' + reg, async () => {
+for (const [reg, wort, beet] of jeRegion({ lig: [/tesoro|dormito|fusa/, /^Beet „Basilikum & Tomaten“$/], jp: [/[\u3040-\u30ff]/, /^Beet „Rettich & Senfspinat“$/] }, EIGENE)) test('R2-6.3 Sprechblasen ohne Deutsch: eigene Katze, Aufgaben und Bau in ' + reg, async () => {
   const page = rechner({ region: reg });
   const r = await page.evaluate(() => window.__api.tx((o) => ({
     katze: o.sayV('pet_own', 'Mia'), bau: ['build_go', 'build_wait', 'build_done'].map((k) => o.sayV(k)),
     name: [o.GARD.beds[0].name, o.beetQ('I')], aufg: o.taskSay({ b: 0, icon: 'dry', line: 'Beet I gießen' }), baum: o.GARD.trees.map((t) => o.taskSay({ b: -1, tr: t.id, icon: 'sick', line: 'Laub rechen' })), fremd: o.taskSay({ b: -1, icon: 'ok', line: 'Futterhaus nachfüllen' })
   })));
   // Schild, Aufgabe und Figur meinen dasselbe Beet: die Figur in ihrer Sprache, die Aufgabe auf Deutsch
-  expect(r.aufg).toContain(r.name[0]); expect(r.name[1]).toMatch(reg === 'lig' ? /^Beet „Basilikum & Tomaten“$/ : /^Beet „Rettich & Senfspinat“$/);
+  expect(r.aufg).toContain(r.name[0]); expect(r.name[1]).toMatch(beet);
   expect(r.katze).toContain('Mia'); expect(r.katze).toMatch(wort); expect(r.fremd).toBe('');
   for (const s of [...r.bau, r.aufg, ...r.baum]) { expect(s.length).toBeGreaterThan(3); expect(s).not.toMatch(/Beet|Laub|gießen|Schuppen|Baum\b/); }
 });

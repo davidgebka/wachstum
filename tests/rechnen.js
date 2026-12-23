@@ -3,13 +3,15 @@
 // rechnen; alles mit Klicks, Bildern, Speichern und Neuladen oder Zeitablauf braucht den Browser (helpers.js).
 const fs = require('fs'), path = require('path'), vm = require('vm'), v8 = require('v8');
 const TESTGARTEN = require('./testgarten.json');
+const { istPruef, einbauen } = require('./pruefregionen');
 const PROTO = path.join(__dirname, '..', 'prototype');
-let skripte = null;
-const laden = () => {
-  if (skripte) return skripte;
+const skripte = {}; // je Fassung: das Spiel, wie es ist, oder mit Prüfregionen
+const laden = (pruef, felder) => {
+  const key = pruef ? 'pruef' + JSON.stringify(felder || {}) : 'spiel';
+  if (skripte[key]) return skripte[key];
   const html = fs.readFileSync(path.join(PROTO, 'index.html'), 'utf8');
   const js = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).reduce((a, b) => (b.length > a.length ? b : a), '');
-  return (skripte = [new vm.Script(fs.readFileSync(path.join(PROTO, 'lib', 'three.min.js'), 'utf8'), { filename: 'three.min.js' }), new vm.Script(js, { filename: 'spiel.js' })]);
+  return (skripte[key] = [new vm.Script(fs.readFileSync(path.join(PROTO, 'lib', 'three.min.js'), 'utf8'), { filename: 'three.min.js' }), new vm.Script(pruef ? einbauen(js, felder) : js, { filename: 'spiel.js' })]);
 };
 // Attrappe: jede Eigenschaft ist wieder eine Attrappe, als Zahl 0, als Text leer, als Liste leer. Gesetzte Werte bleiben.
 const attrappe = (fest = {}) => {
@@ -42,7 +44,7 @@ const speicher = (start) => { const m = new Map(Object.entries(start)); return {
 const kopie = (v) => (v === undefined ? undefined : v8.deserialize(v8.serialize(v))); // in den Bereich des Tests holen, damit toEqual vergleicht
 
 const rechner = (opt = {}) => {
-  const [three, spiel] = laden(), koerper = knoten();
+  const pruef = opt.pruef || istPruef(opt.region), [three, spiel] = laden(pruef, opt.felder), koerper = knoten();
   const w = {
     console: Object.assign({}, console, { error: (...a) => { throw new Error('console.error: ' + a.join(' ')); } }), performance, // wie im Browser: jede Fehlermeldung lässt den Test scheitern
     structuredClone, URL, URLSearchParams, TextEncoder, TextDecoder, Blob,
@@ -67,7 +69,7 @@ const rechner = (opt = {}) => {
   const neuLaden = (aendern) => {
     const sp = w.localStorage.alle(), P = 'wachstum-profil', reg = JSON.parse(sp[P] || '{}').reg, eigen = 'wachstum-garten-' + reg, G = sp[eigen] ? eigen : 'wachstum-prototyp-v1', g = JSON.parse(sp[G]), p = JSON.parse(sp[P] || 'null');
     const r = aendern && aendern(g, p); sp[G] = JSON.stringify(g); if (r === false) delete sp[P]; else if (p) sp[P] = JSON.stringify(p);
-    return rechner({ speicher: sp });
+    return rechner({ speicher: sp, pruef, felder: opt.felder });
   };
   return { neuLaden, evaluate: async (f, arg) => { w.__arg = arg === undefined ? undefined : kopie(arg); return kopie(await vm.runInContext('(' + f.toString() + ')(window.__arg)', w)); } };
 };

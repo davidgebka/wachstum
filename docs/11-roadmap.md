@@ -59,12 +59,14 @@ Grundlage ist ein Versuch vom 23.12.: vier ausgedachte Regionen (Tropen, Südhal
 
 | Nr. | Was | Befund | Umfang |
 |---|---|---|---|
-| **Y1** | **Prüfstand zuerst:** die ausgedachten Regionen bleiben als Prüfregionen in den Tests, nie im Spiel. Prüfungen je Region laufen von selbst über alle spielbaren Pakete. Ein Werkzeug macht die Bilder für die Selbstabnahme | Rund zehn Testdateien nennen `sued`, `lig` und `jp` fest; eine vierte Region bliebe ungeprüft | mittel |
+| **Y1** ✅ | **Prüfstand zuerst:** die ausgedachten Regionen bleiben als Prüfregionen in den Tests, nie im Spiel. Prüfungen je Region laufen von selbst über alle spielbaren Pakete. Ein Werkzeug macht die Bilder für die Selbstabnahme | Rund zehn Testdateien nennen `sued`, `lig` und `jp` fest; eine vierte Region bliebe ungeprüft | mittel |
 | **Y2** | **Klima überall richtig:** zu kühl heißt, es reift nicht. Das Gartenjahr darf im Juli beginnen (Südhalbkugel). Regen- und Trockenzeit als Bezugspunkte im Kalender. Feste Tageszahlen im Kern durch Namen ersetzen, Sonnenstand nach Ortszeit | Tomaten im Freien bei Reykjavík: 9,9 kg, dieselben Beete in Ligurien 4,6 kg. In Neuseeland wachsen sie mitten durch den Winter. In 23 Dateien stehen feste Tage | groß |
 | **Y3** | **Keine Region beim Namen im Code:** Werkzeugfarben, Möbel, Vogelscheuche, Sitzhöhen, Kleidung und Freischalten ziehen ins Paket oder in Kataloge mit Formen zur Wahl. Danach verbietet `check-regions.js` jeden Regionsnamen außerhalb der Pakete | 14 Dateien kennen Ligurien oder Japan beim Namen; eine neue Region zeigt dort still die Bilder von Süddeutschland | groß |
-| **Y4** | **Gelände aus Bausteinen:** Haus, Ebenen, Wasserlauf, Mauern je Seite und Innenraum frei kombinierbar statt der zwei festen Arten `lig` und `jp`; ebenso Einfassung und das Land zum Erweitern | Gelände, Wege, Startgarten, Platzwahl und Würfeln fragen in 13 Dateien nach genau diesen beiden | groß |
+| **Y4** | **Gelände aus Bausteinen:** Haus, Ebenen, Wasserlauf, Mauern je Seite und Innenraum frei kombinierbar statt der zwei festen Arten `lig` und `jp`; ebenso Einfassung und das Land zum Erweitern | Gelände, Wege, Startgarten, Platzwahl und Würfeln fragen in 13 Dateien nach genau diesen beiden. Jedes Haus, das nicht das ligurische ist, wird als japanisches Bauernhaus gezeichnet (`60c-einfassung.js`) | groß |
 | **Y5** | **Nichts ist selbstverständlich:** Rasen, Bäume, Hütte, Kompost, Speicher, Katzen, Strom und Hahn dürfen fehlen. Das Paket nennt dann den Grund, Handgriffe, Ziele und Tutorial richten sich danach | Ohne Nachbarskatzen, Kompost oder Regenspeicher stürzt das Spiel beim Start ab; das Schema verlangt Bäume, Hecken und Haustiere | mittel |
 | **Y6** | **Kataloge ohne Grenze:** Kulturen bekommen Schlüssel aus einem größeren Vorrat; eine neue Pflanze, Hecke oder Rasse steht an einer Stelle, Listen zum Prüfen gespeicherter Gärten lesen den Katalog | Jede Kultur ist ein Buchstabe, 46 von 52 sind vergeben. Eine Region bringt fünf bis sechs neue mit, Ziel sind etwa 100 Pflanzen (I14) | mittel |
+
+**Stand:** Y1 fertig (23.12.): `tests/pruefregionen.js`, `tests/neue-regionen.spec.js` mit der Liste der bekannten Lücken, `tools/region-bilder.js`. Jedes weitere Paket streicht seine Lücken aus dieser Liste.
 
 **Reihenfolge:** Y1, dann Y6, Y3, Y4, Y5, zuletzt Y2, weil nur Y2 Zahlen ändert. Y5 und Y2 warten auf das Ende von Etappe X, weil beide dieselben Stellen umbauen (Ziele, Aufgaben, Tutorial, Jahreslauf). Jedes Paket wird einzeln veröffentlicht.
 
@@ -169,4 +171,4 @@ Gilt, solange Etappe X und Etappe Y nebeneinander laufen.
 - **Vor dem Veröffentlichen:** `claude/vigilant-curie-2dicyl` holen und in den eigenen Zweig übernehmen (Merge, kein Rebase, kein Force-Push), neu bauen, alle Prüfungen und die volle Testreihe laufen lassen, dann erst nach Curie. Ist Curie inzwischen weiter, von vorn.
 - **Gebaute Dateien** (`prototype/index.html`, `artifact.html`, `sw.js`, `tools/region-db.json`, `tools/region-inspector.html`) nie von Hand zusammenführen: eine Fassung nehmen und neu erzeugen.
 - **Versionsnummer:** Wer als Zweiter veröffentlicht, nimmt die nächste freie. In `info.json` bleiben beide Einträge.
-- **Neue Tests je Region** laufen über `REGIONEN` aus `tests/pruefregionen.js` (kommt mit Y1), nicht über eine feste Liste. Neuer Code fragt nie nach dem Namen einer Region, sondern nach einem Feld im Paket.
+- **Neue Tests je Region** laufen über `REGIONEN` aus `tests/pruefregionen.js`, nicht über eine feste Liste. Neuer Code fragt nie nach dem Namen einer Region, sondern nach einem Feld im Paket.

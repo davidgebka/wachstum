@@ -2,6 +2,7 @@
 const { test, expect } = require('@playwright/test');
 const { rechner } = require('./rechnen');
 const { open } = require('./helpers');
+const { REGIONEN } = require('./pruefregionen');
 
 const LAGE = () => window.__api.tx((o) => {
   const S = o.STYLE, t = S.paletten.region, pool = S.paletteActiveColors, haut = /^(S|Sd|Haut\d)$/;
@@ -11,7 +12,7 @@ const LAGE = () => window.__api.tx((o) => {
 
 test('Jede Region zieht etwa 10 Farben aus einem Topf; alle Rollen und Kleider halten sich daran', async () => {
   const L = {};
-  for (const reg of ['sued', 'lig', 'jp']) {
+  for (const reg of REGIONEN) {
     const r = L[reg] = await rechner({ region: reg }).evaluate(LAGE);
     expect(r.name).toBe('region');
     expect(r.pool.length).toBeGreaterThanOrEqual(8); expect(r.pool.length).toBeLessThanOrEqual(12);
@@ -22,14 +23,14 @@ test('Jede Region zieht etwa 10 Farben aus einem Topf; alle Rollen und Kleider h
     expect(new Set(r.haut).size).toBe(6);
   }
   // überlappend, aber jede Region hat eigene Farben und einen eigenen Hintergrund
-  [['sued', 'lig'], ['sued', 'jp'], ['lig', 'jp']].forEach(([a, b]) => {
+  REGIONEN.flatMap((a, i) => REGIONEN.slice(i + 1).map((b) => [a, b])).forEach(([a, b]) => {
     const gleich = L[a].pool.filter((h) => L[b].pool.includes(h)).length;
     expect(gleich).toBeGreaterThanOrEqual(3); expect(gleich).toBeLessThan(L[a].pool.length); expect(L[a].himmel).not.toBe(L[b].himmel);
   });
 });
 
 test('Oberfläche: jede Schrift hat auf jeder Fläche mindestens 4,5 : 1, hell und dunkel, in allen Paletten', async () => {
-  const faelle = [['sued'], ['lig'], ['jp'], ['sued', { 'wachstum-bild': 'abstrakt' }], ['lig', { 'wachstum-bild': 'abstrakt' }], ['jp', { 'wachstum-bild': 'abstrakt' }], ['sued', { 'wachstum-palette': 'acht' }], ['sued', { 'wachstum-palette': 'siebdruck' }]];
+  const faelle = [...REGIONEN.map((k) => [k]), ...REGIONEN.map((k) => [k, { 'wachstum-bild': 'abstrakt' }]), ['sued', { 'wachstum-palette': 'acht' }], ['sued', { 'wachstum-palette': 'siebdruck' }]];
   for (const [region, speicher] of faelle) {
     const schwach = await rechner({ region, speicher }).evaluate(() => window.__api.tx((o) => {
       const out = [];
@@ -45,7 +46,7 @@ test('Oberfläche: jede Schrift hat auf jeder Fläche mindestens 4,5 : 1, hell u
 });
 
 test('Abstrakter Modus: höchstens sechs Farben, ein Rasen für alle Jahreszeiten, keine Zwischentöne', async () => {
-  for (const region of ['sued', 'lig', 'jp']) {
+  for (const region of REGIONEN) {
     const r = await rechner({ region, speicher: { 'wachstum-bild': 'abstrakt' } }).evaluate(() => window.__api.tx((o) => {
       const S = o.STYLE, t = S.paletten.region;
       return { n: S.paletteActiveColors.length, rasen: ['RasenFruehling', 'RasenSommer', 'RasenHerbst', 'RasenDuerr', 'RasenWinter'].map((k) => t[k]), stufe: S.palette.rolle('Laub.l') === S.palette.rolle('Laub'), korn: S.g('nach').korn };

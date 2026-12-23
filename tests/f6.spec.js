@@ -2,8 +2,9 @@
 const { test, expect } = require('@playwright/test');
 const { rechner } = require('./rechnen');
 const { open } = require('./helpers');
+const { REGIONEN, jeRegion } = require('./pruefregionen');
 
-for (const reg of ['sued', 'lig', 'jp']) test('F6 Unkraut ' + reg + ': nie rückwirkend, kostet nur an gelebten Tagen, Jäten und Mulch helfen, ein sauberes Jahr zahlt sich aus', async () => {
+for (const reg of REGIONEN) test('F6 Unkraut ' + reg + ': nie rückwirkend, kostet nur an gelebten Tagen, Jäten und Mulch helfen, ein sauberes Jahr zahlt sich aus', async () => {
   const r = await rechner({ region: reg }).evaluate(() => window.__api.tx((o) => {
     const sum = () => o.cells.reduce((a, c) => a + (c.yf || []).reduce((t, v) => t + v, 0), 0), mittel = (d) => o.BEDS.reduce((s, b) => s + o.ukBeet(b, d), 0) / o.BEDS.length, y = o.st.year, tag = Math.floor(o.st.day), out = {};
     out.seit = [o.GARD.unkraut.y === y, o.GARD.unkraut.d === tag]; out.vorher = mittel(tag - 5); out.start = sum();
@@ -89,7 +90,7 @@ test('F6 Strom: alte Gärten behalten ihr Verhalten (Japan ohne Module bleibt au
   expect(c.on).toBeUndefined(); expect(c.ups).toEqual({ bench: true, gefaelle: true }); expect([a.fest, b.fest, c.fest]).toEqual([true, true, true]);
 });
 
-for (const [region, seite] of [['sued', 'O'], ['lig', 'N'], ['jp', 'O']]) test('F6 Neues Land ' + region + ': erst im zweiten Jahr, vier Abschnitte Arbeit, danach größer und alles an seinem Platz', async () => {
+for (const [region, seite] of jeRegion({ sued: ['O'], lig: ['N'], jp: ['O'] })) test('F6 Neues Land ' + region + ': erst im zweiten Jahr, vier Abschnitte Arbeit, danach größer und alles an seinem Platz', async () => {
   const r = await rechner({ region }).evaluate(() => window.__api.tx((o) => {
     const G = () => o.GARD, k = (x) => JSON.parse(JSON.stringify(x)), A = window.__api, s = window.__st, out = { vorher: o.landOffen(), gesperrt: A.cmd('land') };
     s.t0 = [s.year - 1, 100]; s.day = 150;
@@ -116,7 +117,7 @@ test('F6 Dritte Terrasse: Beete stehen oben auf eigener Höhe, Überschuss sicke
   expect(r.y).toEqual(r.ty); expect(r.zu).toEqual([['II'], ['III'], []]); expect(r.ok).toEqual([true, true, true]); expect(r.kante).toBe(false);
 });
 
-for (const region of ['sued', 'lig', 'jp']) test('F6 Rankhilfen ' + region + ': Klettersorten brauchen sie, sie schadet nie, zu spät aufgestellt hilft sie weniger', async () => {
+for (const region of REGIONEN) test('F6 Rankhilfen ' + region + ': Klettersorten brauchen sie, sie schadet nie, zu spät aufgestellt hilft sie weniger', async () => {
   const r = await rechner({ region }).evaluate(() => window.__api.tx((o) => {
     const y = o.st ? o.st.year : 2026, G0 = JSON.stringify(o.GARD), sorte = { T: '', U: '', H: '', W: '', B: 'k', Y: 't' }, out = {};
     Object.keys(sorte).forEach((k) => {

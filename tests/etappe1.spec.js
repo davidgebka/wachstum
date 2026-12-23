@@ -2,6 +2,7 @@
 const { test, expect } = require('@playwright/test');
 const { open, amZiel } = require('./helpers');
 const { rechner } = require('./rechnen');
+const { EIGENE } = require('./pruefregionen');
 
 test('Lichterkette: der Schuppen wird versetzt und gedreht, das Kettenende hängt am neuen Befestigungspunkt', async () => {
   const page = rechner();
@@ -78,8 +79,8 @@ test('Etappe 1b: Süd-Paket hat water und pause, Ligurien und Japan haben eigene
   expect(r.eff[2]).toBeGreaterThan(r.eff[0]); expect(r.eff[0]).toBeGreaterThan(r.eff[1]); // Sprenkler > Hand > Tropf
   expect(r.p).toBe('Vesper'); expect(r.sp).toBeGreaterThanOrEqual(8); expect(r.sp).toBeLessThanOrEqual(10);
   expect(r.ort).toEqual(expect.arrayContaining(['bank', 'stuhl'])); // Platzhalter für A3
-  // Ligurien und Japan sind spielbar und haben eigene, vollständige Pakete
-  const alle = await page.evaluate(() => window.__api.tx((o) => ['lig', 'jp'].map((k) => { const R = o.REGIONS[k], S = o.REGIONS.sued; return { k, eigen: R.pause !== S.pause && R.pause.n !== S.pause.n, w: R.water.quellen.length, g: R.water.geraete.length, sp: R.pause.sprueche.length, ort: R.pause.ort.includes('bank') }; })));
+  // jede spielbare Region hat ein eigenes, vollständiges Paket
+  const alle = await page.evaluate((E) => window.__api.tx((o) => E.map((k) => { const R = o.REGIONS[k], S = o.REGIONS.sued; return { k, eigen: R.pause !== S.pause && R.pause.n !== S.pause.n, w: R.water.quellen.length, g: R.water.geraete.length, sp: R.pause.sprueche.length, ort: R.pause.ort.includes('bank') }; })), EIGENE);
   for (const a of alle) { expect(a.eigen, a.k).toBe(true); expect(a.w, a.k).toBeGreaterThan(0); expect(a.g, a.k).toBeGreaterThan(0); expect(a.sp, a.k).toBeGreaterThanOrEqual(6); expect(a.ort, a.k).toBe(true); }
 });
 

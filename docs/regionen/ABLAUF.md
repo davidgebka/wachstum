@@ -101,6 +101,7 @@ Ein Eintrag ist erst fertig, wenn alle Stellen stimmen:
 | **Kleidung** | `00n1-puppe-teile.js`, `00n2-`, Freischalten `12c-frei.js`. Hüte auf kahlem Kopf, langem Haar und in allen fünf Ansichten ansehen |
 | **Pause** | `RASTDRAW` in `91b-rast.js`; `64-figur.js` für das, was die Figur in der Hand hält |
 | **Klang** | `92-klang.js` (`AMBK`, `CALLK`, `MUSV`) |
+| **Kürzel der Region** | zwei bis acht Kleinbuchstaben; ein längeres lädt still Süddeutschland |
 | **Standort** | `39-klima.js`, `LOCS` in `40-simulation.js` **nur hinten anhängen**, Weltkarte `85n-` |
 
 Was das Werkzeug unter „4. Stellen“ nennt, einzeln durchgehen: Dort kennt der Code andere Regionen beim Namen, die neue nicht, und zeigt still das Bild von Süddeutschland.
@@ -116,7 +117,7 @@ Was das Werkzeug unter „4. Stellen“ nennt, einzeln durchgehen: Dort kennt de
 ## Phase 6: Selbstabnahme
 Das ist der Schritt, der bei Ligurien und Japan gefehlt hat; deshalb musste dort so viel von Hand nachgebessert werden.
 
-**Ansehen.** Bilder machen, wirklich öffnen und jedes mit denen von Ligurien und Japan vergleichen:
+**Ansehen.** `node tools/region-bilder.js <k> --nach <Ordner>` macht neun Bilderbögen (Ansichten, Jahr, Himmelsrichtungen, Nahsicht, Möbel, Hecken und Bäume, Figur mit Hüten, Tiere, Fenster), immer mit demselben Startgarten. Jeden Bogen wirklich öffnen und neben den von `lig` und `jp` legen; was dort fehlt (Nacht, Regenkleidung, Pause, wilder Gast), von Hand ansehen. Zusammen sollen zu sehen sein:
 - Rechner 1366 × 820, Handy hoch 393 × 760 und quer 800 × 360, Tablet.
 - Startblick; vier Zeiten im Jahr; Mittag, Abend, Nacht; Regen und das besondere Wetter der Region; alle vier Himmelsrichtungen; nah und fern.
 - Haus, Hütte, Kompost, Speicher, alle Möbel, Vogelscheuche, Hecken und Bäume einzeln und nah.
