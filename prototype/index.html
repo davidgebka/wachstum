@@ -20657,7 +20657,7 @@ const vorhSchild = () => {
 };
 ACT.vorhHalt = () => { CMD.vorhHalt(); toast('Angehalten. Dieses Jahr fängt ' + chrNow().name + ' damit nicht mehr an.'); renderPanel(); };
 ACT.vorhJa = () => { if (!CMD.vorhAntwort('ja')) toast('Das geht gerade nicht mehr: Am Platz steht inzwischen etwas anderes.'); renderPanel(); };
-ACT.vorhSpaeter = () => { CMD.vorhAntwort('spaeter'); toast('Gut, ' + chrNow().name + ' fragt in zwei Wochen noch einmal nach.'); renderPanel(); };
+ACT.vorhSpaeter = () => { CMD.vorhAntwort('spaeter'); toast('Gut, ' + chrNow().name + ' fragt später noch einmal.'); renderPanel(); };
 ACT.vorhNein = () => { CMD.vorhAntwort('nein'); toast('Gut, dieses Jahr nicht.'); renderPanel(); };
 ACT.vorhWeg = () => { const L = vorhV().log; if (L.length && vorhZurueck(L[L.length - 1])) toast('Zurückgenommen.'); vorhSchild(); renderPanel(); };
 vorhZeig();
