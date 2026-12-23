@@ -87,6 +87,8 @@ function extractDatabase() {
 
   // 3.–5. Kataloge aus dem gebauten Spiel (tools/kern.js)
   const { wert, keys } = require('./kern');
+  // Neue Einträge (NEU, 00-katalog.js) bringen ihre Farben für beide Stile mit
+  for (const k of Object.keys(wert('NEU'))) for (const [ort, v] of Object.entries(wert('NEU')[k].farben || {})) for (const stil of ['klassisch', 'papier']) { let Z = STYLE.stile[stil]; for (const t of ort.split('.')) Z = Z[t] = Z[t] || {}; if (Z[k] === undefined) Z[k] = v; }
   const OBST = wert('OBST'), OSORT = wert('OSORT'), OUL = wert('OUL'), BIRDX = wert('BIRDX');
   const C = wert('({ PLAN, NM2, YLD, REL, FAM, PEREN, PRE, PIK, HARDEN, CROP })');
   const airMeta = {
@@ -223,7 +225,7 @@ function extractDatabase() {
     const badCats = (R.cats || []).filter((c) => !catClassic[c.id] || !catPaper[c.id]);
     add('cats', 'cats (classic + paper)', !badCats.length && R.cats ? 'ok' : 'err',
       `${(R.cats || []).length} Katzen` + (badCats.length ? ` (fehlt: ${badCats.map((c) => c.id).join(',')})` : ''));
-    add('fauna', 'fauna.schnecke', R.fauna && R.fauna.schnecke ? 'ok' : 'err', Object.keys(R.fauna || {}).join(', ') || 'fehlt');
+    add('fauna', 'fauna.schnecke', R.fauna && (R.fauna.schnecke || (R.grund || {}).igel) ? 'ok' : 'err', Object.keys(R.fauna || {}).join(', ') || 'fehlt');
     const pIcons = [...((R.pause && R.pause.essen) || []), ...((R.pause && R.pause.trinken) || [])];
     const badPause = pIcons.filter((ic) => !pauseIcons.includes(ic));
     add('pause', 'pause (RASTDRAW)', pIcons.length > 0 && !badPause.length ? 'ok' : 'err', pIcons.join(', ') || 'fehlt');

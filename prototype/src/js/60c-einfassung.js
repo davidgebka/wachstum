@@ -203,26 +203,8 @@ const buildHouse = () => {
 // Bauarten der Häuser. bau zeichnet in houseG: Fassade bei z = 0 zum Garten hin, x längs, in Bastelgröße
 const HAUSBILD = kat('HAUSBILD', {
   bauernhaus: { n: 'Bauernhaus (Tōhoku)', bau: (h) => hausBauernhaus(h) },
-  einfach: { n: 'Schlichtes Haus mit Satteldach', bau: (h) => hausEinfach(h) },
-  wellblech: { n: 'Haus aus Wellblech (bárujárnshús)', bau: (h) => hausWellblech(h) }
+  einfach: { n: 'Schlichtes Haus mit Satteldach', bau: (h) => hausEinfach(h) }
 });
-// Island: senkrechtes Wellblech, steiles rotes Dach, weiße Fensterrahmen, Dachgaube; am Giebel der Anschluss für das heiße Wasser
-const hausWellblech = (h) => {
-  const c = Object.assign({ wall: TOPF.schnee, rille: TOPF.sand, roof: TOPF.zinnober, frame: TOPF.schnee, glass: TOPF.schieferblau, stone: TOPF.schiefer, rohr: TOPF.schiefer, tuer: TOPF.schieferblau }, h.col || {}), w = h.w, d = h.d, T = bauTeile(houseG), H = 1.3, f = 1.05, a = Math.atan2(f, d / 2 + 0.12), l = Math.hypot(f, d / 2 + 0.12) + 0.04, zm = -0.03 - d / 2, y0 = 0.2;
-  T.kasten(w + 0.06, y0, d + 0.06, c.stone, 0, y0 / 2, zm); T.kasten(w, H, d, c.wall, 0, y0 + H / 2, zm);
-  for (let x = -w / 2 + 0.08; x < w / 2; x += 0.13) T.kasten(0.035, H, 0.025, c.rille, x, y0 + H / 2, -0.02); for (let z = -d + 0.08; z < 0; z += 0.13) [-1, 1].forEach((s) => T.kasten(0.025, H, 0.035, c.rille, s * w / 2, y0 + H / 2, z - 0.03));
-  const giebel = (br, ho, tief) => new THREE.ExtrudeGeometry(new THREE.Shape([new THREE.Vector2(-br / 2, 0), new THREE.Vector2(br / 2, 0), new THREE.Vector2(0, ho)]), { depth: tief, bevelEnabled: false });
-  [-1, 1].forEach((s) => { const G = giebel(d, f - 0.08, 0.06); G.rotateY(Math.PI / 2); T.geo(G, c.wall, s * (w / 2 - 0.03) - 0.03, y0 + H, zm); T.kasten(w + 0.22, 0.05, l, c.roof, 0, y0 + H + f / 2, zm + s * (d / 4 + 0.06), s * a); });
-  for (let x = -w / 2; x <= w / 2 + 0.01; x += 0.22) T.kasten(0.03, 0.03, l, c.roof + '|0.85', x, y0 + H + f / 2 + 0.03, zm + d / 4 + 0.06, a);
-  T.kasten(w + 0.24, 0.07, 0.1, c.frame, 0, y0 + H + f + 0.02, zm);
-  const glas = (b, ho, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(b, ho, 0.03), lam(c.glass)); m.position.set(x, y, z); m.userData.winGlow = 1; houseG.add(m); };
-  const gb = 0.8, gy = y0 + H + 0.12, gz = zm + d / 2 - 0.05; T.kasten(gb, 0.52, 0.6, c.wall, 0, gy + 0.2, gz - 0.3); T.geo(giebel(gb, 0.34, 0.6), c.wall, 0, gy + 0.46, gz - 0.6); [-1, 1].forEach((s) => T.kasten(0.58, 0.045, 0.72, c.roof, s * 0.22, gy + 0.62, gz - 0.28, 0, 0, -s * 0.705)); T.kasten(0.42, 0.46, 0.04, c.frame, 0, gy + 0.26, gz + 0.01); glas(0.34, 0.38, 0, gy + 0.26, gz + 0.025);
-  T.kasten(0.5, 0.98, 0.05, c.frame, 0, y0 + 0.49, 0); T.kasten(0.4, 0.9, 0.06, c.tuer, 0, y0 + 0.47, 0.005);
-  const n = Math.max(1, Math.floor((w / 2 - 0.4) / 0.9)); [-1, 1].forEach((s) => { for (let i = 0; i < n; i++) { const x = s * (0.78 + i * 0.9); T.kasten(0.5, 0.6, 0.05, c.frame, x, 0.95, -0.005); glas(0.4, 0.5, x, 0.95, 0.02); T.kasten(0.03, 0.5, 0.05, c.frame, x, 0.95, 0.02); } });
-  T.rund(0.05, 0.05, 0.5, 8, c.rohr, w / 2 - 0.3, y0 + H + f, zm - 0.1); // Kamin des Warmwasseranschlusses
-  T.fertig();
-  houseSnow = new THREE.Group(); [-1, 1].forEach((s) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w + 0.24, 0.05, l), lam(TOPF.schnee)); m.position.set(0, y0 + H + f / 2 + 0.05, zm + s * (d / 4 + 0.06)); m.rotation.x = s * a; houseSnow.add(m); }); houseSnow.visible = false; houseG.add(houseSnow);
-};
 const hausEinfach = (h) => {
   const c = Object.assign({ wall: TOPF.papier, roof: TOPF.terrakotta, frame: TOPF.holz, glass: TOPF.schieferblau, stone: TOPF.schiefer }, h.col || {}), w = h.w, d = h.d, T = bauTeile(houseG), H = 1.45, f = 0.8, a = Math.atan2(f, d / 2 + 0.15), l = Math.hypot(f, d / 2 + 0.15) + 0.05, zm = -0.03 - d / 2;
   T.kasten(w + 0.08, 0.16, d + 0.08, c.stone, 0, 0.08, zm); T.kasten(w, H, d, c.wall, 0, 0.16 + H / 2, zm);

@@ -100,7 +100,7 @@ Object.assign(VORH, {
     weg: (e) => { if (GARD.build && GARD.build.k === 'huelle' && GARD.build.bed === e.id) { CMD.buildStop(); return true; } const b = BEDS.find((q) => q.id === e.id); return !!b && !!b.huelle && CMD.huelle(b.n, null); }
   },
   schale: {
-    n: 'Wasserschale aufstellen', tage: 1, fertig: 'Vögel und Igel haben jetzt eine Wasserschale.',
+    n: 'Wasserschale aufstellen', tage: 1, fertig: 'Vögel haben jetzt eine Wasserschale.',
     such: (d) => { if (GARD.bath || GARD.pond || d < jt(120, 's') || d > jt(240, 'm')) return null; const p = vorhBeste(vorhListe((x, z) => (bettNah(x, z, 0.5) ? null : bathSpotAt(x, z))), (c) => -0.1 * vorhRand(c) + (bettNah(c.x, c.z, 1.5) ? 0.2 : 0)); return p ? { x: p.x, z: p.z, g: 'Vögel und Igel finden im Sommer kein Wasser im Garten.' } : null; },
     ok: (v) => !GARD.bath && !!bathSpotAt(v.x, v.z), tu: (v) => CMD.bath({ x: v.x, z: v.z }), weg: () => { CMD.bath(null); return true; }
   },

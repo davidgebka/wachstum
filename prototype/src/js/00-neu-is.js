@@ -85,3 +85,9 @@ NEU.kleina = { RASTDRAW: (g, x, y) => { fP(g, isT('bronze'), [[x - 7, y], [x, y 
 NEU.heisswasser = { BRUNNENART: { bau: (g, m1, m2) => { dkBox(g, 0.5, 0.06, 0.5, m1, 0, 0.03, 0); dkCyl(g, 0.07, 0.07, 0.95, 10, m1, 0, 0.5, 0); dkCyl(g, 0.085, 0.085, 0.06, 10, m2, 0, 1, 0); dkBox(g, 0.05, 0.05, 0.24, m1, 0, 0.78, 0.14); dkBox(g, 0.045, 0.1, 0.045, m1, 0, 0.73, 0.25); dkBox(g, 0.2, 0.03, 0.03, m2, 0, 0.86, 0.12); } } };
 NEU.leicht = { WERKZEUG: { holz: TOPF.schieferblau, holzD: TOPF.schiefer, stahl: TOPF.sand, zinken: TOPF.sand, kanne: TOPF.zinnober, kanneRand: TOPF.schnee, kanneHenkel: TOPF.schnee, schlauch: TOPF.schieferblau, duese: TOPF.zinnober, blatt: 28, zinke: 12, vlies: TOPF.schnee, vliesOben: TOPF.schnee, kasten: TOPF.schnee, kastenDach: TOPF.zinnober, schirm: TOPF.ocker, schirmHell: TOPF.stroh, maeher: TOPF.zinnober } };
 NEU.peysa = { SCHEUCHE: { form: 'mantel', krempe: 26, schal: TOPF.schnee } };
+// Nachbarskatzen
+const isFell = (f) => ({ farben: { 'getier.katzenfelle': f } });
+NEU.brandur = isFell({ fur: '@Or', dark: '@Or.d', light: '@C.l', pink: '@P.l', eye: '@LaubL', ink: '@B.d' });
+NEU.skuggi = isFell({ fur: '@K.l', dark: '@K', light: '@K.l', pink: '@Holz.d', eye: '@Y', ink: '@K', stripe: false });
+NEU.snaelda = isFell({ fur: '@Weiss', dark: '@C.d', light: '@Weiss', pink: '@P', eye: '@Oliv', ink: '@B.d', patch: ['@Or', '@K.l'] });
+NEU.doppa = isFell({ fur: '@Grau', dark: '@MetallD', light: '@Grau.l', pink: '@P.l', eye: '@LaubL', ink: '@K' });

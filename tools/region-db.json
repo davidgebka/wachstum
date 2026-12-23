@@ -1,10 +1,11 @@
 {
   "meta": {
     "version": "0.58",
-    "generatedAt": "2026-12-23T20:38:37.041Z",
+    "generatedAt": "2026-12-23T20:57:20.448Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
+      "is",
       "jp",
       "lig"
     ]
@@ -133,6 +134,24 @@
           80,
           255
         ],
+        "é": [
+          140,
+          165
+        ],
+        "ó": [
+          130,
+          180
+        ],
+        "á": [
+          130,
+          200
+        ],
+        "ú": "Die Sommer sind zu heiß und trocken",
+        "ö": [
+          1,
+          1
+        ],
+        "banane": "Erfriert im Winter",
         "feige": 1,
         "ume": 1,
         "olive": "Erfriert bei strengem Frost",
@@ -1820,6 +1839,3032 @@
       ],
       "_file": "prototype/src/js/15-region-sued.js"
     },
+    "is": {
+      "n": "Island",
+      "gardenName": "Gróðurhúsið",
+      "loc0": "hveragerdi",
+      "trees": [
+        "banane",
+        "feige",
+        "zitrone",
+        "apfel"
+      ],
+      "crops": [
+        "T",
+        "U",
+        "I",
+        "é",
+        "R",
+        "S",
+        "b",
+        "ó",
+        "á",
+        "P",
+        "C",
+        "ú",
+        "ö",
+        "D",
+        "N",
+        "F",
+        "K",
+        "E",
+        "A",
+        "V",
+        "Z",
+        "L",
+        "B",
+        "Y",
+        "W",
+        "e",
+        "X",
+        "J",
+        "c",
+        "t",
+        "m",
+        "M",
+        "h",
+        "j",
+        "q"
+      ],
+      "tanks": [
+        "ibc",
+        "tonne"
+      ],
+      "komposte": [
+        "wurm",
+        "bokashi",
+        "thermo"
+      ],
+      "wald": {},
+      "huelle": {
+        "kasten": {
+          "n": "Anzuchtkasten (sólreitur)",
+          "farbe": "papier"
+        },
+        "tunnel": {
+          "farbe": "schiefer"
+        },
+        "haus": {
+          "n": "Glashaus (gróðurhús)",
+          "form": "glas",
+          "farbe": "papier",
+          "sockel": "schiefer",
+          "t": "Beheizt mit Wasser aus der Erde, im Winter mit Pflanzenlampen."
+        }
+      },
+      "rankhilfen": [
+        "spalier",
+        "bambus"
+      ],
+      "labels": {
+        "tank": "Regentank",
+        "tankPl": "Regentanks",
+        "tankCrack": " Der Tank hat einen Riss.",
+        "tank2Add": "Zweiten Tank aufstellen",
+        "tank2Del": "Zweiten Tank abbauen"
+      },
+      "gaeste": {
+        "f": [
+          1,
+          300
+        ],
+        "H": [
+          1,
+          300
+        ],
+        "Q": [
+          1,
+          200
+        ],
+        "G": [
+          1,
+          300
+        ],
+        "d": [
+          1,
+          300
+        ],
+        "y": [
+          1,
+          200
+        ],
+        "i": [
+          1,
+          300
+        ],
+        "n": [
+          1,
+          300
+        ],
+        "g": [
+          1,
+          320
+        ],
+        "r": [
+          1,
+          300
+        ],
+        "s": [
+          1,
+          300
+        ],
+        "o": [
+          1,
+          300
+        ],
+        "a": "Wird für das Glashaus zu groß",
+        "p": "Wird für das Glashaus zu groß",
+        "u": "Wird höher als das Glashaus",
+        "l": "Wird für das Glashaus zu hoch",
+        "olive": 1,
+        "yuzu": 1,
+        "birne": "Wird für das Glashaus zu groß",
+        "kirsche": "Braucht einen kalten Winter",
+        "zwetschge": "Braucht einen kalten Winter",
+        "kaki": "Wird für das Glashaus zu groß",
+        "ume": "Braucht einen kalten Winter"
+      },
+      "win": {
+        "T": [
+          1,
+          330
+        ],
+        "U": [
+          1,
+          330
+        ],
+        "I": [
+          1,
+          330
+        ],
+        "é": [
+          1,
+          330
+        ],
+        "S": [
+          1,
+          330
+        ],
+        "b": [
+          1,
+          330
+        ],
+        "ó": [
+          1,
+          330
+        ],
+        "á": [
+          1,
+          330
+        ],
+        "P": [
+          1,
+          330
+        ],
+        "C": [
+          1,
+          330
+        ],
+        "D": [
+          1,
+          330
+        ],
+        "N": [
+          1,
+          330
+        ],
+        "F": [
+          1,
+          330
+        ],
+        "K": [
+          1,
+          330
+        ],
+        "E": [
+          1,
+          330
+        ],
+        "A": [
+          1,
+          330
+        ],
+        "V": [
+          1,
+          330
+        ],
+        "Z": [
+          1,
+          330
+        ],
+        "L": [
+          1,
+          330
+        ],
+        "B": [
+          1,
+          330
+        ],
+        "Y": [
+          1,
+          330
+        ],
+        "W": [
+          1,
+          330
+        ],
+        "e": [
+          1,
+          330
+        ],
+        "X": [
+          1,
+          330
+        ],
+        "J": [
+          1,
+          330
+        ],
+        "M": [
+          1,
+          330
+        ],
+        "R": [
+          1,
+          330
+        ],
+        "ú": [
+          1,
+          330
+        ],
+        "ö": [
+          1,
+          330
+        ],
+        "c": [
+          1,
+          330
+        ],
+        "t": [
+          1,
+          330
+        ],
+        "m": [
+          1,
+          330
+        ],
+        "h": [
+          1,
+          330
+        ],
+        "j": [
+          1,
+          330
+        ],
+        "q": [
+          1,
+          330
+        ]
+      },
+      "cats": [
+        {
+          "id": "brandur",
+          "n": "Brandur",
+          "fell": "getigert",
+          "ch": "verschmust",
+          "dig": 0.7,
+          "p": 38,
+          "t": "Brandur ist der klassische Name für einen getigerten Kater. Er wartet jeden Morgen an der Glastür."
+        },
+        {
+          "id": "skuggi",
+          "n": "Skuggi",
+          "fell": "schwarz",
+          "ch": "scheu",
+          "dig": 0.6,
+          "p": 22,
+          "t": "Skuggi heißt Schatten. Er huscht am Heizrohr entlang und ist gleich wieder weg."
+        },
+        {
+          "id": "snaelda",
+          "n": "Snælda",
+          "fell": "dreifarbig",
+          "ch": "neugierig",
+          "dig": 1,
+          "p": 22,
+          "t": "Snælda schaut dem Roboterarm stundenlang bei der Arbeit zu."
+        },
+        {
+          "id": "doppa",
+          "n": "Doppa",
+          "fell": "grau",
+          "ch": "Jägerin",
+          "dig": 0.8,
+          "p": 18,
+          "t": "Doppa kontrolliert jede Nacht den Sockel nach Mäusen."
+        }
+      ],
+      "pets": {
+        "arten": [
+          "katze",
+          "hund"
+        ],
+        "start": [
+          {
+            "sp": "katze",
+            "n": "Keli",
+            "fur": "grau"
+          }
+        ],
+        "def": {
+          "katze": {
+            "n": "Keli",
+            "fur": "grau"
+          },
+          "hund": {
+            "n": "Snati",
+            "fur": "braun",
+            "ears": "steh"
+          }
+        },
+        "names": {
+          "katze": [
+            "Keli",
+            "Písl",
+            "Loppa",
+            "Mosi",
+            "Gosi",
+            "Perla"
+          ],
+          "hund": [
+            "Snati",
+            "Tryggur",
+            "Kátur",
+            "Perla",
+            "Skotta",
+            "Lappi"
+          ]
+        }
+      },
+      "names": {
+        "figur": [
+          "Guðrún",
+          "Sigríður",
+          "Sólveig",
+          "Ásta",
+          "Hildur",
+          "Birna",
+          "Katrín",
+          "Þóra",
+          "Jón",
+          "Einar",
+          "Gunnar",
+          "Sigurjón",
+          "Ólafur",
+          "Halldór",
+          "Blær",
+          "Kári"
+        ]
+      },
+      "gesten": [
+        {
+          "k": "look",
+          "p": 0.9
+        },
+        {
+          "k": "notiz",
+          "p": 0.7,
+          "ort": "beet"
+        },
+        {
+          "k": "werkzeug",
+          "p": 0.7
+        },
+        {
+          "k": "stretch",
+          "p": 0.5
+        },
+        {
+          "k": "phone",
+          "p": 0.4
+        },
+        {
+          "k": "ferne",
+          "p": 0.7
+        },
+        {
+          "k": "buch",
+          "p": 0.6,
+          "von": 15,
+          "bis": 24
+        }
+      ],
+      "unkraut": {
+        "stark": 0.7,
+        "arten": [
+          {
+            "n": "Vogelmiere (haugarfi)",
+            "form": "teppich",
+            "c": "blattgruen",
+            "von": 1,
+            "bis": 366,
+            "t": "Das häufigste Unkraut in isländischen Beeten. Junge Triebe schmecken im Salat."
+          },
+          {
+            "n": "Einjähriges Rispengras (varpasveifgras)",
+            "form": "gras",
+            "c": "maigruen",
+            "von": 1,
+            "bis": 366,
+            "t": "Keimt auch bei wenig Licht und blüht schon wenige Zentimeter hoch."
+          },
+          {
+            "n": "Sauerampfer (túnsúra)",
+            "form": "kraut",
+            "c": "oliv",
+            "von": 100,
+            "bis": 280,
+            "t": "Kommt mit den Schuhen aus dem Hof herein. Kinder kauen die sauren Blätter."
+          }
+        ]
+      },
+      "fauna": {
+        "bestaeuber": {
+          "k": "hummel",
+          "n": "Erdhummel (húshumla)",
+          "pl": "Hummeln",
+          "a": "Eine",
+          "d": "Die",
+          "t": "Eine Erdhummel aus dem Kasten. Sie rüttelt den Pollen aus den Tomatenblüten, das kann keine Honigbiene."
+        },
+        "nuetzling": {
+          "k": "schlupfwespe",
+          "n": "Schlupfwespe",
+          "pl": "Schlupfwespen",
+          "a": "Eine",
+          "d": "Die",
+          "t": "Kaum zwei Millimeter groß. Sie legt ihre Eier in Blattläuse und Weiße Fliegen."
+        }
+      },
+      "start": {
+        "w": [
+          13,
+          15
+        ],
+        "d": [
+          10.8,
+          11.6
+        ],
+        "beete": [
+          3,
+          4
+        ],
+        "baeume": [
+          1,
+          2
+        ],
+        "abstand": 0.6,
+        "weg": 0.7,
+        "suedfrei": false
+      },
+      "nutz": {
+        "huhn": {
+          "rasse": "Isländische Landhühner (landnámshænur)",
+          "t": "Kamen im 9. Jahrhundert mit den Siedlern und blieben fast unverändert. Bunt, klug und auch im Winter gern draußen.",
+          "farben": [
+            [
+              "bronze",
+              "ocker",
+              "schnee",
+              "tinte"
+            ],
+            [
+              "schnee",
+              "schiefer",
+              "sand"
+            ],
+            [
+              "kohle",
+              "bronze",
+              "tinte"
+            ]
+          ],
+          "ei": "schnee",
+          "stall": "holz",
+          "zaun": "draht",
+          "feind": "ein Nerz",
+          "namen": [
+            "Gulla",
+            "Rúna",
+            "Skella",
+            "Lóa",
+            "Fjóla",
+            "Dúlla",
+            "Krumma",
+            "Sóley"
+          ],
+          "leg": 0.85
+        },
+        "schaf": {
+          "rasse": "Isländische Schafe",
+          "t": "Seit der Besiedlung nicht eingekreuzt. Die Wolle hat zwei Schichten: außen Regen abweisend, innen weich. Daraus wird der Lopapeysa.",
+          "horn": 1,
+          "zaun": "weide",
+          "farben": [
+            [
+              "schnee",
+              "sand"
+            ],
+            [
+              "schiefer",
+              "kohle"
+            ],
+            [
+              "dunkelholz",
+              "tinte"
+            ]
+          ],
+          "namen": [
+            "Frosti",
+            "Birta",
+            "Grána",
+            "Móra",
+            "Hvítur",
+            "Flekka"
+          ]
+        },
+        "ziege": {
+          "rasse": "Isländische Ziegen (geitur)",
+          "t": "Eine der seltensten Rassen Europas, um 1960 gab es weniger als hundert. Unter dem langen Haar wächst feine Kaschmirwolle.",
+          "zaun": "draht",
+          "milch": 0.8,
+          "farben": [
+            [
+              "schnee",
+              "schiefer"
+            ],
+            [
+              "bronze",
+              "tinte"
+            ],
+            [
+              "kohle",
+              "schnee"
+            ]
+          ],
+          "namen": [
+            "Ronja",
+            "Aska",
+            "Stjarna",
+            "Blóma",
+            "Huppa",
+            "Casanova"
+          ]
+        }
+      },
+      "erweiterung": {
+        "n": "Kühles Haus",
+        "t": "Östlich am Glashaus liegt bemooste Lava. Wer sie abträgt, kann einen zweiten, kühleren Raum anbauen: gut für Wasabi, Rüben, Kohl und Salat, die es nicht so warm mögen.",
+        "seite": "O",
+        "m": 5,
+        "bild": "lavafeld",
+        "schritte": [
+          [
+            "any",
+            3,
+            "Moos abheben und versetzen"
+          ],
+          [
+            "any",
+            5,
+            "Lavabrocken wegräumen"
+          ],
+          [
+            "frost",
+            4,
+            "Sockel mauern, Heizrohr legen"
+          ],
+          [
+            "dry",
+            4,
+            "Rahmen stellen und verglasen"
+          ]
+        ]
+      },
+      "shedStyle": "kiste",
+      "shed": {
+        "wall": [
+          "holz"
+        ],
+        "roof": [
+          "pult"
+        ],
+        "cover": [
+          "holz"
+        ],
+        "door": [
+          "einfach"
+        ],
+        "win": [
+          "kein"
+        ],
+        "col": {
+          "wall": [
+            "#e8ecee"
+          ],
+          "roof": [
+            "#eb3626"
+          ],
+          "door": [
+            "#3d6597"
+          ],
+          "frame": [
+            "#e8ecee"
+          ]
+        },
+        "kit": {
+          "wall": "holz",
+          "roof": "pult",
+          "cover": "holz",
+          "door": "einfach",
+          "win": "kein",
+          "col": {
+            "wall": "#e8ecee",
+            "roof": "#eb3626",
+            "door": "#3d6597",
+            "frame": "#e8ecee"
+          }
+        }
+      },
+      "can": {
+        "lawn": false,
+        "power": true,
+        "tap": true
+      },
+      "view": {
+        "az": 145
+      },
+      "edge": {
+        "S": "lavawall"
+      },
+      "style": "papier",
+      "farben": {
+        "liste": [
+          "papier",
+          "tinte",
+          "schiefer",
+          "schieferblau",
+          "schnee",
+          "kirschbluete",
+          "zinnober",
+          "ocker",
+          "oliv",
+          "maigruen",
+          "holz",
+          "sand"
+        ],
+        "horizont": "schieferblau",
+        "abstrakt": {
+          "farben": [
+            "papier",
+            "tinte",
+            "schieferblau",
+            "zinnober",
+            "kirschbluete",
+            "oliv"
+          ],
+          "rasen": "oliv",
+          "horizont": "papier"
+        },
+        "ui": {
+          "ton": "schieferblau",
+          "akzent": "zinnober",
+          "gut": "oliv",
+          "gold": "ocker",
+          "wasser": "schieferblau"
+        },
+        "kleid": {
+          "top": [
+            "schieferblau",
+            "schnee",
+            "schiefer",
+            "zinnober",
+            "oliv",
+            "holz"
+          ],
+          "pantsC": [
+            "tinte",
+            "schieferblau",
+            "schiefer",
+            "holz",
+            "oliv",
+            "papier"
+          ],
+          "boots": [
+            "schieferblau",
+            "tinte",
+            "ocker",
+            "zinnober",
+            "oliv",
+            "holz"
+          ]
+        }
+      },
+      "ground": {
+        "soil": [
+          "#543222",
+          "#543222"
+        ],
+        "path": "#d9ccb0",
+        "lawn": {
+          "win": "#9a9690",
+          "spr": "#9a9690",
+          "sum": "#9a9690",
+          "dry": "#9a9690",
+          "aut": "#9a9690",
+          "side": "#8b9440"
+        }
+      },
+      "scene": {
+        "sky": [
+          "#e8ecee",
+          "#3d6597"
+        ],
+        "hemi": [
+          "#e8ecee",
+          "#9a9690"
+        ],
+        "sun": "#f5ebd2",
+        "hill": [
+          "#3d6597",
+          "#2b2422"
+        ],
+        "haze": "#e8ecee",
+        "hills": [
+          {
+            "d": "M0 176 L120 128 L180 142 L300 92 L390 134 L500 108 L640 150 L760 96 L860 138 L1000 110 L1000 300 L0 300 Z",
+            "fill": "#3d6597",
+            "eve": "#2b2422",
+            "win": "#e8ecee",
+            "rain": "#9a9690"
+          },
+          {
+            "d": "M0 206 Q160 170 330 190 L430 176 L560 196 Q760 164 1000 186 L1000 300 L0 300 Z",
+            "fill": "#8b9440",
+            "eve": "#2b2422",
+            "win": "#e8ecee",
+            "rain": "#9a9690"
+          },
+          {
+            "d": "M0 236 L90 226 L170 234 L280 220 L400 232 L540 222 L700 234 L840 220 L1000 230 L1000 300 L0 300 Z",
+            "fill": "#2b2422",
+            "eve": "#1c1716",
+            "win": "#9a9690",
+            "rain": "#2b2422"
+          }
+        ]
+      },
+      "props": {
+        "wallStones": [
+          "#d9ccb0",
+          "#d9ccb0",
+          "#e8ecee"
+        ],
+        "barrel": "#3d6597",
+        "scareCoats": [
+          "#3d6597",
+          "#eb3626",
+          "#9a9690"
+        ],
+        "scareHats": [
+          "#f4c030",
+          "#9a9690"
+        ]
+      },
+      "era": "2030",
+      "monobloc": true,
+      "hedges": [],
+      "well": "heisswasser",
+      "werkzeug": "leicht",
+      "scheuche": "peysa",
+      "frei": {
+        "n": "Island",
+        "was": [
+          "pattern:passe"
+        ]
+      },
+      "deko": {
+        "plastikstuhl": {
+          "n": "Klappstuhl",
+          "c": "#e8ecee",
+          "c2": "#9a9690"
+        },
+        "monobloc": {
+          "n": "Gartenstuhl",
+          "c": "#e8ecee",
+          "c2": "#d9ccb0"
+        },
+        "holzbank": {
+          "form": "flach",
+          "n": "Bank aus Treibholz",
+          "c": "#d9ccb0",
+          "c2": "#9a9690"
+        },
+        "metalltisch": {
+          "n": "Kaffeetisch",
+          "c": "#e8ecee",
+          "c2": "#9a9690"
+        },
+        "dusche": {
+          "n": "Dusche am heißen Topf",
+          "c": "#9a9690",
+          "c2": "#3d6597"
+        },
+        "regal": {
+          "n": "Anzuchtregal",
+          "c": "#e8ecee",
+          "c2": "#9a9690"
+        },
+        "brunnen": {
+          "n": "Zapfstelle für heißes Wasser",
+          "c": "#9a9690",
+          "c2": "#eb3626"
+        },
+        "kuebel": {
+          "n": "Kübel aus Blech",
+          "c": "#9a9690",
+          "c2": "#3d6597"
+        }
+      },
+      "chr": {
+        "hats": [
+          "muetze",
+          "woll",
+          "kappe",
+          "kapuze"
+        ],
+        "regen": {
+          "farbe": "ocker",
+          "schnitt": "knebel",
+          "stiefel": "schieferblau"
+        },
+        "def": {
+          "top": 0,
+          "topArt": "pulli",
+          "pattern": "passe",
+          "pants": "hose",
+          "pantsC": 0,
+          "boots": 0,
+          "bootArt": "gummi",
+          "hat": "muetze",
+          "extra": "keins"
+        }
+      },
+      "anker": [
+        {
+          "k": "glas",
+          "max": 7
+        },
+        {
+          "k": "pfosten",
+          "max": 7
+        }
+      ],
+      "amb": [
+        {
+          "k": "rohre",
+          "von": 1,
+          "bis": 366,
+          "p": 1.4
+        },
+        {
+          "k": "dampf",
+          "von": 1,
+          "bis": 366,
+          "p": 0.9
+        },
+        {
+          "k": "klirren",
+          "von": 1,
+          "bis": 366,
+          "p": 0.12
+        },
+        {
+          "k": "moewe",
+          "von": 90,
+          "bis": 260,
+          "p": 0.5
+        }
+      ],
+      "music": {
+        "voice": "langspil",
+        "scale": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          9,
+          11
+        ],
+        "penta": [
+          0,
+          2,
+          4,
+          7,
+          9
+        ],
+        "progs": [
+          [
+            0,
+            4,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            4,
+            0
+          ],
+          [
+            0,
+            5,
+            1,
+            4
+          ],
+          [
+            0,
+            4,
+            5,
+            0
+          ]
+        ],
+        "rootOff": -5,
+        "bpmScale": 0.8,
+        "densScale": 0.68
+      },
+      "birdCalls": [
+        {
+          "k": "rotdrossel",
+          "von": 75,
+          "bis": 215,
+          "p": 2
+        },
+        {
+          "k": "goldregen",
+          "von": 85,
+          "bis": 250,
+          "p": 1
+        },
+        {
+          "k": "bekassine",
+          "von": 105,
+          "bis": 200,
+          "p": 0.9
+        },
+        {
+          "k": "regenbrach",
+          "von": 125,
+          "bis": 215,
+          "p": 0.7
+        },
+        {
+          "k": "kuestensee",
+          "von": 135,
+          "bis": 225,
+          "p": 0.5
+        },
+        {
+          "k": "schneeammer",
+          "p": 0.5
+        },
+        {
+          "k": "kolkrabe",
+          "p": 0.7
+        },
+        {
+          "k": "lachmoewe",
+          "von": 70,
+          "bis": 260,
+          "p": 0.4
+        }
+      ],
+      "say": {
+        "nt_weide": [
+          "Sjáið þið, nýtt gras!",
+          "Jæja, flytjum girðinguna."
+        ],
+        "nt_schur": [
+          "Kyrr núna, þetta er alveg að verða búið.",
+          "Hvílík ull!"
+        ],
+        "nt_wolle": [
+          "Mjúkt og hlýtt.",
+          "Úr þessu verður lopapeysa."
+        ],
+        "nt_kaese": [
+          "Þetta verður góður ostur.",
+          "Hræra, sigta og salta."
+        ],
+        "nt_lock": [
+          "Komdu hingað, prakkarinn þinn!",
+          "Út úr beðinu, hér er matur."
+        ],
+        "nt_raupe": [
+          "Velkomnar, litlu lirfur.",
+          "Svona litlar og svona svangar."
+        ],
+        "nt_laub": [
+          "Þurr lauf, þetta dugar í nokkra daga."
+        ],
+        "nt_kokon": [
+          "Einn þráður, næstum kílómetri á lengd.",
+          "Sjáðu hvernig hann glitrar!"
+        ],
+        "nt_seide": [
+          "Silki úr eigin garði!",
+          "Létt eins og ekki neitt."
+        ],
+        "nt_fuehr": [
+          "Allar í röð, komið þið!",
+          "Nú leitum við að sniglum."
+        ],
+        "nt_raum": [
+          "Hér er meira pláss.",
+          "Ein hæð í viðbót."
+        ],
+        "nt_honig": [
+          "Mmm, þvílík lykt!",
+          "Eins og fljótandi gull.",
+          "Bara ein skeið til að smakka."
+        ],
+        "nt_milben": [
+          "Þetta er ykkur fyrir bestu.",
+          "Nú getur veturinn komið."
+        ],
+        "nt_futter": [
+          "Gjörið svo vel, sykurvatn fyrir veturinn.",
+          "Drekkið þið nú vel."
+        ],
+        "nt_schwarm": [
+          "Náði ykkur!",
+          "Róleg, hér er nýtt heimili."
+        ],
+        "nt_schwarm_weg": [
+          "Hæ, hvert eruð þið að fara?",
+          "Bíðið þið aðeins!"
+        ],
+        "nt_bau": [
+          "Hér kemur húsið.",
+          "Fyrst staurarnir, svo þakið.",
+          "Þetta verður notalegt."
+        ],
+        "nt_da": [
+          "Velkomin heim!",
+          "Jæja, hvernig líst ykkur á?",
+          "Loksins eruð þið komin."
+        ],
+        "nt_runde": [
+          "Þá eru öll orðin södd.",
+          "Ferskt vatn og nóg að borða.",
+          "Verði ykkur að góðu."
+        ],
+        "nt_ei": [
+          "Sjáðu, enn þá volgt.",
+          "Duglegar hænur í dag.",
+          "Takk fyrir mig."
+        ],
+        "nt_streicheln": [
+          "{x}, hvað segir þú gott?",
+          "Elsku {x}.",
+          "Svona, svona, {x}."
+        ],
+        "nt_frei": [
+          "Út með ykkur, finnið sniglana!",
+          "Skemmtið ykkur, en látið kálið vera."
+        ],
+        "nt_rein": [
+          "Jæja, öll inn aftur.",
+          "Göngutúrinn er búinn."
+        ],
+        "nt_putz": [
+          "Hér megið þið róta að vild.",
+          "Takk fyrir hjálpina með jörðina."
+        ],
+        "nt_husch": [
+          "Uss, út úr beðinu!",
+          "Nei, þetta er kvöldmaturinn minn!"
+        ],
+        "nt_fuchs": [
+          "Æ, lúgan var opin í nótt.",
+          "Eru öll heil? Guði sé lof."
+        ],
+        "nt_zaun": [
+          "Nú er beðið í friði.",
+          "Girðingin er komin upp."
+        ],
+        "cover": [
+          "Góða nótt, litla beð.",
+          "Hlý sæng fyrir jörðina.",
+          "Svona, nú getur þú hvílt þig."
+        ],
+        "empty": [
+          "Best að tæma áður en frýs.",
+          "Þá springur ekkert í vetur.",
+          "Sjáumst í vor."
+        ],
+        "mend": [
+          "Sprungan er farin.",
+          "Eins og nýtt!",
+          "Nú lekur ekkert."
+        ],
+        "poop": [
+          "Nei, þetta er ekki kattasandur!",
+          "Hanska á, þá er þetta ekkert mál.",
+          "Ekki í moltuna, takk."
+        ],
+        "net": [
+          "Netið er komið á.",
+          "Berin eru handa okkur.",
+          "Vel strekkt, þá festist enginn."
+        ],
+        "twigs": [
+          "Fínn felustaður.",
+          "Hér má allt vera svolítið villt.",
+          "Einhver flytur örugglega inn."
+        ],
+        "nest": [
+          "Skyldi einhver flytja inn?",
+          "Lítið hús með góðu útsýni.",
+          "Nú bíðum við eftir vorinu."
+        ],
+        "water": [
+          "Nú vökvum við hægt og rólega.",
+          "Drekktu bara, nóg er af vatninu.",
+          "Alveg niður að rótum."
+        ],
+        "spray": [
+          "Burt með ykkur, blaðlýs!",
+          "Smá sturta fyrir laufin.",
+          "Líka undir blöðin."
+        ],
+        "comp": [
+          "Svart gull.",
+          "Ormarnir hafa unnið vel.",
+          "Verði ykkur að góðu, plöntur."
+        ],
+        "leaf": [
+          "Þetta lauf má fara.",
+          "Nú loftar betur um.",
+          "Miklu snyrtilegra svona."
+        ],
+        "braun": [
+          "Smá þurrefni út í.",
+          "Þá hverfur lyktin.",
+          "Blanda vel saman."
+        ],
+        "kwasser": [
+          "Moltan er of þurr.",
+          "Smá sopi fyrir ormana.",
+          "Rök eins og svampur, þannig á hún að vera."
+        ],
+        "weed": [
+          "Haugarfinn gefst aldrei upp.",
+          "Með rót og öllu.",
+          "Þetta fer beint í salatið."
+        ],
+        "slug": [
+          "Þarna ertu, snigill!",
+          "Út með þig, í kuldann.",
+          "Ekki í salatið mitt."
+        ],
+        "tie": [
+          "Smá stuðningur.",
+          "Nú stendur þú bein og fín.",
+          "Ekki of fast."
+        ],
+        "fleece": [
+          "Teppi yfir nóttina.",
+          "Það kólnar í kvöld.",
+          "Svona, nú er hlýtt."
+        ],
+        "turn": [
+          "Hræra vel í þessu.",
+          "Úff, þetta tekur á.",
+          "Loft í moltuna!"
+        ],
+        "roof": [
+          "Þakið er komið á.",
+          "Nú helst laufið þurrt.",
+          "Rigndu bara, okkur er sama."
+        ],
+        "cut": [
+          "Smá klipping.",
+          "Nú kemst ljósið að.",
+          "Snyrtilegt og fínt."
+        ],
+        "plant": [
+          "Lítil fræ, stórir draumar.",
+          "Vaxið þið nú vel.",
+          "Velkomin í hlýjuna."
+        ],
+        "clear": [
+          "Takk fyrir allt.",
+          "Nú er pláss fyrir eitthvað nýtt.",
+          "Jæja, þessu er lokið."
+        ],
+        "pile": [
+          "Laufhrúga handa litlu dýrunum.",
+          "Hér er skjól í vetur.",
+          "Þetta fær að liggja."
+        ],
+        "done": [
+          "Þá er þetta komið.",
+          "Vel gert!",
+          "Nú á ég skilið kaffi."
+        ],
+        "pre": [
+          "Fyrst í litla potta.",
+          "Undir lampann með ykkur.",
+          "Bráðum kíkja þau upp."
+        ],
+        "Tcut": [
+          "Nú kemst ljósið inn í krónuna.",
+          "Ein grein í einu.",
+          "Tréð þakkar fyrir sig."
+        ],
+        "Tthin": [
+          "Færri ávextir, en stærri.",
+          "Fyrirgefðu, litla fíkja.",
+          "Þetta er best fyrir tréð."
+        ],
+        "TwaterT": [
+          "Stór sopi fyrir stórt tré.",
+          "Alveg niður í rætur.",
+          "Drekktu í ró og næði."
+        ],
+        "Tdisc": [
+          "Hreint í kringum stofninn.",
+          "Ekkert gras hér, takk.",
+          "Nú andar moldin."
+        ],
+        "Tstuetz": [
+          "Stoð undir greinina.",
+          "Nú má blása."
+        ],
+        "Tsturmobst": [
+          "Þetta má enn þá borða.",
+          "Tínum upp það sem datt."
+        ],
+        "TnetT": [
+          "Net yfir tréð.",
+          "Ávextirnir eru handa okkur.",
+          "Engir gestir hér í dag."
+        ],
+        "TmulchT": [
+          "Teppi yfir ræturnar.",
+          "Svona helst rakinn.",
+          "Moldin verður mjúk undir þessu."
+        ],
+        "TfleeceT": [
+          "Teppi yfir blómin.",
+          "Kuldinn fær þau ekki.",
+          "Sofðu rótt, tré."
+        ],
+        "Tband": [
+          "Belti um stofninn.",
+          "Hér stoppa skordýrin.",
+          "Smá vörn."
+        ],
+        "Tleim": [
+          "Límhringur á stofninn.",
+          "Maurar komast ekki lengra.",
+          "Passa sig, þetta klístrast."
+        ],
+        "Tfall": [
+          "Tínum upp af gólfinu.",
+          "Ekkert fer til spillis.",
+          "Þá er hreint undir trénu."
+        ],
+        "Trake": [
+          "Laufin saman í hrúgu.",
+          "Þetta skrjáfar svo fallega.",
+          "Sópað og fínt."
+        ],
+        "Tmumien": [
+          "Gamlir ávextir burt.",
+          "Þá verður næsta ár betra.",
+          "Þetta má fara."
+        ],
+        "Tmonilia": [
+          "Sjúka greinin fer strax.",
+          "Áður en það breiðist út.",
+          "Láttu þér batna, tré."
+        ],
+        "Tgraft": [
+          "Vonandi grær þetta.",
+          "Tvö tré verða eitt.",
+          "Vefja varlega."
+        ],
+        "Treiser": [
+          "Fallegur kvistur!",
+          "Þessi fer á annað tré.",
+          "Geyma vel og kalt."
+        ],
+        "tool_leiter": [
+          "Ég næ í stigann."
+        ],
+        "tool_spaten": [
+          "Hvar er skóflan?"
+        ],
+        "tool_gabel": [
+          "Ég næ í gaffalinn."
+        ],
+        "tool_rechen": [
+          "Hrífan er í kistunni."
+        ],
+        "tool_vlies": [
+          "Ég sæki dúkinn."
+        ],
+        "tool_kasten": [
+          "Ég sæki kassann."
+        ],
+        "tool_schlauch": [
+          "Slangan er við vegginn."
+        ],
+        "tool_kanne": [
+          "Fyllum könnuna."
+        ],
+        "tool_schirm": [
+          "Regnhlíf? Í þessum vindi?"
+        ],
+        "tool_maeher": [
+          "Kindurnar slá betur."
+        ],
+        "pick": [
+          "Sjáðu þessa fallegu uppskeru!",
+          "Beint í körfuna.",
+          "Þetta verður góður kvöldmatur."
+        ],
+        "pet_own": [
+          "{x}, elskan mín.",
+          "Liggur þú við rörið, {x}?",
+          "{x}, svona mjúkt skinn!"
+        ],
+        "pet_dog": [
+          "{x}, duglegur hundur!",
+          "Komdu, {x}!",
+          "{x}, viltu klór á bak við eyrað?"
+        ],
+        "build_go": [
+          "Höldum áfram að byggja.",
+          "Hamar, naglar, af stað!",
+          "Eitt skref í einu."
+        ],
+        "build_wait": [
+          "Ekki í þessu veðri.",
+          "Bíðum aðeins, þetta reddast.",
+          "Kaffi fyrst, svo sjáum við til."
+        ],
+        "build_weiter": [
+          "Áfram með smjörið!",
+          "Þetta er alveg að koma.",
+          "Bráðum er þetta búið."
+        ],
+        "build_done": [
+          "Komið! Lítur vel út.",
+          "Þetta stendur af sér storminn.",
+          "Jæja, þetta reddaðist."
+        ],
+        "vorh": [
+          "Nú kom góð hugmynd.",
+          "Hér mætti gera eitthvað fallegt.",
+          "Byrjum bara."
+        ],
+        "vorh_frage": [
+          "Má ég stinga upp á einu?",
+          "Hvað finnst þér um þetta?",
+          "Hér væri hægt að byggja."
+        ],
+        "rute": [
+          "Gömlu greinarnar burt.",
+          "Klipp! Næsta ár koma ber.",
+          "Nú loftar um runnann."
+        ],
+        "gh_waerme": [
+          "Aðeins meiri hita hér.",
+          "Rörið er orðið hlýtt og gott.",
+          "Vatnið kemur beint úr jörðinni."
+        ],
+        "gh_licht": [
+          "Best að kveikja á ljósunum.",
+          "Hér er alltaf sumar.",
+          "Bleikt ljós í myrkrinu."
+        ],
+        "gh_hummel": [
+          "Velkomnar, hunangsflugur!",
+          "Opnum varlega.",
+          "Nú suðar aftur í húsinu."
+        ],
+        "gh_pinsel": [
+          "Eitt blóm í einu.",
+          "Ég er fluga í dag.",
+          "Varlega með penslinum."
+        ],
+        "gh_naehr": [
+          "Ný næring í vatnið.",
+          "Meira handa rótunum.",
+          "Dælan malar eins og köttur."
+        ],
+        "gh_arm": [
+          "Ætlar þú að hjálpa mér?",
+          "Þessi verður aldrei þreyttur.",
+          "Góður, vélmenni!"
+        ],
+        "gh_aus": [
+          "Æ, rafmagnið er farið.",
+          "Þá kveikjum við á kertum.",
+          "Heita vatnið rennur samt."
+        ],
+        "gh_topf": [
+          "Ahh, heiti potturinn!",
+          "Hér er gott að vera.",
+          "Snjór á nefinu, hiti á tánum."
+        ],
+        "form_bau": [
+          "Byrjum á því stóra.",
+          "Lag fyrir lag.",
+          "Þetta verður sérstakt beð."
+        ],
+        "jauche": [
+          "Oj, þvílík lykt! En plönturnar elska þetta.",
+          "Halda fyrir nefið og hella.",
+          "Vel þynnt, annars brennur allt."
+        ],
+        "wald_pflanz": [
+          "Einn daginn verður þetta skógur.",
+          "Vaxtu hægt og vel.",
+          "Hvað gerir þú ef þú villist í íslenskum skógi? Stendur upp."
+        ],
+        "huelle_bau": [
+          "Hlýtt hús í hlýju húsi.",
+          "Fyrst að mæla.",
+          "Nú getum við sáð fyrr."
+        ],
+        "hauf": [
+          "Þarf að lofta aðeins út.",
+          "Úff, heitt hér inni.",
+          "Smá ferskt loft."
+        ],
+        "hzu": [
+          "Lokum, svo hitinn fari ekki.",
+          "Það er farið að kólna.",
+          "Aftur hlýtt og notalegt."
+        ],
+        "pet": [
+          "Halló, litla vinkona.",
+          "Svona mjúkt.",
+          "Komdu fljótt aftur."
+        ],
+        "th_gen": [
+          "Þetta reddast.",
+          "Jæja.",
+          "Það er gott að vera hér."
+        ],
+        "th_rain": [
+          "Rigningin hljómar svo notalega á glerinu.",
+          "Lárétt rigning í dag.",
+          "Úti rignir, inni vex."
+        ],
+        "th_hot": [
+          "Gætum okkar á hitanum í dag.",
+          "Tuttugu stig, þvílík hitabylgja!",
+          "Smá skuggi væri góður."
+        ],
+        "th_cold": [
+          "Úff, hvað það blæs úti.",
+          "Gluggaveður í dag.",
+          "Hér inni er hlýtt, sem betur fer."
+        ],
+        "th_spr": [
+          "Lóan er komin!",
+          "Dagarnir lengjast.",
+          "Gleðilegt sumar, þótt enn snjói."
+        ],
+        "th_sum": [
+          "Ótrúlega bjart svona seint að kvöldi.",
+          "Sólin sest varla.",
+          "Hver þarf að sofa í júní?"
+        ],
+        "th_aut": [
+          "Það er farið að dimma aftur.",
+          "Haustið kemur alltaf með látum.",
+          "Berin eru orðin blá í móanum."
+        ],
+        "th_win": [
+          "Það er bara myrkur úti ennþá.",
+          "Loksins hætti að snjóa.",
+          "Kannski sjást norðurljósin í kvöld."
+        ],
+        "th_cat": [
+          "Halló kisa, komstu í hitann?",
+          "Þessi köttur á húsið, ekki ég.",
+          "Þú mátt sitja hér hjá rörinu."
+        ],
+        "th_bee": [
+          "Hunangsflugurnar vinna vel í dag.",
+          "Suð, suð, suð.",
+          "Takk fyrir hjálpina, litla fluga."
+        ],
+        "th_bird": [
+          "Heyrðu, þröstur á þakinu!",
+          "Hver syngur þarna úti?",
+          "Krummi er kominn í heimsókn."
+        ],
+        "th_mor": [
+          "Góðan daginn, gróðurhús.",
+          "Kaffi, svo garðurinn.",
+          "Dögg á öllum rúðum."
+        ],
+        "th_eve": [
+          "Takk fyrir daginn.",
+          "Kvöldið er svo rólegt hér.",
+          "Nú slökkvum við bráðum."
+        ],
+        "th_tall": [
+          "Vá, hvað þú hefur stækkað!",
+          "Bráðum nær þetta upp í þak.",
+          "Ljósið gerir kraftaverk."
+        ],
+        "th_wet": [
+          "Blautt, en það þornar.",
+          "Föt til skiptis, alltaf.",
+          "Rörið þurrkar sokkana."
+        ],
+        "th_phone": [
+          "Hvað segir Veðurstofan?",
+          "Best að skrifa þetta hjá sér.",
+          "Gul viðvörun, auðvitað."
+        ],
+        "th_mowed": [
+          "Vel gert, kindur.",
+          "Snöggt og fínt gras.",
+          "Lyktar eins og sumar."
+        ],
+        "th_watch": [
+          "Horfum bara aðeins.",
+          "Þetta er besti staðurinn.",
+          "Allt vex, alveg af sjálfu sér."
+        ],
+        "rast_ende": [
+          "Jæja, áfram með þetta!",
+          "Kaffið var gott.",
+          "Aftur í moldina."
+        ],
+        "rast_durst": [
+          "Æ, það þarf að vökva!",
+          "Vatnið fyrst, svo meira kaffi."
+        ],
+        "feed": [
+          "Matur handa snjótittlingunum.",
+          "Gjörið svo vel, litlu fuglar.",
+          "Það er langt til vors."
+        ],
+        "scare": [
+          "Þú passar beðin fyrir mig.",
+          "Glæsileg peysa!",
+          "Hræddu nú þrestina svolítið."
+        ],
+        "deko": [
+          "Mjög notalegt.",
+          "Hér vil ég sitja.",
+          "Nú vantar bara kaffi."
+        ],
+        "pond": [
+          "Lítil tjörn, mikið líf.",
+          "Himinninn speglast í vatninu.",
+          "Alveg slétt í dag."
+        ],
+        "rinse": [
+          "Skolum þetta aðeins.",
+          "Hreint og fínt.",
+          "Moldin fer af."
+        ],
+        "boar_schaden": [
+          "Mús! Þetta eru jarðarberin mín!",
+          "Hver hefur verið að narta hér?"
+        ],
+        "boar_weg": [
+          "Músin sneri við.",
+          "Engar mýs í dag."
+        ],
+        "boar_zaun": [
+          "Nú kemst engin mús inn.",
+          "Þétt og gott."
+        ],
+        "dig_corner": [
+          "Hér mátt þú grafa eins og þú vilt.",
+          "Gaman hjá þér!",
+          "Bara ekki í beðin."
+        ],
+        "bath": [
+          "Bað handa fuglunum.",
+          "Lítill heitur pottur fyrir þresti.",
+          "Hreint vatn á hverjum degi."
+        ],
+        "bath_move": [
+          "Hér er betri staður.",
+          "Nú sjá þeir köttinn í tíma.",
+          "Svona er þetta fínt."
+        ],
+        "jacke_an": [
+          "Jakkann á, það er blautt úti.",
+          "Hettuna upp!",
+          "Ekkert vont veður, bara röng föt."
+        ],
+        "jacke_kalt": [
+          "Brr, hvar er úlpan?",
+          "Lopapeysan er ekki nóg í dag.",
+          "Vettlinga líka."
+        ],
+        "jacke_aus": [
+          "Ahh, hlýjan. Af með jakkann.",
+          "Hér þarf enga úlpu.",
+          "Hengjum þetta við rörið."
+        ],
+        "schneemann": [
+          "Búum til snjókarl!",
+          "Fyrst stór kúla.",
+          "Þessi snjór er alveg mátulegur."
+        ],
+        "schneemann_da": [
+          "Komið! Halló, snjókarl.",
+          "Þú passar pottinn."
+        ],
+        "schneeball": [
+          "Burt með þig!",
+          "Þetta var bara til að hræða þig."
+        ],
+        "dusche": [
+          "Úff, kalt!",
+          "Fyrst sturta, svo potturinn."
+        ],
+        "baden": [
+          "Kalt, en hressandi.",
+          "Smá sundsprettur."
+        ],
+        "abkuehl": [
+          "Kalt vatn í andlitið.",
+          "Ahh, miklu betra."
+        ],
+        "follow_next": [
+          "Næst á dagskrá: {x}."
+        ],
+        "free_spot": [
+          "Hér er enn þá laust pláss."
+        ],
+        "comp_empty": [
+          "Moltan er búin. Meira í haust."
+        ],
+        "no_free_bed": [
+          "Allt fullt í augnablikinu."
+        ],
+        "poop_clean": [
+          "Oj, tökum þetta upp. Ekki í moltuna."
+        ],
+        "hedge_plant": [
+          "Skjól fyrir vindinum."
+        ],
+        "hedge_cut": [
+          "Bein og fín."
+        ],
+        "craft_scare": [
+          "Tvö prik og gömul lopapeysa."
+        ],
+        "craft_nest": [
+          "Passleg stærð fyrir lítinn fugl."
+        ],
+        "fish_feed": [
+          "Bara smávegis, takk."
+        ]
+      },
+      "water": {
+        "quellen": [
+          {
+            "k": "tonne",
+            "n": "Regentank",
+            "art": "regen",
+            "kap": [
+              1000,
+              2000
+            ],
+            "foerder": "selbst",
+            "t": "Sammelt den Regen vom Glasdach. Davon gibt es hier reichlich."
+          },
+          {
+            "k": "hahn",
+            "n": "Wasserhahn",
+            "art": "leitung",
+            "kap": null,
+            "foerder": "selbst",
+            "t": "Kaltes Wasser aus der Leitung, ohne Chlor und fast unbegrenzt."
+          }
+        ],
+        "geraete": [
+          {
+            "k": "kanne",
+            "n": "Gießkanne",
+            "foerder": "hand",
+            "eff": 1,
+            "quellen": [
+              "tonne",
+              "hahn"
+            ]
+          },
+          {
+            "k": "pumpe",
+            "n": "Pumpe am Regentank",
+            "foerder": "strom",
+            "eff": 1,
+            "quellen": [
+              "tonne"
+            ]
+          },
+          {
+            "k": "schlauch",
+            "n": "Gartenschlauch",
+            "foerder": "selbst",
+            "eff": 1,
+            "quellen": [
+              "hahn"
+            ]
+          },
+          {
+            "k": "tropf",
+            "n": "Tropfschlauch",
+            "foerder": "strom",
+            "eff": 0.78,
+            "quellen": [
+              "tonne",
+              "hahn"
+            ]
+          }
+        ]
+      },
+      "intro": [
+        [
+          "Willkommen in Hveragerði",
+          "Draußen ist es dunkel und kalt, drinnen wächst der Salat. Das heiße Wasser für dein Glashaus kommt aus der Erde."
+        ],
+        [
+          "Wärme und Licht",
+          "An der Wand hängt eine Anzeige. Dort verteilst du Wärme und Lampenstunden, wenn du magst. Sonst macht es deine Figur."
+        ],
+        [
+          "Der Hof",
+          "Durch die Glastür geht es hinaus: Dort steht der heiße Topf, und es ist Platz für Hühner und Schafe."
+        ]
+      ],
+      "pause": {
+        "n": "Kaffeepause",
+        "kopf": "Kaffee trinken",
+        "ort": [
+          "bank",
+          "stuhl",
+          "werkbank",
+          "schwelle",
+          "rasenrand"
+        ],
+        "heiss": [
+          "schwelle",
+          "bank"
+        ],
+        "regen": [
+          "bank",
+          "werkbank",
+          "schwelle"
+        ],
+        "schatten": 30,
+        "dauer": [
+          22,
+          44
+        ],
+        "essen": [
+          "rugbraud",
+          "skyr",
+          "kleina"
+        ],
+        "trinken": [
+          "kaffee"
+        ],
+        "sprueche": [
+          "Einn bolli af kaffi bjargar deginum.",
+          "Brauðið er enn volgt.",
+          "Fáum okkur smá skyr.",
+          "Það er gott að vera inni núna.",
+          "Kaffi og kleina, meira þarf ekki.",
+          "Hlustaðu á regnið á glerinu."
+        ]
+      },
+      "haltbar": {
+        "ort": "glas",
+        "n": "Vorräte",
+        "t": "Brot aus der heißen Erde, Gläser und getrocknete Schoten.",
+        "sachen": [
+          {
+            "id": "rugbraud",
+            "n": "Rúgbrauð",
+            "t": "Roggenteig im Topf, einen Tag lang in der heißen Erde vergraben. Dunkel, süßlich und saftig.",
+            "kg": 1.5,
+            "tage": 1,
+            "von": 1,
+            "bis": 366,
+            "art": "erde",
+            "c": "dunkelholz",
+            "form": "kugel",
+            "say": "Á morgun er brauðið tilbúið."
+          },
+          {
+            "id": "rabarbarasulta",
+            "n": "Rhabarbermarmelade (rabarbarasulta)",
+            "t": "Rhabarber und Zucker, lange eingekocht. Gehört zu Lamm und in den Kuchen.",
+            "k": "h",
+            "kg": 1,
+            "tage": 1,
+            "von": 60,
+            "bis": 300,
+            "art": "glas",
+            "c": "zinnober",
+            "form": "kugel",
+            "say": "Sultan er alveg eins og hjá ömmu."
+          },
+          {
+            "id": "gurkur",
+            "n": "Eingelegte Gurken (súrar gúrkur)",
+            "t": "Mit Dill in Salzlake.",
+            "k": "U",
+            "kg": 1,
+            "tage": 10,
+            "von": 1,
+            "bis": 366,
+            "art": "gaer",
+            "c": "oliv",
+            "form": "streifen",
+            "say": "Nú mega gúrkurnar bíða."
+          },
+          {
+            "id": "eldpipar_t",
+            "n": "Getrocknete Chilis (þurrkaður eldpipar)",
+            "t": "An der Schnur über dem Heizrohr.",
+            "k": "é",
+            "kg": 0.1,
+            "tage": 7,
+            "von": 1,
+            "bis": 366,
+            "c": "zinnober",
+            "form": "bund",
+            "say": "Þetta verður sterkt!"
+          }
+        ]
+      },
+      "wild": {
+        "k": "maus",
+        "n": "Waldmaus (hagamús)",
+        "t": "Sucht im Herbst und Winter die Wärme und nascht an Erdbeeren, Salat und Rüben."
+      },
+      "birds": [
+        {
+          "k": "rotdrossel",
+          "n": "Rotdrossel (skógarþröstur)",
+          "ro": [
+            "wurm",
+            "beere"
+          ],
+          "pl": "Rotdrosseln",
+          "p": [
+            0.45,
+            0.45,
+            0.65,
+            0.92,
+            0.95,
+            0.95,
+            0.92,
+            0.9,
+            0.85,
+            0.8,
+            0.55,
+            0.45
+          ],
+          "wo": "boden",
+          "fh": 1,
+          "pt": 1,
+          "t": "Der häufigste Gartenvogel Islands. Zieht im März ein und singt dann aus jeder Birke."
+        },
+        {
+          "k": "birkenzeisig",
+          "n": "Birkenzeisig (auðnutittlingur)",
+          "pl": "Birkenzeisige",
+          "p": [
+            0.75,
+            0.75,
+            0.75,
+            0.65,
+            0.65,
+            0.65,
+            0.65,
+            0.65,
+            0.65,
+            0.65,
+            0.75,
+            0.75
+          ],
+          "wo": "sitz",
+          "fh": 1,
+          "pt": 1,
+          "t": "Klein, mit roter Kappe. Hängt kopfüber in den Birken und kommt im Winter ans Futter."
+        },
+        {
+          "k": "star",
+          "n": "Star (stari)",
+          "ro": [
+            "laus",
+            "beere"
+          ],
+          "pl": "Stare",
+          "p": [
+            0.8,
+            0.8,
+            0.8,
+            0.75,
+            0.75,
+            0.75,
+            0.75,
+            0.75,
+            0.75,
+            0.75,
+            0.8,
+            0.8
+          ],
+          "wo": "boden",
+          "fh": 1,
+          "pt": 1,
+          "t": "Brütet erst seit den 1940er Jahren in Island, heute zieht er gern in Nistkästen ein."
+        },
+        {
+          "k": "amsel",
+          "n": "Amsel (svartþröstur)",
+          "p": [
+            0.65,
+            0.65,
+            0.65,
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            0.65,
+            0.65
+          ],
+          "wo": "boden",
+          "fh": 1,
+          "pt": 1,
+          "t": "Brütet seit etwa 2000 in den Gärten im Südwesten."
+        },
+        {
+          "k": "schneeammer",
+          "n": "Schneeammer (snjótittlingur)",
+          "p": [
+            0.9,
+            0.9,
+            0.75,
+            0.4,
+            0.25,
+            0.2,
+            0.2,
+            0.2,
+            0.3,
+            0.55,
+            0.8,
+            0.9
+          ],
+          "wo": "boden",
+          "fh": 1,
+          "pt": 1,
+          "wg": 1,
+          "t": "Im Winter kommt sie in Schwärmen ans Haus. Körner streuen hat Tradition."
+        },
+        {
+          "k": "kolkrabe",
+          "n": "Kolkrabe (hrafn)",
+          "p": [
+            0.75,
+            0.75,
+            0.75,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.75,
+            0.75
+          ],
+          "wo": "sitz",
+          "pt": 1,
+          "t": "Klug und frech. Viele Höfe haben ihr eigenes Rabenpaar, das im Winter vorbeischaut."
+        },
+        {
+          "k": "goldregen",
+          "n": "Goldregenpfeifer (lóa)",
+          "p": [
+            0,
+            0,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0,
+            0
+          ],
+          "wo": "boden",
+          "pt": 2,
+          "t": "Der Frühlingsbote: Wenn die erste Lóa gesehen wird, steht es in den Nachrichten."
+        },
+        {
+          "k": "regenbrach",
+          "n": "Regenbrachvogel (spói)",
+          "p": [
+            0,
+            0,
+            0,
+            0,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0,
+            0,
+            0,
+            0
+          ],
+          "wo": "boden",
+          "pt": 2,
+          "t": "Sein langer Triller heißt vellandi. Man sagt, dann ist der letzte Frost vorbei."
+        },
+        {
+          "k": "bekassine",
+          "n": "Bekassine (hrossagaukur)",
+          "p": [
+            0.04,
+            0.04,
+            0.04,
+            0.42,
+            0.42,
+            0.42,
+            0.42,
+            0.42,
+            0.42,
+            0.04,
+            0.04,
+            0.04
+          ],
+          "wo": "boden",
+          "pt": 2,
+          "t": "Im Flug meckert sie mit den Schwanzfedern. Früher las man daraus, wie das Jahr wird."
+        },
+        {
+          "k": "rotschenkel",
+          "n": "Rotschenkel (stelkur)",
+          "p": [
+            0.05,
+            0.05,
+            0.05,
+            0.35,
+            0.35,
+            0.35,
+            0.35,
+            0.35,
+            0.35,
+            0.05,
+            0.05,
+            0.05
+          ],
+          "wo": "boden",
+          "pt": 2,
+          "t": "Steht auf jedem Zaunpfahl und warnt laut vor jedem Besucher."
+        },
+        {
+          "k": "austernfischer",
+          "n": "Austernfischer (tjaldur)",
+          "p": [
+            0.08,
+            0.08,
+            0.38,
+            0.38,
+            0.38,
+            0.38,
+            0.38,
+            0.38,
+            0.38,
+            0.08,
+            0.08,
+            0.08
+          ],
+          "wo": "boden",
+          "pt": 2,
+          "t": "Brütet gern auf Kiesdächern und stochert auf Rasenflächen nach Würmern."
+        },
+        {
+          "k": "bachstelze",
+          "n": "Bachstelze (maríuerla)",
+          "p": [
+            0,
+            0,
+            0,
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            0,
+            0,
+            0
+          ],
+          "wo": "boden",
+          "pt": 1,
+          "t": "Wippt über den Hof und nistet unter dem Vordach. Sie überwintert in Westafrika."
+        },
+        {
+          "k": "steinschm",
+          "n": "Steinschmätzer (steindepill)",
+          "p": [
+            0,
+            0,
+            0,
+            0.35,
+            0.35,
+            0.35,
+            0.35,
+            0.35,
+            0.35,
+            0,
+            0,
+            0
+          ],
+          "wo": "boden",
+          "pt": 2,
+          "t": "Mag Lava und Steinmauern. Beim Auffliegen blitzt der weiße Bürzel."
+        },
+        {
+          "k": "wiesenpieper",
+          "n": "Wiesenpieper (þúfutittlingur)",
+          "p": [
+            0,
+            0,
+            0,
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0,
+            0,
+            0
+          ],
+          "wo": "boden",
+          "pt": 1,
+          "t": "Der häufigste Singvogel der offenen Landschaft."
+        },
+        {
+          "k": "scricciolo",
+          "n": "Zaunkönig (músarrindill)",
+          "p": [
+            0.42,
+            0.42,
+            0.42,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.42,
+            0.42
+          ],
+          "wo": "sitz",
+          "pt": 2,
+          "t": "Der isländische Zaunkönig ist größer und dunkler als der bei uns. Sein Name heißt Mäusebruder."
+        },
+        {
+          "k": "goldhaehn",
+          "n": "Wintergoldhähnchen (glókollur)",
+          "p": [
+            0.35,
+            0.35,
+            0.35,
+            0.28,
+            0.28,
+            0.28,
+            0.28,
+            0.28,
+            0.28,
+            0.28,
+            0.35,
+            0.35
+          ],
+          "wo": "sitz",
+          "pt": 3,
+          "t": "Lebt erst seit den 1990er Jahren in Island, in den angepflanzten Fichten."
+        },
+        {
+          "k": "kuestensee",
+          "n": "Küstenseeschwalbe (kría)",
+          "p": [
+            0,
+            0,
+            0,
+            0,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0,
+            0,
+            0,
+            0
+          ],
+          "wo": "sitz",
+          "pt": 2,
+          "t": "Fliegt jedes Jahr bis in die Antarktis und zurück. Am Nest greift sie jeden an."
+        },
+        {
+          "k": "lachmoewe",
+          "n": "Lachmöwe (hettumáfur)",
+          "p": [
+            0.12,
+            0.12,
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.12,
+            0.12,
+            0.12
+          ],
+          "wo": "sitz",
+          "pt": 1,
+          "t": "Folgt im Frühling dem Traktor und wartet auf dem Dachfirst auf Reste."
+        },
+        {
+          "k": "graugans",
+          "n": "Graugans (grágæs)",
+          "p": [
+            0.03,
+            0.03,
+            0.03,
+            0.28,
+            0.28,
+            0.28,
+            0.28,
+            0.28,
+            0.28,
+            0.28,
+            0.03,
+            0.03
+          ],
+          "wo": "boden",
+          "pt": 2,
+          "t": "Weidet auf den Wiesen am Fluss, im Herbst in großen Trupps."
+        },
+        {
+          "k": "singschwan",
+          "n": "Singschwan (álft)",
+          "p": [
+            0.18,
+            0.18,
+            0.18,
+            0.12,
+            0.12,
+            0.12,
+            0.12,
+            0.12,
+            0.12,
+            0.12,
+            0.18,
+            0.18
+          ],
+          "wo": "boden",
+          "pt": 3,
+          "t": "Der größte Vogel hier. Manche bleiben im Winter an warmen Quellen."
+        },
+        {
+          "k": "merlin",
+          "n": "Merlin (smyrill)",
+          "p": [
+            0.2,
+            0.2,
+            0.2,
+            0.16,
+            0.16,
+            0.16,
+            0.16,
+            0.16,
+            0.16,
+            0.16,
+            0.2,
+            0.2
+          ],
+          "wo": "sitz",
+          "pt": 3,
+          "t": "Der kleinste Falke Islands jagt Pieper und Drosseln dicht über dem Boden."
+        },
+        {
+          "k": "bergfink",
+          "n": "Bergfink (fjallafinka)",
+          "p": [
+            0.18,
+            0.18,
+            0.18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.18,
+            0.18,
+            0.18
+          ],
+          "wo": "boden",
+          "fh": 1,
+          "pt": 3,
+          "wg": 1,
+          "t": "Seltener Gast, den Herbststürme von Skandinavien herübertragen."
+        },
+        {
+          "k": "taube",
+          "n": "Ringeltaube (hringdúfa)",
+          "p": [
+            0.08,
+            0.08,
+            0.08,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.14,
+            0.08,
+            0.08
+          ],
+          "wo": "boden",
+          "pt": 3,
+          "t": "Brütet nur vereinzelt in alten Gärten im Süden."
+        }
+      ],
+      "wip": false,
+      "ownLook": true,
+      "startTag": 3,
+      "treibhaus": {
+        "waerme": {
+          "einheiten": 6,
+          "start": [
+            3,
+            1,
+            1
+          ]
+        },
+        "lampen": {
+          "stunden": 36,
+          "stufe": 2
+        },
+        "licht": [
+          1,
+          3,
+          8,
+          15,
+          21,
+          23,
+          21,
+          17,
+          10,
+          5,
+          1,
+          0
+        ],
+        "ausfall": true,
+        "rinne": true,
+        "arm": true,
+        "topf": true
+      },
+      "grund": {
+        "rasen": "Drinnen liegen Beete und Wege. Das Gras im Hof halten die Schafe kurz.",
+        "hecken": "Hier wächst alles unter Glas, eine Hecke braucht es nicht.",
+        "igel": "In Island gibt es keine Igel.",
+        "huette": "Das Werkzeug liegt in der Kiste neben der Haustür."
+      },
+      "schneemann": {
+        "kugeln": 2
+      },
+      "strom": "netz",
+      "house": {
+        "bild": "wellblech",
+        "seite": "W",
+        "w": 3.9,
+        "d": 1.8
+      },
+      "gelaende": {
+        "innen": "haus",
+        "hof": {
+          "d": 3.2,
+          "tuer": 2.2,
+          "topf": 4.7,
+          "boden": "oliv"
+        }
+      },
+      "recipes": [
+        [
+          "tomatsupa",
+          "Tomatensuppe (tómatsúpa)",
+          {
+            "T": 0.8,
+            "b": 0.03
+          }
+        ],
+        [
+          "kjotsupa",
+          "Lammsuppe mit Rüben (kjötsúpa)",
+          {
+            "ó": 0.35,
+            "P": 0.3,
+            "C": 0.2
+          }
+        ],
+        [
+          "rofustappa",
+          "Rübenstampf (rófustappa)",
+          {
+            "ó": 0.8
+          }
+        ],
+        [
+          "plokk",
+          "Fischpfanne mit Kartoffeln (plokkfiskur)",
+          {
+            "P": 0.5,
+            "Z": 0.15
+          }
+        ],
+        [
+          "graenkal",
+          "Grünkohl aus der Pfanne",
+          {
+            "á": 0.35
+          }
+        ],
+        [
+          "jardarber",
+          "Erdbeeren mit Skyr",
+          {
+            "R": 0.3
+          }
+        ],
+        [
+          "agurkusalat",
+          "Gurkensalat mit Dill",
+          {
+            "U": 0.6,
+            "X": 0.03
+          }
+        ],
+        [
+          "wasabi",
+          "Saibling mit frischem Wasabi",
+          {
+            "ú": 0.05
+          }
+        ],
+        [
+          "pylsa",
+          "Pylsa mit allem",
+          {
+            "Z": 0.1,
+            "U": 0.15
+          }
+        ],
+        [
+          "bananabraud",
+          "Bananenbrot (bananabrauð)",
+          {
+            "Ba": 0.8
+          }
+        ],
+        [
+          "fikjur",
+          "Feigen auf Rúgbrauð",
+          {
+            "Fi": 0.3,
+            "h:rugbraud": 1
+          }
+        ],
+        [
+          "hjonabands",
+          "Hjónabandssæla, der Eheglück-Kuchen",
+          {
+            "h:rabarbarasulta": 1
+          }
+        ],
+        [
+          "braudsupa",
+          "Brotsuppe (brauðsúpa)",
+          {
+            "h:rugbraud": 1
+          }
+        ],
+        [
+          "chilisosa",
+          "Scharfe Tomatensoße",
+          {
+            "T": 0.7,
+            "é": 0.03
+          }
+        ],
+        [
+          "eggjasalat",
+          "Eiersalat auf Rúgbrauð",
+          {
+            "n:ei": 3,
+            "c": 0.02
+          }
+        ],
+        [
+          "kartoflur",
+          "Kartoffeln in Karamell (brúnaðar kartöflur)",
+          {
+            "P": 0.7
+          }
+        ],
+        [
+          "raudkal",
+          "Rote Bete vom Blech",
+          {
+            "V": 0.6,
+            "t": 0.01
+          }
+        ]
+      ],
+      "bloomMsg": {
+        "T": "Tómatarnir eru farnir að blómstra!",
+        "R": "Hvít blóm á jarðarberjunum.",
+        "U": "Gul blóm á gúrkunum!",
+        "é": "Litla eldpiparblómið er komið.",
+        "ú": "Wasabi-ið blómstrar, það er sjaldgæft!",
+        "ö": "Fyrsta rósin er sprungin út!",
+        "c": "Graslaukurinn er með fjólubláa kolla.",
+        "M": "Morgunfrúin er vöknuð."
+      },
+      "goals": [
+        [
+          "plan",
+          "Erste Beete",
+          "Ein Beet im Glashaus neu belegt"
+        ],
+        [
+          "folge",
+          "Ohne Pause",
+          "Eine Folgekultur nach der Ernte angehängt"
+        ],
+        [
+          "ernte1",
+          "Grün im Dunkeln",
+          "Das erste Gemüse ist reif"
+        ],
+        [
+          "korbT",
+          "Tomaten-Korb",
+          "Tomaten selbst geerntet"
+        ],
+        [
+          "tomate",
+          "Rot im Schnee",
+          "Die erste Tomate ist reif"
+        ],
+        [
+          "kg10",
+          "Zehn Kilo",
+          "10 kg in einer Saison"
+        ],
+        [
+          "bienen",
+          "Hummelweide",
+          "Sechs Felder blühen gleichzeitig"
+        ],
+        [
+          "gh_hummel",
+          "Neue Mitbewohner",
+          "Einen Hummelkasten aufgestellt"
+        ],
+        [
+          "gh_rinne",
+          "Wurzeln im Wasser",
+          "Ein Beet auf Hydroponik umgebaut"
+        ],
+        [
+          "gh_arm",
+          "Helfende Hand",
+          "Einen Roboterarm gebaut"
+        ],
+        [
+          "gh_topf",
+          "Heißer Topf",
+          "Im heißen Topf im Hof gebadet"
+        ],
+        [
+          "gh_brot",
+          "Brot aus der Erde",
+          "Ein Rúgbrauð ausgegraben"
+        ],
+        [
+          "katze",
+          "Heizrohr-Freunde",
+          "Eine Nachbarskatze gestreichelt"
+        ],
+        [
+          "fleiss",
+          "Fleißig",
+          "Vierzig Arbeiten im Glashaus erledigt"
+        ],
+        [
+          "rezept1",
+          "Isländische Küche",
+          "Genug für ein Rezept geerntet"
+        ],
+        [
+          "rezepte",
+          "Kochbuch",
+          "Fünf Rezepte freigeschaltet"
+        ],
+        [
+          "baum",
+          "Tropen im Norden",
+          "Eine Banane oder einen anderen Obstbaum gepflanzt"
+        ],
+        [
+          "obst1",
+          "Eigene Banane",
+          "Das erste Obst ist reif"
+        ],
+        [
+          "vogel5",
+          "Fernglas",
+          "Fünf Vogelarten in einem Jahr gesehen"
+        ],
+        [
+          "vogel12",
+          "Vogelkundler",
+          "Zwölf Vogelarten in einem Jahr gesehen"
+        ],
+        [
+          "samen",
+          "Samenbank",
+          "Samen von acht Kulturen gesammelt"
+        ],
+        [
+          "jahr2",
+          "Zweites Jahr",
+          "Ein ganzes Jahr im Glashaus abgeschlossen"
+        ]
+      ],
+      "chapters": [
+        [
+          "Dunkle Zeit",
+          [
+            "plan",
+            "gh_topf",
+            "katze",
+            "gh_brot",
+            "ernte1"
+          ]
+        ],
+        [
+          "Das Licht kommt",
+          [
+            "gh_hummel",
+            "folge",
+            "rezept1",
+            "bienen",
+            "baum"
+          ]
+        ],
+        [
+          "Helle Nächte",
+          [
+            "tomate",
+            "korbT",
+            "gh_rinne",
+            "vogel5",
+            "fleiss",
+            "kg10"
+          ]
+        ],
+        [
+          "Herbststürme",
+          [
+            "gh_arm",
+            "rezepte",
+            "obst1",
+            "vogel12",
+            "samen",
+            "jahr2"
+          ]
+        ]
+      ],
+      "treeSay": {
+        "banane": "Bananatréð ",
+        "feige": "Fíkjutréð ",
+        "zitrone": "Sítrónutréð ",
+        "apfel": "Eplatréð ",
+        "birne": "Perutréð ",
+        "kirsche": "Kirsuberjatréð ",
+        "zwetschge": "Plómutréð ",
+        "olive": "Ólífutréð ",
+        "kaki": "Kakítréð ",
+        "yuzu": "Yuzutréð ",
+        "ume": "Úmetréð "
+      },
+      "treeMoodLine": {
+        "dry": "er þyrst.",
+        "cold": "finnur fyrir kuldanum.",
+        "bloom": "er í blóma!",
+        "heavy": "ber of marga ávexti.",
+        "sick": "er lasið.",
+        "ripe": "er með þroskaða ávexti!",
+        "dense": "er orðið of þétt."
+      },
+      "beetDe": {
+        "Tómatar & basilíka": "Tomaten & Basilikum",
+        "Salat & kryddjurtir": "Salat & Kräuter",
+        "Rófur & kartöflur": "Rüben & Kartoffeln",
+        "Jarðarber & eldpipar": "Erdbeeren & Chili"
+      },
+      "bedSay": "Beðið „{x}“ ",
+      "moodLine": {
+        "dry": "er þyrst.",
+        "hungry": "vantar næringu.",
+        "sick": "er lasið.",
+        "aphid": "er með blaðlús.",
+        "cold": "skelfur af kulda.",
+        "hurt": "hefur verið nartað í.",
+        "pee": "lyktar af hundi.",
+        "ripe": "er tilbúið til uppskeru!"
+      },
+      "listSep": " og ",
+      "cropNames": {
+        "T": "tómatar",
+        "U": "gúrkur",
+        "I": "paprika",
+        "é": "eldpipar",
+        "R": "jarðarber",
+        "S": "salat",
+        "b": "basilíka",
+        "ó": "rófur",
+        "á": "grænkál",
+        "P": "kartöflur",
+        "C": "gulrætur",
+        "ú": "wasabi",
+        "ö": "rósir",
+        "D": "radísur",
+        "N": "spínat",
+        "F": "lambasalat",
+        "K": "hnúðkál",
+        "E": "endívur",
+        "A": "blaðbeðja",
+        "V": "rauðrófur",
+        "Z": "laukur",
+        "L": "blaðlaukur",
+        "B": "baunir",
+        "Y": "kúrbítur",
+        "W": "melónur",
+        "e": "eggaldin",
+        "X": "dill",
+        "J": "steinselja",
+        "c": "graslaukur",
+        "t": "timjan",
+        "m": "mynta",
+        "M": "morgunfrú",
+        "h": "rabarbari",
+        "j": "rifsber",
+        "q": "hindber",
+        "f": "fennika",
+        "H": "ertur",
+        "Q": "grasker",
+        "G": "hunangsjurt",
+        "d": "daikon",
+        "y": "edamame",
+        "i": "shiso",
+        "n": "negi",
+        "g": "komatsuna",
+        "r": "rósmarín",
+        "s": "salvía",
+        "o": "óreganó",
+        "a": "ætiþistlar",
+        "p": "fíkjukaktus",
+        "u": "jarðskokkar",
+        "l": "maís",
+        "banane": "bananar",
+        "feige": "fíkjur",
+        "zitrone": "sítrónur",
+        "apfel": "epli",
+        "birne": "perur",
+        "kirsche": "kirsuber",
+        "zwetschge": "plómur",
+        "olive": "ólífur",
+        "kaki": "kakí",
+        "yuzu": "yuzu",
+        "ume": "úme"
+      },
+      "_g0": {
+        "name": "Gróðurhúsið",
+        "loc": "hveragerdi",
+        "lawn": {
+          "w": 14,
+          "d": 11.2
+        },
+        "trees": [
+          {
+            "id": "O1",
+            "art": "banane",
+            "v": "cavendish",
+            "ul": "kindel",
+            "s": {
+              "age": 3,
+              "G": []
+            },
+            "x": 5.3,
+            "z": -4.1
+          },
+          {
+            "id": "O2",
+            "art": "feige",
+            "v": "dottato",
+            "ul": "wurzel",
+            "s": {
+              "age": 5,
+              "G": []
+            },
+            "x": 5.4,
+            "z": 0.4
+          }
+        ],
+        "shed": {
+          "x": -6.1,
+          "z": -4.9,
+          "kit": {
+            "size": "klein",
+            "wall": "holz",
+            "roof": "pult",
+            "cover": "holz",
+            "door": "einfach",
+            "win": "kein",
+            "col": {
+              "wall": "#e8ecee",
+              "roof": "#eb3626",
+              "door": "#3d6597",
+              "frame": "#e8ecee"
+            },
+            "solar": 0
+          }
+        },
+        "heap": {
+          "x": -6.2,
+          "z": 1
+        },
+        "tankAt": {
+          "x": -6.2,
+          "z": 0.1
+        },
+        "paths": [
+          [
+            0,
+            -1.8,
+            13.6,
+            0.8
+          ],
+          [
+            -4.8,
+            0.4,
+            0.7,
+            3.6
+          ]
+        ],
+        "beds": [
+          {
+            "id": "I",
+            "name": "Tómatar & basilíka",
+            "x": -2.5,
+            "z": -3.6,
+            "type": "boden",
+            "border": "holz",
+            "h": 0.2,
+            "wc": 58,
+            "n0": 9,
+            "minr": 0.08,
+            "rows": [
+              "T.b.T.b.",
+              "..b...b.",
+              "b.T.b.T.",
+              "..b...b."
+            ]
+          },
+          {
+            "id": "II",
+            "name": "Salat & kryddjurtir",
+            "x": 1.5,
+            "z": -3.6,
+            "type": "boden",
+            "border": "holz",
+            "h": 0.2,
+            "wc": 56,
+            "n0": 8,
+            "minr": 0.08,
+            "rows": [
+              "SS.SS.cc",
+              "SS.SS.cc",
+              "JJ.DD.mm",
+              "JJ.DD.mm"
+            ]
+          },
+          {
+            "id": "III",
+            "name": "Rófur & kartöflur",
+            "x": -2.5,
+            "z": 0.1,
+            "type": "boden",
+            "border": "holz",
+            "h": 0.2,
+            "wc": 60,
+            "n0": 9,
+            "minr": 0.08,
+            "rows": [
+              "P.P.óó.á",
+              "....óó..",
+              "P.P.CC.á",
+              "....CC.."
+            ]
+          },
+          {
+            "id": "IV",
+            "name": "Jarðarber & eldpipar",
+            "x": 1.5,
+            "z": 0.1,
+            "type": "boden",
+            "border": "holz",
+            "h": 0.2,
+            "wc": 56,
+            "n0": 9,
+            "minr": 0.08,
+            "rows": [
+              "RR.RR.é.",
+              "RR.RR...",
+              "......é.",
+              "ú.ú....."
+            ]
+          }
+        ],
+        "deko": [
+          {
+            "id": "dk_is1",
+            "k": "holzbank",
+            "x": -6.2,
+            "z": -3.3,
+            "r": 1
+          },
+          {
+            "id": "dk_is2",
+            "k": "metalltisch",
+            "x": -5.4,
+            "z": -3.3,
+            "r": 0
+          }
+        ]
+      },
+      "_file": "prototype/src/js/15-region-is.js"
+    },
     "jp": {
       "n": "Japan",
       "gardenName": "東北の畑",
@@ -1957,6 +5002,27 @@
         "a": "Friert im Schneewinter ab",
         "r": "Friert im Schneewinter ab",
         "p": "Verträgt nassen Schnee und Frost nicht",
+        "é": [
+          142,
+          170
+        ],
+        "ó": [
+          195,
+          225
+        ],
+        "á": [
+          150,
+          215
+        ],
+        "ú": [
+          1,
+          1
+        ],
+        "ö": [
+          1,
+          1
+        ],
+        "banane": "Erfriert im Bergwinter",
         "birne": 1,
         "kirsche": 1,
         "zwetschge": 1,
@@ -4596,6 +7662,7 @@
         ]
       ],
       "treeSay": {
+        "banane": "バナナの木、",
         "birne": "梨の木、",
         "kirsche": "さくらんぼの木、",
         "zwetschge": "すももの木、",
@@ -4630,6 +7697,12 @@
       },
       "listSep": "と",
       "cropNames": {
+        "é": "唐辛子",
+        "ó": "ルタバガ",
+        "á": "ケール",
+        "ú": "わさび",
+        "ö": "ばら",
+        "banane": "バナナ",
         "T": "トマト",
         "b": "バジル",
         "d": "大根",
@@ -4948,6 +8021,24 @@
           50,
           300
         ],
+        "é": [
+          95,
+          165
+        ],
+        "ó": [
+          190,
+          240
+        ],
+        "á": [
+          180,
+          250
+        ],
+        "ú": "Die Sommer sind zu heiß und trocken",
+        "ö": [
+          1,
+          1
+        ],
+        "banane": "Trägt hier nur unter Glas",
         "zwetschge": 1,
         "kaki": 1,
         "yuzu": 1,
@@ -7578,6 +10669,7 @@
         ]
       ],
       "treeSay": {
+        "banane": "Il banano",
         "kaki": "Il cachi",
         "yuzu": "Lo yuzu",
         "ume": "L'ume",
@@ -7655,6 +10747,12 @@
         "h": "rabarbaro",
         "j": "ribes",
         "c": "erba cipollina",
+        "é": "peperoncini",
+        "ó": "rutabaga",
+        "á": "cavolo nero",
+        "ú": "wasabi",
+        "ö": "rose",
+        "banane": "banane",
         "d": "daikon",
         "y": "edamame",
         "i": "shiso",
@@ -8014,6 +11112,7 @@
         },
         "regions": [
           "sued",
+          "is",
           "jp"
         ]
       },
@@ -8523,6 +11622,7 @@
           }
         },
         "regions": [
+          "is",
           "lig"
         ]
       },
@@ -8625,6 +11725,7 @@
           }
         },
         "regions": [
+          "is",
           "lig"
         ]
       },
@@ -8887,6 +11988,95 @@
         "regions": [
           "jp"
         ]
+      },
+      "banane": {
+        "col": "#f4c030",
+        "unripe": "#9ec466",
+        "blos": "#eb3626",
+        "krone": "banane",
+        "n": "Banane",
+        "baum": "Bananenstaude",
+        "pl": "Bananen",
+        "k": "Ba",
+        "bloom": 150,
+        "chill": 0,
+        "triebAb": 60,
+        "frostMin": 2,
+        "evergreen": true,
+        "staude": "Eine Staude schneidet man nicht: Nach der Ernte ersetzt ein Kindel den alten Trieb",
+        "leafCol": "#6bb340",
+        "fruitS": 0.045,
+        "fruitSy": 2.1,
+        "ykg": 3.2,
+        "sizeK": 0.15,
+        "scab": null,
+        "mon": null,
+        "wick": null,
+        "wf": 0,
+        "neigh": 1,
+        "cut": "ernte",
+        "kc": 1.1,
+        "sorten": [
+          {
+            "id": "cavendish",
+            "n": "Zwerg-Cavendish",
+            "bl": 0,
+            "pl": 3,
+            "sf": 1,
+            "sc": 0.05,
+            "alt": 0.4,
+            "m": 0.11,
+            "h": 150,
+            "hl": 40,
+            "lager": "reift im Haus nach",
+            "note": "Bleibt mit zwei Metern niedrig genug fürs Glashaus. Die Früchte entstehen ohne Bestäubung"
+          },
+          {
+            "id": "rot",
+            "n": "Dacca (rote Banane)",
+            "bl": 8,
+            "pl": 3,
+            "sf": 1,
+            "sc": 0.05,
+            "alt": 0.6,
+            "m": 0.13,
+            "h": 165,
+            "hl": 35,
+            "lager": "reift im Haus nach",
+            "note": "Rötliche Schale, süß und cremig, wächst langsamer"
+          }
+        ],
+        "unterlagen": [
+          {
+            "id": "kindel",
+            "n": "eigener Wurzelstock",
+            "w": "schwach",
+            "H": 2.3,
+            "R": 1,
+            "vig": 0.7,
+            "cap": 110,
+            "ff": 2,
+            "stem": 1,
+            "root": 0.8,
+            "form": "Staude",
+            "note": "Nach der Ernte stirbt der Trieb ab, ein Kindel aus dem Wurzelstock übernimmt"
+          }
+        ],
+        "colors": {
+          "classic": {
+            "col": "@FruchtGelb",
+            "unripe": "@FruchtGruen",
+            "blos": "@Wein"
+          },
+          "paper": {
+            "col": "#e8ad2e",
+            "unripe": "#8fc255",
+            "blos": "#8e1f45"
+          }
+        },
+        "regions": [
+          "is"
+        ]
       }
     },
     "crops": {
@@ -8938,6 +12128,7 @@
         },
         "regions": [
           "sued",
+          "is",
           "jp",
           "lig"
         ]
@@ -8982,6 +12173,7 @@
         },
         "regions": [
           "sued",
+          "is",
           "jp",
           "lig"
         ]
@@ -9022,6 +12214,7 @@
         },
         "regions": [
           "sued",
+          "is",
           "jp",
           "lig"
         ]
@@ -9080,6 +12273,7 @@
         },
         "regions": [
           "sued",
+          "is",
           "jp",
           "lig"
         ]
@@ -9157,6 +12351,7 @@
         },
         "regions": [
           "sued",
+          "is",
           "jp"
         ]
       },
@@ -9177,6 +12372,7 @@
         },
         "regions": [
           "sued",
+          "is",
           "lig"
         ]
       },
@@ -9220,6 +12416,7 @@
         },
         "regions": [
           "sued",
+          "is",
           "jp",
           "lig"
         ]
@@ -9260,6 +12457,7 @@
         },
         "regions": [
           "sued",
+          "is",
           "jp",
           "lig"
         ]
@@ -9327,6 +12525,7 @@
         },
         "regions": [
           "sued",
+          "is",
           "jp",
           "lig"
         ]
@@ -9347,7 +12546,8 @@
           "paper": "#6e9f62"
         },
         "regions": [
-          "sued"
+          "sued",
+          "is"
         ]
       },
       "P": {
@@ -9412,6 +12612,7 @@
         },
         "regions": [
           "sued",
+          "is",
           "jp"
         ]
       },
@@ -9510,6 +12711,7 @@
         },
         "regions": [
           "sued",
+          "is",
           "jp",
           "lig"
         ]
@@ -9558,6 +12760,7 @@
         },
         "regions": [
           "sued",
+          "is",
           "lig"
         ]
       },
@@ -9609,6 +12812,7 @@
         },
         "regions": [
           "sued",
+          "is",
           "jp",
           "lig"
         ]
@@ -9661,6 +12865,7 @@
         },
         "regions": [
           "sued",
+          "is",
           "jp",
           "lig"
         ]
@@ -9713,6 +12918,7 @@
         },
         "regions": [
           "sued",
+          "is",
           "jp",
           "lig"
         ]
@@ -9761,6 +12967,7 @@
         },
         "regions": [
           "sued",
+          "is",
           "jp",
           "lig"
         ]
@@ -9805,6 +13012,7 @@
         },
         "regions": [
           "sued",
+          "is",
           "jp",
           "lig"
         ]
@@ -9849,6 +13057,7 @@
         },
         "regions": [
           "sued",
+          "is",
           "jp",
           "lig"
         ]
@@ -9892,7 +13101,8 @@
           "paper": "#8a9a40"
         },
         "regions": [
-          "sued"
+          "sued",
+          "is"
         ]
       },
       "A": {
@@ -9943,6 +13153,7 @@
         },
         "regions": [
           "sued",
+          "is",
           "jp",
           "lig"
         ]
@@ -10042,7 +13253,8 @@
           "paper": "#8e1f45"
         },
         "regions": [
-          "sued"
+          "sued",
+          "is"
         ]
       },
       "I": {
@@ -10089,6 +13301,7 @@
         },
         "regions": [
           "sued",
+          "is",
           "jp",
           "lig"
         ]
@@ -10141,6 +13354,7 @@
         },
         "regions": [
           "sued",
+          "is",
           "jp"
         ]
       },
@@ -10192,6 +13406,7 @@
         },
         "regions": [
           "sued",
+          "is",
           "lig"
         ]
       },
@@ -10290,6 +13505,7 @@
         },
         "regions": [
           "sued",
+          "is",
           "jp",
           "lig"
         ]
@@ -10342,6 +13558,7 @@
         },
         "regions": [
           "sued",
+          "is",
           "jp"
         ]
       },
@@ -10441,6 +13658,7 @@
         },
         "regions": [
           "sued",
+          "is",
           "jp"
         ]
       },
@@ -10488,6 +13706,7 @@
         },
         "regions": [
           "sued",
+          "is",
           "jp",
           "lig"
         ]
@@ -10679,6 +13898,7 @@
           "paper": "#8e1f45"
         },
         "regions": [
+          "is",
           "lig"
         ]
       },
@@ -10995,6 +14215,232 @@
         "regions": [
           "jp"
         ]
+      },
+      "é": {
+        "k": "é",
+        "name": "Chili",
+        "family": "Nachtschatten",
+        "yieldKg": 0.25,
+        "perennial": false,
+        "preDays": 75,
+        "pik": true,
+        "harden": true,
+        "plan": [
+          {
+            "n": "Chili",
+            "a": 145,
+            "m": 232,
+            "e": 296,
+            "hw": [
+              228,
+              296
+            ],
+            "s0": 0.45,
+            "s1": 1.1,
+            "root": [
+              15,
+              45
+            ],
+            "bio": "jungpflanze"
+          }
+        ],
+        "rel": [
+          [
+            "braucht viel Licht und warme Nächte",
+            "belegt"
+          ],
+          [
+            "wer öfter pflückt, bekommt mehr neue Blüten",
+            "plausibel"
+          ]
+        ],
+        "colors": {
+          "classic": "@R",
+          "paper": "#e3261c"
+        },
+        "regions": [
+          "is"
+        ]
+      },
+      "ó": {
+        "k": "ó",
+        "name": "Steckrübe",
+        "family": "Kohl",
+        "yieldKg": 0.55,
+        "perennial": false,
+        "preDays": null,
+        "pik": false,
+        "harden": false,
+        "plan": [
+          {
+            "n": "Steckrübe",
+            "a": 135,
+            "m": 245,
+            "e": 320,
+            "s0": 0.4,
+            "s1": 1.2,
+            "root": [
+              6,
+              55
+            ],
+            "bio": "dikot"
+          }
+        ],
+        "rel": [
+          [
+            "mag es kühl, im warmen Haus wird sie holzig",
+            "plausibel"
+          ],
+          [
+            "Kohlhernie: 4 Jahre Pause für Kohl",
+            "belegt"
+          ]
+        ],
+        "colors": {
+          "classic": "@Wein.l",
+          "paper": "#aa5774"
+        },
+        "regions": [
+          "is"
+        ]
+      },
+      "á": {
+        "k": "á",
+        "name": "Grünkohl",
+        "family": "Kohl",
+        "yieldKg": 0.5,
+        "perennial": false,
+        "preDays": 35,
+        "pik": true,
+        "harden": false,
+        "plan": [
+          {
+            "n": "Grünkohl",
+            "a": 130,
+            "m": 205,
+            "e": 340,
+            "hw": [
+              205,
+              340
+            ],
+            "s0": 0.5,
+            "s1": 1.5,
+            "root": [
+              10,
+              55
+            ],
+            "bio": "dikot"
+          }
+        ],
+        "rel": [
+          [
+            "untere Blätter zuerst ernten, oben wächst er weiter",
+            "belegt"
+          ],
+          [
+            "Kohlhernie: 4 Jahre Pause für Kohl",
+            "belegt"
+          ]
+        ],
+        "colors": {
+          "classic": "@Teal",
+          "paper": "#4a8f87"
+        },
+        "regions": [
+          "is"
+        ]
+      },
+      "ú": {
+        "k": "ú",
+        "name": "Wasabi",
+        "family": "Kohl",
+        "yieldKg": 0.2,
+        "perennial": true,
+        "preDays": null,
+        "pik": false,
+        "harden": false,
+        "plan": [
+          {
+            "n": "Wasabi",
+            "a": 1,
+            "m": 262,
+            "e": 366,
+            "hw": [
+              262,
+              360
+            ],
+            "s0": 0.6,
+            "s1": 1.3,
+            "root": [
+              12,
+              30
+            ],
+            "bio": "dikot"
+          }
+        ],
+        "rel": [
+          [
+            "braucht wenig Licht und gleichmäßig nasse, kühle Wurzeln",
+            "belegt"
+          ],
+          [
+            "über 20 °C kümmert er: am besten ins kühle Haus",
+            "plausibel"
+          ]
+        ],
+        "colors": {
+          "classic": "@LaubL",
+          "paper": "#6aa443"
+        },
+        "regions": [
+          "is"
+        ]
+      },
+      "ö": {
+        "k": "ö",
+        "name": "Rose",
+        "family": "Rosen",
+        "yieldKg": null,
+        "perennial": true,
+        "preDays": null,
+        "pik": false,
+        "harden": false,
+        "plan": [
+          {
+            "n": "Rose",
+            "a": 1,
+            "m": 140,
+            "e": 366,
+            "hw": [
+              140,
+              340
+            ],
+            "s0": 0.8,
+            "s1": 1.8,
+            "root": [
+              25,
+              70
+            ],
+            "bio": "dikot"
+          }
+        ],
+        "rel": [
+          [
+            "Blattläuse mögen junge Rosentriebe besonders",
+            "belegt"
+          ],
+          [
+            "verblühte Stiele abschneiden, dann treibt sie neu",
+            "belegt"
+          ]
+        ],
+        "colors": {
+          "classic": "@BlueteRosa",
+          "paper": "#e8a6b0"
+        },
+        "regions": [
+          "is"
+        ]
       }
     },
     "birds": {
@@ -11049,6 +14495,27 @@
             "wg": false,
             "wo": "boden"
           },
+          "is": {
+            "p": [
+              0.65,
+              0.65,
+              0.65,
+              0.6,
+              0.6,
+              0.6,
+              0.6,
+              0.6,
+              0.6,
+              0.6,
+              0.65,
+              0.65
+            ],
+            "ro": [],
+            "pt": 1,
+            "fh": true,
+            "wg": false,
+            "wo": "boden"
+          },
           "jp": {
             "p": [
               0.78,
@@ -11093,6 +14560,164 @@
               "beere"
             ],
             "pt": 1,
+            "fh": false,
+            "wg": false,
+            "wo": "boden"
+          }
+        }
+      },
+      "austernfischer": {
+        "k": "austernfischer",
+        "name": "Austernfischer",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@K",
+            "back": "@K",
+            "belly": "@Weiss",
+            "head": "@K",
+            "beak": "@Or",
+            "leg": "@P",
+            "wing": "@K",
+            "bar": "@Weiss",
+            "tail": "@K"
+          },
+          "paper": {
+            "body": "#1c1716",
+            "back": "#1c1716",
+            "belly": "#ffffff",
+            "head": "#1c1716",
+            "beak": "#e8802c",
+            "leg": "#d98d96",
+            "wing": "#1c1716",
+            "bar": "#ffffff",
+            "tail": "#1c1716"
+          }
+        },
+        "inRegions": {
+          "is": {
+            "p": [
+              0.08,
+              0.08,
+              0.38,
+              0.38,
+              0.38,
+              0.38,
+              0.38,
+              0.38,
+              0.38,
+              0.08,
+              0.08,
+              0.08
+            ],
+            "ro": [],
+            "pt": 2,
+            "fh": false,
+            "wg": false,
+            "wo": "boden"
+          }
+        }
+      },
+      "bachstelze": {
+        "k": "bachstelze",
+        "name": "Bachstelze",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@Metall",
+            "back": "@Metall",
+            "belly": "@Weiss",
+            "head": "@Weiss",
+            "cap": "@K",
+            "neck": "@K",
+            "beak": "@K",
+            "tail": "@K"
+          },
+          "paper": {
+            "body": "#a9b4b4",
+            "back": "#a9b4b4",
+            "belly": "#ffffff",
+            "head": "#ffffff",
+            "cap": "#1c1716",
+            "neck": "#1c1716",
+            "beak": "#1c1716",
+            "tail": "#1c1716"
+          }
+        },
+        "inRegions": {
+          "is": {
+            "p": [
+              0,
+              0,
+              0,
+              0.6,
+              0.6,
+              0.6,
+              0.6,
+              0.6,
+              0.6,
+              0,
+              0,
+              0
+            ],
+            "ro": [],
+            "pt": 1,
+            "fh": false,
+            "wg": false,
+            "wo": "boden"
+          }
+        }
+      },
+      "bekassine": {
+        "k": "bekassine",
+        "name": "Bekassine",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@B",
+            "back": "@B.d",
+            "belly": "@C.l",
+            "head": "@B",
+            "cap": "@K.l",
+            "eye": "@Y.l",
+            "beak": "@HolzL",
+            "tail": "@Or.d"
+          },
+          "paper": {
+            "body": "#8c5530",
+            "back": "#6d4225",
+            "belly": "#f5ebd1",
+            "head": "#8c5530",
+            "cap": "#555150",
+            "eye": "#eec262",
+            "beak": "#e3bd8a",
+            "tail": "#b56422"
+          }
+        },
+        "inRegions": {
+          "is": {
+            "p": [
+              0.04,
+              0.04,
+              0.04,
+              0.42,
+              0.42,
+              0.42,
+              0.42,
+              0.42,
+              0.42,
+              0.04,
+              0.04,
+              0.04
+            ],
+            "ro": [],
+            "pt": 2,
             "fh": false,
             "wg": false,
             "wo": "boden"
@@ -11149,6 +14774,27 @@
             "wg": true,
             "wo": "boden"
           },
+          "is": {
+            "p": [
+              0.18,
+              0.18,
+              0.18,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.18,
+              0.18,
+              0.18
+            ],
+            "ro": [],
+            "pt": 3,
+            "fh": true,
+            "wg": true,
+            "wo": "boden"
+          },
           "jp": {
             "p": [
               0.48,
@@ -11169,6 +14815,58 @@
             "fh": true,
             "wg": true,
             "wo": "boden"
+          }
+        }
+      },
+      "birkenzeisig": {
+        "k": "birkenzeisig",
+        "name": "Birkenzeisig",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@B.l",
+            "back": "@B",
+            "belly": "@C.l",
+            "breast": "@R.l",
+            "head": "@B.l",
+            "cap": "@R",
+            "beak": "@Y",
+            "tail": "@B.d"
+          },
+          "paper": {
+            "body": "#a98064",
+            "back": "#8c5530",
+            "belly": "#f5ebd1",
+            "breast": "#ea5c55",
+            "head": "#a98064",
+            "cap": "#e3261c",
+            "beak": "#e8ad2e",
+            "tail": "#6d4225"
+          }
+        },
+        "inRegions": {
+          "is": {
+            "p": [
+              0.75,
+              0.75,
+              0.75,
+              0.65,
+              0.65,
+              0.65,
+              0.65,
+              0.65,
+              0.65,
+              0.65,
+              0.75,
+              0.75
+            ],
+            "ro": [],
+            "pt": 1,
+            "fh": true,
+            "wg": false,
+            "wo": "sitz"
           }
         }
       },
@@ -11631,6 +15329,162 @@
             "fh": true,
             "wg": true,
             "wo": "sitz"
+          }
+        }
+      },
+      "goldhaehn": {
+        "k": "goldhaehn",
+        "name": "Wintergoldhähnchen",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@Oliv.l",
+            "back": "@Oliv",
+            "belly": "@C",
+            "head": "@Oliv.l",
+            "cap": "@Y",
+            "beak": "@K",
+            "bar": "@C.l",
+            "tail": "@Oliv.d"
+          },
+          "paper": {
+            "body": "#a7b370",
+            "back": "#8a9a40",
+            "belly": "#f2e4c2",
+            "head": "#a7b370",
+            "cap": "#e8ad2e",
+            "beak": "#1c1716",
+            "bar": "#f5ebd1",
+            "tail": "#6c7832"
+          }
+        },
+        "inRegions": {
+          "is": {
+            "p": [
+              0.35,
+              0.35,
+              0.35,
+              0.28,
+              0.28,
+              0.28,
+              0.28,
+              0.28,
+              0.28,
+              0.28,
+              0.35,
+              0.35
+            ],
+            "ro": [],
+            "pt": 3,
+            "fh": false,
+            "wg": false,
+            "wo": "sitz"
+          }
+        }
+      },
+      "goldregen": {
+        "k": "goldregen",
+        "name": "Goldregenpfeifer",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@K.l",
+            "back": "@Y.d",
+            "belly": "@K.l",
+            "head": "@Y.d",
+            "face": "@K.l",
+            "eye": "@Weiss",
+            "beak": "@K",
+            "leg": "@K",
+            "tail": "@HolzL"
+          },
+          "paper": {
+            "body": "#555150",
+            "back": "#b58724",
+            "belly": "#555150",
+            "head": "#b58724",
+            "face": "#555150",
+            "eye": "#ffffff",
+            "beak": "#1c1716",
+            "leg": "#1c1716",
+            "tail": "#e3bd8a"
+          }
+        },
+        "inRegions": {
+          "is": {
+            "p": [
+              0,
+              0,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0,
+              0
+            ],
+            "ro": [],
+            "pt": 2,
+            "fh": false,
+            "wg": false,
+            "wo": "boden"
+          }
+        }
+      },
+      "graugans": {
+        "k": "graugans",
+        "name": "Graugans",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@SteinD",
+            "back": "@SteinD",
+            "belly": "@Stein.l",
+            "head": "@SteinD",
+            "beak": "@Or",
+            "leg": "@P",
+            "tail": "@Weiss"
+          },
+          "paper": {
+            "body": "#a39d90",
+            "back": "#a39d90",
+            "belly": "#dbd4c7",
+            "head": "#a39d90",
+            "beak": "#e8802c",
+            "leg": "#d98d96",
+            "tail": "#ffffff"
+          }
+        },
+        "inRegions": {
+          "is": {
+            "p": [
+              0.03,
+              0.03,
+              0.03,
+              0.28,
+              0.28,
+              0.28,
+              0.28,
+              0.28,
+              0.28,
+              0.28,
+              0.03,
+              0.03
+            ],
+            "ro": [],
+            "pt": 2,
+            "fh": false,
+            "wg": false,
+            "wo": "boden"
           }
         }
       },
@@ -12218,6 +16072,56 @@
           }
         }
       },
+      "kolkrabe": {
+        "k": "kolkrabe",
+        "name": "Kolkrabe",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@K",
+            "back": "@K",
+            "belly": "@K",
+            "head": "@K",
+            "beak": "@K.d",
+            "wing": "@K.d",
+            "tail": "@K.d"
+          },
+          "paper": {
+            "body": "#1c1716",
+            "back": "#1c1716",
+            "belly": "#1c1716",
+            "head": "#1c1716",
+            "beak": "#161211",
+            "wing": "#161211",
+            "tail": "#161211"
+          }
+        },
+        "inRegions": {
+          "is": {
+            "p": [
+              0.75,
+              0.75,
+              0.75,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.75,
+              0.75
+            ],
+            "ro": [],
+            "pt": 1,
+            "fh": false,
+            "wg": false,
+            "wo": "sitz"
+          }
+        }
+      },
       "kraehe": {
         "k": "kraehe",
         "name": "kraehe",
@@ -12267,6 +16171,112 @@
             "fh": false,
             "wg": false,
             "wo": "boden"
+          }
+        }
+      },
+      "kuestensee": {
+        "k": "kuestensee",
+        "name": "Küstenseeschwalbe",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@Metall",
+            "back": "@Metall",
+            "belly": "@Weiss",
+            "head": "@Weiss",
+            "cap": "@K",
+            "beak": "@R",
+            "wing": "@Metall",
+            "leg": "@R",
+            "tail": "@Weiss"
+          },
+          "paper": {
+            "body": "#a9b4b4",
+            "back": "#a9b4b4",
+            "belly": "#ffffff",
+            "head": "#ffffff",
+            "cap": "#1c1716",
+            "beak": "#e3261c",
+            "wing": "#a9b4b4",
+            "leg": "#e3261c",
+            "tail": "#ffffff"
+          }
+        },
+        "inRegions": {
+          "is": {
+            "p": [
+              0,
+              0,
+              0,
+              0,
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              0,
+              0,
+              0,
+              0
+            ],
+            "ro": [],
+            "pt": 2,
+            "fh": false,
+            "wg": false,
+            "wo": "sitz"
+          }
+        }
+      },
+      "lachmoewe": {
+        "k": "lachmoewe",
+        "name": "Lachmöwe",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@Weiss",
+            "back": "@Metall",
+            "belly": "@Weiss",
+            "head": "@B.d",
+            "beak": "@R.d",
+            "wing": "@Metall",
+            "leg": "@R.d",
+            "tail": "@Weiss"
+          },
+          "paper": {
+            "body": "#ffffff",
+            "back": "#a9b4b4",
+            "belly": "#ffffff",
+            "head": "#6d4225",
+            "beak": "#b11e16",
+            "wing": "#a9b4b4",
+            "leg": "#b11e16",
+            "tail": "#ffffff"
+          }
+        },
+        "inRegions": {
+          "is": {
+            "p": [
+              0.12,
+              0.12,
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.12,
+              0.12,
+              0.12
+            ],
+            "ro": [],
+            "pt": 1,
+            "fh": false,
+            "wg": false,
+            "wo": "sitz"
           }
         }
       },
@@ -12480,6 +16490,58 @@
             ],
             "pt": 1,
             "fh": true,
+            "wg": false,
+            "wo": "sitz"
+          }
+        }
+      },
+      "merlin": {
+        "k": "merlin",
+        "name": "Merlin",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@Metall.d",
+            "back": "@Metall.d",
+            "belly": "@HolzL",
+            "breast": "@Or.d",
+            "head": "@Metall.d",
+            "beak": "@K",
+            "leg": "@Y",
+            "tail": "@Metall.d"
+          },
+          "paper": {
+            "body": "#848c8c",
+            "back": "#848c8c",
+            "belly": "#e3bd8a",
+            "breast": "#b56422",
+            "head": "#848c8c",
+            "beak": "#1c1716",
+            "leg": "#e8ad2e",
+            "tail": "#848c8c"
+          }
+        },
+        "inRegions": {
+          "is": {
+            "p": [
+              0.2,
+              0.2,
+              0.2,
+              0.16,
+              0.16,
+              0.16,
+              0.16,
+              0.16,
+              0.16,
+              0.16,
+              0.2,
+              0.2
+            ],
+            "ro": [],
+            "pt": 3,
+            "fh": false,
             "wg": false,
             "wo": "sitz"
           }
@@ -12856,6 +16918,115 @@
           }
         }
       },
+      "regenbrach": {
+        "k": "regenbrach",
+        "name": "Regenbrachvogel",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@B.l",
+            "back": "@B",
+            "belly": "@C",
+            "head": "@B.l",
+            "cap": "@B.d",
+            "eye": "@C.l",
+            "beak": "@K",
+            "leg": "@Metall.d",
+            "tail": "@B"
+          },
+          "paper": {
+            "body": "#a98064",
+            "back": "#8c5530",
+            "belly": "#f2e4c2",
+            "head": "#a98064",
+            "cap": "#6d4225",
+            "eye": "#f5ebd1",
+            "beak": "#1c1716",
+            "leg": "#848c8c",
+            "tail": "#8c5530"
+          }
+        },
+        "inRegions": {
+          "is": {
+            "p": [
+              0,
+              0,
+              0,
+              0,
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              0,
+              0,
+              0,
+              0
+            ],
+            "ro": [],
+            "pt": 2,
+            "fh": false,
+            "wg": false,
+            "wo": "boden"
+          }
+        }
+      },
+      "rotdrossel": {
+        "k": "rotdrossel",
+        "name": "Rotdrossel",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@B",
+            "back": "@B",
+            "belly": "@C.l",
+            "breast": "@Or.d",
+            "head": "@B",
+            "beak": "@Y.d",
+            "eye": "@C.l",
+            "tail": "@B.d"
+          },
+          "paper": {
+            "body": "#8c5530",
+            "back": "#8c5530",
+            "belly": "#f5ebd1",
+            "breast": "#b56422",
+            "head": "#8c5530",
+            "beak": "#b58724",
+            "eye": "#f5ebd1",
+            "tail": "#6d4225"
+          }
+        },
+        "inRegions": {
+          "is": {
+            "p": [
+              0.45,
+              0.45,
+              0.65,
+              0.92,
+              0.95,
+              0.95,
+              0.92,
+              0.9,
+              0.85,
+              0.8,
+              0.55,
+              0.45
+            ],
+            "ro": [
+              "wurm",
+              "beere"
+            ],
+            "pt": 1,
+            "fh": true,
+            "wg": false,
+            "wo": "boden"
+          }
+        }
+      },
       "rotk": {
         "k": "rotk",
         "name": "Rotkehlchen",
@@ -12950,6 +17121,56 @@
           }
         }
       },
+      "rotschenkel": {
+        "k": "rotschenkel",
+        "name": "Rotschenkel",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@B",
+            "back": "@B",
+            "belly": "@C.l",
+            "head": "@B",
+            "beak": "@R",
+            "leg": "@R",
+            "tail": "@Weiss"
+          },
+          "paper": {
+            "body": "#8c5530",
+            "back": "#8c5530",
+            "belly": "#f5ebd1",
+            "head": "#8c5530",
+            "beak": "#e3261c",
+            "leg": "#e3261c",
+            "tail": "#ffffff"
+          }
+        },
+        "inRegions": {
+          "is": {
+            "p": [
+              0.05,
+              0.05,
+              0.05,
+              0.35,
+              0.35,
+              0.35,
+              0.35,
+              0.35,
+              0.35,
+              0.05,
+              0.05,
+              0.05
+            ],
+            "ro": [],
+            "pt": 2,
+            "fh": false,
+            "wg": false,
+            "wo": "boden"
+          }
+        }
+      },
       "rotschw": {
         "k": "rotschw",
         "name": "rotschw",
@@ -13027,6 +17248,60 @@
           }
         }
       },
+      "schneeammer": {
+        "k": "schneeammer",
+        "name": "Schneeammer",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@Weiss",
+            "back": "@B.l",
+            "belly": "@Weiss",
+            "head": "@C.l",
+            "cap": "@HolzL",
+            "beak": "@Y.d",
+            "wing": "@K.l",
+            "bar": "@Weiss",
+            "tail": "@K.l"
+          },
+          "paper": {
+            "body": "#ffffff",
+            "back": "#a98064",
+            "belly": "#ffffff",
+            "head": "#f5ebd1",
+            "cap": "#e3bd8a",
+            "beak": "#b58724",
+            "wing": "#555150",
+            "bar": "#ffffff",
+            "tail": "#555150"
+          }
+        },
+        "inRegions": {
+          "is": {
+            "p": [
+              0.9,
+              0.9,
+              0.75,
+              0.4,
+              0.25,
+              0.2,
+              0.2,
+              0.2,
+              0.3,
+              0.55,
+              0.8,
+              0.9
+            ],
+            "ro": [],
+            "pt": 1,
+            "fh": true,
+            "wg": true,
+            "wo": "boden"
+          }
+        }
+      },
       "scricciolo": {
         "k": "scricciolo",
         "name": "scricciolo",
@@ -13060,6 +17335,27 @@
           }
         },
         "inRegions": {
+          "is": {
+            "p": [
+              0.42,
+              0.42,
+              0.42,
+              0.3,
+              0.3,
+              0.3,
+              0.3,
+              0.3,
+              0.3,
+              0.3,
+              0.42,
+              0.42
+            ],
+            "ro": [],
+            "pt": 2,
+            "fh": false,
+            "wg": false,
+            "wo": "sitz"
+          },
           "jp": {
             "p": [
               0.55,
@@ -13177,6 +17473,56 @@
             "fh": false,
             "wg": false,
             "wo": "luft"
+          }
+        }
+      },
+      "singschwan": {
+        "k": "singschwan",
+        "name": "Singschwan",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@Weiss",
+            "back": "@Weiss",
+            "belly": "@Weiss",
+            "head": "@Weiss",
+            "beak": "@Y",
+            "leg": "@K",
+            "tail": "@Weiss"
+          },
+          "paper": {
+            "body": "#ffffff",
+            "back": "#ffffff",
+            "belly": "#ffffff",
+            "head": "#ffffff",
+            "beak": "#e8ad2e",
+            "leg": "#1c1716",
+            "tail": "#ffffff"
+          }
+        },
+        "inRegions": {
+          "is": {
+            "p": [
+              0.18,
+              0.18,
+              0.18,
+              0.12,
+              0.12,
+              0.12,
+              0.12,
+              0.12,
+              0.12,
+              0.12,
+              0.18,
+              0.18
+            ],
+            "ro": [],
+            "pt": 3,
+            "fh": false,
+            "wg": false,
+            "wo": "boden"
           }
         }
       },
@@ -13392,6 +17738,30 @@
             "wg": false,
             "wo": "boden"
           },
+          "is": {
+            "p": [
+              0.8,
+              0.8,
+              0.8,
+              0.75,
+              0.75,
+              0.75,
+              0.75,
+              0.75,
+              0.75,
+              0.75,
+              0.8,
+              0.8
+            ],
+            "ro": [
+              "laus",
+              "beere"
+            ],
+            "pt": 1,
+            "fh": true,
+            "wg": false,
+            "wo": "boden"
+          },
           "lig": {
             "p": [
               0.72,
@@ -13411,6 +17781,60 @@
               "beere"
             ],
             "pt": 1,
+            "fh": false,
+            "wg": false,
+            "wo": "boden"
+          }
+        }
+      },
+      "steinschm": {
+        "k": "steinschm",
+        "name": "Steinschmätzer",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@Metall.d",
+            "back": "@Metall.d",
+            "belly": "@C.l",
+            "breast": "@HolzL",
+            "head": "@Metall.d",
+            "mask": "@K",
+            "beak": "@K",
+            "wing": "@K.l",
+            "tail": "@Weiss"
+          },
+          "paper": {
+            "body": "#848c8c",
+            "back": "#848c8c",
+            "belly": "#f5ebd1",
+            "breast": "#e3bd8a",
+            "head": "#848c8c",
+            "mask": "#1c1716",
+            "beak": "#1c1716",
+            "wing": "#555150",
+            "tail": "#ffffff"
+          }
+        },
+        "inRegions": {
+          "is": {
+            "p": [
+              0,
+              0,
+              0,
+              0.35,
+              0.35,
+              0.35,
+              0.35,
+              0.35,
+              0.35,
+              0,
+              0,
+              0
+            ],
+            "ro": [],
+            "pt": 2,
             "fh": false,
             "wg": false,
             "wo": "boden"
@@ -13544,6 +17968,27 @@
             ],
             "ro": [],
             "pt": 1,
+            "fh": false,
+            "wg": false,
+            "wo": "boden"
+          },
+          "is": {
+            "p": [
+              0.08,
+              0.08,
+              0.08,
+              0.14,
+              0.14,
+              0.14,
+              0.14,
+              0.14,
+              0.14,
+              0.14,
+              0.08,
+              0.08
+            ],
+            "ro": [],
+            "pt": 3,
             "fh": false,
             "wg": false,
             "wo": "boden"
@@ -13760,6 +18205,56 @@
           }
         }
       },
+      "wiesenpieper": {
+        "k": "wiesenpieper",
+        "name": "Wiesenpieper",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@Oliv",
+            "back": "@Oliv.d",
+            "belly": "@C.l",
+            "head": "@Oliv",
+            "beak": "@HolzL",
+            "leg": "@P",
+            "tail": "@Oliv.d"
+          },
+          "paper": {
+            "body": "#8a9a40",
+            "back": "#6c7832",
+            "belly": "#f5ebd1",
+            "head": "#8a9a40",
+            "beak": "#e3bd8a",
+            "leg": "#d98d96",
+            "tail": "#6c7832"
+          }
+        },
+        "inRegions": {
+          "is": {
+            "p": [
+              0,
+              0,
+              0,
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0,
+              0,
+              0
+            ],
+            "ro": [],
+            "pt": 1,
+            "fh": false,
+            "wg": false,
+            "wo": "boden"
+          }
+        }
+      },
       "zeisig": {
         "k": "zeisig",
         "name": "zeisig",
@@ -13842,6 +18337,30 @@
           "sued"
         ]
       },
+      "brandur": {
+        "id": "brandur",
+        "colors": {
+          "classic": {
+            "fur": "@Or",
+            "dark": "@Or.d",
+            "light": "@C.l",
+            "pink": "@P.l",
+            "eye": "@LaubL",
+            "ink": "@B.d"
+          },
+          "paper": {
+            "fur": "#e8802c",
+            "dark": "#b56422",
+            "light": "#f5ebd1",
+            "pink": "#e3aab0",
+            "eye": "#6aa443",
+            "ink": "#6d4225"
+          }
+        },
+        "regions": [
+          "is"
+        ]
+      },
       "chachamaru": {
         "id": "chachamaru",
         "colors": {
@@ -13864,6 +18383,30 @@
         },
         "regions": [
           "jp"
+        ]
+      },
+      "doppa": {
+        "id": "doppa",
+        "colors": {
+          "classic": {
+            "fur": "@Grau",
+            "dark": "@MetallD",
+            "light": "@Grau.l",
+            "pink": "@P.l",
+            "eye": "@LaubL",
+            "ink": "@K"
+          },
+          "paper": {
+            "fur": "#9a9690",
+            "dark": "#6f7a7c",
+            "light": "#b3b0ac",
+            "pink": "#e3aab0",
+            "eye": "#6aa443",
+            "ink": "#1c1716"
+          }
+        },
+        "regions": [
+          "is"
         ]
       },
       "kinako": {
@@ -14110,6 +18653,64 @@
           "lig"
         ]
       },
+      "skuggi": {
+        "id": "skuggi",
+        "colors": {
+          "classic": {
+            "fur": "@K.l",
+            "dark": "@K",
+            "light": "@K.l",
+            "pink": "@Holz.d",
+            "eye": "@Y",
+            "ink": "@K",
+            "stripe": false
+          },
+          "paper": {
+            "fur": "#555150",
+            "dark": "#1c1716",
+            "light": "#555150",
+            "pink": "#9d744b",
+            "eye": "#e8ad2e",
+            "ink": "#1c1716",
+            "stripe": false
+          }
+        },
+        "regions": [
+          "is"
+        ]
+      },
+      "snaelda": {
+        "id": "snaelda",
+        "colors": {
+          "classic": {
+            "fur": "@Weiss",
+            "dark": "@C.d",
+            "light": "@Weiss",
+            "pink": "@P",
+            "eye": "@Oliv",
+            "ink": "@B.d",
+            "patch": [
+              "@Or",
+              "@K.l"
+            ]
+          },
+          "paper": {
+            "fur": "#ffffff",
+            "dark": "#bdb297",
+            "light": "#ffffff",
+            "pink": "#d98d96",
+            "eye": "#8a9a40",
+            "ink": "#6d4225",
+            "patch": [
+              "#e8802c",
+              "#555150"
+            ]
+          }
+        },
+        "regions": [
+          "is"
+        ]
+      },
       "willy": {
         "id": "willy",
         "colors": {
@@ -14147,7 +18748,11 @@
       "moka",
       "onigiri",
       "hoshigaki",
-      "ocha"
+      "ocha",
+      "kaffee",
+      "skyr",
+      "rugbraud",
+      "kleina"
     ],
     "ambSynths": [
       "glocke",
@@ -14155,12 +18760,16 @@
       "zikade",
       "frosch",
       "grille",
-      "windspiel"
+      "windspiel",
+      "klirren",
+      "rohre",
+      "dampf"
     ],
     "musVoices": [
       "classic",
       "med",
-      "koto"
+      "koto",
+      "langspil"
     ],
     "birdCallSynths": [
       "chirp",
@@ -14177,7 +18786,15 @@
       "scricciolo",
       "nebelkraehe",
       "uguisu",
-      "mejiro"
+      "mejiro",
+      "rotdrossel",
+      "schneeammer",
+      "kolkrabe",
+      "goldregen",
+      "regenbrach",
+      "bekassine",
+      "kuestensee",
+      "lachmoewe"
     ],
     "sayKeys": [
       "cover",
@@ -15593,6 +20210,134 @@
           "label": "SAYS (Basis)",
           "status": "ok",
           "detail": "143/143 (Quelle: 64-sprueche.js)"
+        }
+      ]
+    },
+    "is": {
+      "okCount": 20,
+      "errCount": 0,
+      "total": 20,
+      "pct": 100,
+      "items": [
+        {
+          "id": "schema",
+          "label": "Schema (REGELWERK.md)",
+          "status": "ok",
+          "detail": "vollständig"
+        },
+        {
+          "id": "ownLook",
+          "label": "ownLook",
+          "status": "ok",
+          "detail": "true"
+        },
+        {
+          "id": "gardenName",
+          "label": "gardenName",
+          "status": "ok",
+          "detail": "Gróðurhúsið"
+        },
+        {
+          "id": "trees",
+          "label": "trees",
+          "status": "ok",
+          "detail": "banane, feige, zitrone, apfel"
+        },
+        {
+          "id": "crops",
+          "label": "crops + win",
+          "status": "ok",
+          "detail": "35 Kulturen"
+        },
+        {
+          "id": "birds",
+          "label": "birds (≥15 + Sprites + Rollen)",
+          "status": "ok",
+          "detail": "23 Arten"
+        },
+        {
+          "id": "cats",
+          "label": "cats (classic + paper)",
+          "status": "ok",
+          "detail": "4 Katzen"
+        },
+        {
+          "id": "fauna",
+          "label": "fauna.schnecke",
+          "status": "ok",
+          "detail": "bestaeuber, nuetzling"
+        },
+        {
+          "id": "pause",
+          "label": "pause (RASTDRAW)",
+          "status": "ok",
+          "detail": "rugbraud, skyr, kleina, kaffee"
+        },
+        {
+          "id": "amb",
+          "label": "amb (AMBK)",
+          "status": "ok",
+          "detail": "rohre, dampf, klirren, moewe"
+        },
+        {
+          "id": "music",
+          "label": "music (MUSV)",
+          "status": "ok",
+          "detail": "langspil (0,2,4,7,9)"
+        },
+        {
+          "id": "birdCalls",
+          "label": "birdCalls (CALLK)",
+          "status": "ok",
+          "detail": "8 Rufe"
+        },
+        {
+          "id": "tanks",
+          "label": "tanks + labels",
+          "status": "ok",
+          "detail": "ibc, tonne / Regentank"
+        },
+        {
+          "id": "edge",
+          "label": "edge / pergola",
+          "status": "ok",
+          "detail": "S: lavawall"
+        },
+        {
+          "id": "intro",
+          "label": "intro",
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "g0",
+          "label": "g0() Startgarten",
+          "status": "ok",
+          "detail": "2 Bäume, 4 Beete, 2 Deko"
+        },
+        {
+          "id": "chrDef",
+          "label": "chr.def Outfit",
+          "status": "ok",
+          "detail": "top, topArt, pattern, pants, pantsC, boots, bootArt, hat, extra"
+        },
+        {
+          "id": "recipes",
+          "label": "recipes (≥6)",
+          "status": "ok",
+          "detail": "17 Rezepte"
+        },
+        {
+          "id": "goals",
+          "label": "goals + chapters",
+          "status": "ok",
+          "detail": "22 Ziele, 4 Kapitel"
+        },
+        {
+          "id": "say",
+          "label": "SAYS 100%",
+          "status": "ok",
+          "detail": "143/143"
         }
       ]
     },

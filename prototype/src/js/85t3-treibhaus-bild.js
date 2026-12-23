@@ -1,6 +1,6 @@
 // ---------- Beheiztes Glashaus im Bild: Lampen, Rohre, Wandanzeige, Hummelkasten, Roboterarm, heißer Topf, Kerzen (85t2-treibhaus.js) ----------
 const thG = new THREE.Group(); scene.add(thG); const THB = { key: '', lampen: [], arme: {}, dampf: [], kerzen: [], balken: [], anzeige: null, kasten: null, topf: null, rohrM: null };
-// Orte: Anzeige an der Hauswand, Hummelkasten an der Nordwand daneben; vor: dort steht die Figur
+// Orte: Anzeige an der Westwand, Hummelkasten an der Nordwand daneben; vor: dort steht die Figur
 const thHausAb = () => (REG.house && REG.house.seite === 'O' ? 1 : -1);
 const anzeigeOrt = () => { const s = thHausAb(), x = s * (GARD.lawn.w / 2 - 0.1), z = -0.2 - GARD.lawn.d / 2 + 1.7; return { x, z, s, vor: { x: x - s * 0.6, z } }; };
 const hummelOrt = () => { const s = thHausAb(), x = s * (GARD.lawn.w / 2 - 1.1), z = -0.2 - GARD.lawn.d / 2 + 0.22; return { x, z, vor: { x, z: z + 0.7 } }; };

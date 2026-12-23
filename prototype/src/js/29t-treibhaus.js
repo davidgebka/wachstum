@@ -4,6 +4,7 @@
 //   lampen:  { stunden, stufe }                          Lampenstunden am Tag für alle Beete zusammen, Stufe neuer Beete
 //   licht:   [12 Monatswerte]                            Licht unter Glas ohne Lampen in mol je m² und Tag
 //   ausfall: true                                        seltener Stromausfall bei Wintersturm
+//   anbau:   { T: [[-60, 0.6], 200] }                    Pflanztage im Startgarten; [-60, 0.6]: seit 60 Tagen da und zu 60 % reif
 //   rinne, arm, topf: true                               Hydroponik, Roboterarm, heißer Topf
 // Was eingestellt ist, steht als Eingriff in ACTS (thw Wärme, thl Lampe) und gilt, bis der nächste kommt, auch über den Jahreswechsel.
 // Alles regelt sich in den Grenzen selbst: Ventile halten höchstens Wunschtemperatur, Lampen brennen nur, wenn Sonne fehlt.
@@ -24,6 +25,7 @@ const drinnen = (x, z) => !!GEL.innen && (!GEL.hof || z < hofZ());
 const vonWand = (o, hd) => { if (GEL.innen && GEL.hof) { const w = hofZ(), m = hd + 0.15; if (Math.abs(o.z - w) < m) o.z = o.z < w || 2 * m > GEL.hof.d ? w - m : w + m; } return o; };
 // Neues Land wird in einem beheizten Garten zum kühlen Glashaus
 const thKuehl = (b) => { const E = THAUS && landDef(); if (!E || !landFertig()) return false; const L = GARD.lawn; return E.seite === 'O' ? b.x > L.w / 2 - E.m : E.seite === 'W' ? b.x < E.m - L.w / 2 : E.seite === 'N' ? b.z < -0.2 - L.d / 2 + E.m : false; };
+const thPlan = (k, neu) => THAUS.anbau[k].map((e) => (Array.isArray(e) ? { a: e[0], n: CROP[k].n, vor: Math.round(e[1] * (CROP[k].m - CROP[k].a)) } : { a: e, n: CROP[k].n })).filter((e) => !neu || !e.vor);
 // Zuletzt eingestellt: der jüngste Eingriff bis zum Tag d
 const thZuletzt = (t, bid, d, y) => { let r = null, z = -1; ACTS.forEach((e) => { const q = (e.y || Y0) * 400 + e.d; if (e.t === t && e.b === bid && q <= y * 400 + d && q >= z) { r = e; z = q; } }); return r; };
 const thWaermeAt = (d, y) => { const e = THAUS && thZuletzt('thw', 'haus', d, y || st.year); if (!e) return THAUS.waerme.start.slice(); return [Math.floor(e.l / 100) % 10, Math.floor(e.l / 10) % 10, e.l % 10].map((v, i) => Math.min(THW.max[i], v)); };

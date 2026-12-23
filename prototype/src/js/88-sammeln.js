@@ -167,7 +167,7 @@ const newYear = (quiet) => {
     const yR = c.plan.find((p) => isPerennial(p.k) && p.a > 1 && p.stop == null);
     const ow = !yR ? c.plan.find((p) => !isPerennial(p.k) && p.stop == null && (p.winter || (CROP[p.k] && CROP[p.k].winter)) && p.a > 240 && endOf(p) > 350) : null;
     if (yR) c.plan = [mkPhase(yR.k, 1, dauerNeu(yR, c.b, y, quiet))];
-    else if (ueb.has(c)) { const u = ueb.get(c); c.plan = fixOverlap([u.p].concat(c.plan.filter((p) => p.a > Math.max(1, u.bis)).map((p) => mkPhase(p.k, p.a, Object.assign({}, p.v ? { v: p.v } : {}, p.ab ? { ab: p.ab } : {}, p.hk ? { hk: p.hk } : {}))))); } // wächst im beheizten Haus einfach weiter
+    else if (ueb.has(c)) { const u = ueb.get(c); c.plan = fixOverlap([u.p].concat(c.plan.filter((p) => p.a > Math.max(1, Math.min(u.bis, 99))).map((p) => mkPhase(p.k, p.a, Object.assign({}, p.v ? { v: p.v } : {}, p.ab ? { ab: p.ab } : {}, p.hk ? { hk: p.hk } : {}))))); } // wächst im beheizten Haus einfach weiter
     else if (ow) c.plan = [mkPhase(ow.k, 1, Object.assign({ winter: true, owFrom: ow.a }, ow.v ? { v: ow.v } : {}))];
     else c.plan = fixOverlap(c.plan.map((p) => (isPerennial(p.k) ? mkPhase(p.k, 1, dauerNeu(p, c.b, y, quiet)) : mkPhase(p.k, p.a, Object.assign(p.n !== CROP[p.k].n && !/nächstes/.test(p.n) ? { n: p.n } : {}, p.stop != null ? { stop: p.stop } : {}, p.v ? { v: p.v } : {}, p.ab ? { ab: p.ab } : {}, p.hk ? { hk: p.hk } : {})))));
   });

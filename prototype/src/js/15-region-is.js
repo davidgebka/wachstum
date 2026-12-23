@@ -1,19 +1,20 @@
 // ---------- Regionen-Paket Island (Hveragerði, um 2030; Steckbrief und Quellen: docs/regionen/island.txt) ----------
-// Ein beheiztes Glashaus am Wohnhaus: heißes Wasser aus der Erde, Pflanzenlampen im dunklen Winter, Hummeln statt Bienen, Hydroponik und ein
+// Ein beheiztes, frei stehendes Glashaus: heißes Wasser aus der Erde, Pflanzenlampen im dunklen Winter, Hummeln statt Bienen, Hydroponik und ein
 // Roboterarm. Davor ein Hof im Freien mit heißem Topf, Hühnern und Schafen. Die Mechanik steht in 29t-, 85t2- und 85t3-treibhaus*.js.
 REGDEF.is = (S) => ({
-  ...S, wip: true, ownLook: true, n: 'Island', gardenName: 'Gróðurhúsið', loc0: 'hveragerdi', startTag: 3,
-  treibhaus: { waerme: { einheiten: 6, start: [3, 1, 1] }, lampen: { stunden: 36, stufe: 2 }, licht: [1, 3, 8, 15, 21, 23, 21, 17, 10, 5, 1, 0], ausfall: true, rinne: true, arm: true, topf: true },
+  ...S, wip: false, ownLook: true, n: 'Island', gardenName: 'Gróðurhúsið', loc0: 'hveragerdi', startTag: 3,
+  treibhaus: { waerme: { einheiten: 6, start: [3, 1, 1] }, lampen: { stunden: 36, stufe: 2 }, licht: [1, 3, 8, 15, 21, 23, 21, 17, 10, 5, 1, 0],
+    anbau: { T: [[-75, 0.7], 170], b: [[-25, 0.4], 100, 230], S: [[-30, 0.5], 60, 135, 215, 300], J: [[-60, 0.7], 160], D: [[-15, 0.4], 45, 100, 170, 240, 305], P: [[-40, 0.4], 150], ó: [[-70, 0.8], 130], á: [[-80, 0.8], 190], C: [[-50, 0.5], 140], é: [[-90, 0.7]] }, ausfall: true, rinne: true, arm: true, topf: true },
   trees: ['banane', 'feige', 'zitrone', 'apfel'],
   crops: ['T', 'U', 'I', 'é', 'R', 'S', 'b', 'ó', 'á', 'P', 'C', 'ú', 'ö', 'D', 'N', 'F', 'K', 'E', 'A', 'V', 'Z', 'L', 'B', 'Y', 'W', 'e', 'X', 'J', 'c', 't', 'm', 'M', 'h', 'j', 'q'],
-  tanks: ['ibc', 'fass'], // Regenwasser vom Glasdach
+  tanks: ['ibc', 'tonne'], // Regenwasser vom Glasdach
   komposte: ['wurm', 'bokashi', 'thermo'], // Bauarten, die drinnen nicht stören
   huelle: { kasten: { n: 'Anzuchtkasten (sólreitur)', farbe: 'papier' }, tunnel: { farbe: 'schiefer' }, haus: { n: 'Glashaus (gróðurhús)', form: 'glas', farbe: 'papier', sockel: 'schiefer', t: 'Beheizt mit Wasser aus der Erde, im Winter mit Pflanzenlampen.' } },
   wald: {}, hedges: [],
-  grund: { rasen: 'Drinnen liegen Beete und Wege. Das Gras im Hof halten die Schafe kurz.', hecken: 'Hier wächst alles unter Glas, eine Hecke braucht es nicht.', igel: 'In Island gibt es keine Igel.', huette: 'Das Werkzeug liegt in der Kiste neben der Haustür.' },
+  grund: { rasen: 'Drinnen liegen Beete und Wege. Das Gras im Hof halten die Schafe kurz.', hecken: 'Hier wächst alles unter Glas, eine Hecke braucht es nicht.', igel: 'In Island gibt es keine Igel.', huette: 'Das Werkzeug liegt in der Kiste im Glashaus.' },
   rankhilfen: ['spalier', 'bambus'],
   labels: { tank: 'Regentank', tankPl: 'Regentanks', tankCrack: ' Der Tank hat einen Riss.', tank2Add: 'Zweiten Tank aufstellen', tank2Del: 'Zweiten Tank abbauen' },
-  // Startgarten: Mittelgang von der Haustür im Westen nach Osten, vier Beete, Banane und Feige am Ostende, südlich die Tür zum Hof
+  // Startgarten: Mittelgang von West nach Ost, vier Beete, Banane und Feige am Ostende, südlich die Tür zum Hof
   g0: () => ({
     name: 'Gróðurhúsið', loc: 'hveragerdi', lawn: { w: 14, d: 11.2 },
     trees: [Object.assign(banane0(), { x: 5.3, z: -4.1 }), Object.assign(feigeis0(), { x: 5.4, z: 0.4 })],
@@ -32,7 +33,7 @@ REGDEF.is = (S) => ({
   win: { ...Object.fromEntries('T U I é S b ó á P C D N F K E A V Z L B Y W e X J M'.split(' ').map((k) => [k, [1, 330]])), ...Object.fromEntries('R ú ö c t m h j q'.split(' ').map((k) => [k, [1, 330]])) },
   // Gäste aus anderen Gärten (28g-gaeste.js)
   gaeste: {
-    f: [1, 300], H: [1, 300], Q: [1, 200], X: [1, 300], G: [1, 300], d: [1, 300], y: [1, 200], i: [1, 300], n: [1, 300], g: [1, 320], r: [1, 300], s: [1, 300], o: [1, 300], a: 'Wird für das Glashaus zu groß', p: 'Wird für das Glashaus zu groß', u: 'Wird höher als das Glashaus', l: 'Wird für das Glashaus zu hoch',
+    f: [1, 300], H: [1, 300], Q: [1, 200], G: [1, 300], d: [1, 300], y: [1, 200], i: [1, 300], n: [1, 300], g: [1, 320], r: [1, 300], s: [1, 300], o: [1, 300], a: 'Wird für das Glashaus zu groß', p: 'Wird für das Glashaus zu groß', u: 'Wird höher als das Glashaus', l: 'Wird für das Glashaus zu hoch',
     olive: 1, yuzu: 1, birne: 'Wird für das Glashaus zu groß', kirsche: 'Braucht einen kalten Winter', zwetschge: 'Braucht einen kalten Winter', kaki: 'Wird für das Glashaus zu groß', ume: 'Braucht einen kalten Winter'
   },
   // Nachbarskatzen: Namen geläufig, das Wesen ist erfunden
@@ -50,6 +51,8 @@ REGDEF.is = (S) => ({
   names: { figur: ['Guðrún', 'Sigríður', 'Sólveig', 'Ásta', 'Hildur', 'Birna', 'Katrín', 'Þóra', 'Jón', 'Einar', 'Gunnar', 'Sigurjón', 'Ólafur', 'Halldór', 'Blær', 'Kári'] },
   schneemann: { kugeln: 2 },
   gesten: [{ k: 'look', p: 0.9 }, { k: 'notiz', p: 0.7, ort: 'beet' }, { k: 'werkzeug', p: 0.7 }, { k: 'stretch', p: 0.5 }, { k: 'phone', p: 0.4 }, { k: 'ferne', p: 0.7 }, { k: 'buch', p: 0.6, von: 15, bis: 24 }],
+  // Jahreszeiten nach dem Licht: Frühling ab April (erster Sommertag, sumardagurinn fyrsti, am dritten oder vierten Donnerstag im April)
+  seas: { eisVon: 0, eisBis: 0, winterEnde: 92, fruehlingEnde: 152, sommerEnde: 243 },
   strom: 'netz', can: { lawn: false, power: true, tap: true },
   water: {
     quellen: [
@@ -113,7 +116,6 @@ REGDEF.is = (S) => ({
   shed: { wall: ['holz'], roof: ['pult'], cover: ['holz'], door: ['einfach'], win: ['kein'], col: { wall: [TOPF.schnee], roof: [TOPF.zinnober], door: [TOPF.schieferblau], frame: [TOPF.schnee] }, kit: { wall: 'holz', roof: 'pult', cover: 'holz', door: 'einfach', win: 'kein', col: { wall: TOPF.schnee, roof: TOPF.zinnober, door: TOPF.schieferblau, frame: TOPF.schnee } } },
   view: { az: 145 },
   edge: { S: 'lavawall' },
-  house: { bild: 'wellblech', seite: 'W', w: 3.9, d: 1.8 },
   gelaende: { innen: 'haus', hof: { d: 3.2, tuer: 2.2, topf: 4.7, boden: 'oliv' } },
   style: 'papier',
   // Farben: Basalt, Schnee, Moos, das rote Blechdach und das rosa Licht der Pflanzenlampen
@@ -133,7 +135,7 @@ REGDEF.is = (S) => ({
       { d: 'M0 236 L90 226 L170 234 L280 220 L400 232 L540 222 L700 234 L840 220 L1000 230 L1000 300 L0 300 Z', fill: TOPF.kohle, eve: TOPF.tinte, win: TOPF.schiefer, rain: TOPF.kohle }
     ]
   },
-  props: { barrel: TOPF.schieferblau, scareCoats: [TOPF.schieferblau, TOPF.zinnober, TOPF.schiefer], scareHats: [TOPF.ocker, TOPF.schiefer] },
+  props: { wallStones: [TOPF.sand, TOPF.sand, TOPF.schnee], barrel: TOPF.schieferblau, scareCoats: [TOPF.schieferblau, TOPF.zinnober, TOPF.schiefer], scareHats: [TOPF.ocker, TOPF.schiefer] },
   era: '2030', well: 'heisswasser', werkzeug: 'leicht', scheuche: 'peysa',
   frei: { n: 'Island', was: ['pattern:passe'] },
   deko: {

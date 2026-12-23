@@ -340,7 +340,7 @@ const runSim = (o) => {
       if (BK && d < tEmpty) { beck = Math.max(0, Math.min(BK.kap, beck + (rain - et0) * BK.offen + Math.max(0, tank + zu - voll))); }
       if (d >= tEmpty) tank = 0; else tank = Math.min(voll, tank + zu);
       if (BK && d < tEmpty) { const ab = Math.min(beck, voll - tank); beck -= ab; tank += ab; } }
-    if (crackD === 999 && d >= SE.frostTonneVon && d < tEmpty && tn <= -7 && tank > 0.5 * TANK) { crackD = crackNew = d; tank = Math.min(tank, capAt(d)); }
+    if (crackD === 999 && !GEL.innen && d >= SE.frostTonneVon && d < tEmpty && tn <= -7 && tank > 0.5 * TANK) { crackD = crackNew = d; tank = Math.min(tank, capAt(d)); }
     (cmp[d] || []).forEach((e) => { const b = BEDS.find((x) => x.id === e.b); if (b) b.cells.forEach((c) => { const q = idx.get(c); if (q != null) pool[q] += 6; }); });
     // Grasschnitt als Mulch: frisch etwa 0,5 % N; eine dünne Schicht (2–3 cm) hält etwa vier Wochen, bremst die Verdunstung wie Stroh
     // und gibt Stickstoff ab (ein Drittel einer Kompostgabe je Feld). Dicke Schichten faulen, daher höchstens 2 l je Feld.

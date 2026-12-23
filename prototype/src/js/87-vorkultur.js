@@ -31,7 +31,7 @@ const sillSVG = (d) => {
 ACT.sill = () => {
   const d = Math.floor(st.day), gs = preGroups();
   let h = '<div class="kicker">Vorkultur ' + jahrT(st.year) + '</div><h2 id="dlgT">Fensterbank</h2><div class="sill">' + sillSVG(d) + '</div>';
-  h += '<div class="note">Hell und nicht zu warm (16–20 °C), sonst vergeilen die Sämlinge. Zum Auspflanzen eine Woche abhärten.' + ok('plausibel') + '</div>';
+  h += '<div class="note">Hell und nicht zu warm (16–20 °C), sonst vergeilen die Sämlinge. ' + (GEL.innen ? '' : 'Zum Auspflanzen eine Woche abhärten.') + ok('plausibel') + '</div>';
   h += gs.length ? '<table class="shop"><thead><tr><th>Kultur</th><th>Töpfe</th><th>säen</th><th>pikieren</th><th>raus</th></tr></thead><tbody>' + gs.map((o) => '<tr' + (o.s <= d && d < o.a ? ' class="on"' : '') + '><td>' + esc(o.nm) + '</td><td>' + o.n + '</td><td>' + fmt(o.s) + '</td><td>' + (PIK[o.k] ? fmt(o.s + 14) : o.k === 'P' ? 'vorkeimen' : '–') + '</td><td>' + fmt(o.a) + '</td></tr>').join('') + '</tbody></table>' : '<div class="note">Im Plan steht keine Kultur mit Vorkultur.</div>';
   modal(h);
 };

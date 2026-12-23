@@ -62,6 +62,7 @@ REGDEF.lig = (S) => ({
     F: [230, 310], G: [60, 280], K: [50, 230], P: [65, 130], Q: [105, 165], V: [75, 195], X: [65, 215], c: [60, 290],
     h: 'Mag keine heißen Sommer und braucht Winterkälte', j: 'Braucht kalte Winter, damit sie blüht',
     d: [225, 290], y: [105, 170], i: [100, 180], n: [60, 165], g: [50, 300],
+    é: [95, 165], ó: [190, 240], á: [180, 250], ú: 'Die Sommer sind zu heiß und trocken', ö: [1, 1], banane: 'Trägt hier nur unter Glas',
     zwetschge: 1, kaki: 1, yuzu: 1, ume: 1, apfel: 1, kirsche: 1
   },
   win: { W: [110, 170],
@@ -503,7 +504,7 @@ REGDEF.lig = (S) => ({
     craft_nest: ['Foro da 28 mm, perfetto per le cince.'],
     fish_feed: ['Basta un pizzico.']
   },
-  treeSay: { kaki: 'Il cachi', yuzu: 'Lo yuzu', ume: 'L\'ume', zwetschge: 'Il prugno', apfel: 'Il melo', kirsche: 'Il ciliegio', olive: 'L\'ulivo', feige: 'Il fico', zitrone: 'Il limone', birne: 'Il pero' }, beetDe: { 'Basilico & Pomodori': 'Basilikum & Tomaten', 'Carciofi & Zucchini': 'Artischocken & Zucchini', 'Erbe & Carciofi': 'Kräuter & Artischocken' }, bedSay: 'L\'aiuola «{x}»', // Baum und Beet in Sprechblasen
+  treeSay: { banane: 'Il banano', kaki: 'Il cachi', yuzu: 'Lo yuzu', ume: 'L\'ume', zwetschge: 'Il prugno', apfel: 'Il melo', kirsche: 'Il ciliegio', olive: 'L\'ulivo', feige: 'Il fico', zitrone: 'Il limone', birne: 'Il pero' }, beetDe: { 'Basilico & Pomodori': 'Basilikum & Tomaten', 'Carciofi & Zucchini': 'Artischocken & Zucchini', 'Erbe & Carciofi': 'Kräuter & Artischocken' }, bedSay: 'L\'aiuola «{x}»', // Baum und Beet in Sprechblasen
   treeMoodLine: { dry: 'ha sete.', cold: 'ha freddo in fiore.', bloom: 'è in fiore!', heavy: 'è troppo carico.', sick: 'ha la ticchiolatura.', ripe: 'è pieno di frutti maturi!', dense: 'ha la chioma troppo fitta.' },
   moodLine: { dry: 'ha sete.', hungry: 'ha fame.', sick: 'sembra malata.', aphid: 'ha gli afidi.', cold: 'ha freddo.', hurt: 'rosicchiata dalle lumache.', pee: 'sa di cane.', ripe: 'è matura!' },
   listSep: ' e ',
@@ -513,7 +514,7 @@ REGDEF.lig = (S) => ({
     A: 'bietole', S: 'insalata', E: 'indivia', C: 'carote', Z: 'cipolle', L: 'porri',
     D: 'ravanelli', N: 'spinaci', J: 'prezzemolo', M: 'fiori', R: 'fragole', t: 'timo',
     s: 'salvia', m: 'menta', P: 'patate', Q: 'zucca', K: 'cavolo rapa', X: 'aneto', V: 'barbabietole',
-    l: 'mais', u: 'topinambur', q: 'lamponi', h: 'rabarbaro', j: 'ribes', c: 'erba cipollina', d: 'daikon', y: 'edamame', i: 'shiso', n: 'cipollotto', g: 'komatsuna', G: 'facelia', F: 'valerianella',
+    l: 'mais', u: 'topinambur', q: 'lamponi', h: 'rabarbaro', j: 'ribes', c: 'erba cipollina', é: 'peperoncini', ó: 'rutabaga', á: 'cavolo nero', ú: 'wasabi', ö: 'rose', banane: 'banane', d: 'daikon', y: 'edamame', i: 'shiso', n: 'cipollotto', g: 'komatsuna', G: 'facelia', F: 'valerianella',
     olive: 'olive', feige: 'fichi', zitrone: 'limoni', birne: 'pere', apfel: 'mele',
     kirsche: 'ciliegie', zwetschge: 'prugne', kaki: 'cachi', yuzu: 'yuzu', ume: 'ume'
   }

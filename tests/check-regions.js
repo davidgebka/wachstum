@@ -34,6 +34,7 @@ const { wert, keys } = require('../tools/kern'), menge = (...s) => new Set(s.fla
 const WARE = Object.fromEntries(Object.entries(wert('NWARE')).map(([k, w]) => [k, w.art])); // Waren der Nutztiere: Kennung → Tierart
 const sayKeys = keys('SAYS').filter((k) => k !== 'rast');
 const ambKeys = menge('AMBK'), musvKeys = menge('MUSV'), callkKeys = menge('CALLK'), rastKeys = menge('RASTDRAW'), birdDrawKeys = menge('BIRDX'), obstKeys = menge('OBST'), cropKeys = menge('CROP');
+const obstK = new Set(wert('Object.keys(OBST).map((k) => OBST[k].k)')); // Kurzzeichen des Obsts im Erntekorb
 const airKeys = new Set(['rauchschw', 'mehlschw', 'segler']);
 // Farben je Stil; neue Einträge bringen ihre Farbe für beide mit (NEU, 00-katalog.js)
 const farbe = (stil, ort) => new Set([...keys(`STYLE.stile.${stil}.${ort}`), ...keys('NEU').filter((k) => wert('NEU')[k].farben && wert('NEU')[k].farben[ort])]);
@@ -101,7 +102,7 @@ for (const [k, R] of Object.entries(REGIONS)) {
     ok(`${k}: ${R.birds.length} valid birds with sprites & roles`);
   }
 
-  if (!R.fauna || !R.fauna.schnecke) bad(`${k}: missing fauna.schnecke`);
+  if (!R.fauna || !(R.fauna.schnecke || (R.grund || {}).igel)) bad(`${k}: missing fauna.schnecke`); // ohne Schneckenfresser sagt grund.igel, warum
   (R.cats || []).forEach((c) => {
     if (!catClassic.has(c.id)) bad(`${k}: cat '${c.id}' missing classic coat`);
     if (!catPaper.has(c.id)) bad(`${k}: cat '${c.id}' missing paper coat`);
@@ -158,7 +159,7 @@ for (const [k, R] of Object.entries(REGIONS)) {
     if (!Array.isArray(R.recipes) || R.recipes.length < 6) bad(`${k}: fewer than 6 regional recipes`);
     else {
       R.recipes.forEach(([id, , ing]) => Object.keys(ing).forEach((ck) => {
-        if (!cropKeys.has(ck) && !(R.haltbar && R.haltbar.sachen.some((s) => 'h:' + s.id === ck)) && !(ck.startsWith('n:') && R.nutz && R.nutz[WARE[ck.slice(2)]])) bad(`${k}: recipe '${id}' uses unknown crop '${ck}'`);
+        if (!cropKeys.has(ck) && !obstK.has(ck) && !(R.haltbar && R.haltbar.sachen.some((s) => 'h:' + s.id === ck)) && !(ck.startsWith('n:') && R.nutz && R.nutz[WARE[ck.slice(2)]])) bad(`${k}: recipe '${id}' uses unknown crop '${ck}'`);
       }));
       ok(`${k}: ${R.recipes.length} recipes valid`);
     }

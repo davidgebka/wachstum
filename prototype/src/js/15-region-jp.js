@@ -63,6 +63,7 @@ REGDEF.jp = (S) => ({
   gaeste: {
     E: [195, 225], F: [235, 275], G: [100, 250], L: [105, 170], V: [115, 190], X: [110, 200], t: [105, 250], s: [105, 250],
     e: [142, 170], f: [170, 210], o: [1, 1], a: 'Friert im Schneewinter ab', r: 'Friert im Schneewinter ab', p: 'Verträgt nassen Schnee und Frost nicht',
+    é: [142, 170], ó: [195, 225], á: [150, 215], ú: [1, 1], ö: [1, 1], banane: 'Erfriert im Bergwinter',
     birne: 1, kirsche: 1, zwetschge: 1, feige: 'Friert im Bergland meist zurück', olive: 'Erfriert im Bergwinter', zitrone: 'Erfriert im Bergwinter'
   },
   win: { W: [142, 168],
@@ -488,12 +489,12 @@ REGDEF.jp = (S) => ({
     craft_nest: ['シジュウカラにぴったりの大きさだね。'],
     fish_feed: ['ごはんは少しだけでいいよ。']
   },
-  treeSay: { birne: '梨の木、', kirsche: 'さくらんぼの木、', zwetschge: 'すももの木、', kaki: '柿の木、', yuzu: '柚子の木、', ume: '梅の木、', apfel: 'りんごの木、' }, beetDe: { '大根 & 小松菜': 'Rettich & Senfspinat', '枝豆 & 紫蘇': 'Edamame & Shiso' }, bedSay: '{x}の畑、', // Baum und Beet in Sprechblasen
+  treeSay: { banane: 'バナナの木、', birne: '梨の木、', kirsche: 'さくらんぼの木、', zwetschge: 'すももの木、', kaki: '柿の木、', yuzu: '柚子の木、', ume: '梅の木、', apfel: 'りんごの木、' }, beetDe: { '大根 & 小松菜': 'Rettich & Senfspinat', '枝豆 & 紫蘇': 'Edamame & Shiso' }, bedSay: '{x}の畑、', // Baum und Beet in Sprechblasen
   treeMoodLine: { dry: 'のどがかわいてる。', cold: '花が寒そう。', bloom: '花が咲いてるよ！', heavy: '実が多すぎて重そう。', sick: '黒星病みたい。', ripe: '実が食べごろだよ！', dense: '枝が混みすぎてるね。' },
   moodLine: { dry: 'お水がほしいみたい。', hungry: 'お腹がすいてるかも。', sick: '元気がなさそう。', aphid: 'アブラムシがいるよ。', cold: '寒そうにしてる。', hurt: 'ナメクジにかじられてる。', pee: 'わんちゃんのにおいがする。', ripe: '食べごろだよ！' },
   listSep: 'と',
   cropNames: {
-    T: 'トマト', b: 'バジル', d: '大根', y: '枝豆', i: 'しそ', n: 'ねぎ', g: '小松菜',
+    é: '唐辛子', ó: 'ルタバガ', á: 'ケール', ú: 'わさび', ö: 'ばら', banane: 'バナナ', T: 'トマト', b: 'バジル', d: '大根', y: '枝豆', i: 'しそ', n: 'ねぎ', g: '小松菜',
     U: 'きゅうり', Y: 'ズッキーニ', W: 'メロン', I: 'ピーマン', Q: 'かぼちゃ', P: 'じゃがいも',
     C: 'にんじん', Z: 'たまねぎ', S: 'レタス', B: 'いんげん', K: 'コールラビ', R: 'いちご',
     M: '花', A: 'ふだん草', H: 'えんどう', D: 'ラディッシュ', N: 'ほうれん草', J: 'パセリ',

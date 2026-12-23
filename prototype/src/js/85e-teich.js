@@ -112,7 +112,7 @@ const pondDialog = () => {
     el.querySelectorAll('[data-pk]').forEach((b) => { b.onclick = () => { kind = b.dataset.pk; draw(el); }; });
     el.querySelectorAll('[data-ps]').forEach((b) => { b.onclick = () => { size = b.dataset.ps; draw(el); }; });
   };
-  modal('<div class="kicker">Gartenteich</div><h2 id="dlgT">Was für ein Teich?</h2><div id="pondOpts"></div><div class="note">Eine flache Uferzone lässt Igel und Vögel sicher trinken. Danach wählst du den Platz im Garten.</div><div class="btnrow"><button class="btn" data-x="pondGo">Platz wählen</button></div>',
+  modal('<div class="kicker">Gartenteich</div><h2 id="dlgT">Was für ein Teich?</h2><div id="pondOpts"></div><div class="note">Eine flache Uferzone lässt Vögel und kleine Tiere sicher trinken. Danach wählst du den Platz im Garten.</div><div class="btnrow"><button class="btn" data-x="pondGo">Platz wählen</button></div>',
     (el) => { draw(el); el.querySelector('[data-x=pondGo]').onclick = () => { dlgClose = null; dlg.close(); pondPlaceStart(size, kind); }; });
 };
 ACT.pondNew = () => pondDialog();

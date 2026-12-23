@@ -72,7 +72,7 @@ const BOGEN = {
   },
   tiere: async (B) => {
     const s = await seite('pc'); await s.tag(190);
-    for (const a of await s.E('Object.keys(REG.nutz || {}).filter((k) => NUTZ[k])')) await geh(s, 'tiere', a, async () => { await s.E(`(() => { GARD.trees = []; GARD.nutz = [sanNutzEins({ k: '${a}', x: 1, z: 1.4, b: NUTZ.${a}.start[0], t: NUTZ.${a}.start[1], ex: 1, ez: -1, y: st.year - 1, d: 100, tiere: [0, 1, 2].map((i) => ({ n: 'T' + i, f: i, y: st.year - 1 })) })]; applyGarden(false); })()`); await s.cam(1, 1.2, 150, null, 30); await s.knips(B, a, 1500); });
+    for (const a of await s.E('Object.keys(REG.nutz || {}).filter((k) => NUTZ[k])')) await geh(s, 'tiere', a, async () => { await s.E(`(() => { GARD.trees = []; GARD.nutz = [sanNutzEins({ k: '${a}', x: 1, z: GEL.hof ? hofZ() + GEL.hof.d / 2 : 1.4, b: NUTZ.${a}.start[0], t: NUTZ.${a}.start[1], ex: 1, ez: -1, y: st.year - 1, d: 100, tiere: [0, 1, 2].map((i) => ({ n: 'T' + i, f: i, y: st.year - 1 })) })]; applyGarden(false); })()`); await s.cam(1, 1.2, 150, null, 30); await s.knips(B, a, 1500); });
     await s.E(`(() => { GARD.nutz = []; applyGarden(false); })()`);
     for (const a of await s.E('(REG.pets && REG.pets.arten) || []')) await geh(s, 'tiere', a, async () => { await s.E(`(() => { GARD.pets = []; CMD.petAdd('${a}'); })()`); B.push(['Haustier ' + a, Buffer.from((await s.E(`(() => { const c = document.createElement('canvas'); c.width = 512; c.height = 384; const g = c.getContext('2d'); g.fillStyle = '#d9e0cc'; g.fillRect(0, 0, 512, 384); g.scale(4, 4); PETSP['${a}'].draw(g, GARD.pets[0]); return c.toDataURL('image/jpeg', 0.9); })()`)).split(',')[1], 'base64')]); }); await s.zu();
   },

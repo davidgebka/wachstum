@@ -8,7 +8,7 @@ const edMode = () => (st.day < seas('planungBis') ? 'season' : 'now');
 // neuer Plan für ein Feld; null, wenn die Kultur nicht mehr in dieses Jahr passt
 const newPlanFor = (c, x, mode, d) => {
   if (mode === 'season' && AUFBAU[x]) return [mkPhase(x, Math.max(d, winIn(x, c.b)[0]))]; // neu gepflanzt, nicht schon seit Jahren da
-  if (mode === 'season') return x === '.' ? [] : defPlan(x);
+  if (mode === 'season') return x === '.' ? [] : defPlan(x, true);
   const keep = [];
   c.plan.forEach((p) => { if (endOf(p) <= d) keep.push(p); else if (p.a < d) keep.push(Object.assign({}, p, { stop: d })); });
   if (x === '.') return keep;

@@ -11,7 +11,7 @@ const DEKO_KAT = kat('DEKO_KAT', {
     std: { n: 'Weißer Plastikstuhl', c: TOPF.schnee, c2: TOPF.sand }
   },
   holzbank: {
-    n: 'Holzbank', desc: 'Zum Sitzen, Vespern und Schauen unter den Obstbäumen.',
+    n: 'Holzbank', desc: 'Zum Sitzen, Ausruhen und Schauen.',
     unlock: 'deko:holzbank', r: 0.75, m: [0.73, 0.25], s: 1.3,
     std: { n: 'Holzbank', c: TOPF.bronze, c2: TOPF.holz }
   },

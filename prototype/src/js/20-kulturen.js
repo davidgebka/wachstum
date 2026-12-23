@@ -146,7 +146,8 @@ const mkPhase = (k, a, o) => {
   if (late) { const m1 = Math.max(ph.m, a0 + 28); Object.assign(ph, { a: a0, m: m1, m0: m1, hw: ph.hw ? [Math.max(ph.hw[0], m1), ph.hw[1]] : null }); ph.hw0 = ph.hw ? ph.hw.slice() : null; } // Topfkräuter: nach vier Wochen ernten
   return ph;
 };
-const defPlan = (ch) => (PLAN[ch] || []).map((p) => mkPhase(p.k || ch, p.a, p.n !== CROP[p.k || ch].n ? { n: p.n } : null));
+// Im beheizten Glashaus gibt es eigene Pflanztage über das ganze Jahr (treibhaus.anbau, 29t-treibhaus.js); neu = ohne das, was am 1. Januar schon steht
+const defPlan = (ch, neu) => (THAUS && THAUS.anbau && THAUS.anbau[ch] ? thPlan(ch, neu) : PLAN[ch] || []).map((p) => mkPhase(p.k || ch, p.a, p.vor ? { vor: p.vor, vq: 1 } : p.n !== CROP[p.k || ch].n ? { n: p.n } : null));
 // Pflanzungen eines Felds dürfen sich nicht überlappen: die frühere endet, wenn die spätere beginnt
 const fixOverlap = (pl) => { pl.sort((x, y) => x.a - y.a); for (let i = 0; i + 1 < pl.length; i++) if (endOf(pl[i]) > pl[i + 1].a) pl[i].stop = pl[i + 1].a; return pl; };
 // Pflanzabstand innerhalb eines Felds (Etappe F2). Boden, Wasser und Licht rechnen weiter je Feld (30 × 30 cm); „ab“ sagt, wie dicht das Feld
