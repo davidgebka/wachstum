@@ -17,6 +17,8 @@ const HUELLE = kat('HUELLE', {
     schritte: [['frost', 3, 'Fundament'], ['any', 2, 'Rahmen aufstellen'], ['dry', 2, 'Verglasen'], ['any', 1, 'Tür und Dachfenster']] }
 });
 const HAUTO = { n: 'Automatischer Fensteröffner', t: 'Ein Zylinder mit Wachs: Es dehnt sich in der Wärme aus und drückt das Fenster auf, ganz ohne Strom. Danach lüftet es sich von selbst.', schritte: [['any', 1, 'Fensteröffner anschrauben']] };
+// Liegt der ganze Garten unter Glas (gelaende.innen), gilt dieses Klima für jedes Beet; gelüftet wird von selbst, abbauen geht nicht
+const hRaum = () => (GEL.innen ? { k: GEL.innen, y: 2000, d: 1, s: 0, auto: 1, raum: 1 } : null);
 const HACTS = ['hauf', 'hzu'], HTOTEN = 38; // ab so viel Grad drinnen nimmt jede Pflanze Schaden
 const HFRUCHT = kat('HFRUCHT', { T: 1, I: 1, U: 1, Y: 1, W: 1, Q: 1, B: 1, b: 1, e: 1 }); // trägt länger, wenn der Frost später kommt
 const hName = (k) => (REG.huelle && REG.huelle[k] && REG.huelle[k].n) || HUELLE[k].n;
@@ -73,7 +75,7 @@ const hNeuerTag = (d) => { if (Math.abs(d - hNeuT) < 2) return; if (BEDS.some((b
 // War das Spiel zu, hat die Figur gelüftet: Verpasste Tage schaden nicht
 const hFuell = (d0, d1) => { let n = 0; BEDS.forEach((b) => { if (!b.huelle || b.huelle.auto) return; for (let d = Math.max(d0, b.huelle.y === st.year ? b.huelle.d : 1); d <= d1; d++) { const t = hTask(b, d); if (t && !hasAct(t.act, b.id, d)) { ACTS.push({ t: t.act, b: b.id, d, y: st.year }); n++; } } }); return n; };
 // ---- Platz ----
-const hRand = (s) => (s && s.huelle ? HUELLE[s.huelle.k].rand : 0);
+const hRand = (s) => (s && s.huelle && !s.huelle.raum ? HUELLE[s.huelle.k].rand : 0);
 const hBeetNah = (x, z, r) => BEDS.some((b) => { const m = hRand(b); return m && Math.abs(b.x - x) < b.w / 2 + m + r && Math.abs(b.z - z) < b.d / 2 + m + r; });
 const hSperrt = (x, z, r) => hBeetNah(x, z, r) || waldNah(x, z, r);
 const HSEITE = [[0, 1], [0, -1], [1, 0], [-1, 0]]; // vorn, hinten, rechts, links
@@ -99,7 +101,7 @@ const hPlatz = (b, k, x0, z0, bl) => {
 };
 // Wege: um den Tunnel herum, in das Haus durch die Tür
 const hBlock = (b) => {
-  const h = b.huelle; if (!h || h.k === 'kasten') return []; const m = HUELLE[h.k].rand, hw = b.w / 2 + m, hd = b.d / 2 + m, t = 0.13, id = b.id;
+  const h = b.huelle; if (!h || h.raum || h.k === 'kasten') return []; const m = HUELLE[h.k].rand, hw = b.w / 2 + m, hd = b.d / 2 + m, t = 0.13, id = b.id;
   if (h.k === 'tunnel') return [['r', b.x, b.z + 1e-4, hw + 0.12, hd + 0.12, id]];
   const out = [], T = 0.42; // halbe Türbreite im Laufraster
   HSEITE.forEach(([sx, sz], q) => { const x = b.x + sx * hw, z = b.z + sz * hd, l = (sx ? hd : hw) + t; if (q !== h.s) { out.push(['r', x, z, sx ? t : l, sx ? l : t, id]); return; } const w = (l - T) / 2; [-1, 1].forEach((e) => out.push(['r', x + (sx ? 0 : e * (T + w)), z + (sx ? e * (T + w) : 0), sx ? t : w, sx ? w : t, id])); });

@@ -44,6 +44,24 @@ test('Neues an einer Stelle: Kultur mit fremdem Buchstaben, Baum, Hecke, Vogel u
   expect(await p.evaluate(() => window.__E("[nmK('ä'), COL['ä'], KULTKEY.test('ä'), !!CROP['ä'], CANDS.includes('ä'), ORDALL.includes('ä'), BIRDX.pruefvogel.n, DEKO_KAT.pruefbank.n, GETC.voegel.pruefvogel.body]"))).toEqual(['Prüfknolle', expect.stringMatching(/^#[0-9a-f]{6}$/), true, true, true, true, 'Prüfvogel', 'Prüfbank', expect.stringMatching(/^#[0-9a-f]{6}$/)]);
 });
 
+// Prüfregionen mit gemischten Bausteinen (pruefregionen.js): Terrasse mit Veranda und Bach, Haus im Norden mit Mauern ringsum, alles unter Glas
+test('Gelände aus Bausteinen: jede Mischung hat ihre Wirkung, neues Land kommt auf jeder Seite dazu (Y4)', async () => {
+  const lies = (region) => rechner({ region }).evaluate(() => window.__api.tx((o) => {
+    const G = () => o.GARD, s = window.__st, k = (v) => Math.round(v * 100) / 100; o.gardSet(o.wuerfeln(7)); s.day = 150; window.__E('applyGarden(false)');
+    const tr = o.terrasse(), v = o.veranda(), m = o.bachMitte(), wz = o.wegZ(), oben = tr ? tr.zEdge - 1 : 0, b0 = o.BEDS[0], w0 = k(o.WX.tmin[100]), hk = b0.huelle ? o.hNacht(b0, 100) > 0 : false;
+    const out = { ebene: tr ? k(o.terraceY(3, oben)) : 0, veranda: v ? k(o.terraceY(v.x0 + 1, (v.z0 + v.z1) / 2)) : 0, unten: !(tr && v) || v.z0 > tr.zEdge, bach: !!o.GEL.bach && o.gelSperre(o.bachX(wz + 1.5), wz + 1.5, o.gelKey()), bruecke: !!o.GEL.bach && !o.gelSperre(m, wz, o.gelKey()), obenTrocken: !tr || !o.imBach(m, oben, 0), glas: hk, haus: o.hausWand().map((q) => q.slice(0, 4).map(k)) };
+    const lage = () => G().beds.map((b) => [k(b.x - G().beds[0].x), k(b.z - G().beds[0].z)]), L0 = k(G().lawn.w) + 'x' + k(G().lawn.d), l0 = JSON.stringify(lage()), p0 = [G().beds[0].x + G().lawn.w / 2, G().beds[0].z + G().lawn.d / 2];
+    s.t0 = [s.year - 1, 100]; for (let i = 0; i < 4; i++) { window.__api.cmd('land'); o.buildFinish(); }
+    const p1 = [G().beds[0].x + G().lawn.w / 2, G().beds[0].z + G().lawn.d / 2];
+    return Object.assign(out, { vor: L0, nach: k(G().lawn.w) + 'x' + k(G().lawn.d), fest: JSON.stringify(lage()) === l0, versatz: [k(p1[0] - p0[0]), k(p1[1] - p0[1])], frei: o.BEDS.every((b) => o.gelBeet(b.x, b.z, b.w / 2, b.d / 2)) });
+  }));
+  const [t, s, p] = await Promise.all(['prtropen', 'prsued', 'prpolar'].map(lies)); // versatz: so weit rückt das erste Beet vom West- und Nordrand ab
+  expect(t).toMatchObject({ ebene: 0.5, veranda: 0.4, unten: true, bach: true, bruecke: true, obenTrocken: true, glas: false, fest: true, versatz: [0, 6], frei: true });
+  expect(s).toMatchObject({ ebene: 0, veranda: 0, bach: true, bruecke: true, glas: false, fest: true, versatz: [0, 0], frei: true }); expect(s.haus[0][1]).toBe(s.haus[0][3]);
+  expect(p).toMatchObject({ ebene: 0, veranda: 0, bach: false, glas: true, fest: true, versatz: [6, 0], frei: true }); expect(p.haus[0][0]).toBe(p.haus[0][2]); expect(p.haus[0][0]).toBeGreaterThan(0);
+  for (const r of [t, s, p]) expect(r.nach).not.toBe(r.vor);
+});
+
 test('Bekannte Lücken: Klima und Jahreslauf (Y2)', async () => {
   const lies = (region) => rechner({ region }).evaluate(() => window.__api.tx((o) => { window.__st.day = 366; o.neuRechnen(); const e = o.ernte(), P = o.cells.flatMap((c) => c.plan).filter((q) => q.k === 'T'); return { T: e.T || 0, Ol: e.Ol || 0, reif: P.length ? P[0].m : 0 }; }));
   const [polar, sued] = await Promise.all(['prpolar', 'prsued'].map(lies)), da = [];

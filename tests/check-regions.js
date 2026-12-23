@@ -217,16 +217,13 @@ for (const f of fs.readdirSync(JS_DIR).filter((x) => x.endsWith('.js'))) {
 {
   const JS = fs.readdirSync(JS_DIR).filter((f) => f.endsWith('.js') && !f.startsWith('15-region-') && f !== '85n-weltkarte.js'), K = Object.keys(REGIONS).filter((k) => k !== 'sued').join('|');
   const GRUND = ['12-profil.js', '12c-figuren.js', '15-region.js', '15b-regionspalette.js', '30-garten.js', '40-simulation.js'];
-  // noch offen bis Y4 (Gelände aus Bausteinen); wer eine Datei fertig hat, streicht sie hier
-  const OFFEN = ['00g-stil-licht.js', '28n3-enten.js', '29-gelaende.js', '29b-land.js', '29c-wuerfeln.js', '30-garten.js', '60c-einfassung.js', '67b-wildschwein.js', '84-gartenbau.js', '84c-platz.js', '85q-wuerfeln.js', '91c-vorhaben.js', '93-wiese.js'];
-  const re = new RegExp(`(?:^|[\\s{(,])(?:${K}): |['"\`](?:${K})['"\`]|jpHof\\(|ligTerrace\\(`), sued = /(?:^|[\s{(,])sued: |['"`]sued['"`]|REGIONS\.sued/, da = new Set();
+  const re = new RegExp(`(?:^|[\\s{(,])(?:${K}): |['"\`](?:${K})['"\`]`), sued = /(?:^|[\s{(,])sued: |['"`]sued['"`]|REGIONS\.sued/, n0 = fail.length;
   JS.forEach((f) => read(f).split('\n').forEach((z, i) => {
     const c = z.replace(/(^|\s)\/\/.*$/, ''); if (/ lat: .* reg: '/.test(z)) return;
-    if (re.test(c)) { da.add(f); if (!OFFEN.includes(f)) bad(`Region beim Namen in ${f}:${i + 1}: ${z.trim().slice(0, 140)}`); }
-    if (sued.test(c) && !GRUND.includes(f) && !OFFEN.includes(f)) bad(`Süddeutschland beim Namen in ${f}:${i + 1}: ${z.trim().slice(0, 140)}`);
+    if (re.test(c)) bad(`Region beim Namen in ${f}:${i + 1}: ${z.trim().slice(0, 140)}`);
+    if (sued.test(c) && !GRUND.includes(f)) bad(`Süddeutschland beim Namen in ${f}:${i + 1}: ${z.trim().slice(0, 140)}`);
   }));
-  OFFEN.filter((f) => !da.has(f)).forEach((f) => bad(`${f} kennt keine Region mehr: aus OFFEN streichen`));
-  ok(`Regionsnamen nur in den Paketen (${OFFEN.length} Dateien noch offen)`);
+  if (fail.length === n0) ok('Regionsnamen nur in den Paketen');
 }
 
 // Oberfläche (docs/stil/oberflaeche.md): Regeln nennen Rollen und Maße beim Namen, keine Farbwerte und keine eigenen Größen

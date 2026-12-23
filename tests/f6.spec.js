@@ -95,7 +95,7 @@ for (const [region, seite] of jeRegion({ sued: ['O'], lig: ['N'], jp: ['O'] })) 
     const G = () => o.GARD, k = (x) => JSON.parse(JSON.stringify(x)), A = window.__api, s = window.__st, out = { vorher: o.landOffen(), gesperrt: A.cmd('land') };
     s.t0 = [s.year - 1, 100]; s.day = 150;
     // Abstände aller Dinge zum ersten Beet: Nach der Erweiterung sind sie dieselben
-    const lage = () => { const b = G().beds[0], q = G().beds.concat(G().trees, [G().heap], o.jpHof() ? [] : [G().shed], (G().deko || []).filter((d) => !(d.y > 0))); return q.map((d) => [Math.round((d.x - b.x) * 100), Math.round((d.z - b.z) * 100)]); };
+    const lage = () => { const b = G().beds[0], q = G().beds.concat(G().trees, [G().heap], o.amHaus() ? [] : [G().shed], (G().deko || []).filter((d) => !(d.y > 0))); return q.map((d) => [Math.round((d.x - b.x) * 100), Math.round((d.z - b.z) * 100)]); };
     const L0 = k(G().lawn), l0 = lage(), h0 = o.BEDS.map((b) => b.y0); out.offen = o.landOffen(); out.tage = [];
     for (let i = 0; i < 4; i++) { A.cmd('land'); out.tage.push(o.buildAt(G().build, 366).doneDay - s.day); if (i === 0) out.halb = o.buildAt(G().build, s.day + 1).done; o.buildFinish(); if (i < 3 && JSON.stringify(G().lawn) !== JSON.stringify(L0)) out.zufrueh = i; }
     const c = k(G()); o.gardSet(k(c)); o.buildGrid(); const v = o.shedVorn(), von = o.nearestFree(v.x, v.z), L = G().lawn, ziel = o.landDef().seite === 'O' ? [L.w / 2 - 1.5, -0.2] : [2, -0.2 - L.d / 2 + 1.8], q = o.nearestFree(...ziel), p = o.astar(von, q), e = p && p[p.length - 1];
@@ -110,7 +110,7 @@ for (const [region, seite] of jeRegion({ sued: ['O'], lig: ['N'], jp: ['O'] })) 
 test('F6 Dritte Terrasse: Beete stehen oben auf eigener Höhe, Überschuss sickert zur mittleren Terrasse', async () => {
   const r = await rechner({ region: 'lig' }).evaluate(() => window.__api.tx((o) => {
     window.__st.t0 = [window.__st.year - 1, 100]; window.__st.day = 150; for (let i = 0; i < 4; i++) { window.__api.cmd('land'); o.buildFinish(); }
-    const tr = o.ligTerrace(), g = JSON.parse(JSON.stringify(o.GARD)), b = g.beds[0], n = (id, z) => Object.assign({}, b, { id, x: 3.2, z });
+    const tr = o.terrasse(), g = JSON.parse(JSON.stringify(o.GARD)), b = g.beds[0], n = (id, z) => Object.assign({}, b, { id, x: 3.2, z });
     o.gardSet(Object.assign(g, { trees: [], beds: [n('I', tr.zN + 2), n('II', tr.z0 + 1.6), n('III', tr.zEdge + 1.2)] })); const B = o.BEDS;
     return { y: B.map((q) => q.y0), zu: B.map((q) => o.sickerZiel(q).map((z) => z.id)), ok: B.map((q) => o.gelBeet(q.x, q.z, q.w / 2, q.d / 2)), kante: o.gelBeet(3.2, tr.z0, 0.6, 0.45), ty: [tr.ty3, tr.ty, 0] };
   }));

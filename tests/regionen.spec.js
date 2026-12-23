@@ -271,7 +271,7 @@ test('R7: das Paket Süddeutschland hat die Bildfelder; Jägerzaun nur an der No
   const p = await page.evaluate(() => window.__api.pkg());
   expect(p.k).toBe('sued'); expect(p.wip).toBe(false);
   expect(p.shed).toEqual(expect.arrayContaining(['wall', 'roof', 'cover', 'door', 'win', 'col']));
-  expect(p.edge).toBe('jaegerzaun');
+  expect(p.edge).toEqual({ N: 'jaegerzaun' });
   expect(p.ground).toEqual(['soil', 'path', 'lawn']);
   expect(p.scene).toEqual(expect.arrayContaining(['sky', 'hemi', 'sun']));
   expect(p.amb).toEqual(['glocke', 'grille']); expect(p.say).toEqual([]);
@@ -296,8 +296,8 @@ test('R7: in Ligurien steht eine Trockenmauer, der Baukasten zeigt nur erlaubte 
   expect(p.sum).toBe('#dba074'); expect(p.path).toBe('9a9690');
   await page.waitForTimeout(600);
   const e = await page.evaluate(() => window.__api.edge());
-  expect(e.k).toBe('keine'); expect(e.sides.length).toBe(0);
-  const hasTerrace = await page.evaluate(() => window.__api.tx((o) => !!o.REG.house && o.REG.house.kind === 'lig' && o.houseG.children.length > 0 && o.houseG.visible));
+  expect(e.sides.length).toBe(0);
+  const hasTerrace = await page.evaluate(() => window.__api.tx((o) => !!o.GEL.terrasse && o.gelG.children.length > 0 && o.gelG.visible));
   expect(hasTerrace).toBe(true);
   // Baukasten: nur Mauerwerk, keine Wellblech- und Holzwand
   await page.evaluate(() => window.__api.open('shedKit'));
@@ -319,7 +319,7 @@ test('R7: in Japan öffnet sich der Garten ohne Bambuszaun zu Hügeln, im Norden
   expect((await page.evaluate(() => window.__api.pkg())).kit).toMatchObject({ wall: 'holz', cover: 'kawara' });
   await page.waitForTimeout(600);
   const e = await page.evaluate(() => window.__api.edge());
-  expect(e.k).toBe('keine'); expect(e.sides.length).toBe(0);
+  expect(e.sides.length).toBe(0);
   const hasHouse = await page.evaluate(() => window.__api.tx((o) => !!o.REG.house && o.houseG.children.length > 0 && o.houseG.visible));
   expect(hasHouse).toBe(true);
   for (let y = 0; y < 3; y++) { await page.evaluate(() => window.__api.newYear()); await page.waitForTimeout(200); }

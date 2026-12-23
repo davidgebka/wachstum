@@ -45,7 +45,7 @@ const animCritters = (t) => {
     hog.position.set(x, 0.01 + Math.abs(Math.sin(t * 0.012)) * 0.008 * (u < 0.85 ? 1 : 0), z);
     hog.material.rotation = 0; hog.scale.x = (Math.sin(aa) > 0 ? -1 : 1) * 0.34 * (st.lvl === 'garden' ? 1 : 0.8);
   }
-  const hasMauer = typeof REG !== 'undefined' && REG && REG.fauna && REG.fauna.mauer && REG.edge === 'trockenmauer';
+  const hasMauer = typeof REG !== 'undefined' && REG && REG.fauna && REG.fauna.mauer && edgeSeiten('trockenmauer').length > 0;
   const lizOn = !!(hasMauer && !st.roots && WX.tmax[dI(st.day)] >= 13 && WX.rain[dI(st.day)] < 2 && st.hour >= 9 && st.hour <= 18);
   lizard.visible = lizOn;
   if (lizOn) {

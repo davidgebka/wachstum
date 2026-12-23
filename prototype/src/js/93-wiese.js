@@ -31,7 +31,8 @@ const KFLC = ['papier', 'ocker', 'terrakotta', 'meer', 'ocker'].map((n) => STYLE
 const hasLawn = () => regCan('lawn') || kraut();
 const WTXT = () => (kraut() ? { tun: 'Wildkräuter sicheln', kurz: 'Sicheln', info: 'Nach der Blüte: Mulch für Beete und Kompost', fertig: 'Wildkräuter gesichelt.', hoch: 'Die Kräuter sind verblüht.', wahl: 'Sicheln oder als Samen für nächstes Jahr stehen lassen', gut: 'Kräuterschnitt', wo: 'im Boden', nach: 'Gesichelt' } : { tun: 'Rasen mähen', kurz: 'Mähen', info: 'Frischer Schnitt für Wiese und Kompost', fertig: 'Rasen gemäht.', hoch: 'Die Wiese ist hoch.', wahl: 'Mähen oder als Blumenwiese stehen lassen', gut: 'Grasschnitt', wo: 'im Rasen', nach: 'Gemäht' });
 // wächst hier etwas? Kräuter stehen lückig in Flecken; in Japan bleiben Veranda, Trittsteine, Bach und Brücke frei
-const wieseOk = (x, z, j) => (kraut() ? 0.5 + 0.28 * Math.sin(x * 1.9 + 0.7) * Math.sin(z * 2.3) + (j - 0.5) * 0.7 > 1 - KRAUT.dicht && !aufTreppe(x, z) && !gelSperre(x, z, gelKey()) : !jpHof() || (!(terraceY(x, z) > 0) && !imBach(x, z, 0.1)));
+// Kein Gras auf Veranda, Treppe und Brücke und im Bach; auf der Terrasse schon
+const wieseOk = (x, z, j) => !imBach(x, z, 0.1) && !(terraceY(x, z) > 0 && !(GEL.terrasse && z <= nordKante())) && !aufTreppe(x, z) && (!kraut() || (0.5 + 0.28 * Math.sin(x * 1.9 + 0.7) * Math.sin(z * 2.3) + (j - 0.5) * 0.7 > 1 - KRAUT.dicht && !gelSperre(x, z, gelKey())));
 const meadowBuild = () => {
   if (!hasLawn()) return;
   buildGrid(); const bl = blockers(), bd = bareDiscs(Math.floor(st.day)), key = JSON.stringify([LAWN.w, LAWN.d, LAWN.z, bl, PATHR, bd, gelKey()]); if (key === MEAD.key && MEAD.mesh) return; MEAD.key = key;
@@ -58,9 +59,9 @@ const meadowBuild = () => {
   if (!MEAD.ovC) { MEAD.ovC = document.createElement('canvas'); MEAD.ovT = new THREE.CanvasTexture(MEAD.ovC); MEAD.ovT.magFilter = THREE.LinearFilter; MEAD.ovT.minFilter = THREE.LinearFilter; }
   MEAD.ovC.width = MEAD.nx; MEAD.ovC.height = MEAD.nz; MEAD.ovT.needsUpdate = true;
   if (MEAD.ov) { scene.remove(MEAD.ov); MEAD.ov.geometry.dispose(); }
-  MEAD.ov = new THREE.Mesh(new THREE.PlaneGeometry(MEAD.nx * s, MEAD.nz * s, 1, ligTerrace() ? MEAD.nz : 1), new THREE.MeshLambertMaterial({ map: MEAD.ovT, transparent: true, depthWrite: false }));
+  MEAD.ov = new THREE.Mesh(new THREE.PlaneGeometry(MEAD.nx * s, MEAD.nz * s, 1, terrasse() ? MEAD.nz : 1), new THREE.MeshLambertMaterial({ map: MEAD.ovT, transparent: true, depthWrite: false }));
   MEAD.ov.rotation.x = -Math.PI / 2; MEAD.ov.position.set(MEAD.x0 - s / 2 + MEAD.nx * s / 2, 0.0015, MEAD.z0 - s / 2 + MEAD.nz * s / 2); scene.add(MEAD.ov);
-  { const tr = ligTerrace(); if (tr) { const P = MEAD.ov.geometry.attributes.position; for (let i = 0; i < P.count; i++) { const zw = MEAD.ov.position.z - P.getY(i); if (tr.t3 && zw <= tr.z0 + 0.01) P.setZ(i, tr.ty3 + 0.002); else if (zw <= tr.zEdge + 0.01) P.setZ(i, tr.ty + 0.002); } } } // obere Terrasse liegt höher
+  { const tr = terrasse(); if (tr) { const P = MEAD.ov.geometry.attributes.position; for (let i = 0; i < P.count; i++) { const zw = MEAD.ov.position.z - P.getY(i); if (tr.t3 && zw <= tr.z0 + 0.01) P.setZ(i, tr.ty3 + 0.002); else if (zw <= tr.zEdge + 0.01) P.setZ(i, tr.ty + 0.002); } } } // obere Terrasse liegt höher
   MEAD.dirty = true; MEAD.ovDirty = true;
 };
 const mObj = new THREE.Object3D(), mCol = new THREE.Color(), mGreen = new THREE.Color(SZWC.wieseGruen), mTall = new THREE.Color(SZWC.wieseHoch), mDry = new THREE.Color(SZWC.wieseDuerr);

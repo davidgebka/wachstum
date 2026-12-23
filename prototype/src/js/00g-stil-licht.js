@@ -161,7 +161,7 @@ STYLE.schattenFix = function () {
 STYLE.karteAn = function (R, sunL, lc, scene) {
   this.schattenFix();
   R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.shadowMap.autoUpdate = false;
-  const f = jpHof() ? 13.3 : lc.karteFeld; /* das Grundstück in Japan ist breiter */ Object.assign(sunL.shadow.camera, { left: -f, right: f, top: f, bottom: -f, near: lc.karteNah, far: lc.karteFern });
+  const f = BREIT ? 13.3 : lc.karteFeld; /* breiteres Grundstück */ Object.assign(sunL.shadow.camera, { left: -f, right: f, top: f, bottom: -f, near: lc.karteNah, far: lc.karteFern });
   sunL.shadow.normalBias = lc.karteNormalBias; sunL.shadow.bias = lc.karteBias; sunL.shadow.radius = STYLE.handy && lc.karteRadiusHandy ? lc.karteRadiusHandy : lc.karteRadius; const kg = STYLE.handy && lc.karteGroesseHandy ? lc.karteGroesseHandy : lc.karteGroesse; this.karteG = kg; sunL.shadow.mapSize.set(kg, kg);
   sunL.castShadow = true;
   this.karte = { n: 0, alle: lc.karteAlle, sonne: lc.karteSonne, weich: lc.karteWeich, letzte: -1e9, h: 0, sun: new THREE.Vector3(), hoch: null, offen: false, scene, bretter: [] }; this.zahl = 0;

@@ -187,7 +187,7 @@ const czBed = (c, d) => {
   { const u = ukBeet(b, d), w = hasAct('weed', b.id, fd); if (u > 0.12 || w) { if (ukTask(b, d)) need.add('weed'); acts += btn('weed', w ? 'Gejätet' : 'Jäten', UIC.kulturKurz, w, false, w ? '' : 'Bewuchs ' + pct(u)); } }
   if (ruteTask(b, fd)) { need.add('rute'); acts += btn('rute', 'Beeren schneiden', UIC.erde, false, false, 'alte Triebe raus'); }
   if (b.form) acts += btn('form', FORM[b.form.k].n, UIC.erde, false, false, 'ansehen');
-  if (b.huelle) { const K = hAn(b, fd), zu = hRegel(b, fd) === 'zu'; if (need.has('hauf') || need.has('hzu')) acts += btn('hluft', zu ? 'Lüften' : 'Zumachen', UIC.vlies, false, false, zu ? 'ist zu' : 'wird gelüftet').replace('czAct"', 'czAct need"'); else acts += btn('huelle', hKurz(b.huelle.k), UIC.dach, false, false, K ? (K.s[dd] ? 'offen, ' : 'zu, ') + hGrad(K.tx[dd]) : ''); }
+  if (b.huelle && !b.huelle.raum) { const K = hAn(b, fd), zu = hRegel(b, fd) === 'zu'; if (need.has('hauf') || need.has('hzu')) acts += btn('hluft', zu ? 'Lüften' : 'Zumachen', UIC.vlies, false, false, zu ? 'ist zu' : 'wird gelüftet').replace('czAct"', 'czAct need"'); else acts += btn('huelle', hKurz(b.huelle.k), UIC.dach, false, false, K ? (K.s[dd] ? 'offen, ' : 'zu, ') + hGrad(K.tx[dd]) : ''); }
   if (stormAhead(b, d) || tieOnAt(b, d)) acts += btn('tie', tieOnAt(b, d) ? 'Angebunden' : 'Anbinden', UIC.vlies, tieOnAt(b, d));
   if (frostAhead(b, d) || fleeceOnAt(b, d)) acts += btn('fleece', fleeceOnAt(b, d) ? 'Vlies liegt' : 'Vlies auflegen', UIC.vlies, fleeceOnAt(b, d));
   if (sick) acts += btn('leaf', 'Blätter abzupfen', UIC.erde);

@@ -1,8 +1,8 @@
-// ---------- Einfassung des Gartens (R7): Trockenmauer und Bambuszaun ----------
-// Das Paket der Region nennt in REG.edge, was am Gartenrand steht ('keine', 'holzzaun', 'trockenmauer', 'bambus'; den Holzzaun gibt es
-// noch nicht als Bild). Die Einfassung läuft außen um den Rasen auf einem Erdstreifen, wie die Hecken (43-hecke.js). Auf einer Seite mit
-// Hecke fehlt sie, dort ist die Hecke die Einfassung. Alles ist niedrig genug, um keine Beete, Wege oder den Blick zu verdecken; Seiten
-// zur Kamera hin werden wie bei den Hecken durchscheinend. Eigener Zufall, damit das übrige Bild gleich bleibt.
+// ---------- Einfassung, Mauern und Haus: was am Rand des Gartens steht ----------
+// REG.edge nennt je Seite, was am Gartenrand steht: { N: 'jaegerzaun' }, Bauarten in EINFASSUNG; eine Seite ohne Eintrag bleibt offen.
+// Die Einfassung läuft außen um den Rasen auf einem Erdstreifen, wie die Hecken (43-hecke.js). Auf einer Seite mit Hecke oder Haus
+// fehlt sie. Alles ist niedrig genug, um keine Beete, Wege oder den Blick zu verdecken; Seiten zur Kamera hin werden wie bei den
+// Hecken durchscheinend, Mauern niedriger (tief). Eigener Zufall, damit das übrige Bild gleich bleibt.
 const EDGEOFF = 0.28, EDGEW = 0.4; // Mitte der Einfassung 0,28 m außerhalb des Rasens, 0,4 m dick
 const EDGE3 = { N: null, W: null, O: null, S: null }, EDGESOIL = new THREE.Group(); scene.add(EDGESOIL);
 const edgeSeg = (s) => { // Strecke in der Mitte der Einfassung; N und S laufen über die Ecken, W und O stoßen innen an
@@ -21,17 +21,25 @@ const edgeMesh = (items, mats) => {
 const EINC = STYLE.g('bauten'); // Farben der Einfassungen im Stil-Paket (00d-stil-bauten.js)
 const EDGESTONE = EINC.kantenStein, EDGEBAMBOO = EINC.kantenBambus;
 const edgeBox = new THREE.BoxGeometry(1, 1, 1), edgeCyl = new THREE.CylinderGeometry(1, 1, 1, 6);
-const edgeSide = (kind, s, soilCol) => {
+// Seiten mit dieser Bauart
+const edgeSeiten = (kind) => Object.keys(REG.edge || {}).filter((s) => REG.edge[s] === kind);
+const edgeSide = (kind, s) => {
   const g = edgeSeg(s), L = Math.hypot(g.bx - g.ax, g.bz - g.az), ux = (g.bx - g.ax) / L, uz = (g.bz - g.az) / L, nx = uz, nz = -ux, ang = Math.atan2(-uz, ux);
   let q = 311 + s.charCodeAt(0) * 17; const r = () => { q = (q * 16807) % 2147483647; return q / 2147483647; };
   const items = [], M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), P = new THREE.Vector3(), S = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0);
   // Stück setzen: u entlang der Strecke, v quer dazu (nach außen), Mitte in der Höhe y, Maße l (längs), h (hoch), t (quer), Drehung um die Hochachse
   const put = (geo, c, u, v, y, l, h, t, rot, tilt) => { P.set(g.ax + ux * u + nx * v, y, g.az + uz * u + nz * v); Q.setFromEuler(E.set(tilt || 0, ang + (rot || 0), 0, 'YXZ')); S.set(l, h, t); items.push([geo, M.clone().compose(P, Q, S), c]); };
-  let mats;
-  if (kind === 'trockenmauer') {
+  const mats = EINFASSUNG[kind].bau({ g, L, ux, uz, nx, nz, ang, r, items, M, Q, E, P, S, put });
+  const G = new THREE.Group(); G.userData.mats = mats;
+  edgeMesh(items, mats).forEach((m) => G.add(m));
+  return G;
+};
+// Bauarten: bau setzt die Teile und gibt die Farben zurück; tief: Seiten zur Kamera hin werden niedriger statt durchscheinend
+const EINFASSUNG = kat('EINFASSUNG', {
+  trockenmauer: { n: 'Trockenmauer', tief: 1, bau: ({ L, r, put }) => {
     // Regionale Bruchsteinmauer (muro a secco): warme, harmonische Naturtöne statt harter Kontraste
     const wp = (typeof REG !== 'undefined' && REG && REG.props && Array.isArray(REG.props.wallStones) && REG.props.wallStones.length) ? REG.props.wallStones : EDGESTONE;
-    mats = wp.map((c) => lam(c));
+    const mats = wp.map((c) => lam(c));
     const hScale = 0.72; // angenehme Terrassen-Mauerhöhe (~0,52 m)
     let y0 = 0;
     for (let c = 0; c < 3; c++) {
@@ -44,9 +52,11 @@ const edgeSide = (kind, s, soilCol) => {
       y0 += hc;
     }
     for (let u = 0; u < L;) { const l0 = 0.36 + 0.28 * r(), l = Math.min(l0, L - u), h = 0.055; if (l > 0.08) put(edgeBox, Math.floor(r() * mats.length), u + l / 2, (r() - 0.5) * 0.015, y0 + h / 2 - 0.004, l - 0.006, h, EDGEW * 1.04, (r() - 0.5) * 0.03); u += l0; }
-  } else if (kind === 'jaegerzaun') {
+    return mats;
+  } },
+  jaegerzaun: { n: 'Jägerzaun', bau: ({ g, L, ux, uz, nx, nz, ang, items, M, Q, E, P, S, put }) => {
     // Klassischer deutscher Jägerzaun (Scherenzaun): Holzpfosten, zwei Querriegel und gekreuzte Diagonal-Latten
-    mats = [lam(TOPF.holz), lam(TOPF.holz), lam(TOPF.holz), lam(TOPF.holz)];
+    const mats = [lam(TOPF.holz), lam(TOPF.holz), lam(TOPF.holz), lam(TOPF.holz)];
     const h = 0.72, postSp = 1.6, nPosts = Math.max(2, Math.round(L / postSp));
     for (let i = 0; i <= nPosts; i++) {
       const u = (L / nPosts) * i;
@@ -68,9 +78,11 @@ const edgeSide = (kind, s, soilCol) => {
         });
       }
     }
-  } else {
+    return mats;
+  } },
+  bambus: { n: 'Bambuszaun', bau: ({ g, L, ux, uz, nx, nz, ang, r, items, M, Q, E, P, S, put }) => {
     // Bambuszaun: dicht gestellte Stangen verschiedener Länge, außen und innen zwei Querstangen mit dunklen Bindungen
-    mats = EDGEBAMBOO.map((c) => lam(c)); mats.push(lam(EINC.bambusBand), lam(EINC.bambusLaub));
+    const mats = EDGEBAMBOO.map((c) => lam(c)); mats.push(lam(EINC.bambusBand), lam(EINC.bambusLaub));
     const sp = 0.085, n = Math.floor(L / sp);
     for (let i = 0; i <= n; i++) { const u = i * sp + (L - n * sp) / 2, h = 0.92 + 0.14 * r(), rad = 0.019 + 0.006 * r(); put(edgeCyl, Math.floor(r() * 3), u, (r() - 0.5) * 0.02, h / 2, rad, h, rad, 0, 0); }
     [0.26, 0.7].forEach((y) => [-1, 1].forEach((f) => {
@@ -78,27 +90,25 @@ const edgeSide = (kind, s, soilCol) => {
       P.set(g.ax + ux * L / 2 + nx * v, y, g.az + uz * L / 2 + nz * v); Q.setFromEuler(E.set(0, ang, Math.PI / 2, 'YXZ')); S.set(0.026, L, 0.026); items.push([edgeCyl, M.clone().compose(P, Q, S), 4]);
       for (let i = 1; i < n; i += 3) put(edgeBox, 3, i * sp + (L - n * sp) / 2, v + f * 0.012, y, 0.04, 0.045, 0.03, 0, 0);
     }));
-  }
-  const G = new THREE.Group(); G.userData.mats = mats;
-  edgeMesh(items, mats).forEach((m) => G.add(m));
-  return G;
-};
+    return mats;
+  } }
+});
 let edgeK = '';
 const edgeTick = () => {
-    const kind = REG.edge, hs = (GARD.hedges || []).map((H) => H.s).join(''), key = [kind, GARD.lawn.w, GARD.lawn.d, hs, st.roots, REGK].join('|');
+    const hs = (GARD.hedges || []).map((H) => H.s).join(''), key = [GARD.lawn.w, GARD.lawn.d, hs, st.roots, REGK].join('|');
     if (typeof pergolaG !== 'undefined') pergolaG.visible = !st.roots;
-    if (typeof houseG !== 'undefined') { houseG.visible = !st.roots; if (!st.roots && typeof houseSeasonTick === 'function') houseSeasonTick(); }
+    if (typeof houseG !== 'undefined') { houseG.visible = !st.roots; if (!st.roots && typeof houseSeasonTick === 'function') houseSeasonTick(); gelG.visible = !st.roots; }
   if (key !== edgeK) {
     edgeK = key;
     Object.keys(EDGE3).forEach((s) => { const G = EDGE3[s]; if (!G) return; scene.remove(G); G.traverse((o) => { if (o.geometry) o.geometry.dispose(); }); (G.userData.mats || []).forEach((m) => m.dispose()); EDGE3[s] = null; });
     while (EDGESOIL.children.length) { const o = EDGESOIL.children.pop(); o.geometry.dispose(); o.material.dispose(); }
-    if (st.roots || (kind !== 'trockenmauer' && kind !== 'bambus' && kind !== 'jaegerzaun')) return;
+    if (st.roots) return;
     const rp = (typeof REG !== 'undefined' && REG && REG.props) || {};
     const baseCol = rp.wallBase || (EINC.kantenSockel != null ? EINC.kantenSockel : GRD.soil[0]);
-    const baseSides = Array.isArray(REG.edgeSides) ? REG.edgeSides : ['N', 'W', 'O', 'S'];
-    const sides = baseSides.filter((s) => !hs.includes(s)), soilM = lam(baseCol);
+    const sides = Object.keys(REG.edge || {}).filter((s) => EDGE3[s] !== undefined && EINFASSUNG[REG.edge[s]] && !hs.includes(s) && s !== hausSeite()); if (!sides.length) return;
+    const soilM = lam(baseCol);
     sides.forEach((s) => {
-      const G = edgeSide(kind, s); scene.add(G); EDGE3[s] = G;
+      const G = edgeSide(REG.edge[s], s); scene.add(G); EDGE3[s] = G;
       // Erd-/Steinstreifen unter der Einfassung (knapp unter dem Rasen), damit sie sauber aufsitzt
       const g = edgeSeg(s), w = g.dir === 'x' ? Math.abs(g.bx - g.ax) : EDGEW + 0.3, d = g.dir === 'x' ? EDGEW + 0.3 : Math.abs(g.bz - g.az);
       const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.14, d), soilM); m.position.set((g.ax + g.bx) / 2, -0.09, (g.az + g.bz) / 2); EDGESOIL.add(m);
@@ -117,7 +127,7 @@ const edgeTick = () => {
   Object.keys(EDGE3).forEach((s) => {
     const G = EDGE3[s]; if (!G) return;
     const f = (HNORM[s][0] * cd.x + HNORM[s][1] * cd.z) / L, front = f > 0.3 && st.el < 70;
-    if (kind === 'trockenmauer') {
+    if (EINFASSUNG[REG.edge[s]].tief) {
       const sy = front ? 0.24 : 1;
       if (G.scale.y !== sy) G.scale.y = sy;
       return;
@@ -156,12 +166,10 @@ const buildPergola = () => {
 };
 buildPergola();
 
-// Regionales Wohnhaus (REG.house), in Japan am Westrand mit der Veranda davor
-// Ermöglicht z. B. das Tōhoku-Bauernhaus (Little Forest) mit Engawa, Schuppen-Holz, Wellblech-Vordach,
-// festgestampfter Erde davor, Feuerholz, Eimern, saisonalen Hoshigaki (Kaki) und Waldrand im Rücken,
-// während West-, Ost- und Südrand offen zu den Hügeln bleiben.
+// ---- Wohnhaus (REG.house) ----
+// { bild, seite, w, d, col }: Bauart aus HAUSBILD, Seite des Gartens ('W', 'N' oder 'O'), Länge und Tiefe in Bastelgröße (mal HOUSEM), Farben.
+// Es steht außerhalb am Rand, die Längsseite zum Garten. Eine Veranda davor (gelaende.veranda) entsteht in 60b-schuppen.js (engawaBuild).
 const houseG = new THREE.Group(); scene.add(houseG);
-const HOUSEM = 1.75;
 let houseHoshi = null, houseSnow = null, houseKey = '';
 const houseSeasonTick = () => {
   if (!houseG.children.length) return;
@@ -173,24 +181,36 @@ const houseSeasonTick = () => {
     houseSnow.visible = cov > 0.12;
   }
 };
+const hausLeer = (G) => { while (G.children.length) {
+  const c = G.children.pop();
+  c.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) { (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => m && m.dispose()); } });
+} };
 const buildHouse = () => {
-  const h = typeof REG !== 'undefined' && REG && REG.house;
-  const key = [h ? 1 : 0, GARD.lawn.w, GARD.lawn.d, t3Tiefe(), REGK, st.roots].join('|');
+  const h = REG.house, key = [GARD.lawn.w, GARD.lawn.d, t3Tiefe(), REGK, st.roots].join('|');
   if (key === houseKey) return;
-  houseKey = key;
-  while (houseG.children.length) {
-    const c = houseG.children.pop();
-    c.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) { (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => m && m.dispose()); } });
-  }
-  houseHoshi = null; houseSnow = null;
-  if (!h || st.roots) return;
-  houseG.position.set(0, 0, 0); houseG.rotation.y = 0; houseG.scale.setScalar(1);
-  if (h.kind === 'lig') { buildLigTerrace(h); return; }
-  if (h.kind === 'sued') { buildSuedBackdrop(); return; }
-  // Das Haus steht am Westrand, die Längsseite zum Garten (Etappe F5). Es ist in Bastelgröße gezeichnet; die Gruppe streckt es auf echte Maße.
-  // Die Veranda davor ist der Schuppen der Region und entsteht in 60b-schuppen.js (engawaBuild).
+  houseKey = key; hausLeer(houseG); hausLeer(gelG); houseHoshi = null; houseSnow = null;
+  if (st.roots) return;
+  buildGelaende(); if (!h || !HAUSBILD[h.bild]) return;
+  const tr = terrasse(), n = h.seite === 'N', o = h.seite === 'O';
+  houseG.position.set(n ? 0 : (o ? 1 : -1) * GARD.lawn.w / 2, n && tr ? (tr.t3 ? tr.ty3 : tr.ty) : 0, n ? -0.2 - GARD.lawn.d / 2 : -0.2); houseG.rotation.y = n ? 0 : (o ? -1 : 1) * Math.PI / 2; houseG.scale.setScalar(HOUSEM);
+  HAUSBILD[h.bild].bau(h); houseSeasonTick();
+};
+// Bauarten der Häuser. bau zeichnet in houseG: Fassade bei z = 0 zum Garten hin, x längs, in Bastelgröße
+const HAUSBILD = kat('HAUSBILD', {
+  bauernhaus: { n: 'Bauernhaus (Tōhoku)', bau: (h) => hausBauernhaus(h) },
+  einfach: { n: 'Schlichtes Haus mit Satteldach', bau: (h) => hausEinfach(h) }
+});
+const hausEinfach = (h) => {
+  const c = Object.assign({ wall: TOPF.papier, roof: TOPF.terrakotta, frame: TOPF.holz, glass: TOPF.schieferblau, stone: TOPF.schiefer }, h.col || {}), w = h.w, d = h.d, T = bauTeile(houseG), H = 1.45, f = 0.8, a = Math.atan2(f, d / 2 + 0.15), l = Math.hypot(f, d / 2 + 0.15) + 0.05, zm = -0.03 - d / 2;
+  T.kasten(w + 0.08, 0.16, d + 0.08, c.stone, 0, 0.08, zm); T.kasten(w, H, d, c.wall, 0, 0.16 + H / 2, zm);
+  [-1, 1].forEach((s) => { const G = new THREE.ExtrudeGeometry(new THREE.Shape([new THREE.Vector2(-d / 2, 0), new THREE.Vector2(d / 2, 0), new THREE.Vector2(0, f - 0.08)]), { depth: 0.06, bevelEnabled: false }); G.rotateY(Math.PI / 2); T.geo(G, c.wall, s * (w / 2 - 0.03) - 0.03, 0.16 + H, zm); T.kasten(w + 0.3, 0.07, l, c.roof, 0, 0.16 + H + f / 2, zm + s * (d / 4 + 0.075), s * a); });
+  T.kasten(0.42, 0.95, 0.05, c.frame, 0, 0.16 + 0.475, -0.02);
+  const n = Math.max(1, Math.floor((w / 2 - 0.4) / 0.9)); [-1, 1].forEach((s) => { for (let i = 0; i < n; i++) { const x = s * (0.75 + i * 0.9); T.kasten(0.44, 0.54, 0.04, c.frame, x, 0.95, -0.02); const m = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.44, 0.03), lam(c.glass)); m.position.set(x, 0.95, 0.005); m.userData.winGlow = 1; houseG.add(m); } });
+  T.fertig();
+  houseSnow = new THREE.Group(); [-1, 1].forEach((s) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w + 0.32, 0.05, l), lam(TOPF.schnee)); m.position.set(0, 0.16 + H + f / 2 + 0.05, zm + s * (d / 4 + 0.075)); m.rotation.x = s * a; houseSnow.add(m); }); houseSnow.visible = false; houseG.add(houseSnow);
+};
+const hausBauernhaus = (h) => {
   const hx = 0;
-  houseG.position.set(-GARD.lawn.w / 2, 0, -0.2); houseG.rotation.y = Math.PI / 2; houseG.scale.setScalar(HOUSEM);
   const w = h.w || 4.6, d = h.d || 1.55, pD = 0.6, pY = 0.18;
   const zWall = -0.03; // Fassade direkt am Rand des Gartens
   const zBody = zWall - d / 2;
@@ -223,6 +243,9 @@ const buildHouse = () => {
     addBox(houseG, 0.085, h1 + 0.04, 0.085, col.post, hx + sx * (w / 2), 0.18 + h1 / 2, zWall - 0.02);
   });
 
+
+  // Ohne Veranda davor (dort sitzen die Schiebetüren) bekommt das Erdgeschoss selbst Tür und Fenster
+  if (!GEL.veranda) { addBox(houseG, 0.5, 0.94, 0.05, col.frame, hx, 0.65, zWall + 0.01); [-1, 1].forEach((sx) => { const x = hx + sx * w * 0.28; addBox(houseG, 0.66, 0.5, 0.04, col.frame, x, 0.92, zWall + 0.01); addBox(houseG, 0.58, 0.42, 0.03, col.glass, x, 0.92, zWall + 0.025).userData.winGlow = 1; }); }
 
   // Schmales oberes Fensterband
   const uWinW = w2 * 0.48, uWinY = 0.18 + h1 + 0.26, uWinZ = zBody - 0.06 + d2 / 2 + 0.02;
@@ -267,14 +290,16 @@ const buildHouse = () => {
   addBox(houseSnow, rW + 0.05, 0.05, 0.16, TOPF.schnee, hx + 0.04, rY + rPeak + 0.07, zBody - 0.06);
   houseSnow.children.forEach((m) => m.material.color.set(STYLE.topf.schnee)); houseSnow.visible = false;
   houseG.add(houseSnow);
-
-  houseSeasonTick();
 };
-const buildLigTerrace = (h) => {
+// ---- Terrasse, Mauern und Glasdach (REG.gelaende) ----
+// Mauern je Seite. hang: hohe Trockenmauer, die einen Hang zurückhält; klippe: der Garten endet an einer Kante, Mauer nach unten mit niedriger Brüstung
+const MAUERART = kat('MAUERART', { hang: { n: 'Hangmauer', aussen: -1 }, klippe: { n: 'Mauer am Abhang', aussen: 1 } });
+const gelG = new THREE.Group(); scene.add(gelG);
+const buildGelaende = () => {
+  const h = GEL.terrasse, W = GEL.mauer || {}; if (GEL.innen) raumBau(); if (!h && !Object.keys(W).length) return;
   const lw = GARD.lawn.w, ld = GARD.lawn.d;
   const t3 = t3Tiefe(), zN = -0.2 - ld / 2, z0 = zN + t3, z1 = -0.2 + ld / 2; // z0: Nordkante der zweiten Terrasse; dahinter liegt nach der Erweiterung die dritte
-  const ty = h.terraceY || 0.34;
-  const tD = h.terraceD || 2.4, kx = lw / 10.2; // kx: Büschel und Becken wandern mit der Breite des Gartens
+  const ty = h ? h.y : 0, tD = h ? h.d : 0, kx = lw / 10.2; // kx: Büschel und Becken wandern mit der Breite des Gartens
   const zEdge = z0 + tD; // Front edge of upper fascia
   const addBox = (parent, bw, bh, bd, col, x, y, z, rx, rz, ry) => {
     const m = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, bd), lam(col));
@@ -317,19 +342,21 @@ const buildLigTerrace = (h) => {
     }
   };
 
-  // 1. Obere Terrasse (fascia alta) auf y = +0.34 m mit warmem Schotter/Erde-Belag & Ardesia-Randplatten
-  addBox(houseG, lw, ty, tD, TOPF.sand, 0, ty / 2, z0 + tD / 2);
+  // Treppe: Lücke in der Stützmauer
+  const stX = -0.15, stW = TERR.st;
+  if (h) {
+  // 1. Obere Terrasse (fascia alta) mit warmem Schotter/Erde-Belag & Ardesia-Randplatten
+  addBox(gelG, lw, ty, tD, TOPF.sand, 0, ty / 2, z0 + tD / 2);
   // Schiefer-/Ardesia-Bodenplatten unter der Pergola-Sitzecke im Osten
-  { const pg = REG.pergola || { x: 2.55 * kx, w: 2.9, d: 1.5 }; addBox(houseG, pg.w + 0.2, 0.025, Math.min(tD - 0.3, pg.d + 0.1), TOPF.lehm, pg.x, ty + 0.012, z0 + tD / 2 + 0.05); }
-  // Niedrige Trockenmauer-Stützkante vorn an der oberen Terrasse (mit Lücke für die Steintreppe bei x = -0.35)
-  const stX = -0.15, stW = 1.1;
-  addStoneRow(houseG, -lw / 2, stX - stW / 2, zEdge, 0, ty * 0.54, 0.24);
-  addStoneRow(houseG, -lw / 2, stX - stW / 2, zEdge, ty * 0.52, ty * 0.5, 0.22);
-  addStoneRow(houseG, stX + stW / 2, lw / 2, zEdge, 0, ty * 0.54, 0.24);
-  addStoneRow(houseG, stX + stW / 2, lw / 2, zEdge, ty * 0.52, ty * 0.5, 0.22);
+  { const pg = REG.pergola || { x: 2.55 * kx, w: 2.9, d: 1.5 }; addBox(gelG, pg.w + 0.2, 0.025, Math.min(tD - 0.3, pg.d + 0.1), TOPF.lehm, pg.x, ty + 0.012, z0 + tD / 2 + 0.05); }
+  // Niedrige Trockenmauer-Stützkante vorn an der oberen Terrasse (mit Lücke für die Steintreppe)
+  addStoneRow(gelG, -lw / 2, stX - stW / 2, zEdge, 0, ty * 0.54, 0.24);
+  addStoneRow(gelG, -lw / 2, stX - stW / 2, zEdge, ty * 0.52, ty * 0.5, 0.22);
+  addStoneRow(gelG, stX + stW / 2, lw / 2, zEdge, 0, ty * 0.54, 0.24);
+  addStoneRow(gelG, stX + stW / 2, lw / 2, zEdge, ty * 0.52, ty * 0.5, 0.22);
   // Flache Stein-Deckplatten (Kopfsteine)
-  addBox(houseG, (stX - stW / 2) - (-lw / 2), 0.045, 0.28, TOPF.sand, (-lw / 2 + (stX - stW / 2)) / 2, ty + 0.02, zEdge);
-  addBox(houseG, (lw / 2) - (stX + stW / 2), 0.045, 0.28, TOPF.sand, (lw / 2 + (stX + stW / 2)) / 2, ty + 0.02, zEdge);
+  addBox(gelG, (stX - stW / 2) - (-lw / 2), 0.045, 0.28, TOPF.sand, (-lw / 2 + (stX - stW / 2)) / 2, ty + 0.02, zEdge);
+  addBox(gelG, (lw / 2) - (stX + stW / 2), 0.045, 0.28, TOPF.sand, (lw / 2 + (stX + stW / 2)) / 2, ty + 0.02, zEdge);
 
   // 2. Flache, rustikale Naturstein-Trittstufen (scaletta) hinunter zur unteren Arbeits-Terrasse
   for (let s = 0; s < 3; s++) {
@@ -337,64 +364,78 @@ const buildLigTerrace = (h) => {
     const sz = zEdge + 0.1 + s * 0.28;
     const sc = s % 2 ? TOPF.schiefer : TOPF.schiefer;
     // Unterbau (trocken verlegte Steinkante) + flache überstehende Trittplatte
-    addBox(houseG, stW - 0.04, sy - 0.03, 0.22, TOPF.schiefer, stX, (sy - 0.03) / 2, sz);
-    addBox(houseG, stW + 0.06, 0.045, 0.30, sc, stX, sy - 0.015, sz, 0, 0, (s - 1) * 0.012);
+    addBox(gelG, stW - 0.04, sy - 0.03, 0.22, TOPF.schiefer, stX, (sy - 0.03) / 2, sz);
+    addBox(gelG, stW + 0.06, 0.045, 0.30, sc, stX, sy - 0.015, sz, 0, 0, (s - 1) * 0.012);
   }
   // Rosmarin- & Kapernbüschel an der inneren Stützmauer
   [-3.8, -2.6, -1.2, 0.9, 2.2, 3.6].forEach((tx, i) => {
-    tx *= kx; addTuft(houseG, tx, ty - 0.04, zEdge + 0.14, i % 2 ? TOPF.waldgruen : TOPF.waldgruen, 0.85 + rr() * 0.35);
-    if (i % 2 === 0) addTuft(houseG, tx + 0.18, ty - 0.12, zEdge + 0.15, TOPF.papier, 0.28); // kleine weiße Kapernblüte
+    tx *= kx; addTuft(gelG, tx, ty - 0.04, zEdge + 0.14, i % 2 ? TOPF.waldgruen : TOPF.waldgruen, 0.85 + rr() * 0.35);
+    if (i % 2 === 0) addTuft(gelG, tx + 0.18, ty - 0.12, zEdge + 0.15, TOPF.papier, 0.28); // kleine weiße Kapernblüte
   });
 
-  // 3. Hohe nördliche Trockenmauer (muro a secco) als Rückhalt für den Berghang
-  const nwZ = z0 - 0.18, nwH = 1.25, by = t3 ? ty + T3H : ty, bz = zN - 0.18; // by, bz: Fuß und Lage der hohen Mauer am Hang
-  for (let r = 0; r < 5; r++) {
-    addStoneRow(houseG, -lw / 2 - 0.25, lw / 2 + 0.25, bz, by + r * (nwH / 5), nwH / 5, 0.42 - r * 0.025);
   }
-  addBox(houseG, lw + 0.6, 0.07, 0.38, TOPF.sand, 0, by + nwH + 0.03, bz);
+
+  // 3. Hohe Trockenmauer (muro a secco) als Rückhalt für einen Hang: l lang, Fuß bei by, Lage bz; dazwischen: was vor dem Bewuchs entsteht
+  const hang = (G, l, by, bz, dazwischen) => {
+    const nwH = 1.25, kx = l / 10.2;
+    for (let r = 0; r < 5; r++) addStoneRow(G, -l / 2 - 0.25, l / 2 + 0.25, bz, by + r * (nwH / 5), nwH / 5, 0.42 - r * 0.025);
+    addBox(G, l + 0.6, 0.07, 0.38, TOPF.sand, 0, by + nwH + 0.03, bz);
+    if (dazwischen) dazwischen();
+    // Überhängender Rosmarin und Kapern, zuletzt Polster in der Mitte
+    [-4.4, -3.5, -2.4, 1.8, 3.2, 4.3].forEach((tx) => addTuft(G, tx * kx, by + nwH + 0.06, bz + 0.15, TOPF.waldgruen, 1.1 + rr() * 0.35));
+    [-1.25, -0.35, 0.55].forEach((tx, i) => { addTuft(G, tx, by + nwH + 0.06, bz + 0.16, TOPF.waldgruen, 1.05 + rr() * 0.3); if (i === 1) addTuft(G, tx + 0.12, by + nwH * 0.58, bz + 0.22, TOPF.papier, 0.3); });
+  };
+  // Tiefe Schürze an einer Kliffkante (zeigt den steilen Hang) mit niedriger Brüstung, die den Blick freilässt
+  const klippe = (G, l, z) => {
+    const skH = 0.92, kx = l / 10.2; for (let r = 0; r < 4; r++) addStoneRow(G, -l / 2, l / 2, z, -skH + r * (skH / 4), skH / 4, 0.28);
+    addBox(G, l + 0.06, 0.12, 0.26, TOPF.sand, 0, 0.06, z);
+    [-4.2, -2.5, -0.6, 1.4, 3.3, 4.4].forEach((tx, i) => addTuft(G, tx * kx, 0.02, z + 0.12, i % 2 ? TOPF.waldgruen : TOPF.schiefer, 0.8 + rr() * 0.35));
+  };
+  const by = t3 ? ty + T3H : ty;
+  const ebene3 = () => {
   if (t3) { // dritte Terrasse: Boden, Stützmauer mit Lücke und Treppe
-    addBox(houseG, lw, by, t3, TOPF.sand, 0, by / 2, zN + t3 / 2);
-    [[-lw / 2, stX - stW / 2], [stX + stW / 2, lw / 2]].forEach(([a, b]) => { for (let r = 0; r < 3; r++) addStoneRow(houseG, a, b, z0, ty + r * T3H / 3, T3H / 3, 0.24 - r * 0.01); addBox(houseG, b - a, 0.045, 0.28, TOPF.sand, (a + b) / 2, by + 0.02, z0); });
-    for (let s = 0; s < 4; s++) { const sy = T3H * (4 - s) / 4, sz = z0 + 0.12 + s * 0.26; addBox(houseG, stW - 0.04, sy - 0.03, 0.24, TOPF.schiefer, stX, ty + (sy - 0.03) / 2, sz); addBox(houseG, stW + 0.06, 0.045, 0.3, TOPF.schiefer, stX, ty + sy - 0.015, sz, 0, 0, (s % 2 - 0.5) * 0.02); }
-    [-4.1, -1.9, 1.5, 3.9].forEach((tx, i) => addTuft(houseG, tx * kx, by - 0.05, z0 + 0.15, TOPF.waldgruen, 0.8 + (i % 2) * 0.3));
+    addBox(gelG, lw, by, t3, TOPF.sand, 0, by / 2, zN + t3 / 2);
+    [[-lw / 2, stX - stW / 2], [stX + stW / 2, lw / 2]].forEach(([a, b]) => { for (let r = 0; r < 3; r++) addStoneRow(gelG, a, b, z0, ty + r * T3H / 3, T3H / 3, 0.24 - r * 0.01); addBox(gelG, b - a, 0.045, 0.28, TOPF.sand, (a + b) / 2, by + 0.02, z0); });
+    for (let s = 0; s < 4; s++) { const sy = T3H * (4 - s) / 4, sz = z0 + 0.12 + s * 0.26; addBox(gelG, stW - 0.04, sy - 0.03, 0.24, TOPF.schiefer, stX, ty + (sy - 0.03) / 2, sz); addBox(gelG, stW + 0.06, 0.045, 0.3, TOPF.schiefer, stX, ty + sy - 0.015, sz, 0, 0, (s % 2 - 0.5) * 0.02); }
+    [-4.1, -1.9, 1.5, 3.9].forEach((tx, i) => addTuft(gelG, tx * kx, by - 0.05, z0 + 0.15, TOPF.waldgruen, 0.8 + (i % 2) * 0.3));
   }
-  // Überhängender Rosmarin & Kapern oben auf der Nordmauer
-  [-4.4, -3.5, -2.4, 1.8, 3.2, 4.3].forEach((tx, i) => {
-    tx *= kx; addTuft(houseG, tx, by + nwH + 0.06, bz + 0.15, i % 2 ? TOPF.waldgruen : TOPF.waldgruen, 1.1 + rr() * 0.35);
-  });
-
-  // 4. Offen gehaltene obere Terrasse außerhalb des Dorfs (kein Wohnhaus/Rustico — nur Pergola, Vasca & Schuppen):
-  // Zusätzliche überhängende Rosmarin- & Kapernpolster in der Mitte der Trockenmauer
-  [-1.25, -0.35, 0.55].forEach((tx, i) => {
-    addTuft(houseG, tx, by + nwH + 0.06, bz + 0.16, i % 2 ? TOPF.waldgruen : TOPF.waldgruen, 1.05 + rr() * 0.3);
-    if (i === 1) addTuft(houseG, tx + 0.12, by + nwH * 0.58, bz + 0.22, TOPF.papier, 0.3);
-  });
-
+  };
+  if (W.N === 'hang') hang(gelG, lw, by, zN - 0.18, ebene3); else ebene3();
+  if (h) {
   // 5. Eingebaute steinerne Vasca (Wasserbecken an der Nordmauer westlich der Treppe)
-  const vx = -2.95 * kx, vz = nwZ + 0.55, vw = 1.48, vd = 0.78, vh = 0.52;
-  addBox(houseG, vw, vh, vd, TOPF.sand, vx, ty + vh / 2, vz);
-  addBox(houseG, vw + 0.06, 0.06, vd + 0.06, TOPF.sand, vx, ty + vh + 0.02, vz);
-  const vascaW = addBox(houseG, vw - 0.18, 0.04, vd - 0.18, TOPF.schieferblau, vx, ty + vh + 0.032, vz);
+  if (h.becken) {
+  const vx = -2.95 * kx, vz = (z0 - 0.18) + 0.55, vw = 1.48, vd = 0.78, vh = 0.52;
+  addBox(gelG, vw, vh, vd, TOPF.sand, vx, ty + vh / 2, vz);
+  addBox(gelG, vw + 0.06, 0.06, vd + 0.06, TOPF.sand, vx, ty + vh + 0.02, vz);
+  const vascaW = addBox(gelG, vw - 0.18, 0.04, vd - 0.18, TOPF.schieferblau, vx, ty + vh + 0.032, vz);
   vascaW.material.roughness = 0.25; vascaW.userData.vasca = 1; // leer ist es ohne Wasserspiegel (63-wetter.js)
 
-  // 6. Terrakotta-Zitronentöpfe (conche) an Vasca, Treppe & Pergola
-  addPot(houseG, -1.75 * kx, ty, nwZ + 0.45, 0.98);
-  addPot(houseG, 0.72, ty, nwZ + 0.45, 0.92);
-  addPot(houseG, stX - stW / 2 - 0.26, ty, zEdge - 0.16, 0.85);
-  addPot(houseG, stX + stW / 2 + 0.26, ty, zEdge - 0.16, 0.85);
-
-  // 7. Tiefe Trockenmauer-Schürze an der Süd-Kliffkante (zeigt deutlich den steilen Küstenhang!)
-  const skH = 0.92;
-  for (let r = 0; r < 4; r++) {
-    addStoneRow(houseG, -lw / 2, lw / 2, z1 + 0.04, -skH + r * (skH / 4), skH / 4, 0.28);
   }
-  // Niedrige südliche Steinbrüstung (lässt freien Blick auf das Meer!)
-  addBox(houseG, lw + 0.06, 0.12, 0.26, TOPF.sand, 0, 0.06, z1 + 0.04);
-  [-4.2, -2.5, -0.6, 1.4, 3.3, 4.4].forEach((tx, i) => {
-    tx *= kx; addTuft(houseG, tx, 0.02, z1 + 0.16, i % 2 ? TOPF.waldgruen : TOPF.schiefer, 0.8 + rr() * 0.35);
+  // 6. Terrakotta-Zitronentöpfe (conche) an Vasca, Treppe & Pergola
+  if (h.toepfe) {
+  addPot(gelG, -1.75 * kx, ty, (z0 - 0.18) + 0.45, 0.98);
+  addPot(gelG, 0.72, ty, (z0 - 0.18) + 0.45, 0.92);
+  addPot(gelG, stX - stW / 2 - 0.26, ty, zEdge - 0.16, 0.85);
+  addPot(gelG, stX + stW / 2 + 0.26, ty, zEdge - 0.16, 0.85);
+  }
+  }
+  if (W.S === 'klippe') klippe(gelG, lw, z1 + 0.04);
+  // Alle anderen Seiten: dieselben Mauern in einer gedrehten Gruppe, Hang nach außen, Schürze nach außen
+  Object.keys(W).forEach((s) => {
+    const A = MAUERART[W[s]]; if (!A || (s === 'N' && W[s] === 'hang') || (s === 'S' && W[s] === 'klippe')) return; const quer = s === 'W' || s === 'O', l = quer ? ld : lw, G = new THREE.Group();
+    G.position.set(0, 0, -0.2); G.rotation.y = { S: 0, O: Math.PI / 2, N: Math.PI, W: -Math.PI / 2 }[s] + (A.aussen < 0 ? Math.PI : 0); gelG.add(G);
+    const r = (quer ? lw : ld) / 2; if (A.aussen < 0) hang(G, l, 0, -r - 0.18); else klippe(G, l, r + 0.04);
   });
-
 };
-const buildSuedBackdrop = () => {};
+// Glasdach über dem ganzen Garten (gelaende.innen): Rahmen und First über den Beeten, die Scheiben fast unsichtbar, damit der Blick frei bleibt
+const RAUMH = 3.4;
+const raumBau = () => {
+  const L = GARD.lawn, x = L.w / 2 + 0.06, z0 = -0.2 - L.d / 2 - 0.06, z1 = -0.2 + L.d / 2 + 0.06, F = RAUMH + L.d * 0.16, T = bauTeile(gelG), n = Math.max(2, Math.round(L.w / 2.4)), c = TOPF.papier;
+  T.kasten(2 * x + 0.16, 0.24, 0.16, TOPF.schiefer, 0, 0.12, z0); T.kasten(2 * x + 0.16, 0.24, 0.16, TOPF.schiefer, 0, 0.12, z1); [-x, x].forEach((a) => T.kasten(0.16, 0.24, z1 - z0, TOPF.schiefer, a, 0.12, -0.2));
+  for (let i = 0; i <= n; i++) { const a = -x + 2 * x * i / n; [z0, z1].forEach((z) => { T.stab([a, 0, z], [a, RAUMH, z], 0.03, c); T.stab([a, RAUMH, z], [a, F, -0.2], 0.026, c); }); }
+  [z0, z1].forEach((z) => T.stab([-x, RAUMH, z], [x, RAUMH, z], 0.035, c)); T.stab([-x, F, -0.2], [x, F, -0.2], 0.035, c); T.fertig();
+  const glas = () => new THREE.MeshBasicMaterial({ color: TOPF.papier, transparent: true, opacity: 0.07, depthWrite: false, side: THREE.DoubleSide }), sch = (w, h, px, py, pz, rx, ry) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), glas()); m.position.set(px, py, pz); m.rotation.set(rx, ry, 0); gelG.add(m); };
+  [z0, z1].forEach((z) => sch(2 * x, RAUMH, 0, RAUMH / 2, z, 0, 0)); [-x, x].forEach((a) => sch(z1 - z0, RAUMH, a, RAUMH / 2, -0.2, 0, Math.PI / 2));
+};
 buildHouse();
 

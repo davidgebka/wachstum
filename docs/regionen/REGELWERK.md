@@ -8,7 +8,7 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Wie man dabei vorge
 |---|---|---|
 | **Globale Mechanik** – überall gleich | Wasserhaushalt, Nährstoffe, Kompost, Unkraut, Rasenwachstum, Strom, Ranken, Wachstum und Ertrag, Obstbäume, Krankheiten, Platzregeln, Bedienung | Dateien `20-` bis `49-`; sie fragen Felder und Schalter, **nie** den Namen einer Region (`REGK`) |
 | **Regionaler Inhalt** – jede Region füllt ihn selbst | Farben, Hütte, Regenspeicher, Kompost-Variante, Pause, Pflanzen und Saatfenster, Vögel und Tiere, Kleidung, Namen, Klang, Sprechblasen, Rezepte, Ziele | Paket `prototype/src/js/15-region-<k>.js` |
-| **Regionale Schalter und Profile** – stellen die Mechanik ein | `can` (Rasen, Strom, Wasserhahn), `water`, `waterCap`, `roofCatch`, Gelände in `house`, Startkamera `view`, Grundstück und Startgarten `g0`, Regeln `start` | Paket, Abfrage der Schalter über `regCan('lawn')`, `regCan('power')`, `regCan('tap')` |
+| **Regionale Schalter und Profile** – stellen die Mechanik ein | `can` (Rasen, Strom, Wasserhahn), `water`, `waterCap`, `roofCatch`, Gelände in `gelaende`, Startkamera `view`, Grundstück und Startgarten `g0`, Regeln `start` | Paket, Abfrage der Schalter über `regCan('lawn')`, `regCan('power')`, `regCan('tap')` |
 
 **Im Zweifel:** Rechnet es etwas aus, ist es global. Kann man es sehen, hören oder lesen, ist es regional. Hängt beides zusammen, bekommt die Mechanik eine Zahl oder einen Schalter aus dem Paket.
 
@@ -34,7 +34,7 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Wie man dabei vorge
 ### Startgärten (`g0`, gewürfelt nach `start`)
 - Alle Beete sind vom Weg aus erreichbar, und nichts Hohes steht südlich der Beete.
 - Schuppen, Kompost, Bäume und Beete überschneiden sich nicht; der Kompost steht im Halbschatten oder am Rand.
-- Gelände (`house`): kein Beet, Baum oder Kompost liegt auf einer Terrassenkante, auf der Veranda oder im Bach; Treppe, Trittsteine und Brücke bleiben frei (`gelBeet`, `gelSperre` in `29-gelaende.js`).
+- Gelände (`gelaende`): kein Beet, Baum oder Kompost liegt auf einer Terrassenkante, auf der Veranda oder im Bach; Treppe, Trittsteine und Brücke bleiben frei (`gelBeet`, `gelSperre` in `29-gelaende.js`).
 - Mindestens ein Sitzplatz, mindestens zwei Beete, mindestens ein Baum.
 - Der Startgarten zeigt in den ersten Wochen etwas zum Ernten oder Tun.
 - Die Tests behalten ihren festen Garten.
@@ -135,11 +135,11 @@ Ablauf, Fragerunde, Kataloge und Selbstabnahme stehen in [ABLAUF.md](ABLAUF.md).
 | `shed` | ja, eigener Wert | Baukasten der Hütte: erlaubte Teile, Farben, Startbau `kit` |
 | `shedStyle` | ja, eigener Wert | Bauart der Hütte (Katalog `SHEDSTIL`), je Region eine eigene; `engawa` ist die Veranda am Haus und ersetzt den Schuppen |
 | `wiese` | freiwillig | `kraeuter` = Trockenwiese mit Wildkräutern statt Rasen (`93-wiese.js`), wird einmal im Jahr mit der Sense gemäht |
-| `house` | ja, eigener Wert | Wohnhaus und Gelände am Rand (`terraceY`/`terraceD` obere Ebene mit Treppe; `kind: jp` mit `porchY`/`porchD` Haus im Westen, Veranda und Bach). Die Folgen für Wege, Beete und Modell stehen in `29-gelaende.js` |
+| `house` | freiwillig | Wohnhaus am Gartenrand: Bauart (Katalog `HAUSBILD`), Seite, Länge und Tiefe in Bastelgröße (× 1,75 m), Farben. Fehlt das Feld, steht dort keins |
+| `gelaende` | freiwillig | Bausteine des Geländes, frei kombinierbar: `terrasse` (obere Ebene im Norden mit Treppe), `mauer` je Seite (Katalog `MAUERART`), `veranda` am Haus im Westen (ersetzt den Schuppen), `bach` mit Brücke, `innen` (ganzer Garten unter Glas, Klima aus `HUELLE`). Fehlt das Feld, ist der Garten eben. Aufbau und Folgen: `29-gelaende.js` |
 | `pergola` | freiwillig | Pergola; `zN` = Abstand der Mitte vom Nordrand in m |
 | `anker` | ja, darf erben | Woran Lichterketten hängen dürfen, `max` = größte Länge in m |
-| `edge` | ja, darf erben | Einfassung am Gartenrand |
-| `edgeSides` | freiwillig | Seiten mit Einfassung |
+| `edge` | ja, darf erben | Einfassung je Seite (Katalog `EINFASSUNG`); `{}` = überall offen |
 | `labels` | ja, eigener Wert | Bezeichnungen des Regenspeichers in der Oberfläche (deutsch) |
 | `well` | ja, eigener Wert | Art des Brunnens (Katalog `BRUNNENART`) |
 | `werkzeug` | ja, eigener Wert | Farben und Form von Spaten, Rechen, Gießkanne, Schirm, Mäher und Nistkasten (Katalog `WERKZEUG`) |

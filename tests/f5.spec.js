@@ -3,18 +3,18 @@ const { test, expect } = require('@playwright/test');
 const { rechner } = require('./rechnen');
 const { open, amZiel } = require('./helpers');
 const ALT = require('./garten-v36.json'); // Startgarten und voll ausgebauter Garten aus v0.36, je Region
-const { REGIONEN } = require('./pruefregionen');
+const { REGIONEN, GEMISCHT } = require('./pruefregionen');
 
 // Grundriss prüfen: nichts überlappt oder ragt hinaus, nichts steht auf Mauer, Veranda oder im Bach, alles ist zu Fuß erreichbar
 const PRUEFE = `(o) => {
-  const G = o.GARD, B = [], out = [], L = G.lawn, tr = o.ligTerrace(), v = o.veranda(), T = { klein: [1.4, 1], mittel: [2, 1.4], gross: [2.6, 1.8] };
+  const G = o.GARD, B = [], out = [], L = G.lawn, tr = o.terrasse(), v = o.veranda(), T = { klein: [1.4, 1], mittel: [2, 1.4], gross: [2.6, 1.8] };
   o.BEDS.forEach((b) => B.push(['Beet ' + b.id, b.x, b.z, b.w / 2, b.d / 2])); G.trees.forEach((t, i) => B.push(['Baum ' + i, t.x, t.z, 0.2, 0.2]));
   B.push(['Kompost', G.heap.x, G.heap.z, 0.4, 0.4]); if (G.heap2) B.push(['Kompost 2', G.heap2.x, G.heap2.z, 0.4, 0.4]);
   if (G.pond) { const [w, d] = T[G.pond.size]; B.push(['Teich', G.pond.x, G.pond.z, w / 2, d / 2]); }
   B.forEach((a) => {
     if (tr && a[2] - a[4] < tr.zEdge && a[2] + a[4] > tr.zEdge) out.push(a[0] + ' liegt auf der Mauer');
     if (v && a[1] - a[3] < v.x1) out.push(a[0] + ' liegt auf der Veranda');
-    if (v && Math.abs(a[1] - o.bachX(a[2])) < 0.34 + a[3]) out.push(a[0] + ' liegt im Bach');
+    if (o.GEL.bach && Math.abs(a[1] - o.bachX(a[2])) < 0.34 + a[3]) out.push(a[0] + ' liegt im Bach');
   });
   const [hw, hd] = o.shedHalb(); B.push(['Schuppen', G.shed.x, G.shed.z, hw, hd]);
   B.forEach((a, i) => {
@@ -53,7 +53,7 @@ for (const reg of ['lig', 'jp']) test('F5 Umbau ' + reg + ': Startgarten und Gä
 
 test('F5 Ligurien: auf der oberen Terrasse trocknet ein Beet schneller, ist in Frostnächten milder, und Überschuss sickert nach unten', async () => {
   const r = await rechner({ region: 'lig' }).evaluate(() => window.__api.tx((o) => {
-    const tr = o.ligTerrace(), g = JSON.parse(JSON.stringify(o.GARD)), b0 = JSON.parse(JSON.stringify(g.beds[0]));
+    const tr = o.terrasse(), g = JSON.parse(JSON.stringify(o.GARD)), b0 = JSON.parse(JSON.stringify(g.beds[0]));
     const mit = (beete) => { o.gardSet(Object.assign({}, g, { trees: [], beds: beete.map(([id, x, z]) => Object.assign({}, b0, { id, x, z })) })); o.runSim(); return o.BEDS.map((b) => ({ id: b.id, y: b.y0, warm: o.mauerWarm(b), zu: o.sickerZiel(b).map((q) => q.id), W: b.cells.reduce((s, c) => { let t = 0; for (let d = 100; d < 250; d++) t += c.ws[d]; return s + t; }, 0) })); };
     const beide = mit([['I', 3.2, tr.zEdge - 0.9], ['II', 3.2, tr.zEdge + 1.2]]), allein = mit([['II', 3.2, tr.zEdge + 1.2]]), fern = mit([['II', 3.2, tr.zEdge + 3.6]]);
     return { ty: tr.ty, beide, allein, fern, kante: o.gelBeet(3.2, tr.zEdge, 0.9, 0.5), regen: o.WX.rain.reduce((s, v) => s + v, 0) }; }));
@@ -120,12 +120,12 @@ test('F5 Japan im Browser: Figur steigt auf die Veranda, Menü und Baukasten pas
   await setze(180); await expect.poll(lies, { timeout: 15000 }).toBe('false,false,0'); expect(errors).toEqual([]);
 });
 
-for (const reg of REGIONEN) test('F6 Startgärten würfeln ' + reg + ': jeder Grundriss passt zu den Regeln der Region, nichts überlappt, alles ist erreichbar', async () => {
+for (const reg of REGIONEN.concat(GEMISCHT)) test('F6 Startgärten würfeln ' + reg + ': jeder Grundriss passt zu den Regeln der Region, nichts überlappt, alles ist erreichbar', async () => {
   const r = await rechner({ region: reg }).evaluate(new Function('return window.__api.tx((o) => { const f = ' + PRUEFE + `, k = JSON.stringify, S = o.REG.start, out = [], n = new Set(); let fehl = 0;
     if (k(o.wuerfeln(7)) !== k(o.wuerfeln(7))) out.push('gleiche Zahl, anderer Garten');
     for (let i = 0; i < 40; i++) { const g = o.wuerfeln(i * 31 + 5); if (!g) { fehl++; continue; } n.add(k(g.beds.map((b) => [b.x, b.z]))); const in2 = (v, s) => v >= s[0] && v <= s[1];
       if (!in2(g.lawn.w, S.w) || !in2(g.lawn.d, S.d) || !in2(g.beds.length, S.beete) || !in2(g.trees.length, S.baeume)) out.push('Spanne ' + i);
-      o.gardSet(g); o.placeProps(); f(o).forEach((x) => out.push(i + ': ' + x)); if (o.BEDS.some((b) => o.GARD.trees.some((t) => t.z > b.z && Math.abs(t.x - b.x) < b.w / 2 + 1))) out.push(i + ': Baum südlich vor einem Beet'); if (o.BEDS.some((b) => !o.gelBeet(b.x, b.z, b.w / 2, b.d / 2))) out.push(i + ': Beet am falschen Platz'); }
+      o.gardSet(g); window.__E('LAWN.w = GARD.lawn.w; LAWN.d = GARD.lawn.d'); o.placeProps(); f(o).forEach((x) => out.push(i + ': ' + x)); if (o.BEDS.some((b) => o.GARD.trees.some((t) => t.z > b.z && Math.abs(t.x - b.x) < b.w / 2 + 1))) out.push(i + ': Baum südlich vor einem Beet'); if (o.BEDS.some((b) => !o.gelBeet(b.x, b.z, b.w / 2, b.d / 2))) out.push(i + ': Beet am falschen Platz'); }
     return { out, fehl, n: n.size }; });`));
   expect(r.out).toEqual([]); expect(r.fehl).toBe(0); expect(r.n).toBeGreaterThan(35);
 });

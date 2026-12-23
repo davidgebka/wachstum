@@ -54,7 +54,7 @@ const stilFrei = (k) => k === regF('shedStyle') || isFrei('stil:' + k);
 const kitOf = () => (GARD.shed && GARD.shed.kit) || KIT0();
 // Liegt der Punkt höchstens m Meter neben der Grundfläche des Schuppens?
 const nearShed = (x, z, m) => { const [hw, hd] = shedHalb(); return Math.abs(x - GARD.shed.x) < hw + m && Math.abs(z - GARD.shed.z) < hd + m; };
-const shedDim = (k) => { k = k || kitOf(); if (stilOf(k) !== 'engawa') return SHEDSIZE[k.size] || SHEDSIZE.mittel; const E = ENGAWA[k.size] || ENGAWA.mittel, max = GARD.lawn.d - 1.6; return E.w <= max ? E : { ...E, w: max }; };
+const shedDim = (k) => { k = k || kitOf(); if (stilOf(k) !== 'engawa') return SHEDSIZE[k.size] || SHEDSIZE.mittel; const E = ENGAWA[k.size] || ENGAWA.mittel, max = GARD.lawn.d - oberes() - 1.6; return E.w <= max ? E : { ...E, w: max }; };
 // Auffangfläche × Abflussbeiwert in m²: so viele Liter je Millimeter Regen laufen in die Tonne
 const roofCatch = (k) => { k = k || kitOf(); return shedDim(k).area * SHEDCOVER[k.cover].run; };
 // Solarmodule: je nach Dachgröße 2 bis 4 Plätze; beim Satteldach nach Osten und Westen

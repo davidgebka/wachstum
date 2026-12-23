@@ -12,6 +12,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 const schema = require('./region-schema');
+const edgeText = (R) => Object.entries(R.edge || {}).map(([s, k]) => s + ': ' + k).join(', ') || 'keine'; // Einfassung je Seite
 
 const ROOT = path.resolve(__dirname, '..');
 const JS_DIR = path.join(ROOT, 'prototype', 'src', 'js');
@@ -235,7 +236,7 @@ function extractDatabase() {
       `${(R.birdCalls || []).length} Rufe` + (badCalls.length ? ` (unbekannt: ${badCalls.map((c) => typeof c === 'string' ? c : c.k).join(',')})` : ''));
     add('tanks', 'tanks + labels', Array.isArray(R.tanks) && R.tanks.length && R.labels && R.labels.tank ? 'ok' : 'err',
       `${(R.tanks || ['?']).join(', ')} / ${(R.labels && R.labels.tank) || '?'}`);
-    add('edge', 'edge / pergola', R.edge ? 'ok' : 'warn', `${R.edge || 'keine'}${R.pergola ? ' + pergola' : ''}`);
+    add('edge', 'edge / pergola', R.edge ? 'ok' : 'warn', `${edgeText(R)}${R.pergola ? ' + pergola' : ''}`);
     if (k !== 'sued') {
       add('intro', 'intro', R.intro ? 'ok' : (R.wip ? 'warn' : 'err'), R.intro ? 'vorhanden' : 'fehlt');
       add('g0', 'g0() Startgarten', R._g0 && R._g0.deko && R._g0.deko.length ? 'ok' : (R.wip ? 'warn' : 'err'),
@@ -299,7 +300,7 @@ function printMatrix(db) {
     ['Status', ...keys.map((k) => db.regions[k].wip ? 'WIP' : 'LIVE')],
     ['Garden', ...keys.map((k) => db.regions[k].gardenName || '-')],
     ['ownLook', ...keys.map((k) => db.regions[k].ownLook ? 'yes' : 'no')],
-    ['Edge', ...keys.map((k) => (db.regions[k].edge || 'keine') + (db.regions[k].pergola ? '+perg' : ''))],
+    ['Edge', ...keys.map((k) => edgeText(db.regions[k]) + (db.regions[k].pergola ? '+perg' : ''))],
     ['Water', ...keys.map((k) => (db.regions[k].tanks || ['-']).join(', '))],
     ['Trees', ...keys.map((k) => (db.regions[k].trees || []).length)],
     ['Crops', ...keys.map((k) => (db.regions[k].crops || []).length)],

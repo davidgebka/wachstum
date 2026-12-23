@@ -173,10 +173,9 @@ REGDEF.jp = (S) => ({
     kit: { wall: 'holz', roof: 'pult', cover: 'kawara', door: 'einfach', win: 'kein', col: { wall: TOPF.sand, roof: TOPF.schieferblau, door: TOPF.dunkelholz, frame: TOPF.dunkelholz } }
   },
   view: { az: 135 }, // Startkamera: Blickrichtung mit freier Sicht auf die Beete
-  edge: 'keine',
-  house: {
-    kind: 'jp', w: 4.8, d: 1.7, porchD: 2.2, porchY: 0.32 // w, d: Haus in Bastelgröße (HOUSEM); porchD, porchY: Veranda in Metern
-  },
+  edge: {},
+  house: { bild: 'bauernhaus', seite: 'W', w: 4.8, d: 1.7 }, // w, d in Bastelgröße (HOUSEM)
+  gelaende: { veranda: { y: 0.32, d: 2.2 }, bach: { ost: 4.2 } }, // Meter
   style: 'papier',
   // Farben (Etappe F3): Indigo, Kirschblüte, Zinnober und Holz
   farben: {

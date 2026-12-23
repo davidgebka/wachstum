@@ -116,11 +116,11 @@ Object.assign(VORH, {
       const p = vorhBeste(vorhListe((x, z) => pondSpotAt(x, z, 'klein')), (c) => -Math.abs(vorhSonne(c.x, c.z, 0.1) - 0.7) - 0.25 * vorhRand(c));
       return p ? { x: p.x, z: p.z, g: schneckZahl() >= 3 ? 'Viele Schnecken dieses Jahr: Frösche und Molche fressen sie.' : 'Für Frösche, Molche und Libellen fehlt noch ein Teich.' } : null;
     },
-    ok: (v) => !GARD.pond && !!pondSpotAt(v.x, v.z, 'klein'), tu: (v) => CMD.pond({ x: v.x, z: v.z, size: 'klein', kind: 'natur' }), weg: () => { if (nutzVon('ente') && !jpHof()) return false; CMD.pond(null); return true; }
+    ok: (v) => !GARD.pond && !!pondSpotAt(v.x, v.z, 'klein'), tu: (v) => CMD.pond({ x: v.x, z: v.z, size: 'klein', kind: 'natur' }), weg: () => { if (nutzVon('ente') && !GEL.bach) return false; CMD.pond(null); return true; }
   },
   hecke: {
     n: 'Hecke pflanzen', tage: 3, fertig: 'Die junge Hecke ist gepflanzt.',
-    such: (d) => { if ((GARD.hedges || []).length || (d > 85 && d < 280)) return null; const k = (REG.hedges || ['wild'])[0], s = ['N', 'O', 'W'].find((q) => !(q === 'W' && amHaus()) && !(landDef() && !landFertig() && landDef().seite === q) && !hedgeShadeEst(q, k).n) /* nicht vors Haus, nicht vor den Blick (Süden) und nicht dorthin, wo noch Land dazukommt */; return s ? Object.assign({ id: s, g: 'Im ' + HSIDE[s] + ' ist der Rand frei: Dort nimmt sie den Beeten keine Sonne und gibt Vögeln Schutz.' }, heckOrt(s)) : null; },
+    such: (d) => { if ((GARD.hedges || []).length || (d > 85 && d < 280)) return null; const k = (REG.hedges || ['wild'])[0], s = ['N', 'O', 'W'].find((q) => q !== hausSeite() && !(landDef() && !landFertig() && landDef().seite === q) && !hedgeShadeEst(q, k).n) /* nicht vors Haus, nicht vor den Blick (Süden) und nicht dorthin, wo noch Land dazukommt */; return s ? Object.assign({ id: s, g: 'Im ' + HSIDE[s] + ' ist der Rand frei: Dort nimmt sie den Beeten keine Sonne und gibt Vögeln Schutz.' }, heckOrt(s)) : null; },
     ok: (v) => !!HSIDE[v.id] && !hedgeOf(v.id), tu: (v) => { CMD.hedge(v.id, (REG.hedges || ['wild'])[0]); hedgeK = ''; }, weg: (e) => { if (!hedgeOf(e.id)) return false; CMD.hedge(e.id, null); hedgeK = ''; return true; }
   },
   tier: {

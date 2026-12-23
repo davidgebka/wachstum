@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "0.56",
-    "generatedAt": "2026-12-23T15:38:21.015Z",
+    "generatedAt": "2026-12-23T16:50:08.871Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -721,12 +721,8 @@
       "view": {
         "az": 225
       },
-      "edge": "jaegerzaun",
-      "edgeSides": [
-        "N"
-      ],
-      "house": {
-        "kind": "sued"
+      "edge": {
+        "N": "jaegerzaun"
       },
       "style": "papier",
       "farben": {
@@ -2543,17 +2539,7 @@
       "view": {
         "az": 135
       },
-      "edge": "keine",
-      "edgeSides": [
-        "N"
-      ],
-      "house": {
-        "kind": "jp",
-        "w": 4.8,
-        "d": 1.7,
-        "porchD": 2.2,
-        "porchY": 0.32
-      },
+      "edge": {},
       "style": "papier",
       "farben": {
         "liste": [
@@ -4241,6 +4227,21 @@
       "wip": false,
       "ownLook": true,
       "strom": "netz",
+      "house": {
+        "bild": "bauernhaus",
+        "seite": "W",
+        "w": 4.8,
+        "d": 1.7
+      },
+      "gelaende": {
+        "veranda": {
+          "y": 0.32,
+          "d": 2.2
+        },
+        "bach": {
+          "ost": 4.2
+        }
+      },
       "recipes": [
         [
           "imoni",
@@ -5490,15 +5491,7 @@
       "view": {
         "az": 135
       },
-      "edge": "keine",
-      "edgeSides": [
-        "N"
-      ],
-      "house": {
-        "kind": "lig",
-        "terraceY": 0.34,
-        "terraceD": 3.4
-      },
+      "edge": {},
       "style": "papier",
       "farben": {
         "liste": [
@@ -7137,6 +7130,18 @@
         "wood": "#8c5432",
         "leaf": "#3d862c",
         "leaf2": "#9a9690"
+      },
+      "gelaende": {
+        "terrasse": {
+          "y": 0.34,
+          "d": 3.4,
+          "becken": true,
+          "toepfe": true
+        },
+        "mauer": {
+          "N": "hang",
+          "S": "klippe"
+        }
       },
       "waterCap": 1200,
       "roofCatch": 0.8,
@@ -15352,7 +15357,7 @@
           "id": "edge",
           "label": "edge / pergola",
           "status": "ok",
-          "detail": "jaegerzaun"
+          "detail": "N: jaegerzaun"
         },
         {
           "id": "intro",

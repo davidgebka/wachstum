@@ -16,14 +16,18 @@ const ORT = {
   prpolar: { lat: 64.1, lon: -21.9, clim: { tx: [3.2, 3.3, 4.2, 6.9, 10.1, 13, 14.9, 14.1, 11.4, 7.6, 4.7, 3.3], tn: [-1.7, -1.9, -1.3, 1, 4, 7.2, 9.1, 8.6, 6.2, 2.7, -0.1, -1.6], pr: [87, 91, 81, 59, 53, 43, 50, 65, 87, 80, 87, 95], rd: [15, 15, 14, 12, 11, 9, 10, 12, 15, 13, 14, 15], et: [0.4, 0.5, 0.8, 1.5, 2.3, 2.6, 2.5, 1.9, 1.2, 0.7, 0.4, 0.3], rh: [78, 77, 76, 75, 74, 77, 79, 80, 79, 78, 78, 78] } },
   prleer: { lat: 48, lon: 10, clim: null }
 };
-// Bauten und Ränder, die es im Spiel nicht gibt oder die nicht zusammengehören; Garten aus Ligurien, damit die Ernte vergleichbar ist
-const BAU = "house: {}, shedStyle: 'naya', erweiterung: S.erweiterung";
+// Garten aus Ligurien, damit die Ernte vergleichbar ist
+// Das Gelände mischt Bausteine, die es so in keiner Region gibt (Etappe Y4)
+const LAND = (seite, bild) => `erweiterung: { ...S.erweiterung, seite: '${seite}', bild: '${bild}' }, pergola: undefined, anker: [{ k: 'dach' }, { k: 'baum' }, { k: 'pfosten' }]`;
 const PAKET = {
-  prtropen: BAU + ", edge: 'keine', crops: ['ä', ...REGDEF.jp(S).crops], trees: ['pruefbaum', ...REGDEF.jp(S).trees], hedges: ['pruefhecke', 'tot'], birds: [{ ...REGDEF.jp(S).birds[0], k: 'pruefvogel', n: 'Prüfvogel' }, ...REGDEF.jp(S).birds], win: { ...REGDEF.jp(S).win, ä: [100, 160] }, cropNames: { ...REGDEF.jp(S).cropNames, ä: 'ä' }, treeSay: { ...REGDEF.jp(S).treeSay, pruefbaum: 'ä' }",
-  prsued: BAU + ", edge: 'neu'",
-  prpolar: BAU + ", edge: 'keine', can: { lawn: false, power: true, tap: true }",
+  // Terrasse, darunter Veranda und Bach; Haus und Land wie sonst nirgends zusammen
+  prtropen: LAND('N', 'macchia') + ", house: { bild: 'einfach', seite: 'W', w: 4.8, d: 1.7 }, gelaende: { terrasse: { y: 0.5, d: 2.6 }, veranda: { y: 0.4, d: 2.2 }, bach: { ost: 4 } }, shedStyle: 'engawa', edge: { S: 'bambus', O: 'jaegerzaun' }, crops: ['ä', ...REGDEF.jp(S).crops], trees: ['pruefbaum', ...REGDEF.jp(S).trees], hedges: ['pruefhecke', 'tot'], birds: [{ ...REGDEF.jp(S).birds[0], k: 'pruefvogel', n: 'Prüfvogel' }, ...REGDEF.jp(S).birds], win: { ...REGDEF.jp(S).win, ä: [100, 160] }, cropNames: { ...REGDEF.jp(S).cropNames, ä: 'ä' }, treeSay: { ...REGDEF.jp(S).treeSay, pruefbaum: 'ä' }",
+  // Haus im Norden, Bach, Schuppen im Garten, Mauern an drei Seiten, Land im Süden
+  prsued: LAND('S', 'bambusgras') + ", house: { bild: 'bauernhaus', seite: 'N', w: 4, d: 1.5 }, gelaende: { bach: { ost: 3.5 }, mauer: { W: 'hang', O: 'klippe', S: 'hang' } }, shedStyle: 'naya', edge: {}",
+  // alles unter Glas, Haus im Osten, Land im Westen
+  prpolar: LAND('W', 'brombeeren') + ", house: { bild: 'einfach', seite: 'O', w: 4, d: 1.5 }, gelaende: { innen: 'haus' }, shedStyle: 'gartenhaus', edge: { N: 'trockenmauer' }, can: { lawn: false, power: true, tap: true }",
   // fast nichts vorhanden: ein kleines Beet, sonst alles leer, was heute schon leer sein darf
-  prleer: `house: { kind: 'neu' }, edge: 'neu', shedStyle: 'gartenhaus', can: { lawn: false, power: false, tap: false }, trees: [], hedges: [], anker: [], fauna: {}, wald: {}, nutz: {}, wild: undefined, erweiterung: undefined, unkraut: undefined,
+  prleer: `house: undefined, gelaende: undefined, edge: {}, shedStyle: 'gartenhaus', can: { lawn: false, power: false, tap: false }, trees: [], hedges: [], anker: [], fauna: {}, wald: {}, nutz: {}, wild: undefined, erweiterung: undefined, unkraut: undefined,
     rankhilfen: [], huelle: {}, gesten: [], birdCalls: [], amb: [], music: undefined, recipes: [], goals: [], chapters: [], pets: { arten: [], start: [], def: {}, names: {} }, deko: {}, pergola: undefined, chr: { hats: [], regen: S.chr.regen },
     g0: () => ({ name: 'leer', loc: 'prleer', lawn: { w: 8, d: 6 }, trees: [], beds: [{ id: 'I', name: 'x', x: 0, z: 0, type: 'boden', h: 0.14, wc: 60, n0: 9, minr: 0.06, rows: ['TTTT'] }], paths: [], heap: { x: 3, z: 2 }, shed: { x: -3, z: -2 } })`
 };
@@ -39,6 +43,7 @@ NEU.pruefhecke = { HEDGE: { n: 'Prüfhecke', h0: 0.8, rate: 0.4, max: 2, cut: 1.
 NEU.pruefvogel = { BIRDX: { n: 'Prüfvogel', w: 0.2 }, farben: { 'getier.voegel': { body: '@B', back: '@B', belly: '@Weiss', head: '@B', beak: '@Or', ring: '@Or', tail: '@B' } } };
 NEU.pruefbank = { DEKO_KAT: { n: 'Prüfbank', desc: 'Nur für den Test.', unlock: '', r: 0.8, s: 1, bau: 'gelbebank', std: { n: 'Prüfbank', c: TOPF.ocker, c2: TOPF.stroh } } };`;
 const PRUEF = Object.keys(PAKET);
+const GEMISCHT = PRUEF.filter((k) => PAKET[k].includes('gelaende: {')); // mit Bausteinen im Gelände
 const istPruef = (k) => PRUEF.includes(k);
 // Marken im gebauten Skript: Pakete vor dem Anlegen, Standorte hinten an LOCS. felder: { Region: 'feld: Wert, …' } überschreibt für einen Test
 const M1 = '// ---------- Aktive Region ----------', M2 = 'Object.values(LOCS).forEach((l) => { l.reg = ', M0 = 'const NEU = {};';
@@ -48,4 +53,4 @@ const einbauen = (js, felder = {}) => {
   const ort = PRUEF.map((k) => `LOCS.${k} = ${JSON.stringify({ n: k, reg: k, lat: ORT[k].lat, lon: ORT[k].lon, pvm: Array(12).fill(3), clim: ORT[k].clim })};${ORT[k].clim ? '' : ` LOCS.${k}.clim = KLIMA.genua;`}`).join('\n');
   return js.replace(M0, () => M0 + NEUES).replace(M1, () => pak + '\n' + M1).replace(M2, () => ort + '\n' + M2);
 };
-module.exports = { PAKETE, REGIONEN, EIGENE, PRUEF, istPruef, jeRegion, einbauen };
+module.exports = { PAKETE, REGIONEN, EIGENE, PRUEF, GEMISCHT, istPruef, jeRegion, einbauen };

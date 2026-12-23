@@ -116,10 +116,9 @@ REGDEF.lig = (S) => ({
     kit: { wall: 'stein', roof: 'sattel', cover: 'ziegel', door: 'einfach', win: 'gross', col: { wall: TOPF.stroh, roof: TOPF.terrakotta, door: TOPF.schieferblau, frame: TOPF.schieferblau } }
   },
   view: { az: 135 }, // Startkamera: Blickrichtung mit freier Sicht auf die Beete
-  edge: 'keine',
-  house: {
-    kind: 'lig', terraceY: 0.34, terraceD: 3.4 // Etappe F5: tief genug für Beete auf der oberen Terrasse
-  },
+  edge: {},
+  // Zwei Ebenen, dahinter der Hang, vorn die Kante zum Meer; die obere ist tief genug für Beete (Etappe F5)
+  gelaende: { terrasse: { y: 0.34, d: 3.4, becken: true, toepfe: true }, mauer: { N: 'hang', S: 'klippe' } },
   style: 'papier',
   // Kein Rasen in Ligurien: trockene Mittelmeer-Erde mit Kalkstein-Schotter und flachen Naturstein-Trittplatten
   // Farben (Etappe F3): Kalk, Terrakotta, Olive und Meer

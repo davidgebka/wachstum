@@ -1,9 +1,9 @@
-// ---------- Bach mit Brücke (Japan, Etappe F5) und Schneedecke ----------
+// ---------- Bach mit Brücke (gelaende.bach, Etappe F5) und Schneedecke ----------
 // Lauf, Breite und Brückenplatz stehen in 29-gelaende.js (bachX, BACHB, wegZ). Reines Bild, das Wasser geht nicht in die Rechnung ein.
 const bachG = new THREE.Group(); scene.add(bachG); let bachK = ''; const BACHW = [];
 const bachBuild = () => {
-  const key = amHaus() ? gelKey() + GARD.lawn.d + st.roots : ''; if (key === bachK) return; bachK = key; teileWeg(bachG); BACHW.length = 0; if (!key || st.roots) return;
-  const L = LAWN, z0 = L.z - L.d / 2, z1 = L.z + L.d / 2, T = bauTeile(bachG), n = Math.ceil(L.d / 0.2), F = STYLE.topf, rnd = kroneRnd(73);
+  const key = GEL.bach ? gelKey() + GARD.lawn.d + st.roots : ''; if (key === bachK) return; bachK = key; teileWeg(bachG); BACHW.length = 0; if (!key || st.roots) return;
+  const L = LAWN, z0 = bachAb(), z1 = L.z + L.d / 2, T = bauTeile(bachG), n = Math.ceil((z1 - z0) / 0.2), F = STYLE.topf, rnd = kroneRnd(73);
   const band = (hb, y, c) => { const pos = [], idx = []; for (let i = 0; i <= n; i++) { const z = z0 + (z1 - z0) * i / n, x = bachX(z); pos.push(x - hb, y, z, x + hb, y, z); if (i) { const a = 2 * i - 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); } } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); const m = new THREE.Mesh(g, matFarbe(c)); m.userData.own = 1; bachG.add(m); };
   band(BACHB + 0.1, 0.005, F.holz); band(BACHB, 0.009, F.schieferblau); band(BACHB * 0.5, 0.012, F.schieferblau + '|1.12');
   for (let z = z0 + 0.1; z < z1; z += 0.24 + rnd() * 0.1) [-1, 1].forEach((s) => { if (Math.abs(z - wegZ()) < BRUECKE + 0.05) return; const r = 0.08 + rnd() * 0.07; T.geo(new THREE.DodecahedronGeometry(r, 0).scale(1.2, 0.7, 1), rnd() < 0.3 ? F.schiefer + '|0.85' : F.schiefer, bachX(z) + s * (BACHB + 0.06 + rnd() * 0.05), r * 0.25, z, 0, rnd() * 6, 0); });
@@ -15,7 +15,9 @@ const bachBuild = () => {
   T.fertig();
   const hell = matFarbe(F.schieferblau + '|1.75'); for (let i = 0; i < 40; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.014 + 0.008 * (i % 3), 0.09 + 0.05 * (i % 4)), hell); m.rotation.x = -Math.PI / 2; m.userData.own = 1; m.userData.u = rnd(); m.userData.s = (rnd() - 0.5) * 1.6 * BACHB; bachG.add(m); BACHW.push(m); }
 };
-const bachTick = (t) => { bachBuild(); if (!BACHW.length) return; const z0 = LAWN.z - LAWN.d / 2, eis = wxNow.cover > 0.6 && WX.tmax[dI(st.day)] < 0; BACHW.forEach((m) => { const u = REDUCE || eis ? m.userData.u : (m.userData.u + t / 26000) % 1, z = z0 + 0.3 + u * (LAWN.d - 0.6); m.position.set(bachX(z) + m.userData.s, 0.015, z); m.rotation.z = -Math.atan(0.16 * Math.cos(z * 1.05 + 0.6)); }); };
+// Oberes Ende des Bachs: am Nordrand oder am Fuß der Terrassenmauer, an der er entspringt
+const bachAb = () => (GEL.terrasse ? nordKante() + 0.12 : LAWN.z - LAWN.d / 2);
+const bachTick = (t) => { bachBuild(); if (!BACHW.length) return; const z0 = bachAb(), lang = LAWN.z + LAWN.d / 2 - z0, eis = wxNow.cover > 0.6 && WX.tmax[dI(st.day)] < 0; BACHW.forEach((m) => { const u = REDUCE || eis ? m.userData.u : (m.userData.u + t / 26000) % 1, z = z0 + 0.3 + u * (lang - 0.6); m.position.set(bachX(z) + m.userData.s, 0.015, z); m.rotation.z = -Math.atan(0.16 * Math.cos(z * 1.05 + 0.6)); }); };
 // Schneedecke (wxNow.cover, 63-wetter.js): liegt auf Rasen und Wegen, Beeten, Kompost und allen Dächern und wächst mit der Schneemenge
 const schneeG = new THREE.Group(); scene.add(schneeG); const schneeM = new THREE.MeshLambertMaterial({ color: STYLE.topf.schnee, transparent: true, opacity: 0, depthWrite: false }); let schneeK = '';
 const schneeTick = () => {

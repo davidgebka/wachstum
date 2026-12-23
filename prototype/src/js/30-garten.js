@@ -33,7 +33,7 @@ const platzFinder = (g, W, D, n1, kante, leer) => {
   const r2 = (v) => Math.round(v * 20) / 20, box = (o, hw, hd) => [o.x - hw, o.x + hw, o.z - hd, o.z + hd], at = (b, x, z) => [x + b[0], x + b[1], z + b[2], z + b[3]];
   const hit = (a, b, m) => a[0] < b[1] + m && a[1] > b[0] - m && a[2] < b[3] + m && a[3] > b[2] - m;
   const fest = leer ? [] : g.beds.map((b) => box(b, (b.nx || (b.rows ? b.rows[0].length : 4)) * CELL / 2, (b.nz || (b.rows ? b.rows.length : 3)) * CELL / 2)).concat(g.trees.map((t) => box(t, 0.3, 0.3)));
-  const wege = (g.paths || []).filter((p) => !p[4]).map((p) => [p[0] - p[2] / 2, p[0] + p[2] / 2, p[1] - p[3] / 2, p[1] + p[3] / 2]), h = leer && jpHof(), xa = -W / 2 + (h ? h.porchD + HAUSREST.w : 0), xe = W / 2, bm = h ? W / 2 - (g.ost || OST0) : 0;
+  const wege = (g.paths || []).filter((p) => !p[4]).map((p) => [p[0] - p[2] / 2, p[0] + p[2] / 2, p[1] - p[3] / 2, p[1] + p[3] / 2]), h = leer && GEL.bach, xa = -W / 2 + (leer ? westRand() : 0), xe = W / 2, bm = h ? W / 2 - (g.ost || OST0) : 0;
   const setzen = (o, b, m, frei, unten) => { // b: Umriss um den Mittelpunkt, m: Mindestabstand, frei: Wege freihalten, unten: nicht auf die obere Terrasse
     if (!o) return; let best = null, bv = Infinity;
     const wert = (x, z) => { const q = at(b, x, z);
@@ -49,7 +49,7 @@ const platzFinder = (g, W, D, n1, kante, leer) => {
 const growGard = (g) => {
   const W0 = g.lawn.w, D0 = g.lawn.d, h5 = (v) => Math.round(v * 2) / 2, r2 = (v) => Math.round(v * 20) / 20;
   const W = Math.max(W0, Math.min(LAWNMAX, h5(Math.max(7, W0 * 1.46)))), D = Math.max(D0, Math.min(LAWNMAX, h5(Math.max(6, D0 * 1.5))));
-  const lig = REG.house && REG.house.kind === 'lig', n0 = -0.2 - D0 / 2, n1 = -0.2 - D / 2, t0 = lig ? 1.7 : 0, t1 = lig ? 2.4 : 0; // Terrassentiefe von F2, tiefer wird sie erst in umbauF5
+  const lig = !!GEL.terrasse, n0 = -0.2 - D0 / 2, n1 = -0.2 - D / 2, t0 = lig ? 1.7 : 0, t1 = lig ? 2.4 : 0; // Terrassentiefe von F2, tiefer wird sie erst in umbauF5
   // Nord-Süd: in Ligurien wird die Terrasse am Nordrand für sich gestreckt, damit oben oben bleibt
   const mz = (z) => { const u = z - n0; return r2(t0 && u <= t0 ? n1 + u * t1 / t0 : n1 + t1 + (u - t0) * (D - t1) / (D0 - t0)); }, mx = (x) => r2(x * W / W0);
   const mv = (o) => { if (o) { o.x = mx(o.x); o.z = mz(o.z); } };
@@ -110,7 +110,7 @@ const sanGard = () => {
   // Teich (42-teich.js): Lage, Größe, Art und seit wann
   { const p = g.pond; g.pond = p && typeof p === 'object' ? { x: fin(p.x, -16, 16, 0), z: fin(p.z, -16, 16, 0), size: ['klein', 'mittel', 'gross'].includes(p.size) ? p.size : 'mittel', kind: p.kind === 'fisch' ? 'fisch' : 'natur', y: Math.round(fin(p.y, 2000, 2200, 2026)), d: Math.round(fin(p.d, 1, 366, 1)), ky: Math.round(fin(p.ky, 2000, 2200, fin(p.y, 2000, 2200, 2026))), kd: Math.round(fin(p.kd, 1, 366, fin(p.d, 1, 366, 1))), fountain: !!p.fountain } : null; }
   { const seen = {}; g.hedges = (Array.isArray(g.hedges) ? g.hedges : []).filter((H) => H && ['N', 'W', 'O', 'S'].includes(H.s) && !seen[H.s] && (seen[H.s] = 1)).map((H) => ({ s: H.s, k: HEDGE[H.k] ? H.k : 'wild', y: Math.round(fin(H.y, 2000, 2200, 2026)), d: Math.round(fin(H.d, 1, 366, 1)) })); if (!g.hedges.length) delete g.hedges; }
-  if (jpHof() && g.ost != null) g.ost = fin(g.ost, 1.1, Math.max(1.1, g.lawn.w - 8), OST0); else delete g.ost; // Abstand des Bachs vom Ostrand (29-gelaende.js)
+  if (GEL.bach && g.ost != null) g.ost = fin(g.ost, 1.1, Math.max(1.1, g.lawn.w - 8), OST0); else delete g.ost; // Abstand des Bachs vom Ostrand (29-gelaende.js)
   if (g.zaun && typeof g.zaun === 'object') g.zaun = { y: Math.round(fin(g.zaun.y, 2000, 2200, 2026)), d: Math.round(fin(g.zaun.d, 1, 366, 1)) }; else delete g.zaun; // Zaun gegen wilde Gäste (67b-wildschwein.js)
   if (g.wildAb && typeof g.wildAb === 'object') g.wildAb = { y: Math.round(fin(g.wildAb.y, 2000, 2200, 2026)), d: Math.round(fin(g.wildAb.d, 1, 366, 1)) }; else delete g.wildAb; // seit wann Kaninchen oder Makaken kommen (41-schaeden.js)
   if (g.wald) { g.wald = sanWald(g.wald); if (!g.wald.length) delete g.wald; } // Bäume ohne Obst (45b-wald.js)
@@ -136,7 +136,7 @@ const sanGard = () => {
   });
   if (!g.beds.length) { g.beds = d.beds; if (d.mass) g.mass = d.mass; }
   if (!(g.mass >= 2)) growGard(g); if (!(g.mass >= 3)) umbauF5(g); g.mass = MASS; sanLand(g, d);
-  GARD = g; if (jpHof()) schuppenAnsHaus();
+  GARD = g; if (amHaus()) schuppenAnsHaus();
 };
 const buildModel = () => {
   sanGard();
@@ -144,7 +144,7 @@ const buildModel = () => {
   GARD.beds.forEach((s, n) => {
     const sp = SOIL[s.type] || SOIL.boden;
     const nx = s.nx || s.rows[0].length, nz = s.nz || s.rows.length;
-    const b = { id: s.id, title: s.name, name: s.name || 'Beet ' + s.id, x: s.x, z: s.z, h: s.h != null ? s.h : sp.h, y0: 0, hh: 0, type: s.type, wc: s.wc || sp.wc, n0: s.n0 || sp.n0, minr: s.minr || sp.minr, roof: !!s.roof, collar: !!s.collar, twigs: !!s.twigs, net: !!s.net, schutz: !!s.schutz, rank: s.rank || null, huelle: s.huelle || null, form: s.form || null, n, nx, nz, w: nx * CELL, d: nz * CELL, cells: [], spec: s };
+    const b = { id: s.id, title: s.name, name: s.name || 'Beet ' + s.id, x: s.x, z: s.z, h: s.h != null ? s.h : sp.h, y0: 0, hh: 0, type: s.type, wc: s.wc || sp.wc, n0: s.n0 || sp.n0, minr: s.minr || sp.minr, roof: !!s.roof, collar: !!s.collar, twigs: !!s.twigs, net: !!s.net, schutz: !!s.schutz, rank: s.rank || null, huelle: s.huelle || hRaum(), form: s.form || null, n, nx, nz, w: nx * CELL, d: nz * CELL, cells: [], spec: s };
     b.y0 = terraceY(b.x, b.z); b.hh = b.h; b.h += b.y0; // y0: Boden unter dem Beet, hh: Höhe des Beetes, h: Oberkante der Erde in der Welt
     for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
       const q = j * nx + i, sv = s.cells && s.cells[q];

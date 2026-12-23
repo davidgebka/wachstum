@@ -81,7 +81,7 @@ const updDog = (d) => {
   holes.forEach((e) => { const c = cells[e.k]; if (!c) return; const m = new THREE.Mesh(STG.disc, holeM); m.scale.set(0.09, 0.07, 1); m.rotation.x = -Math.PI / 2; m.position.set(c.x + 0.04, c.h + 0.006, c.z); m.userData.hole = e.k; dogG.add(m); });
   if (GARD.dogCorner) { const m = new THREE.Mesh(STG.disc, sandM); m.scale.set(0.42, 0.42, 1); m.rotation.x = -Math.PI / 2; m.position.set(GARD.dogCorner.x, 0.01, GARD.dogCorner.z); m.userData.corner = 1; dogG.add(m); }
 };
-const peeX = (e) => { const r = gRect(); return r.x0 + 0.6 + e.x * ((amHaus() ? bachMitte() - BACHZ : r.x1) - r.x0 - 1.2); };
+const peeX = (e) => { const r = gRect(); return r.x0 + 0.6 + e.x * ((GEL.bach ? bachMitte() - BACHZ : r.x1) - r.x0 - 1.2); };
 // gelbe Flecken: drei Wochen, außer es wurde am selben oder nächsten Tag nachgegossen (Eingriff „rinse“ am Rasen)
 const dogSpots = (d) => {
   if (!dogOn()) return []; const L = LAWN, rn = actsOf('rinse', 'lawn', st.year).map((e) => e.d);

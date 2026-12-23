@@ -107,6 +107,8 @@ Der Rest hat noch eigene Stellen:
 | **Werkzeug, Vogelscheuche** | im Paket `werkzeug`, `scheuche`; neue Formen in `WERKZEUG` (`64-figur.js`), `SCHEUCHE` (`85c-`) |
 | **Kleidung** | `00n1-puppe-teile.js`, `00n2-`, Freischalten im Paket `frei`. Hüte auf kahlem Kopf, langem Haar und in allen fünf Ansichten ansehen |
 | **Pause** | `RASTDRAW` in `91b-rast.js`; `64-figur.js` für das, was die Figur in der Hand hält |
+| **Gelände, Mauern, Bach, Glasdach** | im Paket `gelaende`, Bausteine frei kombinierbar (Aufbau: `29-gelaende.js`); neue Mauer in `MAUERART` (`60c-einfassung.js`) |
+| **Haus, Einfassung, neues Land** | im Paket `house`, `edge`, `erweiterung`; neue Formen in `HAUSBILD`, `EINFASSUNG` (`60c-`), `LANDBILD` (`85p-land.js`). Ein Haus ist genau ein Eintrag mit eigener Zeichnung, `einfach` ist nur der Platzhalter |
 | **Klang** | `92-klang.js` (`AMBK`, `CALLK`, `MUSV`) |
 | **Kürzel der Region** | zwei bis acht Kleinbuchstaben; ein längeres lädt still Süddeutschland |
 | **Standort** | `39-klima.js`, `LOCS` in `40-simulation.js` **nur hinten anhängen**, Weltkarte `85n-` |

@@ -1486,7 +1486,7 @@ STYLE.schattenFix = function () {
 STYLE.karteAn = function (R, sunL, lc, scene) {
   this.schattenFix();
   R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.shadowMap.autoUpdate = false;
-  const f = jpHof() ? 13.3 : lc.karteFeld; /* das Grundstück in Japan ist breiter */ Object.assign(sunL.shadow.camera, { left: -f, right: f, top: f, bottom: -f, near: lc.karteNah, far: lc.karteFern });
+  const f = BREIT ? 13.3 : lc.karteFeld; /* breiteres Grundstück */ Object.assign(sunL.shadow.camera, { left: -f, right: f, top: f, bottom: -f, near: lc.karteNah, far: lc.karteFern });
   sunL.shadow.normalBias = lc.karteNormalBias; sunL.shadow.bias = lc.karteBias; sunL.shadow.radius = STYLE.handy && lc.karteRadiusHandy ? lc.karteRadiusHandy : lc.karteRadius; const kg = STYLE.handy && lc.karteGroesseHandy ? lc.karteGroesseHandy : lc.karteGroesse; this.karteG = kg; sunL.shadow.mapSize.set(kg, kg);
   sunL.castShadow = true;
   this.karte = { n: 0, alle: lc.karteAlle, sonne: lc.karteSonne, weich: lc.karteWeich, letzte: -1e9, h: 0, sun: new THREE.Vector3(), hoch: null, offen: false, scene, bretter: [] }; this.zahl = 0;
@@ -4780,10 +4780,9 @@ REGDEF.jp = (S) => ({
     kit: { wall: 'holz', roof: 'pult', cover: 'kawara', door: 'einfach', win: 'kein', col: { wall: TOPF.sand, roof: TOPF.schieferblau, door: TOPF.dunkelholz, frame: TOPF.dunkelholz } }
   },
   view: { az: 135 }, // Startkamera: Blickrichtung mit freier Sicht auf die Beete
-  edge: 'keine',
-  house: {
-    kind: 'jp', w: 4.8, d: 1.7, porchD: 2.2, porchY: 0.32 // w, d: Haus in Bastelgröße (HOUSEM); porchD, porchY: Veranda in Metern
-  },
+  edge: {},
+  house: { bild: 'bauernhaus', seite: 'W', w: 4.8, d: 1.7 }, // w, d in Bastelgröße (HOUSEM)
+  gelaende: { veranda: { y: 0.32, d: 2.2 }, bach: { ost: 4.2 } }, // Meter
   style: 'papier',
   // Farben (Etappe F3): Indigo, Kirschblüte, Zinnober und Holz
   farben: {
@@ -5213,10 +5212,9 @@ REGDEF.lig = (S) => ({
     kit: { wall: 'stein', roof: 'sattel', cover: 'ziegel', door: 'einfach', win: 'gross', col: { wall: TOPF.stroh, roof: TOPF.terrakotta, door: TOPF.schieferblau, frame: TOPF.schieferblau } }
   },
   view: { az: 135 }, // Startkamera: Blickrichtung mit freier Sicht auf die Beete
-  edge: 'keine',
-  house: {
-    kind: 'lig', terraceY: 0.34, terraceD: 3.4 // Etappe F5: tief genug für Beete auf der oberen Terrasse
-  },
+  edge: {},
+  // Zwei Ebenen, dahinter der Hang, vorn die Kante zum Meer; die obere ist tief genug für Beete (Etappe F5)
+  gelaende: { terrasse: { y: 0.34, d: 3.4, becken: true, toepfe: true }, mauer: { N: 'hang', S: 'klippe' } },
   style: 'papier',
   // Kein Rasen in Ligurien: trockene Mittelmeer-Erde mit Kalkstein-Schotter und flachen Naturstein-Trittplatten
   // Farben (Etappe F3): Kalk, Terrakotta, Olive und Meer
@@ -5705,9 +5703,7 @@ REGIONS.sued = {
   can: { lawn: true, power: true, tap: true },
   view: { az: 225 }, // Startkamera: Blickrichtung mit freier Sicht auf die Beete
   // Einfassung am Gartenrand: klassischer Jägerzaun nur entlang der Nordseite vor der Streuobstwiese
-  edge: 'jaegerzaun',
-  edgeSides: ['N'],
-  house: { kind: 'sued' },
+  edge: { N: 'jaegerzaun' },
   // Boden, Wege, Rasen: Erde der Beete (zwei Töne im Wechsel), Wegbelag, Rasen je Jahreszeit (win, spr, sum, dry, aut) und seitlicher Rand
   style: 'papier',
   // Farben (Etappe F3): Auswahl aus dem Farbtopf (STYLE.topf), Hintergrund, abstrakter Modus und Kleidung
@@ -6475,7 +6471,7 @@ const stilFrei = (k) => k === regF('shedStyle') || isFrei('stil:' + k);
 const kitOf = () => (GARD.shed && GARD.shed.kit) || KIT0();
 // Liegt der Punkt höchstens m Meter neben der Grundfläche des Schuppens?
 const nearShed = (x, z, m) => { const [hw, hd] = shedHalb(); return Math.abs(x - GARD.shed.x) < hw + m && Math.abs(z - GARD.shed.z) < hd + m; };
-const shedDim = (k) => { k = k || kitOf(); if (stilOf(k) !== 'engawa') return SHEDSIZE[k.size] || SHEDSIZE.mittel; const E = ENGAWA[k.size] || ENGAWA.mittel, max = GARD.lawn.d - 1.6; return E.w <= max ? E : { ...E, w: max }; };
+const shedDim = (k) => { k = k || kitOf(); if (stilOf(k) !== 'engawa') return SHEDSIZE[k.size] || SHEDSIZE.mittel; const E = ENGAWA[k.size] || ENGAWA.mittel, max = GARD.lawn.d - oberes() - 1.6; return E.w <= max ? E : { ...E, w: max }; };
 // Auffangfläche × Abflussbeiwert in m²: so viele Liter je Millimeter Regen laufen in die Tonne
 const roofCatch = (k) => { k = k || kitOf(); return shedDim(k).area * SHEDCOVER[k.cover].run; };
 // Solarmodule: je nach Dachgröße 2 bis 4 Plätze; beim Satteldach nach Osten und Westen
@@ -6834,6 +6830,8 @@ const HUELLE = kat('HUELLE', {
     schritte: [['frost', 3, 'Fundament'], ['any', 2, 'Rahmen aufstellen'], ['dry', 2, 'Verglasen'], ['any', 1, 'Tür und Dachfenster']] }
 });
 const HAUTO = { n: 'Automatischer Fensteröffner', t: 'Ein Zylinder mit Wachs: Es dehnt sich in der Wärme aus und drückt das Fenster auf, ganz ohne Strom. Danach lüftet es sich von selbst.', schritte: [['any', 1, 'Fensteröffner anschrauben']] };
+// Liegt der ganze Garten unter Glas (gelaende.innen), gilt dieses Klima für jedes Beet; gelüftet wird von selbst, abbauen geht nicht
+const hRaum = () => (GEL.innen ? { k: GEL.innen, y: 2000, d: 1, s: 0, auto: 1, raum: 1 } : null);
 const HACTS = ['hauf', 'hzu'], HTOTEN = 38; // ab so viel Grad drinnen nimmt jede Pflanze Schaden
 const HFRUCHT = kat('HFRUCHT', { T: 1, I: 1, U: 1, Y: 1, W: 1, Q: 1, B: 1, b: 1, e: 1 }); // trägt länger, wenn der Frost später kommt
 const hName = (k) => (REG.huelle && REG.huelle[k] && REG.huelle[k].n) || HUELLE[k].n;
@@ -6890,7 +6888,7 @@ const hNeuerTag = (d) => { if (Math.abs(d - hNeuT) < 2) return; if (BEDS.some((b
 // War das Spiel zu, hat die Figur gelüftet: Verpasste Tage schaden nicht
 const hFuell = (d0, d1) => { let n = 0; BEDS.forEach((b) => { if (!b.huelle || b.huelle.auto) return; for (let d = Math.max(d0, b.huelle.y === st.year ? b.huelle.d : 1); d <= d1; d++) { const t = hTask(b, d); if (t && !hasAct(t.act, b.id, d)) { ACTS.push({ t: t.act, b: b.id, d, y: st.year }); n++; } } }); return n; };
 // ---- Platz ----
-const hRand = (s) => (s && s.huelle ? HUELLE[s.huelle.k].rand : 0);
+const hRand = (s) => (s && s.huelle && !s.huelle.raum ? HUELLE[s.huelle.k].rand : 0);
 const hBeetNah = (x, z, r) => BEDS.some((b) => { const m = hRand(b); return m && Math.abs(b.x - x) < b.w / 2 + m + r && Math.abs(b.z - z) < b.d / 2 + m + r; });
 const hSperrt = (x, z, r) => hBeetNah(x, z, r) || waldNah(x, z, r);
 const HSEITE = [[0, 1], [0, -1], [1, 0], [-1, 0]]; // vorn, hinten, rechts, links
@@ -6916,7 +6914,7 @@ const hPlatz = (b, k, x0, z0, bl) => {
 };
 // Wege: um den Tunnel herum, in das Haus durch die Tür
 const hBlock = (b) => {
-  const h = b.huelle; if (!h || h.k === 'kasten') return []; const m = HUELLE[h.k].rand, hw = b.w / 2 + m, hd = b.d / 2 + m, t = 0.13, id = b.id;
+  const h = b.huelle; if (!h || h.raum || h.k === 'kasten') return []; const m = HUELLE[h.k].rand, hw = b.w / 2 + m, hd = b.d / 2 + m, t = 0.13, id = b.id;
   if (h.k === 'tunnel') return [['r', b.x, b.z + 1e-4, hw + 0.12, hd + 0.12, id]];
   const out = [], T = 0.42; // halbe Türbreite im Laufraster
   HSEITE.forEach(([sx, sz], q) => { const x = b.x + sx * hw, z = b.z + sz * hd, l = (sx ? hd : hw) + t; if (q !== h.s) { out.push(['r', x, z, sx ? t : l, sx ? l : t, id]); return; } const w = (l - T) / 2; [-1, 1].forEach((e) => out.push(['r', x + (sx ? 0 : e * (T + w)), z + (sx ? e * (T + w) : 0), sx ? t : w, sx ? w : t, id])); });
@@ -7284,14 +7282,14 @@ NZIEL.push(['nt_ente', 'Watschelparade', 'Laufenten sind eingezogen', 'ente'], [
 // Wasser für die Enten: nächster Punkt am Teich oder Bach
 const entenWasser = (x, z) => {
   const L = []; if (GARD.pond) { const [w, d] = pondWD(), p = GARD.pond; L.push({ x: p.x, z: p.z, rx: w / 2 - 0.25, rz: d / 2 - 0.2, art: 'teich', n: Math.max(0, Math.hypot(Math.max(0, Math.abs(x - p.x) - w / 2), Math.max(0, Math.abs(z - p.z) - d / 2))) }); }
-  if (jpHof()) L.push({ x: bachX(z), z, rx: 0.12, rz: 0.9, art: 'bach', n: Math.max(0, Math.abs(x - bachX(z)) - BACHB) }); return L.sort((a, b) => a.n - b.n)[0] || null;
+  if (GEL.bach) L.push({ x: bachX(z), z, rx: 0.12, rz: 0.9, art: 'bach', n: Math.max(0, Math.abs(x - bachX(z)) - BACHB) }); return L.sort((a, b) => a.n - b.n)[0] || null;
 };
 const entenSalat = kat('entenSalat', { S: 1, E: 1, F: 0.6, K: 0.5 }); // was sie jung anknabbern
 NUTZ.ente = {
   n: 'Laufenten', ein: 'Ente', jahr: 2, mass: [1.8, 1.6, 4, 3.4], start: [2.2, 2], zahl: [2, 5, 3], stall: [0.95, 0.75], mist: [0.14, 0.06],
   platz: (o) => Math.max(2, Math.min(5, Math.floor(o.b * o.t / ENTE.hof))),
   schritte: [['any', 1, 'Entenhaus zimmern'], ['frost', 1, 'Pfosten setzen'], ['any', 1, 'Zaun spannen, Badewanne füllen']],
-  braucht: () => (GARD.pond || jpHof() ? '' : 'braucht einen Teich im Garten'),
+  braucht: () => (GARD.pond || GEL.bach ? '' : 'braucht einen Teich im Garten'),
   platzOk: (x, z, b, t) => { const w = entenWasser(x, z); return !!w && w.n < ENTE.weit; },
   sim(o, P) {
     const F = () => new Float32Array(368), ei = F(), da = F(), geholt = F(), r = nutzRnd(5), leg = nutzDef('ente').leg || 1, enge = o.tiere.length > NUTZ.ente.platz(o) ? 0.8 : 1; let nest = [];
@@ -7419,71 +7417,87 @@ const sanVorh = (g) => {
 };
 // Wächst das Grundstück, wandert der Bezugspunkt: gemerkte Plätze gehen mit
 const vorhSchieb = (dx, dz) => { const V = GARD.vorh; if (V) [V.now, V.frage].concat(V.log).forEach((o) => { if (!o) return; o.x += dx; o.z += dz; if (o.ox != null) { o.ox += dx; o.oz += dz; } }); };
-// ---------- Gelände (Etappe F5): Terrassen in Ligurien, Veranda und Bach in Japan ----------
-// REG.house beschreibt das Gelände der Region. Hier steht, wie hoch der Boden an einer Stelle liegt (terraceY), was die Figur nicht betreten
-// kann (gelSperre), wo Beete stehen dürfen (gRect, gelBeet) und wie Gärten aus älteren Versionen umgebaut werden (umbauF5).
-// Süddeutschland ist eben: alle Funktionen geben dort 0, null oder false zurück, die Rechnung bleibt gleich.
-const TERR = { st: 1.1, tief: 0.72 }; // Treppe in Ligurien: Breite und Länge in Metern
-const HAUSREST = { w: 0.3, bach: 5 }; // Japan: Streifen vor der Veranda, Streifen mit Bach und dem Ufer dahinter im Osten
+// ---------- Gelände aus Bausteinen (Etappen F5 und Y4) ----------
+// REG.gelaende nennt die Bausteine der Region, jeder für sich und frei kombinierbar; was fehlt, gibt es nicht:
+//   terrasse: { y, d, becken, toepfe }  obere Ebene am Nordrand mit Stützmauer und Treppe: Höhe, Tiefe, Steinbecken und Kübel darauf
+//   mauer: { N, W, O, S }               Mauer je Seite (Katalog MAUERART in 60c-einfassung.js)
+//   veranda: { y, d }                   Veranda am Westrand vor dem Haus, sie ersetzt den Schuppen (shedStyle 'engawa')
+//   bach: { ost }                       Bach von Nord nach Süd mit Brücke; ost: Abstand vom Ostrand im neuen Garten
+//   innen: Bauart aus HUELLE            der ganze Garten liegt unter Glas (hRaum in 28h-huelle.js)
+// Das Wohnhaus steht in REG.house, die Einfassung in REG.edge, das Land zum Erweitern in REG.erweiterung.
+// Hier steht, wie hoch der Boden an einer Stelle liegt (terraceY), was die Figur nicht betreten kann (gelSperre), wo Beete stehen dürfen
+// (gRect, gelBeet) und wie Gärten aus älteren Versionen umgebaut werden (umbauF5).
+// Ohne Bausteine ist der Garten eben (Süddeutschland): alle Funktionen geben dort 0, null oder false zurück.
+const GEL = REG.gelaende || {};
+const TERR = { st: 1.1, tief: 0.72 }; // Treppe der Terrasse: Breite und Länge in Metern
+const HAUSREST = { w: 0.3, bach: 5 }; // Streifen vor der Veranda, Streifen mit Bach und dem Ufer dahinter im Osten
 // Der Bach liegt GARD.ost Meter vom Ostrand entfernt; dahinter ist Platz für Beete und Bäume. Wächst das Grundstück, wächst dieses Ufer.
-const OST0 = 4.2, landMax = () => (jpHof() ? 24 : LAWNMAX), bachMitte = (g) => (g || GARD).lawn.w / 2 - ((g || GARD).ost || OST0);
+const OST0 = (GEL.bach && GEL.bach.ost) || 4.2, bachMitte = (g) => (g || GARD).lawn.w / 2 - ((g || GARD).ost || OST0);
+const BREIT = !!(GEL.veranda || GEL.bach), landMax = () => (BREIT ? 24 : LAWNMAX); // Veranda und Bach nehmen Platz weg: das Grundstück darf breiter sein
+const LANDMIN = BREIT ? 11 : GEL.terrasse ? 8 : 6;
 const BACHZ = 0.8; // so weit bleibt links und rechts der Bachmitte alles frei
-const jpHof = () => (REG.house && REG.house.kind === 'jp' ? REG.house : null);
-const ligTerrace = () => {
-  const h = REG.house; if (!h || h.kind !== 'lig') return null;
+const verandaTief = () => (GEL.veranda ? GEL.veranda.d : 0), westRand = () => (GEL.veranda ? GEL.veranda.d + HAUSREST.w : 0); // so viel fehlt den Beeten im Westen
+const terrasse = () => {
+  const h = GEL.terrasse; if (!h) return null;
   // t3: Tiefe der dritten Terrasse, die nach der Erweiterung im Norden dazukommt (29b-land.js), sonst 0. Dann ist z0 die Kante zur dritten Terrasse.
-  const t3 = t3Tiefe(), zN = -0.2 - GARD.lawn.d / 2, ty = h.terraceY || 0.34; return { ty, t3, ty3: ty + T3H, zN, z0: zN + t3, zEdge: zN + t3 + h.terraceD, stX: -0.15, stW: TERR.st };
+  const t3 = t3Tiefe(), zN = -0.2 - GARD.lawn.d / 2, ty = h.y; return { ty, t3, ty3: ty + T3H, zN, z0: zN + t3, zEdge: zN + t3 + h.d, stX: -0.15, stW: TERR.st };
 };
+const oberes = () => (GEL.terrasse ? GEL.terrasse.d + t3Tiefe() : 0); // so tief ist alles, was höher liegt
+const nordKante = () => { const tr = terrasse(); return tr ? tr.zEdge : -0.2 - GARD.lawn.d / 2; }; // Nordrand der unteren Ebene
 // Hauptweg von West nach Ost: an ihm liegen der Trittstein der Veranda und die Brücke
 const wegZ = () => { const p = (GARD.paths || []).filter((q) => q[2] >= q[3] && !q[4]).sort((a, b) => b[2] - a[2])[0]; return p ? p[1] : 1.3; };
 const veranda = () => {
-  const h = jpHof(); if (!h) return null;
-  const L = GARD.lawn, len = shedDim().w, m = Math.max(-0.2, -0.2 - L.d / 2 + 1.35 + len / 2), x0 = -L.w / 2, z0 = m - len / 2, z1 = m + len / 2, a = Math.max(z0 + 0.6, Math.min(z1 - 0.6, wegZ()));
-  return { x0, x1: x0 + h.porchD, z0, z1, y: h.porchY, len, stufen: [a, a > m ? z0 + 1.7 : z1 - 0.8] };
+  const h = GEL.veranda; if (!h) return null;
+  const L = GARD.lawn, len = shedDim().w, m = Math.max(-0.2, nordKante() + 1.35 + len / 2), x0 = -L.w / 2, z0 = m - len / 2, z1 = m + len / 2, a = Math.max(z0 + 0.6, Math.min(z1 - 0.6, wegZ()));
+  return { x0, x1: x0 + h.d, z0, z1, y: h.y, len, stufen: [a, a > m ? z0 + 1.7 : z1 - 0.8] };
 };
 const bachX = (z) => bachMitte() + 0.15 * Math.sin(z * 1.05 + 0.6) + 0.05 * Math.sin(z * 2.7);
 const BACHB = 0.34, BRUECKE = 0.5; // halbe Breite von Bach und Brücke
-const aufBruecke = (x, z) => !!jpHof() && Math.abs(z - wegZ()) < BRUECKE && Math.abs(x - bachX(z)) < BACHB + 0.45;
-const imBach = (x, z, m) => !!jpHof() && Math.abs(x - bachX(z)) < BACHB + (m || 0);
+// Mit einer Terrasse entspringt der Bach am Fuß ihrer Mauer, sonst kommt er vom Nordrand
+const bachDa = (z) => !!GEL.bach && !(GEL.terrasse && z < nordKante());
+const aufBruecke = (x, z) => bachDa(z) && Math.abs(z - wegZ()) < BRUECKE && Math.abs(x - bachX(z)) < BACHB + 0.45;
+const imBach = (x, z, m) => bachDa(z) && Math.abs(x - bachX(z)) < BACHB + (m || 0);
 const terraceY = (x, z) => {
-  const tr = ligTerrace();
+  const tr = terrasse();
   if (tr) {
     if (tr.t3 && z <= tr.z0) return tr.ty3;
     if (tr.t3 && z <= tr.z0 + T3TIEF && Math.abs(x - tr.stX) <= tr.stW / 2 + 0.06) return tr.ty3 - T3H * (z - tr.z0) / T3TIEF;
     if (z <= tr.zEdge) return tr.ty;
-    return Math.abs(x - tr.stX) <= tr.stW / 2 + 0.06 && z <= tr.zEdge + TERR.tief ? tr.ty * (1 - (z - tr.zEdge) / TERR.tief) : 0;
+    if (Math.abs(x - tr.stX) <= tr.stW / 2 + 0.06 && z <= tr.zEdge + TERR.tief) return tr.ty * (1 - (z - tr.zEdge) / TERR.tief);
   }
-  const v = veranda(); if (!v) return 0;
-  if (x <= v.x1) return z >= v.z0 && z <= v.z1 ? v.y : 0;
-  if (x <= v.x1 + 0.45 && v.stufen.some((s) => Math.abs(z - s) < 0.45)) return v.y / 2;
+  const v = veranda();
+  if (v && x <= v.x1) return z >= v.z0 && z <= v.z1 ? v.y : 0;
+  if (v && x <= v.x1 + 0.45 && v.stufen.some((s) => Math.abs(z - s) < 0.45)) return v.y / 2;
   return aufBruecke(x, z) ? 0.14 * Math.max(0, 1 - Math.pow((x - bachX(z)) / (BACHB + 0.45), 2)) : 0;
 };
-const aufTreppe = (x, z) => { const tr = ligTerrace(); return !!tr && Math.abs(x - tr.stX) < tr.stW / 2 + 0.12 && ((z > tr.zEdge - 0.35 && z < tr.zEdge + TERR.tief + 0.1) || (tr.t3 > 0 && z > tr.z0 - 0.35 && z < tr.z0 + T3TIEF + 0.1)); };
+const aufTreppe = (x, z) => { const tr = terrasse(); return !!tr && Math.abs(x - tr.stX) < tr.stW / 2 + 0.12 && ((z > tr.zEdge - 0.35 && z < tr.zEdge + TERR.tief + 0.1) || (tr.t3 > 0 && z > tr.z0 - 0.35 && z < tr.z0 + T3TIEF + 0.1)); };
 // feste Dinge des Geländes, um die herum gelaufen wird: [Art, x, z, halbe Breite oder Radius, halbe Tiefe]
 const gelFest = () => {
-  const tr = ligTerrace(); if (!tr) return [];
+  const tr = terrasse(); if (!tr) return [];
   const kx = GARD.lawn.w / 10.2, z = tr.z0 + 0.27;
-  return [['r', -2.95 * kx, tr.z0 + 0.37, 0.88, 0.52], ['c', -1.75 * kx, z, 0.3], ['c', 0.72, z, 0.3], ['c', tr.stX - tr.stW / 2 - 0.26, tr.zEdge - 0.16, 0.24], ['c', tr.stX + tr.stW / 2 + 0.26, tr.zEdge - 0.16, 0.24]];
+  return (GEL.terrasse.becken ? [['r', -2.95 * kx, tr.z0 + 0.37, 0.88, 0.52]] : []).concat(!GEL.terrasse.toepfe ? [] : [['c', -1.75 * kx, z, 0.3], ['c', 0.72, z, 0.3], ['c', tr.stX - tr.stW / 2 - 0.26, tr.zEdge - 0.16, 0.24], ['c', tr.stX + tr.stW / 2 + 0.26, tr.zEdge - 0.16, 0.24]]);
 };
 // Kanten, über die niemand läuft: Mauer neben der Treppe, Rand der Veranda neben den Trittsteinen, der Bach neben der Brücke
 const gelSperre = (() => { let k = null, tr, v, b; return (x, z, key) => {
-  if (key !== k) { k = key; tr = ligTerrace(); v = veranda(); b = v && wegZ(); }
-  if (tr) return (Math.abs(z - tr.zEdge) < 0.2 || (tr.t3 > 0 && Math.abs(z - tr.z0) < 0.2)) && Math.abs(x - tr.stX) > tr.stW / 2 - 0.04;
-  if (!v) return false;
-  if (Math.abs(x - v.x1) < 0.12 && z > v.z0 - 0.12 && z < v.z1 + 0.12 && !v.stufen.some((s) => Math.abs(z - s) < 0.38)) return true;
-  if (x < v.x1 + 0.12 && (Math.abs(z - v.z0) < 0.12 || Math.abs(z - v.z1) < 0.12)) return true;
-  if (x < v.x0 + 0.45 && z > v.z0 && z < v.z1) return true; // direkt an der Hauswand
-  return Math.abs(x - bachX(z)) < BACHB + 0.12 && Math.abs(z - b) > BRUECKE - 0.12;
+  if (key !== k) { k = key; tr = terrasse(); v = veranda(); b = GEL.bach && wegZ(); }
+  if (tr && (Math.abs(z - tr.zEdge) < 0.2 || (tr.t3 > 0 && Math.abs(z - tr.z0) < 0.2)) && Math.abs(x - tr.stX) > tr.stW / 2 - 0.04) return true;
+  if (v) {
+    if (Math.abs(x - v.x1) < 0.12 && z > v.z0 - 0.12 && z < v.z1 + 0.12 && !v.stufen.some((s) => Math.abs(z - s) < 0.38)) return true;
+    if (x < v.x1 + 0.12 && (Math.abs(z - v.z0) < 0.12 || Math.abs(z - v.z1) < 0.12)) return true;
+    if (x < v.x0 + 0.45 && z > v.z0 && z < v.z1) return true; // direkt an der Hauswand
+  }
+  return !!GEL.bach && !(tr && z < tr.zEdge) && Math.abs(x - bachX(z)) < BACHB + 0.12 && Math.abs(z - b) > BRUECKE - 0.12;
 }; })();
-const gelKey = () => { const v = veranda(); return v ? JSON.stringify([v, wegZ(), GARD.lawn.w, GARD.ost]) : JSON.stringify(ligTerrace()); };
-// Fläche, auf der Beete, Bäume und Kompost stehen dürfen (Japan: ab der Veranda, der Bach ist in vonMauer und nurUnten ausgenommen)
-const gRect = () => { const L = GARD.lawn, h = jpHof(); return { x0: -L.w / 2 + (h ? h.porchD + HAUSREST.w : 0), x1: L.w / 2, z0: -0.2 - L.d / 2, z1: -0.2 + L.d / 2 }; };
-// Bäume, Teich, Kompost und Schuppen stehen in Ligurien unten: oben ist der Boden dafür zu flach, und Wurzeln drücken die Trockenmauer heraus
-const nurUnten = (x, z, m) => { const r = gRect(), tr = ligTerrace(); return x - m >= r.x0 && x + m <= r.x1 && !(jpHof() && Math.abs(x - bachMitte()) < BACHZ + m) && (!tr || (z - m >= tr.zEdge + 0.15 && !(Math.abs(x - tr.stX) < tr.stW / 2 + m && z - m < tr.zEdge + 0.95))); };
-// Beet (halbe Maße hw, hd) von der Mauerkante und der Treppe oder vom Bach wegschieben, dorthin, wo es näher und Platz ist
+const gelKey = () => (GEL.terrasse || BREIT ? JSON.stringify([terrasse(), veranda(), BREIT && wegZ(), GARD.lawn.w, GARD.ost]) : '');
+// Fläche, auf der Beete, Bäume und Kompost stehen dürfen (ab der Veranda; der Bach ist in vonMauer und nurUnten ausgenommen)
+const gRect = () => { const L = GARD.lawn; return { x0: -L.w / 2 + westRand(), x1: L.w / 2, z0: -0.2 - L.d / 2, z1: -0.2 + L.d / 2 }; };
+// Bäume, Teich, Kompost und Schuppen stehen unterhalb der Terrasse: oben ist der Boden dafür zu flach, und Wurzeln drücken die Trockenmauer heraus
+const nurUnten = (x, z, m) => { const r = gRect(), tr = terrasse(); return x - m >= r.x0 && x + m <= r.x1 && !(GEL.bach && Math.abs(x - bachMitte()) < BACHZ + m) && (!tr || (z - m >= tr.zEdge + 0.15 && !(Math.abs(x - tr.stX) < tr.stW / 2 + m && z - m < tr.zEdge + 0.95))); };
+// Beet (halbe Maße hw, hd) von der Mauerkante, der Treppe und dem Bach wegschieben, dorthin, wo es näher und Platz ist
+const vonBach = (o, hw) => { const m = bachMitte(), r = BACHZ + hw; if (GEL.bach && Math.abs(o.x - m) < r) o.x = o.x > m && m + r + hw <= GARD.lawn.w / 2 ? m + r : m - r; return o; };
 const vonMauer = (o, hw, hd) => {
-  if (jpHof()) { const m = bachMitte(), r = BACHZ + hw; if (Math.abs(o.x - m) < r) o.x = o.x > m && m + r + hw <= GARD.lawn.w / 2 ? m + r : m - r; return o; }
-  const tr = ligTerrace(); if (!tr) return o; const oben = o.z < tr.zEdge, stufe = Math.abs(o.x - tr.stX) < tr.stW / 2 + 0.08 + hw;
+  const tr = terrasse(); if (!tr) return vonBach(o, hw);
+  if (o.z >= tr.zEdge) vonBach(o, hw); const oben = o.z < tr.zEdge, stufe = Math.abs(o.x - tr.stX) < tr.stW / 2 + 0.08 + hw;
   if (tr.t3 && o.z < tr.z0) o.z = Math.min(o.z, tr.z0 - hd - (stufe ? 0.55 : 0.2));
   else if (oben) { o.z = Math.min(o.z, tr.zEdge - hd - (stufe ? 0.55 : 0.2)); if (tr.t3) o.z = Math.max(o.z, tr.z0 + hd + 0.2); } else o.z = Math.max(o.z, tr.zEdge + hd + (stufe ? 0.95 : 0.2));
   return o;
@@ -7496,19 +7510,19 @@ const gelBeet = (x, z, hw, hd) => { const r = gRect(), o = vonMauer({ x, z }, hw
 // deshalb ist es in Frostnächten oben 1 bis 1,5 Grad milder und am Mauerfuß ein halbes. Alles Größenordnungen, geschätzt.
 const HANGET = 1.1, SICKER = 0.55, SICKERWEIT = 2;
 const mauerWarm = (b) => mauerW(b) + formWarm(b);
-const mauerW = (b) => { const tr = ligTerrace(); if (!tr) return 0; if (b.y0 > 0) return b.z - b.d / 2 - (b.y0 > tr.ty ? tr.zN : tr.z0) < 1.5 ? 1.5 : 1; return b.z - b.d / 2 - tr.zEdge < 0.8 ? 0.5 : 0; };
-const sickerZiel = (b) => { const tr = ligTerrace(); if (!tr || !(b.y0 > 0)) return []; const k = b.y0 > tr.ty ? tr.z0 : tr.zEdge; return BEDS.filter((o) => (o.y0 || 0) < b.y0 && o.z - o.d / 2 >= k - 0.01 && o.z - o.d / 2 - k < SICKERWEIT && Math.abs(o.x - b.x) < (o.w + b.w) / 2 + 0.3); };
+const mauerW = (b) => { const tr = terrasse(); if (!tr) return 0; if (b.y0 > 0) return b.z - b.d / 2 - (b.y0 > tr.ty ? tr.zN : tr.z0) < 1.5 ? 1.5 : 1; return b.z - b.d / 2 - tr.zEdge < 0.8 ? 0.5 : 0; };
+const sickerZiel = (b) => { const tr = terrasse(); if (!tr || !(b.y0 > 0)) return []; const k = b.y0 > tr.ty ? tr.z0 : tr.zEdge; return BEDS.filter((o) => (o.y0 || 0) < b.y0 && o.z - o.d / 2 >= k - 0.01 && o.z - o.d / 2 - k < SICKERWEIT && Math.abs(o.x - b.x) < (o.w + b.w) / 2 + 0.3); };
 const hangText = (b) => { const w = mauerW(b); return b.y0 > 0 ? 'Obere Terrasse: in Frostnächten etwa ' + String(w).replace('.', ',') + ' Grad milder, trocknet aber schneller aus.' + (sickerZiel(b).length ? ' Überschüssiges Wasser sickert zu ' + beetQs(sickerZiel(b)) + '.' : '') : w ? 'Am Mauerfuß: Die Steine geben nachts Wärme ab' + (BEDS.some((o) => sickerZiel(o).includes(b)) ? ', und Wasser von der oberen Terrasse sickert hierher.' : '.') : ''; };
 
 // ---- Umbau von Gärten bis v0.36 (GARD.mass 2 → 3) ----
 // Es kommt Land dazu, nichts rückt zusammen: Ligurien bekommt eine tiefere obere Terrasse (2,4 → 3,4 m), Japan im Westen einen Streifen
 // für Haus und Veranda und im Osten einen für den Bach und das Ufer dahinter. Nur wenn ein Garten dabei an die Grenze von 24 m stößt, rückt alles etwas zusammen.
 const umbauF5 = (g) => {
-  const lig = REG.house && REG.house.kind === 'lig', jp = jpHof(); if (!lig && !jp) return;
+  const lig = GEL.terrasse, jp = GEL.veranda; if (!lig && !(jp && GEL.bach)) return;
   const r2 = (v) => Math.round(v * 20) / 20, W0 = g.lawn.w, D0 = g.lawn.d, deko = Array.isArray(g.deko) ? g.deko.filter((o) => o && Number.isFinite(o.x) && Number.isFinite(o.z)) : [];
   const alle = g.beds.concat(g.trees, [g.heap, g.heap2, g.pond, g.bath, g.dogCorner, g.scare, g.tankAt], jp ? [] : [g.shed]).filter(Boolean);
   if (lig) {
-    const D = Math.min(LAWNMAX, D0 + 1), t0 = 2.4, t1 = REG.house.terraceD, n0 = -0.2 - D0 / 2, n1 = -0.2 - D / 2;
+    const D = Math.min(LAWNMAX, D0 + 1), t0 = 2.4, t1 = lig.d, n0 = -0.2 - D0 / 2, n1 = -0.2 - D / 2;
     const mz = (z) => { const u = z - n0; return r2(u <= t0 ? n1 + u : n1 + t1 + (u - t0) * (D - t1) / (D0 - t0)); };
     alle.concat(deko).forEach((o) => { o.z = mz(o.z); }); if (g.paths) g.paths = g.paths.map((p) => [p[0], mz(p[1])].concat(p.slice(2)));
     g.lawn = { w: W0, d: D };
@@ -7518,15 +7532,15 @@ const umbauF5 = (g) => {
     [[g.heap, 0.45], [g.heap2, 0.45], [g.pond, 1.3]].forEach(([o, r]) => { if (oben(o)) P.setzen(o, [-r, r, -r, r], 0.2, true, true); });
     return;
   }
-  const plus = jp.porchD + HAUSREST.w + HAUSREST.bach, W = Math.min(landMax(), W0 + plus), f = (W - plus) / W0, x0 = -W / 2 + jp.porchD + HAUSREST.w, mx = (x) => r2(x0 + (x + W0 / 2) * f);
+  const plus = jp.d + HAUSREST.w + HAUSREST.bach, W = Math.min(landMax(), W0 + plus), f = (W - plus) / W0, x0 = -W / 2 + jp.d + HAUSREST.w, mx = (x) => r2(x0 + (x + W0 / 2) * f);
   const drauf = deko.filter((o) => o.y > 0), n0 = -0.2 - D0 / 2;
   alle.concat(deko.filter((o) => !(o.y > 0))).forEach((o) => { o.x = mx(o.x); });
   g.lawn = { w: W, d: D0 };
-  const lang = (g.paths || []).filter((p) => p[2] >= p[3] && !p[4]).sort((a, b) => b[2] - a[2])[0], xe = W / 2 - 0.3, xa = -W / 2 + jp.porchD;
+  const lang = (g.paths || []).filter((p) => p[2] >= p[3] && !p[4]).sort((a, b) => b[2] - a[2])[0], xe = W / 2 - 0.3, xa = -W / 2 + jp.d;
   if (g.paths) g.paths = g.paths.map((p) => (p === lang ? [r2((xa + xe) / 2), p[1], r2(xe - xa), p[3]] : [mx(p[0])].concat(p.slice(1))));
   // Der freistehende Schuppen geht in der Veranda auf: Ausbauten, Solarmodule und Wasser bleiben. Die Möbel der alten Veranda ziehen mit um.
   g.shed = { x: 0, z: 0, kit: sanKit({ solar: (g.shed.kit && g.shed.kit.solar) || 0, size: (g.shed.kit && g.shed.kit.size) || 'mittel' }) }; delete g.build;
-  drauf.forEach((o, i) => { o.x = r2(-W / 2 + 0.95 + (i % 2) * 0.05); o.z = r2(-0.2 + 0.2 + (i % 2 ? -1 : 1) * Math.ceil(i / 2) * 1.15); o.y = jp.porchY; if (o.k === 'holzbank' || SITZE.includes(o.k)) o.r = 1; });
+  drauf.forEach((o, i) => { o.x = r2(-W / 2 + 0.95 + (i % 2) * 0.05); o.z = r2(-0.2 + 0.2 + (i % 2 ? -1 : 1) * Math.ceil(i / 2) * 1.15); o.y = jp.y; if (o.k === 'holzbank' || SITZE.includes(o.k)) o.r = 1; });
   // liegt nach dem Zusammenrücken etwas übereinander, nimmt es den nächsten freien Platz
   if (f < 0.999) { const P = platzFinder(g, W, D0, n0, null, true); const bx = (b) => { const w = (b.nx || (b.rows ? b.rows[0].length : 4)) * 0.15, d = (b.nz || (b.rows ? b.rows.length : 3)) * 0.15; return [-w, w, -d, d]; };
     g.trees.forEach((t) => P.setzen(t, [-0.3, 0.3, -0.3, 0.3], 0.1)); g.beds.forEach((b) => P.setzen(b, bx(b), 0.15)); [[g.pond, 1], [g.heap, 0.45], [g.heap2, 0.45]].forEach(([o, r]) => P.setzen(o, [-r, r, -r, r], 0.1)); }
@@ -7534,15 +7548,25 @@ const umbauF5 = (g) => {
 const SITZE = ['gelbebank', 'plastikstuhl', 'monobloc'];
 // Grundstück vergrößern oder verkleinern: Haus, Terrasse und Beete behalten ihren Abstand zum Nord- und Westrand, gewachsen wird im Süden und Osten
 const landRuecken = (dw, dd) => {
-  if (!REG.house || (!ligTerrace() && !jpHof())) return; if (jpHof()) GARD.ost = Math.max(1.1, (GARD.ost || OST0) + dw); const dx = jpHof() ? -dw / 2 : 0, dz = ligTerrace() ? -dd / 2 : 0; if (!dx && !dz) return;
-  const zw = wegZ();
-  schieben(dx, dz, (p) => (jpHof() && p[2] >= p[3] && !p[4] && p[1] === zw ? [-(HAUSREST.w - jpHof().porchD) / 2, p[1], GARD.lawn.w - jpHof().porchD - HAUSREST.w, p[3]] : [p[0] + dx, p[1] + dz].concat(p.slice(2))));
+  if (!GEL.terrasse && !BREIT) return; if (GEL.bach) GARD.ost = Math.max(1.1, (GARD.ost || OST0) + dw); const dx = BREIT ? -dw / 2 : 0, dz = GEL.terrasse ? -dd / 2 : 0; if (!dx && !dz) return;
+  landSchieben(dx, dz);
+};
+// Alles um dx, dz verschieben; vor einer Veranda reicht der Hauptweg weiter vom Haus bis an den Ostrand
+const landSchieben = (dx, dz) => { const zw = wegZ(), v = GEL.veranda; schieben(dx, dz, (p) => (v && p[2] >= p[3] && !p[4] && p[1] === zw ? [-(HAUSREST.w - v.d) / 2, p[1] + dz, GARD.lawn.w - v.d - HAUSREST.w, p[3]] : [p[0] + dx, p[1] + dz].concat(p.slice(2)))); };
+
+// ---- Wohnhaus am Rand (REG.house, Bild in 60c-einfassung.js) ----
+const HOUSEM = 1.75, HAUSH = 4; // Bastelgröße in Meter, Höhe für den Schatten
+const hausSeite = () => (REG.house ? REG.house.seite : null);
+// Schatten des Hauses im Lichtmodell: eine Wand am Gartenrand [x0, z0, x1, z1, Höhe]
+const hausWand = () => {
+  const h = REG.house; if (!h) return []; const r2 = (v) => Math.round(v * 100) / 100, l = h.w * HOUSEM / 2 - 0.1, x = GARD.lawn.w / 2, z = -0.2 - GARD.lawn.d / 2;
+  return h.seite === 'N' ? [[r2(-l), z, r2(l), z, HAUSH + (GEL.terrasse ? GEL.terrasse.y : 0)]] : [[h.seite === 'O' ? x : -x, r2(-0.2 - l), h.seite === 'O' ? x : -x, r2(-0.2 + l), HAUSH]];
 };
 
-// ---- Schuppen am Haus (Japan) und Lage gedrehter Schuppen ----
-// Die Veranda (Engawa) ist der Schuppen der Region: fest am Haus, um 90 Grad gedreht (vorn ist Osten), auf ihr stehen Schrank und Werkbank.
-const amHaus = () => !!jpHof();
-const schuppenAnsHaus = () => { const s = GARD.shed, L = GARD.lawn, len = shedDim().w; s.x = -L.w / 2 + jpHof().porchD / 2; s.z = Math.round(Math.max(-0.2, -0.2 - L.d / 2 + 1.35 + len / 2) * 100) / 100; s.rot = 90; };
+// ---- Schuppen am Haus und Lage gedrehter Schuppen ----
+// Die Veranda (Engawa) ist, wo es sie gibt, der Schuppen der Region: fest am Haus, um 90 Grad gedreht (vorn ist Osten), auf ihr stehen Schrank und Werkbank.
+const amHaus = () => !!GEL.veranda;
+const schuppenAnsHaus = () => { const s = GARD.shed, L = GARD.lawn, len = shedDim().w; s.x = -L.w / 2 + GEL.veranda.d / 2; s.z = Math.round(Math.max(-0.2, nordKante() + 1.35 + len / 2) * 100) / 100; s.rot = 90; };
 // Punkt aus dem Koordinatensystem des Schuppens (x nach rechts, z zur Tür) in den Garten
 const shedW = (lx, lz) => { const a = (GARD.shed.rot || 0) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return [GARD.shed.x + lx * c + lz * s, GARD.shed.z - lx * s + lz * c]; };
 // halbe Grundfläche in Gartenrichtung, gedreht vertauscht
@@ -7551,16 +7575,17 @@ const shedHalb = (k) => { const S = shedDim(k); return GARD.shed.rot === 90 ? [S
 const shedVorn = () => { const S = shedDim(), [x, z] = amHaus() ? shedW(-S.w / 2 + 0.45, 0.35) : shedW(-0.18 * S.w, S.d / 2 + 0.6); return { x, z }; };
 const rostLok = (n) => { const S = shedDim(); return [S.w * 0.24 + n * 0.86, S.d / 2 + 0.75]; }; // Platz des n-ten Trockenrosts vor der Hütte
 const werkbankLok = () => { const S = shedDim(); return amHaus() ? [S.w / 2 - 1.05, -S.d / 2 + 0.42] : [-S.w / 2 - 0.42, 0]; };
-const bodenY = () => (amHaus() ? jpHof().porchY : 0);
+const bodenY = () => (amHaus() ? GEL.veranda.y : 0);
 const SHN = () => (amHaus() ? { n: 'Veranda', am: 'an der Veranda', dach: 'Verandadach' } : { n: 'Schuppen', am: 'am Schuppen', dach: 'Schuppendach' });
 // ---------- Grundstück erweitern (Etappe F6, Punkt 17): neues Land kostet Arbeit ----------
-// REG.erweiterung sagt, welches Land in der Region dazukommt: { n, t, seite: 'O' | 'N', m (Meter), bild, schritte: [[Regel, Arbeitstage, Name], …] }.
+// REG.erweiterung sagt, welches Land in der Region dazukommt: { n, t, seite: 'O' | 'N' | 'S' | 'W', m (Meter), bild, schritte: [[Regel, Arbeitstage, Name], …] }.
 // Süddeutschland bekommt den Nachbarstreifen im Osten, Japan das Land jenseits des Bachs, Ligurien eine dritte Terrasse im Norden.
 // Die Arbeit läuft Abschnitt für Abschnitt über die Baustelle (GARD.build, k: 'land'), der Streifen verändert sich nach jedem Abschnitt.
 // GARD.land = { n: fertige Abschnitte, w, d: so groß darf das Grundstück sein, t3: Tiefe der dritten Terrasse }
 const LANDZAHL = 4, LANDW = 32, LANDD = 24; // Abschnitte; größte Breite und Länge nach einer Erweiterung
 const T3H = 0.6, T3TIEF = 1; // dritte Terrasse: Höhe über der zweiten, Länge ihrer Treppe
 const landDef = () => REG.erweiterung || null;
+const landT3 = () => !!GEL.terrasse && landDef().seite === 'N'; // über einer Terrasse wird das neue Land die dritte Ebene
 const landStand = () => (GARD.land && GARD.land.n) || 0;
 const landFertig = () => !landDef() || landStand() >= LANDZAHL;
 const landOffen = () => !landFertig() && (gartenJahr() >= 2 || landStand() > 0 || !!(PROFILE && PROFILE.unlocks && PROFILE.unlocks.allFree)); // nach der ersten Saison
@@ -7569,26 +7594,27 @@ const t3Tiefe = (g) => ((g || GARD).land && (g || GARD).land.t3) || 0;
 const sanLand = (g, d) => {
   const o = g.land && typeof g.land === 'object' ? g.land : {}, n = landDef() ? Math.round(fin(o.n, 0, LANDZAHL, 0)) : 0;
   g.land = { n, w: Math.max(g.lawn.w, d.lawn.w, fin(o.w, 3, LANDW, 0)), d: Math.max(g.lawn.d, d.lawn.d, fin(o.d, 3, LANDD, 0)) };
-  if (n === LANDZAHL && landDef().seite === 'N' && o.t3) g.land.t3 = fin(o.t3, 2, 6, landDef().m);
+  if (n === LANDZAHL && landT3() && o.t3) g.land.t3 = fin(o.t3, 2, 6, landDef().m);
 };
 // alles, was im Garten steht, um dx, dz verschieben (der Bezugspunkt liegt in der Mitte des Grundstücks); fest: Dinge, die nicht mitgehen
 const schieben = (dx, dz, wege) => {
-  GARD.beds.concat(GARD.trees, GARD.wald || [], GARD.deko || [], GARD.nutz || [], [GARD.build && GARD.build.nutz, GARD.heap, GARD.heap2, GARD.pond, GARD.bath, GARD.dogCorner, GARD.scare, GARD.tankAt, jpHof() ? null : GARD.shed]).filter(Boolean).forEach((o) => { o.x += dx; o.z += dz; }); vorhSchieb(dx, dz);
+  GARD.beds.concat(GARD.trees, GARD.wald || [], GARD.deko || [], GARD.nutz || [], [GARD.build && GARD.build.nutz, GARD.heap, GARD.heap2, GARD.pond, GARD.bath, GARD.dogCorner, GARD.scare, GARD.tankAt, amHaus() ? null : GARD.shed]).filter(Boolean).forEach((o) => { o.x += dx; o.z += dz; }); vorhSchieb(dx, dz);
   if (GARD.paths) GARD.paths = GARD.paths.map(wege || ((p) => [p[0] + dx, p[1] + dz].concat(p.slice(2))));
 };
 // letzter Abschnitt fertig: Das Grundstück wächst um den Streifen, alles Vorhandene bleibt an seinem Ort. Gibt die Verschiebung des Bezugspunkts zurück.
 const landDazu = () => {
   const E = landDef(), L = GARD.lawn, alt = { w: L.w, d: L.d };
-  if (E.seite === 'O') L.w = Math.min(LANDW, L.w + E.m); else L.d = Math.min(LANDD, L.d + E.m);
+  const quer = E.seite === 'O' || E.seite === 'W'; if (quer) L.w = Math.min(LANDW, L.w + E.m); else L.d = Math.min(LANDD, L.d + E.m);
   const dw = L.w - alt.w, dd = L.d - alt.d;
-  if (jpHof()) landRuecken(dw, 0); else { if (E.seite === 'N') GARD.land.t3 = dd; schieben(-dw / 2, dd / 2); }
+  const dx = E.seite === 'O' ? -dw / 2 : dw / 2, dz = E.seite === 'S' ? -dd / 2 : dd / 2;
+  if (GEL.bach && E.seite === 'O') GARD.ost = Math.max(1.1, (GARD.ost || OST0) + dw); if (landT3()) GARD.land.t3 = dd; landSchieben(dx, dz);
   GARD.land.w = Math.max(GARD.land.w, L.w); GARD.land.d = Math.max(GARD.land.d, L.d);
-  return [-dw / 2, dd / 2];
+  return [dx, dz];
 };
 // ---------- Startgärten nach Regeln (Etappe F6, Punkt 17) ----------
 // Der Startgarten der Region (REG.g0) liefert, was hineingehört: Beete mit Pflanzen, Bäume, Schuppen, Möbel. REG.start sagt, in welchen Spannen
 // Größe, Zahl der Beete und Bäume und Abstände schwanken. Hier wird daraus ein Grundriss gewürfelt: Alles hat Platz, der Hauptweg führt am Schuppen
-// (in Japan an der Veranda) vorbei zu den Beeten, und mit suedfrei steht kein Baum südlich vor einem Beet. Gleiche Zahl, gleicher Garten.
+// oder an der Veranda vorbei zu den Beeten, und mit suedfrei steht kein Baum südlich vor einem Beet. Gleiche Zahl, gleicher Garten.
 const wuerfeln = (zahl) => {
   const S = REG.start; if (!S) return null;
   for (let v = 0; v < 60; v++) { const g = wurf(S, zahl * 60 + v); if (g) return g; }
@@ -7598,7 +7624,7 @@ const wurf = (S, zahl) => {
   let q = (zahl * 7919 + 13) % 2147483646 + 1; const r = () => { q = (q * 16807) % 2147483647; return q / 2147483647; }; for (let i = 0; i < 4; i++) r();
   const zw = (a, b) => a + (b - a) * r(), ganz = (a) => Math.round(zw(a[0] - 0.49, a[1] + 0.49)), r2 = (n) => Math.round(n * 20) / 20;
   const g = JSON.parse(JSON.stringify(REG.g0 ? REG.g0(G00) : G00())), W0 = g.lawn.w, D0 = g.lawn.d, W = Math.round(zw(S.w[0], S.w[1]) * 2) / 2, D = Math.round(zw(S.d[0], S.d[1]) * 2) / 2;
-  const h = jpHof(), lig = REG.house && REG.house.kind === 'lig' ? REG.house : null, n = -0.2 - D / 2, s = -0.2 + D / 2, xa = -W / 2 + (h ? h.porchD + HAUSREST.w : 0), xe = W / 2, kante = lig ? n + lig.terraceD : null, wb = S.weg, ab = S.abstand;
+  const v = GEL.veranda, bach = GEL.bach, T = GEL.terrasse, n = -0.2 - D / 2, s = -0.2 + D / 2, xa = -W / 2 + westRand(), xe = W / 2, kante = T ? n + T.d : null, bm = bach ? xe - OST0 : 0, wb = S.weg, ab = S.abstand;
   const fest = [], hit = (a, m) => fest.some((f) => a[0] < f[1] + m && a[1] > f[0] - m && a[2] < f[3] + m && a[3] > f[2] - m), box = (x, z, hw, hd) => [x - hw, x + hw, z - hd, z + hd];
   const drin = (b, m) => b[0] >= xa + m && b[1] <= xe - m && b[2] >= n + m && b[3] <= s - m;
   // Platz suchen: bis zu 80 Würfe im Bereich, der beste nach wert (kleiner ist besser)
@@ -7606,41 +7632,42 @@ const wurf = (S, zahl) => {
   g.lawn = { w: W, d: D };
   // Schuppen auf seiner Seite, damit die Startkamera freie Sicht behält; der Weg läuft vor der Tür entlang
   let wegz;
-  if (h) { wegz = r2(zw(0.7, 1.6)); const bm = xe - OST0; fest.push([bm - BACHZ - 0.1, bm + BACHZ + 0.1, n, s]); }
+  if (bach) fest.push([bm - BACHZ - 0.1, bm + BACHZ + 0.1, T ? kante : n, s]);
+  if (v) { wegz = r2(zw(0.7, 1.6)); if (T) wegz = Math.max(wegz, r2(kante + TERR.tief + 0.8)); }
   else {
     const K = SHEDSIZE[(g.shed.kit || {}).size] || SHEDSIZE.mittel, o = Math.sign(g.shed.x) || 1, rand = o > 0 ? 1.3 : 0.5;
-    g.shed.x = r2(o * (W / 2 - K.w / 2 - rand - r() * 0.7)); g.shed.z = r2((lig ? kante + 0.25 : n + 0.3) + K.d / 2 + r() * (lig ? 0.35 : 0.9));
+    g.shed.x = r2(o * ((bach && o > 0 ? bm - BACHZ : W / 2) - K.w / 2 - rand - r() * 0.7)); g.shed.z = r2((T ? kante + 0.25 : n + 0.3) + K.d / 2 + r() * (T ? 0.35 : 0.9)); // diesseits des Bachs
     wegz = r2(g.shed.z + K.d / 2 + 0.75 + r() * 0.2); fest.push([g.shed.x - K.w / 2 - 0.45, g.shed.x + K.w / 2 + 1.25, g.shed.z - K.d / 2 - 0.2, g.shed.z + K.d / 2 + 0.45]);
   }
-  // Wege: der Hauptweg quer durch den Garten, dazu ein Stich (in Ligurien zur Treppe)
-  const we = h ? xe - 0.3 : xe - zw(0.6, 1.6), wa = h ? -W / 2 + h.porchD : -W / 2 + zw(0.6, 1.6);
+  // Wege: der Hauptweg quer durch den Garten, dazu ein Stich zur Treppe der Terrasse
+  const we = bach ? xe - 0.3 : xe - zw(0.6, 1.6), wa = v ? -W / 2 + v.d : -W / 2 + zw(0.6, 1.6); // über die Brücke bis ans andere Ufer
   g.paths = [[r2((wa + we) / 2), wegz, r2(we - wa), wb]]; fest.push([wa, we, wegz - wb / 2, wegz + wb / 2]);
-  if (lig) { const z0 = kante + TERR.tief - 0.05, l = wegz - wb / 2 - z0; g.paths.push([-0.15, r2(z0 + l / 2), 0.95, r2(l)]); fest.push([-0.15 - TERR.st / 2 - 0.15, -0.15 + TERR.st / 2 + 0.15, kante - 0.6, wegz]); }
+  if (T) { const z0 = kante + TERR.tief - 0.05, l = wegz - wb / 2 - z0; g.paths.push([-0.15, r2(z0 + l / 2), 0.95, r2(l)]); fest.push([-0.15 - TERR.st / 2 - 0.15, -0.15 + TERR.st / 2 + 0.15, kante - 0.6, wegz]); }
   // Beete: nah am Hauptweg, die Pflanzungen aus dem Startgarten (manchmal gespiegelt), was darüber hinausgeht, ist ein leeres Beet
   const nb = ganz(S.beete), vor = g.beds, beete = [];
-  const oben = lig ? vor.filter((b) => b.z < -0.2 - D0 / 2 + lig.terraceD) : [], unten = vor.filter((b) => !oben.includes(b)), wahl = unten.concat(oben).slice(0, nb);
+  const oben = T ? vor.filter((b) => b.z < -0.2 - D0 / 2 + T.d) : [], unten = vor.filter((b) => !oben.includes(b)), wahl = unten.concat(oben).slice(0, nb);
   while (wahl.length < nb) wahl.push({ name: 'Freies Beet', type: 'boden', h: 0.14, rows: ['.....', '.....', '.....'] });
   for (let i = 0; i < wahl.length; i++) {
     const b = wahl[i], hw = b.rows[0].length * CELL / 2, hd = b.rows.length * CELL / 2, auf = oben.includes(b); if (r() < 0.5) b.rows = b.rows.map((z) => z.split('').reverse().join(''));
     const nah = (x, z) => Math.abs(Math.abs(z - wegz) - wb / 2 - hd - 0.3) * 2 + (beete.length ? Math.min(...beete.map((c) => Math.hypot(c.x - x, (c.z - z) * 1.5))) * 0.5 : Math.abs(x) * 0.15) + r() * 0.6;
-    const p = auf ? such([-W / 2 + 0.4 + hw, -1.4 - hw, n + 1.2 + hd, kante - 0.25 - hd], hw, hd, 0.1) : such([xa + 0.4 + hw, xe - 0.4 - hw, (lig ? kante + 0.25 : n + 0.4) + hd, s - 0.4 - hd], hw, hd, 0.2, (x, z) => (beete.some((c) => Math.abs(c.x - x) < c.hw + hw + ab && Math.abs(c.z - z) < c.hd + hd + ab) ? Infinity : nah(x, z)));
+    const p = auf ? such([-W / 2 + 0.4 + hw, -1.4 - hw, n + 1.2 + hd, kante - 0.25 - hd], hw, hd, 0.1) : such([xa + 0.4 + hw, xe - 0.4 - hw, (T ? kante + 0.25 : n + 0.4) + hd, s - 0.4 - hd], hw, hd, 0.2, (x, z) => (beete.some((c) => Math.abs(c.x - x) < c.hw + hw + ab && Math.abs(c.z - z) < c.hd + hd + ab) ? Infinity : nah(x, z)));
     if (!p) return null; b.id = ROMAN[i]; b.x = p[0]; b.z = p[1]; beete.push({ x: b.x, z: b.z, hw, hd }); fest.push(box(b.x, b.z, hw, hd));
   }
   g.beds = wahl;
   // Bäume mit Abstand zu allem; südlich vor einem Beet würden sie ihm die Sonne nehmen
-  const nt = Math.min(g.trees.length, ganz(S.baeume)), bereich = [xa + 1.1, xe - 1.1, (lig ? kante + 0.8 : n + 1), s - 0.9]; g.trees = g.trees.slice(0, nt);
+  const nt = Math.min(g.trees.length, ganz(S.baeume)), bereich = [xa + 1.1, xe - 1.1, (T ? kante + 0.8 : n + 1), s - 0.9]; g.trees = g.trees.slice(0, nt);
   for (const t of g.trees) {
     const p = such(bereich, 0.9, 0.7, 0.15, (x, z) => (S.suedfrei && beete.some((c) => z > c.z && Math.abs(x - c.x) < c.hw + 1.3) ? Infinity : r())); if (!p) return null; t.x = p[0]; t.z = p[1]; fest.push(box(t.x, t.z, 0.9, 0.7));
   }
   // Kompost in eine Ecke, Möbel an ihren Platz: auf Veranda und oberer Terrasse wie im Startgarten, sonst in die Nähe des Wegs
-  { const p = such([xa + 0.8, xe - 0.8, (lig ? kante + 0.8 : n + 0.8), s - 0.7], 0.5, 0.5, 0.25, (x, z) => (lig || !h ? Math.min(Math.hypot(x - xa, z - s), Math.hypot(x - xe, z - s)) : Math.hypot(x - xa, z - s))); if (!p) return null; g.heap = { x: p[0], z: p[1] }; fest.push(box(p[0], p[1], 0.5, 0.5)); }
-  if (h) g.shed.x = -W / 2 + h.porchD / 2;
+  { const p = such([xa + 0.8, xe - 0.8, (T ? kante + 0.8 : n + 0.8), s - 0.7], 0.5, 0.5, 0.25, (x, z) => (!bach ? Math.min(Math.hypot(x - xa, z - s), Math.hypot(x - xe, z - s)) : Math.hypot(x - xa, z - s))); if (!p) return null; g.heap = { x: p[0], z: p[1] }; fest.push(box(p[0], p[1], 0.5, 0.5)); }
+  if (v) g.shed.x = -W / 2 + v.d / 2;
   g.deko = (g.deko || []).filter((o) => {
-    if (o.y > 0) { if (h) o.x = r2(o.x + (W0 - W) / 2); else o.z = r2(o.z + (D0 - D) / 2); return true; }
-    const p = such([xa + 1, xe - 1, (lig ? kante + 0.8 : n + 0.8), s - 0.8], 0.95, 0.6, 0.35, (x, z) => Math.abs(z - wegz)); if (!p) return false; o.x = p[0]; o.z = p[1]; fest.push(box(p[0], p[1], 0.85, 0.45)); return true;
+    if (o.y > 0) { if (v && !(T && o.z < -0.2 - D0 / 2 + T.d)) o.x = r2(o.x + (W0 - W) / 2); else o.z = r2(o.z + (D0 - D) / 2); return true; }
+    const p = such([xa + 1, xe - 1, (T ? kante + 0.8 : n + 0.8), s - 0.8], 0.95, 0.6, 0.35, (x, z) => Math.abs(z - wegz)); if (!p) return false; o.x = p[0]; o.z = p[1]; fest.push(box(p[0], p[1], 0.85, 0.45)); return true;
   });
   // Ein Fleck für das erste Gehege bleibt frei (Etappe N), sonst neu würfeln
-  if (!such([xa + 1.2, xe - 1.2, (lig ? kante + 0.2 : n) + 1.1, s - 1.1], 1.15, 1.05, 0.12)) return null;
+  if (!such([xa + 1.2, xe - 1.2, (T ? kante + 0.2 : n) + 1.1, s - 1.1], 1.15, 1.05, 0.12)) return null;
   return Object.assign(g, { mass: MASS });
 };
 // Neuer Garten für einen neuen Start; mit festem Testgarten oder ohne Regeln der feste Startgarten
@@ -7680,7 +7707,7 @@ const platzFinder = (g, W, D, n1, kante, leer) => {
   const r2 = (v) => Math.round(v * 20) / 20, box = (o, hw, hd) => [o.x - hw, o.x + hw, o.z - hd, o.z + hd], at = (b, x, z) => [x + b[0], x + b[1], z + b[2], z + b[3]];
   const hit = (a, b, m) => a[0] < b[1] + m && a[1] > b[0] - m && a[2] < b[3] + m && a[3] > b[2] - m;
   const fest = leer ? [] : g.beds.map((b) => box(b, (b.nx || (b.rows ? b.rows[0].length : 4)) * CELL / 2, (b.nz || (b.rows ? b.rows.length : 3)) * CELL / 2)).concat(g.trees.map((t) => box(t, 0.3, 0.3)));
-  const wege = (g.paths || []).filter((p) => !p[4]).map((p) => [p[0] - p[2] / 2, p[0] + p[2] / 2, p[1] - p[3] / 2, p[1] + p[3] / 2]), h = leer && jpHof(), xa = -W / 2 + (h ? h.porchD + HAUSREST.w : 0), xe = W / 2, bm = h ? W / 2 - (g.ost || OST0) : 0;
+  const wege = (g.paths || []).filter((p) => !p[4]).map((p) => [p[0] - p[2] / 2, p[0] + p[2] / 2, p[1] - p[3] / 2, p[1] + p[3] / 2]), h = leer && GEL.bach, xa = -W / 2 + (leer ? westRand() : 0), xe = W / 2, bm = h ? W / 2 - (g.ost || OST0) : 0;
   const setzen = (o, b, m, frei, unten) => { // b: Umriss um den Mittelpunkt, m: Mindestabstand, frei: Wege freihalten, unten: nicht auf die obere Terrasse
     if (!o) return; let best = null, bv = Infinity;
     const wert = (x, z) => { const q = at(b, x, z);
@@ -7696,7 +7723,7 @@ const platzFinder = (g, W, D, n1, kante, leer) => {
 const growGard = (g) => {
   const W0 = g.lawn.w, D0 = g.lawn.d, h5 = (v) => Math.round(v * 2) / 2, r2 = (v) => Math.round(v * 20) / 20;
   const W = Math.max(W0, Math.min(LAWNMAX, h5(Math.max(7, W0 * 1.46)))), D = Math.max(D0, Math.min(LAWNMAX, h5(Math.max(6, D0 * 1.5))));
-  const lig = REG.house && REG.house.kind === 'lig', n0 = -0.2 - D0 / 2, n1 = -0.2 - D / 2, t0 = lig ? 1.7 : 0, t1 = lig ? 2.4 : 0; // Terrassentiefe von F2, tiefer wird sie erst in umbauF5
+  const lig = !!GEL.terrasse, n0 = -0.2 - D0 / 2, n1 = -0.2 - D / 2, t0 = lig ? 1.7 : 0, t1 = lig ? 2.4 : 0; // Terrassentiefe von F2, tiefer wird sie erst in umbauF5
   // Nord-Süd: in Ligurien wird die Terrasse am Nordrand für sich gestreckt, damit oben oben bleibt
   const mz = (z) => { const u = z - n0; return r2(t0 && u <= t0 ? n1 + u * t1 / t0 : n1 + t1 + (u - t0) * (D - t1) / (D0 - t0)); }, mx = (x) => r2(x * W / W0);
   const mv = (o) => { if (o) { o.x = mx(o.x); o.z = mz(o.z); } };
@@ -7757,7 +7784,7 @@ const sanGard = () => {
   // Teich (42-teich.js): Lage, Größe, Art und seit wann
   { const p = g.pond; g.pond = p && typeof p === 'object' ? { x: fin(p.x, -16, 16, 0), z: fin(p.z, -16, 16, 0), size: ['klein', 'mittel', 'gross'].includes(p.size) ? p.size : 'mittel', kind: p.kind === 'fisch' ? 'fisch' : 'natur', y: Math.round(fin(p.y, 2000, 2200, 2026)), d: Math.round(fin(p.d, 1, 366, 1)), ky: Math.round(fin(p.ky, 2000, 2200, fin(p.y, 2000, 2200, 2026))), kd: Math.round(fin(p.kd, 1, 366, fin(p.d, 1, 366, 1))), fountain: !!p.fountain } : null; }
   { const seen = {}; g.hedges = (Array.isArray(g.hedges) ? g.hedges : []).filter((H) => H && ['N', 'W', 'O', 'S'].includes(H.s) && !seen[H.s] && (seen[H.s] = 1)).map((H) => ({ s: H.s, k: HEDGE[H.k] ? H.k : 'wild', y: Math.round(fin(H.y, 2000, 2200, 2026)), d: Math.round(fin(H.d, 1, 366, 1)) })); if (!g.hedges.length) delete g.hedges; }
-  if (jpHof() && g.ost != null) g.ost = fin(g.ost, 1.1, Math.max(1.1, g.lawn.w - 8), OST0); else delete g.ost; // Abstand des Bachs vom Ostrand (29-gelaende.js)
+  if (GEL.bach && g.ost != null) g.ost = fin(g.ost, 1.1, Math.max(1.1, g.lawn.w - 8), OST0); else delete g.ost; // Abstand des Bachs vom Ostrand (29-gelaende.js)
   if (g.zaun && typeof g.zaun === 'object') g.zaun = { y: Math.round(fin(g.zaun.y, 2000, 2200, 2026)), d: Math.round(fin(g.zaun.d, 1, 366, 1)) }; else delete g.zaun; // Zaun gegen wilde Gäste (67b-wildschwein.js)
   if (g.wildAb && typeof g.wildAb === 'object') g.wildAb = { y: Math.round(fin(g.wildAb.y, 2000, 2200, 2026)), d: Math.round(fin(g.wildAb.d, 1, 366, 1)) }; else delete g.wildAb; // seit wann Kaninchen oder Makaken kommen (41-schaeden.js)
   if (g.wald) { g.wald = sanWald(g.wald); if (!g.wald.length) delete g.wald; } // Bäume ohne Obst (45b-wald.js)
@@ -7783,7 +7810,7 @@ const sanGard = () => {
   });
   if (!g.beds.length) { g.beds = d.beds; if (d.mass) g.mass = d.mass; }
   if (!(g.mass >= 2)) growGard(g); if (!(g.mass >= 3)) umbauF5(g); g.mass = MASS; sanLand(g, d);
-  GARD = g; if (jpHof()) schuppenAnsHaus();
+  GARD = g; if (amHaus()) schuppenAnsHaus();
 };
 const buildModel = () => {
   sanGard();
@@ -7791,7 +7818,7 @@ const buildModel = () => {
   GARD.beds.forEach((s, n) => {
     const sp = SOIL[s.type] || SOIL.boden;
     const nx = s.nx || s.rows[0].length, nz = s.nz || s.rows.length;
-    const b = { id: s.id, title: s.name, name: s.name || 'Beet ' + s.id, x: s.x, z: s.z, h: s.h != null ? s.h : sp.h, y0: 0, hh: 0, type: s.type, wc: s.wc || sp.wc, n0: s.n0 || sp.n0, minr: s.minr || sp.minr, roof: !!s.roof, collar: !!s.collar, twigs: !!s.twigs, net: !!s.net, schutz: !!s.schutz, rank: s.rank || null, huelle: s.huelle || null, form: s.form || null, n, nx, nz, w: nx * CELL, d: nz * CELL, cells: [], spec: s };
+    const b = { id: s.id, title: s.name, name: s.name || 'Beet ' + s.id, x: s.x, z: s.z, h: s.h != null ? s.h : sp.h, y0: 0, hh: 0, type: s.type, wc: s.wc || sp.wc, n0: s.n0 || sp.n0, minr: s.minr || sp.minr, roof: !!s.roof, collar: !!s.collar, twigs: !!s.twigs, net: !!s.net, schutz: !!s.schutz, rank: s.rank || null, huelle: s.huelle || hRaum(), form: s.form || null, n, nx, nz, w: nx * CELL, d: nz * CELL, cells: [], spec: s };
     b.y0 = terraceY(b.x, b.z); b.hh = b.h; b.h += b.y0; // y0: Boden unter dem Beet, hh: Höhe des Beetes, h: Oberkante der Erde in der Welt
     for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
       const q = j * nx + i, sv = s.cells && s.cells[q];
@@ -8638,9 +8665,9 @@ const hedgeHit = (HS, px, py, pz, ex, ey, ez) => {
   return false;
 };
 // Der Schuppen wirft auch Schatten: im Lichtmodell als vier Wände in Traufhöhe plus halbe Dachhöhe (Maße wie im Bild)
-const shedWalls = (px, pz) => { const s = GARD.shed; if (!s) return [];
-  if (amHaus()) { const x = -GARD.lawn.w / 2; return [[x, -4.3, x, 3.9, 4]]; } // die Veranda ist offen, Schatten wirft das Haus dahinter
-  const S = shedDim(), cx = px != null ? px : s.x, cz = pz != null ? pz : s.z, x0 = cx - S.w / 2, x1 = cx + S.w / 2, z0 = cz - S.d / 2, z1 = cz + S.d / 2, h = S.h + 0.45; return [[x0, z0, x1, z0, h], [x0, z1, x1, z1, h], [x0, z0, x0, z1, h], [x1, z0, x1, z1, h]]; };
+const shedWalls = (px, pz) => { const s = GARD.shed; if (!s) return hausWand();
+  const H = hausWand(); if (amHaus()) return H; // die Veranda ist offen, Schatten wirft das Haus dahinter
+  const S = shedDim(), cx = px != null ? px : s.x, cz = pz != null ? pz : s.z, x0 = cx - S.w / 2, x1 = cx + S.w / 2, z0 = cz - S.d / 2, z1 = cz + S.d / 2, h = S.h + 0.45; return [[x0, z0, x1, z0, h], [x0, z1, x1, z1, h], [x0, z0, x0, z1, h], [x1, z0, x1, z1, h]].concat(H); };
 const shadeAt = (y, d) => hedgeAt(y, d).concat(shedWalls());
 // Igel: überwintert im Laubhaufen oder im Laub unter einer Wildhecke, die mindestens ein Jahr steht und 1 m hoch ist (Laub am Boden)
 const hogHedge = () => (GARD.hedges || []).find((H) => H.k === 'tot') || (GARD.hedges || []).find((H) => H.k === 'wild' && st.year > H.y && hedgeH(H, st.year, 180) >= 1) || null;
@@ -11286,11 +11313,11 @@ const waldZeigen = (d) => waldListe().flatMap((t) => {
 });
 // Modell für das Auswahlfenster
 const waldModell = (k) => { const m = () => new THREE.MeshPhongMaterial({ flatShading: true, shininess: 0, specular: SZC.ohneGlanz }), T = { g: new THREE.Group(), barkM: lam(OBSTK.rinde), wsM: lam(OBSTK.rinde), crownM: m(), lightM: m(), blosM: lam(OBSTK.rinde) }; waldBau(T, { id: 'W5', k }, 6); waldLook(T, k, 200); T.g.scale.setScalar(0.2); return T.g; };
-// ---------- Einfassung des Gartens (R7): Trockenmauer und Bambuszaun ----------
-// Das Paket der Region nennt in REG.edge, was am Gartenrand steht ('keine', 'holzzaun', 'trockenmauer', 'bambus'; den Holzzaun gibt es
-// noch nicht als Bild). Die Einfassung läuft außen um den Rasen auf einem Erdstreifen, wie die Hecken (43-hecke.js). Auf einer Seite mit
-// Hecke fehlt sie, dort ist die Hecke die Einfassung. Alles ist niedrig genug, um keine Beete, Wege oder den Blick zu verdecken; Seiten
-// zur Kamera hin werden wie bei den Hecken durchscheinend. Eigener Zufall, damit das übrige Bild gleich bleibt.
+// ---------- Einfassung, Mauern und Haus: was am Rand des Gartens steht ----------
+// REG.edge nennt je Seite, was am Gartenrand steht: { N: 'jaegerzaun' }, Bauarten in EINFASSUNG; eine Seite ohne Eintrag bleibt offen.
+// Die Einfassung läuft außen um den Rasen auf einem Erdstreifen, wie die Hecken (43-hecke.js). Auf einer Seite mit Hecke oder Haus
+// fehlt sie. Alles ist niedrig genug, um keine Beete, Wege oder den Blick zu verdecken; Seiten zur Kamera hin werden wie bei den
+// Hecken durchscheinend, Mauern niedriger (tief). Eigener Zufall, damit das übrige Bild gleich bleibt.
 const EDGEOFF = 0.28, EDGEW = 0.4; // Mitte der Einfassung 0,28 m außerhalb des Rasens, 0,4 m dick
 const EDGE3 = { N: null, W: null, O: null, S: null }, EDGESOIL = new THREE.Group(); scene.add(EDGESOIL);
 const edgeSeg = (s) => { // Strecke in der Mitte der Einfassung; N und S laufen über die Ecken, W und O stoßen innen an
@@ -11309,17 +11336,25 @@ const edgeMesh = (items, mats) => {
 const EINC = STYLE.g('bauten'); // Farben der Einfassungen im Stil-Paket (00d-stil-bauten.js)
 const EDGESTONE = EINC.kantenStein, EDGEBAMBOO = EINC.kantenBambus;
 const edgeBox = new THREE.BoxGeometry(1, 1, 1), edgeCyl = new THREE.CylinderGeometry(1, 1, 1, 6);
-const edgeSide = (kind, s, soilCol) => {
+// Seiten mit dieser Bauart
+const edgeSeiten = (kind) => Object.keys(REG.edge || {}).filter((s) => REG.edge[s] === kind);
+const edgeSide = (kind, s) => {
   const g = edgeSeg(s), L = Math.hypot(g.bx - g.ax, g.bz - g.az), ux = (g.bx - g.ax) / L, uz = (g.bz - g.az) / L, nx = uz, nz = -ux, ang = Math.atan2(-uz, ux);
   let q = 311 + s.charCodeAt(0) * 17; const r = () => { q = (q * 16807) % 2147483647; return q / 2147483647; };
   const items = [], M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), P = new THREE.Vector3(), S = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0);
   // Stück setzen: u entlang der Strecke, v quer dazu (nach außen), Mitte in der Höhe y, Maße l (längs), h (hoch), t (quer), Drehung um die Hochachse
   const put = (geo, c, u, v, y, l, h, t, rot, tilt) => { P.set(g.ax + ux * u + nx * v, y, g.az + uz * u + nz * v); Q.setFromEuler(E.set(tilt || 0, ang + (rot || 0), 0, 'YXZ')); S.set(l, h, t); items.push([geo, M.clone().compose(P, Q, S), c]); };
-  let mats;
-  if (kind === 'trockenmauer') {
+  const mats = EINFASSUNG[kind].bau({ g, L, ux, uz, nx, nz, ang, r, items, M, Q, E, P, S, put });
+  const G = new THREE.Group(); G.userData.mats = mats;
+  edgeMesh(items, mats).forEach((m) => G.add(m));
+  return G;
+};
+// Bauarten: bau setzt die Teile und gibt die Farben zurück; tief: Seiten zur Kamera hin werden niedriger statt durchscheinend
+const EINFASSUNG = kat('EINFASSUNG', {
+  trockenmauer: { n: 'Trockenmauer', tief: 1, bau: ({ L, r, put }) => {
     // Regionale Bruchsteinmauer (muro a secco): warme, harmonische Naturtöne statt harter Kontraste
     const wp = (typeof REG !== 'undefined' && REG && REG.props && Array.isArray(REG.props.wallStones) && REG.props.wallStones.length) ? REG.props.wallStones : EDGESTONE;
-    mats = wp.map((c) => lam(c));
+    const mats = wp.map((c) => lam(c));
     const hScale = 0.72; // angenehme Terrassen-Mauerhöhe (~0,52 m)
     let y0 = 0;
     for (let c = 0; c < 3; c++) {
@@ -11332,9 +11367,11 @@ const edgeSide = (kind, s, soilCol) => {
       y0 += hc;
     }
     for (let u = 0; u < L;) { const l0 = 0.36 + 0.28 * r(), l = Math.min(l0, L - u), h = 0.055; if (l > 0.08) put(edgeBox, Math.floor(r() * mats.length), u + l / 2, (r() - 0.5) * 0.015, y0 + h / 2 - 0.004, l - 0.006, h, EDGEW * 1.04, (r() - 0.5) * 0.03); u += l0; }
-  } else if (kind === 'jaegerzaun') {
+    return mats;
+  } },
+  jaegerzaun: { n: 'Jägerzaun', bau: ({ g, L, ux, uz, nx, nz, ang, items, M, Q, E, P, S, put }) => {
     // Klassischer deutscher Jägerzaun (Scherenzaun): Holzpfosten, zwei Querriegel und gekreuzte Diagonal-Latten
-    mats = [lam(TOPF.holz), lam(TOPF.holz), lam(TOPF.holz), lam(TOPF.holz)];
+    const mats = [lam(TOPF.holz), lam(TOPF.holz), lam(TOPF.holz), lam(TOPF.holz)];
     const h = 0.72, postSp = 1.6, nPosts = Math.max(2, Math.round(L / postSp));
     for (let i = 0; i <= nPosts; i++) {
       const u = (L / nPosts) * i;
@@ -11356,9 +11393,11 @@ const edgeSide = (kind, s, soilCol) => {
         });
       }
     }
-  } else {
+    return mats;
+  } },
+  bambus: { n: 'Bambuszaun', bau: ({ g, L, ux, uz, nx, nz, ang, r, items, M, Q, E, P, S, put }) => {
     // Bambuszaun: dicht gestellte Stangen verschiedener Länge, außen und innen zwei Querstangen mit dunklen Bindungen
-    mats = EDGEBAMBOO.map((c) => lam(c)); mats.push(lam(EINC.bambusBand), lam(EINC.bambusLaub));
+    const mats = EDGEBAMBOO.map((c) => lam(c)); mats.push(lam(EINC.bambusBand), lam(EINC.bambusLaub));
     const sp = 0.085, n = Math.floor(L / sp);
     for (let i = 0; i <= n; i++) { const u = i * sp + (L - n * sp) / 2, h = 0.92 + 0.14 * r(), rad = 0.019 + 0.006 * r(); put(edgeCyl, Math.floor(r() * 3), u, (r() - 0.5) * 0.02, h / 2, rad, h, rad, 0, 0); }
     [0.26, 0.7].forEach((y) => [-1, 1].forEach((f) => {
@@ -11366,27 +11405,25 @@ const edgeSide = (kind, s, soilCol) => {
       P.set(g.ax + ux * L / 2 + nx * v, y, g.az + uz * L / 2 + nz * v); Q.setFromEuler(E.set(0, ang, Math.PI / 2, 'YXZ')); S.set(0.026, L, 0.026); items.push([edgeCyl, M.clone().compose(P, Q, S), 4]);
       for (let i = 1; i < n; i += 3) put(edgeBox, 3, i * sp + (L - n * sp) / 2, v + f * 0.012, y, 0.04, 0.045, 0.03, 0, 0);
     }));
-  }
-  const G = new THREE.Group(); G.userData.mats = mats;
-  edgeMesh(items, mats).forEach((m) => G.add(m));
-  return G;
-};
+    return mats;
+  } }
+});
 let edgeK = '';
 const edgeTick = () => {
-    const kind = REG.edge, hs = (GARD.hedges || []).map((H) => H.s).join(''), key = [kind, GARD.lawn.w, GARD.lawn.d, hs, st.roots, REGK].join('|');
+    const hs = (GARD.hedges || []).map((H) => H.s).join(''), key = [GARD.lawn.w, GARD.lawn.d, hs, st.roots, REGK].join('|');
     if (typeof pergolaG !== 'undefined') pergolaG.visible = !st.roots;
-    if (typeof houseG !== 'undefined') { houseG.visible = !st.roots; if (!st.roots && typeof houseSeasonTick === 'function') houseSeasonTick(); }
+    if (typeof houseG !== 'undefined') { houseG.visible = !st.roots; if (!st.roots && typeof houseSeasonTick === 'function') houseSeasonTick(); gelG.visible = !st.roots; }
   if (key !== edgeK) {
     edgeK = key;
     Object.keys(EDGE3).forEach((s) => { const G = EDGE3[s]; if (!G) return; scene.remove(G); G.traverse((o) => { if (o.geometry) o.geometry.dispose(); }); (G.userData.mats || []).forEach((m) => m.dispose()); EDGE3[s] = null; });
     while (EDGESOIL.children.length) { const o = EDGESOIL.children.pop(); o.geometry.dispose(); o.material.dispose(); }
-    if (st.roots || (kind !== 'trockenmauer' && kind !== 'bambus' && kind !== 'jaegerzaun')) return;
+    if (st.roots) return;
     const rp = (typeof REG !== 'undefined' && REG && REG.props) || {};
     const baseCol = rp.wallBase || (EINC.kantenSockel != null ? EINC.kantenSockel : GRD.soil[0]);
-    const baseSides = Array.isArray(REG.edgeSides) ? REG.edgeSides : ['N', 'W', 'O', 'S'];
-    const sides = baseSides.filter((s) => !hs.includes(s)), soilM = lam(baseCol);
+    const sides = Object.keys(REG.edge || {}).filter((s) => EDGE3[s] !== undefined && EINFASSUNG[REG.edge[s]] && !hs.includes(s) && s !== hausSeite()); if (!sides.length) return;
+    const soilM = lam(baseCol);
     sides.forEach((s) => {
-      const G = edgeSide(kind, s); scene.add(G); EDGE3[s] = G;
+      const G = edgeSide(REG.edge[s], s); scene.add(G); EDGE3[s] = G;
       // Erd-/Steinstreifen unter der Einfassung (knapp unter dem Rasen), damit sie sauber aufsitzt
       const g = edgeSeg(s), w = g.dir === 'x' ? Math.abs(g.bx - g.ax) : EDGEW + 0.3, d = g.dir === 'x' ? EDGEW + 0.3 : Math.abs(g.bz - g.az);
       const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.14, d), soilM); m.position.set((g.ax + g.bx) / 2, -0.09, (g.az + g.bz) / 2); EDGESOIL.add(m);
@@ -11405,7 +11442,7 @@ const edgeTick = () => {
   Object.keys(EDGE3).forEach((s) => {
     const G = EDGE3[s]; if (!G) return;
     const f = (HNORM[s][0] * cd.x + HNORM[s][1] * cd.z) / L, front = f > 0.3 && st.el < 70;
-    if (kind === 'trockenmauer') {
+    if (EINFASSUNG[REG.edge[s]].tief) {
       const sy = front ? 0.24 : 1;
       if (G.scale.y !== sy) G.scale.y = sy;
       return;
@@ -11444,12 +11481,10 @@ const buildPergola = () => {
 };
 buildPergola();
 
-// Regionales Wohnhaus (REG.house), in Japan am Westrand mit der Veranda davor
-// Ermöglicht z. B. das Tōhoku-Bauernhaus (Little Forest) mit Engawa, Schuppen-Holz, Wellblech-Vordach,
-// festgestampfter Erde davor, Feuerholz, Eimern, saisonalen Hoshigaki (Kaki) und Waldrand im Rücken,
-// während West-, Ost- und Südrand offen zu den Hügeln bleiben.
+// ---- Wohnhaus (REG.house) ----
+// { bild, seite, w, d, col }: Bauart aus HAUSBILD, Seite des Gartens ('W', 'N' oder 'O'), Länge und Tiefe in Bastelgröße (mal HOUSEM), Farben.
+// Es steht außerhalb am Rand, die Längsseite zum Garten. Eine Veranda davor (gelaende.veranda) entsteht in 60b-schuppen.js (engawaBuild).
 const houseG = new THREE.Group(); scene.add(houseG);
-const HOUSEM = 1.75;
 let houseHoshi = null, houseSnow = null, houseKey = '';
 const houseSeasonTick = () => {
   if (!houseG.children.length) return;
@@ -11461,24 +11496,36 @@ const houseSeasonTick = () => {
     houseSnow.visible = cov > 0.12;
   }
 };
+const hausLeer = (G) => { while (G.children.length) {
+  const c = G.children.pop();
+  c.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) { (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => m && m.dispose()); } });
+} };
 const buildHouse = () => {
-  const h = typeof REG !== 'undefined' && REG && REG.house;
-  const key = [h ? 1 : 0, GARD.lawn.w, GARD.lawn.d, t3Tiefe(), REGK, st.roots].join('|');
+  const h = REG.house, key = [GARD.lawn.w, GARD.lawn.d, t3Tiefe(), REGK, st.roots].join('|');
   if (key === houseKey) return;
-  houseKey = key;
-  while (houseG.children.length) {
-    const c = houseG.children.pop();
-    c.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) { (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => m && m.dispose()); } });
-  }
-  houseHoshi = null; houseSnow = null;
-  if (!h || st.roots) return;
-  houseG.position.set(0, 0, 0); houseG.rotation.y = 0; houseG.scale.setScalar(1);
-  if (h.kind === 'lig') { buildLigTerrace(h); return; }
-  if (h.kind === 'sued') { buildSuedBackdrop(); return; }
-  // Das Haus steht am Westrand, die Längsseite zum Garten (Etappe F5). Es ist in Bastelgröße gezeichnet; die Gruppe streckt es auf echte Maße.
-  // Die Veranda davor ist der Schuppen der Region und entsteht in 60b-schuppen.js (engawaBuild).
+  houseKey = key; hausLeer(houseG); hausLeer(gelG); houseHoshi = null; houseSnow = null;
+  if (st.roots) return;
+  buildGelaende(); if (!h || !HAUSBILD[h.bild]) return;
+  const tr = terrasse(), n = h.seite === 'N', o = h.seite === 'O';
+  houseG.position.set(n ? 0 : (o ? 1 : -1) * GARD.lawn.w / 2, n && tr ? (tr.t3 ? tr.ty3 : tr.ty) : 0, n ? -0.2 - GARD.lawn.d / 2 : -0.2); houseG.rotation.y = n ? 0 : (o ? -1 : 1) * Math.PI / 2; houseG.scale.setScalar(HOUSEM);
+  HAUSBILD[h.bild].bau(h); houseSeasonTick();
+};
+// Bauarten der Häuser. bau zeichnet in houseG: Fassade bei z = 0 zum Garten hin, x längs, in Bastelgröße
+const HAUSBILD = kat('HAUSBILD', {
+  bauernhaus: { n: 'Bauernhaus (Tōhoku)', bau: (h) => hausBauernhaus(h) },
+  einfach: { n: 'Schlichtes Haus mit Satteldach', bau: (h) => hausEinfach(h) }
+});
+const hausEinfach = (h) => {
+  const c = Object.assign({ wall: TOPF.papier, roof: TOPF.terrakotta, frame: TOPF.holz, glass: TOPF.schieferblau, stone: TOPF.schiefer }, h.col || {}), w = h.w, d = h.d, T = bauTeile(houseG), H = 1.45, f = 0.8, a = Math.atan2(f, d / 2 + 0.15), l = Math.hypot(f, d / 2 + 0.15) + 0.05, zm = -0.03 - d / 2;
+  T.kasten(w + 0.08, 0.16, d + 0.08, c.stone, 0, 0.08, zm); T.kasten(w, H, d, c.wall, 0, 0.16 + H / 2, zm);
+  [-1, 1].forEach((s) => { const G = new THREE.ExtrudeGeometry(new THREE.Shape([new THREE.Vector2(-d / 2, 0), new THREE.Vector2(d / 2, 0), new THREE.Vector2(0, f - 0.08)]), { depth: 0.06, bevelEnabled: false }); G.rotateY(Math.PI / 2); T.geo(G, c.wall, s * (w / 2 - 0.03) - 0.03, 0.16 + H, zm); T.kasten(w + 0.3, 0.07, l, c.roof, 0, 0.16 + H + f / 2, zm + s * (d / 4 + 0.075), s * a); });
+  T.kasten(0.42, 0.95, 0.05, c.frame, 0, 0.16 + 0.475, -0.02);
+  const n = Math.max(1, Math.floor((w / 2 - 0.4) / 0.9)); [-1, 1].forEach((s) => { for (let i = 0; i < n; i++) { const x = s * (0.75 + i * 0.9); T.kasten(0.44, 0.54, 0.04, c.frame, x, 0.95, -0.02); const m = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.44, 0.03), lam(c.glass)); m.position.set(x, 0.95, 0.005); m.userData.winGlow = 1; houseG.add(m); } });
+  T.fertig();
+  houseSnow = new THREE.Group(); [-1, 1].forEach((s) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w + 0.32, 0.05, l), lam(TOPF.schnee)); m.position.set(0, 0.16 + H + f / 2 + 0.05, zm + s * (d / 4 + 0.075)); m.rotation.x = s * a; houseSnow.add(m); }); houseSnow.visible = false; houseG.add(houseSnow);
+};
+const hausBauernhaus = (h) => {
   const hx = 0;
-  houseG.position.set(-GARD.lawn.w / 2, 0, -0.2); houseG.rotation.y = Math.PI / 2; houseG.scale.setScalar(HOUSEM);
   const w = h.w || 4.6, d = h.d || 1.55, pD = 0.6, pY = 0.18;
   const zWall = -0.03; // Fassade direkt am Rand des Gartens
   const zBody = zWall - d / 2;
@@ -11511,6 +11558,9 @@ const buildHouse = () => {
     addBox(houseG, 0.085, h1 + 0.04, 0.085, col.post, hx + sx * (w / 2), 0.18 + h1 / 2, zWall - 0.02);
   });
 
+
+  // Ohne Veranda davor (dort sitzen die Schiebetüren) bekommt das Erdgeschoss selbst Tür und Fenster
+  if (!GEL.veranda) { addBox(houseG, 0.5, 0.94, 0.05, col.frame, hx, 0.65, zWall + 0.01); [-1, 1].forEach((sx) => { const x = hx + sx * w * 0.28; addBox(houseG, 0.66, 0.5, 0.04, col.frame, x, 0.92, zWall + 0.01); addBox(houseG, 0.58, 0.42, 0.03, col.glass, x, 0.92, zWall + 0.025).userData.winGlow = 1; }); }
 
   // Schmales oberes Fensterband
   const uWinW = w2 * 0.48, uWinY = 0.18 + h1 + 0.26, uWinZ = zBody - 0.06 + d2 / 2 + 0.02;
@@ -11555,14 +11605,16 @@ const buildHouse = () => {
   addBox(houseSnow, rW + 0.05, 0.05, 0.16, TOPF.schnee, hx + 0.04, rY + rPeak + 0.07, zBody - 0.06);
   houseSnow.children.forEach((m) => m.material.color.set(STYLE.topf.schnee)); houseSnow.visible = false;
   houseG.add(houseSnow);
-
-  houseSeasonTick();
 };
-const buildLigTerrace = (h) => {
+// ---- Terrasse, Mauern und Glasdach (REG.gelaende) ----
+// Mauern je Seite. hang: hohe Trockenmauer, die einen Hang zurückhält; klippe: der Garten endet an einer Kante, Mauer nach unten mit niedriger Brüstung
+const MAUERART = kat('MAUERART', { hang: { n: 'Hangmauer', aussen: -1 }, klippe: { n: 'Mauer am Abhang', aussen: 1 } });
+const gelG = new THREE.Group(); scene.add(gelG);
+const buildGelaende = () => {
+  const h = GEL.terrasse, W = GEL.mauer || {}; if (GEL.innen) raumBau(); if (!h && !Object.keys(W).length) return;
   const lw = GARD.lawn.w, ld = GARD.lawn.d;
   const t3 = t3Tiefe(), zN = -0.2 - ld / 2, z0 = zN + t3, z1 = -0.2 + ld / 2; // z0: Nordkante der zweiten Terrasse; dahinter liegt nach der Erweiterung die dritte
-  const ty = h.terraceY || 0.34;
-  const tD = h.terraceD || 2.4, kx = lw / 10.2; // kx: Büschel und Becken wandern mit der Breite des Gartens
+  const ty = h ? h.y : 0, tD = h ? h.d : 0, kx = lw / 10.2; // kx: Büschel und Becken wandern mit der Breite des Gartens
   const zEdge = z0 + tD; // Front edge of upper fascia
   const addBox = (parent, bw, bh, bd, col, x, y, z, rx, rz, ry) => {
     const m = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, bd), lam(col));
@@ -11605,19 +11657,21 @@ const buildLigTerrace = (h) => {
     }
   };
 
-  // 1. Obere Terrasse (fascia alta) auf y = +0.34 m mit warmem Schotter/Erde-Belag & Ardesia-Randplatten
-  addBox(houseG, lw, ty, tD, TOPF.sand, 0, ty / 2, z0 + tD / 2);
+  // Treppe: Lücke in der Stützmauer
+  const stX = -0.15, stW = TERR.st;
+  if (h) {
+  // 1. Obere Terrasse (fascia alta) mit warmem Schotter/Erde-Belag & Ardesia-Randplatten
+  addBox(gelG, lw, ty, tD, TOPF.sand, 0, ty / 2, z0 + tD / 2);
   // Schiefer-/Ardesia-Bodenplatten unter der Pergola-Sitzecke im Osten
-  { const pg = REG.pergola || { x: 2.55 * kx, w: 2.9, d: 1.5 }; addBox(houseG, pg.w + 0.2, 0.025, Math.min(tD - 0.3, pg.d + 0.1), TOPF.lehm, pg.x, ty + 0.012, z0 + tD / 2 + 0.05); }
-  // Niedrige Trockenmauer-Stützkante vorn an der oberen Terrasse (mit Lücke für die Steintreppe bei x = -0.35)
-  const stX = -0.15, stW = 1.1;
-  addStoneRow(houseG, -lw / 2, stX - stW / 2, zEdge, 0, ty * 0.54, 0.24);
-  addStoneRow(houseG, -lw / 2, stX - stW / 2, zEdge, ty * 0.52, ty * 0.5, 0.22);
-  addStoneRow(houseG, stX + stW / 2, lw / 2, zEdge, 0, ty * 0.54, 0.24);
-  addStoneRow(houseG, stX + stW / 2, lw / 2, zEdge, ty * 0.52, ty * 0.5, 0.22);
+  { const pg = REG.pergola || { x: 2.55 * kx, w: 2.9, d: 1.5 }; addBox(gelG, pg.w + 0.2, 0.025, Math.min(tD - 0.3, pg.d + 0.1), TOPF.lehm, pg.x, ty + 0.012, z0 + tD / 2 + 0.05); }
+  // Niedrige Trockenmauer-Stützkante vorn an der oberen Terrasse (mit Lücke für die Steintreppe)
+  addStoneRow(gelG, -lw / 2, stX - stW / 2, zEdge, 0, ty * 0.54, 0.24);
+  addStoneRow(gelG, -lw / 2, stX - stW / 2, zEdge, ty * 0.52, ty * 0.5, 0.22);
+  addStoneRow(gelG, stX + stW / 2, lw / 2, zEdge, 0, ty * 0.54, 0.24);
+  addStoneRow(gelG, stX + stW / 2, lw / 2, zEdge, ty * 0.52, ty * 0.5, 0.22);
   // Flache Stein-Deckplatten (Kopfsteine)
-  addBox(houseG, (stX - stW / 2) - (-lw / 2), 0.045, 0.28, TOPF.sand, (-lw / 2 + (stX - stW / 2)) / 2, ty + 0.02, zEdge);
-  addBox(houseG, (lw / 2) - (stX + stW / 2), 0.045, 0.28, TOPF.sand, (lw / 2 + (stX + stW / 2)) / 2, ty + 0.02, zEdge);
+  addBox(gelG, (stX - stW / 2) - (-lw / 2), 0.045, 0.28, TOPF.sand, (-lw / 2 + (stX - stW / 2)) / 2, ty + 0.02, zEdge);
+  addBox(gelG, (lw / 2) - (stX + stW / 2), 0.045, 0.28, TOPF.sand, (lw / 2 + (stX + stW / 2)) / 2, ty + 0.02, zEdge);
 
   // 2. Flache, rustikale Naturstein-Trittstufen (scaletta) hinunter zur unteren Arbeits-Terrasse
   for (let s = 0; s < 3; s++) {
@@ -11625,73 +11679,87 @@ const buildLigTerrace = (h) => {
     const sz = zEdge + 0.1 + s * 0.28;
     const sc = s % 2 ? TOPF.schiefer : TOPF.schiefer;
     // Unterbau (trocken verlegte Steinkante) + flache überstehende Trittplatte
-    addBox(houseG, stW - 0.04, sy - 0.03, 0.22, TOPF.schiefer, stX, (sy - 0.03) / 2, sz);
-    addBox(houseG, stW + 0.06, 0.045, 0.30, sc, stX, sy - 0.015, sz, 0, 0, (s - 1) * 0.012);
+    addBox(gelG, stW - 0.04, sy - 0.03, 0.22, TOPF.schiefer, stX, (sy - 0.03) / 2, sz);
+    addBox(gelG, stW + 0.06, 0.045, 0.30, sc, stX, sy - 0.015, sz, 0, 0, (s - 1) * 0.012);
   }
   // Rosmarin- & Kapernbüschel an der inneren Stützmauer
   [-3.8, -2.6, -1.2, 0.9, 2.2, 3.6].forEach((tx, i) => {
-    tx *= kx; addTuft(houseG, tx, ty - 0.04, zEdge + 0.14, i % 2 ? TOPF.waldgruen : TOPF.waldgruen, 0.85 + rr() * 0.35);
-    if (i % 2 === 0) addTuft(houseG, tx + 0.18, ty - 0.12, zEdge + 0.15, TOPF.papier, 0.28); // kleine weiße Kapernblüte
+    tx *= kx; addTuft(gelG, tx, ty - 0.04, zEdge + 0.14, i % 2 ? TOPF.waldgruen : TOPF.waldgruen, 0.85 + rr() * 0.35);
+    if (i % 2 === 0) addTuft(gelG, tx + 0.18, ty - 0.12, zEdge + 0.15, TOPF.papier, 0.28); // kleine weiße Kapernblüte
   });
 
-  // 3. Hohe nördliche Trockenmauer (muro a secco) als Rückhalt für den Berghang
-  const nwZ = z0 - 0.18, nwH = 1.25, by = t3 ? ty + T3H : ty, bz = zN - 0.18; // by, bz: Fuß und Lage der hohen Mauer am Hang
-  for (let r = 0; r < 5; r++) {
-    addStoneRow(houseG, -lw / 2 - 0.25, lw / 2 + 0.25, bz, by + r * (nwH / 5), nwH / 5, 0.42 - r * 0.025);
   }
-  addBox(houseG, lw + 0.6, 0.07, 0.38, TOPF.sand, 0, by + nwH + 0.03, bz);
+
+  // 3. Hohe Trockenmauer (muro a secco) als Rückhalt für einen Hang: l lang, Fuß bei by, Lage bz; dazwischen: was vor dem Bewuchs entsteht
+  const hang = (G, l, by, bz, dazwischen) => {
+    const nwH = 1.25, kx = l / 10.2;
+    for (let r = 0; r < 5; r++) addStoneRow(G, -l / 2 - 0.25, l / 2 + 0.25, bz, by + r * (nwH / 5), nwH / 5, 0.42 - r * 0.025);
+    addBox(G, l + 0.6, 0.07, 0.38, TOPF.sand, 0, by + nwH + 0.03, bz);
+    if (dazwischen) dazwischen();
+    // Überhängender Rosmarin und Kapern, zuletzt Polster in der Mitte
+    [-4.4, -3.5, -2.4, 1.8, 3.2, 4.3].forEach((tx) => addTuft(G, tx * kx, by + nwH + 0.06, bz + 0.15, TOPF.waldgruen, 1.1 + rr() * 0.35));
+    [-1.25, -0.35, 0.55].forEach((tx, i) => { addTuft(G, tx, by + nwH + 0.06, bz + 0.16, TOPF.waldgruen, 1.05 + rr() * 0.3); if (i === 1) addTuft(G, tx + 0.12, by + nwH * 0.58, bz + 0.22, TOPF.papier, 0.3); });
+  };
+  // Tiefe Schürze an einer Kliffkante (zeigt den steilen Hang) mit niedriger Brüstung, die den Blick freilässt
+  const klippe = (G, l, z) => {
+    const skH = 0.92, kx = l / 10.2; for (let r = 0; r < 4; r++) addStoneRow(G, -l / 2, l / 2, z, -skH + r * (skH / 4), skH / 4, 0.28);
+    addBox(G, l + 0.06, 0.12, 0.26, TOPF.sand, 0, 0.06, z);
+    [-4.2, -2.5, -0.6, 1.4, 3.3, 4.4].forEach((tx, i) => addTuft(G, tx * kx, 0.02, z + 0.12, i % 2 ? TOPF.waldgruen : TOPF.schiefer, 0.8 + rr() * 0.35));
+  };
+  const by = t3 ? ty + T3H : ty;
+  const ebene3 = () => {
   if (t3) { // dritte Terrasse: Boden, Stützmauer mit Lücke und Treppe
-    addBox(houseG, lw, by, t3, TOPF.sand, 0, by / 2, zN + t3 / 2);
-    [[-lw / 2, stX - stW / 2], [stX + stW / 2, lw / 2]].forEach(([a, b]) => { for (let r = 0; r < 3; r++) addStoneRow(houseG, a, b, z0, ty + r * T3H / 3, T3H / 3, 0.24 - r * 0.01); addBox(houseG, b - a, 0.045, 0.28, TOPF.sand, (a + b) / 2, by + 0.02, z0); });
-    for (let s = 0; s < 4; s++) { const sy = T3H * (4 - s) / 4, sz = z0 + 0.12 + s * 0.26; addBox(houseG, stW - 0.04, sy - 0.03, 0.24, TOPF.schiefer, stX, ty + (sy - 0.03) / 2, sz); addBox(houseG, stW + 0.06, 0.045, 0.3, TOPF.schiefer, stX, ty + sy - 0.015, sz, 0, 0, (s % 2 - 0.5) * 0.02); }
-    [-4.1, -1.9, 1.5, 3.9].forEach((tx, i) => addTuft(houseG, tx * kx, by - 0.05, z0 + 0.15, TOPF.waldgruen, 0.8 + (i % 2) * 0.3));
+    addBox(gelG, lw, by, t3, TOPF.sand, 0, by / 2, zN + t3 / 2);
+    [[-lw / 2, stX - stW / 2], [stX + stW / 2, lw / 2]].forEach(([a, b]) => { for (let r = 0; r < 3; r++) addStoneRow(gelG, a, b, z0, ty + r * T3H / 3, T3H / 3, 0.24 - r * 0.01); addBox(gelG, b - a, 0.045, 0.28, TOPF.sand, (a + b) / 2, by + 0.02, z0); });
+    for (let s = 0; s < 4; s++) { const sy = T3H * (4 - s) / 4, sz = z0 + 0.12 + s * 0.26; addBox(gelG, stW - 0.04, sy - 0.03, 0.24, TOPF.schiefer, stX, ty + (sy - 0.03) / 2, sz); addBox(gelG, stW + 0.06, 0.045, 0.3, TOPF.schiefer, stX, ty + sy - 0.015, sz, 0, 0, (s % 2 - 0.5) * 0.02); }
+    [-4.1, -1.9, 1.5, 3.9].forEach((tx, i) => addTuft(gelG, tx * kx, by - 0.05, z0 + 0.15, TOPF.waldgruen, 0.8 + (i % 2) * 0.3));
   }
-  // Überhängender Rosmarin & Kapern oben auf der Nordmauer
-  [-4.4, -3.5, -2.4, 1.8, 3.2, 4.3].forEach((tx, i) => {
-    tx *= kx; addTuft(houseG, tx, by + nwH + 0.06, bz + 0.15, i % 2 ? TOPF.waldgruen : TOPF.waldgruen, 1.1 + rr() * 0.35);
-  });
-
-  // 4. Offen gehaltene obere Terrasse außerhalb des Dorfs (kein Wohnhaus/Rustico — nur Pergola, Vasca & Schuppen):
-  // Zusätzliche überhängende Rosmarin- & Kapernpolster in der Mitte der Trockenmauer
-  [-1.25, -0.35, 0.55].forEach((tx, i) => {
-    addTuft(houseG, tx, by + nwH + 0.06, bz + 0.16, i % 2 ? TOPF.waldgruen : TOPF.waldgruen, 1.05 + rr() * 0.3);
-    if (i === 1) addTuft(houseG, tx + 0.12, by + nwH * 0.58, bz + 0.22, TOPF.papier, 0.3);
-  });
-
+  };
+  if (W.N === 'hang') hang(gelG, lw, by, zN - 0.18, ebene3); else ebene3();
+  if (h) {
   // 5. Eingebaute steinerne Vasca (Wasserbecken an der Nordmauer westlich der Treppe)
-  const vx = -2.95 * kx, vz = nwZ + 0.55, vw = 1.48, vd = 0.78, vh = 0.52;
-  addBox(houseG, vw, vh, vd, TOPF.sand, vx, ty + vh / 2, vz);
-  addBox(houseG, vw + 0.06, 0.06, vd + 0.06, TOPF.sand, vx, ty + vh + 0.02, vz);
-  const vascaW = addBox(houseG, vw - 0.18, 0.04, vd - 0.18, TOPF.schieferblau, vx, ty + vh + 0.032, vz);
+  if (h.becken) {
+  const vx = -2.95 * kx, vz = (z0 - 0.18) + 0.55, vw = 1.48, vd = 0.78, vh = 0.52;
+  addBox(gelG, vw, vh, vd, TOPF.sand, vx, ty + vh / 2, vz);
+  addBox(gelG, vw + 0.06, 0.06, vd + 0.06, TOPF.sand, vx, ty + vh + 0.02, vz);
+  const vascaW = addBox(gelG, vw - 0.18, 0.04, vd - 0.18, TOPF.schieferblau, vx, ty + vh + 0.032, vz);
   vascaW.material.roughness = 0.25; vascaW.userData.vasca = 1; // leer ist es ohne Wasserspiegel (63-wetter.js)
 
-  // 6. Terrakotta-Zitronentöpfe (conche) an Vasca, Treppe & Pergola
-  addPot(houseG, -1.75 * kx, ty, nwZ + 0.45, 0.98);
-  addPot(houseG, 0.72, ty, nwZ + 0.45, 0.92);
-  addPot(houseG, stX - stW / 2 - 0.26, ty, zEdge - 0.16, 0.85);
-  addPot(houseG, stX + stW / 2 + 0.26, ty, zEdge - 0.16, 0.85);
-
-  // 7. Tiefe Trockenmauer-Schürze an der Süd-Kliffkante (zeigt deutlich den steilen Küstenhang!)
-  const skH = 0.92;
-  for (let r = 0; r < 4; r++) {
-    addStoneRow(houseG, -lw / 2, lw / 2, z1 + 0.04, -skH + r * (skH / 4), skH / 4, 0.28);
   }
-  // Niedrige südliche Steinbrüstung (lässt freien Blick auf das Meer!)
-  addBox(houseG, lw + 0.06, 0.12, 0.26, TOPF.sand, 0, 0.06, z1 + 0.04);
-  [-4.2, -2.5, -0.6, 1.4, 3.3, 4.4].forEach((tx, i) => {
-    tx *= kx; addTuft(houseG, tx, 0.02, z1 + 0.16, i % 2 ? TOPF.waldgruen : TOPF.schiefer, 0.8 + rr() * 0.35);
+  // 6. Terrakotta-Zitronentöpfe (conche) an Vasca, Treppe & Pergola
+  if (h.toepfe) {
+  addPot(gelG, -1.75 * kx, ty, (z0 - 0.18) + 0.45, 0.98);
+  addPot(gelG, 0.72, ty, (z0 - 0.18) + 0.45, 0.92);
+  addPot(gelG, stX - stW / 2 - 0.26, ty, zEdge - 0.16, 0.85);
+  addPot(gelG, stX + stW / 2 + 0.26, ty, zEdge - 0.16, 0.85);
+  }
+  }
+  if (W.S === 'klippe') klippe(gelG, lw, z1 + 0.04);
+  // Alle anderen Seiten: dieselben Mauern in einer gedrehten Gruppe, Hang nach außen, Schürze nach außen
+  Object.keys(W).forEach((s) => {
+    const A = MAUERART[W[s]]; if (!A || (s === 'N' && W[s] === 'hang') || (s === 'S' && W[s] === 'klippe')) return; const quer = s === 'W' || s === 'O', l = quer ? ld : lw, G = new THREE.Group();
+    G.position.set(0, 0, -0.2); G.rotation.y = { S: 0, O: Math.PI / 2, N: Math.PI, W: -Math.PI / 2 }[s] + (A.aussen < 0 ? Math.PI : 0); gelG.add(G);
+    const r = (quer ? lw : ld) / 2; if (A.aussen < 0) hang(G, l, 0, -r - 0.18); else klippe(G, l, r + 0.04);
   });
-
 };
-const buildSuedBackdrop = () => {};
+// Glasdach über dem ganzen Garten (gelaende.innen): Rahmen und First über den Beeten, die Scheiben fast unsichtbar, damit der Blick frei bleibt
+const RAUMH = 3.4;
+const raumBau = () => {
+  const L = GARD.lawn, x = L.w / 2 + 0.06, z0 = -0.2 - L.d / 2 - 0.06, z1 = -0.2 + L.d / 2 + 0.06, F = RAUMH + L.d * 0.16, T = bauTeile(gelG), n = Math.max(2, Math.round(L.w / 2.4)), c = TOPF.papier;
+  T.kasten(2 * x + 0.16, 0.24, 0.16, TOPF.schiefer, 0, 0.12, z0); T.kasten(2 * x + 0.16, 0.24, 0.16, TOPF.schiefer, 0, 0.12, z1); [-x, x].forEach((a) => T.kasten(0.16, 0.24, z1 - z0, TOPF.schiefer, a, 0.12, -0.2));
+  for (let i = 0; i <= n; i++) { const a = -x + 2 * x * i / n; [z0, z1].forEach((z) => { T.stab([a, 0, z], [a, RAUMH, z], 0.03, c); T.stab([a, RAUMH, z], [a, F, -0.2], 0.026, c); }); }
+  [z0, z1].forEach((z) => T.stab([-x, RAUMH, z], [x, RAUMH, z], 0.035, c)); T.stab([-x, F, -0.2], [x, F, -0.2], 0.035, c); T.fertig();
+  const glas = () => new THREE.MeshBasicMaterial({ color: TOPF.papier, transparent: true, opacity: 0.07, depthWrite: false, side: THREE.DoubleSide }), sch = (w, h, px, py, pz, rx, ry) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), glas()); m.position.set(px, py, pz); m.rotation.set(rx, ry, 0); gelG.add(m); };
+  [z0, z1].forEach((z) => sch(2 * x, RAUMH, 0, RAUMH / 2, z, 0, 0)); [-x, x].forEach((a) => sch(z1 - z0, RAUMH, a, RAUMH / 2, -0.2, 0, Math.PI / 2));
+};
 buildHouse();
 
-// ---------- Bach mit Brücke (Japan, Etappe F5) und Schneedecke ----------
+// ---------- Bach mit Brücke (gelaende.bach, Etappe F5) und Schneedecke ----------
 // Lauf, Breite und Brückenplatz stehen in 29-gelaende.js (bachX, BACHB, wegZ). Reines Bild, das Wasser geht nicht in die Rechnung ein.
 const bachG = new THREE.Group(); scene.add(bachG); let bachK = ''; const BACHW = [];
 const bachBuild = () => {
-  const key = amHaus() ? gelKey() + GARD.lawn.d + st.roots : ''; if (key === bachK) return; bachK = key; teileWeg(bachG); BACHW.length = 0; if (!key || st.roots) return;
-  const L = LAWN, z0 = L.z - L.d / 2, z1 = L.z + L.d / 2, T = bauTeile(bachG), n = Math.ceil(L.d / 0.2), F = STYLE.topf, rnd = kroneRnd(73);
+  const key = GEL.bach ? gelKey() + GARD.lawn.d + st.roots : ''; if (key === bachK) return; bachK = key; teileWeg(bachG); BACHW.length = 0; if (!key || st.roots) return;
+  const L = LAWN, z0 = bachAb(), z1 = L.z + L.d / 2, T = bauTeile(bachG), n = Math.ceil((z1 - z0) / 0.2), F = STYLE.topf, rnd = kroneRnd(73);
   const band = (hb, y, c) => { const pos = [], idx = []; for (let i = 0; i <= n; i++) { const z = z0 + (z1 - z0) * i / n, x = bachX(z); pos.push(x - hb, y, z, x + hb, y, z); if (i) { const a = 2 * i - 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); } } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); const m = new THREE.Mesh(g, matFarbe(c)); m.userData.own = 1; bachG.add(m); };
   band(BACHB + 0.1, 0.005, F.holz); band(BACHB, 0.009, F.schieferblau); band(BACHB * 0.5, 0.012, F.schieferblau + '|1.12');
   for (let z = z0 + 0.1; z < z1; z += 0.24 + rnd() * 0.1) [-1, 1].forEach((s) => { if (Math.abs(z - wegZ()) < BRUECKE + 0.05) return; const r = 0.08 + rnd() * 0.07; T.geo(new THREE.DodecahedronGeometry(r, 0).scale(1.2, 0.7, 1), rnd() < 0.3 ? F.schiefer + '|0.85' : F.schiefer, bachX(z) + s * (BACHB + 0.06 + rnd() * 0.05), r * 0.25, z, 0, rnd() * 6, 0); });
@@ -11703,7 +11771,9 @@ const bachBuild = () => {
   T.fertig();
   const hell = matFarbe(F.schieferblau + '|1.75'); for (let i = 0; i < 40; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.014 + 0.008 * (i % 3), 0.09 + 0.05 * (i % 4)), hell); m.rotation.x = -Math.PI / 2; m.userData.own = 1; m.userData.u = rnd(); m.userData.s = (rnd() - 0.5) * 1.6 * BACHB; bachG.add(m); BACHW.push(m); }
 };
-const bachTick = (t) => { bachBuild(); if (!BACHW.length) return; const z0 = LAWN.z - LAWN.d / 2, eis = wxNow.cover > 0.6 && WX.tmax[dI(st.day)] < 0; BACHW.forEach((m) => { const u = REDUCE || eis ? m.userData.u : (m.userData.u + t / 26000) % 1, z = z0 + 0.3 + u * (LAWN.d - 0.6); m.position.set(bachX(z) + m.userData.s, 0.015, z); m.rotation.z = -Math.atan(0.16 * Math.cos(z * 1.05 + 0.6)); }); };
+// Oberes Ende des Bachs: am Nordrand oder am Fuß der Terrassenmauer, an der er entspringt
+const bachAb = () => (GEL.terrasse ? nordKante() + 0.12 : LAWN.z - LAWN.d / 2);
+const bachTick = (t) => { bachBuild(); if (!BACHW.length) return; const z0 = bachAb(), lang = LAWN.z + LAWN.d / 2 - z0, eis = wxNow.cover > 0.6 && WX.tmax[dI(st.day)] < 0; BACHW.forEach((m) => { const u = REDUCE || eis ? m.userData.u : (m.userData.u + t / 26000) % 1, z = z0 + 0.3 + u * (lang - 0.6); m.position.set(bachX(z) + m.userData.s, 0.015, z); m.rotation.z = -Math.atan(0.16 * Math.cos(z * 1.05 + 0.6)); }); };
 // Schneedecke (wxNow.cover, 63-wetter.js): liegt auf Rasen und Wegen, Beeten, Kompost und allen Dächern und wächst mit der Schneemenge
 const schneeG = new THREE.Group(); scene.add(schneeG); const schneeM = new THREE.MeshLambertMaterial({ color: STYLE.topf.schnee, transparent: true, opacity: 0, depthWrite: false }); let schneeK = '';
 const schneeTick = () => {
@@ -11760,7 +11830,7 @@ const animCritters = (t) => {
     hog.position.set(x, 0.01 + Math.abs(Math.sin(t * 0.012)) * 0.008 * (u < 0.85 ? 1 : 0), z);
     hog.material.rotation = 0; hog.scale.x = (Math.sin(aa) > 0 ? -1 : 1) * 0.34 * (st.lvl === 'garden' ? 1 : 0.8);
   }
-  const hasMauer = typeof REG !== 'undefined' && REG && REG.fauna && REG.fauna.mauer && REG.edge === 'trockenmauer';
+  const hasMauer = typeof REG !== 'undefined' && REG && REG.fauna && REG.fauna.mauer && edgeSeiten('trockenmauer').length > 0;
   const lizOn = !!(hasMauer && !st.roots && WX.tmax[dI(st.day)] >= 13 && WX.rain[dI(st.day)] < 2 && st.hour >= 9 && st.hour <= 18);
   lizard.visible = lizOn;
   if (lizOn) {
@@ -11803,10 +11873,10 @@ const updWeather = (d) => {
   const drought = cl01((e14 - r14 - 25) / 35), u = (a, b) => SS(a, b, dd);
   const S = SEAS(); tmpC.copy(LAWNC.win).lerp(LAWNC.spr, u(S.rasenGruenVon, S.rasenGruenBis)); if (dd > S.rasenSommerVon) tmpC.lerp(LAWNC.sum, u(S.rasenSommerVon, S.rasenSommerBis)); if (dd > S.rasenSommerVon && dd < S.rasenTrockenBis) tmpC.lerp(LAWNC.dry, drought * 0.85); if (dd > S.rasenHerbstVon) tmpC.lerp(LAWNC.aut, u(S.rasenHerbstVon, S.rasenHerbstBis)); if (dd > S.rasenWinterVon) tmpC.lerp(LAWNC.win, u(S.rasenWinterVon, S.rasenWinterBis));
   tmpC.lerp(WHITE, wxNow.cover * 0.9); lawnMats[0].color.copy(tmpC); lawnMats[1].color.copy(SIDEC).lerp(WHITE, wxNow.cover * 0.3);
-  const solo = st.roots; rainL.visible = !!wxNow.rain && !solo; snowP.visible = !!wxNow.snow && !solo;
+  const solo = st.roots; rainL.visible = !!wxNow.rain && !solo && !GEL.innen; snowP.visible = !!wxNow.snow && !solo && !GEL.innen; // unter Glas fällt nichts
   wxNow.n = Math.round(NDROP * Math.max(wxNow.rain, wxNow.snow * 0.8) + (wxNow.rain || wxNow.snow ? 60 : 0)); wxNow.n = Math.min(NDROP, wxNow.n);
   rainGeo.setDrawRange(0, wxNow.n * 2); snowGeo.setDrawRange(0, wxNow.n);
-  if (SIM && SIM.beck && houseG) houseG.traverse((m) => { if (m.userData.vasca) m.visible = SIM.beck[dd] > 15; });
+  if (SIM && SIM.beck) gelG.traverse((m) => { if (m.userData.vasca) m.visible = SIM.beck[dd] > 15; });
   sndUpd(); schneeTick();
   if (SIM && SIM.heap && GARD.heap2) { const r = SIM.heap.raw[dd], m = SIM.heap.mat[dd]; heapMound.visible = r > 10; heapMound.scale.set(1, Math.max(0.05, Math.min(0.55, r / 500)), 1); heapMound.material.color.set(STYLE.c('kompostRohNeu')); heapMound2.visible = m > 10; heapMound2.scale.set(1, Math.max(0.05, Math.min(0.55, m / 500)), 1); }
   else if (SIM && SIM.heap) { const r = SIM.heap.raw[dd], m = SIM.heap.mat[dd], v = r + m; heapMound.visible = v > 20; heapMound.scale.set(1, Math.max(0.05, Math.min(0.55, v / 900)), 1); heapMound.material.color.set(STYLE.c('kompostRohNeu')).lerp(tmpC.set(STYLE.c('kompostReif')), cl01(m / Math.max(1, v) * 1.6)); }
@@ -13932,7 +14002,7 @@ const updDog = (d) => {
   holes.forEach((e) => { const c = cells[e.k]; if (!c) return; const m = new THREE.Mesh(STG.disc, holeM); m.scale.set(0.09, 0.07, 1); m.rotation.x = -Math.PI / 2; m.position.set(c.x + 0.04, c.h + 0.006, c.z); m.userData.hole = e.k; dogG.add(m); });
   if (GARD.dogCorner) { const m = new THREE.Mesh(STG.disc, sandM); m.scale.set(0.42, 0.42, 1); m.rotation.x = -Math.PI / 2; m.position.set(GARD.dogCorner.x, 0.01, GARD.dogCorner.z); m.userData.corner = 1; dogG.add(m); }
 };
-const peeX = (e) => { const r = gRect(); return r.x0 + 0.6 + e.x * ((amHaus() ? bachMitte() - BACHZ : r.x1) - r.x0 - 1.2); };
+const peeX = (e) => { const r = gRect(); return r.x0 + 0.6 + e.x * ((GEL.bach ? bachMitte() - BACHZ : r.x1) - r.x0 - 1.2); };
 // gelbe Flecken: drei Wochen, außer es wurde am selben oder nächsten Tag nachgegossen (Eingriff „rinse“ am Rasen)
 const dogSpots = (d) => {
   if (!dogOn()) return []; const L = LAWN, rn = actsOf('rinse', 'lawn', st.year).map((e) => e.d);
@@ -14117,7 +14187,7 @@ const zaunNetzM = new THREE.MeshBasicMaterial({ map: (() => { const c = document
 const zaunG = new THREE.Group(); scene.add(zaunG); let zaunK = '';
 const zaunTick = () => {
   const key = GARD.zaun ? [LAWN.w, LAWN.d, st.roots, t3Tiefe()].join() : ''; if (key === zaunK) return; zaunK = key; zaunG.children.slice().forEach((m) => { zaunG.remove(m); m.geometry.dispose(); }); if (!key || st.roots) return;
-  const tr = ligTerrace(), x0 = LAWN.x - LAWN.w / 2 - 0.12, x1 = LAWN.x + LAWN.w / 2 + 0.12, z0 = LAWN.z - LAWN.d / 2, z1 = LAWN.z + LAWN.d / 2 + 0.12, Z = ZAUNART[REG.wild && REG.wild.k] || ZAUNART.cinghiale, H = Z.h, iso = lam(STYLE.topf.ocker), holz = lam(STYLE.topf.holz), draht = lam(STYLE.topf.schiefer);
+  const tr = terrasse(), x0 = LAWN.x - LAWN.w / 2 - 0.12, x1 = LAWN.x + LAWN.w / 2 + 0.12, z0 = LAWN.z - LAWN.d / 2, z1 = LAWN.z + LAWN.d / 2 + 0.12, Z = ZAUNART[REG.wild && REG.wild.k] || ZAUNART.cinghiale, H = Z.h, iso = lam(STYLE.topf.ocker), holz = lam(STYLE.topf.holz), draht = lam(STYLE.topf.schiefer);
   const strecke = (ax, az, bx, bz, y) => { const L = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.round(L / 1.6)), a = Math.atan2(bx - ax, bz - az);
     for (let i = 0; i <= n; i++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.034, H + 0.1, 6), holz); m.position.set(ax + (bx - ax) * i / n, y + H / 2 - 0.05, az + (bz - az) * i / n); m.castShadow = true; zaunG.add(m);
       if (Z.iso) Z.d.forEach((h) => { const q = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.035, 0.07), iso); q.position.set(m.position.x, y + h, m.position.z); zaunG.add(q); }); }
@@ -14709,7 +14779,7 @@ const hWeg = (G) => G.traverse((o) => { if (o.dispose) o.dispose(); if (o.geomet
 let hBildKey = '';
 const huelleBild = (d, solo) => {
   const B = GARD.build && GARD.build.k === 'huelle' && GARD.build.art !== 'auto' ? GARD.build : null, r = B ? buildNow() : null, L = [];
-  if (!solo) BEDS.forEach((b) => { const K = hAn(b, d); if (K) L.push([b, b.huelle.k, K.s[dI(d)], b.huelle.s, 3]); else if (B && B.bed === b.id) L.push([b, B.art, 0, B.s, Math.min(2, r ? r.step : 0)]); });
+  if (!solo) BEDS.forEach((b) => { const K = b.huelle && b.huelle.raum ? null : hAn(b, d); if (K) L.push([b, b.huelle.k, K.s[dI(d)], b.huelle.s, 3]); else if (B && B.bed === b.id) L.push([b, B.art, 0, B.s, Math.min(2, r ? r.step : 0)]); });
   const key = JSON.stringify([REGK, STYLE.topf.schnee, L.map(([b, ...q]) => [b.x, b.z, b.y0, b.w, b.d, b.hh, ...q])]); if (key === hBildKey) return; hBildKey = key;
   huelleG.children.slice().forEach((m) => { huelleG.remove(m); hWeg(m); });
   L.forEach(([b, k, s, tuer, stufe]) => {
@@ -16509,7 +16579,7 @@ const czBed = (c, d) => {
   { const u = ukBeet(b, d), w = hasAct('weed', b.id, fd); if (u > 0.12 || w) { if (ukTask(b, d)) need.add('weed'); acts += btn('weed', w ? 'Gejätet' : 'Jäten', UIC.kulturKurz, w, false, w ? '' : 'Bewuchs ' + pct(u)); } }
   if (ruteTask(b, fd)) { need.add('rute'); acts += btn('rute', 'Beeren schneiden', UIC.erde, false, false, 'alte Triebe raus'); }
   if (b.form) acts += btn('form', FORM[b.form.k].n, UIC.erde, false, false, 'ansehen');
-  if (b.huelle) { const K = hAn(b, fd), zu = hRegel(b, fd) === 'zu'; if (need.has('hauf') || need.has('hzu')) acts += btn('hluft', zu ? 'Lüften' : 'Zumachen', UIC.vlies, false, false, zu ? 'ist zu' : 'wird gelüftet').replace('czAct"', 'czAct need"'); else acts += btn('huelle', hKurz(b.huelle.k), UIC.dach, false, false, K ? (K.s[dd] ? 'offen, ' : 'zu, ') + hGrad(K.tx[dd]) : ''); }
+  if (b.huelle && !b.huelle.raum) { const K = hAn(b, fd), zu = hRegel(b, fd) === 'zu'; if (need.has('hauf') || need.has('hzu')) acts += btn('hluft', zu ? 'Lüften' : 'Zumachen', UIC.vlies, false, false, zu ? 'ist zu' : 'wird gelüftet').replace('czAct"', 'czAct need"'); else acts += btn('huelle', hKurz(b.huelle.k), UIC.dach, false, false, K ? (K.s[dd] ? 'offen, ' : 'zu, ') + hGrad(K.tx[dd]) : ''); }
   if (stormAhead(b, d) || tieOnAt(b, d)) acts += btn('tie', tieOnAt(b, d) ? 'Angebunden' : 'Anbinden', UIC.vlies, tieOnAt(b, d));
   if (frostAhead(b, d) || fleeceOnAt(b, d)) acts += btn('fleece', fleeceOnAt(b, d) ? 'Vlies liegt' : 'Vlies auflegen', UIC.vlies, fleeceOnAt(b, d));
   if (sick) acts += btn('leaf', 'Blätter abzupfen', UIC.erde);
@@ -16907,11 +16977,11 @@ const resizeBed = (id, nx, nz) => {
   s.nx = nx; s.nz = nz; s.cells = cellsN; clampBed(s);
 };
 const clampBed = (s) => { const w = s.nx * CELL, d = s.nz * CELL, L = GARD.lawn, r = gRect(); s.x = Math.max(r.x0 + w / 2 + 0.12, Math.min(r.x1 - w / 2 - 0.12, s.x)); s.z = Math.max(-0.2 - L.d / 2 + d / 2 + 0.12, Math.min(-0.2 + L.d / 2 - d / 2 - 0.12, s.z)); vonMauer(s, w / 2, d / 2); };
-const clampPt = (o, m) => { const r = gRect(), tr = ligTerrace(); o.x = Math.max(r.x0 + m, Math.min(r.x1 - m, o.x)); o.z = Math.max(tr ? tr.zEdge + 0.15 + m : r.z0 + m, Math.min(r.z1 - m, o.z)); if (tr && !nurUnten(o.x, o.z, m)) o.z = tr.zEdge + 0.95 + m; if (jpHof()) vonMauer(o, m, m); };
-const clampShed = (o) => { if (jpHof()) { schuppenAnsHaus(); return; } const L = GARD.lawn, tr = ligTerrace(), S = shedDim(); o.x = Math.max(-L.w / 2 + S.w / 2 + 0.2, Math.min(L.w / 2 - S.w / 2 - 1.05, o.x)); o.z = Math.max((tr ? tr.zEdge : -0.2 - L.d / 2) + S.d / 2 + 0.2, Math.min(-0.2 + L.d / 2 - S.d / 2 - 0.5, o.z)); };
+const clampPt = (o, m) => { const r = gRect(), tr = terrasse(); o.x = Math.max(r.x0 + m, Math.min(r.x1 - m, o.x)); o.z = Math.max(tr ? tr.zEdge + 0.15 + m : r.z0 + m, Math.min(r.z1 - m, o.z)); if (tr && !nurUnten(o.x, o.z, m)) o.z = tr.zEdge + 0.95 + m; vonBach(o, m); };
+const clampShed = (o) => { if (amHaus()) { schuppenAnsHaus(); return; } const L = GARD.lawn, tr = terrasse(), S = shedDim(); o.x = Math.max(-L.w / 2 + S.w / 2 + 0.2, Math.min(L.w / 2 - S.w / 2 - 1.05, o.x)); o.z = Math.max((tr ? tr.zEdge : -0.2 - L.d / 2) + S.d / 2 + 0.2, Math.min(-0.2 + L.d / 2 - S.d / 2 - 0.5, o.z)); };
 const gchange = (f) => { pushUndo(); f(); applyGarden(false); goal('bauen'); };
 ACT.gedit = () => { st.gedit = !st.gedit; st.gsel = null; st.tsel = null; if (st.gedit) { if (st.lvl !== 'garden') goGarden(); animTo({ el: Math.max(st.el, 50) }, 500); } refresh(true); };
-ACT.lawn = (el) => gchange(() => { const k = el.dataset.id, alt = GARD.lawn[k]; GARD.lawn[k] = Math.max(jpHof() ? 11 : ligTerrace() ? 8 : 6, Math.min(GARD.land[k], alt + 0.5 * +el.dataset.dl)); packGarden(); landRuecken(k === 'w' ? GARD.lawn.w - alt : 0, k === 'd' ? GARD.lawn.d - alt : 0); GARD.beds.forEach(clampBed); GARD.trees.forEach((t) => clampPt(t, 0.6)); clampShed(GARD.shed); clampPt(GARD.heap, 0.5); if (GARD.heap2) clampPt(GARD.heap2, 0.5); LAWN.w = GARD.lawn.w; LAWN.d = GARD.lawn.d; });
+ACT.lawn = (el) => gchange(() => { const k = el.dataset.id, alt = GARD.lawn[k]; GARD.lawn[k] = Math.max(LANDMIN, Math.min(GARD.land[k], alt + 0.5 * +el.dataset.dl)); packGarden(); landRuecken(k === 'w' ? GARD.lawn.w - alt : 0, k === 'd' ? GARD.lawn.d - alt : 0); GARD.beds.forEach(clampBed); GARD.trees.forEach((t) => clampPt(t, 0.6)); clampShed(GARD.shed); clampPt(GARD.heap, 0.5); if (GARD.heap2) clampPt(GARD.heap2, 0.5); LAWN.w = GARD.lawn.w; LAWN.d = GARD.lawn.d; });
 const REALSPEED = 0.0000115741; // ein Tag je Tag
 ACT.realCal = () => {
   st.realCal = !st.realCal; setCalendar(st.realCal);
@@ -16983,7 +17053,7 @@ const bedBlocked = (s, self) => {
   const m = hRand(self || s), w = s.nx * CELL / 2 + m, d = s.nz * CELL / 2 + m; // mit Folientunnel oder Gewächshaus darüber braucht es ringsum Platz
   if (GARD.beds.some((o) => o !== self && o.id !== s.id && Math.abs(o.x - s.x) < w + (o.nx || 4) * CELL / 2 + 0.15 + hRand(o) && Math.abs(o.z - s.z) < d + (o.nz || 3) * CELL / 2 + 0.15 + hRand(o))) return true;
   if (GARD.trees.concat(waldListe()).some((t) => Math.abs(t.x - s.x) < w + 0.3 && Math.abs(t.z - s.z) < d + 0.3)) return true;
-  if (!jpHof() && Math.abs(GARD.shed.x - s.x) < w + shedDim().w / 2 + 0.25 && Math.abs(GARD.shed.z - s.z) < d + shedDim().d / 2 + 0.25) return true;
+  if (!amHaus() && Math.abs(GARD.shed.x - s.x) < w + shedDim().w / 2 + 0.25 && Math.abs(GARD.shed.z - s.z) < d + shedDim().d / 2 + 0.25) return true;
   if (!gelBeet(s.x, s.z, w, d) || (m > 0.1 && [[-1, -1], [1, -1], [-1, 1], [1, 1]].some(([a, b]) => !inLawn(s.x + a * w, s.z + b * d, 0)))) return true;
   return false;
 };
@@ -17208,7 +17278,7 @@ const updGriffe = () => {
 const pzFuer = (w) => {
   packGarden(); // frische Gärten beschreiben ihre Beete noch als Zeilen: erst danach stimmen nx und nz
   const fest = (o, cl) => { const x = o.x, z = o.z; cl(o); return Math.abs(o.x - x) < 1e-6 && Math.abs(o.z - z) < 1e-6; };
-  if (w === 'shed') return jpHof() ? null : { frei: shedSpotAt, rect: (p) => { const f = shedFoot(p.x, p.z); return [f.x0, f.x1, f.z0, f.z1]; } };
+  if (w === 'shed') return amHaus() ? null : { frei: shedSpotAt, rect: (p) => { const f = shedFoot(p.x, p.z); return [f.x0, f.x1, f.z0, f.z1]; } };
   if (typeof w === 'string') return { frei: (x, z) => (fest({ x, z }, (o) => clampPt(o, 0.5)) && !onPath(x, z) && !nearShed(x, z, 0.5) && !GARD.beds.some((b) => Math.abs(b.x - x) < (b.nx || 4) * CELL / 2 + 0.55 && Math.abs(b.z - z) < (b.nz || 3) * CELL / 2 + 0.55) && !GARD.trees.some((t) => Math.hypot(t.x - x, t.z - z) < 0.7) && !['heap', 'heap2'].some((k) => k !== w && GARD[k] && Math.hypot(GARD[k].x - x, GARD[k].z - z) < 1) && !extraBlocked(x, z, 0.5) ? { x, z } : null), rect: pzMitte(0.5) };
   if (w.tree) { const t = w.tree; return { frei: (x, z) => (fest({ x, z }, (o) => clampPt(o, 0.5)) && !GARD.beds.some((b) => Math.abs(b.x - x) < (b.nx || 4) * CELL / 2 + 0.3 && Math.abs(b.z - z) < (b.nz || 3) * CELL / 2 + 0.3) && !hSperrt(x, z, 0.2) && !GARD.trees.some((o) => o !== t && Math.hypot(o.x - x, o.z - z) < 0.7) ? { x, z } : null), rect: pzMitte(0.3) }; }
   const s = w.spec; return { frei: (x, z) => { const o = { id: s.id, x, z, nx: w.nx, nz: w.nz }; return fest(o, clampBed) && !bedBlocked(o, s) ? { x, z } : null; }, rect: pzMitte(w.nx * CELL / 2, w.nz * CELL / 2) };
@@ -17801,7 +17871,7 @@ const updScare = () => {
 // was im Schutzkreis liegt: Beete mit Erdbeeren, Kirschbäume
 const scareCovers = (x, z) => BEDS.filter((b) => b.cells.some((c) => c.plan.some((p) => BIRDL[p.k])) && b.cells.some((c) => Math.hypot(c.x - x, c.z - z) <= SCARER)).map((b) => beetQ(b.id))
   .concat(GARD.trees.filter((t) => BIRDTREE[t.art] && Math.hypot(t.x - x, t.z - z) <= SCARER).map((t) => OBST[t.art].baum));
-const scareSpotAt = (x, z) => { buildGrid(); const q = gIdx(x, z); if (q < 0 || !GRID.free[q] || !inLawn(x, z, 0.3) || hSperrt(x, z, 0.25)) return null; if (nearShed(x, z, 0.4) || (amHaus() && !nurUnten(x, z, 0.1)) || GARD.trees.some((t) => Math.hypot(x - t.x, z - t.z) < 0.6)) return null; return { x: Math.round(x * 20) / 20, z: Math.round(z * 20) / 20 }; };
+const scareSpotAt = (x, z) => { buildGrid(); const q = gIdx(x, z); if (q < 0 || !GRID.free[q] || !inLawn(x, z, 0.3) || hSperrt(x, z, 0.25)) return null; if (nearShed(x, z, 0.4) || (BREIT && !nurUnten(x, z, 0.1)) || GARD.trees.some((t) => Math.hypot(x - t.x, z - t.z) < 0.6)) return null; return { x: Math.round(x * 20) / 20, z: Math.round(z * 20) / 20 }; };
 const scarePlaceStart = () => { if (st.lvl !== 'garden') goGarden(); treePlace = { scare: true, pick: null }; holdTime(); tpBuild(); tpBar(); };
 const scareGo = (p) => { delete GARD.made; CMD.scare(p.x, p.z); toast((st.year === GARD.scare.y && GARD.scare.d === today() ? 'Die Vogelscheuche steht. ' : '') + 'Im Kreis von 3 m halten sich ' + rolePls('beere', 2) + ' erst einmal fern. Nach ein paar Wochen gewöhnen sie sich daran: dann versetzen.'); if (isCozy()) figDo({ x: p.x, z: p.z + 0.4 }, 'kneel', sayV('scare'), heart); };
 // Menü am Objekt (85b-objekte.js)
@@ -18197,7 +18267,7 @@ OBJX.push({
 // Die Größe muss zum Platz passen (Beete, Bäume, Teich, Weg daneben).
 const BKC = STYLE.g('bauten'); // Farben der Vorschau im Stil-Paket (00d-stil-bauten.js)
 const shedFits = (size) => {
-  if (amHaus()) return ENGAWA[size].w <= GARD.lawn.d - 1.6;
+  if (amHaus()) return ENGAWA[size].w <= GARD.lawn.d - oberes() - 1.6;
   const S = SHEDSIZE[size], x0 = GARD.shed.x - S.w / 2 - 0.15, x1 = GARD.shed.x + S.w / 2 + tankRaum(), z0 = GARD.shed.z - S.d / 2 - 0.15, z1 = GARD.shed.z + S.d / 2 + 0.15;
   const hit = (cx, cz, hw, hd) => cx + hw > x0 && cx - hw < x1 && cz + hd > z0 && cz - hd < z1;
   if (BEDS.some((b) => hit(b.x, b.z, b.w / 2 + 0.04, b.d / 2 + 0.04))) return false;
@@ -18394,8 +18464,8 @@ const ankerListe = () => {
     if (k === 'dach') ['kl', 'kr', 'hl', 'hr'].forEach((q) => add(k, q, SHN().dach, shedPt(q), max));
     if (k === 'baum') GARD.trees.forEach((t) => add(k, t.id, OBST[t.art].baum || OBST[t.art].n, V(t.x, Math.max(1.2, ulOf(t.art, t.ul).stem + 0.2), t.z), max));
     if (k === 'pergola' && REG.pergola) { const g = REG.pergola, z = -0.2 - L.d / 2 + g.zN; [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b], i) => add(k, i, 'Pergola', V(g.x + a * (g.w / 2 - 0.06), (g.y || 0) + g.h, z + b * (g.d / 2 - 0.06)), max)); }
-    if (k === 'mauer' && REG.house && REG.house.terraceY) [-0.4, -0.2, 0, 0.2].forEach((f, i) => add(k, i, 'Mauer', V(f * L.w, REG.house.terraceY + 1.22, -0.2 - L.d / 2 + 0.08), max));
-    if (k === 'pfosten') [[-1, 1], [0, 1], [1, 1], [1, 0], [-1, 0], [0, -1]].slice(0, REG.house ? 5 : 6).forEach(([a, b], i) => {
+    if (k === 'mauer' && (GEL.mauer || {}).N === 'hang') [-0.4, -0.2, 0, 0.2].forEach((f, i) => add(k, i, 'Mauer', V(f * L.w, (GEL.terrasse ? GEL.terrasse.y : 0) + 1.22, -0.2 - L.d / 2 + 0.08), max));
+    if (k === 'pfosten') [[-1, 1], [0, 1], [1, 1], [1, 0], [-1, 0]].forEach(([a, b], i) => {
       const x = a * (L.w / 2 - 0.45), z = -0.2 + b * (L.d / 2 - 0.45), nah = (o, r) => Math.hypot(o.x - x, o.z - z) < r;
       if (nearShed(x, z, 0.3) || BEDS.some((q) => Math.abs(q.x - x) < q.w / 2 + 0.2 && Math.abs(q.z - z) < q.d / 2 + 0.2) || GARD.trees.some((t) => nah(t, 0.7)) || extraBlocked(x, z, 0.2)) return;
       const y = terraceY(x, z); add(k, i, 'Pfosten', V(x, y + PFOSTENH, z), max);
@@ -19218,7 +19288,8 @@ const dekoSpotAt = (x, z, k) => {
   buildGrid();
   const q = gIdx(x, z);
   if (q < 0 || !GRID.free[q] || !inLawn(x, z, 0.35) || hSperrt(x, z, def.r)) return null;
-  if (amHaus() ? imBach(x, z, def.r + 0.1) || aufBruecke(x, z) || veranda().stufen.some((s) => Math.abs(z - s) < def.r + 0.3 && Math.abs(x - veranda().x1) < 0.9) : nearShed(x, z, def.r + 0.1)) return null;
+  if (imBach(x, z, def.r + 0.1) || aufBruecke(x, z)) return null;
+  if (amHaus() ? veranda().stufen.some((s) => Math.abs(z - s) < def.r + 0.3 && Math.abs(x - veranda().x1) < 0.9) : nearShed(x, z, def.r + 0.1)) return null;
   if (GARD.trees.some((t) => Math.hypot(x - t.x, z - t.z) < 0.55)) return null;
   if (dekoList().some((o) => Math.hypot(x - o.x, z - o.z) < Math.max(0.55, def.r + (DEKO_KAT[o.k] ? DEKO_KAT[o.k].r : 0.3) - 0.1))) return null;
   return { x: Math.round(x * 20) / 20, z: Math.round(z * 20) / 20 };
@@ -19655,36 +19726,39 @@ const landDialog = () => {
 ACT.land = () => landDialog();
 OBJRUN.land = () => landDialog();
 // ---- Bild des Streifens: Dickicht, Stümpfe, rohe Erde, bereites Land. Zu sehen, sobald der erste Abschnitt begonnen hat, bis das Land dazugehört ----
+// Bewuchs des wilden Streifens (REG.erweiterung.bild): halm = Gras statt Büschen, tupf = Beeren oder Blüten darin
+const LANDBILD = kat('LANDBILD', { brombeeren: { tupf: TOPF.tinte }, macchia: { tupf: TOPF.ocker }, bambusgras: { halm: 1 } });
 const landG = new THREE.Group(); scene.add(landG); let landK = '';
 const landTick = () => {
   const E = landDef(), n = landStand(), da = E && !landFertig() && !st.roots && (n > 0 || (GARD.build && GARD.build.k === 'land')), key = da ? [n, GARD.lawn.w, GARD.lawn.d, REGK].join('|') : '';
   if (key === landK) return; landK = key; teileWeg(landG); if (!da) return;
-  const L = GARD.lawn, o = E.seite === 'O', F = STYLE.topf, T = bauTeile(landG); let q = 97; const r = () => { q = (q * 16807) % 2147483647; return q / 2147483647; };
-  const spalt = o ? 0.12 : 0.42, w = o ? E.m : L.w, d = o ? L.d - 0.3 : E.m, cx = o ? L.w / 2 + spalt + w / 2 : 0, cz = o ? -0.2 : -0.2 - L.d / 2 - spalt - d / 2, y = o ? 0 : REG.house.terraceY + 1.25;
+  const L = GARD.lawn, o = E.seite === 'O' || E.seite === 'W', vz = E.seite === 'W' || E.seite === 'N' ? -1 : 1, hang = E.seite === 'N' && (GEL.mauer || {}).N === 'hang', B = LANDBILD[E.bild] || {}, F = STYLE.topf, T = bauTeile(landG); let q = 97; const r = () => { q = (q * 16807) % 2147483647; return q / 2147483647; };
+  const spalt = hang ? 0.42 : 0.12, w = o ? E.m : L.w, d = o ? L.d - 0.3 : E.m, cx = o ? vz * (L.w / 2 + spalt + w / 2) : 0, cz = o ? -0.2 : -0.2 + vz * (L.d / 2 + spalt + d / 2), y = E.seite === 'N' ? (GEL.terrasse ? GEL.terrasse.y : 0) + (hang ? 1.25 : 0) : 0; // hinter der Hangmauer liegt das Land oben
   T.kasten(w, y + 0.14, d, n < 2 ? F.oliv : F.lehm, cx, (y - 0.14) / 2 - 0.004, cz);
   const wo = () => [cx + (r() - 0.5) * (w - 0.7), cz + (r() - 0.5) * (d - 0.7)], viel = Math.round(w * d / 48 * 70);
   if (n === 0) for (let i = 0; i < viel; i++) { const [x, z] = wo(), h = 0.3 + r() * 0.45, c = [F.waldgruen, F.blattgruen, F.oliv][i % 3];
-    if (E.bild === 'bambusgras') for (let k = 0; k < 3; k++) T.geo(new THREE.ConeGeometry(0.05, h * 1.5, 4), c, x + (r() - 0.5) * 0.3, y + h * 0.7, z + (r() - 0.5) * 0.3, (r() - 0.5) * 0.4, r() * 3, (r() - 0.5) * 0.4);
-    else { const g = new THREE.IcosahedronGeometry(h * 0.62, 0); g.scale(1.25, 0.8, 1); T.geo(g, c, x, y + h * 0.4, z, r(), r() * 3, 0); if (i % 4 === 0) T.geo(new THREE.IcosahedronGeometry(0.06, 0), E.bild === 'brombeeren' ? F.tinte : F.ocker, x + 0.12, y + h * 0.85, z + 0.12, 0, 0, 0); } }
+    if (B.halm) for (let k = 0; k < 3; k++) T.geo(new THREE.ConeGeometry(0.05, h * 1.5, 4), c, x + (r() - 0.5) * 0.3, y + h * 0.7, z + (r() - 0.5) * 0.3, (r() - 0.5) * 0.4, r() * 3, (r() - 0.5) * 0.4);
+    else { const g = new THREE.IcosahedronGeometry(h * 0.62, 0); g.scale(1.25, 0.8, 1); T.geo(g, c, x, y + h * 0.4, z, r(), r() * 3, 0); if (i % 4 === 0) T.geo(new THREE.IcosahedronGeometry(0.06, 0), B.tupf || F.ocker, x + 0.12, y + h * 0.85, z + 0.12, 0, 0, 0); } }
   if (n === 1) for (let i = 0; i < viel * 0.6; i++) { const [x, z] = wo(), h = 0.06 + r() * 0.12; T.geo(new THREE.CylinderGeometry(0.03, 0.06, h, 6), i % 3 ? F.holz : F.schiefer, x, y + h / 2, z, (r() - 0.5) * 0.3, 0, (r() - 0.5) * 0.3); }
-  if (n <= 2 && n > 0) for (let i = 0; i < 3; i++) { const [x, z] = wo(); for (let k = 0; k < 9; k++) T.geo(new THREE.DodecahedronGeometry(0.1 + r() * 0.09, 0), o ? (n === 1 ? F.waldgruen : F.holz) : F.sand, x + (r() - 0.5) * 0.7, y + 0.08 + (k > 5 ? 0.16 : 0), z + (r() - 0.5) * 0.6, r(), r(), r()); } // Haufen: Schnittgut, Wurzeln, Steine
+  if (n <= 2 && n > 0) for (let i = 0; i < 3; i++) { const [x, z] = wo(); for (let k = 0; k < 9; k++) T.geo(new THREE.DodecahedronGeometry(0.1 + r() * 0.09, 0), !hang ? (n === 1 ? F.waldgruen : F.holz) : F.sand, x + (r() - 0.5) * 0.7, y + 0.08 + (k > 5 ? 0.16 : 0), z + (r() - 0.5) * 0.6, r(), r(), r()); } // Haufen: Schnittgut, Wurzeln, Steine
   if (n === 2) for (let i = 0; i < viel * 0.4; i++) { const [x, z] = wo(), g = new THREE.IcosahedronGeometry(0.1 + r() * 0.12, 0); g.scale(1.4, 0.35, 1); T.geo(g, F.lehm + (i % 2 ? '|0.82' : '|1.12'), x, y + 0.01, z, 0, r() * 3, 0); } // aufgegrabene Schollen
   if (n === 3) {
     for (let v = -d / 2 + 0.3; v < d / 2; v += 0.32) T.kasten(w - 0.5, 0.05, 0.12, (F.lehm || F.holz) + '|0.82', cx, y + 0.012, cz + v); // geharkte Reihen
-    if (!o) for (let k = 0; k < 4; k++) for (let x = -w / 2; x < w / 2; x += 0.5) T.kasten(0.47, 0.26, 0.34, k % 2 ? F.sand : F.papier, x + 0.25, y + 0.13 + k * 0.27, cz - d / 2 + 0.2); // neue Trockenmauer am Hang
+    if (hang) for (let k = 0; k < 4; k++) for (let x = -w / 2; x < w / 2; x += 0.5) T.kasten(0.47, 0.26, 0.34, k % 2 ? F.sand : F.papier, x + 0.25, y + 0.13 + k * 0.27, cz - d / 2 + 0.2); // neue Trockenmauer am Hang
   }
   T.fertig();
 };
 // ---------- Neu anfangen: Startgarten würfeln und als Plan ansehen (Etappe F6, Modell in 29c-wuerfeln.js) ----------
 let WURF = null;
 const wurfPlan = (g) => {
-  const W = g.lawn.w, D = g.lawn.d, k = 30, F = STYLE.topf, X = (x) => (x + W / 2) * k, Z = (z) => (z + 0.2 + D / 2) * k, h = jpHof(), lig = REG.house && REG.house.kind === 'lig' ? REG.house : null, K = SHEDSIZE[(g.shed.kit || {}).size] || SHEDSIZE.mittel;
+  const W = g.lawn.w, D = g.lawn.d, k = 30, F = STYLE.topf, X = (x) => (x + W / 2) * k, Z = (z) => (z + 0.2 + D / 2) * k, v = GEL.veranda, T = GEL.terrasse, K = SHEDSIZE[(g.shed.kit || {}).size] || SHEDSIZE.mittel;
   const kasten = (x, z, w, d, c, t) => '<rect x="' + X(x - w / 2) + '" y="' + Z(z - d / 2) + '" width="' + w * k + '" height="' + d * k + '" rx="4" fill="' + c + '"/>' + (t ? '<text x="' + X(x) + '" y="' + (Z(z) + 6) + '" text-anchor="middle" font-size="17" fill="' + F.papier + '">' + t + '</text>' : '');
   let s = '<svg viewBox="0 0 ' + W * k + ' ' + D * k + '" style="width:100%;border-radius:12px;display:block" role="img" aria-label="Plan des neuen Gartens von oben"><rect width="100%" height="100%" fill="' + (regCan('lawn') ? F.blattgruen : F.lehm) + '"/>';
-  if (lig) s += '<rect width="100%" height="' + lig.terraceD * k + '" fill="' + F.sand + '"/><rect y="' + (lig.terraceD * k - 4) + '" width="100%" height="8" fill="' + F.schiefer + '"/>';
-  if (h) s += kasten(-W / 2 + h.porchD / 2, -0.2, h.porchD, 6, F.holz, 'Haus') + '<rect x="' + X(W / 2 - OST0 - 0.34) + '" width="' + 0.68 * k + '" height="100%" fill="' + F.schieferblau + '"/>';
+  if (T) s += '<rect width="100%" height="' + T.d * k + '" fill="' + F.sand + '"/><rect y="' + (T.d * k - 4) + '" width="100%" height="8" fill="' + F.schiefer + '"/>';
+  if (v) s += kasten(-W / 2 + v.d / 2, Math.max(-0.2, -0.2 - D / 2 + (T ? T.d : 0) + 4.35), v.d, 6, F.holz, 'Haus');
+  if (GEL.bach) s += '<rect x="' + X(W / 2 - OST0 - 0.34) + (T ? '" y="' + T.d * k : '') + '" width="' + 0.68 * k + '" height="100%" fill="' + F.schieferblau + '"/>';
   g.paths.forEach((p) => { s += kasten(p[0], p[1], p[2], p[3], F.papier); });
-  if (!h) s += kasten(g.shed.x, g.shed.z, K.w, K.d, F.terrakotta, 'Schuppen');
+  if (!v) s += kasten(g.shed.x, g.shed.z, K.w, K.d, F.terrakotta, 'Schuppen');
   g.beds.forEach((b) => { s += kasten(b.x, b.z, b.rows[0].length * CELL, b.rows.length * CELL, F.dunkelholz || F.holz, b.id); }); s += kasten(g.heap.x, g.heap.z, 0.9, 0.9, F.holz, 'K');
   g.trees.forEach((t) => { s += '<circle cx="' + X(t.x) + '" cy="' + Z(t.z) + '" r="' + k + '" fill="' + F.waldgruen + '" opacity=".9"/>'; });
   return s + '</svg><div class="note">' + m1(W) + ' × ' + m1(D) + ' m, ' + g.beds.length + ' Beete, ' + g.trees.length + (g.trees.length === 1 ? ' Baum' : ' Bäume') + '. K ist der Kompost, Norden ist oben.</div>';
@@ -20171,7 +20245,7 @@ const hInfo = (b) => {
   modal('<div class="kicker">' + beetN(b) + '</div><h2 id="dlgT">' + esc(hName(h.k)) + '</h2><div class="note">' + esc(hLage(b, d)) + '</div>'
     + (h.auto ? '<div class="act"><p><b>Automatischer Fensteröffner</b><br>Gelüftet wird von selbst.</p></div>' : '<div class="act"><p><b>' + (hRegel(b, d) === 'zu' ? 'Bleibt zu' : 'Wird gelüftet') + '</b><br>' + (hRegel(b, d) === 'zu' ? 'Gut an kühlen Tagen. Ab etwa 30 °C drinnen fallen Blüten ab.' : 'Am Tag offen, in kühlen Nächten zu.') + '</p><button class="btn" data-hx="luft">' + (hRegel(b, d) === 'zu' ? 'Lüften' : 'Zumachen') + '</button></div>'
       + '<div class="act"><p><b>' + HAUTO.n + '</b><br>' + HAUTO.t + '</p><button class="btn ghost" data-hx="auto"' + (GARD.build ? ' disabled' : '') + '>Anbauen</button></div>')
-    + '<div class="note">Säen und pflanzen geht hier etwa ' + Math.round(H.frueh / 7) + ' Wochen früher' + (w.length ? ': ' + w.map((k) => nmK(k) + ' ab ' + fmt(winIn(k, b)[0])).join(', ') : '') + '. Regen, Vögel und Katzen bleiben draußen.</div><div class="btnrow"><button class="btn weg" data-hx="weg">Abbauen</button></div>',
+    + '<div class="note">Säen und pflanzen geht hier etwa ' + Math.round(H.frueh / 7) + ' Wochen früher' + (w.length ? ': ' + w.map((k) => nmK(k) + ' ab ' + fmt(winIn(k, b)[0])).join(', ') : '') + '. Regen, Vögel und Katzen bleiben draußen.</div>' + (h.raum ? '' : '<div class="btnrow"><button class="btn weg" data-hx="weg">Abbauen</button></div>'),
   (el) => el.querySelectorAll('[data-hx]').forEach((q) => { q.onclick = () => { zu(); const x = q.dataset.hx, n = BEDS[b.n]; if (x === 'luft') hLuftZeigen(n); else if (x === 'auto') { if (CMD.huelleBau(n.n, 'auto')) toast('Der Fensteröffner kommt morgen dran.'); } else { pushUndo(); CMD.huelle(n.n, null); undoToast(hName(h.k) + ' abgebaut'); } renderPanel(); }; }));
 };
 const hLuftZeigen = (b) => { const t = hLuft(b); figDo(bedSpot(b), 'kneel', LINE[t], heart, t); };
@@ -20247,7 +20321,7 @@ const formBauName = (B) => FORM[B.art].n + (BEDS.find((b) => b.id === B.bed) ? '
 const formBauOrt = (B) => { const b = BEDS.find((q) => q.id === B.bed); return b ? { x: b.x, z: b.z + b.d / 2 + 0.4 } : shedSpot(); };
 const formBauFertig = (B) => {
   const b = BEDS.find((q) => q.id === B.bed); if (!b) return; packGarden();
-  if (b.huelle || !formPasst(b.nx, b.nz, B.art)) { toast(FORM[B.art].n + ' passt nicht mehr auf ' + beetQ(b) + '.'); return; }
+  if ((b.huelle && !b.huelle.raum) || !formPasst(b.nx, b.nz, B.art)) { toast(FORM[B.art].n + ' passt nicht mehr auf ' + beetQ(b) + '.'); return; }
   CMD.form(b.id, { k: B.art, y: st.year, d: today() }); toast(FORM[B.art].n + ' ist fertig. ' + ({ huegel: 'In den ersten zwei Jahren gedeihen darauf Starkzehrer wie Kürbis, Tomaten und Kohl.', spirale: 'Oben mögen es Thymian und Rosmarin, unten Minze und Schnittlauch.', keyhole: 'Küchenabfälle kommen jetzt auch in den Korb.' })[B.art], null, null, 8000); if (isCozy()) say(sayV('build_done'), 3200);
 };
 // Form setzen oder wegnehmen (null); ein Beet mit Form ist immer ein Bodenbeet
@@ -20260,7 +20334,7 @@ CMD.formBau = (k, id, x, z) => {
 };
 const bedLeer = (b, d) => !b.cells.some((c) => c.plan.some((p) => endOf(p) > d));
 // Warum die Form auf diesem Beet nicht geht, sonst leer
-const formNein = (b, k) => (b.form ? 'Das Beet hat schon eine Form.' : b.huelle ? 'Über dem Beet steht ' + hName(b.huelle.k) + '.' : !formPasst(b.nx, b.nz, k) ? 'Braucht ' + (k === 'huegel' ? 'mindestens 1,5 × 0,9 m und höchstens 1,8 m Breite' : k === 'spirale' ? '1,2 bis 1,8 m in Breite und Tiefe' : '1,2 bis 2,4 m und eine gerade Zahl von Feldern') + '.' : !bedLeer(b, today()) ? 'Erst muss das Beet leer sein.' : '');
+const formNein = (b, k) => (b.form ? 'Das Beet hat schon eine Form.' : b.huelle && !b.huelle.raum ? 'Über dem Beet steht ' + hName(b.huelle.k) + '.' : !formPasst(b.nx, b.nz, k) ? 'Braucht ' + (k === 'huegel' ? 'mindestens 1,5 × 0,9 m und höchstens 1,8 m Breite' : k === 'spirale' ? '1,2 bis 1,8 m in Breite und Tiefe' : '1,2 bis 2,4 m und eine gerade Zahl von Feldern') + '.' : !bedLeer(b, today()) ? 'Erst muss das Beet leer sein.' : '');
 const formPlaceStart = (k) => {
   if (GARD.beds.length >= MAXBEDS) { toast('Mehr als ' + MAXBEDS + ' Beete gehen nicht. Entferne eins oder baue auf einem leeren Beet.'); return; }
   if (st.lvl !== 'garden') goGarden(); objClose(); buildGrid(); packGarden(); const F = FORM[k], A = pzFuer({ spec: { id: '' }, nx: F.nx, nz: F.nz }), w = F.nx * CELL / 2, d = F.nz * CELL / 2;
@@ -21580,7 +21654,7 @@ const RASTSPOT = {
   werkbank: () => (GARD.ups && GARD.ups.bench ? amHaus() ? (([x, z], [tx, tz]) => ({ k: 'werkbank', x, z, tx, tz, ty: 0.92 + bodenY(), roof: 1, shade: 1 }))(shedW(SHED.w / 2 - 1.05, 0.3), shedW(...werkbankLok())) : { k: 'werkbank', x: SHED.x - SHED.w / 2 - 1.1, z: SHED.z + 0.04, tx: SHED.x - SHED.w / 2 - WERKB.x, tz: SHED.z, ty: 0.92, roof: 1, shade: 1 } : null),
   schwelle: () => { if (amHaus()) { const [x, z] = shedW(0.9, 0.3), [tx, tz] = shedW(1.4, 0.35); return { k: 'schwelle', x, z, tx, tz, ty: bodenY(), roof: 1, shade: 1 }; } const [x, z] = rastShed(-0.18 * SHED.w, SHED.d / 2 + 0.4), [tx, tz] = rastShed(-0.18 * SHED.w + 0.5, SHED.d / 2 + 0.45); return { k: 'schwelle', x, z, tx, tz, ty: 0, roof: 1, shade: 1 }; },
   rasenrand: () => ({ k: 'rasenrand', x: LAWN.x + LAWN.w * 0.12, z: LAWN.z + LAWN.d / 2 - 0.45, tx: LAWN.x + LAWN.w * 0.12 + 0.32, tz: LAWN.z + LAWN.d / 2 - 0.4, ty: 0, roof: 0, shade: 0 }),
-  mauer: () => (REG.edge === 'trockenmauer' ? { k: 'mauer', x: LAWN.x - LAWN.w / 2 + 0.6, z: LAWN.z + LAWN.d / 2 - 0.5, tx: LAWN.x - LAWN.w / 2 + 0.9, tz: LAWN.z + LAWN.d / 2 - 0.45, ty: 0, roof: 0, shade: 0 } : null),
+  mauer: () => (edgeSeiten('trockenmauer').some((s) => s === 'S' || s === 'W') ? { k: 'mauer', x: LAWN.x - LAWN.w / 2 + 0.6, z: LAWN.z + LAWN.d / 2 - 0.5, tx: LAWN.x - LAWN.w / 2 + 0.9, tz: LAWN.z + LAWN.d / 2 - 0.45, ty: 0, roof: 0, shade: 0 } : null),
   baum: () => { const T = GARD.trees.slice().sort((a, b) => Math.hypot(a.x - SHED.x, a.z - SHED.z) - Math.hypot(b.x - SHED.x, b.z - SHED.z))[0]; return T ? { k: 'baum', x: T.x + 0.1, z: T.z + 0.6, tx: T.x + 0.6, tz: T.z + 0.65, ty: 0, roof: 0, shade: 1 } : null; },
   bank: () => {
     const ds = GARD.deko || [], tables = ds.filter((d) => d.k === 'metalltisch');
@@ -21847,11 +21921,11 @@ Object.assign(VORH, {
       const p = vorhBeste(vorhListe((x, z) => pondSpotAt(x, z, 'klein')), (c) => -Math.abs(vorhSonne(c.x, c.z, 0.1) - 0.7) - 0.25 * vorhRand(c));
       return p ? { x: p.x, z: p.z, g: schneckZahl() >= 3 ? 'Viele Schnecken dieses Jahr: Frösche und Molche fressen sie.' : 'Für Frösche, Molche und Libellen fehlt noch ein Teich.' } : null;
     },
-    ok: (v) => !GARD.pond && !!pondSpotAt(v.x, v.z, 'klein'), tu: (v) => CMD.pond({ x: v.x, z: v.z, size: 'klein', kind: 'natur' }), weg: () => { if (nutzVon('ente') && !jpHof()) return false; CMD.pond(null); return true; }
+    ok: (v) => !GARD.pond && !!pondSpotAt(v.x, v.z, 'klein'), tu: (v) => CMD.pond({ x: v.x, z: v.z, size: 'klein', kind: 'natur' }), weg: () => { if (nutzVon('ente') && !GEL.bach) return false; CMD.pond(null); return true; }
   },
   hecke: {
     n: 'Hecke pflanzen', tage: 3, fertig: 'Die junge Hecke ist gepflanzt.',
-    such: (d) => { if ((GARD.hedges || []).length || (d > 85 && d < 280)) return null; const k = (REG.hedges || ['wild'])[0], s = ['N', 'O', 'W'].find((q) => !(q === 'W' && amHaus()) && !(landDef() && !landFertig() && landDef().seite === q) && !hedgeShadeEst(q, k).n) /* nicht vors Haus, nicht vor den Blick (Süden) und nicht dorthin, wo noch Land dazukommt */; return s ? Object.assign({ id: s, g: 'Im ' + HSIDE[s] + ' ist der Rand frei: Dort nimmt sie den Beeten keine Sonne und gibt Vögeln Schutz.' }, heckOrt(s)) : null; },
+    such: (d) => { if ((GARD.hedges || []).length || (d > 85 && d < 280)) return null; const k = (REG.hedges || ['wild'])[0], s = ['N', 'O', 'W'].find((q) => q !== hausSeite() && !(landDef() && !landFertig() && landDef().seite === q) && !hedgeShadeEst(q, k).n) /* nicht vors Haus, nicht vor den Blick (Süden) und nicht dorthin, wo noch Land dazukommt */; return s ? Object.assign({ id: s, g: 'Im ' + HSIDE[s] + ' ist der Rand frei: Dort nimmt sie den Beeten keine Sonne und gibt Vögeln Schutz.' }, heckOrt(s)) : null; },
     ok: (v) => !!HSIDE[v.id] && !hedgeOf(v.id), tu: (v) => { CMD.hedge(v.id, (REG.hedges || ['wild'])[0]); hedgeK = ''; }, weg: (e) => { if (!hedgeOf(e.id)) return false; CMD.hedge(e.id, null); hedgeK = ''; return true; }
   },
   tier: {
@@ -22297,7 +22371,8 @@ const KFLC = ['papier', 'ocker', 'terrakotta', 'meer', 'ocker'].map((n) => STYLE
 const hasLawn = () => regCan('lawn') || kraut();
 const WTXT = () => (kraut() ? { tun: 'Wildkräuter sicheln', kurz: 'Sicheln', info: 'Nach der Blüte: Mulch für Beete und Kompost', fertig: 'Wildkräuter gesichelt.', hoch: 'Die Kräuter sind verblüht.', wahl: 'Sicheln oder als Samen für nächstes Jahr stehen lassen', gut: 'Kräuterschnitt', wo: 'im Boden', nach: 'Gesichelt' } : { tun: 'Rasen mähen', kurz: 'Mähen', info: 'Frischer Schnitt für Wiese und Kompost', fertig: 'Rasen gemäht.', hoch: 'Die Wiese ist hoch.', wahl: 'Mähen oder als Blumenwiese stehen lassen', gut: 'Grasschnitt', wo: 'im Rasen', nach: 'Gemäht' });
 // wächst hier etwas? Kräuter stehen lückig in Flecken; in Japan bleiben Veranda, Trittsteine, Bach und Brücke frei
-const wieseOk = (x, z, j) => (kraut() ? 0.5 + 0.28 * Math.sin(x * 1.9 + 0.7) * Math.sin(z * 2.3) + (j - 0.5) * 0.7 > 1 - KRAUT.dicht && !aufTreppe(x, z) && !gelSperre(x, z, gelKey()) : !jpHof() || (!(terraceY(x, z) > 0) && !imBach(x, z, 0.1)));
+// Kein Gras auf Veranda, Treppe und Brücke und im Bach; auf der Terrasse schon
+const wieseOk = (x, z, j) => !imBach(x, z, 0.1) && !(terraceY(x, z) > 0 && !(GEL.terrasse && z <= nordKante())) && !aufTreppe(x, z) && (!kraut() || (0.5 + 0.28 * Math.sin(x * 1.9 + 0.7) * Math.sin(z * 2.3) + (j - 0.5) * 0.7 > 1 - KRAUT.dicht && !gelSperre(x, z, gelKey())));
 const meadowBuild = () => {
   if (!hasLawn()) return;
   buildGrid(); const bl = blockers(), bd = bareDiscs(Math.floor(st.day)), key = JSON.stringify([LAWN.w, LAWN.d, LAWN.z, bl, PATHR, bd, gelKey()]); if (key === MEAD.key && MEAD.mesh) return; MEAD.key = key;
@@ -22324,9 +22399,9 @@ const meadowBuild = () => {
   if (!MEAD.ovC) { MEAD.ovC = document.createElement('canvas'); MEAD.ovT = new THREE.CanvasTexture(MEAD.ovC); MEAD.ovT.magFilter = THREE.LinearFilter; MEAD.ovT.minFilter = THREE.LinearFilter; }
   MEAD.ovC.width = MEAD.nx; MEAD.ovC.height = MEAD.nz; MEAD.ovT.needsUpdate = true;
   if (MEAD.ov) { scene.remove(MEAD.ov); MEAD.ov.geometry.dispose(); }
-  MEAD.ov = new THREE.Mesh(new THREE.PlaneGeometry(MEAD.nx * s, MEAD.nz * s, 1, ligTerrace() ? MEAD.nz : 1), new THREE.MeshLambertMaterial({ map: MEAD.ovT, transparent: true, depthWrite: false }));
+  MEAD.ov = new THREE.Mesh(new THREE.PlaneGeometry(MEAD.nx * s, MEAD.nz * s, 1, terrasse() ? MEAD.nz : 1), new THREE.MeshLambertMaterial({ map: MEAD.ovT, transparent: true, depthWrite: false }));
   MEAD.ov.rotation.x = -Math.PI / 2; MEAD.ov.position.set(MEAD.x0 - s / 2 + MEAD.nx * s / 2, 0.0015, MEAD.z0 - s / 2 + MEAD.nz * s / 2); scene.add(MEAD.ov);
-  { const tr = ligTerrace(); if (tr) { const P = MEAD.ov.geometry.attributes.position; for (let i = 0; i < P.count; i++) { const zw = MEAD.ov.position.z - P.getY(i); if (tr.t3 && zw <= tr.z0 + 0.01) P.setZ(i, tr.ty3 + 0.002); else if (zw <= tr.zEdge + 0.01) P.setZ(i, tr.ty + 0.002); } } } // obere Terrasse liegt höher
+  { const tr = terrasse(); if (tr) { const P = MEAD.ov.geometry.attributes.position; for (let i = 0; i < P.count; i++) { const zw = MEAD.ov.position.z - P.getY(i); if (tr.t3 && zw <= tr.z0 + 0.01) P.setZ(i, tr.ty3 + 0.002); else if (zw <= tr.zEdge + 0.01) P.setZ(i, tr.ty + 0.002); } } } // obere Terrasse liegt höher
   MEAD.dirty = true; MEAD.ovDirty = true;
 };
 const mObj = new THREE.Object3D(), mCol = new THREE.Color(), mGreen = new THREE.Color(SZWC.wieseGruen), mTall = new THREE.Color(SZWC.wieseHoch), mDry = new THREE.Color(SZWC.wieseDuerr);
@@ -22775,7 +22850,7 @@ window.__api = {
   vorh: () => ({ sonne: (x, z) => vorhSonne(x, z, 0.6), alle: (d) => { packGarden(); buildGrid(); return Object.keys(VORH).map((k) => [k, VORH[k].such(d == null ? today() : d)]).filter((q) => q[1]); }, frag: (k) => { packGarden(); buildGrid(); st.hilf = true; const p = VORH[k].such(today()); if (p) vorhFrag(Object.assign({ k, y: st.year, d: today(), n: 0 }, p)); return !!p; }, zeit: (d) => { packGarden(); buildGrid(); return Object.keys(VORH).map((k) => { const t = performance.now(); VORH[k].such(d); return [k, Math.round(performance.now() - t)]; }); }, start: (k) => { packGarden(); buildGrid(); const p = VORH[k].such(today()); if (p) vorhStart(Object.assign({ k, y: st.year, d: today(), n: 0 }, p)); return !!p; }, tick: () => vorhTick(today()), zurueck: () => { const L = vorhV().log; return vorhZurueck(L[L.length - 1]); }, stand: () => GARD.vorh, garten: () => GARD }),
   catTexOk: (id) => !!catTex(id, 'sit0'),
   ladderAt: (i) => { const t = GARD.trees[i]; FIG.carry = 'leiter'; FIG.x = t.x + 0.4; FIG.z = t.z + 2; FIG.climb = null; startWork({ what: 'Tcut', pose: 'reach' }, 0); const C = FIG.climb; if (!C) return null; FIG.x = C.x; FIG.z = C.z; return { axis: [t.x, t.z], top: C.top, base: [C.x, C.z], rTop: Math.hypot(C.top[0] - t.x, C.top[2] - t.z), rStem: trunkR(t, C.top[1]), dBase: Math.hypot(C.x - t.x, C.z - t.z) }; },
-  tx: (f) => f({ GOALS, NZIELE, zielWeg, ZIELHIN, WELT_REG, weltDe, EINMAL, SAAT, tutWeg, rgList, czSkip: () => czSkip, HERK, herkArten, herkWahl, herkSaat, herkInfo, preOf, FORM, formPasst, formNein, formFrueh, formErtrag, formAlter, formDialog, formInfo, formPlaceStart, formJahr, spiralRang, dreiPlan, maisF, rankW, jaucheIn, jaucheZart, jaucheDialog, jaucheGiessen, zonenDialog, zoneVon, zoneRat, hogHome, hedgeH, bedLeer, WALD, waldListe, waldH, waldAlt, waldGeo, waldHemm, waldWurzel, waldStreu, waldPlatz, waldDialog, waldInfo, waldBluete, waldVogel, ehBaum, treeAt, dauerF, dauerNeu, ruteAb, ruteTask, dauerStufe, HUELLE, hKlima, hAn, hDicht, hRegel, hTask, hPasst, hTuer, hBlock, hLuft, hFuell, hDialog, hInfo, hPlaceStart, winIn, huelleG, huelleTreffer, sanBuild, buildAt, wildArt, wildAb, sturmLiegt, stuetzBricht, phaseOf, beetN, beetQ, jourBau, jour: () => JOUR, jourOeffnen: openJour, neuesJahr: () => newYear(true), buildTick, vorhBericht, refresh, treePlaceStart, pzFuer, pzNahe, toast, applyCam, cells, schwarmOrte, nutzTun, NUTZ, NBILD, NHERDE, NMENU, NWARE, nutzAlle, nutzVon, nutzVorrat, sanNutzEins, seideStufe, weideZieh, entenFuehr, ziegeWeg, veranda, nutzVorratRein: (id) => +nutzVorrat(id).toFixed(2), neuWetter: () => { WX = genWX(st.year, GARD.loc); }, nutzAuto, schwarmTipp, schwarmJetzt, BIENB, nutzLiegt, nutzLucke, nutzRunde, nutzRundeZeigen, nutzTag, nutzTasks, nutzNahe, nutzZieh, nutzFindet, nutzPlaceStart, nutzEinzug, nutzDialog, nutzHerdeDialog, nutzMax, nutzFuell, nutzWarum, treePlaceGo, tpTap, taglicht, putzBeete, ernte: () => harvestByK(cells, 1, 366), sim: () => SIM, acts: () => ACTS, karte, karteZu, watchSaat, hilfTick, HILFT, bauenItems, PFLBUCH, naturBuch, figSync, chrNow, TOPF, TOPF_FRUEHER, HAUT, topfHeute, blockers, OSORT, OUL, TSIM, gastListe, gastPasst, gastDialog, kultListe, baumArten, REGIONS, REG, CROP, CANDS, WIN, astwerk, schnittstellen, schnittDialog, groupsAt, treeCan, TREES3, buildTree3, haltTick, haltDef, haltG, haltDialog, haltTickBild, haltTag, applyGarden, placeProps, neuRechnen: () => runSim(), RANKART, rankErtrag, rankW, rankG, rankDialog, rankFehlt, roomOf, wuerfeln, wurfPlan, landDef, landStand, landOffen, landG, landTick, landDialog, buildFinish, PWR0, solarN, stromArt, stromDa, pvLage, pvFaktor, upFrei, dripOn, werkLicht, zweitW, beckenQ, bachQ, KP, KPART, heapStand, heapTask, heapNeu, heapWerte, UK, ukBeet, ukAt, ukTask, ukNamen, ukBank, ukJahr, ukNeuerTag, ukMeshes: () => ukG.children, ligTerrace, veranda, jpHof, bachX, wegZ, bachMitte, BACHZ, ACT, gelBeet, mauerWarm, sickerZiel, boarDays, boarVisits, BOAR, kraut, wieseOk, shedW, shedVorn, shedHalb, schneeG, bachG, schneeTick, astar, gIdx, buildGrid, nearestFree, engawaOk: () => stilFrei("engawa"), artBilder, TANKART, KOMPART, tankMass, tankKap, tankArtK, kompArtK, tankSpotAt, tankPasst, tankDialog, kompostDialog, SHEDSTIL, stilOf, KRONE, TREES3, MOEBEL, tankModell, kompostModell, bauTeile, teileWeg, shedBuild, shedBody, petArten, barrel, heap, seatOf, dekoMeshes, CAT, TORT, ankerListe, ankerOk, lightsAnker, lightsSag, sanPower, chrOverNow, chrRandom, PUP_KAT, gestenJetzt, IA, dekoSitz, chrNameNeu, drawTort, CHR, CHR0, sanChr, UIVARS, FARBEN, kontrast, palSnap, halsband, jahrTick, horizontFarbe, regCan, sanGard, gardSet: (g) => { GARD = JSON.parse(JSON.stringify(g)); sanGard(); buildModel(); return GARD; }, packPlan, unpackPlan, ABST, abOf, CHRH, BIRD, homeView, fitGarden, shedDim, SHED, shedG, buildG, crate, placeProps, flyTo, flyHits, animBird, PCAT, updDeko, dekoMeshes, dekoSpotAt, dekoPlaceStart, openDekoObj, treePlace: () => treePlace, treePlaceGo, tpBuild, tpG, terraceY, sayV, taskSay, showAway, houseG, TOOLC, MEAD, seatOf, RASTSPOT, hitAt, hasLawn, CAT, KT, mkFlat, STYLE, hog, pile, nestBox, feeder, K, kAn, pflBild, PB, PLAN, INFO, infoDot, get TSIM() { return TSIM; }, get ACTS() { return ACTS; }, get GARD() { return GARD; }, get TACTS() { return TACTS; }, get WX() { return WX; }, set WX(w) { WX = w; }, st, treeYear, treesRun, treePreview, treeProject, pruneSuggest, treeTasks, treeCan, wxYear, genWX, runSim, sortOf, ulOf, OBST, OSORT, OUL, selectTree, renderPanel, bedLight, BEDS, cells, get SIM() { return SIM; }, fruitTo, treeStage, treeMood, phaseOf, mkPhase, resim, harvestByK, WIN, CROP, lookOf, grassDone, grassApply, grassLitres, get MEAD() { return MEAD; }, startMow, heapSim, scene, R, cam, vp, pick, pickTree, objPick, proj, curPPM, hitAt, showFlat, catTex, dogTexFor, slugT, BIRDT, SLUGM, BIRDS, LADY, dogOn, catHere, tapList, objCands, chr, faunaG, drawChr, chrWorn, figDo, treeSpot, bedSpot, FIG, TREES3, pondAmph, pondSpotAt, pondPlaceStart, POND3, gridFree: (x, z) => { buildGrid(); const q = gIdx(x, z); return q >= 0 && !!GRID.free[q]; }, chrY: () => chr.position.y, DOG, CAT, PCAT, ownCats, catWho, dogDays, birdLoss, scareEff, CATS, dogSpots, dogFresh, birdBed, treeYear, get POWER() { return POWER; }, powOk, powerDialog, eveSet, shedKitDialog, get eveK() { return eveK; }, fountainOn, vorkOk, kitOf, LOCS, pvmOf, yieldWhy, mintSpread, LEGUM, PEREN, shedSpotAt, shedShadeEst, shedWalls, shadeAt, shedPlaceStart, CRAFT, pumpOn, mothLoss, hogHome, stG, wallShadow, moodOf, get JOUR() { return JOUR; }, dogMarks, LAUSK, sanDog, buildAt, buildNow, buildEta, kitSteps, UPS, get TANK() { return TANK; }, shedKitDialog, roofShade, hedgeH, hedgeAt, hedgeShadeEst, HEDGE3, bathFull, bathSpotAt, guestsOf, perches, hedgeDialog, waterEff, hahnOn, hoseTap, sprOn, REG, REGIONS, sprSpot, RAST, rastSpot, rastStart, rastEnd, rastGuard, rastAuto, animRast, rastTraceM, rastBird, rastMs, OBJX, wxNow, wdOf, drawDog, DOGFUR, drawCat, CATC, petCatTex, beeT, hogT, ladyT, texFor, SHAPES, TOPV, BLIGHT, PEEPAL, DRYPAL, NPALE, hiTex, CATFUR, shedBuild, sanKit, KIT0, SHEDSIZE, SHEDCOVER, regF }),
+  tx: (f) => f({ hausWand, hNacht, imBach, gelSperre, gelKey, GOALS, NZIELE, zielWeg, ZIELHIN, WELT_REG, weltDe, EINMAL, SAAT, tutWeg, rgList, czSkip: () => czSkip, HERK, herkArten, herkWahl, herkSaat, herkInfo, preOf, FORM, formPasst, formNein, formFrueh, formErtrag, formAlter, formDialog, formInfo, formPlaceStart, formJahr, spiralRang, dreiPlan, maisF, rankW, jaucheIn, jaucheZart, jaucheDialog, jaucheGiessen, zonenDialog, zoneVon, zoneRat, hogHome, hedgeH, bedLeer, WALD, waldListe, waldH, waldAlt, waldGeo, waldHemm, waldWurzel, waldStreu, waldPlatz, waldDialog, waldInfo, waldBluete, waldVogel, ehBaum, treeAt, dauerF, dauerNeu, ruteAb, ruteTask, dauerStufe, HUELLE, hKlima, hAn, hDicht, hRegel, hTask, hPasst, hTuer, hBlock, hLuft, hFuell, hDialog, hInfo, hPlaceStart, winIn, huelleG, huelleTreffer, sanBuild, buildAt, wildArt, wildAb, sturmLiegt, stuetzBricht, phaseOf, beetN, beetQ, jourBau, jour: () => JOUR, jourOeffnen: openJour, neuesJahr: () => newYear(true), buildTick, vorhBericht, refresh, treePlaceStart, pzFuer, pzNahe, toast, applyCam, cells, schwarmOrte, nutzTun, NUTZ, NBILD, NHERDE, NMENU, NWARE, nutzAlle, nutzVon, nutzVorrat, sanNutzEins, seideStufe, weideZieh, entenFuehr, ziegeWeg, veranda, nutzVorratRein: (id) => +nutzVorrat(id).toFixed(2), neuWetter: () => { WX = genWX(st.year, GARD.loc); }, nutzAuto, schwarmTipp, schwarmJetzt, BIENB, nutzLiegt, nutzLucke, nutzRunde, nutzRundeZeigen, nutzTag, nutzTasks, nutzNahe, nutzZieh, nutzFindet, nutzPlaceStart, nutzEinzug, nutzDialog, nutzHerdeDialog, nutzMax, nutzFuell, nutzWarum, treePlaceGo, tpTap, taglicht, putzBeete, ernte: () => harvestByK(cells, 1, 366), sim: () => SIM, acts: () => ACTS, karte, karteZu, watchSaat, hilfTick, HILFT, bauenItems, PFLBUCH, naturBuch, figSync, chrNow, TOPF, TOPF_FRUEHER, HAUT, topfHeute, blockers, OSORT, OUL, TSIM, gastListe, gastPasst, gastDialog, kultListe, baumArten, REGIONS, REG, CROP, CANDS, WIN, astwerk, schnittstellen, schnittDialog, groupsAt, treeCan, TREES3, buildTree3, haltTick, haltDef, haltG, haltDialog, haltTickBild, haltTag, applyGarden, placeProps, neuRechnen: () => runSim(), RANKART, rankErtrag, rankW, rankG, rankDialog, rankFehlt, roomOf, wuerfeln, wurfPlan, landDef, landStand, landOffen, landG, landTick, landDialog, buildFinish, PWR0, solarN, stromArt, stromDa, pvLage, pvFaktor, upFrei, dripOn, werkLicht, zweitW, beckenQ, bachQ, KP, KPART, heapStand, heapTask, heapNeu, heapWerte, UK, ukBeet, ukAt, ukTask, ukNamen, ukBank, ukJahr, ukNeuerTag, ukMeshes: () => ukG.children, terrasse, veranda, GEL, amHaus, gelG, hausSeite, bachX, wegZ, bachMitte, BACHZ, ACT, gelBeet, mauerWarm, sickerZiel, boarDays, boarVisits, BOAR, kraut, wieseOk, shedW, shedVorn, shedHalb, schneeG, bachG, schneeTick, astar, gIdx, buildGrid, nearestFree, engawaOk: () => stilFrei("engawa"), artBilder, TANKART, KOMPART, tankMass, tankKap, tankArtK, kompArtK, tankSpotAt, tankPasst, tankDialog, kompostDialog, SHEDSTIL, stilOf, KRONE, TREES3, MOEBEL, tankModell, kompostModell, bauTeile, teileWeg, shedBuild, shedBody, petArten, barrel, heap, seatOf, dekoMeshes, CAT, TORT, ankerListe, ankerOk, lightsAnker, lightsSag, sanPower, chrOverNow, chrRandom, PUP_KAT, gestenJetzt, IA, dekoSitz, chrNameNeu, drawTort, CHR, CHR0, sanChr, UIVARS, FARBEN, kontrast, palSnap, halsband, jahrTick, horizontFarbe, regCan, sanGard, gardSet: (g) => { GARD = JSON.parse(JSON.stringify(g)); sanGard(); buildModel(); return GARD; }, packPlan, unpackPlan, ABST, abOf, CHRH, BIRD, homeView, fitGarden, shedDim, SHED, shedG, buildG, crate, placeProps, flyTo, flyHits, animBird, PCAT, updDeko, dekoMeshes, dekoSpotAt, dekoPlaceStart, openDekoObj, treePlace: () => treePlace, treePlaceGo, tpBuild, tpG, terraceY, sayV, taskSay, showAway, houseG, TOOLC, MEAD, seatOf, RASTSPOT, hitAt, hasLawn, CAT, KT, mkFlat, STYLE, hog, pile, nestBox, feeder, K, kAn, pflBild, PB, PLAN, INFO, infoDot, get TSIM() { return TSIM; }, get ACTS() { return ACTS; }, get GARD() { return GARD; }, get TACTS() { return TACTS; }, get WX() { return WX; }, set WX(w) { WX = w; }, st, treeYear, treesRun, treePreview, treeProject, pruneSuggest, treeTasks, treeCan, wxYear, genWX, runSim, sortOf, ulOf, OBST, OSORT, OUL, selectTree, renderPanel, bedLight, BEDS, cells, get SIM() { return SIM; }, fruitTo, treeStage, treeMood, phaseOf, mkPhase, resim, harvestByK, WIN, CROP, lookOf, grassDone, grassApply, grassLitres, get MEAD() { return MEAD; }, startMow, heapSim, scene, R, cam, vp, pick, pickTree, objPick, proj, curPPM, hitAt, showFlat, catTex, dogTexFor, slugT, BIRDT, SLUGM, BIRDS, LADY, dogOn, catHere, tapList, objCands, chr, faunaG, drawChr, chrWorn, figDo, treeSpot, bedSpot, FIG, TREES3, pondAmph, pondSpotAt, pondPlaceStart, POND3, gridFree: (x, z) => { buildGrid(); const q = gIdx(x, z); return q >= 0 && !!GRID.free[q]; }, chrY: () => chr.position.y, DOG, CAT, PCAT, ownCats, catWho, dogDays, birdLoss, scareEff, CATS, dogSpots, dogFresh, birdBed, treeYear, get POWER() { return POWER; }, powOk, powerDialog, eveSet, shedKitDialog, get eveK() { return eveK; }, fountainOn, vorkOk, kitOf, LOCS, pvmOf, yieldWhy, mintSpread, LEGUM, PEREN, shedSpotAt, shedShadeEst, shedWalls, shadeAt, shedPlaceStart, CRAFT, pumpOn, mothLoss, hogHome, stG, wallShadow, moodOf, get JOUR() { return JOUR; }, dogMarks, LAUSK, sanDog, buildAt, buildNow, buildEta, kitSteps, UPS, get TANK() { return TANK; }, shedKitDialog, roofShade, hedgeH, hedgeAt, hedgeShadeEst, HEDGE3, bathFull, bathSpotAt, guestsOf, perches, hedgeDialog, waterEff, hahnOn, hoseTap, sprOn, REG, REGIONS, sprSpot, RAST, rastSpot, rastStart, rastEnd, rastGuard, rastAuto, animRast, rastTraceM, rastBird, rastMs, OBJX, wxNow, wdOf, drawDog, DOGFUR, drawCat, CATC, petCatTex, beeT, hogT, ladyT, texFor, SHAPES, TOPV, BLIGHT, PEEPAL, DRYPAL, NPALE, hiTex, CATFUR, shedBuild, sanKit, KIT0, SHEDSIZE, SHEDCOVER, regF }),
   // Cozy-Einstieg und Spielspaß: Bildschirmpunkte von Beeten und Feldern, Stimmung, neuer Tag (für Tests)
   bedXY: (n) => { const b = BEDS[n], [x, y] = proj(b.x, b.h, b.z), r = stageEl.getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; },
   cellXY: (k) => { const c = cells[k], [x, y] = proj(c.x, c.h + 0.08, c.z), r = stageEl.getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; },
@@ -22788,7 +22863,7 @@ window.__api = {
   skip: () => (czSkip ? { until: czSkip.until, sp0: czSkip.sp0 } : null), hold: () => holdSp, mood: (k) => moodOf(cells[k], st.day).k, rg: () => rgList(Math.floor(st.day)), moments: (d) => momentsOf(d), rotFree: (x, b) => { const c = rotFree(x, Math.floor(st.day), b == null ? undefined : BEDS[b]); return c ? c.k : null; }, rot: (k, x) => rotOf(cells[k], x, st.year)[1], czNewDay: (d) => czNewDay(d), nbPick: (a, b) => nbPick(a, b), rcp: () => Object.keys(st.rcp),
   // Bedienung (tests/etappe2b.spec.js): Meldung zeigen, Objektmenü öffnen, Menü-Zustand
   toast: (t, undo) => toast(t, undo ? () => {} : undefined), objOpen: (k) => { const x = OBJX.find((o) => o.k === k); objOpen(k, x ? x.mesh() : { heap, tonne: barrel, shed: shedG }[k]); }, objK: () => (objAt ? objAt.k : null), render: () => renderPanel(), heapSet: (v) => { if (SIM.heap) SIM.heap.mat.fill(v); renderPanel(); }, gard: (k) => JSON.parse(JSON.stringify(GARD[k] == null ? null : GARD[k])),
-  open: (k) => ACT[k] && ACT[k](), save: () => save(), switchRegion: (k) => switchRegion(k), baumBluete: () => GARD.trees.map((t) => [t.art, TSIM[t.id] ? TSIM[t.id].bloom : null]), profilReg: () => JSON.parse(localStorage.getItem(PKEY) || '{}').reg, sayList: (k) => sayList(k), locsPvm: () => Object.fromEntries(Object.entries(LOCS).map(([k, l]) => [k, l.pvm || null])), pkg: () => ({ k: REGK, wip: !!REG.wip, shed: Object.keys(REG.shed || {}), edge: REG.edge, ground: Object.keys(REG.ground || {}), scene: Object.keys(REG.scene || {}), amb: (REG.amb || []).map((e) => e.k), say: Object.keys(REG.say || {}), kit: kitOf(), lawn: lawnMats[0].color.getHexString(), sum: REG.ground.lawn.sum, soil: REG.ground.soil, path: pathMat.color.getHexString(), bg: stageEl.style.getPropertyValue('--scene') }), edge: () => ({ k: REG.edge, sides: Object.keys(EDGE3).filter((s) => EDGE3[s]), meshes: Object.values(EDGE3).reduce((n, G) => n + (G ? G.children.length : 0), 0), tris: Object.values(EDGE3).reduce((n, G) => n + (G ? G.children.reduce((m, o) => m + o.geometry.attributes.position.count / 3, 0) : 0), 0), vis: Object.values(EDGE3).some((G) => G && G.visible) }), ambPlay: (k) => { klInit(); if (!AC || !NOISE) return false; AMBK[k](); return true; }, reset: () => { if (store) { store.removeItem(SKEY); store.removeItem(PKEY); } }
+  open: (k) => ACT[k] && ACT[k](), save: () => save(), switchRegion: (k) => switchRegion(k), baumBluete: () => GARD.trees.map((t) => [t.art, TSIM[t.id] ? TSIM[t.id].bloom : null]), profilReg: () => JSON.parse(localStorage.getItem(PKEY) || '{}').reg, sayList: (k) => sayList(k), locsPvm: () => Object.fromEntries(Object.entries(LOCS).map(([k, l]) => [k, l.pvm || null])), pkg: () => ({ k: REGK, wip: !!REG.wip, shed: Object.keys(REG.shed || {}), edge: REG.edge, ground: Object.keys(REG.ground || {}), scene: Object.keys(REG.scene || {}), amb: (REG.amb || []).map((e) => e.k), say: Object.keys(REG.say || {}), kit: kitOf(), lawn: lawnMats[0].color.getHexString(), sum: REG.ground.lawn.sum, soil: REG.ground.soil, path: pathMat.color.getHexString(), bg: stageEl.style.getPropertyValue('--scene') }), edge: () => ({ sides: Object.keys(EDGE3).filter((s) => EDGE3[s]), meshes: Object.values(EDGE3).reduce((n, G) => n + (G ? G.children.length : 0), 0), tris: Object.values(EDGE3).reduce((n, G) => n + (G ? G.children.reduce((m, o) => m + o.geometry.attributes.position.count / 3, 0) : 0), 0), vis: Object.values(EDGE3).some((G) => G && G.visible) }), ambPlay: (k) => { klInit(); if (!AC || !NOISE) return false; AMBK[k](); return true; }, reset: () => { if (store) { store.removeItem(SKEY); store.removeItem(PKEY); } }
 };
 })();
 </script>

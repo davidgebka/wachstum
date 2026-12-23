@@ -64,7 +64,7 @@ const hWeg = (G) => G.traverse((o) => { if (o.dispose) o.dispose(); if (o.geomet
 let hBildKey = '';
 const huelleBild = (d, solo) => {
   const B = GARD.build && GARD.build.k === 'huelle' && GARD.build.art !== 'auto' ? GARD.build : null, r = B ? buildNow() : null, L = [];
-  if (!solo) BEDS.forEach((b) => { const K = hAn(b, d); if (K) L.push([b, b.huelle.k, K.s[dI(d)], b.huelle.s, 3]); else if (B && B.bed === b.id) L.push([b, B.art, 0, B.s, Math.min(2, r ? r.step : 0)]); });
+  if (!solo) BEDS.forEach((b) => { const K = b.huelle && b.huelle.raum ? null : hAn(b, d); if (K) L.push([b, b.huelle.k, K.s[dI(d)], b.huelle.s, 3]); else if (B && B.bed === b.id) L.push([b, B.art, 0, B.s, Math.min(2, r ? r.step : 0)]); });
   const key = JSON.stringify([REGK, STYLE.topf.schnee, L.map(([b, ...q]) => [b.x, b.z, b.y0, b.w, b.d, b.hh, ...q])]); if (key === hBildKey) return; hBildKey = key;
   huelleG.children.slice().forEach((m) => { huelleG.remove(m); hWeg(m); });
   L.forEach(([b, k, s, tuer, stufe]) => {

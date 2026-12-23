@@ -111,8 +111,8 @@ const ankerListe = () => {
     if (k === 'dach') ['kl', 'kr', 'hl', 'hr'].forEach((q) => add(k, q, SHN().dach, shedPt(q), max));
     if (k === 'baum') GARD.trees.forEach((t) => add(k, t.id, OBST[t.art].baum || OBST[t.art].n, V(t.x, Math.max(1.2, ulOf(t.art, t.ul).stem + 0.2), t.z), max));
     if (k === 'pergola' && REG.pergola) { const g = REG.pergola, z = -0.2 - L.d / 2 + g.zN; [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b], i) => add(k, i, 'Pergola', V(g.x + a * (g.w / 2 - 0.06), (g.y || 0) + g.h, z + b * (g.d / 2 - 0.06)), max)); }
-    if (k === 'mauer' && REG.house && REG.house.terraceY) [-0.4, -0.2, 0, 0.2].forEach((f, i) => add(k, i, 'Mauer', V(f * L.w, REG.house.terraceY + 1.22, -0.2 - L.d / 2 + 0.08), max));
-    if (k === 'pfosten') [[-1, 1], [0, 1], [1, 1], [1, 0], [-1, 0], [0, -1]].slice(0, REG.house ? 5 : 6).forEach(([a, b], i) => {
+    if (k === 'mauer' && (GEL.mauer || {}).N === 'hang') [-0.4, -0.2, 0, 0.2].forEach((f, i) => add(k, i, 'Mauer', V(f * L.w, (GEL.terrasse ? GEL.terrasse.y : 0) + 1.22, -0.2 - L.d / 2 + 0.08), max));
+    if (k === 'pfosten') [[-1, 1], [0, 1], [1, 1], [1, 0], [-1, 0]].forEach(([a, b], i) => {
       const x = a * (L.w / 2 - 0.45), z = -0.2 + b * (L.d / 2 - 0.45), nah = (o, r) => Math.hypot(o.x - x, o.z - z) < r;
       if (nearShed(x, z, 0.3) || BEDS.some((q) => Math.abs(q.x - x) < q.w / 2 + 0.2 && Math.abs(q.z - z) < q.d / 2 + 0.2) || GARD.trees.some((t) => nah(t, 0.7)) || extraBlocked(x, z, 0.2)) return;
       const y = terraceY(x, z); add(k, i, 'Pfosten', V(x, y + PFOSTENH, z), max);
