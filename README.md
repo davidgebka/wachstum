@@ -11,6 +11,7 @@ Es gibt drei Gärten: Süddeutschland, Ligurien und Japan (Tōhoku), jeder mit e
 | Wo | Was |
 |---|---|
 | [docs/11-roadmap.md](docs/11-roadmap.md) | Was als Nächstes kommt, offene Ideen, Entscheidungen |
+| [docs/ideen.md](docs/ideen.md) | Sammelliste für Fehler, Verbesserungen und neue Ideen, noch nicht eingeplant |
 | [docs/modell.md](docs/modell.md) | Wie das Spiel rechnet, mit Quellen |
 | [docs/stil/](docs/stil/) | [Stil-Regelwerk](docs/stil/regelwerk.md), [Palette](docs/stil/palette.md), [Meldungen, Fenster und Antippen](docs/stil/meldungen.md) |
 | [docs/regionen/](docs/regionen/README.md) | Recherche je Region und [Regelwerk für Regionspakete](docs/regionen/REGELWERK.md) |
